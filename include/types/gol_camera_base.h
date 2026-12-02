@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "types/gol_transform_base.h"
+#include "types/vector.h"
 
 // Object returned by SceneTarget::vfunc23(), vptr at 0x8
 struct WorldNode {
@@ -48,8 +49,17 @@ struct SceneTarget {
     virtual void vfunc24(s32 arg) = 0;
 };
 
+// Screen rectangle; w/h hold the right/bottom edges (N64Camera subtracts x/y from them).
 struct Viewport {
     s32 x, y, w, h;
+};
+
+// A near-plane window (GolCameraBase::field_FC..field_108 hold one).
+struct CameraWindow {
+    f32 left;
+    f32 top;
+    f32 right;
+    f32 bottom;
 };
 
 struct FrustumNearData {
@@ -85,17 +95,24 @@ struct GolCameraBase {
     /* 0x11C */ // vptr
 
     GolCameraBase();
-    virtual UNK vfunc1(UNK) = 0;
-    virtual UNK vfunc2(UNK) = 0;
+    // slot 1: rebuild the view matrix from the node
+    virtual void vfunc1() = 0;
+    // slot 2: rebuild the projection matrix
+    virtual void vfunc2() = 0;
     virtual ~GolCameraBase();
-    virtual UNK vfunc4(UNK) = 0;
-    virtual UNK vfunc5(UNK) = 0;
-    virtual UNK vfunc6(UNK) = 0;
-    virtual UNK vfunc7(UNK) = 0;
-    virtual UNK vfunc8(UNK) = 0;
+    // slot 4: set the viewport rectangle
+    virtual void vfunc4(Viewport* vp) = 0;
+    // slot 5: set an explicit near-plane window
+    virtual void vfunc5(CameraWindow* window) = 0;
+    // slots 6/7: copy the view / projection matrix out
+    virtual void vfunc6(Mat4f* out) = 0;
+    virtual void vfunc7(Mat4f* out) = 0;
+    // slot 8: world point -> view space
+    virtual void vfunc8(f32* point, f32* out) = 0;
     virtual void vfunc9(f32* point, f32* out) asm("func_80014E58");
     virtual s32 vfunc10(f32* pos, f32 dist, f32* outHit) asm("func_800148C4");
-    virtual UNK vfunc11(UNK) = 0;
+    // slot 11: rebuild whichever matrices are stale
+    virtual void vfunc11() = 0;
 
     void func_80013AD0(f32* out) asm("func_80013AD0");
     void func_800141D8(f32* out) asm("func_800141D8");

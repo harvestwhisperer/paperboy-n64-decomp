@@ -284,8 +284,8 @@ D_800025C4,rodata,,800025C4,800025C4,,src/main/tu_2A500,literal,auto,
 D_800025C8,rodata,,800025C8,800025C8,,src/main/tu_2A500,literal,auto,
 _vt.12Unk_800025D0,rodata,,800025D0,800025D0,,src/main/tu_2A500,,auto,
 D_800026E0,rodata,,800026E0,800026E0,,src/main/tu_2A500,static,auto,
-D_800027A0,rodata,,800027A0,800027A0,,src/main/tu_2A930,,auto,
-D_800027A4,rodata,,800027A4,800027A4,,src/main/tu_2A930,,auto,
+D_800027A0,rodata,,800027A0,800027A0,0x4,src/main/tu_2A930,literal,auto,1.0f
+D_800027A4,rodata,,800027A4,800027A4,,src/main/tu_2A930,,auto,N64Camera::vfunc2 literals (asm while it is NON_MATCHING)
 D_800027A8,rodata,,800027A8,800027A8,,src/main/tu_2A930,,auto,
 D_800027AC,rodata,,800027AC,800027AC,,src/main/tu_2A930,,auto,
 D_800027B0,rodata,,800027B0,800027B0,,src/main/tu_2A930,,auto,
@@ -293,15 +293,16 @@ D_800027B4,rodata,,800027B4,800027B4,,src/main/tu_2A930,,auto,
 D_800027B8,rodata,,800027B8,800027B8,,src/main/tu_2A930,,auto,
 D_800027BC,rodata,,800027BC,800027BC,,src/main/tu_2A930,,auto,
 D_800027C0,rodata,,800027C0,800027C0,,src/main/tu_2A930,,auto,
-D_800027C4,rodata,,800027C4,800027C4,,src/main/tu_2A930,,auto,
-D_800027C8,rodata,,800027C8,800027C8,,src/main/tu_2A930,,auto,
-D_800027CC,rodata,,800027CC,800027CC,,src/main/tu_2A930,,auto,
-D_800027D0,rodata,,800027D0,800027D0,,src/main/tu_2A930,,auto,
+D_800027C4,rodata,,800027C4,800027C4,0x4,src/main/tu_2A930,literal,auto,1.0f
+D_800027C8,rodata,,800027C8,800027C8,0x4,src/main/tu_2A930,literal,auto,0.25f
+D_800027CC,rodata,,800027CC,800027CC,0x4,src/main/tu_2A930,literal,auto,1.0f
+D_800027D0,rodata,,800027D0,800027D0,0x4,src/main/tu_2A930,literal,auto,65536.0f
 _vt.9N64Camera,rodata,,800027D8,800027D8,,src/main/tu_2A930,,tentative,
-D_80002838,rodata,,80002838,80002838,,src/main/tu_2A930,,auto,
-D_8000283C,rodata,,8000283C,8000283C,,src/main/tu_2A930,,auto,
-D_80002840,rodata,,80002840,80002840,,src/main/tu_2A930,,auto,
-D_80002844,rodata,,80002844,80002844,,src/main/tu_2A930,,auto,
+D_80002838,rodata,,80002838,80002838,0x4,src/main/tu_2A930,literal,auto,0.017453292f
+D_8000283C,rodata,,8000283C,8000283C,0x4,src/main/tu_2A930,literal,auto,1.0f
+D_80002840,rodata,,80002840,80002840,0x4,src/main/tu_2A930,literal,auto,0.5f
+D_80002844,rodata,,80002844,80002844,0x4,src/main/tu_2A930,literal,auto,65536.0f
+D_80002848,rodata,,80002848,80002848,,pad/main_80002848,,auto,linker padding after tu_2A930's .rodata
 _vt.12GolTransform,rodata,,80002850,80002850,,src/main/tu_2B9C0,,tentative,
 D_800028F0,rodata,,800028F0,800028F0,0x4,src/main/tu_2B9C0,literal,auto,2.0f
 D_800028F4,rodata,,800028F4,800028F4,0x4,src/main/tu_2B9C0,literal,auto,1.0f
@@ -1832,25 +1833,25 @@ func_80029CDC,func,,80029CDC,80029CDC,,src/main/tu_2A500,,auto,
 func_80029CEC,func,,80029CEC,80029CEC,,src/main/tu_2A500,,auto,
 func_80029D00,func,,80029D00,80029D00,,src/main/tu_2A500,,auto,
 func_80029D08,func,,80029D08,80029D08,,src/main/tu_2A500,,auto,
-func_80029D30,func,,80029D30,80029D30,,src/main/tu_2A930,,auto,
-func_80029E3C,func,,80029E3C,80029E3C,,src/main/tu_2A930,,auto,
-func_80029FD4,func,,80029FD4,80029FD4,,src/main/tu_2A930,,auto,
-func_8002A1CC,func,,8002A1CC,8002A1CC,,src/main/tu_2A930,,auto,
-func_8002A3F8,func,,8002A3F8,8002A3F8,,src/main/tu_2A930,,auto,
-func_8002A620,func,,8002A620,8002A620,,src/main/tu_2A930,,auto,
-func_8002A778,func,,8002A778,8002A778,,src/main/tu_2A930,,auto,
-func_8002A8C0,func,,8002A8C0,8002A8C0,,src/main/tu_2A930,,auto,
-func_8002A944,func,,8002A944,8002A944,,src/main/tu_2A930,,auto,
-func_8002A9C8,func,,8002A9C8,8002A9C8,,src/main/tu_2A930,,auto,
-func_8002A9F0,func,,8002A9F0,8002A9F0,,src/main/tu_2A930,,auto,
-func_8002AAF8,func,,8002AAF8,8002AAF8,,src/main/tu_2A930,,auto,
-func_8002AB80,func,,8002AB80,8002AB80,,src/main/tu_2A930,,auto,
+func_80029D30,func,,80029D30,80029D30,,src/main/tu_2A930,,auto,"N64Camera::vfunc11: rebuild stale view/projection, viewProj = view x proj"
+func_80029E3C,func,,80029E3C,80029E3C,,src/main/tu_2A930,,auto,N64Camera::vfunc1: view matrix from the transform's axes and position
+func_80029FD4,func,,80029FD4,80029FD4,,src/main/tu_2A930,,auto,N64Camera::vfunc2: projection (fov or near-plane window) and perspNorm
+func_8002A1CC,func,,8002A1CC,8002A1CC,,src/main/tu_2A930,,auto,N64Camera::vfunc9: world point -> screen (viewProj + viewport)
+func_8002A3F8,func,,8002A3F8,8002A3F8,,src/main/tu_2A930,,auto,viewProj scaled about a point -> Mtx
+func_8002A620,func,,8002A620,8002A620,,src/main/tu_2A930,,auto,N64Camera::vfunc5: set near-plane window (minimum size D_80072BA0/BA4)
+func_8002A778,func,,8002A778,8002A778,,src/main/tu_2A930,,auto,N64Camera::vfunc8: world point -> view space
+func_8002A8C0,func,,8002A8C0,8002A8C0,,src/main/tu_2A930,,auto,N64Camera::vfunc7: copy projection matrix
+func_8002A944,func,,8002A944,8002A944,,src/main/tu_2A930,,auto,N64Camera::vfunc6: copy view matrix
+func_8002A9C8,func,,8002A9C8,8002A9C8,,src/main/tu_2A930,,auto,N64Camera: calls vfunc11 (update)
+func_8002A9F0,func,,8002A9F0,8002A9F0,,src/main/tu_2A930,,auto,N64Camera::vfunc4: set viewport rectangle
+func_8002AAF8,func,,8002AAF8,8002AAF8,,src/main/tu_2A930,,auto,N64Camera: viewport rectangle -> Vp and aspect
+func_8002AB80,func,,8002AB80,8002AB80,,src/main/tu_2A930,,auto,N64Camera: bind to a GolRenderDevice
 _._9N64Camera,func,,8002AC00,8002AC00,,src/main/tu_2A930,,tentative,
 __9N64Camera,func,,8002AC60,8002AC60,,src/main/tu_2A930,,tentative,
-func_8002ACE8,func,,8002ACE8,8002ACE8,,src/main/tu_2A930,,auto,
-func_8002ACF0,func,,8002ACF0,8002ACF0,,src/main/tu_2A930,,auto,
-func_8002ACFC,func,,8002ACFC,8002ACFC,,src/main/tu_2A930,,auto,
-func_8002ADAC,func,,8002ADAC,8002ADAC,,src/main/tu_2A930,,auto,
+func_8002ACE8,func,,8002ACE8,8002ACE8,,src/main/tu_2A930,,auto,N64Camera: &vp
+func_8002ACF0,func,,8002ACF0,8002ACF0,,src/main/tu_2A930,,auto,N64Camera: perspNorm
+func_8002ACFC,func,,8002ACFC,8002ACFC,,src/main/tu_2A930,,auto,N64Camera: viewProj -> Mtx (guMtxF2L)
+func_8002ADAC,func,,8002ADAC,8002ADAC,,src/main/tu_2A930,,auto,N64Camera: set perspNorm
 func_8002ADC0,func,,8002ADC0,8002ADC0,,src/main/tu_2B9C0,,auto,
 func_8002AF2C,func,,8002AF2C,8002AF2C,,src/main/tu_2B9C0,,auto,
 func_8002AF90,func,,8002AF90,8002AF90,,src/main/tu_2B9C0,,auto,
@@ -3418,8 +3419,8 @@ D_80070B74,data,,80070B74,80070C24,,pad/main_80070B74,,auto,linker padding after
 D_80070B80,data,,80070B80,80070C30,,src/main/tu_29290,,auto,
 D_80070B90,data,,80070B90,80070C40,,src/main/tu_29ED0,global,auto,
 D_80070B94,data,,80070B94,80070C44,,pad/main_80070B94,,auto,0x200C zero bytes after tu_29ED0's .data: its padding and an unreferenced 0x2000-byte block (owner unknown)
-D_80072BA0,data,,80072BA0,80072C50,,src/main/tu_2A930,,auto,
-D_80072BA4,data,,80072BA4,80072C54,,src/main/tu_2A930,,auto,
+D_80072BA0,data,,80072BA0,80072C50,,src/main/tu_2A930,,auto,f32 0.015625: N64Camera::vfunc5 minimum window width
+D_80072BA4,data,,80072BA4,80072C54,,src/main/tu_2A930,,auto,f32 0.02083: N64Camera::vfunc5 minimum window height
 D_80072BB0,data,,80072BB0,80072C60,,src/main/tu_2C6A0,,auto,
 D_80072BB4,data,,80072BB4,80072C64,,pad/main_80072BB4,,auto,linker padding after tu_2C6A0's .data
 D_80072BC0,data,,80072BC0,80072C70,,src/main/tu_2C9A0,,auto,
