@@ -1,0 +1,12 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
+800D4090	func_800D4090	960					14	0	start
+800D4450	func_800D4450	44	1	1	-	-	0	0	open
+800D447C	func_800D447C	44	0	0	-	-	0	0	no
+800D44A8	func_800D44A8	44	0	0	-	-	0	0	no
+800D44D4	func_800D44D4	44	0	0	-	-	0	0	no
+800D4500	func_800D4500	44	1	1	-	-	0	0	open
+800D452C	func_800D452C	56	0	0	-	-	0	0	no
+800D4564	func_800D4564	100	0	0	-	-	0	0	no
+800D45C8	func_800D45C8	128	0	0	-	-	0	0	no
+800D4648	func_800D4648	44	0	0	-	-	0	0	no
+800D4674	func_800D4674		0	0	-	-	0	0	no

@@ -22,7 +22,8 @@ Open from phase 1:
 - [ ] Junk pads that do not break the link are still disassembled as code (phase 4 lists them in
   `research/version_map/pads_<ver>.tsv`; phase 5 cuts them; cross-check against paperboy-n64's
   `garbage.py`)
-- [ ] `.ctors`/`.dtors`-like tables at the end of main's `.rodata` (0x6B40–0x6BD0): what are they?
+- [x] `.ctors`/`.dtors`-like tables at the end of main's `.rodata` (0x6B40–0x6BD0): the static
+  constructor/destructor lists (phase 5, `docs/rom_layout.md`)
 - [ ] Vtables in the `.rodata` regions (`{0, fn}` pairs): label them (phase 4/5)
 - [ ] seg2/seg3 roles and names; seg3 `.data` junk vs real data
 - [ ] `D_72C30` (physical address of `D_80072C30`): an atlas row computed from its symbol?
@@ -103,8 +104,15 @@ Open from phase 4:
 - [x] Every junk pad in game `.text` cut as a `pad/` piece; the runs between them are 258 game TUs
   (`src/<seg>/tu_<us rom>`: main 93, seg2 138, seg3 27), status `coarse` (`tools/tu_split.py`,
   `research/tu/*.spec`); both versions agree on every cut
-- [ ] `.rodata`/`.data`/`.bss` per TU (`tools/tu_owner.py`, `tools/sect_split.py`)
-- [ ] Cuts without a pad (an object ending on a 0x10 boundary): `.rodata` evidence (`tools/tu_scan.py`)
+- [x] `.rodata`/`.data`/`.bss` per TU (`tools/tu_owner.py`, `tools/sect_split.py`): 251/135/35
+  pieces per version; `.rodata` is file-local but for 4 vtables; libgcc `.rodata` before libultra's
+- [x] Linker-built constructor/destructor lists found (end of main and seg2 `.rodata`, 0x10 slots):
+  data-only TUs `link/*` (answers the phase 1 question)
+- [ ] Cuts without a pad (an object ending on a 0x10 boundary): semantic review of the 745
+  candidate starts `tools/tu_scan.py` lists (`research/tu/scan/`), with call graphs and strings
+- [ ] libultra/libmus/n_audio/libc `.data`/`.bss` owners from the library objects (phase 6), not
+  from the monotone assignment
+- [ ] `D_800B1700` (seg2's start, used by `boot/entry` and the seg2 loader) as a linker symbol
 
 ## 6. C skeleton
 - [ ] `gen_c.py` for C++ TUs (`.cpp` of `INCLUDE_ASM`); libraries from source/archive; `make progress`

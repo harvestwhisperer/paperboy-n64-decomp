@@ -1,0 +1,6 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
+800FAA70	func_800FAA70	36					1	0	start
+800FAA94	func_800FAA94	52	0	0	shared D_800B8DA0	-	1	0	no
+800FAAC8	func_800FAAC8	28	0	0	-	-	0	0	no
+800FAAE4	func_800FAAE4	28	0	0	-	-	0	0	no
+800FAB00	func_800FAB00		1	1	-	-	0	0	open

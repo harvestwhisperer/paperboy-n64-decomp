@@ -1,0 +1,6 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
+8003B2B0	func_8003B2B0	76					0	0	start
+8003B2FC	func_8003B2FC	164	0	0	-	-	1	1	no
+8003B3A0	func_8003B3A0	12	1	1	align	shared D_800740C0	0	1	ro-no
+8003B3AC	func_8003B3AC	72	0	0	align	-	1	0	no
+8003B3F4	func_8003B3F4		0	0	shared D_80003A08	-	1	0	no

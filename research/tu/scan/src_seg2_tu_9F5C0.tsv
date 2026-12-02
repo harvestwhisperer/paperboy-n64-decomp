@@ -1,0 +1,22 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
+800D71E0	func_800D71E0	8					0	0	start
+800D71E8	func_800D71E8	8	0	0	-	-	0	0	no
+800D71F0	func_800D71F0	36	1	1	-	-	1	0	open
+800D7214	func_800D7214	52	0	0	shared D_800B5968	-	1	0	no
+800D7248	func_800D7248	28	0	0	-	-	0	0	no
+800D7264	func_800D7264	48	0	0	-	-	0	0	no
+800D7294	func_800D7294	132	0	0	-	-	0	0	no
+800D7318	func_800D7318	84	0	0	-	-	0	0	no
+800D736C	func_800D736C	8	0	0	-	-	0	0	no
+800D7374	func_800D7374	8	0	0	-	-	0	0	no
+800D737C	func_800D737C	8	0	0	-	-	0	0	no
+800D7384	func_800D7384	8	0	0	-	-	0	0	no
+800D738C	func_800D738C	8	0	0	-	-	0	0	no
+800D7394	func_800D7394	8	0	0	-	-	0	0	no
+800D739C	func_800D739C	8	0	0	-	-	0	0	no
+800D73A4	func_800D73A4	8	0	0	-	-	0	0	no
+800D73AC	func_800D73AC	8	0	0	-	-	0	0	no
+800D73B4	func_800D73B4	8	0	0	-	-	0	0	no
+800D73BC	func_800D73BC	8	0	0	-	-	0	0	no
+800D73C4	func_800D73C4	8	0	0	-	-	0	0	no
+800D73CC	func_800D73CC		0	0	-	-	0	0	no

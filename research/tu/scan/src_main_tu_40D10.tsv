@@ -1,0 +1,13 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
+80040110	func_80040110	548					1	0	start
+80040334	func_80040334	1300	0	0	shared D_8000432C	-	4	0	no
+80040848	func_80040848	192	0	0	shared D_8000432C	-	1	1	no
+80040908	func_80040908	8	0	0	order	-	0	0	no
+80040910	func_80040910	184	1	1	order	-	0	0	ro-no
+800409C8	func_800409C8	208	0	0	order	-	0	0	no
+80040A98	func_80040A98	20	0	0	order	-	1	0	no
+80040AAC	func_80040AAC	8	0	0	align	-	0	0	no
+80040AB4	func_80040AB4	60	0	0	align	-	0	0	no
+80040AF0	func_80040AF0	32	1	1	align	-	0	0	ro-no
+80040B10	func_80040B10	60	1	1	align	-	1	0	ro-no
+80040B4C	func_80040B4C		0	0	-	-	0	0	no

@@ -1,0 +1,7 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
+80110C40	func_80110C40	1308					5	0	start
+8011115C	func_8011115C	36	0	0	align	-	1	0	no
+80111180	func_80111180	72	1	1	shared D_800BB9E8	-	1	0	ro-no
+801111C8	func_801111C8	172	0	0	-	-	0	0	no
+80111274	func_80111274	8	0	0	-	-	0	0	no
+8011127C	func_8011127C		0	0	-	-	0	0	no

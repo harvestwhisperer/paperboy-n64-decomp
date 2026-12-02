@@ -1,0 +1,8 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
+80108810	func_80108810	2804					20	0	start
+80109304	func_80109304	36	0	0	align	-	1	0	no
+80109328	func_80109328	96	0	0	shared D_800BB328	-	1	0	no
+80109388	func_80109388	36	0	0	shared D_800BB328	-	1	0	no
+801093AC	func_801093AC	72	0	0	shared D_800BB328	-	1	0	no
+801093F4	func_801093F4	92	0	0	-	-	0	0	no
+80109450	func_80109450		1	1	-	-	0	0	open

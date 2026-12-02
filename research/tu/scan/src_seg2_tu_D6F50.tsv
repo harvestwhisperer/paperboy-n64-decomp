@@ -1,0 +1,8 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
+8010EB70	func_8010EB70	36					1	0	start
+8010EB94	func_8010EB94	68	0	0	shared D_800BB7F0	-	1	0	no
+8010EBD8	func_8010EBD8	8	0	0	ok	-	0	0	no
+8010EBE0	func_8010EBE0	296	1	1	ok	-	1	0	open+
+8010ED08	func_8010ED08	36	0	0	ok	-	1	0	no
+8010ED2C	func_8010ED2C	64	0	0	shared D_800BB840	-	1	0	no
+8010ED6C	func_8010ED6C		0	0	-	-	0	0	no

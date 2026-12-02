@@ -1,0 +1,8 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
+8013FEE0	func_8013FEE0	348					0	0	start
+8014003C	func_8014003C	32	0	0	-	-	0	0	no
+8014005C	func_8014005C	124	0	0	-	-	0	0	no
+801400D8	func_801400D8	260	0	0	-	-	2	0	no
+801401DC	func_801401DC	72	0	0	align	-	1	0	no
+80140224	func_80140224	12	0	0	-	-	0	0	no
+80140230	func_80140230		1	1	-	-	0	0	open

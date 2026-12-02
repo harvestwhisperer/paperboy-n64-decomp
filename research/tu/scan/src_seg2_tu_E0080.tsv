@@ -1,0 +1,7 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
+80117CA0	func_80117CA0	8					0	0	start
+80117CA8	func_80117CA8	8	0	0	-	-	0	0	no
+80117CB0	func_80117CB0	72	1	1	-	-	0	0	open
+80117CF8	func_80117CF8	264	0	0	-	-	0	0	no
+80117E00	func_80117E00	36	1	1	-	-	1	0	open
+80117E24	func_80117E24		0	0	shared D_800BC640	-	1	0	no

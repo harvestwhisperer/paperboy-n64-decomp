@@ -124,6 +124,7 @@ main	80000EE0	80000EE0	rodata	+0x0	code:8
 main	80000EE4	80000EE4	rodata	+0x0	code:2	
 main	80000EF0	80000EF0	rodata	+0x0	code:2	
 main	80000FA0	80000FA0	rodata	+0x0	code:4	
+main	80000FE0	80000FE0	rodata	+0x0	data:1	
 main	80000FE8	80000FE8	rodata	+0x0	code:70	
 main	80000FF0	80000FF0	rodata	+0x0	code:2	
 main	80001068	80001068	rodata	+0x0	code:2	
@@ -238,6 +239,7 @@ main	800020F0	800020F0	rodata	+0x0	code:2
 main	800020F8	800020F8	rodata	+0x0	code:4	
 main	80002150	80002150	rodata	+0x0	code:2	
 main	80002158	80002158	rodata	+0x0	code:4	
+main	800021E0	800021E0	rodata	+0x0	data:1	
 main	800021E8	800021E8	rodata	+0x0	code:32	
 main	800021F0	800021F0	rodata	+0x0	code:2	
 main	80002268	80002268	rodata	+0x0	code:2	
@@ -453,7 +455,9 @@ main	800041F0	800041F0	rodata	+0x0	code:4
 main	80004240	80004240	rodata	+0x0	code:2	
 main	80004244	80004244	rodata	+0x0	code:2	
 main	80004248	80004248	rodata	+0x0	code:2	
+main	80004260	80004260	rodata	+0x0	position:1	
 main	80004264	80004264	rodata	+0x0	code:2	
+main	80004320	80004320	rodata	+0x0	data:1	
 main	8000432C	8000432C	rodata	+0x0	code:8	
 main	80004330	80004330	rodata	+0x0	code:2	
 main	80004338	80004338	rodata	+0x0	code:2	
@@ -640,6 +644,7 @@ main	80005BE0	80005BE0	rodata	+0x0	code:2
 main	80005BE8	80005BE8	rodata	+0x0	code:2	
 main	80005BF0	80005BF0	rodata	+0x0	code:2	
 main	80005BF8	80005BF8	rodata	+0x0	code:2	
+main	80005C00	80005C00	rodata	+0x0	position:1	
 main	80005C08	80005C08	rodata	+0x0	code:2	
 main	80005C10	80005C10	rodata	+0x0	code:2	
 main	80005C18	80005C18	rodata	+0x0	code:2	
@@ -823,6 +828,7 @@ main	80076D90	80076E40	data	+0xb0	code:2
 main	800771B0	80077260	data	+0xb0	code:4	
 main	80077460	80077510	data	+0xb0	code:4	
 main	80077520	800775D0	data	+0xb0	data:1	
+main	80077580	80077630	data	+0xb0	position:1	
 main	80077588	80077638	data	+0xb0	code:2	
 main	80077610	800776C0	data	+0xb0	data:1	
 main	80077638	800776E8	data	+0xb0	data:1	
@@ -862,6 +868,7 @@ main	80077AF4	80077BA4	data	+0xb0	code:2
 main	80077B10	80077BC0	data	+0xb0	code:2	
 main	80077B38	80077BE8	data	+0xb0	code:2	
 main	80077B40	80077BF0	data	+0xb0	code:4	
+main	80077B50	80077C00	data	+0xb0	position:1	
 main	80077B54	80077C04	data	+0xb0	code:2	
 main	80077B58	80077C08	data	+0xb0	code:2	
 main	80077B5C	80077C0C	data	+0xb0	code:4	
@@ -1072,6 +1079,7 @@ main	800B1768	800B1818	rodata	+0xb0	code~:2
 main	800B1770	800B1820	rodata	+0xb0	code~:2	
 main	800B1778	800B1828	rodata	+0xb0	code~:2	
 main	800B1780	800B1830	rodata	+0xb0	code~:2	
+main	800B1930		rodata			
 main	800B1938	800B19F0	rodata	+0xb8	code:4	
 main	800B19D8	800B1A98	rodata	+0xc0	code:4	
 main	800B19E4	800B1AA4	rodata	+0xc0	code:4	
@@ -1178,6 +1186,7 @@ main	800B2348	800B2408	rodata	+0xc0	code:2
 main	800B2360	800B2420	rodata	+0xc0	code:2	
 main	800B24E0	800B25A0	rodata	+0xc0	code:2	
 main	800B26A0	800B2760	rodata	+0xc0	data:1	
+main	800B27C0	800B2880	rodata	+0xc0	position:1	
 main	800B27C8	800B2888	rodata	+0xc0	code:2	
 main	800B2808	800B28C8	rodata	+0xc0	code:2	
 main	800B3ED8	800B3F98	rodata	+0xc0	code:2	
@@ -1201,6 +1210,7 @@ main	800B4570	800B4630	rodata	+0xc0	code:2
 main	800B45F0	800B46B0	rodata	+0xc0	code:2	
 main	800B4610	800B46D0	rodata	+0xc0	code:2	
 main	800B4614	800B46D4	rodata	+0xc0	code:2	
+main	800B4620	800B46E0	rodata	+0xc0	position:1	
 main	800B4628	800B46E8	rodata	+0xc0	code:4	
 main	800B4630	800B46F0	rodata	+0xc0	code:4	
 main	800B4638	800B46F8	rodata	+0xc0	code:4	
@@ -1253,6 +1263,7 @@ main	800B4880	800B4940	rodata	+0xc0	code:5
 main	800B4884	800B4944	rodata	+0xc0	code:2	
 main	800B48A8	800B4968	rodata	+0xc0	code:4	
 main	800B48C8	800B4988	rodata	+0xc0	code:2	
+main	800B4910	800B49D0	rodata	+0xc0	position:1	
 main	800B4918	800B49D8	rodata	+0xc0	code:2	
 main	800B4920	800B49E0	rodata	+0xc0	code:8	
 main	800B4924	800B49E4	rodata	+0xc0	code:8	
@@ -1453,6 +1464,7 @@ main	800B55A8	800B5668	rodata	+0xc0	code:2
 main	800B55AC	800B566C	rodata	+0xc0	code:2	
 main	800B55B0	800B5670	rodata	+0xc0	code:2	
 main	800B55B4	800B5674	rodata	+0xc0	code:2	
+main	800B55D0	800B5690	rodata	+0xc0	position:1	
 main	800B55D8	800B5698	rodata	+0xc0	code:4	
 main	800B5610	800B56D0	rodata	+0xc0	code:2	
 main	800B56B8	800B5778	rodata	+0xc0	code:2	
@@ -1469,6 +1481,7 @@ main	800B5714	800B57D4	rodata	+0xc0	code:2
 main	800B5718	800B57D8	rodata	+0xc0	code:2	
 main	800B571C	800B57DC	rodata	+0xc0	code:2	
 main	800B5720	800B57E0	rodata	+0xc0	code:2	
+main	800B5730	800B57F0	rodata	+0xc0	position:1	
 main	800B5738	800B57F8	rodata	+0xc0	code:2	
 main	800B57B8	800B5878	rodata	+0xc0	code:2	
 main	800B57F8	800B58B8	rodata	+0xc0	code:2	
@@ -1476,12 +1489,15 @@ main	800B5880	800B5940	rodata	+0xc0	code:2
 main	800B5910	800B59D0	rodata	+0xc0	code:2	
 main	800B5914	800B59D4	rodata	+0xc0	code:2	
 main	800B5918	800B59D8	rodata	+0xc0	code:2	
+main	800B5960	800B5A20	rodata	+0xc0	position:1	
 main	800B5968	800B5A28	rodata	+0xc0	code:4	
+main	800B5BD0	800B5C90	rodata	+0xc0	position:1	
 main	800B5BD8	800B5C98	rodata	+0xc0	code:2	
 main	800B5BDC	800B5C9C	rodata	+0xc0	code:2	
 main	800B5BE4	800B5CA4	rodata	+0xc0	code:2	
 main	800B5BE8	800B5CA8	rodata	+0xc0	code:2	
 main	800B5BF0	800B5CB0	rodata	+0xc0	code:4	
+main	800B5E60	800B5F20	rodata	+0xc0	position:1	
 main	800B5E68	800B5F28	rodata	+0xc0	code:6	
 main	800B5E70	800B5F30	rodata	+0xc0	code:2	
 main	800B5E78	800B5F38	rodata	+0xc0	code:2	
@@ -1555,11 +1571,13 @@ main	800B60C0	800B6180	rodata	+0xc0	code:2
 main	800B60E0	800B61A0	rodata	+0xc0	code:2	
 main	800B6110	800B61D0	rodata	+0xc0	code:2	
 main	800B612C		rodata			
+main	800B6130	800B61F0	rodata	+0xc0	position:1	
 main	800B6138	800B61F8	rodata	+0xc0	code:4	
 main	800B613C	800B61FC	rodata	+0xc0	code:2	
 main	800B6150	800B6210	rodata	+0xc0	code:2	
 main	800B616C	800B622C	rodata	+0xc0	code:2	
 main	800B6178	800B6238	rodata	+0xc0	code:2	
+main	800B6190	800B6250	rodata	+0xc0	position:1	
 main	800B6198	800B6258	rodata	+0xc0	code:2	
 main	800B61A0	800B6260	rodata	+0xc0	code:2	
 main	800B61A4	800B6264	rodata	+0xc0	code:4	
@@ -1724,6 +1742,7 @@ main	800B68F8	800B69F0	rodata	+0xf8	code~:2
 main	800B6948	800B6A40	rodata	+0xf8	code:2	
 main	800B694C	800B6A44	rodata	+0xf8	code:2	
 main	800B6950	800B6A48	rodata	+0xf8	code:2 code~:2	
+main	800B6990	800B6A80	rodata	+0xf0	position~:1	
 main	800B6998	800B6A88	rodata	+0xf0	code:2	
 main	800B699C	800B6A8C	rodata	+0xf0	code:8	
 main	800B69A8	800B6A98	rodata	+0xf0	code:2	
@@ -1847,6 +1866,7 @@ main	800B6D88	800B6E78	rodata	+0xf0	code:2
 main	800B6D8C	800B6E7C	rodata	+0xf0	code:2	
 main	800B6D90	800B6E80	rodata	+0xf0	code:2	
 main	800B6D94	800B6E84	rodata	+0xf0	code:2	
+main	800B6F50	800B7040	rodata	+0xf0	position:1	
 main	800B6F58	800B7048	rodata	+0xf0	code:16	
 main	800B6F60	800B7050	rodata	+0xf0	code~:2	
 main	800B6F68	800B7058	rodata	+0xf0	code~:4	
@@ -1858,6 +1878,7 @@ main	800B7064	800B715C	rodata	+0xf8	code:2
 main	800B7078	800B7170	rodata	+0xf8	code:2	
 main	800B7090	800B7188	rodata	+0xf8	code:10	
 main	800B7128	800B7220	rodata	+0xf8	code:2	
+main	800B7150	800B7250	rodata	+0x100	position~:1	
 main	800B7158	800B7258	rodata	+0x100	code:4	
 main	800B7160	800B7260	rodata	+0x100	code:2	
 main	800B7164	800B7264	rodata	+0x100	code:2	
@@ -1911,6 +1932,7 @@ main	800B756C	800B766C	rodata	+0x100	code:2
 main	800B7570	800B7670	rodata	+0x100	code:4	
 main	800B77D8	800B78D8	rodata	+0x100	code:2	
 main	800B77DC	800B78DC	rodata	+0x100	code:2	
+main	800B77E0	800B78E0	rodata	+0x100	position:1	
 main	800B77E8	800B78E8	rodata	+0x100	code:4	
 main	800B77F0	800B78F0	rodata	+0x100	code:4	
 main	800B77F8	800B78F8	rodata	+0x100	code:4	
@@ -1937,6 +1959,7 @@ main	800B78A4	800B79A4	rodata	+0x100	code:2
 main	800B78B0	800B79B0	rodata	+0x100	code:4	
 main	800B7B18	800B7C18	rodata	+0x100	code:2	
 main	800B7B1C	800B7C1C	rodata	+0x100	code:2	
+main	800B7B20	800B7C20	rodata	+0x100	position:1	
 main	800B7B28	800B7C28	rodata	+0x100	code:2	
 main	800B7B30	800B7C30	rodata	+0x100	code:2	
 main	800B7B34	800B7C34	rodata	+0x100	code:2	
@@ -1950,6 +1973,7 @@ main	800B7DCC	800B7ECC	rodata	+0x100	code:2
 main	800B7DD0	800B7ED0	rodata	+0x100	code:2	
 main	800B7DD4	800B7ED4	rodata	+0x100	code:2	
 main	800B7DD8	800B7ED8	rodata	+0x100	code:4	
+main	800B8520	800B8620	rodata	+0x100	position:1	
 main	800B8528	800B8628	rodata	+0x100	code:2	
 main	800B8570	800B8670	rodata	+0x100	code:4	
 main	800B8578	800B8678	rodata	+0x100	code:30	
@@ -1957,7 +1981,9 @@ main	800B8580	800B8680	rodata	+0x100	code:2
 main	800B858C	800B868C	rodata	+0x100	code:2	
 main	800B8594	800B8694	rodata	+0x100	code:2	
 main	800B8598	800B8698	rodata	+0x100	code:2	
+main	800B85A0	800B86A0	rodata	+0x100	position:1	
 main	800B85A8	800B86A8	rodata	+0x100	code:4	
+main	800B85E0	800B86E0	rodata	+0x100	position:1	
 main	800B85E4	800B86E4	rodata	+0x100	code:2	
 main	800B85E8	800B86E8	rodata	+0x100	code:2	
 main	800B85EC	800B86EC	rodata	+0x100	code:2	
@@ -2100,6 +2126,7 @@ main	800B9710	800B9810	rodata	+0x100	code:2
 main	800B9720	800B9820	rodata	+0x100	code:4	
 main	800B9900	800B9A00	rodata	+0x100	code:4	
 main	800B9AE0	800B9BE0	rodata	+0x100	code:4	
+main	800B9CD0	800B9DD0	rodata	+0x100	position:1	
 main	800B9CDC	800B9DDC	rodata	+0x100	code:2	
 main	800BA364	800BA464	rodata	+0x100	code:2	
 main	800BA368	800BA468	rodata	+0x100	code:2	
@@ -2410,6 +2437,7 @@ main	800BB9DC	800BBADC	rodata	+0x100	code:2
 main	800BB9E0	800BBAE0	rodata	+0x100	code:2	
 main	800BB9E4	800BBAE4	rodata	+0x100	code:2	
 main	800BB9E8	800BBAE8	rodata	+0x100	code:4	
+main	800BBA20	800BBB20	rodata	+0x100	position:1	
 main	800BBA2C	800BBB2C	rodata	+0x100	code:2	
 main	800BBA38	800BBB38	rodata	+0x100	code:2	
 main	800BBA3C	800BBB3C	rodata	+0x100	code:2	
@@ -2985,6 +3013,7 @@ main	80129EF8	8012A108	rodata	+0x210	code:2
 main	80129F30	8012A140	rodata	+0x210	code:2	
 main	80129F34	8012A144	rodata	+0x210	code:2	
 main	80129F38	8012A148	rodata	+0x210	code:2	
+main	80129F40	8012A150	rodata	+0x210	position:1	
 main	80129F48	8012A158	rodata	+0x210	code:2	
 main	80129F50	8012A160	rodata	+0x210	code:2	
 main	80129F58	8012A168	rodata	+0x210	code:2	
@@ -2993,6 +3022,7 @@ main	80129F60	8012A170	rodata	+0x210	code:4
 main	8012A1C8	8012A3D8	rodata	+0x210	code:2	
 main	8012A1CC	8012A3DC	rodata	+0x210	code:2	
 main	8012A1D0	8012A3E0	rodata	+0x210	code:2	
+main	8012A1E0	8012A3F0	rodata	+0x210	position:1	
 main	8012A1E8	8012A3F8	rodata	+0x210	code:2	
 main	8012A1EC	8012A3FC	rodata	+0x210	code:2	
 main	8012A1F0	8012A400	rodata	+0x210	code:2	
@@ -3007,6 +3037,7 @@ main	8012A478	8012A688	rodata	+0x210	code:2
 main	8012A480	8012A690	rodata	+0x210	code:2	
 main	8012A484	8012A694	rodata	+0x210	code:2	
 main	8012A488	8012A698	rodata	+0x210	code:2	
+main	8012A490	8012A6A0	rodata	+0x210	position:1	
 main	8012A498	8012A6A8	rodata	+0x210	code:2	
 main	8012A49C	8012A6AC	rodata	+0x210	code:2	
 main	8012A4A0	8012A6B0	rodata	+0x210	code:2	
@@ -3026,6 +3057,7 @@ main	8012A4F4	8012A704	rodata	+0x210	code:4
 main	8012A4FC	8012A70C	rodata	+0x210	code:2	
 main	8012A500	8012A710	rodata	+0x210	code:2	
 main	8012A510	8012A720	rodata	+0x210	code:4	
+main	8012A780	8012A990	rodata	+0x210	position:1	
 main	8012A788	8012A998	rodata	+0x210	code:2	
 main	8012A790	8012A9A0	rodata	+0x210	code:4	
 main	8012A794	8012A9A4	rodata	+0x210	code:2	
@@ -3035,6 +3067,7 @@ main	8012A7A8	8012A9B8	rodata	+0x210	code:2
 main	8012A7AC	8012A9BC	rodata	+0x210	code:2	
 main	8012A7B0	8012A9C0	rodata	+0x210	code:2	
 main	8012A7B8	8012A9C8	rodata	+0x210	code:4	
+main	8012AA20	8012AC30	rodata	+0x210	position:1	
 main	8012AA28	8012AC38	rodata	+0x210	code:4	
 main	8012AA30	8012AC40	rodata	+0x210	code:2	
 main	8012AA38	8012AC48	rodata	+0x210	code:8	
@@ -3201,6 +3234,7 @@ main	8012B5DC	8012B7EC	rodata	+0x210	code:2
 main	8012B5E0	8012B7F0	rodata	+0x210	code:2	
 main	8012B5E4	8012B7F4	rodata	+0x210	code:2	
 main	8012B5E8	8012B7F8	rodata	+0x210	code:4	
+main	8012B850	8012BA60	rodata	+0x210	position:1	
 main	8012B858	8012BA68	rodata	+0x210	code:2	
 main	8012B85C	8012BA6C	rodata	+0x210	code:2	
 main	8012B860	8012BA70	rodata	+0x210	code:2	
@@ -3247,6 +3281,7 @@ main	8012BBA0	8012BDB0	rodata	+0x210	code:2
 main	8012BBA4	8012BDB4	rodata	+0x210	code:2	
 main	8012BBA8	8012BDB8	rodata	+0x210	code:2	
 main	8012BBAC	8012BDBC	rodata	+0x210	code:2	
+main	8012BBB0	8012BDC0	rodata	+0x210	position:1	
 main	8012BBB8	8012BDC8	rodata	+0x210	code:2	
 main	8012BBC4	8012BDD4	rodata	+0x210	code:2	
 main	8012BBCC	8012BDDC	rodata	+0x210	code:2	
@@ -3438,6 +3473,7 @@ main	8012C2B0	8012C4C0	rodata	+0x210	code:4
 main	8012C518	8012C728	rodata	+0x210	code:2	
 main	8012C51C	8012C72C	rodata	+0x210	code:2	
 main	8012C520	8012C730	rodata	+0x210	code:2	
+main	8012C530	8012C740	rodata	+0x210	position:1	
 main	8012C538	8012C748	rodata	+0x210	code:4	
 main	8012C7A0	8012C9B0	rodata	+0x210	code:4	
 main	8012C7A8	8012C9B8	rodata	+0x210	code:2	
@@ -3527,7 +3563,6 @@ main	80148360	80148570	data	+0x210	code:6
 main		80003018	rodata		only-pal	
 main		800052DC	rodata		only-pal	
 main		800B1BFC	rodata		only-pal	
-main		800B61F0	rodata		only-pal	
 main		800B6890	rodata		only-pal	
 main		800B6898	rodata		only-pal	
 main		800B68DC	rodata		only-pal	

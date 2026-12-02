@@ -1,0 +1,13 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
+8013F240	func_8013F240	76					0	0	start
+8013F28C	func_8013F28C	76	0	0	-	-	0	0	no
+8013F2D8	func_8013F2D8	92	0	0	-	-	0	0	no
+8013F334	func_8013F334	16	0	0	-	-	0	0	no
+8013F344	func_8013F344	32	0	0	-	-	0	0	no
+8013F364	func_8013F364	92	0	0	-	-	0	0	no
+8013F3C0	func_8013F3C0	16	1	1	-	-	0	0	open
+8013F3D0	func_8013F3D0	36	1	1	-	-	1	0	open
+8013F3F4	func_8013F3F4	52	0	0	shared D_8012C538	-	1	0	no
+8013F428	func_8013F428	28	0	0	-	-	0	0	no
+8013F444	func_8013F444	28	0	0	-	-	0	0	no
+8013F460	func_8013F460		1	1	-	-	0	0	open

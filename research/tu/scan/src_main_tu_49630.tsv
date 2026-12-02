@@ -1,0 +1,36 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
+80048A30	func_80048A30	16					0	1	start
+80048A40	func_80048A40	264	1	1	-	shared D_800768B0	0	0	ro-no
+80048B48	func_80048B48	44	0	0	-	shared D_800768B0	0	1	no
+80048B74	func_80048B74	200	0	0	-	shared D_800768B0	0	2	no
+80048C3C	func_80048C3C	236	0	0	-	shared D_800768B0	0	3	no
+80048D28	func_80048D28	24	0	0	-	shared D_800768D0	0	0	no
+80048D40	func_80048D40	8	1	1	-	shared D_800768D0	0	0	ro-no
+80048D48	func_80048D48	8	0	0	-	shared D_800768D0	0	0	no
+80048D50	func_80048D50	8	1	1	-	shared D_800768D0	0	0	ro-no
+80048D58	func_80048D58	8	0	0	-	shared D_800768D0	0	0	no
+80048D60	func_80048D60	116	1	1	-	shared D_800768D0	0	0	ro-no
+80048DD4	func_80048DD4	44	0	0	-	shared D_800768D0	0	2	no
+80048E00	func_80048E00	72	1	1	-	-	1	0	open
+80048E48	func_80048E48	56	0	0	shared D_80004F90	-	1	0	no
+80048E80	func_80048E80	324	1	1	ok	-	0	0	open+
+80048FC4	func_80048FC4	12	0	0	ok	-	0	0	no
+80048FD0	func_80048FD0	8	1	1	ok	-	0	0	open+
+80048FD8	func_80048FD8	112	0	0	ok	-	0	0	no
+80049048	func_80049048	152	0	0	ok	-	0	0	no
+800490E0	func_800490E0	20	1	1	ok	-	0	0	open+
+800490F4	func_800490F4	64	0	0	ok	-	1	0	no
+80049134	func_80049134	28	0	0	ok	-	0	0	no
+80049150	func_80049150	24	1	1	ok	-	0	0	open+
+80049168	func_80049168	8	0	0	ok	-	0	0	no
+80049170	func_80049170	96	1	1	ok	-	0	0	open+
+800491D0	func_800491D0	20	1	1	ok	-	0	0	open+
+800491E4	func_800491E4	36	0	0	ok	-	0	0	no
+80049208	func_80049208	132	0	0	ok	-	0	0	no
+8004928C	func_8004928C	152	0	0	ok	-	1	0	no
+80049324	func_80049324	140	0	0	shared D_800050C0	-	2	0	no
+800493B0	func_800493B0	12	1	1	-	-	0	0	open
+800493BC	func_800493BC	12	0	0	-	-	0	0	no
+800493C8	func_800493C8	12	0	0	-	-	0	0	no
+800493D4	func_800493D4	12	0	0	-	-	0	0	no
+800493E0	func_800493E0		1	1	-	-	0	0	open

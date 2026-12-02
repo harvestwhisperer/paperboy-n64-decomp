@@ -1,0 +1,11 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
+8002E830	func_8002E830	44					0	0	start
+8002E85C	func_8002E85C	24	0	0	-	-	0	0	no
+8002E874	func_8002E874	12	0	0	-	-	0	1	no
+8002E880	func_8002E880	140	1	1	-	shared D_80072C00	0	0	ro-no
+8002E90C	func_8002E90C	28	0	0	-	shared D_80072C00	0	0	no
+8002E928	func_8002E928	96	0	0	-	shared D_80072C00	0	0	no
+8002E988	func_8002E988	208	0	0	-	shared D_80072C00	2	1	no
+8002EA58	func_8002EA58	72	0	0	order	-	1	0	no
+8002EAA0	func_8002EAA0	56	1	1	shared D_80002BC8	-	1	0	ro-no
+8002EAD8	func_8002EAD8		0	0	-	-	0	0	no

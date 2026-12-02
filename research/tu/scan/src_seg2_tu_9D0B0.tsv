@@ -1,0 +1,25 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
+800D4CD0	func_800D4CD0	208					0	0	start
+800D4DA0	func_800D4DA0	180	1	1	-	-	0	0	open
+800D4E54	func_800D4E54	976	0	0	-	-	1	2	no
+800D5224	func_800D5224	308	0	0	align	-	0	0	no
+800D5358	func_800D5358	784	0	0	align	-	7	0	no
+800D5668	func_800D5668	248	0	0	ok	-	0	0	no
+800D5760	func_800D5760	292	1	1	ok	-	0	0	open+
+800D5884	func_800D5884	80	0	0	ok	-	1	0	no
+800D58D4	func_800D58D4	64	0	0	-	-	0	0	no
+800D5914	func_800D5914	268	0	0	-	-	0	0	no
+800D5A20	func_800D5A20	16	1	1	-	-	0	0	open
+800D5A30	func_800D5A30	100	1	1	-	-	0	0	open
+800D5A94	func_800D5A94	8	0	0	-	-	0	0	no
+800D5A9C	func_800D5A9C	32	0	0	-	-	0	0	no
+800D5ABC	func_800D5ABC	100	0	0	-	-	0	0	no
+800D5B20	func_800D5B20	180	1	1	-	-	0	0	open
+800D5BD4	func_800D5BD4	160	0	0	-	-	0	0	no
+800D5C74	func_800D5C74	200	0	0	-	-	0	0	no
+800D5D3C	func_800D5D3C	124	0	0	-	-	0	0	no
+800D5DB8	func_800D5DB8	76	0	0	-	-	0	0	no
+800D5E04	func_800D5E04	80	0	0	-	-	0	0	no
+800D5E54	func_800D5E54	60	0	0	-	-	0	0	no
+800D5E90	func_800D5E90	36	1	1	-	-	0	0	open
+800D5EB4	func_800D5EB4		0	0	-	-	0	0	no

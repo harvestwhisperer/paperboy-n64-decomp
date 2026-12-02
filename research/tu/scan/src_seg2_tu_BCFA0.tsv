@@ -1,0 +1,19 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
+800F4BC0	func_800F4BC0	392					0	0	start
+800F4D48	func_800F4D48	12	0	0	-	-	0	0	no
+800F4D54	func_800F4D54	100	0	0	-	-	0	0	no
+800F4DB8	func_800F4DB8	184	0	0	-	-	0	0	no
+800F4E70	func_800F4E70	180	1	1	-	-	0	0	open
+800F4F24	func_800F4F24	144	0	0	-	-	0	0	no
+800F4FB4	func_800F4FB4	128	0	0	-	-	0	0	no
+800F5034	func_800F5034	128	0	0	-	-	0	0	no
+800F50B4	func_800F50B4	84	0	0	-	-	0	0	no
+800F5108	func_800F5108	24	0	0	-	-	0	0	no
+800F5120	func_800F5120	164	1	1	-	-	0	0	open
+800F51C4	func_800F51C4	84	0	0	-	-	0	0	no
+800F5218	func_800F5218	60	0	0	-	-	0	0	no
+800F5254	func_800F5254	132	0	0	-	-	0	0	no
+800F52D8	func_800F52D8	32	0	0	-	-	0	0	no
+800F52F8	func_800F52F8	88	0	0	-	-	0	0	no
+800F5350	func_800F5350	44	1	1	-	-	0	0	open
+800F537C	func_800F537C		0	0	-	-	0	0	no

@@ -1,0 +1,8 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
+800C1EC0	func_800C1EC0	696					7	0	start
+800C2178	func_800C2178	28	0	0	ok	-	0	0	no
+800C2194	func_800C2194	112	0	0	ok	-	0	0	no
+800C2204	func_800C2204	8	0	0	ok	-	0	0	no
+800C220C	func_800C220C	188	0	0	ok	-	0	0	no
+800C22C8	func_800C22C8	36	0	0	ok	-	1	0	no
+800C22EC	func_800C22EC		0	0	shared D_800B1E60	-	1	0	no

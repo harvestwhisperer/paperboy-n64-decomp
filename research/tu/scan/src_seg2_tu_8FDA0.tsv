@@ -1,0 +1,30 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
+800C79C0	func_800C79C0	1040					2	0	start
+800C7DD0	func_800C7DD0	624	1	1	-	-	0	0	open
+800C8040	func_800C8040	260	1	1	-	-	0	0	open
+800C8144	func_800C8144	300	0	0	-	-	0	0	no
+800C8270	func_800C8270	288	1	1	-	-	0	0	open
+800C8390	func_800C8390	144	1	1	-	-	0	0	open
+800C8420	func_800C8420	168	1	1	-	-	0	0	open
+800C84C8	func_800C84C8	196	0	0	-	-	0	0	no
+800C858C	func_800C858C	32	0	0	-	-	0	0	no
+800C85AC	func_800C85AC	32	0	0	-	-	0	0	no
+800C85CC	func_800C85CC	176	0	0	-	-	0	0	no
+800C867C	func_800C867C	16	0	0	-	-	0	0	no
+800C868C	func_800C868C	28	0	0	-	-	0	0	no
+800C86A8	func_800C86A8	8	0	0	-	-	0	0	no
+800C86B0	func_800C86B0	24	1	1	-	-	0	0	open
+800C86C8	func_800C86C8	24	0	0	-	-	0	0	no
+800C86E0	func_800C86E0	24	1	1	-	-	0	0	open
+800C86F8	func_800C86F8	8	0	0	-	-	0	0	no
+800C8700	func_800C8700	28	1	1	-	-	0	0	open
+800C871C	func_800C871C	8	0	0	-	-	0	0	no
+800C8724	func_800C8724	36	0	0	-	-	0	0	no
+800C8748	func_800C8748	48	0	0	-	-	0	0	no
+800C8778	func_800C8778	28	0	0	-	-	0	0	no
+800C8794	func_800C8794	8	0	0	-	-	0	0	no
+800C879C	func_800C879C	8	0	0	-	-	0	0	no
+800C87A4	func_800C87A4	8	0	0	-	-	0	0	no
+800C87AC	func_800C87AC	8	0	0	-	-	0	0	no
+800C87B4	func_800C87B4	36	0	0	-	-	0	0	no
+800C87D8	func_800C87D8		0	0	-	-	0	0	no

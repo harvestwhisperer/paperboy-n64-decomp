@@ -1,0 +1,22 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
+80136140	func_80136140	472					7	0	start
+80136318	func_80136318	8	0	0	align	-	0	0	no
+80136320	func_80136320	8	1	1	align	-	0	0	ro-no
+80136328	func_80136328	8	0	0	align	-	0	0	no
+80136330	func_80136330	8	1	1	align	-	0	0	ro-no
+80136338	func_80136338	160	0	0	align	-	4	0	no
+801363D8	func_801363D8	36	0	0	order	-	1	0	no
+801363FC	func_801363FC	52	0	0	shared D_8012A208	-	1	0	no
+80136430	func_80136430	28	1	1	align	-	0	0	ro-no
+8013644C	func_8013644C	144	0	0	align	-	2	0	no
+801364DC	func_801364DC	28	0	0	-	-	0	0	no
+801364F8	func_801364F8	8	0	0	-	-	0	0	no
+80136500	func_80136500	8	1	1	-	-	0	0	open
+80136508	func_80136508	8	0	0	-	-	0	0	no
+80136510	func_80136510	8	1	1	-	-	0	0	open
+80136518	func_80136518	8	0	0	-	-	0	0	no
+80136520	func_80136520	8	1	1	-	-	0	0	open
+80136528	func_80136528	8	0	0	-	-	0	0	no
+80136530	func_80136530	8	1	1	-	-	0	0	open
+80136538	func_80136538	8	0	0	-	-	0	0	no
+80136540	func_80136540		1	1	-	-	0	0	open

@@ -1,0 +1,10 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
+800BE940	func_800BE940	172					0	0	start
+800BE9EC	func_800BE9EC	2940	0	0	-	-	25	8	no
+800BF568	func_800BF568	1292	0	0	order	-	0	0	no
+800BFA74	func_800BFA74	8	0	0	order	-	0	0	no
+800BFA7C	func_800BFA7C	8	0	0	order	-	0	0	no
+800BFA84	func_800BFA84	8	0	0	order	-	0	0	no
+800BFA8C	func_800BFA8C	8	0	0	order	-	0	0	no
+800BFA94	func_800BFA94	44	0	0	order	-	1	0	no
+800BFAC0	func_800BFAC0		1	1	shared D_800B1938	-	1	0	ro-no

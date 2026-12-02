@@ -391,6 +391,8 @@ lib/gcc/src/_op_vnew,lib/gcc,64F20-64F3C,64FD0-64FEC,lib,
 pad/main_8006433C,pad,64F3C-64F40,64FEC-64FF0,split,linker padding: junk bytes
 lib/gcc/src/_op_vdel,lib/gcc,64F40-64F5C,64FF0-6500C,lib,
 pad/main_8006435C,pad,64F5C-64F60,6500C-65010,split,linker padding: junk bytes
+link/main_ctors,link,,,split,"static-constructor list: .ctors of every object, a 0x10 slot each (end of main .rodata)"
+link/main_dtors,link,,,split,"static-destructor list: .dtors of every object, a 0x10 slot each"
 src/seg2/tu_85BC0,coarse,85BC0-86D18,85CC0-86E1C,coarse,pad
 pad/seg2_800BE938,pad,86D18-86D20,86E1C-86E20,split,linker padding: junk bytes
 src/seg2/tu_86D20,coarse,86D20-87EFC,86E20-87FFC,coarse,pad
@@ -667,6 +669,7 @@ src/seg2/tu_ED9F0,coarse,ED9F0-EDB04,EDBF0-EDD04,coarse,pad
 pad/seg2_80125724,pad,EDB04-EDB10,EDD04-EDD10,split,linker padding: junk bytes
 src/seg2/tu_EDB10,coarse,EDB10-EDC58,EDD10-EDE58,coarse,pad
 pad/seg2_80125878,pad,EDC58-EDC60,EDE58-EDE60,split,linker padding: junk bytes
+link/seg2_ctors,link,,,split,"static-constructor list of seg2 (end of seg2 .rodata), run by func_80007D14"
 src/seg3/tu_F5430,coarse,F5430-F5C78,F5640-F5E88,coarse,pad
 pad/seg3_8012D948,pad,F5C78-F5C80,F5E88-F5E90,split,linker padding: junk bytes
 src/seg3/tu_F5C80,coarse,F5C80-F97F8,F5E90-F9A08,coarse,pad

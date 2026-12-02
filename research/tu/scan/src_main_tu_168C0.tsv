@@ -1,0 +1,6 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
+80015CC0	func_80015CC0	32					0	0	start
+80015CE0	func_80015CE0	20	1	1	-	-	0	0	open
+80015CF4	func_80015CF4	44	0	0	-	-	0	0	no
+80015D20	func_80015D20	36	1	1	-	-	0	0	open
+80015D44	func_80015D44		0	0	-	-	1	0	no

@@ -1,0 +1,20 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
+8003B430	func_8003B430	1188					2	0	start
+8003B8D4	func_8003B8D4	1780	0	0	shared D_80003A80	-	9	0	no
+8003BFC8	func_8003BFC8	920	0	0	ok	-	0	0	no
+8003C360	func_8003C360	124	1	1	ok	-	0	0	open+
+8003C3DC	func_8003C3DC	128	0	0	ok	-	0	0	no
+8003C45C	func_8003C45C	128	0	0	ok	-	0	0	no
+8003C4DC	func_8003C4DC	124	0	0	ok	-	0	0	no
+8003C558	func_8003C558	32	0	0	ok	-	0	0	no
+8003C578	func_8003C578	24	0	0	ok	-	0	0	no
+8003C590	func_8003C590	32	1	1	ok	-	0	0	open+
+8003C5B0	func_8003C5B0	32	1	1	ok	-	0	0	open+
+8003C5D0	func_8003C5D0	24	1	1	ok	-	0	0	open+
+8003C5E8	func_8003C5E8	24	0	0	ok	-	0	0	no
+8003C600	func_8003C600	32	1	1	ok	-	0	0	open+
+8003C620	func_8003C620	24	1	1	ok	-	0	0	open+
+8003C638	func_8003C638	16	0	0	ok	-	0	0	no
+8003C648	func_8003C648	16	0	0	ok	-	0	0	no
+8003C658	func_8003C658	72	0	0	ok	-	1	0	no
+8003C6A0	func_8003C6A0		1	1	shared D_80003AD8	-	1	0	ro-no

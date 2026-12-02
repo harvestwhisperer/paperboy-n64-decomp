@@ -1,0 +1,14 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
+8011A050	func_8011A050	308					0	0	start
+8011A184	func_8011A184	28	0	0	-	-	0	0	no
+8011A1A0	func_8011A1A0	28	1	1	-	-	0	0	open
+8011A1BC	func_8011A1BC	28	0	0	-	-	0	0	no
+8011A1D8	func_8011A1D8	28	0	0	-	-	0	0	no
+8011A1F4	func_8011A1F4	32	0	0	-	-	0	0	no
+8011A214	func_8011A214	172	0	0	-	-	0	0	no
+8011A2C0	func_8011A2C0	28	1	1	-	-	0	0	open
+8011A2DC	func_8011A2DC	164	0	0	-	-	0	0	no
+8011A380	func_8011A380	36	1	1	-	-	1	0	open
+8011A3A4	func_8011A3A4	64	0	0	shared D_800BC880	-	1	0	no
+8011A3E4	func_8011A3E4	8	0	0	-	-	0	0	no
+8011A3EC	func_8011A3EC		0	0	-	-	0	0	no

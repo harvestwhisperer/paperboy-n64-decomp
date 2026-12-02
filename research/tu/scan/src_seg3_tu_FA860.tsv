@@ -1,0 +1,23 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
+80132530	func_80132530	212					0	0	start
+80132604	func_80132604	92	0	0	-	-	0	0	no
+80132660	func_80132660	76	1	1	-	-	0	0	open
+801326AC	func_801326AC	64	0	0	-	-	1	0	no
+801326EC	func_801326EC	276	0	0	order	-	1	0	no
+80132800	func_80132800	208	1	1	order	-	0	0	ro-no
+801328D0	func_801328D0	44	1	1	order	-	1	0	ro-no
+801328FC	func_801328FC	60	0	0	order	-	1	0	no
+80132938	func_80132938	12	0	0	ok	-	0	0	no
+80132944	func_80132944	28	0	0	ok	-	0	0	no
+80132960	func_80132960	400	1	1	ok	-	1	0	open+
+80132AF0	func_80132AF0	320	1	1	align	-	0	0	ro-no
+80132C30	func_80132C30	312	1	1	align	-	0	0	ro-no
+80132D68	func_80132D68	88	0	0	align	-	0	0	no
+80132DC0	func_80132DC0	76	1	1	align	-	0	0	ro-no
+80132E0C	func_80132E0C	68	0	0	align	-	0	0	no
+80132E50	func_80132E50	264	1	1	align	-	0	0	ro-no
+80132F58	func_80132F58	272	0	0	align	-	0	0	no
+80133068	func_80133068	92	0	0	align	-	2	0	no
+801330C4	func_801330C4	92	0	0	order	-	2	0	no
+80133120	func_80133120	60	1	1	order	-	1	0	ro-no
+8013315C	func_8013315C		0	0	-	-	0	0	no

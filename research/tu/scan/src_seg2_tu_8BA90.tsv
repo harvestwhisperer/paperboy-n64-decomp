@@ -1,0 +1,15 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
+800C36B0	func_800C36B0	1796					1	0	start
+800C3DB4	func_800C3DB4	124	0	0	align	-	1	0	no
+800C3E30	func_800C3E30	148	1	1	ok	-	1	0	open+
+800C3EC4	func_800C3EC4	100	0	0	align	-	1	0	no
+800C3F28	func_800C3F28	816	0	0	ok	-	0	0	no
+800C4258	func_800C4258	412	0	0	ok	-	0	0	no
+800C43F4	func_800C43F4	460	0	0	ok	-	0	0	no
+800C45C0	func_800C45C0	1620	1	1	ok	-	1	0	open+
+800C4C14	func_800C4C14	280	0	0	ok	-	0	0	no
+800C4D2C	func_800C4D2C	1236	0	0	ok	-	1	0	no
+800C5200	func_800C5200	232	1	1	-	-	0	0	open
+800C52E8	func_800C52E8	244	0	0	-	-	0	0	no
+800C53DC	func_800C53DC	280	0	0	-	-	0	0	no
+800C54F4	func_800C54F4		0	0	-	-	0	0	no

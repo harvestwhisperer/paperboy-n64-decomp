@@ -1,0 +1,18 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
+800C06A0	func_800C06A0	1036					12	2	start
+800C0AAC	func_800C0AAC	876	0	0	shared D_800B1BC4	shared D_801258E0	2	1	no
+800C0E18	func_800C0E18	108	0	0	order	shared D_801258E0	0	0	no
+800C0E84	func_800C0E84	188	0	0	order	shared D_801258E0	0	0	no
+800C0F40	func_800C0F40	208	1	1	order	shared D_801258E0	4	0	ro-no
+800C1010	func_800C1010	132	1	1	ok	shared D_801258E0	1	0	ro-no
+800C1094	func_800C1094	124	0	0	shared D_800B1C40	shared D_801258E0	1	0	no
+800C1110	func_800C1110	16	1	1	ok	shared D_801258E0	0	1	ro-no
+800C1120	func_800C1120	804	1	1	ok	-	6	0	open+
+800C1444	func_800C1444	324	0	0	ok	-	0	0	no
+800C1588	func_800C1588	8	0	0	ok	-	0	0	no
+800C1590	func_800C1590	68	1	1	ok	-	0	0	open+
+800C15D4	func_800C15D4	36	0	0	ok	-	1	0	no
+800C15F8	func_800C15F8	84	0	0	shared D_800B1CB0	-	1	0	no
+800C164C	func_800C164C	8	0	0	-	-	0	0	no
+800C1654	func_800C1654	8	0	0	-	-	0	0	no
+800C165C	func_800C165C		0	0	-	-	0	0	no

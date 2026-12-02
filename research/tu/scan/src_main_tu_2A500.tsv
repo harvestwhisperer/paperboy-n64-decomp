@@ -1,0 +1,12 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
+80029900	func_80029900	492					4	0	start
+80029AEC	func_80029AEC	108	0	0	order	-	0	0	no
+80029B58	func_80029B58	40	0	0	order	-	0	0	no
+80029B80	func_80029B80	36	1	1	order	-	0	0	ro-no
+80029BA4	func_80029BA4	84	0	0	order	-	0	0	no
+80029BF8	func_80029BF8	96	0	0	order	-	1	0	no
+80029C58	func_80029C58	132	0	0	shared D_800025D0	-	1	0	no
+80029CDC	func_80029CDC	16	0	0	-	-	0	0	no
+80029CEC	func_80029CEC	20	0	0	-	-	0	0	no
+80029D00	func_80029D00	8	1	1	-	-	0	0	open
+80029D08	func_80029D08		0	0	-	-	0	0	no

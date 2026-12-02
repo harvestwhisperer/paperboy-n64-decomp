@@ -1,0 +1,6 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
+80140250	func_80140250	524					2	0	start
+8014045C	func_8014045C	164	0	0	-	-	0	0	no
+80140500	func_80140500	124	1	1	-	-	0	0	open
+8014057C	func_8014057C	144	0	0	-	-	0	0	no
+8014060C	func_8014060C		0	0	-	-	0	0	no

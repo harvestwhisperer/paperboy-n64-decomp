@@ -1,0 +1,20 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
+8013F480	func_8013F480	812					2	1	start
+8013F7AC	func_8013F7AC	492	0	0	shared D_8012C7A0	shared D_80148320	4	0	no
+8013F998	func_8013F998	408	0	0	ok	shared D_80148320	0	0	no
+8013FB30	func_8013FB30	160	1	1	ok	shared D_80148320	0	0	ro-no
+8013FBD0	func_8013FBD0	72	1	1	ok	shared D_80148320	0	0	ro-no
+8013FC18	func_8013FC18	72	0	0	ok	shared D_80148320	0	0	no
+8013FC60	func_8013FC60	160	1	1	ok	shared D_80148320	0	0	ro-no
+8013FD00	func_8013FD00	140	1	1	ok	shared D_80148320	1	0	ro-no
+8013FD8C	func_8013FD8C	92	0	0	order	shared D_80148320	1	0	no
+8013FDE8	func_8013FDE8	72	0	0	order	shared D_80148320	1	0	no
+8013FE30	func_8013FE30	60	1	1	shared D_8012C830	shared D_80148320	1	0	ro-no
+8013FE6C	func_8013FE6C	24	0	0	-	shared D_80148320	0	0	no
+8013FE84	func_8013FE84	12	0	0	-	shared D_80148320	0	0	no
+8013FE90	func_8013FE90	8	1	1	-	shared D_80148320	0	0	ro-no
+8013FE98	func_8013FE98	12	0	0	-	shared D_80148320	0	0	no
+8013FEA4	func_8013FEA4	12	0	0	-	shared D_80148320	0	0	no
+8013FEB0	func_8013FEB0	12	1	1	-	shared D_80148320	0	0	ro-no
+8013FEBC	func_8013FEBC	12	0	0	-	shared D_80148320	0	0	no
+8013FEC8	func_8013FEC8		0	0	-	shared D_80148320	0	1	no

@@ -1,0 +1,70 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
+80122970	func_80122970	572					0	0	start
+80122BAC	func_80122BAC	316	0	0	-	-	1	0	no
+80122CE8	func_80122CE8	12	0	0	order	-	0	1	no
+80122CF4	func_80122CF4	108	0	0	order	shared D_801295C0	0	0	no
+80122D60	func_80122D60	124	1	1	order	shared D_801295C0	0	0	ro-no
+80122DDC	func_80122DDC	52	0	0	order	shared D_801295C0	0	0	no
+80122E10	func_80122E10	124	1	1	order	shared D_801295C0	0	0	ro-no
+80122E8C	func_80122E8C	52	0	0	order	shared D_801295C0	0	0	no
+80122EC0	func_80122EC0	140	1	1	order	shared D_801295C0	0	0	ro-no
+80122F4C	func_80122F4C	52	0	0	order	shared D_801295C0	0	0	no
+80122F80	func_80122F80	136	1	1	order	shared D_801295C0	1	0	ro-no
+80123008	func_80123008	52	0	0	order	shared D_801295C0	0	0	no
+8012303C	func_8012303C	52	0	0	order	shared D_801295C0	0	0	no
+80123070	func_80123070	52	1	1	order	shared D_801295C0	0	0	ro-no
+801230A4	func_801230A4	52	0	0	order	shared D_801295C0	0	0	no
+801230D8	func_801230D8	124	0	0	order	shared D_801295C0	0	0	no
+80123154	func_80123154	56	0	0	order	shared D_801295C0	1	0	no
+8012318C	func_8012318C	68	0	0	order	shared D_801295C0	0	0	no
+801231D0	func_801231D0	148	1	1	order	shared D_801295C0	2	1	ro-no
+80123264	func_80123264	80	0	0	order	ok	1	0	no
+801232B4	func_801232B4	80	0	0	shared D_800BD268	ok	2	0	no
+80123304	func_80123304	24	0	0	ok	ok	0	0	no
+8012331C	func_8012331C	12	0	0	ok	ok	0	0	no
+80123328	func_80123328	12	0	0	ok	ok	0	0	no
+80123334	func_80123334	12	0	0	ok	ok	0	0	no
+80123340	func_80123340	436	1	1	ok	ok	4	1	open+
+801234F4	func_801234F4	352	0	0	ok	shared D_801295D0	1	0	no
+80123654	func_80123654	528	0	0	align	shared D_801295D0	1	0	no
+80123864	func_80123864	68	0	0	align	shared D_801295D0	0	0	no
+801238A8	func_801238A8	64	0	0	align	shared D_801295D0	0	0	no
+801238E8	func_801238E8	800	0	0	align	shared D_801295D0	0	0	no
+80123C08	func_80123C08	1172	0	0	align	shared D_801295D0	3	0	no
+8012409C	func_8012409C	252	0	0	align	shared D_801295D0	0	0	no
+80124198	func_80124198	12	0	0	align	shared D_801295D0	0	1	no
+801241A4	func_801241A4	188	0	0	align	-	0	0	no
+80124260	func_80124260	136	1	1	align	-	0	0	ro-no
+801242E8	func_801242E8	96	0	0	align	-	0	0	no
+80124348	func_80124348	60	0	0	align	-	0	0	no
+80124384	func_80124384	304	0	0	align	-	2	0	no
+801244B4	func_801244B4	272	0	0	align	-	3	0	no
+801245C4	func_801245C4	80	0	0	ok	-	0	0	no
+80124614	func_80124614	76	0	0	ok	-	0	0	no
+80124660	func_80124660	236	1	1	ok	-	0	0	open+
+8012474C	func_8012474C	124	0	0	ok	-	0	0	no
+801247C8	func_801247C8	68	0	0	ok	-	0	0	no
+8012480C	func_8012480C	52	0	0	ok	-	0	0	no
+80124840	func_80124840	380	1	1	ok	-	3	0	open+
+801249BC	func_801249BC	332	0	0	ok	-	0	0	no
+80124B08	func_80124B08	592	0	0	ok	-	0	0	no
+80124D58	func_80124D58	272	0	0	ok	-	0	0	no
+80124E68	func_80124E68	8	0	0	ok	-	0	0	no
+80124E70	func_80124E70	8	1	1	ok	-	0	0	open+
+80124E78	func_80124E78	8	0	0	ok	-	0	0	no
+80124E80	func_80124E80	8	1	1	ok	-	0	0	open+
+80124E88	func_80124E88	8	0	0	ok	-	0	0	no
+80124E90	func_80124E90	156	1	1	ok	-	0	0	open+
+80124F2C	func_80124F2C	156	0	0	ok	-	0	0	no
+80124FC8	func_80124FC8	44	0	0	ok	-	0	0	no
+80124FF4	func_80124FF4	108	0	0	ok	-	0	0	no
+80125060	func_80125060	72	1	1	ok	-	1	0	open+
+801250A8	func_801250A8	64	0	0	shared D_800BD420	-	1	0	no
+801250E8	func_801250E8	28	0	0	-	-	0	0	no
+80125104	func_80125104	8	0	0	-	-	0	0	no
+8012510C	func_8012510C	12	0	0	-	-	0	0	no
+80125118	func_80125118	12	0	0	-	-	0	0	no
+80125124	func_80125124	28	0	0	-	-	0	0	no
+80125140	func_80125140	12	1	1	-	-	0	0	open
+8012514C	func_8012514C	36	0	0	-	-	0	0	no
+80125170	func_80125170		1	1	-	-	0	0	open

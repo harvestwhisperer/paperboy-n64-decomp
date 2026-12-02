@@ -1,0 +1,23 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
+800456D0	func_800456D0	8					0	0	start
+800456D8	func_800456D8	8	0	0	-	-	0	0	no
+800456E0	func_800456E0	8	1	1	-	-	0	0	open
+800456E8	func_800456E8	8	0	0	-	-	0	0	no
+800456F0	func_800456F0	48	1	1	-	-	1	0	open
+80045720	func_80045720	28	1	1	shared D_800048D0	-	1	0	ro-no
+8004573C	func_8004573C	8	0	0	ok	-	0	0	no
+80045744	func_80045744	12	0	0	ok	-	0	0	no
+80045750	func_80045750	12	1	1	ok	-	0	0	open+
+8004575C	func_8004575C	12	0	0	ok	-	0	0	no
+80045768	func_80045768	12	0	0	ok	-	0	0	no
+80045774	func_80045774	12	0	0	ok	-	0	0	no
+80045780	func_80045780	12	1	1	ok	-	0	0	open+
+8004578C	func_8004578C	12	0	0	ok	-	0	0	no
+80045798	func_80045798	20	0	0	ok	-	0	0	no
+800457AC	func_800457AC	12	0	0	ok	-	0	0	no
+800457B8	func_800457B8	8	0	0	ok	-	0	0	no
+800457C0	func_800457C0	108	1	1	ok	-	0	0	open+
+8004582C	func_8004582C	256	0	0	ok	-	0	0	no
+8004592C	func_8004592C	8	0	0	ok	-	0	0	no
+80045934	func_80045934	8	0	0	ok	-	0	0	no
+8004593C	func_8004593C		0	0	ok	-	1	0	no

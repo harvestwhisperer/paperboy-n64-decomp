@@ -1,0 +1,17 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
+800459A0	func_800459A0	632					2	0	start
+80045C18	func_80045C18	132	0	0	order	-	0	0	no
+80045C9C	func_80045C9C	20	0	0	order	-	0	0	no
+80045CB0	func_80045CB0	40	1	1	order	-	0	0	ro-no
+80045CD8	func_80045CD8	8	0	0	order	-	0	0	no
+80045CE0	func_80045CE0	92	1	1	order	-	0	0	ro-no
+80045D3C	func_80045D3C	80	0	0	order	-	0	0	no
+80045D8C	func_80045D8C	96	0	0	order	-	0	0	no
+80045DEC	func_80045DEC	100	0	0	order	-	0	0	no
+80045E50	func_80045E50	92	1	1	order	-	1	0	ro-no
+80045EAC	func_80045EAC	36	0	0	shared D_800049C8	-	1	0	no
+80045ED0	func_80045ED0	12	1	1	-	-	0	0	open
+80045EDC	func_80045EDC	12	0	0	-	-	0	0	no
+80045EE8	func_80045EE8	36	0	0	-	-	0	0	no
+80045F0C	func_80045F0C	12	0	0	-	-	0	0	no
+80045F18	func_80045F18		0	0	-	-	0	0	no

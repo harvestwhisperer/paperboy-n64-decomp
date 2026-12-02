@@ -1,0 +1,18 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
+8003AB20	func_8003AB20	588					2	0	start
+8003AD6C	func_8003AD6C	64	0	0	align	-	0	0	no
+8003ADAC	func_8003ADAC	48	0	0	align	-	0	0	no
+8003ADDC	func_8003ADDC	48	0	0	align	-	0	0	no
+8003AE0C	func_8003AE0C	88	0	0	align	-	0	0	no
+8003AE64	func_8003AE64	220	0	0	align	-	1	0	no
+8003AF40	func_8003AF40	68	1	1	ok	-	1	0	open+
+8003AF84	func_8003AF84	28	0	0	ok	-	0	0	no
+8003AFA0	func_8003AFA0	420	1	1	ok	-	1	0	open+
+8003B144	func_8003B144	112	0	0	align	-	0	0	no
+8003B1B4	func_8003B1B4	12	0	0	align	-	0	0	no
+8003B1C0	func_8003B1C0	60	1	1	align	-	0	0	ro-no
+8003B1FC	func_8003B1FC	72	0	0	align	-	1	0	no
+8003B244	func_8003B244	64	0	0	shared D_80003978	-	1	0	no
+8003B284	func_8003B284	16	0	0	-	-	0	0	no
+8003B294	func_8003B294	12	0	0	-	-	0	0	no
+8003B2A0	func_8003B2A0		1	1	-	-	0	0	open

@@ -86,6 +86,48 @@ words too, including code addresses: a vtable's last `{0, fn}` slot can be follo
 `{0, 0x8011951C}` (a return address) in the pad. Pointers into `.text` are trusted only where a
 function can start.
 
+## Game-code TUs
+
+Every junk pad in `.text` is an object boundary (inside an object, functions are contiguous), so
+`tools/tu_split.py` cuts game code at every pad: 258 TUs (main 93, seg2 138, seg3 27), the same
+cuts in `us` and `pal`, named `src/<seg>/tu_<us .text rom>` (the original file names are unknown;
+the segment folders are navigation only). An object that ends exactly on a 0x10 boundary leaves no
+pad, so some TUs still hold several objects (status `coarse`). `tools/tu_scan.py` lists, per TU,
+the function starts where a cut is possible: 0x10-aligned in both versions and agreeing with
+`.rodata`/`.data` order (`research/tu/scan/`; 245 starts have section evidence on both sides, 499
+none). Those need a semantic review.
+
+The static-constructor functions (below) are no help: SN does not put them at the end of their
+object (half are followed by a misaligned function).
+
+## Sections per TU
+
+Each segment's `.rodata`, `.data` and `.bss` are in object order, like `.text`.
+`tools/tu_owner.py` gives every label an owner TU (references, then a monotone assignment in .text
+order that changes TU only at a 16-aligned address, `research/tu/owners.tsv`), and
+`tools/sect_split.py` writes one piece per TU into every config.
+
+- `.rodata` is file-local: of 2752 referenced labels, 2737 are used by their owner alone. The 15
+  used from another TU are vtables that a constructor elsewhere stores (`D_80003278`, three in
+  seg2, ...), libultra tables shared by two objects (`__osRcpImTable`-like `D_80005980`, cosf/sinf),
+  and the load addresses of seg2 (`D_800B1700`, = the end of main's `.bss`) and seg3
+  (`D_80129690`).
+- libgcc's `.rodata` (three copies of a 256-byte table, 0x80005680) precedes libultra's, though
+  libgcc's `.text` follows libultra's.
+- `.data`/`.bss` labels used by several TUs (globals; libultra's shared state) get the owner the
+  monotone assignment picks. libultra's real owners come from the archive in phase 6.
+- Object pieces of `.rodata`/`.data` are padded to 0x10 like `.text` (with zeros or junk).
+
+## Constructor and destructor lists
+
+The end of main's `.rodata` holds the linker-built static-constructor list (0x80005F40) and
+destructor list (0x80005F90, up to `.text`): every object with static objects contributes one
+function pointer in a 0x10-byte slot (the rest is junk padding). `func_8001005C`/`func_80010000`
+walk them with a stride of 0x10, skipping zero entries: 5 constructors, 4 destructors, each pair
+in one TU and in TU order. seg2's list is 0x800BD7D0 (one entry, `func_800CD398`), run by
+`func_80007D14` after seg2 is loaded; seg3 has none. They are data-only TUs `link/main_ctors`,
+`link/main_dtors`, `link/seg2_ctors`.
+
 ## Linker-defined symbols
 
 Code builds four ROM offsets with `%hi/%lo`; they are splat's segment symbols (atlas kind

@@ -1,0 +1,6 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
+801164E0	func_801164E0	28					0	0	start
+801164FC	func_801164FC	28	0	0	-	-	0	0	no
+80116518	func_80116518	36	0	0	-	-	1	0	no
+8011653C	func_8011653C	52	0	0	shared D_800BC4E0	-	1	0	no
+80116570	func_80116570		1	1	-	-	0	0	open

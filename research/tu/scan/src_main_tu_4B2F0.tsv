@@ -1,0 +1,11 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
+8004A6F0	func_8004A6F0	128					0	0	start
+8004A770	func_8004A770	340	1	1	-	-	0	0	open
+8004A8C4	func_8004A8C4	392	0	0	-	-	0	0	no
+8004AA4C	func_8004AA4C	44	0	0	-	-	0	0	no
+8004AA78	func_8004AA78	32	0	0	-	-	0	0	no
+8004AA98	func_8004AA98	60	0	0	-	-	0	0	no
+8004AAD4	func_8004AAD4	28	0	0	-	-	0	0	no
+8004AAF0	func_8004AAF0	136	1	1	-	-	0	0	open
+8004AB78	func_8004AB78	44	0	0	-	-	0	0	no
+8004ABA4	func_8004ABA4		0	0	-	-	0	0	no

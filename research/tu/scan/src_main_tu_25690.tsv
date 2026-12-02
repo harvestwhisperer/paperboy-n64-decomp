@@ -1,0 +1,11 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
+80024A90	func_80024A90	384					2	0	start
+80024C10	func_80024C10	12	1	1	shared D_80001E50	-	0	1	ro-no
+80024C1C	func_80024C1C	100	0	0	shared D_80001E50	shared D_80070B30	0	0	no
+80024C80	func_80024C80	284	1	1	shared D_80001E50	shared D_80070B30	0	0	ro-no
+80024D9C	func_80024D9C	56	0	0	shared D_80001E50	shared D_80070B30	0	0	no
+80024DD4	func_80024DD4	136	0	0	shared D_80001E50	shared D_80070B30	1	1	no
+80024E5C	func_80024E5C	80	0	0	align	-	1	0	no
+80024EAC	func_80024EAC	28	0	0	shared D_80001E78	-	1	0	no
+80024EC8	func_80024EC8	12	0	0	-	-	0	0	no
+80024ED4	func_80024ED4		0	0	-	-	0	0	no

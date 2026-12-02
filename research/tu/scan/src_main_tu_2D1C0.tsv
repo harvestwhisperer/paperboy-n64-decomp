@@ -1,0 +1,10 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
+8002C5C0	func_8002C5C0	440					2	0	start
+8002C778	func_8002C778	836	0	0	order	-	0	0	no
+8002CABC	func_8002CABC	540	0	0	order	-	0	0	no
+8002CCD8	func_8002CCD8	160	0	0	order	-	0	0	no
+8002CD78	func_8002CD78	328	0	0	order	-	0	0	no
+8002CEC0	func_8002CEC0	32	1	1	order	-	0	0	ro-no
+8002CEE0	func_8002CEE0	160	1	1	order	-	0	0	ro-no
+8002CF80	func_8002CF80	72	1	1	order	-	1	0	ro-no
+8002CFC8	func_8002CFC8		0	0	shared D_80002A08	-	1	0	no
