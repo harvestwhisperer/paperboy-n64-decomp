@@ -30,6 +30,7 @@ class Unk_80003EC0;
 class Unk_80003BF8;
 class Unk_80003E38;
 class Unk_80000830;
+class Unk_800029A8;
 
 class Unk_8000C780; // func_80039420 (src/main/tu_39890.h) still returns this; it is an Unk_800025D0
 
@@ -122,7 +123,7 @@ class Unk_80000BF8 {
     virtual void vfunc11() = 0;
     virtual void vfunc12() = 0;
     virtual void vfunc13() = 0;
-    virtual void vfunc14() = 0;
+    virtual Unk_800029A8* vfunc14() = 0;
     virtual void vfunc15() = 0;
     virtual void vfunc16() = 0;
     virtual void vfunc17() = 0;
@@ -135,7 +136,7 @@ class Unk_80000BF8 {
     virtual void vfunc24() = 0;
     virtual void vfunc25() = 0;
     virtual void vfunc26() = 0;
-    virtual void vfunc27() = 0;
+    virtual void vfunc27(Unk_800029A8* fonts) = 0;
 };
 
 // The N64 platform: its draw state and a factory for the platform's objects (camera, render
@@ -158,7 +159,7 @@ class Unk_80003278 : public Unk_80000BF8 {
     virtual void vfunc11() asm("func_80039038");
     virtual void vfunc12() asm("func_80038FC8");
     virtual void vfunc13() asm("func_80038F64");
-    virtual void vfunc14() asm("func_80038F00");
+    virtual Unk_800029A8* vfunc14() asm("func_80038F00");
     virtual void vfunc15() asm("func_80038ED0");
     virtual void vfunc16() asm("func_80038EA0");
     virtual void vfunc17() asm("func_80038E70");
@@ -171,7 +172,7 @@ class Unk_80003278 : public Unk_80000BF8 {
     virtual void vfunc24() asm("func_80038D20");
     virtual void vfunc25() asm("func_80038CFC");
     virtual void vfunc26() asm("func_80038CCC");
-    virtual void vfunc27() asm("func_80038C9C");
+    virtual void vfunc27(Unk_800029A8* fonts) asm("func_80038C9C");
 };
 SIZE_ASSERT(Unk_80003278, 0xD048);
 

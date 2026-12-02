@@ -3,6 +3,8 @@
 #include "types/app.h"
 #include "types/game.h"
 #include "types/heap.h"
+#include "types/unk_800B1B40.h"
+#include "types/unk_800BFF2C.h"
 #include "src/main/tu_4BF70.h"
 #include "src/main/tu_7FE0.h"
 #include "src/main/tu_8DA0.h"
@@ -23,10 +25,10 @@ void func_800BFF50(GameSubContext* self) {
     s32 state;
     s32 var_s0;
     N64ControllerSystem* controllers;
-    Unk_800BFF50* child;
+    Unk_800B1B40* child;
     Unk_80000B78* app;
 
-    D_801295E0 = func_800BFF2C(operator new(0xC));
+    D_801295E0 = new Unk_800BFF2C;
     if (self->func_80008C68() == 7) {
         app = D_8006AB04->unk48;
         controllers = app->vfunc13();
@@ -85,7 +87,7 @@ void func_800BFF50(GameSubContext* self) {
         child->state = state;
     }
     D_801295E0->child = child;
-    func_800BFE5C(D_801295E0, self);
+    D_801295E0->func_800BFE5C(self);
     if (child != NULL) {
         child->vfunc3();
     }
@@ -96,12 +98,12 @@ void func_800BFF50(GameSubContext* self) {
     }
     osViBlack(0);
 #endif
-    func_800BFE30(D_801295E0);
+    D_801295E0->func_800BFE30();
     if (child != NULL) {
         child->vfunc4();
-        child->vfunc2(3);
+        delete child;
     }
-    func_800BFDC0(D_801295E0);
+    D_801295E0->func_800BFDC0();
     if (D_801295E0 != NULL) {
         func_800BFF00(D_801295E0, 3);
     }

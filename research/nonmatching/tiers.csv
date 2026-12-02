@@ -88,3 +88,7 @@ func_80039164,src/main/tu_39890,1,"code matches; the TU emits the vtable only on
 func_80039420,src/main/tu_39890,1,"code matches; it is the key function, so defining it emits the vtable (still a stub)"
 _._12Unk_80003140,src/main/tu_38440,1,"code matches; compiled, it becomes the key function and the vtable (INCLUDE_RODATA) is emitted twice: needs the TU's emission order"
 __12Unk_80003140,src/main/tu_38440,1,code matches; parked with the destructor
+func_800C05F0,src/seg2/tu_885D0,1,"matches; waits for its name (_._12Unk_800B1B40) and the vtable's (_vt.12Unk_800B1B40)"
+func_800C0628,src/seg2/tu_885D0,1,"matches; waits for the vtable's name (_vt.12Unk_800B1B40)"
+func_800BFF00,src/seg2/tu_881A0,1,"matches; waits for its name (_._12Unk_800BFF2C)"
+func_800BFD78,src/seg2/tu_87F60,1,"matches; waits for its name (_._12Unk_800BFDA4)"

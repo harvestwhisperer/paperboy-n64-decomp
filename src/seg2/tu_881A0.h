@@ -2,13 +2,10 @@
 #define SRC_SEG2_TU_881A0_H
 
 #include "common.h"
-#include "types/game.h"
+#include "types/unk_800BFF2C.h"
 
 extern "C" {
-Unk_800BFF2C* func_800BFF2C(void*);
-void func_800BFDC0(Unk_800BFF2C*);
-void func_800BFE30(Unk_800BFF2C*);
-void func_800BFE5C(Unk_800BFF2C*, GameSubContext*);
+extern Unk_800BFF2C* D_801258C0;
 void func_800BFF00(Unk_800BFF2C*, s32);
 }
 
