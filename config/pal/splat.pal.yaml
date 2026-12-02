@@ -949,6 +949,7 @@ segments:
       - [0x7DBA0, .rodata, src/seg2/tu_9D0B0]
       - [0x7DBD0, .rodata, src/seg2/tu_9E2B0]
       - [0x7DC90, .rodata, src/seg2/tu_9E530]
+      - [0x7DDE8, rodatabin, pad/seg2_800B5948]
       - [0x7DE00, .rodata, src/seg2/tu_9F5C0]
       - [0x7E070, .rodata, src/seg2/tu_9F7C0]
       - [0x7E300, .rodata, src/seg2/tu_9FDA0]
