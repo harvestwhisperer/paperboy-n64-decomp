@@ -74,7 +74,7 @@ C_ASFLAGS := -EB -march=vr4300 -mtune=vr4300 -G0 --no-pad-sections -I. -Iinclude
 # Every object the splat-generated linker script links (asm, bins in any subdirectory).
 O_FILES := $(sort $(shell grep -oE '$(BUILD_DIR)/[^ ()]+\.o' $(LD_SCRIPT) 2>/dev/null))
 
-.PHONY: all split verify progress clean distclean all-versions atlas lint print-cpp print-cxxcpp print-cflags print-c-asflags
+.PHONY: all split verify progress clean distclean all-versions atlas lint check-nm print-cpp print-cxxcpp print-cflags print-c-asflags
 .DEFAULT_GOAL := all
 
 all: verify
@@ -151,6 +151,15 @@ print-c-asflags:
 # matched-code report for VERSION (tools/progress.py builds and verifies it first)
 progress:
 	@$(PYTHON) tools/progress.py $(VERSION)
+
+# NON_MATCHING drafts: compile every source that has them with -DNON_MATCHING (objects are not
+# linked; the ROM check covers the matching build)
+check-nm:
+	@set -e; n=0; for f in $$(grep -rlE '^#if(def| defined\(?)NON_MATCHING' src lib --include='*.c' --include='*.cpp'); do \
+	    case $$f in *.cpp) pp="$(CXX_CPPFLAGS)"; cc="$(CC1PL)";; *) pp="$(C_CPPFLAGS)"; cc="$(CC1)";; esac; \
+	    o=build/$(VERSION)-nm/$${f%.*}; mkdir -p $$(dirname $$o); \
+	    $(CPP) $$pp -DNON_MATCHING -o $$o.i $$f; $$cc $(CFLAGS) $$o.i -o $$o.s; n=$$((n+1)); \
+	done; echo "check-nm: $$n file(s) with NON_MATCHING drafts compile ($(VERSION))"
 
 atlas:
 	$(PYTHON) tools/atlas/atlas.py gen

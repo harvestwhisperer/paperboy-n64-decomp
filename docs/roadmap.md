@@ -211,4 +211,12 @@ Open from phase 6:
   class's vtable and destructor) ported from paperboy-n64, matching in every version; C++ is
   preprocessed with line markers (`#pragma interface` scope); `obj_fit --apply` fills every
   version
+- [x] Worker setup: `tools/setup/worktree.sh` (a worktree links the ROMs, SN kits and ultralib
+  from the main checkout), `make check-nm` (compiles `NON_MATCHING` drafts),
+  `docs/nonmatching.md` and `research/nonmatching/tiers.csv`, TU notes template
+  (`research/decomp/README.md`); `atlas.py lint` fails on stale generated symbol files
+- [ ] Pass 1: port paperboy-n64's ~1,200 matched functions (7 workers,
+  `research/decomp/pass1.md`)
+- [ ] m2c context for C++ (class bodies as C structs) before the first pass on code paperboy-n64
+  did not write
 

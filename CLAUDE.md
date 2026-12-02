@@ -118,6 +118,10 @@ ROMs (`baserom.z64` = `us`, `baserom.pal.z64`) sit in the repo root, untracked. 
 
 ## Subagents and parallel sessions
 
+Workers build in git worktrees: `sh tools/setup/worktree.sh` links the untracked inputs (ROMs,
+`tools/sn`, ultralib) from the main checkout; commit only changed paths, never the links. Pass
+plans and briefs: `research/decomp/pass<N>.md`.
+
 Brief every worker with: the TU(s) it owns, "read `CLAUDE.md` and `atlas/README.md` first", and
 that it may add new atlas rows/types but must **report, not make**, renames or changes to existing
 class/struct layouts. The coordinating session applies those, then runs

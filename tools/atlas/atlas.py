@@ -103,8 +103,11 @@ def splat_rows(rows: list[dict], ver: str) -> list[dict]:
     return [r for r in rows if r[ver] and not (r["kind"] == "const" and (r["seg"], int(r[ver], 16)) in labelled)]
 
 
-def cmd_gen() -> int:
+def cmd_gen(check: bool = False) -> int:
+    """Write every version's symbol_addrs.txt and const_syms.ld; with check, write nothing and
+    return the number of files that differ from what gen would write."""
     rows = read_csv(SYMBOLS, SYM_FIELDS)
+    stale = 0
     for ver in VERSIONS:
         out = ROOT / "config" / ver / "symbol_addrs.txt"
         lines = [
@@ -135,11 +138,17 @@ def cmd_gen() -> int:
                 suffix = f" // {' '.join(attrs)}" if attrs else ""
                 lines.append(f"{r['name']} = 0x{int(r[ver], 16):08X};{suffix}")
                 n += 1
-        out.write_text("\n".join(lines) + "\n")
-        print(f"wrote {out.relative_to(ROOT)} ({n} symbols)")
-        out = ROOT / "config" / ver / "const_syms.ld"
-        out.write_text(const_syms(rows, ver))
-    return 0
+        for out, text in ((out, "\n".join(lines) + "\n"),
+                          (ROOT / "config" / ver / "const_syms.ld", const_syms(rows, ver))):
+            if check:
+                if not out.exists() or out.read_text() != text:
+                    print(f"{out.relative_to(ROOT)} is out of date: run tools/atlas/atlas.py gen")
+                    stale += 1
+                continue
+            out.write_text(text)
+            if out.name == "symbol_addrs.txt":
+                print(f"wrote {out.relative_to(ROOT)} ({n} symbols)")
+    return stale
 
 
 def const_syms(rows: list[dict], ver: str) -> str:
@@ -254,6 +263,8 @@ def cmd_lint() -> int:
 
     for w in warns:
         print("warn:", w)
+    if cmd_gen(check=True):
+        errs.append("generated symbol files are out of date (tools/atlas/atlas.py gen)")
     for e in errs:
         print("error:", e)
     print(f"lint: {len(errs)} error(s), {len(warns)} warning(s), {len(rows)} symbols")
