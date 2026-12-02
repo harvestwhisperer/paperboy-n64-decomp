@@ -183,3 +183,29 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - Once a callee is defined before its callers (as reverse inline order requires), the compiler
   inlines it one level by itself; paperboy-n64 sometimes wrote that level out by hand
   (`tu_2B9C0`: `vfunc1`, `func_8002B1D0` around the recursive `func_8002B3B0`).
+- A `static const char x[] = "."` becomes a string literal (`$LC`), placed where first used. A
+  `const char x[1] = { 0 }` defined after the functions (extern in the header) lands after
+  every literal, with `RODATA_JUNK` after it; a static or `""`-initialised one does not
+  (`tu_DD50`: `"."` before `D_80000CE4`).
+- Products later scaled by one factor: write `x * y * t` in each local; `xy = x * y; ...;
+  xy *= t` schedules the multiplies differently (`func_8000F9D8`, `func_8000E884`).
+- A float literal duplicated in the ROM pool (two copies of 1.0, 1/3) means an inlined helper:
+  its constants are copied fresh into the caller's pool where it is called (`atanf`).
+- A vector helper inlined from a pointer argument loads through a register copy of the address
+  (`addiu $s0, $sp, 0x10`); writing the code in place does not (`func_8000ED38`, with
+  `static inline` copies of `vec3_normalize` and scale/dot helpers).
+- A 1-bit signed bitfield is tested `sll 1; bltz`; an unsigned one `srl; andi` (`Unk_8004A6AC`).
+- `(u32)sym - 0x80000000` keeps the subtraction at run time (`addu` with `lui 0x8000`), reusing
+  the address register; `OS_K0_TO_PHYSICAL(sym)` folds it into the relocation
+  (`func_8000FF88`).
+- `x[i] = -1; i--;` reuses the -1 for the decrement; `x[i--] = -1` does not (`func_8004B390`).
+- A loop inlined from another function keeps its test at the top (`j` back, induction
+  variables still reduced); the same `for` in an inline helper written here is rotated
+  (`func_800081A0`, open).
+- A class whose vptr is at 0 with data after it derives from an interface (pure virtuals only,
+  no destructor: else its destructor stores the base vtable, `Unk_800050C0`).
+- An in-class inline constructor/destructor of a class is inlined into derived constructors in
+  other TUs; the ROM calls `__12Unk_800051A0`: such bodies belong `inline` in the class's own
+  `.cpp`, not in its header (`tu_49D50`).
+- `.lcomm`/`.comm` objects of 16 bytes or more are 16-aligned by ASN64 (`tu_109C0`'s statics);
+  `tools/modern-asn64` does so now.
