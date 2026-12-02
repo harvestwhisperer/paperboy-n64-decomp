@@ -5993,7 +5993,7 @@ __umoddi3 = 0x80063E20; // type:func
 __builtin_vec_new = 0x80064320; // type:func
 __builtin_vec_delete = 0x80064340; // type:func
 
-// ---- .rodata (3016) ----
+// ---- .rodata (3017) ----
 D_80000460 = 0x80000460;
 D_80000470 = 0x80000470;
 D_80000478 = 0x80000478;
@@ -6737,6 +6737,7 @@ D_800B1AF0 = 0x800B1AF0;
 D_800B1B00 = 0x800B1B00;
 D_800B1B0C = 0x800B1B0C;
 jtbl_800B1B20 = 0x800B1B20;
+D_800B1B3C = 0x800B1B3C;
 D_800B1B40 = 0x800B1B40;
 D_800B1B90 = 0x800B1B90;
 D_800B1B98 = 0x800B1B98;
@@ -9413,7 +9414,7 @@ D_80148340 = 0x80148340;
 D_80148350 = 0x80148350;
 D_80148360 = 0x80148360;
 
-// ---- .bss: static (57) ----
+// ---- .bss: static (58) ----
 plr_player = 0x800AE890; // size:0x14
 max_channels = 0x800AE8A4; // size:0x4
 mus_voices = 0x800AE8A8; // size:0x4
@@ -9471,6 +9472,7 @@ viEventBuf = 0x800B1468; // size:0x14
 viRetraceMsg = 0x800B1480; // size:0x18
 viCounterMsg = 0x800B1498; // size:0x18
 __MotorDataBuf = 0x800B14B0; // size:0x100
+D_801295E0 = 0x801295E0;
 
 // ---- .bss: common (global) (25) ----
 D_80078EE0 = 0x80078EE0;
@@ -9542,7 +9544,7 @@ D_800AE880 = 0x800AE880;
 D_800AE8F8 = 0x800AE8F8;
 D_800AE928 = 0x800AE928;
 D_800AE978 = 0x800AE978;
-D_801295E0 = 0x801295E0;
+D_801295E4 = 0x801295E4;
 D_801295F0 = 0x801295F0;
 D_80129600 = 0x80129600;
 D_80129610 = 0x80129610;

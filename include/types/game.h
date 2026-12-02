@@ -181,6 +181,26 @@ struct Unk_800CB950 {
     }
 };
 
+// A game state object (title, level, ...) func_800BFF50 creates for the state it enters
+// (paperboy-n64 `Obj`); only seen through this interface.
+class Unk_800BFF50 {
+  public:
+    /* 0x00 */ char pad0[0x8];
+    /* 0x08 */ s32 state;
+    /* 0x0C */ // vtable
+
+    virtual void vfunc1();
+    virtual void vfunc2(s32 arg);
+    virtual void vfunc3();
+    virtual void vfunc4();
+};
+
+// The 0xC-byte object func_800BFF50 creates each state change (paperboy-n64 `SceneNode`).
+struct Unk_800BFF2C {
+    /* 0x00 */ char pad0[0x8];
+    /* 0x08 */ Unk_800BFF50* child;
+};
+
 // Three words GameSubContext clears together (twice: 0x18C, 0x1A4).
 struct GameSubContext_Sub {
     /* 0x0 */ u32 unk0;

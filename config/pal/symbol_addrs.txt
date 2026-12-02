@@ -9426,7 +9426,7 @@ D_80148340 = 0x80148550;
 D_80148350 = 0x80148560;
 D_80148360 = 0x80148570;
 
-// ---- .bss: static (57) ----
+// ---- .bss: static (58) ----
 plr_player = 0x800AE940; // size:0x14
 max_channels = 0x800AE954; // size:0x4
 mus_voices = 0x800AE958; // size:0x4
@@ -9484,6 +9484,7 @@ viEventBuf = 0x800B1518; // size:0x14
 viRetraceMsg = 0x800B1530; // size:0x18
 viCounterMsg = 0x800B1548; // size:0x18
 __MotorDataBuf = 0x800B1560; // size:0x100
+D_801295E0 = 0x801297F0;
 
 // ---- .bss: common (global) (25) ----
 D_80078EE0 = 0x80078F90;
@@ -9555,7 +9556,7 @@ D_800AE880 = 0x800AE930;
 D_800AE8F8 = 0x800AE9A8;
 D_800AE928 = 0x800AE9D8;
 D_800AE978 = 0x800AEA28;
-D_801295E0 = 0x801297F0;
+D_801295E4 = 0x801297F4;
 D_801295F0 = 0x80129800;
 D_80129600 = 0x80129810;
 D_80129610 = 0x80129820;

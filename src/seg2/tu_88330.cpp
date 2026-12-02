@@ -1,3 +1,108 @@
 #include "common.h"
+#include "PR/os.h"
+#include "types/app.h"
+#include "types/game.h"
+#include "types/heap.h"
+#include "src/main/tu_4BF70.h"
+#include "src/main/tu_7FE0.h"
+#include "src/main/tu_8DA0.h"
+#include "src/seg2/tu_86D20.h"
+#include "src/seg2/tu_881A0.h"
+#include "src/seg2/tu_88330.h"
+#include "src/seg2/tu_885D0.h"
+#include "src/seg2/tu_88A80.h"
+#include "src/seg2/tu_89500.h"
+#include "src/seg2/tu_89A50.h"
+#include "src/seg2/tu_89D80.h"
+#include "src/seg2/tu_8A2A0.h"
+#include "src/seg2/tu_8A720.h"
 
-INCLUDE_ASM("src/seg2/tu_88330", func_800BFF50);
+static Unk_800BFF2C* D_801295E0;
+
+void func_800BFF50(GameSubContext* self) {
+    s32 state;
+    s32 var_s0;
+    N64ControllerSystem* controllers;
+    Unk_800BFF50* child;
+    Unk_80000B78* app;
+
+    D_801295E0 = func_800BFF2C(operator new(0xC));
+    if (self->func_80008C68() == 7) {
+        app = D_8006AB04->unk48;
+        controllers = app->vfunc13();
+        if (self->unkC == 0) {
+            var_s0 = 0;
+            if (func_800C02F4() == 0 && self->unk10 == 0) {
+                var_s0 = (u32)controllers->count > 0U;
+            }
+            if (var_s0 != 0) {
+#if defined(VERSION_PAL)
+                if (osTvType != 1 && osTvType != 2) {
+#else
+                if (osTvType != 0) {
+#endif
+                    self->func_80008C80(1);
+                    if (self->unk5B4 == 0) {
+                        self->func_80008C80(6);
+                    }
+                    if (self->unk11C == 0) {
+                        self->func_80008C80(5);
+                    }
+                } else {
+                    self->unk8 = 1;
+                }
+            } else {
+                self->unk8 = 1;
+            }
+        }
+    }
+    self->func_80008C58();
+    D_800768F0.initHeap(D_8006AAE4);
+    child = NULL;
+    state = self->func_80008C74();
+    switch (state) {
+        case 5:
+            child = func_800C15F8(operator new(0x28));
+            break;
+        case 4:
+            child = func_800C1944(operator new(0x24));
+            break;
+        case 3:
+            child = func_800C26D4(operator new(0x28));
+            break;
+        case 1:
+            child = func_800C1E60(operator new(0x28));
+            break;
+        case 7:
+            child = func_800C22EC(operator new(0x24));
+            break;
+        case 6:
+            child = func_800C1094(operator new(0x238));
+            break;
+    }
+    D_8006AB10->func_800090BC();
+    if (child != NULL) {
+        child->state = state;
+    }
+    D_801295E0->child = child;
+    func_800BFE5C(D_801295E0, self);
+    if (child != NULL) {
+        child->vfunc3();
+    }
+    func_800081A0(D_80125894);
+#if defined(VERSION_PAL)
+    if (osTvType == 0) {
+        osViSetYScale(0.833f);
+    }
+    osViBlack(0);
+#endif
+    func_800BFE30(D_801295E0);
+    if (child != NULL) {
+        child->vfunc4();
+        child->vfunc2(3);
+    }
+    func_800BFDC0(D_801295E0);
+    if (D_801295E0 != NULL) {
+        func_800BFF00(D_801295E0, 3);
+    }
+}

@@ -1289,7 +1289,8 @@ segments:
       - [0xF1BA0, data, src/seg2/tu_E7550]
       - [0xF1BB0, data, src/seg2/tu_EAD50]
       - [0xF1BC0, data, src/seg2/tu_EB720]
-      - { start: 0xF1BD0, type: bss, vram: 0x801297F0, name: src/seg2/tu_88330 }
+      - { start: 0xF1BD0, type: .bss, vram: 0x801297F0, name: src/seg2/tu_88330 }
+      - { start: 0xF1BD0, type: bss, vram: 0x801297F4, name: pad/seg2_801295E4 }
       - { start: 0xF1BD0, type: bss, vram: 0x80129800, name: src/seg2/tu_A2C70 }
       - { start: 0xF1BD0, type: bss, vram: 0x80129810, name: src/seg2/tu_C2F00 }
       - { start: 0xF1BD0, type: bss, vram: 0x80129830, name: src/seg2/tu_CA860 }
