@@ -58,6 +58,18 @@ only by splat's boundaries in `pal`, a junk tail word and a split made by a junk
   class's data members; destructors take a `__in_chrg`-style second argument (2 = destroy, 3 =
   destroy and free); calls on objects of statically known type are devirtualized.
 
+- Asm labels work on methods and constructors (`void f() asm("func_8000C660");`): the
+  definition, every call and the vtable slots use the label. A destructor cannot carry one
+  (`no ~X() member function declared`). The atlas uses this to keep placeholder names for
+  unnamed methods (`atlas/README.md`).
+- A vtable is `_vt.<class>` in `.rodata`, 8-byte aligned: an empty first entry, then one
+  `{delta, index; function}` entry per virtual in declaration order (`tu_D260`: twelve empty
+  virtuals, laid out in reverse ROM order). It is emitted with the class's first non-inline
+  virtual. To confirm with the first such TU: a class whose virtuals are all inline or defined
+  elsewhere seems to get a local copy of its vtable, plus out-of-line copies of its inline
+  virtuals, in each TU that constructs it (`tu_D2C0`'s `D_80000AE0` with `func_8000CB14`; the
+  "inline tail" copies in many TUs).
+
 ## Pipeline
 
 `cpp -x c++` (C: `-x c`) → `wibo tools/sn/gcc-2.8.1-sn/cc1pln64.exe -quiet -G0 -O2` (C:

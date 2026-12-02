@@ -2,19 +2,19 @@
 # rodata: 1 labels 800009F0-80000A60
 # table D_800005F8 (tu_7FE0, 13 ptrs): func_8000C6B8 func_8000C6B0 func_8000C6A8 func_8000C6A0 func_8000C698 func_8000C690 func_8000C688 func_8000C680 func_8000C678 func_8000C670 func_8000C668 func_8000C660  + elsewhere tu_7FE0:1
 # table D_80000680 (tu_8E30, 18 ptrs): func_8000C6B8 func_8000C6B0 func_8000C6A8 func_8000C6A0 func_8000C698 func_8000C690 func_8000C688 func_8000C680 func_8000C678 func_8000C670 func_8000C668 func_8000C660  + elsewhere tu_109C0:5 tu_8E30:1
-# table D_800009F0 (tu_D260, 12 ptrs): func_8000C6B8 func_8000C6B0 func_8000C6A8 func_8000C6A0 func_8000C698 func_8000C690 func_8000C688 func_8000C680 func_8000C678 func_8000C670 func_8000C668 func_8000C660
+# table _vt.12Unk_800009F0 (tu_D260, 12 ptrs): func_8000C6B8 func_8000C6B0 func_8000C6A8 func_8000C6A0 func_8000C698 func_8000C690 func_8000C688 func_8000C680 func_8000C678 func_8000C670 func_8000C668 func_8000C660
 # table D_800015D0 (tu_1AA60, 9 ptrs): func_8000C6A0  + elsewhere tu_109C0:5 tu_1AA60:3
 # table D_800B1938 (tu_86D20, 18 ptrs): func_8000C6B8 func_8000C6B0 func_8000C6A8 func_8000C6A0 func_8000C698 func_8000C690 func_8000C688 func_8000C680 func_8000C678 func_8000C670 func_8000C668 func_8000C660  + elsewhere tu_85BC0:3 tu_86D20:3
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_8000C660 | 8000C660 | 0x8 | - | - | tbl:D_800005F8 tbl:D_80000680 tbl:D_800009F0 tbl:D_800B1938 | - | - | 0 | - | - | -
-no | func_8000C668 | 8000C668 | 0x8 | - | - | tbl:D_800005F8 tbl:D_80000680 tbl:D_800009F0 tbl:D_800B1938 | - | - | 0 | - | - | -
-open ro:- da:- | func_8000C670 | 8000C670 | 0x8 | - | - | tbl:D_800005F8 tbl:D_80000680 tbl:D_800009F0 tbl:D_800B1938 | - | - | 0 | - | - | -
-no | func_8000C678 | 8000C678 | 0x8 | - | - | tbl:D_800005F8 tbl:D_80000680 tbl:D_800009F0 tbl:D_800B1938 | - | - | 0 | - | - | -
-open ro:- da:- | func_8000C680 | 8000C680 | 0x8 | - | - | tbl:D_800005F8 tbl:D_80000680 tbl:D_800009F0 tbl:D_800B1938 | - | - | 0 | - | - | -
-no | func_8000C688 | 8000C688 | 0x8 | - | - | tbl:D_800005F8 tbl:D_80000680 tbl:D_800009F0 tbl:D_800B1938 | - | - | 0 | - | - | -
-open ro:- da:- | func_8000C690 | 8000C690 | 0x8 | - | - | tbl:D_800005F8 tbl:D_80000680 tbl:D_800009F0 tbl:D_800B1938 | - | - | 0 | - | - | -
-no | func_8000C698 | 8000C698 | 0x8 | - | - | tbl:D_800005F8 tbl:D_80000680 tbl:D_800009F0 tbl:D_800B1938 | - | - | 0 | - | - | -
-open ro:- da:- | func_8000C6A0 | 8000C6A0 | 0x8 | - | - | tbl:D_800005F8 tbl:D_80000680 tbl:D_800009F0 tbl:D_800015D0 tbl:D_800B1938 | - | - | 0 | - | - | -
-no | func_8000C6A8 | 8000C6A8 | 0x8 | - | - | tbl:D_800005F8 tbl:D_80000680 tbl:D_800009F0 tbl:D_800B1938 | - | - | 0 | - | - | -
-open ro:- da:- | func_8000C6B0 | 8000C6B0 | 0x8 | - | - | tbl:D_800005F8 tbl:D_80000680 tbl:D_800009F0 tbl:D_800B1938 | - | - | 0 | - | - | -
-no | func_8000C6B8 | 8000C6B8 | 0x8 | - | - | tbl:D_800005F8 tbl:D_80000680 tbl:D_800009F0 tbl:D_800B1938 | - | - | 0 | - | - | -
+START | func_8000C660 | 8000C660 | 0x8 | - | - | tbl:D_800005F8 tbl:D_80000680 tbl:_vt.12Unk_800009F0 tbl:D_800B1938 | - | - | 0 | - | - | -
+no | func_8000C668 | 8000C668 | 0x8 | - | - | tbl:D_800005F8 tbl:D_80000680 tbl:_vt.12Unk_800009F0 tbl:D_800B1938 | - | - | 0 | - | - | -
+open ro:- da:- | func_8000C670 | 8000C670 | 0x8 | - | - | tbl:D_800005F8 tbl:D_80000680 tbl:_vt.12Unk_800009F0 tbl:D_800B1938 | - | - | 0 | - | - | -
+no | func_8000C678 | 8000C678 | 0x8 | - | - | tbl:D_800005F8 tbl:D_80000680 tbl:_vt.12Unk_800009F0 tbl:D_800B1938 | - | - | 0 | - | - | -
+open ro:- da:- | func_8000C680 | 8000C680 | 0x8 | - | - | tbl:D_800005F8 tbl:D_80000680 tbl:_vt.12Unk_800009F0 tbl:D_800B1938 | - | - | 0 | - | - | -
+no | func_8000C688 | 8000C688 | 0x8 | - | - | tbl:D_800005F8 tbl:D_80000680 tbl:_vt.12Unk_800009F0 tbl:D_800B1938 | - | - | 0 | - | - | -
+open ro:- da:- | func_8000C690 | 8000C690 | 0x8 | - | - | tbl:D_800005F8 tbl:D_80000680 tbl:_vt.12Unk_800009F0 tbl:D_800B1938 | - | - | 0 | - | - | -
+no | func_8000C698 | 8000C698 | 0x8 | - | - | tbl:D_800005F8 tbl:D_80000680 tbl:_vt.12Unk_800009F0 tbl:D_800B1938 | - | - | 0 | - | - | -
+open ro:- da:- | func_8000C6A0 | 8000C6A0 | 0x8 | - | - | tbl:D_800005F8 tbl:D_80000680 tbl:_vt.12Unk_800009F0 tbl:D_800015D0 tbl:D_800B1938 | - | - | 0 | - | - | -
+no | func_8000C6A8 | 8000C6A8 | 0x8 | - | - | tbl:D_800005F8 tbl:D_80000680 tbl:_vt.12Unk_800009F0 tbl:D_800B1938 | - | - | 0 | - | - | -
+open ro:- da:- | func_8000C6B0 | 8000C6B0 | 0x8 | - | - | tbl:D_800005F8 tbl:D_80000680 tbl:_vt.12Unk_800009F0 tbl:D_800B1938 | - | - | 0 | - | - | -
+no | func_8000C6B8 | 8000C6B8 | 0x8 | - | - | tbl:D_800005F8 tbl:D_80000680 tbl:_vt.12Unk_800009F0 tbl:D_800B1938 | - | - | 0 | - | - | -

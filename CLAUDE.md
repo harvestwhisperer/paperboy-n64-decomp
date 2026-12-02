@@ -83,6 +83,11 @@ ROMs (`baserom.z64` = `us`, `baserom.pal.z64`) sit in the repo root, untracked. 
 - Library TUs built from source (`lib/<lib>/src/*.c`, no `INCLUDE_ASM`) take every section from
   their objects: `tools/lib_syms.py check` places them from the ROM's relocations, `apply` names
   the atlas and adds the `pad/` pieces after them; then `tools/sect_split.py`.
+- C++ placeholders: unknown classes are `Unk_<vtable vram>`; an unnamed method keeps its atlas
+  name through an asm label (`virtual void func_8000C660() asm("func_8000C660");`); ctor, dtor
+  and vtable take mangled names with the class name (`atlas/README.md`). When a compiled
+  section ends before its config piece (a vtable or literal after which the linker left junk),
+  `tools/obj_fit.py --apply` adds the `pad/` row; then `tools/sect_split.py`.
 - Each game TU is a `cpp` subsegment: `src/<seg>/tu_<rom>.cpp` of `INCLUDE_ASM`/`INCLUDE_RODATA`
   stubs from `tools/gen_c.py` (never hand-edit a stub-only file; it is regenerated). After a cut:
   `make split` both versions, `tools/gen_c.py`, split again (asm moves to `nonmatchings/`).

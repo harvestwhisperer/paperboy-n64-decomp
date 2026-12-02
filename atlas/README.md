@@ -89,7 +89,14 @@ Columns: `name,kind,seg,us,pal,size,tu,scope,status,notes`
 - Present only in pal: `func_pal_<vram>`, `D_pal_<vram>`, `jtbl_pal_<vram>`. The version tag
   prevents collisions with a different us symbol at the same address.
 - A placeholder stays a placeholder when the code turns out to be a C++ method: the mangled name
-  comes with the class and method names, and both need evidence.
+  comes with the class and method names, and both need evidence. The C++ declares such a method
+  with an asm label that keeps the atlas name, and uses the placeholder as its identifier:
+  `virtual void func_8000C660() asm("func_8000C660");`, defined as
+  `void Unk_800009F0::func_8000C660() {}` (cc1pln64 honours asm labels on methods and in the
+  vtables it emits). Constructors and destructors take their mangled names with the class's
+  name (`__12Unk_800009F0`, `_._12Unk_800009F0`; a destructor cannot carry an asm label), and
+  so does the vtable (`_vt.12Unk_800009F0`). `atlas.py rename` keeps such names `auto`.
+  Once a method is named, its row takes the mangled name and the asm label goes.
 ### Descriptive names
 
 - Library code, and game code taken from a library or SDK sample: the library's own spelling

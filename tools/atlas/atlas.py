@@ -301,7 +301,8 @@ def journal(items: list[tuple[str, str, str]]) -> None:
 
 
 def cmd_rename(items: list[tuple[str, str, str, str]]) -> int:
-    """items: (old, new, status, why). status '' keeps lib/named/tentative and turns auto into named."""
+    """items: (old, new, status, why). status '' keeps lib/named/tentative and turns auto into named,
+    except for a name built on a placeholder class (`_vt.12Unk_800009F0`), which stays auto."""
     rows = read_csv(SYMBOLS, SYM_FIELDS)
     by_name = {r["name"]: r for r in rows}
     for old, new, status, _ in items:
@@ -322,7 +323,7 @@ def cmd_rename(items: list[tuple[str, str, str, str]]) -> int:
         by_name[new] = r
         if status:
             r["status"] = status
-        elif r["status"] == "auto":
+        elif r["status"] == "auto" and not re.search(r"\dUnk_[0-9A-F]{8}", new):
             r["status"] = "named"
     write_csv(SYMBOLS, SYM_FIELDS, sorted(rows, key=sort_key))
     journal([(o, n, why) for o, n, _, why in items])

@@ -188,3 +188,4 @@ date,old,new,reason
 2026-12-01,D_80078EC0,osClockRate,library object symbol (tools/lib_syms.py)
 2026-12-01,func_80063088,createSpeedParam,library object symbol (tools/lib_syms.py)
 2026-12-01,D_800B16F0,__osFinalrom,library object symbol (tools/lib_syms.py)
+2026-12-01,D_800009F0,_vt.12Unk_800009F0,vtable of the class whose methods are func_8000C660…func_8000C6B8 (compiled in tu_D260)

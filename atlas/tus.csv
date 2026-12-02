@@ -818,3 +818,4 @@ lib/libultra/commons/seteventmesg,lib/libultra,,,lib,commons the linker allocate
 lib/libultra/commons/siacs,lib/libultra,,,lib,commons the linker allocated after siacs's .bss
 lib/libultra/commons/timerintr,lib/libultra,,,lib,commons the linker allocated after timerintr's .bss
 pad/main_80005E48,pad,,,split,linker padding after a library object's data
+pad/main_80000A58,pad,,,split,linker padding after tu_D260's .rodata

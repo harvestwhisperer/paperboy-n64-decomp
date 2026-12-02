@@ -163,7 +163,7 @@ Open from phase 5:
   `lib_syms check` also compares `.text` and the `.rodata`/`.data` bytes, places unaddressed
   sections in link order and reports junk after an object's `.text` (one pad, `pad/main_8000BD48`)
 - [x] `tu_D260` cut at `func_8000C6C0` (`research/tu/phase6_cuts.spec`): its 12 stub methods
-  have their own vtable `D_800009F0` (after `n_synthesizer`'s `.rodata`, which the asm piece had
+  have their own vtable `_vt.12Unk_800009F0` (after `n_synthesizer`'s `.rodata`, which the asm piece had
   swallowed) and junk after it; `tu_owner.py`: a table whose slots are all one TU's (a base
   class's own vtable) goes with that TU, and library labels are pinned in the assignment
 - [x] `data_map.py` refuses an ELF whose ROM doesn't match (its symbol addresses would be wrong)
@@ -182,11 +182,20 @@ Snapshot at the end of phase 6 (`tools/progress.py`, both versions): 10.3% of co
 libmus/n_audio/libgcc from source 3.8%) and the boot stub; game code 0% (321 TUs, all asm); libc asm.
 
 Open from phase 6:
-- [ ] First real C++ TU (phase 7): `.rdata` → `.rodata`, the modern-asn64 switches
-  (`--keep-commons`, `--bss-align4`), and a C++ `.data`/`.bss` from the object end to end
-- [ ] `gen_c.py --check` recognizes C definitions only: teach it `Class::method(` (and mangled
-  atlas names) before the first C++ function is written
+- [x] First real C++ TU (phase 7): `tu_D260`, its vtable compiled into `.rodata` (modern-asn64
+  maps `.rdata`), the junk after it a `pad/` piece (`tools/obj_fit.py`)
+- [ ] The modern-asn64 switches (`--keep-commons`, `--bss-align4`) and a C++ `.data`/`.bss` from
+  the object end to end (the first TU that defines its data in C)
+- [x] `gen_c.py --check` recognizes `Class::method(` definitions, placeholder methods with asm
+  labels, and mangled atlas names (ctor, dtor, method, vtable)
 - [ ] libc `.data`/`.bss` owners come from the assignment until libc is C
 - [ ] Still open from phase 5: `D_800740B0`, the cosine table in `D_8006B5E0`, `D_80148214`,
   `D_80129690`, `D_800B1700` as a linker symbol; from phase 3: the 0x60 zero bytes
   `pad/main_80062E00`
+
+## 7. Decompilation passes
+- [x] C++ conventions: unknown classes `Unk_<vtable vram>`; unnamed methods keep `func_<vram>`
+  through asm labels; ctor/dtor/vtable mangled with the class name (`atlas/README.md`)
+- [x] First C++ TU matching in every version: `tu_D260` (12 empty virtuals and their vtable)
+- [x] `tools/obj_fit.py`: a compiled section that ends before its piece gets a `pad/` row
+

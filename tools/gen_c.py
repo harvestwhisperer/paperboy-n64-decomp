@@ -127,6 +127,71 @@ def c_only_rodata(tu: str, label: str, defined: set[str], vers: list[str]) -> bo
     return bool(users) and users <= defined
 
 
+# a definition: `[static] type name(...) {` (C), `type Class::name(...) {` (C++, incl. ctor/dtor)
+DEF = re.compile(r"^(?:static[ \t]+)?(?:[\w][\w \t\*&]*?[ \t\*&])?((?:\w+::)*~?\w+)[ \t]*\([^;{}]*\)\s*(?:const\s*)?\{", re.M)
+CLASS = re.compile(r"(Q\d|\d+)")
+
+
+def mangled_class(m: str) -> tuple[str, str] | None:
+    """The class of a GCC 2.x mangled class name at the start of m (`12Unk_800009F0...` or
+    `Q23Foo3Bar...`), as `Foo::Bar`, and the rest of m."""
+    if m.startswith("Q") and len(m) > 1 and m[1].isdigit():
+        k, rest, parts = int(m[1]), m[2:], []
+        for _ in range(k):
+            n = re.match(r"\d+", rest)
+            if not n:
+                return None
+            ln = int(n[0])
+            parts.append(rest[len(n[0]):len(n[0]) + ln])
+            rest = rest[len(n[0]) + ln:]
+        return "::".join(parts), rest
+    n = re.match(r"\d+", m)
+    if not n:
+        return None
+    ln = int(n[0])
+    return m[len(n[0]):len(n[0]) + ln], m[len(n[0]) + ln:]
+
+
+def source_name(name: str) -> str | None:
+    """How a C++ linker name is written where it is defined: `Class::Class`, `Class::~Class`,
+    `Class::Method`, `Function`; `Class::` for a vtable (`_vt.<class>`, emitted with the class's
+    first non-inline virtual). None for a plain C name."""
+    if name.startswith("_vt."):
+        c = mangled_class(name[4:])
+        return c and f"{c[0]}::"
+    if name.startswith("_._"):
+        c = mangled_class(name[3:])
+        return c and f"{c[0]}::~{c[0].split('::')[-1]}"
+    if name.startswith("__") and (c := mangled_class(name[2:])):
+        return f"{c[0]}::{c[0].split('::')[-1]}"
+    if (m := re.match(r"(\w+?)__(F|Q\d|\d)", name)) and not name.startswith("__"):
+        if m[2] == "F":
+            return m[1]
+        c = mangled_class(name[len(m[1]) + 2:])
+        return c and f"{c[0]}::{m[1]}"
+    return None
+
+
+def defined_names(text: str, names: set[str]) -> set[str]:
+    """The atlas names among `names` that the source defines: a C function, a C++ method whose
+    identifier is its placeholder (declared with `asm("func_<vram>")`), or a mangled name whose
+    demangled form is defined; a vtable counts once any method of its class is defined."""
+    defs = set(DEF.findall(text))
+    plain = {d.split("::")[-1] for d in defs}
+    out = set()
+    for n in names:
+        src = source_name(n)
+        if src is None:
+            if n in plain:
+                out.add(n)
+        elif src.endswith("::"):
+            if any(d.startswith(src) for d in defs):
+                out.add(n)
+        elif src in defs:
+            out.add(n)
+    return out
+
+
 def merge(tu: str, seqs: dict[str, list]) -> list:
     """Merge each version's order into one sequence (shared items must agree on order)."""
     out: list = []
@@ -206,7 +271,7 @@ def main() -> int:
                     problems += 1
             else:
                 stubs = set(re.findall(r'INCLUDE_(?:ASM|RODATA)\("[^"]+", (\w+)\)', old))
-                defined = set(re.findall(r"^(?:static[ \t]+)?\w[\w \t\*]*?\b(\w+)[ \t]*\([^;{}]*\)\s*\{", old, re.M))
+                defined = defined_names(old, {name for _, name in items})
                 for kind, name in items:
                     if kind == "RODATA" and name not in stubs and c_only_rodata(tu, name, defined, tu_vers):
                         continue  # data of a C function (e.g. a local array's initializer): cc1n64 emits it

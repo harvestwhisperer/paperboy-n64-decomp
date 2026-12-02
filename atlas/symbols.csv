@@ -74,7 +74,8 @@ D_800009D0,rodata,,800009D0,800009D0,,lib/n_audio/src/n_synthesizer,literal,auto
 D_800009D8,rodata,,800009D8,800009D8,,lib/n_audio/src/n_synthesizer,literal,auto,
 D_800009E0,rodata,,800009E0,800009E0,,lib/n_audio/src/n_synthesizer,literal,auto,
 D_800009E8,rodata,,800009E8,800009E8,,lib/n_audio/src/n_synthesizer,literal,auto,
-D_800009F0,rodata,,800009F0,800009F0,,src/main/tu_D260,,auto,"vtable of func_8000C660…func_8000C6B8, then linker junk"
+_vt.12Unk_800009F0,rodata,,800009F0,800009F0,0x68,src/main/tu_D260,,auto,vtable: 12 empty virtuals func_8000C6B8…func_8000C660
+D_80000A58,rodata,,80000A58,80000A58,,pad/main_80000A58,,auto,linker padding after tu_D260's .rodata
 D_80000A60,rodata,,80000A60,80000A60,,src/main/tu_D2C0,,auto,
 D_80000AE0,rodata,,80000AE0,80000AE0,,src/main/tu_D2C0,,auto,
 D_80000B70,rodata,,80000B70,80000B70,,src/main/tu_D730,,auto,

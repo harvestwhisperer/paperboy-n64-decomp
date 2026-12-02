@@ -69,7 +69,7 @@ us_vram	name	section	tu	basis	referenced_by
 800009D8	D_800009D8	rodata	lib/n_audio/src/n_synthesizer	ref	lib/n_audio/src/n_synthesizer
 800009E0	D_800009E0	rodata	lib/n_audio/src/n_synthesizer	ref	lib/n_audio/src/n_synthesizer
 800009E8	D_800009E8	rodata	lib/n_audio/src/n_synthesizer	ref	lib/n_audio/src/n_synthesizer
-800009F0	D_800009F0	rodata	src/main/tu_D260	slots	
+800009F0	_vt.12Unk_800009F0	rodata	src/main/tu_D260	slots	
 80000A60	D_80000A60	rodata	src/main/tu_D2C0	ref	src/main/tu_D2C0
 80000AE0	D_80000AE0	rodata	src/main/tu_D2C0	ref	src/main/tu_D2C0
 80000B70	D_80000B70	rodata	src/main/tu_D730	ref	src/main/tu_D730
