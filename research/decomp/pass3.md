@@ -122,6 +122,11 @@ What you may edit (the coordinator authorises exactly these; anything else, repo
 - Another owner's class header: add a declaration of a method that already exists in the ROM
   (non-virtual, with its `asm("func_<vram>")` label) at the end of the class's public section;
   never change fields, virtuals, or existing lines. Anything more is a report.
+- Added during the pass: a method's parameter list or return type in another owner's class
+  header (virtual or not), when the ROM proves it (call sites or the function's body); never
+  fields, slot order or the number of virtuals; existing callers keep building and matching;
+  each change is in the report (`Class::method old -> new, evidence`). The owner is told the
+  exact signature so the merge agrees.
 - Call sites in other TUs, only when a signature of a class you own changes and the build needs
   them to follow (say so in your report).
 - M1 and M2 only: `tools/tu_split.py` for the cuts named in your "also" items (it edits
