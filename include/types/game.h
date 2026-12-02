@@ -6,6 +6,7 @@
 #include "types/unk_80000680.h"
 #include "types/unk_8004a6ac.h"
 #include "types/unk_800CB950.h"
+#include "types/unk_800DA834.h"
 
 class Unk_80000B78;
 class Unk_80000830;
@@ -101,18 +102,6 @@ class Unk_800CB930 {
     Unk_800CB930();
 };
 SIZE_ASSERT(Unk_800CB930, 0x100);
-
-class Unk_800DA834 {
-  public:
-    /* 0x000 */ u8 pad0[0x84];
-    /* 0x084 */ s32 unk84;
-    /* 0x088 */ u8 pad88[0xC4 - 0x88];
-    /* 0x0C4 */ char unkC4[8];   // a level name
-    /* 0x0CC */ u8 padCC[0x104 - 0xCC];
-
-    Unk_800DA834();
-    ~Unk_800DA834();
-};
 
 class Unk_800E3F40 {
   public:

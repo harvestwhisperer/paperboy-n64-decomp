@@ -104,7 +104,7 @@ void GameSubContext::func_8000843C() {
     func_800CEA3C(d, 0, -1);
     d->unk1E = 0x2D;
     d->unk1D = 0x32;
-    func_800DA3E8(D_80127950);
+    D_80127950->func_800DA3E8();
 }
 
 void GameSubContext::func_800085B8() {
@@ -419,7 +419,7 @@ void GameSubContext::func_80008FA8() {
     delete unk9C;
     func_800E686C(unkA0);
     delete unkA0;
-    func_800DA6A8(unkA4);
+    unkA4->func_800DA6A8();
     delete unkA4;
     delete unkA8;
     func_800E38A0(unkAC);
@@ -439,7 +439,7 @@ void GameSubContext::func_800090BC() {
     tmp->func_800CB8D8(D_80000750);
     if (unkA4 == NULL) {
         unkA4 = new Unk_800DA834();
-        func_800DA720(unkA4);
+        unkA4->func_800DA720();
     }
     tmp->func_800CB8BC();
     delete tmp;

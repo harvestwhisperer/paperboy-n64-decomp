@@ -61,9 +61,9 @@ static inline void readList(GolBinParser* file, char* name) {
     readName(file, name);
     file->GolBinParser::nextToken();
     s32 n = file->readInt();
-    Unk_800DA074* list = func_800DA770(D_80127950, name, n & 0xFF);
+    Unk_800DA074* list = D_80127950->func_800DA770(name, n & 0xFF);
     for (u8 j = 0; j < (u8)n; j++) {
-        readEntry(file, func_800D9F18(list, j));
+        readEntry(file, list->func_800D9F18(j));
     }
 }
 
