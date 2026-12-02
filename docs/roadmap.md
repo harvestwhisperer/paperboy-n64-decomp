@@ -275,7 +275,61 @@ Open from phase 6:
   resolved), plus libultra/libc, the `extern "C"` declarations of `src/**/*.h` and 1,369 method
   prototypes with `this`, each checked by m2c's parser; `tools/m2c.py FUNC` runs m2c with it and
   the TU's rodata
-- [ ] Pass 2: the main segment's remaining asm, 838 functions in 57 TUs (6 workers,
-  `research/decomp/pass2.md`)
-- [ ] Later passes: seg2 (2,579 functions) and seg3 (710)
+- [x] Pass 2: the main segment's remaining asm (6 workers, `research/decomp/pass2.md`), new C++
+  from m2c drafts with the generated context. Main's asm went from 854 functions to 178; game
+  code is 2,078 / 5,539 functions matched (37.5%, was 25.3%), 27.7% of code bytes (was 18.4%),
+  91 `NON_MATCHING` drafts; 89 game TUs fully matched (was 61). Merged with 70 renames (the new
+  classes' vtables, constructors and destructors; `TiledSurface`'s; the SDK scheduler,
+  `nnsched.c`, `named`), after which 19 drafts that only waited for their names are C++. Pass 1's
+  open class items are closed (`SceneRenderer` is `GolRenderDevice`, `GolApp::unk70`,
+  `Unk_80016840` is `GolDisplaySurface`, `Unk_80003278` embeds its draw state, `Unk_80003BF8`'s
+  slots, `HeapPool::alloc`/`bind`, `GolStream::setCurrentDir` in its header, the cache calls,
+  `D_8006F628`'s owner). Tools: `tools/merge_resolve.py` (worker merges and their audit);
+  modern-asn64 aligns `.lcomm`/`.comm` objects of 16 bytes or more to 16, as ASN64 does
+
+  | Worker | Subsystem | Matched | Drafts | Still asm |
+  |---|---|---|---|---|
+  | W1 | system, math, heap, game data, Controller Pak | 86 (+6 after renames) | 10 | 37: `tu_4C630` (15, analysed), sound front end waiting on W5/W6 classes, static init/fini |
+  | W2 | databases, strings, fonts | 81 | 12 | 13: `tu_2DC10` (not started; waits on `TiledSurface`), `tu_18120`'s static init/fini |
+  | W3 | images, model animation, materials, model files | 128 (+4) | 19 | 12: 7 display-list builders in `tu_2F750`, 3 in `tu_3C030`, static init/fini |
+  | W4 | the N64 render context, clipping | 120 | 11 | 1 (a local destructor copy; `tu_318E0` closes with `func_80034F64`) |
+  | W5 | camera, transforms, scene objects, sound effects | 129 (+7) | 25 | 24: `tu_39890`'s factory slots |
+  | W6 | audio: songs, banks, voices, listener | 131 (+7) | 13 | 0 |
+
+  Open from pass 2:
+  - [ ] TU cuts with evidence: `tu_7FE0` before `func_80007660` and `func_80007A60` (static
+    init/fini mid-TU, `"game.jam"` 16-aligned); `tu_4BF70` at 0x4BF90 (its first function is
+    `D_800768F0`'s static constructor); `tu_D730`'s static ctor/dtor are a TU of their own
+    (0xD79C); `tu_18120` before `func_80018F90`; `tu_1AA60` at 0x1B9A0 (static init/fini
+    `func_8001AD40`/`AD6C` mid-TU); `tu_1F7F0` probably at 0x205DC (its vtable sits between two
+    functions' literals)
+  - [ ] Types to unify: `Unk_80025E7C_Item` is `WorldNode`; `Unk_80025E7C_Skeleton` is
+    `Unk_80003140` (and W3's `Unk_8001EBF0`); `SceneTarget` is `GolModelEntity`; split
+    `Unk_80024F30` into a node base and per-list classes (the seg2 class with vtable
+    `D_800BCE78`; `Unk_800BD420` may be it); `Unk_8004D350_Voice`/`_Listener` are views of
+    `tu_4C630`'s voice class and `Unk_8003C700`; `Unk_800051A0_Sub` is `Unk_800050C0`;
+    `Unk_8000C780` survives only as a forward declaration
+  - [ ] Reported class changes: `GolTransform` local/world matrices at 0x10/0x50 (lets
+    `func_80037840`/`func_80037CCC` match); `GolCameraBase` `CameraWindow` and `Viewport`
+    edges; `InputDevice::Callback` takes `InputDevice*`; `Unk_80004028` slots 1/5/6/9 (then
+    three `tu_4C370` functions); `Unk_80128620` flags at 0x24C/0x250; `Unk_801274A0` +1 is the
+    music volume; `CmbModelPartData::vec1`/`vec2` (a Vec3f and a sphere); `GolModelBase::vfunc9`'s
+    arguments; `GolMaterial::linked` is its texture and `FennecEntry` a `GolMaterial`;
+    `GolSurface`/`GolStream`/`HeapPool` inline accessors (now file-local copies); `tu_2A500`
+    should pass `&D_80072BA0`; which argument of `func_8004DBAC` is the name (W5's method vs
+    W6's call)
+  - [ ] Data owners: `D_8006F5F8` is an address (the boot stack's end), not an object;
+    `D_80076D40` sits in `tu_4C630`'s piece but is `tu_4D0D0`'s
+  - [ ] Parked for emission order: `Unk_80003140`'s constructor/destructor (`tu_38440`);
+    `tu_318E0`'s `vfunc1` and constructor (wait for `func_80034F64`); `tu_49D50`-style key
+    functions; `tu_1F7F0`'s vtable behind `#pragma interface`
+  - [ ] Game bugs seen: `func_80031B58` gives the pre-NMI thread its stack base as the top;
+    `func_800383C0` may use an uninitialised TMEM address (start `docs/game_bugs.md`)
+  - [ ] Tools: `gen_c`'s label regex misses parameters with parentheses (`f32 (*m)[4]`);
+    `compare_func -D NON_MATCHING` fails when a draft emits a symbol that is also a stub, and
+    `check-nm` doesn't assemble; `tools/m2c.py` with several functions sometimes prints nothing; a
+    TU-object-vs-ROM comparer by atlas address; m2c context: seg2 globals untyped, `UNK` slots
+  - [ ] Worker briefs: edits to another worker's file are refused by the permission check, so a
+    brief should list the cross-TU edits a worker may make, or the coordinator makes them
+- [ ] Later passes: main's last 178, seg2 (2,579 functions) and seg3 (710)
 
