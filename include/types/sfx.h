@@ -2,6 +2,7 @@
 #define SFX_H
 
 #include "common.h"
+#include "types/vector.h"
 
 // The sound-effect layer over the audio driver (tu_4D370 .. tu_4E790): named sounds
 // (Unk_8004DB70) in one registry (Unk_8004DDA0), banks mapping 16-bit sound ids to them
@@ -14,24 +15,64 @@ class Unk_8004DB44;
 class Unk_8004DDA0;
 class Unk_8004DB70;
 
+// The fields of a voice (tu_4C630's 0x34-byte class, constructor func_8004C158) the player reads.
+struct Unk_8004D350_Voice {
+    /* 0x00 */ s32 unk0;
+    /* 0x04 */ s32 unk4;
+    /* 0x08 */ u8 pad8[0xC];
+    /* 0x14 */ s32 group;
+    /* 0x18 */ u8 pad18[0x10];
+    /* 0x28 */ s32 data;
+    /* 0x2C */ s32 unk2C;
+    /* 0x30 */ u32 startTime;
+};
+SIZE_ASSERT(Unk_8004D350_Voice, 0x34);
+
+// The audio driver's listener (returned by Unk_80000830::vfunc9), as the player fills it.
+struct Unk_8004D350_Listener {
+    /* 0x00 */ Vec3f pos;
+    /* 0x0C */ u8 padC[0xC];
+    /* 0x18 */ Vec3f forward;
+    /* 0x24 */ Vec3f up;
+    /* 0x30 */ Vec3f right;
+    /* 0x3C */ u8 pad3C[0x8];
+    /* 0x44 */ s32 dirty;
+};
+
 // The sound player (singleton D_80076D50): eight voices (0x34-byte objects of tu_4C630), the
 // sound registry and the bank list.
 class Unk_8004D350 {
   public:
     /* 0x00 */ s32 active;
     /* 0x04 */ s32 unk4;
-    /* 0x08 */ s32 unk8;
+    /* 0x08 */ Unk_8004D350_Listener* listener;
     /* 0x0C */ void* unkC;
     /* 0x10 */ Unk_8004DDA0* sounds;
     /* 0x14 */ Unk_8004DB44* banks;
-    /* 0x18 */ void* voices;
-    /* 0x1C */ s32 unk1C;
+    /* 0x18 */ Unk_8004D350_Voice* voices;
+    /* 0x1C */ u8 volume;
+    /* 0x1D */ u8 pad1D[3];
 
+    void func_8004C770() asm("func_8004C770");
     void func_8004C8B8(s32 arg1, s32 group, s32 data, Unk_8004DB70* sound) asm("func_8004C8B8");
+    void func_8004CAA4() asm("func_8004CAA4");
+    void func_8004CC2C() asm("func_8004CC2C");
+    void func_8004CC90() asm("func_8004CC90");
     void func_8004CCF4(s32 arg1, s32 group, s32 data, Unk_8004DB70* sound, f32 arg5) asm("func_8004CCF4");
     s32 func_8004CDC0(s32 arg1, s32 group, s32 data, Unk_8004DB70* sound) asm("func_8004CDC0");
+    void func_8004CE60() asm("func_8004CE60");
+    void func_8004CED4(s32 arg) asm("func_8004CED4");
+    void func_8004CEF4(u8 volume) asm("func_8004CEF4");
+    void func_8004CF78() asm("func_8004CF78");
+    void func_8004CFE8() asm("func_8004CFE8");
     void func_8004D054(s32 group) asm("func_8004D054");
     void func_8004D0B8(s32 group) asm("func_8004D0B8");
+    void func_8004D11C(s32 group, s32 data) asm("func_8004D11C");
+    void func_8004D1C0() asm("func_8004D1C0");
+    void func_8004D22C() asm("func_8004D22C");
+    void func_8004D24C() asm("func_8004D24C");
+    ~Unk_8004D350();
+    Unk_8004D350() asm("func_8004D350");
 };
 SIZE_ASSERT(Unk_8004D350, 0x20);
 

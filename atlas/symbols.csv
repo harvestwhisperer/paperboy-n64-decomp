@@ -605,8 +605,8 @@ D_80005488,rodata,,80005488,80005488,,src/main/tu_4C630,,auto,
 D_80005490,rodata,,80005490,80005490,,src/main/tu_4CD90,,auto,
 D_800054A8,rodata,,800054A8,800054A8,,src/main/tu_4CD90,,auto,
 D_800054B8,rodata,,800054B8,800054B8,,src/main/tu_4CD90,,auto,
-D_800054D0,rodata,,800054D0,800054D0,,src/main/tu_4D370,,auto,
-D_800054DC,rodata,,800054DC,800054DC,,src/main/tu_4D370,,auto,
+D_800054D0,rodata,,800054D0,800054D0,,src/main/tu_4D370,,auto,"Vec3f {0,0,1}: default listener forward"
+D_800054DC,rodata,,800054DC,800054DC,,src/main/tu_4D370,,auto,"Vec3f {0,1,0}: default listener up"
 D_800054F0,rodata,,800054F0,800054F0,,src/main/tu_4E9C0,,auto,
 D_80005500,rodata,,80005500,80005500,,src/main/tu_4E9C0,,auto,
 D_80005504,rodata,,80005504,80005504,,src/main/tu_4E9C0,,auto,
@@ -2911,26 +2911,26 @@ func_8004C67C,func,,8004C67C,8004C6BC,,src/main/tu_4D0D0,,auto,
 func_8004C714,func,,8004C714,8004C754,,src/main/tu_4D0D0,,auto,
 func_8004C720,func,,8004C720,8004C760,,src/main/tu_4D0D0,,auto,
 func_8004C74C,func,,8004C74C,8004C78C,,src/main/tu_4D0D0,,auto,
-func_8004C770,func,,8004C770,8004C7B0,,src/main/tu_4D370,,auto,
-func_8004C8B8,func,,8004C8B8,8004C8F8,,src/main/tu_4D370,,auto,
-func_8004CAA4,func,,8004CAA4,8004CAE4,,src/main/tu_4D370,,auto,
-func_8004CC2C,func,,8004CC2C,8004CC6C,,src/main/tu_4D370,,auto,
-func_8004CC90,func,,8004CC90,8004CCD0,,src/main/tu_4D370,,auto,
-func_8004CCF4,func,,8004CCF4,8004CD34,,src/main/tu_4D370,,auto,
-func_8004CDC0,func,,8004CDC0,8004CE00,,src/main/tu_4D370,,auto,
-func_8004CE60,func,,8004CE60,8004CEA0,,src/main/tu_4D370,,auto,
-func_8004CED4,func,,8004CED4,8004CF14,,src/main/tu_4D370,,auto,
-func_8004CEF4,func,,8004CEF4,8004CF34,,src/main/tu_4D370,,auto,
-func_8004CF78,func,,8004CF78,8004CFB8,,src/main/tu_4D370,,auto,
-func_8004CFE8,func,,8004CFE8,8004D028,,src/main/tu_4D370,,auto,
-func_8004D054,func,,8004D054,8004D094,,src/main/tu_4D370,,auto,
-func_8004D0B8,func,,8004D0B8,8004D0F8,,src/main/tu_4D370,,auto,
-func_8004D11C,func,,8004D11C,8004D15C,,src/main/tu_4D370,,auto,
-func_8004D1C0,func,,8004D1C0,8004D200,,src/main/tu_4D370,,auto,
-func_8004D22C,func,,8004D22C,8004D26C,,src/main/tu_4D370,,auto,
-func_8004D24C,func,,8004D24C,8004D28C,,src/main/tu_4D370,,auto,
-func_8004D324,func,,8004D324,8004D364,,src/main/tu_4D370,,auto,
-func_8004D350,func,,8004D350,8004D390,,src/main/tu_4D370,,auto,
+func_8004C770,func,,8004C770,8004C7B0,,src/main/tu_4D370,,auto,"Unk_8004D350: shut down (voices, banks, registry)"
+func_8004C8B8,func,,8004C8B8,8004C8F8,,src/main/tu_4D370,,auto,Unk_8004D350: start a sound on a free/finished/oldest voice
+func_8004CAA4,func,,8004CAA4,8004CAE4,,src/main/tu_4D370,,auto,Unk_8004D350: audio listener follows D_80128FD8
+func_8004CC2C,func,,8004CC2C,8004CC6C,,src/main/tu_4D370,,auto,Unk_8004D350: func_8004BCE0 on every voice
+func_8004CC90,func,,8004CC90,8004CCD0,,src/main/tu_4D370,,auto,Unk_8004D350: func_8004BD90 on every voice
+func_8004CCF4,func,,8004CCF4,8004CD34,,src/main/tu_4D370,,auto,Unk_8004D350: set volume of a group's sound
+func_8004CDC0,func,,8004CDC0,8004CE00,,src/main/tu_4D370,,auto,Unk_8004D350: is a group's sound playing
+func_8004CE60,func,,8004CE60,8004CEA0,,src/main/tu_4D370,,auto,Unk_8004D350: stop all voices
+func_8004CED4,func,,8004CED4,8004CF14,,src/main/tu_4D370,,auto,Unk_8004D350: registry func_8004DB90
+func_8004CEF4,func,,8004CEF4,8004CF34,,src/main/tu_4D370,,auto,Unk_8004D350: set master volume (u8)
+func_8004CF78,func,,8004CF78,8004CFB8,,src/main/tu_4D370,,auto,"Unk_8004D350: per frame: listener, then each voice"
+func_8004CFE8,func,,8004CFE8,8004D028,,src/main/tu_4D370,,auto,"Unk_8004D350: per frame, each voice"
+func_8004D054,func,,8004D054,8004D094,,src/main/tu_4D370,,auto,Unk_8004D350: stop a group's first playing voice
+func_8004D0B8,func,,8004D0B8,8004D0F8,,src/main/tu_4D370,,auto,Unk_8004D350: stop a group's first voice
+func_8004D11C,func,,8004D11C,8004D15C,,src/main/tu_4D370,,auto,Unk_8004D350: stop a group's sound
+func_8004D1C0,func,,8004D1C0,8004D200,,src/main/tu_4D370,,auto,Unk_8004D350: take the audio driver's listener
+func_8004D22C,func,,8004D22C,8004D26C,,src/main/tu_4D370,,auto,Unk_8004D350: func_8004C618 on unkC
+func_8004D24C,func,,8004D24C,8004D28C,,src/main/tu_4D370,,auto,"Unk_8004D350: create registry, bank list, 8 voices"
+func_8004D324,func,,8004D324,8004D364,,src/main/tu_4D370,,auto,Unk_8004D350 destructor (rename to _._12Unk_8004D350)
+func_8004D350,func,,8004D350,8004D390,,src/main/tu_4D370,,auto,Unk_8004D350 (sound player) constructor (label kept)
 func_8004D380,func,,8004D380,8004D3C0,,src/main/tu_4DF80,,auto,Unk_8004D5DC: play a bank sound (player func_8004CCF4)
 func_8004D3EC,func,,8004D3EC,8004D42C,,src/main/tu_4DF80,,auto,Unk_8004D5DC: player func_8004CDC0 for a bank sound
 func_8004D44C,func,,8004D44C,8004D48C,,src/main/tu_4DF80,,auto,Unk_8004D5DC: player func_8004D054 for its group
