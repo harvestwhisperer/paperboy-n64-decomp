@@ -1372,7 +1372,8 @@ segments:
       - [0xF1980, data, src/seg2/tu_E5AB0]
       - [0xF1990, .data, src/seg2/tu_E7550]
       - [0xF1994, databin, pad/seg2_801295B4]
-      - [0xF19A0, data, src/seg2/tu_EAD50]
+      - [0xF19A0, .data, src/seg2/tu_EAD50]
+      - [0xF19A4, databin, pad/seg2_801295C4]
       - [0xF19B0, data, src/seg2/tu_EB720]
       - { start: 0xF19C0, type: .bss, vram: 0x801295E0, name: src/seg2/tu_88330 }
       - { start: 0xF19C0, type: bss, vram: 0x801295E4, name: pad/seg2_801295E4 }

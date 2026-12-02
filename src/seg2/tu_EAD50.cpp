@@ -1,55 +1,221 @@
 #include "common.h"
+#include "types/unk_800BD268.h"
+#include "src/main/tu_4BF70.h"
+#include "src/main/tu_7FE0.h"
+#include "src/seg2/tu_EAD50.h"
+#include "ultra_gu.h"
 
-INCLUDE_RODATA("src/seg2/tu_EAD50", D_800BD260);
+s32 D_801295C0 = -1;
 
-INCLUDE_ASM("src/seg2/tu_EAD50", func_80122970);
+inline s32 Unk_800BD268::func_80123334() {
+    return children != NULL;
+}
 
-INCLUDE_ASM("src/seg2/tu_EAD50", func_80122BAC);
+inline u32 Unk_800BD268::func_80123328() {
+    return capacity;
+}
 
-INCLUDE_RODATA("src/seg2/tu_EAD50", _vt.12Unk_800BD268);
+inline s32 Unk_800BD268::func_8012331C() {
+    return count;
+}
 
-INCLUDE_ASM("src/seg2/tu_EAD50", func_80122CE8);
+inline GolWorldEntity* Unk_800BD268::func_80123304(u32 index) {
+    return children[index];
+}
 
-INCLUDE_ASM("src/seg2/tu_EAD50", func_80122CF4);
+inline Unk_800BD268::Unk_800BD268() {
+    children = NULL;
+    capacity = 0;
+    invCount = 0.0f;
+    count = 0;
+    halfExtent = -1.0f;
+}
 
-INCLUDE_ASM("src/seg2/tu_EAD50", func_80122D60);
+inline Unk_800BD268::~Unk_800BD268() {
+    func_8012318C();
+}
 
-INCLUDE_ASM("src/seg2/tu_EAD50", func_80122DDC);
+inline void Unk_800BD268::func_801231D0(u32 n) {
+    if (children != NULL) {
+        func_8012318C();
+    }
+    func_8004B3BC(D_801295C0);
+    children = new GolWorldEntity*[n];
+    func_8004B390();
+    if (children == NULL) {
+        __assert("", 0, 0, 0);
+    }
+    capacity = n;
+    count = 0;
+    invCount = 0.0f;
+    halfExtent = -1.0f;
+}
 
-INCLUDE_ASM("src/seg2/tu_EAD50", func_80122E10);
+inline void Unk_800BD268::func_8012318C() {
+    if (children != NULL) {
+        delete[] children;
+        children = NULL;
+    }
+    capacity = 0;
+    count = 0;
+    invCount = 0.0f;
+}
 
-INCLUDE_ASM("src/seg2/tu_EAD50", func_80122E8C);
+inline void Unk_800BD268::func_80123154(GolWorldEntity* child) {
+    s32 n = count;
+    children[n] = child;
+    n++;
+    count = n;
+    invCount = 1.0f / n;
+}
 
-INCLUDE_ASM("src/seg2/tu_EAD50", func_80122EC0);
+inline void Unk_800BD268::vfunc8(GolRenderDevice* dev) {
+    u32 i;
 
-INCLUDE_ASM("src/seg2/tu_EAD50", func_80122F4C);
+    for (i = 0; i < count; i++) {
+        children[i]->vfunc8(dev);
+    }
+}
 
-INCLUDE_ASM("src/seg2/tu_EAD50", func_80122F80);
+inline void Unk_800BD268::vfunc12(Vec3f* a, Vec3f* out) {
+    children[0]->vfunc12(a, out);
+}
 
-INCLUDE_ASM("src/seg2/tu_EAD50", func_80123008);
+inline void Unk_800BD268::vfunc13(Vec3f* a, Vec3f* out) {
+    children[0]->vfunc13(a, out);
+}
 
-INCLUDE_ASM("src/seg2/tu_EAD50", func_8012303C);
+inline void Unk_800BD268::vfunc14(Vec3f* src, Vec3f* dst) {
+    children[0]->vfunc14(src, dst);
+}
 
-INCLUDE_ASM("src/seg2/tu_EAD50", func_80123070);
+inline void Unk_800BD268::vfunc15(Vec3f* src, Vec3f* dst) {
+    children[0]->vfunc15(src, dst);
+}
 
-INCLUDE_ASM("src/seg2/tu_EAD50", func_801230A4);
+inline void Unk_800BD268::vfunc3(Vec3f* v) {
+    u32 i;
 
-INCLUDE_ASM("src/seg2/tu_EAD50", func_801230D8);
+    for (i = 0; i < count; i++) {
+        children[i]->vfunc3(v);
+    }
+    halfExtent = -1.0f;
+}
 
-INCLUDE_ASM("src/seg2/tu_EAD50", func_80123154);
+static inline void vec3_scale(Vec3f* v, f32 t, Vec3f* out) {
+    out->x = v->x * t;
+    out->y = v->y * t;
+    out->z = v->z * t;
+}
 
-INCLUDE_ASM("src/seg2/tu_EAD50", func_8012318C);
+static inline void vec3_add(Vec3f* a, Vec3f* b, Vec3f* out) {
+    out->x = a->x + b->x;
+    out->y = a->y + b->y;
+    out->z = a->z + b->z;
+}
 
-INCLUDE_ASM("src/seg2/tu_EAD50", func_801231D0);
+static inline f32 vec3_distance(Vec3f* a, Vec3f* b) {
+    f32 dx = a->x - b->x;
+    f32 dy = a->y - b->y;
+    f32 dz = a->z - b->z;
+    return sqrtf(dx * dx + dy * dy + dz * dz);
+}
 
-INCLUDE_ASM("src/seg2/tu_EAD50", _._12Unk_800BD268);
+void Unk_800BD268::vfunc1() {
+    Vec3f sum;
+    Vec3f d;
+    Vec3f origin;
+    f32 radius;
+    u32 i;
 
-INCLUDE_ASM("src/seg2/tu_EAD50", __12Unk_800BD268);
+    sum.x = sum.y = sum.z = 0.0f;
+    children[0]->func_80122414(&origin);
+    for (i = 0; i < count; i++) {
+        children[i]->func_80122414(&d);
+        d.x -= origin.x;
+        d.y -= origin.y;
+        d.z -= origin.z;
+        vec3_add(&sum, &d, &sum);
+    }
+    vec3_scale(&sum, invCount, &sum);
+    radius = 0.0f;
+    for (i = 0; i < count; i++) {
+        f32 dist;
+        f32 r;
+        children[i]->func_80122414(&d);
+        d.x -= origin.x;
+        d.y -= origin.y;
+        d.z -= origin.z;
+        dist = vec3_distance(&d, &sum);
+        r = children[i]->func_801223AC() + dist;
+        if (radius < r) {
+            radius = r;
+        }
+    }
+    vec3_add(&sum, &origin, &sum);
+    func_80122354(&sum);
+    func_80122330(radius);
+}
 
-INCLUDE_ASM("src/seg2/tu_EAD50", func_80123304);
+void Unk_800BD268::vfunc4(s32 steps) {
+    u32 i;
+    Vec3f pos;
+    Vec3f d;
 
-INCLUDE_ASM("src/seg2/tu_EAD50", func_8012331C);
+    for (i = 0; i < count; i++) {
+        children[i]->vfunc4(steps);
+        children[i]->vfunc2(&pos);
+        vec3_scale(&vel, steps, &d);
+        vec3_add(&pos, &d, &pos);
+        children[i]->vfunc3(&pos);
+    }
+    halfExtent = -1.0f;
+}
 
-INCLUDE_ASM("src/seg2/tu_EAD50", func_80123328);
+void func_80122CE8(s32 heapId) {
+    D_801295C0 = heapId;
+}
 
-INCLUDE_ASM("src/seg2/tu_EAD50", func_80123334);
+void Unk_800BD268::vfunc11() {
+    u32 i;
+
+    for (i = 0; i < count; i++) {
+        children[i]->vfunc11();
+    }
+}
+
+void Unk_800BD268::vfunc10(void* arg) {
+    u32 i;
+
+    for (i = 0; i < count; i++) {
+        children[i]->vfunc10(arg);
+    }
+}
+
+void Unk_800BD268::vfunc18(Mat3f* out) {
+    children[0]->vfunc18(out);
+}
+
+void Unk_800BD268::vfunc19(Mat3f* mat) {
+    u32 i;
+
+    for (i = 0; i < count; i++) {
+        children[i]->vfunc19(mat);
+    }
+}
+
+void Unk_800BD268::vfunc17(Vec3f* scale, Vec3f* translation) {
+    children[0]->vfunc17(scale, translation);
+}
+
+void Unk_800BD268::vfunc16(Vec3f* dir, Vec3f* up) {
+    u32 i;
+
+    for (i = 0; i < count; i++) {
+        children[i]->vfunc16(dir, up);
+    }
+}
+
+void Unk_800BD268::vfunc2(Vec3f* out) {
+    children[0]->vfunc2(out);
+}

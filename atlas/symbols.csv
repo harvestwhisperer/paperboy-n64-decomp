@@ -5448,18 +5448,18 @@ D_800BCCC0,rodata,,800BCCC0,800BCDC0,0xB0,src/seg2/tu_E7550,static,auto,local co
 _vt.17GolBoundingVolume,rodata,,800BCD70,800BCE70,,src/seg2/tu_E7550,,tentative,
 D_800BCD90,rodata,,800BCD90,800BCE90,0x4,src/seg2/tu_E7550,literal,auto,9.313226e-10f (1 / 2^30)
 D_800BCD94,rodata,,800BCD94,800BCE94,,pad/seg2_800BCD94,,auto,linker padding after tu_E7550's .rodata
-D_800BCDA0,rodata,,800BCDA0,800BCEA0,,src/seg2/tu_E8FD0,,auto,
-D_800BCDA4,rodata,,800BCDA4,800BCEA4,,src/seg2/tu_E8FD0,,auto,
-jtbl_800BCDB0,rodata,,800BCDB0,800BCEB0,,src/seg2/tu_E8FD0,,auto,
+D_800BCDA0,rodata,,800BCDA0,800BCEA0,,src/seg2/tu_E8FD0,literal,auto,(assert message)
+D_800BCDA4,rodata,,800BCDA4,800BCEA4,,src/seg2/tu_E8FD0,literal,auto,.idb (binary image database extension)
+jtbl_800BCDB0,rodata,,800BCDB0,800BCEB0,,src/seg2/tu_E8FD0,literal,auto,
 D_800BCDC8,rodata,,800BCDC8,800BCEC8,,src/seg2/tu_E8FD0,static,auto,local copy of _vt.12Unk_80001910 (the compiler emits it in each TU that constructs one)
 D_800BCE78,rodata,,800BCE78,800BCF78,,src/seg2/tu_E8FD0,,auto,
 D_800BCEC8,rodata,,800BCEC8,800BCFC8,,pad/seg2_800BCEC8,,auto,linker padding after tu_E8FD0's .rodata
-D_800BCED0,rodata,,800BCED0,800BCFD0,,src/seg2/tu_E9740,,auto,
-D_800BCED4,rodata,,800BCED4,800BCFD4,,src/seg2/tu_E9740,,auto,
+D_800BCED0,rodata,,800BCED0,800BCFD0,,src/seg2/tu_E9740,literal,auto,(assert message)
+D_800BCED4,rodata,,800BCED4,800BCFD4,,src/seg2/tu_E9740,literal,auto,\nFile: (open-error message)
 D_800BCEE0,rodata,,800BCEE0,800BCFE0,,src/seg2/tu_E9740,,auto,
 D_800BCF38,rodata,,800BCF38,800BD038,,pad/seg2_800BCF38,,auto,linker padding after tu_E9740's .rodata
-D_800BCF40,rodata,,800BCF40,800BD040,,src/seg2/tu_E99D0,,auto,
-D_800BCF60,rodata,,800BCF60,800BD060,,src/seg2/tu_E99D0,,auto,
+D_800BCF40,rodata,,800BCF40,800BD040,,src/seg2/tu_E99D0,literal,auto,Unable to find named material: 
+D_800BCF60,rodata,,800BCF60,800BD060,,src/seg2/tu_E99D0,literal,auto,(assert message)
 D_800BCF64,rodata,,800BCF64,800BD064,,pad/seg2_800BCF64,,auto,linker padding after tu_E99D0's .rodata
 D_800BCF70,rodata,,800BCF70,800BD070,,src/seg2/tu_E9AE0,,auto,
 D_800BCF74,rodata,,800BCF74,800BD074,,src/seg2/tu_E9AE0,,auto,
@@ -5474,13 +5474,13 @@ D_800BD250,rodata,,800BD250,800BD350,0x4,src/seg2/tu_EA5D0,literal,auto,1.0f
 D_800BD254,rodata,,800BD254,800BD354,0x4,src/seg2/tu_EA5D0,literal,auto,1.0f
 D_800BD258,rodata,,800BD258,800BD358,0x4,src/seg2/tu_EA5D0,literal,auto,9.999999934e+36f
 D_800BD25C,rodata,,800BD25C,800BD35C,,pad/seg2_800BD25C,,auto,linker padding after tu_EA5D0's .rodata
-D_800BD260,rodata,,800BD260,800BD360,,src/seg2/tu_EAD50,,auto,
-D_800BD264,rodata,,800BD264,800BD364,,src/seg2/tu_EAD50,,auto,
+D_800BD260,rodata,,800BD260,800BD360,,src/seg2/tu_EAD50,literal,auto,(assert message)
+D_800BD264,rodata,,800BD264,800BD364,0x4,src/seg2/tu_EAD50,literal,auto,-1.0f
 _vt.12Unk_800BD268,rodata,,800BD268,800BD368,,src/seg2/tu_EAD50,,auto,
-D_800BD310,rodata,,800BD310,800BD410,,src/seg2/tu_EAD50,,auto,
-D_800BD314,rodata,,800BD314,800BD414,,src/seg2/tu_EAD50,,auto,
-D_800BD318,rodata,,800BD318,800BD418,,src/seg2/tu_EAD50,,auto,
-D_800BD31C,rodata,,800BD31C,800BD41C,,src/seg2/tu_EAD50,,auto,
+D_800BD310,rodata,,800BD310,800BD410,0x4,src/seg2/tu_EAD50,literal,auto,-1.0f
+D_800BD314,rodata,,800BD314,800BD414,0x4,src/seg2/tu_EAD50,literal,auto,1.0f
+D_800BD318,rodata,,800BD318,800BD418,0x4,src/seg2/tu_EAD50,literal,auto,-1.0f
+D_800BD31C,rodata,,800BD31C,800BD41C,0x4,src/seg2/tu_EAD50,literal,auto,-1.0f
 D_800BD320,rodata,,800BD320,800BD420,,src/seg2/tu_EB720,,auto,
 D_800BD324,rodata,,800BD324,800BD424,,src/seg2/tu_EB720,,auto,
 D_800BD328,rodata,,800BD328,800BD428,,src/seg2/tu_EB720,,auto,
@@ -5495,8 +5495,8 @@ D_800BD348,rodata,,800BD348,800BD448,,src/seg2/tu_EB720,,auto,
 D_800BD34C,rodata,,800BD34C,800BD44C,,src/seg2/tu_EB720,,auto,
 D_800BD350,rodata,,800BD350,800BD450,,src/seg2/tu_EB720,,auto,
 D_800BD354,rodata,,800BD354,800BD454,,src/seg2/tu_EB720,,auto,
-D_800BD360,rodata,,800BD360,800BD460,,src/seg2/tu_ECC20,,auto,
-D_800BD364,rodata,,800BD364,800BD464,,src/seg2/tu_ECC20,,auto,
+D_800BD360,rodata,,800BD360,800BD460,,src/seg2/tu_ECC20,literal,auto,(assert message)
+D_800BD364,rodata,,800BD364,800BD464,,src/seg2/tu_ECC20,literal,auto,.sdb (binary skeleton database extension)
 _vt.12Unk_800BD370,rodata,,800BD370,800BD470,,src/seg2/tu_ECC20,static,auto,local copy of _vt.12Unk_80001910 (the compiler emits it in each TU that constructs one); not a class of its own
 _vt.12Unk_800BD420,rodata,,800BD420,800BD520,,src/seg2/tu_ECC20,,auto,
 D_800BD488,rodata,,800BD488,800BD588,,pad/seg2_800BD488,,auto,linker padding after tu_ECC20's .rodata
@@ -8334,7 +8334,8 @@ D_80129590,data,,80129590,801297A0,,src/seg2/tu_E1CC0,,auto,
 D_801295A0,data,,801295A0,801297B0,,src/seg2/tu_E5AB0,,auto,
 D_801295B0,data,,801295B0,801297C0,0x4,src/seg2/tu_E7550,global,auto,heap the volumes allocate from (set by func_8012016C)
 D_801295B4,data,,801295B4,801297C4,,pad/seg2_801295B4,,auto,linker padding after tu_E7550's .data
-D_801295C0,data,,801295C0,801297D0,,src/seg2/tu_EAD50,,auto,
+D_801295C0,data,,801295C0,801297D0,,src/seg2/tu_EAD50,global,auto,heap id for the child arrays (-1: default)
+D_801295C4,data,,801295C4,801297D4,,pad/seg2_801295C4,,auto,linker padding after tu_EAD50's .data
 D_801295D0,data,,801295D0,801297E0,,src/seg2/tu_EB720,,auto,
 D_801295E0,bss,,801295E0,801297F0,,src/seg2/tu_88330,static,auto,the current state's scene object (func_800BFF50)
 D_801295E4,bss,,801295E4,801297F4,,pad/seg2_801295E4,,auto,linker padding after tu_88330's .bss
