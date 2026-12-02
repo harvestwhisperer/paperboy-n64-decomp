@@ -63,6 +63,25 @@ version (four so far, all in main `.text`; atlas `tus.csv`). Each pad marks an o
 they are TU evidence for phase 5. The `.data` of seg2 and seg3 also starts with junk (seg3's holds
 what look like jump tables into seg3's `.rodata`: stale content, not real tables).
 
+Shapes of junk in `.text` (`.text` objects are 0x10-aligned, so a pad is under 0x10 bytes), as
+`tools/version_map.py` finds them (`research/version_map/pads_<ver>.tsv`):
+
+- a tail after a function's last jump and delay slot;
+- a head: splat glues the pad onto the next function. It is junk when it can't be work scheduled
+  before the prologue: it reads a register other than `$a0`-`$a3`/`$sp` (`sw $zero, 0x48($s0)`,
+  `add.s $fv0, ...`), writes a callee-saved one (`lw $ra, 0x14($sp)`), or decodes from a stale
+  pointer (`0x80016FBC` = `lb $at, 0x6FBC($zero)`);
+- a stale epilogue (`lw $ra; lw $s0; jr $ra`) whose "delay slot" is the next function's prologue
+  `addiu $sp, $sp, -N` on the boundary;
+- function-shaped junk: `pal` pads often hold a stale small getter/setter (`jr $ra; addiu $v0,
+  $a0, 0x50`) where `us` has other junk. It is told apart by having no counterpart and no
+  reference.
+
+`.rodata` pads (before 8-byte-aligned jump tables and doubles, between objects) hold stale
+words too, including code addresses: a vtable's last `{0, fn}` slot can be followed by a stale
+`{0, 0x8011951C}` (a return address) in the pad. Pointers into `.text` are trusted only where a
+function can start.
+
 ## Linker-defined symbols
 
 Code builds four ROM offsets with `%hi/%lo`; they are splat's segment symbols (atlas kind

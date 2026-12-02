@@ -12,8 +12,11 @@ globals in `<tu>.h` next to its source.
 | `tus.csv` | every translation unit and its ROM `.text` range in each version | hand |
 | `renames.csv` | append-only journal of every symbol and TU rename (`date,old,new,reason`) | `atlas.py rename` / `tu-rename` only |
 
-Rows will be seeded by `tools/version_map.py --apply` (functions) and `tools/data_map.py --apply`
-(data labels), written in phase 4 (`docs/roadmap.md`).
+Rows are seeded by `tools/version_map.py pal --apply` (functions) and `tools/data_map.py --apply`
+(data labels; run after version_map, with both versions split and built). Both only add rows and
+fill blank addresses; run them again after any change that moves function starts, then
+`atlas.py gen` and `make all-versions`, until they add nothing. Library rows come from
+`tools/lib_text.py` (`research/libs/`).
 
 Generated from the atlas (never edit): `config/<ver>/symbol_addrs.txt` (`atlas.py gen`, also run
 by `make split`).

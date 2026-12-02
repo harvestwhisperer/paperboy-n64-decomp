@@ -19,8 +19,9 @@ Phases follow the n64-decomp guidebook. Every commit keeps `make all-versions` g
 - [x] Segment ROM symbols (`seg2_ROM_START`, ...) named from the atlas (kind `segsym`)
 
 Open from phase 1:
-- [ ] Junk pads that do not break the link are still disassembled as code (phase 4/5 finds them all;
-  cross-check against paperboy-n64's `garbage.py`)
+- [ ] Junk pads that do not break the link are still disassembled as code (phase 4 lists them in
+  `research/version_map/pads_<ver>.tsv`; phase 5 cuts them; cross-check against paperboy-n64's
+  `garbage.py`)
 - [ ] `.ctors`/`.dtors`-like tables at the end of main's `.rodata` (0x6B40–0x6BD0): what are they?
 - [ ] Vtables in the `.rodata` regions (`{0, fn}` pairs): label them (phase 4/5)
 - [ ] seg2/seg3 roles and names; seg3 `.data` junk vs real data
@@ -69,7 +70,27 @@ Open from phase 3:
 - [ ] splat `gfx_ucode: f3dex` → `f3dex2` once display lists are disassembled
 
 ## 4. Cross-version mapping
-- [ ] Port `version_map.py`/`data_map.py`; atlas rows for every function and data label
+- [x] `tools/version_map.py`: one atlas row per function with both addresses (6214
+  paired, 5 `us`-only, 7 `pal`-only); re-cuts splat's functions the same way in both versions
+  (data pointers, returns, junk heads/tails/fragments; `docs/rom_layout.md`); 388 `us` and 393
+  `pal` junk pads listed in `research/version_map/pads_<ver>.tsv`
+- [x] `tools/data_map.py`: 2954/2962 `.rodata`, 400/400 `.data`, 163/163 `.bss` labels
+  paired, mostly by code evidence; code inside junk pads ignored
+- [x] Mapping converges: a second `--apply` after re-splitting adds nothing; both versions match
+- [x] `docs/version_diffs.md`: the differing functions; `pal`-only `osViSetYScale`/`osAfterPreNMI`
+  rows (`lib_text.py` now reads every version's libultra members)
+
+Open from phase 4:
+- [ ] Junk the pad checks miss: `func_8003EC14`, `func_800D00D4`, `func_800D9984`,
+  `func_80107A34` (`us`-only 2-word pieces), and unreferenced function-shaped junk that has a
+  counterpart by chance
+- [ ] ~15 `imm` pairs differ only in `%lo` offsets splat left unsymbolized (hi/lo pairs it did not
+  resolve): symbolize them once TUs are cut
+- [ ] `D_800B67C0`/`D_800B67F0` (`us`) vs 0x800B6890/0x800B68DC (`pal`): pair by hand once the
+  changed function using them is read
+- [ ] Labels inside big `.data` blocks (vtables, tables) beyond the ones code refers to (phase 5)
+- [ ] What the `pal` changes do (`docs/version_diffs.md`): the class that grows by 4 bytes, the
+  extra switch case, 110 → 112
 
 ## 5. TU boundaries
 - [ ] Junk pads everywhere; `.rodata`/`.data`/`.bss` per TU

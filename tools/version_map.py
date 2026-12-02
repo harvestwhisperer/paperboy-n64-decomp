@@ -48,7 +48,7 @@ leaves as raw `.word`s inside an unsplit function. So functions are first split 
 .rodata/.data that points inside one where a function can start, jump tables excluded (`jtbl_` blocks, and blocks whose
 address a function with a `jr` through a register loads: splat misses some tables): both versions are then cut at the
 same starts. Then every function is split after each `jr $ra` and its delay slot (before the delay
-slot if that is a prologue, `addiu $sp, $sp, -N`: junk or an empty function sharing it) unless a branch
+slot if that is a prologue, `addiu $sp, $sp, -N`: junk running into a function) unless a branch
 or a jump table (with a `jr` through a register before it) reaches past that point: splat leaves
 runs of small unreferenced methods unsplit in one version and not the other. --apply gives each new
 start its row (listed as `split` in the pads file).
@@ -139,7 +139,7 @@ class Func:
     def falls_through(self) -> bool:
         """True if execution runs off the end (no jump + delay slot, and no call as the last act)."""
         m, x = self.mnems, self.exits
-        if len(m) == 1:  # a piece cut off by a data pointer: the empty function before it took it as its delay slot
+        if len(m) == 1:  # a piece cut off before the prologue a junk `jr $ra` took as delay slot
             return not x[-1] and m[-1] not in ("jal", "jalr")
         return len(m) >= 2 and not x[-2] and not x[-1] and m[-2] not in ("jal", "jalr")
 
@@ -314,8 +314,8 @@ def data_pointers(ver: str, switches: set[str]) -> tuple[set[int], set[int]]:
 
 def rejoin_delay_slots(ff: list[Func], ptrs: set[int], refs: Counter) -> list[Func]:
     """A function that ends in a jump without its delay slot continues into the next one unless
-    that one is a known start (named, or a data pointer: an empty function sharing its delay
-    slot). Rejoin them; split_at_returns cuts them again in the right place."""
+    that one is a known start (named, or a data pointer). Rejoin them; split_at_returns cuts them
+    again in the right place."""
     out: list[Func] = []
     for f in ff:
         prev = out[-1] if out else None
@@ -332,8 +332,8 @@ def split_at_returns(ff: list[Func], jtbl: set[int], pads: list | None) -> list[
     for f in ff:
         cur, i = f, 0
         while i < len(cur.words) - 1:
-            # a `jr $ra` whose "delay slot" allocates a frame is junk (or an empty function) running
-            # into the next function's prologue: the delay slot word starts that function
+            # a `jr $ra` whose "delay slot" allocates a frame is junk running into the next
+            # function's prologue: the delay slot word starts that function
             prologue = cur.mnems[i + 1] == "addiu" and cur.ops[i + 1].startswith("$sp, $sp, -")
             k = i + 1 if prologue else i + 2
             if cur.mnems[i] == "jr" and cur.ops[i] == "$ra" and k < len(cur.words) \
@@ -359,18 +359,16 @@ def returns_inside(f: Func, k: int, jtbl: set[int]) -> bool:
 
 
 def can_start(f: Func, k: int) -> bool:
-    """Instruction k can begin a function: it follows a jump and its delay slot, is the delay slot
-    of an empty function's `jr $ra` (one that itself follows a jump and its delay slot), or sits on
-    a 0x10 boundary (as a delay slot, only if it reads nothing that is dead on entry: junk's `jr`
-    before an object); and it is no epilogue. (Stale
+    """Instruction k can begin a function: it follows a jump and its delay slot, or sits on a 0x10
+    boundary (if it is also the "delay slot" of a junk jump before it, only when it reads nothing
+    that is dead on entry); and it is no epilogue. (Stale
     words in data padding can point anywhere, e.g. at a return address.)"""
     m, o = f.mnems[k], f.ops[k]
     if (m == "lw" and o.startswith("$ra,")) or (m == "addiu" and re.fullmatch(r"\$sp, \$sp, (0x)?[0-9A-F]+", o)):
         return False  # an epilogue: a stale return address
     aligned = not (f.vram + 4 * k) % 0x10
-    if rabbitizer.Instruction(f.words[k - 1]).hasDelaySlot():  # k is a delay slot
-        empty = f.mnems[k - 1] == "jr" and f.ops[k - 1] == "$ra" and (k == 1 or (k >= 3 and f.mnems[k - 3] in JUMPS))
-        return empty or (aligned and not reads_dead_register(f.words[k:k + 1], allow_ra=True))
+    if rabbitizer.Instruction(f.words[k - 1]).hasDelaySlot():  # k is a delay slot: of junk only
+        return aligned and not reads_dead_register(f.words[k:k + 1], allow_ra=True)
     return (k >= 2 and f.mnems[k - 2] in JUMPS) or aligned
 
 
@@ -498,8 +496,7 @@ def pad_shaped(f: Func) -> bool:
 
 def strip_pads(ff: list[Func], refs: Counter, pads: list | None) -> list[Func]:
     out: list[Func] = []
-    # a one-word piece cut off at a shared delay slot (a data pointer) or a prologue runs into the
-    # next function
+    # a one-word piece cut off at a data pointer or before a prologue runs into the next function
     merged: list[Func] = []
     for f in ff:
         prev = merged[-1] if merged else None
@@ -739,7 +736,8 @@ def main() -> int:
             for seg, v, r, n, where in sorted(ps):
                 w.writerow([seg, f"{v:08X}", f"{r:X}", f"{n:#x}", f"{v + n:08X}",
                             where])
-        print(f"{ver}: {len(ps)} junk pad(s) -> {out.relative_to(ROOT)}")
+        print(f"{ver}: {sum(1 for p in ps if p[3])} junk pad(s), {sum(1 for p in ps if not p[3])} split(s)/merge(s)"
+              f" -> {out.relative_to(ROOT)}")
 
     out = ROOT / "research/version_map" / f"{a.ref}_{a.other}.tsv"
     out.parent.mkdir(parents=True, exist_ok=True)

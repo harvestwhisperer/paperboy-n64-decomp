@@ -92,7 +92,6 @@ these libraries can be built from source in phase 6. Details: `lib/<lib>/README.
 ## Open
 
 - Linker: junk-filled pads, rodata-first section order (`docs/rom_layout.md`).
-- Linker: junk-filled pads, rodata-first section order (`docs/rom_layout.md`).
 - Exceptions/RTTI: none seen so far (no `__throw`, no type-info strings).
 
 ## Pattern log

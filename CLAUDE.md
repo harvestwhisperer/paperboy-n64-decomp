@@ -89,6 +89,9 @@ ROMs (`baserom.z64` = `us`, `baserom.pal.z64`) sit in the repo root, untracked. 
   libgcc 2.8.1 and the developer's libc were compiled with the game's own `cc1n64 -O2`.
   `tools/lib_locate.py SRC [cpp flags]` finds a source file's functions in the ROM;
   `tools/lib_text.py` holds the library cuts (`research/libs/text_<ver>.tsv`).
+- Cross-version mapping: `tools/version_map.py pal [--apply]` (functions; junk pads it finds go to
+  `research/version_map/pads_<ver>.tsv`), then `tools/data_map.py [--apply]` (data labels). Re-run
+  both after changes that move function starts, until they add nothing.
 
 ## Subagents and parallel sessions
 
