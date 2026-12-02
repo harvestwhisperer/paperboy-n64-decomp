@@ -489,6 +489,7 @@ D_800045D4,rodata,,800045D4,800045D4,,src/main/tu_41CE0,literal,auto,float liter
 D_800045D8,rodata,,800045D8,800045D8,,src/main/tu_41CE0,literal,auto,float literal
 D_800045DC,rodata,,800045DC,800045DC,,src/main/tu_41CE0,literal,auto,float literal
 _vt.12InputManager,rodata,,800045E0,800045E0,,src/main/tu_42940,,tentative,
+D_80004628,rodata,,80004628,80004628,,pad/main_80004628,,auto,linker padding after tu_42940's .rodata
 _vt.12Unk_80004630,rodata,,80004630,80004630,,src/main/tu_42D90,,auto,
 D_80004660,rodata,,80004660,80004660,,src/main/tu_43650,,auto,
 D_80004664,rodata,,80004664,80004664,,src/main/tu_43650,,auto,
@@ -516,8 +517,9 @@ D_80004C68,rodata,,80004C68,80004C68,,src/main/tu_46B40,,auto,
 jtbl_80004C70,rodata,,80004C70,80004C70,,src/main/tu_46B40,,auto,
 _vt.13GolFileParser,rodata,,80004CA0,80004CA0,,src/main/tu_46B40,,tentative,
 D_80004D50,rodata,,80004D50,80004D50,,src/main/tu_46B40,,auto,
-jtbl_80004D60,rodata,,80004D60,80004D60,,src/main/tu_477C0,,auto,
+jtbl_80004D60,rodata,,80004D60,80004D60,,src/main/tu_477C0,literal,auto,jump table of func_80046E40's request switch
 _vt.19N64ControllerSystem,rodata,,80004DC0,80004DC0,,src/main/tu_477C0,,tentative,
+D_80004E08,rodata,,80004E08,80004E08,,pad/main_80004E08,,auto,linker padding after tu_477C0's .rodata
 D_80004E10,rodata,,80004E10,80004E10,,src/main/tu_48AD0,,auto,
 D_80004E14,rodata,,80004E14,80004E14,,src/main/tu_48AD0,,auto,
 D_80004E18,rodata,,80004E18,80004E18,,src/main/tu_48AD0,,auto,
@@ -3428,6 +3430,7 @@ D_80076630,data,,80076630,800766E0,,src/main/tu_465A0,,auto,
 D_80076640,data,,80076640,800766F0,,src/main/tu_46B40,,auto,
 D_80076644,data,,80076644,800766F4,,src/main/tu_46B40,,auto,
 D_800766A0,data,,800766A0,80076750,,src/main/tu_477C0,,auto,
+D_800766C0,data,,800766C0,80076770,,src/main/tu_477C0,,auto,reply message the controller thread sends
 D_800766E0,data,,800766E0,80076790,,src/main/tu_477C0,,auto,
 D_80076700,data,,80076700,800767B0,,src/main/tu_477C0,,auto,
 D_80076720,data,,80076720,800767D0,,src/main/tu_477C0,,auto,

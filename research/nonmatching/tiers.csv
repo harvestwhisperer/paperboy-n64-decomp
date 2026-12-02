@@ -1,1 +1,2 @@
 function,tu,tier,differs
+poll__19N64ControllerSysteml,src/main/tu_477C0,2,device loop strength-reduces &devices[i] to one pointer; ROM adds an offset to this
