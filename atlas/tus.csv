@@ -822,3 +822,5 @@ pad/main_80000A58,pad,,,split,linker padding after tu_D260's .rodata
 pad/main_80000B68,pad,,,split,linker padding after tu_D2C0's .rodata
 pad/main_80000ED8,pad,,,split,linker padding after tu_11890's .rodata
 pad/main_80070B74,pad,,,split,linker padding after tu_28F80's .data
+pad/main_80070B94,pad,,,split,"zero bytes after tu_29ED0's .data: 12 bytes of padding, then an unreferenced 0x2000-byte object of tu_29ED0, tu_2A4A0 or tu_2A500"
+pad/main_80002548,pad,,,split,linker padding after tu_29ED0's .rodata
