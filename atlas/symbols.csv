@@ -609,21 +609,22 @@ D_8000542C,rodata,,8000542C,8000542C,,src/main/tu_4C060,literal,auto,string game
 D_80005434,rodata,,80005434,80005434,,pad/main_80005434,,auto,linker padding after tu_4C060's .rodata
 D_80005440,rodata,,80005440,80005440,,src/main/tu_4C370,,auto,string GAMEDATA (stub: it precedes func_8004B898's float literal)
 D_8000544C,rodata,,8000544C,8000544C,,src/main/tu_4C370,literal,auto,float 150
-D_80005450,rodata,,80005450,80005450,,src/main/tu_4C630,,auto,
-D_80005454,rodata,,80005454,80005454,,src/main/tu_4C630,,auto,
-D_80005458,rodata,,80005458,80005458,,src/main/tu_4C630,,auto,
-D_8000545C,rodata,,8000545C,8000545C,,src/main/tu_4C630,,auto,
-D_80005460,rodata,,80005460,80005460,,src/main/tu_4C630,,auto,
-D_80005464,rodata,,80005464,80005464,,src/main/tu_4C630,,auto,
-D_80005468,rodata,,80005468,80005468,,src/main/tu_4C630,,auto,
-D_8000546C,rodata,,8000546C,8000546C,,src/main/tu_4C630,,auto,
-D_80005470,rodata,,80005470,80005470,,src/main/tu_4C630,,auto,
-D_80005474,rodata,,80005474,80005474,,src/main/tu_4C630,,auto,
-D_80005478,rodata,,80005478,80005478,,src/main/tu_4C630,,auto,
-D_8000547C,rodata,,8000547C,8000547C,,src/main/tu_4C630,,auto,
-D_80005480,rodata,,80005480,80005480,,src/main/tu_4C630,,auto,
-D_80005484,rodata,,80005484,80005484,,src/main/tu_4C630,,auto,
-D_80005488,rodata,,80005488,80005488,,src/main/tu_4C630,,auto,
+D_80005450,rodata,,80005450,80005450,,src/main/tu_4C630,literal,auto,float 1
+D_80005454,rodata,,80005454,80005454,,src/main/tu_4C630,literal,auto,float 16
+D_80005458,rodata,,80005458,80005458,,src/main/tu_4C630,literal,auto,float 6400
+D_8000545C,rodata,,8000545C,8000545C,,src/main/tu_4C630,literal,auto,float 0.9
+D_80005460,rodata,,80005460,80005460,,src/main/tu_4C630,literal,auto,float 150
+D_80005464,rodata,,80005464,80005464,,src/main/tu_4C630,literal,auto,float 1
+D_80005468,rodata,,80005468,80005468,,src/main/tu_4C630,literal,auto,float 1
+D_8000546C,rodata,,8000546C,8000546C,,src/main/tu_4C630,literal,auto,float 16
+D_80005470,rodata,,80005470,80005470,,src/main/tu_4C630,literal,auto,float 6400
+D_80005474,rodata,,80005474,80005474,,src/main/tu_4C630,literal,auto,float 150
+D_80005478,rodata,,80005478,80005478,,src/main/tu_4C630,literal,auto,float 1
+D_8000547C,rodata,,8000547C,8000547C,,src/main/tu_4C630,literal,auto,float 1
+D_80005480,rodata,,80005480,80005480,,src/main/tu_4C630,literal,auto,float 16
+D_80005484,rodata,,80005484,80005484,,src/main/tu_4C630,literal,auto,float 6400
+D_80005488,rodata,,80005488,80005488,,src/main/tu_4C630,literal,auto,float 1
+D_8000548C,rodata,,8000548C,8000548C,,pad/main_8000548C,,auto,linker padding after tu_4C630's .rodata
 D_80005490,rodata,,80005490,80005490,,src/main/tu_4CD90,literal,auto,string GAMEDATA\AUDIO\AUDION64
 D_800054A8,rodata,,800054A8,800054A8,,src/main/tu_4CD90,literal,auto,string GAMEDATA\AUDIO
 D_800054B8,rodata,,800054B8,800054B8,,src/main/tu_4CD90,literal,auto,string GAMEDATA

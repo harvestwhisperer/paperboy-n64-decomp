@@ -102,6 +102,10 @@ struct Unk_80127330 {
 struct Unk_80128620 {
     /* 0x000 */ u8 pad0[0x240];
     /* 0x240 */ u32 unk240;
+    /* 0x244 */ u32 unk244;
+    /* 0x248 */ u32 unk248; // set: sound effects use the index before their own
+    /* 0x24C */ u32 unk24C; // set: tu_4EE50 replaces the sounds of kind 0
+    /* 0x250 */ u32 unk250; // set: tu_4EE50 replaces the sounds of kind 1
 };
 
 // Places the vptr of the object at D_80128FD8 after its first 0x30 bytes of data.

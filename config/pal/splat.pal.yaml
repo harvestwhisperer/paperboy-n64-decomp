@@ -235,6 +235,7 @@ segments:
       - [0x6034, rodatabin, pad/main_80005434]
       - [0x6040, .rodata, src/main/tu_4C370]
       - [0x6050, .rodata, src/main/tu_4C630]
+      - [0x608C, rodatabin, pad/main_8000548C]
       - [0x6090, .rodata, src/main/tu_4CD90]
       - [0x60C4, rodatabin, pad/main_800054C4]
       - [0x60D0, .rodata, src/main/tu_4D370]

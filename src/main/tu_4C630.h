@@ -7,21 +7,10 @@
 extern "C" {
 #endif
 
+/* The next voice serial (Unk_8004C158::serial). */
+extern u32 D_80076D30;
 /* Does nothing. */
 void func_8004BF54(void);
-void func_8004BA30(void* voice);
-void func_8004BBE4(void* voice);
-void func_8004BCE0(void* voice);
-void func_8004BD90(void* voice);
-s32 func_8004BDEC(void* voice);
-void func_8004BDF8(void* voice);
-void func_8004BE54(void* voice, s32 arg1, s32 group, s32 data, void* sound);
-void func_8004BF88(void* voice, f32 volume);
-s32 func_8004C00C(void* voice);
-void func_8004C050(void* voice);
-void func_8004C09C(void* voice);
-void func_8004C134(void* voice, s32 flags);
-void* func_8004C158(void* voice);
 
 #ifdef __cplusplus
 }

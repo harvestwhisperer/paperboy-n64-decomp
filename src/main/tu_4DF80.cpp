@@ -7,49 +7,49 @@
 
 u32 D_80076D60 = 0;
 
-void Unk_8004D5DC::func_8004D380(s32 arg1, u16 id, f32 arg3) {
+void Unk_8004D5DC::func_8004D380(Unk_8004C158_Owner* owner, u16 id, f32 volume) {
     Unk_8004DB70* sound = this->bank->func_8004D614(id);
 
     if (sound != NULL) {
         Unk_8004D350* player;
         s32 data = sound->effect;
         player = D_80076D50;
-        player->func_8004CCF4(arg1, this->group, data, sound, arg3);
+        player->func_8004CCF4(owner, this->pos, data, sound, volume);
     }
 }
 
-s32 Unk_8004D5DC::func_8004D3EC(s32 arg1, u16 id) {
+s32 Unk_8004D5DC::func_8004D3EC(Unk_8004C158_Owner* owner, u16 id) {
     Unk_8004DB70* sound = this->bank->func_8004D614(id);
 
     if (sound != NULL) {
         Unk_8004D350* player;
         s32 data = sound->effect;
         player = D_80076D50;
-        return player->func_8004CDC0(arg1, this->group, data, sound);
+        return player->func_8004CDC0(owner, this->pos, data, sound);
     }
     return 0;
 }
 
 void Unk_8004D5DC::func_8004D44C() {
-    D_80076D50->func_8004D054(this->group);
+    D_80076D50->func_8004D054(this->pos);
 }
 
 void Unk_8004D5DC::func_8004D478() {
-    D_80076D50->func_8004D0B8(this->group);
+    D_80076D50->func_8004D0B8(this->pos);
 }
 
 s32 Unk_8004D5DC::func_8004D4A4(u16 id) {
     return this->bank->func_8004D614(id) != NULL;
 }
 
-void Unk_8004D5DC::func_8004D4C8(s32 arg1, u16 id) {
+void Unk_8004D5DC::func_8004D4C8(Unk_8004C158_Owner* owner, u16 id) {
     Unk_8004DB70* sound = this->bank->func_8004D614(id);
 
     if (sound != NULL) {
         Unk_8004D350* player;
         s32 data = sound->effect;
         player = D_80076D50;
-        player->func_8004C8B8(arg1, this->group, data, sound);
+        player->func_8004C8B8(owner, this->pos, data, sound);
     }
 }
 
@@ -59,18 +59,18 @@ void Unk_8004D5DC::func_8004D524() {
         this->func_8004D478();
     }
     this->bank = NULL;
-    this->group = 0;
+    this->pos = NULL;
 }
 
-// Opens the bank `bankName` (loading it if needed) for channel group `group`.
-void Unk_8004D5DC::func_8004D560(const char* bankName, s32 group) {
+// Opens the bank `bankName` (loading it if needed) at `pos`.
+void Unk_8004D5DC::func_8004D560(const char* bankName, Vec3f* pos) {
     Unk_8004DB44* banks = D_80076D70;
 
     this->active = 1;
     if (*bankName != '\0') {
         this->bank = banks->func_8004D7C0(bankName);
         if (this->bank != NULL) {
-            this->group = group;
+            this->pos = pos;
         }
     }
 }
@@ -81,7 +81,7 @@ Unk_8004D5DC::~Unk_8004D5DC() {
 
 Unk_8004D5DC::Unk_8004D5DC() {
     this->active = 0;
-    this->group = 0;
+    this->pos = NULL;
     this->bank = NULL;
 }
 
