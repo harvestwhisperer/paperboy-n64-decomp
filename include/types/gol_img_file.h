@@ -37,10 +37,7 @@ struct GolImgFile {
     /* 0x099 */ u8 unk99;
     /* 0x09A */ u8 unk9A;
     /* 0x09B */ u8 unk9B;
-    /* 0x09C */ u8 unk9C;
-    /* 0x09D */ u8 unk9D;
-    /* 0x09E */ u8 unk9E;
-    /* 0x09F */ u8 unk9F;
+    /* 0x09C */ ColorRGBA unk9C;
     /* 0x0A0 */ u32 unkA0;
     /* 0x0A4 */ ColorRGBA palette[256];
     /* 0x4A4 */ u8 unk4A4[0x100];

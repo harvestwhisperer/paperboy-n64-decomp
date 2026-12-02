@@ -13,7 +13,7 @@ class GolPalettedTexture : public GolTexture {
     GolPaletteBase* vfunc8() asm("func_80026F1C");
     void vfunc14(GolRenderDevice* ctx, GolSurfaceFormat* pf, s32 w, s32 h) asm("func_80026F68");
     void vfunc15() asm("func_80026F24");
-    void vfunc16(GolRenderDevice* ctx, BunyipScene* scene) asm("func_800270F0");
+    void vfunc16(GolRenderDevice* ctx, GolImgFile* scene) asm("func_800270F0");
 
     GolTexturePalette* func_800270E8() asm("func_800270E8");
 

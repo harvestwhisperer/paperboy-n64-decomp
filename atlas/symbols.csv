@@ -248,9 +248,10 @@ D_80001EBC,rodata,,80001EBC,80001EBC,,src/main/tu_25B30,,auto,
 D_80001EC0,rodata,,80001EC0,80001EC0,,src/main/tu_25B30,,auto,
 D_80001EC4,rodata,,80001EC4,80001EC4,,src/main/tu_25B30,,auto,
 _vt.15GolRenderDevice,rodata,,80001EC8,80001EC8,,src/main/tu_25B30,,tentative,
-D_800020F0,rodata,,800020F0,800020F0,,src/main/tu_27750,,auto,
-_vt.17GolTexturePalette,rodata,,800020F8,800020F8,,src/main/tu_27750,,tentative,
-D_80002150,rodata,,80002150,80002150,,src/main/tu_27B10,,auto,
+D_800020F0,rodata,,800020F0,800020F0,,src/main/tu_27750,literal,auto,
+_vt.17GolTexturePalette,rodata,,800020F8,800020F8,0x50,src/main/tu_27750,,tentative,
+D_80002148,rodata,,80002148,80002148,,pad/main_80002148,,auto,linker padding after tu_27750's .rodata
+D_80002150,rodata,,80002150,80002150,,src/main/tu_27B10,literal,auto,
 _vt.18GolPalettedTexture,rodata,,80002158,80002158,,src/main/tu_27B10,,tentative,
 D_800021E0,rodata,,800021E0,800021E0,,src/main/tu_27D10,,auto,object start before the first referenced label
 D_800021E8,rodata,,800021E8,800021E8,,src/main/tu_27D10,,auto,
@@ -263,7 +264,7 @@ D_800022F4,rodata,,800022F4,800022F4,,src/main/tu_29290,,auto,
 jtbl_80002300,rodata,,80002300,80002300,,src/main/tu_29290,,auto,
 _vt.12Unk_80002320,rodata,,80002320,80002320,,src/main/tu_29290,,auto,
 _vt.12Unk_800023D0,rodata,,800023D0,800023D0,,src/main/tu_29290,,auto,
-D_80002430,rodata,,80002430,80002430,,src/main/tu_29B80,,auto,
+D_80002430,rodata,,80002430,80002430,0x4,src/main/tu_29B80,global,auto,const ColorRGBA {0;0;0;0}: color key GolTexture::vfunc16 stores when the device sets flag 0x200
 _vt.10GolTexture,rodata,,80002438,80002438,,src/main/tu_29B80,,tentative,
 D_800024C0,rodata,,800024C0,800024C0,,src/main/tu_29ED0,,auto,
 _vt.14GdbVertexArray,rodata,,800024C8,800024C8,,src/main/tu_29ED0,,tentative,
@@ -3376,7 +3377,9 @@ D_80070B20,data,,80070B20,80070BD0,,src/main/tu_23450,,auto,
 D_80070B30,data,,80070B30,80070BE0,,src/main/tu_25690,,auto,
 D_80070B34,data,,80070B34,80070BE4,,pad/main_80070B34,,auto,linker padding after tu_25690's .data
 D_80070B40,data,,80070B40,80070BF0,,src/main/tu_27750,,auto,
+D_80070B44,data,,80070B44,80070BF4,,pad/main_80070B44,,auto,linker padding after tu_27750's .data
 D_80070B50,data,,80070B50,80070C00,,src/main/tu_27B10,,auto,
+D_80070B54,data,,80070B54,80070C04,,pad/main_80070B54,,auto,linker padding after tu_27B10's .data
 D_80070B60,data,,80070B60,80070C10,,src/main/tu_27D10,,auto,
 D_80070B70,data,,80070B70,80070C20,,src/main/tu_28F80,,auto,
 D_80070B80,data,,80070B80,80070C30,,src/main/tu_29290,,auto,
