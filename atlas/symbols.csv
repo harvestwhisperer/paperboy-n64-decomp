@@ -520,18 +520,18 @@ D_80004D50,rodata,,80004D50,80004D50,,src/main/tu_46B40,,auto,
 jtbl_80004D60,rodata,,80004D60,80004D60,,src/main/tu_477C0,literal,auto,jump table of func_80046E40's request switch
 _vt.19N64ControllerSystem,rodata,,80004DC0,80004DC0,,src/main/tu_477C0,,tentative,
 D_80004E08,rodata,,80004E08,80004E08,,pad/main_80004E08,,auto,linker padding after tu_477C0's .rodata
-D_80004E10,rodata,,80004E10,80004E10,,src/main/tu_48AD0,,auto,
-D_80004E14,rodata,,80004E14,80004E14,,src/main/tu_48AD0,,auto,
-D_80004E18,rodata,,80004E18,80004E18,,src/main/tu_48AD0,,auto,
-D_80004E1C,rodata,,80004E1C,80004E1C,,src/main/tu_48AD0,,auto,
-D_80004E20,rodata,,80004E20,80004E20,,src/main/tu_48AD0,,auto,
-D_80004E24,rodata,,80004E24,80004E24,,src/main/tu_48AD0,,auto,
-D_80004E28,rodata,,80004E28,80004E28,,src/main/tu_48AD0,,auto,
-D_80004E2C,rodata,,80004E2C,80004E2C,,src/main/tu_48AD0,,auto,
-D_80004E30,rodata,,80004E30,80004E30,,src/main/tu_48AD0,,auto,
-D_80004E34,rodata,,80004E34,80004E34,,src/main/tu_48AD0,,auto,
-D_80004E38,rodata,,80004E38,80004E38,,src/main/tu_48AD0,,auto,
-D_80004E3C,rodata,,80004E3C,80004E3C,,src/main/tu_48AD0,,auto,
+D_80004E10,rodata,,80004E10,80004E10,,src/main/tu_48AD0,literal,auto,float literal
+D_80004E14,rodata,,80004E14,80004E14,,src/main/tu_48AD0,literal,auto,float literal
+D_80004E18,rodata,,80004E18,80004E18,,src/main/tu_48AD0,literal,auto,float literal
+D_80004E1C,rodata,,80004E1C,80004E1C,,src/main/tu_48AD0,literal,auto,float literal
+D_80004E20,rodata,,80004E20,80004E20,,src/main/tu_48AD0,literal,auto,float literal
+D_80004E24,rodata,,80004E24,80004E24,,src/main/tu_48AD0,literal,auto,float literal
+D_80004E28,rodata,,80004E28,80004E28,,src/main/tu_48AD0,literal,auto,float literal
+D_80004E2C,rodata,,80004E2C,80004E2C,,src/main/tu_48AD0,literal,auto,float literal
+D_80004E30,rodata,,80004E30,80004E30,,src/main/tu_48AD0,literal,auto,float literal
+D_80004E34,rodata,,80004E34,80004E34,,src/main/tu_48AD0,literal,auto,float literal
+D_80004E38,rodata,,80004E38,80004E38,,src/main/tu_48AD0,literal,auto,float literal
+D_80004E3C,rodata,,80004E3C,80004E3C,,src/main/tu_48AD0,literal,auto,float literal
 _vt.16ControllerDevice,rodata,,80004E40,80004E40,,src/main/tu_48AD0,,tentative,
 D_80004F78,rodata,,80004F78,80004F78,,src/main/tu_48AD0,literal,auto,float literal
 D_80004F7C,rodata,,80004F7C,80004F7C,,src/main/tu_48AD0,literal,auto,float literal

@@ -1,5 +1,3 @@
 function,tu,tier,differs
 poll__19N64ControllerSysteml,src/main/tu_477C0,2,device loop strength-reduces &devices[i] to one pointer; ROM adds an offset to this
-func_80047ED0,src/main/tu_48AD0,2,0x10 bytes longer: stick normalisation scheduled differently
-func_80048024,src/main/tu_48AD0,2,one instruction shorter; stick normalisation scheduled differently
-onInput__16ControllerDevicelll,src/main/tu_48AD0,1,register allocation of the code index and value
+onInput__16ControllerDevicelll,src/main/tu_48AD0,1,value and index in t0/a0 (ROM: a0/a1)

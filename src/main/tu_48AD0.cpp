@@ -2,73 +2,52 @@
 #include "types/input/input_device.h"
 #include "types/n64_controller_system.h"
 
-#ifdef NON_MATCHING
-void ControllerDevice::func_80047ED0() {  // differs: 0x10 bytes longer, the stick normalisation scheduled differently
-    f32 nx, ny;
-    s32 v;
+/* A stick axis with the dead zone taken out, scaled to [-1, 1] (full tilt is 75). */
+static inline f32 stickValue(ControllerDevice* self, s8 raw) {
     s32 stick;
     s32 dz;
 
-    dz = this->deadzone;
-    stick = this->pad->stick_x;
-    if (dz < stick) {
-        v = stick - dz;
-    } else {
-        v = stick + dz;
-        if (stick >= -dz) {
-            v = 0;
+    stick = raw;
+    dz = self->deadzone;
+    if (dz >= stick) {
+        if (stick < -dz) {
+            stick += dz;
+        } else {
+            stick = 0;
         }
-    }
-    nx = (f32)v / (75.0f - (f32)this->deadzone);
-    if (nx > 1.0f) {
-        nx = 1.0f;
-    } else if (nx < -1.0f) {
-        nx = -1.0f;
-    }
-    this->func_800410E0(nx, *(s32*)&this->sticks[0], 0x40000000);
-
-    dz = this->deadzone;
-    stick = this->pad->stick_y;
-    if (dz < stick) {
-        v = stick - dz;
     } else {
-        v = stick + dz;
-        if (stick >= -dz) {
-            v = 0;
-        }
+        stick -= dz;
     }
-    ny = (f32)v / (75.0f - (f32)this->deadzone);
-    if (ny > 1.0f) {
-        ny = 1.0f;
-    } else if (ny < -1.0f) {
-        ny = -1.0f;
+    f32 r = (f32)stick / (75.0f - (f32)self->deadzone);
+    if (r > 1.0f) {
+        r = 1.0f;
+    } else if (r < -1.0f) {
+        r = -1.0f;
     }
-    this->func_800410E0(ny, *(s32*)&this->sticks[1], 0x40000002);
+    return r;
 }
-#else
-INCLUDE_ASM("src/main/tu_48AD0", func_80047ED0);
-#endif
 
-#ifdef NON_MATCHING
-s32 ControllerDevice::vfunc6(s32 arg1) {  // differs: one instruction shorter, the stick normalisation scheduled differently
+void ControllerDevice::func_80047ED0() {
+    this->func_800410E0(stickValue(this, this->pad->stick_x), this->sticks[0], 0x40000000);
+    this->func_800410E0(stickValue(this, this->pad->stick_y), this->sticks[1], 0x40000002);
+}
+
+s32 ControllerDevice::vfunc6(s32 arg1) {
     s32 mask;
     s32 i;
-    s32 v;
-    s32 stick;
-    s32 dz;
-    f32 nx, ny;
 
     if (this->pad->errno != 0) {
-        return (this->pad->errno & 8) != 0;
+        s32 err = this->pad->errno & 8;
+        return err != 0;
     }
     this->pad->stick_y = -this->pad->stick_y;
     if (this->handler != NULL) {
-        if (this->pad->button != this->prevButton) {
+        if (this->pad->button != this->prev.button) {
             i = 0;
             mask = 1;
             do {
                 s32 curBit = this->pad->button & mask;
-                if (curBit != (this->prevButton & mask)) {
+                if (curBit != (this->prev.button & mask)) {
                     this->onInput(i | 0x30000000, curBit != 0, 1);
                 }
                 i++;
@@ -79,51 +58,12 @@ s32 ControllerDevice::vfunc6(s32 arg1) {  // differs: one instruction shorter, t
             this->func_80047ED0();
         }
     }
-
-    dz = this->deadzone;
-    stick = this->pad->stick_x;
-    if (dz < stick) {
-        v = stick - dz;
-    } else {
-        v = stick + dz;
-        if (stick >= -dz) {
-            v = 0;
-        }
-    }
-    nx = (f32)v / (75.0f - (f32)this->deadzone);
-    if (nx > 1.0f) {
-        nx = 1.0f;
-    } else if (nx < -1.0f) {
-        nx = -1.0f;
-    }
-    this->sticks[0] = nx;
-
-    dz = this->deadzone;
-    stick = this->pad->stick_y;
-    if (dz < stick) {
-        v = stick - dz;
-    } else {
-        v = stick + dz;
-        if (stick >= -dz) {
-            v = 0;
-        }
-    }
-    ny = (f32)v / (75.0f - (f32)this->deadzone);
-    if (ny > 1.0f) {
-        ny = 1.0f;
-    } else if (ny < -1.0f) {
-        ny = -1.0f;
-    }
-    this->sticks[1] = ny;
-
-    *(u32*)&this->prevButton = *(u32*)this->pad;
-    this->prevErrno = *(s16*)((u8*)this->pad + 4);
+    this->sticks[0] = stickValue(this, this->pad->stick_x);
+    this->sticks[1] = stickValue(this, this->pad->stick_y);
+    this->prev = *this->pad;
     InputDevice::vfunc6(arg1);
     return 0;
 }
-#else
-INCLUDE_ASM("src/main/tu_48AD0", func_80048024);
-#endif
 
 void ControllerDevice::vfunc26() {
 }
@@ -226,7 +166,7 @@ void ControllerDevice::onRepeat(s32 axis, f32 val) {
 }
 
 #ifdef NON_MATCHING
-void ControllerDevice::onInput(s32 code, s32 value, s32 deliver) {  // differs: registers of the code index and value
+void ControllerDevice::onInput(s32 code, s32 value, s32 deliver) {  // differs: value and index in t0/a0 (ROM: a0/a1)
     s8 state;
     s32 outCode;
     s32 codeSave;
@@ -234,17 +174,17 @@ void ControllerDevice::onInput(s32 code, s32 value, s32 deliver) {  // differs: 
     s32 bit;
 
     outCode = code & 0xF0000000;
-    idx = code & 0xFFFF;
+    codeSave = code;
+    idx = codeSave & 0xFFFF;
     state = value;
     bit = 1 << idx;
-    codeSave = code;
 
     switch (outCode) {
         case 0x30000000:
             if (state != 0) {
-                this->prevButton = this->prevButton | bit;
+                this->prev.button = this->prev.button | bit;
             } else {
-                this->prevButton = this->prevButton & ~bit;
+                this->prev.button = this->prev.button & ~bit;
             }
             outCode |= this->buttonMap[idx];
             break;
@@ -282,7 +222,7 @@ f32 ControllerDevice::getAxisValue(s32 mask) {
 s32 ControllerDevice::getButtonState(s32 code) {
     switch (code & 0xF0000000) {
         case 0x30000000:
-            return this->prevButton & (1 << code);
+            return this->prev.button & (1 << code);
         case 0x40000000:
             return this->buttonStates[code & 0xFFFF];
         default:
@@ -292,12 +232,12 @@ s32 ControllerDevice::getButtonState(s32 code) {
 
 void ControllerDevice::func_8004869C() {
     if (this->handler != NULL) {
-        if (this->pad->button != this->prevButton) {
+        if (this->pad->button != this->prev.button) {
             s32 i = 0;
             s32 mask = 1;
             do {
                 s32 curBit = this->pad->button & mask;
-                if (curBit != (this->prevButton & mask)) {
+                if (curBit != (this->prev.button & mask)) {
                     this->onInput(i | 0x30000000, curBit != 0, 1);
                 }
                 i++;
@@ -354,7 +294,7 @@ s32 ControllerDevice::func_8004880C(InputManager* system, s32 port) {
 void ControllerDevice::init() {
     InputDevice::init();
     this->system = NULL;
-    memset(&this->prevButton, 0, 6);
+    memset(&this->prev, 0, sizeof(this->prev));
     memset(this->buttonStates, 0, 4);
     memset(this->sticks, 0, 8);
     this->unk44 = 0xE;
