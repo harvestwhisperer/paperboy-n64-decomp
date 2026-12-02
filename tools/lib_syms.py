@@ -51,8 +51,8 @@ import sect_split  # noqa: E402
 from ultralib import (R_MIPS_26, R_MIPS_32, R_MIPS_HI16, R_MIPS_LO16, ROMS, parse_elf,  # noqa: E402
                       sext16)
 
-CODE_LINE = re.compile(r"^\s*- \[0x([0-9A-Fa-f]+), (?:c|cpp|asm|hasm|textbin), ([^\]]+)\]")
-C_LINE = re.compile(r"^\s*- \[0x([0-9A-Fa-f]+), c, (lib/[\w/]+)\]")
+CODE_LINE = re.compile(r"^\s*- \[0x([0-9A-Fa-f]+), (?:c|cpp|asm|hasm|textbin|ultralib), ([^\]]+)\]")
+C_LINE = re.compile(r"^\s*- \[0x([0-9A-Fa-f]+), (?:c|ultralib), (lib/[\w/]+)\]")
 PIECE = re.compile(r"^\s*- \[0x([0-9A-Fa-f]+), \.?(rodata|data), (lib/[\w/]+)\]")
 BSS = re.compile(r"^\s*- \{ start: 0x[0-9A-Fa-f]+, type: \.?bss, vram: 0x([0-9A-Fa-f]+), name: (lib/[\w/]+) \}")
 DATA_SECTS = (".rodata", ".data", ".bss")
@@ -61,13 +61,14 @@ LITERAL = re.compile(r"^RDATA_SYM_\d+$")
 
 
 def source_tus() -> list[str]:
-    """Library TUs built from source: `c` in a config, a source file without INCLUDE_ASM."""
+    """Library TUs built from source (`c` in a config, a source file without INCLUDE_ASM) or
+    linked from an archive (`ultralib`)."""
     out = []
     for ver in atlas.VERSIONS:
         for ln in (ROOT / "config" / ver / f"splat.{ver}.yaml").read_text().splitlines():
             if (m := C_LINE.match(ln)) and m[2] not in out:
                 src = ROOT / f"{m[2]}.c"
-                if src.exists() and "INCLUDE_ASM(" not in src.read_text():
+                if ", ultralib, " in ln or src.exists() and "INCLUDE_ASM(" not in src.read_text():
                     out.append(m[2])
     return out
 
@@ -122,7 +123,7 @@ def place(o, text: int, rom: bytes, rom_of) -> tuple[dict[str, set[int]], dict[s
 
             def note(s, addr):
                 addr &= 0xFFFFFFFF
-                if s.sect == "UND":
+                if s.sect in ("UND", "COM"):  # an external, or a common (placed by the linker)
                     ext[s.name].add(addr)
                 elif s.sect in (".text", *DATA_SECTS):
                     bases[s.sect].add((addr - (0 if s.kind == "SECTION" else s.value)) & 0xFFFFFFFF)
@@ -142,7 +143,7 @@ def place(o, text: int, rom: bytes, rom_of) -> tuple[dict[str, set[int]], dict[s
                     pc = base + off
                     tgt = ((pc + 4) & 0xF0000000) | ((word(rom, at + off) & 0x3FFFFFF) << 2)
                     note(s, tgt - ((word(obj, off) & 0x3FFFFFF) << 2))
-                elif typ == R_MIPS_32:
+                elif typ == R_MIPS_32:  # objects from tools/lib_member.py carry SN's common addend
                     note(s, word(rom, at + off) - word(obj, off))
 
 
@@ -262,6 +263,38 @@ def cmd_check(vers: list[str]) -> int:
     return 1 if bad else 0
 
 
+def commons_of(lays, ref: str, row_at) -> dict[str, tuple[str, dict[str, int], int]]:
+    """common -> (owner TU, {version: address}, size). The SN linker allocated each common after
+    the .bss statics of the first object (link order) that declares it; one that no linked object
+    declares (an unlinked archive member's, such as kdebugserver's __osThreadSave) goes with the
+    first object that refers to it, if it lies in a library's .bss outside every object."""
+    order = sorted(lays[ref], key=lambda t: lays[ref][t][1][".text"])
+    defined = {s.name for t in order for s in lays[ref][t][0].syms if s.sect not in ("UND", "COM")}
+    statics = [(sect[".bss"], sect[".bss"] + o.size(".bss")) for o, sect, _ in lays[ref].values()
+               if ".bss" in sect and o.size(".bss")]
+    owner: dict[str, str] = {}
+    size: dict[str, int] = {}
+    for t in order:
+        for s in lays[ref][t][0].syms:
+            if s.sect == "COM":
+                owner.setdefault(s.name, t)
+                size[s.name] = max(size.get(s.name, 0), s.size)
+    for t in order:
+        o, _, exts = lays[ref][t]
+        for s in o.syms:
+            if s.sect == "UND" and s.name not in owner and s.name not in defined and s.name in exts:
+                a = exts[s.name]
+                r = row_at("bss", ref, a)
+                if r is not None and r["tu"].startswith("lib/") and not any(lo <= a < hi for lo, hi in statics):
+                    owner[s.name] = t
+    out = {}
+    for n, t in owner.items():
+        addr = {v: next(e[n] for _, _, e in lays[v].values() if n in e)
+                for v in atlas.VERSIONS if any(n in e for _, _, e in lays[v].values())}
+        out[n] = (t, addr, size.get(n, 0))
+    return out
+
+
 def cmd_apply(dry: bool) -> int:
     tus = source_tus()
     lays = {}
@@ -297,6 +330,8 @@ def cmd_apply(dry: bool) -> int:
                      and id(r) not in drops_ids), None)
 
     drops_ids: set[int] = set()
+    commons = commons_of(lays, ref, row_at)
+    common_addrs = {a[ref] for _, a, _ in commons.values() if ref in a}
     for tu, (o, sect, exts) in lays[ref].items():
         covered = []  # (kind, start, end) in ref
         for s in o.syms:
@@ -361,7 +396,7 @@ def cmd_apply(dry: bool) -> int:
             if s not in sect or not o.size(s):
                 continue
             ends = {v: lays[v][tu][1][s] + o.size(s) for v in atlas.VERSIONS if tu in lays[v]}
-            if not ends[ref] % 16:
+            if not ends[ref] % 16 or s == ".bss" and ends[ref] in common_addrs:
                 continue
             kind = KIND[s]
             seg = sect_split.seg_of(sect_split.seg_layout(ref), ends[ref])
@@ -390,6 +425,33 @@ def cmd_apply(dry: bool) -> int:
             elif not hit:
                 notes.append(f"{tu}: external {n} at {a:08X} has no atlas row")
 
+    # commons: a .bss piece per owner, in asm, whose labels define them at their ROM addresses
+    blocks: dict[str, str] = {}
+    for n, (owner, addr, size) in commons.items():
+        if ref not in addr:
+            notes.append(f"common {n} ({Path(owner).name}): nothing linked refers to it; no space")
+            continue
+        block = f"{owner.split('/src/')[0]}/commons/{Path(owner).name}"
+        blocks[block] = owner
+        r = row_at("bss", ref, addr[ref])
+        if r is None:
+            r = {k: "" for k in atlas.SYM_FIELDS}
+            r.update(name=n, kind="bss", status="lib")
+            adds.append(r)
+            rows.append(r)
+        elif r["name"] != n and r["status"] == "auto" and (r["name"], n) not in renames:
+            renames.append((r["name"], n))
+        for v, a in addr.items():
+            if r[v] and int(r[v], 16) != a:
+                notes.append(f"common {n}: {r['name']} {v} {r[v]} but the relocations put it at {a:08X}")
+            r[v] = f"{a:08X}"
+        r.update(tu=block, scope="global")
+        if size:
+            r["size"] = f"0x{size:X}"
+            for x in rows:
+                if x is not r and x["kind"] == "bss" and x[ref] and addr[ref] < int(x[ref], 16) < addr[ref] + size \
+                        and x["status"] not in ("named", "tentative"):
+                    drops_ids.add(id(x))
     drops = [x for x in rows if id(x) in drops_ids]
     for n in notes:
         print(n)
@@ -406,13 +468,18 @@ def cmd_apply(dry: bool) -> int:
     atlas.write_csv(atlas.SYMBOLS, atlas.SYM_FIELDS, sorted(rows, key=atlas.sort_key))
     tus_rows = atlas.read_csv(atlas.TUS, atlas.TU_FIELDS)
     have = {r["tu"] for r in tus_rows}
+    for block in sorted(set(blocks) - have):  # data-only TUs: no .text range
+        r = {k: "" for k in atlas.TU_FIELDS}
+        r.update(tu=block, category=block.split("/commons/")[0], status="lib",
+                 notes=f"commons the linker allocated after {Path(blocks[block]).name}'s .bss")
+        tus_rows.append(r)
     for pad in sorted(pads - have):  # data-only TUs: no .text range
         r = {k: "" for k in atlas.TU_FIELDS}
         r.update(tu=pad, category="pad", status="split", notes="linker padding after a library object's data")
         tus_rows.append(r)
-    if pads - have:
+    if (pads | set(blocks)) - have:
         atlas.write_csv(atlas.TUS, atlas.TU_FIELDS, tus_rows)
-        print(f"tus.csv: {len(pads - have)} pad TU(s) added")
+        print(f"tus.csv: {len((pads | set(blocks)) - have)} pad/commons TU(s) added")
     if renames:
         lib_tus = {r["name"]: r["tu"] for r in rows}
         items = [(o, n, "lib" if lib_tus.get(o, "").startswith("lib/") else "named",

@@ -124,7 +124,10 @@ Columns: `tu,category,us,pal,status,notes`
   A TU linked out of us order in another version says so in **notes**, `moved in <ver>: ...`
   (checked by `tus`/`lint`).
 - **category** — `boot`, `pad`, `coarse`, `game`, `lib/<lib>`, `rsp` (microcode `textbin`), `link`
-  (linker-built lists).
+  (linker-built lists). Data-only TUs have no `.text` range: the `pad/` pieces after a library
+  object's `.rodata`/`.data`/`.bss`, a library's commons blocks (`lib/<lib>/commons/<object>`,
+  category `lib/<lib>`), both written by `tools/lib_syms.py`; data-only archive members
+  (`vitbl`, `libm_vals`) have an empty range at their place in link order.
 - **status** — `coarse` (block not yet split into TUs), `candidate` (boundaries/identity
   unconfirmed), `split` (boundaries confirmed), `lib` (identified library object).
 

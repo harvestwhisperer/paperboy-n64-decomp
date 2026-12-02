@@ -801,3 +801,20 @@ pad/main_80000978,pad,,,split,linker padding after a library object's data
 pad/main_800009C8,pad,,,split,linker padding after a library object's data
 pad/main_8006ADCC,pad,,,split,linker padding after a library object's data
 pad/main_8006ADD8,pad,,,split,linker padding after a library object's data
+lib/libultra/src/gu/libm_vals,lib/libultra,5AEB0-5AEB0,5AEF0-5AEF0,lib,libgultra_rom 2.0J; data-only (.rodata __libm_qnan_f)
+lib/libultra/src/io/vitbl,lib/libultra,60040-60040,60080-60080,lib,libgultra_rom 2.0J; data-only (.data osViModeTable)
+lib/libultra/src/vimodes/vimodentsclan1,lib/libultra,62B70-62B70,62C00-62C00,lib,libgultra_rom 2.0J; data-only (.data osViModeNtscLan1)
+lib/libultra/src/vimodes/vimodepallan1,lib/libultra,62B70-62B70,62C00-62C00,lib,libgultra_rom 2.0J; data-only (.data osViModePalLan1)
+lib/libultra/src/vimodes/vimodempallan1,lib/libultra,62B70-62B70,62C00-62C00,lib,libgultra_rom 2.0J; data-only (.data osViModeMpalLan1)
+lib/libultra/commons/cartrominit,lib/libultra,,,lib,commons the linker allocated after cartrominit's .bss
+lib/libultra/commons/contpfs,lib/libultra,,,lib,commons the linker allocated after contpfs's .bss
+lib/libultra/commons/controller,lib/libultra,,,lib,commons the linker allocated after controller's .bss
+lib/libultra/commons/exceptasm,lib/libultra,,,lib,commons the linker allocated after exceptasm's .bss
+lib/libultra/commons/initialize,lib/libultra,,,lib,commons the linker allocated after initialize's .bss
+lib/libultra/commons/pfsisplug,lib/libultra,,,lib,commons the linker allocated after pfsisplug's .bss
+lib/libultra/commons/piacs,lib/libultra,,,lib,commons the linker allocated after piacs's .bss
+lib/libultra/commons/pimgr,lib/libultra,,,lib,commons the linker allocated after pimgr's .bss
+lib/libultra/commons/seteventmesg,lib/libultra,,,lib,commons the linker allocated after seteventmesg's .bss
+lib/libultra/commons/siacs,lib/libultra,,,lib,commons the linker allocated after siacs's .bss
+lib/libultra/commons/timerintr,lib/libultra,,,lib,commons the linker allocated after timerintr's .bss
+pad/main_80005E48,pad,,,split,linker padding after a library object's data

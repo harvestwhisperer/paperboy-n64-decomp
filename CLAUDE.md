@@ -28,7 +28,8 @@ C/C++; then byte-matching code. Roadmap and status: `docs/roadmap.md`. Guidebook
 pip install splat64 spimdisasm rabbitizer   # binutils: mips-linux-gnu-{as,ld,objcopy}; wibo
 tools/setup/setup_sn.sh                     # SN cc1n64/cc1pln64/asn64 kits into tools/sn/
 tools/setup/setup_libmus.py                 # libmus and n_audio source (proprietary, gitignored)
-git submodule update --init ultralib        # libultra headers (and later its archive)
+git submodule update --init ultralib        # libultra headers and source
+tools/setup/setup_ultralib.sh               # builds the 2.0J libgultra_rom archive the link uses
 make split VERSION=us && make VERSION=us    # one version
 make all-versions                           # split + build + verify us and pal
 make lint                                   # atlas checks
@@ -96,9 +97,12 @@ ROMs (`baserom.z64` = `us`, `baserom.pal.z64`) sit in the repo root, untracked. 
   (masks relocations, reads the Makefile's flags; the full build is the final check).
 - `s32`/`u32` are libultra's `long`/`unsigned long`: they mangle as `l`/`Ul`.
 - Before matching, read the pattern log at the end of `docs/compiler.md`, and add to it.
-- Libraries (`docs/compiler.md`, `lib/<lib>/README.md`): libultra 2.0J `libgultra_rom` (ultralib
-  submodule, `tools/setup/setup_ultralib.sh`); libmus (3.14, `SUPPORT_NAUDIO`), n_audio,
-  libgcc 2.8.1 and the developer's libc were compiled with the game's own `cc1n64 -O2`.
+- Libraries (`docs/compiler.md`, `lib/<lib>/README.md`): libultra 2.0J `libgultra_rom` is linked
+  from the archive (`ultralib` segments; `tools/lib_member.py` extracts each member);
+  libmus (3.14, `SUPPORT_NAUDIO`), n_audio, libgcc 2.8.1 build from source with the
+  game's own `cc1n64 -O2`; the developer's libc is C stubs. Every library section comes from the
+  objects (`tools/lib_syms.py`), with `pad/` pieces for the linker's padding after them and
+  `lib/libultra/commons/<obj>` `.bss` pieces for the commons.
   `tools/lib_locate.py SRC [cpp flags]` finds a source file's functions in the ROM;
   `tools/lib_text.py` holds the library cuts (`research/libs/text_<ver>.tsv`).
 - Cross-version mapping: `tools/version_map.py pal [--apply]` (functions; junk pads it finds go to

@@ -430,12 +430,12 @@ def placeholder(lab: Label, ver: str) -> str:
 
 
 def from_objects(lab: Label) -> bool:
-    """A label of a library object built from source (its rows come from the object,
-    tools/lib_syms.py) or of a pad: splat's dump labels there are not symbols."""
+    """A label of a library object built from source or linked from an archive (its rows come
+    from the object, tools/lib_syms.py) or of a pad: splat's dump labels there are not symbols."""
     if lab.piece.startswith("pad/"):
         return True
-    src = ROOT / f"{lab.piece}.c"
-    return lab.piece.startswith("lib/") and src.exists() and "INCLUDE_ASM(" not in src.read_text()
+    src = ROOT / f"{lab.piece}.c"  # none for an archive member (libultra) or a commons block
+    return lab.piece.startswith("lib/") and (not src.exists() or "INCLUDE_ASM(" not in src.read_text())
 
 
 def apply(ref: Version, others: dict[str, tuple[Version, dict]]) -> None:

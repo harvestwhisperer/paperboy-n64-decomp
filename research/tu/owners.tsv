@@ -619,7 +619,7 @@ us_vram	name	section	tu	basis	referenced_by
 80005680	_divdi3___clz_tab	rodata	lib/gcc/src/_divdi3	ref	lib/gcc/src/_divdi3
 80005780	_udivdi3___clz_tab	rodata	lib/gcc/src/_udivdi3	ref	lib/gcc/src/_udivdi3
 80005880	_umoddi3___clz_tab	rodata	lib/gcc/src/_umoddi3	ref	lib/gcc/src/_umoddi3
-80005980	D_80005980	rodata	lib/libultra/src/os/setintmask	ref	lib/libultra/src/os/exceptasm lib/libultra/src/os/setintmask
+80005980	__osRcpImTable	rodata	lib/libultra/src/os/setintmask	ref	lib/libultra/src/os/exceptasm lib/libultra/src/os/setintmask
 80005A00	jtbl_80005A00	rodata	lib/libultra/src/io/devmgr	ref	lib/libultra/src/io/devmgr
 80005A20	D_80005A20	rodata	lib/libultra/src/io/aisetfreq	ref	lib/libultra/src/io/aisetfreq
 80005A30	D_80005A30	rodata	lib/libultra/src/audio/drvrnew	ref	lib/libultra/src/audio/drvrnew
@@ -655,41 +655,34 @@ us_vram	name	section	tu	basis	referenced_by
 80005BE8	D_80005BE8	rodata	lib/libultra/src/audio/synthesizer	ref	lib/libultra/src/audio/synthesizer
 80005BF0	D_80005BF0	rodata	lib/libultra/src/audio/synthesizer	ref	lib/libultra/src/audio/synthesizer
 80005BF8	D_80005BF8	rodata	lib/libultra/src/audio/synthesizer	ref	lib/libultra/src/audio/synthesizer
-80005C00	D_80005C00	rodata	lib/libultra/src/gu/cosf	edge	
-80005C08	D_80005C08	rodata	lib/libultra/src/gu/cosf	ref	lib/libultra/src/gu/cosf
-80005C10	D_80005C10	rodata	lib/libultra/src/gu/cosf	ref	lib/libultra/src/gu/cosf
-80005C18	D_80005C18	rodata	lib/libultra/src/gu/cosf	ref	lib/libultra/src/gu/cosf
-80005C20	D_80005C20	rodata	lib/libultra/src/gu/cosf	ref	lib/libultra/src/gu/cosf
-80005C28	D_80005C28	rodata	lib/libultra/src/gu/cosf	ref	lib/libultra/src/gu/cosf
-80005C30	D_80005C30	rodata	lib/libultra/src/gu/cosf	ref	lib/libultra/src/gu/cosf
-80005C38	D_80005C38	rodata	lib/libultra/src/gu/cosf	ref	lib/libultra/src/gu/cosf
-80005C40	D_80005C40	rodata	lib/libultra/src/gu/cosf	ref	lib/libultra/src/gu/cosf
+80005C00	cosf_P	rodata	lib/libultra/src/gu/cosf	ref	lib/libultra/src/gu/cosf
+80005C28	cosf_rpi	rodata	lib/libultra/src/gu/cosf	ref	lib/libultra/src/gu/cosf
+80005C30	cosf_pihi	rodata	lib/libultra/src/gu/cosf	ref	lib/libultra/src/gu/cosf
+80005C38	cosf_pilo	rodata	lib/libultra/src/gu/cosf	ref	lib/libultra/src/gu/cosf
+80005C40	cosf_zero	rodata	lib/libultra/src/gu/cosf	ref	lib/libultra/src/gu/cosf
 80005C48	D_80005C48	rodata	lib/libultra/src/gu/cosf	ref	lib/libultra/src/gu/cosf
 80005C50	D_80005C50	rodata	lib/libultra/src/gu/cosf	ref	lib/libultra/src/gu/cosf
-80005C60	D_80005C60	rodata	lib/libultra/src/gu/sinf	ref	lib/libultra/src/gu/cosf lib/libultra/src/gu/sinf
-80005C78	D_80005C78	rodata	lib/libultra/src/gu/sinf	ref	lib/libultra/src/gu/sinf
-80005C80	D_80005C80	rodata	lib/libultra/src/gu/sinf	ref	lib/libultra/src/gu/sinf
-80005C88	D_80005C88	rodata	lib/libultra/src/gu/sinf	ref	lib/libultra/src/gu/sinf
-80005C90	D_80005C90	rodata	lib/libultra/src/gu/sinf	ref	lib/libultra/src/gu/sinf
-80005C98	D_80005C98	rodata	lib/libultra/src/gu/sinf	ref	lib/libultra/src/gu/sinf
-80005CA0	D_80005CA0	rodata	lib/libultra/src/gu/sinf	ref	lib/libultra/src/gu/sinf
-80005CA8	D_80005CA8	rodata	lib/libultra/src/gu/sinf	ref	lib/libultra/src/gu/sinf
-80005CB0	D_80005CB0	rodata	lib/libultra/src/gu/sinf	ref	lib/libultra/src/gu/sinf
+80005C60	__libm_qnan_f	rodata	lib/libultra/src/gu/libm_vals	conflict	lib/libultra/src/gu/cosf lib/libultra/src/gu/sinf
+80005C70	sinf_P	rodata	lib/libultra/src/gu/sinf	ref	lib/libultra/src/gu/sinf
+80005C98	sinf_rpi	rodata	lib/libultra/src/gu/sinf	ref	lib/libultra/src/gu/sinf
+80005CA0	sinf_pihi	rodata	lib/libultra/src/gu/sinf	ref	lib/libultra/src/gu/sinf
+80005CA8	sinf_pilo	rodata	lib/libultra/src/gu/sinf	ref	lib/libultra/src/gu/sinf
+80005CB0	sinf_zero	rodata	lib/libultra/src/gu/sinf	ref	lib/libultra/src/gu/sinf
 80005CB8	D_80005CB8	rodata	lib/libultra/src/gu/sinf	ref	lib/libultra/src/gu/sinf
 80005CC0	D_80005CC0	rodata	lib/libultra/src/gu/sinf	ref	lib/libultra/src/gu/sinf
-80005CD0	D_80005CD0	rodata	lib/libultra/src/libc/xprintf	ref	lib/libultra/src/libc/xprintf
-80005CD8	D_80005CD8	rodata	lib/libultra/src/libc/xprintf	ref	lib/libultra/src/libc/xprintf
+80005CD0	xprintf_fchar	rodata	lib/libultra/src/libc/xprintf	ref	lib/libultra/src/libc/xprintf
+80005CD8	xprintf_fbit	rodata	lib/libultra/src/libc/xprintf	ref	lib/libultra/src/libc/xprintf
 80005CF0	D_80005CF0	rodata	lib/libultra/src/libc/xprintf	ref	lib/libultra/src/libc/xprintf
 80005CF8	jtbl_80005CF8	rodata	lib/libultra/src/libc/xprintf	ref	lib/libultra/src/libc/xprintf
-80005E4C	D_80005E4C	rodata	lib/libultra/src/libc/xprintf	edge	
-80005E50	D_80005E50	rodata	lib/libultra/src/libc/xldtob	ref	lib/libultra/src/libc/xldtob
+80005E48	D_80005E48	data	lib/libc/src/libc	inside	
+80005E50	pows	rodata	lib/libultra/src/libc/xldtob	ref	lib/libultra/src/libc/xldtob
 80005E98	D_80005E98	rodata	lib/libultra/src/libc/xldtob	ref	lib/libultra/src/libc/xldtob
 80005E9C	D_80005E9C	rodata	lib/libultra/src/libc/xldtob	ref	lib/libultra/src/libc/xldtob
 80005EA0	D_80005EA0	rodata	lib/libultra/src/libc/xldtob	ref	lib/libultra/src/libc/xldtob
 80005EA8	D_80005EA8	rodata	lib/libultra/src/libc/xldtob	ref	lib/libultra/src/libc/xldtob
 80005EB0	D_80005EB0	rodata	lib/libultra/src/libc/xldtob	ref	lib/libultra/src/libc/xldtob
-80005EC0	D_80005EC0	rodata	lib/libultra/src/os/exceptasm	ref	lib/libultra/src/os/exceptasm
-80005EE0	jtbl_80005EE0	rodata	lib/libultra/src/os/exceptasm	ref	lib/libultra/src/os/exceptasm
+80005EC0	__osIntOffTable	rodata	lib/libultra/src/os/exceptasm	ref	lib/libultra/src/os/exceptasm
+80005EE0	__osIntTable	rodata	lib/libultra/src/os/exceptasm	ref	lib/libultra/src/os/exceptasm
 80005F10	jtbl_80005F10	rodata	lib/libultra/src/sched/sched	ref	lib/libultra/src/sched/sched
 80005F30	D_80005F30	rodata	lib/libultra/src/io/viswapcontext	ref	lib/libultra/src/io/viswapcontext
 80005F40	D_80005F40	rodata	link/main_ctors	rsp	src/main/tu_109C0
@@ -855,75 +848,75 @@ us_vram	name	section	tu	basis	referenced_by
 8007773C	__libmus_current_sched	data	lib/libmus/src/aud_sched	conflict	lib/libmus/src/aud_thread lib/libmus/src/player
 80077740	aud_thread_last_task	data	lib/libmus/src/aud_thread	ref	lib/libmus/src/aud_thread
 80077750	aud_samples_only_one_flag	data	lib/libmus/src/aud_samples	ref	lib/libmus/src/aud_samples
-80077760	D_80077760	data	lib/libultra/src/io/pimgr	ref	lib/libultra/src/io/epidma lib/libultra/src/io/pidma lib/libultra/src/io/pigetcmdq lib/libultra/src/io/pimgr
-80077764	D_80077764	data	lib/libultra/src/io/pimgr	ref	lib/libultra/src/io/pimgr
-80077768	D_80077768	data	lib/libultra/src/io/pimgr	ref	lib/libultra/src/io/pigetcmdq lib/libultra/src/io/pimgr
-8007776C	D_8007776C	data	lib/libultra/src/io/pimgr	ref	lib/libultra/src/io/pimgr
-80077770	D_80077770	data	lib/libultra/src/io/pimgr	ref	lib/libultra/src/io/pimgr
-80077774	D_80077774	data	lib/libultra/src/io/pimgr	ref	lib/libultra/src/io/pimgr
-80077778	D_80077778	data	lib/libultra/src/io/pimgr	ref	lib/libultra/src/io/pimgr
-8007777C	D_8007777C	data	lib/libultra/src/io/pimgr	conflict	lib/libultra/src/io/cartrominit
-80077780	D_80077780	data	lib/libultra/src/io/epirawdma	ref	lib/libultra/src/io/epirawdma lib/libultra/src/io/epirawread lib/libultra/src/io/epirawwrite
-80077790	D_80077790	data	lib/libultra/src/io/cartrominit	ref	lib/libultra/src/io/cartrominit
-800777A0	D_800777A0	data	lib/libultra/src/io/piacs	ref	lib/libultra/src/io/piacs lib/libultra/src/io/pimgr
-800777B0	D_800777B0	data	lib/libultra/src/io/aisetnextbuf	ref	lib/libultra/src/io/aisetnextbuf
-800777C0	D_800777C0	data	lib/libultra/src/audio/drvrnew	ref	lib/libultra/src/audio/drvrnew
-80077828	D_80077828	data	lib/libultra/src/audio/drvrnew	ref	lib/libultra/src/audio/drvrnew
-800778B0	D_800778B0	data	lib/libultra/src/audio/drvrnew	ref	lib/libultra/src/audio/drvrnew
-800778D8	D_800778D8	data	lib/libultra/src/audio/drvrnew	ref	lib/libultra/src/audio/drvrnew
-80077900	D_80077900	data	lib/libultra/src/audio/drvrnew	ref	lib/libultra/src/audio/drvrnew
-80077928	D_80077928	data	lib/libultra/src/audio/drvrnew	ref	lib/libultra/src/audio/drvrnew
-80077950	D_80077950	data	lib/libultra/src/audio/env	ref	lib/libultra/src/audio/env
-80077A70	D_80077A70	data	lib/libultra/src/audio/env	ref	lib/libultra/src/audio/env lib/libultra/src/audio/reverb lib/libultra/src/audio/sl lib/libultra/src/audio/synthesizer
-80077A80	D_80077A80	data	lib/libultra/src/io/controller	ref	lib/libultra/src/io/controller
-80077A90	D_80077A90	data	lib/libultra/src/libc/xprintf	ref	lib/libultra/src/libc/xprintf
-80077AB4	D_80077AB4	data	lib/libultra/src/libc/xprintf	ref	lib/libultra/src/libc/xprintf
-80077AE0	D_80077AE0	data	lib/libultra/src/libc/xlitob	ref	lib/libultra/src/libc/xlitob
-80077AF4	D_80077AF4	data	lib/libultra/src/libc/xlitob	ref	lib/libultra/src/libc/xlitob
-80077B10	D_80077B10	data	lib/libultra/src/os/exceptasm	ref	lib/libultra/src/os/exceptasm
-80077B38	D_80077B38	data	lib/libultra/src/os/exceptasm	ref	lib/libultra/src/os/exceptasm
-80077B40	D_80077B40	data	lib/libultra/src/os/seteventmesg	ref	lib/libultra/src/os/seteventmesg
-80077B50	D_80077B50	data	lib/libultra/src/sched/sched	edge	
-80077B54	D_80077B54	data	lib/libultra/src/sched/sched	ref	lib/libultra/src/sched/sched
-80077B58	D_80077B58	data	lib/libultra/src/sched/sched	ref	lib/libultra/src/sched/sched
-80077B5C	D_80077B5C	data	lib/libultra/src/sched/sched	ref	lib/libultra/src/sched/sched
-80077B60	D_80077B60	data	lib/libultra/src/io/siacs	ref	lib/libultra/src/io/siacs
-80077B70	D_80077B70	data	lib/libultra/src/os/destroythread	conflict	lib/libultra/src/os/createmesgqueue
-80077B78	D_80077B78	data	lib/libultra/src/os/destroythread	conflict	lib/libultra/src/os/exceptasm lib/libultra/src/os/setthreadpri lib/libultra/src/os/startthread lib/libultra/src/os/yieldthread
-80077B7C	D_80077B7C	data	lib/libultra/src/os/destroythread	ref	lib/libultra/src/os/createthread lib/libultra/src/os/destroythread
-80077B80	D_80077B80	data	lib/libultra/src/os/destroythread	ref	lib/libultra/src/os/destroythread lib/libultra/src/os/exceptasm lib/libultra/src/os/getthreadpri lib/libultra/src/os/interrupt lib/libultra/src/os/jammesg lib/libultra/src/os/recvmesg lib/libultra/src/os/sendmesg lib/libultra/src/os/setthreadpri lib/libultra/src/os/startthread lib/libultra/src/os/stopthread lib/libultra/src/os/yieldthread
-80077B84	D_80077B84	data	lib/libultra/src/os/destroythread	conflict	lib/libultra/src/os/exceptasm
-80077B90	D_80077B90	data	lib/libultra/src/os/settimer	ref	lib/libultra/src/os/settimer lib/libultra/src/os/timerintr
-80077BA0	D_80077BA0	data	lib/libultra/src/io/vi	ref	lib/libultra/src/io/vi
-80077BA2	D_80077BA2	data	lib/libultra/src/io/vi	ref	lib/libultra/src/io/vi
-80077BA4	D_80077BA4	data	lib/libultra/src/io/vi	ref	lib/libultra/src/io/vi
-80077BD0	D_80077BD0	data	lib/libultra/src/io/vi	inside	
-80077BD2	D_80077BD2	data	lib/libultra/src/io/vi	ref	lib/libultra/src/io/vi
-80077BD4	D_80077BD4	data	lib/libultra/src/io/vi	ref	lib/libultra/src/io/vi
-80077BD8	D_80077BD8	data	lib/libultra/src/io/vi	ref	lib/libultra/src/io/vi
-80077C00	D_80077C00	data	lib/libultra/src/io/vi	ref	lib/libultra/src/io/vi lib/libultra/src/io/vigetcurrcontext lib/libultra/src/io/vigetcurrframebuf lib/libultra/src/io/viswapcontext
-80077C04	D_80077C04	data	lib/libultra/src/io/vi	ref	lib/libultra/src/io/vi lib/libultra/src/io/viblack lib/libultra/src/io/vigetnextframebuf lib/libultra/src/io/visetevent lib/libultra/src/io/visetmode lib/libultra/src/io/visetspecial lib/libultra/src/io/viswapbuf lib/libultra/src/io/viswapcontext
-80077C10	D_80077C10	data	lib/libultra/src/io/vimgr	ref	lib/libultra/src/io/vimgr
-80077C14	D_80077C14	data	lib/libultra/src/io/vimgr	ref	lib/libultra/src/io/vimgr
-80077C18	D_80077C18	data	lib/libultra/src/io/vimgr	ref	lib/libultra/src/io/vimgr
-80077C1C	D_80077C1C	data	lib/libultra/src/io/vimgr	ref	lib/libultra/src/io/vimgr
-80077C20	D_80077C20	data	lib/libultra/src/io/vimgr	ref	lib/libultra/src/io/vimgr
-80077C24	D_80077C24	data	lib/libultra/src/io/vimgr	ref	lib/libultra/src/io/vimgr
-80077C28	D_80077C28	data	lib/libultra/src/io/vimgr	ref	lib/libultra/src/io/vimgr
-80077C2C	D_80077C2C	data	lib/libultra/src/io/vimgr	ref	lib/libultra/src/io/vimgr lib/libultra/src/io/viswapcontext
-80077C30	D_80077C30	data	lib/libultra/src/io/contpfs	conflict	lib/libultra/src/sched/sched src/main/tu_2A500
-80077CD0	D_80077CD0	data	lib/libultra/src/io/contpfs	conflict	src/main/tu_109C0
-80078DB0	D_80078DB0	data	lib/libultra/src/io/contpfs	conflict	lib/libultra/src/io/vi
-80078E00	D_80078E00	data	lib/libultra/src/io/contpfs	conflict	lib/libultra/src/io/vi
-80078E50	D_80078E50	data	lib/libultra/src/io/contpfs	conflict	lib/libultra/src/io/vi
-80078EA0	D_80078EA0	data	lib/libultra/src/io/contpfs	ref	lib/libultra/src/io/contpfs
-80078EA4	D_80078EA4	data	lib/libultra/src/io/contpfs	ref	lib/libultra/src/io/contpfs lib/libultra/src/io/pfsgetstatus
-80078EB0	D_80078EB0	data	lib/libultra/src/io/contramread	ref	lib/libultra/src/io/contramread lib/libultra/src/io/contramwrite
-80078EC0	D_80078EC0	data	lib/libultra/src/os/initialize	ref	lib/libultra/src/os/initialize
-80078EC4	D_80078EC4	data	lib/libultra/src/os/initialize	ref	lib/libultra/src/os/initialize
-80078EC8	D_80078EC8	data	lib/libultra/src/os/initialize	ref	lib/libultra/src/io/aisetfreq lib/libultra/src/os/initialize
-80078ECC	D_80078ECC	data	lib/libultra/src/os/initialize	conflict	lib/libultra/src/os/exceptasm lib/libultra/src/os/seteventmesg
-80078ED0	D_80078ED0	data	lib/libultra/src/os/initialize	conflict	lib/libultra/src/os/exceptasm lib/libultra/src/os/interrupt lib/libultra/src/os/resetglobalintmask lib/libultra/src/os/setglobalintmask lib/libultra/src/os/setintmask
+80077760	__osPiDevMgr	data	lib/libultra/src/io/pimgr	ref	lib/libultra/src/io/epidma lib/libultra/src/io/pidma lib/libultra/src/io/pigetcmdq lib/libultra/src/io/pimgr
+8007777C	__osPiTable	data	lib/libultra/src/io/pimgr	conflict	lib/libultra/src/io/cartrominit
+80077780	__osCurrentHandle	data	lib/libultra/src/io/pimgr	conflict	lib/libultra/src/io/epirawdma lib/libultra/src/io/epirawread lib/libultra/src/io/epirawwrite
+80077788	D_80077788	data	lib/libultra/src/io/pimgr	edge	
+80077790	cartrominit_first	data	lib/libultra/src/io/cartrominit	ref	lib/libultra/src/io/cartrominit
+80077794	D_80077794	data	lib/libultra/src/io/cartrominit	edge	
+800777A0	__osPiAccessQueueEnabled	data	lib/libultra/src/io/piacs	ref	lib/libultra/src/io/piacs lib/libultra/src/io/pimgr
+800777A4	D_800777A4	data	lib/libultra/src/io/piacs	edge	
+800777B0	aisetnextbuf_hdwrBugFlag	data	lib/libultra/src/io/aisetnextbuf	ref	lib/libultra/src/io/aisetnextbuf
+800777B1	D_800777B1	data	lib/libultra/src/io/aisetnextbuf	edge	
+800777C0	SMALLROOM_PARAMS	data	lib/libultra/src/audio/drvrnew	ref	lib/libultra/src/audio/drvrnew
+80077828	BIGROOM_PARAMS	data	lib/libultra/src/audio/drvrnew	ref	lib/libultra/src/audio/drvrnew
+800778B0	ECHO_PARAMS	data	lib/libultra/src/audio/drvrnew	ref	lib/libultra/src/audio/drvrnew
+800778D8	CHORUS_PARAMS	data	lib/libultra/src/audio/drvrnew	ref	lib/libultra/src/audio/drvrnew
+80077900	FLANGE_PARAMS	data	lib/libultra/src/audio/drvrnew	ref	lib/libultra/src/audio/drvrnew
+80077928	NULL_PARAMS	data	lib/libultra/src/audio/drvrnew	ref	lib/libultra/src/audio/drvrnew
+80077950	eqpower	data	lib/libultra/src/audio/env	ref	lib/libultra/src/audio/env
+80077A50	L_INC	data	lib/libultra/src/audio/reverb	edge	
+80077A5C	reverb_val	data	lib/libultra/src/audio/reverb	inside	
+80077A60	reverb_lastval	data	lib/libultra/src/audio/reverb	inside	
+80077A64	reverb_blob	data	lib/libultra/src/audio/reverb	inside	
+80077A68	D_80077A68	data	lib/libultra/src/audio/reverb	edge	
+80077A70	alGlobals	data	lib/libultra/src/audio/sl	ref	lib/libultra/src/audio/env lib/libultra/src/audio/reverb lib/libultra/src/audio/sl lib/libultra/src/audio/synthesizer
+80077A74	D_80077A74	data	lib/libultra/src/audio/sl	edge	
+80077A80	__osContinitialized	data	lib/libultra/src/io/controller	ref	lib/libultra/src/io/controller
+80077A84	D_80077A84	data	lib/libultra/src/io/controller	edge	
+80077A90	spaces	data	lib/libultra/src/libc/xprintf	ref	lib/libultra/src/libc/xprintf
+80077AB4	zeroes	data	lib/libultra/src/libc/xprintf	ref	lib/libultra/src/libc/xprintf
+80077AE0	ldigs	data	lib/libultra/src/libc/xlitob	ref	lib/libultra/src/libc/xlitob
+80077AF1	D_80077AF1	data	lib/libultra/src/libc/xlitob	inside	
+80077AF4	udigs	data	lib/libultra/src/libc/xlitob	ref	lib/libultra/src/libc/xlitob
+80077B10	__osHwIntTable	data	lib/libultra/src/os/exceptasm	ref	lib/libultra/src/os/exceptasm
+80077B38	__osPiIntTable	data	lib/libultra/src/os/exceptasm	ref	lib/libultra/src/os/exceptasm
+80077B40	__osPreNMI	data	lib/libultra/src/os/seteventmesg	ref	lib/libultra/src/os/seteventmesg
+80077B44	D_80077B44	data	lib/libultra/src/os/seteventmesg	edge	
+80077B50	sched_count	data	lib/libultra/src/sched/sched	edge	
+80077B54	dp_busy	data	lib/libultra/src/sched/sched	ref	lib/libultra/src/sched/sched
+80077B58	dpCount	data	lib/libultra/src/sched/sched	ref	lib/libultra/src/sched/sched
+80077B5C	sched_firsttime	data	lib/libultra/src/sched/sched	ref	lib/libultra/src/sched/sched
+80077B60	__osSiAccessQueueEnabled	data	lib/libultra/src/io/siacs	ref	lib/libultra/src/io/siacs
+80077B64	D_80077B64	data	lib/libultra/src/io/siacs	edge	
+80077B70	__osThreadTail	data	lib/libultra/src/os/thread	conflict	lib/libultra/src/os/createmesgqueue
+80077B78	__osRunQueue	data	lib/libultra/src/os/thread	conflict	lib/libultra/src/os/exceptasm lib/libultra/src/os/setthreadpri lib/libultra/src/os/startthread lib/libultra/src/os/yieldthread
+80077B7C	__osActiveQueue	data	lib/libultra/src/os/thread	conflict	lib/libultra/src/os/createthread lib/libultra/src/os/destroythread
+80077B80	__osRunningThread	data	lib/libultra/src/os/thread	conflict	lib/libultra/src/os/destroythread lib/libultra/src/os/exceptasm lib/libultra/src/os/getthreadpri lib/libultra/src/os/interrupt lib/libultra/src/os/jammesg lib/libultra/src/os/recvmesg lib/libultra/src/os/sendmesg lib/libultra/src/os/setthreadpri lib/libultra/src/os/startthread lib/libultra/src/os/stopthread lib/libultra/src/os/yieldthread
+80077B84	__osFaultedThread	data	lib/libultra/src/os/thread	conflict	lib/libultra/src/os/exceptasm
+80077B88	D_80077B88	data	lib/libultra/src/os/thread	edge	
+80077B90	__osTimerList	data	lib/libultra/src/os/timerintr	ref	lib/libultra/src/os/settimer lib/libultra/src/os/timerintr
+80077B94	D_80077B94	data	lib/libultra/src/os/timerintr	edge	
+80077BA0	vi	data	lib/libultra/src/io/vi	ref	lib/libultra/src/io/vi
+80077C00	__osViCurr	data	lib/libultra/src/io/vi	ref	lib/libultra/src/io/vi lib/libultra/src/io/vigetcurrcontext lib/libultra/src/io/vigetcurrframebuf lib/libultra/src/io/viswapcontext
+80077C04	__osViNext	data	lib/libultra/src/io/vi	ref	lib/libultra/src/io/vi lib/libultra/src/io/viblack lib/libultra/src/io/vigetnextframebuf lib/libultra/src/io/visetevent lib/libultra/src/io/visetmode lib/libultra/src/io/visetspecial lib/libultra/src/io/viswapbuf lib/libultra/src/io/viswapcontext
+80077C08	D_80077C08	data	lib/libultra/src/io/vi	edge	
+80077C10	__osViDevMgr	data	lib/libultra/src/io/vimgr	ref	lib/libultra/src/io/vimgr
+80077C2C	__additional_scanline	data	lib/libultra/src/io/vimgr	ref	lib/libultra/src/io/vimgr lib/libultra/src/io/viswapcontext
+80077C30	osViModeTable	data	lib/libultra/src/io/vitbl	conflict	lib/libultra/src/sched/sched src/main/tu_109C0 src/main/tu_2A500
+80078DB0	osViModeNtscLan1	data	lib/libultra/src/vimodes/vimodentsclan1	conflict	lib/libultra/src/io/vi
+80078E00	osViModePalLan1	data	lib/libultra/src/vimodes/vimodepallan1	conflict	lib/libultra/src/io/vi
+80078E50	osViModeMpalLan1	data	lib/libultra/src/vimodes/vimodempallan1	conflict	lib/libultra/src/io/vi
+80078EA0	__osPfsInodeCacheChannel	data	lib/libultra/src/io/contramread	conflict	lib/libultra/src/io/contpfs
+80078EA4	__osPfsInodeCacheBank	data	lib/libultra/src/io/contramread	conflict	lib/libultra/src/io/contpfs lib/libultra/src/io/pfsgetstatus
+80078EA5	D_80078EA5	data	lib/libultra/src/io/contramread	inside	
+80078EB0	__osPfsLastChannel	data	lib/libultra/src/io/contramread	ref	lib/libultra/src/io/contramread lib/libultra/src/io/contramwrite
+80078EB4	D_80078EB4	data	lib/libultra/src/io/contramread	edge	
+80078EC0	osClockRate	data	lib/libultra/src/os/initialize	ref	lib/libultra/src/os/initialize
+80078EC8	osViClock	data	lib/libultra/src/os/initialize	ref	lib/libultra/src/io/aisetfreq lib/libultra/src/os/initialize
+80078ECC	__osShutdown	data	lib/libultra/src/os/initialize	conflict	lib/libultra/src/os/exceptasm lib/libultra/src/os/seteventmesg
+80078ED0	__OSGlobalIntMask	data	lib/libultra/src/os/initialize	conflict	lib/libultra/src/os/exceptasm lib/libultra/src/os/interrupt lib/libultra/src/os/resetglobalintmask lib/libultra/src/os/setglobalintmask lib/libultra/src/os/setintmask
+80078ED4	D_80078ED4	data	lib/libultra/src/os/initialize	inside	
 80078EE0	D_80078EE0	bss	lib/libc/src/libc	ref	boot/entry lib/libc/src/libc
 80078EF0	D_80078EF0	bss	src/main/tu_7660	ref	src/main/tu_7660
 80079350	D_80079350	bss	src/main/tu_7660	ref	src/main/tu_7660
@@ -1012,74 +1005,58 @@ us_vram	name	section	tu	basis	referenced_by
 800AEB98	frame_samples_max	bss	lib/libmus/src/aud_samples	ref	lib/libmus/src/aud_samples
 800AEB9C	extra_samples	bss	lib/libmus/src/aud_samples	ref	lib/libmus/src/aud_samples
 800AEBA0	audio_heap	bss	lib/libmus/src/lib_memory	ref	lib/libmus/src/lib_memory
-800AEBB0	D_800AEBB0	bss	lib/libultra/src/io/pimgr	ref	lib/libultra/src/io/pimgr
-800AFD60	D_800AFD60	bss	lib/libultra/src/io/pimgr	ref	lib/libultra/src/io/pimgr
-800AFD78	D_800AFD78	bss	lib/libultra/src/io/pimgr	ref	lib/libultra/src/io/pimgr
-800AFD84	D_800AFD84	bss	lib/libultra/src/io/pimgr	conflict	lib/libultra/src/os/initialize
-800AFD85	D_800AFD85	bss	lib/libultra/src/io/pimgr	conflict	lib/libultra/src/os/initialize
-800AFD86	D_800AFD86	bss	lib/libultra/src/io/pimgr	conflict	lib/libultra/src/os/initialize
-800AFD87	D_800AFD87	bss	lib/libultra/src/io/pimgr	conflict	lib/libultra/src/os/initialize
-800AFD88	D_800AFD88	bss	lib/libultra/src/io/pimgr	conflict	lib/libultra/src/os/initialize
-800AFDFC	D_800AFDFC	bss	lib/libultra/src/io/pimgr	conflict	lib/libultra/src/os/initialize
-800AFDFD	D_800AFDFD	bss	lib/libultra/src/io/pimgr	conflict	lib/libultra/src/os/initialize
-800AFDFE	D_800AFDFE	bss	lib/libultra/src/io/pimgr	conflict	lib/libultra/src/os/initialize
-800AFDFF	D_800AFDFF	bss	lib/libultra/src/io/pimgr	conflict	lib/libultra/src/os/initialize
-800AFE00	D_800AFE00	bss	lib/libultra/src/io/cartrominit	conflict	lib/libultra/src/os/initialize
-800AFE70	D_800AFE70	bss	lib/libultra/src/io/cartrominit	ref	lib/libultra/src/io/cartrominit
-800AFE74	D_800AFE74	bss	lib/libultra/src/io/cartrominit	ref	lib/libultra/src/io/cartrominit
-800AFE75	D_800AFE75	bss	lib/libultra/src/io/cartrominit	ref	lib/libultra/src/io/cartrominit
-800AFE76	D_800AFE76	bss	lib/libultra/src/io/cartrominit	ref	lib/libultra/src/io/cartrominit
-800AFE77	D_800AFE77	bss	lib/libultra/src/io/cartrominit	ref	lib/libultra/src/io/cartrominit
-800AFE78	D_800AFE78	bss	lib/libultra/src/io/cartrominit	ref	lib/libultra/src/io/cartrominit
-800AFE79	D_800AFE79	bss	lib/libultra/src/io/cartrominit	ref	lib/libultra/src/io/cartrominit
-800AFE7C	D_800AFE7C	bss	lib/libultra/src/io/cartrominit	ref	lib/libultra/src/io/cartrominit
-800AFE80	D_800AFE80	bss	lib/libultra/src/io/cartrominit	ref	lib/libultra/src/io/cartrominit
-800AFEF0	D_800AFEF0	bss	lib/libultra/src/io/piacs	ref	lib/libultra/src/io/piacs
-800AFF00	D_800AFF00	bss	lib/libultra/src/io/piacs	ref	lib/libultra/src/io/piacs lib/libultra/src/io/pimgr
-800AFF40	D_800AFF40	bss	lib/libultra/src/io/controller	ref	lib/libultra/src/io/controller
-800AFF58	D_800AFF58	bss	lib/libultra/src/io/controller	ref	lib/libultra/src/io/controller
-800AFF5C	D_800AFF5C	bss	lib/libultra/src/io/controller	ref	lib/libultra/src/io/contreaddata lib/libultra/src/io/controller lib/libultra/src/io/pfsisplug
-800AFF60	D_800AFF60	bss	lib/libultra/src/io/controller	ref	lib/libultra/src/io/contquery lib/libultra/src/io/contreaddata lib/libultra/src/io/controller
-800AFF98	D_800AFF98	bss	lib/libultra/src/io/controller	ref	lib/libultra/src/io/controller
-800AFF9C	D_800AFF9C	bss	lib/libultra/src/io/controller	ref	lib/libultra/src/io/contreaddata lib/libultra/src/io/controller
-800AFFA0	D_800AFFA0	bss	lib/libultra/src/io/controller	ref	lib/libultra/src/io/contquery lib/libultra/src/io/contramread lib/libultra/src/io/contramwrite lib/libultra/src/io/contreaddata lib/libultra/src/io/controller lib/libultra/src/io/motor lib/libultra/src/io/pfsgetstatus lib/libultra/src/io/pfsisplug
-800AFFB0	D_800AFFB0	bss	lib/libultra/src/os/exceptasm	ref	lib/libultra/src/os/exceptasm
-800B0160	D_800B0160	bss	lib/libultra/src/os/exceptasm	ref	lib/libultra/src/os/exceptasm lib/libultra/src/os/seteventmesg
-800B01E0	D_800B01E0	bss	lib/libultra/src/io/sptask	ref	lib/libultra/src/io/sptask
-800B01E4	D_800B01E4	bss	lib/libultra/src/io/sptask	ref	lib/libultra/src/io/sptask
-800B01F0	D_800B01F0	bss	lib/libultra/src/io/sptask	ref	lib/libultra/src/io/sptask
-800B01F8	D_800B01F8	bss	lib/libultra/src/io/sptask	ref	lib/libultra/src/io/sptask
-800B01FC	D_800B01FC	bss	lib/libultra/src/io/sptask	ref	lib/libultra/src/io/sptask
-800B0200	D_800B0200	bss	lib/libultra/src/io/sptask	ref	lib/libultra/src/io/sptask
-800B0208	D_800B0208	bss	lib/libultra/src/io/sptask	ref	lib/libultra/src/io/sptask
-800B020C	D_800B020C	bss	lib/libultra/src/io/sptask	ref	lib/libultra/src/io/sptask
-800B0210	D_800B0210	bss	lib/libultra/src/io/sptask	ref	lib/libultra/src/io/sptask
-800B0218	D_800B0218	bss	lib/libultra/src/io/sptask	ref	lib/libultra/src/io/sptask
-800B021C	D_800B021C	bss	lib/libultra/src/io/sptask	ref	lib/libultra/src/io/sptask
-800B0220	D_800B0220	bss	lib/libultra/src/io/siacs	ref	lib/libultra/src/io/siacs
-800B0230	D_800B0230	bss	lib/libultra/src/io/siacs	ref	lib/libultra/src/io/siacs
-800B0250	D_800B0250	bss	lib/libultra/src/os/timerintr	ref	lib/libultra/src/io/vimgr lib/libultra/src/os/gettime lib/libultra/src/os/timerintr
-800B0254	D_800B0254	bss	lib/libultra/src/os/timerintr	ref	lib/libultra/src/io/vimgr lib/libultra/src/os/timerintr
-800B0258	D_800B0258	bss	lib/libultra/src/os/timerintr	ref	lib/libultra/src/io/vimgr lib/libultra/src/os/gettime lib/libultra/src/os/timerintr
-800B025C	D_800B025C	bss	lib/libultra/src/os/timerintr	ref	lib/libultra/src/io/vimgr lib/libultra/src/os/gettime lib/libultra/src/os/timerintr
-800B0260	D_800B0260	bss	lib/libultra/src/os/timerintr	ref	lib/libultra/src/os/timerintr
-800B0270	D_800B0270	bss	lib/libultra/src/io/vimgr	edge	
-800B0290	D_800B0290	bss	lib/libultra/src/io/vimgr	ref	lib/libultra/src/io/vimgr
-800B0298	D_800B0298	bss	lib/libultra/src/io/vimgr	ref	lib/libultra/src/io/vimgr
-800B1450	D_800B1450	bss	lib/libultra/src/io/vimgr	ref	lib/libultra/src/io/vimgr
-800B1468	D_800B1468	bss	lib/libultra/src/io/vimgr	ref	lib/libultra/src/io/vimgr
-800B1480	D_800B1480	bss	lib/libultra/src/io/vimgr	ref	lib/libultra/src/io/vimgr
-800B1482	D_800B1482	bss	lib/libultra/src/io/vimgr	ref	lib/libultra/src/io/vimgr
-800B1484	D_800B1484	bss	lib/libultra/src/io/vimgr	ref	lib/libultra/src/io/vimgr
-800B1498	D_800B1498	bss	lib/libultra/src/io/vimgr	ref	lib/libultra/src/io/vimgr
-800B149A	D_800B149A	bss	lib/libultra/src/io/vimgr	ref	lib/libultra/src/io/vimgr
-800B149C	D_800B149C	bss	lib/libultra/src/io/vimgr	ref	lib/libultra/src/io/vimgr
-800B14B0	D_800B14B0	bss	lib/libultra/src/io/motor	ref	lib/libultra/src/io/motor
-800B14EC	D_800B14EC	bss	lib/libultra/src/io/motor	ref	lib/libultra/src/io/motor
-800B15B0	D_800B15B0	bss	lib/libultra/src/io/pfsisplug	ref	lib/libultra/src/io/contramread lib/libultra/src/io/contramwrite lib/libultra/src/io/pfsgetstatus lib/libultra/src/io/pfsisplug
-800B15EC	D_800B15EC	bss	lib/libultra/src/io/pfsisplug	ref	lib/libultra/src/io/contramread lib/libultra/src/io/contramwrite lib/libultra/src/io/pfsgetstatus lib/libultra/src/io/pfsisplug
-800B15F0	D_800B15F0	bss	lib/libultra/src/io/contpfs	ref	lib/libultra/src/io/contpfs
-800B16F0	D_800B16F0	bss	lib/libultra/src/os/initialize	ref	lib/libultra/src/os/initialize
+800AEBB0	piThread	bss	lib/libultra/src/io/pimgr	ref	lib/libultra/src/io/pimgr
+800AED60	piThreadStack	bss	lib/libultra/src/io/pimgr	inside	
+800AFD60	piEventQueue	bss	lib/libultra/src/io/pimgr	ref	lib/libultra/src/io/pimgr
+800AFD78	piEventBuf	bss	lib/libultra/src/io/pimgr	ref	lib/libultra/src/io/pimgr
+800AFD7C	D_800AFD7C	bss	lib/libultra/src/io/pimgr	edge	
+800AFD80	__Dom1SpeedParam	bss	lib/libultra/src/io/piacs	conflict	lib/libultra/src/os/initialize
+800AFDF4	D_800AFDF4	bss	lib/libultra/src/io/piacs	inside	
+800AFDF8	__Dom2SpeedParam	bss	lib/libultra/src/io/piacs	conflict	lib/libultra/src/os/initialize
+800AFE6C	D_800AFE6C	bss	lib/libultra/src/io/piacs	inside	
+800AFE70	__CartRomHandle	bss	lib/libultra/src/io/piacs	conflict	lib/libultra/src/io/cartrominit
+800AFEE4	D_800AFEE4	bss	lib/libultra/src/io/piacs	inside	
+800AFEF0	piAccessBuf	bss	lib/libultra/src/io/piacs	ref	lib/libultra/src/io/piacs
+800AFEF4	D_800AFEF4	bss	lib/libultra/src/io/piacs	edge	
+800AFF00	__osPiAccessQueue	bss	lib/libultra/src/io/sptask	conflict	lib/libultra/src/io/piacs lib/libultra/src/io/pimgr
+800AFF18	D_800AFF18	bss	lib/libultra/src/io/sptask	inside	
+800AFF40	__osEepromTimerQ	bss	lib/libultra/src/io/sptask	conflict	lib/libultra/src/io/controller
+800AFF58	__osEepromTimerMsg	bss	lib/libultra/src/io/sptask	conflict	lib/libultra/src/io/controller
+800AFF5C	__osMaxControllers	bss	lib/libultra/src/io/sptask	conflict	lib/libultra/src/io/contreaddata lib/libultra/src/io/controller lib/libultra/src/io/pfsisplug
+800AFF5D	D_800AFF5D	bss	lib/libultra/src/io/sptask	inside	
+800AFF60	__osContPifRam	bss	lib/libultra/src/io/sptask	conflict	lib/libultra/src/io/contquery lib/libultra/src/io/contreaddata lib/libultra/src/io/controller
+800AFFA0	__osContLastCmd	bss	lib/libultra/src/io/sptask	conflict	lib/libultra/src/io/contquery lib/libultra/src/io/contramread lib/libultra/src/io/contramwrite lib/libultra/src/io/contreaddata lib/libultra/src/io/controller lib/libultra/src/io/motor lib/libultra/src/io/pfsgetstatus lib/libultra/src/io/pfsisplug
+800AFFA1	D_800AFFA1	bss	lib/libultra/src/io/sptask	inside	
+800AFFB0	__osThreadSave	bss	lib/libultra/src/io/sptask	conflict	lib/libultra/src/os/exceptasm
+800B0160	__osEventStateTab	bss	lib/libultra/src/io/sptask	conflict	lib/libultra/src/os/exceptasm lib/libultra/src/os/seteventmesg
+800B01D8	D_800B01D8	bss	lib/libultra/src/io/sptask	inside	
+800B01E0	tmp_task	bss	lib/libultra/src/io/sptask	ref	lib/libultra/src/io/sptask
+800B0220	siAccessBuf	bss	lib/libultra/src/io/siacs	ref	lib/libultra/src/io/siacs
+800B0224	D_800B0224	bss	lib/libultra/src/io/siacs	edge	
+800B0230	__osSiAccessQueue	bss	lib/libultra/src/io/vimgr	conflict	lib/libultra/src/io/siacs
+800B0248	D_800B0248	bss	lib/libultra/src/io/vimgr	inside	
+800B0250	__osBaseCounter	bss	lib/libultra/src/io/vimgr	ref	lib/libultra/src/io/vimgr lib/libultra/src/os/gettime lib/libultra/src/os/timerintr
+800B0254	__osViIntrCount	bss	lib/libultra/src/io/vimgr	ref	lib/libultra/src/io/vimgr lib/libultra/src/os/timerintr
+800B0258	__osCurrentTime	bss	lib/libultra/src/io/vimgr	ref	lib/libultra/src/io/vimgr lib/libultra/src/os/gettime lib/libultra/src/os/timerintr
+800B0260	__osTimerCounter	bss	lib/libultra/src/io/vimgr	conflict	lib/libultra/src/os/timerintr
+800B0264	D_800B0264	bss	lib/libultra/src/io/vimgr	inside	
+800B0268	__osBaseTimer	bss	lib/libultra/src/io/vimgr	inside	
+800B0288	D_800B0288	bss	lib/libultra/src/io/vimgr	inside	
+800B0290	vimgr_retrace	bss	lib/libultra/src/io/vimgr	ref	lib/libultra/src/io/vimgr
+800B0292	D_800B0292	bss	lib/libultra/src/io/vimgr	inside	
+800B0298	viThread	bss	lib/libultra/src/io/vimgr	ref	lib/libultra/src/io/vimgr
+800B0448	D_800B0448	bss	lib/libultra/src/io/vimgr	inside	
+800B0450	viThreadStack	bss	lib/libultra/src/io/vimgr	inside	
+800B1450	viEventQueue	bss	lib/libultra/src/io/vimgr	ref	lib/libultra/src/io/vimgr
+800B1468	viEventBuf	bss	lib/libultra/src/io/vimgr	ref	lib/libultra/src/io/vimgr
+800B147C	D_800B147C	bss	lib/libultra/src/io/vimgr	inside	
+800B1480	viRetraceMsg	bss	lib/libultra/src/io/vimgr	ref	lib/libultra/src/io/vimgr
+800B1498	viCounterMsg	bss	lib/libultra/src/io/vimgr	ref	lib/libultra/src/io/vimgr
+800B14B0	__MotorDataBuf	bss	lib/libultra/src/io/motor	ref	lib/libultra/src/io/motor
+800B15B0	__osPfsPifRam	bss	lib/libultra/src/io/motor	conflict	lib/libultra/src/io/contramread lib/libultra/src/io/contramwrite lib/libultra/src/io/pfsgetstatus lib/libultra/src/io/pfsisplug
+800B15F0	__osPfsInodeCache	bss	lib/libultra/src/io/motor	conflict	lib/libultra/src/io/contpfs
+800B16F0	__osFinalrom	bss	lib/libultra/src/io/motor	conflict	lib/libultra/src/os/initialize
+800B16F4	D_800B16F4	bss	lib/libultra/src/io/motor	inside	
 800B1700	D_800B1700	rodata	src/seg2/tu_85BC0	conflict	boot/entry src/main/tu_7FE0
 800B1708	D_800B1708	rodata	src/seg2/tu_85BC0	ref	src/seg2/tu_85BC0
 800B1710	D_800B1710	rodata	src/seg2/tu_85BC0	ref	src/seg2/tu_85BC0

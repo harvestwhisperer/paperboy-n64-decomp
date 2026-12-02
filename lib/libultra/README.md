@@ -15,5 +15,20 @@ and `afterprenmi`) in one run of main `.text`, 0x558D0–0x63EA0 (`us`), with on
 zero gap (`pad/main_80062E00`). Function names (status `lib`) come from the members' global
 symbols; weak aliases (`sinf`, `fsin`) are left out.
 
-Phase 6 links the members from the archive (an `ultralib` segment type and the rest of
-`tools/ultralib.py`, which still assumes a text-first layout).
+The build links the members from the archive: each is an `ultralib` segment
+(`tools/splat_ext/ultralib.py`), extracted by `tools/lib_member.py`; data-only members
+(`libm_vals`, `vitbl`, `vimodentsclan1`, `vimodepallan1`, `vimodempallan1`) are zero-length
+segments at their place in link order. `tools/lib_syms.py` places every member's `.rodata`,
+`.data` and `.bss` from the ROM's relocations, names the atlas rows from the members' symbols
+(statics such as `pimgr`'s `piThreadStack`, commons, `__osIntTable`), and checks every member's
+`.text` and data bytes.
+
+Commons: the SN linker put each common right after the `.bss` statics of the first linked object
+that declares it, in declaration order and alignment; `__osThreadSave`, declared only by the
+unlinked `kdebugserver.o`, went with `exceptasm`, which uses it; `__osEepromTimer`, which nothing
+linked uses, got no space. Each owner's commons are a `.bss` piece `lib/libultra/commons/<object>`
+(asm), whose labels define them at their ROM addresses, so the members' `COMMON` symbols resolve
+to them. A pointer in `.data` to a common was relocated to the common's address **plus its
+alignment** (an SN linker bug): `pimgr`'s `__osCurrentHandle` holds `&__Dom1SpeedParam + 8`, while
+`osInitialize` stores to `__Dom1SpeedParam` itself; `timerintr`'s `__osTimerList` likewise.
+`tools/lib_member.py` adds the alignment to those relocations' addends, so GNU ld reproduces it.

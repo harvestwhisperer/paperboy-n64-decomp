@@ -108,6 +108,14 @@ $(BUILD_DIR)/%.o: %.cpp $$(wildcard $(ASM_DIR)/nonmatchings/$$*/*.s)
 	$(CC1PL) $(CFLAGS) $(@:.o=.ii) -o $(@:.o=.cc.s)
 	$(ASN64) $(AS) $(@:.o=.cc.s) $(C_ASFLAGS) -o $@
 
+# libultra (splat segment type `ultralib`): the members of ultralib's 2.0J libgultra_rom archive
+ULTRALIB_A := ultralib/build/J/libgultra_rom/libgultra_rom.a
+$(ULTRALIB_A):
+	@echo "Missing $(ULTRALIB_A); run tools/setup/setup_ultralib.sh" && false
+$(BUILD_DIR)/lib/libultra/src/%.o: $(ULTRALIB_A) tools/lib_member.py
+	@mkdir -p $(dir $@)
+	$(PYTHON) tools/lib_member.py $(ULTRALIB_A) $(notdir $*).o $@
+
 $(BUILD_DIR)/%.o: %.s
 	@mkdir -p $(dir $@)
 	$(AS) $(ASFLAGS) -o $@ $<

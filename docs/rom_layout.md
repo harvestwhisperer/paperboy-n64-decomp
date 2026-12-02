@@ -140,6 +140,10 @@ links while the table is in the same object as that function. The atlas gives th
 (0x20) and the junk its own row (`D_800B5288`, raw words). Other tables end in zero words or, in
 `us` `jtbl_800052B0`, a pointer to a function start (`func_80044120`); both link as they are.
 
+Commons (libultra's): the SN linker put each one right after the `.bss` statics of the first
+linked object that declares it, and relocated a `.data` pointer to a common to its address plus
+its alignment (`lib/libultra/README.md`).
+
 Library objects built from source end where their bytes end; the linker's padding after them
 (junk in `.rodata`/`.data`, different in each version) is a piece of its own, `pad/<seg>_<vram>`
 (`rodatabin`/`databin`, or `bss` for the alignment), written by `tools/lib_syms.py apply`.
@@ -157,7 +161,7 @@ right after junk is preferred), and
 - `.rodata` is file-local: of 2755 referenced labels, 2736 are used by their owner alone. The 19
   used from another TU are vtables that a constructor elsewhere stores (`D_80003278`, three in
   seg2, ...), tables shared by related classes in neighbouring TUs (`D_800037A8`, ...), libultra
-  tables shared by two objects (`__osRcpImTable`-like `D_80005980`, cosf/sinf), the linker lists,
+  tables shared by two objects (`__osRcpImTable`-like `__osRcpImTable`, cosf/sinf), the linker lists,
   and the load addresses of seg2 (`D_800B1700`, = the end of main's `.bss`) and seg3
   (`D_80129690`).
 - libgcc's `.rodata` (three copies of a 256-byte table, 0x80005680) precedes libultra's, though

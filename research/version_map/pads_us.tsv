@@ -45,7 +45,7 @@ main	80059248	59E48	0x0	80059248	split alHeapDBAlloc after a return
 main	80059248	59E48	0x8	80059250	
 main	80059284	59E84	0x0	80059284	split alCopy after a return
 main	80059284	59E84	0xc	80059290	
-main	800598CC	5A4CC	0x0	800598CC	split func_80059878 after a return
+main	800598CC	5A4CC	0x0	800598CC	split __nextSampleTime after a return
 main	800598CC	5A4CC	0x4	800598D0	
 main	800598D8	5A4D8	0x0	800598D8	split alSynDelete after a return
 main	800598D8	5A4D8	0x8	800598E0	
@@ -57,7 +57,7 @@ main	80059B24	5A724	0x0	80059B24	split osWritebackDCache after a return
 main	80059B24	5A724	0xc	80059B30	
 main	80059B58	5A758	0x0	80059B58	split osWritebackDCacheAll after a return
 main	80059B58	5A758	0x8	80059B60	
-main	80059DDC	5A9DC	0x0	80059DDC	split func_80059D24 after a return
+main	80059DDC	5A9DC	0x0	80059DDC	split __osPackReadData after a return
 main	80059DDC	5A9DC	0x4	80059DE0	
 main	8005A0EC	5ACEC	0x0	8005A0EC	split __osPackRequestData after a return
 main	8005A0EC	5ACEC	0x4	8005A0F0	
@@ -69,15 +69,15 @@ main	8005A52C	5B12C	0x0	8005A52C	split guOrtho after a return
 main	8005A52C	5B12C	0x4	8005A530	
 main	8005AA74	5B674	0x0	8005AA74	split memcpy after a return
 main	8005AA74	5B674	0xc	8005AA80	
-main	8005AB0C	5B70C	0x0	8005AB0C	split func_8005AAD8 after a return
+main	8005AB0C	5B70C	0x0	8005AB0C	split proutSprintf after a return
 main	8005AB0C	5B70C	0x4	8005AB10	
-main	8005B53C	5C13C	0x0	8005B53C	split func_8005B080 after a return
+main	8005B53C	5C13C	0x0	8005B53C	split _Putfld after a return
 main	8005B53C	5C13C	0x4	8005B540	
 main	8005B784	5C384	0x0	8005B784	split _Litob after a return
 main	8005B784	5C384	0xc	8005B790	
 main	8005B948	5C548	0x0	8005B948	split lldiv after a return
 main	8005B948	5C548	0x8	8005B950	
-main	8005C3C8	5CFC8	0x0	8005C3C8	split func_8005BE28 after a return
+main	8005C3C8	5CFC8	0x0	8005C3C8	split _Genld after a return
 main	8005C3C8	5CFC8	0x8	8005C3D0	
 main	8005C3F4	5CFF4	0x0	8005C3F4	split osCreateMesgQueue after a return
 main	8005C3F4	5CFF4	0xc	8005C400	
@@ -140,7 +140,7 @@ main	8005F0B4	5FCB4	0x0	8005F0B4	split __osViInit after a return
 main	8005F0B4	5FCB4	0xc	8005F0C0	
 main	8005F0F8	5FCF8	0x0	8005F0F8	split osViGetNextFramebuffer after a return
 main	8005F0F8	5FCF8	0x8	8005F100	
-main	8005F438	60038	0x0	8005F438	split func_8005F2A0 after a return
+main	8005F438	60038	0x0	8005F438	split viMgrMain after a return
 main	8005F438	60038	0x8	8005F440	
 main	8005F44C	6004C	0x0	8005F44C	split __osViGetCurrentContext after a return
 main	8005F44C	6004C	0x4	8005F450	
@@ -172,7 +172,7 @@ main	80060F74	61B74	0x0	80060F74	split __osPfsGetInitData after a return
 main	80060F74	61B74	0xc	80060F80	
 main	8006108C	61C8C	0x0	8006108C	split osPfsFreeBlocks after a return
 main	8006108C	61C8C	0x4	80061090	
-main	80061454	62054	0x0	80061454	split func_80061388 after a return
+main	80061454	62054	0x0	80061454	split __osPfsCheckRamArea after a return
 main	80061454	62054	0xc	80061460	
 main	80061CE8	628E8	0x0	80061CE8	split osPfsRepairId after a return
 main	80061CE8	628E8	0x8	80061CF0	

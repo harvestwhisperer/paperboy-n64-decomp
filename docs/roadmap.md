@@ -60,9 +60,10 @@ Open from phase 2:
 - [x] modern-asn64: 32-bit `li`/`la` count as two instructions in the hi/lo hazard
 
 Open from phase 3:
-- [ ] Build libmus/n_audio from source and link libultra from the archive (phase 6); port the rest of
-  `tools/ultralib.py` (check/apply/objs/pieces assume a text-first layout)
-- [ ] libultra statics and data/bss objects; libultra/libmus/n_audio `.rodata`/`.data`/`.bss` pieces
+- [x] Build libmus/n_audio from source and link libultra from the archive (phase 6); the
+  check/apply/objs/pieces of `tools/ultralib.py` replaced by `tools/lib_syms.py`/`lib_member.py`
+- [x] libultra statics and data/bss objects; libultra/libmus/n_audio `.rodata`/`.data`/`.bss` pieces
+  (phase 6, from the objects)
 - [ ] The 0x60 zero bytes inside libultra (`pad/main_80062E00`): a zero-filled object?
 - [ ] `n_alSynSetFXtype`, `_n_timeToSamples`: the n_audio revision the game has
 - [ ] `nnsched` (Nintendo's kantan-demo scheduler, C++) and the game's `__builtin_new`/`delete`:
@@ -136,8 +137,8 @@ Open from phase 5:
   loaders (`.adb`, `.gdb`, `.sdb`, `.emb`, `.ceb`, `.cdb`, `.wdb`, `.mab`, `.bvb`, `.idb`, `.mdb`),
   the scheduler from SDK `sched.c` (`tu_7660`), the controller/Pak thread (`tu_477C0`), heap
   (`tu_4B2F0`), operator new/delete (`tu_4BF70`), the player class (`tu_CA860`): phase 8
-- [ ] libultra/libmus/n_audio/libc `.data`/`.bss` owners from the library objects (phase 6), not
-  from the monotone assignment
+- [x] libultra/libmus/n_audio `.data`/`.bss` owners from the library objects (phase 6), not
+  from the monotone assignment; libc keeps the assigned ones until it is C
 - [ ] `D_800B1700` (seg2's start, used by `boot/entry` and the seg2 loader) as a linker symbol
 
 ## 6. C skeleton
@@ -167,4 +168,10 @@ Open from phase 5:
   class's own vtable) goes with that TU, and library labels are pinned in the assignment
 - [x] `data_map.py` refuses an ELF whose ROM doesn't match (its symbol addresses would be wrong)
   and leaves labels inside library objects built from source and pads to `lib_syms.py`
-- [ ] libultra from the archive; `make progress`
+- [x] libultra linked from the 2.0J archive (`ultralib` segments, `tools/lib_member.py`), all
+  130/132 members exact in every section (`lib_syms check`); five data-only members placed
+  (`libm_vals`, `vitbl`, three `vimode*`); commons in `lib/libultra/commons/<object>` `.bss`
+  pieces (the SN linker's placement: after the first declaring object's statics); the SN
+  linker's common-plus-alignment `R_MIPS_32` emulated (`lib/libultra/README.md`); `sinf` no
+  longer a const alias
+- [ ] `make progress`

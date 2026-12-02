@@ -11,7 +11,8 @@ before the first referenced label are the object's unreferenced data or padding)
 
 Subsegment types: `.rodata`/`.data`/`.bss` for a TU that is C or hand-written (`c`, `cpp`, `hasm`:
 its object carries every section; a `.data`/`.bss` line already in the config is kept for a C TU,
-and a C TU with no `INCLUDE_ASM` left (a library built from source) gets `.data`/`.bss` lines,
+and a C TU with no `INCLUDE_ASM` left (a library built from source) or an `ultralib` TU (an
+archive member) gets `.rodata`/`.data`/`.bss` lines,
 `rodata` is always `.rodata` there because splat migrates it into the functions' asm);
 `databin` for a `textbin` TU (RSP microcode); otherwise `rodata`, `data` and `bss` (generated
 asm). Every existing rodata/data/bss line of a code segment is replaced, so the tool can be re-run
@@ -44,7 +45,7 @@ SEGLINE = re.compile(r"^\s*- name: (\w+)")
 SEGHEAD = re.compile(r"- name: (\w+)\n\s+type: code\n\s+start: (0x[0-9A-Fa-f]+)\n\s+vram: (0x[0-9A-Fa-f]+)")
 LINE = re.compile(r"^(\s*)- \[0x([0-9A-Fa-f]+), (\.?rodata|\.?data|rodatabin|databin), ([^\]]+)\]\s*$")
 BSS_LINE = re.compile(r"^(\s*)- \{ start: 0x([0-9A-Fa-f]+), type: (\.?bss), vram: 0x([0-9A-Fa-f]+), name: ([^ }]+) \}\s*$")
-CODE = re.compile(r"^\s*- \[0x[0-9A-Fa-f]+, (c|cpp|hasm|asm|textbin), ([^\]]+)\]")
+CODE = re.compile(r"^\s*- \[0x[0-9A-Fa-f]+, (c|cpp|hasm|asm|textbin|ultralib), ([^\]]+)\]")
 
 
 def seg_layout(ver: str) -> list[tuple[str, int, int]]:
@@ -77,7 +78,8 @@ def runs(rows: list[dict], kind: str, ver: str, seg: str, layout) -> list[tuple[
             if tu in seen:
                 sys.exit(f"{ver} {seg} {kind}: {tu} not contiguous (again at 0x{a:08X})")
             seen.add(tu)
-            start = a if tu.startswith("pad/") else a & ~15  # a pad starts where the object before it ends
+            # a pad starts where the object before it ends; commons follow the statics they come after
+            start = a if tu.startswith("pad/") or "/commons/" in tu else a & ~15
             if out and start <= out[-1][0]:
                 sys.exit(f"{ver} {seg} {kind}: {tu} at 0x{a:08X} cannot start 16-aligned after {out[-1][1]}")
             out.append((start, tu, start != a))
@@ -126,8 +128,8 @@ def main() -> int:
         lines = cfg.read_text().splitlines()
         types = {m[2]: m[1] for l in lines if (m := CODE.match(l))}
         # a C TU with no INCLUDE_ASM left (a library built from source) carries all its sections
-        complete = {tu for tu, t in types.items() if t in ("c", "cpp") and (src := ROOT / f"{tu}.{t}").exists()
-                    and "INCLUDE_ASM(" not in src.read_text()}
+        complete = {tu for tu, t in types.items() if t == "ultralib" or t in ("c", "cpp")
+                    and (src := ROOT / f"{tu}.{t}").exists() and "INCLUDE_ASM(" not in src.read_text()}
         layout = layouts[ver]
         pending = []  # (first index, last index, new lines)
         counts = {}
@@ -156,7 +158,7 @@ def main() -> int:
                         sys.exit(f"{ver} {seg} bss: first run at 0x{rs[0][0]:08X}, config at 0x{m0[4]}")
                     for start, tu, _ in rs:
                         t = types.get(tu)
-                        typ = ".bss" if t == "hasm" or (t in ("c", "cpp") and (tu in dotted or tu in complete)) else "bss"
+                        typ = ".bss" if t == "hasm" or tu in complete or (t in ("c", "cpp") and tu in dotted) else "bss"
                         # a pad (alignment after a library object built from source) stays a `bss` piece
                         out.append(f"{indent}- {{ start: 0x{rom}, type: {typ}, vram: 0x{start:08X}, name: {tu} }}")
                 else:
@@ -169,7 +171,7 @@ def main() -> int:
                         t = types.get(tu)
                         if t == "textbin" or tu.startswith("pad/"):
                             typ = kind + "bin"  # RSP microcode data, or a pad's junk bytes: binaries
-                        elif t == "hasm" or (t in ("c", "cpp") and (kind == "rodata" or tu in dotted or tu in complete)):
+                        elif t == "hasm" or tu in complete or (t in ("c", "cpp") and (kind == "rodata" or tu in dotted)):
                             typ = "." + kind
                         else:
                             typ = kind
