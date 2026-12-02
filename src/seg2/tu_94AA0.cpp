@@ -161,8 +161,8 @@ INCLUDE_ASM("src/seg2/tu_94AA0", func_800CD9C8);
 
 INCLUDE_ASM("src/seg2/tu_94AA0", func_800CDA14);
 
-void Unk_800B4860::vfunc1() {
-    func_800F252C(unk48);
+void* Unk_800B4860::vfunc1(Unk_800CEAC0* arg, s32 a2) {
+    return func_800F252C((void*)unk48, arg);
 }
 
 // Appends a new level and returns it, growing the table by 32 entries when it is full.
@@ -306,8 +306,8 @@ Unk_800CDEF0* Unk_800B4860::func_800CDD64(s32 i) {
     return levels[i];
 }
 
-s32 Unk_800B4860::vfunc2() {
-    return unk48;
+void* Unk_800B4860::vfunc2() {
+    return (void*)unk48;
 }
 
 s32 Unk_800B4860::func_800CDD88() {

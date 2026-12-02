@@ -2,12 +2,9 @@
 #define SRC_SEG2_TU_96EA0_H
 
 #include "common.h"
-#include "types/unk_800CEBB4.h"
+#include "types/unk_800B4960.h"
 
-extern "C" {
-void func_800CEB28(Unk_800CEBB4*);
-void func_800CEB44(Unk_800CEBB4*, const char* path, const char* name);
-void func_800CEB88(Unk_800CEBB4*, s32);
-}
+// The section (set by its constructor, cleared by its destructor).
+extern Unk_800B4960* D_801274C0;
 
 #endif

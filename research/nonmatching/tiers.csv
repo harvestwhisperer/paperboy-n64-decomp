@@ -177,3 +177,6 @@ func_8011E3E0,src/seg2/tu_E5AB0,3,draft from the control flow; unverified
 func_8011E684,src/seg2/tu_E5AB0,3,draft from the control flow; unverified
 func_8011E974,src/seg2/tu_E5AB0,3,draft from the control flow; unverified
 func_8011ED0C,src/seg2/tu_E5AB0,1,one extra register copy of the list pointer before the loop
+func_800D0060,src/seg2/tu_98440,1,matches; needs its atlas name _._12Unk_800B4A50
+func_800CAB90,src/seg2/tu_92F70,1,matches; needs its atlas name _._12Unk_800B4700
+func_800CAE58,src/seg2/tu_92FD0,1,matches; needs its atlas name _._12Unk_800B47B0

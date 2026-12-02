@@ -11,7 +11,7 @@ class Unk_800B4A38;
 class Unk_800D991C;
 class Unk_801158A8;
 class Unk_800CC5A0;
-class Unk_800CEBB4;
+class Unk_800B4960;
 
 // Game state 3 (tu_8A720): the paper screen ("PAPER.LDB", the level's `LEVELS\<name>.LDB` with
 // "STBASIC"; screen "SPNP").
@@ -22,7 +22,7 @@ class Unk_800B1EE8 : public Unk_800B1B40 {
     /* 0x18 */ Unk_800D991C* unk18;
     /* 0x1C */ Unk_801158A8* unk1C;
     /* 0x20 */ Unk_800CC5A0* names;
-    /* 0x24 */ Unk_800CEBB4* unk24;
+    /* 0x24 */ Unk_800B4960* unk24;
 
     Unk_800B1EE8() asm("func_800C26D4");
     virtual ~Unk_800B1EE8();

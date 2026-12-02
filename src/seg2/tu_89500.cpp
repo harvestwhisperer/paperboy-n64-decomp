@@ -78,7 +78,7 @@ void Unk_800B1CB0::vfunc3() {  // differs: levelName's address not kept in a sav
         func_800EAD84(unk24, 0);
     }
     sub->unk5DC = (u32)level;
-    func_800F95D4(func_800CC3B8(D_80127310, "BG"), &level->unk44, 4);
+    func_800F95D4(D_80127310->func_800CC3B8("BG"), &level->unk44, 4);
     D_801272D0->func_800CAAAC(*(Unk_800B46D8_Color*)&level->unk44);
     table->func_800CD188();
     sub->unk5F0 = 0;
@@ -103,10 +103,8 @@ void Unk_800B1CB0::vfunc4() {
             func_800EADA4(unk24, 3);
         }
     }
-    func_800CFE9C(ldb);
-    if (ldb != NULL) {
-        func_800CFF94(ldb, 3);
-    }
+    ldb->func_800CFE9C();
+    delete ldb;
     if (unk18 != NULL) {
         func_800D9898(unk18, 3);
     }
@@ -116,9 +114,7 @@ void Unk_800B1CB0::vfunc4() {
     if (unk1C != NULL) {
         func_8011587C(unk1C, 3);
     }
-    if (names != NULL) {
-        func_800CC500(names, 3);
-    }
+    delete names;
     Unk_800B1B40::vfunc4();
 }
 

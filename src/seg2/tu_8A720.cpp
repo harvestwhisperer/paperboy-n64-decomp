@@ -6,7 +6,7 @@
 #include "types/unk_800B4A38.h"
 #include "types/unk_800B6950.h"
 #include "types/unk_800CC5A0.h"
-#include "types/unk_800CEBB4.h"
+#include "types/unk_800B4960.h"
 #include "types/unk_800D991C.h"
 #include "types/unk_801158A8.h"
 #include "types/unk_801198C8.h"
@@ -48,7 +48,7 @@ void Unk_800B1EE8::vfunc3() {  // differs: one more saved register (the stack ad
     unk18 = new Unk_800D991C;
     func_800D9890(unk18);
     ldb = new Unk_800B4A38;
-    func_800CFEC4(ldb, "UI", "PAPER.LDB");
+    ldb->func_800CFEC4("UI", "PAPER.LDB");
     char dbName[8];
     func_8000D270(dbName, "PAPER");
     func_8000D2FC(ldb->name, dbName);
@@ -56,11 +56,11 @@ void Unk_800B1EE8::vfunc3() {  // differs: one more saved register (the stack ad
     ui->vfunc6();
     unk1C = new Unk_801158A8;
     func_80113A40(unk1C, 1, 5);
-    unk24 = new Unk_800CEBB4;
+    unk24 = new Unk_800B4960;
     strcpy(path, "LEVELS\\");
     strcat(path, ((Unk_800DA834*)D_80127950)->unkC4);
     strcat(path, ".LDB");
-    func_800CEB44(unk24, path, "STBASIC");
+    unk24->func_800CEB44(path, "STBASIC");
     D_80129570->func_801197B8();
     func_800CFAE4(D_801274D0, 1);
     func_800DCED4(D_80128010, "SPNP");
@@ -82,10 +82,8 @@ void Unk_800B1EE8::vfunc6(s32 dt) {
 }
 
 void Unk_800B1EE8::vfunc4() {
-    func_800CFE9C(ldb);
-    if (ldb != NULL) {
-        func_800CFF94(ldb, 3);
-    }
+    ldb->func_800CFE9C();
+    delete ldb;
     if (unk18 != NULL) {
         func_800D9898(unk18, 3);
     }
@@ -95,13 +93,9 @@ void Unk_800B1EE8::vfunc4() {
     if (unk1C != NULL) {
         func_8011587C(unk1C, 3);
     }
-    if (names != NULL) {
-        func_800CC500(names, 3);
-    }
-    func_800CEB28(unk24);
-    if (unk24 != NULL) {
-        func_800CEB88(unk24, 3);
-    }
+    delete names;
+    unk24->func_800CEB28();
+    delete unk24;
     Unk_800B1B40::vfunc4();
 }
 

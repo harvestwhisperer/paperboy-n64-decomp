@@ -42,7 +42,7 @@ void Unk_800B1E60::vfunc3() {  // differs: levelName's address kept in a saved r
     unk18 = new Unk_800D991C;
     func_800D9890(unk18);
     ldb = new Unk_800B4A38;
-    func_800CFEC4(ldb, "UI", D_8006AB04->unk10 ? "MEMCARD.LDB" : "MEMCARD.LDF");
+    ldb->func_800CFEC4("UI", D_8006AB04->unk10 ? "MEMCARD.LDB" : "MEMCARD.LDF");
     char dbName[8];
     func_8000D270(dbName, "MEMCARD");
     func_8000D2FC(ldb->name, dbName);
@@ -104,10 +104,8 @@ void Unk_800B1E60::vfunc5() {
 }
 
 void Unk_800B1E60::vfunc4() {
-    func_800CFE9C(ldb);
-    if (ldb != NULL) {
-        func_800CFF94(ldb, 3);
-    }
+    ldb->func_800CFE9C();
+    delete ldb;
     if (unk18 != NULL) {
         func_800D9898(unk18, 3);
     }
@@ -117,9 +115,7 @@ void Unk_800B1E60::vfunc4() {
     if (unk1C != NULL) {
         func_8011587C(unk1C, 3);
     }
-    if (names != NULL) {
-        func_800CC500(names, 3);
-    }
+    delete names;
     Unk_800B1B40::vfunc4();
 }
 

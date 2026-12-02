@@ -75,8 +75,8 @@ class Unk_800B4860 : public Unk_800B47B0 {
 
     Unk_800B4860() asm("func_800CDB4C");
     ~Unk_800B4860();
-    virtual void vfunc1() asm("func_800CDA50");
-    virtual s32 vfunc2() asm("func_800CDD7C");
+    virtual void* vfunc1(Unk_800CEAC0* arg, s32 a2) asm("func_800CDA50");
+    virtual void* vfunc2() asm("func_800CDD7C");
 
     void func_800CC6C0(const char* path) asm("func_800CC6C0");
     void func_800CC924() asm("func_800CC924");

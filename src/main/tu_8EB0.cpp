@@ -3,8 +3,6 @@
 #include "types/gol_stream.h"
 #include "src/main/tu_8EB0.h"
 #include "src/main/tu_4C370.h"
-#include "src/seg2/tu_932C0.h"
-#include "src/seg2/tu_93B60.h"
 #include "src/seg2/tu_93D30.h"
 #include "src/seg2/tu_94AA0.h"
 #include "src/seg2/tu_967F0.h"
@@ -146,7 +144,7 @@ u32 GameSubContext::func_8000872C(s32 arg1) {
         if (i >= 0x1C)
             break;
         Unk_800CDEF0* entry = tbl->levels[i];
-        s32 a = func_800CAF14(&unk98[i]);
+        s32 a = unk98[i].func_800CAF14();
         if (a == 0 && unk24[(u8)i] != 0) {
             a = entry->unk20;
         }
@@ -257,12 +255,12 @@ void GameSubContext::func_80008938() {
             }
             case 0:
             case 7:
-                if (i == 1 && func_800CAF14(&unk98[1]) == 0) {
+                if (i == 1 && unk98[1].func_800CAF14() == 0) {
                     count = entry->unk20;
-                } else if (i == 3 && func_800CAF14(&unk98[3]) == 0) {
+                } else if (i == 3 && unk98[3].func_800CAF14() == 0) {
                     count = entry->unk20;
                 } else {
-                    count = func_800CAEE0(&unk98[i]);
+                    count = unk98[i].func_800CAEE0();
                 }
                 if (count == 0) {
                     if (!(unk94 < entry->func_800CDE24() && !s5)) {
@@ -362,8 +360,8 @@ void GameSubContext::func_80008DB8() {
     obj->vfunc44(0xCD);
     obj->vfunc54(obj);
     Unk_800CB950 p(obj, obj, 0x2E);
-    s32 arg1 = D_80127304;
-    func_800CB950(arg1, p, 1);
+    Unk_800CBF94* arg1 = D_80127304;
+    arg1->func_800CB950(p, 1);
     if (unk104 != 0) {
         func_800CED50(D_801274D0);
     }
@@ -438,12 +436,12 @@ void GameSubContext::func_800090BC() {
         func_800E68C4(unkA0);
     }
     Unk_800CB930* tmp = new Unk_800CB930();
-    func_800CB8D8(tmp, D_80000750);
+    tmp->func_800CB8D8(D_80000750);
     if (unkA4 == NULL) {
         unkA4 = new Unk_800DA834();
         func_800DA720(unkA4);
     }
-    func_800CB8BC(tmp);
+    tmp->func_800CB8BC();
     delete tmp;
     if (unkAC == NULL) {
         unkAC = new Unk_800E3F40();

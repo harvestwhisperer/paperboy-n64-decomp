@@ -45,10 +45,8 @@ void Unk_800B1C40::vfunc5() {
 }
 
 void Unk_800B1C40::vfunc4() {
-    func_800CFE9C(ldb);
-    if (ldb != NULL) {
-        func_800CFF94(ldb, 3);
-    }
+    ldb->func_800CFE9C();
+    delete ldb;
     if (unk18 != NULL) {
         func_800D9898(unk18, 3);
     }
@@ -58,9 +56,7 @@ void Unk_800B1C40::vfunc4() {
     if (unk1C != NULL) {
         func_8011587C(unk1C, 3);
     }
-    if (names != NULL) {
-        func_800CC500(names, 3);
-    }
+    delete names;
     Unk_800B1B40::vfunc4();
 }
 

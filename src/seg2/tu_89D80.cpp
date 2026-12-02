@@ -49,7 +49,7 @@ void Unk_800B1DD0::vfunc3() {  // differs: levelName's address kept in a saved r
     unk18 = new Unk_800D991C;
     func_800D9890(unk18);
     ldb = new Unk_800B4A38;
-    func_800CFEC4(ldb, "UI", D_8006AB04->unk10 ? "UI.LDB" : "UI.LDF");
+    ldb->func_800CFEC4("UI", D_8006AB04->unk10 ? "UI.LDB" : "UI.LDF");
     char dbName[8];
     func_8000D270(dbName, "UI");
     func_8000D2FC(ldb->name, dbName);
@@ -81,7 +81,7 @@ void Unk_800B1DD0::vfunc3() {  // differs: levelName's address kept in a saved r
             break;
         case 5:
             func_800DCED4(ui, "LV1");
-            func_800DE81C(ui, func_800CC3B8(D_80127310, D_8006AB10->unk110));
+            func_800DE81C(ui, D_80127310->func_800CC3B8(D_8006AB10->unk110));
             func_800D9700(0);
             break;
         case 4:
@@ -117,10 +117,8 @@ void Unk_800B1DD0::vfunc6(s32 dt) {
 
 void Unk_800B1DD0::vfunc4() {
     func_800D5884(D_80127700, 1.0f);
-    func_800CFE9C(ldb);
-    if (ldb != NULL) {
-        func_800CFF94(ldb, 3);
-    }
+    ldb->func_800CFE9C();
+    delete ldb;
     if (unk18 != NULL) {
         func_800D9898(unk18, 3);
     }
@@ -134,9 +132,7 @@ void Unk_800B1DD0::vfunc4() {
     if (unk1C != NULL) {
         func_8011587C(unk1C, 3);
     }
-    if (names != NULL) {
-        func_800CC500(names, 3);
-    }
+    delete names;
     Unk_800B1B40::vfunc4();
 }
 

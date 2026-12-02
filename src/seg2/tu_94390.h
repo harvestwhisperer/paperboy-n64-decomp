@@ -4,10 +4,8 @@
 #include "common.h"
 #include "types/unk_800CC5A0.h"
 
-extern "C" {
+// The name table (both set by its constructor, cleared by its destructor).
 extern Unk_800CC5A0* D_80127310;
-Unk_800CC5A0_Item* func_800CC3B8(Unk_800CC5A0*, const char* name);
-void func_800CC500(Unk_800CC5A0*, s32);
-}
+extern Unk_800CC5A0* D_80127314;
 
 #endif

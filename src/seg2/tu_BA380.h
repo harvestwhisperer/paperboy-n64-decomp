@@ -3,8 +3,15 @@
 
 #include "common.h"
 
+struct Unk_800CEAC0;
+struct Unk_800F252C;
+
+#ifdef __cplusplus
 extern "C" {
-void func_800F252C(s32);
+#endif
+Unk_800F252C* func_800F252C(void*, Unk_800CEAC0*);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

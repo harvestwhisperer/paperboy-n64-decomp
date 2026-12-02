@@ -128,10 +128,10 @@ INCLUDE_ASM("src/seg2/tu_E1810", func_80119754);
 // names: an inline body with an asm label is never emitted.
 void Unk_801198C8::func_801197B8() {
     Unk_800CB930* dirs = D_801272F0;
-    func_800CB804(dirs, "FX");
+    dirs->func_800CB804("FX");
     lists->func_8011CA24();
     records->func_8011B21C();
-    func_800CB780(dirs);
+    dirs->func_800CB780();
 }
 
 void Unk_801198C8::func_80119818() {
@@ -140,9 +140,9 @@ void Unk_801198C8::func_80119818() {
     lists = new Unk_8011CB30;
     lists->func_8011CA70();
     Unk_800CB930* dirs = D_801272F0;
-    func_800CB804(dirs, "OBF");
+    dirs->func_800CB804("OBF");
     func_800C2BB0("Master.EDB");
-    func_800CB780(dirs);
+    dirs->func_800CB780();
 }
 
 Unk_801198C8::~Unk_801198C8() {

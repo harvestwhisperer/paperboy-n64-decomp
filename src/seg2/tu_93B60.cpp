@@ -1,17 +1,52 @@
 #include "common.h"
+#include "types/gol_stream.h"
+#include "src/seg2/tu_93B60.h"
 
-INCLUDE_ASM("src/seg2/tu_93B60", func_800CB780);
+Unk_800CB930* D_801272F0 = NULL;
 
-INCLUDE_RODATA("src/seg2/tu_93B60", D_800B47E0);
+// Drops the last `\name` of the path.
+void Unk_800CB930::func_800CB780() {
+    char* p = path + strlen(path);
+    while (*p != '\\') {
+        p--;
+    }
+    *p = '\0';
+    GolStream::setCurrentDir(path);
+}
 
-INCLUDE_ASM("src/seg2/tu_93B60", func_800CB804);
+// Appends `\name` to the path.
+void Unk_800CB930::func_800CB804(const char* name) {
+    strcat(path, "\\");
+    strcat(path, name);
+    GolStream::setCurrentDir(path);
+}
 
-INCLUDE_ASM("src/seg2/tu_93B60", func_800CB874);
+// The linker filled the rest of the word after the TU's one literal with junk.
+#if defined(VERSION_PAL)
+RODATA_JUNK("0x4E, 0x45");
+#else
+RODATA_JUNK("0x72, 0x6F");
+#endif
 
-INCLUDE_ASM("src/seg2/tu_93B60", func_800CB8BC);
+void Unk_800CB930::func_800CB874() {
+    GolStream::setCurrentDir(path);
+}
 
-INCLUDE_ASM("src/seg2/tu_93B60", func_800CB8D8);
+void Unk_800CB930::func_800CB8BC() {
+    path[0] = '\0';
+    func_800CB874();
+}
 
-INCLUDE_ASM("src/seg2/tu_93B60", _._12Unk_800CB930);
+void Unk_800CB930::func_800CB8D8(const char* s) {
+    strcpy(path, s);
+    func_800CB874();
+}
 
-INCLUDE_ASM("src/seg2/tu_93B60", __12Unk_800CB930);
+Unk_800CB930::~Unk_800CB930() {
+    D_801272F0 = NULL;
+}
+
+Unk_800CB930::Unk_800CB930() {
+    D_801272F0 = this;
+    path[0] = '\0';
+}

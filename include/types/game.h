@@ -4,6 +4,8 @@
 #include "common.h"
 #include "PR/os.h"
 #include "types/unk_80000680.h"
+#include "types/unk_8004a6ac.h"
+#include "types/unk_800CB950.h"
 
 class Unk_80000B78;
 class Unk_80000830;
@@ -12,16 +14,43 @@ class Unk_80003278;
 // Objects GameSubContext creates (paperboy-n64 `Entry98`, `ObjA8`, `ObjA`..`ObjE`); only their
 // sizes and the fields it touches are known.
 
-// One of the 0x1C entries of GameSubContext::unk98.
+// A named entry of Unk_800CAFA0 ("NONE" when built).
+struct Unk_800CAFA0_Entry {
+    /* 0x00 */ s32 unk0;
+    /* 0x04 */ char name[0x14];
+};
+SIZE_ASSERT(Unk_800CAFA0_Entry, 0x18);
+
+// One of the 0x1C entries of GameSubContext::unk98 (tu_932C0).
 class Unk_800CAFA0 {
   public:
-    /* 0x000 */ u8 pad0[0x13C];
+    /* 0x000 */ s32 unk0;
+    /* 0x004 */ u32* unk4; // a flag word: bit n is func_800CB040/func_800CB080's flag n
+    /* 0x008 */ s32 unk8;
+    /* 0x00C */ s32 unkC;
+    /* 0x010 */ s32 unk10;
+    /* 0x014 */ s32 unk14;
+    /* 0x018 */ s32 unk18;
+    /* 0x01C */ s32 unk1C;
+    /* 0x020 */ s32 unk20;
+    /* 0x024 */ s32 unk24;
+    /* 0x028 */ u8 pad28[0xC];
+    /* 0x034 */ Unk_800CAFA0_Entry entries[5];
+    /* 0x0AC */ s32 unkAC;
+    /* 0x0B0 */ s32 unkB0;
+    /* 0x0B4 */ s32 unkB4;
+    /* 0x0B8 */ Unk_8004A6AC slots;
     /* 0x13C */ u8 unk13C; // bit flags
     /* 0x13D */ u8 pad13D[3];
     /* 0x140 */ u32 unk140;
 
-    Unk_800CAFA0();
+    s32 func_800CAEE0() asm("func_800CAEE0");
+    s32 func_800CAF14() asm("func_800CAF14");
+    s32 func_800CAF48() asm("func_800CAF48");
     ~Unk_800CAFA0();
+    Unk_800CAFA0();
+    void func_800CB040(s32 bit, s32 set) asm("func_800CB040");
+    s32 func_800CB080(s32 bit) asm("func_800CB080");
 };
 SIZE_ASSERT(Unk_800CAFA0, 0x144);
 
@@ -57,13 +86,21 @@ class Unk_800E69AC {
     s32 func_800E6750() asm("func_800E6750");
 };
 
+// tu_93B60: the game's working directory (its one instance is D_801272F0): a path, pushed and
+// popped one component at a time, each change copied to GolStream's current directory.
 class Unk_800CB930 {
   public:
-    /* 0x000 */ u8 pad0[0x100];
+    /* 0x000 */ char path[0x100];
 
-    Unk_800CB930();
+    void func_800CB780() asm("func_800CB780");
+    void func_800CB804(const char* name) asm("func_800CB804");
+    void func_800CB874() asm("func_800CB874");
+    void func_800CB8BC() asm("func_800CB8BC");
+    void func_800CB8D8(const char* s) asm("func_800CB8D8");
     ~Unk_800CB930();
+    Unk_800CB930();
 };
+SIZE_ASSERT(Unk_800CB930, 0x100);
 
 class Unk_800DA834 {
   public:
@@ -174,16 +211,6 @@ class Unk_80128FD8 : public Unk_80128FD8_Base {
   public:
     /* 0x034 */ u8 pad34[0x1D8 - 0x34];
     /* 0x1D8 */ u32 unk1D8;
-};
-
-// A 12-byte argument func_800CB950 takes by value (paperboy-n64 `Pkt12`).
-struct Unk_800CB950 {
-    Unk_80128FD8* a;
-    Unk_80128FD8* b;
-    s32 c;
-
-    Unk_800CB950(Unk_80128FD8* aa, Unk_80128FD8* bb, s32 cc) : a(aa), b(bb), c(cc) {
-    }
 };
 
 // Three words GameSubContext clears together (twice: 0x18C, 0x1A4).
