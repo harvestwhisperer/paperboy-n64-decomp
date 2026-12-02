@@ -4,8 +4,8 @@
 - Purpose: `GolTexture` subclass with an embedded palette `Unk_80002CF8` (`tu_313F0`) at 0x40:
   `vfunc14` allocates the pixel buffer (and the palette when the format has one), `vfunc15`
   frees both. `func_8003A340` sets its heap id `D_800740A0`.
-- Data owned: `.rodata` `""` (literal), `_vt.12Unk_800037A8`. `.data` `D_800740A0` stays asm
-  (the TU still has two asm functions).
+- Data owned: `.rodata` `""` (literal), `_vt.12Unk_800037A8`. `.data` `D_800740A0` (`s32 = -1`,
+  then 12 bytes of linker padding, `pad/main_800740A4`).
 - Types: `Unk_800037A8` in `include/types/unk_800037A8.h`.
 - Versions: identical.
 
@@ -18,9 +18,9 @@
 | `func_8003A398` | `vfunc14`: allocate w×h at the format's depth | matching |
 | `_._12Unk_800037A8` | destructor | matching |
 | `func_8003A508` | static: get the heap id | matching |
-| `func_8003A518` | stores a u16 at 0x34 (`GolTexture::unk34`) | asm (not in paperboy-n64) |
-| `func_8003A520` | stores a u16 at 0x36 (`GolTexture::flags`) | asm (not in paperboy-n64) |
+| `func_8003A518` | stores a u16 at 0x34 (`GolTexture::unk34`) | matching |
+| `func_8003A520` | stores a u16 at 0x36 (`GolTexture::flags`) | matching |
 
 ## Open questions
-- `func_8003A518`/`func_8003A520` have no callers: setters emitted after the destructor, likely
-  inline members of this class or `GolTexture` copies; their placement needs the emission rules.
+- `func_8003A518`/`func_8003A520` have no callers: ordinary setters of this class (they follow
+  `func_8003A508` in source order), duplicating `GolTexture::func_80029194`/`func_800291A8`.

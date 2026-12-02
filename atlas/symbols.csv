@@ -2200,8 +2200,8 @@ func_8003A354,func,,8003A354,8003A384,,src/main/tu_3AF40,,auto,
 func_8003A398,func,,8003A398,8003A3C8,,src/main/tu_3AF40,,auto,
 _._12Unk_800037A8,func,,8003A4B4,8003A4E4,,src/main/tu_3AF40,,auto,
 func_8003A508,func,,8003A508,8003A538,,src/main/tu_3AF40,,auto,
-func_8003A518,func,,8003A518,8003A548,,src/main/tu_3AF40,,auto,
-func_8003A520,func,,8003A520,8003A550,,src/main/tu_3AF40,,auto,
+func_8003A518,func,,8003A518,8003A548,,src/main/tu_3AF40,,auto,Unk_800037A8: set unk34
+func_8003A520,func,,8003A520,8003A550,,src/main/tu_3AF40,,auto,Unk_800037A8: set flags
 func_8003A530,func,,8003A530,8003A560,,src/main/tu_3B130,,auto,
 func_8003A7A4,func,,8003A7A4,8003A7D4,,src/main/tu_3B130,,auto,
 func_8003A7AC,func,,8003A7AC,8003A7DC,,src/main/tu_3B130,,auto,
@@ -3443,7 +3443,8 @@ D_80073280,data,,80073280,80073330,,src/main/tu_38BD0,,auto,
 D_80073880,data,,80073880,80073930,,src/main/tu_38BD0,,auto,
 D_80074080,data,,80074080,80074130,,src/main/tu_39890,,auto,
 D_80074090,data,,80074090,80074140,,src/main/tu_3A620,,auto,
-D_800740A0,data,,800740A0,80074150,,src/main/tu_3AF40,,auto,
+D_800740A0,data,,800740A0,80074150,,src/main/tu_3AF40,global,auto,s32 heap id for Unk_800037A8 buffers
+D_800740A4,data,,800740A4,80074154,,pad/main_800740A4,,auto,linker padding after tu_3AF40's .data
 D_800740B0,data,,800740B0,80074160,,src/main/tu_3B130,,auto,
 D_800740B4,data,,800740B4,80074164,,pad/main_800740B4,,auto,linker padding after tu_3B130's .data
 D_800740C0,data,,800740C0,80074170,,src/main/tu_3BEB0,,auto,

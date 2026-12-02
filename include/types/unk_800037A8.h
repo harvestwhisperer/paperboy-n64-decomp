@@ -16,6 +16,8 @@ struct Unk_800037A8 : public GolTexture {
 
     static void func_8003A340(s32 val) asm("func_8003A340");
     static s32 func_8003A508() asm("func_8003A508");
+    void func_8003A518(u16 val) asm("func_8003A518");
+    void func_8003A520(u16 val) asm("func_8003A520");
 };
 
 #endif // UNK_800037A8_H
