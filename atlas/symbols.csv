@@ -291,9 +291,10 @@ D_8000283C,rodata,,8000283C,8000283C,,src/main/tu_2A930,,auto,
 D_80002840,rodata,,80002840,80002840,,src/main/tu_2A930,,auto,
 D_80002844,rodata,,80002844,80002844,,src/main/tu_2A930,,auto,
 _vt.12GolTransform,rodata,,80002850,80002850,,src/main/tu_2B9C0,,tentative,
-D_800028F0,rodata,,800028F0,800028F0,,src/main/tu_2B9C0,,auto,
-D_800028F4,rodata,,800028F4,800028F4,,src/main/tu_2B9C0,,auto,
-D_800028F8,rodata,,800028F8,800028F8,,src/main/tu_2B9C0,,auto,
+D_800028F0,rodata,,800028F0,800028F0,0x4,src/main/tu_2B9C0,literal,auto,2.0f
+D_800028F4,rodata,,800028F4,800028F4,0x4,src/main/tu_2B9C0,literal,auto,1.0f
+D_800028F8,rodata,,800028F8,800028F8,0x4,src/main/tu_2B9C0,literal,auto,1.0f
+D_800028FC,rodata,,800028FC,800028FC,,pad/main_800028FC,,auto,linker padding after tu_2B9C0's .rodata
 D_80002900,rodata,,80002900,80002900,,src/main/tu_2C6A0,,auto,
 D_80002910,rodata,,80002910,80002910,,src/main/tu_2C9A0,,auto,
 _vt.12Unk_80002918,rodata,,80002918,80002918,,src/main/tu_2C9A0,,auto,
