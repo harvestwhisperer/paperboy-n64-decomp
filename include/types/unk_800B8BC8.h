@@ -4,6 +4,8 @@
 #include "common.h"
 #include "types/unk_800B4700.h"
 
+class Unk_800BBAA0;
+
 // tu_BFF50's class (vtable D_800B8BC8, constructor func_800FA6E0, destructor func_800FA684): the
 // world entity the round's objects derive from (tu_C2F00's Unk_800B9300, the player). Members
 // 0x38..0xD4. This definition holds the virtual slots (from the ROM's vtables) and the members
@@ -15,11 +17,11 @@ class Unk_800B8BC8 : public Unk_800B4700 {
     /* 0x4C */ s32 unk4C;
     /* 0x50 */ s32 unk50;
     /* 0x54 */ u8 pad54[0x5C - 0x54];
-    /* 0x5C */ void* unk5C;
+    /* 0x5C */ Unk_800BBAA0* unk5C;
     /* 0x60 */ s32 unk60;
     /* 0x64 */ u8 pad64[0x68 - 0x64];
     /* 0x68 */ s32 unk68;
-    /* 0x6C */ u8 pad6C[0x70 - 0x6C];
+    /* 0x6C */ void* unk6C; // the description the object was made from (its layout depends on the class)
     /* 0x70 */ void* unk70;
     /* 0x74 */ s32 unk74;
     /* 0x78 */ u8 pad78[0x84 - 0x78];
@@ -37,13 +39,13 @@ class Unk_800B8BC8 : public Unk_800B4700 {
     virtual void vfunc23() asm("func_800FA644");
     virtual void vfunc24() asm("func_800F7B70");
     virtual void vfunc25() asm("func_800FAA60");
-    virtual void vfunc26() asm("func_800FA5C0");
-    virtual void vfunc27() asm("func_800FA554");
+    virtual void vfunc26(s32 dt) asm("func_800FA5C0");
+    virtual s32 vfunc27() asm("func_800FA554");
     virtual void vfunc28() asm("func_800F9F94");
     virtual void vfunc29() asm("func_800FA014");
     virtual void vfunc30() asm("func_800FA188");
     virtual void vfunc31() asm("func_800FA104");
-    virtual void vfunc32() asm("func_800FA040");
+    virtual void vfunc32(Vec3f* pos, s32 a) asm("func_800FA040");
     virtual void vfunc33() asm("func_800FA02C");
     virtual void vfunc34() asm("func_800FA024");
     virtual void vfunc35() asm("func_800F8064");
@@ -68,6 +70,9 @@ class Unk_800B8BC8 : public Unk_800B4700 {
     virtual void vfunc54(Unk_800B8BC8* other) asm("func_800F88F8");
     virtual void vfunc55() asm("func_800F9594");
     virtual void vfunc56() asm("func_800F958C");
+
+    void func_800FA530() asm("func_800FA530"); // clears flags bit 0
+    void func_800FA544() asm("func_800FA544"); // sets flags bit 0
 };
 
 #endif

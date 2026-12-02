@@ -12,6 +12,7 @@ void func_800CE8AC(Unk_801274A0*, s32);
 void func_800CE8E0(Unk_801274A0*, const char*);
 void func_800CE944(u8*);
 void func_800CEA3C(Unk_801274A0*, s32, s32);
+void func_800CE538(Unk_801274A0*);
 }
 
 #endif

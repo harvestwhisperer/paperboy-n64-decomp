@@ -3,6 +3,8 @@
 
 #include "common.h"
 
+class Unk_800B8BC8;
+
 // Places Unk_800B6950's vptr after its first 8 bytes (its real base is constructed by
 // func_800EB688); the six slots of its vtable.
 class Unk_800B6950_Base {
@@ -24,7 +26,9 @@ class Unk_800B6950_Base {
 // 4 bytes larger.
 class Unk_800B6950 : public Unk_800B6950_Base {
   public:
-    /* 0x0C */ u8 padC[0x70 - 0xC];
+    /* 0x0C */ u8 padC[0x4C - 0xC];
+    /* 0x4C */ Unk_800B8BC8* unk4C; // the selected menu item
+    /* 0x50 */ u8 pad50[0x70 - 0x50];
     /* 0x70 */ s32 unk70;
     /* 0x74 */ s32 unk74;
     /* 0x78 */ u8 pad78[0xB4 - 0x78];

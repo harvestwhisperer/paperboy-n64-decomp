@@ -34,8 +34,8 @@ class Unk_800B9300 : public Unk_800B8BC8 {
     virtual void vfunc20(Unk_800CB950 msg) asm("func_80101938");
     virtual void vfunc24() asm("func_800FB21C");
     virtual void vfunc25() asm("func_80101BC0");
-    virtual void vfunc26() asm("func_800FB360");
-    virtual void vfunc27() asm("func_8010080C");
+    virtual void vfunc26(s32 dt) asm("func_800FB360");
+    virtual s32 vfunc27() asm("func_8010080C");
     virtual void vfunc28() asm("func_800FAEB0");
     virtual void vfunc29() asm("func_801017AC");
     virtual void vfunc33() asm("func_80101838");

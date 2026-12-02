@@ -136,7 +136,11 @@ class Unk_800E3F40 {
 struct Unk_801274A0 {
     /* 0x00 */ u8 pad0[0x1];
     /* 0x01 */ u8 musicVolume; // 0..150
-    /* 0x02 */ u8 pad2[0x1B];
+    /* 0x02 */ u8 pad2[0x2];
+    /* 0x04 */ s32 unk4;          // the game mode (2: the tutorial runs without its prompts)
+    /* 0x08 */ u8 pad8[0x10];
+    /* 0x18 */ s32 unk18;         // the character: 0 Paperboy, else Papergirl (func_800CE8AC)
+    /* 0x1C */ u8 pad1C[0x1];
     /* 0x1D */ u8 unk1D;
     /* 0x1E */ u8 unk1E;
 };
