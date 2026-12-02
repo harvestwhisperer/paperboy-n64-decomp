@@ -5423,7 +5423,8 @@ D_800BC960,rodata,,800BC960,800BCA60,,src/seg2/tu_E3240,,auto,
 D_800BC9D0,rodata,,800BC9D0,800BCAD0,,src/seg2/tu_E4710,literal,auto,
 D_800BC9D4,rodata,,800BC9D4,800BCAD4,,src/seg2/tu_E4710,literal,auto,
 D_800BC9D8,rodata,,800BC9D8,800BCAD8,,pad/seg2_800BC9D8,,auto,linker padding after tu_E4710's .rodata
-D_800BC9E0,rodata,,800BC9E0,800BCAE0,,src/seg2/tu_E47D0,,auto,
+D_800BC9E0,rodata,,800BC9E0,800BCAE0,,src/seg2/tu_E47D0,literal,auto,
+D_800BC9E4,rodata,,800BC9E4,800BCAE4,,pad/seg2_800BC9E4,,auto,linker padding after tu_E47D0's .rodata
 D_800BC9F0,rodata,,800BC9F0,800BCAF0,,src/seg2/tu_E4F80,,auto,
 D_800BCA60,rodata,,800BCA60,800BCB60,,src/seg2/tu_E50C0,,auto,
 D_800BCA64,rodata,,800BCA64,800BCB64,,src/seg2/tu_E50C0,,auto,

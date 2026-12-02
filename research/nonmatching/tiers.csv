@@ -111,3 +111,7 @@ func_8011B3E8,src/seg2/tu_E3450,1,D_8006AB04 loads and the two 20s scheduled dif
 func_8011B4B8,src/seg2/tu_E3450,1,saved-register order; D_8006AB04 loads scheduled differently
 func_8011B618,src/seg2/tu_E3450,1,D_8006AB04->unk10 loaded after the 15
 func_8011C050,src/seg2/tu_E3450,1,matches; rename pending (_._12Unk_8011C070)
+func_8011C3F0,src/seg2/tu_E47D0,1,the D_80129570 load is scheduled before the slot address
+func_8011C770,src/seg2/tu_E47D0,2,the branch: count - 1 sits in the delay slot of a bnez
+func_8011C980,src/seg2/tu_E47D0,1,matches; rename pending (_._12Unk_8011C9A4)
+func_8011CAB8,src/seg2/tu_E4DB0,1,matches; rename pending (_._12Unk_8011CB30; calls _._12Unk_8011C9A4)
