@@ -322,3 +322,31 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   `.cpp`, not in its header (`tu_49D50`).
 - `.lcomm`/`.comm` objects of 16 bytes or more are 16-aligned by ASN64 (`tu_109C0`'s statics);
   `tools/modern-asn64` does so now.
+- `switch (getKind())` through an inline accessor (`return flags & 0x1FF0000;`) keeps the
+  value in a second register for the later case tests (`addu $a2, $v1, $zero`);
+  `switch (flags & 0x1FF0000)` or a local does not (`Unk_800C87D8::getPos`, `tu_8FDA0`).
+- Inline members defined in the `.cpp` after their first caller are called (`jal`), not
+  inlined, and `#pragma implementation` emits them at the end of the TU in reverse order of
+  definition; in-class bodies come after those, in declaration order. Place the inline block
+  between the callers that call them and the ones that inline them (`tu_8FDA0`).
+- `if (binary) f(path, name, "TDB"); else f(path, name, "TDF");` gives the ROM's arms that set
+  the arguments and join at one `jal`; `f(path, name, binary ? "TDB" : "TDF")` loads the
+  string into a register first (`tu_90C10`, every resource loader).
+- `strcpy(buf, "GAMEDATA\\TRACKS\\")` is expanded inline as an aligned `lw`/`sw` copy of the
+  literal; `char buf[0x50] = "..."` copies with `lwl`/`lwr` and zero-fills the rest
+  (`func_800C8AEC`).
+- A struct argument passed by value is copied to a temporary allocated when the call is
+  expanded: locals the ROM places above that temporary are declared after the call (C++
+  mid-block declarations) (`func_800C8830`, a `ColorRGBA`).
+- `p->~T(); delete[] (u8*)p;` gives the virtual destructor call with 2, then
+  `__builtin_vec_delete`; `(T*)new u8[sizeof(T)]` then `T tmp; memcpy(p, &tmp, sizeof(T));`
+  gives `__builtin_vec_new`, the temporary's constructor, an inline 16-byte block copy, and
+  the temporary's destructor at the end of the block (`func_800C9564`, `func_800C9788`).
+- `return f() ? 1 : (x != 0) * 2;` gives `bnel $v0, $zero` with the 1 in the delay slot; the
+  `if (f()) return 1;` form does not (`Unk_800BC418::vfunc3`).
+- A literal shared by an `INCLUDE_ASM` function and a compiled one is emitted at the compiled
+  one's place: keep the functions that share a literal on the same side of `NON_MATCHING`
+  (`tu_90C10`: the house set names of `func_800C8830` and `func_800C8BFC`).
+- A destructor or constructor whose atlas row is still a placeholder can be compiled now:
+  `asm(".globl func_X\n.set func_X, _._5Class")` gives the asm callers the old name (the
+  reverse of the pass-2 aliases), so the class's vtable compiles too (`tu_DBDA0`, `tu_DE960`).
