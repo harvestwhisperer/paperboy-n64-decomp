@@ -71,8 +71,25 @@ struct GolFontBase {
     virtual void vfunc9() asm("func_800198C4");
 
     void func_800176EC(const char* name) asm("func_800176EC");
+    s32 func_800178D0(s32* ref, u8* addr, s32 pitch, s32 lowNibble) asm("func_800178D0");
+    void func_800179CC(GolRenderDevice* device, GolSurfaceFormat* format) asm("func_800179CC");
     void func_80017DA8() asm("func_80017DA8");
+    void func_80017F80(GolString* str, s32 maxWidth, s32 lineGap, f32 sx, f32 sy, u32* outWidth, s32* outHeight) asm("func_80017F80");
+    void func_800183AC(GolString* str, GolRenderDevice* device, s32 x, s32 y, s32 maxWidth, s32 lineGap, f32 sx, f32 sy,
+                       Rect16970* clip, s32 arg10, s32 align) asm("func_800183AC");
+    void func_800187B0(GolString* str, GolRenderDevice* device, s32 x, s32 y, f32 width, f32 height, Rect16970* clip,
+                       s32 arg8) asm("func_800187B0");
+    s32 func_80018A1C(GolRenderDevice* device, Rect16970* clip, Rect16970* out) asm("func_80018A1C");
+    s32 func_80018B94(u32 count, GolRenderDevice* device, s32 x, s32 y, f32 sx, f32 sy, Rect16970* clip, s32 arg8) asm("func_80018B94");
+    void func_800190B8(GolString* str, GolRenderDevice* device, s32 x, s32 y, f32 sx, f32 sy, Rect16970* clip,
+                       s32 arg8) asm("func_800190B8");
+    void func_80019250(u8* str, GolRenderDevice* device, s32 x, s32 y, f32 sx, f32 sy, Rect16970* clip,
+                       s32 arg8) asm("func_80019250");
     s32 func_80019398(u16 ch) asm("func_80019398");
+    void func_80019408(u8* str, s32* width, s32* height) asm("func_80019408");
+    void func_80019520(GolString* str, s32* width, s32* height) asm("func_80019520");
+    s32 func_80019648(s32* ref, u8* addr, s32 pitch, s32 x) asm("func_80019648");
+    s32 func_80019724(s32* ref, u8* addr, s32 pitch, s32 x) asm("func_80019724");
     void func_80019800(s32* buf, u8* addr, s32 pitch) asm("func_80019800");
     void func_80019924(s32 arg1) asm("func_80019924");
     void func_80019990(const char* name, GolRenderDevice* device, u8* color, GolString* str, s32 count) asm("func_80019990");

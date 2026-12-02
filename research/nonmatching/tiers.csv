@@ -14,3 +14,14 @@ func_8003DAB8,src/main/tu_3DE40,2,the found-in-walk unlink is placed after the l
 func_80007660,src/main/tu_7FE0,2,register allocation of the running total (a1/s1) and one instruction more
 func_800078DC,src/main/tu_7FE0,1,the code matches; the ROM has 8 bytes of linker padding after its jump table (TU boundary before func_80007A60)
 func_8002CD78,src/main/tu_2D1C0,1,"du/dv registers t3/t4 swapped, three instructions scheduled differently"
+func_800178D0,src/main/tu_18120,2,"8-bit loop: keeps its y < h entry test and y = 0 (the ROM folds both into beqz and the top delay slot)"
+func_80019648,src/main/tu_18120,1,"column address built through $v0, not in $a2 (twice)"
+func_80019724,src/main/tu_18120,1,"column address built through $v0, not in $a2 (twice)"
+func_80019408,src/main/tu_18120,1,"register allocation: str/width and i/w swapped; the width clamp branch inverted"
+func_80019520,src/main/tu_18120,1,"register allocation: i/w swapped; the width clamp branch inverted"
+func_800179CC,src/main/tu_18120,3,"draft: GolRenderDevice::vfunc66 is called with a dummy argument (declared with one); layout differs"
+func_80017F80,src/main/tu_18120,3,"draft: word-wrap measuring; block layout differs (0x504 vs 0x42C)"
+func_800183AC,src/main/tu_18120,3,"draft: word-wrapped drawing; block layout differs (0x51C vs 0x404)"
+func_800187B0,src/main/tu_18120,3,"draft: measuring and drawing inlined; differs (0x29C vs 0x26C)"
+func_80018A1C,src/main/tu_18120,2,"the clip == NULL path does not share the unkC tail with the last clamp (0x198 vs 0x178)"
+func_80018B94,src/main/tu_18120,3,"draft: the glyph loop; differs (0x3AC vs 0x398)"

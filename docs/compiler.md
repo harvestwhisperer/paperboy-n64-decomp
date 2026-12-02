@@ -206,3 +206,12 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   other order; pseudos are numbered at declaration (`func_8002CD78`, `du`/`dv`).
 - Values the ROM loads once and reuses after a store through `this` are locals in the source
   (`func_8002CD78`: the rectangles' coordinates).
+- A loop whose body declares a local is not rotated (the test stays at the top, `j` back at the
+  bottom); declaring the local before the loop gives the rotated loop (`func_80019408`; the
+  unrotated loops of `func_80028A38` declare `tex` in the body).
+- A run of early `return 0;` gives the ROM's chain of branches with `v0 = 0` in the delay slots;
+  `if (a && b && c)` around the body made a flag register here (`func_80018A1C`).
+- `if (x < 0) y = 0; else y = x;` falls through to the zero store, with a branch-likely to the
+  other (`bgezl`), as the ROM's clamps have; the `>=` form inverts it (`func_80018A1C`).
+- A pointer parameter the loop advances is a local copy in the source when the ROM keeps the
+  parameter in a different saved register (`func_80019250`, `u8* s = str;`).
