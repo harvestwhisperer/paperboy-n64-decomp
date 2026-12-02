@@ -10,7 +10,7 @@ INCLUDE_RODATA("src/main/tu_38440", D_80003130);
 #ifdef NON_MATCHING
 // Recomputes every node's world matrix (parentless nodes hang off `root`) and writes it out as
 // an RSP matrix, one per node.
-void Unk_80003140::func_80037840(Mat4f* root, Mtx* out) {  // differs: world matrix indexed via a pointer, not node + i*16 + j*8
+void Unk_80003140::func_80037840(Mat4f* root, Mtx* out) {  // differs: the ROM keeps &node->local/&node->world as induction pointers and tests the parent the other way
     GolTransform* node;
     GolTransform* end = this->nodes + this->unk10;
 
@@ -20,16 +20,16 @@ void Unk_80003140::func_80037840(Mat4f* root, Mtx* out) {  // differs: world mat
         s32* ai;
         s32* af;
 
-        func_8000DAC4((f32 (*)[4])&node->unk10,
-                      node->parent == NULL ? root->m : (f32 (*)[4])&((GolTransform*)node->parent)->unk50,
-                      (f32 (*)[4])&node->unk50);
+        func_8000DAC4(node->local.m,
+                      node->parent == NULL ? root->m : ((GolTransform*)node->parent)->world.m,
+                      node->world.m);
 
         ai = (s32*)&out->m[0][0];
         af = (s32*)&out->m[2][0];
         for (i = 0; i < 4; i++) {
             for (j = 0; j < 2; j++) {
-                e1 = (s32)(((f32 (*)[4])&node->unk50)[i][j * 2] * 65536.0f);
-                e2 = (s32)(((f32 (*)[4])&node->unk50)[i][j * 2 + 1] * 65536.0f);
+                e1 = (s32)(node->world.m[i][j * 2] * 65536.0f);
+                e2 = (s32)(node->world.m[i][j * 2 + 1] * 65536.0f);
                 *(ai++) = (e1 & 0xFFFF0000) | ((e2 >> 16) & 0xFFFF);
                 *(af++) = ((e1 << 16) & 0xFFFF0000) | (e2 & 0xFFFF);
             }
@@ -49,21 +49,21 @@ void Unk_80003140::func_800379A0(Mat4f* root, Mtx* out, f32 scale) {  // differs
 
     for (node = this->nodes; node < end; node++) {
         if (node->parent == NULL) {
-            node->unk50 = node->unk10;
-            node->unk54 = node->unk14;
-            node->unk58 = node->unk18;
-            node->unk60 = node->unk20;
-            node->unk64 = node->unk24;
-            node->unk68 = node->unk28;
-            node->unk70 = node->unk30;
-            node->unk74 = node->unk34;
-            node->unk78 = node->unk38;
-            node->unk80 = node->unk40;
-            node->unk84 = node->unk44;
-            node->unk88 = node->unk48;
+            node->world.m[0][0] = node->local.m[0][0];
+            node->world.m[0][1] = node->local.m[0][1];
+            node->world.m[0][2] = node->local.m[0][2];
+            node->world.m[1][0] = node->local.m[1][0];
+            node->world.m[1][1] = node->local.m[1][1];
+            node->world.m[1][2] = node->local.m[1][2];
+            node->world.m[2][0] = node->local.m[2][0];
+            node->world.m[2][1] = node->local.m[2][1];
+            node->world.m[2][2] = node->local.m[2][2];
+            node->world.m[3][0] = node->local.m[3][0];
+            node->world.m[3][1] = node->local.m[3][1];
+            node->world.m[3][2] = node->local.m[3][2];
         } else {
-            func_8000DAC4((f32 (*)[4])&node->unk10, (f32 (*)[4])&((GolTransform*)node->parent)->unk50,
-                          (f32 (*)[4])&node->unk50);
+            func_8000DAC4(node->local.m, ((GolTransform*)node->parent)->world.m,
+                          node->world.m);
         }
     }
 
@@ -74,26 +74,26 @@ void Unk_80003140::func_800379A0(Mat4f* root, Mtx* out, f32 scale) {  // differs
         s32* ai;
         s32* af;
 
-        m.m[0][0] = node->unk50;
-        m.m[0][1] = node->unk54;
-        m.m[0][2] = node->unk58;
-        m.m[1][0] = node->unk60;
-        m.m[1][1] = node->unk64;
-        m.m[1][2] = node->unk68;
-        m.m[2][0] = node->unk70;
-        m.m[2][1] = node->unk74;
-        m.m[2][2] = node->unk78;
-        m.m[3][0] = node->unk80 * scale;
-        m.m[3][1] = node->unk84 * scale;
-        m.m[3][2] = node->unk88 * scale;
-        func_8000DAC4(m.m, root->m, (f32 (*)[4])&node->unk50);
+        m.m[0][0] = node->world.m[0][0];
+        m.m[0][1] = node->world.m[0][1];
+        m.m[0][2] = node->world.m[0][2];
+        m.m[1][0] = node->world.m[1][0];
+        m.m[1][1] = node->world.m[1][1];
+        m.m[1][2] = node->world.m[1][2];
+        m.m[2][0] = node->world.m[2][0];
+        m.m[2][1] = node->world.m[2][1];
+        m.m[2][2] = node->world.m[2][2];
+        m.m[3][0] = node->world.m[3][0] * scale;
+        m.m[3][1] = node->world.m[3][1] * scale;
+        m.m[3][2] = node->world.m[3][2] * scale;
+        func_8000DAC4(m.m, root->m, node->world.m);
 
         ai = (s32*)&out->m[0][0];
         af = (s32*)&out->m[2][0];
         for (i = 0; i < 4; i++) {
             for (j = 0; j < 2; j++) {
-                e1 = (s32)(((f32 (*)[4])&node->unk50)[i][j * 2] * 65536.0f);
-                e2 = (s32)(((f32 (*)[4])&node->unk50)[i][j * 2 + 1] * 65536.0f);
+                e1 = (s32)(node->world.m[i][j * 2] * 65536.0f);
+                e2 = (s32)(node->world.m[i][j * 2 + 1] * 65536.0f);
                 *(ai++) = (e1 & 0xFFFF0000) | ((e2 >> 16) & 0xFFFF);
                 *(af++) = ((e1 << 16) & 0xFFFF0000) | (e2 & 0xFFFF);
             }
@@ -117,18 +117,18 @@ void Unk_80003140::vfunc12() {
 
 void Unk_80003140::vfunc11(s32 index, f32* out) {
     GolTransform* node = &this->nodes[index];
-    out[0] = node->unk50;
-    out[1] = node->unk54;
-    out[2] = node->unk58;
-    out[3] = node->unk60;
-    out[4] = node->unk64;
-    out[5] = node->unk68;
-    out[6] = node->unk70;
-    out[7] = node->unk74;
-    out[8] = node->unk78;
-    out[9] = node->unk80;
-    out[10] = node->unk84;
-    out[11] = node->unk88;
+    out[0] = node->world.m[0][0];
+    out[1] = node->world.m[0][1];
+    out[2] = node->world.m[0][2];
+    out[3] = node->world.m[1][0];
+    out[4] = node->world.m[1][1];
+    out[5] = node->world.m[1][2];
+    out[6] = node->world.m[2][0];
+    out[7] = node->world.m[2][1];
+    out[8] = node->world.m[2][2];
+    out[9] = node->world.m[3][0];
+    out[10] = node->world.m[3][1];
+    out[11] = node->world.m[3][2];
 }
 
 #ifdef NON_MATCHING
@@ -139,9 +139,9 @@ void Unk_80003140::vfunc10(Mat4f* root) {  // differs: the parentless arm is lai
     for (i = 0; i < (u32)this->unk10; i++) {
         GolTransform* node = &this->nodes[i];
 
-        func_8000DAC4((f32 (*)[4])&node->unk10,
-                      node->parent == NULL ? root->m : (f32 (*)[4])&((GolTransform*)node->parent)->unk50,
-                      (f32 (*)[4])&node->unk50);
+        func_8000DAC4(node->local.m,
+                      node->parent == NULL ? root->m : ((GolTransform*)node->parent)->world.m,
+                      node->world.m);
     }
 }
 #else

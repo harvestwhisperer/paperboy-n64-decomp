@@ -247,9 +247,9 @@ void N64RenderContext::func_80031170(GolModelEntity* entity, Unk_8002BD80* dl, s
             GolTransform* bone = skeleton->bones;
             GolTransform* end = bone + skeleton->unk10;
             while (bone < end) {
-                pos.x = bone->unk80;
-                pos.y = bone->unk84;
-                pos.z = bone->unk88;
+                pos.x = bone->world.m[3][0];
+                pos.y = bone->world.m[3][1];
+                pos.z = bone->world.m[3][2];
                 ((N64Camera*)camera)->func_8002A3F8(out, scale, (f32*)&pos);
                 bone++;
                 out++;
@@ -1313,7 +1313,7 @@ void N64RenderContext::func_800362D8(s32 a, s32 b) {
 }
 
 void N64RenderContext::func_8003631C(s32 bone) {
-    this->unk10EC = (Mat4f*)&((GolTransform*)this->unk10E4->vfunc7(bone))->unk50;
+    this->unk10EC = &((GolTransform*)this->unk10E4->vfunc7(bone))->world;
 }
 
 void N64RenderContext::func_80036360(GolMaterial* material) {

@@ -65,7 +65,7 @@ func_800081A0,src/main/tu_8DA0,2,the inlined archive loop is rotated; the ROM ke
 func_8004A0E0,src/main/tu_4ACE0,3,draft: key switches written as a mapping; loops not laid out as the ROM (test at the top)
 func_8004A490,src/main/tu_4B090,1,register allocation: the ROM holds the parser and buffer addresses in s-registers
 func_80029FD4,src/main/tu_2A930,1,"window branch: width term in $f0/$f2 swapped"
-func_80037840,src/main/tu_38440,2,"world matrix indexed through a pointer (node + 0x50) where the ROM indexes node + i*16 + j*8; parent test laid out the other way"
+func_80037840,src/main/tu_38440,2,"the ROM keeps &node->local and &node->world as induction pointers (s1/s2) and lays the parent test out the other way (bnez + j)"
 func_800379A0,src/main/tu_38440,2,"same shapes as func_80037840; 3 instructions short"
 func_80037CCC,src/main/tu_38440,2,"the parentless arm is laid out last in the ROM (bnez + j)"
 func_80037E54,src/main/tu_38440,1,"code matches; its """" literal (D_80003130) leads the .rodata, before func_80037840's"
