@@ -90,3 +90,6 @@ __12Unk_80003140,src/main/tu_38440,1,code matches; parked with the destructor
 func_8004B370,src/main/tu_4BF70,1,static constructor's name only (needs rename to _GLOBAL_.I.D_800768F0)
 func_8004B63C,src/main/tu_4C060,1,this and arg in s0/s1 swapped
 func_8004C134,src/main/tu_4C630,1,matches as _._12Unk_8004C158 (needs the rename)
+func_8002DE34,src/main/tu_2DC10,1,"matches; compiled, this key function emits the vtable (D_80002A78, needs the rename to _vt.12Unk_80002A78)"
+func_8002DF60,src/main/tu_2DC10,1,matches as _._12Unk_80002A78 with the vtable renamed
+func_8002DFA8,src/main/tu_2DC10,1,matches with the vtable renamed _vt.12Unk_80002A78
