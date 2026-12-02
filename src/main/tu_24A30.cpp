@@ -3,6 +3,7 @@
 #include "types/gol_material.h"
 #include "types/render/gol_render_device.h"
 #include "src/main/tu_29ED0.h"
+#include "types/gol_camera_base.h"
 
 INCLUDE_RODATA("src/main/tu_24A30", _vt.14GolModelEntity);
 
@@ -165,7 +166,8 @@ s32 GolModelEntity::vfunc23() {
     return 0;
 }
 
-void GolModelEntity::vfunc6(Vec3f* point, GolWorldEntity_FrustumResult* result) {
+void GolModelEntity::vfunc6(FrustumData* frustum, GolWorldEntity_FrustumResult* result) {
+    Vec3f* point = (Vec3f*)frustum->near.header;
     u32 i = 0;
     if (animRadius[0] != 1e37f) {
         Vec3f pos;
@@ -191,7 +193,7 @@ void GolModelEntity::vfunc6(Vec3f* point, GolWorldEntity_FrustumResult* result) 
     }
     Vec3f dpos;
     func_80122414(&dpos);
-    result->result = func_80029480((FrustumData*)point, &dpos, func_801223AC());
+    result->result = func_80029480(frustum, &dpos, func_801223AC());
 }
 
 void GolModelEntity::func_8002453C(Vec3f* point, GolWorldEntity_FrustumResult* result) {
