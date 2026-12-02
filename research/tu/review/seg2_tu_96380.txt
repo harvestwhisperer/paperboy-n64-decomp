@@ -13,5 +13,5 @@ no | func_800CE26C | 800CE26C | 0x38 | - | func_800CE338 | tbl:D_800B46D8 tbl:D_
 no | func_800CE2A4 | 800CE2A4 | 0x94 | - | - | tbl:D_800B46D8 tbl:D_800B48A8 tbl:D_800B6950 tbl:D_800B85A8 tbl:D_800B8730 tu_BA380:1 | - | _op_vnew libc | 2 | - | - | -
 no | func_800CE338 | 800CE338 | 0x50 | - | - | tbl:D_800B48A8 tu_90C10:1 tu_B38C0:1 | func_800CE26C | tu_4BF70 | 1 | - | - | -
 no | func_800CE388 | 800CE388 | 0x1C | - | - | tu_90C10:1 tu_B38C0:1 | - | - | 1 | - | - | -
-no | func_800CE3A4 | 800CE3A4 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_10B520 tu_17880 tu_25690 tu_43DD0 tu_E1460
+no | func_800CE3A4 | 800CE3A4 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_10B520 tu_17880 tu_25690 tu_455F0 tu_E1460
 open ro:- da:- | func_800CE3B0 | 800CE3B0 | 0x58 | - | - | - | - | - | 0 | - | - | -

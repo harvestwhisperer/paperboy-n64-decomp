@@ -8,8 +8,8 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8001ADA0	func_8001ADA0	128	1	1	-	-	0	0		open
 8001AE20	func_8001AE20	52	1	1	-	-	0	0		open
 8001AE54	func_8001AE54	80	0	0	-	-	0	0		no
-8001AEA4	func_8001AEA4	28	0	0	-	-	0	0		no
-8001AEC0	func_8001AEC0	80	1	1	-	-	1	0		open
+8001AEA4	func_8001AEA4	28	0	0	-	-	1	0		no
+8001AEC0	func_8001AEC0	80	1	1	shared D_800015D0	-	1	0		ro-no
 8001AF10	func_8001AF10	84	1	1	shared D_800015D0	-	1	0		ro-no
 8001AF64	func_8001AF64	24	0	0	-	-	0	0		no
 8001AF7C	func_8001AF7C	24	0	0	-	-	0	0		no

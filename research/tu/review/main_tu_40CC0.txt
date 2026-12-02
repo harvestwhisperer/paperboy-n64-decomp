@@ -1,5 +1,5 @@
 # src/main/tu_40CC0  us rom 40CC0-40D08  vram 800400C0-80040108  6 functions
-# rodata: 2 labels 80004260-80004320
+# rodata: 3 labels 80004250-80004320
 # table D_80000EF0 (tu_11B40, 21 ptrs): func_800400E4 func_800400D8 func_800400C0 func_800400D0 func_800400C8  + elsewhere tu_11B40:1 tu_43DD0:8 tu_46B40:1 tu_49630:6
 # table D_800013E8 (tu_17910, 21 ptrs): func_800400E4 func_800400D8 func_800400C0 func_800400D0 func_800400C8  + elsewhere tu_17910:1 tu_43DD0:8 tu_46B40:1 tu_49630:6
 # table D_80001910 (tu_21010, 21 ptrs): func_800400E4 func_800400D8 func_800400C0 func_800400D0 func_800400C8  + elsewhere tu_21010:1 tu_43DD0:8 tu_46B40:1 tu_49630:6

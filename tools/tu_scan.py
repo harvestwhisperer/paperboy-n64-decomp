@@ -10,7 +10,8 @@ For each later function start in a TU:
   align    the start is 0x10-aligned (the object alignment of every segment) in every version
            where it exists. A misaligned start cannot begin a TU.
   ro       .rodata feasibility in every version: the TU's own labels (atlas `tu`; a vtable or
-           table of another TU says nothing) referenced by its functions before the cut and after
+           table of another TU says nothing) referenced by its functions (a table holding a
+           function that no other table holds counts as referenced by it) before the cut and after
            it are disjoint, and all of the earlier ones lie below the
            later ones ("ok", "shared D_x", "order", or "-" when one side references none). Also
            needs a 0x10-aligned address at or after the end of the earlier part's last label and
@@ -31,7 +32,7 @@ from __future__ import annotations
 import argparse
 import csv
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -61,6 +62,14 @@ def refs_by_func(V: data_map.Version, kind: str, owner: dict[int, str] | None = 
                 if owner is None or owner.get(lab.vram) == fn_tu.get(start):
                     s.add(lab.vram)
         out[start] = s
+    # a table (vtable) that holds a function, and no other function's table, goes with it
+    n_tables = Counter(f for l in V.labels for f in {c[1] for c in l.cells if c})
+    for lab in V.labels:
+        if lab.kind == kind and not lab.name.startswith("jtbl_"):
+            for c in lab.cells:
+                if c and c[1] in out and n_tables[c[1]] == 1 and \
+                        (owner is None or owner.get(lab.vram) == fn_tu.get(c[1])):
+                    out[c[1]].add(lab.vram)
     return out
 
 

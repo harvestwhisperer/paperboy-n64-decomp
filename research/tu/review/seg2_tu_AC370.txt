@@ -1,4 +1,5 @@
 # src/seg2/tu_AC370  us rom AC370-AC438  vram 800E3F90-800E4058  6 functions
+# rodata: 1 labels 800B6DA0-800B6F50
 # data: 2 labels 80128480-80128490
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | func_800E3F90 | 800E3F90 | 0x8 | - | - | tu_89D80:1 | - | - | 0 | - | - | -

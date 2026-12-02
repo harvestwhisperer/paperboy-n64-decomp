@@ -25,7 +25,7 @@ us_vram	name	section	tu	basis	referenced_by
 80000668	D_80000668	rodata	src/main/tu_7FE0	ref	src/main/tu_7FE0
 8000066C	D_8000066C	rodata	src/main/tu_7FE0	ref	src/main/tu_7FE0
 80000670	D_80000670	rodata	src/main/tu_8DA0	ref	src/main/tu_8DA0
-80000680	D_80000680	rodata	src/main/tu_8DA0	ref	src/main/tu_8DA0
+80000680	D_80000680	rodata	src/main/tu_8E30	ref	src/main/tu_8E30
 80000720	D_80000720	rodata	src/main/tu_8EB0	ref	src/main/tu_8EB0
 80000728	D_80000728	rodata	src/main/tu_8EB0	ref	src/main/tu_8EB0
 80000730	D_80000730	rodata	src/main/tu_8EB0	ref	src/main/tu_8EB0
@@ -70,8 +70,8 @@ us_vram	name	section	tu	basis	referenced_by
 80000B70	D_80000B70	rodata	src/main/tu_D730	ref	src/main/tu_D730
 80000B78	D_80000B78	rodata	src/main/tu_D730	ref	src/main/tu_D730
 80000BF8	D_80000BF8	rodata	src/main/tu_D730	ref	src/main/tu_D730
-80000CE0	D_80000CE0	rodata	src/main/tu_D730	ref	src/main/tu_D730
-80000CE4	D_80000CE4	rodata	src/main/tu_D730	ref	src/main/tu_D730
+80000CE0	D_80000CE0	rodata	src/main/tu_DD50	ref	src/main/tu_DD50
+80000CE4	D_80000CE4	rodata	src/main/tu_DD50	ref	src/main/tu_DD50
 80000CF0	D_80000CF0	rodata	src/main/tu_E2C0	ref	src/main/tu_E2C0
 80000CF4	D_80000CF4	rodata	src/main/tu_E2C0	ref	src/main/tu_E2C0
 80000CF8	D_80000CF8	rodata	src/main/tu_E2C0	ref	src/main/tu_E2C0
@@ -361,7 +361,7 @@ us_vram	name	section	tu	basis	referenced_by
 800031BC	D_800031BC	rodata	src/main/tu_38BD0	ref	src/main/tu_38BD0
 800031C0	D_800031C0	rodata	src/main/tu_39890	ref	src/main/tu_39890 src/main/tu_3C030
 80003270	D_80003270	rodata	src/main/tu_39890	ref	src/main/tu_39890
-80003278	D_80003278	rodata	src/main/tu_39890	conflict	src/main/tu_D730
+80003278	D_80003278	rodata	src/main/tu_39890	slots	src/main/tu_D730
 80003360	D_80003360	rodata	src/main/tu_39890	ref	src/main/tu_39890
 80003450	D_80003450	rodata	src/main/tu_3A0B0	ref	src/main/tu_3A0B0
 80003454	D_80003454	rodata	src/main/tu_3A0B0	ref	src/main/tu_3A0B0
@@ -426,15 +426,16 @@ us_vram	name	section	tu	basis	referenced_by
 80003D2C	D_80003D2C	rodata	src/main/tu_3D640	ref	src/main/tu_3D640
 80003D30	D_80003D30	rodata	src/main/tu_3D640	ref	src/main/tu_3D640
 80003D34	D_80003D34	rodata	src/main/tu_3D640	ref	src/main/tu_3D640
+80003D40	D_80003D40	rodata	src/main/tu_3DE00	slots	
 80003D90	D_80003D90	rodata	src/main/tu_3DE40	ref	src/main/tu_3DE40
 80003D9C	D_80003D9C	rodata	src/main/tu_3DE40	ref	src/main/tu_3DE40
 80003DA0	D_80003DA0	rodata	src/main/tu_3DE40	ref	src/main/tu_3DE40
 80003DB0	D_80003DB0	rodata	src/main/tu_3DE40	ref	src/main/tu_3DE40
 80003E38	D_80003E38	rodata	src/main/tu_3DE40	ref	src/main/tu_3DE40
-80003EB0	D_80003EB0	rodata	src/main/tu_3DE40	ref	src/main/tu_3DE40
-80003EB8	D_80003EB8	rodata	src/main/tu_3DE40	ref	src/main/tu_3DE40
-80003EC0	D_80003EC0	rodata	src/main/tu_3DE40	ref	src/main/tu_3DE40
-80003F00	D_80003F00	rodata	src/main/tu_3DE40	ref	src/main/tu_3DE40
+80003EB0	D_80003EB0	rodata	src/main/tu_3E8E0	ref	src/main/tu_3E8E0
+80003EB8	D_80003EB8	rodata	src/main/tu_3E8E0	ref	src/main/tu_3E8E0
+80003EC0	D_80003EC0	rodata	src/main/tu_3E8E0	ref	src/main/tu_3E8E0
+80003F00	D_80003F00	rodata	src/main/tu_3E8E0	ref	src/main/tu_3E8E0
 80003F90	D_80003F90	rodata	src/main/tu_3EE50	ref	src/main/tu_3EE50
 80003F98	D_80003F98	rodata	src/main/tu_3EE50	ref	src/main/tu_3EE50
 80003FA0	D_80003FA0	rodata	src/main/tu_3EE50	ref	src/main/tu_3EE50
@@ -455,7 +456,8 @@ us_vram	name	section	tu	basis	referenced_by
 80004240	D_80004240	rodata	src/main/tu_40790	ref	src/main/tu_40790
 80004244	D_80004244	rodata	src/main/tu_40790	ref	src/main/tu_40790
 80004248	D_80004248	rodata	src/main/tu_40790	ref	src/main/tu_40790
-80004260	D_80004260	rodata	src/main/tu_40CC0	edge	
+80004250	D_80004250	rodata	src/main/tu_40CC0	edge	
+80004260	D_80004260	rodata	src/main/tu_40CC0	inside	
 80004264	D_80004264	rodata	src/main/tu_40CC0	ref	src/main/tu_40CC0
 80004320	D_80004320	rodata	src/main/tu_40D10	edge	
 8000432C	D_8000432C	rodata	src/main/tu_40D10	ref	src/main/tu_40D10
@@ -481,14 +483,17 @@ us_vram	name	section	tu	basis	referenced_by
 800047F0	D_800047F0	rodata	src/main/tu_43DD0	ref	src/main/tu_43DD0
 800047F4	D_800047F4	rodata	src/main/tu_43DD0	ref	src/main/tu_43DD0
 800047F8	D_800047F8	rodata	src/main/tu_43DD0	ref	src/main/tu_43DD0
-80004888	D_80004888	rodata	src/main/tu_43DD0	ref	src/main/tu_43DD0
-8000488C	D_8000488C	rodata	src/main/tu_43DD0	ref	src/main/tu_43DD0
-80004898	D_80004898	rodata	src/main/tu_43DD0	ref	src/main/tu_43DD0
+80004870	D_80004870	rodata	src/main/tu_455F0	edge	
+80004880	D_80004880	rodata	src/main/tu_455F0	inside	
+80004888	D_80004888	rodata	src/main/tu_455F0	ref	src/main/tu_455F0
+8000488C	D_8000488C	rodata	src/main/tu_455F0	ref	src/main/tu_455F0
+80004898	D_80004898	rodata	src/main/tu_455F0	ref	src/main/tu_455F0
 800048D0	D_800048D0	rodata	src/main/tu_462D0	ref	src/main/tu_462D0
 80004920	D_80004920	rodata	src/main/tu_463C0	ref	src/main/tu_463C0
 800049C0	D_800049C0	rodata	src/main/tu_465A0	ref	src/main/tu_465A0
 800049C8	D_800049C8	rodata	src/main/tu_465A0	ref	src/main/tu_465A0
 800049F0	D_800049F0	rodata	src/main/tu_465A0	ref	src/main/tu_465A0
+80004A80	D_80004A80	rodata	src/main/tu_46B40	edge	
 80004C10	D_80004C10	rodata	src/main/tu_46B40	ref	src/main/tu_46B40
 80004C14	D_80004C14	rodata	src/main/tu_46B40	ref	src/main/tu_46B40
 80004C20	jtbl_80004C20	rodata	src/main/tu_46B40	ref	src/main/tu_46B40
@@ -536,8 +541,8 @@ us_vram	name	section	tu	basis	referenced_by
 80005420	D_80005420	rodata	src/main/tu_4C060	ref	src/main/tu_4C060
 80005428	D_80005428	rodata	src/main/tu_4C060	ref	src/main/tu_4C060
 8000542C	D_8000542C	rodata	src/main/tu_4C060	ref	src/main/tu_4C060
-80005440	D_80005440	rodata	src/main/tu_4C060	ref	src/main/tu_4C060
-8000544C	D_8000544C	rodata	src/main/tu_4C060	ref	src/main/tu_4C060
+80005440	D_80005440	rodata	src/main/tu_4C370	ref	src/main/tu_4C370
+8000544C	D_8000544C	rodata	src/main/tu_4C370	ref	src/main/tu_4C370
 80005450	D_80005450	rodata	src/main/tu_4C630	ref	src/main/tu_4C630
 80005454	D_80005454	rodata	src/main/tu_4C630	ref	src/main/tu_4C630
 80005458	D_80005458	rodata	src/main/tu_4C630	ref	src/main/tu_4C630
@@ -707,8 +712,8 @@ us_vram	name	section	tu	basis	referenced_by
 8006AAFC	D_8006AAFC	data	src/main/tu_7FE0	ref	src/main/tu_7FE0
 8006AB00	D_8006AB00	data	src/main/tu_7FE0	ref	src/main/tu_7FE0 src/seg2/tu_94AA0
 8006AB04	D_8006AB04	data	src/main/tu_7FE0	ref	src/main/tu_7FE0 src/main/tu_8DA0 src/seg2/tu_85BC0 src/seg2/tu_86D20 src/seg2/tu_87F60 src/seg2/tu_88330 src/seg2/tu_885D0 src/seg2/tu_88A80 src/seg2/tu_89500 src/seg2/tu_89A50 src/seg2/tu_89D80 src/seg2/tu_8A2A0 src/seg2/tu_8A720 src/seg2/tu_90C10 src/seg2/tu_94AA0 src/seg2/tu_9C470 src/seg2/tu_9D0B0 src/seg2/tu_9E530 src/seg2/tu_A2C70 src/seg2/tu_A80B0 src/seg2/tu_AC440 src/seg2/tu_BA380 src/seg2/tu_CA340 src/seg2/tu_CA860 src/seg2/tu_DBE20 src/seg2/tu_DDCC0 src/seg2/tu_DDF60 src/seg2/tu_DE2B0 src/seg2/tu_DE740 src/seg2/tu_DFF10 src/seg2/tu_E1CC0 src/seg2/tu_E27E0 src/seg2/tu_E3450 src/seg2/tu_E50C0 src/seg3/tu_103130 src/seg3/tu_103CB0 src/seg3/tu_1049B0 src/seg3/tu_FE470
-8006AB10	D_8006AB10	data	src/main/tu_7FE0	ref	src/main/tu_4B090 src/main/tu_4C060 src/main/tu_7FE0 src/main/tu_8EB0 src/seg2/tu_85BC0 src/seg2/tu_86D20 src/seg2/tu_87F00 src/seg2/tu_88330 src/seg2/tu_88A80 src/seg2/tu_89500 src/seg2/tu_89A50 src/seg2/tu_89D80 src/seg2/tu_8A2A0 src/seg2/tu_8A720 src/seg2/tu_8F7D0 src/seg2/tu_90C10 src/seg2/tu_94AA0 src/seg2/tu_967F0 src/seg2/tu_97030 src/seg2/tu_98090 src/seg2/tu_984C0 src/seg2/tu_98F50 src/seg2/tu_9D0B0 src/seg2/tu_9E2B0 src/seg2/tu_9E530 src/seg2/tu_9FDA0 src/seg2/tu_A2470 src/seg2/tu_A2C70 src/seg2/tu_A80B0 src/seg2/tu_AC440 src/seg2/tu_B00E0 src/seg2/tu_B4920 src/seg2/tu_BD9A0 src/seg2/tu_BFF50 src/seg2/tu_C2F00 src/seg2/tu_CA860 src/seg2/tu_CFE20 src/seg2/tu_D1840 src/seg2/tu_DBE20 src/seg3/tu_103130 src/seg3/tu_103CB0 src/seg3/tu_1049B0 src/seg3/tu_FF910
-8006AB20	D_8006AB20	data	src/main/tu_9E10	ref	src/main/tu_4C060 src/main/tu_4CD90 src/main/tu_4D370 src/main/tu_9E10 src/seg2/tu_88A80
+8006AB10	D_8006AB10	data	src/main/tu_7FE0	ref	src/main/tu_4B090 src/main/tu_4C060 src/main/tu_7FE0 src/main/tu_8EB0 src/seg2/tu_85BC0 src/seg2/tu_86D20 src/seg2/tu_87F00 src/seg2/tu_88330 src/seg2/tu_88A80 src/seg2/tu_89500 src/seg2/tu_89A50 src/seg2/tu_89D80 src/seg2/tu_8A2A0 src/seg2/tu_8A720 src/seg2/tu_8F7D0 src/seg2/tu_90C10 src/seg2/tu_94AA0 src/seg2/tu_967F0 src/seg2/tu_97030 src/seg2/tu_98090 src/seg2/tu_984C0 src/seg2/tu_98F50 src/seg2/tu_9D0B0 src/seg2/tu_9E2B0 src/seg2/tu_9E530 src/seg2/tu_9FDA0 src/seg2/tu_A2470 src/seg2/tu_A2C70 src/seg2/tu_A80B0 src/seg2/tu_AC440 src/seg2/tu_B00E0 src/seg2/tu_B4920 src/seg2/tu_BD9A0 src/seg2/tu_BE2F0 src/seg2/tu_BFF50 src/seg2/tu_C2F00 src/seg2/tu_CA860 src/seg2/tu_CFE20 src/seg2/tu_D1840 src/seg2/tu_DBE20 src/seg3/tu_103130 src/seg3/tu_103CB0 src/seg3/tu_1049B0 src/seg3/tu_FF910
+8006AB20	D_8006AB20	data	src/main/tu_9E10	ref	src/main/tu_4C060 src/main/tu_4C370 src/main/tu_4CD90 src/main/tu_4D370 src/main/tu_9E10 src/seg2/tu_88A80
 8006AB30	D_8006AB30	data	lib/n_audio/src/n_drvrNew	ref	lib/n_audio/src/n_drvrNew
 8006AB98	D_8006AB98	data	lib/n_audio/src/n_drvrNew	ref	lib/n_audio/src/n_drvrNew
 8006AC20	D_8006AC20	data	lib/n_audio/src/n_drvrNew	ref	lib/n_audio/src/n_drvrNew
@@ -718,8 +723,8 @@ us_vram	name	section	tu	basis	referenced_by
 8006ACC0	D_8006ACC0	data	lib/n_audio/src/n_env	ref	lib/n_audio/src/n_env
 8006ADD0	D_8006ADD0	data	lib/n_audio/src/n_sl	ref	lib/libmus/src/player_fx lib/n_audio/src/n_sl
 8006ADD4	D_8006ADD4	data	lib/n_audio/src/n_sl	ref	lib/libmus/src/player_fx lib/n_audio/src/n_auxbus lib/n_audio/src/n_mainbus lib/n_audio/src/n_reverb lib/n_audio/src/n_save lib/n_audio/src/n_sl lib/n_audio/src/n_synaddplayer lib/n_audio/src/n_synallocfx lib/n_audio/src/n_synallocvoice lib/n_audio/src/n_syndelete lib/n_audio/src/n_synfreevoice lib/n_audio/src/n_syngetfxref lib/n_audio/src/n_synremoveplayer lib/n_audio/src/n_synsetfxmix lib/n_audio/src/n_synsetfxtype lib/n_audio/src/n_synsetpan lib/n_audio/src/n_synsetpitch lib/n_audio/src/n_synsetvol lib/n_audio/src/n_synstartvoice lib/n_audio/src/n_synstartvoiceparam lib/n_audio/src/n_synstopvoice lib/n_audio/src/n_synthesizer
-8006ADE0	D_8006ADE0	data	src/main/tu_D730	conflict	src/seg2/tu_85BC0 src/seg2/tu_94AA0 src/seg2/tu_967F0 src/seg2/tu_98F50 src/seg2/tu_A1D70 src/seg2/tu_A2470 src/seg2/tu_C2F00 src/seg2/tu_CA860 src/seg2/tu_E27E0 src/seg2/tu_E50C0 src/seg3/tu_FCA00
-8006B5E0	D_8006B5E0	data	src/main/tu_D730	ref	src/main/tu_D730 src/seg2/tu_85BC0 src/seg2/tu_94AA0 src/seg2/tu_967F0 src/seg2/tu_98F50 src/seg2/tu_A1D70 src/seg2/tu_A2470 src/seg2/tu_C2F00 src/seg2/tu_CA860 src/seg2/tu_E27E0 src/seg2/tu_E50C0 src/seg3/tu_FCA00 src/seg3/tu_FF910
+8006ADE0	D_8006ADE0	data	src/main/tu_DD50	conflict	src/seg2/tu_85BC0 src/seg2/tu_94AA0 src/seg2/tu_967F0 src/seg2/tu_98F50 src/seg2/tu_A1D70 src/seg2/tu_A2470 src/seg2/tu_C2F00 src/seg2/tu_CA860 src/seg2/tu_E27E0 src/seg2/tu_E50C0 src/seg3/tu_FCA00
+8006B5E0	D_8006B5E0	data	src/main/tu_DD50	ref	src/main/tu_DD50 src/seg2/tu_85BC0 src/seg2/tu_94AA0 src/seg2/tu_967F0 src/seg2/tu_98F50 src/seg2/tu_A1D70 src/seg2/tu_A2470 src/seg2/tu_C2F00 src/seg2/tu_CA860 src/seg2/tu_E27E0 src/seg2/tu_E50C0 src/seg3/tu_FCA00 src/seg3/tu_FF910
 8006C5F0	D_8006C5F0	data	src/main/tu_E2C0	ref	src/main/tu_25B30 src/main/tu_E2C0 src/seg2/tu_98F50 src/seg2/tu_D7A70
 8006D5F0	D_8006D5F0	data	src/main/tu_109C0	ref	src/main/tu_109C0 src/main/tu_7FE0
 8006F5F8	D_8006F5F8	data	src/main/tu_109C0	conflict	boot/entry
@@ -769,7 +774,7 @@ us_vram	name	section	tu	basis	referenced_by
 800740D4	D_800740D4	data	src/main/tu_3DE40	ref	src/main/tu_3DE40
 800740F4	D_800740F4	data	src/main/tu_3DE40	ref	src/main/tu_3DE40
 80074114	D_80074114	data	src/main/tu_3DE40	ref	src/main/tu_3DE40
-80074120	D_80074120	data	src/main/tu_3DE40	ref	src/main/tu_3DE40
+80074120	D_80074120	data	src/main/tu_3DE40	ref	src/main/tu_3DE40 src/main/tu_3E8E0
 80074130	D_80074130	data	src/main/tu_3EE50	ref	src/main/tu_3EE50
 80074140	D_80074140	data	src/main/tu_3F820	ref	src/main/tu_3DE40 src/main/tu_3F820
 80074150	D_80074150	data	src/main/tu_40790	ref	src/main/tu_40790
@@ -781,12 +786,13 @@ us_vram	name	section	tu	basis	referenced_by
 800763F8	D_800763F8	data	src/main/tu_43DD0	ref	src/main/tu_43DD0 src/main/tu_46B40 src/main/tu_49630 src/main/tu_D730
 800763FC	D_800763FC	data	src/main/tu_43DD0	ref	src/main/tu_43DD0 src/main/tu_D730
 80076400	D_80076400	data	src/main/tu_43DD0	ref	src/main/tu_43DD0
-80076404	D_80076404	data	src/main/tu_43DD0	ref	src/main/tu_43DD0 src/main/tu_4C060 src/main/tu_4CD90 src/main/tu_4E9C0 src/main/tu_4EE50 src/main/tu_7FE0 src/main/tu_8DA0 src/main/tu_9E10 src/seg2/tu_86D20 src/seg2/tu_881A0 src/seg2/tu_90C10 src/seg2/tu_93B60 src/seg2/tu_A80B0 src/seg2/tu_DBE20
+80076404	D_80076404	data	src/main/tu_43DD0	ref	src/main/tu_43DD0 src/main/tu_4C370 src/main/tu_4CD90 src/main/tu_4E9C0 src/main/tu_4EE50 src/main/tu_7FE0 src/main/tu_8DA0 src/main/tu_9E10 src/seg2/tu_86D20 src/seg2/tu_881A0 src/seg2/tu_90C10 src/seg2/tu_93B60 src/seg2/tu_A80B0 src/seg2/tu_DBE20
 80076494	D_80076494	data	src/main/tu_43DD0	inside	
 80076504	D_80076504	data	src/main/tu_43DD0	ref	src/main/tu_43DD0 src/main/tu_463C0 src/main/tu_49630
 80076508	D_80076508	data	src/main/tu_43DD0	ref	src/main/tu_43DD0
 80076608	D_80076608	data	src/main/tu_43DD0	ref	src/main/tu_43DD0
-80076624	D_80076624	data	src/main/tu_43DD0	ref	src/main/tu_43DD0
+80076620	D_80076620	data	src/main/tu_455F0	edge	
+80076624	D_80076624	data	src/main/tu_455F0	ref	src/main/tu_455F0
 80076630	D_80076630	data	src/main/tu_465A0	ref	src/main/tu_465A0 src/main/tu_7FE0
 80076640	D_80076640	data	src/main/tu_46B40	ref	src/main/tu_46B40
 80076644	D_80076644	data	src/main/tu_46B40	ref	src/main/tu_46B40
@@ -817,7 +823,7 @@ us_vram	name	section	tu	basis	referenced_by
 80076B50	D_80076B50	data	src/main/tu_4C060	ref	src/main/tu_4C060 src/seg2/tu_85BC0 src/seg2/tu_CA860
 80076B54	D_80076B54	data	src/main/tu_4C060	ref	src/main/tu_4C060
 80076C34	D_80076C34	data	src/main/tu_4C060	ref	src/main/tu_4C060
-80076D20	D_80076D20	data	src/main/tu_4C060	ref	src/main/tu_4C060 src/main/tu_8EB0 src/seg2/tu_85BC0 src/seg2/tu_88A80 src/seg2/tu_8A2A0 src/seg2/tu_967F0 src/seg2/tu_9FDA0 src/seg2/tu_A2C70 src/seg2/tu_CA860 src/seg3/tu_103CB0 src/seg3/tu_FF910
+80076D20	D_80076D20	data	src/main/tu_4C370	ref	src/main/tu_4C370 src/main/tu_8EB0 src/seg2/tu_85BC0 src/seg2/tu_88A80 src/seg2/tu_8A2A0 src/seg2/tu_967F0 src/seg2/tu_9FDA0 src/seg2/tu_A2C70 src/seg2/tu_CA860 src/seg3/tu_103CB0 src/seg3/tu_FF910
 80076D30	D_80076D30	data	src/main/tu_4C630	ref	src/main/tu_4C630
 80076D40	D_80076D40	data	src/main/tu_4C630	ref	src/main/tu_4C630 src/main/tu_4D0D0 src/main/tu_4E9C0 src/main/tu_4ECE0
 80076D50	D_80076D50	data	src/main/tu_4DF80	ref	src/main/tu_4D370 src/main/tu_4DF80 src/seg2/tu_86D20 src/seg2/tu_967F0 src/seg2/tu_9FDA0 src/seg2/tu_CA860 src/seg3/tu_FF430
@@ -836,8 +842,8 @@ us_vram	name	section	tu	basis	referenced_by
 800776E8	D_800776E8	data	lib/libmus/src/player_fx	inside	
 80077710	D_80077710	data	lib/libmus/src/player_fx	ref	lib/libmus/src/player_fx
 80077714	D_80077714	data	lib/libmus/src/player_fx	ref	lib/libmus/src/player_fx
-80077730	D_80077730	data	lib/libmus/src/aud_thread	edge	
-8007773C	D_8007773C	data	lib/libmus/src/aud_thread	ref	lib/libmus/src/aud_thread lib/libmus/src/player
+80077730	D_80077730	data	lib/libmus/src/aud_sched	slots	
+8007773C	D_8007773C	data	lib/libmus/src/aud_sched	conflict	lib/libmus/src/aud_thread lib/libmus/src/player
 80077740	D_80077740	data	lib/libmus/src/aud_thread	ref	lib/libmus/src/aud_thread
 80077750	D_80077750	data	lib/libmus/src/aud_samples	ref	lib/libmus/src/aud_samples
 80077760	D_80077760	data	lib/libultra/src/io/pimgr	ref	lib/libultra/src/io/epidma lib/libultra/src/io/pidma lib/libultra/src/io/pigetcmdq lib/libultra/src/io/pimgr
@@ -938,8 +944,8 @@ us_vram	name	section	tu	basis	referenced_by
 800AE1B8	D_800AE1B8	bss	src/main/tu_3DE40	ref	src/main/tu_3DE40
 800AE1C0	D_800AE1C0	bss	src/main/tu_3DE40	ref	src/main/tu_3DE40
 800AE370	D_800AE370	bss	src/main/tu_3DE40	ref	src/main/tu_3DE40
-800AE770	D_800AE770	bss	src/main/tu_43DD0	ref	src/main/tu_43DD0
-800AE780	D_800AE780	bss	src/main/tu_43DD0	ref	src/main/tu_43DD0
+800AE770	D_800AE770	bss	src/main/tu_455F0	ref	src/main/tu_455F0
+800AE780	D_800AE780	bss	src/main/tu_455F0	ref	src/main/tu_455F0
 800AE7C0	D_800AE7C0	bss	src/main/tu_477C0	ref	src/main/tu_477C0
 800AE7E0	D_800AE7E0	bss	src/main/tu_477C0	ref	src/main/tu_477C0
 800AE820	D_800AE820	bss	src/main/tu_477C0	ref	src/main/tu_477C0
@@ -1464,14 +1470,15 @@ us_vram	name	section	tu	basis	referenced_by
 800B55AC	D_800B55AC	rodata	src/seg2/tu_9C470	ref	src/seg2/tu_9C470
 800B55B0	D_800B55B0	rodata	src/seg2/tu_9C470	ref	src/seg2/tu_9C470
 800B55B4	D_800B55B4	rodata	src/seg2/tu_9C470	ref	src/seg2/tu_9C470
-800B55D0	D_800B55D0	rodata	src/seg2/tu_9CA70	edge	
+800B55C0	D_800B55C0	rodata	src/seg2/tu_9CA70	edge	
+800B55D0	D_800B55D0	rodata	src/seg2/tu_9CA70	inside	
 800B55D8	D_800B55D8	rodata	src/seg2/tu_9CA70	ref	src/seg2/tu_9CA70
 800B5610	jtbl_800B5610	rodata	src/seg2/tu_9CD20	ref	src/seg2/tu_9CD20
 800B56B8	D_800B56B8	rodata	src/seg2/tu_9CD20	ref	src/seg2/tu_9CD20
 800B56BC	D_800B56BC	rodata	src/seg2/tu_9CD20	ref	src/seg2/tu_9CD20
 800B56C0	D_800B56C0	rodata	src/seg2/tu_9CD20	ref	src/seg2/tu_9CD20
 800B56C4	D_800B56C4	rodata	src/seg2/tu_9CD20	ref	src/seg2/tu_9CD20
-800B56C8	D_800B56C8	rodata	src/seg2/tu_9CD20	conflict	src/seg2/tu_86D20
+800B56C8	D_800B56C8	rodata	src/seg2/tu_9CD20	slots	src/seg2/tu_86D20
 800B5700	D_800B5700	rodata	src/seg2/tu_9D0B0	ref	src/seg2/tu_9D0B0
 800B5704	D_800B5704	rodata	src/seg2/tu_9D0B0	ref	src/seg2/tu_9D0B0
 800B5708	D_800B5708	rodata	src/seg2/tu_9D0B0	ref	src/seg2/tu_9D0B0
@@ -1483,13 +1490,14 @@ us_vram	name	section	tu	basis	referenced_by
 800B5720	D_800B5720	rodata	src/seg2/tu_9D0B0	ref	src/seg2/tu_9D0B0
 800B5730	D_800B5730	rodata	src/seg2/tu_9E2B0	edge	
 800B5738	D_800B5738	rodata	src/seg2/tu_9E2B0	ref	src/seg2/tu_9E2B0
-800B57B0	D_800B57B0	rodata	src/seg2/tu_9E530	edge	
-800B57B8	D_800B57B8	rodata	src/seg2/tu_9E530	conflict	src/seg2/tu_86D20
+800B57B0	D_800B57B0	rodata	src/seg2/tu_9E2B0	inside	
+800B57B8	D_800B57B8	rodata	src/seg2/tu_9E2B0	slots	src/seg2/tu_86D20
+800B57F0	D_800B57F0	rodata	src/seg2/tu_9E530	edge	
 800B57F8	jtbl_800B57F8	rodata	src/seg2/tu_9E530	ref	src/seg2/tu_9E530
 800B5880	jtbl_800B5880	rodata	src/seg2/tu_9E530	ref	src/seg2/tu_9E530
 800B5910	D_800B5910	rodata	src/seg2/tu_9E530	ref	src/seg2/tu_9E530
 800B5914	D_800B5914	rodata	src/seg2/tu_9E530	ref	src/seg2/tu_9E530
-800B5918	D_800B5918	rodata	src/seg2/tu_9E530	conflict	src/seg2/tu_86D20
+800B5918	D_800B5918	rodata	src/seg2/tu_9E530	slots	src/seg2/tu_86D20
 800B5960	D_800B5960	rodata	src/seg2/tu_9F5C0	edge	
 800B5968	D_800B5968	rodata	src/seg2/tu_9F5C0	ref	src/seg2/tu_9F5C0
 800B5BD0	D_800B5BD0	rodata	src/seg2/tu_9F7C0	edge	
@@ -1867,6 +1875,7 @@ us_vram	name	section	tu	basis	referenced_by
 800B6D8C	D_800B6D8C	rodata	src/seg2/tu_A80B0	ref	src/seg2/tu_A80B0
 800B6D90	D_800B6D90	rodata	src/seg2/tu_A80B0	ref	src/seg2/tu_A80B0
 800B6D94	D_800B6D94	rodata	src/seg2/tu_A80B0	ref	src/seg2/tu_A80B0
+800B6DA0	D_800B6DA0	rodata	src/seg2/tu_AC370	edge	
 800B6F50	D_800B6F50	rodata	src/seg2/tu_AC440	edge	
 800B6F58	D_800B6F58	rodata	src/seg2/tu_AC440	ref	src/seg2/tu_AC440
 800B6F60	D_800B6F60	rodata	src/seg2/tu_AC440	ref	src/seg2/tu_AC440
@@ -1923,10 +1932,11 @@ us_vram	name	section	tu	basis	referenced_by
 800B72AC	D_800B72AC	rodata	src/seg2/tu_AEDE0	ref	src/seg2/tu_AEDE0
 800B72B4	D_800B72B4	rodata	src/seg2/tu_AEDE0	ref	src/seg2/tu_AEDE0
 800B72C0	D_800B72C0	rodata	src/seg2/tu_AEDE0	ref	src/seg2/tu_AEDE0
-800B731C	D_800B731C	rodata	src/seg2/tu_AEDE0	inside	
+800B731C	D_800B731C	rodata	src/seg2/tu_AEDE0	slots	
 800B7528	D_800B7528	rodata	src/seg2/tu_AEDE0	ref	src/seg2/tu_AEDE0
 800B752C	D_800B752C	rodata	src/seg2/tu_AEDE0	ref	src/seg2/tu_AEDE0
 800B7530	D_800B7530	rodata	src/seg2/tu_AEDE0	ref	src/seg2/tu_AEDE0
+800B7540	D_800B7540	rodata	src/seg2/tu_AFA30	edge	
 800B7560	D_800B7560	rodata	src/seg2/tu_AFA30	ref	src/seg2/tu_AFA30
 800B7568	D_800B7568	rodata	src/seg2/tu_AFA30	ref	src/seg2/tu_AFA30
 800B756C	D_800B756C	rodata	src/seg2/tu_AFA30	ref	src/seg2/tu_AFA30
@@ -1955,11 +1965,12 @@ us_vram	name	section	tu	basis	referenced_by
 800B7878	D_800B7878	rodata	src/seg2/tu_B00E0	ref	src/seg2/tu_B00E0
 800B787C	D_800B787C	rodata	src/seg2/tu_B00E0	ref	src/seg2/tu_B00E0
 800B7880	D_800B7880	rodata	src/seg2/tu_B00E0	ref	src/seg2/tu_B00E0
-800B7898	D_800B7898	rodata	src/seg2/tu_B00E0	ref	src/seg2/tu_B00E0
-800B78A4	D_800B78A4	rodata	src/seg2/tu_B00E0	ref	src/seg2/tu_B00E0
-800B78B0	D_800B78B0	rodata	src/seg2/tu_B00E0	ref	src/seg2/tu_B00E0
-800B7B18	D_800B7B18	rodata	src/seg2/tu_B00E0	ref	src/seg2/tu_B00E0
-800B7B1C	D_800B7B1C	rodata	src/seg2/tu_B00E0	ref	src/seg2/tu_B00E0
+800B7890	D_800B7890	rodata	src/seg2/tu_B13E0	edge	
+800B7898	D_800B7898	rodata	src/seg2/tu_B13E0	ref	src/seg2/tu_B13E0
+800B78A4	D_800B78A4	rodata	src/seg2/tu_B13E0	ref	src/seg2/tu_B13E0
+800B78B0	D_800B78B0	rodata	src/seg2/tu_B13E0	ref	src/seg2/tu_B13E0
+800B7B18	D_800B7B18	rodata	src/seg2/tu_B13E0	ref	src/seg2/tu_B13E0
+800B7B1C	D_800B7B1C	rodata	src/seg2/tu_B13E0	ref	src/seg2/tu_B13E0
 800B7B20	D_800B7B20	rodata	src/seg2/tu_B1680	edge	
 800B7B28	D_800B7B28	rodata	src/seg2/tu_B1680	ref	src/seg2/tu_B1680
 800B7B30	D_800B7B30	rodata	src/seg2/tu_B1680	ref	src/seg2/tu_B1680
@@ -1969,11 +1980,12 @@ us_vram	name	section	tu	basis	referenced_by
 800B7B40	D_800B7B40	rodata	src/seg2/tu_B1680	ref	src/seg2/tu_B1680
 800B7B48	D_800B7B48	rodata	src/seg2/tu_B1680	ref	src/seg2/tu_B1680
 800B7B50	D_800B7B50	rodata	src/seg2/tu_B1680	ref	src/seg2/tu_B1680
-800B7DC8	D_800B7DC8	rodata	src/seg2/tu_B1680	ref	src/seg2/tu_B1680
-800B7DCC	D_800B7DCC	rodata	src/seg2/tu_B1680	ref	src/seg2/tu_B1680
-800B7DD0	D_800B7DD0	rodata	src/seg2/tu_B1680	ref	src/seg2/tu_B1680
-800B7DD4	D_800B7DD4	rodata	src/seg2/tu_B1680	ref	src/seg2/tu_B1680
-800B7DD8	D_800B7DD8	rodata	src/seg2/tu_B1680	ref	src/seg2/tu_B1680
+800B7DC0	D_800B7DC0	rodata	src/seg2/tu_B1CC0	edge	
+800B7DC8	D_800B7DC8	rodata	src/seg2/tu_B1CC0	ref	src/seg2/tu_B1CC0
+800B7DCC	D_800B7DCC	rodata	src/seg2/tu_B1CC0	ref	src/seg2/tu_B1CC0
+800B7DD0	D_800B7DD0	rodata	src/seg2/tu_B1CC0	ref	src/seg2/tu_B1CC0
+800B7DD4	D_800B7DD4	rodata	src/seg2/tu_B1CC0	ref	src/seg2/tu_B1CC0
+800B7DD8	D_800B7DD8	rodata	src/seg2/tu_B1CC0	ref	src/seg2/tu_B1CC0
 800B8520	D_800B8520	rodata	src/seg2/tu_B2220	edge	
 800B8528	jtbl_800B8528	rodata	src/seg2/tu_B2220	ref	src/seg2/tu_B2220
 800B8570	D_800B8570	rodata	src/seg2/tu_B2220	ref	src/seg2/tu_B2220
@@ -2034,6 +2046,7 @@ us_vram	name	section	tu	basis	referenced_by
 800B8728	D_800B8728	rodata	src/seg2/tu_BA380	ref	src/seg2/tu_BA380
 800B872C	D_800B872C	rodata	src/seg2/tu_BA380	ref	src/seg2/tu_BA380
 800B8730	D_800B8730	rodata	src/seg2/tu_BA380	ref	src/seg2/tu_BA380
+800B8770	D_800B8770	rodata	src/seg2/tu_BCAA0	edge	
 800B88D0	D_800B88D0	rodata	src/seg2/tu_BD780	ref	src/seg2/tu_BD780
 800B8AB8	D_800B8AB8	rodata	src/seg2/tu_BD780	ref	src/seg2/tu_BD780
 800B8AC0	D_800B8AC0	rodata	src/seg2/tu_BD9A0	ref	src/seg2/tu_BD9A0
@@ -2053,8 +2066,8 @@ us_vram	name	section	tu	basis	referenced_by
 800B8B50	D_800B8B50	rodata	src/seg2/tu_BD9A0	ref	src/seg2/tu_BD9A0
 800B8B54	D_800B8B54	rodata	src/seg2/tu_BD9A0	ref	src/seg2/tu_BD9A0
 800B8B58	D_800B8B58	rodata	src/seg2/tu_BD9A0	ref	src/seg2/tu_BD9A0
-800B8B60	D_800B8B60	rodata	src/seg2/tu_BD9A0	ref	src/seg2/tu_BD9A0
-800B8B68	D_800B8B68	rodata	src/seg2/tu_BD9A0	ref	src/seg2/tu_BD9A0
+800B8B60	D_800B8B60	rodata	src/seg2/tu_BE2F0	ref	src/seg2/tu_BE2F0
+800B8B68	D_800B8B68	rodata	src/seg2/tu_BE2F0	ref	src/seg2/tu_BE2F0
 800B8B70	D_800B8B70	rodata	src/seg2/tu_BFF50	ref	src/seg2/tu_BFF50
 800B8B7C	D_800B8B7C	rodata	src/seg2/tu_BFF50	ref	src/seg2/tu_BFF50
 800B8B84	D_800B8B84	rodata	src/seg2/tu_BFF50	ref	src/seg2/tu_BFF50
@@ -2795,9 +2808,11 @@ us_vram	name	section	tu	basis	referenced_by
 800BD54C	D_800BD54C	rodata	src/seg2/tu_ED560	ref	src/seg2/tu_ED560
 800BD550	D_800BD550	rodata	src/seg2/tu_ED9F0	ref	src/seg2/tu_ED9F0
 800BD560	D_800BD560	rodata	src/seg2/tu_EDB10	ref	src/seg2/tu_EDB10
+800BD7A0	D_800BD7A0	rodata	src/seg2/tu_EDC30	slots	
 800BD7D0	D_800BD7D0	rodata	link/seg2_ctors	rsp	src/main/tu_7FE0 src/seg2/tu_94AA0 src/seg2/tu_9FDA0 src/seg2/tu_CA860
 80125880	D_80125880	data	src/seg2/tu_85BC0	ref	src/seg2/tu_85BC0
-80125894	D_80125894	data	src/seg2/tu_85BC0	ref	src/seg2/tu_85BC0 src/seg2/tu_86D20 src/seg2/tu_88330 src/seg2/tu_89500 src/seg2/tu_A2C70 src/seg2/tu_CA860
+80125890	D_80125890	data	src/seg2/tu_86D20	edge	
+80125894	D_80125894	data	src/seg2/tu_86D20	ref	src/seg2/tu_85BC0 src/seg2/tu_86D20 src/seg2/tu_88330 src/seg2/tu_89500 src/seg2/tu_A2C70 src/seg2/tu_CA860
 801258B0	D_801258B0	data	src/seg2/tu_87F60	ref	src/seg2/tu_87F60
 801258C0	D_801258C0	data	src/seg2/tu_881A0	ref	src/seg2/tu_85BC0 src/seg2/tu_881A0 src/seg2/tu_90C10 src/seg2/tu_A2C70
 801258D0	D_801258D0	data	src/seg2/tu_885D0	ref	src/main/tu_4C060 src/seg2/tu_85BC0 src/seg2/tu_86D20 src/seg2/tu_885D0 src/seg2/tu_94AA0 src/seg2/tu_98090 src/seg2/tu_A2C70
@@ -2821,14 +2836,14 @@ us_vram	name	section	tu	basis	referenced_by
 80127310	D_80127310	data	src/seg2/tu_94390	ref	src/seg2/tu_85BC0 src/seg2/tu_89500 src/seg2/tu_89D80 src/seg2/tu_90C10 src/seg2/tu_94390 src/seg2/tu_967F0 src/seg2/tu_9FDA0 src/seg2/tu_A2C70 src/seg2/tu_A80B0 src/seg2/tu_AC440 src/seg2/tu_AEDE0 src/seg2/tu_AFA30 src/seg2/tu_B00E0 src/seg2/tu_B2220 src/seg2/tu_BFF50 src/seg2/tu_CA860 src/seg3/tu_102110 src/seg3/tu_103130 src/seg3/tu_1049B0 src/seg3/tu_FE880 src/seg3/tu_FF430 src/seg3/tu_FF910
 80127314	D_80127314	data	src/seg2/tu_94390	ref	src/seg2/tu_94390
 80127320	D_80127320	data	src/seg2/tu_949E0	ref	src/seg2/tu_949E0
-80127330	D_80127330	data	src/seg2/tu_94AA0	ref	src/main/tu_8EB0 src/seg2/tu_85BC0 src/seg2/tu_88A80 src/seg2/tu_89500 src/seg2/tu_89A50 src/seg2/tu_89D80 src/seg2/tu_8A2A0 src/seg2/tu_8A720 src/seg2/tu_8F7D0 src/seg2/tu_90C10 src/seg2/tu_94AA0 src/seg2/tu_97030 src/seg2/tu_98090 src/seg2/tu_98F50 src/seg2/tu_9FDA0 src/seg2/tu_A2C70 src/seg2/tu_A80B0 src/seg2/tu_AC440 src/seg2/tu_B4920 src/seg2/tu_BD9A0 src/seg2/tu_BFF50 src/seg2/tu_C2F00 src/seg2/tu_CA860 src/seg2/tu_D1840 src/seg3/tu_103130 src/seg3/tu_1049B0 src/seg3/tu_FF910
+80127330	D_80127330	data	src/seg2/tu_94AA0	ref	src/main/tu_8EB0 src/seg2/tu_85BC0 src/seg2/tu_88A80 src/seg2/tu_89500 src/seg2/tu_89A50 src/seg2/tu_89D80 src/seg2/tu_8A2A0 src/seg2/tu_8A720 src/seg2/tu_8F7D0 src/seg2/tu_90C10 src/seg2/tu_94AA0 src/seg2/tu_97030 src/seg2/tu_98090 src/seg2/tu_98F50 src/seg2/tu_9FDA0 src/seg2/tu_A2C70 src/seg2/tu_A80B0 src/seg2/tu_AC440 src/seg2/tu_B4920 src/seg2/tu_BD9A0 src/seg2/tu_BE2F0 src/seg2/tu_BFF50 src/seg2/tu_C2F00 src/seg2/tu_CA860 src/seg2/tu_D1840 src/seg3/tu_103130 src/seg3/tu_1049B0 src/seg3/tu_FF910
 80127334	D_80127334	data	src/seg2/tu_94AA0	ref	src/seg2/tu_94AA0
 801273A4	D_801273A4	data	src/seg2/tu_94AA0	ref	src/seg2/tu_94AA0
 80127414	D_80127414	data	src/seg2/tu_94AA0	ref	src/seg2/tu_94AA0
 80127490	D_80127490	data	src/seg2/tu_967F0	conflict	src/seg2/tu_8F7D0 src/seg2/tu_97030
 80127494	D_80127494	data	src/seg2/tu_967F0	conflict	src/seg2/tu_8F7D0 src/seg2/tu_BD9A0
 80127498	D_80127498	data	src/seg2/tu_967F0	conflict	src/seg2/tu_8F7D0 src/seg2/tu_BD9A0
-801274A0	D_801274A0	data	src/seg2/tu_967F0	ref	src/main/tu_4C060 src/main/tu_8EB0 src/seg2/tu_85BC0 src/seg2/tu_86D20 src/seg2/tu_88A80 src/seg2/tu_94AA0 src/seg2/tu_967F0 src/seg2/tu_98F50 src/seg2/tu_9FDA0 src/seg2/tu_A1D70 src/seg2/tu_A2C70 src/seg2/tu_A80B0 src/seg2/tu_AC440 src/seg2/tu_B00E0 src/seg2/tu_B1680 src/seg2/tu_B2220 src/seg2/tu_BA380 src/seg2/tu_C2F00 src/seg2/tu_CA860 src/seg2/tu_D1840 src/seg2/tu_DBE20 src/seg2/tu_E1CC0 src/seg3/tu_1049B0 src/seg3/tu_FE880 src/seg3/tu_FF910
+801274A0	D_801274A0	data	src/seg2/tu_967F0	ref	src/main/tu_4C370 src/main/tu_8EB0 src/seg2/tu_85BC0 src/seg2/tu_86D20 src/seg2/tu_88A80 src/seg2/tu_94AA0 src/seg2/tu_967F0 src/seg2/tu_98F50 src/seg2/tu_9FDA0 src/seg2/tu_A1D70 src/seg2/tu_A2C70 src/seg2/tu_A80B0 src/seg2/tu_AC440 src/seg2/tu_B13E0 src/seg2/tu_B1680 src/seg2/tu_B2220 src/seg2/tu_BA380 src/seg2/tu_C2F00 src/seg2/tu_CA860 src/seg2/tu_D1840 src/seg2/tu_DBE20 src/seg2/tu_E1CC0 src/seg3/tu_1049B0 src/seg3/tu_FE880 src/seg3/tu_FF910
 801274A4	D_801274A4	data	src/seg2/tu_967F0	ref	src/seg2/tu_967F0
 801274C0	D_801274C0	data	src/seg2/tu_96EA0	ref	src/seg2/tu_96EA0 src/seg3/tu_103CB0
 801274D0	D_801274D0	data	src/seg2/tu_97030	ref	src/main/tu_8EB0 src/seg2/tu_85BC0 src/seg2/tu_88A80 src/seg2/tu_89A50 src/seg2/tu_89D80 src/seg2/tu_8A2A0 src/seg2/tu_8A720 src/seg2/tu_94AA0 src/seg2/tu_97030 src/seg2/tu_98F50 src/seg2/tu_9E530 src/seg2/tu_A2C70 src/seg2/tu_A80B0 src/seg2/tu_B2220 src/seg2/tu_BA380 src/seg2/tu_BD9A0 src/seg2/tu_C2F00 src/seg2/tu_CA340 src/seg2/tu_CA860 src/seg2/tu_D1840
@@ -2873,16 +2888,16 @@ us_vram	name	section	tu	basis	referenced_by
 80127918	D_80127918	data	src/seg2/tu_9E530	conflict	src/seg2/tu_86D20
 80127938	D_80127938	data	src/seg2/tu_9E530	ref	src/seg2/tu_86D20 src/seg2/tu_9E530 src/seg2/tu_9FDA0
 8012793C	D_8012793C	data	src/seg2/tu_9E530	ref	src/seg2/tu_9E530
-80127950	D_80127950	data	src/seg2/tu_A2C70	conflict	src/main/tu_4ACE0 src/main/tu_4B090 src/main/tu_8EB0 src/seg2/tu_86D20 src/seg2/tu_89500 src/seg2/tu_8A720 src/seg2/tu_A1D70 src/seg2/tu_A2470 src/seg2/tu_C2F00 src/seg3/tu_103CB0 src/seg3/tu_FF910
-80127954	D_80127954	data	src/seg2/tu_A2C70	ref	src/seg2/tu_85BC0 src/seg2/tu_89D80 src/seg2/tu_8A2A0 src/seg2/tu_9FDA0 src/seg2/tu_A2C70 src/seg2/tu_AC440 src/seg2/tu_AEDE0
-80127958	D_80127958	data	src/seg2/tu_A2C70	ref	src/seg2/tu_A2C70 src/seg3/tu_1049B0 src/seg3/tu_FF910
-8012795C	D_8012795C	data	src/seg2/tu_A2C70	ref	src/seg2/tu_A2C70 src/seg3/tu_FF910
-80127960	D_80127960	data	src/seg2/tu_A2C70	conflict	src/seg3/tu_FF910
-80127964	D_80127964	data	src/seg2/tu_A2C70	conflict	src/seg3/tu_FF910
-80127968	D_80127968	data	src/seg2/tu_A2C70	ref	src/seg2/tu_A2C70 src/seg3/tu_FF910
-80127970	D_80127970	data	src/seg2/tu_A2C70	ref	src/seg2/tu_8BA90 src/seg2/tu_9F7C0 src/seg2/tu_9FDA0 src/seg2/tu_A2C70 src/seg2/tu_AEDE0 src/seg2/tu_B00E0 src/seg2/tu_B1680 src/seg3/tu_103130 src/seg3/tu_1049B0 src/seg3/tu_107570 src/seg3/tu_FE470 src/seg3/tu_FF430 src/seg3/tu_FF910
-80127974	D_80127974	data	src/seg2/tu_A2C70	conflict	src/seg2/tu_9FDA0
-80127AC0	D_80127AC0	data	src/seg2/tu_A2C70	conflict	src/seg2/tu_85BC0 src/seg2/tu_86D20 src/seg2/tu_A2470
+80127950	D_80127950	data	src/seg2/tu_9FDA0	conflict	src/main/tu_4ACE0 src/main/tu_4B090 src/main/tu_8EB0 src/seg2/tu_86D20 src/seg2/tu_89500 src/seg2/tu_8A720 src/seg2/tu_A1D70 src/seg2/tu_A2470 src/seg2/tu_C2F00 src/seg3/tu_103CB0 src/seg3/tu_FF910
+80127954	D_80127954	data	src/seg2/tu_9FDA0	ref	src/seg2/tu_85BC0 src/seg2/tu_89D80 src/seg2/tu_8A2A0 src/seg2/tu_9FDA0 src/seg2/tu_A2C70 src/seg2/tu_AC440 src/seg2/tu_AEDE0
+80127958	D_80127958	data	src/seg2/tu_9FDA0	conflict	src/seg2/tu_A2C70 src/seg3/tu_1049B0 src/seg3/tu_FF910
+8012795C	D_8012795C	data	src/seg2/tu_9FDA0	conflict	src/seg2/tu_A2C70 src/seg3/tu_FF910
+80127960	D_80127960	data	src/seg2/tu_9FDA0	conflict	src/seg3/tu_FF910
+80127964	D_80127964	data	src/seg2/tu_9FDA0	conflict	src/seg3/tu_FF910
+80127968	D_80127968	data	src/seg2/tu_9FDA0	conflict	src/seg2/tu_A2C70 src/seg3/tu_FF910
+80127970	D_80127970	data	src/seg2/tu_9FDA0	ref	src/seg2/tu_8BA90 src/seg2/tu_9F7C0 src/seg2/tu_9FDA0 src/seg2/tu_A2C70 src/seg2/tu_AEDE0 src/seg2/tu_B13E0 src/seg2/tu_B1680 src/seg2/tu_B1CC0 src/seg3/tu_103130 src/seg3/tu_1049B0 src/seg3/tu_107570 src/seg3/tu_FE470 src/seg3/tu_FF430 src/seg3/tu_FF910
+80127974	D_80127974	data	src/seg2/tu_9FDA0	ref	src/seg2/tu_9FDA0
+80127AC0	D_80127AC0	data	src/seg2/tu_A2470	ref	src/seg2/tu_85BC0 src/seg2/tu_86D20 src/seg2/tu_A2470
 80127AD0	D_80127AD0	data	src/seg2/tu_A2C70	ref	src/main/tu_8EB0 src/seg2/tu_94AA0 src/seg2/tu_A2C70 src/seg2/tu_BD9A0
 80127AD4	D_80127AD4	data	src/seg2/tu_A2C70	ref	src/seg2/tu_A2C70
 80127AD8	D_80127AD8	data	src/seg2/tu_A2C70	ref	src/seg2/tu_A2C70
@@ -2893,7 +2908,7 @@ us_vram	name	section	tu	basis	referenced_by
 80127B78	D_80127B78	data	src/seg2/tu_A2C70	inside	
 80127BCC	D_80127BCC	data	src/seg2/tu_A2C70	inside	
 80127BE4	D_80127BE4	data	src/seg2/tu_A2C70	inside	
-80128010	D_80128010	data	src/seg2/tu_A2C70	ref	src/seg2/tu_85BC0 src/seg2/tu_88A80 src/seg2/tu_89D80 src/seg2/tu_8A2A0 src/seg2/tu_8A720 src/seg2/tu_90C10 src/seg2/tu_98090 src/seg2/tu_98F50 src/seg2/tu_9E2B0 src/seg2/tu_9F7C0 src/seg2/tu_9FDA0 src/seg2/tu_A2C70 src/seg2/tu_A80B0 src/seg2/tu_AC440 src/seg2/tu_AEDE0 src/seg2/tu_AFA30 src/seg2/tu_B00E0 src/seg2/tu_B2220 src/seg2/tu_BD9A0 src/seg2/tu_C2F00 src/seg2/tu_CA860 src/seg3/tu_102110 src/seg3/tu_103CB0 src/seg3/tu_1049B0 src/seg3/tu_FE470 src/seg3/tu_FE880 src/seg3/tu_FF910
+80128010	D_80128010	data	src/seg2/tu_A2C70	ref	src/seg2/tu_85BC0 src/seg2/tu_88A80 src/seg2/tu_89D80 src/seg2/tu_8A2A0 src/seg2/tu_8A720 src/seg2/tu_90C10 src/seg2/tu_98090 src/seg2/tu_98F50 src/seg2/tu_9E2B0 src/seg2/tu_9F7C0 src/seg2/tu_9FDA0 src/seg2/tu_A2C70 src/seg2/tu_A80B0 src/seg2/tu_AC440 src/seg2/tu_AEDE0 src/seg2/tu_AFA30 src/seg2/tu_B00E0 src/seg2/tu_B13E0 src/seg2/tu_B2220 src/seg2/tu_BD9A0 src/seg2/tu_C2F00 src/seg2/tu_CA860 src/seg3/tu_102110 src/seg3/tu_103CB0 src/seg3/tu_1049B0 src/seg3/tu_FE470 src/seg3/tu_FE880 src/seg3/tu_FF910
 80128014	D_80128014	data	src/seg2/tu_A2C70	ref	src/seg2/tu_A2C70
 80128018	D_80128018	data	src/seg2/tu_A2C70	ref	src/seg2/tu_A2C70
 8012801C	D_8012801C	data	src/seg2/tu_A2C70	ref	src/seg2/tu_A2C70
@@ -2905,7 +2920,7 @@ us_vram	name	section	tu	basis	referenced_by
 80128230	D_80128230	data	src/seg2/tu_A2C70	ref	src/seg2/tu_A2C70
 80128234	D_80128234	data	src/seg2/tu_A2C70	ref	src/seg2/tu_A2C70
 801282A4	D_801282A4	data	src/seg2/tu_A2C70	ref	src/seg2/tu_A2C70
-801282B0	D_801282B0	data	src/seg2/tu_A80B0	ref	src/seg2/tu_85BC0 src/seg2/tu_89500 src/seg2/tu_89A50 src/seg2/tu_89D80 src/seg2/tu_94AA0 src/seg2/tu_9FDA0 src/seg2/tu_A2C70 src/seg2/tu_A80B0 src/seg2/tu_BD9A0 src/seg2/tu_CA860 src/seg2/tu_E1CC0 src/seg3/tu_103130 src/seg3/tu_1049B0 src/seg3/tu_FF910
+801282B0	D_801282B0	data	src/seg2/tu_A80B0	ref	src/seg2/tu_85BC0 src/seg2/tu_89500 src/seg2/tu_89A50 src/seg2/tu_89D80 src/seg2/tu_94AA0 src/seg2/tu_9FDA0 src/seg2/tu_A2C70 src/seg2/tu_A80B0 src/seg2/tu_BE2F0 src/seg2/tu_CA860 src/seg2/tu_E1CC0 src/seg3/tu_103130 src/seg3/tu_1049B0 src/seg3/tu_FF910
 801282B4	D_801282B4	data	src/seg2/tu_A80B0	ref	src/seg2/tu_A80B0
 801282B8	D_801282B8	data	src/seg2/tu_A80B0	ref	src/seg2/tu_A80B0
 801282C0	D_801282C0	data	src/seg2/tu_AC370	edge	
@@ -2923,12 +2938,12 @@ us_vram	name	section	tu	basis	referenced_by
 801286D0	D_801286D0	data	src/seg2/tu_BA020	ref	src/seg2/tu_8BA90 src/seg2/tu_A2C70 src/seg2/tu_A80B0 src/seg2/tu_BA020 src/seg2/tu_BA380 src/seg2/tu_BFF50 src/seg2/tu_C2F00 src/seg2/tu_CA860 src/seg3/tu_102110
 801286D4	D_801286D4	data	src/seg2/tu_BA020	ref	src/main/tu_7FE0 src/seg2/tu_BA020
 801286E0	D_801286E0	data	src/seg2/tu_CA860	ref	src/seg2/tu_90C10 src/seg2/tu_94AA0 src/seg2/tu_96EA0 src/seg2/tu_97030 src/seg2/tu_98F50 src/seg2/tu_A80B0 src/seg2/tu_BA380 src/seg2/tu_BFF50 src/seg2/tu_C2F00 src/seg2/tu_CA860 src/seg2/tu_DE2B0 src/seg3/tu_103CB0
-80128710	D_80128710	data	src/seg2/tu_CA860	ref	src/seg2/tu_8BA90 src/seg2/tu_8E850 src/seg2/tu_94AA0 src/seg2/tu_96EA0 src/seg2/tu_98090 src/seg2/tu_A2C70 src/seg2/tu_A80B0 src/seg2/tu_B8300 src/seg2/tu_BA380 src/seg2/tu_BCAA0 src/seg2/tu_BCFA0 src/seg2/tu_BD9A0 src/seg2/tu_BFF50 src/seg2/tu_C2F00 src/seg2/tu_CA860 src/seg2/tu_DBE20 src/seg2/tu_E3450 src/seg3/tu_102110
-80128720	D_80128720	data	src/seg2/tu_CA860	ref	src/seg2/tu_8F360 src/seg2/tu_8F7D0 src/seg2/tu_94AA0 src/seg2/tu_97030 src/seg2/tu_A1D70 src/seg2/tu_A2C70 src/seg2/tu_A80B0 src/seg2/tu_AC440 src/seg2/tu_BA380 src/seg2/tu_BD9A0 src/seg2/tu_C2F00 src/seg2/tu_CA860 src/seg3/tu_FF910
+80128710	D_80128710	data	src/seg2/tu_CA860	ref	src/seg2/tu_8BA90 src/seg2/tu_8E850 src/seg2/tu_94AA0 src/seg2/tu_96EA0 src/seg2/tu_98090 src/seg2/tu_A2C70 src/seg2/tu_A80B0 src/seg2/tu_B8300 src/seg2/tu_BA380 src/seg2/tu_BCAA0 src/seg2/tu_BCFA0 src/seg2/tu_BE2F0 src/seg2/tu_BFF50 src/seg2/tu_C2F00 src/seg2/tu_CA860 src/seg2/tu_DBE20 src/seg2/tu_E3450 src/seg3/tu_102110
+80128720	D_80128720	data	src/seg2/tu_CA860	ref	src/seg2/tu_8F360 src/seg2/tu_8F7D0 src/seg2/tu_94AA0 src/seg2/tu_97030 src/seg2/tu_A1D70 src/seg2/tu_A2C70 src/seg2/tu_A80B0 src/seg2/tu_AC440 src/seg2/tu_BA380 src/seg2/tu_BD9A0 src/seg2/tu_BE2F0 src/seg2/tu_C2F00 src/seg2/tu_CA860 src/seg3/tu_FF910
 80128740	D_80128740	data	src/seg2/tu_CA860	ref	src/seg2/tu_CA860
 80128FD0	D_80128FD0	data	src/seg2/tu_CA860	ref	src/seg2/tu_CA860
 80128FD4	D_80128FD4	data	src/seg2/tu_CA860	ref	src/seg2/tu_CA860
-80128FD8	D_80128FD8	data	src/seg2/tu_CA860	ref	src/main/tu_4C630 src/main/tu_4D370 src/main/tu_8EB0 src/seg2/tu_85BC0 src/seg2/tu_86D20 src/seg2/tu_97030 src/seg2/tu_98F50 src/seg2/tu_9CD20 src/seg2/tu_A2C70 src/seg2/tu_A80B0 src/seg2/tu_B2220 src/seg2/tu_B38C0 src/seg2/tu_B4920 src/seg2/tu_BA380 src/seg2/tu_BD9A0 src/seg2/tu_C2F00 src/seg2/tu_CA860 src/seg2/tu_CFE20 src/seg2/tu_D1840 src/seg2/tu_D5660 src/seg2/tu_D69F0 src/seg2/tu_D9020 src/seg2/tu_E1CC0
+80128FD8	D_80128FD8	data	src/seg2/tu_CA860	ref	src/main/tu_4C630 src/main/tu_4D370 src/main/tu_8EB0 src/seg2/tu_85BC0 src/seg2/tu_86D20 src/seg2/tu_97030 src/seg2/tu_98F50 src/seg2/tu_9CD20 src/seg2/tu_A2C70 src/seg2/tu_A80B0 src/seg2/tu_B2220 src/seg2/tu_B38C0 src/seg2/tu_B4920 src/seg2/tu_BA380 src/seg2/tu_BD9A0 src/seg2/tu_BE2F0 src/seg2/tu_C2F00 src/seg2/tu_CA860 src/seg2/tu_CFE20 src/seg2/tu_D1840 src/seg2/tu_D5660 src/seg2/tu_D69F0 src/seg2/tu_D9020 src/seg2/tu_E1CC0
 80128FDC	D_80128FDC	data	src/seg2/tu_CA860	ref	src/seg2/tu_CA860
 80128FE8	D_80128FE8	data	src/seg2/tu_CA860	ref	src/seg2/tu_CA860
 80128FF4	D_80128FF4	data	src/seg2/tu_CA860	ref	src/seg2/tu_CA860
@@ -2938,7 +2953,7 @@ us_vram	name	section	tu	basis	referenced_by
 80129030	D_80129030	data	src/seg2/tu_D5660	ref	src/seg2/tu_D5660
 80129040	D_80129040	data	src/seg2/tu_D6330	ref	src/seg2/tu_90C10 src/seg2/tu_98F50 src/seg2/tu_B4920 src/seg2/tu_BFF50 src/seg2/tu_C2F00 src/seg2/tu_CA860 src/seg2/tu_D0250 src/seg2/tu_D0BF0 src/seg2/tu_D6330 src/seg2/tu_D9020 src/seg2/tu_D9810
 80129050	D_80129050	data	src/seg2/tu_DB5B0	ref	src/seg2/tu_8F360 src/seg2/tu_DB5B0 src/seg2/tu_E0080
-80129060	D_80129060	data	src/seg2/tu_DBE20	ref	src/seg2/tu_9F7C0 src/seg2/tu_9FDA0 src/seg2/tu_A2C70 src/seg2/tu_A80B0 src/seg2/tu_AEDE0 src/seg2/tu_AFA30 src/seg2/tu_B00E0 src/seg2/tu_B1680 src/seg2/tu_B2220 src/seg2/tu_DBE20 src/seg2/tu_E27E0 src/seg3/tu_102110 src/seg3/tu_103130 src/seg3/tu_103CB0 src/seg3/tu_1049B0 src/seg3/tu_FE010 src/seg3/tu_FE470 src/seg3/tu_FE880 src/seg3/tu_FF430 src/seg3/tu_FF910
+80129060	D_80129060	data	src/seg2/tu_DBE20	ref	src/seg2/tu_9F7C0 src/seg2/tu_9FDA0 src/seg2/tu_A2C70 src/seg2/tu_A80B0 src/seg2/tu_AEDE0 src/seg2/tu_AFA30 src/seg2/tu_B13E0 src/seg2/tu_B1680 src/seg2/tu_B1CC0 src/seg2/tu_B2220 src/seg2/tu_DBE20 src/seg2/tu_E27E0 src/seg3/tu_102110 src/seg3/tu_103130 src/seg3/tu_103CB0 src/seg3/tu_1049B0 src/seg3/tu_FE010 src/seg3/tu_FE470 src/seg3/tu_FE880 src/seg3/tu_FF430 src/seg3/tu_FF910
 80129064	D_80129064	data	src/seg2/tu_DBE20	ref	src/seg2/tu_DBE20
 80129080	D_80129080	data	src/seg2/tu_DBE20	ref	src/seg2/tu_DBE20
 801291F4	D_801291F4	data	src/seg2/tu_DBE20	ref	src/seg2/tu_DBE20
@@ -3182,6 +3197,7 @@ us_vram	name	section	tu	basis	referenced_by
 8012AF28	D_8012AF28	rodata	src/seg3/tu_102110	ref	src/seg3/tu_102110
 8012B190	D_8012B190	rodata	src/seg3/tu_102110	ref	src/seg3/tu_102110
 8012B194	D_8012B194	rodata	src/seg3/tu_102110	ref	src/seg3/tu_102110
+8012B1A0	D_8012B1A0	rodata	src/seg3/tu_103130	edge	
 8012B450	D_8012B450	rodata	src/seg3/tu_103130	ref	src/seg3/tu_103130
 8012B454	D_8012B454	rodata	src/seg3/tu_103130	ref	src/seg3/tu_103130
 8012B460	D_8012B460	rodata	src/seg3/tu_103130	ref	src/seg3/tu_103130
@@ -3489,13 +3505,13 @@ us_vram	name	section	tu	basis	referenced_by
 8012C898	D_8012C898	rodata	src/seg3/tu_108210	ref	src/seg3/tu_108210
 8012C8D0	D_8012C8D0	rodata	src/seg3/tu_108580	ref	src/seg3/tu_108580
 8012C8D8	jtbl_8012C8D8	rodata	src/seg3/tu_108580	ref	src/seg3/tu_108580
-8012C920	D_8012C920	rodata	src/seg3/tu_108960	ref	src/seg3/tu_108960
+8012C920	D_8012C920	rodata	src/seg3/tu_108580	slots	src/seg3/tu_108B60
 8012C960	D_8012C960	rodata	src/seg3/tu_108960	ref	src/seg3/tu_108960
-8012C9A0	D_8012C9A0	rodata	src/seg3/tu_108960	ref	src/seg3/tu_108960
-8012C9A8	D_8012C9A8	rodata	src/seg3/tu_108960	ref	src/seg3/tu_108960
-8012C9E0	D_8012C9E0	rodata	src/seg3/tu_108960	ref	src/seg3/tu_108960
-8012C9E8	jtbl_8012C9E8	rodata	src/seg3/tu_108960	ref	src/seg3/tu_108960
-8012CA34	D_8012CA34	rodata	src/seg3/tu_108960	ref	src/seg3/tu_108960
+8012C9A0	D_8012C9A0	rodata	src/seg3/tu_108B60	ref	src/seg3/tu_108B60
+8012C9A8	D_8012C9A8	rodata	src/seg3/tu_108B60	ref	src/seg3/tu_108B60
+8012C9E0	D_8012C9E0	rodata	src/seg3/tu_108B60	ref	src/seg3/tu_108B60
+8012C9E8	jtbl_8012C9E8	rodata	src/seg3/tu_108B60	ref	src/seg3/tu_108B60
+8012CA34	D_8012CA34	rodata	src/seg3/tu_108B60	ref	src/seg3/tu_108B60
 8012CA40	D_8012CA40	rodata	src/seg3/tu_10A650	ref	src/seg3/tu_10A650
 8012CA44	D_8012CA44	rodata	src/seg3/tu_10A650	ref	src/seg3/tu_10A650
 8012CA50	D_8012CA50	rodata	src/seg3/tu_10A650	ref	src/seg3/tu_10A650
@@ -3534,7 +3550,7 @@ us_vram	name	section	tu	basis	referenced_by
 8012CE90	D_8012CE90	rodata	src/seg3/tu_10B520	ref	src/seg3/tu_10B520
 8012CF40	D_8012CF40	rodata	src/seg3/tu_10B520	ref	src/seg3/tu_10B520
 8012CFF8	D_8012CFF8	rodata	src/seg3/tu_10B520	ref	src/seg3/tu_10B520
-8012D000	D_8012D000	rodata	src/seg3/tu_10B520	ref	src/seg3/tu_10B520
+8012D000	D_8012D000	rodata	src/seg3/tu_10F9E0	ref	src/seg3/tu_10F9E0
 8012D010	D_8012D010	rodata	src/seg3/tu_10FA40	ref	src/seg3/tu_10FA40
 8012D014	D_8012D014	rodata	src/seg3/tu_10FA40	ref	src/seg3/tu_10FA40
 8012D020	D_8012D020	rodata	src/seg3/tu_10FA40	ref	src/seg3/tu_10FA40
@@ -3557,7 +3573,7 @@ us_vram	name	section	tu	basis	referenced_by
 801482A0	D_801482A0	data	src/seg3/tu_1049B0	ref	src/seg3/tu_1049B0
 801482A4	D_801482A4	data	src/seg3/tu_1049B0	ref	src/seg3/tu_1049B0
 80148320	D_80148320	data	src/seg3/tu_1077B0	ref	src/seg3/tu_1077B0
-80148330	D_80148330	data	src/seg3/tu_108960	ref	src/seg3/tu_108960
+80148330	D_80148330	data	src/seg3/tu_108B60	ref	src/seg3/tu_108B60
 80148340	D_80148340	data	src/seg3/tu_10A650	ref	src/seg3/tu_10A650
 80148350	D_80148350	data	src/seg3/tu_10B520	ref	src/main/tu_3C030 src/seg3/tu_10B520
 80148360	D_80148360	data	src/seg3/tu_10FA40	ref	src/seg3/tu_10FA40

@@ -7,4 +7,4 @@ no | func_801020A4 | 801020A4 | 0xB8 | - | - | tbl:D_800B9528 | - | tu_BFF50 | 2
 no | func_8010215C | 8010215C | 0x24 | - | - | tbl:D_800B9528 | - | tu_C2F00 | 1 | - | - | -
 ro-no ro:shared D_800B9528 da:- | func_80102180 | 80102180 | 0x34 | - | - | tu_BA380:1 | - | tu_C2F00 | 1 | - | - | -
 no | func_801021B4 | 801021B4 | 0x1C | - | - | tbl:D_800B9528 | - | tu_C2F00 | 0 | - | - | 11: tu_984C0 tu_AFA30 tu_BD780 tu_C2E50 tu_CA5E0 tu_CA700
-open+ ro:ok da:- | func_801021D0 | 801021D0 | 0x30 | - | - | tbl:D_800B9528 | - | tu_C2F00 | 1 | - | - | -
+ro-no ro:shared D_800B9528 da:- | func_801021D0 | 801021D0 | 0x30 | - | - | tbl:D_800B9528 | - | tu_C2F00 | 1 | - | - | -

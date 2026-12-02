@@ -11,20 +11,20 @@ open+ ro:ok da:- | func_80135EA0 | 80135EA0 | 0x38 | - | func_80135CE0 | - | - |
 no | func_80135ED8 | 80135ED8 | 0x8 | - | - | tbl:D_80129F60 tbl:D_8012A7B8 tbl:D_8012C538 | - | - | 0 | - | - | -
 open+ ro:ok da:- | func_80135EE0 | 80135EE0 | 0x8 | - | - | tbl:D_80129F60 | - | - | 0 | - | - | -
 no | func_80135EE8 | 80135EE8 | 0x38 | - | - | tbl:D_80129F60 tu_107570:1 tu_FF430:1 | - | - | 0 | - | - | -
-open+ ro:ok da:- | func_80135F20 | 80135F20 | 0x24 | - | - | tbl:D_80129F60 tu_107570:1 tu_FF430:1 | - | tu_AFA30 | 1 | - | - | -
+ro-no ro:shared D_80129F60 da:- | func_80135F20 | 80135F20 | 0x24 | - | - | tbl:D_80129F60 tu_107570:1 tu_FF430:1 | - | tu_AFA30 | 1 | - | - | -
 no | func_80135F44 | 80135F44 | 0x44 | - | - | tu_107570:1 tu_FF430:1 | - | tu_AFA30 | 1 | - | - | -
 no | func_80135F88 | 80135F88 | 0x1C | - | - | tbl:D_80129F60 tu_107570:1 tu_FF430:1 | - | tu_AFA30 | 0 | - | - | 12: tu_102110 tu_103130 tu_103CB0 tu_1049B0 tu_9F5C0 tu_9F7C0
 no | func_80135FA4 | 80135FA4 | 0x4C | - | - | tbl:D_80129F60 tu_107570:1 tu_FF430:1 | func_80135CE0 | - | 0 | - | - | -
-ro-no ro:align da:- | func_80135FF0 | 80135FF0 | 0x44 | - | - | tbl:D_80129F60 tu_107570:1 tu_FF430:1 | - | tu_AFA30 | 0 | - | - | -
+ro-no ro:shared D_80129F60 da:- | func_80135FF0 | 80135FF0 | 0x44 | - | - | tbl:D_80129F60 tu_107570:1 tu_FF430:1 | - | tu_AFA30 | 0 | - | - | -
 no | func_80136034 | 80136034 | 0x90 | - | - | tbl:D_80129F60 tu_107570:1 tu_FF430:1 | - | tu_AFA30 tu_DBE20 | 3 | -; shared 1 | - | -
 no | func_801360C4 | 801360C4 | 0xC | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_801360D0 | 801360D0 | 0x8 | - | - | tbl:D_80129F60 tbl:D_8012A7B8 tbl:D_8012C538 | - | - | 0 | - | - | -
+ro-no ro:shared D_80129F60 da:- | func_801360D0 | 801360D0 | 0x8 | - | - | tbl:D_80129F60 tbl:D_8012A7B8 tbl:D_8012C538 | - | - | 0 | - | - | -
 no | func_801360D8 | 801360D8 | 0x8 | - | - | tbl:D_80129F60 tbl:D_8012A7B8 tbl:D_8012C538 | - | - | 0 | - | - | -
-open ro:- da:- | func_801360E0 | 801360E0 | 0x8 | - | - | tbl:D_80129F60 tbl:D_8012A7B8 tbl:D_8012C538 | - | - | 0 | - | - | -
+ro-no ro:shared D_80129F60 da:- | func_801360E0 | 801360E0 | 0x8 | - | - | tbl:D_80129F60 tbl:D_8012A7B8 tbl:D_8012C538 | - | - | 0 | - | - | -
 no | func_801360E8 | 801360E8 | 0x8 | - | - | tbl:D_80129F60 tbl:D_8012A7B8 tbl:D_8012C538 | - | - | 0 | - | - | -
-open ro:- da:- | func_801360F0 | 801360F0 | 0x8 | - | - | tbl:D_80129F60 tbl:D_8012A7B8 | - | - | 0 | - | - | -
+ro-no ro:shared D_80129F60 da:- | func_801360F0 | 801360F0 | 0x8 | - | - | tbl:D_80129F60 tbl:D_8012A7B8 | - | - | 0 | - | - | -
 no | func_801360F8 | 801360F8 | 0x8 | - | - | tbl:D_80129F60 | - | - | 0 | - | - | -
-open ro:- da:- | func_80136100 | 80136100 | 0x8 | - | - | tbl:D_80129F60 tbl:D_8012A7B8 | - | - | 0 | - | - | -
+ro-no ro:shared D_80129F60 da:- | func_80136100 | 80136100 | 0x8 | - | - | tbl:D_80129F60 tbl:D_8012A7B8 | - | - | 0 | - | - | -
 no | func_80136108 | 80136108 | 0x8 | - | - | tbl:D_80129F60 | - | - | 0 | - | - | -
 open ro:- da:- | func_80136110 | 80136110 | 0x8 | - | - | tbl:D_80129F60 tbl:D_8012C538 | - | - | 0 | - | - | -
 no | func_80136118 | 80136118 | 0x8 | - | - | tbl:D_80129F60 tbl:D_8012C538 | - | - | 0 | - | - | -

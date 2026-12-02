@@ -7,7 +7,7 @@ no | func_8002C778 | 8002C778 | 0x344 | - | - | tbl:D_80002A08 | - | tu_2C6A0 | 
 no | func_8002CABC | 8002CABC | 0x21C | - | - | tbl:D_80002A08 | - | tu_318E0 | 0 | - | - | -
 no | func_8002CCD8 | 8002CCD8 | 0xA0 | - | - | tbl:D_80002A08 | - | tu_2C6A0 | 0 | - | - | -
 no | func_8002CD78 | 8002CD78 | 0x148 | - | - | tbl:D_80002A08 | - | - | 0 | - | - | -
-ro-no ro:align da:- | func_8002CEC0 | 8002CEC0 | 0x20 | - | - | tbl:D_80002A08 | - | - | 0 | - | - | -
-ro-no ro:align da:- | func_8002CEE0 | 8002CEE0 | 0xA0 | - | func_8002CF80 | tbl:D_80002A08 | - | _op_vdel tu_18120 | 0 | - | - | -
-ro-no ro:align da:- | func_8002CF80 | 8002CF80 | 0x48 | - | - | tbl:D_80002A08 | func_8002CEE0 | tu_18120 | 1 | - | - | -
+ro-no ro:shared D_80002A08 da:- | func_8002CEC0 | 8002CEC0 | 0x20 | - | - | tbl:D_80002A08 | - | - | 0 | - | - | -
+ro-no ro:shared D_80002A08 da:- | func_8002CEE0 | 8002CEE0 | 0xA0 | - | func_8002CF80 | tbl:D_80002A08 | - | _op_vdel tu_18120 | 0 | - | - | -
+ro-no ro:shared D_80002A08 da:- | func_8002CF80 | 8002CF80 | 0x48 | - | - | tbl:D_80002A08 | func_8002CEE0 | tu_18120 | 1 | - | - | -
 no | func_8002CFC8 | 8002CFC8 | 0x44 | - | - | tu_2CD50:1 tu_39890:1 | - | tu_18120 | 1 | - | - | -

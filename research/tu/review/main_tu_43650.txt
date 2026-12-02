@@ -13,7 +13,7 @@ no | func_80042E9C | 80042E9C | 0x94 | - | - | tbl:D_80004668 | - | tu_4BF70 | 0
 ro-no ro:shared D_80004660 da:shared D_80076380 | func_80042F30 | 80042F30 | 0x9C | - | func_800430F0 | tbl:D_80004668 | - | _op_vdel | 0 | D_80076380 | - | -
 no | func_80042FCC | 80042FCC | 0xFC | - | - | tbl:D_80004668 | - | _op_vnew libc tu_4BF70 | 1 | D_80076380 | - | -
 no | func_800430C8 | 800430C8 | 0x28 | - | func_80043140 | - | - | - | 0 | D_80076380 | - | -
-ro-no ro:align da:shared D_80076380 | func_800430F0 | 800430F0 | 0x50 | - | - | - | func_80042F30 | tu_4BF70 | 1 | - | - | -
+ro-no ro:shared D_80004668 da:shared D_80076380 | func_800430F0 | 800430F0 | 0x50 | - | - | - | func_80042F30 | tu_4BF70 | 1 | - | - | -
 ro-no ro:shared D_80004668 da:shared D_80076380 | func_80043140 | 80043140 | 0x34 | - | - | - | func_800430C8 | - | 1 | - | - | -
 no | func_80043174 | 80043174 | 0xC | - | - | - | - | - | 0 | D_80076380 | - | -
 open ro:- da:- | func_80043180 | 80043180 | 0x8 | - | - | - | - | - | 0 | - | - | -

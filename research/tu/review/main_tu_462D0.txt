@@ -4,15 +4,15 @@
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | func_800456D0 | 800456D0 | 0x8 | - | - | tbl:D_800048D0 | - | - | 0 | - | - | -
 no | func_800456D8 | 800456D8 | 0x8 | - | - | tbl:D_800048D0 | - | - | 0 | - | - | -
-open ro:- da:- | func_800456E0 | 800456E0 | 0x8 | - | - | tbl:D_800048D0 | - | - | 0 | - | - | -
+ro-no ro:shared D_800048D0 da:- | func_800456E0 | 800456E0 | 0x8 | - | - | tbl:D_800048D0 | - | - | 0 | - | - | -
 no | func_800456E8 | 800456E8 | 0x8 | - | - | tbl:D_800048D0 | - | - | 0 | - | - | -
-open ro:- da:- | func_800456F0 | 800456F0 | 0x30 | - | - | tbl:D_800048D0 tu_4A000:1 | - | tu_4BF70 | 1 | - | - | -
+ro-no ro:shared D_800048D0 da:- | func_800456F0 | 800456F0 | 0x30 | - | - | tbl:D_800048D0 tu_4A000:1 | - | tu_4BF70 | 1 | - | - | -
 ro-no ro:shared D_800048D0 da:- | func_80045720 | 80045720 | 0x1C | - | - | tu_4A000:1 | - | - | 1 | - | - | -
 no | func_8004573C | 8004573C | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | func_80045744 | 80045744 | 0xC | - | - | - | - | - | 0 | - | - | 17: player tu_10FA40 tu_16970 tu_17440 tu_21B40 tu_27750
 open ro:- da:- | func_80045750 | 80045750 | 0xC | - | - | - | - | - | 0 | - | - | 12: tu_10FA40 tu_16970 tu_17440 tu_17880 tu_21B40 tu_3D5E0
 no | func_8004575C | 8004575C | 0xC | - | - | - | - | - | 0 | - | - | -
-no | func_80045768 | 80045768 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_4C060 tu_4D0D0 tu_4E3C0 tu_4E790 tu_885D0
+no | func_80045768 | 80045768 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_4C370 tu_4D0D0 tu_4E3C0 tu_4E790 tu_885D0
 no | func_80045774 | 80045774 | 0xC | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | func_80045780 | 80045780 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | func_8004578C | 8004578C | 0xC | - | - | - | - | - | 0 | - | - | -

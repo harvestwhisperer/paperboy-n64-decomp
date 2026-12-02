@@ -28,13 +28,13 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800DC518	func_800DC518	16	0	0	align	ok	1	0		no
 800DC528	func_800DC528	44	0	0	align	ok	0	0		no
 800DC554	func_800DC554	108	0	0	align	ok	0	0		no
-800DC5C0	func_800DC5C0	900	1	1	align	ok	11	1		ro-no
-800DC944	func_800DC944	292	0	0	order	order	4	0		no
-800DCA68	func_800DCA68	1132	0	1	order	order	3	0		no
-800DCED4	func_800DCED4	284	0	0	order	order	0	1		no
-800DCFF0	func_800DCFF0	720	1	0	order	shared D_80128030	5	3		no
-800DD2C0	func_800DD2C0	1020	1	0	order	order	6	1		no
-800DD6BC	func_800DD6BC	256	0	0	shared D_800B68D0	order	0	0		no
+800DC5C0	func_800DC5C0	900	1	1	align	ok	12	1		ro-no
+800DC944	func_800DC944	292	0	0	shared D_800B6950	order	4	0		no
+800DCA68	func_800DCA68	1132	0	1	shared D_800B6950	order	3	0		no
+800DCED4	func_800DCED4	284	0	0	shared D_800B6950	order	0	1		no
+800DCFF0	func_800DCFF0	720	1	0	shared D_800B6950	shared D_80128030	5	3		no
+800DD2C0	func_800DD2C0	1020	1	0	shared D_800B6950	order	6	1		no
+800DD6BC	func_800DD6BC	256	0	0	shared D_800B68D0	order	1	0		no
 800DD7BC	func_800DD7BC	284	0	0	shared D_800B68D0	order	0	6		no
 800DD8D8	func_800DD8D8	972	0	1	shared D_800B68D0	shared D_80128014	1	0		no
 800DDCA4	func_800DDCA4	356	0	1	shared D_800B68D0	shared D_80128014	1	0		no
@@ -47,48 +47,48 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800DE5AC	func_800DE5AC	208	0	0	shared D_800B6590	shared D_80128014	1	0		no
 800DE67C	func_800DE67C	48	0	0	shared D_800B68D0	shared D_80128014	1	0		no
 800DE6AC	func_800DE6AC	60	0	0	shared D_800B68D0	shared D_80128014	1	0		no
-800DE6E8	func_800DE6E8	144	0	0	align	shared D_80128014	0	0		no
-800DE778	func_800DE778	40	0	0	align	shared D_80128014	0	0		no
-800DE7A0	func_800DE7A0	32	1	0	align	shared D_80128014	0	0		no
-800DE7C0	func_800DE7C0	32	1	0	align	shared D_80128014	0	0		no
-800DE7E0	func_800DE7E0	60	1	0	align	shared D_80128014	0	0		no
-800DE81C	func_800DE81C	92	0	0	align	shared D_80128014	0	0		no
-800DE878	func_800DE878	124	0	0	align	shared D_80128014	0	0		no
-800DE8F4	func_800DE8F4	60	0	1	align	shared D_80128014	0	0		no
-800DE930	func_800DE930	208	1	0	align	shared D_80128014	0	0		no
-800DEA00	func_800DEA00	152	1	0	align	shared D_80128014	0	1		no
-800DEA98	func_800DEA98	152	0	0	align	shared D_80128014	0	1		no
-800DEB30	func_800DEB30	148	1	0	align	shared D_80128014	0	1		no
-800DEBC4	func_800DEBC4	152	0	1	align	shared D_80128014	0	1		no
-800DEC5C	func_800DEC5C	148	0	0	align	shared D_80128014	0	1		no
-800DECF0	func_800DECF0	148	1	0	align	shared D_80128014	0	1		no
-800DED84	func_800DED84	184	0	1	align	-	0	0		no
-800DEE3C	func_800DEE3C	32	0	0	align	-	0	0		no
-800DEE5C	func_800DEE5C	108	0	0	align	-	0	0		no
-800DEEC8	func_800DEEC8	108	0	0	align	-	0	0		no
-800DEF34	func_800DEF34	28	0	1	align	-	0	0		no
-800DEF50	func_800DEF50	208	1	0	align	-	0	0		no
-800DF020	func_800DF020	184	1	0	align	-	0	0		no
-800DF0D8	func_800DF0D8	92	0	0	align	-	0	0		no
-800DF134	func_800DF134	92	0	1	align	-	0	0		no
-800DF190	func_800DF190	140	1	0	align	-	0	0		no
-800DF21C	func_800DF21C	64	0	0	align	-	0	0		no
-800DF25C	func_800DF25C	136	0	0	align	-	0	0		no
-800DF2E4	func_800DF2E4	136	0	1	align	-	0	0		no
-800DF36C	func_800DF36C	136	0	0	align	-	0	0		no
-800DF3F4	func_800DF3F4	136	0	1	align	-	0	0		no
-800DF47C	func_800DF47C	136	0	0	align	-	0	0		no
-800DF504	func_800DF504	136	0	1	align	-	0	0		no
-800DF58C	func_800DF58C	136	0	0	align	-	0	0		no
-800DF614	func_800DF614	136	0	1	align	-	0	0		no
-800DF69C	func_800DF69C	136	0	0	align	-	0	0		no
-800DF724	func_800DF724	136	0	1	align	-	0	0		no
-800DF7AC	func_800DF7AC	136	0	0	align	-	0	0		no
-800DF834	func_800DF834	136	0	1	align	-	0	0		no
-800DF8BC	func_800DF8BC	136	0	0	align	-	0	0		no
-800DF944	func_800DF944	132	0	1	align	-	0	0		no
-800DF9C8	func_800DF9C8	120	0	0	align	-	0	0		no
-800DFA40	func_800DFA40	44	1	0	align	-	1	0		no
+800DE6E8	func_800DE6E8	144	0	0	shared D_800B6950	shared D_80128014	1	0		no
+800DE778	func_800DE778	40	0	0	shared D_800B6950	shared D_80128014	0	0		no
+800DE7A0	func_800DE7A0	32	1	0	shared D_800B6950	shared D_80128014	0	0		no
+800DE7C0	func_800DE7C0	32	1	0	shared D_800B6950	shared D_80128014	0	0		no
+800DE7E0	func_800DE7E0	60	1	0	shared D_800B6950	shared D_80128014	0	0		no
+800DE81C	func_800DE81C	92	0	0	shared D_800B6950	shared D_80128014	0	0		no
+800DE878	func_800DE878	124	0	0	shared D_800B6950	shared D_80128014	0	0		no
+800DE8F4	func_800DE8F4	60	0	1	shared D_800B6950	shared D_80128014	0	0		no
+800DE930	func_800DE930	208	1	0	shared D_800B6950	shared D_80128014	0	0		no
+800DEA00	func_800DEA00	152	1	0	shared D_800B6950	shared D_80128014	0	1		no
+800DEA98	func_800DEA98	152	0	0	shared D_800B6950	shared D_80128014	0	1		no
+800DEB30	func_800DEB30	148	1	0	shared D_800B6950	shared D_80128014	0	1		no
+800DEBC4	func_800DEBC4	152	0	1	shared D_800B6950	shared D_80128014	0	1		no
+800DEC5C	func_800DEC5C	148	0	0	shared D_800B6950	shared D_80128014	0	1		no
+800DECF0	func_800DECF0	148	1	0	shared D_800B6950	shared D_80128014	0	1		no
+800DED84	func_800DED84	184	0	1	shared D_800B6950	-	0	0		no
+800DEE3C	func_800DEE3C	32	0	0	shared D_800B6950	-	0	0		no
+800DEE5C	func_800DEE5C	108	0	0	shared D_800B6950	-	0	0		no
+800DEEC8	func_800DEEC8	108	0	0	shared D_800B6950	-	0	0		no
+800DEF34	func_800DEF34	28	0	1	shared D_800B6950	-	0	0		no
+800DEF50	func_800DEF50	208	1	0	shared D_800B6950	-	0	0		no
+800DF020	func_800DF020	184	1	0	shared D_800B6950	-	0	0		no
+800DF0D8	func_800DF0D8	92	0	0	shared D_800B6950	-	0	0		no
+800DF134	func_800DF134	92	0	1	shared D_800B6950	-	0	0		no
+800DF190	func_800DF190	140	1	0	shared D_800B6950	-	0	0		no
+800DF21C	func_800DF21C	64	0	0	shared D_800B6950	-	0	0		no
+800DF25C	func_800DF25C	136	0	0	shared D_800B6950	-	0	0		no
+800DF2E4	func_800DF2E4	136	0	1	shared D_800B6950	-	0	0		no
+800DF36C	func_800DF36C	136	0	0	shared D_800B6950	-	0	0		no
+800DF3F4	func_800DF3F4	136	0	1	shared D_800B6950	-	0	0		no
+800DF47C	func_800DF47C	136	0	0	shared D_800B6950	-	0	0		no
+800DF504	func_800DF504	136	0	1	shared D_800B6950	-	0	0		no
+800DF58C	func_800DF58C	136	0	0	shared D_800B6950	-	0	0		no
+800DF614	func_800DF614	136	0	1	shared D_800B6950	-	0	0		no
+800DF69C	func_800DF69C	136	0	0	shared D_800B6950	-	0	0		no
+800DF724	func_800DF724	136	0	1	shared D_800B6950	-	0	0		no
+800DF7AC	func_800DF7AC	136	0	0	shared D_800B6950	-	0	0		no
+800DF834	func_800DF834	136	0	1	shared D_800B6950	-	0	0		no
+800DF8BC	func_800DF8BC	136	0	0	shared D_800B6950	-	0	0		no
+800DF944	func_800DF944	132	0	1	shared D_800B6950	-	0	0		no
+800DF9C8	func_800DF9C8	120	0	0	shared D_800B6950	-	0	0		no
+800DFA40	func_800DFA40	44	1	0	shared D_800B6950	-	1	0		no
 800DFA6C	func_800DFA6C	112	0	0	shared D_800B6950	-	1	0		no
 800DFADC	func_800DFADC	8	0	1	-	-	0	0		no
 800DFAE4	func_800DFAE4	12	0	0	-	-	0	0		no

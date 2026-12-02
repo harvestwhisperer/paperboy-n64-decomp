@@ -1,23 +1,23 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80102480	func_80102480	540					6	0		start
 8010269C	func_8010269C	364	0	0	order	-	2	2		no
-80102808	func_80102808	1064	0	0	order	align	6	0		no
-80102C30	func_80102C30	1488	1	1	order	align	14	0		ro-no
+80102808	func_80102808	1064	0	0	order	align	7	0		no
+80102C30	func_80102C30	1488	1	1	shared D_800BA688	align	15	0		ro-no
 80103200	func_80103200	348	1	1	shared D_800BA418	align	0	0		ro-no
 8010335C	func_8010335C	288	0	0	shared D_800BA418	align	0	0		no
 8010347C	func_8010347C	288	0	0	shared D_800BA418	align	1	0		no
-8010359C	func_8010359C	1400	0	0	shared D_800BA418	align	6	0		no
-80103B14	func_80103B14	2644	0	0	shared D_800BA418	align	6	4		no
+8010359C	func_8010359C	1400	0	0	shared D_800BA418	align	7	0		no
+80103B14	func_80103B14	2644	0	0	shared D_800BA418	align	7	4		no
 80104568	func_80104568	476	0	0	shared D_800BA418	order	2	0		no
 80104744	func_80104744	600	0	0	shared D_800BA418	order	6	0		no
-8010499C	func_8010499C	524	0	0	shared D_800BA418	order	2	0		no
-80104BA8	func_80104BA8	2724	0	0	shared D_800BA418	order	27	0		no
-8010564C	func_8010564C	556	0	0	shared D_800BA384	order	17	0		no
+8010499C	func_8010499C	524	0	0	shared D_800BA418	order	3	0		no
+80104BA8	func_80104BA8	2724	0	0	shared D_800BA418	order	28	0		no
+8010564C	func_8010564C	556	0	0	shared D_800BA384	order	18	0		no
 80105878	func_80105878	428	0	0	shared D_800BA384	order	1	1		no
 80105A24	func_80105A24	204	0	0	shared D_800BA384	-	1	0		no
 80105AF0	func_80105AF0	308	1	1	shared D_800BA384	-	1	0		ro-no
-80105C24	func_80105C24	204	0	0	shared D_800BA384	-	0	0		no
-80105CF0	func_80105CF0	88	1	1	shared D_800BA384	-	1	0		ro-no
+80105C24	func_80105C24	204	0	0	shared D_800BA384	-	1	0		no
+80105CF0	func_80105CF0	88	1	1	shared D_800BA384	-	2	0		ro-no
 80105D48	func_80105D48	60	0	0	shared D_800BA384	-	0	0		no
 80105D84	func_80105D84	160	0	0	shared D_800BA384	-	0	0		no
 80105E24	func_80105E24	80	0	0	shared D_800BA384	-	0	0		no
@@ -29,12 +29,12 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80105FE4	func_80105FE4	92	0	0	shared D_800BA384	-	1	0		no
 80106040	func_80106040	88	1	1	shared D_800BA384	-	0	0		ro-no
 80106098	func_80106098	92	0	0	shared D_800BA384	-	0	0		no
-801060F4	func_801060F4	28	0	0	shared D_800BA384	-	0	0		no
+801060F4	func_801060F4	28	0	0	shared D_800BA384	-	1	0		no
 80106110	func_80106110	48	1	1	shared D_800BA384	-	0	0		ro-no
 80106140	func_80106140	84	1	1	shared D_800BA384	-	0	0		ro-no
 80106194	func_80106194	140	0	0	shared D_800BA384	-	0	0		no
-80106220	func_80106220	36	1	1	shared D_800BA384	-	0	0		ro-no
-80106244	func_80106244	36	0	0	shared D_800BA384	-	0	0		no
+80106220	func_80106220	36	1	1	shared D_800BA384	-	1	0		ro-no
+80106244	func_80106244	36	0	0	shared D_800BA384	-	1	0		no
 80106268	func_80106268	96	0	0	shared D_800BA384	-	0	0		no
 801062C8	func_801062C8	156	0	0	shared D_800BA384	-	0	0		no
 80106364	func_80106364	96	0	0	shared D_800BA384	-	0	0		no
@@ -55,7 +55,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80106A4C	func_80106A4C	96	0	0	shared D_800BA384	-	0	0		no
 80106AAC	func_80106AAC	64	0	0	shared D_800BA384	-	0	0		no
 80106AEC	func_80106AEC	52	0	0	shared D_800BA384	-	1	0		no
-80106B20	func_80106B20	116	1	1	shared D_800BA384	-	0	0		ro-no
+80106B20	func_80106B20	116	1	1	shared D_800BA384	-	1	0		ro-no
 80106B94	func_80106B94	224	0	0	shared D_800BA384	-	0	0		no
 80106C74	func_80106C74	148	0	0	shared D_800BA384	-	2	0		no
 80106D08	func_80106D08	60	0	0	shared D_800BA384	-	0	0		no
@@ -90,9 +90,9 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8010732C	func_8010732C	48	0	0	shared D_800BA384	-	0	0		no
 8010735C	func_8010735C	168	0	0	shared D_800BA384	-	0	0		no
 80107404	func_80107404	44	0	0	shared D_800BA384	-	1	0		no
-80107430	func_80107430	76	1	1	shared D_800BA384	-	0	0		ro-no
-8010747C	func_8010747C	32	0	0	shared D_800BA384	-	0	0		no
-8010749C	func_8010749C	100	0	0	shared D_800BA384	-	0	0		no
+80107430	func_80107430	76	1	1	shared D_800BA384	-	1	0		ro-no
+8010747C	func_8010747C	32	0	0	shared D_800BA384	-	1	0		no
+8010749C	func_8010749C	100	0	0	shared D_800BA384	-	1	0		no
 80107500	func_80107500	164	1	1	shared D_800BA384	-	2	0		ro-no
 801075A4	func_801075A4	48	0	0	align	-	1	0		no
 801075D4	func_801075D4	48	0	0	-	-	0	0		no

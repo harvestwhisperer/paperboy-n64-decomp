@@ -8,7 +8,7 @@
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | func_800073E0 | 800073E0 | 0x14C | - | - | tu_4A000:1 | - | - | 0 | - | - | -
 no | func_8000752C | 8000752C | 0x134 | - | - | tu_4A000:2 | - | libc | 0 | - | - | -
-open ro:- da:- | func_80007660 | 80007660 | 0x238 | - | func_800078DC | - | - | tu_2C6A0 tu_2C9A0 tu_318E0 tu_3BEB0 tu_3DE40 tu_3EE50 tu_43DD0 tu_4B7D0 tu_4BF70 | 0 | D_8006AAD0 D_8006AAD4 D_8006AAD8 D_8006AADC D_8006AAE0 D_8006AAEC D_8006AAF8; shared 6 | - | -
+open ro:- da:- | func_80007660 | 80007660 | 0x238 | - | func_800078DC | - | - | tu_2C6A0 tu_2C9A0 tu_318E0 tu_3BEB0 tu_3DE40 tu_3E8E0 tu_3EE50 tu_43DD0 tu_455F0 tu_4B7D0 tu_4BF70 | 0 | D_8006AAD0 D_8006AAD4 D_8006AAD8 D_8006AADC D_8006AAE0 D_8006AAEC D_8006AAF8; shared 6 | - | -
 no | func_80007898 | 80007898 | 0x20 | - | - | - | func_80008040 | - | 0 | -; shared 1 | ctor | -
 no | func_800078B8 | 800078B8 | 0x24 | - | - | - | func_80007FE0 | - | 0 | -; shared 1 | dtor | -
 no | func_800078DC | 800078DC | 0x184 | - | - | - | func_80007660 func_80007EC4 func_80007F10 func_80007F54 | sprintf | 11: Invalid error condition || General error occurred || Invalid parameter detected || Invalid value detected || Out of memory error occured || Critical resource busy | D_80079360; shared 1 | - | -

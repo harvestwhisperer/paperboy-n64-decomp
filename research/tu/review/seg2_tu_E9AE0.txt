@@ -5,11 +5,11 @@
 # table D_800BD150 (tu_E9AE0, 11 ptrs): func_801220EC func_80122000 func_80121FF8 func_80121FF0 func_80121700 func_8012204C func_80121F68  + elsewhere tu_109C0:3 tu_25690:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | func_80121700 | 80121700 | 0x750 | - | - | tbl:D_80002BC8 tbl:D_800BD150 | func_80121E50 | libc tu_21B40 tu_25690 tu_25B30 tu_40D10 tu_46B40 tu_4BF70 | 7: .mdb | - | - | -
-open+ ro:ok da:- | func_80121E50 | 80121E50 | 0x118 | - | func_80121700 func_8012204C | tu_2F430:1 | - | tu_21B40 | 0 | - | - | -
+ro-no ro:shared D_800BD0A0 da:- | func_80121E50 | 80121E50 | 0x118 | - | func_80121700 func_8012204C | tu_2F430:1 | - | tu_21B40 | 0 | - | - | -
 no | func_80121F68 | 80121F68 | 0x88 | - | - | tbl:D_80002BC8 tbl:D_800BD150 | - | tu_25690 tu_25B30 | 0 | - | - | -
-open+ ro:ok da:- | func_80121FF0 | 80121FF0 | 0x8 | - | - | tbl:D_800BD150 | - | - | 0 | - | - | -
+ro-no ro:shared D_800BD0A0 da:- | func_80121FF0 | 80121FF0 | 0x8 | - | - | tbl:D_800BD150 | - | - | 0 | - | - | -
 no | func_80121FF8 | 80121FF8 | 0x8 | - | - | tbl:D_800BD150 | - | - | 0 | - | - | -
-open+ ro:ok da:- | func_80122000 | 80122000 | 0x4C | - | func_801220EC | tbl:D_800BD150 tu_2F430:1 | - | tu_25690 tu_25B30 | 0 | - | - | -
+ro-no ro:shared D_800BD0A0 da:- | func_80122000 | 80122000 | 0x4C | - | func_801220EC | tbl:D_800BD150 tu_2F430:1 | - | tu_25690 tu_25B30 | 0 | - | - | -
 no | func_8012204C | 8012204C | 0xA0 | - | - | tbl:D_80002BC8 tbl:D_800BD150 | func_80121E50 | tu_25690 tu_25B30 | 0 | - | - | -
 no | func_801220EC | 801220EC | 0x48 | - | - | tbl:D_800BD150 tu_2F430:1 | func_80122000 | tu_25690 | 1 | - | - | -
 no | func_80122134 | 80122134 | 0x44 | - | - | tu_2F430:1 | - | tu_25690 | 1 | - | - | -

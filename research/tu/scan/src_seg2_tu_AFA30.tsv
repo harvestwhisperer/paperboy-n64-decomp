@@ -15,10 +15,10 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800E7A40	func_800E7A40	32	1	1	order	-	0	0		ro-no
 800E7A60	func_800E7A60	36	1	1	order	-	1	0		ro-no
 800E7A84	func_800E7A84	92	0	0	shared D_800B7570	-	1	0		no
-800E7AE0	func_800E7AE0	28	1	1	-	-	0	0		open
-800E7AFC	func_800E7AFC	136	0	0	-	-	0	0		no
-800E7B84	func_800E7B84	136	0	0	-	-	0	0		no
-800E7C0C	func_800E7C0C	136	0	0	-	-	0	0		no
-800E7C94	func_800E7C94	28	0	0	-	-	0	0		no
-800E7CB0	func_800E7CB0	28	1	1	-	-	0	0		open
-800E7CCC	func_800E7CCC		0	0	-	-	0	0		no
+800E7AE0	func_800E7AE0	28	1	1	shared D_800B7570	-	1	0		ro-no
+800E7AFC	func_800E7AFC	136	0	0	shared D_800B7570	-	0	0		no
+800E7B84	func_800E7B84	136	0	0	shared D_800B7570	-	0	0		no
+800E7C0C	func_800E7C0C	136	0	0	shared D_800B7570	-	0	0		no
+800E7C94	func_800E7C94	28	0	0	shared D_800B7570	-	1	0		no
+800E7CB0	func_800E7CB0	28	1	1	shared D_800B7570	-	1	0		ro-no
+800E7CCC	func_800E7CCC		0	0	shared D_800B7570	-	1	0		no

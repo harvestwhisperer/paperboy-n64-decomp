@@ -6,12 +6,12 @@ START | func_800082B0 | 800082B0 | 0x18C | - | - | tu_7FE0:1 | func_80008EA0 fun
 no | func_8000843C | 8000843C | 0x17C | - | - | tu_86D20:1 tu_AC440:2 | func_80008938 func_80008B88 | _op_vdel _op_vnew tu_932C0 tu_967F0 tu_A2470 | 1: PLAYER | -; shared 2 | - | -
 no | func_800085B8 | 800085B8 | 0x174 | - | - | tu_7FE0:1 | - | _op_vnew tu_43DD0 tu_49630 tu_4BF70 tu_932C0 tu_967F0 | 2: \\GameData\\nothing.txt | - | - | -
 no | func_8000872C | 8000872C | 0x120 | - | - | tu_94AA0:1 | - | tu_932C0 | 0 | -; shared 1 | - | -
-no | func_8000884C | 8000884C | 0xEC | - | - | tu_C2F00:1 tu_CA860:1 tu_D1840:1 | func_80008DB8 | tu_4C060 tu_A2C70 tu_CA860 | 1 | -; shared 4 | - | -
+no | func_8000884C | 8000884C | 0xEC | - | - | tu_C2F00:1 tu_CA860:1 tu_D1840:1 | func_80008DB8 | tu_4C370 tu_A2C70 tu_CA860 | 1 | -; shared 4 | - | -
 no | func_80008938 | 80008938 | 0x250 | - | func_8000843C | tu_85BC0:1 tu_89D80:1 tu_9FDA0:1 tu_B00E0:1 | - | tu_932C0 tu_94AA0 | 0 | -; shared 2 | - | -
 no | func_80008B88 | 80008B88 | 0x44 | - | func_8000843C | tu_B00E0:1 | - | - | 0 | - | - | -
 no | func_80008BCC | 80008BCC | 0x8C | - | - | tu_85BC0:1 | - | libc tu_94AA0 | 1: GAMEEND ||  | -; shared 1 | - | -
 no | func_80008C58 | 80008C58 | 0x10 | - | - | tu_88330:1 | - | - | 0 | - | - | -
-no | func_80008C68 | 80008C68 | 0xC | - | - | tu_88330:1 tu_BD9A0:1 | - | - | 0 | - | - | 17: player tu_10FA40 tu_16970 tu_17440 tu_21B40 tu_27750
+no | func_80008C68 | 80008C68 | 0xC | - | - | tu_88330:1 tu_BE2F0:1 | - | - | 0 | - | - | 17: player tu_10FA40 tu_16970 tu_17440 tu_21B40 tu_27750
 no | func_80008C74 | 80008C74 | 0xC | - | - | tu_85BC0:2 tu_86D20:2 tu_88330:1 tu_90C10:2 tu_94AA0:3 tu_967F0:3 tu_9E2B0:1 tu_9FDA0:1 tu_A2C70:4 tu_A80B0:1 tu_CA860:1 | - | - | 0 | - | - | 12: tu_10FA40 tu_16970 tu_17440 tu_17880 tu_21B40 tu_3D5E0
 ro-no ro:shared D_8000075C da:- | func_80008C80 | 80008C80 | 0x8 | - | - | tu_85BC0:2 tu_88330:1 tu_88A80:1 tu_8A2A0:2 tu_9FDA0:1 tu_A2470:1 | - | - | 0 | - | - | -
 no | func_80008C88 | 80008C88 | 0xC | - | func_80008CA0 func_80008CC4 | - | - | - | 0 | - | - | 1: tu_41CE0
@@ -26,10 +26,10 @@ ro-no ro:shared D_8000075C da:- | func_80008E80 | 80008E80 | 0x10 | - | - | tu_C
 ro-no ro:shared D_8000075C da:- | func_80008E90 | 80008E90 | 0x10 | - | - | - | - | - | 0 | - | - | -
 ro-no ro:shared D_8000075C da:- | func_80008EA0 | 80008EA0 | 0xC | - | func_800082B0 | tu_CA860:1 | - | - | 0 | - | - | -
 no | func_80008EAC | 80008EAC | 0xC | - | func_800082B0 | tu_CA860:1 | - | - | 0 | - | - | -
-no | func_80008EB8 | 80008EB8 | 0x90 | - | - | tu_C2F00:1 tu_CFE20:1 | - | tu_4C060 tu_A2C70 | 1 | -; shared 2 | - | -
+no | func_80008EB8 | 80008EB8 | 0x90 | - | - | tu_C2F00:1 tu_CFE20:1 | - | tu_4C370 tu_A2C70 | 1 | -; shared 2 | - | -
 no | func_80008F48 | 80008F48 | 0x8 | - | - | tu_A2470:1 | - | - | 0 | - | - | -
-ro-no ro:order da:- | func_80008F50 | 80008F50 | 0x58 | - | - | tu_1049B0:3 tu_85BC0:1 tu_94AA0:3 tu_A2C70:1 tu_FF910:3 | - | - | 0 | - | - | -
+ro-no ro:shared D_80000770 da:- | func_80008F50 | 80008F50 | 0x58 | - | - | tu_1049B0:3 tu_85BC0:1 tu_94AA0:3 tu_A2C70:1 tu_FF910:3 | - | - | 0 | - | - | -
 no | func_80008FA8 | 80008FA8 | 0x114 | - | - | tu_7FE0:1 | - | _op_vdel tu_932C0 tu_967F0 tu_A2470 tu_A80B0 tu_AC440 tu_B00E0 | 0 | - | - | -
 no | func_800090BC | 800090BC | 0x104 | - | - | tu_88330:1 | - | tu_4BF70 tu_93B60 tu_A2470 tu_A80B0 tu_AC440 tu_B00E0 | 1: GAMEDATA | - | - | -
-open ro:- da:- | func_800091C0 | 800091C0 | 0x2C | - | - | tu_7FE0:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
-no | func_800091EC | 800091EC | 0x1C | - | - | tbl:D_80000770 | - | tu_49630 | 0 | - | - | 7: tu_1BE30 tu_3DE40 tu_3EE50 tu_3F820 tu_465A0 tu_D260
+ro-no ro:shared D_80000770 da:- | func_800091C0 | 800091C0 | 0x2C | - | - | tu_7FE0:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
+no | func_800091EC | 800091EC | 0x1C | - | - | tbl:D_80000770 | - | tu_49630 | 0 | - | - | 7: tu_1BE30 tu_3DE40 tu_3E8E0 tu_3EE50 tu_3F820 tu_465A0

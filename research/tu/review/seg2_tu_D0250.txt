@@ -6,7 +6,7 @@ START | func_80107E70 | 80107E70 | 0x9C | - | - | tu_C2F00:1 | - | sqrtf tu_B492
 no | func_80107F0C | 80107F0C | 0x24 | - | - | tbl:D_800BAC50 | - | tu_C2F00 | 1 | - | - | -
 ro-no ro:shared D_800BAC50 da:- | func_80107F30 | 80107F30 | 0x34 | - | - | tu_BA380:1 | - | tu_C2F00 | 1 | - | - | -
 no | func_80107F64 | 80107F64 | 0x1C | - | - | tbl:D_800BAC50 | - | tu_C2F00 | 0 | - | - | 11: tu_984C0 tu_AFA30 tu_BD780 tu_C2E50 tu_CA340 tu_CA5E0
-open ro:- da:- | func_80107F80 | 80107F80 | 0x1C | - | - | tbl:D_800BAC50 | - | tu_C2F00 | 0 | - | - | 8: tu_AFA30 tu_BD780 tu_C2E50 tu_CA5E0 tu_CA700 tu_CA7B0
+ro-no ro:shared D_800BAC50 da:- | func_80107F80 | 80107F80 | 0x1C | - | - | tbl:D_800BAC50 | - | tu_C2F00 | 0 | - | - | 8: tu_AFA30 tu_BD780 tu_C2E50 tu_CA5E0 tu_CA700 tu_CA7B0
 no | func_80107F9C | 80107F9C | 0x30 | - | - | tbl:D_800BAC50 | - | tu_C2F00 | 0 | - | - | -
 no | func_80107FCC | 80107FCC | 0x20 | - | - | - | - | - | 0 | - | - | -
 no | func_80107FEC | 80107FEC | 0x20 | - | - | - | - | - | 0 | - | - | -

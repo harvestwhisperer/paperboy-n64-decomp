@@ -1,12 +1,11 @@
-# src/seg2/tu_B00E0  us rom B00E0-B1674  vram 800E7D00-800E9294  61 functions
-# rodata: 27 labels 800B77E0-800B7B20
+# src/seg2/tu_B00E0  us rom B00E0-B13E0  vram 800E7D00-800E9000  54 functions
+# rodata: 22 labels 800B77E0-800B7890
 # data: 2 labels 801284B0-80128630
-# table D_800B78B0 (tu_B00E0, 76 ptrs): func_800E9138 func_800E9278 func_800E9248 func_800E91AC func_800E9190 func_800E9000  + elsewhere tu_9F7C0:14 tu_AFA30:2 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
 # table D_801284B0 (tu_B00E0, 23 ptrs): func_800E8A38 func_800E8FAC func_800E8A14 func_800E893C func_800E88F4 func_800E8A28 func_800E8A70 func_800E8A60 func_800E8F18 func_800E8E84 func_800E8DF0 func_800E8DE0 func_800E8D78 func_800E8D10 func_800E8CA8 func_800E8C40 func_800E8B80 func_800E8AC0 func_800E7D00 func_800E7DC8 func_800E8AB0 func_800E8AA0 func_800E8A90
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | func_800E7D00 | 800E7D00 | 0xC8 | - | - | tbl:D_801284B0 | func_800E801C func_800E85D0 | - | 3 | -; shared 1 | - | -
 no | func_800E7DC8 | 800E7DC8 | 0xC8 | - | - | tbl:D_801284B0 | func_800E801C func_800E85D0 | - | 3 | -; shared 1 | - | -
-ro-no ro:shared D_800B7820 da:- | func_800E7E90 | 800E7E90 | 0x18C | - | - | tu_AC440:1 tu_FE880:1 | func_800E8448 func_800E8550 | libc | 0 | D_801284B0 | - | -
+ro-no ro:shared D_800B7820 da:shared D_801284B0 | func_800E7E90 | 800E7E90 | 0x18C | - | - | tu_AC440:1 tu_FE880:1 | func_800E8448 func_800E8550 | libc | 0 | D_801284B0 | - | -
 no | func_800E801C | 800E801C | 0x2B4 | - | func_800E7D00 func_800E7DC8 func_800E8AC0 func_800E8B80 func_800E8C40 func_800E8CA8 func_800E8D10 func_800E8D78 func_800E8DF0 func_800E8E84 func_800E8F18 | tu_85BC0:1 tu_AC440:1 tu_FE880:1 | - | libc tu_94390 tu_AFA30 | 7: SCNO || SCOK || LBX1 || Codes | D_801284B0; shared 1 | - | -
 ro-no ro:shared D_800B7820 da:shared D_801284B0 | func_800E82D0 | 800E82D0 | 0x14 | - | - | tu_AC440:1 | - | - | 0 | D_801284B0 | - | 1: tu_B00E0
 no | func_800E82E4 | 800E82E4 | 0xC0 | - | - | tu_AC440:1 | - | - | 0 | D_801284B0 | - | -
@@ -39,29 +38,22 @@ no | func_800E8A04 | 800E8A04 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - |
 no | func_800E8A14 | 800E8A14 | 0x14 | - | - | tbl:D_801284B0 | - | - | 0 | -; shared 1 | - | -
 no | func_800E8A28 | 800E8A28 | 0x10 | - | - | tbl:D_801284B0 | - | - | 0 | -; shared 1 | - | -
 no | func_800E8A38 | 800E8A38 | 0x28 | - | - | tbl:D_801284B0 | - | - | 0 | -; shared 1 | - | -
-ro-no ro:shared D_800B7820 da:- | func_800E8A60 | 800E8A60 | 0x10 | - | - | tbl:D_801284B0 | - | - | 0 | -; shared 1 | - | -
-ro-no ro:shared D_800B7820 da:- | func_800E8A70 | 800E8A70 | 0x10 | - | - | tbl:D_801284B0 | - | - | 0 | -; shared 1 | - | -
-ro-no ro:shared D_800B7820 da:- | func_800E8A80 | 800E8A80 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
-ro-no ro:shared D_800B7820 da:- | func_800E8A90 | 800E8A90 | 0x10 | - | - | tbl:D_801284B0 | - | - | 0 | -; shared 1 | - | -
-ro-no ro:shared D_800B7820 da:- | func_800E8AA0 | 800E8AA0 | 0x10 | - | - | tbl:D_801284B0 | - | - | 0 | -; shared 1 | - | -
-ro-no ro:shared D_800B7820 da:- | func_800E8AB0 | 800E8AB0 | 0x10 | - | - | tbl:D_801284B0 | - | - | 0 | -; shared 1 | - | -
-ro-no ro:shared D_800B7820 da:- | func_800E8AC0 | 800E8AC0 | 0xC0 | - | - | tbl:D_801284B0 | func_800E801C func_800E85D0 | - | 3 | -; shared 1 | - | -
-ro-no ro:shared D_800B7820 da:- | func_800E8B80 | 800E8B80 | 0xC0 | - | - | tbl:D_801284B0 | func_800E801C func_800E85D0 | - | 3 | -; shared 1 | - | -
-ro-no ro:order da:- | func_800E8C40 | 800E8C40 | 0x68 | - | - | tbl:D_801284B0 | func_800E801C func_800E85D0 | - | 1: ALLJUMP | -; shared 1 | - | -
+ro-no ro:shared D_800B7820 da:shared D_801284B0 | func_800E8A60 | 800E8A60 | 0x10 | - | - | tbl:D_801284B0 | - | - | 0 | -; shared 1 | - | -
+ro-no ro:shared D_800B7820 da:shared D_801284B0 | func_800E8A70 | 800E8A70 | 0x10 | - | - | tbl:D_801284B0 | - | - | 0 | -; shared 1 | - | -
+ro-no ro:shared D_800B7820 da:shared D_801284B0 | func_800E8A80 | 800E8A80 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
+ro-no ro:shared D_800B7820 da:shared D_801284B0 | func_800E8A90 | 800E8A90 | 0x10 | - | - | tbl:D_801284B0 | - | - | 0 | -; shared 1 | - | -
+ro-no ro:shared D_800B7820 da:shared D_801284B0 | func_800E8AA0 | 800E8AA0 | 0x10 | - | - | tbl:D_801284B0 | - | - | 0 | -; shared 1 | - | -
+ro-no ro:shared D_800B7820 da:shared D_801284B0 | func_800E8AB0 | 800E8AB0 | 0x10 | - | - | tbl:D_801284B0 | - | - | 0 | -; shared 1 | - | -
+ro-no ro:shared D_800B7820 da:shared D_801284B0 | func_800E8AC0 | 800E8AC0 | 0xC0 | - | - | tbl:D_801284B0 | func_800E801C func_800E85D0 | - | 3 | -; shared 1 | - | -
+ro-no ro:shared D_800B7820 da:shared D_801284B0 | func_800E8B80 | 800E8B80 | 0xC0 | - | - | tbl:D_801284B0 | func_800E801C func_800E85D0 | - | 3 | -; shared 1 | - | -
+ro-no ro:order da:shared D_801284B0 | func_800E8C40 | 800E8C40 | 0x68 | - | - | tbl:D_801284B0 | func_800E801C func_800E85D0 | - | 1: ALLJUMP | -; shared 1 | - | -
 no | func_800E8CA8 | 800E8CA8 | 0x68 | - | - | tbl:D_801284B0 | func_800E801C func_800E85D0 | - | 1: GOFAST | -; shared 1 | - | -
-ro-no ro:order da:- | func_800E8D10 | 800E8D10 | 0x68 | - | - | tbl:D_801284B0 | func_800E801C func_800E85D0 | - | 1: WAKING | -; shared 1 | - | -
+ro-no ro:order da:shared D_801284B0 | func_800E8D10 | 800E8D10 | 0x68 | - | - | tbl:D_801284B0 | func_800E801C func_800E85D0 | - | 1: WAKING | -; shared 1 | - | -
 no | func_800E8D78 | 800E8D78 | 0x68 | - | - | tbl:D_801284B0 | func_800E801C func_800E85D0 | - | 1: RUSH | -; shared 1 | - | -
-ro-no ro:order da:- | func_800E8DE0 | 800E8DE0 | 0x10 | - | - | tbl:D_801284B0 | - | - | 0 | -; shared 1 | - | -
-ro-no ro:order da:- | func_800E8DF0 | 800E8DF0 | 0x94 | - | - | tbl:D_801284B0 | func_800E801C func_800E85D0 | - | 2 | -; shared 1 | - | -
+ro-no ro:order da:shared D_801284B0 | func_800E8DE0 | 800E8DE0 | 0x10 | - | - | tbl:D_801284B0 | - | - | 0 | -; shared 1 | - | -
+ro-no ro:order da:shared D_801284B0 | func_800E8DF0 | 800E8DF0 | 0x94 | - | - | tbl:D_801284B0 | func_800E801C func_800E85D0 | - | 2 | -; shared 1 | - | -
 no | func_800E8E84 | 800E8E84 | 0x94 | - | - | tbl:D_801284B0 | func_800E801C func_800E85D0 | - | 2 | -; shared 1 | - | -
 no | func_800E8F18 | 800E8F18 | 0x94 | - | - | tbl:D_801284B0 | func_800E801C func_800E85D0 | - | 2 | -; shared 1 | - | -
 no | func_800E8FAC | 800E8FAC | 0x14 | - | - | tbl:D_801284B0 | - | - | 0 | -; shared 1 | - | -
-ro-no ro:align da:- | func_800E8FC0 | 800E8FC0 | 0x24 | - | - | - | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
+open ro:- da:- | func_800E8FC0 | 800E8FC0 | 0x24 | - | - | - | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
 no | func_800E8FE4 | 800E8FE4 | 0x1C | - | - | - | - | - | 0 | - | - | -
-ro-no ro:align da:- | func_800E9000 | 800E9000 | 0x138 | - | - | tbl:D_800B78B0 | - | libc tu_967F0 tu_9F7C0 tu_9FDA0 tu_AFA30 | 2: Paperboy || Papergirl | -; shared 2 | - | -
-no | func_800E9138 | 800E9138 | 0x24 | - | - | tbl:D_800B78B0 | - | tu_9F7C0 | 1 | - | - | -
-no | func_800E915C | 800E915C | 0x34 | - | - | tu_A2C70:1 | - | tu_9F7C0 | 1 | - | - | -
-ro-no ro:align da:- | func_800E9190 | 800E9190 | 0x1C | - | - | tbl:D_800B78B0 | - | tu_AFA30 | 0 | - | - | 1: tu_FE470
-no | func_800E91AC | 800E91AC | 0x9C | - | - | tbl:D_800B78B0 | - | tu_AFA30 tu_DBE20 | 2 | -; shared 2 | - | -
-no | func_800E9248 | 800E9248 | 0x30 | - | - | tbl:D_800B78B0 | - | - | 0 | - | - | 4: tu_102110 tu_9F5C0 tu_B1680 tu_FE880
-no | func_800E9278 | 800E9278 | 0x1C | - | - | tbl:D_800B78B0 | - | tu_9F7C0 | 0 | - | - | -

@@ -11,7 +11,7 @@
 # table D_80001BF8 (tu_23450, 21 ptrs): func_80048D50 func_80048D48 func_80048D28 func_80048C3C func_80048B74 func_80048B48  + elsewhere tu_23450:1 tu_40CC0:5 tu_43DD0:8 tu_46B40:1
 # table D_80002320 (tu_29290, 21 ptrs): func_80048D50 func_80048D48 func_80048D28 func_80048C3C func_80048B74 func_80048B48  + elsewhere tu_29290:1 tu_40CC0:5 tu_43DD0:8 tu_46B40:1
 # table D_80003DB0 (tu_3DE40, 16 ptrs): func_80048D50 func_80048D48 func_80048D28 func_80048C3C func_80048B74 func_80048B48  + elsewhere tu_3DE40:1 tu_43DD0:9
-# table D_80003F00 (tu_3DE40, 17 ptrs): func_80048D50 func_80048D48 func_80048D28 func_80048C3C func_80048B74 func_80048B48  + elsewhere tu_25B30:1 tu_3DE40:1 tu_43DD0:9
+# table D_80003F00 (tu_3E8E0, 17 ptrs): func_80048D50 func_80048D48 func_80048D28 func_80048C3C func_80048B74 func_80048B48  + elsewhere tu_25B30:1 tu_3E8E0:1 tu_43DD0:9
 # table D_80003FA0 (tu_3EE50, 16 ptrs): func_80048D50 func_80048D48 func_80048D28 func_80048C3C func_80048B74 func_80048B48  + elsewhere tu_3EE50:1 tu_43DD0:9
 # table D_80004168 (tu_3F820, 16 ptrs): func_80048D50 func_80048D48 func_80048D28 func_80048C3C func_80048B74 func_80048B48  + elsewhere tu_3F820:1 tu_43DD0:9
 # table D_80004264 (tu_40CC0, 21 ptrs): func_80048D50 func_80048D48 func_80048D28 func_80048C3C func_80048B74 func_80048B48  + elsewhere tu_40CC0:6 tu_43DD0:8 tu_46B40:1
@@ -47,5 +47,5 @@ ro-no ro:- da:shared D_800768D0 | func_80048D50 | 80048D50 | 0x8 | - | - | tbl:D
 no | func_80048D58 | 80048D58 | 0x8 | - | - | tu_43DD0:1 | - | - | 0 | - | - | -
 ro-no ro:- da:shared D_800768D0 | func_80048D60 | 80048D60 | 0x74 | - | - | tu_3DE40:1 tu_3F820:1 | - | - | 0 | -; shared 1 | - | -
 no | func_80048DD4 | 80048DD4 | 0x2C | - | - | tu_109C0:1 | - | createmesgqueue | 0 | D_800768CC D_800768D0 | - | -
-open ro:- da:- | func_80048E00 | 80048E00 | 0x48 | - | - | tbl:D_80004F90 tu_1BE30:2 tu_3DE40:4 tu_3EE50:2 tu_3F820:2 tu_463C0:1 tu_465A0:2 tu_46B40:1 tu_8EB0:2 tu_D260:1 | - | tu_43DD0 | 1 | - | - | -
-no | func_80048E48 | 80048E48 | 0x38 | - | - | tu_1BE30:1 tu_3DE40:2 tu_3EE50:1 tu_3F820:1 tu_465A0:1 tu_46B40:1 tu_49A80:1 tu_8EB0:1 tu_D260:1 | - | tu_43DD0 | 1 | - | - | -
+open ro:- da:- | func_80048E00 | 80048E00 | 0x48 | - | - | tbl:D_80004F90 tu_1BE30:2 tu_3DE40:2 tu_3E8E0:2 tu_3EE50:2 tu_3F820:2 tu_463C0:1 tu_465A0:2 tu_46B40:1 tu_8EB0:2 tu_D260:1 | - | tu_43DD0 | 1 | - | - | -
+no | func_80048E48 | 80048E48 | 0x38 | - | - | tu_1BE30:1 tu_3DE40:1 tu_3E8E0:1 tu_3EE50:1 tu_3F820:1 tu_465A0:1 tu_46B40:1 tu_49A80:1 tu_8EB0:1 tu_D260:1 | - | tu_43DD0 | 1 | - | - | -

@@ -6,13 +6,13 @@
 START | func_800307F0 | 800307F0 | 0xC8 | - | - | tbl:D_80002CF8 | - | - | 0 | - | - | -
 no | func_800308B8 | 800308B8 | 0xC | - | - | tbl:D_80002CF8 | - | - | 0 | - | - | 19: tu_108960 tu_10B520 tu_16970 tu_17440 tu_25B30 tu_27750
 no | func_800308C4 | 800308C4 | 0xC | - | - | tbl:D_80002CF8 | - | - | 0 | - | - | 19: tu_108960 tu_10B520 tu_16970 tu_17440 tu_25B30 tu_27750
-open ro:- da:- | func_800308D0 | 800308D0 | 0x8 | - | - | tbl:D_80002CF8 | - | - | 0 | - | - | -
+ro-no ro:shared D_80002CF8 da:- | func_800308D0 | 800308D0 | 0x8 | - | - | tbl:D_80002CF8 | - | - | 0 | - | - | -
 no | func_800308D8 | 800308D8 | 0xC | - | - | tu_7FE0:1 | - | - | 0 | D_80072C10 | - | -
 no | func_800308E4 | 800308E4 | 0x7C | - | - | tbl:D_80002CF8 | - | - | 0 | - | - | -
-ro-no ro:- da:shared D_80072C10 | func_80030960 | 80030960 | 0xCC | - | - | tbl:D_80002CF8 | - | - | 0 | - | - | -
+ro-no ro:shared D_80002CF8 da:shared D_80072C10 | func_80030960 | 80030960 | 0xCC | - | - | tbl:D_80002CF8 | - | - | 0 | - | - | -
 no | func_80030A2C | 80030A2C | 0xA8 | - | - | tbl:D_80002CF8 | - | - | 0 | - | - | -
 no | func_80030AD4 | 80030AD4 | 0x7C | - | - | tbl:D_80002CF8 | - | - | 0 | - | - | -
-ro-no ro:- da:shared D_80072C10 | func_80030B50 | 80030B50 | 0x38 | - | func_80030B88 func_80030C44 | tu_3AF40:1 | - | _op_vdel | 0 | - | - | 1: tu_27750
+ro-no ro:shared D_80002CF8 da:shared D_80072C10 | func_80030B50 | 80030B50 | 0x38 | - | func_80030B88 func_80030C44 | tu_3AF40:1 | - | _op_vdel | 0 | - | - | 1: tu_27750
 no | func_80030B88 | 80030B88 | 0xBC | - | - | tu_3AF40:1 | func_80030B50 | _op_vnew tu_4BF70 | 1 | D_80072C10 | - | -
 no | func_80030C44 | 80030C44 | 0x50 | - | - | tbl:D_80002CF8 tu_3AF40:1 | func_80030B50 | tu_4BF70 | 1 | - | - | -
 no | func_80030C94 | 80030C94 | 0x1C | - | - | tu_2D1C0:1 tu_2DC10:1 tu_3A620:1 | - | - | 1 | - | - | -

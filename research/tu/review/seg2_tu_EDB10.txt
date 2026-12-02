@@ -1,17 +1,12 @@
-# src/seg2/tu_EDB10  us rom EDB10-EDC58  vram 80125730-80125878  12 functions
-# rodata: 1 labels 800BD560-800BD7D0
+# src/seg2/tu_EDB10  us rom EDB10-EDC30  vram 80125730-80125850  7 functions
+# rodata: 1 labels 800BD560-800BD7A0
 # table D_80003560 (tu_3A950, 70 ptrs): func_80125738 func_80125730  + elsewhere tu_25B30:32 tu_3A950:36
-# table D_800BD560 (tu_EDB10, 75 ptrs): func_80125834 func_80125738 func_80125744 func_80125730 func_8012577C func_80125870 func_80125868 func_80125860 func_80125858 func_80125850  + elsewhere tu_109C0:32 tu_25B30:33
+# table D_800BD560 (tu_EDB10, 70 ptrs): func_80125834 func_80125738 func_80125744 func_80125730 func_8012577C  + elsewhere tu_109C0:32 tu_25B30:33
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | func_80125730 | 80125730 | 0x8 | - | - | tbl:D_80003560 tbl:D_800BD560 | - | - | 0 | - | - | -
 no | func_80125738 | 80125738 | 0xC | - | - | tbl:D_80003560 tbl:D_800BD560 | - | - | 0 | - | - | -
 no | func_80125744 | 80125744 | 0x38 | - | - | tbl:D_800BD560 tu_3A950:1 | - | tu_11570 | 0 | - | - | -
 no | func_8012577C | 8012577C | 0x74 | - | - | tbl:D_800BD560 tu_3A950:1 | - | tu_11570 | 0 | - | - | -
-open ro:- da:- | func_801257F0 | 801257F0 | 0x3C | - | - | tu_3A950:1 | - | tu_25B30 | 1 | - | - | -
+ro-no ro:shared D_800BD560 da:- | func_801257F0 | 801257F0 | 0x3C | - | - | tu_3A950:1 | - | tu_25B30 | 1 | - | - | -
 no | func_8012582C | 8012582C | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | func_80125834 | 80125834 | 0x1C | - | - | tbl:D_800BD560 | - | tu_25B30 | 0 | - | - | -
-open ro:- da:- | func_80125850 | 80125850 | 0x8 | - | - | tbl:D_800BD560 | - | - | 0 | - | - | -
-no | func_80125858 | 80125858 | 0x8 | - | - | tbl:D_800BD560 | - | - | 0 | - | - | -
-open ro:- da:- | func_80125860 | 80125860 | 0x8 | - | - | tbl:D_800BD560 | - | - | 0 | - | - | -
-no | func_80125868 | 80125868 | 0x8 | - | - | tbl:D_800BD560 | - | - | 0 | - | - | -
-open ro:- da:- | func_80125870 | 80125870 | 0x8 | - | - | tbl:D_800BD560 | - | - | 0 | - | - | -

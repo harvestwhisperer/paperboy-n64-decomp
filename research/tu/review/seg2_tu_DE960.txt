@@ -20,6 +20,6 @@ open+ ro:ok da:- | func_80117A10 | 80117A10 | 0x1C | - | - | tbl:D_800BC580 | - 
 no | func_80117A2C | 80117A2C | 0x40 | - | - | tbl:D_800BC580 | - | tu_8FDA0 tu_DBDA0 | 0 | - | - | -
 no | func_80117A6C | 80117A6C | 0x1C | - | - | tbl:D_800BC580 tu_DDCC0:1 tu_DDE30:1 tu_DE2B0:1 tu_DE740:1 tu_DFF10:1 tu_E0080:1 | - | tu_DBDA0 | 0 | - | - | 1: tu_E1460
 no | func_80117A88 | 80117A88 | 0x28 | - | - | tbl:D_800BC580 tu_DDCC0:1 tu_DDE30:1 tu_DE2B0:1 tu_DE740:1 tu_DFF10:1 tu_E0080:1 | - | tu_DBDA0 | 0 | - | - | -
-open+ ro:ok da:- | func_80117AB0 | 80117AB0 | 0x24 | - | - | tbl:D_800BC580 tu_DDCC0:1 tu_DDE30:1 tu_DE2B0:1 tu_DE740:1 tu_DFF10:1 tu_E0080:1 | - | tu_DBDA0 | 1 | - | - | -
+ro-no ro:shared D_800BC580 da:- | func_80117AB0 | 80117AB0 | 0x24 | - | - | tbl:D_800BC580 tu_DDCC0:1 tu_DDE30:1 tu_DE2B0:1 tu_DE740:1 tu_DFF10:1 tu_E0080:1 | - | tu_DBDA0 | 1 | - | - | -
 no | func_80117AD4 | 80117AD4 | 0x4C | - | - | tu_DDCC0:1 tu_DDE30:1 tu_DE2B0:1 tu_DE740:1 tu_DFF10:1 tu_E0080:1 | - | tu_DBDA0 | 1 | - | - | -
 open ro:- da:- | func_80117B20 | 80117B20 | 0x8 | - | - | tbl:D_800BC330 tbl:D_800BC390 tbl:D_800BC480 tbl:D_800BC580 tbl:D_800BC5E0 tbl:D_800BC640 | - | - | 0 | - | - | -

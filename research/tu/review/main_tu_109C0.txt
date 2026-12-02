@@ -1,7 +1,7 @@
 # src/main/tu_109C0  us rom 109C0-10CB8  vram 8000FDC0-800100B8  6 functions
 # data: 2 labels 8006D5F0-8006F600
 # bss: 7 labels 800864B0-8008CA40
-# table D_80000680 (tu_8DA0, 18 ptrs): func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C  + elsewhere tu_8DA0:1 tu_D260:12
+# table D_80000680 (tu_8E30, 18 ptrs): func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C  + elsewhere tu_8E30:1 tu_D260:12
 # table D_80000A60 (tu_D260, 15 ptrs): func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C  + elsewhere tu_D260:3
 # table D_80000BF8 (tu_D730, 28 ptrs): func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C  + elsewhere tu_D730:1
 # table D_80000DA0 (tu_11570, 33 ptrs): func_8000FE7C func_8000FE7C  + elsewhere tu_11570:28 tu_17440:3
@@ -37,7 +37,7 @@
 # table D_800BCEE0 (tu_E9740, 10 ptrs): func_8000FE7C func_8000FE7C  + elsewhere tu_1BE30:5 tu_E9740:3
 # table D_800BD150 (tu_E9AE0, 11 ptrs): func_8000FE7C func_8000FE7C func_8000FE7C  + elsewhere tu_25690:1 tu_E9AE0:7
 # table D_800BD420 (tu_ECC20, 12 ptrs): func_8000FE7C func_8000FE7C  + elsewhere tu_ECC20:10
-# table D_800BD560 (tu_EDB10, 75 ptrs): func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C  + elsewhere tu_25B30:33 tu_EDB10:10
+# table D_800BD560 (tu_EDB10, 70 ptrs): func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C  + elsewhere tu_25B30:33 tu_EDB10:5
 # table D_80129AF0 (tu_F9800, 9 ptrs): func_8000FE7C func_8000FE7C  + elsewhere tu_F5430:4 tu_F9800:3
 # table D_8012CF40 (tu_10B520, 22 ptrs): func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C func_8000FE7C  + elsewhere tu_10B520:6
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark

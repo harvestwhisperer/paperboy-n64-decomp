@@ -5,12 +5,12 @@
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | func_80040B70 | 80040B70 | 0x10 | - | func_80040E90 func_80040F9C | tu_9CD20:1 tu_9D0B0:1 tu_9E2B0:1 tu_9E530:1 | - | - | 0 | - | - | -
 open ro:- da:- | func_80040B80 | 80040B80 | 0xA0 | - | - | tbl:D_80004458 | - | - | 0 | - | - | -
-open ro:- da:- | func_80040C20 | 80040C20 | 0x90 | - | - | tbl:D_80004458 | - | - | 0 | - | - | -
-open ro:- da:- | func_80040CB0 | 80040CB0 | 0x9C | - | - | tbl:D_80004458 | - | - | 0 | - | - | -
+ro-no ro:shared D_80004458 da:- | func_80040C20 | 80040C20 | 0x90 | - | - | tbl:D_80004458 | - | - | 0 | - | - | -
+ro-no ro:shared D_80004458 da:- | func_80040CB0 | 80040CB0 | 0x9C | - | - | tbl:D_80004458 | - | - | 0 | - | - | -
 no | func_80040D4C | 80040D4C | 0x90 | - | - | - | - | - | 0 | - | - | -
 no | func_80040DDC | 80040DDC | 0x44 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_80040E20 | 80040E20 | 0x70 | - | - | tu_9CD20:1 tu_9E2B0:1 tu_9E530:1 | - | - | 0 | - | - | -
-open ro:- da:- | func_80040E90 | 80040E90 | 0x58 | - | func_80040FCC | tbl:D_80004458 tu_9CA70:1 | func_80040B70 | _op_vdel | 0 | - | - | -
+ro-no ro:shared D_80004458 da:- | func_80040E20 | 80040E20 | 0x70 | - | - | tu_9CD20:1 tu_9E2B0:1 tu_9E530:1 | - | - | 0 | - | - | -
+ro-no ro:shared D_80004458 da:- | func_80040E90 | 80040E90 | 0x58 | - | func_80040FCC | tbl:D_80004458 tu_9CA70:1 | func_80040B70 | _op_vdel | 0 | - | - | -
 no | func_80040EE8 | 80040EE8 | 0xB4 | - | - | tbl:D_80004458 tu_9CA70:1 | - | _op_vnew libc tu_4BF70 | 1 | -; shared 1 | - | -
 no | func_80040F9C | 80040F9C | 0x30 | - | func_8004101C | - | func_80040B70 | - | 0 | - | - | -
 no | func_80040FCC | 80040FCC | 0x50 | - | - | tbl:D_80004458 tu_9CA70:1 | func_80040E90 | tu_4BF70 | 1 | - | - | -

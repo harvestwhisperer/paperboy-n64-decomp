@@ -2,12 +2,12 @@
 # rodata: 3 labels 8012CB30-8012CB70
 # table D_8012CB30 (tu_10B1B0, 6 ptrs): func_80143114 func_80143054 func_80142FF4  + elsewhere tu_108960:3
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_80142E80 | 80142E80 | 0x174 | - | - | tu_108960:1 | - | libc tu_46B40 | 0 | - | - | -
+START | func_80142E80 | 80142E80 | 0x174 | - | - | tu_108B60:1 | - | libc tu_46B40 | 0 | - | - | -
 no | func_80142FF4 | 80142FF4 | 0x60 | - | - | tbl:D_8012CB30 | - | tu_108960 | 0 | - | - | -
 no | func_80143054 | 80143054 | 0x60 | - | - | tbl:D_8012CB30 | - | tu_108960 | 0 | - | - | -
 no | func_801430B4 | 801430B4 | 0x30 | - | func_80143114 | - | - | - | 1 | - | - | -
 no | func_801430E4 | 801430E4 | 0x30 | - | func_8014315C | - | - | - | 1 | - | - | -
 no | func_80143114 | 80143114 | 0x48 | - | - | tbl:D_8012CB30 | func_801430B4 | tu_108960 | 1 | - | - | -
-no | func_8014315C | 8014315C | 0x3C | - | - | tu_108960:1 | func_801430E4 | tu_108960 | 1 | - | - | -
+no | func_8014315C | 8014315C | 0x3C | - | - | tu_108B60:1 | func_801430E4 | tu_108960 | 1 | - | - | -
 no | func_80143198 | 80143198 | 0x38 | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | func_801431D0 | 801431D0 | 0x20 | - | - | - | - | - | 0 | - | - | -

@@ -4,7 +4,7 @@
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | func_80121360 | 80121360 | 0x17C | - | - | tbl:D_800BCEE0 | - | _op_vnew libc string tu_43DD0 | 2: \nFile:  ||  | - | - | -
 no | func_801214DC | 801214DC | 0x54 | - | func_80121530 | tbl:D_800BCEE0 | - | _op_vdel tu_43DD0 | 0 | - | - | -
-open+ ro:ok da:- | func_80121530 | 80121530 | 0x48 | - | - | tbl:D_800BCEE0 | func_801214DC | tu_1BE30 | 1 | - | - | -
+ro-no ro:shared D_800BCEE0 da:- | func_80121530 | 80121530 | 0x48 | - | - | tbl:D_800BCEE0 | func_801214DC | tu_1BE30 | 1 | - | - | -
 no | func_80121578 | 80121578 | 0x38 | - | - | - | - | tu_1BE30 | 1 | - | - | -
-open ro:- da:- | func_801215B0 | 801215B0 | 0x1C | - | - | tu_108580:1 tu_108960:1 tu_10B520:1 | - | - | 0 | - | - | -
-no | func_801215CC | 801215CC | 0x1C | - | - | tu_108960:1 tu_10B520:2 | - | - | 0 | - | - | -
+open ro:- da:- | func_801215B0 | 801215B0 | 0x1C | - | - | tu_108580:1 tu_108B60:1 tu_10B520:1 | - | - | 0 | - | - | -
+no | func_801215CC | 801215CC | 0x1C | - | - | tu_108B60:1 tu_10B520:1 tu_10F9E0:1 | - | - | 0 | - | - | -

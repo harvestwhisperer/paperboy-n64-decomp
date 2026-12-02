@@ -1,8 +1,8 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8011D550	func_8011D550	92					0	0		start
-8011D5AC	func_8011D5AC	48	0	0	-	-	0	0		no
-8011D5DC	func_8011D5DC	32	0	0	-	-	0	0		no
-8011D5FC	func_8011D5FC	52	0	0	-	-	0	0		no
-8011D630	func_8011D630	56	1	1	-	-	0	0		open
-8011D668	func_8011D668	76	0	0	-	-	1	0		no
+8011D5AC	func_8011D5AC	48	0	0	-	-	1	0		no
+8011D5DC	func_8011D5DC	32	0	0	shared D_800BCB00	-	0	0		no
+8011D5FC	func_8011D5FC	52	0	0	shared D_800BCB00	-	1	0		no
+8011D630	func_8011D630	56	1	1	shared D_800BCB00	-	1	0		ro-no
+8011D668	func_8011D668	76	0	0	shared D_800BCB00	-	1	0		no
 8011D6B4	func_8011D6B4		0	0	-	-	0	0		no

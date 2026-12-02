@@ -7,21 +7,21 @@ START | func_80122970 | 80122970 | 0x23C | - | - | tbl:D_800BD268 | - | sqrtf tu
 no | func_80122BAC | 80122BAC | 0x13C | - | - | tbl:D_800BD268 | - | - | 1 | - | - | -
 no | func_80122CE8 | 80122CE8 | 0xC | - | - | - | - | - | 0 | D_801295C0 | - | -
 no | func_80122CF4 | 80122CF4 | 0x6C | - | - | tbl:D_800BD268 | - | - | 0 | - | - | -
-ro-no ro:order da:shared D_801295C0 | func_80122D60 | 80122D60 | 0x7C | - | - | tbl:D_800BD268 | - | - | 0 | - | - | -
+ro-no ro:shared D_800BD268 da:shared D_801295C0 | func_80122D60 | 80122D60 | 0x7C | - | - | tbl:D_800BD268 | - | - | 0 | - | - | -
 no | func_80122DDC | 80122DDC | 0x34 | - | - | tbl:D_800BD268 | - | - | 0 | - | - | -
-ro-no ro:order da:shared D_801295C0 | func_80122E10 | 80122E10 | 0x7C | - | - | tbl:D_800BD268 | - | - | 0 | - | - | -
+ro-no ro:shared D_800BD268 da:shared D_801295C0 | func_80122E10 | 80122E10 | 0x7C | - | - | tbl:D_800BD268 | - | - | 0 | - | - | -
 no | func_80122E8C | 80122E8C | 0x34 | - | - | tbl:D_800BD268 | - | - | 0 | - | - | -
-ro-no ro:order da:shared D_801295C0 | func_80122EC0 | 80122EC0 | 0x8C | - | - | tbl:D_800BD268 | - | - | 0 | - | - | -
+ro-no ro:shared D_800BD268 da:shared D_801295C0 | func_80122EC0 | 80122EC0 | 0x8C | - | - | tbl:D_800BD268 | - | - | 0 | - | - | -
 no | func_80122F4C | 80122F4C | 0x34 | - | - | tbl:D_800BD268 | - | - | 0 | - | - | -
-ro-no ro:order da:shared D_801295C0 | func_80122F80 | 80122F80 | 0x88 | - | - | tbl:D_800BD268 | - | - | 1 | - | - | -
+ro-no ro:shared D_800BD268 da:shared D_801295C0 | func_80122F80 | 80122F80 | 0x88 | - | - | tbl:D_800BD268 | - | - | 1 | - | - | -
 no | func_80123008 | 80123008 | 0x34 | - | - | tbl:D_800BD268 | - | - | 0 | - | - | -
 no | func_8012303C | 8012303C | 0x34 | - | - | tbl:D_800BD268 | - | - | 0 | - | - | -
-ro-no ro:order da:shared D_801295C0 | func_80123070 | 80123070 | 0x34 | - | - | tbl:D_800BD268 | - | - | 0 | - | - | -
+ro-no ro:shared D_800BD268 da:shared D_801295C0 | func_80123070 | 80123070 | 0x34 | - | - | tbl:D_800BD268 | - | - | 0 | - | - | -
 no | func_801230A4 | 801230A4 | 0x34 | - | - | tbl:D_800BD268 | - | - | 0 | - | - | -
 no | func_801230D8 | 801230D8 | 0x7C | - | - | tbl:D_800BD268 | - | - | 0 | - | - | -
 no | func_80123154 | 80123154 | 0x38 | - | - | - | - | - | 1 | - | - | -
 no | func_8012318C | 8012318C | 0x44 | - | func_801231D0 func_80123264 | - | - | _op_vdel | 0 | - | - | -
-ro-no ro:order da:shared D_801295C0 | func_801231D0 | 801231D0 | 0x94 | - | - | - | func_8012318C | _op_vnew tu_4BF70 | 2 | D_801295C0 | - | -
+ro-no ro:shared D_800BD268 da:shared D_801295C0 | func_801231D0 | 801231D0 | 0x94 | - | - | - | func_8012318C | _op_vnew tu_4BF70 | 2 | D_801295C0 | - | -
 no | func_80123264 | 80123264 | 0x50 | - | - | tbl:D_800BD268 | func_8012318C | tu_4BF70 | 1 | - | - | -
 no | func_801232B4 | 801232B4 | 0x50 | - | - | - | - | tu_EA5D0 | 2 | - | - | -
 no | func_80123304 | 80123304 | 0x18 | - | - | - | - | - | 0 | - | - | -

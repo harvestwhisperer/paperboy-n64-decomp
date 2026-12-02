@@ -7,8 +7,8 @@ no | func_80133A54 | 80133A54 | 0xA0 | - | - | tu_F5C80:1 | func_801339E0 | - | 
 no | func_80133AF4 | 80133AF4 | 0x40 | - | - | tbl:D_80129DA0 | - | - | 0 | - | - | -
 no | func_80133B34 | 80133B34 | 0x44 | - | - | tbl:D_80129DA0 | - | - | 0 | - | - | -
 no | func_80133B78 | 80133B78 | 0x58 | - | - | tbl:D_80129DA0 | func_801339E0 | - | 0 | - | - | -
-open ro:- da:- | func_80133BD0 | 80133BD0 | 0x50 | - | - | - | - | tu_F5430 | 0 | - | - | -
-open ro:- da:- | func_80133C20 | 80133C20 | 0x128 | - | - | tu_F5C80:1 | - | tu_46B40 tu_F5430 | 0 | - | - | -
+ro-no ro:shared D_80129DA0 da:- | func_80133BD0 | 80133BD0 | 0x50 | - | - | - | - | tu_F5430 | 0 | - | - | -
+ro-no ro:shared D_80129DA0 da:- | func_80133C20 | 80133C20 | 0x128 | - | - | tu_F5C80:1 | - | tu_46B40 tu_F5430 | 0 | - | - | -
 no | func_80133D48 | 80133D48 | 0x3C | - | func_80133D84 | - | - | - | 0 | - | - | -
 no | func_80133D84 | 80133D84 | 0x3C | - | - | tu_F5C80:1 | func_80133D48 | tu_F5430 | 1 | - | - | -
-open ro:- da:- | func_80133DC0 | 80133DC0 | 0x1C | - | - | tbl:D_80129DA0 | - | tu_F5430 | 0 | - | - | 4: tu_FA220 tu_FA860 tu_FAC90 tu_FB9B0
+ro-no ro:shared D_80129DA0 da:- | func_80133DC0 | 80133DC0 | 0x1C | - | - | tbl:D_80129DA0 | - | tu_F5430 | 0 | - | - | 4: tu_FA220 tu_FA860 tu_FAC90 tu_FB9B0

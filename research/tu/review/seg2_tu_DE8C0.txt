@@ -6,4 +6,4 @@ START | func_801164E0 | 801164E0 | 0x1C | - | - | tbl:D_800BC4E0 | - | tu_DE2B0 
 no | func_801164FC | 801164FC | 0x1C | - | - | tbl:D_800BC4E0 | - | tu_DE2B0 | 0 | - | - | -
 no | func_80116518 | 80116518 | 0x24 | - | - | tbl:D_800BC4E0 | - | tu_DE2B0 | 1 | - | - | -
 no | func_8011653C | 8011653C | 0x34 | - | - | tu_DDF60:1 | - | tu_DE2B0 | 1 | - | - | -
-open ro:- da:- | func_80116570 | 80116570 | 0x8 | - | - | tbl:D_800BC4E0 | - | - | 0 | - | - | -
+ro-no ro:shared D_800BC4E0 da:- | func_80116570 | 80116570 | 0x8 | - | - | tbl:D_800BC4E0 | - | - | 0 | - | - | -

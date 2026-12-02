@@ -1,10 +1,10 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80142E80	func_80142E80	372					0	0		start
-80142FF4	func_80142FF4	96	0	0	-	-	0	0		no
-80143054	func_80143054	96	0	0	-	-	0	0		no
-801430B4	func_801430B4	48	0	0	-	-	1	0		no
-801430E4	func_801430E4	48	0	0	order	-	1	0		no
-80143114	func_80143114	72	0	0	order	-	1	0		no
+80142FF4	func_80142FF4	96	0	0	-	-	1	0		no
+80143054	func_80143054	96	0	0	shared D_8012CB30	-	1	0		no
+801430B4	func_801430B4	48	0	0	shared D_8012CB30	-	1	0		no
+801430E4	func_801430E4	48	0	0	shared D_8012CB30	-	1	0		no
+80143114	func_80143114	72	0	0	shared D_8012CB30	-	1	0		no
 8014315C	func_8014315C	60	0	0	shared D_8012CB30	-	1	0		no
 80143198	func_80143198	56	0	0	-	-	0	0		no
 801431D0	func_801431D0		1	1	-	-	0	0		open

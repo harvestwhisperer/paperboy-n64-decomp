@@ -1,5 +1,5 @@
 # src/seg2/tu_9C470  us rom 9C470-9CA64  vram 800D4090-800D4684  11 functions
-# rodata: 14 labels 800B5580-800B55D0
+# rodata: 14 labels 800B5580-800B55C0
 # data: 1 labels 80127670-80127680
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | func_800D4090 | 800D4090 | 0x3C0 | - | - | tu_86D20:1 | - | sinf | 14 | -; shared 2 | - | -

@@ -1,9 +1,9 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800456D0	func_800456D0	8					0	0		start
-800456D8	func_800456D8	8	0	0	-	-	0	0		no
-800456E0	func_800456E0	8	1	1	-	-	0	0		open
-800456E8	func_800456E8	8	0	0	-	-	0	0		no
-800456F0	func_800456F0	48	1	1	-	-	1	0		open
+800456D0	func_800456D0	8					1	0		start
+800456D8	func_800456D8	8	0	0	shared D_800048D0	-	1	0		no
+800456E0	func_800456E0	8	1	1	shared D_800048D0	-	1	0		ro-no
+800456E8	func_800456E8	8	0	0	shared D_800048D0	-	1	0		no
+800456F0	func_800456F0	48	1	1	shared D_800048D0	-	1	0		ro-no
 80045720	func_80045720	28	1	1	shared D_800048D0	-	1	0		ro-no
 8004573C	func_8004573C	8	0	0	-	-	0	0		no
 80045744	func_80045744	12	0	0	-	-	0	0		no

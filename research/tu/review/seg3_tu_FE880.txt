@@ -4,34 +4,34 @@
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | func_80136550 | 80136550 | 0xF4 | - | - | tbl:D_8012A510 | - | tu_1F7F0 tu_A2C70 tu_AFA30 tu_B3770 | 0 | -; shared 1 | - | -
 no | func_80136644 | 80136644 | 0x14C | - | - | tbl:D_8012A510 | func_80136E44 | libc sprintf tu_AFA30 tu_DBE20 | 5: %c | -; shared 1 | - | -
-ro-no ro:align da:- | func_80136790 | 80136790 | 0x180 | - | - | tbl:D_8012A510 | func_80136910 func_80136DBC func_80136DE4 func_80136E44 | libc tu_1F7F0 tu_AFA30 tu_B3770 | 4:  END || \\x27 || \\x26 ||   | - | - | -
-ro-no ro:align da:- | func_80136910 | 80136910 | 0x45C | - | func_80136790 | - | - | libc tu_1F7F0 tu_94390 tu_967F0 tu_AFA30 tu_B00E0 tu_B3770 | 9: SCEC || NGN || PAPERBOY || NGG || PAPERGIRL ||  | -; shared 4 | - | -
+ro-no ro:shared D_8012A510 da:- | func_80136790 | 80136790 | 0x180 | - | - | tbl:D_8012A510 | func_80136910 func_80136DBC func_80136DE4 func_80136E44 | libc tu_1F7F0 tu_AFA30 tu_B3770 | 4:  END || \\x27 || \\x26 ||   | - | - | -
+ro-no ro:shared D_8012A510 da:- | func_80136910 | 80136910 | 0x45C | - | func_80136790 | - | - | libc tu_1F7F0 tu_94390 tu_967F0 tu_AFA30 tu_B00E0 tu_B3770 | 9: SCEC || NGN || PAPERBOY || NGG || PAPERGIRL ||  | -; shared 4 | - | -
 no | func_80136D6C | 80136D6C | 0x18 | - | func_80136DBC | - | - | - | 0 | - | - | -
 no | func_80136D84 | 80136D84 | 0x1C | - | - | - | - | libc | 0 | - | - | -
-open+ ro:ok da:- | func_80136DA0 | 80136DA0 | 0x1C | - | - | tu_A2C70:1 | - | libc | 0 | - | - | -
+ro-no ro:shared D_8012A510 da:- | func_80136DA0 | 80136DA0 | 0x1C | - | - | tu_A2C70:1 | - | libc | 0 | - | - | -
 no | func_80136DBC | 80136DBC | 0x28 | - | func_80136790 | - | func_80136D6C | - | 0 | - | - | -
 no | func_80136DE4 | 80136DE4 | 0x60 | - | func_80136790 | - | - | libc string | 0 | - | - | -
 no | func_80136E44 | 80136E44 | 0xC | - | func_80136644 func_80136790 | - | - | - | 0 | - | - | -
-open+ ro:ok da:- | func_80136E50 | 80136E50 | 0xAC | - | - | tbl:D_8012A510 | - | tu_1F7F0 tu_B3770 | 0 | - | - | -
+ro-no ro:shared D_8012A510 da:- | func_80136E50 | 80136E50 | 0xAC | - | - | tbl:D_8012A510 | - | tu_1F7F0 tu_B3770 | 0 | - | - | -
 no | func_80136EFC | 80136EFC | 0x24 | - | - | tbl:D_8012A510 | - | tu_AFA30 | 1 | - | - | -
 ro-no ro:shared D_8012A510 da:- | func_80136F20 | 80136F20 | 0x48 | - | - | tu_A2C70:1 | - | tu_AFA30 | 1 | - | - | -
 no | func_80136F68 | 80136F68 | 0x8 | - | - | tbl:D_8012A510 | - | - | 0 | - | - | -
-open ro:- da:- | func_80136F70 | 80136F70 | 0x8 | - | - | tbl:D_8012A510 | - | - | 0 | - | - | -
+ro-no ro:shared D_8012A510 da:- | func_80136F70 | 80136F70 | 0x8 | - | - | tbl:D_8012A510 | - | - | 0 | - | - | -
 no | func_80136F78 | 80136F78 | 0x8 | - | - | tbl:D_8012A510 | - | - | 0 | - | - | -
-open ro:- da:- | func_80136F80 | 80136F80 | 0x40 | - | - | tbl:D_8012A510 | - | tu_A2C70 | 0 | -; shared 1 | - | -
-open ro:- da:- | func_80136FC0 | 80136FC0 | 0x1C | - | - | tbl:D_8012A510 | - | tu_AFA30 | 0 | - | - | 12: tu_102110 tu_103130 tu_103CB0 tu_1049B0 tu_9F5C0 tu_9F7C0
-no | func_80136FDC | 80136FDC | 0x30 | - | - | tbl:D_8012A510 | - | - | 0 | - | - | 4: tu_102110 tu_9F5C0 tu_B00E0 tu_B1680
+ro-no ro:shared D_8012A510 da:- | func_80136F80 | 80136F80 | 0x40 | - | - | tbl:D_8012A510 | - | tu_A2C70 | 0 | -; shared 1 | - | -
+ro-no ro:shared D_8012A510 da:- | func_80136FC0 | 80136FC0 | 0x1C | - | - | tbl:D_8012A510 | - | tu_AFA30 | 0 | - | - | 12: tu_102110 tu_103130 tu_103CB0 tu_1049B0 tu_9F5C0 tu_9F7C0
+no | func_80136FDC | 80136FDC | 0x30 | - | - | tbl:D_8012A510 | - | - | 0 | - | - | 4: tu_102110 tu_9F5C0 tu_B13E0 tu_B1680
 no | func_8013700C | 8013700C | 0x74 | - | - | tbl:D_8012A510 | - | tu_1F7F0 tu_AFA30 tu_B3770 | 0 | - | - | -
-open ro:- da:- | func_80137080 | 80137080 | 0x8 | - | - | - | - | - | 0 | - | - | -
+ro-no ro:shared D_8012A510 da:- | func_80137080 | 80137080 | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | func_80137088 | 80137088 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | func_80137094 | 80137094 | 0xC | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_801370A0 | 801370A0 | 0x8 | - | - | - | - | - | 0 | - | - | -
+ro-no ro:shared D_8012A510 da:- | func_801370A0 | 801370A0 | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | func_801370A8 | 801370A8 | 0x10 | - | - | - | - | - | 0 | - | - | -
 no | func_801370B8 | 801370B8 | 0x8 | - | - | tbl:D_8012A510 | - | - | 0 | - | - | -
-open ro:- da:- | func_801370C0 | 801370C0 | 0x8 | - | - | tbl:D_8012A510 | - | - | 0 | - | - | -
+ro-no ro:shared D_8012A510 da:- | func_801370C0 | 801370C0 | 0x8 | - | - | tbl:D_8012A510 | - | - | 0 | - | - | -
 no | func_801370C8 | 801370C8 | 0x8 | - | - | tbl:D_8012A510 | - | - | 0 | - | - | -
-open ro:- da:- | func_801370D0 | 801370D0 | 0x8 | - | - | tbl:D_8012A510 | - | - | 0 | - | - | -
+ro-no ro:shared D_8012A510 da:- | func_801370D0 | 801370D0 | 0x8 | - | - | tbl:D_8012A510 | - | - | 0 | - | - | -
 no | func_801370D8 | 801370D8 | 0x8 | - | - | tbl:D_8012A510 | - | - | 0 | - | - | -
-open ro:- da:- | func_801370E0 | 801370E0 | 0x8 | - | - | tbl:D_8012A510 | - | - | 0 | - | - | -
+ro-no ro:shared D_8012A510 da:- | func_801370E0 | 801370E0 | 0x8 | - | - | tbl:D_8012A510 | - | - | 0 | - | - | -
 no | func_801370E8 | 801370E8 | 0x8 | - | - | tbl:D_8012A510 | - | - | 0 | - | - | -
-open ro:- da:- | func_801370F0 | 801370F0 | 0x8 | - | - | tbl:D_8012A510 | - | - | 0 | - | - | -
+ro-no ro:shared D_8012A510 da:- | func_801370F0 | 801370F0 | 0x8 | - | - | tbl:D_8012A510 | - | - | 0 | - | - | -

@@ -4,9 +4,9 @@
 # table D_8012CA50 (tu_10A650, 21 ptrs): func_80142DC0  + elsewhere tu_40CC0:5 tu_43DD0:8 tu_46B40:1 tu_49630:6
 # table D_8012CB00 (tu_10A650, 3 ptrs): func_80142D3C func_80142510  + elsewhere tu_25690:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_80142320 | 80142320 | 0x1F0 | - | - | tu_88A80:1 | func_8014266C func_80142B38 func_80142C0C | tu_108960 tu_40D10 tu_46B40 tu_4BF70 | 3: .cdb ||  | - | - | -
-ro-no ro:shared D_8012CA40 da:- | func_80142510 | 80142510 | 0x15C | - | func_80142D3C | tbl:D_8012CB00 | - | _op_vdel tu_108960 tu_25690 | 0 | - | - | -
-no | func_8014266C | 8014266C | 0x170 | - | func_80142320 | - | - | _op_vnew libc tu_108960 tu_25690 tu_46B40 tu_4BF70 | 1 | D_80148340 | - | -
+START | func_80142320 | 80142320 | 0x1F0 | - | - | tu_88A80:1 | func_8014266C func_80142B38 func_80142C0C | tu_108B60 tu_40D10 tu_46B40 tu_4BF70 | 3: .cdb ||  | - | - | -
+ro-no ro:shared D_8012CA40 da:- | func_80142510 | 80142510 | 0x15C | - | func_80142D3C | tbl:D_8012CB00 | - | _op_vdel tu_108B60 tu_25690 | 0 | - | - | -
+no | func_8014266C | 8014266C | 0x170 | - | func_80142320 | - | - | _op_vnew libc tu_108B60 tu_25690 tu_46B40 tu_4BF70 | 1 | D_80148340 | - | -
 no | func_801427DC | 801427DC | 0xC | - | - | tu_885D0:1 | - | - | 0 | D_80148340 | - | -
 no | func_801427E8 | 801427E8 | 0x6C | - | - | - | - | tu_10B520 | 0 | - | - | -
 no | func_80142854 | 80142854 | 0x5C | - | - | tu_1077B0:1 | - | - | 0 | - | - | -
@@ -21,12 +21,12 @@ no | func_80142C0C | 80142C0C | 0x10C | - | func_80142320 | - | - | _op_vnew lib
 no | func_80142D18 | 80142D18 | 0x24 | - | func_80142D84 | - | - | - | 0 | - | - | -
 no | func_80142D3C | 80142D3C | 0x48 | - | - | tbl:D_8012CB00 | func_80142510 | tu_25690 | 1 | - | - | -
 no | func_80142D84 | 80142D84 | 0x3C | - | - | tu_88A80:1 | func_80142D18 | tu_25690 | 1 | - | - | -
-open ro:- da:- | func_80142DC0 | 80142DC0 | 0x1C | - | - | tbl:D_8012CA50 | - | tu_46B40 | 0 | - | - | 19: tu_10B520 tu_10FA40 tu_11B40 tu_17910 tu_21010 tu_21F80
+ro-no ro:shared D_8012CA50 da:- | func_80142DC0 | 80142DC0 | 0x1C | - | - | tbl:D_8012CA50 | - | tu_46B40 | 0 | - | - | 19: tu_10B520 tu_10FA40 tu_11B40 tu_17910 tu_21010 tu_21F80
 no | func_80142DDC | 80142DDC | 0x18 | - | - | - | - | - | 0 | - | - | 1: tu_B38C0
 no | func_80142DF4 | 80142DF4 | 0xC | - | - | - | - | - | 0 | - | - | 11: tu_108960 tu_10B520 tu_18120 tu_29290 tu_38440 tu_41CE0
 open ro:- da:- | func_80142E00 | 80142E00 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | func_80142E08 | 80142E08 | 0xC | - | - | - | - | - | 0 | - | - | 8: tu_108960 tu_10FA40 tu_16970 tu_3DE40 tu_3F820 tu_49D50
+no | func_80142E08 | 80142E08 | 0xC | - | - | - | - | - | 0 | - | - | 8: tu_108960 tu_10FA40 tu_16970 tu_3E8E0 tu_3F820 tu_49D50
 no | func_80142E14 | 80142E14 | 0x28 | - | - | - | - | tu_25690 | 0 | - | - | 4: tu_17910 tu_29290 tu_E8FD0 tu_E9AE0
 no | func_80142E3C | 80142E3C | 0x20 | - | - | - | - | - | 0 | - | - | -
 no | func_80142E5C | 80142E5C | 0xC | - | - | - | - | - | 0 | - | - | 7: tu_1077B0 tu_11B40 tu_146D0 tu_41CE0 tu_E5AB0
-no | func_80142E68 | 80142E68 | 0xC | - | - | - | - | - | 0 | - | - | 4: tu_16970 tu_3DE40 tu_ECC20 tu_FD0A0
+no | func_80142E68 | 80142E68 | 0xC | - | - | - | - | - | 0 | - | - | 4: tu_16970 tu_3E8E0 tu_ECC20 tu_FD0A0

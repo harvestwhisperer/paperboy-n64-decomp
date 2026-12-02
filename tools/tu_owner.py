@@ -10,17 +10,22 @@ reads main's).
 
 Assignment (per segment and section, us): labels in address order get TUs in .text order, never
 going back (dynamic programming), changing TU only where a 16-aligned address lies after the
-previous label's start. Score: per label, the number of distinct addresses in it that the
+previous label's start; a change right after linker junk (tools/sect_junk.py) is preferred.
+Score: per label, the number of distinct addresses in it that the
 assigned TU references (a struct or array used field by field counts once per field, whether or
-not the atlas splits it into labels); a TU change at a label that is not 16-aligned costs 0.5
+not the atlas splits it into labels), plus, for a table of function pointers (a vtable), the
+number of the TU's functions it holds that no other table holds (inherited methods point to the
+base class): a vtable is emitted with its class's methods, while
+constructors elsewhere only refer to it; a TU change at a label that is not 16-aligned costs 0.5
 (objects start 16-aligned; a reference outweighs it). Per label:
   ref        assigned TU references it (rodata: the only TU that does)
+  slots      assigned TU's functions are in it (a vtable), but its code does not refer to it
   inside     unreferenced, with the same TU on both sides
   edge       unreferenced, between two different TUs (owner uncertain)
   conflict   referenced, but not by the assigned TU (cross-TU use, or a wrong cut)
 --apply writes the TU into atlas/symbols.csv for `ref`, `inside` and `conflict` labels (the
-monotone owner; a conflict is mostly a vtable or global used from another TU). An `edge` label keeps
-an existing TU if it is one of its two neighbours (object starts set by tools/sect_split.py);
+monotone owner; a conflict is mostly a vtable or global used from another TU). An `edge` label right
+after linker junk gets the monotone owner; another keeps an existing TU if it is one of its two neighbours (object starts set by tools/sect_split.py);
 other labels are cleared. Symbols with status `lib` keep their TU, and RSP microcode data keeps
 its `rsp/` TU, and the linker-built constructor/destructor lists their `link/` TU (basis `rsp`;
 not part of the assignment). libgcc's .rodata precedes libultra's, though its .text follows it.
@@ -42,6 +47,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "tools/atlas"))
 import atlas  # noqa: E402
 import data_map  # noqa: E402
+import sect_junk  # noqa: E402
 
 SEGMENT = re.compile(r"- name: (\w+)\n\s+type: code\n\s+start: 0x[0-9A-Fa-f]+\n\s+vram: (0x[0-9A-Fa-f]+)")
 CODE = re.compile(r"^\s*- \[0x([0-9A-Fa-f]+), (\w+), ([^\]]+)\]", re.M)
@@ -72,9 +78,10 @@ def tu_segments(ver: str) -> dict[str, str]:
     return out
 
 
-def assign(labels, users, order):
+def assign(labels, users, order, junk=frozenset()):
     """Monotone TU assignment maximizing agreement with references. users[i]: TU -> distinct
-    addresses referenced in label i."""
+    addresses referenced in label i. A change of TU at a label that starts right after linker
+    junk (`junk`: addresses) earns a bonus smaller than one reference."""
     n, m = len(labels), len(order)
     NEG = -10 ** 9
     best = [[NEG] * m for _ in range(n)]
@@ -88,7 +95,7 @@ def assign(labels, users, order):
         run_j, run_v = 0, NEG  # max over k < j of best[i-1][k]
         for j in range(m):
             stay = best[i - 1][j]
-            move = run_v - (0 if aligned else 0.5) if can_move else NEG
+            move = run_v - (0 if aligned else 0.5) + (0.25 if labels[i].vram in junk else 0) if can_move else NEG
             if stay >= move:
                 best[i][j], back[i][j] = stay, j
             else:
@@ -120,6 +127,7 @@ def main() -> int:
     rsp_owned = {int(r["us"], 16): r["tu"] for r in rows if r["tu"] in rsp_tus and r["us"]}
     segs = segments("us")
     V = data_map.Version("us")
+    junk = {int(d["boundary"], 16) for d in sect_junk.read()}
 
     result = {}
     scope: dict[int, str] = {}
@@ -129,6 +137,7 @@ def main() -> int:
         w = csv.writer(fh, delimiter="\t", lineterminator="\n")
         w.writerow(["us_vram", "name", "section", "tu", "basis", "referenced_by"])
         lines = []
+        n_tables = collections.Counter(f for l in V.labels for f in {c[1] for c in l.cells if c})
         for kind in ("rodata", "data", "bss"):
             users = collections.defaultdict(lambda: collections.defaultdict(set))  # label -> TU -> addresses
             for (_, f), ins in V.funcs.items():
@@ -136,6 +145,14 @@ def main() -> int:
                     lab = V.label_of(t)
                     if lab and lab.kind == kind and f in tu_of:
                         users[lab.vram][tu_of[f]].add(t)
+            # a table of function pointers (vtable) is emitted with the functions it holds
+            # (only functions no other table holds: inherited methods point to the base class)
+            slots = collections.defaultdict(lambda: collections.defaultdict(set))
+            for l in V.labels:
+                if l.kind == kind:
+                    for c in l.cells:
+                        if c and c[1] in tu_of and n_tables[c[1]] == 1:
+                            slots[l.vram][tu_of[c[1]]].add(c[1])
             lines += [[f"{l.vram:08X}", l.name, kind, rsp_owned[l.vram], "rsp",  # owner: microcode layout
                        " ".join(sorted(users.get(l.vram, {})))]
                       for l in V.labels if l.kind == kind and l.vram in rsp_owned]
@@ -150,13 +167,19 @@ def main() -> int:
                     rest = [t for t in kind_order if t not in gcc]
                     at = next((i for i, t in enumerate(rest) if t.startswith("lib/libultra/")), len(rest))
                     kind_order = rest[:at] + gcc + rest[at:]
-                weights = [users.get(l.vram, {}) for l in labs]
-                own = assign(labs, weights, kind_order)
-                us = [set(wt) for wt in weights]
+                weights = [{t: users.get(l.vram, {}).get(t, set()) | slots.get(l.vram, {}).get(t, set())
+                            for t in {*users.get(l.vram, {}), *slots.get(l.vram, {})}} for l in labs]
+                own = assign(labs, weights, kind_order, junk)
+                us = [set(users.get(l.vram, {})) for l in labs]
+                sl = [set(slots.get(l.vram, {})) for l in labs]
                 c = collections.Counter()
                 for i, (lab, t) in enumerate(zip(labs, own)):
-                    if us[i]:
-                        basis = "ref" if t in us[i] else "conflict"
+                    if t in us[i]:
+                        basis = "ref"
+                    elif t in sl[i]:
+                        basis = "slots"  # holds pointers to the owner's functions (a vtable)
+                    elif us[i]:
+                        basis = "conflict"
                     else:
                         prev_t = own[i - 1] if i else None
                         next_t = own[i + 1] if i + 1 < len(own) else None
@@ -180,8 +203,10 @@ def main() -> int:
                 t, basis, nb = result[(r["kind"], int(r["us"], 16))]
                 if r["status"] == "lib" and r["tu"] or r["tu"] in rsp_tus:
                     continue  # owner known from library source / the microcode layout
-                if basis in ("ref", "inside", "conflict"):  # conflict: used from another TU too (vtables)
+                if basis in ("ref", "slots", "inside", "conflict"):  # conflict: used from another TU too
                     new = t
+                elif basis == "edge" and int(r["us"], 16) in junk:
+                    new = t  # right after linker junk: the next object starts here
                 elif basis == "edge" and r["tu"] in nb:
                     new = r["tu"]
                 else:

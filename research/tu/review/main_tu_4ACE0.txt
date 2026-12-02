@@ -1,4 +1,4 @@
 # src/main/tu_4ACE0  us rom 4ACE0-4B088  vram 8004A0E0-8004A488  1 functions
 # rodata: 3 labels 80005390-80005410
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_8004A0E0 | 8004A0E0 | 0x3A8 | - | - | tu_A2470:1 | - | tu_40D10 tu_46B40 tu_A1D70 tu_A2470 tu_D730 | 3 | -; shared 1 | - | -
+START | func_8004A0E0 | 8004A0E0 | 0x3A8 | - | - | tu_A2470:1 | - | tu_40D10 tu_46B40 tu_A1D70 tu_A2470 tu_DD50 | 3 | -; shared 1 | - | -

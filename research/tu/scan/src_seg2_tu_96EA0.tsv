@@ -1,10 +1,10 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800CEAC0	func_800CEAC0	104					0	0		start
-800CEB28	func_800CEB28	28	0	0	-	-	0	0		no
-800CEB44	func_800CEB44	68	0	0	-	-	0	0		no
-800CEB88	func_800CEB88	44	0	0	-	-	1	0		no
+800CEAC0	func_800CEAC0	104					1	0		start
+800CEB28	func_800CEB28	28	0	0	shared D_800B4960	-	0	0		no
+800CEB44	func_800CEB44	68	0	0	shared D_800B4960	-	0	0		no
+800CEB88	func_800CEB88	44	0	0	shared D_800B4960	-	1	0		no
 800CEBB4	func_800CEBB4	64	0	0	shared D_800B4960	-	1	0		no
-800CEBF4	func_800CEBF4	36	0	0	-	-	0	0		no
-800CEC18	func_800CEC18	28	0	0	-	-	0	0		no
-800CEC34	func_800CEC34	12	0	0	-	-	0	0		no
+800CEBF4	func_800CEBF4	36	0	0	shared D_800B4960	-	0	0		no
+800CEC18	func_800CEC18	28	0	0	shared D_800B4960	-	0	0		no
+800CEC34	func_800CEC34	12	0	0	shared D_800B4960	-	1	0		no
 800CEC40	func_800CEC40		1	1	-	-	0	0		open

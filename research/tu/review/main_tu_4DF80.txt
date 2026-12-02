@@ -15,6 +15,6 @@ open ro:- da:- | func_8004D5F0 | 8004D5F0 | 0x24 | - | - | tu_4EE50:1 | - | - | 
 no | func_8004D614 | 8004D614 | 0xA4 | - | func_8004D380 func_8004D3EC func_8004D4A4 func_8004D4C8 | - | - | - | 0 | D_80076D60 | - | -
 no | func_8004D6B8 | 8004D6B8 | 0x4C | - | - | tu_4EE50:1 | - | _op_vnew | 0 | - | - | -
 no | func_8004D704 | 8004D704 | 0x54 | - | - | tu_4E3C0:1 | - | _op_vdel | 0 | - | - | -
-no | func_8004D758 | 8004D758 | 0x24 | - | - | tu_4E3C0:2 | - | tu_D730 | 0 | - | - | -
+no | func_8004D758 | 8004D758 | 0x24 | - | - | tu_4E3C0:2 | - | tu_DD50 | 0 | - | - | -
 no | func_8004D77C | 8004D77C | 0x24 | - | - | tu_4E3C0:1 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
 open ro:- da:- | func_8004D7A0 | 8004D7A0 | 0x1C | - | - | tu_4E3C0:2 | - | - | 0 | - | - | -

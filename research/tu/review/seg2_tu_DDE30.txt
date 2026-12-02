@@ -4,7 +4,7 @@
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | func_80115A50 | 80115A50 | 0x8 | - | - | tbl:D_800BC390 | - | - | 0 | - | - | -
 no | func_80115A58 | 80115A58 | 0x8 | - | - | tbl:D_800BC390 | - | - | 0 | - | - | -
-open ro:- da:- | func_80115A60 | 80115A60 | 0x48 | - | - | tbl:D_800BC390 | - | tu_90C10 tu_DE960 | 0 | -; shared 1 | - | 4: tu_DDCC0 tu_DE740 tu_DFF10 tu_E0080
+ro-no ro:shared D_800BC390 da:- | func_80115A60 | 80115A60 | 0x48 | - | - | tbl:D_800BC390 | - | tu_90C10 tu_DE960 | 0 | -; shared 1 | - | 4: tu_DDCC0 tu_DE740 tu_DFF10 tu_E0080
 no | func_80115AA8 | 80115AA8 | 0x78 | - | - | tbl:D_800BC390 | - | tu_90C10 tu_DE960 | 0 | -; shared 1 | - | 1: tu_DDCC0
-open ro:- da:- | func_80115B20 | 80115B20 | 0x24 | - | - | tbl:D_800BC390 | - | tu_DE960 | 1 | - | - | -
+ro-no ro:shared D_800BC390 da:- | func_80115B20 | 80115B20 | 0x24 | - | - | tbl:D_800BC390 | - | tu_DE960 | 1 | - | - | -
 no | func_80115B44 | 80115B44 | 0x34 | - | - | - | - | tu_DE960 | 1 | - | - | -

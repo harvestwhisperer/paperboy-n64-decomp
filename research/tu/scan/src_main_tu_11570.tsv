@@ -26,8 +26,8 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80010B60	func_80010B60	96	1	1	-	-	0	0		open
 80010BC0	func_80010BC0	84	1	1	-	-	0	0		open
 80010C14	func_80010C14	60	0	0	-	-	1	0		no
-80010C50	func_80010C50	12	1	1	-	-	0	0		open
-80010C5C	func_80010C5C	8	0	0	-	-	0	0		no
-80010C64	func_80010C64	8	0	0	-	-	0	0		no
-80010C6C	func_80010C6C	8	0	0	-	-	0	0		no
-80010C74	func_80010C74		0	0	-	-	0	0		no
+80010C50	func_80010C50	12	1	1	shared D_80000DA0	-	0	0		ro-no
+80010C5C	func_80010C5C	8	0	0	shared D_80000DA0	-	0	0		no
+80010C64	func_80010C64	8	0	0	shared D_80000DA0	-	0	0		no
+80010C6C	func_80010C6C	8	0	0	shared D_80000DA0	-	0	0		no
+80010C74	func_80010C74		0	0	shared D_80000DA0	-	1	0		no

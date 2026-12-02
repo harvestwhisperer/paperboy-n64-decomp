@@ -6,8 +6,8 @@ START | func_801192F0 | 801192F0 | 0x1C | - | - | tbl:D_800BC740 | - | tu_E1460 
 no | func_8011930C | 8011930C | 0x1C | - | - | tbl:D_800BC740 | - | tu_E1460 | 0 | - | - | 4: tu_E1CC0 tu_E2430 tu_E3240 tu_E4F80
 no | func_80119328 | 80119328 | 0x1C | - | - | tbl:D_800BC740 | - | tu_E1460 | 0 | - | - | 6: tu_E1CC0 tu_E2430 tu_E27E0 tu_E3240 tu_E4F80 tu_E50C0
 no | func_80119344 | 80119344 | 0x1C | - | - | tbl:D_800BC740 | - | tu_E1460 | 0 | - | - | 6: tu_E1CC0 tu_E2430 tu_E27E0 tu_E3240 tu_E4F80 tu_E50C0
-open ro:- da:- | func_80119360 | 80119360 | 0x20 | - | - | tbl:D_800BC740 | - | tu_E1460 | 0 | - | - | 3: tu_E2430 tu_E3240 tu_E4F80
-open ro:- da:- | func_80119380 | 80119380 | 0x1C | - | - | tbl:D_800BC740 | - | tu_E1460 | 0 | - | - | 2: tu_E3240 tu_E4F80
+ro-no ro:shared D_800BC740 da:- | func_80119360 | 80119360 | 0x20 | - | - | tbl:D_800BC740 | - | tu_E1460 | 0 | - | - | 3: tu_E2430 tu_E3240 tu_E4F80
+ro-no ro:shared D_800BC740 da:- | func_80119380 | 80119380 | 0x1C | - | - | tbl:D_800BC740 | - | tu_E1460 | 0 | - | - | 2: tu_E3240 tu_E4F80
 no | func_8011939C | 8011939C | 0x1C | - | - | tbl:D_800BC740 | - | tu_E1460 | 0 | - | - | 5: tu_E1CC0 tu_E2430 tu_E27E0 tu_E3240 tu_E4F80
 no | func_801193B8 | 801193B8 | 0x1C | - | - | tbl:D_800BC740 | - | tu_E1460 | 0 | - | - | 2: tu_E3240 tu_E4F80
 no | func_801193D4 | 801193D4 | 0x24 | - | - | tbl:D_800BC740 | - | tu_E1460 | 1 | - | - | -

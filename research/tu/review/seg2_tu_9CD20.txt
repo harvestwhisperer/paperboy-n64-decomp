@@ -5,5 +5,5 @@
 START | func_800D4940 | 800D4940 | 0x2D8 | - | - | tbl:D_800B56C8 | - | tu_41770 tu_984C0 tu_98F50 tu_9CA70 | 5 | -; shared 2 | - | -
 no | func_800D4C18 | 800D4C18 | 0x40 | - | - | tbl:D_800B56C8 | - | - | 0 | - | - | -
 no | func_800D4C58 | 800D4C58 | 0x8 | - | - | tbl:D_800B56C8 | - | - | 0 | - | - | -
-open ro:- da:- | func_800D4C60 | 800D4C60 | 0x8 | - | - | tbl:D_800B56C8 | - | - | 0 | - | - | -
+ro-no ro:shared D_800B56C8 da:- | func_800D4C60 | 800D4C60 | 0x8 | - | - | tbl:D_800B56C8 | - | - | 0 | - | - | -
 no | func_800D4C68 | 800D4C68 | 0x5C | - | - | tbl:D_800B56C8 | - | - | 0 | - | - | -

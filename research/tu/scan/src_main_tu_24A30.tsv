@@ -21,9 +21,9 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80024418	func_80024418	292	0	0	order	-	1	0		no
 8002453C	func_8002453C	268	0	0	order	-	1	0		no
 80024648	func_80024648	28	0	0	order	-	0	0		no
-80024664	func_80024664	100	0	0	order	-	2	0		no
-800246C8	func_800246C8	148	0	0	order	-	2	0		no
-8002475C	func_8002475C	128	0	0	order	-	3	0		no
+80024664	func_80024664	100	0	0	order	-	3	0		no
+800246C8	func_800246C8	148	0	0	shared D_80001D40	-	2	0		no
+8002475C	func_8002475C	128	0	0	shared D_80001D40	-	3	0		no
 800247DC	func_800247DC	224	0	0	align	-	0	0		no
 800248BC	func_800248BC	16	0	0	align	-	0	0		no
 800248CC	func_800248CC	12	0	0	align	-	0	0		no

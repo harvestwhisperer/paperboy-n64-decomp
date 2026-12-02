@@ -6,13 +6,13 @@
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | func_80046BC0 | 80046BC0 | 0x170 | - | - | tu_D730:1 | func_80046E40 | createmesgqueue createthread libc recvmesg sched sendmesg startthread tu_48AD0 | 1 | D_800766A0 D_800768A0 D_800AE7C0 D_800AE7E0 D_800AE820 D_800AE838 D_800AE880 | - | -
 ro-no ro:- da:shared D_800766A0 | func_80046D30 | 80046D30 | 0x110 | - | - | tbl:D_80004DC0 | - | libc recvmesg sendmesg tu_48AD0 | 0 | D_800766A0 D_800AE7C0 D_800AE820 | - | -
-ro-no ro:- da:shared D_800766A0 | func_80046E40 | 80046E40 | 0x538 | - | func_80046BC0 func_80047C28 | - | - | contquery contreaddata controller createmesgqueue libc motor pfsallocatefile pfsdeletefile pfsfilestate pfsfreeblocks pfsinitpak pfsisplug pfsnumfiles pfsreadwritefile pfsrepairid pfssearchfile recvmesg sendmesg seteventmesg | 1 | D_800768A4 D_800AE7C0 D_800AE840 D_800AE858 D_800AE860 D_800AE878 | - | -
+ro-no ro:shared D_80004DC0 da:shared D_800766A0 | func_80046E40 | 80046E40 | 0x538 | - | func_80046BC0 func_80047C28 | - | - | contquery contreaddata controller createmesgqueue libc motor pfsallocatefile pfsdeletefile pfsfilestate pfsfreeblocks pfsinitpak pfsisplug pfsnumfiles pfsreadwritefile pfsrepairid pfssearchfile recvmesg sendmesg seteventmesg | 1 | D_800768A4 D_800AE7C0 D_800AE840 D_800AE858 D_800AE860 D_800AE878 | - | -
 no | func_80047378 | 80047378 | 0x20 | - | - | tbl:D_80004DC0 | - | - | 0 | - | - | 1: tu_477C0
 no | func_80047398 | 80047398 | 0x20 | - | - | tbl:D_80004DC0 | - | - | 0 | - | - | 1: tu_477C0
 no | func_800473B8 | 800473B8 | 0xC | - | - | - | - | - | 0 | D_800768A4 | - | -
 no | func_800473C4 | 800473C4 | 0x64 | - | - | tu_4A000:1 | - | recvmesg sendmesg | 0 | D_80076880 D_800AE7C0 D_800AE820 | - | -
 no | func_80047428 | 80047428 | 0x68 | - | - | tu_4A000:2 | - | recvmesg sendmesg | 0 | D_80076860 D_800AE7C0 D_800AE820 | - | -
-ro-no ro:ok da:shared D_800766A0 | func_80047490 | 80047490 | 0x68 | - | - | tu_4A000:1 | - | recvmesg sendmesg | 0 | D_80076840 D_800AE7C0 D_800AE820 | - | -
+ro-no ro:shared D_80004DC0 da:shared D_800766A0 | func_80047490 | 80047490 | 0x68 | - | - | tu_4A000:1 | - | recvmesg sendmesg | 0 | D_80076840 D_800AE7C0 D_800AE820 | - | -
 no | func_800474F8 | 800474F8 | 0x60 | - | - | tu_48AD0:1 | - | recvmesg sendmesg | 0 | D_80076820 D_800AE7C0 D_800AE820 | - | -
 no | func_80047558 | 80047558 | 0x60 | - | - | tu_48AD0:1 | - | recvmesg sendmesg | 0 | D_80076800 D_800AE7C0 D_800AE820 | - | -
 no | func_800475B8 | 800475B8 | 0x60 | - | - | tu_48AD0:1 | - | recvmesg sendmesg | 0 | D_800767E0 D_800AE7C0 D_800AE820 | - | -
@@ -24,8 +24,8 @@ no | func_800477D4 | 800477D4 | 0x80 | - | - | tu_49A80:1 tu_4A000:1 | - | recvm
 no | func_80047854 | 80047854 | 0x88 | - | - | tu_49A80:1 | - | recvmesg sendmesg | 0 | D_80076720 D_800AE7C0 D_800AE820 | - | -
 no | func_800478DC | 800478DC | 0xB0 | - | - | tu_AC440:2 | func_80047618 | recvmesg sendmesg | 0 | D_80076700 D_800AE7C0 D_800AE820 | - | -
 no | func_8004798C | 8004798C | 0x64 | - | - | tu_4A000:1 | - | recvmesg sendmesg | 0 | D_80076700 D_800AE7C0 D_800AE820 | - | -
-ro-no ro:ok da:shared D_800766A0 | func_800479F0 | 800479F0 | 0x60 | - | - | tu_49D50:1 | - | recvmesg sendmesg | 0 | D_800766E0 D_800AE7C0 D_800AE820 | - | -
-ro-no ro:ok da:shared D_800766A0 | func_80047A50 | 80047A50 | 0x14 | - | - | tu_4A000:1 | - | - | 0 | - | - | -
+ro-no ro:shared D_80004DC0 da:shared D_800766A0 | func_800479F0 | 800479F0 | 0x60 | - | - | tu_49D50:1 | - | recvmesg sendmesg | 0 | D_800766E0 D_800AE7C0 D_800AE820 | - | -
+ro-no ro:shared D_80004DC0 da:shared D_800766A0 | func_80047A50 | 80047A50 | 0x14 | - | - | tu_4A000:1 | - | - | 0 | - | - | -
 no | func_80047A64 | 80047A64 | 0x14 | - | - | tu_4A000:1 tu_AC440:4 | - | - | 0 | - | - | -
 no | func_80047A78 | 80047A78 | 0xC | - | - | tbl:D_80004DC0 | - | - | 0 | - | - | 2: tu_94AA0 tu_BFF50
 no | func_80047A84 | 80047A84 | 0x110 | - | - | tbl:D_80004DC0 tu_D730:1 | - | - | 0 | - | - | -

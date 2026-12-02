@@ -6,8 +6,8 @@ START | func_800F53A0 | 800F53A0 | 0x94 | - | - | tbl:D_800B88D0 | - | tu_BFF50 
 no | func_800F5434 | 800F5434 | 0x40 | - | - | tbl:D_800B88D0 | - | tu_EA5D0 | 0 | - | - | -
 no | func_800F5474 | 800F5474 | 0x44 | - | - | tbl:D_800B88D0 | - | tu_E2C0 | 0 | - | - | -
 no | func_800F54B8 | 800F54B8 | 0x38 | - | - | tbl:D_800B88D0 | - | - | 0 | - | - | -
-open ro:- da:- | func_800F54F0 | 800F54F0 | 0x24 | - | - | tbl:D_800B88D0 | - | tu_C2F00 | 1 | - | - | -
+ro-no ro:shared D_800B88D0 da:- | func_800F54F0 | 800F54F0 | 0x24 | - | - | tbl:D_800B88D0 | - | tu_C2F00 | 1 | - | - | -
 no | func_800F5514 | 800F5514 | 0x54 | - | - | - | - | tu_C2F00 | 2 | - | - | -
 no | func_800F5568 | 800F5568 | 0x1C | - | - | tbl:D_800B88D0 | - | tu_C2F00 | 0 | - | - | 11: tu_984C0 tu_AFA30 tu_C2E50 tu_CA340 tu_CA5E0 tu_CA700
 no | func_800F5584 | 800F5584 | 0x1C | - | - | tbl:D_800B88D0 | - | tu_C2F00 | 0 | - | - | 8: tu_AFA30 tu_C2E50 tu_CA5E0 tu_CA700 tu_CA7B0 tu_D01A0
-open ro:- da:- | func_800F55A0 | 800F55A0 | 0x1C | - | - | tbl:D_800B88D0 | - | tu_C2F00 | 0 | - | - | 6: tu_C2E50 tu_CA700 tu_CA7B0 tu_CFE20 tu_D01A0 tu_D03F0
+ro-no ro:shared D_800B88D0 da:- | func_800F55A0 | 800F55A0 | 0x1C | - | - | tbl:D_800B88D0 | - | tu_C2F00 | 0 | - | - | 6: tu_C2E50 tu_CA700 tu_CA7B0 tu_CFE20 tu_D01A0 tu_D03F0

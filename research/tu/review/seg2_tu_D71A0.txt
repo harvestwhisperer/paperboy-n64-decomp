@@ -7,6 +7,6 @@ no | func_8010F49C | 8010F49C | 0x60 | - | - | tu_C2F00:1 | - | tu_D9920 | 0 | -
 no | func_8010F4FC | 8010F4FC | 0x10 | - | - | tbl:D_800BB8A0 | - | - | 0 | - | - | -
 no | func_8010F50C | 8010F50C | 0x24 | - | - | - | - | tu_D0710 | 1 | - | - | -
 ro-no ro:shared D_800BB8A0 da:- | func_8010F530 | 8010F530 | 0x70 | - | - | tu_D5370:1 | - | tu_D0710 | 1 | - | - | -
-open ro:- da:- | func_8010F5A0 | 8010F5A0 | 0x18 | - | - | tbl:D_800BB8A0 | - | - | 0 | - | - | -
+ro-no ro:shared D_800BB8A0 da:- | func_8010F5A0 | 8010F5A0 | 0x18 | - | - | tbl:D_800BB8A0 | - | - | 0 | - | - | -
 no | func_8010F5B8 | 8010F5B8 | 0xC8 | - | - | tbl:D_800BB8A0 | - | tu_BFF50 tu_C2F00 tu_D9920 | 0 | - | - | -
 open ro:- da:- | func_8010F680 | 8010F680 | 0x8 | - | - | - | - | - | 0 | - | - | -

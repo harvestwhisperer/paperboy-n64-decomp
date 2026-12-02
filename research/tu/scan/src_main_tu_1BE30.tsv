@@ -23,7 +23,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8001E1B8	func_8001E1B8	8	0	0	shared D_80001628	-	0	0		no
 8001E1C0	func_8001E1C0	8	1	1	shared D_80001628	-	0	0		ro-no
 8001E1C8	func_8001E1C8	8	0	0	shared D_80001628	-	0	0		no
-8001E1D0	func_8001E1D0	12	1	1	shared D_80001628	-	1	0		ro-no
+8001E1D0	func_8001E1D0	12	1	1	shared D_80001628	-	2	0		ro-no
 8001E1DC	func_8001E1DC	324	0	0	shared D_80001628	-	0	0		no
 8001E320	func_8001E320	324	1	1	shared D_80001628	-	0	0		ro-no
 8001E464	func_8001E464	320	0	0	shared D_80001628	-	0	0		no
@@ -32,36 +32,36 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8001E65C	func_8001E65C	100	0	0	shared D_80001628	-	0	0		no
 8001E6C0	func_8001E6C0	100	1	1	shared D_80001628	-	0	0		ro-no
 8001E724	func_8001E724	64	0	0	shared D_80001628	-	0	0		no
-8001E764	func_8001E764	196	0	0	shared D_80001628	-	2	0		no
-8001E828	func_8001E828	92	0	0	align	-	1	0		no
+8001E764	func_8001E764	196	0	0	shared D_80001628	-	3	0		no
+8001E828	func_8001E828	92	0	0	shared D_80001728	-	1	0		no
 8001E884	func_8001E884	200	0	0	shared D_80001728	-	2	0		no
-8001E94C	func_8001E94C	8	0	0	-	-	0	0		no
-8001E954	func_8001E954	12	0	0	-	-	0	0		no
-8001E960	func_8001E960	8	1	1	-	-	0	0		open
-8001E968	func_8001E968	12	0	0	-	-	0	0		no
-8001E974	func_8001E974	24	0	0	-	-	0	0		no
-8001E98C	func_8001E98C	24	0	0	-	-	0	0		no
-8001E9A4	func_8001E9A4	156	0	0	-	-	0	0		no
-8001EA40	func_8001EA40	8	1	1	-	-	0	0		open
-8001EA48	func_8001EA48	12	0	0	-	-	0	0		no
-8001EA54	func_8001EA54	12	0	0	-	-	0	0		no
-8001EA60	func_8001EA60	12	1	1	-	-	0	0		open
-8001EA6C	func_8001EA6C	12	0	0	-	-	0	0		no
-8001EA78	func_8001EA78	12	0	0	-	-	0	0		no
-8001EA84	func_8001EA84	12	0	0	-	-	0	0		no
-8001EA90	func_8001EA90	28	1	1	-	-	0	0		open
-8001EAAC	func_8001EAAC	28	0	0	-	-	0	0		no
-8001EAC8	func_8001EAC8	28	0	0	-	-	0	0		no
-8001EAE4	func_8001EAE4	28	0	0	-	-	0	0		no
-8001EB00	func_8001EB00	28	1	1	-	-	0	0		open
-8001EB1C	func_8001EB1C	28	0	0	-	-	0	0		no
-8001EB38	func_8001EB38	12	0	0	-	-	0	0		no
-8001EB44	func_8001EB44	12	0	0	-	-	0	0		no
-8001EB50	func_8001EB50	12	1	1	-	-	0	0		open
-8001EB5C	func_8001EB5C	12	0	0	-	-	0	0		no
-8001EB68	func_8001EB68	56	0	0	-	-	0	0		no
-8001EBA0	func_8001EBA0	12	1	1	-	-	0	0		open
-8001EBAC	func_8001EBAC	12	0	0	-	-	0	0		no
-8001EBB8	func_8001EBB8	12	0	0	-	-	0	0		no
-8001EBC4	func_8001EBC4	12	0	0	-	-	0	0		no
-8001EBD0	func_8001EBD0		1	1	-	-	0	0		open
+8001E94C	func_8001E94C	8	0	0	shared D_80001778	-	0	0		no
+8001E954	func_8001E954	12	0	0	shared D_80001778	-	0	0		no
+8001E960	func_8001E960	8	1	1	shared D_80001778	-	0	0		ro-no
+8001E968	func_8001E968	12	0	0	shared D_80001778	-	0	0		no
+8001E974	func_8001E974	24	0	0	shared D_80001778	-	0	0		no
+8001E98C	func_8001E98C	24	0	0	shared D_80001778	-	0	0		no
+8001E9A4	func_8001E9A4	156	0	0	shared D_80001778	-	0	0		no
+8001EA40	func_8001EA40	8	1	1	shared D_80001778	-	0	0		ro-no
+8001EA48	func_8001EA48	12	0	0	shared D_80001778	-	0	0		no
+8001EA54	func_8001EA54	12	0	0	shared D_80001778	-	0	0		no
+8001EA60	func_8001EA60	12	1	1	shared D_80001778	-	0	0		ro-no
+8001EA6C	func_8001EA6C	12	0	0	shared D_80001778	-	0	0		no
+8001EA78	func_8001EA78	12	0	0	shared D_80001778	-	0	0		no
+8001EA84	func_8001EA84	12	0	0	shared D_80001778	-	0	0		no
+8001EA90	func_8001EA90	28	1	1	shared D_80001778	-	0	0		ro-no
+8001EAAC	func_8001EAAC	28	0	0	shared D_80001778	-	0	0		no
+8001EAC8	func_8001EAC8	28	0	0	shared D_80001778	-	0	0		no
+8001EAE4	func_8001EAE4	28	0	0	shared D_80001778	-	0	0		no
+8001EB00	func_8001EB00	28	1	1	shared D_80001778	-	0	0		ro-no
+8001EB1C	func_8001EB1C	28	0	0	shared D_80001778	-	0	0		no
+8001EB38	func_8001EB38	12	0	0	shared D_80001778	-	0	0		no
+8001EB44	func_8001EB44	12	0	0	shared D_80001778	-	0	0		no
+8001EB50	func_8001EB50	12	1	1	shared D_80001778	-	0	0		ro-no
+8001EB5C	func_8001EB5C	12	0	0	shared D_80001778	-	0	0		no
+8001EB68	func_8001EB68	56	0	0	shared D_80001778	-	0	0		no
+8001EBA0	func_8001EBA0	12	1	1	shared D_80001778	-	0	0		ro-no
+8001EBAC	func_8001EBAC	12	0	0	shared D_80001778	-	0	0		no
+8001EBB8	func_8001EBB8	12	0	0	shared D_80001778	-	0	0		no
+8001EBC4	func_8001EBC4	12	0	0	shared D_80001778	-	0	0		no
+8001EBD0	func_8001EBD0		1	1	shared D_80001778	-	1	0		ro-no

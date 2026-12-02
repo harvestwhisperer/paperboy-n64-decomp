@@ -3,7 +3,7 @@
 # data: 3 labels 801258F0-801272B0
 # table D_800B4028 (tu_8D9F0, 21 ptrs): func_800C6448 func_800C63A8  + elsewhere tu_40CC0:3 tu_43DD0:8 tu_46B40:1 tu_49630:6 tu_4A9C0:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_800C5610 | 800C5610 | 0xA48 | - | - | tu_A2C70:1 tu_BA380:1 | func_800C6058 | _op_vnew libc string tu_40D10 tu_46B40 tu_B38C0 tu_B48D0 tu_B8300 tu_BD9A0 tu_D730 tu_DB7E0 tu_E3450 | 7: VAR_ATTITUDE || VAR_NEAR || VAR_PBDIST || VAR_PBOK || VAR_PBKO || VAR_SUBSCRIBING | D_801258F4; shared 1 | - | -
+START | func_800C5610 | 800C5610 | 0xA48 | - | - | tu_A2C70:1 tu_BA380:1 | func_800C6058 | _op_vnew libc string tu_40D10 tu_46B40 tu_B38C0 tu_B48D0 tu_B8300 tu_BE2F0 tu_DB7E0 tu_DD50 tu_E3450 | 7: VAR_ATTITUDE || VAR_NEAR || VAR_PBDIST || VAR_PBOK || VAR_PBKO || VAR_SUBSCRIBING | D_801258F4; shared 1 | - | -
 no | func_800C6058 | 800C6058 | 0x2C0 | - | func_800C5610 | - | - | string tu_46B40 tu_B31D0 | 1 | - | - | -
 no | func_800C6318 | 800C6318 | 0x8 | - | - | - | - | - | 0 | - | - | -
 ro-no ro:order da:shared D_801258F4 | func_800C6320 | 800C6320 | 0x8 | - | - | - | - | - | 0 | - | - | -

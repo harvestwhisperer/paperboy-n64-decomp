@@ -7,10 +7,10 @@ no | func_801320E4 | 801320E4 | 0xAC | - | - | tu_F5C80:1 | - | tu_F5430 tu_FCA0
 ro-no ro:align da:- | func_80132190 | 80132190 | 0x3C | - | - | tbl:D_80129BC8 | - | tu_FD0A0 | 0 | - | - | -
 no | func_801321CC | 801321CC | 0x40 | - | func_80132294 | - | - | tu_FD0A0 | 0 | - | - | -
 no | func_8013220C | 8013220C | 0x44 | - | - | tbl:D_80129BC8 | - | - | 0 | - | - | -
-ro-no ro:align da:- | func_80132250 | 80132250 | 0x44 | - | - | tbl:D_80129BC8 | - | - | 0 | - | - | -
+ro-no ro:shared D_80129BC8 da:- | func_80132250 | 80132250 | 0x44 | - | - | tbl:D_80129BC8 | - | - | 0 | - | - | -
 no | func_80132294 | 80132294 | 0x14C | - | - | tbl:D_80129BC8 | func_801321CC | tu_F5430 | 0 | - | - | -
-ro-no ro:align da:- | func_801323E0 | 801323E0 | 0x6C | - | - | tbl:D_80129BC8 | - | - | 1 | - | - | -
+ro-no ro:shared D_80129BC8 da:- | func_801323E0 | 801323E0 | 0x6C | - | - | tbl:D_80129BC8 | - | - | 1 | - | - | -
 no | func_8013244C | 8013244C | 0x4C | - | - | - | - | tu_F5430 | 0 | - | - | -
 no | func_80132498 | 80132498 | 0x38 | - | func_801324D0 | - | - | - | 0 | - | - | -
-ro-no ro:order da:- | func_801324D0 | 801324D0 | 0x3C | - | - | tu_F5C80:1 | func_80132498 | tu_F5430 | 1 | - | - | -
+ro-no ro:shared D_80129BC8 da:- | func_801324D0 | 801324D0 | 0x3C | - | - | tu_F5C80:1 | func_80132498 | tu_F5430 | 1 | - | - | -
 no | func_8013250C | 8013250C | 0x1C | - | - | tbl:D_80129BC8 | - | tu_F5430 | 0 | - | - | 4: tu_FA860 tu_FAC90 tu_FB9B0 tu_FBD10

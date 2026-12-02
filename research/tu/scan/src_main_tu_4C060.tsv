@@ -1,21 +1,11 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8004B460	func_8004B460	308					3	2		start
-8004B594	func_8004B594	32	0	0	ok	-	0	0		no
-8004B5B4	func_8004B5B4	12	0	0	ok	-	0	0		no
-8004B5C0	func_8004B5C0	60	1	1	ok	-	0	0	80005440/4	open+
-8004B5FC	func_8004B5FC	64	0	0	ok	-	0	0		no
-8004B63C	func_8004B63C	96	0	0	ok	-	0	0		no
-8004B69C	func_8004B69C	100	0	0	ok	-	0	0		no
-8004B700	func_8004B700	32	1	1	ok	-	0	0	80005440/4	open+
-8004B720	func_8004B720	44	1	1	ok	-	0	0	80005440/4	open+
-8004B74C	func_8004B74C	36	0	0	ok	-	0	0		no
-8004B770	func_8004B770	216	1	1	ok	-	0	0	80005440/4	open+
-8004B848	func_8004B848	48	0	0	ok	-	0	0		no
-8004B878	func_8004B878	32	0	0	ok	-	0	0		no
-8004B898	func_8004B898	76	0	0	ok	-	1	0		no
-8004B8E4	func_8004B8E4	68	0	0	order	-	0	0		no
-8004B928	func_8004B928	164	0	0	order	-	1	0		no
-8004B9CC	func_8004B9CC	12	0	0	-	-	0	0		no
-8004B9D8	func_8004B9D8	12	0	0	-	-	0	0		no
-8004B9E4	func_8004B9E4	44	0	0	-	-	0	0		no
-8004BA10	func_8004BA10		1	1	-	-	0	0		open
+8004B594	func_8004B594	32	0	0	-	-	0	0		no
+8004B5B4	func_8004B5B4	12	0	0	-	-	0	0		no
+8004B5C0	func_8004B5C0	60	1	1	-	-	0	0		open
+8004B5FC	func_8004B5FC	64	0	0	-	-	0	0		no
+8004B63C	func_8004B63C	96	0	0	-	-	0	0		no
+8004B69C	func_8004B69C	100	0	0	-	-	0	0		no
+8004B700	func_8004B700	32	1	1	-	-	0	0		open
+8004B720	func_8004B720	44	1	1	-	-	0	0		open
+8004B74C	func_8004B74C		0	0	-	-	0	0		no

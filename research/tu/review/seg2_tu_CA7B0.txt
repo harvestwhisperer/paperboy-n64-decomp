@@ -6,4 +6,4 @@ START | func_801023D0 | 801023D0 | 0x24 | - | - | tbl:D_800B9AE0 | - | tu_C2F00 
 no | func_801023F4 | 801023F4 | 0x34 | - | - | - | - | tu_C2F00 | 1 | - | - | -
 no | func_80102428 | 80102428 | 0x1C | - | - | tbl:D_800B9AE0 | - | tu_C2F00 | 0 | - | - | 11: tu_984C0 tu_AFA30 tu_BD780 tu_C2E50 tu_CA340 tu_CA5E0
 no | func_80102444 | 80102444 | 0x1C | - | - | tbl:D_800B9AE0 | - | tu_C2F00 | 0 | - | - | 8: tu_AFA30 tu_BD780 tu_C2E50 tu_CA5E0 tu_CA700 tu_D01A0
-open ro:- da:- | func_80102460 | 80102460 | 0x1C | - | - | tbl:D_800B9AE0 | - | tu_C2F00 | 0 | - | - | 6: tu_BD780 tu_C2E50 tu_CA700 tu_CFE20 tu_D01A0 tu_D03F0
+ro-no ro:shared D_800B9AE0 da:- | func_80102460 | 80102460 | 0x1C | - | - | tbl:D_800B9AE0 | - | tu_C2F00 | 0 | - | - | 6: tu_BD780 tu_C2E50 tu_CA700 tu_CFE20 tu_D01A0 tu_D03F0

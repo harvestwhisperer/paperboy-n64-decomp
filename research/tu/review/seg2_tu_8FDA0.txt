@@ -1,8 +1,8 @@
 # src/seg2/tu_8FDA0  us rom 8FDA0-90C08  vram 800C79C0-800C8828  29 functions
 # rodata: 2 labels 800B4610-800B4620
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_800C79C0 | 800C79C0 | 0x410 | - | - | tu_90C10:1 | func_800C868C func_800C86A8 func_800C86B0 func_800C86C8 func_800C86E0 func_800C86F8 func_800C8700 func_800C871C func_800C8724 func_800C8748 func_800C8778 func_800C8794 func_800C879C func_800C87A4 func_800C87AC | tu_90C10 tu_D730 | 2 | -; shared 1 | - | -
-open ro:- da:- | func_800C7DD0 | 800C7DD0 | 0x270 | - | - | tu_90C10:1 | - | tu_90C10 tu_D730 | 0 | -; shared 1 | - | -
+START | func_800C79C0 | 800C79C0 | 0x410 | - | - | tu_90C10:1 | func_800C868C func_800C86A8 func_800C86B0 func_800C86C8 func_800C86E0 func_800C86F8 func_800C8700 func_800C871C func_800C8724 func_800C8748 func_800C8778 func_800C8794 func_800C879C func_800C87A4 func_800C87AC | tu_90C10 tu_DD50 | 2 | -; shared 1 | - | -
+open ro:- da:- | func_800C7DD0 | 800C7DD0 | 0x270 | - | - | tu_90C10:1 | - | tu_90C10 tu_DD50 | 0 | -; shared 1 | - | -
 open ro:- da:- | func_800C8040 | 800C8040 | 0x104 | - | - | tu_A2C70:1 tu_DE2B0:1 tu_DE960:1 | - | - | 0 | - | - | -
 no | func_800C8144 | 800C8144 | 0x12C | - | - | tu_BFF50:7 | func_800C8270 | sqrtf tu_EA5D0 | 0 | - | - | -
 open ro:- da:- | func_800C8270 | 800C8270 | 0x120 | - | func_800C8144 | tu_BFF50:1 tu_D0BF0:1 tu_DE960:2 | - | tu_11890 tu_EA5D0 | 0 | - | - | -

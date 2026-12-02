@@ -5,27 +5,27 @@
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | func_8013B980 | 8013B980 | 0x1A8 | - | func_8013BB28 | - | - | tu_E2C0 | 6 | D_80148290; shared 3 | - | -
 no | func_8013BB28 | 8013BB28 | 0x400 | - | - | tbl:D_8012B938 | func_8013B980 | tu_A2C70 tu_AFA30 tu_B38C0 tu_BFF50 tu_DBE20 tu_E2C0 | 18: %VABT:GO || If Using a Rumble Pak%Cinsert it now | -; shared 6 | - | -
-no | func_8013BF28 | 8013BF28 | 0x2E8 | - | - | tbl:D_8012B938 | - | tu_4C060 tu_9D0B0 tu_E2C0 | 14 | -; shared 3 | - | -
-ro-no ro:align da:- | func_8013C210 | 8013C210 | 0x19C | - | - | tbl:D_8012B938 | - | tu_B3770 | 5 | -; shared 1 | - | -
+no | func_8013BF28 | 8013BF28 | 0x2E8 | - | - | tbl:D_8012B938 | - | tu_4C370 tu_9D0B0 tu_E2C0 | 14 | -; shared 3 | - | -
+ro-no ro:shared D_8012B938 da:- | func_8013C210 | 8013C210 | 0x19C | - | - | tbl:D_8012B938 | - | tu_B3770 | 5 | -; shared 1 | - | -
 no | func_8013C3AC | 8013C3AC | 0x50 | - | - | tu_85BC0:1 | - | - | 4 | - | - | -
 no | func_8013C3FC | 8013C3FC | 0x8 | - | - | tbl:D_8012B938 | - | - | 0 | - | - | -
 no | func_8013C404 | 8013C404 | 0x8 | - | - | tbl:D_8012B938 | - | - | 0 | - | - | -
 no | func_8013C40C | 8013C40C | 0x24 | - | - | tbl:D_8012B938 | - | tu_A2C70 | 0 | -; shared 1 | - | -
-ro-no ro:order da:- | func_8013C430 | 8013C430 | 0x24 | - | - | tbl:D_8012B938 | - | tu_AFA30 | 1 | - | - | -
+ro-no ro:shared D_8012B938 da:- | func_8013C430 | 8013C430 | 0x24 | - | - | tbl:D_8012B938 | - | tu_AFA30 | 1 | - | - | -
 no | func_8013C454 | 8013C454 | 0x34 | - | - | tu_A2C70:1 | - | tu_AFA30 | 1 | - | - | -
 no | func_8013C488 | 8013C488 | 0x1C | - | - | tbl:D_8012B938 | - | tu_AFA30 | 0 | - | - | 12: tu_102110 tu_103130 tu_1049B0 tu_9F5C0 tu_9F7C0 tu_AEDE0
 no | func_8013C4A4 | 8013C4A4 | 0x80 | - | - | - | - | tu_B38C0 tu_BFF50 | 0 | -; shared 1 | - | -
 no | func_8013C524 | 8013C524 | 0xA0 | - | - | - | - | tu_A2C70 | 0 | -; shared 3 | - | -
 no | func_8013C5C4 | 8013C5C4 | 0x50 | - | - | tbl:D_8012B938 | - | tu_AFA30 | 0 | - | - | -
 no | func_8013C614 | 8013C614 | 0xC | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_8013C620 | 8013C620 | 0x8 | - | - | tbl:D_8012B938 | - | - | 0 | - | - | -
+ro-no ro:shared D_8012B938 da:- | func_8013C620 | 8013C620 | 0x8 | - | - | tbl:D_8012B938 | - | - | 0 | - | - | -
 no | func_8013C628 | 8013C628 | 0x8 | - | - | tbl:D_8012B938 | - | - | 0 | - | - | -
-open ro:- da:- | func_8013C630 | 8013C630 | 0x8 | - | - | tbl:D_8012B938 | - | - | 0 | - | - | -
+ro-no ro:shared D_8012B938 da:- | func_8013C630 | 8013C630 | 0x8 | - | - | tbl:D_8012B938 | - | - | 0 | - | - | -
 no | func_8013C638 | 8013C638 | 0x8 | - | - | tbl:D_8012B938 | - | - | 0 | - | - | -
-open ro:- da:- | func_8013C640 | 8013C640 | 0x8 | - | - | tbl:D_8012B938 | - | - | 0 | - | - | -
+ro-no ro:shared D_8012B938 da:- | func_8013C640 | 8013C640 | 0x8 | - | - | tbl:D_8012B938 | - | - | 0 | - | - | -
 no | func_8013C648 | 8013C648 | 0x8 | - | - | tbl:D_8012B938 | - | - | 0 | - | - | -
-open ro:- da:- | func_8013C650 | 8013C650 | 0x8 | - | - | tbl:D_8012B938 | - | - | 0 | - | - | -
+ro-no ro:shared D_8012B938 da:- | func_8013C650 | 8013C650 | 0x8 | - | - | tbl:D_8012B938 | - | - | 0 | - | - | -
 no | func_8013C658 | 8013C658 | 0x8 | - | - | tbl:D_8012B938 | - | - | 0 | - | - | -
-open ro:- da:- | func_8013C660 | 8013C660 | 0x8 | - | - | tbl:D_8012B938 | - | - | 0 | - | - | -
+ro-no ro:shared D_8012B938 da:- | func_8013C660 | 8013C660 | 0x8 | - | - | tbl:D_8012B938 | - | - | 0 | - | - | -
 no | func_8013C668 | 8013C668 | 0x8 | - | - | tbl:D_8012B938 | - | - | 0 | - | - | -
-open ro:- da:- | func_8013C670 | 8013C670 | 0x8 | - | - | tbl:D_8012B938 | - | - | 0 | - | - | -
+ro-no ro:shared D_8012B938 da:- | func_8013C670 | 8013C670 | 0x8 | - | - | tbl:D_8012B938 | - | - | 0 | - | - | -

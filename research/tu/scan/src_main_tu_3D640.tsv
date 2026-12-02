@@ -3,13 +3,13 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8003CC08	func_8003CC08	652	0	0	align	-	4	0		no
 8003CE94	func_8003CE94	84	0	0	align	-	0	0		no
 8003CEE8	func_8003CEE8	96	0	0	align	-	0	0		no
-8003CF48	func_8003CF48	8	0	0	align	-	0	0		no
-8003CF50	func_8003CF50	8	1	1	align	-	0	0		ro-no
-8003CF58	func_8003CF58	8	0	0	align	-	0	0		no
-8003CF60	func_8003CF60	8	1	1	align	-	0	0		ro-no
-8003CF68	func_8003CF68	8	0	0	align	-	0	0		no
-8003CF70	func_8003CF70	300	1	1	align	-	1	0		ro-no
-8003D09C	func_8003D09C	48	0	0	order	-	1	0		no
+8003CF48	func_8003CF48	8	0	0	align	-	1	0		no
+8003CF50	func_8003CF50	8	1	1	shared D_80003CE8	-	1	0		ro-no
+8003CF58	func_8003CF58	8	0	0	shared D_80003CE8	-	1	0		no
+8003CF60	func_8003CF60	8	1	1	shared D_80003CE8	-	1	0		ro-no
+8003CF68	func_8003CF68	8	0	0	shared D_80003CE8	-	1	0		no
+8003CF70	func_8003CF70	300	1	1	shared D_80003CE8	-	2	0		ro-no
+8003D09C	func_8003D09C	48	0	0	shared D_80003CE8	-	1	0		no
 8003D0CC	func_8003D0CC	96	0	0	shared D_80003CE8	-	4	0		no
 8003D12C	func_8003D12C	36	0	0	-	-	0	0		no
 8003D150	func_8003D150	28	1	1	-	-	0	0		open
@@ -20,12 +20,4 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8003D1D4	func_8003D1D4	12	0	0	-	-	0	0		no
 8003D1E0	func_8003D1E0	12	1	1	-	-	0	0		open
 8003D1EC	func_8003D1EC	8	0	0	-	-	0	0		no
-8003D1F4	func_8003D1F4	12	0	0	-	-	0	0		no
-8003D200	func_8003D200	8	1	1	-	-	0	0		open
-8003D208	func_8003D208	8	0	0	-	-	0	0		no
-8003D210	func_8003D210	8	1	1	-	-	0	0		open
-8003D218	func_8003D218	8	0	0	-	-	0	0		no
-8003D220	func_8003D220	8	1	1	-	-	0	0		open
-8003D228	func_8003D228	8	0	0	-	-	0	0		no
-8003D230	func_8003D230	8	1	1	-	-	0	0		open
-8003D238	func_8003D238		0	0	-	-	0	0		no
+8003D1F4	func_8003D1F4		0	0	-	-	0	0		no

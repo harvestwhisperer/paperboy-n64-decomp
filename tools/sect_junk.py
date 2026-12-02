@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Find linker junk in .rodata and .data: object boundaries inside a TU's section piece.
 
-    tools/sect_junk.py        writes research/tu/sect_junk.tsv, prints the boundaries inside pieces
+    tools/sect_junk.py           writes research/tu/sect_junk.tsv, prints the boundaries inside pieces
+    tools/sect_junk.py --apply   also adds an atlas row at every boundary inside a splat label
+                                 (`D_<us vram>`, so splat starts a label there; then re-split)
 
 The linker pads every object's section to 0x10 with junk bytes (stale code pointers, source text),
 not zeros, and the junk differs between builds. A word of a label that differs between us and pal,
@@ -12,7 +14,8 @@ one object never reaches 12 bytes before a string or word, so junk that ends the
 between objects.
 
 Columns: boundary (us vram), section, the label holding the junk, its TU, the us/pal words,
-`inside` when the boundary falls inside the TU's piece (a hidden boundary) or `end`.
+`inside` when the boundary falls inside the TU's piece (a hidden boundary), `end`, or `label`
+when the junk ends inside a splat label (the label runs on into the next object; split it there).
 Junk that equals in both versions, or that splat's labels hide, is not found: the list is a lower
 bound. Real data that differs by version (VERSION_DATA) is excluded by hand.
 """
@@ -32,7 +35,10 @@ LINE = re.compile(r"/\* ([0-9A-F]+) ([0-9A-F]{8})")
 DLABEL = re.compile(r"^dlabel (\w+)")
 ROMS = {"us": "baserom.z64", "pal": "baserom.pal.z64"}
 # labels whose differing words are real version differences (docs/version_diffs.md), not junk
-VERSION_DATA = {"D_80127B48"}  # a constant, 110 in us, 112 in pal
+VERSION_DATA = {
+    "D_80127B30", "D_80127B48", "D_80127B60", "D_80127BCC",  # a constant, 110 in us, 112 in pal
+    "D_800026E0",  # a table of small integers whose first entries differ (0x1B/0x1A vs 0x37/0x36)
+}
 OUT = ROOT / "research/tu/sect_junk.tsv"
 
 
@@ -91,18 +97,29 @@ def scan() -> list[dict]:
             continue
         au, ap = int(r["us"], 16), int(r["pal"], 16)
         su, sp = lab["us"].get(au), lab["pal"].get(ap)
-        if not su or not sp or not su[3] or not sp[3] or su[3] % 16 or su[3] - au != sp[3] - ap:
+        if not su or not sp or not su[3] or not sp[3] or su[3] - au != sp[3] - ap:
             continue
         end = su[3]
-        for o in range(max(0, (end - 16) - au), end - au - 3, 4):
+
+        def junk(o: int) -> str | None:
+            """us/pal words at offset o into the label, if they are junk."""
             wu = int.from_bytes(roms["us"][su[1] + o:su[1] + o + 4], "big")
             wp = int.from_bytes(roms["pal"][sp[1] + o:sp[1] + o + 4], "big")
-            if wu != wp and not reloc(wu, wp):
-                t = r["tu"]
-                out.append({"boundary": f"{end:08X}", "section": su[2], "label": r["name"], "tu": t,
-                            "words": f"{wu:08X}/{wp:08X}",
-                            "where": "inside" if end < piece_end.get((t, su[2]), 0) else "end"})
-                break
+            return f"{wu:08X}/{wp:08X}" if wu != wp and not reloc(wu, wp) else None
+
+        t = r["tu"]
+        for b in range((au | 15) + 1, end + 1, 16):
+            before = [w for o in range(max(0, b - 16 - au), b - au, 4) if (w := junk(o))]
+            if not before:
+                continue
+            if b == end:
+                where = "inside" if end < piece_end.get((t, su[2]), 0) else "end"
+            elif any(junk(o) for o in range(b - au, min(end, b + 16) - au, 4)):
+                continue  # a version difference that goes on: data, not padding
+            else:
+                where = "label"  # the label runs on past the junk: split it at b
+            out.append({"boundary": f"{b:08X}", "section": su[2], "label": r["name"], "tu": t,
+                        "words": before[0], "where": where})
     return sorted(out, key=lambda d: d["boundary"])
 
 
@@ -112,17 +129,44 @@ def read() -> list[dict]:
     return list(csv.DictReader(OUT.open(), delimiter="\t"))
 
 
+def add_rows(found: list[dict]) -> int:
+    """Atlas rows at the boundaries inside labels: the next object's first label."""
+    rows = atlas.read_csv(atlas.SYMBOLS, atlas.SYM_FIELDS)
+    by_name = {r["name"]: r for r in rows}
+    have = {(r["kind"], r["us"]) for r in rows}
+    n = 0
+    for d in found:
+        if d["where"] != "label":
+            continue
+        lab = by_name[d["label"]]
+        b = int(d["boundary"], 16)
+        off = b - int(lab["us"], 16)
+        if (lab["kind"], f"{b:08X}") in have:
+            continue
+        row = {k: "" for k in atlas.SYM_FIELDS}
+        row.update(name=f"D_{b:08X}", kind=lab["kind"], us=f"{b:08X}", pal=f"{int(lab['pal'], 16) + off:08X}",
+                   status="auto", notes="object start after linker junk (tools/sect_junk.py)")
+        rows.append(row)
+        n += 1
+    if n:
+        atlas.write_csv(atlas.SYMBOLS, atlas.SYM_FIELDS, sorted(rows, key=atlas.sort_key))
+        atlas.cmd_gen()
+    return n
+
+
 def main() -> int:
     found = scan()
+    if "--apply" in sys.argv[1:]:
+        print(f"atlas: {add_rows(found)} object-start label(s) added; re-split (`make all-versions`)")
     with OUT.open("w", newline="") as fh:
         w = csv.DictWriter(fh, ["boundary", "section", "label", "tu", "words", "where"], delimiter="\t",
                            lineterminator="\n")
         w.writeheader()
         w.writerows(found)
-    inside = [d for d in found if d["where"] == "inside"]
+    inside = [d for d in found if d["where"] in ("inside", "label")]
     for d in inside:
-        print(f"{d['boundary']} {d['section']:6} {d['tu']:22} {d['label']} {d['words']}")
-    print(f"{len(found)} junk boundar(ies), {len(inside)} inside a TU's piece -> {OUT.relative_to(ROOT)}")
+        print(f"{d['boundary']} {d['section']:6} {d['tu']:22} {d['label']} {d['words']} {d['where']}")
+    print(f"{len(found)} junk boundar(ies), {len(inside)} inside a TU's piece or a label -> {OUT.relative_to(ROOT)}")
     return 0
 
 

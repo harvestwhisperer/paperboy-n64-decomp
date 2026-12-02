@@ -4,13 +4,13 @@
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | func_80132960 | 80132960 | 0x190 | - | - | tu_F5C80:1 | func_80133068 | tu_46B40 tu_F5430 tu_FA860 | 1 | - | - | -
 ro-no ro:align da:- | func_80132AF0 | 80132AF0 | 0x140 | - | - | tbl:D_80129C98 | - | - | 0 | - | - | -
-ro-no ro:align da:- | func_80132C30 | 80132C30 | 0x138 | - | - | tu_F5C80:1 | - | tu_F5430 | 0 | - | - | -
+ro-no ro:shared D_80129C98 da:- | func_80132C30 | 80132C30 | 0x138 | - | - | tu_F5C80:1 | - | tu_F5430 | 0 | - | - | -
 no | func_80132D68 | 80132D68 | 0x58 | - | - | tbl:D_80129C98 | - | - | 0 | - | - | -
-ro-no ro:align da:- | func_80132DC0 | 80132DC0 | 0x4C | - | - | tbl:D_80129C98 | - | - | 0 | - | - | -
+ro-no ro:shared D_80129C98 da:- | func_80132DC0 | 80132DC0 | 0x4C | - | - | tbl:D_80129C98 | - | - | 0 | - | - | -
 no | func_80132E0C | 80132E0C | 0x44 | - | - | tbl:D_80129C98 | - | - | 0 | - | - | -
-ro-no ro:align da:- | func_80132E50 | 80132E50 | 0x108 | - | func_80132F58 | - | - | - | 0 | - | - | -
+ro-no ro:shared D_80129C98 da:- | func_80132E50 | 80132E50 | 0x108 | - | func_80132F58 | - | - | - | 0 | - | - | -
 no | func_80132F58 | 80132F58 | 0x110 | - | - | tbl:D_80129C98 | func_80132E50 | tu_F5430 | 0 | - | - | -
 no | func_80133068 | 80133068 | 0x5C | - | func_80132960 | - | - | tu_F5430 tu_FA860 | 2 | - | - | -
 no | func_801330C4 | 801330C4 | 0x5C | - | func_80133120 | - | - | tu_F5430 tu_FA860 | 2 | - | - | -
-ro-no ro:order da:- | func_80133120 | 80133120 | 0x3C | - | - | tu_F5C80:1 | func_801330C4 | tu_FA860 | 1 | - | - | -
+ro-no ro:shared D_80129C98 da:- | func_80133120 | 80133120 | 0x3C | - | - | tu_F5C80:1 | func_801330C4 | tu_FA860 | 1 | - | - | -
 no | func_8013315C | 8013315C | 0x1C | - | - | tbl:D_80129C98 | - | tu_F5430 | 0 | - | - | 4: tu_FA220 tu_FA860 tu_FB9B0 tu_FBD10

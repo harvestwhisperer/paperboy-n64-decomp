@@ -3,7 +3,7 @@
 # data: 7 labels 801274D0-80127530
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | func_800CEC50 | 800CEC50 | 0x100 | - | - | tu_86D20:1 | func_800CF9CC | tu_94AA0 | 1 | -; shared 2 | - | -
-ro-no ro:align da:- | func_800CED50 | 800CED50 | 0x1AC | - | func_800CEEFC | tu_8EB0:1 | func_800CF5B8 func_800CF644 | tu_94AA0 tu_BD9A0 tu_CA860 | 0 | -; shared 4 | - | -
+ro-no ro:align da:- | func_800CED50 | 800CED50 | 0x1AC | - | func_800CEEFC | tu_8EB0:1 | func_800CF5B8 func_800CF644 | tu_94AA0 tu_BE2F0 tu_CA860 | 0 | -; shared 4 | - | -
 no | func_800CEEFC | 800CEEFC | 0x294 | - | - | tu_85BC0:1 | func_800CED50 func_800CF5C8 func_800CF604 func_800CF778 func_800CF9E8 | tu_94AA0 | 2 | -; shared 2 | - | -
 ro-no ro:align da:- | func_800CF190 | 800CF190 | 0x140 | - | - | tu_85BC0:1 | - | _udivdi3 gettime | 4 | D_801274D8 D_801274DC D_801274EC | - | -
 ro-no ro:align da:order | func_800CF2D0 | 800CF2D0 | 0x194 | - | - | tu_C2F00:2 | func_800CF710 func_800CF850 | - | 0 | - | - | -
@@ -32,7 +32,7 @@ no | func_800CF9CC | 800CF9CC | 0x1C | - | func_800CEC50 | - | - | - | 0 | - | -
 no | func_800CF9E8 | 800CF9E8 | 0x2C | - | func_800CEEFC | - | - | tu_B38C0 | 0 | -; shared 1 | - | -
 no | func_800CFA14 | 800CFA14 | 0x38 | - | - | tu_CA860:1 | - | tu_B38C0 | 0 | -; shared 1 | - | -
 no | func_800CFA4C | 800CFA4C | 0x20 | - | - | tu_BD9A0:2 | - | - | 0 | - | - | -
-no | func_800CFA6C | 800CFA6C | 0x78 | - | - | tu_86D20:1 | - | tu_BD9A0 | 0 | -; shared 3 | - | -
+no | func_800CFA6C | 800CFA6C | 0x78 | - | - | tu_86D20:1 | - | tu_BE2F0 | 0 | -; shared 3 | - | -
 no | func_800CFAE4 | 800CFAE4 | 0x58 | - | - | tu_85BC0:3 tu_88A80:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 tu_A2C70:1 tu_B2220:4 tu_CA860:3 | - | tu_9D0B0 | 0 | -; shared 2 | - | -
 no | func_800CFB3C | 800CFB3C | 0x14 | - | - | tu_85BC0:1 tu_98F50:2 tu_9E530:1 tu_B2220:1 tu_C2F00:1 tu_CA860:18 | - | - | 0 | -; shared 1 | - | -
 ro-no ro:align da:- | func_800CFB50 | 800CFB50 | 0x50 | - | - | tu_86D20:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -

@@ -4,14 +4,14 @@
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | func_8011A050 | 8011A050 | 0x134 | - | func_8011A214 | - | - | - | 0 | - | - | -
 no | func_8011A184 | 8011A184 | 0x1C | - | - | tbl:D_800BC880 | - | tu_E1460 | 0 | - | - | 6: tu_E16D0 tu_E1CC0 tu_E27E0 tu_E3240 tu_E4F80 tu_E50C0
-open ro:- da:- | func_8011A1A0 | 8011A1A0 | 0x1C | - | - | tbl:D_800BC880 | - | tu_E1460 | 0 | - | - | 4: tu_E16D0 tu_E1CC0 tu_E3240 tu_E4F80
+ro-no ro:shared D_800BC880 da:- | func_8011A1A0 | 8011A1A0 | 0x1C | - | - | tbl:D_800BC880 | - | tu_E1460 | 0 | - | - | 4: tu_E16D0 tu_E1CC0 tu_E3240 tu_E4F80
 no | func_8011A1BC | 8011A1BC | 0x1C | - | - | tbl:D_800BC880 | - | tu_E1460 | 0 | - | - | 6: tu_E16D0 tu_E1CC0 tu_E27E0 tu_E3240 tu_E4F80 tu_E50C0
 no | func_8011A1D8 | 8011A1D8 | 0x1C | - | - | tbl:D_800BC880 | - | tu_E1460 | 0 | - | - | 6: tu_E16D0 tu_E1CC0 tu_E27E0 tu_E3240 tu_E4F80 tu_E50C0
 no | func_8011A1F4 | 8011A1F4 | 0x20 | - | - | tbl:D_800BC880 | - | tu_E1460 | 0 | - | - | 3: tu_E16D0 tu_E3240 tu_E4F80
 no | func_8011A214 | 8011A214 | 0xAC | - | - | tbl:D_800BC880 | func_8011A050 | - | 0 | - | - | -
-open ro:- da:- | func_8011A2C0 | 8011A2C0 | 0x1C | - | - | tbl:D_800BC880 | - | tu_E1460 | 0 | - | - | 5: tu_E16D0 tu_E1CC0 tu_E27E0 tu_E3240 tu_E4F80
+ro-no ro:shared D_800BC880 da:- | func_8011A2C0 | 8011A2C0 | 0x1C | - | - | tbl:D_800BC880 | - | tu_E1460 | 0 | - | - | 5: tu_E16D0 tu_E1CC0 tu_E27E0 tu_E3240 tu_E4F80
 no | func_8011A2DC | 8011A2DC | 0xA4 | - | - | tbl:D_800BC880 | - | tu_E1460 | 0 | - | - | -
-open ro:- da:- | func_8011A380 | 8011A380 | 0x24 | - | - | tbl:D_800BC880 | - | tu_E1460 | 1 | - | - | -
+ro-no ro:shared D_800BC880 da:- | func_8011A380 | 8011A380 | 0x24 | - | - | tbl:D_800BC880 | - | tu_E1460 | 1 | - | - | -
 no | func_8011A3A4 | 8011A3A4 | 0x40 | - | - | tu_E1810:2 | - | tu_E1460 | 1 | - | - | -
 no | func_8011A3E4 | 8011A3E4 | 0x8 | - | - | tbl:D_800BC880 | - | - | 0 | - | - | -
 no | func_8011A3EC | 8011A3EC | 0xC | - | - | tbl:D_800BC880 | - | - | 0 | - | - | -

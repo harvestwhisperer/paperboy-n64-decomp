@@ -1,5 +1,5 @@
-# src/seg3/tu_10B520  us rom 10B520-10FA40  vram 801431F0-80147710  69 functions
-# rodata: 31 labels 8012CB70-8012D010
+# src/seg3/tu_10B520  us rom 10B520-10F9E0  vram 801431F0-801476B0  67 functions
+# rodata: 30 labels 8012CB70-8012D000
 # data: 1 labels 80148350-80148360
 # table D_80003AD8 (tu_3C030, 22 ptrs): func_80143520 func_801452C0 func_801431F0 func_801468C0  + elsewhere tu_3C030:18
 # table D_8012CE90 (tu_10B520, 21 ptrs): func_80147398  + elsewhere tu_40CC0:5 tu_43DD0:8 tu_46B40:1 tu_49630:6
@@ -16,8 +16,8 @@ no | func_801449A4 | 801449A4 | 0x248 | - | func_801431F0 | - | - | _op_vnew lib
 no | func_80144BEC | 80144BEC | 0x3B4 | - | func_801431F0 | - | - | _op_vnew libc tu_46B40 | 5 | - | - | -
 ro-no ro:shared D_8012CB70 da:- | func_80144FA0 | 80144FA0 | 0x170 | - | func_801431F0 | - | - | _op_vnew libc tu_46B40 | 0 | - | - | -
 ro-no ro:shared D_8012CB70 da:- | func_80145110 | 80145110 | 0x1B0 | - | func_801431F0 | - | - | _op_vnew libc tu_46B40 | 0 | - | - | -
-ro-no ro:shared D_8012CB70 da:- | func_801452C0 | 801452C0 | 0x308 | - | - | tbl:D_80003AD8 tbl:D_8012CF40 | func_801476D4 | _op_vnew tu_1F7F0 tu_24A30 tu_4BF70 tu_E5930 tu_E5AB0 tu_E7550 tu_E9740 | 1 | -; shared 1 | - | -
-no | func_801455C8 | 801455C8 | 0xDC0 | - | func_801431F0 | - | func_80146388 func_801476B0 | tu_110160 tu_1F7F0 tu_24A30 tu_25690 tu_E5AB0 tu_E9740 | 6 | - | - | -
+ro-no ro:shared D_8012CB70 da:- | func_801452C0 | 801452C0 | 0x308 | - | - | tbl:D_80003AD8 tbl:D_8012CF40 | - | _op_vnew tu_10F9E0 tu_1F7F0 tu_24A30 tu_4BF70 tu_E5930 tu_E5AB0 tu_E7550 tu_E9740 | 1 | -; shared 1 | - | -
+no | func_801455C8 | 801455C8 | 0xDC0 | - | func_801431F0 | - | func_80146388 | tu_10F9E0 tu_110160 tu_1F7F0 tu_24A30 tu_25690 tu_E5AB0 tu_E9740 | 6 | - | - | -
 no | func_80146388 | 80146388 | 0x1CC | - | func_801455C8 | - | - | tu_146D0 tu_1F7F0 tu_25690 | 0 | - | - | -
 no | func_80146554 | 80146554 | 0x148 | - | - | - | - | tu_10FA40 tu_146D0 | 0 | - | - | -
 no | func_8014669C | 8014669C | 0x224 | - | - | - | - | tu_11B40 tu_22520 tu_23450 tu_E5930 tu_EA5D0 tu_ECC20 | 0 | - | - | -
@@ -28,16 +28,16 @@ ro-no ro:shared D_8012CB70 da:- | func_80146960 | 80146960 | 0xB0 | - | - | - | 
 ro-no ro:shared D_8012CB70 da:- | func_80146A10 | 80146A10 | 0xB4 | - | - | tu_3C030:1 | - | tu_110160 | 1 | - | - | -
 no | func_80146AC4 | 80146AC4 | 0xD0 | - | - | - | - | tu_110160 | 0 | - | - | -
 no | func_80146B94 | 80146B94 | 0xBC | - | func_801439C4 func_80143E14 func_8014434C | - | - | _op_vnew tu_46B40 | 0 | - | - | -
-open+ ro:ok da:- | func_80146C50 | 80146C50 | 0xA0 | - | func_801431F0 | - | - | _op_vnew libc tu_46B40 | 0 | - | - | -
-open+ ro:ok da:- | func_80146CF0 | 80146CF0 | 0xA0 | - | func_801431F0 | - | - | _op_vnew libc tu_46B40 | 0 | - | - | -
-open+ ro:ok da:- | func_80146D90 | 80146D90 | 0xA0 | - | func_801431F0 | - | - | _op_vnew libc tu_46B40 | 0 | - | - | -
-open+ ro:ok da:- | func_80146E30 | 80146E30 | 0xA0 | - | func_801431F0 | - | - | _op_vnew libc tu_46B40 | 0 | - | - | -
-open+ ro:ok da:- | func_80146ED0 | 80146ED0 | 0xA0 | - | func_801431F0 | - | - | _op_vnew libc tu_46B40 | 0 | - | - | -
-open+ ro:ok da:- | func_80146F70 | 80146F70 | 0xA0 | - | func_801431F0 | - | - | _op_vnew libc tu_46B40 | 0 | - | - | -
-open+ ro:ok da:- | func_80147010 | 80147010 | 0xA0 | - | func_801431F0 | - | - | _op_vnew libc tu_46B40 | 0 | - | - | -
-open+ ro:ok da:- | func_801470B0 | 801470B0 | 0xA0 | - | func_801431F0 | - | - | _op_vnew libc tu_46B40 | 0 | - | - | -
-open+ ro:ok da:- | func_80147150 | 80147150 | 0xA0 | - | func_801431F0 | - | - | _op_vnew libc tu_46B40 | 0 | - | - | -
-open+ ro:ok da:- | func_801471F0 | 801471F0 | 0x8C | - | - | tbl:D_8012CF40 tu_3C030:1 | func_801437B4 | tu_25690 tu_4BF70 | 1 | - | - | -
+ro-no ro:shared D_8012CE90 da:- | func_80146C50 | 80146C50 | 0xA0 | - | func_801431F0 | - | - | _op_vnew libc tu_46B40 | 0 | - | - | -
+ro-no ro:shared D_8012CE90 da:- | func_80146CF0 | 80146CF0 | 0xA0 | - | func_801431F0 | - | - | _op_vnew libc tu_46B40 | 0 | - | - | -
+ro-no ro:shared D_8012CE90 da:- | func_80146D90 | 80146D90 | 0xA0 | - | func_801431F0 | - | - | _op_vnew libc tu_46B40 | 0 | - | - | -
+ro-no ro:shared D_8012CE90 da:- | func_80146E30 | 80146E30 | 0xA0 | - | func_801431F0 | - | - | _op_vnew libc tu_46B40 | 0 | - | - | -
+ro-no ro:shared D_8012CE90 da:- | func_80146ED0 | 80146ED0 | 0xA0 | - | func_801431F0 | - | - | _op_vnew libc tu_46B40 | 0 | - | - | -
+ro-no ro:shared D_8012CE90 da:- | func_80146F70 | 80146F70 | 0xA0 | - | func_801431F0 | - | - | _op_vnew libc tu_46B40 | 0 | - | - | -
+ro-no ro:shared D_8012CE90 da:- | func_80147010 | 80147010 | 0xA0 | - | func_801431F0 | - | - | _op_vnew libc tu_46B40 | 0 | - | - | -
+ro-no ro:shared D_8012CE90 da:- | func_801470B0 | 801470B0 | 0xA0 | - | func_801431F0 | - | - | _op_vnew libc tu_46B40 | 0 | - | - | -
+ro-no ro:shared D_8012CE90 da:- | func_80147150 | 80147150 | 0xA0 | - | func_801431F0 | - | - | _op_vnew libc tu_46B40 | 0 | - | - | -
+ro-no ro:shared D_8012CE90 da:- | func_801471F0 | 801471F0 | 0x8C | - | - | tbl:D_8012CF40 tu_3C030:1 | func_801437B4 | tu_25690 tu_4BF70 | 1 | - | - | -
 no | func_8014727C | 8014727C | 0xBC | - | func_80147338 | - | - | - | 1 | - | - | -
 no | func_80147338 | 80147338 | 0x60 | - | - | tu_3C030:1 | func_8014727C | tu_25690 | 1 | - | - | -
 no | func_80147398 | 80147398 | 0x1C | - | - | tbl:D_8012CE90 | - | tu_46B40 | 0 | - | - | 19: tu_10A650 tu_10FA40 tu_11B40 tu_17910 tu_21010 tu_21F80
@@ -47,7 +47,7 @@ no | func_80147438 | 80147438 | 0x10 | - | - | - | - | - | 0 | - | - | -
 no | func_80147448 | 80147448 | 0x10 | - | - | - | - | - | 0 | - | - | -
 no | func_80147458 | 80147458 | 0x34 | - | - | - | - | tu_25690 | 0 | - | - | -
 no | func_8014748C | 8014748C | 0x34 | - | - | - | - | tu_25690 | 0 | - | - | -
-open+ ro:ok da:- | func_801474C0 | 801474C0 | 0x34 | - | - | - | - | tu_25690 | 0 | - | - | -
+open ro:- da:- | func_801474C0 | 801474C0 | 0x34 | - | - | - | - | tu_25690 | 0 | - | - | -
 no | func_801474F4 | 801474F4 | 0x34 | - | - | - | - | tu_25690 | 0 | - | - | -
 no | func_80147528 | 80147528 | 0x34 | - | - | - | - | tu_25690 | 0 | - | - | -
 no | func_8014755C | 8014755C | 0x18 | - | - | - | - | - | 0 | - | - | -
@@ -56,21 +56,19 @@ no | func_8014758C | 8014758C | 0x20 | - | - | - | - | - | 0 | - | - | -
 no | func_801475AC | 801475AC | 0x18 | - | - | - | - | - | 0 | - | - | -
 no | func_801475C4 | 801475C4 | 0x20 | - | - | - | - | - | 0 | - | - | -
 no | func_801475E4 | 801475E4 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_41CE0 tu_94AA0 tu_BFF50
-open+ ro:ok da:- | func_801475F0 | 801475F0 | 0xC | - | - | - | - | - | 0 | - | - | 2: tu_94AA0 tu_BFF50
+open ro:- da:- | func_801475F0 | 801475F0 | 0xC | - | - | - | - | - | 0 | - | - | 2: tu_94AA0 tu_BFF50
 no | func_801475FC | 801475FC | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_94AA0 tu_A2C70 tu_BFF50 tu_D260 tu_F5C80
 no | func_80147608 | 80147608 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_3DE40 tu_94AA0 tu_A2C70 tu_BFF50 tu_D260
 no | func_80147614 | 80147614 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_94AA0 tu_D260 tu_F5C80
-open+ ro:ok da:- | func_80147620 | 80147620 | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_A2C70
+open ro:- da:- | func_80147620 | 80147620 | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_A2C70
 no | func_8014762C | 8014762C | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_1BE30
 no | func_80147638 | 80147638 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_1BE30 tu_2F750 tu_41CE0 tu_94AA0 tu_A2C70
 no | func_80147644 | 80147644 | 0xC | - | - | - | - | - | 0 | - | - | 9: tu_1BE30 tu_41CE0 tu_7FE0 tu_94AA0 tu_96EA0 tu_98090
-open+ ro:ok da:- | func_80147650 | 80147650 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_1AA60 tu_3F580 tu_42940 tu_46B40 tu_ED560
+open ro:- da:- | func_80147650 | 80147650 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_1AA60 tu_3F580 tu_42940 tu_46B40 tu_ED560
 no | func_8014765C | 8014765C | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_177B0 tu_1AA60 tu_42940
 no | func_80147668 | 80147668 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_146D0 tu_1AA60 tu_42940
 no | func_80147674 | 80147674 | 0xC | - | - | - | - | - | 0 | - | - | 6: tu_1077B0 tu_108210 tu_23450 tu_41CE0 tu_94AA0 tu_E5AB0
-open+ ro:ok da:- | func_80147680 | 80147680 | 0xC | - | - | - | - | - | 0 | - | - | 11: tu_108960 tu_10A650 tu_18120 tu_29290 tu_38440 tu_41CE0
+open ro:- da:- | func_80147680 | 80147680 | 0xC | - | - | - | - | - | 0 | - | - | 11: tu_108960 tu_10A650 tu_18120 tu_29290 tu_38440 tu_41CE0
 no | func_8014768C | 8014768C | 0xC | - | - | - | - | - | 0 | - | - | 17: player tu_108960 tu_16970 tu_17440 tu_17910 tu_21B40
 no | func_80147698 | 80147698 | 0xC | - | - | - | - | - | 0 | - | - | 19: tu_108960 tu_16970 tu_17440 tu_25B30 tu_27750 tu_28F80
-no | func_801476A4 | 801476A4 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_17880 tu_25690 tu_43DD0 tu_96380 tu_E1460
-open+ ro:ok da:- | func_801476B0 | 801476B0 | 0x24 | - | func_801455C8 | tu_108580:1 | - | tu_E2C0 | 0 | - | - | -
-no | func_801476D4 | 801476D4 | 0x3C | - | func_801452C0 | tu_108960:1 | - | tu_E9740 | 1 | - | - | -
+no | func_801476A4 | 801476A4 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_17880 tu_25690 tu_455F0 tu_96380 tu_E1460

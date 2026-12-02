@@ -32,7 +32,7 @@ no | func_80019724 | 80019724 | 0xDC | - | func_800176EC | - | func_800178D0 | -
 ro-no ro:shared D_80001530 da:shared D_8006F624 | func_80019800 | 80019800 | 0xC4 | - | func_800176EC | - | - | - | 0 | D_8006F624 | - | -
 no | func_800198C4 | 800198C4 | 0x60 | - | func_80019D08 | tbl:D_80001580 tu_2D1C0:1 | - | _op_vdel | 0 | - | - | -
 no | func_80019924 | 80019924 | 0x6C | - | func_80019990 func_80019ABC func_80019BE8 | - | - | _op_vnew tu_4BF70 | 1 | -; shared 1 | - | -
-ro-no ro:ok da:align | func_80019990 | 80019990 | 0x12C | - | - | - | func_80019924 | tu_10CC0 | 0 | - | - | -
+ro-no ro:shared D_80001580 da:align | func_80019990 | 80019990 | 0x12C | - | - | - | func_80019924 | tu_10CC0 | 0 | - | - | -
 no | func_80019ABC | 80019ABC | 0x12C | - | - | - | func_80019924 | - | 0 | D_8006F628 | - | -
 no | func_80019BE8 | 80019BE8 | 0xF4 | - | - | tu_17910:1 | func_80019924 | tu_10CC0 | 0 | - | - | -
 no | func_80019CDC | 80019CDC | 0x2C | - | func_80019D58 | - | - | - | 0 | - | - | -

@@ -9,6 +9,6 @@ no | func_80012954 | 80012954 | 0x394 | - | - | tbl:D_80001068 | - | string tu_1
 no | func_80012CE8 | 80012CE8 | 0x2A4 | - | - | tbl:D_80001068 | - | string tu_43DD0 tu_476E0 | 1 | - | - | -
 no | func_80012F8C | 80012F8C | 0x9B0 | - | - | tbl:D_80001068 | - | _op_vdel _op_vnew string tu_1BE30 tu_43DD0 tu_476E0 | 1 | - | - | -
 no | func_8001393C | 8001393C | 0x124 | - | - | tbl:D_80001068 | - | _op_vdel _op_vnew libc string tu_1BE30 | 1 | D_8006F610 | - | -
-ro-no ro:align da:shared D_8006F610 | func_80013A60 | 80013A60 | 0x10 | - | - | tbl:D_80001068 | - | - | 0 | D_8006F610 | - | -
-ro-no ro:align da:- | func_80013A70 | 80013A70 | 0x40 | - | - | tu_1AA60:1 | - | tu_1BE30 | 1 | - | - | -
-open ro:- da:- | func_80013AB0 | 80013AB0 | 0x1C | - | - | tbl:D_80001068 | - | tu_1BE30 | 0 | - | - | 1: tu_27D10
+ro-no ro:shared D_80001068 da:shared D_8006F610 | func_80013A60 | 80013A60 | 0x10 | - | - | tbl:D_80001068 | - | - | 0 | D_8006F610 | - | -
+ro-no ro:shared D_80001068 da:- | func_80013A70 | 80013A70 | 0x40 | - | - | tu_1AA60:1 | - | tu_1BE30 | 1 | - | - | -
+ro-no ro:shared D_80001068 da:- | func_80013AB0 | 80013AB0 | 0x1C | - | - | tbl:D_80001068 | - | tu_1BE30 | 0 | - | - | 1: tu_27D10

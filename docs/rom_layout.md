@@ -90,16 +90,18 @@ function can start.
 
 Every junk pad in `.text` is an object boundary (inside an object, functions are contiguous), so
 `tools/tu_split.py` first cut game code at every pad: 258 TUs. An object that ends exactly on a
-0x10 boundary leaves no pad, so a review pass looked for the rest (`research/tu/review/`): 50 more
-cuts, 308 game TUs (main 116, seg2 159, seg3 33; category `game`), the same in `us` and `pal`, named
-`src/<seg>/tu_<us .text rom>` (the original file names are unknown; the segment folders are
-navigation only). 296 are `split`; 12 are `candidate`, with the unresolved cut in their notes.
+0x10 boundary leaves no pad, so a review pass looked for the rest (`research/tu/review/`:
+`batch_*.md`, then `candidates.md`): 62 more cuts, 320 game TUs (main 122, seg2 163, seg3 35;
+category `game`, all `split`), the same in `us` and `pal`, named `src/<seg>/tu_<us .text rom>` (the
+original file names are unknown; the segment folders are navigation only). Five possible cuts
+that only semantics support are not made; the TUs' notes keep them.
 
 A cut without a pad needs positive evidence (`tools/tu_scan.py`, `tools/tu_evidence.py`):
 
 - **Junk in `.rodata`/`.data`** (`tools/sect_junk.py`, below): it places a boundary in the section
   pieces; when one function start alone fits it (`.rodata` used before the cut lies below the
-  junk, after it above), the junk places the `.text` cut too (verdict `junk`; 13 cuts).
+  junk, after it above; a vtable counts as used by the methods only it holds), the junk places
+  the `.text` cut too (verdict `junk`). 31 of the 62 cuts have junk evidence (basis `junk` in `research/tu/review_cuts.spec`).
 - **Section order** (`open+`): both sides use their own `.rodata`/`.data`, disjoint and in order.
 - **Semantics**, needed with `open+`: separate classes (vtables, ctor/dtor pairs), private
   `.data`/`.bss` clusters, call graph (a static-looking helper stays with its callers), subsystem.
@@ -121,22 +123,26 @@ object (half are followed by a misaligned function).
 The linker pads each object's `.rodata` and `.data` to 0x10 with junk like `.text` (stale code
 pointers, source text such as `"ere open"`, `"ocated;\r"`, `"Spli"`), so junk ends an object.
 `tools/sect_junk.py` finds the junk that differs between `us` and `pal` and is not a relocation, in
-the last 0x10 block of a label that ends on a 0x10 boundary (`research/tu/sect_junk.tsv`): 168
-boundaries. 163 coincide with a piece boundary of `tools/tu_owner.py`'s assignment (an independent
-check of it); 5 lie inside a piece and are recorded as candidates. Alignment inside one object never
-pads 12 bytes before a string or word. Junk equal in both versions, or swallowed by a splat label
-(several vtable labels run 8 bytes into the junk after them), is not found. A real version
-difference in data (`D_80127B48`, 110 → 112) is excluded by hand.
+the last 0x10 block before a 0x10 boundary, where a label ends or (with no further difference after
+it) inside a label that runs on into the next object (`research/tu/sect_junk.tsv`). `--apply` adds
+an atlas row at each boundary inside a label (13, mostly vtables). All 181 boundaries now fall
+between two TUs' pieces: the owner assignment and the cuts agree with every one. Alignment inside
+one object never pads 12 bytes before a string or word, and vtables are 8-aligned (192 of 194), so
+the 4 bytes of zeros before a vtable say nothing. Junk equal in both versions is not found. Real
+version differences in data are excluded by hand (`D_80127B30`…`D_80127BCC`, 110 → 112;
+`D_800026E0`, a small-integer table).
 
 ## Sections per TU
 
 Each segment's `.rodata`, `.data` and `.bss` are in object order, like `.text`.
 `tools/tu_owner.py` gives every label an owner TU (references, then a monotone assignment in .text
-order that changes TU only at a 16-aligned address, `research/tu/owners.tsv`), and
+order that changes TU only at a 16-aligned address, `research/tu/owners.tsv`; a vtable goes with
+the TU of the methods only it holds, since constructors elsewhere only refer to it, and a TU change
+right after junk is preferred), and
 `tools/sect_split.py` writes one piece per TU into every config.
 
-- Pieces per version: `.rodata` 300, `.data` 145, `.bss` 35.
-- `.rodata` is file-local: of 2755 referenced labels, 2737 are used by their owner alone. The 18
+- Pieces per version: `.rodata` 314, `.data` 151, `.bss` 35.
+- `.rodata` is file-local: of 2755 referenced labels, 2736 are used by their owner alone. The 19
   used from another TU are vtables that a constructor elsewhere stores (`D_80003278`, three in
   seg2, ...), tables shared by related classes in neighbouring TUs (`D_800037A8`, ...), libultra
   tables shared by two objects (`__osRcpImTable`-like `D_80005980`, cosf/sinf), the linker lists,

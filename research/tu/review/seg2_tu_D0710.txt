@@ -22,7 +22,7 @@
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | func_80108330 | 80108330 | 0x30 | - | - | tu_D07B0:1 tu_D0A00:1 tu_D0BF0:2 tu_D1840:1 tu_D5370:1 tu_D5660:1 tu_D5D00:1 tu_D5D70:1 tu_D6330:1 tu_D6590:1 tu_D6680:1 tu_D67B0:1 tu_D69F0:1 tu_D6F50:1 tu_D6FC0:1 tu_D71A0:1 tu_D7A70:1 tu_D85A0:1 tu_D9020:1 | - | tu_4BF70 | 1 | - | - | -
 ro-no ro:shared D_800BB200 da:- | func_80108360 | 80108360 | 0x20 | - | - | tu_D07B0:1 tu_D0A00:1 tu_D0BF0:2 tu_D1840:1 tu_D5660:1 tu_D5D00:1 tu_D5D70:1 tu_D6330:1 tu_D6590:1 tu_D6680:1 tu_D67B0:1 tu_D69F0:1 tu_D6F50:1 tu_D6FC0:1 tu_D71A0:1 tu_D7A70:1 tu_D85A0:1 tu_D9020:1 | - | - | 1 | - | - | -
-open ro:- da:- | func_80108380 | 80108380 | 0x8 | - | - | tbl:D_800BB200 | - | - | 0 | - | - | -
+ro-no ro:shared D_800BB200 da:- | func_80108380 | 80108380 | 0x8 | - | - | tbl:D_800BB200 | - | - | 0 | - | - | -
 no | func_80108388 | 80108388 | 0x8 | - | - | tbl:D_800BB200 tbl:D_800BB5E0 tbl:D_800BB7F0 | - | - | 0 | - | - | -
 open ro:- da:- | func_80108390 | 80108390 | 0x8 | - | - | tbl:D_800BB200 tbl:D_800BB4B0 tbl:D_800BB598 tbl:D_800BB5E0 tbl:D_800BB640 tbl:D_800BB6C0 tbl:D_800BB700 tbl:D_800BB740 tbl:D_800BB7B8 tbl:D_800BB7F0 tbl:D_800BB840 tbl:D_800BB8A0 tbl:D_800BB930 tbl:D_800BB998 | - | - | 0 | - | - | -
 no | func_80108398 | 80108398 | 0x8 | - | - | tu_D5370:1 | - | - | 0 | - | - | -

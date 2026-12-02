@@ -1,5 +1,5 @@
 # src/seg2/tu_9CA70  us rom 9CA70-9CD1C  vram 800D4690-800D493C  12 functions
-# rodata: 2 labels 800B55D0-800B5610
+# rodata: 3 labels 800B55C0-800B5610
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | func_800D4690 | 800D4690 | 0x48 | - | - | tu_86D20:1 | - | - | 0 | - | - | -
 no | func_800D46D8 | 800D46D8 | 0x20 | - | - | - | - | - | 0 | - | - | -

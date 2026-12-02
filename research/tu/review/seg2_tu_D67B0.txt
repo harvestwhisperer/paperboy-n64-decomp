@@ -4,6 +4,6 @@
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | func_8010E3D0 | 8010E3D0 | 0x24 | - | - | - | - | tu_D0710 | 1 | - | - | -
 no | func_8010E3F4 | 8010E3F4 | 0x4C | - | - | tu_D5370:1 | - | tu_D0710 | 2 | - | - | -
-ro-no ro:align da:- | func_8010E440 | 8010E440 | 0x11C | - | - | tbl:D_800BB740 | - | tu_E2C0 | 4 | - | - | -
+ro-no ro:shared D_800BB740 da:- | func_8010E440 | 8010E440 | 0x11C | - | - | tbl:D_800BB740 | - | tu_E2C0 | 4 | - | - | -
 no | func_8010E55C | 8010E55C | 0xAC | - | - | tbl:D_800BB740 | - | tu_C2F00 | 2 | - | - | -
 no | func_8010E608 | 8010E608 | 0x8 | - | - | - | - | - | 0 | - | - | -

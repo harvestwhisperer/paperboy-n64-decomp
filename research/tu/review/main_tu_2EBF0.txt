@@ -6,8 +6,8 @@
 START | func_8002DFF0 | 8002DFF0 | 0xC | - | - | tu_7FE0:1 | - | - | 0 | D_80072BF0 | - | -
 no | func_8002DFFC | 8002DFFC | 0x1C | - | - | tbl:D_80002AC8 | - | tu_E8FD0 | 0 | - | - | -
 no | func_8002E018 | 8002E018 | 0x88 | - | - | tbl:D_80002AC8 | - | - | 0 | - | - | -
-ro-no ro:- da:shared D_80072BF0 | func_8002E0A0 | 8002E0A0 | 0x20 | - | - | tbl:D_80002AC8 | - | - | 0 | - | - | -
-ro-no ro:- da:shared D_80072BF0 | func_8002E0C0 | 8002E0C0 | 0x94 | - | func_8002E218 | tbl:D_80002AC8 | - | _op_vdel tu_E8FD0 | 0 | - | - | -
+ro-no ro:shared D_80002AC8 da:shared D_80072BF0 | func_8002E0A0 | 8002E0A0 | 0x20 | - | - | tbl:D_80002AC8 | - | - | 0 | - | - | -
+ro-no ro:shared D_80002AC8 da:shared D_80072BF0 | func_8002E0C0 | 8002E0C0 | 0x94 | - | func_8002E218 | tbl:D_80002AC8 | - | _op_vdel tu_E8FD0 | 0 | - | - | -
 no | func_8002E154 | 8002E154 | 0xC4 | - | - | tbl:D_80002AC8 | - | _op_vnew tu_2DC10 tu_4BF70 | 1 | D_80072BF0 | - | -
 no | func_8002E218 | 8002E218 | 0x48 | - | - | tbl:D_80002AC8 | func_8002E0C0 | tu_E8FD0 | 1 | - | - | -
 ro-no ro:shared D_80002AC8 da:- | func_8002E260 | 8002E260 | 0x38 | - | - | tu_39890:1 | - | tu_E8FD0 | 1 | - | - | -

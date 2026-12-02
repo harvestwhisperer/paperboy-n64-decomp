@@ -9,17 +9,17 @@ no | func_800EB664 | 800EB664 | 0x24 | - | - | tbl:D_800B85A8 tu_A2C70:1 tu_BA38
 no | func_800EB688 | 800EB688 | 0x44 | - | - | tu_A2C70:1 tu_BA380:1 | - | tu_96380 | 1 | - | - | -
 no | func_800EB6CC | 800EB6CC | 0x18 | - | - | tu_103CB0:2 tu_A80B0:1 | - | - | 0 | - | - | -
 no | func_800EB6E4 | 800EB6E4 | 0xC | - | - | tu_103CB0:2 tu_A80B0:1 | - | - | 0 | - | - | 9: tu_108960 tu_17910 tu_23450 tu_41CE0 tu_43650 tu_90C10
-open ro:- da:- | func_800EB6F0 | 800EB6F0 | 0x10 | - | - | tu_A2C70:1 tu_BA380:1 | - | - | 0 | - | - | -
-open ro:- da:- | func_800EB700 | 800EB700 | 0x8 | - | - | tbl:D_800B85A8 | - | - | 0 | - | - | -
+ro-no ro:shared D_800B85A8 da:- | func_800EB6F0 | 800EB6F0 | 0x10 | - | - | tu_A2C70:1 tu_BA380:1 | - | - | 0 | - | - | -
+ro-no ro:shared D_800B85A8 da:- | func_800EB700 | 800EB700 | 0x8 | - | - | tbl:D_800B85A8 | - | - | 0 | - | - | -
 no | func_800EB708 | 800EB708 | 0x8 | - | - | tu_97030:2 | - | - | 0 | - | - | -
-open ro:- da:- | func_800EB710 | 800EB710 | 0x84 | - | - | tu_97030:1 | - | - | 0 | - | - | -
+ro-no ro:shared D_800B85A8 da:- | func_800EB710 | 800EB710 | 0x84 | - | - | tu_97030:1 | - | - | 0 | - | - | -
 no | func_800EB794 | 800EB794 | 0xA0 | - | - | tu_C2F00:1 | - | tu_EA5D0 | 0 | -; shared 1 | - | -
 no | func_800EB834 | 800EB834 | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | func_800EB83C | 800EB83C | 0x1C | - | - | tu_A2C70:1 tu_BA380:1 | - | - | 0 | -; shared 2 | - | -
 no | func_800EB858 | 800EB858 | 0x8 | - | - | tbl:D_800B85A8 | - | - | 0 | - | - | -
-open ro:- da:- | func_800EB860 | 800EB860 | 0x310 | - | - | tu_BA380:1 | - | _op_vdel tu_97030 tu_B48D0 tu_B8300 tu_BD9A0 tu_D9920 tu_DB7E0 | 0 | - | - | -
+open ro:- da:- | func_800EB860 | 800EB860 | 0x310 | - | - | tu_BA380:1 | - | _op_vdel tu_97030 tu_B48D0 tu_B8300 tu_BE2F0 tu_D9920 tu_DB7E0 | 0 | - | - | -
 open ro:- da:- | func_800EBB70 | 800EBB70 | 0x108 | - | - | tu_8D9F0:1 | - | _op_vnew tu_4BF70 tu_DB7E0 | 0 | -; shared 1 | - | -
-no | func_800EBC78 | 800EBC78 | 0x6C | - | - | tu_8D9F0:1 | - | tu_4BF70 tu_BD9A0 | 0 | -; shared 1 | - | -
+no | func_800EBC78 | 800EBC78 | 0x6C | - | - | tu_8D9F0:1 | - | tu_4BF70 tu_BE2F0 | 0 | -; shared 1 | - | -
 no | func_800EBCE4 | 800EBCE4 | 0x108 | - | - | tu_8D9F0:1 | - | _op_vnew tu_4BF70 tu_97030 | 0 | -; shared 1 | - | -
 no | func_800EBDEC | 800EBDEC | 0x40 | - | - | tu_8D9F0:1 | - | tu_B31D0 | 0 | -; shared 1 | - | -
 no | func_800EBE2C | 800EBE2C | 0x108 | - | - | tu_8D9F0:1 | - | _op_vnew tu_4BF70 tu_D9920 | 0 | -; shared 1 | - | -
@@ -34,8 +34,8 @@ open ro:- da:- | func_800EC2E0 | 800EC2E0 | 0x18 | - | - | - | - | - | 0 | - | -
 no | func_800EC2F8 | 800EC2F8 | 0x18 | - | - | tu_BA380:1 | - | - | 0 | - | - | -
 open ro:- da:- | func_800EC310 | 800EC310 | 0x18 | - | - | tu_BA380:2 | - | - | 0 | - | - | -
 no | func_800EC328 | 800EC328 | 0x2C | - | - | tu_C2F00:2 | - | - | 0 | - | - | -
-no | func_800EC354 | 800EC354 | 0x20 | - | - | tu_C2F00:2 | - | tu_BD9A0 | 0 | - | - | -
-no | func_800EC374 | 800EC374 | 0x24 | - | - | tu_C2F00:4 tu_CA860:2 | - | tu_BD9A0 | 0 | - | - | -
+no | func_800EC354 | 800EC354 | 0x20 | - | - | tu_C2F00:2 | - | tu_BE2F0 | 0 | - | - | -
+no | func_800EC374 | 800EC374 | 0x24 | - | - | tu_C2F00:4 tu_CA860:2 | - | tu_BE2F0 | 0 | - | - | -
 no | func_800EC398 | 800EC398 | 0x20 | - | - | tu_C2F00:1 | - | - | 0 | - | - | -
 no | func_800EC3B8 | 800EC3B8 | 0x18 | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | func_800EC3D0 | 800EC3D0 | 0x10 | - | - | tu_C2F00:1 | - | - | 0 | - | - | -
@@ -44,4 +44,4 @@ no | func_800EC41C | 800EC41C | 0x24 | - | - | tu_BA380:1 tu_C2F00:1 | - | tu_4B
 open ro:- da:- | func_800EC440 | 800EC440 | 0x60 | - | - | tu_BA380:1 tu_C2F00:1 | - | - | 0 | - | - | -
 open ro:- da:- | func_800EC4A0 | 800EC4A0 | 0x10 | - | - | tu_BA380:1 tu_C2F00:2 | - | - | 0 | - | - | -
 open ro:- da:- | func_800EC4B0 | 800EC4B0 | 0x18 | - | - | - | - | - | 0 | - | - | -
-no | func_800EC4C8 | 800EC4C8 | 0x1C | - | - | tu_8D9F0:1 | - | tu_D730 | 0 | - | - | -
+no | func_800EC4C8 | 800EC4C8 | 0x1C | - | - | tu_8D9F0:1 | - | tu_DD50 | 0 | - | - | -

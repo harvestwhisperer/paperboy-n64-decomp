@@ -1,6 +1,5 @@
-# src/main/tu_D730  us rom D730-E2B8  vram 8000CB30-8000D6B8  30 functions
-# rodata: 5 labels 80000B70-80000CF0
-# data: 2 labels 8006ADE0-8006C5F0
+# src/main/tu_D730  us rom D730-DD50  vram 8000CB30-8000D150  18 functions
+# rodata: 3 labels 80000B70-80000CE0
 # bss: 1 labels 80079460-800864B0
 # ctor list: func_8000CB30
 # dtor list: func_8000CB60
@@ -11,29 +10,17 @@ START | func_8000CB30 | 8000CB30 | 0x30 | - | - | - | - | tu_2A500 | 1 | D_80079
 open ro:- da:- | func_8000CB60 | 8000CB60 | 0x3C | - | - | - | - | tu_2A500 | 1 | D_80079460 | dtor | -
 no | func_8000CB9C | 8000CB9C | 0x48 | - | - | tbl:D_80000B78 | - | - | 0 | - | - | -
 no | func_8000CBE4 | 8000CBE4 | 0xC | - | - | tbl:D_80000B78 | - | - | 0 | - | - | -
-ro-no ro:shared D_80000BF8 da:- | func_8000CBF0 | 8000CBF0 | 0xB8 | - | - | tbl:D_80000B78 | - | _udivdi3 gettime tu_477C0 | 0 | - | - | -
+ro-no ro:shared D_80000B78 da:- | func_8000CBF0 | 8000CBF0 | 0xB8 | - | - | tbl:D_80000B78 | - | _udivdi3 gettime tu_477C0 | 0 | - | - | -
 no | func_8000CCA8 | 8000CCA8 | 0x8 | - | - | tbl:D_80000B78 | - | - | 0 | - | - | -
-ro-no ro:shared D_80000BF8 da:- | func_8000CCB0 | 8000CCB0 | 0x128 | - | - | tbl:D_80000B78 | - | - | 0 | - | - | -
-no | func_8000CDD8 | 8000CDD8 | 0xA0 | - | func_8000CF9C | - | - | tu_43DD0 tu_49630 | 1 | -; shared 2 | - | -
+ro-no ro:shared D_80000B78 da:- | func_8000CCB0 | 8000CCB0 | 0x128 | - | - | tbl:D_80000B78 | - | - | 0 | - | - | -
+no | func_8000CDD8 | 8000CDD8 | 0xA0 | - | func_8000CF9C | - | - | tu_455F0 tu_49630 | 1 | -; shared 2 | - | -
 no | func_8000CE78 | 8000CE78 | 0xC | - | - | tbl:D_80000B78 | - | - | 0 | - | - | -
 no | func_8000CE84 | 8000CE84 | 0x30 | - | - | tbl:D_80000B78 | - | tu_39890 | 0 | - | - | -
 no | func_8000CEB4 | 8000CEB4 | 0x20 | - | - | tbl:D_80000B78 | - | tu_477C0 | 0 | - | - | -
 no | func_8000CED4 | 8000CED4 | 0x2C | - | - | tbl:D_80000B78 | - | tu_477C0 | 0 | - | - | -
-ro-no ro:shared D_80000BF8 da:- | func_8000CF00 | 8000CF00 | 0x38 | - | func_8000D040 | tbl:D_80000B78 | - | - | 0 | - | - | -
+ro-no ro:shared D_80000B78 da:- | func_8000CF00 | 8000CF00 | 0x38 | - | func_8000D040 | tbl:D_80000B78 | - | - | 0 | - | - | -
 no | func_8000CF38 | 8000CF38 | 0x64 | - | - | tbl:D_80000B78 | - | - | 0 | - | - | -
 no | func_8000CF9C | 8000CF9C | 0xA4 | - | - | tbl:D_80000B78 | func_8000CDD8 | gettime | 0 | - | - | -
-ro-no ro:shared D_80000BF8 da:- | func_8000D040 | 8000D040 | 0x70 | - | - | tbl:D_80000B78 | func_8000CF00 | tu_2A500 tu_477C0 tu_D260 | 2 | - | - | -
+ro-no ro:shared D_80000B78 da:- | func_8000D040 | 8000D040 | 0x70 | - | - | tbl:D_80000B78 | func_8000CF00 | tu_2A500 tu_477C0 tu_D260 | 2 | - | - | -
 ro-no ro:shared D_80000B78 da:- | func_8000D0B0 | 8000D0B0 | 0x70 | - | - | tu_7FE0:1 | - | tu_2A500 tu_477C0 tu_4B7D0 tu_D260 | 2 | - | - | -
 ro-no ro:shared D_80000BF8 da:- | func_8000D120 | 8000D120 | 0x30 | - | - | tbl:D_80000BF8 | - | tu_4BF70 | 1 | - | - | -
-open+ ro:ok da:- | func_8000D150 | 8000D150 | 0x120 | - | - | - | - | - | 0 | - | - | -
-open+ ro:ok da:- | func_8000D270 | 8000D270 | 0x50 | - | - | tu_102110:1 tu_103130:1 tu_4ACE0:1 tu_4C060:1 tu_4E9C0:1 tu_4ECE0:1 tu_4EE50:1 tu_85BC0:1 tu_86D20:1 tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 tu_8AF90:1 tu_8BA90:2 tu_8D9F0:1 tu_8E850:1 tu_8F080:1 tu_8F360:1 tu_8F7D0:1 tu_90C10:2 tu_94AA0:1 tu_9FDA0:1 tu_A2C70:1 tu_A80B0:9 tu_BA380:1 tu_BCAA0:4 tu_BFF50:2 tu_C2F00:2 tu_CA860:12 tu_D04A0:1 tu_D1840:1 tu_D9020:1 tu_DBE20:2 tu_FF910:8 | - | libc | 0 | - | - | -
-open+ ro:ok da:- | func_8000D2C0 | 8000D2C0 | 0x3C | - | - | tu_4CD90:1 tu_85BC0:1 tu_86D20:1 tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 tu_90C10:1 tu_94AA0:1 tu_9FDA0:1 tu_A2470:4 tu_A80B0:2 tu_B1680:1 tu_BD9A0:1 tu_BFF50:1 | - | string | 1 | - | - | -
-no | func_8000D2FC | 8000D2FC | 0x78 | - | - | tu_4CD90:1 tu_4DF80:1 tu_4E790:1 tu_4E9C0:1 tu_85BC0:1 tu_86D20:1 tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 tu_8F7D0:1 tu_8FDA0:2 tu_90C10:1 tu_94AA0:1 tu_96EA0:2 tu_98090:2 tu_9FDA0:1 tu_A2470:1 tu_A2C70:1 tu_A80B0:2 tu_B31D0:3 tu_B38C0:1 tu_B8300:2 tu_BA380:2 tu_BCAA0:2 tu_BD9A0:1 tu_BFF50:1 tu_D04A0:1 tu_D1840:1 tu_DBE20:1 tu_E3450:8 tu_E47D0:1 | - | string | 0 | - | - | -
-no | func_8000D374 | 8000D374 | 0xC4 | - | - | tu_4CD90:1 tu_4E3C0:1 tu_4E790:2 tu_94AA0:2 tu_B31D0:3 tu_BCFA0:6 tu_BD9A0:1 tu_BFF50:2 tu_C2F00:1 tu_CA860:1 tu_DE2B0:1 tu_E3450:1 tu_E47D0:1 | - | libc | 1 | - | - | -
-no | func_8000D438 | 8000D438 | 0x1C | - | - | - | - | libc | 0 | - | - | -
-no | func_8000D454 | 8000D454 | 0x3C | - | - | - | - | string | 1 | - | - | -
-ro-no ro:shared D_80000CE4 da:- | func_8000D490 | 8000D490 | 0x78 | - | - | - | - | string | 0 | - | - | -
-no | func_8000D508 | 8000D508 | 0xC4 | - | - | - | - | libc | 1 | - | - | -
-no | func_8000D5CC | 8000D5CC | 0x54 | - | - | tu_4E9C0:1 tu_4ECE0:1 tu_4EE50:1 tu_8AB10:1 tu_8D9F0:1 tu_8F080:1 tu_90C10:14 tu_A2C70:1 tu_BA380:5 tu_DE2B0:1 | - | libc | 1: . | - | - | -
-open ro:- da:- | func_8000D620 | 8000D620 | 0x70 | - | - | tu_90C10:15 tu_BA380:5 | - | string | 0 | - | - | -
-open ro:- da:- | func_8000D690 | 8000D690 | 0x28 | - | - | - | - | gettime | 0 | -; shared 1 | - | -

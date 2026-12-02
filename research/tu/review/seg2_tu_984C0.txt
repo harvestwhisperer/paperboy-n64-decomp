@@ -25,26 +25,26 @@ no | func_800D0848 | 800D0848 | 0x1C | - | - | tbl:D_800B4B20 tbl:D_800B4F90 tbl
 no | func_800D0864 | 800D0864 | 0x8 | - | - | tbl:D_800B4B20 | - | - | 0 | - | - | -
 no | func_800D086C | 800D086C | 0x8 | - | - | tbl:D_800B4B20 | - | - | 0 | - | - | -
 no | func_800D0874 | 800D0874 | 0xAC | - | - | tbl:D_800B4B20 tbl:D_800B4F90 tbl:D_800B5308 | func_800D07CC | tu_C2F00 | 1 | -; shared 1 | - | -
-ro-no ro:order da:- | func_800D0920 | 800D0920 | 0x24 | - | - | tbl:D_800B4B20 tu_98F50:1 tu_9BBD0:1 | - | tu_C2F00 | 1 | - | - | -
+ro-no ro:shared D_800B4B20 da:- | func_800D0920 | 800D0920 | 0x24 | - | - | tbl:D_800B4B20 tu_98F50:1 tu_9BBD0:1 | - | tu_C2F00 | 1 | - | - | -
 no | func_800D0944 | 800D0944 | 0xE0 | - | - | tu_98F50:1 tu_9BBD0:1 tu_BA380:1 | - | tu_C2F00 | 3 | - | - | -
 no | func_800D0A24 | 800D0A24 | 0xC | - | - | - | - | - | 0 | - | - | -
-ro-no ro:align da:- | func_800D0A30 | 800D0A30 | 0x20 | - | - | - | - | - | 0 | - | - | -
-ro-no ro:align da:- | func_800D0A50 | 800D0A50 | 0x20 | - | - | - | - | - | 0 | - | - | -
-ro-no ro:align da:- | func_800D0A70 | 800D0A70 | 0x8 | - | - | tbl:D_800B4B20 | - | - | 0 | - | - | -
+ro-no ro:shared D_800B4B20 da:- | func_800D0A30 | 800D0A30 | 0x20 | - | - | - | - | - | 0 | - | - | -
+ro-no ro:shared D_800B4B20 da:- | func_800D0A50 | 800D0A50 | 0x20 | - | - | - | - | - | 0 | - | - | -
+ro-no ro:shared D_800B4B20 da:- | func_800D0A70 | 800D0A70 | 0x8 | - | - | tbl:D_800B4B20 | - | - | 0 | - | - | -
 no | func_800D0A78 | 800D0A78 | 0x8 | - | - | tbl:D_800B4B20 | - | - | 0 | - | - | -
-ro-no ro:align da:- | func_800D0A80 | 800D0A80 | 0x8 | - | - | tbl:D_800B4B20 | - | - | 0 | - | - | -
+ro-no ro:shared D_800B4B20 da:- | func_800D0A80 | 800D0A80 | 0x8 | - | - | tbl:D_800B4B20 | - | - | 0 | - | - | -
 no | func_800D0A88 | 800D0A88 | 0x8 | - | - | tbl:D_800B4B20 | - | - | 0 | - | - | -
-ro-no ro:align da:- | func_800D0A90 | 800D0A90 | 0x8 | - | - | tbl:D_800B4B20 | - | - | 0 | - | - | -
+ro-no ro:shared D_800B4B20 da:- | func_800D0A90 | 800D0A90 | 0x8 | - | - | tbl:D_800B4B20 | - | - | 0 | - | - | -
 no | func_800D0A98 | 800D0A98 | 0x8 | - | - | tbl:D_800B4B20 | - | - | 0 | - | - | -
-ro-no ro:align da:- | func_800D0AA0 | 800D0AA0 | 0x8 | - | - | tbl:D_800B4B20 | - | - | 0 | - | - | -
+ro-no ro:shared D_800B4B20 da:- | func_800D0AA0 | 800D0AA0 | 0x8 | - | - | tbl:D_800B4B20 | - | - | 0 | - | - | -
 no | func_800D0AA8 | 800D0AA8 | 0x8 | - | - | tbl:D_800B4B20 | - | - | 0 | - | - | -
-ro-no ro:align da:- | func_800D0AB0 | 800D0AB0 | 0x8 | - | - | tbl:D_800B4B20 | - | - | 0 | - | - | -
+ro-no ro:shared D_800B4B20 da:- | func_800D0AB0 | 800D0AB0 | 0x8 | - | - | tbl:D_800B4B20 | - | - | 0 | - | - | -
 no | func_800D0AB8 | 800D0AB8 | 0x8 | - | - | tbl:D_800B4B20 | - | - | 0 | - | - | -
-ro-no ro:align da:- | func_800D0AC0 | 800D0AC0 | 0x8 | - | - | tbl:D_800B4B20 | - | - | 0 | - | - | -
+ro-no ro:shared D_800B4B20 da:- | func_800D0AC0 | 800D0AC0 | 0x8 | - | - | tbl:D_800B4B20 | - | - | 0 | - | - | -
 no | func_800D0AC8 | 800D0AC8 | 0x8 | - | - | tbl:D_800B4B20 | - | - | 0 | - | - | -
-ro-no ro:align da:- | func_800D0AD0 | 800D0AD0 | 0x8 | - | - | tbl:D_800B4B20 | - | - | 0 | - | - | -
+ro-no ro:shared D_800B4B20 da:- | func_800D0AD0 | 800D0AD0 | 0x8 | - | - | tbl:D_800B4B20 | - | - | 0 | - | - | -
 no | func_800D0AD8 | 800D0AD8 | 0x8 | - | - | tbl:D_800B4B20 | - | - | 0 | - | - | -
-ro-no ro:align da:- | func_800D0AE0 | 800D0AE0 | 0x8 | - | - | tbl:D_800B4B20 | - | - | 0 | - | - | -
+ro-no ro:shared D_800B4B20 da:- | func_800D0AE0 | 800D0AE0 | 0x8 | - | - | tbl:D_800B4B20 | - | - | 0 | - | - | -
 no | func_800D0AE8 | 800D0AE8 | 0x8 | - | - | tbl:D_800B4B20 | - | - | 0 | - | - | -
 ro-no ro:align da:- | func_800D0AF0 | 800D0AF0 | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | func_800D0AF8 | 800D0AF8 | 0x8 | - | - | - | - | - | 0 | - | - | -

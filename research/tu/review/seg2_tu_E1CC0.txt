@@ -10,8 +10,8 @@ no | func_80119EDC | 80119EDC | 0x60 | - | - | tbl:D_800BC810 | - | - | 2 | - | 
 no | func_80119F3C | 80119F3C | 0x1C | - | - | tbl:D_800BC810 | - | tu_E1460 | 0 | - | - | 6: tu_E16D0 tu_E2430 tu_E27E0 tu_E3240 tu_E4F80 tu_E50C0
 no | func_80119F58 | 80119F58 | 0x1C | - | - | tbl:D_800BC810 | - | tu_E1460 | 0 | - | - | 4: tu_E16D0 tu_E2430 tu_E3240 tu_E4F80
 no | func_80119F74 | 80119F74 | 0x1C | - | - | tbl:D_800BC810 | - | tu_E1460 | 0 | - | - | 6: tu_E16D0 tu_E2430 tu_E27E0 tu_E3240 tu_E4F80 tu_E50C0
-ro-no ro:order da:- | func_80119F90 | 80119F90 | 0x1C | - | - | tbl:D_800BC810 | - | tu_E1460 | 0 | - | - | 6: tu_E16D0 tu_E2430 tu_E27E0 tu_E3240 tu_E4F80 tu_E50C0
+ro-no ro:shared D_800BC810 da:- | func_80119F90 | 80119F90 | 0x1C | - | - | tbl:D_800BC810 | - | tu_E1460 | 0 | - | - | 6: tu_E16D0 tu_E2430 tu_E27E0 tu_E3240 tu_E4F80 tu_E50C0
 no | func_80119FAC | 80119FAC | 0x1C | - | - | tbl:D_800BC810 | - | tu_E1460 | 0 | - | - | 5: tu_E16D0 tu_E2430 tu_E27E0 tu_E3240 tu_E4F80
 no | func_80119FC8 | 80119FC8 | 0x28 | - | - | tbl:D_800BC810 | - | tu_E1460 | 0 | - | - | -
-ro-no ro:order da:- | func_80119FF0 | 80119FF0 | 0x24 | - | - | tbl:D_800BC810 | - | tu_E1460 | 1 | - | - | -
+ro-no ro:shared D_800BC810 da:- | func_80119FF0 | 80119FF0 | 0x24 | - | - | tbl:D_800BC810 | - | tu_E1460 | 1 | - | - | -
 no | func_8011A014 | 8011A014 | 0x34 | - | - | tu_E1810:2 | - | tu_E1460 | 1 | - | - | -

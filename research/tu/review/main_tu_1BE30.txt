@@ -45,31 +45,31 @@ no | func_8001E828 | 8001E828 | 0x5C | - | - | tbl:D_80001728 tu_12480:1 tu_1AA6
 no | func_8001E884 | 8001E884 | 0xC8 | - | - | tu_12480:1 tu_27D10:1 tu_E9740:1 | - | tu_49630 | 2 | - | - | -
 no | func_8001E94C | 8001E94C | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | func_8001E954 | 8001E954 | 0xC | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_8001E960 | 8001E960 | 0x8 | - | - | - | - | - | 0 | - | - | -
+ro-no ro:shared D_80001778 da:- | func_8001E960 | 8001E960 | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | func_8001E968 | 8001E968 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | func_8001E974 | 8001E974 | 0x18 | - | - | - | - | - | 0 | - | - | -
 no | func_8001E98C | 8001E98C | 0x18 | - | - | - | - | - | 0 | - | - | -
 no | func_8001E9A4 | 8001E9A4 | 0x9C | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_8001EA40 | 8001EA40 | 0x8 | - | - | - | - | - | 0 | - | - | -
+ro-no ro:shared D_80001778 da:- | func_8001EA40 | 8001EA40 | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | func_8001EA48 | 8001EA48 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | func_8001EA54 | 8001EA54 | 0xC | - | - | - | - | - | 0 | - | - | 4: tu_1077B0 tu_94AA0 tu_A2C70 tu_BFF50
-open ro:- da:- | func_8001EA60 | 8001EA60 | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_10B520
+ro-no ro:shared D_80001778 da:- | func_8001EA60 | 8001EA60 | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_10B520
 no | func_8001EA6C | 8001EA6C | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_2F750 tu_41CE0 tu_A2C70
 no | func_8001EA78 | 8001EA78 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_10B520 tu_2F750 tu_41CE0 tu_94AA0 tu_A2C70
 no | func_8001EA84 | 8001EA84 | 0xC | - | - | - | - | - | 0 | - | - | 2: tu_2F750 tu_A2C70
-open ro:- da:- | func_8001EA90 | 8001EA90 | 0x1C | - | - | - | - | tu_16110 | 0 | - | - | -
+ro-no ro:shared D_80001778 da:- | func_8001EA90 | 8001EA90 | 0x1C | - | - | - | - | tu_16110 | 0 | - | - | -
 no | func_8001EAAC | 8001EAAC | 0x1C | - | - | - | - | tu_16110 | 0 | - | - | -
 no | func_8001EAC8 | 8001EAC8 | 0x1C | - | - | - | - | tu_16110 | 0 | - | - | -
 no | func_8001EAE4 | 8001EAE4 | 0x1C | - | - | - | - | tu_16110 | 0 | - | - | -
-open ro:- da:- | func_8001EB00 | 8001EB00 | 0x1C | - | - | - | - | tu_16110 | 0 | - | - | -
+ro-no ro:shared D_80001778 da:- | func_8001EB00 | 8001EB00 | 0x1C | - | - | - | - | tu_16110 | 0 | - | - | -
 no | func_8001EB1C | 8001EB1C | 0x1C | - | - | - | - | tu_16110 | 0 | - | - | -
 no | func_8001EB38 | 8001EB38 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | func_8001EB44 | 8001EB44 | 0xC | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_8001EB50 | 8001EB50 | 0xC | - | - | - | - | - | 0 | - | - | -
+ro-no ro:shared D_80001778 da:- | func_8001EB50 | 8001EB50 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | func_8001EB5C | 8001EB5C | 0xC | - | - | - | - | - | 0 | - | - | -
 no | func_8001EB68 | 8001EB68 | 0x38 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_8001EBA0 | 8001EBA0 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_23450 tu_25B30 tu_41CE0
+ro-no ro:shared D_80001778 da:- | func_8001EBA0 | 8001EBA0 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_23450 tu_25B30 tu_41CE0
 no | func_8001EBAC | 8001EBAC | 0xC | - | - | - | - | - | 0 | - | - | 9: tu_10B520 tu_41CE0 tu_7FE0 tu_94AA0 tu_96EA0 tu_98090
 no | func_8001EBB8 | 8001EBB8 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | func_8001EBC4 | 8001EBC4 | 0xC | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_8001EBD0 | 8001EBD0 | 0x1C | - | - | tbl:D_80001778 | - | tu_49630 | 0 | - | - | 7: tu_3DE40 tu_3EE50 tu_3F820 tu_465A0 tu_8EB0 tu_D260
+ro-no ro:shared D_80001778 da:- | func_8001EBD0 | 8001EBD0 | 0x1C | - | - | tbl:D_80001778 | - | tu_49630 | 0 | - | - | 7: tu_3DE40 tu_3E8E0 tu_3EE50 tu_3F820 tu_465A0 tu_8EB0

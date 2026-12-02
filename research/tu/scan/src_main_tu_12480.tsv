@@ -1,10 +1,10 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80011880	func_80011880	2820					2	0		start
-80012384	func_80012384	1488	0	0	shared D_80000FE8	-	1	0		no
-80012954	func_80012954	916	0	0	shared D_80000FE8	-	1	0		no
-80012CE8	func_80012CE8	676	0	0	shared D_80000FE8	-	1	0		no
-80012F8C	func_80012F8C	2480	0	0	shared D_80000FE8	-	1	0		no
-8001393C	func_8001393C	292	0	0	shared D_80000FE8	-	1	1		no
-80013A60	func_80013A60	16	1	1	align	shared D_8006F610	0	1		ro-no
-80013A70	func_80013A70	64	1	1	align	-	1	0		ro-no
-80013AB0	func_80013AB0		1	1	-	-	0	0		open
+80011880	func_80011880	2820					3	0		start
+80012384	func_80012384	1488	0	0	shared D_80000FE8	-	2	0		no
+80012954	func_80012954	916	0	0	shared D_80000FE8	-	2	0		no
+80012CE8	func_80012CE8	676	0	0	shared D_80000FE8	-	2	0		no
+80012F8C	func_80012F8C	2480	0	0	shared D_80000FE8	-	2	0		no
+8001393C	func_8001393C	292	0	0	shared D_80000FE8	-	2	1		no
+80013A60	func_80013A60	16	1	1	shared D_80001068	shared D_8006F610	1	1		ro-no
+80013A70	func_80013A70	64	1	1	shared D_80001068	-	1	0		ro-no
+80013AB0	func_80013AB0		1	1	shared D_80001068	-	1	0		ro-no

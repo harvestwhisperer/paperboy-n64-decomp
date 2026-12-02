@@ -10,7 +10,7 @@ open ro:- da:- | func_8003C7D0 | 8003C7D0 | 0x34 | - | - | tbl:D_80000830 tbl:D_
 no | func_8003C804 | 8003C804 | 0x6C | - | - | tu_3DE40:1 | - | - | 0 | - | - | -
 open ro:- da:- | func_8003C870 | 8003C870 | 0x34 | - | - | - | - | - | 0 | - | - | -
 no | func_8003C8A4 | 8003C8A4 | 0x1C | - | func_8003C8C0 | tbl:D_80003BF8 tu_3DE40:1 | - | - | 1 | - | - | -
-ro-no ro:order da:- | func_8003C8C0 | 8003C8C0 | 0x50 | - | - | tbl:D_80003BF8 tu_3DE40:1 | func_8003C8A4 | tu_4BF70 | 1 | - | - | -
+ro-no ro:shared D_80003BF8 da:- | func_8003C8C0 | 8003C8C0 | 0x50 | - | - | tbl:D_80003BF8 tu_3DE40:1 | func_8003C8A4 | tu_4BF70 | 1 | - | - | -
 ro-no ro:shared D_80003BF8 da:- | func_8003C910 | 8003C910 | 0x30 | - | - | tu_3DE40:1 | - | - | 2 | - | - | -
 ro-no ro:order da:- | func_8003C940 | 8003C940 | 0x30 | - | - | tbl:D_80003BA0 tu_3EE50:1 | - | tu_4BF70 | 1 | - | - | -
 open ro:- da:- | func_8003C970 | 8003C970 | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_43DD0

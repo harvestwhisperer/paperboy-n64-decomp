@@ -7,8 +7,8 @@ open+ ro:ok da:- | func_800C3E30 | 800C3E30 | 0x94 | - | func_800C45C0 | - | - |
 no | func_800C3EC4 | 800C3EC4 | 0x64 | - | func_800C45C0 | - | - | tu_46B40 tu_AFA30 | 1 | - | - | -
 no | func_800C3F28 | 800C3F28 | 0x330 | - | func_800C45C0 | - | - | tu_46B40 tu_932C0 tu_B8300 tu_D9920 | 0 | - | - | -
 no | func_800C4258 | 800C4258 | 0x19C | - | func_800C45C0 | - | - | tu_46B40 tu_932C0 tu_B8300 tu_DB7E0 | 0 | - | - | -
-no | func_800C43F4 | 800C43F4 | 0x1CC | - | func_800C45C0 | - | - | tu_46B40 tu_932C0 tu_B8300 tu_D730 | 0 | - | - | -
-open+ ro:ok da:- | func_800C45C0 | 800C45C0 | 0x654 | - | func_800C4D2C | - | func_800C36B0 func_800C3DB4 func_800C3E30 func_800C3EC4 func_800C3F28 func_800C4258 func_800C43F4 | tu_46B40 tu_932C0 tu_B8300 tu_BA020 tu_BCAA0 tu_BCFA0 tu_D730 | 1 | -; shared 1 | - | -
+no | func_800C43F4 | 800C43F4 | 0x1CC | - | func_800C45C0 | - | - | tu_46B40 tu_932C0 tu_B8300 tu_DD50 | 0 | - | - | -
+open+ ro:ok da:- | func_800C45C0 | 800C45C0 | 0x654 | - | func_800C4D2C | - | func_800C36B0 func_800C3DB4 func_800C3E30 func_800C3EC4 func_800C3F28 func_800C4258 func_800C43F4 | tu_46B40 tu_932C0 tu_B8300 tu_BA020 tu_BCAA0 tu_BCFA0 tu_DD50 | 1 | -; shared 1 | - | -
 no | func_800C4C14 | 800C4C14 | 0x118 | - | func_800C4D2C | - | - | tu_46B40 tu_9FDA0 | 0 | -; shared 1 | - | -
 no | func_800C4D2C | 800C4D2C | 0x4D4 | - | - | tu_94AA0:1 tu_96EA0:1 tu_98090:2 | func_800C45C0 func_800C4C14 | libc tu_40D10 tu_46B40 tu_92FD0 tu_BCFA0 | 1 | -; shared 3 | - | -
 open ro:- da:- | func_800C5200 | 800C5200 | 0xE8 | - | - | - | - | libc tu_46B40 | 0 | -; shared 1 | - | -

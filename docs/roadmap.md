@@ -106,31 +106,30 @@ Open from phase 4:
 - [x] Every junk pad in game `.text` cut as a `pad/` piece; the runs between them are 258 game TUs
   (`src/<seg>/tu_<us rom>`), (`tools/tu_split.py`, `research/tu/*.spec`); both versions agree on
   every cut
-- [x] `.rodata`/`.data`/`.bss` per TU (`tools/tu_owner.py`, `tools/sect_split.py`): 300/145/35
+- [x] `.rodata`/`.data`/`.bss` per TU (`tools/tu_owner.py`, `tools/sect_split.py`): 314/151/35
   pieces per version; `.rodata` is file-local but for vtables and shared tables; libgcc `.rodata`
   before libultra's
 - [x] Linker-built constructor/destructor lists found (end of main and seg2 `.rodata`, 0x10 slots):
   data-only TUs `link/*` (answers the phase 1 question)
-- [x] Junk in `.rodata`/`.data` pads marks object ends too (`tools/sect_junk.py`): 168 boundaries,
-  163 on a piece boundary of the owner assignment, 5 inside a piece
+- [x] Junk in `.rodata`/`.data` pads marks object ends too (`tools/sect_junk.py`): 181 boundaries,
+  all between two TUs' pieces after the cuts below
 - [x] Review pass, 6 workers (`research/tu/review/batch_*.md`, evidence sheets from
   `tools/tu_evidence.py`): 50 cuts without a pad (`research/tu/review_cuts.spec`; 13 placed by
-  junk alone, the rest `open+` with class/data/call-graph evidence) → 308 game TUs (main 116,
-  seg2 159, seg3 33), category `game`; 296 `split`, 12 `candidate`
+  junk alone, the rest `open+` with class/data/call-graph evidence) → 308 game TUs
+- [x] The 12 `candidate` TUs resolved (`research/tu/review/candidates.md`): 12 more cuts (junk
+  placed by class/data evidence, two `open+` with class evidence, one by heap-id `.data` slots)
+  → 320 game TUs (main 122, seg2 163, seg3 35), all `split`; 5 cuts only semantics support are
+  not made and stay in the TUs' notes (`tu_7FE0`, `tu_8F360`, `tu_B38C0`, `tu_E4630`, `tu_BE2F0`)
+- [x] Splat labels that ran into the junk after them split (`sect_junk.py --apply`, 13 rows); a
+  vtable's owner is the TU of the methods only it holds (`D_8012C920` → `tu_108580`, `D_800B57B8`
+  → `tu_9E2B0`); a TU change right after junk is preferred; `tu_scan.py` counts a vtable as used
+  by its own methods. No vtable's own methods span two TUs but `D_800B1938` (`tu_85BC0` and
+  `tu_86D20`, a pad apart)
 
 Open from phase 5:
-- [ ] The 12 `candidate` TUs (notes in `atlas/tus.csv`): 7 likely cuts with silent sections
-  (`tu_7FE0`, `tu_8DA0`, `tu_D730` at `func_8000D150`, `tu_8F360`, `tu_B38C0`, `tu_BD9A0` at
-  `func_800F7A40`, `tu_E4630`), 4 junk boundaries no single start fits (`tu_4C060`, `tu_BD9A0`,
-  `tu_108960` ×2, `tu_10B520`), and two needing labels first (`tu_43DD0` at `func_800449F0`:
-  `D_80004870`, `D_80076620`; `tu_3DE40` at `func_8003DCE0`)
-- [ ] Splat labels that run into the junk after them (vtables `D_800B55D8`, `D_800B57B8`,
-  `D_800B47B0`, `D_800B4960`, `D_800BB930`, `D_800BC740`; `D_8012D000`, `D_801481A0`–`D_801481D0`):
-  split them at the junk, and let `tools/tu_owner.py` prefer junk boundaries as change points
-  (`D_800B57B8` belongs to `tu_9E2B0`, now `tu_9E530`'s)
-- [ ] `.data` owners the workers questioned: `D_80127950`/`D_80127970`/`D_80127974` (singletons
-  of `tu_A2470`/`tu_9FDA0`, not `tu_A2C70`), `D_800740B0` (`tu_3B720`?), the unreferenced 0x1000-byte
-  cosine table inside `D_8006B5E0` (0x8006B5F0, `tu_E2C0`'s first `.data`?)
+- [x] `D_80127950`…`D_80127974` now `tu_9FDA0`'s, `D_80127AC0` `tu_A2470`'s (vtable/table rule)
+- [ ] `.data` owners still questioned: `D_800740B0` (`tu_3B720`?), the unreferenced 0x1000-byte
+  cosine table inside `D_8006B5E0` (0x8006B5F0, now `tu_DD50`'s; `tu_E2C0`'s first `.data`?)
 - [ ] `D_80148214`: raw pointers into `tu_102110`'s `.rodata` strings, which have no labels
   (shiftability); `D_80129690` is the string ": unable to find jointed model", shown as words
 - [ ] Name evidence from the review (purpose blocks of `research/tu/review/batch_*.md`): chunk-file

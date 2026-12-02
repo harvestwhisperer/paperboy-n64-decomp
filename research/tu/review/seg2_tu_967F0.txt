@@ -3,12 +3,12 @@
 # data: 5 labels 80127490-801274C0
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | func_800CE410 | 800CE410 | 0x128 | - | - | tu_8EB0:1 tu_AC440:1 | - | tu_1F7F0 tu_8EB0 tu_94390 tu_B3770 | 2 | -; shared 2 | - | -
-no | func_800CE538 | 800CE538 | 0x220 | - | - | tu_B00E0:1 | - | tu_1F7F0 tu_8EB0 tu_94390 tu_B3770 | 2 | -; shared 2 | - | -
+no | func_800CE538 | 800CE538 | 0x220 | - | - | tu_B13E0:1 | - | tu_1F7F0 tu_8EB0 tu_94390 tu_B3770 | 2 | -; shared 2 | - | -
 no | func_800CE758 | 800CE758 | 0x28 | - | - | tu_9FDA0:1 tu_AC440:1 | - | tu_4D370 | 0 | -; shared 1 | - | -
-ro-no ro:order da:- | func_800CE780 | 800CE780 | 0x28 | - | - | tu_9FDA0:1 tu_AC440:1 | - | tu_4C060 | 0 | -; shared 1 | - | -
+ro-no ro:order da:- | func_800CE780 | 800CE780 | 0x28 | - | - | tu_9FDA0:1 tu_AC440:1 | - | tu_4C370 | 0 | -; shared 1 | - | -
 no | func_800CE7A8 | 800CE7A8 | 0x74 | - | - | tu_9FDA0:1 tu_AC440:1 tu_CA860:1 tu_E1CC0:1 | - | - | 0 | -; shared 3 | - | -
 no | func_800CE81C | 800CE81C | 0x90 | - | - | tu_85BC0:1 tu_86D20:1 tu_8EB0:1 tu_9FDA0:1 tu_AC440:1 | - | tu_8EB0 tu_8F7D0 | 3: LEVELS\\EASY.UDB || LEVELS\\MEDIUM.UDB || LEVELS\\HARD.UDB | -; shared 1 | - | -
-no | func_800CE8AC | 800CE8AC | 0x8 | - | - | tu_86D20:1 tu_88A80:1 tu_8EB0:1 tu_AC440:1 tu_B00E0:1 tu_FE880:1 | - | - | 0 | - | - | -
+no | func_800CE8AC | 800CE8AC | 0x8 | - | - | tu_86D20:1 tu_88A80:1 tu_8EB0:1 tu_AC440:1 tu_B13E0:1 tu_FE880:1 | - | - | 0 | - | - | -
 no | func_800CE8B4 | 800CE8B4 | 0x2C | - | - | tu_8EB0:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
 ro-no ro:order da:- | func_800CE8E0 | 800CE8E0 | 0x1C | - | - | tu_8EB0:1 tu_AC440:1 tu_FE880:1 | - | libc | 0 | - | - | 1: tu_B00E0
 no | func_800CE8FC | 800CE8FC | 0x24 | - | - | - | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480

@@ -1,9 +1,9 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8003A340	func_8003A340	12					0	1		start
-8003A34C	func_8003A34C	8	0	0	-	shared D_800740A0	0	0		no
-8003A354	func_8003A354	68	0	0	-	shared D_800740A0	0	0		no
-8003A398	func_8003A398	284	0	0	-	shared D_800740A0	1	1		no
-8003A4B4	func_8003A4B4	84	0	0	align	shared D_800740A0	1	0		no
+8003A34C	func_8003A34C	8	0	0	-	shared D_800740A0	1	0		no
+8003A354	func_8003A354	68	0	0	shared D_800037A8	shared D_800740A0	1	0		no
+8003A398	func_8003A398	284	0	0	shared D_800037A8	shared D_800740A0	2	1		no
+8003A4B4	func_8003A4B4	84	0	0	shared D_800037A8	shared D_800740A0	1	0		no
 8003A508	func_8003A508	16	0	0	-	shared D_800740A0	0	1		no
 8003A518	func_8003A518	8	0	0	-	-	0	0		no
 8003A520	func_8003A520		1	1	-	-	0	0		open

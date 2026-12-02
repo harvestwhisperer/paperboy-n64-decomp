@@ -23,5 +23,5 @@ no | func_80024D9C | 80024D9C | 0x38 | - | func_80024E5C | tbl:D_80001E78 tbl:D_
 no | func_80024DD4 | 80024DD4 | 0x88 | - | - | tbl:D_80000FA0 tbl:D_80001498 tbl:D_80001E78 tbl:D_800023D0 tbl:D_800029A8 tbl:D_80002AC8 tbl:D_80002BC8 tbl:D_800034F8 tbl:D_800BC3F0 tbl:D_800BCE78 tbl:D_800BD150 tbl:D_80129ED0 tbl:D_8012CB00 tu_10A650:1 tu_10B520:2 tu_11B40:1 tu_17910:1 tu_29290:2 tu_E8FD0:1 tu_E9AE0:3 tu_ECC20:3 tu_F5C80:7 tu_FD0A0:1 | - | _op_vnew libc tu_4BF70 | 1 | D_80070B30 | - | -
 no | func_80024E5C | 80024E5C | 0x50 | - | - | tbl:D_80001E78 tu_10A650:1 tu_10B520:1 tu_11B40:1 tu_17910:1 tu_29290:1 tu_DDF60:1 tu_E8FD0:1 tu_E9AE0:1 tu_ECC20:1 tu_F5C80:1 tu_FD0A0:1 | func_80024D9C | tu_4BF70 | 1 | - | - | -
 no | func_80024EAC | 80024EAC | 0x1C | - | - | tu_10A650:1 tu_10B520:1 tu_11B40:1 tu_17910:1 tu_29290:1 tu_DDF60:1 tu_E8FD0:1 tu_E9AE0:1 tu_ECC20:1 tu_F5C80:1 tu_FD0A0:1 | - | - | 1 | - | - | -
-no | func_80024EC8 | 80024EC8 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_10B520 tu_17880 tu_43DD0 tu_96380 tu_E1460
+no | func_80024EC8 | 80024EC8 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_10B520 tu_17880 tu_455F0 tu_96380 tu_E1460
 no | func_80024ED4 | 80024ED4 | 0x58 | - | - | - | - | - | 0 | - | - | -

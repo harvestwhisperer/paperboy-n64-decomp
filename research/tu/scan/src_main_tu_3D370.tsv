@@ -3,8 +3,8 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8003C7D0	func_8003C7D0	52	1	1	-	-	0	0		open
 8003C804	func_8003C804	108	0	0	-	-	0	0		no
 8003C870	func_8003C870	52	1	1	-	-	0	0		open
-8003C8A4	func_8003C8A4	28	0	0	-	-	1	0		no
-8003C8C0	func_8003C8C0	80	1	1	order	-	1	0		ro-no
+8003C8A4	func_8003C8A4	28	0	0	-	-	2	0		no
+8003C8C0	func_8003C8C0	80	1	1	shared D_80003BF8	-	1	0		ro-no
 8003C910	func_8003C910	48	1	1	shared D_80003BF8	-	2	0		ro-no
 8003C940	func_8003C940	48	1	1	order	-	1	0		ro-no
 8003C970	func_8003C970	12	1	1	-	-	0	0		open

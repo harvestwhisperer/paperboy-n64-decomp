@@ -1,7 +1,7 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80101F60	func_80101F60	324					7	0		start
-801020A4	func_801020A4	184	0	0	align	-	2	0		no
-8010215C	func_8010215C	36	0	0	order	-	1	0		no
+80101F60	func_80101F60	324					8	0		start
+801020A4	func_801020A4	184	0	0	shared D_800B9528	-	3	0		no
+8010215C	func_8010215C	36	0	0	shared D_800B9528	-	1	0		no
 80102180	func_80102180	52	1	1	shared D_800B9528	-	1	0		ro-no
-801021B4	func_801021B4	28	0	0	ok	-	0	0		no
-801021D0	func_801021D0		1	1	ok	-	1	0		open+
+801021B4	func_801021B4	28	0	0	shared D_800B9528	-	1	0		no
+801021D0	func_801021D0		1	1	shared D_800B9528	-	2	0		ro-no

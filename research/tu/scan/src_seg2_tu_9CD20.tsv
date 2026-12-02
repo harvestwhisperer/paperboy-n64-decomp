@@ -1,6 +1,6 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800D4940	func_800D4940	728					5	0		start
-800D4C18	func_800D4C18	64	0	0	-	-	0	0		no
-800D4C58	func_800D4C58	8	0	0	-	-	0	0		no
-800D4C60	func_800D4C60	8	1	1	-	-	0	0		open
-800D4C68	func_800D4C68		0	0	-	-	0	0		no
+800D4940	func_800D4940	728					6	0		start
+800D4C18	func_800D4C18	64	0	0	shared D_800B56C8	-	1	0		no
+800D4C58	func_800D4C58	8	0	0	shared D_800B56C8	-	1	0		no
+800D4C60	func_800D4C60	8	1	1	shared D_800B56C8	-	1	0		ro-no
+800D4C68	func_800D4C68		0	0	shared D_800B56C8	-	1	0		no

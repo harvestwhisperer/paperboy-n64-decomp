@@ -1,0 +1,7 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
+80008230	func_80008230	48					1	0		start
+80008260	func_80008260	12	1	1	shared D_80000680	-	0	0		ro-no
+8000826C	func_8000826C	16	0	0	shared D_80000680	-	0	0		no
+8000827C	func_8000827C	24	0	0	shared D_80000680	-	1	0		no
+80008294	func_80008294	8	0	0	-	-	0	0		no
+8000829C	func_8000829C		0	0	-	-	0	0		no

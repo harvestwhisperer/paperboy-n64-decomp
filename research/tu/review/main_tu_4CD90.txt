@@ -1,11 +1,11 @@
 # src/main/tu_4CD90  us rom 4CD90-4D0CC  vram 8004C190-8004C4CC  8 functions
 # rodata: 3 labels 80005490-800054D0
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_8004C190 | 8004C190 | 0x7C | - | - | tu_4D0D0:1 | - | tu_D730 | 0 | - | - | -
+START | func_8004C190 | 8004C190 | 0x7C | - | - | tu_4D0D0:1 | - | tu_DD50 | 0 | - | - | -
 no | func_8004C20C | 8004C20C | 0x38 | - | - | tu_4D0D0:1 | - | _op_vdel | 0 | - | - | -
-no | func_8004C244 | 8004C244 | 0x5C | - | - | tu_4D0D0:1 | - | tu_D730 | 0 | - | - | -
+no | func_8004C244 | 8004C244 | 0x5C | - | - | tu_4D0D0:1 | - | tu_DD50 | 0 | - | - | -
 open ro:- da:- | func_8004C2A0 | 8004C2A0 | 0x40 | - | - | tu_4D0D0:1 | - | _op_vnew | 0 | - | - | -
 open ro:- da:- | func_8004C2E0 | 8004C2E0 | 0x80 | - | - | tu_4D0D0:1 | - | _op_vdel | 0 | -; shared 1 | - | -
-open ro:- da:- | func_8004C360 | 8004C360 | 0x12C | - | - | tu_4D0D0:1 | - | libc tu_4ECE0 tu_D730 | 3: GAMEDATA\\AUDIO\\AUDION64 || GAMEDATA\\AUDIO || GAMEDATA | -; shared 2 | - | -
+open ro:- da:- | func_8004C360 | 8004C360 | 0x12C | - | - | tu_4D0D0:1 | - | libc tu_4ECE0 tu_DD50 | 3: GAMEDATA\\AUDIO\\AUDION64 || GAMEDATA\\AUDIO || GAMEDATA | -; shared 2 | - | -
 no | func_8004C48C | 8004C48C | 0x24 | - | - | tu_4D0D0:1 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480 tu_967F0
 open ro:- da:- | func_8004C4B0 | 8004C4B0 | 0x1C | - | - | tu_4D0D0:1 | - | - | 0 | - | - | -

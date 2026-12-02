@@ -1,6 +1,6 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8010E3D0	func_8010E3D0	36					1	0		start
 8010E3F4	func_8010E3F4	76	0	0	shared D_800BB740	-	2	0		no
-8010E440	func_8010E440	284	1	1	align	-	4	0		ro-no
-8010E55C	func_8010E55C	172	0	0	align	-	2	0		no
+8010E440	func_8010E440	284	1	1	shared D_800BB740	-	5	0		ro-no
+8010E55C	func_8010E55C	172	0	0	shared D_800BB740	-	3	0		no
 8010E608	func_8010E608		0	0	-	-	0	0		no

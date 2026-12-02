@@ -29,33 +29,33 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800CD970	func_800CD970	88	1	1	ok	shared D_801273A4	2	1		ro-no
 800CD9C8	func_800CD9C8	76	0	0	order	-	0	0		no
 800CDA14	func_800CDA14	60	0	0	order	-	0	0		no
-800CDA50	func_800CDA50	32	1	1	order	-	0	0		ro-no
-800CDA70	func_800CDA70	176	1	1	order	-	0	0		ro-no
-800CDB20	func_800CDB20	44	1	1	order	-	1	0		ro-no
+800CDA50	func_800CDA50	32	1	1	order	-	1	0		ro-no
+800CDA70	func_800CDA70	176	1	1	shared D_800B4860	-	0	0		ro-no
+800CDB20	func_800CDB20	44	1	1	shared D_800B4860	-	1	0		ro-no
 800CDB4C	func_800CDB4C	124	0	0	shared D_800B4860	-	1	0		no
-800CDBC8	func_800CDBC8	12	0	0	-	-	0	0		no
-800CDBD4	func_800CDBD4	28	0	0	-	-	0	0		no
-800CDBF0	func_800CDBF0	28	1	1	-	-	0	0		open
-800CDC0C	func_800CDC0C	28	0	0	-	-	0	0		no
-800CDC28	func_800CDC28	28	0	0	-	-	0	0		no
-800CDC44	func_800CDC44	28	0	0	-	-	0	0		no
-800CDC60	func_800CDC60	28	1	1	-	-	0	0		open
-800CDC7C	func_800CDC7C	28	0	0	-	-	0	0		no
-800CDC98	func_800CDC98	28	0	0	-	-	0	0		no
-800CDCB4	func_800CDCB4	44	0	0	-	-	0	0		no
-800CDCE0	func_800CDCE0	12	1	1	-	-	0	0		open
-800CDCEC	func_800CDCEC	12	0	0	-	-	0	0		no
-800CDCF8	func_800CDCF8	12	0	0	-	-	0	0		no
-800CDD04	func_800CDD04	12	0	0	-	-	0	0		no
-800CDD10	func_800CDD10	12	1	1	-	-	0	0		open
-800CDD1C	func_800CDD1C	12	0	0	-	-	0	0		no
-800CDD28	func_800CDD28	12	0	0	-	-	0	0		no
-800CDD34	func_800CDD34	12	0	0	-	-	0	0		no
-800CDD40	func_800CDD40	12	1	1	-	-	0	0		open
-800CDD4C	func_800CDD4C	12	0	0	-	-	0	0		no
-800CDD58	func_800CDD58	12	0	0	-	-	0	0		no
-800CDD64	func_800CDD64	24	0	0	-	-	0	0		no
-800CDD7C	func_800CDD7C	12	0	0	-	-	0	0		no
+800CDBC8	func_800CDBC8	12	0	0	shared D_800B4860	-	0	0		no
+800CDBD4	func_800CDBD4	28	0	0	shared D_800B4860	-	0	0		no
+800CDBF0	func_800CDBF0	28	1	1	shared D_800B4860	-	0	0		ro-no
+800CDC0C	func_800CDC0C	28	0	0	shared D_800B4860	-	0	0		no
+800CDC28	func_800CDC28	28	0	0	shared D_800B4860	-	0	0		no
+800CDC44	func_800CDC44	28	0	0	shared D_800B4860	-	0	0		no
+800CDC60	func_800CDC60	28	1	1	shared D_800B4860	-	0	0		ro-no
+800CDC7C	func_800CDC7C	28	0	0	shared D_800B4860	-	0	0		no
+800CDC98	func_800CDC98	28	0	0	shared D_800B4860	-	0	0		no
+800CDCB4	func_800CDCB4	44	0	0	shared D_800B4860	-	0	0		no
+800CDCE0	func_800CDCE0	12	1	1	shared D_800B4860	-	0	0		ro-no
+800CDCEC	func_800CDCEC	12	0	0	shared D_800B4860	-	0	0		no
+800CDCF8	func_800CDCF8	12	0	0	shared D_800B4860	-	0	0		no
+800CDD04	func_800CDD04	12	0	0	shared D_800B4860	-	0	0		no
+800CDD10	func_800CDD10	12	1	1	shared D_800B4860	-	0	0		ro-no
+800CDD1C	func_800CDD1C	12	0	0	shared D_800B4860	-	0	0		no
+800CDD28	func_800CDD28	12	0	0	shared D_800B4860	-	0	0		no
+800CDD34	func_800CDD34	12	0	0	shared D_800B4860	-	0	0		no
+800CDD40	func_800CDD40	12	1	1	shared D_800B4860	-	0	0		ro-no
+800CDD4C	func_800CDD4C	12	0	0	shared D_800B4860	-	0	0		no
+800CDD58	func_800CDD58	12	0	0	shared D_800B4860	-	0	0		no
+800CDD64	func_800CDD64	24	0	0	shared D_800B4860	-	0	0		no
+800CDD7C	func_800CDD7C	12	0	0	shared D_800B4860	-	1	0		no
 800CDD88	func_800CDD88	12	0	0	-	-	0	0		no
 800CDD94	func_800CDD94	16	0	0	-	-	0	0		no
 800CDDA4	func_800CDDA4	12	0	0	-	-	0	0		no

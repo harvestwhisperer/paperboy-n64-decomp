@@ -1,0 +1,5 @@
+# src/seg3/tu_10F9E0  us rom 10F9E0-10FA40  vram 801476B0-80147710  2 functions
+# rodata: 1 labels 8012D000-8012D010
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_801476B0 | 801476B0 | 0x24 | - | - | tu_108580:1 tu_10B520:1 | - | tu_E2C0 | 0 | - | - | -
+no | func_801476D4 | 801476D4 | 0x3C | - | - | tu_108B60:1 tu_10B520:1 | - | tu_E9740 | 1 | - | - | -

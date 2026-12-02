@@ -6,9 +6,10 @@ lib/libc/src/libc,lib/libc,6BD0-7654,6BD0-7654,lib,
 pad/main_80006A54,pad,7654-7660,7654-7660,split,linker padding: junk bytes
 src/main/tu_7660,game,7660-7FD8,7660-7FD8,split,pad
 pad/main_800073D8,pad,7FD8-7FE0,7FD8-7FE0,split,linker padding: junk bytes
-src/main/tu_7FE0,game,7FE0-8DA0,7FE0-8DA8,candidate,pad; likely cut before func_80007660 (font-code converters used only by tu_4A000; sections silent)
+src/main/tu_7FE0,game,7FE0-8DA0,7FE0-8DA8,split,"pad; possible cut before func_80007660 (Controller Pak character converters); no section evidence, kept whole"
 pad/main_800081A0,pad,,8DA8-8DB0,split,linker padding: junk bytes
-src/main/tu_8DA0,game,8DA0-8EA8,8DB0-8EB8,candidate,"pad; likely cut before func_80008230 (open+, moderate semantics)"
+src/main/tu_8DA0,game,8DA0-8E30,8DB0-8E40,split,pad
+src/main/tu_8E30,game,8E30-8EA8,8E40-8EB8,split,review
 pad/main_800082A8,pad,8EA8-8EB0,8EB8-8EC0,split,linker padding: junk bytes
 src/main/tu_8EB0,game,8EB0-9E08,8EC0-9E18,split,pad
 pad/main_80009208,pad,9E08-9E10,9E18-9E20,split,linker padding: junk bytes
@@ -60,7 +61,8 @@ lib/n_audio/src/n_synstopvoice,lib/n_audio,CCA0-CD10,CCB0-CD20,lib,
 lib/n_audio/src/n_synthesizer,lib/n_audio,CD10-D254,CD20-D264,lib,
 pad/main_8000C654,pad,D254-D260,D264-D270,split,linker padding: junk bytes
 src/main/tu_D260,game,D260-D730,D270-D740,split,pad
-src/main/tu_D730,game,D730-E2B8,D740-E2C8,candidate,junk; likely cut before func_8000D150 (string/8.3-name utilities; open+)
+src/main/tu_D730,game,D730-DD50,D740-DD60,split,junk
+src/main/tu_DD50,game,DD50-E2B8,DD60-E2C8,split,review
 pad/main_8000D6B8,pad,E2B8-E2C0,E2C8-E2D0,split,linker padding: junk bytes
 src/main/tu_E2C0,game,E2C0-109BC,E2D0-109CC,split,pad
 pad/main_8000FDBC,pad,109BC-109C0,109CC-109D0,split,linker padding: junk bytes (decode as j in pal)
@@ -179,8 +181,10 @@ pad/main_8003C76C,pad,3D36C-3D370,3D39C-3D3A0,split,linker padding: junk bytes
 src/main/tu_3D370,game,3D370-3D5E0,3D3A0-3D610,split,pad
 src/main/tu_3D5E0,game,3D5E0-3D634,3D610-3D664,split,review
 pad/main_8003CA34,pad,3D634-3D640,3D664-3D670,split,linker padding: junk bytes
-src/main/tu_3D640,game,3D640-3DE40,3D670-3DE70,split,pad
-src/main/tu_3DE40,game,3DE40-3EE48,3DE70-3EE78,candidate,junk; possible cut before func_8003DCE0 (inline-virtual copy before it; .data D_80074120 shared)
+src/main/tu_3D640,game,3D640-3DE00,3D670-3DE30,split,pad
+src/main/tu_3DE00,game,3DE00-3DE40,3DE30-3DE70,split,junk
+src/main/tu_3DE40,game,3DE40-3E8E0,3DE70-3E910,split,junk
+src/main/tu_3E8E0,game,3E8E0-3EE48,3E910-3EE78,split,review
 pad/main_8003E248,pad,3EE48-3EE50,3EE78-3EE80,split,linker padding: junk bytes
 src/main/tu_3EE50,game,3EE50-3F574,3EE80-3F5A4,split,pad
 pad/main_8003E974,pad,3F574-3F580,3F5A4-3F5B0,split,linker padding: junk bytes
@@ -202,7 +206,8 @@ pad/main_8004218C,pad,42D8C-42D90,42DBC-42DC0,split,linker padding: junk bytes
 src/main/tu_42D90,game,42D90-43650,42DC0-43680,split,pad
 src/main/tu_43650,game,43650-43DC8,43680-43DF8,split,junk
 pad/main_800431C8,pad,43DC8-43DD0,43DF8-43E00,split,linker padding: junk bytes
-src/main/tu_43DD0,game,43DD0-462CC,43E00-462FC,candidate,"pad; likely cut before func_800449F0 (JAM reader; needs labels D_80004870, D_80076620)"
+src/main/tu_43DD0,game,43DD0-455F0,43E00-45620,split,pad
+src/main/tu_455F0,game,455F0-462CC,45620-462FC,split,review
 pad/main_800456CC,pad,462CC-462D0,462FC-46300,split,linker padding: junk bytes
 src/main/tu_462D0,game,462D0-463C0,46300-463F0,split,pad
 src/main/tu_463C0,game,463C0-4659C,463F0-465CC,split,review
@@ -235,7 +240,8 @@ src/main/tu_4B7D0,game,4B7D0-4BF64,4B810-4BFA4,split,pad
 pad/main_8004B364,pad,4BF64-4BF70,4BFA4-4BFB0,split,linker padding: junk bytes
 src/main/tu_4BF70,game,4BF70-4C054,4BFB0-4C094,split,pad
 pad/main_8004B454,pad,4C054-4C060,4C094-4C0A0,split,linker padding: junk bytes
-src/main/tu_4C060,game,4C060-4C62C,4C0A0-4C66C,candidate,"pad; junk boundary 80005440 in .rodata: a cut at func_8004B5C0, func_8004B700 or func_8004B720"
+src/main/tu_4C060,game,4C060-4C370,4C0A0-4C3B0,split,pad
+src/main/tu_4C370,game,4C370-4C62C,4C3B0-4C66C,split,junk
 pad/main_8004BA2C,pad,4C62C-4C630,4C66C-4C670,split,linker padding: junk bytes
 src/main/tu_4C630,game,4C630-4CD8C,4C670-4CDCC,split,pad
 pad/main_8004C18C,pad,4CD8C-4CD90,4CDCC-4CDD0,split,linker padding: junk bytes
@@ -454,7 +460,7 @@ src/seg2/tu_8E850,game,8E850-8F074,8E980-8F1A4,split,pad
 pad/seg2_800C6C94,pad,8F074-8F080,8F1A4-8F1B0,split,linker padding: junk bytes
 src/seg2/tu_8F080,game,8F080-8F358,8F1B0-8F488,split,pad
 pad/seg2_800C6F78,pad,8F358-8F360,8F488-8F490,split,linker padding: junk bytes
-src/seg2/tu_8F360,game,8F360-8F7CC,8F490-8F8FC,candidate,pad; likely cut before func_800C7180 (second chunk loader; sections silent)
+src/seg2/tu_8F360,game,8F360-8F7CC,8F490-8F8FC,split,"pad; possible cut before func_800C7180 (second chunk loader); no section evidence, kept whole"
 pad/seg2_800C73EC,pad,8F7CC-8F7D0,8F8FC-8F900,split,linker padding: junk bytes
 src/seg2/tu_8F7D0,game,8F7D0-8FD94,8F900-8FEC4,split,pad
 pad/seg2_800C79B4,pad,8FD94-8FDA0,8FEC4-8FED0,split,linker padding: junk bytes
@@ -528,9 +534,11 @@ src/seg2/tu_AEDE0,game,AEDE0-AFA24,AEFE0-AFC24,split,pad
 pad/seg2_800E7644,pad,AFA24-AFA30,AFC24-AFC30,split,linker padding: junk bytes
 src/seg2/tu_AFA30,game,AFA30-B00D4,AFC30-B02D4,split,pad
 pad/seg2_800E7CF4,pad,B00D4-B00E0,B02D4-B02E0,split,linker padding: junk bytes
-src/seg2/tu_B00E0,game,B00E0-B1674,B02E0-B1874,split,pad
+src/seg2/tu_B00E0,game,B00E0-B13E0,B02E0-B15E0,split,pad
+src/seg2/tu_B13E0,game,B13E0-B1674,B15E0-B1874,split,junk
 pad/seg2_800E9294,pad,B1674-B1680,B1874-B1880,split,linker padding: junk bytes
-src/seg2/tu_B1680,game,B1680-B2214,B1880-B2414,split,pad
+src/seg2/tu_B1680,game,B1680-B1CC0,B1880-B1EC0,split,pad
+src/seg2/tu_B1CC0,game,B1CC0-B2214,B1EC0-B2414,split,junk
 pad/seg2_800E9E34,pad,B2214-B2220,B2414-B2420,split,linker padding: junk bytes
 src/seg2/tu_B2220,game,B2220-B31C4,B2420-B33C4,split,pad
 pad/seg2_800EADE4,pad,B31C4-B31D0,B33C4-B33D0,split,linker padding: junk bytes
@@ -538,7 +546,7 @@ src/seg2/tu_B31D0,game,B31D0-B3764,B33D0-B3964,split,pad
 pad/seg2_800EB384,pad,B3764-B3770,B3964-B3970,split,linker padding: junk bytes
 src/seg2/tu_B3770,game,B3770-B38B8,B3970-B3AB8,split,pad
 pad/seg2_800EB4D8,pad,B38B8-B38C0,B3AB8-B3AC0,split,linker padding: junk bytes
-src/seg2/tu_B38C0,game,B38C0-B48C4,B3AC0-B4AC4,candidate,pad; likely cut before func_800EB860 (object-list class vs scene data holder; sections silent)
+src/seg2/tu_B38C0,game,B38C0-B48C4,B3AC0-B4AC4,split,"pad; possible cut before func_800EB860 (scene data holder after the object-list class); no section evidence, kept whole"
 pad/seg2_800EC4E4,pad,B48C4-B48D0,B4AC4-B4AD0,split,linker padding: junk bytes
 src/seg2/tu_B48D0,game,B48D0-B491C,B4AD0-B4B1C,split,pad
 pad/seg2_800EC53C,pad,B491C-B4920,B4B1C-B4B20,split,linker padding: junk bytes
@@ -557,7 +565,8 @@ src/seg2/tu_BCFA0,game,BCFA0-BD778,BD1A0-BD978,split,pad
 pad/seg2_800F5398,pad,BD778-BD780,BD978-BD980,split,linker padding: junk bytes
 src/seg2/tu_BD780,game,BD780-BD99C,BD980-BDB9C,split,pad
 pad/seg2_800F55BC,pad,BD99C-BD9A0,BDB9C-BDBA0,split,linker padding: junk bytes
-src/seg2/tu_BD9A0,game,BD9A0-BFF48,BDBA0-C0148,candidate,pad; junk boundary 800B8B60 in .rodata: a cut between func_800F5E20 and func_800F7800; likely cut before func_800F7A40
+src/seg2/tu_BD9A0,game,BD9A0-BE2F0,BDBA0-BE4F0,split,pad
+src/seg2/tu_BE2F0,game,BE2F0-BFF48,BE4F0-C0148,split,"junk; possible cut before func_800F7A40 (byte-set class like tu_B3770); no section evidence, kept whole"
 pad/seg2_800F7B68,pad,BFF48-BFF50,C0148-C0150,split,linker padding: junk bytes
 src/seg2/tu_BFF50,game,BFF50-C2E48,C0150-C3048,split,pad
 pad/seg2_800FAA68,pad,C2E48-C2E50,C3048-C3050,split,linker padding: junk bytes
@@ -676,7 +685,7 @@ src/seg2/tu_E4500,game,E4500-E455C,E4700-E475C,split,pad
 pad/seg2_8011C17C,pad,E455C-E4560,E475C-E4760,split,linker padding: junk bytes
 src/seg2/tu_E4560,game,E4560-E4624,E4760-E4824,split,pad
 pad/seg2_8011C244,pad,E4624-E4630,E4824-E4830,split,linker padding: junk bytes
-src/seg2/tu_E4630,game,E4630-E470C,E4830-E490C,candidate,pad; likely cut before func_8011C2C0 (second E3380-derived class; sections silent)
+src/seg2/tu_E4630,game,E4630-E470C,E4830-E490C,split,"pad; possible cut before func_8011C2C0 (second E3380-derived class); no section evidence, kept whole"
 pad/seg2_8011C32C,pad,E470C-E4710,E490C-E4910,split,linker padding: junk bytes
 src/seg2/tu_E4710,game,E4710-E47CC,E4910-E49CC,split,pad
 pad/seg2_8011C3EC,pad,E47CC-E47D0,E49CC-E49D0,split,linker padding: junk bytes
@@ -711,7 +720,8 @@ src/seg2/tu_ED560,game,ED560-ED9EC,ED760-EDBEC,split,pad
 pad/seg2_8012560C,pad,ED9EC-ED9F0,EDBEC-EDBF0,split,linker padding: junk bytes
 src/seg2/tu_ED9F0,game,ED9F0-EDB04,EDBF0-EDD04,split,pad
 pad/seg2_80125724,pad,EDB04-EDB10,EDD04-EDD10,split,linker padding: junk bytes
-src/seg2/tu_EDB10,game,EDB10-EDC58,EDD10-EDE58,split,pad
+src/seg2/tu_EDB10,game,EDB10-EDC30,EDD10-EDE30,split,pad
+src/seg2/tu_EDC30,game,EDC30-EDC58,EDE30-EDE58,split,junk
 pad/seg2_80125878,pad,EDC58-EDC60,EDE58-EDE60,split,linker padding: junk bytes
 link/seg2_ctors,link,,,split,"static-constructor list of seg2 (end of seg2 .rodata), run by func_80007D14"
 src/seg3/tu_F5430,game,F5430-F5C78,F5640-F5E88,split,pad
@@ -765,11 +775,13 @@ src/seg3/tu_108210,game,108210-10857C,108420-10878C,split,pad
 pad/seg3_8014024C,pad,10857C-108580,10878C-108790,split,linker padding: junk bytes
 src/seg3/tu_108580,game,108580-108958,108790-108B68,split,pad
 pad/seg3_80140628,pad,108958-108960,108B68-108B70,split,linker padding: junk bytes
-src/seg3/tu_108960,game,108960-10A650,108B70-10A860,candidate,"pad; junk boundaries 8012C960, 8012C9A0 in .rodata (vtables D_8012C920/D_8012C960 end objects); no start fits"
+src/seg3/tu_108960,game,108960-108B60,108B70-108D70,split,pad
+src/seg3/tu_108B60,game,108B60-10A650,108D70-10A860,split,junk
 src/seg3/tu_10A650,game,10A650-10B1A4,10A860-10B3B4,split,junk
 pad/seg3_80142E74,pad,10B1A4-10B1B0,10B3B4-10B3C0,split,linker padding: junk bytes
 src/seg3/tu_10B1B0,game,10B1B0-10B520,10B3C0-10B730,split,pad
-src/seg3/tu_10B520,game,10B520-10FA40,10B730-10FC50,candidate,review; junk boundary 8012D000 in .rodata: a cut between func_801474C0 and func_801476B0
+src/seg3/tu_10B520,game,10B520-10F9E0,10B730-10FBF0,split,review
+src/seg3/tu_10F9E0,game,10F9E0-10FA40,10FBF0-10FC50,split,junk
 src/seg3/tu_10FA40,game,10FA40-110158,10FC50-110368,split,junk
 pad/seg3_80147E28,pad,110158-110160,110368-110370,split,linker padding: junk bytes
 src/seg3/tu_110160,game,110160-1104CC,110370-1106DC,split,pad

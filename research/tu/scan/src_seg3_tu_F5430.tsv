@@ -2,14 +2,14 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8012D100	func_8012D100	420					4	0		start
 8012D2A4	func_8012D2A4	292	0	0	ok	-	1	0		no
 8012D3C8	func_8012D3C8	236	0	0	order	-	0	0		no
-8012D4B4	func_8012D4B4	8	0	0	order	-	0	0		no
-8012D4BC	func_8012D4BC	56	0	0	order	-	0	0		no
-8012D4F4	func_8012D4F4	56	0	0	order	-	0	0		no
-8012D52C	func_8012D52C	56	0	0	order	-	0	0		no
-8012D564	func_8012D564	56	0	0	order	-	0	0		no
-8012D59C	func_8012D59C	8	0	0	order	-	0	0		no
-8012D5A4	func_8012D5A4	20	0	0	order	-	0	0		no
-8012D5B8	func_8012D5B8	48	0	0	order	-	1	0		no
+8012D4B4	func_8012D4B4	8	0	0	order	-	1	0		no
+8012D4BC	func_8012D4BC	56	0	0	shared D_801296E8	-	0	0		no
+8012D4F4	func_8012D4F4	56	0	0	shared D_801296E8	-	0	0		no
+8012D52C	func_8012D52C	56	0	0	shared D_801296E8	-	0	0		no
+8012D564	func_8012D564	56	0	0	shared D_801296E8	-	0	0		no
+8012D59C	func_8012D59C	8	0	0	shared D_801296E8	-	1	0		no
+8012D5A4	func_8012D5A4	20	0	0	shared D_801296E8	-	0	0		no
+8012D5B8	func_8012D5B8	48	0	0	shared D_801296E8	-	1	0		no
 8012D5E8	func_8012D5E8	52	0	0	shared D_801296E8	-	1	0		no
 8012D61C	func_8012D61C	8	0	0	-	-	0	0		no
 8012D624	func_8012D624	12	0	0	-	-	0	0		no

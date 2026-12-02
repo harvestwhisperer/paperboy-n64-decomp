@@ -6,6 +6,6 @@ START | func_8011D550 | 8011D550 | 0x5C | - | - | tu_10B520:1 | - | tu_22520 tu_
 no | func_8011D5AC | 8011D5AC | 0x30 | - | - | tbl:D_800BCB00 | - | - | 0 | - | - | -
 no | func_8011D5DC | 8011D5DC | 0x20 | - | - | - | - | - | 0 | - | - | -
 no | func_8011D5FC | 8011D5FC | 0x34 | - | - | tbl:D_800BCB00 | - | tu_24A30 | 0 | - | - | -
-open ro:- da:- | func_8011D630 | 8011D630 | 0x38 | - | - | tbl:D_800BCB00 | - | tu_24A30 | 0 | - | - | -
+ro-no ro:shared D_800BCB00 da:- | func_8011D630 | 8011D630 | 0x38 | - | - | tbl:D_800BCB00 | - | tu_24A30 | 0 | - | - | -
 no | func_8011D668 | 8011D668 | 0x4C | - | - | tu_10B520:1 tu_90C10:1 | - | tu_24A30 | 1 | - | - | -
 no | func_8011D6B4 | 8011D6B4 | 0x14 | - | - | - | - | - | 0 | - | - | 1: tu_1F7F0

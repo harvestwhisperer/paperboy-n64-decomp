@@ -10,9 +10,9 @@ ro-no ro:align da:- | func_80014BF0 | 80014BF0 | 0x250 | - | - | tu_108210:1 tu_
 ro-no ro:align da:- | func_80014E40 | 80014E40 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | func_80014E4C | 80014E4C | 0xC | - | - | tu_10B520:1 | - | - | 0 | - | - | -
 no | func_80014E58 | 80014E58 | 0x8 | - | - | tbl:D_800010C8 | - | - | 0 | - | - | -
-ro-no ro:align da:- | func_80014E60 | 80014E60 | 0x44 | - | func_80014EA4 | tu_10B520:1 | - | - | 0 | - | - | -
+ro-no ro:shared D_800010C8 da:- | func_80014E60 | 80014E60 | 0x44 | - | func_80014EA4 | tu_10B520:1 | - | - | 0 | - | - | -
 no | func_80014EA4 | 80014EA4 | 0x2C | - | - | - | func_80014E60 | - | 0 | - | - | -
-ro-no ro:align da:- | func_80014ED0 | 80014ED0 | 0xBC | - | - | tu_A80B0:5 | - | - | 0 | - | - | -
+ro-no ro:shared D_800010C8 da:- | func_80014ED0 | 80014ED0 | 0xBC | - | - | tu_A80B0:5 | - | - | 0 | - | - | -
 no | func_80014F8C | 80014F8C | 0x30 | - | - | tbl:D_800010C8 tu_2A930:1 | - | tu_4BF70 | 1 | - | - | -
 no | func_80014FBC | 80014FBC | 0x7C | - | - | tu_2A930:1 | - | - | 5 | - | - | -
 no | func_80015038 | 80015038 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_10B520 tu_1AA60 tu_42940

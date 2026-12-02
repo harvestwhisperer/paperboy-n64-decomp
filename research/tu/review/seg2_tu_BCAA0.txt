@@ -1,6 +1,7 @@
 # src/seg2/tu_BCAA0  us rom BCAA0-BCF98  vram 800F46C0-800F4BB8  19 functions
+# rodata: 1 labels 800B8770-800B88D0
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_800F46C0 | 800F46C0 | 0x1C | - | - | tu_BA380:1 | - | tu_D730 | 0 | - | - | 1: tu_B8300
+START | func_800F46C0 | 800F46C0 | 0x1C | - | - | tu_BA380:1 | - | tu_DD50 | 0 | - | - | 1: tu_B8300
 no | func_800F46DC | 800F46DC | 0x34 | - | - | tu_8F080:1 | - | tu_4BF70 tu_B3770 | 0 | - | - | -
 open ro:- da:- | func_800F4710 | 800F4710 | 0x3C | - | - | tu_8F080:1 | - | _op_vnew | 0 | - | - | -
 no | func_800F474C | 800F474C | 0x68 | - | - | tu_BA380:1 | - | _op_vdel tu_B3770 | 0 | - | - | -
@@ -11,10 +12,10 @@ open ro:- da:- | func_800F4880 | 800F4880 | 0x4C | - | - | tu_A2C70:2 tu_BA380:1
 no | func_800F48CC | 800F48CC | 0x50 | - | - | tu_A2C70:1 tu_BA380:1 | - | - | 0 | - | - | -
 no | func_800F491C | 800F491C | 0x38 | - | - | - | - | _op_vnew | 0 | - | - | -
 no | func_800F4954 | 800F4954 | 0x68 | - | - | - | - | _op_vdel _op_vnew | 0 | - | - | -
-no | func_800F49BC | 800F49BC | 0x1C | - | - | tu_8E850:1 | - | tu_D730 | 0 | - | - | -
-no | func_800F49D8 | 800F49D8 | 0x1C | - | - | tu_8E850:1 | - | tu_D730 | 0 | - | - | -
-no | func_800F49F4 | 800F49F4 | 0x1C | - | - | tu_8E850:1 | - | tu_D730 | 0 | - | - | -
-open ro:- da:- | func_800F4A10 | 800F4A10 | 0x7C | - | - | tu_8E850:1 | - | tu_D730 | 0 | - | - | -
+no | func_800F49BC | 800F49BC | 0x1C | - | - | tu_8E850:1 | - | tu_DD50 | 0 | - | - | -
+no | func_800F49D8 | 800F49D8 | 0x1C | - | - | tu_8E850:1 | - | tu_DD50 | 0 | - | - | -
+no | func_800F49F4 | 800F49F4 | 0x1C | - | - | tu_8E850:1 | - | tu_DD50 | 0 | - | - | -
+open ro:- da:- | func_800F4A10 | 800F4A10 | 0x7C | - | - | tu_8E850:1 | - | tu_DD50 | 0 | - | - | -
 no | func_800F4A8C | 800F4A8C | 0x38 | - | - | tu_BCFA0:1 | - | _op_vdel | 0 | - | - | -
 no | func_800F4AC4 | 800F4AC4 | 0x8 | - | - | tu_BCFA0:1 | - | - | 0 | - | - | -
 no | func_800F4ACC | 800F4ACC | 0x24 | - | - | tu_BCFA0:1 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480

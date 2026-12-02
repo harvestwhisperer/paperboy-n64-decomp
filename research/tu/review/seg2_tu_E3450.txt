@@ -17,15 +17,15 @@ no | func_8011B81C | 8011B81C | 0x8 | - | func_8011B21C | - | - | - | 0 | - | - 
 no | func_8011B824 | 8011B824 | 0x8 | - | func_8011B070 | - | - | - | 0 | - | - | -
 no | func_8011B82C | 8011B82C | 0x8 | - | func_8011B21C | - | - | - | 0 | - | - | -
 no | func_8011B834 | 8011B834 | 0xA4 | - | - | - | - | tu_E3380 | 0 | - | - | -
-no | func_8011B8D8 | 8011B8D8 | 0xD0 | - | - | tu_8AF90:1 | - | _op_vdel _op_vnew string tu_4BF70 tu_D730 tu_E4630 | 0 | - | - | -
-no | func_8011B9A8 | 8011B9A8 | 0xD0 | - | - | tu_8AF90:1 | - | _op_vdel _op_vnew string tu_4BF70 tu_D730 tu_E4630 | 0 | - | - | -
-no | func_8011BA78 | 8011BA78 | 0xD0 | - | - | tu_8AF90:1 | - | _op_vdel _op_vnew string tu_4BF70 tu_D730 tu_E4500 | 0 | - | - | -
-no | func_8011BB48 | 8011BB48 | 0xD0 | - | - | tu_8AF90:1 | - | _op_vdel _op_vnew string tu_4BF70 tu_D730 tu_E4710 | 0 | - | - | -
-no | func_8011BC18 | 8011BC18 | 0xD0 | - | - | tu_8AF90:1 | - | _op_vdel _op_vnew string tu_4BF70 tu_D730 tu_E4560 | 0 | - | - | -
-no | func_8011BCE8 | 8011BCE8 | 0xD0 | - | - | tu_8AF90:1 | - | _op_vdel _op_vnew string tu_4BF70 tu_D730 tu_E4490 | 0 | - | - | -
-no | func_8011BDB8 | 8011BDB8 | 0xD0 | - | - | tu_8AF90:1 | - | _op_vdel _op_vnew string tu_4BF70 tu_D730 tu_E33D0 | 0 | - | - | -
-no | func_8011BE88 | 8011BE88 | 0xB8 | - | - | - | - | _op_vdel _op_vnew string tu_D730 | 0 | - | - | -
-open ro:- da:- | func_8011BF40 | 8011BF40 | 0x94 | - | - | tu_8D9F0:1 tu_90C10:1 tu_E1810:1 | - | tu_D730 | 0 | - | - | -
+no | func_8011B8D8 | 8011B8D8 | 0xD0 | - | - | tu_8AF90:1 | - | _op_vdel _op_vnew string tu_4BF70 tu_DD50 tu_E4630 | 0 | - | - | -
+no | func_8011B9A8 | 8011B9A8 | 0xD0 | - | - | tu_8AF90:1 | - | _op_vdel _op_vnew string tu_4BF70 tu_DD50 tu_E4630 | 0 | - | - | -
+no | func_8011BA78 | 8011BA78 | 0xD0 | - | - | tu_8AF90:1 | - | _op_vdel _op_vnew string tu_4BF70 tu_DD50 tu_E4500 | 0 | - | - | -
+no | func_8011BB48 | 8011BB48 | 0xD0 | - | - | tu_8AF90:1 | - | _op_vdel _op_vnew string tu_4BF70 tu_DD50 tu_E4710 | 0 | - | - | -
+no | func_8011BC18 | 8011BC18 | 0xD0 | - | - | tu_8AF90:1 | - | _op_vdel _op_vnew string tu_4BF70 tu_DD50 tu_E4560 | 0 | - | - | -
+no | func_8011BCE8 | 8011BCE8 | 0xD0 | - | - | tu_8AF90:1 | - | _op_vdel _op_vnew string tu_4BF70 tu_DD50 tu_E4490 | 0 | - | - | -
+no | func_8011BDB8 | 8011BDB8 | 0xD0 | - | - | tu_8AF90:1 | - | _op_vdel _op_vnew string tu_4BF70 tu_DD50 tu_E33D0 | 0 | - | - | -
+no | func_8011BE88 | 8011BE88 | 0xB8 | - | - | - | - | _op_vdel _op_vnew string tu_DD50 | 0 | - | - | -
+open ro:- da:- | func_8011BF40 | 8011BF40 | 0x94 | - | - | tu_8D9F0:1 tu_90C10:1 tu_E1810:1 | - | tu_DD50 | 0 | - | - | -
 no | func_8011BFD4 | 8011BFD4 | 0x74 | - | - | - | - | _op_vdel _op_vnew string | 0 | - | - | -
 no | func_8011C048 | 8011C048 | 0x8 | - | - | tu_E1810:1 | - | - | 0 | - | - | -
 open ro:- da:- | func_8011C050 | 8011C050 | 0x20 | - | - | tu_E1810:1 | - | tu_E3380 | 0 | -; shared 1 | - | -

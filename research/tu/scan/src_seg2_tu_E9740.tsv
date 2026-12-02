@@ -1,7 +1,7 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80121360	func_80121360	380					2	0		start
-801214DC	func_801214DC	84	0	0	ok	-	0	0		no
-80121530	func_80121530	72	1	1	ok	-	1	0		open+
+80121360	func_80121360	380					3	0		start
+801214DC	func_801214DC	84	0	0	shared D_800BCEE0	-	1	0		no
+80121530	func_80121530	72	1	1	shared D_800BCEE0	-	1	0		ro-no
 80121578	func_80121578	56	0	0	shared D_800BCEE0	-	1	0		no
 801215B0	func_801215B0	28	1	1	-	-	0	0		open
 801215CC	func_801215CC		0	0	-	-	0	0		no
