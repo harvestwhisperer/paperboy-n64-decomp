@@ -579,7 +579,8 @@ _vt.12Unk_800052E0,rodata,,800052E0,800052E0,,src/main/tu_4A9C0,,auto,
 jtbl_80005390,rodata,,80005390,80005390,,src/main/tu_4ACE0,,auto,
 jtbl_800053B0,rodata,,800053B0,800053B0,,src/main/tu_4ACE0,,auto,
 jtbl_800053E0,rodata,,800053E0,800053E0,,src/main/tu_4ACE0,,auto,
-D_80005410,rodata,,80005410,80005410,,src/main/tu_4B7D0,,auto,
+D_80005410,rodata,,80005410,80005410,,src/main/tu_4B7D0,literal,auto,""""" passed to __assert"
+D_80005414,rodata,,80005414,80005414,,pad/main_80005414,,auto,linker padding after tu_4B7D0's .rodata
 D_80005420,rodata,,80005420,80005420,,src/main/tu_4C060,,auto,
 D_80005428,rodata,,80005428,80005428,,src/main/tu_4C060,,auto,
 D_8000542C,rodata,,8000542C,8000542C,,src/main/tu_4C060,,auto,
