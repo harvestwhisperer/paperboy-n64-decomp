@@ -21,3 +21,5 @@ func_80033098,src/main/tu_318E0,1,"register allocation only (display list pointe
 func_80033528,src/main/tu_318E0,2,"load-block word: the ROM puts MIN(lrs, 0x7FF) and the dxt divisor in branch arms (0x6C bytes longer)"
 func_80034F64,src/main/tu_318E0,1,"gSPTexture after a texture change: the display list pointer and w0 in $a0/$a1 swapped, two instructions reordered"
 func_80033FD8,src/main/tu_318E0,2,"`this` in $s0 not $s2, the model in $s2 not $s3; two instructions shorter"
+func_80036A68,src/main/tu_318E0,1,"matches; as C it emits the vtables, which the ROM has after D_80003028, so it waits for func_80034F64"
+__16N64RenderContext,src/main/tu_318E0,1,"matches; as C it emits Unk_80003018's local vtable and destructor (D_80003018, func_80037824), so it waits with vfunc1"

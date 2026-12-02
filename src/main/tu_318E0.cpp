@@ -956,7 +956,9 @@ void N64RenderContext::vfunc13(Unk_800263C0* light) {
     }
 }
 
+#ifndef NON_MATCHING
 INCLUDE_RODATA("src/main/tu_318E0", _vt.16N64RenderContext);
+#endif
 
 void N64RenderContext::func_80034B58(GolMaterial* material, Gfx** pgfx) {
     if (this->unk1138 >= 128) {
@@ -1042,6 +1044,20 @@ void N64RenderContext::func_80034B58(GolMaterial* material, Gfx** pgfx) {
     }
     *pgfx = gfx;
 }
+
+#ifdef NON_MATCHING
+// The render modes func_80034F64 picks from by index (othermode L words).
+static const u32 D_80003028[64] = {
+    0x0C084000, 0x0C087008, 0x00404240, 0x0C087008, 0x04404240, 0x04407048, 0x04404240, 0x04407048,
+    0x00442230, 0x0C087038, 0x00404A50, 0x0C087038, 0x04404A50, 0x04407AD0, 0x04404A50, 0x04407AD0,
+    0x00442048, 0x0C087008, 0x004041C8, 0x0C087008, 0x044041C8, 0x04407048, 0x044041C8, 0x04407048,
+    0x00442078, 0x0C087038, 0x004049D8, 0x04407AD0, 0x04404A50, 0x04407AD0, 0x04404A50, 0x04407AD0,
+    0x0C084000, 0x0C087008, 0x00484240, 0x0C087008, 0x04484240, 0x04487048, 0x04484240, 0x04487048,
+    0x00442230, 0x0C087038, 0x00484A50, 0x0C087038, 0x04484A50, 0x04487AD0, 0x04484A50, 0x04487AD0,
+    0x00442048, 0x0C087008, 0x004841C8, 0x0C087008, 0x044841C8, 0x04487048, 0x044841C8, 0x04487048,
+    0x00442078, 0x0C087038, 0x004849D8, 0x04487AD0, 0x04484A50, 0x04487AD0, 0x04484A50, 0x04487AD0,
+};
+#endif
 
 // The surface's bit depth as an unsigned word (Surface_width/Surface_height are above).
 static inline u32 Surface_depth(GolSurface* s) {
@@ -1444,7 +1460,16 @@ GolSurface* N64RenderContext::vfunc6() {
 void N64RenderContext::vfunc52() {
 }
 
+#ifdef NON_MATCHING
+s32 N64RenderContext::vfunc1() {  // differs: matches, but the compiler emits the vtables after the literals only once func_80034F64 matches (D_80003028)
+    if (this->flags & 2) {
+        this->zbuffer.func_8003B2FC((s32)this->drawState, this->surface);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("src/main/tu_318E0", func_80036A68);
+#endif
 
 void N64RenderContext::vfunc2() {
     this->vfunc61();
@@ -1668,13 +1693,21 @@ void func_80037598(s32 v) {
     D_80072C2C = v;
 }
 
-INCLUDE_ASM("src/main/tu_318E0", _._16N64RenderContext);
+N64RenderContext::~N64RenderContext() {
+    this->vfunc7();
+}
 
+#ifdef NON_MATCHING
+N64RenderContext::N64RenderContext() {  // differs: matches, but the compiler emits the vtables after the literals only once func_80034F64 matches (D_80003028)
+    this->func_80030CE0();
+}
+#else
 INCLUDE_RODATA("src/main/tu_318E0", D_80003018);
 
 INCLUDE_RODATA("src/main/tu_318E0", D_80003028);
 
 INCLUDE_ASM("src/main/tu_318E0", __16N64RenderContext);
+#endif
 
 void N64RenderContext::func_800376D4(s32 v) {
     this->unk13C = v;
@@ -1754,4 +1787,7 @@ Vp* N64RenderContext::func_800377F8() {
     return &this->unkBA0[this->unkCA4];
 }
 
+// func_80037824 is the compiler's local copy of Unk_80003018's implicit destructor.
+#ifndef NON_MATCHING
 INCLUDE_ASM("src/main/tu_318E0", func_80037824);
+#endif
