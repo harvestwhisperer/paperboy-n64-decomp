@@ -67,7 +67,9 @@ class Unk_800CB930 {
 
 class Unk_800DA834 {
   public:
-    /* 0x000 */ u8 pad0[0x104];
+    /* 0x000 */ u8 pad0[0x84];
+    /* 0x084 */ s32 unk84;
+    /* 0x088 */ u8 pad88[0x104 - 0x88];
 
     Unk_800DA834();
     ~Unk_800DA834();

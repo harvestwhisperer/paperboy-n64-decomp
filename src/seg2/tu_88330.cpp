@@ -4,6 +4,7 @@
 #include "types/game.h"
 #include "types/heap.h"
 #include "types/unk_800B1B40.h"
+#include "types/unk_800B1CB0.h"
 #include "types/unk_800B1D20.h"
 #include "types/unk_800B1DD0.h"
 #include "types/unk_800BFF2C.h"
@@ -66,7 +67,7 @@ void func_800BFF50(GameSubContext* self) {
     state = self->func_80008C74();
     switch (state) {
         case 5:
-            child = func_800C15F8(operator new(0x28));
+            child = new Unk_800B1CB0;
             break;
         case 4:
             child = new Unk_800B1D20;
@@ -93,7 +94,7 @@ void func_800BFF50(GameSubContext* self) {
     if (child != NULL) {
         child->vfunc3();
     }
-    func_800081A0(D_80125894);
+    func_800081A0((s32)D_80125894);
 #if defined(VERSION_PAL)
     if (osTvType == 0) {
         osViSetYScale(0.833f);

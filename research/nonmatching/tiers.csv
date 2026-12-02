@@ -98,3 +98,6 @@ func_800C1944,src/seg2/tu_89A50,1,"matches; waits for the vtable's name (_vt.12U
 func_800C19A0,src/seg2/tu_89D80,2,"levelName's address kept in a saved register (one more saved register, frame 0x58); ldb reloaded around the .LDB/.LDF choice"
 func_800C1E3C,src/seg2/tu_89D80,1,"matches; waits for its name (_._12Unk_800B1DD0) and the vtable's"
 func_800C1E60,src/seg2/tu_89D80,1,"matches; waits for the vtable's name (_vt.12Unk_800B1DD0)"
+func_800C1120,src/seg2/tu_89500,2,"levelName's address not kept in a saved register (the ROM keeps it: one saved register more); strcpy(sub->unk110, \"LV1\") inlined (the ROM calls strcpy)"
+func_800C15D4,src/seg2/tu_89500,1,"matches; waits for its name (_._12Unk_800B1CB0) and the vtable's"
+func_800C15F8,src/seg2/tu_89500,1,"matches; waits for the vtable's name (_vt.12Unk_800B1CB0)"
