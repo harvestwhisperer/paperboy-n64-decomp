@@ -91,7 +91,8 @@ struct GolFileParser : public RomFile {
     void readToken(s32 arg1);
 };
 
-/* A GolFileParser with concrete virtuals; only its subclasses have vtables. */
+/* A GolFileParser whose virtuals do nothing (text files, ".txt"); its vtable and implicit
+ * destructor are in tu_40CC0, its subclasses' vtables are local copies. */
 class Unk_800400C0 : public GolFileParser {
   public:
     /* 0x650 */ u8 pad650[8];

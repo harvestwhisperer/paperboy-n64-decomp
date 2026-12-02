@@ -1,19 +1,23 @@
 #include "common.h"
+#include "types/gol_file_parser.h"
 
-INCLUDE_RODATA("src/main/tu_40CC0", D_80004250);
+/* Format of an error message (unused here; GolBinParser has its own, D_80076160). */
+char* D_80076150 = "file %s\non line %d\n";
 
-INCLUDE_RODATA("src/main/tu_40CC0", D_80004260);
+void Unk_800400C0::parseError(s32) {
+}
 
-INCLUDE_ASM("src/main/tu_40CC0", parseError__12Unk_800400C0l);
+s32 Unk_800400C0::vfunc21(char*, s32) {
+    return 1;
+}
 
-INCLUDE_ASM("src/main/tu_40CC0", func_800400C8);
+s32 Unk_800400C0::nextToken() {
+    return 1;
+}
 
-INCLUDE_ASM("src/main/tu_40CC0", nextToken__12Unk_800400C0);
+char* Unk_800400C0::getExtension() {
+    return ".txt";
+}
 
-INCLUDE_RODATA("src/main/tu_40CC0", D_80004264);
-
-INCLUDE_ASM("src/main/tu_40CC0", getExtension__12Unk_800400C0);
-
-INCLUDE_ASM("src/main/tu_40CC0", selectDriver__12Unk_800400C0PCc);
-
-INCLUDE_ASM("src/main/tu_40CC0", func_800400EC);
+void Unk_800400C0::selectDriver(const char*) {
+}

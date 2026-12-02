@@ -490,9 +490,9 @@ D_800041F0,rodata,,800041F0,800041F0,,src/main/tu_40790,,auto,
 D_80004240,rodata,,80004240,80004240,,src/main/tu_40790,,auto,
 D_80004244,rodata,,80004244,80004244,,src/main/tu_40790,,auto,
 D_80004248,rodata,,80004248,80004248,,src/main/tu_40790,,auto,
-D_80004250,rodata,,80004250,80004250,,src/main/tu_40CC0,,auto,object start after linker junk (tools/sect_junk.py)
-D_80004260,rodata,,80004260,80004260,,src/main/tu_40CC0,,auto,object start before the first referenced label
-D_80004264,rodata,,80004264,80004264,,src/main/tu_40CC0,,auto,
+D_80004250,rodata,,80004250,80004250,,src/main/tu_40CC0,literal,auto,"""file %s\non line %d\n"" (D_80076150)"
+D_80004264,rodata,,80004264,80004264,,src/main/tu_40CC0,literal,auto,""".txt"" (Unk_800400C0::getExtension)"
+_vt.12Unk_800400C0,rodata,,80004270,80004270,,src/main/tu_40CC0,global,auto,Unk_800400C0's vtable
 D_80004320,rodata,,80004320,80004320,,src/main/tu_40D10,literal,auto,"string ""file %s\n"" (D_80076160 points to it)"
 D_8000432C,rodata,,8000432C,8000432C,,src/main/tu_40D10,literal,auto,"string """""
 D_80004330,rodata,,80004330,80004330,,src/main/tu_40D10,literal,auto,"string "".bin"""
@@ -3464,6 +3464,8 @@ D_80074120,data,,80074120,800741D0,,src/main/tu_3DE40,,auto,
 D_80074130,data,,80074130,800741E0,,src/main/tu_3EE50,,auto,
 D_80074140,data,,80074140,800741F0,,src/main/tu_3F820,,auto,
 D_80074150,data,,80074150,80074200,,src/main/tu_40790,,auto,
+D_80076150,data,,80076150,80076200,,src/main/tu_40CC0,global,auto,"""file %s\non line %d\n"""
+D_80076154,data,,80076154,80076204,,pad/main_80076154,,auto,linker padding after tu_40CC0's .data
 D_80076160,data,,80076160,80076210,,src/main/tu_40D10,global,auto,parseError's message prefix format
 D_80076164,data,,80076164,80076214,,pad/main_80076164,,auto,linker padding after tu_40D10's .data
 D_80076170,data,,80076170,80076220,,src/main/tu_41770,,auto,
