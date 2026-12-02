@@ -31,3 +31,4 @@ func_8001FEFC,src/main/tu_1F7F0,2,the ROM has the one-slot loop folded away with
 func_800300CC,src/main/tu_2F750,1,register allocation (count and pointers swap registers)
 func_800301C4,src/main/tu_2F750,1,register allocation (count and pointer swap registers)
 func_80030740,src/main/tu_2F750,1,"matches; kept asm until the atlas names it _._12Unk_80002C58"
+_._12Unk_80003AD8,src/main/tu_3C030,1,"matches; the seg3 base destructor func_801471F0 needs its name (_._12Unk_8012CF40)"
