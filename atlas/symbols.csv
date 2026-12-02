@@ -389,10 +389,10 @@ D_800031B0,rodata,,800031B0,800031B0,,src/main/tu_38BD0,,auto,
 D_800031B4,rodata,,800031B4,800031B4,,src/main/tu_38BD0,,auto,
 D_800031B8,rodata,,800031B8,800031B8,,src/main/tu_38BD0,,auto,
 D_800031BC,rodata,,800031BC,800031BC,,src/main/tu_38BD0,,auto,
-D_800031C0,rodata,,800031C0,800031C0,,src/main/tu_39890,,auto,
-D_80003270,rodata,,80003270,80003270,,src/main/tu_39890,,auto,
+D_800031C0,rodata,,800031C0,800031C0,,src/main/tu_39890,,auto,local copy of the vtable of a GolBillboard subclass (vfunc20 = func_80037FD0)
+D_80003270,rodata,,80003270,80003270,,src/main/tu_39890,,auto,""""""
 _vt.12Unk_80003278,rodata,,80003278,80003278,,src/main/tu_39890,,auto,
-D_80003360,rodata,,80003360,80003360,,src/main/tu_39890,,auto,
+D_80003360,rodata,,80003360,80003360,,src/main/tu_39890,,auto,local copy of Unk_80000BF8 vtable (rename to _vt.12Unk_80000BF8; static)
 D_80003450,rodata,,80003450,80003450,,src/main/tu_3A0B0,literal,auto,empty string
 D_80003454,rodata,,80003454,80003454,,src/main/tu_3A0B0,literal,auto,float 127
 D_80003458,rodata,,80003458,80003458,,src/main/tu_3A0B0,literal,auto,float 32
@@ -2106,16 +2106,16 @@ func_80037FD0,func,,80037FD0,80038000,,src/main/tu_38BD0,,auto,
 func_8003816C,func,,8003816C,8003819C,,src/main/tu_38BD0,,auto,
 func_800383C0,func,,800383C0,800383F0,,src/main/tu_38BD0,,auto,
 func_80038C5C,func,,80038C5C,80038C8C,,src/main/tu_38BD0,,auto,
-func_80038C90,func,,80038C90,80038CC0,,src/main/tu_39890,,auto,
+func_80038C90,func,,80038C90,80038CC0,,src/main/tu_39890,,auto,set D_80074080 (Unk_80003278 factory heap id)
 func_80038C9C,func,,80038C9C,80038CCC,,src/main/tu_39890,,auto,
 func_80038CCC,func,,80038CCC,80038CFC,,src/main/tu_39890,,auto,
 func_80038CFC,func,,80038CFC,80038D2C,,src/main/tu_39890,,auto,
 func_80038D20,func,,80038D20,80038D50,,src/main/tu_39890,,auto,
 func_80038D50,func,,80038D50,80038D80,,src/main/tu_39890,,auto,
 func_80038D80,func,,80038D80,80038DB0,,src/main/tu_39890,,auto,
-func_80038DB0,func,,80038DB0,80038DE0,,src/main/tu_39890,,auto,
+func_80038DB0,func,,80038DB0,80038DE0,,src/main/tu_39890,,auto,Unk_80003278::vfunc21: delete an N64Camera
 func_80038DE0,func,,80038DE0,80038E10,,src/main/tu_39890,,auto,
-func_80038E10,func,,80038E10,80038E40,,src/main/tu_39890,,auto,
+func_80038E10,func,,80038E10,80038E40,,src/main/tu_39890,,auto,Unk_80003278::vfunc19: delete an Unk_80003140
 func_80038E40,func,,80038E40,80038E70,,src/main/tu_39890,,auto,
 func_80038E70,func,,80038E70,80038EA0,,src/main/tu_39890,,auto,
 func_80038EA0,func,,80038EA0,80038ED0,,src/main/tu_39890,,auto,
@@ -2126,16 +2126,16 @@ func_80038FC8,func,,80038FC8,80038FF8,,src/main/tu_39890,,auto,
 func_80039038,func,,80039038,80039068,,src/main/tu_39890,,auto,
 func_8003909C,func,,8003909C,800390CC,,src/main/tu_39890,,auto,
 func_80039100,func,,80039100,80039130,,src/main/tu_39890,,auto,
-func_80039164,func,,80039164,80039194,,src/main/tu_39890,,auto,
+func_80039164,func,,80039164,80039194,,src/main/tu_39890,,auto,Unk_80003278::vfunc8: new N64Camera
 func_800391C8,func,,800391C8,800391F8,,src/main/tu_39890,,auto,
-func_8003922C,func,,8003922C,8003925C,,src/main/tu_39890,,auto,
+func_8003922C,func,,8003922C,8003925C,,src/main/tu_39890,,auto,Unk_80003278::vfunc6: new Unk_80003140
 func_80039290,func,,80039290,800392C0,,src/main/tu_39890,,auto,
 func_800392F4,func,,800392F4,80039324,,src/main/tu_39890,,auto,
 func_80039358,func,,80039358,80039388,,src/main/tu_39890,,auto,
 func_800393BC,func,,800393BC,800393EC,,src/main/tu_39890,,auto,
-func_80039420,func,,80039420,80039450,,src/main/tu_39890,,auto,
+func_80039420,func,,80039420,80039450,,src/main/tu_39890,,auto,Unk_80003278::vfunc1: &drawState
 _._12Unk_80003278,func,,80039428,80039458,,src/main/tu_39890,,auto,
-func_8003947C,func,,8003947C,800394AC,,src/main/tu_39890,,auto,
+func_8003947C,func,,8003947C,800394AC,,src/main/tu_39890,,auto,Unk_80000BF8 inline destructor (local copy; rename to _._12Unk_80000BF8)
 func_800394B0,func,,800394B0,800394E0,,src/main/tu_3A0B0,,auto,
 func_800396F0,func,,800396F0,80039720,,src/main/tu_3A0B0,,auto,
 func_80039738,func,,80039738,80039768,,src/main/tu_3A0B0,,auto,

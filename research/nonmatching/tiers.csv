@@ -38,3 +38,8 @@ func_8004D11C,src/main/tu_4D370,2,"the data/group test is a flag variable in the
 func_8004D1C0,src/main/tu_4D370,2,"Unk_80000830::vfunc11 (W6) is declared without the listener argument"
 func_8004D24C,src/main/tu_4D370,3,"draft: the voice array new (cookie) written by hand"
 func_8004D324,src/main/tu_4D370,1,"code matches as _._12Unk_8004D350 (rename pending)"
+func_80038DB0,src/main/tu_39890,1,"code matches; the TU emits the vtable only once all 27 slots are C++"
+func_80038E10,src/main/tu_39890,1,"code matches; the TU emits the vtable only once all 27 slots are C++"
+func_8003922C,src/main/tu_39890,1,"code matches; the TU emits the vtable only once all 27 slots are C++"
+func_80039164,src/main/tu_39890,1,"code matches; the TU emits the vtable only once all 27 slots are C++"
+func_80039420,src/main/tu_39890,1,"code matches; it is the key function, so defining it emits the vtable (still a stub)"
