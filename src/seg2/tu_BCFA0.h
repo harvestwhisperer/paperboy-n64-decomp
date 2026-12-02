@@ -2,9 +2,10 @@
 #define SRC_SEG2_TU_BCFA0_H
 
 #include "common.h"
+#include "types/unk_800F537C.h"
 
 extern "C" {
-s32 func_800F5120(void* obj, const char* name);
+void func_800F5218(char* dst, const char* src);
 }
 
 #endif

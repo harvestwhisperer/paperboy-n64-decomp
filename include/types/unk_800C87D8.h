@@ -23,20 +23,67 @@ class GolBillboard;
 class Unk_80000FA0;
 class Unk_800316E4;
 class Unk_800BD420;
+class Unk_800B8BC8;
 
-// The description of a world object a track object is loaded from (an entry of an object
-// database): `names[variant][part]` are the resource names, `flags` its options.
+// The description of a world object a track object is loaded from (an entry of the object
+// database Unk_800F537C, tu_BCFA0; the class's members are in tu_BCAA0): `names[variant][part]`
+// are the resource names, `flags` its options. The round objects made from it are kept in a
+// list (`head`..`tail`, linked through Unk_800B8BC8::next), handed out in turn from `cur`.
 struct Unk_800C79C0 {
     /* 0x00 */ char name[8];
-    /* 0x08 */ u8 pad8[0x18];
+    /* 0x08 */ char unk8[8];
+    /* 0x10 */ char unk10[8];
+    /* 0x18 */ s32* unk18;
+    /* 0x1C */ u8 unk1C;     // count of unk18
     /* 0x20 */ s32 unk20;
-    /* 0x24 */ u8 pad24[8];
+    /* 0x24 */ u8 unk24;
+    /* 0x28 */ s32 marked;   // set by func_800F47CC
     /* 0x2C */ char names[3][2][8];
-    /* 0x5C */ u8 pad5C[8];
+    /* 0x5C */ s32 kind;
+    /* 0x60 */ s32 unk60;
     /* 0x64 */ s32 unk64;
-    /* 0x68 */ u8 pad68[0x30];
+    /* 0x68 */ s32 unk68;
+    /* 0x6C */ s32 unk6C;
+    /* 0x70 */ s32 unk70;
+    /* 0x74 */ s32 unk74;
+    /* 0x78 */ s32 unk78;
+    /* 0x7C */ u8 unk7C;
+    /* 0x7D */ u8 unk7D;
+    /* 0x80 */ s32 unk80;
+    /* 0x84 */ s32 unk84;
+    /* 0x88 */ s32 unk88;
+    /* 0x8C */ s32 unk8C;
+    /* 0x90 */ s32 unk90;
+    /* 0x94 */ u8 unk94;
+    /* 0x95 */ u8 count;     // objects in the list
+    /* 0x96 */ u8 made;      // objects ever added
+    /* 0x97 */ u8 partCount; // descriptions this one uses (`parts`)
     /* 0x98 */ u16 flags; // 0x400: has a BBB file; 0x4000: ...; 0x8000: full size (no 0.8 scale)
+    /* 0x9A */ u16 unk9A;
+    /* 0x9C */ u16 points;   // shown with FXfont when the object is hit
+    /* 0x9E */ char unk9E[10];
+    /* 0xA8 */ Unk_800B8BC8* head;
+    /* 0xAC */ Unk_800B8BC8* tail;
+    /* 0xB0 */ Unk_800B8BC8* cur;
+    /* 0xB4 */ u32 index;    // in the database
+    /* 0xB8 */ char (*parts)[0x30];
+
+    Unk_800C79C0() asm("func_800F4AF0");
+    ~Unk_800C79C0();
+    void func_800F47CC() asm("func_800F47CC");
+    Unk_800B8BC8* func_800F4854() asm("func_800F4854");
+    void func_800F4880(Unk_800B8BC8* obj) asm("func_800F4880");
+    void func_800F48CC(Unk_800B8BC8* obj) asm("func_800F48CC");
+    void func_800F491C(u8 count) asm("func_800F491C");
+    void func_800F4954(s32 count) asm("func_800F4954");
+    void func_800F49BC(const char* s) asm("func_800F49BC");
+    void func_800F49D8(const char* s) asm("func_800F49D8");
+    void func_800F49F4(const char* s) asm("func_800F49F4");
+    void func_800F4A10(const char* name) asm("func_800F4A10");
+    void func_800F4A8C() asm("func_800F4A8C");
+    void func_800F4AC4() asm("func_800F4AC4");
 };
+SIZE_ASSERT(Unk_800C79C0, 0xBC);
 
 // Kinds of the object a track object puts in the world (Unk_800C87D8::flags & TRACKOBJ_KIND).
 #define TRACKOBJ_KIND 0x1FF0000
