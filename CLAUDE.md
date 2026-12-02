@@ -25,7 +25,9 @@ C/C++; then byte-matching code. Roadmap and status: `docs/roadmap.md`. Guidebook
 ## Build
 
 ```
-pip install splat64 spimdisasm rabbitizer   # binutils: mips-linux-gnu-{as,ld,objcopy}
+pip install splat64 spimdisasm rabbitizer   # binutils: mips-linux-gnu-{as,ld,objcopy}; wibo
+tools/setup/setup_sn.sh                     # SN cc1n64/cc1pln64/asn64 kits into tools/sn/
+git submodule update --init ultralib        # libultra headers (and later its archive)
 make split VERSION=us && make VERSION=us    # one version
 make all-versions                           # split + build + verify us and pal
 make lint                                   # atlas checks
@@ -70,6 +72,18 @@ ROMs (`baserom.z64` = `us`, `baserom.pal.z64`) sit in the repo root, untracked. 
 - ROM offsets that code builds (DMA sources) are splat segment symbols: atlas kind `segsym`.
 - Coarse code blocks are `src/main_text`, `src/text_<us vram>`, `src/seg2_text`, `src/seg3_text`
   until phase 5 cuts them into TUs.
+
+## Toolchain facts
+
+- Game code: SN "2.8.1 SN32 BUILD 4.0.0010" `cc1pln64` (C++; `cc1n64` for C), `-O2 -G0`
+  (`docs/compiler.md`), not SN's older 2.7.2 Build 0001. Kits: `tools/setup/setup_sn.sh`
+  → `tools/sn/` (gitignored), run under `wibo`.
+- Build: `cpp → cc1pln64/cc1n64 → tools/modern-asn64 → GNU as --no-pad-sections`;
+  `INCLUDE_ASM` pulls `asm/<ver>/nonmatchings/<tu>/<func>.s`. Splat's asm goes straight to GNU as.
+- Check code against the ROM: `tools/compare_func.py [-v ver] file.cpp func [mangled:func_<vram>]`
+  (masks relocations, reads the Makefile's flags; the full build is the final check).
+- `s32`/`u32` are libultra's `long`/`unsigned long`: they mangle as `l`/`Ul`.
+- Before matching, read the pattern log at the end of `docs/compiler.md`, and add to it.
 
 ## Subagents and parallel sessions
 

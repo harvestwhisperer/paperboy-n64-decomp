@@ -1,12 +1,13 @@
 # Paperboy (N64) decompilation
 #
-#   make split   [VERSION=us|pal]      regenerate asm/ + assets/ with splat
+#   make split   [VERSION=us|pal]          regenerate asm/ + assets/ with splat
 #   make         [VERSION=...]             build and verify against the original ROM
 #   make all-versions                      split + build + verify every version
 #   make lint / clean / distclean
 #
 # One codebase builds every version; VERSION selects config/<ver>/ and the -DVERSION_* macro.
-# Asm-only so far: no C compiler is wired in until it is identified (docs/compiler.md).
+# C++ (game) and C (libraries): src/, lib/<lib>/src/, shared by all versions; INCLUDE_ASM pulls
+# asm/<ver>/nonmatchings/<tu>/<func>.s. SN toolchain: tools/setup/setup_sn.sh.
 
 # no built-in rules: splat's .d files -include a .d per object, which `%: %.o` would try to make
 MAKEFLAGS += --no-builtin-rules
@@ -44,15 +45,31 @@ PYTHON  ?= python3
 SPLAT   ?= splat
 
 # --no-pad-sections: objects end where their bytes end (the ROM has 4-aligned object ends)
-ASFLAGS := -G0 -EB -march=vr4300 -mabi=32 -mips3 --no-pad-sections -Iinclude -I.
+ASFLAGS := -G0 -EB -march=vr4300 -mabi=32 -mips3 --no-pad-sections -Iinclude -I. \
+           --defsym $(VERSION_DEFINE_$(VERSION))=1
 LDFLAGS := -T $(LD_SCRIPT) -T config/n64_fixed_syms.ld -T $(CONFIG)/undefined_syms_auto.txt \
            -T $(CONFIG)/undefined_funcs_auto.txt -Map $(LD_MAP) --no-check-sections
+
+# C and C++: SN "2.8.1 SN32 BUILD 4.0.0010" cc1n64 (C) / cc1pln64 (C++), -O2 -G0; asn64 syntax via
+# modern-asn64 + GNU as (docs/compiler.md). Tools ask for these with `make print-*`.
+CPP     := $(CROSS)cpp
+SN_DIR  := tools/sn
+CC1     := wibo $(SN_DIR)/gcc-2.8.1-sn/cc1n64.exe
+CC1PL   := wibo $(SN_DIR)/gcc-2.8.1-sn/cc1pln64.exe
+CFLAGS  := -quiet -G0 -O2
+ASN64   := $(PYTHON) tools/modern-asn64/modern-asn64.py
+CPPFLAGS := -nostdinc -undef -P -D__GNUC__=2 -D__OPTIMIZE__ -Dmips -D__mips__ -D__mips \
+            -D_MIPS_SZINT=32 -D_MIPS_SZLONG=32 -D_MIPSEB -D__CHAR_UNSIGNED__ \
+            -D$(VERSION_DEFINE_$(VERSION)) -DBUILD_VERSION=VERSION_I -Iinclude -I. -Iultralib/include
+C_CPPFLAGS   := -x c -D_LANGUAGE_C $(CPPFLAGS)
+CXX_CPPFLAGS := -x c++ -D_LANGUAGE_C_PLUS_PLUS -D__cplusplus $(CPPFLAGS)
+C_ASFLAGS := -EB -march=vr4300 -mtune=vr4300 -G0 --no-pad-sections -I. -Iinclude
 
 # ---------------------------------------------------------------- sources
 # Every object the splat-generated linker script links (asm, bins in any subdirectory).
 O_FILES := $(sort $(shell grep -oE '$(BUILD_DIR)/[^ ()]+\.o' $(LD_SCRIPT) 2>/dev/null))
 
-.PHONY: all split verify clean distclean all-versions atlas lint
+.PHONY: all split verify clean distclean all-versions atlas lint print-cpp print-cxxcpp print-cflags print-c-asflags
 .DEFAULT_GOAL := all
 
 all: verify
@@ -66,6 +83,20 @@ split:
 
 $(LD_SCRIPT):
 	@echo "Missing $(LD_SCRIPT); run 'make split VERSION=$(VERSION)' first" && false
+
+.SECONDEXPANSION:
+# C/C++ file -> preprocessed -> cc1 asm -> object; also rebuilt when its INCLUDE_ASM'd asm changes.
+$(BUILD_DIR)/%.o: %.c $$(wildcard $(ASM_DIR)/nonmatchings/$$*/*.s)
+	@mkdir -p $(dir $@)
+	$(CPP) $(C_CPPFLAGS) -MMD -MP -MT $@ -MF $(@:.o=.d) -o $(@:.o=.i) $<
+	$(CC1) $(CFLAGS) $(@:.o=.i) -o $(@:.o=.cc.s)
+	$(ASN64) $(AS) $(@:.o=.cc.s) $(C_ASFLAGS) -o $@
+
+$(BUILD_DIR)/%.o: %.cpp $$(wildcard $(ASM_DIR)/nonmatchings/$$*/*.s)
+	@mkdir -p $(dir $@)
+	$(CPP) $(CXX_CPPFLAGS) -MMD -MP -MT $@ -MF $(@:.o=.d) -o $(@:.o=.ii) $<
+	$(CC1PL) $(CFLAGS) $(@:.o=.ii) -o $(@:.o=.cc.s)
+	$(ASN64) $(AS) $(@:.o=.cc.s) $(C_ASFLAGS) -o $@
 
 $(BUILD_DIR)/%.o: %.s
 	@mkdir -p $(dir $@)
@@ -86,6 +117,16 @@ verify: $(ROM)
 
 all-versions:
 	@set -e; for v in $(VERSIONS); do $(MAKE) --no-print-directory split VERSION=$$v; $(MAKE) --no-print-directory VERSION=$$v; done
+
+# the C/C++ pipeline of this VERSION, for tools (tools/compare_func.py)
+print-cpp:
+	@echo $(CPP) $(C_CPPFLAGS)
+print-cxxcpp:
+	@echo $(CPP) $(CXX_CPPFLAGS)
+print-cflags:
+	@echo $(CFLAGS)
+print-c-asflags:
+	@echo $(C_ASFLAGS)
 
 atlas:
 	$(PYTHON) tools/atlas/atlas.py gen

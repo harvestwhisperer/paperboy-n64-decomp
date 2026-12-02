@@ -28,9 +28,21 @@ Open from phase 1:
 - [ ] `config/n64_fixed_syms.ld`: regenerate from spimdisasm if symbols are missing
 
 ## 2. Compiler identification
-- [ ] Probe functions: SN `cc1pln64`/`cc1n64` 2.7.2 Build 0001 vs 2.8.1 Build 4.0.0010
-  (paperboy-n64, Lego Racers); flags; assembler (modern-asn64)
-- [ ] C++ specifics: mangling, vtable layout, `__builtin_new`/`delete`, exceptions off?
+- [x] ROM evidence counted (`docs/compiler.md`): `jr $ra` slots mostly filled (2.8.1/egcs sign)
+- [x] SN "2.8.1 SN32 BUILD 4.0.0010" `cc1pln64` `-O2 -G0` + asn64 (emulated, and the real ASN64
+  2.78): 8/8 probes (main, seg2, seg3; free functions and C++ methods), `pal` too. SN 2.7.2 Build
+  0001 1/8, KMC 1/8
+- [x] C/C++ pipeline in the Makefile; `tools/compare_func.py` (C++: `mangled:rom` pairs) reads it
+- [x] Two splat boundary misses found by the probes: `func_8004AD70` (an `alabel`),
+  `func_8004AE98` (merged into its predecessor); atlas rows added
+
+Open from phase 2:
+- [ ] `-O2` vs `-O3`: look for inlined small static functions
+- [ ] Builtins (`sqrtf`/`fabsf` as calls or inline? 50 `sqrt.s` in game code)
+- [ ] C++: exceptions/RTTI (none seen), vtable/destructor conventions (paperboy-n64's notes)
+- [ ] First real C++ TU (phase 6): check `.rdata` → `.rodata`, INCLUDE_ASM and the
+  modern-asn64 switches (`--keep-commons`, `--bss-align4`) end to end
+- [ ] Junk-filled linker pads: which linker (psylink version)?
 
 ## 3. Library identification
 - [ ] libultra version; libmus/libnaudio; libc; C++ runtime; libgcc; RSP microcode

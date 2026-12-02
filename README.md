@@ -12,10 +12,13 @@ Status: see `docs/roadmap.md`.
 
 ## Build
 
-Requirements: Python 3 with `splat64`, `spimdisasm`, `rabbitizer`, and GNU binutils for MIPS
-(`mips-linux-gnu-as`, `-ld`, `-objcopy`).
+Requirements: Python 3 with `splat64`, `spimdisasm`, `rabbitizer`, GNU binutils for MIPS
+(`mips-linux-gnu-as`, `-ld`, `-objcopy`, `-cpp`), `wibo`, and the SN toolchain kits
+(`tools/setup/setup_sn.sh`; proprietary, never committed).
 
 ```
+git submodule update --init ultralib
+tools/setup/setup_sn.sh
 # put the ROMs (big-endian .z64) in the repo root under the names above
 make split VERSION=us && make VERSION=us
 make all-versions
@@ -27,5 +30,6 @@ ROMs are not included and must never be committed.
 
 - `docs/rom_layout.md` — boot, segments, sections, junk padding
 - `docs/versions.md` — the versions and how they relate; related projects
+- `docs/compiler.md` — SN 2.8.1, probes, the pattern log
 - `atlas/` — the symbol and TU registry (`atlas/README.md`)
 - `CLAUDE.md` — project rules
