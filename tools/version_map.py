@@ -35,15 +35,20 @@ found within 0x10 bytes before a 0x10 boundary:
            other than $a0-$a3/$sp, accesses memory through $zero as a stale pointer word does,
            writes a callee-saved register, or, when a frame prologue is at the boundary, writes
            a register that is overwritten unread);
-  fragment a run of unreferenced "functions" in which at least one is malformed: no jump, a jump
-           without its delay slot, or an epilogue (`lw $ra`, `addiu $sp, $sp, +N`) as the first
-           instruction. Well-formed unreferenced functions (e.g. `jr $ra; nop`) are kept.
+  fragment a run of unreferenced "functions" in which at least one is malformed (no jump, a jump
+           without its delay slot, an epilogue (`lw $ra`, `addiu $sp, $sp, +N`) as the first
+           instruction, a stack restore without an allocation) or stray (a jump to another
+           function's local label, a read of a register that is dead on entry). Well-formed
+           unreferenced functions alone (e.g. `jr $ra; nop`) are kept. A lone `addiu $sp, $sp, -N`
+           before a function with its own prologue is junk, not part of it.
+A branch in a head is junk only when it or the words before it read a dead register.
 A function that matches the other version's but for up to three leading words gets those cut as a
 head too. Pads are trimmed or dropped before matching and listed in research/version_map/pads_<ver>.tsv
 (TU-boundary evidence; empty once tools/tu_split.py has cut them as `pad/` pieces). spimdisasm emits a block holding an invalid instruction as data (`dlabel`,
 `.word`); such blocks in code files are decoded here. A `func_` block is treated as a function
 (its junk tail is trimmed), any other block is a pad or, if larger, listed as data in .text.
-Splat starts functions only where code or a symbolized word refers to them; vtable entries it
+Code that takes the address `label + offset` marks a function start there (the label is a junk
+head). Splat starts functions only where code or a symbolized word refers to them; vtable entries it
 leaves as raw `.word`s inside an unsplit function. So functions are first split at every word in
 .rodata/.data that points inside one where a function can start, jump tables excluded (`jtbl_` blocks, and blocks whose
 address a function with a `jr` through a register loads: splat misses some tables): both versions are then cut at the
@@ -87,7 +92,8 @@ SEG = re.compile(r"^(seg\d)_")
 LABEL = re.compile(r"^(\.L\w+):")
 BRANCH_TARGET = re.compile(r"(\.L\w+)\s*$")
 JUMPS = {"j", "jr", "b"}
-FUNCREF = re.compile(r"\bfunc_\w+")
+FUNCREF = re.compile(r"\bfunc_\w+\b(?!\s*\+)")  # `func_X + 0x8` refers to another start
+FUNCOFF = re.compile(r"%(?:hi|lo)\((\w+) \+ (0x[0-9A-Fa-f]+)\)")
 
 
 PAD_MAX = 0x10  # objects are 0x10-aligned in .text, so a pad is shorter than that
@@ -136,6 +142,12 @@ class Func:
         return last is None or last == len(self.mnems) - 1 or bool(epilogue) or "INVALID" in self.mnems \
             or (frees and not allocs)
 
+    def stray(self) -> bool:
+        """Code no compiled function starts with: a jump to another function's local label, or a
+        read of a register that holds nothing on entry."""
+        return any(m in JUMPS and o.startswith(".L") and o not in self.labels for m, o in zip(self.mnems, self.ops)) \
+            or reads_dead_register(self.words, allow_ra=True)
+
     def falls_through(self) -> bool:
         """True if execution runs off the end (no jump + delay slot, and no call as the last act)."""
         m, x = self.mnems, self.exits
@@ -164,7 +176,10 @@ class Func:
             return None
         if "INVALID" in self.mnems[:k]:
             return k
-        if any(self.labels.get(t, k) < k for _, t in self.branches) or any(i < k for i, _ in self.branches):
+        if any(self.labels.get(t, k) < k for _, t in self.branches):
+            return None
+        # a branch in the head is junk only if it, or what precedes it, reads a dead register
+        if any(i < k and not reads_dead_register(self.words[:i + 1]) for i, _ in self.branches):
             return None
         return k if junk_head(self.words[:k], self.words[k:], strong_only=not prologue) else None
 
@@ -353,6 +368,8 @@ def returns_inside(f: Func, k: int, jtbl: set[int]) -> bool:
     """True if control can reach instruction k or later from before it (so k is no function start)."""
     if any(i < k and f.labels.get(t, -1) >= k for i, t in f.branches):
         return True
+    if any(i >= k and 0 <= f.labels.get(t, k) < k for i, t in f.branches):
+        return True  # a jump back from after k
     if any(m == "jr" and o != "$ra" for m, o in zip(f.mnems[:k], f.ops[:k])):
         return any(f.vram + 4 * k <= t < f.end() for t in jtbl)
     return False
@@ -396,14 +413,24 @@ def parse_asm(ver: str, pads: list | None = None) -> list[Func]:
         sys.exit(f"{base} missing; run `make split VERSION={ver}`")
     refs: Counter = Counter()
     code = []
+    starts: dict[str, int] = {}  # label -> address of its first instruction
+    offrefs: list[tuple[str, int]] = []
     for s in sorted(base.rglob("*.s")):
         text = s.read_text(errors="replace")
         if s.relative_to(base).parts[0] != "data":
             code.append(text)
+        pending = None
         for ln in text.splitlines():
+            if m := GLABEL.match(ln):
+                pending = m[2]
+            elif pending and (m := INSN.search(ln)):
+                starts[pending], pending = int(m[2], 16), None
             if not ln.startswith(("glabel ", "endlabel ", "nonmatching ")):
                 refs.update(FUNCREF.findall(ln))
+                offrefs += [(n, int(o, 16)) for n, o in FUNCOFF.findall(ln)]
     ptrs, jtbl = data_pointers(ver, switch_blocks(code))
+    # code that takes the address of `label + offset`: a function starts there
+    ptrs |= {starts[n] + o for n, o in offrefs if n in starts and not o % 4}
     for s in sorted(base.rglob("*.s")):
         if s.relative_to(base).parts[0] == "data":
             continue
@@ -500,8 +527,10 @@ def strip_pads(ff: list[Func], refs: Counter, pads: list | None) -> list[Func]:
     merged: list[Func] = []
     for f in ff:
         prev = merged[-1] if merged else None
+        alloc = lambda g: g.mnems[0] == "addiu" and g.ops[0].startswith("$sp, $sp, -")
+        # (a lone prologue word before a function with its own prologue is junk)
         if prev and len(prev.words) == 1 and prev.end() == f.vram and prev.falls_through() \
-                and (refs[prev.name] or prev.mnems[0] == "addiu" and prev.ops[0].startswith("$sp, $sp, -")):
+                and (refs[prev.name] or alloc(prev) and not alloc(f)):
             if pads is not None:
                 pads.append((f.seg, f.vram, f.rom, 0, f"merged {f.name} into {prev.name}"))
             prev.absorb(f)
@@ -513,24 +542,38 @@ def strip_pads(ff: list[Func], refs: Counter, pads: list | None) -> list[Func]:
         f = ff[i]
         k = f.head_pad(refs)
         if k is not None:
+            # an unreferenced malformed piece right before the head (a stray word after a return)
+            # belongs to the same pad
+            prev = out[-1] if out else None
+            lead = prev if prev and prev.end() == f.vram and not refs[prev.name] and prev.malformed() \
+                and 4 * (len(prev.words) + k) < PAD_MAX else None
+            if lead:
+                out.pop()
             if pads is not None:
-                pads.append((f.seg, f.vram, f.rom, 4 * k, f"head of {f.name}"))
+                p = lead or f
+                pads.append((f.seg, p.vram, p.rom, f.vram + 4 * k - p.vram, f"head of {f.name}"))
             f.cut_head(k)
         k = f.tail_pad()
+        tail = 0
         if k is not None:
+            tail = 4 * (len(f.words) - k)
             if pads is not None:
-                pads.append((f.seg, f.vram + 4 * k, f.rom + 4 * k, 4 * (len(f.words) - k), f"tail of {f.name}"))
+                pads.append((f.seg, f.vram + 4 * k, f.rom + 4 * k, tail, f"tail of {f.name}"))
             f.trim(k)
-        # a run of unreferenced fragments up to a 0x10 boundary, under PAD_MAX bytes, with a malformed one
-        j, size, bad = i, 0, False
-        while j < len(ff) and not refs[ff[j].name] and (j == i or ff[j].vram == ff[j - 1].end()):
+        # a run of unreferenced fragments up to a 0x10 boundary, under PAD_MAX bytes, with a malformed
+        # or stray one (judged without junk tails)
+        j, size, bad = i, tail, False
+        end = lambda j: ff[j].end() + (tail if j == i else 0)
+        while j < len(ff) and not refs[ff[j].name] and (j == i or ff[j].vram == end(j - 1)):
             size += 4 * len(ff[j].words)
-            bad = bad or ff[j].malformed()
-            if size >= PAD_MAX or not ff[j].end() % 0x10:
+            bad = bad or ff[j].malformed() or ff[j].stray()
+            if size >= PAD_MAX or not end(j) % 0x10:
                 break
             j += 1
-        if j < len(ff) and j >= i and not refs[ff[j].name] and size < PAD_MAX and not ff[j].end() % 0x10 and bad:
+        if j < len(ff) and j >= i and not refs[ff[j].name] and size < PAD_MAX and not end(j) % 0x10 and bad:
             if pads is not None:
+                if tail:
+                    pads.pop()  # the tail is part of this pad
                 pads.append((f.seg, f.vram, f.rom, size, ""))
             i = j + 1
             continue
@@ -722,9 +765,12 @@ def main() -> int:
                                      f"head of {longer.name} (the other version starts later)"))
             longer.cut_head(d)
             res[k] = (x, y, classify(x, y), 1.0)
+    # a pad ends at an object start, so the function after it starts 0x10-aligned in both versions
+    partner = {(f.ver, f.vram): g for x, y, _, _ in res if x and y for f, g in ((x, y), (y, x))}
     for k, (x, y, kind, s) in enumerate(res):
         f = x or y
-        if kind.startswith("only-") and pad_shaped(f):
+        nxt = partner.get((f.ver, f.end()))
+        if kind.startswith("only-") and pad_shaped(f) and not (nxt and nxt.vram % 0x10):
             res[k] = (x, y, "pad", s)
             pads[f.ver].append((f.seg, f.vram, f.rom, 4 * len(f.words), f"unpaired {f.name}"))
     for ver, ps in pads.items():

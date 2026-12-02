@@ -73,6 +73,10 @@ Shapes of junk in `.text` (`.text` objects are 0x10-aligned, so a pad is under 0
   pointer (`0x80016FBC` = `lb $at, 0x6FBC($zero)`);
 - a stale epilogue (`lw $ra; lw $s0; jr $ra`) whose "delay slot" is the next function's prologue
   `addiu $sp, $sp, -N` on the boundary;
+- stray pieces: a `j` to another function's local label (`j .L8003CC24; swc1 $fv1, 0x10($s0)`),
+  or a lone prologue word in front of a function that has its own;
+- a head that code skips: the code takes the address `func_80140628 + 0x8` (splat's label starts
+  at the junk);
 - function-shaped junk: `pal` pads often hold a stale small getter/setter (`jr $ra; addiu $v0,
   $a0, 0x50`) where `us` has other junk. It is told apart by having no counterpart and no
   reference.

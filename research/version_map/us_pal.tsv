@@ -1738,7 +1738,6 @@ main	8003EBE8	func_8003EBE8	8003EC18	func_8003EBE8	same	1.000	3	3	asm/us/src/tex
 main	8003EBF4	func_8003EBF4	8003EC24	func_8003EBF4	same	1.000	3	3	asm/us/src/text_80010F40.s
 main	8003EC00	func_8003EC00	8003EC30	func_8003EC00	same	1.000	2	2	asm/us/src/text_80010F40.s
 main	8003EC08	func_8003EC08	8003EC38	func_8003EC08	same	1.000	3	3	asm/us/src/text_80010F40.s
-main	8003EC14	func_8003EC14			only-ref		2		asm/us/src/text_80010F40.s
 main	8003EC20	func_8003EC20	8003EC50	func_8003EC20	same	1.000	194	194	asm/us/src/text_80010F40.s
 main	8003EF28	func_8003EF28	8003EF58	func_8003EF28	same	1.000	91	91	asm/us/src/text_80010F40.s
 main	8003F094	func_8003F094	8003F0C4	func_8003F094	same	1.000	86	86	asm/us/src/text_80010F40.s
@@ -2145,7 +2144,6 @@ main	80048A14	func_80048A14	80048A44	func_80048A14	same	1.000	2	2	asm/us/src/tex
 main	80048A1C	func_80048A1C	80048A4C	func_80048A1C	same	1.000	2	2	asm/us/src/text_80010F40.s
 main			80048A54	func_pal_80048A54	only-other			2	asm/pal/src/text_80010F40.s
 main			80048A5C	func_pal_80048A5C	only-other			2	asm/pal/src/text_80010F40.s
-main			80048A64	func_pal_80048A64	pad			3	asm/pal/src/text_80010F40.s
 main	80048A30	func_80048A30	80048A70	func_80048A30	same	1.000	4	4	asm/us/src/text_80010F40.s
 main	80048A40	func_80048A40	80048A80	func_80048A40	same	1.000	66	66	asm/us/src/text_80010F40.s
 main	80048B48	func_80048B48	80048B88	func_80048B48	same	1.000	11	11	asm/us/src/text_80010F40.s
@@ -3203,7 +3201,6 @@ seg2	800D004C	func_800D004C	800D017C	func_800D004C	same	1.000	4	4	asm/us/src/seg
 seg2	800D0060	func_800D0060	800D0190	func_800D0060	same	1.000	12	12	asm/us/src/seg2_text.s
 seg2	800D0090	func_800D0090	800D01C0	func_800D0090	same	1.000	13	13	asm/us/src/seg2_text.s
 seg2	800D00C4	func_800D00C4	800D01F4	func_800D00C4	same	1.000	4	4	asm/us/src/seg2_text.s
-seg2	800D00D4	func_800D00D4			only-ref		2		asm/us/src/seg2_text.s
 seg2	800D00E0	func_800D00E0	800D0210	func_800D00E0	same	1.000	150	150	asm/us/src/seg2_text.s
 seg2	800D0338	func_800D0338	800D0468	func_800D0338	same	1.000	2	2	asm/us/src/seg2_text.s
 seg2	800D0340	func_800D0340	800D0470	func_800D0340	same	1.000	60	60	asm/us/src/seg2_text.s
@@ -3518,7 +3515,6 @@ seg2	800D9880	func_800D9880	800D99B0	func_800D9880	same	1.000	4	4	asm/us/src/seg
 seg2	800D9890	func_800D9890	800D99C0	func_800D9890	same	1.000	2	2	asm/us/src/seg2_text.s
 seg2	800D9898	func_800D9898	800D99C8	func_800D9898	same	1.000	33	33	asm/us/src/seg2_text.s
 seg2	800D991C	func_800D991C	800D9A4C	func_800D991C	same	1.000	26	26	asm/us/src/seg2_text.s
-seg2	800D9984	func_800D9984			only-ref		2		asm/us/src/seg2_text.s
 seg2	800D9990	func_800D9990	800D9AC0	func_800D9990	same	1.000	129	129	asm/us/src/seg2_text.s
 seg2	800D9B94	func_800D9B94	800D9CC4	func_800D9B94	same	1.000	207	207	asm/us/src/seg2_text.s
 seg2	800D9ED0	func_800D9ED0	800DA000	func_800D9ED0	same	1.000	9	9	asm/us/src/seg2_text.s
@@ -3636,7 +3632,7 @@ seg2	800DF9C8	func_800DF9C8	800DFB94	func_800DF9C8	same	1.000	30	30	asm/us/src/s
 seg2	800DFA40	func_800DFA40	800DFC0C	func_800DFA40	same	1.000	11	11	asm/us/src/seg2_text.s
 seg2	800DFA6C	func_800DFA6C	800DFC38	func_800DFA6C	changed	0.982	28	29	asm/us/src/seg2_text.s
 seg2			800DFCAC	func_pal_800DFCAC	only-other			3	asm/pal/src/seg2_text.s
-seg2			800DFCB8	func_pal_800DFCB8	pad			2	asm/pal/src/seg2_text.s
+seg2			800DFCB8	func_pal_800DFCB8	only-other			2	asm/pal/src/seg2_text.s
 seg2	800DFADC	func_800DFADC	800DFCC0	func_800DFADC	same	1.000	2	2	asm/us/src/seg2_text.s
 seg2	800DFAE4	func_800DFAE4	800DFCC8	func_800DFAE4	same	1.000	3	3	asm/us/src/seg2_text.s
 seg2	800DFAF0	func_800DFAF0	800DFCD4	func_800DFAF0	same	1.000	2	2	asm/us/src/seg2_text.s
@@ -4751,7 +4747,6 @@ seg2	801079FC	func_801079FC	80107BFC	func_801079FC	same	1.000	3	3	asm/us/src/seg
 seg2	80107A08	func_80107A08	80107C08	func_80107A08	same	1.000	3	3	asm/us/src/seg2_text.s
 seg2	80107A14	func_80107A14	80107C14	func_80107A14	same	1.000	4	4	asm/us/src/seg2_text.s
 seg2	80107A24	func_80107A24	80107C24	func_80107A24	same	1.000	4	4	asm/us/src/seg2_text.s
-seg2	80107A34	func_80107A34			only-ref		2		asm/us/src/seg2_text.s
 seg2	80107A40	func_80107A40	80107C40	func_80107A40	same	1.000	112	112	asm/us/src/seg2_text.s
 seg2	80107C00	func_80107C00	80107E00	func_80107C00	same	1.000	9	9	asm/us/src/seg2_text.s
 seg2	80107C24	func_80107C24	80107E24	func_80107C24	same	1.000	13	13	asm/us/src/seg2_text.s
@@ -6054,7 +6049,7 @@ seg3	8014045C	func_8014045C	8014066C	func_8014045C	same	1.000	41	41	asm/us/src/s
 seg3	80140500	func_80140500	80140710	func_80140500	same	1.000	31	31	asm/us/src/seg3_text.s
 seg3	8014057C	func_8014057C	8014078C	func_8014057C	same	1.000	36	36	asm/us/src/seg3_text.s
 seg3	8014060C	func_8014060C	8014081C	func_8014060C	same	1.000	7	7	asm/us/src/seg3_text.s
-seg3	80140628	func_80140628	80140838	func_80140628	changed	0.857	14	14	asm/us/src/seg3_text.s
+seg3	80140630	func_80140630	80140840	func_80140630	same	1.000	12	12	asm/us/src/seg3_text.s
 seg3	80140660	func_80140660	80140870	func_80140660	same	1.000	2	2	asm/us/src/seg3_text.s
 seg3	80140668	func_80140668	80140878	func_80140668	same	1.000	12	12	asm/us/src/seg3_text.s
 seg3	80140698	func_80140698	801408A8	func_80140698	same	1.000	2	2	asm/us/src/seg3_text.s
@@ -6228,7 +6223,7 @@ seg3	80147DEC	func_80147DEC	80147FFC	func_80147DEC	same	1.000	3	3	asm/us/src/seg
 seg3	80147DF8	func_80147DF8	80148008	func_80147DF8	same	1.000	6	6	asm/us/src/seg3_text.s
 seg3	80147E10	func_80147E10	80148020	func_80147E10	same	1.000	3	3	asm/us/src/seg3_text.s
 seg3	80147E1C	func_80147E1C	8014802C	func_80147E1C	same	1.000	3	3	asm/us/src/seg3_text.s
-seg3	80147E28	func_80147E28	80148038	func_80147E28	changed	0.978	46	46	asm/us/src/seg3_text.s
+seg3	80147E30	func_80147E30	80148040	func_80147E30	same	1.000	44	44	asm/us/src/seg3_text.s
 seg3	80147EE0	func_80147EE0	801480F0	func_80147EE0	same	1.000	65	65	asm/us/src/seg3_text.s
 seg3	80147FE4	func_80147FE4	801481F4	func_80147FE4	same	1.000	7	7	asm/us/src/seg3_text.s
 seg3	80148000	func_80148000	80148210	func_80148000	same	1.000	2	2	asm/us/src/seg3_text.s

@@ -81,9 +81,11 @@ Open from phase 3:
   rows (`lib_text.py` now reads every version's libultra members)
 
 Open from phase 4:
-- [ ] Junk the pad checks miss: `func_8003EC14`, `func_800D00D4`, `func_800D9984`,
-  `func_80107A34` (`us`-only 2-word pieces), and unreferenced function-shaped junk that has a
-  counterpart by chance
+- [x] Junk the pad checks missed (phase 5): the four `us`-only 2-word pieces (stray jumps, stale
+  epilogues), two seg3 heads (`func_80140630`, `func_80147E30`); the `pal` setter
+  `func_pal_800DFCB8` is real (a pad must end where the next function starts aligned in both versions)
+- [ ] Unreferenced well-formed small functions inside pad runs, identical in both versions (e.g. `jr
+  $ra; sw $a1, 0x190($a0)` after `func_800D71AC`): real methods or stale copies? Cut as junk for now
 - [ ] ~15 `imm` pairs differ only in `%lo` offsets splat left unsymbolized (hi/lo pairs it did not
   resolve): symbolize them once TUs are cut
 - [ ] `D_800B67C0`/`D_800B67F0` (`us`) vs 0x800B6890/0x800B68DC (`pal`): pair by hand once the

@@ -10,8 +10,8 @@ that differs. What each change does is filled in as the functions are decompiled
 |---|---|
 | functions identical (relocations masked) | 6167 |
 | only immediates differ (`imm`) | 33, of which about 15 only by an address splat left unsymbolized |
-| changed instructions | 13 |
-| only in `us` / only in `pal` | 5 / 6 |
+| changed instructions | 11 |
+| only in `us` / only in `pal` | 1 / 7 |
 | data labels paired (`.rodata`/`.data`/`.bss`) | 2954 / 400 / 163 of 2962 / 400 / 163 |
 
 Address deltas grow in steps: main +0x0 → +0x8 → +0x10 → +0x28 → +0x30 → +0x40 → +0x90 → +0xB0;
@@ -22,7 +22,7 @@ seg2 +0x100 … +0x204 (vram after main's `.bss` moves +0xB0); seg3 +0x210 throu
 | Functions (`us` placeholders) | Change |
 |---|---|
 | `func_800C06A0`, `func_800C1120`, `func_800C1670`, `func_800C19A0`, `func_800C2340` | `operator new(0x130)` → `0x134`: a class grows by 4 bytes |
-| `func_800DA890`, `func_800DD6BC`, `func_800DE3FC`, `func_800DE498`, `func_800DE4F4`, `func_800DFB9C`, `func_800DFBBC`, `func_80103B14` | field 0x12C → 0x130 (the same class: a member added before it) |
+| `func_800DA890`, `func_800DD6BC`, `func_800DE3FC`, `func_800DE498`, `func_800DE4F4`, `func_800DFB9C`, `func_800DFBBC`, `func_80103B14` | field 0x12C → 0x130 (the same class: `pal` adds a member at 0x12C, see `func_800DFA6C` below) |
 | `func_800C19A0` | switch bound `sltiu 7` → `8`: one more case |
 | `func_800DEA00`, `func_800DEA98`, `func_800DEB30`, `func_800DEBC4`, `func_800DEC5C`, `func_800DECF0` | constant 110 → 112 |
 | `func_800E68C4` | the header game code `'NYPE'` → `'NYPP'`, an argument of a virtual call (Controller Pak access?) |
@@ -45,8 +45,6 @@ with `.data`/`.bss`).
 | seg2 | `func_800DFA6C` | 0x800DFC38 | 28 / 29 | 0.98 |
 | seg2 | `func_800E4184` | 0x800E4364 | 267 / 276 | 0.98 |
 | seg2 | `func_80119138` | 0x80119338 | 23 / 39 | 0.74 |
-| seg3 | `func_80140628` | 0x8014083C | 14 / 14 | 0.86 |
-| seg3 | `func_80147E28` | 0x8014803C | 46 / 46 | 0.98 |
 
 ## Only in one version
 
@@ -56,9 +54,8 @@ with `.data`/`.bss`).
 | `pal` | `osAfterPreNMI` | 7 | libultra (`lib/libultra/src/os/afterprenmi`) |
 | `pal` | `func_pal_80048A54`, `func_pal_80048A5C` | 2, 2 | small accessors |
 | `pal` | `func_pal_800C1794` | 2 | `return 1` |
-| `pal` | `func_pal_800DFCAC` | 3 | getter |
+| `pal` | `func_pal_800DFCAC`, `func_pal_800DFCB8` | 3, 2 | getter and setter of the member `pal` adds at 0x12C (the constructor `func_800DFA6C` zeroes it: its one extra instruction) |
 | `us` | `func_80119194` | 16 | |
-| `us` | `func_8003EC14`, `func_800D00D4`, `func_800D9984`, `func_80107A34` | 2 each | probably junk in pads that the pad checks miss (a `j` far away, a stale epilogue) |
 
 Data labels only in `pal`: eleven `.rodata` (floats, `": Duplicate name encountered"`, `"NULL"`,
 `'DUMY'`, ...), three `.data` (`D_pal_8012786C`, `D_pal_80128850`, `D_pal_80128900`). Eight `us`
