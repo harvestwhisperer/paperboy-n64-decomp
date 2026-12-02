@@ -5458,6 +5458,7 @@ D_800BCED4,rodata,,800BCED4,800BCFD4,,src/seg2/tu_E9740,,auto,
 D_800BCEE0,rodata,,800BCEE0,800BCFE0,,src/seg2/tu_E9740,,auto,
 D_800BCF40,rodata,,800BCF40,800BD040,,src/seg2/tu_E99D0,,auto,
 D_800BCF60,rodata,,800BCF60,800BD060,,src/seg2/tu_E99D0,,auto,
+D_800BCF64,rodata,,800BCF64,800BD064,,pad/seg2_800BCF64,,auto,linker padding after tu_E99D0's .rodata
 D_800BCF70,rodata,,800BCF70,800BD070,,src/seg2/tu_E9AE0,,auto,
 D_800BCF74,rodata,,800BCF74,800BD074,,src/seg2/tu_E9AE0,,auto,
 D_800BCF7C,rodata,,800BCF7C,800BD07C,,src/seg2/tu_E9AE0,,auto,
