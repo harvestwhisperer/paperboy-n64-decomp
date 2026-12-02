@@ -322,3 +322,25 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   `.cpp`, not in its header (`tu_49D50`).
 - `.lcomm`/`.comm` objects of 16 bytes or more are 16-aligned by ASN64 (`tu_109C0`'s statics);
   `tools/modern-asn64` does so now.
+- `#pragma implementation` emits a non-polymorphic class's inline members too, in-class and
+  out-of-class (without asm labels), after the ordinary functions in reverse order of
+  definition, with their string literals where they are parsed: a ROM whose literals run
+  ahead of the functions' order (tu_E1810's "OBF"/"Master.EDB" before "FX") has such an
+  inline tail (probe in pass 3; `tu_E1810`, `tu_E3450`, `tu_E47D0`).
+- A store through a function's result before the value moves to a saved register
+  (`sw $v1, 4($v0); addu $s2, $v0`), with the next field read after it, comes from a
+  `static inline` wrapper that does the store and returns the pointer; written in place the
+  load is scheduled above the store (`func_80119430`).
+- `x = (a >> 4) & 1; flag = x == 0;` through an `s32` local gives `srl; andi; sltiu`; the
+  same in one expression folds to `srl; xori; andi` (`Unk_800BC810::vfunc4`).
+- `if (n != 0) { for (t += dt; n < t; t -= n) f(); } else { t = 0; }` gives the ROM's
+  `beql n, $zero` with the clear in the delay slot and a rotated loop; `if (n == 0)` first
+  inverts it (`Unk_800BC880::vfunc3`, `Unk_800BC8F8::vfunc3`).
+- `a[i++] = v;` reuses the loaded index for the increment; `a[i] = v; i++;` reloads it
+  (`func_8011D234`).
+- A loop walking an array with a pointer the ROM keeps (`a0`, `a1 = a0 + 16`) is written with
+  that pointer (`entry++` beside `i++`, in the ROM's increment order) (`func_8011C5BC`).
+- A loop whose body calls an inline helper (even a cast-only accessor) stays unrotated: write
+  the cast in place where the ROM's loop is rotated (`func_8011BF40`).
+- `delete` of an object whose class has a destructor calls `_._<class>` with 3; until the
+  destructor's row carries that name, the caller can't be built from C (`func_80119754`).
