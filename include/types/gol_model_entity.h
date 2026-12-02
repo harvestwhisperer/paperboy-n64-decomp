@@ -11,20 +11,7 @@
 
 #define N_ANIM_SLOTS 1
 
-// What GolModelEntity::vfunc23 returns for a model index (GolRenderDevice::vfunc41).
-struct Unk_80025E7C_Item {
-    /* 0x00 */ s32 unk0;
-    /* 0x04 */ s32 unk4;
-    /* 0x08 */ // vptr
-
-    virtual UNK vfunc1() = 0;
-    virtual UNK vfunc2() = 0;
-    virtual UNK vfunc3() = 0;
-    virtual UNK vfunc4() = 0;
-    virtual UNK vfunc5() = 0;
-    virtual UNK vfunc6() = 0;
-    virtual GolTransformBase* vfunc7(s32) = 0;
-};
+struct Unk_80025E7C_Item;
 
 // A world entity drawn with a model (GolModelBase), with a scale and yaw/pitch spin.
 struct GolModelEntity : public GolOrientedEntity {
@@ -88,6 +75,12 @@ struct GolModelEntity : public GolOrientedEntity {
     GolModelBase* func_80024A3C(s32 index) asm("func_80024A3C");
     GolModelBase* func_80024A50(s32 index) asm("func_80024A50");
     s32 func_80024A78() asm("func_80024A78");
+};
+
+// A model entity GolRenderDevice::vfunc36 draws: it adds an object per model slot that
+// func_8011DC28 tests against the frustum.
+struct Unk_800316E4 : public GolModelEntity {
+    /* 0x84 */ void* unk84[N_ANIM_SLOTS];
 };
 
 #endif

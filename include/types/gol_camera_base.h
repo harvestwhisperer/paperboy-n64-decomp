@@ -95,7 +95,7 @@ struct GolCameraBase {
     virtual UNK vfunc8(UNK) = 0;
     virtual void vfunc9(f32* point, f32* out) asm("func_80014E58");
     virtual s32 vfunc10(f32* pos, f32 dist, f32* outHit) asm("func_800148C4");
-    virtual UNK vfunc11(UNK) = 0;
+    virtual void vfunc11() = 0;
 
     void func_80013AD0(f32* out) asm("func_80013AD0");
     void func_800141D8(f32* out) asm("func_800141D8");

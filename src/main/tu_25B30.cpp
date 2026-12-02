@@ -501,8 +501,8 @@ void GolRenderDevice::vfunc10() {
     this->unk8 = 0;
 }
 
-void GolRenderDevice::vfunc22(UNK, UNK arg) {
-    this->vfunc23(arg);
+void GolRenderDevice::vfunc22(UNK, s32 flags) {
+    this->vfunc23(flags);
 }
 
 void GolRenderDevice::vfunc21() {
@@ -544,15 +544,15 @@ void GolRenderDevice::vfunc50() {
 void GolRenderDevice::vfunc25() {
 }
 
-void GolRenderDevice::vfunc13(s32 val) {
+void GolRenderDevice::vfunc13(Unk_800263C0* light) {
     if (this->unk118 < 3) {
         this->flags |= 0x8000;
-        this->unk120[this->unk118++] = val;
+        this->unk120[this->unk118++] = light;
     }
 }
 
-void GolRenderDevice::vfunc12(s32 val) {
-    this->unk11C = val;
+void GolRenderDevice::vfunc12(ColorRGBA* color) {
+    this->unk11C = color;
     this->flags |= 0x8000;
 }
 
@@ -576,7 +576,7 @@ void GolRenderDevice::vfunc47() {
     this->flags &= ~0x4000;
 }
 
-void GolRenderDevice::vfunc46(s16 a, s16 b) {
+void GolRenderDevice::vfunc46(s32 a, s32 b) {
     this->unk6 = a;
     this->unk4 = b;
     this->flags |= 0x4000;
@@ -589,13 +589,13 @@ void GolRenderDevice::vfunc43(GolModelEntity* entity, f32 f1, f32 f2) {
 void GolRenderDevice::vfunc40() {
 }
 
-void GolRenderDevice::vfunc39() {
+void GolRenderDevice::vfunc39(GolModelEntity*, Unk_80033FD8*, s32) {
 }
 
 void GolRenderDevice::vfunc38() {
 }
 
-void GolRenderDevice::vfunc37() {
+void GolRenderDevice::vfunc37(GolModelEntity*, Unk_80033FD8*, s32) {
 }
 
 void GolRenderDevice::vfunc61() {
@@ -870,7 +870,7 @@ FrustumData* GolRenderDevice::func_80026A24() {
     return &this->unk48;
 }
 
-s32 GolRenderDevice::func_80026A2C(s32 i) {
+Unk_800263C0* GolRenderDevice::func_80026A2C(s32 i) {
     return this->unk120[i];
 }
 
@@ -878,7 +878,7 @@ s32 GolRenderDevice::func_80026A40() {
     return this->unk118;
 }
 
-s32 GolRenderDevice::func_80026A4C() {
+ColorRGBA* GolRenderDevice::func_80026A4C() {
     return this->unk11C;
 }
 
