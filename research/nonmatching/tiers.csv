@@ -88,3 +88,5 @@ func_80039164,src/main/tu_39890,1,"code matches; the TU emits the vtable only on
 func_80039420,src/main/tu_39890,1,"code matches; it is the key function, so defining it emits the vtable (still a stub)"
 _._12Unk_80003140,src/main/tu_38440,1,"code matches; compiled, it becomes the key function and the vtable (INCLUDE_RODATA) is emitted twice: needs the TU's emission order"
 __12Unk_80003140,src/main/tu_38440,1,code matches; parked with the destructor
+func_80121700,src/seg2/tu_E9AE0,1,v0/v1 and t-register choices in three blocks (flags constant; jump-table base; string copy)
+func_80121E50,src/seg2/tu_E9AE0,1,material and the index swap s0/s1
