@@ -5439,8 +5439,8 @@ D_800BCAF4,rodata,,800BCAF4,800BCBF4,,src/seg2/tu_E50C0,,auto,
 D_800BCAF8,rodata,,800BCAF8,800BCBF8,,src/seg2/tu_E50C0,,auto,
 D_800BCB00,rodata,,800BCB00,800BCC00,,src/seg2/tu_E5930,,auto,
 D_800BCBD0,rodata,,800BCBD0,800BCCD0,,src/seg2/tu_E5AB0,,auto,
-D_800BCBD4,rodata,,800BCBD4,800BCCD4,,src/seg2/tu_E5AB0,,auto,
-D_800BCBE0,rodata,,800BCBE0,800BCCE0,,src/seg2/tu_E5AB0,,auto,
+D_800BCBD4,rodata,,800BCBD4,800BCCD4,,src/seg2/tu_E5AB0,,auto,.bdb (binary BSP database extension)
+D_800BCBE0,rodata,,800BCBE0,800BCCE0,,src/seg2/tu_E5AB0,static,auto,local copy of _vt.12Unk_80001910 (the compiler emits it in each TU that constructs one)
 D_800BCC90,rodata,,800BCC90,800BCD90,,src/seg2/tu_E5AB0,,auto,
 D_800BCCB0,rodata,,800BCCB0,800BCDB0,,src/seg2/tu_E7550,literal,auto,(assert message)
 D_800BCCB4,rodata,,800BCCB4,800BCDB4,,src/seg2/tu_E7550,literal,auto,.bvb (binary volume file extension)
@@ -7968,7 +7968,7 @@ func_8011EE50,func,,8011EE50,8011F050,,src/seg2/tu_E5AB0,,auto,
 func_8011EEC4,func,,8011EEC4,8011F0C4,,src/seg2/tu_E5AB0,,auto,
 func_8011EF88,func,,8011EF88,8011F188,,src/seg2/tu_E5AB0,,auto,
 func_8011EFD8,func,,8011EFD8,8011F1D8,,src/seg2/tu_E5AB0,,auto,
-func_8011F014,func,,8011F014,8011F214,,src/seg2/tu_E5AB0,,auto,
+func_8011F014,func,,8011F014,8011F214,,src/seg2/tu_E5AB0,static,auto,local copy of Unk_80001910's implicit destructor (_._12Unk_80001910)
 func_8011F030,func,,8011F030,8011F230,,src/seg2/tu_E5AB0,,auto,
 func_8011F03C,func,,8011F03C,8011F23C,,src/seg2/tu_E5AB0,,auto,
 func_8011F048,func,,8011F048,8011F248,,src/seg2/tu_E5AB0,,auto,
@@ -8332,7 +8332,7 @@ D_801294E0,data,,801294E0,801296F0,,src/seg2/tu_DBE20,,auto,
 D_80129570,data,,80129570,80129780,,src/seg2/tu_E1810,,auto,
 D_80129580,data,,80129580,80129790,,src/seg2/tu_E1810,,auto,
 D_80129590,data,,80129590,801297A0,,src/seg2/tu_E1CC0,,auto,
-D_801295A0,data,,801295A0,801297B0,,src/seg2/tu_E5AB0,,auto,
+D_801295A0,data,,801295A0,801297B0,,src/seg2/tu_E5AB0,,auto,heap id for the tree arrays (-1: default)
 D_801295B0,data,,801295B0,801297C0,0x4,src/seg2/tu_E7550,global,auto,heap the volumes allocate from (set by func_8012016C)
 D_801295B4,data,,801295B4,801297C4,,pad/seg2_801295B4,,auto,linker padding after tu_E7550's .data
 D_801295C0,data,,801295C0,801297D0,,src/seg2/tu_EAD50,global,auto,heap id for the child arrays (-1: default)
