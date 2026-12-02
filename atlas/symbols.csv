@@ -451,10 +451,11 @@ D_80003D9C,rodata,,80003D9C,80003D9C,,src/main/tu_3DE40,,auto,
 D_80003DA0,rodata,,80003DA0,80003DA0,,src/main/tu_3DE40,,auto,
 D_80003DB0,rodata,,80003DB0,80003DB0,,src/main/tu_3DE40,,auto,
 _vt.12Unk_80003E38,rodata,,80003E38,80003E38,,src/main/tu_3DE40,,auto,
-D_80003EB0,rodata,,80003EB0,80003EB0,,src/main/tu_3E8E0,,auto,
-D_80003EB8,rodata,,80003EB8,80003EB8,,src/main/tu_3E8E0,,auto,
+D_80003EB0,rodata,,80003EB0,80003EB0,,src/main/tu_3E8E0,literal,auto,string .mbk
+D_80003EB8,rodata,,80003EB8,80003EB8,,src/main/tu_3E8E0,literal,auto,empty string
 _vt.12Unk_80003EC0,rodata,,80003EC0,80003EC0,,src/main/tu_3E8E0,,auto,
-D_80003F00,rodata,,80003F00,80003F00,,src/main/tu_3E8E0,,auto,
+D_80003F00,rodata,,80003F00,80003F00,,src/main/tu_3E8E0,static,auto,local copy of _vt.12Unk_80000AE0 (the compiler emits it in each TU that constructs one)
+D_80003F88,rodata,,80003F88,80003F88,,pad/main_80003F88,,auto,linker padding after tu_3E8E0's .rodata
 D_80003F90,rodata,,80003F90,80003F90,,src/main/tu_3EE50,,auto,
 D_80003F98,rodata,,80003F98,80003F98,,src/main/tu_3EE50,,auto,
 D_80003FA0,rodata,,80003FA0,80003FA0,,src/main/tu_3EE50,,auto,
@@ -2319,7 +2320,7 @@ getOwner__12Unk_80003EC0,func,,8003E204,8003E234,,src/main/tu_3E8E0,,tentative,
 setOwner__12Unk_80003EC0P12Unk_80003E38,func,,8003E210,8003E240,,src/main/tu_3E8E0,,tentative,
 setNext__12Unk_80003EC0P12Unk_80003EC0,func,,8003E218,8003E248,,src/main/tu_3E8E0,,tentative,
 getNext__12Unk_80003EC0,func,,8003E220,8003E250,,src/main/tu_3E8E0,,tentative,
-func_8003E22C,func,,8003E22C,8003E25C,,src/main/tu_3E8E0,,auto,
+func_8003E22C,func,,8003E22C,8003E25C,,src/main/tu_3E8E0,static,auto,local copy of Unk_80000AE0's inline destructor (_._12Unk_80000AE0)
 func_8003E250,func,,8003E250,8003E280,,src/main/tu_3EE50,,auto,
 func_8003E40C,func,,8003E40C,8003E43C,,src/main/tu_3EE50,,auto,
 func_8003E42C,func,,8003E42C,8003E45C,,src/main/tu_3EE50,,auto,

@@ -1,1 +1,3 @@
 function,tu,tier,differs
+func_8003D240,src/main/tu_3DE40,3,unverified draft (paperboy-n64): vfunc1 takes the channel count but the class declares it void
+func_8003DAB8,src/main/tu_3DE40,2,the found-in-walk unlink is placed after the loop; the ROM places it before

@@ -88,13 +88,13 @@ class Unk_80003EC0 : public MusicGroupState {
     /* 0x14 */ Unk_80004028* unk14;
 
     Unk_80003EC0();
+    virtual Unk_80003E38* vfunc6() asm("func_8003DE30");
     virtual ~Unk_80003EC0();
     virtual void vfunc1(const char*) asm("func_8003E084");
     virtual void vfunc2() asm("func_8003E010");
     virtual s32 vfunc3() asm("func_8003DED8");
     virtual Unk_80004028* vfunc4(s32) asm("func_8003DF70");
     virtual void vfunc5(Unk_80004028*) asm("func_8003DEE4");
-    virtual Unk_80003E38* vfunc6() asm("func_8003DE30");
 
     Unk_80003E38* getOwner();
     void setOwner(Unk_80003E38*);
@@ -104,6 +104,45 @@ class Unk_80003EC0 : public MusicGroupState {
     void func_8003DCE0(RomFile*) asm("func_8003DCE0");
     void func_8003DE48() asm("func_8003DE48");
     void func_8003DE90() asm("func_8003DE90");
+};
+
+// Places Unk_80004100's vptr before its data.
+class Unk_80004100_Base {
+  public:
+    /* 0x00 */ // vtable
+
+    virtual void vfunc1() asm("func_8003EC20");
+    virtual void vfunc2() asm("func_8003EF28");
+    virtual void vfunc3() asm("func_8003F994");
+    virtual void vfunc4() asm("func_8003F988");
+    virtual void vfunc5() asm("func_8003F8D8");
+    virtual void vfunc6() asm("func_8003F814");
+    virtual void vfunc7() asm("func_8003F78C");
+    virtual void vfunc8() asm("func_8003F094");
+    virtual void vfunc9() asm("func_8003F6D0");
+    virtual void vfunc10() asm("func_8003F648");
+    virtual void vfunc11() asm("func_8003F5D4");
+    virtual ~Unk_80004100_Base();
+};
+
+// A node of the music player's second list (unk6C), 0x1B24 bytes (paperboy-n64 `Node2`).
+class Unk_80004100 : public Unk_80004100_Base {
+  public:
+    /* 0x04 */ char pad4[4];
+    /* 0x08 */ class Unk_80003E38* owner;
+    /* 0x0C */ Unk_80004100* next;
+    /* 0x10 */ char rest[0x1B14];
+
+    Unk_80004100();
+    virtual ~Unk_80004100();
+};
+
+// A 0x50-byte object the music player allocates (paperboy-n64 `Node3`).
+class Unk_8003C700 {
+  public:
+    /* 0x00 */ char data[0x50];
+
+    Unk_8003C700();
 };
 
 class Unk_80003BF8 {
