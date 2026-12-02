@@ -88,8 +88,21 @@ def compile_obj(tc: str, asm: str, opt: list[str], i_file: Path, tmp: Path, cxx:
             must(["wibo", str(kit / "asn64.exe"), "-q", "-G0", str(s_file), "-o", str(obj)], "asn64")
             must([str(SN_PARSER), str(obj), "-o", str(o_file), "-b", "-n", "-s"], "psyq-obj-parser")
         else:
-            must([sys.executable, str(MODERN_ASN64), f"{CROSS}as", str(s_file),
-                  *make_var("print-c-asflags", "us"), "-o", str(o_file)], "modern-asn64")
+            assemble = [sys.executable, str(MODERN_ASN64), f"{CROSS}as", str(s_file),
+                        *make_var("print-c-asflags", "us"), "-o", str(o_file)]
+            r = run(assemble)
+            # A NON_MATCHING draft can emit a label that one of the TU's stubs also includes
+            # (a vtable, a literal): drop those stubs' .include lines and assemble again.
+            dup = set(re.findall(r"symbol `([\w.$]+)' is already defined", r.stderr))
+            if r.returncode and dup:
+                lines = s_file.read_text().splitlines(True)
+                inc = re.compile(r'\s*\.include\s+"[^"]*/([\w.$]+)\.s"')
+                keep = [ln for ln in lines if not ((m := inc.match(ln)) and m[1] in dup)]
+                s_file.write_text("".join(keep))
+                print(f"(dropped the stubs of {', '.join(sorted(dup))}: the C defines them)")
+                r = run(assemble)
+            if r.returncode:
+                sys.exit(f"modern-asn64 failed:\n{r.stderr}{r.stdout}")
     elif tc == "kmc":
         must([str(KMC_DIR / ("cc1plus" if cxx else "cc1")), "-quiet", *opt, "-G0", "-mips3", "-mgp32", "-mfp32", str(i_file),
               "-o", str(s_file)], "kmc cc1")
