@@ -269,11 +269,11 @@ _vt.10GolTgaFile,rodata,,80002268,80002268,,src/main/tu_27D10,,tentative,
 D_800022B8,rodata,,800022B8,800022B8,,pad/main_800022B8,,auto,linker padding after tu_27D10's .rodata
 D_800022C0,rodata,,800022C0,800022C0,,src/main/tu_28F80,literal,auto,
 _vt.18GdbModelIndexArray,rodata,,800022C8,800022C8,,src/main/tu_28F80,,tentative,
-D_800022F0,rodata,,800022F0,800022F0,,src/main/tu_29290,,auto,
-D_800022F4,rodata,,800022F4,800022F4,,src/main/tu_29290,,auto,
+D_800022F0,rodata,,800022F0,800022F0,,src/main/tu_29290,literal,auto,
+D_800022F4,rodata,,800022F4,800022F4,,src/main/tu_29290,literal,auto,
 jtbl_80002300,rodata,,80002300,80002300,,src/main/tu_29290,,auto,
-_vt.12Unk_80002320,rodata,,80002320,80002320,,src/main/tu_29290,,auto,
-_vt.12Unk_800023D0,rodata,,800023D0,800023D0,,src/main/tu_29290,,auto,
+_vt.12Unk_80002320,rodata,,80002320,80002320,,src/main/tu_29290,static,auto,local copy (the compiler emits it in each TU that constructs one)
+_vt.12Unk_800023D0,rodata,,800023D0,800023D0,,src/main/tu_29290,global,auto,
 D_80002430,rodata,,80002430,80002430,0x4,src/main/tu_29B80,global,auto,const ColorRGBA {0;0;0;0}: color key GolTexture::vfunc16 stores when the device sets flag 0x200
 _vt.10GolTexture,rodata,,80002438,80002438,,src/main/tu_29B80,,tentative,
 D_800024C0,rodata,,800024C0,800024C0,,src/main/tu_29ED0,literal,auto,
@@ -401,8 +401,9 @@ D_800034E0,rodata,,800034E0,800034E0,,src/main/tu_3A0B0,literal,auto,float 127
 D_800034E4,rodata,,800034E4,800034E4,,src/main/tu_3A0B0,literal,auto,float 32
 D_800034E8,rodata,,800034E8,800034E8,,src/main/tu_3A0B0,literal,auto,float 0.03125
 D_800034EC,rodata,,800034EC,800034EC,,src/main/tu_3A0B0,literal,auto,float 127
-D_800034F0,rodata,,800034F0,800034F0,,src/main/tu_3A620,,auto,
-_vt.12Unk_800034F8,rodata,,800034F8,800034F8,,src/main/tu_3A620,,auto,
+D_800034F0,rodata,,800034F0,800034F0,,src/main/tu_3A620,literal,auto,
+_vt.12Unk_800034F8,rodata,,800034F8,800034F8,,src/main/tu_3A620,global,auto,
+D_80003558,rodata,,80003558,80003558,,pad/main_80003558,,auto,linker padding after tu_3A620's .rodata
 _vt.12Unk_80003560,rodata,,80003560,80003560,,src/main/tu_3A950,,auto,
 D_800037A0,rodata,,800037A0,800037A0,,src/main/tu_3AF40,literal,auto,empty string
 _vt.12Unk_800037A8,rodata,,800037A8,800037A8,,src/main/tu_3AF40,,auto,
@@ -1771,7 +1772,7 @@ func_80028D50,func,,80028D50,80028D60,,src/main/tu_29290,,auto,
 func_80028DD8,func,,80028DD8,80028DE8,,src/main/tu_29290,,auto,
 _._12Unk_800023D0,func,,80028E7C,80028E8C,,src/main/tu_29290,,auto,
 __12Unk_800023D0,func,,80028EC4,80028ED4,,src/main/tu_29290,,auto,
-_._12Unk_80002320,func,,80028F08,80028F18,,src/main/tu_29290,,auto,
+_._12Unk_80002320,func,,80028F08,80028F18,,src/main/tu_29290,static,auto,local copy of Unk_80002320's implicit destructor
 func_80028F24,func,,80028F24,80028F34,,src/main/tu_29290,,auto,
 func_80028F30,func,,80028F30,80028F40,,src/main/tu_29290,,auto,
 func_80028F58,func,,80028F58,80028F68,,src/main/tu_29290,,auto,
@@ -3417,7 +3418,8 @@ D_80070B60,data,,80070B60,80070C10,,src/main/tu_27D10,,auto,
 D_80070B64,data,,80070B64,80070C14,,pad/main_80070B64,,auto,linker padding after tu_27D10's .data
 D_80070B70,data,,80070B70,80070C20,,src/main/tu_28F80,global,auto,
 D_80070B74,data,,80070B74,80070C24,,pad/main_80070B74,,auto,linker padding after tu_28F80's .data
-D_80070B80,data,,80070B80,80070C30,,src/main/tu_29290,,auto,
+D_80070B80,data,,80070B80,80070C30,,src/main/tu_29290,global,auto,load texture images when a table is set up (1; func_80028CE8 sets it)
+D_80070B84,data,,80070B84,80070C34,,pad/main_80070B84,,auto,linker padding after tu_29290's .data
 D_80070B90,data,,80070B90,80070C40,,src/main/tu_29ED0,global,auto,
 D_80070B94,data,,80070B94,80070C44,,pad/main_80070B94,,auto,0x200C zero bytes after tu_29ED0's .data: its padding and an unreferenced 0x2000-byte block (owner unknown)
 D_80072BA0,data,,80072BA0,80072C50,,src/main/tu_2A930,,auto,
@@ -3443,7 +3445,8 @@ D_80072E80,data,,80072E80,80072F30,,src/main/tu_38BD0,,auto,
 D_80073280,data,,80073280,80073330,,src/main/tu_38BD0,,auto,
 D_80073880,data,,80073880,80073930,,src/main/tu_38BD0,,auto,
 D_80074080,data,,80074080,80074130,,src/main/tu_39890,,auto,
-D_80074090,data,,80074090,80074140,,src/main/tu_3A620,,auto,
+D_80074090,data,,80074090,80074140,,src/main/tu_3A620,global,auto,heap id for Unk_800034F8's textures (-1)
+D_80074094,data,,80074094,80074144,,pad/main_80074094,,auto,linker padding after tu_3A620's .data
 D_800740A0,data,,800740A0,80074150,,src/main/tu_3AF40,,auto,
 D_800740B0,data,,800740B0,80074160,,src/main/tu_3B130,,auto,
 D_800740B4,data,,800740B4,80074164,,pad/main_800740B4,,auto,linker padding after tu_3B130's .data

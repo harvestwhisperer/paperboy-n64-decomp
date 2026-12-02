@@ -188,3 +188,13 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   pointer and the float by value (`func_800113CC`, `setPartVec2`).
 - `if (p != NULL) return a; return b;` puts `b` first (`bnez` to `a`); `if (p == NULL) return b;
   return a;`, the ternary or an if/else all give the ROM's fall-through to `a` (`func_800117D8`).
+- A `u16` field assigned from an `s32` struct member loads it with `lhu` of the low half; the
+  ROM's `lw` + `sh` needs the value in a local first (`s32 v = info.unk20; tex->unk34 = v;`,
+  `func_80028A38`).
+- Locals get stack slots in declaration order, lowest first: a local the ROM places below the
+  function's top-level structs is declared before them, even if only an inner block uses it
+  (`func_80028A38`: name and path buffers at sp18/sp20, the info structs above).
+- `for (; i < n; i++)` with `i` declared and zeroed before an enclosing `if` keeps the loop
+  unrotated (test at the top, `j` back), as the ROM often has (`func_80028A38`, `func_80039B50`).
+- A class with only pure virtuals declared in a `#pragma interface` header gets its vtable
+  emitted in the `#pragma implementation` TU; keep such interfaces in a header of their own.
