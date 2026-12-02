@@ -989,6 +989,7 @@ func_8000FDC0,func,,8000FDC0,8000FDD0,,src/main/tu_109C0,,auto,
 __pure_virtual,func,,8000FE7C,8000FE8C,,src/main/tu_109C0,,named,
 boot,func,,8000FE84,8000FE94,,src/main/tu_109C0,,tentative,boot function called by entrypoint
 func_8000FEEC,func,,8000FEEC,8000FEFC,,src/main/tu_109C0,,auto,
+func_8000FF88,func,,8000FF88,8000FF98,,src/main/tu_109C0,,auto,"main thread: static constructors, heap, argv, main, static destructors"
 func_80010000,func,,80010000,80010010,,src/main/tu_109C0,,auto,
 func_8001005C,func,,8001005C,8001006C,,src/main/tu_109C0,,auto,
 func_800100C0,func,,800100C0,800100D0,,src/main/tu_10CC0,,auto,
@@ -3395,8 +3396,9 @@ D_8006B5E0,data,,8006B5E0,8006B690,,src/main/tu_DD50,global,auto,"random table i
 D_8006B5E4,data,,8006B5E4,8006B694,,pad/main_8006B5E4,,auto,linker padding after tu_DD50's .data
 D_8006B5F0,data,,8006B5F0,8006B6A0,,src/main/tu_E2C0,,auto,"unreferenced cosine table, 1024 steps over a turn"
 D_8006C5F0,data,,8006C5F0,8006C6A0,,src/main/tu_E2C0,,auto,
-D_8006D5F0,data,,8006D5F0,8006D6A0,,src/main/tu_109C0,,auto,
-D_8006F5F8,data,,8006F5F8,8006F6A8,,src/main/tu_109C0,,auto,initial $sp set by entrypoint (top of a .data stack)
+D_8006D5F0,data,,8006D5F0,8006D6A0,,src/main/tu_109C0,global,auto,
+D_8006D5F8,data,,8006D5F8,8006D6A8,,src/main/tu_109C0,global,auto,boot stack (0x2000); entrypoint's $sp starts at its end
+D_8006F5F8,data,,8006F5F8,8006F6A8,,pad/main_8006F5F8,,auto,linker padding after tu_109C0's .data
 D_8006F600,data,,8006F600,8006F6B0,,src/main/tu_11B40,,auto,
 D_8006F610,data,,8006F610,8006F6C0,,src/main/tu_12480,,auto,
 D_8006F614,data,,8006F614,8006F6C4,,pad/main_8006F614,,auto,linker padding after tu_12480's .data
@@ -3597,15 +3599,16 @@ D_80079350,bss,,80079350,80079400,,src/main/tu_7660,static,auto,nnsc_perf_inptr:
 D_80079354,bss,,80079354,80079404,,pad/main_80079354,,auto,linker padding after tu_7660's .bss
 D_80079360,bss,,80079360,80079410,,src/main/tu_7FE0,,auto,
 D_80079460,bss,,80079460,80079510,,src/main/tu_D730,,auto,
-D_800864B0,bss,,800864B0,80086560,,src/main/tu_109C0,,auto,
-D_800865B0,bss,,800865B0,80086660,,src/main/tu_109C0,,auto,
-D_800865C0,bss,,800865C0,80086670,,src/main/tu_109C0,,auto,
-D_80086640,bss,,80086640,800866F0,,src/main/tu_109C0,,auto,
-D_800867F0,bss,,800867F0,800868A0,,src/main/tu_109C0,,auto,stack of the thread D_80086640 (0x2000)
-D_800887F0,bss,,800887F0,800888A0,,src/main/tu_109C0,,auto,
-D_800889A0,bss,,800889A0,80088A50,,src/main/tu_109C0,,auto,stack of the thread D_800887F0 (0x4000)
-D_8008C9A0,bss,,8008C9A0,8008CA50,,src/main/tu_109C0,,auto,
-D_8008CA20,bss,,8008CA20,8008CAD0,,src/main/tu_109C0,,auto,
+D_800864B0,bss,,800864B0,80086560,,src/main/tu_109C0,static,auto,
+D_800865B0,bss,,800865B0,80086660,,src/main/tu_109C0,static,auto,
+D_800865C0,bss,,800865C0,80086670,,src/main/tu_109C0,static,auto,
+D_80086640,bss,,80086640,800866F0,,src/main/tu_109C0,static,auto,
+D_800867F0,bss,,800867F0,800868A0,,src/main/tu_109C0,static,auto,stack of the thread D_80086640 (0x2000)
+D_800887F0,bss,,800887F0,800888A0,,src/main/tu_109C0,static,auto,
+D_800889A0,bss,,800889A0,80088A50,,src/main/tu_109C0,static,auto,stack of the thread D_800887F0 (0x4000)
+D_8008C9A0,bss,,8008C9A0,8008CA50,,src/main/tu_109C0,static,auto,
+D_8008CA20,bss,,8008CA20,8008CAD0,,src/main/tu_109C0,static,auto,
+D_8008CA38,bss,,8008CA38,8008CAE8,,pad/main_8008CA38,,auto,linker padding after tu_109C0's .bss
 D_8008CA40,bss,,8008CA40,8008CAF0,,src/main/tu_18120,,auto,
 D_8008CA90,bss,,8008CA90,8008CB40,,src/main/tu_18120,,auto,
 D_8008CB10,bss,,8008CB10,8008CBC0,,src/main/tu_318E0,,auto,
@@ -9613,3 +9616,4 @@ D_80148330,data,,80148330,80148540,,src/seg3/tu_108B60,,auto,
 D_80148340,data,,80148340,80148550,,src/seg3/tu_10A650,,auto,
 D_80148350,data,,80148350,80148560,,src/seg3/tu_10B520,,auto,
 D_80148360,data,,80148360,80148570,,src/seg3/tu_10FA40,,auto,
+seg3_VRAM_END,segsym,,80148370,80148580,,,,named,"end of seg3 in RAM, where the heap starts (func_8000FF88)"

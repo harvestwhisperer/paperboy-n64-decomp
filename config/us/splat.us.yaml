@@ -680,7 +680,8 @@ segments:
       - [0x6B9E0, .data, src/main/tu_DD50]
       - [0x6C1E4, databin, pad/main_8006B5E4]
       - [0x6C1F0, data, src/main/tu_E2C0]
-      - [0x6E1F0, data, src/main/tu_109C0]
+      - [0x6E1F0, .data, src/main/tu_109C0]
+      - [0x701F8, databin, pad/main_8006F5F8]
       - [0x70200, data, src/main/tu_11B40]
       - [0x70210, .data, src/main/tu_12480]
       - [0x70214, databin, pad/main_8006F614]
@@ -792,7 +793,8 @@ segments:
       - { start: 0x79AE0, type: bss, vram: 0x80079354, name: pad/main_80079354 }
       - { start: 0x79AE0, type: bss, vram: 0x80079360, name: src/main/tu_7FE0 }
       - { start: 0x79AE0, type: bss, vram: 0x80079460, name: src/main/tu_D730 }
-      - { start: 0x79AE0, type: bss, vram: 0x800864B0, name: src/main/tu_109C0 }
+      - { start: 0x79AE0, type: .bss, vram: 0x800864B0, name: src/main/tu_109C0 }
+      - { start: 0x79AE0, type: bss, vram: 0x8008CA38, name: pad/main_8008CA38 }
       - { start: 0x79AE0, type: bss, vram: 0x8008CA40, name: src/main/tu_18120 }
       - { start: 0x79AE0, type: bss, vram: 0x8008CB10, name: src/main/tu_318E0 }
       - { start: 0x79AE0, type: bss, vram: 0x800AE130, name: src/main/tu_3DE40 }
