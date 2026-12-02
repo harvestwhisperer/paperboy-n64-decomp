@@ -473,23 +473,24 @@ D_80003EB8,rodata,,80003EB8,80003EB8,,src/main/tu_3E8E0,literal,auto,empty strin
 _vt.12Unk_80003EC0,rodata,,80003EC0,80003EC0,,src/main/tu_3E8E0,,auto,
 D_80003F00,rodata,,80003F00,80003F00,,src/main/tu_3E8E0,static,auto,local copy of _vt.12Unk_80000AE0 (the compiler emits it in each TU that constructs one)
 D_80003F88,rodata,,80003F88,80003F88,,pad/main_80003F88,,auto,linker padding after tu_3E8E0's .rodata
-D_80003F90,rodata,,80003F90,80003F90,,src/main/tu_3EE50,,auto,
-D_80003F98,rodata,,80003F98,80003F98,,src/main/tu_3EE50,,auto,
-D_80003FA0,rodata,,80003FA0,80003FA0,,src/main/tu_3EE50,,auto,
+D_80003F90,rodata,,80003F90,80003F90,,src/main/tu_3EE50,literal,auto,string .bin
+D_80003F98,rodata,,80003F98,80003F98,,src/main/tu_3EE50,literal,auto,empty string
+D_80003FA0,rodata,,80003FA0,80003FA0,,src/main/tu_3EE50,static,auto,local copy of _vt.12Unk_80000AE0 (the compiler emits it in each TU that constructs one)
 _vt.12Unk_80004028,rodata,,80004028,80004028,,src/main/tu_3EE50,,auto,
-D_80004080,rodata,,80004080,80004080,,src/main/tu_3EE50,,auto,
-D_80004084,rodata,,80004084,80004084,,src/main/tu_3EE50,,auto,
+D_80004080,rodata,,80004080,80004080,,src/main/tu_3EE50,literal,auto,
+D_80004084,rodata,,80004084,80004084,,src/main/tu_3EE50,literal,auto,
+D_80004088,rodata,,80004088,80004088,,pad/main_80004088,,auto,linker padding after tu_3EE50's .rodata
 D_80004090,rodata,,80004090,80004090,,src/main/tu_3F580,,auto,
 D_800040D0,rodata,,800040D0,800040D0,,src/main/tu_3F580,literal,auto,
 D_800040D4,rodata,,800040D4,800040D4,,src/main/tu_3F580,literal,auto,
 D_800040D8,rodata,,800040D8,800040D8,,src/main/tu_3F580,literal,auto,
 D_800040DC,rodata,,800040DC,800040DC,,pad/main_800040DC,,auto,linker padding after tu_3F580's .rodata
-D_800040E0,rodata,,800040E0,800040E0,,src/main/tu_3F820,,auto,
-D_800040E4,rodata,,800040E4,800040E4,,src/main/tu_3F820,,auto,
-D_800040EC,rodata,,800040EC,800040EC,,src/main/tu_3F820,,auto,
-D_800040F4,rodata,,800040F4,800040F4,,src/main/tu_3F820,,auto,
+D_800040E0,rodata,,800040E0,800040E0,,src/main/tu_3F820,literal,auto,empty string
+D_800040E4,rodata,,800040E4,800040E4,,src/main/tu_3F820,literal,auto,string .ptr
+D_800040EC,rodata,,800040EC,800040EC,,src/main/tu_3F820,literal,auto,string .bfx
+D_800040F4,rodata,,800040F4,800040F4,,src/main/tu_3F820,literal,auto,string .wbk
 _vt.12Unk_80004100,rodata,,80004100,80004100,,src/main/tu_3F820,,auto,
-D_80004168,rodata,,80004168,80004168,,src/main/tu_3F820,,auto,
+D_80004168,rodata,,80004168,80004168,,src/main/tu_3F820,static,auto,local copy of _vt.12Unk_80000AE0 (the compiler emits it in each TU that constructs one)
 D_800041F0,rodata,,800041F0,800041F0,,src/main/tu_40790,,auto,
 D_80004240,rodata,,80004240,80004240,,src/main/tu_40790,literal,auto,
 D_80004244,rodata,,80004244,80004244,,src/main/tu_40790,literal,auto,
@@ -2364,7 +2365,7 @@ func_8003E788,func,,8003E788,8003E7B8,,src/main/tu_3EE50,,auto,
 func_8003E830,func,,8003E830,8003E860,,src/main/tu_3EE50,,auto,
 _._12Unk_80004028,func,,8003E8A4,8003E8D4,,src/main/tu_3EE50,,auto,
 __12Unk_80004028,func,,8003E8EC,8003E91C,,src/main/tu_3EE50,,auto,
-func_8003E924,func,,8003E924,8003E954,,src/main/tu_3EE50,,auto,
+func_8003E924,func,,8003E924,8003E954,,src/main/tu_3EE50,static,auto,local copy of Unk_80000AE0's inline destructor (_._12Unk_80000AE0)
 func_8003E940,func,,8003E940,8003E970,,src/main/tu_3EE50,,auto,
 func_8003E94C,func,,8003E94C,8003E97C,,src/main/tu_3EE50,,auto,
 func_8003E958,func,,8003E958,8003E988,,src/main/tu_3EE50,,auto,
@@ -2412,7 +2413,7 @@ func_8003FB44,func,,8003FB44,8003FB74,,src/main/tu_3F820,,auto,
 func_8003FB50,func,,8003FB50,8003FB80,,src/main/tu_3F820,,auto,
 func_8003FB58,func,,8003FB58,8003FB88,,src/main/tu_3F820,,auto,
 func_8003FB60,func,,8003FB60,8003FB90,,src/main/tu_3F820,,auto,
-func_8003FB6C,func,,8003FB6C,8003FB9C,,src/main/tu_3F820,,auto,
+func_8003FB6C,func,,8003FB6C,8003FB9C,,src/main/tu_3F820,static,auto,local copy of Unk_80000AE0's inline destructor (_._12Unk_80000AE0)
 func_8003FB90,func,,8003FB90,8003FBC0,,src/main/tu_40790,,auto,
 func_8003FB9C,func,,8003FB9C,8003FBCC,,src/main/tu_40790,,auto,
 func_8003FBD8,func,,8003FBD8,8003FC08,,src/main/tu_40790,,auto,
@@ -3458,8 +3459,10 @@ D_800740D4,data,,800740D4,80074184,,src/main/tu_3DE40,,auto,
 D_800740F4,data,,800740F4,800741A4,,src/main/tu_3DE40,,auto,
 D_80074114,data,,80074114,800741C4,,src/main/tu_3DE40,,auto,
 D_80074120,data,,80074120,800741D0,,src/main/tu_3DE40,,auto,
-D_80074130,data,,80074130,800741E0,,src/main/tu_3EE50,,auto,
-D_80074140,data,,80074140,800741F0,,src/main/tu_3F820,,auto,
+D_80074130,data,,80074130,800741E0,,src/main/tu_3EE50,global,auto,heap id for songs (func_8003E42C sets it)
+D_80074134,data,,80074134,800741E4,,pad/main_80074134,,auto,linker padding after tu_3EE50's .data
+D_80074140,data,,80074140,800741F0,,src/main/tu_3F820,global,auto,heap id for sound banks (func_8003F97C sets it)
+D_80074144,data,,80074144,800741F4,,pad/main_80074144,,auto,linker padding after tu_3F820's .data
 D_80074150,data,,80074150,80074200,,src/main/tu_40790,,auto,
 D_80076160,data,,80076160,80076210,,src/main/tu_40D10,global,auto,parseError's message prefix format
 D_80076164,data,,80076164,80076214,,pad/main_80076164,,auto,linker padding after tu_40D10's .data

@@ -9,7 +9,7 @@ init__12GolNameTableUl,src/main/tu_25690,1,same code; an asm-labelled inline met
 func_8001D500,src/main/tu_1BE30,3,jump-table load sequence and the scaling loops differ (paperboy-n64 draft)
 func_8001DCFC,src/main/tu_1BE30,2,branch layout and register use in the pixel-pair loop
 func_800176EC,src/main/tu_18120,2,register allocation and the branch layout around the first assert
-func_8003D240,src/main/tu_3DE40,2,the local file object's fields are read through a register; the heap address is summed in another order (one instruction less)
+func_8003D240,src/main/tu_3DE40,1,four config loads are scheduled after two more stores
 func_8003DAB8,src/main/tu_3DE40,1,the node argument is copied to $a2 before the first test instead of after the head load
 func_80007660,src/main/tu_7FE0,2,register allocation of the running total (a1/s1) and one instruction more
 func_800078DC,src/main/tu_7FE0,1,the code matches; the ROM has 8 bytes of linker padding after its jump table (TU boundary before func_80007A60)

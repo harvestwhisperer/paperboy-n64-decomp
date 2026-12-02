@@ -20,7 +20,7 @@
 ## Functions (ROM order)
 | Function | What | Status |
 |---|---|---|
-| `func_8003D240` | `vfunc1(channels)`: load banks, `MusInitialize`, start the thread | NON_MATCHING tier 2 (the file object's fields go through a register; heap address order) |
+| `func_8003D240` | `vfunc1(channels)`: load banks, `MusInitialize`, start the thread | NON_MATCHING tier 1 (scheduling of four loads) |
 | `func_8003D5AC` | `vfunc2`: stop, free lists and banks | matching |
 | `func_8003D6AC` | audio thread | matching |
 | `func_8003D76C` | set heap id `D_80074114` | matching |

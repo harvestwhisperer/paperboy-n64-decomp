@@ -25,7 +25,6 @@ extern u8 D_800AE370[];
 
 void func_8003D6AC(Unk_80003E38*);
 void func_8003D76C(s32);
-void func_8003D778(void);
 void func_8003DBD4(Unk_80003E38*);
 s32 func_8003DCC0(Unk_80003E38*);
 s32 func_8003DCCC(Unk_80003E38*);

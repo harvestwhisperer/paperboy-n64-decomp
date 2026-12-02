@@ -79,6 +79,9 @@ void Unk_80003BF8::func_8003C870(Unk_8003C700* l) {
     this->unk4 = l;
 }
 
+inline Unk_80003BA0::~Unk_80003BA0() {
+}
+
 inline Unk_80003BF8::Unk_80003BF8() {
     this->unk0 = 0;
     this->unk8 = NULL;

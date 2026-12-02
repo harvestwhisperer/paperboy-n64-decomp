@@ -2,6 +2,7 @@
 #define TYPES_AUDIO_H
 
 #include "common.h"
+#include "types/unk_80004028.h"
 #include "lib/libmus/src/libmus.h"
 #include "types/gol_stream.h"
 #include "types/unk_80003BF8.h"
@@ -30,41 +31,6 @@ class Unk_80003EC0;
 class Unk_80003BF8;
 class Unk_80003E38;
 class Unk_80000830;
-
-// A song: a libmus song binary (`<name>.bin`) of a music group (paperboy-n64 `StructWW`).
-class Unk_80004028 : public Unk_80003BA0 {
-  public:
-    /* 0x04 */ class Unk_80003EC0* owner;
-    /* 0x08 */ Unk_80004028* next;
-    /* 0x0C */ u8* data;
-    /* 0x10 */ u32 size;
-    /* 0x14 */ musHandle handle;
-    /* 0x18 */ s32 flags;  // 1 loaded, 2 playing, 4 looping, 8 paused
-    /* 0x1C */ s32 volume; // 0..0x100
-    /* 0x20 */ s32 pan;    // 0..0x100
-    /* 0x24 */ s32 unk24;
-
-    Unk_80004028();
-    virtual ~Unk_80004028();
-    virtual void vfunc1(s32 loop) asm("func_8003E788");
-    virtual void vfunc2() asm("func_8003E73C");
-    virtual void vfunc3() asm("func_8003E64C");
-    virtual void vfunc4() asm("func_8003E584");
-    virtual s32 vfunc5() asm("func_8003E578");
-    virtual void vfunc6(f32 volume) asm("func_8003E4C8");
-    virtual void vfunc7(f32 pan) asm("func_8003E440");
-    virtual void vfunc8() asm("func_8003E438");
-    virtual void vfunc9(s32 tempo) asm("func_8003E40C");
-
-    void func_8003E250(const char* name) asm("func_8003E250");
-    void func_8003E830() asm("func_8003E830");
-    Unk_80003EC0* func_8003E940() asm("func_8003E940");
-    s32 func_8003E94C() asm("func_8003E94C");
-    void func_8003E958(Unk_80003EC0*) asm("func_8003E958");
-    void func_8003E960(Unk_80004028*) asm("func_8003E960");
-    Unk_80004028* func_8003E968() asm("func_8003E968");
-};
-SIZE_ASSERT(Unk_80004028, 0x28);
 
 class MusicGroupState {
   public:
@@ -208,6 +174,8 @@ class Unk_80003E38 : public Unk_80003BF8 {
     virtual Unk_8003C700* vfunc9() asm("func_8003D938");
     virtual void vfunc10(Unk_8003C700*) asm("func_8003D8D8");
     virtual void vfunc13() asm("func_8003D7B8");
+
+    void func_8003D778() asm("func_8003D778");
 };
 
 class Unk_80000830 : public Unk_80003E38 {

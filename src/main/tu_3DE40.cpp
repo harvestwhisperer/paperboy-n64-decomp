@@ -7,8 +7,18 @@
 #include "src/main/tu_4BF70.h"
 #include "src/main/tu_7FE0.h"
 
+// The file size through a pointer, as an inline accessor reads it.
+static inline u32 sizeOf(RomFile* f) {
+    return f->fileSize;
+}
+
+// The largest free block of a heap, through the pool pointer.
+static inline u32 maxFree(HeapPool* pool, s32 id) {
+    return pool->heaps[id].maxFreeBlockSize();
+}
+
 #ifdef NON_MATCHING
-s32 Unk_80003E38::vfunc1(s32 channels) {  // differs: file fields read through a register; heap address summed in another order
+s32 Unk_80003E38::vfunc1(s32 channels) {  // differs: four config loads are scheduled after two more stores
     Unk_80000AE0 file;
     s32 nread;
     s32 size;
@@ -19,12 +29,12 @@ s32 Unk_80003E38::vfunc1(s32 channels) {  // differs: file fields read through a
         __assert(D_80003D9C, 0, 0, 0);
     }
     func_8004B3BC(D_80074114);
-    this->ptrbank = new u8[file.fileSize];
+    this->ptrbank = new u8[sizeOf(&file)];
     func_8004B390();
     if (this->ptrbank == NULL) {
         __assert(D_80003D9C, 0, 0, 0);
     }
-    if (file.readAt(0, this->ptrbank, file.fileSize, &nread)) {
+    if (file.readAt(0, this->ptrbank, sizeOf(&file), &nread)) {
         __assert(D_80003D9C, 0, 0, 0);
     }
     file.close();
@@ -34,7 +44,7 @@ s32 Unk_80003E38::vfunc1(s32 channels) {  // differs: file fields read through a
     this->wbk = (u8*)func_80048D60(&file);
     file.close();
     func_8004B3BC(D_80074114);
-    size = D_800768F0.heaps[D_80074114].maxFreeBlockSize() - 0x1000;
+    size = maxFree(&D_800768F0, D_80074114) - 0x1000;
     this->heap = new u8[size];
     func_8004B390();
     if (this->heap == NULL) {
@@ -143,7 +153,8 @@ void func_8003D76C(s32 arg0) {
     D_80074114 = arg0;
 }
 
-void func_8003D778() {
+// Waits for the audio thread: posts a sync message and blocks until the next retrace.
+void Unk_80003E38::func_8003D778() {
     osSendMesg(&D_800AE140, (OSMesg)&D_800740F4, OS_MESG_BLOCK);
     osRecvMesg(&D_800AE1A0, NULL, OS_MESG_BLOCK);
 }

@@ -109,8 +109,8 @@ class Unk_80003BA0 {
   public:
     /* 0x00 */ // vtable
 
-    virtual ~Unk_80003BA0() {}
-    virtual void vfunc1(s32 loop) = 0;
+    virtual ~Unk_80003BA0();
+    virtual s32 vfunc1(s32 loop) = 0;
     virtual void vfunc2() = 0;
     virtual void vfunc3() = 0;
     virtual void vfunc4() = 0;
