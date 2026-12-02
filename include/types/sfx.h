@@ -10,6 +10,7 @@
 // bank list (Unk_8004DB44), and per-object handles (Unk_8004D5DC) that play a bank's sounds
 // through the global player D_80076D50 (tu_4D370).
 
+class Unk_8004C74C;
 class Unk_8004D7A0;
 class Unk_8004DB44;
 class Unk_8004DDA0;
@@ -46,7 +47,7 @@ class Unk_8004D350 {
     /* 0x00 */ s32 active;
     /* 0x04 */ s32 unk4;
     /* 0x08 */ Unk_8004D350_Listener* listener;
-    /* 0x0C */ void* unkC;
+    /* 0x0C */ Unk_8004C74C* sets;
     /* 0x10 */ Unk_8004DDA0* sounds;
     /* 0x14 */ Unk_8004DB44* banks;
     /* 0x18 */ Unk_8004D350_Voice* voices;
@@ -61,15 +62,15 @@ class Unk_8004D350 {
     void func_8004CCF4(s32 arg1, s32 group, s32 data, Unk_8004DB70* sound, f32 arg5) asm("func_8004CCF4");
     s32 func_8004CDC0(s32 arg1, s32 group, s32 data, Unk_8004DB70* sound) asm("func_8004CDC0");
     void func_8004CE60() asm("func_8004CE60");
-    void func_8004CED4(s32 arg) asm("func_8004CED4");
+    void func_8004CED4(const char* name) asm("func_8004CED4");
     void func_8004CEF4(u8 volume) asm("func_8004CEF4");
-    void func_8004CF78() asm("func_8004CF78");
+    void func_8004CF78(s32 arg) asm("func_8004CF78");
     void func_8004CFE8() asm("func_8004CFE8");
     void func_8004D054(s32 group) asm("func_8004D054");
     void func_8004D0B8(s32 group) asm("func_8004D0B8");
     void func_8004D11C(s32 group, s32 data) asm("func_8004D11C");
     void func_8004D1C0() asm("func_8004D1C0");
-    void func_8004D22C() asm("func_8004D22C");
+    void func_8004D22C(const char* name) asm("func_8004D22C");
     void func_8004D24C() asm("func_8004D24C");
     ~Unk_8004D350();
     Unk_8004D350() asm("func_8004D350");
@@ -98,8 +99,8 @@ class Unk_8004DDA0 {
     /* 0x00 */ s32 active;
     /* 0x04 */ Unk_8004DB70* head;
 
-    void func_8004DB90(s32 arg) asm("func_8004DB90");
-    Unk_8004DB70* func_8004DBAC(s32 unused, const char* name) asm("func_8004DBAC");
+    void func_8004DB90(const char* name) asm("func_8004DB90");
+    Unk_8004DB70* func_8004DBAC(const char* set, const char* name) asm("func_8004DBAC");
     Unk_8004DB70* func_8004DC00(const char* name) asm("func_8004DC00");
     Unk_8004DB70* func_8004DC54(const char* name) asm("func_8004DC54");
     void func_8004DCF4() asm("func_8004DCF4");

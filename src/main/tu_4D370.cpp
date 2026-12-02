@@ -13,7 +13,7 @@
 #define NUM_VOICES 8
 
 #ifdef NON_MATCHING
-// Stops every voice and frees the voices, the bank list, the registry and the unkC object.
+// Stops every voice and frees the voices, the bank list, the registry and the sound sets.
 void Unk_8004D350::func_8004C770() {  // differs: unverified draft (the voice array has a cookie)
     u32 i;
 
@@ -43,11 +43,11 @@ void Unk_8004D350::func_8004C770() {  // differs: unverified draft (the voice ar
         delete this->sounds;
     }
     this->sounds = NULL;
-    func_8004C67C(this->unkC);
-    if (this->unkC != NULL) {
-        delete (Unk_8004C74C*)this->unkC;
+    this->sets->func_8004C67C();
+    if (this->sets != NULL) {
+        delete this->sets;
     }
-    this->unkC = NULL;
+    this->sets = NULL;
 }
 #else
 INCLUDE_ASM("src/main/tu_4D370", func_8004C770);
@@ -203,8 +203,8 @@ void Unk_8004D350::func_8004CE60() {
     } while (i < NUM_VOICES);
 }
 
-void Unk_8004D350::func_8004CED4(s32 arg) {
-    this->sounds->func_8004DB90(arg);
+void Unk_8004D350::func_8004CED4(const char* name) {
+    this->sounds->func_8004DB90(name);
 }
 
 void Unk_8004D350::func_8004CEF4(u8 volume) {
@@ -219,7 +219,7 @@ void Unk_8004D350::func_8004CEF4(u8 volume) {
     } while (i < NUM_VOICES);
 }
 
-void Unk_8004D350::func_8004CF78() {
+void Unk_8004D350::func_8004CF78(s32) {
     u32 i;
 
     this->func_8004CAA4();
@@ -302,7 +302,7 @@ INCLUDE_ASM("src/main/tu_4D370", func_8004D11C);
 void Unk_8004D350::func_8004D1C0() {  // differs: unverified now that vfunc11 takes the listener
     Unk_80000830* driver = D_8006AB20;
 
-    func_8004C530(this->unkC);
+    this->sets->func_8004C530();
     this->listener = (Unk_8004D350_Listener*)driver->vfunc9();
     driver->vfunc11((Unk_8003C700*)this->listener);
 }
@@ -310,19 +310,19 @@ void Unk_8004D350::func_8004D1C0() {  // differs: unverified now that vfunc11 ta
 INCLUDE_ASM("src/main/tu_4D370", func_8004D1C0);
 #endif
 
-void Unk_8004D350::func_8004D22C() {
-    func_8004C618(this->unkC);
+void Unk_8004D350::func_8004D22C(const char* name) {
+    this->sets->func_8004C618(name);
 }
 
 #ifdef NON_MATCHING
-// Creates the unkC object, the registry, the bank list and the eight voices.
+// Creates the sound sets, the registry, the bank list and the eight voices.
 void Unk_8004D350::func_8004D24C() {  // differs: unverified draft (the voice array has a cookie)
     s32* block;
     s32 i;
 
     this->active = 1;
-    this->unkC = new Unk_8004C74C;
-    func_8004C714(this->unkC);
+    this->sets = new Unk_8004C74C;
+    this->sets->func_8004C714();
     this->sounds = new Unk_8004DDA0;
     this->sounds->func_8004DD68();
     this->banks = new Unk_8004DB44;
@@ -347,7 +347,7 @@ Unk_8004D350::Unk_8004D350() {
     this->volume = 100;
     this->active = 0;
     this->unk4 = 0;
-    this->unkC = NULL;
+    this->sets = NULL;
     this->sounds = NULL;
     this->banks = NULL;
     D_80076D50 = this;

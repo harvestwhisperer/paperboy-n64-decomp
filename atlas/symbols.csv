@@ -603,9 +603,10 @@ jtbl_800053B0,rodata,,800053B0,800053B0,,src/main/tu_4ACE0,,auto,
 jtbl_800053E0,rodata,,800053E0,800053E0,,src/main/tu_4ACE0,,auto,
 D_80005410,rodata,,80005410,80005410,,src/main/tu_4B7D0,literal,auto,""""" passed to __assert"
 D_80005414,rodata,,80005414,80005414,,pad/main_80005414,,auto,linker padding after tu_4B7D0's .rodata
-D_80005420,rodata,,80005420,80005420,,src/main/tu_4C060,,auto,
-D_80005428,rodata,,80005428,80005428,,src/main/tu_4C060,,auto,
-D_8000542C,rodata,,8000542C,8000542C,,src/main/tu_4C060,,auto,
+D_80005420,rodata,,80005420,80005420,,src/main/tu_4C060,literal,auto,string General
+D_80005428,rodata,,80005428,80005428,,src/main/tu_4C060,literal,auto,string ui
+D_8000542C,rodata,,8000542C,8000542C,,src/main/tu_4C060,literal,auto,string game
+D_80005434,rodata,,80005434,80005434,,pad/main_80005434,,auto,linker padding after tu_4C060's .rodata
 D_80005440,rodata,,80005440,80005440,,src/main/tu_4C370,,auto,string GAMEDATA (stub: it precedes func_8004B898's float literal)
 D_8000544C,rodata,,8000544C,8000544C,,src/main/tu_4C370,literal,auto,float 150
 D_80005450,rodata,,80005450,80005450,,src/main/tu_4C630,,auto,
@@ -3546,11 +3547,12 @@ D_80076B00,data,,80076B00,80076BB0,,src/main/tu_4BF90,global,auto,heap-id stack 
 D_80076B40,data,,80076B40,80076BF0,,src/main/tu_4BF90,global,auto,heap-id stack top
 D_80076B44,data,,80076B44,80076BF4,,pad/main_80076B44,,auto,linker padding after tu_4BF90's .data
 D_80076B50,data,,80076B50,80076C00,,src/main/tu_4C060,,auto,
-D_80076B54,data,,80076B54,80076C04,,src/main/tu_4C060,,auto,
-D_80076C34,data,,80076C34,80076CE4,,src/main/tu_4C060,,auto,
+D_80076B54,data,,80076B54,80076C04,,src/main/tu_4C060,,auto,char[28][8] first sound set per level
+D_80076C34,data,,80076C34,80076CE4,,src/main/tu_4C060,,auto,char[28][8] second sound set per level
 D_80076D20,data,,80076D20,80076DD0,,src/main/tu_4C370,,auto,
 D_80076D30,data,,80076D30,80076DE0,,src/main/tu_4C630,,auto,
-D_80076D40,data,,80076D40,80076DF0,,src/main/tu_4C630,,auto,
+D_80076D40,data,,80076D40,80076DF0,,src/main/tu_4D0D0,global,auto,Unk_8004C74C* the sound sets (set by its constructor)
+D_80076D44,data,,80076D44,80076DF4,,pad/main_80076D44,,auto,linker padding after tu_4D0D0's .data
 D_80076D50,data,,80076D50,80076E00,,src/main/tu_4D370,global,auto,Unk_8004D350* the sound player (set by its constructor)
 D_80076D60,data,,80076D60,80076E10,,src/main/tu_4DF80,global,auto,u32 counter picking sound variants
 D_80076D64,data,,80076D64,80076E14,,pad/main_80076D64,,auto,linker padding after tu_4DF80's .data

@@ -6,11 +6,11 @@
 
 Unk_8004DDA0* D_80076D80 = NULL;
 
-void Unk_8004DDA0::func_8004DB90(s32 arg) {
-    func_8004DDC0(arg);
+void Unk_8004DDA0::func_8004DB90(const char* name) {
+    func_8004DDC0(name);
 }
 
-Unk_8004DB70* Unk_8004DDA0::func_8004DBAC(s32 unused, const char* name) {
+Unk_8004DB70* Unk_8004DDA0::func_8004DBAC(const char*, const char* name) {
     Unk_8004DB70* s;
 
     for (s = this->head; s != NULL; s = s->next) {

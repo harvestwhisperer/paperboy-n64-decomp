@@ -88,3 +88,4 @@ func_80039420,src/main/tu_39890,1,"code matches; it is the key function, so defi
 _._12Unk_80003140,src/main/tu_38440,1,"code matches; compiled, it becomes the key function and the vtable (INCLUDE_RODATA) is emitted twice: needs the TU's emission order"
 __12Unk_80003140,src/main/tu_38440,1,code matches; parked with the destructor
 func_8004B370,src/main/tu_4BF70,1,static constructor's name only (needs rename to _GLOBAL_.I.D_800768F0)
+func_8004B63C,src/main/tu_4C060,1,this and arg in s0/s1 swapped

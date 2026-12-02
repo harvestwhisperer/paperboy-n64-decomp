@@ -31,13 +31,20 @@ SIZE_ASSERT(Unk_8004BA10, 0x10);
 class Unk_8004C4B0; // a sound bank (tu_4CD90)
 class Unk_8004D350; // the sound effect banks' owner (tu_4D370)
 
-/* The loaded sound banks (tu_4D0D0), singleton D_80076D40; Unk_8004D350 holds one. */
+/* The loaded sound sets (tu_4D0D0), singleton D_80076D40; Unk_8004D350 holds one. An effect
+ * id is (set << 16) | index. */
 class Unk_8004C74C {
   public:
     /* 0x0 */ s32 active;
     /* 0x4 */ u8 count;
     /* 0x8 */ Unk_8004C4B0* banks[3];
 
+    void func_8004C4D0(u8 slot, u32 count) asm("func_8004C4D0");
+    void func_8004C4FC(const char* name, u8 slot, u16 i, s32 flag) asm("func_8004C4FC");
+    void func_8004C530() asm("func_8004C530");
+    s32 func_8004C590(const char* name) asm("func_8004C590");
+    void func_8004C618(const char* name) asm("func_8004C618");
+    void func_8004C67C() asm("func_8004C67C");
     void func_8004C714() asm("func_8004C714");
     ~Unk_8004C74C();
     Unk_8004C74C() asm("__12Unk_8004C74C");
@@ -54,7 +61,14 @@ class Unk_8004B74C {
     /* 0x0C */ Unk_8004BA10* music;
     /* 0x10 */ s32 unk10;
 
+    void func_8004B460() asm("func_8004B460");
+    void func_8004B594() asm("func_8004B594");
     s32 func_8004B5B4() asm("func_8004B5B4");
+    void func_8004B5C0() asm("func_8004B5C0");
+    void func_8004B5FC() asm("func_8004B5FC");
+    void func_8004B63C(s32 arg) asm("func_8004B63C");
+    void func_8004B69C() asm("func_8004B69C");
+    void func_8004B700() asm("func_8004B700");
     ~Unk_8004B74C();
     Unk_8004B74C() asm("__12Unk_8004B74C");
 };

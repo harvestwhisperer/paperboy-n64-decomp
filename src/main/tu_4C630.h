@@ -22,10 +22,6 @@ void func_8004C050(void* voice);
 void func_8004C09C(void* voice);
 void func_8004C134(void* voice, s32 flags);
 void* func_8004C158(void* voice);
-void func_8004C530(void* obj);
-void func_8004C618(void* obj);
-void func_8004C67C(void* obj);
-void func_8004C714(void* obj);
 
 #ifdef __cplusplus
 }
