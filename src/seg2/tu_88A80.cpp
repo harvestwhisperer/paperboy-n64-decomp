@@ -50,7 +50,7 @@ void Unk_800B1C40::vfunc4() {
     if (unk18 != NULL) {
         func_800D9898(unk18, 3);
     }
-    func_800DE930(ui);
+    ui->func_800DE930();
     delete ui;
     func_80113FE0(unk1C);
     if (unk1C != NULL) {

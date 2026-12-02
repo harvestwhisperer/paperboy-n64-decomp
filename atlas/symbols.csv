@@ -4650,10 +4650,10 @@ D_800B7528,rodata,,800B7528,800B7628,,src/seg2/tu_AEDE0,,auto,
 D_800B752C,rodata,,800B752C,800B762C,,src/seg2/tu_AEDE0,,auto,
 D_800B7530,rodata,,800B7530,800B7630,,src/seg2/tu_AEDE0,,auto,
 D_800B7540,rodata,,800B7540,800B7640,,src/seg2/tu_AFA30,,auto,object start after linker junk (tools/sect_junk.py)
-D_800B7560,rodata,,800B7560,800B7660,,src/seg2/tu_AFA30,,auto,
+D_800B7560,rodata,,800B7560,800B7660,,src/seg2/tu_AFA30,literal,auto,
 D_800B7568,rodata,,800B7568,800B7668,,src/seg2/tu_AFA30,,auto,
 D_800B756C,rodata,,800B756C,800B766C,,src/seg2/tu_AFA30,,auto,
-D_800B7570,rodata,,800B7570,800B7670,,src/seg2/tu_AFA30,,auto,
+D_800B7570,rodata,,800B7570,800B7670,,src/seg2/tu_AFA30,,auto,_vt.12Unk_800B7570 (rename pending)
 D_800B77D8,rodata,,800B77D8,800B78D8,,src/seg2/tu_AFA30,,auto,
 D_800B77DC,rodata,,800B77DC,800B78DC,,src/seg2/tu_AFA30,,auto,
 D_800B77E0,rodata,,800B77E0,800B78E0,,src/seg2/tu_B00E0,,auto,object start before the first referenced label
@@ -6556,7 +6556,7 @@ func_800E79C8,func,,800E79C8,800E7BC8,,src/seg2/tu_AFA30,,auto,
 func_800E7A04,func,,800E7A04,800E7C04,,src/seg2/tu_AFA30,,auto,
 func_800E7A18,func,,800E7A18,800E7C18,,src/seg2/tu_AFA30,,auto,
 func_800E7A40,func,,800E7A40,800E7C40,,src/seg2/tu_AFA30,,auto,
-func_800E7A60,func,,800E7A60,800E7C60,,src/seg2/tu_AFA30,,auto,
+func_800E7A60,func,,800E7A60,800E7C60,,src/seg2/tu_AFA30,,auto,_._12Unk_800B7570 (rename pending)
 func_800E7A84,func,,800E7A84,800E7C84,,src/seg2/tu_AFA30,,auto,
 func_800E7AE0,func,,800E7AE0,800E7CE0,,src/seg2/tu_AFA30,,auto,
 func_800E7AFC,func,,800E7AFC,800E7CFC,,src/seg2/tu_AFA30,,auto,

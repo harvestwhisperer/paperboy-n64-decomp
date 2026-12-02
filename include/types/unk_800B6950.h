@@ -2,40 +2,132 @@
 #define UNK_800B6950_H
 
 #include "common.h"
+#include "types/unk_800B85A8.h"
+#include "types/vector.h"
 
-// Places Unk_800B6950's vptr after its first 8 bytes (its real base is constructed by
-// func_800EB688); the six slots of its vtable.
-class Unk_800B6950_Base {
-  public:
-    /* 0x00 */ u8 pad0[0x8];
-    /* 0x08 */ // vtable
+class Unk_800B7570;
+class Unk_800CC5A0;
+class Unk_800DC554;
+struct Unk_800CEAC0;
+struct Unk_800D5E54;
 
-    virtual ~Unk_800B6950_Base();
-    virtual void vfunc2() asm("func_800CE2A4");
-    virtual void vfunc3() asm("func_800CE26C");
-    virtual void vfunc4() asm("func_800DD6BC");
-    virtual void vfunc5() asm("func_800DC5C0");
-    virtual void vfunc6() asm("func_800DE6E8");
+// One entry of a screen manager's action tables (D_80128014..D_80128028, 0x6E ends a table): a
+// result code, an element's name and the element, found by name when the table is chosen.
+struct Unk_800B6950_Action {
+    /* 0x0 */ s32 result;
+    /* 0x4 */ const char* name;
+    /* 0x8 */ Unk_800B7570* element;
 };
+SIZE_ASSERT(Unk_800B6950_Action, 0xC);
 
-// The menu/HUD screen object of tu_A2C70 (the UI hub; constructor func_800DFA6C, one instance
-// D_80128010): each game state makes one and selects its screens by four-letter names
-// (func_800DCED4). Not assigned this pass; only what seg2's game states use is here. pal's is
-// 4 bytes larger.
-class Unk_800B6950 : public Unk_800B6950_Base {
+// tu_A2C70: the menu/HUD screen manager (constructor func_800DFA6C, one instance D_80128010):
+// each game state makes one; it builds the UI's elements from the level data (func_800DCA68),
+// shows a screen's elements (a chain through links[UI_LINK_NEXT]) by its four-letter name
+// (func_800DCED4), routes the pad's actions to the focused element and draws the round's HUD
+// (Unk_800DC554). pal's is 4 bytes larger (a word at 0x12C).
+class Unk_800B6950 : public Unk_800B85A8 {
   public:
-    /* 0x0C */ u8 padC[0x70 - 0xC];
-    /* 0x70 */ s32 unk70;
-    /* 0x74 */ s32 unk74;
-    /* 0x78 */ u8 pad78[0xB4 - 0x78];
-    /* 0xB4 */ s32 unkB4;
+    /* 0x020 */ s32 unk20;
+    /* 0x024 */ s32 actionCounts[6]; // entries of the action tables D_80128014..D_80128028
+    /* 0x03C */ s32 result;
+    /* 0x040 */ Unk_800D5E54* unk40; // D_80127700
+    /* 0x044 */ Unk_800CC5A0* names; // D_80127310
+    /* 0x048 */ Unk_800B7570* screen;  // first element of the shown screen
+    /* 0x04C */ Unk_800B7570* focus;
+    /* 0x050 */ Unk_800B7570* prevFocus;
+    /* 0x054 */ Unk_800B7570* prevScreen;
+    /* 0x058 */ Unk_800DC554* hud;
+    /* 0x05C */ Unk_800B7570* unk5C;
+    /* 0x060 */ s32 unk60;
+    /* 0x064 */ s32 unk64;
+    /* 0x068 */ f32 unk68;
+    /* 0x06C */ s32 unk6C;
+    /* 0x070 */ s32 unk70;
+    /* 0x074 */ s32 unk74;
+    /* 0x078 */ s32 unk78;
+    /* 0x07C */ s32 unk7C;
+    /* 0x080 */ char unk80[0x9E - 0x80];
+    /* 0x09E */ char unk9E[0xAA - 0x9E];
+    /* 0x0AA */ char unkAA[0xB0 - 0xAA];
+    /* 0x0B0 */ s32 unkB0;
+    /* 0x0B4 */ s32 unkB4;
+    /* 0x0B8 */ s32 unkB8;
+    /* 0x0BC */ s32 unkBC;
+    /* 0x0C0 */ s32 unkC0;
+    /* 0x0C4 */ s32 unkC4;
+    /* 0x0C8 */ s32 unkC8;
+    /* 0x0CC */ char unkCC[0xD6 - 0xCC];
+    /* 0x0D6 */ char unkD6[0xEC - 0xD6];
+    /* 0x0EC */ Vec3f unkEC;
+    /* 0x0F8 */ Vec3f unkF8;
+    /* 0x104 */ u8 unk104[0x128 - 0x104];
+    /* 0x128 */ f32 unk128;
 #if defined(VERSION_PAL)
-    /* 0xB8 */ u8 padB8[0x134 - 0xB8];
+    /* 0x12C */ s32 unk12C;
+    /* 0x130 */ s32 timer;
 #else
-    /* 0xB8 */ u8 padB8[0x130 - 0xB8];
+    /* 0x12C */ s32 timer;
 #endif
 
     Unk_800B6950() asm("func_800DFA6C");
+    virtual ~Unk_800B6950();
+    virtual void vfunc4(u32 dt) asm("func_800DD6BC");
+    virtual void vfunc5() asm("func_800DC5C0");
+    virtual void vfunc6() asm("func_800DE6E8");
+
+    void func_800DC944() asm("func_800DC944");
+    Unk_800B7570* func_800DCA68(Unk_800CEAC0* desc, s32 a2) asm("func_800DCA68");
+    void func_800DCED4(const char* name) asm("func_800DCED4");
+    s32 func_800DCFF0() asm("func_800DCFF0");
+    void func_800DD2C0(u32 dt) asm("func_800DD2C0");
+    s32 func_800DD7BC(Unk_800B7570* element) asm("func_800DD7BC");
+    void func_800DD8D8(u32 action) asm("func_800DD8D8");
+    void func_800DDCA4(Unk_800B7570* screen) asm("func_800DDCA4");
+    void func_800DDF90() asm("func_800DDF90");
+    void func_800DE3FC(const char* text) asm("func_800DE3FC");
+    void func_800DE498(const char* text) asm("func_800DE498");
+    void func_800DE4F4(const char* text) asm("func_800DE4F4");
+    void func_800DE5AC() asm("func_800DE5AC");
+    void func_800DE6AC(s32 value) asm("func_800DE6AC");
+    void func_800DE7A0(Unk_800B7570* e) asm("func_800DE7A0");
+    void func_800DE7C0(Unk_800B7570* e) asm("func_800DE7C0");
+    void func_800DE7E0(const char* name) asm("func_800DE7E0");
+    void func_800DE81C(Unk_800B7570* e) asm("func_800DE81C");
+    void func_800DE878() asm("func_800DE878");
+    void func_800DE8F4(s32 id) asm("func_800DE8F4");
+    void func_800DE930() asm("func_800DE930");
+    void func_800DEA00() asm("func_800DEA00");
+    void func_800DEA98() asm("func_800DEA98");
+    void func_800DEB30() asm("func_800DEB30");
+    void func_800DEBC4() asm("func_800DEBC4");
+    void func_800DEC5C() asm("func_800DEC5C");
+    void func_800DECF0() asm("func_800DECF0");
+    void func_800DED84() asm("func_800DED84");
+    void func_800DEE3C(const char* name) asm("func_800DEE3C");
+    void func_800DEE5C() asm("func_800DEE5C");
+    void func_800DEEC8(Unk_800B7570* e) asm("func_800DEEC8");
+    void func_800DEF34(Unk_800B8BC8* e) asm("func_800DEF34");
+    void func_800DEF50() asm("func_800DEF50");
+    void func_800DF020(Unk_800B7570* e) asm("func_800DF020");
+    void func_800DF0D8(Unk_800B7570* e) asm("func_800DF0D8");
+    void func_800DF134(Unk_800B8BC8* e) asm("func_800DF134");
+    Unk_800B7570* func_800DF190(Unk_800CEAC0* desc) asm("func_800DF190");
+    void func_800DF21C(Unk_800CEAC0* desc, Unk_800B7570* e) asm("func_800DF21C");
+    Unk_800B7570* func_800DF25C(Unk_800CEAC0* desc) asm("func_800DF25C");
+    Unk_800B7570* func_800DF2E4(Unk_800CEAC0* desc) asm("func_800DF2E4");
+    Unk_800B7570* func_800DF36C(Unk_800CEAC0* desc) asm("func_800DF36C");
+    Unk_800B7570* func_800DF3F4(Unk_800CEAC0* desc) asm("func_800DF3F4");
+    Unk_800B7570* func_800DF47C(Unk_800CEAC0* desc) asm("func_800DF47C");
+    Unk_800B7570* func_800DF504(Unk_800CEAC0* desc) asm("func_800DF504");
+    Unk_800B7570* func_800DF58C(Unk_800CEAC0* desc) asm("func_800DF58C");
+    Unk_800B7570* func_800DF614(Unk_800CEAC0* desc) asm("func_800DF614");
+    Unk_800B7570* func_800DF69C(Unk_800CEAC0* desc) asm("func_800DF69C");
+    Unk_800B7570* func_800DF724(Unk_800CEAC0* desc) asm("func_800DF724");
+    Unk_800B7570* func_800DF7AC(Unk_800CEAC0* desc) asm("func_800DF7AC");
+    Unk_800B7570* func_800DF834(Unk_800CEAC0* desc) asm("func_800DF834");
+    Unk_800B7570* func_800DF8BC(Unk_800CEAC0* desc) asm("func_800DF8BC");
+    Unk_800B7570* func_800DF944(Unk_800CEAC0* desc) asm("func_800DF944");
+    void func_800DF9C8() asm("func_800DF9C8");
 };
 #if defined(VERSION_PAL)
 SIZE_ASSERT(Unk_800B6950, 0x134);

@@ -194,7 +194,7 @@ void GameSubContext::func_8000884C(s32 arg1) {
                 unkFE = 0;
                 func_80008DB8();
             }
-            func_800DBE1C(D_80127AD0, unkFE, unkFF, D_8000075C);
+            D_80127AD0->func_800DBE1C(unkFE, unkFF, D_8000075C);
         }
     }
 }
@@ -395,7 +395,7 @@ void GameSubContext::func_80008EB8(s32 delta) {
     if (unkFE > unkFF) {
         unkFE = unkFF;
     }
-    func_800DBE1C(D_80127AD0, unkFE, unkFF, D_8000075C);
+    D_80127AD0->func_800DBE1C(unkFE, unkFF, D_8000075C);
 }
 
 void GameSubContext::func_80008F48(s32 val) {

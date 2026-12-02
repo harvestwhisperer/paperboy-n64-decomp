@@ -36,7 +36,7 @@ void Unk_800B1E60::vfunc3() {  // differs: levelName's address kept in a saved r
     Unk_800B1B40::vfunc3();
     names = new Unk_800CC5A0;
     ui = new Unk_800B6950;
-    func_800DED84(ui);
+    ui->func_800DED84();
     func_8000D2FC(levelName, D_80127330->levels[sub->unkE4]->name);
     func_8000D2C0(name, levelName);
     unk18 = new Unk_800D991C;
@@ -46,7 +46,7 @@ void Unk_800B1E60::vfunc3() {  // differs: levelName's address kept in a saved r
     char dbName[8];
     func_8000D270(dbName, "MEMCARD");
     func_8000D2FC(ldb->name, dbName);
-    func_800DEB30(ui);
+    ui->func_800DEB30();
     ui->vfunc6();
     unk1C = new Unk_801158A8;
     func_80113A40(unk1C, 1, 1);
@@ -57,9 +57,9 @@ void Unk_800B1E60::vfunc3() {  // differs: levelName's address kept in a saved r
 #else
     if (D_80127954->func_800E6510()) {
 #endif
-        func_800DCED4(D_80128010, "LIC0");
+        D_80128010->func_800DCED4("LIC0");
     } else if (controllers->count == 0) {
-        func_800DCED4(D_80128010, "NC00");
+        D_80128010->func_800DCED4("NC00");
     } else if (D_80127954->func_800E47AC()) {
         GameSubContext* s = D_8006AB10;
         s->func_80008C80(1);
@@ -69,7 +69,7 @@ void Unk_800B1E60::vfunc3() {  // differs: levelName's address kept in a saved r
         s->func_80008C80(6);
         s->unk100 = 1;
     } else {
-        func_800DCED4(D_80128010, "MCB0");
+        D_80128010->func_800DCED4("MCB0");
     }
     ColorRGBA black;
     memset(&black, 0, 4);
@@ -109,7 +109,7 @@ void Unk_800B1E60::vfunc4() {
     if (unk18 != NULL) {
         func_800D9898(unk18, 3);
     }
-    func_800DE930(ui);
+    ui->func_800DE930();
     delete ui;
     func_80113FE0(unk1C);
     if (unk1C != NULL) {

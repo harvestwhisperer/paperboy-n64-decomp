@@ -29,8 +29,8 @@ void Unk_800B1D20::vfunc3() {  // differs: keeps levelName's address in $s0 (the
     Unk_800B1B40::vfunc3();
     names = new Unk_800CC5A0;
     ui = new Unk_800B6950;
-    func_800DED84(ui);
-    func_800DF9C8(ui);
+    ui->func_800DED84();
+    ui->func_800DF9C8();
     Unk_800CDEF0* level = D_80127330->levels[D_8006AB04->unk54.unkE4];
     func_8000D2FC(levelName, level->name);
     func_8000D2C0(name, levelName);
@@ -41,7 +41,7 @@ void Unk_800B1D20::vfunc3() {  // differs: keeps levelName's address in $s0 (the
     ldb->func_800CFEC4("UI", "PREGAME.LDB");
     func_8000D270(dbName, "PREGAME");
     func_8000D2FC(ldb->name, dbName);
-    func_800DEA98(ui);
+    ui->func_800DEA98();
     ui->vfunc6();
     unk1C = new Unk_801158A8;
     func_80113A40(unk1C, 1, 3);
@@ -51,9 +51,9 @@ void Unk_800B1D20::vfunc3() {  // differs: keeps levelName's address in $s0 (the
         obj->func_800E207C();
     }
     func_800CFAE4(D_801274D0, 1);
-    func_800DCED4(ui, "NEIG");
+    ui->func_800DCED4("NEIG");
     ui->unk70 = 1;
-    func_800DF9C8(ui);
+    ui->func_800DF9C8();
 }
 #else
 INCLUDE_ASM("src/seg2/tu_89A50", func_800C1670);
@@ -72,7 +72,7 @@ void Unk_800B1D20::vfunc4() {
     if (unk18 != NULL) {
         func_800D9898(unk18, 3);
     }
-    func_800DE930(ui);
+    ui->func_800DE930();
     delete ui;
     func_80113FE0(unk1C);
     if (unk1C != NULL) {
