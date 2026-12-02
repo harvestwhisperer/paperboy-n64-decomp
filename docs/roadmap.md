@@ -42,8 +42,8 @@ Open from phase 2:
 - [ ] `-O2` vs `-O3`: look for inlined small static functions
 - [ ] Builtins (`sqrtf`/`fabsf` as calls or inline? 50 `sqrt.s` in game code)
 - [ ] C++: exceptions/RTTI (none seen), vtable/destructor conventions (paperboy-n64's notes)
-- [ ] First real C++ TU (phase 6): check `.rdata` → `.rodata`, INCLUDE_ASM and the
-  modern-asn64 switches (`--keep-commons`, `--bss-align4`) end to end
+- [x] First C++ TU (phase 6): INCLUDE_ASM/INCLUDE_RODATA stubs through `cc1pln64` end to end (all
+  game TUs); real C++ code is phase 7 (open from phase 6)
 - [ ] Junk-filled linker pads: which linker (psylink version)?
 
 ## 3. Library identification
@@ -174,4 +174,19 @@ Open from phase 5:
   pieces (the SN linker's placement: after the first declaring object's statics); the SN
   linker's common-plus-alignment `R_MIPS_32` emulated (`lib/libultra/README.md`); `sinf` no
   longer a const alias
-- [ ] `make progress`
+- [x] `make progress` (`tools/progress.py`): measures a verified build only;
+  classes matched (C/C++), draft, asm, hand (boot stub), ultralib (archive); pads and RSP not counted
+
+Snapshot at the end of phase 6 (`tools/progress.py`, both versions): 10.3% of code bytes done
+(`us` 426/5986 functions, `pal` 428/5993): every library but libc (libultra from the archive 6.4%,
+libmus/n_audio/libgcc from source 3.8%) and the boot stub; game code 0% (321 TUs, all asm); libc asm.
+
+Open from phase 6:
+- [ ] First real C++ TU (phase 7): `.rdata` → `.rodata`, the modern-asn64 switches
+  (`--keep-commons`, `--bss-align4`), and a C++ `.data`/`.bss` from the object end to end
+- [ ] `gen_c.py --check` recognizes C definitions only: teach it `Class::method(` (and mangled
+  atlas names) before the first C++ function is written
+- [ ] libc `.data`/`.bss` owners come from the assignment until libc is C
+- [ ] Still open from phase 5: `D_800740B0`, the cosine table in `D_8006B5E0`, `D_80148214`,
+  `D_80129690`, `D_800B1700` as a linker symbol; from phase 3: the 0x60 zero bytes
+  `pad/main_80062E00`

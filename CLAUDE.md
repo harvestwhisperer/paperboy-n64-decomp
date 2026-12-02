@@ -32,7 +32,8 @@ git submodule update --init ultralib        # libultra headers and source
 tools/setup/setup_ultralib.sh               # builds the 2.0J libgultra_rom archive the link uses
 make split VERSION=us && make VERSION=us    # one version
 make all-versions                           # split + build + verify us and pal
-make lint                                   # atlas checks
+make lint                                   # atlas, stub and section checks
+make progress                               # matched/library share of the code (verified build)
 ```
 
 ROMs (`baserom.z64` = `us`, `baserom.pal.z64`) sit in the repo root, untracked. `make` ends with

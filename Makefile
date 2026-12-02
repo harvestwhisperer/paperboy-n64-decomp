@@ -3,6 +3,7 @@
 #   make split   [VERSION=us|pal]          regenerate asm/ + assets/ with splat
 #   make         [VERSION=...]             build and verify against the original ROM
 #   make all-versions                      split + build + verify every version
+#   make progress [VERSION=...]           matched/asm/library share of the code (verified build)
 #   make lint / clean / distclean
 #
 # One codebase builds every version; VERSION selects config/<ver>/ and the -DVERSION_* macro.
@@ -72,7 +73,7 @@ C_ASFLAGS := -EB -march=vr4300 -mtune=vr4300 -G0 --no-pad-sections -I. -Iinclude
 # Every object the splat-generated linker script links (asm, bins in any subdirectory).
 O_FILES := $(sort $(shell grep -oE '$(BUILD_DIR)/[^ ()]+\.o' $(LD_SCRIPT) 2>/dev/null))
 
-.PHONY: all split verify clean distclean all-versions atlas lint print-cpp print-cxxcpp print-cflags print-c-asflags
+.PHONY: all split verify progress clean distclean all-versions atlas lint print-cpp print-cxxcpp print-cflags print-c-asflags
 .DEFAULT_GOAL := all
 
 all: verify
@@ -145,6 +146,10 @@ print-cflags:
 	@echo $(CFLAGS)
 print-c-asflags:
 	@echo $(C_ASFLAGS)
+
+# matched-code report for VERSION (tools/progress.py builds and verifies it first)
+progress:
+	@$(PYTHON) tools/progress.py $(VERSION)
 
 atlas:
 	$(PYTHON) tools/atlas/atlas.py gen

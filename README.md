@@ -8,7 +8,8 @@ versions byte-identically:
 | `us` | `baserom.z64` | `b043c47b9758fa6bb289ca7dba2068bda6cafa3a` |
 | `pal` | `baserom.pal.z64` | `7db4808042b9651b47592e814ac4c125b51d4d2f` |
 
-Status: see `docs/roadmap.md`.
+Status: see `docs/roadmap.md`; `make progress` reports the share of code built from C or library
+source (it builds and verifies first).
 
 ## Build
 
@@ -18,6 +19,7 @@ Requirements: Python 3 with `splat64`, `spimdisasm`, `rabbitizer`, GNU binutils 
 
 ```
 git submodule update --init ultralib
+tools/setup/setup_ultralib.sh               # the libultra archive the link uses
 tools/setup/setup_sn.sh
 tools/setup/setup_libmus.py                 # downloads the libmus and n_audio source
 # put the ROMs (big-endian .z64) in the repo root under the names above
