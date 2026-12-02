@@ -135,6 +135,41 @@ class Unk_80004100 : public Unk_80004100_Base {
 };
 SIZE_ASSERT(Unk_80004100, 0x1B24);
 
+// A named sound-effect set: a sound bank and, per effect, an 8-character name and a flag
+// (tu_4CD90; the tables in tu_4D0D0 hold them).
+class Unk_8004C4B0 {
+  public:
+    /* 0x00 */ s32 loaded;
+    /* 0x04 */ u32 count;
+    /* 0x08 */ Unk_80004100* bank;
+    /* 0x0C */ char (*names)[8];
+    /* 0x10 */ s32* flags;
+
+    Unk_8004C4B0() asm("func_8004C4B0");
+    ~Unk_8004C4B0();
+    s32 func_8004C190(const char* name) asm("func_8004C190");
+    void func_8004C20C() asm("func_8004C20C");
+    void func_8004C244(const char* name, u16 i, s32 flag) asm("func_8004C244");
+    void func_8004C2A0(u32 count) asm("func_8004C2A0");
+    void func_8004C2E0() asm("func_8004C2E0");
+    void func_8004C360(const char* name, u8 slot) asm("func_8004C360");
+};
+SIZE_ASSERT(Unk_8004C4B0, 0x14);
+
+// A named sound of the `.SPB` table (tu_4E9C0): an effect of a sound set with its volume;
+// sounds with one name are chained (constructor func_8004DB70, table functions in tu_4E790).
+class Unk_8004DB70 {
+  public:
+    /* 0x00 */ Unk_8004DB70* next;    // next name in the table
+    /* 0x04 */ Unk_8004DB70* variant; // next sound with this name
+    /* 0x08 */ char name[8];
+    /* 0x10 */ s32 effect;            // set << 16 | effect index (func_8004C590)
+    /* 0x14 */ f32 volume;
+    /* 0x18 */ s32 flag;
+    /* 0x1C */ s32 variants;
+};
+SIZE_ASSERT(Unk_8004DB70, 0x20);
+
 // Eight empty virtuals; no constructor stores the vtable (tu_3DE00).
 class Unk_80003D40 {
   public:

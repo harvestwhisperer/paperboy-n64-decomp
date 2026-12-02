@@ -20,3 +20,8 @@ func_8003CF70,src/main/tu_3D640,1,maxVol/sumVol/sumPan initialised from the zero
 func_8003FE8C,src/main/tu_40790,1,the stack argument is stored before the effect number is loaded into $a0
 func_8003FFF0,src/main/tu_40790,1,matches; waits for the atlas to name it _._12Unk_800041F0 (and the vtable _vt.12Unk_800041F0)
 func_80040040,src/main/tu_40790,1,matches; stores _vt.12Unk_800041F0, which the atlas still calls D_800041F0
+func_8004DDC0,src/main/tu_4E9C0,1,one switch case constant in $a3 instead of $v0
+func_8004E250,src/main/tu_4EE50,1,the count is copied to $s1 two instructions later
+func_8003EAE0,src/main/tu_3F580,1,matches; waits for the atlas to name it _._12Unk_80004090 (and the vtable _vt.12Unk_80004090)
+func_8003EB34,src/main/tu_3F580,1,matches; stores _vt.12Unk_80004090, which the atlas still calls D_80004090
+func_8004C48C,src/main/tu_4CD90,1,matches; waits for the atlas to name it _._12Unk_8004C4B0

@@ -607,16 +607,18 @@ D_8000547C,rodata,,8000547C,8000547C,,src/main/tu_4C630,,auto,
 D_80005480,rodata,,80005480,80005480,,src/main/tu_4C630,,auto,
 D_80005484,rodata,,80005484,80005484,,src/main/tu_4C630,,auto,
 D_80005488,rodata,,80005488,80005488,,src/main/tu_4C630,,auto,
-D_80005490,rodata,,80005490,80005490,,src/main/tu_4CD90,,auto,
-D_800054A8,rodata,,800054A8,800054A8,,src/main/tu_4CD90,,auto,
-D_800054B8,rodata,,800054B8,800054B8,,src/main/tu_4CD90,,auto,
+D_80005490,rodata,,80005490,80005490,,src/main/tu_4CD90,literal,auto,string GAMEDATA\AUDIO\AUDION64
+D_800054A8,rodata,,800054A8,800054A8,,src/main/tu_4CD90,literal,auto,string GAMEDATA\AUDIO
+D_800054B8,rodata,,800054B8,800054B8,,src/main/tu_4CD90,literal,auto,string GAMEDATA
+D_800054C4,rodata,,800054C4,800054C4,,pad/main_800054C4,,auto,linker padding after tu_4CD90's .rodata
 D_800054D0,rodata,,800054D0,800054D0,,src/main/tu_4D370,,auto,
 D_800054DC,rodata,,800054DC,800054DC,,src/main/tu_4D370,,auto,
 D_800054F0,rodata,,800054F0,800054F0,,src/main/tu_4E9C0,,auto,
 D_80005500,rodata,,80005500,80005500,,src/main/tu_4E9C0,,auto,
 D_80005504,rodata,,80005504,80005504,,src/main/tu_4E9C0,,auto,
 D_80005510,rodata,,80005510,80005510,,src/main/tu_4E9C0,,auto,
-D_80005520,rodata,,80005520,80005520,,src/main/tu_4ECE0,,auto,
+D_80005520,rodata,,80005520,80005520,,src/main/tu_4ECE0,literal,auto,string SMB
+D_80005524,rodata,,80005524,80005524,,pad/main_80005524,,auto,linker padding after tu_4ECE0's .rodata
 D_80005530,rodata,,80005530,80005530,,src/main/tu_4EE50,,auto,
 D_80005534,rodata,,80005534,80005534,,src/main/tu_4EE50,,auto,
 D_80005544,rodata,,80005544,80005544,,src/main/tu_4EE50,,auto,

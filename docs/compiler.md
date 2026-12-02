@@ -183,3 +183,27 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - Once a callee is defined before its callers (as reverse inline order requires), the compiler
   inlines it one level by itself; paperboy-n64 sometimes wrote that level out by hand
   (`tu_2B9C0`: `vfunc1`, `func_8002B1D0` around the recursive `func_8002B3B0`).
+- Float literals (`li.s`) are pooled by the assembler where the function stands in the `.s`, so
+  a body deferred after the vtable has its literals after the vtable (`tu_3D640`, `tu_40790`).
+- `#pragma interface` with no `#pragma implementation` keeps the compiler from emitting a vtable
+  even when its key function is defined in the TU: the vtable can stay `INCLUDE_RODATA` while
+  every body is ordinary, in ROM order, and a parked body keeps its place (`tu_3D640`,
+  `tu_3F580`, `tu_40790`). A body deferred after the vtable can't be parked otherwise.
+- Out-of-class `inline` definitions with asm labels are emitted after the vtable, in reverse
+  order of definition, when the vtable is emitted (another virtual defined non-inline, or
+  `#pragma implementation`); with neither, nothing is emitted (`tu_3D370`, `tu_3EE50`).
+- Vtables, the compiler's local copies included (`_vt.12Unk_80000AE0`), come out in reverse
+  order of class definition: include order decides it (`tu_3EE50` includes its class first).
+- A loop whose body calls an inline function stays unrotated (test at the top, `j` back);
+  `while (1) { if (cur == NULL) break; ... }` does the same without one. Plain `for`/`while`
+  loops are rotated (`bnez` at the bottom) (`tu_3F820`, `tu_3D370`).
+- Fields of a local object read through an inline accessor's `this` load from a register
+  (`lw 0x10($s0)`), not `$sp` (`file.fileSize` via `sizeOf(&file)`); `pool->heaps[id]` through
+  a pointer parameter sums `id * 24 + 0xC` before adding the base (`tu_3DE40`, `tu_3F820`).
+- A call on a local object through an inline helper's pointer is virtual (`jalr`): the ROM's
+  string-token reads (`nextString`, `tu_4ECE0`); `expectToken(6)` through an inline
+  `expectCloseBrace` re-materialises the parser address after a loop.
+- `memcpy(ext, ".ptr", 4); ext[4] = '\0';` gives `swl/swr` + `sb $zero`; `strcpy` loads the
+  terminator (`lb`) (`Unk_80004100::vfunc1`).
+- `return (s16)i;` from an `s32` function gives the `sll`/`sra` pair; an `s16` return type alone
+  does not (`func_8004C190`).
