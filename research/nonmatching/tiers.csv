@@ -9,7 +9,19 @@ init__12GolNameTableUl,src/main/tu_25690,1,same code; an asm-labelled inline met
 func_8001D500,src/main/tu_1BE30,3,jump-table load sequence and the scaling loops differ (paperboy-n64 draft)
 func_8001DCFC,src/main/tu_1BE30,2,branch layout and register use in the pixel-pair loop
 func_800176EC,src/main/tu_18120,2,register allocation and the branch layout around the first assert
-func_8003D240,src/main/tu_3DE40,3,unverified draft (paperboy-n64): vfunc1 takes the channel count but the class declares it void
-func_8003DAB8,src/main/tu_3DE40,2,the found-in-walk unlink is placed after the loop; the ROM places it before
+func_8003D240,src/main/tu_3DE40,1,four config loads are scheduled after two more stores
+func_8003DAB8,src/main/tu_3DE40,1,the node argument is copied to $a2 before the first test instead of after the head load
 func_80007660,src/main/tu_7FE0,2,register allocation of the running total (a1/s1) and one instruction more
 func_800078DC,src/main/tu_7FE0,1,the code matches; the ROM has 8 bytes of linker padding after its jump table (TU boundary before func_80007A60)
+func_8003D99C,src/main/tu_3DE40,1,the node argument is copied to $a2 before the first test instead of after the head load
+func_8003CA40,src/main/tu_3D640,2,the zero constant lives in one callee-saved register; the ROM reloads it after the pan
+func_8003CC08,src/main/tu_3D640,2,one more callee-saved register; same zero-constant reuse as func_8003CA40
+func_8003CF70,src/main/tu_3D640,1,maxVol/sumVol/sumPan initialised from the zero in another order
+func_8003FE8C,src/main/tu_40790,1,the stack argument is stored before the effect number is loaded into $a0
+func_8003FFF0,src/main/tu_40790,1,matches; waits for the atlas to name it _._12Unk_800041F0 (and the vtable _vt.12Unk_800041F0)
+func_80040040,src/main/tu_40790,1,matches; stores _vt.12Unk_800041F0, which the atlas still calls D_800041F0
+func_8004DDC0,src/main/tu_4E9C0,1,one switch case constant in $a3 instead of $v0
+func_8004E250,src/main/tu_4EE50,1,the count is copied to $s1 two instructions later
+func_8003EAE0,src/main/tu_3F580,1,matches; waits for the atlas to name it _._12Unk_80004090 (and the vtable _vt.12Unk_80004090)
+func_8003EB34,src/main/tu_3F580,1,matches; stores _vt.12Unk_80004090, which the atlas still calls D_80004090
+func_8004C48C,src/main/tu_4CD90,1,matches; waits for the atlas to name it _._12Unk_8004C4B0

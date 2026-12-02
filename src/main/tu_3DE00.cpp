@@ -1,19 +1,28 @@
 #include "common.h"
+#include "types/audio.h"
 
-INCLUDE_RODATA("src/main/tu_3DE00", D_80003D40);
+s32 Unk_80003D40::vfunc8() {
+    return 0;
+}
 
-INCLUDE_ASM("src/main/tu_3DE00", func_8003D200);
+void Unk_80003D40::vfunc7() {
+}
 
-INCLUDE_ASM("src/main/tu_3DE00", func_8003D208);
+void Unk_80003D40::vfunc6() {
+}
 
-INCLUDE_ASM("src/main/tu_3DE00", func_8003D210);
+void Unk_80003D40::vfunc5() {
+}
 
-INCLUDE_ASM("src/main/tu_3DE00", func_8003D218);
+void Unk_80003D40::vfunc4() {
+}
 
-INCLUDE_ASM("src/main/tu_3DE00", func_8003D220);
+s32 Unk_80003D40::vfunc3() {
+    return 0;
+}
 
-INCLUDE_ASM("src/main/tu_3DE00", func_8003D228);
+void Unk_80003D40::vfunc2() {
+}
 
-INCLUDE_ASM("src/main/tu_3DE00", func_8003D230);
-
-INCLUDE_ASM("src/main/tu_3DE00", func_8003D238);
+void Unk_80003D40::vfunc1() {
+}
