@@ -5991,7 +5991,7 @@ __umoddi3 = 0x80063E20; // type:func
 __builtin_vec_new = 0x80064320; // type:func
 __builtin_vec_delete = 0x80064340; // type:func
 
-// ---- .rodata (3008) ----
+// ---- .rodata (3009) ----
 D_80000460 = 0x80000460;
 D_80000470 = 0x80000470;
 D_80000478 = 0x80000478;
@@ -6137,6 +6137,7 @@ D_80001134 = 0x80001134;
 _vt.16GolTransformBase = 0x80001140;
 jtbl_800011E0 = 0x800011E0;
 _vt.10GolSurface = 0x80001258;
+D_800012C8 = 0x800012C8;
 _vt.12GolDrawState = 0x800012D0;
 _vt.17GolDisplaySurface = 0x80001320;
 _vt.22GdbModelIndexArrayBase = 0x800013A0;

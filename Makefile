@@ -155,7 +155,7 @@ progress:
 # NON_MATCHING drafts: compile every source that has them with -DNON_MATCHING (objects are not
 # linked; the ROM check covers the matching build)
 check-nm:
-	@set -e; n=0; for f in $$(grep -rlE '^#if(def| defined\(?)NON_MATCHING' src lib --include='*.c' --include='*.cpp'); do \
+	@set -e; n=0; for f in $$(grep -rlE '^#if(def[[:space:]]+|[[:space:]]+defined[[:space:]]*\(?)NON_MATCHING' src lib --include='*.c' --include='*.cpp'); do \
 	    case $$f in *.cpp) pp="$(CXX_CPPFLAGS)"; cc="$(CC1PL)";; *) pp="$(C_CPPFLAGS)"; cc="$(CC1)";; esac; \
 	    o=build/$(VERSION)-nm/$${f%.*}; mkdir -p $$(dirname $$o); \
 	    $(CPP) $$pp -DNON_MATCHING -o $$o.i $$f; $$cc $(CFLAGS) $$o.i -o $$o.s; n=$$((n+1)); \

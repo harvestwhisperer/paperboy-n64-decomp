@@ -1,17 +1,35 @@
 #include "common.h"
+#include "types/gol_surface.h"
 
-INCLUDE_ASM("src/main/tu_177B0", func_80016BB0);
+void GolDisplaySurface::vfunc15() {
+    this->unk30 = NULL;
+    this->unk34 = 0;
+}
 
-INCLUDE_ASM("src/main/tu_177B0", func_80016BBC);
+void GolDisplaySurface::vfunc14(void* buf, u16 w, u16 h, u32 bpp) {
+    this->unk30 = buf;
+    this->unk26 = w;
+    this->unk28 = h;
+    this->hdr.bitDepth = bpp;
+}
 
-INCLUDE_RODATA("src/main/tu_177B0", _vt.17GolDisplaySurface);
+GolDisplaySurface::~GolDisplaySurface() {
+    this->vfunc15();
+}
 
-INCLUDE_ASM("src/main/tu_177B0", _._17GolDisplaySurface);
+GolDisplaySurface::GolDisplaySurface() {
+    this->unk30 = NULL;
+    this->unk34 = 0;
+}
 
-INCLUDE_ASM("src/main/tu_177B0", __17GolDisplaySurface);
+s32 GolDisplaySurface::func_80016C58() {
+    return this->unk34 & 2;
+}
 
-INCLUDE_ASM("src/main/tu_177B0", func_80016C58);
+s32 GolDisplaySurface::func_80016C64() {
+    return this->unk34 & 1;
+}
 
-INCLUDE_ASM("src/main/tu_177B0", func_80016C64);
-
-INCLUDE_ASM("src/main/tu_177B0", func_80016C70);
+void* GolDisplaySurface::func_80016C70() {
+    return this->unk30;
+}

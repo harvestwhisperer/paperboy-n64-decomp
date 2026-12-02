@@ -149,6 +149,7 @@ D_80001134,rodata,,80001134,80001134,,src/main/tu_146D0,,auto,
 _vt.16GolTransformBase,rodata,,80001140,80001140,,src/main/tu_168C0,,tentative,
 jtbl_800011E0,rodata,,800011E0,800011E0,,src/main/tu_16970,,auto,
 _vt.10GolSurface,rodata,,80001258,80001258,,src/main/tu_16970,,tentative,
+D_800012C8,rodata,,800012C8,800012C8,,pad/main_800012C8,,auto,linker padding after tu_16970's .rodata
 _vt.12GolDrawState,rodata,,800012D0,800012D0,,src/main/tu_17440,,tentative,
 _vt.17GolDisplaySurface,rodata,,80001320,80001320,,src/main/tu_177B0,,tentative,
 _vt.22GdbModelIndexArrayBase,rodata,,800013A0,800013A0,,src/main/tu_17880,,tentative,

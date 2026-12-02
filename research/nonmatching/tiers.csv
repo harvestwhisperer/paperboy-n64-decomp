@@ -1,1 +1,3 @@
 function,tu,tier,differs
+func_80015D70,src/main/tu_16970,2,register allocation and row-counter setup; 2 instructions short
+func_80015FD4,src/main/tu_16970,2,register allocation and load order in the 4-bit loop; 1 instruction more

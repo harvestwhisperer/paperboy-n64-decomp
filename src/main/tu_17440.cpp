@@ -1,59 +1,151 @@
 #include "common.h"
+#include "types/render/draw_state.h"
 
-INCLUDE_ASM("src/main/tu_17440", func_80016840);
+void GolDrawState::vfunc6() {
+    Unk_80016840* obj = (Unk_80016840*)this->unk10;
+    this->unkC &= ~1;
+    if (obj != NULL && (obj->unk22 & 1)) {
+        obj->vfunc15();
+    }
+}
 
-INCLUDE_ASM("src/main/tu_17440", func_80016890);
+void GolDrawState::vfunc7() {
+    ((Unk_80016840*)this->unk10)->vfunc6(0);
+}
 
-INCLUDE_ASM("src/main/tu_17440", func_800168C0);
+void GolDrawState::vfunc4() {
+}
 
-INCLUDE_ASM("src/main/tu_17440", func_800168C8);
+void GolDrawState::vfunc3() {
+}
 
-INCLUDE_ASM("src/main/tu_17440", func_800168D0);
+s32 GolDrawState::vfunc9(s32 a, s32 b, s32 c, s32 d) {
+    if (a == 0) {
+        a = 0x140;
+    }
+    if (b == 0) {
+        b = 0xF0;
+    }
+    if (c == 0) {
+        c = 0x10;
+    }
+    this->unk0 = a;
+    this->unk4 = b;
+    this->unk8 = c;
+    this->unkC = d;
+    s32 ret = this->vfunc1();
+    if (ret) {
+        return ret;
+    }
+    Unk_80016840* obj = (Unk_80016840*)this->unk10;
+    obj->vfunc14(this, this->unk0, this->unk4, this->unk8);
+    this->unkC = (this->unkC | 1) & ~2;
+    return 0;
+}
 
-INCLUDE_ASM("src/main/tu_17440", func_8001697C);
+void GolDrawState::vfunc8() {
+    Unk_80016840* obj = (Unk_80016840*)this->unk10;
+    this->unkC |= 2;
+    if (obj != NULL && (obj->unk22 & 1)) {
+        obj->vfunc15();
+    }
+}
 
-INCLUDE_ASM("src/main/tu_17440", func_800169C8);
+s32 GolDrawState::vfunc5(s32 a, s32 b, s32 c, s32 d) {
+    if (this->unkC & 1) {
+        this->vfunc6();
+    }
+    this->unkC |= 2;
+    s32 ret = GolDrawState::vfunc9(a, b, c, d);
+    if (ret) {
+        return ret;
+    }
+    return 0;
+}
 
-INCLUDE_RODATA("src/main/tu_17440", _vt.12GolDrawState);
+GolDrawState::~GolDrawState() {
+}
 
-INCLUDE_ASM("src/main/tu_17440", _._12GolDrawState);
+GolDrawState::GolDrawState() {
+    this->unk0 = 0;
+    this->unk4 = 0;
+    this->unk8 = 0;
+    this->unkC = 0;
+    this->unk10 = NULL;
+}
 
-INCLUDE_ASM("src/main/tu_17440", __12GolDrawState);
+s32 GolDrawState::func_80016AB8() {
+    return this->unkC & 0x80000;
+}
 
-INCLUDE_ASM("src/main/tu_17440", func_80016AB8);
+s32 GolDrawState::func_80016AC8() {
+    return this->unkC & 0x40000;
+}
 
-INCLUDE_ASM("src/main/tu_17440", func_80016AC8);
+s32 GolDrawState::func_80016AD8() {
+    return this->unkC & 0x10000;
+}
 
-INCLUDE_ASM("src/main/tu_17440", func_80016AD8);
+s32 GolDrawState::func_80016AE8() {
+    return this->unkC & 0x400;
+}
 
-INCLUDE_ASM("src/main/tu_17440", func_80016AE8);
+s32 GolDrawState::func_80016AF4() {
+    return this->unkC & 0x2000;
+}
 
-INCLUDE_ASM("src/main/tu_17440", func_80016AF4);
+s32 GolDrawState::func_80016B00() {
+    return this->unkC & 0x200;
+}
 
-INCLUDE_ASM("src/main/tu_17440", func_80016B00);
+s32 GolDrawState::func_80016B0C() {
+    return this->unkC & 0x100;
+}
 
-INCLUDE_ASM("src/main/tu_17440", func_80016B0C);
+s32 GolDrawState::func_80016B18() {
+    return this->unkC & 0x40;
+}
 
-INCLUDE_ASM("src/main/tu_17440", func_80016B18);
+s32 GolDrawState::func_80016B24() {
+    return this->unkC & 0x40;
+}
 
-INCLUDE_ASM("src/main/tu_17440", func_80016B24);
+s32 GolDrawState::func_80016B30() {
+    return this->unkC & 0x20;
+}
 
-INCLUDE_ASM("src/main/tu_17440", func_80016B30);
+s32 GolDrawState::func_80016B3C() {
+    return this->unkC & 0x10;
+}
 
-INCLUDE_ASM("src/main/tu_17440", func_80016B3C);
+s32 GolDrawState::func_80016B48() {
+    return this->unkC & 0x8;
+}
 
-INCLUDE_ASM("src/main/tu_17440", func_80016B48);
+s32 GolDrawState::func_80016B54() {
+    return this->unkC & 0x4;
+}
 
-INCLUDE_ASM("src/main/tu_17440", func_80016B54);
+s32 GolDrawState::func_80016B60() {
+    return this->unkC & 0x2;
+}
 
-INCLUDE_ASM("src/main/tu_17440", func_80016B60);
+s32 GolDrawState::func_80016B6C() {
+    return this->unkC & 0x1;
+}
 
-INCLUDE_ASM("src/main/tu_17440", func_80016B6C);
+s32 GolDrawState::func_80016B78() {
+    return this->unk8;
+}
 
-INCLUDE_ASM("src/main/tu_17440", func_80016B78);
+s32 GolDrawState::func_80016B84() {
+    return this->unk4;
+}
 
-INCLUDE_ASM("src/main/tu_17440", func_80016B84);
+s32 GolDrawState::func_80016B90() {
+    return this->unk0;
+}
 
-INCLUDE_ASM("src/main/tu_17440", func_80016B90);
-
-INCLUDE_ASM("src/main/tu_17440", func_80016B9C);
+void* GolDrawState::func_80016B9C() {
+    return this->unk10;
+}

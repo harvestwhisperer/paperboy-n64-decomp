@@ -820,3 +820,4 @@ lib/libultra/commons/timerintr,lib/libultra,,,lib,commons the linker allocated a
 pad/main_80005E48,pad,,,split,linker padding after a library object's data
 pad/main_80000A58,pad,,,split,linker padding after tu_D260's .rodata
 pad/main_80000B68,pad,,,split,linker padding after tu_D2C0's .rodata
+pad/main_800012C8,pad,,,split,linker padding after tu_16970's .rodata

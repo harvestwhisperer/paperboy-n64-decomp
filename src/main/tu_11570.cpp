@@ -1,67 +1,183 @@
 #include "common.h"
+#include "types/render/draw_state.h"
 
-INCLUDE_ASM("src/main/tu_11570", func_80010970);
+s32 GolCommonDrawState::vfunc26() {
+    return 0;
+}
 
-INCLUDE_ASM("src/main/tu_11570", func_80010978);
+s32 GolCommonDrawState::vfunc30() {
+    return 0;
+}
 
-INCLUDE_ASM("src/main/tu_11570", func_80010980);
+s32 GolCommonDrawState::vfunc27() {
+    return 1;
+}
 
-INCLUDE_ASM("src/main/tu_11570", func_80010988);
+s32 GolCommonDrawState::vfunc25() {
+    return 0;
+}
 
-INCLUDE_ASM("src/main/tu_11570", func_80010990);
+s32 GolCommonDrawState::vfunc29() {
+    return 1;
+}
 
-INCLUDE_ASM("src/main/tu_11570", func_80010998);
+s32 GolCommonDrawState::vfunc28() {
+    return 1;
+}
 
-INCLUDE_ASM("src/main/tu_11570", func_800109A0);
+s32 GolCommonDrawState::vfunc24() {
+    return 1;
+}
 
-INCLUDE_ASM("src/main/tu_11570", func_800109A8);
+s32 GolCommonDrawState::vfunc23() {
+    return 1;
+}
 
-INCLUDE_ASM("src/main/tu_11570", func_800109B0);
+s32 GolCommonDrawState::vfunc22() {
+    return 1;
+}
 
-INCLUDE_ASM("src/main/tu_11570", func_800109B8);
+s32 GolCommonDrawState::vfunc21() {
+    return 1;
+}
 
-INCLUDE_ASM("src/main/tu_11570", func_800109C0);
+s32 GolCommonDrawState::vfunc20() {
+    return 1;
+}
 
-INCLUDE_ASM("src/main/tu_11570", func_800109C8);
+s32 GolCommonDrawState::vfunc19() {
+    return 1;
+}
 
-INCLUDE_ASM("src/main/tu_11570", func_800109D0);
+s32 GolCommonDrawState::vfunc18() {
+    return 1;
+}
 
-INCLUDE_ASM("src/main/tu_11570", func_800109D8);
+s32 GolCommonDrawState::vfunc17() {
+    return 1;
+}
 
-INCLUDE_ASM("src/main/tu_11570", func_800109E0);
+s32 GolCommonDrawState::vfunc16() {
+    return 1;
+}
 
-INCLUDE_ASM("src/main/tu_11570", func_800109E8);
+s32 GolCommonDrawState::vfunc15() {
+    return 1;
+}
 
-INCLUDE_ASM("src/main/tu_11570", func_800109F0);
+s32 GolCommonDrawState::vfunc14() {
+    return 1;
+}
 
-INCLUDE_ASM("src/main/tu_11570", func_800109F8);
+s32 GolCommonDrawState::vfunc13() {
+    return 1;
+}
 
-INCLUDE_ASM("src/main/tu_11570", func_80010A00);
+s32 GolCommonDrawState::vfunc11() {
+    return 0x10;
+}
 
-INCLUDE_ASM("src/main/tu_11570", func_80010A08);
+s32 GolCommonDrawState::vfunc12() {
+    return 1;
+}
 
-INCLUDE_ASM("src/main/tu_11570", func_80010A10);
+void GolCommonDrawState::func_80010A10(Unk_80010A6C* node) {
+    Unk_80010A6C* head = this->unk18;
+    if (head == NULL) {
+        return;
+    }
+    if (node == head) {
+        this->unk18 = node->next;
+        return;
+    }
+    Unk_80010A6C* prev = head;
+    Unk_80010A6C* curr = head->next;
+    while (curr != NULL) {
+        if (curr == node) {
+            prev->next = curr->next;
+            curr->next = NULL;
+            return;
+        }
+        Unk_80010A6C* next = curr->next;
+        prev = curr;
+        curr = next;
+    }
+}
 
-INCLUDE_ASM("src/main/tu_11570", func_80010A6C);
+void GolCommonDrawState::func_80010A6C(Unk_80010A6C* node) {
+    node->next = this->unk18;
+    this->unk18 = node;
+}
 
-INCLUDE_ASM("src/main/tu_11570", func_80010A7C);
+s32 GolCommonDrawState::vfunc9(s32 a, s32 b, s32 c, s32 d) {
+    GolDrawState::vfunc9(a, b, c, d);
 
-INCLUDE_ASM("src/main/tu_11570", func_80010B04);
+    s32 ret = this->vfunc10();
+    if (ret) {
+        return ret;
+    }
 
-INCLUDE_ASM("src/main/tu_11570", func_80010B60);
+    Unk_80010A6C* node = this->unk18;
+    while (node != NULL) {
+        if (node != this->unk1C) {
+            node->vfunc1();
+        }
+        node = node->next;
+    }
 
-INCLUDE_ASM("src/main/tu_11570", func_80010BC0);
+    return 0;
+}
 
-INCLUDE_RODATA("src/main/tu_11570", _vt.18GolCommonDrawState);
+void GolCommonDrawState::vfunc8() {
+    Unk_80010A6C* node = this->unk18;
+    while (node != NULL) {
+        node->vfunc2();
+        node = node->next;
+    }
+    GolDrawState::vfunc8();
+}
 
-INCLUDE_ASM("src/main/tu_11570", __18GolCommonDrawState);
+void GolCommonDrawState::vfunc6() {
+    Unk_80010A6C* node = this->unk18;
+    while (node != NULL) {
+        Unk_80010A6C* nx = node->next;
+        node->vfunc7();
+        node = nx;
+    }
+    GolDrawState::vfunc6();
+}
 
-INCLUDE_ASM("src/main/tu_11570", func_80010C50);
+s32 GolCommonDrawState::vfunc5(s32 a, s32 b, s32 c, s32 d) {
+    s32 ret = GolDrawState::vfunc5(a, b, c, d);
+    if (ret) {
+        return ret;
+    }
 
-INCLUDE_ASM("src/main/tu_11570", func_80010C5C);
+    s32 tmp = this->vfunc10();
+    if (tmp) {
+        return tmp;
+    }
 
-INCLUDE_ASM("src/main/tu_11570", func_80010C64);
+    return 0;
+}
 
-INCLUDE_ASM("src/main/tu_11570", func_80010C6C);
+GolCommonDrawState::GolCommonDrawState() {
+    this->unk18 = NULL;
+    this->unk1C = NULL;
+}
 
-INCLUDE_ASM("src/main/tu_11570", _._18GolCommonDrawState);
+void* GolCommonDrawState::func_80010C50() {
+    return this->unk1C;
+}
+
+s32 GolCommonDrawState::vfunc33() {
+    return 0;
+}
+
+s32 GolCommonDrawState::vfunc32() {
+    return 0;
+}
+
+s32 GolCommonDrawState::vfunc31() {
+    return 0;
+}

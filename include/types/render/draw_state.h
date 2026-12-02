@@ -45,6 +45,33 @@ class Unk_80010A6C {
     virtual void vfunc7();
 };
 
+// The surface GolDrawState::unk10 points at, seen through the slots GolDrawState calls. Its
+// layout and slots 6/14/15 match GolDisplaySurface (GolSurface::unk22 at 0x22, vptr at 0x2C),
+// but slot 6 takes an argument and slot 14 takes the draw state and full words here.
+class Unk_80016840 {
+  public:
+    /* 0x00 */ char pad0[0x22];
+    /* 0x22 */ u16 unk22;
+    /* 0x24 */ char pad24[0x8];
+    /* 0x2C */ // vtable
+
+    virtual void vfunc1() = 0;
+    virtual void vfunc2() = 0;
+    virtual void vfunc3() = 0;
+    virtual void vfunc4() = 0;
+    virtual void vfunc5() = 0;
+    virtual void vfunc6(s32) = 0;
+    virtual void vfunc7() = 0;
+    virtual void vfunc8() = 0;
+    virtual void vfunc9() = 0;
+    virtual void vfunc10() = 0;
+    virtual void vfunc11() = 0;
+    virtual void vfunc12() = 0;
+    virtual void vfunc13() = 0;
+    virtual s32 vfunc14(GolDrawState*, s32, s32, s32) = 0;
+    virtual void vfunc15() = 0;
+};
+
 class GolDrawState {
   public:
     /* 0x00 */ s32 unk0;
@@ -121,6 +148,7 @@ class GolCommonDrawState : public GolDrawState {
     virtual s32 vfunc32() asm("func_80010C64");
     virtual s32 vfunc33() asm("func_80010C5C");
 
+    void func_80010A10(Unk_80010A6C* node) asm("func_80010A10");
     void func_80010A6C(Unk_80010A6C* node) asm("func_80010A6C");
     void* func_80010C50() asm("func_80010C50");
 };
