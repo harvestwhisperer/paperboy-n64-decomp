@@ -100,7 +100,11 @@ Open from phase 4:
   extra switch case, 110 → 112
 
 ## 5. TU boundaries
-- [ ] Junk pads everywhere; `.rodata`/`.data`/`.bss` per TU
+- [x] Every junk pad in game `.text` cut as a `pad/` piece; the runs between them are 258 game TUs
+  (`src/<seg>/tu_<us rom>`: main 93, seg2 138, seg3 27), status `coarse` (`tools/tu_split.py`,
+  `research/tu/*.spec`); both versions agree on every cut
+- [ ] `.rodata`/`.data`/`.bss` per TU (`tools/tu_owner.py`, `tools/sect_split.py`)
+- [ ] Cuts without a pad (an object ending on a 0x10 boundary): `.rodata` evidence (`tools/tu_scan.py`)
 
 ## 6. C skeleton
 - [ ] `gen_c.py` for C++ TUs (`.cpp` of `INCLUDE_ASM`); libraries from source/archive; `make progress`

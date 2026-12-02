@@ -9,13 +9,14 @@ globals in `<tu>.h` next to its source.
 | File | Holds | Edited by |
 |---|---|---|
 | `symbols.csv` | every named or mapped function/global, with its address in each version | hand (rows) / `atlas.py rename` (names) |
-| `tus.csv` | every translation unit and its ROM `.text` range in each version | hand |
+| `tus.csv` | every translation unit and its ROM `.text` range in each version | `tools/tu_split.py` (cuts), hand (status, notes) |
 | `renames.csv` | append-only journal of every symbol and TU rename (`date,old,new,reason`) | `atlas.py rename` / `tu-rename` only |
 
 Rows are seeded by `tools/version_map.py pal --apply` (functions) and `tools/data_map.py --apply`
-(data labels; run after version_map, with both versions split and built). Both only add rows and
-fill blank addresses; run them again after any change that moves function starts, then
-`atlas.py gen` and `make all-versions`, until they add nothing. Library rows come from
+(data labels; run after version_map, with both versions split and built). Both add rows and fill
+blank addresses; `version_map.py pal --apply --prune` also deletes placeholder function rows that
+are no function start any more. Run them again after any change that moves function starts, then
+`atlas.py gen` and `make all-versions`, until they change nothing. Library rows come from
 `tools/lib_text.py` (`research/libs/`).
 
 Generated from the atlas (never edit): `config/<ver>/symbol_addrs.txt` (`atlas.py gen`, also run

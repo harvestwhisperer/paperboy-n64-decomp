@@ -12,7 +12,7 @@ that differs. What each change does is filled in as the functions are decompiled
 | only immediates differ (`imm`) | 30, of which 10 only by an address splat left unsymbolized |
 | changed instructions | 10 |
 | only in `us` / only in `pal` | 0 / 7 |
-| data labels paired (`.rodata`/`.data`/`.bss`) | 2954 / 400 / 163 of 2962 / 400 / 163 |
+| data labels paired (`.rodata`/`.data`/`.bss`) | 2955 / 400 / 163 of 2962 / 400 / 163 |
 
 Address deltas grow in steps: main +0x0 → +0x8 → +0x10 → +0x28 → +0x30 → +0x40 → +0x90 → +0xB0;
 seg2 +0x100 … +0x204 (vram after main's `.bss` moves +0xB0); seg3 +0x210 throughout.
@@ -55,9 +55,8 @@ with `.data`/`.bss`).
 | `pal` | `func_pal_800C1794` | 2 | `return 1` |
 | `pal` | `func_pal_800DFCAC`, `func_pal_800DFCB8` | 3, 2 | getter and setter of the member `pal` adds at 0x12C (the constructor `func_800DFA6C` zeroes it: its one extra instruction) |
 
-Data labels only in `pal`: eleven `.rodata` (floats, `": Duplicate name encountered"`, `"NULL"`,
-`'DUMY'`, ...), three `.data` (`D_pal_8012786C`, `D_pal_80128850`, `D_pal_80128900`). Eight `us`
-`.rodata` labels stay unpaired: six are splat's cuts that only junk pads refer to (e.g.
-`D_800B5644`, which stale code in a pad loads as a float) and get no atlas row; `D_800B67C0` and
-`D_800B67F0` are used only by changed code, and their `pal` candidates (0x800B6890, 0x800B68DC)
-disagree with the neighbours' deltas.
+Data labels only in `pal`: ten `.rodata` (floats, `": Duplicate name encountered"`, `"NULL"`,
+`'DUMY'`, ...), three `.data` (`D_pal_8012786C`, `D_pal_80128850`, `D_pal_80128900`). Seven `us`
+`.rodata` labels stay unpaired: five are splat's cuts that no code refers to (they get no atlas
+row); `D_800B67C0` and `D_800B67F0` are used only by changed code, and their `pal` candidates
+(0x800B6890, 0x800B68DC) disagree with the neighbours' deltas.

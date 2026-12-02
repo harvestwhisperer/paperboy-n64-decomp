@@ -4,7 +4,15 @@ lib/libultra/src/os/afterprenmi,lib/libultra,,63AF0-63B10,lib,
 boot/entry,boot,1000-1060,1000-1060,split,hand-written entry stub (SN template)
 lib/libc/src/libc,lib/libc,6BD0-7654,6BD0-7654,lib,
 pad/main_80006A54,pad,7654-7660,7654-7660,split,linker padding: junk bytes
-src/text_80006A60,coarse,7660-A0B0,7660-A0C0,coarse,game .text block between library objects
+src/main/tu_7660,coarse,7660-7FD8,7660-7FD8,coarse,pad
+pad/main_800073D8,pad,7FD8-7FE0,7FD8-7FE0,split,linker padding: junk bytes
+src/main/tu_7FE0,coarse,7FE0-8DA0,7FE0-8DA8,coarse,pad
+pad/main_800081A0,pad,,8DA8-8DB0,split,linker padding: junk bytes
+src/main/tu_8DA0,coarse,8DA0-8EA8,8DB0-8EB8,coarse,pad
+pad/main_800082A8,pad,8EA8-8EB0,8EB8-8EC0,split,linker padding: junk bytes
+src/main/tu_8EB0,coarse,8EB0-9E08,8EC0-9E18,coarse,pad
+pad/main_80009208,pad,9E08-9E10,9E18-9E20,split,linker padding: junk bytes
+src/main/tu_9E10,coarse,9E10-A0B0,9E20-A0C0,coarse,pad
 lib/n_audio/src/n_auxbus,lib/n_audio,A0B0-A150,A0C0-A160,lib,
 lib/n_audio/src/n_drvrNew,lib/n_audio,A150-A664,A160-A674,lib,
 pad/main_80009A64,pad,A664-A670,A674-A680,split,linker padding: junk bytes
@@ -51,11 +59,182 @@ pad/main_8000C094,pad,CC94-CCA0,CCA4-CCB0,split,linker padding: junk bytes
 lib/n_audio/src/n_synstopvoice,lib/n_audio,CCA0-CD10,CCB0-CD20,lib,
 lib/n_audio/src/n_synthesizer,lib/n_audio,CD10-D254,CD20-D264,lib,
 pad/main_8000C654,pad,D254-D260,D264-D270,split,linker padding: junk bytes
-src/text_8000C660,coarse,D260-109BC,D270-109CC,coarse,game .text block between library objects
+src/main/tu_D260,coarse,D260-E2B8,D270-E2C8,coarse,pad
+pad/main_8000D6B8,pad,E2B8-E2C0,E2C8-E2D0,split,linker padding: junk bytes
+src/main/tu_E2C0,coarse,E2C0-109BC,E2D0-109CC,coarse,pad
 pad/main_8000FDBC,pad,109BC-109C0,109CC-109D0,split,linker padding: junk bytes (decode as j in pal)
-src/text_8000FDC0,coarse,109C0-11B38,109D0-11B48,coarse,main .text block between junk pads
+src/main/tu_109C0,coarse,109C0-10CB8,109D0-10CC8,coarse,pad
+pad/main_800100B8,pad,10CB8-10CC0,10CC8-10CD0,split,linker padding: junk bytes
+src/main/tu_10CC0,coarse,10CC0-11564,10CD0-11574,coarse,pad
+pad/main_80010964,pad,11564-11570,11574-11580,split,linker padding: junk bytes
+src/main/tu_11570,coarse,11570-11B38,11580-11B48,coarse,pad
 pad/main_80010F38,pad,11B38-11B40,11B48-11B50,split,linker padding: junk bytes (source text; decode as j in pal)
-src/text_80010F40,coarse,11B40-4F0A0,11B50-4F0E0,coarse,main .text up to .data; to be cut into TUs
+src/main/tu_11B40,coarse,11B40-1247C,11B50-1248C,coarse,pad
+pad/main_8001187C,pad,1247C-12480,1248C-12490,split,linker padding: junk bytes
+src/main/tu_12480,coarse,12480-146CC,12490-146DC,coarse,pad
+pad/main_80013ACC,pad,146CC-146D0,146DC-146E0,split,linker padding: junk bytes
+src/main/tu_146D0,coarse,146D0-16104,146E0-16114,coarse,pad
+pad/main_80015504,pad,16104-16110,16114-16120,split,linker padding: junk bytes
+src/main/tu_16110,coarse,16110-168BC,16120-168CC,coarse,pad
+pad/main_80015CBC,pad,168BC-168C0,168CC-168D0,split,linker padding: junk bytes
+src/main/tu_168C0,coarse,168C0-16964,168D0-16974,coarse,pad
+pad/main_80015D64,pad,16964-16970,16974-16980,split,linker padding: junk bytes
+src/main/tu_16970,coarse,16970-1743C,16980-1744C,coarse,pad
+pad/main_8001683C,pad,1743C-17440,1744C-17450,split,linker padding: junk bytes
+src/main/tu_17440,coarse,17440-177A8,17450-177B8,coarse,pad
+pad/main_80016BA8,pad,177A8-177B0,177B8-177C0,split,linker padding: junk bytes
+src/main/tu_177B0,coarse,177B0-1787C,177C0-1788C,coarse,pad
+pad/main_80016C7C,pad,1787C-17880,1788C-17890,split,linker padding: junk bytes
+src/main/tu_17880,coarse,17880-17908,17890-17918,coarse,pad
+pad/main_80016D08,pad,17908-17910,17918-17920,split,linker padding: junk bytes
+src/main/tu_17910,coarse,17910-18114,17920-18124,coarse,pad
+pad/main_80017514,pad,18114-18120,18124-18130,split,linker padding: junk bytes
+src/main/tu_18120,coarse,18120-1AA54,18130-1AA64,coarse,pad
+pad/main_80019E54,pad,1AA54-1AA60,1AA64-1AA70,split,linker padding: junk bytes
+src/main/tu_1AA60,coarse,1AA60-1BE28,1AA70-1BE38,coarse,pad
+pad/main_8001B228,pad,1BE28-1BE30,1BE38-1BE40,split,linker padding: junk bytes
+src/main/tu_1BE30,coarse,1BE30-1F7EC,1BE40-1F7FC,coarse,pad
+pad/main_8001EBEC,pad,1F7EC-1F7F0,1F7FC-1F800,split,linker padding: junk bytes
+src/main/tu_1F7F0,coarse,1F7F0-21B34,1F800-21B44,coarse,pad
+pad/main_80020F34,pad,21B34-21B40,21B44-21B50,split,linker padding: junk bytes
+src/main/tu_21B40,coarse,21B40-23444,21B50-23454,coarse,pad
+pad/main_80022844,pad,23444-23450,23454-23460,split,linker padding: junk bytes
+src/main/tu_23450,coarse,23450-25684,23460-25694,coarse,pad
+pad/main_80024A84,pad,25684-25690,25694-256A0,split,linker padding: junk bytes
+src/main/tu_25690,coarse,25690-25B2C,256A0-25B3C,coarse,pad
+pad/main_80024F2C,pad,25B2C-25B30,25B3C-25B40,split,linker padding: junk bytes
+src/main/tu_25B30,coarse,25B30-27744,25B40-27754,coarse,pad
+pad/main_80026B44,pad,27744-27750,27754-27760,split,linker padding: junk bytes
+src/main/tu_27750,coarse,27750-27B04,27760-27B14,coarse,pad
+pad/main_80026F04,pad,27B04-27B10,27B14-27B20,split,linker padding: junk bytes
+src/main/tu_27B10,coarse,27B10-27D0C,27B20-27D1C,coarse,pad
+pad/main_8002710C,pad,27D0C-27D10,27D1C-27D20,split,linker padding: junk bytes
+src/main/tu_27D10,coarse,27D10-29B78,27D20-29B88,coarse,pad
+pad/main_80028F78,pad,29B78-29B80,29B88-29B90,split,linker padding: junk bytes
+src/main/tu_29B80,coarse,29B80-2A49C,29B90-2A4AC,coarse,pad
+pad/main_8002989C,pad,2A49C-2A4A0,2A4AC-2A4B0,split,linker padding: junk bytes
+src/main/tu_2A4A0,coarse,2A4A0-2A4F4,2A4B0-2A504,coarse,pad
+pad/main_800298F4,pad,2A4F4-2A500,2A504-2A510,split,linker padding: junk bytes
+src/main/tu_2A500,coarse,2A500-2A924,2A510-2A924,coarse,pad
+pad/main_80029D24,pad,2A924-2A930,2A924-2A930,split,linker padding: junk bytes
+src/main/tu_2A930,coarse,2A930-2B9B4,2A930-2B9B4,coarse,pad
+pad/main_8002ADB4,pad,2B9B4-2B9C0,2B9B4-2B9C0,split,linker padding: junk bytes
+src/main/tu_2B9C0,coarse,2B9C0-2C698,2B9C0-2C698,coarse,pad
+pad/main_8002BA98,pad,2C698-2C6A0,2C698-2C6A0,split,linker padding: junk bytes
+src/main/tu_2C6A0,coarse,2C6A0-2C99C,2C6A0-2C99C,coarse,pad
+pad/main_8002BD9C,pad,2C99C-2C9A0,2C99C-2C9A0,split,linker padding: junk bytes
+src/main/tu_2C9A0,coarse,2C9A0-2CD44,2C9A0-2CD44,coarse,pad
+pad/main_8002C144,pad,2CD44-2CD50,2CD44-2CD50,split,linker padding: junk bytes
+src/main/tu_2CD50,coarse,2CD50-2D1B8,2CD50-2D1B8,coarse,pad
+pad/main_8002C5B8,pad,2D1B8-2D1C0,2D1B8-2D1C0,split,linker padding: junk bytes
+src/main/tu_2D1C0,coarse,2D1C0-2DC0C,2D1C0-2DC0C,coarse,pad
+pad/main_8002D00C,pad,2DC0C-2DC10,2DC0C-2DC10,split,linker padding: junk bytes
+src/main/tu_2DC10,coarse,2DC10-2EBE8,2DC10-2EBE8,coarse,pad
+pad/main_8002DFE8,pad,2EBE8-2EBF0,2EBE8-2EBF0,split,linker padding: junk bytes
+src/main/tu_2EBF0,coarse,2EBF0-2EE98,2EBF0-2EE98,coarse,pad
+pad/main_8002E298,pad,2EE98-2EEA0,2EE98-2EEA0,split,linker padding: junk bytes
+src/main/tu_2EEA0,coarse,2EEA0-2F424,2EEA0-2F424,coarse,pad
+pad/main_8002E824,pad,2F424-2F430,2F424-2F430,split,linker padding: junk bytes
+src/main/tu_2F430,coarse,2F430-2F6F4,2F430-2F6F4,coarse,pad
+pad/main_8002EAF4,pad,2F6F4-2F700,2F6F4-2F700,split,linker padding: junk bytes
+src/main/tu_2F700,coarse,2F700-2F74C,2F700-2F74C,coarse,pad
+pad/main_8002EB4C,pad,2F74C-2F750,2F74C-2F750,split,linker padding: junk bytes
+src/main/tu_2F750,coarse,2F750-313EC,2F750-313EC,coarse,pad
+pad/main_800307EC,pad,313EC-313F0,313EC-313F0,split,linker padding: junk bytes
+src/main/tu_313F0,coarse,313F0-318D8,313F0-318D8,coarse,pad
+pad/main_80030CD8,pad,318D8-318E0,318D8-318E0,split,linker padding: junk bytes
+src/main/tu_318E0,coarse,318E0-38440,318E0-38468,coarse,pad
+pad/main_80037840,pad,,38468-38470,split,linker padding: junk bytes
+src/main/tu_38440,coarse,38440-39884,38470-398B4,coarse,pad
+pad/main_80038C84,pad,39884-39890,398B4-398C0,split,linker padding: junk bytes
+src/main/tu_39890,coarse,39890-3A0AC,398C0-3A0DC,coarse,pad
+pad/main_800394AC,pad,3A0AC-3A0B0,3A0DC-3A0E0,split,linker padding: junk bytes
+src/main/tu_3A0B0,coarse,3A0B0-3A94C,3A0E0-3A97C,coarse,pad
+pad/main_80039D4C,pad,3A94C-3A950,3A97C-3A980,split,linker padding: junk bytes
+src/main/tu_3A950,coarse,3A950-3B128,3A980-3B158,coarse,pad
+pad/main_8003A528,pad,3B128-3B130,3B158-3B160,split,linker padding: junk bytes
+src/main/tu_3B130,coarse,3B130-3B714,3B160-3B744,coarse,pad
+pad/main_8003AB14,pad,3B714-3B720,3B744-3B750,split,linker padding: junk bytes
+src/main/tu_3B720,coarse,3B720-3BEAC,3B750-3BEDC,coarse,pad
+pad/main_8003B2AC,pad,3BEAC-3BEB0,3BEDC-3BEE0,split,linker padding: junk bytes
+src/main/tu_3BEB0,coarse,3BEB0-3C02C,3BEE0-3C05C,coarse,pad
+pad/main_8003B42C,pad,3C02C-3C030,3C05C-3C060,split,linker padding: junk bytes
+src/main/tu_3C030,coarse,3C030-3D2FC,3C060-3D32C,coarse,pad
+pad/main_8003C6FC,pad,3D2FC-3D300,3D32C-3D330,split,linker padding: junk bytes
+src/main/tu_3D300,coarse,3D300-3D36C,3D330-3D39C,coarse,pad
+pad/main_8003C76C,pad,3D36C-3D370,3D39C-3D3A0,split,linker padding: junk bytes
+src/main/tu_3D370,coarse,3D370-3D634,3D3A0-3D664,coarse,pad
+pad/main_8003CA34,pad,3D634-3D640,3D664-3D670,split,linker padding: junk bytes
+src/main/tu_3D640,coarse,3D640-3EE48,3D670-3EE78,coarse,pad
+pad/main_8003E248,pad,3EE48-3EE50,3EE78-3EE80,split,linker padding: junk bytes
+src/main/tu_3EE50,coarse,3EE50-3F574,3EE80-3F5A4,coarse,pad
+pad/main_8003E974,pad,3F574-3F580,3F5A4-3F5B0,split,linker padding: junk bytes
+src/main/tu_3F580,coarse,3F580-3F814,3F5B0-3F844,coarse,pad
+pad/main_8003EC14,pad,3F814-3F820,3F844-3F850,split,linker padding: junk bytes
+src/main/tu_3F820,coarse,3F820-40788,3F850-407B8,coarse,pad
+pad/main_8003FB88,pad,40788-40790,407B8-407C0,split,linker padding: junk bytes
+src/main/tu_40790,coarse,40790-40CB4,407C0-40CE4,coarse,pad
+pad/main_800400B4,pad,40CB4-40CC0,40CE4-40CF0,split,linker padding: junk bytes
+src/main/tu_40CC0,coarse,40CC0-40D08,40CF0-40D38,coarse,pad
+pad/main_80040108,pad,40D08-40D10,40D38-40D40,split,linker padding: junk bytes
+src/main/tu_40D10,coarse,40D10-41768,40D40-41798,coarse,pad
+pad/main_80040B68,pad,41768-41770,41798-417A0,split,linker padding: junk bytes
+src/main/tu_41770,coarse,41770-41CDC,417A0-41D0C,coarse,pad
+pad/main_800410DC,pad,41CDC-41CE0,41D0C-41D10,split,linker padding: junk bytes
+src/main/tu_41CE0,coarse,41CE0-42D8C,41D10-42DBC,coarse,pad
+pad/main_8004218C,pad,42D8C-42D90,42DBC-42DC0,split,linker padding: junk bytes
+src/main/tu_42D90,coarse,42D90-43DC8,42DC0-43DF8,coarse,pad
+pad/main_800431C8,pad,43DC8-43DD0,43DF8-43E00,split,linker padding: junk bytes
+src/main/tu_43DD0,coarse,43DD0-462CC,43E00-462FC,coarse,pad
+pad/main_800456CC,pad,462CC-462D0,462FC-46300,split,linker padding: junk bytes
+src/main/tu_462D0,coarse,462D0-4659C,46300-465CC,coarse,pad
+pad/main_8004599C,pad,4659C-465A0,465CC-465D0,split,linker padding: junk bytes
+src/main/tu_465A0,coarse,465A0-46B34,465D0-46B64,coarse,pad
+pad/main_80045F34,pad,46B34-46B40,46B64-46B70,split,linker padding: junk bytes
+src/main/tu_46B40,coarse,46B40-476D8,46B70-47708,coarse,pad
+pad/main_80046AD8,pad,476D8-476E0,47708-47710,split,linker padding: junk bytes
+src/main/tu_476E0,coarse,476E0-477BC,47710-477EC,coarse,pad
+pad/main_80046BBC,pad,477BC-477C0,477EC-477F0,split,linker padding: junk bytes
+src/main/tu_477C0,coarse,477C0-49624,477F0-49664,coarse,pad
+pad/main_80048A24,pad,49624-49630,49664-49670,split,linker padding: junk bytes
+src/main/tu_49630,coarse,49630-49FFC,49670-4A03C,coarse,pad
+pad/main_800493FC,pad,49FFC-4A000,4A03C-4A040,split,linker padding: junk bytes
+src/main/tu_4A000,coarse,4A000-4ACDC,4A040-4AD1C,coarse,pad
+pad/main_8004A0DC,pad,4ACDC-4ACE0,4AD1C-4AD20,split,linker padding: junk bytes
+src/main/tu_4ACE0,coarse,4ACE0-4B088,4AD20-4B0C8,coarse,pad
+pad/main_8004A488,pad,4B088-4B090,4B0C8-4B0D0,split,linker padding: junk bytes
+src/main/tu_4B090,coarse,4B090-4B21C,4B0D0-4B25C,coarse,pad
+pad/main_8004A61C,pad,4B21C-4B220,4B25C-4B260,split,linker padding: junk bytes
+src/main/tu_4B220,coarse,4B220-4B2E4,4B260-4B324,coarse,pad
+pad/main_8004A6E4,pad,4B2E4-4B2F0,4B324-4B330,split,linker padding: junk bytes
+src/main/tu_4B2F0,coarse,4B2F0-4B7C4,4B330-4B804,coarse,pad
+pad/main_8004ABC4,pad,4B7C4-4B7D0,4B804-4B810,split,linker padding: junk bytes
+src/main/tu_4B7D0,coarse,4B7D0-4BF64,4B810-4BFA4,coarse,pad
+pad/main_8004B364,pad,4BF64-4BF70,4BFA4-4BFB0,split,linker padding: junk bytes
+src/main/tu_4BF70,coarse,4BF70-4C054,4BFB0-4C094,coarse,pad
+pad/main_8004B454,pad,4C054-4C060,4C094-4C0A0,split,linker padding: junk bytes
+src/main/tu_4C060,coarse,4C060-4C62C,4C0A0-4C66C,coarse,pad
+pad/main_8004BA2C,pad,4C62C-4C630,4C66C-4C670,split,linker padding: junk bytes
+src/main/tu_4C630,coarse,4C630-4CD8C,4C670-4CDCC,coarse,pad
+pad/main_8004C18C,pad,4CD8C-4CD90,4CDCC-4CDD0,split,linker padding: junk bytes
+src/main/tu_4CD90,coarse,4CD90-4D0CC,4CDD0-4D10C,coarse,pad
+pad/main_8004C4CC,pad,4D0CC-4D0D0,4D10C-4D110,split,linker padding: junk bytes
+src/main/tu_4D0D0,coarse,4D0D0-4D364,4D110-4D3A4,coarse,pad
+pad/main_8004C764,pad,4D364-4D370,4D3A4-4D3B0,split,linker padding: junk bytes
+src/main/tu_4D370,coarse,4D370-4DF7C,4D3B0-4DFBC,coarse,pad
+pad/main_8004D37C,pad,4DF7C-4DF80,4DFBC-4DFC0,split,linker padding: junk bytes
+src/main/tu_4DF80,coarse,4DF80-4E3BC,4DFC0-4E3FC,coarse,pad
+pad/main_8004D7BC,pad,4E3BC-4E3C0,4E3FC-4E400,split,linker padding: junk bytes
+src/main/tu_4E3C0,coarse,4E3C0-4E764,4E400-4E7A4,coarse,pad
+pad/main_8004DB64,pad,4E764-4E770,4E7A4-4E7B0,split,linker padding: junk bytes
+src/main/tu_4E770,coarse,4E770-4E78C,4E7B0-4E7CC,coarse,pad
+pad/main_8004DB8C,pad,4E78C-4E790,4E7CC-4E7D0,split,linker padding: junk bytes
+src/main/tu_4E790,coarse,4E790-4E9B8,4E7D0-4E9F8,coarse,pad
+pad/main_8004DDB8,pad,4E9B8-4E9C0,4E9F8-4EA00,split,linker padding: junk bytes
+src/main/tu_4E9C0,coarse,4E9C0-4ECD4,4EA00-4ED14,coarse,pad
+pad/main_8004E0D4,pad,4ECD4-4ECE0,4ED14-4ED20,split,linker padding: junk bytes
+src/main/tu_4ECE0,coarse,4ECE0-4F098,4ED20-4F0D8,coarse,pad
+pad/main_8004E498,pad,4F098-4F0A0,4F0D8-4F0E0,split,linker padding: junk bytes
 rsp/rspboot,rsp,4F0A0-4F170,4F0E0-4F1B0,lib,RSP microcode text
 rsp/gspF3DEX2_NoN_fifo,rsp,4F170-50500,4F1B0-50540,lib,RSP microcode text
 rsp/n_aspMain,rsp,50500-51160,50540-511A0,lib,RSP microcode text
@@ -212,5 +391,333 @@ lib/gcc/src/_op_vnew,lib/gcc,64F20-64F3C,64FD0-64FEC,lib,
 pad/main_8006433C,pad,64F3C-64F40,64FEC-64FF0,split,linker padding: junk bytes
 lib/gcc/src/_op_vdel,lib/gcc,64F40-64F5C,64FF0-6500C,lib,
 pad/main_8006435C,pad,64F5C-64F60,6500C-65010,split,linker padding: junk bytes
-src/seg2_text,coarse,85BC0-EDC60,85CC0-EDE60,coarse,seg2 .text; to be cut into TUs
-src/seg3_text,coarse,F5430-1104D0,F5640-1106E0,coarse,seg3 .text; to be cut into TUs
+src/seg2/tu_85BC0,coarse,85BC0-86D18,85CC0-86E1C,coarse,pad
+pad/seg2_800BE938,pad,86D18-86D20,86E1C-86E20,split,linker padding: junk bytes
+src/seg2/tu_86D20,coarse,86D20-87EFC,86E20-87FFC,coarse,pad
+pad/seg2_800BFB1C,pad,87EFC-87F00,87FFC-88000,split,linker padding: junk bytes
+src/seg2/tu_87F00,coarse,87F00-87F5C,88000-8805C,coarse,pad
+pad/seg2_800BFB7C,pad,87F5C-87F60,8805C-88060,split,linker padding: junk bytes
+src/seg2/tu_87F60,coarse,87F60-88198,88060-88298,coarse,pad
+pad/seg2_800BFDB8,pad,88198-881A0,88298-882A0,split,linker padding: junk bytes
+src/seg2/tu_881A0,coarse,881A0-88324,882A0-88424,coarse,pad
+pad/seg2_800BFF44,pad,88324-88330,88424-88430,split,linker padding: junk bytes
+src/seg2/tu_88330,coarse,88330-885CC,88430-886FC,coarse,pad
+pad/seg2_800C01EC,pad,885CC-885D0,886FC-88700,split,linker padding: junk bytes
+src/seg2/tu_885D0,coarse,885D0-88A74,88700-88BA4,coarse,pad
+pad/seg2_800C0694,pad,88A74-88A80,88BA4-88BB0,split,linker padding: junk bytes
+src/seg2/tu_88A80,coarse,88A80-89A44,88BB0-89B7C,coarse,pad
+pad/seg2_800C1664,pad,89A44-89A50,89B7C-89B80,split,linker padding: junk bytes
+src/seg2/tu_89A50,coarse,89A50-89D74,89B80-89EA4,coarse,pad
+pad/seg2_800C1994,pad,89D74-89D80,89EA4-89EB0,split,linker padding: junk bytes
+src/seg2/tu_89D80,coarse,89D80-8A294,89EB0-8A3C4,coarse,pad
+pad/seg2_800C1EB4,pad,8A294-8A2A0,8A3C4-8A3D0,split,linker padding: junk bytes
+src/seg2/tu_8A2A0,coarse,8A2A0-8A71C,8A3D0-8A84C,coarse,pad
+pad/seg2_800C233C,pad,8A71C-8A720,8A84C-8A850,split,linker padding: junk bytes
+src/seg2/tu_8A720,coarse,8A720-8AB08,8A850-8AC38,coarse,pad
+pad/seg2_800C2728,pad,8AB08-8AB10,8AC38-8AC40,split,linker padding: junk bytes
+src/seg2/tu_8AB10,coarse,8AB10-8AF84,8AC40-8B0B4,coarse,pad
+pad/seg2_800C2BA4,pad,8AF84-8AF90,8B0B4-8B0C0,split,linker padding: junk bytes
+src/seg2/tu_8AF90,coarse,8AF90-8BA88,8B0C0-8BBB8,coarse,pad
+pad/seg2_800C36A8,pad,8BA88-8BA90,8BBB8-8BBC0,split,linker padding: junk bytes
+src/seg2/tu_8BA90,coarse,8BA90-8D9E8,8BBC0-8DB18,coarse,pad
+pad/seg2_800C5608,pad,8D9E8-8D9F0,8DB18-8DB20,split,linker padding: junk bytes
+src/seg2/tu_8D9F0,coarse,8D9F0-8E844,8DB20-8E974,coarse,pad
+pad/seg2_800C6464,pad,8E844-8E850,8E974-8E980,split,linker padding: junk bytes
+src/seg2/tu_8E850,coarse,8E850-8F074,8E980-8F1A4,coarse,pad
+pad/seg2_800C6C94,pad,8F074-8F080,8F1A4-8F1B0,split,linker padding: junk bytes
+src/seg2/tu_8F080,coarse,8F080-8F358,8F1B0-8F488,coarse,pad
+pad/seg2_800C6F78,pad,8F358-8F360,8F488-8F490,split,linker padding: junk bytes
+src/seg2/tu_8F360,coarse,8F360-8F7CC,8F490-8F8FC,coarse,pad
+pad/seg2_800C73EC,pad,8F7CC-8F7D0,8F8FC-8F900,split,linker padding: junk bytes
+src/seg2/tu_8F7D0,coarse,8F7D0-8FD94,8F900-8FEC4,coarse,pad
+pad/seg2_800C79B4,pad,8FD94-8FDA0,8FEC4-8FED0,split,linker padding: junk bytes
+src/seg2/tu_8FDA0,coarse,8FDA0-90C08,8FED0-90D38,coarse,pad
+pad/seg2_800C8828,pad,90C08-90C10,90D38-90D40,split,linker padding: junk bytes
+src/seg2/tu_90C10,coarse,90C10-92F6C,90D40-9309C,coarse,pad
+pad/seg2_800CAB8C,pad,92F6C-92F70,9309C-930A0,split,linker padding: junk bytes
+src/seg2/tu_92F70,coarse,92F70-932BC,930A0-933EC,coarse,pad
+pad/seg2_800CAEDC,pad,932BC-932C0,933EC-933F0,split,linker padding: junk bytes
+src/seg2/tu_932C0,coarse,932C0-9347C,933F0-935AC,coarse,pad
+pad/seg2_800CB09C,pad,9347C-93480,935AC-935B0,split,linker padding: junk bytes
+src/seg2/tu_93480,coarse,93480-93B5C,935B0-93C8C,coarse,pad
+pad/seg2_800CB77C,pad,93B5C-93B60,93C8C-93C90,split,linker padding: junk bytes
+src/seg2/tu_93B60,coarse,93B60-93D24,93C90-93E54,coarse,pad
+pad/seg2_800CB944,pad,93D24-93D30,93E54-93E60,split,linker padding: junk bytes
+src/seg2/tu_93D30,coarse,93D30-94384,93E60-944B4,coarse,pad
+pad/seg2_800CBFA4,pad,94384-94390,944B4-944C0,split,linker padding: junk bytes
+src/seg2/tu_94390,coarse,94390-94A9C,944C0-94BCC,coarse,pad
+pad/seg2_800CC6BC,pad,94A9C-94AA0,94BCC-94BD0,split,linker padding: junk bytes
+src/seg2/tu_94AA0,coarse,94AA0-96378,94BD0-964A8,coarse,pad
+pad/seg2_800CDF98,pad,96378-96380,964A8-964B0,split,linker padding: junk bytes
+src/seg2/tu_96380,coarse,96380-967E8,964B0-96918,coarse,pad
+pad/seg2_800CE408,pad,967E8-967F0,96918-96920,split,linker padding: junk bytes
+src/seg2/tu_967F0,coarse,967F0-96E94,96920-96FC4,coarse,pad
+pad/seg2_800CEAB4,pad,96E94-96EA0,96FC4-96FD0,split,linker padding: junk bytes
+src/seg2/tu_96EA0,coarse,96EA0-98084,96FD0-981B4,coarse,pad
+pad/seg2_800CFCA4,pad,98084-98090,981B4-981C0,split,linker padding: junk bytes
+src/seg2/tu_98090,coarse,98090-9843C,981C0-9856C,coarse,pad
+pad/seg2_800D005C,pad,9843C-98440,9856C-98570,split,linker padding: junk bytes
+src/seg2/tu_98440,coarse,98440-984B4,98570-985E4,coarse,pad
+pad/seg2_800D00D4,pad,984B4-984C0,985E4-985F0,split,linker padding: junk bytes
+src/seg2/tu_984C0,coarse,984C0-98F4C,985F0-9907C,coarse,pad
+pad/seg2_800D0B6C,pad,98F4C-98F50,9907C-99080,split,linker padding: junk bytes
+src/seg2/tu_98F50,coarse,98F50-9BBC8,99080-9BCF8,coarse,pad
+pad/seg2_800D37E8,pad,9BBC8-9BBD0,9BCF8-9BD00,split,linker padding: junk bytes
+src/seg2/tu_9BBD0,coarse,9BBD0-9C46C,9BD00-9C59C,coarse,pad
+pad/seg2_800D408C,pad,9C46C-9C470,9C59C-9C5A0,split,linker padding: junk bytes
+src/seg2/tu_9C470,coarse,9C470-9CA64,9C5A0-9CB94,coarse,pad
+pad/seg2_800D4684,pad,9CA64-9CA70,9CB94-9CBA0,split,linker padding: junk bytes
+src/seg2/tu_9CA70,coarse,9CA70-9CD1C,9CBA0-9CE4C,coarse,pad
+pad/seg2_800D493C,pad,9CD1C-9CD20,9CE4C-9CE50,split,linker padding: junk bytes
+src/seg2/tu_9CD20,coarse,9CD20-9D0A4,9CE50-9D1D4,coarse,pad
+pad/seg2_800D4CC4,pad,9D0A4-9D0B0,9D1D4-9D1E0,split,linker padding: junk bytes
+src/seg2/tu_9D0B0,coarse,9D0B0-9E2A8,9D1E0-9E3D8,coarse,pad
+pad/seg2_800D5EC8,pad,9E2A8-9E2B0,9E3D8-9E3E0,split,linker padding: junk bytes
+src/seg2/tu_9E2B0,coarse,9E2B0-9F5B4,9E3E0-9F6E4,coarse,pad
+pad/seg2_800D71D4,pad,9F5B4-9F5C0,9F6E4-9F6F0,split,linker padding: junk bytes
+src/seg2/tu_9F5C0,coarse,9F5C0-9F7B4,9F6F0-9F8E4,coarse,pad
+pad/seg2_800D73D4,pad,9F7B4-9F7C0,9F8E4-9F8F0,split,linker padding: junk bytes
+src/seg2/tu_9F7C0,coarse,9F7C0-9FD9C,9F8F0-9FECC,coarse,pad
+pad/seg2_800D79BC,pad,9FD9C-9FDA0,9FECC-9FED0,split,linker padding: junk bytes
+src/seg2/tu_9FDA0,coarse,9FDA0-A1D64,9FED0-A1E94,coarse,pad
+pad/seg2_800D9984,pad,A1D64-A1D70,A1E94-A1EA0,split,linker padding: junk bytes
+src/seg2/tu_A1D70,coarse,A1D70-A246C,A1EA0-A259C,coarse,pad
+pad/seg2_800DA08C,pad,A246C-A2470,A259C-A25A0,split,linker padding: junk bytes
+src/seg2/tu_A2470,coarse,A2470-A2C64,A25A0-A2D94,coarse,pad
+pad/seg2_800DA884,pad,A2C64-A2C70,A2D94-A2DA0,split,linker padding: junk bytes
+src/seg2/tu_A2C70,coarse,A2C70-A80A4,A2DA0-A8288,coarse,pad
+pad/seg2_800DFCC4,pad,A80A4-A80B0,A8288-A8290,split,linker padding: junk bytes
+src/seg2/tu_A80B0,coarse,A80B0-AC36C,A8290-AC54C,coarse,pad
+pad/seg2_800E3F8C,pad,AC36C-AC370,AC54C-AC550,split,linker padding: junk bytes
+src/seg2/tu_AC370,coarse,AC370-AC438,AC550-AC618,coarse,pad
+pad/seg2_800E4058,pad,AC438-AC440,AC618-AC620,split,linker padding: junk bytes
+src/seg2/tu_AC440,coarse,AC440-AEDD4,AC620-AEFD8,coarse,pad
+pad/seg2_800E69F4,pad,AEDD4-AEDE0,AEFD8-AEFE0,split,linker padding: junk bytes
+src/seg2/tu_AEDE0,coarse,AEDE0-AFA24,AEFE0-AFC24,coarse,pad
+pad/seg2_800E7644,pad,AFA24-AFA30,AFC24-AFC30,split,linker padding: junk bytes
+src/seg2/tu_AFA30,coarse,AFA30-B00D4,AFC30-B02D4,coarse,pad
+pad/seg2_800E7CF4,pad,B00D4-B00E0,B02D4-B02E0,split,linker padding: junk bytes
+src/seg2/tu_B00E0,coarse,B00E0-B1674,B02E0-B1874,coarse,pad
+pad/seg2_800E9294,pad,B1674-B1680,B1874-B1880,split,linker padding: junk bytes
+src/seg2/tu_B1680,coarse,B1680-B2214,B1880-B2414,coarse,pad
+pad/seg2_800E9E34,pad,B2214-B2220,B2414-B2420,split,linker padding: junk bytes
+src/seg2/tu_B2220,coarse,B2220-B31C4,B2420-B33C4,coarse,pad
+pad/seg2_800EADE4,pad,B31C4-B31D0,B33C4-B33D0,split,linker padding: junk bytes
+src/seg2/tu_B31D0,coarse,B31D0-B3764,B33D0-B3964,coarse,pad
+pad/seg2_800EB384,pad,B3764-B3770,B3964-B3970,split,linker padding: junk bytes
+src/seg2/tu_B3770,coarse,B3770-B38B8,B3970-B3AB8,coarse,pad
+pad/seg2_800EB4D8,pad,B38B8-B38C0,B3AB8-B3AC0,split,linker padding: junk bytes
+src/seg2/tu_B38C0,coarse,B38C0-B48C4,B3AC0-B4AC4,coarse,pad
+pad/seg2_800EC4E4,pad,B48C4-B48D0,B4AC4-B4AD0,split,linker padding: junk bytes
+src/seg2/tu_B48D0,coarse,B48D0-B491C,B4AD0-B4B1C,coarse,pad
+pad/seg2_800EC53C,pad,B491C-B4920,B4B1C-B4B20,split,linker padding: junk bytes
+src/seg2/tu_B4920,coarse,B4920-B78E8,B4B20-B7AE8,coarse,pad
+pad/seg2_800EF508,pad,B78E8-B78F0,B7AE8-B7AF0,split,linker padding: junk bytes
+src/seg2/tu_B78F0,coarse,B78F0-BA01C,B7AF0-BA21C,coarse,pad
+pad/seg2_800F1C3C,pad,BA01C-BA020,BA21C-BA220,split,linker padding: junk bytes
+src/seg2/tu_BA020,coarse,BA020-BA37C,BA220-BA57C,coarse,pad
+pad/seg2_800F1F9C,pad,BA37C-BA380,BA57C-BA580,split,linker padding: junk bytes
+src/seg2/tu_BA380,coarse,BA380-BCA98,BA580-BCC98,coarse,pad
+pad/seg2_800F46B8,pad,BCA98-BCAA0,BCC98-BCCA0,split,linker padding: junk bytes
+src/seg2/tu_BCAA0,coarse,BCAA0-BCF98,BCCA0-BD198,coarse,pad
+pad/seg2_800F4BB8,pad,BCF98-BCFA0,BD198-BD1A0,split,linker padding: junk bytes
+src/seg2/tu_BCFA0,coarse,BCFA0-BD778,BD1A0-BD978,coarse,pad
+pad/seg2_800F5398,pad,BD778-BD780,BD978-BD980,split,linker padding: junk bytes
+src/seg2/tu_BD780,coarse,BD780-BD99C,BD980-BDB9C,coarse,pad
+pad/seg2_800F55BC,pad,BD99C-BD9A0,BDB9C-BDBA0,split,linker padding: junk bytes
+src/seg2/tu_BD9A0,coarse,BD9A0-BFF48,BDBA0-C0148,coarse,pad
+pad/seg2_800F7B68,pad,BFF48-BFF50,C0148-C0150,split,linker padding: junk bytes
+src/seg2/tu_BFF50,coarse,BFF50-C2E48,C0150-C3048,coarse,pad
+pad/seg2_800FAA68,pad,C2E48-C2E50,C3048-C3050,split,linker padding: junk bytes
+src/seg2/tu_C2E50,coarse,C2E50-C2EFC,C3050-C30FC,coarse,pad
+pad/seg2_800FAB1C,pad,C2EFC-C2F00,C30FC-C3100,split,linker padding: junk bytes
+src/seg2/tu_C2F00,coarse,C2F00-CA334,C3100-CA534,coarse,pad
+pad/seg2_80101F54,pad,CA334-CA340,CA534-CA540,split,linker padding: junk bytes
+src/seg2/tu_CA340,coarse,CA340-CA7AC,CA540-CA9AC,coarse,pad
+pad/seg2_801023CC,pad,CA7AC-CA7B0,CA9AC-CA9B0,split,linker padding: junk bytes
+src/seg2/tu_CA7B0,coarse,CA7B0-CA85C,CA9B0-CAA5C,coarse,pad
+pad/seg2_8010247C,pad,CA85C-CA860,CAA5C-CAA60,split,linker padding: junk bytes
+src/seg2/tu_CA860,coarse,CA860-CFE14,CAA60-D0014,coarse,pad
+pad/seg2_80107A34,pad,CFE14-CFE20,D0014-D0020,split,linker padding: junk bytes
+src/seg2/tu_CFE20,coarse,CFE20-D0198,D0020-D0398,coarse,pad
+pad/seg2_80107DB8,pad,D0198-D01A0,D0398-D03A0,split,linker padding: junk bytes
+src/seg2/tu_D01A0,coarse,D01A0-D024C,D03A0-D044C,coarse,pad
+pad/seg2_80107E6C,pad,D024C-D0250,D044C-D0450,split,linker padding: junk bytes
+src/seg2/tu_D0250,coarse,D0250-D03EC,D0450-D05EC,coarse,pad
+pad/seg2_8010800C,pad,D03EC-D03F0,D05EC-D05F0,split,linker padding: junk bytes
+src/seg2/tu_D03F0,coarse,D03F0-D049C,D05F0-D069C,coarse,pad
+pad/seg2_801080BC,pad,D049C-D04A0,D069C-D06A0,split,linker padding: junk bytes
+src/seg2/tu_D04A0,coarse,D04A0-D0704,D06A0-D0904,coarse,pad
+pad/seg2_80108324,pad,D0704-D0710,D0904-D0910,split,linker padding: junk bytes
+src/seg2/tu_D0710,coarse,D0710-D07A8,D0910-D09A8,coarse,pad
+pad/seg2_801083C8,pad,D07A8-D07B0,D09A8-D09B0,split,linker padding: junk bytes
+src/seg2/tu_D07B0,coarse,D07B0-D09FC,D09B0-D0BFC,coarse,pad
+pad/seg2_8010861C,pad,D09FC-D0A00,D0BFC-D0C00,split,linker padding: junk bytes
+src/seg2/tu_D0A00,coarse,D0A00-D0BE8,D0C00-D0DE8,coarse,pad
+pad/seg2_80108808,pad,D0BE8-D0BF0,D0DE8-D0DF0,split,linker padding: junk bytes
+src/seg2/tu_D0BF0,coarse,D0BF0-D1838,D0DF0-D1A38,coarse,pad
+pad/seg2_80109458,pad,D1838-D1840,D1A38-D1A40,split,linker padding: junk bytes
+src/seg2/tu_D1840,coarse,D1840-D5368,D1A40-D5568,coarse,pad
+pad/seg2_8010CF88,pad,D5368-D5370,D5568-D5570,split,linker padding: junk bytes
+src/seg2/tu_D5370,coarse,D5370-D565C,D5570-D585C,coarse,pad
+pad/seg2_8010D27C,pad,D565C-D5660,D585C-D5860,split,linker padding: junk bytes
+src/seg2/tu_D5660,coarse,D5660-D5C88,D5860-D5E88,coarse,pad
+pad/seg2_8010D8A8,pad,D5C88-D5C90,D5E88-D5E90,split,linker padding: junk bytes
+src/seg2/tu_D5C90,coarse,D5C90-D5CF4,D5E90-D5EF4,coarse,pad
+pad/seg2_8010D914,pad,D5CF4-D5D00,D5EF4-D5F00,split,linker padding: junk bytes
+src/seg2/tu_D5D00,coarse,D5D00-D5D6C,D5F00-D5F6C,coarse,pad
+pad/seg2_8010D98C,pad,D5D6C-D5D70,D5F6C-D5F70,split,linker padding: junk bytes
+src/seg2/tu_D5D70,coarse,D5D70-D6588,D5F70-D6788,coarse,pad
+pad/seg2_8010E1A8,pad,D6588-D6590,D6788-D6790,split,linker padding: junk bytes
+src/seg2/tu_D6590,coarse,D6590-D667C,D6790-D687C,coarse,pad
+pad/seg2_8010E29C,pad,D667C-D6680,D687C-D6880,split,linker padding: junk bytes
+src/seg2/tu_D6680,coarse,D6680-D67A4,D6880-D69A4,coarse,pad
+pad/seg2_8010E3C4,pad,D67A4-D67B0,D69A4-D69B0,split,linker padding: junk bytes
+src/seg2/tu_D67B0,coarse,D67B0-D6F44,D69B0-D7144,coarse,pad
+pad/seg2_8010EB64,pad,D6F44-D6F50,D7144-D7150,split,linker padding: junk bytes
+src/seg2/tu_D6F50,coarse,D6F50-D719C,D7150-D739C,coarse,pad
+pad/seg2_8010EDBC,pad,D719C-D71A0,D739C-D73A0,split,linker padding: junk bytes
+src/seg2/tu_D71A0,coarse,D71A0-D7A68,D73A0-D7C68,coarse,pad
+pad/seg2_8010F688,pad,D7A68-D7A70,D7C68-D7C70,split,linker padding: junk bytes
+src/seg2/tu_D7A70,coarse,D7A70-D9018,D7C70-D9218,coarse,pad
+pad/seg2_80110C38,pad,D9018-D9020,D9218-D9220,split,linker padding: junk bytes
+src/seg2/tu_D9020,coarse,D9020-D9664,D9220-D9864,coarse,pad
+pad/seg2_80111284,pad,D9664-D9670,D9864-D9870,split,linker padding: junk bytes
+src/seg2/tu_D9670,coarse,D9670-D980C,D9870-D9A0C,coarse,pad
+pad/seg2_8011142C,pad,D980C-D9810,D9A0C-D9A10,split,linker padding: junk bytes
+src/seg2/tu_D9810,coarse,D9810-D991C,D9A10-D9B1C,coarse,pad
+pad/seg2_8011153C,pad,D991C-D9920,D9B1C-D9B20,split,linker padding: junk bytes
+src/seg2/tu_D9920,coarse,D9920-DB5A8,D9B20-DB7A8,coarse,pad
+pad/seg2_801131C8,pad,DB5A8-DB5B0,DB7A8-DB7B0,split,linker padding: junk bytes
+src/seg2/tu_DB5B0,coarse,DB5B0-DBD9C,DB7B0-DBF9C,coarse,pad
+pad/seg2_801139BC,pad,DBD9C-DBDA0,DBF9C-DBFA0,split,linker padding: junk bytes
+src/seg2/tu_DBDA0,coarse,DBDA0-DBE14,DBFA0-DC014,coarse,pad
+pad/seg2_80113A34,pad,DBE14-DBE20,DC014-DC020,split,linker padding: junk bytes
+src/seg2/tu_DBE20,coarse,DBE20-DDE24,DC020-DE024,coarse,pad
+pad/seg2_80115A44,pad,DDE24-DDE30,DE024-DE030,split,linker padding: junk bytes
+src/seg2/tu_DDE30,coarse,DDE30-DDF58,DE030-DE158,coarse,pad
+pad/seg2_80115B78,pad,DDF58-DDF60,DE158-DE160,split,linker padding: junk bytes
+src/seg2/tu_DDF60,coarse,DDF60-DE738,DE160-DE938,coarse,pad
+pad/seg2_80116358,pad,DE738-DE740,DE938-DE940,split,linker padding: junk bytes
+src/seg2/tu_DE740,coarse,DE740-DE8B4,DE940-DEAB4,coarse,pad
+pad/seg2_801164D4,pad,DE8B4-DE8C0,DEAB4-DEAC0,split,linker padding: junk bytes
+src/seg2/tu_DE8C0,coarse,DE8C0-DE958,DEAC0-DEB58,coarse,pad
+pad/seg2_80116578,pad,DE958-DE960,DEB58-DEB60,split,linker padding: junk bytes
+src/seg2/tu_DE960,coarse,DE960-DFF08,DEB60-E0108,coarse,pad
+pad/seg2_80117B28,pad,DFF08-DFF10,E0108-E0110,split,linker padding: junk bytes
+src/seg2/tu_DFF10,coarse,DFF10-E0074,E0110-E0274,coarse,pad
+pad/seg2_80117C94,pad,E0074-E0080,E0274-E0280,split,linker padding: junk bytes
+src/seg2/tu_E0080,coarse,E0080-E0238,E0280-E0438,coarse,pad
+pad/seg2_80117E58,pad,E0238-E0240,E0438-E0440,split,linker padding: junk bytes
+src/seg2/tu_E0240,coarse,E0240-E145C,E0440-E165C,coarse,pad
+pad/seg2_8011907C,pad,E145C-E1460,E165C-E1660,split,linker padding: junk bytes
+src/seg2/tu_E1460,coarse,E1460-E180C,E1660-E1A0C,coarse,pad
+pad/seg2_8011942C,pad,E180C-E1810,E1A0C-E1A10,split,linker padding: junk bytes
+src/seg2/tu_E1810,coarse,E1810-E2428,E1A10-E2628,coarse,pad
+pad/seg2_8011A048,pad,E2428-E2430,E2628-E2630,split,linker padding: junk bytes
+src/seg2/tu_E2430,coarse,E2430-E27D8,E2630-E29D8,coarse,pad
+pad/seg2_8011A3F8,pad,E27D8-E27E0,E29D8-E29E0,split,linker padding: junk bytes
+src/seg2/tu_E27E0,coarse,E27E0-E3238,E29E0-E3438,coarse,pad
+pad/seg2_8011AE58,pad,E3238-E3240,E3438-E3440,split,linker padding: junk bytes
+src/seg2/tu_E3240,coarse,E3240-E337C,E3440-E357C,coarse,pad
+pad/seg2_8011AF9C,pad,E337C-E3380,E357C-E3580,split,linker padding: junk bytes
+src/seg2/tu_E3380,coarse,E3380-E33CC,E3580-E35CC,coarse,pad
+pad/seg2_8011AFEC,pad,E33CC-E33D0,E35CC-E35D0,split,linker padding: junk bytes
+src/seg2/tu_E33D0,coarse,E33D0-E3444,E35D0-E3644,coarse,pad
+pad/seg2_8011B064,pad,E3444-E3450,E3644-E3650,split,linker padding: junk bytes
+src/seg2/tu_E3450,coarse,E3450-E448C,E3650-E468C,coarse,pad
+pad/seg2_8011C0AC,pad,E448C-E4490,E468C-E4690,split,linker padding: junk bytes
+src/seg2/tu_E4490,coarse,E4490-E44F8,E4690-E46F8,coarse,pad
+pad/seg2_8011C118,pad,E44F8-E4500,E46F8-E4700,split,linker padding: junk bytes
+src/seg2/tu_E4500,coarse,E4500-E455C,E4700-E475C,coarse,pad
+pad/seg2_8011C17C,pad,E455C-E4560,E475C-E4760,split,linker padding: junk bytes
+src/seg2/tu_E4560,coarse,E4560-E4624,E4760-E4824,coarse,pad
+pad/seg2_8011C244,pad,E4624-E4630,E4824-E4830,split,linker padding: junk bytes
+src/seg2/tu_E4630,coarse,E4630-E470C,E4830-E490C,coarse,pad
+pad/seg2_8011C32C,pad,E470C-E4710,E490C-E4910,split,linker padding: junk bytes
+src/seg2/tu_E4710,coarse,E4710-E47CC,E4910-E49CC,coarse,pad
+pad/seg2_8011C3EC,pad,E47CC-E47D0,E49CC-E49D0,split,linker padding: junk bytes
+src/seg2/tu_E47D0,coarse,E47D0-E4DA4,E49D0-E4FA4,coarse,pad
+pad/seg2_8011C9C4,pad,E4DA4-E4DB0,E4FA4-E4FB0,split,linker padding: junk bytes
+src/seg2/tu_E4DB0,coarse,E4DB0-E4F74,E4FB0-E5174,coarse,pad
+pad/seg2_8011CB94,pad,E4F74-E4F80,E5174-E5180,split,linker padding: junk bytes
+src/seg2/tu_E4F80,coarse,E4F80-E50BC,E5180-E52BC,coarse,pad
+pad/seg2_8011CCDC,pad,E50BC-E50C0,E52BC-E52C0,split,linker padding: junk bytes
+src/seg2/tu_E50C0,coarse,E50C0-E5924,E52C0-E5B24,coarse,pad
+pad/seg2_8011D544,pad,E5924-E5930,E5B24-E5B30,split,linker padding: junk bytes
+src/seg2/tu_E5930,coarse,E5930-E5AA8,E5B30-E5CA8,coarse,pad
+pad/seg2_8011D6C8,pad,E5AA8-E5AB0,E5CA8-E5CB0,split,linker padding: junk bytes
+src/seg2/tu_E5AB0,coarse,E5AB0-E7548,E5CB0-E7748,coarse,pad
+pad/seg2_8011F168,pad,E7548-E7550,E7748-E7750,split,linker padding: junk bytes
+src/seg2/tu_E7550,coarse,E7550-E8FC8,E7750-E91C8,coarse,pad
+pad/seg2_80120BE8,pad,E8FC8-E8FD0,E91C8-E91D0,split,linker padding: junk bytes
+src/seg2/tu_E8FD0,coarse,E8FD0-E99C8,E91D0-E9BC8,coarse,pad
+pad/seg2_801215E8,pad,E99C8-E99D0,E9BC8-E9BD0,split,linker padding: junk bytes
+src/seg2/tu_E99D0,coarse,E99D0-E9AD4,E9BD0-E9CD4,coarse,pad
+pad/seg2_801216F4,pad,E9AD4-E9AE0,E9CD4-E9CE0,split,linker padding: junk bytes
+src/seg2/tu_E9AE0,coarse,E9AE0-EA5C8,E9CE0-EA7C8,coarse,pad
+pad/seg2_801221E8,pad,EA5C8-EA5D0,EA7C8-EA7D0,split,linker padding: junk bytes
+src/seg2/tu_EA5D0,coarse,EA5D0-EAD44,EA7D0-EAF44,coarse,pad
+pad/seg2_80122964,pad,EAD44-EAD50,EAF44-EAF50,split,linker padding: junk bytes
+src/seg2/tu_EAD50,coarse,EAD50-ED55C,EAF50-ED75C,coarse,pad
+pad/seg2_8012517C,pad,ED55C-ED560,ED75C-ED760,split,linker padding: junk bytes
+src/seg2/tu_ED560,coarse,ED560-ED9EC,ED760-EDBEC,coarse,pad
+pad/seg2_8012560C,pad,ED9EC-ED9F0,EDBEC-EDBF0,split,linker padding: junk bytes
+src/seg2/tu_ED9F0,coarse,ED9F0-EDB04,EDBF0-EDD04,coarse,pad
+pad/seg2_80125724,pad,EDB04-EDB10,EDD04-EDD10,split,linker padding: junk bytes
+src/seg2/tu_EDB10,coarse,EDB10-EDC58,EDD10-EDE58,coarse,pad
+pad/seg2_80125878,pad,EDC58-EDC60,EDE58-EDE60,split,linker padding: junk bytes
+src/seg3/tu_F5430,coarse,F5430-F5C78,F5640-F5E88,coarse,pad
+pad/seg3_8012D948,pad,F5C78-F5C80,F5E88-F5E90,split,linker padding: junk bytes
+src/seg3/tu_F5C80,coarse,F5C80-F97F8,F5E90-F9A08,coarse,pad
+pad/seg3_801314C8,pad,F97F8-F9800,F9A08-F9A10,split,linker padding: junk bytes
+src/seg3/tu_F9800,coarse,F9800-FA218,F9A10-FA428,coarse,pad
+pad/seg3_80131EE8,pad,FA218-FA220,FA428-FA430,split,linker padding: junk bytes
+src/seg3/tu_FA220,coarse,FA220-FA858,FA430-FAA68,coarse,pad
+pad/seg3_80132528,pad,FA858-FA860,FAA68-FAA70,split,linker padding: junk bytes
+src/seg3/tu_FA860,coarse,FA860-FB4A8,FAA70-FB6B8,coarse,pad
+pad/seg3_80133178,pad,FB4A8-FB4B0,FB6B8-FB6C0,split,linker padding: junk bytes
+src/seg3/tu_FB4B0,coarse,FB4B0-FB9A8,FB6C0-FBBB8,coarse,pad
+pad/seg3_80133678,pad,FB9A8-FB9B0,FBBB8-FBBC0,split,linker padding: junk bytes
+src/seg3/tu_FB9B0,coarse,FB9B0-FBD08,FBBC0-FBF18,coarse,pad
+pad/seg3_801339D8,pad,FBD08-FBD10,FBF18-FBF20,split,linker padding: junk bytes
+src/seg3/tu_FBD10,coarse,FBD10-FC10C,FBF20-FC31C,coarse,pad
+pad/seg3_80133DDC,pad,FC10C-FC110,FC31C-FC320,split,linker padding: junk bytes
+src/seg3/tu_FC110,coarse,FC110-FC4F4,FC320-FC704,coarse,pad
+pad/seg3_801341C4,pad,FC4F4-FC500,FC704-FC710,split,linker padding: junk bytes
+src/seg3/tu_FC500,coarse,FC500-FC9FC,FC710-FCC0C,coarse,pad
+pad/seg3_801346CC,pad,FC9FC-FCA00,FCC0C-FCC10,split,linker padding: junk bytes
+src/seg3/tu_FCA00,coarse,FCA00-FD09C,FCC10-FD2AC,coarse,pad
+pad/seg3_80134D6C,pad,FD09C-FD0A0,FD2AC-FD2B0,split,linker padding: junk bytes
+src/seg3/tu_FD0A0,coarse,FD0A0-FE004,FD2B0-FE214,coarse,pad
+pad/seg3_80135CD4,pad,FE004-FE010,FE214-FE220,split,linker padding: junk bytes
+src/seg3/tu_FE010,coarse,FE010-FE468,FE220-FE678,coarse,pad
+pad/seg3_80136138,pad,FE468-FE470,FE678-FE680,split,linker padding: junk bytes
+src/seg3/tu_FE470,coarse,FE470-FE878,FE680-FEA88,coarse,pad
+pad/seg3_80136548,pad,FE878-FE880,FEA88-FEA90,split,linker padding: junk bytes
+src/seg3/tu_FE880,coarse,FE880-FF428,FEA90-FF638,coarse,pad
+pad/seg3_801370F8,pad,FF428-FF430,FF638-FF640,split,linker padding: junk bytes
+src/seg3/tu_FF430,coarse,FF430-FF908,FF640-FFB18,coarse,pad
+pad/seg3_801375D8,pad,FF908-FF910,FFB18-FFB20,split,linker padding: junk bytes
+src/seg3/tu_FF910,coarse,FF910-102104,FFB20-102314,coarse,pad
+pad/seg3_80139DD4,pad,102104-102110,102314-102320,split,linker padding: junk bytes
+src/seg3/tu_102110,coarse,102110-103CA8,102320-103EB8,coarse,pad
+pad/seg3_8013B978,pad,103CA8-103CB0,103EB8-103EC0,split,linker padding: junk bytes
+src/seg3/tu_103CB0,coarse,103CB0-1049A8,103EC0-104BB8,coarse,pad
+pad/seg3_8013C678,pad,1049A8-1049B0,104BB8-104BC0,split,linker padding: junk bytes
+src/seg3/tu_1049B0,coarse,1049B0-107564,104BC0-107774,coarse,pad
+pad/seg3_8013F234,pad,107564-107570,107774-107780,split,linker padding: junk bytes
+src/seg3/tu_107570,coarse,107570-1077AC,107780-1079BC,coarse,pad
+pad/seg3_8013F47C,pad,1077AC-1077B0,1079BC-1079C0,split,linker padding: junk bytes
+src/seg3/tu_1077B0,coarse,1077B0-108204,1079C0-108414,coarse,pad
+pad/seg3_8013FED4,pad,108204-108210,108414-108420,split,linker padding: junk bytes
+src/seg3/tu_108210,coarse,108210-10857C,108420-10878C,coarse,pad
+pad/seg3_8014024C,pad,10857C-108580,10878C-108790,split,linker padding: junk bytes
+src/seg3/tu_108580,coarse,108580-108958,108790-108B68,coarse,pad
+pad/seg3_80140628,pad,108958-108960,108B68-108B70,split,linker padding: junk bytes
+src/seg3/tu_108960,coarse,108960-10B1A4,108B70-10B3B4,coarse,pad
+pad/seg3_80142E74,pad,10B1A4-10B1B0,10B3B4-10B3C0,split,linker padding: junk bytes
+src/seg3/tu_10B1B0,coarse,10B1B0-110158,10B3C0-110368,coarse,pad
+pad/seg3_80147E28,pad,110158-110160,110368-110370,split,linker padding: junk bytes
+src/seg3/tu_110160,coarse,110160-1104CC,110370-1106DC,coarse,pad
+pad/seg3_8014819C,pad,1104CC-1104D0,1106DC-1106E0,split,linker padding: junk bytes
