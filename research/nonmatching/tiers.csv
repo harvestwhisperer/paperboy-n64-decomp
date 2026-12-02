@@ -20,7 +20,7 @@ func_8003CF70,src/main/tu_3D640,1,maxVol/sumVol/sumPan initialised from the zero
 func_8003FE8C,src/main/tu_40790,1,the stack argument is stored before the effect number is loaded into $a0
 func_8004DDC0,src/main/tu_4E9C0,1,one switch case constant in $a3 instead of $v0
 func_8004E250,src/main/tu_4EE50,1,the count is copied to $s1 two instructions later
-func_8001A008,src/main/tu_1AA60,2,"passes an argument to GolRenderDevice::vfunc66/67 (none in the ROM: header signature); size in s4, not s5"
+func_8001A008,src/main/tu_1AA60,1,"size and the col * maxH induction variable swap s4/s5"
 func_8001A470,src/main/tu_1AA60,1,register allocation of the loop counters
 _._12Unk_80002AC8,src/main/tu_2EBF0,2,"calls the implicit Unk_80024F30 destructor, not the seg2 base's func_8012118C (base class not modelled)"
 __12Unk_80002AC8,src/main/tu_2EBF0,2,"calls GolNameTable's constructor, not the seg2 base's func_801211D4 (base class not modelled)"

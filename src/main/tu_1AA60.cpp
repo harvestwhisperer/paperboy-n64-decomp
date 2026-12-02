@@ -40,7 +40,7 @@ void TiledSurface::vfunc5() {
 // Cuts the image into tiles within the device's size limits for this bit depth, then sets the
 // tiles up.
 #ifdef NON_MATCHING
-void TiledSurface::func_8001A008() {  // differs: an argument for GolRenderDevice::vfunc66/67 (no parameter in the ROM); size in s4, not s5
+void TiledSurface::func_8001A008() {  // differs: size and the col * maxH induction variable swap s4/s5
     u32 minW;
     u32 minH;
     u32 maxH;
@@ -73,9 +73,10 @@ void TiledSurface::func_8001A008() {  // differs: an argument for GolRenderDevic
             colCount = (totalHeight - 1) / size + 1;
         }
     } else if (!pow2) {
-        size = totalWidth;
-        if (totalHeight < size) {
+        if (totalHeight < totalWidth) {
             size = totalHeight;
+        } else {
+            size = totalWidth;
         }
         size = func_8001AE20(size);
         if (size < minH) {
@@ -90,9 +91,9 @@ void TiledSurface::func_8001A008() {  // differs: an argument for GolRenderDevic
     u32 x = 0;
     vfunc1();
     vfunc2();
-    u32 xEnd = 0;
+    u32 row = 0;
     vfunc3();
-    for (u32 row = 0; row < rowCount; row++) {
+    for (; row < rowCount; row++) {
         u32 w;
         if (square) {
             if (pow2) {
@@ -100,19 +101,17 @@ void TiledSurface::func_8001A008() {  // differs: an argument for GolRenderDevic
             } else {
                 w = size;
             }
-        } else if (!pow2) {
+        } else if (pow2 == 0) {
             w = size;
+        } else if (row == rowCount - 1) {
+            w = totalWidth - row * maxW;
         } else {
             w = maxW;
-            if (row == rowCount - 1) {
-                w = totalWidth - xEnd;
-            }
         }
         if (w < minW) {
             w = minW;
         }
         u32 y = 0;
-        u32 yEnd = 0;
         u32 col;
         u32 h;
         for (col = 0; col < colCount; col++) {
@@ -125,7 +124,7 @@ void TiledSurface::func_8001A008() {  // differs: an argument for GolRenderDevic
             } else if (!pow2) {
                 h = size;
             } else if (col == colCount - 1) {
-                h = totalHeight - yEnd;
+                h = totalHeight - col * maxH;
             } else {
                 h = maxH;
             }
@@ -150,10 +149,8 @@ void TiledSurface::func_8001A008() {  // differs: an argument for GolRenderDevic
             if (row == 0) {
                 tileHeights[col] = h;
             }
-            yEnd += maxH;
         }
         x += w;
-        xEnd += maxW;
     }
     func_8001AC14();
     flags |= 0x281;
