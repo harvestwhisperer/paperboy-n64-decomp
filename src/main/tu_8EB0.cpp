@@ -95,13 +95,13 @@ void GameSubContext::func_8000843C() {
     }
     func_80008B88();
     func_80008938();
-    func_800CE944(unkA8->unk90);
-    Unk_801274A0* d = D_801274A0;
-    func_800CE8AC(d, 0);
-    func_800CE410(d);
-    func_800CE81C(d, 0);
-    func_800CE8E0(d, "PLAYER");
-    func_800CEA3C(d, 0, -1);
+    unkA8->unk90.func_800CE944();
+    Unk_800CE964* d = D_801274A0;
+    d->func_800CE8AC(0);
+    d->func_800CE410();
+    d->func_800CE81C(0);
+    d->func_800CE8E0("PLAYER");
+    d->func_800CEA3C(0, -1);
     d->unk1E = 0x2D;
     d->unk1D = 0x32;
     func_800DA3E8(D_80127950);

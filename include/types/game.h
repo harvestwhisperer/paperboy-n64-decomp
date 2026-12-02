@@ -6,6 +6,7 @@
 #include "types/unk_80000680.h"
 #include "types/unk_8004a6ac.h"
 #include "types/unk_800CB950.h"
+#include "types/unk_800CE964.h"
 
 class Unk_80000B78;
 class Unk_80000830;
@@ -53,17 +54,6 @@ class Unk_800CAFA0 {
     s32 func_800CB080(s32 bit) asm("func_800CB080");
 };
 SIZE_ASSERT(Unk_800CAFA0, 0x144);
-
-class Unk_800CE964 {
-  public:
-    /* 0x00 */ u8 pad0[0x20];
-    /* 0x20 */ u32 unk20[0x1C];
-    /* 0x90 */ u8 unk90[0x30];
-
-    Unk_800CE964();
-    ~Unk_800CE964();
-};
-SIZE_ASSERT(Unk_800CE964, 0xC0);
 
 class Unk_800E84B4 {
   public:
@@ -131,15 +121,6 @@ class Unk_800E3F40 {
     void func_800E3BCC(s32) asm("func_800E3BCC");
 };
 
-// The object at D_801274A0 (paperboy-n64 `ObjF`); full size unknown.
-struct Unk_801274A0 {
-    /* 0x00 */ u8 pad0[0x1];
-    /* 0x01 */ u8 musicVolume; // 0..150
-    /* 0x02 */ u8 pad2[0x1B];
-    /* 0x1D */ u8 unk1D;
-    /* 0x1E */ u8 unk1E;
-};
-
 // The object at D_80128620.
 struct Unk_80128620 {
     /* 0x000 */ u8 pad0[0x240];
@@ -148,6 +129,11 @@ struct Unk_80128620 {
     /* 0x248 */ u32 unk248; // set: sound effects use the index before their own
     /* 0x24C */ u32 unk24C; // set: tu_4EE50 replaces the sounds of kind 0
     /* 0x250 */ u32 unk250; // set: tu_4EE50 replaces the sounds of kind 1
+    /* 0x254 */ u8 pad254[0x14];
+    /* 0x268 */ u32 unk268; // set: Unk_800CE964::func_800CE7A8 gives 0x5A
+    /* 0x26C */ u32 unk26C; // set: ... gives 0
+    /* 0x270 */ u32 unk270; // set: ... gives 0xB4
+    /* 0x274 */ u32 unk274; // set: ... gives a random 0x1C..0x5B
 };
 
 // Places the vptr of the object at D_80128FD8 after its first 0x30 bytes of data.

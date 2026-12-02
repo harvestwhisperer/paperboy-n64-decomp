@@ -2,16 +2,11 @@
 #define SRC_SEG2_TU_967F0_H
 
 #include "common.h"
-#include "types/game.h"
+#include "types/unk_800CE964.h"
 
 extern "C" {
-extern Unk_801274A0* D_801274A0;
-void func_800CE410(Unk_801274A0*);
-void func_800CE81C(Unk_801274A0*, s32);
-void func_800CE8AC(Unk_801274A0*, s32);
-void func_800CE8E0(Unk_801274A0*, const char*);
-void func_800CE944(u8*);
-void func_800CEA3C(Unk_801274A0*, s32, s32);
+extern Unk_800CE964* D_801274A0;
+extern s8 D_801274A4[0x1C];
 }
 
 #endif

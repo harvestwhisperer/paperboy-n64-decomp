@@ -5902,7 +5902,7 @@ func_800CE81C,func,,800CE81C,800CE94C,,src/seg2/tu_967F0,,auto,
 func_800CE8AC,func,,800CE8AC,800CE9DC,,src/seg2/tu_967F0,,auto,
 _._12Unk_800CE964,func,,800CE8B4,800CE9E4,,src/seg2/tu_967F0,,auto,
 func_800CE8E0,func,,800CE8E0,800CEA10,,src/seg2/tu_967F0,,auto,
-func_800CE8FC,func,,800CE8FC,800CEA2C,,src/seg2/tu_967F0,,auto,
+func_800CE8FC,func,,800CE8FC,800CEA2C,,src/seg2/tu_967F0,,auto,_._12Unk_800CE8FC (rename pending): an empty destructor; no callers
 func_800CE920,func,,800CE920,800CEA50,,src/seg2/tu_967F0,,auto,
 func_800CE944,func,,800CE944,800CEA74,,src/seg2/tu_967F0,,auto,
 __12Unk_800CE964,func,,800CE964,800CEA94,,src/seg2/tu_967F0,,auto,
