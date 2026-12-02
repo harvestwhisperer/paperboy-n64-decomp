@@ -1,5 +1,10 @@
 #include "common.h"
+#include "types/scene/unk_80003140.h"
 #include "types/render/gol_render_device.h"
+#include "types/surface/tiled_surface.h"
+#include "types/unk_80002BC8.h"
+#include "types/unk_80001498.h"
+#include "types/unk_800023D0.h"
 #include "types/gol_model_entity.h"
 #include "src/main/tu_E2C0.h"
 
@@ -18,7 +23,23 @@ void GolRenderDevice::func_80024F30() {
     self->unk20 = 0;
     self->unk24 = 0;
     {
-        Unk_80024F30* n = self->unk38;
+        Unk_800BD150* n = self->materialSets;
+        while (n != NULL) {
+            Unk_800BD150* next = n->next;
+            n->vfunc3();
+            n = next;
+        }
+    }
+    {
+        Unk_800023D0* n = self->textureSets;
+        while (n != NULL) {
+            Unk_800023D0* next = n->next;
+            n->vfunc3();
+            n = next;
+        }
+    }
+    {
+        Unk_80024F30* n = self->tiledSets;
         while (n != NULL) {
             Unk_80024F30* next = n->next;
             n->vfunc3();
@@ -26,25 +47,9 @@ void GolRenderDevice::func_80024F30() {
         }
     }
     {
-        Unk_80024F30* n = self->unk34;
+        Unk_80001498* n = self->fontSets;
         while (n != NULL) {
-            Unk_80024F30* next = n->next;
-            n->vfunc3();
-            n = next;
-        }
-    }
-    {
-        Unk_80024F30* n = self->unk3C;
-        while (n != NULL) {
-            Unk_80024F30* next = n->next;
-            n->vfunc3();
-            n = next;
-        }
-    }
-    {
-        Unk_80024F30* n = self->unk40;
-        while (n != NULL) {
-            Unk_80024F30* next = n->next;
+            Unk_80001498* next = n->next;
             n->vfunc3();
             n = next;
         }
@@ -59,28 +64,28 @@ void GolRenderDevice::vfunc2() {
     }
     self->unk2C = 0;
     {
-        Unk_80024F30* n = self->unk38;
+        Unk_800BD150* n = self->materialSets;
         while (n != NULL) {
             n->vfunc4();
             n = n->next;
         }
     }
     {
-        Unk_80024F30* n = self->unk34;
+        Unk_800023D0* n = self->textureSets;
         while (n != NULL) {
             n->vfunc4();
             n = n->next;
         }
     }
     {
-        Unk_80024F30* n = self->unk3C;
+        Unk_80024F30* n = self->tiledSets;
         while (n != NULL) {
             n->vfunc5();
             n = n->next;
         }
     }
     {
-        Unk_80024F30* n = self->unk40;
+        Unk_80001498* n = self->fontSets;
         while (n != NULL) {
             n->vfunc7();
             n = n->next;
@@ -98,28 +103,28 @@ void GolRenderDevice::vfunc2() {
 s32 GolRenderDevice::vfunc1() {
     GolRenderDevice* self = this;
     {
-        Unk_80024F30* n = self->unk3C;
+        Unk_80024F30* n = self->tiledSets;
         while (n != NULL) {
             n->vfunc6();
             n = n->next;
         }
     }
     {
-        Unk_80024F30* n = self->unk34;
+        Unk_800023D0* n = self->textureSets;
         while (n != NULL) {
             n->vfunc5();
             n = n->next;
         }
     }
     {
-        Unk_80024F30* n = self->unk38;
+        Unk_800BD150* n = self->materialSets;
         while (n != NULL) {
             n->vfunc5();
             n = n->next;
         }
     }
     {
-        Unk_80024F30* n = self->unk40;
+        Unk_80001498* n = self->fontSets;
         while (n != NULL) {
             n->vfunc8();
             n = n->next;
@@ -433,7 +438,7 @@ void GolRenderDevice::vfunc41(GolModelEntity* arg1) {
 
     arg1->vfunc6(&this->unk48, &geom);
     if (geom.result != 0) {
-        Unk_80025E7C_Item* item = arg1->vfunc23(geom.pad);
+        Unk_800BD420* item = arg1->vfunc23(geom.pad);
         if (item == NULL) {
             arg1->vfunc17(&geom.vec_a, &geom.vec_b);
         } else {
@@ -605,10 +610,10 @@ s32 GolRenderDevice::vfunc68() {
     return 0;
 }
 
-void* GolRenderDevice::func_800264FC(const char* arg) {
+GolMaterial* GolRenderDevice::func_800264FC(const char* arg) {
     GolRenderDevice* self = this;
-    Unk_80024F30* n = self->unk38;
-    void* result;
+    Unk_800BD150* n = self->materialSets;
+    GolMaterial* result;
     while (1) {
         if (n == NULL) {
             result = NULL;
@@ -617,7 +622,7 @@ void* GolRenderDevice::func_800264FC(const char* arg) {
         if (n->entries == NULL)
             result = NULL;
         else
-            result = n->findByName(arg);
+            result = (GolMaterial*)n->findByName(arg);
         if (result != NULL)
             break;
         n = n->next;
@@ -625,38 +630,38 @@ void* GolRenderDevice::func_800264FC(const char* arg) {
     return result;
 }
 
-void GolRenderDevice::func_80026560(Unk_80024F30* node) {
+void GolRenderDevice::func_80026560(Unk_800BD150* node) {
     GolRenderDevice* self = this;
-    Unk_80024F30* head = self->unk38;
+    Unk_800BD150* head = self->materialSets;
     if (head == NULL)
         return;
     if (node == head) {
-        self->unk38 = node->next;
+        self->materialSets = node->next;
         return;
     }
-    Unk_80024F30* prev = head;
-    Unk_80024F30* curr = head->next;
+    Unk_800BD150* prev = head;
+    Unk_800BD150* curr = head->next;
     while (curr != NULL) {
         if (curr == node) {
             prev->next = curr->next;
             curr->next = NULL;
             return;
         }
-        Unk_80024F30* next = curr->next;
+        Unk_800BD150* next = curr->next;
         prev = curr;
         curr = next;
     }
 }
 
-void GolRenderDevice::func_800265BC(Unk_80024F30* node) {
-    node->next = this->unk38;
-    this->unk38 = node;
+void GolRenderDevice::func_800265BC(Unk_800BD150* node) {
+    node->next = this->materialSets;
+    this->materialSets = node;
 }
 
-void* GolRenderDevice::func_800265CC(const char* arg) {
+GolTexture* GolRenderDevice::func_800265CC(const char* arg) {
     GolRenderDevice* self = this;
-    Unk_80024F30* n = self->unk34;
-    void* result;
+    Unk_800023D0* n = self->textureSets;
+    GolTexture* result;
     while (1) {
         if (n == NULL) {
             result = NULL;
@@ -665,7 +670,7 @@ void* GolRenderDevice::func_800265CC(const char* arg) {
         if (n->entries == NULL)
             result = NULL;
         else
-            result = n->findByName(arg);
+            result = (GolTexture*)n->findByName(arg);
         if (result != NULL)
             break;
         n = n->next;
@@ -673,38 +678,38 @@ void* GolRenderDevice::func_800265CC(const char* arg) {
     return result;
 }
 
-void GolRenderDevice::func_80026630(Unk_80024F30* node) {
+void GolRenderDevice::func_80026630(Unk_800023D0* node) {
     GolRenderDevice* self = this;
-    Unk_80024F30* head = self->unk34;
+    Unk_800023D0* head = self->textureSets;
     if (head == NULL)
         return;
     if (node == head) {
-        self->unk34 = node->next;
+        self->textureSets = node->next;
         return;
     }
-    Unk_80024F30* prev = head;
-    Unk_80024F30* curr = head->next;
+    Unk_800023D0* prev = head;
+    Unk_800023D0* curr = head->next;
     while (curr != NULL) {
         if (curr == node) {
             prev->next = curr->next;
             curr->next = NULL;
             return;
         }
-        Unk_80024F30* next = curr->next;
+        Unk_800023D0* next = curr->next;
         prev = curr;
         curr = next;
     }
 }
 
-void GolRenderDevice::func_8002668C(Unk_80024F30* node) {
-    node->next = this->unk34;
-    this->unk34 = node;
+void GolRenderDevice::func_8002668C(Unk_800023D0* node) {
+    node->next = this->textureSets;
+    this->textureSets = node;
 }
 
-void* GolRenderDevice::func_8002669C(const char* arg) {
+TiledSurface* GolRenderDevice::func_8002669C(const char* arg) {
     GolRenderDevice* self = this;
-    Unk_80024F30* n = self->unk3C;
-    void* result;
+    Unk_80024F30* n = self->tiledSets;
+    TiledSurface* result;
     while (1) {
         if (n == NULL) {
             result = NULL;
@@ -713,7 +718,7 @@ void* GolRenderDevice::func_8002669C(const char* arg) {
         if (n->entries == NULL)
             result = NULL;
         else
-            result = n->findByName(arg);
+            result = (TiledSurface*)n->findByName(arg);
         if (result != NULL)
             break;
         n = n->next;
@@ -723,11 +728,11 @@ void* GolRenderDevice::func_8002669C(const char* arg) {
 
 void GolRenderDevice::func_80026700(Unk_80024F30* node) {
     GolRenderDevice* self = this;
-    Unk_80024F30* head = self->unk3C;
+    Unk_80024F30* head = self->tiledSets;
     if (head == NULL)
         return;
     if (node == head) {
-        self->unk3C = node->next;
+        self->tiledSets = node->next;
         return;
     }
     Unk_80024F30* prev = head;
@@ -745,14 +750,14 @@ void GolRenderDevice::func_80026700(Unk_80024F30* node) {
 }
 
 void GolRenderDevice::func_8002675C(Unk_80024F30* node) {
-    node->next = this->unk3C;
-    this->unk3C = node;
+    node->next = this->tiledSets;
+    this->tiledSets = node;
 }
 
-void* GolRenderDevice::func_8002676C(const char* arg) {
+GolFontBase* GolRenderDevice::func_8002676C(const char* arg) {
     GolRenderDevice* self = this;
-    Unk_80024F30* n = self->unk40;
-    void* result;
+    Unk_80001498* n = self->fontSets;
+    GolFontBase* result;
     while (1) {
         if (n == NULL) {
             result = NULL;
@@ -761,7 +766,7 @@ void* GolRenderDevice::func_8002676C(const char* arg) {
         if (n->entries == NULL)
             result = NULL;
         else
-            result = n->findByName(arg);
+            result = (GolFontBase*)n->findByName(arg);
         if (result != NULL)
             break;
         n = n->next;
@@ -769,32 +774,32 @@ void* GolRenderDevice::func_8002676C(const char* arg) {
     return result;
 }
 
-void GolRenderDevice::func_800267D0(Unk_80024F30* node) {
+void GolRenderDevice::func_800267D0(Unk_80001498* node) {
     GolRenderDevice* self = this;
-    Unk_80024F30* head = self->unk40;
+    Unk_80001498* head = self->fontSets;
     if (head == NULL)
         return;
     if (node == head) {
-        self->unk40 = node->next;
+        self->fontSets = node->next;
         return;
     }
-    Unk_80024F30* prev = head;
-    Unk_80024F30* curr = head->next;
+    Unk_80001498* prev = head;
+    Unk_80001498* curr = head->next;
     while (curr != NULL) {
         if (curr == node) {
             prev->next = curr->next;
             curr->next = NULL;
             return;
         }
-        Unk_80024F30* next = curr->next;
+        Unk_80001498* next = curr->next;
         prev = curr;
         curr = next;
     }
 }
 
-void GolRenderDevice::func_8002682C(Unk_80024F30* node) {
-    node->next = this->unk40;
-    this->unk40 = node;
+void GolRenderDevice::func_8002682C(Unk_80001498* node) {
+    node->next = this->fontSets;
+    this->fontSets = node;
 }
 
 GolRenderDevice::~GolRenderDevice() {
@@ -811,10 +816,10 @@ GolRenderDevice::GolRenderDevice() {
     unk24 = 0;
     unk2C = 0;
     unk30 = 0;
-    unk34 = 0;
-    unk38 = 0;
-    unk3C = 0;
-    unk40 = 0;
+    textureSets = 0;
+    materialSets = 0;
+    tiledSets = 0;
+    fontSets = 0;
     next = NULL;
     unk8 = 0;
     flags = 0;

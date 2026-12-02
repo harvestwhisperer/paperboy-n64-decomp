@@ -16,11 +16,10 @@ struct Unk_80002C28 : GolMaterial {
 };
 SIZE_ASSERT(Unk_80002C28, 0x24);
 
-// seg2 (tu_E9AE0): the base of a material set, a resource on the render device's list 0
-// (an Unk_80024F30 node: device at 0xC, next at 0x10).
+// seg2 (tu_E9AE0): the base of a material set, on the render device's materialSets list.
 struct Unk_800BD150 : GolNameTable {
     /* 0x0C */ GolRenderDevice* device;
-    /* 0x10 */ Unk_80024F30* next;
+    /* 0x10 */ Unk_800BD150* next;
     /* 0x14 */ s32 unk14;
     /* 0x18 */ u32 count;
 
@@ -31,7 +30,7 @@ struct Unk_800BD150 : GolNameTable {
     virtual void vfunc5() asm("func_80121FF0");
     virtual void vfunc6() = 0;                              // allocates the items
     virtual void vfunc7(u32 index) = 0;                     // loads item i
-    virtual void vfunc8() asm("func_80121700");
+    virtual void vfunc8(GolRenderDevice* device, const char* name, s32 useBinaryParser) asm("func_80121700"); // loads `name`
     virtual void vfunc9() asm("func_8012204C");             // (device, ?, count)
     virtual void vfunc10() asm("func_80121F68");
     virtual GolMaterial* vfunc11(u32 index) = 0;            // item i

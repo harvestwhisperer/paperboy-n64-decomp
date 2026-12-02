@@ -31,10 +31,19 @@ struct GolFontBase;
 struct Unk_800316E4;
 struct Unk_80033098;
 class Unk_80033FD8;
+class Unk_80003140;
 
-// An entry of GolRenderDevice's four resource lists (unk34..unk40): a name table with a link.
+class Unk_800023D0;
+struct Unk_800BD150;
+class Unk_80001498;
+struct TiledSurface;
+struct GolTexture;
+class GolRenderDevice;
+
+// The seg2 base (vtable D_800BCE78, tu_E8FD0) of a set of tiled textures (Unk_80002AC8), on
+// GolRenderDevice's tiledSets list: a name table with the device and a link. Only partly modelled.
 struct Unk_80024F30 : GolNameTable {
-    /* 0x0C */ s32 unkC;
+    /* 0x0C */ GolRenderDevice* device;
     /* 0x10 */ Unk_80024F30* next;
 
     virtual void vfunc4() = 0;
@@ -58,33 +67,6 @@ struct Unk_800263C0 {
     /* 0x04 */ Vec3f dir;
 };
 
-// What GolModelEntity::vfunc23 returns for a model index (a skeleton, Unk_80025E7C_Skeleton):
-// slot 7 gives a bone's transform. Probably WorldNode (types/gol_camera_base.h).
-struct Unk_80025E7C_Item {
-    /* 0x00 */ s32 unk0;
-    /* 0x04 */ s32 unk4;
-    /* 0x08 */ // vptr
-
-    virtual UNK vfunc1() = 0;
-    virtual UNK vfunc2() = 0;
-    virtual UNK vfunc3() = 0;
-    virtual UNK vfunc4() = 0;
-    virtual UNK vfunc5() = 0;
-    virtual UNK vfunc6() = 0;
-    virtual GolTransformBase* vfunc7(s32) = 0;
-    virtual UNK vfunc8() = 0;
-    virtual UNK vfunc9() = 0;
-    virtual void vfunc10(Mat4f* m) = 0;
-};
-
-// A skeleton: unk10 bones of 0x90 bytes from unk18. Probably Unk_8001EBF0 (types/unk_80001820.h).
-struct Unk_80025E7C_Skeleton : Unk_80025E7C_Item {
-    /* 0x0C */ s32 unkC;
-    /* 0x10 */ u32 unk10;
-    /* 0x14 */ s32 unk14;
-    /* 0x18 */ GolTransform* bones;
-};
-
 class GolRenderDevice {
   public:
     /* 0x000 */ s32 flags;
@@ -101,10 +83,11 @@ class GolRenderDevice {
     /* 0x028 */ s32 unk28;
     /* 0x02C */ u32 unk2C;
     /* 0x030 */ GolSurfaceFormat* unk30;
-    /* 0x034 */ Unk_80024F30* unk34;
-    /* 0x038 */ Unk_80024F30* unk38;
-    /* 0x03C */ Unk_80024F30* unk3C;
-    /* 0x040 */ Unk_80024F30* unk40;
+    // the resource lists: each entry is a name table linked by `next`
+    /* 0x034 */ Unk_800023D0* textureSets;
+    /* 0x038 */ Unk_800BD150* materialSets;
+    /* 0x03C */ Unk_80024F30* tiledSets;
+    /* 0x040 */ Unk_80001498* fontSets;
     /* 0x044 */ GolRenderDevice* next; // in its draw state's list (GolCommonDrawState::unk18)
     /* 0x048 */ FrustumData unk48;
     /* 0x114 */ s32 unk114;
@@ -185,18 +168,18 @@ class GolRenderDevice {
 
     // non-virtual members
     void func_80024F30() asm("func_80024F30");
-    void* func_800264FC(const char* arg) asm("func_800264FC");
-    void func_80026560(Unk_80024F30* node) asm("func_80026560");
-    void func_800265BC(Unk_80024F30* node) asm("func_800265BC");
-    void* func_800265CC(const char* arg) asm("func_800265CC");
-    void func_80026630(Unk_80024F30* node) asm("func_80026630");
-    void func_8002668C(Unk_80024F30* node) asm("func_8002668C");
-    void* func_8002669C(const char* arg) asm("func_8002669C");
+    GolMaterial* func_800264FC(const char* name) asm("func_800264FC"); // the material named `name` in the device's material sets
+    void func_80026560(Unk_800BD150* node) asm("func_80026560");   // unlinks a material set
+    void func_800265BC(Unk_800BD150* node) asm("func_800265BC");   // links a material set
+    GolTexture* func_800265CC(const char* name) asm("func_800265CC");  // the texture named `name`
+    void func_80026630(Unk_800023D0* node) asm("func_80026630");
+    void func_8002668C(Unk_800023D0* node) asm("func_8002668C");
+    TiledSurface* func_8002669C(const char* name) asm("func_8002669C");  // the tiled texture named `name`
     void func_80026700(Unk_80024F30* node) asm("func_80026700");
     void func_8002675C(Unk_80024F30* node) asm("func_8002675C");
-    void* func_8002676C(const char* arg) asm("func_8002676C");
-    void func_800267D0(Unk_80024F30* node) asm("func_800267D0");
-    void func_8002682C(Unk_80024F30* node) asm("func_8002682C");
+    GolFontBase* func_8002676C(const char* name) asm("func_8002676C");  // the font named `name`
+    void func_800267D0(Unk_80001498* node) asm("func_800267D0");
+    void func_8002682C(Unk_80001498* node) asm("func_8002682C");
     s32 func_8002692C() asm("func_8002692C");
     s32 func_8002693C() asm("func_8002693C");
     s32 func_8002694C() asm("func_8002694C");
@@ -230,7 +213,9 @@ class GolRenderDevice {
 // A node of the lists func_8011DC28 sorts an Unk_800316E4's tree into (front to back, back to
 // front); unk1A clear means the node lies inside the view volume.
 struct Unk_8011DC28_Node {
-    /* 0x00 */ u8 pad0[0xC];
+    /* 0x00 */ u32 first;  // the node's run of the model's command list (Unk_80002C58::func_8002FCB4)
+    /* 0x04 */ u32 count;
+    /* 0x08 */ u8 pad8[0x4];
     /* 0x0C */ Unk_8011DC28_Node* next[2];
     /* 0x14 */ u8 pad14[0x6];
     /* 0x1A */ u16 unk1A;
@@ -247,7 +232,7 @@ struct Unk_80033FD8_Vertex {
 struct Unk_80033FD8_Batch {
     /* 0x00 */ N64RenderContext* ctx;
     /* 0x04 */ GolModelEntity* entity;
-    /* 0x08 */ s32 unk8;
+    /* 0x08 */ GolMaterial* material;  // the current material (func_80036360)
     /* 0x0C */ Unk_80033FD8_Vertex* verts;
     /* 0x10 */ s32 unk10;
     /* 0x14 */ s32 unk14;
@@ -331,7 +316,7 @@ class N64RenderContext : public GolRenderDevice {
     /* 0x0CAC */ Unk_80033FD8_Batch unkCAC;
     /* 0x0CC8 */ Unk_80033FD8_Batch unkCC8;
     /* 0x0CE4 */ Unk_80033FD8_Vertex unkCE4[32];
-    /* 0x10E4 */ Unk_80025E7C_Skeleton* unk10E4;
+    /* 0x10E4 */ Unk_80003140* unk10E4;
     /* 0x10E8 */ GdbVertexArray* unk10E8;
     /* 0x10EC */ Mat4f* unk10EC;
     /* 0x10F0 */ s32 unk10F0;
@@ -409,7 +394,7 @@ class N64RenderContext : public GolRenderDevice {
     void func_800361E8() asm("func_800361E8");
     void func_800362D8(s32 a, s32 b) asm("func_800362D8");
     void func_8003631C(s32 bone) asm("func_8003631C");
-    void func_80036360(s32 v) asm("func_80036360");
+    void func_80036360(GolMaterial* material) asm("func_80036360");
     void func_80036AEC(s32 on) asm("func_80036AEC");
     void func_80036D84(s32 flags, GolSurface* target, GolCameraBase* camera, ColorRGBA* clearColor) asm("func_80036D84");
     void func_80036E64() asm("func_80036E64");

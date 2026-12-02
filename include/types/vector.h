@@ -14,6 +14,12 @@ struct Vec3f {
     f32 z;
 };
 
+// A bounding sphere.
+struct Sphere {
+    Vec3f center;
+    f32 radius;
+};
+
 struct Mat3f {
     f32 m[3][3];
 };

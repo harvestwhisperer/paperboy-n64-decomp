@@ -92,10 +92,10 @@ void Unk_80000FA0::vfunc5(GolFileParser* file) {
     file->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-// Stores a part's vec2 (three floats and a fourth).
-static inline void setPartVec2(CmbModelPartData* part, Vec3f* v, f32 w) {
-    *(Vec3f*)part->vec2 = *v;
-    part->vec2[3] = w;
+// Stores a part's bounding sphere.
+static inline void setPartBounds(CmbModelPartData* part, Vec3f* v, f32 w) {
+    part->bounds.center = *v;
+    part->bounds.radius = w;
 }
 
 void Unk_80000FA0::func_800113CC() {
@@ -106,11 +106,11 @@ void Unk_80000FA0::func_800113CC() {
 
         this->func_80011668(i, &v, &w);
         v.y = -v.y;
-        setPartVec2(&this->parts[i], &v, w);
+        setPartBounds(&this->parts[i], &v, w);
 
         this->func_800116D0(i, &u);
         u.y = -u.y;
-        *(Vec3f*)this->parts[i].vec1 = u;
+        this->parts[i].vel = u;
 
         this->parts[i].getPos(&v.x);
         v.y = -v.y;

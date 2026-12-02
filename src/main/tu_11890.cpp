@@ -36,15 +36,15 @@ void CmbModelPartData::read(GolFileParser* parser) {
                 speed = parser->readInt() * 0.001f;
                 break;
             case 0x30:
-                vec1[0] = parser->readFloat();
-                vec1[1] = parser->readFloat();
-                vec1[2] = parser->readFloat();
+                vel.x = parser->readFloat();
+                vel.y = parser->readFloat();
+                vel.z = parser->readFloat();
                 break;
             case 0x31:
-                vec2[0] = parser->readFloat();
-                vec2[1] = parser->readFloat();
-                vec2[2] = parser->readFloat();
-                vec2[3] = parser->readFloat();
+                bounds.center.x = parser->readFloat();
+                bounds.center.y = parser->readFloat();
+                bounds.center.z = parser->readFloat();
+                bounds.radius = parser->readFloat();
                 break;
             case 0x32:
                 pos[0] = parser->readFloat();
@@ -84,14 +84,14 @@ CmbModelPartData::CmbModelPartData() {
     field26 = 0;
     field20 = 0;
     speed = 0.0f;
-    vec1[0] = 0.0f;
-    vec1[1] = 0.0f;
-    vec1[2] = 0.0f;
-    vec2[0] = 0.0f;
-    vec2[1] = 0.0f;
-    vec2[2] = 0.0f;
+    vel.x = 0.0f;
+    vel.y = 0.0f;
+    vel.z = 0.0f;
+    bounds.center.x = 0.0f;
+    bounds.center.y = 0.0f;
+    bounds.center.z = 0.0f;
     pos[0] = 0.0f;
     pos[1] = 0.0f;
     pos[2] = 0.0f;
-    vec2[3] = 4.999999967e+36f;
+    bounds.radius = 4.999999967e+36f;
 }

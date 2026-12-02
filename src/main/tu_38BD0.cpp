@@ -23,10 +23,10 @@ static inline u32 Billboard_frameSize(Unk_800031C0* b) {
 
 // Sets the frame layout from the texture's width: frames per row of the strip (1 to 4, the
 // texture is 32, 64, 96, 128, 192 or 256 texels wide) and the vertex table for them.
-void Unk_800031C0::vfunc20(void* obj, f32 width, f32 height, f32 radius) {
+void Unk_800031C0::vfunc20(GolMaterial* obj, f32 width, f32 height, f32 radius) {
     s32 perRow;
     GolBillboard::vfunc20(obj, width, height, radius);
-    GolSurface* tex = (GolSurface*)((FennecEntry*)obj)->unk0;
+    GolSurface* tex = obj->texture;
     u32 w = Surface_width(tex);
     switch (w) {
         case 0x20:
@@ -158,14 +158,14 @@ void Unk_800031C0::func_800383C0(N64RenderContext* ctx, Unk_8002BD80* dl, Vec3f*
     gSPMatrix(gfx++, OS_K0_TO_PHYSICAL(m), G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
     u32 v = 0;
     u32 s = 0;
-    FennecEntry* material = this->func_801251EC();
-    GolSurface* tex = (GolSurface*)material->unk0;
+    GolMaterial* material = this->func_801251EC();
+    GolSurface* tex = material->texture;
     s32 multi = this->frames >= 2;
     GolSurface* prev = ctx->unk14C;
     ctx->unk14C = tex;
     s32 changed = tex != prev;
     s32 load = changed | multi;
-    ctx->func_80034F64((GolMaterial*)material, &gfx);
+    ctx->func_80034F64(material, &gfx);
     u32 n = this->frames * 4;
     s32 row = tex->unk28 - 32;
     Vtx* verts = this->verts;
@@ -277,6 +277,6 @@ void Unk_800031C0::func_800383C0(N64RenderContext* ctx, Unk_8002BD80* dl, Vec3f*
 INCLUDE_ASM("src/main/tu_38BD0", func_800383C0);
 #endif
 
-void Unk_800031C0::func_80038C5C(FennecAnimData* data, s32 index, f32 width, f32 height, f32 radius) {
+void Unk_800031C0::func_80038C5C(GolModelMaterialTable* data, s32 index, f32 width, f32 height, f32 radius) {
     this->func_801253CC(data, index, width, height, radius);
 }

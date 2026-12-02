@@ -3,41 +3,12 @@
 
 #include "common.h"
 #include "types/gol_transform_base.h"
+#include "types/vector.h"
 
 class GolTransform : public GolTransformBase {
   public:
-    /* 0x10 */ f32 unk10;
-    /* 0x14 */ f32 unk14;
-    /* 0x18 */ f32 unk18;
-    /* 0x1C */ s32 unk1C;
-    /* 0x20 */ f32 unk20;
-    /* 0x24 */ f32 unk24;
-    /* 0x28 */ f32 unk28;
-    /* 0x2C */ s32 unk2C;
-    /* 0x30 */ f32 unk30;
-    /* 0x34 */ f32 unk34;
-    /* 0x38 */ f32 unk38;
-    /* 0x3C */ s32 unk3C;
-    /* 0x40 */ f32 unk40;
-    /* 0x44 */ f32 unk44;
-    /* 0x48 */ f32 unk48;
-    /* 0x4C */ f32 unk4C;
-    /* 0x50 */ f32 unk50;
-    /* 0x54 */ f32 unk54;
-    /* 0x58 */ f32 unk58;
-    /* 0x5C */ f32 unk5C;
-    /* 0x60 */ f32 unk60;
-    /* 0x64 */ f32 unk64;
-    /* 0x68 */ f32 unk68;
-    /* 0x6C */ f32 unk6C;
-    /* 0x70 */ f32 unk70;
-    /* 0x74 */ f32 unk74;
-    /* 0x78 */ f32 unk78;
-    /* 0x7C */ f32 unk7C;
-    /* 0x80 */ f32 unk80;
-    /* 0x84 */ f32 unk84;
-    /* 0x88 */ f32 unk88;
-    /* 0x8C */ f32 unk8C;
+    /* 0x10 */ Mat4f local;  // relative to the parent; row 3 is the translation
+    /* 0x50 */ Mat4f world;  // local x parent's world (func_8002B3B0)
 
     void vfunc1() asm("func_8002B2CC");
     void vfunc2(f32* src, f32* dst) asm("func_8002B590");
@@ -66,5 +37,7 @@ class GolTransform : public GolTransformBase {
     f32* func_8002BA88() asm("func_8002BA88");
     f32* func_8002BA90() asm("func_8002BA90");
 };
+
+SIZE_ASSERT(GolTransform, 0x90);
 
 #endif

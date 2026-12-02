@@ -125,17 +125,17 @@ void N64RenderContext::vfunc43(GolModelEntity* entity, f32 f1, f32 f2) {  // dif
     N64RenderContext_mtxF2L(this, m);
     Unk_80002C58* model = (Unk_80002C58*)entity->anim[result.pad];
     GolModelBase* override = entity->overrideAnim[result.pad];
-    this->unk10E4 = (Unk_80025E7C_Skeleton*)entity->vfunc23(result.pad);
+    this->unk10E4 = (Unk_80003140*)entity->vfunc23(result.pad);
     if (this->unk10E4 != NULL) {
-        if (this->mtxCount + this->unk10E4->unk10 > 640) {
+        if (this->mtxCount + this->unk10E4->count > 640) {
             this->mtxCount = 0;
         }
         u32 first = this->mtxCount;
-        this->mtxCount = first + this->unk10E4->unk10;
+        this->mtxCount = first + this->unk10E4->count;
         entity->vfunc24(result.pad);
         Mtx* bones = &this->mtx[first];
         ((Unk_80003140*)this->unk10E4)->func_80037840(&this->mtxF, bones);
-        model->func_8002F868(this, &this->dl[this->frame], m, bones, this->unk10E4->unk10, override, f1, f2);
+        model->func_8002F868(this, &this->dl[this->frame], m, bones, this->unk10E4->count, override, f1, f2);
         return;
     }
     model->func_8002EE10(this, &this->dl[this->frame], m, override, f1, f2);
@@ -225,40 +225,40 @@ void N64RenderContext::func_80031170(GolModelEntity* entity, Unk_8002BD80* dl, s
         }
     }
     GolModelBase* override = entity->overrideAnim[idx];
-    Unk_80025E7C_Skeleton* skeleton = (Unk_80025E7C_Skeleton*)entity->vfunc23(idx);
+    Unk_80003140* skeleton = (Unk_80003140*)entity->vfunc23(idx);
     if (skeleton != NULL) {
         entity->vfunc24(idx);
-        if (this->mtxCount + skeleton->unk10 > 640) {
+        if (this->mtxCount + skeleton->count > 640) {
             this->mtxCount = 0;
         }
         u32 first = this->mtxCount;
         Mtx* bones = &this->mtx[first];
-        this->mtxCount = first + skeleton->unk10;
+        this->mtxCount = first + skeleton->count;
         if (billboard) {
             f32 scale = entity->scale * entity->anim[idx]->unk40;
             ((Unk_80003140*)skeleton)->func_800379A0(&this->mtxF, bones, scale);
-            if (this->mtxCount + skeleton->unk10 > 640) {
+            if (this->mtxCount + skeleton->count > 640) {
                 this->mtxCount = 0;
             }
             u32 first2 = this->mtxCount;
             Mtx* bones2 = &this->mtx[first2];
             Mtx* out = bones2;
-            this->mtxCount = first2 + skeleton->unk10;
-            GolTransform* bone = skeleton->bones;
-            GolTransform* end = bone + skeleton->unk10;
+            this->mtxCount = first2 + skeleton->count;
+            GolTransform* bone = skeleton->nodes;
+            GolTransform* end = bone + skeleton->count;
             while (bone < end) {
-                pos.x = bone->unk80;
-                pos.y = bone->unk84;
-                pos.z = bone->unk88;
+                pos.x = bone->world.m[3][0];
+                pos.y = bone->world.m[3][1];
+                pos.z = bone->world.m[3][2];
                 ((N64Camera*)camera)->func_8002A3F8(out, scale, (f32*)&pos);
                 bone++;
                 out++;
             }
-            model->func_8002F530(this, dl, m, bones, bones2, skeleton->unk10, override);
+            model->func_8002F530(this, dl, m, bones, bones2, skeleton->count, override);
             return;
         }
         ((Unk_80003140*)skeleton)->func_80037840(&this->mtxF, bones);
-        model->func_8002F21C(this, dl, m, bones, skeleton->unk10, override);
+        model->func_8002F21C(this, dl, m, bones, skeleton->count, override);
         return;
     }
     model->func_8002EB50(this, dl, m, override);
@@ -407,7 +407,7 @@ void N64RenderContext::func_80031D18(Gfx** pgfx, N64Camera* camera) {
     gSPPerspNormalize(gfx++, camera->perspNorm);
     gDPPipeSync(gfx++);
     Viewport sc = camera->viewport;
-    gDPSetScissor(gfx++, G_SC_NON_INTERLACE, sc.x, sc.y, sc.w, sc.h);
+    gDPSetScissor(gfx++, G_SC_NON_INTERLACE, sc.left, sc.top, sc.right, sc.bottom);
     *pgfx = gfx;
 }
 
@@ -694,7 +694,7 @@ void N64RenderContext::vfunc34(Unk_80033098* v0, Unk_80033098* v1, Unk_80033098*
         u32 rgba;
         s32 sScale = 0x10000;
         s32 tScale = 0x10000;
-        GolSurface* tex = (GolSurface*)mat->linked;
+        GolSurface* tex = mat->texture;
         if (tex != NULL) {
             sScale = tex->unk26 << 9;
             tScale = tex->unk28 << 9;
@@ -820,7 +820,7 @@ void N64RenderContext::vfunc37(GolModelEntity* entity, Unk_80033FD8* cb, s32 idx
     this->unkCC8.entity = entity;
     this->unk10E8 = model->vertices;
     GolModelBase* override = entity->overrideAnim[result.pad];
-    this->unk10E4 = (Unk_80025E7C_Skeleton*)entity->vfunc23(result.pad);
+    this->unk10E4 = (Unk_80003140*)entity->vfunc23(result.pad);
     if (this->unk10E4 != NULL) {
         entity->vfunc24(result.pad);
         this->unk10E4->vfunc10(&this->mtxF);
@@ -904,12 +904,12 @@ void N64RenderContext::func_8003471C() {
     Viewport vp = this->unk8->viewport;
     s32 full = FALSE;
     Gfx* gfx;
-    if (vp.x == 0 && vp.y == 0 && vp.w == this->surface->unk26) {
-        full = vp.h == this->surface->unk28;
+    if (vp.left == 0 && vp.top == 0 && vp.right == this->surface->unk26) {
+        full = vp.bottom == this->surface->unk28;
     }
     if (!full && this->dl[this->frame].reserve(&gfx, 10)) {
         Gfx* start = gfx;
-        gDPSetScissor(gfx++, G_SC_NON_INTERLACE, vp.x, vp.y, vp.w, vp.h);
+        gDPSetScissor(gfx++, G_SC_NON_INTERLACE, vp.left, vp.top, vp.right, vp.bottom);
         this->dl[this->frame].func_8002BC14(gfx - start);
     }
 }
@@ -918,8 +918,8 @@ void N64RenderContext::func_80034884() {
     Viewport vp = this->unk8->viewport;
     s32 full = FALSE;
     Gfx* gfx;
-    if (vp.x == 0 && vp.y == 0 && vp.w == this->surface->unk26) {
-        full = vp.h == this->surface->unk28;
+    if (vp.left == 0 && vp.top == 0 && vp.right == this->surface->unk26) {
+        full = vp.bottom == this->surface->unk28;
     }
     if (!full && this->dl[this->frame].reserve(&gfx, 10)) {
         Gfx* start = gfx;
@@ -1054,7 +1054,7 @@ static inline u32 Surface_depth(GolSurface* s) {
 }
 
 #ifdef NON_MATCHING
-void N64RenderContext::func_80034F64(GolMaterial* material, Gfx** pgfx) {  // differs: gSPTexture after the texture change: _g/w0 in a0/a1 swapped, two insns reordered
+void N64RenderContext::func_80034F64(GolMaterial* material, Gfx** pgfx) {  // differs: none; it makes the compiler emit D_80003028, so it waits with vfunc1 (tiers.csv)
     if (this->unk10F8 != 0) {
         this->func_80034B58(material, pgfx);
     }
@@ -1159,15 +1159,17 @@ void N64RenderContext::func_80034F64(GolMaterial* material, Gfx** pgfx) {  // di
     }
 
     s32 newTexture = FALSE;
-    if (material->linked != NULL) {
-        newTexture = this->unk14C != (GolSurface*)material->linked;
+    if (material->texture != NULL) {
+        newTexture = this->unk14C != material->texture;
     }
     if (newTexture) {
         if (!synced) {
             gDPPipeSync(gfx++);
         }
-        GolSurface* tex = (GolSurface*)material->linked;
-        gSPTexture(gfx++, Surface_width(tex) << 9, Surface_height(tex) << 9, 0, G_TX_RENDERTILE, G_ON);
+        GolSurface* tex = material->texture;
+        u32 tw = Surface_width(tex) << 9;
+        u32 th = Surface_height(tex) << 9;
+        gSPTexture(gfx++, tw, th, 0, G_TX_RENDERTILE, G_ON);
         u8* addr;
         s32 pitch;
         tex->vfunc2(&addr, &pitch, 3);
@@ -1313,12 +1315,12 @@ void N64RenderContext::func_800362D8(s32 a, s32 b) {
 }
 
 void N64RenderContext::func_8003631C(s32 bone) {
-    this->unk10EC = (Mat4f*)&((GolTransform*)this->unk10E4->vfunc7(bone))->unk50;
+    this->unk10EC = &this->unk10E4->vfunc7(bone)->world;
 }
 
-void N64RenderContext::func_80036360(s32 v) {
-    this->unkCAC.unk8 = v;
-    this->unkCC8.unk8 = v;
+void N64RenderContext::func_80036360(GolMaterial* material) {
+    this->unkCAC.material = material;
+    this->unkCC8.material = material;
 }
 
 void N64RenderContext::vfunc39(GolModelEntity* entity, Unk_80033FD8* cb, s32 idx) {
@@ -1450,7 +1452,7 @@ void N64RenderContext::vfunc52() {
 }
 
 #ifdef NON_MATCHING
-s32 N64RenderContext::vfunc1() {  // differs: matches, but the compiler emits the vtables after the literals only once func_80034F64 matches (D_80003028)
+s32 N64RenderContext::vfunc1() {  // differs: none; parked with func_80034F64 for pal's literal order (tiers.csv)
     if (this->flags & 2) {
         this->zbuffer.func_8003B2FC((s32)this->drawState, this->surface);
     }
@@ -1687,7 +1689,7 @@ N64RenderContext::~N64RenderContext() {
 }
 
 #ifdef NON_MATCHING
-N64RenderContext::N64RenderContext() {  // differs: matches, but the compiler emits the vtables after the literals only once func_80034F64 matches (D_80003028)
+N64RenderContext::N64RenderContext() {  // differs: none; parked with func_80034F64 for pal's literal order (tiers.csv)
     this->func_80030CE0();
 }
 #else

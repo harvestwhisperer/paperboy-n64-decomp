@@ -33,14 +33,15 @@
 | `func_80037E3C` | `vfunc7`: node by index | vtable | matching | |
 | `func_80037E54` | `vfunc4`: allocate the nodes | vtable | NON_MATCHING tier 1 (literal order) | |
 | `func_80037F04` | `vfunc3`: free the nodes, then the base's `vfunc3` | vtable | matching | |
-| `_._12Unk_80003140` | destructor | vtable | NON_MATCHING tier 1 (rename pending) | `_._12Unk_80003140` |
-| `__12Unk_80003140` | constructor | `tu_39890`, `tu_3C030` | NON_MATCHING tier 1 (vtable rename pending) | `__12Unk_80003140` |
+| `_._12Unk_80003140` | destructor (the key function) | vtable | matching (`#pragma interface` in the header keeps the vtable an `INCLUDE_RODATA`) | |
+| `__12Unk_80003140` | constructor | `tu_39890`, `tu_3C030` | matching | |
 | `func_80037FC4` | the node array | | matching | |
 
 ## Open questions
-- `func_80037840`/`func_80037CCC` match only with `GolTransform`'s matrices as arrays
-  (`f32 local[4][4]` at 0x10, `f32 world[4][4]` at 0x50: the ROM indexes `node + i*16 + j*8 +
-  0x50`, as `N64Camera::func_8002ACFC` does with its array member).
+- Pass 3: `GolTransform`'s matrices are `Mat4f local` (0x10) and `Mat4f world` (0x50); the
+  inner loops of `func_80037840` now index `node + i*16 + j*8 + 0x50` as the ROM does. What is
+  left: the ROM keeps `&node->local`/`&node->world` as induction pointers and loads the parent
+  straight into the argument register (`bnez` to the `+0x50` arm, the root arm behind a `j`).
 - Is `Unk_800BD420` the same class as `Unk_80024F30` (`gol_render_device.h`, the entries of
   `GolRenderDevice`'s resource lists)? Both are a `GolNameTable` with words at 0xC/0x10.
 

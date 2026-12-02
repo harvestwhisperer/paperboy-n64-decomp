@@ -20,7 +20,7 @@ func_8003CF70,src/main/tu_3D640,1,maxVol/sumVol/sumPan initialised from the zero
 func_8003FE8C,src/main/tu_40790,1,the stack argument is stored before the effect number is loaded into $a0
 func_8004DDC0,src/main/tu_4E9C0,1,one switch case constant in $a3 instead of $v0
 func_8004E250,src/main/tu_4EE50,1,the count is copied to $s1 two instructions later
-func_8001A008,src/main/tu_1AA60,2,"passes an argument to GolRenderDevice::vfunc66/67 (none in the ROM: header signature); size in s4, not s5"
+func_8001A008,src/main/tu_1AA60,1,"size and the col * maxH induction variable swap s4/s5"
 func_8001A470,src/main/tu_1AA60,1,register allocation of the loop counters
 _._12Unk_80002AC8,src/main/tu_2EBF0,2,"calls the implicit Unk_80024F30 destructor, not the seg2 base's func_8012118C (base class not modelled)"
 __12Unk_80002AC8,src/main/tu_2EBF0,2,"calls GolNameTable's constructor, not the seg2 base's func_801211D4 (base class not modelled)"
@@ -41,10 +41,10 @@ func_80031170,src/main/tu_318E0,2,register allocation and scheduling throughout 
 func_800316E4,src/main/tu_318E0,2,$a0/$v1 swapped in the billboard tests; the front/back flag is computed with srl/xori
 func_80033098,src/main/tu_318E0,1,"register allocation only (display list pointer, scale factors, ST temporaries)"
 func_80033528,src/main/tu_318E0,2,"load-block word: the ROM puts MIN(lrs, 0x7FF) and the dxt divisor in branch arms (0x6C bytes longer)"
-func_80034F64,src/main/tu_318E0,1,"gSPTexture after a texture change: the display list pointer and w0 in $a0/$a1 swapped, two instructions reordered"
+func_80034F64,src/main/tu_318E0,1,"code matches; it makes the compiler emit D_80003028 (after the vtables), so it waits with vfunc1 and the constructor; pal puts func_80036108's 1.0f literal between the two vtables, which the build cannot place"
 func_80033FD8,src/main/tu_318E0,2,"`this` in $s0 not $s2, the model in $s2 not $s3; two instructions shorter"
-func_80036A68,src/main/tu_318E0,1,"matches; as C it emits the vtables, which the ROM has after D_80003028, so it waits for func_80034F64"
-__16N64RenderContext,src/main/tu_318E0,1,"matches; as C it emits Unk_80003018's local vtable and destructor (D_80003018, func_80037824), so it waits with vfunc1"
+func_80036A68,src/main/tu_318E0,1,"matches; with func_80034F64 and the constructor compiled too, us matches as a whole (checked), but pal puts func_80036108's 1.0f literal between the two vtables, which the build cannot place"
+__16N64RenderContext,src/main/tu_318E0,1,"matches; with func_80034F64 and the constructor compiled too, us matches as a whole (checked), but pal puts func_80036108's 1.0f literal between the two vtables, which the build cannot place"
 func_8003A0D4,src/main/tu_3A950,1,"arg.flags is loaded before the surface and camera, the ROM loads it last"
 func_800383C0,src/main/tu_38BD0,2,`verts` stays in $s7 where the ROM spills it (frame 0x98 vs 0xA0); a beq for a beql; one instruction shorter
 func_8002CD78,src/main/tu_2D1C0,1,"du/dv registers t3/t4 swapped, three instructions scheduled differently"
@@ -85,7 +85,7 @@ func_80038DB0,src/main/tu_39890,1,code matches; the TU emits the vtable only onc
 func_80038E10,src/main/tu_39890,1,code matches; the TU emits the vtable only once all 27 slots are C++
 func_8003922C,src/main/tu_39890,1,code matches; the TU emits the vtable only once all 27 slots are C++
 func_80039164,src/main/tu_39890,1,code matches; the TU emits the vtable only once all 27 slots are C++
-func_80039420,src/main/tu_39890,1,"code matches; it is the key function, so defining it emits the vtable (still a stub)"
+func_80039420,src/main/tu_39890,1,"code matches; the key function: defining it emits the vtable and implicit destructors, which wait for D_800031C0 to leave the TU (gen_c --check)"
 _._12Unk_80003140,src/main/tu_38440,1,"code matches; compiled, it becomes the key function and the vtable (INCLUDE_RODATA) is emitted twice: needs the TU's emission order"
 __12Unk_80003140,src/main/tu_38440,1,code matches; parked with the destructor
 func_80119214,src/seg2/tu_E1460,1,matches; rename pending (_._12Unk_800BC6D0 and its vtable)
@@ -153,3 +153,12 @@ func_800BE768,src/seg2/tu_85BC0,2,"levelName's address kept in a saved register 
 func_800BE940,src/seg2/tu_86D20,2,"the last button test becomes sltu; the ROM branches with v0 = 1 in the delay slot"
 func_800BFA94,src/seg2/tu_86D20,1,"matches; waits for its name (_._12Unk_800B1938) and the vtable's"
 func_800BFAC0,src/seg2/tu_86D20,1,"matches; waits for the vtable's name (_vt.12Unk_800B1938)"
+func_8002FF7C,src/main/tu_2F750,2,"the 0x10000000 case constant is hoisted out of the loop (s5), and the delay slots follow"
+func_8002EB50,src/main/tu_2F750,2,"register allocation (this, m and the &gfx copy) and the vertex command's schedule"
+func_8002EE10,src/main/tu_2F750,3,"registers and frame: the ROM keeps override and dt (as a shifted word) on the stack, ds in fp"
+func_8002F21C,src/main/tu_2F750,2,"registers and the case bodies' schedule (3 instructions shorter)"
+func_8002F530,src/main/tu_2F750,2,"registers and the case bodies' schedule (3 instructions shorter)"
+func_8002F868,src/main/tu_2F750,3,"registers and frame: the ROM keeps dt on the stack as a shifted word"
+func_8002FCB4,src/main/tu_2F750,2,"registers; the ROM spills the hoisted 0x10000000 around the material call"
+func_8003B430,src/main/tu_3C030,1,"code matches; the key function: it emits the vtable and the empty-string literal, which wait for func_8003B8D4"
+func_8003B8D4,src/main/tu_3C030,2,"the billboard loop's address arithmetic (offset + base) and registers"

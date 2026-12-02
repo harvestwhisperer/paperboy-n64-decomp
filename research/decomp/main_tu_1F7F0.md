@@ -42,10 +42,14 @@
 ## TU boundary
 - The vtable sits between the float literals of `func_8001F790` and those of `func_8001FC50`.
   GCC emits a vtable after the TU's ordinary functions, so either a TU ends after
-  `func_8001F790` (us ROM 0x205DC, vram 0x8001F9DC; the vtable goes with its key function
-  `vfunc4`) or everything from `func_8001F9DC` on is deferred inline bodies (they would need
-  mangled names: asm-labelled inlines are never emitted). The first fits the evidence better
-  (nothing after it is called inline anywhere).
+  `func_8001F790` or everything from `func_8001F9DC` on is deferred inline bodies.
+- Pass 3: no cut. `func_8001F790` ends at us 0x205DC (pal 0x205EC) and `func_8001F9DC` starts
+  there with no gap, but every `.text` object starts 16-aligned (`docs/rom_layout.md`): a TU
+  cannot start at 0x205DC. So `func_8001F9DC`…`func_800203DC` are the class's inline bodies,
+  emitted after the vtable (their float literals after it, as the assembler pools them where
+  the body stands). To match: an ordinary prefix (`func_8001EBF0`…`func_8001F790`), then the
+  rest `inline` in reverse ROM order with the vtable emitted (`tu_EA5D0`, `tu_2B9C0`); asm
+  labels on out-of-class inline definitions are emitted when the vtable is.
 
 ## Open questions
 - `unkA8`/`unkC4` (whether the first/second animation keeps advancing while blending).

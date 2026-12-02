@@ -3,7 +3,7 @@
 
 void GolMaterial::func_80020F40(PeacockExport* dst) {
     dst->flags = this->flags;
-    dst->linked = this->linked;
+    dst->texture = this->texture;
     char* d = (char*)dst;
     memcpy(d + 8, this->color2.c, 4);
     memcpy(d + 12, this->color1.c, 4);
@@ -28,9 +28,9 @@ void GolMaterial::func_80020FA4(PeacockContext* ctx, PeacockExport* src) {
     this->unk1F = src->unk13;
 
     if (this->flags & 0x8) {
-        this->linked = src->linked;
+        this->texture = src->texture;
         cond = 0;
-        if (this->linked->unk36 & 0x20) {
+        if (this->texture->flags & 0x20) {
             u32 masked = ctx->contextFlags & 0x180;
             cond = cond < masked;
         }
@@ -52,7 +52,7 @@ void GolMaterial::func_80020FA4(PeacockContext* ctx, PeacockExport* src) {
             }
         }
     } else {
-        this->linked = NULL;
+        this->texture = NULL;
     }
 }
 
@@ -70,7 +70,7 @@ GolMaterial::GolMaterial() {
     this->color2.c[3] = (char)0xFF;
     this->unk10 = 0;
     this->flags = 0x50A694;
-    this->linked = NULL;
+    this->texture = NULL;
     this->unk1D = 0;
     this->unk1C = 0;
     this->unk1F = 0;
@@ -87,18 +87,18 @@ u32 GolMaterial::func_80021158() {
 }
 
 u32 GolMaterial::func_80021168() {
-    if (this->linked == NULL) {
+    if (this->texture == NULL) {
         return 1;
     }
-    return this->linked->unk34;
+    return this->texture->unk34;
 }
 
-void GolMaterial::func_80021180(PeacockLinked* linked) {
-    this->linked = linked;
+void GolMaterial::func_80021180(GolTexture* texture) {
+    this->texture = texture;
 }
 
-PeacockLinked* GolMaterial::func_80021188() {
-    return this->linked;
+GolTexture* GolMaterial::func_80021188() {
+    return this->texture;
 }
 
 u32 GolMaterial::func_80021194() {

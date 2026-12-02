@@ -2,80 +2,183 @@
 #include "types/app.h"
 #include "types/camera/n64_camera.h"
 #include "types/scene/unk_80003140.h"
+#include "types/scene/unk_800031C0.h"
+#include "types/render/unk_80003560.h"
+#include "types/surface/tiled_surface.h"
+#include "types/unk_80003AD8.h"
+#include "types/unk_800034F8.h"
+#include "types/unk_80002BC8.h"
+#include "types/unk_80002C58.h"
+#include "types/unk_800BCC90.h"
+#include "types/unk_80002A08.h"
+#include "types/unk_80002AC8.h"
+#include "types/unk_800029A8.h"
 #include "src/main/tu_39890.h"
 #include "src/main/tu_4BF70.h"
 #include "src/main/tu_7FE0.h"
+
+// Unk_800031C0's vtable: tu_38BD0 emits it (its key function), at the end of its .rodata.
+INCLUDE_RODATA("src/main/tu_39890", D_800031C0);
+asm(".globl _vt.12Unk_800031C0\n.set _vt.12Unk_800031C0, D_800031C0");
 
 void func_80038C90(s32 heapId) {
     D_80074080 = heapId;
 }
 
-INCLUDE_ASM("src/main/tu_39890", func_80038C9C);
+// Slots 15-27 delete what slots 2-14 create, in the same order.
 
-INCLUDE_ASM("src/main/tu_39890", func_80038CCC);
+void Unk_80003278::vfunc27(Unk_800029A8* obj) {
+    if (obj != NULL) {
+        delete obj;
+    }
+}
 
-INCLUDE_ASM("src/main/tu_39890", func_80038CFC);
+void Unk_80003278::vfunc26(Unk_80002AC8* obj) {
+    if (obj != NULL) {
+        delete obj;
+    }
+}
 
-INCLUDE_ASM("src/main/tu_39890", func_80038D20);
+void Unk_80003278::vfunc25(Unk_800031C0* obj) {
+    if (obj != NULL) {
+        delete obj;
+    }
+}
 
-INCLUDE_ASM("src/main/tu_39890", func_80038D50);
+void Unk_80003278::vfunc24(Unk_80002A08* obj) {
+    if (obj != NULL) {
+        delete obj;
+    }
+}
 
-INCLUDE_ASM("src/main/tu_39890", func_80038D80);
+void Unk_80003278::vfunc23(Unk_80002A78* obj) {
+    if (obj != NULL) {
+        delete obj;
+    }
+}
 
-#ifdef NON_MATCHING
-// differs: unverified draft (the vtable is still a stub)
+void Unk_80003278::vfunc22(Unk_80003560* obj) {
+    if (obj != NULL) {
+        delete obj;
+    }
+}
+
 void Unk_80003278::vfunc21(N64Camera* camera) {
     if (camera != NULL) {
         delete camera;
     }
 }
-#else
-INCLUDE_ASM("src/main/tu_39890", func_80038DB0);
-#endif
 
-INCLUDE_ASM("src/main/tu_39890", func_80038DE0);
+void Unk_80003278::vfunc20(Unk_800BCC90* obj) {
+    if (obj != NULL) {
+        delete obj;
+    }
+}
 
-#ifdef NON_MATCHING
-// differs: unverified draft (the vtable is still a stub)
 void Unk_80003278::vfunc19(Unk_80003140* obj) {
     if (obj != NULL) {
         delete obj;
     }
 }
-#else
-INCLUDE_ASM("src/main/tu_39890", func_80038E10);
-#endif
 
-INCLUDE_ASM("src/main/tu_39890", func_80038E40);
+void Unk_80003278::vfunc18(Unk_80002C58* obj) {
+    if (obj != NULL) {
+        delete obj;
+    }
+}
 
-INCLUDE_ASM("src/main/tu_39890", func_80038E70);
+void Unk_80003278::vfunc17(Unk_80002BC8* obj) {
+    if (obj != NULL) {
+        delete obj;
+    }
+}
 
-INCLUDE_ASM("src/main/tu_39890", func_80038EA0);
+void Unk_80003278::vfunc16(Unk_800034F8* obj) {
+    if (obj != NULL) {
+        delete obj;
+    }
+}
 
-INCLUDE_ASM("src/main/tu_39890", func_80038ED0);
+void Unk_80003278::vfunc15(Unk_80003AD8* obj) {
+    if (obj != NULL) {
+        delete obj;
+    }
+}
 
-INCLUDE_ASM("src/main/tu_39890", func_80038F00);
+// Slots 2-14 create the platform's objects with the platform heap; a failed allocation asserts.
 
-INCLUDE_ASM("src/main/tu_39890", func_80038F64);
+Unk_800029A8* Unk_80003278::vfunc14() {
+    Unk_800029A8* obj;
 
-INCLUDE_RODATA("src/main/tu_39890", D_800031C0);
+    func_8004B3BC(D_80074080);
+    obj = new Unk_800029A8;
+    func_8004B390();
+    if (obj == NULL) {
+        __assert("", 0, 0, 0);
+    }
+    return obj;
+}
 
-INCLUDE_RODATA("src/main/tu_39890", D_80003270);
+Unk_80002AC8* Unk_80003278::vfunc13() {
+    Unk_80002AC8* obj;
 
-#ifndef NON_MATCHING
-INCLUDE_RODATA("src/main/tu_39890", _vt.12Unk_80003278);
-#endif
+    func_8004B3BC(D_80074080);
+    obj = new Unk_80002AC8;
+    func_8004B390();
+    if (obj == NULL) {
+        __assert("", 0, 0, 0);
+    }
+    return obj;
+}
 
-INCLUDE_ASM("src/main/tu_39890", func_80038FC8);
+Unk_800031C0* Unk_80003278::vfunc12() {
+    Unk_800031C0* obj;
 
-INCLUDE_ASM("src/main/tu_39890", func_80039038);
+    func_8004B3BC(D_80074080);
+    obj = new Unk_800031C0;
+    func_8004B390();
+    if (obj == NULL) {
+        __assert("", 0, 0, 0);
+    }
+    return obj;
+}
 
-INCLUDE_ASM("src/main/tu_39890", func_8003909C);
+Unk_80002A08* Unk_80003278::vfunc11() {
+    Unk_80002A08* obj;
 
-INCLUDE_ASM("src/main/tu_39890", func_80039100);
+    func_8004B3BC(D_80074080);
+    obj = new Unk_80002A08;
+    func_8004B390();
+    if (obj == NULL) {
+        __assert("", 0, 0, 0);
+    }
+    return obj;
+}
 
-#ifdef NON_MATCHING
-// differs: unverified draft (the vtable is still a stub)
+Unk_80002A78* Unk_80003278::vfunc10() {
+    Unk_80002A78* obj;
+
+    func_8004B3BC(D_80074080);
+    obj = new Unk_80002A78;
+    func_8004B390();
+    if (obj == NULL) {
+        __assert("", 0, 0, 0);
+    }
+    return obj;
+}
+
+Unk_80003560* Unk_80003278::vfunc9() {
+    Unk_80003560* obj;
+
+    func_8004B3BC(D_80074080);
+    obj = new Unk_80003560;
+    func_8004B390();
+    if (obj == NULL) {
+        __assert("", 0, 0, 0);
+    }
+    return obj;
+}
+
 N64Camera* Unk_80003278::vfunc8() {
     N64Camera* camera;
 
@@ -87,14 +190,19 @@ N64Camera* Unk_80003278::vfunc8() {
     }
     return camera;
 }
-#else
-INCLUDE_ASM("src/main/tu_39890", func_80039164);
-#endif
 
-INCLUDE_ASM("src/main/tu_39890", func_800391C8);
+Unk_800BCC90* Unk_80003278::vfunc7() {
+    Unk_800BCC90* obj;
 
-#ifdef NON_MATCHING
-// differs: unverified draft (the vtable is still a stub)
+    func_8004B3BC(D_80074080);
+    obj = new Unk_800BCC90;
+    func_8004B390();
+    if (obj == NULL) {
+        __assert("", 0, 0, 0);
+    }
+    return obj;
+}
+
 Unk_80003140* Unk_80003278::vfunc6() {
     Unk_80003140* obj;
 
@@ -106,20 +214,64 @@ Unk_80003140* Unk_80003278::vfunc6() {
     }
     return obj;
 }
-#else
-INCLUDE_ASM("src/main/tu_39890", func_8003922C);
+
+Unk_80002C58* Unk_80003278::vfunc5() {
+    Unk_80002C58* obj;
+
+    func_8004B3BC(D_80074080);
+    obj = new Unk_80002C58;
+    func_8004B390();
+    if (obj == NULL) {
+        __assert("", 0, 0, 0);
+    }
+    return obj;
+}
+
+Unk_80002BC8* Unk_80003278::vfunc4() {
+    Unk_80002BC8* obj;
+
+    func_8004B3BC(D_80074080);
+    obj = new Unk_80002BC8;
+    func_8004B390();
+    if (obj == NULL) {
+        __assert("", 0, 0, 0);
+    }
+    return obj;
+}
+
+Unk_800034F8* Unk_80003278::vfunc3() {
+    Unk_800034F8* obj;
+
+    func_8004B3BC(D_80074080);
+    obj = new Unk_800034F8;
+    func_8004B390();
+    if (obj == NULL) {
+        __assert("", 0, 0, 0);
+    }
+    return obj;
+}
+
+Unk_80003AD8* Unk_80003278::vfunc2() {
+    Unk_80003AD8* obj;
+
+    func_8004B3BC(D_80074080);
+    obj = new Unk_80003AD8;
+    func_8004B390();
+    if (obj == NULL) {
+        __assert("", 0, 0, 0);
+    }
+    return obj;
+}
+
+#ifndef NON_MATCHING
+__asm__(".pushsection .rodata\n    .balign 8\n.popsection\n"); // the vtable's alignment (the compiler's .align 3)
+INCLUDE_RODATA("src/main/tu_39890", _vt.12Unk_80003278);
 #endif
 
-INCLUDE_ASM("src/main/tu_39890", func_80039290);
-
-INCLUDE_ASM("src/main/tu_39890", func_800392F4);
-
-INCLUDE_ASM("src/main/tu_39890", func_80039358);
-
-INCLUDE_ASM("src/main/tu_39890", func_800393BC);
-
 #ifdef NON_MATCHING
-// differs: defining the key function makes the compiler emit the vtable, still a stub here
+// The draw state the platform embeds.
+// differs: none; it is the key function, so it emits the vtable and the implicit destructors,
+// which gen_c --check cannot see as defined while D_800031C0 (tu_38BD0's) is a stub here
 Unk_800025D0* Unk_80003278::vfunc1() {
     return &this->drawState;
 }

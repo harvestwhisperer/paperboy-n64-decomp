@@ -97,7 +97,8 @@ src/main/tu_17910,game,17910-18114,17920-18124,split,pad
 pad/main_80017514,pad,18114-18120,18124-18130,split,linker padding: junk bytes
 src/main/tu_18120,game,18120-1AA54,18130-1AA64,split,pad
 pad/main_80019E54,pad,1AA54-1AA60,1AA64-1AA70,split,linker padding: junk bytes
-src/main/tu_1AA60,game,1AA60-1BE28,1AA70-1BE38,split,pad
+src/main/tu_1AA60,game,1AA60-1B9A0,1AA70-1B9B0,split,pad; ends after its static init/fini (func_8001AD40/AD6C)
+src/main/tu_1B9A0,game,1B9A0-1BE28,1B9B0-1BE38,split,cut after tu_1AA60 static init/fini; TiledSurface helpers and accessors
 pad/main_8001B228,pad,1BE28-1BE30,1BE38-1BE40,split,linker padding: junk bytes
 src/main/tu_1BE30,game,1BE30-1F7EC,1BE40-1F7FC,split,pad
 pad/main_8001EBEC,pad,1F7EC-1F7F0,1F7FC-1F800,split,linker padding: junk bytes
@@ -920,3 +921,4 @@ pad/seg2_800BC9D8,pad,,,split,linker padding after tu_E4710's .rodata
 pad/seg2_800BC9E4,pad,,,split,linker padding after tu_E47D0's .rodata
 pad/seg2_800B1AF4,pad,,,split,linker padding after tu_87F60's .rodata
 pad/seg2_800B1B1C,pad,,,split,linker padding after tu_881A0's .rodata
+pad/main_80003448,pad,,,split,linker padding after tu_39890's .rodata

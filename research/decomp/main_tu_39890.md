@@ -17,26 +17,42 @@
   `tu_2CD50`, W2). The vptr offsets the delete slots use: 0xEC, 8, 8, 0x48, 8, 0x28, 0x11C,
   0x12C, 0x4C, 0x3C, none (plain delete for 12), 8, 8.
 - Strings: `""` (`__assert`).
-- Data owned: `.rodata` `D_800031C0` (the subclass's local vtable), `""`,
-  `_vt.12Unk_80003278`, `D_80003360` (`Unk_80000BF8`'s local vtable); `.data` `D_80074080`.
-- Types: `Unk_80000BF8`/`Unk_80003278` in `include/types/app.h` (layout fixed, slot types for
-  the camera and `Unk_80003140`).
+- Data owned: `.rodata` `""` (`D_80003270`, now a literal), `_vt.12Unk_80003278`, `D_80003360`
+  (`Unk_80000BF8`'s local vtable); `.data` `D_80074080`. `D_800031C0` at the start of the
+  piece is not this TU's (below).
+- Types: `Unk_80000BF8`/`Unk_80003278` in `include/types/app.h`: every slot typed (slots 2-14
+  return the class they create, 15-27 take it); `Unk_800BCC90` (seg2 `tu_E5AB0`'s class, size
+  0x2C, vptr 0x28, constructor `func_8011EFD8`) in `include/types/unk_800BCC90.h`, the minimum
+  this TU needs.
 - Emission: `vfunc1` is the key function; defining it emits the vtable, the implicit
   destructor `_._12Unk_80003278` and `Unk_80000BF8`'s inline destructor `func_8003947C` with
-  its local vtable copy `D_80003360` (all three match under `NON_MATCHING`). So the TU can only
-  switch to C++ as a whole, once the 22 slots that construct or delete other workers' classes
-  are written.
+  its local vtable copy `D_80003360`. All 27 slots match; `vfunc1` stays parked
+  (`NON_MATCHING`, matching under it, with the build matching) because `gen_c --check` cannot
+  tell that an implicit destructor is defined while the TU still has a stub (`D_800031C0`).
 
 ## Functions (ROM order)
 | Function | What | Status |
 |---|---|---|
 | `func_80038C90` | set the heap id | matching |
-| `func_80038DB0`, `func_80038E10` | delete a camera / an `Unk_80003140` | NON_MATCHING tier 1 (code matches) |
-| `func_8003922C`, `func_80039164` | new `Unk_80003140` / `N64Camera` | NON_MATCHING tier 1 (code matches) |
-| `func_80039420` | `vfunc1`: the draw state | NON_MATCHING tier 1 (key function) |
+| `func_80038C9C`…`func_80038ED0` | slots 27-15: delete the object slot `k-13` made (virtual destructor; slot 25 a plain `delete`: `GolBillboard` has no destructor) | matching |
+| `func_80038F00`…`func_800393BC` | slots 14-2: `new` under heap `D_80074080`, assert on failure | matching |
+| `func_80039420` | `vfunc1`: the draw state | NON_MATCHING tier 1 (matches; key function, see above) |
 | `_._12Unk_80003278`, `func_8003947C` | implicit destructor, `Unk_80000BF8`'s inline destructor | compiler-generated; match under `NON_MATCHING` |
-| the other 20 slots | create/delete other workers' classes | asm (need those classes) |
+
+## TU boundary
+- `D_800031C0` is `Unk_800031C0`'s vtable (0xB0 bytes: 21 slots), not a local copy: its key
+  function `vfunc20` (`func_80037FD0`) is in `tu_38BD0`, which emits it after its literals
+  (0.5, 1.0, 65536.0 end at 0x800031C0); this TU's `.rodata` then starts at 0x80003270
+  (16-aligned) with `__assert`'s `""`, the usual first item. A local copy here would come after
+  `""` with the other vtables. The C++ calls it `_vt.12Unk_800031C0` (`vfunc12` inlines the
+  implicit constructor): aliased to `D_800031C0` with `.set` until the rename.
 
 ## Reported to the coordinator
+- `D_800031C0 -> _vt.12Unk_800031C0` (tentative: vtable of `Unk_800031C0`), owner `tu_38BD0`
+  (drop that header's `#pragma interface`, or an `INCLUDE_RODATA` at the end of `tu_38BD0.cpp`
+  while `func_800383C0` is a draft). Then this TU drops its stub and the `.set` alias, `vfunc1`
+  leaves `NON_MATCHING`, and the TU carries its `.data` (`D_80074080`).
+- `gen_c --check`: an implicit destructor (`_._12Unk_80003278`) should count as defined when
+  the TU defines a method of its class and emits the vtable, as a vtable does.
 - Renames: `D_80003360 _vt.12Unk_80000BF8` and `func_8003947C _._12Unk_80000BF8` (local
   copies, scope static), as `tu_D730`'s copy is named.

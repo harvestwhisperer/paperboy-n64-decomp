@@ -161,7 +161,7 @@ void GolModelEntity::func_800243D0(Mat4f* out, s32 index) {
 void GolModelEntity::vfunc24(s32) {
 }
 
-Unk_80025E7C_Item* GolModelEntity::vfunc23(s32) {
+Unk_800BD420* GolModelEntity::vfunc23(s32) {
     return NULL;
 }
 

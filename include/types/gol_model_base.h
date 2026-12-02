@@ -61,8 +61,9 @@ struct GolModelBase {
     virtual void vfunc5(GolFileParser* file) = 0;
     virtual void vfunc6(GolFileParser* file) asm("func_80023908");
     virtual ~GolModelBase();
-    virtual void vfunc8(GolRenderDevice* ctx, const char* path, GolFileParser* file) asm("func_80022850");
-    virtual void vfunc9() = 0;
+    virtual void vfunc8(GolRenderDevice* ctx, const char* path, s32 useBinaryParser) asm("func_80022850");
+    // sets up an empty model of vertex-array `type`: materials, vertices, faces, commands
+    virtual void vfunc9(GolRenderDevice* ctx, u16 type, s32 vertexCount, s32 faceCount, u32 commandCount, u32 materialCount) = 0;
     virtual void vfunc10() asm("func_80022AFC");
     virtual void vfunc11(GdbVertexArray** out) asm("func_800238FC");
     virtual void vfunc12(s32 arg1, s32 arg2) asm("func_800238B4");

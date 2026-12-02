@@ -7,20 +7,20 @@
 
 s32 GolBillboard::vfunc9() {
     if (unk54 & 4) {
-        unk34 = unk38->entries[unk56];
+        material = frames->entries[unk56];
     }
-    return unk34->flags & 0x1100;
+    return material->flags & 0x1100;
 }
 
 void GolBillboard::vfunc8(GolRenderDevice* dev) {
     dev->vfunc45(this);
 }
 
-FennecEntry* GolBillboard::func_801251EC() {
+GolMaterial* GolBillboard::func_801251EC() {
     if (unk54 & 4) {
-        unk34 = unk38->entries[unk56];
+        material = frames->entries[unk56];
     }
-    return unk34;
+    return material;
 }
 
 void GolBillboard::func_80125224(Vec3f* point, GolWorldEntity_FrustumResult* out) {
@@ -55,8 +55,8 @@ inline s32 GolBillboard::func_801255E8() {
     return unk54 & 4;
 }
 
-inline void GolBillboard::func_801255E0(FennecEntry* val) {
-    unk34 = val;
+inline void GolBillboard::func_801255E0(GolMaterial* val) {
+    material = val;
 }
 
 inline f32 GolBillboard::func_801255D4() {
@@ -101,12 +101,12 @@ inline void GolBillboard::func_80125530(f32 val) {
 }
 
 inline void* GolBillboard::func_80125524() {
-    return unk38;
+    return frames;
 }
 
 inline GolBillboard::GolBillboard() {
-    unk34 = NULL;
-    unk38 = NULL;
+    material = NULL;
+    frames = NULL;
     unk3C.x = 0;
     unk3C.y = 0;
     unk54 = 0;
@@ -117,10 +117,10 @@ inline GolBillboard::GolBillboard() {
     unk50 = 9.999999934e+36f;
 }
 
-inline void GolBillboard::vfunc20(void* obj, f32 width, f32 height, f32 radius) {
+inline void GolBillboard::vfunc20(GolMaterial* obj, f32 width, f32 height, f32 radius) {
     f32 hw = width * 0.5f;
     f32 hh = height * 0.5f;
-    unk34 = (FennecEntry*)obj;
+    material = obj;
     unk54 = 1;
     unk48 = width;
     unk4C = height;
@@ -128,16 +128,16 @@ inline void GolBillboard::vfunc20(void* obj, f32 width, f32 height, f32 radius) 
     func_80122330(sqrtf(hw * hw + hh * hh));
 }
 
-inline void GolBillboard::func_801253CC(FennecAnimData* data, s32 index, f32 width, f32 height, f32 radius) {
+inline void GolBillboard::func_801253CC(GolModelMaterialTable* data, s32 index, f32 width, f32 height, f32 radius) {
     unk56 = index;
-    unk38 = data;
-    FennecEntry* entry = data->entries[index];
+    frames = data;
+    GolMaterial* entry = data->entries[index];
     vfunc20(entry, width, height, radius);
     unk54 |= 4;
 }
 
 inline void GolBillboard::vfunc21() {
-    unk34 = NULL;
+    material = NULL;
     unk54 = 0;
     unk48 = 0;
     unk4C = 0;
