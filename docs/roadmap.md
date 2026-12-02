@@ -269,6 +269,10 @@ Open from phase 6:
   - [ ] Tools: `gen_c --check` doesn't know implicit destructors; lint `EXTERN_FUNC` misfires on
     `extern "C" void f() {` when the next statement ends in `);`; workers need their own
     scratchpad subdirectory
-- [ ] m2c context for C++ (class bodies as C structs) before the first pass on code paperboy-n64
-  did not write
+- [x] m2c context for C++: `tools/m2c_ctx.py` compiles every `include/types/` header with `-g`
+  and turns cc1pln64's SDB records into C structs with the compiler's own offsets (bases
+  flattened, `vtbl` typed per class with the ROM's slot names, nested and anonymous types
+  resolved), plus libultra/libc, the `extern "C"` declarations of `src/**/*.h` and 1,369 method
+  prototypes with `this`, each checked by m2c's parser; `tools/m2c.py FUNC` runs m2c with it and
+  the TU's rodata
 

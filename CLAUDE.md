@@ -101,6 +101,9 @@ ROMs (`baserom.z64` = `us`, `baserom.pal.z64`) sit in the repo root, untracked. 
   `INCLUDE_ASM` pulls `asm/<ver>/nonmatchings/<tu>/<func>.s`. Splat's asm goes straight to GNU as.
 - Check code against the ROM: `tools/compare_func.py [-v ver] file.cpp func [mangled:func_<vram>]`
   (masks relocations, reads the Makefile's flags; the full build is the final check).
+- First drafts: `tools/m2c.py FUNC` runs m2c with a C context generated from the compiler's own
+  class layouts (`tools/m2c_ctx.py`: SDB debug records of every `include/types/` class, bases
+  flattened, `vtbl` typed with the ROM's slot names, method prototypes with `this`).
 - `s32`/`u32` are libultra's `long`/`unsigned long`: they mangle as `l`/`Ul`.
 - Before matching, read the pattern log at the end of `docs/compiler.md`, and add to it.
 - Libraries (`docs/compiler.md`, `lib/<lib>/README.md`): libultra 2.0J `libgultra_rom` is linked
