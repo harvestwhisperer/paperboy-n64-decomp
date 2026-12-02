@@ -3863,8 +3863,10 @@ D_800B1ED0,rodata,,800B1ED0,800B1F90,,src/seg2/tu_8A720,,auto,
 D_800B1ED8,rodata,,800B1ED8,800B1F98,,src/seg2/tu_8A720,,auto,
 D_800B1EE0,rodata,,800B1EE0,800B1FA0,,src/seg2/tu_8A720,,auto,
 D_800B1EE8,rodata,,800B1EE8,800B1FA8,,src/seg2/tu_8A720,,auto,
-D_800B1F30,rodata,,800B1F30,800B1FF0,,src/seg2/tu_8AB10,,auto,
-D_800B1F40,rodata,,800B1F40,800B2000,,src/seg2/tu_8AC80,,auto,
+D_800B1F30,rodata,,800B1F30,800B1FF0,,src/seg2/tu_8AB10,literal,auto,"""BBB"""
+D_800B1F34,rodata,,800B1F34,800B1FF4,,pad/seg2_800B1F34,,auto,linker padding after tu_8AB10's .rodata
+D_800B1F40,rodata,,800B1F40,800B2000,,src/seg2/tu_8AC80,literal,auto,""".DMB"""
+D_800B1F48,rodata,,800B1F48,800B2008,,pad/seg2_800B1F48,,auto,linker padding after tu_8AC80's .rodata
 D_800B1F50,rodata,,800B1F50,800B2010,,src/seg2/tu_8AF90,,auto,
 jtbl_800B1F58,rodata,,800B1F58,800B2018,,src/seg2/tu_8AF90,,auto,
 jtbl_800B1FE8,rodata,,800B1FE8,800B20A8,,src/seg2/tu_8AF90,,auto,
