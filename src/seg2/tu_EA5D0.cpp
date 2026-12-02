@@ -94,7 +94,7 @@ inline void GolWorldEntity::vfunc6(Vec3f* frustum, DingoFrustumResult* out) {
         vfunc1();
     }
     out->pad = 0;
-    out->result = func_80029480(frustum, &pos, halfExtent);
+    out->result = func_80029480((FrustumData*)frustum, &pos, halfExtent);
 }
 
 inline f32 GolWorldEntity::func_801225B0(Vec3f* point) {

@@ -9,6 +9,10 @@ extern "C" {
 
 #include "PR/gu.h"
 
+/* The strong names of sinf and cosf (gu/sinf.c, gu/cosf.c), which the game calls. */
+float __sinf(float angle);
+float __cosf(float angle);
+
 #ifdef _LANGUAGE_C_PLUS_PLUS
 }
 #endif

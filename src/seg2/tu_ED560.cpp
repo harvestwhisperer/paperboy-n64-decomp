@@ -162,5 +162,5 @@ inline void GolBillboard::vfunc6(Vec3f* frustum, DingoFrustumResult* out) {
             return;
         }
     }
-    out->result = func_80029480(frustum, &myPos, func_801223AC());
+    out->result = func_80029480((FrustumData*)frustum, &myPos, func_801223AC());
 }

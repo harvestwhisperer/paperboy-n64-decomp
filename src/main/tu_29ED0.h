@@ -4,11 +4,13 @@
 #include "common.h"
 #include "types/vector.h"
 
+struct FrustumData;
+
 #ifdef _LANGUAGE_C_PLUS_PLUS
 extern "C" {
 #endif
 
-s32 func_80029480(void* frustum, Vec3f* point, f32 radius);
+s32 func_80029480(FrustumData* frustum, Vec3f* point, f32 radius);
 
 #ifdef _LANGUAGE_C_PLUS_PLUS
 }

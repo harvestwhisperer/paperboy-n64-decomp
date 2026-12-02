@@ -93,6 +93,7 @@ segments:
       - [0x1AE0, .rodata, src/main/tu_11B40]
       - [0x1BE0, .rodata, src/main/tu_12480]
       - [0x1CC0, .rodata, src/main/tu_146D0]
+      - [0x1D38, rodatabin, pad/main_80001138]
       - [0x1D40, .rodata, src/main/tu_168C0]
       - [0x1DE0, .rodata, src/main/tu_16970]
       - [0x1ED0, .rodata, src/main/tu_17440]

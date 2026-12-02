@@ -140,12 +140,13 @@ D_80000FE0,rodata,,80000FE0,80000FE0,,src/main/tu_12480,,auto,object start befor
 D_80000FE8,rodata,,80000FE8,80000FE8,,src/main/tu_12480,,auto,
 jtbl_80000FF0,rodata,,80000FF0,80000FF0,,src/main/tu_12480,,auto,
 _vt.10GolBmpFile,rodata,,80001068,80001068,,src/main/tu_12480,,tentative,
-D_800010C0,rodata,,800010C0,800010C0,,src/main/tu_146D0,,auto,
+D_800010C0,rodata,,800010C0,800010C0,0x4,src/main/tu_146D0,literal,auto,0.008726646f (pi/360)
 _vt.13GolCameraBase,rodata,,800010C8,800010C8,,src/main/tu_146D0,,tentative,
-D_80001128,rodata,,80001128,80001128,,src/main/tu_146D0,,auto,
-D_8000112C,rodata,,8000112C,8000112C,,src/main/tu_146D0,,auto,
-D_80001130,rodata,,80001130,80001130,,src/main/tu_146D0,,auto,
-D_80001134,rodata,,80001134,80001134,,src/main/tu_146D0,,auto,
+D_80001128,rodata,,80001128,80001128,0x4,src/main/tu_146D0,literal,auto,40.0f
+D_8000112C,rodata,,8000112C,8000112C,0x4,src/main/tu_146D0,literal,auto,1.3333334f
+D_80001130,rodata,,80001130,80001130,0x4,src/main/tu_146D0,literal,auto,2.0f
+D_80001134,rodata,,80001134,80001134,0x4,src/main/tu_146D0,literal,auto,200.0f
+D_80001138,rodata,,80001138,80001138,,pad/main_80001138,,auto,linker padding after tu_146D0's .rodata
 _vt.16GolTransformBase,rodata,,80001140,80001140,,src/main/tu_168C0,static,tentative,local copy: all-pure class; emitted by the TU that constructs one
 jtbl_800011E0,rodata,,800011E0,800011E0,,src/main/tu_16970,,auto,
 _vt.10GolSurface,rodata,,80001258,80001258,,src/main/tu_16970,,tentative,
