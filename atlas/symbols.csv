@@ -482,12 +482,12 @@ D_80004394,rodata,,80004394,80004394,,src/main/tu_40D10,,auto,
 _vt.12GolBinParser,rodata,,80004398,80004398,,src/main/tu_40D10,,tentative,
 D_80004450,rodata,,80004450,80004450,,src/main/tu_41770,,auto,
 _vt.12Unk_80004458,rodata,,80004458,80004458,,src/main/tu_41770,,auto,
-D_80004490,rodata,,80004490,80004490,,src/main/tu_41CE0,,auto,
+D_80004490,rodata,,80004490,80004490,,src/main/tu_41CE0,static,auto,zero entry returned for an unknown code (static local of an inline helper)
 _vt.11InputDevice,rodata,,80004498,80004498,,src/main/tu_41CE0,,tentative,
-D_800045D0,rodata,,800045D0,800045D0,,src/main/tu_41CE0,,auto,
-D_800045D4,rodata,,800045D4,800045D4,,src/main/tu_41CE0,,auto,
-D_800045D8,rodata,,800045D8,800045D8,,src/main/tu_41CE0,,auto,
-D_800045DC,rodata,,800045DC,800045DC,,src/main/tu_41CE0,,auto,
+D_800045D0,rodata,,800045D0,800045D0,,src/main/tu_41CE0,literal,auto,float literal
+D_800045D4,rodata,,800045D4,800045D4,,src/main/tu_41CE0,literal,auto,float literal
+D_800045D8,rodata,,800045D8,800045D8,,src/main/tu_41CE0,literal,auto,float literal
+D_800045DC,rodata,,800045DC,800045DC,,src/main/tu_41CE0,literal,auto,float literal
 _vt.12InputManager,rodata,,800045E0,800045E0,,src/main/tu_42940,,tentative,
 _vt.12Unk_80004630,rodata,,80004630,80004630,,src/main/tu_42D90,,auto,
 D_80004660,rodata,,80004660,80004660,,src/main/tu_43650,,auto,

@@ -128,7 +128,7 @@ def c_only_rodata(tu: str, label: str, defined: set[str], vers: list[str]) -> bo
 
 
 # a definition: `[static] type name(...) {` (C), `type Class::name(...) {` (C++, incl. ctor/dtor)
-DEF = re.compile(r"^(?:static[ \t]+)?(?:[\w][\w \t\*&]*?[ \t\*&])?((?:\w+::)*~?\w+)[ \t]*\([^;{}]*\)\s*(?:const\s*)?\{", re.M)
+DEF = re.compile(r"^(?:static[ \t]+)?(?:[\w][\w \t\*&:]*?[ \t\*&])?((?:\w+::)*~?\w+)[ \t]*\([^;{}]*\)\s*(?:const\s*)?\{", re.M)
 CLASS = re.compile(r"(Q\d|\d+)")
 
 

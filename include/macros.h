@@ -12,6 +12,9 @@
 #define ARRAY_COUNT(arr) (sizeof(arr) / sizeof((arr)[0]))
 #define ABS(x) ((x) >= 0 ? (x) : -(x))
 
+/* x rounded up to a multiple of n (a power of two). */
+#define ALIGN_UP(x, n) (((u32)(x) + ((n) - 1)) & ~((n) - 1))
+
 /* Cartridge address of a ROM offset (PI domain 1 through KSEG1), e.g. CART(<segment>_ROM_START). */
 #define CART(rom) ((u32)(rom) + 0xB0000000)
 
