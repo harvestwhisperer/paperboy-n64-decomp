@@ -49,7 +49,7 @@ struct GolBillboard : GolWorldEntity {
     void func_801255E0(FennecEntry* val) asm("func_801255E0");
     s32 func_801255E8() asm("func_801255E8");
     s32 func_801255F4() asm("func_801255F4");
-    u16 func_80125600() asm("func_80125600");
+    s32 func_80125600() asm("func_80125600");
 };
 
 #endif
