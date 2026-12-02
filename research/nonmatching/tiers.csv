@@ -13,3 +13,6 @@ func_8003D240,src/main/tu_3DE40,3,unverified draft (paperboy-n64): vfunc1 takes 
 func_8003DAB8,src/main/tu_3DE40,2,the found-in-walk unlink is placed after the loop; the ROM places it before
 func_80007660,src/main/tu_7FE0,2,register allocation of the running total (a1/s1) and one instruction more
 func_800078DC,src/main/tu_7FE0,1,the code matches; the ROM has 8 bytes of linker padding after its jump table (TU boundary before func_80007A60)
+func_8001A008,src/main/tu_1AA60,2,"passes an argument to GolRenderDevice::vfunc66/67 (none in the ROM: header signature); size in s4, not s5"
+func_8001A470,src/main/tu_1AA60,1,register allocation of the loop counters
+func_8001AEC0,src/main/tu_1AA60,1,"matches; kept asm until the atlas names it _._12TiledSurface"

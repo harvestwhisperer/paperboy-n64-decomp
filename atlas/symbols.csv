@@ -174,7 +174,8 @@ D_80001574,rodata,,80001574,80001574,,src/main/tu_18120,,auto,
 D_80001578,rodata,,80001578,80001578,,src/main/tu_18120,,auto,
 D_8000157C,rodata,,8000157C,8000157C,,src/main/tu_18120,,auto,
 _vt.11GolFontBase,rodata,,80001580,80001580,,src/main/tu_18120,,tentative,
-D_800015D0,rodata,,800015D0,800015D0,,src/main/tu_1AA60,,auto,
+D_800015D0,rodata,,800015D0,800015D0,,src/main/tu_1AA60,,auto,_vt.12TiledSurface (tu_1AA60 emits it; aliased there until renamed)
+D_80001618,rodata,,80001618,80001618,,pad/main_80001618,,auto,linker padding after tu_1AA60's .rodata
 D_80001620,rodata,,80001620,80001620,,src/main/tu_1BE30,,auto,string: newline File:
 D_80001628,rodata,,80001628,80001628,,src/main/tu_1BE30,,auto,
 jtbl_80001630,rodata,,80001630,80001630,,src/main/tu_1BE30,,auto,
@@ -1283,18 +1284,18 @@ func_80019DF4,func,,80019DF4,80019E04,,src/main/tu_18120,,auto,
 func_80019E00,func,,80019E00,80019E10,,src/main/tu_18120,,auto,
 func_80019E28,func,,80019E28,80019E38,,src/main/tu_18120,,auto,
 func_80019E48,func,,80019E48,80019E58,,src/main/tu_18120,,auto,
-func_80019E60,func,,80019E60,80019E70,,src/main/tu_1AA60,,auto,
+func_80019E60,func,,80019E60,80019E70,,src/main/tu_1AA60,,auto,TiledSurface::vfunc5: loads the image file into the tiles
 func_8001A008,func,,8001A008,8001A018,,src/main/tu_1AA60,,auto,
 func_8001A470,func,,8001A470,8001A480,,src/main/tu_1AA60,,auto,
 func_8001AC14,func,,8001AC14,8001AC24,,src/main/tu_1AA60,,auto,
-func_8001AD40,func,,8001AD40,8001AD50,,src/main/tu_1AA60,,auto,
-func_8001AD6C,func,,8001AD6C,8001AD7C,,src/main/tu_1AA60,,auto,
+func_8001AD40,func,,8001AD40,8001AD50,,src/main/tu_1AA60,,auto,"static init of D_8006F630 (GolBmpFile) and D_80070508 (GolTgaFile): mid-TU, cut evidence"
+func_8001AD6C,func,,8001AD6C,8001AD7C,,src/main/tu_1AA60,,auto,"static fini of D_8006F630 and D_80070508: mid-TU, cut evidence"
 func_8001ADA0,func,,8001ADA0,8001ADB0,,src/main/tu_1AA60,,auto,
 func_8001AE20,func,,8001AE20,8001AE30,,src/main/tu_1AA60,,auto,
 func_8001AE54,func,,8001AE54,8001AE64,,src/main/tu_1AA60,,auto,
 func_8001AEA4,func,,8001AEA4,8001AEB4,,src/main/tu_1AA60,,auto,
-func_8001AEC0,func,,8001AEC0,8001AED0,,src/main/tu_1AA60,,auto,
-func_8001AF10,func,,8001AF10,8001AF20,,src/main/tu_1AA60,,auto,
+func_8001AEC0,func,,8001AEC0,8001AED0,,src/main/tu_1AA60,,auto,_._12TiledSurface: TiledSurface destructor (NON_MATCHING draft until renamed)
+func_8001AF10,func,,8001AF10,8001AF20,,src/main/tu_1AA60,,auto,TiledSurface constructor (__12TiledSurface; asm label until renamed)
 func_8001AF64,func,,8001AF64,8001AF74,,src/main/tu_1AA60,,auto,
 func_8001AF7C,func,,8001AF7C,8001AF8C,,src/main/tu_1AA60,,auto,
 func_8001AF94,func,,8001AF94,8001AFA4,,src/main/tu_1AA60,,auto,
