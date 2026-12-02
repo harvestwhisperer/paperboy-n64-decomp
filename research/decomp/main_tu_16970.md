@@ -15,8 +15,8 @@
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `func_80015D70` | `vfunc9`: fill with a pixel value | vtable | NON_MATCHING tier 2: regalloc, row-counter setup | |
-| `func_80015FD4` | `vfunc11`: copy a rectangle from memory | vtable | NON_MATCHING tier 2: regalloc, load order | |
+| `func_80015D70` | `vfunc9`: fill with a pixel value | vtable | NON_MATCHING tier 1: row counter/end registers swapped | |
+| `func_80015FD4` | `vfunc11`: copy a rectangle from memory | vtable | NON_MATCHING tier 1: regalloc, address order | |
 | `func_800162D4` | `vfunc10`: copy from another surface (palette too) | vtable | matching | |
 | `func_80016450`…`func_800164FC` | `vfunc13`…`vfunc2`: stubs, palette getter, lock/unlock | vtable | matching | |
 | `_._10GolSurface`, `__10GolSurface` | destructor, constructor | | matching | |

@@ -3,7 +3,7 @@
 #include "src/main/tu_16970.h"
 
 #ifdef NON_MATCHING
-void GolSurface::vfunc9(u32 fill) {  // differs: register allocation, row-counter setup; 2 insns short
+void GolSurface::vfunc9(u32 fill) {  // differs: row counter and row end swap registers
     u8* addr;
     s32 pitch;
     s32 didLock;
@@ -45,13 +45,14 @@ void GolSurface::vfunc9(u32 fill) {  // differs: register allocation, row-counte
         case 16: {
             u32 y = 0;
             if (height != 0) {
+                u32 v = fill;
                 width *= 2;
                 do {
                     u8* p = addr;
                     u8* end = p + width;
                     if (p < end) {
                         do {
-                            *(u16*)p = fill;
+                            *(u16*)p = v;
                             p += 2;
                         } while (p < end);
                     }
@@ -62,11 +63,12 @@ void GolSurface::vfunc9(u32 fill) {  // differs: register allocation, row-counte
             break;
         }
         case 24: {
-            u32 hi = fill >> 16;
             u32 mid = fill >> 8;
+            u32 hi = fill >> 16;
             u32 y = 0;
             if (height != 0) {
-                width = width * 2 + width;
+                u32 lo = fill;
+                width = width + width * 2;
                 do {
                     u8* p = addr;
                     u8* end = p + width;
@@ -74,7 +76,7 @@ void GolSurface::vfunc9(u32 fill) {  // differs: register allocation, row-counte
                         do {
                             *p++ = hi;
                             *p++ = mid;
-                            *p++ = fill;
+                            *p++ = lo;
                         } while (p < end);
                     }
                     addr += pitch;
@@ -86,10 +88,10 @@ void GolSurface::vfunc9(u32 fill) {  // differs: register allocation, row-counte
         case 32: {
             u32 y = 0;
             if (height != 0) {
-                width *= 4;
+                u32 rowBytes = width * 4;
                 do {
                     u8* p = addr;
-                    u8* end = p + width;
+                    u8* end = p + rowBytes;
                     if (p < end) {
                         do {
                             *(u32*)p = fill;
@@ -112,7 +114,7 @@ INCLUDE_ASM("src/main/tu_16970", func_80015D70);
 #endif
 
 #ifdef NON_MATCHING
-void GolSurface::vfunc11(s32 dstX, s32 dstY, u8* srcAddr, s32 srcPitch, Rect16970* clip) {  // differs: register allocation, load order in the 4-bit loop
+void GolSurface::vfunc11(s32 dstX, s32 dstY, u8* srcAddr, s32 srcPitch, Rect16970* clip) {  // differs: register allocation, address order in the 4-bit loop
     if (clip->unk0 >= clip->unk8) {
         return;
     }
@@ -205,11 +207,11 @@ void GolSurface::vfunc11(s32 dstX, s32 dstY, u8* srcAddr, s32 srcPitch, Rect1697
             do {
                 u8* d = dstAddr;
                 u8* dEnd = d + rowBytes;
-                if (d < dEnd) {
-                    u8* s = srcAddr;
-                    do {
-                        *d++ = *s++;
-                    } while (d < dEnd);
+                u8* s = srcAddr;
+                while (d < dEnd) {
+                    *d = *s;
+                    d++;
+                    s++;
                 }
                 dstAddr += dstPitch;
                 srcAddr += srcPitch;
