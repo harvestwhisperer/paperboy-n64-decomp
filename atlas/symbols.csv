@@ -472,14 +472,15 @@ D_80004248,rodata,,80004248,80004248,,src/main/tu_40790,,auto,
 D_80004250,rodata,,80004250,80004250,,src/main/tu_40CC0,,auto,object start after linker junk (tools/sect_junk.py)
 D_80004260,rodata,,80004260,80004260,,src/main/tu_40CC0,,auto,object start before the first referenced label
 D_80004264,rodata,,80004264,80004264,,src/main/tu_40CC0,,auto,
-D_80004320,rodata,,80004320,80004320,,src/main/tu_40D10,,auto,object start before the first referenced label
-D_8000432C,rodata,,8000432C,8000432C,,src/main/tu_40D10,,auto,
-D_80004330,rodata,,80004330,80004330,,src/main/tu_40D10,,auto,
+D_80004320,rodata,,80004320,80004320,,src/main/tu_40D10,literal,auto,"string ""file %s\n"" (D_80076160 points to it)"
+D_8000432C,rodata,,8000432C,8000432C,,src/main/tu_40D10,literal,auto,"string """""
+D_80004330,rodata,,80004330,80004330,,src/main/tu_40D10,literal,auto,"string "".bin"""
 jtbl_80004338,rodata,,80004338,80004338,,src/main/tu_40D10,,auto,
-D_8000438C,rodata,,8000438C,8000438C,,src/main/tu_40D10,,auto,
-D_80004390,rodata,,80004390,80004390,,src/main/tu_40D10,,auto,
-D_80004394,rodata,,80004394,80004394,,src/main/tu_40D10,,auto,
+D_8000438C,rodata,,8000438C,8000438C,,src/main/tu_40D10,literal,auto,
+D_80004390,rodata,,80004390,80004390,,src/main/tu_40D10,literal,auto,
+D_80004394,rodata,,80004394,80004394,,src/main/tu_40D10,literal,auto,
 _vt.12GolBinParser,rodata,,80004398,80004398,,src/main/tu_40D10,,tentative,
+D_80004448,rodata,,80004448,80004448,,pad/main_80004448,,auto,linker padding after tu_40D10's .rodata
 D_80004450,rodata,,80004450,80004450,,src/main/tu_41770,,auto,
 _vt.12Unk_80004458,rodata,,80004458,80004458,,src/main/tu_41770,,auto,
 D_80004490,rodata,,80004490,80004490,,src/main/tu_41CE0,,auto,
@@ -493,11 +494,11 @@ _vt.12Unk_80004630,rodata,,80004630,80004630,,src/main/tu_42D90,,auto,
 D_80004660,rodata,,80004660,80004660,,src/main/tu_43650,,auto,
 D_80004664,rodata,,80004664,80004664,,src/main/tu_43650,,auto,
 _vt.12Unk_80004668,rodata,,80004668,80004668,,src/main/tu_43650,,auto,
-D_800047F0,rodata,,800047F0,800047F0,,src/main/tu_43DD0,,auto,
-D_800047F4,rodata,,800047F4,800047F4,,src/main/tu_43DD0,,auto,
+D_80004690,rodata,,80004690,80004690,,src/main/tu_43DD0,literal,auto,"string ""Not a error"", first of the error strings in D_80076390"
+D_800047F0,rodata,,800047F0,800047F0,,src/main/tu_43DD0,literal,auto,"string """""
+D_800047F4,rodata,,800047F4,800047F4,,src/main/tu_43DD0,literal,auto,"string ""\\"""
 _vt.9GolStream,rodata,,800047F8,800047F8,,src/main/tu_43DD0,,tentative,
-D_80004870,rodata,,80004870,80004870,,src/main/tu_43DD0,,auto,"string ""Error reading JAM file."""
-D_80004880,rodata,,80004880,80004880,,src/main/tu_455F0,,auto,object start before the first referenced label
+D_80004870,rodata,,80004870,80004870,,src/main/tu_455F0,,auto,"string ""Error reading JAM file."" (D_80076620 points to it)"
 D_80004888,rodata,,80004888,80004888,,src/main/tu_455F0,,auto,
 D_8000488C,rodata,,8000488C,8000488C,,src/main/tu_455F0,,auto,
 _vt.13GolFileSource,rodata,,80004898,80004898,,src/main/tu_455F0,,tentative,
@@ -517,7 +518,7 @@ D_80004C64,rodata,,80004C64,80004C64,,src/main/tu_46B40,,auto,
 D_80004C68,rodata,,80004C68,80004C68,,src/main/tu_46B40,,auto,
 jtbl_80004C70,rodata,,80004C70,80004C70,,src/main/tu_46B40,,auto,
 _vt.13GolFileParser,rodata,,80004CA0,80004CA0,,src/main/tu_46B40,,tentative,
-D_80004D50,rodata,,80004D50,80004D50,,src/main/tu_46B40,,auto,
+D_80004D50,rodata,,80004D50,80004D50,,src/main/tu_46B40,static,auto,const table of the array token sequence (nextRepeatedToken)
 jtbl_80004D60,rodata,,80004D60,80004D60,,src/main/tu_477C0,,auto,
 _vt.19N64ControllerSystem,rodata,,80004DC0,80004DC0,,src/main/tu_477C0,,tentative,
 D_80004E10,rodata,,80004E10,80004E10,,src/main/tu_48AD0,,auto,
@@ -3415,21 +3416,22 @@ D_80074120,data,,80074120,800741D0,,src/main/tu_3DE40,,auto,
 D_80074130,data,,80074130,800741E0,,src/main/tu_3EE50,,auto,
 D_80074140,data,,80074140,800741F0,,src/main/tu_3F820,,auto,
 D_80074150,data,,80074150,80074200,,src/main/tu_40790,,auto,
-D_80076160,data,,80076160,80076210,,src/main/tu_40D10,,auto,
+D_80076160,data,,80076160,80076210,,src/main/tu_40D10,global,auto,parseError's message prefix format
+D_80076164,data,,80076164,80076214,,pad/main_80076164,,auto,linker padding after tu_40D10's .data
 D_80076170,data,,80076170,80076220,,src/main/tu_41770,,auto,
 D_80076180,data,,80076180,80076230,,src/main/tu_41CE0,,auto,
 D_80076380,data,,80076380,80076430,,src/main/tu_43650,,auto,
-D_80076390,data,,80076390,80076440,,src/main/tu_43DD0,,auto,
-D_800763F8,data,,800763F8,800764A8,,src/main/tu_43DD0,,auto,
-D_800763FC,data,,800763FC,800764AC,,src/main/tu_43DD0,,auto,
-D_80076400,data,,80076400,800764B0,,src/main/tu_43DD0,,auto,
-D_80076404,data,,80076404,800764B4,,src/main/tu_43DD0,,auto,
-D_80076494,data,,80076494,80076544,,src/main/tu_43DD0,,auto,
-D_80076504,data,,80076504,800765B4,,src/main/tu_43DD0,,auto,
-D_80076508,data,,80076508,800765B8,,src/main/tu_43DD0,,auto,
-D_80076608,data,,80076608,800766B8,,src/main/tu_43DD0,,auto,
-D_80076620,data,,80076620,800766D0,,src/main/tu_43DD0,,auto,pointer to D_80004870
-D_80076624,data,,80076624,800766D4,,src/main/tu_455F0,,auto,
+D_80076390,data,,80076390,80076440,,src/main/tu_43DD0,global,auto,error message table (GolStream::errorMessage)
+D_800763F8,data,,800763F8,800764A8,,src/main/tu_43DD0,global,auto,archive array (GolStream::setArchives)
+D_800763FC,data,,800763FC,800764AC,,src/main/tu_43DD0,global,auto,archive count
+D_80076400,data,,80076400,800764B0,,src/main/tu_43DD0,global,auto,search path count
+D_80076404,data,,80076404,800764B4,0x100,src/main/tu_43DD0,global,auto,current directory (GolStream::setCurrentDir)
+D_80076504,data,,80076504,800765B4,,src/main/tu_43DD0,global,auto,stream buffer heap id (GolStream::setSectorSize)
+D_80076508,data,,80076508,800765B8,,src/main/tu_43DD0,global,auto,path buffer built by GolStream::buildPath
+D_80076608,data,,80076608,800766B8,,src/main/tu_43DD0,global,auto,search paths (GolStream::addSearchPath)
+D_80076618,data,,80076618,800766C8,,pad/main_80076618,,auto,linker padding after tu_43DD0's .data
+D_80076620,data,,80076620,800766D0,,src/main/tu_455F0,,auto,pointer to D_80004870
+D_80076624,data,,80076624,800766D4,,src/main/tu_455F0,,auto,directory heap id (func_8004527C)
 D_80076630,data,,80076630,800766E0,,src/main/tu_465A0,global,auto,string table heap id (setHeapId)
 D_80076634,data,,80076634,800766E4,,pad/main_80076634,,auto,linker padding after tu_465A0's .data
 D_80076640,data,,80076640,800766F0,,src/main/tu_46B40,,auto,

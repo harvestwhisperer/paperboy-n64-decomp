@@ -1,1 +1,3 @@
 function,tu,tier,differs
+readInt__13GolFileParser,src/main/tu_46B40,2,"TOKEN_INT case builds the value in $v0, not $a0 plus a copy (one instruction short)"
+load__11GolDirEntryP9GolStream,src/main/tu_455F0,2,"`this` in $s2, not $s3; 15 instructions longer (0x4EC vs 0x4B0)"

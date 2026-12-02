@@ -10,7 +10,7 @@ extern "C" {
 extern GolFileSource* D_800763F8;
 #endif
 
-extern char* D_80076390[28];
+extern char* D_80076390[26];
 extern u32 D_800763FC;
 extern u32 D_80076400;
 extern char D_80076404[256];

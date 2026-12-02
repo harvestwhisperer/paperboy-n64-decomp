@@ -76,19 +76,19 @@ struct GolFileParser : public RomFile {
     f32 readFloat();
     s32 readInt();
     u8* func_8004698C() asm("func_8004698C");
-    s32 getInt();
-    f32 getFloat();
+    s32 getInt() asm("func_80046994");
+    f32 getFloat() asm("func_800469A0");
     f32 func_800469AC() asm("func_800469AC");
-    s32 pushBack();
-    s32 getCurrentType();
-    char* getPath();
+    s32 pushBack() asm("func_800469B8");
+    s32 getCurrentType() asm("func_800469C4");
+    char* getPath() asm("func_800469D0");
     u8* func_800469DC() asm("func_800469DC");
     u8* func_80046A14() asm("func_80046A14");
-    void expectCloseBrace();
-    void expectOpenBrace();
-    void expectCloseBracket();
-    void expectOpenBracket();
-    void readToken(s32 arg1);
+    void expectCloseBrace() asm("func_80046A4C");
+    void expectOpenBrace() asm("func_80046A68");
+    void expectCloseBracket() asm("func_80046A84");
+    void expectOpenBracket() asm("func_80046AA0");
+    void readToken(s32 arg1) asm("func_80046ABC");
 };
 
 /* A GolFileParser with concrete virtuals; only its subclasses have vtables. */
