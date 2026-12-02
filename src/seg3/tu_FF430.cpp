@@ -1,0 +1,47 @@
+#include "common.h"
+
+INCLUDE_RODATA("src/seg3/tu_FF430", D_8012A780);
+
+INCLUDE_ASM("src/seg3/tu_FF430", func_80137100);
+
+INCLUDE_RODATA("src/seg3/tu_FF430", D_8012A790);
+
+INCLUDE_RODATA("src/seg3/tu_FF430", D_8012A794);
+
+INCLUDE_RODATA("src/seg3/tu_FF430", D_8012A79C);
+
+INCLUDE_RODATA("src/seg3/tu_FF430", D_8012A7A4);
+
+INCLUDE_RODATA("src/seg3/tu_FF430", D_8012A7A8);
+
+INCLUDE_RODATA("src/seg3/tu_FF430", D_8012A7AC);
+
+INCLUDE_RODATA("src/seg3/tu_FF430", D_8012A7B0);
+
+INCLUDE_ASM("src/seg3/tu_FF430", func_8013734C);
+
+INCLUDE_ASM("src/seg3/tu_FF430", func_8013739C);
+
+INCLUDE_ASM("src/seg3/tu_FF430", func_801373E8);
+
+INCLUDE_ASM("src/seg3/tu_FF430", func_80137410);
+
+INCLUDE_ASM("src/seg3/tu_FF430", func_80137420);
+
+INCLUDE_ASM("src/seg3/tu_FF430", func_80137448);
+
+INCLUDE_ASM("src/seg3/tu_FF430", func_80137474);
+
+INCLUDE_ASM("src/seg3/tu_FF430", func_801374A0);
+
+INCLUDE_RODATA("src/seg3/tu_FF430", D_8012A7B8);
+
+INCLUDE_ASM("src/seg3/tu_FF430", func_801374B0);
+
+INCLUDE_ASM("src/seg3/tu_FF430", func_801374D4);
+
+INCLUDE_ASM("src/seg3/tu_FF430", func_80137508);
+
+INCLUDE_ASM("src/seg3/tu_FF430", func_80137524);
+
+INCLUDE_ASM("src/seg3/tu_FF430", func_801375BC);

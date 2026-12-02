@@ -21,9 +21,11 @@ last atlas function's code (junk tails trimmed, `tools/version_map.py`) and the 
 has no pad there). Objects are 0x10-aligned in every segment, so a pad of 0x10 bytes or more is
 reported.
 
-The block's line in each config is replaced by one line per TU (plus pads), the block's tus.csv
-row by one row per TU (ranges filled from the configs), and the `tu` column of every function
-inside a TU is set. Run `atlas.py gen`, `make all-versions` afterwards.
+The block's line in each config is replaced by one line per TU (plus pads), each with the block's
+type (`cpp` for game code), the block's tus.csv row by one row per TU (ranges filled from the
+configs), and the `tu` column of every function inside a TU is set. Run `atlas.py gen`,
+`tools/sect_split.py`, `make split` for every version, `tools/gen_c.py` (stub-only files are
+rewritten; a cut through real C moves by hand), split again, `make all-versions` afterwards.
 """
 from __future__ import annotations
 
@@ -245,7 +247,8 @@ def main() -> int:
         bounds = [(f, r) for _, f, r in starts[v][1:]] + [(None, b.end)]
         tu_iter = iter(starts[v])
         tu, f0, r0 = next(tu_iter)
-        new.append(f"{b.indent}- [0x{r0:X}, asm, {tu}]")
+        typ = SUBSEG.match(b.text[b.idx])[3]  # the pieces keep the block's type (asm, or cpp/c stubs)
+        new.append(f"{b.indent}- [0x{r0:X}, {typ}, {tu}]")
         for (bf, brom), nxt in zip(bounds, list(tu_iter) + [None]):
             p = b.code_end_before(brom)
             if p < brom:
@@ -254,7 +257,7 @@ def main() -> int:
                 new.append(f"{b.indent}- [0x{p:X}, textbin, {pad_name(bf)}]")
                 pads_at[index[nxt[0]] if nxt else len(spec)] = pad_name(bf)
             if nxt:
-                new.append(f"{b.indent}- [0x{nxt[2]:X}, asm, {nxt[0]}]")
+                new.append(f"{b.indent}- [0x{nxt[2]:X}, {typ}, {nxt[0]}]")
         b.text[b.idx:b.idx + 1] = new
         cfg = ROOT / "config" / v / f"splat.{v}.yaml"
         cfg.write_text("\n".join(b.text) + "\n")

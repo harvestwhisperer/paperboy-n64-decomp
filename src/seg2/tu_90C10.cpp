@@ -1,0 +1,139 @@
+#include "common.h"
+
+INCLUDE_RODATA("src/seg2/tu_90C10", D_800B4620);
+
+INCLUDE_RODATA("src/seg2/tu_90C10", D_800B4628);
+
+INCLUDE_RODATA("src/seg2/tu_90C10", D_800B4630);
+
+INCLUDE_RODATA("src/seg2/tu_90C10", D_800B4638);
+
+INCLUDE_RODATA("src/seg2/tu_90C10", D_800B4640);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800C8830);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800C8AEC);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800C8BFC);
+
+INCLUDE_RODATA("src/seg2/tu_90C10", D_800B4680);
+
+INCLUDE_RODATA("src/seg2/tu_90C10", D_800B4684);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800C8D94);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800C8EE8);
+
+INCLUDE_RODATA("src/seg2/tu_90C10", D_800B4688);
+
+INCLUDE_RODATA("src/seg2/tu_90C10", D_800B468C);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800C8FF8);
+
+INCLUDE_RODATA("src/seg2/tu_90C10", D_800B4690);
+
+INCLUDE_RODATA("src/seg2/tu_90C10", D_800B4694);
+
+INCLUDE_RODATA("src/seg2/tu_90C10", D_800B4698);
+
+INCLUDE_RODATA("src/seg2/tu_90C10", D_800B469C);
+
+INCLUDE_RODATA("src/seg2/tu_90C10", D_800B46A0);
+
+INCLUDE_RODATA("src/seg2/tu_90C10", D_800B46A4);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800C9130);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800C9358);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800C9564);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800C9788);
+
+INCLUDE_RODATA("src/seg2/tu_90C10", D_800B46AC);
+
+INCLUDE_RODATA("src/seg2/tu_90C10", D_800B46B0);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800C98A4);
+
+INCLUDE_RODATA("src/seg2/tu_90C10", D_800B46B4);
+
+INCLUDE_RODATA("src/seg2/tu_90C10", D_800B46B8);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800C99D8);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800C9B64);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800C9C7C);
+
+INCLUDE_RODATA("src/seg2/tu_90C10", D_800B46C0);
+
+INCLUDE_RODATA("src/seg2/tu_90C10", D_800B46C4);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800C9F54);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800CA08C);
+
+INCLUDE_RODATA("src/seg2/tu_90C10", D_800B46D8);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800CA1B4);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800CA1E0);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800CA204);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800CA230);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800CA254);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800CA278);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800CA294);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800CA2DC);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800CA3D8);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800CA3E0);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800CA40C);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800CA458);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800CA494);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800CA560);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800CA59C);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800CA604);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800CA640);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800CA69C);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800CA6D4);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800CA72C);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800CA83C);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800CA94C);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800CA9D4);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800CAA20);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800CAAAC);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800CAAE0);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800CAB0C);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800CAB50);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800CAB64);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800CAB70);
+
+INCLUDE_ASM("src/seg2/tu_90C10", func_800CAB7C);

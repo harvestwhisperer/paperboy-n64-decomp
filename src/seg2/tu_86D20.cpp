@@ -1,0 +1,59 @@
+#include "common.h"
+
+#if defined(VERSION_US)
+INCLUDE_RODATA("src/seg2/tu_86D20", D_800B1930);
+
+#endif
+INCLUDE_RODATA("src/seg2/tu_86D20", D_800B1938);
+
+INCLUDE_RODATA("src/seg2/tu_86D20", D_800B19D8);
+
+INCLUDE_RODATA("src/seg2/tu_86D20", D_800B19E4);
+
+INCLUDE_ASM("src/seg2/tu_86D20", func_800BE940);
+
+INCLUDE_ASM("src/seg2/tu_86D20", func_800BE9EC);
+
+INCLUDE_RODATA("src/seg2/tu_86D20", D_800B1A1C);
+
+INCLUDE_RODATA("src/seg2/tu_86D20", D_800B1A24);
+
+INCLUDE_RODATA("src/seg2/tu_86D20", D_800B1A2C);
+
+INCLUDE_RODATA("src/seg2/tu_86D20", D_800B1A34);
+
+INCLUDE_RODATA("src/seg2/tu_86D20", D_800B1A44);
+
+INCLUDE_RODATA("src/seg2/tu_86D20", D_800B1A48);
+
+INCLUDE_RODATA("src/seg2/tu_86D20", D_800B1A5C);
+
+INCLUDE_RODATA("src/seg2/tu_86D20", D_800B1A6C);
+
+INCLUDE_RODATA("src/seg2/tu_86D20", D_800B1A80);
+
+INCLUDE_RODATA("src/seg2/tu_86D20", D_800B1A90);
+
+INCLUDE_RODATA("src/seg2/tu_86D20", D_800B1A98);
+
+INCLUDE_RODATA("src/seg2/tu_86D20", D_800B1AA0);
+
+INCLUDE_RODATA("src/seg2/tu_86D20", D_800B1AB4);
+
+INCLUDE_RODATA("src/seg2/tu_86D20", D_800B1ABC);
+
+INCLUDE_RODATA("src/seg2/tu_86D20", jtbl_800B1AC0);
+
+INCLUDE_ASM("src/seg2/tu_86D20", func_800BF568);
+
+INCLUDE_ASM("src/seg2/tu_86D20", func_800BFA74);
+
+INCLUDE_ASM("src/seg2/tu_86D20", func_800BFA7C);
+
+INCLUDE_ASM("src/seg2/tu_86D20", func_800BFA84);
+
+INCLUDE_ASM("src/seg2/tu_86D20", func_800BFA8C);
+
+INCLUDE_ASM("src/seg2/tu_86D20", func_800BFA94);
+
+INCLUDE_ASM("src/seg2/tu_86D20", func_800BFAC0);

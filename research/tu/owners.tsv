@@ -1428,6 +1428,7 @@ us_vram	name	section	tu	basis	referenced_by
 800B5244	D_800B5244	rodata	src/seg2/tu_98F50	ref	src/seg2/tu_98F50
 800B5248	jtbl_800B5248	rodata	src/seg2/tu_98F50	ref	src/seg2/tu_98F50
 800B5268	jtbl_800B5268	rodata	src/seg2/tu_98F50	ref	src/seg2/tu_98F50
+800B5288	D_800B5288	rodata	src/seg2/tu_98F50	edge	
 800B5290	D_800B5290	rodata	src/seg2/tu_9BBD0	ref	src/seg2/tu_9BBD0
 800B529C	D_800B529C	rodata	src/seg2/tu_9BBD0	ref	src/seg2/tu_9BBD0
 800B52A0	D_800B52A0	rodata	src/seg2/tu_9BBD0	ref	src/seg2/tu_9BBD0

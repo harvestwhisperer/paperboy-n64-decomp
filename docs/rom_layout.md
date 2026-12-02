@@ -125,12 +125,19 @@ pointers, source text such as `"ere open"`, `"ocated;\r"`, `"Spli"`), so junk en
 `tools/sect_junk.py` finds the junk that differs between `us` and `pal` and is not a relocation, in
 the last 0x10 block before a 0x10 boundary, where a label ends or (with no further difference after
 it) inside a label that runs on into the next object (`research/tu/sect_junk.tsv`). `--apply` adds
-an atlas row at each boundary inside a label (13, mostly vtables). All 181 boundaries now fall
+an atlas row at each boundary inside a label (13, mostly vtables). All 182 boundaries (181 before the jump-table junk row) fall
 between two TUs' pieces: the owner assignment and the cuts agree with every one. Alignment inside
 one object never pads 12 bytes before a string or word, and vtables are 8-aligned (192 of 194), so
 the 4 bytes of zeros before a vtable say nothing. Junk equal in both versions is not found. Real
 version differences in data are excluded by hand (`D_80127B30`…`D_80127BCC`, 110 → 112;
 `D_800026E0`, a small-integer table).
+
+Junk after a jump table looks like more cases: stale code pointers relocate like real ones, so
+`sect_junk.py` does not see them. `jtbl_800B5268` (`tu_98F50`, 8 cases by its `sltiu`) ran on
+into two such words; in `us` they point into another TU's function (`func_800C2BB0`), which only
+links while the table is in the same object as that function. The atlas gives the table its size
+(0x20) and the junk its own row (`D_800B5288`, raw words). Other tables end in zero words or, in
+`us` `jtbl_800052B0`, a pointer to a function start (`func_80044120`); both link as they are.
 
 ## Sections per TU
 

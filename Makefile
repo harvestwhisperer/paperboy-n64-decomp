@@ -62,7 +62,7 @@ CPPFLAGS := -nostdinc -undef -P -D__GNUC__=2 -D__OPTIMIZE__ -Dmips -D__mips__ -D
             -D_MIPS_SZINT=32 -D_MIPS_SZLONG=32 -D_MIPSEB -D__CHAR_UNSIGNED__ \
             -D$(VERSION_DEFINE_$(VERSION)) -DBUILD_VERSION=VERSION_I -Iinclude -I. -Iultralib/include
 C_CPPFLAGS   := -x c -D_LANGUAGE_C $(CPPFLAGS)
-CXX_CPPFLAGS := -x c++ -D_LANGUAGE_C_PLUS_PLUS -D__cplusplus $(CPPFLAGS)
+CXX_CPPFLAGS := -x c++ -D_LANGUAGE_C_PLUS_PLUS -U__cplusplus -D__cplusplus $(CPPFLAGS)
 C_ASFLAGS := -EB -march=vr4300 -mtune=vr4300 -G0 --no-pad-sections -I. -Iinclude
 
 # ---------------------------------------------------------------- sources
@@ -133,6 +133,8 @@ atlas:
 
 lint:
 	$(PYTHON) tools/atlas/atlas.py lint
+	$(PYTHON) tools/gen_c.py --check
+	$(PYTHON) tools/sect_split.py --check
 
 clean:
 	rm -rf $(BUILD_DIR)

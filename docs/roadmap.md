@@ -111,7 +111,7 @@ Open from phase 4:
   before libultra's
 - [x] Linker-built constructor/destructor lists found (end of main and seg2 `.rodata`, 0x10 slots):
   data-only TUs `link/*` (answers the phase 1 question)
-- [x] Junk in `.rodata`/`.data` pads marks object ends too (`tools/sect_junk.py`): 181 boundaries,
+- [x] Junk in `.rodata`/`.data` pads marks object ends too (`tools/sect_junk.py`): 181 boundaries (182 with `D_800B5288`),
   all between two TUs' pieces after the cuts below
 - [x] Review pass, 6 workers (`research/tu/review/batch_*.md`, evidence sheets from
   `tools/tu_evidence.py`): 50 cuts without a pad (`research/tu/review_cuts.spec`; 13 placed by
@@ -141,4 +141,11 @@ Open from phase 5:
 - [ ] `D_800B1700` (seg2's start, used by `boot/entry` and the seg2 loader) as a linker symbol
 
 ## 6. C skeleton
-- [ ] `gen_c.py` for C++ TUs (`.cpp` of `INCLUDE_ASM`); libraries from source/archive; `make progress`
+- [x] Game TUs are `cpp` subsegments: `src/<seg>/tu_<rom>.cpp` of `INCLUDE_ASM`/`INCLUDE_RODATA`
+  stubs written by `tools/gen_c.py` (`--check` in `make lint`), `.rodata` from the
+  C++ object (`.rodata` subsegments), `.data`/`.bss` still splat asm. Loose `.rodata` stubs go
+  where every version's `.rodata` stays in address order (splat migrates some labels in one
+  version only). `tools/tu_split.py` keeps the block's type; `version_map.py` reads only `.text`
+  of the function files
+- [x] Jump-table junk: `jtbl_800B5268` sized, its junk tail `D_800B5288` (`docs/rom_layout.md`)
+- [ ] Libraries from source/archive; `make progress`

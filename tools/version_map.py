@@ -506,7 +506,13 @@ def parse_asm(ver: str, pads: list | None = None) -> list[Func]:
         cur = None
         data = False
         last = None  # the function just closed: spimdisasm leaves trailing nops outside it
+        in_text = True
         for ln in s.read_text(errors="replace").splitlines():
+            if ln.startswith(".section"):  # a C TU's function file carries its migrated .rodata
+                in_text = ln.split()[1].startswith(".text")
+                continue
+            if not in_text:
+                continue
             m = GLABEL.match(ln)
             if m and data and cur is not None and m[1] == "dlabel":
                 continue  # a label inside a data block

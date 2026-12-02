@@ -77,6 +77,9 @@ ROMs (`baserom.z64` = `us`, `baserom.pal.z64`) sit in the repo root, untracked. 
   `tools/tu_owner.py --apply && tools/sect_split.py` after changing cuts or owners, then
   `tools/tu_scan.py`/`tools/tu_evidence.py` for the evidence. `link/*` are the linker-built
   constructor/destructor lists.
+- Each game TU is a `cpp` subsegment: `src/<seg>/tu_<rom>.cpp` of `INCLUDE_ASM`/`INCLUDE_RODATA`
+  stubs from `tools/gen_c.py` (never hand-edit a stub-only file; it is regenerated). After a cut:
+  `make split` both versions, `tools/gen_c.py`, split again (asm moves to `nonmatchings/`).
 
 ## Toolchain facts
 

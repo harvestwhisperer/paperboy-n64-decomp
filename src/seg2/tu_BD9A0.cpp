@@ -1,0 +1,31 @@
+#include "common.h"
+
+INCLUDE_ASM("src/seg2/tu_BD9A0", func_800F55C0);
+
+INCLUDE_ASM("src/seg2/tu_BD9A0", func_800F5708);
+
+INCLUDE_ASM("src/seg2/tu_BD9A0", func_800F5858);
+
+INCLUDE_ASM("src/seg2/tu_BD9A0", func_800F59C4);
+
+INCLUDE_RODATA("src/seg2/tu_BD9A0", D_800B8B38);
+
+INCLUDE_RODATA("src/seg2/tu_BD9A0", D_800B8B40);
+
+INCLUDE_RODATA("src/seg2/tu_BD9A0", D_800B8B44);
+
+INCLUDE_RODATA("src/seg2/tu_BD9A0", D_800B8B48);
+
+INCLUDE_RODATA("src/seg2/tu_BD9A0", D_800B8B4C);
+
+INCLUDE_RODATA("src/seg2/tu_BD9A0", D_800B8B50);
+
+INCLUDE_RODATA("src/seg2/tu_BD9A0", D_800B8B54);
+
+INCLUDE_RODATA("src/seg2/tu_BD9A0", D_800B8B58);
+
+INCLUDE_ASM("src/seg2/tu_BD9A0", func_800F5CF8);
+
+INCLUDE_ASM("src/seg2/tu_BD9A0", func_800F5E20);
+
+INCLUDE_ASM("src/seg2/tu_BD9A0", func_800F5E98);
