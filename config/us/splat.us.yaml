@@ -150,6 +150,7 @@ segments:
       - [0x37C0, .rodata, src/main/tu_2F430]
       - [0x3838, rodatabin, pad/main_80002C38]
       - [0x3840, .rodata, src/main/tu_2F750]
+      - [0x38E8, rodatabin, pad/main_80002CE8]
       - [0x38F0, .rodata, src/main/tu_313F0]
       - [0x3948, rodatabin, pad/main_80002D48]
       - [0x3950, .rodata, src/main/tu_318E0]

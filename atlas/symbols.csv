@@ -339,12 +339,13 @@ D_80002BC0,rodata,,80002BC0,80002BC0,,src/main/tu_2F430,literal,auto,""""" (__as
 D_80002BC8,rodata,,80002BC8,80002BC8,,src/main/tu_2F430,,auto,_vt.12Unk_80002BC8 (tu_2F430 emits it; aliased there until renamed)
 D_80002C28,rodata,,80002C28,80002C28,,src/main/tu_2F430,static,auto,local copy of _vt.12Unk_80002C28 (the compiler emits it in each TU that constructs one)
 D_80002C38,rodata,,80002C38,80002C38,,pad/main_80002C38,,auto,linker padding after tu_2F430's .rodata
-D_80002C40,rodata,,80002C40,80002C40,,src/main/tu_2F750,,auto,
+D_80002C40,rodata,,80002C40,80002C40,,src/main/tu_2F750,,auto,""""" of tu_2F750's asserts (a stub: the ROM puts it before earlier functions' float literals)"
 D_80002C44,rodata,,80002C44,80002C44,,src/main/tu_2F750,,auto,
 D_80002C48,rodata,,80002C48,80002C48,,src/main/tu_2F750,,auto,
 D_80002C4C,rodata,,80002C4C,80002C4C,,src/main/tu_2F750,,auto,
 D_80002C50,rodata,,80002C50,80002C50,,src/main/tu_2F750,,auto,
-D_80002C58,rodata,,80002C58,80002C58,,src/main/tu_2F750,,auto,
+D_80002C58,rodata,,80002C58,80002C58,,src/main/tu_2F750,,auto,_vt.12Unk_80002C58 (tu_2F750 emits it; aliased there until renamed)
+D_80002CE8,rodata,,80002CE8,80002CE8,,pad/main_80002CE8,,auto,linker padding after tu_2F750's .rodata
 D_80002CF0,rodata,,80002CF0,80002CF0,,src/main/tu_313F0,literal,auto,empty string
 _vt.12Unk_80002CF8,rodata,,80002CF8,80002CF8,,src/main/tu_313F0,,auto,
 D_80002D48,rodata,,80002D48,80002D48,,pad/main_80002D48,,auto,linker padding after tu_313F0's .rodata
@@ -1976,8 +1977,8 @@ func_800303E8,func,,800303E8,800303E8,,src/main/tu_2F750,,auto,
 func_8003049C,func,,8003049C,8003049C,,src/main/tu_2F750,,auto,
 func_80030510,func,,80030510,80030510,,src/main/tu_2F750,,auto,
 func_80030690,func,,80030690,80030690,,src/main/tu_2F750,,auto,
-func_80030740,func,,80030740,80030740,,src/main/tu_2F750,,auto,
-func_80030788,func,,80030788,80030788,,src/main/tu_2F750,,auto,
+func_80030740,func,,80030740,80030740,,src/main/tu_2F750,,auto,_._12Unk_80002C58: destructor (NON_MATCHING draft until renamed)
+func_80030788,func,,80030788,80030788,,src/main/tu_2F750,,auto,__12Unk_80002C58: constructor (asm label until renamed)
 func_800307C8,func,,800307C8,800307C8,,src/main/tu_2F750,,auto,
 func_800307D4,func,,800307D4,800307D4,,src/main/tu_2F750,,auto,
 func_800307E0,func,,800307E0,800307E0,,src/main/tu_2F750,,auto,
