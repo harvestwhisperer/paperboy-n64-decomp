@@ -23,7 +23,7 @@ void func_8001EBF0(Unk_80001820* self, s32 index) {  // differs: stack slots and
     f32 blendT = 0.0f;
     s32 skip = 0;
 
-    if (!(self->flags & 0x10000) || self->animIndex >= self->animSet[index]->animCount) {
+    if (!(self->flags & 0x10000) || self->animIndex >= self->animSet[index]->numParts) {
         skip = 1;
     }
     if (skip) {
@@ -44,7 +44,7 @@ void func_8001EBF0(Unk_80001820* self, s32 index) {  // differs: stack slots and
     blendRot[2] = 0.0f;
     blendRot[3] = 1.0f;
     CmbModelPartTrackData* td = &self->animSet[index]->trackData;
-    CmbModelPartData* a = &self->animSet[index]->anims[self->animIndex];
+    CmbModelPartData* a = &self->animSet[index]->parts[self->animIndex];
     base = a->field20;
     if (self->flags & 0x40000) {
         frames = a->field26;
@@ -55,8 +55,8 @@ void func_8001EBF0(Unk_80001820* self, s32 index) {  // differs: stack slots and
     }
     if (self->flags & 0x20000) {
         Unk_80000FA0* set = self->animSet[index];
-        if (self->blendAnim < set->animCount) {
-            CmbModelPartData* b = &set->anims[self->blendAnim];
+        if (self->blendAnim < set->numParts) {
+            CmbModelPartData* b = &set->parts[self->blendAnim];
             blendBase = b->field20;
             if (self->flags & 0x400000) {
                 blendFrames = b->field26;
@@ -130,15 +130,15 @@ static inline void setAnim(Unk_80001820* e, u16 anim, s32 startFrame) {
     resetPosed(e);
     e->animIndex = anim;
     e->halfExtent = -1.0f;
-    e->animSet[0]->anims[anim].getPos((f32*)&e->target);
+    e->animSet[0]->parts[anim].getPos((f32*)&e->target);
     e->flags = (e->flags & ~0x5E0000) | 0x40000;
-    e->speed = e->animSet[0]->anims[e->animIndex].speed;
+    e->speed = e->animSet[0]->parts[e->animIndex].speed;
     if (startFrame != 0) {
         e->time = (f32)startFrame * e->speed;
     } else {
         e->time = 0.0f;
     }
-    CmbModelPartData* a = (CmbModelPartData*)(e->animIndex * sizeof(CmbModelPartData) + (u32)e->animSet[0]->anims);
+    CmbModelPartData* a = (CmbModelPartData*)(e->animIndex * sizeof(CmbModelPartData) + (u32)e->animSet[0]->parts);
     e->animVel = *(Vec3f*)a->vec1;
     e->vel = e->animVel;
 }
@@ -149,7 +149,7 @@ static inline void setAnim(Unk_80001820* e, u16 anim, s32 startFrame) {
 void Unk_80001820::func_8001F038(u16 anim, s32 blendFrames, f32 startTime, s32 a4, s32 a5, s32 loop) {  // differs: the ROM loads stack arguments a4/a5 where used, not at entry
     resetPosed(this);
     if (blendFrames == 0) {
-        setAnim(this, anim, startTime == 0.0f ? 0 : (s32)(startTime / animSet[0]->anims[animIndex].speed));
+        setAnim(this, anim, startTime == 0.0f ? 0 : (s32)(startTime / animSet[0]->parts[animIndex].speed));
         if (!loop) {
             flags &= ~0x40000;
         }
@@ -183,14 +183,14 @@ void Unk_80001820::func_8001F038(u16 anim, s32 blendFrames, f32 startTime, s32 a
             blend = 0.0f;
             blendRate = 1.0f / (f32)blendFrames;
             unkA8 = a4;
-            blendSpeed = animSet[0]->anims[blendAnim].speed;
+            blendSpeed = animSet[0]->parts[blendAnim].speed;
             unkC4 = a5;
             if (a4 == 0) {
                 animVel.x = 0.0f;
                 animVel.y = 0.0f;
                 animVel.z = 0.0f;
             }
-            blendVel = *(Vec3f*)animSet[0]->anims[blendAnim].vec1;
+            blendVel = *(Vec3f*)animSet[0]->parts[blendAnim].vec1;
         }
     }
 }
@@ -223,7 +223,7 @@ void Unk_80001820::vfunc4(s32 dt) {
                 if (unkA8 != 0) {
                     f32 t = time + fdt * speed;
                     time = t;
-                    CmbModelPartData* a = (CmbModelPartData*)(animIndex * sizeof(CmbModelPartData) + (u32)animSet[0]->anims);
+                    CmbModelPartData* a = (CmbModelPartData*)(animIndex * sizeof(CmbModelPartData) + (u32)animSet[0]->parts);
                     f32 end = (f32)(a->field24 - 1);
                     if (end < t) {
                         if (flags & 0x40000) {
@@ -235,7 +235,7 @@ void Unk_80001820::vfunc4(s32 dt) {
                 if (unkC4 != 0) {
                     f32 t = blendTime + (f32)dt * blendSpeed;
                     blendTime = t;
-                    CmbModelPartData* a = (CmbModelPartData*)(blendAnim * sizeof(CmbModelPartData) + (u32)animSet[0]->anims);
+                    CmbModelPartData* a = (CmbModelPartData*)(blendAnim * sizeof(CmbModelPartData) + (u32)animSet[0]->parts);
                     f32 end = (f32)(a->field24 - 1);
                     if (end < t) {
                         if (flags & 0x400000) {
@@ -263,7 +263,7 @@ void Unk_80001820::vfunc4(s32 dt) {
         if (!(flags & 0x20000)) {
             f32 t = time + (f32)dt * speed;
             time = t;
-            CmbModelPartData* a = (CmbModelPartData*)(animIndex * sizeof(CmbModelPartData) + (u32)animSet[0]->anims);
+            CmbModelPartData* a = (CmbModelPartData*)(animIndex * sizeof(CmbModelPartData) + (u32)animSet[0]->parts);
             f32 end = (f32)(a->field24 - 1);
             if (end <= t) {
                 if (flags & 0x40000) {
@@ -300,11 +300,11 @@ void Unk_80001820::vfunc20(s32 index) {  // differs: one multiply's register ord
     f32 rad[2];  // an array: the ROM keeps both radii on the stack
     f32 s;
     if (flags & 0x10000) {
-        CmbModelPartData* a = (CmbModelPartData*)(animIndex * sizeof(CmbModelPartData) + (u32)animSet[index]->anims);
+        CmbModelPartData* a = (CmbModelPartData*)(animIndex * sizeof(CmbModelPartData) + (u32)animSet[index]->parts);
         c = *(Vec3f*)a->vec2;
         rad[0] = a->vec2[3];
         if (flags & 0x20000) {
-            CmbModelPartData* b = (CmbModelPartData*)(blendAnim * sizeof(CmbModelPartData) + (u32)animSet[index]->anims);
+            CmbModelPartData* b = (CmbModelPartData*)(blendAnim * sizeof(CmbModelPartData) + (u32)animSet[index]->parts);
             c2 = *(Vec3f*)b->vec2;
             rad[1] = b->vec2[3];
             c.x = (c.x + c2.x) * 0.5f;
@@ -341,7 +341,7 @@ INCLUDE_RODATA("src/main/tu_1F7F0", _vt.12Unk_80001820);
 #ifdef NON_MATCHING
 void Unk_80001820::func_8001F9DC(s32 index, s32 part, s32 anim, f32* outRot) {  // differs: instruction order of the track address
     Unk_80000FA0* set = animSet[index];
-    CmbModelPartData* a = &set->anims[anim];
+    CmbModelPartData* a = &set->parts[anim];
     u16 n = a->field24;
     set->trackData.func_80020B00(outRot, &set->tracks[a->field20 + part], (f32)(n - 1), n);
 }
@@ -352,7 +352,7 @@ INCLUDE_ASM("src/main/tu_1F7F0", func_8001F9DC);
 #ifdef NON_MATCHING
 void Unk_80001820::func_8001FA58(s32 index, s32 part, s32 anim, Vec3f* outPos) {  // differs: instruction order of the track address
     Unk_80000FA0* set = animSet[index];
-    CmbModelPartData* a = &set->anims[anim];
+    CmbModelPartData* a = &set->parts[anim];
     u16 n = a->field24;
     set->trackData.func_80020860(outPos, &set->tracks[a->field20 + part], (f32)(n - 1), n);
 }
@@ -362,13 +362,13 @@ INCLUDE_ASM("src/main/tu_1F7F0", func_8001FA58);
 
 void Unk_80001820::func_8001FAD4(s32 index, s32 part, s32 anim, s32 frame, f32* outRot) {
     Unk_80000FA0* set = animSet[index];
-    CmbModelPartData* a = &set->anims[anim];
+    CmbModelPartData* a = &set->parts[anim];
     set->trackData.func_80020B00(outRot, &set->tracks[a->field20 + part], (f32)frame * speed, a->field24);
 }
 
 void Unk_80001820::func_8001FB54(s32 index, s32 part, s32 anim, s32 frame, Vec3f* outPos) {
     Unk_80000FA0* set = animSet[index];
-    CmbModelPartData* a = &set->anims[anim];
+    CmbModelPartData* a = &set->parts[anim];
     set->trackData.func_80020860(outPos, &set->tracks[a->field20 + part], (f32)frame * speed, a->field24);
 }
 
@@ -376,7 +376,7 @@ void Unk_80001820::func_8001FB54(s32 index, s32 part, s32 anim, s32 frame, Vec3f
 s32 Unk_80001820::func_8001FBD4() {
     s32 done = 0;
     if ((flags & 0x80000) ||
-        (!(flags & 0x40000) && (f32)(animSet[0]->anims[animIndex].field24 - 1) <= time)) {
+        (!(flags & 0x40000) && (f32)(animSet[0]->parts[animIndex].field24 - 1) <= time)) {
         done = 1;
     }
     return done;
