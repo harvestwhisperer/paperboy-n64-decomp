@@ -385,9 +385,8 @@ def atlas_rows(tables) -> None:
             r.update(tu=tu, status=status, scope="global")
     # libultra: function symbols of each placed archive member
     arch = ultralib.archive()
-    for lib, tu, at, n, how in tables["us"]:
-        if lib != "libultra":
-            continue
+    tus = dict.fromkeys(t[1] for v in VERSIONS for t in tables[v] if t[0] == "libultra")
+    for tu in tus:
         o = arch[ultralib.member(tu)]
         for s in o.syms:
             if s.sect != ".text" or s.kind == "SECTION" or not s.glob or s.weak or s.name.startswith("."):
