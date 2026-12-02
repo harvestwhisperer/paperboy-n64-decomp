@@ -2,6 +2,12 @@
 #define GAME_H
 
 #include "common.h"
+#include "PR/os.h"
+#include "types/unk_80000680.h"
+
+class Unk_80000B78;
+class Unk_80000830;
+class Unk_80003278;
 
 // Forward declarations of file-local types used by GameSubContext as pointers
 class Unk_800CAFA0;
@@ -144,5 +150,44 @@ class GameSubContext {
 };
 
 extern GameSubContext* D_8006AB10;
+
+// The game object (paperboy-n64 `GameContext`, a behaviour name): owns the app, the audio
+// manager and the game state; its one instance is D_8006A480.
+class GameContext : public Unk_800009F0 {
+  public:
+    /* 0x004 */ s32 unk4;
+    /* 0x008 */ s32 unk8;
+    /* 0x00C */ s32 unkC;
+    /* 0x010 */ s32 unk10;
+    /* 0x014 */ OSMesgQueue unk14;
+    /* 0x02C */ OSMesg unk2C;
+    /* 0x030 */ OSIoMesg unk30;
+    /* 0x048 */ Unk_80000B78* unk48;
+    /* 0x04C */ Unk_80000830* unk4C;
+    /* 0x050 */ s32 unk50;
+    /* 0x054 */ GameSubContext unk54;
+
+    GameContext();
+    virtual ~GameContext();
+
+    void func_80007A60() asm("func_80007A60");
+    void func_80007D70() asm("func_80007D70");
+    void func_80007DE0() asm("func_80007DE0");
+    void func_80007EC4() asm("func_80007EC4");
+    void func_80007F10() asm("func_80007F10");
+    s32 func_80007F54(s32, u8**) asm("func_80007F54");
+
+    GameSubContext* func_800080F8() asm("func_800080F8");
+    void func_80008100() asm("func_80008100");
+    Unk_80000B78* func_8000812C() asm("func_8000812C");
+    s32 func_80008138() asm("func_80008138");
+    Unk_80003278* func_80008148() asm("func_80008148");
+    Unk_80000B78* func_80008158() asm("func_80008158");
+    s32 func_80008164() asm("func_80008164");
+    static s32 func_80008174() asm("func_80008174");
+    static GameContext* func_80008184() asm("func_80008184");
+    s32 func_80008194() asm("func_80008194");
+};
+SIZE_ASSERT(GameContext, 0x650);
 
 #endif

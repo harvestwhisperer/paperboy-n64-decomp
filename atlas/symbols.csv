@@ -24,11 +24,11 @@ D_80000578,rodata,,80000578,80000578,,src/main/tu_7FE0,,auto,
 jtbl_80000598,rodata,,80000598,80000598,,src/main/tu_7FE0,,auto,
 D_800005C0,rodata,,800005C0,800005C0,,src/main/tu_7FE0,,auto,
 D_800005CC,rodata,,800005CC,800005CC,,src/main/tu_7FE0,,auto,
-D_800005D8,rodata,,800005D8,800005D8,,src/main/tu_7FE0,,auto,
-D_800005E8,rodata,,800005E8,800005E8,,src/main/tu_7FE0,,auto,
+D_800005D8,rodata,,800005D8,800005D8,,src/main/tu_7FE0,literal,auto,string GAMEDATA\AUDIO
+D_800005E8,rodata,,800005E8,800005E8,,src/main/tu_7FE0,literal,auto,string GAMEDATA
 _vt.11GameContext,rodata,,800005F8,800005F8,,src/main/tu_7FE0,,tentative,
-D_80000668,rodata,,80000668,80000668,,src/main/tu_7FE0,,auto,
-D_8000066C,rodata,,8000066C,8000066C,,src/main/tu_7FE0,,auto,
+D_80000668,rodata,,80000668,80000668,,src/main/tu_7FE0,literal,auto,float 80
+D_8000066C,rodata,,8000066C,8000066C,,src/main/tu_7FE0,literal,auto,float 4
 D_80000670,rodata,,80000670,80000670,,src/main/tu_8DA0,,auto,
 _vt.12Unk_80000680,rodata,,80000680,80000680,,src/main/tu_8E30,,auto,
 D_80000718,rodata,,80000718,80000718,,pad/main_80000718,,auto,linker padding after tu_8E30's .rodata
@@ -5415,6 +5415,7 @@ D_800BD560,rodata,,800BD560,800BD660,,src/seg2/tu_EDB10,,auto,
 D_800BD7A0,rodata,,800BD7A0,800BD8A0,,src/seg2/tu_EDC30,,auto,object start after linker junk (tools/sect_junk.py)
 D_800BD7D0,rodata,,800BD7D0,800BD8D0,,link/seg2_ctors,,auto,
 func_800BD7E0,func,,800BD7E0,800BD8E0,,src/seg2/tu_85BC0,,auto,
+addr_800BD7E0,const,,800BD7E0,800BD8E0,,link/seg2_ctors,,auto,end of seg2's static-destructor list (empty; = its start func_800BD7E0) in func_80007CB8
 func_800BDC7C,func,,800BDC7C,800BDD7C,,src/seg2/tu_85BC0,,auto,
 func_800BE768,func,,800BE768,800BE86C,,src/seg2/tu_85BC0,,auto,
 func_800BE8D8,func,,800BE8D8,800BE9DC,,src/seg2/tu_85BC0,,auto,
