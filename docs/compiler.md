@@ -334,3 +334,11 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - The compiler's local implicit destructor of a constructed class (`_._12Unk_80001910`) comes
   before the TU's deferred inline bodies only if those bodies are defined before the class's
   header is included (`tu_E8FD0`; `tu_E7550` gets it from its header's include order).
+- A Vec3f stored component by component with the first value still in a register and the
+  other two reloaded from the stack is `dst.x = v.x; dst.y = v.y; dst.z = v.z;` after the local
+  is computed; `dst = v` copies through integer registers (`func_80124384`, `Unk_8012480C`).
+- `&arr[i] + 1` gives the ROM's `+ sizeof` on the element address; `&arr[i + 1]` recomputes
+  the index (`func_80124260`).
+- A deleting destructor's atlas name can't be kept with an asm label; while the rename is
+  pending, `__asm__(".globl func_X\n.set func_X, _._5Class\n")` keeps asm callers linking
+  (`tu_E8FD0`, to delete with the rename).
