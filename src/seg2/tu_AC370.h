@@ -5,9 +5,8 @@
 #include "types/unk_800E4044.h"
 
 extern "C" {
-void func_800E3F90(Unk_800E4044*);
-void func_800E3F98(Unk_800E4044*);
-void func_800E4018(Unk_800E4044*, s32);
+extern Unk_800E4044* D_80128480;
+extern Unk_800E4044_Entry* D_80128484;
 }
 
 #endif

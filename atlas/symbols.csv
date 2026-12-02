@@ -6478,7 +6478,7 @@ func_800E3F90,func,,800E3F90,800E4170,,src/seg2/tu_AC370,,auto,
 func_800E3F98,func,,800E3F98,800E4178,,src/seg2/tu_AC370,,auto,
 func_800E3FA0,func,,800E3FA0,800E4180,,src/seg2/tu_AC370,,auto,
 func_800E3FD4,func,,800E3FD4,800E41B4,,src/seg2/tu_AC370,,auto,
-func_800E4018,func,,800E4018,800E41F8,,src/seg2/tu_AC370,,auto,
+func_800E4018,func,,800E4018,800E41F8,,src/seg2/tu_AC370,,auto,_._12Unk_800E4044 (rename pending)
 func_800E4044,func,,800E4044,800E4224,,src/seg2/tu_AC370,,auto,
 func_800E4060,func,,800E4060,800E4240,,src/seg2/tu_AC440,,auto,
 func_800E4184,func,,800E4184,800E4364,,src/seg2/tu_AC440,,auto,

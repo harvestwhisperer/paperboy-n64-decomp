@@ -57,7 +57,7 @@ void Unk_800B1DD0::vfunc3() {  // differs: levelName's address kept in a saved r
     func_800DECF0(ui);
     ui->vfunc6();
     unk24 = new Unk_800E4044;
-    func_800E3F98(unk24);
+    unk24->func_800E3F98();
     unk1C = new Unk_801158A8;
     func_80113A40(unk1C, 1, 3);
     func_800CFAE4(D_801274D0, 1);
@@ -122,10 +122,8 @@ void Unk_800B1DD0::vfunc4() {
     if (unk18 != NULL) {
         func_800D9898(unk18, 3);
     }
-    func_800E3F90(unk24);
-    if (unk24 != NULL) {
-        func_800E4018(unk24, 3);
-    }
+    unk24->func_800E3F90();
+    delete unk24;
     func_800DE930(ui);
     delete ui;
     func_80113FE0(unk1C);
