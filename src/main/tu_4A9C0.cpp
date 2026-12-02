@@ -1,17 +1,96 @@
 #include "common.h"
+#include "types/gol_file_parser.h"
 
-INCLUDE_ASM("src/main/tu_4A9C0", prepare__12Unk_800052E0);
+static s32 func_8004A00C(Unk_800052E0_Entry* a, Unk_800052E0_Entry* b);
 
-INCLUDE_ASM("src/main/tu_4A9C0", func_80049F18);
+void Unk_800052E0::prepare() {
+    s32 i;
+    s32 entryOffset;
 
-INCLUDE_ASM("src/main/tu_4A9C0", func_8004A00C);
+    this->lastMatch = NULL;
 
-INCLUDE_RODATA("src/main/tu_4A9C0", _vt.12Unk_800052E0);
+    if (*this->readyFlag != 0) {
+        return;
+    }
 
-INCLUDE_ASM("src/main/tu_4A9C0", __12Unk_800052E0);
+    i = 0;
+    entryOffset = 0;
+    qsort(this->entries, this->count, sizeof(Unk_800052E0_Entry),
+          (int (*)(const void*, const void*))func_8004A00C);
 
-INCLUDE_ASM("src/main/tu_4A9C0", getLastMatch__12Unk_800052E0);
+    for (; i < this->count; i++) {
+        Unk_800052E0_Entry* e = (Unk_800052E0_Entry*)(entryOffset + (s32)this->entries);
+        e->length = strlen(e->name);
+        entryOffset += sizeof(Unk_800052E0_Entry);
+    }
 
-INCLUDE_ASM("src/main/tu_4A9C0", isReady__12Unk_800052E0);
+    for (i = 0; i < 0x1A; i++) {
+        this->alphaIndex[i] = 0xFFFF;
+    }
 
-INCLUDE_ASM("src/main/tu_4A9C0", _._12Unk_800052E0);
+    this->alphaIndex[0x1A] = this->count;
+
+    for (i = 0; i < this->count; i++) {
+        s32 c = toupper(this->entries[i].name[0]);
+        s32 idx = c - 'A';
+        if (this->alphaIndex[idx] == 0xFFFF) {
+            this->alphaIndex[idx] = i;
+        }
+    }
+
+    for (i = 0x19; i >= 0; i--) {
+        if (this->alphaIndex[i] == 0xFFFF) {
+            this->alphaIndex[i] = this->alphaIndex[i + 1];
+        }
+    }
+
+    *this->readyFlag = 1;
+}
+
+s32 Unk_800052E0::vfunc21(char* name, s32 len) {
+    s32 c = (u8)name[0] - 'A';
+    u32 start = this->alphaIndex[c];
+    u32 end = this->alphaIndex[c + 1];
+    Unk_800052E0_Entry* p = &this->entries[start];
+
+    while (1) {
+        if (start >= end) {
+            break;
+        }
+        if (len == p->length) {
+            if (strnicmp(name, p->name, len) == 0) {
+                this->lastMatch = p->name;
+                return p->value;
+            }
+        }
+        p++;
+        start++;
+    }
+
+    this->parseError(0xD);
+    return 1;
+}
+
+/* qsort comparator: orders entries by the upper-cased first letter of their names. */
+static s32 func_8004A00C(Unk_800052E0_Entry* a, Unk_800052E0_Entry* b) {
+    u8 ca = toupper(a->name[0]);
+    u8 cb = toupper(b->name[0]);
+    if (ca < cb) {
+        return -1;
+    }
+    return ca != cb;
+}
+
+Unk_800052E0::Unk_800052E0() {
+    alphaIndex = NULL;
+    entries = NULL;
+    count = 0;
+}
+
+char* Unk_800052E0::getLastMatch() {
+    return this->lastMatch;
+}
+
+s32 Unk_800052E0::isReady() {
+    return *this->readyFlag;
+}

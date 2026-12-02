@@ -537,7 +537,9 @@ D_80004F78,rodata,,80004F78,80004F78,,src/main/tu_48AD0,,auto,
 D_80004F7C,rodata,,80004F7C,80004F7C,,src/main/tu_48AD0,,auto,
 D_80004F80,rodata,,80004F80,80004F80,,src/main/tu_48AD0,,auto,
 _vt.7RomFile,rodata,,80004F90,80004F90,,src/main/tu_49630,,tentative,
+D_80005018,rodata,,80005018,80005018,,pad/main_80005018,,auto,linker padding after tu_49630's .rodata
 _vt.12Unk_80005020,rodata,,80005020,80005020,,src/main/tu_49A80,,auto,
+D_800050B8,rodata,,800050B8,800050B8,,pad/main_800050B8,,auto,linker padding after tu_49A80's .rodata
 _vt.12Unk_800050C0,rodata,,800050C0,800050C0,,src/main/tu_49D50,,auto,
 _vt.12Unk_800050E8,rodata,,800050E8,800050E8,,src/main/tu_49D50,,auto,
 jtbl_80005140,rodata,,80005140,80005140,,src/main/tu_4A000,,auto,
@@ -548,6 +550,7 @@ jtbl_80005220,rodata,,80005220,80005220,,src/main/tu_4A000,,auto,
 jtbl_80005250,rodata,,80005250,80005250,,src/main/tu_4A000,,auto,
 jtbl_80005280,rodata,,80005280,80005280,,src/main/tu_4A000,,auto,
 jtbl_800052B0,rodata,,800052B0,800052B0,,src/main/tu_4A000,,auto,
+D_800052DC,rodata,,800052DC,800052DC,,pad/main_800052DC,,auto,linker padding after tu_4A000's .rodata
 _vt.12Unk_800052E0,rodata,,800052E0,800052E0,,src/main/tu_4A9C0,,auto,
 jtbl_80005390,rodata,,80005390,80005390,,src/main/tu_4ACE0,,auto,
 jtbl_800053B0,rodata,,800053B0,800053B0,,src/main/tu_4ACE0,,auto,
@@ -2788,12 +2791,12 @@ func_80049C24,func,,80049C24,80049C64,,src/main/tu_4A000,,auto,
 func_80049CC4,func,,80049CC4,80049D04,,src/main/tu_4A000,,auto,
 _._12Unk_800051A0,func,,80049D0C,80049D4C,,src/main/tu_4A000,,auto,
 __12Unk_800051A0,func,,80049D54,80049D94,,src/main/tu_4A000,,auto,
-func_80049DA0,func,,80049DA0,80049DE0,,src/main/tu_4A000,,auto,
-func_80049DAC,func,,80049DAC,80049DEC,,src/main/tu_4A000,,auto,
-func_80049DB4,func,,80049DB4,80049DF4,,src/main/tu_4A000,,auto,
+func_80049DA0,func,,80049DA0,80049DE0,,src/main/tu_4A000,,auto,in-class inline; the compiler emits it as func_80049DA0__12Unk_800051A0 (an asm label on it stops the vtable's emission)
+func_80049DAC,func,,80049DAC,80049DEC,,src/main/tu_4A000,,auto,in-class inline; the compiler emits it as func_80049DAC__12Unk_800051A0 (an asm label on it stops the vtable's emission)
+func_80049DB4,func,,80049DB4,80049DF4,,src/main/tu_4A000,,auto,in-class inline; the compiler emits it as func_80049DB4__12Unk_800051A0 (an asm label on it stops the vtable's emission)
 prepare__12Unk_800052E0,func,,80049DC0,80049E00,,src/main/tu_4A9C0,,tentative,
 func_80049F18,func,,80049F18,80049F58,,src/main/tu_4A9C0,,auto,
-func_8004A00C,func,,8004A00C,8004A04C,,src/main/tu_4A9C0,,auto,
+func_8004A00C,func,,8004A00C,8004A04C,,src/main/tu_4A9C0,static,auto,"qsort comparator by first letter (compareByFirstLetter in paperboy-n64); C++ static, linker name func_8004A00C__FP18Unk_800052E0_EntryT0"
 __12Unk_800052E0,func,,8004A064,8004A0A4,,src/main/tu_4A9C0,,auto,
 getLastMatch__12Unk_800052E0,func,,8004A0A4,8004A0E4,,src/main/tu_4A9C0,,tentative,
 isReady__12Unk_800052E0,func,,8004A0B0,8004A0F0,,src/main/tu_4A9C0,,tentative,
@@ -3448,10 +3451,11 @@ D_80076860,data,,80076860,80076910,,src/main/tu_477C0,,auto,
 D_80076880,data,,80076880,80076930,,src/main/tu_477C0,,auto,
 D_800768A0,data,,800768A0,80076950,,src/main/tu_477C0,,auto,
 D_800768A4,data,,800768A4,80076954,,src/main/tu_477C0,,auto,
-D_800768B0,data,,800768B0,80076960,,src/main/tu_49630,,auto,
-D_800768B4,data,,800768B4,80076964,,src/main/tu_49630,,auto,
-D_800768CC,data,,800768CC,8007697C,,src/main/tu_49630,,auto,
-D_800768D0,data,,800768D0,80076980,,src/main/tu_49630,,auto,
+D_800768B0,data,,800768B0,80076960,,src/main/tu_49630,global,auto,set by func_80048A30 (RomFile reads hang while set)
+D_800768B4,data,,800768B4,80076964,,src/main/tu_49630,global,auto,OSIoMesg of RomFile's PI DMA
+D_800768CC,data,,800768CC,8007697C,,src/main/tu_49630,global,auto,message buffer of D_800768D0
+D_800768D0,data,,800768D0,80076980,,src/main/tu_49630,global,auto,OSMesgQueue of RomFile's PI DMA
+D_800768E8,data,,800768E8,80076998,,pad/main_800768E8,,auto,linker padding after tu_49630's .data
 D_800768F0,data,,800768F0,800769A0,,src/main/tu_4BF70,,auto,
 D_80076B00,data,,80076B00,80076BB0,,src/main/tu_4BF70,,auto,
 D_80076B40,data,,80076B40,80076BF0,,src/main/tu_4BF70,,auto,

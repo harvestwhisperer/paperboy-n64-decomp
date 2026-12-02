@@ -823,3 +823,7 @@ pad/main_80000B68,pad,,,split,linker padding after tu_D2C0's .rodata
 pad/main_800049B8,pad,,,split,linker padding after tu_463C0's .rodata
 pad/main_80004A78,pad,,,split,linker padding after tu_465A0's .rodata
 pad/main_80076634,pad,,,split,linker padding after tu_465A0's .data
+pad/main_80005018,pad,,,split,linker padding after tu_49630's .rodata
+pad/main_800050B8,pad,,,split,linker padding after tu_49A80's .rodata
+pad/main_800052DC,pad,,,split,linker padding after tu_4A000's .rodata
+pad/main_800768E8,pad,,,split,linker padding after tu_49630's .data
