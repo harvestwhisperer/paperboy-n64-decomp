@@ -84,6 +84,7 @@ segments:
       - [0x15F0, .rodata, src/main/tu_D260]
       - [0x1658, rodatabin, pad/main_80000A58]
       - [0x1660, .rodata, src/main/tu_D2C0]
+      - [0x1768, rodatabin, pad/main_80000B68]
       - [0x1770, .rodata, src/main/tu_D730]
       - [0x18E0, .rodata, src/main/tu_DD50]
       - [0x18F0, .rodata, src/main/tu_E2C0]

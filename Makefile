@@ -62,10 +62,11 @@ CC1     := wibo $(SN_DIR)/gcc-2.8.1-sn/cc1n64.exe
 CC1PL   := wibo $(SN_DIR)/gcc-2.8.1-sn/cc1pln64.exe
 CFLAGS  := -quiet -G0 -O2
 ASN64   := $(PYTHON) tools/modern-asn64/modern-asn64.py
-CPPFLAGS := -nostdinc -undef -P -D__GNUC__=2 -D__OPTIMIZE__ -Dmips -D__mips__ -D__mips \
+CPPFLAGS := -nostdinc -undef -D__GNUC__=2 -D__OPTIMIZE__ -Dmips -D__mips__ -D__mips \
             -D_MIPS_SZINT=32 -D_MIPS_SZLONG=32 -D_MIPSEB -D__CHAR_UNSIGNED__ \
             -D$(VERSION_DEFINE_$(VERSION)) -DBUILD_VERSION=VERSION_I -Iinclude -I. -Iultralib/include
-C_CPPFLAGS   := -x c -D_LANGUAGE_C $(CPPFLAGS)
+# C keeps -P; C++ keeps the line markers, which scope `#pragma interface` to its own header
+C_CPPFLAGS   := -x c -D_LANGUAGE_C -P $(CPPFLAGS)
 CXX_CPPFLAGS := -x c++ -D_LANGUAGE_C_PLUS_PLUS -U__cplusplus -D__cplusplus $(CPPFLAGS)
 C_ASFLAGS := -EB -march=vr4300 -mtune=vr4300 -G0 --no-pad-sections -I. -Iinclude
 

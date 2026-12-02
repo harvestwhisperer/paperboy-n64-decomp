@@ -207,4 +207,8 @@ Open from phase 6:
   vtable, four destructors); `lib/libc/src/libc.h` (the SDK's GCC headers in `extern "C"`) and
   `UNK` (`types/unknown.h`) included by `common.h`; `gen_c --check` maps a method's identifier to
   its label through the headers
+- [x] `tu_D2C0` (`GolApp`, 29 functions, its vtable, and the local copies of an embedded file
+  class's vtable and destructor) ported from paperboy-n64, matching in every version; C++ is
+  preprocessed with line markers (`#pragma interface` scope); `obj_fit --apply` fills every
+  version
 

@@ -77,7 +77,8 @@ D_800009E8,rodata,,800009E8,800009E8,,lib/n_audio/src/n_synthesizer,literal,auto
 _vt.12Unk_800009F0,rodata,,800009F0,800009F0,0x68,src/main/tu_D260,,auto,vtable: 12 empty virtuals func_8000C6B8…func_8000C660
 D_80000A58,rodata,,80000A58,80000A58,,pad/main_80000A58,,auto,linker padding after tu_D260's .rodata
 _vt.6GolApp,rodata,,80000A60,80000A60,,src/main/tu_D2C0,,tentative,
-D_80000AE0,rodata,,80000AE0,80000AE0,,src/main/tu_D2C0,,auto,
+D_80000AE0,rodata,,80000AE0,80000AE0,0x88,src/main/tu_D2C0,static,auto,local copy of _vt.12Unk_80000AE0 (the compiler emits it in each TU that constructs one)
+D_80000B68,rodata,,80000B68,80000B68,,pad/main_80000B68,,auto,linker padding after tu_D2C0's .rodata
 D_80000B70,rodata,,80000B70,80000B70,,src/main/tu_D730,,auto,
 _vt.12Unk_80000B78,rodata,,80000B78,80000B78,,src/main/tu_D730,,auto,
 _vt.12Unk_80000BF8,rodata,,80000BF8,80000BF8,,src/main/tu_D730,,auto,
@@ -890,7 +891,7 @@ func_8000CAE0,func,,8000CAE0,8000CAF0,,src/main/tu_D2C0,,auto,
 func_8000CAF0,func,,8000CAF0,8000CB00,,src/main/tu_D2C0,,auto,
 func_8000CAFC,func,,8000CAFC,8000CB0C,,src/main/tu_D2C0,,auto,
 func_8000CB08,func,,8000CB08,8000CB18,,src/main/tu_D2C0,,auto,
-func_8000CB14,func,,8000CB14,8000CB24,,src/main/tu_D2C0,,auto,
+func_8000CB14,func,,8000CB14,8000CB24,,src/main/tu_D2C0,static,auto,local copy of Unk_80000AE0's inline destructor (_._12Unk_80000AE0)
 func_8000CB30,func,,8000CB30,8000CB40,,src/main/tu_D730,,auto,
 func_8000CB60,func,,8000CB60,8000CB70,,src/main/tu_D730,,auto,
 func_8000CB9C,func,,8000CB9C,8000CBAC,,src/main/tu_D730,,auto,

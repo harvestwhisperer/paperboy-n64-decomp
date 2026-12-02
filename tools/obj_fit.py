@@ -87,17 +87,21 @@ def scan(vers: list[str]) -> list[dict]:
 
 
 def apply(found: list[dict]) -> int:
+    """A pad row (every version: piece start + the object's size) and TU after each section that
+    ends before its piece; an existing row there gets the missing versions' addresses."""
     ref = atlas.VERSIONS[0]
     rows = atlas.read_csv(atlas.SYMBOLS, atlas.SYM_FIELDS)
     tus = atlas.read_csv(atlas.TUS, atlas.TU_FIELDS)
     have = {t["tu"] for t in tus}
-    ends: dict[tuple[str, str], dict[str, int]] = {}
+    starts = {v: {(tu, sect): (st, en) for sect, tu, st, en in pieces(v)} for v in atlas.VERSIONS}
+    sizes: dict[tuple[str, str], int] = {}
     for d in found:
-        if d["size"] is not None and d["size"] < d["end"] - d["start"] and d["end"] - d["start"] - d["size"] < 16 \
-                and d["end"] % 16 == 0:
-            ends.setdefault((d["tu"], d["sect"]), {})[d["ver"]] = d["start"] + d["size"]
+        span = d["end"] - d["start"]
+        if d["size"] is not None and d["size"] < span and span - d["size"] < 16 and d["end"] % 16 == 0:
+            sizes.setdefault((d["tu"], d["sect"]), d["size"])
     n = 0
-    for (tu, sect), e in sorted(ends.items()):
+    for (tu, sect), size in sorted(sizes.items()):
+        e = {v: starts[v][(tu, sect)][0] + size for v in atlas.VERSIONS if (tu, sect) in starts[v]}
         if ref not in e:
             continue
         kind = KIND[sect]
@@ -106,9 +110,10 @@ def apply(found: list[dict]) -> int:
         at = next((r for r in rows if r["kind"] == kind and r[ref] and int(r[ref], 16) == e[ref]), None)
         if at is None:
             at = {k: "" for k in atlas.SYM_FIELDS}
-            at.update(name=f"D_{e[ref]:08X}", kind=kind, status="auto",
-                      **{v: f"{a:08X}" for v, a in e.items()})
+            at.update(name=f"D_{e[ref]:08X}", kind=kind, status="auto")
             rows.append(at)
+        for v, a in e.items():
+            at[v] = f"{a:08X}"
         at["tu"] = pad
         at["notes"] = f"linker padding after {Path(tu).name}'s {sect}"
         if pad not in have:

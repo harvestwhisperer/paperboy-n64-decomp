@@ -65,10 +65,17 @@ only by splat's boundaries in `pal`, a junk tail word and a split made by a junk
 - A vtable is `_vt.<class>` in `.rodata`, 8-byte aligned: an empty first entry, then one
   `{delta, index; function}` entry per virtual in declaration order (`tu_D260`: twelve empty
   virtuals, laid out in reverse ROM order). It is emitted with the class's first non-inline
-  virtual. To confirm with the first such TU: a class whose virtuals are all inline or defined
-  elsewhere seems to get a local copy of its vtable, plus out-of-line copies of its inline
-  virtuals, in each TU that constructs it (`tu_D2C0`'s `D_80000AE0` with `func_8000CB14`; the
-  "inline tail" copies in many TUs).
+  virtual. A class whose virtuals are all inline or defined elsewhere gets a local copy of its
+  vtable, plus local copies of its inline virtuals (an implicit destructor), in each TU that
+  constructs one (confirmed in `tu_D2C0`: `D_80000AE0` and `func_8000CB14` are the compiler's
+  `_vt.12Unk_80000AE0` and `_._12Unk_80000AE0`; the "inline tail" copies in many TUs).
+- `#pragma interface` / `#pragma implementation "foo.h"` decide which TU owns a header's vtables
+  and inline bodies (paperboy-n64 uses them for three headers). They are scoped by the line
+  markers, so C++ is preprocessed without `-P` (with it, the pragma covers every class after it).
+- Emission order ([paperboy-n64](https://github.com/marijnvdwerf/paperboy-n64)'s probes, its `.claude/skills/n64-cpp-emission`):
+  ordinary definitions first, in source order; `inline` and in-class bodies are deferred and
+  emitted after the vtables in reverse order; vtables in reverse class-declaration order; a
+  polymorphic class's inline members are all emitted where its vtable is.
 
 ## Pipeline
 
