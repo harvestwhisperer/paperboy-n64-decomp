@@ -80,9 +80,8 @@ void N64RenderContext::func_80030CE0() {
     D_80072C2C = 0x1E000;
 }
 
-#ifdef NON_MATCHING
 // guMtxF2L with the column loop unrolled: float matrix to the RSP's fixed-point Mtx.
-static inline void N64RenderContext_mtxF2L(N64RenderContext* ctx, Mtx* m) {  // differs: the skeleton call keeps `override` in $s5 where the ROM copies it to $s0
+static inline void N64RenderContext_mtxF2L(N64RenderContext* ctx, Mtx* m) {
     u32* ai = (u32*)&m->m[0][0];
     u32* af = (u32*)&m->m[2][0];
     s32 i = 0;
@@ -104,7 +103,8 @@ static inline void N64RenderContext_mtxF2L(N64RenderContext* ctx, Mtx* m) {  // 
     } while (i < 4);
 }
 
-void N64RenderContext::vfunc43(GolModelEntity* entity, f32 f1, f32 f2) {
+#ifdef NON_MATCHING
+void N64RenderContext::vfunc43(GolModelEntity* entity, f32 f1, f32 f2) {  // differs: the skeleton call keeps `override` in $s5 where the ROM copies it to $s0
     GolWorldEntity_FrustumResult result;
     entity->vfunc6((Vec3f*)&this->unk48, &result);
     if (result.result == 0) {
@@ -142,9 +142,8 @@ void N64RenderContext::vfunc43(GolModelEntity* entity, f32 f1, f32 f2) {
 INCLUDE_ASM("src/main/tu_318E0", func_80030E88);
 #endif
 
-#ifdef NON_MATCHING
 // Whether a model's vertex array is camera-facing (types 2 and 3).
-static inline s32 N64RenderContext_isBillboard(GolModelBase* model) {  // differs: register allocation and scheduling throughout (0x554 vs 0x574 bytes)
+static inline s32 N64RenderContext_isBillboard(GolModelBase* model) {
     s32 result = FALSE;
     u16 type = model->unkC->unk2;
     if (type == 2) {
@@ -173,7 +172,8 @@ static inline void N64RenderContext_guMtxF2L(f32 mf[4][4], Mtx* m) {
     } while (i < 4);
 }
 
-void N64RenderContext::func_80031170(GolModelEntity* entity, Unk_8002BD80* dl, s32 idx) {
+#ifdef NON_MATCHING
+void N64RenderContext::func_80031170(GolModelEntity* entity, Unk_8002BD80* dl, s32 idx) {  // differs: register allocation and scheduling throughout (0x554 vs 0x574 bytes)
     GolCameraBase* camera = NULL;
     s32 billboard;
     Vec3f pos;
@@ -797,9 +797,119 @@ void N64RenderContext::func_80033528(Gfx** pgfx, GolSurface* tex) {  // differs:
 INCLUDE_ASM("src/main/tu_318E0", func_80033528);
 #endif
 
+#ifdef NON_MATCHING
+void N64RenderContext::vfunc37(GolModelEntity* entity, Unk_80033FD8* cb, s32 idx) {  // differs: `this` in $s0 not $s2, the model in $s2 not $s3; two instructions shorter
+    GolWorldEntity_FrustumResult result;
+    if (idx == -1) {
+        entity->vfunc6((Vec3f*)&this->unk48, &result);
+        if (result.result == 0) {
+            return;
+        }
+    } else {
+        result.pad = idx;
+    }
+    if (this->unk10F0 != 0) {
+        cb->vfunc1(this, entity, result.pad);
+    }
+    Unk_80002C58* model = (Unk_80002C58*)entity->anim[result.pad];
+    this->unk10F8 = N64RenderContext_isBillboard(model);
+    if (this->unk10F8) {
+        entity->func_800224FC(&this->mtxF);
+        this->mtxF.m[3][0] = entity->translation.x;
+        this->mtxF.m[3][1] = entity->translation.y;
+        this->mtxF.m[3][2] = entity->translation.z;
+        this->unk10F4 = entity->scale * entity->anim[0]->unk40;
+    } else {
+        entity->func_800243D0(&this->mtxF, result.pad);
+        this->mtxF.m[3][0] = entity->translation.x;
+        this->mtxF.m[3][1] = entity->translation.y;
+        this->mtxF.m[3][2] = entity->translation.z;
+    }
+    this->unk10EC = &this->mtxF;
+    this->unkCA8 = cb;
+    this->unkCAC.entity = entity;
+    this->unkCC8.entity = entity;
+    this->unk10E8 = model->unk4C;
+    GolModelBase* override = entity->overrideAnim[result.pad];
+    this->unk10E4 = (Unk_80002AC8*)entity->vfunc23(result.pad);
+    if (this->unk10E4 != NULL) {
+        entity->vfunc24(result.pad);
+        this->unk10E4->vfunc10(&this->mtxF);
+    }
+    model->func_8002FF7C(this, override);
+    if (this->unk10F0 != 0) {
+        cb->vfunc2(this, entity, result.pad);
+    }
+    this->unkCA8 = NULL;
+    this->unk10F0 = 0;
+}
+#else
 INCLUDE_ASM("src/main/tu_318E0", func_80033FD8);
+#endif
 
-INCLUDE_ASM("src/main/tu_318E0", func_800341F0);
+void N64RenderContext::func_800341F0(s32 first, u32 start, s32 count) {
+    Unk_80033FD8_Vertex* v = &this->unkCE4[first];
+    u32 i = start;
+    u32 end = start + count;
+    Vec3f p;
+    Vec3f n;
+    if (this->unk10F8 != 0) {
+        while (i < end) {
+            this->unk10E8->vfunc6(i, &p);
+            v->pos.x = p.x * this->unk10EC->m[0][0] * this->unk10F4;
+            v->pos.y = p.x * this->unk10EC->m[0][1] * this->unk10F4;
+            v->pos.z = p.x * this->unk10EC->m[0][2] * this->unk10F4;
+            v->pos.x += p.y * this->unk10EC->m[1][0] * this->unk10F4;
+            v->pos.y += p.y * this->unk10EC->m[1][1] * this->unk10F4;
+            v->pos.z += p.y * this->unk10EC->m[1][2] * this->unk10F4;
+            v->pos.x += p.z * this->unk10EC->m[2][0] * this->unk10F4;
+            v->pos.y += p.z * this->unk10EC->m[2][1] * this->unk10F4;
+            v->pos.z += p.z * this->unk10EC->m[2][2] * this->unk10F4;
+            v->pos.x += this->unk10EC->m[3][0];
+            v->pos.y += this->unk10EC->m[3][1];
+            v->pos.z += this->unk10EC->m[3][2];
+            this->unk10E8->vfunc8(i, &n);
+            v->normal.x = n.x * this->unk10EC->m[0][0];
+            v->normal.y = n.x * this->unk10EC->m[0][1];
+            v->normal.z = n.x * this->unk10EC->m[0][2];
+            v->normal.x += n.y * this->unk10EC->m[1][0];
+            v->normal.y += n.y * this->unk10EC->m[1][1];
+            v->normal.z += n.y * this->unk10EC->m[1][2];
+            v->normal.x += n.z * this->unk10EC->m[2][0];
+            v->normal.y += n.z * this->unk10EC->m[2][1];
+            v->normal.z += n.z * this->unk10EC->m[2][2];
+            this->unk10E8->vfunc7(i, (Vec3f*)v->uv);
+            v++;
+            i++;
+        }
+    } else {
+        while (i < end) {
+            this->unk10E8->vfunc6(i, &p);
+            v->pos.x = p.x * this->unk10EC->m[0][0];
+            v->pos.y = p.x * this->unk10EC->m[0][1];
+            v->pos.z = p.x * this->unk10EC->m[0][2];
+            v->pos.x += p.y * this->unk10EC->m[1][0];
+            v->pos.y += p.y * this->unk10EC->m[1][1];
+            v->pos.z += p.y * this->unk10EC->m[1][2];
+            v->pos.x += p.z * this->unk10EC->m[2][0];
+            v->pos.y += p.z * this->unk10EC->m[2][1];
+            v->pos.z += p.z * this->unk10EC->m[2][2];
+            v->pos.x += this->unk10EC->m[3][0];
+            v->pos.y += this->unk10EC->m[3][1];
+            v->pos.z += this->unk10EC->m[3][2];
+            this->unk10E8->vfunc9(i, (u8*)&v->normal);
+            this->unk10E8->vfunc7(i, (Vec3f*)v->uv);
+            v++;
+            i++;
+        }
+    }
+    this->unkCAC.unk10 = first;
+    this->unkCAC.unk14 = start;
+    this->unkCAC.unk18 = count;
+    if (this->unk10F0 != 0) {
+        this->unkCA8->vfunc3(&this->unkCAC);
+    }
+}
 
 void N64RenderContext::func_8003471C() {
     Viewport vp = this->unk8->viewport;
@@ -933,12 +1043,12 @@ void N64RenderContext::func_80034B58(GolMaterial* material, Gfx** pgfx) {
     *pgfx = gfx;
 }
 
-#ifdef NON_MATCHING
 // The surface's bit depth as an unsigned word (Surface_width/Surface_height are above).
 static inline u32 Surface_depth(GolSurface* s) {
     return s->hdr.bitDepth;
 }
 
+#ifdef NON_MATCHING
 void N64RenderContext::func_80034F64(GolMaterial* material, Gfx** pgfx) {  // differs: gSPTexture after the texture change: _g/w0 in a0/a1 swapped, two insns reordered
     if (this->unk10F8 != 0) {
         this->func_80034B58(material, pgfx);

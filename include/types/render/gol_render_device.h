@@ -74,8 +74,7 @@ struct Unk_80025E7C_Item {
     virtual GolTransformBase* vfunc7(s32) = 0;
     virtual UNK vfunc8() = 0;
     virtual UNK vfunc9() = 0;
-    virtual UNK vfunc10() = 0;
-    virtual void vfunc11(Mat4f* m) = 0;
+    virtual void vfunc10(Mat4f* m) = 0;
 };
 
 // The skeleton (vtable in tu_2EBF0): unk10 bones of 0x90 bytes from unk18.
