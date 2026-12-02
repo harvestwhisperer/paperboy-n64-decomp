@@ -3,6 +3,14 @@
 #include "types/app.h"
 #include "types/game.h"
 #include "types/heap.h"
+#include "types/unk_800B1B40.h"
+#include "types/unk_800B1C40.h"
+#include "types/unk_800B1CB0.h"
+#include "types/unk_800B1D20.h"
+#include "types/unk_800B1DD0.h"
+#include "types/unk_800B1E60.h"
+#include "types/unk_800B1EE8.h"
+#include "types/unk_800BFF2C.h"
 #include "src/main/tu_4BF70.h"
 #include "src/main/tu_7FE0.h"
 #include "src/main/tu_8DA0.h"
@@ -23,10 +31,10 @@ void func_800BFF50(GameSubContext* self) {
     s32 state;
     s32 var_s0;
     N64ControllerSystem* controllers;
-    Unk_800BFF50* child;
+    Unk_800B1B40* child;
     Unk_80000B78* app;
 
-    D_801295E0 = func_800BFF2C(operator new(0xC));
+    D_801295E0 = new Unk_800BFF2C;
     if (self->func_80008C68() == 7) {
         app = D_8006AB04->unk48;
         controllers = app->vfunc13();
@@ -62,22 +70,22 @@ void func_800BFF50(GameSubContext* self) {
     state = self->func_80008C74();
     switch (state) {
         case 5:
-            child = func_800C15F8(operator new(0x28));
+            child = new Unk_800B1CB0;
             break;
         case 4:
-            child = func_800C1944(operator new(0x24));
+            child = new Unk_800B1D20;
             break;
         case 3:
-            child = func_800C26D4(operator new(0x28));
+            child = new Unk_800B1EE8;
             break;
         case 1:
-            child = func_800C1E60(operator new(0x28));
+            child = new Unk_800B1DD0;
             break;
         case 7:
-            child = func_800C22EC(operator new(0x24));
+            child = new Unk_800B1E60;
             break;
         case 6:
-            child = func_800C1094(operator new(0x238));
+            child = new Unk_800B1C40;
             break;
     }
     D_8006AB10->func_800090BC();
@@ -85,23 +93,23 @@ void func_800BFF50(GameSubContext* self) {
         child->state = state;
     }
     D_801295E0->child = child;
-    func_800BFE5C(D_801295E0, self);
+    D_801295E0->func_800BFE5C(self);
     if (child != NULL) {
         child->vfunc3();
     }
-    func_800081A0(D_80125894);
+    func_800081A0((s32)D_80125894);
 #if defined(VERSION_PAL)
     if (osTvType == 0) {
         osViSetYScale(0.833f);
     }
     osViBlack(0);
 #endif
-    func_800BFE30(D_801295E0);
+    D_801295E0->func_800BFE30();
     if (child != NULL) {
         child->vfunc4();
-        child->vfunc2(3);
+        delete child;
     }
-    func_800BFDC0(D_801295E0);
+    D_801295E0->func_800BFDC0();
     if (D_801295E0 != NULL) {
         func_800BFF00(D_801295E0, 3);
     }

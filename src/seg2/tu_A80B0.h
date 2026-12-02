@@ -4,11 +4,14 @@
 #include "common.h"
 #include "types/game.h"
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void func_800E1A08(Unk_800E3F40*);
 void func_800E38A0(Unk_800E3F40*);
-struct Unk_801282B0;
-extern Unk_801282B0* D_801282B0;
+extern Unk_800E3F40* D_801282B0;
+#ifdef __cplusplus
 }
+#endif
 
 #endif

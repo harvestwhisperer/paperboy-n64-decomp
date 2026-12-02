@@ -2,7 +2,7 @@
 #include "types/unk_800BC810.h"
 #include "types/unk_800CAA20.h"
 #include "types/unk_8011AFC4.h"
-#include "types/unk_801282B0.h"
+#include "types/game.h"
 #include "types/gol_model_entity.h"
 #include "types/render/gol_render_device.h"
 #include "types/game.h"

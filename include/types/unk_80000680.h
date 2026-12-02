@@ -46,7 +46,7 @@ class Unk_80000680 : public Unk_800009F0 {
     virtual void vfunc13() = 0;
     virtual void vfunc14() = 0;
     virtual ~Unk_80000680();
-    virtual void vfunc16() = 0;
+    virtual void vfunc16(const char* name, s32 arg) = 0;
     virtual void vfunc17() = 0;
     virtual void vfunc18() = 0;
 
