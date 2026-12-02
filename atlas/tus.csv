@@ -1,0 +1,13 @@
+tu,category,us,pal,status,notes
+boot/entry,boot,1000-1060,1000-1060,split,hand-written entry stub (SN template)
+src/main_text,coarse,6BD0-C3F8,6BD0-C408,coarse,main .text up to the first junk pad; to be cut into TUs
+pad/main_8000B7F8,pad,C3F8-C400,C408-C410,split,linker padding: junk bytes (decode as j in pal)
+src/text_8000B800,coarse,C400-C44C,C410-C45C,coarse,main .text block between junk pads
+pad/main_8000B84C,pad,C44C-C450,C45C-C460,split,linker padding: junk bytes (decode as j in pal)
+src/text_8000B850,coarse,C450-109BC,C460-109CC,coarse,main .text block between junk pads
+pad/main_8000FDBC,pad,109BC-109C0,109CC-109D0,split,linker padding: junk bytes (decode as j in pal)
+src/text_8000FDC0,coarse,109C0-11B38,109D0-11B48,coarse,main .text block between junk pads
+pad/main_80010F38,pad,11B38-11B40,11B48-11B50,split,linker padding: junk bytes (source text; decode as j in pal)
+src/text_80010F40,coarse,11B40-64F60,11B50-65010,coarse,main .text up to .data; to be cut into TUs
+src/seg2_text,coarse,85BC0-EDC60,85CC0-EDE60,coarse,seg2 .text; to be cut into TUs
+src/seg3_text,coarse,F5430-1104D0,F5640-1106E0,coarse,seg3 .text; to be cut into TUs

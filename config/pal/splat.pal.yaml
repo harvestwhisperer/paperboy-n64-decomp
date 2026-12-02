@@ -1,0 +1,113 @@
+name: "Paperboy (Europe)"
+sha1: 7db4808042b9651b47592e814ac4c125b51d4d2f
+options:
+  basename: paperboy.pal
+  target_path: baserom.pal.z64
+  elf_path: build/pal/paperboy.pal.elf
+  base_path: ../..
+  platform: n64
+  # Compiler not identified yet (docs/compiler.md); the GCC preset emits GNU-as syntax.
+  compiler: GCC
+  symbol_name_format: pal_$VRAM
+
+  asm_path: asm/pal
+  # TU ids are source paths from the repo root (src/..., lib/<lib>/src/...).
+  src_path: .
+  create_c_files: False
+  generate_asm_macros_files: False
+  hasm_in_src_path: True
+  asset_path: assets/pal
+  build_path: build/pal
+  ld_script_path: build/pal/paperboy.pal.ld
+  ld_dependencies: True
+  cache_path: build/pal/.splat_cache
+
+  symbol_addrs_path:
+    - config/pal/symbol_addrs.txt
+  undefined_funcs_auto_path: config/pal/undefined_funcs_auto.txt
+  undefined_syms_auto_path: config/pal/undefined_syms_auto.txt
+
+  # every code segment: all .rodata, then .text, then .data, then .bss
+  section_order: [".rodata", ".text", ".data", ".bss"]
+  find_file_boundaries: True
+  disassemble_all: True
+  migrate_rodata_to_functions: True
+  o_as_suffix: True
+  extensions_path: tools/splat_ext
+  # layout comes from the config offsets; never insert alignment padding
+  subalign: 4
+  ld_align_section_vram_end: False
+  header_encoding: ASCII
+  string_encoding: ASCII
+  libultra_symbols: True
+  hardware_regs: True
+  gfx_ucode: f3dex
+  mips_abi_float_regs: o32
+
+segments:
+  - name: header
+    type: header
+    start: 0x0
+
+  - name: ipl3
+    type: bin
+    start: 0x40
+
+  # IPL3 copies ROM 0x1000..0x101000 to 0x80000400 and jumps to the entry stub.
+  - name: entry
+    type: code
+    start: 0x1000
+    vram: 0x80000400
+    subsegments:
+      - [0x1000, hasm, boot/entry]
+
+  - name: main
+    type: code
+    start: 0x1060
+    vram: 0x80000460
+    bss_size: 0x38820
+    subsegments:
+      - [0x1060, rodata, src/main_rodata]
+      - [0x6BD0, asm, src/main_text]
+      - [0xC408, textbin, pad/main_8000B7F8]
+      - [0xC410, asm, src/text_8000B800]
+      - [0xC45C, textbin, pad/main_8000B84C]
+      - [0xC460, asm, src/text_8000B850]
+      - [0x109CC, textbin, pad/main_8000FDBC]
+      - [0x109D0, asm, src/text_8000FDC0]
+      - [0x11B48, textbin, pad/main_80010F38]
+      - [0x11B50, asm, src/text_80010F40]
+      - [0x65010, data, src/main_data]
+      - { start: 0x79B90, type: bss, vram: 0x80078F90, name: src/main_bss }
+
+  # DMA'd to the end of main's .bss at boot.
+  - name: seg2
+    type: code
+    start: 0x79B90
+    vram: 0x800B17B0
+    bss_size: 0xB0
+    subsegments:
+      - [0x79B90, rodata, src/seg2_rodata]
+      - [0x85CC0, asm, src/seg2_text]
+      - [0xEDE60, data, src/seg2_data]
+      - { start: 0xF1BD0, type: bss, vram: 0x801297F0, name: src/seg2_bss }
+
+  - name: seg3
+    type: code
+    start: 0xF1BD0
+    vram: 0x801298A0
+    subsegments:
+      - [0xF1BD0, rodata, src/seg3_rodata]
+      - [0xF5640, asm, src/seg3_text]
+      - [0x1106E0, data, src/seg3_data]
+
+  # LJAM file archive ("game.jam")
+  - name: jam
+    type: bin
+    start: 0x1108B0
+
+  - name: romfill
+    type: bin
+    start: 0xBDE950
+
+  - [0xC00000]

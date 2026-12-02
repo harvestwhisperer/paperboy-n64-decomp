@@ -1,0 +1,31 @@
+# Paperboy (N64) decompilation
+
+Work-in-progress decompilation of *Paperboy* for the Nintendo 64. One tree rebuilds two
+versions byte-identically:
+
+| Version | ROM file | sha1 |
+|---|---|---|
+| `us` | `baserom.z64` | `b043c47b9758fa6bb289ca7dba2068bda6cafa3a` |
+| `pal` | `baserom.pal.z64` | `7db4808042b9651b47592e814ac4c125b51d4d2f` |
+
+Status: see `docs/roadmap.md`.
+
+## Build
+
+Requirements: Python 3 with `splat64`, `spimdisasm`, `rabbitizer`, and GNU binutils for MIPS
+(`mips-linux-gnu-as`, `-ld`, `-objcopy`).
+
+```
+# put the ROMs (big-endian .z64) in the repo root under the names above
+make split VERSION=us && make VERSION=us
+make all-versions
+```
+
+ROMs are not included and must never be committed.
+
+## Layout
+
+- `docs/rom_layout.md` — boot, segments, sections, junk padding
+- `docs/versions.md` — the versions and how they relate; related projects
+- `atlas/` — the symbol and TU registry (`atlas/README.md`)
+- `CLAUDE.md` — project rules

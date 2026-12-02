@@ -1,0 +1,8 @@
+name,kind,seg,us,pal,size,tu,scope,status,notes
+seg2_ROM_START,segsym,,00079AE0,00079B90,,,,named,"seg2's ROM start, DMA source in func_80007A60"
+seg3_ROM_START,segsym,,000F19C0,000F1BD0,,,,named,"seg3's ROM start (= seg2_ROM_END), DMA source in func_800C01F0/func_800C0444"
+jam_ROM_START,segsym,,001106A0,001108B0,,,,named,LJAM archive's ROM start (= seg3_ROM_END)
+romfill_ROM_START,segsym,,00BDE740,00BDE950,,,,named,end of the LJAM archive (= jam_ROM_END)
+entrypoint,func,,80000400,80000400,,boot/entry,,named,"IPL3 entry: sets sp, clears main .bss, jumps to the boot function"
+func_8000FE84,func,,8000FE84,8000FE94,,src/text_8000FDC0,,auto,boot function called by entrypoint
+D_8006F5F8,data,,8006F5F8,8006F6A8,,,,auto,initial $sp set by entrypoint (top of a .data stack)
