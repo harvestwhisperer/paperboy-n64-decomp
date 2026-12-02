@@ -136,10 +136,11 @@ jtbl_80000EB0,rodata,,80000EB0,80000EB0,,src/main/tu_11890,literal,auto,
 D_80000ED0,rodata,,80000ED0,80000ED0,,src/main/tu_11890,literal,auto,
 D_80000ED4,rodata,,80000ED4,80000ED4,,src/main/tu_11890,literal,auto,
 D_80000ED8,rodata,,80000ED8,80000ED8,,pad/main_80000ED8,,auto,linker padding after tu_11890's .rodata
-D_80000EE0,rodata,,80000EE0,80000EE0,,src/main/tu_11B40,,auto,
-D_80000EE4,rodata,,80000EE4,80000EE4,,src/main/tu_11B40,,auto,
-_vt.12Unk_80000EF0,rodata,,80000EF0,80000EF0,,src/main/tu_11B40,,auto,
-_vt.12Unk_80000FA0,rodata,,80000FA0,80000FA0,,src/main/tu_11B40,,auto,
+D_80000EE0,rodata,,80000EE0,80000EE0,,src/main/tu_11B40,literal,auto,
+D_80000EE4,rodata,,80000EE4,80000EE4,,src/main/tu_11B40,literal,auto,
+_vt.12Unk_80000EF0,rodata,,80000EF0,80000EF0,,src/main/tu_11B40,static,auto,local copy (the compiler emits it in each TU that constructs one)
+_vt.12Unk_80000FA0,rodata,,80000FA0,80000FA0,,src/main/tu_11B40,global,auto,
+D_80000FD8,rodata,,80000FD8,80000FD8,,pad/main_80000FD8,,auto,linker padding after tu_11B40's .rodata
 D_80000FE0,rodata,,80000FE0,80000FE0,,src/main/tu_12480,literal,auto,string .bmp (D_8006F610 points to it)
 D_80000FE8,rodata,,80000FE8,80000FE8,,src/main/tu_12480,literal,auto,
 jtbl_80000FF0,rodata,,80000FF0,80000FF0,,src/main/tu_12480,,auto,
@@ -159,11 +160,12 @@ D_800012C8,rodata,,800012C8,800012C8,,pad/main_800012C8,,auto,linker padding aft
 _vt.12GolDrawState,rodata,,800012D0,800012D0,,src/main/tu_17440,,tentative,
 _vt.17GolDisplaySurface,rodata,,80001320,80001320,,src/main/tu_177B0,,tentative,
 _vt.22GdbModelIndexArrayBase,rodata,,800013A0,800013A0,,src/main/tu_17880,,tentative,
-D_800013C0,rodata,,800013C0,800013C0,,src/main/tu_17910,,auto,
-D_800013C4,rodata,,800013C4,800013C4,,src/main/tu_17910,,auto,
+D_800013C0,rodata,,800013C0,800013C0,,src/main/tu_17910,literal,auto,
+D_800013C4,rodata,,800013C4,800013C4,,src/main/tu_17910,literal,auto,
 jtbl_800013D0,rodata,,800013D0,800013D0,,src/main/tu_17910,,auto,
-D_800013E8,rodata,,800013E8,800013E8,,src/main/tu_17910,,auto,
-D_80001498,rodata,,80001498,80001498,,src/main/tu_17910,,auto,
+D_800013E8,rodata,,800013E8,800013E8,,src/main/tu_17910,static,auto,_vt.12Unk_800013E8: local copy of the text parser's vtable (rename pending)
+D_80001498,rodata,,80001498,80001498,,src/main/tu_17910,global,auto,_vt.12Unk_80001498 (rename pending)
+D_800014F0,rodata,,800014F0,800014F0,,src/main/tu_18120,,auto,default character set string (D_8006F628 points to it)
 D_80001530,rodata,,80001530,80001530,,src/main/tu_18120,,auto,
 D_80001534,rodata,,80001534,80001534,,src/main/tu_18120,,auto,
 D_80001564,rodata,,80001564,80001564,,src/main/tu_18120,,auto,
@@ -270,11 +272,11 @@ _vt.10GolTgaFile,rodata,,80002268,80002268,,src/main/tu_27D10,,tentative,
 D_800022B8,rodata,,800022B8,800022B8,,pad/main_800022B8,,auto,linker padding after tu_27D10's .rodata
 D_800022C0,rodata,,800022C0,800022C0,,src/main/tu_28F80,literal,auto,
 _vt.18GdbModelIndexArray,rodata,,800022C8,800022C8,,src/main/tu_28F80,,tentative,
-D_800022F0,rodata,,800022F0,800022F0,,src/main/tu_29290,,auto,
-D_800022F4,rodata,,800022F4,800022F4,,src/main/tu_29290,,auto,
+D_800022F0,rodata,,800022F0,800022F0,,src/main/tu_29290,literal,auto,
+D_800022F4,rodata,,800022F4,800022F4,,src/main/tu_29290,literal,auto,
 jtbl_80002300,rodata,,80002300,80002300,,src/main/tu_29290,,auto,
-_vt.12Unk_80002320,rodata,,80002320,80002320,,src/main/tu_29290,,auto,
-_vt.12Unk_800023D0,rodata,,800023D0,800023D0,,src/main/tu_29290,,auto,
+_vt.12Unk_80002320,rodata,,80002320,80002320,,src/main/tu_29290,static,auto,local copy (the compiler emits it in each TU that constructs one)
+_vt.12Unk_800023D0,rodata,,800023D0,800023D0,,src/main/tu_29290,global,auto,
 D_80002430,rodata,,80002430,80002430,0x4,src/main/tu_29B80,global,auto,const ColorRGBA {0;0;0;0}: color key GolTexture::vfunc16 stores when the device sets flag 0x200
 _vt.10GolTexture,rodata,,80002438,80002438,,src/main/tu_29B80,,tentative,
 D_800024C0,rodata,,800024C0,800024C0,,src/main/tu_29ED0,literal,auto,
@@ -314,10 +316,11 @@ D_80002904,rodata,,80002904,80002904,,pad/main_80002904,,auto,linker padding aft
 D_80002910,rodata,,80002910,80002910,,src/main/tu_2C9A0,literal,auto,
 _vt.12Unk_80002918,rodata,,80002918,80002918,,src/main/tu_2C9A0,,auto,
 D_80002998,rodata,,80002998,80002998,,pad/main_80002998,,auto,linker padding after tu_2C9A0's .rodata
-D_800029A0,rodata,,800029A0,800029A0,,src/main/tu_2CD50,,auto,
-D_800029A8,rodata,,800029A8,800029A8,,src/main/tu_2CD50,,auto,
-D_80002A00,rodata,,80002A00,80002A00,,src/main/tu_2D1C0,,auto,
-D_80002A08,rodata,,80002A08,80002A08,,src/main/tu_2D1C0,,auto,
+D_800029A0,rodata,,800029A0,800029A0,,src/main/tu_2CD50,literal,auto,
+D_800029A8,rodata,,800029A8,800029A8,,src/main/tu_2CD50,global,auto,_vt.12Unk_800029A8 (rename pending)
+D_80002A00,rodata,,80002A00,80002A00,,src/main/tu_2D1C0,literal,auto,
+D_80002A08,rodata,,80002A08,80002A08,,src/main/tu_2D1C0,global,auto,_vt.12Unk_80002A08 (rename pending)
+D_80002A58,rodata,,80002A58,80002A58,,pad/main_80002A58,,auto,linker padding after tu_2D1C0's .rodata
 D_80002A60,rodata,,80002A60,80002A60,,src/main/tu_2DC10,,auto,
 D_80002A64,rodata,,80002A64,80002A64,,src/main/tu_2DC10,,auto,
 D_80002A68,rodata,,80002A68,80002A68,,src/main/tu_2DC10,,auto,
@@ -405,8 +408,9 @@ D_800034E0,rodata,,800034E0,800034E0,,src/main/tu_3A0B0,literal,auto,float 127
 D_800034E4,rodata,,800034E4,800034E4,,src/main/tu_3A0B0,literal,auto,float 32
 D_800034E8,rodata,,800034E8,800034E8,,src/main/tu_3A0B0,literal,auto,float 0.03125
 D_800034EC,rodata,,800034EC,800034EC,,src/main/tu_3A0B0,literal,auto,float 127
-D_800034F0,rodata,,800034F0,800034F0,,src/main/tu_3A620,,auto,
-_vt.12Unk_800034F8,rodata,,800034F8,800034F8,,src/main/tu_3A620,,auto,
+D_800034F0,rodata,,800034F0,800034F0,,src/main/tu_3A620,literal,auto,
+_vt.12Unk_800034F8,rodata,,800034F8,800034F8,,src/main/tu_3A620,global,auto,
+D_80003558,rodata,,80003558,80003558,,pad/main_80003558,,auto,linker padding after tu_3A620's .rodata
 _vt.12Unk_80003560,rodata,,80003560,80003560,,src/main/tu_3A950,,auto,
 D_80003798,rodata,,80003798,80003798,,pad/main_80003798,,auto,linker padding after tu_3A950's .rodata
 D_800037A0,rodata,,800037A0,800037A0,,src/main/tu_3AF40,literal,auto,empty string
@@ -1070,7 +1074,7 @@ func_80011500,func,,80011500,80011510,,src/main/tu_11B40,,auto,
 func_8001150C,func,,8001150C,8001151C,,src/main/tu_11B40,,auto,
 _._12Unk_80000FA0,func,,80011574,80011584,,src/main/tu_11B40,,auto,
 __12Unk_80000FA0,func,,800115C8,800115D8,,src/main/tu_11B40,,auto,
-_._12Unk_80000EF0,func,,80011614,80011624,,src/main/tu_11B40,,auto,
+_._12Unk_80000EF0,func,,80011614,80011624,,src/main/tu_11B40,static,auto,local copy of Unk_80000EF0's implicit destructor
 func_80011630,func,,80011630,80011640,,src/main/tu_11B40,,auto,
 func_80011668,func,,80011668,80011678,,src/main/tu_11B40,,auto,
 func_800116A8,func,,800116A8,800116B8,,src/main/tu_11B40,,auto,
@@ -1250,9 +1254,9 @@ func_8001733C,func,,8001733C,8001734C,,src/main/tu_17910,,auto,
 func_80017344,func,,80017344,80017354,,src/main/tu_17910,,auto,
 func_8001734C,func,,8001734C,8001735C,,src/main/tu_17910,,auto,
 func_80017398,func,,80017398,800173A8,,src/main/tu_17910,,auto,
-func_80017428,func,,80017428,80017438,,src/main/tu_17910,,auto,
-func_80017470,func,,80017470,80017480,,src/main/tu_17910,,auto,
-func_800174AC,func,,800174AC,800174BC,,src/main/tu_17910,,auto,
+func_80017428,func,,80017428,80017438,,src/main/tu_17910,,auto,_._12Unk_80001498 (rename pending)
+func_80017470,func,,80017470,80017480,,src/main/tu_17910,,auto,Unk_80001498 constructor (asm label)
+func_800174AC,func,,800174AC,800174BC,,src/main/tu_17910,static,auto,_._12Unk_800013E8: local copy of the text parser's implicit destructor (rename pending)
 func_800174C8,func,,800174C8,800174D8,,src/main/tu_17910,,auto,
 func_800174D4,func,,800174D4,800174E4,,src/main/tu_17910,,auto,
 func_800174FC,func,,800174FC,8001750C,,src/main/tu_17910,,auto,
@@ -1785,7 +1789,7 @@ func_80028D50,func,,80028D50,80028D60,,src/main/tu_29290,,auto,
 func_80028DD8,func,,80028DD8,80028DE8,,src/main/tu_29290,,auto,
 _._12Unk_800023D0,func,,80028E7C,80028E8C,,src/main/tu_29290,,auto,
 __12Unk_800023D0,func,,80028EC4,80028ED4,,src/main/tu_29290,,auto,
-_._12Unk_80002320,func,,80028F08,80028F18,,src/main/tu_29290,,auto,
+_._12Unk_80002320,func,,80028F08,80028F18,,src/main/tu_29290,static,auto,local copy of Unk_80002320's implicit destructor
 func_80028F24,func,,80028F24,80028F34,,src/main/tu_29290,,auto,
 func_80028F30,func,,80028F30,80028F40,,src/main/tu_29290,,auto,
 func_80028F58,func,,80028F58,80028F68,,src/main/tu_29290,,auto,
@@ -1917,8 +1921,8 @@ func_8002C2D8,func,,8002C2D8,8002C2D8,,src/main/tu_2CD50,,auto,
 func_8002C2F0,func,,8002C2F0,8002C2F0,,src/main/tu_2CD50,,auto,
 func_8002C3FC,func,,8002C3FC,8002C3FC,,src/main/tu_2CD50,,auto,
 func_8002C49C,func,,8002C49C,8002C49C,,src/main/tu_2CD50,,auto,
-func_8002C52C,func,,8002C52C,8002C52C,,src/main/tu_2CD50,,auto,
-func_8002C574,func,,8002C574,8002C574,,src/main/tu_2CD50,,auto,
+func_8002C52C,func,,8002C52C,8002C52C,,src/main/tu_2CD50,,auto,_._12Unk_800029A8 (rename pending)
+func_8002C574,func,,8002C574,8002C574,,src/main/tu_2CD50,,auto,Unk_800029A8 constructor (asm label)
 func_8002C5C0,func,,8002C5C0,8002C5C0,,src/main/tu_2D1C0,,auto,
 func_8002C778,func,,8002C778,8002C778,,src/main/tu_2D1C0,,auto,
 func_8002CABC,func,,8002CABC,8002CABC,,src/main/tu_2D1C0,,auto,
@@ -1926,8 +1930,8 @@ func_8002CCD8,func,,8002CCD8,8002CCD8,,src/main/tu_2D1C0,,auto,
 func_8002CD78,func,,8002CD78,8002CD78,,src/main/tu_2D1C0,,auto,
 func_8002CEC0,func,,8002CEC0,8002CEC0,,src/main/tu_2D1C0,,auto,
 func_8002CEE0,func,,8002CEE0,8002CEE0,,src/main/tu_2D1C0,,auto,
-func_8002CF80,func,,8002CF80,8002CF80,,src/main/tu_2D1C0,,auto,
-func_8002CFC8,func,,8002CFC8,8002CFC8,,src/main/tu_2D1C0,,auto,
+func_8002CF80,func,,8002CF80,8002CF80,,src/main/tu_2D1C0,,auto,_._12Unk_80002A08 (rename pending)
+func_8002CFC8,func,,8002CFC8,8002CFC8,,src/main/tu_2D1C0,,auto,Unk_80002A08 constructor (asm label)
 func_8002D010,func,,8002D010,8002D010,,src/main/tu_2DC10,,auto,
 func_8002DBBC,func,,8002DBBC,8002DBBC,,src/main/tu_2DC10,,auto,
 func_8002DBC8,func,,8002DBC8,8002DBC8,,src/main/tu_2DC10,,auto,
@@ -3406,7 +3410,8 @@ D_8006B5E0,data,,8006B5E0,8006B690,,src/main/tu_DD50,,auto,
 D_8006C5F0,data,,8006C5F0,8006C6A0,,src/main/tu_E2C0,,auto,
 D_8006D5F0,data,,8006D5F0,8006D6A0,,src/main/tu_109C0,,auto,
 D_8006F5F8,data,,8006F5F8,8006F6A8,,src/main/tu_109C0,,auto,initial $sp set by entrypoint (top of a .data stack)
-D_8006F600,data,,8006F600,8006F6B0,,src/main/tu_11B40,,auto,
+D_8006F600,data,,8006F600,8006F6B0,,src/main/tu_11B40,global,auto,heap id for Unk_80000FA0's arrays (-1)
+D_8006F604,data,,8006F604,8006F6B4,,pad/main_8006F604,,auto,linker padding after tu_11B40's .data
 D_8006F610,data,,8006F610,8006F6C0,,src/main/tu_12480,,auto,
 D_8006F614,data,,8006F614,8006F6C4,,pad/main_8006F614,,auto,linker padding after tu_12480's .data
 D_8006F620,data,,8006F620,8006F6D0,,src/main/tu_18120,,auto,
@@ -3431,7 +3436,8 @@ D_80070B60,data,,80070B60,80070C10,,src/main/tu_27D10,,auto,
 D_80070B64,data,,80070B64,80070C14,,pad/main_80070B64,,auto,linker padding after tu_27D10's .data
 D_80070B70,data,,80070B70,80070C20,,src/main/tu_28F80,global,auto,
 D_80070B74,data,,80070B74,80070C24,,pad/main_80070B74,,auto,linker padding after tu_28F80's .data
-D_80070B80,data,,80070B80,80070C30,,src/main/tu_29290,,auto,
+D_80070B80,data,,80070B80,80070C30,,src/main/tu_29290,global,auto,load texture images when a table is set up (1; func_80028CE8 sets it)
+D_80070B84,data,,80070B84,80070C34,,pad/main_80070B84,,auto,linker padding after tu_29290's .data
 D_80070B90,data,,80070B90,80070C40,,src/main/tu_29ED0,global,auto,
 D_80070B94,data,,80070B94,80070C44,,pad/main_80070B94,,auto,0x200C zero bytes after tu_29ED0's .data: its padding and an unreferenced 0x2000-byte block (owner unknown)
 D_80072BA0,data,,80072BA0,80072C50,,src/main/tu_2A930,,auto,
@@ -3440,7 +3446,8 @@ D_80072BB0,data,,80072BB0,80072C60,,src/main/tu_2C6A0,,auto,
 D_80072BB4,data,,80072BB4,80072C64,,pad/main_80072BB4,,auto,linker padding after tu_2C6A0's .data
 D_80072BC0,data,,80072BC0,80072C70,,src/main/tu_2C9A0,,auto,
 D_80072BC4,data,,80072BC4,80072C74,,pad/main_80072BC4,,auto,linker padding after tu_2C9A0's .data
-D_80072BD0,data,,80072BD0,80072C80,,src/main/tu_2CD50,,auto,
+D_80072BD0,data,,80072BD0,80072C80,,src/main/tu_2CD50,global,auto,heap id for Unk_800029A8's arrays (-1)
+D_80072BD4,data,,80072BD4,80072C84,,pad/main_80072BD4,,auto,linker padding after tu_2CD50's .data
 D_80072BE0,data,,80072BE0,80072C90,,src/main/tu_2DC10,,auto,
 D_80072BF0,data,,80072BF0,80072CA0,,src/main/tu_2EBF0,,auto,
 D_80072C00,data,,80072C00,80072CB0,,src/main/tu_2F430,,auto,
@@ -3457,7 +3464,8 @@ D_80072E80,data,,80072E80,80072F30,,src/main/tu_38BD0,,auto,
 D_80073280,data,,80073280,80073330,,src/main/tu_38BD0,,auto,
 D_80073880,data,,80073880,80073930,,src/main/tu_38BD0,,auto,
 D_80074080,data,,80074080,80074130,,src/main/tu_39890,,auto,
-D_80074090,data,,80074090,80074140,,src/main/tu_3A620,,auto,
+D_80074090,data,,80074090,80074140,,src/main/tu_3A620,global,auto,heap id for Unk_800034F8's textures (-1)
+D_80074094,data,,80074094,80074144,,pad/main_80074094,,auto,linker padding after tu_3A620's .data
 D_800740A0,data,,800740A0,80074150,,src/main/tu_3AF40,,auto,
 D_800740B0,data,,800740B0,80074160,,src/main/tu_3B130,,auto,
 D_800740B4,data,,800740B4,80074164,,pad/main_800740B4,,auto,linker padding after tu_3B130's .data

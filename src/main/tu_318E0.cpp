@@ -1383,19 +1383,19 @@ void N64RenderContext::vfunc29(void* src, f32 a2, Rect16970* a3, Rect16970* a4, 
 
 void N64RenderContext::vfunc28(void* a1, GolFontBase* font, UNK a3, UNK a4, f32 a5, f32 a6, UNK a7, UNK a8) {
     this->func_80034884();
-    func_800187B0(font, a1, this, a3, a4, a5, a6, a7, a8);
+    font->func_800187B0((GolString*)a1, this, a3, a4, a5, a6, (Rect16970*)a7, a8);
     this->func_8003471C();
 }
 
 void N64RenderContext::vfunc27(void* a1, GolFontBase* font, UNK a3, UNK a4, f32 a5, f32 a6, UNK a7, UNK a8) {
     this->func_80034884();
-    func_800190B8(font, a1, this, a3, a4, a5, a6, a7, a8);
+    font->func_800190B8((GolString*)a1, this, a3, a4, a5, a6, (Rect16970*)a7, a8);
     this->func_8003471C();
 }
 
 void N64RenderContext::vfunc26(void* a1, GolFontBase* font, UNK a3, UNK a4, f32 a5, f32 a6, UNK a7, UNK a8) {
     this->func_80034884();
-    func_80019250(font, a1, this, a3, a4, a5, a6, a7, a8);
+    font->func_80019250((u8*)a1, this, a3, a4, a5, a6, (Rect16970*)a7, a8);
     this->func_8003471C();
 }
 

@@ -264,3 +264,35 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   identical bodies, and its case order from writing them 3, 2, 1, 0 (`func_80034B58`).
 - Calls on an embedded member of known type need the qualified name for the ROM's direct `jal`
   (`zbuffer.GolSurface::vfunc2`, `func_80031FFC`).
+- A struct copy followed by a float store whose value was loaded before the copy (no reload,
+  the address-taken local's own store sunk below) comes from an inline setter taking the object
+  pointer and the float by value (`func_800113CC`, `setPartVec2`).
+- `if (p != NULL) return a; return b;` puts `b` first (`bnez` to `a`); `if (p == NULL) return b;
+  return a;`, the ternary or an if/else all give the ROM's fall-through to `a` (`func_800117D8`).
+- A `u16` field assigned from an `s32` struct member loads it with `lhu` of the low half; the
+  ROM's `lw` + `sh` needs the value in a local first (`s32 v = info.unk20; tex->unk34 = v;`,
+  `func_80028A38`).
+- Locals get stack slots in declaration order, lowest first: a local the ROM places below the
+  function's top-level structs is declared before them, even if only an inner block uses it
+  (`func_80028A38`: name and path buffers at sp18/sp20, the info structs above).
+- `for (; i < n; i++)` with `i` declared and zeroed before an enclosing `if` keeps the loop
+  unrotated (test at the top, `j` back), as the ROM often has (`func_80028A38`, `func_80039B50`).
+- A class with only pure virtuals declared in a `#pragma interface` header gets its vtable
+  emitted in the `#pragma implementation` TU; keep such interfaces in a header of their own.
+- gbi macros on a member pointer (`gDPPipeSync(this->dl++)`) give the ROM's
+  `lw; addu; addiu; sw` per command. A cached-state update the ROM schedules between the
+  command's constant and its store is written after the macro, as `state |= a; state &= ~b;`
+  (`func_8002C778`).
+- Two locals the ROM keeps in swapped registers: declare them (without initialiser) in the
+  other order; pseudos are numbered at declaration (`func_8002CD78`, `du`/`dv`).
+- Values the ROM loads once and reuses after a store through `this` are locals in the source
+  (`func_8002CD78`: the rectangles' coordinates).
+- A loop whose body declares a local is not rotated (the test stays at the top, `j` back at the
+  bottom); declaring the local before the loop gives the rotated loop (`func_80019408`; the
+  unrotated loops of `func_80028A38` declare `tex` in the body).
+- A run of early `return 0;` gives the ROM's chain of branches with `v0 = 0` in the delay slots;
+  `if (a && b && c)` around the body made a flag register here (`func_80018A1C`).
+- `if (x < 0) y = 0; else y = x;` falls through to the zero store, with a branch-likely to the
+  other (`bgezl`), as the ROM's clamps have; the `>=` form inverts it (`func_80018A1C`).
+- A pointer parameter the loop advances is a local copy in the source when the ROM keeps the
+  parameter in a different saved register (`func_80019250`, `u8* s = str;`).
