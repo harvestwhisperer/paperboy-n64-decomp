@@ -36,8 +36,8 @@ class Unk_800BC580 : public Unk_800BBAA0 {
     virtual ~Unk_800BC580();
     virtual s32 vfunc6(Unk_800C79C0* desc, u8 variant, s32 binary) asm("func_80117A88");
     virtual s32 vfunc7(GolWorldEntity* other) asm("func_801178C0");
-    virtual s32 vfunc8(Unk_800BC580* other, s32 a2, Vec3f* normal, Vec3f* point, s32 a5) asm("func_80116580");
-    virtual s32 vfunc9(Unk_800BC580* other, s32 a2, Vec3f* normal, Vec3f point, s32 a5) asm("func_80116838");
+    virtual s32 vfunc8(Unk_800BC580* other, f32* depth, Vec3f* normal, Vec3f* point, s32 useZ) asm("func_80116580");
+    virtual s32 vfunc9(Unk_800BC580* other, f32* depth, Vec3f* normal, Vec3f point, s32 useZ) asm("func_80116838");
     virtual s32 vfunc10() asm("func_80117B20");
     virtual void vfunc11(s32 index) asm("func_80117948"); // shows objs[index]
 
