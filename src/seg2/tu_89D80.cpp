@@ -87,6 +87,9 @@ void Unk_800B1DD0::vfunc3() {  // differs: levelName's address kept in a saved r
         case 4:
             func_800DCED4(ui, "CRED");
             break;
+#if defined(VERSION_PAL)
+        case 8:
+#endif
         default:
             D_80127954->func_800E5BB8();
             break;

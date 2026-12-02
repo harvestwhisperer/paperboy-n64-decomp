@@ -322,3 +322,28 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   `.cpp`, not in its header (`tu_49D50`).
 - `.lcomm`/`.comm` objects of 16 bytes or more are 16-aligned by ASN64 (`tu_109C0`'s statics);
   `tools/modern-asn64` does so now.
+- A 4-byte struct passed by value that the caller first copies to a temporary (`lwl/lwr`,
+  `swl/swr`) and then packs into a register byte by byte (`lbu`, `sll`, `or`) has a
+  constructor; a POD struct is passed directly, and its constant bytes fold into one `li`
+  (`Unk_800B46D8_Color`, the seg2 game states' `vfunc3`).
+- A `void` function whose last value (`new` result) stays in `$v0` while a later counter update
+  uses `$v1` returns that value: `T* p = new T; tab[n] = p; n++; return p;`
+  (`Unk_800B4860::func_800CDA70`).
+- `if (match) { found = tab[i]; break; } ... return found;` gives the ROM's copy into a saved
+  register and `j` to the epilogue; `return tab[i];` inside the loop does not
+  (`func_800CD808`).
+- `s32 r; if (p) { ...; r = x != 0; } else { r = 0; } return r;` puts the `r = 0` block after the
+  `j`, as the ROM has; `if (p) return x != 0; return 0;` puts the 0 in the branch's delay slot
+  (`func_800C02F4`).
+- A store through a second local copy of a pointer (`GameSubContext* s = sub;` ... `s->f = 1`)
+  gives the ROM's `addu $s1, $s0` copy made in a delay slot (`func_800C2194`).
+- A string literal the ROM places at the head of a TU's `.rodata`, before an earlier function's
+  float literals, comes from a `static inline` helper defined before those functions and
+  inlined into a later one (`tu_87F60`, "game.fdb").
+- An `INCLUDE_RODATA` vtable stub after compiled `.rodata` that ends on a 4-byte boundary needs
+  an `.align 3` before it (the compiler emits that alignment for a vtable): `tu_89D80`,
+  `tu_94AA0`.
+- Open (seg2 game states' `vfunc3`): whether the address of a local `char[8]` used twice across a
+  call is kept in a saved register or recomputed (`addiu $a0, $sp, 0x20` at each use) varies
+  between TUs with the same source shape; none of block scopes, inline helpers, mid-function
+  declarations or index-first expressions reproduced it.
