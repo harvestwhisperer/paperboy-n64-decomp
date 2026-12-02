@@ -6,6 +6,7 @@
 #include "types/unk_800B48A8.h"
 
 class Unk_800B8BC8;
+class Unk_800BC3F0;
 
 // tu_B38C0: a name table (Unk_800B48A8) that also keeps a growing array of game objects and
 // runs per-object virtuals over it. Base of the UI hub's screen object (Unk_800B6950, tu_A2C70)
@@ -15,8 +16,8 @@ class Unk_800B85A8 : public Unk_800B48A8 {
     /* 0x0C */ Unk_800B8BC8** items;
     /* 0x10 */ u32 capacity;
     /* 0x14 */ u32 count;
-    /* 0x18 */ s32 unk18;
-    /* 0x1C */ s32 unk1C;
+    /* 0x18 */ Unk_800BC3F0* unk18; // the world-object factory (D_801294E0)
+    /* 0x1C */ void* unk1C;         // D_80127670
 
     Unk_800B85A8() asm("func_800EB688");
     virtual ~Unk_800B85A8();
