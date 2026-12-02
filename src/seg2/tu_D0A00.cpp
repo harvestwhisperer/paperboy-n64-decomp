@@ -1,13 +1,54 @@
 #include "common.h"
+#include "types/unk_800BB290.h"
+#include "types/unk_800B9300.h"
+#include "types/unk_800C87D8.h"
+#include "types/unk_80001820.h"
 
+static inline Unk_80001820* animOf(Unk_800B8BC8* o) {
+    return o->world->obj->animEntity;
+}
+
+#ifdef NON_MATCHING
+// Puts the object where its leader is, facing the same way, in the same state.
+void Unk_800BB290::vfunc4() {  // differs: the last copy's two pointer chains load in the other order
+    Unk_800B9300* leader = obj->leader;
+    Vec3f pos = leader->pos;
+    Vec3f dir;
+    Vec3f up;
+
+    obj->leader->vfunc30(&dir, &up);
+    if (obj->unkD4 != leader->unkD4) {
+        obj->func_800FEFFC(leader->unkD4);
+    }
+    obj->vfunc31(&dir, &up);
+    obj->vfunc32(&pos, 1);
+    obj->unk144 = obj->leader->unk144;
+    animOf(obj)->speed = animOf(leader)->speed;
+}
+#else
 INCLUDE_ASM("src/seg2/tu_D0A00", func_80108620);
+#endif
 
-INCLUDE_RODATA("src/seg2/tu_D0A00", D_800BB290);
+Unk_800BB290::~Unk_800BB290() {
+}
 
-INCLUDE_ASM("src/seg2/tu_D0A00", func_8010873C);
+Unk_800BB290::Unk_800BB290() {
+    kind = 0x29;
+    obj = NULL;
+}
 
-INCLUDE_ASM("src/seg2/tu_D0A00", func_80108760);
+// Stops the object where it faces.
+void Unk_800BB290::vfunc3() {
+    Vec3f dir;
+    Vec3f up;
 
-INCLUDE_ASM("src/seg2/tu_D0A00", func_801087A0);
+    obj->vfunc30(&dir, &up);
+    obj->vfunc34(&dir, 0.0f);
+}
 
-INCLUDE_ASM("src/seg2/tu_D0A00", func_80108800);
+void Unk_800BB290::vfunc2(void* arg) {
+    unkC = arg;
+}
+
+// The destructor's atlas name.
+asm(".globl func_8010873C\n.set func_8010873C, _._12Unk_800BB290\n");

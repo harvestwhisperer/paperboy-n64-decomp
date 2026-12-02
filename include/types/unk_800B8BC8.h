@@ -8,6 +8,8 @@
 #include "types/sfx.h"
 #include "types/unk_800BC580.h"
 
+class Unk_800B9300;
+
 // What 0x70 of Unk_800B8BC8 points to: a name at 0x2C, a count at 0x90 (tu_D04A0).
 struct Unk_800B8BC8_Sub {
     /* 0x00 */ u8 pad0[0x2C];
@@ -25,10 +27,12 @@ class Unk_800B8BC8 : public Unk_800B4700 {
     /* 0x5C */ Unk_800BC580* world; // the world object it drives
     /* 0x60 */ u8 pad60[0x70 - 0x60];
     /* 0x70 */ Unk_800B8BC8_Sub* unk70;
-    /* 0x74 */ u8 pad74[0x94 - 0x74];
+    /* 0x74 */ u8 pad74[0x8C - 0x74];
+    /* 0x8C */ Unk_800B9300* leader; // the object it follows (tu_D0A00)
+    /* 0x90 */ u8 pad90[0x94 - 0x90];
     /* 0x94 */ u32 flags; // bit 0: active
     /* 0x98 */ Unk_8004D5DC sound;
-    /* 0xA4 */ u8 padA4[0xD8 - 0xA4];
+    /* 0xA4 */ u8 padA4[0xD4 - 0xA4];
 
     Unk_800B8BC8() asm("func_800FA6E0");
     virtual ~Unk_800B8BC8();
@@ -40,7 +44,7 @@ class Unk_800B8BC8 : public Unk_800B4700 {
     virtual void vfunc27() asm("func_800FA554");
     virtual void vfunc28() asm("func_800F9F94");
     virtual void vfunc29() asm("func_800FA014");
-    virtual void vfunc30(Vec3f* pos, Vec3f* dir) asm("func_800FA188");     // position and direction
+    virtual void vfunc30(Vec3f* dir, Vec3f* up) asm("func_800FA188");      // orientation
     virtual void vfunc31(Vec3f* dir, Vec3f* up) asm("func_800FA104");      // orientation
     virtual void vfunc32(Vec3f* pos, s32 arg) asm("func_800FA040");        // moves to `pos`
     virtual void vfunc33(Vec3f* vel, f32* speed) asm("func_800FA02C");     // velocity
@@ -72,6 +76,6 @@ class Unk_800B8BC8 : public Unk_800B4700 {
     void func_800FA530() asm("func_800FA530");               // clears flags bit 0
     s32 func_800F7DC0(Unk_800B8BC8* other, f32* depth, Vec3f* normal, Vec3f* point) asm("func_800F7DC0");
 };
-SIZE_ASSERT(Unk_800B8BC8, 0xD8);
+SIZE_ASSERT(Unk_800B8BC8, 0xD4);
 
 #endif
