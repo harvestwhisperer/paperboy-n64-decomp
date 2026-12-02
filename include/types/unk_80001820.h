@@ -11,17 +11,7 @@
 #include "types/gol_name_table.h"
 #include "types/cmb_model_part_data.h"
 #include "types/cmb_model_part_track_data.h"
-
-// tu_11B40's animation set (an .adb database): one CmbModelPartData per animation (`anims`,
-// `animCount`) and, for animation a and part p, the track tracks[anims[a].field20 + p].
-// Its methods are in tu_11B40 (W2); only the fields tu_1F7F0 reads are named here.
-struct Unk_80000FA0 : GolNameTable {
-    /* 0x0C */ CmbModelPartTrackData trackData;
-    /* 0x20 */ CmbModelPartTrack* tracks;
-    /* 0x24 */ s32 unk24;
-    /* 0x28 */ CmbModelPartData* anims;
-    /* 0x2C */ u32 animCount;
-};
+#include "types/unk_80000FA0.h"
 
 // The skeleton an animated entity poses: part p is vfunc7(p), a GolTransformBase.
 struct Unk_8001EBF0 : WorldNode {

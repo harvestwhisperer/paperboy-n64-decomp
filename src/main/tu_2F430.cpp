@@ -4,6 +4,8 @@
 #include "src/main/tu_4BF70.h"
 #include "src/main/tu_7FE0.h"
 
+s32 D_80072C00 = -1;
+
 void Unk_80002BC8::vfunc7(u32 index) {
     materials[index].func_8002EB08();
 }
