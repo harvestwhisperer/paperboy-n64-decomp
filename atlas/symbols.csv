@@ -31,6 +31,7 @@ D_80000668,rodata,,80000668,80000668,,src/main/tu_7FE0,,auto,
 D_8000066C,rodata,,8000066C,8000066C,,src/main/tu_7FE0,,auto,
 D_80000670,rodata,,80000670,80000670,,src/main/tu_8DA0,,auto,
 _vt.12Unk_80000680,rodata,,80000680,80000680,,src/main/tu_8E30,,auto,
+D_80000718,rodata,,80000718,80000718,,pad/main_80000718,,auto,linker padding after tu_8E30's .rodata
 D_80000720,rodata,,80000720,80000720,,src/main/tu_8EB0,,auto,
 D_80000728,rodata,,80000728,80000728,,src/main/tu_8EB0,,auto,
 D_80000730,rodata,,80000730,80000730,,src/main/tu_8EB0,,auto,
@@ -39,10 +40,11 @@ D_80000750,rodata,,80000750,80000750,,src/main/tu_8EB0,,auto,
 D_8000075C,rodata,,8000075C,8000075C,,src/main/tu_8EB0,,auto,
 D_80000764,rodata,,80000764,80000764,,src/main/tu_8EB0,,auto,
 D_80000770,rodata,,80000770,80000770,,src/main/tu_8EB0,,auto,
-D_80000800,rodata,,80000800,80000800,,src/main/tu_9E10,,auto,
-D_80000818,rodata,,80000818,80000818,,src/main/tu_9E10,,auto,
-D_80000820,rodata,,80000820,80000820,,src/main/tu_9E10,,auto,
+D_80000800,rodata,,80000800,80000800,,src/main/tu_9E10,literal,auto,string GAMEDATA\AUDIO\AUDION64
+D_80000818,rodata,,80000818,80000818,,src/main/tu_9E10,literal,auto,string GAMEMSC
+D_80000820,rodata,,80000820,80000820,,src/main/tu_9E10,literal,auto,string GAMEDATA
 _vt.12Unk_80000830,rodata,,80000830,80000830,,src/main/tu_9E10,,auto,
+D_800008A8,rodata,,800008A8,800008A8,,pad/main_800008A8,,auto,linker padding after tu_9E10's .rodata
 jtbl_800008B0,rodata,,800008B0,800008B0,,lib/n_audio/src/n_drvrNew,,auto,
 D_800008C8,rodata,,800008C8,800008C8,,lib/n_audio/src/n_drvrNew,literal,auto,
 D_800008D0,rodata,,800008D0,800008D0,,lib/n_audio/src/n_drvrNew,literal,auto,
@@ -309,14 +311,14 @@ D_80002A70,rodata,,80002A70,80002A70,,src/main/tu_2DC10,,auto,
 D_80002A78,rodata,,80002A78,80002A78,,src/main/tu_2DC10,,auto,
 D_80002AC0,rodata,,80002AC0,80002AC0,,src/main/tu_2EBF0,,auto,
 _vt.12Unk_80002AC8,rodata,,80002AC8,80002AC8,,src/main/tu_2EBF0,,auto,
-D_80002B20,rodata,,80002B20,80002B20,,src/main/tu_2EEA0,,auto,
-D_80002B24,rodata,,80002B24,80002B24,,src/main/tu_2EEA0,,auto,
-D_80002B28,rodata,,80002B28,80002B28,,src/main/tu_2EEA0,,auto,
+D_80002B20,rodata,,80002B20,80002B20,,src/main/tu_2EEA0,literal,auto,empty string
+D_80002B24,rodata,,80002B24,80002B24,,src/main/tu_2EEA0,literal,auto,float 127
+D_80002B28,rodata,,80002B28,80002B28,,src/main/tu_2EEA0,literal,auto,float 32
 _vt.12Unk_80002B30,rodata,,80002B30,80002B30,,src/main/tu_2EEA0,,auto,
-D_80002BB0,rodata,,80002BB0,80002BB0,,src/main/tu_2EEA0,,auto,
-D_80002BB4,rodata,,80002BB4,80002BB4,,src/main/tu_2EEA0,,auto,
-D_80002BB8,rodata,,80002BB8,80002BB8,,src/main/tu_2EEA0,,auto,
-D_80002BBC,rodata,,80002BBC,80002BBC,,src/main/tu_2EEA0,,auto,
+D_80002BB0,rodata,,80002BB0,80002BB0,,src/main/tu_2EEA0,literal,auto,float 127
+D_80002BB4,rodata,,80002BB4,80002BB4,,src/main/tu_2EEA0,literal,auto,float 32
+D_80002BB8,rodata,,80002BB8,80002BB8,,src/main/tu_2EEA0,literal,auto,float 0.03125
+D_80002BBC,rodata,,80002BBC,80002BBC,,src/main/tu_2EEA0,literal,auto,float 127
 D_80002BC0,rodata,,80002BC0,80002BC0,,src/main/tu_2F430,,auto,
 D_80002BC8,rodata,,80002BC8,80002BC8,,src/main/tu_2F430,,auto,
 D_80002C28,rodata,,80002C28,80002C28,,src/main/tu_2F430,,auto,
@@ -326,8 +328,9 @@ D_80002C48,rodata,,80002C48,80002C48,,src/main/tu_2F750,,auto,
 D_80002C4C,rodata,,80002C4C,80002C4C,,src/main/tu_2F750,,auto,
 D_80002C50,rodata,,80002C50,80002C50,,src/main/tu_2F750,,auto,
 D_80002C58,rodata,,80002C58,80002C58,,src/main/tu_2F750,,auto,
-D_80002CF0,rodata,,80002CF0,80002CF0,,src/main/tu_313F0,,auto,
+D_80002CF0,rodata,,80002CF0,80002CF0,,src/main/tu_313F0,literal,auto,empty string
 _vt.12Unk_80002CF8,rodata,,80002CF8,80002CF8,,src/main/tu_313F0,,auto,
+D_80002D48,rodata,,80002D48,80002D48,,pad/main_80002D48,,auto,linker padding after tu_313F0's .rodata
 D_80002D50,rodata,,80002D50,80002D50,,src/main/tu_318E0,,auto,
 D_80002D54,rodata,,80002D54,80002D54,,src/main/tu_318E0,,auto,
 D_80002D58,rodata,,80002D58,80002D58,,src/main/tu_318E0,,auto,
@@ -376,37 +379,40 @@ D_800031C0,rodata,,800031C0,800031C0,,src/main/tu_39890,,auto,
 D_80003270,rodata,,80003270,80003270,,src/main/tu_39890,,auto,
 _vt.12Unk_80003278,rodata,,80003278,80003278,,src/main/tu_39890,,auto,
 D_80003360,rodata,,80003360,80003360,,src/main/tu_39890,,auto,
-D_80003450,rodata,,80003450,80003450,,src/main/tu_3A0B0,,auto,
-D_80003454,rodata,,80003454,80003454,,src/main/tu_3A0B0,,auto,
-D_80003458,rodata,,80003458,80003458,,src/main/tu_3A0B0,,auto,
+D_80003450,rodata,,80003450,80003450,,src/main/tu_3A0B0,literal,auto,empty string
+D_80003454,rodata,,80003454,80003454,,src/main/tu_3A0B0,literal,auto,float 127
+D_80003458,rodata,,80003458,80003458,,src/main/tu_3A0B0,literal,auto,float 32
 _vt.12Unk_80003460,rodata,,80003460,80003460,,src/main/tu_3A0B0,,auto,
-D_800034E0,rodata,,800034E0,800034E0,,src/main/tu_3A0B0,,auto,
-D_800034E4,rodata,,800034E4,800034E4,,src/main/tu_3A0B0,,auto,
-D_800034E8,rodata,,800034E8,800034E8,,src/main/tu_3A0B0,,auto,
-D_800034EC,rodata,,800034EC,800034EC,,src/main/tu_3A0B0,,auto,
+D_800034E0,rodata,,800034E0,800034E0,,src/main/tu_3A0B0,literal,auto,float 127
+D_800034E4,rodata,,800034E4,800034E4,,src/main/tu_3A0B0,literal,auto,float 32
+D_800034E8,rodata,,800034E8,800034E8,,src/main/tu_3A0B0,literal,auto,float 0.03125
+D_800034EC,rodata,,800034EC,800034EC,,src/main/tu_3A0B0,literal,auto,float 127
 D_800034F0,rodata,,800034F0,800034F0,,src/main/tu_3A620,,auto,
 _vt.12Unk_800034F8,rodata,,800034F8,800034F8,,src/main/tu_3A620,,auto,
 _vt.12Unk_80003560,rodata,,80003560,80003560,,src/main/tu_3A950,,auto,
-D_800037A0,rodata,,800037A0,800037A0,,src/main/tu_3AF40,,auto,
+D_800037A0,rodata,,800037A0,800037A0,,src/main/tu_3AF40,literal,auto,empty string
 _vt.12Unk_800037A8,rodata,,800037A8,800037A8,,src/main/tu_3AF40,,auto,
-D_80003830,rodata,,80003830,80003830,,src/main/tu_3B130,,auto,
-D_80003834,rodata,,80003834,80003834,,src/main/tu_3B130,,auto,
-D_80003838,rodata,,80003838,80003838,,src/main/tu_3B130,,auto,
+D_80003830,rodata,,80003830,80003830,,src/main/tu_3B130,literal,auto,empty string
+D_80003834,rodata,,80003834,80003834,,src/main/tu_3B130,literal,auto,float 127
+D_80003838,rodata,,80003838,80003838,,src/main/tu_3B130,literal,auto,float 32
 _vt.12Unk_80003840,rodata,,80003840,80003840,,src/main/tu_3B130,,auto,
-D_800038C0,rodata,,800038C0,800038C0,,src/main/tu_3B130,,auto,
-D_800038C4,rodata,,800038C4,800038C4,,src/main/tu_3B130,,auto,
-D_800038C8,rodata,,800038C8,800038C8,,src/main/tu_3B130,,auto,
-D_800038CC,rodata,,800038CC,800038CC,,src/main/tu_3B130,,auto,
-D_800038D0,rodata,,800038D0,800038D0,,src/main/tu_3B130,,auto,
-D_800038D4,rodata,,800038D4,800038D4,,src/main/tu_3B130,,auto,
-D_800038E0,rodata,,800038E0,800038E0,,src/main/tu_3B720,,auto,
-D_800038E4,rodata,,800038E4,800038E4,,src/main/tu_3B720,,auto,
-D_800038E8,rodata,,800038E8,800038E8,,src/main/tu_3B720,,auto,
+D_800038C0,rodata,,800038C0,800038C0,,src/main/tu_3B130,literal,auto,float 127
+D_800038C4,rodata,,800038C4,800038C4,,src/main/tu_3B130,literal,auto,float 127
+D_800038C8,rodata,,800038C8,800038C8,,src/main/tu_3B130,literal,auto,float 32
+D_800038CC,rodata,,800038CC,800038CC,,src/main/tu_3B130,literal,auto,float 127
+D_800038D0,rodata,,800038D0,800038D0,,src/main/tu_3B130,literal,auto,float 0.03125
+D_800038D4,rodata,,800038D4,800038D4,,src/main/tu_3B130,literal,auto,float 127
+D_800038D8,rodata,,800038D8,800038D8,,pad/main_800038D8,,auto,linker padding after tu_3B130's .rodata
+D_800038E0,rodata,,800038E0,800038E0,,src/main/tu_3B720,literal,auto,float 127
+D_800038E4,rodata,,800038E4,800038E4,,src/main/tu_3B720,literal,auto,float 32
+D_800038E8,rodata,,800038E8,800038E8,,src/main/tu_3B720,literal,auto,empty string
 _vt.12Unk_800038F0,rodata,,800038F0,800038F0,,src/main/tu_3B720,,auto,
-D_80003970,rodata,,80003970,80003970,,src/main/tu_3BBA0,,auto,
+D_80003970,rodata,,80003970,80003970,,src/main/tu_3BBA0,literal,auto,empty string
 _vt.12Unk_80003978,rodata,,80003978,80003978,,src/main/tu_3BBA0,,auto,
-D_80003A00,rodata,,80003A00,80003A00,,src/main/tu_3BEB0,,auto,
+D_800039F8,rodata,,800039F8,800039F8,,pad/main_800039F8,,auto,linker padding after tu_3BBA0's .rodata
+D_80003A00,rodata,,80003A00,80003A00,,src/main/tu_3BEB0,literal,auto,empty string
 _vt.12Unk_80003A08,rodata,,80003A08,80003A08,,src/main/tu_3BEB0,,auto,
+D_80003A78,rodata,,80003A78,80003A78,,pad/main_80003A78,,auto,linker padding after tu_3BEB0's .rodata
 D_80003A80,rodata,,80003A80,80003A80,,src/main/tu_3C030,,auto,
 D_80003A84,rodata,,80003A84,80003A84,,src/main/tu_3C030,,auto,
 D_80003A8C,rodata,,80003A8C,80003A8C,,src/main/tu_3C030,,auto,
@@ -733,6 +739,8 @@ func_80007660,func,,80007660,80007660,,src/main/tu_7FE0,,auto,
 func_80007898,func,,80007898,80007898,,src/main/tu_7FE0,,auto,
 func_800078B8,func,,800078B8,800078B8,,src/main/tu_7FE0,,auto,
 func_800078DC,func,,800078DC,800078DC,,src/main/tu_7FE0,,auto,
+func_800079A8,func,,800079A8,800079A8,,src/main/tu_7FE0,,auto,assertion failure: formats the message into D_80079360 and breaks
+func_800079F4,func,,800079F4,800079F4,,src/main/tu_7FE0,,auto,
 func_80007A60,func,,80007A60,80007A60,,src/main/tu_7FE0,,auto,
 func_80007CB8,func,,80007CB8,80007CB8,,src/main/tu_7FE0,,auto,
 func_80007D14,func,,80007D14,80007D14,,src/main/tu_7FE0,,auto,
@@ -3340,6 +3348,7 @@ D_8006AB00,data,,8006AB00,8006ABB0,,src/main/tu_7FE0,,auto,
 D_8006AB04,data,,8006AB04,8006ABB4,,src/main/tu_7FE0,,auto,
 D_8006AB10,data,,8006AB10,8006ABC0,,src/main/tu_7FE0,,auto,
 D_8006AB20,data,,8006AB20,8006ABD0,,src/main/tu_9E10,,auto,
+D_8006AB24,data,,8006AB24,8006ABD4,,pad/main_8006AB24,,auto,linker padding after tu_9E10's .data
 SMALLROOM_PARAMS_N,data,,8006AB30,8006ABE0,,lib/n_audio/src/n_drvrNew,global,lib,
 BIGROOM_PARAMS_N,data,,8006AB98,8006AC48,,lib/n_audio/src/n_drvrNew,global,lib,
 ECHO_PARAMS_N,data,,8006AC20,8006ACD0,,lib/n_audio/src/n_drvrNew,global,lib,
@@ -3386,6 +3395,7 @@ D_80072BE0,data,,80072BE0,80072C90,,src/main/tu_2DC10,,auto,
 D_80072BF0,data,,80072BF0,80072CA0,,src/main/tu_2EBF0,,auto,
 D_80072C00,data,,80072C00,80072CB0,,src/main/tu_2F430,,auto,
 D_80072C10,data,,80072C10,80072CC0,,src/main/tu_313F0,,auto,
+D_80072C14,data,,80072C14,80072CC4,,pad/main_80072C14,,auto,linker padding after tu_313F0's .data
 D_80072C20,data,,80072C20,80072CD0,,src/main/tu_318E0,,auto,
 D_80072C24,data,,80072C24,80072CD4,,src/main/tu_318E0,,auto,
 D_80072C28,data,,80072C28,80072CD8,,src/main/tu_318E0,,auto,
@@ -3400,7 +3410,9 @@ D_80074080,data,,80074080,80074130,,src/main/tu_39890,,auto,
 D_80074090,data,,80074090,80074140,,src/main/tu_3A620,,auto,
 D_800740A0,data,,800740A0,80074150,,src/main/tu_3AF40,,auto,
 D_800740B0,data,,800740B0,80074160,,src/main/tu_3B130,,auto,
+D_800740B4,data,,800740B4,80074164,,pad/main_800740B4,,auto,linker padding after tu_3B130's .data
 D_800740C0,data,,800740C0,80074170,,src/main/tu_3BEB0,,auto,
+D_800740C4,data,,800740C4,80074174,,pad/main_800740C4,,auto,linker padding after tu_3BEB0's .data
 D_800740D0,data,,800740D0,80074180,,src/main/tu_3DE40,,auto,
 D_800740D4,data,,800740D4,80074184,,src/main/tu_3DE40,,auto,
 D_800740F4,data,,800740F4,800741A4,,src/main/tu_3DE40,,auto,

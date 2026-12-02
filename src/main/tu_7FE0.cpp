@@ -20,6 +20,10 @@ INCLUDE_RODATA("src/main/tu_7FE0", D_800005C0);
 
 INCLUDE_RODATA("src/main/tu_7FE0", D_800005CC);
 
+INCLUDE_ASM("src/main/tu_7FE0", func_800079A8);
+
+INCLUDE_ASM("src/main/tu_7FE0", func_800079F4);
+
 INCLUDE_ASM("src/main/tu_7FE0", func_80007A60);
 
 INCLUDE_ASM("src/main/tu_7FE0", func_80007CB8);

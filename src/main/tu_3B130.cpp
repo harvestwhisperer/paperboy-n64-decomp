@@ -1,33 +1,108 @@
 #include "common.h"
+#include "types/unk_80003840.h"
+#include "types/gol_file_parser.h"
+#include "src/main/tu_3B130.h"
+#include "src/main/tu_4BF70.h"
+#include "src/main/tu_7FE0.h"
 
-INCLUDE_RODATA("src/main/tu_3B130", D_80003830);
+s32 D_800740B0 = -1;
 
-INCLUDE_ASM("src/main/tu_3B130", func_8003A530);
+void Unk_80003840::vfunc2(GolFileParser* parser) {
+    if (unk0 != 0) {
+        vfunc4();
+    }
+    parser->expectToken(TOKEN_OPEN_BRACKET);
+    unk0 = parser->readInt();
+    if (unk0 == 0) {
+        parser->parseError(4);
+    }
+    parser->expectToken(TOKEN_CLOSE_BRACKET);
+    parser->expectToken(TOKEN_OPEN_BRACE);
+    func_8004B3BC(D_800740B0);
+    unkC = new Unk_80003978_Vertex[unk0];
+    func_8004B390();
+    if (unkC == NULL) {
+        func_800079A8("", 0, 0, 0);
+    }
+    memset(unkC, 0, unk0 * sizeof(Unk_80003978_Vertex));
+    for (u32 i = 0; i < unk0; i++) {
+        unkC[i].unk0 = (s16)parser->readFloat();
+        unkC[i].unk2 = (s16)parser->readFloat();
+        unkC[i].unk4 = (s16)parser->readFloat();
+        unkC[i].unk6 = 0;
+        unkC[i].unk8 = (s16)(parser->readFloat() * 127.0f * 32.0f);
+        unkC[i].unkA = (s16)(parser->readFloat() * 127.0f * 32.0f);
+        unkC[i].unkC = (s8)(parser->readFloat() * 127.0f);
+        unkC[i].unkD = (s8)(parser->readFloat() * 127.0f);
+        unkC[i].unkE = (s8)(parser->readFloat() * 127.0f);
+        unkC[i].unkF = 0xFF;
+    }
+    parser->expectToken(TOKEN_CLOSE_BRACE);
+}
 
-INCLUDE_RODATA("src/main/tu_3B130", _vt.12Unk_80003840);
+inline Unk_80003840::Unk_80003840() {
+    unkC = NULL;
+    unk2 = 2;
+}
 
-INCLUDE_ASM("src/main/tu_3B130", func_8003A7A4);
+inline void Unk_80003840::vfunc3(s32 count) {
+    if (unk0 != 0) {
+        vfunc4();
+    }
+    unk0 = count;
+    func_8004B3BC(D_800740B0);
+    unkC = new Unk_80003978_Vertex[unk0];
+    func_8004B390();
+    if (unkC == NULL) {
+        func_800079A8("", 0, 0, 0);
+    }
+    memset(unkC, 0, unk0 * sizeof(Unk_80003978_Vertex));
+}
 
-INCLUDE_ASM("src/main/tu_3B130", func_8003A7AC);
+inline void Unk_80003840::vfunc4(void) {
+    if (unkC != NULL) {
+        delete[] unkC;
+        unkC = NULL;
+    }
+}
 
-INCLUDE_ASM("src/main/tu_3B130", func_8003A820);
+inline void Unk_80003840::vfunc6(s32 index, Vec3f* out) {
+    out->x = (f32)unkC[index].unk0;
+    out->y = (f32)unkC[index].unk2;
+    out->z = (f32)unkC[index].unk4;
+}
 
-INCLUDE_ASM("src/main/tu_3B130", func_8003A87C);
+inline void Unk_80003840::vfunc7(s32 index, Vec3f* out) {
+    out->x = (f32)unkC[index].unk8 * 0.03125f / 127.0f;
+    out->y = (f32)unkC[index].unkA * 0.03125f / 127.0f;
+}
 
-INCLUDE_ASM("src/main/tu_3B130", func_8003A8CC);
+inline void Unk_80003840::vfunc8(s32 index, Vec3f* out) {
+    out->x = (f32)(s8)unkC[index].unkC / 127.0f;
+    out->y = (f32)(s8)unkC[index].unkD / 127.0f;
+    out->z = (f32)(s8)unkC[index].unkE / 127.0f;
+}
 
-INCLUDE_ASM("src/main/tu_3B130", func_8003A8D4);
+inline void Unk_80003840::vfunc9(s32, u8*) {
+}
 
-INCLUDE_ASM("src/main/tu_3B130", func_8003A938);
+inline void Unk_80003840::vfunc10(s32 index, Vec3f* src) {
+    unkC[index].unk0 = (s16)src->x;
+    unkC[index].unk2 = (s16)src->y;
+    unkC[index].unk4 = (s16)src->z;
+}
 
-INCLUDE_RODATA("src/main/tu_3B130", D_800038D4);
+inline void Unk_80003840::vfunc11(s32 index, Vec3f* src) {
+    unkC[index].unk8 = (s16)(src->x * 127.0f * 32.0f);
+    unkC[index].unkA = (s16)(src->y * 127.0f * 32.0f);
+}
 
-INCLUDE_ASM("src/main/tu_3B130", func_8003A990);
+inline void Unk_80003840::vfunc12(s32 index, Vec3f* src) {
+    unkC[index].unkC = (s8)(src->x * 127.0f);
+    unkC[index].unkD = (s8)(src->y * 127.0f);
+    unkC[index].unkE = (s8)(src->z * 127.0f);
+    unkC[index].unkF = 0xFF;
+}
 
-INCLUDE_ASM("src/main/tu_3B130", func_8003A9E0);
-
-INCLUDE_ASM("src/main/tu_3B130", func_8003AA18);
-
-INCLUDE_ASM("src/main/tu_3B130", __12Unk_80003840);
-
-INCLUDE_ASM("src/main/tu_3B130", _._12Unk_80003840);
+inline void Unk_80003840::vfunc13(s32, u8*) {
+}
