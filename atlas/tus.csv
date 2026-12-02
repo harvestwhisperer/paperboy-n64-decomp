@@ -6,7 +6,9 @@ lib/libc/src/libc,lib/libc,6BD0-7654,6BD0-7654,lib,
 pad/main_80006A54,pad,7654-7660,7654-7660,split,linker padding: junk bytes
 src/main/tu_7660,game,7660-7FD8,7660-7FD8,split,pad
 pad/main_800073D8,pad,7FD8-7FE0,7FD8-7FE0,split,linker padding: junk bytes
-src/main/tu_7FE0,game,7FE0-8DA0,7FE0-8DA8,split,"pad; possible cut before func_80007660 (Controller Pak character converters); no section evidence, kept whole"
+src/main/tu_7FE0,game,7FE0-8260,7FE0-8260,split,pad; Controller Pak character converters
+src/main/tu_8260,game,8260-8660,8260-8660,split,"heap setup; GameContext global (static init after the ordinary functions), error handlers inline"
+src/main/tu_8660,game,8660-8DA0,8660-8DA8,split,GameContext methods; game.jam pointer; junk after the previous TU's jump table
 pad/main_800081A0,pad,,8DA8-8DB0,split,linker padding: junk bytes
 src/main/tu_8DA0,game,8DA0-8E30,8DB0-8E40,split,pad
 src/main/tu_8E30,game,8E30-8EA8,8E40-8EB8,split,review
@@ -95,7 +97,8 @@ src/main/tu_17880,game,17880-17908,17890-17918,split,pad
 pad/main_80016D08,pad,17908-17910,17918-17920,split,linker padding: junk bytes
 src/main/tu_17910,game,17910-18114,17920-18124,split,pad
 pad/main_80017514,pad,18114-18120,18124-18130,split,linker padding: junk bytes
-src/main/tu_18120,game,18120-1AA54,18130-1AA64,split,pad
+src/main/tu_18120,game,18120-19B90,18130-19BA0,split,pad; GolFontBase (static init of D_8008CA40 at its end)
+src/main/tu_19B90,game,19B90-1AA54,19BA0-1AA64,split,GolFontBase inline methods (inlined into tu_18120)
 pad/main_80019E54,pad,1AA54-1AA60,1AA64-1AA70,split,linker padding: junk bytes
 src/main/tu_1AA60,game,1AA60-1BE28,1AA70-1BE38,split,pad
 pad/main_8001B228,pad,1BE28-1BE30,1BE38-1BE40,split,linker padding: junk bytes
@@ -240,7 +243,8 @@ src/main/tu_4B2F0,game,4B2F0-4B7C4,4B330-4B804,split,pad
 pad/main_8004ABC4,pad,4B7C4-4B7D0,4B804-4B810,split,linker padding: junk bytes
 src/main/tu_4B7D0,game,4B7D0-4BF64,4B810-4BFA4,split,pad
 pad/main_8004B364,pad,4BF64-4BF70,4BFA4-4BFB0,split,linker padding: junk bytes
-src/main/tu_4BF70,game,4BF70-4C054,4BFB0-4C094,split,pad
+src/main/tu_4BF70,game,4BF70-4BF90,4BFB0-4BFD0,split,HeapPool D_800768F0 alone: its static constructor starts the text
+src/main/tu_4BF90,game,4BF90-4C054,4BFD0-4C094,split,"operator new/delete, heap-id stack"
 pad/main_8004B454,pad,4C054-4C060,4C094-4C0A0,split,linker padding: junk bytes
 src/main/tu_4C060,game,4C060-4C370,4C0A0-4C3B0,split,pad
 src/main/tu_4C370,game,4C370-4C62C,4C3B0-4C66C,split,junk
@@ -916,3 +920,5 @@ pad/main_80072C04,pad,,,split,linker padding after tu_2F430's .data
 pad/main_80076D64,pad,,,split,linker padding after tu_4DF80's .data
 pad/main_80076D74,pad,,,split,linker padding after tu_4E3C0's .data
 pad/main_80076D84,pad,,,split,linker padding after tu_4E790's .data
+pad/main_80076B44,pad,,,split,linker padding after tu_4BF90's .data
+pad/main_800005B8,pad,,,split,linker padding after tu_8260's .rodata
