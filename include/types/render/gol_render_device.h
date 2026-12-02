@@ -185,7 +185,7 @@ class GolRenderDevice {
 
     // non-virtual members
     void func_80024F30() asm("func_80024F30");
-    void* func_800264FC(const char* arg) asm("func_800264FC");
+    GolMaterial* func_800264FC(const char* name) asm("func_800264FC"); // the material named `name` in the device's material sets
     void func_80026560(Unk_80024F30* node) asm("func_80026560");
     void func_800265BC(Unk_80024F30* node) asm("func_800265BC");
     void* func_800265CC(const char* arg) asm("func_800265CC");

@@ -91,3 +91,5 @@ func_8002F21C,src/main/tu_2F750,2,"registers and the case bodies' schedule (3 in
 func_8002F530,src/main/tu_2F750,2,"registers and the case bodies' schedule (3 instructions shorter)"
 func_8002F868,src/main/tu_2F750,3,"registers and frame: the ROM keeps dt on the stack as a shifted word"
 func_8002FCB4,src/main/tu_2F750,2,"registers; the ROM spills the hoisted 0x10000000 around the material call"
+func_8003B430,src/main/tu_3C030,1,"code matches; the key function: it emits the vtable and the empty-string literal, which wait for func_8003B8D4"
+func_8003B8D4,src/main/tu_3C030,2,"the billboard loop's address arithmetic (offset + base) and registers"

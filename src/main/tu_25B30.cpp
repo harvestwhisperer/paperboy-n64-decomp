@@ -605,10 +605,10 @@ s32 GolRenderDevice::vfunc68() {
     return 0;
 }
 
-void* GolRenderDevice::func_800264FC(const char* arg) {
+GolMaterial* GolRenderDevice::func_800264FC(const char* arg) {
     GolRenderDevice* self = this;
     Unk_80024F30* n = self->unk38;
-    void* result;
+    GolMaterial* result;
     while (1) {
         if (n == NULL) {
             result = NULL;
@@ -617,7 +617,7 @@ void* GolRenderDevice::func_800264FC(const char* arg) {
         if (n->entries == NULL)
             result = NULL;
         else
-            result = n->findByName(arg);
+            result = (GolMaterial*)n->findByName(arg);
         if (result != NULL)
             break;
         n = n->next;
@@ -665,7 +665,7 @@ void* GolRenderDevice::func_800265CC(const char* arg) {
         if (n->entries == NULL)
             result = NULL;
         else
-            result = n->findByName(arg);
+            result = (GolMaterial*)n->findByName(arg);
         if (result != NULL)
             break;
         n = n->next;
@@ -713,7 +713,7 @@ void* GolRenderDevice::func_8002669C(const char* arg) {
         if (n->entries == NULL)
             result = NULL;
         else
-            result = n->findByName(arg);
+            result = (GolMaterial*)n->findByName(arg);
         if (result != NULL)
             break;
         n = n->next;
@@ -761,7 +761,7 @@ void* GolRenderDevice::func_8002676C(const char* arg) {
         if (n->entries == NULL)
             result = NULL;
         else
-            result = n->findByName(arg);
+            result = (GolMaterial*)n->findByName(arg);
         if (result != NULL)
             break;
         n = n->next;

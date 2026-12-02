@@ -30,7 +30,7 @@ void GolModelMaterialTable::func_80021380(GolRenderDevice* ctx, GolFileParser* f
         GolMaterial* entry;
         file->nextToken();
         strncpy(nameBuf, (char*)file->stringValue, 8);
-        entry = (GolMaterial*)this->context->func_800264FC(nameBuf);
+        entry = this->context->func_800264FC(nameBuf);
         this->entries[i] = entry;
         if (this->entries[i] != NULL) {
             continue;
@@ -57,7 +57,7 @@ void GolModelMaterialTable::func_80021528(s32 index, GolMaterial* value) {
 void GolModelMaterialTable::func_8002153C(s32 index, const char* name) {
     char buf[0x40];
 
-    this->entries[index] = (GolMaterial*)this->context->func_800264FC(name);
+    this->entries[index] = this->context->func_800264FC(name);
     if (this->entries[index] == NULL) {
         strncpy(buf, name, 8);
         buf[7] = '\0';

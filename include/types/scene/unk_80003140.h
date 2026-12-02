@@ -21,7 +21,7 @@ class Unk_800BD420 : public GolNameTable {
     virtual void vfunc2(u32 size) asm("func_80124FF4");
     virtual void vfunc3() asm("func_80124FC8");
     virtual void vfunc4() = 0;
-    virtual void vfunc5() asm("func_80124840");
+    virtual void vfunc5(const char* name, s32 useBinaryParser) asm("func_80124840"); // loads `name`
     virtual void vfunc6() asm("func_801249BC");
     virtual GolTransform* vfunc7(s32 index) = 0;
     virtual s32 vfunc8(GolTransform* node) asm("func_80124E88");
