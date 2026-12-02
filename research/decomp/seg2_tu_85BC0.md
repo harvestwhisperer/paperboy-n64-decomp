@@ -9,7 +9,7 @@
 - Strings: "NULL" first (D_800B1700, used by no function here: a header's inline literal),
   "PARG", "PAGA", "PAGM", "TUDY", "TOP", "NMC0", "NMD0", ... (stubs with the asm).
 - Data: `.rodata` jtbl_800B1780 runs to 0x800B1938 in us: its last two words were split off
-  as `D_800B1930` and given to tu_86D20 (us only); they belong to this TU's jump table.
+  as `D_800B1930` (us only; tu_86D20's `.rodata` starts 8-aligned at its vtable, 0x800B1938).
   `.data` `D_80125880`: one 0 word, then 12 bytes of junk (code).
 
 ## Functions (ROM order)
@@ -24,5 +24,5 @@
 | `func_800BE928` | the instance `D_80125894` | matching | |
 
 ## Open questions
-- `D_800B1930` (us) is the tail of `jtbl_800B1780`; once func_800BDC7C is C its row's `tu` must
-  move to tu_85BC0 (or the label be absorbed into the table).
+- `D_800B1930` (us) is the tail of `jtbl_800B1780` (a stub after func_800BDC7C); once that
+  function is C the label goes (delete the row).

@@ -5,10 +5,6 @@
 #include "src/main/tu_7FE0.h"
 #include "src/seg2/tu_86D20.h"
 
-#if defined(VERSION_US)
-INCLUDE_RODATA("src/seg2/tu_86D20", D_800B1930);
-
-#endif
 INCLUDE_RODATA("src/seg2/tu_86D20", _vt.12Unk_800B1938);
 
 INCLUDE_RODATA("src/seg2/tu_86D20", D_800B19D8);

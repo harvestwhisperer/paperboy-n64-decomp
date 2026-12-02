@@ -3782,6 +3782,7 @@ D_800B1768,rodata,,800B1768,800B1818,,src/seg2/tu_85BC0,,auto,
 D_800B1770,rodata,,800B1770,800B1820,,src/seg2/tu_85BC0,,auto,
 D_800B1778,rodata,,800B1778,800B1828,,src/seg2/tu_85BC0,,auto,
 jtbl_800B1780,rodata,,800B1780,800B1830,,src/seg2/tu_85BC0,,auto,
+D_800B1930,rodata,,800B1930,,,src/seg2/tu_85BC0,,auto,us: the last two words of jtbl_800B1780 (a label at tu_86D20's 16-aligned start)
 _vt.12Unk_800B1938,rodata,,800B1938,800B19F0,,src/seg2/tu_86D20,,auto,
 D_800B19D8,rodata,,800B19D8,800B1A98,,src/seg2/tu_86D20,,auto,
 D_800B19E4,rodata,,800B19E4,800B1AA4,,src/seg2/tu_86D20,,auto,
@@ -8363,10 +8364,12 @@ D_80129064,data,,80129064,80129274,,src/seg2/tu_DBE20,,auto,
 D_80129080,data,,80129080,80129290,,src/seg2/tu_DBE20,,auto,
 D_801291F4,data,,801291F4,80129404,,src/seg2/tu_DBE20,,auto,
 D_80129368,data,,80129368,80129578,,src/seg2/tu_DBE20,,auto,
-D_801294E0,data,,801294E0,801296F0,,src/seg2/tu_DBE20,,auto,
+D_801294E0,data,,801294E0,801296F0,,src/seg2/tu_DDF60,global,auto,Unk_800BC3F0* the world-object name table (set by its constructor)
+D_801294E4,data,,801294E4,801296F4,,pad/seg2_801294E4,,auto,0x8C zero bytes after tu_DDF60's .data; no references
 D_80129570,data,,80129570,80129780,,src/seg2/tu_E1810,,auto,
-D_80129580,data,,80129580,80129790,,src/seg2/tu_E1810,,auto,
-D_80129590,data,,80129590,801297A0,,src/seg2/tu_E1CC0,,auto,
+D_80129580,data,,80129580,80129790,,src/seg2/tu_E3450,global,auto,Unk_8011C070* the instance (set by its constructor)
+D_80129590,data,,80129590,801297A0,,src/seg2/tu_E4DB0,global,auto,Unk_8011CB30* the instance (set by its constructor)
+D_80129594,data,,80129594,801297A4,,pad/seg2_80129594,,auto,linker padding after tu_E4DB0's .data
 D_801295A0,data,,801295A0,801297B0,,src/seg2/tu_E5AB0,,auto,heap id for the tree arrays (-1: default)
 D_801295B0,data,,801295B0,801297C0,0x4,src/seg2/tu_E7550,global,auto,heap the volumes allocate from (set by func_8012016C)
 D_801295B4,data,,801295B4,801297C4,,pad/seg2_801295B4,,auto,linker padding after tu_E7550's .data

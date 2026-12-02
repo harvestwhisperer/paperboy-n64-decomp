@@ -24,6 +24,10 @@ INCLUDE_ASM("src/seg2/tu_85BC0", func_800BD7E0);
 
 INCLUDE_ASM("src/seg2/tu_85BC0", func_800BDC7C);
 
+#if defined(VERSION_US)
+INCLUDE_RODATA("src/seg2/tu_85BC0", D_800B1930);
+#endif
+
 // Starts the current level: its name into GameSubContext::unk17C, then state 6 (with the
 // level's name as the cinema to play) for a kind-7 level before GameSubContext::unk5B4 is set,
 // else state 5 with a random track (0x26..0x30) of music.

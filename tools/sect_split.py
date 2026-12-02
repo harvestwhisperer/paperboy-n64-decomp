@@ -72,18 +72,25 @@ def runs(rows: list[dict], kind: str, ver: str, seg: str, layout) -> list[tuple[
         cur = f"src/{seg}_bss"
         out.append((labs[0][0], cur, False))
         seen.add(cur)
-    for a, tu in labs:
-        tu = tu or cur
+    prev = None  # the last label the atlas gives to the current TU
+    for a, owner in labs:
+        tu = owner or cur
         if tu != cur:
             if tu in seen:
                 sys.exit(f"{ver} {seg} {kind}: {tu} not contiguous (again at 0x{a:08X})")
             seen.add(tu)
             # a pad starts where the object before it ends; commons follow the statics they come after
             start = a if tu.startswith("pad/") or "/commons/" in tu else a & ~15
+            # an object only 8-aligned (a vtable first) starts at its label when a label the
+            # atlas gives to the previous object lies in the bytes below it
+            if prev is not None and start <= prev < a:
+                start = a
             if out and start <= out[-1][0]:
                 sys.exit(f"{ver} {seg} {kind}: {tu} at 0x{a:08X} cannot start 16-aligned after {out[-1][1]}")
             out.append((start, tu, start != a))
             cur = tu
+        if owner:
+            prev = a
     return out
 
 

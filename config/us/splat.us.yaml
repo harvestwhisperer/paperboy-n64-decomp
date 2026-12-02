@@ -889,7 +889,7 @@ segments:
     bss_size: 0xB0
     subsegments:
       - [0x79AE0, .rodata, src/seg2/tu_85BC0]
-      - [0x79D10, .rodata, src/seg2/tu_86D20]
+      - [0x79D18, .rodata, src/seg2/tu_86D20]
       - [0x79EC0, .rodata, src/seg2/tu_87F60]
       - [0x79ED4, rodatabin, pad/seg2_800B1AF4]
       - [0x79EE0, .rodata, src/seg2/tu_881A0]
@@ -1413,8 +1413,12 @@ segments:
       - [0xF1430, .data, src/seg2/tu_DB5B0]
       - [0xF1434, databin, pad/seg2_80129054]
       - [0xF1440, data, src/seg2/tu_DBE20]
+      - [0xF18C0, .data, src/seg2/tu_DDF60]
+      - [0xF18C4, databin, pad/seg2_801294E4]
       - [0xF1950, data, src/seg2/tu_E1810]
-      - [0xF1970, data, src/seg2/tu_E1CC0]
+      - [0xF1960, data, src/seg2/tu_E3450]
+      - [0xF1970, .data, src/seg2/tu_E4DB0]
+      - [0xF1974, databin, pad/seg2_80129594]
       - [0xF1980, data, src/seg2/tu_E5AB0]
       - [0xF1990, .data, src/seg2/tu_E7550]
       - [0xF1994, databin, pad/seg2_801295B4]
