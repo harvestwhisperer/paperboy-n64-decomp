@@ -1,41 +1,178 @@
 #include "common.h"
+#include "types/util/unk_80004458.h"
+#include "src/main/tu_41770.h"
+#include "src/main/tu_4BF70.h"
+#include "src/main/tu_7FE0.h"
 
-INCLUDE_ASM("src/main/tu_41770", func_80040B70);
+void Unk_80004458::func_80040B70() {
+    this->tail = 0;
+    this->head = 0;
+    this->count = 0;
+}
 
-INCLUDE_ASM("src/main/tu_41770", func_80040B80);
+// Appends an entry at the tail; NULL when full.
+static inline Unk_80004458_Entry* Unk_80004458_push(Unk_80004458* q, s32 a, s32 b, s32 c) {
+    Unk_80004458_Entry* e = &q->entries[q->tail];
 
-INCLUDE_ASM("src/main/tu_41770", func_80040C20);
+    if (q->count == q->capacity) {
+        e = NULL;
+    } else {
+        e->unk0 = a;
+        e->unk4 = b;
+        e->unk8 = c;
+        e->unkD = 0;
+        e->unkC = 0;
+        q->count++;
+        q->tail = (q->tail + 1) % q->capacity;
+    }
+    return e;
+}
 
-INCLUDE_ASM("src/main/tu_41770", func_80040CB0);
+Unk_80004458_Entry* Unk_80004458::vfunc3(s32 a, s32 b, s32 c) {
+    Unk_80004458_Entry* e = Unk_80004458_push(this, a, b, c);
 
-INCLUDE_ASM("src/main/tu_41770", func_80040D4C);
+    if (e != NULL) {
+        e->unkC = 1;
+        e->unkD = 1;
+    }
+    return e;
+}
 
+Unk_80004458_Entry* Unk_80004458::vfunc2(s32 a, s32 b, s32 c) {
+    return Unk_80004458_push(this, a, b, c);
+}
+
+Unk_80004458_Entry* Unk_80004458::vfunc1(s32 a, s32 b, s32 c) {
+    Unk_80004458_Entry* e = Unk_80004458_push(this, a, b, c);
+
+    if (e != NULL) {
+        e->unkC = 1;
+    }
+    return e;
+}
+
+Unk_80004458_Entry* Unk_80004458::func_80040D4C(s32 a, s32 b, s32 c) {
+    Unk_80004458_Entry* e = &this->entries[this->tail];
+
+    if (this->count == this->capacity) {
+        return NULL;
+    }
+    e->unk0 = a;
+    e->unk4 = b;
+    e->unk8 = c;
+    e->unkD = 0;
+    e->unkC = 0;
+    this->count++;
+    this->tail = (this->tail + 1) % this->capacity;
+    return e;
+}
+
+#ifdef NON_MATCHING
+// Takes back the newest entry.
+Unk_80004458_Entry* Unk_80004458::func_80040DDC() {  // differs: the tail store and index shift swap at the join
+    Unk_80004458_Entry* e;
+    s32 i = this->tail - 1;
+
+    if (i < 0) {
+        i = this->capacity;
+    }
+    this->tail = i;
+    e = &this->entries[i];
+    if (this->count == 0) {
+        return NULL;
+    }
+    this->count--;
+    return e;
+}
+#else
 INCLUDE_ASM("src/main/tu_41770", func_80040DDC);
+#endif
 
-INCLUDE_ASM("src/main/tu_41770", func_80040E20);
+// Takes the oldest entry.
+Unk_80004458_Entry* Unk_80004458::func_80040E20() {
+    s32 i = this->head;
+    Unk_80004458_Entry* e = &this->entries[i];
 
-INCLUDE_ASM("src/main/tu_41770", func_80040E90);
+    if (this->count == 0) {
+        return NULL;
+    }
+    this->head = (i + 1) % this->capacity;
+    this->count--;
+    return e;
+}
 
-INCLUDE_RODATA("src/main/tu_41770", D_80004450);
+s32 Unk_80004458::vfunc6() {
+    if (!this->allocated) {
+        return 1;
+    }
+    if (this->entries != NULL) {
+        delete[] this->entries;
+    }
+    this->func_80040B70();
+    this->allocated = 0;
+    this->entries = NULL;
+    this->capacity = 0;
+    return 1;
+}
 
-INCLUDE_ASM("src/main/tu_41770", func_80040EE8);
+s32 Unk_80004458::vfunc5(s32 capacity) {
+    this->vfunc6();
+    if (D_80076170 == -1) {
+        return 0;
+    }
+    u32 size = capacity * sizeof(Unk_80004458_Entry);
+    func_8004B3BC(D_80076170);
+    this->entries = (Unk_80004458_Entry*)new u8[size];
+    func_8004B390();
+    if (this->entries == NULL) {
+        __assert("", 0, 0, 0);
+    }
+    memset(this->entries, 0, size);
+    this->capacity = capacity;
+    this->allocated = 1;
+    return 1;
+}
 
-INCLUDE_ASM("src/main/tu_41770", func_80040F9C);
+void Unk_80004458::func_80040F9C() {
+    this->func_80040B70();
+    this->allocated = 0;
+    this->entries = NULL;
+    this->capacity = 0;
+}
 
-INCLUDE_RODATA("src/main/tu_41770", _vt.12Unk_80004458);
+Unk_80004458::~Unk_80004458() {
+    this->vfunc6();
+}
 
-INCLUDE_ASM("src/main/tu_41770", _._12Unk_80004458);
+Unk_80004458::Unk_80004458() {
+    this->func_80040F9C();
+}
 
-INCLUDE_ASM("src/main/tu_41770", __12Unk_80004458);
+s32 Unk_80004458::func_80041050(s32 index) {
+    s32 i = index - 1;
 
-INCLUDE_ASM("src/main/tu_41770", func_80041050);
+    if (i < 0) {
+        i = this->capacity;
+    }
+    return i;
+}
 
-INCLUDE_ASM("src/main/tu_41770", func_80041068);
+void Unk_80004458::func_80041068(s32 heapId) {
+    D_80076170 = heapId;
+}
 
-INCLUDE_ASM("src/main/tu_41770", func_80041074);
+s32 Unk_80004458::func_80041074() {
+    return this->count == this->capacity;
+}
 
-INCLUDE_ASM("src/main/tu_41770", func_80041088);
+s32 Unk_80004458::func_80041088() {
+    return this->count == 0;
+}
 
-INCLUDE_ASM("src/main/tu_41770", func_80041094);
+u8 Unk_80004458::func_80041094() {
+    return this->allocated;
+}
 
-INCLUDE_ASM("src/main/tu_41770", func_800410A0);
+s32 Unk_80004458::func_800410A0(s32 index) {
+    return (index + 1) % this->capacity;
+}

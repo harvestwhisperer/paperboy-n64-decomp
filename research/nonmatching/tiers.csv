@@ -20,3 +20,4 @@ func_80037CCC,src/main/tu_38440,2,"the parentless arm is laid out last in the RO
 func_80037E54,src/main/tu_38440,1,"code matches; its """" literal (D_80003130) leads the .rodata, before func_80037840's"
 func_80037F44,src/main/tu_38440,1,"code matches as _._12Unk_80003140 (rename pending)"
 func_80037F8C,src/main/tu_38440,1,"code matches; stores _vt.12Unk_80003140 (D_80003140, rename pending)"
+func_80040DDC,src/main/tu_41770,1,"tail store and index shift swap at the join after the wrap test"

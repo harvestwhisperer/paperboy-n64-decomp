@@ -502,7 +502,7 @@ D_80004390,rodata,,80004390,80004390,,src/main/tu_40D10,literal,auto,
 D_80004394,rodata,,80004394,80004394,,src/main/tu_40D10,literal,auto,
 _vt.12GolBinParser,rodata,,80004398,80004398,,src/main/tu_40D10,,tentative,
 D_80004448,rodata,,80004448,80004448,,pad/main_80004448,,auto,linker padding after tu_40D10's .rodata
-D_80004450,rodata,,80004450,80004450,,src/main/tu_41770,,auto,
+D_80004450,rodata,,80004450,80004450,,src/main/tu_41770,literal,auto,""""""
 _vt.12Unk_80004458,rodata,,80004458,80004458,,src/main/tu_41770,,auto,
 D_80004490,rodata,,80004490,80004490,,src/main/tu_41CE0,static,auto,zero entry returned for an unknown code (static local of an inline helper)
 _vt.11InputDevice,rodata,,80004498,80004498,,src/main/tu_41CE0,,tentative,
@@ -2445,24 +2445,24 @@ close__12GolBinParser,func,,80040AB4,80040AE4,,src/main/tu_40D10,,tentative,
 resetStream__12GolBinParser,func,,80040AF0,80040B20,,src/main/tu_40D10,,tentative,
 __12GolBinParser,func,,80040B10,80040B40,,src/main/tu_40D10,,tentative,
 _._12GolBinParser,func,,80040B4C,80040B7C,,src/main/tu_40D10,,tentative,
-func_80040B70,func,,80040B70,80040BA0,,src/main/tu_41770,,auto,
-func_80040B80,func,,80040B80,80040BB0,,src/main/tu_41770,,auto,
-func_80040C20,func,,80040C20,80040C50,,src/main/tu_41770,,auto,
-func_80040CB0,func,,80040CB0,80040CE0,,src/main/tu_41770,,auto,
-func_80040D4C,func,,80040D4C,80040D7C,,src/main/tu_41770,,auto,
-func_80040DDC,func,,80040DDC,80040E0C,,src/main/tu_41770,,auto,
-func_80040E20,func,,80040E20,80040E50,,src/main/tu_41770,,auto,
-func_80040E90,func,,80040E90,80040EC0,,src/main/tu_41770,,auto,
-func_80040EE8,func,,80040EE8,80040F18,,src/main/tu_41770,,auto,
-func_80040F9C,func,,80040F9C,80040FCC,,src/main/tu_41770,,auto,
+func_80040B70,func,,80040B70,80040BA0,,src/main/tu_41770,,auto,"Unk_80004458: reset head, tail, count"
+func_80040B80,func,,80040B80,80040BB0,,src/main/tu_41770,,auto,"Unk_80004458::vfunc3: push, flags 1/1"
+func_80040C20,func,,80040C20,80040C50,,src/main/tu_41770,,auto,Unk_80004458::vfunc2: push
+func_80040CB0,func,,80040CB0,80040CE0,,src/main/tu_41770,,auto,"Unk_80004458::vfunc1: push, flag C"
+func_80040D4C,func,,80040D4C,80040D7C,,src/main/tu_41770,,auto,Unk_80004458: push (NULL when full)
+func_80040DDC,func,,80040DDC,80040E0C,,src/main/tu_41770,,auto,Unk_80004458: pop newest
+func_80040E20,func,,80040E20,80040E50,,src/main/tu_41770,,auto,Unk_80004458: pop oldest
+func_80040E90,func,,80040E90,80040EC0,,src/main/tu_41770,,auto,Unk_80004458::vfunc6: free the buffer
+func_80040EE8,func,,80040EE8,80040F18,,src/main/tu_41770,,auto,Unk_80004458::vfunc5: allocate capacity entries (heap D_80076170)
+func_80040F9C,func,,80040F9C,80040FCC,,src/main/tu_41770,,auto,Unk_80004458: init (constructor body)
 _._12Unk_80004458,func,,80040FCC,80040FFC,,src/main/tu_41770,,auto,
 __12Unk_80004458,func,,8004101C,8004104C,,src/main/tu_41770,,auto,
-func_80041050,func,,80041050,80041080,,src/main/tu_41770,,auto,
-func_80041068,func,,80041068,80041098,,src/main/tu_41770,,auto,
-func_80041074,func,,80041074,800410A4,,src/main/tu_41770,,auto,
-func_80041088,func,,80041088,800410B8,,src/main/tu_41770,,auto,
-func_80041094,func,,80041094,800410C4,,src/main/tu_41770,,auto,
-func_800410A0,func,,800410A0,800410D0,,src/main/tu_41770,,auto,
+func_80041050,func,,80041050,80041080,,src/main/tu_41770,,auto,Unk_80004458: previous index
+func_80041068,func,,80041068,80041098,,src/main/tu_41770,,auto,set D_80076170 (Unk_80004458 heap id)
+func_80041074,func,,80041074,800410A4,,src/main/tu_41770,,auto,Unk_80004458: full
+func_80041088,func,,80041088,800410B8,,src/main/tu_41770,,auto,Unk_80004458: empty
+func_80041094,func,,80041094,800410C4,,src/main/tu_41770,,auto,Unk_80004458: allocated flag
+func_800410A0,func,,800410A0,800410D0,,src/main/tu_41770,,auto,Unk_80004458: next index
 func_800410E0,func,,800410E0,80041110,,src/main/tu_41CE0,,auto,
 func_80041270,func,,80041270,800412A0,,src/main/tu_41CE0,,auto,
 pakCheck__11InputDevice,func,,80041478,800414A8,,src/main/tu_41CE0,,tentative,
@@ -3459,7 +3459,7 @@ D_80074140,data,,80074140,800741F0,,src/main/tu_3F820,,auto,
 D_80074150,data,,80074150,80074200,,src/main/tu_40790,,auto,
 D_80076160,data,,80076160,80076210,,src/main/tu_40D10,global,auto,parseError's message prefix format
 D_80076164,data,,80076164,80076214,,pad/main_80076164,,auto,linker padding after tu_40D10's .data
-D_80076170,data,,80076170,80076220,,src/main/tu_41770,,auto,
+D_80076170,data,,80076170,80076220,,src/main/tu_41770,global,auto,s32 heap id for Unk_80004458 buffers
 D_80076180,data,,80076180,80076230,,src/main/tu_41CE0,,auto,
 D_80076380,data,,80076380,80076430,,src/main/tu_43650,,auto,
 D_80076390,data,,80076390,80076440,,src/main/tu_43DD0,global,auto,error message table (GolStream::errorMessage)
