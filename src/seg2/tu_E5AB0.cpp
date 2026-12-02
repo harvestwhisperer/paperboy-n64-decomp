@@ -1,4 +1,5 @@
 #include "common.h"
+#include "types/gol_bounded_entity.h"
 
 INCLUDE_RODATA("src/seg2/tu_E5AB0", D_800BCBD0);
 
@@ -48,10 +49,24 @@ INCLUDE_ASM("src/seg2/tu_E5AB0", func_8011F058);
 
 INCLUDE_ASM("src/seg2/tu_E5AB0", func_8011F064);
 
-INCLUDE_ASM("src/seg2/tu_E5AB0", func_8011F070);
+void GolBoundedEntity::func_8011F070(Vec3f* a, Vec3f* b, TriData* triData, Vec3f* hitPoint, s32* hitIndex) {
+    Vec3f localA;
+    Vec3f localB;
+    vfunc13(a, &localA);
+    vfunc13(b, &localB);
+    boundingVolume->func_8011F7B4(&localA, &localB, triData, hitPoint, hitIndex, NULL);
+}
 
-INCLUDE_ASM("src/seg2/tu_E5AB0", func_8011F118);
+void GolBoundedEntity::func_8011F118() {
+    boundingVolume = NULL;
+    unk6C = 0;
+}
 
-INCLUDE_ASM("src/seg2/tu_E5AB0", func_8011F124);
+void GolBoundedEntity::func_8011F124(GolBoundingVolume* j) {
+    boundingVolume = j;
+}
 
-INCLUDE_ASM("src/seg2/tu_E5AB0", __16GolBoundedEntity);
+GolBoundedEntity::GolBoundedEntity() {
+    boundingVolume = NULL;
+    unk6C = 0;
+}

@@ -1,9 +1,39 @@
 #include "common.h"
+#include "types/gol_transform_base.h"
 
-INCLUDE_ASM("src/main/tu_168C0", removeChild__16GolTransformBaseP16GolTransformBase);
+void GolTransformBase::removeChild(GolTransformBase* child) {
+    GolTransformBase* parent = this;
+    GolTransformBase* head = parent->child;
+    if (head == child) {
+        parent->child = child->next;
+        child->parent = NULL;
+        child->next = NULL;
+        return;
+    }
+    parent = head;
+    GolTransformBase* nxt = parent->next;
+    while (nxt != NULL) {
+        if (nxt == child) {
+            parent->next = nxt->next;
+            nxt->parent = NULL;
+            nxt->next = NULL;
+            return;
+        }
+        parent = nxt;
+        nxt = nxt->next;
+    }
+}
 
-INCLUDE_ASM("src/main/tu_168C0", addChild__16GolTransformBaseP16GolTransformBase);
+void GolTransformBase::addChild(GolTransformBase* child) {
+    if (child->parent == this)
+        return;
+    child->parent = this;
+    child->next = this->child;
+    this->child = child;
+}
 
-INCLUDE_RODATA("src/main/tu_168C0", _vt.16GolTransformBase);
-
-INCLUDE_ASM("src/main/tu_168C0", __16GolTransformBase);
+GolTransformBase::GolTransformBase() {
+    this->parent = NULL;
+    this->next = NULL;
+    this->child = NULL;
+}

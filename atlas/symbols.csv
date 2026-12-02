@@ -146,7 +146,7 @@ D_80001128,rodata,,80001128,80001128,,src/main/tu_146D0,,auto,
 D_8000112C,rodata,,8000112C,8000112C,,src/main/tu_146D0,,auto,
 D_80001130,rodata,,80001130,80001130,,src/main/tu_146D0,,auto,
 D_80001134,rodata,,80001134,80001134,,src/main/tu_146D0,,auto,
-_vt.16GolTransformBase,rodata,,80001140,80001140,,src/main/tu_168C0,,tentative,
+_vt.16GolTransformBase,rodata,,80001140,80001140,,src/main/tu_168C0,static,tentative,local copy: all-pure class; emitted by the TU that constructs one
 jtbl_800011E0,rodata,,800011E0,800011E0,,src/main/tu_16970,,auto,
 _vt.10GolSurface,rodata,,80001258,80001258,,src/main/tu_16970,,tentative,
 _vt.12GolDrawState,rodata,,800012D0,800012D0,,src/main/tu_17440,,tentative,
@@ -5397,7 +5397,8 @@ D_800BD540,rodata,,800BD540,800BD640,,src/seg2/tu_ED560,,auto,
 D_800BD544,rodata,,800BD544,800BD644,,src/seg2/tu_ED560,,auto,
 D_800BD548,rodata,,800BD548,800BD648,,src/seg2/tu_ED560,,auto,
 D_800BD54C,rodata,,800BD54C,800BD64C,,src/seg2/tu_ED560,,auto,
-D_800BD550,rodata,,800BD550,800BD650,,src/seg2/tu_ED9F0,,auto,
+D_800BD550,rodata,,800BD550,800BD650,0x4,src/seg2/tu_ED9F0,literal,auto,0.5f
+D_800BD554,rodata,,800BD554,800BD654,,pad/seg2_800BD554,,auto,linker padding after tu_ED9F0's .rodata
 D_800BD560,rodata,,800BD560,800BD660,,src/seg2/tu_EDB10,,auto,
 D_800BD7A0,rodata,,800BD7A0,800BD8A0,,src/seg2/tu_EDC30,,auto,object start after linker junk (tools/sect_junk.py)
 D_800BD7D0,rodata,,800BD7D0,800BD8D0,,link/seg2_ctors,,auto,
