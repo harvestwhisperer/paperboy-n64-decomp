@@ -7,6 +7,7 @@
 extern "C" {
 void func_8011EC68(s32);
 void func_8011DC28(void* node, FrustumData* frustum, void** front, void** back);
+void func_8011EC74(void* node);
 }
 
 #endif

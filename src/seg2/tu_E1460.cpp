@@ -1,41 +1,110 @@
 #include "common.h"
+#include "types/unk_800BC6D0.h"
+#include "src/seg2/tu_E1810.h"
 
-INCLUDE_ASM("src/seg2/tu_E1460", func_80119080);
+void Unk_800BC6D0::vfunc12() {
+    D_80129570->func_801195D8(this);
+    unk0 = 0;
+}
 
-INCLUDE_ASM("src/seg2/tu_E1460", func_801190B4);
+void Unk_800BC6D0::vfunc11(Unk_800CAA20* handle) {
+    unk0 = (s32)handle;
+    if (unk1C == 0) {
+        vfunc12();
+    }
+}
 
-INCLUDE_ASM("src/seg2/tu_E1460", func_801190EC);
+void Unk_800BC6D0::vfunc10() {
+    unk1C = 0;
+}
 
-INCLUDE_ASM("src/seg2/tu_E1460", func_801190F4);
+void Unk_800BC6D0::vfunc9() {
+    unk1C = 1;
+}
 
-INCLUDE_ASM("src/seg2/tu_E1460", func_80119100);
+s32 Unk_800BC6D0::vfunc4() {
+    if (next != NULL) {
+        next->vfunc4();
+    }
+    return 0;
+}
 
-INCLUDE_ASM("src/seg2/tu_E1460", func_80119138);
+s32 Unk_800BC6D0::vfunc3(s32 dt) {
+    if (next != NULL) {
+        next->vfunc3(dt);
+    }
+    if (unk0 != 0 && unk1C == 0) {
+        vfunc12();
+    } else if (unk1C != 0 && unk0 == 0) {
+        D_80129570->func_801195E0(this);
+    }
+    return 0;
+}
 
-INCLUDE_ASM("src/seg2/tu_E1460", func_801191D4);
+void Unk_800BC6D0::vfunc2() {
+    Unk_800BBAA0::vfunc2();
+}
 
-INCLUDE_ASM("src/seg2/tu_E1460", func_801191F0);
+void Unk_800BC6D0::vfunc6(s32 type, Unk_800BC6D0_Owner* owner, Unk_8011AFC4* record) {
+    this->type = type;
+    this->owner = owner;
+    this->record = record;
+    Unk_800BBAA0::vfunc1();
+}
 
 INCLUDE_RODATA("src/seg2/tu_E1460", D_800BC6D0);
 
+#ifdef NON_MATCHING
+// differs: rename pending (_._12Unk_800BC6D0, _vt.12Unk_800BC6D0)
+Unk_800BC6D0::~Unk_800BC6D0() {
+}
+#else
 INCLUDE_ASM("src/seg2/tu_E1460", func_80119214);
+#endif
 
+#ifdef NON_MATCHING
+// differs: rename pending (_vt.12Unk_800BC6D0)
+Unk_800BC6D0::Unk_800BC6D0() {
+    next = NULL;
+    record = NULL;
+    type = 0;
+    priority = 0;
+    unk1C = 0;
+}
+#else
 INCLUDE_ASM("src/seg2/tu_E1460", func_80119238);
+#endif
 
-INCLUDE_ASM("src/seg2/tu_E1460", func_80119280);
+s8 Unk_800BC6D0::func_80119280() {
+    return priority;
+}
 
-INCLUDE_ASM("src/seg2/tu_E1460", func_8011928C);
+s32 Unk_800BC6D0::func_8011928C() {
+    return unk1C != 0 && unk0 != 0;
+}
 
-INCLUDE_ASM("src/seg2/tu_E1460", func_801192A8);
+s32 Unk_800BC6D0::func_801192A8() {
+    return unk0 != 0;
+}
 
-INCLUDE_ASM("src/seg2/tu_E1460", func_801192B4);
+s32 Unk_800BC6D0::func_801192B4() {
+    return unk1C;
+}
 
-INCLUDE_ASM("src/seg2/tu_E1460", func_801192C0);
+Unk_800BC6D0* Unk_800BC6D0::func_801192C0() {
+    return next;
+}
 
-INCLUDE_ASM("src/seg2/tu_E1460", func_801192CC);
+void Unk_800BC6D0::func_801192CC(Unk_800BC6D0* next) {
+    this->next = next;
+}
 
-INCLUDE_ASM("src/seg2/tu_E1460", func_801192D4);
+Unk_8011AFC4* Unk_800BC6D0::func_801192D4() {
+    return record;
+}
 
-INCLUDE_ASM("src/seg2/tu_E1460", func_801192E0);
+void Unk_800BC6D0::vfunc8() {
+}
 
-INCLUDE_ASM("src/seg2/tu_E1460", func_801192E8);
+void Unk_800BC6D0::vfunc7() {
+}

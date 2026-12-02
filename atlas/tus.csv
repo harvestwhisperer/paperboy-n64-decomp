@@ -916,3 +916,5 @@ pad/main_80072C04,pad,,,split,linker padding after tu_2F430's .data
 pad/main_80076D64,pad,,,split,linker padding after tu_4DF80's .data
 pad/main_80076D74,pad,,,split,linker padding after tu_4E3C0's .data
 pad/main_80076D84,pad,,,split,linker padding after tu_4E790's .data
+pad/seg2_800BC9D8,pad,,,split,linker padding after tu_E4710's .rodata
+pad/seg2_800BC9E4,pad,,,split,linker padding after tu_E47D0's .rodata

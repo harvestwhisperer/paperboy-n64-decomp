@@ -35,10 +35,10 @@ func_8001FED4,src/main/tu_1F7F0,2,the ROM has the one-slot loop folded away with
 func_8001FEFC,src/main/tu_1F7F0,2,the ROM has the one-slot loop folded away with the index (0) kept; this C keeps the loop
 func_800300CC,src/main/tu_2F750,1,register allocation (count and pointers swap registers)
 func_800301C4,src/main/tu_2F750,1,register allocation (count and pointer swap registers)
-func_80036108,src/main/tu_318E0,2,"pal only: the ROM places its 1.0f literal after the vtable in .rodata (us matches)"
-func_80030E88,src/main/tu_318E0,1,"the skeleton call keeps `override` in $s5 where the ROM copies it to $s0"
-func_80031170,src/main/tu_318E0,2,"register allocation and scheduling throughout (0x554 vs 0x574 bytes)"
-func_800316E4,src/main/tu_318E0,2,"$a0/$v1 swapped in the billboard tests; the front/back flag is computed with srl/xori"
+func_80036108,src/main/tu_318E0,2,pal only: the ROM places its 1.0f literal after the vtable in .rodata (us matches)
+func_80030E88,src/main/tu_318E0,1,the skeleton call keeps `override` in $s5 where the ROM copies it to $s0
+func_80031170,src/main/tu_318E0,2,register allocation and scheduling throughout (0x554 vs 0x574 bytes)
+func_800316E4,src/main/tu_318E0,2,$a0/$v1 swapped in the billboard tests; the front/back flag is computed with srl/xori
 func_80033098,src/main/tu_318E0,1,"register allocation only (display list pointer, scale factors, ST temporaries)"
 func_80033528,src/main/tu_318E0,2,"load-block word: the ROM puts MIN(lrs, 0x7FF) and the dxt divisor in branch arms (0x6C bytes longer)"
 func_80034F64,src/main/tu_318E0,1,"gSPTexture after a texture change: the display list pointer and w0 in $a0/$a1 swapped, two instructions reordered"
@@ -46,45 +46,84 @@ func_80033FD8,src/main/tu_318E0,2,"`this` in $s0 not $s2, the model in $s2 not $
 func_80036A68,src/main/tu_318E0,1,"matches; as C it emits the vtables, which the ROM has after D_80003028, so it waits for func_80034F64"
 __16N64RenderContext,src/main/tu_318E0,1,"matches; as C it emits Unk_80003018's local vtable and destructor (D_80003018, func_80037824), so it waits with vfunc1"
 func_8003A0D4,src/main/tu_3A950,1,"arg.flags is loaded before the surface and camera, the ROM loads it last"
-func_800383C0,src/main/tu_38BD0,2,"`verts` stays in $s7 where the ROM spills it (frame 0x98 vs 0xA0); a beq for a beql; one instruction shorter"
+func_800383C0,src/main/tu_38BD0,2,`verts` stays in $s7 where the ROM spills it (frame 0x98 vs 0xA0); a beq for a beql; one instruction shorter
 func_8002CD78,src/main/tu_2D1C0,1,"du/dv registers t3/t4 swapped, three instructions scheduled differently"
-func_800178D0,src/main/tu_18120,2,"8-bit loop: keeps its y < h entry test and y = 0 (the ROM folds both into beqz and the top delay slot)"
+func_800178D0,src/main/tu_18120,2,8-bit loop: keeps its y < h entry test and y = 0 (the ROM folds both into beqz and the top delay slot)
 func_80019648,src/main/tu_18120,1,"column address built through $v0, not in $a2 (twice)"
 func_80019724,src/main/tu_18120,1,"column address built through $v0, not in $a2 (twice)"
-func_80019408,src/main/tu_18120,1,"register allocation: str/width and i/w swapped; the width clamp branch inverted"
-func_80019520,src/main/tu_18120,1,"register allocation: i/w swapped; the width clamp branch inverted"
-func_800179CC,src/main/tu_18120,3,"draft: layout differs"
-func_80017F80,src/main/tu_18120,3,"draft: word-wrap measuring; block layout differs (0x504 vs 0x42C)"
-func_800183AC,src/main/tu_18120,3,"draft: word-wrapped drawing; block layout differs (0x51C vs 0x404)"
-func_800187B0,src/main/tu_18120,3,"draft: measuring and drawing inlined; differs (0x29C vs 0x26C)"
-func_80018A1C,src/main/tu_18120,2,"the clip == NULL path does not share the unkC tail with the last clamp (0x198 vs 0x178)"
-func_80018B94,src/main/tu_18120,3,"draft: the glyph loop; differs (0x3AC vs 0x398)"
+func_80019408,src/main/tu_18120,1,register allocation: str/width and i/w swapped; the width clamp branch inverted
+func_80019520,src/main/tu_18120,1,register allocation: i/w swapped; the width clamp branch inverted
+func_800179CC,src/main/tu_18120,3,draft: layout differs
+func_80017F80,src/main/tu_18120,3,draft: word-wrap measuring; block layout differs (0x504 vs 0x42C)
+func_800183AC,src/main/tu_18120,3,draft: word-wrapped drawing; block layout differs (0x51C vs 0x404)
+func_800187B0,src/main/tu_18120,3,draft: measuring and drawing inlined; differs (0x29C vs 0x26C)
+func_80018A1C,src/main/tu_18120,2,the clip == NULL path does not share the unkC tail with the last clamp (0x198 vs 0x178)
+func_80018B94,src/main/tu_18120,3,draft: the glyph loop; differs (0x3AC vs 0x398)
 tri_contains_point,src/main/tu_E2C0,2,branch layout of the inside tests (result register)
 atanf,src/main/tu_E2C0,2,one move fewer and other registers in the series; literals and block order match
 func_800081A0,src/main/tu_8DA0,2,the inlined archive loop is rotated; the ROM keeps the test at the top (j back)
 func_8004A0E0,src/main/tu_4ACE0,3,draft: key switches written as a mapping; loops not laid out as the ROM (test at the top)
 func_8004A490,src/main/tu_4B090,1,register allocation: the ROM holds the parser and buffer addresses in s-registers
-func_80029FD4,src/main/tu_2A930,1,"window branch: width term in $f0/$f2 swapped"
-func_80037840,src/main/tu_38440,2,"world matrix indexed through a pointer (node + 0x50) where the ROM indexes node + i*16 + j*8; parent test laid out the other way"
-func_800379A0,src/main/tu_38440,2,"same shapes as func_80037840; 3 instructions short"
-func_80037CCC,src/main/tu_38440,2,"the parentless arm is laid out last in the ROM (bnez + j)"
+func_80029FD4,src/main/tu_2A930,1,window branch: width term in $f0/$f2 swapped
+func_80037840,src/main/tu_38440,2,world matrix indexed through a pointer (node + 0x50) where the ROM indexes node + i*16 + j*8; parent test laid out the other way
+func_800379A0,src/main/tu_38440,2,same shapes as func_80037840; 3 instructions short
+func_80037CCC,src/main/tu_38440,2,the parentless arm is laid out last in the ROM (bnez + j)
 func_80037E54,src/main/tu_38440,1,"code matches; its """" literal (D_80003130) leads the .rodata, before func_80037840's"
-func_80040DDC,src/main/tu_41770,1,"tail store and index shift swap at the join after the wrap test"
-func_80042BB8,src/main/tu_43650,1,"n = 0 scheduled after the usedBuckets load (two instructions swap)"
-func_8004C770,src/main/tu_4D370,3,"draft: the voice array delete (cookie) written by hand"
-func_8004C8B8,src/main/tu_4D370,2,"voice search loops shaped differently (3 instructions short)"
-func_8004CAA4,src/main/tu_4D370,2,"D_80128FD8 used as a GolWorldEntity; one instruction short"
-func_8004CCF4,src/main/tu_4D370,2,"the data/group test is a flag variable in the ROM"
-func_8004CDC0,src/main/tu_4D370,2,"the data/group test is a flag variable in the ROM"
-func_8004D054,src/main/tu_4D370,1,"voice address operands swapped"
-func_8004D0B8,src/main/tu_4D370,2,"loop keeps separate index and offset counters"
-func_8004D11C,src/main/tu_4D370,2,"the data/group test is a flag variable in the ROM"
-func_8004D1C0,src/main/tu_4D370,2,"Unk_80000830::vfunc11 (W6) is declared without the listener argument"
-func_8004D24C,src/main/tu_4D370,3,"draft: the voice array new (cookie) written by hand"
-func_80038DB0,src/main/tu_39890,1,"code matches; the TU emits the vtable only once all 27 slots are C++"
-func_80038E10,src/main/tu_39890,1,"code matches; the TU emits the vtable only once all 27 slots are C++"
-func_8003922C,src/main/tu_39890,1,"code matches; the TU emits the vtable only once all 27 slots are C++"
-func_80039164,src/main/tu_39890,1,"code matches; the TU emits the vtable only once all 27 slots are C++"
+func_80040DDC,src/main/tu_41770,1,tail store and index shift swap at the join after the wrap test
+func_80042BB8,src/main/tu_43650,1,n = 0 scheduled after the usedBuckets load (two instructions swap)
+func_8004C770,src/main/tu_4D370,3,draft: the voice array delete (cookie) written by hand
+func_8004C8B8,src/main/tu_4D370,2,voice search loops shaped differently (3 instructions short)
+func_8004CAA4,src/main/tu_4D370,2,D_80128FD8 used as a GolWorldEntity; one instruction short
+func_8004CCF4,src/main/tu_4D370,2,the data/group test is a flag variable in the ROM
+func_8004CDC0,src/main/tu_4D370,2,the data/group test is a flag variable in the ROM
+func_8004D054,src/main/tu_4D370,1,voice address operands swapped
+func_8004D0B8,src/main/tu_4D370,2,loop keeps separate index and offset counters
+func_8004D11C,src/main/tu_4D370,2,the data/group test is a flag variable in the ROM
+func_8004D1C0,src/main/tu_4D370,2,Unk_80000830::vfunc11 (W6) is declared without the listener argument
+func_8004D24C,src/main/tu_4D370,3,draft: the voice array new (cookie) written by hand
+func_80038DB0,src/main/tu_39890,1,code matches; the TU emits the vtable only once all 27 slots are C++
+func_80038E10,src/main/tu_39890,1,code matches; the TU emits the vtable only once all 27 slots are C++
+func_8003922C,src/main/tu_39890,1,code matches; the TU emits the vtable only once all 27 slots are C++
+func_80039164,src/main/tu_39890,1,code matches; the TU emits the vtable only once all 27 slots are C++
 func_80039420,src/main/tu_39890,1,"code matches; it is the key function, so defining it emits the vtable (still a stub)"
 _._12Unk_80003140,src/main/tu_38440,1,"code matches; compiled, it becomes the key function and the vtable (INCLUDE_RODATA) is emitted twice: needs the TU's emission order"
 __12Unk_80003140,src/main/tu_38440,1,code matches; parked with the destructor
+func_80119214,src/seg2/tu_E1460,1,matches; rename pending (_._12Unk_800BC6D0 and its vtable)
+func_80119238,src/seg2/tu_E1460,1,matches; rename pending (_vt.12Unk_800BC6D0)
+func_801193D4,src/seg2/tu_E16D0,1,matches; rename pending (_._12Unk_800BC740 and its vtable)
+func_801193F8,src/seg2/tu_E16D0,1,matches; rename pending (_vt.12Unk_800BC740)
+func_8011AF44,src/seg2/tu_E3240,1,matches; rename pending (_._12Unk_800BC960 and its vtable)
+func_8011AF68,src/seg2/tu_E3240,1,matches; rename pending (_vt.12Unk_800BC960)
+func_8011CC84,src/seg2/tu_E4F80,1,matches; rename pending (_._12Unk_800BC9F0 and its vtable)
+func_8011CCA8,src/seg2/tu_E4F80,1,matches; rename pending (_vt.12Unk_800BC9F0)
+func_8011AFF0,src/seg2/tu_E33D0,1,matches; rename pending (_._12Unk_8011B00C)
+func_8011C0B0,src/seg2/tu_E4490,1,matches; rename pending (_._12Unk_8011C0CC)
+func_8011C120,src/seg2/tu_E4500,1,matches; rename pending (_._12Unk_8011C13C)
+func_8011C180,src/seg2/tu_E4560,1,matches; rename pending (_._12Unk_8011C19C)
+func_8011C250,src/seg2/tu_E4630,1,matches; rename pending (_._12Unk_8011C26C)
+func_8011C2C0,src/seg2/tu_E4630,1,matches; rename pending (_._12Unk_8011C2DC)
+func_8011C330,src/seg2/tu_E4710,1,matches; rename pending (_._12Unk_8011C34C)
+func_80119754,src/seg2/tu_E1810,1,matches; rename pending (_._12Unk_8011CB30 and _._12Unk_8011C070 are called)
+func_801197B8,src/seg2/tu_E1810,1,"matches; literal order needs the inline tail, which needs mangled names"
+func_80119818,src/seg2/tu_E1810,1,"matches; literal order needs the inline tail, which needs mangled names"
+func_8011989C,src/seg2/tu_E1810,1,matches; rename pending (_._12Unk_801198C8)
+func_8011B3E8,src/seg2/tu_E3450,1,D_8006AB04 loads and the two 20s scheduled differently
+func_8011B4B8,src/seg2/tu_E3450,1,saved-register order; D_8006AB04 loads scheduled differently
+func_8011B618,src/seg2/tu_E3450,1,D_8006AB04->unk10 loaded after the 15
+func_8011C050,src/seg2/tu_E3450,1,matches; rename pending (_._12Unk_8011C070)
+func_8011C3F0,src/seg2/tu_E47D0,1,the D_80129570 load is scheduled before the slot address
+func_8011C770,src/seg2/tu_E47D0,2,the branch: count - 1 sits in the delay slot of a bnez
+func_8011C980,src/seg2/tu_E47D0,1,matches; rename pending (_._12Unk_8011C9A4)
+func_8011CAB8,src/seg2/tu_E4DB0,1,matches; rename pending (_._12Unk_8011CB30; calls _._12Unk_8011C9A4)
+func_8011A380,src/seg2/tu_E2430,1,matches; rename pending (_._12Unk_800BC880 and its vtable)
+func_8011A3A4,src/seg2/tu_E2430,1,matches; rename pending (_vt.12Unk_800BC880)
+func_8011A400,src/seg2/tu_E27E0,1,the two vector addresses of the offset add swap v0/v1
+func_8011ABF4,src/seg2/tu_E27E0,2,arguments loaded in another order; the ROM leaves the jal delay slot empty
+func_8011ADBC,src/seg2/tu_E27E0,1,matches; rename pending (_._12Unk_800BC8F8 and its vtable)
+func_8011ADE0,src/seg2/tu_E27E0,1,matches; rename pending (_vt.12Unk_800BC8F8)
+func_80119FF0,src/seg2/tu_E1CC0,1,matches; rename pending (_._12Unk_800BC810 and its vtable)
+func_8011A014,src/seg2/tu_E1CC0,1,matches; rename pending (_vt.12Unk_800BC810)
+func_8011D5DC,src/seg2/tu_E5930,2,the ROM computes slot 0's offset at run time (li 0; sll 2; addu)
+func_8011D668,src/seg2/tu_E5930,1,matches; rename pending (the vtable D_800BCB00)
+func_8011D4DC,src/seg2/tu_E50C0,1,matches; rename pending (_._12Unk_800BCA78 and its vtable)
+func_8011D500,src/seg2/tu_E50C0,1,matches; rename pending (_vt.12Unk_800BCA78)
