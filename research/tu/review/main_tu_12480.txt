@@ -1,7 +1,7 @@
 # src/main/tu_12480  us rom 12480-146CC  vram 80011880-80013ACC  9 functions
 # rodata: 4 labels 80000FE0-800010C0
 # data: 1 labels 8006F610-8006F620
-# table _vt.10GolBmpFile (tu_12480, 9 ptrs): func_80011880 func_80013AB0 func_8001393C func_80013A60 func_80012384 func_80012F8C func_80012CE8 func_80012954  + elsewhere tu_1BE30:1
+# table _vt.10GolBmpFile (tu_12480, 9 ptrs): func_80011880 _._10GolBmpFile func_8001393C func_80013A60 func_80012384 func_80012F8C func_80012CE8 func_80012954  + elsewhere tu_1BE30:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | func_80011880 | 80011880 | 0xB04 | - | - | tbl:_vt.10GolBmpFile | - | _op_vdel _op_vnew libc tu_43DD0 | 2 | - | - | -
 no | func_80012384 | 80012384 | 0x5D0 | - | - | tbl:_vt.10GolBmpFile | - | _op_vdel _op_vnew string tu_1BE30 tu_43DD0 tu_476E0 | 1 | - | - | -
@@ -11,4 +11,4 @@ no | func_80012F8C | 80012F8C | 0x9B0 | - | - | tbl:_vt.10GolBmpFile | - | _op_v
 no | func_8001393C | 8001393C | 0x124 | - | - | tbl:_vt.10GolBmpFile | - | _op_vdel _op_vnew libc string tu_1BE30 | 1 | D_8006F610 | - | -
 ro-no ro:shared _vt.10GolBmpFile da:shared D_8006F610 | func_80013A60 | 80013A60 | 0x10 | - | - | tbl:_vt.10GolBmpFile | - | - | 0 | D_8006F610 | - | -
 ro-no ro:shared _vt.10GolBmpFile da:- | __10GolBmpFile | 80013A70 | 0x40 | - | - | tu_1AA60:1 | - | tu_1BE30 | 1 | - | - | -
-ro-no ro:shared _vt.10GolBmpFile da:- | func_80013AB0 | 80013AB0 | 0x1C | - | - | tbl:_vt.10GolBmpFile | - | tu_1BE30 | 0 | - | - | 1: tu_27D10
+ro-no ro:shared _vt.10GolBmpFile da:- | _._10GolBmpFile | 80013AB0 | 0x1C | - | - | tbl:_vt.10GolBmpFile | - | tu_1BE30 | 0 | - | - | 1: tu_27D10

@@ -10,7 +10,7 @@ INCLUDE_ASM("src/main/tu_2A930", func_8002A1CC);
 
 INCLUDE_ASM("src/main/tu_2A930", func_8002A3F8);
 
-INCLUDE_RODATA("src/main/tu_2A930", D_800027D8);
+INCLUDE_RODATA("src/main/tu_2A930", _vt.9N64Camera);
 
 INCLUDE_ASM("src/main/tu_2A930", func_8002A620);
 

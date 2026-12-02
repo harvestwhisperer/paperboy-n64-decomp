@@ -1,6 +1,6 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800449F0	readLine__13GolFileSourcelPUcUlUlPUl	472					1	0		start
-80044BC8	load__11GolDirEntryP9GolStream	1200	0	0	shared D_80004898	-	1	1		no
+80044BC8	load__11GolDirEntryP9GolStream	1200	0	0	shared _vt.13GolFileSource	-	1	1		no
 80045078	findFile__11GolDirEntryPCcP9GolStream	156	0	0	shared D_80004888	shared D_80076624	0	0		no
 80045114	findFolder__11GolDirEntryPCcP9GolStream	156	0	0	shared D_80004888	shared D_80076624	0	0		no
 800451B0	reset__11GolDirEntry	164	1	1	shared D_80004888	shared D_80076624	0	0		ro-no
@@ -13,8 +13,8 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800453F8	locate__13GolFileSourcePCcPUlT2	324	0	0	shared D_80004888	-	1	0		no
 8004553C	reset__13GolFileSource	48	0	0	shared D_80004888	-	0	0		no
 8004556C	open__13GolFileSourceP9GolStream	168	0	0	shared D_80004888	-	2	0		no
-80045614	_._13GolFileSource	80	0	0	shared D_80004898	-	1	0		no
-80045664	__13GolFileSource	68	0	0	shared D_80004898	-	1	0		no
+80045614	_._13GolFileSource	80	0	0	shared _vt.13GolFileSource	-	1	0		no
+80045664	__13GolFileSource	68	0	0	shared _vt.13GolFileSource	-	1	0		no
 800456A8	getCurFile__13GolFileSource	12	0	0	-	-	0	0		no
 800456B4	getIO__13GolFileSource	12	0	0	-	-	0	0		no
 800456C0	hasIO__13GolFileSource		1	1	-	-	0	0		open

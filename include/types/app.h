@@ -1,0 +1,213 @@
+#ifndef TYPES_APP_H
+#define TYPES_APP_H
+
+#include "common.h"
+#include "types/gol_file_source.h"
+#include "types/render/draw_state.h"
+#include "types/n64_controller_system.h"
+#include "types/heap.h"
+
+class Unk_800009F0;
+class Unk_80000680;
+class GolDirEntry;
+class GolFileSource;
+class Unk_8000C780;
+class Unk_8000C74C;
+class GolApp;
+class Unk_80000BF8;
+class Unk_80003278;
+class Unk_80000B78;
+class Unk_80010A6C;
+class GolDrawState;
+class GolCommonDrawState;
+class Unk_80002918;
+class Unk_800025D0;
+class Unk_80004028_Base;
+class Unk_80004028;
+class MusicGroupState;
+class Unk_80003EC0;
+class Unk_80003BF8;
+class Unk_80003E38;
+class Unk_80000830;
+
+class Unk_8000C780 {
+  public:
+    /* 0x00 */ char pad0[0xC];
+    /* 0x0C */ s32 unkC;
+    /* 0x10 */ char pad10[0x4];
+    /* 0x14 */ // vtable
+
+    virtual ~Unk_8000C780();
+    virtual void vfunc1();
+    virtual void vfunc2();
+    virtual void vfunc3();
+    virtual s32 vfunc4(s32, s32, s32, s32);
+    virtual void vfunc5();
+    virtual void vfunc6();
+};
+
+class Unk_8000C74C {
+  public:
+    /* 0x00 */ // vtable
+
+    virtual void vfunc1();
+};
+
+class GolApp {
+  public:
+    /* 0x00 */ s32 unk0;
+    /* 0x04 */ Unk_80000AE0 io[1];
+    /* 0x34 */ GolFileSource archives[1];
+    /* 0x68 */ s32 unk68;
+    /* 0x6C */ Unk_80003278* unk6C;
+    /* 0x70 */ Unk_8000C780* unk70;
+    /* 0x74 */ s32 unk74;
+    /* 0x78 */ s32 unk78;
+    /* 0x7C */ s32 unk7C;
+    /* 0x80 */ s32 unk80;
+    /* 0x84 */ s32 unk84;
+    /* 0x88 */ Unk_8000C74C* unk88;
+    /* 0x8C */ s32 unk8C;
+    /* 0x90 */ u32 unk90;
+    /* 0x94 */ u32 unk94;
+    /* 0x98 */ s32 unk98;
+    /* 0x9C */ // vtable
+
+    GolApp();
+    void func_8000C6C0() asm("func_8000C6C0");
+    void func_8000C74C() asm("func_8000C74C");
+    void func_8000C7AC() asm("func_8000C7AC");
+    void func_8000C9B8() asm("func_8000C9B8");
+    s32 func_8000C9F8() asm("func_8000C9F8");
+    GolFileSource* func_8000CA04(s32 idx) asm("func_8000CA04");
+    void func_8000CA24() asm("func_8000CA24");
+    void func_8000CA38() asm("func_8000CA38");
+    s32 func_8000CA48() asm("func_8000CA48");
+    s32 func_8000CA54() asm("func_8000CA54");
+    s32 func_8000CA60() asm("func_8000CA60");
+    s32 func_8000CA6C() asm("func_8000CA6C");
+    s32 func_8000CA78() asm("func_8000CA78");
+    void func_8000CA84(s32 v) asm("func_8000CA84");
+    s32 func_8000CA8C() asm("func_8000CA8C");
+    s32 func_8000CA98() asm("func_8000CA98");
+    s32 func_8000CAA4() asm("func_8000CAA4");
+    s32 func_8000CAB0() asm("func_8000CAB0");
+    s32 func_8000CABC() asm("func_8000CABC");
+    Unk_8000C780* func_8000CAC8() asm("func_8000CAC8");
+    Unk_80003278* func_8000CAD4() asm("func_8000CAD4");
+    s32 func_8000CAE0() asm("func_8000CAE0");
+    s32 func_8000CAF0() asm("func_8000CAF0");
+    s32 func_8000CAFC() asm("func_8000CAFC");
+    s32 func_8000CB08() asm("func_8000CB08");
+    virtual ~GolApp();
+    virtual void vfunc1() asm("func_8000C780");
+    virtual void vfunc2(const char*, s32) = 0;
+    virtual void vfunc3() = 0;
+    virtual void vfunc4() = 0;
+    virtual void vfunc5() = 0;
+    virtual void vfunc6() = 0;
+    virtual void vfunc7() = 0;
+    virtual void vfunc8(s32, s32, s32, s32) asm("func_8000C71C");
+    virtual s32 vfunc9(s32, s32, s32, s32) = 0;
+    virtual void vfunc10() = 0;
+    virtual void vfunc11() = 0;
+    virtual s32 vfunc12() = 0;
+    virtual N64ControllerSystem* vfunc13() = 0;
+    virtual s32 vfunc14(s32) = 0;
+};
+
+class Unk_80000BF8 {
+  public:
+    /* 0x00 */ // vtable
+
+    virtual ~Unk_80000BF8();
+    virtual void vfunc1() = 0;
+    virtual void vfunc2() = 0;
+    virtual void vfunc3() = 0;
+    virtual void vfunc4() = 0;
+    virtual void vfunc5() = 0;
+    virtual void vfunc6() = 0;
+    virtual void vfunc7() = 0;
+    virtual void vfunc8() = 0;
+    virtual void vfunc9() = 0;
+    virtual void vfunc10() = 0;
+    virtual void vfunc11() = 0;
+    virtual void vfunc12() = 0;
+    virtual void vfunc13() = 0;
+    virtual void vfunc14() = 0;
+    virtual void vfunc15() = 0;
+    virtual void vfunc16() = 0;
+    virtual void vfunc17() = 0;
+    virtual void vfunc18() = 0;
+    virtual void vfunc19() = 0;
+    virtual void vfunc20() = 0;
+    virtual void vfunc21() = 0;
+    virtual void vfunc22() = 0;
+    virtual void vfunc23() = 0;
+    virtual void vfunc24() = 0;
+    virtual void vfunc25() = 0;
+    virtual void vfunc26() = 0;
+    virtual void vfunc27() = 0;
+};
+
+class Unk_80003278 : public Unk_80000BF8 {
+  public:
+    /* 0x04 */ s32 unk4;
+
+    virtual void vfunc1() asm("func_80039420");
+    virtual void vfunc2() asm("func_800393BC");
+    virtual void vfunc3() asm("func_80039358");
+    virtual void vfunc4() asm("func_800392F4");
+    virtual void vfunc5() asm("func_80039290");
+    virtual void vfunc6() asm("func_8003922C");
+    virtual void vfunc7() asm("func_800391C8");
+    virtual void vfunc8() asm("func_80039164");
+    virtual void vfunc9() asm("func_80039100");
+    virtual void vfunc10() asm("func_8003909C");
+    virtual void vfunc11() asm("func_80039038");
+    virtual void vfunc12() asm("func_80038FC8");
+    virtual void vfunc13() asm("func_80038F64");
+    virtual void vfunc14() asm("func_80038F00");
+    virtual void vfunc15() asm("func_80038ED0");
+    virtual void vfunc16() asm("func_80038EA0");
+    virtual void vfunc17() asm("func_80038E70");
+    virtual void vfunc18() asm("func_80038E40");
+    virtual void vfunc19() asm("func_80038E10");
+    virtual void vfunc20() asm("func_80038DE0");
+    virtual void vfunc21() asm("func_80038DB0");
+    virtual void vfunc22() asm("func_80038D80");
+    virtual void vfunc23() asm("func_80038D50");
+    virtual void vfunc24() asm("func_80038D20");
+    virtual void vfunc25() asm("func_80038CFC");
+    virtual void vfunc26() asm("func_80038CCC");
+    virtual void vfunc27() asm("func_80038C9C");
+};
+
+class Unk_80000B78 : public GolApp {
+  public:
+    /* 0x00A0 */ Unk_80003278 inner;
+    /* 0x00A8 */ Unk_800025D0 subA8;
+    /* 0x0D0E8 */ N64ControllerSystem subD0E8;
+    /* 0x11898 */ HeapPool sub11898;
+    /* 0x11AA8 */ s32 unk11AA8;
+    /* 0x11AAC */ s32 unk11AAC;
+
+    Unk_80000B78();
+    virtual ~Unk_80000B78();
+    virtual void vfunc2(const char*, s32) asm("func_8000CF9C");
+    virtual void vfunc3() asm("func_8000CF00");
+    virtual void vfunc4() asm("func_8000CE84");
+    virtual void vfunc5() asm("func_8000CE78");
+    virtual void vfunc6() asm("func_8000CED4");
+    virtual void vfunc7() asm("func_8000CEB4");
+    virtual s32 vfunc9(s32, s32, s32, s32) asm("func_8000CCB0");
+    virtual void vfunc10() asm("func_8000CF38");
+    virtual void vfunc11() asm("func_8000CCA8");
+    virtual s32 vfunc12() asm("func_8000CBF0");
+    virtual N64ControllerSystem* vfunc13() asm("func_8000CBE4");
+    virtual s32 vfunc14(s32) asm("func_8000CB9C");
+
+    void func_8000CDD8() asm("func_8000CDD8");
+};
+
+#endif

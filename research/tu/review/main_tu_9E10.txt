@@ -1,12 +1,12 @@
 # src/main/tu_9E10  us rom 9E10-A0B0  vram 80009210-800094B0  7 functions
 # rodata: 4 labels 80000800-800008B0
 # data: 1 labels 8006AB20-8006AB30
-# table D_80000830 (tu_9E10, 14 ptrs): func_8000942C  + elsewhere tu_3D370:2 tu_3DE40:11
+# table _vt.12Unk_80000830 (tu_9E10, 14 ptrs): _._12Unk_80000830  + elsewhere tu_3D370:2 tu_3DE40:11
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | func_80009210 | 80009210 | 0x60 | - | func_80009270 func_800092F8 | - | - | - | 0 | - | - | -
 open ro:- da:- | func_80009270 | 80009270 | 0x88 | - | - | tu_4C370:1 | func_80009210 | libc | 1 | -; shared 1 | - | -
 no | func_800092F8 | 800092F8 | 0x58 | - | - | tu_7FE0:1 | func_80009210 | - | 0 | - | - | -
 ro-no ro:shared D_80000800 da:- | func_80009350 | 80009350 | 0xDC | - | - | tu_7FE0:1 | - | libc | 3: GAMEMSC || GAMEDATA ||  | -; shared 1 | - | -
-no | func_8000942C | 8000942C | 0x2C | - | - | tbl:D_80000830 | - | tu_3DE40 | 1 | -; shared 1 | - | -
-no | __12Unk_80009458 | 80009458 | 0x48 | - | - | tu_7FE0:1 | - | tu_3DE40 | 1 | -; shared 1 | - | -
+no | _._12Unk_80000830 | 8000942C | 0x2C | - | - | tbl:_vt.12Unk_80000830 | - | tu_3DE40 | 1 | -; shared 1 | - | -
+no | __12Unk_80000830 | 80009458 | 0x48 | - | - | tu_7FE0:1 | - | tu_3DE40 | 1 | -; shared 1 | - | -
 open ro:- da:- | func_800094A0 | 800094A0 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -

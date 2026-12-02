@@ -8,7 +8,7 @@
 # table D_800029A8 (tu_2CD50, 10 ptrs): func_80024DD4  + elsewhere tu_17910:3 tu_2CD50:6
 # table _vt.12Unk_80002AC8 (tu_2EBF0, 10 ptrs): func_80024DD4  + elsewhere tu_2EBF0:6 tu_E8FD0:2 tu_EA5D0:1
 # table D_80002BC8 (tu_2F430, 11 ptrs): func_80024DD4  + elsewhere tu_2F430:7 tu_E9AE0:3
-# table _vt.6Bilby (tu_3A620, 12 ptrs): func_80024DD4  + elsewhere tu_29290:3 tu_2A4A0:1 tu_3A620:7
+# table _vt.12Unk_800034F8 (tu_3A620, 12 ptrs): func_80024DD4  + elsewhere tu_29290:3 tu_2A4A0:1 tu_3A620:7
 # table D_800BC3F0 (tu_DDF60, 3 ptrs): func_80024DD4 func_80024D9C  + elsewhere tu_DDF60:1
 # table D_800BCE78 (tu_E8FD0, 9 ptrs): func_80024DD4  + elsewhere tu_109C0:2 tu_E8FD0:6
 # table D_800BD150 (tu_E9AE0, 11 ptrs): func_80024DD4  + elsewhere tu_109C0:3 tu_E9AE0:7
@@ -20,7 +20,7 @@ ro-no ro:shared D_80001E50 da:- | func_80024C10 | 80024C10 | 0xC | - | - | tu_7F
 no | findByValue__12GolNameTablePvPc | 80024C1C | 0x64 | - | - | tu_ECC20:1 | - | libc | 0 | - | - | -
 ro-no ro:shared D_80001E50 da:shared D_80070B30 | findByName__12GolNameTablePCc | 80024C80 | 0x11C | - | - | tu_10A650:5 tu_10B520:7 tu_11B40:2 tu_17910:1 tu_25B30:4 tu_29290:1 tu_DBE20:1 tu_E8FD0:1 tu_E9AE0:1 tu_ECC20:3 tu_F5C80:14 tu_FD0A0:2 | - | libc | 0 | - | - | -
 no | func_80024D9C | 80024D9C | 0x38 | - | _._12GolNameTable | tbl:_vt.12GolNameTable tbl:D_800BC3F0 tu_10A650:1 tu_10B520:1 tu_11B40:1 tu_17910:1 tu_29290:1 tu_E8FD0:1 tu_E9AE0:1 tu_ECC20:1 tu_F5C80:1 tu_FD0A0:1 | - | _op_vdel | 0 | - | - | 1: tu_96380
-no | func_80024DD4 | 80024DD4 | 0x88 | - | - | tbl:_vt.12Unk_80000FA0 tbl:D_80001498 tbl:_vt.12GolNameTable tbl:_vt.12Unk_800023D0 tbl:D_800029A8 tbl:_vt.12Unk_80002AC8 tbl:D_80002BC8 tbl:_vt.6Bilby tbl:D_800BC3F0 tbl:D_800BCE78 tbl:D_800BD150 tbl:D_80129ED0 tbl:D_8012CB00 tu_10A650:1 tu_10B520:2 tu_11B40:1 tu_17910:1 tu_29290:2 tu_E8FD0:1 tu_E9AE0:3 tu_ECC20:3 tu_F5C80:7 tu_FD0A0:1 | - | _op_vnew libc tu_4BF70 | 1 | D_80070B30 | - | -
+no | func_80024DD4 | 80024DD4 | 0x88 | - | - | tbl:_vt.12Unk_80000FA0 tbl:D_80001498 tbl:_vt.12GolNameTable tbl:_vt.12Unk_800023D0 tbl:D_800029A8 tbl:_vt.12Unk_80002AC8 tbl:D_80002BC8 tbl:_vt.12Unk_800034F8 tbl:D_800BC3F0 tbl:D_800BCE78 tbl:D_800BD150 tbl:D_80129ED0 tbl:D_8012CB00 tu_10A650:1 tu_10B520:2 tu_11B40:1 tu_17910:1 tu_29290:2 tu_E8FD0:1 tu_E9AE0:3 tu_ECC20:3 tu_F5C80:7 tu_FD0A0:1 | - | _op_vnew libc tu_4BF70 | 1 | D_80070B30 | - | -
 no | _._12GolNameTable | 80024E5C | 0x50 | - | - | tbl:_vt.12GolNameTable tu_10A650:1 tu_10B520:1 tu_11B40:1 tu_17910:1 tu_29290:1 tu_DDF60:1 tu_E8FD0:1 tu_E9AE0:1 tu_ECC20:1 tu_F5C80:1 tu_FD0A0:1 | func_80024D9C | tu_4BF70 | 1 | - | - | -
 no | __12GolNameTable | 80024EAC | 0x1C | - | - | tu_10A650:1 tu_10B520:1 tu_11B40:1 tu_17910:1 tu_29290:1 tu_DDF60:1 tu_E8FD0:1 tu_E9AE0:1 tu_ECC20:1 tu_F5C80:1 tu_FD0A0:1 | - | - | 1 | - | - | -
 no | hasEntries__12GolNameTable | 80024EC8 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_10B520 tu_17880 tu_455F0 tu_96380 tu_E1460

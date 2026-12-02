@@ -667,3 +667,27 @@ date,old,new,reason
 2026-12-01,func_801250E8,_._12Unk_800BD370,paperboy-n64 _._9Cockatiel
 2026-12-01,func_801254B8,__12GolBillboard,paperboy-n64 __12GolBillboard (Lego Racers class name)
 2026-12-01,func_801256E0,__8Particle,paperboy-n64 __8Particle (Lego Racers class name)
+2026-12-01,_vt.6Bilby,_vt.12Unk_800034F8,paperboy-n64 _vt.6Bilby
+2026-12-01,__12Unk_80009458,__12Unk_80000830,paperboy-n64 __8StructWW
+2026-12-01,_._6Bilby,_._12Unk_800034F8,paperboy-n64 _._6Bilby
+2026-12-01,__6Bilby,__12Unk_800034F8,paperboy-n64 __6Bilby
+2026-12-01,_._12Unk_8003B3F4,_._12Unk_80003A08,paperboy-n64 _._6Tenrec
+2026-12-01,__12Unk_8003B3F4,__12Unk_80003A08,paperboy-n64 __6Tenrec
+2026-12-01,__12Unk_8003E8EC,__12Unk_80004028,paperboy-n64 __8StructUU
+2026-12-01,__12Unk_8003FA94,__12Unk_80004100,paperboy-n64 __5Node2
+2026-12-01,D_80002550,_vt.18GolAttachedSurface,vtable of the class (research/pn64/classes.tsv)
+2026-12-01,D_80004898,_vt.13GolFileSource,vtable of the class (research/pn64/classes.tsv)
+2026-12-01,D_80001778,_vt.10GolImgFile,vtable of the class (research/pn64/classes.tsv)
+2026-12-01,D_800019D0,_vt.11GolMaterial,vtable of the class (research/pn64/classes.tsv)
+2026-12-01,D_80003C80,_vt.15MusicGroupState,vtable of the class (research/pn64/classes.tsv)
+2026-12-01,D_800027D8,_vt.9N64Camera,vtable of the class (research/pn64/classes.tsv)
+2026-12-01,D_80004100,_vt.12Unk_80004100,vtable of the class (research/pn64/classes.tsv)
+2026-12-01,D_80004028,_vt.12Unk_80004028,vtable of the class (research/pn64/classes.tsv)
+2026-12-01,D_80000830,_vt.12Unk_80000830,vtable of the class (research/pn64/classes.tsv)
+2026-12-01,D_80003A08,_vt.12Unk_80003A08,vtable of the class (research/pn64/classes.tsv)
+2026-12-01,_vt.10GolImgFile,D_80001778,"a local copy of an embedded file member's vtable, not GolImgFile's (its own, D_80001728, holds its destructor)"
+2026-12-01,D_80001728,_vt.10GolImgFile,GolImgFile's vtable: holds _._10GolImgFile; its ctor stores it at the vptr (0x5AC)
+2026-12-01,func_80013AB0,_._10GolBmpFile,destructor: the vtable slot that overrides the base's destructor
+2026-12-01,func_80039428,_._12Unk_80003278,destructor: the vtable slot that overrides the base's destructor
+2026-12-01,func_8003E8A4,_._12Unk_80004028,destructor: the vtable slot that overrides the base's destructor
+2026-12-01,func_8000942C,_._12Unk_80000830,destructor: the vtable slot that overrides the base's destructor

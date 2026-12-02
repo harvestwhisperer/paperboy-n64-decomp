@@ -1,7 +1,7 @@
 boundary	section	label	tu	words	where
 80000720	rodata	_vt.12Unk_80000680	src/main/tu_8E30	220D0A09/0D0A0D0A	end
 80000800	rodata	D_80000770	src/main/tu_8EB0	65202267/5C5C636F	end
-800008B0	rodata	D_80000830	src/main/tu_9E10	6573203D/20204D61	end
+800008B0	rodata	_vt.12Unk_80000830	src/main/tu_9E10	6573203D/20204D61	end
 800008F0	rodata	D_800008E4	lib/n_audio/src/n_drvrNew	4C6F6E67/656E5D3B	end
 80000960	rodata	D_80000950	lib/n_audio/src/n_env	20636F6C/0A7B0D0A	end
 80000980	rodata	D_80000974	lib/n_audio/src/n_resample	73650D0A/703B2020	end
@@ -31,11 +31,11 @@ boundary	section	label	tu	words	where
 80002CF0	rodata	D_80002C58	src/main/tu_2F750	00000000/2C227222	end
 80002D50	rodata	_vt.12Unk_80002CF8	src/main/tu_313F0	00000000/20766F6C	end
 80003450	rodata	D_80003360	src/main/tu_39890	00000000/666C6F61	end
-80003560	rodata	_vt.6Bilby	src/main/tu_3A620	00000000/426F756E	end
+80003560	rodata	_vt.12Unk_800034F8	src/main/tu_3A620	00000000/426F756E	end
 800037A0	rodata	_vt.12Unk_80003560	src/main/tu_3A950	FFFFFFFF/2E7A2029	end
 800038E0	rodata	D_800038D4	src/main/tu_3B130	00000000/0D0A7D0D	end
 80003A00	rodata	_vt.12Unk_80003978	src/main/tu_3BBA0	00000000/7263312C	end
-80003A80	rodata	D_80003A08	src/main/tu_3BEB0	00000000/73546162	end
+80003A80	rodata	_vt.12Unk_80003A08	src/main/tu_3BEB0	00000000/73546162	end
 80003BA0	rodata	D_80003B98	src/main/tu_3D300	8002E4F4/0D0A0972	end
 80003C80	rodata	D_80003C74	src/main/tu_3D370	00000000/696E6520	end
 80003D40	rodata	D_80003D34	src/main/tu_3D640	00000000/5B20286C	end

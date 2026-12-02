@@ -1,38 +1,38 @@
 #include "common.h"
-#include "types/unk.h"
+#include "types/unk_80000680.h"
 
-void Unk_800009F0::func_8000C660() {
+void Unk_800009F0::vfunc12() {
 }
 
-void Unk_800009F0::func_8000C668() {
+void Unk_800009F0::vfunc11() {
 }
 
-void Unk_800009F0::func_8000C670() {
+void Unk_800009F0::vfunc10() {
 }
 
-void Unk_800009F0::func_8000C678() {
+void Unk_800009F0::vfunc9() {
 }
 
-void Unk_800009F0::func_8000C680() {
+void Unk_800009F0::vfunc8() {
 }
 
-void Unk_800009F0::func_8000C688() {
+void Unk_800009F0::vfunc7() {
 }
 
-void Unk_800009F0::func_8000C690() {
+void Unk_800009F0::vfunc6() {
 }
 
-void Unk_800009F0::func_8000C698() {
+void Unk_800009F0::vfunc5() {
 }
 
-void Unk_800009F0::func_8000C6A0() {
+void Unk_800009F0::vfunc4() {
 }
 
-void Unk_800009F0::func_8000C6A8() {
+void Unk_800009F0::vfunc3() {
 }
 
-void Unk_800009F0::func_8000C6B0() {
+void Unk_800009F0::vfunc2() {
 }
 
-void Unk_800009F0::func_8000C6B8() {
+void Unk_800009F0::vfunc1() {
 }

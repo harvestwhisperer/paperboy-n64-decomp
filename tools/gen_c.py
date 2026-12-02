@@ -172,11 +172,38 @@ def source_name(name: str) -> str | None:
     return None
 
 
+LABELED = re.compile(r"(~?\w+)\s*\([^;{}()]*\)[^;{}]*?\basm\(\"([\w.$]+)\"\)\s*;")
+CLASS_HEAD = re.compile(r"\b(?:class|struct)\s+(\w+)\s*(?::[^{;]*)?\{")
+
+
+def asm_labels() -> dict[str, str]:
+    """`Class::identifier` -> atlas name, for every method declared with an asm label in the
+    headers (include/types, src/**.h)."""
+    out = {}
+    for h in list((ROOT / "include/types").rglob("*.h")) + list((ROOT / "src").rglob("*.h")):
+        text = h.read_text(errors="replace")
+        for m in CLASS_HEAD.finditer(text):
+            depth, i = 1, m.end()
+            while depth and i < len(text):
+                depth += {"{": 1, "}": -1}.get(text[i], 0)
+                i += 1
+            for d in LABELED.finditer(text, m.end(), i):
+                out[f"{m[1]}::{d[1]}"] = d[2]
+    return out
+
+
+_LABELS: dict[str, str] | None = None
+
+
 def defined_names(text: str, names: set[str]) -> set[str]:
-    """The atlas names among `names` that the source defines: a C function, a C++ method whose
-    identifier is its placeholder (declared with `asm("func_<vram>")`), or a mangled name whose
-    demangled form is defined; a vtable counts once any method of its class is defined."""
+    """The atlas names among `names` that the source defines: a C function, a C++ method declared
+    with an asm label (`virtual void vfunc3() asm("func_<vram>");` in its class), or a mangled
+    name whose demangled form is defined; a vtable counts once any method of its class is defined."""
+    global _LABELS
+    if _LABELS is None:
+        _LABELS = asm_labels()
     defs = set(DEF.findall(text))
+    defs |= {_LABELS[d] for d in list(defs) if d in _LABELS}
     plain = {d.split("::")[-1] for d in defs}
     out = set()
     for n in names:

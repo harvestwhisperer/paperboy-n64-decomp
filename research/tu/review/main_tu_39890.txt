@@ -1,7 +1,7 @@
 # src/main/tu_39890  us rom 39890-3A0AC  vram 80038C90-800394AC  30 functions
 # rodata: 4 labels 800031C0-80003450
 # data: 1 labels 80074080-80074090
-# table _vt.12Unk_80003278 (tu_39890, 28 ptrs): func_80039428 func_80039420 func_800393BC func_80039358 func_800392F4 func_80039290 func_8003922C func_800391C8 func_80039164 func_80039100 func_8003909C func_80039038 func_80038FC8 func_80038F64 func_80038F00 func_80038ED0 func_80038EA0 func_80038E70 func_80038E40 func_80038E10 func_80038DE0 func_80038DB0 func_80038D80 func_80038D50 func_80038D20 func_80038CFC func_80038CCC func_80038C9C
+# table _vt.12Unk_80003278 (tu_39890, 28 ptrs): _._12Unk_80003278 func_80039420 func_800393BC func_80039358 func_800392F4 func_80039290 func_8003922C func_800391C8 func_80039164 func_80039100 func_8003909C func_80039038 func_80038FC8 func_80038F64 func_80038F00 func_80038ED0 func_80038EA0 func_80038E70 func_80038E40 func_80038E10 func_80038DE0 func_80038DB0 func_80038D80 func_80038D50 func_80038D20 func_80038CFC func_80038CCC func_80038C9C
 # table D_80003360 (tu_39890, 29 ptrs): func_8003947C  + elsewhere tu_109C0:27 tu_16970:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | func_80038C90 | 80038C90 | 0xC | - | - | tu_7FE0:1 | - | - | 0 | D_80074080 | - | -
@@ -32,5 +32,5 @@ no | func_800392F4 | 800392F4 | 0x64 | - | - | tbl:_vt.12Unk_80003278 | - | tu_2
 no | func_80039358 | 80039358 | 0x64 | - | - | tbl:_vt.12Unk_80003278 | - | tu_3A620 tu_4BF70 | 1 | D_80074080 | - | -
 no | func_800393BC | 800393BC | 0x64 | - | - | tbl:_vt.12Unk_80003278 | - | tu_3C030 tu_4BF70 | 1 | D_80074080 | - | -
 ro-no ro:shared _vt.12Unk_80003278 da:- | func_80039420 | 80039420 | 0x8 | - | - | tbl:_vt.12Unk_80003278 tu_D730:1 | - | - | 0 | - | - | -
-no | func_80039428 | 80039428 | 0x54 | - | - | tbl:_vt.12Unk_80003278 | - | tu_2A500 tu_4BF70 | 1 | - | - | -
+no | _._12Unk_80003278 | 80039428 | 0x54 | - | - | tbl:_vt.12Unk_80003278 | - | tu_2A500 tu_4BF70 | 1 | - | - | -
 no | func_8003947C | 8003947C | 0x30 | - | - | tbl:D_80003360 | - | tu_4BF70 | 1 | - | - | -

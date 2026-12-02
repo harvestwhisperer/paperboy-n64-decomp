@@ -2,7 +2,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80020F40	func_80020F40	100					0	0		start
 80020FA4	func_80020FA4	272	0	0	-	-	0	0		no
 800210B4	_._11GolMaterial	48	0	0	-	-	1	0		no
-800210E4	__11GolMaterial	100	0	0	shared D_800019D0	-	1	0		no
+800210E4	__11GolMaterial	100	0	0	shared _vt.11GolMaterial	-	1	0		no
 80021148	func_80021148	16	0	0	-	-	0	0		no
 80021158	func_80021158	16	0	0	-	-	0	0		no
 80021168	func_80021168	24	0	0	-	-	0	0		no

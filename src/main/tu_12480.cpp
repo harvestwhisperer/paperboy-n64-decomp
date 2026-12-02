@@ -22,4 +22,4 @@ INCLUDE_RODATA("src/main/tu_12480", _vt.10GolBmpFile);
 
 INCLUDE_ASM("src/main/tu_12480", __10GolBmpFile);
 
-INCLUDE_ASM("src/main/tu_12480", func_80013AB0);
+INCLUDE_ASM("src/main/tu_12480", _._10GolBmpFile);

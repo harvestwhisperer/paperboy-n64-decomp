@@ -201,4 +201,10 @@ Open from phase 6:
 - [x] paperboy-n64's class map (`research/pn64/`): 114 classes, Lego Racers/behaviour names kept
   (`tentative`), nicknames → `Unk_<vtable>`; 478 names imported (vtables, ctors, dtors, named
   methods, `__pure_virtual`); tools accept `.`/`$` in symbol names (`_._6GolApp`)
+- [x] paperboy-n64's headers ported to `include/types/` (`research/pn64/port_headers.py`): 59
+  headers, 918 methods with asm labels from the ROM's vtables; vtables, ctors and dtors renamed
+  where the ROM shows paperboy-n64's anchors were wrong (four ctor-stored vtables, `GolImgFile`'s
+  vtable, four destructors); `lib/libc/src/libc.h` (the SDK's GCC headers in `extern "C"`) and
+  `UNK` (`types/unknown.h`) included by `common.h`; `gen_c --check` maps a method's identifier to
+  its label through the headers
 

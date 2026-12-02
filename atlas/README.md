@@ -106,7 +106,14 @@ Columns: `name,kind,seg,us,pal,size,tu,scope,status,notes`
   free function is `Subsystem_Verb[Object]` (`Sfx_Play`). Class names from Lego Racers (same
   engine) are `tentative` until this game's code confirms them.
 - Unknown classes: `Unk_<us vram of the vtable>` (or of the constructor when there is no vtable).
-  No other invented names.
+  No other invented names. Where neither is known: a class known only from local vtable copies
+  takes the first copy's vram (`Unk_80000AE0`); an interface seen only through pointers, the
+  first function that uses it (`Unk_8000C780`); a base that only places the vptr before its one
+  known subclass's data, the subclass's name plus `_Base` (`Unk_80004028_Base`); a helper struct
+  of an unknown class, the class's name plus a word for what it holds (`Unk_80003978_Vertex`,
+  else `_Sub`). `research/pn64/classes.tsv` lists the anchors.
+- Unnamed virtual methods are `vfunc<N>` in the C++ (paperboy-n64's numbering, which is not
+  always the slot index); every class's asm label gives its own function for that slot.
 - Never derive a descriptive name from a guess. Prefer the placeholder to a plausible-but-unproven
   name; record partial evidence in `notes`.
 

@@ -36,6 +36,8 @@ def translate(name: str, cmap: dict[str, str]) -> str:
         if m and (i == 0 or not name[i - 1].isdigit()):
             n = int(m[1])
             ident = m[2][:n]
+            if len(m[2]) < n and m[2] in cmap:  # paperboy-n64's `_vt.6Bilby`: a wrong length
+                ident, n = m[2], len(m[2])
             if len(m[2]) >= n and ident in cmap:
                 new = cmap[ident]
                 out.append(f"{len(new)}{new}")
@@ -92,6 +94,18 @@ def main() -> int:
         why = ("GCC runtime pure-virtual handler (abstract vtable slots)" if cls is None else
                f"paperboy-n64 {name}" + (" (Lego Racers class name)" if status == "tentative" else ""))
         out.append((r["name"], new, status, why))
+    # vtables from the class map (paperboy-n64 does not name every one)
+    for c in classes:
+        if not c["vtable"] or c["ours"] == "?":
+            continue
+        new = f"_vt.{len(c['ours'])}{c['ours']}"
+        r = next((r for r in at.get(int(c["vtable"], 16), []) if r["kind"] == "rodata"), None)
+        if r is None or r["name"] == new or any(o[1] == new for o in out):
+            continue
+        if r["status"] != "auto":
+            skipped.append(f"{new}: {r['name']} is {r['status']}")
+            continue
+        out.append((r["name"], new, "tentative" if c["ours"] in racers else "", "vtable of the class (research/pn64/classes.tsv)"))
     names = [n for _, n, _, _ in out]
     dup = {n for n in names if names.count(n) > 1}
     if dup:

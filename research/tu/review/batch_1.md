@@ -75,7 +75,7 @@ How to read the evidence:
 
 - **Purpose:** an audio-manager singleton.
   - It sets audio paths ("GAMEDATA\AUDIO\AUDION64", "GAMEMSC", "GAMEDATA").
-  - Its class has vtable D_80000830, derived from tu_3D640's class.
+  - Its class has vtable _vt.12Unk_80000830, derived from tu_3D640's class.
   - Ctor 80009458 and dtor 8000942C set and clear D_8006AB20; 800094A0 returns D_8006AB20.
 - **Rejected:**
   - 80009270: the helper 80009210 is called only by 80009270 and 800092F8, which both lie to the right.
@@ -304,7 +304,7 @@ How to read the evidence:
 
 - **Purpose (three objects proposed):**
   1. 80020F40–80021374: the Material class.
-     - Vtable D_800019D0 holds only its dtor 800210B4; the ctor is 800210E4.
+     - Vtable _vt.11GolMaterial holds only its dtor 800210B4; the ctor is 800210E4.
      - It has a texture pointer at +0, flags at +4, colours at +8, and bytes at +0x1C–0x1F.
      - 20F40/20FA4 are copy and merge helpers. The rest are accessors.
   2. 80021380–80021904: the ".gdb" material-library loader.
@@ -316,7 +316,7 @@ How to read the evidence:
        _vt.14GolModelEntity (tu_23450) and D_800BCB00 (tu_E5930).
      - It uses tu_E2C0 maths.
 - **Cut, proven: func_80021380.**
-  - The verdict is `open+`: the 0x10-byte vtable D_800019D0 is the Material object's only rodata;
+  - The verdict is `open+`: the 0x10-byte vtable _vt.11GolMaterial is the Material object's only rodata;
     0x800019E0 onwards belongs to the loader.
   - Kind b: the call graphs are disjoint.
   - Kind c: two classes, each with its own vtable, and neither table spans the cut.
@@ -397,7 +397,7 @@ src/main/tu_8DA0	_._12Unk_80000680	likely	open+: free GAMEDATA/list function 800
 src/main/tu_D260	func_8000CB30	proven	rodata junk at 0x80000B68 (us "ere open", pal CRLF) ends base-class rodata; inline copy CB14 closes object 1; ctor/dtor + derived class follow
 src/main/tu_11570	read__16CmbModelPartDataP13GolFileParser	proven	open+: list class with vtable _vt.18GolCommonDrawState vs 0x34-byte .adb element struct; disjoint callers, no cross calls
 src/main/tu_1F7F0	func_80020410	proven	rodata junk at 0x800018F8 (us 80009F20x2, pal "ocated;\r"); .adb loader object (vtable _vt.12Unk_80001910, D_80070B00, copy 80020F18)
-src/main/tu_21B40	func_80021380	proven	open+: Material class (vtable D_800019D0) vs .gdb material-library loader (vtable _vt.12Unk_80001A10); disjoint calls
+src/main/tu_21B40	func_80021380	proven	open+: Material class (vtable _vt.11GolMaterial) vs .gdb material-library loader (vtable _vt.12Unk_80001A10); disjoint calls
 src/main/tu_21B40	func_80021920	proven	open+: loader ends with inline copy 80021904; 3D-object base class (vtable _vt.17GolOrientedEntity, shared by 1820/1D40/BCB00) follows
 ```
 
@@ -407,7 +407,7 @@ src/main/tu_7660	SDK sched.c-style RCP/VI scheduler (VIDEO/RSP/RDP msgs 666/667/
 src/main/tu_7FE0	font-code/ASCII converters + main application object (subsystem setup, error strings, segment loading, ctor/dtor)
 src/main/tu_8DA0	GAMEDATA directory/list reset function + small class with vtable _vt.12Unk_80000680
 src/main/tu_8EB0	game-flow singleton class (D_8006AB10; TITLES/PLAYER/GAMEEND)
-src/main/tu_9E10	audio paths (GAMEDATA\AUDIO\AUDION64, GAMEMSC) + audio-manager singleton (D_8006AB20, vtable D_80000830)
+src/main/tu_9E10	audio paths (GAMEDATA\AUDIO\AUDION64, GAMEMSC) + audio-manager singleton (D_8006AB20, vtable _vt.12Unk_80000830)
 src/main/tu_D260	12 base virtual stubs + abstract base class _vt.6GolApp; derived system class _vt.12Unk_80000B78 with static object D_80079460; string/8.3-name utilities; random seed
 src/main/tu_E2C0	vector/matrix maths (sqrtf/sinf/cosf, acos table D_8006C5F0)
 src/main/tu_10CC0	16-bit wide string class and wide-char helpers

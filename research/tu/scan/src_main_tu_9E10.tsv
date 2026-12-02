@@ -3,6 +3,6 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80009270	func_80009270	136	1	1	-	-	1	0		open
 800092F8	func_800092F8	88	0	0	shared D_80000800	-	0	0		no
 80009350	func_80009350	220	1	1	shared D_80000800	-	3	0		ro-no
-8000942C	func_8000942C	44	0	0	ok	-	1	0		no
-80009458	__12Unk_80009458	72	0	0	shared D_80000830	-	1	0		no
+8000942C	_._12Unk_80000830	44	0	0	ok	-	1	0		no
+80009458	__12Unk_80000830	72	0	0	shared _vt.12Unk_80000830	-	1	0		no
 800094A0	func_800094A0		1	1	-	-	0	0		open

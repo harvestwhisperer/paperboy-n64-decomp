@@ -139,8 +139,8 @@ decision depended on. Read-only; nothing but this file was written.
 ### src/main/tu_3A0B0 (2 objects)
 - Object I: vtable `_vt.12Unk_80003460` (a G/N-derived class), constructor `__12Unk_80003460` (called
   from tu_2F750), and the inline virtual `_._12Unk_80003460` (3 copies).
-- Object J: vtable `_vt.6Bilby` (derived from tu_27D10's class E), static `D_80074090`, setter
-  `func_80039A94`, constructor `__6Bilby`.
+- Object J: vtable `_vt.12Unk_800034F8` (derived from tu_27D10's class E), static `D_80074090`, setter
+  `func_80039A94`, constructor `__12Unk_800034F8`.
 - **Cut at `func_80039A20` (proven):** verdict `open+`. J's .rodata starts at `D_800034F0`,
   aligned. J has its own static and I has none. No vtable crosses the cut, and I's inline
   virtual comes right before.
@@ -181,10 +181,10 @@ decision depended on. Read-only; nothing but this file was written.
   `func_8003C870`) and class Q (vtable `_vt.12Unk_80003BF8` at +0x14, flags at 0x0, floats at 0xC and
   0x10, constructor `__12Unk_80003BF8`), plus P's destructor `_._12Unk_80003BA0` (vtable `_vt.12Unk_80003BA0`).
   Then Q's inline accessors `func_8003C970`-`func_8003C9D8`, which match Q's fields.
-- Object 2: class R (vtable `D_80003C80`, flags at 0x0 and vtable at 0x4), with destructor
+- Object 2: class R (vtable `_vt.15MusicGroupState`, flags at 0x0 and vtable at 0x4), with destructor
   `_._15MusicGroupState`, constructor `__15MusicGroupState` and getter `func_8003CA28`.
 - **Cut at `_._15MusicGroupState` (proven):** verdict `open+`. A junk word (`0x800303E8`, a stale
-  function pointer) at `80003C7C` pads Q's .rodata to R's `D_80003C80`. Q's inline tail comes
+  function pointer) at `80003C7C` pads Q's .rodata to R's `_vt.15MusicGroupState`. Q's inline tail comes
   right before.
 - Rejected: `func_8003C7D0` is a base method that sits in three vtables. `func_8003C870`,
   `func_8003C970`, `func_8003C990`, `func_8003C9A0` and `func_8003C9D0` are inside the tail.
@@ -208,7 +208,7 @@ decision depended on. Read-only; nothing but this file was written.
   tail.
 
 ### src/main/tu_3EE50 (1 object)
-- A libmus-based sound class: `.bin` string, vtable `D_80004028`, static `D_80074130`, created
+- A libmus-based sound class: `.bin` string, vtable `_vt.12Unk_80004028`, static `D_80074130`, created
   from tu_3D640. It has its own 16-entry vtable copy (`D_80003FA0`, `func_8003E924`) and a tail.
 - Rejected: `func_8003E940` and `func_8003E960` are inside the tail.
 
@@ -219,7 +219,7 @@ decision depended on. Read-only; nothing but this file was written.
 
 ### src/main/tu_3F820 (1 object)
 - A sound-effect bank class: `.ptr` and `.bfx` strings, the libmus player, vtable
-  `D_80004100`. It has its own 16-entry copy `D_80004168`/`func_8003FB6C` at the end.
+  `_vt.12Unk_80004100`. It has its own 16-entry copy `D_80004168`/`func_8003FB6C` at the end.
 - Rejected: `func_8003FB50` and `func_8003FB60` are inside the tail.
 
 ### src/main/tu_40790 (1 object)
@@ -274,7 +274,7 @@ decision depended on. Read-only; nothing but this file was written.
   `D_800763F8`-`D_80076608`, vtable `_vt.9GolStream`, and an inline tail `setCurrentDir__9GolStreamPCc`-
   `resetBufferRange__9GolStream`.
 - Second part: a JAM archive reader. Strings `LJAM` and `"Error reading JAM file."`, vtable
-  `D_80004898`, .bss `D_800AE770`/`D_800AE780`, heap static `D_80076624`.
+  `_vt.13GolFileSource`, .bss `D_800AE770`/`D_800AE780`, heap static `D_80076624`.
 - No cut proposed: every aligned start is `ro-no` or inside a tail. The boundary is almost
   certainly at `readLine__13GolFileSourcelPUcUlUlPUl`, and only missing labels block it (see Outside scope).
 
@@ -285,10 +285,10 @@ src/main/tu_27D10	func_80028380	proven	open+; class C to class D (vtables _vt.10
 src/main/tu_27D10	func_80028690	proven	open+; D's inline tail ends before it; class E (vtable _vt.12Unk_800023D0, .tdb) has its own .rodata at D_800022F0 and its own static slot D_80070B80
 src/main/tu_29B80	func_800292D0	proven	open+; class F's inline tail (flag getters plus inline virtual _._10GolTexture) ends before it; G's .rodata starts at D_800024C0
 src/main/tu_38440	func_80037FD0	proven	open+; inline copy func_80037FC4 before it; new private .data buffers D_80072C80.. and .rodata D_800031B0, both aligned; class H's vtable entries all before
-src/main/tu_3A0B0	func_80039A20	proven	open+; class I (_vt.12Unk_80003460) to class J (_vt.6Bilby); J's .rodata D_800034F0 and static D_80074090; I's inline virtual _._12Unk_80003460 before
+src/main/tu_3A0B0	func_80039A20	proven	open+; class I (_vt.12Unk_80003460) to class J (_vt.12Unk_800034F8); J's .rodata D_800034F0 and static D_80074090; I's inline virtual _._12Unk_80003460 before
 src/main/tu_3A950	func_8003A340	proven	open+; junk FFFFFFFF pad in .rodata at 80003798 before L's D_800037A0; class K to class L; L's static in its own slot
 src/main/tu_3B720	func_8003AFA0	proven	open+; class M's inline destructor _._12Unk_800038F0 before it; base class N's .rodata starts at D_80003970; N's vtable entries all after
-src/main/tu_3D370	_._15MusicGroupState	proven	open+; junk word 0x800303E8 in .rodata at 80003C7C before R's D_80003C80; class Q's inline accessor tail before it
+src/main/tu_3D370	_._15MusicGroupState	proven	open+; junk word 0x800303E8 in .rodata at 80003C7C before R's _vt.15MusicGroupState; class Q's inline accessor tail before it
 src/main/tu_3D640	func_8003D240	proven	open+; sqrtf geometry class S's inline tail before it; switches to libmus, genmidi and thread setup
 src/main/tu_41CE0	func_80041D40	proven	open+; AA's inline tail before it; func_80041D40 and func_80041E1C use BB's layout; BB's vtable _vt.12InputManager is aligned; only aligned start between AA's last field user and BB
 src/main/tu_42D90	func_80042A50	proven	open+; CC's inline copies func_80042A38 and func_80042A44 before it; DD's .rodata D_80004660 and static D_80076380; vtables split cleanly
@@ -334,7 +334,7 @@ src/main/tu_43DD0	file base class of the 16/21-entry resource vtables, and the J
    - `.data` `80076620`, a pointer to that string, folded into the end of `D_80076608`.
 
    Both start 0x10-aligned. Together with `D_80076624` (the JAM class's heap static, set by
-   `func_8004527C`), `D_80004888`, the `LJAM` string and vtable `D_80004898`, they look like the
+   `func_8004527C`), `D_80004888`, the `LJAM` string and vtable `_vt.13GolFileSource`, they look like the
    start of a JAM object's `.rodata` and `.data`. With labels `D_80004870` and `D_80076620`
    added and the scan re-run, `readLine__13GolFileSourcelPUcUlUlPUl` should come out `open+`. It follows the file base
    class's inline tail (`setCurrentDir__9GolStreamPCc`-`resetBufferRange__9GolStream`), and all its references are JAM-side,

@@ -74,7 +74,7 @@ INCLUDE_ASM("src/main/tu_1BE30", func_8001E724);
 
 INCLUDE_ASM("src/main/tu_1BE30", func_8001E764);
 
-INCLUDE_RODATA("src/main/tu_1BE30", D_80001728);
+INCLUDE_RODATA("src/main/tu_1BE30", _vt.10GolImgFile);
 
 INCLUDE_ASM("src/main/tu_1BE30", _._10GolImgFile);
 

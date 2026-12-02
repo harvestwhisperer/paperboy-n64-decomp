@@ -32,7 +32,7 @@ INCLUDE_ASM("src/main/tu_455F0", reset__13GolFileSource);
 
 INCLUDE_ASM("src/main/tu_455F0", open__13GolFileSourceP9GolStream);
 
-INCLUDE_RODATA("src/main/tu_455F0", D_80004898);
+INCLUDE_RODATA("src/main/tu_455F0", _vt.13GolFileSource);
 
 INCLUDE_ASM("src/main/tu_455F0", _._13GolFileSource);
 

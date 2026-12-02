@@ -1,11 +1,11 @@
 # src/main/tu_146D0  us rom 146D0-16104  vram 80013AD0-80015504  45 functions
 # rodata: 6 labels 800010C0-80001140
 # table _vt.13GolCameraBase (tu_146D0, 11 ptrs): _._13GolCameraBase func_80014E58 func_800148C4  + elsewhere tu_109C0:8
-# table D_800027D8 (tu_2A930, 11 ptrs): func_800148C4  + elsewhere tu_2A930:10
+# table _vt.9N64Camera (tu_2A930, 11 ptrs): func_800148C4  + elsewhere tu_2A930:10
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | func_80013AD0 | 80013AD0 | 0x708 | - | - | tu_2A930:2 | - | cosf sinf tu_E2C0 | 1 | - | - | -
 no | func_800141D8 | 800141D8 | 0x6EC | - | - | tu_2A930:2 | - | tu_E2C0 | 0 | - | - | -
-no | func_800148C4 | 800148C4 | 0x32C | - | - | tbl:_vt.13GolCameraBase tbl:D_800027D8 | - | tu_29ED0 | 0 | - | - | -
+no | func_800148C4 | 800148C4 | 0x32C | - | - | tbl:_vt.13GolCameraBase tbl:_vt.9N64Camera | - | tu_29ED0 | 0 | - | - | -
 ro-no ro:align da:- | func_80014BF0 | 80014BF0 | 0x250 | - | - | tu_108210:1 tu_10B520:1 | - | - | 0 | - | - | -
 ro-no ro:align da:- | func_80014E40 | 80014E40 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | func_80014E4C | 80014E4C | 0xC | - | - | tu_10B520:1 | - | - | 0 | - | - | -

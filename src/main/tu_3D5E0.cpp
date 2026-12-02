@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_RODATA("src/main/tu_3D5E0", D_80003C80);
+INCLUDE_RODATA("src/main/tu_3D5E0", _vt.15MusicGroupState);
 
 INCLUDE_ASM("src/main/tu_3D5E0", _._15MusicGroupState);
 
