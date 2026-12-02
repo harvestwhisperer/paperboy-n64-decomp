@@ -173,6 +173,7 @@ def source_name(name: str) -> str | None:
 
 
 LABELED = re.compile(r"(~?\w+)\s*\([^;{}()]*\)[^;{}]*?\basm\(\"([\w.$]+)\"\)\s*;")
+COMMENT = re.compile(r"//[^\n]*|/\*.*?\*/", re.S)
 CLASS_HEAD = re.compile(r"\b(?:class|struct)\s+(\w+)\s*(?::[^{;]*)?\{")
 
 
@@ -181,7 +182,8 @@ def asm_labels() -> dict[str, str]:
     headers (include/types, src/**.h)."""
     out = {}
     for h in list((ROOT / "include/types").rglob("*.h")) + list((ROOT / "src").rglob("*.h")):
-        text = h.read_text(errors="replace")
+        # comments blanked (same length), so `(...)` in a comment is not read as a declaration
+        text = COMMENT.sub(lambda c: re.sub(r"[^\n]", " ", c[0]), h.read_text(errors="replace"))
         for m in CLASS_HEAD.finditer(text):
             depth, i = 1, m.end()
             while depth and i < len(text):

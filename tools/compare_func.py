@@ -9,11 +9,11 @@ whose ROM label is still a placeholder is given as `ours:rom`, e.g. `alloc__8Hea
 A `.cpp` file is preprocessed with `make print-cxxcpp` and compiled with the kit's cc1pln64
 (KMC: cc1plus); a `.c` file with `make print-cpp` and cc1n64.
 Relocated fields (hi16/lo16/jal targets) are masked on both sides, so references to
-symbols that don't exist yet in C still compare equal. Requires `make VERSION=<ver>`
-to have been run once (reads symbol addresses/sizes and section ROM addresses from
-build/<ver>/paperboy.<ver>.elf).
+symbols that don't exist yet in C still compare equal. Requires a matching build
+(`make VERSION=<ver>` ending OK): symbol addresses/sizes and section ROM addresses come from
+build/<ver>/paperboy.<ver>.elf, so a build whose layout has shifted compares the wrong bytes.
 
-Toolchains (SN kits installed by tools/setup/setup_sn.sh):
+Toolchains (SN kits installed by tools/setup/setup_sn.sh; default sn281, the game's):
   sn272  SN cc1n64 "2.7.2.SN32.3.7 Build 0001" + Psy-Q ASN64 2.56
   sn281  SN cc1n64 "2.8.1 SN32 BUILD 4.0.0010" + SN ASN64 2.78
   kmc    KMC GCC 2.7.2 cc1 -> KMC as 2.6                    ($KMC_DIR, default external/kmc-gcc-2.7.2)
@@ -192,7 +192,7 @@ def compare(name: str, ours: bytes, our_relocs: dict[int, str], rom: bytes, vram
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("-v", "--version", default="us", choices=list(BASEROMS))
-    ap.add_argument("-t", "--toolchain", default="sn272", choices=[*SN_KITS, "kmc", "egcs"])
+    ap.add_argument("-t", "--toolchain", default="sn281", choices=[*SN_KITS, "kmc", "egcs"])
     ap.add_argument("--as", dest="asm", default="modern", choices=["asn64", "modern"],
                     help="SN assembler path (ignored for kmc/egcs)")
     ap.add_argument("-O", "--opt", default=None, help="optimization/codegen flags (default -O2)")

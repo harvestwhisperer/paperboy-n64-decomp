@@ -13,6 +13,8 @@ linker put after the object, so the object fills its piece. Once that label is c
 a literal), the object ends before the piece and the junk needs a piece of its own: a data-only
 TU `pad/<seg>_<us vram>` (tus.csv category `pad`), cut as a binary piece, the way
 tools/lib_syms.py does it for library objects. The objects come from `make` (build/<ver>/<tu>.o).
+A section that ends mid-word (a 1-byte `""` literal last) gets no pad row: the bytes up to the
+word boundary belong in the TU, as `RODATA_JUNK(...)` after the literal.
 """
 from __future__ import annotations
 
@@ -103,6 +105,10 @@ def apply(found: list[dict]) -> int:
     for (tu, sect), size in sorted(sizes.items()):
         e = {v: starts[v][(tu, sect)][0] + size for v in atlas.VERSIONS if (tu, sect) in starts[v]}
         if ref not in e:
+            continue
+        if e[ref] % 4:
+            print(f"{tu} {sect}: ends mid-word at {e[ref]:08X}; end it with RODATA_JUNK(...) holding the "
+                  "linker's bytes up to the word boundary (they may differ per version), then run again")
             continue
         kind = KIND[sect]
         seg = sect_split.seg_of(sect_split.seg_layout(ref), e[ref])
