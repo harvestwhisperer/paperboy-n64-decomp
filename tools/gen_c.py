@@ -299,6 +299,10 @@ def main() -> int:
             else:
                 stubs = set(re.findall(r'INCLUDE_(?:ASM|RODATA)\("[^"]+", ([\w.$]+)\)', old))
                 defined = defined_names(old, {name for _, name in items})
+                # the compiler's local copies (a vtable or inline body it emits for a class the TU
+                # constructs) are in no source: atlas scope `static`, notes "local copy ..."
+                defined |= {r["name"] for r in rows if r["tu"] == tu and r["scope"] == "static"
+                            and r["notes"].startswith("local copy")}
                 for kind, name in items:
                     if kind == "RODATA" and name not in stubs and c_only_rodata(tu, name, defined, tu_vers):
                         continue  # data of a C function (e.g. a local array's initializer): cc1n64 emits it

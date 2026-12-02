@@ -1,2 +1,4 @@
 function,tu,tier,differs
 func_80024DD4,src/main/tu_25690,1,same code; an asm-labelled inline method is never emitted (needs a real name)
+func_8001D500,src/main/tu_1BE30,3,jump-table load sequence and the scaling loops differ (paperboy-n64 draft)
+func_8001DCFC,src/main/tu_1BE30,2,branch layout and register use in the pixel-pair loop

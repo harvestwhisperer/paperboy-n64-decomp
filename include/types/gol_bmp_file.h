@@ -7,6 +7,22 @@ struct GolSurface;
 class GolPaletteBase;
 struct TiledSurface;
 
+#pragma pack(push, 1)
+
+// A .bmp file header ('BM' signature) that GolBmpFile::vfunc1 reads into a stack buffer.
+struct BmpHeader {
+    /* 0x00 */ u16 sig;
+    /* 0x02 */ u16 pad;
+    /* 0x04 */ u32 fileSize;
+    /* 0x08 */ u16 reserved1;
+    /* 0x0A */ u16 reserved2;
+    /* 0x0C */ u32 dataOffset;
+    /* 0x10 */ u8 fileHdr[16];
+    /* 0x20 */ u8 dibHdr[0x40];
+};
+
+#pragma pack(pop)
+
 struct GolBmpFile : public GolImgFile {
     /* 0x5B0 */ char pathBuf[0x40];
     /* 0x5F0 */ u8 unk5F0[0x300];

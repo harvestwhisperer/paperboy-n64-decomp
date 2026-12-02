@@ -825,3 +825,7 @@ pad/main_80070B34,pad,,,split,linker padding after tu_25690's .data
 pad/main_80070B44,pad,,,split,linker padding after tu_27750's .data
 pad/main_80002148,pad,,,split,linker padding after tu_27750's .rodata
 pad/main_80070B54,pad,,,split,linker padding after tu_27B10's .data
+pad/main_80070B64,pad,,,split,linker padding after tu_27D10's .data
+pad/main_800022B8,pad,,,split,linker padding after tu_27D10's .rodata
+pad/main_8006F614,pad,,,split,linker padding after tu_12480's .data
+pad/main_800010B8,pad,,,split,linker padding after tu_12480's .rodata
