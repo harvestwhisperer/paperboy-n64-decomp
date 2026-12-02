@@ -14,12 +14,14 @@ extern "C" {
 
 s32 D_80070B20 = -1;
 
-void GolModelBase::vfunc8(GolRenderDevice* ctx, const char* path, GolFileParser* file) {
+void GolModelBase::vfunc8(GolRenderDevice* ctx, const char* path, s32 useBinaryParser) {
+    GolFileParser* file;
+
     if (this->unk20 != NULL) {
         this->vfunc10();
     }
 
-    if (file != NULL) {
+    if (useBinaryParser) {
         file = new GolBinParser();
         if (file == NULL) {
             __assert("", NULL, 0, NULL);

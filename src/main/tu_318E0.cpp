@@ -694,7 +694,7 @@ void N64RenderContext::vfunc34(Unk_80033098* v0, Unk_80033098* v1, Unk_80033098*
         u32 rgba;
         s32 sScale = 0x10000;
         s32 tScale = 0x10000;
-        GolSurface* tex = (GolSurface*)mat->linked;
+        GolSurface* tex = mat->texture;
         if (tex != NULL) {
             sScale = tex->unk26 << 9;
             tScale = tex->unk28 << 9;
@@ -1159,14 +1159,14 @@ void N64RenderContext::func_80034F64(GolMaterial* material, Gfx** pgfx) {  // di
     }
 
     s32 newTexture = FALSE;
-    if (material->linked != NULL) {
-        newTexture = this->unk14C != (GolSurface*)material->linked;
+    if (material->texture != NULL) {
+        newTexture = this->unk14C != material->texture;
     }
     if (newTexture) {
         if (!synced) {
             gDPPipeSync(gfx++);
         }
-        GolSurface* tex = (GolSurface*)material->linked;
+        GolSurface* tex = material->texture;
         gSPTexture(gfx++, Surface_width(tex) << 9, Surface_height(tex) << 9, 0, G_TX_RENDERTILE, G_ON);
         u8* addr;
         s32 pitch;

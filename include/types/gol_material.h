@@ -2,20 +2,15 @@
 #define GOL_MATERIAL_H
 
 #include "common.h"
+#include "types/gol_texture.h"
 
 struct Color4 {
     char c[4];
 };
 
-struct PeacockLinked {
-    /* 0x00 */ char pad[0x34];
-    /* 0x34 */ u16 unk34;
-    /* 0x36 */ u16 unk36;
-};
-
 struct PeacockExport {
     /* 0x00 */ u32 flags;
-    /* 0x04 */ PeacockLinked* linked;
+    /* 0x04 */ GolTexture* texture;
     /* 0x08 */ Color4 color2;
     /* 0x0C */ Color4 color1;
     /* 0x10 */ u8 unk10;
@@ -30,7 +25,7 @@ struct PeacockContext {
 
 class GolMaterial {
   public:
-    /* 0x00 */ PeacockLinked* linked;
+    /* 0x00 */ GolTexture* texture;
     /* 0x04 */ u32 flags;
     /* 0x08 */ Color4 color1;
     /* 0x0C */ Color4 color2;
@@ -50,8 +45,8 @@ class GolMaterial {
     u32 func_80021148() asm("func_80021148");
     u32 func_80021158() asm("func_80021158");
     u32 func_80021168() asm("func_80021168");
-    void func_80021180(PeacockLinked* linked) asm("func_80021180");
-    PeacockLinked* func_80021188() asm("func_80021188");
+    void func_80021180(GolTexture* texture) asm("func_80021180");
+    GolTexture* func_80021188() asm("func_80021188");
     u32 func_80021194() asm("func_80021194");
     s32 func_800211A4() asm("func_800211A4");
     void func_800211B0(s32 val) asm("func_800211B0");

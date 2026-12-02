@@ -21,11 +21,11 @@ struct Unk_800031C0 : GolBillboard {
     /* 0x64 */ u16 frameSize;
     /* 0x66 */ u16 frames;
 
-    void vfunc20(void* obj, f32 width, f32 height, f32 radius) asm("func_80037FD0");
+    void vfunc20(GolMaterial* material, f32 width, f32 height, f32 radius) asm("func_80037FD0");
 
     s32 func_8003816C(Vec3f* look, Vec3f* up, Mat4f* out) asm("func_8003816C");
     void func_800383C0(N64RenderContext* ctx, Unk_8002BD80* dl, Vec3f* look, Vec3f* up, Mtx* m) asm("func_800383C0");
-    void func_80038C5C(FennecAnimData* data, s32 index, f32 width, f32 height, f32 radius) asm("func_80038C5C");
+    void func_80038C5C(GolModelMaterialTable* data, s32 index, f32 width, f32 height, f32 radius) asm("func_80038C5C");
 };
 OFFSET_ASSERT(Unk_800031C0, frameHeight, 0x58);
 

@@ -560,11 +560,11 @@ void func_80030510(Unk_80002C58* self, GolRenderDevice* ctx, u16 type, s32 verte
     self->maxDlSize = 0;
 }
 
-void Unk_80002C58::vfunc8(GolRenderDevice* ctx, const char* path, GolFileParser* file) {
+void Unk_80002C58::vfunc8(GolRenderDevice* ctx, const char* path, s32 useBinaryParser) {
     if (unk20 != NULL) {
         vfunc10();
     }
-    GolModelBase::vfunc8(ctx, path, file);
+    GolModelBase::vfunc8(ctx, path, useBinaryParser);
     if (vertices != NULL) {
         vfunc15(&unk24, &unk30, unk40);
     }
