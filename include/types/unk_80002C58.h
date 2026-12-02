@@ -5,12 +5,13 @@
 #include <PR/mbi.h>
 #include <PR/gbi.h>
 #include "types/gol_model_base.h"
-#include "types/gdb_vertex_array.h"
+#include "types/unk_80003978.h"
 
 class GolFileParser;
 class GolRenderDevice;
 class N64RenderContext;
 struct Unk_8002BD80;
+struct Unk_8011DC28_Node;
 
 // What func_800300CC sizes display lists for: `count` entries of 0x20 bytes.
 struct Unk_800300CC_Item {
@@ -26,7 +27,7 @@ struct Unk_800300CC {
 // Unk_800038F0 or Unk_80002B30, also kept in GolModelBase::unkC) and the base's command list
 // (unk20: words whose bits 28-30 select draw triangles 0, 1; material 4; 5; end 6).
 struct Unk_80002C58 : GolModelBase {
-    /* 0x4C */ GdbVertexArray* vertices;
+    /* 0x4C */ Unk_80003978* vertices;
     /* 0x50 */ u32 dlSize;     // display-list commands the command list needs
     /* 0x54 */ u32 maxDlSize;
 
@@ -42,17 +43,17 @@ struct Unk_80002C58 : GolModelBase {
 
     void func_800300CC(Unk_800300CC* set) asm("func_800300CC");
     u32 func_800301C4(s32 unused, u32 count) asm("func_800301C4");
-    GdbVertexArray* func_800307C8() asm("func_800307C8");
+    Unk_80003978* func_800307C8() asm("func_800307C8");
     u32 func_800307D4() asm("func_800307D4");
     u32 func_800307E0() asm("func_800307E0");
 
     // Draw calls N64RenderContext makes (`override` is the entity's override model for the slot).
     void func_8002EB50(N64RenderContext* ctx, Unk_8002BD80* dl, Mtx* m, GolModelBase* override) asm("func_8002EB50");
-    void func_8002EE10(N64RenderContext* ctx, Unk_8002BD80* dl, Mtx* m, GolModelBase* override, f32 f1, f32 f2) asm("func_8002EE10");
+    void func_8002EE10(N64RenderContext* ctx, Unk_8002BD80* dl, Mtx* m, GolModelBase* override, f32 s, f32 t) asm("func_8002EE10");
     void func_8002F21C(N64RenderContext* ctx, Unk_8002BD80* dl, Mtx* m, Mtx* bones, u32 count, GolModelBase* override) asm("func_8002F21C");
     void func_8002F530(N64RenderContext* ctx, Unk_8002BD80* dl, Mtx* m, Mtx* bones, Mtx* bones2, u32 count, GolModelBase* override) asm("func_8002F530");
-    void func_8002F868(N64RenderContext* ctx, Unk_8002BD80* dl, Mtx* m, Mtx* bones, u32 count, GolModelBase* override, f32 f1, f32 f2) asm("func_8002F868");
-    void func_8002FCB4(N64RenderContext* ctx, Unk_8002BD80* dl, Mtx* m, GolModelBase* override, void* node) asm("func_8002FCB4");
+    void func_8002F868(N64RenderContext* ctx, Unk_8002BD80* dl, Mtx* m, Mtx* bones, u32 count, GolModelBase* override, f32 s, f32 t) asm("func_8002F868");
+    void func_8002FCB4(N64RenderContext* ctx, Unk_8002BD80* dl, Mtx* m, GolModelBase* override, Unk_8011DC28_Node* node) asm("func_8002FCB4");
     void func_8002FF7C(N64RenderContext* ctx, GolModelBase* override) asm("func_8002FF7C");
 };
 SIZE_ASSERT(Unk_80002C58, 0x58);

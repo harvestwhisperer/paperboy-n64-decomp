@@ -1316,9 +1316,9 @@ void N64RenderContext::func_8003631C(s32 bone) {
     this->unk10EC = (Mat4f*)&((GolTransform*)this->unk10E4->vfunc7(bone))->unk50;
 }
 
-void N64RenderContext::func_80036360(s32 v) {
-    this->unkCAC.unk8 = v;
-    this->unkCC8.unk8 = v;
+void N64RenderContext::func_80036360(GolMaterial* material) {
+    this->unkCAC.material = material;
+    this->unkCC8.material = material;
 }
 
 void N64RenderContext::vfunc39(GolModelEntity* entity, Unk_80033FD8* cb, s32 idx) {

@@ -84,3 +84,10 @@ func_8004D24C,src/main/tu_4D370,3,"draft: the voice array new (cookie) written b
 _._12Unk_80003140,src/main/tu_38440,1,"code matches; compiled, it becomes the key function and the vtable (INCLUDE_RODATA) is emitted twice: needs the TU's emission order"
 __12Unk_80003140,src/main/tu_38440,1,code matches; parked with the destructor
 func_80039420,src/main/tu_39890,1,"code matches; the key function: defining it emits the vtable and implicit destructors, which wait for D_800031C0 to leave the TU (gen_c --check)"
+func_8002FF7C,src/main/tu_2F750,2,"the 0x10000000 case constant is hoisted out of the loop (s5), and the delay slots follow"
+func_8002EB50,src/main/tu_2F750,2,"register allocation (this, m and the &gfx copy) and the vertex command's schedule"
+func_8002EE10,src/main/tu_2F750,3,"registers and frame: the ROM keeps override and dt (as a shifted word) on the stack, ds in fp"
+func_8002F21C,src/main/tu_2F750,2,"registers and the case bodies' schedule (3 instructions shorter)"
+func_8002F530,src/main/tu_2F750,2,"registers and the case bodies' schedule (3 instructions shorter)"
+func_8002F868,src/main/tu_2F750,3,"registers and frame: the ROM keeps dt on the stack as a shifted word"
+func_8002FCB4,src/main/tu_2F750,2,"registers; the ROM spills the hoisted 0x10000000 around the material call"

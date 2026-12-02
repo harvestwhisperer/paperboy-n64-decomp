@@ -230,7 +230,9 @@ class GolRenderDevice {
 // A node of the lists func_8011DC28 sorts an Unk_800316E4's tree into (front to back, back to
 // front); unk1A clear means the node lies inside the view volume.
 struct Unk_8011DC28_Node {
-    /* 0x00 */ u8 pad0[0xC];
+    /* 0x00 */ u32 first;  // the node's run of the model's command list (Unk_80002C58::func_8002FCB4)
+    /* 0x04 */ u32 count;
+    /* 0x08 */ u8 pad8[0x4];
     /* 0x0C */ Unk_8011DC28_Node* next[2];
     /* 0x14 */ u8 pad14[0x6];
     /* 0x1A */ u16 unk1A;
@@ -247,7 +249,7 @@ struct Unk_80033FD8_Vertex {
 struct Unk_80033FD8_Batch {
     /* 0x00 */ N64RenderContext* ctx;
     /* 0x04 */ GolModelEntity* entity;
-    /* 0x08 */ s32 unk8;
+    /* 0x08 */ GolMaterial* material;  // the current material (func_80036360)
     /* 0x0C */ Unk_80033FD8_Vertex* verts;
     /* 0x10 */ s32 unk10;
     /* 0x14 */ s32 unk14;
@@ -409,7 +411,7 @@ class N64RenderContext : public GolRenderDevice {
     void func_800361E8() asm("func_800361E8");
     void func_800362D8(s32 a, s32 b) asm("func_800362D8");
     void func_8003631C(s32 bone) asm("func_8003631C");
-    void func_80036360(s32 v) asm("func_80036360");
+    void func_80036360(GolMaterial* material) asm("func_80036360");
     void func_80036AEC(s32 on) asm("func_80036AEC");
     void func_80036D84(s32 flags, GolSurface* target, GolCameraBase* camera, ColorRGBA* clearColor) asm("func_80036D84");
     void func_80036E64() asm("func_80036E64");
