@@ -23,9 +23,8 @@ static inline void expectCloseBrace(GolFileParser* parser) {
 }
 
 // Reads `<name>.SRB` if it exists: per entry a kind (token 0x29 + kind) and a sound name, looked
-// up in the table D_80076D80 and stored in `sounds`. Two game flags replace the sounds of kinds
-// 0 and 1 with "SCREAM" or "METALBIG". The flags lie past Unk_80128620's known fields (read
-// through a word index here until the struct has them).
+// up in the table D_80076D80 and stored in `sounds`. The SCREAM and THUNK cheats replace the
+// sounds of kinds 0 and 1 with "SCREAM" or "METALBIG".
 void func_8004E250(const char* name, void* sounds) {  // differs: the count is copied to $s1 two instructions later
     char path[16];
     GolBinParser parser;
@@ -52,10 +51,10 @@ void func_8004E250(const char* name, void* sounds) {  // differs: the count is c
     while (--i != 0xFFFF) {
         s32 token = parser.nextToken();
         func_8000D270(effect, (char*)nextString(&parser));
-        if (D_80128620->unk24C != 0 && (u32)(token - 0x29) < 2) {
+        if (D_80128620->scream != 0 && (u32)(token - 0x29) < 2) {
             func_8000D270(effect, "SCREAM");
         }
-        if (D_80128620->unk250 != 0 && (u32)(token - 0x29) < 2) {
+        if (D_80128620->thunk != 0 && (u32)(token - 0x29) < 2) {
             func_8000D270(effect, "METALBIG");
         }
         ((Unk_8004D7A0*)sounds)->func_8004D5F0(i, token - 0x29, ((Unk_8004DDA0*)table)->func_8004DBAC(name, effect));

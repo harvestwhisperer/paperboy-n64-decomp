@@ -151,7 +151,7 @@ void Unk_8004C158::func_8004BE54(Unk_8004C158_Owner* owner, Vec3f* pos, s32 effe
     u16 index;
 
     this->active = TRUE;
-    if (D_80128620->unk248 != 0 && (effect & 0xFFFF) != 0) {
+    if (D_80128620->jumble != 0 && (effect & 0xFFFF) != 0) {
         effect--;
     }
     this->effect = effect;
