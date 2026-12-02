@@ -70,8 +70,10 @@ ROMs (`baserom.z64` = `us`, `baserom.pal.z64`) sit in the repo root, untracked. 
 - Objects end on 4-byte boundaries: the build assembles with `--no-pad-sections`, and the configs
   use `subalign: 4` and `ld_align_section_vram_end: False`. Don't undo these.
 - ROM offsets that code builds (DMA sources) are splat segment symbols: atlas kind `segsym`.
-- Coarse code blocks are `src/main_text`, `src/text_<us vram>`, `src/seg2_text`, `src/seg3_text`
-  until phase 5 cuts them into TUs.
+- Game TUs are `src/<seg>/tu_<us .text rom>`, cut at every junk pad (`tools/tu_split.py`); status
+  `coarse` while a TU may still hold several objects. Each TU's `.rodata`/`.data`/`.bss` piece
+  comes from the atlas `tu` column: `tools/tu_owner.py --apply && tools/sect_split.py` after
+  changing cuts or owners. `link/*` are the linker-built constructor/destructor lists.
 
 ## Toolchain facts
 
@@ -91,7 +93,8 @@ ROMs (`baserom.z64` = `us`, `baserom.pal.z64`) sit in the repo root, untracked. 
   `tools/lib_text.py` holds the library cuts (`research/libs/text_<ver>.tsv`).
 - Cross-version mapping: `tools/version_map.py pal [--apply]` (functions; junk pads it finds go to
   `research/version_map/pads_<ver>.tsv`), then `tools/data_map.py [--apply]` (data labels). Re-run
-  both after changes that move function starts, until they add nothing.
+  both after changes that move function starts (`version_map.py pal --apply --prune`), until they
+  change nothing.
 
 ## Subagents and parallel sessions
 
