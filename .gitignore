@@ -25,6 +25,10 @@
 /tools/sn
 /tools/wibo
 
+# Proprietary library source, installed by tools/setup/setup_libmus.py
+/lib/libmus/src
+/lib/n_audio/src
+
 # Other checkouts some tools read (m2c, paperboy-n64, comparison compilers)
 /external
 

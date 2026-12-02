@@ -96,6 +96,13 @@ GEN_GROUPS = [  # (heading, test); a symbol goes in the first group that takes i
 ]
 
 
+def splat_rows(rows: list[dict], ver: str) -> list[dict]:
+    """The rows symbol_addrs.txt gives splat: every row with an address in ver, but a const at
+    another row's address, an alias (`sinf` = `__sinf`) that only const_syms.ld defines."""
+    labelled = {(r["seg"], int(r[ver], 16)) for r in rows if r[ver] and r["kind"] != "const"}
+    return [r for r in rows if r[ver] and not (r["kind"] == "const" and (r["seg"], int(r[ver], 16)) in labelled)]
+
+
 def cmd_gen() -> int:
     rows = read_csv(SYMBOLS, SYM_FIELDS)
     for ver in VERSIONS:
@@ -105,7 +112,7 @@ def cmd_gen() -> int:
             "// Change names/addresses in atlas/symbols.csv (or `atlas.py rename`) and regenerate.",
         ]
         groups: list[list[dict]] = [[] for _ in GEN_GROUPS]
-        for r in sorted((r for r in rows if r[ver]), key=lambda r: int(r[ver], 16)):
+        for r in sorted(splat_rows(rows, ver), key=lambda r: int(r[ver], 16)):
             groups[next(i for i, (_, test) in enumerate(GEN_GROUPS) if test(r))].append(r)
         n = 0
         for (heading, _), group in zip(GEN_GROUPS, groups):
@@ -182,7 +189,7 @@ def cmd_lint() -> int:
             except ValueError:
                 errs.append(f"{where}: bad {v} address {r[v]!r}")
                 continue
-            key = (v, r["seg"], a)
+            key = (v, r["seg"], a, r["kind"] == "const")  # a const is a linker definition: it may alias a label
             if key in addrs:
                 errs.append(f"{where}: {v} {r['seg'] or 'main'} 0x{a:08X} also used by {addrs[key]}")
             addrs[key] = r["name"]
@@ -220,7 +227,7 @@ def cmd_lint() -> int:
     # Generated symbol files must be in sync.
     for ver in VERSIONS:
         p = ROOT / "config" / ver / "symbol_addrs.txt"
-        n = sum(1 for r in rows if r[ver])
+        n = len(splat_rows(rows, ver))
         if not p.exists():
             errs.append(f"{p.relative_to(ROOT)} missing (run atlas.py gen)")
             continue

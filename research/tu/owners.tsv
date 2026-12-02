@@ -610,9 +610,10 @@ us_vram	name	section	tu	basis	referenced_by
 80005668	D_80005668	rodata	lib/libmus/src/player_fx	ref	lib/libmus/src/player_fx
 80005670	D_80005670	rodata	lib/libmus/src/player_fx	ref	lib/libmus/src/player_fx
 80005678	D_80005678	rodata	lib/libmus/src/player_fx	ref	lib/libmus/src/player_fx
-80005680	D_80005680	rodata	lib/gcc/src/_divdi3	ref	lib/gcc/src/_divdi3
-80005780	D_80005780	rodata	lib/gcc/src/_udivdi3	ref	lib/gcc/src/_udivdi3
-80005880	D_80005880	rodata	lib/gcc/src/_umoddi3	ref	lib/gcc/src/_umoddi3
+8000567C	D_8000567C	data	lib/libc/src/libc	inside	
+80005680	_divdi3___clz_tab	rodata	lib/gcc/src/_divdi3	ref	lib/gcc/src/_divdi3
+80005780	_udivdi3___clz_tab	rodata	lib/gcc/src/_udivdi3	ref	lib/gcc/src/_udivdi3
+80005880	_umoddi3___clz_tab	rodata	lib/gcc/src/_umoddi3	ref	lib/gcc/src/_umoddi3
 80005980	D_80005980	rodata	lib/libultra/src/os/setintmask	ref	lib/libultra/src/os/exceptasm lib/libultra/src/os/setintmask
 80005A00	jtbl_80005A00	rodata	lib/libultra/src/io/devmgr	ref	lib/libultra/src/io/devmgr
 80005A20	D_80005A20	rodata	lib/libultra/src/io/aisetfreq	ref	lib/libultra/src/io/aisetfreq
@@ -721,8 +722,8 @@ us_vram	name	section	tu	basis	referenced_by
 8006AC70	D_8006AC70	data	lib/n_audio/src/n_drvrNew	ref	lib/n_audio/src/n_drvrNew
 8006AC98	D_8006AC98	data	lib/n_audio/src/n_drvrNew	ref	lib/n_audio/src/n_drvrNew
 8006ACC0	D_8006ACC0	data	lib/n_audio/src/n_env	ref	lib/n_audio/src/n_env
-8006ADD0	D_8006ADD0	data	lib/n_audio/src/n_sl	ref	lib/libmus/src/player_fx lib/n_audio/src/n_sl
-8006ADD4	D_8006ADD4	data	lib/n_audio/src/n_sl	ref	lib/libmus/src/player_fx lib/n_audio/src/n_auxbus lib/n_audio/src/n_mainbus lib/n_audio/src/n_reverb lib/n_audio/src/n_save lib/n_audio/src/n_sl lib/n_audio/src/n_synaddplayer lib/n_audio/src/n_synallocfx lib/n_audio/src/n_synallocvoice lib/n_audio/src/n_syndelete lib/n_audio/src/n_synfreevoice lib/n_audio/src/n_syngetfxref lib/n_audio/src/n_synremoveplayer lib/n_audio/src/n_synsetfxmix lib/n_audio/src/n_synsetfxtype lib/n_audio/src/n_synsetpan lib/n_audio/src/n_synsetpitch lib/n_audio/src/n_synsetvol lib/n_audio/src/n_synstartvoice lib/n_audio/src/n_synstartvoiceparam lib/n_audio/src/n_synstopvoice lib/n_audio/src/n_synthesizer
+8006ADD0	n_alGlobals	data	lib/n_audio/src/n_sl	ref	lib/libmus/src/player_fx lib/n_audio/src/n_sl
+8006ADD4	n_syn	data	lib/n_audio/src/n_sl	ref	lib/libmus/src/player_fx lib/n_audio/src/n_auxbus lib/n_audio/src/n_mainbus lib/n_audio/src/n_reverb lib/n_audio/src/n_save lib/n_audio/src/n_sl lib/n_audio/src/n_synaddplayer lib/n_audio/src/n_synallocfx lib/n_audio/src/n_synallocvoice lib/n_audio/src/n_syndelete lib/n_audio/src/n_synfreevoice lib/n_audio/src/n_syngetfxref lib/n_audio/src/n_synremoveplayer lib/n_audio/src/n_synsetfxmix lib/n_audio/src/n_synsetfxtype lib/n_audio/src/n_synsetpan lib/n_audio/src/n_synsetpitch lib/n_audio/src/n_synsetvol lib/n_audio/src/n_synstartvoice lib/n_audio/src/n_synstartvoiceparam lib/n_audio/src/n_synstopvoice lib/n_audio/src/n_synthesizer
 8006ADE0	D_8006ADE0	data	src/main/tu_DD50	conflict	src/seg2/tu_85BC0 src/seg2/tu_94AA0 src/seg2/tu_967F0 src/seg2/tu_98F50 src/seg2/tu_A1D70 src/seg2/tu_A2470 src/seg2/tu_C2F00 src/seg2/tu_CA860 src/seg2/tu_E27E0 src/seg2/tu_E50C0 src/seg3/tu_FCA00
 8006B5E0	D_8006B5E0	data	src/main/tu_DD50	ref	src/main/tu_DD50 src/seg2/tu_85BC0 src/seg2/tu_94AA0 src/seg2/tu_967F0 src/seg2/tu_98F50 src/seg2/tu_A1D70 src/seg2/tu_A2470 src/seg2/tu_C2F00 src/seg2/tu_CA860 src/seg2/tu_E27E0 src/seg2/tu_E50C0 src/seg3/tu_FCA00 src/seg3/tu_FF910
 8006C5F0	D_8006C5F0	data	src/main/tu_E2C0	ref	src/main/tu_25B30 src/main/tu_E2C0 src/seg2/tu_98F50 src/seg2/tu_D7A70
@@ -832,20 +833,23 @@ us_vram	name	section	tu	basis	referenced_by
 80076D80	D_80076D80	data	src/main/tu_4E790	ref	src/main/tu_4E790 src/main/tu_4E9C0 src/main/tu_4EE50
 80076D90	gspF3DEX2_NoN_fifoDataStart	data	rsp/gspF3DEX2_NoN_fifo	rsp	src/main/tu_318E0
 800771B0	n_aspMainDataStart	data	rsp/n_aspMain	rsp	lib/libmus/src/aud_thread src/main/tu_318E0
-80077460	D_80077460	data	lib/libmus/src/player	ref	lib/libmus/src/player
-80077520	D_80077520	data	lib/libmus/src/player_fx	edge	
+80077460	jumptable	data	lib/libmus/src/player	ref	lib/libmus/src/player
+80077514	D_80077514	data	lib/libmus/src/player	edge	
+80077520	SmallRoomParams	data	lib/libmus/src/player_fx	edge	
 80077580	D_80077580	data	lib/libmus/src/player_fx	inside	
-80077588	D_80077588	data	lib/libmus/src/player_fx	ref	lib/libmus/src/player_fx
-80077610	D_80077610	data	lib/libmus/src/player_fx	inside	
-80077638	D_80077638	data	lib/libmus/src/player_fx	inside	
-800776C0	D_800776C0	data	lib/libmus/src/player_fx	inside	
-800776E8	D_800776E8	data	lib/libmus/src/player_fx	inside	
-80077710	D_80077710	data	lib/libmus/src/player_fx	ref	lib/libmus/src/player_fx
-80077714	D_80077714	data	lib/libmus/src/player_fx	ref	lib/libmus/src/player_fx
-80077730	D_80077730	data	lib/libmus/src/aud_sched	slots	
-8007773C	D_8007773C	data	lib/libmus/src/aud_sched	conflict	lib/libmus/src/aud_thread lib/libmus/src/player
-80077740	D_80077740	data	lib/libmus/src/aud_thread	ref	lib/libmus/src/aud_thread
-80077750	D_80077750	data	lib/libmus/src/aud_samples	ref	lib/libmus/src/aud_samples
+80077588	BigRoomParams	data	lib/libmus/src/player_fx	ref	lib/libmus/src/player_fx
+80077610	EchoParams	data	lib/libmus/src/player_fx	inside	
+80077638	ChorusParams	data	lib/libmus/src/player_fx	inside	
+800776C0	FlangeParams	data	lib/libmus/src/player_fx	inside	
+800776E8	NoFxParams	data	lib/libmus/src/player_fx	inside	
+80077710	EffectCount	data	lib/libmus/src/player_fx	ref	lib/libmus/src/player_fx
+80077714	EffectList	data	lib/libmus/src/player_fx	ref	lib/libmus/src/player_fx
+80077730	default_sched	data	lib/libmus/src/aud_sched	slots	
+8007773C	__libmus_current_sched	data	lib/libmus/src/aud_sched	conflict	lib/libmus/src/aud_thread lib/libmus/src/player
+80077740	aud_thread_last_task	data	lib/libmus/src/aud_thread	ref	lib/libmus/src/aud_thread
+80077744	D_80077744	data	lib/libmus/src/aud_thread	edge	
+80077750	aud_samples_only_one_flag	data	lib/libmus/src/aud_samples	ref	lib/libmus/src/aud_samples
+80077754	D_80077754	data	lib/libmus/src/aud_samples	edge	
 80077760	D_80077760	data	lib/libultra/src/io/pimgr	ref	lib/libultra/src/io/epidma lib/libultra/src/io/pidma lib/libultra/src/io/pigetcmdq lib/libultra/src/io/pimgr
 80077764	D_80077764	data	lib/libultra/src/io/pimgr	ref	lib/libultra/src/io/pimgr
 80077768	D_80077768	data	lib/libultra/src/io/pimgr	ref	lib/libultra/src/io/pigetcmdq lib/libultra/src/io/pimgr
@@ -955,52 +959,57 @@ us_vram	name	section	tu	basis	referenced_by
 800AE860	D_800AE860	bss	src/main/tu_477C0	ref	src/main/tu_477C0
 800AE878	D_800AE878	bss	src/main/tu_477C0	ref	src/main/tu_477C0
 800AE880	D_800AE880	bss	src/main/tu_477C0	ref	src/main/tu_477C0
-800AE890	D_800AE890	bss	lib/libmus/src/player	ref	lib/libmus/src/player
-800AE8A4	D_800AE8A4	bss	lib/libmus/src/player	ref	lib/libmus/src/player
-800AE8A8	D_800AE8A8	bss	lib/libmus/src/player	ref	lib/libmus/src/player
-800AE8AC	D_800AE8AC	bss	lib/libmus/src/player	ref	lib/libmus/src/player
-800AE8B0	D_800AE8B0	bss	lib/libmus/src/player	ref	lib/libmus/src/player
-800AE8B4	D_800AE8B4	bss	lib/libmus/src/player	ref	lib/libmus/src/player
-800AE8B8	D_800AE8B8	bss	lib/libmus/src/player	ref	lib/libmus/src/player
-800AE8BC	D_800AE8BC	bss	lib/libmus/src/player	ref	lib/libmus/src/player
-800AE8BE	D_800AE8BE	bss	lib/libmus/src/player	ref	lib/libmus/src/player
-800AE8C0	D_800AE8C0	bss	lib/libmus/src/player	ref	lib/libmus/src/player
-800AE8C4	D_800AE8C4	bss	lib/libmus/src/player	ref	lib/libmus/src/player
-800AE8C8	D_800AE8C8	bss	lib/libmus/src/player	ref	lib/libmus/src/player
-800AE8CC	D_800AE8CC	bss	lib/libmus/src/player	ref	lib/libmus/src/player
-800AE8D0	D_800AE8D0	bss	lib/libmus/src/player	ref	lib/libmus/src/player
-800AE8D4	D_800AE8D4	bss	lib/libmus/src/player	ref	lib/libmus/src/player
-800AE8D8	D_800AE8D8	bss	lib/libmus/src/player	ref	lib/libmus/src/player
-800AE8DC	D_800AE8DC	bss	lib/libmus/src/player	ref	lib/libmus/src/player
-800AE8E0	D_800AE8E0	bss	lib/libmus/src/player	ref	lib/libmus/src/player
-800AE8E4	D_800AE8E4	bss	lib/libmus/src/player	ref	lib/libmus/src/player
-800AE8E8	D_800AE8E8	bss	lib/libmus/src/player	ref	lib/libmus/src/player
-800AE8EC	D_800AE8EC	bss	lib/libmus/src/player	ref	lib/libmus/src/player
-800AE8F0	D_800AE8F0	bss	lib/libmus/src/player	ref	lib/libmus/src/player
-800AE8F4	D_800AE8F4	bss	lib/libmus/src/player	ref	lib/libmus/src/aud_dma lib/libmus/src/player
-800AE900	D_800AE900	bss	lib/libmus/src/player_fx	ref	lib/libmus/src/player_fx
-800AE930	D_800AE930	bss	lib/libmus/src/aud_dma	ref	lib/libmus/src/aud_dma
-800AE934	D_800AE934	bss	lib/libmus/src/aud_dma	ref	lib/libmus/src/aud_dma
-800AE938	D_800AE938	bss	lib/libmus/src/aud_dma	ref	lib/libmus/src/aud_dma
-800AE93C	D_800AE93C	bss	lib/libmus/src/aud_dma	ref	lib/libmus/src/aud_dma
-800AE940	D_800AE940	bss	lib/libmus/src/aud_dma	ref	lib/libmus/src/aud_dma
-800AE944	D_800AE944	bss	lib/libmus/src/aud_dma	ref	lib/libmus/src/aud_dma
-800AE948	D_800AE948	bss	lib/libmus/src/aud_dma	ref	lib/libmus/src/aud_dma
-800AE950	D_800AE950	bss	lib/libmus/src/aud_dma	ref	lib/libmus/src/aud_dma
-800AE968	D_800AE968	bss	lib/libmus/src/aud_dma	ref	lib/libmus/src/aud_dma
-800AE96C	D_800AE96C	bss	lib/libmus/src/aud_dma	ref	lib/libmus/src/aud_dma lib/libmus/src/player
-800AE970	D_800AE970	bss	lib/libmus/src/aud_sched	ref	lib/libmus/src/aud_sched
-800AE974	D_800AE974	bss	lib/libmus/src/aud_sched	ref	lib/libmus/src/aud_sched
-800AE980	D_800AE980	bss	lib/libmus/src/aud_thread	ref	lib/libmus/src/aud_thread
-800AEB30	D_800AEB30	bss	lib/libmus/src/aud_thread	ref	lib/libmus/src/aud_thread
-800AEB34	D_800AEB34	bss	lib/libmus/src/aud_thread	ref	lib/libmus/src/aud_thread
-800AEB38	D_800AEB38	bss	lib/libmus/src/aud_thread	ref	lib/libmus/src/aud_thread
-800AEB40	D_800AEB40	bss	lib/libmus/src/aud_thread	ref	lib/libmus/src/aud_thread
-800AEB90	D_800AEB90	bss	lib/libmus/src/aud_samples	ref	lib/libmus/src/aud_samples
-800AEB94	D_800AEB94	bss	lib/libmus/src/aud_samples	ref	lib/libmus/src/aud_samples
-800AEB98	D_800AEB98	bss	lib/libmus/src/aud_samples	ref	lib/libmus/src/aud_samples
-800AEB9C	D_800AEB9C	bss	lib/libmus/src/aud_samples	ref	lib/libmus/src/aud_samples
-800AEBA0	D_800AEBA0	bss	lib/libmus/src/lib_memory	ref	lib/libmus/src/lib_memory
+800AE890	plr_player	bss	lib/libmus/src/player	ref	lib/libmus/src/player
+800AE8A4	max_channels	bss	lib/libmus/src/player	ref	lib/libmus/src/player
+800AE8A8	mus_voices	bss	lib/libmus/src/player	ref	lib/libmus/src/player
+800AE8AC	mus_channels	bss	lib/libmus/src/player	ref	lib/libmus/src/player
+800AE8B0	mus_channels2	bss	lib/libmus/src/player	ref	lib/libmus/src/player
+800AE8B4	mus_vsyncs_per_second	bss	lib/libmus/src/player	ref	lib/libmus/src/player
+800AE8B8	mus_next_frame_time	bss	lib/libmus/src/player	ref	lib/libmus/src/player
+800AE8BC	mus_master_volume_effects	bss	lib/libmus/src/player	ref	lib/libmus/src/player
+800AE8BE	mus_master_volume_songs	bss	lib/libmus/src/player	ref	lib/libmus/src/player
+800AE8C0	mus_current_handle	bss	lib/libmus/src/player	ref	lib/libmus/src/player
+800AE8C4	mus_random_seed	bss	lib/libmus/src/player	ref	lib/libmus/src/player
+800AE8C8	mus_init_bank	bss	lib/libmus/src/player	ref	lib/libmus/src/player
+800AE8CC	mus_default_bank	bss	lib/libmus/src/player	ref	lib/libmus/src/player
+800AE8D0	mus_songfxchange_flag	bss	lib/libmus/src/player	ref	lib/libmus/src/player
+800AE8D4	mus_last_fxtype	bss	lib/libmus/src/player	ref	lib/libmus/src/player
+800AE8D8	libmus_fxheader_current	bss	lib/libmus/src/player	ref	lib/libmus/src/player
+800AE8DC	libmus_fxheader_single	bss	lib/libmus/src/player	ref	lib/libmus/src/player
+800AE8E0	marker_callback	bss	lib/libmus/src/player	ref	lib/libmus/src/player
+800AE8E4	fifo_start	bss	lib/libmus/src/player	ref	lib/libmus/src/player
+800AE8E8	fifo_current	bss	lib/libmus/src/player	ref	lib/libmus/src/player
+800AE8EC	fifo_limit	bss	lib/libmus/src/player	ref	lib/libmus/src/player
+800AE8F0	fifo_addr	bss	lib/libmus/src/player	ref	lib/libmus/src/player
+800AE8F4	__muscontrol_flag	bss	lib/libmus/src/player	ref	lib/libmus/src/aud_dma lib/libmus/src/player
+800AE8F8	D_800AE8F8	bss	lib/libmus/src/player	edge	
+800AE900	gReverbFx	bss	lib/libmus/src/player_fx	ref	lib/libmus/src/player_fx
+800AE928	D_800AE928	bss	lib/libmus/src/player_fx	edge	
+800AE930	dma_buffer_head	bss	lib/libmus/src/aud_dma	ref	lib/libmus/src/aud_dma
+800AE934	dma_buffer_free	bss	lib/libmus/src/aud_dma	ref	lib/libmus/src/aud_dma
+800AE938	dma_buffer_list	bss	lib/libmus/src/aud_dma	ref	lib/libmus/src/aud_dma
+800AE93C	audio_IO_mess_buf	bss	lib/libmus/src/aud_dma	ref	lib/libmus/src/aud_dma
+800AE940	audio_mess_buf	bss	lib/libmus/src/aud_dma	ref	lib/libmus/src/aud_dma
+800AE944	audio_dma_size	bss	lib/libmus/src/aud_dma	ref	lib/libmus/src/aud_dma
+800AE948	audio_dma_count	bss	lib/libmus/src/aud_dma	ref	lib/libmus/src/aud_dma
+800AE94C	D_800AE94C	bss	lib/libmus/src/aud_dma	inside	
+800AE950	audDMAMessageQ	bss	lib/libmus/src/aud_dma	ref	lib/libmus/src/aud_dma
+800AE968	cartrom_handle	bss	lib/libmus/src/aud_dma	ref	lib/libmus/src/aud_dma
+800AE96C	diskrom_handle	bss	lib/libmus/src/aud_dma	ref	lib/libmus/src/aud_dma lib/libmus/src/player
+800AE970	audio_sched	bss	lib/libmus/src/aud_sched	ref	lib/libmus/src/aud_sched
+800AE974	sched_mem	bss	lib/libmus/src/aud_sched	ref	lib/libmus/src/aud_sched
+800AE978	D_800AE978	bss	lib/libmus/src/aud_sched	edge	
+800AE980	aud_thread_thread	bss	lib/libmus/src/aud_thread	ref	lib/libmus/src/aud_thread
+800AEB30	aud_thread_stack_addr	bss	lib/libmus/src/aud_thread	ref	lib/libmus/src/aud_thread
+800AEB34	audio_tasks	bss	lib/libmus/src/aud_thread	ref	lib/libmus/src/aud_thread
+800AEB38	audio_command_list	bss	lib/libmus/src/aud_thread	ref	lib/libmus/src/aud_thread
+800AEB3C	D_800AEB3C	bss	lib/libmus/src/aud_thread	inside	
+800AEB40	__libmus_alglobals	bss	lib/libmus/src/aud_thread	ref	lib/libmus/src/aud_thread
+800AEB90	frame_samples	bss	lib/libmus/src/aud_samples	ref	lib/libmus/src/aud_samples
+800AEB94	frame_samples_min	bss	lib/libmus/src/aud_samples	ref	lib/libmus/src/aud_samples
+800AEB98	frame_samples_max	bss	lib/libmus/src/aud_samples	ref	lib/libmus/src/aud_samples
+800AEB9C	extra_samples	bss	lib/libmus/src/aud_samples	ref	lib/libmus/src/aud_samples
+800AEBA0	audio_heap	bss	lib/libmus/src/lib_memory	ref	lib/libmus/src/lib_memory
 800AEBB0	D_800AEBB0	bss	lib/libultra/src/io/pimgr	ref	lib/libultra/src/io/pimgr
 800AFD60	D_800AFD60	bss	lib/libultra/src/io/pimgr	ref	lib/libultra/src/io/pimgr
 800AFD78	D_800AFD78	bss	lib/libultra/src/io/pimgr	ref	lib/libultra/src/io/pimgr

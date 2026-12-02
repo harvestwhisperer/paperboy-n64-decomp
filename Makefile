@@ -23,6 +23,9 @@ VERSION_DEFINE_pal   := VERSION_PAL
 ifeq ($(BASEROM),)
 $(error Unknown VERSION '$(VERSION)'; expected one of: $(VERSIONS))
 endif
+ifeq ($(wildcard lib/libmus/src/player.c),)
+$(error Missing lib/libmus/src; run tools/setup/setup_libmus.py)
+endif
 
 BASENAME  := paperboy.$(VERSION)
 BUILD_DIR := build/$(VERSION)
@@ -47,7 +50,7 @@ SPLAT   ?= splat
 # --no-pad-sections: objects end where their bytes end (the ROM has 4-aligned object ends)
 ASFLAGS := -G0 -EB -march=vr4300 -mabi=32 -mips3 --no-pad-sections -Iinclude -I. \
            --defsym $(VERSION_DEFINE_$(VERSION))=1
-LDFLAGS := -T $(LD_SCRIPT) -T config/n64_fixed_syms.ld -T $(CONFIG)/undefined_syms_auto.txt \
+LDFLAGS := -T $(LD_SCRIPT) -T config/n64_fixed_syms.ld -T $(CONFIG)/const_syms.ld -T $(CONFIG)/undefined_syms_auto.txt \
            -T $(CONFIG)/undefined_funcs_auto.txt -Map $(LD_MAP) --no-check-sections
 
 # C and C++: SN "2.8.1 SN32 BUILD 4.0.0010" cc1n64 (C) / cc1pln64 (C++), -O2 -G0; asn64 syntax via
@@ -86,6 +89,10 @@ $(LD_SCRIPT):
 
 .SECONDEXPANSION:
 # C/C++ file -> preprocessed -> cc1 asm -> object; also rebuilt when its INCLUDE_ASM'd asm changes.
+# per-library flags (lib/<lib>/README.md)
+# libmus 3.14 (three dated changes reverted), built for the n_audio synthesizer; <libaudio.h> from PR/
+$(BUILD_DIR)/lib/libmus/src/%.o: C_CPPFLAGS += -Ilib/libmus/src -Iultralib/include/PR -DSUPPORT_NAUDIO
+
 $(BUILD_DIR)/%.o: %.c $$(wildcard $(ASM_DIR)/nonmatchings/$$*/*.s)
 	@mkdir -p $(dir $@)
 	$(CPP) $(C_CPPFLAGS) -MMD -MP -MT $@ -MF $(@:.o=.d) -o $(@:.o=.i) $<

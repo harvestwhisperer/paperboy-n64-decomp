@@ -179,8 +179,9 @@ segments:
       - [0x60F0, .rodata, src/main/tu_4E9C0]
       - [0x6120, .rodata, src/main/tu_4ECE0]
       - [0x6130, .rodata, src/main/tu_4EE50]
-      - [0x6170, rodata, lib/libmus/src/player]
-      - [0x6260, rodata, lib/libmus/src/player_fx]
+      - [0x6170, .rodata, lib/libmus/src/player]
+      - [0x6260, .rodata, lib/libmus/src/player_fx]
+      - [0x627C, rodatabin, pad/main_8000567C]
       - [0x6280, .rodata, lib/gcc/src/_divdi3]
       - [0x6380, .rodata, lib/gcc/src/_udivdi3]
       - [0x6480, .rodata, lib/gcc/src/_umoddi3]
@@ -464,18 +465,18 @@ segments:
       - [0x4F0A0, textbin, rsp/rspboot]
       - [0x4F170, textbin, rsp/gspF3DEX2_NoN_fifo]
       - [0x50500, textbin, rsp/n_aspMain]
-      - [0x51160, asm, lib/libmus/src/player]
+      - [0x51160, c, lib/libmus/src/player]
       - [0x5459C, textbin, pad/main_8005399C]
-      - [0x545A0, asm, lib/libmus/src/player_fx]
-      - [0x54DC0, asm, lib/libmus/src/aud_dma]
+      - [0x545A0, c, lib/libmus/src/player_fx]
+      - [0x54DC0, c, lib/libmus/src/aud_dma]
       - [0x55214, textbin, pad/main_80054614]
-      - [0x55220, asm, lib/libmus/src/aud_sched]
+      - [0x55220, c, lib/libmus/src/aud_sched]
       - [0x553D4, textbin, pad/main_800547D4]
-      - [0x553E0, asm, lib/libmus/src/aud_thread]
+      - [0x553E0, c, lib/libmus/src/aud_thread]
       - [0x55674, textbin, pad/main_80054A74]
-      - [0x55680, asm, lib/libmus/src/aud_samples]
+      - [0x55680, c, lib/libmus/src/aud_samples]
       - [0x55794, textbin, pad/main_80054B94]
-      - [0x557A0, asm, lib/libmus/src/lib_memory]
+      - [0x557A0, c, lib/libmus/src/lib_memory]
       - [0x558D0, asm, lib/libultra/src/os/setintmask]
       - [0x55970, asm, lib/libultra/src/io/pimgr]
       - [0x55B00, asm, lib/libultra/src/os/interrupt]
@@ -679,11 +680,14 @@ segments:
       - [0x77980, data, src/main/tu_4E790]
       - [0x77990, databin, rsp/gspF3DEX2_NoN_fifo]
       - [0x77DB0, databin, rsp/n_aspMain]
-      - [0x78060, data, lib/libmus/src/player]
-      - [0x78180, data, lib/libmus/src/player_fx]
-      - [0x78330, data, lib/libmus/src/aud_sched]
-      - [0x78340, data, lib/libmus/src/aud_thread]
-      - [0x78350, data, lib/libmus/src/aud_samples]
+      - [0x78060, .data, lib/libmus/src/player]
+      - [0x78114, databin, pad/main_80077514]
+      - [0x78120, .data, lib/libmus/src/player_fx]
+      - [0x78330, .data, lib/libmus/src/aud_sched]
+      - [0x78340, .data, lib/libmus/src/aud_thread]
+      - [0x78344, databin, pad/main_80077744]
+      - [0x78350, .data, lib/libmus/src/aud_samples]
+      - [0x78354, databin, pad/main_80077754]
       - [0x78360, data, lib/libultra/src/io/pimgr]
       - [0x78380, data, lib/libultra/src/io/epirawdma]
       - [0x78390, data, lib/libultra/src/io/cartrominit]
@@ -715,13 +719,16 @@ segments:
       - { start: 0x79AE0, type: bss, vram: 0x800AE130, name: src/main/tu_3DE40 }
       - { start: 0x79AE0, type: bss, vram: 0x800AE770, name: src/main/tu_455F0 }
       - { start: 0x79AE0, type: bss, vram: 0x800AE7C0, name: src/main/tu_477C0 }
-      - { start: 0x79AE0, type: bss, vram: 0x800AE890, name: lib/libmus/src/player }
-      - { start: 0x79AE0, type: bss, vram: 0x800AE900, name: lib/libmus/src/player_fx }
-      - { start: 0x79AE0, type: bss, vram: 0x800AE930, name: lib/libmus/src/aud_dma }
-      - { start: 0x79AE0, type: bss, vram: 0x800AE970, name: lib/libmus/src/aud_sched }
-      - { start: 0x79AE0, type: bss, vram: 0x800AE980, name: lib/libmus/src/aud_thread }
-      - { start: 0x79AE0, type: bss, vram: 0x800AEB90, name: lib/libmus/src/aud_samples }
-      - { start: 0x79AE0, type: bss, vram: 0x800AEBA0, name: lib/libmus/src/lib_memory }
+      - { start: 0x79AE0, type: .bss, vram: 0x800AE890, name: lib/libmus/src/player }
+      - { start: 0x79AE0, type: bss, vram: 0x800AE8F8, name: pad/main_800AE8F8 }
+      - { start: 0x79AE0, type: .bss, vram: 0x800AE900, name: lib/libmus/src/player_fx }
+      - { start: 0x79AE0, type: bss, vram: 0x800AE928, name: pad/main_800AE928 }
+      - { start: 0x79AE0, type: .bss, vram: 0x800AE930, name: lib/libmus/src/aud_dma }
+      - { start: 0x79AE0, type: .bss, vram: 0x800AE970, name: lib/libmus/src/aud_sched }
+      - { start: 0x79AE0, type: bss, vram: 0x800AE978, name: pad/main_800AE978 }
+      - { start: 0x79AE0, type: .bss, vram: 0x800AE980, name: lib/libmus/src/aud_thread }
+      - { start: 0x79AE0, type: .bss, vram: 0x800AEB90, name: lib/libmus/src/aud_samples }
+      - { start: 0x79AE0, type: .bss, vram: 0x800AEBA0, name: lib/libmus/src/lib_memory }
       - { start: 0x79AE0, type: bss, vram: 0x800AEBB0, name: lib/libultra/src/io/pimgr }
       - { start: 0x79AE0, type: bss, vram: 0x800AFE00, name: lib/libultra/src/io/cartrominit }
       - { start: 0x79AE0, type: bss, vram: 0x800AFEF0, name: lib/libultra/src/io/piacs }

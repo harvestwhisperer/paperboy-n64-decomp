@@ -139,6 +139,10 @@ links while the table is in the same object as that function. The atlas gives th
 (0x20) and the junk its own row (`D_800B5288`, raw words). Other tables end in zero words or, in
 `us` `jtbl_800052B0`, a pointer to a function start (`func_80044120`); both link as they are.
 
+Library objects built from source end where their bytes end; the linker's padding after them
+(junk in `.rodata`/`.data`, different in each version) is a piece of its own, `pad/<seg>_<vram>`
+(`rodatabin`/`databin`, or `bss` for the alignment), written by `tools/lib_syms.py apply`.
+
 ## Sections per TU
 
 Each segment's `.rodata`, `.data` and `.bss` are in object order, like `.text`.

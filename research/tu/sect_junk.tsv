@@ -65,8 +65,8 @@ boundary	section	label	tu	words	where
 80005680	rodata	D_80005678	lib/libmus/src/player_fx	80042CAC/00000000	end
 80005F90	rodata	D_80005F40	link/main_ctors	80048B48/00000000	end
 80064470	data	D_80064460	lib/libc/src/libc	00000000/20202020	end
-80077750	data	D_80077740	lib/libmus/src/aud_thread	C197141E/800546E0	end
-80077760	data	D_80077750	lib/libmus/src/aud_samples	C1957A38/4023A27A	end
+80077750	data	aud_thread_last_task	lib/libmus/src/aud_thread	C197141E/800546E0	end
+80077760	data	aud_samples_only_one_flag	lib/libmus/src/aud_samples	C1957A38/4023A27A	end
 800B1B00	rodata	D_800B1AF0	src/seg2/tu_87F60	00000000/2E666462	end
 800B1B20	rodata	D_800B1B0C	src/seg2/tu_881A0	00000000/70617065	end
 800B1B90	rodata	D_800B1B40	src/seg2/tu_885D0	00000000/800C0794	end

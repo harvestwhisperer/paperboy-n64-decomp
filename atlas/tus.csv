@@ -786,3 +786,10 @@ src/seg3/tu_10FA40,game,10FA40-110158,10FC50-110368,split,junk
 pad/seg3_80147E28,pad,110158-110160,110368-110370,split,linker padding: junk bytes
 src/seg3/tu_110160,game,110160-1104CC,110370-1106DC,split,pad
 pad/seg3_8014819C,pad,1104CC-1104D0,1106DC-1106E0,split,linker padding: junk bytes
+pad/main_8000567C,pad,,,split,linker padding after a library object's data
+pad/main_80077514,pad,,,split,linker padding after a library object's data
+pad/main_80077744,pad,,,split,linker padding after a library object's data
+pad/main_80077754,pad,,,split,linker padding after a library object's data
+pad/main_800AE8F8,pad,,,split,linker padding after a library object's data
+pad/main_800AE928,pad,,,split,linker padding after a library object's data
+pad/main_800AE978,pad,,,split,linker padding after a library object's data

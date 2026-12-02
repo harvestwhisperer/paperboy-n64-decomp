@@ -26,7 +26,8 @@ constructors elsewhere only refer to it; a TU change at a label that is not 16-a
 --apply writes the TU into atlas/symbols.csv for `ref`, `inside` and `conflict` labels (the
 monotone owner; a conflict is mostly a vtable or global used from another TU). An `edge` label right
 after linker junk gets the monotone owner; another keeps an existing TU if it is one of its two neighbours (object starts set by tools/sect_split.py);
-other labels are cleared. Symbols with status `lib` keep their TU, and RSP microcode data keeps
+other labels are cleared. Library labels (a `lib/` TU) keep their TU, which comes from the
+library objects (tools/lib_syms.py, tools/ultralib.py), and RSP microcode data keeps
 its `rsp/` TU, and the linker-built constructor/destructor lists their `link/` TU (basis `rsp`;
 not part of the assignment). libgcc's .rodata precedes libultra's, though its .text follows it.
 
@@ -201,8 +202,8 @@ def main() -> int:
                 if (r["kind"], int(r["us"], 16)) not in result:
                     continue
                 t, basis, nb = result[(r["kind"], int(r["us"], 16))]
-                if r["status"] == "lib" and r["tu"] or r["tu"] in rsp_tus:
-                    continue  # owner known from library source / the microcode layout
+                if r["tu"].startswith(("lib/", "pad/")) or r["tu"] in rsp_tus:
+                    continue  # owner from the library objects (tools/lib_syms.py, ultralib.py) / the microcode layout
                 if basis in ("ref", "slots", "inside", "conflict"):  # conflict: used from another TU too
                     new = t
                 elif basis == "edge" and int(r["us"], 16) in junk:

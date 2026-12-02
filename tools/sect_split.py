@@ -16,6 +16,10 @@ its object carries every section; a `.data`/`.bss` line already in the config is
 asm). Every existing rodata/data/bss line of a code segment is replaced, so the tool can be re-run
 after owners change.
 
+A `pad/<seg>_<vram>` TU (tools/lib_syms.py: the linker's padding after a library object built
+from source, whose section ends before the next 0x10 boundary) starts exactly at its label and is
+a `rodatabin`/`databin` piece (junk bytes, which differ by version) or a `bss` piece.
+
 .bss before the first owned label of a segment, if any, forms a leading piece named
 `src/<seg>_bss`.
 
@@ -37,7 +41,7 @@ import atlas  # noqa: E402
 
 SEGLINE = re.compile(r"^\s*- name: (\w+)")
 SEGHEAD = re.compile(r"- name: (\w+)\n\s+type: code\n\s+start: (0x[0-9A-Fa-f]+)\n\s+vram: (0x[0-9A-Fa-f]+)")
-LINE = re.compile(r"^(\s*)- \[0x([0-9A-Fa-f]+), (\.?rodata|\.?data|databin), ([^\]]+)\]\s*$")
+LINE = re.compile(r"^(\s*)- \[0x([0-9A-Fa-f]+), (\.?rodata|\.?data|rodatabin|databin), ([^\]]+)\]\s*$")
 BSS_LINE = re.compile(r"^(\s*)- \{ start: 0x([0-9A-Fa-f]+), type: (\.?bss), vram: 0x([0-9A-Fa-f]+), name: ([^ }]+) \}\s*$")
 CODE = re.compile(r"^\s*- \[0x[0-9A-Fa-f]+, (c|cpp|hasm|asm|textbin), ([^\]]+)\]")
 
@@ -72,7 +76,7 @@ def runs(rows: list[dict], kind: str, ver: str, seg: str, layout) -> list[tuple[
             if tu in seen:
                 sys.exit(f"{ver} {seg} {kind}: {tu} not contiguous (again at 0x{a:08X})")
             seen.add(tu)
-            start = a & ~15
+            start = a if tu.startswith("pad/") else a & ~15  # a pad starts where the object before it ends
             if out and start <= out[-1][0]:
                 sys.exit(f"{ver} {seg} {kind}: {tu} at 0x{a:08X} cannot start 16-aligned after {out[-1][1]}")
             out.append((start, tu, start != a))
@@ -129,7 +133,7 @@ def main() -> int:
             if m := SEGLINE.match(l):
                 seg = m[1]
             elif (m := LINE.match(l)):
-                kind = "data" if m[3] == "databin" else m[3].lstrip(".")
+                kind = m[3].lstrip(".").removesuffix("bin")
                 by_seg.setdefault(seg, {}).setdefault(kind, []).append(i)
             elif BSS_LINE.match(l):
                 by_seg.setdefault(seg, {}).setdefault("bss", []).append(i)
@@ -149,6 +153,7 @@ def main() -> int:
                     for start, tu, _ in rs:
                         t = types.get(tu)
                         typ = ".bss" if t == "hasm" or (t in ("c", "cpp") and tu in dotted) else "bss"
+                        # a pad (alignment after a library object built from source) stays a `bss` piece
                         out.append(f"{indent}- {{ start: 0x{rom}, type: {typ}, vram: 0x{start:08X}, name: {tu} }}")
                 else:
                     m0 = LINE.match(lines[idx[0]])
@@ -158,8 +163,8 @@ def main() -> int:
                         sys.exit(f"{ver} {seg} {kind}: first run at 0x{rs[0][0] - vram0 + rom0:X}, config at 0x{first:X}")
                     for start, tu, _ in rs:
                         t = types.get(tu)
-                        if t == "textbin":
-                            typ = kind + "bin"  # RSP microcode data, kept as a binary like its text
+                        if t == "textbin" or tu.startswith("pad/"):
+                            typ = kind + "bin"  # RSP microcode data, or a pad's junk bytes: binaries
                         elif t == "hasm" or (t in ("c", "cpp") and (kind == "rodata" or tu in dotted)):
                             typ = "." + kind
                         else:

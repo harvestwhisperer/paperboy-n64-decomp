@@ -60,7 +60,7 @@ Open from phase 2:
 - [x] modern-asn64: 32-bit `li`/`la` count as two instructions in the hi/lo hazard
 
 Open from phase 3:
-- [ ] Vendor libmus/n_audio source and link libultra from the archive (phase 6); port the rest of
+- [ ] Build libmus/n_audio from source and link libultra from the archive (phase 6); port the rest of
   `tools/ultralib.py` (check/apply/objs/pieces assume a text-first layout)
 - [ ] libultra statics and data/bss objects; libultra/libmus/n_audio `.rodata`/`.data`/`.bss` pieces
 - [ ] The 0x60 zero bytes inside libultra (`pad/main_80062E00`): a zero-filled object?
@@ -151,4 +151,10 @@ Open from phase 5:
 - [x] libgcc from `libgcc2.c` (five `c` TUs, wrappers with `-DL_<member>` as defines), exact; the
   game's `__builtin_new`/`__builtin_delete` named from the members' relocations
 - [x] libc: a `c` TU of stubs
-- [ ] libmus, n_audio from source; libultra from the archive; `make progress`
+- [x] libmus from the 3.14 source (`-DSUPPORT_NAUDIO`), every section from its objects:
+  `tools/lib_syms.py` places a library object's sections and symbols from the ROM's relocations,
+  checks the config pieces (the `player_fx` `.data` start was 0x60 late), and names the atlas
+  (64 rows, status `lib`); the linker's padding after each section is a `pad/` piece
+  (`rodatabin`/`databin`/`bss`, 7 TUs); `tu_owner.py` keeps `lib/` and `pad/` owners
+- [x] `const_syms.ld` is linked; a `const` row may alias a label (`sinf`, `rspbootTextEnd`)
+- [ ] n_audio from source; libultra from the archive; `make progress`

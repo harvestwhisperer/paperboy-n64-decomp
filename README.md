@@ -19,6 +19,7 @@ Requirements: Python 3 with `splat64`, `spimdisasm`, `rabbitizer`, GNU binutils 
 ```
 git submodule update --init ultralib
 tools/setup/setup_sn.sh
+tools/setup/setup_libmus.py                 # downloads the libmus and n_audio source
 # put the ROMs (big-endian .z64) in the repo root under the names above
 make split VERSION=us && make VERSION=us
 make all-versions
