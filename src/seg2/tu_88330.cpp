@@ -4,6 +4,7 @@
 #include "types/game.h"
 #include "types/heap.h"
 #include "types/unk_800B1B40.h"
+#include "types/unk_800B1C40.h"
 #include "types/unk_800B1CB0.h"
 #include "types/unk_800B1D20.h"
 #include "types/unk_800B1DD0.h"
@@ -84,7 +85,7 @@ void func_800BFF50(GameSubContext* self) {
             child = new Unk_800B1E60;
             break;
         case 6:
-            child = func_800C1094(operator new(0x238));
+            child = new Unk_800B1C40;
             break;
     }
     D_8006AB10->func_800090BC();
