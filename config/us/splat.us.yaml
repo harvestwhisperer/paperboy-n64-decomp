@@ -911,6 +911,7 @@ segments:
       - [0x84EE0, .rodata, src/seg2/tu_E5930]
       - [0x84FB0, .rodata, src/seg2/tu_E5AB0]
       - [0x85090, .rodata, src/seg2/tu_E7550]
+      - [0x85174, rodatabin, pad/seg2_800BCD94]
       - [0x85180, .rodata, src/seg2/tu_E8FD0]
       - [0x852B0, .rodata, src/seg2/tu_E9740]
       - [0x85320, .rodata, src/seg2/tu_E99D0]
@@ -1273,14 +1274,15 @@ segments:
       - [0xF1950, data, src/seg2/tu_E1810]
       - [0xF1970, data, src/seg2/tu_E1CC0]
       - [0xF1980, data, src/seg2/tu_E5AB0]
-      - [0xF1990, data, src/seg2/tu_E7550]
+      - [0xF1990, .data, src/seg2/tu_E7550]
+      - [0xF1994, databin, pad/seg2_801295B4]
       - [0xF19A0, data, src/seg2/tu_EAD50]
       - [0xF19B0, data, src/seg2/tu_EB720]
       - { start: 0xF19C0, type: bss, vram: 0x801295E0, name: src/seg2/tu_88330 }
       - { start: 0xF19C0, type: bss, vram: 0x801295F0, name: src/seg2/tu_A2C70 }
       - { start: 0xF19C0, type: bss, vram: 0x80129600, name: src/seg2/tu_C2F00 }
       - { start: 0xF19C0, type: bss, vram: 0x80129620, name: src/seg2/tu_CA860 }
-      - { start: 0xF19C0, type: bss, vram: 0x80129650, name: src/seg2/tu_E7550 }
+      - { start: 0xF19C0, type: .bss, vram: 0x80129650, name: src/seg2/tu_E7550 }
 
   - name: seg3
     type: code
