@@ -69,13 +69,13 @@ void GolBoundingVolume::vfunc2(GolRenderDevice* ctx, const char* path, s32 useBi
     if (useBinaryParser) {
         file = new GolBinParser();
         if (file == NULL) {
-            func_800079A8("", 0, 0, 0);
+            __assert("", 0, 0, 0);
         }
         file->setExtension(".bvb");
     } else {
         file = new Unk_80001910();
         if (file == NULL) {
-            func_800079A8("", 0, 0, 0);
+            __assert("", 0, 0, 0);
         }
     }
     file->selectDriver(path);
@@ -116,7 +116,7 @@ void GolBoundingVolume::vfunc2(GolRenderDevice* ctx, const char* path, s32 useBi
         this->stack = new BspStackEntry[this->depth];
         func_8004B390();
         if (this->stack == NULL) {
-            func_800079A8("", 0, 0, 0);
+            __assert("", 0, 0, 0);
         }
     }
     file->close();
@@ -152,7 +152,7 @@ inline void GolBoundingVolume::func_80120954(GolFileParser* file) {
     this->mesh = new GdbVertexArray();
     func_8004B390();
     if (this->mesh == NULL) {
-        func_800079A8("", 0, 0, 0);
+        __assert("", 0, 0, 0);
     }
     GdbVertexArray* m = this->mesh;
     m->vfunc2(file);
@@ -164,7 +164,7 @@ inline void GolBoundingVolume::func_8012084C(GolFileParser* file) {
     this->faces = new BspFace[this->numFaces];
     func_8004B390();
     if (this->faces == NULL) {
-        func_800079A8("", 0, 0, 0);
+        __assert("", 0, 0, 0);
     }
     u32 i = 0;
     if (this->numFaces != 0) {
@@ -187,7 +187,7 @@ void GolBoundingVolume::func_8011F404(GolFileParser* file) {
     this->nodes = new BspNode[this->numNodes];
     func_8004B390();
     if (this->nodes == NULL) {
-        func_800079A8("", 0, 0, 0);
+        __assert("", 0, 0, 0);
         i = 0;
     }
     for (i = 0; i < this->numNodes; i++) {
@@ -236,7 +236,7 @@ void GolBoundingVolume::func_8011F5F4(GolFileParser* file) {
     this->nodes = new BspNode[this->numNodes];
     func_8004B390();
     if (this->nodes == NULL) {
-        func_800079A8("", 0, 0, 0);
+        __assert("", 0, 0, 0);
     }
     for (i = 0; i < this->numNodes; i++) {
         for (j = 0; j < 2; j++) {
@@ -289,14 +289,14 @@ inline s32 GolBoundingVolume::func_80120344() {
         this->triData->v0 = verts[face->v0];
         this->triData->v1 = verts[face->v1];
         this->triData->v2 = verts[face->v2];
-        if (func_8000EA58(this->hitPoint, &this->triData->v0)) {
+        if (tri_contains_point(this->hitPoint, &this->triData->v0)) {
             vec3_sub(&D_80129660, &this->triData->v0, &this->triData->v1);
             vec3_sub(&D_80129670, &this->triData->v2, &this->triData->v1);
             vec3_cross(&D_80129670, &D_80129660, &D_80129680);
             if (vec3_dot(&D_80129680, &D_80129650) > 0.0f) {
                 bestFace = face;
             } else {
-                func_8000FC48(&D_80129680, &D_80129680);
+                vec3_normalize(&D_80129680, &D_80129680);
                 this->triData->normal.x = D_80129680.x;
                 this->triData->normal.y = D_80129680.y;
                 this->triData->normal.z = D_80129680.z;
@@ -315,7 +315,7 @@ inline s32 GolBoundingVolume::func_80120344() {
         this->triData->v0 = verts[bestFace->v0];
         this->triData->v1 = verts[bestFace->v1];
         this->triData->v2 = verts[bestFace->v2];
-        func_8000FC48(&D_80129680, &D_80129680);
+        vec3_normalize(&D_80129680, &D_80129680);
         this->triData->normal.x = D_80129680.x;
         this->triData->normal.y = D_80129680.y;
         this->triData->normal.z = D_80129680.z;
@@ -453,7 +453,7 @@ s32 GolBoundingVolume::func_8011FF88() {
     stack = new u16[this->numNodes];
     func_8004B390();
     if (stack == NULL) {
-        func_800079A8("", 0, 0, 0);
+        __assert("", 0, 0, 0);
         maxDepth = 0;
     }
     maxDepth = 0;

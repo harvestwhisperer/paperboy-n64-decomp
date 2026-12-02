@@ -22,7 +22,7 @@ void Unk_80003840::vfunc2(GolFileParser* parser) {
     unkC = new Unk_80003978_Vertex[unk0];
     func_8004B390();
     if (unkC == NULL) {
-        func_800079A8("", 0, 0, 0);
+        __assert("", 0, 0, 0);
     }
     memset(unkC, 0, unk0 * sizeof(Unk_80003978_Vertex));
     for (u32 i = 0; i < unk0; i++) {
@@ -54,7 +54,7 @@ inline void Unk_80003840::vfunc3(s32 count) {
     unkC = new Unk_80003978_Vertex[unk0];
     func_8004B390();
     if (unkC == NULL) {
-        func_800079A8("", 0, 0, 0);
+        __assert("", 0, 0, 0);
     }
     memset(unkC, 0, unk0 * sizeof(Unk_80003978_Vertex));
 }

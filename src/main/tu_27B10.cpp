@@ -45,7 +45,7 @@ void GolPalettedTexture::vfunc14(GolRenderDevice* ctx, GolSurfaceFormat* pf, s32
     func_8004B390();
 
     if (unk18 == NULL) {
-        func_800079A8("", 0, 0, 0);
+        __assert("", 0, 0, 0);
     }
 }
 

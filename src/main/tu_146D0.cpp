@@ -68,7 +68,7 @@ void GolCameraBase::func_80013AD0(f32* out) {
     norm[0] = e1[1] * e0[2] - e1[2] * e0[1];
     norm[1] = e1[2] * e0[0] - e1[0] * e0[2];
     norm[2] = e1[0] * e0[1] - e1[1] * e0[0];
-    func_8000FC48((Vec3f*)norm, (Vec3f*)norm);
+    vec3_normalize((Vec3f*)norm, (Vec3f*)norm);
     out[27] = norm[0];
     out[28] = norm[1];
     out[29] = norm[2];
@@ -86,7 +86,7 @@ void GolCameraBase::func_80013AD0(f32* out) {
     norm[0] = e0[1] * e1[2] - e0[2] * e1[1];
     norm[1] = e0[2] * e1[0] - e0[0] * e1[2];
     norm[2] = e0[0] * e1[1] - e0[1] * e1[0];
-    func_8000FC48((Vec3f*)norm, (Vec3f*)norm);
+    vec3_normalize((Vec3f*)norm, (Vec3f*)norm);
     out[31] = norm[0];
     out[32] = norm[1];
     out[33] = norm[2];
@@ -104,7 +104,7 @@ void GolCameraBase::func_80013AD0(f32* out) {
     norm[0] = e1[1] * e0[2] - e1[2] * e0[1];
     norm[1] = e1[2] * e0[0] - e1[0] * e0[2];
     norm[2] = e1[0] * e0[1] - e1[1] * e0[0];
-    func_8000FC48((Vec3f*)norm, (Vec3f*)norm);
+    vec3_normalize((Vec3f*)norm, (Vec3f*)norm);
     out[35] = norm[0];
     out[36] = norm[1];
     out[37] = norm[2];
@@ -122,7 +122,7 @@ void GolCameraBase::func_80013AD0(f32* out) {
     norm[0] = e0[1] * e1[2] - e0[2] * e1[1];
     norm[1] = e0[2] * e1[0] - e0[0] * e1[2];
     norm[2] = e0[0] * e1[1] - e0[1] * e1[0];
-    func_8000FC48((Vec3f*)norm, (Vec3f*)norm);
+    vec3_normalize((Vec3f*)norm, (Vec3f*)norm);
     out[39] = norm[0];
     out[40] = norm[1];
     out[41] = norm[2];
@@ -205,7 +205,7 @@ void GolCameraBase::func_800141D8(f32* out) {
     norm[0] = e1[1] * e0[2] - e1[2] * e0[1];
     norm[1] = e1[2] * e0[0] - e1[0] * e0[2];
     norm[2] = e1[0] * e0[1] - e1[1] * e0[0];
-    func_8000FC48((Vec3f*)norm, (Vec3f*)norm);
+    vec3_normalize((Vec3f*)norm, (Vec3f*)norm);
     out[27] = norm[0];
     out[28] = norm[1];
     out[29] = norm[2];
@@ -223,7 +223,7 @@ void GolCameraBase::func_800141D8(f32* out) {
     norm[0] = e0[1] * e1[2] - e0[2] * e1[1];
     norm[1] = e0[2] * e1[0] - e0[0] * e1[2];
     norm[2] = e0[0] * e1[1] - e0[1] * e1[0];
-    func_8000FC48((Vec3f*)norm, (Vec3f*)norm);
+    vec3_normalize((Vec3f*)norm, (Vec3f*)norm);
     out[31] = norm[0];
     out[32] = norm[1];
     out[33] = norm[2];
@@ -241,7 +241,7 @@ void GolCameraBase::func_800141D8(f32* out) {
     norm[0] = e1[1] * e0[2] - e1[2] * e0[1];
     norm[1] = e1[2] * e0[0] - e1[0] * e0[2];
     norm[2] = e1[0] * e0[1] - e1[1] * e0[0];
-    func_8000FC48((Vec3f*)norm, (Vec3f*)norm);
+    vec3_normalize((Vec3f*)norm, (Vec3f*)norm);
     out[35] = norm[0];
     out[36] = norm[1];
     out[37] = norm[2];
@@ -259,7 +259,7 @@ void GolCameraBase::func_800141D8(f32* out) {
     norm[0] = e0[1] * e1[2] - e0[2] * e1[1];
     norm[1] = e0[2] * e1[0] - e0[0] * e1[2];
     norm[2] = e0[0] * e1[1] - e0[1] * e1[0];
-    func_8000FC48((Vec3f*)norm, (Vec3f*)norm);
+    vec3_normalize((Vec3f*)norm, (Vec3f*)norm);
     out[39] = norm[0];
     out[40] = norm[1];
     out[41] = norm[2];

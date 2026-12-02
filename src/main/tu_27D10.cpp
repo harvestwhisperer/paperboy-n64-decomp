@@ -17,7 +17,7 @@ void GolTgaFile::vfunc1() {
     u8 hdr[0x12];
 
     if (this->file.readAt(0, hdr, 0x12, &dummy) != 0) {
-        func_800079A8("", NULL, 0, NULL);
+        __assert("", NULL, 0, NULL);
     }
 
     u32 b0 = hdr[0];
@@ -50,10 +50,10 @@ void GolTgaFile::vfunc1() {
             s32 palDataSize = ((this->colorMapBitDepth + 7) >> 3) * this->colorMapLength;
             u8* palBuf = new u8[palDataSize];
             if (palBuf == NULL) {
-                func_800079A8("", NULL, 0, NULL);
+                __assert("", NULL, 0, NULL);
             }
             if (this->file.readAt(this->dataOffset, palBuf, palDataSize, &dummy) != 0) {
-                func_800079A8("", NULL, 0, NULL);
+                __assert("", NULL, 0, NULL);
             }
             this->unk68 = this->colorMapLength;
             if (this->unk68 >= 0x101) {
@@ -176,7 +176,7 @@ void GolTgaFile::vfunc1() {
             break;
         }
         default:
-            func_800079A8("", NULL, 0, NULL);
+            __assert("", NULL, 0, NULL);
             break;
     }
 }
@@ -196,7 +196,7 @@ void GolTgaFile::vfunc6(GolSurface* dstSurface, s32 flipFlag, u8* transColor) {
 
     s32 oob = (dstSurface->unk28 < this->unk44 || dstSurface->unk26 < this->unk40);
     if (oob) {
-        func_800079A8("", NULL, 0, NULL);
+        __assert("", NULL, 0, NULL);
     }
 
     s32 needScale = (this->unk44 != dstSurface->unk28 || this->unk40 != dstSurface->unk26);
@@ -219,14 +219,14 @@ void GolTgaFile::vfunc6(GolSurface* dstSurface, s32 flipFlag, u8* transColor) {
 
     readBuf = new u8[this->unk48 + 2];
     if (readBuf == NULL) {
-        func_800079A8("", NULL, 0, NULL);
+        __assert("", NULL, 0, NULL);
     }
 
     decodeBuf = readBuf;
     if (this->imageType >= 9) {
         decodeBuf = new u8[this->unk48 + 2];
         if (decodeBuf == NULL) {
-            func_800079A8("", NULL, 0, NULL);
+            __assert("", NULL, 0, NULL);
         }
     }
 
@@ -241,7 +241,7 @@ void GolTgaFile::vfunc6(GolSurface* dstSurface, s32 flipFlag, u8* transColor) {
     while ((u32)flipFlag < this->unk44) {
         if (this->file.readAt(fileOff, readBuf, this->unk48, &dummy) != 0) {
             dstSurface->vfunc3();
-            func_800079A8("", NULL, 0, NULL);
+            __assert("", NULL, 0, NULL);
         }
 
         if (this->imageType >= 9) {
@@ -363,7 +363,7 @@ void GolTgaFile::vfunc7(TiledSurface* dstSurface, s32 flipFlag, u8* transColor) 
     s32 needAssert = ((dstDim = dstSurface->totalHeight), (srcDim = this->unk44), srcDim != dstDim) ||
                      ((dstDim = dstSurface->totalWidth), (srcDim = this->unk40), srcDim != dstDim);
     if (needAssert) {
-        func_800079A8("", NULL, 0, NULL);
+        __assert("", NULL, 0, NULL);
     }
 
     GolSurfaceFormat* pfPtr = &localPf;
@@ -384,11 +384,11 @@ void GolTgaFile::vfunc7(TiledSurface* dstSurface, s32 flipFlag, u8* transColor) 
 
     ptrArr = new u8*[dstSurface->rowCount * dstSurface->colCount];
     if (ptrArr == NULL) {
-        func_800079A8("", NULL, 0, NULL);
+        __assert("", NULL, 0, NULL);
     }
     pitchArr = new s32[dstSurface->rowCount * dstSurface->colCount];
     if (pitchArr == NULL) {
-        func_800079A8("", NULL, 0, NULL);
+        __assert("", NULL, 0, NULL);
     }
 
     r = 0;
@@ -407,18 +407,18 @@ void GolTgaFile::vfunc7(TiledSurface* dstSurface, s32 flipFlag, u8* transColor) 
 
     readBuf = new u8[this->unk48 + 2];
     if (readBuf == NULL) {
-        func_800079A8("", NULL, 0, NULL);
+        __assert("", NULL, 0, NULL);
     }
 
     lineBuf = new u8[(this->unk48 + 2) * 4];
     if (lineBuf == NULL) {
-        func_800079A8("", NULL, 0, NULL);
+        __assert("", NULL, 0, NULL);
     }
 
     if (this->imageType >= 9) {
         decodeBuf = new u8[this->unk48 + 2];
         if (decodeBuf == NULL) {
-            func_800079A8("", NULL, 0, NULL);
+            __assert("", NULL, 0, NULL);
         }
     } else {
         decodeBuf = readBuf;
@@ -454,7 +454,7 @@ void GolTgaFile::vfunc7(TiledSurface* dstSurface, s32 flipFlag, u8* transColor) 
                     tile->vfunc3();
                 }
             }
-            func_800079A8("", NULL, 0, NULL);
+            __assert("", NULL, 0, NULL);
         }
 
         if (this->imageType >= 9) {
@@ -539,7 +539,7 @@ void GolTgaFile::vfunc3(const char* filename) {
         u32 totalLen = nameLen + extLen + 1;
         char* buf = new char[totalLen];
         if (buf == NULL) {
-            func_800079A8("", NULL, 0, NULL);
+            __assert("", NULL, 0, NULL);
         }
         strcpy(buf, filename);
         strcat(buf, D_80070B60);

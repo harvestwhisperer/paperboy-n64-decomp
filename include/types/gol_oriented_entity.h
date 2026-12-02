@@ -100,7 +100,7 @@ inline void GolOrientedEntity::func_800226F0(Vec3f* out) {
 }
 
 inline void GolOrientedEntity::func_800226D4(f32* quat) {
-    func_8000E130(rotation.m, quat);
+    mat3_to_quat(rotation.m, quat);
 }
 
 inline void GolOrientedEntity::func_80022670(f32* out) {
@@ -119,7 +119,7 @@ inline void GolOrientedEntity::func_80022670(f32* out) {
 }
 
 inline void GolOrientedEntity::func_8002264C(f32* quat) {
-    func_8000F744(quat, (f32*)&rotation);
+    quat_to_mat3(quat, (f32*)&rotation);
 }
 
 inline void GolOrientedEntity::vfunc17(Vec3f* a, Vec3f* b) {

@@ -70,7 +70,7 @@ s32 Unk_80000B78::vfunc9(s32 a, s32 b, s32 c, s32 d) {
 void Unk_80000B78::func_8000CDD8() {
     Unk_80000AE0* io = &this->io[0];
     if (io->func_80048A40((s32)jam_ROM_START, romfill_ROM_START - jam_ROM_START, 0x82, 0x8000)) {
-        func_800079A8("", 0, 0, 0);
+        __assert("", 0, 0, 0);
     }
     GolFileSource* archive = &this->archives[0];
     this->unk68 = 1;

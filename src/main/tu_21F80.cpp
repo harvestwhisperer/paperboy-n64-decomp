@@ -23,7 +23,7 @@ void GolModelMaterialTable::func_80021380(GolRenderDevice* ctx, GolFileParser* f
     func_8004B3BC(D_80070B10);
     this->entries = new GolMaterial*[this->count];
     if (this->entries == NULL) {
-        func_800079A8("", 0, 0, 0);
+        __assert("", 0, 0, 0);
     }
     func_8004B390();
     for (i = 0; i < this->count; i++) {
@@ -38,7 +38,7 @@ void GolModelMaterialTable::func_80021380(GolRenderDevice* ctx, GolFileParser* f
         memset(msgBuf, 0, 9);
         strncpy(msgBuf, nameBuf, 8);
         strcat(msgBuf, D_800019EC);
-        func_800079A8("", 0, 0, 0);
+        __assert("", 0, 0, 0);
     }
 
     if (file->nextToken() != TOKEN_CLOSE_BRACE) {
@@ -62,7 +62,7 @@ void GolModelMaterialTable::func_8002153C(s32 index, const char* name) {
         strncpy(buf, name, 8);
         buf[7] = '\0';
         strcat(buf, D_800019EC);
-        func_800079A8("", 0, 0, 0);
+        __assert("", 0, 0, 0);
     }
 }
 
@@ -102,13 +102,13 @@ void GolModelMaterialTable::func_800216C0(GolRenderDevice* ctx, const char* path
     if (useBinaryParser) {
         file = new GolBinParser();
         if (file == NULL) {
-            func_800079A8("", 0, 0, 0);
+            __assert("", 0, 0, 0);
         }
         file->setExtension(".gdb");
     } else {
         file = new Unk_80001A10();
         if (file == NULL) {
-            func_800079A8("", 0, 0, 0);
+            __assert("", 0, 0, 0);
         }
     }
 
@@ -133,7 +133,7 @@ void GolModelMaterialTable::func_80021808(GolRenderDevice* ctx, u32 count) {
     func_8004B3BC(D_80070B10);
     this->entries = new GolMaterial*[this->count];
     if (this->entries == NULL) {
-        func_800079A8("", 0, 0, 0);
+        __assert("", 0, 0, 0);
     }
     func_8004B390();
     memset(this->entries, 0, this->count * 4);

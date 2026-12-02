@@ -21,9 +21,9 @@
   `include/types/unk_800400C0.h`: the local vtable here equals `_vt.12Unk_80001910` but for
   the destructor slot (each TU's own copy), so paperboy-n64's Lorikeet, Rosella, Corella and
   JabiruParrot are one class.
-- Calls `func_800079A8` (paperboy-n64 `__assert`; new atlas row, `src/main/tu_7FE0.h`),
+- Calls `__assert` (paperboy-n64 `__assert`; new atlas row, `src/main/tu_7FE0.h`),
   `func_8004B3BC`/`func_8004B390` (select/restore the heap, `src/main/tu_4BF70.h`),
-  `func_8000EA58` (point-in-triangle) and `func_8000FC48` (normalize).
+  `tri_contains_point` (point-in-triangle) and `vec3_normalize` (normalize).
 - Versions: identical.
 
 ## Functions (ROM order)
@@ -46,7 +46,7 @@
 | `func_80120BB0`…`func_80120BDC` | accessors | | matching | |
 
 ## Reported to the coordinator
-- New row `func_800079A8` (tu_7FE0): a function splat had folded into `func_800078DC`; it
+- New row `__assert` (tu_7FE0): a function splat had folded into `func_800078DC`; it
   regenerates `src/main/tu_7FE0.cpp`'s stubs. paperboy-n64 names it `__assert`.
 - `include/types/unk_800400C0.h` is new; W6's TUs (`tu_21010`, `tu_21F80`, `tu_23450`) use the
   same two classes.

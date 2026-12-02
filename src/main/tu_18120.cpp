@@ -61,7 +61,7 @@ void GolFontBase::func_800176EC(void* arg1) {
 
     s32* glyphBuf = new s32[this->unk18];
     if (glyphBuf == NULL) {
-        func_800079A8(D_80001530, NULL, 0, NULL);
+        __assert(D_80001530, NULL, 0, NULL);
     }
     D_8006F624->vfunc2(&addr, &pitch, 1);
     func_80019800(glyphBuf, addr, pitch);
@@ -78,7 +78,7 @@ void GolFontBase::func_800176EC(void* arg1) {
         this->unk24[i].unkA = func_80019724(this, glyphBuf, addr, pitch, x);
         if (this->unk24[i].unkA == 0) {
             sprintf(buf, "Incomplete font image: %s\nmissing character %x\n", arg1, this->unk24[i].unk0);
-            func_800079A8(D_80001530, NULL, 0, NULL);
+            __assert(D_80001530, NULL, 0, NULL);
         }
         x += this->unk24[i].unkA;
     }
@@ -254,7 +254,7 @@ void GolFontBase::func_80019924(s32 arg1) {
     this->unk24 = new GolFontBase_Glyph[this->unk20];
     func_8004B390();
     if (this->unk24 == NULL) {
-        func_800079A8(D_80001530, NULL, 0, NULL);
+        __assert(D_80001530, NULL, 0, NULL);
     }
 }
 

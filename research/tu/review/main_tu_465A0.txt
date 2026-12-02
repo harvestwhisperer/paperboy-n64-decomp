@@ -1,20 +1,20 @@
 # src/main/tu_465A0  us rom 465A0-46B34  vram 800459A0-80045F34  14 functions
 # rodata: 3 labels 800049C0-80004A80
 # data: 1 labels 80076630-80076640
-# table _vt.14GolStringTable (tu_465A0, 4 ptrs): _._14GolStringTable func_80045D8C func_800459A0 func_80045D3C
-# table _vt.12Unk_800049F0 (tu_465A0, 16 ptrs): _._12Unk_800049F0  + elsewhere tu_43DD0:9 tu_49630:6
+# table _vt.14GolStringTable (tu_465A0, 4 ptrs): _._14GolStringTable cleanup__14GolStringTable load__14GolStringTablePCc freeBuffers__14GolStringTable
+# table D_800049F0 (tu_465A0, 16 ptrs): func_80045F18  + elsewhere tu_43DD0:9 tu_49630:6
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_800459A0 | 800459A0 | 0x278 | - | - | tbl:_vt.14GolStringTable | - | _op_vnew tu_43DD0 tu_49630 tu_4BF70 | 2 | -; shared 1 | - | -
-no | func_80045C18 | 80045C18 | 0x84 | - | func_80045EE8 | - | - | tu_10CC0 | 0 | - | - | -
+START | load__14GolStringTablePCc | 800459A0 | 0x278 | - | - | tbl:_vt.14GolStringTable | - | _op_vnew tu_43DD0 tu_49630 tu_4BF70 | 2 | -; shared 1 | - | -
+no | find__14GolStringTablePUs | 80045C18 | 0x84 | - | findIndirect__14GolStringTablePPUs | - | - | tu_10CC0 | 0 | - | - | -
 no | getEntry__14GolStringTableUs | 80045C9C | 0x44 | - | - | tu_41CE0:1 | - | - | 0 | - | - | -
 ro-no ro:shared _vt.14GolStringTable da:- | copyTo__14GolStringTableP9GolStringUs | 80045CE0 | 0x5C | - | - | tu_FB4B0:1 | - | tu_10CC0 | 0 | - | - | -
-no | func_80045D3C | 80045D3C | 0x50 | - | - | tbl:_vt.14GolStringTable | - | _op_vdel | 0 | - | - | -
-no | func_80045D8C | 80045D8C | 0x60 | - | _._14GolStringTable | tbl:_vt.14GolStringTable | - | tu_4BF70 | 0 | - | - | -
+no | freeBuffers__14GolStringTable | 80045D3C | 0x50 | - | - | tbl:_vt.14GolStringTable | - | _op_vdel | 0 | - | - | -
+no | cleanup__14GolStringTable | 80045D8C | 0x60 | - | _._14GolStringTable | tbl:_vt.14GolStringTable | - | tu_4BF70 | 0 | - | - | -
 no | init__14GolStringTable | 80045DEC | 0x64 | - | - | tu_F5C80:2 | - | - | 0 | -; shared 1 | - | -
-ro-no ro:shared _vt.14GolStringTable da:- | _._14GolStringTable | 80045E50 | 0x5C | - | - | tbl:_vt.14GolStringTable | func_80045D8C | tu_4BF70 | 1 | - | - | -
+ro-no ro:shared _vt.14GolStringTable da:- | _._14GolStringTable | 80045E50 | 0x5C | - | - | tbl:_vt.14GolStringTable | cleanup__14GolStringTable | tu_4BF70 | 1 | - | - | -
 no | __14GolStringTable | 80045EAC | 0x24 | - | - | tu_F5C80:1 | - | - | 1 | - | - | -
-ro-no ro:shared _vt.12Unk_800049F0 da:- | func_80045ED0 | 80045ED0 | 0xC | - | - | - | - | - | 0 | -; shared 1 | - | -
-no | func_80045EDC | 80045EDC | 0xC | - | - | - | - | - | 0 | - | - | -
-no | func_80045EE8 | 80045EE8 | 0x24 | - | - | - | func_80045C18 | - | 0 | - | - | -
-no | func_80045F0C | 80045F0C | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_BE2F0
-no | _._12Unk_800049F0 | 80045F18 | 0x1C | - | - | tbl:_vt.12Unk_800049F0 | - | tu_49630 | 0 | - | - | 7: tu_1BE30 tu_3DE40 tu_3E8E0 tu_3EE50 tu_3F820 tu_8EB0
+ro-no ro:shared D_800049F0 da:- | setHeapId__14GolStringTablel | 80045ED0 | 0xC | - | - | - | - | - | 0 | -; shared 1 | - | -
+no | getCount__14GolStringTable | 80045EDC | 0xC | - | - | - | - | - | 0 | - | - | -
+no | findIndirect__14GolStringTablePPUs | 80045EE8 | 0x24 | - | - | - | find__14GolStringTablePUs | - | 0 | - | - | -
+no | isLoaded__14GolStringTable | 80045F0C | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_BE2F0
+no | func_80045F18 | 80045F18 | 0x1C | - | - | tbl:D_800049F0 | - | tu_49630 | 0 | - | - | 7: tu_1BE30 tu_3DE40 tu_3E8E0 tu_3EE50 tu_3F820 tu_8EB0

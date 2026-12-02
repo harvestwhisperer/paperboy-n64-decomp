@@ -5,7 +5,7 @@
   model's part tracks — offsets (`Vec3f`), rotations (quaternions as four `s8` scaled by 127)
   and key times (`u16`) — loaded from a `.adb` binary file (`GolBinParser`) or a text file
   (`Unk_80001910`, paperboy-n64's Lorikeet), and sampled at a time: linear interpolation of
-  offsets, `func_8000F518` (paperboy-n64's `quat_nlerp`) of rotations, wrapping from the last
+  offsets, `quat_nlerp` (paperboy-n64's `quat_nlerp`) of rotations, wrapping from the last
   key to the first. Ported from paperboy-n64 `src/cmb_model_part_track_data.cpp`.
 - Strings: `".adb"` (binary track file extension), `""` (assert message).
 - Data owned: `.rodata` the literals `""`, `".adb"`, `127.0f`, `1/127.0f` (scope `literal`),

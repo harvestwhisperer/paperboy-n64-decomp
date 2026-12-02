@@ -37,6 +37,6 @@ glabel entrypoint
     bnez       $at, .Lclear2
     sw         $zero, -0x4($t0)
 .Ldone2:
-    jal        func_8000FE84
+    jal        boot
     nop
 endlabel entrypoint

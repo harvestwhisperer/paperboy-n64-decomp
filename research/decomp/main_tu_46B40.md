@@ -23,4 +23,4 @@
 | `readInt__13GolFileParser` | | | NON_MATCHING tier 2: TOKEN_INT case one instruction short | |
 | `expectToken__13GolFileParserl` … `init__13GolFileParser` | | | matching | |
 | `_._13GolFileParser`, `__13GolFileParser` | | | matching | |
-| `func_8004698C` … `func_80046ABC` | accessors and expect helpers | | matching | `getInt__13GolFileParser` (994), `getFloat` (9A0), `pushBack` (9B8), `getCurrentType` (9C4), `getPath` (9D0), `expectCloseBrace` (A4C), `expectOpenBrace` (A68), `expectCloseBracket` (A84), `expectOpenBracket` (AA0), `readToken__13GolFileParserl` (ABC) — paperboy-n64, tentative |
+| `func_8004698C` … `readToken__13GolFileParserl` | accessors and expect helpers | | matching | `getInt__13GolFileParser` (994), `getFloat` (9A0), `pushBack` (9B8), `getCurrentType` (9C4), `getPath` (9D0), `expectCloseBrace` (A4C), `expectOpenBrace` (A68), `expectCloseBracket` (A84), `expectOpenBracket` (AA0), `readToken__13GolFileParserl` (ABC) — paperboy-n64, tentative |

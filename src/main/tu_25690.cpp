@@ -46,14 +46,14 @@ void GolNameTable::addName(const char* name, void* value) {
             strncpy(buf, name, 8);
             buf[8] = 0;
             strcat(buf, ": Duplicate name encountered");
-            func_800079A8(D_80001E50, 0, 0, 0);
+            __assert(D_80001E50, 0, 0, 0);
         }
         slot++;
         if (slot >= capacity) {
             slot = 0;
         }
         if (slot == start) {
-            func_800079A8(D_80001E50, 0, 0, 0);
+            __assert(D_80001E50, 0, 0, 0);
         }
     }
 
@@ -111,11 +111,11 @@ void GolNameTable::vfunc2(u32 size) {
     func_8004B390();
 
     if (entries == NULL) {
-        func_800079A8(D_80001E50, 0, 0, 0);
+        __assert(D_80001E50, 0, 0, 0);
     }
 
     memset(entries, 0, capacity * sizeof(BandicootEntry));
 }
 #else
-INCLUDE_ASM("src/main/tu_25690", func_80024DD4);
+INCLUDE_ASM("src/main/tu_25690", init__12GolNameTableUl);
 #endif

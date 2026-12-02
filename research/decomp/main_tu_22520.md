@@ -11,8 +11,8 @@
 - Types: `GolOrientedEntity` in `include/types/gol_oriented_entity.h`. Its in-class bodies
   (paperboy-n64) are now labelled declarations plus `inline` definitions after the class
   (asm labels keep the atlas names; same deferred order).
-- Calls the math helpers in `tu_E2C0` (`src/main/tu_E2C0.h`): `func_8000FC48` (normalize),
-  `func_8000DF7C` (3×3 product), `func_8000E130`/`func_8000F744` (matrix↔quaternion).
+- Calls the math helpers in `tu_E2C0` (`src/main/tu_E2C0.h`): `vec3_normalize` (normalize),
+  `mat3_mul` (3×3 product), `mat3_to_quat`/`quat_to_mat3` (matrix↔quaternion).
 - Versions: identical.
 
 ## Functions (ROM order)
@@ -35,5 +35,5 @@
 
 ## Reported to the coordinator
 - `include/types/vector.h` declares paperboy-n64 names that are not atlas names
-  (`vec3_normalize` = `func_8000FC48`, `mat3_mul` = `func_8000DF7C`, `mat3_to_quat` =
-  `func_8000E130`, `quat_to_mat3` = `func_8000F744`): calls through them do not link.
+  (`vec3_normalize` = `vec3_normalize`, `mat3_mul` = `mat3_mul`, `mat3_to_quat` =
+  `mat3_to_quat`, `quat_to_mat3` = `quat_to_mat3`): calls through them do not link.

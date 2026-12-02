@@ -19,12 +19,12 @@ void CmbModelPartTrackData::func_80020410(const char* name, s32 useBinaryParser)
     if (useBinaryParser) {
         file = new GolBinParser();
         if (!file)
-            func_800079A8("", NULL, 0, NULL);
+            __assert("", NULL, 0, NULL);
         file->setExtension(".adb");
     } else {
         file = new Unk_80001910();
         if (!file)
-            func_800079A8("", NULL, 0, NULL);
+            __assert("", NULL, 0, NULL);
     }
 
     file->selectDriver(name);
@@ -55,7 +55,7 @@ void CmbModelPartTrackData::func_80020548(GolFileParser* file) {
                 this->offsets = new Vec3f[count];
                 func_8004B390();
                 if (!this->offsets)
-                    func_800079A8("", NULL, 0, NULL);
+                    __assert("", NULL, 0, NULL);
                 this->numOffsets = count;
                 for (i = 0; i < count; i++) {
                     this->offsets[i].x = file->readFloat();
@@ -73,7 +73,7 @@ void CmbModelPartTrackData::func_80020548(GolFileParser* file) {
                 this->rotations = new Quat4b[count];
                 func_8004B390();
                 if (!this->rotations)
-                    func_800079A8("", NULL, 0, NULL);
+                    __assert("", NULL, 0, NULL);
                 this->numRotations = count;
                 for (i = 0; i < count; i++) {
                     this->rotations[i].x = (s32)(file->readFloat() * 127.0f);
@@ -92,7 +92,7 @@ void CmbModelPartTrackData::func_80020548(GolFileParser* file) {
                 this->times = new u16[count];
                 func_8004B390();
                 if (!this->times)
-                    func_800079A8("", NULL, 0, NULL);
+                    __assert("", NULL, 0, NULL);
                 this->numTimes = count;
                 for (i = 0; i < count; i++) {
                     this->times[i] = file->readInt();
@@ -252,7 +252,7 @@ s32 CmbModelPartTrackData::func_80020B00(f32* out, CmbModelPartTrack* track, f32
         fracNum = fracNum / (f32)gap;
     }
 
-    func_8000F518(q0, q1, fracNum, out);
+    quat_nlerp(q0, q1, fracNum, out);
     return 1;
 }
 

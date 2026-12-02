@@ -28,7 +28,7 @@ void GolBmpFile::vfunc1() {
     u32 i;
 
     if (file.readAt(0, bmp.fileHdr, 0xE, &dummy) != 0) {
-        func_800079A8("", NULL, 0, NULL);
+        __assert("", NULL, 0, NULL);
     }
 
     p = bmp.fileHdr;
@@ -36,7 +36,7 @@ void GolBmpFile::vfunc1() {
     if (bmp.sig != 0x4D42) {
         bitsPerPixel = p[0] & 0x3C;
         if (bitsPerPixel != 4 && bitsPerPixel != 8 && bitsPerPixel != 0x18 && bitsPerPixel != 0x20) {
-            func_800079A8("", NULL, 0, NULL);
+            __assert("", NULL, 0, NULL);
         }
         if (bitsPerPixel >= 9) {
             this->unk68 = 0;
@@ -55,10 +55,10 @@ void GolBmpFile::vfunc1() {
             i = this->unk68 * 3;
             palBuf = (i <= sizeof(this->unk5F0)) ? this->unk5F0 : new u8[i];
             if (palBuf == NULL) {
-                func_800079A8("", NULL, 0, NULL);
+                __assert("", NULL, 0, NULL);
             }
             if (this->file.readAt(fileOffset, palBuf, i, &dummy) != 0) {
-                func_800079A8("", NULL, 0, NULL);
+                __assert("", NULL, 0, NULL);
             }
             fileOffset += i;
             p = palBuf;
@@ -88,7 +88,7 @@ void GolBmpFile::vfunc1() {
         this->unkECC = bmp.dataOffset;
 
         if (this->file.readAt(0xE, bmp.dibHdr, 0x40, &dummy) != 0) {
-            func_800079A8("", NULL, 0, NULL);
+            __assert("", NULL, 0, NULL);
         }
 
         p = bmp.dibHdr;
@@ -111,15 +111,15 @@ void GolBmpFile::vfunc1() {
                 u32 palCount = 1 << shift;
                 this->unk68 = palCount;
                 if (palCount >= 0x101) {
-                    func_800079A8("", NULL, 0, NULL);
+                    __assert("", NULL, 0, NULL);
                 }
                 u32 palSize = this->unk68 * 3;
                 palBuf = (palSize <= sizeof(this->unk5F0)) ? this->unk5F0 : new u8[palSize];
                 if (palBuf == NULL) {
-                    func_800079A8("", NULL, 0, NULL);
+                    __assert("", NULL, 0, NULL);
                 }
                 if (this->file.readAt(fileOffset, palBuf, this->unk68 * 3, &dummy) != 0) {
-                    func_800079A8("", NULL, 0, NULL);
+                    __assert("", NULL, 0, NULL);
                 }
                 p = palBuf;
                 for (i = 0; i < this->unk68; i++) {
@@ -163,10 +163,10 @@ void GolBmpFile::vfunc1() {
                 u32 palSize = this->unk68 * 4;
                 palBuf = (palSize <= sizeof(this->unk5F0)) ? this->unk5F0 : new u8[palSize];
                 if (palBuf == NULL) {
-                    func_800079A8("", NULL, 0, NULL);
+                    __assert("", NULL, 0, NULL);
                 }
                 if (this->file.readAt(fileOffset, palBuf, this->unk68 * 4, &dummy) != 0) {
-                    func_800079A8("", NULL, 0, NULL);
+                    __assert("", NULL, 0, NULL);
                 }
                 p = palBuf;
                 for (i = 0; i < this->unk68; i++) {
@@ -210,10 +210,10 @@ void GolBmpFile::vfunc1() {
                 u32 palSize = this->unk68 * 3;
                 palBuf = (palSize <= sizeof(this->unk5F0)) ? this->unk5F0 : new u8[palSize];
                 if (palBuf == NULL) {
-                    func_800079A8("", NULL, 0, NULL);
+                    __assert("", NULL, 0, NULL);
                 }
                 if (this->file.readAt(fileOffset, palBuf, this->unk68 * 4, &dummy) != 0) {
-                    func_800079A8("", NULL, 0, NULL);
+                    __assert("", NULL, 0, NULL);
                 }
                 p = palBuf;
                 for (i = 0; i < this->unk68; i++) {
@@ -237,7 +237,7 @@ void GolBmpFile::vfunc1() {
 
         this->unkED4 = compression;
         if (compression != 0) {
-            func_800079A8("", NULL, 0, NULL);
+            __assert("", NULL, 0, NULL);
         }
     }
     switch (bitsPerPixel) {
@@ -279,7 +279,7 @@ void GolBmpFile::vfunc1() {
             break;
         }
         default:
-            func_800079A8("", NULL, 0, NULL);
+            __assert("", NULL, 0, NULL);
             break;
     }
 }
@@ -297,7 +297,7 @@ void GolBmpFile::vfunc6(GolSurface* dstSurface, s32 flipFlag, u8* transColor) {
 
     s32 oob = (dstSurface->unk28 < this->unk44 || dstSurface->unk26 < this->unk40);
     if (oob) {
-        func_800079A8("", NULL, 0, NULL);
+        __assert("", NULL, 0, NULL);
     }
 
     s32 needScale = (this->unk44 != dstSurface->unk28 || this->unk40 != dstSurface->unk26);
@@ -330,13 +330,13 @@ void GolBmpFile::vfunc6(GolSurface* dstSurface, s32 flipFlag, u8* transColor) {
 
         u8* rawBuf = this->unk8F0;
         if (rawBuf == NULL) {
-            func_800079A8("", NULL, 0, NULL);
+            __assert("", NULL, 0, NULL);
         }
 
         u32 bufSize = this->unk48 + 2;
         u8* tmpBuf = (bufSize <= sizeof(this->unk5F0)) ? this->unk5F0 : new u8[bufSize];
         if (tmpBuf == NULL) {
-            func_800079A8("", NULL, 0, NULL);
+            __assert("", NULL, 0, NULL);
         }
 
         s32 scanSize = this->pixelFormat.bitDepth;
@@ -363,7 +363,7 @@ void GolBmpFile::vfunc6(GolSurface* dstSurface, s32 flipFlag, u8* transColor) {
                     do {
                         if (this->file.readAt(fileOff, rawBuf, 4, &dummy) != 0) {
                             dstSurface->vfunc3();
-                            func_800079A8("", NULL, 0, NULL);
+                            __assert("", NULL, 0, NULL);
                         }
                         carryLen = rawBuf[0] + (rawBuf[1] << 8);
                         s32 compSize = rawBuf[2] + (rawBuf[3] << 8);
@@ -372,13 +372,13 @@ void GolBmpFile::vfunc6(GolSurface* dstSurface, s32 flipFlag, u8* transColor) {
                             carryover = &rawBuf[sizeof(this->unk8F0) - compSize];
                             if (this->file.readAt(fileOff, carryover, compSize, &dummy) != 0) {
                                 dstSurface->vfunc3();
-                                func_800079A8("", NULL, 0, NULL);
+                                __assert("", NULL, 0, NULL);
                             }
-                            func_80046AE0(carryover, rawBuf);
+                            lzss_decompress(carryover, rawBuf);
                         } else {
                             if (this->file.readAt(fileOff, rawBuf, carryLen, &dummy) != 0) {
                                 dstSurface->vfunc3();
-                                func_800079A8("", NULL, 0, NULL);
+                                __assert("", NULL, 0, NULL);
                             }
                         }
                         fileOff += compSize;
@@ -433,7 +433,7 @@ void GolBmpFile::vfunc9(u8* srcBuffer, GolSurface* dstSurface, s32 flipFlag, u8*
 
     s32 oob = (dstSurface->unk28 < this->unk44 || dstSurface->unk26 < this->unk40);
     if (oob) {
-        func_800079A8("", NULL, 0, NULL);
+        __assert("", NULL, 0, NULL);
     }
 
     s32 needScale = (this->unk44 != dstSurface->unk28 || this->unk40 != dstSurface->unk26);
@@ -531,7 +531,7 @@ void GolBmpFile::vfunc8(u8* dst) {
     u8* tmpBuf = this->unk8F0;
     dstPos = dst + this->unk44 * this->unk48;
     if (tmpBuf == NULL) {
-        func_800079A8("", NULL, 0, NULL);
+        __assert("", NULL, 0, NULL);
     }
 
     scanSize = this->pixelFormat.bitDepth;
@@ -558,7 +558,7 @@ void GolBmpFile::vfunc8(u8* dst) {
                 if (filled < scanSize) {
                     do {
                         if (this->file.readAt(fileOff, tmpBuf, 4, &dummy) != 0) {
-                            func_800079A8("", NULL, 0, NULL);
+                            __assert("", NULL, 0, NULL);
                         }
                         carryLen = tmpBuf[0] + (tmpBuf[1] << 8);
                         s32 compSize = tmpBuf[2] + (tmpBuf[3] << 8);
@@ -566,12 +566,12 @@ void GolBmpFile::vfunc8(u8* dst) {
                         if (compSize < carryLen) {
                             carryover = &tmpBuf[sizeof(this->unk8F0) - compSize];
                             if (this->file.readAt(fileOff, carryover, compSize, &dummy) != 0) {
-                                func_800079A8("", NULL, 0, NULL);
+                                __assert("", NULL, 0, NULL);
                             }
-                            func_80046AE0(carryover, tmpBuf);
+                            lzss_decompress(carryover, tmpBuf);
                         } else {
                             if (this->file.readAt(fileOff, tmpBuf, carryLen, &dummy) != 0) {
-                                func_800079A8("", NULL, 0, NULL);
+                                __assert("", NULL, 0, NULL);
                             }
                         }
                         fileOff += compSize;
@@ -631,7 +631,7 @@ void GolBmpFile::vfunc7(TiledSurface* dstSurface, s32 flipFlag, u8* transColor) 
     s32 needAssert = ((dstDim = dstSurface->totalHeight), (srcDim = this->unk44), srcDim != dstDim) ||
                      ((dstDim = dstSurface->totalWidth), (srcDim = this->unk40), srcDim != dstDim);
     if (needAssert) {
-        func_800079A8("", NULL, 0, NULL);
+        __assert("", NULL, 0, NULL);
     }
 
     GolSurfaceFormat* pfPtr = &localPf;
@@ -653,11 +653,11 @@ void GolBmpFile::vfunc7(TiledSurface* dstSurface, s32 flipFlag, u8* transColor) 
 
     ptrArr = new u8*[dstSurface->rowCount * dstSurface->colCount];
     if (ptrArr == NULL) {
-        func_800079A8("", NULL, 0, NULL);
+        __assert("", NULL, 0, NULL);
     }
     pitchArr = new s32[dstSurface->rowCount * dstSurface->colCount];
     if (pitchArr == NULL) {
-        func_800079A8("", NULL, 0, NULL);
+        __assert("", NULL, 0, NULL);
     }
 
     u32 tileIdx = 0;
@@ -695,7 +695,7 @@ void GolBmpFile::vfunc7(TiledSurface* dstSurface, s32 flipFlag, u8* transColor) 
 
     lineBuf = new u8[(this->unk48 + 2) * 4];
     if (lineBuf == NULL) {
-        func_800079A8("", NULL, 0, NULL);
+        __assert("", NULL, 0, NULL);
     }
 
     if (this->unkED4 == 0x80) {
@@ -703,12 +703,12 @@ void GolBmpFile::vfunc7(TiledSurface* dstSurface, s32 flipFlag, u8* transColor) 
         u8* carryover = NULL;
 
         if (rawBuf == NULL) {
-            func_800079A8("", NULL, 0, NULL);
+            __assert("", NULL, 0, NULL);
         }
 
         tmpBuf = new u8[this->unk48 + 2];
         if (tmpBuf == NULL) {
-            func_800079A8("", NULL, 0, NULL);
+            __assert("", NULL, 0, NULL);
         }
 
         s32 scanSize = this->pixelFormat.bitDepth;
@@ -741,7 +741,7 @@ void GolBmpFile::vfunc7(TiledSurface* dstSurface, s32 flipFlag, u8* transColor) 
                                 tile->vfunc3();
                             }
                         }
-                        func_800079A8("", NULL, 0, NULL);
+                        __assert("", NULL, 0, NULL);
                     }
                     fileOff += 4;
                     carryLen = rawBuf[0] + (rawBuf[1] << 8);
@@ -756,9 +756,9 @@ void GolBmpFile::vfunc7(TiledSurface* dstSurface, s32 flipFlag, u8* transColor) 
                                     tile->vfunc3();
                                 }
                             }
-                            func_800079A8("", NULL, 0, NULL);
+                            __assert("", NULL, 0, NULL);
                         }
-                        func_80046AE0(carryover, rawBuf);
+                        lzss_decompress(carryover, rawBuf);
                     } else {
                         if (this->file.readAt(fileOff, rawBuf, carryLen, readOutPtr) != 0) {
                             for (r = 0; r < dstSurface->rowCount; r++) {
@@ -767,7 +767,7 @@ void GolBmpFile::vfunc7(TiledSurface* dstSurface, s32 flipFlag, u8* transColor) 
                                     tile->vfunc3();
                                 }
                             }
-                            func_800079A8("", NULL, 0, NULL);
+                            __assert("", NULL, 0, NULL);
                         }
                     }
 
@@ -870,7 +870,7 @@ void GolBmpFile::vfunc3(const char* filename) {
         u32 totalLen = nameLen + extLen + 1;
         char* buf = (totalLen <= 0x40) ? this->pathBuf : new char[totalLen];
         if (buf == NULL) {
-            func_800079A8("", NULL, 0, NULL);
+            __assert("", NULL, 0, NULL);
         }
         strcpy(buf, filename);
         strcat(buf, D_8006F610);

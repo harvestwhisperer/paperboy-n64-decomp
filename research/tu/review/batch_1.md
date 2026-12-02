@@ -128,7 +128,7 @@ How to read the evidence:
 
 - **Purpose:** vector/matrix maths.
   - Matrix multiplies, normalisation with `sqrtf`, rotation from angles with `sinf`/`cosf`.
-  - func_8000FC48 is called from about 30 TUs.
+  - vec3_normalize is called from about 30 TUs.
   - The float constants are in exact function order. The acos table D_8006C5F0 starts at π.
 - **Rejected:**
   - DD20, E130: sections silent, same module.

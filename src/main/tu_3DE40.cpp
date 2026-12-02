@@ -18,20 +18,20 @@ extern "C" s32 func_8003D240(Unk_80003E38* self, s32 arg1) {  // differs: unveri
         self->vfunc2();
     }
     if (io->RomFile::open("genmidi.ptr", 2, 0)) {
-        func_800079A8(D_80003D9C, 0, 0, 0);
+        __assert(D_80003D9C, 0, 0, 0);
     }
     func_8004B3BC(D_80074114);
     self->ptrbank = new u8[io->fileSize];
     func_8004B390();
     if (self->ptrbank == NULL) {
-        func_800079A8(D_80003D9C, 0, 0, 0);
+        __assert(D_80003D9C, 0, 0, 0);
     }
     if (io->RomFile::readAt(0, self->ptrbank, io->fileSize, &sp48)) {
-        func_800079A8(D_80003D9C, 0, 0, 0);
+        __assert(D_80003D9C, 0, 0, 0);
     }
     io->RomFile::close();
     if (io->RomFile::open("genmidi.wbk", 2, 0)) {
-        func_800079A8(D_80003D9C, 0, 0, 0);
+        __assert(D_80003D9C, 0, 0, 0);
     }
     self->wbk = (u8*)func_80048D60(io);
     io->RomFile::close();
@@ -40,7 +40,7 @@ extern "C" s32 func_8003D240(Unk_80003E38* self, s32 arg1) {  // differs: unveri
     self->heap = new u8[size];
     func_8004B390();
     if (self->heap == NULL) {
-        func_800079A8(D_80003D9C, 0, 0, 0);
+        __assert(D_80003D9C, 0, 0, 0);
     }
     memset(self->heap, 0, size);
     self->config.control_flag = 0;
@@ -207,7 +207,7 @@ Unk_8003C700* Unk_80003E38::vfunc9() {
     node = new Unk_8003C700();
     func_8004B390();
     if (node == NULL) {
-        func_800079A8(D_80003D9C, 0, 0, 0);
+        __assert(D_80003D9C, 0, 0, 0);
     }
     return node;
 }
@@ -220,7 +220,7 @@ Unk_80004100* Unk_80003E38::vfunc7() {
     node = new Unk_80004100();
     func_8004B390();
     if (node == NULL) {
-        func_800079A8(D_80003D9C, 0, 0, 0);
+        __assert(D_80003D9C, 0, 0, 0);
     }
     node->owner = this;
     node->next = this->unk6C;
@@ -261,7 +261,7 @@ Unk_80003EC0* Unk_80003E38::vfunc5() {
     node = new Unk_80003EC0();
     func_8004B390();
     if (node == NULL) {
-        func_800079A8(D_80003D9C, 0, 0, 0);
+        __assert(D_80003D9C, 0, 0, 0);
     }
     node->owner = this;
     node->next = this->unk68;

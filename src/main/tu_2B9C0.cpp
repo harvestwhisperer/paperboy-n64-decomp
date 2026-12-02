@@ -44,7 +44,7 @@ void GolTransform::vfunc6(f32* quat) {
     mat[6] = this->unk30;
     mat[7] = this->unk34;
     mat[8] = this->unk38;
-    func_8000E130((f32(*)[3])mat, quat);
+    mat3_to_quat((f32(*)[3])mat, quat);
 }
 
 void GolTransform::vfunc18(f32* vec) {
@@ -167,12 +167,12 @@ inline void GolTransform::vfunc10(f32* a, f32* b) {
     f32 Z[3];
     f32 Y[3];
     f32 X[3];
-    func_8000FC48((Vec3f*)a, (Vec3f*)X);
+    vec3_normalize((Vec3f*)a, (Vec3f*)X);
     f32 dot = b[0] * X[0] + b[1] * X[1] + b[2] * X[2];
     Y[0] = b[0] - dot * X[0];
     Y[1] = b[1] - dot * X[1];
     Y[2] = b[2] - dot * X[2];
-    func_8000FC48((Vec3f*)Y, (Vec3f*)Y);
+    vec3_normalize((Vec3f*)Y, (Vec3f*)Y);
     Z[0] = Y[1] * X[2] - Y[2] * X[1];
     f32* Zp = Z;
     Zp[1] = Y[2] * X[0] - Y[0] * X[2];
@@ -192,13 +192,13 @@ inline void GolTransform::vfunc11(f32* a, f32* b) {
     f32 X[3];
     f32 Z[3];
     f32 Y[3];
-    func_8000FC48((Vec3f*)a, (Vec3f*)X);
+    vec3_normalize((Vec3f*)a, (Vec3f*)X);
     f32* Xp = X;
     f32 dot = b[0] * X[0] + b[1] * Xp[1] + b[2] * Xp[2];
     Y[0] = b[0] - dot * X[0];
     Y[1] = b[1] - dot * X[1];
     Y[2] = b[2] - dot * X[2];
-    func_8000FC48((Vec3f*)Y, (Vec3f*)Y);
+    vec3_normalize((Vec3f*)Y, (Vec3f*)Y);
     Z[0] = Y[1] * Xp[2] - Y[2] * Xp[1];
     Z[1] = Y[2] * X[0] - Y[0] * Xp[2];
     Z[2] = Y[0] * Xp[1] - Y[1] * X[0];
@@ -253,7 +253,7 @@ inline void GolTransform::vfunc5(f32* src, f32* dst) {
 }
 
 inline void GolTransform::func_8002B3B0(GolTransform* parent) {
-    func_8000D6C0((f32(*)[4])&this->unk10, (f32(*)[4])&parent->unk50, (f32(*)[4])&this->unk50);
+    mat4_mul((f32(*)[4])&this->unk10, (f32(*)[4])&parent->unk50, (f32(*)[4])&this->unk50);
     for (GolTransformBase* child = this->child; child != NULL; child = child->next) {
         ((GolTransform*)child)->func_8002B3B0(this);
     }

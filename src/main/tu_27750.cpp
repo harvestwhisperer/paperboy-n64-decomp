@@ -88,7 +88,7 @@ void GolTexturePalette::func_80026DA0(GolSurfaceFormat* pf) {
     data = new ColorRGBA[count];
     func_8004B390();
     if (data == NULL) {
-        func_800079A8("", 0, 0, 0);
+        __assert("", 0, 0, 0);
     }
     for (u32 i = 0; i < count; i++) {
         data[i].r = 0;

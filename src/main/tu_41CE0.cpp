@@ -172,7 +172,7 @@ s32 InputDevice::func_80041580(s32 axis1, s32 axis2) {
             return 1;
         return 5;
     }
-    f32 angle = func_8000F424(y / x);
+    f32 angle = atanf(y / x);
     if (x < 0.0f) {
         angle = angle + 3.14159265f;
     }

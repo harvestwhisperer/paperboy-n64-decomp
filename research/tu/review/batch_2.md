@@ -251,7 +251,7 @@ decision depended on. Read-only; nothing but this file was written.
 - **Cut at `func_80041D40` (proven):** verdict `open+`. AA's .rodata ends at `D_800045DC` and
   BB's vtable `_vt.12InputManager` is aligned; `D_80076180` is used only by AA. `func_80041D40` and
   `func_80041E1C` use exactly BB's layout. The TU has two separate inline tails. The cut must lie
-  after `func_80041D00` (AA's field) and before `func_80041F3C`, and `func_80041D40` is the only
+  after `func_80041D00` (AA's field) and before `findOrDefault__12InputManagerl`, and `func_80041D40` is the only
   aligned start in that range.
 - Rejected: `func_80041270`, `disable__11InputDevice` and `func_80041580` belong to AA, sharing its
   vtable and helpers. The other `open+` starts from `func_80041C00` to `func_80041D00` are

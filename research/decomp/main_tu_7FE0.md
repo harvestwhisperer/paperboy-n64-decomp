@@ -6,7 +6,7 @@
   the main heap pool `D_800768F0` into the game's heaps (sizes from the frame buffer
   dimensions `D_8006AAF0..F8`) and hands each id to its subsystem; the static
   constructor/destructor of the global `GameContext` `D_8006A480`; the fatal-error handler
-  `func_800078DC` (error code → message) and the assertion handler `func_800079A8`, both
+  `func_800078DC` (error code → message) and the assertion handler `__assert`, both
   `sprintf` into `D_80079360` and `break 7`; `func_800079F4` is the game's main
   (setup, create, run, destroy). `GameContext` (paperboy-n64's name, behaviour) creates the
   app (`Unk_80000B78`) with the title `Paperboy`, sets the display mode, starts the audio
@@ -36,7 +36,7 @@
 | `func_80007898` | static constructor of `D_8006A480` | asm |
 | `func_800078B8` | static destructor of `D_8006A480` | asm |
 | `func_800078DC` | fatal error handler | NON_MATCHING tier 1 (code matches; linker padding) |
-| `func_800079A8` | assertion handler | matching |
+| `__assert` | assertion handler | matching |
 | `func_800079F4` | main | matching |
 | `func_80007A60` | load seg2, set heaps, run the game | matching |
 | `func_80007CB8` | run seg2's static destructors | matching |
@@ -54,11 +54,11 @@
   functions and before its deferred inline bodies. `func_80007898`/`func_800078B8` in the
   middle of this TU, and the 8 bytes of padding after `func_800078DC`'s jump table that bring
   `"game.jam"` (0x800005C0) to a 16-byte boundary, point to cuts before `func_80007660`
-  (already suspected) and before `func_80007A60`, with `func_800078DC`/`func_800079A8`/
+  (already suspected) and before `func_80007A60`, with `func_800078DC`/`__assert`/
   `func_800079F4` as inline bodies of the middle TU (their string order then needs no trick).
 - `"game.jam"` is unreferenced: a string of an inline body never emitted.
 
 ## Reported to the coordinator
-- Renames: `func_800079A8 -> __assert` (tentative: paperboy-n64, behaviour: formats
+- Renames: `__assert -> __assert` (tentative: paperboy-n64, behaviour: formats
   msg/file/line and breaks).
-- TU cuts above; `func_800079A8`, `func_800079F4` split out of `func_800078DC` (new rows).
+- TU cuts above; `__assert`, `func_800079F4` split out of `func_800078DC` (new rows).

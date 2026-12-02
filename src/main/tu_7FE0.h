@@ -32,7 +32,7 @@ void func_800073E0(u8* src, s8* dest, s32 len);
 void func_8000752C(u8* src, s8* dest, s32 len);
 void func_80007660(void);
 void func_800078DC(s32 errCode, const char* file, s32 line, const char* prettyMsg);
-void func_800079A8(const char* msg, const char* file, s32 line, const char* prettyMsg);
+void __assert(const char* msg, const char* file, s32 line, const char* prettyMsg);
 s32 func_800079F4(s32 argc, u8** argv);
 void func_80007CB8(void);
 void func_80007D14(void);

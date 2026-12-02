@@ -15,7 +15,7 @@ void Unk_80003978::vfunc14(PotorooTruffle* adj) {
         unk14 = new u8[unk0 * 4];
         func_8004B390();
         if (unk14 == NULL) {
-            func_800079A8("", NULL, 0, NULL);
+            __assert("", NULL, 0, NULL);
         }
         vertex = unkC;
         color = unk14;

@@ -172,7 +172,7 @@ class Unk_80002918 : public GolDisplaySurface {
     virtual void vfunc14(void* buf, u16 w, u16 h, u32 bpp) asm("func_8002BF3C");
     virtual void vfunc15() asm("func_8002BED8");
 
-    void func_8002BD80() asm("__12Unk_8002BD80");
+    void __12Unk_8002BD80() asm("__12Unk_8002BD80");
     void func_8002BDA0(u32 color) asm("func_8002BDA0");
 };
 

@@ -6,7 +6,7 @@
   (": Duplicate name encountered") or a full table, `findByName`, `findByValue`.
 - Data owned: `.rodata` `D_80001E50` ("", kept as `INCLUDE_RODATA`: see below), the literal
   ": Duplicate name encountered" (`D_80001E54`), `_vt.12GolNameTable` (3 virtuals: destructor,
-  `func_80024DD4` alloc, `func_80024D9C` free); then junk (`pad/main_80001E98`, a stale vtable
+  `init__12GolNameTableUl` alloc, `func_80024D9C` free); then junk (`pad/main_80001E98`, a stale vtable
   entry that the headers had taken for a fourth virtual). `.data` `D_80070B30`: the heap id for
   the allocation (`-1`), set by `func_80024C10`.
 - Types: `GolNameTable`, `BandicootEntry` in `include/types/gol_name_table.h`.
@@ -19,7 +19,7 @@
 | `func_80024C10` | static: set the heap id | matching | |
 | `findByValue__12GolNameTablePvPc` / `findByName__12GolNameTablePCc` | lookups | matching | |
 | `func_80024D9C` | `vfunc3`: free the entries | matching | |
-| `func_80024DD4` | `vfunc2(size)`: allocate and clear `size` entries | NON_MATCHING tier 1 (same code; see below) | `init__12GolNameTableUl` (tentative, behaviour) |
+| `init__12GolNameTableUl` | `vfunc2(size)`: allocate and clear `size` entries | NON_MATCHING tier 1 (same code; see below) | `init__12GolNameTableUl` (tentative, behaviour) |
 | `_._12GolNameTable`, `__12GolNameTable`, `hasEntries`, `hash` | inline bodies emitted after the vtable | matching | |
 
 ## Open questions
@@ -30,4 +30,4 @@
   lets it compile here as paperboy-n64 wrote it (and "" become a literal).
 
 ## Reported to the coordinator
-- Renames: `func_80024DD4 -> init__12GolNameTableUl` (tentative, behaviour), or any real name.
+- Renames: `init__12GolNameTableUl -> init__12GolNameTableUl` (tentative, behaviour), or any real name.

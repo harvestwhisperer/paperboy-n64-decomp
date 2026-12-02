@@ -50,9 +50,9 @@ struct N64ControllerSystem : public InputManager {
     s32 pfsIsPlug(u8* bitpattern);
     s32 isAbsolute(s32 i);
     s32 isJoyport(s32 i);
-    void startThread() asm("func_80047C28");
-    void refresh() asm("func_80047CF4");
-    void setSched(OSSched* s) asm("func_80047EC8");
+    void startThread();
+    void refresh();
+    void setSched(OSSched* s);
 };
 
 /* Argument blocks the controller thread reads from `msgArgs` for each Controller Pak / Rumble

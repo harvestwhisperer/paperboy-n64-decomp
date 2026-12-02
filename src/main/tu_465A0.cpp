@@ -49,7 +49,7 @@ s32 GolStringTable::load(const char* filename) {
     offset = 4;
 
     if (indices == NULL || data == NULL) {
-        func_800079A8("", 0, 0, 0);
+        __assert("", 0, 0, 0);
     }
 
     if (file.readAt(offset, indices, count * 2, &bytesRead)) {

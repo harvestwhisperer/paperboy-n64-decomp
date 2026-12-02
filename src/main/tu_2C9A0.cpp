@@ -86,7 +86,7 @@ void Unk_80002918::vfunc14(void* buf, u16 w, u16 h, u32 bpp) {
     this->unk18 = new u8[size];
     func_8004B390();
     if (!this->unk18) {
-        func_800079A8("", 0, 0, 0);
+        __assert("", 0, 0, 0);
     }
     memset(this->unk18, 0, size);
     if (ctx->unkD03C != 0) {
@@ -98,7 +98,7 @@ void Unk_80002918::vfunc14(void* buf, u16 w, u16 h, u32 bpp) {
     this->unk38 = new u8[size];
     func_8004B390();
     if (!this->unk38) {
-        func_800079A8("", 0, 0, 0);
+        __assert("", 0, 0, 0);
     }
 }
 

@@ -40,7 +40,7 @@ void GolImgFile::func_8001B230(GolPaletteBase* dstPalette, u8* transColor) {
         if (this->unkC == NULL) {
             this->unkC = new ColorRGBA[this->unk8];
             if (this->unkC == NULL) {
-                func_800079A8(D_80001628, NULL, 0, NULL);
+                __assert(D_80001628, NULL, 0, NULL);
             }
         }
         u32 first = dstPalette->vfunc6();
@@ -139,7 +139,7 @@ void GolImgFile::func_8001B794(GolSurfaceFormat* dstPf, u8* transColor) {
                 this->unk6C = 0xFF;
                 break;
             default:
-                func_800079A8(D_80001628, NULL, 0, NULL);
+                __assert(D_80001628, NULL, 0, NULL);
                 break;
         }
         GolSurfaceFormat* srcPf = &this->pixelFormat;
@@ -274,7 +274,7 @@ void GolImgFile::func_8001BAE0(u8* src, u8* dst, GolSurfaceFormat* dstPf) {
         }
     } else {
         if (srcPf->unk10 != 0 || dstPf->paletteMask != 0) {
-            func_800079A8(D_80001628, NULL, 0, NULL);
+            __assert(D_80001628, NULL, 0, NULL);
         } else {
             switch ((u32)dstPf->bitDepth) {
                 case 8:
@@ -1275,7 +1275,7 @@ INCLUDE_ASM("src/main/tu_1BE30", func_8001DCFC);
 
 void GolImgFile::func_8001DD90(u8* src, u8* dst, u32 dstWidth, u32 dstHeight, s32 dstStride, GolSurfaceFormat* dstPf, s32 unused, u8* transColor) {
     if ((this->unk44 >> 1) != dstHeight || (this->unk40 >> 1) != dstWidth) {
-        func_800079A8(D_80001628, NULL, 0, NULL);
+        __assert(D_80001628, NULL, 0, NULL);
     }
     func_8001B794(dstPf, transColor);
     u32 halfHeight = this->unk44 >> 1;
@@ -1303,7 +1303,7 @@ void GolImgFile::func_8001DEC0(u8* src, u8* dst, u32 dstWidth, u32 dstHeight, s3
         scaleX = dstWidth / this->unk40;
     }
     if (dstHeight < this->unk44 || dstWidth < this->unk40) {
-        func_800079A8(D_80001628, NULL, 0, NULL);
+        __assert(D_80001628, NULL, 0, NULL);
     }
     func_8001B794(dstPf, transColor);
     if (dstPf->paletteMask != 0 && palette != NULL) {
@@ -1547,7 +1547,7 @@ void GolImgFile::vfunc3(const char* filename) {
         strcpy(buf, GolStream::errorMessage(err));
         strcat(buf, D_80001620);
         strcat(buf, filename);
-        func_800079A8(D_80001628, NULL, 0, NULL);
+        __assert(D_80001628, NULL, 0, NULL);
     }
     GolSurfaceFormat* pf = &pixelFormat;
     pf->maskRed = 0;

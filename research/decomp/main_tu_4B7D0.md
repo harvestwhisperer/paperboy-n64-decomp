@@ -29,12 +29,12 @@
 
 ## Open questions
 - `alloc` and `bind` call the assert handler at 0x800079A8 (paperboy-n64 `__assert`), which has
-  no atlas row: splat labels it `func_800079A8` in us and `func_pal_800079A8` in pal (an alternate
+  no atlas row: splat labels it `__assert` in us and `func_pal_800079A8` in pal (an alternate
   entry inside `func_800078DC`, tu_7FE0). paperboy-n64's C for both matches (`compare_func`, us),
-  calling it as `func_800079A8("", 0, 0, 0)`; they go in, and `D_80005410` becomes a `literal`
+  calling it as `__assert("", 0, 0, 0)`; they go in, and `D_80005410` becomes a `literal`
   (with `RODATA_JUNK("0x00, 0x00, 0x00")` after it and an `obj_fit` pad for the other 12 bytes),
   once the row exists.
 
 ## Reported to the coordinator
-- Atlas row needed: `func_800079A8` (us/pal 800079A8, tu_7FE0), proposed name `__assert`
+- Atlas row needed: `__assert` (us/pal 800079A8, tu_7FE0), proposed name `__assert`
   (tentative: paperboy-n64; prints "%s,\nfile %s, line %d, (%s)" and breaks).

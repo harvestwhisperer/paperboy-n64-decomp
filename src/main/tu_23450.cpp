@@ -22,13 +22,13 @@ void GolModelBase::vfunc8(GolRenderDevice* ctx, const char* path, GolFileParser*
     if (file != NULL) {
         file = new GolBinParser();
         if (file == NULL) {
-            func_800079A8("", NULL, 0, NULL);
+            __assert("", NULL, 0, NULL);
         }
         file->setExtension(".gdb");
     } else {
         file = new Unk_80001BF8();
         if (file == NULL) {
-            func_800079A8("", NULL, 0, NULL);
+            __assert("", NULL, 0, NULL);
         }
     }
 
@@ -132,7 +132,7 @@ void GolModelBase::vfunc1(GolFileParser* file) {
     func_8004B390();
 
     if (this->unk20 == NULL) {
-        func_800079A8("", NULL, 0, NULL);
+        __assert("", NULL, 0, NULL);
     }
     dirty = 0;
     refDepth = dirty;
@@ -249,7 +249,7 @@ void func_80023000(GolModelBase* self) {
     func_8004B390();
 
     if (self->unk18 == NULL) {
-        func_800079A8("", NULL, 0, NULL);
+        __assert("", NULL, 0, NULL);
     }
 
     cmdIdx = 0;
@@ -302,7 +302,7 @@ void func_80023000(GolModelBase* self) {
                     normal.y = ny;
                     normal.z = nz;
 
-                    func_8000FC48(&normal, &normal);
+                    vec3_normalize(&normal, &normal);
 
                     PlatypusPlane* plane = &self->unk18[faceIdx];
                     plane->normal.x = normal.x;
@@ -476,7 +476,7 @@ void GolModelBase::vfunc3(GolFileParser* file) {
     this->unkC = p;
     func_8004B390();
     if (this->unk10 == NULL) {
-        func_800079A8("", NULL, 0, NULL);
+        __assert("", NULL, 0, NULL);
     }
     this->unk10->vfunc2(file);
 }
@@ -511,7 +511,7 @@ void GolModelBase::vfunc2(GolFileParser* file) {
     this->unk14 = new GdbModelIndexArray();
     func_8004B390();
     if (this->unk14 == NULL) {
-        func_800079A8("", NULL, 0, NULL);
+        __assert("", NULL, 0, NULL);
     }
     this->unk14->vfunc2(file);
 }
@@ -523,11 +523,11 @@ void func_800239C0(GolModelBase* self, s32 faceCount, u32 commandCount) {
     self->unk20 = new u32[self->unk1C];
     func_8004B390();
     if (self->unk14 == NULL) {
-        func_800079A8("", NULL, 0, NULL);
+        __assert("", NULL, 0, NULL);
     }
     self->unk14->func_8002851C(faceCount);
     if (self->unk20 == NULL) {
-        func_800079A8("", NULL, 0, NULL);
+        __assert("", NULL, 0, NULL);
     }
     self->unk20[0] = 0x60000000;
 }

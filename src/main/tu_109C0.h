@@ -10,7 +10,7 @@ extern "C" {
 typedef void (*InitFunc)(void);
 void func_8000FDC0(void);
 void __pure_virtual(void);
-void func_8000FE84(void);
+void boot(void);
 void func_8000FEEC(void* arg);
 void func_80010000(void);
 void func_8001005C(void);

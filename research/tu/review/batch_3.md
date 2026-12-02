@@ -45,20 +45,20 @@ manager. Class B has vtable `_vt.12SaveGameFile`: a ROM stream with a heap buffe
   Rejected `getState__12Unk_800048D0` and `setMode19__12Unk_800048D0` (`open+`): inside A's trailing setter run.
 
 ### src/main/tu_465A0
-Purpose: a file-opening class (vtable `_vt.14GolStringTable`; `func_800459A0` builds a stream through
-`__7RomFile`/`_._7RomFile`) and its stream subclass (vtable `_vt.12Unk_800049F0`, dtor `_._12Unk_800049F0` at
+Purpose: a file-opening class (vtable `_vt.14GolStringTable`; `load__14GolStringTablePCc` builds a stream through
+`__7RomFile`/`_._7RomFile`) and its stream subclass (vtable `D_800049F0`, dtor `func_80045F18` at
 the end).
-- Rejected `func_80045ED0` (`open`): `func_80045EE8` on the right is the only caller of
-  `func_80045C18` on the left. `D_80076630` is shared by `func_800459A0`, `init__14GolStringTable` and
-  `func_80045ED0`. One object.
+- Rejected `setHeapId__14GolStringTablel` (`open`): `findIndirect__14GolStringTablePPUs` on the right is the only caller of
+  `find__14GolStringTablePUs` on the left. `D_80076630` is shared by `load__14GolStringTablePCc`, `init__14GolStringTable` and
+  `setHeapId__14GolStringTablel`. One object.
 
 ### src/main/tu_46B40
 Purpose: the typed value reader. `readFloat__13GolFileParser`, `readInt__13GolFileParser` and `expectToken__13GolFileParserl` read
 fixed-point values (scales 1/4096, 1/32, 1/127) through jump tables. Fan-in is very wide. It has
 vtable `_vt.13GolFileParser`, whose dtor `close__13GolFileParser` sits in about 20 derived vtables, plus ".txt" and
 sprintf file-name helpers.
-- Rejected `func_800469A0`, `func_800469D0` and `func_80046AA0` (`open`): all inside the trailing
-  class-body run (`func_80046994`..`func_80046ABC`). `func_80046A4C`..`func_80046ABC` are called only
+- Rejected `getFloat__13GolFileParser`, `getPath__13GolFileParser` and `expectOpenBracket__13GolFileParser` (`open`): all inside the trailing
+  class-body run (`getInt__13GolFileParser`..`readToken__13GolFileParserl`). `expectCloseBrace__13GolFileParser`..`readToken__13GolFileParserl` are called only
   by `expectToken__13GolFileParserl`. One object.
 
 ### src/main/tu_477C0
@@ -364,7 +364,7 @@ src/seg2/tu_96EA0	func_800CEC50	proven	open+; string-record subclass D_800B4960 
 ## purpose
 ```
 src/main/tu_462D0	two classes: status base (vtable _vt.12Unk_800048D0) and buffered ROM-stream subclass (_vt.12SaveGameFile)
-src/main/tu_465A0	file-opening class (vtable _vt.14GolStringTable) with a stream subclass (_vt.12Unk_800049F0)
+src/main/tu_465A0	file-opening class (vtable _vt.14GolStringTable) with a stream subclass (D_800049F0)
 src/main/tu_46B40	typed value reader (fixed-point reads, jump tables; vtable _vt.13GolFileParser) and .txt name helpers
 src/main/tu_477C0	controller / Controller Pak / rumble service thread with message-queue request wrappers
 src/main/tu_49630	PI-DMA ROM stream base (_vt.7RomFile), Controller Pak stream (_vt.12Unk_80005020), MI pak class (_vt.12Unk_800050C0)

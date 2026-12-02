@@ -20,7 +20,7 @@ Addresses are `us` unless noted; `pal` in brackets where it differs. The splat c
 
 IPL3 copies ROM 0x1000–0x101000 to 0x80000400 and jumps to `entrypoint`. The stub sets `$sp` to
 `D_8006F5F8` (a stack inside main's `.data`), zeroes main's `.bss` (`main_BSS_START` –
-`main_BSS_END`), runs a second clear loop over an empty range, and calls `func_8000FE84`
+`main_BSS_END`), runs a second clear loop over an empty range, and calls `boot`
 [0x8000FE94]. The 1 MB IPL3 copy also brings in the start of seg2's ROM, which the `.bss` clear
 then overwrites; seg2 and seg3 are loaded by code:
 

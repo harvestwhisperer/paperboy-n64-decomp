@@ -16,7 +16,7 @@ void GdbModelIndexArray::vfunc2(GolFileParser* parser) {
     this->unk8 = new GdbModelIndexArray::Indices[this->unk0];
     func_8004B390();
     if (this->unk8 == NULL) {
-        func_800079A8("", 0, 0, 0);
+        __assert("", 0, 0, 0);
     }
     memset(this->unk8, 0, this->unk0 * sizeof(GdbModelIndexArray::Indices));
     for (u32 i = 0; i < this->unk0; i++) {
@@ -50,7 +50,7 @@ void GdbModelIndexArray::func_8002851C(s32 count) {
     this->unk8 = new GdbModelIndexArray::Indices[count];
     func_8004B390();
     if (this->unk8 == NULL) {
-        func_800079A8("", 0, 0, 0);
+        __assert("", 0, 0, 0);
     }
     memset(this->unk8, 0, this->unk0 * sizeof(GdbModelIndexArray::Indices));
 }

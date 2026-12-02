@@ -497,7 +497,7 @@ us_vram	name	section	tu	basis	referenced_by
 80004920	_vt.12SaveGameFile	rodata	src/main/tu_463C0	ref	src/main/tu_463C0
 800049C0	D_800049C0	rodata	src/main/tu_465A0	ref	src/main/tu_465A0
 800049C8	_vt.14GolStringTable	rodata	src/main/tu_465A0	ref	src/main/tu_465A0
-800049F0	_vt.12Unk_800049F0	rodata	src/main/tu_465A0	ref	src/main/tu_465A0
+800049F0	D_800049F0	rodata	src/main/tu_465A0	ref	src/main/tu_465A0
 80004A80	D_80004A80	rodata	src/main/tu_46B40	edge	
 80004C10	D_80004C10	rodata	src/main/tu_46B40	ref	src/main/tu_46B40
 80004C14	D_80004C14	rodata	src/main/tu_46B40	ref	src/main/tu_46B40

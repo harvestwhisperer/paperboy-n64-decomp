@@ -220,7 +220,7 @@ void func_800078DC(s32 errCode, const char* file, s32 line, const char* prettyMs
 INCLUDE_ASM("src/main/tu_7FE0", func_800078DC);
 #endif
 
-void func_800079A8(const char* msg, const char* file, s32 line, const char* prettyMsg) {
+void __assert(const char* msg, const char* file, s32 line, const char* prettyMsg) {
     const char* p = prettyMsg;
     if (p == NULL) {
         p = D_800004A0;

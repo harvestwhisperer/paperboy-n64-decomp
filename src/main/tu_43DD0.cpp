@@ -476,7 +476,7 @@ void GolStream::buildPath(const char* dir, const char* filename) {
     D_80076508[0] = '\0';
     u32 nameLen = strlen(filename);
     if (nameLen >= 256) {
-        func_800079A8("", 0, 0, 0);
+        __assert("", 0, 0, 0);
     }
     u32 dirLen = 0;
     s32 isAbsolute = 0;
@@ -488,7 +488,7 @@ void GolStream::buildPath(const char* dir, const char* filename) {
     } else if (dir) {
         dirLen = strlen(dir);
         if (dirLen + nameLen + 1 >= 256) {
-            func_800079A8("", 0, 0, 0);
+            __assert("", 0, 0, 0);
         }
         strcpy(D_80076508, dir);
         if (D_80076508[dirLen - 1] != '\\') {
@@ -514,7 +514,7 @@ void GolStream::buildPath(const char* dir, const char* filename) {
             strcat(D_80076508, filename);
         } else {
             if (strlen(cwd) + dirLen + nameLen + 1 >= 256) {
-                func_800079A8("", 0, 0, 0);
+                __assert("", 0, 0, 0);
             }
             if (cwd[0] == '\\') {
                 cwd++;
@@ -695,7 +695,7 @@ void GolStream::addSearchPath(const char* path) {
     D_80076608[D_80076400] = new char[strlen(path) + 1];
     func_8004B390();
     if (D_80076608[D_80076400] == NULL) {
-        func_800079A8("", 0, 0, 0);
+        __assert("", 0, 0, 0);
     }
     strcpy(D_80076608[D_80076400], path);
     D_80076400++;

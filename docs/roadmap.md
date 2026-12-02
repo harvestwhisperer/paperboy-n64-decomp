@@ -215,8 +215,54 @@ Open from phase 6:
   from the main checkout), `make check-nm` (compiles `NON_MATCHING` drafts),
   `docs/nonmatching.md` and `research/nonmatching/tiers.csv`, TU notes template
   (`research/decomp/README.md`); `atlas.py lint` fails on stale generated symbol files
-- [ ] Pass 1: port paperboy-n64's ~1,200 matched functions (7 workers,
-  `research/decomp/pass1.md`)
+- [x] Pass 1: paperboy-n64's matched C++ ported (7 workers, `research/decomp/pass1.md`): 76 game TUs and libc,
+  1,350 functions matching (libc included), 14 `NON_MATCHING` drafts (tiers 1–3), with notes per TU
+  (`research/decomp/`). Game code: 1,398 / 5,536 functions matched (25.3%), 18.4% of code bytes;
+  61 game TUs fully matched. Merged with 42 renames (`__assert`, math helpers, GolStringTable /
+  GolFileParser / controller methods, all `tentative`); compiler findings in `docs/compiler.md`;
+  `compare_func` defaults to sn281; `sect_split` takes every section of a TU with no stubs left
+  from its object (its C defines its data)
+
+  | Worker | TUs | Matched | Drafts | Still asm |
+  |---|---|---|---|---|
+  | W1 streams, files | 12 | 145 | 2 | 0 |
+  | W2 input, heap, libc | 8 | 186 | 2 | 17 |
+  | W3 render, surfaces | 10 | 234 | 2 | 0 |
+  | W4 images, textures, fonts | 10 | 188 | 4 | 16 |
+  | W5 camera, entities | 10 | 197 | 0 | 22 |
+  | W6 models, geometry | 9 | 194 | 0 | 0 |
+  | W7 app, game, audio | 18 | 206 | 4 | 99 |
+
+  Open from pass 1:
+  - [ ] TU cuts: `tu_7FE0`'s static init/fini (`func_80007898`, `func_800078B8`) sit mid-TU and
+    `"game.jam"` is 16-aligned, so cuts before `func_80007660` and `func_80007A60` (then
+    `func_800078DC`, `__assert`, `func_800079F4` are inline bodies of the middle TU);
+    `tu_D730`'s `func_8000CB30`/`func_8000CB60` (global ctor/dtor of `D_80079460`) probably end
+    `tu_D2C0`
+  - [ ] `pad/main_80070B94`: 0x200C zero bytes cut by hand after `tu_29ED0`'s `.data`, probably
+    an unreferenced 0x2000-byte object of `tu_29ED0`, `tu_2A4A0` or `tu_2A500`
+  - [ ] `D_8006F628` (`tu_18120` `.data`) points at the charset string in `tu_17910`'s `.rodata`:
+    check the owners
+  - [ ] Reported class changes: `SceneRenderer` is `GolRenderDevice` (`GolWorldEntity::vfunc8`,
+    `GolBillboard`); `GolRenderDevice::vfunc35/41/43` take the entity; `GolWorldEntity::vfunc6`
+    takes a `FrustumData*`; `Unk_80003278` embeds an `Unk_800025D0` at +8 (and
+    `Unk_80000B78::inner`/`subA8` are probably one member); `Unk_80003BF8::vfunc1(s32)` and
+    `vfunc8(Unk_80004100*)` (then `func_8003D240`, `func_8003D99C`); `GolApp::unk70` is an
+    `Unk_800025D0`/`GolCommonDrawState`; `GolStream::setCurrentDir`'s inline body belongs in
+    `gol_stream.h` (now in `tu_9E10` and `tu_7FE0`); `Unk_80002918` carries
+    `Unk_8002BD80`'s constructor label; `Unk_80016840` is probably `GolDisplaySurface`
+  - [ ] `HeapPool::alloc`/`bind` (`tu_4B7D0`): paperboy-n64's C matches now that `__assert` has a
+    row (then `D_80005410` literal + `RODATA_JUNK`, `obj_fit --apply`)
+  - [ ] `GolNameTable::init` (`func_80024DD4`'s draft) and other inline placeholder methods need
+    real names before they can be emitted (an asm-labelled inline is never emitted)
+  - [ ] Names proposed, not applied: `func_80046E40` (controller thread entry), `func_800473B8`
+    (sets the per-read callback), `func_8004A00C` (a static qsort comparator)
+  - [ ] Headers named after paperboy-n64 nicknames (`otter.h`, ...) → `unk_<VRAM>.h`
+  - [ ] `osWritebackDCache`/`osInvalDCache` implicitly declared in `tu_2C6A0`/`tu_49630`: include
+    libultra's header in `extern "C"` (`include/ultra_gu.h` pattern)
+  - [ ] Tools: `gen_c --check` doesn't know implicit destructors; lint `EXTERN_FUNC` misfires on
+    `extern "C" void f() {` when the next statement ends in `);`; workers need their own
+    scratchpad subdirectory
 - [ ] m2c context for C++ (class bodies as C structs) before the first pass on code paperboy-n64
   did not write
 

@@ -1,15 +1,15 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800459A0	func_800459A0	632					3	0		start
-80045C18	func_80045C18	132	0	0	shared _vt.14GolStringTable	-	0	0		no
+800459A0	load__14GolStringTablePCc	632					3	0		start
+80045C18	find__14GolStringTablePUs	132	0	0	shared _vt.14GolStringTable	-	0	0		no
 80045C9C	getEntry__14GolStringTableUs	68	0	0	shared _vt.14GolStringTable	-	0	0		no
 80045CE0	copyTo__14GolStringTableP9GolStringUs	92	1	1	shared _vt.14GolStringTable	-	0	0		ro-no
-80045D3C	func_80045D3C	80	0	0	shared _vt.14GolStringTable	-	1	0		no
-80045D8C	func_80045D8C	96	0	0	shared _vt.14GolStringTable	-	1	0		no
+80045D3C	freeBuffers__14GolStringTable	80	0	0	shared _vt.14GolStringTable	-	1	0		no
+80045D8C	cleanup__14GolStringTable	96	0	0	shared _vt.14GolStringTable	-	1	0		no
 80045DEC	init__14GolStringTable	100	0	0	shared _vt.14GolStringTable	-	0	0		no
 80045E50	_._14GolStringTable	92	1	1	shared _vt.14GolStringTable	-	1	0		ro-no
 80045EAC	__14GolStringTable	36	0	0	shared _vt.14GolStringTable	-	1	0		no
-80045ED0	func_80045ED0	12	1	1	shared _vt.12Unk_800049F0	-	0	0		ro-no
-80045EDC	func_80045EDC	12	0	0	shared _vt.12Unk_800049F0	-	0	0		no
-80045EE8	func_80045EE8	36	0	0	shared _vt.12Unk_800049F0	-	0	0		no
-80045F0C	func_80045F0C	12	0	0	shared _vt.12Unk_800049F0	-	0	0		no
-80045F18	_._12Unk_800049F0		0	0	shared _vt.12Unk_800049F0	-	1	0		no
+80045ED0	setHeapId__14GolStringTablel	12	1	1	shared D_800049F0	-	0	0		ro-no
+80045EDC	getCount__14GolStringTable	12	0	0	shared D_800049F0	-	0	0		no
+80045EE8	findIndirect__14GolStringTablePPUs	36	0	0	shared D_800049F0	-	0	0		no
+80045F0C	isLoaded__14GolStringTable	12	0	0	shared D_800049F0	-	0	0		no
+80045F18	func_80045F18		0	0	shared D_800049F0	-	1	0		no

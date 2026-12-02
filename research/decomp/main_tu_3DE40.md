@@ -45,4 +45,4 @@
 ## Reported to the coordinator
 - `Unk_80003BF8::vfunc1`/`Unk_80003E38::vfunc1` take an `s32` channel count and return `s32`
   (`func_80009350` passes its argument through); `vfunc8` takes an `Unk_80004100*`.
-- `func_8003F9BC` is `_._12Unk_80004100` (slot 12 of `_vt.12Unk_80004100`, in-charge destructor).
+- `_._12Unk_80004100` is `_._12Unk_80004100` (slot 12 of `_vt.12Unk_80004100`, in-charge destructor).

@@ -48,7 +48,7 @@ boundary	section	label	tu	words	where
 80004630	rodata	_vt.12InputManager	src/main/tu_42940	00000000/6C506F77	end
 80004660	rodata	_vt.12Unk_80004630	src/main/tu_42D90	00000000/64205265	end
 800049C0	rodata	_vt.12SaveGameFile	src/main/tu_463C0	00000000/2029202A	end
-80004A80	rodata	_vt.12Unk_800049F0	src/main/tu_465A0	00000000/526F7461	end
+80004A80	rodata	D_800049F0	src/main/tu_465A0	00000000/526F7461	end
 80004E10	rodata	_vt.19N64ControllerSystem	src/main/tu_477C0	00000000/20267372	end
 80004F90	rodata	D_80004F80	src/main/tu_48AD0	80048B48/32202026	end
 80005020	rodata	_vt.7RomFile	src/main/tu_49630	00000000/6F6E7374	end

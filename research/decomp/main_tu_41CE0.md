@@ -32,6 +32,6 @@ All 54 match (us and pal); `func_80041D1C` is a free function (`extern "C"`, `tu
 | `func_80041C00` .. `func_80041D34` | accessors | matching |
 
 ## Proposed names
-- `func_8000F424` (tu_E2C0) → `atanf` (tentative: paperboy-n64; called on y/x for an angle).
+- `atanf` (tu_E2C0) → `atanf` (tentative: paperboy-n64; called on y/x for an angle).
 - `func_80042804` / `func_8004278C` (tu_42D90): the listener update calls; paperboy-n64 has no
   names.

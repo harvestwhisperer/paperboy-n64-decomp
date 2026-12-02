@@ -3,7 +3,7 @@
 ## Summary
 - Purpose: `GolBmpFile` (Lego Racers name, tentative), the `GolImgFile` for .bmp files: parses
   the header ('BM', or the game's own compact header whose first byte holds the depth), reads
-  the palette, decodes rows (optionally LZSS-compressed, `func_80046AE0`) into a surface, a
+  the palette, decodes rows (optionally LZSS-compressed, `lzss_decompress`) into a surface, a
   tiled surface or a buffer; appends ".bmp" to names without it (into `pathBuf` when it fits).
 - Data owned: `.rodata` the literals ".bmp" (`D_80000FE0`) and "" (`D_80000FE8`), a jump table,
   `_vt.10GolBmpFile`, then junk (`pad/main_800010B8`). `.data` `D_8006F610`: pointer to ".bmp"

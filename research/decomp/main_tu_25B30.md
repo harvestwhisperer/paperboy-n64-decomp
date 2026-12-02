@@ -14,7 +14,7 @@
 - Types: `include/types/render/gol_render_device.h`; added `Unk_80024F30`, `Unk_8002699C`,
   `Unk_80025E7C` with `_Inner`, `_Item`, `_Geom` (paperboy-n64's local `ListNode`, `Renderer`,
   `Mover`, `Inner`, `MoverItem`, `MoverGeom`); `Vec3` is `Vec3f`.
-- Calls `func_8000FC48`/`func_8000FD14` (paperboy-n64 `vec3_normalize`/`vec2_normalize`),
+- Calls `vec3_normalize`/`vec2_normalize` (paperboy-n64 `vec3_normalize`/`vec2_normalize`),
   declared in `src/main/tu_E2C0.h`.
 - Versions: identical.
 
@@ -37,5 +37,5 @@
 - What the four resource lists hold (`GolModelMaterialTable` looks materials up in `unk38`).
 
 ## Reported to the coordinator
-- Names: `func_8000FC48` → `vec3_normalize`, `func_8000FD14` → `vec2_normalize` (tentative,
+- Names: `vec3_normalize` → `vec3_normalize`, `vec2_normalize` → `vec2_normalize` (tentative,
   paperboy-n64; `include/types/vector.h` already declares `vec3_normalize`, which no atlas row has).

@@ -21,8 +21,8 @@ class InputManager {
     InputManager();
     virtual void init();
     virtual ~InputManager();
-    virtual ControllerDevice* findByPort(s32 port) asm("func_80041F98");
-    virtual ControllerDevice* findOrDefault(s32 port) asm("func_80041F3C");
+    virtual ControllerDevice* findByPort(s32 port);
+    virtual ControllerDevice* findOrDefault(s32 port);
     virtual s32 shutdown() = 0;
     virtual s32 restart() = 0;
     virtual s32 poll(s32 arg1) = 0;

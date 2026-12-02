@@ -29,7 +29,7 @@ void GolOrientedEntity::vfunc16(Vec3f* dir, Vec3f* up) {
     Vec3f side;
     Vec3f proj;
 
-    func_8000FC48(dir, &forward);
+    vec3_normalize(dir, &forward);
     Vec3f* fwd = &forward;
 
     f32 dot = up->x * fwd->x + up->y * fwd->y + up->z * fwd->z;
@@ -39,7 +39,7 @@ void GolOrientedEntity::vfunc16(Vec3f* dir, Vec3f* up) {
     side.x = up->x - proj.x;
     side.y = up->y - proj.y;
     side.z = up->z - proj.z;
-    func_8000FC48(&side, &side);
+    vec3_normalize(&side, &side);
 
     cross.x = side.y * fwd->z - side.z * fwd->y;
     cross.y = side.z * fwd->x - side.x * fwd->z;
@@ -62,7 +62,7 @@ void GolOrientedEntity::func_80021A74(Vec3f* dir, Vec3f* up) {
     Vec3f cross;
     Vec3f proj;
 
-    func_8000FC48(dir, &forward);
+    vec3_normalize(dir, &forward);
     Vec3f* fwd = &forward;
 
     f32 dot = up->x * fwd->x + up->y * fwd->y + up->z * fwd->z;
@@ -72,7 +72,7 @@ void GolOrientedEntity::func_80021A74(Vec3f* dir, Vec3f* up) {
     side.x = up->x - proj.x;
     side.y = up->y - proj.y;
     side.z = up->z - proj.z;
-    func_8000FC48(&side, &side);
+    vec3_normalize(&side, &side);
 
     cross.x = fwd->y * side.z - fwd->z * side.y;
     cross.y = fwd->z * side.x - fwd->x * side.z;
@@ -96,7 +96,7 @@ void GolOrientedEntity::func_80021BC8(Vec3f* dir, Vec3f* up) {
     Vec3f proj;
     Vec3f* upPtr = up;
 
-    func_8000FC48(dir, &upNorm);
+    vec3_normalize(dir, &upNorm);
 
     f32 dot = upNorm.x * upPtr->x + upNorm.y * upPtr->y + upNorm.z * upPtr->z;
     proj.x = upNorm.x * dot;
@@ -106,7 +106,7 @@ void GolOrientedEntity::func_80021BC8(Vec3f* dir, Vec3f* up) {
     Vec3f* fwd = &forward;
     fwd->y = upPtr->y - proj.y;
     fwd->z = upPtr->z - proj.z;
-    func_8000FC48(fwd, fwd);
+    vec3_normalize(fwd, fwd);
 
     cross.x = upNorm.y * fwd->z - upNorm.z * fwd->y;
     cross.y = upNorm.z * forward.x - upNorm.x * fwd->z;
@@ -250,7 +250,7 @@ void GolOrientedEntity::func_80021E88(Mat3f* arg1, f32 (*out)[3]) {
     tmp.m[2][0] = rotation.m[0][2] * arg1->m[0][0] + rotation.m[1][2] * arg1->m[1][0] + rotation.m[2][2] * arg1->m[2][0];
     tmp.m[2][1] = rotation.m[0][2] * arg1->m[0][1] + rotation.m[1][2] * arg1->m[1][1] + rotation.m[2][2] * arg1->m[2][1];
     tmp.m[2][2] = rotation.m[0][2] * arg1->m[0][2] + rotation.m[1][2] * arg1->m[1][2] + rotation.m[2][2] * arg1->m[2][2];
-    func_8000DF7C(tmp.m, rotation.m, out);
+    mat3_mul(tmp.m, rotation.m, out);
 }
 
 inline void GolOrientedEntity::func_800220D0(Mat4f* out, f32 scale) {

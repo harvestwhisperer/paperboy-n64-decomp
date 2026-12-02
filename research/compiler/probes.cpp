@@ -49,7 +49,7 @@ extern "C" void func_80022168(Probe80022168 *r, ProbeVec3 *v) {
 
 /* ---- main: the decompressor (paperboy-n64's lzss_decompress) */
 
-extern "C" s32 func_80046AE0(u8 *src, u8 *dest) {
+extern "C" s32 lzss_decompress(u8 *src, u8 *dest) {
     s32 repeat;
     s32 size;
     s32 chunkBit;

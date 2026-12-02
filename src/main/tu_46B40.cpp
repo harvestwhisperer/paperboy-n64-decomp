@@ -277,12 +277,12 @@ void GolFileParser::ioError(s32 err) {
         }
         strcat((char*)this->readBuf, GolStream::errorMessage(err));
     }
-    func_800079A8(D_80004C10, 0, 0, 0);
+    __assert(D_80004C10, 0, 0, 0);
 }
 
 const char* GolFileParser::errorMessage(s32 code) {
     if (code >= 0x14) {
-        func_800079A8(D_80004C10, 0, 0, 0);
+        __assert(D_80004C10, 0, 0, 0);
     }
     return D_80076644[code];
 }

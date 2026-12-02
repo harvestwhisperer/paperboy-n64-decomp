@@ -28,7 +28,7 @@ void GolBinParser::selectDriver(const char* path) {
         pathLen += strlen(ext);
         this->path = pathLen < 0x40 ? this->inlineBuf : new char[pathLen + 1];
         if (this->path == NULL) {
-            func_800079A8("", 0, 0, 0);
+            __assert("", 0, 0, 0);
         }
         strcpy(this->path, path);
         strcat(this->path, ext);
@@ -37,14 +37,14 @@ void GolBinParser::selectDriver(const char* path) {
         pathLen += strlen(ext);
         this->path = pathLen < 0x40 ? this->inlineBuf : new char[pathLen + 1];
         if (this->path == NULL) {
-            func_800079A8("", 0, 0, 0);
+            __assert("", 0, 0, 0);
         }
         strcpy(this->path, path);
         strcpy(this->path + dotIdx, ext);
     } else {
         this->path = pathLen < 0x40 ? this->inlineBuf : new char[pathLen + 1];
         if (this->path == NULL) {
-            func_800079A8("", 0, 0, 0);
+            __assert("", 0, 0, 0);
         }
         strcpy(this->path, path);
     }
@@ -272,7 +272,7 @@ void GolBinParser::parseError(s32 code) {
         }
         strcat((char*)this->readBuf, this->errorMessage(code));
     }
-    func_800079A8("", 0, 0, 0);
+    __assert("", 0, 0, 0);
 }
 
 s32 GolBinParser::vfunc21(char*, s32) {

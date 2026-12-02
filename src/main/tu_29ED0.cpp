@@ -123,7 +123,7 @@ void GdbVertexArray::vfunc2(GolFileParser* parser) {
     unk4 = new Vec3f[unk0];
     func_8004B390();
     if (unk4 == NULL) {
-        func_800079A8("", NULL, 0, NULL);
+        __assert("", NULL, 0, NULL);
     }
     memset(unk4, 0, unk0 * sizeof(Vec3f));
     for (u32 i = 0; i < unk0; i++) {
@@ -200,7 +200,7 @@ void GdbVertexArray::vfunc3(s32 newCount) {
     unk0 = newCount;
     unk4 = new Vec3f[unk0];
     if (unk4 == NULL) {
-        func_800079A8("", NULL, 0, NULL);
+        __assert("", NULL, 0, NULL);
     }
 }
 

@@ -30,7 +30,7 @@ void Unk_80003A08::func_8003B2FC(s32 unused, GolSurface* src) {
     this->unk18 = new u8[size];
     func_8004B390();
     if (this->unk18 == NULL) {
-        func_800079A8("", 0, 0, 0);
+        __assert("", 0, 0, 0);
     }
 }
 

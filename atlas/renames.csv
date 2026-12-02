@@ -691,3 +691,42 @@ date,old,new,reason
 2026-12-01,func_80039428,_._12Unk_80003278,destructor: the vtable slot that overrides the base's destructor
 2026-12-01,func_8003E8A4,_._12Unk_80004028,destructor: the vtable slot that overrides the base's destructor
 2026-12-01,func_8000942C,_._12Unk_80000830,destructor: the vtable slot that overrides the base's destructor
+2026-12-02,func_800079A8,__assert,"paperboy-n64 name (8260.cpp); prints ""%s,\nfile %s, line %d, (%s)"" and breaks; called after failed allocations"
+2026-12-02,func_8000FC48,vec3_normalize,paperboy-n64 name; normalizes a Vec3f (face normals)
+2026-12-02,func_8000FD14,vec2_normalize,paperboy-n64 name; 2D counterpart of vec3_normalize
+2026-12-02,func_8000F518,quat_nlerp,paperboy-n64 name; interpolates the track quaternions
+2026-12-02,func_8000DF7C,mat3_mul,paperboy-n64 name; 3x3 matrix product
+2026-12-02,func_8000E130,mat3_to_quat,paperboy-n64 name; rotation matrix to quaternion
+2026-12-02,func_8000F744,quat_to_mat3,paperboy-n64 name; quaternion to rotation matrix
+2026-12-02,func_8000D6C0,mat4_mul,paperboy-n64 name; 4x4 matrix product
+2026-12-02,func_8000EA58,tri_contains_point,paperboy-n64 name; point-in-triangle test (BSP faces)
+2026-12-02,func_8000F424,atanf,"paperboy-n64 name; arc tangent, called on y/x for angles"
+2026-12-02,func_8000FE84,boot,SDK sample name used by paperboy-n64; the entry point calls it
+2026-12-02,func_80046AE0,lzss_decompress,paperboy-n64 name; LZSS decompression
+2026-12-02,func_800459A0,load__14GolStringTablePCc,paperboy-n64 GolStringTable::load
+2026-12-02,func_80045C18,find__14GolStringTablePUs,paperboy-n64 GolStringTable::find
+2026-12-02,func_80045D3C,freeBuffers__14GolStringTable,paperboy-n64 GolStringTable::freeBuffers
+2026-12-02,func_80045D8C,cleanup__14GolStringTable,paperboy-n64 GolStringTable::cleanup
+2026-12-02,func_80045ED0,setHeapId__14GolStringTablel,paperboy-n64 GolStringTable::setHeapId
+2026-12-02,func_80045EDC,getCount__14GolStringTable,paperboy-n64 GolStringTable::getCount
+2026-12-02,func_80045EE8,findIndirect__14GolStringTablePPUs,paperboy-n64 GolStringTable::findIndirect
+2026-12-02,func_80045F0C,isLoaded__14GolStringTable,paperboy-n64 GolStringTable::isLoaded
+2026-12-02,func_80046994,getInt__13GolFileParser,paperboy-n64 GolFileParser::getInt
+2026-12-02,func_800469A0,getFloat__13GolFileParser,paperboy-n64 GolFileParser::getFloat
+2026-12-02,func_800469B8,pushBack__13GolFileParser,paperboy-n64 GolFileParser::pushBack
+2026-12-02,func_800469C4,getCurrentType__13GolFileParser,paperboy-n64 GolFileParser::getCurrentType
+2026-12-02,func_800469D0,getPath__13GolFileParser,paperboy-n64 GolFileParser::getPath
+2026-12-02,func_80046A4C,expectCloseBrace__13GolFileParser,paperboy-n64 GolFileParser::expectCloseBrace
+2026-12-02,func_80046A68,expectOpenBrace__13GolFileParser,paperboy-n64 GolFileParser::expectOpenBrace
+2026-12-02,func_80046A84,expectCloseBracket__13GolFileParser,paperboy-n64 GolFileParser::expectCloseBracket
+2026-12-02,func_80046AA0,expectOpenBracket__13GolFileParser,paperboy-n64 GolFileParser::expectOpenBracket
+2026-12-02,func_80046ABC,readToken__13GolFileParserl,paperboy-n64 GolFileParser::readToken
+2026-12-02,func_80041F3C,findOrDefault__12InputManagerl,paperboy-n64 InputManager::findOrDefault (N64ControllerSystem overrides it)
+2026-12-02,func_80041F98,findByPort__12InputManagerl,paperboy-n64 InputManager::findByPort (N64ControllerSystem overrides it)
+2026-12-02,func_80047C28,startThread__19N64ControllerSystem,paperboy-n64; creates the queues and the controller thread
+2026-12-02,func_80047CF4,refresh__19N64ControllerSystem,paperboy-n64; posts the query request and waits
+2026-12-02,func_80047EC8,setSched__19N64ControllerSystemP7OSSched,paperboy-n64 N64ControllerSystem::setSched
+2026-12-02,func_80024DD4,init__12GolNameTableUl,"paperboy-n64; sets the capacity, allocates and clears the table"
+2026-12-02,func_8003F9BC,_._12Unk_80004100,slot 12 of _vt.12Unk_80004100; the in-charge destructor pattern
+2026-12-02,_vt.12Unk_800049F0,D_800049F0,"local copy of _vt.12Unk_80000AE0, not a class of its own"
+2026-12-02,_._12Unk_800049F0,func_80045F18,"local copy of _._12Unk_80000AE0, not a class of its own"

@@ -25,9 +25,9 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80047A78	getChangeCount__19N64ControllerSystem	12	0	0	shared _vt.19N64ControllerSystem	shared D_800766A0	1	0		no
 80047A84	poll__19N64ControllerSysteml	272	0	0	shared _vt.19N64ControllerSystem	shared D_800766A0	1	0		no
 80047B94	shutdown__19N64ControllerSystem	148	0	0	shared _vt.19N64ControllerSystem	shared D_800766A0	1	0		no
-80047C28	func_80047C28	204	0	0	shared _vt.19N64ControllerSystem	shared D_800766A0	0	1		no
-80047CF4	func_80047CF4	64	0	0	shared _vt.19N64ControllerSystem	shared D_800766A0	0	1		no
+80047C28	startThread__19N64ControllerSystem	204	0	0	shared _vt.19N64ControllerSystem	shared D_800766A0	0	1		no
+80047CF4	refresh__19N64ControllerSystem	64	0	0	shared _vt.19N64ControllerSystem	shared D_800766A0	0	1		no
 80047D34	_._19N64ControllerSystem	144	0	0	shared _vt.19N64ControllerSystem	-	1	0		no
 80047DC4	__19N64ControllerSystem	168	0	0	shared _vt.19N64ControllerSystem	-	1	0		no
 80047E6C	init__19N64ControllerSystem	92	0	0	shared _vt.19N64ControllerSystem	-	1	0		no
-80047EC8	func_80047EC8		0	0	-	-	0	0		no
+80047EC8	setSched__19N64ControllerSystemP7OSSched		0	0	-	-	0	0		no

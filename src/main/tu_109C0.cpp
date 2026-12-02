@@ -28,7 +28,7 @@ void func_8000FDC0(void) {
 void __pure_virtual(void) {
 }
 
-void func_8000FE84(void) {
+void boot(void) {
     osUnmapTLBAll();
     osInitialize();
     D_800864B0[0] = 0;

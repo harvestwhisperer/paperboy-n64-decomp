@@ -34,18 +34,18 @@
 | `isAbsolute`, `isJoyport`, `getChangeCount` | status queries | matching | |
 | `poll__19N64ControllerSysteml` | updates each enabled device | NON_MATCHING tier 2: `&devices[i]` kept as one pointer | |
 | `shutdown__19N64ControllerSystem` | disconnects all, stops the thread, `init` | matching | |
-| `func_80047C28` | creates the queues and the thread | matching | `startThread__19N64ControllerSystem` (tentative: paperboy-n64) |
-| `func_80047CF4` | posts the query request and waits | matching | `refresh__19N64ControllerSystem` (tentative: paperboy-n64) |
+| `startThread__19N64ControllerSystem` | creates the queues and the thread | matching | `startThread__19N64ControllerSystem` (tentative: paperboy-n64) |
+| `refresh__19N64ControllerSystem` | posts the query request and waits | matching | `refresh__19N64ControllerSystem` (tentative: paperboy-n64) |
 | `_._19N64ControllerSystem`, `__19N64ControllerSystem`, `init__19N64ControllerSystem` | lifecycle | matching | |
-| `func_80047EC8` | stores the scheduler | matching | `setSched__19N64ControllerSystemP7OSSched` (tentative: paperboy-n64) |
+| `setSched__19N64ControllerSystemP7OSSched` | stores the scheduler | matching | `setSched__19N64ControllerSystemP7OSSched` (tentative: paperboy-n64) |
 
 ## Open questions
 - `func_800474F8` posts request 0x17 (three `osMotorStop`s); paperboy-n64 left it unnamed.
 
 ## Reported to the coordinator
-- Renames (tentative, paperboy-n64): `func_80047C28 -> startThread__19N64ControllerSystem`,
-  `func_80047CF4 -> refresh__19N64ControllerSystem`,
-  `func_80047EC8 -> setSched__19N64ControllerSystemP7OSSched`, `func_80046E40 -> threadEntry`,
+- Renames (tentative, paperboy-n64): `startThread__19N64ControllerSystem -> startThread__19N64ControllerSystem`,
+  `refresh__19N64ControllerSystem -> refresh__19N64ControllerSystem`,
+  `setSched__19N64ControllerSystemP7OSSched -> setSched__19N64ControllerSystemP7OSSched`, `func_80046E40 -> threadEntry`,
   `func_800473B8 -> setEventCallback` (the free functions want `Subsystem_Verb` names per
   `atlas/README.md`; paperboy-n64's are given as evidence).
 - Makefile: `BUILD_VERSION=VERSION_J` for game code (evidence above).

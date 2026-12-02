@@ -74,7 +74,7 @@ void Unk_8002BD80::open(s32 id, u32 size) {
     buffer = new Gfx[capacity];
     func_8004B390();
     if (buffer == NULL) {
-        func_800079A8("", NULL, 0, NULL);
+        __assert("", NULL, 0, NULL);
     }
     segment = id;
     active = 0;

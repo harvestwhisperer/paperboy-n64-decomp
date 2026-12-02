@@ -446,7 +446,7 @@ void GolRenderDevice::vfunc41(Unk_80025E7C* arg1) {
             f32 buf[2];
             buf[0] = geom.vec_a[0];
             buf[1] = geom.vec_a[1];
-            func_8000FD14(buf, buf);
+            vec2_normalize(buf, buf);
             s32 idx_x = ((s32)((buf[0] + 1.0f) * 511.5f)) & 0x3FF;
             fv1 = D_8006C5F0[idx_x] * 0.31830987f * 0.5f;
             if (buf[1] < 0.0f) {
@@ -478,7 +478,7 @@ void GolRenderDevice::vfunc42(Unk_80025E7C* arg1, Vec3f* arg2, Vec3f* arg3, Vec3
         sp38.y = geom.vec_a[1] - sp48.y;
         sp38.z = geom.vec_a[2] - sp48.z;
         if (sp38.x != 0.0f || sp38.y != 0.0f || sp38.z != 0.0f) {
-            func_8000FC48(&sp38, &sp38);
+            vec3_normalize(&sp38, &sp38);
             dot = sp38.x * arg2->x + sp38.y * arg2->y + sp38.z * arg2->z;
             s32 idx_a = ((s32)((dot + 1.0f) * 511.5f)) & 0x3FF;
             f32 lut_a = D_8006C5F0[idx_a] * 0.31830987f;

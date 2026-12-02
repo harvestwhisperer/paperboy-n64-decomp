@@ -56,7 +56,8 @@ Porting each TU (`src/<seg>/<tu>.cpp`):
   in `atlas/symbols.csv`; a compiler-made local copy (a vtable or inline function a TU emits for
   a class it constructs) gets scope `static` and a note. If a section now ends before its piece:
   `tools/obj_fit.py --apply`, `tools/sect_split.py`, then `make all-versions`. `.data`/`.bss` stay
-  asm (declare them `extern`).
+  asm (declare them `extern`) until the TU has no stubs left; then the TU's object carries every
+  section (`tools/sect_split.py`), so its C defines its data.
 - Emission order matters for matching whole TUs (`docs/compiler.md`): ordinary definitions emit
   in source order, `inline`/in-class bodies after the vtable in reverse order. paperboy-n64's
   file is your template; keep its arrangement when it matches.
@@ -82,3 +83,11 @@ Final report (your last message), concise:
 - Renames to apply (`old new status why`), and header changes to classes you don't own.
 - Toolchain or tool problems you hit, and patterns worth adding to `docs/compiler.md`.
 - Your branch name and last commit.
+
+## Result
+
+Done (merged into master): see `docs/roadmap.md`, phase 7, for the counts per worker and the
+list of what is open from this pass. Lessons for the next briefs: give each worker its own
+scratchpad subdirectory; tell workers that a helper several of them call (`__assert`) may need
+an atlas row first, and leave adding it to the owner or the coordinator; TU headers that several
+workers create collide, so prefer declaring in the owner's header only.

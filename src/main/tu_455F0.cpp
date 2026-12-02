@@ -88,13 +88,13 @@ void GolDirEntry::load(GolStream* io) {  // differs: `this` in $s2, not $s3; 15 
     s32 offset = this->offset;
 
     if (io->readAt(offset, D_800AE780, 4, &bytesRead) != 0) {
-        func_800079A8(D_80004888, 0, 0, 0);
+        __assert(D_80004888, 0, 0, 0);
     }
     offset += 4;
     this->fileCount = D_800AE780[0] + (D_800AE780[1] << 8)
                     + (D_800AE780[2] << 16) + (D_800AE780[3] << 24);
     if (this->fileCount > 0x186A0) {
-        func_800079A8(D_80004888, 0, 0, 0);
+        __assert(D_80004888, 0, 0, 0);
     }
 
     if (this->fileCount != 0) {
@@ -102,11 +102,11 @@ void GolDirEntry::load(GolStream* io) {  // differs: `this` in $s2, not $s3; 15 
         this->files = (GolDirEntry::FileEntry*)new u8[this->fileCount * sizeof(GolDirEntry::FileEntry)];
         func_8004B390();
         if (this->files == NULL) {
-            func_800079A8(D_80004888, 0, 0, 0);
+            __assert(D_80004888, 0, 0, 0);
         }
         for (u32 i = 0; i < this->fileCount; i++) {
             if (io->readAt(offset, D_800AE780, 0x14, &bytesRead) != 0) {
-                func_800079A8(D_80004888, 0, 0, 0);
+                __assert(D_80004888, 0, 0, 0);
             }
             offset += bytesRead;
             memcpy(this->files[i].name, D_800AE780, 12);
@@ -118,13 +118,13 @@ void GolDirEntry::load(GolStream* io) {  // differs: `this` in $s2, not $s3; 15 
     }
 
     if (io->readAt(offset, D_800AE780, 4, &bytesRead) != 0) {
-        func_800079A8(D_80004888, 0, 0, 0);
+        __assert(D_80004888, 0, 0, 0);
     }
     offset += 4;
     this->folderCount = D_800AE780[0] + (D_800AE780[1] << 8)
                       + (D_800AE780[2] << 16) + (D_800AE780[3] << 24);
     if (this->folderCount > 0x186A0) {
-        func_800079A8(D_80004888, 0, 0, 0);
+        __assert(D_80004888, 0, 0, 0);
     }
 
     if (this->folderCount != 0) {
@@ -141,11 +141,11 @@ void GolDirEntry::load(GolStream* io) {  // differs: `this` in $s2, not $s3; 15 
         }
         func_8004B390();
         if (this->folders == NULL) {
-            func_800079A8(D_80004888, 0, 0, 0);
+            __assert(D_80004888, 0, 0, 0);
         }
         for (u32 i = 0; i < this->folderCount; i++) {
             if (io->readAt(offset, D_800AE780, 0x10, &bytesRead) != 0) {
-                func_800079A8(D_80004888, 0, 0, 0);
+                __assert(D_80004888, 0, 0, 0);
             }
             offset += bytesRead;
             memcpy(this->folders[i].name, D_800AE780, 12);
@@ -308,10 +308,10 @@ void GolFileSource::open(GolStream* io) {
     this->io = io;
     this->unk4 = 0;
     if (io->readAt(0, D_800AE780, 4, &bytesRead) != 0) {
-        func_800079A8(D_80004888, 0, 0, 0);
+        __assert(D_80004888, 0, 0, 0);
     }
     if (memcmp(D_800AE780, "LJAM", 4) != 0) {
-        func_800079A8(D_80004888, 0, 0, 0);
+        __assert(D_80004888, 0, 0, 0);
     }
 }
 

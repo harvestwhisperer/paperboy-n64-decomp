@@ -12,7 +12,7 @@
 - Types: `GolCameraBase`, `SceneTarget`, `WorldNode`, `Viewport`, `FrustumNearData`,
   `FrustumData` in `include/types/gol_camera_base.h`. The header's `extern "C"`
   `func_80029480` moved to `src/main/tu_29ED0.h` (one signature for its three callers).
-- Uses `__sinf`/`__cosf` (declared in `include/ultra_gu.h`) and `func_8000FC48` (normalize).
+- Uses `__sinf`/`__cosf` (declared in `include/ultra_gu.h`) and `vec3_normalize` (normalize).
 - Versions: identical.
 - Emission: paperboy-n64's arrangement (ten ordinary bodies, the destructor, then `inline`
   definitions in reverse ROM order) matches the whole TU.

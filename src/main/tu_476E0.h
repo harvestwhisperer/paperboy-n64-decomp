@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-s32 func_80046AE0(u8* src, u8* dest);
+s32 lzss_decompress(u8* src, u8* dest);
 
 #ifdef __cplusplus
 }

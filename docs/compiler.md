@@ -25,12 +25,12 @@ Counts over `us` `.text` (splat output; main includes the libraries, `research/l
 ## Probes
 
 C++ in `research/compiler/probes.cpp`: three functions from paperboy-n64's matched code (the LZSS
-decompressor `func_80046AE0`, `HeapPool::alloc`/`free` at 0x8004ABD0/0x8004AD70) and five
+decompressor `lzss_decompress`, `HeapPool::alloc`/`free` at 0x8004ABD0/0x8004AD70) and five
 written from the asm here (float leaves in main, seg2 and seg3; seg2's seg3 loader). Re-run with:
 
 ```
 tools/compare_func.py -t <tc> [--opt="-O2"] [--as asn64|modern] research/compiler/probes.cpp \
-    func_800220D0 func_80022168 func_80046AE0 alloc__13ProbeHeapPoollUl:alloc__8HeapPoollUl \
+    func_800220D0 func_80022168 lzss_decompress alloc__13ProbeHeapPoollUl:alloc__8HeapPoollUl \
     free__13ProbeHeapPooll:free__8HeapPooll func_800D3138 func_800C0444 func_80134BC0
 ```
 
@@ -44,7 +44,7 @@ tools/compare_func.py -t <tc> [--opt="-O2"] [--as asn64|modern] research/compile
 2.7.2 leaves the `jr $ra` slot empty and schedules differently. Flags with 2.8.1: `-O2`, `-O3`,
 `-O2 -g` and `-O2 -fno-builtin` all give 8/8, `-O1` 1/8. The build uses `-O2`; `-O3` would only
 differ by inlining (watch for small `static` functions missing from the ROM). `pal`: the same
-probes at their `pal` addresses match (6 directly; `func_80046AE0` and `HeapPool::alloc` differ
+probes at their `pal` addresses match (6 directly; `lzss_decompress` and `HeapPool::alloc` differ
 only by splat's boundaries in `pal`, a junk tail word and a split made by a junk `jal`).
 
 ## C++ facts so far
@@ -81,7 +81,8 @@ only by splat's boundaries in `pal`, a junk tail word and a split made by a junk
   label and defined `inline` later still counts as the key function, so the vtable and every
   deferred inline body of the TU (the constructor included) disappear. An in-class body can't
   take a label at all (parse error). So inline placeholder methods keep mangled names
-  (`func_80049DA0__12Unk_800051A0`) or get real names; until then they stay `INCLUDE_ASM`.
+  (`func_80049DA0__12Unk_800051A0`) or get real names; until then they stay `INCLUDE_ASM`. The
+  atlas keeps the placeholder identifier (`func_80049DA0`): renaming it rewrites the identifier too.
   `#pragma interface` in the header plus `#pragma implementation` in the TU is the way out
   where a header's accessors must be labelled (`gol_model_base.h`, `tu_23450`).
 - The key function is the first virtual, in declaration order, not declared inline; the vtable

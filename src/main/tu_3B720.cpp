@@ -75,7 +75,7 @@ void Unk_800038F0::vfunc3(s32 newCount) {
     unk18 = new Vec3f[unk0];
     func_8004B390();
     if (!unkC || !unk18) {
-        func_800079A8("", NULL, 0, NULL);
+        __assert("", NULL, 0, NULL);
     }
     memset(unkC, 0, 4);
     memset(unk18, 0, 4);

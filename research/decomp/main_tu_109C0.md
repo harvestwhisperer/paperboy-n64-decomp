@@ -1,7 +1,7 @@
 # src/main/tu_109C0 — boot, the idle/main threads and the static constructor lists
 
 ## Summary
-- Purpose: the entry point's `boot` (`func_8000FE84`: `osInitialize`, starts the idle thread
+- Purpose: the entry point's `boot` (`boot`: `osInitialize`, starts the idle thread
   `func_8000FEEC`), which starts the VI/PI managers and the main thread `func_8000FF88` (inside
   `func_8000FEEC`'s asm: only reached as a thread entry, so not a function start in the atlas).
   The main thread runs the static constructors, sets up the heap pool over the memory after
@@ -22,7 +22,7 @@
 |---|---|---|---|---|
 | `func_8000FDC0` | splits `D_800864B0` at spaces into `argv`/`argc` (max 32) | main thread | matching | |
 | `__pure_virtual` | empty | vtables | matching | |
-| `func_8000FE84` | boot: `osUnmapTLBAll`, `osInitialize`, starts the idle thread | entry | matching | `boot` (tentative: SDK sample name, paperboy-n64) |
+| `boot` | boot: `osUnmapTLBAll`, `osInitialize`, starts the idle thread | entry | matching | `boot` (tentative: SDK sample name, paperboy-n64) |
 | `func_8000FEEC` | idle thread: VI/PI managers, starts the main thread, idles; holds `func_8000FF88` (main thread) | thread | asm | |
 | `func_80010000` | runs the static destructors | main thread | matching | |
 | `func_8001005C` | runs the static constructors | main thread | matching | |
