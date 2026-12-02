@@ -147,3 +147,13 @@ func_800F4AF0,src/seg2/tu_BCAA0,2,names[] clearing loop shape (member array cons
 func_800F4D48,src/seg2/tu_BCFA0,2,the ROM allocates a 0x18-byte frame
 func_800F4E70,src/seg2/tu_BCFA0,2,inner loop rotated; the ROM tests a copy of n at the top
 func_800F5218,src/seg2/tu_BCFA0,2,the ROM turns the tail call into a jump to the top
+func_8010226C,src/seg2/tu_CA5E0,1,matches; needs its atlas name (_._12Unk_800B9720; vtable _vt.12Unk_800B9720)
+func_80102290,src/seg2/tu_CA5E0,1,matches; needs the vtable's atlas name (_vt.12Unk_800B9720)
+func_80102320,src/seg2/tu_CA700,1,matches; needs its atlas name (_._12Unk_800B9900; vtable _vt.12Unk_800B9900)
+func_80102344,src/seg2/tu_CA700,1,matches; needs the vtable's atlas name (_vt.12Unk_800B9900)
+func_801023D0,src/seg2/tu_CA7B0,1,matches; needs its atlas name (_._12Unk_800B9AE0; vtable _vt.12Unk_800B9AE0)
+func_801023F4,src/seg2/tu_CA7B0,1,matches; needs the vtable's atlas name (_vt.12Unk_800B9AE0)
+func_800F54F0,src/seg2/tu_BD780,1,matches; needs its atlas name (_._12Unk_800B88D0; vtable _vt.12Unk_800B88D0)
+func_800F5514,src/seg2/tu_BD780,1,matches; needs the vtable's atlas name (_vt.12Unk_800B88D0)
+func_8010215C,src/seg2/tu_CA340,1,matches; needs its atlas name (_._12Unk_800B9528; vtable _vt.12Unk_800B9528)
+func_80102180,src/seg2/tu_CA340,1,matches; needs the vtable's atlas name (_vt.12Unk_800B9528)
