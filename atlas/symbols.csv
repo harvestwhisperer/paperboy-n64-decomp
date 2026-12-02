@@ -81,9 +81,9 @@ D_80000A58,rodata,,80000A58,80000A58,,pad/main_80000A58,,auto,linker padding aft
 _vt.6GolApp,rodata,,80000A60,80000A60,,src/main/tu_D2C0,,tentative,
 D_80000AE0,rodata,,80000AE0,80000AE0,0x88,src/main/tu_D2C0,static,auto,local copy of _vt.12Unk_80000AE0 (the compiler emits it in each TU that constructs one)
 D_80000B68,rodata,,80000B68,80000B68,,pad/main_80000B68,,auto,linker padding after tu_D2C0's .rodata
-D_80000B70,rodata,,80000B70,80000B70,,src/main/tu_D730,,auto,
+D_80000B70,rodata,,80000B70,80000B70,,src/main/tu_D730,literal,auto,empty string
 _vt.12Unk_80000B78,rodata,,80000B78,80000B78,,src/main/tu_D730,,auto,
-_vt.12Unk_80000BF8,rodata,,80000BF8,80000BF8,,src/main/tu_D730,,auto,
+_vt.12Unk_80000BF8,rodata,,80000BF8,80000BF8,,src/main/tu_D730,static,auto,local copy of Unk_80000BF8's vtable (all its virtuals are inline or pure)
 D_80000CE0,rodata,,80000CE0,80000CE0,,src/main/tu_DD50,,auto,
 D_80000CE4,rodata,,80000CE4,80000CE4,,src/main/tu_DD50,,auto,
 D_80000CF0,rodata,,80000CF0,80000CF0,,src/main/tu_E2C0,,auto,
@@ -917,7 +917,7 @@ func_8000CF38,func,,8000CF38,8000CF48,,src/main/tu_D730,,auto,
 func_8000CF9C,func,,8000CF9C,8000CFAC,,src/main/tu_D730,,auto,
 _._12Unk_80000B78,func,,8000D040,8000D050,,src/main/tu_D730,,auto,
 __12Unk_80000B78,func,,8000D0B0,8000D0C0,,src/main/tu_D730,,auto,
-_._12Unk_80000BF8,func,,8000D120,8000D130,,src/main/tu_D730,,auto,
+_._12Unk_80000BF8,func,,8000D120,8000D130,,src/main/tu_D730,static,auto,local copy of Unk_80000BF8's inline destructor
 func_8000D150,func,,8000D150,8000D160,,src/main/tu_DD50,,auto,
 func_8000D270,func,,8000D270,8000D280,,src/main/tu_DD50,,auto,
 func_8000D2C0,func,,8000D2C0,8000D2D0,,src/main/tu_DD50,,auto,

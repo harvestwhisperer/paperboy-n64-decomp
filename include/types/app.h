@@ -120,7 +120,7 @@ class Unk_80000BF8 {
   public:
     /* 0x00 */ // vtable
 
-    virtual ~Unk_80000BF8();
+    virtual ~Unk_80000BF8() {}
     virtual void vfunc1() = 0;
     virtual void vfunc2() = 0;
     virtual void vfunc3() = 0;

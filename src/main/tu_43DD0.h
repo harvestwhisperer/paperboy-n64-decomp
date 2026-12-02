@@ -3,7 +3,11 @@
 
 #include "common.h"
 
+class GolFileSource;
+
 extern "C" {
+extern GolFileSource* D_800763F8;
+extern s32 D_800763FC;
 extern char D_80076404[];
 }
 
