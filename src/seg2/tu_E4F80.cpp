@@ -5,8 +5,8 @@ void Unk_800BC9F0::vfunc12() {
     Unk_800BC6D0::vfunc12();
 }
 
-void Unk_800BC9F0::vfunc11(s32 active) {
-    Unk_800BC6D0::vfunc11(active);
+void Unk_800BC9F0::vfunc11(Unk_800CAA20* handle) {
+    Unk_800BC6D0::vfunc11(handle);
 }
 
 void Unk_800BC9F0::vfunc10() {
@@ -30,7 +30,7 @@ void Unk_800BC9F0::vfunc2() {
     Unk_800BC6D0::vfunc2();
 }
 
-void Unk_800BC9F0::vfunc6(s32 type, void* owner, Unk_8011AFC4* record) {
+void Unk_800BC9F0::vfunc6(s32 type, Unk_800BC6D0_Owner* owner, Unk_8011AFC4* record) {
     Unk_800BC6D0::vfunc6(type, owner, record);
 }
 

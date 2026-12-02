@@ -120,7 +120,7 @@ void Unk_8011C070::func_8011B3E8(Unk_8011C19C* rec) {
     Unk_800CAA20* handle;
 
     rec->unk10 = func_800C8D94(res, rec->unk6C);
-    rec->unkC = func_800C8FF8(D_801272D0, rec->unk6C);
+    rec->unkC = (s32)func_800C8FF8(D_801272D0, rec->unk6C);
     handle = func_800CAA20(res, 0, 0, 0, 0x800, D_8006AB04->unk10);
     func_80123340(handle->unk3C, D_8006AB04->unk48->unk6C, D_8006AB04->unk48->unk78, 20, 20);
     D_80129590->lists[2].func_8011C8D8(handle);
@@ -137,7 +137,7 @@ void Unk_8011C070::func_8011B4B8(Unk_8011C34C* rec) {
     u32 i;
 
     rec->unk10 = func_800C8D94(res, rec->unk20);
-    rec->unkC = func_800C8FF8(D_801272D0, rec->unk20);
+    rec->unkC = (s32)func_800C8FF8(D_801272D0, rec->unk20);
     rec->handles = new Unk_800CAA20*[rec->count];
     for (i = 0; i < rec->count; i++) {
         Unk_800CAA20* handle = func_800CAA20(res, 0, 0, 0, 0x1000, D_8006AB04->unk10);

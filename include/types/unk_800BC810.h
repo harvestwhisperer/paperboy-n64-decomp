@@ -17,12 +17,12 @@ class Unk_800BC810 : public Unk_800BC6D0 {
     s32 vfunc3(s32 dt) asm("func_801198E0");
     s32 vfunc4() asm("func_80119E04");
     ~Unk_800BC810();
-    void vfunc6(s32 type, void* owner, Unk_8011AFC4* record) asm("func_80119FC8");
+    void vfunc6(s32 type, Unk_800BC6D0_Owner* owner, Unk_8011AFC4* record) asm("func_80119FC8");
     void vfunc7() asm("func_80119EDC");
     void vfunc8() asm("func_80119ED4");
     void vfunc9() asm("func_80119F90");
     void vfunc10() asm("func_80119F74");
-    void vfunc11(s32 active) asm("func_80119F58");
+    void vfunc11(Unk_800CAA20* handle) asm("func_80119F58");
     void vfunc12() asm("func_80119F3C");
 };
 SIZE_ASSERT(Unk_800BC810, 0x24);

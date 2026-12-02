@@ -4,16 +4,17 @@
 #include "common.h"
 #include "types/unk_8011AFC4.h"
 
-// Three words several Master.EDB record types hold, cleared last to first.
+// A vector several Master.EDB record types hold (an offset in Unk_800BC8F8), cleared last
+// component first.
 struct Unk_8011B00C_Sub {
-    /* 0x00 */ s32 unk0;
-    /* 0x04 */ s32 unk4;
-    /* 0x08 */ s32 unk8;
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+    /* 0x08 */ f32 z;
 
     void clear() {
-        unk8 = 0;
-        unk4 = 0;
-        unk0 = 0;
+        z = 0.0f;
+        y = 0.0f;
+        x = 0.0f;
     }
 };
 

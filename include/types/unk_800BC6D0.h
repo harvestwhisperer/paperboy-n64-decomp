@@ -9,6 +9,8 @@
 #include "types/unk_800BBAA0.h"
 
 struct Unk_8011AFC4;
+class Unk_800BC6D0_Owner;
+struct Unk_800CAA20;
 
 // tu_E1460: the base of the seven effect classes built from Master.EDB records
 // (Unk_801198C8::func_80119430, one class per record type 0x10000..0x70000). Effects of one
@@ -17,10 +19,10 @@ struct Unk_8011AFC4;
 class Unk_800BC6D0 : public Unk_800BBAA0 {
   public:
     /* 0x08 */ Unk_800BC6D0* next;
-    /* 0x0C */ void* owner;          // the factory's third argument
-    /* 0x10 */ Unk_8011AFC4* record; // the Master.EDB record it was made from
-    /* 0x14 */ s32 type;             // the record's type word
-    /* 0x18 */ s8 priority;          // orders the slots of a Unk_8011C9A4 list
+    /* 0x0C */ Unk_800BC6D0_Owner* owner;
+    /* 0x10 */ Unk_8011AFC4* record;      // the Master.EDB record it was made from
+    /* 0x14 */ s32 type;                  // the record's type word
+    /* 0x18 */ s8 priority;               // orders the slots of a Unk_8011C9A4 list
     /* 0x1C */ s32 unk1C;
 
     Unk_800BC6D0() asm("func_80119238");
@@ -28,12 +30,12 @@ class Unk_800BC6D0 : public Unk_800BBAA0 {
     s32 vfunc3(s32 dt) asm("func_80119138");
     s32 vfunc4() asm("func_80119100");
     virtual ~Unk_800BC6D0();
-    virtual void vfunc6(s32 type, void* owner, Unk_8011AFC4* record) asm("func_801191F0");
+    virtual void vfunc6(s32 type, Unk_800BC6D0_Owner* owner, Unk_8011AFC4* record) asm("func_801191F0");
     virtual void vfunc7() asm("func_801192E8");
     virtual void vfunc8() asm("func_801192E0");
     virtual void vfunc9() asm("func_801190F4");
     virtual void vfunc10() asm("func_801190EC");
-    virtual void vfunc11(s32 active) asm("func_801190B4");
+    virtual void vfunc11(Unk_800CAA20* handle) asm("func_801190B4");
     virtual void vfunc12() asm("func_80119080");
 
     s8 func_80119280() asm("func_80119280");

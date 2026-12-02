@@ -19,10 +19,10 @@ class Unk_800BC960 : public Unk_800BC6D0 {
     s32 vfunc3(s32 dt) asm("func_8011AEF0");
     s32 vfunc4() asm("func_8011AED0");
     ~Unk_800BC960();
-    void vfunc6(s32 type, void* owner, Unk_8011AFC4* record) asm("func_8011AF28");
+    void vfunc6(s32 type, Unk_800BC6D0_Owner* owner, Unk_8011AFC4* record) asm("func_8011AF28");
     void vfunc9() asm("func_8011AEB4");
     void vfunc10() asm("func_8011AE98");
-    void vfunc11(s32 active) asm("func_8011AE7C");
+    void vfunc11(Unk_800CAA20* handle) asm("func_8011AE7C");
     void vfunc12() asm("func_8011AE60");
 };
 SIZE_ASSERT(Unk_800BC960, 0x28);

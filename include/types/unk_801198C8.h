@@ -4,6 +4,7 @@
 #include "common.h"
 
 class Unk_800BC6D0;
+class Unk_800BC6D0_Owner;
 class Unk_8011CB30;
 struct Unk_8011C070;
 
@@ -18,7 +19,7 @@ class Unk_801198C8 {
     Unk_801198C8() asm("func_801198C8");
     ~Unk_801198C8();
 
-    Unk_800BC6D0* func_80119430(const char* name, void* owner) asm("func_80119430");
+    Unk_800BC6D0* func_80119430(const char* name, Unk_800BC6D0_Owner* owner) asm("func_80119430");
     void func_801195D8(Unk_800BC6D0* effect) asm("func_801195D8");
     void func_801195E0(Unk_800BC6D0* effect) asm("func_801195E0");
     void func_801195E8(Unk_800BC6D0* effect) asm("func_801195E8");
