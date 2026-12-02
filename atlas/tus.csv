@@ -882,3 +882,4 @@ pad/main_80000FD8,pad,,,split,linker padding after tu_11B40's .rodata
 pad/main_80070B84,pad,,,split,linker padding after tu_29290's .data
 pad/main_80074094,pad,,,split,linker padding after tu_3A620's .data
 pad/main_80003558,pad,,,split,linker padding after tu_3A620's .rodata
+pad/main_80072BD4,pad,,,split,linker padding after tu_2CD50's .data

@@ -8,9 +8,11 @@
 #include "src/main/tu_4BF70.h"
 #include "src/main/tu_7FE0.h"
 
+INCLUDE_RODATA("src/main/tu_18120", D_800014F0);
+
 INCLUDE_RODATA("src/main/tu_18120", D_80001530);
 
-void GolFontBase::vfunc1(void* arg1, void* arg2) {
+void GolFontBase::vfunc1(const char* arg1, GolRenderDevice* arg2) {
     GolSurfaceFormat fmt;
 
     GolImgFile* ctx;
@@ -20,7 +22,7 @@ void GolFontBase::vfunc1(void* arg1, void* arg2) {
         ctx = &D_8006F630;
     }
 
-    ctx->vfunc3((const char*)arg1);
+    ctx->vfunc3(arg1);
 
     this->unk18 = ctx->unk44;
 
@@ -33,7 +35,7 @@ void GolFontBase::vfunc1(void* arg1, void* arg2) {
         D_8008CA40.flags |= 0x800;
     }
 
-    D_8006F624->vfunc16((GolRenderDevice*)arg2, ctx);
+    D_8006F624->vfunc16(arg2, ctx);
 
     fmt = D_8006F624->hdr;
 
@@ -53,7 +55,7 @@ void GolFontBase::vfunc1(void* arg1, void* arg2) {
 
 #ifdef NON_MATCHING
 // differs: register allocation and the branch layout around the first assert (paperboy-n64 draft)
-void GolFontBase::func_800176EC(void* arg1) {
+void GolFontBase::func_800176EC(const char* arg1) {
     char buf[256];
     u8* addr;
     s32 pitch;
@@ -258,7 +260,7 @@ void GolFontBase::func_80019924(s32 arg1) {
     }
 }
 
-void GolFontBase::func_80019990(void* a1, void* a2, u8* color, GolString* str, s32 count) {
+void GolFontBase::func_80019990(const char* a1, GolRenderDevice* a2, u8* color, GolString* str, s32 count) {
     if (this->unk24 != NULL) {
         this->vfunc9();
     }
@@ -278,7 +280,7 @@ void GolFontBase::func_80019990(void* a1, void* a2, u8* color, GolString* str, s
     this->vfunc1(a1, a2);
 }
 
-void GolFontBase::func_80019ABC(void* a1, void* a2, u8* color, u8* str, s32 count) {
+void GolFontBase::func_80019ABC(const char* a1, GolRenderDevice* a2, u8* color, u8* str, s32 count) {
     if (this->unk24 != NULL) {
         this->vfunc9();
     }
@@ -302,7 +304,7 @@ void GolFontBase::func_80019ABC(void* a1, void* a2, u8* color, u8* str, s32 coun
     this->vfunc1(a1, a2);
 }
 
-void GolFontBase::func_80019BE8(void* a1, GolString* str, s32 count) {
+void GolFontBase::func_80019BE8(GolRenderDevice* a1, GolString* str, s32 count) {
     if (this->unk24 != NULL) {
         this->vfunc9();
     }
@@ -314,7 +316,7 @@ void GolFontBase::func_80019BE8(void* a1, GolString* str, s32 count) {
     GolFontBase_DrawPos pos;
     pos.xy = this->unk2C.coords;
     pos.flag = 0;
-    this->vfunc1(&pos, a1);
+    this->vfunc1((const char*)&pos, a1);
 }
 
 void GolFontBase::func_80019CDC() {

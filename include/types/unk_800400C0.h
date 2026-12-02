@@ -7,6 +7,9 @@
 // Leaf classes of Unk_800400C0 (paperboy-n64's OtherBird, in types/gol_file_parser.h). They add
 // nothing; the TUs that construct one emit its vtable and destructor locally.
 
+// The parser Unk_80001498 reads text font tables with (tu_17910).
+class Unk_800013E8 : public Unk_800400C0 {};
+
 // The parser Unk_80000FA0 reads text animation files with (tu_11B40).
 class Unk_80000EF0 : public Unk_800400C0 {};
 

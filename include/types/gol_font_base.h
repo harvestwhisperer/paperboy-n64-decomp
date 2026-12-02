@@ -6,6 +6,7 @@
 #include "types/surface/color.h"
 
 class GolString;
+class GolRenderDevice;
 
 // The pen position at 0x2C: read as two aligned words, or copied as 8 unaligned bytes.
 struct GolFontBase_Coords {
@@ -56,24 +57,27 @@ struct GolFontBase {
     /* 0x3C */ // vptr
 
     GolFontBase();
-    virtual void vfunc1(void* a, void* b) asm("func_80017520");
-    virtual void vfunc2(void* a, void* b) = 0;
-    virtual GolSurface* vfunc3(s32 ch) = 0;
-    virtual void vfunc4() = 0;
-    virtual void vfunc5() = 0;
-    virtual void vfunc6() = 0;
+    // Builds the font from the image file `name`.
+    virtual void vfunc1(const char* name, GolRenderDevice* device) asm("func_80017520");
+    // Creates the glyph surfaces in the device's format.
+    virtual void vfunc2(GolRenderDevice* device, GolSurfaceFormat* format) = 0;
+    virtual GolSurface* vfunc3(s32 idx) = 0;
+    // Drawing: begin a string of numChars glyphs, select surface idx, draw a glyph, end.
+    virtual void vfunc4(GolRenderDevice* device, u32 numChars) = 0;
+    virtual void vfunc5(s32 idx) = 0;
+    virtual void vfunc6(Rect16970* src, Rect16970* dst) = 0;
     virtual void vfunc7() = 0;
     virtual ~GolFontBase();
     virtual void vfunc9() asm("func_800198C4");
 
-    void func_800176EC(void* arg1) asm("func_800176EC");
+    void func_800176EC(const char* name) asm("func_800176EC");
     void func_80017DA8() asm("func_80017DA8");
     s32 func_80019398(u16 ch) asm("func_80019398");
     void func_80019800(s32* buf, u8* addr, s32 pitch) asm("func_80019800");
     void func_80019924(s32 arg1) asm("func_80019924");
-    void func_80019990(void* a1, void* a2, u8* color, GolString* str, s32 count) asm("func_80019990");
-    void func_80019ABC(void* a1, void* a2, u8* color, u8* str, s32 count) asm("func_80019ABC");
-    void func_80019BE8(void* a1, GolString* str, s32 count) asm("func_80019BE8");
+    void func_80019990(const char* name, GolRenderDevice* device, u8* color, GolString* str, s32 count) asm("func_80019990");
+    void func_80019ABC(const char* name, GolRenderDevice* device, u8* color, u8* str, s32 count) asm("func_80019ABC");
+    void func_80019BE8(GolRenderDevice* device, GolString* str, s32 count) asm("func_80019BE8");
     void func_80019CDC() asm("func_80019CDC");
     void func_80019D98(ColorRGBA* arg1) asm("func_80019D98");
     void func_80019DB0(ColorRGBA* arg1) asm("func_80019DB0");

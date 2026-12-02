@@ -160,11 +160,12 @@ D_800012C8,rodata,,800012C8,800012C8,,pad/main_800012C8,,auto,linker padding aft
 _vt.12GolDrawState,rodata,,800012D0,800012D0,,src/main/tu_17440,,tentative,
 _vt.17GolDisplaySurface,rodata,,80001320,80001320,,src/main/tu_177B0,,tentative,
 _vt.22GdbModelIndexArrayBase,rodata,,800013A0,800013A0,,src/main/tu_17880,,tentative,
-D_800013C0,rodata,,800013C0,800013C0,,src/main/tu_17910,,auto,
-D_800013C4,rodata,,800013C4,800013C4,,src/main/tu_17910,,auto,
+D_800013C0,rodata,,800013C0,800013C0,,src/main/tu_17910,literal,auto,
+D_800013C4,rodata,,800013C4,800013C4,,src/main/tu_17910,literal,auto,
 jtbl_800013D0,rodata,,800013D0,800013D0,,src/main/tu_17910,,auto,
-D_800013E8,rodata,,800013E8,800013E8,,src/main/tu_17910,,auto,
-D_80001498,rodata,,80001498,80001498,,src/main/tu_17910,,auto,
+D_800013E8,rodata,,800013E8,800013E8,,src/main/tu_17910,static,auto,_vt.12Unk_800013E8: local copy of the text parser's vtable (rename pending)
+D_80001498,rodata,,80001498,80001498,,src/main/tu_17910,global,auto,_vt.12Unk_80001498 (rename pending)
+D_800014F0,rodata,,800014F0,800014F0,,src/main/tu_18120,,auto,default character set string (D_8006F628 points to it)
 D_80001530,rodata,,80001530,80001530,,src/main/tu_18120,,auto,
 D_80001534,rodata,,80001534,80001534,,src/main/tu_18120,,auto,
 D_80001564,rodata,,80001564,80001564,,src/main/tu_18120,,auto,
@@ -313,8 +314,8 @@ D_80002904,rodata,,80002904,80002904,,pad/main_80002904,,auto,linker padding aft
 D_80002910,rodata,,80002910,80002910,,src/main/tu_2C9A0,literal,auto,
 _vt.12Unk_80002918,rodata,,80002918,80002918,,src/main/tu_2C9A0,,auto,
 D_80002998,rodata,,80002998,80002998,,pad/main_80002998,,auto,linker padding after tu_2C9A0's .rodata
-D_800029A0,rodata,,800029A0,800029A0,,src/main/tu_2CD50,,auto,
-D_800029A8,rodata,,800029A8,800029A8,,src/main/tu_2CD50,,auto,
+D_800029A0,rodata,,800029A0,800029A0,,src/main/tu_2CD50,literal,auto,
+D_800029A8,rodata,,800029A8,800029A8,,src/main/tu_2CD50,global,auto,_vt.12Unk_800029A8 (rename pending)
 D_80002A00,rodata,,80002A00,80002A00,,src/main/tu_2D1C0,,auto,
 D_80002A08,rodata,,80002A08,80002A08,,src/main/tu_2D1C0,,auto,
 D_80002A60,rodata,,80002A60,80002A60,,src/main/tu_2DC10,,auto,
@@ -1237,9 +1238,9 @@ func_8001733C,func,,8001733C,8001734C,,src/main/tu_17910,,auto,
 func_80017344,func,,80017344,80017354,,src/main/tu_17910,,auto,
 func_8001734C,func,,8001734C,8001735C,,src/main/tu_17910,,auto,
 func_80017398,func,,80017398,800173A8,,src/main/tu_17910,,auto,
-func_80017428,func,,80017428,80017438,,src/main/tu_17910,,auto,
-func_80017470,func,,80017470,80017480,,src/main/tu_17910,,auto,
-func_800174AC,func,,800174AC,800174BC,,src/main/tu_17910,,auto,
+func_80017428,func,,80017428,80017438,,src/main/tu_17910,,auto,_._12Unk_80001498 (rename pending)
+func_80017470,func,,80017470,80017480,,src/main/tu_17910,,auto,Unk_80001498 constructor (asm label)
+func_800174AC,func,,800174AC,800174BC,,src/main/tu_17910,static,auto,_._12Unk_800013E8: local copy of the text parser's implicit destructor (rename pending)
 func_800174C8,func,,800174C8,800174D8,,src/main/tu_17910,,auto,
 func_800174D4,func,,800174D4,800174E4,,src/main/tu_17910,,auto,
 func_800174FC,func,,800174FC,8001750C,,src/main/tu_17910,,auto,
@@ -1904,8 +1905,8 @@ func_8002C2D8,func,,8002C2D8,8002C2D8,,src/main/tu_2CD50,,auto,
 func_8002C2F0,func,,8002C2F0,8002C2F0,,src/main/tu_2CD50,,auto,
 func_8002C3FC,func,,8002C3FC,8002C3FC,,src/main/tu_2CD50,,auto,
 func_8002C49C,func,,8002C49C,8002C49C,,src/main/tu_2CD50,,auto,
-func_8002C52C,func,,8002C52C,8002C52C,,src/main/tu_2CD50,,auto,
-func_8002C574,func,,8002C574,8002C574,,src/main/tu_2CD50,,auto,
+func_8002C52C,func,,8002C52C,8002C52C,,src/main/tu_2CD50,,auto,_._12Unk_800029A8 (rename pending)
+func_8002C574,func,,8002C574,8002C574,,src/main/tu_2CD50,,auto,Unk_800029A8 constructor (asm label)
 func_8002C5C0,func,,8002C5C0,8002C5C0,,src/main/tu_2D1C0,,auto,
 func_8002C778,func,,8002C778,8002C778,,src/main/tu_2D1C0,,auto,
 func_8002CABC,func,,8002CABC,8002CABC,,src/main/tu_2D1C0,,auto,
@@ -3428,7 +3429,8 @@ D_80072BB0,data,,80072BB0,80072C60,,src/main/tu_2C6A0,,auto,
 D_80072BB4,data,,80072BB4,80072C64,,pad/main_80072BB4,,auto,linker padding after tu_2C6A0's .data
 D_80072BC0,data,,80072BC0,80072C70,,src/main/tu_2C9A0,,auto,
 D_80072BC4,data,,80072BC4,80072C74,,pad/main_80072BC4,,auto,linker padding after tu_2C9A0's .data
-D_80072BD0,data,,80072BD0,80072C80,,src/main/tu_2CD50,,auto,
+D_80072BD0,data,,80072BD0,80072C80,,src/main/tu_2CD50,global,auto,heap id for Unk_800029A8's arrays (-1)
+D_80072BD4,data,,80072BD4,80072C84,,pad/main_80072BD4,,auto,linker padding after tu_2CD50's .data
 D_80072BE0,data,,80072BE0,80072C90,,src/main/tu_2DC10,,auto,
 D_80072BF0,data,,80072BF0,80072CA0,,src/main/tu_2EBF0,,auto,
 D_80072C00,data,,80072C00,80072CB0,,src/main/tu_2F430,,auto,
