@@ -58,8 +58,8 @@ s32 Unk_80000B78::vfunc9(s32 a, s32 b, s32 c, s32 d) {
     this->unk84 = c;
     this->unk0 = (this->unk0 & ~0x7A) | (d & 0x78);
     s32 r = this->vfunc14(this->unk0);
-    s32 result = this->unk70->vfunc4(a, b, c, r);
-    GolRenderDevice* device = *(GolRenderDevice**)((u8*)this->unk70 + 0x1C);
+    s32 result = this->unk70->vfunc5(a, b, c, r);
+    GolRenderDevice* device = this->unk70->unk1C;
     this->unk78 = (s32)device;
     this->unk74 = (s32)device->vfunc6();
     this->unk0 |= 2;
@@ -86,7 +86,7 @@ void Unk_80000B78::vfunc5() {
 
 void Unk_80000B78::vfunc4() {
     this->unk6C = &this->inner;
-    this->unk70 = func_80039420(&this->inner);
+    this->unk70 = (Unk_800025D0*)func_80039420(&this->inner);
 }
 
 void Unk_80000B78::vfunc7() {
@@ -95,7 +95,7 @@ void Unk_80000B78::vfunc7() {
 
 void Unk_80000B78::vfunc6() {
     N64ControllerSystem* sub = &this->subD0E8;
-    sub->sched = (OSSched*)((u8*)this->unk70 + 0x20);
+    sub->sched = &this->unk70->scheduler;
     sub->func_80046BC0();
 }
 
@@ -105,11 +105,11 @@ void Unk_80000B78::vfunc3() {
 }
 
 void Unk_80000B78::vfunc10() {
-    Unk_8000C780* h = this->unk70;
+    Unk_800025D0* h = this->unk70;
     this->unk74 = 0;
     this->unk78 = 0;
     if (h != NULL && (h->unkC & 1)) {
-        h->vfunc5();
+        h->vfunc6();
     }
     this->unk0 &= ~2;
 }

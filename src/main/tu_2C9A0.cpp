@@ -40,7 +40,7 @@ void Unk_80002918::vfunc2(u8** outAddr, s32* outPitch, s32 mode) {
     }
 }
 
-void Unk_80002918::vfunc6() {
+void Unk_80002918::vfunc6(s32) {
     u8* t = this->unk18;
     this->unk18 = this->unk38;
     this->unk38 = t;
@@ -65,14 +65,14 @@ void Unk_80002918::vfunc15() {
     this->GolDisplaySurface::vfunc15();
 }
 
-void Unk_80002918::vfunc14(void* buf, u16 w, u16 h, u32 bpp) {
-    Unk_800025D0* ctx = (Unk_800025D0*)buf;
+void Unk_80002918::vfunc14(GolDrawState* owner, s32 w, s32 h, u32 bpp) {
+    Unk_800025D0* ctx = (Unk_800025D0*)owner;
     if (this->unk22 & 1) {
         this->vfunc15();
     }
     this->unk26 = w;
     this->unk22 = 1;
-    this->unk30 = buf;
+    this->unk30 = owner;
     this->unk28 = h;
     this->unk38 = NULL;
     this->hdr.maskRed = 0xF800;

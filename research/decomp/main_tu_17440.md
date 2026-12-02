@@ -5,8 +5,9 @@
   defaults 320×240×16), mode flags (`unkC`), the surface (`unk10`). Slot 9 opens the mode and
   has the surface allocate its buffers; slot 5 reopens; slots 6/8 close.
 - Data owned: `.rodata` `_vt.12GolDrawState`.
-- Types: `include/types/render/draw_state.h`; `Unk_80016840` added there: the surface as these
-  functions call it (paperboy-n64's local `StructYYSubA8Unk10`).
+- Types: `include/types/render/draw_state.h`. `unk10` is a `GolDisplaySurface` (paperboy-n64's
+  local `StructYYSubA8Unk10`, pass 1's `Unk_80016840`): `Unk_800025D0` points it at its
+  `Unk_80002918`, and slot 14 takes the draw state (stored as `GolDisplaySurface::unk30`).
 - Versions: identical.
 
 ## Functions (ROM order)
@@ -22,6 +23,5 @@
 | `func_80016AB8`…`func_80016B9C` | flag bits, size, surface accessors | | matching | |
 
 ## Open questions
-- `Unk_80016840` is probably `GolDisplaySurface` (`Unk_80002918` in `Unk_800025D0`): layout and
-  slots 6/14/15 agree, but slot 6 takes an argument here and slot 14 gets the draw state and
-  full words, where `GolDisplaySurface::vfunc14` takes `(void*, u16, u16, u32)`.
+- Settled in pass 2: `Unk_80016840` is `GolDisplaySurface`; slot 6 takes an (unused) `s32`,
+  slot 14 is `(GolDrawState* owner, s32 w, s32 h, u32 bpp)` (full words from the caller).

@@ -78,22 +78,21 @@ void GolModelEntity::vfunc10(void* arg) {
     }
 }
 
-void GolModelEntity::vfunc8(SceneRenderer* scene) {
-    GolRenderDevice* dev = (GolRenderDevice*)scene;
+void GolModelEntity::vfunc8(GolRenderDevice* dev) {
     s32 f = flags;
     if (f & 0xC) {
         if (*(s32*)&yawRate != 0) {
             f32 yaw = func_80023FB0();
             f32 pitch = func_80023F90();
-            dev->vfunc43((Unk_80025E7C*)this, yaw, pitch);
+            dev->vfunc43(this, yaw, pitch);
             return;
         }
         if (f & 4) {
-            dev->vfunc41((Unk_80025E7C*)this);
+            dev->vfunc41(this);
             return;
         }
     }
-    dev->vfunc35((UNK)this);
+    dev->vfunc35(this);
 }
 
 void GolModelEntity::func_8002414C(s32 index, Vec3f* outPos, f32* outRadius) {
@@ -158,11 +157,11 @@ void GolModelEntity::func_800243D0(Mat4f* out, s32 index) {
     func_800220D0(out, scale * extent);
 }
 
-void GolModelEntity::vfunc24() {
+void GolModelEntity::vfunc24(s32) {
 }
 
-s32 GolModelEntity::vfunc23() {
-    return 0;
+Unk_80025E7C_Item* GolModelEntity::vfunc23(s32) {
+    return NULL;
 }
 
 void GolModelEntity::vfunc6(Vec3f* point, GolWorldEntity_FrustumResult* result) {

@@ -269,7 +269,7 @@ GolPaletteBase* GolSurface::vfunc8() {
 void GolSurface::vfunc7() {
 }
 
-void GolSurface::vfunc6() {
+void GolSurface::vfunc6(s32) {
 }
 
 void GolSurface::vfunc5() {

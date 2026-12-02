@@ -19,7 +19,7 @@ void GolApp::func_8000C74C() {
 }
 
 void GolApp::vfunc1() {
-    this->unk70->vfunc6();
+    this->unk70->vfunc7();
 }
 
 void GolApp::func_8000C7AC() {
@@ -137,7 +137,7 @@ s32 GolApp::func_8000CABC() {
     return this->unk74;
 }
 
-Unk_8000C780* GolApp::func_8000CAC8() {
+Unk_800025D0* GolApp::func_8000CAC8() {
     return this->unk70;
 }
 

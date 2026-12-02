@@ -11,8 +11,8 @@ s32 GolBillboard::vfunc9() {
     return unk34->flags & 0x1100;
 }
 
-void GolBillboard::vfunc8(SceneRenderer* scene) {
-    ((GolRenderDevice*)scene)->vfunc45((UNK)this);
+void GolBillboard::vfunc8(GolRenderDevice* dev) {
+    dev->vfunc45(this);
 }
 
 FennecEntry* GolBillboard::func_801251EC() {

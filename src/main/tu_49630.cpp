@@ -1,4 +1,5 @@
 #include "common.h"
+#include "PR/os_cache.h"
 #include "types/gol_stream.h"
 #include "types/gol_file_source.h"
 #include "src/main/tu_49630.h"

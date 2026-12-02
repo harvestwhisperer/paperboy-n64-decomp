@@ -5,10 +5,15 @@
 #include "types/gol_surface_format.h"
 #include "types/gol_name_table.h"
 #include "types/vector.h"
+#include "types/gol_camera_base.h"
+#include "types/gol_transform_base.h"
+#include "types/gol_world_entity.h"
 
 class Unk_800025D0;
 class Unk_80002918;
 class GolSurface;
+struct GolModelEntity;
+struct GolBillboard;
 
 // An entry of GolRenderDevice's four resource lists (unk34..unk40): a name table with a link.
 struct Unk_80024F30 : GolNameTable {
@@ -22,91 +27,12 @@ struct Unk_80024F30 : GolNameTable {
     virtual UNK vfunc8() = 0;
 };
 
-struct Unk_80025E7C_Inner {
-    /* 0x00 */ s32 unk0;
-    /* 0x04 */ s32 unk4;
-    /* 0x08 */ s32 unk8;
-    /* 0x0C */ // vptr
-
-    virtual UNK vfunc1() = 0;
-    virtual UNK vfunc2() = 0;
-    virtual UNK vfunc3() = 0;
-    virtual UNK vfunc4() = 0;
-    virtual UNK vfunc5() = 0;
-    virtual UNK vfunc6() = 0;
-    virtual UNK vfunc7() = 0;
-    virtual UNK vfunc8() = 0;
-    virtual void vfunc9(f32* a, f32* b) = 0;
-    virtual UNK vfunc10() = 0;
-    virtual UNK vfunc11() = 0;
-    virtual UNK vfunc12() = 0;
-    virtual UNK vfunc13() = 0;
-    virtual UNK vfunc14() = 0;
-    virtual UNK vfunc15() = 0;
-    virtual UNK vfunc16() = 0;
-    virtual UNK vfunc17(UNK) = 0;
-};
-
-// GolRenderDevice::unk8.
-struct Unk_8002699C {
-    /* 0x00 */ Unk_80025E7C_Inner* inner;
-    /* 0x04 */ u8 pad4[0x2C];
-    /* 0x30 */ u32 data[51];
-};
-
-// What Unk_80025E7C::vfunc6 fills in.
-struct Unk_80025E7C_Geom {
-    /* 0x00 */ s32 status;
-    /* 0x04 */ s32 idx;
-    /* 0x08 */ f32 vec_a[3];
+// What GolModelEntity::vfunc6 fills in for GolRenderDevice::vfunc41/vfunc42: the frustum result
+// (in view, model index), then the entity's two direction vectors.
+struct Unk_80025E7C_Geom : GolWorldEntity_FrustumResult {
+    /* 0x08 */ Vec3f vec_a;
     /* 0x14 */ f32 pad14;
-    /* 0x18 */ f32 vec_b[3];
-};
-
-// What Unk_80025E7C::vfunc23 returns.
-struct Unk_80025E7C_Item {
-    /* 0x00 */ s32 unk0;
-    /* 0x04 */ s32 unk4;
-    /* 0x08 */ // vptr
-
-    virtual UNK vfunc1() = 0;
-    virtual UNK vfunc2() = 0;
-    virtual UNK vfunc3() = 0;
-    virtual UNK vfunc4() = 0;
-    virtual UNK vfunc5() = 0;
-    virtual UNK vfunc6() = 0;
-    virtual Unk_80025E7C_Inner* vfunc7(s32) = 0;
-};
-
-// The object GolRenderDevice::vfunc41/vfunc42 shade (vptr at 0x30, like GolWorldEntity).
-struct Unk_80025E7C {
-    /* 0x00 */ char pad0[0x30];
-    /* 0x30 */ // vptr
-
-    virtual UNK vfunc1() = 0;
-    virtual UNK vfunc2() = 0;
-    virtual UNK vfunc3() = 0;
-    virtual UNK vfunc4() = 0;
-    virtual UNK vfunc5() = 0;
-    virtual void vfunc6(void* src, Unk_80025E7C_Geom* out) = 0;
-    virtual UNK vfunc7() = 0;
-    virtual UNK vfunc8() = 0;
-    virtual UNK vfunc9() = 0;
-    virtual UNK vfunc10() = 0;
-    virtual UNK vfunc11() = 0;
-    virtual UNK vfunc12() = 0;
-    virtual UNK vfunc13() = 0;
-    virtual void vfunc14(f32* in, f32* out) = 0;
-    virtual UNK vfunc15() = 0;
-    virtual UNK vfunc16() = 0;
-    virtual void vfunc17(f32* in, f32* out) = 0;
-    virtual UNK vfunc18() = 0;
-    virtual UNK vfunc19() = 0;
-    virtual UNK vfunc20() = 0;
-    virtual UNK vfunc21() = 0;
-    virtual UNK vfunc22() = 0;
-    virtual Unk_80025E7C_Item* vfunc23(s32 idx) = 0;
-    virtual void vfunc24(s32 idx) = 0;
+    /* 0x18 */ Vec3f vec_b;
 };
 
 class GolRenderDevice {
@@ -114,7 +40,7 @@ class GolRenderDevice {
     /* 0x000 */ s32 flags;
     /* 0x004 */ u16 unk4;
     /* 0x006 */ u16 unk6;
-    /* 0x008 */ Unk_8002699C* unk8;
+    /* 0x008 */ GolCameraBase* unk8;
     /* 0x00C */ s32 unkC;
     /* 0x010 */ s32 unk10;
     /* 0x014 */ s32 unk14;
@@ -129,8 +55,8 @@ class GolRenderDevice {
     /* 0x038 */ Unk_80024F30* unk38;
     /* 0x03C */ Unk_80024F30* unk3C;
     /* 0x040 */ Unk_80024F30* unk40;
-    /* 0x044 */ s32 unk44;
-    /* 0x048 */ u8 unk48[0xCC];
+    /* 0x044 */ GolRenderDevice* next; // in its draw state's list (GolCommonDrawState::unk18)
+    /* 0x048 */ FrustumData unk48;
     /* 0x114 */ s32 unk114;
     /* 0x118 */ u32 unk118;
     /* 0x11C */ s32 unk11C;
@@ -144,7 +70,7 @@ class GolRenderDevice {
     virtual void vfunc4(struct GolSurfaceFormat* req, struct GolSurfaceFormat* out, s32 flag) asm("func_80025238");
     virtual UNK vfunc5(UNK) = 0;
     virtual GolSurface* vfunc6() = 0;
-    virtual UNK vfunc7(UNK) = 0;
+    virtual void vfunc7() = 0;
     virtual UNK vfunc8(UNK) = 0;
     virtual UNK vfunc9(UNK) = 0;
     virtual void vfunc10() asm("func_80026310");
@@ -172,17 +98,17 @@ class GolRenderDevice {
     virtual UNK vfunc32(UNK) = 0;
     virtual UNK vfunc33(UNK) = 0;
     virtual UNK vfunc34(UNK) = 0;
-    virtual void vfunc35(UNK arg) = 0;
+    virtual void vfunc35(GolModelEntity* entity) = 0;
     virtual UNK vfunc36(UNK) = 0;
     virtual void vfunc37() asm("func_800264E4");
     virtual void vfunc38() asm("func_800264DC");
     virtual void vfunc39() asm("func_800264D4");
     virtual void vfunc40() asm("func_800264CC");
-    virtual void vfunc41(Unk_80025E7C* arg1) asm("func_80025E7C");
-    virtual void vfunc42(Unk_80025E7C* arg1, Vec3f* arg2, Vec3f* arg3, Vec3f* arg4) asm("func_800260AC");
-    virtual void vfunc43(Unk_80025E7C* arg, f32 f1, f32 f2) asm("func_800264A0");
+    virtual void vfunc41(GolModelEntity* entity) asm("func_80025E7C");
+    virtual void vfunc42(GolModelEntity* entity, Vec3f* arg2, Vec3f* arg3, Vec3f* arg4) asm("func_800260AC");
+    virtual void vfunc43(GolModelEntity* entity, f32 f1, f32 f2) asm("func_800264A0");
     virtual UNK vfunc44(UNK) = 0;
-    virtual UNK vfunc45(UNK) = 0;
+    virtual s32 vfunc45(GolBillboard* billboard) = 0;
     virtual void vfunc46(s16 a, s16 b) asm("func_80026488");
     virtual void vfunc47() asm("func_80026474");
     virtual void vfunc48(const char* src) asm("func_80026450");
@@ -229,14 +155,14 @@ class GolRenderDevice {
     u16 func_80026978() asm("func_80026978");
     u16 func_80026984() asm("func_80026984");
     s32 func_80026990() asm("func_80026990");
-    void func_8002699C(UNK arg) asm("func_8002699C");
-    void func_800269D0(u32* dst) asm("func_800269D0");
-    void* func_80026A24() asm("func_80026A24");
+    void func_8002699C(f32* vec) asm("func_8002699C");
+    void func_800269D0(FrustumNearData* dst) asm("func_800269D0");
+    FrustumData* func_80026A24() asm("func_80026A24");
     s32 func_80026A2C(s32 i) asm("func_80026A2C");
     s32 func_80026A40() asm("func_80026A40");
     s32 func_80026A4C() asm("func_80026A4C");
-    Unk_8002699C* func_80026A58() asm("func_80026A58");
-    void func_80026A64(u32* dst) asm("func_80026A64");
+    GolCameraBase* func_80026A58() asm("func_80026A58");
+    void func_80026A64(FrustumData* dst) asm("func_80026A64");
     s32 func_80026AB8() asm("func_80026AB8");
     s32 func_80026AC4() asm("func_80026AC4");
     s32 func_80026AD0() asm("func_80026AD0");
@@ -247,8 +173,8 @@ class GolRenderDevice {
     s32 func_80026B0C() asm("func_80026B0C");
     s32 func_80026B18() asm("func_80026B18");
     s32 func_80026B24() asm("func_80026B24");
-    s32 func_80026B30() asm("func_80026B30");
-    void func_80026B3C(s32 v) asm("func_80026B3C");
+    GolRenderDevice* func_80026B30() asm("func_80026B30");
+    void func_80026B3C(GolRenderDevice* v) asm("func_80026B3C");
 };
 
 class N64RenderContext : public GolRenderDevice {
@@ -261,7 +187,7 @@ class N64RenderContext : public GolRenderDevice {
     ~N64RenderContext(); // _._16N64RenderContext
     UNK vfunc5(UNK) asm("func_8003758C");
     GolSurface* vfunc6() asm("func_80036A54");
-    UNK vfunc7(UNK) asm("func_80037320");
+    void vfunc7() asm("func_80037320");
     UNK vfunc8(UNK) asm("func_80036C00");
     UNK vfunc9(UNK) asm("func_80037540");
     void vfunc12(s32 val) asm("func_80036280");
@@ -277,13 +203,13 @@ class N64RenderContext : public GolRenderDevice {
     UNK vfunc32(UNK) asm("func_80036420");
     UNK vfunc33(UNK) asm("func_80036418");
     UNK vfunc34(UNK) asm("func_80033098");
-    void vfunc35(UNK arg) asm("func_8003747C");
+    void vfunc35(GolModelEntity* entity) asm("func_8003747C");
     UNK vfunc36(UNK) asm("func_800316E4");
     void vfunc37() asm("func_80033FD8");
     void vfunc39() asm("func_8003636C");
-    void vfunc43(Unk_80025E7C* arg, f32 f1, f32 f2) asm("func_80030E88");
+    void vfunc43(GolModelEntity* entity, f32 f1, f32 f2) asm("func_80030E88");
     UNK vfunc44(UNK) asm("func_800373C8");
-    UNK vfunc45(UNK) asm("func_80031A0C");
+    s32 vfunc45(GolBillboard* billboard) asm("func_80031A0C");
     void vfunc46(s16 a, s16 b) asm("func_800362C8");
     void vfunc47() asm("func_800362C0");
     UNK vfunc52(UNK) asm("func_80036A60");

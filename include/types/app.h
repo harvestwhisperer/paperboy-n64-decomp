@@ -17,7 +17,6 @@ class GolApp;
 class Unk_80000BF8;
 class Unk_80003278;
 class Unk_80000B78;
-class Unk_80010A6C;
 class GolDrawState;
 class GolCommonDrawState;
 class Unk_80002918;
@@ -30,21 +29,7 @@ class Unk_80003BF8;
 class Unk_80003E38;
 class Unk_80000830;
 
-class Unk_8000C780 {
-  public:
-    /* 0x00 */ char pad0[0xC];
-    /* 0x0C */ s32 unkC;
-    /* 0x10 */ char pad10[0x4];
-    /* 0x14 */ // vtable
-
-    virtual ~Unk_8000C780();
-    virtual void vfunc1();
-    virtual void vfunc2();
-    virtual void vfunc3();
-    virtual s32 vfunc4(s32, s32, s32, s32);
-    virtual void vfunc5();
-    virtual void vfunc6();
-};
+class Unk_8000C780; // func_80039420 (src/main/tu_39890.h) still returns this; it is an Unk_800025D0
 
 class Unk_8000C74C {
   public:
@@ -60,7 +45,7 @@ class GolApp {
     /* 0x34 */ GolFileSource archives[1];
     /* 0x68 */ s32 unk68;
     /* 0x6C */ Unk_80003278* unk6C;
-    /* 0x70 */ Unk_8000C780* unk70;
+    /* 0x70 */ Unk_800025D0* unk70;
     /* 0x74 */ s32 unk74;
     /* 0x78 */ s32 unk78;
     /* 0x7C */ s32 unk7C;
@@ -93,7 +78,7 @@ class GolApp {
     s32 func_8000CAA4() asm("func_8000CAA4");
     s32 func_8000CAB0() asm("func_8000CAB0");
     s32 func_8000CABC() asm("func_8000CABC");
-    Unk_8000C780* func_8000CAC8() asm("func_8000CAC8");
+    Unk_800025D0* func_8000CAC8() asm("func_8000CAC8");
     Unk_80003278* func_8000CAD4() asm("func_8000CAD4");
     s32 func_8000CAE0() asm("func_8000CAE0");
     s32 func_8000CAF0() asm("func_8000CAF0");
