@@ -344,10 +344,10 @@ D_80002C58,rodata,,80002C58,80002C58,,src/main/tu_2F750,,auto,
 D_80002CF0,rodata,,80002CF0,80002CF0,,src/main/tu_313F0,literal,auto,empty string
 _vt.12Unk_80002CF8,rodata,,80002CF8,80002CF8,,src/main/tu_313F0,,auto,
 D_80002D48,rodata,,80002D48,80002D48,,pad/main_80002D48,,auto,linker padding after tu_313F0's .rodata
-D_80002D50,rodata,,80002D50,80002D50,,src/main/tu_318E0,,auto,
-D_80002D54,rodata,,80002D54,80002D54,,src/main/tu_318E0,,auto,
-D_80002D58,rodata,,80002D58,80002D58,,src/main/tu_318E0,,auto,
-D_80002D5C,rodata,,80002D5C,80002D5C,,src/main/tu_318E0,,auto,
+D_80002D50,rodata,,80002D50,80002D50,,src/main/tu_318E0,literal,auto,
+D_80002D54,rodata,,80002D54,80002D54,,src/main/tu_318E0,literal,auto,
+D_80002D58,rodata,,80002D58,80002D58,,src/main/tu_318E0,literal,auto,
+D_80002D5C,rodata,,80002D5C,80002D5C,,src/main/tu_318E0,literal,auto,
 D_80002D60,rodata,,80002D60,80002D60,,src/main/tu_318E0,,auto,
 D_80002D64,rodata,,80002D64,80002D64,,src/main/tu_318E0,,auto,
 D_80002D68,rodata,,80002D68,80002D68,,src/main/tu_318E0,,auto,
@@ -2968,6 +2968,7 @@ func_8004E250,func,,8004E250,8004E290,,src/main/tu_4EE50,,auto,
 rspbootTextStart,text,,8004E4A0,8004E4E0,,rsp/rspboot,global,lib,RSP boot microcode text
 gspF3DEX2_NoN_fifoTextStart,text,,8004E570,8004E5B0,,rsp/gspF3DEX2_NoN_fifo,global,lib,F3DEX2.NoN fifo 2.08 text (version string in its data)
 rspbootTextEnd,const,,8004E570,8004E5B0,,rsp/rspboot,global,lib,"end of rspboot's text (= gspF3DEX2_NoN_fifoTextStart), libmus __OsSchedDoTask"
+gspF3DEX2_NoN_fifoTextEnd,const,,8004F900,8004F940,,rsp/gspF3DEX2_NoN_fifo,global,lib,end of F3DEX2.NoN fifo text (= n_aspMainTextStart); N64RenderContext::vfunc60
 n_aspMainTextStart,text,,8004F900,8004F940,,rsp/n_aspMain,global,lib,n_audio microcode text
 Fstop,func,,80050560,800505A0,,lib/libmus/src/player,global,lib,
 Fwave,func,,80050580,800505C0,,lib/libmus/src/player,global,lib,
@@ -3512,6 +3513,7 @@ D_80076D60,data,,80076D60,80076E10,,src/main/tu_4DF80,,auto,
 D_80076D70,data,,80076D70,80076E20,,src/main/tu_4DF80,,auto,
 D_80076D80,data,,80076D80,80076E30,,src/main/tu_4E790,,auto,
 gspF3DEX2_NoN_fifoDataStart,data,,80076D90,80076E40,0x420,rsp/gspF3DEX2_NoN_fifo,global,lib,F3DEX2.NoN fifo 2.08 data
+gspF3DEX2_NoN_fifoDataEnd,const,,800771B0,80077260,,rsp/gspF3DEX2_NoN_fifo,global,lib,end of F3DEX2.NoN fifo data (= n_aspMainDataStart); N64RenderContext::vfunc60
 n_aspMainDataStart,data,,800771B0,80077260,0x2B0,rsp/n_aspMain,global,lib,n_audio microcode data
 jumptable,data,,80077460,80077510,,lib/libmus/src/player,global,lib,
 D_80077514,data,,80077514,800775C4,,pad/main_80077514,,auto,linker padding after player's .data

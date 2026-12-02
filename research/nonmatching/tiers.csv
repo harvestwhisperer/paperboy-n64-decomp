@@ -14,3 +14,8 @@ func_8003DAB8,src/main/tu_3DE40,2,the found-in-walk unlink is placed after the l
 func_80007660,src/main/tu_7FE0,2,register allocation of the running total (a1/s1) and one instruction more
 func_800078DC,src/main/tu_7FE0,1,the code matches; the ROM has 8 bytes of linker padding after its jump table (TU boundary before func_80007A60)
 func_80036108,src/main/tu_318E0,2,"pal only: the ROM places its 1.0f literal after the vtable in .rodata (us matches)"
+func_80030E88,src/main/tu_318E0,1,"the skeleton call keeps `override` in $s5 where the ROM copies it to $s0"
+func_80031170,src/main/tu_318E0,2,"register allocation and scheduling throughout (0x554 vs 0x574 bytes)"
+func_800316E4,src/main/tu_318E0,2,"$a0/$v1 swapped in the billboard tests; the front/back flag is computed with srl/xori"
+func_80033098,src/main/tu_318E0,1,"register allocation only (display list pointer, scale factors, ST temporaries)"
+func_80033528,src/main/tu_318E0,2,"load-block word: the ROM puts MIN(lrs, 0x7FF) and the dxt divisor in branch arms (0x6C bytes longer)"

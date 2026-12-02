@@ -148,9 +148,9 @@ class GolRenderDevice {
     virtual void vfunc31(void* src, f32 a2, s32 x, s32 y, s32 w, s32 h, s32 x2, s32 y2, s32 w2, s32 h2) = 0;
     virtual void vfunc32(void* src, f32 a2, s32 x, s32 y, s32 w, s32 h) = 0;
     virtual void vfunc33() = 0;
-    virtual s32 vfunc34(Unk_80033098* v0, Unk_80033098* v1, Unk_80033098* v2, GolMaterial* material) = 0;
+    virtual void vfunc34(Unk_80033098* v0, Unk_80033098* v1, Unk_80033098* v2, GolMaterial* material) = 0;
     virtual void vfunc35(GolModelEntity* entity) = 0;
-    virtual s32 vfunc36(Unk_800316E4* entity) = 0;
+    virtual void vfunc36(Unk_800316E4* entity) = 0;
     virtual void vfunc37(GolModelEntity* entity, Unk_80033FD8* cb, s32 idx) asm("func_800264E4");
     virtual void vfunc38() asm("func_800264DC");
     virtual void vfunc39(GolModelEntity* entity, Unk_80033FD8* cb, s32 idx) asm("func_800264D4");
@@ -159,7 +159,7 @@ class GolRenderDevice {
     virtual void vfunc42(GolModelEntity* entity, Vec3f* arg2, Vec3f* arg3, Vec3f* arg4) asm("func_800260AC");
     virtual void vfunc43(GolModelEntity* entity, f32 f1, f32 f2) asm("func_800264A0");
     virtual void vfunc44(GolModelEntity* entity, GolWorldEntity_FrustumResult* result) = 0;
-    virtual s32 vfunc45(GolBillboard* billboard) = 0;
+    virtual void vfunc45(GolBillboard* billboard) = 0;
     virtual void vfunc46(s32 a, s32 b) asm("func_80026488");
     virtual void vfunc47() asm("func_80026474");
     virtual void vfunc48(const char* src) asm("func_80026450");
@@ -226,6 +226,15 @@ class GolRenderDevice {
     s32 func_80026B24() asm("func_80026B24");
     GolRenderDevice* func_80026B30() asm("func_80026B30");
     void func_80026B3C(GolRenderDevice* v) asm("func_80026B3C");
+};
+
+// A node of the lists func_8011DC28 sorts an Unk_800316E4's tree into (front to back, back to
+// front); unk1A clear means the node lies inside the view volume.
+struct Unk_8011DC28_Node {
+    /* 0x00 */ u8 pad0[0xC];
+    /* 0x0C */ Unk_8011DC28_Node* next[2];
+    /* 0x14 */ u8 pad14[0x6];
+    /* 0x1A */ u16 unk1A;
 };
 
 // A vertex N64RenderContext::func_800341F0 transforms for a vfunc37 callback (unkCE4).
@@ -352,14 +361,14 @@ class N64RenderContext : public GolRenderDevice {
     void vfunc31(void* src, f32 a2, s32 x, s32 y, s32 w, s32 h, s32 x2, s32 y2, s32 w2, s32 h2) asm("func_800364E0");
     void vfunc32(void* src, f32 a2, s32 x, s32 y, s32 w, s32 h) asm("func_80036420");
     void vfunc33() asm("func_80036418");
-    s32 vfunc34(Unk_80033098* v0, Unk_80033098* v1, Unk_80033098* v2, GolMaterial* material) asm("func_80033098");
+    void vfunc34(Unk_80033098* v0, Unk_80033098* v1, Unk_80033098* v2, GolMaterial* material) asm("func_80033098");
     void vfunc35(GolModelEntity* entity) asm("func_8003747C");
-    s32 vfunc36(Unk_800316E4* entity) asm("func_800316E4");
+    void vfunc36(Unk_800316E4* entity) asm("func_800316E4");
     void vfunc37(GolModelEntity* entity, Unk_80033FD8* cb, s32 idx) asm("func_80033FD8");
     void vfunc39(GolModelEntity* entity, Unk_80033FD8* cb, s32 idx) asm("func_8003636C");
     void vfunc43(GolModelEntity* entity, f32 f1, f32 f2) asm("func_80030E88");
     void vfunc44(GolModelEntity* entity, GolWorldEntity_FrustumResult* result) asm("func_800373C8");
-    s32 vfunc45(GolBillboard* billboard) asm("func_80031A0C");
+    void vfunc45(GolBillboard* billboard) asm("func_80031A0C");
     void vfunc46(s32 a, s32 b) asm("func_800362C8");
     void vfunc47() asm("func_800362C0");
     void vfunc52() asm("func_80036A60");
@@ -384,7 +393,7 @@ class N64RenderContext : public GolRenderDevice {
     void func_80031D18(Gfx** pgfx, N64Camera* camera) asm("func_80031D18");
     void func_80031FFC(s32 flags, GolSurface* target, GolCameraBase* camera, ColorRGBA* clearColor) asm("func_80031FFC");
     void func_80032CD0() asm("func_80032CD0");
-    void func_80033528(Unk_80003018* material, Gfx** pgfx) asm("func_80033528");
+    void func_80033528(Gfx** pgfx, GolSurface* tex) asm("func_80033528");
     void func_800341F0(s32 first, u32 start, s32 count) asm("func_800341F0");
     void func_8003471C() asm("func_8003471C");
     void func_80034884() asm("func_80034884");
