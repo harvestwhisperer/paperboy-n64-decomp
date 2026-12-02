@@ -284,6 +284,13 @@ class Unk_80003018 : public GolMaterial {
     void func_8002EB08() asm("func_8002EB08");
 };
 
+// The message the scheduler sends back when one of N64RenderContext's tasks is done (OSScMsg with
+// a word-sized type).
+struct N64RenderContext_Msg {
+    /* 0x00 */ s32 type;
+    /* 0x04 */ u8 pad4[0x1C];
+};
+
 // The N64 render device: a GolRenderDevice that builds F3DEX2 display lists (two, swapped each
 // frame) and submits them to the scheduler as graphics tasks.
 class N64RenderContext : public GolRenderDevice {
@@ -295,11 +302,11 @@ class N64RenderContext : public GolRenderDevice {
     /* 0x0140 */ s32 unk140;
     /* 0x0144 */ s32 unk144;
     /* 0x0148 */ s32 unk148;
-    /* 0x014C */ s32 unk14C;
+    /* 0x014C */ GolSurface* unk14C; // the texture loaded last
     /* 0x0150 */ s32 unk150;
     /* 0x0154 */ u32 unk154;
     /* 0x0158 */ Unk_800025D0* drawState;
-    /* 0x015C */ OSScMsg doneMsg;
+    /* 0x015C */ N64RenderContext_Msg doneMsg;
     /* 0x017C */ u32 tasksPending;
     /* 0x0180 */ OSMesgQueue doneQueue;
     /* 0x0198 */ OSMesgQueue* cmdQueue;
@@ -389,7 +396,7 @@ class N64RenderContext : public GolRenderDevice {
 
     void func_80030CE0() asm("func_80030CE0");
     void func_80031170(GolModelEntity* entity, Unk_8002BD80* dl, s32 idx) asm("func_80031170");
-    s32 func_80031B58(Unk_800025D0* drawState, Unk_80002918* surface, s32 useZBuffer, s32 unused) asm("func_80031B58");
+    void func_80031B58(Unk_800025D0* drawState, Unk_80002918* surface, s32 useZBuffer, s32 unused) asm("func_80031B58");
     void func_80031D18(Gfx** pgfx, N64Camera* camera) asm("func_80031D18");
     void func_80031FFC(s32 flags, GolSurface* target, GolCameraBase* camera, ColorRGBA* clearColor) asm("func_80031FFC");
     void func_80032CD0() asm("func_80032CD0");
@@ -422,8 +429,8 @@ class N64RenderContext : public GolRenderDevice {
     s32 func_80037718() asm("func_80037718");
     void func_80037724(u32 v) asm("func_80037724");
     u32 func_8003772C() asm("func_8003772C");
-    void func_80037738(s32 v) asm("func_80037738");
-    s32 func_80037740() asm("func_80037740");
+    void func_80037738(GolSurface* v) asm("func_80037738");
+    GolSurface* func_80037740() asm("func_80037740");
     void func_8003774C(s32 v) asm("func_8003774C");
     Unk_8002BD80* func_80037754() asm("func_80037754");
     s32 func_80037770() asm("func_80037770");

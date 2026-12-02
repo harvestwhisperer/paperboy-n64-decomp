@@ -14,6 +14,7 @@ extern s32 D_80072C24;
 extern s32 D_80072C28;
 extern u32 D_80072C2C;
 extern Mtx D_80072C30;
+extern const u32 D_80003028[64];
 extern u64 D_8008CB10[0x400 / 8];
 extern u64 D_8008CF10[0x20000 / 8];
 extern u64 D_800ACF10[0xC00 / 8];

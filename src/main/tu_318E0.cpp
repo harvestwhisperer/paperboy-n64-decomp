@@ -1,7 +1,6 @@
 #include "common.h"
 #include "ultra_gu.h"
 #include "PR/os.h"
-#include "PR/sched.h"
 #include "PR/ucode.h"
 #include "types/render/gol_render_device.h"
 #include "types/render/draw_state.h"
@@ -10,6 +9,7 @@
 #include "types/camera/n64_camera.h"
 #include "types/unk_80002C58.h"
 #include "types/gol_stream.h"
+#include "types/gol_texture_palette.h"
 #include "src/main/tu_318E0.h"
 #include "src/main/tu_18120.h"
 #include "src/main/tu_2A930.h"
@@ -345,7 +345,42 @@ void N64RenderContext::vfunc45(GolBillboard* billboard) {
     func_800383C0(billboard, this, &this->dl[this->frame], &pos, &dir, m);
 }
 
-INCLUDE_ASM("src/main/tu_318E0", func_80031B58);
+void N64RenderContext::func_80031B58(Unk_800025D0* drawState, Unk_80002918* surface, s32 useZBuffer, s32) {
+    if (this->flags & 1) {
+        this->vfunc7();
+    }
+    this->drawState = drawState;
+    this->surface = surface;
+    this->unk8 = NULL;
+    this->tasksPending = 0;
+    this->frame = 0;
+    this->doneMsg.type = OS_SC_DONE_MSG;
+    this->drawState->func_80010A6C(this);
+    osCreateMesgQueue(&this->doneQueue, this->doneMsgBuf, ARRAY_COUNT(this->doneMsgBuf));
+    this->cmdQueue = osScGetCmdQ(&this->drawState->scheduler);
+    this->func_800372D4();
+    if (useZBuffer) {
+        this->zbuffer.func_8003B2FC((s32)this->drawState, this->surface);
+        this->flags |= 0x22;
+    }
+    s32 flags = this->flags;
+    this->flags = flags | 0x101;
+    if (this->drawState->unkC & 8) {
+        this->flags = flags | 0x141;
+    }
+    this->func_80032CD0();
+    this->material.func_8002EB08();
+    if (D_80072C24 == 0) {
+        osCreateMesgQueue(&D_800ADB10, D_800ADB30, ARRAY_COUNT(D_800ADB30));
+        memset(&D_800AE120, 0, sizeof(D_800AE120));
+        osCreateMesgQueue(&D_800ADB10, D_800ADB30, ARRAY_COUNT(D_800ADB30));
+        osScAddClient(&this->drawState->scheduler, &D_800AE120, &D_800ADB10);
+        // The stack pointer given is the base of the stack, not its top.
+        osCreateThread(&D_800ADB70, 0x3E, func_80036108, this, D_800ADD20, 0x29);
+        osStartThread(&D_800ADB70);
+        D_80072C24 = 1;
+    }
+}
 
 void N64RenderContext::func_80031D18(Gfx** pgfx, N64Camera* camera) {
     Gfx* gfx = *pgfx;
@@ -548,11 +583,100 @@ void N64RenderContext::vfunc60() {
     }
 }
 
-INCLUDE_RODATA("src/main/tu_318E0", D_80002DA8);
 
-INCLUDE_ASM("src/main/tu_318E0", func_80032CD0);
+void N64RenderContext::func_80032CD0() {
+    this->unk2C = 9;
+    func_8004B3BC(D_80072C20);
+    this->unk30 = new GolSurfaceFormat[this->unk2C];
+    func_8004B390();
+    if (this->unk30 == NULL) {
+        __assert("", NULL, 0, NULL);
+    }
+    // I4
+    this->unk30[0].maskRed = 0;
+    this->unk30[0].maskGreen = 0;
+    this->unk30[0].maskBlue = 0;
+    this->unk30[0].maskAlpha = 0;
+    this->unk30[0].unk10 = 0xF;
+    this->unk30[0].paletteMask = 0;
+    this->unk30[0].bitDepth = 4;
+    // I8
+    this->unk30[1].maskRed = 0;
+    this->unk30[1].maskGreen = 0;
+    this->unk30[1].maskBlue = 0;
+    this->unk30[1].maskAlpha = 0;
+    this->unk30[1].unk10 = 0xFF;
+    this->unk30[1].paletteMask = 0;
+    this->unk30[1].bitDepth = 8;
+    // IA4
+    this->unk30[2].maskRed = 0;
+    this->unk30[2].maskGreen = 0;
+    this->unk30[2].maskBlue = 0;
+    this->unk30[2].maskAlpha = 1;
+    this->unk30[2].unk10 = 0xE;
+    this->unk30[2].paletteMask = 0;
+    this->unk30[2].bitDepth = 4;
+    // IA8
+    this->unk30[3].maskRed = 0;
+    this->unk30[3].maskGreen = 0;
+    this->unk30[3].maskBlue = 0;
+    this->unk30[3].maskAlpha = 0xF;
+    this->unk30[3].unk10 = 0xF0;
+    this->unk30[3].paletteMask = 0;
+    this->unk30[3].bitDepth = 8;
+    // IA16
+    this->unk30[4].maskRed = 0;
+    this->unk30[4].maskGreen = 0;
+    this->unk30[4].maskBlue = 0;
+    this->unk30[4].maskAlpha = 0xFF;
+    this->unk30[4].unk10 = 0xFF00;
+    this->unk30[4].paletteMask = 0;
+    this->unk30[4].bitDepth = 16;
+    // RGBA16 (5551)
+    this->unk30[5].maskRed = 0xF800;
+    this->unk30[5].maskGreen = 0x7C0;
+    this->unk30[5].maskBlue = 0x3E;
+    this->unk30[5].maskAlpha = 1;
+    this->unk30[5].unk10 = 0;
+    this->unk30[5].paletteMask = 0;
+    this->unk30[5].bitDepth = 16;
+    // RGBA32
+    this->unk30[6].maskRed = 0xFF000000;
+    this->unk30[6].maskGreen = 0xFF0000;
+    this->unk30[6].maskBlue = 0xFF00;
+    this->unk30[6].maskAlpha = 0xFF;
+    this->unk30[6].unk10 = 0;
+    this->unk30[6].paletteMask = 0;
+    this->unk30[6].bitDepth = 32;
+    // CI4
+    this->unk30[7].maskRed = 0;
+    this->unk30[7].maskGreen = 0;
+    this->unk30[7].maskBlue = 0;
+    this->unk30[7].maskAlpha = 0;
+    this->unk30[7].unk10 = 0;
+    this->unk30[7].paletteMask = 0xF;
+    this->unk30[7].bitDepth = 4;
+    // CI8
+    this->unk30[8].maskRed = 0;
+    this->unk30[8].maskGreen = 0;
+    this->unk30[8].maskBlue = 0;
+    this->unk30[8].maskAlpha = 0;
+    this->unk30[8].unk10 = 0;
+    this->unk30[8].paletteMask = 0xFF;
+    this->unk30[8].bitDepth = 8;
+}
 
-INCLUDE_ASM("src/main/tu_318E0", func_80032FC0);
+void N64RenderContext::vfunc57() {
+    Gfx* gfx;
+    if ((this->zbuffer.unk22 & 1) && this->dl[this->frame].reserve(&gfx, 45)) {
+        Gfx* start = gfx;
+        gSPSetGeometryMode(gfx++, G_ZBUFFER);
+        this->flags |= 0x20;
+        this->unk130 |= 0x100;
+        this->func_80034F64(&this->material, &gfx);
+        this->dl[this->frame].func_8002BC14(gfx - start);
+    }
+}
 
 #ifdef NON_MATCHING
 // Draws one screen-space triangle with the material's texture (this->material when NULL): forces
@@ -677,17 +801,333 @@ INCLUDE_ASM("src/main/tu_318E0", func_80033FD8);
 
 INCLUDE_ASM("src/main/tu_318E0", func_800341F0);
 
-INCLUDE_ASM("src/main/tu_318E0", func_8003471C);
+void N64RenderContext::func_8003471C() {
+    Viewport vp = this->unk8->viewport;
+    s32 full = FALSE;
+    Gfx* gfx;
+    if (vp.x == 0 && vp.y == 0 && vp.w == this->surface->unk26) {
+        full = vp.h == this->surface->unk28;
+    }
+    if (!full && this->dl[this->frame].reserve(&gfx, 10)) {
+        Gfx* start = gfx;
+        gDPSetScissor(gfx++, G_SC_NON_INTERLACE, vp.x, vp.y, vp.w, vp.h);
+        this->dl[this->frame].func_8002BC14(gfx - start);
+    }
+}
 
-INCLUDE_ASM("src/main/tu_318E0", func_80034884);
+void N64RenderContext::func_80034884() {
+    Viewport vp = this->unk8->viewport;
+    s32 full = FALSE;
+    Gfx* gfx;
+    if (vp.x == 0 && vp.y == 0 && vp.w == this->surface->unk26) {
+        full = vp.h == this->surface->unk28;
+    }
+    if (!full && this->dl[this->frame].reserve(&gfx, 10)) {
+        Gfx* start = gfx;
+        gDPSetScissor(gfx++, G_SC_NON_INTERLACE, 0, 0, Surface_width(this->surface), Surface_height(this->surface));
+        this->dl[this->frame].func_8002BC14(gfx - start);
+    }
+}
 
-INCLUDE_ASM("src/main/tu_318E0", func_800349E4);
+void N64RenderContext::vfunc13(Unk_800263C0* light) {
+    if (this->unk118 < 3) {
+        *(this->unk118 + this->unk2D44) = light->color;
+        Vec3f dir = light->dir;
+        vec3_normalize(&dir, &dir);
+        f32 v = dir.x * 128.0f;
+        this->unk1100.l[this->unk118].l.dir[0] = (v < 127.0f) ? -(s32)v : -127;
+        v = dir.y * 128.0f;
+        this->unk1100.l[this->unk118].l.dir[1] = (v < 127.0f) ? -(s32)v : -127;
+        v = dir.z * 128.0f;
+        this->unk1100.l[this->unk118].l.dir[2] = (v < 127.0f) ? -(s32)v : -127;
+        this->unk10FC = 0;
+        this->flags |= 0x8000;
+        this->unk120[this->unk118++] = light;
+    }
+}
 
 INCLUDE_RODATA("src/main/tu_318E0", _vt.16N64RenderContext);
 
-INCLUDE_ASM("src/main/tu_318E0", func_80034B58);
+void N64RenderContext::func_80034B58(GolMaterial* material, Gfx** pgfx) {
+    if (this->unk1138 >= 128) {
+        this->unk1138 = 0;
+    }
+    Lights3* lights = &this->unk1140[this->unk1138++];
+    Color4 color = material->color2;
+    u8 v;
+    v = (u32)(color.c[0] * this->unk2D40.r) >> 8;
+    lights->a.l.col[0] = v;
+    lights->a.l.colc[0] = v;
+    v = (u32)(color.c[1] * this->unk2D40.g) >> 8;
+    lights->a.l.col[1] = v;
+    lights->a.l.colc[1] = v;
+    v = (u32)(color.c[2] * this->unk2D40.b) >> 8;
+    lights->a.l.col[2] = v;
+    lights->a.l.colc[2] = v;
+    color = material->color1;
+    Light* light = &lights->l[0];
+    for (u32 i = 0; i < this->unk118; i++) {
+        v = (u32)(color.c[0] * this->unk2D44[i].r) >> 8;
+        light->l.col[0] = v;
+        light->l.colc[0] = v;
+        v = (u32)(color.c[1] * this->unk2D44[i].g) >> 8;
+        light->l.col[1] = v;
+        light->l.colc[1] = v;
+        v = (u32)(color.c[2] * this->unk2D44[i].b) >> 8;
+        light->l.col[2] = v;
+        light->l.colc[2] = v;
+        light->l.dir[0] = this->unk1100.l[i].l.dir[0];
+        light->l.dir[1] = this->unk1100.l[i].l.dir[1];
+        light->l.dir[2] = this->unk1100.l[i].l.dir[2];
+    }
+    Gfx* gfx = *pgfx;
+    if (this->unk10FC != 0) {
+        switch (this->unk118) {
+            case 3:
+                gSPLight(gfx++, &lights->l[0], 1);
+                gSPLight(gfx++, &lights->l[1], 2);
+                gSPLight(gfx++, &lights->l[2], 3);
+                gSPLight(gfx++, &lights->a, 4);
+                break;
+            case 2:
+                gSPLight(gfx++, &lights->l[0], 1);
+                gSPLight(gfx++, &lights->l[1], 2);
+                gSPLight(gfx++, &lights->a, 3);
+                break;
+            case 1:
+                gSPLight(gfx++, &lights->l[0], 1);
+                gSPLight(gfx++, &lights->a, 2);
+                break;
+            case 0:
+                gSPLight(gfx++, &lights->a, 1);
+                break;
+        }
+    } else {
+        switch (this->unk118) {
+            case 3:
+                gSPNumLights(gfx++, NUMLIGHTS_3);
+                gSPLight(gfx++, &lights->l[0], 1);
+                gSPLight(gfx++, &lights->l[1], 2);
+                gSPLight(gfx++, &lights->l[2], 3);
+                gSPLight(gfx++, &lights->a, 4);
+                break;
+            case 2:
+                gSPNumLights(gfx++, NUMLIGHTS_2);
+                gSPLight(gfx++, &lights->l[0], 1);
+                gSPLight(gfx++, &lights->l[1], 2);
+                gSPLight(gfx++, &lights->a, 3);
+                break;
+            case 1:
+                gSPNumLights(gfx++, NUMLIGHTS_1);
+                gSPLight(gfx++, &lights->l[0], 1);
+                gSPLight(gfx++, &lights->a, 2);
+                break;
+            case 0:
+                gSPNumLights(gfx++, NUMLIGHTS_1);
+                gSPLight(gfx++, &lights->l[0], 1);
+                gSPLight(gfx++, &lights->a, 2);
+                break;
+        }
+        this->unk10FC = 1;
+    }
+    *pgfx = gfx;
+}
 
+#ifdef NON_MATCHING
+// The surface's bit depth as an unsigned word (Surface_width/Surface_height are above).
+static inline u32 Surface_depth(GolSurface* s) {
+    return s->hdr.bitDepth;
+}
+
+void N64RenderContext::func_80034F64(GolMaterial* material, Gfx** pgfx) {  // differs: gSPTexture after the texture change: _g/w0 in a0/a1 swapped, two insns reordered
+    if (this->unk10F8 != 0) {
+        this->func_80034B58(material, pgfx);
+    }
+    Gfx* gfx = *pgfx;
+    u32 flags = material->flags;
+    s32 synced = FALSE;
+    if (this->unk150 != 0) {
+        flags |= 0x1200;
+        flags &= ~0x2100;
+        if (this->unk134 != this->unk138) {
+            gDPPipeSync(gfx++);
+            synced = TRUE;
+            this->unk134 = this->unk138;
+            gDPSetFogColor(gfx++, 0, 0, 0, this->unk134);
+        }
+    } else if (flags & 0x1000) {
+        if (this->unk134 != material->unk1F) {
+            gDPPipeSync(gfx++);
+            synced = TRUE;
+            this->unk134 = material->unk1F;
+            gDPSetFogColor(gfx++, 0, 0, 0, this->unk134);
+        }
+    } else if (flags & 0x100) {
+        s32 changed = this->unk144 != material->unk1E && this->unk148 != material->unk1F;
+        if (changed) {
+            this->unk130 |= 0x200;
+        }
+    }
+
+    if (flags != this->unk130) {
+        if (!synced) {
+            gDPPipeSync(gfx++);
+            synced = TRUE;
+        }
+        if ((flags & 0xC00) != (this->unk130 & 0xC00)) {
+            if (flags & 0x800) {
+                gDPSetTextureFilter(gfx++, G_TF_POINT);
+            } else {
+                gDPSetTextureFilter(gfx++, G_TF_BILERP);
+            }
+        }
+        if ((flags & 6) != (this->unk130 & 6)) {
+            if (flags & 4) {
+                gSPSetGeometryMode(gfx++, G_SHADING_SMOOTH);
+            } else {
+                gSPClearGeometryMode(gfx++, G_SHADING_SMOOTH);
+            }
+        }
+        if (!(flags & 8)) {
+            if (this->unk130 & 8) {
+                gSPTexture(gfx++, 0, 0, 0, G_TX_RENDERTILE, G_OFF);
+                this->unk14C = 0;
+                gDPSetCombineMode(gfx++, G_CC_SHADE, G_CC_SHADE);
+            }
+        } else if ((flags & 0x178) != (this->unk130 & 0x178)) {
+            if (flags & 0x10) {
+                if (flags & 0x140) {
+                    gDPSetCombineMode(gfx++, G_CC_DECALRGBA, G_CC_DECALRGBA);
+                } else {
+                    gDPSetCombineMode(gfx++, G_CC_DECALRGB, G_CC_DECALRGB);
+                }
+            } else if (flags & 0x140) {
+                gDPSetCombineMode(gfx++, G_CC_MODULATERGBA, G_CC_MODULATERGBA);
+            } else {
+                gDPSetCombineMode(gfx++, G_CC_MODULATERGB, G_CC_MODULATERGB);
+            }
+        }
+        if ((flags & 0x33C0) != (this->unk130 & 0x33C0)) {
+            u32 mode = ((u32)this->flags >> 2) & 0x10;
+            if (this->flags & 0x20) {
+                mode |= 8;
+            }
+            if (flags & 0x1000) {
+                mode |= 4;
+            } else {
+                this->unk134 = -1;
+            }
+            if (flags & 0x100) {
+                u8 blend = material->unk1E;
+                s32 additive = FALSE;
+                if (blend == 6) {
+                    additive = material->unk1F == 1;
+                }
+                if (additive) {
+                    mode |= 0x20;
+                }
+                this->unk144 = blend;
+                mode |= 2;
+                this->unk148 = material->unk1F;
+            }
+            if (flags & 0x40) {
+                gDPSetAlphaCompare(gfx++, G_AC_THRESHOLD);
+                mode |= 1;
+                gDPSetBlendColor(gfx++, 0, 0, 0, material->unk1D);
+                this->unk140 = material->unk1D;
+            } else if (this->unk130 & 0x40) {
+                gDPSetAlphaCompare(gfx++, G_AC_NONE);
+            }
+            gSPSetOtherMode(gfx++, G_SETOTHERMODE_L, G_MDSFT_RENDERMODE, 29, D_80003028[mode]);
+        }
+        this->unk130 = flags;
+    }
+
+    s32 newTexture = FALSE;
+    if (material->linked != NULL) {
+        newTexture = this->unk14C != (GolSurface*)material->linked;
+    }
+    if (newTexture) {
+        if (!synced) {
+            gDPPipeSync(gfx++);
+        }
+        GolSurface* tex = (GolSurface*)material->linked;
+        gSPTexture(gfx++, Surface_width(tex) << 9, Surface_height(tex) << 9, 0, G_TX_RENDERTILE, G_ON);
+        u8* addr;
+        s32 pitch;
+        tex->vfunc2(&addr, &pitch, 3);
+        u32 masks = 0;
+        u32 n;
+        for (n = tex->unk26; !(n & 1); n >>= 1) {
+            masks++;
+        }
+        u32 maskt = 0;
+        for (n = tex->unk28; !(n & 1); n >>= 1) {
+            maskt++;
+        }
+        if (tex->hdr.paletteMask != 0) {
+            gDPSetTextureLUT(gfx++, G_TT_RGBA16);
+            GolTexturePalette* pal = (GolTexturePalette*)tex->vfunc8();
+            if (tex->hdr.bitDepth == 4) {
+                gDPLoadTLUT_pal16(gfx++, 0, pal->data);
+                gDPLoadTextureBlock_4b(gfx++, addr, G_IM_FMT_CI, Surface_width(tex), Surface_height(tex), 0,
+                                       G_TX_WRAP | G_TX_NOMIRROR, G_TX_WRAP | G_TX_NOMIRROR, masks, maskt,
+                                       G_TX_NOLOD, G_TX_NOLOD);
+            } else {
+                gDPLoadTLUT_pal256(gfx++, pal->data);
+                gDPLoadTextureBlock(gfx++, addr, G_IM_FMT_CI, G_IM_SIZ_8b, Surface_width(tex), Surface_height(tex), 0,
+                                    G_TX_WRAP | G_TX_NOMIRROR, G_TX_WRAP | G_TX_NOMIRROR, masks, maskt,
+                                    G_TX_NOLOD, G_TX_NOLOD);
+            }
+        } else if (tex->hdr.unk10 != 0) {
+            gDPSetTextureLUT(gfx++, G_TT_NONE);
+            if (tex->hdr.maskAlpha != 0) {
+                switch (Surface_depth(tex)) {
+                    case 4:
+                        gDPLoadTextureBlock_4b(gfx++, addr, G_IM_FMT_IA, Surface_width(tex), Surface_height(tex), 0,
+                                               G_TX_WRAP | G_TX_NOMIRROR, G_TX_WRAP | G_TX_NOMIRROR, masks,
+                                               maskt, G_TX_NOLOD, G_TX_NOLOD);
+                        break;
+                    case 8:
+                        gDPLoadTextureBlock(gfx++, addr, G_IM_FMT_IA, G_IM_SIZ_8b, Surface_width(tex), Surface_height(tex), 0,
+                                            G_TX_WRAP | G_TX_NOMIRROR, G_TX_WRAP | G_TX_NOMIRROR, masks, maskt,
+                                            G_TX_NOLOD, G_TX_NOLOD);
+                        break;
+                    case 16:
+                        gDPLoadTextureBlock(gfx++, addr, G_IM_FMT_IA, G_IM_SIZ_16b, Surface_width(tex), Surface_height(tex), 0,
+                                            G_TX_WRAP | G_TX_NOMIRROR, G_TX_WRAP | G_TX_NOMIRROR, masks, maskt,
+                                            G_TX_NOLOD, G_TX_NOLOD);
+                        break;
+                }
+            } else if (tex->hdr.bitDepth == 4) {
+                gDPLoadTextureBlock_4b(gfx++, addr, G_IM_FMT_I, Surface_width(tex), Surface_height(tex), 0,
+                                       G_TX_WRAP | G_TX_NOMIRROR, G_TX_WRAP | G_TX_NOMIRROR, masks, maskt,
+                                       G_TX_NOLOD, G_TX_NOLOD);
+            } else {
+                gDPLoadTextureBlock(gfx++, addr, G_IM_FMT_I, G_IM_SIZ_8b, Surface_width(tex), Surface_height(tex), 0,
+                                    G_TX_WRAP | G_TX_NOMIRROR, G_TX_WRAP | G_TX_NOMIRROR, masks, maskt,
+                                    G_TX_NOLOD, G_TX_NOLOD);
+            }
+        } else {
+            gDPSetTextureLUT(gfx++, G_TT_NONE);
+            if (tex->hdr.bitDepth == 16) {
+                gDPLoadTextureBlock(gfx++, addr, G_IM_FMT_RGBA, G_IM_SIZ_16b, Surface_width(tex), Surface_height(tex), 0,
+                                    G_TX_WRAP | G_TX_NOMIRROR, G_TX_WRAP | G_TX_NOMIRROR, masks, maskt,
+                                    G_TX_NOLOD, G_TX_NOLOD);
+            } else {
+                gDPLoadTextureBlock(gfx++, addr, G_IM_FMT_RGBA, G_IM_SIZ_32b, Surface_width(tex), Surface_height(tex), 0,
+                                    G_TX_WRAP | G_TX_NOMIRROR, G_TX_WRAP | G_TX_NOMIRROR, masks, maskt,
+                                    G_TX_NOLOD, G_TX_NOLOD);
+            }
+        }
+        tex->vfunc3();
+        this->unk14C = tex;
+    }
+    *pgfx = gfx;
+}
+#else
 INCLUDE_ASM("src/main/tu_318E0", func_80034F64);
+#endif
 
 #if defined(VERSION_PAL) && !defined(NON_MATCHING)
 INCLUDE_ASM("src/main/tu_318E0", func_80036108);
@@ -1166,11 +1606,11 @@ u32 N64RenderContext::func_8003772C() {
     return this->unk130;
 }
 
-void N64RenderContext::func_80037738(s32 v) {
+void N64RenderContext::func_80037738(GolSurface* v) {
     this->unk14C = v;
 }
 
-s32 N64RenderContext::func_80037740() {
+GolSurface* N64RenderContext::func_80037740() {
     return this->unk14C;
 }
 

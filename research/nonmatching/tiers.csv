@@ -19,3 +19,4 @@ func_80031170,src/main/tu_318E0,2,"register allocation and scheduling throughout
 func_800316E4,src/main/tu_318E0,2,"$a0/$v1 swapped in the billboard tests; the front/back flag is computed with srl/xori"
 func_80033098,src/main/tu_318E0,1,"register allocation only (display list pointer, scale factors, ST temporaries)"
 func_80033528,src/main/tu_318E0,2,"load-block word: the ROM puts MIN(lrs, 0x7FF) and the dxt divisor in branch arms (0x6C bytes longer)"
+func_80034F64,src/main/tu_318E0,1,"gSPTexture after a texture change: the display list pointer and w0 in $a0/$a1 swapped, two instructions reordered"
