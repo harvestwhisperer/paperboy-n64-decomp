@@ -112,6 +112,7 @@ segments:
       - [0x2218, rodatabin, pad/main_80001618]
       - [0x2220, .rodata, src/main/tu_1BE30]
       - [0x2400, .rodata, src/main/tu_1F7F0]
+      - [0x24F8, rodatabin, pad/main_800018F8]
       - [0x2500, .rodata, src/main/tu_21010]
       - [0x25C4, rodatabin, pad/main_800019C4]
       - [0x25D0, .rodata, src/main/tu_21B40]

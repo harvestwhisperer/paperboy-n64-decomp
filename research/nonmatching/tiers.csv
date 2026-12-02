@@ -19,3 +19,12 @@ func_8001AEC0,src/main/tu_1AA60,1,"matches; kept asm until the atlas names it _.
 _._12Unk_80002AC8,src/main/tu_2EBF0,2,"calls the implicit Unk_80024F30 destructor, not the seg2 base's func_8012118C (base class not modelled)"
 __12Unk_80002AC8,src/main/tu_2EBF0,2,"calls GolNameTable's constructor, not the seg2 base's func_801211D4 (base class not modelled)"
 func_8002EA58,src/main/tu_2F430,1,"matches; kept asm until the atlas names it _._12Unk_80002BC8"
+func_8001EBF0,src/main/tu_1F7F0,1,stack slots and registers of the locals in the blend set-up
+func_8001F038,src/main/tu_1F7F0,1,the ROM loads stack arguments a4/a5 where used; this C loads a4 at entry
+func_8001F790,src/main/tu_1F7F0,1,one multiply's register order
+func_8001F9DC,src/main/tu_1F7F0,1,instruction order of the track address
+func_8001FA58,src/main/tu_1F7F0,1,instruction order of the track address
+func_8001FC50,src/main/tu_1F7F0,1,the radius copy (mov.s) is scheduled differently
+func_8001FD7C,src/main/tu_1F7F0,1,loop registers and the animIndex store order
+func_8001FED4,src/main/tu_1F7F0,2,the ROM has the one-slot loop folded away with the index (0) kept; this C keeps the loop
+func_8001FEFC,src/main/tu_1F7F0,2,the ROM has the one-slot loop folded away with the index (0) kept; this C keeps the loop

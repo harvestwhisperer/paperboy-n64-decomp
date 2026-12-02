@@ -187,14 +187,15 @@ D_80001800,rodata,,80001800,80001800,,src/main/tu_1F7F0,,auto,
 D_80001804,rodata,,80001804,80001804,,src/main/tu_1F7F0,,auto,
 D_80001808,rodata,,80001808,80001808,,src/main/tu_1F7F0,,auto,
 D_8000180C,rodata,,8000180C,8000180C,,src/main/tu_1F7F0,,auto,
-D_80001810,rodata,,80001810,80001810,,src/main/tu_1F7F0,,auto,
-D_80001814,rodata,,80001814,80001814,,src/main/tu_1F7F0,,auto,
+D_80001810,rodata,,80001810,80001810,,src/main/tu_1F7F0,literal,auto,1.0f (Unk_80001820::vfunc4)
+D_80001814,rodata,,80001814,80001814,,src/main/tu_1F7F0,literal,auto,-1.0f (Unk_80001820::vfunc4)
 D_80001818,rodata,,80001818,80001818,,src/main/tu_1F7F0,,auto,
 _vt.12Unk_80001820,rodata,,80001820,80001820,,src/main/tu_1F7F0,,auto,
 D_800018E8,rodata,,800018E8,800018E8,,src/main/tu_1F7F0,,auto,
 D_800018EC,rodata,,800018EC,800018EC,,src/main/tu_1F7F0,,auto,
-D_800018F0,rodata,,800018F0,800018F0,,src/main/tu_1F7F0,,auto,
-D_800018F4,rodata,,800018F4,800018F4,,src/main/tu_1F7F0,,auto,
+D_800018F0,rodata,,800018F0,800018F0,,src/main/tu_1F7F0,literal,auto,-1.0f (func_8001FF48)
+D_800018F4,rodata,,800018F4,800018F4,,src/main/tu_1F7F0,literal,auto,1.0f (func_8001FFC8)
+D_800018F8,rodata,,800018F8,800018F8,,pad/main_800018F8,,auto,linker padding after tu_1F7F0's .rodata
 D_80001900,rodata,,80001900,80001900,,src/main/tu_21010,literal,auto,
 D_80001904,rodata,,80001904,80001904,,src/main/tu_21010,literal,auto,
 D_8000190C,rodata,,8000190C,8000190C,,src/main/tu_21010,literal,auto,
