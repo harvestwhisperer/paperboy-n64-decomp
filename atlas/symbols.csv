@@ -3463,6 +3463,7 @@ D_80072BD4,data,,80072BD4,80072C84,,pad/main_80072BD4,,auto,linker padding after
 D_80072BE0,data,,80072BE0,80072C90,,src/main/tu_2DC10,,auto,
 D_80072BF0,data,,80072BF0,80072CA0,,src/main/tu_2EBF0,,auto,
 D_80072C00,data,,80072C00,80072CB0,,src/main/tu_2F430,,auto,
+D_80072C04,data,,80072C04,80072CB4,,pad/main_80072C04,,auto,linker padding after tu_2F430's .data
 D_80072C10,data,,80072C10,80072CC0,,src/main/tu_313F0,,auto,
 D_80072C14,data,,80072C14,80072CC4,,pad/main_80072C14,,auto,linker padding after tu_313F0's .data
 D_80072C20,data,,80072C20,80072CD0,,src/main/tu_318E0,,auto,
@@ -3550,8 +3551,11 @@ D_80076D30,data,,80076D30,80076DE0,,src/main/tu_4C630,,auto,
 D_80076D40,data,,80076D40,80076DF0,,src/main/tu_4C630,,auto,
 D_80076D50,data,,80076D50,80076E00,,src/main/tu_4D370,global,auto,Unk_8004D350* the sound player (set by its constructor)
 D_80076D60,data,,80076D60,80076E10,,src/main/tu_4DF80,global,auto,u32 counter picking sound variants
+D_80076D64,data,,80076D64,80076E14,,pad/main_80076D64,,auto,linker padding after tu_4DF80's .data
 D_80076D70,data,,80076D70,80076E20,,src/main/tu_4E3C0,global,auto,Unk_8004DB44* the bank list (set by its constructor)
+D_80076D74,data,,80076D74,80076E24,,pad/main_80076D74,,auto,linker padding after tu_4E3C0's .data
 D_80076D80,data,,80076D80,80076E30,,src/main/tu_4E790,global,auto,Unk_8004DDA0* the sound registry (set by its constructor)
+D_80076D84,data,,80076D84,80076E34,,pad/main_80076D84,,auto,linker padding after tu_4E790's .data
 gspF3DEX2_NoN_fifoDataStart,data,,80076D90,80076E40,0x420,rsp/gspF3DEX2_NoN_fifo,global,lib,F3DEX2.NoN fifo 2.08 data
 gspF3DEX2_NoN_fifoDataEnd,const,,800771B0,80077260,,rsp/gspF3DEX2_NoN_fifo,global,lib,end of F3DEX2.NoN fifo data (= n_aspMainDataStart); N64RenderContext::vfunc60
 n_aspMainDataStart,data,,800771B0,80077260,0x2B0,rsp/n_aspMain,global,lib,n_audio microcode data
