@@ -6001,7 +6001,7 @@ __umoddi3 = 0x80063ED0; // type:func
 __builtin_vec_new = 0x800643D0; // type:func
 __builtin_vec_delete = 0x800643F0; // type:func
 
-// ---- .rodata (3074) ----
+// ---- .rodata (3075) ----
 D_80000460 = 0x80000460; // size:0x10
 D_80000470 = 0x80000470;
 D_80000478 = 0x80000478;
@@ -8484,6 +8484,7 @@ D_800BD360 = 0x800BD460;
 D_800BD364 = 0x800BD464;
 _vt.12Unk_800BD370 = 0x800BD470;
 _vt.12Unk_800BD420 = 0x800BD520;
+D_800BD488 = 0x800BD588;
 _vt.12GolBillboard = 0x800BD590;
 D_800BD540 = 0x800BD640; // size:0x4
 D_800BD544 = 0x800BD644; // size:0x4

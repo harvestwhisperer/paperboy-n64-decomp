@@ -5497,8 +5497,9 @@ D_800BD350,rodata,,800BD350,800BD450,,src/seg2/tu_EB720,,auto,
 D_800BD354,rodata,,800BD354,800BD454,,src/seg2/tu_EB720,,auto,
 D_800BD360,rodata,,800BD360,800BD460,,src/seg2/tu_ECC20,,auto,
 D_800BD364,rodata,,800BD364,800BD464,,src/seg2/tu_ECC20,,auto,
-_vt.12Unk_800BD370,rodata,,800BD370,800BD470,,src/seg2/tu_ECC20,,auto,
+_vt.12Unk_800BD370,rodata,,800BD370,800BD470,,src/seg2/tu_ECC20,static,auto,local copy of _vt.12Unk_80001910 (the compiler emits it in each TU that constructs one); not a class of its own
 _vt.12Unk_800BD420,rodata,,800BD420,800BD520,,src/seg2/tu_ECC20,,auto,
+D_800BD488,rodata,,800BD488,800BD588,,pad/seg2_800BD488,,auto,linker padding after tu_ECC20's .rodata
 _vt.12GolBillboard,rodata,,800BD490,800BD590,,src/seg2/tu_ED560,,tentative,
 D_800BD540,rodata,,800BD540,800BD640,0x4,src/seg2/tu_ED560,literal,auto,9.999999934e+36f
 D_800BD544,rodata,,800BD544,800BD644,0x4,src/seg2/tu_ED560,literal,auto,0.5f
@@ -8132,7 +8133,7 @@ func_80124FC8,func,,80124FC8,801251C8,,src/seg2/tu_ECC20,,auto,
 func_80124FF4,func,,80124FF4,801251F4,,src/seg2/tu_ECC20,,auto,
 _._12Unk_800BD420,func,,80125060,80125260,,src/seg2/tu_ECC20,,auto,
 __12Unk_800BD420,func,,801250A8,801252A8,,src/seg2/tu_ECC20,,auto,
-_._12Unk_800BD370,func,,801250E8,801252E8,,src/seg2/tu_ECC20,,auto,
+_._12Unk_800BD370,func,,801250E8,801252E8,,src/seg2/tu_ECC20,static,auto,local copy of Unk_80001910's implicit destructor (_._12Unk_80001910)
 func_80125104,func,,80125104,80125304,,src/seg2/tu_ECC20,,auto,
 func_8012510C,func,,8012510C,8012530C,,src/seg2/tu_ECC20,,auto,
 func_80125118,func,,80125118,80125318,,src/seg2/tu_ECC20,,auto,
