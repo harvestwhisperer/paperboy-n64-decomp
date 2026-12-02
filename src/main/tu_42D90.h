@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 
-void func_8004278C(void* listener, s32 timestamp, void* device);
-void func_80042804(void* listener, s32 timestamp, void* device);
+s32 func_8004278C(void* listener, s32 timestamp, void* device);
+s32 func_80042804(void* listener, s32 timestamp, void* device);
 
 #ifdef __cplusplus
 }

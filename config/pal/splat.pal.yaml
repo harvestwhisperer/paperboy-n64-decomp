@@ -186,6 +186,7 @@ segments:
       - [0x51E0, .rodata, src/main/tu_42940]
       - [0x5228, rodatabin, pad/main_80004628]
       - [0x5230, .rodata, src/main/tu_42D90]
+      - [0x5258, rodatabin, pad/main_80004658]
       - [0x5260, .rodata, src/main/tu_43650]
       - [0x5290, .rodata, src/main/tu_43DD0]
       - [0x5470, .rodata, src/main/tu_455F0]

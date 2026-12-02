@@ -513,6 +513,7 @@ D_800045DC,rodata,,800045DC,800045DC,,src/main/tu_41CE0,literal,auto,float liter
 _vt.12InputManager,rodata,,800045E0,800045E0,,src/main/tu_42940,,tentative,
 D_80004628,rodata,,80004628,80004628,,pad/main_80004628,,auto,linker padding after tu_42940's .rodata
 _vt.12Unk_80004630,rodata,,80004630,80004630,,src/main/tu_42D90,,auto,
+D_80004658,rodata,,,80004658,,pad/main_80004658,,auto,linker padding after tu_42D90's .rodata (pal: its vtable has no slot 5)
 D_80004660,rodata,,80004660,80004660,,src/main/tu_43650,,auto,
 D_80004664,rodata,,80004664,80004664,,src/main/tu_43650,,auto,
 _vt.12Unk_80004668,rodata,,80004668,80004668,,src/main/tu_43650,,auto,
@@ -2535,21 +2536,21 @@ func_8004215C,func,,8004215C,8004218C,,src/main/tu_42940,,auto,
 func_80042168,func,,80042168,80042198,,src/main/tu_42940,,auto,
 func_80042174,func,,80042174,800421A4,,src/main/tu_42940,,auto,
 func_80042180,func,,80042180,800421B0,,src/main/tu_42940,,auto,
-func_80042190,func,,80042190,800421C0,,src/main/tu_42D90,,auto,
-func_800422A4,func,,800422A4,800422D4,,src/main/tu_42D90,,auto,
-func_80042444,func,,80042444,80042474,,src/main/tu_42D90,,auto,
-func_800425A8,func,,800425A8,800425D8,,src/main/tu_42D90,,auto,
-func_8004267C,func,,8004267C,800426AC,,src/main/tu_42D90,,auto,
-func_8004278C,func,,8004278C,800427BC,,src/main/tu_42D90,,auto,
-func_800427E4,func,,800427E4,80042814,,src/main/tu_42D90,,auto,
-func_80042804,func,,80042804,80042834,,src/main/tu_42D90,,auto,
-func_80042910,func,,80042910,80042940,,src/main/tu_42D90,,auto,
-func_8004295C,func,,8004295C,8004298C,,src/main/tu_42D90,,auto,
-func_80042984,func,,80042984,800429B4,,src/main/tu_42D90,,auto,
+func_80042190,func,,80042190,800421C0,,src/main/tu_42D90,,auto,Unk_80004630: direction of the held buttons
+func_800422A4,func,,800422A4,800422D4,,src/main/tu_42D90,,auto,Unk_80004630::vfunc1: button press -> direction change
+func_80042444,func,,80042444,80042474,,src/main/tu_42D90,,auto,Unk_80004630::vfunc3: button repeat -> direction repeat
+func_800425A8,func,,800425A8,800425D8,,src/main/tu_42D90,,auto,Unk_80004630::vfunc2: button release -> direction change
+func_8004267C,func,,8004267C,800426AC,,src/main/tu_42D90,,auto,Unk_80004630: direction a code makes
+func_8004278C,func,,8004278C,800427BC,,src/main/tu_42D90,,auto,InputDevice key repeat for an Unk_80004630 listener
+func_800427E4,func,,800427E4,80042814,,src/main/tu_42D90,,auto,Unk_80004630: index mod 4
+func_80042804,func,,80042804,80042834,,src/main/tu_42D90,,auto,InputDevice tick for an Unk_80004630 listener (50-unit settle)
+func_80042910,func,,80042910,80042940,,src/main/tu_42D90,,auto,Unk_80004630: shut down
+func_8004295C,func,,8004295C,8004298C,,src/main/tu_42D90,,auto,Unk_80004630: set id and the four button codes
+func_80042984,func,,80042984,800429B4,,src/main/tu_42D90,,auto,Unk_80004630: init (constructor body)
 _._12Unk_80004630,func,,800429B4,800429E4,,src/main/tu_42D90,,auto,
 __12Unk_80004630,func,,80042A04,80042A34,,src/main/tu_42D90,,auto,
-func_80042A38,func,,80042A38,80042A68,,src/main/tu_42D90,,auto,
-func_80042A44,func,,80042A44,80042A74,,src/main/tu_42D90,,auto,
+func_80042A38,func,,80042A38,80042A68,,src/main/tu_42D90,,auto,Unk_80004630: direction
+func_80042A44,func,,80042A44,80042A74,,src/main/tu_42D90,,auto,Unk_80004630: active
 func_80042A50,func,,80042A50,80042A80,,src/main/tu_43650,,auto,
 func_80042BB8,func,,80042BB8,80042BE8,,src/main/tu_43650,,auto,
 func_80042C90,func,,80042C90,80042CC0,,src/main/tu_43650,,auto,
