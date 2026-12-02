@@ -1,1 +1,3 @@
 date,old,new,reason
+2026-12-01,func_8004B414,__builtin_new,libgcc2.c __builtin_vec_new calls it (relocation in _op_vnew)
+2026-12-01,func_8004B3F0,__builtin_delete,libgcc2.c __builtin_vec_delete calls it (relocation in _op_vdel)

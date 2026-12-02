@@ -13,7 +13,7 @@ Addresses are us vram unless marked "rom".
   `func_8004B460` and `func_8004B69C`). So a run like this closes an object and never opens one, and
   it ties the object's start to its end.
 - **A singleton's Destroy/Get pair ends its object.** Many objects end with
-  `Destroy(this, flag)` (clears or deletes through a private `.data` pointer, then `func_8004B3F0`)
+  `Destroy(this, flag)` (clears or deletes through a private `.data` pointer, then `__builtin_delete`)
   and a 2–6-instruction getter or setter on the same pointer: tu_4C060 (`D_80076D20`),
   tu_4D0D0 (`D_80076D40`), tu_4D370 (`D_80076D50`), tu_4E790 (`D_80076D80`), tu_881A0
   (`D_801258C0`), tu_93B60 (`D_801272F0`), tu_93D30 (`D_80127304`), tu_94390 (both halves), tu_96EA0
@@ -119,7 +119,7 @@ Purpose: the heap allocator. Free-list blocks have packed headers: 25-bit size, 
 
 ### src/main/tu_4BF70
 Purpose: the global heap instance (static ctor `func_8004B370` initialises `D_800768F0`), the
-heap stack (`D_80076B00`/`D_80076B40`) and operator new/delete (`func_8004B414`/`func_8004B3F0`).
+heap stack (`D_80076B00`/`D_80076B40`) and operator new/delete (`__builtin_new`/`__builtin_delete`).
 - Rejected `func_8004B390` (`open`): the ctor-list function and new/delete share `D_800768F0`
   (evidence kind d). One object.
 

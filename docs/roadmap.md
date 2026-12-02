@@ -148,4 +148,7 @@ Open from phase 5:
   version only). `tools/tu_split.py` keeps the block's type; `version_map.py` reads only `.text`
   of the function files
 - [x] Jump-table junk: `jtbl_800B5268` sized, its junk tail `D_800B5288` (`docs/rom_layout.md`)
-- [ ] Libraries from source/archive; `make progress`
+- [x] libgcc from `libgcc2.c` (five `c` TUs, wrappers with `-DL_<member>` as defines), exact; the
+  game's `__builtin_new`/`__builtin_delete` named from the members' relocations
+- [x] libc: a `c` TU of stubs
+- [ ] libmus, n_audio from source; libultra from the archive; `make progress`

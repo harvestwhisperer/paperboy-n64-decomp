@@ -12,6 +12,8 @@ with `=l`/`=h` constraints). One object per member, each built with its `-DL_<me
 | `_op_vnew` | `__builtin_vec_new` (`operator new[]`) | 0x64F20 |
 | `_op_vdel` | `__builtin_vec_delete` (`operator delete[]`) | 0x64F40 |
 
-Compiled with the game's compiler (SN 2.8.1 `cc1n64 -O2 -G0`), every function matches the ROM
-word for word; each object ends in junk up to its 0x10 boundary (`pad/` pieces). `__builtin_new`
-and `__builtin_delete` are the game's own (its heap, in game code), not libgcc's.
+Each object is a `c` TU built from a two-line wrapper (`src/_<member>.c`: `#define L_<member>`,
+`#include "libgcc2.c"`), as GCC builds its members. Compiled with the game's compiler (SN 2.8.1
+`cc1n64 -O2 -G0`), every function and `__clz_tab` match the ROM word for word; each object ends in
+junk up to its 0x10 boundary (`pad/` pieces). `__builtin_new` and `__builtin_delete` are the
+game's own (its heap, in game code `tu_4BF70`), not libgcc's: the members' relocations name them.

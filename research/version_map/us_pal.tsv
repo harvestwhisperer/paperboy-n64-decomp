@@ -2128,8 +2128,8 @@ main	8004B2F8	func_8004B2F8	8004B338	func_8004B2F8	same	1.000	27	27	asm/us/nonma
 main	8004B370	func_8004B370	8004B3B0	func_8004B370	same	1.000	8	8	asm/us/nonmatchings/src/main/tu_4BF70/func_8004B370.s
 main	8004B390	func_8004B390	8004B3D0	func_8004B390	same	1.000	11	11	asm/us/nonmatchings/src/main/tu_4BF70/func_8004B390.s
 main	8004B3BC	func_8004B3BC	8004B3FC	func_8004B3BC	same	1.000	13	13	asm/us/nonmatchings/src/main/tu_4BF70/func_8004B3BC.s
-main	8004B3F0	func_8004B3F0	8004B430	func_8004B3F0	same	1.000	9	9	asm/us/nonmatchings/src/main/tu_4BF70/func_8004B3F0.s
-main	8004B414	func_8004B414	8004B454	func_8004B414	same	1.000	16	16	asm/us/nonmatchings/src/main/tu_4BF70/func_8004B414.s
+main	8004B3F0	__builtin_delete	8004B430	__builtin_delete	same	1.000	9	9	asm/us/nonmatchings/src/main/tu_4BF70/func_8004B3F0.s
+main	8004B414	__builtin_new	8004B454	__builtin_new	same	1.000	16	16	asm/us/nonmatchings/src/main/tu_4BF70/func_8004B414.s
 main	8004B460	func_8004B460	8004B4A0	func_8004B460	same	1.000	77	77	asm/us/nonmatchings/src/main/tu_4C060/func_8004B460.s
 main	8004B594	func_8004B594	8004B5D4	func_8004B594	same	1.000	8	8	asm/us/nonmatchings/src/main/tu_4C060/func_8004B594.s
 main	8004B5B4	func_8004B5B4	8004B5F4	func_8004B5B4	same	1.000	3	3	asm/us/nonmatchings/src/main/tu_4C060/func_8004B5B4.s
