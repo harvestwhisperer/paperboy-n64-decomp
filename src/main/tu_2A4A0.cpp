@@ -1,7 +1,6 @@
+#pragma implementation "gol_attached_surface.h"
 #include "common.h"
+#include "types/surface/gol_attached_surface.h"
 
-INCLUDE_RODATA("src/main/tu_2A4A0", _vt.18GolAttachedSurface);
-
-INCLUDE_ASM("src/main/tu_2A4A0", __18GolAttachedSurface);
-
-INCLUDE_ASM("src/main/tu_2A4A0", _._18GolAttachedSurface);
+GolAttachedSurface::GolAttachedSurface() : unk30(NULL) {
+}

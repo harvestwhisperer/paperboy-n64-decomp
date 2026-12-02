@@ -1,1 +1,3 @@
 function,tu,tier,differs
+func_80015D70,src/main/tu_16970,1,row counter and row end swap registers
+func_80015FD4,src/main/tu_16970,1,register allocation; address order in the 4-bit loop

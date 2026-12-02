@@ -44,32 +44,31 @@ class GolSurface {
 
     GolSurface();
 
-    // slot 1 = dtor (func_80016548)
+    // slot 1 = dtor
     virtual ~GolSurface();
-    // slot 2 — lock unk18 (func_800164FC)
+    // slot 2 — lock unk18
     virtual void vfunc2(u8** outAddr, s32* outPitch, s32 mode) asm("func_800164FC");
-    // slot 3 — unlock unk22 (func_800164E0)
+    // slot 3 — unlock unk22
     virtual void vfunc3() asm("func_800164E0");
-    // slot 4 — lock unk1C (func_80016494)
+    // slot 4 — lock unk1C
     virtual void vfunc4(u8** outAddr, s32* outPitch, s32 mode) asm("func_80016494");
-    // slot 5 — unlock unk24 (func_80016478)
+    // slot 5 — unlock unk24
     virtual void vfunc5() asm("func_80016478");
-    // slot 6 — empty stub (func_80016470)
+    // slot 6 — empty stub
     virtual void vfunc6() asm("func_80016470");
-    // slot 7 — empty stub (func_80016468)
+    // slot 7 — empty stub
     virtual void vfunc7() asm("func_80016468");
-    // slot 8 — palette getter, base returns NULL (func_80016460)
+    // slot 8 — palette getter, base returns NULL
     virtual GolPaletteBase* vfunc8() asm("func_80016460");
-    // slot 9 — fill (func_80015D70)
+    // slot 9 — fill
     virtual void vfunc9(u32 fillVal) asm("func_80015D70");
-    // slot 10 — blit-with-rect (func_800162D4)
+    // slot 10 — blit-with-rect
     virtual void vfunc10(s32 a, s32 b, GolSurface* src, Rect16970* clip) asm("func_800162D4");
-    // slot 11 — raw blit with addr/pitch (func_80015FD4)
+    // slot 11 — raw blit with addr/pitch
     virtual void vfunc11(s32 a, s32 b, u8* addr, s32 pitch, Rect16970* clip) asm("func_80015FD4");
-    // slot 12 — empty stub (func_80016458)
+    // slot 12 — empty stub
     virtual void vfunc12() asm("func_80016458");
-    // slot 13 — empty stub (func_80016450); real signature is from the
-    // derived "buffer init" override which takes (ctx, w, h, bpp)
+    // slot 13 — empty stub; signature from the subclass's buffer-init override
     virtual void vfunc13(void* ctx, s16 w, s16 h, s32 bpp) asm("func_80016450");
 };
 

@@ -65,9 +65,10 @@ ASN64   := $(PYTHON) tools/modern-asn64/modern-asn64.py
 CPPFLAGS := -nostdinc -undef -D__GNUC__=2 -D__OPTIMIZE__ -Dmips -D__mips__ -D__mips \
             -D_MIPS_SZINT=32 -D_MIPS_SZLONG=32 -D_MIPSEB -D__CHAR_UNSIGNED__ \
             -D$(VERSION_DEFINE_$(VERSION)) -DBUILD_VERSION=VERSION_I -Iinclude -I. -Iultralib/include
-# C keeps -P; C++ keeps the line markers, which scope `#pragma interface` to its own header
+# C keeps -P; C++ keeps the line markers, which scope `#pragma interface` to its own header.
+# The game's display lists are F3DEX2 (gbi.h's F3DEX_GBI_2 encodings).
 C_CPPFLAGS   := -x c -D_LANGUAGE_C -P $(CPPFLAGS)
-CXX_CPPFLAGS := -x c++ -D_LANGUAGE_C_PLUS_PLUS -U__cplusplus -D__cplusplus $(CPPFLAGS)
+CXX_CPPFLAGS := -x c++ -D_LANGUAGE_C_PLUS_PLUS -U__cplusplus -D__cplusplus -DF3DEX_GBI_2 $(CPPFLAGS)
 C_ASFLAGS := -EB -march=vr4300 -mtune=vr4300 -G0 --no-pad-sections -I. -Iinclude
 
 # ---------------------------------------------------------------- sources
@@ -155,7 +156,7 @@ progress:
 # NON_MATCHING drafts: compile every source that has them with -DNON_MATCHING (objects are not
 # linked; the ROM check covers the matching build)
 check-nm:
-	@set -e; n=0; for f in $$(grep -rlE '^#if(def| defined\(?)NON_MATCHING' src lib --include='*.c' --include='*.cpp'); do \
+	@set -e; n=0; for f in $$(grep -rlE '^#if(def[[:space:]]+|[[:space:]]+defined[[:space:]]*\(?)NON_MATCHING' src lib --include='*.c' --include='*.cpp'); do \
 	    case $$f in *.cpp) pp="$(CXX_CPPFLAGS)"; cc="$(CC1PL)";; *) pp="$(C_CPPFLAGS)"; cc="$(CC1)";; esac; \
 	    o=build/$(VERSION)-nm/$${f%.*}; mkdir -p $$(dirname $$o); \
 	    $(CPP) $$pp -DNON_MATCHING -o $$o.i $$f; $$cc $(CFLAGS) $$o.i -o $$o.s; n=$$((n+1)); \
