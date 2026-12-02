@@ -7,10 +7,12 @@
 #include "common.h"
 #include "types/unk_800BC6D0.h"
 
-// tu_E1CC0: the effect for Master.EDB records of type 0x50000 (Unk_801198C8::func_80119430).
+// tu_E1CC0: the effect for Master.EDB records of type 0x50000 (Unk_8011C0CC): takes the
+// model resource the record names from list 1 of D_80129590 and keeps it at the owner,
+// drawing it while `enabled` (slots 7/8).
 class Unk_800BC810 : public Unk_800BC6D0 {
   public:
-    /* 0x20 */ s32 unk20;
+    /* 0x20 */ s32 enabled;
 
     Unk_800BC810() asm("func_8011A014");
     void vfunc2() asm("func_80119FAC");

@@ -121,3 +121,5 @@ func_8011A400,src/seg2/tu_E27E0,1,the two vector addresses of the offset add swa
 func_8011ABF4,src/seg2/tu_E27E0,2,arguments loaded in another order; the ROM leaves the jal delay slot empty
 func_8011ADBC,src/seg2/tu_E27E0,1,matches; rename pending (_._12Unk_800BC8F8 and its vtable)
 func_8011ADE0,src/seg2/tu_E27E0,1,matches; rename pending (_vt.12Unk_800BC8F8)
+func_80119FF0,src/seg2/tu_E1CC0,1,matches; rename pending (_._12Unk_800BC810 and its vtable)
+func_8011A014,src/seg2/tu_E1CC0,1,matches; rename pending (_vt.12Unk_800BC810)
