@@ -977,7 +977,7 @@ segments:
       - [0x83E60, .rodata, src/seg2/tu_DB5B0]
       - [0x83E70, .rodata, src/seg2/tu_DB7E0]
       - [0x83E80, .rodata, src/seg2/tu_DBDA0]
-      - [0x83F00, .rodata, src/seg2/tu_DBE20]
+      - [0x83EB0, .rodata, src/seg2/tu_DBE20]
       - [0x84710, .rodata, src/seg2/tu_DDCC0]
       - [0x84770, .rodata, src/seg2/tu_DDE30]
       - [0x847D0, .rodata, src/seg2/tu_DDF60]

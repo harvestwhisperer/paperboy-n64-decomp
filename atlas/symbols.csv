@@ -5165,8 +5165,9 @@ D_800BBA80,rodata,,800BBA80,800BBB80,,src/seg2/tu_DB5B0,,auto,
 D_800BBA84,rodata,,800BBA84,800BBB84,,src/seg2/tu_DB5B0,,auto,
 D_800BBA88,rodata,,800BBA88,800BBB88,,src/seg2/tu_DB5B0,,auto,
 D_800BBA90,rodata,,800BBA90,800BBB90,,src/seg2/tu_DB7E0,,auto,
-D_800BBAA0,rodata,,800BBAA0,800BBBA0,,src/seg2/tu_DBDA0,,auto,
-D_800BBB18,rodata,,800BBB18,800BBC18,,src/seg2/tu_DBDA0,,auto,
+D_800BBAA0,rodata,,800BBAA0,800BBBA0,,src/seg2/tu_DBDA0,global,auto,_vt.12Unk_800BBAA0 (rename pending)
+D_800BBAD0,rodata,,800BBAD0,800BBBD0,,src/seg2/tu_DBE20,,auto,tag-name strings (D_800BBCD4 points to them)
+D_800BBB18,rodata,,800BBB18,800BBC18,,src/seg2/tu_DBE20,,auto,
 D_800BBB1C,rodata,,800BBB1C,800BBC1C,,,,auto,
 D_800BBB20,rodata,,800BBB20,800BBC20,,,,auto,
 D_800BBB24,rodata,,800BBB24,800BBC24,,src/seg2/tu_DBE20,,auto,
@@ -5385,7 +5386,7 @@ D_800BC558,rodata,,800BC558,800BC658,,src/seg2/tu_DE960,,auto,
 D_800BC55C,rodata,,800BC55C,800BC65C,,src/seg2/tu_DE960,,auto,
 D_800BC560,rodata,,800BC560,800BC660,,src/seg2/tu_DE960,,auto,
 jtbl_800BC568,rodata,,800BC568,800BC668,,src/seg2/tu_DE960,,auto,
-D_800BC580,rodata,,800BC580,800BC680,,src/seg2/tu_DE960,,auto,
+D_800BC580,rodata,,800BC580,800BC680,,src/seg2/tu_DE960,global,auto,_vt.12Unk_800BC580 (rename pending)
 D_800BC5E0,rodata,,800BC5E0,800BC6E0,,src/seg2/tu_DFF10,,auto,
 D_800BC640,rodata,,800BC640,800BC740,,src/seg2/tu_E0080,,auto,
 D_800BC6A0,rodata,,800BC6A0,800BC7A0,,src/seg2/tu_E0240,,auto,
@@ -5644,24 +5645,24 @@ func_800C84C8,func,,800C84C8,800C85F8,,src/seg2/tu_8FDA0,,auto,
 func_800C858C,func,,800C858C,800C86BC,,src/seg2/tu_8FDA0,,auto,
 func_800C85AC,func,,800C85AC,800C86DC,,src/seg2/tu_8FDA0,,auto,
 func_800C85CC,func,,800C85CC,800C86FC,,src/seg2/tu_8FDA0,,auto,
-func_800C867C,func,,800C867C,800C87AC,,src/seg2/tu_8FDA0,,auto,
-func_800C868C,func,,800C868C,800C87BC,,src/seg2/tu_8FDA0,,auto,
-func_800C86A8,func,,800C86A8,800C87D8,,src/seg2/tu_8FDA0,,auto,
-func_800C86B0,func,,800C86B0,800C87E0,,src/seg2/tu_8FDA0,,auto,
-func_800C86C8,func,,800C86C8,800C87F8,,src/seg2/tu_8FDA0,,auto,
-func_800C86E0,func,,800C86E0,800C8810,,src/seg2/tu_8FDA0,,auto,
-func_800C86F8,func,,800C86F8,800C8828,,src/seg2/tu_8FDA0,,auto,
-func_800C8700,func,,800C8700,800C8830,,src/seg2/tu_8FDA0,,auto,
-func_800C871C,func,,800C871C,800C884C,,src/seg2/tu_8FDA0,,auto,
-func_800C8724,func,,800C8724,800C8854,,src/seg2/tu_8FDA0,,auto,
-func_800C8748,func,,800C8748,800C8878,,src/seg2/tu_8FDA0,,auto,
-func_800C8778,func,,800C8778,800C88A8,,src/seg2/tu_8FDA0,,auto,
-func_800C8794,func,,800C8794,800C88C4,,src/seg2/tu_8FDA0,,auto,
-func_800C879C,func,,800C879C,800C88CC,,src/seg2/tu_8FDA0,,auto,
-func_800C87A4,func,,800C87A4,800C88D4,,src/seg2/tu_8FDA0,,auto,
-func_800C87AC,func,,800C87AC,800C88DC,,src/seg2/tu_8FDA0,,auto,
-func_800C87B4,func,,800C87B4,800C88E4,,src/seg2/tu_8FDA0,,auto,
-func_800C87D8,func,,800C87D8,800C8908,,src/seg2/tu_8FDA0,,auto,
+func_800C867C,func,,800C867C,800C87AC,,src/seg2/tu_8FDA0,,auto,func_800C867C__12Unk_800C87D8 (rename pending)
+func_800C868C,func,,800C868C,800C87BC,,src/seg2/tu_8FDA0,,auto,func_800C868C__12Unk_800C87D8P16GolBoundedEntity (rename pending)
+func_800C86A8,func,,800C86A8,800C87D8,,src/seg2/tu_8FDA0,,auto,func_800C86A8__12Unk_800C87D8P17GolBoundingVolume (rename pending)
+func_800C86B0,func,,800C86B0,800C87E0,,src/seg2/tu_8FDA0,,auto,func_800C86B0__12Unk_800C87D8Pv (rename pending)
+func_800C86C8,func,,800C86C8,800C87F8,,src/seg2/tu_8FDA0,,auto,func_800C86C8__12Unk_800C87D8Pv (rename pending)
+func_800C86E0,func,,800C86E0,800C8810,,src/seg2/tu_8FDA0,,auto,func_800C86E0__12Unk_800C87D8Pv (rename pending)
+func_800C86F8,func,,800C86F8,800C8828,,src/seg2/tu_8FDA0,,auto,func_800C86F8__12Unk_800C87D8Pv (rename pending)
+func_800C8700,func,,800C8700,800C8830,,src/seg2/tu_8FDA0,,auto,func_800C8700__12Unk_800C87D8P12Unk_800316E4 (rename pending)
+func_800C871C,func,,800C871C,800C884C,,src/seg2/tu_8FDA0,,auto,func_800C871C__12Unk_800C87D8P12Unk_80000FA0 (rename pending)
+func_800C8724,func,,800C8724,800C8854,,src/seg2/tu_8FDA0,,auto,func_800C8724__12Unk_800C87D8P17Unk_80025E7C_Item (rename pending)
+func_800C8748,func,,800C8748,800C8878,,src/seg2/tu_8FDA0,,auto,func_800C8748__12Unk_800C87D8P12Unk_80001820 (rename pending)
+func_800C8778,func,,800C8778,800C88A8,,src/seg2/tu_8FDA0,,auto,func_800C8778__12Unk_800C87D8P14GolModelEntity (rename pending)
+func_800C8794,func,,800C8794,800C88C4,,src/seg2/tu_8FDA0,,auto,func_800C8794__12Unk_800C87D8P21GolModelMaterialTable (rename pending)
+func_800C879C,func,,800C879C,800C88CC,,src/seg2/tu_8FDA0,,auto,func_800C879C__12Unk_800C87D8P12GolModelBase (rename pending)
+func_800C87A4,func,,800C87A4,800C88D4,,src/seg2/tu_8FDA0,,auto,func_800C87A4__12Unk_800C87D8Pv (rename pending)
+func_800C87AC,func,,800C87AC,800C88DC,,src/seg2/tu_8FDA0,,auto,func_800C87AC__12Unk_800C87D8Pv (rename pending)
+func_800C87B4,func,,800C87B4,800C88E4,,src/seg2/tu_8FDA0,,auto,_._12Unk_800C87D8 (rename pending)
+func_800C87D8,func,,800C87D8,800C8908,,src/seg2/tu_8FDA0,,auto,__12Unk_800C87D8 (rename pending)
 func_800C8830,func,,800C8830,800C8960,,src/seg2/tu_90C10,,auto,
 func_800C8AEC,func,,800C8AEC,800C8C1C,,src/seg2/tu_90C10,,auto,
 func_800C8BFC,func,,800C8BFC,800C8D2C,,src/seg2/tu_90C10,,auto,
@@ -7644,7 +7645,7 @@ func_801139C0,func,,801139C0,80113BC0,,src/seg2/tu_DBDA0,,auto,
 func_801139C8,func,,801139C8,80113BC8,,src/seg2/tu_DBDA0,,auto,
 func_801139D0,func,,801139D0,80113BD0,,src/seg2/tu_DBDA0,,auto,
 func_801139D8,func,,801139D8,80113BD8,,src/seg2/tu_DBDA0,,auto,
-func_801139E0,func,,801139E0,80113BE0,,src/seg2/tu_DBDA0,,auto,
+func_801139E0,func,,801139E0,80113BE0,,src/seg2/tu_DBDA0,,auto,_._12Unk_800BBAA0 (rename pending)
 func_80113A10,func,,80113A10,80113C10,,src/seg2/tu_DBDA0,,auto,
 func_80113A28,func,,80113A28,80113C28,,src/seg2/tu_DBDA0,,auto,
 func_80113A40,func,,80113A40,80113C40,,src/seg2/tu_DBE20,,auto,
@@ -7720,7 +7721,7 @@ func_80117A10,func,,80117A10,80117C10,,src/seg2/tu_DE960,,auto,
 func_80117A2C,func,,80117A2C,80117C2C,,src/seg2/tu_DE960,,auto,
 func_80117A6C,func,,80117A6C,80117C6C,,src/seg2/tu_DE960,,auto,
 func_80117A88,func,,80117A88,80117C88,,src/seg2/tu_DE960,,auto,
-func_80117AB0,func,,80117AB0,80117CB0,,src/seg2/tu_DE960,,auto,
+func_80117AB0,func,,80117AB0,80117CB0,,src/seg2/tu_DE960,,auto,_._12Unk_800BC580 (rename pending)
 func_80117AD4,func,,80117AD4,80117CD4,,src/seg2/tu_DE960,,auto,
 func_80117B20,func,,80117B20,80117D20,,src/seg2/tu_DE960,,auto,
 func_80117B30,func,,80117B30,80117D30,,src/seg2/tu_DFF10,,auto,

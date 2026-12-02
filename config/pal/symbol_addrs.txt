@@ -6001,7 +6001,7 @@ __umoddi3 = 0x80063ED0; // type:func
 __builtin_vec_new = 0x800643D0; // type:func
 __builtin_vec_delete = 0x800643F0; // type:func
 
-// ---- .rodata (3070) ----
+// ---- .rodata (3071) ----
 D_80000460 = 0x80000460; // size:0x10
 D_80000470 = 0x80000470;
 D_80000478 = 0x80000478;
@@ -8151,6 +8151,7 @@ D_800BBA84 = 0x800BBB84;
 D_800BBA88 = 0x800BBB88;
 D_800BBA90 = 0x800BBB90;
 D_800BBAA0 = 0x800BBBA0;
+D_800BBAD0 = 0x800BBBD0;
 D_800BBB18 = 0x800BBC18;
 D_800BBB1C = 0x800BBC1C;
 D_800BBB20 = 0x800BBC20;

@@ -1,21 +1,30 @@
 #include "common.h"
+#include "types/unk_800BBAA0.h"
 
-INCLUDE_ASM("src/seg2/tu_DBDA0", func_801139C0);
+s32 Unk_800BBAA0::vfunc4() {
+    return 0;
+}
 
-INCLUDE_ASM("src/seg2/tu_DBDA0", func_801139C8);
+s32 Unk_800BBAA0::vfunc3(s32 steps) {
+    return 0;
+}
 
-INCLUDE_ASM("src/seg2/tu_DBDA0", func_801139D0);
+void Unk_800BBAA0::vfunc2() {
+}
 
-INCLUDE_ASM("src/seg2/tu_DBDA0", func_801139D8);
+void Unk_800BBAA0::vfunc1() {
+}
 
-INCLUDE_RODATA("src/seg2/tu_DBDA0", D_800BBAA0);
+Unk_800BBAA0::~Unk_800BBAA0() {
+}
 
-INCLUDE_RODATA("src/seg2/tu_DBDA0", D_800BBB18);
+Unk_800BBAA0::Unk_800BBAA0() {
+    obj = NULL;
+}
 
-INCLUDE_RODATA("src/seg2/tu_DBDA0", D_800BBB1C);
+Unk_800C87D8* Unk_800BBAA0::func_80113A28() {
+    return obj;
+}
 
-INCLUDE_ASM("src/seg2/tu_DBDA0", func_801139E0);
-
-INCLUDE_ASM("src/seg2/tu_DBDA0", func_80113A10);
-
-INCLUDE_ASM("src/seg2/tu_DBDA0", func_80113A28);
+// The destructor's atlas name until the atlas has the compiler's.
+asm(".globl func_801139E0\n.set func_801139E0, _._12Unk_800BBAA0");
