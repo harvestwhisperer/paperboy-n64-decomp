@@ -53,11 +53,6 @@ static inline void poll(Unk_80004090* s) {
     s->voice.func_8003FC3C();
 }
 
-// The file size through a pointer, as an inline accessor reads it.
-static inline u32 sizeOf(RomFile* f) {
-    return f->fileSize;
-}
-
 // Loads `<name>.ptr`, `<name>.bfx` and `<name>.wbk` (pointer, effect and wave banks) and sets
 // them up in libmus.
 void Unk_80004100::vfunc1(const char* name) {
@@ -78,12 +73,12 @@ void Unk_80004100::vfunc1(const char* name) {
         __assert("", 0, 0, 0);
     }
     func_8004B3BC(D_80074140);
-    this->ptrBank = new u8[sizeOf(&file)];
+    this->ptrBank = new u8[file.getFileSize()];
     func_8004B390();
     if (this->ptrBank == NULL) {
         __assert("", 0, 0, 0);
     }
-    if (file.readAt(0, this->ptrBank, sizeOf(&file), &nread)) {
+    if (file.readAt(0, this->ptrBank, file.getFileSize(), &nread)) {
         __assert("", 0, 0, 0);
     }
     file.close();
@@ -93,12 +88,12 @@ void Unk_80004100::vfunc1(const char* name) {
         __assert("", 0, 0, 0);
     }
     func_8004B3BC(D_80074140);
-    this->fxBank = new u8[sizeOf(&file)];
+    this->fxBank = new u8[file.getFileSize()];
     func_8004B390();
     if (this->fxBank == NULL) {
         __assert("", 0, 0, 0);
     }
-    if (file.readAt(0, this->fxBank, sizeOf(&file), &nread)) {
+    if (file.readAt(0, this->fxBank, file.getFileSize(), &nread)) {
         __assert("", 0, 0, 0);
     }
     file.close();

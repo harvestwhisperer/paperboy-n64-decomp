@@ -58,7 +58,7 @@ class GolStream {
     void reset();
     void init();
     s32 locateInArchives();
-    s32 getFileSize();
+    u32 getFileSize();
     s32 isDirty();
     s32 isBuffered();
     s32 isArchiveMode();
@@ -123,7 +123,7 @@ inline s32 GolStream::isDirty() {
     return this->state & 8;
 }
 
-inline s32 GolStream::getFileSize() {
+inline u32 GolStream::getFileSize() {
     return this->fileSize;
 }
 
