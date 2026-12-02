@@ -1,25 +1,104 @@
 #include "common.h"
+#include "PR/os_convert.h"
+#include "types/unk_8002BD80.h"
+#include "src/main/tu_2C6A0.h"
+#include "src/main/tu_4BF70.h"
+#include "src/main/tu_7FE0.h"
 
-INCLUDE_ASM("src/main/tu_2C6A0", disableClipping__12Unk_8002BD80);
+s32 D_80072BB0 = -1;
 
-INCLUDE_ASM("src/main/tu_2C6A0", enableClipping__12Unk_8002BD80);
+void Unk_8002BD80::disableClipping() {
+    if (clipping == 0)
+        return;
+    if (count >= capacity - 2)
+        return;
+    gSPClearGeometryMode(&buffer[count++], G_CLIPPING);
+    clipping = 0;
+}
 
-INCLUDE_ASM("src/main/tu_2C6A0", close__12Unk_8002BD80l);
+void Unk_8002BD80::enableClipping() {
+    if (clipping != 0)
+        return;
+    if (count >= capacity - 2)
+        return;
+    gSPSetGeometryMode(&buffer[count++], G_CLIPPING);
+    clipping = 1;
+}
 
-INCLUDE_ASM("src/main/tu_2C6A0", branch__12Unk_8002BD80P12Unk_8002BD80);
+void Unk_8002BD80::close(s32 arg1) {
+    if (count >= capacity - 2) {
+        count = capacity - 2;
+    }
+    Gfx* gfx = &buffer[count++];
+    if (arg1) {
+        gDPFullSync(gfx++);
+        count++;
+    }
+    gSPEndDisplayList(gfx++);
+    osWritebackDCache(buffer, count * 8);
+}
 
-INCLUDE_ASM("src/main/tu_2C6A0", func_8002BC14);
+void Unk_8002BD80::branch(Unk_8002BD80* other) {
+    if (count >= capacity - 2)
+        return;
+    gSPDisplayList(buffer, OS_K0_TO_PHYSICAL(other->buffer));
+}
 
-INCLUDE_ASM("src/main/tu_2C6A0", reserve__12Unk_8002BD80PP3GfxUl);
+void Unk_8002BD80::func_8002BC14(s32 n) {
+    active = 0;
+    count += n;
+}
 
-INCLUDE_ASM("src/main/tu_2C6A0", clear__12Unk_8002BD80);
+s32 Unk_8002BD80::reserve(Gfx** out, u32 needed) {
+    if (capacity - count - 2 < needed) {
+        return 0;
+    }
+    *out = &buffer[count];
+    active = 1;
+    return 1;
+}
 
-INCLUDE_RODATA("src/main/tu_2C6A0", D_80002900);
+void Unk_8002BD80::clear() {
+    if (buffer != NULL) {
+        delete[] buffer;
+        buffer = NULL;
+    }
+    capacity = 0;
+    count = 0;
+}
 
-INCLUDE_ASM("src/main/tu_2C6A0", open__12Unk_8002BD80lUl);
+void Unk_8002BD80::open(s32 id, u32 size) {
+    capacity = size >> 3;
+    count = 0;
+    func_8004B3BC(D_80072BB0);
+    buffer = new Gfx[capacity];
+    func_8004B390();
+    if (buffer == NULL) {
+        func_800079A8("", NULL, 0, NULL);
+    }
+    segment = id;
+    active = 0;
+}
 
-INCLUDE_ASM("src/main/tu_2C6A0", func_8002BD30);
+void Unk_8002BD80::func_8002BD30(s32 value) {
+    D_80072BB0 = value;
+}
 
-INCLUDE_ASM("src/main/tu_2C6A0", _._12Unk_8002BD80);
+Unk_8002BD80::~Unk_8002BD80() {
+    clear();
+}
 
-INCLUDE_ASM("src/main/tu_2C6A0", __12Unk_8002BD80);
+Unk_8002BD80::Unk_8002BD80() {
+    segment = 0;
+    buffer = NULL;
+    active = 0;
+    capacity = 0;
+    count = 0;
+}
+
+// The linker filled the rest of the word after the TU's one literal with junk.
+#if defined(VERSION_PAL)
+RODATA_JUNK("0x0D, 0x0A, 0x64");
+#else
+RODATA_JUNK("0x00, 0x00, 0x00");
+#endif

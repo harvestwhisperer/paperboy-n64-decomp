@@ -2,7 +2,9 @@
 #define TYPES_RENDER_DRAW_STATE_H
 
 #include "common.h"
+extern "C" {
 #include "PR/sched.h"
+}
 #include "types/gol_surface.h"
 #include "types/render/gol_render_device.h"
 
