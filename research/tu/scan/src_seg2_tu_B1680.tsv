@@ -1,47 +1,47 @@
-us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
-800E92A0	func_800E92A0	584					4	0	start
-800E94E8	func_800E94E8	320	0	0	align	-	3	0	no
-800E9628	func_800E9628	208	0	0	ok	-	0	0	no
-800E96F8	func_800E96F8	64	0	0	ok	-	0	0	no
-800E9738	func_800E9738	64	0	0	ok	-	0	0	no
-800E9778	func_800E9778	36	0	0	ok	-	1	0	no
-800E979C	func_800E979C	60	0	0	shared D_800B7B50	-	1	0	no
-800E97D8	func_800E97D8	28	0	0	align	-	0	0	no
-800E97F4	func_800E97F4	48	0	0	align	-	0	0	no
-800E9824	func_800E9824	92	0	0	align	-	0	0	no
-800E9880	func_800E9880	8	1	1	align	-	0	0	ro-no
-800E9888	func_800E9888	8	0	0	align	-	0	0	no
-800E9890	func_800E9890	8	1	1	align	-	0	0	ro-no
-800E9898	func_800E9898	8	0	0	align	-	0	0	no
-800E98A0	func_800E98A0	8	1	1	align	-	0	0	ro-no
-800E98A8	func_800E98A8	8	0	0	align	-	0	0	no
-800E98B0	func_800E98B0	8	1	1	align	-	0	0	ro-no
-800E98B8	func_800E98B8	8	0	0	align	-	0	0	no
-800E98C0	func_800E98C0	8	1	1	align	-	0	0	ro-no
-800E98C8	func_800E98C8	8	0	0	align	-	0	0	no
-800E98D0	func_800E98D0	8	1	1	align	-	0	0	ro-no
-800E98D8	func_800E98D8	8	0	0	align	-	0	0	no
-800E98E0	func_800E98E0	384	1	1	align	-	4	0	ro-no
-800E9A60	func_800E9A60	276	1	1	align	-	0	0	ro-no
-800E9B74	func_800E9B74	72	0	0	align	-	0	0	no
-800E9BBC	func_800E9BBC	36	0	0	align	-	1	0	no
-800E9BE0	func_800E9BE0	52	1	1	shared D_800B7DD8	-	1	0	ro-no
-800E9C14	func_800E9C14	28	0	0	-	-	0	0	no
-800E9C30	func_800E9C30	208	1	1	-	-	0	0	open
-800E9D00	func_800E9D00	128	1	1	-	-	0	0	open
-800E9D80	func_800E9D80	60	1	1	-	-	0	0	open
-800E9DBC	func_800E9DBC	8	0	0	-	-	0	0	no
-800E9DC4	func_800E9DC4	8	0	0	-	-	0	0	no
-800E9DCC	func_800E9DCC	8	0	0	-	-	0	0	no
-800E9DD4	func_800E9DD4	8	0	0	-	-	0	0	no
-800E9DDC	func_800E9DDC	8	0	0	-	-	0	0	no
-800E9DE4	func_800E9DE4	8	0	0	-	-	0	0	no
-800E9DEC	func_800E9DEC	8	0	0	-	-	0	0	no
-800E9DF4	func_800E9DF4	8	0	0	-	-	0	0	no
-800E9DFC	func_800E9DFC	8	0	0	-	-	0	0	no
-800E9E04	func_800E9E04	8	0	0	-	-	0	0	no
-800E9E0C	func_800E9E0C	8	0	0	-	-	0	0	no
-800E9E14	func_800E9E14	8	0	0	-	-	0	0	no
-800E9E1C	func_800E9E1C	8	0	0	-	-	0	0	no
-800E9E24	func_800E9E24	8	0	0	-	-	0	0	no
-800E9E2C	func_800E9E2C		0	0	-	-	0	0	no
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
+800E92A0	func_800E92A0	584					4	0		start
+800E94E8	func_800E94E8	320	0	0	align	-	3	0		no
+800E9628	func_800E9628	208	0	0	ok	-	0	0		no
+800E96F8	func_800E96F8	64	0	0	ok	-	0	0		no
+800E9738	func_800E9738	64	0	0	ok	-	0	0		no
+800E9778	func_800E9778	36	0	0	ok	-	1	0		no
+800E979C	func_800E979C	60	0	0	shared D_800B7B50	-	1	0		no
+800E97D8	func_800E97D8	28	0	0	align	-	0	0		no
+800E97F4	func_800E97F4	48	0	0	align	-	0	0		no
+800E9824	func_800E9824	92	0	0	align	-	0	0		no
+800E9880	func_800E9880	8	1	1	align	-	0	0		ro-no
+800E9888	func_800E9888	8	0	0	align	-	0	0		no
+800E9890	func_800E9890	8	1	1	align	-	0	0		ro-no
+800E9898	func_800E9898	8	0	0	align	-	0	0		no
+800E98A0	func_800E98A0	8	1	1	align	-	0	0		ro-no
+800E98A8	func_800E98A8	8	0	0	align	-	0	0		no
+800E98B0	func_800E98B0	8	1	1	align	-	0	0		ro-no
+800E98B8	func_800E98B8	8	0	0	align	-	0	0		no
+800E98C0	func_800E98C0	8	1	1	align	-	0	0		ro-no
+800E98C8	func_800E98C8	8	0	0	align	-	0	0		no
+800E98D0	func_800E98D0	8	1	1	align	-	0	0		ro-no
+800E98D8	func_800E98D8	8	0	0	align	-	0	0		no
+800E98E0	func_800E98E0	384	1	1	align	-	4	0		ro-no
+800E9A60	func_800E9A60	276	1	1	align	-	0	0		ro-no
+800E9B74	func_800E9B74	72	0	0	align	-	0	0		no
+800E9BBC	func_800E9BBC	36	0	0	align	-	1	0		no
+800E9BE0	func_800E9BE0	52	1	1	shared D_800B7DD8	-	1	0		ro-no
+800E9C14	func_800E9C14	28	0	0	-	-	0	0		no
+800E9C30	func_800E9C30	208	1	1	-	-	0	0		open
+800E9D00	func_800E9D00	128	1	1	-	-	0	0		open
+800E9D80	func_800E9D80	60	1	1	-	-	0	0		open
+800E9DBC	func_800E9DBC	8	0	0	-	-	0	0		no
+800E9DC4	func_800E9DC4	8	0	0	-	-	0	0		no
+800E9DCC	func_800E9DCC	8	0	0	-	-	0	0		no
+800E9DD4	func_800E9DD4	8	0	0	-	-	0	0		no
+800E9DDC	func_800E9DDC	8	0	0	-	-	0	0		no
+800E9DE4	func_800E9DE4	8	0	0	-	-	0	0		no
+800E9DEC	func_800E9DEC	8	0	0	-	-	0	0		no
+800E9DF4	func_800E9DF4	8	0	0	-	-	0	0		no
+800E9DFC	func_800E9DFC	8	0	0	-	-	0	0		no
+800E9E04	func_800E9E04	8	0	0	-	-	0	0		no
+800E9E0C	func_800E9E0C	8	0	0	-	-	0	0		no
+800E9E14	func_800E9E14	8	0	0	-	-	0	0		no
+800E9E1C	func_800E9E1C	8	0	0	-	-	0	0		no
+800E9E24	func_800E9E24	8	0	0	-	-	0	0		no
+800E9E2C	func_800E9E2C		0	0	-	-	0	0		no

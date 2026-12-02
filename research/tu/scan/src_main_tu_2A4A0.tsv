@@ -1,3 +1,3 @@
-us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
-800298A0	func_800298A0	56					1	0	start
-800298D8	func_800298D8		0	0	-	-	0	0	no
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
+800298A0	func_800298A0	56					1	0		start
+800298D8	func_800298D8		0	0	-	-	0	0		no

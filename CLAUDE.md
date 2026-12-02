@@ -70,10 +70,13 @@ ROMs (`baserom.z64` = `us`, `baserom.pal.z64`) sit in the repo root, untracked. 
 - Objects end on 4-byte boundaries: the build assembles with `--no-pad-sections`, and the configs
   use `subalign: 4` and `ld_align_section_vram_end: False`. Don't undo these.
 - ROM offsets that code builds (DMA sources) are splat segment symbols: atlas kind `segsym`.
-- Game TUs are `src/<seg>/tu_<us .text rom>`, cut at every junk pad (`tools/tu_split.py`); status
-  `coarse` while a TU may still hold several objects. Each TU's `.rodata`/`.data`/`.bss` piece
-  comes from the atlas `tu` column: `tools/tu_owner.py --apply && tools/sect_split.py` after
-  changing cuts or owners. `link/*` are the linker-built constructor/destructor lists.
+- Game TUs (category `game`) are `src/<seg>/tu_<us .text rom>`, cut at every junk pad and at the
+  reviewed cuts without one (`tools/tu_split.py <tu> <spec>`); status `candidate` while a cut is
+  unresolved (see its notes). Junk also pads `.rodata`/`.data` objects (`tools/sect_junk.py`).
+  Each TU's `.rodata`/`.data`/`.bss` piece comes from the atlas `tu` column:
+  `tools/tu_owner.py --apply && tools/sect_split.py` after changing cuts or owners, then
+  `tools/tu_scan.py`/`tools/tu_evidence.py` for the evidence. `link/*` are the linker-built
+  constructor/destructor lists.
 
 ## Toolchain facts
 

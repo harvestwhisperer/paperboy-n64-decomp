@@ -1,3 +1,2 @@
-us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
-800C2730	func_800C2730	368					1	0	start
-800C28A0	func_800C28A0		1	1	ok	-	1	0	open+
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
+800C2730	func_800C2730						1	0		start

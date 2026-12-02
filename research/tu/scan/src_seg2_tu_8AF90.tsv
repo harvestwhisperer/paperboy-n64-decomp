@@ -1,2 +1,2 @@
-us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
-800C2BB0	func_800C2BB0						9	0	start
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
+800C2BB0	func_800C2BB0						9	0		start

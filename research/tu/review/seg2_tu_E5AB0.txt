@@ -1,0 +1,31 @@
+# src/seg2/tu_E5AB0  us rom E5AB0-E7548  vram 8011D6D0-8011F168  25 functions
+# rodata: 4 labels 800BCBD0-800BCCB0
+# data: 1 labels 801295A0-801295B0
+# table D_800BCBE0 (tu_E5AB0, 21 ptrs): func_8011F014  + elsewhere tu_40CC0:5 tu_43DD0:8 tu_46B40:1 tu_49630:6
+# table D_800BCC90 (tu_E5AB0, 3 ptrs): func_8011EF88 func_8011D6D0 func_8011EE50
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_8011D6D0 | 8011D6D0 | 0x1E0 | - | - | tbl:D_800BCC90 | func_8011D8B0 func_8011DAF0 func_8011EEC4 | tu_40D10 tu_46B40 tu_4BF70 | 3: .bdb ||  | - | - | -
+ro-no ro:shared D_800BCBD0 da:- | func_8011D8B0 | 8011D8B0 | 0x240 | - | func_8011D6D0 | - | - | _op_vnew tu_46B40 tu_4BF70 | 1 | D_801295A0 | - | -
+ro-no ro:shared D_800BCBD0 da:shared D_801295A0 | func_8011DAF0 | 8011DAF0 | 0x138 | - | func_8011D6D0 | - | - | _op_vnew tu_46B40 tu_4BF70 | 1 | D_801295A0 | - | -
+no | func_8011DC28 | 8011DC28 | 0x510 | - | - | tu_318E0:1 | func_8011ED0C | tu_29ED0 | 0 | - | - | -
+no | func_8011E138 | 8011E138 | 0x2A8 | - | - | - | - | - | 0 | - | - | -
+ro-no ro:shared D_800BCBD0 da:shared D_801295A0 | func_8011E3E0 | 8011E3E0 | 0x2A4 | - | - | - | - | - | 0 | - | - | -
+no | func_8011E684 | 8011E684 | 0x2F0 | - | - | - | - | - | 0 | - | - | -
+no | func_8011E974 | 8011E974 | 0x2F4 | - | - | - | - | - | 0 | - | - | -
+no | func_8011EC68 | 8011EC68 | 0xC | - | - | tu_7FE0:1 | - | - | 0 | D_801295A0 | - | -
+no | func_8011EC74 | 8011EC74 | 0x98 | - | - | tu_E5930:1 | - | - | 0 | - | - | -
+no | func_8011ED0C | 8011ED0C | 0x144 | - | func_8011DC28 | - | - | tu_29ED0 | 0 | - | - | -
+ro-no ro:shared D_800BCBD0 da:shared D_801295A0 | func_8011EE50 | 8011EE50 | 0x74 | - | func_8011EF88 | tbl:D_800BCC90 | - | _op_vdel | 0 | - | - | -
+no | func_8011EEC4 | 8011EEC4 | 0xC4 | - | func_8011D6D0 | - | - | _op_vnew tu_46B40 tu_4BF70 | 1 | D_801295A0 | - | -
+no | func_8011EF88 | 8011EF88 | 0x50 | - | - | tbl:D_800BCC90 | func_8011EE50 | tu_4BF70 | 1 | - | - | -
+no | func_8011EFD8 | 8011EFD8 | 0x3C | - | - | tu_39890:1 tu_3C030:1 | - | - | 1 | - | - | -
+no | func_8011F014 | 8011F014 | 0x1C | - | - | tbl:D_800BCBE0 | - | tu_46B40 | 0 | - | - | 19: tu_10A650 tu_10B520 tu_10FA40 tu_11B40 tu_17910 tu_21010
+open ro:- da:- | func_8011F030 | 8011F030 | 0xC | - | - | - | - | - | 0 | - | - | 7: tu_1077B0 tu_10A650 tu_11B40 tu_146D0 tu_41CE0
+no | func_8011F03C | 8011F03C | 0xC | - | - | - | - | - | 0 | - | - | 6: tu_1077B0 tu_108210 tu_10B520 tu_23450 tu_41CE0 tu_94AA0
+no | func_8011F048 | 8011F048 | 0x10 | - | - | - | - | - | 0 | - | - | -
+no | func_8011F058 | 8011F058 | 0xC | - | - | - | - | - | 0 | - | - | 12: tu_10FA40 tu_16970 tu_17440 tu_17880 tu_21B40 tu_3D5E0
+no | func_8011F064 | 8011F064 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_27750 tu_313F0 tu_49D50 tu_E7550 tu_F5C80
+open ro:- da:- | func_8011F070 | 8011F070 | 0xA8 | - | - | tu_B78F0:5 | - | tu_E7550 | 0 | - | - | -
+no | func_8011F118 | 8011F118 | 0xC | - | - | - | - | - | 0 | - | - | -
+no | func_8011F124 | 8011F124 | 0x8 | - | - | tu_10B520:1 tu_90C10:1 | - | - | 0 | - | - | -
+no | func_8011F12C | 8011F12C | 0x3C | - | - | tu_10B520:1 tu_90C10:1 | - | tu_22520 | 1 | - | - | -

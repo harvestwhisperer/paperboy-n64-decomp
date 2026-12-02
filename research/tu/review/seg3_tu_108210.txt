@@ -1,0 +1,11 @@
+# src/seg3/tu_108210  us rom 108210-10857C  vram 8013FEE0-8014024C  7 functions
+# rodata: 3 labels 8012C870-8012C8D0
+# table D_8012C898 (tu_108210, 6 ptrs): func_80140230 func_8014003C func_801400D8 func_8014005C  + elsewhere tu_108960:2
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_8013FEE0 | 8013FEE0 | 0x15C | - | - | tu_108960:1 | - | libc tu_46B40 | 0 | - | - | -
+no | func_8014003C | 8014003C | 0x20 | - | - | tbl:D_8012C898 | - | tu_146D0 | 0 | - | - | -
+no | func_8014005C | 8014005C | 0x7C | - | - | tbl:D_8012C898 | - | tu_108960 | 0 | - | - | -
+no | func_801400D8 | 801400D8 | 0x104 | - | - | tbl:D_8012C898 | - | libc tu_108960 tu_10A650 tu_1F7F0 | 2: : Unable to find named camera | - | - | -
+no | func_801401DC | 801401DC | 0x48 | - | - | tu_108960:1 | - | tu_108960 | 1 | - | - | -
+no | func_80140224 | 80140224 | 0xC | - | - | - | - | - | 0 | - | - | 6: tu_1077B0 tu_10B520 tu_23450 tu_41CE0 tu_94AA0 tu_E5AB0
+open ro:- da:- | func_80140230 | 80140230 | 0x1C | - | - | tbl:D_8012C898 | - | tu_108960 | 0 | - | - | 2: tu_108580 tu_108960

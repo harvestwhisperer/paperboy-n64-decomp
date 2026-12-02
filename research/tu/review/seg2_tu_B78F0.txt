@@ -1,0 +1,16 @@
+# src/seg2/tu_B78F0  us rom B78F0-B8300  vram 800EF510-800EFF20  12 functions
+# rodata: 12 labels 800B8640-800B8670
+# data: 1 labels 801286B0-801286D0
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_800EF510 | 800EF510 | 0x318 | - | - | tu_CA860:1 tu_D0BF0:1 tu_D1840:1 tu_D5D70:1 tu_D6330:1 tu_D69F0:1 tu_D7A70:1 tu_D85A0:1 tu_D9020:1 | - | libc tu_E2C0 tu_E5AB0 | 3 | - | - | -
+no | func_800EF828 | 800EF828 | 0x2B8 | - | - | - | - | libc tu_E2C0 tu_E5AB0 | 4 | - | - | -
+ro-no ro:align da:- | func_800EFAE0 | 800EFAE0 | 0x160 | - | - | tu_D1840:1 tu_D5660:1 tu_D85A0:1 | - | tu_E5AB0 | 1 | - | - | -
+open+ ro:ok da:- | func_800EFC40 | 800EFC40 | 0x8C | - | - | tu_98F50:1 tu_D1840:1 | - | tu_E5AB0 | 1 | - | - | -
+no | func_800EFCCC | 800EFCCC | 0x8 | - | - | tu_86D20:1 tu_D1840:1 | - | - | 0 | - | - | -
+no | func_800EFCD4 | 800EFCD4 | 0x8 | - | - | tu_D9810:1 | - | - | 0 | - | - | -
+no | func_800EFCDC | 800EFCDC | 0x8 | - | - | tu_D9810:1 | - | - | 0 | - | - | -
+no | func_800EFCE4 | 800EFCE4 | 0x14C | - | - | tu_B4920:2 | - | libc tu_E5AB0 | 2 | - | - | -
+ro-no ro:align da:- | func_800EFE30 | 800EFE30 | 0x8C | - | func_800EFEBC | tu_D0BF0:1 tu_D5660:1 tu_D5D70:1 tu_D6330:1 tu_D69F0:1 tu_D7A70:1 tu_D85A0:1 tu_D9020:1 | - | - | 1 | - | - | -
+no | func_800EFEBC | 800EFEBC | 0x28 | - | - | tu_98F50:1 tu_CA860:1 tu_D0BF0:2 tu_D5660:1 tu_D5D70:1 tu_D6330:1 tu_D69F0:1 tu_D6F50:1 tu_D7A70:1 tu_D85A0:1 tu_D9020:1 | func_800EFE30 | - | 0 | - | - | -
+no | func_800EFEE4 | 800EFEE4 | 0x2C | - | - | tu_D9810:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
+open ro:- da:- | func_800EFF10 | 800EFF10 | 0x10 | - | - | tu_D9810:1 | - | - | 0 | -; shared 1 | - | -

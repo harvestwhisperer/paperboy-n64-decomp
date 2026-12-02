@@ -1,0 +1,9 @@
+# src/seg2/tu_881A0  us rom 881A0-88324  vram 800BFDC0-800BFF44  5 functions
+# rodata: 2 labels 800B1B00-800B1B1D
+# data: 1 labels 801258C0-801258D0
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_800BFDC0 | 800BFDC0 | 0x70 | - | - | tu_88330:1 | - | tu_8DA0 | 0 | -; shared 1 | - | -
+open ro:- da:- | func_800BFE30 | 800BFE30 | 0x2C | - | - | tu_88330:1 | - | - | 0 | - | - | -
+no | func_800BFE5C | 800BFE5C | 0xA4 | - | - | tu_88330:1 | - | libc tu_4BF70 tu_86D20 tu_8DA0 | 2: GameData || paperboy.udb ||  | -; shared 1 | - | -
+open ro:- da:- | func_800BFF00 | 800BFF00 | 0x2C | - | - | tu_88330:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
+no | func_800BFF2C | 800BFF2C | 0x18 | - | - | tu_88330:1 | - | - | 0 | -; shared 1 | - | -

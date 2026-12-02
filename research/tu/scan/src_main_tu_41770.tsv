@@ -1,22 +1,19 @@
-us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
-80040B70	func_80040B70	16					0	0	start
-80040B80	func_80040B80	160	1	1	-	-	0	0	open
-80040C20	func_80040C20	144	1	1	-	-	0	0	open
-80040CB0	func_80040CB0	156	1	1	-	-	0	0	open
-80040D4C	func_80040D4C	136	0	0	-	-	0	0	no
-80040DD4	func_80040DD4	8	0	0	-	-	0	0	no
-80040DDC	func_80040DDC	60	0	0	-	-	0	0	no
-80040E18	func_80040E18	8	0	0	-	-	0	0	no
-80040E20	func_80040E20	104	1	1	-	-	0	0	open
-80040E88	func_80040E88	8	0	0	-	-	0	0	no
-80040E90	func_80040E90	88	1	1	-	-	0	0	open
-80040EE8	func_80040EE8	180	0	0	-	-	1	0	no
-80040F9C	func_80040F9C	48	0	0	align	-	0	0	no
-80040FCC	func_80040FCC	80	0	0	align	-	1	0	no
-8004101C	func_8004101C	52	0	0	shared D_80004458	-	1	0	no
-80041050	func_80041050	24	1	1	-	-	0	0	open
-80041068	func_80041068	12	0	0	-	-	0	0	no
-80041074	func_80041074	20	0	0	-	-	0	0	no
-80041088	func_80041088	12	0	0	-	-	0	0	no
-80041094	func_80041094	12	0	0	-	-	0	0	no
-800410A0	func_800410A0		1	1	-	-	0	0	open
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
+80040B70	func_80040B70	16					0	0		start
+80040B80	func_80040B80	160	1	1	-	-	0	0		open
+80040C20	func_80040C20	144	1	1	-	-	0	0		open
+80040CB0	func_80040CB0	156	1	1	-	-	0	0		open
+80040D4C	func_80040D4C	144	0	0	-	-	0	0		no
+80040DDC	func_80040DDC	68	0	0	-	-	0	0		no
+80040E20	func_80040E20	112	1	1	-	-	0	0		open
+80040E90	func_80040E90	88	1	1	-	-	0	0		open
+80040EE8	func_80040EE8	180	0	0	-	-	1	0		no
+80040F9C	func_80040F9C	48	0	0	align	-	0	0		no
+80040FCC	func_80040FCC	80	0	0	align	-	1	0		no
+8004101C	func_8004101C	52	0	0	shared D_80004458	-	1	0		no
+80041050	func_80041050	24	1	1	-	-	0	0		open
+80041068	func_80041068	12	0	0	-	-	0	0		no
+80041074	func_80041074	20	0	0	-	-	0	0		no
+80041088	func_80041088	12	0	0	-	-	0	0		no
+80041094	func_80041094	12	0	0	-	-	0	0		no
+800410A0	func_800410A0		1	1	-	-	0	0		open

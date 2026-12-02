@@ -1,0 +1,3 @@
+# src/seg2/tu_87F00  us rom 87F00-87F5C  vram 800BFB20-800BFB7C  1 functions
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_800BFB20 | 800BFB20 | 0x5C | - | - | tu_CA860:1 | - | tu_97030 | 0 | -; shared 1 | - | -

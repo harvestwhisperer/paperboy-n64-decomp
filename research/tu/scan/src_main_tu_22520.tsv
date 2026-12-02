@@ -1,0 +1,32 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
+80021920	func_80021920	340					0	0		start
+80021A74	func_80021A74	340	0	0	-	-	0	0		no
+80021BC8	func_80021BC8	340	0	0	-	-	0	0		no
+80021D1C	func_80021D1C	364	0	0	-	-	0	0		no
+80021E88	func_80021E88	468	0	0	-	-	0	0		no
+8002205C	func_8002205C	116	0	0	-	-	0	0		no
+800220D0	func_800220D0	116	1	1	-	-	0	0		open
+80022144	func_80022144	36	0	0	-	-	0	0		no
+80022168	func_80022168	60	0	0	-	-	0	0		no
+800221A4	func_800221A4	40	0	0	-	-	1	0		no
+800221CC	func_800221CC	28	0	0	order	-	0	0		no
+800221E8	func_800221E8	244	0	0	order	-	0	0		no
+800222DC	func_800222DC	196	0	0	order	-	0	0		no
+800223A0	func_800223A0	196	1	1	order	-	0	0		ro-no
+80022464	func_80022464	76	0	0	order	-	0	0		no
+800224B0	func_800224B0	76	1	1	order	-	0	0		ro-no
+800224FC	func_800224FC	76	0	0	order	-	0	0		no
+80022548	func_80022548	72	0	0	order	-	1	0		no
+80022590	func_80022590	60	1	1	order	-	1	0		ro-no
+800225CC	func_800225CC	76	0	0	align	-	0	0		no
+80022618	func_80022618	52	0	0	align	-	0	0		no
+8002264C	func_8002264C	36	0	0	align	-	0	0		no
+80022670	func_80022670	100	1	1	align	-	0	0		ro-no
+800226D4	func_800226D4	28	0	0	align	-	0	0		no
+800226F0	func_800226F0	28	1	1	align	-	0	0		ro-no
+8002270C	func_8002270C	28	0	0	align	-	0	0		no
+80022728	func_80022728	28	0	0	align	-	0	0		no
+80022744	func_80022744	28	0	0	align	-	0	0		no
+80022760	func_80022760	112	1	1	align	-	1	0		ro-no
+800227D0	func_800227D0	76	1	1	align	-	0	0		ro-no
+8002281C	func_8002281C		0	0	align	-	1	0		no

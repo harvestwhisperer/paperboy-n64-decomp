@@ -1,7 +1,7 @@
-us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
-8011C9D0	func_8011C9D0	84					0	0	start
-8011CA24	func_8011CA24	8	0	0	-	-	0	0	no
-8011CA2C	func_8011CA2C	68	0	0	-	-	0	0	no
-8011CA70	func_8011CA70	72	1	1	-	-	0	0	open
-8011CAB8	func_8011CAB8	120	0	0	-	-	0	0	no
-8011CB30	func_8011CB30		1	1	-	-	0	0	open
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
+8011C9D0	func_8011C9D0	84					0	0		start
+8011CA24	func_8011CA24	8	0	0	-	-	0	0		no
+8011CA2C	func_8011CA2C	68	0	0	-	-	0	0		no
+8011CA70	func_8011CA70	72	1	1	-	-	0	0		open
+8011CAB8	func_8011CAB8	120	0	0	-	-	0	0		no
+8011CB30	func_8011CB30		1	1	-	-	0	0		open

@@ -1,0 +1,4 @@
+# src/main/tu_4E9C0  us rom 4E9C0-4ECD4  vram 8004DDC0-8004E0D4  1 functions
+# rodata: 4 labels 800054F0-80005520
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_8004DDC0 | 8004DDC0 | 0x314 | - | - | tu_4E790:1 | - | libc tu_40D10 tu_46B40 tu_4D0D0 tu_4E790 tu_D730 | 4: GAMEDATA\\AUDIO || SPB || GAMEDATA | -; shared 3 | - | -

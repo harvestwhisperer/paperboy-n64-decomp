@@ -1,0 +1,14 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
+80049150	func_80049150	24					0	0		start
+80049168	func_80049168	8	0	0	-	-	0	0		no
+80049170	func_80049170	96	1	1	-	-	0	0		open
+800491D0	func_800491D0	20	1	1	-	-	0	0		open
+800491E4	func_800491E4	36	0	0	-	-	0	0		no
+80049208	func_80049208	132	0	0	-	-	0	0		no
+8004928C	func_8004928C	152	0	0	-	-	1	0		no
+80049324	func_80049324	140	0	0	shared D_800050C0	-	2	0		no
+800493B0	func_800493B0	12	1	1	-	-	0	0		open
+800493BC	func_800493BC	12	0	0	-	-	0	0		no
+800493C8	func_800493C8	12	0	0	-	-	0	0		no
+800493D4	func_800493D4	12	0	0	-	-	0	0		no
+800493E0	func_800493E0		1	1	-	-	0	0		open

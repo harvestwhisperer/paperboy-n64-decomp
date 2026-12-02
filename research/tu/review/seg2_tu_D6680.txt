@@ -1,0 +1,8 @@
+# src/seg2/tu_D6680  us rom D6680-D67A4  vram 8010E2A0-8010E3C4  4 functions
+# rodata: 2 labels 800BB700-800BB740
+# table D_800BB700 (tu_D6680, 6 ptrs): func_8010E384 func_8010E304  + elsewhere tu_D0710:4
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_8010E2A0 | 8010E2A0 | 0x24 | - | - | - | - | tu_D0710 | 1 | - | - | -
+no | func_8010E2C4 | 8010E2C4 | 0x40 | - | - | tu_D5370:1 | - | tu_D0710 | 1 | - | - | -
+no | func_8010E304 | 8010E304 | 0x80 | - | - | tbl:D_800BB700 | - | - | 1 | - | - | -
+no | func_8010E384 | 8010E384 | 0x40 | - | - | tbl:D_800BB700 | - | tu_C2F00 | 0 | - | - | -

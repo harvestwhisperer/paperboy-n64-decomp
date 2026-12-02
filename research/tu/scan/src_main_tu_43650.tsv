@@ -1,0 +1,18 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
+80042A50	func_80042A50	360					0	0		start
+80042BB8	func_80042BB8	216	0	0	-	-	0	0		no
+80042C90	func_80042C90	28	1	1	-	-	1	0		open
+80042CAC	func_80042CAC	188	0	0	order	-	1	1		no
+80042D68	func_80042D68	212	0	0	shared D_80004660	shared D_80076380	0	0		no
+80042E3C	func_80042E3C	96	0	0	shared D_80004660	shared D_80076380	0	0		no
+80042E9C	func_80042E9C	148	0	0	shared D_80004660	shared D_80076380	0	0		no
+80042F30	func_80042F30	156	1	1	shared D_80004660	shared D_80076380	0	1		ro-no
+80042FCC	func_80042FCC	252	0	0	shared D_80004660	shared D_80076380	1	1		no
+800430C8	func_800430C8	40	0	0	align	shared D_80076380	0	1		no
+800430F0	func_800430F0	80	1	1	align	shared D_80076380	1	0		ro-no
+80043140	func_80043140	52	1	1	shared D_80004668	shared D_80076380	1	0		ro-no
+80043174	func_80043174	12	0	0	-	shared D_80076380	0	1		no
+80043180	func_80043180	8	1	1	-	-	0	0		open
+80043188	func_80043188	40	0	0	-	-	0	0		no
+800431B0	func_800431B0	12	1	1	-	-	0	0		open
+800431BC	func_800431BC		0	0	-	-	0	0		no

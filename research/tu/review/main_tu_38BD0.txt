@@ -1,0 +1,9 @@
+# src/main/tu_38BD0  us rom 38BD0-39884  vram 80037FD0-80038C84  4 functions
+# rodata: 4 labels 800031B0-800031C0
+# data: 4 labels 80072C80-80074080
+# table D_800031C0 (tu_39890, 21 ptrs): func_80037FD0  + elsewhere tu_EA5D0:15 tu_ED560:5
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_80037FD0 | 80037FD0 | 0x19C | - | - | tbl:D_800031C0 | - | tu_ED560 | 1 | D_80072C80 D_80072E80 D_80073280 D_80073880 | - | -
+no | func_8003816C | 8003816C | 0x254 | - | func_800383C0 | - | - | tu_E2C0 tu_EA5D0 | 2 | - | - | -
+ro-no ro:align da:- | func_800383C0 | 800383C0 | 0x89C | - | - | tu_318E0:1 | func_8003816C | tu_2C6A0 tu_318E0 tu_ED560 | 1 | - | - | -
+no | func_80038C5C | 80038C5C | 0x28 | - | - | - | - | tu_ED560 | 0 | - | - | -

@@ -1,0 +1,11 @@
+# src/seg2/tu_87F60  us rom 87F60-88198  vram 800BFB80-800BFDB8  7 functions
+# rodata: 3 labels 800B1AE0-800B1B00
+# data: 1 labels 801258B0-801258C0
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_800BFB80 | 800BFB80 | 0xC | - | func_800BFCCC | - | - | - | 0 | - | - | -
+no | func_800BFB8C | 800BFB8C | 0x80 | - | - | - | - | libc | 1 | - | - | -
+no | func_800BFC0C | 800BFC0C | 0x80 | - | - | - | - | libc | 1 | - | - | -
+no | func_800BFC8C | 800BFC8C | 0x40 | - | - | tu_86D20:1 | - | - | 0 | - | - | -
+no | func_800BFCCC | 800BFCCC | 0xAC | - | - | tu_86D20:1 | func_800BFB80 | - | 1: game.fdb | -; shared 2 | - | -
+no | func_800BFD78 | 800BFD78 | 0x2C | - | - | tu_86D20:1 | - | tu_4BF70 | 0 | D_801258B0 | - | -
+no | func_800BFDA4 | 800BFDA4 | 0x14 | - | - | tu_86D20:1 | - | - | 0 | D_801258B0 | - | -

@@ -1,26 +1,26 @@
-us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
-8002ADC0	func_8002ADC0	364					0	0	start
-8002AF2C	func_8002AF2C	100	0	0	-	-	0	0	no
-8002AF90	func_8002AF90	100	1	1	-	-	0	0	open
-8002AFF4	func_8002AFF4	28	0	0	-	-	0	0	no
-8002B010	func_8002B010	28	1	1	-	-	0	0	open
-8002B02C	func_8002B02C	60	0	0	-	-	0	0	no
-8002B068	func_8002B068	28	0	0	-	-	0	0	no
-8002B084	func_8002B084	28	0	0	-	-	0	0	no
-8002B0A0	func_8002B0A0	28	1	1	-	-	0	0	open
-8002B0BC	func_8002B0BC	276	0	0	-	-	2	0	no
-8002B1D0	func_8002B1D0	252	1	1	order	-	0	0	ro-no
-8002B2CC	func_8002B2CC	228	0	0	order	-	0	0	no
-8002B3B0	func_8002B3B0	88	1	1	order	-	0	0	ro-no
-8002B408	func_8002B408	196	0	0	order	-	0	0	no
-8002B4CC	func_8002B4CC	196	0	0	order	-	0	0	no
-8002B590	func_8002B590	244	1	1	order	-	0	0	ro-no
-8002B684	func_8002B684	324	0	0	order	-	0	0	no
-8002B7C8	func_8002B7C8	308	0	0	order	-	0	0	no
-8002B8FC	func_8002B8FC	52	0	0	order	-	0	0	no
-8002B930	func_8002B930	52	1	1	order	-	0	0	ro-no
-8002B964	func_8002B964	76	0	0	order	-	0	0	no
-8002B9B0	func_8002B9B0	188	1	1	order	-	2	0	ro-no
-8002BA6C	func_8002BA6C	28	0	0	-	-	0	0	no
-8002BA88	func_8002BA88	8	0	0	-	-	0	0	no
-8002BA90	func_8002BA90		1	1	-	-	0	0	open
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
+8002ADC0	func_8002ADC0	364					0	0		start
+8002AF2C	func_8002AF2C	100	0	0	-	-	0	0		no
+8002AF90	func_8002AF90	100	1	1	-	-	0	0		open
+8002AFF4	func_8002AFF4	28	0	0	-	-	0	0		no
+8002B010	func_8002B010	28	1	1	-	-	0	0		open
+8002B02C	func_8002B02C	60	0	0	-	-	0	0		no
+8002B068	func_8002B068	28	0	0	-	-	0	0		no
+8002B084	func_8002B084	28	0	0	-	-	0	0		no
+8002B0A0	func_8002B0A0	28	1	1	-	-	0	0		open
+8002B0BC	func_8002B0BC	276	0	0	-	-	2	0		no
+8002B1D0	func_8002B1D0	252	1	1	order	-	0	0		ro-no
+8002B2CC	func_8002B2CC	228	0	0	order	-	0	0		no
+8002B3B0	func_8002B3B0	88	1	1	order	-	0	0		ro-no
+8002B408	func_8002B408	196	0	0	order	-	0	0		no
+8002B4CC	func_8002B4CC	196	0	0	order	-	0	0		no
+8002B590	func_8002B590	244	1	1	order	-	0	0		ro-no
+8002B684	func_8002B684	324	0	0	order	-	0	0		no
+8002B7C8	func_8002B7C8	308	0	0	order	-	0	0		no
+8002B8FC	func_8002B8FC	52	0	0	order	-	0	0		no
+8002B930	func_8002B930	52	1	1	order	-	0	0		ro-no
+8002B964	func_8002B964	76	0	0	order	-	0	0		no
+8002B9B0	func_8002B9B0	188	1	1	order	-	2	0		ro-no
+8002BA6C	func_8002BA6C	28	0	0	-	-	0	0		no
+8002BA88	func_8002BA88	8	0	0	-	-	0	0		no
+8002BA90	func_8002BA90		1	1	-	-	0	0		open

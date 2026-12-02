@@ -121,7 +121,8 @@ Columns: `tu,category,us,pal,status,notes`
   Must agree with the splat configs: `atlas.py tus [--fix]`, also enforced by `atlas.py lint`.
   A TU linked out of us order in another version says so in **notes**, `moved in <ver>: ...`
   (checked by `tus`/`lint`).
-- **category** — `boot`, `pad`, `coarse`, `game`, `lib`, `rsp` (microcode `textbin`).
+- **category** — `boot`, `pad`, `coarse`, `game`, `lib/<lib>`, `rsp` (microcode `textbin`), `link`
+  (linker-built lists).
 - **status** — `coarse` (block not yet split into TUs), `candidate` (boundaries/identity
   unconfirmed), `split` (boundaries confirmed), `lib` (identified library object).
 

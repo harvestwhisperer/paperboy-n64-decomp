@@ -1,9 +1,9 @@
-us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
-800CB950	func_800CB950	828					0	0	start
-800CBC8C	func_800CBC8C	116	0	0	-	-	0	0	no
-800CBD00	func_800CBD00	124	1	1	-	-	0	0	open
-800CBD7C	func_800CBD7C	60	0	0	-	-	0	1	no
-800CBDB8	func_800CBDB8	248	0	0	-	-	0	0	no
-800CBEB0	func_800CBEB0	184	1	1	-	-	0	0	open
-800CBF68	func_800CBF68	44	0	0	-	-	0	0	no
-800CBF94	func_800CBF94		0	0	-	-	0	0	no
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
+800CB950	func_800CB950	828					0	0		start
+800CBC8C	func_800CBC8C	116	0	0	-	-	0	0		no
+800CBD00	func_800CBD00	124	1	1	-	-	0	0		open
+800CBD7C	func_800CBD7C	60	0	0	-	-	0	1		no
+800CBDB8	func_800CBDB8	248	0	0	-	-	0	0		no
+800CBEB0	func_800CBEB0	184	1	1	-	-	0	0		open
+800CBF68	func_800CBF68	44	0	0	-	-	0	0		no
+800CBF94	func_800CBF94		0	0	-	-	0	0		no

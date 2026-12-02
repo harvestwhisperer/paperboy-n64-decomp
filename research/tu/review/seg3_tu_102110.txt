@@ -1,0 +1,37 @@
+# src/seg3/tu_102110  us rom 102110-103130  vram 80139DE0-8013AE00  33 functions
+# rodata: 10 labels 8012AEE0-8012B450
+# table D_8012AF28 (tu_102110, 76 ptrs): func_8013AC00 func_8013AC70 func_8013AC8C func_8013AB80 func_8013AD64 func_8013AB38 func_8013AB30 func_8013ADF8 func_8013AB00 func_8013ADF0 func_8013AAD0 func_8013ADE8 func_80139DE0 func_8013ADD8 func_80139FD4 func_8013ADE0 func_8013ADD0 func_8013ADC8 func_8013ADC0 func_8013ADB8  + elsewhere tu_AFA30:2 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_80139DE0 | 80139DE0 | 0xE8 | - | - | tbl:D_8012AF28 | func_8013A0D0 | tu_AFA30 | 0 | - | - | -
+no | func_80139EC8 | 80139EC8 | 0x10C | - | func_8013A0D0 func_8013AB38 | - | - | tu_1F7F0 tu_94390 tu_B3770 | 2 | -; shared 1 | - | -
+no | func_80139FD4 | 80139FD4 | 0xFC | - | - | tbl:D_8012AF28 | func_8013A0D0 | tu_AFA30 | 0 | - | - | -
+ro-no ro:order da:- | func_8013A0D0 | 8013A0D0 | 0x1B4 | - | func_80139DE0 func_80139FD4 func_8013ACDC | - | func_80139EC8 func_8013AAA8 | tu_AFA30 tu_BFF50 | 0 | - | - | -
+no | func_8013A284 | 8013A284 | 0x334 | - | - | - | func_8013A938 func_8013A9B0 | libc tu_A2C70 tu_AFA30 tu_B8300 tu_BA020 tu_BCFA0 tu_D730 | 5: UI Static || UI BUTTON | -; shared 3 | - | -
+no | func_8013A5B8 | 8013A5B8 | 0x380 | - | - | - | - | libc tu_AFA30 tu_BFF50 | 1 | - | - | -
+no | func_8013A938 | 8013A938 | 0x78 | - | func_8013A284 | - | - | tu_AFA30 | 0 | - | - | -
+ro-no ro:align da:- | func_8013A9B0 | 8013A9B0 | 0xF8 | - | func_8013A284 | - | - | tu_AFA30 | 0 | - | - | -
+no | func_8013AAA8 | 8013AAA8 | 0x28 | - | func_8013A0D0 | - | - | - | 0 | - | - | -
+ro-no ro:align da:- | func_8013AAD0 | 8013AAD0 | 0x30 | - | - | tbl:D_8012AF28 | - | - | 0 | - | - | 3: tu_102110 tu_9F7C0
+ro-no ro:align da:- | func_8013AB00 | 8013AB00 | 0x30 | - | - | tbl:D_8012AF28 | - | - | 0 | - | - | 3: tu_102110 tu_9F7C0
+ro-no ro:align da:- | func_8013AB30 | 8013AB30 | 0x8 | - | - | tbl:D_8012AF28 | - | - | 0 | - | - | -
+no | func_8013AB38 | 8013AB38 | 0x48 | - | - | tbl:D_8012AF28 | func_80139EC8 | tu_A2C70 tu_AFA30 | 0 | -; shared 1 | - | -
+ro-no ro:align da:- | func_8013AB80 | 8013AB80 | 0x80 | - | - | tbl:D_8012AF28 | - | tu_AFA30 tu_DBE20 | 2 | -; shared 1 | - | -
+ro-no ro:order da:- | func_8013AC00 | 8013AC00 | 0x24 | - | - | tbl:D_8012AF28 | - | tu_AFA30 | 1 | - | - | -
+no | func_8013AC24 | 8013AC24 | 0x4C | - | - | tu_A2C70:1 | - | tu_AFA30 | 1 | - | - | -
+open ro:- da:- | func_8013AC70 | 8013AC70 | 0x1C | - | - | tbl:D_8012AF28 | - | tu_AFA30 | 0 | - | - | 12: tu_103130 tu_103CB0 tu_1049B0 tu_9F5C0 tu_9F7C0 tu_AEDE0
+no | func_8013AC8C | 8013AC8C | 0x30 | - | - | tbl:D_8012AF28 | - | - | 0 | - | - | 4: tu_9F5C0 tu_B00E0 tu_B1680 tu_FE880
+no | func_8013ACBC | 8013ACBC | 0x10 | - | func_8013AD64 | - | - | - | 0 | - | - | -
+no | func_8013ACCC | 8013ACCC | 0x10 | - | func_8013AD64 | - | - | - | 0 | - | - | -
+no | func_8013ACDC | 8013ACDC | 0x1C | - | - | tu_A2C70:4 | func_8013A0D0 | - | 0 | - | - | -
+no | func_8013ACF8 | 8013ACF8 | 0x6C | - | - | - | - | tu_AFA30 | 0 | - | - | -
+no | func_8013AD64 | 8013AD64 | 0x48 | - | - | tbl:D_8012AF28 | func_8013ACBC func_8013ACCC | tu_AFA30 | 0 | - | - | -
+no | func_8013ADAC | 8013ADAC | 0xC | - | - | - | - | - | 0 | - | - | -
+no | func_8013ADB8 | 8013ADB8 | 0x8 | - | - | tbl:D_8012AF28 | - | - | 0 | - | - | -
+open ro:- da:- | func_8013ADC0 | 8013ADC0 | 0x8 | - | - | tbl:D_8012AF28 | - | - | 0 | - | - | -
+no | func_8013ADC8 | 8013ADC8 | 0x8 | - | - | tbl:D_8012AF28 | - | - | 0 | - | - | -
+open ro:- da:- | func_8013ADD0 | 8013ADD0 | 0x8 | - | - | tbl:D_8012AF28 | - | - | 0 | - | - | -
+no | func_8013ADD8 | 8013ADD8 | 0x8 | - | - | tbl:D_8012AF28 | - | - | 0 | - | - | -
+open ro:- da:- | func_8013ADE0 | 8013ADE0 | 0x8 | - | - | tbl:D_8012AF28 | - | - | 0 | - | - | -
+no | func_8013ADE8 | 8013ADE8 | 0x8 | - | - | tbl:D_8012AF28 | - | - | 0 | - | - | -
+open ro:- da:- | func_8013ADF0 | 8013ADF0 | 0x8 | - | - | tbl:D_8012AF28 | - | - | 0 | - | - | -
+no | func_8013ADF8 | 8013ADF8 | 0x8 | - | - | tbl:D_8012AF28 | - | - | 0 | - | - | -

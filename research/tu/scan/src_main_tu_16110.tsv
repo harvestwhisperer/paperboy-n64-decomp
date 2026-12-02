@@ -1,24 +1,15 @@
-us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
-80015510	func_80015510	544					0	0	start
-80015730	func_80015730	572	1	1	-	-	0	0	open
-8001596C	func_8001596C	52	0	0	-	-	0	0	no
-800159A0	func_800159A0	8	1	1	-	-	0	0	open
-800159A8	func_800159A8	56	0	0	-	-	0	0	no
-800159E0	func_800159E0	20	1	1	-	-	0	0	open
-800159F4	func_800159F4	36	0	0	-	-	0	0	no
-80015A18	func_80015A18	56	0	0	-	-	0	0	no
-80015A50	func_80015A50	20	1	1	-	-	0	0	open
-80015A64	func_80015A64	36	0	0	-	-	0	0	no
-80015A88	func_80015A88	20	0	0	-	-	0	0	no
-80015A9C	func_80015A9C	36	0	0	-	-	0	0	no
-80015AC0	func_80015AC0	80	1	1	-	-	0	0	open
-80015B10	func_80015B10	8	1	1	-	-	0	0	open
-80015B18	func_80015B18	84	0	0	-	-	0	0	no
-80015B6C	func_80015B6C	20	0	0	-	-	0	0	no
-80015B80	func_80015B80	64	1	1	-	-	0	0	open
-80015BC0	func_80015BC0	20	1	1	-	-	0	0	open
-80015BD4	func_80015BD4	64	0	0	-	-	0	0	no
-80015C14	func_80015C14	20	0	0	-	-	0	0	no
-80015C28	func_80015C28	64	0	0	-	-	0	0	no
-80015C68	func_80015C68	20	0	0	-	-	0	0	no
-80015C7C	func_80015C7C		0	0	-	-	0	0	no
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
+80015510	func_80015510	544					0	0		start
+80015730	func_80015730	572	1	1	-	-	0	0		open
+8001596C	func_8001596C	60	0	0	-	-	0	0		no
+800159A8	func_800159A8	56	0	0	-	-	0	0		no
+800159E0	func_800159E0	56	1	1	-	-	0	0		open
+80015A18	func_80015A18	56	0	0	-	-	0	0		no
+80015A50	func_80015A50	56	1	1	-	-	0	0		open
+80015A88	func_80015A88	56	0	0	-	-	0	0		no
+80015AC0	func_80015AC0	88	1	1	-	-	0	0		open
+80015B18	func_80015B18	84	0	0	-	-	0	0		no
+80015B6C	func_80015B6C	84	0	0	-	-	0	0		no
+80015BC0	func_80015BC0	84	1	1	-	-	0	0		open
+80015C14	func_80015C14	84	0	0	-	-	0	0		no
+80015C68	func_80015C68		0	0	-	-	0	0		no

@@ -1,27 +1,20 @@
-us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
-80134D70	func_80134D70	800					3	1	start
-80135090	func_80135090	624	1	1	ok	shared D_801481D0	0	0	ro-no
-80135300	func_80135300	12	1	1	ok	shared D_801481D0	0	1	ro-no
-8013530C	func_8013530C	128	0	0	ok	shared D_801481D0	0	0	no
-8013538C	func_8013538C	128	0	0	ok	shared D_801481D0	0	0	no
-8013540C	func_8013540C	128	0	0	ok	shared D_801481D0	0	0	no
-8013548C	func_8013548C	112	0	0	ok	shared D_801481D0	0	0	no
-801354FC	func_801354FC	68	0	0	ok	shared D_801481D0	0	0	no
-80135540	func_80135540	68	1	1	ok	shared D_801481D0	0	0	ro-no
-80135584	func_80135584	32	0	0	ok	shared D_801481D0	0	0	no
-801355A4	func_801355A4	32	0	0	ok	shared D_801481D0	0	0	no
-801355C4	func_801355C4	236	0	0	ok	shared D_801481D0	0	0	no
-801356B0	func_801356B0	132	1	1	ok	shared D_801481D0	1	0	ro-no
-80135734	func_80135734	124	0	0	shared D_80129ED0	shared D_801481D0	1	0	no
-801357B0	func_801357B0	28	1	1	ok	shared D_801481D0	0	0	ro-no
-801357CC	func_801357CC	16	0	0	ok	shared D_801481D0	0	1	no
-801357DC	func_801357DC	12	0	0	ok	ok	0	0	no
-801357E8	func_801357E8	12	0	0	ok	ok	0	0	no
-801357F4	func_801357F4	12	0	0	ok	ok	0	0	no
-80135800	func_80135800	884	1	1	ok	ok	4	1	open+
-80135B74	func_80135B74	28	0	0	align	-	0	0	no
-80135B90	func_80135B90	64	1	1	align	-	0	0	ro-no
-80135BD0	func_80135BD0	88	1	1	align	-	1	0	ro-no
-80135C28	func_80135C28	64	0	0	-	-	0	0	no
-80135C68	func_80135C68	68	0	0	-	-	0	0	no
-80135CAC	func_80135CAC		0	0	-	-	0	0	no
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
+80134D70	func_80134D70	800					3	1		start
+80135090	func_80135090	624	1	1	ok	shared D_801481D0	0	0		ro-no
+80135300	func_80135300	12	1	1	ok	shared D_801481D0	0	1		ro-no
+8013530C	func_8013530C	128	0	0	ok	shared D_801481D0	0	0		no
+8013538C	func_8013538C	128	0	0	ok	shared D_801481D0	0	0		no
+8013540C	func_8013540C	128	0	0	ok	shared D_801481D0	0	0		no
+8013548C	func_8013548C	112	0	0	ok	shared D_801481D0	0	0		no
+801354FC	func_801354FC	68	0	0	ok	shared D_801481D0	0	0		no
+80135540	func_80135540	68	1	1	ok	shared D_801481D0	0	0		ro-no
+80135584	func_80135584	32	0	0	ok	shared D_801481D0	0	0		no
+801355A4	func_801355A4	32	0	0	ok	shared D_801481D0	0	0		no
+801355C4	func_801355C4	236	0	0	ok	shared D_801481D0	0	0		no
+801356B0	func_801356B0	132	1	1	ok	shared D_801481D0	1	0		ro-no
+80135734	func_80135734	124	0	0	shared D_80129ED0	shared D_801481D0	1	0		no
+801357B0	func_801357B0	28	1	1	-	shared D_801481D0	0	0		ro-no
+801357CC	func_801357CC	16	0	0	-	shared D_801481D0	0	1		no
+801357DC	func_801357DC	12	0	0	-	-	0	0		no
+801357E8	func_801357E8	12	0	0	-	-	0	0		no
+801357F4	func_801357F4		0	0	-	-	0	0		no

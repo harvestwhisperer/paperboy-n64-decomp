@@ -1,0 +1,13 @@
+# src/main/tu_49A80  us rom 49A80-49D50  vram 80048E80-80049150  8 functions
+# rodata: 1 labels 80005020-800050C0
+# table D_80005020 (tu_49A80, 19 ptrs): func_800490E0 func_80048FC4 func_80049048 func_80048FD8 func_80048FD0 func_80049134 func_80048E80  + elsewhere tu_3F580:1 tu_43DD0:5 tu_463C0:3 tu_49630:3
+# table D_800B7090 (tu_AC440, 18 ptrs): func_800490E0 func_80048FC4 func_80049048 func_80048FD8 func_80048FD0 func_80048E80  + elsewhere tu_43DD0:5 tu_463C0:3 tu_49630:3 tu_AC440:1
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_80048E80 | 80048E80 | 0x144 | - | - | tbl:D_80005020 tbl:D_800B7090 | - | tu_477C0 tu_4A000 | 0 | - | - | -
+no | func_80048FC4 | 80048FC4 | 0xC | - | - | tbl:D_80005020 tbl:D_800B7090 | - | - | 0 | - | - | -
+open ro:- da:- | func_80048FD0 | 80048FD0 | 0x8 | - | - | tbl:D_80005020 tbl:D_800B7090 | - | - | 0 | - | - | -
+no | func_80048FD8 | 80048FD8 | 0x70 | - | - | tbl:D_80005020 tbl:D_800B7090 | - | tu_477C0 tu_4A000 | 0 | - | - | -
+no | func_80049048 | 80049048 | 0x98 | - | - | tbl:D_80005020 tbl:D_800B7090 | - | tu_477C0 tu_4A000 | 0 | - | - | -
+open ro:- da:- | func_800490E0 | 800490E0 | 0x14 | - | - | tbl:D_80005020 tbl:D_800B7090 | - | - | 0 | - | - | -
+no | func_800490F4 | 800490F4 | 0x40 | - | - | tu_AC440:5 | - | tu_49630 | 1 | - | - | -
+no | func_80049134 | 80049134 | 0x1C | - | - | tbl:D_80005020 | - | tu_463C0 | 0 | - | - | 1: tu_AC440

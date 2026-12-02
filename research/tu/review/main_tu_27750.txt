@@ -1,0 +1,21 @@
+# src/main/tu_27750  us rom 27750-27B04  vram 80026B50-80026F04  15 functions
+# rodata: 2 labels 800020F0-80002150
+# data: 1 labels 80070B40-80070B50
+# table D_800020F8 (tu_27750, 10 ptrs): func_80026D00 func_80026C94 func_80026C4C func_80026BEC func_80026B7C func_80026B74 func_80026B68 func_80026B5C func_80026E80  + elsewhere tu_109C0:1
+# table D_80003028 (tu_318E0, 1 ptrs): func_80026B74
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_80026B50 | 80026B50 | 0xC | - | - | tu_7FE0:1 | - | - | 0 | D_80070B40 | - | -
+no | func_80026B5C | 80026B5C | 0xC | - | - | tbl:D_800020F8 | - | - | 0 | - | - | 19: tu_108960 tu_10B520 tu_16970 tu_17440 tu_25B30 tu_27750
+no | func_80026B68 | 80026B68 | 0xC | - | - | tbl:D_800020F8 | - | - | 0 | - | - | 19: tu_108960 tu_10B520 tu_16970 tu_17440 tu_25B30 tu_27750
+no | func_80026B74 | 80026B74 | 0x8 | - | - | tbl:D_800020F8 tbl:D_80003028 | - | - | 0 | - | - | -
+no | func_80026B7C | 80026B7C | 0x70 | - | - | tbl:D_800020F8 | - | - | 0 | - | - | -
+no | func_80026BEC | 80026BEC | 0x60 | - | - | tbl:D_800020F8 | - | - | 0 | - | - | -
+no | func_80026C4C | 80026C4C | 0x48 | - | - | tbl:D_800020F8 | - | - | 0 | - | - | -
+no | func_80026C94 | 80026C94 | 0x6C | - | - | tbl:D_800020F8 | - | - | 0 | - | - | -
+ro-no ro:- da:shared D_80070B40 | func_80026D00 | 80026D00 | 0x68 | - | - | tbl:D_800020F8 | - | - | 0 | - | - | -
+no | func_80026D68 | 80026D68 | 0x38 | - | func_80026DA0 func_80026E80 | tu_27B10:1 | - | _op_vdel | 0 | - | - | 1: tu_313F0
+ro-no ro:- da:shared D_80070B40 | func_80026DA0 | 80026DA0 | 0xE0 | - | - | tu_27B10:1 | func_80026D68 | _op_vnew tu_4BF70 | 1 | D_80070B40 | - | -
+ro-no ro:align da:- | func_80026E80 | 80026E80 | 0x50 | - | - | tbl:D_800020F8 tu_27B10:1 | func_80026D68 | tu_4BF70 | 1 | - | - | -
+ro-no ro:shared D_800020F8 da:- | func_80026ED0 | 80026ED0 | 0x1C | - | - | tu_18120:1 | - | - | 1 | - | - | -
+no | func_80026EEC | 80026EEC | 0xC | - | - | - | - | - | 0 | - | - | 17: player tu_10FA40 tu_16970 tu_17440 tu_21B40 tu_29ED0
+no | func_80026EF8 | 80026EF8 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_313F0 tu_49D50 tu_E5AB0 tu_E7550 tu_F5C80

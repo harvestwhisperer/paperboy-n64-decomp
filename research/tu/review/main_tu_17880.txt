@@ -1,0 +1,9 @@
+# src/main/tu_17880  us rom 17880-17908  vram 80016C80-80016D08  5 functions
+# rodata: 1 labels 800013A0-800013C0
+# table D_800013A0 (tu_17880, 3 ptrs): func_80016C88 func_80016C80  + elsewhere tu_109C0:1
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_80016C80 | 80016C80 | 0x8 | - | func_80016C88 | tbl:D_800013A0 | - | - | 0 | - | - | -
+no | func_80016C88 | 80016C88 | 0x50 | - | - | tbl:D_800013A0 tu_28F80:1 | func_80016C80 | tu_4BF70 | 1 | - | - | -
+no | func_80016CD8 | 80016CD8 | 0x18 | - | - | tu_28F80:1 | - | - | 1 | - | - | -
+open ro:- da:- | func_80016CF0 | 80016CF0 | 0xC | - | - | - | - | - | 0 | - | - | 12: tu_10FA40 tu_16970 tu_17440 tu_21B40 tu_3D5E0 tu_43DD0
+no | func_80016CFC | 80016CFC | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_10B520 tu_25690 tu_43DD0 tu_96380 tu_E1460

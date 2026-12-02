@@ -1,0 +1,12 @@
+# src/seg2/tu_D9670  us rom D9670-D980C  vram 80111290-8011142C  10 functions
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_80111290 | 80111290 | 0xC | - | - | tu_B4920:2 | - | - | 0 | - | - | 9: tu_108960 tu_17910 tu_23450 tu_41CE0 tu_43650 tu_90C10
+no | func_8011129C | 8011129C | 0x30 | - | - | tu_B4920:3 | - | - | 0 | - | - | -
+no | func_801112CC | 801112CC | 0xC | - | - | tu_B4920:2 | - | - | 0 | - | - | 17: player tu_108960 tu_10B520 tu_16970 tu_17440 tu_17910
+no | func_801112D8 | 801112D8 | 0x64 | - | - | tu_B4920:3 | - | - | 0 | - | - | -
+no | func_8011133C | 8011133C | 0x2C | - | - | tu_B4920:1 | - | - | 0 | - | - | -
+no | func_80111368 | 80111368 | 0x44 | - | - | tu_BFF50:1 | - | tu_4BF70 | 0 | - | - | -
+no | func_801113AC | 801113AC | 0x40 | - | - | tu_BFF50:1 | - | - | 0 | - | - | -
+no | func_801113EC | 801113EC | 0xC | - | - | - | - | - | 0 | - | - | 2: tu_4C060 tu_E99D0
+no | func_801113F8 | 801113F8 | 0x24 | - | - | - | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
+no | func_8011141C | 8011141C | 0x10 | - | - | - | - | - | 0 | - | - | 2: tu_E99D0 tu_FC500

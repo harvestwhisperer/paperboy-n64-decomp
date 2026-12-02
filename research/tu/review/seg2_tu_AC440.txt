@@ -1,0 +1,39 @@
+# src/seg2/tu_AC440  us rom AC440-AEDD4  vram 800E4060-800E69F4  33 functions
+# rodata: 12 labels 800B6F50-800B7150
+# data: 1 labels 80128490-801284A0
+# table D_800B7090 (tu_AC440, 18 ptrs): func_800E69BC  + elsewhere tu_43DD0:5 tu_463C0:3 tu_49630:3 tu_49A80:6
+# table D_800B7128 (tu_AC440, 4 ptrs): func_800E69D8  + elsewhere tu_49D50:3
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_800E4060 | 800E4060 | 0x124 | - | func_800E4184 | - | func_800E4BD4 func_800E4DF8 func_800E641C | tu_463C0 tu_49A80 tu_A2C70 | 2 | -; shared 1 | - | -
+no | func_800E4184 | 800E4184 | 0x42C | - | - | tu_85BC0:1 | func_800E4060 func_800E46D0 func_800E47AC func_800E4898 func_800E4BD4 func_800E4DF8 func_800E5B98 func_800E5BB8 func_800E5CE8 func_800E641C func_800E6750 | libc tu_8EB0 tu_A2C70 | 4: MCLG | -; shared 2 | - | -
+no | func_800E45B0 | 800E45B0 | 0x120 | - | func_800E5CE8 | - | func_800E623C func_800E641C | - | 1 | -; shared 1 | - | -
+no | func_800E46D0 | 800E46D0 | 0xDC | - | func_800E4184 func_800E4BD4 func_800E4DF8 func_800E5BB8 func_800E5F1C | - | func_800E641C | - | 1 | - | - | -
+no | func_800E47AC | 800E47AC | 0xEC | - | func_800E4184 func_800E4BD4 func_800E4DF8 func_800E5BB8 func_800E5CE8 func_800E5F1C | tu_8A2A0:1 | func_800E641C func_800E64A8 | tu_477C0 tu_9D0B0 | 0 | -; shared 1 | - | -
+no | func_800E4898 | 800E4898 | 0x19C | - | func_800E4184 | - | func_800E641C | tu_A2C70 | 0 | -; shared 2 | - | -
+no | func_800E4A34 | 800E4A34 | 0x1A0 | - | - | tu_9FDA0:1 | func_800E5684 func_800E641C func_800E65C4 | tu_463C0 tu_49A80 tu_8EB0 tu_94390 tu_967F0 tu_A2C70 | 4: LV1 || LGF1 | -; shared 4 | - | -
+no | func_800E4BD4 | 800E4BD4 | 0x224 | - | func_800E4060 func_800E4184 | tu_9FDA0:1 | func_800E46D0 func_800E47AC func_800E5044 func_800E623C func_800E641C | tu_43DD0 tu_463C0 tu_49A80 tu_A2C70 | 2 | -; shared 2 | - | -
+no | func_800E4DF8 | 800E4DF8 | 0x24C | - | func_800E4060 func_800E4184 func_800E605C | tu_9FDA0:1 | func_800E46D0 func_800E47AC func_800E5044 func_800E623C func_800E6330 func_800E641C | tu_43DD0 tu_463C0 tu_49A80 tu_A2C70 | 2 | -; shared 2 | - | -
+no | func_800E5044 | 800E5044 | 0x640 | - | func_800E4BD4 func_800E4DF8 | - | - | libc tu_967F0 tu_B00E0 | 1: Paperboy || SGB4 | -; shared 4 | - | -
+no | func_800E5684 | 800E5684 | 0x514 | - | func_800E4A34 | - | - | libc tu_967F0 tu_B00E0 | 0 | -; shared 5 | - | -
+no | func_800E5B98 | 800E5B98 | 0x20 | - | func_800E4184 | tu_85BC0:1 | func_800E641C | - | 0 | - | - | -
+no | func_800E5BB8 | 800E5BB8 | 0x130 | - | func_800E4184 func_800E605C | tu_89D80:1 | func_800E46D0 func_800E47AC func_800E623C func_800E6330 func_800E641C | tu_A2C70 | 0 | -; shared 2 | - | -
+no | func_800E5CE8 | 800E5CE8 | 0x234 | - | func_800E4184 func_800E605C | - | func_800E45B0 func_800E47AC func_800E623C func_800E6330 func_800E641C | tu_A2C70 | 0 | -; shared 2 | - | -
+no | func_800E5F1C | 800E5F1C | 0x140 | - | func_800E605C | tu_85BC0:1 | func_800E46D0 func_800E47AC func_800E623C func_800E6330 func_800E641C | tu_A2C70 | 0 | -; shared 2 | - | -
+no | func_800E605C | 800E605C | 0x1E0 | - | - | tu_85BC0:1 | func_800E4DF8 func_800E5BB8 func_800E5CE8 func_800E5F1C func_800E623C func_800E6330 func_800E641C | tu_9D0B0 tu_A2C70 | 1 | D_80128490; shared 4 | - | -
+no | func_800E623C | 800E623C | 0xF4 | - | func_800E45B0 func_800E4BD4 func_800E4DF8 func_800E5BB8 func_800E5CE8 func_800E5F1C func_800E605C func_800E6330 func_800E6750 | - | - | tu_477C0 tu_4A000 | 0 | - | - | -
+no | func_800E6330 | 800E6330 | 0xEC | - | func_800E4DF8 func_800E5BB8 func_800E5CE8 func_800E5F1C func_800E605C | - | func_800E623C | tu_477C0 tu_9D0B0 | 0 | -; shared 1 | - | -
+no | func_800E641C | 800E641C | 0x8C | - | func_800E4060 func_800E4184 func_800E45B0 func_800E46D0 func_800E47AC func_800E4898 func_800E4A34 func_800E4BD4 func_800E4DF8 func_800E5B98 func_800E5BB8 func_800E5CE8 func_800E5F1C func_800E605C func_800E65C4 func_800E6750 func_800E6830 | tu_AEDE0:3 | - | tu_477C0 | 0 | - | - | -
+no | func_800E64A8 | 800E64A8 | 0x68 | - | func_800E47AC | - | - | tu_477C0 | 0 | - | - | -
+no | func_800E6510 | 800E6510 | 0x10 | - | - | tu_8A2A0:1 | - | - | 0 | - | - | -
+no | func_800E6520 | 800E6520 | 0xA4 | - | - | - | - | - | 0 | - | - | -
+no | func_800E65C4 | 800E65C4 | 0x18C | - | func_800E4A34 | tu_AEDE0:1 | func_800E641C | tu_43DD0 tu_463C0 tu_49A80 | 2 | - | - | -
+no | func_800E6750 | 800E6750 | 0x94 | - | func_800E4184 | tu_85BC0:1 tu_8A2A0:1 | func_800E623C func_800E641C | - | 0 | -; shared 1 | - | -
+no | func_800E67E4 | 800E67E4 | 0x4C | - | - | tu_AEDE0:1 | - | tu_9D0B0 | 0 | -; shared 1 | - | -
+no | func_800E6830 | 800E6830 | 0x3C | - | - | tu_A2C70:1 tu_AEDE0:1 | func_800E641C | - | 0 | - | - | -
+no | func_800E686C | 800E686C | 0x58 | - | - | tu_8EB0:1 | - | - | 0 | - | - | -
+no | func_800E68C4 | 800E68C4 | 0xA0 | - | - | tu_8EB0:1 | - | tu_49D50 tu_4BF70 | 1 | -; shared 1 | - | -
+no | func_800E6964 | 800E6964 | 0x1C | - | - | - | - | libc | 0 | - | - | -
+no | func_800E6980 | 800E6980 | 0x2C | - | - | tu_8EB0:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
+no | func_800E69AC | 800E69AC | 0x10 | - | - | tu_8EB0:1 | - | - | 0 | -; shared 1 | - | -
+no | func_800E69BC | 800E69BC | 0x1C | - | - | tbl:D_800B7090 | - | tu_463C0 | 0 | - | - | 1: tu_49A80
+no | func_800E69D8 | 800E69D8 | 0x1C | - | - | tbl:D_800B7128 | - | tu_49D50 | 0 | - | - | -

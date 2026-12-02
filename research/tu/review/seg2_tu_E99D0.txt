@@ -1,0 +1,6 @@
+# src/seg2/tu_E99D0  us rom E99D0-E9AD4  vram 801215F0-801216F4  3 functions
+# rodata: 2 labels 800BCF40-800BCF70
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_801215F0 | 801215F0 | 0xC | - | - | - | - | - | 0 | - | - | 2: tu_4C060 tu_D9670
+no | func_801215FC | 801215FC | 0xE8 | - | - | tu_10FA40:1 | - | libc string tu_25B30 | 2 | - | - | -
+no | func_801216E4 | 801216E4 | 0x10 | - | - | tu_10FA40:1 | - | - | 0 | - | - | 2: tu_D9670 tu_FC500

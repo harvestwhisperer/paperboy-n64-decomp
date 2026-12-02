@@ -1,0 +1,25 @@
+# src/main/tu_10CC0  us rom 10CC0-11564  vram 800100C0-80010964  23 functions
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_800100C0 | 800100C0 | 0x58 | - | - | - | - | - | 0 | - | - | -
+no | func_80010118 | 80010118 | 0x8C | - | - | - | - | libc | 0 | - | - | -
+no | func_800101A4 | 800101A4 | 0x4C | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | func_800101F0 | 800101F0 | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | func_800101F8 | 800101F8 | 0x88 | - | - | - | - | string | 0 | - | - | -
+open ro:- da:- | func_80010280 | 80010280 | 0x7C | - | - | - | - | string | 0 | - | - | -
+no | func_800102FC | 800102FC | 0x78 | - | - | - | - | - | 0 | - | - | -
+no | func_80010374 | 80010374 | 0x7C | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | func_800103F0 | 800103F0 | 0xC8 | - | - | - | - | string | 0 | - | - | -
+no | func_800104B8 | 800104B8 | 0xAC | - | - | - | - | string | 0 | - | - | -
+no | func_80010564 | 80010564 | 0x7C | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | func_800105E0 | 800105E0 | 0x60 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | func_80010640 | 80010640 | 0x40 | - | func_80010680 func_800106BC | - | - | - | 0 | - | - | -
+open ro:- da:- | func_80010680 | 80010680 | 0x3C | - | - | - | func_80010640 | - | 0 | - | - | -
+no | func_800106BC | 800106BC | 0xA0 | - | - | tu_17910:1 tu_465A0:1 | func_80010640 | - | 0 | - | - | -
+no | func_8001075C | 8001075C | 0x1C | - | - | tu_18120:7 | - | - | 0 | - | - | -
+no | func_80010778 | 80010778 | 0x34 | - | - | tu_2CD50:1 tu_FB4B0:1 | - | tu_4BF70 | 0 | - | - | -
+no | func_800107AC | 800107AC | 0x18 | - | - | tu_2CD50:1 tu_FB4B0:1 | - | - | 0 | - | - | -
+no | func_800107C4 | 800107C4 | 0x24 | - | - | - | - | - | 0 | - | - | -
+no | func_800107E8 | 800107E8 | 0x2C | - | - | - | - | - | 0 | - | - | -
+no | func_80010814 | 80010814 | 0x108 | - | - | - | - | - | 0 | - | - | -
+no | func_8001091C | 8001091C | 0x28 | - | - | tu_465A0:1 | - | - | 0 | - | - | -
+no | func_80010944 | 80010944 | 0x20 | - | - | - | - | - | 0 | - | - | -

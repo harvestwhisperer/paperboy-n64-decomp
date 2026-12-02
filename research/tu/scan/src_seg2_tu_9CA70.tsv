@@ -1,14 +1,13 @@
-us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
-800D4690	func_800D4690	72					0	0	start
-800D46D8	func_800D46D8	32	0	0	-	-	0	0	no
-800D46F8	func_800D46F8	72	0	0	-	-	0	0	no
-800D4740	func_800D4740	32	1	1	-	-	0	0	open
-800D4760	func_800D4760	80	1	1	-	-	0	0	open
-800D47B0	func_800D47B0	24	1	1	-	-	0	0	open
-800D47C8	func_800D47C8	64	0	0	-	-	0	0	no
-800D4808	func_800D4808	52	0	0	-	-	0	0	no
-800D483C	func_800D483C	36	0	0	-	-	0	0	no
-800D4860	func_800D4860	8	1	1	-	-	0	0	open
-800D4868	func_800D4868	48	0	0	-	-	0	0	no
-800D4898	func_800D4898	92	0	0	-	-	1	0	no
-800D48F4	func_800D48F4		0	0	shared D_800B55D8	-	1	0	no
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
+800D4690	func_800D4690	72					0	0		start
+800D46D8	func_800D46D8	32	0	0	-	-	0	0		no
+800D46F8	func_800D46F8	72	0	0	-	-	0	0		no
+800D4740	func_800D4740	32	1	1	-	-	0	0		open
+800D4760	func_800D4760	80	1	1	-	-	0	0		open
+800D47B0	func_800D47B0	24	1	1	-	-	0	0		open
+800D47C8	func_800D47C8	64	0	0	-	-	0	0		no
+800D4808	func_800D4808	52	0	0	-	-	0	0		no
+800D483C	func_800D483C	44	0	0	-	-	0	0		no
+800D4868	func_800D4868	48	0	0	-	-	0	0		no
+800D4898	func_800D4898	92	0	0	-	-	1	0		no
+800D48F4	func_800D48F4		0	0	shared D_800B55D8	-	1	0		no

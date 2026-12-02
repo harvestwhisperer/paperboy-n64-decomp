@@ -1,0 +1,17 @@
+# src/seg2/tu_A2470  us rom A2470-A2C64  vram 800DA090-800DA884  14 functions
+# rodata: 6 labels 800B6130-800B6190
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_800DA090 | 800DA090 | 0x180 | - | func_800DA210 | - | - | libc tu_A1D70 tu_D730 | 1 | - | - | -
+ro-no ro:order da:- | func_800DA210 | 800DA210 | 0x1D8 | - | - | tu_86D20:1 tu_FF910:1 | func_800DA090 | libc tu_4B090 tu_8EB0 tu_93B60 tu_D730 | 3: GENERAL.HLB | -; shared 4 | - | -
+no | func_800DA3E8 | 800DA3E8 | 0x80 | - | - | tu_8EB0:1 | - | tu_A1D70 | 0 | - | - | -
+no | func_800DA468 | 800DA468 | 0x118 | - | - | tu_C2F00:1 | - | libc tu_A1D70 tu_D730 | 0 | -; shared 1 | - | -
+ro-no ro:shared D_800B6138 da:- | func_800DA580 | 800DA580 | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | func_800DA588 | 800DA588 | 0x1C | - | - | tu_4B090:1 | - | libc | 0 | - | - | -
+no | func_800DA5A4 | 800DA5A4 | 0x1C | - | - | tu_4B090:1 | - | libc | 0 | - | - | -
+ro-no ro:shared D_800B6138 da:- | func_800DA5C0 | 800DA5C0 | 0x58 | - | - | tu_A1D70:1 | - | - | 0 | -; shared 2 | - | -
+no | func_800DA618 | 800DA618 | 0x90 | - | - | - | - | libc tu_D730 | 0 | - | - | -
+no | func_800DA6A8 | 800DA6A8 | 0x78 | - | - | tu_8EB0:1 | - | tu_A1D70 | 0 | - | - | -
+ro-no ro:shared D_800B6138 da:- | func_800DA720 | 800DA720 | 0x50 | - | - | tu_8EB0:1 | - | tu_4ACE0 tu_93B60 | 2: headline.hdb ||  | -; shared 1 | - | -
+open ro:- da:- | func_800DA770 | 800DA770 | 0x98 | - | - | tu_4ACE0:1 | - | tu_4BF70 tu_A1D70 tu_D730 | 0 | - | - | -
+no | func_800DA808 | 800DA808 | 0x2C | - | - | tu_8EB0:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
+no | func_800DA834 | 800DA834 | 0x50 | - | - | tu_8EB0:1 | - | - | 0 | -; shared 1 | - | -

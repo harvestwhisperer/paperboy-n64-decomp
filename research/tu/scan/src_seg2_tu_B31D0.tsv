@@ -1,14 +1,14 @@
-us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
-800EADF0	func_800EADF0	80					0	0	start
-800EAE40	func_800EAE40	24	1	1	-	-	0	0	open
-800EAE58	func_800EAE58	36	0	0	-	-	0	0	no
-800EAE7C	func_800EAE7C	32	0	0	-	-	0	0	no
-800EAE9C	func_800EAE9C	72	0	0	-	-	0	0	no
-800EAEE4	func_800EAEE4	92	0	0	-	-	0	0	no
-800EAF40	func_800EAF40	344	1	1	-	-	0	0	open
-800EB098	func_800EB098	260	0	0	-	-	0	0	no
-800EB19C	func_800EB19C	260	0	0	-	-	0	0	no
-800EB2A0	func_800EB2A0	156	1	1	-	-	0	0	open
-800EB33C	func_800EB33C	8	0	0	-	-	0	0	no
-800EB344	func_800EB344	44	0	0	-	-	0	0	no
-800EB370	func_800EB370		1	1	-	-	0	0	open
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
+800EADF0	func_800EADF0	80					0	0		start
+800EAE40	func_800EAE40	24	1	1	-	-	0	0		open
+800EAE58	func_800EAE58	36	0	0	-	-	0	0		no
+800EAE7C	func_800EAE7C	32	0	0	-	-	0	0		no
+800EAE9C	func_800EAE9C	72	0	0	-	-	0	0		no
+800EAEE4	func_800EAEE4	92	0	0	-	-	0	0		no
+800EAF40	func_800EAF40	344	1	1	-	-	0	0		open
+800EB098	func_800EB098	260	0	0	-	-	0	0		no
+800EB19C	func_800EB19C	260	0	0	-	-	0	0		no
+800EB2A0	func_800EB2A0	156	1	1	-	-	0	0		open
+800EB33C	func_800EB33C	8	0	0	-	-	0	0		no
+800EB344	func_800EB344	44	0	0	-	-	0	0		no
+800EB370	func_800EB370		1	1	-	-	0	0		open

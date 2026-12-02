@@ -1,0 +1,4 @@
+# src/seg2/tu_E4560  us rom E4560-E4624  vram 8011C180-8011C244  2 functions
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_8011C180 | 8011C180 | 0x1C | - | - | - | - | tu_E3380 | 0 | - | - | 6: tu_E33D0 tu_E4490 tu_E4500 tu_E4630 tu_E4710
+no | func_8011C19C | 8011C19C | 0xA8 | - | - | tu_E3450:1 | - | tu_E3380 | 0 | - | - | -

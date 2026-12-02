@@ -1,0 +1,5 @@
+# src/seg2/tu_88330  us rom 88330-885CC  vram 800BFF50-800C01EC  1 functions
+# rodata: 1 labels 800B1B20-800B1B40
+# bss: 1 labels 801295E0-801295F0
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_800BFF50 | 800BFF50 | 0x29C | - | - | tu_7FE0:1 | - | tu_4B7D0 tu_4BF70 tu_881A0 tu_885D0 tu_88A80 tu_89500 tu_89A50 tu_89D80 tu_8A2A0 tu_8A720 tu_8DA0 tu_8EB0 | 1 | D_801295E0; shared 5 | - | -

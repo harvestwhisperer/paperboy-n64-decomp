@@ -1,9 +1,9 @@
-us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
-80006A60	func_80006A60	432					1	2	start
-80006C10	func_80006C10	1388	1	1	-	order	0	4	ro-no
-8000717C	func_8000717C	280	0	0	-	-	0	0	no
-80007294	func_80007294	76	0	0	-	-	0	0	no
-800072E0	func_800072E0	144	1	1	-	-	0	0	open
-80007370	func_80007370	88	1	1	-	-	0	0	open
-800073C8	func_800073C8	8	0	0	-	-	0	0	no
-800073D0	func_800073D0		1	1	-	-	0	0	open
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
+80006A60	func_80006A60	432					0	2		start
+80006C10	func_80006C10	1388	1	1	-	order	0	4		ro-no
+8000717C	func_8000717C	280	0	0	-	-	0	0		no
+80007294	func_80007294	76	0	0	-	-	0	0		no
+800072E0	func_800072E0	144	1	1	-	-	0	0		open
+80007370	func_80007370	88	1	1	-	-	0	0		open
+800073C8	func_800073C8	8	0	0	-	-	0	0		no
+800073D0	func_800073D0		1	1	-	-	0	0		open

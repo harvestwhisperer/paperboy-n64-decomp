@@ -1,0 +1,14 @@
+# src/main/tu_2CD50  us rom 2CD50-2D1B8  vram 8002C150-8002C5B8  8 functions
+# rodata: 2 labels 800029A0-80002A00
+# data: 1 labels 80072BD0-80072BE0
+# table D_800029A8 (tu_2CD50, 10 ptrs): func_8002C52C func_8002C3FC func_8002C150 func_8002C49C func_8002C2F0 func_8002C2D8  + elsewhere tu_17910:3 tu_25690:1
+# table D_80003978 (tu_3BBA0, 16 ptrs): func_8002C2D8  + elsewhere tu_29ED0:11 tu_3BBA0:4
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_8002C150 | 8002C150 | 0x17C | - | - | tbl:D_800029A8 | - | _op_vnew tu_10CC0 tu_2D1C0 tu_4BF70 | 1 | D_80072BD0 | - | -
+no | func_8002C2CC | 8002C2CC | 0xC | - | - | tu_7FE0:1 | - | - | 0 | D_80072BD0 | - | -
+no | func_8002C2D8 | 8002C2D8 | 0x18 | - | - | tbl:D_800029A8 tbl:D_80003978 | - | - | 0 | - | - | -
+ro-no ro:shared D_800029A0 da:shared D_80072BD0 | func_8002C2F0 | 8002C2F0 | 0x10C | - | - | tbl:D_800029A8 | - | _op_vdel tu_10CC0 | 0 | - | - | -
+no | func_8002C3FC | 8002C3FC | 0xA0 | - | func_8002C52C | tbl:D_800029A8 | - | _op_vdel tu_17910 | 0 | - | - | -
+no | func_8002C49C | 8002C49C | 0x90 | - | - | tbl:D_800029A8 | - | _op_vnew tu_4BF70 | 1 | D_80072BD0 | - | -
+no | func_8002C52C | 8002C52C | 0x48 | - | - | tbl:D_800029A8 | func_8002C3FC | tu_17910 | 1 | - | - | -
+no | func_8002C574 | 8002C574 | 0x44 | - | - | tu_39890:1 | - | tu_17910 | 1 | - | - | -

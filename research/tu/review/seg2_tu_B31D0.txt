@@ -1,0 +1,16 @@
+# src/seg2/tu_B31D0  us rom B31D0-B3764  vram 800EADF0-800EB384  13 functions
+# data: 1 labels 80128690-801286A0
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_800EADF0 | 800EADF0 | 0x50 | - | - | tu_C2F00:3 | - | - | 0 | - | - | -
+open ro:- da:- | func_800EAE40 | 800EAE40 | 0x18 | - | - | tu_C2F00:2 | - | - | 0 | - | - | -
+no | func_800EAE58 | 800EAE58 | 0x24 | - | func_800EAF40 | - | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
+no | func_800EAE7C | 800EAE7C | 0x20 | - | func_800EB098 func_800EB19C | - | - | - | 0 | - | - | -
+no | func_800EAE9C | 800EAE9C | 0x48 | - | func_800EAF40 | - | - | _op_vdel | 0 | - | - | -
+no | func_800EAEE4 | 800EAEE4 | 0x5C | - | - | tu_8D9F0:1 | - | _op_vdel _op_vnew | 0 | - | - | -
+open ro:- da:- | func_800EAF40 | 800EAF40 | 0x158 | - | - | tu_86D20:1 | func_800EAE58 func_800EAE9C | _op_vdel tu_4BF70 | 0 | - | - | -
+no | func_800EB098 | 800EB098 | 0x104 | - | - | tu_B38C0:1 | func_800EAE7C | _op_vnew libc tu_4BF70 tu_D730 | 0 | - | - | -
+no | func_800EB19C | 800EB19C | 0x104 | - | - | tu_B38C0:1 | func_800EAE7C | _op_vnew libc tu_4BF70 tu_D730 | 0 | - | - | -
+open ro:- da:- | func_800EB2A0 | 800EB2A0 | 0x9C | - | - | - | - | libc tu_4BF70 tu_D730 | 0 | - | - | -
+no | func_800EB33C | 800EB33C | 0x8 | - | - | tu_86D20:1 | - | - | 0 | - | - | -
+no | func_800EB344 | 800EB344 | 0x2C | - | - | tu_86D20:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
+open ro:- da:- | func_800EB370 | 800EB370 | 0x14 | - | - | tu_86D20:1 | - | - | 0 | -; shared 1 | - | -

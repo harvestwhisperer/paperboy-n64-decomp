@@ -95,6 +95,8 @@ ENDLABEL = re.compile(r"^(?:endlabel|enddlabel) (\w+)")
 SEG = re.compile(r"^(seg\d)_")
 LABEL = re.compile(r"^\s*(?:jlabel\s+)?(\.L\w+):?\s*$")
 BRANCH_TARGET = re.compile(r"(\.L\w+)\s*$")
+FUNC_TARGET = re.compile(r"\b(func_\w+)\s*$")  # a branch to a function name: a false start inside it
+CALL_BRANCHES = {"bal", "bgezal", "bltzal", "bgezall", "bltzall"}
 JUMPS = {"j", "jr", "b"}
 FUNCREF = re.compile(r"\bfunc_\w+\b(?!\s*\+)")  # `func_X + 0x8` refers to another start
 FUNCOFF = re.compile(r"%(?:hi|lo)\((\w+) \+ (0x[0-9A-Fa-f]+)\)")
@@ -185,6 +187,7 @@ class Func:
         for a in ("words", "masked", "mnems", "imm_masked", "targets", "exits", "ops"):
             getattr(self, a).extend(getattr(f, a))
         self.labels.update({k: v + n for k, v in f.labels.items()})
+        self.labels[f.name] = n  # branches to the absorbed piece's name now land inside
         self.branches.extend((i + n, t) for i, t in f.branches)
 
     def trim(self, k: int) -> None:
@@ -419,6 +422,7 @@ def join_branches(ff: list[Func], refs: Counter, pads: list | None) -> list[Func
     early return (by splat, or at a row an earlier mapping added) is one function. Branches in
     junk do not count: in a junk-shaped piece, a junk head or a junk tail."""
     where = {lab: i for i, f in enumerate(ff) for lab in f.labels}
+    where.update({f.name: i for i, f in enumerate(ff)})
     reach = list(range(len(ff)))  # reach[i]: last piece that piece i must be joined with
     for i, f in enumerate(ff):
         if 4 * len(f.words) < PAD_MAX and not f.end() % 0x10 and not refs[f.name] and (f.malformed() or f.stray()):
@@ -428,7 +432,11 @@ def join_branches(ff: list[Func], refs: Counter, pads: list | None) -> list[Func
         for at, t in f.branches:
             j = where.get(t)
             if first <= at < end and j is not None and j != i:
-                reach[min(i, j)] = max(reach[min(i, j)], max(i, j))
+                lo, hi = min(i, j), max(i, j)
+                # only placeholder starts are absorbed: a start named from source is real (hand-written
+                # asm, e.g. libultra's exceptasm, branches between its routines)
+                if all(g.name.startswith("func_") for g in ff[lo + 1:hi + 1]):
+                    reach[lo] = max(reach[lo], hi)
     out: list[Func] = []
     i = 0
     while i < len(ff):
@@ -543,6 +551,8 @@ def parse_asm(ver: str, pads: list | None = None) -> list[Func]:
                     cur.branches.append((len(cur.words), cur.targets[-1]))
             elif t := BRANCH_TARGET.search(ops):
                 cur.targets.append(t[1])
+                cur.branches.append((len(cur.words), t[1]))
+            elif mnem.startswith("b") and mnem not in CALL_BRANCHES and mnem != "break" and (t := FUNC_TARGET.search(ops)):
                 cur.branches.append((len(cur.words), t[1]))
             if cur.vram is None:
                 cur.vram, cur.rom, cur.first_ops = vram, rom, ops.strip()

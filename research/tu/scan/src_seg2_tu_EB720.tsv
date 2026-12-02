@@ -1,0 +1,21 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
+80123340	func_80123340	436					4	1		start
+801234F4	func_801234F4	352	0	0	ok	shared D_801295D0	1	0		no
+80123654	func_80123654	528	0	0	align	shared D_801295D0	1	0		no
+80123864	func_80123864	132	0	0	align	shared D_801295D0	0	0		no
+801238E8	func_801238E8	800	0	0	align	shared D_801295D0	0	0		no
+80123C08	func_80123C08	1172	0	0	align	shared D_801295D0	3	0		no
+8012409C	func_8012409C	252	0	0	align	shared D_801295D0	0	0		no
+80124198	func_80124198	12	0	0	align	shared D_801295D0	0	1		no
+801241A4	func_801241A4	188	0	0	align	-	0	0		no
+80124260	func_80124260	136	1	1	align	-	0	0		ro-no
+801242E8	func_801242E8	96	0	0	align	-	0	0		no
+80124348	func_80124348	60	0	0	align	-	0	0		no
+80124384	func_80124384	304	0	0	align	-	2	0		no
+801244B4	func_801244B4	272	0	0	align	-	3	0		no
+801245C4	func_801245C4	80	0	0	-	-	0	0		no
+80124614	func_80124614	76	0	0	-	-	0	0		no
+80124660	func_80124660	236	1	1	-	-	0	0		open
+8012474C	func_8012474C	124	0	0	-	-	0	0		no
+801247C8	func_801247C8	68	0	0	-	-	0	0		no
+8012480C	func_8012480C		0	0	-	-	0	0		no

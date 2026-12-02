@@ -1,0 +1,10 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
+800C1120	func_800C1120	804					6	0		start
+800C1444	func_800C1444	324	0	0	ok	-	0	0		no
+800C1588	func_800C1588	8	0	0	ok	-	0	0		no
+800C1590	func_800C1590	68	1	1	ok	-	0	0		open+
+800C15D4	func_800C15D4	36	0	0	ok	-	1	0		no
+800C15F8	func_800C15F8	84	0	0	shared D_800B1CB0	-	1	0		no
+800C164C	func_800C164C	8	0	0	-	-	0	0		no
+800C1654	func_800C1654	8	0	0	-	-	0	0		no
+800C165C	func_800C165C		0	0	-	-	0	0		no

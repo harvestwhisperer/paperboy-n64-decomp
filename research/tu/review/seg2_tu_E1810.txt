@@ -1,0 +1,21 @@
+# src/seg2/tu_E1810  us rom E1810-E1CC0  vram 80119430-801198E0  17 functions
+# rodata: 3 labels 800BC7B0-800BC7D0
+# data: 2 labels 80129570-80129590
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_80119430 | 80119430 | 0x1A8 | - | - | tu_C2F00:1 | - | tu_4BF70 tu_E16D0 tu_E1CC0 tu_E2430 tu_E27E0 tu_E3240 tu_E3450 tu_E4F80 tu_E50C0 | 0 | -; shared 1 | - | -
+no | func_801195D8 | 801195D8 | 0x8 | - | - | tu_E1460:1 tu_E47D0:1 | - | - | 0 | - | - | -
+open ro:- da:- | func_801195E0 | 801195E0 | 0x8 | - | - | tu_E1460:1 | - | - | 0 | - | - | -
+no | func_801195E8 | 801195E8 | 0x50 | - | - | tu_BFF50:1 | - | - | 0 | - | - | -
+no | func_80119638 | 80119638 | 0x24 | - | - | - | - | tu_4BF70 tu_E50C0 | 0 | - | - | -
+no | func_8011965C | 8011965C | 0x24 | - | - | - | - | tu_4BF70 tu_E1CC0 | 0 | - | - | -
+open ro:- da:- | func_80119680 | 80119680 | 0x24 | - | - | - | - | tu_4BF70 tu_E16D0 | 0 | - | - | -
+no | func_801196A4 | 801196A4 | 0x24 | - | - | - | - | tu_4BF70 tu_E27E0 | 0 | - | - | -
+no | func_801196C8 | 801196C8 | 0x24 | - | - | - | - | tu_4BF70 tu_E2430 | 0 | - | - | -
+no | func_801196EC | 801196EC | 0x24 | - | - | - | - | tu_4BF70 tu_E3240 | 0 | - | - | -
+open ro:- da:- | func_80119710 | 80119710 | 0x24 | - | - | - | - | tu_4BF70 tu_E4F80 | 0 | - | - | -
+no | func_80119734 | 80119734 | 0x20 | - | - | tu_85BC0:1 | - | tu_E4DB0 | 0 | - | - | -
+no | func_80119754 | 80119754 | 0x64 | - | - | tu_86D20:1 | - | tu_E3450 tu_E4DB0 | 0 | - | - | -
+no | func_801197B8 | 801197B8 | 0x60 | - | - | tu_86D20:1 tu_8A720:1 | - | tu_93B60 tu_E3450 tu_E4DB0 | 1: FX | -; shared 1 | - | -
+no | func_80119818 | 80119818 | 0x84 | - | - | tu_86D20:1 | - | tu_4BF70 tu_8AF90 tu_93B60 tu_E3450 tu_E4DB0 | 2: OBF || Master.EDB | -; shared 1 | - | -
+no | func_8011989C | 8011989C | 0x2C | - | - | tu_86D20:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
+no | func_801198C8 | 801198C8 | 0x18 | - | - | tu_86D20:1 | - | - | 0 | -; shared 1 | - | -

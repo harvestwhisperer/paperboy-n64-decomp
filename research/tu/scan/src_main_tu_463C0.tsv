@@ -1,0 +1,6 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
+800457C0	func_800457C0	108					0	0		start
+8004582C	func_8004582C	256	0	0	-	-	0	0		no
+8004592C	func_8004592C	8	0	0	-	-	0	0		no
+80045934	func_80045934	8	0	0	-	-	0	0		no
+8004593C	func_8004593C		0	0	-	-	1	0		no

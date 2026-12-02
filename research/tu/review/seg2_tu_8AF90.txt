@@ -1,0 +1,4 @@
+# src/seg2/tu_8AF90  us rom 8AF90-8BA88  vram 800C2BB0-800C36A8  1 functions
+# rodata: 9 labels 800B1F50-800B22F0
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_800C2BB0 | 800C2BB0 | 0xAF8 | - | - | tu_E1810:1 | - | tu_40D10 tu_46B40 tu_D730 tu_E3450 | 9 | -; shared 1 | - | -

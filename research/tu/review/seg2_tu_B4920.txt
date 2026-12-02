@@ -1,0 +1,38 @@
+# src/seg2/tu_B4920  us rom B4920-B78E8  vram 800EC540-800EF508  34 functions
+# rodata: 21 labels 800B85E0-800B8640
+# data: 1 labels 801286A0-801286B0
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_800EC540 | 800EC540 | 0x23C | - | func_800EE6E8 | - | func_800EF360 func_800EF3C0 | tu_BFF50 | 1 | - | - | -
+no | func_800EC77C | 800EC77C | 0x258 | - | func_800EEBC4 | - | - | sqrtf tu_BFF50 | 1 | - | - | -
+no | func_800EC9D4 | 800EC9D4 | 0x28C | - | func_800EE6E8 func_800EF344 | - | - | tu_BFF50 | 0 | - | - | -
+ro-no ro:align da:- | func_800ECC60 | 800ECC60 | 0x1A4 | - | func_800EE6E8 func_800EF01C | - | - | tu_BFF50 | 0 | - | - | -
+no | func_800ECE04 | 800ECE04 | 0x8C | - | func_800EE6E8 func_800EEF4C | - | - | - | 0 | - | - | -
+ro-no ro:align da:- | func_800ECE90 | 800ECE90 | 0x2DC | - | func_800EE994 | - | - | sqrtf tu_BFF50 | 1 | - | - | -
+no | func_800ED16C | 800ED16C | 0x2DC | - | func_800ED448 | - | - | sqrtf tu_E2C0 | 2 | - | - | -
+no | func_800ED448 | 800ED448 | 0x1BC | - | func_800ED9B8 func_800EF3F4 | - | func_800ED16C | tu_98F50 tu_B78F0 tu_BFF50 | 1 | D_801286A0; shared 1 | - | -
+no | func_800ED604 | 800ED604 | 0x3B4 | - | func_800ED9B8 | - | - | sqrtf tu_B78F0 tu_BFF50 tu_D1840 tu_E2C0 | 1 | -; shared 1 | - | -
+no | func_800ED9B8 | 800ED9B8 | 0xD30 | - | func_800EF3C0 | - | func_800ED448 func_800ED604 | libc sqrtf tu_8EB0 tu_93D30 tu_94AA0 tu_C2F00 tu_CA860 tu_E27E0 | 8 | -; shared 4 | - | -
+no | func_800EE6E8 | 800EE6E8 | 0x2AC | - | - | tu_BFF50:1 tu_C2F00:3 | func_800EC540 func_800EC9D4 func_800ECC60 func_800ECE04 | tu_BFF50 tu_D9670 | 1 | - | - | -
+no | func_800EE994 | 800EE994 | 0x230 | - | - | tu_CA860:2 | func_800ECE90 | sqrtf tu_BFF50 | 1 | - | - | -
+no | func_800EEBC4 | 800EEBC4 | 0x1FC | - | - | tu_D0BF0:1 | func_800EC77C | tu_BFF50 | 1 | - | - | -
+ro-no ro:align da:- | func_800EEDC0 | 800EEDC0 | 0x78 | - | - | tu_C2F00:1 | - | - | 0 | - | - | -
+no | func_800EEE38 | 800EEE38 | 0x8C | - | - | tu_C2F00:1 | - | - | 0 | - | - | -
+no | func_800EEEC4 | 800EEEC4 | 0x60 | - | - | tu_C2F00:1 tu_D0250:1 | - | - | 0 | - | - | -
+no | func_800EEF24 | 800EEF24 | 0x28 | - | - | - | - | - | 0 | - | - | -
+no | func_800EEF4C | 800EEF4C | 0xD0 | - | - | tu_BFF50:1 | func_800ECE04 | tu_D9670 | 0 | - | - | -
+no | func_800EF01C | 800EF01C | 0x118 | - | - | tu_BFF50:1 | func_800ECC60 | tu_BFF50 tu_D9670 | 1 | - | - | -
+no | func_800EF134 | 800EF134 | 0x18 | - | - | tu_D9810:1 | - | - | 0 | - | - | -
+no | func_800EF14C | 800EF14C | 0x24 | - | - | tu_D9810:1 | - | - | 0 | - | - | -
+ro-no ro:align da:- | func_800EF170 | 800EF170 | 0x5C | - | - | tu_D9810:1 | - | - | 0 | - | - | -
+no | func_800EF1CC | 800EF1CC | 0x6C | - | - | tu_D9810:1 | - | tu_4BF70 | 0 | - | - | -
+no | func_800EF238 | 800EF238 | 0x64 | - | - | tu_D9810:1 | - | - | 0 | - | - | -
+no | func_800EF29C | 800EF29C | 0xA8 | - | - | - | - | sqrtf tu_BFF50 | 0 | - | - | -
+no | func_800EF344 | 800EF344 | 0x1C | - | - | - | func_800EC9D4 | - | 0 | - | - | -
+ro-no ro:align da:- | func_800EF360 | 800EF360 | 0x60 | - | func_800EC540 | - | - | tu_BFF50 | 0 | - | - | -
+ro-no ro:align da:- | func_800EF3C0 | 800EF3C0 | 0x34 | - | func_800EC540 | - | func_800ED9B8 | - | 0 | -; shared 1 | - | -
+no | func_800EF3F4 | 800EF3F4 | 0x9C | - | - | tu_98F50:2 | func_800ED448 | tu_BFF50 | 1 | - | - | -
+open ro:- da:- | func_800EF490 | 800EF490 | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | func_800EF498 | 800EF498 | 0x8 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | func_800EF4A0 | 800EF4A0 | 0x28 | - | - | - | - | - | 0 | - | - | -
+no | func_800EF4C8 | 800EF4C8 | 0x24 | - | - | - | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
+no | func_800EF4EC | 800EF4EC | 0x1C | - | - | - | - | - | 0 | - | - | -

@@ -1,0 +1,9 @@
+# src/seg2/tu_D01A0  us rom D01A0-D024C  vram 80107DC0-80107E6C  5 functions
+# rodata: 1 labels 800BAA70-800BAC50
+# table D_800BAA70 (tu_D01A0, 59 ptrs): func_80107DC0 func_80107E18 func_80107E34 func_80107E50  + elsewhere tu_BFF50:19 tu_C2F00:17 tu_EA5D0:19
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_80107DC0 | 80107DC0 | 0x24 | - | - | tbl:D_800BAA70 | - | tu_C2F00 | 1 | - | - | -
+no | func_80107DE4 | 80107DE4 | 0x34 | - | - | tu_BA380:1 | - | tu_C2F00 | 1 | - | - | -
+no | func_80107E18 | 80107E18 | 0x1C | - | - | tbl:D_800BAA70 | - | tu_C2F00 | 0 | - | - | 11: tu_984C0 tu_AFA30 tu_BD780 tu_C2E50 tu_CA340 tu_CA5E0
+no | func_80107E34 | 80107E34 | 0x1C | - | - | tbl:D_800BAA70 | - | tu_C2F00 | 0 | - | - | 8: tu_AFA30 tu_BD780 tu_C2E50 tu_CA5E0 tu_CA700 tu_CA7B0
+open ro:- da:- | func_80107E50 | 80107E50 | 0x1C | - | - | tbl:D_800BAA70 | - | tu_C2F00 | 0 | - | - | 6: tu_BD780 tu_C2E50 tu_CA700 tu_CA7B0 tu_CFE20 tu_D03F0

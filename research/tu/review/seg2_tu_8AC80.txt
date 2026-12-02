@@ -1,0 +1,4 @@
+# src/seg2/tu_8AC80  us rom 8AC80-8AF84  vram 800C28A0-800C2BA4  1 functions
+# rodata: 1 labels 800B1F40-800B1F4D
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_800C28A0 | 800C28A0 | 0x304 | - | - | tu_86D20:1 | - | libc tu_40D10 tu_43DD0 tu_46B40 tu_93480 | 1: .DMB ||  ||  | -; shared 1 | - | -

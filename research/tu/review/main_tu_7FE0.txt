@@ -1,0 +1,34 @@
+# src/main/tu_7FE0  us rom 7FE0-8DA0  vram 800073E0-800081A0  26 functions
+# rodata: 18 labels 800004A0-80000670
+# data: 16 labels 8006A480-8006AB20
+# bss: 1 labels 80079360-80079460
+# ctor list: func_80007898
+# dtor list: func_800078B8
+# table D_800005F8 (tu_7FE0, 13 ptrs): func_80007FE0  + elsewhere tu_D260:12
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_800073E0 | 800073E0 | 0x14C | - | - | tu_4A000:1 | - | - | 0 | - | - | -
+no | func_8000752C | 8000752C | 0x134 | - | - | tu_4A000:2 | - | libc | 0 | - | - | -
+open ro:- da:- | func_80007660 | 80007660 | 0x238 | - | func_800078DC | - | - | tu_2C6A0 tu_2C9A0 tu_318E0 tu_3BEB0 tu_3DE40 tu_3EE50 tu_43DD0 tu_4B7D0 tu_4BF70 | 0 | D_8006AAD0 D_8006AAD4 D_8006AAD8 D_8006AADC D_8006AAE0 D_8006AAEC D_8006AAF8; shared 6 | - | -
+no | func_80007898 | 80007898 | 0x20 | - | - | - | func_80008040 | - | 0 | -; shared 1 | ctor | -
+no | func_800078B8 | 800078B8 | 0x24 | - | - | - | func_80007FE0 | - | 0 | -; shared 1 | dtor | -
+no | func_800078DC | 800078DC | 0x184 | - | - | - | func_80007660 func_80007EC4 func_80007F10 func_80007F54 | sprintf | 11: Invalid error condition || General error occurred || Invalid parameter detected || Invalid value detected || Out of memory error occured || Critical resource busy | D_80079360; shared 1 | - | -
+ro-no ro:ok da:shared D_8006AAF8 | func_80007A60 | 80007A60 | 0x258 | - | func_80007EC4 | - | func_80007CB8 func_80007D14 | invaldcache invalicache libc pidma recvmesg tu_11B40 tu_18120 tu_21010 tu_21F80 tu_23450 tu_25690 tu_27750 tu_27B10 tu_28F80 tu_29ED0 tu_2CD50 tu_2DC10 tu_2EBF0 tu_2F430 tu_313F0 tu_38440 tu_39890 tu_3A620 tu_3AF40 tu_3BBA0 tu_3F820 tu_88330 tu_8EB0 tu_E5AB0 tu_E7550 tu_EB720 | 2 | -; shared 6 | - | -
+no | func_80007CB8 | 80007CB8 | 0x5C | - | func_80007A60 | - | - | tu_85BC0 | 1 | - | - | -
+no | func_80007D14 | 80007D14 | 0x5C | - | func_80007A60 | - | - | tu_85BC0 | 1 | - | - | -
+ro-no ro:ok da:shared D_8006AAF8 | func_80007D70 | 80007D70 | 0x70 | - | func_80007EC4 | - | - | tu_9E10 | 0 | - | - | -
+ro-no ro:ok da:shared D_8006AAF8 | func_80007DE0 | 80007DE0 | 0xE4 | - | func_80007EC4 | - | - | libc tu_4BF70 tu_9E10 | 2: GAMEDATA\\AUDIO || GAMEDATA ||  | -; shared 1 | - | -
+no | func_80007EC4 | 80007EC4 | 0x4C | - | func_800078DC | - | func_80007A60 func_80007D70 func_80007DE0 | - | 0 | - | - | -
+no | func_80007F10 | 80007F10 | 0x44 | - | func_800078DC func_80007F54 | - | - | - | 0 | - | - | -
+no | func_80007F54 | 80007F54 | 0x8C | - | func_800078DC | - | func_80007F10 | createmesgqueue tu_4BF70 tu_D730 | 1: Paperboy | D_8006AAFC | - | -
+no | func_80007FE0 | 80007FE0 | 0x60 | - | func_800078B8 | tbl:D_800005F8 | - | tu_4BF70 tu_8EB0 | 1 | -; shared 1 | - | -
+no | func_80008040 | 80008040 | 0xB8 | - | func_80007898 | - | - | tu_8EB0 | 3 | D_8006AAF8; shared 4 | - | -
+no | func_800080F8 | 800080F8 | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | func_80008100 | 80008100 | 0x2C | - | - | - | - | - | 0 | - | - | -
+no | func_8000812C | 8000812C | 0xC | - | - | - | - | - | 0 | - | - | 9: tu_10B520 tu_1BE30 tu_41CE0 tu_7FE0 tu_94AA0 tu_96EA0
+no | func_80008138 | 80008138 | 0x10 | - | - | - | - | - | 0 | - | - | -
+no | func_80008148 | 80008148 | 0x10 | - | - | - | - | - | 0 | - | - | -
+no | func_80008158 | 80008158 | 0xC | - | - | - | - | - | 0 | - | - | 9: tu_10B520 tu_1BE30 tu_41CE0 tu_7FE0 tu_94AA0 tu_96EA0
+no | func_80008164 | 80008164 | 0x10 | - | - | - | - | - | 0 | - | - | -
+no | func_80008174 | 80008174 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
+no | func_80008184 | 80008184 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
+no | func_80008194 | 80008194 | 0xC | - | - | - | - | - | 0 | - | - | 17: player tu_108960 tu_10B520 tu_16970 tu_17440 tu_17910

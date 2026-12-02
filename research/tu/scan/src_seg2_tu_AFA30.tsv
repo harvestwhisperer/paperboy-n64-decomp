@@ -1,24 +1,24 @@
-us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
-800E7650	func_800E7650	224					1	0	start
-800E7730	func_800E7730	332	1	1	align	-	3	0	ro-no
-800E787C	func_800E787C	92	0	0	order	-	1	0	no
-800E78D8	func_800E78D8	64	0	0	order	-	0	0	no
-800E7918	func_800E7918	64	0	0	order	-	0	0	no
-800E7958	func_800E7958	28	0	0	order	-	0	0	no
-800E7974	func_800E7974	28	0	0	order	-	0	0	no
-800E7990	func_800E7990	8	1	1	order	-	0	0	ro-no
-800E7998	func_800E7998	36	0	0	order	-	0	0	no
-800E79BC	func_800E79BC	12	0	0	order	-	0	0	no
-800E79C8	func_800E79C8	60	0	0	order	-	0	0	no
-800E7A04	func_800E7A04	20	0	0	order	-	0	0	no
-800E7A18	func_800E7A18	40	0	0	order	-	0	0	no
-800E7A40	func_800E7A40	32	1	1	order	-	0	0	ro-no
-800E7A60	func_800E7A60	36	1	1	order	-	1	0	ro-no
-800E7A84	func_800E7A84	92	0	0	shared D_800B7570	-	1	0	no
-800E7AE0	func_800E7AE0	28	1	1	-	-	0	0	open
-800E7AFC	func_800E7AFC	136	0	0	-	-	0	0	no
-800E7B84	func_800E7B84	136	0	0	-	-	0	0	no
-800E7C0C	func_800E7C0C	136	0	0	-	-	0	0	no
-800E7C94	func_800E7C94	28	0	0	-	-	0	0	no
-800E7CB0	func_800E7CB0	28	1	1	-	-	0	0	open
-800E7CCC	func_800E7CCC		0	0	-	-	0	0	no
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
+800E7650	func_800E7650	224					1	0		start
+800E7730	func_800E7730	332	1	1	align	-	3	0		ro-no
+800E787C	func_800E787C	92	0	0	order	-	1	0		no
+800E78D8	func_800E78D8	64	0	0	order	-	0	0		no
+800E7918	func_800E7918	64	0	0	order	-	0	0		no
+800E7958	func_800E7958	28	0	0	order	-	0	0		no
+800E7974	func_800E7974	28	0	0	order	-	0	0		no
+800E7990	func_800E7990	8	1	1	order	-	0	0		ro-no
+800E7998	func_800E7998	36	0	0	order	-	0	0		no
+800E79BC	func_800E79BC	12	0	0	order	-	0	0		no
+800E79C8	func_800E79C8	60	0	0	order	-	0	0		no
+800E7A04	func_800E7A04	20	0	0	order	-	0	0		no
+800E7A18	func_800E7A18	40	0	0	order	-	0	0		no
+800E7A40	func_800E7A40	32	1	1	order	-	0	0		ro-no
+800E7A60	func_800E7A60	36	1	1	order	-	1	0		ro-no
+800E7A84	func_800E7A84	92	0	0	shared D_800B7570	-	1	0		no
+800E7AE0	func_800E7AE0	28	1	1	-	-	0	0		open
+800E7AFC	func_800E7AFC	136	0	0	-	-	0	0		no
+800E7B84	func_800E7B84	136	0	0	-	-	0	0		no
+800E7C0C	func_800E7C0C	136	0	0	-	-	0	0		no
+800E7C94	func_800E7C94	28	0	0	-	-	0	0		no
+800E7CB0	func_800E7CB0	28	1	1	-	-	0	0		open
+800E7CCC	func_800E7CCC		0	0	-	-	0	0		no

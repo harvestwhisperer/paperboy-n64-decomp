@@ -1,0 +1,12 @@
+# src/seg2/tu_D71A0  us rom D71A0-D7A68  vram 8010EDC0-8010F688  8 functions
+# rodata: 7 labels 800BB880-800BB8E0
+# table D_800BB8A0 (tu_D71A0, 6 ptrs): func_8010F5B8 func_8010EDC0 func_8010F4FC func_8010F5A0  + elsewhere tu_D0710:2
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_8010EDC0 | 8010EDC0 | 0x6DC | - | - | tbl:D_800BB8A0 | - | sqrtf tu_C2F00 tu_D9920 tu_E2C0 | 6 | - | - | -
+no | func_8010F49C | 8010F49C | 0x60 | - | - | tu_C2F00:1 | - | tu_D9920 | 0 | - | - | -
+no | func_8010F4FC | 8010F4FC | 0x10 | - | - | tbl:D_800BB8A0 | - | - | 0 | - | - | -
+no | func_8010F50C | 8010F50C | 0x24 | - | - | - | - | tu_D0710 | 1 | - | - | -
+ro-no ro:shared D_800BB8A0 da:- | func_8010F530 | 8010F530 | 0x70 | - | - | tu_D5370:1 | - | tu_D0710 | 1 | - | - | -
+open ro:- da:- | func_8010F5A0 | 8010F5A0 | 0x18 | - | - | tbl:D_800BB8A0 | - | - | 0 | - | - | -
+no | func_8010F5B8 | 8010F5B8 | 0xC8 | - | - | tbl:D_800BB8A0 | - | tu_BFF50 tu_C2F00 tu_D9920 | 0 | - | - | -
+open ro:- da:- | func_8010F680 | 8010F680 | 0x8 | - | - | - | - | - | 0 | - | - | -

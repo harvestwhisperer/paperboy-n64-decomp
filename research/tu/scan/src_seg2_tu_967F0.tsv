@@ -1,17 +1,16 @@
-us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
-800CE410	func_800CE410	296					2	0	start
-800CE538	func_800CE538	544	0	0	shared D_800B4920	-	2	0	no
-800CE758	func_800CE758	40	0	0	order	-	0	0	no
-800CE780	func_800CE780	40	1	1	order	-	0	0	ro-no
-800CE7A8	func_800CE7A8	68	0	0	order	-	0	0	no
-800CE7EC	func_800CE7EC	48	0	0	order	-	0	0	no
-800CE81C	func_800CE81C	144	0	0	order	-	3	0	no
-800CE8AC	func_800CE8AC	8	0	0	order	-	0	0	no
-800CE8B4	func_800CE8B4	44	0	0	order	-	0	0	no
-800CE8E0	func_800CE8E0	28	1	1	order	-	0	0	ro-no
-800CE8FC	func_800CE8FC	36	0	0	order	-	0	0	no
-800CE920	func_800CE920	36	1	1	order	-	0	0	ro-no
-800CE944	func_800CE944	32	0	0	order	-	0	0	no
-800CE964	func_800CE964	216	0	0	order	-	1	0	no
-800CEA3C	func_800CEA3C	56	0	0	-	-	0	1	no
-800CEA74	func_800CEA74		0	0	-	shared D_801274A4	0	1	no
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
+800CE410	func_800CE410	296					2	0		start
+800CE538	func_800CE538	544	0	0	shared D_800B4920	-	2	0		no
+800CE758	func_800CE758	40	0	0	order	-	0	0		no
+800CE780	func_800CE780	40	1	1	order	-	0	0		ro-no
+800CE7A8	func_800CE7A8	116	0	0	order	-	0	0		no
+800CE81C	func_800CE81C	144	0	0	order	-	3	0		no
+800CE8AC	func_800CE8AC	8	0	0	order	-	0	0		no
+800CE8B4	func_800CE8B4	44	0	0	order	-	0	0		no
+800CE8E0	func_800CE8E0	28	1	1	order	-	0	0		ro-no
+800CE8FC	func_800CE8FC	36	0	0	order	-	0	0		no
+800CE920	func_800CE920	36	1	1	order	-	0	0		ro-no
+800CE944	func_800CE944	32	0	0	order	-	0	0		no
+800CE964	func_800CE964	216	0	0	order	-	1	0		no
+800CEA3C	func_800CEA3C	56	0	0	-	-	0	1		no
+800CEA74	func_800CEA74		0	0	-	shared D_801274A4	0	1		no

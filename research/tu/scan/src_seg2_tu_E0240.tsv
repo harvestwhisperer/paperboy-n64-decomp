@@ -1,18 +1,18 @@
-us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
-80117E60	func_80117E60	504					4	0	start
-80118058	func_80118058	364	0	0	ok	-	1	0	no
-801181C4	func_801181C4	660	0	0	align	-	2	0	no
-80118458	func_80118458	412	0	0	align	-	0	0	no
-801185F4	func_801185F4	1184	0	0	align	-	1	0	no
-80118A94	func_80118A94	24	0	0	-	-	0	0	no
-80118AAC	func_80118AAC	20	0	0	-	-	0	0	no
-80118AC0	func_80118AC0	316	1	1	-	-	0	0	open
-80118BFC	func_80118BFC	64	0	0	-	-	0	0	no
-80118C3C	func_80118C3C	56	0	0	-	-	0	0	no
-80118C74	func_80118C74	196	0	0	-	-	0	0	no
-80118D38	func_80118D38	160	0	0	-	-	0	0	no
-80118DD8	func_80118DD8	148	0	0	-	-	0	0	no
-80118E6C	func_80118E6C	244	0	0	-	-	0	0	no
-80118F60	func_80118F60	164	1	1	-	-	0	0	open
-80119004	func_80119004	68	0	0	-	-	0	0	no
-80119048	func_80119048		0	0	-	-	0	0	no
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
+80117E60	func_80117E60	504					4	0		start
+80118058	func_80118058	364	0	0	ok	-	1	0		no
+801181C4	func_801181C4	660	0	0	align	-	2	0		no
+80118458	func_80118458	412	0	0	align	-	0	0		no
+801185F4	func_801185F4	1184	0	0	align	-	1	0		no
+80118A94	func_80118A94	24	0	0	-	-	0	0		no
+80118AAC	func_80118AAC	20	0	0	-	-	0	0		no
+80118AC0	func_80118AC0	316	1	1	-	-	0	0		open
+80118BFC	func_80118BFC	64	0	0	-	-	0	0		no
+80118C3C	func_80118C3C	56	0	0	-	-	0	0		no
+80118C74	func_80118C74	196	0	0	-	-	0	0		no
+80118D38	func_80118D38	160	0	0	-	-	0	0		no
+80118DD8	func_80118DD8	148	0	0	-	-	0	0		no
+80118E6C	func_80118E6C	244	0	0	-	-	0	0		no
+80118F60	func_80118F60	164	1	1	-	-	0	0		open
+80119004	func_80119004	68	0	0	-	-	0	0		no
+80119048	func_80119048		0	0	-	-	0	0		no

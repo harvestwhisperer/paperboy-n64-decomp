@@ -1,0 +1,11 @@
+# src/main/tu_8DA0  us rom 8DA0-8EA8  vram 800081A0-800082A8  7 functions
+# rodata: 2 labels 80000670-80000720
+# table D_80000680 (tu_8DA0, 18 ptrs): func_80008230  + elsewhere tu_109C0:5 tu_D260:12
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_800081A0 | 800081A0 | 0x90 | - | - | tu_88330:1 | - | libc tu_43DD0 | 1: GAMEDATA ||  | -; shared 2 | - | -
+open+ ro:ok da:- | func_80008230 | 80008230 | 0x30 | - | - | tbl:D_80000680 tu_86D20:1 | - | tu_4BF70 | 1 | - | - | -
+ro-no ro:shared D_80000680 da:- | func_80008260 | 80008260 | 0xC | - | - | tu_881A0:1 | - | - | 0 | - | - | -
+no | func_8000826C | 8000826C | 0x10 | - | - | tu_881A0:1 | - | - | 0 | - | - | -
+no | func_8000827C | 8000827C | 0x18 | - | - | tu_86D20:1 | - | - | 1 | - | - | -
+no | func_80008294 | 80008294 | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | func_8000829C | 8000829C | 0xC | - | - | - | - | - | 0 | - | - | 19: tu_108960 tu_10B520 tu_16970 tu_17440 tu_25B30 tu_27750

@@ -1,10 +1,10 @@
-us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
-800F53A0	func_800F53A0	148					0	0	start
-800F5434	func_800F5434	64	0	0	-	-	0	0	no
-800F5474	func_800F5474	68	0	0	-	-	0	0	no
-800F54B8	func_800F54B8	56	0	0	-	-	0	0	no
-800F54F0	func_800F54F0	36	1	1	-	-	1	0	open
-800F5514	func_800F5514	84	0	0	shared D_800B88D0	-	2	0	no
-800F5568	func_800F5568	28	0	0	-	-	0	0	no
-800F5584	func_800F5584	28	0	0	-	-	0	0	no
-800F55A0	func_800F55A0		1	1	-	-	0	0	open
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
+800F53A0	func_800F53A0	148					0	0		start
+800F5434	func_800F5434	64	0	0	-	-	0	0		no
+800F5474	func_800F5474	68	0	0	-	-	0	0		no
+800F54B8	func_800F54B8	56	0	0	-	-	0	0		no
+800F54F0	func_800F54F0	36	1	1	-	-	1	0		open
+800F5514	func_800F5514	84	0	0	shared D_800B88D0	-	2	0		no
+800F5568	func_800F5568	28	0	0	-	-	0	0		no
+800F5584	func_800F5584	28	0	0	-	-	0	0		no
+800F55A0	func_800F55A0		1	1	-	-	0	0		open

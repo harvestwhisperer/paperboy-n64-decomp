@@ -1,0 +1,8 @@
+# src/seg2/tu_949E0  us rom 949E0-94A9C  vram 800CC600-800CC6BC  5 functions
+# data: 1 labels 80127320-80127330
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_800CC600 | 800CC600 | 0x2C | - | - | - | - | - | 0 | - | - | -
+no | func_800CC62C | 800CC62C | 0x20 | - | - | - | - | - | 0 | - | - | -
+no | func_800CC64C | 800CC64C | 0x34 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | func_800CC680 | 800CC680 | 0x2C | - | - | - | - | tu_4BF70 | 0 | D_80127320 | - | -
+no | func_800CC6AC | 800CC6AC | 0x10 | - | - | - | - | - | 0 | D_80127320 | - | -

@@ -1,0 +1,20 @@
+# src/seg2/tu_BCFA0  us rom BCFA0-BD778  vram 800F4BC0-800F5398  18 functions
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_800F4BC0 | 800F4BC0 | 0x188 | - | - | tu_86D20:1 tu_8E850:1 tu_A80B0:2 tu_DBE20:1 | - | _op_vdel _op_vnew libc string tu_4BF70 tu_BCAA0 | 0 | -; shared 1 | - | -
+no | func_800F4D48 | 800F4D48 | 0xC | - | - | tu_8BA90:1 | - | - | 0 | - | - | -
+no | func_800F4D54 | 800F4D54 | 0x64 | - | func_800F5254 | - | - | tu_BCAA0 | 0 | - | - | -
+no | func_800F4DB8 | 800F4DB8 | 0xB8 | - | - | tu_B8300:1 tu_BD9A0:1 | - | tu_D730 | 0 | - | - | -
+open ro:- da:- | func_800F4E70 | 800F4E70 | 0xB4 | - | - | tu_A80B0:4 | - | tu_D730 | 0 | - | - | -
+no | func_800F4F24 | 800F4F24 | 0x90 | - | - | - | - | tu_D730 | 0 | - | - | -
+no | func_800F4FB4 | 800F4FB4 | 0x80 | - | - | tu_B8300:1 | - | tu_D730 | 0 | - | - | -
+no | func_800F5034 | 800F5034 | 0x80 | - | - | tu_B8300:1 | - | tu_D730 | 0 | - | - | -
+no | func_800F50B4 | 800F50B4 | 0x54 | - | - | - | - | - | 0 | - | - | -
+no | func_800F5108 | 800F5108 | 0x18 | - | - | tu_B8300:6 | - | - | 0 | - | - | -
+open ro:- da:- | func_800F5120 | 800F5120 | 0xA4 | - | - | tu_102110:1 tu_8BA90:1 tu_A2C70:1 tu_BA380:1 tu_BCAA0:1 tu_BFF50:1 tu_C2F00:1 tu_CA860:3 tu_E3450:2 | - | tu_D730 | 0 | - | - | -
+no | func_800F51C4 | 800F51C4 | 0x54 | - | - | tu_86D20:1 | - | - | 0 | - | - | -
+no | func_800F5218 | 800F5218 | 0x3C | - | - | - | - | - | 0 | - | - | -
+no | func_800F5254 | 800F5254 | 0x84 | - | - | tu_86D20:1 | func_800F4D54 | _op_vdel | 0 | - | - | -
+no | func_800F52D8 | 800F52D8 | 0x20 | - | - | tu_86D20:1 | - | tu_8E850 | 0 | - | - | -
+no | func_800F52F8 | 800F52F8 | 0x58 | - | - | tu_86D20:1 | - | tu_8E850 tu_93B60 | 0 | -; shared 1 | - | -
+open ro:- da:- | func_800F5350 | 800F5350 | 0x2C | - | - | tu_86D20:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
+no | func_800F537C | 800F537C | 0x1C | - | - | tu_86D20:1 | - | - | 0 | -; shared 1 | - | -

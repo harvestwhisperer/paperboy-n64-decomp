@@ -1,5 +1,5 @@
-us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
-8010D280	func_8010D280	1276					6	1	start
-8010D77C	func_8010D77C	36	0	0	align	-	1	0	no
-8010D7A0	func_8010D7A0	72	1	1	shared D_800BB598	-	1	0	ro-no
-8010D7E8	func_8010D7E8		0	0	ok	-	2	0	no
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
+8010D280	func_8010D280	1276					6	1		start
+8010D77C	func_8010D77C	36	0	0	align	-	1	0		no
+8010D7A0	func_8010D7A0	72	1	1	shared D_800BB598	-	1	0		ro-no
+8010D7E8	func_8010D7E8		0	0	ok	-	2	0		no

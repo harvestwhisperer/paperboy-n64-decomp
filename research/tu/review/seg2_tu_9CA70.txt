@@ -1,0 +1,15 @@
+# src/seg2/tu_9CA70  us rom 9CA70-9CD1C  vram 800D4690-800D493C  12 functions
+# rodata: 2 labels 800B55D0-800B5610
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_800D4690 | 800D4690 | 0x48 | - | - | tu_86D20:1 | - | - | 0 | - | - | -
+no | func_800D46D8 | 800D46D8 | 0x20 | - | - | - | - | - | 0 | - | - | -
+no | func_800D46F8 | 800D46F8 | 0x48 | - | - | tu_86D20:1 | - | - | 0 | - | - | -
+open ro:- da:- | func_800D4740 | 800D4740 | 0x20 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | func_800D4760 | 800D4760 | 0x50 | - | - | tu_86D20:1 tu_9FDA0:1 | - | - | 0 | - | - | -
+open ro:- da:- | func_800D47B0 | 800D47B0 | 0x18 | - | - | - | - | - | 0 | - | - | -
+no | func_800D47C8 | 800D47C8 | 0x40 | - | - | - | - | tu_41CE0 | 0 | - | - | -
+no | func_800D4808 | 800D4808 | 0x34 | - | - | - | - | tu_41CE0 | 0 | - | - | -
+no | func_800D483C | 800D483C | 0x2C | - | - | tu_9CD20:1 tu_9E2B0:1 tu_9E530:1 | - | - | 0 | - | - | -
+no | func_800D4868 | 800D4868 | 0x30 | - | - | - | - | tu_41CE0 | 0 | - | - | -
+no | func_800D4898 | 800D4898 | 0x5C | - | - | tu_86D20:1 | - | tu_41770 tu_4BF70 | 1 | - | - | -
+no | func_800D48F4 | 800D48F4 | 0x48 | - | - | tu_86D20:1 | - | tu_41770 | 1 | - | - | -

@@ -1,0 +1,38 @@
+# src/main/tu_11570  us rom 11570-11890  vram 80010970-80010C90  32 functions
+# rodata: 1 labels 80000DA0-80000EB0
+# table D_80000DA0 (tu_11570, 33 ptrs): func_80010C74 func_80010BC0 func_80010B60 func_80010B04 func_80010A7C func_80010A00 func_80010A08 func_800109F8 func_800109F0 func_800109E8 func_800109E0 func_800109D8 func_800109D0 func_800109C8 func_800109C0 func_800109B8 func_800109B0 func_800109A8 func_800109A0 func_80010988 func_80010970 func_80010980 func_80010998 func_80010990 func_80010978 func_80010C6C func_80010C64 func_80010C5C  + elsewhere tu_109C0:2 tu_17440:3
+# table D_80001E78 (tu_25690, 4 ptrs): func_80010C6C  + elsewhere tu_25690:3
+# table D_800025D0 (tu_2A500, 33 ptrs): func_80010BC0 func_80010B60 func_80010B04 func_80010A7C func_80010A00 func_80010A08 func_800109F8 func_800109F0 func_800109E8 func_800109E0 func_800109D8 func_800109D0 func_800109C8 func_800109C0 func_800109B8 func_800109B0 func_800109A8 func_800109A0 func_80010988 func_80010970 func_80010980 func_80010998 func_80010990 func_80010978 func_80010C6C func_80010C64 func_80010C5C  + elsewhere tu_17440:1 tu_2A500:5
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_80010970 | 80010970 | 0x8 | - | - | tbl:D_80000DA0 tbl:D_800025D0 | - | - | 0 | - | - | -
+no | func_80010978 | 80010978 | 0x8 | - | - | tbl:D_80000DA0 tbl:D_800025D0 | - | - | 0 | - | - | -
+open ro:- da:- | func_80010980 | 80010980 | 0x8 | - | - | tbl:D_80000DA0 tbl:D_800025D0 | - | - | 0 | - | - | -
+no | func_80010988 | 80010988 | 0x8 | - | - | tbl:D_80000DA0 tbl:D_800025D0 | - | - | 0 | - | - | -
+open ro:- da:- | func_80010990 | 80010990 | 0x8 | - | - | tbl:D_80000DA0 tbl:D_800025D0 | - | - | 0 | - | - | -
+no | func_80010998 | 80010998 | 0x8 | - | - | tbl:D_80000DA0 tbl:D_800025D0 | - | - | 0 | - | - | -
+open ro:- da:- | func_800109A0 | 800109A0 | 0x8 | - | - | tbl:D_80000DA0 tbl:D_800025D0 | - | - | 0 | - | - | -
+no | func_800109A8 | 800109A8 | 0x8 | - | - | tbl:D_80000DA0 tbl:D_800025D0 | - | - | 0 | - | - | -
+open ro:- da:- | func_800109B0 | 800109B0 | 0x8 | - | - | tbl:D_80000DA0 tbl:D_800025D0 | - | - | 0 | - | - | -
+no | func_800109B8 | 800109B8 | 0x8 | - | - | tbl:D_80000DA0 tbl:D_800025D0 | - | - | 0 | - | - | -
+open ro:- da:- | func_800109C0 | 800109C0 | 0x8 | - | - | tbl:D_80000DA0 tbl:D_800025D0 | - | - | 0 | - | - | -
+no | func_800109C8 | 800109C8 | 0x8 | - | - | tbl:D_80000DA0 tbl:D_800025D0 | - | - | 0 | - | - | -
+open ro:- da:- | func_800109D0 | 800109D0 | 0x8 | - | - | tbl:D_80000DA0 tbl:D_800025D0 | - | - | 0 | - | - | -
+no | func_800109D8 | 800109D8 | 0x8 | - | - | tbl:D_80000DA0 tbl:D_800025D0 | - | - | 0 | - | - | -
+open ro:- da:- | func_800109E0 | 800109E0 | 0x8 | - | - | tbl:D_80000DA0 tbl:D_800025D0 | - | - | 0 | - | - | -
+no | func_800109E8 | 800109E8 | 0x8 | - | - | tbl:D_80000DA0 tbl:D_800025D0 | - | - | 0 | - | - | -
+open ro:- da:- | func_800109F0 | 800109F0 | 0x8 | - | - | tbl:D_80000DA0 tbl:D_800025D0 | - | - | 0 | - | - | -
+no | func_800109F8 | 800109F8 | 0x8 | - | - | tbl:D_80000DA0 tbl:D_800025D0 | - | - | 0 | - | - | -
+open ro:- da:- | func_80010A00 | 80010A00 | 0x8 | - | - | tbl:D_80000DA0 tbl:D_800025D0 | - | - | 0 | - | - | -
+no | func_80010A08 | 80010A08 | 0x8 | - | - | tbl:D_80000DA0 tbl:D_800025D0 | - | - | 0 | - | - | -
+open ro:- da:- | func_80010A10 | 80010A10 | 0x5C | - | - | tu_EDB10:1 | - | - | 0 | - | - | -
+no | func_80010A6C | 80010A6C | 0x10 | - | - | tu_318E0:1 tu_EDB10:1 | - | - | 0 | - | - | -
+no | func_80010A7C | 80010A7C | 0x88 | - | - | tbl:D_80000DA0 tbl:D_800025D0 | - | tu_17440 | 0 | - | - | -
+no | func_80010B04 | 80010B04 | 0x5C | - | - | tbl:D_80000DA0 tbl:D_800025D0 | - | tu_17440 | 0 | - | - | -
+open ro:- da:- | func_80010B60 | 80010B60 | 0x60 | - | - | tbl:D_80000DA0 tbl:D_800025D0 tu_2A500:1 | - | tu_17440 | 0 | - | - | -
+open ro:- da:- | func_80010BC0 | 80010BC0 | 0x54 | - | - | tbl:D_80000DA0 tbl:D_800025D0 | - | tu_17440 | 0 | - | - | -
+no | func_80010C14 | 80010C14 | 0x3C | - | - | tu_2A500:1 | - | tu_17440 | 1 | - | - | -
+open ro:- da:- | func_80010C50 | 80010C50 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_18120 tu_23450 tu_3DE40 tu_94AA0 tu_E1460
+no | func_80010C5C | 80010C5C | 0x8 | - | - | tbl:D_80000DA0 tbl:D_800025D0 | - | - | 0 | - | - | -
+no | func_80010C64 | 80010C64 | 0x8 | - | - | tbl:D_80000DA0 tbl:D_800025D0 | - | - | 0 | - | - | -
+no | func_80010C6C | 80010C6C | 0x8 | - | - | tbl:D_80000DA0 tbl:D_80001E78 tbl:D_800025D0 | - | - | 0 | - | - | -
+no | func_80010C74 | 80010C74 | 0x1C | - | - | tbl:D_80000DA0 | - | tu_17440 | 0 | - | - | -

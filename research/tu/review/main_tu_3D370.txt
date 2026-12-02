@@ -1,0 +1,24 @@
+# src/main/tu_3D370  us rom 3D370-3D5E0  vram 8003C770-8003C9E0  17 functions
+# rodata: 4 labels 80003BA0-80003C80
+# table D_80000830 (tu_9E10, 14 ptrs): func_8003C7D0 func_8003C770  + elsewhere tu_3DE40:11 tu_9E10:1
+# table D_80003BA0 (tu_3D370, 10 ptrs): func_8003C940  + elsewhere tu_109C0:9
+# table D_80003BF8 (tu_3D370, 14 ptrs): func_8003C8C0 func_8003C8A4 func_8003C7D0 func_8003C770  + elsewhere tu_109C0:10
+# table D_80003E38 (tu_3DE40, 14 ptrs): func_8003C7D0 func_8003C770  + elsewhere tu_3DE40:12
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_8003C770 | 8003C770 | 0x60 | - | - | tbl:D_80000830 tbl:D_80003BF8 tbl:D_80003E38 | - | - | 0 | - | - | -
+open ro:- da:- | func_8003C7D0 | 8003C7D0 | 0x34 | - | - | tbl:D_80000830 tbl:D_80003BF8 tbl:D_80003E38 | - | - | 0 | - | - | -
+no | func_8003C804 | 8003C804 | 0x6C | - | - | tu_3DE40:1 | - | - | 0 | - | - | -
+open ro:- da:- | func_8003C870 | 8003C870 | 0x34 | - | - | - | - | - | 0 | - | - | -
+no | func_8003C8A4 | 8003C8A4 | 0x1C | - | func_8003C8C0 | tbl:D_80003BF8 tu_3DE40:1 | - | - | 1 | - | - | -
+ro-no ro:order da:- | func_8003C8C0 | 8003C8C0 | 0x50 | - | - | tbl:D_80003BF8 tu_3DE40:1 | func_8003C8A4 | tu_4BF70 | 1 | - | - | -
+ro-no ro:shared D_80003BF8 da:- | func_8003C910 | 8003C910 | 0x30 | - | - | tu_3DE40:1 | - | - | 2 | - | - | -
+ro-no ro:order da:- | func_8003C940 | 8003C940 | 0x30 | - | - | tbl:D_80003BA0 tu_3EE50:1 | - | tu_4BF70 | 1 | - | - | -
+open ro:- da:- | func_8003C970 | 8003C970 | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_43DD0
+no | func_8003C97C | 8003C97C | 0x14 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | func_8003C990 | 8003C990 | 0x10 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | func_8003C9A0 | 8003C9A0 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_25B30 tu_43DD0 tu_D260
+no | func_8003C9AC | 8003C9AC | 0xC | - | - | - | - | - | 0 | - | - | 2: tu_25B30 tu_D260
+no | func_8003C9B8 | 8003C9B8 | 0xC | - | - | - | - | - | 0 | - | - | 2: tu_146D0 tu_3D640
+no | func_8003C9C4 | 8003C9C4 | 0xC | - | - | - | - | - | 0 | - | - | 2: tu_146D0 tu_3D640
+open ro:- da:- | func_8003C9D0 | 8003C9D0 | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | func_8003C9D8 | 8003C9D8 | 0x8 | - | - | - | - | - | 0 | - | - | -

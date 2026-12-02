@@ -1,0 +1,21 @@
+# src/seg2/tu_BCAA0  us rom BCAA0-BCF98  vram 800F46C0-800F4BB8  19 functions
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_800F46C0 | 800F46C0 | 0x1C | - | - | tu_BA380:1 | - | tu_D730 | 0 | - | - | 1: tu_B8300
+no | func_800F46DC | 800F46DC | 0x34 | - | - | tu_8F080:1 | - | tu_4BF70 tu_B3770 | 0 | - | - | -
+open ro:- da:- | func_800F4710 | 800F4710 | 0x3C | - | - | tu_8F080:1 | - | _op_vnew | 0 | - | - | -
+no | func_800F474C | 800F474C | 0x68 | - | - | tu_BA380:1 | - | _op_vdel tu_B3770 | 0 | - | - | -
+no | func_800F47B4 | 800F47B4 | 0x18 | - | - | tu_BA380:1 | - | - | 0 | - | - | -
+no | func_800F47CC | 800F47CC | 0x88 | - | - | tu_8BA90:1 tu_90C10:1 | - | tu_BCFA0 | 0 | -; shared 1 | - | -
+no | func_800F4854 | 800F4854 | 0x2C | - | - | tu_C2F00:1 tu_CA860:3 | - | - | 0 | - | - | -
+open ro:- da:- | func_800F4880 | 800F4880 | 0x4C | - | - | tu_A2C70:2 tu_BA380:1 | - | - | 0 | - | - | -
+no | func_800F48CC | 800F48CC | 0x50 | - | - | tu_A2C70:1 tu_BA380:1 | - | - | 0 | - | - | -
+no | func_800F491C | 800F491C | 0x38 | - | - | - | - | _op_vnew | 0 | - | - | -
+no | func_800F4954 | 800F4954 | 0x68 | - | - | - | - | _op_vdel _op_vnew | 0 | - | - | -
+no | func_800F49BC | 800F49BC | 0x1C | - | - | tu_8E850:1 | - | tu_D730 | 0 | - | - | -
+no | func_800F49D8 | 800F49D8 | 0x1C | - | - | tu_8E850:1 | - | tu_D730 | 0 | - | - | -
+no | func_800F49F4 | 800F49F4 | 0x1C | - | - | tu_8E850:1 | - | tu_D730 | 0 | - | - | -
+open ro:- da:- | func_800F4A10 | 800F4A10 | 0x7C | - | - | tu_8E850:1 | - | tu_D730 | 0 | - | - | -
+no | func_800F4A8C | 800F4A8C | 0x38 | - | - | tu_BCFA0:1 | - | _op_vdel | 0 | - | - | -
+no | func_800F4AC4 | 800F4AC4 | 0x8 | - | - | tu_BCFA0:1 | - | - | 0 | - | - | -
+no | func_800F4ACC | 800F4ACC | 0x24 | - | - | tu_BCFA0:1 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
+open ro:- da:- | func_800F4AF0 | 800F4AF0 | 0xC8 | - | - | tu_BCFA0:1 | - | - | 0 | - | - | -

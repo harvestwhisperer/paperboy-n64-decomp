@@ -1,0 +1,12 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
+80021380	func_80021380	412					2	1		start
+8002151C	func_8002151C	12	0	0	shared D_800019E0	shared D_80070B10	0	1		no
+80021528	func_80021528	20	0	0	shared D_800019E0	shared D_80070B10	0	0		no
+8002153C	func_8002153C	160	0	0	shared D_800019E0	shared D_80070B10	2	0		no
+800215DC	func_800215DC	164	0	0	shared D_800019E0	shared D_80070B10	0	0		no
+80021680	func_80021680	64	1	1	shared D_800019E0	shared D_80070B10	0	0		ro-no
+800216C0	func_800216C0	328	1	1	shared D_800019E0	shared D_80070B10	3	0		ro-no
+80021808	func_80021808	164	0	0	shared D_800019E0	shared D_80070B10	1	1		no
+800218AC	func_800218AC	68	0	0	-	-	0	0		no
+800218F0	func_800218F0	20	1	1	-	-	0	0		open
+80021904	func_80021904		0	0	-	-	0	0		no

@@ -1,0 +1,7 @@
+# src/seg2/tu_D5D00  us rom D5D00-D5D6C  vram 8010D920-8010D98C  3 functions
+# rodata: 1 labels 800BB5E0-800BB620
+# table D_800BB5E0 (tu_D5D00, 6 ptrs): func_8010D984  + elsewhere tu_D0710:5
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_8010D920 | 8010D920 | 0x24 | - | - | - | - | tu_D0710 | 1 | - | - | -
+no | func_8010D944 | 8010D944 | 0x40 | - | - | tu_D5370:1 | - | tu_D0710 | 1 | - | - | -
+no | func_8010D984 | 8010D984 | 0x8 | - | - | tbl:D_800BB5E0 | - | - | 0 | - | - | -

@@ -1,8 +1,8 @@
-us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
-800F1C40	func_800F1C40	312					0	0	start
-800F1D78	func_800F1D78	164	0	0	-	-	0	0	no
-800F1E1C	func_800F1E1C	132	0	0	-	-	0	0	no
-800F1EA0	func_800F1EA0	172	1	1	-	-	0	0	open
-800F1F4C	func_800F1F4C	8	0	0	-	-	0	0	no
-800F1F54	func_800F1F54	44	0	0	-	-	0	0	no
-800F1F80	func_800F1F80		1	1	-	-	0	0	open
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
+800F1C40	func_800F1C40	312					0	0		start
+800F1D78	func_800F1D78	164	0	0	-	-	0	0		no
+800F1E1C	func_800F1E1C	132	0	0	-	-	0	0		no
+800F1EA0	func_800F1EA0	172	1	1	-	-	0	0		open
+800F1F4C	func_800F1F4C	8	0	0	-	-	0	0		no
+800F1F54	func_800F1F54	44	0	0	-	-	0	0		no
+800F1F80	func_800F1F80		1	1	-	-	0	0		open

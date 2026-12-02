@@ -89,16 +89,44 @@ function can start.
 ## Game-code TUs
 
 Every junk pad in `.text` is an object boundary (inside an object, functions are contiguous), so
-`tools/tu_split.py` cuts game code at every pad: 258 TUs (main 93, seg2 138, seg3 27), the same
-cuts in `us` and `pal`, named `src/<seg>/tu_<us .text rom>` (the original file names are unknown;
-the segment folders are navigation only). An object that ends exactly on a 0x10 boundary leaves no
-pad, so some TUs still hold several objects (status `coarse`). `tools/tu_scan.py` lists, per TU,
-the function starts where a cut is possible: 0x10-aligned in both versions and agreeing with
-`.rodata`/`.data` order (`research/tu/scan/`; 245 starts have section evidence on both sides, 499
-none). Those need a semantic review.
+`tools/tu_split.py` first cut game code at every pad: 258 TUs. An object that ends exactly on a
+0x10 boundary leaves no pad, so a review pass looked for the rest (`research/tu/review/`): 50 more
+cuts, 308 game TUs (main 116, seg2 159, seg3 33; category `game`), the same in `us` and `pal`, named
+`src/<seg>/tu_<us .text rom>` (the original file names are unknown; the segment folders are
+navigation only). 296 are `split`; 12 are `candidate`, with the unresolved cut in their notes.
+
+A cut without a pad needs positive evidence (`tools/tu_scan.py`, `tools/tu_evidence.py`):
+
+- **Junk in `.rodata`/`.data`** (`tools/sect_junk.py`, below): it places a boundary in the section
+  pieces; when one function start alone fits it (`.rodata` used before the cut lies below the
+  junk, after it above), the junk places the `.text` cut too (verdict `junk`; 13 cuts).
+- **Section order** (`open+`): both sides use their own `.rodata`/`.data`, disjoint and in order.
+- **Semantics**, needed with `open+`: separate classes (vtables, ctor/dtor pairs), private
+  `.data`/`.bss` clusters, call graph (a static-looking helper stays with its callers), subsystem.
+
+Patterns the review found:
+
+- A class's vtable ends its object's `.rodata`, followed by junk; the class's out-of-line copies of
+  inline functions (tiny accessors, the inline virtual destructor) end its `.text`, often identical
+  to copies in other TUs.
+- A singleton's destructor/constructor pair is the last real code of its object.
+- A module's heap-id word (set to -1, one-line setter) sits alone in a 0x10 `.data` slot; chunk-file
+  loaders (`.adb`, `.gdb`, `.sdb`, `.mab`, ...) are one per object.
 
 The static-constructor functions (below) are no help: SN does not put them at the end of their
 object (half are followed by a misaligned function).
+
+## Junk in `.rodata` and `.data`
+
+The linker pads each object's `.rodata` and `.data` to 0x10 with junk like `.text` (stale code
+pointers, source text such as `"ere open"`, `"ocated;\r"`, `"Spli"`), so junk ends an object.
+`tools/sect_junk.py` finds the junk that differs between `us` and `pal` and is not a relocation, in
+the last 0x10 block of a label that ends on a 0x10 boundary (`research/tu/sect_junk.tsv`): 168
+boundaries. 163 coincide with a piece boundary of `tools/tu_owner.py`'s assignment (an independent
+check of it); 5 lie inside a piece and are recorded as candidates. Alignment inside one object never
+pads 12 bytes before a string or word. Junk equal in both versions, or swallowed by a splat label
+(several vtable labels run 8 bytes into the junk after them), is not found. A real version
+difference in data (`D_80127B48`, 110 → 112) is excluded by hand.
 
 ## Sections per TU
 
@@ -107,9 +135,11 @@ Each segment's `.rodata`, `.data` and `.bss` are in object order, like `.text`.
 order that changes TU only at a 16-aligned address, `research/tu/owners.tsv`), and
 `tools/sect_split.py` writes one piece per TU into every config.
 
-- `.rodata` is file-local: of 2752 referenced labels, 2737 are used by their owner alone. The 15
+- Pieces per version: `.rodata` 300, `.data` 145, `.bss` 35.
+- `.rodata` is file-local: of 2755 referenced labels, 2737 are used by their owner alone. The 18
   used from another TU are vtables that a constructor elsewhere stores (`D_80003278`, three in
-  seg2, ...), libultra tables shared by two objects (`__osRcpImTable`-like `D_80005980`, cosf/sinf),
+  seg2, ...), tables shared by related classes in neighbouring TUs (`D_800037A8`, ...), libultra
+  tables shared by two objects (`__osRcpImTable`-like `D_80005980`, cosf/sinf), the linker lists,
   and the load addresses of seg2 (`D_800B1700`, = the end of main's `.bss`) and seg3
   (`D_80129690`).
 - libgcc's `.rodata` (three copies of a 256-byte table, 0x80005680) precedes libultra's, though

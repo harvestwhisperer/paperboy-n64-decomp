@@ -1,0 +1,19 @@
+# src/main/tu_42D90  us rom 42D90-43650  vram 80042190-80042A50  15 functions
+# rodata: 1 labels 80004630-80004660
+# table D_80004630 (tu_42D90, 5 ptrs): func_800422A4 func_800425A8 func_80042444 func_800429B4  + elsewhere tu_3A950:1
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_80042190 | 80042190 | 0x114 | - | func_800425A8 func_80042804 | - | - | - | 0 | - | - | -
+no | func_800422A4 | 800422A4 | 0x1A0 | - | - | tbl:D_80004630 | - | - | 0 | - | - | -
+no | func_80042444 | 80042444 | 0x164 | - | - | tbl:D_80004630 | - | - | 0 | - | - | -
+no | func_800425A8 | 800425A8 | 0xD4 | - | - | tbl:D_80004630 | func_80042190 | - | 0 | - | - | -
+no | func_8004267C | 8004267C | 0x110 | - | - | - | - | - | 0 | - | - | -
+no | func_8004278C | 8004278C | 0x58 | - | - | tu_41CE0:1 | - | - | 0 | - | - | -
+no | func_800427E4 | 800427E4 | 0x20 | - | - | - | - | - | 0 | - | - | -
+no | func_80042804 | 80042804 | 0x10C | - | - | tu_41CE0:1 | func_80042190 | - | 0 | - | - | -
+open ro:- da:- | func_80042910 | 80042910 | 0x4C | - | func_800429B4 | - | - | libc | 0 | - | - | -
+no | func_8004295C | 8004295C | 0x28 | - | - | - | - | - | 0 | - | - | -
+no | func_80042984 | 80042984 | 0x30 | - | func_80042A04 | - | - | libc | 0 | - | - | -
+no | func_800429B4 | 800429B4 | 0x50 | - | - | tbl:D_80004630 | func_80042910 | tu_4BF70 | 1 | - | - | -
+no | func_80042A04 | 80042A04 | 0x34 | - | - | - | func_80042984 | - | 1 | - | - | -
+no | func_80042A38 | 80042A38 | 0xC | - | - | - | - | - | 0 | - | - | 11: tu_108960 tu_10A650 tu_10B520 tu_18120 tu_29290 tu_38440
+no | func_80042A44 | 80042A44 | 0xC | - | - | - | - | - | 0 | - | - | 17: player tu_10FA40 tu_16970 tu_17440 tu_21B40 tu_27750

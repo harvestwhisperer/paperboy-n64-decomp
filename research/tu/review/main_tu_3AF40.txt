@@ -1,0 +1,13 @@
+# src/main/tu_3AF40  us rom 3AF40-3B128  vram 8003A340-8003A528  8 functions
+# rodata: 2 labels 800037A0-80003830
+# data: 1 labels 800740A0-800740B0
+# table D_800037A8 (tu_3AF40, 16 ptrs): func_8003A4B4 func_8003A34C func_8003A398 func_8003A354  + elsewhere tu_16970:11 tu_29B80:1
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_8003A340 | 8003A340 | 0xC | - | - | tu_7FE0:1 | - | - | 0 | D_800740A0 | - | -
+no | func_8003A34C | 8003A34C | 0x8 | - | - | tbl:D_800037A8 | - | - | 0 | - | - | -
+no | func_8003A354 | 8003A354 | 0x44 | - | func_8003A4B4 | tbl:D_800037A8 | - | _op_vdel tu_313F0 | 0 | - | - | -
+no | func_8003A398 | 8003A398 | 0x11C | - | - | tbl:D_800037A8 | - | _op_vnew tu_313F0 tu_4BF70 | 1 | D_800740A0 | - | -
+no | func_8003A4B4 | 8003A4B4 | 0x54 | - | - | tbl:D_800037A8 | func_8003A354 | tu_16970 tu_313F0 | 1 | - | - | -
+no | func_8003A508 | 8003A508 | 0x10 | - | - | - | - | - | 0 | D_800740A0 | - | -
+no | func_8003A518 | 8003A518 | 0x8 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | func_8003A520 | 8003A520 | 0x8 | - | - | - | - | - | 0 | - | - | -

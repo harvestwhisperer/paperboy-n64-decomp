@@ -1,0 +1,34 @@
+# src/seg3/tu_F5430  us rom F5430-F5C78  vram 8012D100-8012D948  22 functions
+# rodata: 6 labels 80129690-80129730
+# table D_801296E8 (tu_F5430, 7 ptrs): func_8012D5B8 func_8012D59C func_8012D564 func_8012D52C func_8012D4F4 func_8012D4BC func_8012D4B4
+# table D_80129AF0 (tu_F9800, 9 ptrs): func_8012D564 func_8012D52C func_8012D4F4 func_8012D4BC  + elsewhere tu_109C0:2 tu_F9800:3
+# table D_80129B60 (tu_F9800, 9 ptrs): func_8012D564 func_8012D52C func_8012D4F4 func_8012D4BC  + elsewhere tu_F9800:5
+# table D_80129BC8 (tu_FA220, 7 ptrs): func_8012D4F4  + elsewhere tu_FA220:6
+# table D_80129C10 (tu_FA860, 7 ptrs): func_8012D564 func_8012D52C func_8012D4F4 func_8012D4BC  + elsewhere tu_FA860:3
+# table D_80129C98 (tu_FAC90, 7 ptrs): func_8012D4F4  + elsewhere tu_FAC90:6
+# table D_80129D10 (tu_FB4B0, 9 ptrs): func_8012D564 func_8012D52C func_8012D4F4 func_8012D4BC  + elsewhere tu_F9800:2 tu_FB4B0:3
+# table D_80129D60 (tu_FB9B0, 7 ptrs): func_8012D564 func_8012D52C func_8012D4F4 func_8012D4BC  + elsewhere tu_FB9B0:3
+# table D_80129DA0 (tu_FBD10, 7 ptrs): func_8012D564 func_8012D52C func_8012D4BC  + elsewhere tu_FBD10:4
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_8012D100 | 8012D100 | 0x1A4 | - | - | tu_FA220:1 tu_FAC90:1 tu_FB9B0:1 tu_FBD10:1 | - | libc tu_F5C80 | 4: : unable to find model || : unable to find bsp model | - | - | -
+no | func_8012D2A4 | 8012D2A4 | 0x124 | - | - | tu_FA220:2 | - | tu_ECC20 | 1 | - | - | -
+no | func_8012D3C8 | 8012D3C8 | 0xEC | - | - | tu_FA220:2 tu_FAC90:2 | - | tu_ECC20 | 0 | - | - | -
+no | func_8012D4B4 | 8012D4B4 | 0x8 | - | - | tbl:D_801296E8 | - | - | 0 | - | - | -
+no | func_8012D4BC | 8012D4BC | 0x38 | - | - | tbl:D_801296E8 tbl:D_80129AF0 tbl:D_80129B60 tbl:D_80129C10 tbl:D_80129D10 tbl:D_80129D60 tbl:D_80129DA0 | - | - | 0 | - | - | -
+no | func_8012D4F4 | 8012D4F4 | 0x38 | - | - | tbl:D_801296E8 tbl:D_80129AF0 tbl:D_80129B60 tbl:D_80129BC8 tbl:D_80129C10 tbl:D_80129C98 tbl:D_80129D10 tbl:D_80129D60 | - | - | 0 | - | - | -
+no | func_8012D52C | 8012D52C | 0x38 | - | - | tbl:D_801296E8 tbl:D_80129AF0 tbl:D_80129B60 tbl:D_80129C10 tbl:D_80129D10 tbl:D_80129D60 tbl:D_80129DA0 | - | - | 0 | - | - | 1: tu_F5430
+no | func_8012D564 | 8012D564 | 0x38 | - | - | tbl:D_801296E8 tbl:D_80129AF0 tbl:D_80129B60 tbl:D_80129C10 tbl:D_80129D10 tbl:D_80129D60 tbl:D_80129DA0 | - | - | 0 | - | - | 1: tu_F5430
+no | func_8012D59C | 8012D59C | 0x8 | - | - | tbl:D_801296E8 | - | - | 0 | - | - | -
+no | func_8012D5A4 | 8012D5A4 | 0x14 | - | func_8012D5E8 | tu_F9800:1 tu_FA220:1 tu_FA860:1 tu_FAC90:2 tu_FB4B0:1 tu_FB9B0:1 tu_FBD10:1 | - | - | 0 | - | - | -
+no | func_8012D5B8 | 8012D5B8 | 0x30 | - | - | tbl:D_801296E8 tu_F9800:1 tu_FA220:1 tu_FA860:1 tu_FAC90:1 tu_FB9B0:1 tu_FBD10:1 | - | tu_4BF70 | 1 | - | - | -
+no | func_8012D5E8 | 8012D5E8 | 0x34 | - | - | tu_F9800:1 tu_FA220:1 tu_FA860:1 tu_FB9B0:1 tu_FBD10:1 | func_8012D5A4 | - | 1 | - | - | -
+no | func_8012D61C | 8012D61C | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | func_8012D624 | 8012D624 | 0xC | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | func_8012D630 | 8012D630 | 0xD0 | - | - | tu_F5C80:2 | - | - | 0 | - | - | -
+open ro:- da:- | func_8012D700 | 8012D700 | 0x50 | - | - | tu_F5C80:2 | - | - | 0 | - | - | 2: tu_F5430
+open ro:- da:- | func_8012D750 | 8012D750 | 0x50 | - | - | tu_F5C80:2 | - | - | 0 | - | - | 2: tu_F5430
+open ro:- da:- | func_8012D7A0 | 8012D7A0 | 0xA8 | - | - | tu_F5C80:2 | - | - | 0 | - | - | -
+no | func_8012D848 | 8012D848 | 0x90 | - | - | tu_F5C80:2 | - | - | 0 | - | - | -
+no | func_8012D8D8 | 8012D8D8 | 0x50 | - | - | tu_F5C80:2 | - | - | 0 | - | - | 2: tu_F5430
+no | func_8012D928 | 8012D928 | 0xC | - | - | tu_F5C80:1 | - | - | 0 | - | - | 1: tu_D0710
+no | func_8012D934 | 8012D934 | 0x14 | - | - | tu_F5C80:1 | - | - | 0 | - | - | 3: tu_21F80 tu_4DF80 tu_9D0B0

@@ -1,6 +1,6 @@
-us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
-80107DC0	func_80107DC0	36					1	0	start
-80107DE4	func_80107DE4	52	0	0	shared D_800BAA70	-	1	0	no
-80107E18	func_80107E18	28	0	0	-	-	0	0	no
-80107E34	func_80107E34	28	0	0	-	-	0	0	no
-80107E50	func_80107E50		1	1	-	-	0	0	open
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
+80107DC0	func_80107DC0	36					1	0		start
+80107DE4	func_80107DE4	52	0	0	shared D_800BAA70	-	1	0		no
+80107E18	func_80107E18	28	0	0	-	-	0	0		no
+80107E34	func_80107E34	28	0	0	-	-	0	0		no
+80107E50	func_80107E50		1	1	-	-	0	0		open

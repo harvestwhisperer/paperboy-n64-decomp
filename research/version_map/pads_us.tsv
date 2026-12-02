@@ -52,9 +52,9 @@ main	800598D8	5A4D8	0x0	800598D8	split alSynDelete after a return
 main	800598D8	5A4D8	0x8	800598E0	
 main	80059974	5A574	0x0	80059974	split alSynAllocFX after a return
 main	80059974	5A574	0xc	80059980	
-main	80059AA4	5A6A4	0x0	80059AA4	split func_80059A80 after a return
+main	80059AA4	5A6A4	0x0	80059AA4	split osInvalICache after a return
 main	80059AA4	5A6A4	0xc	80059AB0	
-main	80059B24	5A724	0x0	80059B24	split func_80059B00 after a return
+main	80059B24	5A724	0x0	80059B24	split osWritebackDCache after a return
 main	80059B24	5A724	0xc	80059B30	
 main	80059B58	5A758	0x0	80059B58	split osWritebackDCacheAll after a return
 main	80059B58	5A758	0x8	80059B60	
@@ -84,8 +84,6 @@ main	8005C3F4	5CFF4	0x0	8005C3F4	split osCreateMesgQueue after a return
 main	8005C3F4	5CFF4	0xc	8005C400	
 main	8005C534	5D134	0x0	8005C534	split osJamMesg after a return
 main	8005C534	5D134	0xc	8005C540	
-main	8005CACC	5D6CC	0x0	8005CACC	joined send_mesg to __osException (a branch crosses)
-main	8005CB88	5D788	0x0	8005CB88	joined handle_CpU to __osException (a branch crosses)
 main	8005CFD4	5DBD4	0x0	8005CFD4	split osRecvMesg after a return
 main	8005CFD4	5DBD4	0xc	8005CFE0	
 main	8005D1BC	5DDBC	0x0	8005D1BC	split osSetEventMesg after a return

@@ -1,0 +1,4 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
+8003C9E0	func_8003C9E0	48					1	0		start
+8003CA10	func_8003CA10	24	1	1	shared D_80003C80	-	1	0		ro-no
+8003CA28	func_8003CA28		0	0	-	-	0	0		no

@@ -1,0 +1,26 @@
+# src/seg2/tu_E1460  us rom E1460-E16D0  vram 80119080-801192F0  19 functions
+# rodata: 1 labels 800BC6D0-800BC740
+# table D_800BC6D0 (tu_E1460, 12 ptrs): func_801191D4 func_80119138 func_80119100 func_80119214 func_801191F0 func_801192E8 func_801192E0 func_801190F4 func_801190EC func_801190B4 func_80119080  + elsewhere tu_DBDA0:1
+# table D_800BC740 (tu_E16D0, 13 ptrs): func_801192E8 func_801192E0  + elsewhere tu_DBDA0:1 tu_E16D0:9 tu_EA5D0:1
+# table D_800BC960 (tu_E3240, 12 ptrs): func_801192E8 func_801192E0  + elsewhere tu_DBDA0:1 tu_E3240:9
+# table D_800BC9F0 (tu_E4F80, 12 ptrs): func_801192E8 func_801192E0  + elsewhere tu_DBDA0:1 tu_E4F80:9
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_80119080 | 80119080 | 0x34 | - | - | tbl:D_800BC6D0 tu_E16D0:1 tu_E1CC0:1 tu_E2430:1 tu_E27E0:1 tu_E3240:1 tu_E4F80:1 tu_E50C0:1 | - | tu_E1810 | 0 | -; shared 1 | - | -
+no | func_801190B4 | 801190B4 | 0x38 | - | - | tbl:D_800BC6D0 tu_E16D0:1 tu_E1CC0:1 tu_E2430:1 tu_E27E0:1 tu_E3240:1 tu_E4F80:1 tu_E50C0:1 | - | - | 0 | - | - | -
+no | func_801190EC | 801190EC | 0x8 | - | - | tbl:D_800BC6D0 tu_E16D0:1 tu_E1CC0:1 tu_E2430:1 tu_E27E0:1 tu_E3240:1 tu_E4F80:1 tu_E50C0:1 | - | - | 0 | - | - | -
+no | func_801190F4 | 801190F4 | 0xC | - | - | tbl:D_800BC6D0 tu_E16D0:1 tu_E1CC0:1 tu_E2430:1 tu_E27E0:1 tu_E3240:1 tu_E4F80:1 tu_E50C0:1 | - | - | 0 | - | - | -
+open ro:- da:- | func_80119100 | 80119100 | 0x38 | - | - | tbl:D_800BC6D0 tu_E16D0:1 tu_E1CC0:1 tu_E2430:1 tu_E27E0:1 tu_E3240:1 tu_E4F80:1 tu_E50C0:1 | - | - | 0 | - | - | -
+no | func_80119138 | 80119138 | 0x9C | - | - | tbl:D_800BC6D0 tu_E16D0:1 tu_E1CC0:1 tu_E3240:1 tu_E4F80:1 | - | tu_E1810 | 0 | -; shared 1 | - | -
+no | func_801191D4 | 801191D4 | 0x1C | - | - | tbl:D_800BC6D0 tu_E16D0:1 tu_E1CC0:1 tu_E2430:1 tu_E27E0:1 tu_E3240:1 tu_E4F80:1 tu_E50C0:1 | - | tu_DBDA0 | 0 | - | - | 1: tu_DE960
+open ro:- da:- | func_801191F0 | 801191F0 | 0x24 | - | - | tbl:D_800BC6D0 tu_E16D0:1 tu_E1CC0:1 tu_E2430:1 tu_E27E0:1 tu_E3240:1 tu_E4F80:1 tu_E50C0:1 | - | tu_DBDA0 | 0 | - | - | -
+no | func_80119214 | 80119214 | 0x24 | - | - | tbl:D_800BC6D0 tu_E16D0:1 tu_E1CC0:1 tu_E2430:1 tu_E27E0:1 tu_E3240:1 tu_E4F80:1 tu_E50C0:1 | - | tu_DBDA0 | 1 | - | - | -
+no | func_80119238 | 80119238 | 0x48 | - | - | tu_E16D0:1 tu_E1CC0:1 tu_E2430:1 tu_E27E0:1 tu_E3240:1 tu_E4F80:1 tu_E50C0:1 | - | tu_DBDA0 | 1 | - | - | -
+open ro:- da:- | func_80119280 | 80119280 | 0xC | - | - | - | - | - | 0 | - | - | -
+no | func_8011928C | 8011928C | 0x1C | - | - | - | - | - | 0 | - | - | -
+no | func_801192A8 | 801192A8 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_10B520 tu_17880 tu_25690 tu_43DD0 tu_96380
+no | func_801192B4 | 801192B4 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_11570 tu_18120 tu_23450 tu_3DE40 tu_94AA0
+open ro:- da:- | func_801192C0 | 801192C0 | 0xC | - | - | - | - | - | 0 | - | - | 19: tu_108960 tu_10B520 tu_16970 tu_17440 tu_25B30 tu_27750
+no | func_801192CC | 801192CC | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | func_801192D4 | 801192D4 | 0xC | - | - | - | - | - | 0 | - | - | 17: player tu_108960 tu_10B520 tu_16970 tu_17440 tu_17910
+open ro:- da:- | func_801192E0 | 801192E0 | 0x8 | - | - | tbl:D_800BC6D0 tbl:D_800BC740 tbl:D_800BC960 tbl:D_800BC9F0 | - | - | 0 | - | - | -
+no | func_801192E8 | 801192E8 | 0x8 | - | - | tbl:D_800BC6D0 tbl:D_800BC740 tbl:D_800BC960 tbl:D_800BC9F0 | - | - | 0 | - | - | -

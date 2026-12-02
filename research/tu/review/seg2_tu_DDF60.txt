@@ -1,0 +1,15 @@
+# src/seg2/tu_DDF60  us rom DDF60-DE2B0  vram 80115B80-80115ED0  11 functions
+# rodata: 1 labels 800BC3F0-800BC410
+# table D_800BC3F0 (tu_DDF60, 3 ptrs): func_80115BB0  + elsewhere tu_25690:2
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_80115B80 | 80115B80 | 0x30 | - | - | tu_BFF50:1 tu_D04A0:1 tu_DBE20:1 | - | - | 0 | - | - | -
+open ro:- da:- | func_80115BB0 | 80115BB0 | 0x2C | - | - | tbl:D_800BC3F0 | - | tu_25690 | 1 | -; shared 1 | - | -
+no | func_80115BDC | 80115BDC | 0x44 | - | - | tu_86D20:1 | - | tu_25690 | 1 | -; shared 1 | - | -
+open ro:- da:- | func_80115C20 | 80115C20 | 0x78 | - | - | tu_BA380:1 | - | tu_4BF70 tu_E0080 | 0 | - | - | -
+no | func_80115C98 | 80115C98 | 0x78 | - | - | tu_BA380:1 | - | tu_4BF70 tu_DE8C0 | 0 | - | - | -
+open ro:- da:- | func_80115D10 | 80115D10 | 0x78 | - | - | tu_BA380:1 | - | tu_4BF70 tu_DDCC0 | 0 | - | - | -
+no | func_80115D88 | 80115D88 | 0x78 | - | - | tu_A2C70:15 tu_BA380:7 | - | tu_4BF70 tu_DE2B0 | 0 | - | - | -
+open ro:- da:- | func_80115E00 | 80115E00 | 0x78 | - | - | tu_BA380:4 tu_DBE20:1 | - | tu_4BF70 tu_DE740 | 0 | - | - | -
+no | func_80115E78 | 80115E78 | 0xC | - | - | tu_86D20:1 | - | - | 0 | - | - | -
+no | func_80115E84 | 80115E84 | 0x3C | - | - | tu_86D20:1 | - | - | 0 | -; shared 1 | - | -
+open ro:- da:- | func_80115EC0 | 80115EC0 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -

@@ -1,0 +1,11 @@
+# src/main/tu_4D0D0  us rom 4D0D0-4D364  vram 8004C4D0-8004C764  9 functions
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_8004C4D0 | 8004C4D0 | 0x2C | - | - | tu_4ECE0:1 | - | tu_4CD90 | 0 | - | - | -
+no | func_8004C4FC | 8004C4FC | 0x34 | - | - | tu_4ECE0:1 | - | tu_4CD90 | 0 | - | - | -
+open ro:- da:- | func_8004C530 | 8004C530 | 0x60 | - | - | tu_4D370:1 | - | tu_4CD90 | 0 | - | - | -
+open ro:- da:- | func_8004C590 | 8004C590 | 0x88 | - | - | tu_4E9C0:1 | - | tu_4CD90 | 0 | - | - | -
+no | func_8004C618 | 8004C618 | 0x64 | - | - | tu_4D370:1 | - | tu_4BF70 tu_4CD90 | 0 | - | - | -
+no | func_8004C67C | 8004C67C | 0x98 | - | - | tu_4D370:1 | - | tu_4CD90 | 0 | - | - | -
+no | func_8004C714 | 8004C714 | 0xC | - | - | tu_4D370:1 | - | - | 0 | - | - | 5: tu_462D0 tu_4C060 tu_4E3C0 tu_4E790 tu_885D0
+open ro:- da:- | func_8004C720 | 8004C720 | 0x2C | - | - | tu_4D370:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
+no | func_8004C74C | 8004C74C | 0x18 | - | - | tu_4D370:1 | - | - | 0 | -; shared 1 | - | -

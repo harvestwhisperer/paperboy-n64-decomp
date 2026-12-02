@@ -1,6 +1,6 @@
-us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
-8004B370	func_8004B370	32					0	0	start
-8004B390	func_8004B390	44	1	1	-	-	0	2	open
-8004B3BC	func_8004B3BC	52	0	0	-	shared D_80076B00	0	2	no
-8004B3F0	func_8004B3F0	36	1	1	-	shared D_80076B00	0	0	ro-no
-8004B414	func_8004B414		0	0	-	shared D_80076B00	0	2	no
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
+8004B370	func_8004B370	32					0	0		start
+8004B390	func_8004B390	44	1	1	-	-	0	2		open
+8004B3BC	func_8004B3BC	52	0	0	-	shared D_80076B00	0	2		no
+8004B3F0	func_8004B3F0	36	1	1	-	shared D_80076B00	0	0		ro-no
+8004B414	func_8004B414		0	0	-	shared D_80076B00	0	2		no

@@ -1,0 +1,8 @@
+# src/main/tu_11890  us rom 11890-11B38  vram 80010C90-80010F38  5 functions
+# rodata: 3 labels 80000EB0-80000EE0
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_80010C90 | 80010C90 | 0x1E4 | - | - | tu_11B40:1 | - | tu_46B40 | 2 | - | - | -
+no | func_80010E74 | 80010E74 | 0x1C | - | - | tu_11B40:1 tu_90C10:1 tu_C2F00:1 | - | - | 0 | - | - | -
+ro-no ro:align da:- | func_80010E90 | 80010E90 | 0x1C | - | - | tu_11B40:2 tu_1F7F0:2 tu_8FDA0:1 tu_90C10:1 tu_C2F00:1 | - | - | 0 | - | - | -
+no | func_80010EAC | 80010EAC | 0x44 | - | - | tu_1F7F0:2 | - | - | 0 | - | - | -
+ro-no ro:align da:- | func_80010EF0 | 80010EF0 | 0x48 | - | - | tu_11B40:1 | - | - | 1 | - | - | -

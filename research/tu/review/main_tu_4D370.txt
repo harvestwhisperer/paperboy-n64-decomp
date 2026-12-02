@@ -1,0 +1,23 @@
+# src/main/tu_4D370  us rom 4D370-4DF7C  vram 8004C770-8004D37C  20 functions
+# rodata: 2 labels 800054D0-800054F0
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_8004C770 | 8004C770 | 0x148 | - | - | tu_4C060:1 | - | _op_vdel tu_4C630 tu_4D0D0 tu_4E3C0 tu_4E790 | 0 | -; shared 1 | - | -
+no | func_8004C8B8 | 8004C8B8 | 0x1EC | - | - | tu_4DF80:1 | func_8004CDC0 | tu_4C630 | 0 | - | - | -
+no | func_8004CAA4 | 8004CAA4 | 0x188 | - | func_8004CF78 | - | - | libc tu_E2C0 | 2 | -; shared 1 | - | -
+no | func_8004CC2C | 8004CC2C | 0x64 | - | - | tu_4C060:1 | - | tu_4C630 | 0 | - | - | -
+open ro:- da:- | func_8004CC90 | 8004CC90 | 0x64 | - | - | tu_4C060:1 | - | tu_4C630 | 0 | - | - | -
+no | func_8004CCF4 | 8004CCF4 | 0xCC | - | - | tu_4DF80:1 | - | tu_4C630 | 0 | - | - | -
+open ro:- da:- | func_8004CDC0 | 8004CDC0 | 0xA0 | - | func_8004C8B8 | tu_4DF80:1 | - | tu_4C630 | 0 | - | - | -
+open ro:- da:- | func_8004CE60 | 8004CE60 | 0x74 | - | - | tu_4C060:1 tu_9FDA0:1 tu_FF430:4 | - | tu_4C630 | 0 | - | - | -
+no | func_8004CED4 | 8004CED4 | 0x20 | - | - | tu_4C060:1 | - | tu_4E790 | 0 | - | - | -
+no | func_8004CEF4 | 8004CEF4 | 0x84 | - | - | tu_86D20:1 tu_967F0:1 tu_9FDA0:1 | - | tu_4C630 | 0 | - | - | -
+no | func_8004CF78 | 8004CF78 | 0x70 | - | - | tu_4C060:1 | func_8004CAA4 | tu_4C630 | 0 | - | - | -
+no | func_8004CFE8 | 8004CFE8 | 0x6C | - | - | - | - | tu_4C630 | 0 | - | - | -
+no | func_8004D054 | 8004D054 | 0x64 | - | - | tu_4DF80:1 | - | tu_4C630 | 0 | - | - | -
+no | func_8004D0B8 | 8004D0B8 | 0x64 | - | - | tu_4DF80:1 | - | tu_4C630 | 0 | - | - | -
+no | func_8004D11C | 8004D11C | 0xA4 | - | - | - | - | tu_4C630 | 0 | - | - | -
+open ro:- da:- | func_8004D1C0 | 8004D1C0 | 0x6C | - | - | tu_4C060:1 | - | tu_4D0D0 | 0 | -; shared 1 | - | -
+no | func_8004D22C | 8004D22C | 0x20 | - | - | tu_4C060:1 | - | tu_4D0D0 | 0 | - | - | -
+no | func_8004D24C | 8004D24C | 0xD8 | - | - | tu_4C060:1 | - | _op_vnew tu_4BF70 tu_4C630 tu_4D0D0 tu_4E3C0 tu_4E790 | 0 | - | - | -
+no | func_8004D324 | 8004D324 | 0x2C | - | - | tu_4C060:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
+open ro:- da:- | func_8004D350 | 8004D350 | 0x2C | - | - | tu_4C060:1 | - | - | 0 | -; shared 1 | - | -

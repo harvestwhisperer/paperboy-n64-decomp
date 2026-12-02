@@ -1,0 +1,15 @@
+# src/main/tu_2A500  us rom 2A500-2A924  vram 80029900-80029D24  11 functions
+# rodata: 5 labels 800025C0-800027A0
+# table D_800025D0 (tu_2A500, 33 ptrs): func_80029900 func_80029BF8 func_80029B80 func_80029B58 func_80029BA4  + elsewhere tu_11570:27 tu_17440:1
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_80029900 | 80029900 | 0x1EC | - | - | tbl:D_800025D0 | func_80029AEC | sched viblack visetmode | 4 | -; shared 2 | - | -
+no | func_80029AEC | 80029AEC | 0x6C | - | func_80029900 func_80029B58 func_80029B80 | - | - | visetspecial | 0 | - | - | -
+no | func_80029B58 | 80029B58 | 0x28 | - | - | tbl:D_800025D0 | func_80029AEC | - | 0 | - | - | -
+ro-no ro:order da:- | func_80029B80 | 80029B80 | 0x24 | - | - | tbl:D_800025D0 | func_80029AEC | - | 0 | - | - | -
+no | func_80029BA4 | 80029BA4 | 0x54 | - | - | tbl:D_800025D0 | - | tu_318E0 | 0 | - | - | -
+no | func_80029BF8 | 80029BF8 | 0x60 | - | - | tbl:D_800025D0 tu_39890:1 tu_D730:2 | - | tu_11570 tu_17440 tu_2C9A0 tu_318E0 | 1 | - | - | -
+no | func_80029C58 | 80029C58 | 0x84 | - | - | tu_D730:2 | - | libc tu_11570 tu_2C9A0 tu_318E0 | 1 | - | - | -
+no | func_80029CDC | 80029CDC | 0x10 | - | - | - | - | - | 0 | - | - | -
+no | func_80029CEC | 80029CEC | 0x14 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | func_80029D00 | 80029D00 | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | func_80029D08 | 80029D08 | 0x1C | - | - | - | - | sched | 0 | - | - | -

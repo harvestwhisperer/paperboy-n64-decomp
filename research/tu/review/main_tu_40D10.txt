@@ -1,0 +1,17 @@
+# src/main/tu_40D10  us rom 40D10-41768  vram 80040110-80040B68  11 functions
+# rodata: 8 labels 80004320-80004450
+# data: 1 labels 80076160-80076170
+# table D_80004398 (tu_40D10, 22 ptrs): func_80040B4C func_80040AB4 func_80040110 func_80040A98 func_80040848 func_80040334 func_80040908  + elsewhere tu_16970:1 tu_43DD0:8 tu_49630:6
+# table D_8000542C (tu_4C060, 2 ptrs): func_80040848 func_80040334
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_80040110 | 80040110 | 0x224 | - | - | tbl:D_80004398 tu_4ACE0:1 tu_4B090:1 tu_4E9C0:1 tu_4ECE0:1 tu_4EE50:1 tu_8AB10:1 tu_8AC80:1 tu_8AF90:1 tu_8BA90:1 tu_8D9F0:1 tu_8E850:1 tu_8F080:1 tu_8F360:2 tu_8F7D0:1 tu_A80B0:3 | - | _op_vnew libc string tu_43DD0 tu_46B40 | 1 | - | - | -
+no | func_80040334 | 80040334 | 0x514 | - | - | tbl:D_80004398 tbl:D_8000542C tu_4ACE0:1 tu_4B090:1 tu_4E9C0:1 tu_4ECE0:1 tu_4EE50:1 tu_8AC80:1 tu_8AF90:1 tu_8BA90:1 tu_8D9F0:1 tu_8E850:1 tu_8F080:1 tu_8F360:2 tu_8F7D0:1 tu_A80B0:3 | func_80040910 func_800409C8 | tu_46B40 | 4 | - | - | -
+no | func_80040848 | 80040848 | 0xC0 | - | - | tbl:D_80004398 tbl:D_8000542C tu_8BA90:1 tu_8E850:1 | - | libc sprintf string tu_46B40 | 1 | D_80076160 | - | -
+no | func_80040908 | 80040908 | 0x8 | - | - | tbl:D_80004398 | - | - | 0 | - | - | -
+ro-no ro:order da:- | func_80040910 | 80040910 | 0xB8 | - | func_80040334 func_800409C8 | - | - | tu_46B40 | 0 | - | - | -
+no | func_800409C8 | 800409C8 | 0xD0 | - | func_80040334 | - | func_80040910 | - | 0 | - | - | -
+no | func_80040A98 | 80040A98 | 0x1C | - | - | tbl:D_80004398 | - | - | 1: .bin | - | - | -
+no | func_80040AB4 | 80040AB4 | 0x3C | - | - | tbl:D_80004398 tu_4ACE0:1 tu_4B090:1 tu_4E9C0:1 tu_4ECE0:1 tu_4EE50:1 tu_8AB10:1 tu_8AC80:1 tu_8AF90:1 tu_8BA90:1 tu_8D9F0:1 tu_8E850:1 tu_8F080:1 tu_8F360:2 tu_8F7D0:1 tu_A80B0:3 | - | tu_46B40 | 0 | - | - | -
+ro-no ro:align da:- | func_80040AF0 | 80040AF0 | 0x20 | - | func_80040B10 | - | - | tu_46B40 | 0 | - | - | -
+ro-no ro:align da:- | func_80040B10 | 80040B10 | 0x3C | - | - | tu_10A650:1 tu_10B520:1 tu_10FA40:1 tu_11B40:1 tu_17910:1 tu_21010:1 tu_21F80:1 tu_23450:1 tu_29290:1 tu_4ACE0:1 tu_4B090:1 tu_4E9C0:1 tu_4ECE0:1 tu_4EE50:1 tu_8AB10:1 tu_8AC80:1 tu_8AF90:1 tu_8BA90:1 tu_8D9F0:1 tu_8E850:1 tu_8F080:1 tu_8F360:2 tu_8F7D0:1 tu_A80B0:3 tu_E5AB0:1 tu_E7550:1 tu_E8FD0:1 tu_E9AE0:1 tu_ECC20:1 tu_F5C80:1 tu_FD0A0:1 | func_80040AF0 | tu_46B40 | 1 | - | - | -
+no | func_80040B4C | 80040B4C | 0x1C | - | - | tbl:D_80004398 | - | tu_46B40 | 0 | - | - | 19: tu_10A650 tu_10B520 tu_10FA40 tu_11B40 tu_17910 tu_21010

@@ -1,0 +1,41 @@
+# src/seg2/tu_B2220  us rom B2220-B31C4  vram 800E9E40-800EADE4  37 functions
+# rodata: 8 labels 800B8520-800B85A0
+# data: 2 labels 80128630-80128690
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_800E9E40 | 800E9E40 | 0x29C | - | - | tu_89500:1 | func_800EA24C func_800EA2D0 func_800EA33C func_800EA3D0 func_800EA440 func_800EA4AC func_800EA684 func_800EA6E0 func_800EA80C func_800EA884 | tu_97030 tu_CA860 | 1 | -; shared 2 | - | -
+no | func_800EA0DC | 800EA0DC | 0x170 | - | - | tu_A2C70:1 | - | tu_94390 tu_BFF50 tu_DBE20 | 5: TBOX | D_80128634; shared 4 | - | -
+no | func_800EA24C | 800EA24C | 0x84 | - | func_800E9E40 | - | - | tu_94390 | 1 | -; shared 2 | - | -
+ro-no ro:shared D_800B8578 da:- | func_800EA2D0 | 800EA2D0 | 0x6C | - | func_800E9E40 | - | - | tu_94390 | 1 | -; shared 1 | - | -
+no | func_800EA33C | 800EA33C | 0x94 | - | func_800E9E40 | - | - | tu_94390 | 1 | -; shared 1 | - | -
+ro-no ro:shared D_800B8578 da:- | func_800EA3D0 | 800EA3D0 | 0x70 | - | func_800E9E40 | - | - | tu_94390 | 1 | -; shared 1 | - | -
+ro-no ro:shared D_800B8578 da:- | func_800EA440 | 800EA440 | 0x6C | - | func_800E9E40 | - | - | tu_94390 | 1 | -; shared 1 | - | -
+no | func_800EA4AC | 800EA4AC | 0x68 | - | func_800E9E40 | - | - | tu_94390 | 1 | -; shared 1 | - | -
+no | func_800EA514 | 800EA514 | 0x5C | - | - | - | - | tu_94390 | 1 | -; shared 1 | - | -
+ro-no ro:shared D_800B8578 da:- | func_800EA570 | 800EA570 | 0x5C | - | - | - | - | tu_94390 | 1 | -; shared 1 | - | -
+no | func_800EA5CC | 800EA5CC | 0x5C | - | - | - | - | tu_94390 | 1 | -; shared 1 | - | -
+no | func_800EA628 | 800EA628 | 0x5C | - | - | - | - | tu_94390 | 1 | -; shared 1 | - | -
+no | func_800EA684 | 800EA684 | 0x5C | - | func_800E9E40 | - | - | tu_94390 | 1 | -; shared 1 | - | -
+ro-no ro:shared D_800B8578 da:- | func_800EA6E0 | 800EA6E0 | 0x5C | - | func_800E9E40 | - | - | tu_94390 | 1 | -; shared 1 | - | -
+no | func_800EA73C | 800EA73C | 0xA8 | - | - | - | - | tu_94390 tu_C2F00 | 1 | -; shared 1 | - | -
+no | func_800EA7E4 | 800EA7E4 | 0x10 | - | func_800EA80C | - | - | - | 0 | - | - | -
+no | func_800EA7F4 | 800EA7F4 | 0x18 | - | - | - | - | - | 0 | - | - | -
+no | func_800EA80C | 800EA80C | 0x78 | - | func_800E9E40 | - | func_800EA7E4 | - | 0 | - | - | -
+no | func_800EA884 | 800EA884 | 0x44 | - | func_800E9E40 func_800EAACC func_800EAB24 func_800EAB78 func_800EABCC func_800EAC20 func_800EAC74 func_800EACA4 func_800EACD4 func_800EAD1C func_800EAD4C | - | - | tu_94390 | 1 | -; shared 1 | - | -
+no | func_800EA8C8 | 800EA8C8 | 0x90 | - | - | - | - | tu_97030 tu_9D0B0 tu_A2C70 tu_CA860 | 0 | -; shared 4 | - | -
+no | func_800EA958 | 800EA958 | 0x8C | - | - | tu_A2C70:1 tu_A80B0:1 | - | tu_97030 tu_9D0B0 tu_A2C70 | 1 | -; shared 4 | - | -
+no | func_800EA9E4 | 800EA9E4 | 0x74 | - | - | - | - | tu_97030 tu_9D0B0 tu_A2C70 tu_CA860 | 0 | -; shared 4 | - | -
+no | func_800EAA58 | 800EAA58 | 0x74 | - | - | - | - | tu_97030 tu_9D0B0 tu_A2C70 | 1 | -; shared 4 | - | -
+no | func_800EAACC | 800EAACC | 0x58 | - | - | - | func_800EA884 | - | 0 | - | - | -
+no | func_800EAB24 | 800EAB24 | 0x54 | - | - | - | func_800EA884 | tu_CA860 | 0 | - | - | -
+no | func_800EAB78 | 800EAB78 | 0x54 | - | - | - | func_800EA884 | tu_CA860 | 0 | - | - | -
+no | func_800EABCC | 800EABCC | 0x54 | - | - | - | func_800EA884 | tu_CA860 | 0 | - | - | -
+open ro:- da:- | func_800EAC20 | 800EAC20 | 0x54 | - | - | - | func_800EA884 | tu_CA860 | 0 | - | - | -
+no | func_800EAC74 | 800EAC74 | 0x30 | - | - | - | func_800EA884 | - | 0 | - | - | -
+no | func_800EACA4 | 800EACA4 | 0x30 | - | - | - | func_800EA884 | - | 0 | - | - | -
+no | func_800EACD4 | 800EACD4 | 0x48 | - | - | - | func_800EA884 | - | 0 | - | - | -
+no | func_800EAD1C | 800EAD1C | 0x30 | - | - | - | func_800EA884 | - | 0 | - | - | -
+no | func_800EAD4C | 800EAD4C | 0x30 | - | - | - | func_800EA884 | - | 0 | - | - | -
+no | func_800EAD7C | 800EAD7C | 0x8 | - | - | tu_89500:1 | - | - | 0 | - | - | -
+no | func_800EAD84 | 800EAD84 | 0x20 | - | - | tu_89500:1 | - | - | 0 | -; shared 1 | - | -
+no | func_800EADA4 | 800EADA4 | 0x2C | - | - | tu_89500:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
+open ro:- da:- | func_800EADD0 | 800EADD0 | 0x14 | - | - | tu_89500:1 | - | - | 0 | -; shared 1 | - | -

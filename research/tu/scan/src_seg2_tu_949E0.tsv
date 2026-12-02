@@ -1,0 +1,6 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
+800CC600	func_800CC600	44					0	0		start
+800CC62C	func_800CC62C	32	0	0	-	-	0	0		no
+800CC64C	func_800CC64C	52	0	0	-	-	0	0		no
+800CC680	func_800CC680	44	1	1	-	-	0	1		open
+800CC6AC	func_800CC6AC		0	0	-	shared D_80127320	0	1		no

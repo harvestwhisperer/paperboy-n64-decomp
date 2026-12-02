@@ -1,22 +1,22 @@
-us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
-800D37F0	func_800D37F0	1880					27	0	start
-800D3F48	func_800D3F48	28	0	0	align	-	0	0	no
-800D3F64	func_800D3F64	44	0	0	align	-	1	1	no
-800D3F90	func_800D3F90	60	1	1	shared D_800B5308	shared D_80127660	1	1	ro-no
-800D3FCC	func_800D3FCC	8	0	0	-	shared D_80127660	0	0	no
-800D3FD4	func_800D3FD4	16	0	0	-	shared D_80127660	0	0	no
-800D3FE4	func_800D3FE4	8	0	0	-	shared D_80127660	0	0	no
-800D3FEC	func_800D3FEC	12	0	0	-	shared D_80127660	0	0	no
-800D3FF8	func_800D3FF8	8	0	0	-	shared D_80127660	0	0	no
-800D4000	func_800D4000	16	1	1	-	shared D_80127660	0	0	ro-no
-800D4010	func_800D4010	8	1	1	-	shared D_80127660	0	0	ro-no
-800D4018	func_800D4018	12	0	0	-	shared D_80127660	0	0	no
-800D4024	func_800D4024	8	0	0	-	shared D_80127660	0	0	no
-800D402C	func_800D402C	16	0	0	-	shared D_80127660	0	0	no
-800D403C	func_800D403C	8	0	0	-	shared D_80127660	0	0	no
-800D4044	func_800D4044	12	0	0	-	shared D_80127660	0	0	no
-800D4050	func_800D4050	8	1	1	-	shared D_80127660	0	0	ro-no
-800D4058	func_800D4058	16	0	0	-	shared D_80127660	0	0	no
-800D4068	func_800D4068	8	0	0	-	shared D_80127660	0	0	no
-800D4070	func_800D4070	12	1	1	-	shared D_80127660	0	0	ro-no
-800D407C	func_800D407C		0	0	-	shared D_80127660	0	1	no
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
+800D37F0	func_800D37F0	1880					27	0		start
+800D3F48	func_800D3F48	28	0	0	align	-	0	0		no
+800D3F64	func_800D3F64	44	0	0	align	-	1	1		no
+800D3F90	func_800D3F90	60	1	1	shared D_800B5308	shared D_80127660	1	1		ro-no
+800D3FCC	func_800D3FCC	8	0	0	-	shared D_80127660	0	0		no
+800D3FD4	func_800D3FD4	16	0	0	-	shared D_80127660	0	0		no
+800D3FE4	func_800D3FE4	8	0	0	-	shared D_80127660	0	0		no
+800D3FEC	func_800D3FEC	12	0	0	-	shared D_80127660	0	0		no
+800D3FF8	func_800D3FF8	8	0	0	-	shared D_80127660	0	0		no
+800D4000	func_800D4000	16	1	1	-	shared D_80127660	0	0		ro-no
+800D4010	func_800D4010	8	1	1	-	shared D_80127660	0	0		ro-no
+800D4018	func_800D4018	12	0	0	-	shared D_80127660	0	0		no
+800D4024	func_800D4024	8	0	0	-	shared D_80127660	0	0		no
+800D402C	func_800D402C	16	0	0	-	shared D_80127660	0	0		no
+800D403C	func_800D403C	8	0	0	-	shared D_80127660	0	0		no
+800D4044	func_800D4044	12	0	0	-	shared D_80127660	0	0		no
+800D4050	func_800D4050	8	1	1	-	shared D_80127660	0	0		ro-no
+800D4058	func_800D4058	16	0	0	-	shared D_80127660	0	0		no
+800D4068	func_800D4068	8	0	0	-	shared D_80127660	0	0		no
+800D4070	func_800D4070	12	1	1	-	shared D_80127660	0	0		ro-no
+800D407C	func_800D407C		0	0	-	shared D_80127660	0	1		no

@@ -1,0 +1,17 @@
+# src/main/tu_3BBA0  us rom 3BBA0-3BEAC  vram 8003AFA0-8003B2AC  9 functions
+# rodata: 2 labels 80003970-80003A00
+# table D_80002B30 (tu_2EEA0, 15 ptrs): func_8003AFA0 func_8003B144  + elsewhere tu_29ED0:1 tu_2EEA0:12
+# table D_80003460 (tu_3A0B0, 15 ptrs): func_8003AFA0 func_8003B144  + elsewhere tu_29ED0:1 tu_3A0B0:12
+# table D_80003840 (tu_3B130, 15 ptrs): func_8003AFA0 func_8003B144  + elsewhere tu_29ED0:1 tu_3B130:12
+# table D_800038F0 (tu_3B720, 15 ptrs): func_8003AFA0 func_8003B144  + elsewhere tu_2EEA0:6 tu_3B720:7
+# table D_80003978 (tu_3BBA0, 16 ptrs): func_8003B1FC func_8003B1C0 func_8003AFA0 func_8003B144  + elsewhere tu_29ED0:11 tu_2CD50:1
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_8003AFA0 | 8003AFA0 | 0x1A4 | - | - | tbl:D_80002B30 tbl:D_80003460 tbl:D_80003840 tbl:D_800038F0 tbl:D_80003978 | - | _op_vnew tu_4BF70 | 1 | -; shared 1 | - | -
+no | func_8003B144 | 8003B144 | 0x70 | - | - | tbl:D_80002B30 tbl:D_80003460 tbl:D_80003840 tbl:D_800038F0 tbl:D_80003978 | - | - | 0 | - | - | -
+no | func_8003B1B4 | 8003B1B4 | 0xC | - | - | tu_7FE0:1 | - | - | 0 | -; shared 1 | - | -
+ro-no ro:align da:- | func_8003B1C0 | 8003B1C0 | 0x3C | - | func_8003B1FC | tbl:D_80003978 | - | _op_vdel | 0 | - | - | -
+no | func_8003B1FC | 8003B1FC | 0x48 | - | - | tbl:D_80003978 tu_2EEA0:1 tu_3A0B0:1 tu_3B130:1 tu_3B720:1 | func_8003B1C0 | tu_29ED0 | 1 | - | - | -
+no | func_8003B244 | 8003B244 | 0x40 | - | - | tu_2EEA0:1 tu_3A0B0:1 tu_3B130:1 | - | tu_29ED0 | 1 | - | - | -
+no | func_8003B284 | 8003B284 | 0x10 | - | - | - | - | - | 0 | - | - | -
+no | func_8003B294 | 8003B294 | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_29ED0
+open ro:- da:- | func_8003B2A0 | 8003B2A0 | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_29ED0

@@ -1,28 +1,28 @@
-us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
-8000D6C0	func_8000D6C0	1028					0	0	start
-8000DAC4	func_8000DAC4	604	0	0	-	-	0	0	no
-8000DD20	func_8000DD20	604	1	1	-	-	0	0	open
-8000DF7C	func_8000DF7C	436	0	0	-	-	0	0	no
-8000E130	func_8000E130	692	1	1	-	-	8	0	open
-8000E3E4	func_8000E3E4	700	0	0	ok	-	8	0	no
-8000E6A0	func_8000E6A0	484	1	1	ok	-	3	0	open+
-8000E884	func_8000E884	468	0	0	align	-	1	0	no
-8000EA58	func_8000EA58	736	0	0	ok	-	0	0	no
-8000ED38	func_8000ED38	524	0	0	ok	-	1	0	no
-8000EF44	func_8000EF44	436	0	0	align	-	0	0	no
-8000F0F8	func_8000F0F8	148	0	0	align	-	0	0	no
-8000F18C	func_8000F18C	136	0	0	align	-	0	0	no
-8000F214	func_8000F214	116	0	0	align	-	0	0	no
-8000F288	func_8000F288	104	0	0	align	-	0	0	no
-8000F2F0	func_8000F2F0	144	1	1	align	-	0	0	ro-no
-8000F380	func_8000F380	164	1	1	align	-	0	0	ro-no
-8000F424	func_8000F424	244	0	0	align	-	10	0	no
-8000F518	func_8000F518	264	0	0	align	-	0	0	no
-8000F620	func_8000F620	292	1	1	align	-	2	0	ro-no
-8000F744	func_8000F744	276	0	0	align	-	2	0	no
-8000F858	func_8000F858	260	0	0	align	-	4	0	no
-8000F95C	func_8000F95C	124	0	0	align	-	1	0	no
-8000F9D8	func_8000F9D8	312	0	0	ok	-	1	0	no
-8000FB10	func_8000FB10	312	1	1	align	-	1	0	ro-no
-8000FC48	func_8000FC48	204	0	0	align	-	1	0	no
-8000FD14	func_8000FD14		0	0	align	-	1	0	no
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
+8000D6C0	func_8000D6C0	1028					0	0		start
+8000DAC4	func_8000DAC4	604	0	0	-	-	0	0		no
+8000DD20	func_8000DD20	604	1	1	-	-	0	0		open
+8000DF7C	func_8000DF7C	436	0	0	-	-	0	0		no
+8000E130	func_8000E130	692	1	1	-	-	8	0		open
+8000E3E4	func_8000E3E4	700	0	0	ok	-	8	0		no
+8000E6A0	func_8000E6A0	484	1	1	ok	-	3	0		open+
+8000E884	func_8000E884	468	0	0	align	-	1	0		no
+8000EA58	func_8000EA58	736	0	0	ok	-	0	0		no
+8000ED38	func_8000ED38	524	0	0	ok	-	1	0		no
+8000EF44	func_8000EF44	436	0	0	align	-	0	0		no
+8000F0F8	func_8000F0F8	148	0	0	align	-	0	0		no
+8000F18C	func_8000F18C	136	0	0	align	-	0	0		no
+8000F214	func_8000F214	116	0	0	align	-	0	0		no
+8000F288	func_8000F288	104	0	0	align	-	0	0		no
+8000F2F0	func_8000F2F0	144	1	1	align	-	0	0		ro-no
+8000F380	func_8000F380	164	1	1	align	-	0	0		ro-no
+8000F424	func_8000F424	244	0	0	align	-	10	0		no
+8000F518	func_8000F518	264	0	0	align	-	0	0		no
+8000F620	func_8000F620	292	1	1	align	-	2	0		ro-no
+8000F744	func_8000F744	276	0	0	align	-	2	0		no
+8000F858	func_8000F858	260	0	0	align	-	4	0		no
+8000F95C	func_8000F95C	124	0	0	align	-	1	0		no
+8000F9D8	func_8000F9D8	312	0	0	ok	-	1	0		no
+8000FB10	func_8000FB10	312	1	1	align	-	1	0		ro-no
+8000FC48	func_8000FC48	204	0	0	align	-	1	0		no
+8000FD14	func_8000FD14		0	0	align	-	1	0		no

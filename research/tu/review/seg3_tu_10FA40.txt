@@ -1,0 +1,20 @@
+# src/seg3/tu_10FA40  us rom 10FA40-110158  vram 80147710-80147E28  14 functions
+# rodata: 4 labels 8012D010-8012D0F0
+# data: 1 labels 80148360-80148370
+# table D_8012D020 (tu_10FA40, 21 ptrs): func_80147DC4  + elsewhere tu_40CC0:5 tu_43DD0:8 tu_46B40:1 tu_49630:6
+# table D_8012D0D0 (tu_10FA40, 3 ptrs): func_80147D50 func_80147710 func_80147CF8
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_80147710 | 80147710 | 0x154 | - | - | tbl:D_8012D0D0 | func_80147864 func_801479E4 | tu_40D10 tu_46B40 tu_4BF70 | 3: .mab ||  | - | - | -
+no | func_80147864 | 80147864 | 0x180 | - | func_80147710 | - | - | _op_vnew libc tu_46B40 tu_4BF70 tu_E99D0 | 1 | D_80148360 | - | -
+no | func_801479E4 | 801479E4 | 0x280 | - | func_80147710 | - | - | _op_vnew tu_110160 tu_46B40 tu_4BF70 | 1 | D_80148360 | - | -
+no | func_80147C64 | 80147C64 | 0xC | - | - | tu_885D0:1 | - | - | 0 | D_80148360 | - | -
+open+ ro:ok da:- | func_80147C70 | 80147C70 | 0x88 | - | - | tu_10B520:1 | - | tu_110160 | 0 | - | - | -
+no | func_80147CF8 | 80147CF8 | 0x58 | - | func_80147D50 | tbl:D_8012D0D0 | - | _op_vdel | 0 | - | - | -
+open+ ro:ok da:- | func_80147D50 | 80147D50 | 0x50 | - | - | tbl:D_8012D0D0 | func_80147CF8 | tu_4BF70 | 1 | - | - | -
+ro-no ro:shared D_8012D0D0 da:- | func_80147DA0 | 80147DA0 | 0x24 | - | - | tu_3C030:1 tu_F5C80:1 | - | - | 1 | - | - | -
+no | func_80147DC4 | 80147DC4 | 0x1C | - | - | tbl:D_8012D020 | - | tu_46B40 | 0 | - | - | 19: tu_10A650 tu_10B520 tu_11B40 tu_17910 tu_21010 tu_21F80
+open ro:- da:- | func_80147DE0 | 80147DE0 | 0xC | - | - | - | - | - | 0 | - | - | 17: player tu_16970 tu_17440 tu_21B40 tu_27750 tu_29ED0
+no | func_80147DEC | 80147DEC | 0xC | - | - | - | - | - | 0 | - | - | 12: tu_16970 tu_17440 tu_17880 tu_21B40 tu_3D5E0 tu_43DD0
+no | func_80147DF8 | 80147DF8 | 0x18 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | func_80147E10 | 80147E10 | 0xC | - | - | - | - | - | 0 | - | - | 8: tu_108960 tu_10A650 tu_16970 tu_3DE40 tu_3F820 tu_49D50
+no | func_80147E1C | 80147E1C | 0xC | - | - | - | - | - | 0 | - | - | -

@@ -1,0 +1,9 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
+80048E80	func_80048E80	324					0	0		start
+80048FC4	func_80048FC4	12	0	0	-	-	0	0		no
+80048FD0	func_80048FD0	8	1	1	-	-	0	0		open
+80048FD8	func_80048FD8	112	0	0	-	-	0	0		no
+80049048	func_80049048	152	0	0	-	-	0	0		no
+800490E0	func_800490E0	20	1	1	-	-	0	0		open
+800490F4	func_800490F4	64	0	0	-	-	1	0		no
+80049134	func_80049134		0	0	-	-	0	0		no

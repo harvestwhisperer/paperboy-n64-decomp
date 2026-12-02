@@ -1,0 +1,4 @@
+# src/seg2/tu_8E850  us rom 8E850-8F074  vram 800C6470-800C6C94  1 functions
+# rodata: 3 labels 800B40E0-800B4504
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_800C6470 | 800C6470 | 0x824 | - | - | tu_BCFA0:2 | - | tu_40D10 tu_46B40 tu_BCAA0 tu_BCFA0 tu_D730 | 3 | -; shared 1 | - | -

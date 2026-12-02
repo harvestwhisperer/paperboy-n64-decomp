@@ -1,0 +1,27 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
+80142320	func_80142320	496					3	0		start
+80142510	func_80142510	348	1	1	shared D_8012CA40	-	0	0		ro-no
+8014266C	func_8014266C	368	0	0	shared D_8012CA40	-	1	1		no
+801427DC	func_801427DC	12	0	0	shared D_8012CA40	shared D_80148340	0	1		no
+801427E8	func_801427E8	108	0	0	shared D_8012CA40	shared D_80148340	0	0		no
+80142854	func_80142854	92	0	0	shared D_8012CA40	shared D_80148340	0	0		no
+801428B0	func_801428B0	60	1	1	shared D_8012CA40	shared D_80148340	0	0		ro-no
+801428EC	func_801428EC	60	0	0	shared D_8012CA40	shared D_80148340	0	0		no
+80142928	func_80142928	132	0	0	shared D_8012CA40	shared D_80148340	0	0		no
+801429AC	func_801429AC	132	0	0	shared D_8012CA40	shared D_80148340	0	0		no
+80142A30	func_80142A30	132	1	1	shared D_8012CA40	shared D_80148340	0	0		ro-no
+80142AB4	func_80142AB4	132	0	0	shared D_8012CA40	shared D_80148340	0	0		no
+80142B38	func_80142B38	212	0	0	shared D_8012CA40	shared D_80148340	1	0		no
+80142C0C	func_80142C0C	268	0	0	shared D_8012CA40	shared D_80148340	1	1		no
+80142D18	func_80142D18	36	0	0	order	-	0	0		no
+80142D3C	func_80142D3C	72	0	0	order	-	1	0		no
+80142D84	func_80142D84	60	0	0	shared D_8012CB00	-	1	0		no
+80142DC0	func_80142DC0	28	1	1	-	-	0	0		open
+80142DDC	func_80142DDC	24	0	0	-	-	0	0		no
+80142DF4	func_80142DF4	12	0	0	-	-	0	0		no
+80142E00	func_80142E00	8	1	1	-	-	0	0		open
+80142E08	func_80142E08	12	0	0	-	-	0	0		no
+80142E14	func_80142E14	40	0	0	-	-	0	0		no
+80142E3C	func_80142E3C	32	0	0	-	-	0	0		no
+80142E5C	func_80142E5C	12	0	0	-	-	0	0		no
+80142E68	func_80142E68		0	0	-	-	0	0		no

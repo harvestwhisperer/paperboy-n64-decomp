@@ -1,0 +1,32 @@
+# src/seg2/tu_D0710  us rom D0710-D07A8  vram 80108330-801083C8  10 functions
+# rodata: 1 labels 800BB200-800BB240
+# table D_800BB200 (tu_D0710, 6 ptrs): func_801083A0 func_80108390 func_80108388 func_80108380 func_801083C0 func_801083B8
+# table D_800BB250 (tu_D07B0, 6 ptrs): func_801083A0 func_801083C0 func_801083B8  + elsewhere tu_D07B0:3
+# table D_800BB290 (tu_D0A00, 6 ptrs): func_801083A0 func_801083C0 func_801083B8  + elsewhere tu_D0A00:3
+# table D_800BB328 (tu_D0BF0, 6 ptrs): func_801083A0 func_801083C0 func_801083B8  + elsewhere tu_D0BF0:3
+# table D_800BB4B0 (tu_D1840, 6 ptrs): func_80108390 func_801083C0  + elsewhere tu_D1840:4
+# table D_800BB598 (tu_D5660, 6 ptrs): func_801083A0 func_80108390 func_801083C0 func_801083B8  + elsewhere tu_D5660:2
+# table D_800BB5E0 (tu_D5D00, 6 ptrs): func_801083A0 func_80108390 func_80108388 func_801083C0 func_801083B8  + elsewhere tu_D5D00:1
+# table D_800BB640 (tu_D5D70, 6 ptrs): func_801083A0 func_80108390 func_801083C0 func_801083B8  + elsewhere tu_D5D70:2
+# table D_800BB688 (tu_D6330, 6 ptrs): func_801083A0 func_801083C0 func_801083B8  + elsewhere tu_D6330:3
+# table D_800BB6C0 (tu_D6590, 6 ptrs): func_801083A0 func_80108390 func_801083C0 func_801083B8  + elsewhere tu_D6590:2
+# table D_800BB700 (tu_D6680, 6 ptrs): func_801083A0 func_80108390 func_801083C0 func_801083B8  + elsewhere tu_D6680:2
+# table D_800BB740 (tu_D67B0, 6 ptrs): func_801083A0 func_80108390 func_801083C0 func_801083B8  + elsewhere tu_D67B0:2
+# table D_800BB7B8 (tu_D69F0, 6 ptrs): func_801083A0 func_80108390 func_801083C0 func_801083B8  + elsewhere tu_D69F0:2
+# table D_800BB7F0 (tu_D6F50, 6 ptrs): func_801083A0 func_80108390 func_80108388 func_801083C0 func_801083B8  + elsewhere tu_D6F50:1
+# table D_800BB840 (tu_D6FC0, 6 ptrs): func_801083A0 func_80108390 func_801083C0 func_801083B8  + elsewhere tu_D6FC0:2
+# table D_800BB8A0 (tu_D71A0, 6 ptrs): func_801083A0 func_80108390  + elsewhere tu_D71A0:4
+# table D_800BB930 (tu_D7A70, 7 ptrs): func_801083A0 func_80108390 func_801083C0 func_801083B8  + elsewhere tu_D7A70:2 tu_EA5D0:1
+# table D_800BB998 (tu_D85A0, 6 ptrs): func_801083A0 func_80108390 func_801083C0 func_801083B8  + elsewhere tu_D85A0:2
+# table D_800BB9E8 (tu_D9020, 6 ptrs): func_801083A0 func_801083C0 func_801083B8  + elsewhere tu_D9020:3
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_80108330 | 80108330 | 0x30 | - | - | tu_D07B0:1 tu_D0A00:1 tu_D0BF0:2 tu_D1840:1 tu_D5370:1 tu_D5660:1 tu_D5D00:1 tu_D5D70:1 tu_D6330:1 tu_D6590:1 tu_D6680:1 tu_D67B0:1 tu_D69F0:1 tu_D6F50:1 tu_D6FC0:1 tu_D71A0:1 tu_D7A70:1 tu_D85A0:1 tu_D9020:1 | - | tu_4BF70 | 1 | - | - | -
+ro-no ro:shared D_800BB200 da:- | func_80108360 | 80108360 | 0x20 | - | - | tu_D07B0:1 tu_D0A00:1 tu_D0BF0:2 tu_D1840:1 tu_D5660:1 tu_D5D00:1 tu_D5D70:1 tu_D6330:1 tu_D6590:1 tu_D6680:1 tu_D67B0:1 tu_D69F0:1 tu_D6F50:1 tu_D6FC0:1 tu_D71A0:1 tu_D7A70:1 tu_D85A0:1 tu_D9020:1 | - | - | 1 | - | - | -
+open ro:- da:- | func_80108380 | 80108380 | 0x8 | - | - | tbl:D_800BB200 | - | - | 0 | - | - | -
+no | func_80108388 | 80108388 | 0x8 | - | - | tbl:D_800BB200 tbl:D_800BB5E0 tbl:D_800BB7F0 | - | - | 0 | - | - | -
+open ro:- da:- | func_80108390 | 80108390 | 0x8 | - | - | tbl:D_800BB200 tbl:D_800BB4B0 tbl:D_800BB598 tbl:D_800BB5E0 tbl:D_800BB640 tbl:D_800BB6C0 tbl:D_800BB700 tbl:D_800BB740 tbl:D_800BB7B8 tbl:D_800BB7F0 tbl:D_800BB840 tbl:D_800BB8A0 tbl:D_800BB930 tbl:D_800BB998 | - | - | 0 | - | - | -
+no | func_80108398 | 80108398 | 0x8 | - | - | tu_D5370:1 | - | - | 0 | - | - | -
+open ro:- da:- | func_801083A0 | 801083A0 | 0xC | - | - | tbl:D_800BB200 tbl:D_800BB250 tbl:D_800BB290 tbl:D_800BB328 tbl:D_800BB598 tbl:D_800BB5E0 tbl:D_800BB640 tbl:D_800BB688 tbl:D_800BB6C0 tbl:D_800BB700 tbl:D_800BB740 tbl:D_800BB7B8 tbl:D_800BB7F0 tbl:D_800BB840 tbl:D_800BB8A0 tbl:D_800BB930 tbl:D_800BB998 tbl:D_800BB9E8 tu_D1840:1 | - | - | 0 | - | - | 1: tu_F5430
+no | func_801083AC | 801083AC | 0xC | - | - | - | - | - | 0 | - | - | 12: tu_10FA40 tu_16970 tu_17440 tu_17880 tu_21B40 tu_3D5E0
+no | func_801083B8 | 801083B8 | 0x8 | - | - | tbl:D_800BB200 tbl:D_800BB250 tbl:D_800BB290 tbl:D_800BB328 tbl:D_800BB598 tbl:D_800BB5E0 tbl:D_800BB640 tbl:D_800BB688 tbl:D_800BB6C0 tbl:D_800BB700 tbl:D_800BB740 tbl:D_800BB7B8 tbl:D_800BB7F0 tbl:D_800BB840 tbl:D_800BB930 tbl:D_800BB998 tbl:D_800BB9E8 | - | - | 0 | - | - | -
+open ro:- da:- | func_801083C0 | 801083C0 | 0x8 | - | - | tbl:D_800BB200 tbl:D_800BB250 tbl:D_800BB290 tbl:D_800BB328 tbl:D_800BB4B0 tbl:D_800BB598 tbl:D_800BB5E0 tbl:D_800BB640 tbl:D_800BB688 tbl:D_800BB6C0 tbl:D_800BB700 tbl:D_800BB740 tbl:D_800BB7B8 tbl:D_800BB7F0 tbl:D_800BB840 tbl:D_800BB930 tbl:D_800BB998 tbl:D_800BB9E8 | - | - | 0 | - | - | -

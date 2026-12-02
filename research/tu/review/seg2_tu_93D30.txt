@@ -1,0 +1,11 @@
+# src/seg2/tu_93D30  us rom 93D30-94384  vram 800CB950-800CBFA4  8 functions
+# data: 2 labels 80127300-80127310
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_800CB950 | 800CB950 | 0x33C | - | - | tu_8EB0:1 tu_B4920:1 tu_BA380:1 tu_C2F00:2 tu_CFE20:1 | - | - | 0 | - | - | -
+no | func_800CBC8C | 800CBC8C | 0x74 | - | - | - | - | tu_4BF70 | 0 | - | - | -
+open ro:- da:- | func_800CBD00 | 800CBD00 | 0x7C | - | - | - | - | tu_4BF70 | 0 | - | - | -
+no | func_800CBD7C | 800CBD7C | 0x3C | - | - | - | - | - | 0 | D_80127300 | - | -
+no | func_800CBDB8 | 800CBDB8 | 0xF8 | - | - | tu_86D20:1 | - | _op_vdel tu_4BF70 | 0 | - | - | -
+open ro:- da:- | func_800CBEB0 | 800CBEB0 | 0xB8 | - | - | tu_86D20:1 | - | _op_vnew | 0 | - | - | -
+no | func_800CBF68 | 800CBF68 | 0x2C | - | - | tu_86D20:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
+no | func_800CBF94 | 800CBF94 | 0x10 | - | - | tu_86D20:1 | - | - | 0 | -; shared 1 | - | -

@@ -71,7 +71,7 @@ Open from phase 3:
 - [ ] splat `gfx_ucode: f3dex` → `f3dex2` once display lists are disassembled
 
 ## 4. Cross-version mapping
-- [x] `tools/version_map.py`: one atlas row per function with both addresses (6104
+- [x] `tools/version_map.py`: one atlas row per function with both addresses (5985
   paired, 7 `pal`-only, after the phase 5 fixes); re-cuts splat's functions the same way in both versions
   (data pointers, returns, junk heads/tails/fragments; `docs/rom_layout.md`); 388 `us` and 393
   `pal` junk pads listed in `research/version_map/pads_<ver>.tsv`
@@ -88,8 +88,10 @@ Open from phase 4:
 - [x] Local labels were never parsed (`  .Lxxx:` is indented), so branch checks did nothing: real
   functions were split at early returns (109 placeholder rows pruned, e.g. pieces of `memcmp`,
   `atof`); pieces that branch into each other are joined, junk heads/tails excluded
-- [ ] Splat still splits a few functions at entries of jump tables it misses (`D_800B5738`):
-  name those tables `jtbl_` in the atlas before C (phase 6)
+- [x] Branches to a function name were not seen either: a placeholder row at a branch target (an
+  early return, a missed jump table's case such as `D_800B5738`'s) kept splat splitting there. Such
+  pieces are joined now (120 more rows pruned; a start named from source, like libultra's
+  `send_mesg`/`handle_CpU`, which `exceptasm.s` branches to, stays)
 - [ ] Unreferenced well-formed small functions inside pad runs, identical in both versions (e.g. `jr
   $ra; sw $a1, 0x190($a0)` after `func_800D71AC`): real methods or stale copies? Cut as junk for now
 - [ ] ~15 `imm` pairs differ only in `%lo` offsets splat left unsymbolized (hi/lo pairs it did not
@@ -102,14 +104,39 @@ Open from phase 4:
 
 ## 5. TU boundaries
 - [x] Every junk pad in game `.text` cut as a `pad/` piece; the runs between them are 258 game TUs
-  (`src/<seg>/tu_<us rom>`: main 93, seg2 138, seg3 27), status `coarse` (`tools/tu_split.py`,
-  `research/tu/*.spec`); both versions agree on every cut
-- [x] `.rodata`/`.data`/`.bss` per TU (`tools/tu_owner.py`, `tools/sect_split.py`): 251/135/35
-  pieces per version; `.rodata` is file-local but for 4 vtables; libgcc `.rodata` before libultra's
+  (`src/<seg>/tu_<us rom>`), (`tools/tu_split.py`, `research/tu/*.spec`); both versions agree on
+  every cut
+- [x] `.rodata`/`.data`/`.bss` per TU (`tools/tu_owner.py`, `tools/sect_split.py`): 300/145/35
+  pieces per version; `.rodata` is file-local but for vtables and shared tables; libgcc `.rodata`
+  before libultra's
 - [x] Linker-built constructor/destructor lists found (end of main and seg2 `.rodata`, 0x10 slots):
   data-only TUs `link/*` (answers the phase 1 question)
-- [ ] Cuts without a pad (an object ending on a 0x10 boundary): semantic review of the 745
-  candidate starts `tools/tu_scan.py` lists (`research/tu/scan/`), with call graphs and strings
+- [x] Junk in `.rodata`/`.data` pads marks object ends too (`tools/sect_junk.py`): 168 boundaries,
+  163 on a piece boundary of the owner assignment, 5 inside a piece
+- [x] Review pass, 6 workers (`research/tu/review/batch_*.md`, evidence sheets from
+  `tools/tu_evidence.py`): 50 cuts without a pad (`research/tu/review_cuts.spec`; 13 placed by
+  junk alone, the rest `open+` with class/data/call-graph evidence) → 308 game TUs (main 116,
+  seg2 159, seg3 33), category `game`; 296 `split`, 12 `candidate`
+
+Open from phase 5:
+- [ ] The 12 `candidate` TUs (notes in `atlas/tus.csv`): 7 likely cuts with silent sections
+  (`tu_7FE0`, `tu_8DA0`, `tu_D730` at `func_8000D150`, `tu_8F360`, `tu_B38C0`, `tu_BD9A0` at
+  `func_800F7A40`, `tu_E4630`), 4 junk boundaries no single start fits (`tu_4C060`, `tu_BD9A0`,
+  `tu_108960` ×2, `tu_10B520`), and two needing labels first (`tu_43DD0` at `func_800449F0`:
+  `D_80004870`, `D_80076620`; `tu_3DE40` at `func_8003DCE0`)
+- [ ] Splat labels that run into the junk after them (vtables `D_800B55D8`, `D_800B57B8`,
+  `D_800B47B0`, `D_800B4960`, `D_800BB930`, `D_800BC740`; `D_8012D000`, `D_801481A0`–`D_801481D0`):
+  split them at the junk, and let `tools/tu_owner.py` prefer junk boundaries as change points
+  (`D_800B57B8` belongs to `tu_9E2B0`, now `tu_9E530`'s)
+- [ ] `.data` owners the workers questioned: `D_80127950`/`D_80127970`/`D_80127974` (singletons
+  of `tu_A2470`/`tu_9FDA0`, not `tu_A2C70`), `D_800740B0` (`tu_3B720`?), the unreferenced 0x1000-byte
+  cosine table inside `D_8006B5E0` (0x8006B5F0, `tu_E2C0`'s first `.data`?)
+- [ ] `D_80148214`: raw pointers into `tu_102110`'s `.rodata` strings, which have no labels
+  (shiftability); `D_80129690` is the string ": unable to find jointed model", shown as words
+- [ ] Name evidence from the review (purpose blocks of `research/tu/review/batch_*.md`): chunk-file
+  loaders (`.adb`, `.gdb`, `.sdb`, `.emb`, `.ceb`, `.cdb`, `.wdb`, `.mab`, `.bvb`, `.idb`, `.mdb`),
+  the scheduler from SDK `sched.c` (`tu_7660`), the controller/Pak thread (`tu_477C0`), heap
+  (`tu_4B2F0`), operator new/delete (`tu_4BF70`), the player class (`tu_CA860`): phase 8
 - [ ] libultra/libmus/n_audio/libc `.data`/`.bss` owners from the library objects (phase 6), not
   from the monotone assignment
 - [ ] `D_800B1700` (seg2's start, used by `boot/entry` and the seg2 loader) as a linker symbol

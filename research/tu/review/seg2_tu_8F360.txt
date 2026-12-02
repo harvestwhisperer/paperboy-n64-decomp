@@ -1,0 +1,5 @@
+# src/seg2/tu_8F360  us rom 8F360-8F7CC  vram 800C6F80-800C73EC  2 functions
+# rodata: 1 labels 800B4530-800B4550
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_800C6F80 | 800C6F80 | 0x200 | - | - | tu_DB5B0:1 | - | libc tu_40D10 tu_46B40 tu_DB5B0 | 1 | -; shared 1 | - | -
+open ro:- da:- | func_800C7180 | 800C7180 | 0x26C | - | - | tu_BD9A0:1 | - | libc tu_40D10 tu_46B40 tu_BD9A0 tu_D730 | 0 | -; shared 1 | - | -

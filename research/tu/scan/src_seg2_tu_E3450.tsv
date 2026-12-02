@@ -1,31 +1,31 @@
-us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
-8011B070	func_8011B070	428					0	0	start
-8011B21C	func_8011B21C	460	0	0	-	-	0	0	no
-8011B3E8	func_8011B3E8	208	0	0	-	-	0	0	no
-8011B4B8	func_8011B4B8	268	0	0	-	-	0	0	no
-8011B5C4	func_8011B5C4	84	0	0	-	-	0	0	no
-8011B618	func_8011B618	140	0	0	-	-	0	0	no
-8011B6A4	func_8011B6A4	8	0	0	-	-	0	0	no
-8011B6AC	func_8011B6AC	8	0	0	-	-	0	0	no
-8011B6B4	func_8011B6B4	204	0	0	-	-	0	0	no
-8011B780	func_8011B780	132	1	1	-	-	0	0	open
-8011B804	func_8011B804	8	0	0	-	-	0	0	no
-8011B80C	func_8011B80C	8	0	0	-	-	0	0	no
-8011B814	func_8011B814	8	0	0	-	-	0	0	no
-8011B81C	func_8011B81C	8	0	0	-	-	0	0	no
-8011B824	func_8011B824	8	0	0	-	-	0	0	no
-8011B82C	func_8011B82C	8	0	0	-	-	0	0	no
-8011B834	func_8011B834	164	0	0	-	-	0	0	no
-8011B8D8	func_8011B8D8	208	0	0	-	-	0	0	no
-8011B9A8	func_8011B9A8	208	0	0	-	-	0	0	no
-8011BA78	func_8011BA78	208	0	0	-	-	0	0	no
-8011BB48	func_8011BB48	208	0	0	-	-	0	0	no
-8011BC18	func_8011BC18	208	0	0	-	-	0	0	no
-8011BCE8	func_8011BCE8	208	0	0	-	-	0	0	no
-8011BDB8	func_8011BDB8	208	0	0	-	-	0	0	no
-8011BE88	func_8011BE88	184	0	0	-	-	0	0	no
-8011BF40	func_8011BF40	148	1	1	-	-	0	0	open
-8011BFD4	func_8011BFD4	116	0	0	-	-	0	0	no
-8011C048	func_8011C048	8	0	0	-	-	0	0	no
-8011C050	func_8011C050	32	1	1	-	-	0	0	open
-8011C070	func_8011C070		1	1	-	-	0	0	open
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
+8011B070	func_8011B070	428					0	0		start
+8011B21C	func_8011B21C	460	0	0	-	-	0	0		no
+8011B3E8	func_8011B3E8	208	0	0	-	-	0	0		no
+8011B4B8	func_8011B4B8	268	0	0	-	-	0	0		no
+8011B5C4	func_8011B5C4	84	0	0	-	-	0	0		no
+8011B618	func_8011B618	140	0	0	-	-	0	0		no
+8011B6A4	func_8011B6A4	8	0	0	-	-	0	0		no
+8011B6AC	func_8011B6AC	8	0	0	-	-	0	0		no
+8011B6B4	func_8011B6B4	204	0	0	-	-	0	0		no
+8011B780	func_8011B780	132	1	1	-	-	0	0		open
+8011B804	func_8011B804	8	0	0	-	-	0	0		no
+8011B80C	func_8011B80C	8	0	0	-	-	0	0		no
+8011B814	func_8011B814	8	0	0	-	-	0	0		no
+8011B81C	func_8011B81C	8	0	0	-	-	0	0		no
+8011B824	func_8011B824	8	0	0	-	-	0	0		no
+8011B82C	func_8011B82C	8	0	0	-	-	0	0		no
+8011B834	func_8011B834	164	0	0	-	-	0	0		no
+8011B8D8	func_8011B8D8	208	0	0	-	-	0	0		no
+8011B9A8	func_8011B9A8	208	0	0	-	-	0	0		no
+8011BA78	func_8011BA78	208	0	0	-	-	0	0		no
+8011BB48	func_8011BB48	208	0	0	-	-	0	0		no
+8011BC18	func_8011BC18	208	0	0	-	-	0	0		no
+8011BCE8	func_8011BCE8	208	0	0	-	-	0	0		no
+8011BDB8	func_8011BDB8	208	0	0	-	-	0	0		no
+8011BE88	func_8011BE88	184	0	0	-	-	0	0		no
+8011BF40	func_8011BF40	148	1	1	-	-	0	0		open
+8011BFD4	func_8011BFD4	116	0	0	-	-	0	0		no
+8011C048	func_8011C048	8	0	0	-	-	0	0		no
+8011C050	func_8011C050	32	1	1	-	-	0	0		open
+8011C070	func_8011C070		1	1	-	-	0	0		open

@@ -1,0 +1,9 @@
+# src/seg2/tu_DE8C0  us rom DE8C0-DE958  vram 801164E0-80116578  5 functions
+# rodata: 1 labels 800BC4E0-800BC550
+# table D_800BC4E0 (tu_DE8C0, 12 ptrs): func_801164E0 func_80116518 func_801164FC func_80116570  + elsewhere tu_DBDA0:1 tu_DE2B0:4 tu_DE960:3
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_801164E0 | 801164E0 | 0x1C | - | - | tbl:D_800BC4E0 | - | tu_DE2B0 | 0 | - | - | -
+no | func_801164FC | 801164FC | 0x1C | - | - | tbl:D_800BC4E0 | - | tu_DE2B0 | 0 | - | - | -
+no | func_80116518 | 80116518 | 0x24 | - | - | tbl:D_800BC4E0 | - | tu_DE2B0 | 1 | - | - | -
+no | func_8011653C | 8011653C | 0x34 | - | - | tu_DDF60:1 | - | tu_DE2B0 | 1 | - | - | -
+open ro:- da:- | func_80116570 | 80116570 | 0x8 | - | - | tbl:D_800BC4E0 | - | - | 0 | - | - | -

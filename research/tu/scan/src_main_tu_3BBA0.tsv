@@ -1,0 +1,10 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
+8003AFA0	func_8003AFA0	420					1	0		start
+8003B144	func_8003B144	112	0	0	align	-	0	0		no
+8003B1B4	func_8003B1B4	12	0	0	align	-	0	0		no
+8003B1C0	func_8003B1C0	60	1	1	align	-	0	0		ro-no
+8003B1FC	func_8003B1FC	72	0	0	align	-	1	0		no
+8003B244	func_8003B244	64	0	0	shared D_80003978	-	1	0		no
+8003B284	func_8003B284	16	0	0	-	-	0	0		no
+8003B294	func_8003B294	12	0	0	-	-	0	0		no
+8003B2A0	func_8003B2A0		1	1	-	-	0	0		open

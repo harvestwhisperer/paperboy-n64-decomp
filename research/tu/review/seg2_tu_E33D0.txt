@@ -1,0 +1,4 @@
+# src/seg2/tu_E33D0  us rom E33D0-E3444  vram 8011AFF0-8011B064  2 functions
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_8011AFF0 | 8011AFF0 | 0x1C | - | - | - | - | tu_E3380 | 0 | - | - | 6: tu_E4490 tu_E4500 tu_E4560 tu_E4630 tu_E4710
+no | func_8011B00C | 8011B00C | 0x58 | - | - | tu_E3450:1 | - | tu_E3380 | 0 | - | - | -

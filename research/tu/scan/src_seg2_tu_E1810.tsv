@@ -1,30 +1,18 @@
-us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
-80119430	func_80119430	424					0	0	start
-801195D8	func_801195D8	8	0	0	-	-	0	0	no
-801195E0	func_801195E0	8	1	1	-	-	0	0	open
-801195E8	func_801195E8	80	0	0	-	-	0	0	no
-80119638	func_80119638	36	0	0	-	-	0	0	no
-8011965C	func_8011965C	36	0	0	-	-	0	0	no
-80119680	func_80119680	36	1	1	-	-	0	0	open
-801196A4	func_801196A4	36	0	0	-	-	0	0	no
-801196C8	func_801196C8	36	0	0	-	-	0	0	no
-801196EC	func_801196EC	36	0	0	-	-	0	0	no
-80119710	func_80119710	36	1	1	-	-	0	0	open
-80119734	func_80119734	32	0	0	-	-	0	0	no
-80119754	func_80119754	100	0	0	-	-	0	0	no
-801197B8	func_801197B8	96	0	0	-	-	1	0	no
-80119818	func_80119818	132	0	0	order	-	2	0	no
-8011989C	func_8011989C	44	0	0	ok	-	0	0	no
-801198C8	func_801198C8	24	0	0	ok	-	0	0	no
-801198E0	func_801198E0	1316	1	1	ok	-	11	0	open+
-80119E04	func_80119E04	208	0	0	ok	-	0	0	no
-80119ED4	func_80119ED4	8	0	0	ok	-	0	0	no
-80119EDC	func_80119EDC	96	0	0	ok	-	2	0	no
-80119F3C	func_80119F3C	28	0	0	order	-	0	0	no
-80119F58	func_80119F58	28	0	0	order	-	0	0	no
-80119F74	func_80119F74	28	0	0	order	-	0	0	no
-80119F90	func_80119F90	28	1	1	order	-	0	0	ro-no
-80119FAC	func_80119FAC	28	0	0	order	-	0	0	no
-80119FC8	func_80119FC8	40	0	0	order	-	0	0	no
-80119FF0	func_80119FF0	36	1	1	order	-	1	0	ro-no
-8011A014	func_8011A014		0	0	shared D_800BC810	-	1	0	no
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
+80119430	func_80119430	424					0	0		start
+801195D8	func_801195D8	8	0	0	-	-	0	0		no
+801195E0	func_801195E0	8	1	1	-	-	0	0		open
+801195E8	func_801195E8	80	0	0	-	-	0	0		no
+80119638	func_80119638	36	0	0	-	-	0	0		no
+8011965C	func_8011965C	36	0	0	-	-	0	0		no
+80119680	func_80119680	36	1	1	-	-	0	0		open
+801196A4	func_801196A4	36	0	0	-	-	0	0		no
+801196C8	func_801196C8	36	0	0	-	-	0	0		no
+801196EC	func_801196EC	36	0	0	-	-	0	0		no
+80119710	func_80119710	36	1	1	-	-	0	0		open
+80119734	func_80119734	32	0	0	-	-	0	0		no
+80119754	func_80119754	100	0	0	-	-	0	0		no
+801197B8	func_801197B8	96	0	0	-	-	1	0		no
+80119818	func_80119818	132	0	0	order	-	2	0		no
+8011989C	func_8011989C	44	0	0	-	-	0	0		no
+801198C8	func_801198C8		0	0	-	-	0	0		no

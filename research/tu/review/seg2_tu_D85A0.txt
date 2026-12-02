@@ -1,0 +1,8 @@
+# src/seg2/tu_D85A0  us rom D85A0-D9018  vram 801101C0-80110C38  4 functions
+# rodata: 9 labels 800BB970-800BB9D0
+# table D_800BB998 (tu_D85A0, 6 ptrs): func_80110968 func_801101C0  + elsewhere tu_D0710:4
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_801101C0 | 801101C0 | 0x7A8 | - | - | tbl:D_800BB998 | - | tu_B78F0 tu_BFF50 tu_E2C0 | 7 | -; shared 1 | - | -
+no | func_80110968 | 80110968 | 0x264 | - | - | tbl:D_800BB998 | - | sqrtf tu_B78F0 tu_C2F00 tu_E2C0 | 1 | - | - | -
+no | func_80110BCC | 80110BCC | 0x24 | - | - | - | - | tu_D0710 | 1 | - | - | -
+ro-no ro:shared D_800BB998 da:- | func_80110BF0 | 80110BF0 | 0x48 | - | - | tu_D5370:1 | - | tu_B78F0 tu_D0710 | 1 | - | - | -

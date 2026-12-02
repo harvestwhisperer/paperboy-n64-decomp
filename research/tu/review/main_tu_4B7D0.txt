@@ -1,0 +1,15 @@
+# src/main/tu_4B7D0  us rom 4B7D0-4BF64  vram 8004ABD0-8004B364  12 functions
+# rodata: 1 labels 80005410-80005420
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_8004ABD0 | 8004ABD0 | 0x1A0 | - | - | tu_7FE0:1 | - | tu_4B2F0 | 1 | - | - | -
+ro-no ro:shared D_80005410 da:- | func_8004AD70 | 8004AD70 | 0x128 | - | - | tu_885D0:1 | func_8004AECC | tu_4B2F0 | 0 | - | - | -
+no | func_8004AE98 | 8004AE98 | 0x34 | - | - | - | - | - | 0 | - | - | -
+no | func_8004AECC | 8004AECC | 0x1C | - | func_8004AD70 | - | - | - | 0 | - | - | -
+no | func_8004AEE8 | 8004AEE8 | 0x74 | - | - | - | - | - | 0 | - | - | -
+no | func_8004AF5C | 8004AF5C | 0x88 | - | - | tu_4BF70:1 | - | tu_4B2F0 | 0 | - | - | -
+no | func_8004AFE4 | 8004AFE4 | 0xF0 | - | - | tu_4BF70:1 | - | tu_4B2F0 | 0 | - | - | -
+no | func_8004B0D4 | 8004B0D4 | 0x2C | - | - | tu_88330:1 | - | tu_4B2F0 | 0 | - | - | -
+ro-no ro:shared D_80005410 da:- | func_8004B100 | 8004B100 | 0xEC | - | - | tu_885D0:1 | - | tu_4B2F0 | 1 | - | - | -
+no | func_8004B1EC | 8004B1EC | 0x7C | - | func_8004B268 | - | - | tu_4B2F0 | 0 | - | - | -
+no | func_8004B268 | 8004B268 | 0x90 | - | - | tu_109C0:1 | func_8004B1EC | libc | 0 | - | - | -
+no | func_8004B2F8 | 8004B2F8 | 0x6C | - | - | tu_4BF70:1 tu_D730:1 | - | tu_4B2F0 | 0 | - | - | -

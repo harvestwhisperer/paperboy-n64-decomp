@@ -1,20 +1,9 @@
-us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
-801131D0	func_801131D0	64					3	0	start
-80113210	func_80113210	52	1	1	ok	-	0	0	open+
-80113244	func_80113244	140	0	0	ok	-	0	0	no
-801132D0	func_801132D0	60	1	1	ok	-	0	0	open+
-8011330C	func_8011330C	148	0	0	ok	-	0	0	no
-801133A0	func_801133A0	28	1	1	ok	-	0	0	open+
-801133BC	func_801133BC	44	0	0	ok	-	0	0	no
-801133E8	func_801133E8	24	0	0	ok	-	0	0	no
-80113400	func_80113400	420	1	1	ok	-	0	0	open+
-801135A4	func_801135A4	316	0	0	ok	-	0	0	no
-801136E0	func_801136E0	224	1	1	ok	-	0	0	open+
-801137C0	func_801137C0	212	1	1	ok	-	0	0	open+
-80113894	func_80113894	96	0	0	ok	-	0	0	no
-801138F4	func_801138F4	76	0	0	ok	-	0	0	no
-80113940	func_80113940	32	1	1	ok	-	0	0	open+
-80113960	func_80113960	8	1	1	ok	-	0	0	open+
-80113968	func_80113968	8	0	0	ok	-	0	0	no
-80113970	func_80113970	36	1	1	ok	-	0	0	open+
-80113994	func_80113994		0	0	ok	-	1	0	no
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
+801131D0	func_801131D0	64					3	0		start
+80113210	func_80113210	52	1	1	-	-	0	0		open
+80113244	func_80113244	140	0	0	-	-	0	0		no
+801132D0	func_801132D0	60	1	1	-	-	0	0		open
+8011330C	func_8011330C	148	0	0	-	-	0	0		no
+801133A0	func_801133A0	28	1	1	-	-	0	0		open
+801133BC	func_801133BC	44	0	0	-	-	0	0		no
+801133E8	func_801133E8		0	0	-	-	0	0		no

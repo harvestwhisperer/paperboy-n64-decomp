@@ -52,7 +52,7 @@ def block_lines(ver: str, block: str) -> tuple[list[str], int, int, int, str]:
     for i, l in enumerate(text):
         if m := SEGNAME.match(l):
             seg = m[1]
-        if (m := SUBSEG.match(l)) and m[4] == block:
+        if (m := SUBSEG.match(l)) and m[4] == block and m[3] in atlas.CODE_TYPES:  # its .text line
             idx = i
             break
     if idx is None:

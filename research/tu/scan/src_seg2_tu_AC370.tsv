@@ -1,7 +1,7 @@
-us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
-800E3F90	func_800E3F90	8					0	0	start
-800E3F98	func_800E3F98	8	0	0	-	-	0	0	no
-800E3FA0	func_800E3FA0	52	1	1	-	-	0	1	open
-800E3FD4	func_800E3FD4	68	0	0	-	shared D_80128484	0	1	no
-800E4018	func_800E4018	44	0	0	-	-	0	0	no
-800E4044	func_800E4044		0	0	-	-	0	0	no
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
+800E3F90	func_800E3F90	8					0	0		start
+800E3F98	func_800E3F98	8	0	0	-	-	0	0		no
+800E3FA0	func_800E3FA0	52	1	1	-	-	0	1		open
+800E3FD4	func_800E3FD4	68	0	0	-	shared D_80128484	0	1		no
+800E4018	func_800E4018	44	0	0	-	-	0	0		no
+800E4044	func_800E4044		0	0	-	-	0	0		no

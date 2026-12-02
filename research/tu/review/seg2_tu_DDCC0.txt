@@ -1,0 +1,10 @@
+# src/seg2/tu_DDCC0  us rom DDCC0-DDE24  vram 801158E0-80115A44  6 functions
+# rodata: 1 labels 800BC330-800BC390
+# table D_800BC330 (tu_DDCC0, 11 ptrs): func_8011592C func_80115924 func_801158E0 func_801159EC func_80115974  + elsewhere tu_DBDA0:1 tu_DE960:5
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_801158E0 | 801158E0 | 0x44 | - | - | tbl:D_800BC330 | - | - | 0 | -; shared 1 | - | -
+no | func_80115924 | 80115924 | 0x8 | - | - | tbl:D_800BC330 | - | - | 0 | - | - | -
+no | func_8011592C | 8011592C | 0x48 | - | - | tbl:D_800BC330 | - | tu_90C10 tu_DE960 | 0 | -; shared 1 | - | 4: tu_DDE30 tu_DE740 tu_DFF10 tu_E0080
+no | func_80115974 | 80115974 | 0x78 | - | - | tbl:D_800BC330 | - | tu_90C10 tu_DE960 | 0 | -; shared 1 | - | 1: tu_DDE30
+no | func_801159EC | 801159EC | 0x24 | - | - | tbl:D_800BC330 | - | tu_DE960 | 1 | - | - | -
+ro-no ro:shared D_800BC330 da:- | func_80115A10 | 80115A10 | 0x34 | - | - | tu_DDF60:1 | - | tu_DE960 | 1 | - | - | -

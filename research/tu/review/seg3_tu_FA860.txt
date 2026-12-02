@@ -1,0 +1,14 @@
+# src/seg3/tu_FA860  us rom FA860-FAC90  vram 80132530-80132960  10 functions
+# rodata: 4 labels 80129C10-80129C80
+# table D_80129C10 (tu_FA860, 7 ptrs): func_80132944 func_80132530 func_80132660  + elsewhere tu_F5430:4
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_80132530 | 80132530 | 0xD4 | - | - | tbl:D_80129C10 | - | - | 0 | - | - | -
+no | func_80132604 | 80132604 | 0x5C | - | - | tu_F5C80:1 | - | - | 0 | - | - | -
+open ro:- da:- | func_80132660 | 80132660 | 0x4C | - | - | tbl:D_80129C10 | - | - | 0 | - | - | -
+no | func_801326AC | 801326AC | 0x40 | - | func_80132800 | - | - | tu_F5430 | 1 | - | - | -
+no | func_801326EC | 801326EC | 0x114 | - | func_80132800 | tu_FAC90:1 | - | tu_46B40 | 1 | - | - | -
+ro-no ro:order da:- | func_80132800 | 80132800 | 0xD0 | - | - | tu_F5C80:1 | func_801326AC func_801326EC | tu_46B40 | 0 | - | - | -
+ro-no ro:order da:- | func_801328D0 | 801328D0 | 0x2C | - | func_801328FC | tu_FAC90:2 | - | - | 1 | - | - | -
+no | func_801328FC | 801328FC | 0x3C | - | - | tu_F5C80:1 tu_FAC90:1 | func_801328D0 | tu_F5430 | 1 | - | - | -
+no | func_80132938 | 80132938 | 0xC | - | - | - | - | - | 0 | - | - | 2: tu_17910 tu_E8FD0
+no | func_80132944 | 80132944 | 0x1C | - | - | tbl:D_80129C10 | - | tu_F5430 | 0 | - | - | 4: tu_FA220 tu_FAC90 tu_FB9B0 tu_FBD10

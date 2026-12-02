@@ -1,0 +1,3 @@
+# src/main/tu_476E0  us rom 476E0-477BC  vram 80046AE0-80046BBC  1 functions
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_80046AE0 | 80046AE0 | 0xDC | - | - | tu_12480:3 | - | - | 0 | - | - | -

@@ -1,28 +1,28 @@
-us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
-80135CE0	func_80135CE0	420					4	0	start
-80135E84	func_80135E84	12	0	0	ok	-	0	0	no
-80135E90	func_80135E90	16	1	1	ok	-	0	0	open+
-80135EA0	func_80135EA0	56	1	1	ok	-	0	0	open+
-80135ED8	func_80135ED8	8	0	0	ok	-	0	0	no
-80135EE0	func_80135EE0	8	1	1	ok	-	0	0	open+
-80135EE8	func_80135EE8	56	0	0	ok	-	0	0	no
-80135F20	func_80135F20	36	1	1	ok	-	1	0	open+
-80135F44	func_80135F44	68	0	0	shared D_80129F60	-	1	0	no
-80135F88	func_80135F88	28	0	0	align	-	0	0	no
-80135FA4	func_80135FA4	76	0	0	align	-	0	0	no
-80135FF0	func_80135FF0	68	1	1	align	-	0	0	ro-no
-80136034	func_80136034	144	0	0	align	-	3	0	no
-801360C4	func_801360C4	12	0	0	-	-	0	0	no
-801360D0	func_801360D0	8	1	1	-	-	0	0	open
-801360D8	func_801360D8	8	0	0	-	-	0	0	no
-801360E0	func_801360E0	8	1	1	-	-	0	0	open
-801360E8	func_801360E8	8	0	0	-	-	0	0	no
-801360F0	func_801360F0	8	1	1	-	-	0	0	open
-801360F8	func_801360F8	8	0	0	-	-	0	0	no
-80136100	func_80136100	8	1	1	-	-	0	0	open
-80136108	func_80136108	8	0	0	-	-	0	0	no
-80136110	func_80136110	8	1	1	-	-	0	0	open
-80136118	func_80136118	8	0	0	-	-	0	0	no
-80136120	func_80136120	8	1	1	-	-	0	0	open
-80136128	func_80136128	8	0	0	-	-	0	0	no
-80136130	func_80136130		1	1	-	-	0	0	open
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
+80135CE0	func_80135CE0	420					4	0		start
+80135E84	func_80135E84	12	0	0	ok	-	0	0		no
+80135E90	func_80135E90	16	1	1	ok	-	0	0		open+
+80135EA0	func_80135EA0	56	1	1	ok	-	0	0		open+
+80135ED8	func_80135ED8	8	0	0	ok	-	0	0		no
+80135EE0	func_80135EE0	8	1	1	ok	-	0	0		open+
+80135EE8	func_80135EE8	56	0	0	ok	-	0	0		no
+80135F20	func_80135F20	36	1	1	ok	-	1	0		open+
+80135F44	func_80135F44	68	0	0	shared D_80129F60	-	1	0		no
+80135F88	func_80135F88	28	0	0	align	-	0	0		no
+80135FA4	func_80135FA4	76	0	0	align	-	0	0		no
+80135FF0	func_80135FF0	68	1	1	align	-	0	0		ro-no
+80136034	func_80136034	144	0	0	align	-	3	0		no
+801360C4	func_801360C4	12	0	0	-	-	0	0		no
+801360D0	func_801360D0	8	1	1	-	-	0	0		open
+801360D8	func_801360D8	8	0	0	-	-	0	0		no
+801360E0	func_801360E0	8	1	1	-	-	0	0		open
+801360E8	func_801360E8	8	0	0	-	-	0	0		no
+801360F0	func_801360F0	8	1	1	-	-	0	0		open
+801360F8	func_801360F8	8	0	0	-	-	0	0		no
+80136100	func_80136100	8	1	1	-	-	0	0		open
+80136108	func_80136108	8	0	0	-	-	0	0		no
+80136110	func_80136110	8	1	1	-	-	0	0		open
+80136118	func_80136118	8	0	0	-	-	0	0		no
+80136120	func_80136120	8	1	1	-	-	0	0		open
+80136128	func_80136128	8	0	0	-	-	0	0		no
+80136130	func_80136130		1	1	-	-	0	0		open

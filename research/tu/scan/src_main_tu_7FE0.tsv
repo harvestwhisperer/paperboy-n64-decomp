@@ -1,27 +1,27 @@
-us	name	size	al_us	al_pal	ro	da	n_ro	n_da	verdict
-800073E0	func_800073E0	332					0	0	start
-8000752C	func_8000752C	308	0	0	-	-	0	0	no
-80007660	func_80007660	568	1	1	-	-	0	7	open
-80007898	func_80007898	32	0	0	-	shared D_8006AAF8	0	0	no
-800078B8	func_800078B8	36	0	0	-	shared D_8006AAF8	0	0	no
-800078DC	func_800078DC	388	0	0	-	shared D_8006AAF8	11	0	no
-80007A60	func_80007A60	600	1	1	ok	shared D_8006AAF8	2	0	ro-no
-80007CB8	func_80007CB8	92	0	0	order	shared D_8006AAF8	1	0	no
-80007D14	func_80007D14	92	0	0	shared D_800BD7D0	shared D_8006AAF8	1	0	no
-80007D70	func_80007D70	112	1	1	order	shared D_8006AAF8	0	0	ro-no
-80007DE0	func_80007DE0	228	1	1	order	shared D_8006AAF8	2	0	ro-no
-80007EC4	func_80007EC4	76	0	0	order	shared D_8006AAF8	0	0	no
-80007F10	func_80007F10	68	1	0	order	shared D_8006AAF8	0	0	no
-80007F54	func_80007F54	140	0	0	order	shared D_8006AAF8	1	1	no
-80007FE0	func_80007FE0	96	1	0	order	shared D_8006AAF8	1	0	no
-80008040	func_80008040	184	1	0	shared D_800005F8	shared D_8006AAF8	3	1	no
-800080F8	func_800080F8	8	0	1	-	-	0	0	no
-80008100	func_80008100	44	1	0	-	-	0	0	no
-8000812C	func_8000812C	12	0	0	-	-	0	0	no
-80008138	func_80008138	16	0	1	-	-	0	0	no
-80008148	func_80008148	16	0	1	-	-	0	0	no
-80008158	func_80008158	12	0	1	-	-	0	0	no
-80008164	func_80008164	16	0	0	-	-	0	0	no
-80008174	func_80008174	16	0	0	-	-	0	0	no
-80008184	func_80008184	16	0	0	-	-	0	0	no
-80008194	func_80008194		0	0	-	-	0	0	no
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
+800073E0	func_800073E0	332					0	0		start
+8000752C	func_8000752C	308	0	0	-	-	0	0		no
+80007660	func_80007660	568	1	1	-	-	0	7		open
+80007898	func_80007898	32	0	0	-	shared D_8006AAF8	0	0		no
+800078B8	func_800078B8	36	0	0	-	shared D_8006AAF8	0	0		no
+800078DC	func_800078DC	388	0	0	-	shared D_8006AAF8	11	0		no
+80007A60	func_80007A60	600	1	1	ok	shared D_8006AAF8	0	0		ro-no
+80007CB8	func_80007CB8	92	0	0	ok	shared D_8006AAF8	0	0		no
+80007D14	func_80007D14	92	0	0	ok	shared D_8006AAF8	0	0		no
+80007D70	func_80007D70	112	1	1	ok	shared D_8006AAF8	0	0		ro-no
+80007DE0	func_80007DE0	228	1	1	ok	shared D_8006AAF8	2	0		ro-no
+80007EC4	func_80007EC4	76	0	0	order	shared D_8006AAF8	0	0		no
+80007F10	func_80007F10	68	1	0	order	shared D_8006AAF8	0	0		no
+80007F54	func_80007F54	140	0	0	order	shared D_8006AAF8	1	1		no
+80007FE0	func_80007FE0	96	1	0	align	shared D_8006AAF8	1	0		no
+80008040	func_80008040	184	1	0	shared D_800005F8	shared D_8006AAF8	3	1		no
+800080F8	func_800080F8	8	0	1	-	-	0	0		no
+80008100	func_80008100	44	1	0	-	-	0	0		no
+8000812C	func_8000812C	12	0	0	-	-	0	0		no
+80008138	func_80008138	16	0	1	-	-	0	0		no
+80008148	func_80008148	16	0	1	-	-	0	0		no
+80008158	func_80008158	12	0	1	-	-	0	0		no
+80008164	func_80008164	16	0	0	-	-	0	0		no
+80008174	func_80008174	16	0	0	-	-	0	0		no
+80008184	func_80008184	16	0	0	-	-	0	0		no
+80008194	func_80008194		0	0	-	-	0	0		no

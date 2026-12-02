@@ -1,0 +1,8 @@
+# src/seg2/tu_D5D70  us rom D5D70-D6330  vram 8010D990-8010DF50  4 functions
+# rodata: 7 labels 800BB620-800BB680
+# table D_800BB640 (tu_D5D70, 6 ptrs): func_8010DE90 func_8010D990  + elsewhere tu_D0710:4
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_8010D990 | 8010D990 | 0x494 | - | - | tbl:D_800BB640 | - | tu_B78F0 tu_BFF50 | 6 | -; shared 1 | - | -
+no | func_8010DE24 | 8010DE24 | 0x24 | - | - | - | - | tu_D0710 | 1 | - | - | -
+no | func_8010DE48 | 8010DE48 | 0x48 | - | - | tu_D5370:1 | - | tu_B78F0 tu_D0710 | 1 | - | - | -
+open ro:- da:- | func_8010DE90 | 8010DE90 | 0xC0 | - | - | tbl:D_800BB640 | - | tu_B78F0 tu_C2F00 tu_E2C0 | 0 | - | - | -

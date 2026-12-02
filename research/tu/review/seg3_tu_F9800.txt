@@ -1,0 +1,24 @@
+# src/seg3/tu_F9800  us rom F9800-FA218  vram 801314D0-80131EE8  18 functions
+# rodata: 5 labels 80129A60-80129BB0
+# table D_80129AF0 (tu_F9800, 9 ptrs): func_80131B3C func_80131A54 func_80131A40  + elsewhere tu_109C0:2 tu_F5430:4
+# table D_80129B60 (tu_F9800, 9 ptrs): func_80131E64 func_80131A54 func_80131A40 func_80131C7C func_80131BC0  + elsewhere tu_F5430:4
+# table D_80129D10 (tu_FB4B0, 9 ptrs): func_80131A54 func_80131A40  + elsewhere tu_F5430:4 tu_FB4B0:3
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_801314D0 | 801314D0 | 0x178 | - | func_80131D48 | tu_FB4B0:1 | - | tu_46B40 | 1 | - | - | -
+no | func_80131648 | 80131648 | 0x1E0 | - | - | tu_F5C80:1 | func_80131828 | - | 0 | - | - | -
+no | func_80131828 | 80131828 | 0x1A4 | - | func_80131648 | - | - | - | 0 | - | - | -
+no | func_801319CC | 801319CC | 0x74 | - | - | tu_F5C80:1 | - | - | 0 | - | - | -
+open+ ro:ok da:- | func_80131A40 | 80131A40 | 0x14 | - | - | tbl:D_80129AF0 tbl:D_80129B60 tbl:D_80129D10 | - | - | 0 | - | - | -
+no | func_80131A54 | 80131A54 | 0x50 | - | - | tbl:D_80129AF0 tbl:D_80129B60 tbl:D_80129D10 | - | - | 0 | - | - | -
+no | func_80131AA4 | 80131AA4 | 0x4C | - | func_80131B3C | - | - | - | 0 | - | - | 1: tu_F9800
+open+ ro:ok da:- | func_80131AF0 | 80131AF0 | 0x4C | - | func_80131B84 func_80131C98 func_80131E44 | tu_FB4B0:2 | - | - | 0 | - | - | 1: tu_F9800
+no | func_80131B3C | 80131B3C | 0x48 | - | func_80131E64 | tbl:D_80129AF0 tu_FB4B0:1 | func_80131AA4 | tu_F5430 | 1 | - | - | -
+no | func_80131B84 | 80131B84 | 0x3C | - | func_80131EAC | tu_FB4B0:1 | func_80131AF0 | tu_F5430 | 1 | - | - | -
+open+ ro:ok da:- | func_80131BC0 | 80131BC0 | 0xBC | - | - | tbl:D_80129B60 | - | - | 0 | - | - | -
+no | func_80131C7C | 80131C7C | 0x1C | - | - | tbl:D_80129B60 | - | - | 0 | - | - | -
+no | func_80131C98 | 80131C98 | 0x34 | - | func_80131E64 | - | func_80131AF0 | tu_F5430 | 0 | - | - | -
+no | func_80131CCC | 80131CCC | 0x7C | - | - | tu_F5C80:1 | - | libc tu_25B30 | 2: : Unable to find image | - | - | -
+no | func_80131D48 | 80131D48 | 0xFC | - | - | tu_F5C80:1 | func_801314D0 | libc tu_46B40 | 0 | - | - | -
+no | func_80131E44 | 80131E44 | 0x20 | - | func_80131EAC | - | func_80131AF0 | - | 0 | - | - | -
+no | func_80131E64 | 80131E64 | 0x48 | - | - | tbl:D_80129B60 | func_80131B3C func_80131C98 | - | 1 | - | - | -
+no | func_80131EAC | 80131EAC | 0x3C | - | - | tu_F5C80:1 | func_80131B84 func_80131E44 | - | 1 | - | - | -

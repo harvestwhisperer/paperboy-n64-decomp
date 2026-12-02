@@ -1,0 +1,18 @@
+# src/seg3/tu_FF430  us rom FF430-FF908  vram 80137100-801375D8  14 functions
+# rodata: 10 labels 8012A780-8012AA20
+# table D_8012A7B8 (tu_FF430, 76 ptrs): func_801374B0 func_80137508 func_80137524 func_80137100 func_801375BC func_8013739C func_8013734C func_80137410 func_801373E8 func_801374A0 func_80137420 func_80137474 func_80137448  + elsewhere tu_AFA30:2 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19 tu_FE010:7
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_80137100 | 80137100 | 0x24C | - | - | tbl:D_8012A7B8 | - | libc tu_8FDA0 tu_94390 tu_DBE20 tu_FE010 | 8: SDSE || SDRD || BACK | -; shared 2 | - | -
+no | func_8013734C | 8013734C | 0x50 | - | - | tbl:D_8012A7B8 | - | tu_9FDA0 tu_AFA30 | 0 | -; shared 1 | - | -
+no | func_8013739C | 8013739C | 0x4C | - | - | tbl:D_8012A7B8 | - | tu_9FDA0 tu_AFA30 tu_FE010 | 0 | -; shared 1 | - | 1: tu_107570
+no | func_801373E8 | 801373E8 | 0x28 | - | - | tbl:D_8012A7B8 | - | tu_4D370 | 0 | -; shared 1 | - | 1: tu_FF430
+ro-no ro:align da:- | func_80137410 | 80137410 | 0x10 | - | - | tbl:D_8012A7B8 | - | - | 0 | - | - | 1: tu_107570
+ro-no ro:align da:- | func_80137420 | 80137420 | 0x28 | - | - | tbl:D_8012A7B8 | - | tu_4D370 | 0 | -; shared 1 | - | 1: tu_FF430
+no | func_80137448 | 80137448 | 0x2C | - | - | tbl:D_8012A7B8 | - | tu_4D370 | 0 | -; shared 1 | - | 1: tu_FF430
+no | func_80137474 | 80137474 | 0x2C | - | - | tbl:D_8012A7B8 | - | tu_4D370 | 0 | -; shared 1 | - | 1: tu_FF430
+ro-no ro:align da:- | func_801374A0 | 801374A0 | 0x10 | - | - | tbl:D_8012A7B8 | - | - | 0 | - | - | 1: tu_107570
+ro-no ro:align da:- | func_801374B0 | 801374B0 | 0x24 | - | - | tbl:D_8012A7B8 | - | tu_FE010 | 1 | - | - | -
+no | func_801374D4 | 801374D4 | 0x34 | - | - | tu_A2C70:1 | - | tu_FE010 | 1 | - | - | -
+no | func_80137508 | 80137508 | 0x1C | - | - | tbl:D_8012A7B8 | - | tu_FE010 | 0 | - | - | 1: tu_107570
+no | func_80137524 | 80137524 | 0x98 | - | - | tbl:D_8012A7B8 | - | tu_9FDA0 tu_AFA30 tu_FE010 | 0 | -; shared 1 | - | -
+no | func_801375BC | 801375BC | 0x1C | - | - | tbl:D_8012A7B8 | - | tu_FE010 | 0 | - | - | 1: tu_107570

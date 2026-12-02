@@ -1,0 +1,18 @@
+# src/main/tu_3B130  us rom 3B130-3B714  vram 8003A530-8003AB14  13 functions
+# rodata: 10 labels 80003830-800038E0
+# data: 1 labels 800740B0-800740C0
+# table D_80003840 (tu_3B130, 15 ptrs): func_8003AAF8 func_8003A530 func_8003AA18 func_8003A9E0 func_8003A990 func_8003A938 func_8003A8D4 func_8003A8CC func_8003A87C func_8003A820 func_8003A7AC func_8003A7A4  + elsewhere tu_29ED0:1 tu_3BBA0:2
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_8003A530 | 8003A530 | 0x274 | - | - | tbl:D_80003840 | - | _op_vnew libc tu_46B40 tu_4BF70 | 3 | -; shared 1 | - | -
+no | func_8003A7A4 | 8003A7A4 | 0x8 | - | - | tbl:D_80003840 | - | - | 0 | - | - | -
+no | func_8003A7AC | 8003A7AC | 0x74 | - | - | tbl:D_80003840 | - | - | 1 | - | - | -
+ro-no ro:shared D_80003830 da:- | func_8003A820 | 8003A820 | 0x5C | - | - | tbl:D_80003840 | - | - | 2 | - | - | -
+no | func_8003A87C | 8003A87C | 0x50 | - | - | tbl:D_80003840 | - | - | 0 | - | - | 2: tu_2EEA0 tu_3A0B0
+no | func_8003A8CC | 8003A8CC | 0x8 | - | - | tbl:D_80003840 | - | - | 0 | - | - | -
+no | func_8003A8D4 | 8003A8D4 | 0x64 | - | - | tbl:D_80003840 | - | - | 1 | - | - | -
+no | func_8003A938 | 8003A938 | 0x58 | - | - | tbl:D_80003840 | - | - | 2 | - | - | -
+ro-no ro:shared D_80003830 da:- | func_8003A990 | 8003A990 | 0x50 | - | - | tbl:D_80003840 | - | - | 0 | - | - | 2: tu_2EEA0 tu_3A0B0
+ro-no ro:shared D_80003830 da:- | func_8003A9E0 | 8003A9E0 | 0x38 | - | - | tbl:D_80003840 | - | _op_vdel | 0 | - | - | 3: tu_2EEA0 tu_3A0B0 tu_B8300
+no | func_8003AA18 | 8003AA18 | 0xA0 | - | - | tbl:D_80003840 | - | _op_vnew libc tu_4BF70 | 1 | -; shared 1 | - | -
+no | func_8003AAB8 | 8003AAB8 | 0x40 | - | - | tu_2F750:2 | - | tu_3BBA0 | 1 | - | - | -
+no | func_8003AAF8 | 8003AAF8 | 0x1C | - | - | tbl:D_80003840 | - | tu_3BBA0 | 0 | - | - | 3: tu_2EEA0 tu_3A0B0 tu_3B720

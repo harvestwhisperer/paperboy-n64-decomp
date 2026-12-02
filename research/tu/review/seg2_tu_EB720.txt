@@ -1,0 +1,24 @@
+# src/seg2/tu_EB720  us rom EB720-ECC20  vram 80123340-80124840  20 functions
+# rodata: 14 labels 800BD320-800BD360
+# data: 1 labels 801295D0-801295E0
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_80123340 | 80123340 | 0x1B4 | - | - | tu_E3450:1 tu_FCA00:1 | func_80124260 func_80124660 | _op_vnew tu_24A30 tu_4BF70 tu_ED9F0 | 4 | D_801295D0 | - | -
+no | func_801234F4 | 801234F4 | 0x160 | - | func_801238E8 | tu_E27E0:1 tu_FCA00:1 | func_80124260 | tu_ED9F0 | 1 | - | - | -
+no | func_80123654 | 80123654 | 0x210 | - | - | tu_E27E0:1 | - | sqrtf tu_22520 tu_E2C0 tu_ED9F0 | 1 | - | - | -
+no | func_80123864 | 80123864 | 0x84 | - | func_80124384 | - | - | - | 0 | - | - | -
+no | func_801238E8 | 801238E8 | 0x320 | - | - | tu_E27E0:1 tu_FCA00:1 | func_801234F4 func_80123C08 func_8012409C func_801241A4 | tu_22520 | 0 | - | - | -
+no | func_80123C08 | 80123C08 | 0x494 | - | func_801238E8 | - | func_8012409C | tu_EA5D0 | 3 | - | - | -
+no | func_8012409C | 8012409C | 0xFC | - | func_801238E8 func_80123C08 func_801241A4 | - | - | - | 0 | - | - | -
+no | func_80124198 | 80124198 | 0xC | - | - | tu_7FE0:1 | - | - | 0 | D_801295D0 | - | -
+no | func_801241A4 | 801241A4 | 0xBC | - | func_801238E8 | - | func_8012409C | tu_21F80 | 0 | - | - | -
+ro-no ro:align da:- | func_80124260 | 80124260 | 0x88 | - | func_80123340 func_801234F4 func_801242E8 | - | - | - | 0 | - | - | -
+no | func_801242E8 | 801242E8 | 0x60 | - | func_80124348 | tu_FCA00:1 | func_80124260 | - | 0 | - | - | -
+no | func_80124348 | 80124348 | 0x3C | - | - | tu_FCA00:2 | func_801242E8 | - | 0 | - | - | -
+no | func_80124384 | 80124384 | 0x130 | - | - | tu_E27E0:1 tu_FCA00:1 | func_80123864 | tu_22520 tu_EA5D0 | 2 | - | - | -
+no | func_801244B4 | 801244B4 | 0x110 | - | func_801245C4 func_80124614 | - | - | - | 3 | - | - | -
+no | func_801245C4 | 801245C4 | 0x50 | - | - | tu_E27E0:1 tu_FCA00:1 | func_801244B4 | - | 0 | - | - | -
+no | func_80124614 | 80124614 | 0x4C | - | - | tu_FCA00:1 | func_801244B4 | - | 0 | - | - | -
+open ro:- da:- | func_80124660 | 80124660 | 0xEC | - | func_80123340 func_801247C8 | - | - | _op_vdel tu_24A30 | 0 | - | - | -
+no | func_8012474C | 8012474C | 0x7C | - | func_8012480C | - | - | - | 0 | - | - | -
+no | func_801247C8 | 801247C8 | 0x44 | - | - | tu_90C10:1 tu_FCA00:1 | func_80124660 | tu_4BF70 | 0 | - | - | -
+no | func_8012480C | 8012480C | 0x34 | - | - | tu_90C10:1 tu_FCA00:1 | func_8012474C | tu_24A30 | 0 | - | - | -

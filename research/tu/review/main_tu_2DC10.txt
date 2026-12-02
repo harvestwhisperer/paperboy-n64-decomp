@@ -1,0 +1,16 @@
+# src/main/tu_2DC10  us rom 2DC10-2EBE8  vram 8002D010-8002DFE8  11 functions
+# rodata: 6 labels 80002A60-80002AC0
+# data: 1 labels 80072BE0-80072BF0
+# table D_80002A78 (tu_2DC10, 8 ptrs): func_8002DE34 func_8002DDD0 func_8002DCD0 func_8002DC40 func_8002DF60 func_8002DE98 func_8002DBC8  + elsewhere tu_1AA60:1
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_8002D010 | 8002D010 | 0xBAC | - | func_8002DBF8 | tu_318E0:2 | - | tu_2C6A0 tu_318E0 | 4 | - | - | -
+no | func_8002DBBC | 8002DBBC | 0xC | - | - | tu_7FE0:1 | - | - | 0 | D_80072BE0 | - | -
+no | func_8002DBC8 | 8002DBC8 | 0x30 | - | - | tbl:D_80002A78 | - | - | 0 | - | - | -
+no | func_8002DBF8 | 8002DBF8 | 0x48 | - | - | tu_318E0:2 | func_8002D010 | - | 0 | - | - | -
+ro-no ro:order da:shared D_80072BE0 | func_8002DC40 | 8002DC40 | 0x90 | - | - | tbl:D_80002A78 | - | - | 0 | - | - | -
+ro-no ro:order da:shared D_80072BE0 | func_8002DCD0 | 8002DCD0 | 0x100 | - | - | tbl:D_80002A78 | - | _op_vnew tu_29B80 tu_313F0 tu_4BF70 | 2 | D_80072BE0 | - | -
+ro-no ro:shared D_80002A60 da:shared D_80072BE0 | func_8002DDD0 | 8002DDD0 | 0x64 | - | - | tbl:D_80002A78 | - | _op_vnew tu_4BF70 | 1 | D_80072BE0 | - | -
+no | func_8002DE34 | 8002DE34 | 0x64 | - | - | tbl:D_80002A78 | - | _op_vnew tu_4BF70 | 1 | D_80072BE0 | - | -
+no | func_8002DE98 | 8002DE98 | 0xC8 | - | func_8002DF60 | tbl:D_80002A78 | - | _op_vdel tu_1AA60 | 0 | - | - | -
+ro-no ro:align da:- | func_8002DF60 | 8002DF60 | 0x48 | - | - | tbl:D_80002A78 | func_8002DE98 | tu_1AA60 | 1 | - | - | -
+no | func_8002DFA8 | 8002DFA8 | 0x40 | - | - | tu_2EBF0:1 tu_39890:1 | - | tu_1AA60 | 1 | - | - | -

@@ -1,0 +1,11 @@
+# src/main/tu_177B0  us rom 177B0-1787C  vram 80016BB0-80016C7C  7 functions
+# rodata: 1 labels 80001320-800013A0
+# table D_80001320 (tu_177B0, 15 ptrs): func_80016BD4 func_80016BBC func_80016BB0  + elsewhere tu_16970:12
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_80016BB0 | 80016BB0 | 0xC | - | func_80016BD4 | tbl:D_80001320 tu_2C9A0:1 | - | - | 0 | - | - | -
+no | func_80016BBC | 80016BBC | 0x18 | - | - | tbl:D_80001320 | - | - | 0 | - | - | -
+no | func_80016BD4 | 80016BD4 | 0x48 | - | - | tbl:D_80001320 tu_2C9A0:1 | func_80016BB0 | tu_16970 | 1 | - | - | -
+no | func_80016C1C | 80016C1C | 0x3C | - | - | tu_2C9A0:1 | - | tu_16970 | 1 | - | - | -
+no | func_80016C58 | 80016C58 | 0xC | - | - | - | - | - | 0 | - | - | -
+no | func_80016C64 | 80016C64 | 0xC | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | func_80016C70 | 80016C70 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_10B520 tu_1AA60 tu_42940

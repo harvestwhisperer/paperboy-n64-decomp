@@ -1,0 +1,13 @@
+# src/seg2/tu_D04A0  us rom D04A0-D0704  vram 801080C0-80108324  9 functions
+# rodata: 2 labels 800BB010-800BB200
+# table D_800BB018 (tu_D04A0, 59 ptrs): func_80108184 func_801081DC func_8010829C func_801080C0 func_80108124 func_801082E8  + elsewhere tu_BFF50:17 tu_C2F00:17 tu_EA5D0:19
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_801080C0 | 801080C0 | 0x64 | - | - | tbl:D_800BB018 | - | tu_BFF50 | 0 | - | - | -
+no | func_80108124 | 80108124 | 0x58 | - | - | tbl:D_800BB018 | - | tu_BFF50 | 0 | - | - | -
+no | func_8010817C | 8010817C | 0x8 | - | - | tu_BA380:1 | - | - | 0 | - | - | -
+no | func_80108184 | 80108184 | 0x24 | - | - | tbl:D_800BB018 | - | tu_C2F00 | 1 | - | - | -
+no | func_801081A8 | 801081A8 | 0x34 | - | - | tu_BA380:1 | - | tu_C2F00 | 1 | - | - | -
+no | func_801081DC | 801081DC | 0xC0 | - | - | tbl:D_800BB018 | - | tu_C2F00 tu_D730 tu_DDF60 | 1: COLLIDE | -; shared 1 | - | -
+no | func_8010829C | 8010829C | 0x4C | - | - | tbl:D_800BB018 | - | tu_C2F00 | 0 | - | - | -
+no | func_801082E8 | 801082E8 | 0x30 | - | - | tbl:D_800BB018 | - | tu_C2F00 | 0 | - | - | -
+no | func_80108318 | 80108318 | 0xC | - | - | - | - | - | 0 | - | - | 2: tu_318E0 tu_984C0

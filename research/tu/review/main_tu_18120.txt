@@ -1,0 +1,50 @@
+# src/main/tu_18120  us rom 18120-1AA54  vram 80017520-80019E54  41 functions
+# rodata: 10 labels 80001530-800015D0
+# data: 5 labels 8006F620-80070AF0
+# bss: 2 labels 8008CA40-8008CB10
+# ctor list: func_80018F2C
+# dtor list: func_80018F6C
+# table D_80001580 (tu_18120, 9 ptrs): func_80017520 func_80019D08 func_800198C4  + elsewhere tu_109C0:6
+# table D_80002A08 (tu_2D1C0, 10 ptrs): func_80017520  + elsewhere tu_2D1C0:8 tu_46B40:1
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_80017520 | 80017520 | 0x1CC | - | - | tbl:D_80001580 tbl:D_80002A08 | func_800176EC func_800179CC func_80017DA8 func_8001908C | libc | 1 | D_8006F624 D_8008CA40; shared 2 | - | -
+no | func_800176EC | 800176EC | 0x1E4 | - | func_80017520 | - | func_80019648 func_80019724 func_80019800 | _op_vdel _op_vnew sprintf | 2: Incomplete font image: %s\nmissing chara | D_8006F624 | - | -
+ro-no ro:shared D_80001530 da:shared D_8006F624 | func_800178D0 | 800178D0 | 0xFC | - | func_80019648 func_80019724 | - | - | - | 0 | D_8006F624 | - | -
+no | func_800179CC | 800179CC | 0x3DC | - | func_80017520 | - | - | - | 1 | - | - | -
+no | func_80017DA8 | 80017DA8 | 0x1D8 | - | func_80017520 | - | - | - | 0 | D_8006F624 D_8008CA40 | - | -
+ro-no ro:shared D_80001530 da:shared D_8006F624 | func_80017F80 | 80017F80 | 0x42C | - | - | - | func_80019398 | tu_10CC0 | 4 | - | - | -
+no | func_800183AC | 800183AC | 0x404 | - | - | - | func_80018B94 func_80019398 | tu_10CC0 | 2 | D_8008CA90 | - | -
+ro-no ro:shared D_80001530 da:shared D_8006F624 | func_800187B0 | 800187B0 | 0x26C | - | - | tu_318E0:1 | func_80018B94 func_80019398 | tu_10CC0 | 0 | D_8008CA90 | - | -
+no | func_80018A1C | 80018A1C | 0x178 | - | func_80018B94 | - | - | - | 0 | - | - | -
+no | func_80018B94 | 80018B94 | 0x398 | - | func_800183AC func_800187B0 func_800190B8 func_80019250 | - | func_80018A1C | - | 1 | D_8008CA90 | - | -
+no | func_80018F2C | 80018F2C | 0x40 | - | - | - | - | tu_27750 tu_29B80 | 1 | D_8008CA40 | ctor | -
+no | func_80018F6C | 80018F6C | 0x24 | - | - | - | - | tu_27B10 | 0 | D_8008CA40 | dtor | -
+ro-no ro:shared D_80001530 da:shared D_8006F624 | func_80018F90 | 80018F90 | 0xF0 | - | - | - | - | - | 0 | - | - | -
+ro-no ro:shared D_80001530 da:shared D_8006F624 | func_80019080 | 80019080 | 0xC | - | - | tu_7FE0:1 | - | - | 0 | -; shared 1 | - | -
+no | func_8001908C | 8001908C | 0x2C | - | func_80017520 | - | - | - | 0 | - | - | -
+no | func_800190B8 | 800190B8 | 0x198 | - | - | tu_318E0:1 | func_80018B94 | tu_10CC0 | 0 | D_8008CA90 | - | -
+ro-no ro:shared D_80001530 da:shared D_8006F624 | func_80019250 | 80019250 | 0x148 | - | - | tu_318E0:1 | func_80018B94 | - | 0 | D_8008CA90 | - | -
+no | func_80019398 | 80019398 | 0x70 | - | func_80017F80 func_800183AC func_800187B0 func_80019408 func_80019520 | - | - | - | 0 | - | - | -
+no | func_80019408 | 80019408 | 0x118 | - | - | tu_FB4B0:1 | func_80019398 | string | 0 | - | - | -
+ro-no ro:shared D_80001530 da:shared D_8006F624 | func_80019520 | 80019520 | 0x128 | - | - | tu_FB4B0:1 | func_80019398 | tu_10CC0 | 0 | - | - | -
+no | func_80019648 | 80019648 | 0xDC | - | func_800176EC | - | func_800178D0 | - | 0 | D_8006F624 | - | -
+no | func_80019724 | 80019724 | 0xDC | - | func_800176EC | - | func_800178D0 | - | 0 | D_8006F624 | - | -
+ro-no ro:shared D_80001530 da:shared D_8006F624 | func_80019800 | 80019800 | 0xC4 | - | func_800176EC | - | - | - | 0 | D_8006F624 | - | -
+no | func_800198C4 | 800198C4 | 0x60 | - | func_80019D08 | tbl:D_80001580 tu_2D1C0:1 | - | _op_vdel | 0 | - | - | -
+no | func_80019924 | 80019924 | 0x6C | - | func_80019990 func_80019ABC func_80019BE8 | - | - | _op_vnew tu_4BF70 | 1 | -; shared 1 | - | -
+ro-no ro:ok da:align | func_80019990 | 80019990 | 0x12C | - | - | - | func_80019924 | tu_10CC0 | 0 | - | - | -
+no | func_80019ABC | 80019ABC | 0x12C | - | - | - | func_80019924 | - | 0 | D_8006F628 | - | -
+no | func_80019BE8 | 80019BE8 | 0xF4 | - | - | tu_17910:1 | func_80019924 | tu_10CC0 | 0 | - | - | -
+no | func_80019CDC | 80019CDC | 0x2C | - | func_80019D58 | - | - | - | 0 | - | - | -
+no | func_80019D08 | 80019D08 | 0x50 | - | - | tbl:D_80001580 tu_2D1C0:1 | func_800198C4 | tu_4BF70 | 1 | - | - | -
+no | func_80019D58 | 80019D58 | 0x40 | - | - | tu_2D1C0:1 | func_80019CDC | - | 1 | - | - | -
+no | func_80019D98 | 80019D98 | 0x18 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | func_80019DB0 | 80019DB0 | 0x18 | - | - | - | - | - | 0 | - | - | -
+no | func_80019DC8 | 80019DC8 | 0xC | - | - | - | - | - | 0 | - | - | -
+no | func_80019DD4 | 80019DD4 | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | func_80019DDC | 80019DDC | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_11570 tu_23450 tu_3DE40 tu_94AA0 tu_E1460
+no | func_80019DE8 | 80019DE8 | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_146D0
+no | func_80019DF4 | 80019DF4 | 0xC | - | - | - | - | - | 0 | - | - | 11: tu_108960 tu_10A650 tu_10B520 tu_29290 tu_38440 tu_41CE0
+open ro:- da:- | func_80019E00 | 80019E00 | 0x28 | - | - | - | - | - | 0 | - | - | -
+no | func_80019E28 | 80019E28 | 0x20 | - | - | - | - | - | 0 | - | - | -
+no | func_80019E48 | 80019E48 | 0xC | - | - | - | - | - | 0 | - | - | -

@@ -1,0 +1,32 @@
+# src/seg2/tu_D9920  us rom D9920-DB5A8  vram 80111540-801131C8  29 functions
+# rodata: 17 labels 800BBA20-800BBA80
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_80111540 | 80111540 | 0x148 | - | - | - | - | tu_E2C0 | 1 | - | - | -
+no | func_80111688 | 80111688 | 0x1B0 | - | func_80111DE8 func_80111F74 func_80112110 func_80112B9C func_80112CD0 func_80112E90 func_80112F78 | tu_8BA90:1 tu_D71A0:1 | - | _op_vdel _op_vnew sqrtf | 0 | - | - | -
+no | func_80111838 | 80111838 | 0x218 | - | - | tu_D71A0:1 | func_80112DE8 | - | 0 | - | - | -
+ro-no ro:align da:- | func_80111A50 | 80111A50 | 0x398 | - | func_80112DE8 | - | - | - | 7 | - | - | -
+no | func_80111DE8 | 80111DE8 | 0x18C | - | func_80112CA4 | - | func_80111688 | _op_vdel _op_vnew string | 0 | - | - | -
+no | func_80111F74 | 80111F74 | 0x19C | - | - | - | func_80111688 | _op_vdel _op_vnew string | 1 | - | - | -
+ro-no ro:align da:- | func_80112110 | 80112110 | 0x150 | - | - | - | func_80111688 | _op_vdel _op_vnew string | 0 | - | - | -
+ro-no ro:align da:- | func_80112260 | 80112260 | 0x3F4 | - | - | tu_CA860:2 | func_80112654 func_8011293C | - | 2 | - | - | -
+no | func_80112654 | 80112654 | 0x1C4 | - | func_80112260 | - | - | tu_E2C0 | 1 | - | - | -
+no | func_80112818 | 80112818 | 0x124 | - | - | - | - | - | 1 | - | - | -
+no | func_8011293C | 8011293C | 0x1A8 | - | func_80112260 | - | - | - | 0 | - | - | -
+no | func_80112AE4 | 80112AE4 | 0x94 | - | - | - | - | tu_E2C0 | 0 | - | - | -
+no | func_80112B78 | 80112B78 | 0x10 | - | - | tu_8BA90:1 | - | - | 0 | - | - | -
+no | func_80112B88 | 80112B88 | 0x14 | - | - | tu_D71A0:1 | - | - | 0 | - | - | -
+no | func_80112B9C | 80112B9C | 0x44 | - | - | tu_8BA90:1 | func_80111688 | - | 0 | - | - | -
+ro-no ro:align da:- | func_80112BE0 | 80112BE0 | 0x94 | - | - | tu_C2F00:5 tu_D71A0:1 | - | - | 0 | - | - | -
+no | func_80112C74 | 80112C74 | 0x30 | - | - | tu_D71A0:1 | - | - | 0 | - | - | -
+no | func_80112CA4 | 80112CA4 | 0x20 | - | - | tu_8BA90:1 | func_80111DE8 | - | 0 | - | - | -
+no | func_80112CC4 | 80112CC4 | 0xC | - | - | - | - | - | 0 | - | - | 2: tu_146D0 tu_3D640
+ro-no ro:align da:- | func_80112CD0 | 80112CD0 | 0x1C | - | - | tu_8BA90:1 | func_80111688 | - | 0 | - | - | -
+no | func_80112CEC | 80112CEC | 0xB4 | - | - | tu_8BA90:1 | - | - | 0 | - | - | -
+ro-no ro:align da:- | func_80112DA0 | 80112DA0 | 0x48 | - | - | tu_D71A0:1 | - | - | 0 | - | - | -
+no | func_80112DE8 | 80112DE8 | 0xA8 | - | func_80111838 | - | func_80111A50 | - | 1 | - | - | -
+ro-no ro:align da:- | func_80112E90 | 80112E90 | 0xE8 | - | - | tu_BA380:2 tu_BFF50:1 | func_80111688 | _op_vdel _op_vnew string | 0 | - | - | 1: tu_D9920
+no | func_80112F78 | 80112F78 | 0xE8 | - | - | - | func_80111688 | _op_vdel _op_vnew string | 0 | - | - | 1: tu_D9920
+ro-no ro:align da:- | func_80113060 | 80113060 | 0x8 | - | - | tu_BA380:2 | - | - | 0 | - | - | -
+no | func_80113068 | 80113068 | 0x80 | - | - | - | - | - | 0 | - | - | -
+no | func_801130E8 | 801130E8 | 0x98 | - | - | tu_B38C0:1 tu_B8300:2 tu_BFF50:2 | - | _op_vdel tu_4BF70 | 0 | - | - | -
+ro-no ro:align da:- | func_80113180 | 80113180 | 0x48 | - | - | tu_B38C0:1 tu_B8300:1 tu_BFF50:2 | - | - | 2 | - | - | -

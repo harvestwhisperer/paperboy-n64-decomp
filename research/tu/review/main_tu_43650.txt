@@ -1,0 +1,22 @@
+# src/main/tu_43650  us rom 43650-43DC8  vram 80042A50-800431C8  17 functions
+# rodata: 3 labels 80004660-800047F0
+# data: 1 labels 80076380-80076390
+# table D_80004668 (tu_43650, 4 ptrs): func_80042E9C func_80042CAC func_80042FCC func_80042F30
+# cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
+START | func_80042A50 | 80042A50 | 0x168 | - | func_80043188 | - | - | libc | 0 | - | - | -
+no | func_80042BB8 | 80042BB8 | 0xD8 | - | - | - | - | libc | 0 | - | - | -
+open ro:- da:- | func_80042C90 | 80042C90 | 0x1C | - | - | - | - | - | 1: \\ | - | - | -
+no | func_80042CAC | 80042CAC | 0xBC | - | - | tbl:D_80004668 | - | libc string tu_4BF70 | 1 | D_80076380 | - | -
+no | func_80042D68 | 80042D68 | 0xD4 | - | - | - | - | libc | 0 | - | - | -
+no | func_80042E3C | 80042E3C | 0x60 | - | - | - | - | - | 0 | - | - | -
+no | func_80042E9C | 80042E9C | 0x94 | - | - | tbl:D_80004668 | - | tu_4BF70 | 0 | - | - | -
+ro-no ro:shared D_80004660 da:shared D_80076380 | func_80042F30 | 80042F30 | 0x9C | - | func_800430F0 | tbl:D_80004668 | - | _op_vdel | 0 | D_80076380 | - | -
+no | func_80042FCC | 80042FCC | 0xFC | - | - | tbl:D_80004668 | - | _op_vnew libc tu_4BF70 | 1 | D_80076380 | - | -
+no | func_800430C8 | 800430C8 | 0x28 | - | func_80043140 | - | - | - | 0 | D_80076380 | - | -
+ro-no ro:align da:shared D_80076380 | func_800430F0 | 800430F0 | 0x50 | - | - | - | func_80042F30 | tu_4BF70 | 1 | - | - | -
+ro-no ro:shared D_80004668 da:shared D_80076380 | func_80043140 | 80043140 | 0x34 | - | - | - | func_800430C8 | - | 1 | - | - | -
+no | func_80043174 | 80043174 | 0xC | - | - | - | - | - | 0 | D_80076380 | - | -
+open ro:- da:- | func_80043180 | 80043180 | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | func_80043188 | 80043188 | 0x28 | - | - | - | func_80042A50 | - | 0 | - | - | -
+open ro:- da:- | func_800431B0 | 800431B0 | 0xC | - | - | - | - | - | 0 | - | - | 9: tu_108960 tu_17910 tu_23450 tu_41CE0 tu_90C10 tu_B38C0
+no | func_800431BC | 800431BC | 0xC | - | - | - | - | - | 0 | - | - | -
