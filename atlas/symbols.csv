@@ -174,7 +174,8 @@ D_80001574,rodata,,80001574,80001574,,src/main/tu_18120,,auto,
 D_80001578,rodata,,80001578,80001578,,src/main/tu_18120,,auto,
 D_8000157C,rodata,,8000157C,8000157C,,src/main/tu_18120,,auto,
 _vt.11GolFontBase,rodata,,80001580,80001580,,src/main/tu_18120,,tentative,
-D_800015D0,rodata,,800015D0,800015D0,,src/main/tu_1AA60,,auto,
+D_800015D0,rodata,,800015D0,800015D0,,src/main/tu_1AA60,,auto,_vt.12TiledSurface (tu_1AA60 emits it; aliased there until renamed)
+D_80001618,rodata,,80001618,80001618,,pad/main_80001618,,auto,linker padding after tu_1AA60's .rodata
 D_80001620,rodata,,80001620,80001620,,src/main/tu_1BE30,,auto,string: newline File:
 D_80001628,rodata,,80001628,80001628,,src/main/tu_1BE30,,auto,
 jtbl_80001630,rodata,,80001630,80001630,,src/main/tu_1BE30,,auto,
@@ -186,14 +187,15 @@ D_80001800,rodata,,80001800,80001800,,src/main/tu_1F7F0,,auto,
 D_80001804,rodata,,80001804,80001804,,src/main/tu_1F7F0,,auto,
 D_80001808,rodata,,80001808,80001808,,src/main/tu_1F7F0,,auto,
 D_8000180C,rodata,,8000180C,8000180C,,src/main/tu_1F7F0,,auto,
-D_80001810,rodata,,80001810,80001810,,src/main/tu_1F7F0,,auto,
-D_80001814,rodata,,80001814,80001814,,src/main/tu_1F7F0,,auto,
+D_80001810,rodata,,80001810,80001810,,src/main/tu_1F7F0,literal,auto,1.0f (Unk_80001820::vfunc4)
+D_80001814,rodata,,80001814,80001814,,src/main/tu_1F7F0,literal,auto,-1.0f (Unk_80001820::vfunc4)
 D_80001818,rodata,,80001818,80001818,,src/main/tu_1F7F0,,auto,
 _vt.12Unk_80001820,rodata,,80001820,80001820,,src/main/tu_1F7F0,,auto,
 D_800018E8,rodata,,800018E8,800018E8,,src/main/tu_1F7F0,,auto,
 D_800018EC,rodata,,800018EC,800018EC,,src/main/tu_1F7F0,,auto,
-D_800018F0,rodata,,800018F0,800018F0,,src/main/tu_1F7F0,,auto,
-D_800018F4,rodata,,800018F4,800018F4,,src/main/tu_1F7F0,,auto,
+D_800018F0,rodata,,800018F0,800018F0,,src/main/tu_1F7F0,literal,auto,-1.0f (func_8001FF48)
+D_800018F4,rodata,,800018F4,800018F4,,src/main/tu_1F7F0,literal,auto,1.0f (func_8001FFC8)
+D_800018F8,rodata,,800018F8,800018F8,,pad/main_800018F8,,auto,linker padding after tu_1F7F0's .rodata
 D_80001900,rodata,,80001900,80001900,,src/main/tu_21010,literal,auto,
 D_80001904,rodata,,80001904,80001904,,src/main/tu_21010,literal,auto,
 D_8000190C,rodata,,8000190C,8000190C,,src/main/tu_21010,literal,auto,
@@ -322,8 +324,9 @@ D_80002A68,rodata,,80002A68,80002A68,,src/main/tu_2DC10,,auto,
 D_80002A6C,rodata,,80002A6C,80002A6C,,src/main/tu_2DC10,,auto,
 D_80002A70,rodata,,80002A70,80002A70,,src/main/tu_2DC10,,auto,
 D_80002A78,rodata,,80002A78,80002A78,,src/main/tu_2DC10,,auto,
-D_80002AC0,rodata,,80002AC0,80002AC0,,src/main/tu_2EBF0,,auto,
-_vt.12Unk_80002AC8,rodata,,80002AC8,80002AC8,,src/main/tu_2EBF0,,auto,
+D_80002AC0,rodata,,80002AC0,80002AC0,,src/main/tu_2EBF0,literal,auto,""""" (__assert message of func_8002E154)"
+_vt.12Unk_80002AC8,rodata,,80002AC8,80002AC8,,src/main/tu_2EBF0,,auto,vtable of Unk_80002AC8 (a texture set; emitted by tu_2EBF0's C)
+D_80002B18,rodata,,80002B18,80002B18,,pad/main_80002B18,,auto,linker padding after tu_2EBF0's .rodata
 D_80002B20,rodata,,80002B20,80002B20,,src/main/tu_2EEA0,literal,auto,empty string
 D_80002B24,rodata,,80002B24,80002B24,,src/main/tu_2EEA0,literal,auto,float 127
 D_80002B28,rodata,,80002B28,80002B28,,src/main/tu_2EEA0,literal,auto,float 32
@@ -332,15 +335,17 @@ D_80002BB0,rodata,,80002BB0,80002BB0,,src/main/tu_2EEA0,literal,auto,float 127
 D_80002BB4,rodata,,80002BB4,80002BB4,,src/main/tu_2EEA0,literal,auto,float 32
 D_80002BB8,rodata,,80002BB8,80002BB8,,src/main/tu_2EEA0,literal,auto,float 0.03125
 D_80002BBC,rodata,,80002BBC,80002BBC,,src/main/tu_2EEA0,literal,auto,float 127
-D_80002BC0,rodata,,80002BC0,80002BC0,,src/main/tu_2F430,,auto,
-D_80002BC8,rodata,,80002BC8,80002BC8,,src/main/tu_2F430,,auto,
-D_80002C28,rodata,,80002C28,80002C28,,src/main/tu_2F430,,auto,
-D_80002C40,rodata,,80002C40,80002C40,,src/main/tu_2F750,,auto,
+D_80002BC0,rodata,,80002BC0,80002BC0,,src/main/tu_2F430,literal,auto,""""" (__assert message of func_8002E988)"
+D_80002BC8,rodata,,80002BC8,80002BC8,,src/main/tu_2F430,,auto,_vt.12Unk_80002BC8 (tu_2F430 emits it; aliased there until renamed)
+D_80002C28,rodata,,80002C28,80002C28,,src/main/tu_2F430,static,auto,local copy of _vt.12Unk_80002C28 (the compiler emits it in each TU that constructs one)
+D_80002C38,rodata,,80002C38,80002C38,,pad/main_80002C38,,auto,linker padding after tu_2F430's .rodata
+D_80002C40,rodata,,80002C40,80002C40,,src/main/tu_2F750,,auto,""""" of tu_2F750's asserts (a stub: the ROM puts it before earlier functions' float literals)"
 D_80002C44,rodata,,80002C44,80002C44,,src/main/tu_2F750,,auto,
 D_80002C48,rodata,,80002C48,80002C48,,src/main/tu_2F750,,auto,
 D_80002C4C,rodata,,80002C4C,80002C4C,,src/main/tu_2F750,,auto,
 D_80002C50,rodata,,80002C50,80002C50,,src/main/tu_2F750,,auto,
-D_80002C58,rodata,,80002C58,80002C58,,src/main/tu_2F750,,auto,
+D_80002C58,rodata,,80002C58,80002C58,,src/main/tu_2F750,,auto,_vt.12Unk_80002C58 (tu_2F750 emits it; aliased there until renamed)
+D_80002CE8,rodata,,80002CE8,80002CE8,,pad/main_80002CE8,,auto,linker padding after tu_2F750's .rodata
 D_80002CF0,rodata,,80002CF0,80002CF0,,src/main/tu_313F0,literal,auto,empty string
 _vt.12Unk_80002CF8,rodata,,80002CF8,80002CF8,,src/main/tu_313F0,,auto,
 D_80002D48,rodata,,80002D48,80002D48,,pad/main_80002D48,,auto,linker padding after tu_313F0's .rodata
@@ -1292,18 +1297,18 @@ func_80019DF4,func,,80019DF4,80019E04,,src/main/tu_18120,,auto,
 func_80019E00,func,,80019E00,80019E10,,src/main/tu_18120,,auto,
 func_80019E28,func,,80019E28,80019E38,,src/main/tu_18120,,auto,
 func_80019E48,func,,80019E48,80019E58,,src/main/tu_18120,,auto,
-func_80019E60,func,,80019E60,80019E70,,src/main/tu_1AA60,,auto,
+func_80019E60,func,,80019E60,80019E70,,src/main/tu_1AA60,,auto,TiledSurface::vfunc5: loads the image file into the tiles
 func_8001A008,func,,8001A008,8001A018,,src/main/tu_1AA60,,auto,
 func_8001A470,func,,8001A470,8001A480,,src/main/tu_1AA60,,auto,
 func_8001AC14,func,,8001AC14,8001AC24,,src/main/tu_1AA60,,auto,
-func_8001AD40,func,,8001AD40,8001AD50,,src/main/tu_1AA60,,auto,
-func_8001AD6C,func,,8001AD6C,8001AD7C,,src/main/tu_1AA60,,auto,
+func_8001AD40,func,,8001AD40,8001AD50,,src/main/tu_1AA60,,auto,"static init of D_8006F630 (GolBmpFile) and D_80070508 (GolTgaFile): mid-TU, cut evidence"
+func_8001AD6C,func,,8001AD6C,8001AD7C,,src/main/tu_1AA60,,auto,"static fini of D_8006F630 and D_80070508: mid-TU, cut evidence"
 func_8001ADA0,func,,8001ADA0,8001ADB0,,src/main/tu_1AA60,,auto,
 func_8001AE20,func,,8001AE20,8001AE30,,src/main/tu_1AA60,,auto,
 func_8001AE54,func,,8001AE54,8001AE64,,src/main/tu_1AA60,,auto,
 func_8001AEA4,func,,8001AEA4,8001AEB4,,src/main/tu_1AA60,,auto,
-func_8001AEC0,func,,8001AEC0,8001AED0,,src/main/tu_1AA60,,auto,
-func_8001AF10,func,,8001AF10,8001AF20,,src/main/tu_1AA60,,auto,
+func_8001AEC0,func,,8001AEC0,8001AED0,,src/main/tu_1AA60,,auto,_._12TiledSurface: TiledSurface destructor (NON_MATCHING draft until renamed)
+func_8001AF10,func,,8001AF10,8001AF20,,src/main/tu_1AA60,,auto,TiledSurface constructor (__12TiledSurface; asm label until renamed)
 func_8001AF64,func,,8001AF64,8001AF74,,src/main/tu_1AA60,,auto,
 func_8001AF7C,func,,8001AF7C,8001AF8C,,src/main/tu_1AA60,,auto,
 func_8001AF94,func,,8001AF94,8001AFA4,,src/main/tu_1AA60,,auto,
@@ -1961,9 +1966,9 @@ func_8002E880,func,,8002E880,8002E880,,src/main/tu_2F430,,auto,
 func_8002E90C,func,,8002E90C,8002E90C,,src/main/tu_2F430,,auto,
 func_8002E928,func,,8002E928,8002E928,,src/main/tu_2F430,,auto,
 func_8002E988,func,,8002E988,8002E988,,src/main/tu_2F430,,auto,
-func_8002EA58,func,,8002EA58,8002EA58,,src/main/tu_2F430,,auto,
-func_8002EAA0,func,,8002EAA0,8002EAA0,,src/main/tu_2F430,,auto,
-func_8002EAD8,func,,8002EAD8,8002EAD8,,src/main/tu_2F430,,auto,
+func_8002EA58,func,,8002EA58,8002EA58,,src/main/tu_2F430,,auto,_._12Unk_80002BC8: material set destructor (NON_MATCHING draft until renamed)
+func_8002EAA0,func,,8002EAA0,8002EAA0,,src/main/tu_2F430,,auto,__12Unk_80002BC8: material set constructor (asm label until renamed)
+func_8002EAD8,func,,8002EAD8,8002EAD8,,src/main/tu_2F430,static,auto,local copy of Unk_80002C28's implicit destructor (_._12Unk_80002C28)
 func_8002EB00,func,,8002EB00,8002EB00,,src/main/tu_2F700,,auto,
 func_8002EB08,func,,8002EB08,8002EB08,,src/main/tu_2F700,,auto,
 func_8002EB50,func,,8002EB50,8002EB50,,src/main/tu_2F750,,auto,
@@ -1981,8 +1986,8 @@ func_800303E8,func,,800303E8,800303E8,,src/main/tu_2F750,,auto,
 func_8003049C,func,,8003049C,8003049C,,src/main/tu_2F750,,auto,
 func_80030510,func,,80030510,80030510,,src/main/tu_2F750,,auto,
 func_80030690,func,,80030690,80030690,,src/main/tu_2F750,,auto,
-func_80030740,func,,80030740,80030740,,src/main/tu_2F750,,auto,
-func_80030788,func,,80030788,80030788,,src/main/tu_2F750,,auto,
+func_80030740,func,,80030740,80030740,,src/main/tu_2F750,,auto,_._12Unk_80002C58: destructor (NON_MATCHING draft until renamed)
+func_80030788,func,,80030788,80030788,,src/main/tu_2F750,,auto,__12Unk_80002C58: constructor (asm label until renamed)
 func_800307C8,func,,800307C8,800307C8,,src/main/tu_2F750,,auto,
 func_800307D4,func,,800307D4,800307D4,,src/main/tu_2F750,,auto,
 func_800307E0,func,,800307E0,800307E0,,src/main/tu_2F750,,auto,

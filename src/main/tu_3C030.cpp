@@ -1,4 +1,6 @@
 #include "common.h"
+#include "types/unk_80003AD8.h"
+#include "types/render/gol_render_device.h"
 
 INCLUDE_RODATA("src/main/tu_3C030", D_80003A80);
 
@@ -18,36 +20,89 @@ INCLUDE_RODATA("src/main/tu_3C030", D_80003ABC);
 
 INCLUDE_ASM("src/main/tu_3C030", func_8003BFC8);
 
-INCLUDE_ASM("src/main/tu_3C030", func_8003C360);
+void Unk_80003AD8::vfunc11(GolRenderDevice* dev) {
+    for (u32 i = 0; i < billboardCount; i++) {
+        dev->vfunc45((UNK)((u8*)billboards + i * 0x68));
+    }
+}
 
-INCLUDE_ASM("src/main/tu_3C030", func_8003C3DC);
+void Unk_80003AD8::vfunc10(SceneRenderer* r) {
+    for (u32 i = 0; i < animEntityCount; i++) {
+        animEntities[i].vfunc8(r);
+    }
+}
 
-INCLUDE_ASM("src/main/tu_3C030", func_8003C45C);
+void Unk_80003AD8::vfunc9(SceneRenderer* r) {
+    for (u32 i = 0; i < entityCount; i++) {
+        entities[i].vfunc8(r);
+    }
+}
 
-INCLUDE_ASM("src/main/tu_3C030", func_8003C4DC);
+void Unk_80003AD8::vfunc8(GolRenderDevice* dev) {
+    for (u32 i = 0; i < unk58; i++) {
+        dev->vfunc36((UNK)((u8*)unkA0 + i * 0x88));
+    }
+}
 
-INCLUDE_ASM("src/main/tu_3C030", func_8003C558);
+void* Unk_80003AD8::vfunc21(u32 i) {
+    return (u8*)cameras + i * 0x290;
+}
 
-INCLUDE_ASM("src/main/tu_3C030", func_8003C578);
+void* Unk_80003AD8::vfunc20(u32 i) {
+    return (u8*)unk110 + i * 0x14;
+}
 
-INCLUDE_ASM("src/main/tu_3C030", func_8003C590);
+void* Unk_80003AD8::vfunc19(u32 i) {
+    return (u8*)billboards + i * 0x68;
+}
 
-INCLUDE_ASM("src/main/tu_3C030", func_8003C5B0);
+void* Unk_80003AD8::vfunc18(u32 i) {
+    return (u8*)unk108 + i * 0x2C;
+}
 
-INCLUDE_ASM("src/main/tu_3C030", func_8003C5D0);
+void* Unk_80003AD8::vfunc17(u32 i) {
+    return (u8*)unk104 + i * 0x1C;
+}
 
-INCLUDE_ASM("src/main/tu_3C030", func_8003C5E8);
+void* Unk_80003AD8::vfunc16(u32 i) {
+    return &materialTables[i];
+}
 
-INCLUDE_ASM("src/main/tu_3C030", func_8003C600);
+void* Unk_80003AD8::vfunc15(u32 i) {
+    return &models[i];
+}
 
-INCLUDE_ASM("src/main/tu_3C030", func_8003C620);
+void* Unk_80003AD8::vfunc14(u32 i) {
+    return &animSets[i];
+}
 
-INCLUDE_ASM("src/main/tu_3C030", func_8003C638);
+void* Unk_80003AD8::vfunc13(u32 i) {
+    return &materialSets[i];
+}
 
-INCLUDE_ASM("src/main/tu_3C030", func_8003C648);
+void* Unk_80003AD8::vfunc12(u32 i) {
+    return (u8*)textures + i * 0x20;
+}
 
 INCLUDE_RODATA("src/main/tu_3C030", _vt.12Unk_80003AD8);
 
+#ifdef NON_MATCHING
+Unk_80003AD8::~Unk_80003AD8() {  // differs: the base destructor is the seg3 class's func_801471F0
+    Unk_80003AD8::vfunc7();
+}
+#else
 INCLUDE_ASM("src/main/tu_3C030", _._12Unk_80003AD8);
+#endif
 
-INCLUDE_ASM("src/main/tu_3C030", __12Unk_80003AD8);
+Unk_80003AD8::Unk_80003AD8() {
+    textures = NULL;
+    materialSets = NULL;
+    animSets = NULL;
+    models = NULL;
+    materialTables = NULL;
+    unk104 = NULL;
+    unk108 = NULL;
+    billboards = NULL;
+    unk110 = NULL;
+    cameras = NULL;
+}
