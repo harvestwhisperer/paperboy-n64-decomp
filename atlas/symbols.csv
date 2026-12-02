@@ -3898,8 +3898,9 @@ D_800B4028,rodata,,800B4028,800B40E8,,src/seg2/tu_8D9F0,,auto,
 jtbl_800B40E0,rodata,,800B40E0,800B41A0,,src/seg2/tu_8E850,,auto,
 jtbl_800B4230,rodata,,800B4230,800B42F0,,src/seg2/tu_8E850,,auto,
 jtbl_800B4398,rodata,,800B4398,800B4458,,src/seg2/tu_8E850,,auto,
-D_800B4510,rodata,,800B4510,800B45D0,,src/seg2/tu_8F080,,auto,
-jtbl_800B4518,rodata,,800B4518,800B45D8,,src/seg2/tu_8F080,,auto,
+D_800B4510,rodata,,800B4510,800B45D0,,src/seg2/tu_8F080,literal,auto,"""ODB"""
+jtbl_800B4518,rodata,,800B4518,800B45D8,,src/seg2/tu_8F080,literal,auto,
+D_800B452C,rodata,,800B452C,800B45EC,,pad/seg2_800B452C,,auto,linker padding after tu_8F080's .rodata
 jtbl_800B4530,rodata,,800B4530,800B45F0,,src/seg2/tu_8F360,,auto,
 jtbl_800B4550,rodata,,800B4550,800B4610,,src/seg2/tu_8F7D0,,auto,
 jtbl_800B4570,rodata,,800B4570,800B4630,,src/seg2/tu_8F7D0,,auto,
