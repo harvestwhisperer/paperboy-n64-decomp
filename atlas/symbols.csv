@@ -195,10 +195,10 @@ _vt.12Unk_80001910,rodata,,80001910,80001910,,src/main/tu_21010,static,auto,loca
 D_800019C0,rodata,,800019C0,800019C0,,src/main/tu_21010,literal,auto,
 D_800019C4,rodata,,800019C4,800019C4,,pad/main_800019C4,,auto,linker padding after tu_21010's .rodata
 _vt.11GolMaterial,rodata,,800019D0,800019D0,,src/main/tu_21B40,,tentative,
-D_800019E0,rodata,,800019E0,800019E0,,src/main/tu_21F80,,auto,
-D_800019E4,rodata,,800019E4,800019E4,,src/main/tu_21F80,,auto,
-D_800019EC,rodata,,800019EC,800019EC,,src/main/tu_21F80,,auto,
-_vt.12Unk_80001A10,rodata,,80001A10,80001A10,,src/main/tu_21F80,,auto,
+D_800019E0,rodata,,800019E0,800019E0,,src/main/tu_21F80,literal,auto,
+D_800019E4,rodata,,800019E4,800019E4,,src/main/tu_21F80,literal,auto,
+D_800019EC,rodata,,800019EC,800019EC,,src/main/tu_21F80,,auto,""": Material assignment failed""; kept as asm: the C would emit it before .gdb"
+_vt.12Unk_80001A10,rodata,,80001A10,80001A10,,src/main/tu_21F80,static,auto,local copy (the compiler emits it in each TU that constructs one; only this TU does)
 _vt.17GolOrientedEntity,rodata,,80001AC0,80001AC0,,src/main/tu_22520,,tentative,
 D_80001B60,rodata,,80001B60,80001B60,,src/main/tu_22520,,auto,
 D_80001B64,rodata,,80001B64,80001B64,,src/main/tu_22520,,auto,
@@ -1483,7 +1483,7 @@ func_800216C0,func,,800216C0,800216D0,,src/main/tu_21F80,,auto,
 func_80021808,func,,80021808,80021818,,src/main/tu_21F80,,auto,
 _._21GolModelMaterialTable,func,,800218AC,800218BC,,src/main/tu_21F80,,tentative,
 __21GolModelMaterialTable,func,,800218F0,80021900,,src/main/tu_21F80,,tentative,
-_._12Unk_80001A10,func,,80021904,80021914,,src/main/tu_21F80,,auto,
+_._12Unk_80001A10,func,,80021904,80021914,,src/main/tu_21F80,static,auto,local copy of Unk_80001A10's implicit destructor
 func_80021920,func,,80021920,80021930,,src/main/tu_22520,,auto,
 func_80021A74,func,,80021A74,80021A84,,src/main/tu_22520,,auto,
 func_80021BC8,func,,80021BC8,80021BD8,,src/main/tu_22520,,auto,
@@ -3373,7 +3373,8 @@ D_80070508,data,,80070508,800705B8,,src/main/tu_18120,,auto,
 D_80070AF0,data,,80070AF0,80070BA0,,src/main/tu_1BE30,,auto,
 D_80070B00,data,,80070B00,80070BB0,,src/main/tu_21010,global,auto,
 D_80070B04,data,,80070B04,80070BB4,,pad/main_80070B04,,auto,linker padding after tu_21010's .data
-D_80070B10,data,,80070B10,80070BC0,,src/main/tu_21F80,,auto,
+D_80070B10,data,,80070B10,80070BC0,,src/main/tu_21F80,global,auto,
+D_80070B14,data,,80070B14,80070BC4,,pad/main_80070B14,,auto,linker padding after tu_21F80's .data
 D_80070B20,data,,80070B20,80070BD0,,src/main/tu_23450,,auto,
 D_80070B30,data,,80070B30,80070BE0,,src/main/tu_25690,,auto,
 D_80070B40,data,,80070B40,80070BF0,,src/main/tu_27750,,auto,
