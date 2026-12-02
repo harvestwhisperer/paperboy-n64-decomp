@@ -15,6 +15,7 @@ struct Unk_80024F30 : GolNameTable {
     /* 0x0C */ s32 unkC;
     /* 0x10 */ Unk_80024F30* next;
 
+    virtual void vfunc4() = 0;
     virtual UNK vfunc5() = 0;
     virtual UNK vfunc6() = 0;
     virtual UNK vfunc7() = 0;

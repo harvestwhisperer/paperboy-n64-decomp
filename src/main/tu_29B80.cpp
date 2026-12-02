@@ -1,45 +1,121 @@
 #include "common.h"
+#include "types/gol_texture.h"
+#include "types/gol_img_file.h"
+#include "types/render/gol_render_device.h"
+#include "src/main/tu_29B80.h"
 
-INCLUDE_RODATA("src/main/tu_29B80", D_80002430);
+const ColorRGBA D_80002430 = { 0, 0, 0, 0 };
 
-INCLUDE_ASM("src/main/tu_29B80", func_80028F80);
+void GolTexture::vfunc16(GolRenderDevice* ctx, GolImgFile* arg2) {
+    GolSurfaceFormat pf1;
+    GolSurfaceFormat pf2;
 
-INCLUDE_RODATA("src/main/tu_29B80", _vt.10GolTexture);
+    pf1 = arg2->pixelFormat;
 
-INCLUDE_ASM("src/main/tu_29B80", __10GolTexture);
+    if (ctx->vfunc68()) {
+        flags |= 0x40;
+    }
 
-INCLUDE_ASM("src/main/tu_29B80", func_80029194);
+    u16 fl = flags;
+    if ((fl & 0x20) && (ctx->flags & 0x200)) {
+        flags = fl | 0x80;
+    }
 
-INCLUDE_ASM("src/main/tu_29B80", func_8002919C);
+    ctx->vfunc4(&pf1, &pf2, flags & 0x20);
 
-INCLUDE_ASM("src/main/tu_29B80", func_800291A8);
+    s32 a40 = arg2->unk40;
+    s32 a44 = arg2->unk44;
+    vfunc14(ctx, &pf2, a40, a44);
 
-INCLUDE_ASM("src/main/tu_29B80", func_800291B0);
+    u16 fl2 = flags;
+    if (fl2 & 0x20) {
+        ColorRGBA mark;
+        mark = unk30;
 
-INCLUDE_ASM("src/main/tu_29B80", func_800291D8);
+        if (ctx->flags & 0x200) {
+            arg2->unk9C = D_80002430;
+        } else {
+            arg2->unk9C = mark;
+        }
 
-INCLUDE_ASM("src/main/tu_29B80", func_80029200);
+        arg2->vfunc6(this, flags & 0x4, (u8*)&mark);
+    } else {
+        arg2->vfunc6(this, fl2 & 0x4, NULL);
+    }
+}
 
-INCLUDE_ASM("src/main/tu_29B80", func_80029218);
+GolTexture::GolTexture() {
+    unk34 = 0;
+    flags = 0;
+}
 
-INCLUDE_ASM("src/main/tu_29B80", func_8002923C);
+void GolTexture::func_80029194(u16 val) {
+    unk34 = val;
+}
 
-INCLUDE_ASM("src/main/tu_29B80", func_80029248);
+u16 GolTexture::func_8002919C() {
+    return flags;
+}
 
-INCLUDE_ASM("src/main/tu_29B80", func_80029254);
+void GolTexture::func_800291A8(u16 val) {
+    flags = val;
+}
 
-INCLUDE_ASM("src/main/tu_29B80", func_80029260);
+void GolTexture::func_800291B0(BunyipTrack* dst) {
+    *dst = unk38;
+}
 
-INCLUDE_ASM("src/main/tu_29B80", func_8002926C);
+void GolTexture::func_800291D8(BunyipTrack* src) {
+    unk38 = *src;
+}
 
-INCLUDE_ASM("src/main/tu_29B80", func_80029278);
+void GolTexture::func_80029200(ColorRGBA* dst) {
+    *dst = unk30;
+}
 
-INCLUDE_ASM("src/main/tu_29B80", func_80029284);
+void GolTexture::func_80029218(ColorRGBA* src) {
+    unk30 = *src;
+    unk30.a = 0;
+    flags |= 0x800;
+}
 
-INCLUDE_ASM("src/main/tu_29B80", func_80029290);
+u16 GolTexture::func_8002923C() {
+    return flags & 0x1000;
+}
 
-INCLUDE_ASM("src/main/tu_29B80", func_8002929C);
+u16 GolTexture::func_80029248() {
+    return flags & 0x20;
+}
 
-INCLUDE_ASM("src/main/tu_29B80", func_800292A8);
+u16 GolTexture::func_80029254() {
+    return flags & 0x10;
+}
 
-INCLUDE_ASM("src/main/tu_29B80", _._10GolTexture);
+u16 GolTexture::func_80029260() {
+    return flags & 0x8;
+}
+
+u16 GolTexture::func_8002926C() {
+    return flags & 0x200;
+}
+
+u16 GolTexture::func_80029278() {
+    return flags & 0x100;
+}
+
+u16 GolTexture::func_80029284() {
+    return flags & 0x4;
+}
+
+u16 GolTexture::func_80029290() {
+    return flags & 0x2;
+}
+
+u16 GolTexture::func_8002929C() {
+    return flags & 0x1;
+}
+
+u16 GolTexture::func_800292A8() {
+    return unk34;
+}
+

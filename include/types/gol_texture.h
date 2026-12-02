@@ -3,20 +3,17 @@
 
 #include "common.h"
 #include "types/gol_surface.h"
-
-struct BunyipMark {
-    u8 data[4];
-};
+#include "types/surface/color.h"
 
 struct BunyipTrack {
     u8 data[8];
 };
 
 class GolRenderDevice;
-struct BunyipScene;
+struct GolImgFile;
 
 struct GolTexture : public GolSurface {
-    /* 0x30 */ BunyipMark unk30;
+    /* 0x30 */ ColorRGBA unk30;
     /* 0x34 */ u16 unk34;
     /* 0x36 */ u16 flags;
     /* 0x38 */ BunyipTrack unk38;
@@ -24,15 +21,15 @@ struct GolTexture : public GolSurface {
     GolTexture();
     virtual void vfunc14(GolRenderDevice* ctx, GolSurfaceFormat* pf, s32 a, s32 b) = 0;
     virtual void vfunc15() = 0;
-    virtual void vfunc16(GolRenderDevice* ctx, BunyipScene* arg2) asm("func_80028F80");
+    virtual void vfunc16(GolRenderDevice* ctx, GolImgFile* arg2) asm("func_80028F80");
 
     void func_80029194(u16 val) asm("func_80029194");
     u16 func_8002919C() asm("func_8002919C");
     void func_800291A8(u16 val) asm("func_800291A8");
     void func_800291B0(BunyipTrack* dst) asm("func_800291B0");
     void func_800291D8(BunyipTrack* src) asm("func_800291D8");
-    void func_80029200(BunyipMark* dst) asm("func_80029200");
-    void func_80029218(BunyipMark* src) asm("func_80029218");
+    void func_80029200(ColorRGBA* dst) asm("func_80029200");
+    void func_80029218(ColorRGBA* src) asm("func_80029218");
     u16 func_8002923C() asm("func_8002923C");
     u16 func_80029248() asm("func_80029248");
     u16 func_80029254() asm("func_80029254");

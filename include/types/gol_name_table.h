@@ -14,9 +14,8 @@ struct GolNameTable {
     /* 0x08 */ /* vptr */
 
     virtual ~GolNameTable();
-    virtual void vfunc2(u32 size) asm("func_80024DD4");
+    virtual inline void vfunc2(u32 size) asm("func_80024DD4");
     virtual void vfunc3() asm("func_80024D9C");
-    virtual void vfunc4() asm("func_80010C6C");
 
     GolNameTable();
 

@@ -5,3 +5,7 @@ readInt__13GolFileParser,src/main/tu_46B40,2,"TOKEN_INT case builds the value in
 load__11GolDirEntryP9GolStream,src/main/tu_455F0,2,"`this` in $s2, not $s3; 15 instructions longer (0x4EC vs 0x4B0)"
 poll__19N64ControllerSysteml,src/main/tu_477C0,2,device loop strength-reduces &devices[i] to one pointer; ROM adds an offset to this
 onInput__16ControllerDevicelll,src/main/tu_48AD0,1,value and index in t0/a0 (ROM: a0/a1)
+func_80024DD4,src/main/tu_25690,1,same code; an asm-labelled inline method is never emitted (needs a real name)
+func_8001D500,src/main/tu_1BE30,3,jump-table load sequence and the scaling loops differ (paperboy-n64 draft)
+func_8001DCFC,src/main/tu_1BE30,2,branch layout and register use in the pixel-pair loop
+func_800176EC,src/main/tu_18120,2,register allocation and the branch layout around the first assert
