@@ -352,10 +352,10 @@ Open from phase 6:
   | M1 | main: system, heap, data, Controller Pak, fonts, audio; 3 cuts | 43 (+5 after renames) | 2 | 12: four static ctor/dtor pairs (order), `func_8002D010`, `func_8003DCA4`, `tu_48AD0`'s pal junk |
   | M2 | main: images, models, render, scene; 1 cut, type unifications | 29 | 12 | 2 (`tu_1AA60`'s static init/fini) |
   | S1 | seg2 engine entities, `.bdb`/`.idb`/`.mdb`/`.sdb` | 125 | 15 | 2 (local destructor stubs) |
-  | S2 | seg2 containers, name tables, script readers | 118 (+3) | 0 | 19: `tu_8BA90`, `tu_8E850`, `tu_8AF90` not started; `func_800C5610`, `tu_8F7D0` |
-  | S3 | seg2 track objects, world objects | 154 | 11 | 7 (`tu_90C10`, globals and classes without headers) |
-  | S4 | seg2 game states, level table | 103 (+20) | 6 | 29: `tu_94AA0` (20), `tu_88A80` (5, seg3 movie classes) |
-  | S5 | seg2 `tu_E1460` effects, `Master.EDB` | 145 (+30) | 13 | 22: `tu_E0240` (17), five float-heavy |
+  | S2 | seg2 containers, name tables, script readers | 118 (+2) | 1 | 19: `tu_8BA90`, `tu_8E850`, `tu_8AF90` not started; `func_800C5610`, `tu_8F7D0` |
+  | S3 | seg2 track objects, world objects | 154 (+1) | 10 | 7 (`tu_90C10`, globals and classes without headers) |
+  | S4 | seg2 game states, level table | 103 (+19) | 7 | 29: `tu_94AA0` (20), `tu_88A80` (5, seg3 movie classes) |
+  | S5 | seg2 `tu_E1460` effects, `Master.EDB` | 145 (+28) | 11 | 22: `tu_E0240` (17), five float-heavy |
 
   Open from pass 3:
   - [ ] Cut `tu_E5AB0` at 0xE7450 (`GolBoundedEntity`: the parser's local destructor and inline
