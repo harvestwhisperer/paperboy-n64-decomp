@@ -21,3 +21,4 @@ func_80037E54,src/main/tu_38440,1,"code matches; its """" literal (D_80003130) l
 func_80037F44,src/main/tu_38440,1,"code matches as _._12Unk_80003140 (rename pending)"
 func_80037F8C,src/main/tu_38440,1,"code matches; stores _vt.12Unk_80003140 (D_80003140, rename pending)"
 func_80040DDC,src/main/tu_41770,1,"tail store and index shift swap at the join after the wrap test"
+func_80042BB8,src/main/tu_43650,1,"n = 0 scheduled after the usedBuckets load (two instructions swap)"

@@ -514,8 +514,8 @@ _vt.12InputManager,rodata,,800045E0,800045E0,,src/main/tu_42940,,tentative,
 D_80004628,rodata,,80004628,80004628,,pad/main_80004628,,auto,linker padding after tu_42940's .rodata
 _vt.12Unk_80004630,rodata,,80004630,80004630,,src/main/tu_42D90,,auto,
 D_80004658,rodata,,,80004658,,pad/main_80004658,,auto,linker padding after tu_42D90's .rodata (pal: its vtable has no slot 5)
-D_80004660,rodata,,80004660,80004660,,src/main/tu_43650,,auto,
-D_80004664,rodata,,80004664,80004664,,src/main/tu_43650,,auto,
+D_80004660,rodata,,80004660,80004660,0x4,src/main/tu_43650,literal,auto,""""""
+D_80004664,rodata,,80004664,80004664,,src/main/tu_43650,literal,auto,"""\\"""
 _vt.12Unk_80004668,rodata,,80004668,80004668,,src/main/tu_43650,,auto,
 D_80004690,rodata,,80004690,80004690,,src/main/tu_43DD0,literal,auto,"string ""Not a error"", first of the error strings in D_80076390"
 D_800047F0,rodata,,800047F0,800047F0,,src/main/tu_43DD0,literal,auto,"string """""
@@ -2551,23 +2551,23 @@ _._12Unk_80004630,func,,800429B4,800429E4,,src/main/tu_42D90,,auto,
 __12Unk_80004630,func,,80042A04,80042A34,,src/main/tu_42D90,,auto,
 func_80042A38,func,,80042A38,80042A68,,src/main/tu_42D90,,auto,Unk_80004630: direction
 func_80042A44,func,,80042A44,80042A74,,src/main/tu_42D90,,auto,Unk_80004630: active
-func_80042A50,func,,80042A50,80042A80,,src/main/tu_43650,,auto,
-func_80042BB8,func,,80042BB8,80042BE8,,src/main/tu_43650,,auto,
-func_80042C90,func,,80042C90,80042CC0,,src/main/tu_43650,,auto,
-func_80042CAC,func,,80042CAC,80042CDC,,src/main/tu_43650,,auto,
-func_80042D68,func,,80042D68,80042D98,,src/main/tu_43650,,auto,
-func_80042E3C,func,,80042E3C,80042E6C,,src/main/tu_43650,,auto,
-func_80042E9C,func,,80042E9C,80042ECC,,src/main/tu_43650,,auto,
-func_80042F30,func,,80042F30,80042F60,,src/main/tu_43650,,auto,
-func_80042FCC,func,,80042FCC,80042FFC,,src/main/tu_43650,,auto,
-func_800430C8,func,,800430C8,800430F8,,src/main/tu_43650,,auto,
+func_80042A50,func,,80042A50,80042A80,,src/main/tu_43650,,auto,Unk_80004668: intern a string (find or add)
+func_80042BB8,func,,80042BB8,80042BE8,,src/main/tu_43650,,auto,Unk_80004668: bucket statistics (walks the wrong list)
+func_80042C90,func,,80042C90,80042CC0,,src/main/tu_43650,,auto,"Unk_80004668: an entry's string, ""\\"" for none"
+func_80042CAC,func,,80042CAC,80042CDC,,src/main/tu_43650,,auto,Unk_80004668::vfunc2: add a string to a bucket
+func_80042D68,func,,80042D68,80042D98,,src/main/tu_43650,,auto,Unk_80004668: find a string
+func_80042E3C,func,,80042E3C,80042E6C,,src/main/tu_43650,,auto,Unk_80004668: bucket index (ELF hash)
+func_80042E9C,func,,80042E9C,80042ECC,,src/main/tu_43650,,auto,Unk_80004668::vfunc1: free all entries
+func_80042F30,func,,80042F30,80042F60,,src/main/tu_43650,,auto,Unk_80004668::vfunc4: free the table
+func_80042FCC,func,,80042FCC,80042FFC,,src/main/tu_43650,,auto,Unk_80004668::vfunc3: allocate buckets and pool (heap D_80076380)
+func_800430C8,func,,800430C8,800430F8,,src/main/tu_43650,,auto,Unk_80004668: init (constructor body)
 _._12Unk_80004668,func,,800430F0,80043120,,src/main/tu_43650,,auto,
 __12Unk_80004668,func,,80043140,80043170,,src/main/tu_43650,,auto,
-func_80043174,func,,80043174,800431A4,,src/main/tu_43650,,auto,
-func_80043180,func,,80043180,800431B0,,src/main/tu_43650,,auto,
-func_80043188,func,,80043188,800431B8,,src/main/tu_43650,,auto,
-func_800431B0,func,,800431B0,800431E0,,src/main/tu_43650,,auto,
-func_800431BC,func,,800431BC,800431EC,,src/main/tu_43650,,auto,
+func_80043174,func,,80043174,800431A4,,src/main/tu_43650,,auto,set D_80076380 (Unk_80004668 heap id)
+func_80043180,func,,80043180,800431B0,,src/main/tu_43650,,auto,Unk_80004668: set unk14
+func_80043188,func,,80043188,800431B8,,src/main/tu_43650,,auto,Unk_80004668: unk14 = intern(str)
+func_800431B0,func,,800431B0,800431E0,,src/main/tu_43650,,auto,Unk_80004668: unk14
+func_800431BC,func,,800431BC,800431EC,,src/main/tu_43650,,auto,Unk_80004668: allocated
 findFile__9GolStreamPCc,func,,800431D0,80043200,,src/main/tu_43DD0,,tentative,
 open__9GolStreamPCcll,func,,80043340,80043370,,src/main/tu_43DD0,,tentative,
 close__9GolStream,func,,8004360C,8004363C,,src/main/tu_43DD0,,tentative,
@@ -3462,7 +3462,7 @@ D_80076160,data,,80076160,80076210,,src/main/tu_40D10,global,auto,parseError's m
 D_80076164,data,,80076164,80076214,,pad/main_80076164,,auto,linker padding after tu_40D10's .data
 D_80076170,data,,80076170,80076220,,src/main/tu_41770,global,auto,s32 heap id for Unk_80004458 buffers
 D_80076180,data,,80076180,80076230,,src/main/tu_41CE0,,auto,
-D_80076380,data,,80076380,80076430,,src/main/tu_43650,,auto,
+D_80076380,data,,80076380,80076430,,src/main/tu_43650,global,auto,s32 heap id for Unk_80004668 (reset to -1 on free)
 D_80076390,data,,80076390,80076440,,src/main/tu_43DD0,global,auto,error message table (GolStream::errorMessage)
 D_800763F8,data,,800763F8,800764A8,,src/main/tu_43DD0,global,auto,archive array (GolStream::setArchives)
 D_800763FC,data,,800763FC,800764AC,,src/main/tu_43DD0,global,auto,archive count
