@@ -3,9 +3,15 @@
 
 #include "common.h"
 
+#ifdef __cplusplus
 extern "C" {
+#endif
+
+void func_8004B3BC(s32 heapId);
 void func_8004B390(void);
-void func_8004B3BC(s32);
+
+#ifdef __cplusplus
 }
+#endif
 
 #endif

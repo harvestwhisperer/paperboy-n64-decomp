@@ -1,3 +1,5 @@
 function,tu,tier,differs
 func_80015D70,src/main/tu_16970,1,row counter and row end swap registers
 func_80015FD4,src/main/tu_16970,1,register allocation; address order in the 4-bit loop
+readInt__13GolFileParser,src/main/tu_46B40,2,"TOKEN_INT case builds the value in $v0, not $a0 plus a copy (one instruction short)"
+load__11GolDirEntryP9GolStream,src/main/tu_455F0,2,"`this` in $s2, not $s3; 15 instructions longer (0x4EC vs 0x4B0)"

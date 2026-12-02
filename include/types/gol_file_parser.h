@@ -76,19 +76,55 @@ struct GolFileParser : public RomFile {
     f32 readFloat();
     s32 readInt();
     u8* func_8004698C() asm("func_8004698C");
-    s32 getInt();
-    f32 getFloat();
+    s32 getInt() asm("func_80046994");
+    f32 getFloat() asm("func_800469A0");
     f32 func_800469AC() asm("func_800469AC");
-    s32 pushBack();
-    s32 getCurrentType();
-    char* getPath();
+    s32 pushBack() asm("func_800469B8");
+    s32 getCurrentType() asm("func_800469C4");
+    char* getPath() asm("func_800469D0");
     u8* func_800469DC() asm("func_800469DC");
     u8* func_80046A14() asm("func_80046A14");
-    void expectCloseBrace();
-    void expectOpenBrace();
-    void expectCloseBracket();
-    void expectOpenBracket();
-    void readToken(s32 arg1);
+    void expectCloseBrace() asm("func_80046A4C");
+    void expectOpenBrace() asm("func_80046A68");
+    void expectCloseBracket() asm("func_80046A84");
+    void expectOpenBracket() asm("func_80046AA0");
+    void readToken(s32 arg1) asm("func_80046ABC");
+};
+
+/* A GolFileParser with concrete virtuals; only its subclasses have vtables. */
+class Unk_800400C0 : public GolFileParser {
+  public:
+    /* 0x650 */ u8 pad650[8];
+
+    virtual void selectDriver(const char* path);
+    virtual char* getExtension();
+    virtual void parseError(s32 code);
+    virtual s32 nextToken();
+    virtual s32 vfunc21(char* name, s32 len) asm("func_800400C8");
+};
+
+struct Unk_800052E0_Entry {
+    /* 0x0 */ s32 length;
+    /* 0x4 */ s32 value;
+    /* 0x8 */ char* name;
+};
+SIZE_ASSERT(Unk_800052E0_Entry, 0xC);
+
+/* A parser with a keyword table, indexed by first letter. */
+class Unk_800052E0 : public Unk_800400C0 {
+  public:
+    /* 0x658 */ s32 count;
+    /* 0x65C */ u32* alphaIndex;
+    /* 0x660 */ Unk_800052E0_Entry* entries;
+    /* 0x664 */ s32* readyFlag;
+    /* 0x668 */ char* lastMatch;
+
+    Unk_800052E0();
+    virtual s32 vfunc21(char* name, s32 len) asm("func_80049F18");
+
+    void prepare();
+    char* getLastMatch();
+    s32 isReady();
 };
 
 #endif
