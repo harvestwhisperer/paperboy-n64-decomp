@@ -70,8 +70,8 @@ Open from phase 3:
 - [ ] splat `gfx_ucode: f3dex` → `f3dex2` once display lists are disassembled
 
 ## 4. Cross-version mapping
-- [x] `tools/version_map.py`: one atlas row per function with both addresses (6214
-  paired, 5 `us`-only, 7 `pal`-only); re-cuts splat's functions the same way in both versions
+- [x] `tools/version_map.py`: one atlas row per function with both addresses (6104
+  paired, 7 `pal`-only, after the phase 5 fixes); re-cuts splat's functions the same way in both versions
   (data pointers, returns, junk heads/tails/fragments; `docs/rom_layout.md`); 388 `us` and 393
   `pal` junk pads listed in `research/version_map/pads_<ver>.tsv`
 - [x] `tools/data_map.py`: 2954/2962 `.rodata`, 400/400 `.data`, 163/163 `.bss` labels
@@ -84,6 +84,11 @@ Open from phase 4:
 - [x] Junk the pad checks missed (phase 5): the four `us`-only 2-word pieces (stray jumps, stale
   epilogues), two seg3 heads (`func_80140630`, `func_80147E30`); the `pal` setter
   `func_pal_800DFCB8` is real (a pad must end where the next function starts aligned in both versions)
+- [x] Local labels were never parsed (`  .Lxxx:` is indented), so branch checks did nothing: real
+  functions were split at early returns (109 placeholder rows pruned, e.g. pieces of `memcmp`,
+  `atof`); pieces that branch into each other are joined, junk heads/tails excluded
+- [ ] Splat still splits a few functions at entries of jump tables it misses (`D_800B5738`):
+  name those tables `jtbl_` in the atlas before C (phase 6)
 - [ ] Unreferenced well-formed small functions inside pad runs, identical in both versions (e.g. `jr
   $ra; sw $a1, 0x190($a0)` after `func_800D71AC`): real methods or stale copies? Cut as junk for now
 - [ ] ~15 `imm` pairs differ only in `%lo` offsets splat left unsymbolized (hi/lo pairs it did not

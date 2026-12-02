@@ -34,9 +34,8 @@ Every segment after the first difference moves: main's `.bss` by +0xB0, seg2 by 
 Strings (`research/strings/README.md`): no `__FILE__` paths, build dates or debug strings; the
 game text is English in both. Apart from junk pads the string sets are the same.
 
-Function- and data-level differences: `docs/version_diffs.md` (phase 4 mapping: 6167 functions
-identical, 33 with changed immediates, 13 changed, 5 `us`-only, 6 `pal`-only; a class grows by 4
-bytes in `pal`).
+Function- and data-level differences: `docs/version_diffs.md` (6063 functions identical, 30
+with changed immediates, 10 changed, 7 `pal`-only; `pal` adds a member to one class).
 
 ## Related projects
 

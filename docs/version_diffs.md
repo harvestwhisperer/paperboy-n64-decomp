@@ -8,10 +8,10 @@ that differs. What each change does is filled in as the functions are decompiled
 
 | | Count |
 |---|---|
-| functions identical (relocations masked) | 6167 |
-| only immediates differ (`imm`) | 33, of which about 15 only by an address splat left unsymbolized |
-| changed instructions | 11 |
-| only in `us` / only in `pal` | 1 / 7 |
+| functions identical (relocations masked) | 6063 |
+| only immediates differ (`imm`) | 30, of which 10 only by an address splat left unsymbolized |
+| changed instructions | 10 |
+| only in `us` / only in `pal` | 0 / 7 |
 | data labels paired (`.rodata`/`.data`/`.bss`) | 2954 / 400 / 163 of 2962 / 400 / 163 |
 
 Address deltas grow in steps: main +0x0 → +0x8 → +0x10 → +0x28 → +0x30 → +0x40 → +0x90 → +0xB0;
@@ -44,7 +44,6 @@ with `.data`/`.bss`).
 | seg2 | `func_800DD8D8` | 0x800DDA80 | 243 / 252 | 0.97 |
 | seg2 | `func_800DFA6C` | 0x800DFC38 | 28 / 29 | 0.98 |
 | seg2 | `func_800E4184` | 0x800E4364 | 267 / 276 | 0.98 |
-| seg2 | `func_80119138` | 0x80119338 | 23 / 39 | 0.74 |
 
 ## Only in one version
 
@@ -55,7 +54,6 @@ with `.data`/`.bss`).
 | `pal` | `func_pal_80048A54`, `func_pal_80048A5C` | 2, 2 | small accessors |
 | `pal` | `func_pal_800C1794` | 2 | `return 1` |
 | `pal` | `func_pal_800DFCAC`, `func_pal_800DFCB8` | 3, 2 | getter and setter of the member `pal` adds at 0x12C (the constructor `func_800DFA6C` zeroes it: its one extra instruction) |
-| `us` | `func_80119194` | 16 | |
 
 Data labels only in `pal`: eleven `.rodata` (floats, `": Duplicate name encountered"`, `"NULL"`,
 `'DUMY'`, ...), three `.data` (`D_pal_8012786C`, `D_pal_80128850`, `D_pal_80128900`). Eight `us`

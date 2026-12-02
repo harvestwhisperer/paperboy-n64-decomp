@@ -48,7 +48,9 @@ head too. Pads are trimmed or dropped before matching and listed in research/ver
 `.word`); such blocks in code files are decoded here. A `func_` block is treated as a function
 (its junk tail is trimmed), any other block is a pad or, if larger, listed as data in .text.
 Code that takes the address `label + offset` marks a function start there (the label is a junk
-head). Splat starts functions only where code or a symbolized word refers to them; vtable entries it
+head). Pieces where one branches to a label inside another are first joined (a function split at an early
+return is one function); branches in junk heads, junk tails and junk-shaped pieces do not count.
+Splat starts functions only where code or a symbolized word refers to them; vtable entries it
 leaves as raw `.word`s inside an unsplit function. So functions are first split at every word in
 .rodata/.data that points inside one where a function can start, jump tables excluded (`jtbl_` blocks, and blocks whose
 address a function with a `jr` through a register loads: splat misses some tables): both versions are then cut at the
@@ -64,6 +66,8 @@ previous one falls into (no jump and delay slot at its end, and not a call eithe
 --apply adds a row (status auto, placeholder `func_<us vram>`, or `func_pal_<pal vram>` for a
 function only in pal; atlas/README.md) for every function not yet in the atlas, and fills addresses for paired functions. Existing names and other columns are kept;
 an existing, different address in <other>'s column is reported and left alone.
+--prune (with --apply) deletes placeholder rows (status auto) whose address is no function start
+in any version (a piece of a function or junk an earlier run took for a start).
 --paired-only (with --apply) records only pairs classified same/imm and adds no rows for unpaired
 functions. Use it for a first pass on a newly added version: regenerate symbols, re-split, re-run,
 so both versions are split at the same function starts before unpaired functions are believed.
@@ -89,7 +93,7 @@ INSN = re.compile(r"/\* ([0-9A-F]+) ([0-9A-F]{8}) ([0-9A-F]{8}) \*/\s+(\S+)\s*(.
 GLABEL = re.compile(r"^(glabel|dlabel) (\w+)")
 ENDLABEL = re.compile(r"^(?:endlabel|enddlabel) (\w+)")
 SEG = re.compile(r"^(seg\d)_")
-LABEL = re.compile(r"^(\.L\w+):")
+LABEL = re.compile(r"^\s*(?:jlabel\s+)?(\.L\w+):?\s*$")
 BRANCH_TARGET = re.compile(r"(\.L\w+)\s*$")
 JUMPS = {"j", "jr", "b"}
 FUNCREF = re.compile(r"\bfunc_\w+\b(?!\s*\+)")  # `func_X + 0x8` refers to another start
@@ -141,6 +145,27 @@ class Func:
         allocs = any(m == "addiu" and o.startswith("$sp, $sp, -") for m, o in zip(self.mnems, self.ops))
         return last is None or last == len(self.mnems) - 1 or bool(epilogue) or "INVALID" in self.mnems \
             or (frees and not allocs)
+
+    def dead_tail(self) -> int | None:
+        """Index where junk after the last `jr $ra` and its delay slot starts: under PAD_MAX bytes up
+        to a 0x10 boundary, not branched to, and stray or ending in a jump without its delay slot.
+        None if there is no such tail."""
+        last = max((i for i, (m, o) in enumerate(zip(self.mnems, self.ops)) if m == "jr" and o == "$ra"), default=None)
+        if last is None or self.end() % 0x10:
+            return None
+        k = last + 2
+        if not 0 < len(self.words) - k < PAD_MAX // 4 or any(self.labels.get(t, -1) >= k for t in self.targets):
+            return None
+        tail = self.split_copy(k)
+        cut = rabbitizer.Instruction(self.words[-1]).hasDelaySlot()  # a jump without its delay slot
+        return k if tail.stray() or cut else None
+
+    def split_copy(self, k: int) -> "Func":
+        g = Func(self.name, self.ver, self.seg, self.file)
+        g.vram, g.rom = self.vram + 4 * k, self.rom + 4 * k
+        g.words, g.mnems, g.ops = self.words[k:], self.mnems[k:], self.ops[k:]
+        g.labels = {n: i - k for n, i in self.labels.items() if i >= k}
+        return g
 
     def stray(self) -> bool:
         """Code no compiled function starts with: a jump to another function's local label, or a
@@ -389,10 +414,43 @@ def can_start(f: Func, k: int) -> bool:
     return (k >= 2 and f.mnems[k - 2] in JUMPS) or aligned
 
 
-def split_at_pointers(ff: list[Func], ptrs: set[int], refs: Counter, pads: list | None) -> list[Func]:
+def join_branches(ff: list[Func], refs: Counter, pads: list | None) -> list[Func]:
+    """Join adjacent pieces when one branches to a label inside another: a function split at an
+    early return (by splat, or at a row an earlier mapping added) is one function. Branches in
+    junk do not count: in a junk-shaped piece, a junk head or a junk tail."""
+    where = {lab: i for i, f in enumerate(ff) for lab in f.labels}
+    reach = list(range(len(ff)))  # reach[i]: last piece that piece i must be joined with
+    for i, f in enumerate(ff):
+        if 4 * len(f.words) < PAD_MAX and not f.end() % 0x10 and not refs[f.name] and (f.malformed() or f.stray()):
+            continue
+        first = f.head_pad(refs) or 0
+        end = min(x for x in (f.tail_pad(), f.dead_tail(), len(f.words)) if x is not None)
+        for at, t in f.branches:
+            j = where.get(t)
+            if first <= at < end and j is not None and j != i:
+                reach[min(i, j)] = max(reach[min(i, j)], max(i, j))
+    out: list[Func] = []
+    i = 0
+    while i < len(ff):
+        cur, hi = ff[i], reach[i]
+        k = i + 1
+        while k <= hi and k < len(ff) and ff[k].vram == cur.end():
+            hi = max(hi, reach[k])
+            if pads is not None:
+                pads.append((cur.seg, ff[k].vram, ff[k].rom, 0, f"joined {ff[k].name} to {cur.name} (a branch crosses)"))
+            cur.absorb(ff[k])
+            k += 1
+        out.append(cur)
+        i = k
+    return out
+
+
+def split_at_pointers(ff: list[Func], ptrs: set[int], refs: Counter, pads: list | None,
+                      jtbl: set[int]) -> list[Func]:
     out: list[Func] = []
     for f in ff:
-        cuts = sorted(p for p in ptrs if f.vram < p < f.end() and not p % 4 and can_start(f, (p - f.vram) // 4))
+        cuts = sorted(p for p in ptrs if f.vram < p < f.end() and not p % 4 and can_start(f, (p - f.vram) // 4)
+                      and not returns_inside(f, (p - f.vram) // 4, jtbl))
         pieces = [f]
         for p in reversed(cuts):
             g = f.split_off((p - f.vram) // 4)
@@ -434,8 +492,8 @@ def parse_asm(ver: str, pads: list | None = None) -> list[Func]:
     for s in sorted(base.rglob("*.s")):
         if s.relative_to(base).parts[0] == "data":
             continue
-        m = SEG.match(s.name)
-        seg = m[1] if m else "main"
+        rel = s.relative_to(base)
+        seg = next((m[1] for part in (*rel.parts[:-1], rel.name) if (m := SEG.match(part + "_"))), "main")
         file_funcs: list[Func] = []
         cur = None
         data = False
@@ -506,7 +564,7 @@ def parse_asm(ver: str, pads: list | None = None) -> list[Func]:
             cur.exits.append(mnem in JUMPS or mnem == "eret" or
                              (mnem in ("bgez", "beq") and ops.strip().startswith("$zero, ")
                               and (mnem == "bgez" or ops.strip().startswith("$zero, $zero"))))
-        file_funcs = split_at_pointers(file_funcs, ptrs, refs, pads)
+        file_funcs = split_at_pointers(join_branches(file_funcs, refs, pads), ptrs, refs, pads, jtbl)
         file_funcs = split_at_returns(rejoin_delay_slots(file_funcs, ptrs, refs), jtbl, pads)
         funcs += strip_pads(file_funcs, refs, pads)
     for f in funcs:
@@ -554,6 +612,8 @@ def strip_pads(ff: list[Func], refs: Counter, pads: list | None) -> list[Func]:
                 pads.append((f.seg, p.vram, p.rom, f.vram + 4 * k - p.vram, f"head of {f.name}"))
             f.cut_head(k)
         k = f.tail_pad()
+        if k is None:
+            k = f.dead_tail()
         tail = 0
         if k is not None:
             tail = 4 * (len(f.words) - k)
@@ -703,8 +763,30 @@ def placeholder(f: Func) -> str:
     return placeholder_name(f.ver, f.vram)
 
 
-def apply(rows_map, ref: str, other: str, paired_only: bool = False) -> None:
+def prune(rows: list[dict], starts: dict[str, set[int]]) -> list[dict]:
+    """Drop placeholder function rows (status auto) whose address is no function start in any
+    version: pieces of a function, or junk, that an earlier mapping took for a start."""
+    keep, gone = [], []
+    for r in rows:
+        if r["kind"] == "func" and r["status"] == "auto" and re.fullmatch(r"func_(pal_)?[0-9A-F]{8}", r["name"]) \
+                and not any(r[v] and int(r[v], 16) in starts[v] for v in starts):
+            gone.append(r["name"])
+        else:
+            keep.append(r)
+    if gone:
+        print(f"atlas: pruned {len(gone)} row(s): {' '.join(gone[:20])}{' ...' if len(gone) > 20 else ''}")
+    return keep
+
+
+def apply(rows_map, ref: str, other: str, paired_only: bool = False, prune_rows: bool = False) -> None:
     rows = atlas.read_csv(atlas.SYMBOLS, atlas.SYM_FIELDS)
+    if prune_rows:
+        starts = {ref: set(), other: set()}
+        for a, b, kind, _ in rows_map:
+            for f in (a, b):
+                if f is not None and kind != "pad":
+                    starts[f.ver].add(f.vram)
+        rows = prune(rows, starts)
     by_addr = {(v, int(r[v], 16)): r for r in rows for v in atlas.VERSIONS if r[v]}
     added = filled = conflicts = 0
     for a, b, kind, _ in rows_map:
@@ -753,6 +835,7 @@ def main() -> int:
     ap.add_argument("--min-ratio", type=float, default=0.6)
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--paired-only", action="store_true")
+    ap.add_argument("--prune", action="store_true", help="with --apply: drop placeholder rows that are no start")
     a = ap.parse_args()
 
     pads: dict[str, list] = {a.ref: [], a.other: []}
@@ -806,7 +889,7 @@ def main() -> int:
         print(f"  {seg:6} deltas:", ", ".join(f"{k:+#x}:{n}" for k, n in sorted(d.items())))
     print(f"wrote {out.relative_to(ROOT)}")
     if a.apply:
-        apply(res, a.ref, a.other, a.paired_only)
+        apply(res, a.ref, a.other, a.paired_only, a.prune)
     return 0
 
 
