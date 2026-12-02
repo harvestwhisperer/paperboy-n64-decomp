@@ -22,17 +22,17 @@ INCLUDE_ASM("src/main/tu_3C030", func_8003BFC8);
 
 void Unk_80003AD8::vfunc11(GolRenderDevice* dev) {
     for (u32 i = 0; i < billboardCount; i++) {
-        dev->vfunc45((UNK)((u8*)billboards + i * 0x68));
+        dev->vfunc45((GolBillboard*)((u8*)billboards + i * 0x68));
     }
 }
 
-void Unk_80003AD8::vfunc10(SceneRenderer* r) {
+void Unk_80003AD8::vfunc10(GolRenderDevice* r) {
     for (u32 i = 0; i < animEntityCount; i++) {
         animEntities[i].vfunc8(r);
     }
 }
 
-void Unk_80003AD8::vfunc9(SceneRenderer* r) {
+void Unk_80003AD8::vfunc9(GolRenderDevice* r) {
     for (u32 i = 0; i < entityCount; i++) {
         entities[i].vfunc8(r);
     }
@@ -40,7 +40,7 @@ void Unk_80003AD8::vfunc9(SceneRenderer* r) {
 
 void Unk_80003AD8::vfunc8(GolRenderDevice* dev) {
     for (u32 i = 0; i < unk58; i++) {
-        dev->vfunc36((UNK)((u8*)unkA0 + i * 0x88));
+        dev->vfunc36((Unk_800316E4*)((u8*)unkA0 + i * 0x88));
     }
 }
 

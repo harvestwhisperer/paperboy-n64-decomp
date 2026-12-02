@@ -9,7 +9,6 @@
 #include "types/unk_80002C58.h"
 
 class GolRenderDevice;
-struct SceneRenderer;
 
 // seg3 (tu_10B520): a scene description read from a file: per kind a count and a name table
 // (counts at 0x08..0x78), and the scene's entities. Only what tu_3C030 uses is modelled.
@@ -58,8 +57,8 @@ struct Unk_8012CF40 {
     virtual void vfunc6() asm("func_801431F0");
     virtual void vfunc7() = 0;                          // frees the resources
     virtual void vfunc8(GolRenderDevice* dev) = 0;      // draws the 0x88-byte items
-    virtual void vfunc9(SceneRenderer* r) = 0;          // draws the entities
-    virtual void vfunc10(SceneRenderer* r) = 0;         // draws the animated entities
+    virtual void vfunc9(GolRenderDevice* r) = 0;          // draws the entities
+    virtual void vfunc10(GolRenderDevice* r) = 0;         // draws the animated entities
     virtual void vfunc11(GolRenderDevice* dev) = 0;     // draws the billboards
     virtual void* vfunc12(u32 i) = 0;                   // texture set i
     virtual void* vfunc13(u32 i) = 0;                   // material set i
@@ -97,8 +96,8 @@ struct Unk_80003AD8 : Unk_8012CF40 {
     ~Unk_80003AD8();
     void vfunc7() asm("func_8003BFC8");
     void vfunc8(GolRenderDevice* dev) asm("func_8003C4DC");
-    void vfunc9(SceneRenderer* r) asm("func_8003C45C");
-    void vfunc10(SceneRenderer* r) asm("func_8003C3DC");
+    void vfunc9(GolRenderDevice* r) asm("func_8003C45C");
+    void vfunc10(GolRenderDevice* r) asm("func_8003C3DC");
     void vfunc11(GolRenderDevice* dev) asm("func_8003C360");
     void* vfunc12(u32 i) asm("func_8003C648");
     void* vfunc13(u32 i) asm("func_8003C638");

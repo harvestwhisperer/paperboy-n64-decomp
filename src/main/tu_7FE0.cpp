@@ -347,7 +347,7 @@ void GameContext::func_80007DE0() {
 #endif
     GolStream::setCurrentDir("GAMEDATA\\AUDIO");
     this->unk4C = new Unk_80000830();
-    this->unk4C->sched = (u8*)this->unk48->unk70 + 0x20;
+    this->unk4C->sched = &this->unk48->unk70->scheduler;
     this->unk4C->func_80009350(0x14);
     GolStream::setCurrentDir("GAMEDATA");
 }

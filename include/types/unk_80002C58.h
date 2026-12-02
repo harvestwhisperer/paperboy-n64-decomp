@@ -2,10 +2,15 @@
 #define UNK_80002C58_H
 
 #include "common.h"
+#include <PR/mbi.h>
+#include <PR/gbi.h>
 #include "types/gol_model_base.h"
+#include "types/gdb_vertex_array.h"
 
 class GolFileParser;
 class GolRenderDevice;
+class N64RenderContext;
+struct Unk_8002BD80;
 
 // What func_800300CC sizes display lists for: `count` entries of 0x20 bytes.
 struct Unk_800300CC_Item {
@@ -40,6 +45,15 @@ struct Unk_80002C58 : GolModelBase {
     GdbVertexArray* func_800307C8() asm("func_800307C8");
     u32 func_800307D4() asm("func_800307D4");
     u32 func_800307E0() asm("func_800307E0");
+
+    // Draw calls N64RenderContext makes (`override` is the entity's override model for the slot).
+    void func_8002EB50(N64RenderContext* ctx, Unk_8002BD80* dl, Mtx* m, GolModelBase* override) asm("func_8002EB50");
+    void func_8002EE10(N64RenderContext* ctx, Unk_8002BD80* dl, Mtx* m, GolModelBase* override, f32 f1, f32 f2) asm("func_8002EE10");
+    void func_8002F21C(N64RenderContext* ctx, Unk_8002BD80* dl, Mtx* m, Mtx* bones, u32 count, GolModelBase* override) asm("func_8002F21C");
+    void func_8002F530(N64RenderContext* ctx, Unk_8002BD80* dl, Mtx* m, Mtx* bones, Mtx* bones2, u32 count, GolModelBase* override) asm("func_8002F530");
+    void func_8002F868(N64RenderContext* ctx, Unk_8002BD80* dl, Mtx* m, Mtx* bones, u32 count, GolModelBase* override, f32 f1, f32 f2) asm("func_8002F868");
+    void func_8002FCB4(N64RenderContext* ctx, Unk_8002BD80* dl, Mtx* m, GolModelBase* override, void* node) asm("func_8002FCB4");
+    void func_8002FF7C(N64RenderContext* ctx, GolModelBase* override) asm("func_8002FF7C");
 };
 SIZE_ASSERT(Unk_80002C58, 0x58);
 

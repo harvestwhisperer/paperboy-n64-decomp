@@ -1,4 +1,5 @@
 #include "common.h"
+#include "PR/os_cache.h"
 #include "PR/os_convert.h"
 #include "types/unk_8002BD80.h"
 #include "src/main/tu_2C6A0.h"

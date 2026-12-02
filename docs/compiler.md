@@ -232,3 +232,35 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - Junk after a vtable can read as one more `{0, function}` entry (`0, func_8000C6A0` after
   `TiledSurface`'s, `0, func_801221F8` after `Unk_80002AC8`'s, `open__9GolStreamPCcll` after
   `Unk_80002C28`'s): count slots from a subclass's vtable or from pal, where the junk differs.
+- `&this->dl[this->frame]` adds `this` last (`addu $v0, $s0, $v0`); the ROM's `addu $v0, $v0, $s0`
+  came from `(this->frame + this->dl)` (`N64RenderContext::vfunc23`, `vfunc60`; `vfunc13`:
+  `*(i + this->unk2D44)`).
+- `if (!reserve(...)) { B } else { A }` gives the ROM's branch-likely to `A` placed after `B`
+  (`func_80037000`, `N64RenderContext::vfunc24`).
+- `for` loops keep their test at the top here; the ROM's bottom-tested loops are `do`/`while`
+  (libultra's `guMtxF2L` copied inline: `func_80031D18`, `func_80031170`).
+- The inline unrolled `guMtxF2L` of `N64RenderContext` addresses the row through
+  `f32* row = ctx->mtxF.m[i]`: that gives the ROM's offset induction variable plus `this`
+  (`func_80030E88`); `mf->m[i][j]` through a pointer strength-reduces to a moving pointer.
+- `t == 2 || t == 3` folds into a range test (`addiu -2; sltiu 2`); the ROM's two compares came
+  from `if (t == 2) r = TRUE; else if (t == 3) r = TRUE;`. Likewise `(f & 0x20) && !(f & 0x80)`
+  folds into one mask test unless written `s32 x = FALSE; if (f & 0x20) x = !(f & 0x80);`.
+- A callee re-extends an `s16` parameter (`sll`/`sra`); a slot whose overriders store the
+  argument raw takes `s32` (`GolRenderDevice::vfunc46`).
+- A struct passed by value makes the callee store `$a1`-`$a3` to their home slots
+  (`Unk_80003560::vfunc70`, which then reads the struct's last word from the caller's frame).
+- Identical calls at the ends of both arms of an `if`/`else` are cross-jumped into one `jal`
+  (`N64RenderContext::vfunc23`, `vfunc34`).
+- A `static const` array is emitted after the vtables only if a compiled function uses it; a use
+  in an unused inline helper does not count (`D_80003028`, used only by `func_80034F64`).
+- Width/height `u16` fields used in gbi macros with unsigned arithmetic (`srl`, `sltiu`, `divu`,
+  unsigned int-to-float) and reloaded at every use came from inline accessors returning `u32`
+  (`Surface_width`/`Surface_height` in `tu_318E0`); a `(u32)` cast on the field folds away.
+- `flags |= a; flags &= ~b;` keeps `flags` in one register; `flags = (flags | a) & ~b` uses a
+  temporary (`func_80034F64`). `(u32)this->flags >> 2` gives `srl` on an `s32` field.
+- `a == 6 && b == 1` on adjacent `u8` fields becomes one `lhu`/`xori`; the ROM's byte loads came
+  from `s32 x = FALSE; if (a == 6) x = b == 1; if (x)` (`func_80034F64`).
+- `case 1: case 0:` sharing a body becomes a range test; the ROM's separate tests came from two
+  identical bodies, and its case order from writing them 3, 2, 1, 0 (`func_80034B58`).
+- Calls on an embedded member of known type need the qualified name for the ROM's direct `jal`
+  (`zbuffer.GolSurface::vfunc2`, `func_80031FFC`).

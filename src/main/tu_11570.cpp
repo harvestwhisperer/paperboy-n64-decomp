@@ -81,8 +81,8 @@ s32 GolCommonDrawState::vfunc12() {
     return 1;
 }
 
-void GolCommonDrawState::func_80010A10(Unk_80010A6C* node) {
-    Unk_80010A6C* head = this->unk18;
+void GolCommonDrawState::func_80010A10(GolRenderDevice* node) {
+    GolRenderDevice* head = this->unk18;
     if (head == NULL) {
         return;
     }
@@ -90,21 +90,21 @@ void GolCommonDrawState::func_80010A10(Unk_80010A6C* node) {
         this->unk18 = node->next;
         return;
     }
-    Unk_80010A6C* prev = head;
-    Unk_80010A6C* curr = head->next;
+    GolRenderDevice* prev = head;
+    GolRenderDevice* curr = head->next;
     while (curr != NULL) {
         if (curr == node) {
             prev->next = curr->next;
             curr->next = NULL;
             return;
         }
-        Unk_80010A6C* next = curr->next;
+        GolRenderDevice* next = curr->next;
         prev = curr;
         curr = next;
     }
 }
 
-void GolCommonDrawState::func_80010A6C(Unk_80010A6C* node) {
+void GolCommonDrawState::func_80010A6C(GolRenderDevice* node) {
     node->next = this->unk18;
     this->unk18 = node;
 }
@@ -117,7 +117,7 @@ s32 GolCommonDrawState::vfunc9(s32 a, s32 b, s32 c, s32 d) {
         return ret;
     }
 
-    Unk_80010A6C* node = this->unk18;
+    GolRenderDevice* node = this->unk18;
     while (node != NULL) {
         if (node != this->unk1C) {
             node->vfunc1();
@@ -129,7 +129,7 @@ s32 GolCommonDrawState::vfunc9(s32 a, s32 b, s32 c, s32 d) {
 }
 
 void GolCommonDrawState::vfunc8() {
-    Unk_80010A6C* node = this->unk18;
+    GolRenderDevice* node = this->unk18;
     while (node != NULL) {
         node->vfunc2();
         node = node->next;
@@ -138,9 +138,9 @@ void GolCommonDrawState::vfunc8() {
 }
 
 void GolCommonDrawState::vfunc6() {
-    Unk_80010A6C* node = this->unk18;
+    GolRenderDevice* node = this->unk18;
     while (node != NULL) {
-        Unk_80010A6C* nx = node->next;
+        GolRenderDevice* nx = node->next;
         node->vfunc7();
         node = nx;
     }
@@ -166,7 +166,7 @@ GolCommonDrawState::GolCommonDrawState() {
     this->unk1C = NULL;
 }
 
-void* GolCommonDrawState::func_80010C50() {
+GolRenderDevice* GolCommonDrawState::func_80010C50() {
     return this->unk1C;
 }
 

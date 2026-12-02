@@ -1,5 +1,6 @@
 #include "common.h"
 #include "types/render/gol_render_device.h"
+#include "types/gol_model_entity.h"
 #include "src/main/tu_E2C0.h"
 
 void GolRenderDevice::func_80024F30() {
@@ -424,35 +425,35 @@ void GolRenderDevice::vfunc4(GolSurfaceFormat* req, GolSurfaceFormat* out, s32 f
     this->unk24 = 0;
 }
 
-void GolRenderDevice::vfunc41(Unk_80025E7C* arg1) {
+void GolRenderDevice::vfunc41(GolModelEntity* arg1) {
     f32 fv1, fv0;
     Unk_80025E7C_Geom geom;
-    f32 sp38[3];
-    f32 sp48[3];
+    Vec3f sp38;
+    Vec3f sp48;
 
-    arg1->vfunc6(this->unk48, &geom);
-    if (geom.status != 0) {
-        Unk_80025E7C_Item* item = arg1->vfunc23(geom.idx);
+    arg1->vfunc6((Vec3f*)&this->unk48, &geom);
+    if (geom.result != 0) {
+        Unk_80025E7C_Item* item = arg1->vfunc23(geom.pad);
         if (item == NULL) {
-            arg1->vfunc17(geom.vec_a, geom.vec_b);
+            arg1->vfunc17(&geom.vec_a, &geom.vec_b);
         } else {
-            arg1->vfunc24(geom.idx);
-            Unk_80025E7C_Inner* inner = item->vfunc7(0);
-            inner->vfunc9(sp38, sp48);
-            arg1->vfunc14(sp38, geom.vec_a);
-            arg1->vfunc14(sp48, geom.vec_b);
+            arg1->vfunc24(geom.pad);
+            GolTransformBase* xf = item->vfunc7(0);
+            xf->vfunc9(&sp38.x, &sp48.x);
+            arg1->vfunc14(&sp38, &geom.vec_a);
+            arg1->vfunc14(&sp48, &geom.vec_b);
         }
-        if (geom.vec_a[0] != 0.0f || geom.vec_a[1] != 0.0f) {
+        if (geom.vec_a.x != 0.0f || geom.vec_a.y != 0.0f) {
             f32 buf[2];
-            buf[0] = geom.vec_a[0];
-            buf[1] = geom.vec_a[1];
+            buf[0] = geom.vec_a.x;
+            buf[1] = geom.vec_a.y;
             vec2_normalize(buf, buf);
             s32 idx_x = ((s32)((buf[0] + 1.0f) * 511.5f)) & 0x3FF;
             fv1 = D_8006C5F0[idx_x] * 0.31830987f * 0.5f;
             if (buf[1] < 0.0f) {
                 fv1 = 1.0f - fv1;
             }
-            s32 idx_z = ((s32)((geom.vec_b[2] + 1.0f) * 511.5f)) & 0x3FF;
+            s32 idx_z = ((s32)((geom.vec_b.z + 1.0f) * 511.5f)) & 0x3FF;
             fv0 = D_8006C5F0[idx_z] * 0.31830987f;
         } else {
             fv1 = 0.0f;
@@ -462,21 +463,21 @@ void GolRenderDevice::vfunc41(Unk_80025E7C* arg1) {
     }
 }
 
-void GolRenderDevice::vfunc42(Unk_80025E7C* arg1, Vec3f* arg2, Vec3f* arg3, Vec3f* arg4) {
+void GolRenderDevice::vfunc42(GolModelEntity* arg1, Vec3f* arg2, Vec3f* arg3, Vec3f* arg4) {
     Unk_80025E7C_Geom geom;
     Vec3f sp38, sp48;
     f32 fv1, fv0;
 
-    arg1->vfunc6(this->unk48, &geom);
-    if (geom.status != 0) {
-        arg1->vfunc17(geom.vec_a, geom.vec_b);
-        f32 dot = geom.vec_a[0] * arg4->x + geom.vec_a[1] * arg4->y + geom.vec_a[2] * arg4->z;
+    arg1->vfunc6((Vec3f*)&this->unk48, &geom);
+    if (geom.result != 0) {
+        arg1->vfunc17(&geom.vec_a, &geom.vec_b);
+        f32 dot = geom.vec_a.x * arg4->x + geom.vec_a.y * arg4->y + geom.vec_a.z * arg4->z;
         sp48.x = arg4->x * dot;
         sp48.y = arg4->y * dot;
         sp48.z = arg4->z * dot;
-        sp38.x = geom.vec_a[0] - sp48.x;
-        sp38.y = geom.vec_a[1] - sp48.y;
-        sp38.z = geom.vec_a[2] - sp48.z;
+        sp38.x = geom.vec_a.x - sp48.x;
+        sp38.y = geom.vec_a.y - sp48.y;
+        sp38.z = geom.vec_a.z - sp48.z;
         if (sp38.x != 0.0f || sp38.y != 0.0f || sp38.z != 0.0f) {
             vec3_normalize(&sp38, &sp38);
             dot = sp38.x * arg2->x + sp38.y * arg2->y + sp38.z * arg2->z;
@@ -487,7 +488,7 @@ void GolRenderDevice::vfunc42(Unk_80025E7C* arg1, Vec3f* arg2, Vec3f* arg3, Vec3
             if (dot < 0.0f) {
                 fv1 = 1.0f - fv1;
             }
-            fv0 = D_8006C5F0[(((s32)(((geom.vec_b[0] * arg4->x + geom.vec_b[1] * arg4->y + geom.vec_b[2] * arg4->z) + 1.0f) * 511.5f)) & 0x3FF)] * 0.31830987f;
+            fv0 = D_8006C5F0[(((s32)(((geom.vec_b.x * arg4->x + geom.vec_b.y * arg4->y + geom.vec_b.z * arg4->z) + 1.0f) * 511.5f)) & 0x3FF)] * 0.31830987f;
         } else {
             fv1 = 0.0f;
             fv0 = 0.5f;
@@ -500,8 +501,8 @@ void GolRenderDevice::vfunc10() {
     this->unk8 = 0;
 }
 
-void GolRenderDevice::vfunc22(UNK, UNK arg) {
-    this->vfunc23(arg);
+void GolRenderDevice::vfunc22(UNK, s32 flags) {
+    this->vfunc23(flags);
 }
 
 void GolRenderDevice::vfunc21() {
@@ -543,15 +544,15 @@ void GolRenderDevice::vfunc50() {
 void GolRenderDevice::vfunc25() {
 }
 
-void GolRenderDevice::vfunc13(s32 val) {
+void GolRenderDevice::vfunc13(Unk_800263C0* light) {
     if (this->unk118 < 3) {
         this->flags |= 0x8000;
-        this->unk120[this->unk118++] = val;
+        this->unk120[this->unk118++] = light;
     }
 }
 
-void GolRenderDevice::vfunc12(s32 val) {
-    this->unk11C = val;
+void GolRenderDevice::vfunc12(ColorRGBA* color) {
+    this->unk11C = color;
     this->flags |= 0x8000;
 }
 
@@ -575,26 +576,26 @@ void GolRenderDevice::vfunc47() {
     this->flags &= ~0x4000;
 }
 
-void GolRenderDevice::vfunc46(s16 a, s16 b) {
+void GolRenderDevice::vfunc46(s32 a, s32 b) {
     this->unk6 = a;
     this->unk4 = b;
     this->flags |= 0x4000;
 }
 
-void GolRenderDevice::vfunc43(Unk_80025E7C* arg, f32 f1, f32 f2) {
-    this->vfunc35((UNK)arg);
+void GolRenderDevice::vfunc43(GolModelEntity* entity, f32 f1, f32 f2) {
+    this->vfunc35(entity);
 }
 
 void GolRenderDevice::vfunc40() {
 }
 
-void GolRenderDevice::vfunc39() {
+void GolRenderDevice::vfunc39(GolModelEntity*, Unk_80033FD8*, s32) {
 }
 
 void GolRenderDevice::vfunc38() {
 }
 
-void GolRenderDevice::vfunc37() {
+void GolRenderDevice::vfunc37(GolModelEntity*, Unk_80033FD8*, s32) {
 }
 
 void GolRenderDevice::vfunc61() {
@@ -814,11 +815,11 @@ GolRenderDevice::GolRenderDevice() {
     unk38 = 0;
     unk3C = 0;
     unk40 = 0;
-    unk44 = 0;
+    next = NULL;
     unk8 = 0;
     flags = 0;
     unk6 = 0;
-    memset(unk48, 0, 0xCC);
+    memset(&unk48, 0, sizeof(FrustumData));
     unk118 = 0;
     unk11C = 0;
     memset(unk120, 0, 0xC);
@@ -857,19 +858,19 @@ s32 GolRenderDevice::func_80026990() {
     return this->flags & 0x4000;
 }
 
-void GolRenderDevice::func_8002699C(UNK arg) {
-    this->unk8->inner->vfunc17(arg);
+void GolRenderDevice::func_8002699C(f32* vec) {
+    this->unk8->node->vfunc17(vec);
 }
 
-void GolRenderDevice::func_800269D0(u32* dst) {
-    memcpy(dst, this->unk8->data, 60);
+void GolRenderDevice::func_800269D0(FrustumNearData* dst) {
+    memcpy(dst, &this->unk8->frustum, sizeof(FrustumNearData));
 }
 
-void* GolRenderDevice::func_80026A24() {
-    return this->unk48;
+FrustumData* GolRenderDevice::func_80026A24() {
+    return &this->unk48;
 }
 
-s32 GolRenderDevice::func_80026A2C(s32 i) {
+Unk_800263C0* GolRenderDevice::func_80026A2C(s32 i) {
     return this->unk120[i];
 }
 
@@ -877,16 +878,16 @@ s32 GolRenderDevice::func_80026A40() {
     return this->unk118;
 }
 
-s32 GolRenderDevice::func_80026A4C() {
+ColorRGBA* GolRenderDevice::func_80026A4C() {
     return this->unk11C;
 }
 
-Unk_8002699C* GolRenderDevice::func_80026A58() {
+GolCameraBase* GolRenderDevice::func_80026A58() {
     return this->unk8;
 }
 
-void GolRenderDevice::func_80026A64(u32* dst) {
-    memcpy(dst, this->unk8->data, 0xCC);
+void GolRenderDevice::func_80026A64(FrustumData* dst) {
+    memcpy(dst, &this->unk8->frustum, sizeof(FrustumData));
 }
 
 s32 GolRenderDevice::func_80026AB8() {
@@ -929,10 +930,10 @@ s32 GolRenderDevice::func_80026B24() {
     return this->flags & 0x1;
 }
 
-s32 GolRenderDevice::func_80026B30() {
-    return this->unk44;
+GolRenderDevice* GolRenderDevice::func_80026B30() {
+    return this->next;
 }
 
-void GolRenderDevice::func_80026B3C(s32 v) {
-    this->unk44 = v;
+void GolRenderDevice::func_80026B3C(GolRenderDevice* v) {
+    this->next = v;
 }

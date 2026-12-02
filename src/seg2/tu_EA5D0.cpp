@@ -188,7 +188,7 @@ inline void GolWorldEntity::func_80122314(Vec3f* v) {
     target.z = v->z;
 }
 
-inline void GolWorldEntity::vfunc8(SceneRenderer*) {
+inline void GolWorldEntity::vfunc8(GolRenderDevice*) {
 }
 
 inline void GolWorldEntity::vfunc12(Vec3f* a, Vec3f* out) {

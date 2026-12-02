@@ -9,7 +9,7 @@ struct GolWorldEntity_FrustumResult {
     s32 pad;
 };
 
-struct SceneRenderer;
+class GolRenderDevice;
 
 struct GolWorldEntity {
     /* 0x00 */ Vec3f pos;
@@ -28,7 +28,7 @@ struct GolWorldEntity {
     virtual void vfunc5(f32 dt) asm("func_801226B4");
     virtual void vfunc6(Vec3f* point, GolWorldEntity_FrustumResult* out) asm("func_8012263C");
     virtual s32 vfunc7(GolWorldEntity* other) asm("func_801224B8");
-    virtual void vfunc8(SceneRenderer* scene) asm("func_8012230C");
+    virtual void vfunc8(GolRenderDevice* dev) asm("func_8012230C");
     virtual s32 vfunc9() asm("func_801221F0");
     virtual void vfunc10(void* arg) asm("func_80122200");
     virtual void vfunc11() asm("func_801221F8");

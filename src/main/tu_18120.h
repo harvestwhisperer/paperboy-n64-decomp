@@ -23,6 +23,9 @@ extern u8* D_8006F628;
 extern GolImgFile D_8006F630;
 extern GolImgFile D_80070508;
 extern GolPalettedTexture D_8008CA40;
+void func_800187B0(GolFontBase* self, void* a1, class GolRenderDevice* dev, UNK a3, UNK a4, f32 a5, f32 a6, UNK a7, UNK a8);
+void func_800190B8(GolFontBase* self, void* a1, class GolRenderDevice* dev, UNK a3, UNK a4, f32 a5, f32 a6, UNK a7, UNK a8);
+void func_80019250(GolFontBase* self, void* a1, class GolRenderDevice* dev, UNK a3, UNK a4, f32 a5, f32 a6, UNK a7, UNK a8);
 #ifdef __cplusplus
 }
 #endif

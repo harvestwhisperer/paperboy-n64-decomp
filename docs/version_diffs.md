@@ -45,6 +45,11 @@ with `.data`/`.bss`).
 | seg2 | `func_800DFA6C` | 0x800DFC38 | 28 / 29 | 0.98 |
 | seg2 | `func_800E4184` | 0x800E4364 | 267 / 276 | 0.98 |
 
+What they do:
+- `func_80036108` (`tu_318E0`, the render context's pre-NMI thread): on the scheduler's pre-NMI
+  message `pal` also blanks the screen (`osViBlack(TRUE)`), resets the vertical scale
+  (`osViSetYScale(1.0f)`) and waits for `osAfterPreNMI()`.
+
 ## Only in one version
 
 | Version | Function | insns | Note |

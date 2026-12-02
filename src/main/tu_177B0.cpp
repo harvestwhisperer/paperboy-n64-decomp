@@ -6,8 +6,8 @@ void GolDisplaySurface::vfunc15() {
     this->unk34 = 0;
 }
 
-void GolDisplaySurface::vfunc14(void* buf, u16 w, u16 h, u32 bpp) {
-    this->unk30 = buf;
+void GolDisplaySurface::vfunc14(GolDrawState* owner, s32 w, s32 h, u32 bpp) {
+    this->unk30 = owner;
     this->unk26 = w;
     this->unk28 = h;
     this->hdr.bitDepth = bpp;
@@ -30,6 +30,6 @@ s32 GolDisplaySurface::func_80016C64() {
     return this->unk34 & 1;
 }
 
-void* GolDisplaySurface::func_80016C70() {
+GolDrawState* GolDisplaySurface::func_80016C70() {
     return this->unk30;
 }

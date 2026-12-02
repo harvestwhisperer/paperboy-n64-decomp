@@ -7,8 +7,11 @@
 #include "common.h"
 #include "types/gol_oriented_entity.h"
 #include "types/gol_model_base.h"
+#include "types/gol_transform_base.h"
 
 #define N_ANIM_SLOTS 1
+
+struct Unk_80025E7C_Item;
 
 // A world entity drawn with a model (GolModelBase), with a scale and yaw/pitch spin.
 struct GolModelEntity : public GolOrientedEntity {
@@ -27,7 +30,7 @@ struct GolModelEntity : public GolOrientedEntity {
     void vfunc1() asm("func_800243A4");
     void vfunc4(s32 dt) asm("func_800241D4");
     void vfunc6(Vec3f* point, GolWorldEntity_FrustumResult* result) asm("func_80024418");
-    void vfunc8(SceneRenderer* scene) asm("func_80024090");
+    void vfunc8(GolRenderDevice* dev) asm("func_80024090");
     s32 vfunc9() asm("func_80023E30");
     void vfunc10(void* arg) asm("func_80024028");
     void vfunc11() asm("func_80023FD0");
@@ -35,8 +38,8 @@ struct GolModelEntity : public GolOrientedEntity {
     virtual void vfunc20(s32 index) asm("func_800242D4");
     virtual void vfunc21(GolModelBase* model, f32 radius) asm("func_800246C8");
     virtual void vfunc22() asm("func_80024664");
-    virtual s32 vfunc23() asm("func_80024410");
-    virtual void vfunc24() asm("func_80024408");
+    virtual Unk_80025E7C_Item* vfunc23(s32 idx) asm("func_80024410");
+    virtual void vfunc24(s32 idx) asm("func_80024408");
 
     void func_80023EA8(f32 val) asm("func_80023EA8");
     void func_80023ED4(f32 val) asm("func_80023ED4");
@@ -72,6 +75,12 @@ struct GolModelEntity : public GolOrientedEntity {
     GolModelBase* func_80024A3C(s32 index) asm("func_80024A3C");
     GolModelBase* func_80024A50(s32 index) asm("func_80024A50");
     s32 func_80024A78() asm("func_80024A78");
+};
+
+// A model entity GolRenderDevice::vfunc36 draws: it adds an object per model slot that
+// func_8011DC28 tests against the frustum.
+struct Unk_800316E4 : public GolModelEntity {
+    /* 0x84 */ void* unk84[N_ANIM_SLOTS];
 };
 
 #endif

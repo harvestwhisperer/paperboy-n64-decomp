@@ -2,7 +2,7 @@
 #include "types/render/draw_state.h"
 
 void GolDrawState::vfunc6() {
-    Unk_80016840* obj = (Unk_80016840*)this->unk10;
+    GolDisplaySurface* obj = this->unk10;
     this->unkC &= ~1;
     if (obj != NULL && (obj->unk22 & 1)) {
         obj->vfunc15();
@@ -10,7 +10,7 @@ void GolDrawState::vfunc6() {
 }
 
 void GolDrawState::vfunc7() {
-    ((Unk_80016840*)this->unk10)->vfunc6(0);
+    this->unk10->vfunc6(0);
 }
 
 void GolDrawState::vfunc4() {
@@ -37,14 +37,14 @@ s32 GolDrawState::vfunc9(s32 a, s32 b, s32 c, s32 d) {
     if (ret) {
         return ret;
     }
-    Unk_80016840* obj = (Unk_80016840*)this->unk10;
+    GolDisplaySurface* obj = this->unk10;
     obj->vfunc14(this, this->unk0, this->unk4, this->unk8);
     this->unkC = (this->unkC | 1) & ~2;
     return 0;
 }
 
 void GolDrawState::vfunc8() {
-    Unk_80016840* obj = (Unk_80016840*)this->unk10;
+    GolDisplaySurface* obj = this->unk10;
     this->unkC |= 2;
     if (obj != NULL && (obj->unk22 & 1)) {
         obj->vfunc15();
@@ -146,6 +146,6 @@ s32 GolDrawState::func_80016B90() {
     return this->unk0;
 }
 
-void* GolDrawState::func_80016B9C() {
+GolDisplaySurface* GolDrawState::func_80016B9C() {
     return this->unk10;
 }

@@ -9,6 +9,7 @@
 // "lock/unlock" pair (slots 2/3), a palette accessor (slot 8) and a blit
 // (slot 11). Local stubs while we work out the real hierarchy.
 class GolSurface;
+class GolDrawState;
 
 class GolPaletteBase {
   public:
@@ -54,8 +55,8 @@ class GolSurface {
     virtual void vfunc4(u8** outAddr, s32* outPitch, s32 mode) asm("func_80016494");
     // slot 5 — unlock unk24
     virtual void vfunc5() asm("func_80016478");
-    // slot 6 — empty stub
-    virtual void vfunc6() asm("func_80016470");
+    // slot 6 — empty stub (a display surface swaps its buffers)
+    virtual void vfunc6(s32 arg) asm("func_80016470");
     // slot 7 — empty stub
     virtual void vfunc7() asm("func_80016468");
     // slot 8 — palette getter, base returns NULL
@@ -72,22 +73,21 @@ class GolSurface {
     virtual void vfunc13(void* ctx, s16 w, s16 h, s32 bpp) asm("func_80016450");
 };
 
-// Surface16970 with a 2-field tail: unk30 (some buffer/handle, perhaps an
-// owned VRAM allocation index) and unk34 (flags). Adds vfunc14 to set the
-// pointer + dimensions + format and vfunc15 to clear them.
+// The surface a GolDrawState shows (GolDrawState::unk10): unk30 is that draw state, unk34
+// flags. vfunc14 opens it at the draw state's size and depth, vfunc15 closes it.
 class GolDisplaySurface : public GolSurface {
   public:
-    /* 0x30 */ void* unk30;
+    /* 0x30 */ GolDrawState* unk30;
     /* 0x34 */ s32 unk34;
 
     GolDisplaySurface();
     virtual ~GolDisplaySurface();
-    virtual void vfunc14(void* buf, u16 w, u16 h, u32 bpp) asm("func_80016BBC");
+    virtual void vfunc14(GolDrawState* owner, s32 w, s32 h, u32 bpp) asm("func_80016BBC");
     virtual void vfunc15() asm("func_80016BB0");
 
     s32 func_80016C58() asm("func_80016C58");
     s32 func_80016C64() asm("func_80016C64");
-    void* func_80016C70() asm("func_80016C70");
+    GolDrawState* func_80016C70() asm("func_80016C70");
 };
 
 #endif // GOL_SURFACE_H

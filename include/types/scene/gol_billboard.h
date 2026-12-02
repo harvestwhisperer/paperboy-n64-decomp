@@ -27,7 +27,7 @@ struct GolBillboard : GolWorldEntity {
     GolBillboard();
 
     s32 vfunc9() asm("func_80125180");
-    void vfunc8(SceneRenderer*) asm("func_801251BC");
+    void vfunc8(GolRenderDevice* dev) asm("func_801251BC");
     void vfunc6(Vec3f* frustum, GolWorldEntity_FrustumResult* out) asm("func_801252D8");
     void vfunc3(Vec3f* v) asm("func_80125580");
     virtual void vfunc20(void* obj, f32 width, f32 height, f32 radius) asm("func_80125434");
