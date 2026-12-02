@@ -5997,7 +5997,7 @@ __builtin_vec_new = 0x800643D0; // type:func
 __builtin_vec_delete = 0x800643F0; // type:func
 
 // ---- .rodata (3017) ----
-D_80000460 = 0x80000460;
+D_80000460 = 0x80000460; // size:0x10
 D_80000470 = 0x80000470;
 D_80000478 = 0x80000478;
 D_80000480 = 0x80000480;
@@ -9016,9 +9016,9 @@ D_8012D0D0 = 0x8012D2E0;
 D_8012D0F0 = 0x8012D300;
 
 // ---- .data (397) ----
-D_80064360 = 0x80064410;
-D_800643D0 = 0x80064480;
+D_80064360 = 0x80064410; // size:0x100
 D_80064460 = 0x80064510;
+D_80064464 = 0x80064514;
 D_80064470 = 0x80064520;
 D_80064474 = 0x80064524;
 D_80064478 = 0x80064528;
@@ -9474,7 +9474,7 @@ viCounterMsg = 0x800B1548; // size:0x18
 __MotorDataBuf = 0x800B1560; // size:0x100
 
 // ---- .bss: common (global) (25) ----
-D_80078EE0 = 0x80078F90;
+D_80078EE0 = 0x80078F90; // size:0x4
 __muscontrol_flag = 0x800AE9A4; // size:0x4
 gReverbFx = 0x800AE9B0; // size:0x28
 diskrom_handle = 0x800AEA1C; // size:0x4
@@ -9500,7 +9500,8 @@ __osPfsPifRam = 0x800B1660; // size:0x40
 __osPfsInodeCache = 0x800B16A0; // size:0x100
 __osFinalrom = 0x800B17A0; // size:0x4
 
-// ---- .bss: static or common not known yet (51) ----
+// ---- .bss: static or common not known yet (52) ----
+D_80078EE4 = 0x80078F94;
 D_80078EF0 = 0x80078FA0;
 D_80079350 = 0x80079400;
 D_80079360 = 0x80079410;

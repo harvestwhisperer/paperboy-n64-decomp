@@ -10,8 +10,14 @@ exactly), and its shape is Microsoft's C runtime: `rand` is MSVC's LCG (`* 0x343
 `>> 16 & 0x7FFF`), `qsort` uses `shortsort`/`swap`, and `stricmp`/`strnicmp`/`strupr` are MSVC
 names. Names are from paperboy-n64 and the functions' behaviour: status `tentative`.
 
-Built as `src/libc.c`: `memcmp`, `memset`, `strcpy`, `rand`, `srand`, `strcat`, `strncmp`,
-`strupr`, `tolower`, `toupper`, `shortsort` and `swap` are C (paperboy-n64's, matching); the other
-twelve are still `INCLUDE_ASM`. Its data: `D_80064360` (a ctype class table), `D_800643D0`,
-`D_80064460` (`rand`'s state); `.rodata` `D_80000460`-`D_80000498` (used by the asm functions).
-`libc.h` declares the SDK prototypes plus `shortsort`, `swap` and `D_80064460`.
+Built from source, `src/libc.c` (C, `cc1n64 -O2`), every section from the object
+(`tools/lib_syms.py`): all 24 functions match. paperboy-n64 had 12 of them; `qsort`, `strtok`,
+`stricmp` and `strstr` are Microsoft's CRT source almost verbatim; `strcmp`, `strncat`,
+`strncpy`, `strnicmp`, `strrchr`, `atoi` and `atof` were written from the asm (`strncpy` writes
+one terminator, not MSVC's padding; `atof` handles only `-`, digits and one `.`). `func_80006A4C`
+is an empty function.
+
+Data: `D_80064360` (.data, the 256-entry character class table, also read by `GolStream`),
+`D_80064460` (.data, `rand`'s state, 1), `D_80078EE0` (.bss, `strtok`'s position), and
+`D_80000460` (.rodata, 16 unreferenced bytes kept as `INCLUDE_RODATA`) before `atof`'s double
+literals. `libc.h` declares the SDK prototypes plus `shortsort`, `swap` and the three globals.
