@@ -156,6 +156,7 @@ segments:
       - [0x4050, .rodata, src/main/tu_3A0B0]
       - [0x40F0, .rodata, src/main/tu_3A620]
       - [0x4160, .rodata, src/main/tu_3A950]
+      - [0x4398, rodatabin, pad/main_80003798]
       - [0x43A0, .rodata, src/main/tu_3AF40]
       - [0x4430, .rodata, src/main/tu_3B130]
       - [0x44D8, rodatabin, pad/main_800038D8]

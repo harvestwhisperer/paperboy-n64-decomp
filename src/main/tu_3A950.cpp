@@ -1,77 +1,168 @@
 #include "common.h"
+#include "types/render/unk_80003560.h"
+#include "types/render/draw_state.h"
+#include "src/main/tu_2A930.h"
 
-INCLUDE_ASM("src/main/tu_3A950", func_80039D50);
+void Unk_80003560::vfunc34(Unk_80033098*, Unk_80033098*, Unk_80033098*, GolMaterial*) {
+}
 
-INCLUDE_ASM("src/main/tu_3A950", func_80039D58);
+void Unk_80003560::vfunc33() {
+}
 
-INCLUDE_ASM("src/main/tu_3A950", func_80039D60);
+void Unk_80003560::vfunc32(void*, f32, s32, s32, s32, s32) {
+}
 
-INCLUDE_ASM("src/main/tu_3A950", func_80039D68);
+void Unk_80003560::vfunc31(void*, f32, s32, s32, s32, s32, s32, s32, s32, s32) {
+}
 
-INCLUDE_ASM("src/main/tu_3A950", func_80039D70);
+void Unk_80003560::vfunc30(void*, f32, Rect16970*, Rect16970*) {
+}
 
-INCLUDE_ASM("src/main/tu_3A950", func_80039D78);
+void Unk_80003560::vfunc29(void*, f32, Rect16970*, Rect16970*, Rect16970*) {
+}
 
-INCLUDE_ASM("src/main/tu_3A950", func_80039D80);
+void Unk_80003560::vfunc28(void*, GolFontBase*, UNK, UNK, f32, f32, UNK, UNK) {
+}
 
-INCLUDE_ASM("src/main/tu_3A950", func_80039D88);
+void Unk_80003560::vfunc27(void*, GolFontBase*, UNK, UNK, f32, f32, UNK, UNK) {
+}
 
-INCLUDE_ASM("src/main/tu_3A950", func_80039D90);
+void Unk_80003560::vfunc26(void*, GolFontBase*, UNK, UNK, f32, f32, UNK, UNK) {
+}
 
-INCLUDE_ASM("src/main/tu_3A950", func_80039D98);
+GolCommonDrawState* Unk_80003560::vfunc5() {
+    return this->ctx->vfunc5();
+}
 
-INCLUDE_ASM("src/main/tu_3A950", func_80039DC4);
+void Unk_80003560::vfunc4(GolSurfaceFormat* req, GolSurfaceFormat* out, s32 flag) {
+    this->ctx->vfunc4(req, out, flag);
+}
 
-INCLUDE_ASM("src/main/tu_3A950", func_80039DF4);
+s32 Unk_80003560::vfunc67(s32) {
+    return 1;
+}
 
-INCLUDE_ASM("src/main/tu_3A950", func_80039DFC);
+s32 Unk_80003560::vfunc66(s32) {
+    return 1;
+}
 
-INCLUDE_ASM("src/main/tu_3A950", func_80039E04);
+s32 Unk_80003560::vfunc65(s32 fmt) {
+    return (u32)fmt < 8 ? 0x40 : 0x20;
+}
 
-INCLUDE_ASM("src/main/tu_3A950", func_80039E1C);
+s32 Unk_80003560::vfunc64(s32) {
+    return 4;
+}
 
-INCLUDE_ASM("src/main/tu_3A950", func_80039E24);
+s32 Unk_80003560::vfunc63(s32) {
+    return 0x40;
+}
 
-INCLUDE_ASM("src/main/tu_3A950", func_80039E2C);
+s32 Unk_80003560::vfunc62(s32) {
+    return 4;
+}
 
-INCLUDE_ASM("src/main/tu_3A950", func_80039E34);
+void Unk_80003560::vfunc58(UNK arg) {
+    this->ctx->vfunc58(arg);
+}
 
-INCLUDE_ASM("src/main/tu_3A950", func_80039E64);
+void Unk_80003560::vfunc57() {
+    this->ctx->vfunc57();
+}
 
-INCLUDE_ASM("src/main/tu_3A950", func_80039E90);
+void Unk_80003560::vfunc56() {
+    this->ctx->vfunc56();
+}
 
-INCLUDE_ASM("src/main/tu_3A950", func_80039EBC);
+void Unk_80003560::vfunc55() {
+    this->ctx->vfunc55();
+}
 
-INCLUDE_ASM("src/main/tu_3A950", func_80039EE8);
+void Unk_80003560::vfunc54() {
+    this->ctx->vfunc54();
+}
 
-INCLUDE_ASM("src/main/tu_3A950", func_80039F14);
+void Unk_80003560::vfunc53() {
+    this->ctx->vfunc53();
+}
 
-INCLUDE_ASM("src/main/tu_3A950", func_80039F40);
+void Unk_80003560::vfunc52() {
+    this->ctx->vfunc52();
+}
 
-INCLUDE_ASM("src/main/tu_3A950", func_80039F6C);
+void Unk_80003560::vfunc45(GolBillboard* billboard) {
+    this->ctx->vfunc45(billboard);
+}
 
-INCLUDE_ASM("src/main/tu_3A950", func_80039F9C);
+void Unk_80003560::vfunc36(Unk_800316E4* entity) {
+    this->ctx->vfunc36(entity);
+}
 
-INCLUDE_ASM("src/main/tu_3A950", func_80039FCC);
+void Unk_80003560::vfunc44(GolModelEntity* entity, GolWorldEntity_FrustumResult*) {
+    Unk_8002BD80* dl = &this->ctx->dl[this->ctx->frame];
+    dl->disableClipping();
+    this->ctx->func_80031170(entity, dl, 0);
+}
 
-INCLUDE_ASM("src/main/tu_3A950", func_8003A038);
+void Unk_80003560::vfunc35(GolModelEntity* entity) {
+    Unk_8002BD80* dl = &this->ctx->dl[this->ctx->frame];
+    dl->disableClipping();
+    this->ctx->func_80031170(entity, dl, 0);
+}
 
-INCLUDE_ASM("src/main/tu_3A950", func_8003A0A4);
+void Unk_80003560::vfunc60() {
+}
 
-INCLUDE_ASM("src/main/tu_3A950", func_8003A0AC);
+void Unk_80003560::vfunc24() {
+    this->ctx->func_80037000(this->unk8);
+}
 
+#ifdef NON_MATCHING
+// Starts a frame on its own surface with its own camera through the render context.
+void Unk_80003560::vfunc70(Unk_8003A0D4 arg) {  // differs: arg.flags is loaded before the surface and camera
+    this->ctx->func_80036E64();
+    func_8002A9C8(this->unk8, this->ctx->frame);
+    FrustumData frustum = this->unk8->frustum;
+    this->ctx->unk48 = frustum;
+    this->ctx->func_80036D84(arg.flags, this->surface, this->unk8, &this->clearColor);
+}
+#else
 INCLUDE_ASM("src/main/tu_3A950", func_8003A0D4);
+#endif
 
-INCLUDE_ASM("src/main/tu_3A950", func_8003A1E8);
+void Unk_80003560::vfunc9(GolCameraBase* camera) {
+    this->unk8 = camera;
+    func_8002AB80(camera, this);
+}
 
-INCLUDE_ASM("src/main/tu_3A950", func_8003A210);
+void Unk_80003560::vfunc8(ColorRGBA* color) {
+    this->clearColor = *color;
+}
 
-INCLUDE_ASM("src/main/tu_3A950", func_8003A228);
+void Unk_80003560::vfunc7() {
+    this->Unk_800BD560::vfunc7();
+    if (this->unk8 != NULL) {
+        func_8002AB80(this->unk8, NULL);
+        this->unk8 = NULL;
+    }
+    this->ctx = NULL;
+    this->flags = 0;
+}
 
-INCLUDE_ASM("src/main/tu_3A950", func_8003A26C);
+void Unk_80003560::vfunc69(GolCommonDrawState* drawState, GolSurface* surface) {
+    this->Unk_800BD560::vfunc69(drawState, surface);
+    this->ctx = (N64RenderContext*)drawState->unk1C;
+    this->flags |= 0x100;
+}
 
-INCLUDE_RODATA("src/main/tu_3A950", _vt.12Unk_80003560);
+inline Unk_80003560::Unk_80003560() {
+    this->ctx = NULL;
+    this->clearColor.r = 0;
+    this->clearColor.g = 0;
+    this->clearColor.b = 0;
+    this->clearColor.a = 0;
+}
 
-INCLUDE_ASM("src/main/tu_3A950", _._12Unk_80003560);
-
-INCLUDE_ASM("src/main/tu_3A950", __12Unk_80003560);
+inline Unk_80003560::~Unk_80003560() {
+    this->vfunc7();
+}

@@ -171,7 +171,7 @@ class GolRenderDevice {
     virtual void vfunc55() = 0;
     virtual void vfunc56() = 0;
     virtual void vfunc57() = 0;
-    virtual void vfunc58() = 0;
+    virtual void vfunc58(UNK arg) = 0;
     virtual void vfunc59() asm("func_80026390");
     virtual void vfunc60() = 0;
     virtual void vfunc61() asm("func_800264EC");
@@ -383,7 +383,7 @@ class N64RenderContext : public GolRenderDevice {
     void vfunc55() asm("func_80036F74");
     void vfunc56() asm("func_80036EE8");
     void vfunc57() asm("func_80032FC0");
-    void vfunc58() asm("func_8003697C");
+    void vfunc58(UNK arg) asm("func_8003697C");
     void vfunc60() asm("func_8003284C");
     void vfunc61() asm("func_800363A0");
     s32 vfunc62(s32 fmt) asm("func_80036974");

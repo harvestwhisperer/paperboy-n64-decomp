@@ -1441,7 +1441,7 @@ s32 N64RenderContext::vfunc62(s32) {
     return 4;
 }
 
-void N64RenderContext::vfunc58() {
+void N64RenderContext::vfunc58(UNK) {
     Gfx* gfx;
     if ((this->zbuffer.unk22 & 1) && this->dl[this->frame].reserve(&gfx, 45)) {
         Gfx* start = gfx;

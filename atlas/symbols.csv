@@ -403,6 +403,7 @@ D_800034EC,rodata,,800034EC,800034EC,,src/main/tu_3A0B0,literal,auto,float 127
 D_800034F0,rodata,,800034F0,800034F0,,src/main/tu_3A620,,auto,
 _vt.12Unk_800034F8,rodata,,800034F8,800034F8,,src/main/tu_3A620,,auto,
 _vt.12Unk_80003560,rodata,,80003560,80003560,,src/main/tu_3A950,,auto,
+D_80003798,rodata,,80003798,80003798,,pad/main_80003798,,auto,linker padding after tu_3A950's .rodata
 D_800037A0,rodata,,800037A0,800037A0,,src/main/tu_3AF40,literal,auto,empty string
 _vt.12Unk_800037A8,rodata,,800037A8,800037A8,,src/main/tu_3AF40,,auto,
 D_80003830,rodata,,80003830,80003830,,src/main/tu_3B130,literal,auto,empty string
