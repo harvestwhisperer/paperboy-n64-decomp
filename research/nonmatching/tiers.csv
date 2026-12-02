@@ -88,3 +88,6 @@ func_80039164,src/main/tu_39890,1,"code matches; the TU emits the vtable only on
 func_80039420,src/main/tu_39890,1,"code matches; it is the key function, so defining it emits the vtable (still a stub)"
 _._12Unk_80003140,src/main/tu_38440,1,"code matches; compiled, it becomes the key function and the vtable (INCLUDE_RODATA) is emitted twice: needs the TU's emission order"
 __12Unk_80003140,src/main/tu_38440,1,code matches; parked with the destructor
+func_800D0060,src/seg2/tu_98440,1,matches; needs its atlas name _._12Unk_800B4A50
+func_800CAB90,src/seg2/tu_92F70,1,matches; needs its atlas name _._12Unk_800B4700
+func_800CAE58,src/seg2/tu_92FD0,1,matches; needs its atlas name _._12Unk_800B47B0

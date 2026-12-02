@@ -3938,9 +3938,11 @@ D_800B46D0,rodata,,800B46D0,800B4790,,src/seg2/tu_90C10,,auto,
 D_800B46D8,rodata,,800B46D8,800B4798,,src/seg2/tu_90C10,,auto,
 D_800B46F8,rodata,,800B46F8,800B47B8,,src/seg2/tu_90C10,,auto,
 D_800B46FC,rodata,,800B46FC,800B47BC,,src/seg2/tu_90C10,,auto,
-D_800B4700,rodata,,800B4700,800B47C0,,src/seg2/tu_92F70,,auto,
-D_800B47B0,rodata,,800B47B0,800B4870,,src/seg2/tu_92FD0,,auto,
-D_800B47D0,rodata,,800B47D0,800B4890,,src/seg2/tu_932C0,,auto,
+D_800B4700,rodata,,800B4700,800B47C0,,src/seg2/tu_92F70,global,auto,_vt.12Unk_800B4700
+D_800B47B0,rodata,,800B47B0,800B4870,,src/seg2/tu_92FD0,static,auto,local copy of _vt.12Unk_800B47B0 (all pure virtuals)
+D_800B47C8,rodata,,800B47C8,800B4888,,pad/seg2_800B47C8,,auto,linker padding after tu_92FD0's .rodata
+D_800B47D0,rodata,,800B47D0,800B4890,,src/seg2/tu_932C0,literal,auto,"""NONE"""
+D_800B47D8,rodata,,800B47D8,800B4898,,pad/seg2_800B47D8,,auto,linker padding after tu_932C0's .rodata
 D_800B47E0,rodata,,800B47E0,800B48A0,,src/seg2/tu_93B60,,auto,
 D_800B47F0,rodata,,800B47F0,800B48B0,,src/seg2/tu_94390,,auto,
 D_800B4800,rodata,,800B4800,800B48C0,,src/seg2/tu_94AA0,,auto,
@@ -3985,7 +3987,7 @@ D_800B49F4,rodata,,800B49F4,800B4AB4,,src/seg2/tu_98090,,auto,
 D_800B49FC,rodata,,800B49FC,800B4ABC,,src/seg2/tu_98090,,auto,
 jtbl_800B4A08,rodata,,800B4A08,800B4AC8,,src/seg2/tu_98090,,auto,
 D_800B4A38,rodata,,800B4A38,800B4AF8,,src/seg2/tu_98090,,auto,
-D_800B4A50,rodata,,800B4A50,800B4B10,,src/seg2/tu_98440,,auto,
+D_800B4A50,rodata,,800B4A50,800B4B10,,src/seg2/tu_98440,global,auto,_vt.12Unk_800B4A50
 D_800B4B00,rodata,,800B4B00,800B4BC0,,src/seg2/tu_984C0,,auto,
 D_800B4B04,rodata,,800B4B04,800B4BC4,,src/seg2/tu_984C0,,auto,
 D_800B4B08,rodata,,800B4B08,800B4BC8,,src/seg2/tu_984C0,,auto,

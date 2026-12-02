@@ -3,7 +3,6 @@
 #include "types/gol_stream.h"
 #include "src/main/tu_8EB0.h"
 #include "src/main/tu_4C370.h"
-#include "src/seg2/tu_932C0.h"
 #include "src/seg2/tu_93B60.h"
 #include "src/seg2/tu_93D30.h"
 #include "src/seg2/tu_94AA0.h"
@@ -146,7 +145,7 @@ u32 GameSubContext::func_8000872C(s32 arg1) {
         if (i >= 0x1C)
             break;
         Unk_80127330_Entry* entry = tbl->unk4C[i];
-        s32 a = func_800CAF14(&unk98[i]);
+        s32 a = unk98[i].func_800CAF14();
         if (a == 0 && unk24[(u8)i] != 0) {
             a = entry->unk20;
         }
@@ -257,12 +256,12 @@ void GameSubContext::func_80008938() {
             }
             case 0:
             case 7:
-                if (i == 1 && func_800CAF14(&unk98[1]) == 0) {
+                if (i == 1 && unk98[1].func_800CAF14() == 0) {
                     count = entry->unk20;
-                } else if (i == 3 && func_800CAF14(&unk98[3]) == 0) {
+                } else if (i == 3 && unk98[3].func_800CAF14() == 0) {
                     count = entry->unk20;
                 } else {
-                    count = func_800CAEE0(&unk98[i]);
+                    count = unk98[i].func_800CAEE0();
                 }
                 if (count == 0) {
                     if (!(unk94 < func_800CDE24(entry) && !s5)) {
