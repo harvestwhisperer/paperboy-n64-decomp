@@ -22,12 +22,12 @@
 | `func_8004C618` | load a bank | asm | |
 | `func_8004C67C` | unload and delete every bank | asm | |
 | `func_8004C714` | activate | matching | |
-| `func_8004C720` | destructor | NON_MATCHING tier 1 (matches as `_._12Unk_8004C74C`) | `_._12Unk_8004C74C` |
-| `func_8004C74C` | constructor (asm label) | matching | `__12Unk_8004C74C` |
+| `_._12Unk_8004C74C` | destructor | NON_MATCHING tier 1 (matches as `_._12Unk_8004C74C`) | `_._12Unk_8004C74C` |
+| `__12Unk_8004C74C` | constructor (asm label) | matching | `__12Unk_8004C74C` |
 
 ## Reported to the coordinator
-- Renames: `func_8004C720 _._12Unk_8004C74C`, `func_8004C74C __12Unk_8004C74C` (auto).
+- Renames: `_._12Unk_8004C74C _._12Unk_8004C74C`, `__12Unk_8004C74C __12Unk_8004C74C` (auto).
 - `.data` owner: `D_80076D40` is this TU's (now `tu_4C630`'s).
-- The rest needs W6's `Unk_8004C4B0` (tu_4CD90; constructor `func_8004C4B0`, destructor
-  `func_8004C48C`, methods `func_8004C190` find, `func_8004C20C`, `func_8004C244` play,
+- The rest needs W6's `Unk_8004C4B0` (tu_4CD90; constructor `__12Unk_8004C4B0`, destructor
+  `_._12Unk_8004C4B0`, methods `func_8004C190` find, `func_8004C20C`, `func_8004C244` play,
   `func_8004C2A0`, `func_8004C2E0` unload, `func_8004C360` load).

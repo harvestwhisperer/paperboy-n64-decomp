@@ -1,6 +1,6 @@
 # src/main/tu_2F750  us rom 2F750-313EC  vram 8002EB50-800307EC  20 functions
 # rodata: 6 labels 80002C40-80002CF0
-# table D_80002C58 (tu_2F750, 18 ptrs): func_800303E8 func_80030334 func_80030280 func_80030740 func_80030690 func_80030510 func_8003049C  + elsewhere tu_23450:11
+# table _vt.12Unk_80002C58 (tu_2F750, 18 ptrs): func_800303E8 func_80030334 func_80030280 _._12Unk_80002C58 func_80030690 func_80030510 func_8003049C  + elsewhere tu_23450:11
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | func_8002EB50 | 8002EB50 | 0x2C0 | - | - | tu_318E0:1 | func_800301C4 | tu_2C6A0 tu_318E0 | 0 | - | - | -
 open ro:- da:- | func_8002EE10 | 8002EE10 | 0x40C | - | - | tu_318E0:1 | func_800301C4 | tu_2C6A0 tu_318E0 | 2 | - | - | -
@@ -11,14 +11,14 @@ no | func_8002FCB4 | 8002FCB4 | 0x2C8 | - | - | tu_318E0:1 | - | tu_2C6A0 tu_318
 no | func_8002FF7C | 8002FF7C | 0x150 | - | - | tu_318E0:1 | - | tu_318E0 | 0 | - | - | -
 no | func_800300CC | 800300CC | 0xF8 | - | - | tu_318E0:1 | - | - | 0 | - | - | -
 no | func_800301C4 | 800301C4 | 0xBC | - | func_8002EB50 func_8002EE10 func_8002F21C func_8002F530 func_8002F868 func_80030690 | - | - | - | 0 | - | - | -
-ro-no ro:order da:- | func_80030280 | 80030280 | 0xB4 | - | - | tbl:D_80002C58 | - | tu_3B130 tu_4BF70 | 1 | -; shared 1 | - | -
-no | func_80030334 | 80030334 | 0xB4 | - | - | tbl:D_80002C58 | - | tu_2EEA0 tu_4BF70 | 1 | -; shared 1 | - | -
-no | func_800303E8 | 800303E8 | 0xB4 | - | - | tbl:D_80002C58 | - | tu_3A0B0 tu_4BF70 | 1 | -; shared 1 | - | -
-no | func_8003049C | 8003049C | 0x74 | - | func_80030740 | tbl:D_80002C58 | - | tu_23450 | 0 | - | - | -
-ro-no ro:shared D_80002C40 da:- | func_80030510 | 80030510 | 0x180 | - | - | tbl:D_80002C58 | - | tu_21F80 tu_23450 tu_3A0B0 tu_3B130 tu_3B720 tu_4BF70 | 1 | -; shared 1 | - | -
-ro-no ro:shared D_80002C58 da:- | func_80030690 | 80030690 | 0xB0 | - | - | tbl:D_80002C58 | func_800301C4 | tu_23450 | 0 | - | - | -
-ro-no ro:shared D_80002C58 da:- | func_80030740 | 80030740 | 0x48 | - | - | tbl:D_80002C58 | func_8003049C | tu_23450 | 1 | - | - | -
-no | func_80030788 | 80030788 | 0x40 | - | - | tu_39890:1 tu_3C030:1 | - | tu_23450 | 1 | - | - | -
+ro-no ro:order da:- | func_80030280 | 80030280 | 0xB4 | - | - | tbl:_vt.12Unk_80002C58 | - | tu_3B130 tu_4BF70 | 1 | -; shared 1 | - | -
+no | func_80030334 | 80030334 | 0xB4 | - | - | tbl:_vt.12Unk_80002C58 | - | tu_2EEA0 tu_4BF70 | 1 | -; shared 1 | - | -
+no | func_800303E8 | 800303E8 | 0xB4 | - | - | tbl:_vt.12Unk_80002C58 | - | tu_3A0B0 tu_4BF70 | 1 | -; shared 1 | - | -
+no | func_8003049C | 8003049C | 0x74 | - | _._12Unk_80002C58 | tbl:_vt.12Unk_80002C58 | - | tu_23450 | 0 | - | - | -
+ro-no ro:shared D_80002C40 da:- | func_80030510 | 80030510 | 0x180 | - | - | tbl:_vt.12Unk_80002C58 | - | tu_21F80 tu_23450 tu_3A0B0 tu_3B130 tu_3B720 tu_4BF70 | 1 | -; shared 1 | - | -
+ro-no ro:shared _vt.12Unk_80002C58 da:- | func_80030690 | 80030690 | 0xB0 | - | - | tbl:_vt.12Unk_80002C58 | func_800301C4 | tu_23450 | 0 | - | - | -
+ro-no ro:shared _vt.12Unk_80002C58 da:- | _._12Unk_80002C58 | 80030740 | 0x48 | - | - | tbl:_vt.12Unk_80002C58 | func_8003049C | tu_23450 | 1 | - | - | -
+no | __12Unk_80002C58 | 80030788 | 0x40 | - | - | tu_39890:1 tu_3C030:1 | - | tu_23450 | 1 | - | - | -
 no | func_800307C8 | 800307C8 | 0xC | - | - | - | - | - | 0 | - | - | 2: tu_1BE30 tu_A2C70
 no | func_800307D4 | 800307D4 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_1BE30 tu_41CE0 tu_A2C70
 open ro:- da:- | func_800307E0 | 800307E0 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_10B520 tu_1BE30 tu_41CE0 tu_94AA0 tu_A2C70

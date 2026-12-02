@@ -35,7 +35,7 @@ Rejected: `func_80122200` and `func_80122210` (`open`) are both slots of `_vt.14
   cross the cut (b). The left part ends in tiny inline-looking copies 80123304..80123334 (f, weak:
   3-instruction bodies).
 - **Cut `func_80124840` (proven).** `open+`. Right: the ".sdb" database class. Its vtable
-  `_vt.12Unk_800BD420` (10 slots, 80124840..80125060) lies wholly right, and `D_80003140` (tu_38440, a
+  `_vt.12Unk_800BD420` (10 slots, 80124840..80125060) lies wholly right, and `_vt.12Unk_80003140` (tu_38440, a
   derived class in main) reuses three of its slots (c). Right also has 80124D58, 80124E90/80124F2C
   (called from F5430) and the object's own tail copies (`_._12Unk_800BD370` = per-object copy behind
   `_vt.12Unk_800BD370`, 80125104..80125170). Left: the element-array module, called from FCA00, E27E0, E3450
@@ -219,7 +219,7 @@ Rejected: `func_80140500` is a slot of `D_8012C920`. One object.
   (called from 108580/108960) and come after the left object's inline-copy tail (80147398..801476A4).
   They would form a 2-function object whose `.rodata` is `D_8012D000` alone. 108960 shows that inline
   copies are not always last in an object, so I do not propose it.
-- Rejected: `func_801431D0` (getter of the left class). `func_80146C50`..`func_801471F0` (`open+`)
+- Rejected: `func_801431D0` (getter of the left class). `func_80146C50`..`_._12Unk_8012CF40` (`open+`)
   are inside the `D_8012CF40` span and called by `func_801431F0`. `func_801474C0`..`func_80147680`
   (`open+`) would put `func_801476B0`/`func_801476D4`, which `func_801455C8`/`func_801452C0` call, on
   the far side of an empty-sectioned boundary. `func_80147C70` and `func_80147D50` split

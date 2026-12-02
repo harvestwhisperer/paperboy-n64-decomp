@@ -7,13 +7,13 @@
   create the platform objects with `new` under heap `D_80074080` (`func_80038C90` sets it) and
   assert on failure; slots 15-27 delete them in mirror order (slot `15+k` deletes what slot
   `2+k` creates). Created classes (size, constructor, owner): 2 `Unk_80003AD8` (0x118,
-  `tu_3C030`, W3), 3 `Unk_800034F8` (0x20, `tu_3A620`, W2), 4 `func_8002EAA0` (0x20,
-  `tu_2F430`, W3), 5 `func_80030788` (0x58, `tu_2F750`, W3), 6 `Unk_80003140` (0x1C,
+  `tu_3C030`, W3), 3 `Unk_800034F8` (0x20, `tu_3A620`, W2), 4 `__12Unk_80002BC8` (0x20,
+  `tu_2F430`, W3), 5 `__12Unk_80002C58` (0x58, `tu_2F750`, W3), 6 `Unk_80003140` (0x1C,
   `tu_38440`), 7 `func_8011EFD8` (0x2C, seg2 `tu_E5AB0`), 8 `N64Camera` (0x290, `tu_2A930`),
   9 `Unk_80003560` (0x140, `tu_3A950`, W4: a render device, vptr 0x12C), 10 `func_8002DFA8`
-  (0x54, `tu_2DC10`, W2), 11 `func_8002CFC8` (0x50, `tu_2D1C0`, W2), 12 a `GolBillboard`
+  (0x54, `tu_2DC10`, W2), 11 `__12Unk_80002A08` (0x50, `tu_2D1C0`, W2), 12 a `GolBillboard`
   subclass (0x68; local vtable copy `D_800031C0`, its `vfunc20` is `func_80037FD0` in
-  `tu_38BD0`, W4), 13 `Unk_80002AC8` (0x1C, `tu_2EBF0`, W3), 14 `func_8002C574` (0x28,
+  `tu_38BD0`, W4), 13 `Unk_80002AC8` (0x1C, `tu_2EBF0`, W3), 14 `__12Unk_800029A8` (0x28,
   `tu_2CD50`, W2). The vptr offsets the delete slots use: 0xEC, 8, 8, 0x48, 8, 0x28, 0x11C,
   0x12C, 0x4C, 0x3C, none (plain delete for 12), 8, 8.
 - Strings: `""` (`__assert`).

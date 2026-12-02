@@ -29,13 +29,9 @@ INCLUDE_ASM("src/main/tu_4C060", func_8004B69C);
 
 INCLUDE_ASM("src/main/tu_4C060", func_8004B700);
 
-#ifdef NON_MATCHING
-Unk_8004B74C::~Unk_8004B74C() {  // differs: matches, but under the compiler's name _._12Unk_8004B74C
+Unk_8004B74C::~Unk_8004B74C() {
     D_80076B50 = NULL;
 }
-#else
-INCLUDE_ASM("src/main/tu_4C060", func_8004B720);
-#endif
 
 Unk_8004B74C::Unk_8004B74C() {
     this->active = 0;

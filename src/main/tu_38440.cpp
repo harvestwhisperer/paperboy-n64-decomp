@@ -148,7 +148,7 @@ void Unk_80003140::vfunc10(Mat4f* root) {  // differs: the parentless arm is lai
 INCLUDE_ASM("src/main/tu_38440", func_80037CCC);
 #endif
 
-INCLUDE_RODATA("src/main/tu_38440", D_80003140);
+INCLUDE_RODATA("src/main/tu_38440", _vt.12Unk_80003140);
 
 // Sets the root from a 4x3 matrix (identity when NULL) and updates every node.
 void Unk_80003140::vfunc9(f32* root) {
@@ -214,19 +214,18 @@ void Unk_80003140::vfunc3() {
 }
 
 #ifdef NON_MATCHING
-// differs: needs the atlas rename func_80037F44 -> _._12Unk_80003140
+// differs: compiled, the destructor is the key function and the vtable is emitted after it
 Unk_80003140::~Unk_80003140() {
     this->vfunc3();
 }
 
-// differs: needs the atlas rename D_80003140 -> _vt.12Unk_80003140
 Unk_80003140::Unk_80003140() {
     this->nodes = NULL;
 }
 #else
-INCLUDE_ASM("src/main/tu_38440", func_80037F44);
+INCLUDE_ASM("src/main/tu_38440", _._12Unk_80003140);
 
-INCLUDE_ASM("src/main/tu_38440", func_80037F8C);
+INCLUDE_ASM("src/main/tu_38440", __12Unk_80003140);
 #endif
 
 GolTransform* Unk_80003140::func_80037FC4() {

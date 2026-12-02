@@ -22,11 +22,11 @@
 | `func_8004B8E4` | stops the music (`vfunc2`) | matching | |
 | `func_8004B928` | starts a track, sets its volume, back to GAMEDATA | asm: needs `Unk_80000830::func_80009270` to return the `Unk_80004028*`, `vfunc1(s32)` | |
 | `func_8004B9CC`, `func_8004B9D8` | reset / activate | matching | |
-| `func_8004B9E4` | destructor | NON_MATCHING tier 1 (matches as `_._12Unk_8004BA10`) | `_._12Unk_8004BA10` |
-| `func_8004BA10` | constructor (asm label) | matching | `__12Unk_8004BA10` |
+| `_._12Unk_8004BA10` | destructor | NON_MATCHING tier 1 (matches as `_._12Unk_8004BA10`) | `_._12Unk_8004BA10` |
+| `__12Unk_8004BA10` | constructor (asm label) | matching | `__12Unk_8004BA10` |
 
 ## Reported to the coordinator
-- Renames: `func_8004B9E4 _._12Unk_8004BA10`, `func_8004BA10 __12Unk_8004BA10` (auto).
+- Renames: `_._12Unk_8004BA10 _._12Unk_8004BA10`, `__12Unk_8004BA10 __12Unk_8004BA10` (auto).
 - `Unk_80004028` (types/audio.h, W6): `vfunc1(s32)`, `vfunc5(u32) -> s32`, `vfunc6(f32)`,
   `vfunc9(u16)`; `Unk_80000830::func_80009270(s32)` returns `unk80` (the `Unk_80004028*`).
 - `Unk_801274A0` +0x1 (u8) is the music volume (0..150).

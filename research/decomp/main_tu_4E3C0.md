@@ -15,7 +15,7 @@
 | `func_8004D908`, `func_8004D9EC` | load a bank; grow the array | matching | |
 | `func_8004DA68` | free all banks | NON_MATCHING tier 1 (calls the bank destructor by its pending name) | |
 | `func_8004DB0C` | activate | matching | |
-| `func_8004DB18` | destructor | NON_MATCHING tier 1 (rename pending) | `_._12Unk_8004DB44` |
+| `_._12Unk_8004DB44` | destructor | NON_MATCHING tier 1 (rename pending) | `_._12Unk_8004DB44` |
 | `func_8004DB44` | constructor | matching (label) | `__12Unk_8004DB44` |
 
 ## Compiler patterns

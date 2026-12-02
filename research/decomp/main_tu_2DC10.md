@@ -3,7 +3,7 @@
 ## Summary
 - Purpose: `Unk_80002A78`, a subclass of `tu_1AA60`'s tiled surface (`TiledSurface` in
   `include/types/surface/tiled_surface.h`, a paperboy-n64 view: vptr at 0x4C, constructor
-  `func_8001AF10`, destructor `func_8001AEC0`, its slot 5 `func_80019E60` and slot 7
+  `__12TiledSurface`, destructor `_._12TiledSurface`, its slot 5 `func_80019E60` and slot 7
   `func_8001AEA4`) whose tiles are `Unk_800037A8` textures (`tiles` at 0x50, `rows * cols`
   of them, heap `D_80072BE0`). The big `func_8002D010` draws the image (or a source rectangle
   of it, `func_8002DBF8` passes the whole image) into the device's display list as texture

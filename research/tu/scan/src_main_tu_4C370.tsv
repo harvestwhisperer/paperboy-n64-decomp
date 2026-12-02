@@ -7,5 +7,5 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8004B928	func_8004B928	164	0	0	order	-	1	0		no
 8004B9CC	func_8004B9CC	12	0	0	-	-	0	0		no
 8004B9D8	func_8004B9D8	12	0	0	-	-	0	0		no
-8004B9E4	func_8004B9E4	44	0	0	-	-	0	0		no
-8004BA10	func_8004BA10		1	1	-	-	0	0		open
+8004B9E4	_._12Unk_8004BA10	44	0	0	-	-	0	0		no
+8004BA10	__12Unk_8004BA10		1	1	-	-	0	0		open

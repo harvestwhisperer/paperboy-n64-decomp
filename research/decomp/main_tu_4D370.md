@@ -23,7 +23,7 @@
 | `func_8004CAA4` | listener follows `D_80128FD8` | NON_MATCHING tier 2 |
 | `func_8004CC2C`, `func_8004CC90`, `func_8004CE60`, `func_8004CED4`, `func_8004CEF4`, `func_8004CF78`, `func_8004CFE8`, `func_8004D22C` | per-voice loops, volume, per-frame update | matching |
 | `func_8004CCF4`, `func_8004CDC0`, `func_8004D054`, `func_8004D0B8`, `func_8004D11C`, `func_8004D1C0` | volume / query / stop by group | NON_MATCHING tier 1-2 |
-| `func_8004D324` | destructor | NON_MATCHING tier 1 (rename pending: `_._12Unk_8004D350`) |
+| `_._12Unk_8004D350` | destructor | NON_MATCHING tier 1 (rename pending: `_._12Unk_8004D350`) |
 | `func_8004D350` | constructor | matching (label) |
 
 ## Reported to the coordinator
@@ -31,4 +31,4 @@
   slot 17 (two vectors), like `GolWorldEntity`: probably a `GolWorldEntity` subclass.
 - `Unk_80000830::vfunc11` (`func_8003C7D0`, W6) takes the listener as an argument.
 - W1: `tu_4C630`'s voice (0x34, constructor `func_8004C158`) and the 0x14 class (constructor
-  `func_8004C74C`); `Unk_8004D350_Voice` lists the fields this TU reads.
+  `__12Unk_8004C74C`); `Unk_8004D350_Voice` lists the fields this TU reads.

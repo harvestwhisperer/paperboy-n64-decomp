@@ -16,5 +16,5 @@
 | `func_8004DC54` | add | matching | |
 | `func_8004DCF4` | free all | matching | |
 | `func_8004DD68` | activate | matching | |
-| `func_8004DD74` | destructor | NON_MATCHING tier 1 (rename pending) | `_._12Unk_8004DDA0` |
+| `_._12Unk_8004DDA0` | destructor | NON_MATCHING tier 1 (rename pending) | `_._12Unk_8004DDA0` |
 | `func_8004DDA0` | constructor | matching (label) | `__12Unk_8004DDA0` |

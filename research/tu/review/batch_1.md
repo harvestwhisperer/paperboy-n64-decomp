@@ -20,14 +20,14 @@ How to read the evidence:
 
 ## src/main/tu_7660
 
-- **Purpose:** an RCP/VI scheduler derived from the SDK `sched.c`. func_80006A60 creates the
+- **Purpose:** an RCP/VI scheduler derived from the SDK `sched.c`. nnScCreateScheduler creates the
   message queues and registers `osViSetEvent(…, 0x29A)`, `osSetEventMesg(OS_EVENT_SP, …, 0x29B)` and
   `OS_EVENT_DP` with 0x29C. These are the SDK's VIDEO_MSG 666, RSP_DONE_MSG 667 and RDP_DONE_MSG 668.
-  func_80006C10 is the main loop (`osSpTaskYield`, `osViSwapBuffer`).
+  nnScEventHandler is the main loop (`osSpTaskYield`, `osViSwapBuffer`).
 - **Name evidence (tentative):**
-  - func_80007370 adds a client to the list at +0x668 under `osSetIntMask`, like `osScAddClient`.
-  - func_800072E0 removes one, like `osScRemoveClient`.
-  - func_800073C8 and func_800073D0 return `sc+0x40` and `sc+0x8` (queue getters, like `osScGetCmdQ`).
+  - nnScAddClient adds a client to the list at +0x668 under `osSetIntMask`, like `osScAddClient`.
+  - nnScRemoveClient removes one, like `osScRemoveClient`.
+  - nnScGetGfxMQ and nnScGetAudioMQ return `sc+0x40` and `sc+0x8` (queue getters, like `osScGetCmdQ`).
 - **Rejected:**
   - 800072E0, 80007370, 800073D0: same scheduler struct and client list as func_80006A60. No cut.
 
@@ -422,7 +422,7 @@ src/main/tu_17440	base class with vtable _vt.12GolDrawState (owner/list manageme
 src/main/tu_177B0	small image-derived class (vtable _vt.17GolDisplaySurface)
 src/main/tu_17880	small class (vtable _vt.22GdbModelIndexArrayBase)
 src/main/tu_18120	font class ("Incomplete font image"), static instance D_8008CA40
-src/main/tu_1AA60	image/texture class (vtable D_800015D0) with static readers D_8006F630/D_80070508
+src/main/tu_1AA60	image/texture class (vtable _vt.12TiledSurface) with static readers D_8006F630/D_80070508
 src/main/tu_1BE30	.img image class with pixel-format converters
 src/main/tu_1F7F0	animated-object class (vtable _vt.12Unk_80001820) + .adb animation loader/sampler
 src/main/tu_21B40	Material class + .gdb material-library loader + 3D-object base class (vtable _vt.17GolOrientedEntity)

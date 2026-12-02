@@ -27,7 +27,7 @@ struct TiledSurface {
     /* 0x4A */ u8 pad4A[2];
     /* 0x4C */ // vptr
 
-    TiledSurface() asm("func_8001AF10");
+    TiledSurface() asm("__12TiledSurface");
     virtual void vfunc1() = 0;                              // allocates tileWidths
     virtual void vfunc2() = 0;                              // allocates tileHeights
     virtual void vfunc3() = 0;                              // allocates the tiles

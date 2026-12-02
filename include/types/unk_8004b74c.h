@@ -24,7 +24,7 @@ class Unk_8004BA10 {
     void func_8004B9CC() asm("func_8004B9CC");
     void func_8004B9D8() asm("func_8004B9D8");
     ~Unk_8004BA10();
-    Unk_8004BA10() asm("func_8004BA10");
+    Unk_8004BA10() asm("__12Unk_8004BA10");
 };
 SIZE_ASSERT(Unk_8004BA10, 0x10);
 
@@ -40,7 +40,7 @@ class Unk_8004C74C {
 
     void func_8004C714() asm("func_8004C714");
     ~Unk_8004C74C();
-    Unk_8004C74C() asm("func_8004C74C");
+    Unk_8004C74C() asm("__12Unk_8004C74C");
 };
 SIZE_ASSERT(Unk_8004C74C, 0x14);
 
@@ -56,7 +56,7 @@ class Unk_8004B74C {
 
     s32 func_8004B5B4() asm("func_8004B5B4");
     ~Unk_8004B74C();
-    Unk_8004B74C() asm("func_8004B74C");
+    Unk_8004B74C() asm("__12Unk_8004B74C");
 };
 SIZE_ASSERT(Unk_8004B74C, 0x14);
 

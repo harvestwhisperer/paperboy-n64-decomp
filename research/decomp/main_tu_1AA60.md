@@ -15,7 +15,7 @@
   tiles (`func_8001A470`) cut the shorter side with `func_8001ADA0`, then give the other side
   tiles from the sizes 1/8x..8x that every first-side tile shares.
 - Strings: none.
-- Data owned: `.rodata` `D_800015D0` = `_vt.12TiledSurface` (8 slots; the C emits it), then
+- Data owned: `.rodata` `_vt.12TiledSurface` = `_vt.12TiledSurface` (8 slots; the C emits it), then
   junk (`pad/main_80001618`, added with `obj_fit`: the last 8 bytes splat put in the vtable,
   `0, func_8000C6A0`, are linker junk, not a ninth slot; the subclass vtable `D_80002A78` has 8).
 - Types: `TiledSurface` in `include/types/surface/tiled_surface.h`, rewritten with the ROM's
@@ -36,8 +36,8 @@
 | `func_8001AE20` | smallest power of two >= n | | matching | |
 | `func_8001AE54` | resets every field | ctor, `vfunc7` | matching | |
 | `func_8001AEA4` | `vfunc7`: reset | vtables, subclass | matching | |
-| `func_8001AEC0` | destructor | vtable, subclass dtor | NON_MATCHING tier 1 (matches; needs its rename) | `_._12TiledSurface` |
-| `func_8001AF10` | constructor | subclass ctor | matching (asm label) | `__12TiledSurface` |
+| `_._12TiledSurface` | destructor | vtable, subclass dtor | NON_MATCHING tier 1 (matches; needs its rename) | `_._12TiledSurface` |
+| `__12TiledSurface` | constructor | subclass ctor | matching (asm label) | `__12TiledSurface` |
 | `func_8001AF64`…`func_8001B220` | accessors: `unk46` colour, tile size (r, c), flag bits (0x38), name, format, sizes, counts, `texFlags`, colour key, device | none seen in code yet | matching | |
 
 ## TU boundary
@@ -57,8 +57,8 @@
 - The unused "first non-zero size" scan in `func_8001A470` (its result is dead).
 
 ## Reported to the coordinator
-- Renames: `D_800015D0 -> _vt.12TiledSurface`, `func_8001AEC0 -> _._12TiledSurface`,
-  `func_8001AF10 -> __12TiledSurface` (tentative: pass 1's class name). After them: drop the
+- Renames: `_vt.12TiledSurface -> _vt.12TiledSurface`, `_._12TiledSurface -> _._12TiledSurface`,
+  `__12TiledSurface -> __12TiledSurface` (tentative: pass 1's class name). After them: drop the
   `asm(".set ...")` aliases and the destructor's `#ifdef` in `tu_1AA60.cpp`, and the ctor's
   asm label in the header.
 - `GolRenderDevice` (W4): `vfunc62..65` are `u32 (u16 bitDepth)` (min/max tile width/height),

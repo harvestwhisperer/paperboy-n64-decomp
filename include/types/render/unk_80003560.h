@@ -19,7 +19,7 @@ class Unk_800BD560 : public GolRenderDevice {
     /* 0x130 */ GolCommonDrawState* drawState;
     /* 0x134 */ GolSurface* surface;
 
-    Unk_800BD560() asm("func_801257F0");
+    Unk_800BD560() asm("__12Unk_800BD560");
     GolSurface* vfunc6() asm("func_80125738");
     void vfunc7() asm("func_80125744");
     void vfunc23(s32 flags) asm("func_80125730");

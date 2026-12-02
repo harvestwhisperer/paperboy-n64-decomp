@@ -32,8 +32,8 @@
 | `__12Unk_80003AD8` | constructor | matching |
 
 ## Reported to the coordinator
-- seg3 `func_801471F0` is `_._12Unk_8012CF40` (base destructor; then this TU's dtor matches),
-  `func_80147338` its constructor (asm label used here).
+- seg3 `_._12Unk_8012CF40` is `_._12Unk_8012CF40` (base destructor; then this TU's dtor matches),
+  `__12Unk_8012CF40` its constructor (asm label used here).
 - The three asm functions need `Unk_800034F8` (W2), `N64Camera` (W5), tu_38440's 0x1C class
   (W5), the 0x68 billboard subclass, and seg2/seg3 classes (ctors `func_8011EFD8`,
   `func_80147DA0`) as complete types; the item accessors use byte offsets until then.

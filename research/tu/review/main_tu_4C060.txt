@@ -10,5 +10,5 @@ no | func_8004B5FC | 8004B5FC | 0x40 | - | - | tu_85BC0:1 tu_CA860:1 | - | tu_4D
 no | func_8004B63C | 8004B63C | 0x60 | - | - | tu_85BC0:1 | - | tu_4C370 tu_4D370 | 0 | -; shared 1 | - | -
 no | func_8004B69C | 8004B69C | 0x64 | - | - | tu_86D20:1 | - | tu_4C370 tu_4D370 | 0 | - | - | -
 open ro:- da:- | func_8004B700 | 8004B700 | 0x20 | - | - | tu_86D20:1 | - | tu_4D370 | 0 | - | - | -
-open ro:- da:- | func_8004B720 | 8004B720 | 0x2C | - | - | tu_86D20:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
-no | func_8004B74C | 8004B74C | 0x24 | - | - | tu_86D20:1 | - | - | 0 | -; shared 1 | - | -
+open ro:- da:- | _._12Unk_8004B74C | 8004B720 | 0x2C | - | - | tu_86D20:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
+no | __12Unk_8004B74C | 8004B74C | 0x24 | - | - | tu_86D20:1 | - | - | 0 | -; shared 1 | - | -

@@ -69,14 +69,10 @@ void Unk_8004DDA0::func_8004DD68() {
     this->active = 1;
 }
 
-#ifdef NON_MATCHING
-// differs: needs the atlas rename func_8004DD74 -> _._12Unk_8004DDA0
+
 Unk_8004DDA0::~Unk_8004DDA0() {
     D_80076D80 = NULL;
 }
-#else
-INCLUDE_ASM("src/main/tu_4E790", func_8004DD74);
-#endif
 
 Unk_8004DDA0::Unk_8004DDA0() {
     this->active = 0;

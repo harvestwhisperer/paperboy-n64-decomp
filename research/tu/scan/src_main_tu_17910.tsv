@@ -1,13 +1,13 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80016D10	func_80016D10	1216					4	0		start
-800171D0	func_800171D0	364	1	1	shared D_800013E8	-	0	0		ro-no
-8001733C	func_8001733C	8	0	0	shared D_800013E8	-	0	0		no
-80017344	func_80017344	8	0	0	shared D_800013E8	-	0	0		no
-8001734C	func_8001734C	76	0	0	shared D_800013E8	-	1	0		no
-80017398	func_80017398	144	0	0	shared D_800013E8	-	0	0		no
-80017428	func_80017428	72	0	0	shared D_800013E8	-	1	0		no
-80017470	func_80017470	60	1	1	shared D_800013E8	-	1	0		ro-no
-800174AC	func_800174AC	28	0	0	shared D_800013E8	-	1	0		no
+800171D0	func_800171D0	364	1	1	shared _vt.12Unk_800013E8	-	0	0		ro-no
+8001733C	func_8001733C	8	0	0	shared _vt.12Unk_800013E8	-	0	0		no
+80017344	func_80017344	8	0	0	shared _vt.12Unk_800013E8	-	0	0		no
+8001734C	func_8001734C	76	0	0	shared _vt.12Unk_800013E8	-	1	0		no
+80017398	func_80017398	144	0	0	shared _vt.12Unk_800013E8	-	0	0		no
+80017428	_._12Unk_80001498	72	0	0	shared _vt.12Unk_800013E8	-	1	0		no
+80017470	__12Unk_80001498	60	1	1	shared _vt.12Unk_800013E8	-	1	0		ro-no
+800174AC	_._12Unk_800013E8	28	0	0	shared _vt.12Unk_800013E8	-	1	0		no
 800174C8	func_800174C8	12	0	0	-	-	0	0		no
 800174D4	func_800174D4	40	0	0	-	-	0	0		no
 800174FC	func_800174FC	12	0	0	-	-	0	0		no

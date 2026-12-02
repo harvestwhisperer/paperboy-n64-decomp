@@ -7,12 +7,12 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8004D4C8	func_8004D4C8	92	0	0	-	-	0	0		no
 8004D524	func_8004D524	60	0	0	-	-	0	0		no
 8004D560	func_8004D560	88	1	1	-	-	0	0		open
-8004D5B8	func_8004D5B8	36	0	0	-	-	0	0		no
+8004D5B8	_._12Unk_8004D5DC	36	0	0	-	-	0	0		no
 8004D5DC	func_8004D5DC	20	0	0	-	-	0	0		no
 8004D5F0	func_8004D5F0	36	1	1	-	-	0	0		open
 8004D614	func_8004D614	164	0	0	-	-	0	1		no
 8004D6B8	func_8004D6B8	76	0	0	-	-	0	0		no
 8004D704	func_8004D704	84	0	0	-	-	0	0		no
 8004D758	func_8004D758	36	0	0	-	-	0	0		no
-8004D77C	func_8004D77C	36	0	0	-	-	0	0		no
+8004D77C	_._12Unk_8004D7A0	36	0	0	-	-	0	0		no
 8004D7A0	func_8004D7A0		1	1	-	-	0	0		open

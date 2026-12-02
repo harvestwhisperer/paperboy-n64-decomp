@@ -17,5 +17,5 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8004D1C0	func_8004D1C0	108	1	1	-	-	0	0		open
 8004D22C	func_8004D22C	32	0	0	-	-	0	0		no
 8004D24C	func_8004D24C	216	0	0	-	-	0	0		no
-8004D324	func_8004D324	44	0	0	-	-	0	0		no
+8004D324	_._12Unk_8004D350	44	0	0	-	-	0	0		no
 8004D350	func_8004D350		1	1	-	-	0	0		open

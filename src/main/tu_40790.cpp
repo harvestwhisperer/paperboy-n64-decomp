@@ -2,7 +2,7 @@
 #include "types/audio.h"
 #include "src/main/tu_40790.h"
 
-INCLUDE_RODATA("src/main/tu_40790", D_800041F0);
+INCLUDE_RODATA("src/main/tu_40790", _vt.12Unk_800041F0);
 
 Unk_80004100* Unk_800041F0::vfunc8() {
     return this->bank;
@@ -125,16 +125,11 @@ void Unk_800041F0::func_8003FFC8(s32 effect) {
     this->priority = -1;
 }
 
-#ifdef NON_MATCHING
-Unk_800041F0::~Unk_800041F0() {  // differs: matches; waits for the atlas to name it _._12Unk_800041F0 (and the vtable _vt.12Unk_800041F0)
+Unk_800041F0::~Unk_800041F0() {
     this->func_8003FF80();
 }
-#else
-INCLUDE_ASM("src/main/tu_40790", func_8003FFF0);
-#endif
 
-#ifdef NON_MATCHING
-Unk_800041F0::Unk_800041F0() {  // differs: matches; stores _vt.12Unk_800041F0, which the atlas still calls D_800041F0
+Unk_800041F0::Unk_800041F0() {
     this->volume = 0x80;
     this->pan = 0x80;
     this->bank = NULL;
@@ -145,9 +140,6 @@ Unk_800041F0::Unk_800041F0() {  // differs: matches; stores _vt.12Unk_800041F0, 
     this->effect = 0;
     this->handle = 0;
 }
-#else
-INCLUDE_ASM("src/main/tu_40790", func_80040040);
-#endif
 
 Unk_80004100* Unk_800041F0::func_80040080() {
     return this->bank;

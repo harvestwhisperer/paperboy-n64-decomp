@@ -10,7 +10,7 @@ class Unk_800029A8 : public Unk_80001498 {
   public:
     /* 0x24 */ Unk_80002A08* fonts;
 
-    Unk_800029A8() asm("func_8002C574");
+    Unk_800029A8() asm("__12Unk_800029A8");
     virtual ~Unk_800029A8();
     virtual void vfunc3() asm("func_8002C3FC");
     virtual void vfunc4() asm("func_8002C150");

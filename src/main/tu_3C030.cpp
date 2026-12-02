@@ -86,13 +86,9 @@ void* Unk_80003AD8::vfunc12(u32 i) {
 
 INCLUDE_RODATA("src/main/tu_3C030", _vt.12Unk_80003AD8);
 
-#ifdef NON_MATCHING
-Unk_80003AD8::~Unk_80003AD8() {  // differs: the base destructor is the seg3 class's func_801471F0
+Unk_80003AD8::~Unk_80003AD8() {
     Unk_80003AD8::vfunc7();
 }
-#else
-INCLUDE_ASM("src/main/tu_3C030", _._12Unk_80003AD8);
-#endif
 
 Unk_80003AD8::Unk_80003AD8() {
     textures = NULL;

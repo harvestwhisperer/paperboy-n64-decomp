@@ -28,9 +28,9 @@ INCLUDE_ASM("src/seg2/tu_E9AE0", func_8012204C);
 
 INCLUDE_RODATA("src/seg2/tu_E9AE0", D_800BD150);
 
-INCLUDE_ASM("src/seg2/tu_E9AE0", func_801220EC);
+INCLUDE_ASM("src/seg2/tu_E9AE0", _._12Unk_800BD150);
 
-INCLUDE_ASM("src/seg2/tu_E9AE0", func_80122134);
+INCLUDE_ASM("src/seg2/tu_E9AE0", __12Unk_800BD150);
 
 INCLUDE_ASM("src/seg2/tu_E9AE0", func_80122178);
 

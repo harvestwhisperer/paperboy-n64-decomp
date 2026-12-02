@@ -17,7 +17,7 @@ class Unk_80004090 : public Unk_80003CE8 {
     /* 0x3C */ Unk_80004090* next;
     /* 0x40 */ Unk_800041F0 voice;
 
-    Unk_80004090() asm("func_8003EB34");
+    Unk_80004090() asm("__12Unk_80004090");
     virtual ~Unk_80004090();
     virtual void vfunc1(s32 loop) asm("func_8003EA18");
     virtual void vfunc2() asm("func_8003E9FC");

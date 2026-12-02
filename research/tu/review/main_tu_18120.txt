@@ -5,9 +5,9 @@
 # ctor list: func_80018F2C
 # dtor list: func_80018F6C
 # table _vt.11GolFontBase (tu_18120, 9 ptrs): func_80017520 _._11GolFontBase func_800198C4  + elsewhere tu_109C0:6
-# table D_80002A08 (tu_2D1C0, 10 ptrs): func_80017520  + elsewhere tu_2D1C0:8 tu_46B40:1
+# table _vt.12Unk_80002A08 (tu_2D1C0, 10 ptrs): func_80017520  + elsewhere tu_2D1C0:8 tu_46B40:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_80017520 | 80017520 | 0x1CC | - | - | tbl:_vt.11GolFontBase tbl:D_80002A08 | func_800176EC func_800179CC func_80017DA8 func_8001908C | libc | 1 | D_8006F624 D_8008CA40; shared 2 | - | -
+START | func_80017520 | 80017520 | 0x1CC | - | - | tbl:_vt.11GolFontBase tbl:_vt.12Unk_80002A08 | func_800176EC func_800179CC func_80017DA8 func_8001908C | libc | 1 | D_8006F624 D_8008CA40; shared 2 | - | -
 no | func_800176EC | 800176EC | 0x1E4 | - | func_80017520 | - | func_80019648 func_80019724 func_80019800 | _op_vdel _op_vnew sprintf | 2: Incomplete font image: %s\nmissing chara | D_8006F624 | - | -
 ro-no ro:shared D_80001530 da:shared D_8006F624 | func_800178D0 | 800178D0 | 0xFC | - | func_80019648 func_80019724 | - | - | - | 0 | D_8006F624 | - | -
 no | func_800179CC | 800179CC | 0x3DC | - | func_80017520 | - | - | - | 1 | - | - | -

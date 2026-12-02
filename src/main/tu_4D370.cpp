@@ -1,4 +1,5 @@
 #include "common.h"
+#include "types/unk_8004b74c.h"
 #include "types/sfx.h"
 #include "types/gol_world_entity.h"
 #include "src/main/tu_4D370.h"
@@ -44,7 +45,7 @@ void Unk_8004D350::func_8004C770() {  // differs: unverified draft (the voice ar
     this->sounds = NULL;
     func_8004C67C(this->unkC);
     if (this->unkC != NULL) {
-        func_8004C720(this->unkC, 3);
+        delete (Unk_8004C74C*)this->unkC;
     }
     this->unkC = NULL;
 }
@@ -320,7 +321,7 @@ void Unk_8004D350::func_8004D24C() {  // differs: unverified draft (the voice ar
     s32 i;
 
     this->active = 1;
-    this->unkC = func_8004C74C(operator new(0x14));
+    this->unkC = new Unk_8004C74C;
     func_8004C714(this->unkC);
     this->sounds = new Unk_8004DDA0;
     this->sounds->func_8004DD68();
@@ -337,14 +338,10 @@ void Unk_8004D350::func_8004D24C() {  // differs: unverified draft (the voice ar
 INCLUDE_ASM("src/main/tu_4D370", func_8004D24C);
 #endif
 
-#ifdef NON_MATCHING
-// differs: needs the atlas rename func_8004D324 -> _._12Unk_8004D350
+
 Unk_8004D350::~Unk_8004D350() {
     D_80076D50 = NULL;
 }
-#else
-INCLUDE_ASM("src/main/tu_4D370", func_8004D324);
-#endif
 
 Unk_8004D350::Unk_8004D350() {
     this->volume = 100;

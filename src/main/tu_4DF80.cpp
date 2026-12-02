@@ -73,13 +73,9 @@ void Unk_8004D5DC::func_8004D560(const char* bankName, s32 group) {
     }
 }
 
-#ifdef NON_MATCHING
-// differs: needs the atlas rename func_8004D5B8 -> _._12Unk_8004D5DC
+
 Unk_8004D5DC::~Unk_8004D5DC() {
 }
-#else
-INCLUDE_ASM("src/main/tu_4DF80", func_8004D5B8);
-#endif
 
 Unk_8004D5DC::Unk_8004D5DC() {
     this->active = 0;
@@ -139,13 +135,9 @@ void Unk_8004D7A0::func_8004D758(const char* name) {
     func_8000D2FC(this->name, name);
 }
 
-#ifdef NON_MATCHING
-// differs: needs the atlas rename func_8004D77C -> _._12Unk_8004D7A0
+
 Unk_8004D7A0::~Unk_8004D7A0() {
 }
-#else
-INCLUDE_ASM("src/main/tu_4DF80", func_8004D77C);
-#endif
 
 Unk_8004D7A0::Unk_8004D7A0() {
     this->loaded = 0;

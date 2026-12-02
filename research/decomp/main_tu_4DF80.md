@@ -23,10 +23,10 @@
 |---|---|---|---|
 | `func_8004D380`…`func_8004D4C8` | handle: play / query / stop via the player | matching | |
 | `func_8004D524`, `func_8004D560` | handle: close, open a bank | matching | |
-| `func_8004D5B8` | handle destructor | NON_MATCHING tier 1 (rename pending) | `_._12Unk_8004D5DC` |
+| `_._12Unk_8004D5DC` | handle destructor | NON_MATCHING tier 1 (rename pending) | `_._12Unk_8004D5DC` |
 | `func_8004D5DC` | handle constructor | matching (label) | `__12Unk_8004D5DC` |
 | `func_8004D5F0`…`func_8004D758` | bank: set entry, find (variants), allocate, free, init name | matching | |
-| `func_8004D77C` | bank destructor | NON_MATCHING tier 1 (rename pending) | `_._12Unk_8004D7A0` |
+| `_._12Unk_8004D7A0` | bank destructor | NON_MATCHING tier 1 (rename pending) | `_._12Unk_8004D7A0` |
 | `func_8004D7A0` | bank constructor | matching (label) | `__12Unk_8004D7A0` |
 
 ## Compiler patterns
@@ -34,6 +34,6 @@
   (`s32 data = sound->unk10; player = D_80076D50; player->f(...)`).
 
 ## Reported to the coordinator
-- Renames: `func_8004D5B8 _._12Unk_8004D5DC`, `func_8004D77C _._12Unk_8004D7A0`,
+- Renames: `_._12Unk_8004D5DC _._12Unk_8004D5DC`, `_._12Unk_8004D7A0 _._12Unk_8004D7A0`,
   `func_8004D5DC __12Unk_8004D5DC`, `func_8004D7A0 __12Unk_8004D7A0` (auto).
 - Data owners: `D_80076D50` → `tu_4D370`, `D_80076D70` → `tu_4E3C0` (made; atlas `tu`).

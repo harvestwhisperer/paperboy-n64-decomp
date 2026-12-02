@@ -65,12 +65,8 @@ void Unk_8004C4B0::func_8004C360(const char* name, u8 slot) {
 
 RODATA_JUNK("0x00, 0x00, 0x00");
 
-#ifdef NON_MATCHING
-Unk_8004C4B0::~Unk_8004C4B0() {  // differs: matches; waits for the atlas to name it _._12Unk_8004C4B0
+Unk_8004C4B0::~Unk_8004C4B0() {
 }
-#else
-INCLUDE_ASM("src/main/tu_4CD90", func_8004C48C);
-#endif
 
 Unk_8004C4B0::Unk_8004C4B0() {
     this->loaded = 0;

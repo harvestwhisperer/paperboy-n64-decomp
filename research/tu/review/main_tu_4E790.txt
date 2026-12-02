@@ -7,5 +7,5 @@ open ro:- da:- | func_8004DC00 | 8004DC00 | 0x54 | - | func_8004DC54 | - | - | t
 no | func_8004DC54 | 8004DC54 | 0xA0 | - | - | tu_4E9C0:1 | func_8004DC00 | tu_4BF70 tu_4E770 tu_DD50 | 0 | - | - | -
 no | func_8004DCF4 | 8004DCF4 | 0x74 | - | - | tu_4D370:1 | - | tu_4BF70 | 0 | - | - | -
 no | func_8004DD68 | 8004DD68 | 0xC | - | - | tu_4D370:1 | - | - | 0 | - | - | 5: tu_462D0 tu_4C370 tu_4D0D0 tu_4E3C0 tu_885D0
-no | func_8004DD74 | 8004DD74 | 0x2C | - | - | tu_4D370:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
+no | _._12Unk_8004DDA0 | 8004DD74 | 0x2C | - | - | tu_4D370:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
 open ro:- da:- | func_8004DDA0 | 8004DDA0 | 0x18 | - | - | tu_4D370:1 | - | - | 0 | -; shared 1 | - | -

@@ -44,18 +44,10 @@ void Unk_80002BC8::vfunc6() {
     func_8004B390();
 }
 
-// The vtable D_80002BC8 is the compiler's _vt.12Unk_80002BC8.
-#ifdef NON_MATCHING
-Unk_80002BC8::~Unk_80002BC8() {  // differs: none; its atlas row is still func_8002EA58
+// The vtable _vt.12Unk_80002BC8 is the compiler's _vt.12Unk_80002BC8.
+Unk_80002BC8::~Unk_80002BC8() {
     Unk_80002BC8::vfunc3();
 }
-#else
-INCLUDE_ASM("src/main/tu_2F430", func_8002EA58);
-
-// The compiler's names for the destructor and the vtable until the atlas has them.
-asm(".globl _._12Unk_80002BC8\n.set _._12Unk_80002BC8, func_8002EA58\n"
-    ".set D_80002BC8, _vt.12Unk_80002BC8");
-#endif
 
 Unk_80002BC8::Unk_80002BC8() {
     materials = NULL;

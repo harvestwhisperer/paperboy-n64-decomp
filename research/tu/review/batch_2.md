@@ -14,7 +14,7 @@ decision depended on. Read-only; nothing but this file was written.
   non-inline methods in the middle of one object. I counted only runs of trivial accessors, or
   accessors with copies elsewhere.
 - **Per-object copies of the 21-entry vtable.** `_._12Unk_80001BF8`, `_._12Unk_80002320` and
-  `func_800400EC` (19 identical copies) each come with their own copy of the same vtable
+  `_._12Unk_800400C0` (19 identical copies) each come with their own copy of the same vtable
   (`_vt.12Unk_80001BF8`, `_vt.12Unk_80002320`, `D_80004264`; base methods in tu_40CC0, tu_43DD0, tu_46B40,
   tu_49630). The 16-entry family (`func_8003DCA4`, `func_8003E924`, `func_8003FB6C`, 7 copies;
   `D_80003DB0`, `D_80003FA0`, `D_80004168`) works the same way. Each copy is the first function
@@ -29,7 +29,7 @@ decision depended on. Read-only; nothing but this file was written.
 ## Per TU
 
 ### src/main/tu_23450 (2 objects)
-- Object 1 holds class A: vtable `_vt.12GolModelBase`, a derived copy `D_80002C58` in tu_2F750, the
+- Object 1 holds class A: vtable `_vt.12GolModelBase`, a derived copy `_vt.12Unk_80002C58` in tu_2F750, the
   constructor `__12GolModelBase`, and the `.gdb` string. It also has a copy of the 21-entry vtable
   `_vt.12Unk_80001BF8` with `_._12Unk_80001BF8`, then an inline tail `func_80023B84`-`func_80023E24` of
   getters and setters, with copies in 5-9 other TUs.
@@ -111,7 +111,7 @@ decision depended on. Read-only; nothing but this file was written.
 
 ### src/main/tu_2F750 (1 object)
 - Draw routines called from tu_318E0, using the tu_2C6A0 buffer, plus a derived vtable
-  `D_80002C58` of tu_23450's class A.
+  `_vt.12Unk_80002C58` of tu_23450's class A.
 - Rejected: `func_8002EE10` shares the static-looking helper `func_800301C4` with the functions
   on both sides (kind b).
 
@@ -120,8 +120,8 @@ decision depended on. Read-only; nothing but this file was written.
 - Rejected: `func_800308D0` is in the same vtable. `func_80030CC0` is inside the tail.
 
 ### src/main/tu_38440 (2 objects)
-- Object H: two functions called from tu_318E0, then class H (vtable `D_80003140`, static
-  `D_80072C70`, constructor `func_80037F8C`), then an inline copy `func_80037FC4` (11 copies).
+- Object H: two functions called from tu_318E0, then class H (vtable `_vt.12Unk_80003140`, static
+  `D_80072C70`, constructor `__12Unk_80003140`), then an inline copy `func_80037FC4` (11 copies).
 - Object 2: `func_80037FD0`, an entry of vtable `D_800031C0`. That vtable sits in tu_39890's
   .rodata and its other entries are in tu_EA5D0 and tu_ED560. The object has private buffers
   `D_80072C80`, `D_80072E80`, `D_80073280` and `D_80073880`, plus `func_8003816C`,
@@ -213,7 +213,7 @@ decision depended on. Read-only; nothing but this file was written.
 - Rejected: `func_8003E940` and `func_8003E960` are inside the tail.
 
 ### src/main/tu_3F580 (1 object)
-- Class V: vtable `D_80004090`, a wrapper over tu_40790's methods.
+- Class V: vtable `_vt.12Unk_80004090`, a wrapper over tu_40790's methods.
 - Rejected: `func_8003E9E0` is in the same vtable. `func_8003EBB0` and `func_8003EC00` are
   inside the tail; `func_8003EBCC` there is an inline virtual.
 
@@ -223,13 +223,13 @@ decision depended on. Read-only; nothing but this file was written.
 - Rejected: `func_8003FB50` and `func_8003FB60` are inside the tail.
 
 ### src/main/tu_40790 (1 object)
-- Class W: vtable `D_800041F0`, thin wrappers over the libmus player, and a buffer
+- Class W: vtable `_vt.12Unk_800041F0`, thin wrappers over the libmus player, and a buffer
   `D_80074150`.
 - Rejected: `func_80040080` and `func_800400A0` are inside the tail.
 
 ### src/main/tu_40CC0 (1 object)
 - Five tiny base-class methods shared by the whole 21-entry vtable family (`getExtension__12Unk_800400C0`
-  returns `.txt`), with the family's own vtable `D_80004264` and inline copy `func_800400EC`.
+  returns `.txt`), with the family's own vtable `D_80004264` and inline copy `_._12Unk_800400C0`.
 - Rejected: `nextToken__12Unk_800400C0` is in the same vtables as its neighbours.
 
 ### src/main/tu_41770 (1 object)
@@ -306,7 +306,7 @@ src/main/tu_2B9C0	one class with a 19-entry vtable _vt.12GolTransform that calls
 src/main/tu_2C6A0	display-list buffer (G_DL, G_ENDDL, G_RDPFULLSYNC, geometry mode; dcache writeback)
 src/main/tu_2F750	draw routines for tu_23450's class A, called from tu_318E0, using the tu_2C6A0 buffer
 src/main/tu_313F0	one class with vtable _vt.12Unk_80002CF8 and heap static D_80072C10
-src/main/tu_38440	class H (vtable D_80003140) plus a seg2-based class with large private buffers and a draw routine
+src/main/tu_38440	class H (vtable _vt.12Unk_80003140) plus a seg2-based class with large private buffers and a draw routine
 src/main/tu_39890	object factory: vtable of 28 create functions, each calling a class constructor in another TU
 src/main/tu_3A0B0	class I (derived from N/G) and class J (derived from tu_27D10's class E)
 src/main/tu_3A950	class K (70-entry vtable derived from tu_25B30) and class L (derived from tu_29B80's class F)
@@ -317,7 +317,7 @@ src/main/tu_3D640	geometry class S (sqrtf), then the music system: libmus player
 src/main/tu_3EE50	libmus sound class (.bin) created by the music system
 src/main/tu_3F580	class V wrapping tu_40790's player class
 src/main/tu_3F820	sound-effect bank class (.ptr, .bfx, libmus player)
-src/main/tu_40790	libmus player wrapper class W (vtable D_800041F0)
+src/main/tu_40790	libmus player wrapper class W (vtable _vt.12Unk_800041F0)
 src/main/tu_40CC0	shared base methods (.txt) and vtable D_80004264 of the 21-entry resource vtable family
 src/main/tu_41770	circular queue of 16-byte entries (vtable _vt.12Unk_80004458)
 src/main/tu_41CE0	class AA (38-entry vtable derived from tu_109C0, pi constants) and class BB (4 slots and two children, vtable at 0x50)

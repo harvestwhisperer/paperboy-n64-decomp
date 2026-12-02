@@ -15,7 +15,7 @@ class Unk_80002A08 : public GolFontBase {
     /* 0x48 */ Gfx* dlStart;
     /* 0x4C */ Gfx* dl;
 
-    Unk_80002A08() asm("func_8002CFC8");
+    Unk_80002A08() asm("__12Unk_80002A08");
     virtual void vfunc2(GolRenderDevice* device, GolSurfaceFormat* format) asm("func_8002C5C0");
     virtual GolSurface* vfunc3(s32 idx) asm("func_8002CEC0");
     virtual void vfunc4(GolRenderDevice* device, u32 numChars) asm("func_8002C778");

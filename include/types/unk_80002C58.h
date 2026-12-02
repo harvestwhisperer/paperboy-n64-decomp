@@ -30,7 +30,7 @@ struct Unk_80002C58 : GolModelBase {
     /* 0x50 */ u32 dlSize;     // display-list commands the command list needs
     /* 0x54 */ u32 maxDlSize;
 
-    Unk_80002C58() asm("func_80030788");
+    Unk_80002C58() asm("__12Unk_80002C58");
     void vfunc4(GolFileParser* file) asm("func_800303E8");  // reads an Unk_80003460
     void vfunc5(GolFileParser* file) asm("func_80030334");  // reads an Unk_80002B30
     void vfunc6(GolFileParser* file) asm("func_80030280");  // reads an Unk_80003840

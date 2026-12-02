@@ -1,7 +1,7 @@
 #include "common.h"
 #include "types/audio.h"
 
-INCLUDE_RODATA("src/main/tu_3F580", D_80004090);
+INCLUDE_RODATA("src/main/tu_3F580", _vt.12Unk_80004090);
 
 Unk_80004100* Unk_80004090::vfunc4() {
     return this->bank;
@@ -50,22 +50,14 @@ void Unk_80004090::func_8003EA78(s32 effect) {
     this->voice.func_8003FFC8(effect);
 }
 
-#ifdef NON_MATCHING
-Unk_80004090::~Unk_80004090() {  // differs: matches; waits for the atlas to name it _._12Unk_80004090 (and the vtable _vt.12Unk_80004090)
+Unk_80004090::~Unk_80004090() {
     this->func_8003EA5C();
 }
-#else
-INCLUDE_ASM("src/main/tu_3F580", func_8003EAE0);
-#endif
 
-#ifdef NON_MATCHING
-Unk_80004090::Unk_80004090() {  // differs: matches; stores _vt.12Unk_80004090, which the atlas still calls D_80004090
+Unk_80004090::Unk_80004090() {
     this->bank = NULL;
     this->next = NULL;
 }
-#else
-INCLUDE_ASM("src/main/tu_3F580", func_8003EB34);
-#endif
 
 void Unk_80004090::func_8003EB78() {
     this->voice.func_8003FB9C();

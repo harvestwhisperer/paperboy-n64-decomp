@@ -49,13 +49,9 @@ void Unk_8004BA10::func_8004B9D8() {
     this->active = 1;
 }
 
-#ifdef NON_MATCHING
-Unk_8004BA10::~Unk_8004BA10() {  // differs: matches, but under the compiler's name _._12Unk_8004BA10
+Unk_8004BA10::~Unk_8004BA10() {
     D_80076D20 = NULL;
 }
-#else
-INCLUDE_ASM("src/main/tu_4C370", func_8004B9E4);
-#endif
 
 Unk_8004BA10::Unk_8004BA10() {
     this->active = 0;

@@ -20,7 +20,7 @@ class Unk_8004A6AC {
     u32 func_8004A620() asm("func_8004A620");
     u32 func_8004A650() asm("func_8004A650");
     u32 func_8004A67C() asm("func_8004A67C");
-    Unk_8004A6AC() asm("func_8004A6AC");
+    Unk_8004A6AC() asm("__12Unk_8004A6AC");
 };
 SIZE_ASSERT(Unk_8004A6AC, 0x84);
 

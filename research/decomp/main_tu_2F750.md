@@ -28,12 +28,12 @@
 | `func_8003049C` | slot 10: free the vertex array, then the base's | matching |
 | `func_80030510` | slot 9 (free function: the base declares no arguments) | matching |
 | `func_80030690` | slot 8: load, then bounds and `dlSize` | matching |
-| `func_80030740` | destructor | NON_MATCHING tier 1 (matches; rename pending) |
-| `func_80030788` | constructor | matching (asm label) |
+| `_._12Unk_80002C58` | destructor | NON_MATCHING tier 1 (matches; rename pending) |
+| `__12Unk_80002C58` | constructor | matching (asm label) |
 | `func_800307C8`/`func_800307D4`/`func_800307E0` | accessors | matching |
 
 ## Reported to the coordinator
-- Renames: `D_80002C58 -> _vt.12Unk_80002C58`, `func_80030740 -> _._12Unk_80002C58`,
-  `func_80030788 -> __12Unk_80002C58`; then drop the aliases and the dtor's `#ifdef`.
+- Renames: `_vt.12Unk_80002C58 -> _vt.12Unk_80002C58`, `_._12Unk_80002C58 -> _._12Unk_80002C58`,
+  `__12Unk_80002C58 -> __12Unk_80002C58`; then drop the aliases and the dtor's `#ifdef`.
 - `GolModelBase::vfunc9` takes `(GolRenderDevice*, u16 type, s32 vertexCount, s32 faceCount,
   u32 commandCount, u32 materialCount)` (`func_80030510`, written as a free function).

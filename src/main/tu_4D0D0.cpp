@@ -22,13 +22,9 @@ void Unk_8004C74C::func_8004C714() {
     this->active = 1;
 }
 
-#ifdef NON_MATCHING
-Unk_8004C74C::~Unk_8004C74C() {  // differs: matches, but under the compiler's name _._12Unk_8004C74C
+Unk_8004C74C::~Unk_8004C74C() {
     D_80076D40 = NULL;
 }
-#else
-INCLUDE_ASM("src/main/tu_4D0D0", func_8004C720);
-#endif
 
 Unk_8004C74C::Unk_8004C74C() {
     this->active = 0;

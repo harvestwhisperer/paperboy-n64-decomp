@@ -15,7 +15,7 @@
   allocate character set i, `vfunc6` free): `Unk_800029A8` (`tu_2CD50`).
 - Strings: `""` (assert), `".fdb"`.
 - Data owned: `.rodata` `""`, `".fdb"` (literals), `jtbl_800013D0`, the local copy of the
-  parser's vtable (`D_800013E8`), the vtable (`D_80001498`). The default character set string
+  parser's vtable (`_vt.12Unk_800013E8`), the vtable (`_vt.12Unk_80001498`). The default character set string
   that used to sit at the end of this piece (0x800014F0) is `tu_18120`'s first literal (its
   `.data` `D_8006F628` points to it): new row `D_800014F0` (tu_18120), the boundary moved.
 - Types: `Unk_80001498` (`include/types/unk_80001498.h`, `#pragma interface`; this TU the
@@ -30,14 +30,14 @@
 | `func_8001733C`, `func_80017344` | `vfunc8`, `vfunc7`: empty | vtable | matching | |
 | `func_8001734C` | `vfunc3`: unregister from the device, clear the names | vtable, dtor | matching | |
 | `func_80017398` | build every font from its character set | `vfunc9` | matching | |
-| `func_80017428`, `func_80017470` | destructor, constructor (asm label) | `tu_2CD50` | matching | `_._12Unk_80001498` (rename pending) |
-| `func_800174AC` | local copy of the text parser's implicit destructor | local vtable | matching | `_._12Unk_800013E8` |
+| `_._12Unk_80001498`, `__12Unk_80001498` | destructor, constructor (asm label) | `tu_2CD50` | matching | `_._12Unk_80001498` (rename pending) |
+| `_._12Unk_800013E8` | local copy of the text parser's implicit destructor | local vtable | matching | `_._12Unk_800013E8` |
 | `func_800174C8`…`func_80017508` | inline accessors: loaded, font by name, count, next | (none) | matching (inline) | |
 
 ## Reported to the coordinator
-- Renames (the compiler already emits the new names): `D_800013E8 _vt.12Unk_800013E8`,
-  `func_800174AC _._12Unk_800013E8`, `D_80001498 _vt.12Unk_80001498`,
-  `func_80017428 _._12Unk_80001498`; optionally `func_80017470 __12Unk_80001498` (then drop
+- Renames (the compiler already emits the new names): `_vt.12Unk_800013E8 _vt.12Unk_800013E8`,
+  `_._12Unk_800013E8 _._12Unk_800013E8`, `_vt.12Unk_80001498 _vt.12Unk_80001498`,
+  `_._12Unk_80001498 _._12Unk_80001498`; optionally `__12Unk_80001498 __12Unk_80001498` (then drop
   the constructor's asm label).
 - `Unk_80024F30`: `Unk_80001498` is the `unk40` list's node type (its slots 7/8 are the
   `vfunc7`/`vfunc8` `GolRenderDevice` calls); cast at the device calls here.

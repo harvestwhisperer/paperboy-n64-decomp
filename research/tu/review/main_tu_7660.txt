@@ -2,11 +2,11 @@
 # data: 6 labels 80064470-8006A480
 # bss: 2 labels 80078EF0-80079360
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_80006A60 | 80006A60 | 0x1B0 | - | - | - | func_80006C10 | createmesgqueue createthread seteventmesg startthread visetevent | 1 | D_80066480 D_80068480; shared 1 | - | -
-ro-no ro:- da:order | func_80006C10 | 80006C10 | 0x56C | - | func_80006A60 | - | func_8000717C func_80007294 | _udivdi3 gettime recvmesg sendmesg sptask sptaskyield sptaskyielded viswapbuf writebackdcacheall | 0 | D_80064470 D_80064474 D_80064478 D_8006447C D_80078EF0 D_80079350 | - | -
-no | func_8000717C | 8000717C | 0x118 | - | func_80006C10 | - | - | recvmesg setintmask vigetcurrframebuf vigetnextframebuf | 0 | - | - | -
-no | func_80007294 | 80007294 | 0x4C | - | func_80006C10 | - | - | sendmesg | 0 | - | - | -
-open ro:- da:- | func_800072E0 | 800072E0 | 0x90 | - | - | - | - | setintmask | 0 | - | - | -
-open ro:- da:- | func_80007370 | 80007370 | 0x58 | - | - | - | - | setintmask | 0 | - | - | -
-no | func_800073C8 | 800073C8 | 0x8 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_800073D0 | 800073D0 | 0x8 | - | - | - | - | - | 0 | - | - | -
+START | nnScCreateScheduler | 80006A60 | 0x1B0 | - | - | - | nnScEventHandler | createmesgqueue createthread seteventmesg startthread visetevent | 1 | nnScAudioStack nnScGraphicsStack; shared 1 | - | -
+ro-no ro:- da:order | nnScEventHandler | 80006C10 | 0x56C | - | nnScCreateScheduler | - | nnScWaitTaskReady nnScEventBroadcast | _udivdi3 gettime recvmesg sendmesg sptask sptaskyield sptaskyielded viswapbuf writebackdcacheall | 0 | framecont nnsc_perf_index nnsc_perf_flag nnsc_perf_ptr nnsc_perf nnsc_perf_inptr | - | -
+no | nnScWaitTaskReady | 8000717C | 0x118 | - | nnScEventHandler | - | - | recvmesg setintmask vigetcurrframebuf vigetnextframebuf | 0 | - | - | -
+no | nnScEventBroadcast | 80007294 | 0x4C | - | nnScEventHandler | - | - | sendmesg | 0 | - | - | -
+open ro:- da:- | nnScRemoveClient | 800072E0 | 0x90 | - | - | - | - | setintmask | 0 | - | - | -
+open ro:- da:- | nnScAddClient | 80007370 | 0x58 | - | - | - | - | setintmask | 0 | - | - | -
+no | nnScGetGfxMQ | 800073C8 | 0x8 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | nnScGetAudioMQ | 800073D0 | 0x8 | - | - | - | - | - | 0 | - | - | -

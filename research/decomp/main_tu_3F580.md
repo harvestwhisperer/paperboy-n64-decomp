@@ -6,7 +6,7 @@
   (`sources`, linked by `next`). `vfunc6(listeners)` runs the base computation and passes volume,
   pan and pitch to the voice; the other virtuals forward to the voice (start with volume 0,
   stop, playing?, priority); `func_8003EA78(effect)` resets the source and takes the voice.
-- Data owned: `.rodata` the vtable (atlas `D_80004090`), literals 1.0, 8, 1024, junk
+- Data owned: `.rodata` the vtable (atlas `_vt.12Unk_80004090`), literals 1.0, 8, 1024, junk
   (`pad/main_800040DC`).
 - Types: `Unk_80004090` in `include/types/unk_80004090.h` (`#pragma interface`: the vtable stays
   asm, the bodies are ordinary, in ROM order).
@@ -24,12 +24,12 @@
 | `func_8003E9E0`, `func_8003E9FC`, `func_8003EA18` | `vfunc3` playing?, `vfunc2` stop, `vfunc1(loop)` start | vtable | matching | |
 | `func_8003EA5C` | release the voice | bank | matching | |
 | `func_8003EA78` | reset for an effect | bank | matching | |
-| `func_8003EAE0` | destructor | vtable | NON_MATCHING tier 1: matches, waits for its mangled name | `_._12Unk_80004090` |
-| `func_8003EB34` | constructor | `__12Unk_80004100` | NON_MATCHING tier 1: matches, waits for the vtable's name | `__12Unk_80004090` |
+| `_._12Unk_80004090` | destructor | vtable | NON_MATCHING tier 1: matches, waits for its mangled name | `_._12Unk_80004090` |
+| `__12Unk_80004090` | constructor | `__12Unk_80004100` | NON_MATCHING tier 1: matches, waits for the vtable's name | `__12Unk_80004090` |
 | `func_8003EB78`, `func_8003EB94`, `func_8003EBB0` | resume, pause, poll the voice | bank | matching | |
 | `func_8003EBCC` | `vfunc5(priority)` | vtable | matching | |
 | `func_8003EBE8`…`func_8003EC08` | in use?, set bank (and the voice's), set/get next | bank (inlined there) | matching | |
 
 ## Reported to the coordinator
-- Renames (all `auto`): `D_80004090 _vt.12Unk_80004090`, `func_8003EAE0 _._12Unk_80004090`,
-  `func_8003EB34 __12Unk_80004090`.
+- Renames (all `auto`): `_vt.12Unk_80004090 _vt.12Unk_80004090`, `_._12Unk_80004090 _._12Unk_80004090`,
+  `__12Unk_80004090 __12Unk_80004090`.

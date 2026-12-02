@@ -1,21 +1,21 @@
 # src/main/tu_3F580  us rom 3F580-3F814  vram 8003E980-8003EC14  17 functions
 # rodata: 4 labels 80004090-800040E0
-# table D_80004090 (tu_3F580, 7 ptrs): func_8003EAE0 func_8003EA18 func_8003E9FC func_8003E9E0 func_8003E980 func_8003EBCC func_8003E98C
+# table _vt.12Unk_80004090 (tu_3F580, 7 ptrs): _._12Unk_80004090 func_8003EA18 func_8003E9FC func_8003E9E0 func_8003E980 func_8003EBCC func_8003E98C
 # table _vt.12Unk_80005020 (tu_49A80, 19 ptrs): func_8003E980  + elsewhere tu_43DD0:5 tu_463C0:3 tu_49630:3 tu_49A80:7
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_8003E980 | 8003E980 | 0xC | - | - | tbl:D_80004090 tbl:_vt.12Unk_80005020 | - | - | 0 | - | - | 5: tu_10B520 tu_1AA60 tu_42940 tu_46B40 tu_ED560
-no | func_8003E98C | 8003E98C | 0x54 | - | - | tbl:D_80004090 | - | tu_3D640 tu_40790 | 0 | - | - | -
-ro-no ro:shared D_80004090 da:- | func_8003E9E0 | 8003E9E0 | 0x1C | - | - | tbl:D_80004090 | - | tu_40790 | 0 | - | - | -
-no | func_8003E9FC | 8003E9FC | 0x1C | - | - | tbl:D_80004090 | - | tu_40790 | 0 | - | - | -
-no | func_8003EA18 | 8003EA18 | 0x44 | - | - | tbl:D_80004090 | - | tu_40790 | 0 | - | - | -
-no | func_8003EA5C | 8003EA5C | 0x1C | - | func_8003EAE0 | tu_3F820:3 | - | tu_40790 | 0 | - | - | -
+START | func_8003E980 | 8003E980 | 0xC | - | - | tbl:_vt.12Unk_80004090 tbl:_vt.12Unk_80005020 | - | - | 0 | - | - | 5: tu_10B520 tu_1AA60 tu_42940 tu_46B40 tu_ED560
+no | func_8003E98C | 8003E98C | 0x54 | - | - | tbl:_vt.12Unk_80004090 | - | tu_3D640 tu_40790 | 0 | - | - | -
+ro-no ro:shared _vt.12Unk_80004090 da:- | func_8003E9E0 | 8003E9E0 | 0x1C | - | - | tbl:_vt.12Unk_80004090 | - | tu_40790 | 0 | - | - | -
+no | func_8003E9FC | 8003E9FC | 0x1C | - | - | tbl:_vt.12Unk_80004090 | - | tu_40790 | 0 | - | - | -
+no | func_8003EA18 | 8003EA18 | 0x44 | - | - | tbl:_vt.12Unk_80004090 | - | tu_40790 | 0 | - | - | -
+no | func_8003EA5C | 8003EA5C | 0x1C | - | _._12Unk_80004090 | tu_3F820:3 | - | tu_40790 | 0 | - | - | -
 no | func_8003EA78 | 8003EA78 | 0x68 | - | - | tu_3F820:2 | - | tu_40790 | 3 | - | - | -
-ro-no ro:shared D_80004090 da:- | func_8003EAE0 | 8003EAE0 | 0x54 | - | - | tbl:D_80004090 | func_8003EA5C | tu_3D640 tu_40790 | 1 | - | - | -
-no | func_8003EB34 | 8003EB34 | 0x44 | - | - | tu_3F820:2 | - | tu_3D640 tu_40790 | 1 | - | - | -
+ro-no ro:shared _vt.12Unk_80004090 da:- | _._12Unk_80004090 | 8003EAE0 | 0x54 | - | - | tbl:_vt.12Unk_80004090 | func_8003EA5C | tu_3D640 tu_40790 | 1 | - | - | -
+no | __12Unk_80004090 | 8003EB34 | 0x44 | - | - | tu_3F820:2 | - | tu_3D640 tu_40790 | 1 | - | - | -
 no | func_8003EB78 | 8003EB78 | 0x1C | - | - | - | - | tu_40790 | 0 | - | - | -
 no | func_8003EB94 | 8003EB94 | 0x1C | - | - | - | - | tu_40790 | 0 | - | - | -
-ro-no ro:shared D_80004090 da:- | func_8003EBB0 | 8003EBB0 | 0x1C | - | - | - | - | tu_40790 | 0 | - | - | -
-no | func_8003EBCC | 8003EBCC | 0x1C | - | - | tbl:D_80004090 | - | tu_40790 | 0 | - | - | -
+ro-no ro:shared _vt.12Unk_80004090 da:- | func_8003EBB0 | 8003EBB0 | 0x1C | - | - | - | - | tu_40790 | 0 | - | - | -
+no | func_8003EBCC | 8003EBCC | 0x1C | - | - | tbl:_vt.12Unk_80004090 | - | tu_40790 | 0 | - | - | -
 no | func_8003EBE8 | 8003EBE8 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | func_8003EBF4 | 8003EBF4 | 0xC | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | func_8003EC00 | 8003EC00 | 0x8 | - | - | - | - | - | 0 | - | - | -

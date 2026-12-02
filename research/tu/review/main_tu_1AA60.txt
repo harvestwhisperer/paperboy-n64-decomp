@@ -2,10 +2,10 @@
 # rodata: 1 labels 800015D0-80001620
 # ctor list: func_8001AD40
 # dtor list: func_8001AD6C
-# table D_800015D0 (tu_1AA60, 9 ptrs): func_80019E60 func_8001AEC0 func_8001AEA4  + elsewhere tu_109C0:5 tu_D260:1
+# table _vt.12TiledSurface (tu_1AA60, 9 ptrs): func_80019E60 _._12TiledSurface func_8001AEA4  + elsewhere tu_109C0:5 tu_D260:1
 # table D_80002A78 (tu_2DC10, 8 ptrs): func_80019E60  + elsewhere tu_2DC10:7
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_80019E60 | 80019E60 | 0x1A8 | - | - | tbl:D_800015D0 tbl:D_80002A78 | func_8001A008 | - | 1 | -; shared 2 | - | -
+START | func_80019E60 | 80019E60 | 0x1A8 | - | - | tbl:_vt.12TiledSurface tbl:D_80002A78 | func_8001A008 | - | 1 | -; shared 2 | - | -
 no | func_8001A008 | 8001A008 | 0x468 | - | func_80019E60 | - | func_8001A470 func_8001AC14 func_8001ADA0 func_8001AE20 | - | 0 | - | - | -
 open ro:- da:- | func_8001A470 | 8001A470 | 0x7A4 | - | func_8001A008 | - | func_8001AC14 func_8001ADA0 | - | 0 | - | - | -
 no | func_8001AC14 | 8001AC14 | 0x12C | - | func_8001A008 func_8001A470 | - | - | - | 0 | - | - | -
@@ -13,10 +13,10 @@ open ro:- da:- | func_8001AD40 | 8001AD40 | 0x2C | - | - | - | - | tu_12480 tu_2
 no | func_8001AD6C | 8001AD6C | 0x34 | - | - | - | - | tu_1BE30 | 0 | -; shared 2 | dtor | -
 open ro:- da:- | func_8001ADA0 | 8001ADA0 | 0x80 | - | func_8001A008 func_8001A470 | - | - | - | 0 | - | - | -
 open ro:- da:- | func_8001AE20 | 8001AE20 | 0x34 | - | func_8001A008 | - | - | - | 0 | - | - | -
-no | func_8001AE54 | 8001AE54 | 0x50 | - | func_8001AEA4 func_8001AF10 | - | - | - | 0 | - | - | -
-no | func_8001AEA4 | 8001AEA4 | 0x1C | - | func_8001AEC0 | tbl:D_800015D0 tu_2DC10:1 | func_8001AE54 | - | 0 | - | - | -
-ro-no ro:shared D_800015D0 da:- | func_8001AEC0 | 8001AEC0 | 0x50 | - | - | tbl:D_800015D0 tu_2DC10:1 | func_8001AEA4 | tu_4BF70 | 1 | - | - | -
-ro-no ro:shared D_800015D0 da:- | func_8001AF10 | 8001AF10 | 0x54 | - | - | tu_2DC10:1 | func_8001AE54 | - | 1 | - | - | -
+no | func_8001AE54 | 8001AE54 | 0x50 | - | func_8001AEA4 __12TiledSurface | - | - | - | 0 | - | - | -
+no | func_8001AEA4 | 8001AEA4 | 0x1C | - | _._12TiledSurface | tbl:_vt.12TiledSurface tu_2DC10:1 | func_8001AE54 | - | 0 | - | - | -
+ro-no ro:shared _vt.12TiledSurface da:- | _._12TiledSurface | 8001AEC0 | 0x50 | - | - | tbl:_vt.12TiledSurface tu_2DC10:1 | func_8001AEA4 | tu_4BF70 | 1 | - | - | -
+ro-no ro:shared _vt.12TiledSurface da:- | __12TiledSurface | 8001AF10 | 0x54 | - | - | tu_2DC10:1 | func_8001AE54 | - | 1 | - | - | -
 no | func_8001AF64 | 8001AF64 | 0x18 | - | - | - | - | - | 0 | - | - | -
 no | func_8001AF7C | 8001AF7C | 0x18 | - | - | - | - | - | 0 | - | - | -
 no | func_8001AF94 | 8001AF94 | 0x30 | - | - | - | - | - | 0 | - | - | -

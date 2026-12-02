@@ -9,7 +9,7 @@
   mono, is set) and pitch (a ratio, through the semitone table `D_80074150`).
   `func_8003FB9C`/`func_8003FBD8` resume/pause, `func_8003FC3C` polls `MusHandleAsk`,
   `func_8003FF80` releases.
-- Data owned: `.rodata` the vtable (atlas `D_800041F0`), literals 1024, 128, 128, junk
+- Data owned: `.rodata` the vtable (atlas `_vt.12Unk_800041F0`), literals 1024, 128, 128, junk
   (`pad/main_8000424C`); `.data` `D_80074150`, 2048 floats `12 * log2(i / 1024)` in pairs
   (stays asm while the TU has stubs).
 - Types: `Unk_800041F0`, `Unk_800041F0_Base` in `include/types/unk_800041F0.h`
@@ -32,11 +32,11 @@
 | `func_8003FE8C` | `vfunc1(loop)`: start | vtable | NON_MATCHING tier 1 (argument load order) | |
 | `func_8003FF80` | release | destructor, bank | matching | |
 | `func_8003FFC8` | init for an effect | bank | matching | |
-| `func_8003FFF0` | destructor | vtable, `Unk_80004090` destructor | NON_MATCHING tier 1: matches, waits for its mangled name | `_._12Unk_800041F0` |
-| `func_80040040` | constructor | bank, `Unk_80004090` | NON_MATCHING tier 1: matches, waits for the vtable's name | `__12Unk_800041F0` |
+| `_._12Unk_800041F0` | destructor | vtable, `Unk_80004090` destructor | NON_MATCHING tier 1: matches, waits for its mangled name | `_._12Unk_800041F0` |
+| `__12Unk_800041F0` | constructor | bank, `Unk_80004090` | NON_MATCHING tier 1: matches, waits for the vtable's name | `__12Unk_800041F0` |
 | `func_80040080`…`func_800400A8` | bank, in use?, set bank, set/get next | | matching | |
 
 ## Reported to the coordinator
-- Renames (all `auto`): `D_800041F0 _vt.12Unk_800041F0`, `func_8003FFF0 _._12Unk_800041F0`,
-  `func_80040040 __12Unk_800041F0` (vtable, destructor, constructor of the class). After them the
+- Renames (all `auto`): `_vt.12Unk_800041F0 _vt.12Unk_800041F0`, `_._12Unk_800041F0 _._12Unk_800041F0`,
+  `__12Unk_800041F0 __12Unk_800041F0` (vtable, destructor, constructor of the class). After them the
   destructor and constructor drafts compile as they are (drop the asm label on the constructor).

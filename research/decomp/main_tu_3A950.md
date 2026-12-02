@@ -31,6 +31,6 @@
 - `vfunc58` takes an argument (forwarded here; `N64RenderContext::vfunc58` ignores it).
 
 ## Reported to the coordinator
-- `Unk_800BD560`'s constructor and destructor are `func_801257F0`/`func_80125834` (rename to
+- `Unk_800BD560`'s constructor and destructor are `__12Unk_800BD560`/`_._12Unk_800BD560` (rename to
   `__12Unk_800BD560`/`_._12Unk_800BD560` when seg2's `tu_EDB10` is decompiled; its destructor
   is implicit).

@@ -1,7 +1,7 @@
 # src/main/tu_38440 — Unk_80003140, a hierarchy of GolTransform nodes
 
 ## Summary
-- Purpose: `Unk_80003140` (vtable `D_80003140`), a subclass of the seg2 resource class
+- Purpose: `Unk_80003140` (vtable `_vt.12Unk_80003140`), a subclass of the seg2 resource class
   `Unk_800BD420` (`tu_ECC20`: a `GolNameTable` with three words; `unk10` is the node count). It
   owns an array of `unk10` `GolTransform`s (`nodes`, allocated with `new[]` under the TU's heap
   id `D_80072C70`), computes their world matrices from a root matrix (`func_8000DAC4`, the
@@ -33,8 +33,8 @@
 | `func_80037E3C` | `vfunc7`: node by index | vtable | matching | |
 | `func_80037E54` | `vfunc4`: allocate the nodes | vtable | NON_MATCHING tier 1 (literal order) | |
 | `func_80037F04` | `vfunc3`: free the nodes, then the base's `vfunc3` | vtable | matching | |
-| `func_80037F44` | destructor | vtable | NON_MATCHING tier 1 (rename pending) | `_._12Unk_80003140` |
-| `func_80037F8C` | constructor | `tu_39890`, `tu_3C030` | NON_MATCHING tier 1 (vtable rename pending) | `__12Unk_80003140` |
+| `_._12Unk_80003140` | destructor | vtable | NON_MATCHING tier 1 (rename pending) | `_._12Unk_80003140` |
+| `__12Unk_80003140` | constructor | `tu_39890`, `tu_3C030` | NON_MATCHING tier 1 (vtable rename pending) | `__12Unk_80003140` |
 | `func_80037FC4` | the node array | | matching | |
 
 ## Open questions
@@ -45,6 +45,6 @@
   `GolRenderDevice`'s resource lists)? Both are a `GolNameTable` with words at 0xC/0x10.
 
 ## Reported to the coordinator
-- Renames: `D_80003140 _vt.12Unk_80003140`, `func_80037F44 _._12Unk_80003140`,
-  `func_80037F8C __12Unk_80003140` (auto: the class's vtable, destructor, constructor).
+- Renames: `_vt.12Unk_80003140 _vt.12Unk_80003140`, `_._12Unk_80003140 _._12Unk_80003140`,
+  `__12Unk_80003140 __12Unk_80003140` (auto: the class's vtable, destructor, constructor).
 - `GolTransform`: `unk10..unk4C` → `f32 local[4][4]`, `unk50..unk8C` → `f32 world[4][4]`.

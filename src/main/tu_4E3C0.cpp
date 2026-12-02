@@ -54,8 +54,7 @@ void Unk_8004DB44::func_8004D9EC() {
     Unk_8004DB44_grow(this);
 }
 
-#ifdef NON_MATCHING
-// differs: calls the bank destructor _._12Unk_8004D7A0 (func_8004D77C until renamed)
+
 void Unk_8004DB44::func_8004DA68() {
     this->active = 0;
     while (this->count != 0) {
@@ -70,22 +69,15 @@ void Unk_8004DB44::func_8004DA68() {
         this->capacity = 0;
     }
 }
-#else
-INCLUDE_ASM("src/main/tu_4E3C0", func_8004DA68);
-#endif
 
 void Unk_8004DB44::func_8004DB0C() {
     this->active = 1;
 }
 
-#ifdef NON_MATCHING
-// differs: needs the atlas rename func_8004DB18 -> _._12Unk_8004DB44
+
 Unk_8004DB44::~Unk_8004DB44() {
     D_80076D70 = NULL;
 }
-#else
-INCLUDE_ASM("src/main/tu_4E3C0", func_8004DB18);
-#endif
 
 Unk_8004DB44::Unk_8004DB44() {
     this->active = 0;

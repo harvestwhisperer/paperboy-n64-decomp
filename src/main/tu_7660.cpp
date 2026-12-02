@@ -2,17 +2,17 @@
 #include "types/nnsched.h"
 #include "src/main/tu_7660.h"
 
-u32 D_80064470 = 0;
-u32 D_80064474 = 0;
-u32 D_80064478 = 0;
-NNScPerf* D_8006447C = NULL;
-u64 D_80064480[NN_SC_STACKSIZE / sizeof(u64)] = { 0 };
-u64 D_80066480[NN_SC_STACKSIZE / sizeof(u64)] = { 0 };
-u64 D_80068480[NN_SC_STACKSIZE / sizeof(u64)] = { 0 };
-static NNScPerf D_80078EF0[NN_SC_PERF_NUM];
-static NNScPerf* D_80079350;
+u32 framecont = 0;
+u32 nnsc_perf_index = 0;
+u32 nnsc_perf_flag = 0;
+NNScPerf* nnsc_perf_ptr = NULL;
+u64 nnScStack[NN_SC_STACKSIZE / sizeof(u64)] = { 0 };
+u64 nnScAudioStack[NN_SC_STACKSIZE / sizeof(u64)] = { 0 };
+u64 nnScGraphicsStack[NN_SC_STACKSIZE / sizeof(u64)] = { 0 };
+static NNScPerf nnsc_perf[NN_SC_PERF_NUM];
+static NNScPerf* nnsc_perf_inptr;
 
-void func_80006A60(NNSched* sc) {
+void nnScCreateScheduler(NNSched* sc) {
     sc->firstTime = 1;
     sc->retraceMsg = NN_SC_RETRACE_MSG;
     sc->curGraphicsTask = NULL;
@@ -30,40 +30,40 @@ void func_80006A60(NNSched* sc) {
     osSetEventMesg(OS_EVENT_SP, &sc->rspMQ, (OSMesg)NN_SC_SP_EVENT);
     osSetEventMesg(OS_EVENT_DP, &sc->rdpMQ, (OSMesg)NN_SC_DP_EVENT);
     osSetEventMesg(OS_EVENT_PRENMI, &sc->retraceMQ, (OSMesg)NN_SC_PRE_NMI_EVENT);
-    osCreateThread(&sc->schedulerThread, 0x13, (void (*)(void*))func_80006C10, sc, D_80064480 + NN_SC_STACKSIZE / sizeof(u64), 0x78);
+    osCreateThread(&sc->schedulerThread, 0x13, (void (*)(void*))nnScEventHandler, sc, nnScStack + NN_SC_STACKSIZE / sizeof(u64), 0x78);
     osStartThread(&sc->schedulerThread);
-    osCreateThread(&sc->audioThread, 0x12, (void (*)(void*))func_80006D50, sc, D_80066480 + NN_SC_STACKSIZE / sizeof(u64), 0x6E);
+    osCreateThread(&sc->audioThread, 0x12, (void (*)(void*))nnScExecuteAudio, sc, nnScAudioStack + NN_SC_STACKSIZE / sizeof(u64), 0x6E);
     osStartThread(&sc->audioThread);
-    osCreateThread(&sc->graphicsThread, 0x11, (void (*)(void*))func_80006F50, sc, D_80068480 + NN_SC_STACKSIZE / sizeof(u64), 0x64);
+    osCreateThread(&sc->graphicsThread, 0x11, (void (*)(void*))nnScExecuteGraphics, sc, nnScGraphicsStack + NN_SC_STACKSIZE / sizeof(u64), 0x64);
     osStartThread(&sc->graphicsThread);
 }
 
-void func_80006C10(NNSched* sc) {
+void nnScEventHandler(NNSched* sc) {
     OSMesg msg = (OSMesg)0;
     while (1) {
         osRecvMesg(&sc->retraceMQ, &msg, OS_MESG_BLOCK);
-        D_80064470++;
+        framecont++;
         switch ((s32)msg) {
             case NN_SC_VIDEO_EVENT:
-                func_80007294(sc, &sc->retraceMsg);
-                if (D_80064478 == 0) {
-                    D_80064478++;
-                    D_8006447C = &D_80078EF0[D_80064474];
-                    D_80064474 = (D_80064474 + 1) & 3;
-                    D_80079350 = &D_80078EF0[D_80064474];
-                    D_80079350->autask_cnt = 0;
-                    D_80079350->gtask_cnt = 0;
-                    D_80079350->retrace_time = ((u64)osGetTime() << 6) / 0xBB8ULL;
+                nnScEventBroadcast(sc, &sc->retraceMsg);
+                if (nnsc_perf_flag == 0) {
+                    nnsc_perf_flag++;
+                    nnsc_perf_ptr = &nnsc_perf[nnsc_perf_index];
+                    nnsc_perf_index = (nnsc_perf_index + 1) & 3;
+                    nnsc_perf_inptr = &nnsc_perf[nnsc_perf_index];
+                    nnsc_perf_inptr->autask_cnt = 0;
+                    nnsc_perf_inptr->gtask_cnt = 0;
+                    nnsc_perf_inptr->retrace_time = ((u64)osGetTime() << 6) / 0xBB8ULL;
                 }
                 break;
             case NN_SC_PRE_NMI_EVENT:
-                func_80007294(sc, &sc->prenmiMsg);
+                nnScEventBroadcast(sc, &sc->prenmiMsg);
                 break;
         }
     }
 }
 
-void func_80006D50(NNSched* sc) {
+void nnScExecuteAudio(NNSched* sc) {
     OSMesg msg = (OSMesg)0;
     OSScTask* task = (OSScTask*)0;
     OSScTask* gfxTask = (OSScTask*)0;
@@ -83,18 +83,18 @@ void func_80006D50(NNSched* sc) {
                 yieldFlag = 2;
             }
         }
-        if (D_80079350->autask_cnt < NN_SC_AUTASK_NUM) {
-            task_cnt = D_80079350->autask_cnt;
-            D_80079350->autask_stime[task_cnt] = ((u64)osGetTime() << 6) / 0xBB8ULL - D_80079350->retrace_time;
+        if (nnsc_perf_inptr->autask_cnt < NN_SC_AUTASK_NUM) {
+            task_cnt = nnsc_perf_inptr->autask_cnt;
+            nnsc_perf_inptr->autask_stime[task_cnt] = ((u64)osGetTime() << 6) / 0xBB8ULL - nnsc_perf_inptr->retrace_time;
         }
         sc->curAudioTask = task;
         osSpTaskLoad(&task->list);
         osSpTaskStartGo(&task->list);
         osRecvMesg(&sc->rspMQ, &msg, OS_MESG_BLOCK);
         sc->curAudioTask = NULL;
-        if (D_80079350->autask_cnt < NN_SC_AUTASK_NUM) {
-            D_80079350->autask_etime[task_cnt] = ((u64)osGetTime() << 6) / 0xBB8ULL - D_80079350->retrace_time;
-            D_80079350->autask_cnt++;
+        if (nnsc_perf_inptr->autask_cnt < NN_SC_AUTASK_NUM) {
+            nnsc_perf_inptr->autask_etime[task_cnt] = ((u64)osGetTime() << 6) / 0xBB8ULL - nnsc_perf_inptr->retrace_time;
+            nnsc_perf_inptr->autask_cnt++;
         }
         if (sc->graphicsTaskSuspended) {
             osSendMesg(&sc->waitMQ, &msg, OS_MESG_BLOCK);
@@ -109,45 +109,45 @@ void func_80006D50(NNSched* sc) {
     }
 }
 
-void func_80006F50(NNSched* sc) {
+void nnScExecuteGraphics(NNSched* sc) {
     OSMesg msg = (OSMesg)0;
     OSScTask* task;
     u32 task_cnt;
     while (1) {
         osRecvMesg(&sc->graphicsRequestMQ, (OSMesg*)&task, OS_MESG_BLOCK);
         osWritebackDCacheAll();
-        func_8000717C(sc, task);
+        nnScWaitTaskReady(sc, task);
         if (sc->curAudioTask) {
             sc->graphicsTaskSuspended = task;
             osRecvMesg(&sc->waitMQ, &msg, OS_MESG_BLOCK);
             sc->graphicsTaskSuspended = NULL;
         }
-        if (D_80079350->gtask_cnt < NN_SC_GTASK_NUM) {
-            task_cnt = D_80079350->gtask_cnt;
-            D_80079350->gtask_stime[task_cnt] = ((u64)osGetTime() << 6) / 0xBB8ULL - D_80079350->retrace_time;
+        if (nnsc_perf_inptr->gtask_cnt < NN_SC_GTASK_NUM) {
+            task_cnt = nnsc_perf_inptr->gtask_cnt;
+            nnsc_perf_inptr->gtask_stime[task_cnt] = ((u64)osGetTime() << 6) / 0xBB8ULL - nnsc_perf_inptr->retrace_time;
         }
         sc->curGraphicsTask = task;
         osSpTaskLoad(&task->list);
         osSpTaskStartGo(&task->list);
         osRecvMesg(&sc->rspMQ, &msg, OS_MESG_BLOCK);
         sc->curGraphicsTask = NULL;
-        if (D_80079350->gtask_cnt < NN_SC_GTASK_NUM) {
-            D_80079350->rsp_etime[task_cnt] = ((u64)osGetTime() << 6) / 0xBB8ULL - D_80079350->retrace_time;
+        if (nnsc_perf_inptr->gtask_cnt < NN_SC_GTASK_NUM) {
+            nnsc_perf_inptr->rsp_etime[task_cnt] = ((u64)osGetTime() << 6) / 0xBB8ULL - nnsc_perf_inptr->retrace_time;
         }
         osRecvMesg(&sc->rdpMQ, &msg, OS_MESG_BLOCK);
-        if (D_80079350->gtask_cnt < NN_SC_GTASK_NUM) {
-            D_80079350->rdp_etime[task_cnt] = ((u64)osGetTime() << 6) / 0xBB8ULL - D_80079350->retrace_time;
-            D_80079350->gtask_cnt++;
+        if (nnsc_perf_inptr->gtask_cnt < NN_SC_GTASK_NUM) {
+            nnsc_perf_inptr->rdp_etime[task_cnt] = ((u64)osGetTime() << 6) / 0xBB8ULL - nnsc_perf_inptr->retrace_time;
+            nnsc_perf_inptr->gtask_cnt++;
         }
         if (task->flags & OS_SC_SWAPBUFFER) {
             osViSwapBuffer(task->framebuffer);
-            D_80064478 = 0;
+            nnsc_perf_flag = 0;
         }
         osSendMesg(task->msgQ, task->msg, OS_MESG_BLOCK);
     }
 }
 
-// Copies of func_80007370 and func_800072E0, inlined into func_8000717C.
+// Copies of nnScAddClient and nnScRemoveClient, inlined into func_8000717C.
 static inline void addClient(NNSched* sc, NNScClient* c, OSMesgQueue* msgQ) {
     OSIntMask mask;
     mask = osSetIntMask(OS_IM_NONE);
@@ -177,7 +177,7 @@ static inline void removeClient(NNSched* sc, NNScClient* c) {
     osSetIntMask(mask);
 }
 
-void func_8000717C(NNSched* sc, OSScTask* task) {
+void nnScWaitTaskReady(NNSched* sc, OSScTask* task) {
     OSMesg msg = (OSMesg)0;
     NNScClient client;
     void* fb = task->framebuffer;
@@ -188,14 +188,14 @@ void func_8000717C(NNSched* sc, OSScTask* task) {
     }
 }
 
-void func_80007294(NNSched* sc, u32* msg) {
+void nnScEventBroadcast(NNSched* sc, u32* msg) {
     NNScClient* client;
     for (client = sc->clientList; client != NULL; client = client->next) {
         osSendMesg(client->msgQ, (OSMesg)msg, OS_MESG_NOBLOCK);
     }
 }
 
-void func_800072E0(NNSched* sc, NNScClient* c) {
+void nnScRemoveClient(NNSched* sc, NNScClient* c) {
     NNScClient* client = sc->clientList;
     NNScClient* prev = NULL;
     OSIntMask mask;
@@ -215,7 +215,7 @@ void func_800072E0(NNSched* sc, NNScClient* c) {
     osSetIntMask(mask);
 }
 
-void func_80007370(NNSched* sc, NNScClient* c, OSMesgQueue* msgQ) {
+void nnScAddClient(NNSched* sc, NNScClient* c, OSMesgQueue* msgQ) {
     OSIntMask mask;
     mask = osSetIntMask(OS_IM_NONE);
     c->msgQ = msgQ;
@@ -224,10 +224,10 @@ void func_80007370(NNSched* sc, NNScClient* c, OSMesgQueue* msgQ) {
     osSetIntMask(mask);
 }
 
-OSMesgQueue* func_800073C8(NNSched* sc) {
+OSMesgQueue* nnScGetGfxMQ(NNSched* sc) {
     return &sc->graphicsRequestMQ;
 }
 
-OSMesgQueue* func_800073D0(NNSched* sc) {
+OSMesgQueue* nnScGetAudioMQ(NNSched* sc) {
     return &sc->audioRequestMQ;
 }

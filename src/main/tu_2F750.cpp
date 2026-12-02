@@ -208,17 +208,9 @@ void Unk_80002C58::vfunc8(GolRenderDevice* ctx, const char* path, GolFileParser*
     dlSize = func_800301C4(0, unk1C);
 }
 
-#ifdef NON_MATCHING
-Unk_80002C58::~Unk_80002C58() {  // differs: none known; its atlas row is still func_80030740
+Unk_80002C58::~Unk_80002C58() {
     Unk_80002C58::vfunc10();
 }
-#else
-INCLUDE_ASM("src/main/tu_2F750", func_80030740);
-
-// The compiler's names for the destructor and the vtable until the atlas has them.
-asm(".globl _._12Unk_80002C58\n.set _._12Unk_80002C58, func_80030740\n"
-    ".set D_80002C58, _vt.12Unk_80002C58");
-#endif
 
 Unk_80002C58::Unk_80002C58() {
     vertices = NULL;

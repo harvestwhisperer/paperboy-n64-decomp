@@ -5,5 +5,5 @@ no | func_8004D908 | 8004D908 | 0xE4 | - | - | - | - | _op_vdel _op_vnew string 
 no | func_8004D9EC | 8004D9EC | 0x7C | - | - | - | - | _op_vdel _op_vnew string | 0 | - | - | -
 no | func_8004DA68 | 8004DA68 | 0xA4 | - | - | tu_4D370:1 | - | _op_vdel tu_4DF80 | 0 | - | - | -
 no | func_8004DB0C | 8004DB0C | 0xC | - | - | tu_4D370:1 | - | - | 0 | - | - | 5: tu_462D0 tu_4C370 tu_4D0D0 tu_4E790 tu_885D0
-no | func_8004DB18 | 8004DB18 | 0x2C | - | - | tu_4D370:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
+no | _._12Unk_8004DB44 | 8004DB18 | 0x2C | - | - | tu_4D370:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
 no | func_8004DB44 | 8004DB44 | 0x20 | - | - | tu_4D370:1 | - | - | 0 | -; shared 1 | - | -

@@ -23,12 +23,12 @@
 | `func_8004B63C` | per-frame update | asm | |
 | `func_8004B69C` | teardown (deletes the music player and the banks) | asm (needs the two destructor renames) | |
 | `func_8004B700` | `sounds->func_8004D1C0()` | asm | |
-| `func_8004B720` | destructor | NON_MATCHING tier 1 (matches as `_._12Unk_8004B74C`) | `_._12Unk_8004B74C` |
-| `func_8004B74C` | constructor (asm label) | matching | `__12Unk_8004B74C` |
+| `_._12Unk_8004B74C` | destructor | NON_MATCHING tier 1 (matches as `_._12Unk_8004B74C`) | `_._12Unk_8004B74C` |
+| `__12Unk_8004B74C` | constructor (asm label) | matching | `__12Unk_8004B74C` |
 
 ## Reported to the coordinator
-- Renames: `func_8004B720 _._12Unk_8004B74C`, `func_8004B74C __12Unk_8004B74C` (auto).
+- Renames: `_._12Unk_8004B74C _._12Unk_8004B74C`, `__12Unk_8004B74C __12Unk_8004B74C` (auto).
 - The rest needs W5's `Unk_8004D350` (tu_4D370: constructor `func_8004D350`, destructor
-  `func_8004D324`, methods `func_8004D22C`, `func_8004D24C`, `func_8004CE60`, `func_8004CC2C`,
+  `_._12Unk_8004D350`, methods `func_8004D22C`, `func_8004D24C`, `func_8004CE60`, `func_8004CC2C`,
   `func_8004CC90`, `func_8004CF78`, `func_8004C770`, `func_8004D1C0`) and a type for seg2's
   `D_801258D0`.

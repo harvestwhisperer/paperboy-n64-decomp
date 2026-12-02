@@ -7,5 +7,5 @@ no | func_8004C244 | 8004C244 | 0x5C | - | - | tu_4D0D0:1 | - | tu_DD50 | 0 | - 
 open ro:- da:- | func_8004C2A0 | 8004C2A0 | 0x40 | - | - | tu_4D0D0:1 | - | _op_vnew | 0 | - | - | -
 open ro:- da:- | func_8004C2E0 | 8004C2E0 | 0x80 | - | - | tu_4D0D0:1 | - | _op_vdel | 0 | -; shared 1 | - | -
 open ro:- da:- | func_8004C360 | 8004C360 | 0x12C | - | - | tu_4D0D0:1 | - | libc tu_4ECE0 tu_DD50 | 3: GAMEDATA\\AUDIO\\AUDION64 || GAMEDATA\\AUDIO || GAMEDATA | -; shared 2 | - | -
-no | func_8004C48C | 8004C48C | 0x24 | - | - | tu_4D0D0:1 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480 tu_967F0
-open ro:- da:- | func_8004C4B0 | 8004C4B0 | 0x1C | - | - | tu_4D0D0:1 | - | - | 0 | - | - | -
+no | _._12Unk_8004C4B0 | 8004C48C | 0x24 | - | - | tu_4D0D0:1 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480 tu_967F0
+open ro:- da:- | __12Unk_8004C4B0 | 8004C4B0 | 0x1C | - | - | tu_4D0D0:1 | - | - | 0 | - | - | -

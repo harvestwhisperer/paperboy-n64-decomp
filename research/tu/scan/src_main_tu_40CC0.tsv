@@ -4,4 +4,4 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800400D0	nextToken__12Unk_800400C0	8	1	1	-	-	0	0		open
 800400D8	getExtension__12Unk_800400C0	12	0	0	-	-	1	0		no
 800400E4	selectDriver__12Unk_800400C0PCc	8	0	0	shared D_80004264	-	0	0		no
-800400EC	func_800400EC		0	0	shared D_80004264	-	1	0		no
+800400EC	_._12Unk_800400C0		0	0	shared D_80004264	-	1	0		no

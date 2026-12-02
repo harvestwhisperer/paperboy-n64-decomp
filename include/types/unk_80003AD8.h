@@ -48,12 +48,12 @@ struct Unk_8012CF40 {
     /* 0xA4 */ u8 padA4[0x48];
     /* 0xEC */ // vptr
 
-    Unk_8012CF40() asm("func_80147338");
+    Unk_8012CF40() asm("__12Unk_8012CF40");
     virtual void vfunc1() asm("func_80143520");
     virtual void vfunc2() asm("func_801452C0");
     virtual void vfunc3() = 0;                          // allocates the resources
     virtual void vfunc4() = 0;                          // loads them from their files
-    virtual ~Unk_8012CF40();                            // func_801471F0
+    virtual ~Unk_8012CF40();                            // _._12Unk_8012CF40
     virtual void vfunc6() asm("func_801431F0");
     virtual void vfunc7() = 0;                          // frees the resources
     virtual void vfunc8(GolRenderDevice* dev) = 0;      // draws the 0x88-byte items
@@ -84,7 +84,7 @@ struct Unk_80003AD8 : Unk_8012CF40 {
     /* 0x0F8 */ Unk_80000FA0* animSets;
     /* 0x0FC */ Unk_80002C58* models;
     /* 0x100 */ GolModelMaterialTable* materialTables;
-    /* 0x104 */ void* unk104;            // 0x1C each (ctor func_80037F8C)
+    /* 0x104 */ void* unk104;            // 0x1C each (ctor __12Unk_80003140)
     /* 0x108 */ void* unk108;            // 0x2C each (ctor func_8011EFD8)
     /* 0x10C */ void* billboards;        // 0x68 each (GolBillboard subclass, vtable D_800031C0)
     /* 0x110 */ void* unk110;            // 0x14 each (ctor func_80147DA0)

@@ -19,5 +19,5 @@ no | func_8004D11C | 8004D11C | 0xA4 | - | - | - | - | tu_4C630 | 0 | - | - | -
 open ro:- da:- | func_8004D1C0 | 8004D1C0 | 0x6C | - | - | tu_4C060:1 | - | tu_4D0D0 | 0 | -; shared 1 | - | -
 no | func_8004D22C | 8004D22C | 0x20 | - | - | tu_4C060:1 | - | tu_4D0D0 | 0 | - | - | -
 no | func_8004D24C | 8004D24C | 0xD8 | - | - | tu_4C060:1 | - | _op_vnew tu_4BF70 tu_4C630 tu_4D0D0 tu_4E3C0 tu_4E790 | 0 | - | - | -
-no | func_8004D324 | 8004D324 | 0x2C | - | - | tu_4C060:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
+no | _._12Unk_8004D350 | 8004D324 | 0x2C | - | - | tu_4C060:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
 open ro:- da:- | func_8004D350 | 8004D350 | 0x2C | - | - | tu_4C060:1 | - | - | 0 | -; shared 1 | - | -

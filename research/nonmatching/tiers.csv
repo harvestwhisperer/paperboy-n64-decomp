@@ -18,19 +18,12 @@ func_8003CA40,src/main/tu_3D640,2,the zero constant lives in one callee-saved re
 func_8003CC08,src/main/tu_3D640,2,one more callee-saved register; same zero-constant reuse as func_8003CA40
 func_8003CF70,src/main/tu_3D640,1,maxVol/sumVol/sumPan initialised from the zero in another order
 func_8003FE8C,src/main/tu_40790,1,the stack argument is stored before the effect number is loaded into $a0
-func_8003FFF0,src/main/tu_40790,1,matches; waits for the atlas to name it _._12Unk_800041F0 (and the vtable _vt.12Unk_800041F0)
-func_80040040,src/main/tu_40790,1,matches; stores _vt.12Unk_800041F0, which the atlas still calls D_800041F0
 func_8004DDC0,src/main/tu_4E9C0,1,one switch case constant in $a3 instead of $v0
 func_8004E250,src/main/tu_4EE50,1,the count is copied to $s1 two instructions later
-func_8003EAE0,src/main/tu_3F580,1,matches; waits for the atlas to name it _._12Unk_80004090 (and the vtable _vt.12Unk_80004090)
-func_8003EB34,src/main/tu_3F580,1,matches; stores _vt.12Unk_80004090, which the atlas still calls D_80004090
-func_8004C48C,src/main/tu_4CD90,1,matches; waits for the atlas to name it _._12Unk_8004C4B0
 func_8001A008,src/main/tu_1AA60,2,"passes an argument to GolRenderDevice::vfunc66/67 (none in the ROM: header signature); size in s4, not s5"
 func_8001A470,src/main/tu_1AA60,1,register allocation of the loop counters
-func_8001AEC0,src/main/tu_1AA60,1,"matches; kept asm until the atlas names it _._12TiledSurface"
 _._12Unk_80002AC8,src/main/tu_2EBF0,2,"calls the implicit Unk_80024F30 destructor, not the seg2 base's func_8012118C (base class not modelled)"
 __12Unk_80002AC8,src/main/tu_2EBF0,2,"calls GolNameTable's constructor, not the seg2 base's func_801211D4 (base class not modelled)"
-func_8002EA58,src/main/tu_2F430,1,"matches; kept asm until the atlas names it _._12Unk_80002BC8"
 func_8001EBF0,src/main/tu_1F7F0,1,stack slots and registers of the locals in the blend set-up
 func_8001F038,src/main/tu_1F7F0,1,the ROM loads stack arguments a4/a5 where used; this C loads a4 at entry
 func_8001F790,src/main/tu_1F7F0,1,one multiply's register order
@@ -42,8 +35,6 @@ func_8001FED4,src/main/tu_1F7F0,2,the ROM has the one-slot loop folded away with
 func_8001FEFC,src/main/tu_1F7F0,2,the ROM has the one-slot loop folded away with the index (0) kept; this C keeps the loop
 func_800300CC,src/main/tu_2F750,1,register allocation (count and pointers swap registers)
 func_800301C4,src/main/tu_2F750,1,register allocation (count and pointer swap registers)
-func_80030740,src/main/tu_2F750,1,"matches; kept asm until the atlas names it _._12Unk_80002C58"
-_._12Unk_80003AD8,src/main/tu_3C030,1,"matches; the seg3 base destructor func_801471F0 needs its name (_._12Unk_8012CF40)"
 func_80036108,src/main/tu_318E0,2,"pal only: the ROM places its 1.0f literal after the vtable in .rodata (us matches)"
 func_80030E88,src/main/tu_318E0,1,"the skeleton call keeps `override` in $s5 where the ROM copies it to $s0"
 func_80031170,src/main/tu_318E0,2,"register allocation and scheduling throughout (0x554 vs 0x574 bytes)"
@@ -73,23 +64,13 @@ atanf,src/main/tu_E2C0,2,one move fewer and other registers in the series; liter
 func_800081A0,src/main/tu_8DA0,2,the inlined archive loop is rotated; the ROM keeps the test at the top (j back)
 func_8004A0E0,src/main/tu_4ACE0,3,draft: key switches written as a mapping; loops not laid out as the ROM (test at the top)
 func_8004A490,src/main/tu_4B090,1,register allocation: the ROM holds the parser and buffer addresses in s-registers
-func_8004B9E4,src/main/tu_4C370,1,matches as the destructor _._12Unk_8004BA10; needs that rename (a destructor takes no asm label)
-func_8004B720,src/main/tu_4C060,1,matches as the destructor _._12Unk_8004B74C; needs that rename
-func_8004C720,src/main/tu_4D0D0,1,matches as the destructor _._12Unk_8004C74C; needs that rename
 func_80029FD4,src/main/tu_2A930,1,"window branch: width term in $f0/$f2 swapped"
 func_80037840,src/main/tu_38440,2,"world matrix indexed through a pointer (node + 0x50) where the ROM indexes node + i*16 + j*8; parent test laid out the other way"
 func_800379A0,src/main/tu_38440,2,"same shapes as func_80037840; 3 instructions short"
 func_80037CCC,src/main/tu_38440,2,"the parentless arm is laid out last in the ROM (bnez + j)"
 func_80037E54,src/main/tu_38440,1,"code matches; its """" literal (D_80003130) leads the .rodata, before func_80037840's"
-func_80037F44,src/main/tu_38440,1,"code matches as _._12Unk_80003140 (rename pending)"
-func_80037F8C,src/main/tu_38440,1,"code matches; stores _vt.12Unk_80003140 (D_80003140, rename pending)"
 func_80040DDC,src/main/tu_41770,1,"tail store and index shift swap at the join after the wrap test"
 func_80042BB8,src/main/tu_43650,1,"n = 0 scheduled after the usedBuckets load (two instructions swap)"
-func_8004D5B8,src/main/tu_4DF80,1,"code matches as _._12Unk_8004D5DC (rename pending)"
-func_8004D77C,src/main/tu_4DF80,1,"code matches as _._12Unk_8004D7A0 (rename pending)"
-func_8004DA68,src/main/tu_4E3C0,1,"code matches; calls _._12Unk_8004D7A0 (func_8004D77C, rename pending)"
-func_8004DB18,src/main/tu_4E3C0,1,"code matches as _._12Unk_8004DB44 (rename pending)"
-func_8004DD74,src/main/tu_4E790,1,"code matches as _._12Unk_8004DDA0 (rename pending)"
 func_8004C770,src/main/tu_4D370,3,"draft: the voice array delete (cookie) written by hand"
 func_8004C8B8,src/main/tu_4D370,2,"voice search loops shaped differently (3 instructions short)"
 func_8004CAA4,src/main/tu_4D370,2,"D_80128FD8 used as a GolWorldEntity; one instruction short"
@@ -100,9 +81,10 @@ func_8004D0B8,src/main/tu_4D370,2,"loop keeps separate index and offset counters
 func_8004D11C,src/main/tu_4D370,2,"the data/group test is a flag variable in the ROM"
 func_8004D1C0,src/main/tu_4D370,2,"Unk_80000830::vfunc11 (W6) is declared without the listener argument"
 func_8004D24C,src/main/tu_4D370,3,"draft: the voice array new (cookie) written by hand"
-func_8004D324,src/main/tu_4D370,1,"code matches as _._12Unk_8004D350 (rename pending)"
 func_80038DB0,src/main/tu_39890,1,"code matches; the TU emits the vtable only once all 27 slots are C++"
 func_80038E10,src/main/tu_39890,1,"code matches; the TU emits the vtable only once all 27 slots are C++"
 func_8003922C,src/main/tu_39890,1,"code matches; the TU emits the vtable only once all 27 slots are C++"
 func_80039164,src/main/tu_39890,1,"code matches; the TU emits the vtable only once all 27 slots are C++"
 func_80039420,src/main/tu_39890,1,"code matches; it is the key function, so defining it emits the vtable (still a stub)"
+_._12Unk_80003140,src/main/tu_38440,1,"code matches; compiled, it becomes the key function and the vtable (INCLUDE_RODATA) is emitted twice: needs the TU's emission order"
+__12Unk_80003140,src/main/tu_38440,1,code matches; parked with the destructor

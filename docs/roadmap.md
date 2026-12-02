@@ -253,7 +253,7 @@ Open from phase 6:
     `Unk_8002BD80`'s constructor label; `Unk_80016840` is probably `GolDisplaySurface`
   - [ ] `HeapPool::alloc`/`bind` (`tu_4B7D0`): paperboy-n64's C matches now that `__assert` has a
     row (then `D_80005410` literal + `RODATA_JUNK`, `obj_fit --apply`)
-  - [ ] `GolNameTable::init` (`func_80024DD4`'s draft) and other inline placeholder methods need
+  - [ ] `GolNameTable::init` (`init__12GolNameTableUl`'s draft) and other inline placeholder methods need
     real names before they can be emitted (an asm-labelled inline is never emitted)
   - [ ] Names proposed, not applied: `func_80046E40` (controller thread entry), `func_800473B8`
     (sets the per-read callback), `func_8004A00C` (a static qsort comparator)

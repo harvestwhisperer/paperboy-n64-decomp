@@ -462,16 +462,9 @@ void TiledSurface::vfunc7() {
     func_8001AE54();
 }
 
-#ifdef NON_MATCHING
-TiledSurface::~TiledSurface() {  // differs: none; its atlas row is still func_8001AEC0
+TiledSurface::~TiledSurface() {
     TiledSurface::vfunc7();
 }
-#else
-INCLUDE_ASM("src/main/tu_1AA60", func_8001AEC0);
-// The compiler's names for the destructor and the vtable (D_800015D0) until the atlas has them.
-asm(".globl _._12TiledSurface\n.set _._12TiledSurface, func_8001AEC0\n"
-    ".set D_800015D0, _vt.12TiledSurface");
-#endif
 
 TiledSurface::TiledSurface() {
     func_8001AE54();

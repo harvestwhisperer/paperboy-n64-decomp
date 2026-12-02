@@ -26,8 +26,6 @@ void func_8004C530(void* obj);
 void func_8004C618(void* obj);
 void func_8004C67C(void* obj);
 void func_8004C714(void* obj);
-void func_8004C720(void* obj, s32 flags);
-void* func_8004C74C(void* obj);
 
 #ifdef __cplusplus
 }

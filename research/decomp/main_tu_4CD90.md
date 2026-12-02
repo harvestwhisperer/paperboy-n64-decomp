@@ -23,11 +23,11 @@
 | `func_8004C2A0` | allocate names and flags | `tu_4D0D0` | matching | |
 | `func_8004C2E0` | unload (flags, bank) | `tu_4D0D0` | matching | |
 | `func_8004C360` | load bank and names | `tu_4D0D0` | matching | |
-| `func_8004C48C` | destructor (empty) | `tu_4D0D0` | NON_MATCHING tier 1: matches, waits for its mangled name | `_._12Unk_8004C4B0` |
-| `func_8004C4B0` | constructor | `tu_4D0D0` | matching | (`__12Unk_8004C4B0`) |
+| `_._12Unk_8004C4B0` | destructor (empty) | `tu_4D0D0` | NON_MATCHING tier 1: matches, waits for its mangled name | `_._12Unk_8004C4B0` |
+| `__12Unk_8004C4B0` | constructor | `tu_4D0D0` | matching | (`__12Unk_8004C4B0`) |
 
 ## Reported to the coordinator
-- Renames (`auto`): `func_8004C48C _._12Unk_8004C4B0`, `func_8004C4B0 __12Unk_8004C4B0`.
+- Renames (`auto`): `_._12Unk_8004C4B0 _._12Unk_8004C4B0`, `__12Unk_8004C4B0 __12Unk_8004C4B0`.
 - `GolStream::setCurrentDir` is defined inline here too (and in `tu_4E9C0`, `tu_4EE50` drafts):
   drop these copies once `gol_stream.h` has the inline body (W1's item).
 - `tu_DD50.h` (new): `func_8000D2C0`/`func_8000D2FC`/`func_8000D374`/`func_8000D5CC`/

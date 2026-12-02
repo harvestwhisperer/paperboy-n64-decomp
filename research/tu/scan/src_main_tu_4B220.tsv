@@ -2,4 +2,4 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8004A620	func_8004A620	48					0	0		start
 8004A650	func_8004A650	44	1	1	-	-	0	0		open
 8004A67C	func_8004A67C	48	0	0	-	-	0	0		no
-8004A6AC	func_8004A6AC		0	0	-	-	0	0		no
+8004A6AC	__12Unk_8004A6AC		0	0	-	-	0	0		no

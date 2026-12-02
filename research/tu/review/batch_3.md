@@ -9,7 +9,7 @@ Addresses are us vram unless marked "rom".
   getters and setters, often identical to code in many other TUs) come after the object's other
   code. Some of them are called only by the object's first functions: tu_94AA0 (`func_800CDE10` is
   called only by the first function `func_800CC6C0`), tu_8FDA0 (`func_800C868C`..`func_800C87AC` are
-  called only by `func_800C79C0`), and tu_4C060 (`func_8004B9CC`..`func_8004BA10` are called by
+  called only by `func_800C79C0`), and tu_4C060 (`func_8004B9CC`..`__12Unk_8004BA10` are called by
   `func_8004B460` and `func_8004B69C`). So a run like this closes an object and never opens one, and
   it ties the object's start to its end.
 - **A singleton's Destroy/Get pair ends its object.** Many objects end with
@@ -126,22 +126,22 @@ heap stack (`D_80076B00`/`D_80076B40`) and operator new/delete (`__builtin_new`/
 ### src/main/tu_4C060
 Purpose: the sound-system front end. Categories "General", "ui" and "game"; bank data under
 "GAMEDATA". It drives tu_4D370 and tu_4C630. Its singleton is `D_80076D20`
-(`func_8004B9E4`/`func_8004BA10`).
-- Rejected `func_8004B5C0`, `func_8004B700`, `func_8004B720` and `func_8004B770` (`open+`) and
-  `func_8004BA10` (`open`). The trailing helpers `func_8004B9CC`..`func_8004BA10` are called only by
+(`_._12Unk_8004BA10`/`__12Unk_8004BA10`).
+- Rejected `func_8004B5C0`, `func_8004B700`, `_._12Unk_8004B74C` and `func_8004B770` (`open+`) and
+  `__12Unk_8004BA10` (`open`). The trailing helpers `func_8004B9CC`..`__12Unk_8004BA10` are called only by
   `func_8004B460` and `func_8004B69C` at the start (evidence kind b), so start and end are one object.
 
 ### src/main/tu_4CD90
 Purpose: an audio bank-file object. It loads `GAMEDATA\AUDIO\AUDION64` files through tu_D260, and
 its methods are called only by tu_4D0D0's wrappers, one caller each.
-- Rejected `func_8004C2A0`, `func_8004C2E0`, `func_8004C360` and `func_8004C4B0` (`open`). One class,
+- Rejected `func_8004C2A0`, `func_8004C2E0`, `func_8004C360` and `__12Unk_8004C4B0` (`open`). One class,
   no sections. The tu_4D0D0 wrappers pair methods across every candidate (`func_8004C618` →
-  `func_8004C360` + `func_8004C4B0`; `func_8004C67C` → `func_8004C2E0` + `func_8004C48C`).
+  `func_8004C360` + `__12Unk_8004C4B0`; `func_8004C67C` → `func_8004C2E0` + `_._12Unk_8004C4B0`).
 
 ### src/main/tu_4D0D0
 Purpose: a singleton wrapper (`D_80076D40`) over tu_4CD90's bank object.
-- Rejected `func_8004C530`, `func_8004C590` and `func_8004C720` (`open`): every function forwards to
-  tu_4CD90, and `func_8004C720`/`func_8004C74C` are the trailing singleton pair. One object.
+- Rejected `func_8004C530`, `func_8004C590` and `_._12Unk_8004C74C` (`open`): every function forwards to
+  tu_4CD90, and `_._12Unk_8004C74C`/`__12Unk_8004C74C` are the trailing singleton pair. One object.
 
 ### src/main/tu_4D370
 Purpose: the sound player/channel manager singleton (`D_80076D50`) over tu_4C630's voices.

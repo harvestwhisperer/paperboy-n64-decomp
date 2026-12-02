@@ -3,6 +3,6 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80125738	func_80125738	12	0	0	-	-	0	0		no
 80125744	func_80125744	56	0	0	-	-	1	0		no
 8012577C	func_8012577C	116	0	0	shared D_800BD560	-	1	0		no
-801257F0	func_801257F0	60	1	1	shared D_800BD560	-	1	0		ro-no
+801257F0	__12Unk_800BD560	60	1	1	shared D_800BD560	-	1	0		ro-no
 8012582C	func_8012582C	8	0	0	shared D_800BD560	-	0	0		no
-80125834	func_80125834		0	0	shared D_800BD560	-	1	0		no
+80125834	_._12Unk_800BD560		0	0	shared D_800BD560	-	1	0		no
