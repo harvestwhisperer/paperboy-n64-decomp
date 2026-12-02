@@ -5,6 +5,9 @@
 #include "lib/libmus/src/libmus.h"
 #include "types/gol_stream.h"
 #include "types/unk_80003BF8.h"
+#include "types/unk_80003CE8.h"
+#include "types/unk_800041F0.h"
+#include "types/unk_80004090.h"
 
 class Unk_800009F0;
 class Unk_80000680;
@@ -28,24 +31,40 @@ class Unk_80003BF8;
 class Unk_80003E38;
 class Unk_80000830;
 
+// A song: a libmus song binary (`<name>.bin`) of a music group (paperboy-n64 `StructWW`).
 class Unk_80004028 : public Unk_80003BA0 {
   public:
     /* 0x04 */ class Unk_80003EC0* owner;
     /* 0x08 */ Unk_80004028* next;
-    /* 0x0C */ char rest[0x1C];
+    /* 0x0C */ u8* data;
+    /* 0x10 */ u32 size;
+    /* 0x14 */ musHandle handle;
+    /* 0x18 */ s32 flags;  // 1 loaded, 2 playing, 4 looping, 8 paused
+    /* 0x1C */ s32 volume; // 0..0x100
+    /* 0x20 */ s32 pan;    // 0..0x100
+    /* 0x24 */ s32 unk24;
 
     Unk_80004028();
     virtual ~Unk_80004028();
-    virtual void vfunc1() asm("func_8003E788");
+    virtual void vfunc1(s32 loop) asm("func_8003E788");
     virtual void vfunc2() asm("func_8003E73C");
     virtual void vfunc3() asm("func_8003E64C");
     virtual void vfunc4() asm("func_8003E584");
-    virtual void vfunc5() asm("func_8003E578");
-    virtual void vfunc6() asm("func_8003E4C8");
-    virtual void vfunc7() asm("func_8003E440");
+    virtual s32 vfunc5() asm("func_8003E578");
+    virtual void vfunc6(f32 volume) asm("func_8003E4C8");
+    virtual void vfunc7(f32 pan) asm("func_8003E440");
     virtual void vfunc8() asm("func_8003E438");
-    virtual void vfunc9() asm("func_8003E40C");
+    virtual void vfunc9(s32 tempo) asm("func_8003E40C");
+
+    void func_8003E250(const char* name) asm("func_8003E250");
+    void func_8003E830() asm("func_8003E830");
+    Unk_80003EC0* func_8003E940() asm("func_8003E940");
+    s32 func_8003E94C() asm("func_8003E94C");
+    void func_8003E958(Unk_80003EC0*) asm("func_8003E958");
+    void func_8003E960(Unk_80004028*) asm("func_8003E960");
+    Unk_80004028* func_8003E968() asm("func_8003E968");
 };
+SIZE_ASSERT(Unk_80004028, 0x28);
 
 class MusicGroupState {
   public:
@@ -95,30 +114,74 @@ class Unk_80004100_Base {
   public:
     /* 0x00 */ // vtable
 
-    virtual void vfunc1() asm("func_8003EC20");
-    virtual void vfunc2() asm("func_8003EF28");
-    virtual void vfunc3() asm("func_8003F994");
-    virtual void vfunc4() asm("func_8003F988");
-    virtual void vfunc5() asm("func_8003F8D8");
-    virtual void vfunc6() asm("func_8003F814");
-    virtual void vfunc7() asm("func_8003F78C");
-    virtual void vfunc8() asm("func_8003F094");
-    virtual void vfunc9() asm("func_8003F6D0");
-    virtual void vfunc10() asm("func_8003F648");
-    virtual void vfunc11() asm("func_8003F5D4");
-    virtual ~Unk_80004100_Base();
+    virtual void vfunc1(const char* name) = 0;
+    virtual void vfunc2() = 0;
+    virtual s32 vfunc3() = 0;
+    virtual s32 vfunc4() = 0;
+    virtual void vfunc5(s32 effect) = 0;
+    virtual Unk_800041F0* vfunc6(s32 effect) = 0;
+    virtual void vfunc7(Unk_800041F0*) = 0;
+    virtual void vfunc8(s32 effect, Vec3f* pos, f32 minDist, f32 maxDist, f32 volume, f32 pitch) = 0;
+    virtual Unk_80004090* vfunc9(s32 effect) = 0;
+    virtual void vfunc10(Unk_80004090*) = 0;
+    virtual class Unk_80003E38* vfunc11() = 0;
 };
 
-// A node of the music player's second list (unk6C), 0x1B24 bytes (paperboy-n64 `Node2`).
+// A sound bank (`<name>.ptr`/`.bfx`/`.wbk`) with its voices, 0x1B24 bytes (paperboy-n64 `Node2`).
 class Unk_80004100 : public Unk_80004100_Base {
   public:
-    /* 0x04 */ char pad4[4];
-    /* 0x08 */ class Unk_80003E38* owner;
-    /* 0x0C */ Unk_80004100* next;
-    /* 0x10 */ char rest[0x1B14];
+    /* 0x0004 */ s32 numEffects;
+    /* 0x0008 */ class Unk_80003E38* owner;
+    /* 0x000C */ Unk_80004100* next;
+    /* 0x0010 */ Unk_800041F0* voices;  // allocated voices, linked by next
+    /* 0x0014 */ Unk_80004090* sources; // allocated positioned sounds, linked by next
+    /* 0x0018 */ Unk_800041F0 voicePool[48];
+    /* 0x0798 */ Unk_80004090 sourcePool[48];
+    /* 0x1B18 */ u8* ptrBank;
+    /* 0x1B1C */ u8* waveBank;
+    /* 0x1B20 */ u8* fxBank;
 
     Unk_80004100();
+    virtual void vfunc1(const char* name) asm("func_8003EC20");
+    virtual void vfunc2() asm("func_8003EF28");
+    virtual s32 vfunc3() asm("func_8003F994");
+    virtual s32 vfunc4() asm("func_8003F988");
+    virtual void vfunc5(s32 effect) asm("func_8003F8D8");
+    virtual Unk_800041F0* vfunc6(s32 effect) asm("func_8003F814");
+    virtual void vfunc7(Unk_800041F0*) asm("func_8003F78C");
+    virtual void vfunc8(s32 effect, Vec3f* pos, f32 minDist, f32 maxDist, f32 volume, f32 pitch) asm("func_8003F094");
+    virtual Unk_80004090* vfunc9(s32 effect) asm("func_8003F6D0");
+    virtual void vfunc10(Unk_80004090*) asm("func_8003F648");
+    virtual class Unk_80003E38* vfunc11() asm("func_8003F5D4");
     virtual ~Unk_80004100();
+
+    void func_8003F1EC() asm("func_8003F1EC");
+    void func_8003F388(Unk_8003C700* listeners) asm("func_8003F388");
+    void func_8003F4AC() asm("func_8003F4AC");
+    void func_8003F5E0() asm("func_8003F5E0");
+    void func_8003F9A0() asm("func_8003F9A0");
+    u8* func_8003FB2C() asm("func_8003FB2C");
+    u8* func_8003FB38() asm("func_8003FB38");
+    class Unk_80003E38* func_8003FB44() asm("func_8003FB44");
+    void func_8003FB50(class Unk_80003E38*) asm("func_8003FB50");
+    void func_8003FB58(Unk_80004100*) asm("func_8003FB58");
+    Unk_80004100* func_8003FB60() asm("func_8003FB60");
+};
+SIZE_ASSERT(Unk_80004100, 0x1B24);
+
+// Eight empty virtuals; no constructor stores the vtable (tu_3DE00).
+class Unk_80003D40 {
+  public:
+    /* 0x00 */ // vtable
+
+    virtual void vfunc1() asm("func_8003D238");
+    virtual void vfunc2() asm("func_8003D230");
+    virtual s32 vfunc3() asm("func_8003D228");
+    virtual void vfunc4() asm("func_8003D220");
+    virtual void vfunc5() asm("func_8003D218");
+    virtual void vfunc6() asm("func_8003D210");
+    virtual void vfunc7() asm("func_8003D208");
+    virtual s32 vfunc8() asm("func_8003D200");
 };
 
 class Unk_80003E38 : public Unk_80003BF8 {

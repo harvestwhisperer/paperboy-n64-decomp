@@ -14,3 +14,9 @@ func_8003DAB8,src/main/tu_3DE40,1,the node argument is copied to $a2 before the 
 func_80007660,src/main/tu_7FE0,2,register allocation of the running total (a1/s1) and one instruction more
 func_800078DC,src/main/tu_7FE0,1,the code matches; the ROM has 8 bytes of linker padding after its jump table (TU boundary before func_80007A60)
 func_8003D99C,src/main/tu_3DE40,1,the node argument is copied to $a2 before the first test instead of after the head load
+func_8003CA40,src/main/tu_3D640,2,the zero constant lives in one callee-saved register; the ROM reloads it after the pan
+func_8003CC08,src/main/tu_3D640,2,one more callee-saved register; same zero-constant reuse as func_8003CA40
+func_8003CF70,src/main/tu_3D640,1,maxVol/sumVol/sumPan initialised from the zero in another order
+func_8003FE8C,src/main/tu_40790,1,the stack argument is stored before the effect number is loaded into $a0
+func_8003FFF0,src/main/tu_40790,1,matches; waits for the atlas to name it _._12Unk_800041F0 (and the vtable _vt.12Unk_800041F0)
+func_80040040,src/main/tu_40790,1,matches; stores _vt.12Unk_800041F0, which the atlas still calls D_800041F0

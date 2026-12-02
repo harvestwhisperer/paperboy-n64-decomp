@@ -151,7 +151,7 @@ void func_8003D778() {
 void Unk_80003E38::vfunc13() {
     Unk_80004100* node = this->unk6C;
     while (node != NULL) {
-        func_8003F388(node, this->unk8);
+        node->func_8003F388(this->unk8);
         node = node->next;
     }
 }
@@ -165,7 +165,7 @@ void Unk_80003E38::vfunc4() {
     }
     Unk_80004100* n2 = this->unk6C;
     while (n2 != NULL) {
-        func_8003F5E0(n2);
+        n2->func_8003F5E0();
         n2 = n2->next;
     }
 }
@@ -179,7 +179,7 @@ void Unk_80003E38::vfunc3() {
     }
     Unk_80004100* n2 = this->unk6C;
     while (n2 != NULL) {
-        func_8003F4AC(n2);
+        n2->func_8003F4AC();
         n2 = n2->next;
     }
 }

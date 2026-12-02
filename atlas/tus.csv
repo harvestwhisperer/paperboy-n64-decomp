@@ -879,3 +879,7 @@ pad/seg2_801295E4,pad,,,split,linker padding after tu_88330's .bss
 pad/seg2_800B1B3C,pad,,,split,linker padding after tu_88330's .rodata
 pad/main_80003B9C,pad,,,split,linker padding after tu_3D300's .rodata
 pad/main_80003C78,pad,,,split,linker padding after tu_3D370's .rodata
+pad/main_80003D88,pad,,,split,linker padding after tu_3DE00's .rodata
+pad/main_80003D38,pad,,,split,linker padding after tu_3D640's .rodata
+pad/main_8000424C,pad,,,split,linker padding after tu_40790's .rodata
+pad/main_800040DC,pad,,,split,linker padding after tu_3F580's .rodata

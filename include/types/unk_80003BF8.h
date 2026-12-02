@@ -110,15 +110,15 @@ class Unk_80003BA0 {
     /* 0x00 */ // vtable
 
     virtual ~Unk_80003BA0() {}
-    virtual void vfunc1() = 0;
+    virtual void vfunc1(s32 loop) = 0;
     virtual void vfunc2() = 0;
     virtual void vfunc3() = 0;
     virtual void vfunc4() = 0;
-    virtual void vfunc5() = 0;
-    virtual void vfunc6() = 0;
-    virtual void vfunc7() = 0;
+    virtual s32 vfunc5() = 0;
+    virtual void vfunc6(f32 volume) = 0;
+    virtual void vfunc7(f32 pan) = 0;
     virtual void vfunc8() = 0;
-    virtual void vfunc9() = 0;
+    virtual void vfunc9(s32 tempo) = 0;
 };
 
 #endif

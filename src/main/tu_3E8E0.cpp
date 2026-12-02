@@ -76,7 +76,7 @@ inline Unk_80004028* Unk_80003EC0::vfunc4(s32 arg) {
     node->owner = this;
     node->next = this->unk14;
     this->unk14 = node;
-    func_8003E250(node, this->unk10 + arg * 8);
+    node->func_8003E250((const char*)(this->unk10 + arg * 8));
     return node;
 }
 
@@ -96,7 +96,7 @@ inline void Unk_80003EC0::vfunc5(Unk_80004028* arg) {
                 } else {
                     prev->next = cur->next;
                 }
-                func_8003E830(cur);
+                cur->func_8003E830();
                 delete cur;
                 return;
             }
