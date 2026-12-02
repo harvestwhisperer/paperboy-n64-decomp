@@ -1,0 +1,30 @@
+# src/main/tu_43DD0 — GolStream, the buffered file stream
+
+## Summary
+- Purpose: `GolStream` (Lego Racers name, tentative), the abstract buffered stream: open by
+  name (archives first through `GolFileSource`, then up to four search paths, else the raw
+  open of the subclass), random reads (`readAt`, chunked by 0x1000), line reads, buffered
+  writes, flush. Static state: the archive list, search paths, the current directory and the
+  path buffer that `buildPath` fills (upper-cased, '\\' separators, "X:" or "\\\\" absolute).
+- Strings: the 18 I/O error messages ("Not a error" … "Invalid character encoutered", the
+  typo is the game's), "" (assert), "\\".
+- Data owned: `.rodata` the error strings (0x80004690–0x800047EF: their only users are this TU's
+  error table, so the TU's `.rodata` starts there, not at `D_800047F0`), "", "\\",
+  `_vt.9GolStream`; `.data` `D_80076390` (error table, 18 strings and 8 NULLs), archive array
+  and count, search path count, `D_80076404` (current directory, 0x100), `D_80076504` (heap
+  id, -1), `D_80076508` (path buffer, 0x100), `D_80076608` (search paths), padding
+  (`pad/main_80076618`). The TU is all C, so the C defines them.
+- Types: `GolStream`, `RomFile` in `include/types/gol_stream.h`.
+- Versions: identical.
+
+## Functions (ROM order)
+All 40 match: `findFile`, `open`, `close`, `readAt`, `read` (line), `buildPath`, `writeAt`,
+`writeLine`, `flush`, `setBuffer`, `setSectorSize`, `sync`, `rawWrite`, `resetAllBuffers`,
+`addSearchPath`, `clearSearchPaths`, `isAbsolutePath`, `toUpperCase`, `errorMessage`, then
+the inline bodies emitted after the vtable in reverse order: `locateInArchives`, `reset`,
+`init`, destructor, constructor, `setCurrentDir` … `resetBufferRange`.
+
+## Notes
+- The cut between `tu_43650` and this TU's `.rodata` moved from 0x800047F0 to 0x80004690
+  (atlas row `D_80004690`), and the string at 0x80004870 went to `tu_455F0` (see there).
+- `D_80076494` (a label inside the current-directory buffer) was absorbed into `D_80076404`.
