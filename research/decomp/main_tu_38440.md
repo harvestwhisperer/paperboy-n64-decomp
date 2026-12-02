@@ -33,8 +33,8 @@
 | `func_80037E3C` | `vfunc7`: node by index | vtable | matching | |
 | `func_80037E54` | `vfunc4`: allocate the nodes | vtable | NON_MATCHING tier 1 (literal order) | |
 | `func_80037F04` | `vfunc3`: free the nodes, then the base's `vfunc3` | vtable | matching | |
-| `_._12Unk_80003140` | destructor | vtable | NON_MATCHING tier 1 (rename pending) | `_._12Unk_80003140` |
-| `__12Unk_80003140` | constructor | `tu_39890`, `tu_3C030` | NON_MATCHING tier 1 (vtable rename pending) | `__12Unk_80003140` |
+| `_._12Unk_80003140` | destructor (the key function) | vtable | matching (`#pragma interface` in the header keeps the vtable an `INCLUDE_RODATA`) | |
+| `__12Unk_80003140` | constructor | `tu_39890`, `tu_3C030` | matching | |
 | `func_80037FC4` | the node array | | matching | |
 
 ## Open questions

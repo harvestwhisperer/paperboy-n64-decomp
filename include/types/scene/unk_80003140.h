@@ -1,5 +1,8 @@
 #ifndef SCENE_UNK_80003140_H
 #define SCENE_UNK_80003140_H
+// The vtable is an INCLUDE_RODATA in tu_38440 (its literals and vtable order is open): this keeps
+// the compiler from emitting it where the destructor, the key function, is defined.
+#pragma interface
 
 #include "common.h"
 #include <PR/mbi.h>

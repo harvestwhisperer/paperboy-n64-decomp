@@ -148,9 +148,7 @@ void Unk_80003140::vfunc10(Mat4f* root) {  // differs: the parentless arm is lai
 INCLUDE_ASM("src/main/tu_38440", func_80037CCC);
 #endif
 
-#ifndef NON_MATCHING  // the drafts of the constructor/destructor below emit the vtable
 INCLUDE_RODATA("src/main/tu_38440", _vt.12Unk_80003140);
-#endif
 
 // Sets the root from a 4x3 matrix (identity when NULL) and updates every node.
 void Unk_80003140::vfunc9(f32* root) {
@@ -215,8 +213,6 @@ void Unk_80003140::vfunc3() {
     this->Unk_800BD420::vfunc3();
 }
 
-#ifdef NON_MATCHING
-// differs: compiled, the destructor is the key function and the vtable is emitted after it
 Unk_80003140::~Unk_80003140() {
     this->vfunc3();
 }
@@ -224,11 +220,6 @@ Unk_80003140::~Unk_80003140() {
 Unk_80003140::Unk_80003140() {
     this->nodes = NULL;
 }
-#else
-INCLUDE_ASM("src/main/tu_38440", _._12Unk_80003140);
-
-INCLUDE_ASM("src/main/tu_38440", __12Unk_80003140);
-#endif
 
 GolTransform* Unk_80003140::func_80037FC4() {
     return this->nodes;
