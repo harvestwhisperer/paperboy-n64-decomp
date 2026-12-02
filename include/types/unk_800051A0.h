@@ -29,15 +29,9 @@ struct Unk_800051A0 : public Unk_800048D0 {
         return this->unkC;
     }
 
-    Unk_800051A0() {
-        unkC = NULL;
-        port = 0;
-        memset(&pfs, 0, sizeof(pfs));
-    }
-
-    virtual ~Unk_800051A0() {
-        this->func_80049B50();
-    }
+    // Defined inline in tu_4A000.cpp: other TUs call them out of line.
+    Unk_800051A0();
+    virtual ~Unk_800051A0();
 
     void func_80049CC4(Unk_800051A0_Sub* arg0, s32 mode, s32 hasInit) asm("func_80049CC4");
 

@@ -1,16 +1,9 @@
 #include "common.h"
 #include "types/unk_800050C0.h"
 
-// The key function: while the constructor is a draft, the vtables stay asm and so does this
-// (it matches).
-#ifdef NON_MATCHING
 Unk_800050E8* Unk_800050C0::func_80049150(s32 port) {
     return &this->paks[port];
 }
-#else
-INCLUDE_ASM("src/main/tu_49D50", func_80049150);
-INCLUDE_RODATA("src/main/tu_49D50", _vt.12Unk_800050C0);
-#endif
 
 s32 Unk_800050C0::func_80049168() {
     return 4;
@@ -52,16 +45,12 @@ Unk_800050C0::~Unk_800050C0() {
     this->func_80049170();
 }
 
-#ifdef NON_MATCHING
-Unk_800050C0::Unk_800050C0() {  // differs: Unk_800051A0's constructor is inlined (in-class in its header); the ROM calls it
+Unk_800050C0::Unk_800050C0() {
     this->system = NULL;
     this->plugged = 0;
     this->companyCode = 0;
     this->gameCode = 0;
 }
-#else
-INCLUDE_ASM("src/main/tu_49D50", __12Unk_800050C0);
-#endif
 
 s32 Unk_800050C0::func_800493B0() {
     return this->gameCode;
@@ -79,9 +68,3 @@ s32 Unk_800050C0::func_800493D4() {
     return this->system != NULL;
 }
 
-#ifndef NON_MATCHING
-// Unk_800050E8's local vtable and destructor, which the compiler makes with the constructor.
-INCLUDE_RODATA("src/main/tu_49D50", _vt.12Unk_800050E8);
-
-INCLUDE_ASM("src/main/tu_49D50", _._12Unk_800050E8);
-#endif

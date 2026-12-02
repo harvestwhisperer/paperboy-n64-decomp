@@ -220,6 +220,7 @@ segments:
       - [0x5C20, .rodata, src/main/tu_49A80]
       - [0x5CB8, rodatabin, pad/main_800050B8]
       - [0x5CC0, .rodata, src/main/tu_49D50]
+      - [0x5D38, rodatabin, pad/main_80005138]
       - [0x5D40, .rodata, src/main/tu_4A000]
       - [0x5EDC, rodatabin, pad/main_800052DC]
       - [0x5EE0, .rodata, src/main/tu_4A9C0]

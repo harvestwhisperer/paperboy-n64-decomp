@@ -584,6 +584,7 @@ _vt.12Unk_80005020,rodata,,80005020,80005020,,src/main/tu_49A80,,auto,
 D_800050B8,rodata,,800050B8,800050B8,,pad/main_800050B8,,auto,linker padding after tu_49A80's .rodata
 _vt.12Unk_800050C0,rodata,,800050C0,800050C0,,src/main/tu_49D50,,auto,
 _vt.12Unk_800050E8,rodata,,800050E8,800050E8,,src/main/tu_49D50,,auto,
+D_80005138,rodata,,80005138,80005138,,pad/main_80005138,,auto,linker padding after tu_49D50's .rodata
 jtbl_80005140,rodata,,80005140,80005140,,src/main/tu_4A000,,auto,
 jtbl_80005170,rodata,,80005170,80005170,,src/main/tu_4A000,,auto,
 _vt.12Unk_800051A0,rodata,,800051A0,800051A0,,src/main/tu_4A000,,auto,

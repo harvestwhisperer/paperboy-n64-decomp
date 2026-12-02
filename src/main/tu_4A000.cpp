@@ -2,6 +2,16 @@
 #include "types/unk_800051A0.h"
 #include "src/main/tu_7FE0.h"
 
+inline Unk_800051A0::Unk_800051A0() {
+    unkC = NULL;
+    port = 0;
+    memset(&pfs, 0, sizeof(pfs));
+}
+
+inline Unk_800051A0::~Unk_800051A0() {
+    this->func_80049B50();
+}
+
 s32 Unk_800051A0::vfunc5(const char* name) {
     u8 pad[24];
     FileInfo info;
