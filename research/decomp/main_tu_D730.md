@@ -44,8 +44,13 @@
 - The draw state behind `unk70` is an `Unk_800025D0` (a `GolCommonDrawState`): `+0x1C` is its
   render device (vtable at 0x12C), `+0x20` its scheduler; `GolApp::unk70` is typed
   `Unk_8000C780*`, so the code casts.
-- The global constructor/destructor come first in `.text`; GCC emits them after a TU's
-  ordinary functions and before its deferred inline bodies. `tu_D2C0` ends with an inline body
-  (`func_8000CB14`), so they are most likely a TU of their own, `Unk_80003278 D_80079460;`
-  alone (ROM 0xD730-0xD79C, `.bss` 0x80079460), with a cut at 0xD79C (pal 0xD7AC). They stay
-  asm until then (pass 2: reported).
+- The global constructor/destructor come first in `.text`. Pass 2 read them as a TU of their own
+  (`Unk_80003278 D_80079460;` alone, ROM 0xD730-0xD79C). Pass 3: no cut. 0xD79C is not
+  16-aligned, and every object here starts on 16 bytes (each object's `.ctors` entry is
+  padded to 16 bytes with junk too, `link/main_ctors`). The likelier reading: one TU whose
+  methods are all deferred (in-class or `inline`): the static init comes first, then the
+  bodies in reverse order of definition (ctor, dtor, vfunc2, vfunc10, vfunc3, vfunc6, vfunc7,
+  vfunc4, vfunc5, `func_8000CDD8`, vfunc9, vfunc11..14, close to declaration order), then the
+  local copy of `Unk_80000BF8`'s destructor. Writing it so needs the methods' real names (an
+  inline method with an asm label is never emitted) or a `#pragma interface` header of its
+  own; and the static pair still comes out destructor-first (`main_tu_8260.md`), so it stays asm.
