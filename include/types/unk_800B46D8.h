@@ -83,8 +83,8 @@ class Unk_800B46D8 : public Unk_800B48A8 {
     void func_800CA72C(const char* name, void* p) asm("func_800CA72C");
     void func_800CA83C(const char* name, Unk_800BD150* materials) asm("func_800CA83C");
     s32 func_800CA94C(const char* name) asm("func_800CA94C");
-    void func_800CA9D4(Unk_800C87D8* obj, Unk_800C79C0* desc, s32 variant, s32 part) asm("func_800CA9D4");
-    Unk_800C87D8* func_800CAA20(Unk_800C79C0* desc, s32 variant, s32 part, s32 parts, s32 unk14) asm("func_800CAA20");
+    void func_800CA9D4(Unk_800C87D8* obj, Unk_800C79C0* desc, u8 variant, u8 part) asm("func_800CA9D4");
+    Unk_800C87D8* func_800CAA20(Unk_800C79C0* desc, u8 variant, u8 part, s32 parts, s32 binary) asm("func_800CAA20");
     void func_800CAAAC(u32 color) asm("func_800CAAAC");
     void* func_800CAB50(s32 i) asm("func_800CAB50");
     GolRenderDevice* func_800CAB64() asm("func_800CAB64");

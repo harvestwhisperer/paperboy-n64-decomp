@@ -1,13 +1,23 @@
 #include "common.h"
+#include "types/unk_800BC4E0.h"
 
-INCLUDE_ASM("src/seg2/tu_DE8C0", func_801164E0);
+void Unk_800BC4E0::vfunc2() {
+    Unk_800BC418::vfunc2();
+}
 
-INCLUDE_ASM("src/seg2/tu_DE8C0", func_801164FC);
+s32 Unk_800BC4E0::vfunc6(Unk_800C79C0* desc, u8 variant, s32 binary) {
+    return Unk_800BC418::vfunc6(desc, variant, binary);
+}
 
-INCLUDE_RODATA("src/seg2/tu_DE8C0", D_800BC4E0);
+Unk_800BC4E0::~Unk_800BC4E0() {
+}
 
-INCLUDE_ASM("src/seg2/tu_DE8C0", func_80116518);
+Unk_800BC4E0::Unk_800BC4E0() {
+}
 
-INCLUDE_ASM("src/seg2/tu_DE8C0", func_8011653C);
+s32 Unk_800BC4E0::vfunc12() {
+    return 1;
+}
 
-INCLUDE_ASM("src/seg2/tu_DE8C0", func_80116570);
+// The destructor's atlas name until the atlas has the compiler's.
+asm(".globl func_80116518\n.set func_80116518, _._12Unk_800BC4E0");
