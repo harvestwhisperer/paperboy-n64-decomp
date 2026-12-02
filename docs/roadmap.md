@@ -260,8 +260,10 @@ Open from phase 6:
   - [x] Leftover paperboy-n64 nicknames: `otter.h`/`marsupial.h` → `unk_800051A0.h`/
     `unk_80003978.h`, `DingoFrustumResult`/`BunyipTrack` → `GolWorldEntity_FrustumResult`/
     `GolTexture_Track`, eleven animal include guards, `otter` parameters → `pakFile`
-  - [ ] Check the Lego Racers names against a lego-racers checkout newer than 2025-01-05
-    (`research/pn64/README.md`)
+  - [x] Lego Racers N64 decomp checked (all three branches): it has none of the `Gol*`/`Gdb*`/
+    `Cmb*` names (`research/pn64/README.md`)
+  - [ ] Check those names against the Lego Racers PC executable paperboy-n64 used (not on this
+    machine)
   - [ ] `osWritebackDCache`/`osInvalDCache` implicitly declared in `tu_2C6A0`/`tu_49630`: include
     libultra's header in `extern "C"` (`include/ultra_gu.h` pattern)
   - [ ] Tools: `gen_c --check` doesn't know implicit destructors; lint `EXTERN_FUNC` misfires on

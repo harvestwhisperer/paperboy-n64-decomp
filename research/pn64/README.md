@@ -5,13 +5,16 @@ functions written in matching C++ (`src/`), 84 classes in its headers (`include/
 from Lego Racers (its commit 4d56b24, "Adopt Racers class names and file paths") and from
 behaviour. Phase 7 ports that code into this project's TUs.
 
-Where the Lego Racers names (`Gol*`, `Gdb*`, `Cmb*`) come from: the Lego Racers N64 decomp
+Where the Lego Racers names (`Gol*`, `Gdb*`, `Cmb*`) come from: not the Lego Racers N64 decomp
 ([lego-racers](https://github.com/marijnvdwerf/lego-racers), the same author as paperboy-n64's
-4d56b24). The local checkout (newest commit 2025-01-05, every branch) predates 4d56b24
-(2026-09-27) and has none of these names, so they are not checked here yet; they stay
-`tentative` until a newer lego-racers shows them. The shared engine itself is evidenced: both
-ROMs load `.GDB` files (Paperboy `ETEXT.GDB`, `IPAPER.GDB`; Lego Racers `TEXT01.GDB`,
-`GOLD.GDB`), the format family of the `Gdb*` classes.
+4d56b24). None of its branches has them (fetched 2026-12-02: `main` 2025-01-05, `clean/names`
+2025-02-23, `splat` 2022-12-05; its classes are descriptive, `FolderNode`, `RenderClass`).
+paperboy-n64 cross-checked against a Windows build of the same engine ("the PC exe", MSVC6, in
+Ghidra: `tools/jabiru_sim.py`, `.claude/skills/n64-cpp-emission/references/emission-model.md`),
+so the names most likely come from the Lego Racers PC executable; no copy of it was at
+hand, so they stay `tentative`. The shared engine itself is evidenced: both N64 ROMs load
+`.GDB` files (Paperboy `ETEXT.GDB`, `IPAPER.GDB`; Lego Racers `TEXT01.GDB`, `GOLD.GDB`), the
+format family of the `Gdb*` classes.
 
 - `class_map.py` → `classes.tsv`: each paperboy-n64 class, its vtable/ctor/dtor (us), the TU
   holding its methods here, and its name here. Lego Racers and behaviour names stay (status
