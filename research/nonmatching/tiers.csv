@@ -90,3 +90,5 @@ _._12Unk_80003140,src/main/tu_38440,1,"code matches; compiled, it becomes the ke
 __12Unk_80003140,src/main/tu_38440,1,code matches; parked with the destructor
 func_800C79C0,src/seg2/tu_8FDA0,1,saved registers assigned in another order (s0-s4 permuted)
 func_800C8270,src/seg2/tu_8FDA0,2,the two scaling tails are cross-jumped into one (ROM keeps both; factor in f2 vs f4)
+func_801136E0,src/seg2/tu_DB7E0,1,world pointer and &rel kept in a0/a1 (register copies)
+func_801137C0,src/seg2/tu_DB7E0,1,rel.y/rel.z read through a register copy of &rel

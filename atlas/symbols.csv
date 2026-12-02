@@ -5161,11 +5161,12 @@ D_800BBA64,rodata,,800BBA64,800BBB64,,src/seg2/tu_D9920,,auto,
 D_800BBA68,rodata,,800BBA68,800BBB68,,src/seg2/tu_D9920,,auto,
 D_800BBA6C,rodata,,800BBA6C,800BBB6C,,src/seg2/tu_D9920,,auto,
 D_800BBA70,rodata,,800BBA70,800BBB70,,src/seg2/tu_D9920,,auto,
-D_800BBA80,rodata,,800BBA80,800BBB80,,src/seg2/tu_DB5B0,,auto,
-D_800BBA84,rodata,,800BBA84,800BBB84,,src/seg2/tu_DB5B0,,auto,
-D_800BBA88,rodata,,800BBA88,800BBB88,,src/seg2/tu_DB5B0,,auto,
+D_800BBA80,rodata,,800BBA80,800BBB80,,src/seg2/tu_DB5B0,literal,auto,
+D_800BBA84,rodata,,800BBA84,800BBB84,,src/seg2/tu_DB5B0,literal,auto,
+D_800BBA88,rodata,,800BBA88,800BBB88,,src/seg2/tu_DB5B0,literal,auto,
 D_800BBA8C,rodata,,800BBA8C,800BBB8C,,pad/seg2_800BBA8C,,auto,linker padding after tu_DB5B0's .rodata
-D_800BBA90,rodata,,800BBA90,800BBB90,,src/seg2/tu_DB7E0,,auto,
+D_800BBA90,rodata,,800BBA90,800BBB90,,src/seg2/tu_DB7E0,literal,auto,
+D_800BBA94,rodata,,800BBA94,800BBB94,,pad/seg2_800BBA94,,auto,linker padding after tu_DB7E0's .rodata
 D_800BBAA0,rodata,,800BBAA0,800BBBA0,,src/seg2/tu_DBDA0,global,auto,_vt.12Unk_800BBAA0 (rename pending)
 D_800BBAD0,rodata,,800BBAD0,800BBBD0,,src/seg2/tu_DBE20,,auto,tag-name strings (D_800BBCD4 points to them)
 D_800BBB18,rodata,,800BBB18,800BBC18,,src/seg2/tu_DBE20,,auto,
@@ -7641,8 +7642,8 @@ func_801138F4,func,,801138F4,80113AF4,,src/seg2/tu_DB7E0,,auto,
 func_80113940,func,,80113940,80113B40,,src/seg2/tu_DB7E0,,auto,
 func_80113960,func,,80113960,80113B60,,src/seg2/tu_DB7E0,,auto,
 func_80113968,func,,80113968,80113B68,,src/seg2/tu_DB7E0,,auto,
-func_80113970,func,,80113970,80113B70,,src/seg2/tu_DB7E0,,auto,
-func_80113994,func,,80113994,80113B94,,src/seg2/tu_DB7E0,,auto,
+func_80113970,func,,80113970,80113B70,,src/seg2/tu_DB7E0,,auto,_._12Unk_80113994 (rename pending)
+func_80113994,func,,80113994,80113B94,,src/seg2/tu_DB7E0,,auto,__12Unk_80113994 (rename pending)
 func_801139C0,func,,801139C0,80113BC0,,src/seg2/tu_DBDA0,,auto,
 func_801139C8,func,,801139C8,80113BC8,,src/seg2/tu_DBDA0,,auto,
 func_801139D0,func,,801139D0,80113BD0,,src/seg2/tu_DBDA0,,auto,
