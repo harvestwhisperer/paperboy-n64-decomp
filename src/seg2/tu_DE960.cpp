@@ -46,10 +46,10 @@ s32 Unk_800BC580::vfunc8(Unk_800BC580* other, s32 a2, Vec3f* normal, Vec3f* poin
     if (!func_80116CD8(&box, &otherBox, a2, normal, point, a5)) {
         return 0;
     }
-    if (obj->unk40) {
+    if (obj->bbb != NULL) {
         return vfunc9(other, a2, normal, *point, a5);
     }
-    if (other->obj->unk40) {
+    if (other->obj->bbb != NULL) {
         hit = other->vfunc9(this, a2, normal, *point, a5);
         normal->x = -normal->x;
         normal->y = -normal->y;

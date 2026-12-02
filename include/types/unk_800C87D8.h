@@ -14,7 +14,11 @@ class GolBoundingVolume;
 class GolBoundedEntity;
 class GolWorldEntity;
 class Unk_80001820;
+class Unk_80002C58;
 class Unk_800BD150;
+class Unk_80002BC8;
+class Unk_800034F8;
+class Unk_800BCC90;
 class GolBillboard;
 class Unk_80000FA0;
 class Unk_800316E4;
@@ -50,9 +54,9 @@ struct Unk_800C79C0 {
 class Unk_800C87D8 {
   public:
     /* 0x00 */ s32 flags;
-    /* 0x04 */ void* textures;                 // TDB
-    /* 0x08 */ Unk_800BD150* materials;        // MDB, a material set
-    /* 0x0C */ GolModelBase* model;            // GDB
+    /* 0x04 */ Unk_800034F8* textures;         // TDB, a texture table
+    /* 0x08 */ Unk_80002BC8* materials;        // MDB, a material set
+    /* 0x0C */ Unk_80002C58* model;            // GDB, a model
     /* 0x10 */ GolModelMaterialTable* materialTable;
     /* 0x14 */ GolModelEntity* entity;
     /* 0x18 */ Unk_80001820* animEntity;
@@ -61,11 +65,11 @@ class Unk_800C87D8 {
     /* 0x24 */ Unk_800316E4* unk24;
     /* 0x28 */ GolBoundingVolume* boundingVolume; // BVB
     /* 0x2C */ GolBoundedEntity* bounded;
-    /* 0x30 */ void* unk30;                    // BDB
+    /* 0x30 */ Unk_800BCC90* unk30;            // BDB
     /* 0x34 */ GolBillboard* billboard;
     /* 0x38 */ GolWorldEntity* world;          // the entity of the kind in flags
     /* 0x3C */ void* unk3C;
-    /* 0x40 */ s32 unk40;                      // from the BBB file
+    /* 0x40 */ void* bbb;                      // the BBB file's data (func_800C2730)
     /* 0x44 */ f32 radius;
 
     Unk_800C87D8();
@@ -89,16 +93,16 @@ class Unk_800C87D8 {
     void func_800C86B0(void* p);
     void func_800C86C8(void* p);
     void func_800C86E0(GolBillboard* b);
-    void func_800C86F8(void* p);
+    void func_800C86F8(Unk_800BCC90* p);
     void func_800C8700(Unk_800316E4* e);
     void func_800C871C(Unk_80000FA0* a);
     void func_800C8724(Unk_80025E7C_Item* s);
     void func_800C8748(Unk_80001820* e);
     void func_800C8778(GolModelEntity* e);
     void func_800C8794(GolModelMaterialTable* t);
-    void func_800C879C(GolModelBase* m);
-    void func_800C87A4(Unk_800BD150* m);
-    void func_800C87AC(void* p);
+    void func_800C879C(Unk_80002C58* m);
+    void func_800C87A4(Unk_80002BC8* m);
+    void func_800C87AC(Unk_800034F8* p);
 };
 SIZE_ASSERT(Unk_800C87D8, 0x48);
 

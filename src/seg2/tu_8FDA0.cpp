@@ -3,6 +3,7 @@
 #include "types/unk_800C87D8.h"
 #include "types/unk_800B46D8.h"
 #include "types/unk_80001820.h"
+#include "types/unk_80002C58.h"
 #include "types/gol_bounded_entity.h"
 #include "types/render/gol_render_device.h"
 #include "src/main/tu_DD50.h"
@@ -35,9 +36,9 @@ s32 Unk_800C87D8::load(Unk_800C79C0* desc, s32 variant, s32 part, s32 parts) {  
     }
     if (parts & 0x10) {
         if (desc->flags & 0x400) {
-            func_800C8724(mgr->func_800C9130(name, &unk40));
+            func_800C8724(mgr->func_800C9130(name, &bbb));
         } else {
-            unk40 = 0;
+            bbb = NULL;
             func_800C8724(mgr->func_800C9130(name, NULL));
         }
     }
@@ -123,16 +124,16 @@ asm(
     ".globl func_800C86B0\n.set func_800C86B0, func_800C86B0__12Unk_800C87D8Pv\n"
     ".globl func_800C86C8\n.set func_800C86C8, func_800C86C8__12Unk_800C87D8Pv\n"
     ".globl func_800C86E0\n.set func_800C86E0, func_800C86E0__12Unk_800C87D8P12GolBillboard\n"
-    ".globl func_800C86F8\n.set func_800C86F8, func_800C86F8__12Unk_800C87D8Pv\n"
+    ".globl func_800C86F8\n.set func_800C86F8, func_800C86F8__12Unk_800C87D8P12Unk_800BCC90\n"
     ".globl func_800C8700\n.set func_800C8700, func_800C8700__12Unk_800C87D8P12Unk_800316E4\n"
     ".globl func_800C871C\n.set func_800C871C, func_800C871C__12Unk_800C87D8P12Unk_80000FA0\n"
     ".globl func_800C8724\n.set func_800C8724, func_800C8724__12Unk_800C87D8P17Unk_80025E7C_Item\n"
     ".globl func_800C8748\n.set func_800C8748, func_800C8748__12Unk_800C87D8P12Unk_80001820\n"
     ".globl func_800C8778\n.set func_800C8778, func_800C8778__12Unk_800C87D8P14GolModelEntity\n"
     ".globl func_800C8794\n.set func_800C8794, func_800C8794__12Unk_800C87D8P21GolModelMaterialTable\n"
-    ".globl func_800C879C\n.set func_800C879C, func_800C879C__12Unk_800C87D8P12GolModelBase\n"
-    ".globl func_800C87A4\n.set func_800C87A4, func_800C87A4__12Unk_800C87D8P12Unk_800BD150\n"
-    ".globl func_800C87AC\n.set func_800C87AC, func_800C87AC__12Unk_800C87D8Pv\n");
+    ".globl func_800C879C\n.set func_800C879C, func_800C879C__12Unk_800C87D8P12Unk_80002C58\n"
+    ".globl func_800C87A4\n.set func_800C87A4, func_800C87A4__12Unk_800C87D8P12Unk_80002BC8\n"
+    ".globl func_800C87AC\n.set func_800C87AC, func_800C87AC__12Unk_800C87D8P12Unk_800034F8\n");
 #endif
 
 // Releases what load made.
@@ -150,7 +151,7 @@ void Unk_800C87D8::unload(Unk_800C79C0* desc, s32 variant, s32 part) {
         mgr->func_800CA83C(name, materials);
     }
     if (flags & 0x10) {
-        mgr->func_800C9358(name, skeleton, &unk40);
+        mgr->func_800C9358(name, skeleton, &bbb);
     }
     if (flags & 0x20) {
         if (flags & 0x2000) {
@@ -267,7 +268,7 @@ inline Unk_800C87D8::Unk_800C87D8() {
     unk30 = NULL;
     billboard = NULL;
     world = NULL;
-    unk40 = 0;
+    bbb = NULL;
     radius = 0;
     unk3C = NULL;
 }
@@ -275,15 +276,15 @@ inline Unk_800C87D8::Unk_800C87D8() {
 inline Unk_800C87D8::~Unk_800C87D8() {
 }
 
-inline void Unk_800C87D8::func_800C87AC(void* p) {
+inline void Unk_800C87D8::func_800C87AC(Unk_800034F8* p) {
     textures = p;
 }
 
-inline void Unk_800C87D8::func_800C87A4(Unk_800BD150* m) {
+inline void Unk_800C87D8::func_800C87A4(Unk_80002BC8* m) {
     materials = m;
 }
 
-inline void Unk_800C87D8::func_800C879C(GolModelBase* m) {
+inline void Unk_800C87D8::func_800C879C(Unk_80002C58* m) {
     model = m;
 }
 
@@ -323,7 +324,7 @@ inline void Unk_800C87D8::func_800C8700(Unk_800316E4* e) {
     flags |= TRACKOBJ_UNK24;
 }
 
-inline void Unk_800C87D8::func_800C86F8(void* p) {
+inline void Unk_800C87D8::func_800C86F8(Unk_800BCC90* p) {
     unk30 = p;
 }
 

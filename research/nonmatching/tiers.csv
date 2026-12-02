@@ -92,3 +92,8 @@ func_800C79C0,src/seg2/tu_8FDA0,1,saved registers assigned in another order (s0-
 func_800C8270,src/seg2/tu_8FDA0,2,the two scaling tails are cross-jumped into one (ROM keeps both; factor in f2 vs f4)
 func_801136E0,src/seg2/tu_DB7E0,1,world pointer and &rel kept in a0/a1 (register copies)
 func_801137C0,src/seg2/tu_DB7E0,1,rel.y/rel.z read through a register copy of &rel
+func_800C8830,src/seg2/tu_90C10,1,i = 0 scheduled before the device load (two instructions swapped)
+func_800C8AEC,src/seg2/tu_90C10,1,&track kept in s1 instead of rebuilt (registers)
+func_800C8BFC,src/seg2/tu_90C10,1,matches; parked with func_800C8830 for its literals' order
+func_800CA40C,src/seg2/tu_90C10,1,device and its vtable in swapped registers
+func_800CAAE0,src/seg2/tu_90C10,1,matches; the base destructor's atlas row is still func_800CE338

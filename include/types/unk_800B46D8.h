@@ -1,8 +1,13 @@
 #ifndef UNK_800B46D8_H
 #define UNK_800B46D8_H
 
+// The vtable stays asm (INCLUDE_RODATA in tu_90C10, before the last functions' literals): this
+// keeps the compiler from emitting it.
+#pragma interface
+
 #include "common.h"
 #include "types/unk_800B48A8.h"
+#include "types/surface/color.h"
 
 class GolRenderDevice;
 class GolModelBase;
@@ -15,6 +20,10 @@ class Unk_80000FA0;
 class Unk_800316E4;
 class Unk_80003278;
 class Unk_800BD150;
+class Unk_800034F8;
+class Unk_80002BC8;
+class Unk_80002C58;
+class Unk_800BCC90;
 class GolBillboard;
 class Unk_800C87D8;
 struct Unk_800C79C0;
@@ -37,27 +46,30 @@ class Unk_800B46D8 : public Unk_800B48A8 {
     /* 0x0020 */ s32 count;
     /* 0x0024 */ u16 refs[TRACKOBJ_MAX_RESOURCES];
     /* 0x0BDC */ void* items[TRACKOBJ_MAX_RESOURCES];
-    /* 0x234C */ void* houseMaterials[3];       // MDB
-    /* 0x2358 */ void* houseTextures[3];        // TDB
+    /* 0x234C */ Unk_80002BC8* houseMaterials[3]; // MDB, material sets
+    /* 0x2358 */ Unk_800034F8* houseTextures[3];  // TDB, texture tables
     /* 0x2364 */ GolModelMaterialTable* houseTables[3];
-    /* 0x2370 */ void* genericMaterials;        // MDB
-    /* 0x2374 */ void* genericTextures;         // TDB
+    /* 0x2370 */ Unk_80002BC8* genericMaterials;
+    /* 0x2374 */ Unk_800034F8* genericTextures;
 
     Unk_800B46D8() asm("func_800CAB0C");
     virtual ~Unk_800B46D8();                    // func_800CAAE0
 
+    inline s32 index(const char* path);
+
     void func_800C8830() asm("func_800C8830");
+    void func_800C8AEC() asm("func_800C8AEC");
     void func_800C8BFC() asm("func_800C8BFC");
-    void* func_800C8D94(const char* name) asm("func_800C8D94");
-    void func_800C8EE8(const char* name, void* textures) asm("func_800C8EE8");
-    Unk_800BD150* func_800C8FF8(const char* name) asm("func_800C8FF8");
-    Unk_80025E7C_Item* func_800C9130(const char* name, s32* bbb) asm("func_800C9130");
-    void func_800C9358(const char* name, Unk_80025E7C_Item* skeleton, s32* bbb) asm("func_800C9358");
+    Unk_800034F8* func_800C8D94(const char* name) asm("func_800C8D94");
+    void func_800C8EE8(const char* name, Unk_800034F8* textures) asm("func_800C8EE8");
+    Unk_80002BC8* func_800C8FF8(const char* name) asm("func_800C8FF8");
+    Unk_80025E7C_Item* func_800C9130(const char* name, void** bbb) asm("func_800C9130");
+    void func_800C9358(const char* name, Unk_80025E7C_Item* skeleton, void** bbb) asm("func_800C9358");
     Unk_80000FA0* func_800C9564(const char* name, s32 fullSize) asm("func_800C9564");
     void func_800C9788(const char* name, Unk_80000FA0* anims) asm("func_800C9788");
-    void* func_800C98A4(const char* name) asm("func_800C98A4");
-    GolModelBase* func_800C99D8(const char* name, s32 shared) asm("func_800C99D8");
-    void func_800C9B64(const char* name, s32 shared, GolModelBase* model) asm("func_800C9B64");
+    Unk_800BCC90* func_800C98A4(const char* name) asm("func_800C98A4");
+    Unk_80002C58* func_800C99D8(const char* name, s32 shared) asm("func_800C99D8");
+    void func_800C9B64(const char* name, s32 shared, Unk_80002C58* model) asm("func_800C9B64");
     void func_800C9C7C() asm("func_800C9C7C");
     GolBoundingVolume* func_800C9F54(const char* name) asm("func_800C9F54");
     GolBillboard* func_800CA08C(const char* name) asm("func_800CA08C");
@@ -80,15 +92,16 @@ class Unk_800B46D8 : public Unk_800B48A8 {
     Unk_80001820* func_800CA640() asm("func_800CA640");
     void func_800CA69C(GolModelMaterialTable* t) asm("func_800CA69C");
     GolModelMaterialTable* func_800CA6D4() asm("func_800CA6D4");
-    void func_800CA72C(const char* name, void* p) asm("func_800CA72C");
-    void func_800CA83C(const char* name, Unk_800BD150* materials) asm("func_800CA83C");
+    void func_800CA72C(const char* name, Unk_800BCC90* p) asm("func_800CA72C");
+    void func_800CA83C(const char* name, Unk_80002BC8* materials) asm("func_800CA83C");
     s32 func_800CA94C(const char* name) asm("func_800CA94C");
     void func_800CA9D4(Unk_800C87D8* obj, Unk_800C79C0* desc, u8 variant, u8 part) asm("func_800CA9D4");
     Unk_800C87D8* func_800CAA20(Unk_800C79C0* desc, u8 variant, u8 part, s32 parts, s32 binary) asm("func_800CAA20");
-    void func_800CAAAC(u32 color) asm("func_800CAAAC");
-    void* func_800CAB50(s32 i) asm("func_800CAB50");
+    void func_800CAAAC(ColorRGBA color) asm("func_800CAAAC");
+    GolModelMaterialTable* func_800CAB50(s32 i) asm("func_800CAB50");
     GolRenderDevice* func_800CAB64() asm("func_800CAB64");
     s32 func_800CAB70() asm("func_800CAB70");
+    static Unk_800B46D8* func_800CAB7C() asm("func_800CAB7C");
 };
 SIZE_ASSERT(Unk_800B46D8, 0x2378);
 

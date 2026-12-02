@@ -16,6 +16,10 @@ class Unk_8000C74C;
 class GolApp;
 class Unk_80000BF8;
 class Unk_80003278;
+class Unk_800034F8;
+class Unk_80002BC8;
+class Unk_80002C58;
+class Unk_800BCC90;
 class Unk_80000B78;
 class N64Camera;
 class Unk_80003140;
@@ -111,11 +115,11 @@ class Unk_80000BF8 {
     // slot 1: the platform's draw state; slots 2-14 create platform objects, 15-27 delete them
     virtual Unk_800025D0* vfunc1() = 0;
     virtual void vfunc2() = 0;
-    virtual void vfunc3() = 0;
-    virtual void vfunc4() = 0;
-    virtual void vfunc5() = 0;
+    virtual Unk_800034F8* vfunc3() = 0;           // a texture table (TDB)
+    virtual Unk_80002BC8* vfunc4() = 0;           // a material set (MDB)
+    virtual Unk_80002C58* vfunc5() = 0;           // a model (GDB)
     virtual Unk_80003140* vfunc6() = 0;
-    virtual void vfunc7() = 0;
+    virtual Unk_800BCC90* vfunc7() = 0;           // (BDB)
     virtual N64Camera* vfunc8() = 0;
     virtual void vfunc9() = 0;
     virtual void vfunc10() = 0;
@@ -124,11 +128,11 @@ class Unk_80000BF8 {
     virtual void vfunc13() = 0;
     virtual void vfunc14() = 0;
     virtual void vfunc15() = 0;
-    virtual void vfunc16() = 0;
-    virtual void vfunc17() = 0;
-    virtual void vfunc18() = 0;
+    virtual void vfunc16(Unk_800034F8* obj) = 0;
+    virtual void vfunc17(Unk_80002BC8* obj) = 0;
+    virtual void vfunc18(Unk_80002C58* obj) = 0;
     virtual void vfunc19(Unk_80003140* obj) = 0;
-    virtual void vfunc20() = 0;
+    virtual void vfunc20(Unk_800BCC90* obj) = 0;
     virtual void vfunc21(N64Camera* camera) = 0;
     virtual void vfunc22() = 0;
     virtual void vfunc23() = 0;
@@ -147,11 +151,11 @@ class Unk_80003278 : public Unk_80000BF8 {
 
     virtual Unk_800025D0* vfunc1() asm("func_80039420");
     virtual void vfunc2() asm("func_800393BC");
-    virtual void vfunc3() asm("func_80039358");
-    virtual void vfunc4() asm("func_800392F4");
-    virtual void vfunc5() asm("func_80039290");
+    virtual Unk_800034F8* vfunc3() asm("func_80039358");
+    virtual Unk_80002BC8* vfunc4() asm("func_800392F4");
+    virtual Unk_80002C58* vfunc5() asm("func_80039290");
     virtual Unk_80003140* vfunc6() asm("func_8003922C");
-    virtual void vfunc7() asm("func_800391C8");
+    virtual Unk_800BCC90* vfunc7() asm("func_800391C8");
     virtual N64Camera* vfunc8() asm("func_80039164");
     virtual void vfunc9() asm("func_80039100");
     virtual void vfunc10() asm("func_8003909C");
@@ -160,11 +164,11 @@ class Unk_80003278 : public Unk_80000BF8 {
     virtual void vfunc13() asm("func_80038F64");
     virtual void vfunc14() asm("func_80038F00");
     virtual void vfunc15() asm("func_80038ED0");
-    virtual void vfunc16() asm("func_80038EA0");
-    virtual void vfunc17() asm("func_80038E70");
-    virtual void vfunc18() asm("func_80038E40");
+    virtual void vfunc16(Unk_800034F8* obj) asm("func_80038EA0");
+    virtual void vfunc17(Unk_80002BC8* obj) asm("func_80038E70");
+    virtual void vfunc18(Unk_80002C58* obj) asm("func_80038E40");
     virtual void vfunc19(Unk_80003140* obj) asm("func_80038E10");
-    virtual void vfunc20() asm("func_80038DE0");
+    virtual void vfunc20(Unk_800BCC90* obj) asm("func_80038DE0");
     virtual void vfunc21(N64Camera* camera) asm("func_80038DB0");
     virtual void vfunc22() asm("func_80038D80");
     virtual void vfunc23() asm("func_80038D50");

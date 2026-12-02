@@ -31,7 +31,7 @@ struct Unk_800BD150 : GolNameTable {
     virtual void vfunc5() asm("func_80121FF0");
     virtual void vfunc6() = 0;                              // allocates the items
     virtual void vfunc7(u32 index) = 0;                     // loads item i
-    virtual void vfunc8() asm("func_80121700");
+    virtual void vfunc8(GolRenderDevice* device, const char* path, s32 binary) asm("func_80121700"); // loads
     virtual void vfunc9() asm("func_8012204C");             // (device, ?, count)
     virtual void vfunc10() asm("func_80121F68");
     virtual GolMaterial* vfunc11(u32 index) = 0;            // item i

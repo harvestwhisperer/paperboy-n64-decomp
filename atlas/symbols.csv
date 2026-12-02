@@ -3909,35 +3909,35 @@ D_800B4628,rodata,,800B4628,800B46E8,,src/seg2/tu_90C10,,auto,
 D_800B4630,rodata,,800B4630,800B46F0,,src/seg2/tu_90C10,,auto,
 D_800B4638,rodata,,800B4638,800B46F8,,src/seg2/tu_90C10,,auto,
 D_800B4640,rodata,,800B4640,800B4700,,src/seg2/tu_90C10,,auto,
-D_800B4648,rodata,,800B4648,800B4708,,src/seg2/tu_90C10,,auto,
-D_800B4654,rodata,,800B4654,800B4714,,src/seg2/tu_90C10,,auto,
-D_800B4658,rodata,,800B4658,800B4718,,src/seg2/tu_90C10,,auto,
-D_800B466C,rodata,,800B466C,800B472C,,src/seg2/tu_90C10,,auto,
-D_800B4674,rodata,,800B4674,800B4734,,src/seg2/tu_90C10,,auto,
-D_800B4680,rodata,,800B4680,800B4740,,src/seg2/tu_90C10,,auto,
-D_800B4684,rodata,,800B4684,800B4744,,src/seg2/tu_90C10,,auto,
-D_800B4688,rodata,,800B4688,800B4748,,src/seg2/tu_90C10,,auto,
-D_800B468C,rodata,,800B468C,800B474C,,src/seg2/tu_90C10,,auto,
-D_800B4690,rodata,,800B4690,800B4750,,src/seg2/tu_90C10,,auto,
-D_800B4694,rodata,,800B4694,800B4754,,src/seg2/tu_90C10,,auto,
-D_800B4698,rodata,,800B4698,800B4758,,src/seg2/tu_90C10,,auto,
-D_800B469C,rodata,,800B469C,800B475C,,src/seg2/tu_90C10,,auto,
-D_800B46A0,rodata,,800B46A0,800B4760,,src/seg2/tu_90C10,,auto,
-D_800B46A4,rodata,,800B46A4,800B4764,,src/seg2/tu_90C10,,auto,
-D_800B46A8,rodata,,800B46A8,800B4768,,src/seg2/tu_90C10,,auto,
-D_800B46AC,rodata,,800B46AC,800B476C,,src/seg2/tu_90C10,,auto,
-D_800B46B0,rodata,,800B46B0,800B4770,,src/seg2/tu_90C10,,auto,
-D_800B46B4,rodata,,800B46B4,800B4774,,src/seg2/tu_90C10,,auto,
-D_800B46B8,rodata,,800B46B8,800B4778,,src/seg2/tu_90C10,,auto,
-D_800B46BC,rodata,,800B46BC,800B477C,,src/seg2/tu_90C10,,auto,
-D_800B46C0,rodata,,800B46C0,800B4780,,src/seg2/tu_90C10,,auto,
-D_800B46C4,rodata,,800B46C4,800B4784,,src/seg2/tu_90C10,,auto,
-D_800B46C8,rodata,,800B46C8,800B4788,,src/seg2/tu_90C10,,auto,
-D_800B46CC,rodata,,800B46CC,800B478C,,src/seg2/tu_90C10,,auto,
-D_800B46D0,rodata,,800B46D0,800B4790,,src/seg2/tu_90C10,,auto,
-D_800B46D8,rodata,,800B46D8,800B4798,,src/seg2/tu_90C10,,auto,
-D_800B46F8,rodata,,800B46F8,800B47B8,,src/seg2/tu_90C10,,auto,
-D_800B46FC,rodata,,800B46FC,800B47BC,,src/seg2/tu_90C10,,auto,
+D_800B4648,rodata,,800B4648,800B4708,,src/seg2/tu_90C10,literal,auto,
+D_800B4654,rodata,,800B4654,800B4714,,src/seg2/tu_90C10,literal,auto,
+D_800B4658,rodata,,800B4658,800B4718,,src/seg2/tu_90C10,literal,auto,
+D_800B466C,rodata,,800B466C,800B472C,,src/seg2/tu_90C10,literal,auto,
+D_800B4674,rodata,,800B4674,800B4734,,src/seg2/tu_90C10,literal,auto,
+D_800B4680,rodata,,800B4680,800B4740,,src/seg2/tu_90C10,literal,auto,
+D_800B4684,rodata,,800B4684,800B4744,,src/seg2/tu_90C10,literal,auto,
+D_800B4688,rodata,,800B4688,800B4748,,src/seg2/tu_90C10,literal,auto,
+D_800B468C,rodata,,800B468C,800B474C,,src/seg2/tu_90C10,literal,auto,
+D_800B4690,rodata,,800B4690,800B4750,,src/seg2/tu_90C10,literal,auto,
+D_800B4694,rodata,,800B4694,800B4754,,src/seg2/tu_90C10,literal,auto,
+D_800B4698,rodata,,800B4698,800B4758,,src/seg2/tu_90C10,literal,auto,
+D_800B469C,rodata,,800B469C,800B475C,,src/seg2/tu_90C10,literal,auto,
+D_800B46A0,rodata,,800B46A0,800B4760,,src/seg2/tu_90C10,literal,auto,
+D_800B46A4,rodata,,800B46A4,800B4764,,src/seg2/tu_90C10,literal,auto,
+D_800B46A8,rodata,,800B46A8,800B4768,,src/seg2/tu_90C10,literal,auto,
+D_800B46AC,rodata,,800B46AC,800B476C,,src/seg2/tu_90C10,literal,auto,
+D_800B46B0,rodata,,800B46B0,800B4770,,src/seg2/tu_90C10,literal,auto,
+D_800B46B4,rodata,,800B46B4,800B4774,,src/seg2/tu_90C10,literal,auto,
+D_800B46B8,rodata,,800B46B8,800B4778,,src/seg2/tu_90C10,literal,auto,
+D_800B46BC,rodata,,800B46BC,800B477C,,src/seg2/tu_90C10,literal,auto,
+D_800B46C0,rodata,,800B46C0,800B4780,,src/seg2/tu_90C10,literal,auto,
+D_800B46C4,rodata,,800B46C4,800B4784,,src/seg2/tu_90C10,literal,auto,
+D_800B46C8,rodata,,800B46C8,800B4788,,src/seg2/tu_90C10,literal,auto,
+D_800B46CC,rodata,,800B46CC,800B478C,,src/seg2/tu_90C10,literal,auto,
+D_800B46D0,rodata,,800B46D0,800B4790,,src/seg2/tu_90C10,literal,auto,
+D_800B46D8,rodata,,800B46D8,800B4798,,src/seg2/tu_90C10,global,auto,_vt.12Unk_800B46D8 (rename pending)
+D_800B46F8,rodata,,800B46F8,800B47B8,,src/seg2/tu_90C10,literal,auto,
+D_800B46FC,rodata,,800B46FC,800B47BC,,src/seg2/tu_90C10,literal,auto,
 D_800B4700,rodata,,800B4700,800B47C0,,src/seg2/tu_92F70,,auto,
 D_800B47B0,rodata,,800B47B0,800B4870,,src/seg2/tu_92FD0,,auto,
 D_800B47D0,rodata,,800B47D0,800B4890,,src/seg2/tu_932C0,,auto,
@@ -5654,16 +5654,16 @@ func_800C86A8,func,,800C86A8,800C87D8,,src/seg2/tu_8FDA0,,auto,func_800C86A8__12
 func_800C86B0,func,,800C86B0,800C87E0,,src/seg2/tu_8FDA0,,auto,func_800C86B0__12Unk_800C87D8Pv (rename pending)
 func_800C86C8,func,,800C86C8,800C87F8,,src/seg2/tu_8FDA0,,auto,func_800C86C8__12Unk_800C87D8Pv (rename pending)
 func_800C86E0,func,,800C86E0,800C8810,,src/seg2/tu_8FDA0,,auto,func_800C86E0__12Unk_800C87D8P12GolBillboard (rename pending)
-func_800C86F8,func,,800C86F8,800C8828,,src/seg2/tu_8FDA0,,auto,func_800C86F8__12Unk_800C87D8Pv (rename pending)
+func_800C86F8,func,,800C86F8,800C8828,,src/seg2/tu_8FDA0,,auto,func_800C86F8__12Unk_800C87D8P12Unk_800BCC90 (rename pending)
 func_800C8700,func,,800C8700,800C8830,,src/seg2/tu_8FDA0,,auto,func_800C8700__12Unk_800C87D8P12Unk_800316E4 (rename pending)
 func_800C871C,func,,800C871C,800C884C,,src/seg2/tu_8FDA0,,auto,func_800C871C__12Unk_800C87D8P12Unk_80000FA0 (rename pending)
 func_800C8724,func,,800C8724,800C8854,,src/seg2/tu_8FDA0,,auto,func_800C8724__12Unk_800C87D8P17Unk_80025E7C_Item (rename pending)
 func_800C8748,func,,800C8748,800C8878,,src/seg2/tu_8FDA0,,auto,func_800C8748__12Unk_800C87D8P12Unk_80001820 (rename pending)
 func_800C8778,func,,800C8778,800C88A8,,src/seg2/tu_8FDA0,,auto,func_800C8778__12Unk_800C87D8P14GolModelEntity (rename pending)
 func_800C8794,func,,800C8794,800C88C4,,src/seg2/tu_8FDA0,,auto,func_800C8794__12Unk_800C87D8P21GolModelMaterialTable (rename pending)
-func_800C879C,func,,800C879C,800C88CC,,src/seg2/tu_8FDA0,,auto,func_800C879C__12Unk_800C87D8P12GolModelBase (rename pending)
-func_800C87A4,func,,800C87A4,800C88D4,,src/seg2/tu_8FDA0,,auto,func_800C87A4__12Unk_800C87D8P12Unk_800BD150 (rename pending)
-func_800C87AC,func,,800C87AC,800C88DC,,src/seg2/tu_8FDA0,,auto,func_800C87AC__12Unk_800C87D8Pv (rename pending)
+func_800C879C,func,,800C879C,800C88CC,,src/seg2/tu_8FDA0,,auto,func_800C879C__12Unk_800C87D8P12Unk_80002C58 (rename pending)
+func_800C87A4,func,,800C87A4,800C88D4,,src/seg2/tu_8FDA0,,auto,func_800C87A4__12Unk_800C87D8P12Unk_80002BC8 (rename pending)
+func_800C87AC,func,,800C87AC,800C88DC,,src/seg2/tu_8FDA0,,auto,func_800C87AC__12Unk_800C87D8P12Unk_800034F8 (rename pending)
 func_800C87B4,func,,800C87B4,800C88E4,,src/seg2/tu_8FDA0,,auto,_._12Unk_800C87D8 (rename pending)
 func_800C87D8,func,,800C87D8,800C8908,,src/seg2/tu_8FDA0,,auto,__12Unk_800C87D8 (rename pending)
 func_800C8830,func,,800C8830,800C8960,,src/seg2/tu_90C10,,auto,
@@ -5707,7 +5707,7 @@ func_800CA94C,func,,800CA94C,800CAA7C,,src/seg2/tu_90C10,,auto,
 func_800CA9D4,func,,800CA9D4,800CAB04,,src/seg2/tu_90C10,,auto,
 func_800CAA20,func,,800CAA20,800CAB50,,src/seg2/tu_90C10,,auto,
 func_800CAAAC,func,,800CAAAC,800CABDC,,src/seg2/tu_90C10,,auto,
-func_800CAAE0,func,,800CAAE0,800CAC10,,src/seg2/tu_90C10,,auto,
+func_800CAAE0,func,,800CAAE0,800CAC10,,src/seg2/tu_90C10,,auto,_._12Unk_800B46D8 (rename pending)
 func_800CAB0C,func,,800CAB0C,800CAC3C,,src/seg2/tu_90C10,,auto,
 func_800CAB50,func,,800CAB50,800CAC80,,src/seg2/tu_90C10,,auto,
 func_800CAB64,func,,800CAB64,800CAC94,,src/seg2/tu_90C10,,auto,
