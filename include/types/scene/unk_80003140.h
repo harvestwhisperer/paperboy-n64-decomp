@@ -8,12 +8,12 @@
 #include "types/camera/gol_transform.h"
 #include "types/vector.h"
 
-// A named, counted resource (seg2 tu_ECC20): a GolNameTable with a count and two more words.
-// Unk_80003140 keeps a node count in unk10.
+// A hierarchy of `count` transforms by name (seg2 tu_ECC20): what a model entity's slot hangs
+// off (GolModelEntity::vfunc23); slot 7 gives node i.
 class Unk_800BD420 : public GolNameTable {
   public:
-    /* 0x0C */ s32 unkC;
-    /* 0x10 */ s32 unk10;
+    /* 0x0C */ s32 frame;  // pose stamp: Unk_80001820 poses a hierarchy once per frame
+    /* 0x10 */ u32 count;
     /* 0x14 */ s32 unk14;
 
     Unk_800BD420();

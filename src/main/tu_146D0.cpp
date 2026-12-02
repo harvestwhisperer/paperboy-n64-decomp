@@ -1,4 +1,6 @@
 #include "common.h"
+#include "types/scene/unk_80003140.h"
+#include "types/gol_model_entity.h"
 #include "types/gol_camera_base.h"
 #include "src/main/tu_29ED0.h"
 #include "src/main/tu_E2C0.h"
@@ -365,7 +367,7 @@ s32 GolCameraBase::vfunc10(f32* pos, f32 dist, f32* outHit) {
 }
 
 void GolCameraBase::func_80014BF0() {
-    SceneTarget* scene = this->sceneTarget;
+    GolModelEntity* scene = this->sceneTarget;
     if (scene == NULL) {
         return;
     }
@@ -373,7 +375,7 @@ void GolCameraBase::func_80014BF0() {
     scene->vfunc24(0);
 
     scene = this->sceneTarget;
-    WorldNode* world = scene->vfunc23(0);
+    Unk_800BD420* world = scene->vfunc23(0);
 
     GolTransformBase* child = world->vfunc7(this->field_28);
 
@@ -401,13 +403,13 @@ void GolCameraBase::func_80014BF0() {
     }
 
     scene = this->sceneTarget;
-    scene->vfunc12(&pos.x, &newPos.x);
+    scene->vfunc12(&pos, &newPos);
 
     scene = this->sceneTarget;
-    scene->vfunc14(&dir1.x, &newDir1.x);
+    scene->vfunc14(&dir1, &newDir1);
 
     scene = this->sceneTarget;
-    scene->vfunc14(&dir2.x, &newDir2.x);
+    scene->vfunc14(&dir2, &newDir2);
 
     this->node->vfunc18(&newPos.x);
     this->flags |= 1;
@@ -425,7 +427,7 @@ void GolCameraBase::func_80014E40() {
     this->field_28 = 0;
 }
 
-void GolCameraBase::func_80014E4C(SceneTarget* a, s32 b) {
+void GolCameraBase::func_80014E4C(GolModelEntity* a, s32 b) {
     this->sceneTarget = a;
     this->field_28 = b;
 }
@@ -608,7 +610,7 @@ inline s32 GolCameraBase::func_80015050() {
     return this->sceneTarget != NULL;
 }
 
-inline SceneTarget* GolCameraBase::func_80015044() {
+inline GolModelEntity* GolCameraBase::func_80015044() {
     return this->sceneTarget;
 }
 

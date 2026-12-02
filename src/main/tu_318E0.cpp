@@ -125,17 +125,17 @@ void N64RenderContext::vfunc43(GolModelEntity* entity, f32 f1, f32 f2) {  // dif
     N64RenderContext_mtxF2L(this, m);
     Unk_80002C58* model = (Unk_80002C58*)entity->anim[result.pad];
     GolModelBase* override = entity->overrideAnim[result.pad];
-    this->unk10E4 = (Unk_80025E7C_Skeleton*)entity->vfunc23(result.pad);
+    this->unk10E4 = (Unk_80003140*)entity->vfunc23(result.pad);
     if (this->unk10E4 != NULL) {
-        if (this->mtxCount + this->unk10E4->unk10 > 640) {
+        if (this->mtxCount + this->unk10E4->count > 640) {
             this->mtxCount = 0;
         }
         u32 first = this->mtxCount;
-        this->mtxCount = first + this->unk10E4->unk10;
+        this->mtxCount = first + this->unk10E4->count;
         entity->vfunc24(result.pad);
         Mtx* bones = &this->mtx[first];
         ((Unk_80003140*)this->unk10E4)->func_80037840(&this->mtxF, bones);
-        model->func_8002F868(this, &this->dl[this->frame], m, bones, this->unk10E4->unk10, override, f1, f2);
+        model->func_8002F868(this, &this->dl[this->frame], m, bones, this->unk10E4->count, override, f1, f2);
         return;
     }
     model->func_8002EE10(this, &this->dl[this->frame], m, override, f1, f2);
@@ -225,27 +225,27 @@ void N64RenderContext::func_80031170(GolModelEntity* entity, Unk_8002BD80* dl, s
         }
     }
     GolModelBase* override = entity->overrideAnim[idx];
-    Unk_80025E7C_Skeleton* skeleton = (Unk_80025E7C_Skeleton*)entity->vfunc23(idx);
+    Unk_80003140* skeleton = (Unk_80003140*)entity->vfunc23(idx);
     if (skeleton != NULL) {
         entity->vfunc24(idx);
-        if (this->mtxCount + skeleton->unk10 > 640) {
+        if (this->mtxCount + skeleton->count > 640) {
             this->mtxCount = 0;
         }
         u32 first = this->mtxCount;
         Mtx* bones = &this->mtx[first];
-        this->mtxCount = first + skeleton->unk10;
+        this->mtxCount = first + skeleton->count;
         if (billboard) {
             f32 scale = entity->scale * entity->anim[idx]->unk40;
             ((Unk_80003140*)skeleton)->func_800379A0(&this->mtxF, bones, scale);
-            if (this->mtxCount + skeleton->unk10 > 640) {
+            if (this->mtxCount + skeleton->count > 640) {
                 this->mtxCount = 0;
             }
             u32 first2 = this->mtxCount;
             Mtx* bones2 = &this->mtx[first2];
             Mtx* out = bones2;
-            this->mtxCount = first2 + skeleton->unk10;
-            GolTransform* bone = skeleton->bones;
-            GolTransform* end = bone + skeleton->unk10;
+            this->mtxCount = first2 + skeleton->count;
+            GolTransform* bone = skeleton->nodes;
+            GolTransform* end = bone + skeleton->count;
             while (bone < end) {
                 pos.x = bone->world.m[3][0];
                 pos.y = bone->world.m[3][1];
@@ -254,11 +254,11 @@ void N64RenderContext::func_80031170(GolModelEntity* entity, Unk_8002BD80* dl, s
                 bone++;
                 out++;
             }
-            model->func_8002F530(this, dl, m, bones, bones2, skeleton->unk10, override);
+            model->func_8002F530(this, dl, m, bones, bones2, skeleton->count, override);
             return;
         }
         ((Unk_80003140*)skeleton)->func_80037840(&this->mtxF, bones);
-        model->func_8002F21C(this, dl, m, bones, skeleton->unk10, override);
+        model->func_8002F21C(this, dl, m, bones, skeleton->count, override);
         return;
     }
     model->func_8002EB50(this, dl, m, override);
@@ -820,7 +820,7 @@ void N64RenderContext::vfunc37(GolModelEntity* entity, Unk_80033FD8* cb, s32 idx
     this->unkCC8.entity = entity;
     this->unk10E8 = model->vertices;
     GolModelBase* override = entity->overrideAnim[result.pad];
-    this->unk10E4 = (Unk_80025E7C_Skeleton*)entity->vfunc23(result.pad);
+    this->unk10E4 = (Unk_80003140*)entity->vfunc23(result.pad);
     if (this->unk10E4 != NULL) {
         entity->vfunc24(result.pad);
         this->unk10E4->vfunc10(&this->mtxF);
@@ -1313,7 +1313,7 @@ void N64RenderContext::func_800362D8(s32 a, s32 b) {
 }
 
 void N64RenderContext::func_8003631C(s32 bone) {
-    this->unk10EC = &((GolTransform*)this->unk10E4->vfunc7(bone))->world;
+    this->unk10EC = &this->unk10E4->vfunc7(bone)->world;
 }
 
 void N64RenderContext::func_80036360(GolMaterial* material) {

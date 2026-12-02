@@ -1,4 +1,5 @@
 #include "common.h"
+#include "types/scene/unk_80003140.h"
 #include "types/render/gol_render_device.h"
 #include "types/gol_model_entity.h"
 #include "src/main/tu_E2C0.h"
@@ -433,7 +434,7 @@ void GolRenderDevice::vfunc41(GolModelEntity* arg1) {
 
     arg1->vfunc6(&this->unk48, &geom);
     if (geom.result != 0) {
-        Unk_80025E7C_Item* item = arg1->vfunc23(geom.pad);
+        Unk_800BD420* item = arg1->vfunc23(geom.pad);
         if (item == NULL) {
             arg1->vfunc17(&geom.vec_a, &geom.vec_b);
         } else {

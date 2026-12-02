@@ -31,6 +31,7 @@ struct GolFontBase;
 struct Unk_800316E4;
 struct Unk_80033098;
 class Unk_80033FD8;
+class Unk_80003140;
 
 // An entry of GolRenderDevice's four resource lists (unk34..unk40): a name table with a link.
 struct Unk_80024F30 : GolNameTable {
@@ -56,33 +57,6 @@ struct Unk_80025E7C_Geom : GolWorldEntity_FrustumResult {
 struct Unk_800263C0 {
     /* 0x00 */ ColorRGBA color;
     /* 0x04 */ Vec3f dir;
-};
-
-// What GolModelEntity::vfunc23 returns for a model index (a skeleton, Unk_80025E7C_Skeleton):
-// slot 7 gives a bone's transform. Probably WorldNode (types/gol_camera_base.h).
-struct Unk_80025E7C_Item {
-    /* 0x00 */ s32 unk0;
-    /* 0x04 */ s32 unk4;
-    /* 0x08 */ // vptr
-
-    virtual UNK vfunc1() = 0;
-    virtual UNK vfunc2() = 0;
-    virtual UNK vfunc3() = 0;
-    virtual UNK vfunc4() = 0;
-    virtual UNK vfunc5() = 0;
-    virtual UNK vfunc6() = 0;
-    virtual GolTransformBase* vfunc7(s32) = 0;
-    virtual UNK vfunc8() = 0;
-    virtual UNK vfunc9() = 0;
-    virtual void vfunc10(Mat4f* m) = 0;
-};
-
-// A skeleton: unk10 bones of 0x90 bytes from unk18. Probably Unk_8001EBF0 (types/unk_80001820.h).
-struct Unk_80025E7C_Skeleton : Unk_80025E7C_Item {
-    /* 0x0C */ s32 unkC;
-    /* 0x10 */ u32 unk10;
-    /* 0x14 */ s32 unk14;
-    /* 0x18 */ GolTransform* bones;
 };
 
 class GolRenderDevice {
@@ -333,7 +307,7 @@ class N64RenderContext : public GolRenderDevice {
     /* 0x0CAC */ Unk_80033FD8_Batch unkCAC;
     /* 0x0CC8 */ Unk_80033FD8_Batch unkCC8;
     /* 0x0CE4 */ Unk_80033FD8_Vertex unkCE4[32];
-    /* 0x10E4 */ Unk_80025E7C_Skeleton* unk10E4;
+    /* 0x10E4 */ Unk_80003140* unk10E4;
     /* 0x10E8 */ GdbVertexArray* unk10E8;
     /* 0x10EC */ Mat4f* unk10EC;
     /* 0x10F0 */ s32 unk10F0;

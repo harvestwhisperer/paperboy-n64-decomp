@@ -6,6 +6,7 @@
 #pragma interface
 
 #include "common.h"
+#include "types/scene/unk_80003140.h"
 #include "types/gol_model_entity.h"
 #include "types/gol_camera_base.h"
 #include "types/gol_name_table.h"
@@ -13,16 +14,10 @@
 #include "types/cmb_model_part_track_data.h"
 #include "types/unk_80000FA0.h"
 
-// The skeleton an animated entity poses: part p is vfunc7(p), a GolTransformBase.
-struct Unk_8001EBF0 : WorldNode {
-    /* 0x0C */ s32 frame;     // bumped once per pose, so each entity sharing it poses once
-    /* 0x10 */ u32 partCount;
-};
-
 // An animated model entity: plays animation `animIndex` of an Unk_80000FA0 on a skeleton,
 // optionally blending into a second animation (`blendAnim`, flags 0x20000).
 struct Unk_80001820 : GolModelEntity {
-    /* 0x84 */ Unk_8001EBF0* skeleton[N_ANIM_SLOTS];
+    /* 0x84 */ Unk_80003140* skeleton[N_ANIM_SLOTS];
     /* 0x88 */ s32 posedFrame[N_ANIM_SLOTS];
     /* 0x8C */ Unk_80000FA0* animSet[N_ANIM_SLOTS];
     /* 0x90 */ f32 time;
@@ -42,10 +37,8 @@ struct Unk_80001820 : GolModelEntity {
     void vfunc6(Vec3f* point, GolWorldEntity_FrustumResult* result) asm("func_8001FC50");
     void vfunc20(s32 index) asm("func_8001F790");
     void vfunc22() asm("func_8001FF9C");
-    // func_8002009C (slot 23: skeleton i) and func_8001EBF0 (slot 24: poses slot i) take an
-    // index that GolModelEntity's declarations lack; they are defined as free functions.
-    s32 vfunc23() asm("func_8002009C");
-    void vfunc24() asm("func_8001EBF0");
+    Unk_800BD420* vfunc23(s32 index) asm("func_8002009C");
+    void vfunc24(s32 index) asm("func_8001EBF0");
 
     void func_8001F038(u16 anim, s32 blendFrames, f32 startTime, s32 a4, s32 a5, s32 loop) asm("func_8001F038");
     void func_8001F9DC(s32 index, s32 part, s32 anim, f32* outRot) asm("func_8001F9DC");
@@ -55,12 +48,12 @@ struct Unk_80001820 : GolModelEntity {
     s32 func_8001FBD4() asm("func_8001FBD4");
     void func_8001FD7C(s32 anim, s32 startFrame) asm("func_8001FD7C");
     void func_8001FEB8(s32 anim) asm("func_8001FEB8");
-    void func_8001FED4(Unk_8001EBF0* skel, Unk_80000FA0* set, f32 radius) asm("func_8001FED4");
-    void func_8001FEFC(GolModelBase* model, Unk_8001EBF0* skel, Unk_80000FA0* set, f32 radius) asm("func_8001FEFC");
+    void func_8001FED4(Unk_80003140* skel, Unk_80000FA0* set, f32 radius) asm("func_8001FED4");
+    void func_8001FEFC(GolModelBase* model, Unk_80003140* skel, Unk_80000FA0* set, f32 radius) asm("func_8001FEFC");
     void func_8001FF28() asm("func_8001FF28");
     void func_8001FF48() asm("func_8001FF48");
-    void func_8001FFC8(Unk_8001EBF0* skel, Unk_80000FA0* set, f32 radius) asm("func_8001FFC8");
-    void func_80020004(GolModelBase* model, Unk_8001EBF0* skel, Unk_80000FA0* set, f32 radius) asm("func_80020004");
+    void func_8001FFC8(Unk_80003140* skel, Unk_80000FA0* set, f32 radius) asm("func_8001FFC8");
+    void func_80020004(GolModelBase* model, Unk_80003140* skel, Unk_80000FA0* set, f32 radius) asm("func_80020004");
     Unk_80001820();
     Unk_80000FA0* func_80020088(s32 index) asm("func_80020088");
     s32 func_800200B0() asm("func_800200B0");

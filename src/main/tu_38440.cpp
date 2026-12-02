@@ -12,7 +12,7 @@ INCLUDE_RODATA("src/main/tu_38440", D_80003130);
 // an RSP matrix, one per node.
 void Unk_80003140::func_80037840(Mat4f* root, Mtx* out) {  // differs: the ROM keeps &node->local/&node->world as induction pointers and tests the parent the other way
     GolTransform* node;
-    GolTransform* end = this->nodes + this->unk10;
+    GolTransform* end = this->nodes + this->count;
 
     for (node = this->nodes; node < end; node++, out++) {
         s32 i, j;
@@ -45,7 +45,7 @@ INCLUDE_ASM("src/main/tu_38440", func_80037840);
 // scaled by `scale`, and only then is the root applied.
 void Unk_80003140::func_800379A0(Mat4f* root, Mtx* out, f32 scale) {  // differs: unverified draft
     GolTransform* node;
-    GolTransform* end = this->nodes + this->unk10;
+    GolTransform* end = this->nodes + this->count;
 
     for (node = this->nodes; node < end; node++) {
         if (node->parent == NULL) {
@@ -136,7 +136,7 @@ void Unk_80003140::vfunc11(s32 index, f32* out) {
 void Unk_80003140::vfunc10(Mat4f* root) {  // differs: the parentless arm is laid out last
     u32 i;
 
-    for (i = 0; i < (u32)this->unk10; i++) {
+    for (i = 0; i < this->count; i++) {
         GolTransform* node = &this->nodes[i];
 
         func_8000DAC4(node->local.m,
@@ -197,7 +197,7 @@ GolTransform* Unk_80003140::vfunc7(s32 index) {
 #ifdef NON_MATCHING
 void Unk_80003140::vfunc4() {  // differs: reads D_80003130 ("") as a literal emitted at its place
     func_8004B3BC(D_80072C70);
-    this->nodes = new GolTransform[this->unk10];
+    this->nodes = new GolTransform[this->count];
     func_8004B390();
     if (this->nodes == NULL) {
         __assert("", 0, 0, 0);

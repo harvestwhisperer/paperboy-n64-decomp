@@ -5,49 +5,7 @@
 #include "types/gol_transform_base.h"
 #include "types/vector.h"
 
-// Object returned by SceneTarget::vfunc23(), vptr at 0x8
-struct WorldNode {
-    /* 0x0 */ s32 unk0;
-    /* 0x4 */ s32 unk4;
-    // vptr at 0x8
-    virtual UNK vfunc1(UNK) = 0;
-    virtual UNK vfunc2(UNK) = 0;
-    virtual UNK vfunc3(UNK) = 0;
-    virtual UNK vfunc4(UNK) = 0;
-    virtual UNK vfunc5(UNK) = 0;
-    virtual UNK vfunc6(UNK) = 0;
-    virtual GolTransformBase* vfunc7(s32 index) = 0;
-};
-
-// Scene target for camera tracking, vptr at 0x30
-struct SceneTarget {
-    /* 0x00 */ u8 sceneData[0x30];
-    // vptr at 0x30
-    virtual UNK vfunc1(UNK) = 0;
-    virtual UNK vfunc2(UNK) = 0;
-    virtual UNK vfunc3(UNK) = 0;
-    virtual UNK vfunc4(UNK) = 0;
-    virtual UNK vfunc5(UNK) = 0;
-    virtual UNK vfunc6(UNK) = 0;
-    virtual UNK vfunc7(UNK) = 0;
-    virtual UNK vfunc8(UNK) = 0;
-    virtual UNK vfunc9(UNK) = 0;
-    virtual UNK vfunc10(UNK) = 0;
-    virtual UNK vfunc11(UNK) = 0;
-    virtual void vfunc12(f32* in, f32* out) = 0;
-    virtual UNK vfunc13(UNK) = 0;
-    virtual void vfunc14(f32* in, f32* out) = 0;
-    virtual UNK vfunc15(UNK) = 0;
-    virtual UNK vfunc16(UNK) = 0;
-    virtual UNK vfunc17(UNK) = 0;
-    virtual UNK vfunc18(UNK) = 0;
-    virtual UNK vfunc19(UNK) = 0;
-    virtual UNK vfunc20(UNK) = 0;
-    virtual UNK vfunc21(UNK) = 0;
-    virtual UNK vfunc22(UNK) = 0;
-    virtual WorldNode* vfunc23(s32 arg) = 0;
-    virtual void vfunc24(s32 arg) = 0;
-};
+struct GolModelEntity;
 
 // Screen rectangle; w/h hold the right/bottom edges (N64Camera subtracts x/y from them).
 // A screen rectangle by its edges (right and bottom exclusive), in pixels.
@@ -84,7 +42,7 @@ struct GolCameraBase {
     /* 0x018 */ f32 field_18;
     /* 0x01C */ f32 field_1C;
     /* 0x020 */ f32 field_20;
-    /* 0x024 */ SceneTarget* sceneTarget;
+    /* 0x024 */ GolModelEntity* sceneTarget;  // the entity the camera follows (field_28: its node)
     /* 0x028 */ s32 field_28;
     /* 0x02C */ u32 flags;
     /* 0x030 */ FrustumData frustum;
@@ -116,12 +74,12 @@ struct GolCameraBase {
     void func_800141D8(f32* out) asm("func_800141D8");
     void func_80014BF0() asm("func_80014BF0");
     void func_80014E40() asm("func_80014E40");
-    void func_80014E4C(SceneTarget* a, s32 b) asm("func_80014E4C");
+    void func_80014E4C(GolModelEntity* a, s32 b) asm("func_80014E4C");
     void func_80014E60(f32 value) asm("func_80014E60");
     void func_80014EA4(f32 fov, f32 nearClip, f32 farClip, f32 aspect) asm("func_80014EA4");
     void func_80014ED0(f32* eye, f32* target, f32* up) asm("func_80014ED0");
     s32 func_80015038() asm("func_80015038");
-    SceneTarget* func_80015044() asm("func_80015044");
+    GolModelEntity* func_80015044() asm("func_80015044");
     s32 func_80015050() asm("func_80015050");
     void func_8001505C(Viewport* out) asm("func_8001505C");
     s32 func_80015084() asm("func_80015084");
