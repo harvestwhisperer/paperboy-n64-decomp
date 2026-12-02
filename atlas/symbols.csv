@@ -4178,9 +4178,9 @@ D_800B55A8,rodata,,800B55A8,800B5668,,src/seg2/tu_9C470,,auto,
 D_800B55AC,rodata,,800B55AC,800B566C,,src/seg2/tu_9C470,,auto,
 D_800B55B0,rodata,,800B55B0,800B5670,,src/seg2/tu_9C470,,auto,
 D_800B55B4,rodata,,800B55B4,800B5674,,src/seg2/tu_9C470,,auto,
-D_800B55C0,rodata,,800B55C0,800B5680,,src/seg2/tu_9CA70,,auto,object start after linker junk (tools/sect_junk.py)
-D_800B55D0,rodata,,800B55D0,800B5690,,src/seg2/tu_9CA70,,auto,object start before the first referenced label
-D_800B55D8,rodata,,800B55D8,800B5698,,src/seg2/tu_9CA70,,auto,
+D_800B55C0,rodata,,800B55C0,800B5680,0x18,src/seg2/tu_9CA70,global,auto,const s32[6] 0 2 4 1 3 5; no code reads it
+D_800B55D8,rodata,,800B55D8,800B5698,0x30,src/seg2/tu_9CA70,static,auto,"Unk_800B55D8's vtable, local copy (pure virtuals only); compiler name _vt.12Unk_800B55D8"
+D_800B5608,rodata,,800B5608,800B56C8,,pad/seg2_800B5608,,auto,linker padding after tu_9CA70's .rodata
 jtbl_800B5610,rodata,,800B5610,800B56D0,,src/seg2/tu_9CD20,,auto,
 D_800B56B8,rodata,,800B56B8,800B5778,,src/seg2/tu_9CD20,,auto,
 D_800B56BC,rodata,,800B56BC,800B577C,,src/seg2/tu_9CD20,,auto,
@@ -4196,10 +4196,10 @@ D_800B5714,rodata,,800B5714,800B57D4,,src/seg2/tu_9D0B0,,auto,
 D_800B5718,rodata,,800B5718,800B57D8,,src/seg2/tu_9D0B0,,auto,
 D_800B571C,rodata,,800B571C,800B57DC,,src/seg2/tu_9D0B0,,auto,
 D_800B5720,rodata,,800B5720,800B57E0,,src/seg2/tu_9D0B0,,auto,
-D_800B5730,rodata,,800B5730,800B57F0,,src/seg2/tu_9E2B0,,auto,object start before the first referenced label
-D_800B5738,rodata,,800B5738,800B57F8,,src/seg2/tu_9E2B0,,auto,
-D_800B57B0,rodata,,800B57B0,800B5870,,src/seg2/tu_9E2B0,,auto,object start before the first referenced label
-D_800B57B8,rodata,,800B57B8,800B5878,,src/seg2/tu_9E2B0,,auto,
+D_800B5730,rodata,,800B5730,800B57F0,,src/seg2/tu_9E2B0,,auto,"""NULL"", unreferenced: a literal of an inline function in a header the TU includes (the UI hub's?)"
+D_800B5738,rodata,,800B5738,800B57F8,0x80,src/seg2/tu_9E2B0,literal,auto,jump table of func_800D5ED0's switch (32 cases)
+D_800B57B8,rodata,,800B57B8,800B5878,0x30,src/seg2/tu_9E2B0,,auto,_vt.12Unk_800B57B8 (rename pending); Unk_800B57B8's vtable
+D_800B57E8,rodata,,800B57E8,800B58A8,,pad/seg2_800B57E8,,auto,linker padding after tu_9E2B0's .rodata
 D_800B57F0,rodata,,800B57F0,800B58B0,,src/seg2/tu_9E530,,auto,object start after linker junk (tools/sect_junk.py)
 jtbl_800B57F8,rodata,,800B57F8,800B58B8,,src/seg2/tu_9E530,,auto,
 jtbl_800B5880,rodata,,800B5880,800B5940,,src/seg2/tu_9E530,,auto,
@@ -6113,8 +6113,8 @@ func_800D47C8,func,,800D47C8,800D48F8,,src/seg2/tu_9CA70,,auto,
 func_800D4808,func,,800D4808,800D4938,,src/seg2/tu_9CA70,,auto,
 func_800D483C,func,,800D483C,800D496C,,src/seg2/tu_9CA70,,auto,
 func_800D4868,func,,800D4868,800D4998,,src/seg2/tu_9CA70,,auto,
-func_800D4898,func,,800D4898,800D49C8,,src/seg2/tu_9CA70,,auto,
-func_800D48F4,func,,800D48F4,800D4A24,,src/seg2/tu_9CA70,,auto,
+func_800D4898,func,,800D4898,800D49C8,,src/seg2/tu_9CA70,,auto,_._12Unk_800B55D8 (rename pending); destructor
+func_800D48F4,func,,800D48F4,800D4A24,,src/seg2/tu_9CA70,,auto,__12Unk_800B55D8 (rename pending); constructor
 func_800D4940,func,,800D4940,800D4A70,,src/seg2/tu_9CD20,,auto,
 func_800D4C18,func,,800D4C18,800D4D48,,src/seg2/tu_9CD20,,auto,
 func_800D4C58,func,,800D4C58,800D4D88,,src/seg2/tu_9CD20,,auto,

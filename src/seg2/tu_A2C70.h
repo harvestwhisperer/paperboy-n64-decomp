@@ -26,6 +26,7 @@ void func_800DECF0(Unk_800B6950*);
 void func_800DED84(Unk_800B6950*);
 void func_800DF9C8(Unk_800B6950*);
 void* func_800DCA68(void*, Unk_800CEAC0*, s32);
+void func_800DD8D8(Unk_800B6950*, s32);
 #ifdef __cplusplus
 }
 #endif
