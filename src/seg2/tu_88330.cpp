@@ -7,6 +7,8 @@
 #include "types/unk_800B1CB0.h"
 #include "types/unk_800B1D20.h"
 #include "types/unk_800B1DD0.h"
+#include "types/unk_800B1E60.h"
+#include "types/unk_800B1EE8.h"
 #include "types/unk_800BFF2C.h"
 #include "src/main/tu_4BF70.h"
 #include "src/main/tu_7FE0.h"
@@ -73,13 +75,13 @@ void func_800BFF50(GameSubContext* self) {
             child = new Unk_800B1D20;
             break;
         case 3:
-            child = func_800C26D4(operator new(0x28));
+            child = new Unk_800B1EE8;
             break;
         case 1:
             child = new Unk_800B1DD0;
             break;
         case 7:
-            child = func_800C22EC(operator new(0x24));
+            child = new Unk_800B1E60;
             break;
         case 6:
             child = func_800C1094(operator new(0x238));

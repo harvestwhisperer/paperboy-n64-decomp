@@ -51,10 +51,10 @@ class Unk_800E69AC {
     Unk_800E69AC();
     ~Unk_800E69AC();
 
-    void func_800E47AC() asm("func_800E47AC");
+    s32 func_800E47AC() asm("func_800E47AC");
     void func_800E5BB8() asm("func_800E5BB8");
-    void func_800E6510() asm("func_800E6510");
-    void func_800E6750() asm("func_800E6750");
+    s32 func_800E6510() asm("func_800E6510");
+    s32 func_800E6750() asm("func_800E6750");
 };
 
 class Unk_800CB930 {
@@ -69,7 +69,9 @@ class Unk_800DA834 {
   public:
     /* 0x000 */ u8 pad0[0x84];
     /* 0x084 */ s32 unk84;
-    /* 0x088 */ u8 pad88[0x104 - 0x88];
+    /* 0x088 */ u8 pad88[0xC4 - 0x88];
+    /* 0x0C4 */ char unkC4[8];   // a level name
+    /* 0x0CC */ u8 padCC[0x104 - 0xCC];
 
     Unk_800DA834();
     ~Unk_800DA834();

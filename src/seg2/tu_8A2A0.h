@@ -4,8 +4,10 @@
 #include "common.h"
 #include "types/unk_800B1B40.h"
 
+class Unk_800B1E60;
+
 extern "C" {
-Unk_800B1B40* func_800C22EC(void*);
+void func_800C2194(Unk_800B1E60*);
 }
 
 #endif

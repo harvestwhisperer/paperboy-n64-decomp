@@ -38,7 +38,7 @@ void Unk_800B1DD0::vfunc3() {  // differs: levelName's address kept in a saved r
     black.g = 0;
     black.b = 0;
     black.a = 0xFF;
-    func_800CAAAC(D_801272D0, black);
+    D_801272D0->func_800CAAAC(black);
     names = new Unk_800CC5A0;
     ui = new Unk_800B6950;
     func_800DED84(ui);

@@ -6,7 +6,6 @@
 
 extern "C" {
 extern Unk_800B46D8* D_801272D0;
-void func_800CAAAC(Unk_800B46D8*, Unk_800B46D8_Color color);
 }
 
 #endif

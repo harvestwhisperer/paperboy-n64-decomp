@@ -34,6 +34,9 @@ class Unk_800B46D8 : public Unk_800B46D8_Base {
     /* 0x0C */ u8 padC[0x4];
     /* 0x10 */ GolRenderDevice* device;
     /* 0x14 */ u8 pad14[0x2378 - 0x14];
+
+    // Sets the background colour.
+    void func_800CAAAC(Unk_800B46D8_Color color) asm("func_800CAAAC");
 };
 SIZE_ASSERT(Unk_800B46D8, 0x2378);
 
