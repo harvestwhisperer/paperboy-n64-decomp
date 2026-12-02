@@ -5500,6 +5500,7 @@ D_800BD54C,rodata,,800BD54C,800BD64C,0x4,src/seg2/tu_ED560,literal,auto,9.999999
 D_800BD550,rodata,,800BD550,800BD650,0x4,src/seg2/tu_ED9F0,literal,auto,0.5f
 D_800BD554,rodata,,800BD554,800BD654,,pad/seg2_800BD554,,auto,linker padding after tu_ED9F0's .rodata
 D_800BD560,rodata,,800BD560,800BD660,,src/seg2/tu_EDB10,,auto,
+D_800BD798,rodata,,800BD798,800BD898,,pad/seg2_800BD798,,auto,linker padding after tu_EDB10's .rodata
 D_800BD7A0,rodata,,800BD7A0,800BD8A0,,src/seg2/tu_EDC30,,auto,object start after linker junk (tools/sect_junk.py)
 D_800BD7D0,rodata,,800BD7D0,800BD8D0,,link/seg2_ctors,,auto,
 addr_800BD7E0,const,,800BD7E0,800BD8E0,,link/seg2_ctors,,auto,end of seg2's static-destructor list (empty; = its start func_800BD7E0) in func_80007CB8

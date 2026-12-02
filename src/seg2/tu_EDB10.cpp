@@ -1,17 +1,36 @@
 #include "common.h"
+#include "types/render/unk_80003560.h"
+#include "types/render/draw_state.h"
 
-INCLUDE_ASM("src/seg2/tu_EDB10", func_80125730);
+void Unk_800BD560::vfunc23(s32 flags) {
+}
 
-INCLUDE_ASM("src/seg2/tu_EDB10", func_80125738);
+GolSurface* Unk_800BD560::vfunc6() {
+    return surface;
+}
 
-INCLUDE_ASM("src/seg2/tu_EDB10", func_80125744);
+void Unk_800BD560::vfunc7() {
+    if (drawState != NULL) {
+        drawState->func_80010A10(this);
+        drawState = NULL;
+    }
+}
 
-INCLUDE_ASM("src/seg2/tu_EDB10", func_8012577C);
+void Unk_800BD560::vfunc69(GolCommonDrawState* ds, GolSurface* surf) {
+    if (flags & 1) {
+        vfunc7();
+    }
+    this->surface = surf;
+    ds->func_80010A6C(this);
+    this->drawState = ds;
+    flags = 1;
+}
 
-INCLUDE_RODATA("src/seg2/tu_EDB10", D_800BD560);
+Unk_800BD560::Unk_800BD560() {
+    drawState = NULL;
+    surface = NULL;
+}
 
-INCLUDE_ASM("src/seg2/tu_EDB10", __12Unk_800BD560);
-
-INCLUDE_ASM("src/seg2/tu_EDB10", func_8012582C);
-
-INCLUDE_ASM("src/seg2/tu_EDB10", _._12Unk_800BD560);
+void Unk_800BD560::func_8012582C(GolSurface* surf) {
+    surface = surf;
+}

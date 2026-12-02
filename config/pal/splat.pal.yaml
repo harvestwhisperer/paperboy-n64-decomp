@@ -1017,6 +1017,7 @@ segments:
       - [0x85A30, .rodata, src/seg2/tu_ED9F0]
       - [0x85A34, rodatabin, pad/seg2_800BD554]
       - [0x85A40, .rodata, src/seg2/tu_EDB10]
+      - [0x85C78, rodatabin, pad/seg2_800BD798]
       - [0x85C80, .rodata, src/seg2/tu_EDC30]
       - [0x85CB0, rodata, link/seg2_ctors]
       - [0x85CC0, cpp, src/seg2/tu_85BC0]
