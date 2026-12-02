@@ -3,10 +3,13 @@
 
 #include "common.h"
 
+class Unk_8004BA10;
+
 extern "C" {
-extern s32 D_80076D20;
-void func_8004B848(s32, s32);
-void func_8004B878(s32, s32);
+extern Unk_8004BA10* D_80076D20;
+/* Unk_8004BA10::func_8004B848/func_8004B878, as tu_8EB0 calls them. */
+void func_8004B848(Unk_8004BA10*, s32);
+void func_8004B878(Unk_8004BA10*, s32);
 }
 
 #endif
