@@ -1,4 +1,5 @@
 #include "common.h"
+#include "src/main/tu_4C630.h"
 
 INCLUDE_ASM("src/main/tu_4C630", func_8004BA30);
 
@@ -16,7 +17,8 @@ INCLUDE_ASM("src/main/tu_4C630", func_8004BE54);
 
 INCLUDE_ASM("src/main/tu_4C630", func_8004BF3C);
 
-INCLUDE_ASM("src/main/tu_4C630", func_8004BF54);
+void func_8004BF54(void) {
+}
 
 INCLUDE_ASM("src/main/tu_4C630", func_8004BF5C);
 
