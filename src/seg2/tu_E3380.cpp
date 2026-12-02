@@ -1,5 +1,15 @@
 #include "common.h"
+#include "types/unk_8011AFC4.h"
 
-INCLUDE_ASM("src/seg2/tu_E3380", _._12Unk_8011AFC4);
+Unk_8011AFC4::~Unk_8011AFC4() {
+}
 
-INCLUDE_ASM("src/seg2/tu_E3380", __12Unk_8011AFC4);
+Unk_8011AFC4::Unk_8011AFC4() {
+    unk0 = 0x27;
+    unk4 = 0;
+    unk8 = 0;
+    unkC = 0;
+    unk10 = 0;
+    unk1C = 0;
+    unk14 = 0;
+}

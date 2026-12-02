@@ -63,8 +63,6 @@ struct FrustumData {
     /* 0x6C */ f32 planes[6][4];
 };
 
-extern "C" s32 func_80029480(FrustumData* frustum, f32* point, f32 radius);
-
 struct GolCameraBase {
     /* 0x000 */ GolTransformBase* node;
     /* 0x004 */ f32 fov;

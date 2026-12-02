@@ -91,13 +91,13 @@ s32 func_800292D0(FrustumData* frustum, f32* box) {
 }
 
 // Classifies a sphere against the six frustum planes: 0 outside, 1 crossing, 2 inside.
-s32 func_80029480(FrustumData* frustum, f32* point, f32 radius) {
+s32 func_80029480(FrustumData* frustum, Vec3f* point, f32 radius) {
     s32 inside = 0;
     f32(*plane)[4] = frustum->planes;
     f32(*end)[4] = frustum->planes + 6;
 
     while (plane < end) {
-        f32 dot = (*plane)[0] * point[0] + (*plane)[1] * point[1] + (*plane)[2] * point[2] + (*plane)[3];
+        f32 dot = (*plane)[0] * point->x + (*plane)[1] * point->y + (*plane)[2] * point->z + (*plane)[3];
 
         if (radius < dot) {
             inside++;

@@ -191,7 +191,7 @@ void GolModelEntity::vfunc6(Vec3f* point, DingoFrustumResult* result) {
     }
     Vec3f dpos;
     func_80122414(&dpos);
-    result->result = func_80029480((FrustumData*)point, (f32*)&dpos, func_801223AC());
+    result->result = func_80029480((FrustumData*)point, &dpos, func_801223AC());
 }
 
 void GolModelEntity::func_8002453C(Vec3f* point, DingoFrustumResult* result) {

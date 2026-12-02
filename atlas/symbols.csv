@@ -141,13 +141,14 @@ D_80000FE0,rodata,,80000FE0,80000FE0,,src/main/tu_12480,,auto,object start befor
 D_80000FE8,rodata,,80000FE8,80000FE8,,src/main/tu_12480,,auto,
 jtbl_80000FF0,rodata,,80000FF0,80000FF0,,src/main/tu_12480,,auto,
 _vt.10GolBmpFile,rodata,,80001068,80001068,,src/main/tu_12480,,tentative,
-D_800010C0,rodata,,800010C0,800010C0,,src/main/tu_146D0,,auto,
+D_800010C0,rodata,,800010C0,800010C0,0x4,src/main/tu_146D0,literal,auto,0.008726646f (pi/360)
 _vt.13GolCameraBase,rodata,,800010C8,800010C8,,src/main/tu_146D0,,tentative,
-D_80001128,rodata,,80001128,80001128,,src/main/tu_146D0,,auto,
-D_8000112C,rodata,,8000112C,8000112C,,src/main/tu_146D0,,auto,
-D_80001130,rodata,,80001130,80001130,,src/main/tu_146D0,,auto,
-D_80001134,rodata,,80001134,80001134,,src/main/tu_146D0,,auto,
-_vt.16GolTransformBase,rodata,,80001140,80001140,,src/main/tu_168C0,,tentative,
+D_80001128,rodata,,80001128,80001128,0x4,src/main/tu_146D0,literal,auto,40.0f
+D_8000112C,rodata,,8000112C,8000112C,0x4,src/main/tu_146D0,literal,auto,1.3333334f
+D_80001130,rodata,,80001130,80001130,0x4,src/main/tu_146D0,literal,auto,2.0f
+D_80001134,rodata,,80001134,80001134,0x4,src/main/tu_146D0,literal,auto,200.0f
+D_80001138,rodata,,80001138,80001138,,pad/main_80001138,,auto,linker padding after tu_146D0's .rodata
+_vt.16GolTransformBase,rodata,,80001140,80001140,,src/main/tu_168C0,static,tentative,local copy: all-pure class; emitted by the TU that constructs one
 jtbl_800011E0,rodata,,800011E0,800011E0,,src/main/tu_16970,,auto,
 _vt.10GolSurface,rodata,,80001258,80001258,,src/main/tu_16970,,tentative,
 D_800012C8,rodata,,800012C8,800012C8,,pad/main_800012C8,,auto,linker padding after tu_16970's .rodata
@@ -201,10 +202,10 @@ D_800019E4,rodata,,800019E4,800019E4,,src/main/tu_21F80,literal,auto,
 D_800019EC,rodata,,800019EC,800019EC,,src/main/tu_21F80,,auto,""": Material assignment failed""; kept as asm: the C would emit it before .gdb"
 _vt.12Unk_80001A10,rodata,,80001A10,80001A10,,src/main/tu_21F80,static,auto,local copy (the compiler emits it in each TU that constructs one; only this TU does)
 _vt.17GolOrientedEntity,rodata,,80001AC0,80001AC0,,src/main/tu_22520,,tentative,
-D_80001B60,rodata,,80001B60,80001B60,,src/main/tu_22520,,auto,
-D_80001B64,rodata,,80001B64,80001B64,,src/main/tu_22520,,auto,
-D_80001B68,rodata,,80001B68,80001B68,,src/main/tu_22520,,auto,
-D_80001B6C,rodata,,80001B6C,80001B6C,,src/main/tu_22520,,auto,
+D_80001B60,rodata,,80001B60,80001B60,0x4,src/main/tu_22520,literal,auto,-1.0f
+D_80001B64,rodata,,80001B64,80001B64,0x4,src/main/tu_22520,literal,auto,1.0f
+D_80001B68,rodata,,80001B68,80001B68,0x4,src/main/tu_22520,literal,auto,-1.0f
+D_80001B6C,rodata,,80001B6C,80001B6C,0x4,src/main/tu_22520,literal,auto,-1.0f
 D_80001B70,rodata,,80001B70,80001B70,,src/main/tu_23450,literal,auto,
 D_80001B74,rodata,,80001B74,80001B74,,src/main/tu_23450,literal,auto,
 jtbl_80001B80,rodata,,80001B80,80001B80,,src/main/tu_23450,literal,auto,
@@ -295,9 +296,10 @@ D_8000283C,rodata,,8000283C,8000283C,,src/main/tu_2A930,,auto,
 D_80002840,rodata,,80002840,80002840,,src/main/tu_2A930,,auto,
 D_80002844,rodata,,80002844,80002844,,src/main/tu_2A930,,auto,
 _vt.12GolTransform,rodata,,80002850,80002850,,src/main/tu_2B9C0,,tentative,
-D_800028F0,rodata,,800028F0,800028F0,,src/main/tu_2B9C0,,auto,
-D_800028F4,rodata,,800028F4,800028F4,,src/main/tu_2B9C0,,auto,
-D_800028F8,rodata,,800028F8,800028F8,,src/main/tu_2B9C0,,auto,
+D_800028F0,rodata,,800028F0,800028F0,0x4,src/main/tu_2B9C0,literal,auto,2.0f
+D_800028F4,rodata,,800028F4,800028F4,0x4,src/main/tu_2B9C0,literal,auto,1.0f
+D_800028F8,rodata,,800028F8,800028F8,0x4,src/main/tu_2B9C0,literal,auto,1.0f
+D_800028FC,rodata,,800028FC,800028FC,,pad/main_800028FC,,auto,linker padding after tu_2B9C0's .rodata
 D_80002900,rodata,,80002900,80002900,,src/main/tu_2C6A0,literal,auto,
 D_80002904,rodata,,80002904,80002904,,pad/main_80002904,,auto,linker padding after tu_2C6A0's .rodata
 D_80002910,rodata,,80002910,80002910,,src/main/tu_2C9A0,literal,auto,
@@ -5366,11 +5368,12 @@ D_800BCBD0,rodata,,800BCBD0,800BCCD0,,src/seg2/tu_E5AB0,,auto,
 D_800BCBD4,rodata,,800BCBD4,800BCCD4,,src/seg2/tu_E5AB0,,auto,
 D_800BCBE0,rodata,,800BCBE0,800BCCE0,,src/seg2/tu_E5AB0,,auto,
 D_800BCC90,rodata,,800BCC90,800BCD90,,src/seg2/tu_E5AB0,,auto,
-D_800BCCB0,rodata,,800BCCB0,800BCDB0,,src/seg2/tu_E7550,,auto,
-D_800BCCB4,rodata,,800BCCB4,800BCDB4,,src/seg2/tu_E7550,,auto,
-D_800BCCC0,rodata,,800BCCC0,800BCDC0,,src/seg2/tu_E7550,,auto,
+D_800BCCB0,rodata,,800BCCB0,800BCDB0,,src/seg2/tu_E7550,literal,auto,(assert message)
+D_800BCCB4,rodata,,800BCCB4,800BCDB4,,src/seg2/tu_E7550,literal,auto,.bvb (binary volume file extension)
+D_800BCCC0,rodata,,800BCCC0,800BCDC0,0xB0,src/seg2/tu_E7550,static,auto,local copy of _vt.12Unk_80001910 (the compiler emits it in each TU that constructs one)
 _vt.17GolBoundingVolume,rodata,,800BCD70,800BCE70,,src/seg2/tu_E7550,,tentative,
-D_800BCD90,rodata,,800BCD90,800BCE90,,src/seg2/tu_E7550,,auto,
+D_800BCD90,rodata,,800BCD90,800BCE90,0x4,src/seg2/tu_E7550,literal,auto,9.313226e-10f (1 / 2^30)
+D_800BCD94,rodata,,800BCD94,800BCE94,,pad/seg2_800BCD94,,auto,linker padding after tu_E7550's .rodata
 D_800BCDA0,rodata,,800BCDA0,800BCEA0,,src/seg2/tu_E8FD0,,auto,
 D_800BCDA4,rodata,,800BCDA4,800BCEA4,,src/seg2/tu_E8FD0,,auto,
 jtbl_800BCDB0,rodata,,800BCDB0,800BCEB0,,src/seg2/tu_E8FD0,,auto,
@@ -5390,9 +5393,10 @@ jtbl_800BD070,rodata,,800BD070,800BD170,,src/seg2/tu_E9AE0,,auto,
 D_800BD0A0,rodata,,800BD0A0,800BD1A0,,src/seg2/tu_E9AE0,,auto,
 D_800BD150,rodata,,800BD150,800BD250,,src/seg2/tu_E9AE0,,auto,
 _vt.14GolWorldEntity,rodata,,800BD1B0,800BD2B0,,src/seg2/tu_EA5D0,,tentative,
-D_800BD250,rodata,,800BD250,800BD350,,src/seg2/tu_EA5D0,,auto,
-D_800BD254,rodata,,800BD254,800BD354,,src/seg2/tu_EA5D0,,auto,
-D_800BD258,rodata,,800BD258,800BD358,,src/seg2/tu_EA5D0,,auto,
+D_800BD250,rodata,,800BD250,800BD350,0x4,src/seg2/tu_EA5D0,literal,auto,1.0f
+D_800BD254,rodata,,800BD254,800BD354,0x4,src/seg2/tu_EA5D0,literal,auto,1.0f
+D_800BD258,rodata,,800BD258,800BD358,0x4,src/seg2/tu_EA5D0,literal,auto,9.999999934e+36f
+D_800BD25C,rodata,,800BD25C,800BD35C,,pad/seg2_800BD25C,,auto,linker padding after tu_EA5D0's .rodata
 D_800BD260,rodata,,800BD260,800BD360,,src/seg2/tu_EAD50,,auto,
 D_800BD264,rodata,,800BD264,800BD364,,src/seg2/tu_EAD50,,auto,
 _vt.12Unk_800BD268,rodata,,800BD268,800BD368,,src/seg2/tu_EAD50,,auto,
@@ -5419,11 +5423,12 @@ D_800BD364,rodata,,800BD364,800BD464,,src/seg2/tu_ECC20,,auto,
 _vt.12Unk_800BD370,rodata,,800BD370,800BD470,,src/seg2/tu_ECC20,,auto,
 _vt.12Unk_800BD420,rodata,,800BD420,800BD520,,src/seg2/tu_ECC20,,auto,
 _vt.12GolBillboard,rodata,,800BD490,800BD590,,src/seg2/tu_ED560,,tentative,
-D_800BD540,rodata,,800BD540,800BD640,,src/seg2/tu_ED560,,auto,
-D_800BD544,rodata,,800BD544,800BD644,,src/seg2/tu_ED560,,auto,
-D_800BD548,rodata,,800BD548,800BD648,,src/seg2/tu_ED560,,auto,
-D_800BD54C,rodata,,800BD54C,800BD64C,,src/seg2/tu_ED560,,auto,
-D_800BD550,rodata,,800BD550,800BD650,,src/seg2/tu_ED9F0,,auto,
+D_800BD540,rodata,,800BD540,800BD640,0x4,src/seg2/tu_ED560,literal,auto,9.999999934e+36f
+D_800BD544,rodata,,800BD544,800BD644,0x4,src/seg2/tu_ED560,literal,auto,0.5f
+D_800BD548,rodata,,800BD548,800BD648,0x4,src/seg2/tu_ED560,literal,auto,1.0f
+D_800BD54C,rodata,,800BD54C,800BD64C,0x4,src/seg2/tu_ED560,literal,auto,9.999999934e+36f
+D_800BD550,rodata,,800BD550,800BD650,0x4,src/seg2/tu_ED9F0,literal,auto,0.5f
+D_800BD554,rodata,,800BD554,800BD654,,pad/seg2_800BD554,,auto,linker padding after tu_ED9F0's .rodata
 D_800BD560,rodata,,800BD560,800BD660,,src/seg2/tu_EDB10,,auto,
 D_800BD7A0,rodata,,800BD7A0,800BD8A0,,src/seg2/tu_EDC30,,auto,object start after linker junk (tools/sect_junk.py)
 D_800BD7D0,rodata,,800BD7D0,800BD8D0,,link/seg2_ctors,,auto,
@@ -7899,10 +7904,10 @@ func_8011F7B4,func,,8011F7B4,8011F9B4,,src/seg2/tu_E7550,,auto,
 func_8011FF88,func,,8011FF88,80120188,,src/seg2/tu_E7550,,auto,
 func_801200B0,func,,801200B0,801202B0,,src/seg2/tu_E7550,,auto,
 func_8012016C,func,,8012016C,8012036C,,src/seg2/tu_E7550,,auto,
-func_80120178,func,,80120178,80120378,,src/seg2/tu_E7550,,auto,
-func_801201A8,func,,801201A8,801203A8,,src/seg2/tu_E7550,,auto,
-func_801201C4,func,,801201C4,801203C4,,src/seg2/tu_E7550,,auto,
-func_80120200,func,,80120200,80120400,,src/seg2/tu_E7550,,auto,
+func_80120178,func,,80120178,80120378,,src/seg2/tu_E7550,static,auto,BspNode::dot (static copy of an inline member)
+func_801201A8,func,,801201A8,801203A8,,src/seg2/tu_E7550,static,auto,BspNode::getNormal (static copy of an inline member)
+func_801201C4,func,,801201C4,801203C4,,src/seg2/tu_E7550,static,auto,BspNode::setNormalFromInt (static copy of an inline member)
+func_80120200,func,,80120200,80120400,,src/seg2/tu_E7550,static,auto,BspNode::setNormal (static copy of an inline member)
 func_8012021C,func,,8012021C,8012041C,,src/seg2/tu_E7550,,auto,
 func_80120344,func,,80120344,80120544,,src/seg2/tu_E7550,,auto,
 func_8012084C,func,,8012084C,80120A4C,,src/seg2/tu_E7550,,auto,
@@ -7911,7 +7916,7 @@ func_80120A04,func,,80120A04,80120C04,,src/seg2/tu_E7550,,auto,
 func_80120AD0,func,,80120AD0,80120CD0,,src/seg2/tu_E7550,,auto,
 _._17GolBoundingVolume,func,,80120AF8,80120CF8,,src/seg2/tu_E7550,,tentative,
 __17GolBoundingVolume,func,,80120B54,80120D54,,src/seg2/tu_E7550,,tentative,
-func_80120B94,func,,80120B94,80120D94,,src/seg2/tu_E7550,,auto,
+func_80120B94,func,,80120B94,80120D94,,src/seg2/tu_E7550,static,auto,local copy of Unk_80001910's implicit destructor (_._12Unk_80001910)
 func_80120BB0,func,,80120BB0,80120DB0,,src/seg2/tu_E7550,,auto,
 func_80120BBC,func,,80120BBC,80120DBC,,src/seg2/tu_E7550,,auto,
 func_80120BC4,func,,80120BC4,80120DC4,,src/seg2/tu_E7550,,auto,
@@ -8247,7 +8252,8 @@ D_80129570,data,,80129570,80129780,,src/seg2/tu_E1810,,auto,
 D_80129580,data,,80129580,80129790,,src/seg2/tu_E1810,,auto,
 D_80129590,data,,80129590,801297A0,,src/seg2/tu_E1CC0,,auto,
 D_801295A0,data,,801295A0,801297B0,,src/seg2/tu_E5AB0,,auto,
-D_801295B0,data,,801295B0,801297C0,,src/seg2/tu_E7550,,auto,
+D_801295B0,data,,801295B0,801297C0,0x4,src/seg2/tu_E7550,global,auto,heap the volumes allocate from (set by func_8012016C)
+D_801295B4,data,,801295B4,801297C4,,pad/seg2_801295B4,,auto,linker padding after tu_E7550's .data
 D_801295C0,data,,801295C0,801297D0,,src/seg2/tu_EAD50,,auto,
 D_801295D0,data,,801295D0,801297E0,,src/seg2/tu_EB720,,auto,
 D_801295E0,bss,,801295E0,801297F0,,src/seg2/tu_88330,,auto,
@@ -8255,10 +8261,10 @@ D_801295F0,bss,,801295F0,80129800,,src/seg2/tu_A2C70,,auto,
 D_80129600,bss,,80129600,80129810,,src/seg2/tu_C2F00,,auto,
 D_80129610,bss,,80129610,80129820,,src/seg2/tu_C2F00,,auto,
 D_80129620,bss,,80129620,80129830,,src/seg2/tu_CA860,,auto,
-D_80129650,bss,,80129650,80129860,,src/seg2/tu_E7550,,auto,
-D_80129660,bss,,80129660,80129870,,src/seg2/tu_E7550,,auto,
-D_80129670,bss,,80129670,80129880,,src/seg2/tu_E7550,,auto,
-D_80129680,bss,,80129680,80129890,,src/seg2/tu_E7550,,auto,
+D_80129650,bss,,80129650,80129860,0xC,src/seg2/tu_E7550,static,auto,scratch vector of the ray test
+D_80129660,bss,,80129660,80129870,0xC,src/seg2/tu_E7550,static,auto,scratch vector of the ray test
+D_80129670,bss,,80129670,80129880,0xC,src/seg2/tu_E7550,static,auto,scratch vector of the ray test
+D_80129680,bss,,80129680,80129890,0xC,src/seg2/tu_E7550,static,auto,scratch vector of the ray test
 D_80129690,rodata,,80129690,801298A0,,src/seg3/tu_F5430,,auto,
 D_801296B0,rodata,,801296B0,801298C0,,src/seg3/tu_F5430,,auto,
 D_801296B4,rodata,,801296B4,801298C4,,src/seg3/tu_F5430,,auto,
