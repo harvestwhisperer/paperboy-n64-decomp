@@ -9,7 +9,7 @@
 - Fields: `next` (effects of one owner form a list; slots 3/4 pass on down it), `owner`
   (`Unk_800BC6D0_Owner`, the world entity that made it), `record`, `type`, `priority` (s8,
   orders the slots of a `Unk_8011C9A4` list), `unk1C` (on/off: slots 9/10).
-- Data owned: `.rodata` vtable `D_800BC6D0` (12 slots; the word after it is junk).
+- Data owned: `.rodata` vtable `_vt.12Unk_800BC6D0` (12 slots; the word after it is junk).
 - Types: `include/types/unk_800BC6D0.h`, `unk_800BBAA0.h`, `unk_800BC6D0_owner.h`.
 - Emission: the ROM has the overridden slots first (12, 11, 10, 9, 4, 3, 2, 6), the vtable,
   then destructor, constructor, accessors, slots 8 and 7: the inline tail of a class whose
@@ -27,7 +27,7 @@
 | `func_80119138` | slot 3 (dt): passes on, then starts/stops against the master |  | matching |  |
 | `func_801191D4` | slot 2: the base's |  | matching |  |
 | `func_801191F0` | slot 6 (type, owner, record): stores them, base slot 1 | factory | matching |  |
-| `func_80119214`, `func_80119238` | destructor, constructor | subclasses | NON_MATCHING tier 1: rename pending (constructor/destructor/vtable need their mangled names) | `_._12Unk_800BC6D0`, `__12Unk_800BC6D0` |
+| `_._12Unk_800BC6D0`, `func_80119238` | destructor, constructor | subclasses | NON_MATCHING tier 1: rename pending (constructor/destructor/vtable need their mangled names) | `_._12Unk_800BC6D0`, `__12Unk_800BC6D0` |
 | `func_80119280`..`func_801192D4` | accessors (priority, on-and-active, active, on, next, record) | none (inline tail) | matching |  |
 | `func_801192E0`, `func_801192E8` | slots 8/7: empty |  | matching |  |
 

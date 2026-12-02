@@ -20,11 +20,11 @@
 | `func_800BE9EC` | `vfunc16`: create the subsystems | asm (~25 foreign classes) | |
 | `func_800BF568` | `vfunc17`: destroy them | asm (same) | |
 | `func_800BFA74`..`func_800BFA8C` | four empty methods | matching | |
-| `func_800BFA94` | destructor | NON_MATCHING tier 1: matches, waits for its name | `_._12Unk_800B1938` |
-| `func_800BFAC0` | constructor | NON_MATCHING tier 1: matches, waits for the vtable's name | `__12Unk_800B1938` |
+| `_._12Unk_800B1938` | destructor | NON_MATCHING tier 1: matches, waits for its name | `_._12Unk_800B1938` |
+| `__12Unk_800B1938` | constructor | NON_MATCHING tier 1: matches, waits for the vtable's name | `__12Unk_800B1938` |
 
 ## Reported to the coordinator
-- Renames: `D_800B1938 -> _vt.12Unk_800B1938`, `func_800BFAC0 -> __12Unk_800B1938`,
-  `func_800BFA94 -> _._12Unk_800B1938`.
+- Renames: `_vt.12Unk_800B1938 -> _vt.12Unk_800B1938`, `__12Unk_800B1938 -> __12Unk_800B1938`,
+  `_._12Unk_800B1938 -> _._12Unk_800B1938`.
 - `Unk_80000680::vfunc16(const char*, s32)` (the session is called with ("paperboy.udb", 1)).
 - `func_800081A0` (tu_8DA0, M1) is passed `D_80125894` (an `Unk_800B1938*`); tu_88330 casts it.

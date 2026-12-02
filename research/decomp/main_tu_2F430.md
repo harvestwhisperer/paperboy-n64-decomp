@@ -2,7 +2,7 @@
 
 ## Summary
 - Purpose: `Unk_80002BC8`, a render-device resource (seg2 base `Unk_800BD150`, vtable
-  `D_800BD150` in `tu_E9AE0`, a node of `GolRenderDevice`'s list 0 like `Unk_80024F30`) holding
+  `_vt.12Unk_800BD150` in `tu_E9AE0`, a node of `GolRenderDevice`'s list 0 like `Unk_80024F30`) holding
   `count` materials (`Unk_80002C28`: a `GolMaterial` with a loaded flag, methods in
   `tu_2F700`). Slot 3 releases them, 4 unloads all, 6 allocates, 7 loads material i, 11 returns
   material i; slot 5 calls the base's `func_80121E50`.
@@ -35,5 +35,5 @@
   `__12Unk_80002BC8 -> __12Unk_80002BC8` (auto). Then drop the `asm(".set ...")` and the dtor's
   `#ifdef`, and the ctor's asm label.
 - seg2 classes modelled here (no owner this pass): `Unk_800BD150` (tu_E9AE0). It and
-  `D_800BCE78`'s class (tu_E8FD0, base of `Unk_80002AC8`) are both `Unk_80024F30` nodes; once
+  `_vt.12Unk_800BCE78`'s class (tu_E8FD0, base of `Unk_80002AC8`) are both `Unk_80024F30` nodes; once
   seg2 is decompiled they should share that base.

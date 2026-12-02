@@ -109,10 +109,8 @@ void* func_800C6338(void* p) {
     return p;
 }
 
-INCLUDE_RODATA("src/seg2/tu_8D9F0", D_800B4028);
+INCLUDE_RODATA("src/seg2/tu_8D9F0", _vt.12Unk_800B4028);
 
-// The compiler's name for the vtable until the atlas has it.
-asm(".globl _vt.12Unk_800B4028\n.set _vt.12Unk_800B4028, D_800B4028");
 
 Unk_800B4028::Unk_800B4028() {
     alphaIndex = D_80127244;
@@ -140,4 +138,4 @@ const char* func_800C63B4(s32 value, const char* name) {
 }
 
 // The class's implicit destructor (emitted with the vtable, which stays asm).
-INCLUDE_ASM("src/seg2/tu_8D9F0", func_800C6448);
+INCLUDE_ASM("src/seg2/tu_8D9F0", _._12Unk_800B4028);

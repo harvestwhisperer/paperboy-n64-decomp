@@ -16,11 +16,11 @@
 | `func_80116168` | vfunc4: draws the animated model | matching |
 | `func_801161AC` | vfunc3 | matching |
 | `func_8011620C` | vfunc2: releases the parts | matching |
-| `func_801162C0`, `func_801162E4` | destructor, constructor | matching |
+| `_._12Unk_800BC418`, `__12Unk_800BC418` | destructor, constructor | matching |
 | `func_8011633C`, `func_80116344` | vfunc12: 0, vfunc10: 1 | matching |
 | `func_8011634C` | the shown part's database data | matching |
 
 ## Reported to the coordinator
-- Renames: `D_800BC418 -> _vt.12Unk_800BC418`, `func_801162C0 -> _._12Unk_800BC418`,
-  `func_801162E4 -> __12Unk_800BC418`. New header `src/seg2/tu_BA380.h`; `D_801286E0` declared in
+- Renames: `_vt.12Unk_800BC418 -> _vt.12Unk_800BC418`, `_._12Unk_800BC418 -> _._12Unk_800BC418`,
+  `__12Unk_800BC418 -> __12Unk_800BC418`. New header `src/seg2/tu_BA380.h`; `D_801286E0` declared in
   `tu_CA860.h`.

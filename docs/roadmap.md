@@ -124,7 +124,7 @@ Open from phase 4:
 - [x] Splat labels that ran into the junk after them split (`sect_junk.py --apply`, 13 rows); a
   vtable's owner is the TU of the methods only it holds (`D_8012C920` → `tu_108580`, `D_800B57B8`
   → `tu_9E2B0`); a TU change right after junk is preferred; `tu_scan.py` counts a vtable as used
-  by its own methods. No vtable's own methods span two TUs but `D_800B1938` (`tu_85BC0` and
+  by its own methods. No vtable's own methods span two TUs but `_vt.12Unk_800B1938` (`tu_85BC0` and
   `tu_86D20`, a pad apart)
 
 Open from phase 5:
@@ -306,7 +306,7 @@ Open from phase 6:
   - [ ] Types to unify: `Unk_80025E7C_Item` is `WorldNode`; `Unk_80025E7C_Skeleton` is
     `Unk_80003140` (and W3's `Unk_8001EBF0`); `SceneTarget` is `GolModelEntity`; split
     `Unk_80024F30` into a node base and per-list classes (the seg2 class with vtable
-    `D_800BCE78`; `Unk_800BD420` may be it); `Unk_8004D350_Voice`/`_Listener` are views of
+    `_vt.12Unk_800BCE78`; `Unk_800BD420` may be it); `Unk_8004D350_Voice`/`_Listener` are views of
     `tu_4C630`'s voice class and `Unk_8003C700`; `Unk_800051A0_Sub` is `Unk_800050C0`;
     `Unk_8000C780` survives only as a forward declaration
   - [ ] Reported class changes: `GolTransform` local/world matrices at 0x10/0x50 (lets

@@ -132,13 +132,9 @@ void Unk_8011C9A4::func_8011C978(s32 kind) {
     this->kind = kind;
 }
 
-#ifdef NON_MATCHING
-// differs: rename pending (_._12Unk_8011C9A4)
+
 Unk_8011C9A4::~Unk_8011C9A4() {
 }
-#else
-INCLUDE_ASM("src/seg2/tu_E47D0", func_8011C980);
-#endif
 
 Unk_8011C9A4::Unk_8011C9A4() {
     kind = 7;

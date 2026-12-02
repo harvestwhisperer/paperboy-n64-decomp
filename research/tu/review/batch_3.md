@@ -118,7 +118,7 @@ Purpose: the heap allocator. Free-list blocks have packed headers: 25-bit size, 
   `bind__4HeapPUcUlUlUl`. One object.
 
 ### src/main/tu_4BF70
-Purpose: the global heap instance (static ctor `func_8004B370` initialises `D_800768F0`), the
+Purpose: the global heap instance (static ctor `_GLOBAL_.I.D_800768F0` initialises `D_800768F0`), the
 heap stack (`D_80076B00`/`D_80076B40`) and operator new/delete (`__builtin_new`/`__builtin_delete`).
 - Rejected `func_8004B390` (`open`): the ctor-list function and new/delete share `D_800768F0`
   (evidence kind d). One object.
@@ -184,26 +184,26 @@ tu_4E3C0.
 Purpose: the user database. `func_800BFE5C` loads "GameData\paperboy.udb"; the singleton is
 `D_801258C0`. All five functions are called from tu_88330.
 - Rejected `func_800BFE30` (`open`): same class, same caller.
-  Rejected `func_800BFF00` (`open`): the trailing singleton pair. One object.
+  Rejected `_._12Unk_800BFF2C` (`open`): the trailing singleton pair. One object.
 
 ### src/seg2/tu_88A80
-Purpose: two game-state classes. The cinema/movie state has vtable `D_800B1C40` ("MOVIES",
+Purpose: two game-state classes. The cinema/movie state has vtable `_vt.12Unk_800B1C40` ("MOVIES",
 `PBOY.CDB`, `CINEMA.LDB`, the "FTONE".."GAMEEND" sequence) and private `.data`
-`D_801258E0`/`D_801258E4`. The main-level state has vtable `D_800B1CB0` (`MT.LDB`, "LV1", "BG"); pal
+`D_801258E0`/`D_801258E4`. The main-level state has vtable `_vt.12Unk_800B1CB0` (`MT.LDB`, "LV1", "BG"); pal
 adds a virtual, `func_pal_800C1794`, at its end.
-- **Cut before `func_800C1120`, proven.** Verdict `open+` (strings, then `D_800B1C40` left;
-  `D_800B1C90` and `D_800B1CB0` right). Each vtable holds only its own side. The left's private
+- **Cut before `func_800C1120`, proven.** Verdict `open+` (strings, then `_vt.12Unk_800B1C40` left;
+  `D_800B1C90` and `_vt.12Unk_800B1CB0` right). Each vtable holds only its own side. The left's private
   `.data` is used only on the left (`func_800C1110` is the last user). No calls cross. Each state
   class is its own object in tu_89A50 and tu_89D80.
-- Rejected `func_800C1590` (`open+`): inside the `D_800B1CB0` class.
+- Rejected `func_800C1590` (`open+`): inside the `_vt.12Unk_800B1CB0` class.
 
 ### src/seg2/tu_89A50
-Purpose: the pregame state ("UI", `PREGAME.LDB`, "NEIG"), vtable `D_800B1D20`.
-- Rejected `func_800C1840` and `func_800C1920` (`open+`): both are slots of `D_800B1D20`. One object.
+Purpose: the pregame state ("UI", `PREGAME.LDB`, "NEIG"), vtable `_vt.12Unk_800B1D20`.
+- Rejected `func_800C1840` and `_._12Unk_800B1D20` (`open+`): both are slots of `_vt.12Unk_800B1D20`. One object.
 
 ### src/seg2/tu_89D80
-Purpose: the front-end UI state (`UI.LDB`, "LIC0", "TOP", "GMWM", "CRED"), vtable `D_800B1DD0`.
-- Rejected `func_800C1D30` (`open+`): a slot of `D_800B1DD0`. One object.
+Purpose: the front-end UI state (`UI.LDB`, "LIC0", "TOP", "GMWM", "CRED"), vtable `_vt.12Unk_800B1DD0`.
+- Rejected `func_800C1D30` (`open+`): a slot of `_vt.12Unk_800B1DD0`. One object.
 
 ### src/seg2/tu_8AB10
 Purpose: two chunk-file loaders. `func_800C2730` loads "BBB" and is called from tu_90C10.
@@ -244,16 +244,16 @@ creators.
 - Rejected `func_800CAB50` and `func_800CAB70` (`open`): the trailing class-body run. One object.
 
 ### src/seg2/tu_92F70
-Purpose: left, `func_800CAB90`/`func_800CABB4`, is the dtor/ctor of a class with vtable `D_800B4700`.
+Purpose: left, `_._12Unk_800B4700`/`func_800CABB4`, is the dtor/ctor of a class with vtable `_vt.12Unk_800B4700`.
 Its virtuals are in seg3 tu_EA5D0 and its callers in tu_BFF50. Right,
-`func_800CABF0`..`func_800CAE88`, is a six-string record class (vtable `D_800B47B0` at +0x44; six
-string setters, a free function, dtor `func_800CAE58`, ctor `func_800CAE88`), used by tu_8BA90,
+`func_800CABF0`..`__12Unk_800B47B0`, is a six-string record class (vtable `D_800B47B0` at +0x44; six
+string setters, a free function, dtor `_._12Unk_800B47B0`, ctor `__12Unk_800B47B0`), used by tu_8BA90,
 tu_94AA0, tu_96EA0 and tu_98090.
-- **Cut before `func_800CABF0`, proven.** Verdict `open+` (`D_800B4700` left, `D_800B47B0` right).
+- **Cut before `func_800CABF0`, proven.** Verdict `open+` (`_vt.12Unk_800B4700` left, `D_800B47B0` right).
   The classes and vtables are separate (each ctor/dtor stores only its own). No calls cross, and the
   caller sets are disjoint (seg3 vs seg2).
 - Rejected `func_800CAC90` and `func_800CADC0` (`open+`): inside the string record class.
-  `func_800CABF0`, `func_800CAE58` and `func_800CAE88` share one caller set.
+  `func_800CABF0`, `_._12Unk_800B47B0` and `__12Unk_800B47B0` share one caller set.
 
 ### src/seg2/tu_932C0
 Purpose: a settings/map object. It has a flag set at +0xB8 (tu_4B220 helpers) and five "NONE" name
@@ -290,34 +290,34 @@ Right, `func_800CC600`..`func_800CC6AC`, is another singleton (`D_80127320`) hol
 - **Cut before `func_800CC600`, proven.** Verdict `open+` (`D_800B47F0` and the
   `D_80127310` `.data` block left, the `D_80127320` block right). Private `.data` is disjoint, and
   `D_80127320` starts a new 0x10 block although `D_80127314` needs only 4 bytes. Each side ends in its
-  own singleton pair (`func_800CC500`/`func_800CC5A0` and `func_800CC680`/`func_800CC6AC`). No calls
+  own singleton pair (`_._12Unk_800CC5A0`/`func_800CC5A0` and `_._12Unk_800CC6AC`/`func_800CC6AC`). No calls
   cross.
 - Rejected `func_800CC420` (`open`): it calls `func_800CC358`, a left-only helper also called by
   `func_800CC3B8`.
-  Rejected `func_800CC440` and `func_800CC500` (`open`): inside the string class and its table; no
+  Rejected `func_800CC440` and `_._12Unk_800CC5A0` (`open`): inside the string class and its table; no
   positive evidence.
-  Rejected `func_800CC680` (`open+`): it would split the right singleton's dtor/ctor from its methods.
+  Rejected `_._12Unk_800CC6AC` (`open+`): it would split the right singleton's dtor/ctor from its methods.
 
 ### src/seg2/tu_94AA0
 Purpose: the level loader (`levels\`, `*.LDB`/`*.LDF`) and level state. It holds seg2's only
 static-ctor entry, `func_800CD398`.
 - Rejected `func_800CDBF0`, `func_800CDC60`, `func_800CDCE0`, `func_800CDD10`, `func_800CDD40`,
-  `func_800CDDB0`, `func_800CDE10`, `func_800CDE30` and `func_800CDEF0` (`open`). All are in the
-  trailing run, whose members `func_800CDE10`, `func_800CDE24`, `func_800CDE8C` and `func_800CDEF0`
+  `func_800CDDB0`, `func_800CDE10`, `func_800CDE30` and `__12Unk_800CDEF0` (`open`). All are in the
+  trailing run, whose members `func_800CDE10`, `func_800CDE24`, `_._12Unk_800CDEF0` and `__12Unk_800CDEF0`
   are called only from `func_800CC6C0`, `func_800CCAAC`, `func_800CC924` and `func_800CDA70`. One
   object.
 
 ### src/seg2/tu_96380
 Purpose: a named-object registry (": Duplicate name encountered") and the base class with vtable
-`D_800B48A8` (`func_800CE26C`/`func_800CE2A4` sit in five derived vtables).
+`_vt.12Unk_800B48A8` (`func_800CE26C`/`func_800CE2A4` sit in five derived vtables).
 - Rejected `func_800CE3B0` (`open`): an unreferenced tail. One object.
 
 ### src/seg2/tu_96EA0
 Purpose: left, `func_800CEAC0`..`func_800CEC40`, is a subclass of tu_92F70's string record (vtable
-`D_800B4960`; `func_800CEB88`/`func_800CEBB4` wrap `func_800CAE58`/`func_800CAE88`) with singleton
+`_vt.12Unk_800B4960`; `_._12Unk_800B4960`/`func_800CEBB4` wrap `_._12Unk_800B47B0`/`__12Unk_800B47B0`) with singleton
 `D_801274C0`, used by tu_8A720. Right, `func_800CEC50`..`func_800CFC7C`, is level runtime: an
 osGetTime timer, and object passes over tu_94AA0's level data `D_80127330`.
-- **Cut before `func_800CEC50`, proven.** Verdict `open+` (`D_800B4960` and the `D_801274C0` `.data`
+- **Cut before `func_800CEC50`, proven.** Verdict `open+` (`_vt.12Unk_800B4960` and the `D_801274C0` `.data`
   block left; `D_800B4980`.. and `D_801274D0`.. right). Private `.data` is disjoint. The left ends
   with its singleton getter `func_800CEC40`. The right's helpers (`func_800CF9CC`,
   `func_800CF5B8`..`func_800CF9E8`) are called only from the right. No calls cross.
@@ -353,12 +353,12 @@ src/main/tu_49630	func_80048E80	proven	open+; PI-DMA stream base (vtable _vt.7Ro
 src/main/tu_49630	func_80049150	likely	open+; separate class _vt.12Unk_800050C0/_vt.12Unk_800050E8 (MI over tu_4A000 pak manager), no cross calls
 src/main/tu_4A000	prepare__12Unk_800052E0	proven	open+; pak manager _vt.12Unk_800051A0 + trailing run vs sorted name table _vt.12Unk_800052E0 (reader subclass)
 src/main/tu_4ECE0	func_8004E250	proven	open+; SMB loader vs SRB loader, different consumers; loaders are one per object
-src/seg2/tu_88A80	func_800C1120	proven	open+; cinema state D_800B1C40 (+private .data) vs main-level state D_800B1CB0; one state class per object
+src/seg2/tu_88A80	func_800C1120	proven	open+; cinema state _vt.12Unk_800B1C40 (+private .data) vs main-level state _vt.12Unk_800B1CB0; one state class per object
 src/seg2/tu_8AB10	func_800C28A0	proven	open+; BBB loader vs .DMB loader (tu_93480 consumer); loaders are one per object
 src/seg2/tu_8F360	func_800C7180	likely	open; loader for tu_DB5B0 vs loader for tu_BD9A0; loaders are one per object
-src/seg2/tu_92F70	func_800CABF0	proven	open+; ctor/dtor of class D_800B4700 (seg3 methods) vs six-string record class D_800B47B0
+src/seg2/tu_92F70	func_800CABF0	proven	open+; ctor/dtor of class _vt.12Unk_800B4700 (seg3 methods) vs six-string record class D_800B47B0
 src/seg2/tu_94390	func_800CC600	proven	open+; string class + table singleton D_80127310 vs singleton D_80127320, disjoint .data blocks
-src/seg2/tu_96EA0	func_800CEC50	proven	open+; string-record subclass D_800B4960 + singleton D_801274C0 vs level runtime (D_801274D0..)
+src/seg2/tu_96EA0	func_800CEC50	proven	open+; string-record subclass _vt.12Unk_800B4960 + singleton D_801274C0 vs level runtime (D_801274D0..)
 ```
 
 ## purpose
@@ -380,24 +380,24 @@ src/main/tu_4DF80	sound-effect id table (id lookup, round-robin counter) and sma
 src/main/tu_4E790	named sound-bank list singleton (D_80076D80), lookup by name
 src/main/tu_4ECE0	SMB and SRB audio chunk-file loaders
 src/seg2/tu_881A0	user database singleton (GameData\paperboy.udb)
-src/seg2/tu_88A80	cinema/movie game state (D_800B1C40) and main-level game state (D_800B1CB0)
-src/seg2/tu_89A50	pregame game state (PREGAME.LDB), vtable D_800B1D20
-src/seg2/tu_89D80	front-end UI game state (UI.LDB, LIC0/TOP/GMWM/CRED), vtable D_800B1DD0
+src/seg2/tu_88A80	cinema/movie game state (_vt.12Unk_800B1C40) and main-level game state (_vt.12Unk_800B1CB0)
+src/seg2/tu_89A50	pregame game state (PREGAME.LDB), vtable _vt.12Unk_800B1D20
+src/seg2/tu_89D80	front-end UI game state (UI.LDB, LIC0/TOP/GMWM/CRED), vtable _vt.12Unk_800B1DD0
 src/seg2/tu_8AB10	BBB and .DMB chunk-file loaders
 src/seg2/tu_8BA90	reader-driven chunk-data parser (switch tables), entry func_800C4D2C
 src/seg2/tu_8F080	ODB chunk-file loader
 src/seg2/tu_8F360	two chunk loaders for seg3 tu_DB5B0 and tu_BD9A0
 src/seg2/tu_8FDA0	track-object construction dispatch and vector/sqrt helpers
 src/seg2/tu_90C10	track loader (TrackObj, GAMEDATA\TRACKS\*.WDF) and track-object creators
-src/seg2/tu_92F70	ctor/dtor of class D_800B4700 (methods in seg3 tu_EA5D0) and six-string record class D_800B47B0
+src/seg2/tu_92F70	ctor/dtor of class _vt.12Unk_800B4700 (methods in seg3 tu_EA5D0) and six-string record class D_800B47B0
 src/seg2/tu_932C0	settings/map object with flag set (+0xB8) and bit accessors
 src/seg2/tu_93480	DMB scene-data container singleton (D_801272E0)
 src/seg2/tu_93B60	GameData path/string helpers, singleton D_801272F0
 src/seg2/tu_93D30	event/handler registry singleton (D_80127304)
 src/seg2/tu_94390	string class + string-table singleton, and a second singleton (D_80127320)
 src/seg2/tu_94AA0	level loader (levels\*.LDB/.LDF) and level state; seg2 static ctor
-src/seg2/tu_96380	named-object registry (duplicate-name check) and base class D_800B48A8
-src/seg2/tu_96EA0	string-record subclass singleton (D_800B4960) and level runtime (timer, object passes)
+src/seg2/tu_96380	named-object registry (duplicate-name check) and base class _vt.12Unk_800B48A8
+src/seg2/tu_96EA0	string-record subclass singleton (_vt.12Unk_800B4960) and level runtime (timer, object passes)
 src/seg2/tu_984C0	game-object base class (78-slot vtable D_800B4B20) and trig helpers
 src/seg2/tu_98F50	derived game-object class (vtable D_800B4F90), update/physics
 src/seg2/tu_9C470	sin-driven update and singleton wrapper (D_80127670) over tu_984C0 methods
@@ -424,7 +424,7 @@ Four `open` candidates in this batch (`func_8004A770`, `func_8004D6B0`, `func_80
 `func_800CB690`) are such labels. The scan should drop them once the starts are fixed.
 
 **Vtable labels with trailing pad junk.** `D_800B47B0` (tu_92F70) ends with
-`0x00000000, 0x4D61703A` ("Map:", stale string text), and `D_800B4960` (tu_96EA0) ends with
+`0x00000000, 0x4D61703A` ("Map:", stale string text), and `_vt.12Unk_800B4960` (tu_96EA0) ends with
 `0x800BDE38, 0x800BDE38`. Both vtables are 0x18 bytes plus 8 pad bytes. tu_evidence counts no
 function there, but an `absorb` or size for these vtables should stop at +0x18.
 

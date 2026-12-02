@@ -1,5 +1,5 @@
 # src/seg2/tu_E4710  us rom E4710-E47CC  vram 8011C330-8011C3EC  2 functions
 # rodata: 2 labels 800BC9D0-800BC9E0
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_8011C330 | 8011C330 | 0x1C | - | - | - | - | tu_E3380 | 0 | - | - | 6: tu_E33D0 tu_E4490 tu_E4500 tu_E4560 tu_E4630
+START | _._12Unk_8011C34C | 8011C330 | 0x1C | - | - | - | - | tu_E3380 | 0 | - | - | 6: tu_E33D0 tu_E4490 tu_E4500 tu_E4560 tu_E4630
 no | func_8011C34C | 8011C34C | 0xA0 | - | - | tu_E3450:1 | - | tu_E3380 | 2 | - | - | -

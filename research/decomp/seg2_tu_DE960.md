@@ -19,9 +19,9 @@
 | `func_801178F4` | sets every object's material table | matching |
 | `func_80117948` | vfunc11: shows objs[i] in place | matching |
 | `func_80117A10`..`func_80117A88` | vfunc4, 3, 2, 6 | matching |
-| `func_80117AB0`, `func_80117AD4` | destructor, constructor | matching |
+| `_._12Unk_800BC580`, `__12Unk_800BC580` | destructor, constructor | matching |
 | `func_80117B20` | vfunc10: 0 | matching |
 
 ## Reported to the coordinator
-- Renames: `D_800BC580 -> _vt.12Unk_800BC580`, `func_80117AB0 -> _._12Unk_800BC580`,
-  `func_80117AD4 -> __12Unk_800BC580`.
+- Renames: `_vt.12Unk_800BC580 -> _vt.12Unk_800BC580`, `_._12Unk_800BC580 -> _._12Unk_800BC580`,
+  `__12Unk_800BC580 -> __12Unk_800BC580`.

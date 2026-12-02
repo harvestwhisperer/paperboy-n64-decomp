@@ -11,5 +11,5 @@ no | func_8011C8D8 | 8011C8D8 | 0x58 | - | - | tu_E3450:2 | func_8011C7F4 | libc
 open ro:- da:- | func_8011C930 | 8011C930 | 0x8 | - | - | tu_E4DB0:1 | - | - | 0 | - | - | -
 no | func_8011C938 | 8011C938 | 0x40 | - | - | tu_E4DB0:1 | - | _op_vdel | 0 | - | - | -
 no | func_8011C978 | 8011C978 | 0x8 | - | - | tu_E4DB0:1 | - | - | 0 | - | - | -
-open ro:- da:- | func_8011C980 | 8011C980 | 0x24 | - | - | tu_E4DB0:1 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
+open ro:- da:- | _._12Unk_8011C9A4 | 8011C980 | 0x24 | - | - | tu_E4DB0:1 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
 no | func_8011C9A4 | 8011C9A4 | 0x20 | - | - | tu_E4DB0:1 | - | - | 0 | - | - | -

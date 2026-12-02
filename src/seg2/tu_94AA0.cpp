@@ -63,7 +63,7 @@ void func_800CD398(void) {
 
 // The stub lacks the vtable's 8-byte alignment.
 __asm__(".pushsection .rodata\n    .align 3\n.popsection\n");
-INCLUDE_RODATA("src/seg2/tu_94AA0", D_800B4860);
+INCLUDE_RODATA("src/seg2/tu_94AA0", _vt.12Unk_800B4860);
 
 INCLUDE_ASM("src/seg2/tu_94AA0", func_800CD424);
 
@@ -182,16 +182,11 @@ Unk_800CDEF0* Unk_800B4860::func_800CDA70() {
     return level;
 }
 
-#ifdef NON_MATCHING
-Unk_800B4860::~Unk_800B4860() {  // differs: waits for its name (_._12Unk_800B4860) and the vtable's
+Unk_800B4860::~Unk_800B4860() {
     D_80127330 = NULL;
 }
-#else
-INCLUDE_ASM("src/seg2/tu_94AA0", func_800CDB20);
-#endif
 
-#ifdef NON_MATCHING
-Unk_800B4860::Unk_800B4860() {  // differs: waits for the vtable's name (_vt.12Unk_800B4860)
+Unk_800B4860::Unk_800B4860() {
     unk48 = 0;
     levels = NULL;
     count = 0;
@@ -206,9 +201,6 @@ Unk_800B4860::Unk_800B4860() {  // differs: waits for the vtable's name (_vt.12U
         unk90[i] = 0;
     }
 }
-#else
-INCLUDE_ASM("src/seg2/tu_94AA0", func_800CDB4C);
-#endif
 
 u32 Unk_800B4860::func_800CDBC8() {
     return count;
@@ -353,8 +345,7 @@ void Unk_800CDEF0::func_800CDE30(const char* s) {
     strcpy(unk0, s);
 }
 
-#ifdef NON_MATCHING
-Unk_800CDEF0::~Unk_800CDEF0() {  // differs: waits for its name (_._12Unk_800CDEF0)
+Unk_800CDEF0::~Unk_800CDEF0() {
     if (unk0 != NULL) {
         delete[] unk0;
     }
@@ -362,9 +353,6 @@ Unk_800CDEF0::~Unk_800CDEF0() {  // differs: waits for its name (_._12Unk_800CDE
         delete[] unk40;
     }
 }
-#else
-INCLUDE_ASM("src/seg2/tu_94AA0", func_800CDE8C);
-#endif
 
 Unk_800CDEF0::Unk_800CDEF0() {
     unk28 = 100;

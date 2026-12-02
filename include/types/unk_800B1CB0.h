@@ -23,7 +23,7 @@ class Unk_800B1CB0 : public Unk_800B1B40 {
     /* 0x20 */ Unk_800CC5A0* names;
     /* 0x24 */ Unk_800EADD0* unk24;  // only on the first level of a game
 
-    Unk_800B1CB0() asm("func_800C15F8");
+    Unk_800B1CB0() asm("__12Unk_800B1CB0");
     virtual s32 vfunc1() asm("func_800C165C");
     virtual ~Unk_800B1CB0();
     virtual void vfunc3() asm("func_800C1120");

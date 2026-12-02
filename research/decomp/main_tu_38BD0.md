@@ -1,7 +1,7 @@
 # src/main/tu_38BD0 — Unk_800031C0, a billboard drawn as a strip of texture frames
 
 ## Summary
-- Purpose: methods of `Unk_800031C0 : GolBillboard` (vtable `D_800031C0`, in tu_39890's
+- Purpose: methods of `Unk_800031C0 : GolBillboard` (vtable `_vt.12Unk_800031C0`, in tu_39890's
   `.rodata`; slot 20 is this TU's `func_80037FD0`, every other slot is GolBillboard's). Its
   texture is a strip of 32-texel-high frames; `vfunc20` picks the frame width and a static quad
   vertex table from the texture width, `func_8003816C` builds the camera-facing matrix, and
@@ -20,7 +20,7 @@
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `func_80037FD0` | `vfunc20`: GolBillboard's, then frames per row (1..4) and vertex table by texture width (32..256), asserts the height is a multiple of 32; frame size and count | vtable `D_800031C0` | matching | |
+| `func_80037FD0` | `vfunc20`: GolBillboard's, then frames per row (1..4) and vertex table by texture width (32..256), asserts the height is a multiple of 32; frame size and count | vtable `_vt.12Unk_800031C0` | matching | |
 | `func_8003816C` | the billboard's matrix: normal = -look (made perpendicular to `unk3C` when flag 2), right = axis × normal scaled by the frame width, axis scaled by the frame height, origin at the entity minus half its size; returns 1 | `func_800383C0` | matching | |
 | `func_800383C0` | draw: matrix (guMtxF2L), material through `N64RenderContext::func_80034F64`, TLUT, then per frame a texture tile load and two triangles, vertices in batches of 32 | `N64RenderContext::vfunc45` | NON_MATCHING tier 2: `verts` stays in a register where the ROM spills it | |
 | `func_80038C5C` | forwards to `GolBillboard::func_801253CC` (set animation entry) | none in the ROM's main segment | matching | |

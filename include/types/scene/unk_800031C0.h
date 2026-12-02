@@ -1,6 +1,6 @@
 #ifndef SCENE_UNK_800031C0_H
 #define SCENE_UNK_800031C0_H
-// The vtable (D_800031C0) is in tu_39890's .rodata: this keeps the compiler from emitting it.
+// The vtable (_vt.12Unk_800031C0) is in tu_39890's .rodata: this keeps the compiler from emitting it.
 #pragma interface
 
 #include "common.h"

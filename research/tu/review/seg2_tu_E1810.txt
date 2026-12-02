@@ -15,7 +15,7 @@ no | func_801196EC | 801196EC | 0x24 | - | - | - | - | tu_4BF70 tu_E3240 | 0 | -
 open ro:- da:- | func_80119710 | 80119710 | 0x24 | - | - | - | - | tu_4BF70 tu_E4F80 | 0 | - | - | -
 no | func_80119734 | 80119734 | 0x20 | - | - | tu_85BC0:1 | - | tu_E4DB0 | 0 | - | - | -
 no | func_80119754 | 80119754 | 0x64 | - | - | tu_86D20:1 | - | tu_E3450 tu_E4DB0 | 0 | - | - | -
-no | func_801197B8 | 801197B8 | 0x60 | - | - | tu_86D20:1 tu_8A720:1 | - | tu_93B60 tu_E3450 tu_E4DB0 | 1: FX | -; shared 1 | - | -
-no | func_80119818 | 80119818 | 0x84 | - | - | tu_86D20:1 | - | tu_4BF70 tu_8AF90 tu_93B60 tu_E3450 tu_E4DB0 | 2: OBF || Master.EDB | -; shared 1 | - | -
-no | func_8011989C | 8011989C | 0x2C | - | - | tu_86D20:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
-no | func_801198C8 | 801198C8 | 0x18 | - | - | tu_86D20:1 | - | - | 0 | -; shared 1 | - | -
+no | func_801197B8__12Unk_801198C8 | 801197B8 | 0x60 | - | - | tu_86D20:1 tu_8A720:1 | - | tu_93B60 tu_E3450 tu_E4DB0 | 1: FX | -; shared 1 | - | -
+no | func_80119818__12Unk_801198C8 | 80119818 | 0x84 | - | - | tu_86D20:1 | - | tu_4BF70 tu_8AF90 tu_93B60 tu_E3450 tu_E4DB0 | 2: OBF || Master.EDB | -; shared 1 | - | -
+no | _._12Unk_801198C8 | 8011989C | 0x2C | - | - | tu_86D20:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
+no | __12Unk_801198C8 | 801198C8 | 0x18 | - | - | tu_86D20:1 | - | - | 0 | -; shared 1 | - | -

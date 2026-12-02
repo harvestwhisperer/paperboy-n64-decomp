@@ -458,6 +458,3 @@ void Unk_800C87D8::func_800C85CC(s32 anim, s32 loop) {
     }
 }
 
-// The constructor's and destructor's atlas names until the atlas has the compiler's.
-asm(".globl func_800C87D8\n.set func_800C87D8, __12Unk_800C87D8\n"
-    ".globl func_800C87B4\n.set func_800C87B4, _._12Unk_800C87D8");

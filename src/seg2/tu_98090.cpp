@@ -109,6 +109,3 @@ Unk_800B4A38* Unk_800B4A38::func_800D004C() {
     return D_80127530;
 }
 
-// The atlas names of the destructor and the vtable until the atlas has the compiler's.
-asm(".globl func_800CFF94\n.set func_800CFF94, _._12Unk_800B4A38\n"
-    ".set D_800B4A38, _vt.12Unk_800B4A38");

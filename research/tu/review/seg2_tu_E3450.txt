@@ -28,5 +28,5 @@ no | func_8011BE88 | 8011BE88 | 0xB8 | - | - | - | - | _op_vdel _op_vnew string 
 open ro:- da:- | func_8011BF40 | 8011BF40 | 0x94 | - | - | tu_8D9F0:1 tu_90C10:1 tu_E1810:1 | - | tu_DD50 | 0 | - | - | -
 no | func_8011BFD4 | 8011BFD4 | 0x74 | - | - | - | - | _op_vdel _op_vnew string | 0 | - | - | -
 no | func_8011C048 | 8011C048 | 0x8 | - | - | tu_E1810:1 | - | - | 0 | - | - | -
-open ro:- da:- | func_8011C050 | 8011C050 | 0x20 | - | - | tu_E1810:1 | - | tu_E3380 | 0 | -; shared 1 | - | -
+open ro:- da:- | _._12Unk_8011C070 | 8011C050 | 0x20 | - | - | tu_E1810:1 | - | tu_E3380 | 0 | -; shared 1 | - | -
 open ro:- da:- | func_8011C070 | 8011C070 | 0x3C | - | - | tu_E1810:1 | - | tu_E3380 | 0 | -; shared 1 | - | -

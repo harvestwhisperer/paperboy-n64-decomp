@@ -72,7 +72,7 @@ class Unk_800B1938 : public Unk_80000680 {
     /* 0x8C */ s32 unk8C;  // time (ms) since the last ...
     /* 0x90 */ s32 unk90;  // pause menu state
 
-    Unk_800B1938() asm("func_800BFAC0");
+    Unk_800B1938() asm("__12Unk_800B1938");
     virtual ~Unk_800B1938();
     virtual void vfunc13() asm("func_800BD7E0");
     virtual void vfunc14() asm("func_800BDC7C");

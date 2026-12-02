@@ -5,7 +5,7 @@
   entries first+1..last of one of the owner's textures down one place and the first to the end
   (`func_8011A050`: `GolPaletteBase::vfunc1`/`vfunc2` through a 256-colour buffer). The
   texture comes from the owner's texture table (`Unk_800023D0::vfunc11`, its first word).
-- Data owned: `.rodata` vtable `D_800BC880`.
+- Data owned: `.rodata` vtable `_vt.12Unk_800BC880`.
 - Versions: identical.
 
 ## Functions (ROM order)

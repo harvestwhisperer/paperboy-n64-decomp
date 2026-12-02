@@ -385,7 +385,7 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   give the ROM's `sll`/`srl 31`/`or` with a `lui`/`addiu 0` constant pair (`tu_2F750`).
 - A `.rodata` piece that starts with another TU's vtable (the key function there) followed by
   the 16-aligned `""` of this TU means the cut is right after the vtable: the vtable is not a
-  local copy (`D_800031C0`, `Unk_800031C0`, `tu_38BD0`/`tu_39890`).
+  local copy (`_vt.12Unk_800031C0`, `Unk_800031C0`, `tu_38BD0`/`tu_39890`).
 - A local `char buf[N] = "literal";` copies the literal with `lwl`/`lwr`/`swl`/`swr` (a char
   array is byte-aligned); the ROM's aligned `lw`/`sw` block copy of exactly the literal's length
   comes from `char buf[N]; strcpy(buf, "literal");` (the builtin knows both alignments)

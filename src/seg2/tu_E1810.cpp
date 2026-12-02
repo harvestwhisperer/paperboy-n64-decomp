@@ -107,8 +107,7 @@ void Unk_801198C8::func_80119734(void* arg) {
     lists->func_8011C9D0(arg);
 }
 
-#ifdef NON_MATCHING
-// differs: rename pending (_._12Unk_8011CB30, _._12Unk_8011C070)
+
 void Unk_801198C8::func_80119754() {
     lists->func_8011CA2C();
     delete lists;
@@ -117,16 +116,13 @@ void Unk_801198C8::func_80119754() {
     delete records;
     records = NULL;
 }
-#else
-INCLUDE_ASM("src/seg2/tu_E1810", func_80119754);
-#endif
 
 #ifdef NON_MATCHING
 // differs: rename pending (_._12Unk_801198C8); "FX" comes before "OBF". In the ROM these
-// four are out-of-class inline definitions in the order ctor, dtor, func_80119818,
-// func_801197B8 (emitted last, reversed; literals in definition order), which needs mangled
+// four are out-of-class inline definitions in the order ctor, dtor, func_80119818__12Unk_801198C8,
+// func_801197B8__12Unk_801198C8 (emitted last, reversed; literals in definition order), which needs mangled
 // names: an inline body with an asm label is never emitted.
-void Unk_801198C8::func_801197B8() {
+void Unk_801198C8::func_801197B8__12Unk_801198C8() {
     Unk_800CB930* dirs = D_801272F0;
     dirs->func_800CB804("FX");
     lists->func_8011CA24();
@@ -134,7 +130,7 @@ void Unk_801198C8::func_801197B8() {
     dirs->func_800CB780();
 }
 
-void Unk_801198C8::func_80119818() {
+void Unk_801198C8::func_80119818__12Unk_801198C8() {
     records = new Unk_8011C070;
     records->func_8011C048();
     lists = new Unk_8011CB30;
@@ -149,15 +145,15 @@ Unk_801198C8::~Unk_801198C8() {
     D_80129570 = NULL;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_E1810", func_801197B8);
+INCLUDE_ASM("src/seg2/tu_E1810", func_801197B8__12Unk_801198C8);
 
-INCLUDE_ASM("src/seg2/tu_E1810", func_80119818);
+INCLUDE_ASM("src/seg2/tu_E1810", func_80119818__12Unk_801198C8);
 
 #if defined(VERSION_US)
 INCLUDE_RODATA("src/seg2/tu_E1810", D_800BC7C0);
 
 #endif
-INCLUDE_ASM("src/seg2/tu_E1810", func_8011989C);
+INCLUDE_ASM("src/seg2/tu_E1810", _._12Unk_801198C8);
 #endif
 
 Unk_801198C8::Unk_801198C8() {

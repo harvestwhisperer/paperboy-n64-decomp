@@ -11,9 +11,9 @@
   (`func_800C6318`..`func_800C6338`) have no callers.
 - Strings: the keyword names (`D_800B27C0`..`D_800B2808`, kept asm), `".OBB"` (`D_800B3ED8`,
   kept asm: it follows the string tables, before `func_800C5610`'s jump tables).
-- Data owned: `.rodata` strings, jump tables, the vtable `D_800B4028` (kept asm: the header's
+- Data owned: `.rodata` strings, jump tables, the vtable `_vt.12Unk_800B4028` (kept asm: the header's
   `#pragma interface` keeps the compiler from emitting it and the implicit destructor
-  `func_800C6448`); `.data` the keyword tables.
+  `_._12Unk_800B4028`); `.data` the keyword tables.
 - Types: `include/types/unk_800B4028.h`; `include/types/unk_800EAEE4.h` (placeholder for
   tu_B31D0's script holder).
 - Versions: identical.
@@ -27,8 +27,8 @@
 | `func_800C6340` | constructor (asm label) | | matching | `__12Unk_800B4028` |
 | `func_800C63A8` | `getExtension`: `".OBB"` | vtable | matching | `getExtension__12Unk_800B4028` |
 | `func_800C63B4` | keyword name by value and prefix | `func_800C5610` | matching | |
-| `func_800C6448` | implicit destructor (calls `_._13GolFileParser`) | vtable | asm (compiler-generated with the vtable) | `_._12Unk_800B4028` |
+| `_._12Unk_800B4028` | implicit destructor (calls `_._13GolFileParser`) | vtable | asm (compiler-generated with the vtable) | `_._12Unk_800B4028` |
 
 ## Reported to the coordinator
-- Renames: `D_800B4028 _vt.12Unk_800B4028`, `func_800C6448 _._12Unk_800B4028`,
+- Renames: `_vt.12Unk_800B4028 _vt.12Unk_800B4028`, `_._12Unk_800B4028 _._12Unk_800B4028`,
   `func_800C63A8 getExtension__12Unk_800B4028` (behaviour: overrides `GolFileParser::getExtension`).

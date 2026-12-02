@@ -26,7 +26,7 @@
   (0xB05/0xB07/0xB14), whose classes I don't own.
 
 ## Reported to the coordinator
-- Renames: `D_800B4860 -> _vt.12Unk_800B4860`, `func_800CDB4C -> __12Unk_800B4860`,
-  `func_800CDB20 -> _._12Unk_800B4860`, `func_800CDEF0 -> __12Unk_800CDEF0`,
-  `func_800CDE8C -> _._12Unk_800CDEF0`; S2's `func_800CAE88 -> __12Unk_800B47B0`,
-  `func_800CAE58 -> _._12Unk_800B47B0`, `D_800B47B0 -> _vt.12Unk_800B47B0`.
+- Renames: `_vt.12Unk_800B4860 -> _vt.12Unk_800B4860`, `__12Unk_800B4860 -> __12Unk_800B4860`,
+  `_._12Unk_800B4860 -> _._12Unk_800B4860`, `__12Unk_800CDEF0 -> __12Unk_800CDEF0`,
+  `_._12Unk_800CDEF0 -> _._12Unk_800CDEF0`; S2's `__12Unk_800B47B0 -> __12Unk_800B47B0`,
+  `_._12Unk_800B47B0 -> _._12Unk_800B47B0`, `D_800B47B0 -> _vt.12Unk_800B47B0`.

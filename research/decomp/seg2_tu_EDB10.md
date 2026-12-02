@@ -5,7 +5,7 @@
   list with a target surface (`vfunc69`), detaches in `vfunc7`, returns the surface from
   `vfunc6`; `vfunc23` is empty, `vfunc24` and the new `vfunc70` are pure. Its one subclass is
   `Unk_80003560` (`tu_3A950`), which draws through the draw state's `N64RenderContext`.
-- Data owned: `.rodata` `_vt.12Unk_800BD560` (atlas `D_800BD560`, 71 slots, 0x238), then junk
+- Data owned: `.rodata` `_vt.12Unk_800BD560` (atlas `_vt.12Unk_800BD560`, 71 slots, 0x238), then junk
   (`pad/seg2_800BD798`, the word pair `0, 0x80122304`, which reads like one more slot).
 - Types: `Unk_800BD560` in `include/types/render/unk_80003560.h` (M2's header; unchanged).
 - Calls `GolCommonDrawState::func_80010A10`/`func_80010A6C` (remove from / add to the draw
@@ -24,4 +24,4 @@
 | `_._12Unk_800BD560` | destructor (implicit; after the vtable) | vtable | matching | |
 
 ## Reported to the coordinator
-- Rename: `D_800BD560 -> _vt.12Unk_800BD560` (auto; the compiler emits it under that name).
+- Rename: `_vt.12Unk_800BD560 -> _vt.12Unk_800BD560` (auto; the compiler emits it under that name).

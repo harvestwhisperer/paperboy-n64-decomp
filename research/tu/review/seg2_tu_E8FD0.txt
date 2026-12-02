@@ -2,16 +2,16 @@
 # rodata: 5 labels 800BCDA0-800BCED0
 # table _vt.12Unk_80002AC8 (tu_2EBF0, 10 ptrs): func_80121058 func_80120BF0  + elsewhere tu_25690:1 tu_2EBF0:6 tu_EA5D0:1
 # table D_800BCDC8 (tu_E8FD0, 21 ptrs): func_80121214  + elsewhere tu_40CC0:5 tu_43DD0:8 tu_46B40:1 tu_49630:6
-# table D_800BCE78 (tu_E8FD0, 9 ptrs): func_8012118C func_8012100C func_80121004 func_80120FFC func_80121058 func_80120BF0  + elsewhere tu_109C0:2 tu_25690:1
+# table _vt.12Unk_800BCE78 (tu_E8FD0, 9 ptrs): _._12Unk_800BCE78 func_8012100C func_80121004 func_80120FFC func_80121058 func_80120BF0  + elsewhere tu_109C0:2 tu_25690:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_80120BF0 | 80120BF0 | 0x40C | - | - | tbl:_vt.12Unk_80002AC8 tbl:D_800BCE78 | func_8012110C | libc tu_25690 tu_25B30 tu_40D10 tu_46B40 tu_4BF70 | 4: .idb ||  | - | - | -
-no | func_80120FFC | 80120FFC | 0x8 | - | - | tbl:D_800BCE78 | - | - | 0 | - | - | -
-no | func_80121004 | 80121004 | 0x8 | - | - | tbl:D_800BCE78 | - | - | 0 | - | - | -
-no | func_8012100C | 8012100C | 0x4C | - | func_8012118C | tbl:D_800BCE78 tu_2EBF0:1 | - | tu_25690 tu_25B30 | 0 | - | - | -
-no | func_80121058 | 80121058 | 0xB4 | - | - | tbl:_vt.12Unk_80002AC8 tbl:D_800BCE78 | - | tu_25B30 | 0 | - | - | -
+START | func_80120BF0 | 80120BF0 | 0x40C | - | - | tbl:_vt.12Unk_80002AC8 tbl:_vt.12Unk_800BCE78 | func_8012110C | libc tu_25690 tu_25B30 tu_40D10 tu_46B40 tu_4BF70 | 4: .idb ||  | - | - | -
+no | func_80120FFC | 80120FFC | 0x8 | - | - | tbl:_vt.12Unk_800BCE78 | - | - | 0 | - | - | -
+no | func_80121004 | 80121004 | 0x8 | - | - | tbl:_vt.12Unk_800BCE78 | - | - | 0 | - | - | -
+no | func_8012100C | 8012100C | 0x4C | - | _._12Unk_800BCE78 | tbl:_vt.12Unk_800BCE78 tu_2EBF0:1 | - | tu_25690 tu_25B30 | 0 | - | - | -
+no | func_80121058 | 80121058 | 0xB4 | - | - | tbl:_vt.12Unk_80002AC8 tbl:_vt.12Unk_800BCE78 | - | tu_25B30 | 0 | - | - | -
 no | func_8012110C | 8012110C | 0x80 | - | func_80120BF0 | tu_2EBF0:1 | - | - | 0 | - | - | -
-no | func_8012118C | 8012118C | 0x48 | - | - | tbl:D_800BCE78 tu_2EBF0:1 | func_8012100C | tu_25690 | 1 | - | - | -
-no | func_801211D4 | 801211D4 | 0x40 | - | - | tu_2EBF0:1 | - | tu_25690 | 1 | - | - | -
+no | _._12Unk_800BCE78 | 8012118C | 0x48 | - | - | tbl:_vt.12Unk_800BCE78 tu_2EBF0:1 | func_8012100C | tu_25690 | 1 | - | - | -
+no | __12Unk_800BCE78 | 801211D4 | 0x40 | - | - | tu_2EBF0:1 | - | tu_25690 | 1 | - | - | -
 no | func_80121214 | 80121214 | 0x1C | - | - | tbl:D_800BCDC8 | - | tu_46B40 | 0 | - | - | 19: tu_10A650 tu_10B520 tu_10FA40 tu_11B40 tu_17910 tu_21010
 open ro:- da:- | func_80121230 | 80121230 | 0xC | - | - | - | - | - | 0 | - | - | 2: tu_17910 tu_FA860
 no | func_8012123C | 8012123C | 0x28 | - | - | - | - | tu_25690 | 0 | - | - | 4: tu_10A650 tu_17910 tu_29290 tu_E9AE0

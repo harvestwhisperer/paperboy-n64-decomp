@@ -1,7 +1,7 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80115A50	func_80115A50	8					1	0		start
-80115A58	func_80115A58	8	0	0	shared D_800BC390	-	1	0		no
-80115A60	func_80115A60	72	1	1	shared D_800BC390	-	1	0		ro-no
-80115AA8	func_80115AA8	120	0	0	shared D_800BC390	-	1	0		no
-80115B20	func_80115B20	36	1	1	shared D_800BC390	-	1	0		ro-no
-80115B44	func_80115B44		0	0	shared D_800BC390	-	1	0		no
+80115A58	func_80115A58	8	0	0	shared _vt.12Unk_800BC390	-	1	0		no
+80115A60	func_80115A60	72	1	1	shared _vt.12Unk_800BC390	-	1	0		ro-no
+80115AA8	func_80115AA8	120	0	0	shared _vt.12Unk_800BC390	-	1	0		no
+80115B20	_._12Unk_800BC390	36	1	1	shared _vt.12Unk_800BC390	-	1	0		ro-no
+80115B44	__12Unk_800BC390		0	0	shared _vt.12Unk_800BC390	-	1	0		no

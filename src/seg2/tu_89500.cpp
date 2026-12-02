@@ -128,17 +128,12 @@ void Unk_800B1CB0::vfunc6(s32 dt) {
     }
 }
 
-INCLUDE_RODATA("src/seg2/tu_89500", D_800B1CB0);
+INCLUDE_RODATA("src/seg2/tu_89500", _vt.12Unk_800B1CB0);
 
-#ifdef NON_MATCHING
-Unk_800B1CB0::~Unk_800B1CB0() {  // differs: waits for its name (_._12Unk_800B1CB0) and the vtable's
+Unk_800B1CB0::~Unk_800B1CB0() {
 }
-#else
-INCLUDE_ASM("src/seg2/tu_89500", func_800C15D4);
-#endif
 
-#ifdef NON_MATCHING
-Unk_800B1CB0::Unk_800B1CB0() {  // differs: waits for the vtable's name (_vt.12Unk_800B1CB0)
+Unk_800B1CB0::Unk_800B1CB0() {
     ui = NULL;
     ldb = NULL;
     unk18 = NULL;
@@ -147,9 +142,6 @@ Unk_800B1CB0::Unk_800B1CB0() {  // differs: waits for the vtable's name (_vt.12U
     unk24 = NULL;
     func_800C04E8();
 }
-#else
-INCLUDE_ASM("src/seg2/tu_89500", func_800C15F8);
-#endif
 
 s32 Unk_800B1CB0::vfunc8() {
     return 1;

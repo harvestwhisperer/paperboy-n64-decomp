@@ -1,10 +1,10 @@
 # src/seg2/tu_DE740  us rom DE740-DE8B4  vram 80116360-801164D4  6 functions
 # rodata: 1 labels 800BC480-800BC4E0
-# table D_800BC480 (tu_DE740, 11 ptrs): func_801163AC func_801163A4 func_80116360 func_8011647C func_801163F4  + elsewhere tu_DBDA0:1 tu_DE960:5
+# table _vt.12Unk_800BC480 (tu_DE740, 11 ptrs): func_801163AC func_801163A4 func_80116360 _._12Unk_800BC480 func_801163F4  + elsewhere tu_DBDA0:1 tu_DE960:5
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_80116360 | 80116360 | 0x44 | - | - | tbl:D_800BC480 | - | - | 0 | -; shared 1 | - | -
-no | func_801163A4 | 801163A4 | 0x8 | - | - | tbl:D_800BC480 | - | - | 0 | - | - | -
-no | func_801163AC | 801163AC | 0x48 | - | - | tbl:D_800BC480 | - | tu_90C10 tu_DE960 | 0 | -; shared 1 | - | 4: tu_DDCC0 tu_DDE30 tu_DFF10 tu_E0080
-no | func_801163F4 | 801163F4 | 0x88 | - | - | tbl:D_800BC480 | - | tu_90C10 tu_DE960 | 0 | -; shared 1 | - | -
-no | func_8011647C | 8011647C | 0x24 | - | - | tbl:D_800BC480 | - | tu_DE960 | 1 | - | - | -
-ro-no ro:shared D_800BC480 da:- | func_801164A0 | 801164A0 | 0x34 | - | - | tu_DDF60:1 | - | tu_DE960 | 1 | - | - | -
+START | func_80116360 | 80116360 | 0x44 | - | - | tbl:_vt.12Unk_800BC480 | - | - | 0 | -; shared 1 | - | -
+no | func_801163A4 | 801163A4 | 0x8 | - | - | tbl:_vt.12Unk_800BC480 | - | - | 0 | - | - | -
+no | func_801163AC | 801163AC | 0x48 | - | - | tbl:_vt.12Unk_800BC480 | - | tu_90C10 tu_DE960 | 0 | -; shared 1 | - | 4: tu_DDCC0 tu_DDE30 tu_DFF10 tu_E0080
+no | func_801163F4 | 801163F4 | 0x88 | - | - | tbl:_vt.12Unk_800BC480 | - | tu_90C10 tu_DE960 | 0 | -; shared 1 | - | -
+no | _._12Unk_800BC480 | 8011647C | 0x24 | - | - | tbl:_vt.12Unk_800BC480 | - | tu_DE960 | 1 | - | - | -
+ro-no ro:shared _vt.12Unk_800BC480 da:- | __12Unk_800BC480 | 801164A0 | 0x34 | - | - | tu_DDF60:1 | - | tu_DE960 | 1 | - | - | -

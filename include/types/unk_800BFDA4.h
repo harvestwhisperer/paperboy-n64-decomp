@@ -18,7 +18,7 @@ class Unk_800BFDA4 {
     /* 0x0C */ GolFontBase* font;
     /* 0x10 */ s32 y;  // the next line's
 
-    Unk_800BFDA4() asm("func_800BFDA4");
+    Unk_800BFDA4() asm("__12Unk_800BFDA4");
     ~Unk_800BFDA4();
 
     void func_800BFB80() asm("func_800BFB80");

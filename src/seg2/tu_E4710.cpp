@@ -1,13 +1,9 @@
 #include "common.h"
 #include "types/unk_8011C34C.h"
 
-#ifdef NON_MATCHING
-// differs: rename pending (_._12Unk_8011C34C)
+
 Unk_8011C34C::~Unk_8011C34C() {
 }
-#else
-INCLUDE_ASM("src/seg2/tu_E4710", func_8011C330);
-#endif
 
 Unk_8011C34C::Unk_8011C34C() {
     u32 i;

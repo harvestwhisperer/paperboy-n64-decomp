@@ -64,7 +64,7 @@ class Unk_800BCC90 {
     /* 0x24 */ Unk_800BCC90_Leaf* last;
     /* 0x28 */ // vptr
 
-    Unk_800BCC90() asm("func_8011EFD8");
+    Unk_800BCC90() asm("__12Unk_800BCC90");
     virtual ~Unk_800BCC90();
     virtual void vfunc2(const char* path, s32 binary) asm("func_8011D6D0");
     virtual void vfunc3() asm("func_8011EE50");

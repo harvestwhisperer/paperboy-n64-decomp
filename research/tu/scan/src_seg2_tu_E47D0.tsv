@@ -9,5 +9,5 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8011C930	func_8011C930	8	1	1	-	-	0	0		open
 8011C938	func_8011C938	64	0	0	-	-	0	0		no
 8011C978	func_8011C978	8	0	0	-	-	0	0		no
-8011C980	func_8011C980	36	1	1	-	-	0	0		open
+8011C980	_._12Unk_8011C9A4	36	1	1	-	-	0	0		open
 8011C9A4	func_8011C9A4		0	0	-	-	0	0		no

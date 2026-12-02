@@ -4,5 +4,5 @@ START | func_8011C9D0 | 8011C9D0 | 0x54 | - | - | tu_E1810:1 | - | tu_E47D0 | 0 
 no | func_8011CA24 | 8011CA24 | 0x8 | - | - | tu_E1810:1 | - | - | 0 | - | - | -
 no | func_8011CA2C | 8011CA2C | 0x44 | - | - | tu_E1810:1 | - | tu_E47D0 | 0 | - | - | -
 open ro:- da:- | func_8011CA70 | 8011CA70 | 0x48 | - | - | tu_E1810:1 | - | tu_E47D0 | 0 | - | - | -
-no | func_8011CAB8 | 8011CAB8 | 0x78 | - | - | tu_E1810:1 | - | tu_4BF70 tu_E47D0 | 0 | -; shared 1 | - | -
+no | _._12Unk_8011CB30 | 8011CAB8 | 0x78 | - | - | tu_E1810:1 | - | tu_4BF70 tu_E47D0 | 0 | -; shared 1 | - | -
 open ro:- da:- | func_8011CB30 | 8011CB30 | 0x64 | - | - | tu_E1810:1 | - | tu_E47D0 | 0 | -; shared 1 | - | -

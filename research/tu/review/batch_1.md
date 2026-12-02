@@ -313,7 +313,7 @@ How to read the evidence:
      - Loader vtable _vt.12Unk_80001A10; its inline copy 80021904 is last.
   3. 80021920–80022844: a 3D-object base class.
      - Its methods fill _vt.17GolOrientedEntity (ctor 80022590) and are inherited by _vt.12Unk_80001820 (tu_1F7F0),
-       _vt.14GolModelEntity (tu_23450) and D_800BCB00 (tu_E5930).
+       _vt.14GolModelEntity (tu_23450) and _vt.12Unk_800316E4 (tu_E5930).
      - It uses tu_E2C0 maths.
 - **Cut, proven: func_80021380.**
   - The verdict is `open+`: the 0x10-byte vtable _vt.11GolMaterial is the Material object's only rodata;

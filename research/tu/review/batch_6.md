@@ -45,15 +45,15 @@ Rejected: `func_80122200` and `func_80122210` (`open`) are both slots of `_vt.14
   `_vt.12Unk_800BD420` span. `func_80125140` and `func_80125170` are tail inline copies.
 
 ### src/seg2/tu_ED560
-Purpose: one class derived from the EA5D0 base. Its vtable is `_vt.12GolBillboard`; `D_800031C0` in
+Purpose: one class derived from the EA5D0 base. Its vtable is `_vt.12GolBillboard`; `_vt.12Unk_800031C0` in
 tu_39890 is a derived class in main.
 Rejected: `func_80125530` and `func_80125580`. `func_80125580` is a slot of `_vt.12GolBillboard`, so the
 class would straddle the cut. `func_801255E0` and `func_80125600` are tail inline copies. One object.
 
 ### src/seg2/tu_EDB10
-Purpose: one small class with vtable `D_800BD560` (75 slots; base classes in tu_25B30/tu_109C0;
+Purpose: one small class with vtable `_vt.12Unk_800BD560` (75 slots; base classes in tu_25B30/tu_109C0;
 `_vt.12Unk_80003560` in tu_3A950 derives from it).
-Rejected: all four `open` starts fall inside the `D_800BD560` span. One object.
+Rejected: all four `open` starts fall inside the `_vt.12Unk_800BD560` span. One object.
 
 ## seg3
 
@@ -248,7 +248,7 @@ src/seg3/tu_10B1B0	func_80147710	proven	open+; junk pad in .rodata after D_8012D
 src/seg2/tu_EA5D0	root base class of the game-object/UI-screen hierarchy (vtable _vt.14GolWorldEntity prefixes ~40 derived vtables)
 src/seg2/tu_EAD50	class _vt.12Unk_800BD268 | element-array module with heap id D_801295D0 | ".sdb" database class (vtable _vt.12Unk_800BD420)
 src/seg2/tu_ED560	one class derived from the EA5D0 base (vtable _vt.12GolBillboard)
-src/seg2/tu_EDB10	one small class (75-slot vtable D_800BD560) derived from a main class
+src/seg2/tu_EDB10	one small class (75-slot vtable _vt.12Unk_800BD560) derived from a main class
 src/seg3/tu_F5430	scene-element base class (vtable D_801296E8), model lookup by name, member-pointer dispatchers used by F5C80
 src/seg3/tu_F5C80	scene/effect loader (".ceb", ".srf") creating the F5430-derived elements; heap id D_801481A0
 src/seg3/tu_F9800	image scene element (": Unable to find image"), F5430 subclass

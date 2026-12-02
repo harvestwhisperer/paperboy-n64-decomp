@@ -2,11 +2,11 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8002D010	func_8002D010	2988					4	0		start
 8002DBBC	func_8002DBBC	12	0	0	order	-	0	1		no
 8002DBC8	func_8002DBC8	48	0	0	order	shared D_80072BE0	1	0		no
-8002DBF8	func_8002DBF8	72	0	0	shared D_80002A78	shared D_80072BE0	0	0		no
-8002DC40	func_8002DC40	144	1	1	shared D_80002A78	shared D_80072BE0	1	0		ro-no
-8002DCD0	func_8002DCD0	256	1	1	shared D_80002A78	shared D_80072BE0	2	1		ro-no
+8002DBF8	func_8002DBF8	72	0	0	shared _vt.12Unk_80002A78	shared D_80072BE0	0	0		no
+8002DC40	func_8002DC40	144	1	1	shared _vt.12Unk_80002A78	shared D_80072BE0	1	0		ro-no
+8002DCD0	func_8002DCD0	256	1	1	shared _vt.12Unk_80002A78	shared D_80072BE0	2	1		ro-no
 8002DDD0	func_8002DDD0	100	1	1	shared D_80002A60	shared D_80072BE0	2	1		ro-no
 8002DE34	func_8002DE34	100	0	0	shared D_80002A60	shared D_80072BE0	2	1		no
-8002DE98	func_8002DE98	200	0	0	shared D_80002A78	-	1	0		no
-8002DF60	func_8002DF60	72	1	1	shared D_80002A78	-	1	0		ro-no
-8002DFA8	func_8002DFA8		0	0	shared D_80002A78	-	1	0		no
+8002DE98	func_8002DE98	200	0	0	shared _vt.12Unk_80002A78	-	1	0		no
+8002DF60	_._12Unk_80002A78	72	1	1	shared _vt.12Unk_80002A78	-	1	0		ro-no
+8002DFA8	__12Unk_80002A78		0	0	shared _vt.12Unk_80002A78	-	1	0		no

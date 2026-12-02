@@ -1,14 +1,14 @@
 # src/seg2/tu_ED560  us rom ED560-ED9EC  vram 80125180-8012560C  24 functions
 # rodata: 5 labels 800BD490-800BD550
-# table D_800031C0 (tu_39890, 21 ptrs): func_80125580 func_801252D8 func_801251BC func_80125180 func_801253B8  + elsewhere tu_38BD0:1 tu_EA5D0:15
+# table _vt.12Unk_800031C0 (tu_39890, 21 ptrs): func_80125580 func_801252D8 func_801251BC func_80125180 func_801253B8  + elsewhere tu_38BD0:1 tu_EA5D0:15
 # table _vt.12GolBillboard (tu_ED560, 21 ptrs): func_80125580 func_801252D8 func_801251BC func_80125180 func_80125434 func_801253B8  + elsewhere tu_EA5D0:15
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_80125180 | 80125180 | 0x3C | - | - | tbl:D_800031C0 tbl:_vt.12GolBillboard | - | - | 0 | - | - | -
-no | func_801251BC | 801251BC | 0x30 | - | - | tbl:D_800031C0 tbl:_vt.12GolBillboard | - | - | 0 | - | - | -
+START | func_80125180 | 80125180 | 0x3C | - | - | tbl:_vt.12Unk_800031C0 tbl:_vt.12GolBillboard | - | - | 0 | - | - | -
+no | func_801251BC | 801251BC | 0x30 | - | - | tbl:_vt.12Unk_800031C0 tbl:_vt.12GolBillboard | - | - | 0 | - | - | -
 no | func_801251EC | 801251EC | 0x38 | - | - | tu_38BD0:1 | - | - | 0 | - | - | -
 no | func_80125224 | 80125224 | 0xB4 | - | - | - | - | tu_EA5D0 | 0 | - | - | -
-no | func_801252D8 | 801252D8 | 0xE0 | - | - | tbl:D_800031C0 tbl:_vt.12GolBillboard | - | tu_29ED0 tu_EA5D0 | 1 | - | - | -
-no | func_801253B8 | 801253B8 | 0x14 | - | - | tbl:D_800031C0 tbl:_vt.12GolBillboard | - | - | 0 | - | - | -
+no | func_801252D8 | 801252D8 | 0xE0 | - | - | tbl:_vt.12Unk_800031C0 tbl:_vt.12GolBillboard | - | tu_29ED0 tu_EA5D0 | 1 | - | - | -
+no | func_801253B8 | 801253B8 | 0x14 | - | - | tbl:_vt.12Unk_800031C0 tbl:_vt.12GolBillboard | - | - | 0 | - | - | -
 no | func_801253CC | 801253CC | 0x68 | - | - | tu_38BD0:1 tu_3C030:1 | - | - | 0 | - | - | -
 no | func_80125434 | 80125434 | 0x84 | - | - | tbl:_vt.12GolBillboard tu_38BD0:1 | - | sqrtf tu_EA5D0 | 1 | - | - | -
 no | __12GolBillboard | 801254B8 | 0x6C | - | - | tu_39890:1 tu_3C030:1 tu_90C10:1 | - | tu_EA5D0 | 3 | - | - | -
@@ -17,7 +17,7 @@ open ro:- da:- | func_80125530 | 80125530 | 0x8 | - | - | - | - | - | 0 | - | - 
 no | func_80125538 | 80125538 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | func_80125544 | 80125544 | 0x10 | - | - | - | - | - | 0 | - | - | -
 no | func_80125554 | 80125554 | 0x2C | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_80125580 | 80125580 | 0x1C | - | - | tbl:D_800031C0 tbl:_vt.12GolBillboard | - | tu_EA5D0 | 0 | - | - | 1: tu_EA5D0
+open ro:- da:- | func_80125580 | 80125580 | 0x1C | - | - | tbl:_vt.12Unk_800031C0 tbl:_vt.12GolBillboard | - | tu_EA5D0 | 0 | - | - | 1: tu_EA5D0
 no | func_8012559C | 8012559C | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | func_801255A4 | 801255A4 | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | func_801255AC | 801255AC | 0x1C | - | - | - | - | tu_EA5D0 | 0 | - | - | -

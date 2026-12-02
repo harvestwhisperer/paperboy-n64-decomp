@@ -190,7 +190,3 @@ Unk_800CB588::Unk_800CB588() {
     D_801272E0 = this;
 }
 
-// The atlas names of the three destructors until the atlas has the compiler's.
-asm(".globl func_800CB55C\n.set func_800CB55C, _._12Unk_800CB588\n"
-    ".globl func_800CB6EC\n.set func_800CB6EC, _._12Unk_800CB710\n"
-    ".globl func_800CB744\n.set func_800CB744, _._12Unk_800CB768");

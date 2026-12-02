@@ -7,5 +7,5 @@ open ro:- da:- | func_800CBD00 | 800CBD00 | 0x7C | - | - | - | - | tu_4BF70 | 0 
 no | func_800CBD7C | 800CBD7C | 0x3C | - | - | - | - | - | 0 | D_80127300 | - | -
 no | func_800CBDB8 | 800CBDB8 | 0xF8 | - | - | tu_86D20:1 | - | _op_vdel tu_4BF70 | 0 | - | - | -
 open ro:- da:- | func_800CBEB0 | 800CBEB0 | 0xB8 | - | - | tu_86D20:1 | - | _op_vnew | 0 | - | - | -
-no | func_800CBF68 | 800CBF68 | 0x2C | - | - | tu_86D20:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
+no | _._12Unk_800CBF94 | 800CBF68 | 0x2C | - | - | tu_86D20:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
 no | func_800CBF94 | 800CBF94 | 0x10 | - | - | tu_86D20:1 | - | - | 0 | -; shared 1 | - | -

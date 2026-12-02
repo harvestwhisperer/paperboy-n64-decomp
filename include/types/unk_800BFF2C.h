@@ -16,7 +16,7 @@ class Unk_800BFF2C {
     /* 0x04 */ Unk_800B1938* session;
     /* 0x08 */ Unk_800B1B40* child;  // the state object
 
-    Unk_800BFF2C() asm("func_800BFF2C");
+    Unk_800BFF2C() asm("__12Unk_800BFF2C");
     ~Unk_800BFF2C();
 
     void func_800BFDC0() asm("func_800BFDC0");

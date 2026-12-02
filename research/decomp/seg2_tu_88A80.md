@@ -18,9 +18,9 @@
 | `func_800C0E18` | `vfunc5`: draw the movie | matching |
 | `func_800C0E84` | `vfunc4`: exit | matching |
 | `func_800C0F40` | music for the ending cinemas | asm (its literals are func_800C0AAC's) |
-| `func_800C1010`, `func_800C1094` | destructor (deletes player and movie set), constructor | asm (need the seg3 classes' vtables) |
+| `_._12Unk_800B1C40`, `__12Unk_800B1C40` | destructor (deletes player and movie set), constructor | asm (need the seg3 classes' vtables) |
 | `func_800C1110` | `D_801258E0` | matching |
 
 ## Reported to the coordinator
-- Renames: `D_800B1C40 -> _vt.12Unk_800B1C40`, `func_800C1094 -> __12Unk_800B1C40`,
-  `func_800C1010 -> _._12Unk_800B1C40`.
+- Renames: `_vt.12Unk_800B1C40 -> _vt.12Unk_800B1C40`, `__12Unk_800B1C40 -> __12Unk_800B1C40`,
+  `_._12Unk_800B1C40 -> _._12Unk_800B1C40`.

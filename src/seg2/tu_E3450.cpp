@@ -314,14 +314,10 @@ void Unk_8011C070::func_8011BFD4() {
 void Unk_8011C070::func_8011C048() {
 }
 
-#ifdef NON_MATCHING
-// differs: rename pending (_._12Unk_8011C070)
+
 Unk_8011C070::~Unk_8011C070() {
     D_80129580 = NULL;
 }
-#else
-INCLUDE_ASM("src/seg2/tu_E3450", func_8011C050);
-#endif
 
 Unk_8011C070::Unk_8011C070() {
     records = NULL;

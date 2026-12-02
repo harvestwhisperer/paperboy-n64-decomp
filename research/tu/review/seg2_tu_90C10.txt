@@ -1,7 +1,7 @@
 # src/seg2/tu_90C10  us rom 90C10-92F6C  vram 800C8830-800CAB8C  47 functions
 # rodata: 34 labels 800B4620-800B4700
 # data: 5 labels 801272B0-801272E0
-# table D_800B46D8 (tu_90C10, 3 ptrs): func_800CAAE0  + elsewhere tu_96380:2
+# table _vt.12Unk_800B46D8 (tu_90C10, 3 ptrs): _._12Unk_800B46D8  + elsewhere tu_96380:2
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | func_800C8830 | 800C8830 | 0x2BC | - | - | tu_86D20:1 | func_800C8D94 func_800C8FF8 func_800CAAAC | tu_21F80 tu_4BF70 tu_93B60 tu_DD50 | 6: TrackObj || S | -; shared 2 | - | -
 no | func_800C8AEC | 800C8AEC | 0x110 | - | - | tu_86D20:1 | - | libc tu_DD50 | 3: GAMEDATA\\TRACKS\\ || .WDF || GAMEDATA | -; shared 3 | - | -
@@ -44,8 +44,8 @@ no | func_800CA94C | 800CA94C | 0x88 | - | - | - | - | tu_96380 tu_DD50 | 0 | - 
 no | func_800CA9D4 | 800CA9D4 | 0x4C | - | - | tu_DDCC0:1 tu_DDE30:1 tu_DE2B0:1 tu_DE740:1 tu_DFF10:1 tu_E0080:1 tu_E3450:3 tu_E47D0:1 | - | tu_8FDA0 | 0 | - | - | -
 ro-no ro:order da:- | func_800CAA20 | 800CAA20 | 0x8C | - | - | tu_DDCC0:1 tu_DDE30:1 tu_DE2B0:1 tu_DE740:1 tu_DFF10:1 tu_E0080:1 tu_E3450:3 | - | tu_4BF70 tu_8FDA0 tu_BCAA0 | 0 | - | - | -
 no | func_800CAAAC | 800CAAAC | 0x34 | - | func_800C8830 | tu_88A80:1 tu_89500:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 tu_9F5C0:1 | - | - | 0 | - | - | -
-ro-no ro:order da:- | func_800CAAE0 | 800CAAE0 | 0x2C | - | - | tbl:D_800B46D8 | - | tu_96380 | 1 | -; shared 1 | - | -
-no | func_800CAB0C | 800CAB0C | 0x44 | - | - | tu_86D20:1 | - | tu_96380 | 1 | -; shared 1 | - | -
+ro-no ro:order da:- | _._12Unk_800B46D8 | 800CAAE0 | 0x2C | - | - | tbl:_vt.12Unk_800B46D8 | - | tu_96380 | 1 | -; shared 1 | - | -
+no | __12Unk_800B46D8 | 800CAB0C | 0x44 | - | - | tu_86D20:1 | - | tu_96380 | 1 | -; shared 1 | - | -
 open ro:- da:- | func_800CAB50 | 800CAB50 | 0x14 | - | - | - | - | - | 0 | - | - | -
 no | func_800CAB64 | 800CAB64 | 0xC | - | - | - | - | - | 0 | - | - | 17: player tu_108960 tu_10B520 tu_16970 tu_17440 tu_17910
 open ro:- da:- | func_800CAB70 | 800CAB70 | 0xC | - | - | - | - | - | 0 | - | - | 9: tu_108960 tu_17910 tu_23450 tu_41CE0 tu_43650 tu_B38C0

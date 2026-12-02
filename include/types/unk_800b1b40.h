@@ -3,8 +3,8 @@
 
 #include "common.h"
 
-// The object at D_801258D0 (seg2 tu_885D0; its constructor func_800C0628 registers it, its
-// destructor func_800C05F0 clears it): the vtable after three words. Only what tu_4C060 uses;
+// The object at D_801258D0 (seg2 tu_885D0; its constructor __12Unk_800B1B40 registers it, its
+// destructor _._12Unk_800B1B40 clears it): the vtable after three words. Only what tu_4C060 uses;
 // tu_885D0's owner defines the rest.
 class Unk_800B1B40 {
   public:

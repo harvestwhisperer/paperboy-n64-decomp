@@ -1,7 +1,7 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80115B80	func_80115B80	48					0	0		start
-80115BB0	func_80115BB0	44	1	1	-	-	1	0		open
-80115BDC	func_80115BDC	68	0	0	shared D_800BC3F0	-	1	0		no
+80115BB0	_._12Unk_800BC3F0	44	1	1	-	-	1	0		open
+80115BDC	__12Unk_800BC3F0	68	0	0	shared _vt.12Unk_800BC3F0	-	1	0		no
 80115C20	func_80115C20	120	1	1	-	-	0	0		open
 80115C98	func_80115C98	120	0	0	-	-	0	0		no
 80115D10	func_80115D10	120	1	1	-	-	0	0		open

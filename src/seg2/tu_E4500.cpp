@@ -1,13 +1,9 @@
 #include "common.h"
 #include "types/unk_8011C13C.h"
 
-#ifdef NON_MATCHING
-// differs: rename pending (_._12Unk_8011C13C)
+
 Unk_8011C13C::~Unk_8011C13C() {
 }
-#else
-INCLUDE_ASM("src/seg2/tu_E4500", func_8011C120);
-#endif
 
 Unk_8011C13C::Unk_8011C13C() {
     unk20 = 0;

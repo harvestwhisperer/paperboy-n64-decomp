@@ -1,11 +1,11 @@
 # src/seg2/tu_E5930  us rom E5930-E5AA8  vram 8011D550-8011D6C8  7 functions
 # rodata: 1 labels 800BCB00-800BCBD0
-# table D_800BCB00 (tu_E5930, 25 ptrs): func_8011D5AC func_8011D5FC func_8011D630  + elsewhere tu_22520:10 tu_24A30:10 tu_EA5D0:2
+# table _vt.12Unk_800316E4 (tu_E5930, 25 ptrs): func_8011D5AC func_8011D5FC func_8011D630  + elsewhere tu_22520:10 tu_24A30:10 tu_EA5D0:2
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | func_8011D550 | 8011D550 | 0x5C | - | - | tu_10B520:1 | - | tu_22520 tu_E5AB0 | 0 | - | - | -
-no | func_8011D5AC | 8011D5AC | 0x30 | - | - | tbl:D_800BCB00 | - | - | 0 | - | - | -
+no | func_8011D5AC | 8011D5AC | 0x30 | - | - | tbl:_vt.12Unk_800316E4 | - | - | 0 | - | - | -
 no | func_8011D5DC | 8011D5DC | 0x20 | - | - | - | - | - | 0 | - | - | -
-no | func_8011D5FC | 8011D5FC | 0x34 | - | - | tbl:D_800BCB00 | - | tu_24A30 | 0 | - | - | -
-ro-no ro:shared D_800BCB00 da:- | func_8011D630 | 8011D630 | 0x38 | - | - | tbl:D_800BCB00 | - | tu_24A30 | 0 | - | - | -
+no | func_8011D5FC | 8011D5FC | 0x34 | - | - | tbl:_vt.12Unk_800316E4 | - | tu_24A30 | 0 | - | - | -
+ro-no ro:shared _vt.12Unk_800316E4 da:- | func_8011D630 | 8011D630 | 0x38 | - | - | tbl:_vt.12Unk_800316E4 | - | tu_24A30 | 0 | - | - | -
 no | func_8011D668 | 8011D668 | 0x4C | - | - | tu_10B520:1 tu_90C10:1 | - | tu_24A30 | 1 | - | - | -
 no | func_8011D6B4 | 8011D6B4 | 0x14 | - | - | - | - | - | 0 | - | - | 1: tu_1F7F0

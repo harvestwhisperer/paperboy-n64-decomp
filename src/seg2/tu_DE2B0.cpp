@@ -133,5 +133,3 @@ void* Unk_800BC418::func_8011634C() {
     return data;
 }
 
-// The destructor's atlas name until the atlas has the compiler's.
-asm(".globl func_801162C0\n.set func_801162C0, _._12Unk_800BC418");

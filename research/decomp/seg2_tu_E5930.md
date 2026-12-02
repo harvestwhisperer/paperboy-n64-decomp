@@ -1,11 +1,11 @@
-# src/seg2/tu_E5930 — Unk_800316E4 (vtable D_800BCB00), a model entity with a node per model slot
+# src/seg2/tu_E5930 — Unk_800316E4 (vtable _vt.12Unk_800316E4), a model entity with a node per model slot
 
 ## Summary
 - Purpose: a `GolModelEntity` with `unk84[N_ANIM_SLOTS]` (nodes released through tu_E5AB0's
   `func_8011EC74`); drawn by `GolRenderDevice::vfunc36`; slot 25 (new) sets model, node, radius.
   The class was named in main from that use; its vtable and constructor are here, so its
   placeholder name would be `Unk_800BCB00`.
-- Data owned: the vtable `D_800BCB00` (25 slots).
+- Data owned: the vtable `_vt.12Unk_800316E4` (25 slots).
 - Versions: identical.
 
 ## Functions (ROM order)

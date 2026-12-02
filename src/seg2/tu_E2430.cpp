@@ -87,25 +87,17 @@ void Unk_800BC880::vfunc6(s32 type, Unk_800BC6D0_Owner* owner, Unk_8011AFC4* rec
     }
 }
 
-INCLUDE_RODATA("src/seg2/tu_E2430", D_800BC880);
+INCLUDE_RODATA("src/seg2/tu_E2430", _vt.12Unk_800BC880);
 
-#ifdef NON_MATCHING
-// differs: rename pending (_._12Unk_800BC880, _vt.12Unk_800BC880)
+
 Unk_800BC880::~Unk_800BC880() {
 }
-#else
-INCLUDE_ASM("src/seg2/tu_E2430", func_8011A380);
-#endif
 
-#ifdef NON_MATCHING
-// differs: rename pending (_vt.12Unk_800BC880)
+
 Unk_800BC880::Unk_800BC880() {
     elapsed = 0;
     enabled = 1;
 }
-#else
-INCLUDE_ASM("src/seg2/tu_E2430", func_8011A3A4);
-#endif
 
 void Unk_800BC880::vfunc8() {
     enabled = 0;

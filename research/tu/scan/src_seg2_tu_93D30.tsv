@@ -5,5 +5,5 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800CBD7C	func_800CBD7C	60	0	0	-	-	0	1		no
 800CBDB8	func_800CBDB8	248	0	0	-	-	0	0		no
 800CBEB0	func_800CBEB0	184	1	1	-	-	0	0		open
-800CBF68	func_800CBF68	44	0	0	-	-	0	0		no
+800CBF68	_._12Unk_800CBF94	44	0	0	-	-	0	0		no
 800CBF94	func_800CBF94		0	0	-	-	0	0		no

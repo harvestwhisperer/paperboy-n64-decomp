@@ -12,7 +12,7 @@ struct Unk_8003A0D4 {
     /* 0x0C */ s32 flags;
 };
 
-// A render device that attaches to a draw state's device list (vtable D_800BD560, seg2's
+// A render device that attaches to a draw state's device list (vtable _vt.12Unk_800BD560, seg2's
 // tu_EDB10): vfunc69 attaches it with a surface, vfunc7 detaches it.
 class Unk_800BD560 : public GolRenderDevice {
   public:

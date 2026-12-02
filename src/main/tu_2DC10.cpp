@@ -63,9 +63,8 @@ void Unk_80002A78::vfunc2() {
     }
 }
 
-#ifdef NON_MATCHING
 // Allocates the tile widths, one per row.
-void Unk_80002A78::vfunc1() {  // differs: matches, but defining the key function emits the vtable (D_80002A78)
+void Unk_80002A78::vfunc1() {
     func_8004B3BC(D_80072BE0);
     this->tileWidths = new s32[this->rowCount];
     func_8004B390();
@@ -73,9 +72,6 @@ void Unk_80002A78::vfunc1() {  // differs: matches, but defining the key functio
         __assert(D_80002A60, NULL, 0, NULL);
     }
 }
-#else
-INCLUDE_ASM("src/main/tu_2DC10", func_8002DE34);
-#endif
 
 // Frees the tiles and the size arrays, then resets the base.
 void Unk_80002A78::vfunc7() {
@@ -94,22 +90,12 @@ void Unk_80002A78::vfunc7() {
     this->TiledSurface::vfunc7();
 }
 
-#ifndef NON_MATCHING
-INCLUDE_RODATA("src/main/tu_2DC10", D_80002A78);
-#endif
-
-#ifdef NON_MATCHING
-Unk_80002A78::~Unk_80002A78() {  // differs: matches as _._12Unk_80002A78 (vtable _vt.12Unk_80002A78)
+Unk_80002A78::~Unk_80002A78() {
     this->vfunc7();
 }
 
-Unk_80002A78::Unk_80002A78() {  // differs: matches with the vtable named _vt.12Unk_80002A78
+Unk_80002A78::Unk_80002A78() {
     this->tileWidths = NULL;
     this->tileHeights = NULL;
     this->tiles = NULL;
 }
-#else
-INCLUDE_ASM("src/main/tu_2DC10", func_8002DF60);
-
-INCLUDE_ASM("src/main/tu_2DC10", func_8002DFA8);
-#endif

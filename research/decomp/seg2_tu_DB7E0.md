@@ -18,7 +18,7 @@
 | `func_80113894` | attach/detach, keeping the world centre | matching |
 | `func_801138F4`, `func_80113940` | copy from another | matching |
 | `func_80113960`, `func_80113968` | empty | matching |
-| `func_80113970`, `func_80113994` | destructor, constructor | matching (aliases) |
+| `_._12Unk_80113994`, `__12Unk_80113994` | destructor, constructor | matching (aliases) |
 
 ## Open questions
 - The parent's class (position at 0, a world object at 0x5C) is unknown.

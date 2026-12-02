@@ -1,3 +1,3 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800CAB90	func_800CAB90	36					1	0		start
-800CABB4	func_800CABB4		0	0	shared D_800B4700	-	1	0		no
+800CAB90	_._12Unk_800B4700	36					1	0		start
+800CABB4	func_800CABB4		0	0	shared _vt.12Unk_800B4700	-	1	0		no

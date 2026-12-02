@@ -1,6 +1,6 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80125850	func_80125850	8					1	0		start
-80125858	func_80125858	8	0	0	shared D_800BD7A0	-	1	0		no
-80125860	func_80125860	8	1	1	shared D_800BD7A0	-	1	0		ro-no
-80125868	func_80125868	8	0	0	shared D_800BD7A0	-	1	0		no
-80125870	func_80125870		1	1	shared D_800BD7A0	-	1	0		ro-no
+80125858	func_80125858	8	0	0	shared _vt.12Unk_800BD7A0	-	1	0		no
+80125860	func_80125860	8	1	1	shared _vt.12Unk_800BD7A0	-	1	0		ro-no
+80125868	func_80125868	8	0	0	shared _vt.12Unk_800BD7A0	-	1	0		no
+80125870	func_80125870		1	1	shared _vt.12Unk_800BD7A0	-	1	0		ro-no

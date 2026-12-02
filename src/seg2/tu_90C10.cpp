@@ -488,7 +488,7 @@ INCLUDE_ASM("src/seg2/tu_90C10", func_800CA40C);
 #endif
 
 #ifndef NON_MATCHING
-INCLUDE_RODATA("src/seg2/tu_90C10", D_800B46D8);
+INCLUDE_RODATA("src/seg2/tu_90C10", _vt.12Unk_800B46D8);
 #endif
 
 void Unk_800B46D8::func_800CA458(GolModelEntity* e) {
@@ -601,13 +601,9 @@ void Unk_800B46D8::func_800CAAAC(ColorRGBA color) {
     device->vfunc8(&color);
 }
 
-#ifdef NON_MATCHING
-Unk_800B46D8::~Unk_800B46D8() {  // differs: none known; the base destructor's atlas row is still func_800CE338
+Unk_800B46D8::~Unk_800B46D8() {
     D_801272D0 = NULL;
 }
-#else
-INCLUDE_ASM("src/seg2/tu_90C10", func_800CAAE0);
-#endif
 
 Unk_800B46D8::Unk_800B46D8() {
     unk14 = 0;
@@ -633,5 +629,4 @@ Unk_800B46D8* Unk_800B46D8::func_800CAB7C() {
 
 // The vtable's compiler name until the atlas has it.
 #ifndef NON_MATCHING
-asm(".globl _vt.12Unk_800B46D8\n.set _vt.12Unk_800B46D8, D_800B46D8");
 #endif

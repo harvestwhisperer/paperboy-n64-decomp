@@ -11,7 +11,7 @@ INCLUDE_ASM("src/seg2/tu_E50C0", func_8011CCE0);
 
 INCLUDE_ASM("src/seg2/tu_E50C0", func_8011CE3C);
 
-INCLUDE_RODATA("src/seg2/tu_E50C0", D_800BCA78);
+INCLUDE_RODATA("src/seg2/tu_E50C0", _vt.12Unk_800BCA78);
 
 // The next entry of the shared random table (tu_DD50), as -0.5..0.5.
 static inline f32 randomSigned() {
@@ -82,21 +82,13 @@ void Unk_800BCA78::vfunc2() {
     Unk_800BC6D0::vfunc2();
 }
 
-#ifdef NON_MATCHING
-// differs: rename pending (_._12Unk_800BCA78, _vt.12Unk_800BCA78)
+
 Unk_800BCA78::~Unk_800BCA78() {
 }
-#else
-INCLUDE_ASM("src/seg2/tu_E50C0", func_8011D4DC);
-#endif
 
-#ifdef NON_MATCHING
-// differs: rename pending (_vt.12Unk_800BCA78)
+
 Unk_800BCA78::Unk_800BCA78() {
 }
-#else
-INCLUDE_ASM("src/seg2/tu_E50C0", func_8011D500);
-#endif
 
 void Unk_800BCA78::vfunc8() {
 }

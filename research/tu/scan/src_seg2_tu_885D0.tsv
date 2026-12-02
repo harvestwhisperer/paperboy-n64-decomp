@@ -2,15 +2,15 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800C01F0	func_800C01F0	260					0	1		start
 800C02F4	func_800C02F4	320	0	0	-	shared D_801258D4	0	0		no
 800C0434	func_800C0434	8	0	0	-	shared D_801258D4	1	0		no
-800C043C	func_800C043C	8	0	0	shared D_800B1B40	shared D_801258D4	1	0		no
-800C0444	func_800C0444	92	0	0	shared D_800B1B40	shared D_801258D4	0	1		no
-800C04A0	func_800C04A0	60	1	1	shared D_800B1B40	shared D_801258D4	0	1		ro-no
-800C04DC	func_800C04DC	12	0	0	shared D_800B1B40	shared D_801258D4	0	1		no
-800C04E8	func_800C04E8	240	0	0	shared D_800B1B40	shared D_801258D4	0	2		no
-800C05D8	func_800C05D8	12	0	0	shared D_800B1B40	shared D_801258D4	1	0		no
-800C05E4	func_800C05E4	12	0	0	shared D_800B1B40	shared D_801258D4	1	0		no
-800C05F0	func_800C05F0	56	1	1	shared D_800B1B40	shared D_801258D4	1	0		ro-no
-800C0628	func_800C0628	36	0	0	shared D_800B1B40	shared D_801258D4	1	0		no
+800C043C	func_800C043C	8	0	0	shared _vt.12Unk_800B1B40	shared D_801258D4	1	0		no
+800C0444	func_800C0444	92	0	0	shared _vt.12Unk_800B1B40	shared D_801258D4	0	1		no
+800C04A0	func_800C04A0	60	1	1	shared _vt.12Unk_800B1B40	shared D_801258D4	0	1		ro-no
+800C04DC	func_800C04DC	12	0	0	shared _vt.12Unk_800B1B40	shared D_801258D4	0	1		no
+800C04E8	func_800C04E8	240	0	0	shared _vt.12Unk_800B1B40	shared D_801258D4	0	2		no
+800C05D8	func_800C05D8	12	0	0	shared _vt.12Unk_800B1B40	shared D_801258D4	1	0		no
+800C05E4	func_800C05E4	12	0	0	shared _vt.12Unk_800B1B40	shared D_801258D4	1	0		no
+800C05F0	_._12Unk_800B1B40	56	1	1	shared _vt.12Unk_800B1B40	shared D_801258D4	1	0		ro-no
+800C0628	__12Unk_800B1B40	36	0	0	shared _vt.12Unk_800B1B40	shared D_801258D4	1	0		no
 800C064C	func_800C064C	8	0	0	-	shared D_801258D4	0	0		no
 800C0654	func_800C0654	8	0	0	-	shared D_801258D4	0	0		no
 800C065C	func_800C065C	16	0	0	-	shared D_801258D4	0	0		no

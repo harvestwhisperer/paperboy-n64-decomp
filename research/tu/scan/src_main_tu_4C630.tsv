@@ -13,5 +13,5 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8004C00C	func_8004C00C	68	0	0	align	shared D_80076D30	0	0		no
 8004C050	func_8004C050	76	1	1	align	shared D_80076D30	0	0		ro-no
 8004C09C	func_8004C09C	152	0	0	align	shared D_80076D30	3	1		no
-8004C134	func_8004C134	36	0	0	align	-	0	0		no
-8004C158	func_8004C158		0	0	align	-	1	0		no
+8004C134	_._12Unk_8004C158	36	0	0	align	-	0	0		no
+8004C158	__12Unk_8004C158		0	0	align	-	1	0		no

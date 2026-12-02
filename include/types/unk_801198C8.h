@@ -16,7 +16,7 @@ class Unk_801198C8 {
     /* 0x00 */ Unk_8011CB30* lists;
     /* 0x04 */ Unk_8011C070* records;
 
-    Unk_801198C8() asm("func_801198C8");
+    Unk_801198C8() asm("__12Unk_801198C8");
     ~Unk_801198C8();
 
     Unk_800BC6D0* func_80119430(const char* name, Unk_800BC6D0_Owner* owner) asm("func_80119430");
@@ -32,8 +32,8 @@ class Unk_801198C8 {
     Unk_800BC6D0* func_80119710() asm("func_80119710");
     void func_80119734(void* arg) asm("func_80119734");
     void func_80119754() asm("func_80119754");
-    void func_801197B8() asm("func_801197B8");
-    void func_80119818() asm("func_80119818");
+    void func_801197B8__12Unk_801198C8() asm("func_801197B8__12Unk_801198C8");
+    void func_80119818__12Unk_801198C8() asm("func_80119818__12Unk_801198C8");
 };
 SIZE_ASSERT(Unk_801198C8, 0x8);
 

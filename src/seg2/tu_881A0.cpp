@@ -4,6 +4,8 @@
 #include "types/unk_800BFF2C.h"
 #include "src/seg2/tu_881A0.h"
 
+Unk_800BFF2C* D_801258C0 = NULL;
+
 // Ends the state: the session's vfunc17 (destroy its subsystems), then deletes it.
 void Unk_800BFF2C::func_800BFDC0() {
     GolStream::setCurrentDir(NULL);
@@ -26,13 +28,9 @@ void Unk_800BFF2C::func_800BFE5C(GameSubContext* s) {
     session->vfunc16("paperboy.udb", 1);
 }
 
-#ifdef NON_MATCHING
-Unk_800BFF2C::~Unk_800BFF2C() {  // differs: waits for its name (_._12Unk_800BFF2C)
+Unk_800BFF2C::~Unk_800BFF2C() {
     D_801258C0 = NULL;
 }
-#else
-INCLUDE_ASM("src/seg2/tu_881A0", func_800BFF00);
-#endif
 
 Unk_800BFF2C::Unk_800BFF2C() {
     sub = NULL;

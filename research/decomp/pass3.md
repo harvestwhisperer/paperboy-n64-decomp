@@ -63,7 +63,7 @@ Also, for the `main` workers (pass 2's open items, `docs/roadmap.md`):
   `FennecEntry` a `GolMaterial`; types to unify: `Unk_80025E7C_Item` is `WorldNode`,
   `Unk_80025E7C_Skeleton` and `Unk_8001EBF0` are `Unk_80003140`, `SceneTarget` is
   `GolModelEntity`, split `Unk_80024F30` into a node base and one class per resource list (the
-  seg2 class with vtable `D_800BCE78` and S1's `Unk_800BD420` may be among them: coordinate
+  seg2 class with vtable `_vt.12Unk_800BCE78` and S1's `Unk_800BD420` may be among them: coordinate
   through your report); the parked emission-order functions (`Unk_80003140`'s constructor and
   destructor in `tu_38440`, `tu_318E0`'s `vfunc1` and constructor); start `docs/game_bugs.md`
   with `func_80031B58` (the pre-NMI thread's stack top is its base) and `func_800383C0` (a

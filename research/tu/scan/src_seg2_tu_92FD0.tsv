@@ -6,5 +6,5 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800CAD74	func_800CAD74	76	0	0	-	-	0	0		no
 800CADC0	func_800CADC0	76	1	1	-	-	0	0		open
 800CAE0C	func_800CAE0C	76	0	0	-	-	0	0		no
-800CAE58	func_800CAE58	48	0	0	-	-	1	0		no
-800CAE88	func_800CAE88		0	0	shared D_800B47B0	-	1	0		no
+800CAE58	_._12Unk_800B47B0	48	0	0	-	-	1	0		no
+800CAE88	__12Unk_800B47B0		0	0	shared D_800B47B0	-	1	0		no

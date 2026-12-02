@@ -8,5 +8,5 @@ no | func_800CAD28 | 800CAD28 | 0x4C | - | - | tu_8BA90:1 | - | _op_vnew libc st
 no | func_800CAD74 | 800CAD74 | 0x4C | - | - | tu_8BA90:1 | - | _op_vnew libc string | 0 | - | - | -
 open ro:- da:- | func_800CADC0 | 800CADC0 | 0x4C | - | - | tu_8BA90:1 | - | _op_vnew libc string | 0 | - | - | -
 no | func_800CAE0C | 800CAE0C | 0x4C | - | - | tu_8BA90:1 | - | _op_vnew libc string | 0 | - | - | -
-no | func_800CAE58 | 800CAE58 | 0x30 | - | - | tu_94AA0:1 tu_96EA0:1 tu_98090:1 | - | tu_4BF70 | 1 | - | - | -
-no | func_800CAE88 | 800CAE88 | 0x54 | - | - | tu_94AA0:1 tu_96EA0:1 tu_98090:1 | - | - | 1 | - | - | -
+no | _._12Unk_800B47B0 | 800CAE58 | 0x30 | - | - | tu_94AA0:1 tu_96EA0:1 tu_98090:1 | - | tu_4BF70 | 1 | - | - | -
+no | __12Unk_800B47B0 | 800CAE88 | 0x54 | - | - | tu_94AA0:1 tu_96EA0:1 tu_98090:1 | - | - | 1 | - | - | -

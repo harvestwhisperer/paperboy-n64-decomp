@@ -9,7 +9,7 @@
 INCLUDE_RODATA("src/seg2/tu_86D20", D_800B1930);
 
 #endif
-INCLUDE_RODATA("src/seg2/tu_86D20", D_800B1938);
+INCLUDE_RODATA("src/seg2/tu_86D20", _vt.12Unk_800B1938);
 
 INCLUDE_RODATA("src/seg2/tu_86D20", D_800B19D8);
 
@@ -81,16 +81,11 @@ void Unk_800B1938::func_800BFA84() {
 void Unk_800B1938::func_800BFA8C() {
 }
 
-#ifdef NON_MATCHING
-Unk_800B1938::~Unk_800B1938() {  // differs: waits for its name (_._12Unk_800B1938) and the vtable's
+Unk_800B1938::~Unk_800B1938() {
     D_80125894 = NULL;
 }
-#else
-INCLUDE_ASM("src/seg2/tu_86D20", func_800BFA94);
-#endif
 
-#ifdef NON_MATCHING
-Unk_800B1938::Unk_800B1938() {  // differs: waits for the vtable's name (_vt.12Unk_800B1938)
+Unk_800B1938::Unk_800B1938() {
     unk50 = NULL;
     unk54 = NULL;
     unk58 = NULL;
@@ -101,6 +96,3 @@ Unk_800B1938::Unk_800B1938() {  // differs: waits for the vtable's name (_vt.12U
     unk6C = NULL;
     D_80125894 = this;
 }
-#else
-INCLUDE_ASM("src/seg2/tu_86D20", func_800BFAC0);
-#endif

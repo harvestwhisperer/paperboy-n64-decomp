@@ -4,5 +4,5 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800BFC0C	func_800BFC0C	128	0	0	order	-	1	0		no
 800BFC8C	func_800BFC8C	64	0	0	order	-	0	0		no
 800BFCCC	func_800BFCCC	172	0	0	order	-	1	0		no
-800BFD78	func_800BFD78	44	0	0	-	-	0	1		no
-800BFDA4	func_800BFDA4		0	0	-	shared D_801258B0	0	1		no
+800BFD78	_._12Unk_800BFDA4	44	0	0	-	-	0	1		no
+800BFDA4	__12Unk_800BFDA4		0	0	-	shared D_801258B0	0	1		no

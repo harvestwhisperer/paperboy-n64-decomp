@@ -45,10 +45,9 @@ void Unk_800316E4::vfunc25(GolModelBase* model, void* node, f32 radius) {
     unk84[0] = node;
 }
 
-INCLUDE_RODATA("src/seg2/tu_E5930", D_800BCB00);
+INCLUDE_RODATA("src/seg2/tu_E5930", _vt.12Unk_800316E4);
 
-#ifdef NON_MATCHING
-// differs: rename pending (_vt.12Unk_800316E4)
+
 Unk_800316E4::Unk_800316E4() {
     u32 i;
 
@@ -56,9 +55,6 @@ Unk_800316E4::Unk_800316E4() {
         unk84[i] = NULL;
     }
 }
-#else
-INCLUDE_ASM("src/seg2/tu_E5930", func_8011D668);
-#endif
 
 void* Unk_800316E4::func_8011D6B4(s32 index) {
     return unk84[index];

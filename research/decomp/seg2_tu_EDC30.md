@@ -3,7 +3,7 @@
 ## Summary
 - Purpose: the out-of-line bodies of `Unk_800BD7A0`'s five virtuals: four empty, the last
   (`vfunc5`) returns 0. Like `tu_D260`'s `Unk_800009F0`, the bodies are in reverse slot order.
-- Data owned: `.rodata` the class's vtable (`D_800BD7A0`, 0x30; the compiler's
+- Data owned: `.rodata` the class's vtable (`_vt.12Unk_800BD7A0`, 0x30; the compiler's
   `_vt.12Unk_800BD7A0`), after the junk that ends `tu_EDB10`'s piece (`pad/seg2_800BD798`).
 - Types: `Unk_800BD7A0` in `include/types/unk_800BD7A0.h`.
 - Versions: identical.
@@ -19,4 +19,4 @@
   inlined away, or an unused class.
 
 ## Reported to the coordinator
-- Rename: `D_800BD7A0 -> _vt.12Unk_800BD7A0` (auto; the compiler emits it under that name).
+- Rename: `_vt.12Unk_800BD7A0 -> _vt.12Unk_800BD7A0` (auto; the compiler emits it under that name).

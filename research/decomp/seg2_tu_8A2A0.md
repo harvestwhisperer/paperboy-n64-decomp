@@ -14,8 +14,8 @@
 | `func_800C2178` | `vfunc6` | matching |
 | `func_800C2194` | leave for state 1 (or 6, 5 as in tu_88330) | matching |
 | `func_800C2204`, `func_800C220C` | `vfunc5`, `vfunc4` | matching |
-| `func_800C22C8`, `func_800C22EC` | destructor, constructor | NON_MATCHING tier 1: match, wait for names |
+| `_._12Unk_800B1E60`, `__12Unk_800B1E60` | destructor, constructor | NON_MATCHING tier 1: match, wait for names |
 
 ## Reported to the coordinator
-- Renames: `D_800B1E60 -> _vt.12Unk_800B1E60`, `func_800C22EC -> __12Unk_800B1E60`,
-  `func_800C22C8 -> _._12Unk_800B1E60`.
+- Renames: `_vt.12Unk_800B1E60 -> _vt.12Unk_800B1E60`, `__12Unk_800B1E60 -> __12Unk_800B1E60`,
+  `_._12Unk_800B1E60 -> _._12Unk_800B1E60`.

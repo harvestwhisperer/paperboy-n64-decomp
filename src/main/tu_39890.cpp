@@ -18,8 +18,7 @@
 #include "src/main/tu_7FE0.h"
 
 // Unk_800031C0's vtable: tu_38BD0 emits it (its key function), at the end of its .rodata.
-INCLUDE_RODATA("src/main/tu_39890", D_800031C0);
-asm(".globl _vt.12Unk_800031C0\n.set _vt.12Unk_800031C0, D_800031C0");
+INCLUDE_RODATA("src/main/tu_39890", _vt.12Unk_800031C0);
 
 void func_80038C90(s32 heapId) {
     D_80074080 = heapId;
@@ -271,7 +270,7 @@ INCLUDE_RODATA("src/main/tu_39890", _vt.12Unk_80003278);
 #ifdef NON_MATCHING
 // The draw state the platform embeds.
 // differs: none; it is the key function, so it emits the vtable and the implicit destructors,
-// which gen_c --check cannot see as defined while D_800031C0 (tu_38BD0's) is a stub here
+// which gen_c --check cannot see as defined while _vt.12Unk_800031C0 (tu_38BD0's) is a stub here
 Unk_800025D0* Unk_80003278::vfunc1() {
     return &this->drawState;
 }

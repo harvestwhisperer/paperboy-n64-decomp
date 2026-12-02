@@ -11,5 +11,5 @@ no | func_800CC3B8 | 800CC3B8 | 0x68 | - | - | tu_102110:1 tu_103130:2 tu_1049B0
 open ro:- da:- | func_800CC420 | 800CC420 | 0x20 | - | - | - | func_800CC358 | - | 0 | - | - | -
 open ro:- da:- | func_800CC440 | 800CC440 | 0x6C | - | - | - | - | _op_vdel _op_vnew string | 0 | - | - | -
 no | func_800CC4AC | 800CC4AC | 0x54 | - | - | - | - | string | 0 | - | - | -
-open ro:- da:- | func_800CC500 | 800CC500 | 0xA0 | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | - | _op_vdel tu_4BF70 | 0 | D_80127314; shared 1 | - | -
+open ro:- da:- | _._12Unk_800CC5A0 | 800CC500 | 0xA0 | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | - | _op_vdel tu_4BF70 | 0 | D_80127314; shared 1 | - | -
 ro-no ro:- da:shared D_80127314 | func_800CC5A0 | 800CC5A0 | 0x60 | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | func_800CBFB0 | _op_vnew | 1 | D_80127314; shared 1 | - | -

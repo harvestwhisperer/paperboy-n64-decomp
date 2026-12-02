@@ -72,11 +72,11 @@ INCLUDE_RODATA("src/seg2/tu_88A80", D_800B1C18);
 
 INCLUDE_ASM("src/seg2/tu_88A80", func_800C0F40);
 
-INCLUDE_RODATA("src/seg2/tu_88A80", D_800B1C40);
+INCLUDE_RODATA("src/seg2/tu_88A80", _vt.12Unk_800B1C40);
 
-INCLUDE_ASM("src/seg2/tu_88A80", func_800C1010);
+INCLUDE_ASM("src/seg2/tu_88A80", _._12Unk_800B1C40);
 
-INCLUDE_ASM("src/seg2/tu_88A80", func_800C1094);
+INCLUDE_ASM("src/seg2/tu_88A80", __12Unk_800B1C40);
 
 s32 func_800C1110(void) {
     return D_801258E0;

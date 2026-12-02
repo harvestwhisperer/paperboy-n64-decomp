@@ -38,5 +38,3 @@ Unk_800BC330::~Unk_800BC330() {
 Unk_800BC330::Unk_800BC330() {
 }
 
-// The destructor's atlas name until the atlas has the compiler's.
-asm(".globl func_801159EC\n.set func_801159EC, _._12Unk_800BC330");

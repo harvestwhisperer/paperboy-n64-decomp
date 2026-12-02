@@ -9,7 +9,7 @@
 
 class Unk_800F79A8;
 
-// A level of the level table (constructor func_800CDEF0, destructor func_800CDE8C), read from
+// A level of the level table (constructor __12Unk_800CDEF0, destructor _._12Unk_800CDEF0), read from
 // `LEVELS\*.UDB`.
 class Unk_800CDEF0 {
   public:
@@ -36,7 +36,7 @@ class Unk_800CDEF0 {
     /* 0x54 */ s32 unk54;
     /* 0x58 */ s32 unk58;
 
-    Unk_800CDEF0() asm("func_800CDEF0");
+    Unk_800CDEF0() asm("__12Unk_800CDEF0");
     ~Unk_800CDEF0();
 
     u8 func_800CDDB0() asm("func_800CDDB0");
@@ -73,7 +73,7 @@ class Unk_800B4860 : public Unk_800B47B0 {
     /* 0x8C */ s32 unk8C;
     /* 0x90 */ s32 unk90[3];
 
-    Unk_800B4860() asm("func_800CDB4C");
+    Unk_800B4860() asm("__12Unk_800B4860");
     ~Unk_800B4860();
     virtual void* vfunc1(Unk_800CEAC0* arg, s32 a2) asm("func_800CDA50");
     virtual void* vfunc2() asm("func_800CDD7C");

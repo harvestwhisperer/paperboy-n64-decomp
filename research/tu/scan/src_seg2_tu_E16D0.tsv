@@ -1,11 +1,11 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 801192F0	func_801192F0	28					1	0		start
-8011930C	func_8011930C	28	0	0	shared D_800BC740	-	1	0		no
-80119328	func_80119328	28	0	0	shared D_800BC740	-	1	0		no
-80119344	func_80119344	28	0	0	shared D_800BC740	-	1	0		no
-80119360	func_80119360	32	1	1	shared D_800BC740	-	1	0		ro-no
-80119380	func_80119380	28	1	1	shared D_800BC740	-	1	0		ro-no
-8011939C	func_8011939C	28	0	0	shared D_800BC740	-	1	0		no
-801193B8	func_801193B8	28	0	0	shared D_800BC740	-	1	0		no
-801193D4	func_801193D4	36	0	0	shared D_800BC740	-	1	0		no
-801193F8	func_801193F8		0	0	shared D_800BC740	-	1	0		no
+8011930C	func_8011930C	28	0	0	shared _vt.12Unk_800BC740	-	1	0		no
+80119328	func_80119328	28	0	0	shared _vt.12Unk_800BC740	-	1	0		no
+80119344	func_80119344	28	0	0	shared _vt.12Unk_800BC740	-	1	0		no
+80119360	func_80119360	32	1	1	shared _vt.12Unk_800BC740	-	1	0		ro-no
+80119380	func_80119380	28	1	1	shared _vt.12Unk_800BC740	-	1	0		ro-no
+8011939C	func_8011939C	28	0	0	shared _vt.12Unk_800BC740	-	1	0		no
+801193B8	func_801193B8	28	0	0	shared _vt.12Unk_800BC740	-	1	0		no
+801193D4	_._12Unk_800BC740	36	0	0	shared _vt.12Unk_800BC740	-	1	0		no
+801193F8	func_801193F8		0	0	shared _vt.12Unk_800BC740	-	1	0		no

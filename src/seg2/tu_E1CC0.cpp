@@ -15,7 +15,7 @@ INCLUDE_RODATA("src/seg2/tu_E1CC0", D_800BC7D0);
 
 INCLUDE_ASM("src/seg2/tu_E1CC0", func_801198E0);
 
-INCLUDE_RODATA("src/seg2/tu_E1CC0", D_800BC810);
+INCLUDE_RODATA("src/seg2/tu_E1CC0", _vt.12Unk_800BC810);
 
 s32 Unk_800BC810::vfunc4() {
     Unk_800BC6D0::vfunc4();
@@ -83,18 +83,10 @@ void Unk_800BC810::vfunc6(s32 type, Unk_800BC6D0_Owner* owner, Unk_8011AFC4* rec
     enabled = 0;
 }
 
-#ifdef NON_MATCHING
-// differs: rename pending (_._12Unk_800BC810, _vt.12Unk_800BC810)
+
 Unk_800BC810::~Unk_800BC810() {
 }
-#else
-INCLUDE_ASM("src/seg2/tu_E1CC0", func_80119FF0);
-#endif
 
-#ifdef NON_MATCHING
-// differs: rename pending (_vt.12Unk_800BC810)
+
 Unk_800BC810::Unk_800BC810() {
 }
-#else
-INCLUDE_ASM("src/seg2/tu_E1CC0", func_8011A014);
-#endif

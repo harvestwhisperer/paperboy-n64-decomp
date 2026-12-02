@@ -152,8 +152,6 @@ s32 Unk_800CC5A0::func_800CC420(s32 hash) {
     return func_800CC358(hash)->value;
 }
 
-// The atlas name of the destructor until the atlas has the compiler's.
-asm(".globl func_800CC500\n.set func_800CC500, _._12Unk_800CC5A0");
 
 // The linker filled the rest of the word after the TU's one literal ("NULL") with junk.
 #if defined(VERSION_PAL)

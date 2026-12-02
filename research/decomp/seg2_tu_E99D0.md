@@ -18,9 +18,9 @@
 |---|---|---|---|---|
 | `func_801215F0` | clears both fields | | matching | |
 | `func_801215FC` | looks the material up by name (asserts when missing), stores the value | seg3 `func_80147864` | matching | |
-| `func_801216E4` | constructor | seg3 `func_80147864` (`new[]`) | matching | `__12Unk_801216E4` |
+| `__12Unk_801216E4` | constructor | seg3 `func_80147864` (`new[]`) | matching | `__12Unk_801216E4` |
 
 ## Reported to the coordinator
-- Rename: `func_801216E4 -> __12Unk_801216E4` (auto; constructor: returns `this`, run by
+- Rename: `__12Unk_801216E4 -> __12Unk_801216E4` (auto; constructor: returns `this`, run by
   `__builtin_vec_new`'s loop in `func_80147864`). The C++ keeps the atlas name through an asm
   label until then.

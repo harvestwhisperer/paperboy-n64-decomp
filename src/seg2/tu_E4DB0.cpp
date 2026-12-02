@@ -29,14 +29,10 @@ void Unk_8011CB30::func_8011CA70() {
     }
 }
 
-#ifdef NON_MATCHING
-// differs: rename pending (_._12Unk_8011CB30, _._12Unk_8011C9A4)
+
 Unk_8011CB30::~Unk_8011CB30() {
     D_80129590 = NULL;
 }
-#else
-INCLUDE_ASM("src/seg2/tu_E4DB0", func_8011CAB8);
-#endif
 
 Unk_8011CB30::Unk_8011CB30() {
     D_80129590 = this;

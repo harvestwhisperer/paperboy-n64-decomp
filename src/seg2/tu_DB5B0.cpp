@@ -63,6 +63,3 @@ Unk_801133E8::Unk_801133E8() {
     D_80129050 = this;
 }
 
-// The constructor's and destructor's atlas names until the atlas has the compiler's.
-asm(".globl func_801133E8\n.set func_801133E8, __12Unk_801133E8\n"
-    ".globl func_801133BC\n.set func_801133BC, _._12Unk_801133E8");

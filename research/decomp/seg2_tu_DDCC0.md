@@ -3,7 +3,7 @@
 ## Summary
 - Purpose: an `Unk_800BC580` (tu_DE960) of one track object, loaded with resource mask
   0x4F. Made by the factory `Unk_800BC3F0` (tu_DDF60).
-- Data owned: `.rodata` the vtable `D_800BC330` (compiled).
+- Data owned: `.rodata` the vtable `_vt.12Unk_800BC330` (compiled).
 - Types: `Unk_800BC330` (`include/types/unk_800BC330.h`).
 
 ## Functions (ROM order)
@@ -13,7 +13,7 @@
 | `func_80115924` | vfunc3: 0 | matching |
 | `func_8011592C` | vfunc2: unloads the track object | matching |
 | `func_80115974` | vfunc6: loads it | matching |
-| `func_801159EC`, `func_80115A10` | destructor, constructor | matching |
+| `_._12Unk_800BC330`, `__12Unk_800BC330` | destructor, constructor | matching |
 
 ## Reported to the coordinator
-- Renames: `D_800BC330 -> _vt.12Unk_800BC330`, `func_801159EC -> _._12Unk_800BC330`, `func_80115A10 -> __12Unk_800BC330`.
+- Renames: `_vt.12Unk_800BC330 -> _vt.12Unk_800BC330`, `_._12Unk_800BC330 -> _._12Unk_800BC330`, `__12Unk_800BC330 -> __12Unk_800BC330`.

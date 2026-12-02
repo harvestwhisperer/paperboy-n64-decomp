@@ -2,7 +2,7 @@
 
 ## Summary
 - Purpose: `Unk_80003560 : Unk_800BD560 : GolRenderDevice`. `Unk_800BD560` (vtable
-  `D_800BD560` and methods in seg2's `tu_EDB10`) attaches a device to a draw state's device list
+  `_vt.12Unk_800BD560` and methods in seg2's `tu_EDB10`) attaches a device to a draw state's device list
   with a surface (`vfunc69`) and detaches it (`vfunc7`). `Unk_80003560` keeps the draw state's
   `N64RenderContext` (`ctx`, from `GolCommonDrawState::unk1C`) and forwards most slots to it, but
   begins frames on its own surface with its own camera and clear colour (`vfunc70`), draws models

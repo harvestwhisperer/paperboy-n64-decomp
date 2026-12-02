@@ -1,15 +1,15 @@
 # src/seg2/tu_DE2B0  us rom DE2B0-DE738  vram 80115ED0-80116358  10 functions
 # rodata: 2 labels 800BC410-800BC480
-# table D_800BC418 (tu_DE2B0, 12 ptrs): func_8011620C func_801161AC func_80116168 func_801162C0 func_80115ED0 func_80116344 func_801160F8 func_8011633C  + elsewhere tu_DBDA0:1 tu_DE960:3
-# table D_800BC4E0 (tu_DE8C0, 12 ptrs): func_801161AC func_80116168 func_80116344 func_801160F8  + elsewhere tu_DBDA0:1 tu_DE8C0:4 tu_DE960:3
+# table _vt.12Unk_800BC418 (tu_DE2B0, 12 ptrs): func_8011620C func_801161AC func_80116168 _._12Unk_800BC418 func_80115ED0 func_80116344 func_801160F8 func_8011633C  + elsewhere tu_DBDA0:1 tu_DE960:3
+# table _vt.12Unk_800BC4E0 (tu_DE8C0, 12 ptrs): func_801161AC func_80116168 func_80116344 func_801160F8  + elsewhere tu_DBDA0:1 tu_DE8C0:4 tu_DE960:3
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_80115ED0 | 80115ED0 | 0x228 | - | - | tbl:D_800BC418 tu_DE8C0:1 | - | tu_1F7F0 tu_43DD0 tu_90C10 tu_BA380 tu_DD50 tu_DE960 | 1: ODB ||  | -; shared 2 | - | -
-no | func_801160F8 | 801160F8 | 0x70 | - | - | tbl:D_800BC418 tbl:D_800BC4E0 | - | tu_1F7F0 tu_DE960 | 0 | - | - | -
-no | func_80116168 | 80116168 | 0x44 | - | - | tbl:D_800BC418 tbl:D_800BC4E0 | - | - | 0 | -; shared 1 | - | -
-no | func_801161AC | 801161AC | 0x60 | - | - | tbl:D_800BC418 tbl:D_800BC4E0 | - | tu_1F7F0 tu_8FDA0 | 0 | - | - | -
-no | func_8011620C | 8011620C | 0xB4 | - | - | tbl:D_800BC418 tu_DE8C0:1 | - | tu_90C10 tu_BA380 tu_DE960 | 0 | -; shared 2 | - | -
-ro-no ro:shared D_800BC418 da:- | func_801162C0 | 801162C0 | 0x24 | - | - | tbl:D_800BC418 tu_DE8C0:1 | - | tu_DE960 | 1 | - | - | -
-no | func_801162E4 | 801162E4 | 0x58 | - | - | tu_DDF60:1 tu_DE8C0:1 | - | tu_DE960 | 1 | - | - | -
-no | func_8011633C | 8011633C | 0x8 | - | - | tbl:D_800BC418 | - | - | 0 | - | - | -
-no | func_80116344 | 80116344 | 0x8 | - | - | tbl:D_800BC418 tbl:D_800BC4E0 | - | - | 0 | - | - | -
+START | func_80115ED0 | 80115ED0 | 0x228 | - | - | tbl:_vt.12Unk_800BC418 tu_DE8C0:1 | - | tu_1F7F0 tu_43DD0 tu_90C10 tu_BA380 tu_DD50 tu_DE960 | 1: ODB ||  | -; shared 2 | - | -
+no | func_801160F8 | 801160F8 | 0x70 | - | - | tbl:_vt.12Unk_800BC418 tbl:_vt.12Unk_800BC4E0 | - | tu_1F7F0 tu_DE960 | 0 | - | - | -
+no | func_80116168 | 80116168 | 0x44 | - | - | tbl:_vt.12Unk_800BC418 tbl:_vt.12Unk_800BC4E0 | - | - | 0 | -; shared 1 | - | -
+no | func_801161AC | 801161AC | 0x60 | - | - | tbl:_vt.12Unk_800BC418 tbl:_vt.12Unk_800BC4E0 | - | tu_1F7F0 tu_8FDA0 | 0 | - | - | -
+no | func_8011620C | 8011620C | 0xB4 | - | - | tbl:_vt.12Unk_800BC418 tu_DE8C0:1 | - | tu_90C10 tu_BA380 tu_DE960 | 0 | -; shared 2 | - | -
+ro-no ro:shared _vt.12Unk_800BC418 da:- | _._12Unk_800BC418 | 801162C0 | 0x24 | - | - | tbl:_vt.12Unk_800BC418 tu_DE8C0:1 | - | tu_DE960 | 1 | - | - | -
+no | __12Unk_800BC418 | 801162E4 | 0x58 | - | - | tu_DDF60:1 tu_DE8C0:1 | - | tu_DE960 | 1 | - | - | -
+no | func_8011633C | 8011633C | 0x8 | - | - | tbl:_vt.12Unk_800BC418 | - | - | 0 | - | - | -
+no | func_80116344 | 80116344 | 0x8 | - | - | tbl:_vt.12Unk_800BC418 tbl:_vt.12Unk_800BC4E0 | - | - | 0 | - | - | -
 no | func_8011634C | 8011634C | 0xC | - | - | - | - | - | 0 | - | - | 11: tu_108960 tu_10A650 tu_10B520 tu_18120 tu_29290 tu_38440

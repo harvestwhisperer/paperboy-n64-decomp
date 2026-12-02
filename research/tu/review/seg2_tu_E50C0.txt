@@ -1,19 +1,19 @@
 # src/seg2/tu_E50C0  us rom E50C0-E5924  vram 8011CCE0-8011D544  15 functions
 # rodata: 13 labels 800BCA60-800BCB00
-# table D_800BCA78 (tu_E50C0, 12 ptrs): func_8011D49C func_8011D418 func_8011CE3C func_8011D4DC func_8011CCE0 func_8011D53C func_8011D534 func_8011D3F4 func_8011D3D8 func_8011D37C func_8011D360  + elsewhere tu_DBDA0:1
+# table _vt.12Unk_800BCA78 (tu_E50C0, 12 ptrs): func_8011D49C func_8011D418 func_8011CE3C _._12Unk_800BCA78 func_8011CCE0 func_8011D53C func_8011D534 func_8011D3F4 func_8011D3D8 func_8011D37C func_8011D360  + elsewhere tu_DBDA0:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_8011CCE0 | 8011CCE0 | 0x15C | - | - | tbl:D_800BCA78 | - | _op_vnew tu_E1460 | 2 | -; shared 1 | - | -
-no | func_8011CE3C | 8011CE3C | 0x3F8 | - | - | tbl:D_800BCA78 | - | sinf sqrtf tu_C2F00 tu_E0240 tu_E1460 tu_E2C0 | 3 | -; shared 3 | - | -
+START | func_8011CCE0 | 8011CCE0 | 0x15C | - | - | tbl:_vt.12Unk_800BCA78 | - | _op_vnew tu_E1460 | 2 | -; shared 1 | - | -
+no | func_8011CE3C | 8011CE3C | 0x3F8 | - | - | tbl:_vt.12Unk_800BCA78 | - | sinf sqrtf tu_C2F00 tu_E0240 tu_E1460 tu_E2C0 | 3 | -; shared 3 | - | -
 no | func_8011D234 | 8011D234 | 0xA4 | - | - | - | - | - | 2 | -; shared 2 | - | -
 no | func_8011D2D8 | 8011D2D8 | 0x88 | - | - | - | - | - | 2 | -; shared 2 | - | -
-ro-no ro:shared D_800BCA78 da:- | func_8011D360 | 8011D360 | 0x1C | - | - | tbl:D_800BCA78 | - | tu_E1460 | 0 | - | - | 6: tu_E16D0 tu_E1CC0 tu_E2430 tu_E27E0 tu_E3240 tu_E4F80
-no | func_8011D37C | 8011D37C | 0x5C | - | - | tbl:D_800BCA78 | - | tu_E0240 tu_E1460 | 3 | - | - | -
-no | func_8011D3D8 | 8011D3D8 | 0x1C | - | - | tbl:D_800BCA78 | - | tu_E1460 | 0 | - | - | 6: tu_E16D0 tu_E1CC0 tu_E2430 tu_E27E0 tu_E3240 tu_E4F80
-no | func_8011D3F4 | 8011D3F4 | 0x1C | - | - | tbl:D_800BCA78 | - | tu_E1460 | 0 | - | - | 6: tu_E16D0 tu_E1CC0 tu_E2430 tu_E27E0 tu_E3240 tu_E4F80
-ro-no ro:shared D_800BCA78 da:- | func_8011D410 | 8011D410 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | func_8011D418 | 8011D418 | 0x84 | - | - | tbl:D_800BCA78 | - | tu_E47D0 | 0 | -; shared 1 | - | -
-no | func_8011D49C | 8011D49C | 0x40 | - | - | tbl:D_800BCA78 | - | _op_vdel tu_E1460 | 0 | - | - | -
-no | func_8011D4DC | 8011D4DC | 0x24 | - | - | tbl:D_800BCA78 | - | tu_E1460 | 1 | - | - | -
-ro-no ro:shared D_800BCA78 da:- | func_8011D500 | 8011D500 | 0x34 | - | - | tu_E1810:2 | - | tu_E1460 | 1 | - | - | -
-no | func_8011D534 | 8011D534 | 0x8 | - | - | tbl:D_800BCA78 | - | - | 0 | - | - | -
-no | func_8011D53C | 8011D53C | 0x8 | - | - | tbl:D_800BCA78 | - | - | 0 | - | - | -
+ro-no ro:shared _vt.12Unk_800BCA78 da:- | func_8011D360 | 8011D360 | 0x1C | - | - | tbl:_vt.12Unk_800BCA78 | - | tu_E1460 | 0 | - | - | 6: tu_E16D0 tu_E1CC0 tu_E2430 tu_E27E0 tu_E3240 tu_E4F80
+no | func_8011D37C | 8011D37C | 0x5C | - | - | tbl:_vt.12Unk_800BCA78 | - | tu_E0240 tu_E1460 | 3 | - | - | -
+no | func_8011D3D8 | 8011D3D8 | 0x1C | - | - | tbl:_vt.12Unk_800BCA78 | - | tu_E1460 | 0 | - | - | 6: tu_E16D0 tu_E1CC0 tu_E2430 tu_E27E0 tu_E3240 tu_E4F80
+no | func_8011D3F4 | 8011D3F4 | 0x1C | - | - | tbl:_vt.12Unk_800BCA78 | - | tu_E1460 | 0 | - | - | 6: tu_E16D0 tu_E1CC0 tu_E2430 tu_E27E0 tu_E3240 tu_E4F80
+ro-no ro:shared _vt.12Unk_800BCA78 da:- | func_8011D410 | 8011D410 | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | func_8011D418 | 8011D418 | 0x84 | - | - | tbl:_vt.12Unk_800BCA78 | - | tu_E47D0 | 0 | -; shared 1 | - | -
+no | func_8011D49C | 8011D49C | 0x40 | - | - | tbl:_vt.12Unk_800BCA78 | - | _op_vdel tu_E1460 | 0 | - | - | -
+no | _._12Unk_800BCA78 | 8011D4DC | 0x24 | - | - | tbl:_vt.12Unk_800BCA78 | - | tu_E1460 | 1 | - | - | -
+ro-no ro:shared _vt.12Unk_800BCA78 da:- | func_8011D500 | 8011D500 | 0x34 | - | - | tu_E1810:2 | - | tu_E1460 | 1 | - | - | -
+no | func_8011D534 | 8011D534 | 0x8 | - | - | tbl:_vt.12Unk_800BCA78 | - | - | 0 | - | - | -
+no | func_8011D53C | 8011D53C | 0x8 | - | - | tbl:_vt.12Unk_800BCA78 | - | - | 0 | - | - | -

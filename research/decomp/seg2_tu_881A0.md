@@ -14,9 +14,9 @@
 | `func_800BFDC0` | end: session vfunc17, delete it | matching | |
 | `func_800BFE30` | session vfunc18 | matching | |
 | `func_800BFE5C` | start: new session, its vfunc16 | matching | |
-| `func_800BFF00` | destructor | NON_MATCHING tier 1: matches, waits for its name | `_._12Unk_800BFF2C` |
-| `func_800BFF2C` | constructor | matching (asm label) | `__12Unk_800BFF2C` |
+| `_._12Unk_800BFF2C` | destructor | NON_MATCHING tier 1: matches, waits for its name | `_._12Unk_800BFF2C` |
+| `__12Unk_800BFF2C` | constructor | matching (asm label) | `__12Unk_800BFF2C` |
 
 ## Reported to the coordinator
-- Renames: `func_800BFF2C -> __12Unk_800BFF2C`, `func_800BFF00 -> _._12Unk_800BFF2C` (tu_88330
+- Renames: `__12Unk_800BFF2C -> __12Unk_800BFF2C`, `_._12Unk_800BFF2C -> _._12Unk_800BFF2C` (tu_88330
   then deletes it with `delete`).

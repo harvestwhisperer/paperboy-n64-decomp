@@ -40,8 +40,8 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800CA9D4	func_800CA9D4	76	0	0	order	-	0	0		no
 800CAA20	func_800CAA20	140	1	1	order	-	0	0		ro-no
 800CAAAC	func_800CAAAC	52	0	0	order	-	0	0		no
-800CAAE0	func_800CAAE0	44	1	1	order	-	1	0		ro-no
-800CAB0C	func_800CAB0C	68	0	0	shared D_800B46D8	-	1	0		no
+800CAAE0	_._12Unk_800B46D8	44	1	1	order	-	1	0		ro-no
+800CAB0C	__12Unk_800B46D8	68	0	0	shared _vt.12Unk_800B46D8	-	1	0		no
 800CAB50	func_800CAB50	20	1	1	-	-	0	0		open
 800CAB64	func_800CAB64	12	0	0	-	-	0	0		no
 800CAB70	func_800CAB70	12	1	1	-	-	0	0		open

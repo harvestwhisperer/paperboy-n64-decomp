@@ -5,7 +5,7 @@
 # table _vt.10GolImgFile (tu_1BE30, 9 ptrs): func_8001E1B8 _._10GolImgFile func_8001E764 func_8001E724 func_8001E1D0 func_8001E1C8 func_8001E1C0 func_8001E1B0 func_8001E1A8
 # table D_80001778 (tu_1BE30, 16 ptrs): func_8001EBD0  + elsewhere tu_43DD0:9 tu_49630:6
 # table _vt.10GolTgaFile (tu_27D10, 10 ptrs): func_8001E724  + elsewhere tu_16970:1 tu_27D10:8
-# table D_800BCEE0 (tu_E9740, 10 ptrs): func_8001E1B8 func_8001E1C8 func_8001E1C0 func_8001E1B0 func_8001E1A8  + elsewhere tu_109C0:2 tu_E9740:3
+# table _vt.12Unk_800BCEE0 (tu_E9740, 10 ptrs): func_8001E1B8 func_8001E1C8 func_8001E1C0 func_8001E1B0 func_8001E1A8  + elsewhere tu_109C0:2 tu_E9740:3
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | func_8001B230 | 8001B230 | 0x398 | - | func_8001DEC0 | tu_12480:3 tu_27D10:2 | func_8001B5C8 | _op_vdel _op_vnew | 1 | D_80070AF0 | - | -
 no | func_8001B5C8 | 8001B5C8 | 0x1CC | - | func_8001B230 | - | - | - | 0 | - | - | -
@@ -26,11 +26,11 @@ no | func_8001DCFC | 8001DCFC | 0x94 | - | func_8001DD90 | - | - | - | 0 | - | -
 ro-no ro:shared D_80001628 da:- | func_8001DD90 | 8001DD90 | 0x130 | - | - | - | func_8001B794 func_8001D738 func_8001DCFC | - | 1 | - | - | -
 ro-no ro:shared D_80001628 da:- | func_8001DEC0 | 8001DEC0 | 0x1FC | - | - | - | func_8001B230 func_8001B794 func_8001BAE0 func_8001D500 | string | 1 | - | - | -
 no | func_8001E0BC | 8001E0BC | 0xEC | - | - | - | - | string | 0 | - | - | -
-no | func_8001E1A8 | 8001E1A8 | 0x8 | - | - | tbl:_vt.10GolImgFile tbl:D_800BCEE0 | - | - | 0 | - | - | -
-ro-no ro:shared D_80001628 da:- | func_8001E1B0 | 8001E1B0 | 0x8 | - | - | tbl:_vt.10GolImgFile tbl:D_800BCEE0 | - | - | 0 | - | - | -
-no | func_8001E1B8 | 8001E1B8 | 0x8 | - | - | tbl:_vt.10GolImgFile tbl:D_800BCEE0 | - | - | 0 | - | - | -
-ro-no ro:shared D_80001628 da:- | func_8001E1C0 | 8001E1C0 | 0x8 | - | - | tbl:_vt.10GolImgFile tbl:D_800BCEE0 | - | - | 0 | - | - | -
-no | func_8001E1C8 | 8001E1C8 | 0x8 | - | - | tbl:_vt.10GolImgFile tbl:D_800BCEE0 | - | - | 0 | - | - | -
+no | func_8001E1A8 | 8001E1A8 | 0x8 | - | - | tbl:_vt.10GolImgFile tbl:_vt.12Unk_800BCEE0 | - | - | 0 | - | - | -
+ro-no ro:shared D_80001628 da:- | func_8001E1B0 | 8001E1B0 | 0x8 | - | - | tbl:_vt.10GolImgFile tbl:_vt.12Unk_800BCEE0 | - | - | 0 | - | - | -
+no | func_8001E1B8 | 8001E1B8 | 0x8 | - | - | tbl:_vt.10GolImgFile tbl:_vt.12Unk_800BCEE0 | - | - | 0 | - | - | -
+ro-no ro:shared D_80001628 da:- | func_8001E1C0 | 8001E1C0 | 0x8 | - | - | tbl:_vt.10GolImgFile tbl:_vt.12Unk_800BCEE0 | - | - | 0 | - | - | -
+no | func_8001E1C8 | 8001E1C8 | 0x8 | - | - | tbl:_vt.10GolImgFile tbl:_vt.12Unk_800BCEE0 | - | - | 0 | - | - | -
 ro-no ro:shared D_80001628 da:- | func_8001E1D0 | 8001E1D0 | 0xC | - | - | tbl:_vt.10GolImgFile | - | - | 1: .img ||  | - | - | -
 no | func_8001E1DC | 8001E1DC | 0x144 | - | func_8001BAE0 | - | - | - | 0 | - | - | -
 ro-no ro:shared D_80001628 da:- | func_8001E320 | 8001E320 | 0x144 | - | func_8001BAE0 | - | - | - | 0 | - | - | -

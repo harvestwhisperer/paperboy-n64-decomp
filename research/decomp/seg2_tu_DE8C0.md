@@ -8,9 +8,9 @@
 | Function | What | Status |
 |---|---|---|
 | `func_801164E0`, `func_801164FC` | vfunc2, vfunc6: the base's | matching |
-| `func_80116518`, `func_8011653C` | destructor, constructor | matching |
+| `_._12Unk_800BC4E0`, `__12Unk_800BC4E0` | destructor, constructor | matching |
 | `func_80116570` | vfunc12: 1 | matching |
 
 ## Reported to the coordinator
-- Renames: `D_800BC4E0 -> _vt.12Unk_800BC4E0`, `func_80116518 -> _._12Unk_800BC4E0`,
-  `func_8011653C -> __12Unk_800BC4E0`.
+- Renames: `_vt.12Unk_800BC4E0 -> _vt.12Unk_800BC4E0`, `_._12Unk_800BC4E0 -> _._12Unk_800BC4E0`,
+  `__12Unk_800BC4E0 -> __12Unk_800BC4E0`.

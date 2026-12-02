@@ -2,7 +2,7 @@
 
 ## Summary
 - Purpose: two TUs in one range (see "TU boundary" below).
-  1. `Unk_800BCC90` (vtable `D_800BCC90`, 0x2C bytes): a BSP tree of the scene read from a text
+  1. `Unk_800BCC90` (vtable `_vt.12Unk_800BCC90`, 0x2C bytes): a BSP tree of the scene read from a text
      or binary `.bdb` file (`vfunc2`): token 0x27 the nodes (`func_8011D8B0`: 0x28 a split
      plane with parent/front/back indices, 0x29 a leaf with a bounding-box index and a
      visible-leaf range), 0x2A the leaf bounding boxes (six floats, `func_8011DAF0`), 0x2B the
@@ -20,7 +20,7 @@
      a `GolOrientedEntity` holding a `GolBoundingVolume*` that it ray-tests in its local frame.
 - Strings: `""` (assert), `".bdb"`.
 - Data owned: `.rodata` `D_800BCBD0` (`""`), `.bdb`, the compiler's local copy of
-  `_vt.12Unk_80001910` (`D_800BCBE0`), `_vt.12Unk_800BCC90` (atlas `D_800BCC90`); `.data`
+  `_vt.12Unk_80001910` (`D_800BCBE0`), `_vt.12Unk_800BCC90` (atlas `_vt.12Unk_800BCC90`); `.data`
   `D_801295A0` (`-1`; `extern` while stubs remain).
 - Types: `Unk_800BCC90`, `Unk_800BCC90_Node`, `Unk_800BCC90_Leaf`, `Unk_800BCC90_Bound` in
   `include/types/unk_800BCC90.h`; `GolBoundedEntity` in `include/types/gol_bounded_entity.h`.
@@ -50,8 +50,8 @@
 | `func_8011ED0C` | frustum cull through the leaf's visible-leaf list | `func_8011DC28` | NON_MATCHING tier 1 | |
 | `func_8011EE50` | `vfunc3`: free everything | vtable, destructor | matching | |
 | `func_8011EEC4` | read the visible-leaf list | `vfunc2` | matching | |
-| `func_8011EF88` | destructor | vtable | matching | `_._12Unk_800BCC90` |
-| `func_8011EFD8` | constructor | `tu_39890`, `tu_3C030` | matching | `__12Unk_800BCC90` |
+| `_._12Unk_800BCC90` | destructor | vtable | matching | `_._12Unk_800BCC90` |
+| `__12Unk_800BCC90` | constructor | `tu_39890`, `tu_3C030` | matching | `__12Unk_800BCC90` |
 | `func_8011F014` | local copy of `Unk_80001910`'s implicit destructor | local vtable | asm (stub until the cut) | (static) |
 | `func_8011F030`…`func_8011F064` | accessors: last, first, node `i`, node count, has nodes | | matching | |
 | `func_8011F070` | transforms a segment into local space (`vfunc13`), ray-tests the volume | | matching | |
@@ -66,8 +66,8 @@
 
 ## Reported to the coordinator
 - TU cut: `tu_E5AB0` at ROM 0xE7450 (`func_8011F070`), `GolBoundedEntity`.
-- Renames (auto): `D_800BCC90 -> _vt.12Unk_800BCC90`, `func_8011EF88 -> _._12Unk_800BCC90`,
-  `func_8011EFD8 -> __12Unk_800BCC90`; `D_800BCBE0`, `func_8011F014` scope `static`.
+- Renames (auto): `_vt.12Unk_800BCC90 -> _vt.12Unk_800BCC90`, `_._12Unk_800BCC90 -> _._12Unk_800BCC90`,
+  `__12Unk_800BCC90 -> __12Unk_800BCC90`; `D_800BCBE0`, `func_8011F014` scope `static`.
 - `Unk_8011DC28_Node` (`types/render/gol_render_device.h`) is `Unk_800BCC90_Leaf`, and
   `Unk_800300CC` (`types/unk_80002C58.h`: a count and 0x20-byte items) is `Unk_800BCC90`
   (`nodeCount`, `nodes`): `tu_318E0` passes the same tree to both.

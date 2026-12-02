@@ -26,7 +26,7 @@
 | `func_800CBD7C` | register `obj` with type `type` in the next slot | none in asm | matching | |
 | `func_800CBDB8` | frees every listener and both arrays | tu_86D20 | matching | |
 | `func_800CBEB0` | allocates `typeCount` type lists and `slotCount` slots | tu_86D20 | matching | |
-| `func_800CBF68` | destructor (clears `D_80127304`) | tu_86D20 | matching (alias) | `_._12Unk_800CBF94` |
+| `_._12Unk_800CBF94` | destructor (clears `D_80127304`) | tu_86D20 | matching (alias) | `_._12Unk_800CBF94` |
 | `func_800CBF94` | constructor (asm label), sets `D_80127304` | tu_86D20 | matching | `__12Unk_800CBF94` |
 
 ## Open questions
@@ -34,7 +34,7 @@
   dead.
 
 ## Reported to the coordinator
-- Renames: `func_800CBF68 _._12Unk_800CBF94` (then drop the `.set` alias).
+- Renames: `_._12Unk_800CBF94 _._12Unk_800CBF94` (then drop the `.set` alias).
 - `Unk_80128FD8` (the player, `D_80128FD8` in tu_CA860) derives from `Unk_800B4700` (through
   tu_BFF50's class, vtable `D_800B8BC8`): vptr at 0x30, slot 20 is `Unk_800B4A50::vfunc20`
   (it takes `Unk_800CB950`), 0x34 is the dispatcher slot. `Unk_800CB950`'s constructor converts

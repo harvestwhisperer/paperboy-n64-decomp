@@ -9,7 +9,7 @@
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `func_8011AFF0` | destructor (unused: the database deletes through the base) |  | NON_MATCHING tier 1: rename pending (constructor/destructor/vtable need their mangled names) | `_._12Unk_8011B00C` |
+| `_._12Unk_8011B00C` | destructor (unused: the database deletes through the base) |  | NON_MATCHING tier 1: rename pending (constructor/destructor/vtable need their mangled names) | `_._12Unk_8011B00C` |
 | `func_8011B00C` | constructor | tu_E3450 | matching | `__12Unk_8011B00C` |
 
 ## Reported to the coordinator

@@ -9,7 +9,7 @@
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
 | `func_8011C9D0`, `func_8011CA24`, `func_8011CA2C`, `func_8011CA70` | per-list calls | tu_E1810 | matching |  |
-| `func_8011CAB8` | destructor | tu_E1810 | NON_MATCHING tier 1: rename pending (constructor/destructor/vtable need their mangled names) | `_._12Unk_8011CB30` |
+| `_._12Unk_8011CB30` | destructor | tu_E1810 | NON_MATCHING tier 1: rename pending (constructor/destructor/vtable need their mangled names) | `_._12Unk_8011CB30` |
 | `func_8011CB30` | constructor | tu_E1810 | matching | `__12Unk_8011CB30` |
 
 ## Reported to the coordinator

@@ -2,7 +2,7 @@
 
 ## Summary
 - Purpose: `Unk_80002AC8`, a render-device resource (`Unk_80024F30`, seg2 base with vtable
-  `D_800BCE78` in `tu_E8FD0`) holding `count` tiled textures (`Unk_80002A78`, tu_2DC10's
+  `_vt.12Unk_800BCE78` in `tu_E8FD0`) holding `count` tiled textures (`Unk_80002A78`, tu_2DC10's
   `TiledSurface`). The device calls slot 3 to release resources and slot 4 to recreate them
   (`GolRenderDevice::vfunc1/vfunc2`, tu_25B30); slot 5 reloads every texture whose flags have
   bit 0; slot 9 returns texture i. The base's slot 7 (`func_80121058`) registers the set with
@@ -32,7 +32,7 @@
 
 ## Reported to the coordinator
 - `Unk_80024F30` (in W4's `gol_render_device.h`, methods in seg2 `tu_E8FD0`): it is the seg2
-  class with vtable `D_800BCE78` (ctor `func_801211D4`, dtor `func_8012118C`): `unk14` is a
+  class with vtable `_vt.12Unk_800BCE78` (ctor `__12Unk_800BCE78`, dtor `_._12Unk_800BCE78`): `unk14` is a
   count it sets, slot 3 is `func_8012100C`, slots 5/6 are empty `void` (`func_80121004`,
   `func_80120FFC`), slot 7 is `func_80121058(GolRenderDevice*, u32 count)`, slot 8
   `func_80120BF0`, slot 9 pure (item i). `Unk_80002AC8` stands in for this with overrides that

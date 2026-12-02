@@ -19,5 +19,3 @@ s32 Unk_800BC4E0::vfunc12() {
     return 1;
 }
 
-// The destructor's atlas name until the atlas has the compiler's.
-asm(".globl func_80116518\n.set func_80116518, _._12Unk_800BC4E0");

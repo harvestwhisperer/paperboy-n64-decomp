@@ -6,7 +6,6 @@
 
 extern "C" {
 extern Unk_800BFF2C* D_801258C0;
-void func_800BFF00(Unk_800BFF2C*, s32);
 }
 
 #endif

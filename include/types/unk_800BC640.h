@@ -7,7 +7,7 @@
 // A world object of one track object (tu_E0080), not drawn; links each material to its D_80129050 entry.
 class Unk_800BC640 : public Unk_800BC580 {
   public:
-    Unk_800BC640() asm("func_80117E24");
+    Unk_800BC640() asm("__12Unk_800BC640");
     s32 vfunc4() asm("func_80117CA0");
     s32 vfunc3(s32 steps) asm("func_80117CA8");
     void vfunc2() asm("func_80117CB0");

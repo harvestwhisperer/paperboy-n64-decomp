@@ -21,8 +21,8 @@ func_8004DDC0,src/main/tu_4E9C0,1,one switch case constant in $a3 instead of $v0
 func_8004E250,src/main/tu_4EE50,1,the count is copied to $s1 two instructions later
 func_8001A008,src/main/tu_1AA60,1,"size and the col * maxH induction variable swap s4/s5"
 func_8001A470,src/main/tu_1AA60,1,register allocation of the loop counters
-_._12Unk_80002AC8,src/main/tu_2EBF0,2,"calls the implicit Unk_80024F30 destructor, not the seg2 base's func_8012118C (base class not modelled)"
-__12Unk_80002AC8,src/main/tu_2EBF0,2,"calls GolNameTable's constructor, not the seg2 base's func_801211D4 (base class not modelled)"
+_._12Unk_80002AC8,src/main/tu_2EBF0,2,"calls the implicit Unk_80024F30 destructor, not the seg2 base's _._12Unk_800BCE78 (base class not modelled)"
+__12Unk_80002AC8,src/main/tu_2EBF0,2,"calls GolNameTable's constructor, not the seg2 base's __12Unk_800BCE78 (base class not modelled)"
 func_8001EBF0,src/main/tu_1F7F0,1,stack slots and registers of the locals in the blend set-up
 func_8001F038,src/main/tu_1F7F0,1,the ROM loads stack arguments a4/a5 where used; this C loads a4 at entry
 func_8001F790,src/main/tu_1F7F0,1,one multiply's register order
@@ -84,74 +84,27 @@ func_80038DB0,src/main/tu_39890,1,code matches; the TU emits the vtable only onc
 func_80038E10,src/main/tu_39890,1,code matches; the TU emits the vtable only once all 27 slots are C++
 func_8003922C,src/main/tu_39890,1,code matches; the TU emits the vtable only once all 27 slots are C++
 func_80039164,src/main/tu_39890,1,code matches; the TU emits the vtable only once all 27 slots are C++
-func_80039420,src/main/tu_39890,1,"code matches; the key function: defining it emits the vtable and implicit destructors, which wait for D_800031C0 to leave the TU (gen_c --check)"
+func_80039420,src/main/tu_39890,1,"code matches; the key function: defining it emits the vtable and implicit destructors, which wait for _vt.12Unk_800031C0 to leave the TU (gen_c --check)"
 _._12Unk_80003140,src/main/tu_38440,1,"code matches; compiled, it becomes the key function and the vtable (INCLUDE_RODATA) is emitted twice: needs the TU's emission order"
 __12Unk_80003140,src/main/tu_38440,1,code matches; parked with the destructor
-func_80119214,src/seg2/tu_E1460,1,matches; rename pending (_._12Unk_800BC6D0 and its vtable)
-func_80119238,src/seg2/tu_E1460,1,matches; rename pending (_vt.12Unk_800BC6D0)
-func_801193D4,src/seg2/tu_E16D0,1,matches; rename pending (_._12Unk_800BC740 and its vtable)
-func_801193F8,src/seg2/tu_E16D0,1,matches; rename pending (_vt.12Unk_800BC740)
-func_8011AF44,src/seg2/tu_E3240,1,matches; rename pending (_._12Unk_800BC960 and its vtable)
-func_8011AF68,src/seg2/tu_E3240,1,matches; rename pending (_vt.12Unk_800BC960)
-func_8011CC84,src/seg2/tu_E4F80,1,matches; rename pending (_._12Unk_800BC9F0 and its vtable)
-func_8011CCA8,src/seg2/tu_E4F80,1,matches; rename pending (_vt.12Unk_800BC9F0)
-func_8011AFF0,src/seg2/tu_E33D0,1,matches; rename pending (_._12Unk_8011B00C)
-func_8011C0B0,src/seg2/tu_E4490,1,matches; rename pending (_._12Unk_8011C0CC)
-func_8011C120,src/seg2/tu_E4500,1,matches; rename pending (_._12Unk_8011C13C)
-func_8011C180,src/seg2/tu_E4560,1,matches; rename pending (_._12Unk_8011C19C)
-func_8011C250,src/seg2/tu_E4630,1,matches; rename pending (_._12Unk_8011C26C)
-func_8011C2C0,src/seg2/tu_E4630,1,matches; rename pending (_._12Unk_8011C2DC)
-func_8011C330,src/seg2/tu_E4710,1,matches; rename pending (_._12Unk_8011C34C)
-func_80119754,src/seg2/tu_E1810,1,matches; rename pending (_._12Unk_8011CB30 and _._12Unk_8011C070 are called)
-func_801197B8,src/seg2/tu_E1810,1,"matches; literal order needs the inline tail, which needs mangled names"
-func_80119818,src/seg2/tu_E1810,1,"matches; literal order needs the inline tail, which needs mangled names"
-func_8011989C,src/seg2/tu_E1810,1,matches; rename pending (_._12Unk_801198C8)
+func_801197B8__12Unk_801198C8,src/seg2/tu_E1810,1,"matches; literal order needs the inline tail, which needs mangled names"
+func_80119818__12Unk_801198C8,src/seg2/tu_E1810,1,"matches; literal order needs the inline tail, which needs mangled names"
+_._12Unk_801198C8,src/seg2/tu_E1810,1,matches; rename pending (_._12Unk_801198C8)
 func_8011B3E8,src/seg2/tu_E3450,1,D_8006AB04 loads and the two 20s scheduled differently
 func_8011B4B8,src/seg2/tu_E3450,1,saved-register order; D_8006AB04 loads scheduled differently
 func_8011B618,src/seg2/tu_E3450,1,D_8006AB04->unk10 loaded after the 15
-func_8011C050,src/seg2/tu_E3450,1,matches; rename pending (_._12Unk_8011C070)
 func_8011C3F0,src/seg2/tu_E47D0,1,the D_80129570 load is scheduled before the slot address
 func_8011C770,src/seg2/tu_E47D0,2,the branch: count - 1 sits in the delay slot of a bnez
-func_8011C980,src/seg2/tu_E47D0,1,matches; rename pending (_._12Unk_8011C9A4)
-func_8011CAB8,src/seg2/tu_E4DB0,1,matches; rename pending (_._12Unk_8011CB30; calls _._12Unk_8011C9A4)
-func_8011A380,src/seg2/tu_E2430,1,matches; rename pending (_._12Unk_800BC880 and its vtable)
-func_8011A3A4,src/seg2/tu_E2430,1,matches; rename pending (_vt.12Unk_800BC880)
 func_8011A400,src/seg2/tu_E27E0,1,the two vector addresses of the offset add swap v0/v1
 func_8011ABF4,src/seg2/tu_E27E0,2,arguments loaded in another order; the ROM leaves the jal delay slot empty
-func_8011ADBC,src/seg2/tu_E27E0,1,matches; rename pending (_._12Unk_800BC8F8 and its vtable)
-func_8011ADE0,src/seg2/tu_E27E0,1,matches; rename pending (_vt.12Unk_800BC8F8)
-func_80119FF0,src/seg2/tu_E1CC0,1,matches; rename pending (_._12Unk_800BC810 and its vtable)
-func_8011A014,src/seg2/tu_E1CC0,1,matches; rename pending (_vt.12Unk_800BC810)
 func_8011D5DC,src/seg2/tu_E5930,2,the ROM computes slot 0's offset at run time (li 0; sll 2; addu)
-func_8011D668,src/seg2/tu_E5930,1,matches; rename pending (the vtable D_800BCB00)
-func_8011D4DC,src/seg2/tu_E50C0,1,matches; rename pending (_._12Unk_800BCA78 and its vtable)
-func_8011D500,src/seg2/tu_E50C0,1,matches; rename pending (_vt.12Unk_800BCA78)
-func_800C05F0,src/seg2/tu_885D0,1,"matches; waits for its name (_._12Unk_800B1B40) and the vtable's (_vt.12Unk_800B1B40)"
-func_800C0628,src/seg2/tu_885D0,1,"matches; waits for the vtable's name (_vt.12Unk_800B1B40)"
-func_800BFF00,src/seg2/tu_881A0,1,"matches; waits for its name (_._12Unk_800BFF2C)"
-func_800BFD78,src/seg2/tu_87F60,1,"matches; waits for its name (_._12Unk_800BFDA4)"
 func_800C1670,src/seg2/tu_89A50,1,"keeps levelName's address in $s0 across the call; the ROM recomputes it (same in every game state's vfunc3)"
-func_800C1920,src/seg2/tu_89A50,1,"matches; waits for its name (_._12Unk_800B1D20) and the vtable's"
-func_800C1944,src/seg2/tu_89A50,1,"matches; waits for the vtable's name (_vt.12Unk_800B1D20)"
 func_800C19A0,src/seg2/tu_89D80,2,"levelName's address kept in a saved register (one more saved register, frame 0x58); ldb reloaded around the .LDB/.LDF choice"
-func_800C1E3C,src/seg2/tu_89D80,1,"matches; waits for its name (_._12Unk_800B1DD0) and the vtable's"
-func_800C1E60,src/seg2/tu_89D80,1,"matches; waits for the vtable's name (_vt.12Unk_800B1DD0)"
 func_800C1120,src/seg2/tu_89500,2,"levelName's address not kept in a saved register (the ROM keeps it: one saved register more); strcpy(sub->unk110, \"LV1\") inlined (the ROM calls strcpy)"
-func_800C15D4,src/seg2/tu_89500,1,"matches; waits for its name (_._12Unk_800B1CB0) and the vtable's"
-func_800C15F8,src/seg2/tu_89500,1,"matches; waits for the vtable's name (_vt.12Unk_800B1CB0)"
 func_800C1EC0,src/seg2/tu_8A2A0,2,"levelName's address kept in a saved register (one saved register more)"
-func_800C22C8,src/seg2/tu_8A2A0,1,"matches; waits for its name (_._12Unk_800B1E60) and the vtable's"
-func_800C22EC,src/seg2/tu_8A2A0,1,"matches; waits for the vtable's name (_vt.12Unk_800B1E60)"
 func_800C2340,src/seg2/tu_8A720,2,"one more saved register (a stack address kept in a register); D_801272D0 loaded before the colour's bytes are stored"
-func_800C26B0,src/seg2/tu_8A720,1,"matches; waits for its name (_._12Unk_800B1EE8) and the vtable's"
-func_800C26D4,src/seg2/tu_8A720,1,"matches; waits for the vtable's name (_vt.12Unk_800B1EE8)"
-func_800CDB20,src/seg2/tu_94AA0,1,"matches; waits for its name (_._12Unk_800B4860), the vtable's and the base destructor's (_._12Unk_800B47B0)"
-func_800CDB4C,src/seg2/tu_94AA0,1,"matches; waits for the vtable's name (_vt.12Unk_800B4860)"
-func_800CDE8C,src/seg2/tu_94AA0,1,"matches; waits for its name (_._12Unk_800CDEF0)"
 func_800BE768,src/seg2/tu_85BC0,2,"levelName's address kept in a saved register (one more saved register, frame 0xC0)"
 func_800BE940,src/seg2/tu_86D20,2,"the last button test becomes sltu; the ROM branches with v0 = 1 in the delay slot"
-func_800BFA94,src/seg2/tu_86D20,1,"matches; waits for its name (_._12Unk_800B1938) and the vtable's"
-func_800BFAC0,src/seg2/tu_86D20,1,"matches; waits for the vtable's name (_vt.12Unk_800B1938)"
 func_8002FF7C,src/main/tu_2F750,2,"the 0x10000000 case constant is hoisted out of the loop (s5), and the delay slots follow"
 func_8002EB50,src/main/tu_2F750,2,"register allocation (this, m and the &gfx copy) and the vertex command's schedule"
 func_8002EE10,src/main/tu_2F750,3,"registers and frame: the ROM keeps override and dt (as a shifted word) on the stack, ds in fp"
@@ -176,9 +129,7 @@ func_8011E3E0,src/seg2/tu_E5AB0,3,draft from the control flow; unverified
 func_8011E684,src/seg2/tu_E5AB0,3,draft from the control flow; unverified
 func_8011E974,src/seg2/tu_E5AB0,3,draft from the control flow; unverified
 func_8011ED0C,src/seg2/tu_E5AB0,1,one extra register copy of the list pointer before the loop
-func_800D0060,src/seg2/tu_98440,1,matches; needs its atlas name _._12Unk_800B4A50
-func_800CAB90,src/seg2/tu_92F70,1,matches; needs its atlas name _._12Unk_800B4700
-func_800CAE58,src/seg2/tu_92FD0,1,matches; needs its atlas name _._12Unk_800B47B0
+_._12Unk_800B47B0,src/seg2/tu_92FD0,1,matches; needs its atlas name _._12Unk_800B47B0
 func_800C79C0,src/seg2/tu_8FDA0,1,saved registers assigned in another order (s0-s4 permuted)
 func_800C8270,src/seg2/tu_8FDA0,2,the two scaling tails are cross-jumped into one (ROM keeps both; factor in f2 vs f4)
 func_801136E0,src/seg2/tu_DB7E0,1,world pointer and &rel kept in a0/a1 (register copies)
@@ -187,12 +138,6 @@ func_800C8830,src/seg2/tu_90C10,1,i = 0 scheduled before the device load (two in
 func_800C8AEC,src/seg2/tu_90C10,1,&track kept in s1 instead of rebuilt (registers)
 func_800C8BFC,src/seg2/tu_90C10,1,matches; parked with func_800C8830 for its literals' order
 func_800CA40C,src/seg2/tu_90C10,1,device and its vtable in swapped registers
-func_800CAAE0,src/seg2/tu_90C10,1,matches; the base destructor's atlas row is still func_800CE338
 func_80116838,src/seg2/tu_DE960,3,unverified draft (0x454 vs 0x4A0)
 func_80116CD8,src/seg2/tu_DE960,3,unverified draft of the OBB separating-axis test (0xAC4 vs 0xB6C)
-func_8004B370,src/main/tu_4BF70,1,static constructor's name only (needs rename to _GLOBAL_.I.D_800768F0)
 func_8004B63C,src/main/tu_4C060,1,this and arg in s0/s1 swapped
-func_8004C134,src/main/tu_4C630,1,matches as _._12Unk_8004C158 (needs the rename)
-func_8002DE34,src/main/tu_2DC10,1,"matches; compiled, this key function emits the vtable (D_80002A78, needs the rename to _vt.12Unk_80002A78)"
-func_8002DF60,src/main/tu_2DC10,1,matches as _._12Unk_80002A78 with the vtable renamed
-func_8002DFA8,src/main/tu_2DC10,1,matches with the vtable renamed _vt.12Unk_80002A78

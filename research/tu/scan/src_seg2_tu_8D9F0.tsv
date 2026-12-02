@@ -7,6 +7,6 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800C6330	func_800C6330	8	1	1	order	shared D_801258F4	0	0		ro-no
 800C6338	func_800C6338	8	0	0	order	shared D_801258F4	0	0		no
 800C6340	func_800C6340	104	1	1	order	shared D_801258F4	1	3		ro-no
-800C63A8	func_800C63A8	12	0	0	shared D_800B4028	shared D_801258F4	2	0		no
-800C63B4	func_800C63B4	148	0	0	shared D_800B4028	shared D_801258F4	0	1		no
-800C6448	func_800C6448		0	0	shared D_800B4028	-	1	0		no
+800C63A8	func_800C63A8	12	0	0	shared _vt.12Unk_800B4028	shared D_801258F4	2	0		no
+800C63B4	func_800C63B4	148	0	0	shared _vt.12Unk_800B4028	shared D_801258F4	0	1		no
+800C6448	_._12Unk_800B4028		0	0	shared _vt.12Unk_800B4028	-	1	0		no

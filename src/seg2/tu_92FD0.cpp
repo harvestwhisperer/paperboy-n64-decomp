@@ -50,10 +50,9 @@ void Unk_800B47B0::func_800CAE0C(const char* s) {
 Unk_800B47B0::~Unk_800B47B0() {  // differs: matches; needs its atlas name (_._12Unk_800B47B0)
 }
 #else
-INCLUDE_ASM("src/seg2/tu_92FD0", func_800CAE58);
+INCLUDE_ASM("src/seg2/tu_92FD0", _._12Unk_800B47B0);
 // The compiler's names for the destructor and its local vtable copy until the atlas has them.
-asm(".globl _._12Unk_800B47B0\n.set _._12Unk_800B47B0, func_800CAE58\n"
-    ".set D_800B47B0, _vt.12Unk_800B47B0");
+asm(".set D_800B47B0, _vt.12Unk_800B47B0");
 #endif
 
 Unk_800B47B0::Unk_800B47B0() {

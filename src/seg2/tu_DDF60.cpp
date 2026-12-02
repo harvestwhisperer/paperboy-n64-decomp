@@ -77,6 +77,3 @@ Unk_800BC3F0* Unk_800BC3F0::func_80115EC0() {
     return D_801294E0;
 }
 
-// The constructor's and destructor's atlas names until the atlas has the compiler's.
-asm(".globl func_80115BDC\n.set func_80115BDC, __12Unk_800BC3F0\n"
-    ".globl func_80115BB0\n.set func_80115BB0, _._12Unk_800BC3F0");

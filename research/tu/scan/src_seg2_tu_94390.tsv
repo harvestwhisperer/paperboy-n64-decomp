@@ -8,5 +8,5 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800CC420	func_800CC420	32	1	1	-	-	0	0		open
 800CC440	func_800CC440	108	1	1	-	-	0	0		open
 800CC4AC	func_800CC4AC	84	0	0	-	-	0	0		no
-800CC500	func_800CC500	160	1	1	-	-	0	1		open
+800CC500	_._12Unk_800CC5A0	160	1	1	-	-	0	1		open
 800CC5A0	func_800CC5A0		1	1	-	shared D_80127314	1	1		ro-no

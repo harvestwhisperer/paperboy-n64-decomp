@@ -32,11 +32,11 @@
 | `func_800C85CC` | plays an animation (30-frame blend) or restarts it when ended | tu_C2F00 | matching | |
 | `func_800C867C` | `flags & 0x1FF0000` (inline) | | matching (mangled) | |
 | `func_800C868C`..`func_800C87AC` | setters (inline) | `load` | matching (mangled, aliases) | |
-| `func_800C87B4` | destructor | tu_90C10 | matching (alias) | `_._12Unk_800C87D8` |
-| `func_800C87D8` | constructor | tu_90C10 | matching (alias) | `__12Unk_800C87D8` |
+| `_._12Unk_800C87D8` | destructor | tu_90C10 | matching (alias) | `_._12Unk_800C87D8` |
+| `__12Unk_800C87D8` | constructor | tu_90C10 | matching (alias) | `__12Unk_800C87D8` |
 
 ## Reported to the coordinator
-- Renames (compiler names, auto): `func_800C87B4 -> _._12Unk_800C87D8`, `func_800C87D8 ->
+- Renames (compiler names, auto): `_._12Unk_800C87D8 -> _._12Unk_800C87D8`, `__12Unk_800C87D8 ->
   __12Unk_800C87D8`, the setters to their mangled names (each row's notes); then the `.set`
   aliases at the end of the file go.
 - `Unk_80001820::func_8001F038` takes the animation as `s32` (callers pass it unmasked).

@@ -14,14 +14,14 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800CB43C	func_800CB43C	32	0	0	-	-	0	0		no
 800CB45C	func_800CB45C	248	0	0	-	-	0	0		no
 800CB554	func_800CB554	8	0	0	-	-	0	0		no
-800CB55C	func_800CB55C	44	0	0	-	-	0	0		no
+800CB55C	_._12Unk_800CB588	44	0	0	-	-	0	0		no
 800CB588	func_800CB588	68	0	0	-	-	0	0		no
 800CB5CC	func_800CB5CC	152	0	0	-	-	0	0		no
 800CB664	func_800CB664	52	0	0	-	-	0	0		no
 800CB698	func_800CB698	8	0	0	-	-	0	0		no
 800CB6A0	func_800CB6A0	68	1	1	-	-	0	0		open
 800CB6E4	func_800CB6E4	8	0	0	-	-	0	0		no
-800CB6EC	func_800CB6EC	36	0	0	-	-	0	0		no
+800CB6EC	_._12Unk_800CB710	36	0	0	-	-	0	0		no
 800CB710	func_800CB710	52	1	1	-	-	0	0		open
-800CB744	func_800CB744	36	0	0	-	-	0	0		no
+800CB744	_._12Unk_800CB768	36	0	0	-	-	0	0		no
 800CB768	func_800CB768		0	0	-	-	0	0		no

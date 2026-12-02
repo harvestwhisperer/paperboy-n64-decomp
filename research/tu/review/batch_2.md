@@ -122,7 +122,7 @@ decision depended on. Read-only; nothing but this file was written.
 ### src/main/tu_38440 (2 objects)
 - Object H: two functions called from tu_318E0, then class H (vtable `_vt.12Unk_80003140`, static
   `D_80072C70`, constructor `__12Unk_80003140`), then an inline copy `func_80037FC4` (11 copies).
-- Object 2: `func_80037FD0`, an entry of vtable `D_800031C0`. That vtable sits in tu_39890's
+- Object 2: `func_80037FD0`, an entry of vtable `_vt.12Unk_800031C0`. That vtable sits in tu_39890's
   .rodata and its other entries are in tu_EA5D0 and tu_ED560. The object has private buffers
   `D_80072C80`, `D_80072E80`, `D_80073280` and `D_80073880`, plus `func_8003816C`,
   `func_800383C0` (a large draw routine using tu_2C6A0 and tu_ED560) and a tail.

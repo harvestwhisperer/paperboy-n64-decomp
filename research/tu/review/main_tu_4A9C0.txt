@@ -1,10 +1,10 @@
 # src/main/tu_4A9C0  us rom 4A9C0-4ACDC  vram 80049DC0-8004A0DC  7 functions
 # rodata: 1 labels 800052E0-80005390
 # table _vt.12Unk_800052E0 (tu_4A9C0, 21 ptrs): _._12Unk_800052E0 func_80049F18  + elsewhere tu_40CC0:4 tu_43DD0:8 tu_46B40:1 tu_49630:6
-# table D_800B4028 (tu_8D9F0, 21 ptrs): func_80049F18  + elsewhere tu_40CC0:3 tu_43DD0:8 tu_46B40:1 tu_49630:6 tu_8D9F0:2
+# table _vt.12Unk_800B4028 (tu_8D9F0, 21 ptrs): func_80049F18  + elsewhere tu_40CC0:3 tu_43DD0:8 tu_46B40:1 tu_49630:6 tu_8D9F0:2
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | prepare__12Unk_800052E0 | 80049DC0 | 0x158 | - | - | tu_8D9F0:1 | func_8004A00C | libc string | 1 | - | - | -
-no | func_80049F18 | 80049F18 | 0xF4 | - | - | tbl:_vt.12Unk_800052E0 tbl:D_800B4028 | - | libc | 0 | - | - | -
+no | func_80049F18 | 80049F18 | 0xF4 | - | - | tbl:_vt.12Unk_800052E0 tbl:_vt.12Unk_800B4028 | - | libc | 0 | - | - | -
 no | func_8004A00C | 8004A00C | 0x58 | - | prepare__12Unk_800052E0 | - | - | libc | 0 | - | - | -
 no | __12Unk_800052E0 | 8004A064 | 0x40 | - | - | tu_8D9F0:1 | - | tu_46B40 | 1 | - | - | -
 no | getLastMatch__12Unk_800052E0 | 8004A0A4 | 0xC | - | - | - | - | - | 0 | - | - | -

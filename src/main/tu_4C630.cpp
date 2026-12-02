@@ -11,6 +11,8 @@
 #include "src/seg2/tu_BFF50.h"
 #include "src/seg2/tu_CA860.h"
 
+u32 D_80076D30 = 0;
+
 // Whether the voice is still sounding (a looping one counts while it waits to restart).
 static inline s32 isPlaying(Unk_8004C158* v) {
     if (v->source == NULL) {
@@ -210,12 +212,8 @@ void Unk_8004C158::func_8004C09C() {
     play(this);
 }
 
-#ifdef NON_MATCHING
-Unk_8004C158::~Unk_8004C158() {  // differs: matches as _._12Unk_8004C158 (atlas: func_8004C134)
+Unk_8004C158::~Unk_8004C158() {
 }
-#else
-INCLUDE_ASM("src/main/tu_4C630", func_8004C134);
-#endif
 
 Unk_8004C158::Unk_8004C158() {
     this->active = FALSE;

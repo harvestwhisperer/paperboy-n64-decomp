@@ -16,10 +16,10 @@
 | `func_800BFC0C` | draw text at (x, y) | matching | |
 | `func_800BFC8C` | delete the font table | matching | |
 | `func_800BFCCC` | load "game.fdb" | matching | |
-| `func_800BFD78` | destructor | NON_MATCHING tier 1: matches, waits for its name | `_._12Unk_800BFDA4` |
-| `func_800BFDA4` | constructor | matching (asm label) | `__12Unk_800BFDA4` |
+| `_._12Unk_800BFDA4` | destructor | NON_MATCHING tier 1: matches, waits for its name | `_._12Unk_800BFDA4` |
+| `__12Unk_800BFDA4` | constructor | matching (asm label) | `__12Unk_800BFDA4` |
 
 ## Reported to the coordinator
-- Renames: `func_800BFDA4 -> __12Unk_800BFDA4`, `func_800BFD78 -> _._12Unk_800BFDA4`.
+- Renames: `__12Unk_800BFDA4 -> __12Unk_800BFDA4`, `_._12Unk_800BFDA4 -> _._12Unk_800BFDA4`.
 - `Unk_80003278::vfunc14` returns `Unk_800029A8*` (it does `new` + `__12Unk_800029A8`),
   `vfunc27(Unk_800029A8*)` deletes it (also changed in the base `Unk_80000BF8`).

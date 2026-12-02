@@ -61,7 +61,7 @@ void Unk_800B1EE8::vfunc3() {  // differs: one more saved register (the stack ad
     strcat(path, ((Unk_800DA834*)D_80127950)->unkC4);
     strcat(path, ".LDB");
     unk24->func_800CEB44(path, "STBASIC");
-    D_80129570->func_801197B8();
+    D_80129570->func_801197B8__12Unk_801198C8();
     func_800CFAE4(D_801274D0, 1);
     func_800DCED4(D_80128010, "SPNP");
     func_800DF9C8(ui);
@@ -99,17 +99,12 @@ void Unk_800B1EE8::vfunc4() {
     Unk_800B1B40::vfunc4();
 }
 
-INCLUDE_RODATA("src/seg2/tu_8A720", D_800B1EE8);
+INCLUDE_RODATA("src/seg2/tu_8A720", _vt.12Unk_800B1EE8);
 
-#ifdef NON_MATCHING
-Unk_800B1EE8::~Unk_800B1EE8() {  // differs: waits for its name (_._12Unk_800B1EE8) and the vtable's
+Unk_800B1EE8::~Unk_800B1EE8() {
 }
-#else
-INCLUDE_ASM("src/seg2/tu_8A720", func_800C26B0);
-#endif
 
-#ifdef NON_MATCHING
-Unk_800B1EE8::Unk_800B1EE8() {  // differs: waits for the vtable's name (_vt.12Unk_800B1EE8)
+Unk_800B1EE8::Unk_800B1EE8() {
     ui = NULL;
     ldb = NULL;
     unk18 = NULL;
@@ -118,6 +113,3 @@ Unk_800B1EE8::Unk_800B1EE8() {  // differs: waits for the vtable's name (_vt.12U
     unk24 = NULL;
     func_800C04E8();
 }
-#else
-INCLUDE_ASM("src/seg2/tu_8A720", func_800C26D4);
-#endif

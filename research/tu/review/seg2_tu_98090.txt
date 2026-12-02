@@ -1,15 +1,15 @@
 # src/seg2/tu_98090  us rom 98090-9843C  vram 800CFCB0-800D005C  10 functions
 # rodata: 12 labels 800B49B0-800B4A50
 # data: 1 labels 80127530-80127540
-# table D_800B4A38 (tu_98090, 2 ptrs): func_800CFE7C func_800D0040
+# table _vt.12Unk_800B4A38 (tu_98090, 2 ptrs): func_800CFE7C func_800D0040
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | func_800CFCB0 | 800CFCB0 | 0x1CC | - | func_800CFEC4 | - | - | libc tu_8BA90 tu_94AA0 | 11: ALIEN || BRAIN || DYNAMITE || FLAG || FIRE || ZOMBIE | -; shared 2 | - | -
-no | func_800CFE7C | 800CFE7C | 0x20 | - | - | tbl:D_800B4A38 | - | tu_A2C70 | 0 | - | - | -
+no | func_800CFE7C | 800CFE7C | 0x20 | - | - | tbl:_vt.12Unk_800B4A38 | - | tu_A2C70 | 0 | - | - | -
 no | func_800CFE9C | 800CFE9C | 0x28 | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | - | tu_92FD0 | 0 | - | - | -
 no | func_800CFEC4 | 800CFEC4 | 0xD0 | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | func_800CFCB0 | libc tu_8BA90 tu_93B60 | 0 | -; shared 4 | - | -
-no | func_800CFF94 | 800CFF94 | 0x2C | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | - | tu_92FD0 | 1 | D_80127530 | - | -
-ro-no ro:shared D_800B4A38 da:shared D_80127530 | func_800CFFC0 | 800CFFC0 | 0x40 | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | - | tu_92FD0 | 1 | D_80127530 | - | -
-ro-no ro:shared D_800B4A38 da:shared D_80127530 | func_800D0000 | 800D0000 | 0x24 | - | - | - | - | tu_DD50 | 0 | - | - | 1: tu_96EA0
+no | _._12Unk_800B4A38 | 800CFF94 | 0x2C | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | - | tu_92FD0 | 1 | D_80127530 | - | -
+ro-no ro:shared _vt.12Unk_800B4A38 da:shared D_80127530 | func_800CFFC0 | 800CFFC0 | 0x40 | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | - | tu_92FD0 | 1 | D_80127530 | - | -
+ro-no ro:shared _vt.12Unk_800B4A38 da:shared D_80127530 | func_800D0000 | 800D0000 | 0x24 | - | - | - | - | tu_DD50 | 0 | - | - | 1: tu_96EA0
 no | func_800D0024 | 800D0024 | 0x1C | - | - | - | - | tu_DD50 | 0 | - | - | 1: tu_96EA0
-ro-no ro:shared D_800B4A38 da:shared D_80127530 | func_800D0040 | 800D0040 | 0xC | - | - | tbl:D_800B4A38 | - | - | 0 | - | - | 9: tu_10B520 tu_1BE30 tu_41CE0 tu_7FE0 tu_94AA0 tu_96EA0
+ro-no ro:shared _vt.12Unk_800B4A38 da:shared D_80127530 | func_800D0040 | 800D0040 | 0xC | - | - | tbl:_vt.12Unk_800B4A38 | - | - | 0 | - | - | 9: tu_10B520 tu_1BE30 tu_41CE0 tu_7FE0 tu_94AA0 tu_96EA0
 no | func_800D004C | 800D004C | 0x10 | - | - | - | - | - | 0 | D_80127530 | - | -

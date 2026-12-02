@@ -13,7 +13,7 @@ class Unk_801216E4 {
     /* 0x00 */ GolMaterial* material;
     /* 0x04 */ s32 value;
 
-    Unk_801216E4() asm("func_801216E4");
+    Unk_801216E4() asm("__12Unk_801216E4");
     void func_801215F0() asm("func_801215F0");
     void func_801215FC(GolRenderDevice* dev, const char* name, s32 value) asm("func_801215FC");
 };

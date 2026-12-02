@@ -14,7 +14,7 @@
 - Strings: `""` (assert after a failed `new`), `".idb"`.
 - Data owned: `.rodata` the strings, `vfunc8`'s jump table, the compiler's local copy of
   `_vt.12Unk_80001910` (`D_800BCDC8`, the text parser, as in `tu_E7550`), `_vt.12Unk_800BCE78`
-  (atlas `D_800BCE78`), then junk (`pad/seg2_800BCEC8`).
+  (atlas `_vt.12Unk_800BCE78`), then junk (`pad/seg2_800BCEC8`).
 - Types: `Unk_800BCE78` in `include/types/unk_800BCE78.h` (derived from `GolNameTable`, with the
   device, the list link and the count). Its fields and slots 3–9 are what `Unk_80024F30`
   (`types/render/gol_render_device.h`) models with `unkC`/`next` and pure `vfunc4`…`vfunc8`.
@@ -30,16 +30,16 @@
 | `func_8012100C` | `vfunc3`: count 0, leave the device's list, empty the table | vtable, destructor, `Unk_80002AC8::vfunc3` | matching | |
 | `func_80121058` | `vfunc7`: `count` empty images on a device | vtable | matching | |
 | `func_8012110C` | loads every image not loaded yet | `vfunc8`, `Unk_80002AC8::vfunc6` | matching | |
-| `func_8012118C` | destructor | vtable, `Unk_80002AC8`'s | matching | `_._12Unk_800BCE78` |
-| `func_801211D4` | constructor | `Unk_80002AC8`'s | matching | `__12Unk_800BCE78` |
+| `_._12Unk_800BCE78` | destructor | vtable, `Unk_80002AC8`'s | matching | `_._12Unk_800BCE78` |
+| `__12Unk_800BCE78` | constructor | `Unk_80002AC8`'s | matching | `__12Unk_800BCE78` |
 | `func_80121214` | local copy of `Unk_80001910`'s implicit destructor | local vtable | matching | (static) |
 | `func_80121230`…`func_80121358` | accessors: any images, find by name, count, set an image's colour key / flags / name, get/set `next` | | matching | |
 
 ## Reported to the coordinator
-- Renames (auto): `D_800BCE78 -> _vt.12Unk_800BCE78`, `func_8012118C -> _._12Unk_800BCE78`,
-  `func_801211D4 -> __12Unk_800BCE78`; `func_80121214` scope `static` (the compiler's local
+- Renames (auto): `_vt.12Unk_800BCE78 -> _vt.12Unk_800BCE78`, `_._12Unk_800BCE78 -> _._12Unk_800BCE78`,
+  `__12Unk_800BCE78 -> __12Unk_800BCE78`; `func_80121214` scope `static` (the compiler's local
   `_._12Unk_80001910`, like `tu_E7550`'s `func_80120B94`).
-- Until the destructor is renamed, the TU defines `func_8012118C` as an assembler alias of
+- Until the destructor is renamed, the TU defines `_._12Unk_800BCE78` as an assembler alias of
   `_._12Unk_800BCE78`, because `tu_2EBF0`'s asm destructor calls it: delete the alias with the
   rename.
 - `Unk_80002AC8` (`include/types/unk_80002AC8.h`, `tu_2EBF0`) should derive from

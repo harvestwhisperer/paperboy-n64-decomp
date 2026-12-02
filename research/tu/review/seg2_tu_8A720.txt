@@ -1,10 +1,10 @@
 # src/seg2/tu_8A720  us rom 8A720-8AB08  vram 800C2340-800C2728  6 functions
 # rodata: 8 labels 800B1EB0-800B1F30
-# table D_800B1EE8 (tu_8A720, 8 ptrs): func_800C26B0 func_800C2340 func_800C25D4 func_800C25B0 func_800C25B8  + elsewhere tu_885D0:3
+# table _vt.12Unk_800B1EE8 (tu_8A720, 8 ptrs): _._12Unk_800B1EE8 func_800C2340 func_800C25D4 func_800C25B0 func_800C25B8  + elsewhere tu_885D0:3
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_800C2340 | 800C2340 | 0x270 | - | - | tbl:D_800B1EE8 | - | libc tu_4BF70 tu_885D0 tu_90C10 tu_94390 tu_96EA0 tu_97030 tu_98090 tu_9FDA0 tu_A2C70 tu_DBE20 tu_DD50 tu_E1810 | 7: UI || PAPER.LDB || PAPER || .LDB || STBASIC || SPNP | -; shared 8 | - | -
-ro-no ro:shared D_800B1EE8 da:- | func_800C25B0 | 800C25B0 | 0x8 | - | - | tbl:D_800B1EE8 | - | - | 0 | - | - | -
-no | func_800C25B8 | 800C25B8 | 0x1C | - | - | tbl:D_800B1EE8 | - | tu_885D0 | 0 | - | - | 3: tu_89A50 tu_89D80 tu_8A2A0
-no | func_800C25D4 | 800C25D4 | 0xDC | - | - | tbl:D_800B1EE8 | - | tu_885D0 tu_94390 tu_96EA0 tu_98090 tu_9FDA0 tu_A2C70 tu_DBE20 | 0 | - | - | -
-ro-no ro:shared D_800B1EE8 da:- | func_800C26B0 | 800C26B0 | 0x24 | - | - | tbl:D_800B1EE8 | - | tu_885D0 | 1 | - | - | -
-no | func_800C26D4 | 800C26D4 | 0x54 | - | - | tu_88330:1 | - | tu_885D0 | 1 | - | - | -
+START | func_800C2340 | 800C2340 | 0x270 | - | - | tbl:_vt.12Unk_800B1EE8 | - | libc tu_4BF70 tu_885D0 tu_90C10 tu_94390 tu_96EA0 tu_97030 tu_98090 tu_9FDA0 tu_A2C70 tu_DBE20 tu_DD50 tu_E1810 | 7: UI || PAPER.LDB || PAPER || .LDB || STBASIC || SPNP | -; shared 8 | - | -
+ro-no ro:shared _vt.12Unk_800B1EE8 da:- | func_800C25B0 | 800C25B0 | 0x8 | - | - | tbl:_vt.12Unk_800B1EE8 | - | - | 0 | - | - | -
+no | func_800C25B8 | 800C25B8 | 0x1C | - | - | tbl:_vt.12Unk_800B1EE8 | - | tu_885D0 | 0 | - | - | 3: tu_89A50 tu_89D80 tu_8A2A0
+no | func_800C25D4 | 800C25D4 | 0xDC | - | - | tbl:_vt.12Unk_800B1EE8 | - | tu_885D0 tu_94390 tu_96EA0 tu_98090 tu_9FDA0 tu_A2C70 tu_DBE20 | 0 | - | - | -
+ro-no ro:shared _vt.12Unk_800B1EE8 da:- | _._12Unk_800B1EE8 | 800C26B0 | 0x24 | - | - | tbl:_vt.12Unk_800B1EE8 | - | tu_885D0 | 1 | - | - | -
+no | __12Unk_800B1EE8 | 800C26D4 | 0x54 | - | - | tu_88330:1 | - | tu_885D0 | 1 | - | - | -

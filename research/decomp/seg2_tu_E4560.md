@@ -8,7 +8,7 @@
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `func_8011C180` | destructor (unused) |  | NON_MATCHING tier 1: rename pending (constructor/destructor/vtable need their mangled names) | `_._12Unk_8011C19C` |
+| `_._12Unk_8011C19C` | destructor (unused) |  | NON_MATCHING tier 1: rename pending (constructor/destructor/vtable need their mangled names) | `_._12Unk_8011C19C` |
 | `func_8011C19C` | constructor | tu_E3450 | matching | `__12Unk_8011C19C` |
 
 ## Reported to the coordinator

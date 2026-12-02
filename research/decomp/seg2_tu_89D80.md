@@ -15,8 +15,8 @@
 | `func_800C19A0` | `vfunc3` | NON_MATCHING tier 2: levelName's address in a saved register, ldb reloaded |
 | `func_800C1D28`, `func_800C1D30` | `vfunc5`, `vfunc6` | matching |
 | `func_800C1D4C` | `vfunc4` | matching |
-| `func_800C1E3C`, `func_800C1E60` | destructor, constructor | NON_MATCHING tier 1: match, wait for names |
+| `_._12Unk_800B1DD0`, `__12Unk_800B1DD0` | destructor, constructor | NON_MATCHING tier 1: match, wait for names |
 
 ## Reported to the coordinator
-- Renames: `D_800B1DD0 -> _vt.12Unk_800B1DD0`, `func_800C1E60 -> __12Unk_800B1DD0`,
-  `func_800C1E3C -> _._12Unk_800B1DD0`.
+- Renames: `_vt.12Unk_800B1DD0 -> _vt.12Unk_800B1DD0`, `__12Unk_800B1DD0 -> __12Unk_800B1DD0`,
+  `_._12Unk_800B1DD0 -> _._12Unk_800B1DD0`.

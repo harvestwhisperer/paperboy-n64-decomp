@@ -16,14 +16,14 @@ no | func_800CB434 | 800CB434 | 0x8 | - | func_800CB0A0 func_800CB6A0 | - | - | 
 no | func_800CB43C | 800CB43C | 0x20 | - | func_800CB1AC func_800CB5CC | - | - | - | 0 | - | - | -
 no | func_800CB45C | 800CB45C | 0xF8 | - | - | tu_8AC80:1 | - | _op_vnew | 0 | - | - | -
 no | func_800CB554 | 800CB554 | 0x8 | - | - | tu_86D20:1 | - | - | 0 | - | - | -
-no | func_800CB55C | 800CB55C | 0x2C | - | - | tu_86D20:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
+no | _._12Unk_800CB588 | 800CB55C | 0x2C | - | - | tu_86D20:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
 no | func_800CB588 | 800CB588 | 0x44 | - | - | tu_86D20:1 | - | - | 0 | -; shared 1 | - | -
 no | func_800CB5CC | 800CB5CC | 0x98 | - | - | tu_8AC80:1 | func_800CB43C | - | 0 | -; shared 1 | - | -
 no | func_800CB664 | 800CB664 | 0x34 | - | - | tu_9E530:1 | - | - | 0 | - | - | -
 no | func_800CB698 | 800CB698 | 0x8 | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | func_800CB6A0 | 800CB6A0 | 0x44 | - | - | - | func_800CB434 | - | 0 | -; shared 1 | - | -
 no | func_800CB6E4 | 800CB6E4 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | func_800CB6EC | 800CB6EC | 0x24 | - | - | - | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
+no | _._12Unk_800CB710 | 800CB6EC | 0x24 | - | - | - | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
 open ro:- da:- | func_800CB710 | 800CB710 | 0x34 | - | - | - | - | - | 0 | - | - | -
-no | func_800CB744 | 800CB744 | 0x24 | - | - | - | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
+no | _._12Unk_800CB768 | 800CB744 | 0x24 | - | - | - | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
 no | func_800CB768 | 800CB768 | 0x14 | - | - | - | - | - | 0 | - | - | -

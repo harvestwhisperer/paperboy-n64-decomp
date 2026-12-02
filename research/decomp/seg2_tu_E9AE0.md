@@ -17,7 +17,7 @@
   `Unk_80002BC8`.
 - Strings: `""`, `".mdb"`, `"Mat def file references unknown texture: "`.
 - Data owned: `.rodata` the strings, three jump tables of `vfunc8`, the compiler's local copy of
-  `_vt.12Unk_80001910` (`D_800BD0A0`), `_vt.12Unk_800BD150` (atlas `D_800BD150`); no junk.
+  `_vt.12Unk_80001910` (`D_800BD0A0`), `_vt.12Unk_800BD150` (atlas `_vt.12Unk_800BD150`); no junk.
 - Types: `Unk_800BD150` and the new `Unk_80121E50` in `include/types/unk_80002BC8.h` (the
   header of `tu_2F430`'s subclass): `unk14` is `Unk_80121E50* source`; `vfunc8`–`vfunc10` take
   their arguments; the accessors are declared.
@@ -44,7 +44,7 @@
   the declaration order did not move them.
 
 ## Reported to the coordinator
-- Renames (auto): `D_800BD150 -> _vt.12Unk_800BD150`; `func_80122178` scope `static`
+- Renames (auto): `_vt.12Unk_800BD150 -> _vt.12Unk_800BD150`; `func_80122178` scope `static`
   (`_._12Unk_80001910`), `D_800BD0A0` scope `static` (`_vt.12Unk_80001910`).
 - `GolMaterial::unk14` is an 8-byte name copied as a struct (`GolTexture_Track`): `vfunc8`
   writes it through a cast until the field's type changes.

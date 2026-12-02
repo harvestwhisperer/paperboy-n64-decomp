@@ -31,7 +31,7 @@ class Unk_800B1C40 : public Unk_800B1B40 {
     /* 0x230 */ s32 unk230;
     /* 0x234 */ s32 unk234;
 
-    Unk_800B1C40() asm("func_800C1094");
+    Unk_800B1C40() asm("__12Unk_800B1C40");
     virtual ~Unk_800B1C40();
     virtual void vfunc3() asm("func_800C06A0");
     virtual void vfunc4() asm("func_800C0E84");

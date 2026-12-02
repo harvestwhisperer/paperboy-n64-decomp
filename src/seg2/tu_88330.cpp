@@ -110,7 +110,5 @@ void func_800BFF50(GameSubContext* self) {
         delete child;
     }
     D_801295E0->func_800BFDC0();
-    if (D_801295E0 != NULL) {
-        func_800BFF00(D_801295E0, 3);
-    }
+    delete D_801295E0;
 }

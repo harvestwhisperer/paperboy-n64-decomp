@@ -203,9 +203,7 @@ Unk_800BCE78::~Unk_800BCE78() {
     vfunc3();
 }
 
-// The atlas row of the destructor is still func_8012118C (rename to _._12Unk_800BCE78 reported),
-// and tu_2EBF0's asm calls it by that name.
-__asm__(".globl func_8012118C\n.set func_8012118C, _._12Unk_800BCE78\n");
+// The atlas row of the destructor is still _._12Unk_800BCE78 (rename to _._12Unk_800BCE78 reported),
 
 Unk_800BCE78::Unk_800BCE78() {
     device = NULL;

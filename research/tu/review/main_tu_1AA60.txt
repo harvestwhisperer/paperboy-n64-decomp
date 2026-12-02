@@ -3,9 +3,9 @@
 # ctor list: func_8001AD40
 # dtor list: func_8001AD6C
 # table _vt.12TiledSurface (tu_1AA60, 9 ptrs): func_80019E60 _._12TiledSurface func_8001AEA4  + elsewhere tu_109C0:5 tu_D260:1
-# table D_80002A78 (tu_2DC10, 8 ptrs): func_80019E60  + elsewhere tu_2DC10:7
+# table _vt.12Unk_80002A78 (tu_2DC10, 8 ptrs): func_80019E60  + elsewhere tu_2DC10:7
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_80019E60 | 80019E60 | 0x1A8 | - | - | tbl:_vt.12TiledSurface tbl:D_80002A78 | func_8001A008 | - | 1 | -; shared 2 | - | -
+START | func_80019E60 | 80019E60 | 0x1A8 | - | - | tbl:_vt.12TiledSurface tbl:_vt.12Unk_80002A78 | func_8001A008 | - | 1 | -; shared 2 | - | -
 no | func_8001A008 | 8001A008 | 0x468 | - | func_80019E60 | - | func_8001A470 func_8001AC14 func_8001ADA0 func_8001AE20 | - | 0 | - | - | -
 open ro:- da:- | func_8001A470 | 8001A470 | 0x7A4 | - | func_8001A008 | - | func_8001AC14 func_8001ADA0 | - | 0 | - | - | -
 no | func_8001AC14 | 8001AC14 | 0x12C | - | func_8001A008 func_8001A470 | - | - | - | 0 | - | - | -

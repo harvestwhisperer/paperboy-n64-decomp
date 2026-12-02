@@ -138,17 +138,12 @@ void Unk_800B1DD0::vfunc4() {
 
 // The stub lacks the vtable's 8-byte alignment.
 __asm__(".pushsection .rodata\n    .align 3\n.popsection\n");
-INCLUDE_RODATA("src/seg2/tu_89D80", D_800B1DD0);
+INCLUDE_RODATA("src/seg2/tu_89D80", _vt.12Unk_800B1DD0);
 
-#ifdef NON_MATCHING
-Unk_800B1DD0::~Unk_800B1DD0() {  // differs: waits for its name (_._12Unk_800B1DD0) and the vtable's
+Unk_800B1DD0::~Unk_800B1DD0() {
 }
-#else
-INCLUDE_ASM("src/seg2/tu_89D80", func_800C1E3C);
-#endif
 
-#ifdef NON_MATCHING
-Unk_800B1DD0::Unk_800B1DD0() {  // differs: waits for the vtable's name (_vt.12Unk_800B1DD0)
+Unk_800B1DD0::Unk_800B1DD0() {
     ui = NULL;
     ldb = NULL;
     unk18 = NULL;
@@ -157,6 +152,3 @@ Unk_800B1DD0::Unk_800B1DD0() {  // differs: waits for the vtable's name (_vt.12U
     unk24 = NULL;
     func_800C04E8();
 }
-#else
-INCLUDE_ASM("src/seg2/tu_89D80", func_800C1E60);
-#endif

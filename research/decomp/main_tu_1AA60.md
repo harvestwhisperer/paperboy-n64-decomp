@@ -17,7 +17,7 @@
 - Strings: none.
 - Data owned: `.rodata` `_vt.12TiledSurface` = `_vt.12TiledSurface` (8 slots; the C emits it), then
   junk (`pad/main_80001618`, added with `obj_fit`: the last 8 bytes splat put in the vtable,
-  `0, func_8000C6A0`, are linker junk, not a ninth slot; the subclass vtable `D_80002A78` has 8).
+  `0, func_8000C6A0`, are linker junk, not a ninth slot; the subclass vtable `_vt.12Unk_80002A78` has 8).
 - Types: `TiledSurface` in `include/types/surface/tiled_surface.h`, rewritten with the ROM's
   slot order (1-4 pure: allocate widths/heights/tiles, set up a tile; 5 load; 6 dtor; 7 reset;
   8 pure: tile at (row, col), a `GolTexture*`), the 0x50-byte layout and the accessors.

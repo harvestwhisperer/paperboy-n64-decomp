@@ -1,7 +1,7 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800C2340	func_800C2340	624					8	0		start
-800C25B0	func_800C25B0	8	1	1	shared D_800B1EE8	-	1	0		ro-no
-800C25B8	func_800C25B8	28	0	0	shared D_800B1EE8	-	1	0		no
-800C25D4	func_800C25D4	220	0	0	shared D_800B1EE8	-	1	0		no
-800C26B0	func_800C26B0	36	1	1	shared D_800B1EE8	-	1	0		ro-no
-800C26D4	func_800C26D4		0	0	shared D_800B1EE8	-	1	0		no
+800C25B0	func_800C25B0	8	1	1	shared _vt.12Unk_800B1EE8	-	1	0		ro-no
+800C25B8	func_800C25B8	28	0	0	shared _vt.12Unk_800B1EE8	-	1	0		no
+800C25D4	func_800C25D4	220	0	0	shared _vt.12Unk_800B1EE8	-	1	0		no
+800C26B0	_._12Unk_800B1EE8	36	1	1	shared _vt.12Unk_800B1EE8	-	1	0		ro-no
+800C26D4	__12Unk_800B1EE8		0	0	shared _vt.12Unk_800B1EE8	-	1	0		no

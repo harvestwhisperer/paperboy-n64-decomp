@@ -26,7 +26,7 @@
 | `func_8011B8D8`..`func_8011BDB8`, `func_8011BE88` | add a record of each type / an existing one | tu_8AF90 | matching |  |
 | `func_8011BF40` | find by name | tu_E1810, tu_8D9F0, tu_90C10 | matching |  |
 | `func_8011BFD4`, `func_8011C048` | grow (unused); empty | tu_E1810 | matching |  |
-| `func_8011C050` | destructor | tu_E1810 | NON_MATCHING tier 1: rename pending (constructor/destructor/vtable need their mangled names) | `_._12Unk_8011C070` |
+| `_._12Unk_8011C070` | destructor | tu_E1810 | NON_MATCHING tier 1: rename pending (constructor/destructor/vtable need their mangled names) | `_._12Unk_8011C070` |
 | `func_8011C070` | constructor | tu_E1810 | matching | `__12Unk_8011C070` |
 
 ## Reported to the coordinator

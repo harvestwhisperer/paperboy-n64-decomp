@@ -26,5 +26,5 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800C879C	func_800C879C	8	0	0	-	-	0	0		no
 800C87A4	func_800C87A4	8	0	0	-	-	0	0		no
 800C87AC	func_800C87AC	8	0	0	-	-	0	0		no
-800C87B4	func_800C87B4	36	0	0	-	-	0	0		no
-800C87D8	func_800C87D8		0	0	-	-	0	0		no
+800C87B4	_._12Unk_800C87D8	36	0	0	-	-	0	0		no
+800C87D8	__12Unk_800C87D8		0	0	-	-	0	0		no

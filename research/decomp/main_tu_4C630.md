@@ -1,8 +1,8 @@
 # src/main/tu_4C630 — Unk_8004C158, the sound player's voices
 
 ## Summary
-- Purpose: `Unk_8004C158` (0x34 bytes, no vtable; constructor `func_8004C158`, destructor
-  `func_8004C134`), the eight voices of the sound player (`Unk_8004D350::voices`, tu_4D370,
+- Purpose: `Unk_8004C158` (0x34 bytes, no vtable; constructor `__12Unk_8004C158`, destructor
+  `_._12Unk_8004C158`), the eight voices of the sound player (`Unk_8004D350::voices`, tu_4D370,
   `new Unk_8004C158[8]`). A voice takes a positioned source (`Unk_80004090`) for an effect
   `set << 16 | index` from the effect's set's bank (`func_8004BE54`; with `D_80128620->unk248`
   set, index - 1), copies the position it follows into the source each frame (or the
@@ -41,8 +41,8 @@
 | `func_8004C00C` | is playing | player | matching | |
 | `func_8004C050` | stop | player | matching | |
 | `func_8004C09C` | play | player | matching | |
-| `func_8004C134` | destructor | `delete[]` | NON_MATCHING tier 1 (matches as `_._12Unk_8004C158`) | `_._12Unk_8004C158` |
-| `func_8004C158` | constructor (asm label) | `new[]` | matching | `__12Unk_8004C158` |
+| `_._12Unk_8004C158` | destructor | `delete[]` | NON_MATCHING tier 1 (matches as `_._12Unk_8004C158`) | `_._12Unk_8004C158` |
+| `__12Unk_8004C158` | constructor (asm label) | `new[]` | matching | `__12Unk_8004C158` |
 
 ## Open questions
 - `D_80128FD8`'s first 12 bytes are the listener position (cast here; `Unk_80128FD8` is seg2's).
@@ -50,8 +50,8 @@
   variant switch); +0x24C/+0x250 swap sound kinds in tu_4EE50.
 
 ## Reported to the coordinator
-- Renames: `func_8004C134 _._12Unk_8004C158` (then the TU defines `D_80076D30`),
-  `func_8004C158 __12Unk_8004C158` (auto).
+- Renames: `_._12Unk_8004C158 _._12Unk_8004C158` (then the TU defines `D_80076D30`),
+  `__12Unk_8004C158 __12Unk_8004C158` (auto).
 - tu_4D370: `func_8004D24C` matches now as `this->voices = new Unk_8004C158[NUM_VOICES];`
   (still parked: not my TU); `func_8004C770` uses `delete[] this->voices` (8 bytes short).
 - `Unk_80128FD8` +0: a `Vec3f` (the listener/player position).

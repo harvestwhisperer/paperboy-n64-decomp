@@ -13,8 +13,8 @@
 | `func_800C1670` | `vfunc3` | NON_MATCHING tier 1: levelName's address kept in $s0 |
 | `func_800C1840`, `func_800C1848` | `vfunc5` empty, `vfunc6` the base's | matching |
 | `func_800C1864` | `vfunc4` | matching |
-| `func_800C1920`, `func_800C1944` | destructor, constructor | NON_MATCHING tier 1: match, wait for names |
+| `_._12Unk_800B1D20`, `__12Unk_800B1D20` | destructor, constructor | NON_MATCHING tier 1: match, wait for names |
 
 ## Reported to the coordinator
-- Renames: `D_800B1D20 -> _vt.12Unk_800B1D20`, `func_800C1944 -> __12Unk_800B1D20`,
-  `func_800C1920 -> _._12Unk_800B1D20`.
+- Renames: `_vt.12Unk_800B1D20 -> _vt.12Unk_800B1D20`, `__12Unk_800B1D20 -> __12Unk_800B1D20`,
+  `_._12Unk_800B1D20 -> _._12Unk_800B1D20`.

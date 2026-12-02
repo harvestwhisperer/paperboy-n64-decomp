@@ -47,11 +47,11 @@ void Unk_80002AC8::vfunc4() {
 }
 
 #ifdef NON_MATCHING
-Unk_80002AC8::~Unk_80002AC8() {  // differs: the base destructor is the seg2 class's func_8012118C
+Unk_80002AC8::~Unk_80002AC8() {  // differs: the base destructor is the seg2 class's _._12Unk_800BCE78
     Unk_80002AC8::vfunc3();
 }
 
-Unk_80002AC8::Unk_80002AC8() {  // differs: the base constructor is the seg2 class's func_801211D4
+Unk_80002AC8::Unk_80002AC8() {  // differs: the base constructor is the seg2 class's __12Unk_800BCE78
     textures = NULL;
 }
 #else

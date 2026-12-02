@@ -2,7 +2,7 @@
 
 ## Summary
 - Purpose: an effect that adds nothing: slots 2-4, 6, 9-12 call the base's (`Unk_800BC6D0::vfuncN`); slots 7/8 stay the base's.
-- Data owned: `.rodata` vtable `D_800BC740`.
+- Data owned: `.rodata` vtable `_vt.12Unk_800BC740`.
 - Types: `include/types/unk_800BC740.h`.
 - Versions: identical.
 

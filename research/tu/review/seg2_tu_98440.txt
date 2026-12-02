@@ -1,9 +1,9 @@
 # src/seg2/tu_98440  us rom 98440-984B4  vram 800D0060-800D00D4  3 functions
 # rodata: 1 labels 800B4A50-800B4B00
-# table D_800B4700 (tu_92F70, 21 ptrs): func_800D00C4  + elsewhere tu_92F70:1 tu_EA5D0:19
-# table D_800B4A50 (tu_98440, 21 ptrs): func_800D00C4 func_800D0060  + elsewhere tu_EA5D0:19
+# table _vt.12Unk_800B4700 (tu_92F70, 21 ptrs): func_800D00C4  + elsewhere tu_92F70:1 tu_EA5D0:19
+# table _vt.12Unk_800B4A50 (tu_98440, 21 ptrs): func_800D00C4 _._12Unk_800B4A50  + elsewhere tu_EA5D0:19
 # table D_800B8BC8 (tu_BFF50, 56 ptrs): func_800D00C4  + elsewhere tu_BFF50:36 tu_EA5D0:19
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_800D0060 | 800D0060 | 0x30 | - | - | tbl:D_800B4A50 tu_92F70:1 | - | tu_4BF70 | 1 | - | - | -
-ro-no ro:shared D_800B4A50 da:- | func_800D0090 | 800D0090 | 0x34 | - | - | tu_92F70:1 | - | tu_EA5D0 | 1 | - | - | -
-no | func_800D00C4 | 800D00C4 | 0x10 | - | - | tbl:D_800B4700 tbl:D_800B4A50 tbl:D_800B8BC8 | - | - | 0 | - | - | -
+START | _._12Unk_800B4A50 | 800D0060 | 0x30 | - | - | tbl:_vt.12Unk_800B4A50 tu_92F70:1 | - | tu_4BF70 | 1 | - | - | -
+ro-no ro:shared _vt.12Unk_800B4A50 da:- | func_800D0090 | 800D0090 | 0x34 | - | - | tu_92F70:1 | - | tu_EA5D0 | 1 | - | - | -
+no | func_800D00C4 | 800D00C4 | 0x10 | - | - | tbl:_vt.12Unk_800B4700 tbl:_vt.12Unk_800B4A50 tbl:D_800B8BC8 | - | - | 0 | - | - | -

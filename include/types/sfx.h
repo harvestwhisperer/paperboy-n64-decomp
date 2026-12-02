@@ -26,7 +26,7 @@ struct Unk_8004C158_Owner {
     /* 0x94 */ u32 flags; // 0x200: the sound keeps its volume
 };
 
-// One of the player's eight voices (tu_4C630, constructor func_8004C158): a positioned sound of a
+// One of the player's eight voices (tu_4C630, constructor __12Unk_8004C158): a positioned sound of a
 // loaded bank that follows a position (or the listener), restarts when it loops and fades out
 // while its owner allows it.
 class Unk_8004C158 {
@@ -59,7 +59,7 @@ class Unk_8004C158 {
     void func_8004C050() asm("func_8004C050");
     void func_8004C09C() asm("func_8004C09C");
     ~Unk_8004C158();
-    Unk_8004C158() asm("func_8004C158");
+    Unk_8004C158() asm("__12Unk_8004C158");
 };
 SIZE_ASSERT(Unk_8004C158, 0x34);
 

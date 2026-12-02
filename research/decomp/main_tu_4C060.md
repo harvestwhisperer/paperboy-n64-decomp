@@ -37,7 +37,7 @@
 
 ## Reported to the coordinator
 - Renames: `_._12Unk_8004B74C _._12Unk_8004B74C`, `__12Unk_8004B74C __12Unk_8004B74C` (auto).
-- New `include/types/unk_800b1b40.h`: seg2's `Unk_800B1B40` (vtable `D_800B1B40`, tu_885D0,
+- New `include/types/unk_800b1b40.h`: seg2's `Unk_800B1B40` (vtable `_vt.12Unk_800B1B40`, tu_885D0,
   S4's), only its layout (vptr at 0xC) and slots with their asm labels; `vfunc8` (`func_800C064C`)
   returns 0 in the base. `src/seg2/tu_885D0.h` gains `extern Unk_800B1B40* D_801258D0;`.
 - `Unk_8004D350` signatures: `func_8004D22C(const char* name)`, `func_8004CED4(const char*)`,

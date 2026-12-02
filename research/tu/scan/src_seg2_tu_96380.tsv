@@ -4,7 +4,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800CE10C	func_800CE10C	352	0	0	-	-	2	0		no
 800CE26C	func_800CE26C	56	0	0	shared D_800B4880	-	0	0		no
 800CE2A4	func_800CE2A4	148	0	0	shared D_800B4880	-	2	0		no
-800CE338	func_800CE338	80	0	0	order	-	1	0		no
-800CE388	func_800CE388	28	0	0	shared D_800B48A8	-	1	0		no
+800CE338	_._12Unk_800B48A8	80	0	0	order	-	1	0		no
+800CE388	func_800CE388	28	0	0	shared _vt.12Unk_800B48A8	-	1	0		no
 800CE3A4	func_800CE3A4	12	0	0	-	-	0	0		no
 800CE3B0	func_800CE3B0		1	1	-	-	0	0		open

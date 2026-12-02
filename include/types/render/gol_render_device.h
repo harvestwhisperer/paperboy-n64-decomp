@@ -40,7 +40,7 @@ struct TiledSurface;
 struct GolTexture;
 class GolRenderDevice;
 
-// The seg2 base (vtable D_800BCE78, tu_E8FD0) of a set of tiled textures (Unk_80002AC8), on
+// The seg2 base (vtable _vt.12Unk_800BCE78, tu_E8FD0) of a set of tiled textures (Unk_80002AC8), on
 // GolRenderDevice's tiledSets list: a name table with the device and a link. Only partly modelled.
 struct Unk_80024F30 : GolNameTable {
     /* 0x0C */ GolRenderDevice* device;

@@ -13,7 +13,7 @@
   "GAMEDATA\\TRACKS\\" + track name + ".WDF", "GAMEDATA" (current directory), "BG" (in the
   frame function `func_800C9C7C`).
 - Data owned: `.rodata` "NULL" (unreferenced, stays a stub), the literals (scope `literal`),
-  the vtable `D_800B46D8` (INCLUDE_RODATA: `#pragma interface` keeps the compiler from emitting
+  the vtable `_vt.12Unk_800B46D8` (INCLUDE_RODATA: `#pragma interface` keeps the compiler from emitting
   it; it sits between the literals of the functions before and after), two literals after it.
   `.data` `D_801272B0`..`D_801272D0` (stays asm while stubs remain).
 - Types: `Unk_800B46D8` (`include/types/unk_800B46D8.h`); `Unk_800B48A8` and `Unk_800BCC90`
@@ -40,13 +40,13 @@
 | `func_800CA94C` | index of a file name | matching |
 | `func_800CA9D4`, `func_800CAA20` | delete / make and load a track object | matching |
 | `func_800CAAAC` | sets the clear colour | matching |
-| `func_800CAAE0` | destructor | NON_MATCHING (matches; base destructor still `func_800CE338`) |
-| `func_800CAB0C` | constructor | matching (asm label) |
+| `_._12Unk_800B46D8` | destructor | NON_MATCHING (matches; base destructor still `_._12Unk_800B48A8`) |
+| `__12Unk_800B46D8` | constructor | matching (asm label) |
 | `func_800CAB50`..`func_800CAB7C` | accessors | matching |
 
 ## Reported to the coordinator
-- Renames: `D_800B46D8 -> _vt.12Unk_800B46D8`, `func_800CAAE0 -> _._12Unk_800B46D8`,
-  `func_800CAB0C -> __12Unk_800B46D8` (auto); S2's `func_800CE338 -> _._12Unk_800B48A8`.
+- Renames: `_vt.12Unk_800B46D8 -> _vt.12Unk_800B46D8`, `_._12Unk_800B46D8 -> _._12Unk_800B46D8`,
+  `__12Unk_800B46D8 -> __12Unk_800B46D8` (auto); S2's `_._12Unk_800B48A8 -> _._12Unk_800B48A8`.
 - Signatures changed (ROM call sites): `Unk_80000BF8`/`Unk_80003278::vfunc3/4/5/7` return the
   texture table (`Unk_800034F8`), material set (`Unk_80002BC8`), model (`Unk_80002C58`) and
   `Unk_800BCC90`; `vfunc16/17/18/20` take them (the factory's slot 1 is its destructor, so

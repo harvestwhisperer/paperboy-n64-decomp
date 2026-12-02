@@ -118,6 +118,3 @@ void Unk_800B48A8::vfunc2(u32 size) {
     memset(entries, 0, capacity * sizeof(Unk_800B48A8_Entry));
 }
 
-// The atlas names of the destructor and the vtable until the atlas has the compiler's.
-asm(".globl func_800CE338\n.set func_800CE338, _._12Unk_800B48A8\n"
-    ".set D_800B48A8, _vt.12Unk_800B48A8");

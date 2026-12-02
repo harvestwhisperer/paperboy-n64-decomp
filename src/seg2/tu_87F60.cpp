@@ -9,6 +9,8 @@
 #include "src/seg2/tu_87F60.h"
 #include "src/seg2/tu_90C10.h"
 
+Unk_800BFDA4* D_801258B0 = NULL;
+
 // Inlined into func_800BFCCC; defined first, so its literal heads the TU's .rodata.
 static inline void loadFonts(Unk_800029A8* fonts, GolRenderDevice* device) {
     fonts->vfunc9(device, "game.fdb", 1);
@@ -49,13 +51,9 @@ void Unk_800BFDA4::func_800BFCCC() {
     func_800BFB80();
 }
 
-#ifdef NON_MATCHING
-Unk_800BFDA4::~Unk_800BFDA4() {  // differs: waits for its name (_._12Unk_800BFDA4)
+Unk_800BFDA4::~Unk_800BFDA4() {
     D_801258B0 = NULL;
 }
-#else
-INCLUDE_ASM("src/seg2/tu_87F60", func_800BFD78);
-#endif
 
 Unk_800BFDA4::Unk_800BFDA4() {
     device = NULL;
