@@ -1,5 +1,5 @@
-#ifndef KOALA_H
-#define KOALA_H
+#ifndef UNK_8011AFC4_H
+#define UNK_8011AFC4_H
 
 #include "common.h"
 

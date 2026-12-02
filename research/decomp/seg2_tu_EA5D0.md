@@ -8,7 +8,7 @@
   transforms that subclasses with an orientation override).
 - Data owned: `.rodata` `_vt.14GolWorldEntity`, then three literals (`1.0f`, `1.0f`,
   `9.999999934e+36f`, scope `literal`), then junk (`pad/seg2_800BD25C`).
-- Types: `GolWorldEntity`, `DingoFrustumResult` in `include/types/gol_world_entity.h`.
+- Types: `GolWorldEntity`, `GolWorldEntity_FrustumResult` in `include/types/gol_world_entity.h`.
 - Versions: identical.
 - Emission: the vtable precedes the literals, so every literal-using body is deferred. The
   first four virtuals (`vfunc9`, `vfunc11`, `vfunc10`, `vfunc19`) are ordinary definitions;

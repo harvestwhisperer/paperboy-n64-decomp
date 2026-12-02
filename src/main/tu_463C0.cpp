@@ -18,14 +18,14 @@ s32 SaveGameFile::close() {
     return r;
 }
 
-s32 SaveGameFile::vfunc18(Unk_800051A0* otter, const char* path, s32 openFlags, s32 capacity, s32 length) {
+s32 SaveGameFile::vfunc18(Unk_800051A0* pakFile, const char* path, s32 openFlags, s32 capacity, s32 length) {
     this->openFlags = openFlags;
     this->state = 0;
     this->readCursor = 0;
     this->bufferStart = 0;
     this->bufferEnd = 0;
     this->fileOffset = 0;
-    s32 r = this->vfunc17(otter, path, length);
+    s32 r = this->vfunc17(pakFile, path, length);
     if (r != 0)
         return r;
     this->state = 1;

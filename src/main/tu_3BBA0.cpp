@@ -1,5 +1,5 @@
 #include "common.h"
-#include "types/marsupial.h"
+#include "types/unk_80003978.h"
 #include "src/main/tu_3B130.h"
 #include "src/main/tu_4BF70.h"
 #include "src/main/tu_7FE0.h"

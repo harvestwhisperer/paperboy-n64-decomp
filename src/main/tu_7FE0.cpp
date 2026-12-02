@@ -11,7 +11,7 @@
 #include "types/gol_texture_palette.h"
 #include "types/gol_paletted_texture.h"
 #include "types/gdb_vertex_array.h"
-#include "types/marsupial.h"
+#include "types/unk_80003978.h"
 #include "types/unk_80002CF8.h"
 #include "types/unk_800037A8.h"
 #include "types/unk_80003A08.h"

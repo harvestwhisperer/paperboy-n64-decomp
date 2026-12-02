@@ -28,13 +28,13 @@ struct GolBillboard : GolWorldEntity {
 
     s32 vfunc9() asm("func_80125180");
     void vfunc8(SceneRenderer*) asm("func_801251BC");
-    void vfunc6(Vec3f* frustum, DingoFrustumResult* out) asm("func_801252D8");
+    void vfunc6(Vec3f* frustum, GolWorldEntity_FrustumResult* out) asm("func_801252D8");
     void vfunc3(Vec3f* v) asm("func_80125580");
     virtual void vfunc20(void* obj, f32 width, f32 height, f32 radius) asm("func_80125434");
     virtual void vfunc21() asm("func_801253B8");
 
     FennecEntry* func_801251EC() asm("func_801251EC");
-    void func_80125224(Vec3f* point, DingoFrustumResult* out) asm("func_80125224");
+    void func_80125224(Vec3f* point, GolWorldEntity_FrustumResult* out) asm("func_80125224");
     void func_801253CC(FennecAnimData* data, s32 index, f32 width, f32 height, f32 radius) asm("func_801253CC");
     void* func_80125524() asm("func_80125524");
     void func_80125530(f32 val) asm("func_80125530");

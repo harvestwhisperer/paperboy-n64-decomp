@@ -20,5 +20,5 @@
 | `_._10GolTexture` | implicit destructor, emitted after the vtable | matching |
 
 ## Open questions
-- `BunyipTrack` (`unk38`, 8 bytes) is still a paperboy-n64 nickname: rename to
+- `GolTexture_Track` (`unk38`, 8 bytes) is still a paperboy-n64 nickname: rename to
   `GolTexture_Sub` or a real type once its use is known.

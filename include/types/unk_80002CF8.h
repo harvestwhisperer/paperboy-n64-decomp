@@ -1,5 +1,5 @@
-#ifndef DUNNART_H
-#define DUNNART_H
+#ifndef UNK_80002CF8_H
+#define UNK_80002CF8_H
 
 #include "common.h"
 #include "types/gol_surface.h"
@@ -29,4 +29,4 @@ struct Unk_80002CF8 : GolPaletteBase {
     static s32 func_80030CB0() asm("func_80030CB0");
 };
 
-#endif // DUNNART_H
+#endif // UNK_80002CF8_H

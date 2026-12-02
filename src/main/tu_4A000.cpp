@@ -1,5 +1,5 @@
 #include "common.h"
-#include "types/otter.h"
+#include "types/unk_800051A0.h"
 #include "src/main/tu_7FE0.h"
 
 s32 Unk_800051A0::vfunc5(const char* name) {

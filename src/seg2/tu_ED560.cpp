@@ -22,7 +22,7 @@ FennecEntry* GolBillboard::func_801251EC() {
     return unk34;
 }
 
-void GolBillboard::func_80125224(Vec3f* point, DingoFrustumResult* out) {
+void GolBillboard::func_80125224(Vec3f* point, GolWorldEntity_FrustumResult* out) {
     Vec3f myPos;
     out->pad = 0;
     func_80122414(&myPos);
@@ -142,7 +142,7 @@ inline void GolBillboard::vfunc21() {
     unk4C = 0;
 }
 
-inline void GolBillboard::vfunc6(Vec3f* frustum, DingoFrustumResult* out) {
+inline void GolBillboard::vfunc6(Vec3f* frustum, GolWorldEntity_FrustumResult* out) {
     Vec3f myPos;
     func_80122414(&myPos);
     out->pad = 0;

@@ -1,5 +1,5 @@
-#ifndef BOWERBIRD_H
-#define BOWERBIRD_H
+#ifndef UNK_8002BD80_H
+#define UNK_8002BD80_H
 
 #include "common.h"
 #include <PR/mbi.h>

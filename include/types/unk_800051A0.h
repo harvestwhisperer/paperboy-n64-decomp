@@ -1,5 +1,5 @@
-#ifndef OTTER_H
-#define OTTER_H
+#ifndef UNK_800051A0_H
+#define UNK_800051A0_H
 
 #include "types/n64_controller_system.h"
 #include "types/unk_800048D0.h"

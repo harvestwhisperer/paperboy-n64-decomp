@@ -1,7 +1,7 @@
-#ifndef WOMBAT_H
-#define WOMBAT_H
+#ifndef UNK_80003460_H
+#define UNK_80003460_H
 
-#include "types/marsupial.h"
+#include "types/unk_80003978.h"
 
 class GolFileParser;
 

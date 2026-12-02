@@ -61,11 +61,11 @@ void GolTexture::func_800291A8(u16 val) {
     flags = val;
 }
 
-void GolTexture::func_800291B0(BunyipTrack* dst) {
+void GolTexture::func_800291B0(GolTexture_Track* dst) {
     *dst = unk38;
 }
 
-void GolTexture::func_800291D8(BunyipTrack* src) {
+void GolTexture::func_800291D8(GolTexture_Track* src) {
     unk38 = *src;
 }
 

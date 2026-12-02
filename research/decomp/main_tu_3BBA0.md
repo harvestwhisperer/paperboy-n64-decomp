@@ -6,7 +6,7 @@
   shifted and offset per channel (a `PotorooTruffle` adjustment, clamped at 255); `vfunc15`
   restores them. `func_8003B1B4` sets the vertex arrays' heap id `D_800740B0` (`tu_3B130`).
 - Data owned: `.rodata` `""` (literal), `_vt.12Unk_80003978`, junk after (`pad/main_800039F8`).
-- Types: `Unk_80003978`, `Unk_80003978_Vertex` in `include/types/marsupial.h`.
+- Types: `Unk_80003978`, `Unk_80003978_Vertex` in `include/types/unk_80003978.h`.
 - Versions: identical.
 
 ## Functions (ROM order)

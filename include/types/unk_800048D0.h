@@ -1,5 +1,5 @@
-#ifndef SENTRY_H
-#define SENTRY_H
+#ifndef UNK_800048D0_H
+#define UNK_800048D0_H
 
 #include "common.h"
 

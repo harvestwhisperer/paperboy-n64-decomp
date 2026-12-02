@@ -257,7 +257,11 @@ Open from phase 6:
     real names before they can be emitted (an asm-labelled inline is never emitted)
   - [ ] Names proposed, not applied: `func_80046E40` (controller thread entry), `func_800473B8`
     (sets the per-read callback), `func_8004A00C` (a static qsort comparator)
-  - [ ] Headers named after paperboy-n64 nicknames (`otter.h`, ...) → `unk_<VRAM>.h`
+  - [x] Leftover paperboy-n64 nicknames: `otter.h`/`marsupial.h` → `unk_800051A0.h`/
+    `unk_80003978.h`, `DingoFrustumResult`/`BunyipTrack` → `GolWorldEntity_FrustumResult`/
+    `GolTexture_Track`, eleven animal include guards, `otter` parameters → `pakFile`
+  - [ ] Check the Lego Racers names against a lego-racers checkout newer than 2025-01-05
+    (`research/pn64/README.md`)
   - [ ] `osWritebackDCache`/`osInvalDCache` implicitly declared in `tu_2C6A0`/`tu_49630`: include
     libultra's header in `extern "C"` (`include/ultra_gu.h` pattern)
   - [ ] Tools: `gen_c --check` doesn't know implicit destructors; lint `EXTERN_FUNC` misfires on

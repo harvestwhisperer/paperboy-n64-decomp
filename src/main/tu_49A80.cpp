@@ -1,16 +1,16 @@
 #include "common.h"
 #include "types/unk_80005020.h"
 
-s32 Unk_80005020::vfunc17(Unk_800051A0* otter, const char* path, s32 length) {
+s32 Unk_80005020::vfunc17(Unk_800051A0* pakFile, const char* path, s32 length) {
     char ext[4];
     char name[16];
     s32 r;
 
     Unk_800051A0::func_80049980(path, name, ext);
-    this->unk30 = otter;
+    this->unk30 = pakFile;
 
-    if (otter->state != 0) {
-        s32 v = otter->vfunc2();
+    if (pakFile->state != 0) {
+        s32 v = pakFile->vfunc2();
         if (v != 0)
             return v;
     }

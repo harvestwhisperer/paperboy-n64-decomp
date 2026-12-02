@@ -1,7 +1,7 @@
-#ifndef WALLABY_H
-#define WALLABY_H
+#ifndef UNK_80003840_H
+#define UNK_80003840_H
 
-#include "types/marsupial.h"
+#include "types/unk_80003978.h"
 
 class GolFileParser;
 

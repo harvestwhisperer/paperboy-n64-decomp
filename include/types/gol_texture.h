@@ -5,7 +5,7 @@
 #include "types/gol_surface.h"
 #include "types/surface/color.h"
 
-struct BunyipTrack {
+struct GolTexture_Track {
     u8 data[8];
 };
 
@@ -16,7 +16,7 @@ struct GolTexture : public GolSurface {
     /* 0x30 */ ColorRGBA unk30;
     /* 0x34 */ u16 unk34;
     /* 0x36 */ u16 flags;
-    /* 0x38 */ BunyipTrack unk38;
+    /* 0x38 */ GolTexture_Track unk38;
 
     GolTexture();
     virtual void vfunc14(GolRenderDevice* ctx, GolSurfaceFormat* pf, s32 a, s32 b) = 0;
@@ -26,8 +26,8 @@ struct GolTexture : public GolSurface {
     void func_80029194(u16 val) asm("func_80029194");
     u16 func_8002919C() asm("func_8002919C");
     void func_800291A8(u16 val) asm("func_800291A8");
-    void func_800291B0(BunyipTrack* dst) asm("func_800291B0");
-    void func_800291D8(BunyipTrack* src) asm("func_800291D8");
+    void func_800291B0(GolTexture_Track* dst) asm("func_800291B0");
+    void func_800291D8(GolTexture_Track* src) asm("func_800291D8");
     void func_80029200(ColorRGBA* dst) asm("func_80029200");
     void func_80029218(ColorRGBA* src) asm("func_80029218");
     u16 func_8002923C() asm("func_8002923C");

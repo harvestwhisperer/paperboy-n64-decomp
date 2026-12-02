@@ -1,5 +1,5 @@
-#ifndef ECHIDNA_H
-#define ECHIDNA_H
+#ifndef UNK_800037A8_H
+#define UNK_800037A8_H
 
 #include "common.h"
 #include "types/gol_texture.h"
@@ -18,4 +18,4 @@ struct Unk_800037A8 : public GolTexture {
     static s32 func_8003A508() asm("func_8003A508");
 };
 
-#endif // ECHIDNA_H
+#endif // UNK_800037A8_H

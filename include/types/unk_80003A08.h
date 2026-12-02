@@ -1,5 +1,5 @@
-#ifndef TENREC_H
-#define TENREC_H
+#ifndef UNK_80003A08_H
+#define UNK_80003A08_H
 
 #include "common.h"
 #include "types/surface/gol_attached_surface.h"

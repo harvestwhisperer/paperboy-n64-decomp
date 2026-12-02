@@ -9,7 +9,7 @@
   pak's 16-byte name and 4-byte extension.
 - Data owned: `.rodata` six jump tables (the state mapping, inlined per method),
   `_vt.12Unk_800051A0`, junk (`pad/main_800052DC`).
-- Types: `Unk_800051A0`, `Unk_800051A0_Sub` in `include/types/otter.h`.
+- Types: `Unk_800051A0`, `Unk_800051A0_Sub` in `include/types/unk_800051A0.h`.
 - Versions: identical code; pal's junk after the vtable differs.
 
 ## Functions (ROM order)

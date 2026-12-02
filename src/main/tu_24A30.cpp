@@ -165,7 +165,7 @@ s32 GolModelEntity::vfunc23() {
     return 0;
 }
 
-void GolModelEntity::vfunc6(Vec3f* point, DingoFrustumResult* result) {
+void GolModelEntity::vfunc6(Vec3f* point, GolWorldEntity_FrustumResult* result) {
     u32 i = 0;
     if (animRadius[0] != 1e37f) {
         Vec3f pos;
@@ -194,7 +194,7 @@ void GolModelEntity::vfunc6(Vec3f* point, DingoFrustumResult* result) {
     result->result = func_80029480((FrustumData*)point, &dpos, func_801223AC());
 }
 
-void GolModelEntity::func_8002453C(Vec3f* point, DingoFrustumResult* result) {
+void GolModelEntity::func_8002453C(Vec3f* point, GolWorldEntity_FrustumResult* result) {
     result->pad = 0;
     u32 i = 0;
     if (animRadius[0] != 1e37f) {

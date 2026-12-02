@@ -1,5 +1,5 @@
-#ifndef CURRAWONG_H
-#define CURRAWONG_H
+#ifndef UNK_800038F0_H
+#define UNK_800038F0_H
 
 #include "types/unk_80002B30.h"
 

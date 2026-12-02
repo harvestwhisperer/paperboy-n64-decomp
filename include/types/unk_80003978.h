@@ -1,5 +1,5 @@
-#ifndef MARSUPIAL_H
-#define MARSUPIAL_H
+#ifndef UNK_80003978_H
+#define UNK_80003978_H
 
 #include "common.h"
 #include "types/gdb_vertex_array.h"
@@ -36,4 +36,4 @@ struct Unk_80003978 : public GdbVertexArray {
     static void func_8003B1B4(s32 arg0) asm("func_8003B1B4");
 };
 
-#endif // MARSUPIAL_H
+#endif // UNK_80003978_H
