@@ -337,6 +337,8 @@ def cmd_apply(dry: bool) -> int:
         for s in o.syms:
             if s.sect not in DATA_SECTS or s.kind == "SECTION" or s.sect not in sect:
                 continue
+            if s.name.endswith(".NON_MATCHING"):  # the marker an INCLUDE_RODATA stub's label carries
+                continue
             kind = KIND[s.sect]
             addr = {v: lays[v][tu][1][s.sect] + s.value for v in atlas.VERSIONS if tu in lays[v]}
             lit = bool(LITERAL.match(s.name))

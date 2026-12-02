@@ -50,9 +50,93 @@ struct N64ControllerSystem : public InputManager {
     s32 pfsIsPlug(u8* bitpattern);
     s32 isAbsolute(s32 i);
     s32 isJoyport(s32 i);
-    void startThread();
-    void refresh();
-    void setSched(OSSched* s);
+    void startThread() asm("func_80047C28");
+    void refresh() asm("func_80047CF4");
+    void setSched(OSSched* s) asm("func_80047EC8");
+};
+
+/* Argument blocks the controller thread reads from `msgArgs` for each Controller Pak / Rumble
+ * Pak request; each holds the libultra call's parameters and its result (`out`). */
+struct PlugArgs {
+    u8* bitpattern;
+    s32 out;
+};
+
+struct InitPakArgs {
+    OSPfs* pfs;
+    s32 controller_no;
+    s32 out;
+};
+
+struct AllocateFileArgs {
+    OSPfs* pfs;
+    u16 company_code;
+    u32 game_code;
+    u8* game_name;
+    u8* ext_name;
+    s32 length;
+    s32* file_no;
+    s32 out;
+};
+
+struct FindFileArgs {
+    OSPfs* pfs;
+    u16 company_code;
+    u32 game_code;
+    u8* game_name;
+    u8* ext_name;
+    s32* file_no;
+    s32 out;
+};
+
+struct DeleteFileArgs {
+    OSPfs* pfs;
+    u16 company_code;
+    u32 game_code;
+    u8* game_name;
+    u8* ext_name;
+    s32 out;
+};
+
+struct ReadWriteFileArgs {
+    OSPfs* pfs;
+    s32 file_no;
+    u8 flag;
+    s32 offset;
+    s32 nbytes;
+    u8* data;
+    s32 out;
+};
+
+struct RepairIdArgs {
+    OSPfs* pfs;
+    s32 out;
+};
+
+struct MotorArgs {
+    OSPfs* pfs;
+    s32 channel;
+    s32 out;
+};
+
+struct NumFilesArgs {
+    OSPfs* pfs;
+    s32* max_files;
+    s32* files_used;
+    s32 out;
+};
+
+struct FileStateArgs {
+    OSPfs* pfs;
+    s32 file_no;
+    OSPfsState* state;
+    s32 out;
+};
+
+struct FreeBlocksArgs {
+    OSPfs* pfs;
+    s32* bytes_not_used;
+    s32 out;
 };
 
 #endif

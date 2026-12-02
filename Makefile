@@ -64,7 +64,7 @@ CFLAGS  := -quiet -G0 -O2
 ASN64   := $(PYTHON) tools/modern-asn64/modern-asn64.py
 CPPFLAGS := -nostdinc -undef -D__GNUC__=2 -D__OPTIMIZE__ -Dmips -D__mips__ -D__mips \
             -D_MIPS_SZINT=32 -D_MIPS_SZLONG=32 -D_MIPSEB -D__CHAR_UNSIGNED__ \
-            -D$(VERSION_DEFINE_$(VERSION)) -DBUILD_VERSION=VERSION_I -Iinclude -I. -Iultralib/include
+            -D$(VERSION_DEFINE_$(VERSION)) -DBUILD_VERSION=VERSION_J -Iinclude -I. -Iultralib/include
 # C keeps -P; C++ keeps the line markers, which scope `#pragma interface` to its own header.
 # The game's display lists are F3DEX2 (gbi.h's F3DEX_GBI_2 encodings).
 C_CPPFLAGS   := -x c -D_LANGUAGE_C -P $(CPPFLAGS)

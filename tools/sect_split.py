@@ -11,7 +11,7 @@ before the first referenced label are the object's unreferenced data or padding)
 
 Subsegment types: `.rodata`/`.data`/`.bss` for a TU that is C or hand-written (`c`, `cpp`, `hasm`:
 its object carries every section; a `.data`/`.bss` line already in the config is kept for a C TU,
-and a C TU with no `INCLUDE_ASM` left (a library built from source) or an `ultralib` TU (an
+and a library C TU with no `INCLUDE_ASM` left (built from source) or an `ultralib` TU (an
 archive member) gets `.rodata`/`.data`/`.bss` lines,
 `rodata` is always `.rodata` there because splat migrates it into the functions' asm);
 `databin` for a `textbin` TU (RSP microcode); otherwise `rodata`, `data` and `bss` (generated
@@ -127,9 +127,10 @@ def main() -> int:
         cfg = ROOT / "config" / ver / f"splat.{ver}.yaml"
         lines = cfg.read_text().splitlines()
         types = {m[2]: m[1] for l in lines if (m := CODE.match(l))}
-        # a C TU with no INCLUDE_ASM left (a library built from source) carries all its sections
+        # a library C TU with no INCLUDE_ASM left (built from source) carries all its sections; a
+        # game TU's .data/.bss stay asm until its C defines them (a kept `.data`/`.bss` line)
         complete = {tu for tu, t in types.items() if t == "ultralib" or t in ("c", "cpp")
-                    and (src := ROOT / f"{tu}.{t}").exists() and "INCLUDE_ASM(" not in src.read_text()}
+                    and tu.startswith("lib/") and (src := ROOT / f"{tu}.{t}").exists() and "INCLUDE_ASM(" not in src.read_text()}
         layout = layouts[ver]
         pending = []  # (first index, last index, new lines)
         counts = {}

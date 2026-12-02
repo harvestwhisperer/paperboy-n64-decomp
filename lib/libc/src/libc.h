@@ -15,7 +15,18 @@ extern "C" {
 int tolower(int c);
 int toupper(int c);
 
-extern unsigned char D_80064360[];
+/* qsort's helpers: selection sort of the elements lo..hi, and a bytewise swap of two elements. */
+void shortsort(void* lo, void* hi, long width, int (*comp)(const void*, const void*));
+void swap(void* a, void* b, long width);
+/* Empty. */
+void func_80006A4C(void);
+
+/* Character classes (see libc.c). */
+extern u8 D_80064360[256];
+/* rand's state. */
+extern long D_80064460;
+/* strtok's position in the string it is splitting. */
+extern char* D_80078EE0;
 
 #ifdef __cplusplus
 }

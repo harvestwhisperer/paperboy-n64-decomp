@@ -166,6 +166,7 @@ segments:
       - [0x5050, .rodata, src/main/tu_41770]
       - [0x5090, .rodata, src/main/tu_41CE0]
       - [0x51E0, .rodata, src/main/tu_42940]
+      - [0x5228, rodatabin, pad/main_80004628]
       - [0x5230, .rodata, src/main/tu_42D90]
       - [0x5260, .rodata, src/main/tu_43650]
       - [0x5290, .rodata, src/main/tu_43DD0]
@@ -177,7 +178,9 @@ segments:
       - [0x5678, rodatabin, pad/main_80004A78]
       - [0x5680, .rodata, src/main/tu_46B40]
       - [0x5960, .rodata, src/main/tu_477C0]
+      - [0x5A08, rodatabin, pad/main_80004E08]
       - [0x5A10, .rodata, src/main/tu_48AD0]
+      - [0x5B84, rodatabin, pad/main_80004F84]
       - [0x5B90, .rodata, src/main/tu_49630]
       - [0x5C18, rodatabin, pad/main_80005018]
       - [0x5C20, .rodata, src/main/tu_49A80]
@@ -648,7 +651,8 @@ segments:
       - [0x64FEC, textbin, pad/main_8006433C]
       - [0x64FF0, c, lib/gcc/src/_op_vdel]
       - [0x6500C, textbin, pad/main_8006435C]
-      - [0x65010, data, lib/libc/src/libc]
+      - [0x65010, .data, lib/libc/src/libc]
+      - [0x65114, databin, pad/main_80064464]
       - [0x65120, data, src/main/tu_7660]
       - [0x6B130, data, src/main/tu_7FE0]
       - [0x6B7D0, data, src/main/tu_9E10]
@@ -753,7 +757,8 @@ segments:
       - [0x79B50, .data, lib/libultra/src/io/contpfs]
       - [0x79B60, .data, lib/libultra/src/io/contramread]
       - [0x79B70, .data, lib/libultra/src/os/initialize]
-      - { start: 0x79B90, type: bss, vram: 0x80078F90, name: lib/libc/src/libc }
+      - { start: 0x79B90, type: .bss, vram: 0x80078F90, name: lib/libc/src/libc }
+      - { start: 0x79B90, type: bss, vram: 0x80078F94, name: pad/main_80078EE4 }
       - { start: 0x79B90, type: bss, vram: 0x80078FA0, name: src/main/tu_7660 }
       - { start: 0x79B90, type: bss, vram: 0x80079410, name: src/main/tu_7FE0 }
       - { start: 0x79B90, type: bss, vram: 0x80079510, name: src/main/tu_D730 }

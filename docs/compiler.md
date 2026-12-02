@@ -101,7 +101,7 @@ agrees).
 | libmus | 3.14 minus three dated changes, with `SUPPORT_NAUDIO` | `tools/lib_syms.py check`: 7/7 objects exact | `-O2 -G0`, `-Iultralib/include/PR -DSUPPORT_NAUDIO` |
 | n_audio | the `n_gaudio_sc` source plus three edits (`tools/setup/setup_libmus.py`) | `tools/lib_syms.py check`: 29/29 objects exact | `-O2 -G0 -DN_MICRO` |
 | libgcc | GCC 2.8.1 `libgcc2.c` (`L_divdi3`, `L_udivdi3`, `L_umoddi3`, `L_op_vnew`, `L_op_vdel`) | exact | `-O2 -G0` |
-| libc | the developer's MSVC-style CRT (no source) | 12 drafts exact | `-O2 -G0` |
+| libc | the developer's MSVC-style CRT (rewritten as C, `lib/libc/README.md`) | `tools/lib_syms.py check`: 1/1 object exact | `-O2 -G0` |
 | RSP | `rspboot`, F3DEX2.NoN fifo 2.08, `n_aspMain` | bytes / version string / code references | — |
 
 Everything but libultra was compiled by the game's own compiler and flags (`cc1n64`, C), so

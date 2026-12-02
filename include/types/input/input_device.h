@@ -126,10 +126,7 @@ class InputDevice {
 
 class ControllerDevice : public InputDevice {
   public:
-    /* 0x09C */ u16 prevButton;
-    /* 0x09E */ s8 prevStickX;
-    /* 0x09F */ s8 prevStickY;
-    /* 0x0A0 */ s16 prevErrno;
+    /* 0x09C */ OSContPad prev;
     /* 0x0A2 */ u8 pad_A2[0x02];
     /* 0x0A4 */ OSContPad* pad;
     /* 0x0A8 */ u8 buttonStates[4];

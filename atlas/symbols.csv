@@ -4,13 +4,13 @@ seg3_ROM_START,segsym,,000F19C0,000F1BD0,,,,named,"seg3's ROM start (= seg2_ROM_
 jam_ROM_START,segsym,,001106A0,001108B0,,,,named,LJAM archive's ROM start (= seg3_ROM_END)
 romfill_ROM_START,segsym,,00BDE740,00BDE950,,,,named,end of the LJAM archive (= jam_ROM_END)
 entrypoint,func,,80000400,80000400,,boot/entry,,named,"IPL3 entry: sets sp, clears main .bss, jumps to the boot function"
-D_80000460,rodata,,80000460,80000460,,lib/libc/src/libc,,auto,
-D_80000470,rodata,,80000470,80000470,,lib/libc/src/libc,,auto,
-D_80000478,rodata,,80000478,80000478,,lib/libc/src/libc,,auto,
-D_80000480,rodata,,80000480,80000480,,lib/libc/src/libc,,auto,
-D_80000488,rodata,,80000488,80000488,,lib/libc/src/libc,,auto,
-D_80000490,rodata,,80000490,80000490,,lib/libc/src/libc,,auto,
-D_80000498,rodata,,80000498,80000498,,lib/libc/src/libc,,auto,
+D_80000460,rodata,,80000460,80000460,0x10,lib/libc/src/libc,global,auto,
+D_80000470,rodata,,80000470,80000470,,lib/libc/src/libc,literal,auto,
+D_80000478,rodata,,80000478,80000478,,lib/libc/src/libc,literal,auto,
+D_80000480,rodata,,80000480,80000480,,lib/libc/src/libc,literal,auto,
+D_80000488,rodata,,80000488,80000488,,lib/libc/src/libc,literal,auto,
+D_80000490,rodata,,80000490,80000490,,lib/libc/src/libc,literal,auto,
+D_80000498,rodata,,80000498,80000498,,lib/libc/src/libc,literal,auto,
 D_800004A0,rodata,,800004A0,800004A0,,src/main/tu_7FE0,,auto,
 D_800004B0,rodata,,800004B0,800004B0,,src/main/tu_7FE0,,auto,
 D_800004CC,rodata,,800004CC,800004CC,,src/main/tu_7FE0,,auto,
@@ -486,13 +486,14 @@ _vt.12GolBinParser,rodata,,80004398,80004398,,src/main/tu_40D10,,tentative,
 D_80004448,rodata,,80004448,80004448,,pad/main_80004448,,auto,linker padding after tu_40D10's .rodata
 D_80004450,rodata,,80004450,80004450,,src/main/tu_41770,,auto,
 _vt.12Unk_80004458,rodata,,80004458,80004458,,src/main/tu_41770,,auto,
-D_80004490,rodata,,80004490,80004490,,src/main/tu_41CE0,,auto,
+D_80004490,rodata,,80004490,80004490,,src/main/tu_41CE0,static,auto,zero entry returned for an unknown code (static local of an inline helper)
 _vt.11InputDevice,rodata,,80004498,80004498,,src/main/tu_41CE0,,tentative,
-D_800045D0,rodata,,800045D0,800045D0,,src/main/tu_41CE0,,auto,
-D_800045D4,rodata,,800045D4,800045D4,,src/main/tu_41CE0,,auto,
-D_800045D8,rodata,,800045D8,800045D8,,src/main/tu_41CE0,,auto,
-D_800045DC,rodata,,800045DC,800045DC,,src/main/tu_41CE0,,auto,
+D_800045D0,rodata,,800045D0,800045D0,,src/main/tu_41CE0,literal,auto,float literal
+D_800045D4,rodata,,800045D4,800045D4,,src/main/tu_41CE0,literal,auto,float literal
+D_800045D8,rodata,,800045D8,800045D8,,src/main/tu_41CE0,literal,auto,float literal
+D_800045DC,rodata,,800045DC,800045DC,,src/main/tu_41CE0,literal,auto,float literal
 _vt.12InputManager,rodata,,800045E0,800045E0,,src/main/tu_42940,,tentative,
+D_80004628,rodata,,80004628,80004628,,pad/main_80004628,,auto,linker padding after tu_42940's .rodata
 _vt.12Unk_80004630,rodata,,80004630,80004630,,src/main/tu_42D90,,auto,
 D_80004660,rodata,,80004660,80004660,,src/main/tu_43650,,auto,
 D_80004664,rodata,,80004664,80004664,,src/main/tu_43650,,auto,
@@ -522,24 +523,26 @@ D_80004C68,rodata,,80004C68,80004C68,,src/main/tu_46B40,,auto,
 jtbl_80004C70,rodata,,80004C70,80004C70,,src/main/tu_46B40,,auto,
 _vt.13GolFileParser,rodata,,80004CA0,80004CA0,,src/main/tu_46B40,,tentative,
 D_80004D50,rodata,,80004D50,80004D50,,src/main/tu_46B40,static,auto,const table of the array token sequence (nextRepeatedToken)
-jtbl_80004D60,rodata,,80004D60,80004D60,,src/main/tu_477C0,,auto,
+jtbl_80004D60,rodata,,80004D60,80004D60,,src/main/tu_477C0,literal,auto,jump table of func_80046E40's request switch
 _vt.19N64ControllerSystem,rodata,,80004DC0,80004DC0,,src/main/tu_477C0,,tentative,
-D_80004E10,rodata,,80004E10,80004E10,,src/main/tu_48AD0,,auto,
-D_80004E14,rodata,,80004E14,80004E14,,src/main/tu_48AD0,,auto,
-D_80004E18,rodata,,80004E18,80004E18,,src/main/tu_48AD0,,auto,
-D_80004E1C,rodata,,80004E1C,80004E1C,,src/main/tu_48AD0,,auto,
-D_80004E20,rodata,,80004E20,80004E20,,src/main/tu_48AD0,,auto,
-D_80004E24,rodata,,80004E24,80004E24,,src/main/tu_48AD0,,auto,
-D_80004E28,rodata,,80004E28,80004E28,,src/main/tu_48AD0,,auto,
-D_80004E2C,rodata,,80004E2C,80004E2C,,src/main/tu_48AD0,,auto,
-D_80004E30,rodata,,80004E30,80004E30,,src/main/tu_48AD0,,auto,
-D_80004E34,rodata,,80004E34,80004E34,,src/main/tu_48AD0,,auto,
-D_80004E38,rodata,,80004E38,80004E38,,src/main/tu_48AD0,,auto,
-D_80004E3C,rodata,,80004E3C,80004E3C,,src/main/tu_48AD0,,auto,
+D_80004E08,rodata,,80004E08,80004E08,,pad/main_80004E08,,auto,linker padding after tu_477C0's .rodata
+D_80004E10,rodata,,80004E10,80004E10,,src/main/tu_48AD0,literal,auto,float literal
+D_80004E14,rodata,,80004E14,80004E14,,src/main/tu_48AD0,literal,auto,float literal
+D_80004E18,rodata,,80004E18,80004E18,,src/main/tu_48AD0,literal,auto,float literal
+D_80004E1C,rodata,,80004E1C,80004E1C,,src/main/tu_48AD0,literal,auto,float literal
+D_80004E20,rodata,,80004E20,80004E20,,src/main/tu_48AD0,literal,auto,float literal
+D_80004E24,rodata,,80004E24,80004E24,,src/main/tu_48AD0,literal,auto,float literal
+D_80004E28,rodata,,80004E28,80004E28,,src/main/tu_48AD0,literal,auto,float literal
+D_80004E2C,rodata,,80004E2C,80004E2C,,src/main/tu_48AD0,literal,auto,float literal
+D_80004E30,rodata,,80004E30,80004E30,,src/main/tu_48AD0,literal,auto,float literal
+D_80004E34,rodata,,80004E34,80004E34,,src/main/tu_48AD0,literal,auto,float literal
+D_80004E38,rodata,,80004E38,80004E38,,src/main/tu_48AD0,literal,auto,float literal
+D_80004E3C,rodata,,80004E3C,80004E3C,,src/main/tu_48AD0,literal,auto,float literal
 _vt.16ControllerDevice,rodata,,80004E40,80004E40,,src/main/tu_48AD0,,tentative,
-D_80004F78,rodata,,80004F78,80004F78,,src/main/tu_48AD0,,auto,
-D_80004F7C,rodata,,80004F7C,80004F7C,,src/main/tu_48AD0,,auto,
-D_80004F80,rodata,,80004F80,80004F80,,src/main/tu_48AD0,,auto,
+D_80004F78,rodata,,80004F78,80004F78,,src/main/tu_48AD0,literal,auto,float literal
+D_80004F7C,rodata,,80004F7C,80004F7C,,src/main/tu_48AD0,literal,auto,float literal
+D_80004F80,rodata,,80004F80,80004F80,,src/main/tu_48AD0,literal,auto,float literal
+D_80004F84,rodata,,80004F84,80004F84,,pad/main_80004F84,,auto,linker padding after tu_48AD0's .rodata
 _vt.7RomFile,rodata,,80004F90,80004F90,,src/main/tu_49630,,tentative,
 D_80005018,rodata,,80005018,80005018,,pad/main_80005018,,auto,linker padding after tu_49630's .rodata
 _vt.12Unk_80005020,rodata,,80005020,80005020,,src/main/tu_49A80,,auto,
@@ -2717,7 +2720,6 @@ func_80048298,func,,80048298,800482C8,,src/main/tu_48AD0,,auto,
 getAxisRaw__16ControllerDevicel,func,,800482A0,800482D0,,src/main/tu_48AD0,,tentative,
 pakCheck__16ControllerDevice,func,,800482B4,800482E4,,src/main/tu_48AD0,,tentative,
 func_8004836C,func,,8004836C,8004839C,,src/main/tu_48AD0,,auto,
-func_800483BC,func,,800483BC,800483EC,,src/main/tu_48AD0,,auto,
 func_800483C4,func,,800483C4,800483F4,,src/main/tu_48AD0,,auto,
 func_80048414,func,,80048414,80048444,,src/main/tu_48AD0,,auto,
 pakInit__16ControllerDevice,func,,80048464,80048494,,src/main/tu_48AD0,,tentative,
@@ -2725,7 +2727,6 @@ onRepeat__16ControllerDevicelf,func,,800484A8,800484D8,,src/main/tu_48AD0,,tenta
 onInput__16ControllerDevicelll,func,,800484E0,80048510,,src/main/tu_48AD0,,tentative,
 getAxisValue__16ControllerDevicel,func,,80048610,80048640,,src/main/tu_48AD0,,tentative,
 getButtonState__16ControllerDevicel,func,,80048648,80048678,,src/main/tu_48AD0,,tentative,
-func_80048694,func,,80048694,800486C4,,src/main/tu_48AD0,,auto,
 func_8004869C,func,,8004869C,800486CC,,src/main/tu_48AD0,,auto,
 func_80048758,func,,80048758,80048788,,src/main/tu_48AD0,,auto,
 disconnect__16ControllerDevice,func,,800487E4,80048814,,src/main/tu_48AD0,,tentative,
@@ -3324,9 +3325,9 @@ __udivdi3,func,,80063890,80063940,,lib/gcc/src/_udivdi3,global,lib,
 __umoddi3,func,,80063E20,80063ED0,,lib/gcc/src/_umoddi3,global,lib,
 __builtin_vec_new,func,,80064320,800643D0,,lib/gcc/src/_op_vnew,global,lib,
 __builtin_vec_delete,func,,80064340,800643F0,,lib/gcc/src/_op_vdel,global,lib,
-D_80064360,data,,80064360,80064410,,lib/libc/src/libc,,auto,
-D_800643D0,data,,800643D0,80064480,,lib/libc/src/libc,,auto,
-D_80064460,data,,80064460,80064510,,lib/libc/src/libc,,auto,
+D_80064360,data,,80064360,80064410,0x100,lib/libc/src/libc,global,auto,
+D_80064460,data,,80064460,80064510,,lib/libc/src/libc,global,auto,
+D_80064464,data,,80064464,80064514,,pad/main_80064464,,auto,linker padding after libc's .data
 D_80064470,data,,80064470,80064520,,src/main/tu_7660,,auto,
 D_80064474,data,,80064474,80064524,,src/main/tu_7660,,auto,
 D_80064478,data,,80064478,80064528,,src/main/tu_7660,,auto,
@@ -3442,6 +3443,7 @@ D_80076634,data,,80076634,800766E4,,pad/main_80076634,,auto,linker padding after
 D_80076640,data,,80076640,800766F0,,src/main/tu_46B40,,auto,
 D_80076644,data,,80076644,800766F4,,src/main/tu_46B40,,auto,
 D_800766A0,data,,800766A0,80076750,,src/main/tu_477C0,,auto,
+D_800766C0,data,,800766C0,80076770,,src/main/tu_477C0,,auto,reply message the controller thread sends
 D_800766E0,data,,800766E0,80076790,,src/main/tu_477C0,,auto,
 D_80076700,data,,80076700,800767B0,,src/main/tu_477C0,,auto,
 D_80076720,data,,80076720,800767D0,,src/main/tu_477C0,,auto,
@@ -3548,7 +3550,8 @@ osClockRate,data,,80078EC0,80078F70,0x8,lib/libultra/src/os/initialize,global,li
 osViClock,data,,80078EC8,80078F78,0x4,lib/libultra/src/os/initialize,global,lib,
 __osShutdown,data,,80078ECC,80078F7C,0x4,lib/libultra/src/os/initialize,global,lib,
 __OSGlobalIntMask,data,,80078ED0,80078F80,0x4,lib/libultra/src/os/initialize,global,lib,
-D_80078EE0,bss,,80078EE0,80078F90,,lib/libc/src/libc,global,auto,
+D_80078EE0,bss,,80078EE0,80078F90,0x4,lib/libc/src/libc,global,auto,
+D_80078EE4,bss,,80078EE4,80078F94,,pad/main_80078EE4,,auto,linker padding after libc's .bss
 D_80078EF0,bss,,80078EF0,80078FA0,,src/main/tu_7660,,auto,
 D_80079350,bss,,80079350,80079400,,src/main/tu_7660,,auto,
 D_80079360,bss,,80079360,80079410,,src/main/tu_7FE0,,auto,
