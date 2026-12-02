@@ -11,7 +11,6 @@ class Unk_800009F0;
 class Unk_80000680;
 class GolDirEntry;
 class GolFileSource;
-class Unk_8000C780;
 class Unk_8000C74C;
 class GolApp;
 class Unk_80000BF8;
@@ -30,8 +29,6 @@ class Unk_80003EC0;
 class Unk_80003BF8;
 class Unk_80003E38;
 class Unk_80000830;
-
-class Unk_8000C780; // func_80039420 (src/main/tu_39890.h) still returns this; it is an Unk_800025D0
 
 class Unk_8000C74C {
   public:

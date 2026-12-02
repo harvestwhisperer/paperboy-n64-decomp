@@ -4,16 +4,10 @@
 #include "types/n64_controller_system.h"
 #include "types/unk_800048D0.h"
 
-struct Unk_800051A0_Sub {
-    /* 0x0 */ u8 pad0[4];
-    /* 0x4 */ N64ControllerSystem* unk4;
-    /* 0x8 */ u8 pad8[2];
-    /* 0xA */ u16 companyCode;
-    /* 0xC */ s32 gameCode;
-};
+class Unk_800050C0;
 
 struct Unk_800051A0 : public Unk_800048D0 {
-    /* 0xC  */ Unk_800051A0_Sub* unkC;
+    /* 0xC  */ Unk_800050C0* unkC;
     /* 0x10 */ s32 port;
     /* 0x14 */ OSPfs pfs;
 
@@ -25,7 +19,7 @@ struct Unk_800051A0 : public Unk_800048D0 {
         return (char*)&this->pfs;
     }
 
-    Unk_800051A0_Sub* func_80049DA0() {
+    Unk_800050C0* func_80049DA0() {
         return this->unkC;
     }
 
@@ -33,7 +27,7 @@ struct Unk_800051A0 : public Unk_800048D0 {
     Unk_800051A0();
     virtual ~Unk_800051A0();
 
-    void func_80049CC4(Unk_800051A0_Sub* arg0, s32 mode, s32 hasInit) asm("func_80049CC4");
+    void func_80049CC4(Unk_800050C0* arg0, s32 mode, s32 hasInit) asm("func_80049CC4");
 
     virtual s32 vfunc2() asm("func_80049C24");
 

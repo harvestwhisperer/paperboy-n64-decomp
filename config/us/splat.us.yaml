@@ -738,6 +738,7 @@ segments:
       - [0x71784, databin, pad/main_80070B84]
       - [0x71790, .data, src/main/tu_29ED0]
       - [0x71794, databin, pad/main_80070B94]
+      - [0x717A0, .data, src/main/tu_2A500]
       - [0x737A0, data, src/main/tu_2A930]
       - [0x737B0, .data, src/main/tu_2C6A0]
       - [0x737B4, databin, pad/main_80072BB4]

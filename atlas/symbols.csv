@@ -3454,7 +3454,8 @@ D_80070B74,data,,80070B74,80070C24,,pad/main_80070B74,,auto,linker padding after
 D_80070B80,data,,80070B80,80070C30,,src/main/tu_29290,global,auto,load texture images when a table is set up (1; func_80028CE8 sets it)
 D_80070B84,data,,80070B84,80070C34,,pad/main_80070B84,,auto,linker padding after tu_29290's .data
 D_80070B90,data,,80070B90,80070C40,,src/main/tu_29ED0,global,auto,
-D_80070B94,data,,80070B94,80070C44,,pad/main_80070B94,,auto,0x200C zero bytes after tu_29ED0's .data: its padding and an unreferenced 0x2000-byte block (owner unknown)
+D_80070B94,data,,80070B94,80070C44,,pad/main_80070B94,,auto,linker padding after tu_29ED0's .data
+D_80070BA0,data,,80070BA0,80070C50,0x2000,src/main/tu_2A500,global,auto,u64[0x400] the scheduler thread stack (tu_2A500 passes its end)
 D_80072BA0,data,,80072BA0,80072C50,,src/main/tu_2A930,,auto,f32 0.015625: N64Camera::vfunc5 minimum window width
 D_80072BA4,data,,80072BA4,80072C54,,src/main/tu_2A930,,auto,f32 0.02083: N64Camera::vfunc5 minimum window height
 D_80072BB0,data,,80072BB0,80072C60,,src/main/tu_2C6A0,,auto,

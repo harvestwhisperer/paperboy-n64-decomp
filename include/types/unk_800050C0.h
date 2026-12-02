@@ -17,7 +17,7 @@ class Unk_800050C0_Base {
 };
 
 /* The Controller Pak manager (paperboy-n64's Boobook): one file system per controller port,
- * the plugged-in bitmask, the company and game codes. Unk_800051A0_Sub is a partial view. */
+ * the plugged-in bitmask, the company and game codes; each pak file system points back to it. */
 class Unk_800050C0 : public Unk_800050C0_Base {
   public:
     /* 0x000 */ /* vptr */

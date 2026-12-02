@@ -37,7 +37,7 @@ void Unk_800050C0::func_80049208(N64ControllerSystem* system, u32 companyCode, s
     this->gameCode = gameCode;
     this->func_800491E4();
     for (u32 i = 0; i < 4; i++) {
-        this->paks[i].func_80049CC4((Unk_800051A0_Sub*)this, i, this->plugged & (1 << i));
+        this->paks[i].func_80049CC4(this, i, this->plugged & (1 << i));
     }
 }
 

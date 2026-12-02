@@ -1,4 +1,5 @@
 #include "common.h"
+#include "types/unk_800050C0.h"
 #include "types/unk_800051A0.h"
 #include "src/main/tu_7FE0.h"
 
@@ -31,9 +32,9 @@ s32 Unk_800051A0::vfunc5(const char* name) {
         return 8;
     }
 
-    this->unkC->unk4->pfsFileState(&this->pfs, i, &entry);
-    Unk_800051A0_Sub* s = this->unkC;
-    N64ControllerSystem* unk4 = s->unk4;
+    this->unkC->system->pfsFileState(&this->pfs, i, &entry);
+    Unk_800050C0* s = this->unkC;
+    N64ControllerSystem* unk4 = s->system;
     OSPfs* pfs = &this->pfs;
     s32 status = unk4->pfsDeleteFile(pfs, entry.company_code, entry.game_code, (u8*)entry.game_name, (u8*)entry.ext_name);
     if (status == 5) {
@@ -105,8 +106,8 @@ s32 Unk_800051A0::vfunc6(FileInfo* arg1) {
         func_8000752C(arg1->name + len, extPtr, extLen);
     }
 
-    Unk_800051A0_Sub* s = this->unkC;
-    N64ControllerSystem* unk4 = s->unk4;
+    Unk_800050C0* s = this->unkC;
+    N64ControllerSystem* unk4 = s->system;
     OSPfs* pfs = &this->pfs;
     s32 status = unk4->pfsDeleteFile(pfs, (u16)arg1->companyCode, arg1->gameCode, (u8*)nameBuf, (u8*)extBuf);
     if (status == 5) {
@@ -142,7 +143,7 @@ s32 Unk_800051A0::vfunc6(FileInfo* arg1) {
     return this->state;
 }
 
-inline void Unk_800051A0::func_80049CC4(Unk_800051A0_Sub* arg0, s32 mode, s32 hasInit) {
+inline void Unk_800051A0::func_80049CC4(Unk_800050C0* arg0, s32 mode, s32 hasInit) {
     this->unkC = arg0;
     this->port = mode;
     if (hasInit) {
@@ -154,7 +155,7 @@ inline void Unk_800051A0::func_80049CC4(Unk_800051A0_Sub* arg0, s32 mode, s32 ha
 
 inline s32 Unk_800051A0::vfunc2() {
     s32 success = 0;
-    N64ControllerSystem* x = this->unkC->unk4;
+    N64ControllerSystem* x = this->unkC->system;
     N64ControllerSystem* y = x;
     if (x->isJoyport(this->port) != 0) {
         success = x->isAbsolute(this->port) != 0;
@@ -168,7 +169,7 @@ inline s32 Unk_800051A0::vfunc2() {
 }
 
 inline void Unk_800051A0::vfunc3() {
-    s32 status = this->unkC->unk4->pfsRepairId(&this->pfs);
+    s32 status = this->unkC->system->pfsRepairId(&this->pfs);
     this->func_80049B58(status);
     if (this->state == 0) {
         this->vfunc2();
@@ -214,9 +215,9 @@ inline s32 Unk_800051A0::vfunc4(const char* path) {
     char name[0x10];
     s32 header[2];
     func_80049980(path, name, ext);
-    Unk_800051A0_Sub* s = this->unkC;
+    Unk_800050C0* s = this->unkC;
     OSPfs* pfs = &this->pfs;
-    N64ControllerSystem* unk4 = s->unk4;
+    N64ControllerSystem* unk4 = s->system;
     u16 unkA = s->companyCode;
     u32 unkC;
     s32 status = unk4->pfsFindFile(pfs, unkA, (unkC = s->gameCode), (u8*)name, (u8*)ext, header);
@@ -292,7 +293,7 @@ inline void Unk_800051A0::func_80049980(const char* path, char* name, char* ext)
 inline s32 Unk_800051A0::vfunc7(s32* out1, s32* out2) {
     s32 outSecond;
     s32 outFirst;
-    s32 status = this->unkC->unk4->pfsNumFiles(&this->pfs, &outFirst, &outSecond);
+    s32 status = this->unkC->system->pfsNumFiles(&this->pfs, &outFirst, &outSecond);
     *out1 = outSecond;
     if (out2) {
         *out2 = outFirst;
@@ -329,7 +330,7 @@ inline s32 Unk_800051A0::vfunc7(s32* out1, s32* out2) {
 
 inline s32 Unk_800051A0::vfunc9(s32 arg1, FileInfo* info) {
     OSPfsState entry;
-    s32 status = this->unkC->unk4->pfsFileState(&this->pfs, arg1, &entry);
+    s32 status = this->unkC->system->pfsFileState(&this->pfs, arg1, &entry);
     if (status == 0) {
         info->fileSize = entry.file_size;
         info->companyCode = entry.company_code;
@@ -374,7 +375,7 @@ inline s32 Unk_800051A0::vfunc9(s32 arg1, FileInfo* info) {
 
 inline s32 Unk_800051A0::vfunc8(s32* out) {
     s32 outVal;
-    s32 status = this->unkC->unk4->pfsFreeBlocks(&this->pfs, &outVal);
+    s32 status = this->unkC->system->pfsFreeBlocks(&this->pfs, &outVal);
     if (status == 0) {
         *out = outVal;
     }

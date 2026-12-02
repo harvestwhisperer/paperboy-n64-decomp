@@ -11,6 +11,7 @@
 // through the global player D_80076D50 (tu_4D370).
 
 class Unk_8004C74C;
+class Unk_8003C700;
 class Unk_8004D7A0;
 class Unk_8004DB44;
 class Unk_8004DDA0;
@@ -62,24 +63,13 @@ class Unk_8004C158 {
 };
 SIZE_ASSERT(Unk_8004C158, 0x34);
 
-// The audio driver's listener (returned by Unk_80000830::vfunc9), as the player fills it.
-struct Unk_8004D350_Listener {
-    /* 0x00 */ Vec3f pos;
-    /* 0x0C */ u8 padC[0xC];
-    /* 0x18 */ Vec3f forward;
-    /* 0x24 */ Vec3f up;
-    /* 0x30 */ Vec3f right;
-    /* 0x3C */ u8 pad3C[0x8];
-    /* 0x44 */ s32 dirty;
-};
-
 // The sound player (singleton D_80076D50): eight voices (0x34-byte objects of tu_4C630), the
 // sound registry and the bank list.
 class Unk_8004D350 {
   public:
     /* 0x00 */ s32 active;
     /* 0x04 */ s32 unk4;
-    /* 0x08 */ Unk_8004D350_Listener* listener;
+    /* 0x08 */ Unk_8003C700* listener; // the audio driver's (Unk_80000830::vfunc9)
     /* 0x0C */ Unk_8004C74C* sets;
     /* 0x10 */ Unk_8004DDA0* sounds;
     /* 0x14 */ Unk_8004DB44* banks;

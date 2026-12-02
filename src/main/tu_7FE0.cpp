@@ -1,9 +1,9 @@
 #include "common.h"
 #include "src/main/tu_7FE0.h"
 
-void func_800073E0(u8* src, s8* dest, s32 len) {
-    u8* buf;
-    u8* end;
+void func_800073E0(const char* src, char* dest, s32 len) {
+    const char* buf;
+    const char* end;
     u8 c;
 
     for (buf = src, end = src + len; buf < end; buf++) {
@@ -42,8 +42,8 @@ void func_800073E0(u8* src, s8* dest, s32 len) {
     }
 }
 
-void func_8000752C(u8* src, s8* dest, s32 len) {
-    u8* end;
+void func_8000752C(const char* src, char* dest, s32 len) {
+    const char* end;
     u8 c;
 
     for (end = src + len; src < end; src++) {

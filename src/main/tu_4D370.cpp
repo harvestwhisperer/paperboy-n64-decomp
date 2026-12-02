@@ -18,7 +18,7 @@ void Unk_8004D350::func_8004C770() {  // differs: unverified draft
     u32 i;
 
     this->active = 0;
-    D_8006AB20->vfunc10((Unk_8003C700*)this->listener);
+    D_8006AB20->vfunc10(this->listener);
     for (i = 0; i < NUM_VOICES; i++) {
         if (this->voices[i].active != 0) {
             this->voices[i].func_8004BDF8();
@@ -107,7 +107,7 @@ void Unk_8004D350::func_8004CAA4() {  // differs: unverified draft (D_80128FD8 u
     Vec3f pos;
     Vec3f forward;
     Vec3f up;
-    Unk_8004D350_Listener* l;
+    Unk_8003C700* l;
 
     memset(&pos, 0, sizeof(pos));
     forward = D_800054D0;
@@ -118,15 +118,15 @@ void Unk_8004D350::func_8004CAA4() {  // differs: unverified draft (D_80128FD8 u
         e->vfunc17(&forward, &up);
     }
     this->listener->pos = pos;
-    this->listener->dirty = 1;
+    this->listener->unk44 = 1;
     l = this->listener;
-    l->forward = forward;
-    l->up = up;
-    l->right.x = l->up.y * l->forward.z - l->up.z * l->forward.y;
-    l->right.y = l->up.z * l->forward.x - l->up.x * l->forward.z;
-    l->right.z = l->up.x * l->forward.y - l->up.y * l->forward.x;
-    vec3_normalize(&l->right, &l->right);
-    l->dirty = 1;
+    l->unk18 = forward;
+    l->unk24 = up;
+    l->unk30.x = l->unk24.y * l->unk18.z - l->unk24.z * l->unk18.y;
+    l->unk30.y = l->unk24.z * l->unk18.x - l->unk24.x * l->unk18.z;
+    l->unk30.z = l->unk24.x * l->unk18.y - l->unk24.y * l->unk18.x;
+    vec3_normalize(&l->unk30, &l->unk30);
+    l->unk44 = 1;
 }
 #else
 INCLUDE_ASM("src/main/tu_4D370", func_8004CAA4);
@@ -297,8 +297,8 @@ void Unk_8004D350::func_8004D1C0() {  // differs: unverified now that vfunc11 ta
     Unk_80000830* driver = D_8006AB20;
 
     this->sets->func_8004C530();
-    this->listener = (Unk_8004D350_Listener*)driver->vfunc9();
-    driver->vfunc11((Unk_8003C700*)this->listener);
+    this->listener = driver->vfunc9();
+    driver->vfunc11(this->listener);
 }
 #else
 INCLUDE_ASM("src/main/tu_4D370", func_8004D1C0);

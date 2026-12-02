@@ -9,8 +9,8 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void func_800073E0(u8* src, s8* dest, s32 len);
-void func_8000752C(u8* src, s8* dest, s32 len);
+void func_800073E0(const char* src, char* dest, s32 len);
+void func_8000752C(const char* src, char* dest, s32 len);
 #ifdef __cplusplus
 }
 #endif
