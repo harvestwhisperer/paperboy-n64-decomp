@@ -1,13 +1,22 @@
 #include "common.h"
+#include "types/gdb_model_index_array_base.h"
 
-INCLUDE_ASM("src/main/tu_17880", func_80016C80);
+void GdbModelIndexArrayBase::func_80016C80() {
+    this->unk0 = 0;
+}
 
-INCLUDE_RODATA("src/main/tu_17880", _vt.22GdbModelIndexArrayBase);
+GdbModelIndexArrayBase::~GdbModelIndexArrayBase() {
+    this->func_80016C80();
+}
 
-INCLUDE_ASM("src/main/tu_17880", _._22GdbModelIndexArrayBase);
+GdbModelIndexArrayBase::GdbModelIndexArrayBase() {
+    this->unk0 = 0;
+}
 
-INCLUDE_ASM("src/main/tu_17880", __22GdbModelIndexArrayBase);
+u32 GdbModelIndexArrayBase::func_80016CF0() {
+    return this->unk0;
+}
 
-INCLUDE_ASM("src/main/tu_17880", func_80016CF0);
-
-INCLUDE_ASM("src/main/tu_17880", func_80016CFC);
+s32 GdbModelIndexArrayBase::func_80016CFC() {
+    return this->unk0 != 0;
+}
