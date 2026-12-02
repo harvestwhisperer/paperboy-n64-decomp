@@ -2,7 +2,8 @@
 """Library objects built from source: place their sections and symbols from the ROM, check the
 configs against them, and name the atlas from them.
 
-    tools/lib_syms.py check [-v VER|all]   each object's section addresses vs the config pieces
+    tools/lib_syms.py check [-v VER|all]   each object's .text vs the ROM, its section addresses vs
+                                            the config pieces
     tools/lib_syms.py apply [--dry-run]    atlas rows from every object's symbols (all versions)
 
 Objects: every `c` TU under lib/ whose source has no INCLUDE_ASM (built from source), compiled to
@@ -11,12 +12,15 @@ address, and every relocation resolves to an address in the ROM (the objects mat
 the relocated fields). A relocation against a section symbol gives that section's address; one
 against a defined symbol gives its section's address minus the symbol's offset; one against an
 undefined symbol gives the external's address. Relocations in .rodata/.data count once their
-section's address is known.
+section's address is known. A section nothing addresses (unused statics) lies in link order,
+at the previous object's section end rounded to 0x10, if it fits before the next one; the
+check compares the .rodata/.data bytes with the ROM (relocated words masked).
 
 `check` prints, per object, each section's address from the ROM and its config piece; a piece
 that starts elsewhere, or a section with bytes and no piece, is a problem.
 
-`apply` writes, for every symbol an object defines in .rodata/.data/.bss: the atlas row at its
+`apply` names the placeholder row at each of an object's functions, and writes, for every
+symbol an object defines in .rodata/.data/.bss: the atlas row at its
 address renamed to the symbol's name (journaled, status lib), or a new row; rows strictly inside
 the symbol deleted (the asm then refers to `sym + offset`); size, tu and scope (static/global)
 set. Compiler literals (`RDATA_SYM_<n>`, modern-asn64's names for cc1's `$LC` labels) keep their
@@ -47,6 +51,7 @@ import sect_split  # noqa: E402
 from ultralib import (R_MIPS_26, R_MIPS_32, R_MIPS_HI16, R_MIPS_LO16, ROMS, parse_elf,  # noqa: E402
                       sext16)
 
+CODE_LINE = re.compile(r"^\s*- \[0x([0-9A-Fa-f]+), (?:c|cpp|asm|hasm|textbin), ([^\]]+)\]")
 C_LINE = re.compile(r"^\s*- \[0x([0-9A-Fa-f]+), c, (lib/[\w/]+)\]")
 PIECE = re.compile(r"^\s*- \[0x([0-9A-Fa-f]+), \.?(rodata|data), (lib/[\w/]+)\]")
 BSS = re.compile(r"^\s*- \{ start: 0x[0-9A-Fa-f]+, type: \.?bss, vram: 0x([0-9A-Fa-f]+), name: (lib/[\w/]+) \}")
@@ -177,7 +182,33 @@ def layout(ver: str, tus: list[str]):
                 problems.append(f"{ver} {tu}: external {n} at " + " ".join(f"{a:08X}" for a in sorted(v)))
             exts[n] = min(v)
         out[tu] = (o, sect, exts)
+    # a section nothing addresses (unused statics): in link order, at the previous object's end
+    # rounded to 0x10, if it fits before the next placed section of that class
+    order = sorted(out, key=lambda t: out[t][1][".text"])
+    for s in DATA_SECTS:
+        for i, tu in enumerate(order):
+            o, sect, _ = out[tu]
+            if s in sect or not o.size(s):
+                continue
+            prev = next((t for t in reversed(order[:i]) if s in out[t][1]), None)
+            nxt = next((t for t in order[i + 1:] if s in out[t][1]), None)
+            if prev is None:
+                continue
+            start = (out[prev][1][s] + out[prev][0].size(s) + 15) & ~15
+            if nxt is None or start + o.size(s) <= out[nxt][1][s]:
+                sect[s] = start
     return out, cfg, problems
+
+
+def text_diffs(o, rom: bytes, at: int) -> list[int]:
+    """Offsets of the .text words that differ from the ROM at `at`, relocated fields masked."""
+    mask = {}
+    for off, typ, _ in o.rels.get(".text", ()):
+        mask[off] = {R_MIPS_26: 0xFC000000, R_MIPS_HI16: 0xFFFF0000, R_MIPS_LO16: 0xFFFF0000,
+                     R_MIPS_32: 0}.get(typ, 0xFFFFFFFF)
+    t = o.data.get(".text", b"")
+    return [off for off in range(0, len(t), 4)
+            if (word(t, off) ^ word(rom, at + off)) & mask.get(off, 0xFFFFFFFF)]
 
 
 def cmd_check(vers: list[str]) -> int:
@@ -188,7 +219,35 @@ def cmd_check(vers: list[str]) -> int:
         for p in problems:
             print(p)
         bad += len(problems)
+        rom = (ROOT / ROMS[ver]).read_bytes()
+        segs = sect_split.seg_layout(ver)
+        code = [(int(m[1], 16), m[2]) for ln in (ROOT / "config" / ver / f"splat.{ver}.yaml").read_text().splitlines()
+                if (m := CODE_LINE.match(ln))]
         for tu, (o, sect, _) in lay.items():
+            seg = max((s for s in segs if s[2] <= sect[".text"]), key=lambda s: s[2])
+            at = sect[".text"] - seg[2] + seg[1]
+            nxt = next((r for i, (r, t) in enumerate(code) if i and code[i - 1][1] == tu), None)
+            if nxt is not None and nxt != at + o.size(".text"):
+                bad += 1
+                print(f"{ver} {tu:34} .text   size 0x{o.size('.text'):<5X} ends at 0x{at + o.size('.text'):X}, the "
+                      f"next piece starts at 0x{nxt:X} (junk after the object: a textbin pad) PROBLEM")
+            diffs = text_diffs(o, rom, at)
+            for s in (".rodata", ".data"):
+                if s in sect and s in o.data:
+                    at = sect[s] - max((x for x in segs if x[2] <= sect[s]), key=lambda x: x[2])[2] \
+                        + max((x for x in segs if x[2] <= sect[s]), key=lambda x: x[2])[1]
+                    rel = {off for off, typ, _ in o.rels.get(s, ()) if typ == R_MIPS_32}
+                    d = [off for off in range(0, len(o.data[s]) & ~3, 4)
+                         if off not in rel and word(o.data[s], off) != word(rom, at + off)]
+                    if d:
+                        bad += 1
+                        print(f"{ver} {tu:34} {s:7} {len(d)} word(s) differ from the ROM (first +0x{d[0]:X}) PROBLEM")
+            if diffs:
+                bad += 1
+                funcs = sorted((s.value, s.name) for s in o.syms if s.sect == ".text" and s.kind == "FUNC")
+                where = sorted({next((n for v, n in reversed(funcs) if v <= d), "?") for d in diffs})
+                print(f"{ver} {tu:34} .text   size 0x{o.size('.text'):<5X} {len(diffs)} word(s) differ: "
+                      + " ".join(where) + " PROBLEM")
             for s in DATA_SECTS:
                 size = o.size(s)
                 got, want = sect.get(s), cfg.get((tu, s))
@@ -276,6 +335,12 @@ def cmd_apply(dry: bool) -> int:
                             notes.append(f"{tu}: {x['name']} lies inside {name}; kept")
                         else:
                             drops_ids.add(id(x))
+        # functions: the placeholder row at each function symbol takes its name
+        for s in o.syms:
+            if s.sect == ".text" and s.kind == "FUNC" and s.name not in by_name:
+                r = row_at("func", ref, sect[".text"] + s.value)
+                if r is not None and r["status"] == "auto" and (r["name"], s.name) not in renames:
+                    renames.append((r["name"], s.name))
         # the object's sections: rows inside get its TU; a start without a row gets one
         for s in DATA_SECTS:
             if s not in sect or not o.size(s):

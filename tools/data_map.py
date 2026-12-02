@@ -63,10 +63,11 @@ def seg_of(path: Path) -> str:
 
 
 class Label:
-    __slots__ = ("name", "seg", "vram", "kind", "end", "cells")
+    __slots__ = ("name", "seg", "vram", "kind", "end", "cells", "piece")
 
-    def __init__(self, name, seg, vram, kind):
+    def __init__(self, name, seg, vram, kind, piece=""):
         self.name, self.seg, self.vram, self.kind = name, seg, vram, kind
+        self.piece = piece  # the TU whose section dump holds it
         self.end = None
         self.cells: list = []  # per directive: None (literal) or target (seg, address) of a .word ref
 
@@ -81,6 +82,12 @@ class Version:
         elf = ROOT / "build" / ver / f"paperboy.{ver}.elf"
         if not elf.exists():
             sys.exit(f"{elf.relative_to(ROOT)} missing; run `make VERSION={ver}`")
+        # symbol addresses come from the ELF: only a build that matches the ROM gives true ones
+        rom = elf.with_suffix(".z64")
+        base = ROOT / {"us": "baserom.z64", "pal": "baserom.pal.z64"}[ver]
+        if not rom.exists() or rom.stat().st_mtime < elf.stat().st_mtime or rom.read_bytes() != base.read_bytes():
+            sys.exit(f"{rom.relative_to(ROOT)} does not match {base.name}: its symbol addresses would be "
+                     f"wrong; fix the build (`make VERSION={ver}`) first")
         self.sym: dict[str, int] = {}
         self.sym_type: dict[str, str] = {}
         for ln in subprocess.run(["mips-linux-gnu-nm", str(elf)], capture_output=True, text=True,
@@ -127,12 +134,13 @@ class Version:
 
     def _parse_data(self, kind: str, path: Path) -> None:
         seg = seg_of(path)
+        piece = str(path.relative_to(ROOT / "asm" / self.ver / "data")).removesuffix(f".{kind}.s")
         cur = None
         last = None
         for ln in path.read_text(errors="replace").splitlines():
             m = DLABEL.match(ln)
             if m:
-                cur = Label(m[1], seg, None, kind)
+                cur = Label(m[1], seg, None, kind, piece)
                 self.labels.append(cur)
                 continue
             m = DLINE.search(ln)
@@ -421,6 +429,15 @@ def placeholder(lab: Label, ver: str) -> str:
     return f"{prefix}_{ver}_{lab.vram:08X}" if ver != "us" else f"{prefix}_{lab.vram:08X}"
 
 
+def from_objects(lab: Label) -> bool:
+    """A label of a library object built from source (its rows come from the object,
+    tools/lib_syms.py) or of a pad: splat's dump labels there are not symbols."""
+    if lab.piece.startswith("pad/"):
+        return True
+    src = ROOT / f"{lab.piece}.c"
+    return lab.piece.startswith("lib/") and src.exists() and "INCLUDE_ASM(" not in src.read_text()
+
+
 def apply(ref: Version, others: dict[str, tuple[Version, dict]]) -> None:
     rows = atlas.read_csv(atlas.SYMBOLS, atlas.SYM_FIELDS)
     by_addr = {(v, r["seg"], int(r[v], 16)): r for r in rows for v in atlas.VERSIONS if r[v]}
@@ -438,10 +455,13 @@ def apply(ref: Version, others: dict[str, tuple[Version, dict]]) -> None:
 
     paired = {r for _, pairs in others.values() for r in pairs}
     for lab in ref.labels:
-        if (ref.ver, lab.seg, lab.vram) not in by_addr and (lab.key in paired or lab.key in ref.referenced):
+        if (ref.ver, lab.seg, lab.vram) not in by_addr and (lab.key in paired or lab.key in ref.referenced) \
+                and not from_objects(lab):
             new_row(lab, ref.ver)
     for ver, (oth, pairs) in others.items():
         for r, o in sorted(pairs.items()):
+            if (ref.ver, *r) not in by_addr and from_objects(ref.by_key[r]):
+                continue
             row = by_addr[(ref.ver, *r)]
             have = by_addr.get((ver, *o))
             if have is not None and have is not row:
@@ -455,7 +475,7 @@ def apply(ref: Version, others: dict[str, tuple[Version, dict]]) -> None:
                 by_addr[(ver, *o)] = row
                 filled += 1
         for lab in oth.labels:
-            if (ver, lab.seg, lab.vram) not in by_addr and lab.key in oth.referenced:
+            if (ver, lab.seg, lab.vram) not in by_addr and lab.key in oth.referenced and not from_objects(lab):
                 new_row(lab, ver)
     atlas.write_csv(atlas.SYMBOLS, atlas.SYM_FIELDS, sorted(rows, key=atlas.sort_key))
     print(f"atlas: {added} row(s) added, {filled} address(es) filled, {conflicts} conflict(s)")

@@ -17,4 +17,19 @@ the reference source matches the ROM exactly except:
 - `n_env`: all five functions match, but `_pullSubFrame` lies between `n_alEnvmixerPull` and
   `n_alEnvmixerParam`.
 
-So the game's copy is a slightly different revision of the same source. Not vendored yet (phase 6).
+So the game's copy is a slightly different revision of the same source. The source is
+proprietary, so `src/` is not in this repository: `tools/setup/setup_libmus.py` downloads it and
+makes the three changes that reproduce the game's:
+
+- `n_env.c`: `_pullSubFrame` defined before `n_alEnvmixerParam`;
+- `n_synsetfxtype.c`: `n_alReverbSetType` is `__inline__`, so `n_alSynSetFXtype` carries its body
+  and GCC emits the out-of-line copy after it, at the end of the file;
+- `n_synthesizer.c`: `_n_freePVoice` before `_n_collectPVoices`, and `_n_timeToSamplesNoRound`
+  `__inline__` (inlined into `_n_timeToSamples`, emitted last; `_n_timeToSamples` was the
+  "absent" function).
+
+Built with `-Ilib/n_audio/src -Iultralib/include/PR -Iultralib/include/compiler/gcc -DN_MICRO`,
+all 29 objects match the ROM in every section (`tools/lib_syms.py check`). `n_reverb`'s 0xC bytes of
+`.data` are `_n_loadOutputBuffer`'s unused statics (`val`, `lastval`, `blob`); nothing addresses
+them, so they are placed in link order. `n_synsetfxtype` is followed by 8 junk bytes in `.text`
+(`pad/main_8000BD48`).

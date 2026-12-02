@@ -91,8 +91,9 @@ function can start.
 Every junk pad in `.text` is an object boundary (inside an object, functions are contiguous), so
 `tools/tu_split.py` first cut game code at every pad: 258 TUs. An object that ends exactly on a
 0x10 boundary leaves no pad, so a review pass looked for the rest (`research/tu/review/`:
-`batch_*.md`, then `candidates.md`): 62 more cuts, 320 game TUs (main 122, seg2 163, seg3 35;
-category `game`, all `split`), the same in `us` and `pal`, named `src/<seg>/tu_<us .text rom>` (the
+`batch_*.md`, then `candidates.md`): 62 more cuts, 320 game TUs; phase 6 found one more
+(`research/tu/phase6_cuts.spec`: a base class's vtable and junk in `.rodata`): 321 game TUs
+(main 123, seg2 163, seg3 35; category `game`, all `split`), the same in `us` and `pal`, named `src/<seg>/tu_<us .text rom>` (the
 original file names are unknown; the segment folders are navigation only). Five possible cuts
 that only semantics support are not made; the TUs' notes keep them.
 

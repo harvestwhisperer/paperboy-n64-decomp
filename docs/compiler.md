@@ -79,8 +79,8 @@ agrees).
 | Library | Version | How it is checked | Flags |
 |---|---|---|---|
 | libultra | 2.0J `libgultra_rom` (ultralib submodule) | `tools/ultralib.py scan`: 130 members (`pal` 132) in one run, relocations masked | archive build |
-| libmus | 3.14 minus three dated changes, with `SUPPORT_NAUDIO` | `tools/lib_locate.py`: 135/135 functions exact | `-O2 -G0`, `-Iultralib/include/PR -DSUPPORT_NAUDIO` |
-| n_audio | the `n_gaudio_sc` source, a slightly different revision | 50 of 52 functions exact, three objects changed | `-O2 -G0 -DN_MICRO` |
+| libmus | 3.14 minus three dated changes, with `SUPPORT_NAUDIO` | `tools/lib_syms.py check`: 7/7 objects exact | `-O2 -G0`, `-Iultralib/include/PR -DSUPPORT_NAUDIO` |
+| n_audio | the `n_gaudio_sc` source plus three edits (`tools/setup/setup_libmus.py`) | `tools/lib_syms.py check`: 29/29 objects exact | `-O2 -G0 -DN_MICRO` |
 | libgcc | GCC 2.8.1 `libgcc2.c` (`L_divdi3`, `L_udivdi3`, `L_umoddi3`, `L_op_vnew`, `L_op_vdel`) | exact | `-O2 -G0` |
 | libc | the developer's MSVC-style CRT (no source) | 12 drafts exact | `-O2 -G0` |
 | RSP | `rspboot`, F3DEX2.NoN fifo 2.08, `n_aspMain` | bytes / version string / code references | — |

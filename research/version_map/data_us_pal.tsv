@@ -44,16 +44,19 @@ main	800008D0	800008D0	rodata	+0x0	code:2
 main	800008D8	800008D8	rodata	+0x0	code:2	
 main	800008E0	800008E0	rodata	+0x0	code:2	
 main	800008E4	800008E4	rodata	+0x0	code:2	
+main	800008E8		data			
 main	800008F0	800008F0	rodata	+0x0	code:2	
 main	80000938	80000938	rodata	+0x0	code:2	
 main	80000940	80000940	rodata	+0x0	code:2	
 main	80000948	80000948	rodata	+0x0	code:2	
 main	80000950	80000950	rodata	+0x0	code:2	
+main	80000958		data			
 main	80000960	80000960	rodata	+0x0	code:2	
 main	80000968	80000968	rodata	+0x0	code:2	
 main	8000096C	8000096C	rodata	+0x0	code:2	
 main	80000970	80000970	rodata	+0x0	code:2	
 main	80000974	80000974	rodata	+0x0	code:2	
+main	80000978		data			
 main	80000980	80000980	rodata	+0x0	code:2	
 main	800009A0	800009A0	rodata	+0x0	code:2	
 main	800009A8	800009A8	rodata	+0x0	code:2	
@@ -61,10 +64,12 @@ main	800009B0	800009B0	rodata	+0x0	code:2
 main	800009B8	800009B8	rodata	+0x0	code:2	
 main	800009BC	800009BC	rodata	+0x0	code:2	
 main	800009C0	800009C0	rodata	+0x0	code:2	
+main	800009C8		data			
 main	800009D0	800009D0	rodata	+0x0	code:2	
 main	800009D8	800009D8	rodata	+0x0	code:2	
 main	800009E0	800009E0	rodata	+0x0	code:2	
 main	800009E8	800009E8	rodata	+0x0	code:2	
+main	800009F0	800009F0	rodata	+0x0	position:1	
 main	80000A60	80000A60	rodata	+0x0	code:4	
 main	80000AE0	80000AE0	rodata	+0x0	code:2	
 main	80000B70	80000B70	rodata	+0x0	code:2	
@@ -610,6 +615,7 @@ main	80005660	80005660	rodata	+0x0	code:2
 main	80005668	80005668	rodata	+0x0	code:2	
 main	80005670	80005670	rodata	+0x0	code:2	
 main	80005678	80005678	rodata	+0x0	code:2	
+main	8000567C		data			
 main	80005680	80005680	rodata	+0x0	code:6	
 main	80005780	80005780	rodata	+0x0	code:6	
 main	80005880	80005880	rodata	+0x0	code:6	
@@ -721,8 +727,13 @@ main	8006AC48	8006ACF8	data	+0xb0	code:2
 main	8006AC70	8006AD20	data	+0xb0	code:2	
 main	8006AC98	8006AD48	data	+0xb0	code:2	
 main	8006ACC0	8006AD70	data	+0xb0	code:4	
+main	8006ADC0	8006AE70	data	+0xb0	position:1	
+main	8006ADC4	8006AE74	data	+0xb0	position:1	
+main	8006ADC8	8006AE78	data	+0xb0	position:1	
+main	8006ADCC	8006AE7C	data	+0xb0	position:1	
 main	8006ADD0	8006AE80	data	+0xb0	code:10	
 main	8006ADD4	8006AE84	data	+0xb0	code:111	
+main	8006ADD8	8006AE88	data	+0xb0	position:1	
 main	8006ADE0	8006AE90	data	+0xb0	code:34	
 main	8006B5E0	8006B690	data	+0xb0	code:62	
 main	8006C5F0	8006C6A0	data	+0xb0	code:16	
@@ -833,6 +844,7 @@ main	80076D80	80076E30	data	+0xb0	code:8
 main	80076D90	80076E40	data	+0xb0	code:2	
 main	800771B0	80077260	data	+0xb0	code:4	
 main	80077460	80077510	data	+0xb0	code:4	
+main	80077514	800775C4	data	+0xb0	position:1	
 main	80077520	800775D0	data	+0xb0	data:1	
 main	80077580	80077630	data	+0xb0	position:1	
 main	80077588	80077638	data	+0xb0	code:2	
@@ -845,7 +857,9 @@ main	80077714	800777C4	data	+0xb0	code:8
 main	80077730	800777E0	data	+0xb0	data:1	
 main	8007773C	800777EC	data	+0xb0	code:6	
 main	80077740	800777F0	data	+0xb0	code:3	
+main	80077744	800777F4	data	+0xb0	position:1	
 main	80077750	80077800	data	+0xb0	code:7	
+main	80077754	80077804	data	+0xb0	position:1	
 main	80077760	80077810	data	+0xb0	code:8	
 main	80077764	80077814	data	+0xb0	code:2	
 main	80077768	80077818	data	+0xb0	code:4	
@@ -978,7 +992,9 @@ main	800AE8E8	800AE998	bss	+0xb0	code:8
 main	800AE8EC	800AE99C	bss	+0xb0	code:6	
 main	800AE8F0	800AE9A0	bss	+0xb0	code:6	
 main	800AE8F4	800AE9A4	bss	+0xb0	code:4	
+main	800AE8F8	800AE9A8	bss	+0xb0	position:1	
 main	800AE900	800AE9B0	bss	+0xb0	code:12	
+main	800AE928	800AE9D8	bss	+0xb0	position:1	
 main	800AE930	800AE9E0	bss	+0xb0	code:12	
 main	800AE934	800AE9E4	bss	+0xb0	code:8	
 main	800AE938	800AE9E8	bss	+0xb0	code:6	
@@ -986,15 +1002,18 @@ main	800AE93C	800AE9EC	bss	+0xb0	code:4
 main	800AE940	800AE9F0	bss	+0xb0	code:4	
 main	800AE944	800AE9F4	bss	+0xb0	code:6	
 main	800AE948	800AE9F8	bss	+0xb0	code:9	
+main	800AE94C	800AE9FC	bss	+0xb0	position:1	
 main	800AE950	800AEA00	bss	+0xb0	code:6	
 main	800AE968	800AEA18	bss	+0xb0	code:4	
 main	800AE96C	800AEA1C	bss	+0xb0	code:4	
 main	800AE970	800AEA20	bss	+0xb0	code:6	
 main	800AE974	800AEA24	bss	+0xb0	code:10	
+main	800AE978	800AEA28	bss	+0xb0	position:1	
 main	800AE980	800AEA30	bss	+0xb0	code:2	
 main	800AEB30	800AEBE0	bss	+0xb0	code:2	
 main	800AEB34	800AEBE4	bss	+0xb0	code:5	
 main	800AEB38	800AEBE8	bss	+0xb0	code:6	
+main	800AEB3C	800AEBEC	bss	+0xb0	position:1	
 main	800AEB40	800AEBF0	bss	+0xb0	code:2	
 main	800AEB90	800AEC40	bss	+0xb0	code:6	
 main	800AEB94	800AEC44	bss	+0xb0	code:4	
@@ -3578,8 +3597,13 @@ main	80148330	80148540	data	+0x210	code:16
 main	80148340	80148550	data	+0x210	code:6	
 main	80148350	80148560	data	+0x210	code:6	
 main	80148360	80148570	data	+0x210	code:6	
+main		800008E8	data		only-pal	
+main		80000958	data		only-pal	
+main		80000978	data		only-pal	
+main		800009C8	data		only-pal	
 main		80003018	rodata		only-pal	
 main		800052DC	rodata		only-pal	
+main		8000567C	data		only-pal	
 main		800B1BFC	rodata		only-pal	
 main		800B6890	rodata		only-pal	
 main		800B6898	rodata		only-pal	

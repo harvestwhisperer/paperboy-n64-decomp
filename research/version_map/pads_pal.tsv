@@ -1,9 +1,6 @@
 seg	vram	rom	size	end	after
-main	8000BD58	C958	0x8	8000BD60	
 main	800491A0	49DA0	0x0	800491A0	merged func_pal_800491A0 into func_80049150
 main	800491A0	49DA0	0x0	800491A0	split func_80049150 at a data pointer
-main	800546E0	552E0	0x0	800546E0	merged func_pal_800546E0 into __OsSchedWaitFrame
-main	800546E0	552E0	0x0	800546E0	split __OsSchedWaitFrame at a data pointer
 main	80054FCC	55BCC	0x0	80054FCC	split __osRestoreInt after a return
 main	80054FCC	55BCC	0x4	80054FD0	
 main	8005528C	55E8C	0x0	8005528C	split __osEPiRawStartDma after a return

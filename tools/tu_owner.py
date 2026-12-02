@@ -15,7 +15,8 @@ Score: per label, the number of distinct addresses in it that the
 assigned TU references (a struct or array used field by field counts once per field, whether or
 not the atlas splits it into labels), plus, for a table of function pointers (a vtable), the
 number of the TU's functions it holds that no other table holds (inherited methods point to the
-base class): a vtable is emitted with its class's methods, while
+base class), or of all its functions when every one is the same TU's (a base class's own table,
+whose methods the derived tables inherit): a vtable is emitted with its class's methods, while
 constructors elsewhere only refer to it; a TU change at a label that is not 16-aligned costs 0.5
 (objects start 16-aligned; a reference outweighs it). Per label:
   ref        assigned TU references it (rodata: the only TU that does)
@@ -50,6 +51,7 @@ import atlas  # noqa: E402
 import data_map  # noqa: E402
 import sect_junk  # noqa: E402
 
+FORCE = 10 ** 6  # score that pins a label to its fixed owner (a library object's label)
 SEGMENT = re.compile(r"- name: (\w+)\n\s+type: code\n\s+start: 0x[0-9A-Fa-f]+\n\s+vram: (0x[0-9A-Fa-f]+)")
 CODE = re.compile(r"^\s*- \[0x([0-9A-Fa-f]+), (\w+), ([^\]]+)\]", re.M)
 
@@ -80,15 +82,15 @@ def tu_segments(ver: str) -> dict[str, str]:
 
 
 def assign(labels, users, order, junk=frozenset()):
-    """Monotone TU assignment maximizing agreement with references. users[i]: TU -> distinct
-    addresses referenced in label i. A change of TU at a label that starts right after linker
+    """Monotone TU assignment maximizing agreement with references. users[i]: TU -> score of
+    label i for that TU (distinct addresses referenced, vtable slots; FORCE for a fixed owner). A change of TU at a label that starts right after linker
     junk (`junk`: addresses) earns a bonus smaller than one reference."""
     n, m = len(labels), len(order)
     NEG = -10 ** 9
     best = [[NEG] * m for _ in range(n)]
     back = [[0] * m for _ in range(n)]
     for j in range(m):
-        best[0][j] = len(users[0].get(order[j], ()))
+        best[0][j] = users[0].get(order[j], 0)
     for i in range(1, n):
         aligned = labels[i].vram % 16 == 0
         # an object starts 16-aligned: a new TU needs a boundary after the previous label's start
@@ -101,7 +103,7 @@ def assign(labels, users, order, junk=frozenset()):
                 best[i][j], back[i][j] = stay, j
             else:
                 best[i][j], back[i][j] = move, run_j
-            best[i][j] += len(users[i].get(order[j], ()))
+            best[i][j] += users[i].get(order[j], 0)
             if best[i - 1][j] > run_v:
                 run_v, run_j = best[i - 1][j], j
     j = max(range(m), key=lambda k: best[n - 1][k])
@@ -129,6 +131,8 @@ def main() -> int:
     segs = segments("us")
     V = data_map.Version("us")
     junk = {int(d["boundary"], 16) for d in sect_junk.read()}
+    fixed = {(r["kind"], int(r["us"], 16)): r["tu"] for r in rows
+             if r["us"] and r["kind"] in ("rodata", "data", "bss") and r["tu"].startswith(("lib/", "pad/"))}
 
     result = {}
     scope: dict[int, str] = {}
@@ -151,15 +155,20 @@ def main() -> int:
             slots = collections.defaultdict(lambda: collections.defaultdict(set))
             for l in V.labels:
                 if l.kind == kind:
-                    for c in l.cells:
-                        if c and c[1] in tu_of and n_tables[c[1]] == 1:
-                            slots[l.vram][tu_of[c[1]]].add(c[1])
+                    held = {c[1] for c in l.cells if c and c[1] in tu_of}
+                    if len({tu_of[f] for f in held}) == 1 and len(held) > 1:
+                        own = held  # every slot is one TU's: a base class's own table
+                    else:
+                        own = {f for f in held if n_tables[f] == 1}
+                    for f in own:
+                        slots[l.vram][tu_of[f]].add(f)
             lines += [[f"{l.vram:08X}", l.name, kind, rsp_owned[l.vram], "rsp",  # owner: microcode layout
                        " ".join(sorted(users.get(l.vram, {})))]
                       for l in V.labels if l.kind == kind and l.vram in rsp_owned]
             for seg, _ in segs:
+                # pads (linker padding after a library object) lie between objects: not assigned
                 labs = [l for l in V.labels if l.kind == kind and l.vram not in rsp_owned
-                        and seg_of(segs, l.vram) == seg]
+                        and seg_of(segs, l.vram) == seg and not fixed.get((kind, l.vram), "").startswith("pad/")]
                 if not labs:
                     continue
                 kind_order = [t for t in order if tseg.get(t) == seg]
@@ -168,8 +177,11 @@ def main() -> int:
                     rest = [t for t in kind_order if t not in gcc]
                     at = next((i for i, t in enumerate(rest) if t.startswith("lib/libultra/")), len(rest))
                     kind_order = rest[:at] + gcc + rest[at:]
-                weights = [{t: users.get(l.vram, {}).get(t, set()) | slots.get(l.vram, {}).get(t, set())
+                weights = [{t: len(users.get(l.vram, {}).get(t, set()) | slots.get(l.vram, {}).get(t, set()))
                             for t in {*users.get(l.vram, {}), *slots.get(l.vram, {})}} for l in labs]
+                for i, l in enumerate(labs):  # a library label's owner is fixed (its object): force it
+                    if (t := fixed.get((kind, l.vram), "")).startswith("lib/"):
+                        weights[i] = {t: FORCE}
                 own = assign(labs, weights, kind_order, junk)
                 us = [set(users.get(l.vram, {})) for l in labs]
                 sl = [set(slots.get(l.vram, {})) for l in labs]

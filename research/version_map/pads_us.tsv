@@ -1,5 +1,4 @@
 seg	vram	rom	size	end	after
-main	8000BD48	C948	0x8	8000BD50	
 main	80054F8C	55B8C	0x0	80054F8C	split __osRestoreInt after a return
 main	80054F8C	55B8C	0x4	80054F90	
 main	8005524C	55E4C	0x0	8005524C	split __osEPiRawStartDma after a return

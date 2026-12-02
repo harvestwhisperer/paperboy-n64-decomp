@@ -92,6 +92,9 @@ $(LD_SCRIPT):
 # per-library flags (lib/<lib>/README.md)
 # libmus 3.14 (three dated changes reverted), built for the n_audio synthesizer; <libaudio.h> from PR/
 $(BUILD_DIR)/lib/libmus/src/%.o: C_CPPFLAGS += -Ilib/libmus/src -Iultralib/include/PR -DSUPPORT_NAUDIO
+# n_audio: the n_gaudio_sc source (its makefile says -O3; -O2 is what matches)
+$(BUILD_DIR)/lib/n_audio/src/%.o: C_CPPFLAGS += -Ilib/n_audio/src -Iultralib/include/PR \
+                                               -Iultralib/include/compiler/gcc -DN_MICRO
 
 $(BUILD_DIR)/%.o: %.c $$(wildcard $(ASM_DIR)/nonmatchings/$$*/*.s)
 	@mkdir -p $(dir $@)

@@ -157,4 +157,14 @@ Open from phase 5:
   (64 rows, status `lib`); the linker's padding after each section is a `pad/` piece
   (`rodatabin`/`databin`/`bss`, 7 TUs); `tu_owner.py` keeps `lib/` and `pad/` owners
 - [x] `const_syms.ld` is linked; a `const` row may alias a label (`sinf`, `rspbootTextEnd`)
-- [ ] n_audio from source; libultra from the archive; `make progress`
+- [x] n_audio from the reference source plus three changes (`tools/setup/setup_libmus.py`:
+  two functions reordered, two made `__inline__`), all 29 objects exact in every section;
+  `lib_syms check` also compares `.text` and the `.rodata`/`.data` bytes, places unaddressed
+  sections in link order and reports junk after an object's `.text` (one pad, `pad/main_8000BD48`)
+- [x] `tu_D260` cut at `func_8000C6C0` (`research/tu/phase6_cuts.spec`): its 12 stub methods
+  have their own vtable `D_800009F0` (after `n_synthesizer`'s `.rodata`, which the asm piece had
+  swallowed) and junk after it; `tu_owner.py`: a table whose slots are all one TU's (a base
+  class's own vtable) goes with that TU, and library labels are pinned in the assignment
+- [x] `data_map.py` refuses an ELF whose ROM doesn't match (its symbol addresses would be wrong)
+  and leaves labels inside library objects built from source and pads to `lib_syms.py`
+- [ ] libultra from the archive; `make progress`

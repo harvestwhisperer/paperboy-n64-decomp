@@ -11,6 +11,7 @@ before the first referenced label are the object's unreferenced data or padding)
 
 Subsegment types: `.rodata`/`.data`/`.bss` for a TU that is C or hand-written (`c`, `cpp`, `hasm`:
 its object carries every section; a `.data`/`.bss` line already in the config is kept for a C TU,
+and a C TU with no `INCLUDE_ASM` left (a library built from source) gets `.data`/`.bss` lines,
 `rodata` is always `.rodata` there because splat migrates it into the functions' asm);
 `databin` for a `textbin` TU (RSP microcode); otherwise `rodata`, `data` and `bss` (generated
 asm). Every existing rodata/data/bss line of a code segment is replaced, so the tool can be re-run
@@ -124,6 +125,9 @@ def main() -> int:
         cfg = ROOT / "config" / ver / f"splat.{ver}.yaml"
         lines = cfg.read_text().splitlines()
         types = {m[2]: m[1] for l in lines if (m := CODE.match(l))}
+        # a C TU with no INCLUDE_ASM left (a library built from source) carries all its sections
+        complete = {tu for tu, t in types.items() if t in ("c", "cpp") and (src := ROOT / f"{tu}.{t}").exists()
+                    and "INCLUDE_ASM(" not in src.read_text()}
         layout = layouts[ver]
         pending = []  # (first index, last index, new lines)
         counts = {}
@@ -152,7 +156,7 @@ def main() -> int:
                         sys.exit(f"{ver} {seg} bss: first run at 0x{rs[0][0]:08X}, config at 0x{m0[4]}")
                     for start, tu, _ in rs:
                         t = types.get(tu)
-                        typ = ".bss" if t == "hasm" or (t in ("c", "cpp") and tu in dotted) else "bss"
+                        typ = ".bss" if t == "hasm" or (t in ("c", "cpp") and (tu in dotted or tu in complete)) else "bss"
                         # a pad (alignment after a library object built from source) stays a `bss` piece
                         out.append(f"{indent}- {{ start: 0x{rom}, type: {typ}, vram: 0x{start:08X}, name: {tu} }}")
                 else:
@@ -165,7 +169,7 @@ def main() -> int:
                         t = types.get(tu)
                         if t == "textbin" or tu.startswith("pad/"):
                             typ = kind + "bin"  # RSP microcode data, or a pad's junk bytes: binaries
-                        elif t == "hasm" or (t in ("c", "cpp") and (kind == "rodata" or tu in dotted)):
+                        elif t == "hasm" or (t in ("c", "cpp") and (kind == "rodata" or tu in dotted or tu in complete)):
                             typ = "." + kind
                         else:
                             typ = kind

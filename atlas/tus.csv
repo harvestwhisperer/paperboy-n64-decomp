@@ -46,7 +46,8 @@ pad/main_8000BC1C,pad,C81C-C820,C82C-C830,split,linker padding: junk bytes
 lib/n_audio/src/n_synsetfxmix,lib/n_audio,C820-C8B8,C830-C8C8,lib,
 pad/main_8000BCB8,pad,C8B8-C8C0,C8C8-C8D0,split,linker padding: junk bytes
 lib/n_audio/src/n_synsetfxparam,lib/n_audio,C8C0-C8E0,C8D0-C8F0,lib,
-lib/n_audio/src/n_synsetfxtype,lib/n_audio,C8E0-C950,C8F0-C960,lib,
+lib/n_audio/src/n_synsetfxtype,lib/n_audio,C8E0-C948,C8F0-C958,lib,
+pad/main_8000BD48,pad,C948-C950,C958-C960,split,linker padding: junk bytes
 lib/n_audio/src/n_synsetpan,lib/n_audio,C950-C9D0,C960-C9E0,lib,
 lib/n_audio/src/n_synsetpitch,lib/n_audio,C9D0-CA50,C9E0-CA60,lib,
 lib/n_audio/src/n_synsetpriority,lib/n_audio,CA50-CA58,CA60-CA68,lib,
@@ -60,7 +61,8 @@ pad/main_8000C094,pad,CC94-CCA0,CCA4-CCB0,split,linker padding: junk bytes
 lib/n_audio/src/n_synstopvoice,lib/n_audio,CCA0-CD10,CCB0-CD20,lib,
 lib/n_audio/src/n_synthesizer,lib/n_audio,CD10-D254,CD20-D264,lib,
 pad/main_8000C654,pad,D254-D260,D264-D270,split,linker padding: junk bytes
-src/main/tu_D260,game,D260-D730,D270-D740,split,pad
+src/main/tu_D260,game,D260-D2C0,D270-D2D0,split,junk
+src/main/tu_D2C0,game,D2C0-D730,D2D0-D740,split,junk
 src/main/tu_D730,game,D730-DD50,D740-DD60,split,junk
 src/main/tu_DD50,game,DD50-E2B8,DD60-E2C8,split,review
 pad/main_8000D6B8,pad,E2B8-E2C0,E2C8-E2D0,split,linker padding: junk bytes
@@ -793,3 +795,9 @@ pad/main_80077754,pad,,,split,linker padding after a library object's data
 pad/main_800AE8F8,pad,,,split,linker padding after a library object's data
 pad/main_800AE928,pad,,,split,linker padding after a library object's data
 pad/main_800AE978,pad,,,split,linker padding after a library object's data
+pad/main_800008E8,pad,,,split,linker padding after a library object's data
+pad/main_80000958,pad,,,split,linker padding after a library object's data
+pad/main_80000978,pad,,,split,linker padding after a library object's data
+pad/main_800009C8,pad,,,split,linker padding after a library object's data
+pad/main_8006ADCC,pad,,,split,linker padding after a library object's data
+pad/main_8006ADD8,pad,,,split,linker padding after a library object's data

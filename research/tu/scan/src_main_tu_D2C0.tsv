@@ -1,0 +1,31 @@
+us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
+8000C6C0	func_8000C6C0	92					0	0		start
+8000C71C	func_8000C71C	48	0	0	-	-	0	0		no
+8000C74C	func_8000C74C	52	0	0	-	-	0	0		no
+8000C780	func_8000C780	44	1	1	-	-	0	0		open
+8000C7AC	func_8000C7AC	40	0	0	-	-	0	0		no
+8000C7D4	func_8000C7D4	268	0	0	-	-	1	0		no
+8000C8E0	func_8000C8E0	216	1	1	shared D_80000A60	-	2	0		ro-no
+8000C9B8	func_8000C9B8	64	0	0	shared D_80000AE0	-	0	0		no
+8000C9F8	func_8000C9F8	12	0	0	shared D_80000AE0	-	0	0		no
+8000CA04	func_8000CA04	32	0	0	shared D_80000AE0	-	0	0		no
+8000CA24	func_8000CA24	20	0	0	shared D_80000AE0	-	0	0		no
+8000CA38	func_8000CA38	16	0	0	shared D_80000AE0	-	0	0		no
+8000CA48	func_8000CA48	12	0	0	shared D_80000AE0	-	0	0		no
+8000CA54	func_8000CA54	12	0	0	shared D_80000AE0	-	0	0		no
+8000CA60	func_8000CA60	12	1	1	shared D_80000AE0	-	0	0		ro-no
+8000CA6C	func_8000CA6C	12	0	0	shared D_80000AE0	-	0	0		no
+8000CA78	func_8000CA78	12	0	0	shared D_80000AE0	-	0	0		no
+8000CA84	func_8000CA84	8	0	0	shared D_80000AE0	-	0	0		no
+8000CA8C	func_8000CA8C	12	0	0	shared D_80000AE0	-	0	0		no
+8000CA98	func_8000CA98	12	0	0	shared D_80000AE0	-	0	0		no
+8000CAA4	func_8000CAA4	12	0	0	shared D_80000AE0	-	0	0		no
+8000CAB0	func_8000CAB0	12	1	1	shared D_80000AE0	-	0	0		ro-no
+8000CABC	func_8000CABC	12	0	0	shared D_80000AE0	-	0	0		no
+8000CAC8	func_8000CAC8	12	0	0	shared D_80000AE0	-	0	0		no
+8000CAD4	func_8000CAD4	12	0	0	shared D_80000AE0	-	0	0		no
+8000CAE0	func_8000CAE0	16	1	1	shared D_80000AE0	-	0	0		ro-no
+8000CAF0	func_8000CAF0	12	1	1	shared D_80000AE0	-	0	0		ro-no
+8000CAFC	func_8000CAFC	12	0	0	shared D_80000AE0	-	0	0		no
+8000CB08	func_8000CB08	12	0	0	shared D_80000AE0	-	0	0		no
+8000CB14	func_8000CB14		0	0	shared D_80000AE0	-	1	0		no

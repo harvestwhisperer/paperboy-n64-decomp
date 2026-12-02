@@ -6,8 +6,8 @@ boundary	section	label	tu	words	where
 80000960	rodata	D_80000950	lib/n_audio/src/n_env	20636F6C/0A7B0D0A	end
 80000980	rodata	D_80000974	lib/n_audio/src/n_resample	73650D0A/703B2020	end
 800009D0	rodata	D_800009C0	lib/n_audio/src/n_reverb	0A095455/09733820	end
-80000A60	rodata	D_800009E8	lib/n_audio/src/n_synthesizer	0A23656E/363B0D0A	end
-80000B70	rodata	D_80000AE0	src/main/tu_D260	65726520/0D0A0D0A	end
+80000A60	rodata	D_800009F0	src/main/tu_D260	0A23656E/363B0D0A	end
+80000B70	rodata	D_80000AE0	src/main/tu_D2C0	65726520/0D0A0D0A	end
 80000CF0	rodata	D_80000CE4	src/main/tu_DD50	000D0A2F/00200D0A	end
 80000EE0	rodata	D_80000ED4	src/main/tu_11890	74686F75/5C636F6D	end
 80000FE0	rodata	D_80000FA0	src/main/tu_11B40	76657273/56616C4D	end
