@@ -150,3 +150,6 @@ func_800EB664,src/seg2/tu_B38C0,1,matches; needs its atlas name (_._12Unk_800B85
 func_800EB688,src/seg2/tu_B38C0,1,matches; stores the vtable by its mangled name (_vt.12Unk_800B85A8 = D_800B85A8)
 func_800EB860,src/seg2/tu_B38C0,1,matches; delete[] calls the element destructors by mangled names (func_800EC4F0 func_800CFC58 func_800F0958 func_801130E8)
 func_800EC41C,src/seg2/tu_B38C0,1,matches; needs its atlas name (_._12Unk_800EC440)
+func_800F1E1C,src/seg2/tu_BA020,1,matches; delete calls _._12Unk_800F1B78 (still func_800F1B54)
+func_800F1EA0,src/seg2/tu_BA020,1,matches; delete calls _._12Unk_800F1B78 (still func_800F1B54)
+func_800F1F54,src/seg2/tu_BA020,1,matches; needs its atlas name (_._12Unk_800F1F80)
