@@ -72,6 +72,7 @@ segments:
       - [0x1280, .rodata, src/main/tu_8E30]
       - [0x1318, rodatabin, pad/main_80000718]
       - [0x1320, .rodata, src/main/tu_8EB0]
+      - [0x13F8, rodatabin, pad/main_800007F8]
       - [0x1400, .rodata, src/main/tu_9E10]
       - [0x14A8, rodatabin, pad/main_800008A8]
       - [0x14B0, .rodata, lib/n_audio/src/n_drvrNew]

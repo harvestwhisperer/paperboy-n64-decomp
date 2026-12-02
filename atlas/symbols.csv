@@ -32,14 +32,15 @@ D_8000066C,rodata,,8000066C,8000066C,,src/main/tu_7FE0,literal,auto,float 4
 D_80000670,rodata,,80000670,80000670,,src/main/tu_8DA0,,auto,
 _vt.12Unk_80000680,rodata,,80000680,80000680,,src/main/tu_8E30,,auto,
 D_80000718,rodata,,80000718,80000718,,pad/main_80000718,,auto,linker padding after tu_8E30's .rodata
-D_80000720,rodata,,80000720,80000720,,src/main/tu_8EB0,,auto,
-D_80000728,rodata,,80000728,80000728,,src/main/tu_8EB0,,auto,
-D_80000730,rodata,,80000730,80000730,,src/main/tu_8EB0,,auto,
-D_80000738,rodata,,80000738,80000738,,src/main/tu_8EB0,,auto,
+D_80000720,rodata,,80000720,80000720,,src/main/tu_8EB0,literal,auto,string TITLES
+D_80000728,rodata,,80000728,80000728,,src/main/tu_8EB0,literal,auto,string NULL
+D_80000730,rodata,,80000730,80000730,,src/main/tu_8EB0,literal,auto,string PLAYER
+D_80000738,rodata,,80000738,80000738,,src/main/tu_8EB0,literal,auto,string \GameData\nothing.txt
 D_80000750,rodata,,80000750,80000750,,src/main/tu_8EB0,,auto,
 D_8000075C,rodata,,8000075C,8000075C,,src/main/tu_8EB0,,auto,
-D_80000764,rodata,,80000764,80000764,,src/main/tu_8EB0,,auto,
-D_80000770,rodata,,80000770,80000770,,src/main/tu_8EB0,,auto,
+D_80000764,rodata,,80000764,80000764,,src/main/tu_8EB0,literal,auto,string GAMEEND
+D_80000770,rodata,,80000770,80000770,,src/main/tu_8EB0,static,auto,local copy of _vt.12Unk_80000AE0 (the compiler emits it in each TU that constructs one)
+D_800007F8,rodata,,800007F8,800007F8,,pad/main_800007F8,,auto,linker padding after tu_8EB0's .rodata
 D_80000800,rodata,,80000800,80000800,,src/main/tu_9E10,literal,auto,string GAMEDATA\AUDIO\AUDION64
 D_80000818,rodata,,80000818,80000818,,src/main/tu_9E10,literal,auto,string GAMEMSC
 D_80000820,rodata,,80000820,80000820,,src/main/tu_9E10,literal,auto,string GAMEDATA
@@ -799,7 +800,7 @@ func_80008F50,func,,80008F50,80008F60,,src/main/tu_8EB0,,auto,
 func_80008FA8,func,,80008FA8,80008FB8,,src/main/tu_8EB0,,auto,
 func_800090BC,func,,800090BC,800090CC,,src/main/tu_8EB0,,auto,
 _._14GameSubContext,func,,800091C0,800091D0,,src/main/tu_8EB0,,tentative,
-func_800091EC,func,,800091EC,800091FC,,src/main/tu_8EB0,,auto,
+func_800091EC,func,,800091EC,800091FC,,src/main/tu_8EB0,static,auto,local copy of Unk_80000AE0's inline destructor (_._12Unk_80000AE0)
 func_80009210,func,,80009210,80009220,,src/main/tu_9E10,,auto,
 func_80009270,func,,80009270,80009280,,src/main/tu_9E10,,auto,
 func_800092F8,func,,800092F8,80009308,,src/main/tu_9E10,,auto,
@@ -5414,8 +5415,8 @@ D_800BD550,rodata,,800BD550,800BD650,,src/seg2/tu_ED9F0,,auto,
 D_800BD560,rodata,,800BD560,800BD660,,src/seg2/tu_EDB10,,auto,
 D_800BD7A0,rodata,,800BD7A0,800BD8A0,,src/seg2/tu_EDC30,,auto,object start after linker junk (tools/sect_junk.py)
 D_800BD7D0,rodata,,800BD7D0,800BD8D0,,link/seg2_ctors,,auto,
-func_800BD7E0,func,,800BD7E0,800BD8E0,,src/seg2/tu_85BC0,,auto,
 addr_800BD7E0,const,,800BD7E0,800BD8E0,,link/seg2_ctors,,auto,end of seg2's static-destructor list (empty; = its start func_800BD7E0) in func_80007CB8
+func_800BD7E0,func,,800BD7E0,800BD8E0,,src/seg2/tu_85BC0,,auto,
 func_800BDC7C,func,,800BDC7C,800BDD7C,,src/seg2/tu_85BC0,,auto,
 func_800BE768,func,,800BE768,800BE86C,,src/seg2/tu_85BC0,,auto,
 func_800BE8D8,func,,800BE8D8,800BE9DC,,src/seg2/tu_85BC0,,auto,

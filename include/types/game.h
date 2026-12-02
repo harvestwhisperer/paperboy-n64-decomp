@@ -9,13 +9,190 @@ class Unk_80000B78;
 class Unk_80000830;
 class Unk_80003278;
 
-// Forward declarations of file-local types used by GameSubContext as pointers
-class Unk_800CAFA0;
-class Unk_800E84B4;
-class Unk_800E69AC;
-class Unk_800DA834;
-class Unk_800CE964;
-class Unk_800E3F40;
+// Objects GameSubContext creates (paperboy-n64 `Entry98`, `ObjA8`, `ObjA`..`ObjE`); only their
+// sizes and the fields it touches are known.
+
+// One of the 0x1C entries of GameSubContext::unk98.
+class Unk_800CAFA0 {
+  public:
+    /* 0x000 */ u8 pad0[0x13C];
+    /* 0x13C */ u8 unk13C; // bit flags
+    /* 0x13D */ u8 pad13D[3];
+    /* 0x140 */ u32 unk140;
+
+    Unk_800CAFA0();
+    ~Unk_800CAFA0();
+};
+SIZE_ASSERT(Unk_800CAFA0, 0x144);
+
+class Unk_800CE964 {
+  public:
+    /* 0x00 */ u8 pad0[0x20];
+    /* 0x20 */ u32 unk20[0x1C];
+    /* 0x90 */ u8 unk90[0x30];
+
+    Unk_800CE964();
+    ~Unk_800CE964();
+};
+SIZE_ASSERT(Unk_800CE964, 0xC0);
+
+class Unk_800E84B4 {
+  public:
+    /* 0x000 */ u8 pad0[0x284];
+
+    Unk_800E84B4();
+    ~Unk_800E84B4();
+};
+
+class Unk_800E69AC {
+  public:
+    /* 0x000 */ u8 pad0[0xC24];
+
+    Unk_800E69AC();
+    ~Unk_800E69AC();
+};
+
+class Unk_800CB930 {
+  public:
+    /* 0x000 */ u8 pad0[0x100];
+
+    Unk_800CB930();
+    ~Unk_800CB930();
+};
+
+class Unk_800DA834 {
+  public:
+    /* 0x000 */ u8 pad0[0x104];
+
+    Unk_800DA834();
+    ~Unk_800DA834();
+};
+
+class Unk_800E3F40 {
+  public:
+    /* 0x000 */ u8 pad0[0x658];
+
+    Unk_800E3F40();
+    ~Unk_800E3F40();
+};
+
+// The object at D_801274A0 (paperboy-n64 `ObjF`); full size unknown.
+struct Unk_801274A0 {
+    /* 0x00 */ u8 pad0[0x1D];
+    /* 0x1D */ u8 unk1D;
+    /* 0x1E */ u8 unk1E;
+};
+
+// An entry of the table at D_80127330.
+struct Unk_80127330_Entry {
+    /* 0x00 */ u8 pad0[0x20];
+    /* 0x20 */ s32 unk20;
+    /* 0x24 */ s32 unk24;
+};
+
+// The table at D_80127330.
+struct Unk_80127330 {
+    /* 0x00 */ u8 pad0[0x4C];
+    /* 0x4C */ Unk_80127330_Entry** unk4C;
+};
+
+// The object at D_80128620.
+struct Unk_80128620 {
+    /* 0x000 */ u8 pad0[0x240];
+    /* 0x240 */ u32 unk240;
+};
+
+// Places the vptr of the object at D_80128FD8 after its first 0x30 bytes of data.
+class Unk_80128FD8_Base {
+  public:
+    /* 0x00 */ u8 pad0[0x30];
+    /* 0x30 */ // vtable
+
+    virtual void vfunc1() = 0;
+    virtual void vfunc2() = 0;
+    virtual void vfunc3() = 0;
+    virtual void vfunc4() = 0;
+    virtual void vfunc5() = 0;
+    virtual void vfunc6() = 0;
+    virtual void vfunc7() = 0;
+    virtual void vfunc8() = 0;
+    virtual void vfunc9() = 0;
+    virtual void vfunc10() = 0;
+    virtual void vfunc11() = 0;
+    virtual void vfunc12() = 0;
+    virtual void vfunc13() = 0;
+    virtual void vfunc14() = 0;
+    virtual void vfunc15() = 0;
+    virtual void vfunc16() = 0;
+    virtual void vfunc17() = 0;
+    virtual void vfunc18() = 0;
+    virtual void vfunc19() = 0;
+    virtual void vfunc20() = 0;
+    virtual void vfunc21() = 0;
+    virtual void vfunc22() = 0;
+    virtual void vfunc23() = 0;
+    virtual void vfunc24() = 0;
+    virtual void vfunc25() = 0;
+    virtual void vfunc26() = 0;
+    virtual void vfunc27() = 0;
+    virtual void vfunc28() = 0;
+    virtual void vfunc29() = 0;
+    virtual void vfunc30() = 0;
+    virtual void vfunc31() = 0;
+    virtual void vfunc32() = 0;
+    virtual void vfunc33() = 0;
+    virtual void vfunc34() = 0;
+    virtual void vfunc35() = 0;
+    virtual void vfunc36() = 0;
+    virtual void vfunc37() = 0;
+    virtual void vfunc38() = 0;
+    virtual void vfunc39() = 0;
+    virtual void vfunc40() = 0;
+    virtual void vfunc41() = 0;
+    virtual void vfunc42() = 0;
+    virtual void vfunc43() = 0;
+    virtual void vfunc44(s32) = 0;
+    virtual void vfunc45() = 0;
+    virtual void vfunc46() = 0;
+    virtual void vfunc47() = 0;
+    virtual void vfunc48() = 0;
+    virtual void vfunc49() = 0;
+    virtual void vfunc50() = 0;
+    virtual void vfunc51() = 0;
+    virtual void vfunc52() = 0;
+    virtual void vfunc53() = 0;
+    virtual void vfunc54(Unk_80128FD8_Base*) = 0;
+};
+
+// The object at D_80128FD8 (paperboy-n64 `ObjDB8`).
+class Unk_80128FD8 : public Unk_80128FD8_Base {
+  public:
+    /* 0x034 */ u8 pad34[0x1D8 - 0x34];
+    /* 0x1D8 */ u32 unk1D8;
+};
+
+// A 12-byte argument func_800CB950 takes by value (paperboy-n64 `Pkt12`).
+struct Unk_800CB950 {
+    Unk_80128FD8* a;
+    Unk_80128FD8* b;
+    s32 c;
+
+    Unk_800CB950(Unk_80128FD8* aa, Unk_80128FD8* bb, s32 cc) : a(aa), b(bb), c(cc) {
+    }
+};
+
+// Three words GameSubContext clears together (twice: 0x18C, 0x1A4).
+struct GameSubContext_Sub {
+    /* 0x0 */ u32 unk0;
+    /* 0x4 */ u32 unk4;
+    /* 0x8 */ u32 unk8;
+
+    void clear() {
+        unk8 = 0;
+        unk4 = 0;
+        unk0 = 0;
+    }
+};
 
 class GameSubContext {
   public:
@@ -118,13 +295,9 @@ class GameSubContext {
     /* 0x178 */ u32 unk178;
     /* 0x17C */ u8 pad17C[12];
     /* 0x188 */ u32 unk188;
-    /* 0x18C */ u32 unk18C;
-    /* 0x190 */ u32 unk190;
-    /* 0x194 */ u32 unk194;
+    /* 0x18C */ GameSubContext_Sub unk18C;
     /* 0x198 */ u8 pad198[12];
-    /* 0x1A4 */ u32 unk1A4;
-    /* 0x1A8 */ u32 unk1A8;
-    /* 0x1AC */ u32 unk1AC;
+    /* 0x1A4 */ GameSubContext_Sub unk1A4;
     /* 0x1B0 */ char unk1B0[7]; // "TITLES"
     /* 0x1B7 */ u8 pad1B7;
     /* 0x1B8 */ u8 pad1B8[0x3F8];

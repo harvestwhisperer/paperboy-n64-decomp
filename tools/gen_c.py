@@ -271,9 +271,10 @@ def main() -> int:
 
     rows = atlas.read_csv(atlas.SYMBOLS, atlas.SYM_FIELDS)
     tus = {r["tu"]: r for r in atlas.read_csv(atlas.TUS, atlas.TU_FIELDS)}
-    # static C++ names (vtable, destructor, method): local copies the compiler emits for a class
-    # whose virtuals are all inline or pure
-    local_copies = {r["name"] for r in rows if r["scope"] == "static" and source_name(r["name"])}
+    # static C++ names (vtable, destructor, method), or static rows noted as a local copy: copies
+    # the compiler emits for a class whose virtuals are all inline or pure
+    local_copies = {r["name"] for r in rows if r["scope"] == "static"
+                    and (source_name(r["name"]) or r["notes"].startswith("local copy"))}
     written = problems = 0
     for tu, ext in c_tus().items():
         path = ROOT / f"{tu}.{ext}"

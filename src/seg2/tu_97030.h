@@ -1,0 +1,11 @@
+#ifndef SRC_SEG2_TU_97030_H
+#define SRC_SEG2_TU_97030_H
+
+#include "common.h"
+
+extern "C" {
+extern s32 D_801274D0;
+void func_800CED50(s32);
+}
+
+#endif
