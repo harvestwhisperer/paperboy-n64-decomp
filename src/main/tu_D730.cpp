@@ -7,6 +7,9 @@
 #include "src/main/tu_43DD0.h"
 #include "src/main/tu_7FE0.h"
 
+// The compiler's static constructor and destructor of D_80079460 (an Unk_80003278 holding an
+// Unk_800025D0). The compiler writes them after a TU's functions, so they are a TU of their
+// own (research/decomp/main_tu_D730.md).
 INCLUDE_ASM("src/main/tu_D730", func_8000CB30);
 
 INCLUDE_ASM("src/main/tu_D730", func_8000CB60);
