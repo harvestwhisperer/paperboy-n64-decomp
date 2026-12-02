@@ -11,6 +11,7 @@ class Unk_800B47B0 {
     /* 0x44 */ // vtable
 
     Unk_800B47B0() asm("func_800CAE88");
+    ~Unk_800B47B0();
     virtual void vfunc1() = 0;
     virtual s32 vfunc2() = 0;
 };
