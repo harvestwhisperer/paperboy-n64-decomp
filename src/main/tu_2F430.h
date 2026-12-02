@@ -5,6 +5,7 @@
 
 extern "C" {
 void func_8002E874(s32);
+extern s32 D_80072C00;
 }
 
 #endif

@@ -334,9 +334,10 @@ D_80002BB0,rodata,,80002BB0,80002BB0,,src/main/tu_2EEA0,literal,auto,float 127
 D_80002BB4,rodata,,80002BB4,80002BB4,,src/main/tu_2EEA0,literal,auto,float 32
 D_80002BB8,rodata,,80002BB8,80002BB8,,src/main/tu_2EEA0,literal,auto,float 0.03125
 D_80002BBC,rodata,,80002BBC,80002BBC,,src/main/tu_2EEA0,literal,auto,float 127
-D_80002BC0,rodata,,80002BC0,80002BC0,,src/main/tu_2F430,,auto,
-D_80002BC8,rodata,,80002BC8,80002BC8,,src/main/tu_2F430,,auto,
-D_80002C28,rodata,,80002C28,80002C28,,src/main/tu_2F430,,auto,
+D_80002BC0,rodata,,80002BC0,80002BC0,,src/main/tu_2F430,literal,auto,""""" (__assert message of func_8002E988)"
+D_80002BC8,rodata,,80002BC8,80002BC8,,src/main/tu_2F430,,auto,_vt.12Unk_80002BC8 (tu_2F430 emits it; aliased there until renamed)
+D_80002C28,rodata,,80002C28,80002C28,,src/main/tu_2F430,static,auto,local copy of _vt.12Unk_80002C28 (the compiler emits it in each TU that constructs one)
+D_80002C38,rodata,,80002C38,80002C38,,pad/main_80002C38,,auto,linker padding after tu_2F430's .rodata
 D_80002C40,rodata,,80002C40,80002C40,,src/main/tu_2F750,,auto,
 D_80002C44,rodata,,80002C44,80002C44,,src/main/tu_2F750,,auto,
 D_80002C48,rodata,,80002C48,80002C48,,src/main/tu_2F750,,auto,
@@ -1954,9 +1955,9 @@ func_8002E880,func,,8002E880,8002E880,,src/main/tu_2F430,,auto,
 func_8002E90C,func,,8002E90C,8002E90C,,src/main/tu_2F430,,auto,
 func_8002E928,func,,8002E928,8002E928,,src/main/tu_2F430,,auto,
 func_8002E988,func,,8002E988,8002E988,,src/main/tu_2F430,,auto,
-func_8002EA58,func,,8002EA58,8002EA58,,src/main/tu_2F430,,auto,
-func_8002EAA0,func,,8002EAA0,8002EAA0,,src/main/tu_2F430,,auto,
-func_8002EAD8,func,,8002EAD8,8002EAD8,,src/main/tu_2F430,,auto,
+func_8002EA58,func,,8002EA58,8002EA58,,src/main/tu_2F430,,auto,_._12Unk_80002BC8: material set destructor (NON_MATCHING draft until renamed)
+func_8002EAA0,func,,8002EAA0,8002EAA0,,src/main/tu_2F430,,auto,__12Unk_80002BC8: material set constructor (asm label until renamed)
+func_8002EAD8,func,,8002EAD8,8002EAD8,,src/main/tu_2F430,static,auto,local copy of Unk_80002C28's implicit destructor (_._12Unk_80002C28)
 func_8002EB00,func,,8002EB00,8002EB00,,src/main/tu_2F700,,auto,
 func_8002EB08,func,,8002EB08,8002EB08,,src/main/tu_2F700,,auto,
 func_8002EB50,func,,8002EB50,8002EB50,,src/main/tu_2F750,,auto,
