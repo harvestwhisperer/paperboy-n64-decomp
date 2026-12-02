@@ -16,11 +16,10 @@ struct Unk_80002C28 : GolMaterial {
 };
 SIZE_ASSERT(Unk_80002C28, 0x24);
 
-// seg2 (tu_E9AE0): the base of a material set, a resource on the render device's list 0
-// (an Unk_80024F30 node: device at 0xC, next at 0x10).
+// seg2 (tu_E9AE0): the base of a material set, on the render device's materialSets list.
 struct Unk_800BD150 : GolNameTable {
     /* 0x0C */ GolRenderDevice* device;
-    /* 0x10 */ Unk_80024F30* next;
+    /* 0x10 */ Unk_800BD150* next;
     /* 0x14 */ s32 unk14;
     /* 0x18 */ u32 count;
 

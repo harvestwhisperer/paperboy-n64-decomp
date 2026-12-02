@@ -17,7 +17,7 @@ void Unk_80001498::vfunc9(GolRenderDevice* device, const char* name, s32 useBina
         this->vfunc3();
     }
     this->device = device;
-    device->func_8002682C((Unk_80024F30*)this);
+    device->func_8002682C(this);
 
     GolFileParser* file;
     if (useBinaryParser) {
@@ -154,7 +154,7 @@ void Unk_80001498::vfunc7() {
 void Unk_80001498::vfunc3() {
     this->count = 0;
     if (this->device != NULL) {
-        this->device->func_800267D0((Unk_80024F30*)this);
+        this->device->func_800267D0(this);
         this->device = NULL;
     }
     if (this->entries != NULL) {

@@ -10,9 +10,8 @@
 
 class GolRenderDevice;
 
-// A named table of textures (`.tdb`, or text), on GolRenderDevice's unk34 list. The textures
+// A named table of textures (`.tdb`, or text), on GolRenderDevice's textureSets list. The textures
 // themselves come from the subclass (vfunc6 allocates them, vfunc11 returns one). tu_29290.
-// Its first 0x14 bytes are the list node GolRenderDevice keeps (Unk_80024F30).
 class Unk_800023D0 : public GolNameTable {
   public:
     /* 0x0C */ GolRenderDevice* device;

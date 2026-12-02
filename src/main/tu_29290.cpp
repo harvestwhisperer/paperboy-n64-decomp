@@ -16,7 +16,7 @@ void Unk_800023D0::vfunc8(GolRenderDevice* device, const char* name, s32 useBina
         this->vfunc3();
     }
     this->device = device;
-    device->func_8002668C((Unk_80024F30*)this);
+    device->func_8002668C(this);
     this->source = NULL;
 
     GolFileParser* file;
@@ -179,7 +179,7 @@ void Unk_800023D0::vfunc4() {
 void Unk_800023D0::vfunc3() {
     this->count = 0;
     if (this->device != NULL) {
-        this->device->func_80026630((Unk_80024F30*)this);
+        this->device->func_80026630(this);
         this->device = NULL;
     }
     if (this->entries != NULL) {
@@ -192,7 +192,7 @@ void Unk_800023D0::vfunc10(GolRenderDevice* device, u32 count) {
         this->vfunc3();
     }
     this->device = device;
-    device->func_8002668C((Unk_80024F30*)this);
+    device->func_8002668C(this);
     this->count = count;
     this->GolNameTable::vfunc2(count);
     this->vfunc6();
@@ -203,7 +203,7 @@ void Unk_800023D0::vfunc9(GolRenderDevice* device, Unk_80028A38* source, u32 cou
         this->vfunc3();
     }
     this->device = device;
-    device->func_8002668C((Unk_80024F30*)this);
+    device->func_8002668C(this);
     this->source = source;
     this->count = count;
     this->vfunc6();

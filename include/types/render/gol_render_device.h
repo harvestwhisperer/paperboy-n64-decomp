@@ -33,9 +33,17 @@ struct Unk_80033098;
 class Unk_80033FD8;
 class Unk_80003140;
 
-// An entry of GolRenderDevice's four resource lists (unk34..unk40): a name table with a link.
+class Unk_800023D0;
+struct Unk_800BD150;
+class Unk_80001498;
+struct TiledSurface;
+struct GolTexture;
+class GolRenderDevice;
+
+// The seg2 base (vtable D_800BCE78, tu_E8FD0) of a set of tiled textures (Unk_80002AC8), on
+// GolRenderDevice's tiledSets list: a name table with the device and a link. Only partly modelled.
 struct Unk_80024F30 : GolNameTable {
-    /* 0x0C */ s32 unkC;
+    /* 0x0C */ GolRenderDevice* device;
     /* 0x10 */ Unk_80024F30* next;
 
     virtual void vfunc4() = 0;
@@ -75,10 +83,11 @@ class GolRenderDevice {
     /* 0x028 */ s32 unk28;
     /* 0x02C */ u32 unk2C;
     /* 0x030 */ GolSurfaceFormat* unk30;
-    /* 0x034 */ Unk_80024F30* unk34;
-    /* 0x038 */ Unk_80024F30* unk38;
-    /* 0x03C */ Unk_80024F30* unk3C;
-    /* 0x040 */ Unk_80024F30* unk40;
+    // the resource lists: each entry is a name table linked by `next`
+    /* 0x034 */ Unk_800023D0* textureSets;
+    /* 0x038 */ Unk_800BD150* materialSets;
+    /* 0x03C */ Unk_80024F30* tiledSets;
+    /* 0x040 */ Unk_80001498* fontSets;
     /* 0x044 */ GolRenderDevice* next; // in its draw state's list (GolCommonDrawState::unk18)
     /* 0x048 */ FrustumData unk48;
     /* 0x114 */ s32 unk114;
@@ -160,17 +169,17 @@ class GolRenderDevice {
     // non-virtual members
     void func_80024F30() asm("func_80024F30");
     GolMaterial* func_800264FC(const char* name) asm("func_800264FC"); // the material named `name` in the device's material sets
-    void func_80026560(Unk_80024F30* node) asm("func_80026560");
-    void func_800265BC(Unk_80024F30* node) asm("func_800265BC");
-    void* func_800265CC(const char* arg) asm("func_800265CC");
-    void func_80026630(Unk_80024F30* node) asm("func_80026630");
-    void func_8002668C(Unk_80024F30* node) asm("func_8002668C");
-    void* func_8002669C(const char* arg) asm("func_8002669C");
+    void func_80026560(Unk_800BD150* node) asm("func_80026560");   // unlinks a material set
+    void func_800265BC(Unk_800BD150* node) asm("func_800265BC");   // links a material set
+    GolTexture* func_800265CC(const char* name) asm("func_800265CC");  // the texture named `name`
+    void func_80026630(Unk_800023D0* node) asm("func_80026630");
+    void func_8002668C(Unk_800023D0* node) asm("func_8002668C");
+    TiledSurface* func_8002669C(const char* name) asm("func_8002669C");  // the tiled texture named `name`
     void func_80026700(Unk_80024F30* node) asm("func_80026700");
     void func_8002675C(Unk_80024F30* node) asm("func_8002675C");
-    void* func_8002676C(const char* arg) asm("func_8002676C");
-    void func_800267D0(Unk_80024F30* node) asm("func_800267D0");
-    void func_8002682C(Unk_80024F30* node) asm("func_8002682C");
+    GolFontBase* func_8002676C(const char* name) asm("func_8002676C");  // the font named `name`
+    void func_800267D0(Unk_80001498* node) asm("func_800267D0");
+    void func_8002682C(Unk_80001498* node) asm("func_8002682C");
     s32 func_8002692C() asm("func_8002692C");
     s32 func_8002693C() asm("func_8002693C");
     s32 func_8002694C() asm("func_8002694C");

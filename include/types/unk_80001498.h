@@ -11,9 +11,8 @@
 class GolRenderDevice;
 class GolFileParser;
 
-// A named table of fonts (`.fdb`, or text), on GolRenderDevice's unk40 list; each font also has
+// A named table of fonts (`.fdb`, or text), on GolRenderDevice's fontSets list; each font also has
 // a character set (a GolString). The fonts and the arrays come from the subclass. tu_17910.
-// Its first 0x14 bytes are the list node GolRenderDevice keeps (Unk_80024F30).
 class Unk_80001498 : public GolNameTable {
   public:
     /* 0x0C */ GolRenderDevice* device;
