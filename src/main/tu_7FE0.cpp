@@ -244,15 +244,6 @@ INCLUDE_RODATA("src/main/tu_7FE0", D_800005C0);
 
 INCLUDE_RODATA("src/main/tu_7FE0", D_800005CC);
 
-inline void GolStream::setCurrentDir(const char* src) {
-    if (src) {
-        strncpy(D_80076404, src, 256);
-        D_80076404[255] = '\0';
-    } else {
-        D_80076404[0] = '\0';
-    }
-}
-
 void GameContext::func_80007A60() {
     s32 size = (s32)(D_80129690 - D_800B1700);
     memset(D_800B1700, 0, size);

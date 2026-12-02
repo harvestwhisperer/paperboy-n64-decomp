@@ -6,15 +6,6 @@
 
 Unk_80000830* D_8006AB20 = NULL;
 
-inline void GolStream::setCurrentDir(const char* src) {
-    if (src) {
-        strncpy(D_80076404, src, 256);
-        D_80076404[255] = '\0';
-    } else {
-        D_80076404[0] = '\0';
-    }
-}
-
 void Unk_80000830::func_80009210() {
     if (this->unk80 != NULL) {
         this->unk80->vfunc2();

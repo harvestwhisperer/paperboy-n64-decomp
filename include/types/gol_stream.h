@@ -4,6 +4,7 @@
 #ifdef __cplusplus
 
 #include "common.h"
+#include "src/main/tu_43DD0.h"
 
 class GolFileSource;
 
@@ -88,6 +89,77 @@ class RomFile : public GolStream {
 };
 
 class Unk_80000AE0 : public RomFile {};
+
+inline void GolStream::resetBufferRange() {
+    this->bufferEnd = 0;
+    this->bufferStart = 0;
+}
+
+inline s32 GolStream::isOpen() {
+    return this->state & 1;
+}
+
+inline s32 GolStream::isSequentialMode() {
+    return this->openFlags & 8;
+}
+
+inline s32 GolStream::isReadMode() {
+    return this->openFlags & 2;
+}
+
+inline s32 GolStream::isCreateMode() {
+    return this->openFlags & 4;
+}
+
+inline s32 GolStream::isArchiveMode() {
+    return this->state & 2;
+}
+
+inline s32 GolStream::isBuffered() {
+    return this->state & 4;
+}
+
+inline s32 GolStream::isDirty() {
+    return this->state & 8;
+}
+
+inline s32 GolStream::getFileSize() {
+    return this->fileSize;
+}
+
+inline void GolStream::setArchives(GolFileSource* arg0, u32 arg1) {
+    D_800763F8 = arg0;
+    D_800763FC = arg1;
+}
+
+inline GolFileSource* GolStream::getArchives() {
+    return D_800763F8;
+}
+
+inline u32 GolStream::getArchiveCount() {
+    return D_800763FC;
+}
+
+inline char* GolStream::getSearchPath(s32 index) {
+    return D_80076608[index];
+}
+
+inline u32 GolStream::getSearchPathCount() {
+    return D_80076400;
+}
+
+inline char* GolStream::getCurrentDir() {
+    return D_80076404;
+}
+
+inline void GolStream::setCurrentDir(const char* src) {
+    if (src) {
+        strncpy(D_80076404, src, 256);
+        D_80076404[255] = '\0';
+    } else {
+        D_80076404[0] = '\0';
+    }
+}
 
 #endif
 
