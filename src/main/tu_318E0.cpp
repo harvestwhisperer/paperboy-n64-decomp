@@ -1400,33 +1400,33 @@ void N64RenderContext::vfunc26(void* a1, GolFontBase* font, UNK a3, UNK a4, f32 
     this->func_8003471C();
 }
 
-s32 N64RenderContext::vfunc67(s32) {
+s32 N64RenderContext::vfunc67() {
     return 1;
 }
 
-s32 N64RenderContext::vfunc66(s32) {
+s32 N64RenderContext::vfunc66() {
     return 0;
 }
 
-s32 N64RenderContext::vfunc65(s32 fmt) {
-    if ((u32)fmt < 8) {
+u32 N64RenderContext::vfunc65(u32 bitDepth) {
+    if (bitDepth < 8) {
         return 0x40;
     }
     return 0x20;
 }
 
-s32 N64RenderContext::vfunc64(s32) {
+u32 N64RenderContext::vfunc64(u32) {
     return 4;
 }
 
-s32 N64RenderContext::vfunc63(s32 fmt) {
-    if ((u32)fmt < 8) {
+u32 N64RenderContext::vfunc63(u32 bitDepth) {
+    if (bitDepth < 8) {
         return 0x40;
     }
     return 0x20;
 }
 
-s32 N64RenderContext::vfunc62(s32) {
+u32 N64RenderContext::vfunc62(u32) {
     return 4;
 }
 

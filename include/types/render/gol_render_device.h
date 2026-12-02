@@ -175,12 +175,12 @@ class GolRenderDevice {
     virtual void vfunc59() asm("func_80026390");
     virtual void vfunc60() = 0;
     virtual void vfunc61() asm("func_800264EC");
-    virtual s32 vfunc62(s32 fmt) = 0;
-    virtual s32 vfunc63(s32 fmt) = 0;
-    virtual s32 vfunc64(s32 fmt) = 0;
-    virtual s32 vfunc65(s32 fmt) = 0;
-    virtual s32 vfunc66(s32 fmt) = 0;
-    virtual s32 vfunc67(s32 fmt) = 0;
+    virtual u32 vfunc62(u32 bitDepth) = 0;
+    virtual u32 vfunc63(u32 bitDepth) = 0;
+    virtual u32 vfunc64(u32 bitDepth) = 0;
+    virtual u32 vfunc65(u32 bitDepth) = 0;
+    virtual s32 vfunc66() = 0;
+    virtual s32 vfunc67() = 0;
     virtual s32 vfunc68() asm("func_800264F4");
 
     // non-virtual members
@@ -386,12 +386,12 @@ class N64RenderContext : public GolRenderDevice {
     void vfunc58(UNK arg) asm("func_8003697C");
     void vfunc60() asm("func_8003284C");
     void vfunc61() asm("func_800363A0");
-    s32 vfunc62(s32 fmt) asm("func_80036974");
-    s32 vfunc63(s32 fmt) asm("func_8003695C");
-    s32 vfunc64(s32 fmt) asm("func_80036954");
-    s32 vfunc65(s32 fmt) asm("func_8003693C");
-    s32 vfunc66(s32 fmt) asm("func_80036934");
-    s32 vfunc67(s32 fmt) asm("func_8003692C");
+    u32 vfunc62(u32 bitDepth) asm("func_80036974");
+    u32 vfunc63(u32 bitDepth) asm("func_8003695C");
+    u32 vfunc64(u32 bitDepth) asm("func_80036954");
+    u32 vfunc65(u32 bitDepth) asm("func_8003693C");
+    s32 vfunc66() asm("func_80036934");
+    s32 vfunc67() asm("func_8003692C");
 
     void func_80030CE0() asm("func_80030CE0");
     void func_80031170(GolModelEntity* entity, Unk_8002BD80* dl, s32 idx) asm("func_80031170");

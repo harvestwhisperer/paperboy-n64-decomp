@@ -47,10 +47,9 @@ void TiledSurface::func_8001A008() {  // differs: an argument for GolRenderDevic
     s32 pow2;
     s32 square;
     u32 maxW;
-    UNK unused;
 
-    pow2 = device->vfunc66(unused);
-    square = device->vfunc67(unused);
+    pow2 = device->vfunc66();
+    square = device->vfunc67();
     if (square && pow2) {
         func_8001A470();
         return;

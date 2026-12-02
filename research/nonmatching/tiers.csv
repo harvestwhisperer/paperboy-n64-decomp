@@ -62,7 +62,7 @@ func_80019648,src/main/tu_18120,1,"column address built through $v0, not in $a2 
 func_80019724,src/main/tu_18120,1,"column address built through $v0, not in $a2 (twice)"
 func_80019408,src/main/tu_18120,1,"register allocation: str/width and i/w swapped; the width clamp branch inverted"
 func_80019520,src/main/tu_18120,1,"register allocation: i/w swapped; the width clamp branch inverted"
-func_800179CC,src/main/tu_18120,3,"draft: GolRenderDevice::vfunc66 is called with a dummy argument (declared with one); layout differs"
+func_800179CC,src/main/tu_18120,3,"draft: layout differs"
 func_80017F80,src/main/tu_18120,3,"draft: word-wrap measuring; block layout differs (0x504 vs 0x42C)"
 func_800183AC,src/main/tu_18120,3,"draft: word-wrapped drawing; block layout differs (0x51C vs 0x404)"
 func_800187B0,src/main/tu_18120,3,"draft: measuring and drawing inlined; differs (0x29C vs 0x26C)"

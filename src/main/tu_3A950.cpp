@@ -39,27 +39,27 @@ void Unk_80003560::vfunc4(GolSurfaceFormat* req, GolSurfaceFormat* out, s32 flag
     this->ctx->vfunc4(req, out, flag);
 }
 
-s32 Unk_80003560::vfunc67(s32) {
+s32 Unk_80003560::vfunc67() {
     return 1;
 }
 
-s32 Unk_80003560::vfunc66(s32) {
+s32 Unk_80003560::vfunc66() {
     return 1;
 }
 
-s32 Unk_80003560::vfunc65(s32 fmt) {
-    return (u32)fmt < 8 ? 0x40 : 0x20;
+u32 Unk_80003560::vfunc65(u32 bitDepth) {
+    return bitDepth < 8 ? 0x40 : 0x20;
 }
 
-s32 Unk_80003560::vfunc64(s32) {
+u32 Unk_80003560::vfunc64(u32) {
     return 4;
 }
 
-s32 Unk_80003560::vfunc63(s32) {
+u32 Unk_80003560::vfunc63(u32) {
     return 0x40;
 }
 
-s32 Unk_80003560::vfunc62(s32) {
+u32 Unk_80003560::vfunc62(u32) {
     return 4;
 }
 

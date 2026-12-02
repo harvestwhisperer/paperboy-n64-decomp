@@ -64,12 +64,12 @@ class Unk_80003560 : public Unk_800BD560 {
     void vfunc57() asm("func_80039E64");
     void vfunc58(UNK arg) asm("func_80039E34");
     void vfunc60() asm("func_8003A0A4");
-    s32 vfunc62(s32 fmt) asm("func_80039E2C");
-    s32 vfunc63(s32 fmt) asm("func_80039E24");
-    s32 vfunc64(s32 fmt) asm("func_80039E1C");
-    s32 vfunc65(s32 fmt) asm("func_80039E04");
-    s32 vfunc66(s32 fmt) asm("func_80039DFC");
-    s32 vfunc67(s32 fmt) asm("func_80039DF4");
+    u32 vfunc62(u32 bitDepth) asm("func_80039E2C");
+    u32 vfunc63(u32 bitDepth) asm("func_80039E24");
+    u32 vfunc64(u32 bitDepth) asm("func_80039E1C");
+    u32 vfunc65(u32 bitDepth) asm("func_80039E04");
+    s32 vfunc66() asm("func_80039DFC");
+    s32 vfunc67() asm("func_80039DF4");
     void vfunc69(GolCommonDrawState* drawState, GolSurface* surface) asm("func_8003A26C");
     void vfunc70(Unk_8003A0D4 arg) asm("func_8003A0D4");
     ~Unk_80003560();

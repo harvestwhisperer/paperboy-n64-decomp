@@ -134,7 +134,7 @@ INCLUDE_ASM("src/main/tu_18120", func_800178D0);
 #endif
 
 #ifdef NON_MATCHING
-// differs: draft: calls GolRenderDevice::vfunc66 with a dummy argument (declared with one); layout differs
+// differs: draft: layout differs
 void GolFontBase::func_800179CC(GolRenderDevice* device, GolSurfaceFormat* format) {
     u16 depth = format->bitDepth;
     s16 x;
@@ -146,7 +146,7 @@ void GolFontBase::func_800179CC(GolRenderDevice* device, GolSurfaceFormat* forma
     if (this->unk08 > 0x100) {
         this->unk08 = 0x100;
     }
-    if (device->vfunc66(0)) {
+    if (device->vfunc66()) {
         this->unk04 = device->vfunc63(depth);
         if (this->unk04 > 0x100) {
             this->unk04 = 0x100;
