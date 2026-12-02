@@ -1,0 +1,41 @@
+# src/main/tu_25B30 — GolRenderDevice, the renderer base class
+
+## Summary
+- Purpose: `GolRenderDevice` (Lego Racers name, tentative): flags (0x00), the list of supported
+  pixel formats (`unk2C` entries at `unk30`) and a cache of the last request (`unkC`..`unk24`),
+  four lists of named resources (`unk34`..`unk40`, `Unk_80024F30`: a `GolNameTable` with a link),
+  a 0xCC-byte block (`unk48`), up to three queued values (`unk118`/`unk120`). Slot 4 picks the
+  closest supported format for a requested one (exact, then wider, then fallbacks); slots 41/42
+  compute texture coordinates from an object's geometry through a lookup table (`D_8006C5F0`,
+  probably `acosf` samples: the result is scaled by 1/π); most other slots are empty hooks for
+  `N64RenderContext`.
+- Data owned: `.rodata` ten float literals (`D_80001EA0`…`D_80001EC4`, scope `literal`) and
+  `_vt.15GolRenderDevice` (68 slots).
+- Types: `include/types/render/gol_render_device.h`; added `Unk_80024F30`, `Unk_8002699C`,
+  `Unk_80025E7C` with `_Inner`, `_Item`, `_Geom` (paperboy-n64's local `ListNode`, `Renderer`,
+  `Mover`, `Inner`, `MoverItem`, `MoverGeom`); `Vec3` is `Vec3f`.
+- Calls `func_8000FC48`/`func_8000FD14` (paperboy-n64 `vec3_normalize`/`vec2_normalize`),
+  declared in `src/main/tu_E2C0.h`.
+- Versions: identical.
+
+## Functions (ROM order)
+| Function | What | Callers | Status | Proposed name |
+|---|---|---|---|---|
+| `func_80024F30` | frees the format list, destroys every resource | dtor | matching | |
+| `func_80025050` | `vfunc2`: releases the formats and every resource | vtable | matching | |
+| `func_8002515C` | `vfunc1`: restores every resource | vtable | matching | |
+| `func_80025238` | `vfunc4`: best supported pixel format for a request | vtable | matching | |
+| `func_80025E7C`, `func_800260AC` | `vfunc41`, `vfunc42`: texture coordinates from geometry | vtable | matching | |
+| `func_80026310`…`func_800264F4` | small slots: flags, queued values, size, hooks | vtable | matching | |
+| `func_800264FC`…`func_8002682C` | find by name / unlink / push, for each of the four lists | | matching | |
+| `_._15GolRenderDevice`, `__15GolRenderDevice` | destructor, constructor | | matching | |
+| `func_8002692C`…`func_80026B3C` | flag and field accessors | | matching | |
+
+## Open questions
+- `Unk_80025E7C` has its vptr at 0x30 and slot shapes like `GolWorldEntity` (slot 6 fills a
+  result, 14/17 transform vectors) plus slots 23/24: probably a `GolWorldEntity` subclass.
+- What the four resource lists hold (`GolModelMaterialTable` looks materials up in `unk38`).
+
+## Reported to the coordinator
+- Names: `func_8000FC48` → `vec3_normalize`, `func_8000FD14` → `vec2_normalize` (tentative,
+  paperboy-n64; `include/types/vector.h` already declares `vec3_normalize`, which no atlas row has).
