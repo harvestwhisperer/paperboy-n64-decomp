@@ -139,13 +139,13 @@ void GameSubContext::func_800085B8() {
 INCLUDE_RODATA("src/main/tu_8EB0", D_80000750);
 
 u32 GameSubContext::func_8000872C(s32 arg1) {
-    Unk_80127330* tbl = D_80127330;
+    Unk_800B4860* tbl = D_80127330;
     u32 acc = 0;
     u32 i = 0;
     while (1) {
         if (i >= 0x1C)
             break;
-        Unk_80127330_Entry* entry = tbl->unk4C[i];
+        Unk_800CDEF0* entry = tbl->levels[i];
         s32 a = func_800CAF14(&unk98[i]);
         if (a == 0 && unk24[(u8)i] != 0) {
             a = entry->unk20;
@@ -203,13 +203,13 @@ void GameSubContext::func_8000884C(s32 arg1) {
 
 void GameSubContext::func_80008938() {
     s32 s5 = D_8006AB10->unk120;
-    Unk_80127330* tbl = D_80127330;
+    Unk_800B4860* tbl = D_80127330;
     unk94 = 0;
     u8 i = 0;
     while (1) {
         if (i >= 0x1C)
             break;
-        Unk_80127330_Entry* entry = tbl->unk4C[i];
+        Unk_800CDEF0* entry = tbl->levels[i];
         s32 count = 0;
         s32 newState = 1;
         switch (entry->unk24) {
@@ -265,7 +265,7 @@ void GameSubContext::func_80008938() {
                     count = func_800CAEE0(&unk98[i]);
                 }
                 if (count == 0) {
-                    if (!(unk94 < func_800CDE24(entry) && !s5)) {
+                    if (!(unk94 < entry->func_800CDE24() && !s5)) {
                         count = entry->unk20;
                     } else {
                         newState = 0;
@@ -294,7 +294,7 @@ void GameSubContext::func_80008B88() {
 }
 
 void GameSubContext::func_80008BCC() {
-    if (unkE4 == 0x1B && func_800CCD18(D_80127330) != 0 && unk5B4 == 0) {
+    if (unkE4 == 0x1B && D_80127330->func_800CCD18() != 0 && unk5B4 == 0) {
         unk4 = 6;
         unk5B0 = 1;
         const char* name = "GAMEEND";

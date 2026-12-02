@@ -50,6 +50,11 @@ class Unk_800E69AC {
 
     Unk_800E69AC();
     ~Unk_800E69AC();
+
+    void func_800E47AC() asm("func_800E47AC");
+    void func_800E5BB8() asm("func_800E5BB8");
+    void func_800E6510() asm("func_800E6510");
+    void func_800E6750() asm("func_800E6750");
 };
 
 class Unk_800CB930 {
@@ -74,6 +79,13 @@ class Unk_800E3F40 {
 
     Unk_800E3F40();
     ~Unk_800E3F40();
+
+    void func_800E1BDC() asm("func_800E1BDC");
+    void func_800E207C() asm("func_800E207C");
+    void func_800E29B8() asm("func_800E29B8");
+    void func_800E2AC0() asm("func_800E2AC0");
+    void func_800E3824(s32) asm("func_800E3824");
+    void func_800E3BCC(s32) asm("func_800E3BCC");
 };
 
 // The object at D_801274A0 (paperboy-n64 `ObjF`); full size unknown.
@@ -81,19 +93,6 @@ struct Unk_801274A0 {
     /* 0x00 */ u8 pad0[0x1D];
     /* 0x1D */ u8 unk1D;
     /* 0x1E */ u8 unk1E;
-};
-
-// An entry of the table at D_80127330.
-struct Unk_80127330_Entry {
-    /* 0x00 */ u8 pad0[0x20];
-    /* 0x20 */ s32 unk20;
-    /* 0x24 */ s32 unk24;
-};
-
-// The table at D_80127330.
-struct Unk_80127330 {
-    /* 0x00 */ u8 pad0[0x4C];
-    /* 0x4C */ Unk_80127330_Entry** unk4C;
 };
 
 // The object at D_80128620.
@@ -293,7 +292,7 @@ class GameSubContext {
     /* 0x168 */ u32 unk168;
     /* 0x16C */ u8 pad16C[12];
     /* 0x178 */ u32 unk178;
-    /* 0x17C */ u8 pad17C[12];
+    /* 0x17C */ char unk17C[12]; // the current level's name
     /* 0x188 */ u32 unk188;
     /* 0x18C */ GameSubContext_Sub unk18C;
     /* 0x198 */ u8 pad198[12];
@@ -317,8 +316,8 @@ class GameSubContext {
     /* 0x5E4 */ u32 unk5E4;
     /* 0x5E8 */ u32 unk5E8;
     /* 0x5EC */ s32 unk5EC;
-    /* 0x5F0 */ u32 pad5F0;
-    /* 0x5F4 */ u32 pad5F4;
+    /* 0x5F0 */ u32 unk5F0;
+    /* 0x5F4 */ u32 unk5F4;
     /* 0x5F8 */ u32 unk5F8;
 };
 

@@ -5,7 +5,6 @@
 #include "types/unk_800B1B40.h"
 
 extern "C" {
-Unk_800B1B40* func_800C1944(void*);
 }
 
 #endif

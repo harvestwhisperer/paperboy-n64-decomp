@@ -58,7 +58,7 @@ s32 func_800C02F4(void) {
     return held;
 }
 
-void Unk_800B1B40::vfunc6() {
+void Unk_800B1B40::vfunc6(s32 dt) {
 }
 
 void Unk_800B1B40::vfunc5() {

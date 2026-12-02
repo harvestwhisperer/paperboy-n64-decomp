@@ -2,12 +2,10 @@
 #define SRC_SEG2_TU_94AA0_H
 
 #include "common.h"
-#include "types/game.h"
+#include "types/unk_800B4860.h"
 
 extern "C" {
-extern Unk_80127330* D_80127330;
-s32 func_800CCD18(Unk_80127330*);
-u32 func_800CDE24(Unk_80127330_Entry*);
+extern Unk_800B4860* D_80127330;
 }
 
 #endif

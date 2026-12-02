@@ -24,8 +24,9 @@ class Unk_800B1B40 {
     virtual ~Unk_800B1B40();
     virtual void vfunc3() asm("func_800C05E4");
     virtual void vfunc4() asm("func_800C05D8");
+    // Each frame: draw (vfunc5), then update by dt (vfunc6).
     virtual void vfunc5() asm("func_800C043C");
-    virtual void vfunc6() asm("func_800C0434");
+    virtual void vfunc6(s32 dt) asm("func_800C0434");
     virtual s32 vfunc7() asm("func_800C0654");
     virtual s32 vfunc8() asm("func_800C064C");
 

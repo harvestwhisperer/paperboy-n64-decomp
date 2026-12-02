@@ -5,6 +5,18 @@
 
 class GolRenderDevice;
 
+// The colour func_800CAAAC takes by value. Unlike ColorRGBA it has a constructor: the callers
+// copy it to a temporary before packing it into a register (a POD struct is passed directly).
+struct Unk_800B46D8_Color {
+    /* 0x0 */ u8 r;
+    /* 0x1 */ u8 g;
+    /* 0x2 */ u8 b;
+    /* 0x3 */ u8 a;
+
+    Unk_800B46D8_Color() {
+    }
+};
+
 // Places the vptr of Unk_800B46D8 after its first 8 bytes (its real base is constructed by
 // func_800CE388).
 class Unk_800B46D8_Base {
