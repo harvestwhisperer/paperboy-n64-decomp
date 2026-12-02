@@ -666,7 +666,7 @@ segments:
       - [0x64F5C, textbin, pad/main_8006435C]
       - [0x64F60, .data, lib/libc/src/libc]
       - [0x65064, databin, pad/main_80064464]
-      - [0x65070, data, src/main/tu_7660]
+      - [0x65070, .data, src/main/tu_7660]
       - [0x6B080, data, src/main/tu_7FE0]
       - [0x6B720, .data, src/main/tu_9E10]
       - [0x6B724, databin, pad/main_8006AB24]
@@ -786,7 +786,8 @@ segments:
       - [0x79AC0, .data, lib/libultra/src/os/initialize]
       - { start: 0x79AE0, type: .bss, vram: 0x80078EE0, name: lib/libc/src/libc }
       - { start: 0x79AE0, type: bss, vram: 0x80078EE4, name: pad/main_80078EE4 }
-      - { start: 0x79AE0, type: bss, vram: 0x80078EF0, name: src/main/tu_7660 }
+      - { start: 0x79AE0, type: .bss, vram: 0x80078EF0, name: src/main/tu_7660 }
+      - { start: 0x79AE0, type: bss, vram: 0x80079354, name: pad/main_80079354 }
       - { start: 0x79AE0, type: bss, vram: 0x80079360, name: src/main/tu_7FE0 }
       - { start: 0x79AE0, type: bss, vram: 0x80079460, name: src/main/tu_D730 }
       - { start: 0x79AE0, type: bss, vram: 0x800864B0, name: src/main/tu_109C0 }

@@ -750,14 +750,16 @@ toupper,func,,80006940,80006940,,lib/libc/src/libc,global,tentative,
 shortsort,func,,80006960,80006960,,lib/libc/src/libc,global,tentative,
 swap,func,,80006A10,80006A10,,lib/libc/src/libc,global,tentative,
 func_80006A4C,func,,80006A4C,80006A4C,,lib/libc/src/libc,,auto,
-func_80006A60,func,,80006A60,80006A60,,src/main/tu_7660,,auto,
-func_80006C10,func,,80006C10,80006C10,,src/main/tu_7660,,auto,
-func_8000717C,func,,8000717C,8000717C,,src/main/tu_7660,,auto,
-func_80007294,func,,80007294,80007294,,src/main/tu_7660,,auto,
-func_800072E0,func,,800072E0,800072E0,,src/main/tu_7660,,auto,
-func_80007370,func,,80007370,80007370,,src/main/tu_7660,,auto,
-func_800073C8,func,,800073C8,800073C8,,src/main/tu_7660,,auto,
-func_800073D0,func,,800073D0,800073D0,,src/main/tu_7660,,auto,
+func_80006A60,func,,80006A60,80006A60,,src/main/tu_7660,,auto,SDK nnsched.c nnScCreateScheduler
+func_80006C10,func,,80006C10,80006C10,,src/main/tu_7660,,auto,SDK nnsched.c nnScEventHandler
+func_80006D50,func,,80006D50,80006D50,,src/main/tu_7660,,auto,SDK nnsched.c nnScExecuteAudio
+func_80006F50,func,,80006F50,80006F50,,src/main/tu_7660,,auto,SDK nnsched.c nnScExecuteGraphics
+func_8000717C,func,,8000717C,8000717C,,src/main/tu_7660,,auto,SDK nnsched.c nnScWaitTaskReady
+func_80007294,func,,80007294,80007294,,src/main/tu_7660,,auto,SDK nnsched.c nnScEventBroadcast
+func_800072E0,func,,800072E0,800072E0,,src/main/tu_7660,,auto,SDK nnsched.c nnScRemoveClient
+func_80007370,func,,80007370,80007370,,src/main/tu_7660,,auto,SDK nnsched.c nnScAddClient
+func_800073C8,func,,800073C8,800073C8,,src/main/tu_7660,,auto,SDK nnsched.c nnScGetGfxMQ
+func_800073D0,func,,800073D0,800073D0,,src/main/tu_7660,,auto,SDK nnsched.c nnScGetAudioMQ
 func_800073E0,func,,800073E0,800073E0,,src/main/tu_7FE0,,auto,
 func_8000752C,func,,8000752C,8000752C,,src/main/tu_7FE0,,auto,
 func_80007660,func,,80007660,80007660,,src/main/tu_7FE0,,auto,
@@ -3348,12 +3350,13 @@ __builtin_vec_delete,func,,80064340,800643F0,,lib/gcc/src/_op_vdel,global,lib,
 D_80064360,data,,80064360,80064410,0x100,lib/libc/src/libc,global,auto,
 D_80064460,data,,80064460,80064510,,lib/libc/src/libc,global,auto,
 D_80064464,data,,80064464,80064514,,pad/main_80064464,,auto,linker padding after libc's .data
-D_80064470,data,,80064470,80064520,,src/main/tu_7660,,auto,
-D_80064474,data,,80064474,80064524,,src/main/tu_7660,,auto,
-D_80064478,data,,80064478,80064528,,src/main/tu_7660,,auto,
-D_8006447C,data,,8006447C,8006452C,,src/main/tu_7660,,auto,
-D_80066480,data,,80066480,80066530,,src/main/tu_7660,,auto,
-D_80068480,data,,80068480,80068530,,src/main/tu_7660,,auto,
+D_80064470,data,,80064470,80064520,,src/main/tu_7660,global,auto,framecont: retrace count
+D_80064474,data,,80064474,80064524,,src/main/tu_7660,global,auto,nnsc_perf_index
+D_80064478,data,,80064478,80064528,,src/main/tu_7660,global,auto,nnsc_perf_flag
+D_8006447C,data,,8006447C,8006452C,,src/main/tu_7660,global,auto,nnsc_perf_ptr: the last finished frame's timings
+D_80064480,data,,80064480,80064530,,src/main/tu_7660,global,auto,scheduler thread stack
+D_80066480,data,,80066480,80066530,,src/main/tu_7660,global,auto,audio thread stack
+D_80068480,data,,80068480,80068530,,src/main/tu_7660,global,auto,graphics thread stack
 D_8006A480,data,,8006A480,8006A530,,src/main/tu_7FE0,,auto,
 D_8006AAD0,data,,8006AAD0,8006AB80,,src/main/tu_7FE0,,auto,
 D_8006AAD4,data,,8006AAD4,8006AB84,,src/main/tu_7FE0,,auto,
@@ -3586,8 +3589,9 @@ __osShutdown,data,,80078ECC,80078F7C,0x4,lib/libultra/src/os/initialize,global,l
 __OSGlobalIntMask,data,,80078ED0,80078F80,0x4,lib/libultra/src/os/initialize,global,lib,
 D_80078EE0,bss,,80078EE0,80078F90,0x4,lib/libc/src/libc,global,auto,
 D_80078EE4,bss,,80078EE4,80078F94,,pad/main_80078EE4,,auto,linker padding after libc's .bss
-D_80078EF0,bss,,80078EF0,80078FA0,,src/main/tu_7660,,auto,
-D_80079350,bss,,80079350,80079400,,src/main/tu_7660,,auto,
+D_80078EF0,bss,,80078EF0,80078FA0,,src/main/tu_7660,static,auto,nnsc_perf: per-frame timings (4)
+D_80079350,bss,,80079350,80079400,,src/main/tu_7660,static,auto,nnsc_perf_inptr: the frame being timed
+D_80079354,bss,,80079354,80079404,,pad/main_80079354,,auto,linker padding after tu_7660's .bss
 D_80079360,bss,,80079360,80079410,,src/main/tu_7FE0,,auto,
 D_80079460,bss,,80079460,80079510,,src/main/tu_D730,,auto,
 D_800864B0,bss,,800864B0,80086560,,src/main/tu_109C0,,auto,
