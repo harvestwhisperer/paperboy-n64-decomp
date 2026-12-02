@@ -162,6 +162,7 @@ segments:
       - [0x3D30, .rodata, src/main/tu_38440]
       - [0x3DB0, .rodata, src/main/tu_38BD0]
       - [0x3DC0, .rodata, src/main/tu_39890]
+      - [0x4048, rodatabin, pad/main_80003448]
       - [0x4050, .rodata, src/main/tu_3A0B0]
       - [0x40F0, .rodata, src/main/tu_3A620]
       - [0x4158, rodatabin, pad/main_80003558]

@@ -399,9 +399,10 @@ D_800031B4,rodata,,800031B4,800031B4,,src/main/tu_38BD0,literal,auto,
 D_800031B8,rodata,,800031B8,800031B8,,src/main/tu_38BD0,literal,auto,
 D_800031BC,rodata,,800031BC,800031BC,,src/main/tu_38BD0,,auto,
 D_800031C0,rodata,,800031C0,800031C0,,src/main/tu_39890,,auto,local copy of the vtable of a GolBillboard subclass (vfunc20 = func_80037FD0)
-D_80003270,rodata,,80003270,80003270,,src/main/tu_39890,,auto,""""""
+D_80003270,rodata,,80003270,80003270,,src/main/tu_39890,literal,auto,""""""
 _vt.12Unk_80003278,rodata,,80003278,80003278,,src/main/tu_39890,,auto,
 D_80003360,rodata,,80003360,80003360,,src/main/tu_39890,static,auto,local copy of _vt.12Unk_80000BF8 (the compiler emits it in each TU that constructs one)
+D_80003448,rodata,,80003448,80003448,,pad/main_80003448,,auto,linker padding after tu_39890's .rodata
 D_80003450,rodata,,80003450,80003450,,src/main/tu_3A0B0,literal,auto,empty string
 D_80003454,rodata,,80003454,80003454,,src/main/tu_3A0B0,literal,auto,float 127
 D_80003458,rodata,,80003458,80003458,,src/main/tu_3A0B0,literal,auto,float 32
