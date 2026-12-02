@@ -4,6 +4,8 @@
 #include "src/main/tu_4E9C0.h"
 #include "src/main/tu_DD50.h"
 
+Unk_8004DDA0* D_80076D80 = NULL;
+
 void Unk_8004DDA0::func_8004DB90(s32 arg) {
     func_8004DDC0(arg);
 }
