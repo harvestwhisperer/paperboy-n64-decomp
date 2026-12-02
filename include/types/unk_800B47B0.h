@@ -2,6 +2,7 @@
 #define UNK_800B47B0_H
 
 #include "common.h"
+#include "types/unk_800CEAC0.h"
 
 // tu_92FD0: the base of the level sections tu_94AA0, tu_96EA0 and tu_98090 build from a script
 // (func_800C4D2C fills its strings): a word, six heap strings, and two pure virtuals.
@@ -36,7 +37,7 @@ class Unk_800B47B0 {
     ~Unk_800B47B0();
     Unk_800B47B0() asm("func_800CAE88");
 
-    virtual void* vfunc1(void* arg) = 0;
+    virtual void* vfunc1(Unk_800CEAC0* arg, s32 a2) = 0;
     virtual void* vfunc2() = 0;
 };
 SIZE_ASSERT(Unk_800B47B0, 0x48);

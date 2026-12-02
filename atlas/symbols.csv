@@ -3969,7 +3969,8 @@ D_800B4924,rodata,,800B4924,800B49E4,,src/seg2/tu_967F0,,auto,
 D_800B492C,rodata,,800B492C,800B49EC,,src/seg2/tu_967F0,,auto,
 D_800B493C,rodata,,800B493C,800B49FC,,src/seg2/tu_967F0,,auto,
 D_800B4950,rodata,,800B4950,800B4A10,,src/seg2/tu_967F0,,auto,
-D_800B4960,rodata,,800B4960,800B4A20,,src/seg2/tu_96EA0,,auto,
+D_800B4960,rodata,,800B4960,800B4A20,,src/seg2/tu_96EA0,global,auto,_vt.12Unk_800B4960 (rename pending)
+D_800B4978,rodata,,800B4978,800B4A38,,pad/seg2_800B4978,,auto,linker padding after tu_96EA0's .rodata
 D_800B4980,rodata,,800B4980,800B4A40,,src/seg2/tu_97030,,auto,
 D_800B4988,rodata,,800B4988,800B4A48,,src/seg2/tu_97030,,auto,
 D_800B4990,rodata,,800B4990,800B4A50,,src/seg2/tu_97030,,auto,
@@ -3978,18 +3979,18 @@ D_800B4998,rodata,,800B4998,800B4A58,,src/seg2/tu_97030,,auto,
 D_800B499C,rodata,,800B499C,800B4A5C,,src/seg2/tu_97030,,auto,
 D_800B49A0,rodata,,800B49A0,800B4A60,,src/seg2/tu_97030,,auto,
 D_800B49A4,rodata,,800B49A4,800B4A64,,src/seg2/tu_97030,,auto,
-D_800B49B0,rodata,,800B49B0,800B4A70,,src/seg2/tu_98090,,auto,
-D_800B49B8,rodata,,800B49B8,800B4A78,,src/seg2/tu_98090,,auto,
-D_800B49C0,rodata,,800B49C0,800B4A80,,src/seg2/tu_98090,,auto,
-D_800B49CC,rodata,,800B49CC,800B4A8C,,src/seg2/tu_98090,,auto,
-D_800B49D4,rodata,,800B49D4,800B4A94,,src/seg2/tu_98090,,auto,
-D_800B49DC,rodata,,800B49DC,800B4A9C,,src/seg2/tu_98090,,auto,
-D_800B49E4,rodata,,800B49E4,800B4AA4,,src/seg2/tu_98090,,auto,
-D_800B49EC,rodata,,800B49EC,800B4AAC,,src/seg2/tu_98090,,auto,
-D_800B49F4,rodata,,800B49F4,800B4AB4,,src/seg2/tu_98090,,auto,
-D_800B49FC,rodata,,800B49FC,800B4ABC,,src/seg2/tu_98090,,auto,
-jtbl_800B4A08,rodata,,800B4A08,800B4AC8,,src/seg2/tu_98090,,auto,
-D_800B4A38,rodata,,800B4A38,800B4AF8,,src/seg2/tu_98090,,auto,
+D_800B49B0,rodata,,800B49B0,800B4A70,,src/seg2/tu_98090,literal,auto,"""ALIEN"""
+D_800B49B8,rodata,,800B49B8,800B4A78,,src/seg2/tu_98090,literal,auto,"""BRAIN"""
+D_800B49C0,rodata,,800B49C0,800B4A80,,src/seg2/tu_98090,literal,auto,"""DYNAMITE"""
+D_800B49CC,rodata,,800B49CC,800B4A8C,,src/seg2/tu_98090,literal,auto,"""FLAG"""
+D_800B49D4,rodata,,800B49D4,800B4A94,,src/seg2/tu_98090,literal,auto,"""FIRE"""
+D_800B49DC,rodata,,800B49DC,800B4A9C,,src/seg2/tu_98090,literal,auto,"""ZOMBIE"""
+D_800B49E4,rodata,,800B49E4,800B4AA4,,src/seg2/tu_98090,literal,auto,"""FROG"""
+D_800B49EC,rodata,,800B49EC,800B4AAC,,src/seg2/tu_98090,literal,auto,"""MBOX"""
+D_800B49F4,rodata,,800B49F4,800B4AB4,,src/seg2/tu_98090,literal,auto,"""ANIMAL"""
+D_800B49FC,rodata,,800B49FC,800B4ABC,,src/seg2/tu_98090,literal,auto,""".LDB"""
+jtbl_800B4A08,rodata,,800B4A08,800B4AC8,,src/seg2/tu_98090,literal,auto,
+D_800B4A38,rodata,,800B4A38,800B4AF8,,src/seg2/tu_98090,global,auto,_vt.12Unk_800B4A38 (rename pending)
 D_800B4A50,rodata,,800B4A50,800B4B10,,src/seg2/tu_98440,global,auto,_vt.12Unk_800B4A50 (rename pending)
 D_800B4B00,rodata,,800B4B00,800B4BC0,,src/seg2/tu_984C0,,auto,
 D_800B4B04,rodata,,800B4B04,800B4BC4,,src/seg2/tu_984C0,,auto,
@@ -5884,7 +5885,7 @@ func_800CEA74,func,,800CEA74,800CEBA4,,src/seg2/tu_967F0,,auto,
 func_800CEAC0,func,,800CEAC0,800CEBF0,,src/seg2/tu_96EA0,,auto,
 func_800CEB28,func,,800CEB28,800CEC58,,src/seg2/tu_96EA0,,auto,
 func_800CEB44,func,,800CEB44,800CEC74,,src/seg2/tu_96EA0,,auto,
-func_800CEB88,func,,800CEB88,800CECB8,,src/seg2/tu_96EA0,,auto,
+func_800CEB88,func,,800CEB88,800CECB8,,src/seg2/tu_96EA0,,auto,_._12Unk_800B4960 (rename pending)
 func_800CEBB4,func,,800CEBB4,800CECE4,,src/seg2/tu_96EA0,,auto,
 func_800CEBF4,func,,800CEBF4,800CED24,,src/seg2/tu_96EA0,,auto,
 func_800CEC18,func,,800CEC18,800CED48,,src/seg2/tu_96EA0,,auto,
@@ -5932,7 +5933,7 @@ func_800CFCB0,func,,800CFCB0,800CFDE0,,src/seg2/tu_98090,,auto,
 func_800CFE7C,func,,800CFE7C,800CFFAC,,src/seg2/tu_98090,,auto,
 func_800CFE9C,func,,800CFE9C,800CFFCC,,src/seg2/tu_98090,,auto,
 func_800CFEC4,func,,800CFEC4,800CFFF4,,src/seg2/tu_98090,,auto,
-func_800CFF94,func,,800CFF94,800D00C4,,src/seg2/tu_98090,,auto,
+func_800CFF94,func,,800CFF94,800D00C4,,src/seg2/tu_98090,,auto,_._12Unk_800B4A38 (rename pending)
 func_800CFFC0,func,,800CFFC0,800D00F0,,src/seg2/tu_98090,,auto,
 func_800D0000,func,,800D0000,800D0130,,src/seg2/tu_98090,,auto,
 func_800D0024,func,,800D0024,800D0154,,src/seg2/tu_98090,,auto,
@@ -8219,7 +8220,8 @@ D_80127494,data,,80127494,80127694,,src/seg2/tu_967F0,,auto,
 D_80127498,data,,80127498,80127698,,src/seg2/tu_967F0,,auto,
 D_801274A0,data,,801274A0,801276A0,,src/seg2/tu_967F0,,auto,
 D_801274A4,data,,801274A4,801276A4,,src/seg2/tu_967F0,,auto,
-D_801274C0,data,,801274C0,801276C0,,src/seg2/tu_96EA0,,auto,
+D_801274C0,data,,801274C0,801276C0,0x4,src/seg2/tu_96EA0,global,auto,
+D_801274C4,data,,801274C4,801276C4,,pad/seg2_801274C4,,auto,linker padding after tu_96EA0's .data
 D_801274D0,data,,801274D0,801276D0,,src/seg2/tu_97030,,auto,
 D_801274D8,data,,801274D8,801276D8,,src/seg2/tu_97030,,auto,
 D_801274DC,data,,801274DC,801276DC,,src/seg2/tu_97030,,auto,
@@ -8227,7 +8229,8 @@ D_801274E0,data,,801274E0,801276E0,,src/seg2/tu_97030,,auto,
 D_801274E4,data,,801274E4,801276E4,,src/seg2/tu_97030,,auto,
 D_801274E8,data,,801274E8,801276E8,,src/seg2/tu_97030,,auto,
 D_801274EC,data,,801274EC,801276EC,,src/seg2/tu_97030,,auto,
-D_80127530,data,,80127530,80127730,,src/seg2/tu_98090,,auto,
+D_80127530,data,,80127530,80127730,0x4,src/seg2/tu_98090,global,auto,
+D_80127534,data,,80127534,80127734,,pad/seg2_80127534,,auto,linker padding after tu_98090's .data
 D_80127540,data,,80127540,80127740,,src/seg2/tu_98F50,,auto,
 D_8012763C,data,,8012763C,8012783C,,src/seg2/tu_98F50,,auto,
 D_80127640,data,,80127640,80127840,,src/seg2/tu_98F50,,auto,

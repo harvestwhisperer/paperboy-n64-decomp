@@ -5,6 +5,8 @@
 
 extern "C" {
 s32 func_800C02F4(void);
+class Unk_800B1B40;
+extern Unk_800B1B40* D_801258D0;
 }
 
 #endif
