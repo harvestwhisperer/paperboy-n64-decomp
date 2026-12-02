@@ -19,6 +19,8 @@ struct Unk_800CB950 {
     Unk_800CB950(Unk_80128FD8* aa, Unk_80128FD8* bb, s32 cc)
         : a((Unk_800B4700*)aa), b((Unk_800B4700*)bb), c(cc) {
     }
+    Unk_800CB950(Unk_800B4700* aa, Unk_800B4700* bb, s32 cc) : a(aa), b(bb), c(cc) {
+    }
 };
 
 #endif

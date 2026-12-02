@@ -217,6 +217,8 @@ class Unk_80128FD8 : public Unk_80128FD8_Base {
   public:
     /* 0x034 */ u8 pad34[0x1D8 - 0x34];
     /* 0x1D8 */ u32 unk1D8;
+    s32 func_80106DA0(s32 kind) asm("func_80106DA0");
+    s32 func_80106EA4(s32 kind) asm("func_80106EA4");
 };
 
 // Three words GameSubContext clears together (twice: 0x18C, 0x1A4).
