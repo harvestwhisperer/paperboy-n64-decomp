@@ -90,3 +90,9 @@ _._12Unk_80003140,src/main/tu_38440,1,"code matches; compiled, it becomes the ke
 __12Unk_80003140,src/main/tu_38440,1,code matches; parked with the destructor
 func_80121700,src/seg2/tu_E9AE0,1,v0/v1 and t-register choices in three blocks (flags constant; jump-table base; string copy)
 func_80121E50,src/seg2/tu_E9AE0,1,material and the index swap s0/s1
+func_80123340,src/seg2/tu_EB720,1,register allocation (factory/count swap s0/s1) and scheduling of the vfunc9 arguments
+func_801234F4,src/seg2/tu_EB720,1,register allocation (this s1/s2; the next pointer kept in a0 and s2)
+func_80123654,src/seg2/tu_EB720,2,register allocation and scheduling in the particle loop
+func_80123864,src/seg2/tu_EB720,1,register allocation in the free-list branch
+func_801238E8,src/seg2/tu_EB720,2,register allocation (this s3/s4); the draw-index setup copies the base three times
+func_80123C08,src/seg2/tu_EB720,1,scheduling of the triangle-index increments

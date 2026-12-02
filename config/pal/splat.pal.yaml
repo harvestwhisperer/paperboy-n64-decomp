@@ -1019,6 +1019,7 @@ segments:
       - [0x8573C, rodatabin, pad/seg2_800BD25C]
       - [0x85740, .rodata, src/seg2/tu_EAD50]
       - [0x85800, .rodata, src/seg2/tu_EB720]
+      - [0x85838, rodatabin, pad/seg2_800BD358]
       - [0x85840, .rodata, src/seg2/tu_ECC20]
       - [0x85968, rodatabin, pad/seg2_800BD488]
       - [0x85970, .rodata, src/seg2/tu_ED560]
