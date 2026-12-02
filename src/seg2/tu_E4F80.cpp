@@ -1,23 +1,53 @@
 #include "common.h"
+#include "types/unk_800BC9F0.h"
 
-INCLUDE_ASM("src/seg2/tu_E4F80", func_8011CBA0);
+void Unk_800BC9F0::vfunc12() {
+    Unk_800BC6D0::vfunc12();
+}
 
-INCLUDE_ASM("src/seg2/tu_E4F80", func_8011CBBC);
+void Unk_800BC9F0::vfunc11(s32 active) {
+    Unk_800BC6D0::vfunc11(active);
+}
 
-INCLUDE_ASM("src/seg2/tu_E4F80", func_8011CBD8);
+void Unk_800BC9F0::vfunc10() {
+    Unk_800BC6D0::vfunc10();
+}
 
-INCLUDE_ASM("src/seg2/tu_E4F80", func_8011CBF4);
+void Unk_800BC9F0::vfunc9() {
+    Unk_800BC6D0::vfunc9();
+}
 
-INCLUDE_ASM("src/seg2/tu_E4F80", func_8011CC10);
+s32 Unk_800BC9F0::vfunc4() {
+    Unk_800BC6D0::vfunc4();
+    return 0;
+}
 
-INCLUDE_ASM("src/seg2/tu_E4F80", func_8011CC30);
+s32 Unk_800BC9F0::vfunc3(s32 dt) {
+    return Unk_800BC6D0::vfunc3(dt);
+}
 
-INCLUDE_ASM("src/seg2/tu_E4F80", func_8011CC4C);
+void Unk_800BC9F0::vfunc2() {
+    Unk_800BC6D0::vfunc2();
+}
 
-INCLUDE_ASM("src/seg2/tu_E4F80", func_8011CC68);
+void Unk_800BC9F0::vfunc6(s32 type, void* owner, Unk_8011AFC4* record) {
+    Unk_800BC6D0::vfunc6(type, owner, record);
+}
 
 INCLUDE_RODATA("src/seg2/tu_E4F80", D_800BC9F0);
 
+#ifdef NON_MATCHING
+// differs: rename pending (_._12Unk_800BC9F0, _vt.12Unk_800BC9F0)
+Unk_800BC9F0::~Unk_800BC9F0() {
+}
+#else
 INCLUDE_ASM("src/seg2/tu_E4F80", func_8011CC84);
+#endif
 
+#ifdef NON_MATCHING
+// differs: rename pending (_vt.12Unk_800BC9F0)
+Unk_800BC9F0::Unk_800BC9F0() {
+}
+#else
 INCLUDE_ASM("src/seg2/tu_E4F80", func_8011CCA8);
+#endif
