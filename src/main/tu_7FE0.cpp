@@ -171,6 +171,8 @@ void func_80007660(void) {  // differs: unverified draft (paperboy-n64)
 INCLUDE_ASM("src/main/tu_7FE0", func_80007660);
 #endif
 
+// The compiler's static constructor and destructor of D_8006A480 (GameContext). The compiler
+// writes them after a TU's ordinary functions, so the TU ends here (research/decomp/main_tu_7FE0.md).
 INCLUDE_ASM("src/main/tu_7FE0", func_80007898);
 
 INCLUDE_ASM("src/main/tu_7FE0", func_800078B8);

@@ -2855,9 +2855,9 @@ bind__8HeapPoolUlPUcUl,func,,8004B100,8004B140,,src/main/tu_4B7D0,,tentative,
 reset__8HeapPool,func,,8004B1EC,8004B22C,,src/main/tu_4B7D0,,tentative,
 init__8HeapPoolPUcUlUl,func,,8004B268,8004B2A8,,src/main/tu_4B7D0,,tentative,
 __8HeapPool,func,,8004B2F8,8004B338,,src/main/tu_4B7D0,,tentative,
-func_8004B370,func,,8004B370,8004B3B0,,src/main/tu_4BF70,,auto,
-func_8004B390,func,,8004B390,8004B3D0,,src/main/tu_4BF70,,auto,
-func_8004B3BC,func,,8004B3BC,8004B3FC,,src/main/tu_4BF70,,auto,
+func_8004B370,func,,8004B370,8004B3B0,,src/main/tu_4BF70,,auto,static constructor of D_800768F0
+func_8004B390,func,,8004B390,8004B3D0,,src/main/tu_4BF70,,auto,pops the heap-id stack
+func_8004B3BC,func,,8004B3BC,8004B3FC,,src/main/tu_4BF70,,auto,pushes a heap id for operator new
 __builtin_delete,func,,8004B3F0,8004B430,,src/main/tu_4BF70,,named,
 __builtin_new,func,,8004B414,8004B454,,src/main/tu_4BF70,,named,
 func_8004B460,func,,8004B460,8004B4A0,,src/main/tu_4C060,,auto,
@@ -3505,9 +3505,9 @@ D_800768B4,data,,800768B4,80076964,,src/main/tu_49630,global,auto,OSIoMesg of Ro
 D_800768CC,data,,800768CC,8007697C,,src/main/tu_49630,global,auto,message buffer of D_800768D0
 D_800768D0,data,,800768D0,80076980,,src/main/tu_49630,global,auto,OSMesgQueue of RomFile's PI DMA
 D_800768E8,data,,800768E8,80076998,,pad/main_800768E8,,auto,linker padding after tu_49630's .data
-D_800768F0,data,,800768F0,800769A0,,src/main/tu_4BF70,,auto,
-D_80076B00,data,,80076B00,80076BB0,,src/main/tu_4BF70,,auto,
-D_80076B40,data,,80076B40,80076BF0,,src/main/tu_4BF70,,auto,
+D_800768F0,data,,800768F0,800769A0,,src/main/tu_4BF70,global,auto,the HeapPool operator new/delete use
+D_80076B00,data,,80076B00,80076BB0,,src/main/tu_4BF70,global,auto,heap-id stack (16) for operator new
+D_80076B40,data,,80076B40,80076BF0,,src/main/tu_4BF70,global,auto,heap-id stack top
 D_80076B50,data,,80076B50,80076C00,,src/main/tu_4C060,,auto,
 D_80076B54,data,,80076B54,80076C04,,src/main/tu_4C060,,auto,
 D_80076C34,data,,80076C34,80076CE4,,src/main/tu_4C060,,auto,
