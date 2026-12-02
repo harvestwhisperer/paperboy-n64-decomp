@@ -183,3 +183,28 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - Once a callee is defined before its callers (as reverse inline order requires), the compiler
   inlines it one level by itself; paperboy-n64 sometimes wrote that level out by hand
   (`tu_2B9C0`: `vfunc1`, `func_8002B1D0` around the recursive `func_8002B3B0`).
+- A local declared inside a loop body keeps the loop top-tested (`sltu; beqz` at the top, `j`
+  back): the C++ block's notes stop jump.c from copying the exit test. Declared before the
+  loop, the same loop is rotated (`if (n) do ... while`). Both forms occur in one function
+  (`func_8001A008`: outer loop top-tested, inner rotated); a top-tested loop behind its own
+  `if (count != 0)` is an explicit guard around a loop with an in-body declaration
+  (`Unk_80002AC8::vfunc5`, `func_800301C4`).
+- A loop bound compared with `slt` against a register is a local (`s32 bits = 32;`), not a
+  literal (`slti`): the loop header is a join, so cse never sees the constant
+  (`func_8001AE20`, inlined into `func_8001ADA0` from one `static inline` helper).
+- `u32 n = count; return total / n;` loads the divisor first; `total / count` loads it second
+  (`func_8001B0F8`).
+- The `(T*)(i * sizeof(T) + (u32)base)` form (offset + base) also fixes element addresses in
+  loops and accessors (`Unk_80002AC8::vfunc5`, `Unk_80001820::vfunc20`).
+- Two floats the ROM keeps on the stack and reads back as registers are a small array
+  (`f32 rad[2]`), not two `volatile`s (`Unk_80001820::vfunc20`); a 16-byte buffer reused as a
+  `Vec3f` and then a quaternion sets the frame size (`func_8001EBF0`).
+- A Vec3f lerp written per component with a temporary (`d.x = v->x * s; ... v->x = a->x +
+  d.x;`) keeps the ROM's stores of the temporary (`Unk_80001820::vfunc4`).
+- A one-slot loop (`i < N_ANIM_SLOTS`, 1) compiles to `beq i, $zero` back with a `u32`
+  counter and `blez` with `s32` (`func_8001FF28`).
+- A `switch` on masked bits inside a loop is a binary decision tree on the middle case with
+  every case constant hoisted into a register (`func_800300CC`, `func_800301C4`).
+- Junk after a vtable can read as one more `{0, function}` entry (`0, func_8000C6A0` after
+  `TiledSurface`'s, `0, func_801221F8` after `Unk_80002AC8`'s, `open__9GolStreamPCcll` after
+  `Unk_80002C28`'s): count slots from a subclass's vtable or from pal, where the junk differs.
