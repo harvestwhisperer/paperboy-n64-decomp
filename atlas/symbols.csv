@@ -136,10 +136,11 @@ jtbl_80000EB0,rodata,,80000EB0,80000EB0,,src/main/tu_11890,literal,auto,
 D_80000ED0,rodata,,80000ED0,80000ED0,,src/main/tu_11890,literal,auto,
 D_80000ED4,rodata,,80000ED4,80000ED4,,src/main/tu_11890,literal,auto,
 D_80000ED8,rodata,,80000ED8,80000ED8,,pad/main_80000ED8,,auto,linker padding after tu_11890's .rodata
-D_80000EE0,rodata,,80000EE0,80000EE0,,src/main/tu_11B40,,auto,
-D_80000EE4,rodata,,80000EE4,80000EE4,,src/main/tu_11B40,,auto,
-_vt.12Unk_80000EF0,rodata,,80000EF0,80000EF0,,src/main/tu_11B40,,auto,
-_vt.12Unk_80000FA0,rodata,,80000FA0,80000FA0,,src/main/tu_11B40,,auto,
+D_80000EE0,rodata,,80000EE0,80000EE0,,src/main/tu_11B40,literal,auto,
+D_80000EE4,rodata,,80000EE4,80000EE4,,src/main/tu_11B40,literal,auto,
+_vt.12Unk_80000EF0,rodata,,80000EF0,80000EF0,,src/main/tu_11B40,static,auto,local copy (the compiler emits it in each TU that constructs one)
+_vt.12Unk_80000FA0,rodata,,80000FA0,80000FA0,,src/main/tu_11B40,global,auto,
+D_80000FD8,rodata,,80000FD8,80000FD8,,pad/main_80000FD8,,auto,linker padding after tu_11B40's .rodata
 D_80000FE0,rodata,,80000FE0,80000FE0,,src/main/tu_12480,literal,auto,string .bmp (D_8006F610 points to it)
 D_80000FE8,rodata,,80000FE8,80000FE8,,src/main/tu_12480,literal,auto,
 jtbl_80000FF0,rodata,,80000FF0,80000FF0,,src/main/tu_12480,,auto,
@@ -1055,7 +1056,7 @@ func_80011500,func,,80011500,80011510,,src/main/tu_11B40,,auto,
 func_8001150C,func,,8001150C,8001151C,,src/main/tu_11B40,,auto,
 _._12Unk_80000FA0,func,,80011574,80011584,,src/main/tu_11B40,,auto,
 __12Unk_80000FA0,func,,800115C8,800115D8,,src/main/tu_11B40,,auto,
-_._12Unk_80000EF0,func,,80011614,80011624,,src/main/tu_11B40,,auto,
+_._12Unk_80000EF0,func,,80011614,80011624,,src/main/tu_11B40,static,auto,local copy of Unk_80000EF0's implicit destructor
 func_80011630,func,,80011630,80011640,,src/main/tu_11B40,,auto,
 func_80011668,func,,80011668,80011678,,src/main/tu_11B40,,auto,
 func_800116A8,func,,800116A8,800116B8,,src/main/tu_11B40,,auto,
@@ -3390,7 +3391,8 @@ D_8006B5E0,data,,8006B5E0,8006B690,,src/main/tu_DD50,,auto,
 D_8006C5F0,data,,8006C5F0,8006C6A0,,src/main/tu_E2C0,,auto,
 D_8006D5F0,data,,8006D5F0,8006D6A0,,src/main/tu_109C0,,auto,
 D_8006F5F8,data,,8006F5F8,8006F6A8,,src/main/tu_109C0,,auto,initial $sp set by entrypoint (top of a .data stack)
-D_8006F600,data,,8006F600,8006F6B0,,src/main/tu_11B40,,auto,
+D_8006F600,data,,8006F600,8006F6B0,,src/main/tu_11B40,global,auto,heap id for Unk_80000FA0's arrays (-1)
+D_8006F604,data,,8006F604,8006F6B4,,pad/main_8006F604,,auto,linker padding after tu_11B40's .data
 D_8006F610,data,,8006F610,8006F6C0,,src/main/tu_12480,,auto,
 D_8006F614,data,,8006F614,8006F6C4,,pad/main_8006F614,,auto,linker padding after tu_12480's .data
 D_8006F620,data,,8006F620,8006F6D0,,src/main/tu_18120,,auto,

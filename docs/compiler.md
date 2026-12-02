@@ -183,3 +183,8 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - Once a callee is defined before its callers (as reverse inline order requires), the compiler
   inlines it one level by itself; paperboy-n64 sometimes wrote that level out by hand
   (`tu_2B9C0`: `vfunc1`, `func_8002B1D0` around the recursive `func_8002B3B0`).
+- A struct copy followed by a float store whose value was loaded before the copy (no reload,
+  the address-taken local's own store sunk below) comes from an inline setter taking the object
+  pointer and the float by value (`func_800113CC`, `setPartVec2`).
+- `if (p != NULL) return a; return b;` puts `b` first (`bnez` to `a`); `if (p == NULL) return b;
+  return a;`, the ternary or an if/else all give the ROM's fall-through to `a` (`func_800117D8`).

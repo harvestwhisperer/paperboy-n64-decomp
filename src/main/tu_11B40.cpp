@@ -1,57 +1,150 @@
 #include "common.h"
+#include "types/gol_bin_parser.h"
+#pragma implementation "unk_80000FA0.h"
+#include "types/unk_80000FA0.h"
+#include "types/unk_800400C0.h"
+#include "src/main/tu_11B40.h"
+#include "src/main/tu_4BF70.h"
+#include "src/main/tu_7FE0.h"
 
-INCLUDE_RODATA("src/main/tu_11B40", D_80000EE0);
+s32 D_8006F600 = -1;
 
-INCLUDE_ASM("src/main/tu_11B40", func_80010F40);
+void Unk_80000FA0::vfunc6(const char* name, s32 useBinaryParser) {
+    if (this->parts) {
+        this->vfunc3();
+    }
 
-INCLUDE_RODATA("src/main/tu_11B40", _vt.12Unk_80000EF0);
+    GolFileParser* file;
+    if (useBinaryParser) {
+        file = new GolBinParser();
+        if (!file)
+            __assert("", NULL, 0, NULL);
+        file->setExtension(".adb");
+    } else {
+        file = new Unk_80000EF0();
+        if (!file)
+            __assert("", NULL, 0, NULL);
+    }
 
-INCLUDE_ASM("src/main/tu_11B40", func_80011118);
+    file->selectDriver(name);
 
-INCLUDE_ASM("src/main/tu_11B40", func_8001124C);
+    u32 token;
+    while ((token = file->nextToken()) != 0) {
+        switch (token) {
+            case 0x27:
+                this->trackData.func_80020548(file);
+                break;
+            case 0x2B:
+                this->vfunc4(file);
+                break;
+            case 0x2C:
+                this->vfunc5(file);
+                break;
+            default:
+                file->parseError(0);
+                break;
+        }
+    }
 
-INCLUDE_ASM("src/main/tu_11B40", func_800113CC);
+    file->close();
+    delete file;
+}
 
-INCLUDE_ASM("src/main/tu_11B40", func_80011500);
+void Unk_80000FA0::vfunc4(GolFileParser* file) {
+    this->numTracks = file->beginArray();
+    func_8004B3BC(D_8006F600);
+    this->tracks = new CmbModelPartTrack[this->numTracks];
+    if (!this->tracks)
+        __assert("", NULL, 0, NULL);
+    func_8004B390();
 
-INCLUDE_ASM("src/main/tu_11B40", func_8001150C);
+    for (u32 i = 0; i < this->numTracks; i++) {
+        this->tracks[i].rotStart = file->readInt();
+        this->tracks[i].rotTimeBase = file->readInt();
+        this->tracks[i].rotCount = file->readInt();
+        this->tracks[i].offsetStart = file->readInt();
+        this->tracks[i].offsetTimeBase = file->readInt();
+        this->tracks[i].offsetCount = file->readInt();
+    }
+    file->expectToken(TOKEN_CLOSE_BRACE);
+}
 
-INCLUDE_RODATA("src/main/tu_11B40", _vt.12Unk_80000FA0);
+void Unk_80000FA0::vfunc5(GolFileParser* file) {
+    this->numParts = file->beginArray();
+    func_8004B3BC(D_8006F600);
+    this->parts = new CmbModelPartData[this->numParts];
+    if (!this->parts)
+        __assert("", NULL, 0, NULL);
+    func_8004B390();
 
-INCLUDE_ASM("src/main/tu_11B40", _._12Unk_80000FA0);
+    this->GolNameTable::vfunc2(this->numParts);
+    for (u32 i = 0; i < this->numParts; i++) {
+        char name[8];
 
-INCLUDE_ASM("src/main/tu_11B40", __12Unk_80000FA0);
+        if (file->nextToken() != 0x2C) {
+            file->parseError(0x13);
+        }
+        file->nextToken();
+        strncpy(name, (char*)file->stringValue, sizeof(name));
+        this->addName(name, &this->parts[i]);
+        this->parts[i].read(file);
+    }
+    file->expectToken(TOKEN_CLOSE_BRACE);
+}
 
-INCLUDE_ASM("src/main/tu_11B40", _._12Unk_80000EF0);
+// Stores a part's vec2 (three floats and a fourth).
+static inline void setPartVec2(CmbModelPartData* part, Vec3f* v, f32 w) {
+    *(Vec3f*)part->vec2 = *v;
+    part->vec2[3] = w;
+}
 
-INCLUDE_ASM("src/main/tu_11B40", func_80011630);
+void Unk_80000FA0::func_800113CC() {
+    for (u32 i = 0; i < this->numParts; i++) {
+        Vec3f u;
+        Vec3f v;
+        f32 w;
 
-INCLUDE_ASM("src/main/tu_11B40", func_80011668);
+        this->func_80011668(i, &v, &w);
+        v.y = -v.y;
+        setPartVec2(&this->parts[i], &v, w);
 
-INCLUDE_ASM("src/main/tu_11B40", func_800116A8);
+        this->func_800116D0(i, &u);
+        u.y = -u.y;
+        *(Vec3f*)this->parts[i].vec1 = u;
 
-INCLUDE_ASM("src/main/tu_11B40", func_800116D0);
+        this->parts[i].getPos(&v.x);
+        v.y = -v.y;
+        this->parts[i].setPos(&v.x);
+    }
+    this->trackData.func_80020DB0();
+}
 
-INCLUDE_ASM("src/main/tu_11B40", func_8001170C);
+void func_80011500(s32 heap) {
+    D_8006F600 = heap;
+}
 
-INCLUDE_ASM("src/main/tu_11B40", func_80011734);
+void Unk_80000FA0::vfunc3() {
+    this->trackData.func_80020E40();
+    if (this->tracks) {
+        delete[] this->tracks;
+        this->tracks = NULL;
+    }
+    if (this->parts) {
+        delete[] this->parts;
+        this->parts = NULL;
+    }
+    this->GolNameTable::vfunc3();
+    this->numTracks = 0;
+    this->numParts = 0;
+}
 
-INCLUDE_ASM("src/main/tu_11B40", func_8001175C);
+Unk_80000FA0::~Unk_80000FA0() {
+    this->vfunc3();
+}
 
-INCLUDE_ASM("src/main/tu_11B40", func_80011784);
-
-INCLUDE_ASM("src/main/tu_11B40", func_800117AC);
-
-INCLUDE_ASM("src/main/tu_11B40", func_800117B4);
-
-INCLUDE_ASM("src/main/tu_11B40", func_800117C0);
-
-INCLUDE_ASM("src/main/tu_11B40", func_800117D8);
-
-INCLUDE_ASM("src/main/tu_11B40", func_80011828);
-
-INCLUDE_ASM("src/main/tu_11B40", func_80011844);
-
-INCLUDE_ASM("src/main/tu_11B40", func_80011864);
-
-INCLUDE_ASM("src/main/tu_11B40", func_80011870);
+Unk_80000FA0::Unk_80000FA0() {
+    this->tracks = NULL;
+    this->numTracks = 0;
+    this->parts = NULL;
+    this->numParts = 0;
+}
