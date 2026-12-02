@@ -2931,39 +2931,39 @@ func_8004D22C,func,,8004D22C,8004D26C,,src/main/tu_4D370,,auto,
 func_8004D24C,func,,8004D24C,8004D28C,,src/main/tu_4D370,,auto,
 func_8004D324,func,,8004D324,8004D364,,src/main/tu_4D370,,auto,
 func_8004D350,func,,8004D350,8004D390,,src/main/tu_4D370,,auto,
-func_8004D380,func,,8004D380,8004D3C0,,src/main/tu_4DF80,,auto,
-func_8004D3EC,func,,8004D3EC,8004D42C,,src/main/tu_4DF80,,auto,
-func_8004D44C,func,,8004D44C,8004D48C,,src/main/tu_4DF80,,auto,
-func_8004D478,func,,8004D478,8004D4B8,,src/main/tu_4DF80,,auto,
-func_8004D4A4,func,,8004D4A4,8004D4E4,,src/main/tu_4DF80,,auto,
-func_8004D4C8,func,,8004D4C8,8004D508,,src/main/tu_4DF80,,auto,
-func_8004D524,func,,8004D524,8004D564,,src/main/tu_4DF80,,auto,
-func_8004D560,func,,8004D560,8004D5A0,,src/main/tu_4DF80,,auto,
-func_8004D5B8,func,,8004D5B8,8004D5F8,,src/main/tu_4DF80,,auto,
-func_8004D5DC,func,,8004D5DC,8004D61C,,src/main/tu_4DF80,,auto,
-func_8004D5F0,func,,8004D5F0,8004D630,,src/main/tu_4DF80,,auto,
-func_8004D614,func,,8004D614,8004D654,,src/main/tu_4DF80,,auto,
-func_8004D6B8,func,,8004D6B8,8004D6F8,,src/main/tu_4DF80,,auto,
-func_8004D704,func,,8004D704,8004D744,,src/main/tu_4DF80,,auto,
-func_8004D758,func,,8004D758,8004D798,,src/main/tu_4DF80,,auto,
-func_8004D77C,func,,8004D77C,8004D7BC,,src/main/tu_4DF80,,auto,
-func_8004D7A0,func,,8004D7A0,8004D7E0,,src/main/tu_4DF80,,auto,
-func_8004D7C0,func,,8004D7C0,8004D800,,src/main/tu_4E3C0,,auto,
-func_8004D908,func,,8004D908,8004D948,,src/main/tu_4E3C0,,auto,
-func_8004D9EC,func,,8004D9EC,8004DA2C,,src/main/tu_4E3C0,,auto,
-func_8004DA68,func,,8004DA68,8004DAA8,,src/main/tu_4E3C0,,auto,
-func_8004DB0C,func,,8004DB0C,8004DB4C,,src/main/tu_4E3C0,,auto,
-func_8004DB18,func,,8004DB18,8004DB58,,src/main/tu_4E3C0,,auto,
-func_8004DB44,func,,8004DB44,8004DB84,,src/main/tu_4E3C0,,auto,
-func_8004DB70,func,,8004DB70,8004DBB0,,src/main/tu_4E770,,auto,
-func_8004DB90,func,,8004DB90,8004DBD0,,src/main/tu_4E790,,auto,
-func_8004DBAC,func,,8004DBAC,8004DBEC,,src/main/tu_4E790,,auto,
-func_8004DC00,func,,8004DC00,8004DC40,,src/main/tu_4E790,,auto,
-func_8004DC54,func,,8004DC54,8004DC94,,src/main/tu_4E790,,auto,
-func_8004DCF4,func,,8004DCF4,8004DD34,,src/main/tu_4E790,,auto,
-func_8004DD68,func,,8004DD68,8004DDA8,,src/main/tu_4E790,,auto,
-func_8004DD74,func,,8004DD74,8004DDB4,,src/main/tu_4E790,,auto,
-func_8004DDA0,func,,8004DDA0,8004DDE0,,src/main/tu_4E790,,auto,
+func_8004D380,func,,8004D380,8004D3C0,,src/main/tu_4DF80,,auto,Unk_8004D5DC: play a bank sound (player func_8004CCF4)
+func_8004D3EC,func,,8004D3EC,8004D42C,,src/main/tu_4DF80,,auto,Unk_8004D5DC: player func_8004CDC0 for a bank sound
+func_8004D44C,func,,8004D44C,8004D48C,,src/main/tu_4DF80,,auto,Unk_8004D5DC: player func_8004D054 for its group
+func_8004D478,func,,8004D478,8004D4B8,,src/main/tu_4DF80,,auto,Unk_8004D5DC: player func_8004D0B8 for its group
+func_8004D4A4,func,,8004D4A4,8004D4E4,,src/main/tu_4DF80,,auto,Unk_8004D5DC: bank has the sound id
+func_8004D4C8,func,,8004D4C8,8004D508,,src/main/tu_4DF80,,auto,Unk_8004D5DC: player func_8004C8B8 for a bank sound
+func_8004D524,func,,8004D524,8004D564,,src/main/tu_4DF80,,auto,Unk_8004D5DC: close
+func_8004D560,func,,8004D560,8004D5A0,,src/main/tu_4DF80,,auto,Unk_8004D5DC: open a bank by name
+func_8004D5B8,func,,8004D5B8,8004D5F8,,src/main/tu_4DF80,,auto,Unk_8004D5DC destructor (rename to _._12Unk_8004D5DC)
+func_8004D5DC,func,,8004D5DC,8004D61C,,src/main/tu_4DF80,,auto,Unk_8004D5DC constructor (label kept)
+func_8004D5F0,func,,8004D5F0,8004D630,,src/main/tu_4DF80,,auto,Unk_8004D7A0: set sound id and sound
+func_8004D614,func,,8004D614,8004D654,,src/main/tu_4DF80,,auto,"Unk_8004D7A0: sound for an id (variants in turn, D_80076D60)"
+func_8004D6B8,func,,8004D6B8,8004D6F8,,src/main/tu_4DF80,,auto,Unk_8004D7A0: allocate count ids/sounds
+func_8004D704,func,,8004D704,8004D744,,src/main/tu_4DF80,,auto,Unk_8004D7A0: free
+func_8004D758,func,,8004D758,8004D798,,src/main/tu_4DF80,,auto,Unk_8004D7A0: set loaded and name
+func_8004D77C,func,,8004D77C,8004D7BC,,src/main/tu_4DF80,,auto,Unk_8004D7A0 destructor (rename to _._12Unk_8004D7A0)
+func_8004D7A0,func,,8004D7A0,8004D7E0,,src/main/tu_4DF80,,auto,Unk_8004D7A0 (sound bank) constructor (label kept)
+func_8004D7C0,func,,8004D7C0,8004D800,,src/main/tu_4E3C0,,auto,"Unk_8004DB44: bank by name, loading the .SRB if missing"
+func_8004D908,func,,8004D908,8004D948,,src/main/tu_4E3C0,,auto,Unk_8004DB44: load a bank
+func_8004D9EC,func,,8004D9EC,8004DA2C,,src/main/tu_4E3C0,,auto,Unk_8004DB44: grow the bank array by 20
+func_8004DA68,func,,8004DA68,8004DAA8,,src/main/tu_4E3C0,,auto,Unk_8004DB44: free all banks
+func_8004DB0C,func,,8004DB0C,8004DB4C,,src/main/tu_4E3C0,,auto,Unk_8004DB44: activate
+func_8004DB18,func,,8004DB18,8004DB58,,src/main/tu_4E3C0,,auto,Unk_8004DB44 destructor (rename to _._12Unk_8004DB44)
+func_8004DB44,func,,8004DB44,8004DB84,,src/main/tu_4E3C0,,auto,Unk_8004DB44 (bank list) constructor (label kept)
+func_8004DB70,func,,8004DB70,8004DBB0,,src/main/tu_4E770,,auto,Unk_8004DB70 (named sound) constructor (label kept)
+func_8004DB90,func,,8004DB90,8004DBD0,,src/main/tu_4E790,,auto,Unk_8004DDA0: calls func_8004DDC0
+func_8004DBAC,func,,8004DBAC,8004DBEC,,src/main/tu_4E790,,auto,Unk_8004DDA0: sound by name (unused first argument)
+func_8004DC00,func,,8004DC00,8004DC40,,src/main/tu_4E790,,auto,Unk_8004DDA0: sound by name
+func_8004DC54,func,,8004DC54,8004DC94,,src/main/tu_4E790,,auto,Unk_8004DDA0: add a sound (variant of a same-named one)
+func_8004DCF4,func,,8004DCF4,8004DD34,,src/main/tu_4E790,,auto,Unk_8004DDA0: free all sounds
+func_8004DD68,func,,8004DD68,8004DDA8,,src/main/tu_4E790,,auto,Unk_8004DDA0: activate
+func_8004DD74,func,,8004DD74,8004DDB4,,src/main/tu_4E790,,auto,Unk_8004DDA0 destructor (rename to _._12Unk_8004DDA0)
+func_8004DDA0,func,,8004DDA0,8004DDE0,,src/main/tu_4E790,,auto,Unk_8004DDA0 (sound registry) constructor (label kept)
 func_8004DDC0,func,,8004DDC0,8004DE00,,src/main/tu_4E9C0,,auto,
 func_8004E0E0,func,,8004E0E0,8004E120,,src/main/tu_4ECE0,,auto,
 func_8004E250,func,,8004E250,8004E290,,src/main/tu_4EE50,,auto,
@@ -3510,10 +3510,10 @@ D_80076C34,data,,80076C34,80076CE4,,src/main/tu_4C060,,auto,
 D_80076D20,data,,80076D20,80076DD0,,src/main/tu_4C370,,auto,
 D_80076D30,data,,80076D30,80076DE0,,src/main/tu_4C630,,auto,
 D_80076D40,data,,80076D40,80076DF0,,src/main/tu_4C630,,auto,
-D_80076D50,data,,80076D50,80076E00,,src/main/tu_4DF80,,auto,
-D_80076D60,data,,80076D60,80076E10,,src/main/tu_4DF80,,auto,
-D_80076D70,data,,80076D70,80076E20,,src/main/tu_4DF80,,auto,
-D_80076D80,data,,80076D80,80076E30,,src/main/tu_4E790,,auto,
+D_80076D50,data,,80076D50,80076E00,,src/main/tu_4D370,global,auto,Unk_8004D350* the sound player (set by its constructor)
+D_80076D60,data,,80076D60,80076E10,,src/main/tu_4DF80,global,auto,u32 counter picking sound variants
+D_80076D70,data,,80076D70,80076E20,,src/main/tu_4E3C0,global,auto,Unk_8004DB44* the bank list (set by its constructor)
+D_80076D80,data,,80076D80,80076E30,,src/main/tu_4E790,global,auto,Unk_8004DDA0* the sound registry (set by its constructor)
 gspF3DEX2_NoN_fifoDataStart,data,,80076D90,80076E40,0x420,rsp/gspF3DEX2_NoN_fifo,global,lib,F3DEX2.NoN fifo 2.08 data
 n_aspMainDataStart,data,,800771B0,80077260,0x2B0,rsp/n_aspMain,global,lib,n_audio microcode data
 jumptable,data,,80077460,80077510,,lib/libmus/src/player,global,lib,
