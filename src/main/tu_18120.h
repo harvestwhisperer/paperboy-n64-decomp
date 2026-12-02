@@ -5,13 +5,12 @@
 #include "types/gol_font_base.h"
 #include "types/gol_img_file.h"
 #include "types/gol_paletted_texture.h"
+// Until their users include it directly: the TU cut from this one.
+#include "src/main/tu_19B90.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void func_80018F90(void* arg0, Rect16970* a1, Rect16970* a2, Rect16970* a3, f32 sx, f32 sy);
-void func_80019080(s32 heap);
-int func_8001908C(const void* a, const void* b);
 extern const char D_80001530[];
 extern s32 D_8006F620;
 extern GolTexture* D_8006F624;

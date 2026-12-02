@@ -46,8 +46,8 @@ void Unk_80004028::func_8003E250(const char* name) {
     this->pan = 0x80;
 }
 
-void Unk_80004028::vfunc9(s32 tempo) {
-    MusHandleSetTempo(this->handle, tempo & 0xFFFF);
+void Unk_80004028::vfunc9(u16 tempo) {
+    MusHandleSetTempo(this->handle, tempo);
 }
 
 void func_8003E42C(s32 heapId) {

@@ -1,5 +1,6 @@
 #include "common.h"
 #include "types/gol_bin_parser.h"
+#include "types/unk_8004b74c.h"
 #include "src/main/tu_4C630.h"
 #include "src/main/tu_4D0D0.h"
 #include "src/main/tu_4ECE0.h"
@@ -19,7 +20,7 @@ static inline void expectCloseBrace(GolFileParser* parser) {
 // Reads `<name>.SMB`: the effect names of sound set `slot`, each followed by token 0x29 or 0x2A
 // (the effect's flag).
 void func_8004E0E0(const char* name, u8 slot) {
-    void* sets = D_80076D40;
+    Unk_8004C74C* sets = D_80076D40;
     char path[16];
     GolBinParser parser;
     char effect[8];
@@ -33,7 +34,7 @@ void func_8004E0E0(const char* name, u8 slot) {
     count = parser.readInt();
     parser.expectToken(8);
     parser.expectToken(5);
-    func_8004C4D0(sets, slot, count);
+    sets->func_8004C4D0(slot, count);
     for (i = 0; i < count; i++) {
         s32 flag;
         s32 token;
@@ -44,7 +45,7 @@ void func_8004E0E0(const char* name, u8 slot) {
         if (token != 0x29) {
             flag = token == 0x2A;
         }
-        func_8004C4FC(sets, effect, slot, i, flag);
+        sets->func_8004C4FC(effect, slot, i, flag);
     }
     expectCloseBrace(&parser);
     parser.close();

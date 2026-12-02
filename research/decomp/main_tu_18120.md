@@ -1,4 +1,4 @@
-# src/main/tu_18120 — GolFontBase, bitmap fonts cut from an image
+# src/main/tu_18120 — GolFontBase, bitmap fonts cut from an image (building, measuring, drawing)
 
 ## Summary
 - Purpose: `GolFontBase` (Lego Racers name, tentative): builds a glyph table from a font image:
@@ -43,24 +43,21 @@
 | `func_800187B0` | draw a `GolString` scaled into a box | NON_MATCHING tier 3 |
 | `func_80018A1C` | the clip rectangle (screen when NULL), clamped | NON_MATCHING tier 2 |
 | `func_80018B94` | draw `count` glyphs of `D_8008CA90` | NON_MATCHING tier 3 |
-| `func_80018F2C` / `func_80018F6C` | static constructor / destructor of `D_8008CA40` | asm (see below) |
-| `func_80018F90` | clip a glyph's rectangles (scaled) | matching |
-| `func_80019080`, `func_8001908C` | set the heap id; glyph comparator | matching |
-| `func_800190B8`, `func_80019250` | draw a `GolString` / C string | matching |
-| `func_80019398` | binary search for a character | matching |
-| `func_80019408`, `func_80019520` | measure a C string / `GolString` | NON_MATCHING tier 1 |
-| `func_80019648`, `func_80019724` | count separator / glyph columns | NON_MATCHING tier 1 |
-| `func_80019800`…`func_80019E48` | pass 1 (column reader, reset, build, ctor/dtor, accessors) | matching |
+| `func_80018F2C` / `func_80018F6C` | static constructor / destructor of `D_8008CA40` | asm (see `main_tu_8260.md`: the compiler emits the destructor first) |
+
+The functions from `func_80018F90` on are `tu_19B90` (pass 3 cut).
 
 ## Open questions
-- TU boundary: `func_80018F2C`/`func_80018F6C` are the static init/fini of `D_8008CA40`, which
-  a file emits after all its functions, so a TU ends after `func_80018F6C` and another starts at
-  `func_80018F90`. Supporting it: the code before the cut has inlined copies of
-  `func_80018F90` (in `func_80018B94`), `func_80019398` (in `func_800190B8`, `func_80019250`,
-  `func_800187B0`, the measurers) and `func_80019520` (in `func_800187B0`), all defined after
-  it, as a header's inline methods would be (with the second file as their
-  `#pragma implementation`). Written here as `static inline` helpers (`findGlyph`, `clipGlyph`,
-  `drawString`, `glyphWidth`) until the cut.
+- TU boundary (cut at ROM 0x19B90, pass 3): `func_80018F2C`/`func_80018F6C` are the static
+  init/fini of `D_8008CA40`, which a file emits after its ordinary functions. The code before
+  the cut has inlined copies of `func_80018F90` (in `func_80018B94`), `func_80019398` (in
+  `func_800190B8`, `func_80019250`, `func_800187B0`, the measurers) and `func_80019520` (in
+  `func_800187B0`), all in `tu_19B90`, as a header's inline methods would be (with `tu_19B90`
+  as their `#pragma implementation`). Written here as `static inline` helpers (`findGlyph`,
+  `glyphWidth`, `drawString`, `clipGlyph`) until the header carries them.
+- `.data` `D_8006F620`..`D_8006F628` stay here: `D_8006F628` is a global `char*` whose literal
+  (`D_800014F0`) starts this TU's `.rodata`. `D_8006F630`/`D_80070508` are `tu_1AA60`'s.
+  `_vt.11GolFontBase` is here: its key function `vfunc1` is.
 - `GolRenderDevice::vfunc66` takes no argument (called so in `func_800179CC`); `vfunc63`,
   `vfunc64`, `vfunc65` take the bit depth and return limits (u32).
 

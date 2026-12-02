@@ -1,6 +1,7 @@
 #include "common.h"
 #include "types/audio.h"
 #include "types/sfx.h"
+#include "types/unk_8004b74c.h"
 #include "types/gol_bin_parser.h"
 #include "src/main/tu_43DD0.h"
 #include "src/main/tu_4C630.h"
@@ -25,7 +26,7 @@ static inline void expectCloseBrace(GolFileParser* parser) {
 // (token 0x29), a flag (0x2A) and a volume in percent (0x2F, last); adds every sound whose effect
 // is found to the table D_80076D80.
 void func_8004DDC0(const char* name) {  // differs: one switch case constant in $a3 instead of $v0
-    void* sets = D_80076D40;
+    Unk_8004C74C* sets = D_80076D40;
     void* table = D_80076D80;
     char path[16];
     GolStream::setCurrentDir("GAMEDATA\\AUDIO");
@@ -82,7 +83,7 @@ void func_8004DDC0(const char* name) {  // differs: one switch case constant in 
                     }
                 }
                 parser.expectToken(6);
-                id = func_8004C590(sets, effect);
+                id = sets->func_8004C590(effect);
                 if (id >= 0) {
                     Unk_8004DB70* entry = ((Unk_8004DDA0*)table)->func_8004DC54(group);
                     entry->effect = id;

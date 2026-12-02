@@ -1,4 +1,5 @@
 #include "common.h"
+#include "types/unk_800050C0.h"
 #include "types/unk_80005020.h"
 
 s32 Unk_80005020::vfunc17(Unk_800051A0* pakFile, const char* path, s32 length) {
@@ -16,9 +17,9 @@ s32 Unk_80005020::vfunc17(Unk_800051A0* pakFile, const char* path, s32 length) {
     }
 
     Unk_800051A0* o = this->unk30;
-    Unk_800051A0_Sub* stone = o->unkC;
-    Unk_800051A0_Sub* findStone = stone;
-    N64ControllerSystem& ncs = *stone->unk4;
+    Unk_800050C0* stone = o->unkC;
+    Unk_800050C0* findStone = stone;
+    N64ControllerSystem& ncs = *stone->system;
 
     if (this->openFlags & 1) {
         u16 companyCode;
@@ -53,7 +54,7 @@ s32 Unk_80005020::sync() {
 
 s32 Unk_80005020::rawWrite(void* buf, s32 len) {
     Unk_800051A0* o = this->unk30;
-    N64ControllerSystem* ncs = o->unkC->unk4;
+    N64ControllerSystem* ncs = o->unkC->system;
     s32 r = ncs->pfsReadWriteFile(&o->pfs, this->fileNo, 1, this->fileOffset, len, (u8*)buf);
     if (r == 6)
         return 0xE;
@@ -62,7 +63,7 @@ s32 Unk_80005020::rawWrite(void* buf, s32 len) {
 }
 
 s32 Unk_80005020::rawRead(void* buf, s32 len, s32* out) {
-    N64ControllerSystem* ncs = this->unk30->unkC->unk4;
+    N64ControllerSystem* ncs = this->unk30->unkC->system;
     *out = 0;
     s32 r = ncs->pfsReadWriteFile(&this->unk30->pfs, this->fileNo, 0, this->fileOffset, len, (u8*)buf);
     if (r == 6)

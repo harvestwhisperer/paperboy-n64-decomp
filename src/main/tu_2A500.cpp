@@ -1,7 +1,10 @@
 #include "common.h"
 #include "PR/os_vi.h"
 #include "types/render/draw_state.h"
+#include "src/main/tu_2A500.h"
 #include "src/main/tu_2A930.h"
+
+u64 D_80070BA0[0x2000 / sizeof(u64)];
 
 static const s32 D_800026E0[] = {
     OS_VI_NTSC_LPN1, OS_VI_NTSC_LPF1, OS_VI_NTSC_LAN1, OS_VI_NTSC_LAF1,
@@ -50,7 +53,7 @@ s32 Unk_800025D0::vfunc1() {
     s32 vimode = D_800026E0[idx];
     OSViMode* vi_mode = &osViModeTable[vimode];
     if (this->unkD038 == 0) {
-        osCreateScheduler(&this->scheduler, D_80072BA0, 0x13, vimode, 1);
+        osCreateScheduler(&this->scheduler, D_80070BA0 + ARRAY_COUNT(D_80070BA0), 0x13, vimode, 1);
         this->unkD038 = 1;
     } else {
         osViSetMode(vi_mode);

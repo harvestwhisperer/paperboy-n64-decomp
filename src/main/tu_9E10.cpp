@@ -14,10 +14,10 @@ void Unk_80000830::func_80009210() {
     }
 }
 
-void Unk_80000830::func_80009270(s32 arg1) {
+Unk_80004028* Unk_80000830::func_80009270(s32 track) {
     this->func_80009210();
     GolStream::setCurrentDir("GAMEDATA\\AUDIO\\AUDION64");
-    this->unk80 = this->unk7C->vfunc4(arg1);
+    return this->unk80 = this->unk7C->vfunc4(track);
 }
 
 void Unk_80000830::func_800092F8() {

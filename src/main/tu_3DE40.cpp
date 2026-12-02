@@ -7,16 +7,6 @@
 #include "src/main/tu_4BF70.h"
 #include "src/main/tu_7FE0.h"
 
-// The file size through a pointer, as an inline accessor reads it.
-static inline u32 sizeOf(RomFile* f) {
-    return f->fileSize;
-}
-
-// The largest free block of a heap, through the pool pointer.
-static inline u32 maxFree(HeapPool* pool, s32 id) {
-    return pool->heaps[id].maxFreeBlockSize();
-}
-
 #ifdef NON_MATCHING
 s32 Unk_80003E38::vfunc1(s32 channels) {  // differs: four config loads are scheduled after two more stores
     Unk_80000AE0 file;
@@ -29,12 +19,12 @@ s32 Unk_80003E38::vfunc1(s32 channels) {  // differs: four config loads are sche
         __assert(D_80003D9C, 0, 0, 0);
     }
     func_8004B3BC(D_80074114);
-    this->ptrbank = new u8[sizeOf(&file)];
+    this->ptrbank = new u8[file.getFileSize()];
     func_8004B390();
     if (this->ptrbank == NULL) {
         __assert(D_80003D9C, 0, 0, 0);
     }
-    if (file.readAt(0, this->ptrbank, sizeOf(&file), &nread)) {
+    if (file.readAt(0, this->ptrbank, file.getFileSize(), &nread)) {
         __assert(D_80003D9C, 0, 0, 0);
     }
     file.close();
@@ -44,7 +34,7 @@ s32 Unk_80003E38::vfunc1(s32 channels) {  // differs: four config loads are sche
     this->wbk = (u8*)func_80048D60(&file);
     file.close();
     func_8004B3BC(D_80074114);
-    size = maxFree(&D_800768F0, D_80074114) - 0x1000;
+    size = D_800768F0.maxFree(D_80074114) - 0x1000;
     this->heap = new u8[size];
     func_8004B390();
     if (this->heap == NULL) {

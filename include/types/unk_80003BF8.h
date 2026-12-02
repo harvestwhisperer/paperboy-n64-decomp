@@ -118,7 +118,7 @@ class Unk_80003BA0 {
     virtual void vfunc6(f32 volume) = 0;
     virtual void vfunc7(f32 pan) = 0;
     virtual void vfunc8() = 0;
-    virtual void vfunc9(s32 tempo) = 0;
+    virtual void vfunc9(u16 tempo) = 0;
 };
 
 #endif

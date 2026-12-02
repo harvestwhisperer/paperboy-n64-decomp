@@ -69,6 +69,10 @@ struct HeapPool {
     s32 alloc(s32 size, u32 alignShift);
     void free(s32 idx);
     u32 maxFreeSize();
+    // The largest free block of heap `id`.
+    u32 maxFree(s32 id) {
+        return this->heaps[id].maxFreeBlockSize();
+    }
     void bumpId(s32 idx);
     void mergeIds(s32 idxA, s32 idxB);
     void freePtr(void* ptr);

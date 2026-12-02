@@ -464,3 +464,28 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - A destructor or constructor whose atlas row is still a placeholder can be compiled now:
   `asm(".globl func_X\n.set func_X, _._5Class")` gives the asm callers the old name (the
   reverse of the pass-2 aliases), so the class's vtable compiles too (`tu_DBDA0`, `tu_DE960`).
+- Static initialisation: defining a global with a constructor makes cc1pln64 emit
+  `_GLOBAL_.D.<global>` before `_GLOBAL_.I.<global>`, after the TU's ordinary functions, with
+  every `-O2` flag combination tried (`-g`, `-fno-default-inline`, `#pragma interface`/
+  `implementation`, statics, class statics). The ROM has the constructor first in every pair
+  (`tu_8260`, `tu_D730`, `tu_18120`, `tu_1AA60`); only `-O3`/`-finline-functions` gives I before
+  D, and it emits the whole TU in reverse. A TU with only a constructor (`tu_4BF70`) compiles
+  to the ROM's code under the name `_GLOBAL_.I.<global>`.
+- A `li.s` float literal goes into `.rodata` where its function stands (modern-asn64); the ROM
+  can have a later function's string before it (`tu_4C370`: "GAMEDATA" before
+  `func_8004B898`'s 150.0f). Kept as an `INCLUDE_RODATA` stub.
+- An array indexed by a loaded value, `*((char*)table + offset)` with `s32 offset = i * 8`,
+  keeps the ROM's `lw; sll` before the table's `lui`; `table[i]` hoists the `lui` into a branch
+  delay slot (`func_8004B460`).
+- A getter whose result comes back through a branch-likely in `$v0` (`bnel ...; li $v0, 1`)
+  came from early returns on a local copy of the tested pointer (`func_8004C00C`); without the
+  copy the result is built in another register and moved.
+- A pointer an inline helper returns is copied into its saved register after the load
+  (`addu $s2, $v0, $zero`): `set = soundSet(slot)` rather than `set = sets->banks[slot]`
+  (`func_8004BE54`). `(u8)((u32)x >> 16)` as an index gives `srl 14; andi 0x3FC`.
+- `if (p != NULL) { ... } else { memset(...); }` puts the `NULL` block last behind a `beql`;
+  `if (p == NULL)` first lays it out first (`func_8004BA30`).
+- An argument passed on to a callee that ignores it is still in the call (`a1` copied):
+  declare the callee with the parameter (`Unk_8004D350::func_8004CF78(s32)`).
+- `new T[n]` of a class with an implicit inline constructor and a destructor gives the ROM's
+  cookie, loop and inlined base/member constructors (`func_8002DCD0`, `func_8004D24C`).

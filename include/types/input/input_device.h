@@ -186,8 +186,8 @@ class ControllerDevice : public InputDevice {
 
 class InputDevice::Callback {
   public:
-    virtual void onPressed(ControllerDevice* dev, s32 code, s32 userData) = 0;
-    virtual void onReleased(ControllerDevice* dev, s32 code, s32 userData) = 0;
+    virtual void onPressed(InputDevice* dev, s32 code, s32 userData) = 0;
+    virtual void onReleased(InputDevice* dev, s32 code, s32 userData) = 0;
     virtual void onRepeat(InputDevice* dev, s32 code, s32 userData) = 0;
 };
 

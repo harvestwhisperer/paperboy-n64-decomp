@@ -11,8 +11,7 @@ func_8001DCFC,src/main/tu_1BE30,2,branch layout and register use in the pixel-pa
 func_800176EC,src/main/tu_18120,2,register allocation and the branch layout around the first assert
 func_8003D240,src/main/tu_3DE40,1,four config loads are scheduled after two more stores
 func_8003DAB8,src/main/tu_3DE40,1,the node argument is copied to $a2 before the first test instead of after the head load
-func_80007660,src/main/tu_7FE0,2,register allocation of the running total (a1/s1) and one instruction more
-func_800078DC,src/main/tu_7FE0,1,the code matches; the ROM has 8 bytes of linker padding after its jump table (TU boundary before func_80007A60)
+func_80007660,src/main/tu_8260,2,register allocation of the running total (a1/s1) and one instruction more
 func_8003D99C,src/main/tu_3DE40,1,the node argument is copied to $a2 before the first test instead of after the head load
 func_8003CA40,src/main/tu_3D640,2,the zero constant lives in one callee-saved register; the ROM reloads it after the pan
 func_8003CC08,src/main/tu_3D640,2,one more callee-saved register; same zero-constant reuse as func_8003CA40
@@ -49,10 +48,10 @@ func_8003A0D4,src/main/tu_3A950,1,"arg.flags is loaded before the surface and ca
 func_800383C0,src/main/tu_38BD0,2,`verts` stays in $s7 where the ROM spills it (frame 0x98 vs 0xA0); a beq for a beql; one instruction shorter
 func_8002CD78,src/main/tu_2D1C0,1,"du/dv registers t3/t4 swapped, three instructions scheduled differently"
 func_800178D0,src/main/tu_18120,2,8-bit loop: keeps its y < h entry test and y = 0 (the ROM folds both into beqz and the top delay slot)
-func_80019648,src/main/tu_18120,1,"column address built through $v0, not in $a2 (twice)"
-func_80019724,src/main/tu_18120,1,"column address built through $v0, not in $a2 (twice)"
-func_80019408,src/main/tu_18120,1,register allocation: str/width and i/w swapped; the width clamp branch inverted
-func_80019520,src/main/tu_18120,1,register allocation: i/w swapped; the width clamp branch inverted
+func_80019648,src/main/tu_19B90,1,"column address built through $v0, not in $a2 (twice)"
+func_80019724,src/main/tu_19B90,1,"column address built through $v0, not in $a2 (twice)"
+func_80019408,src/main/tu_19B90,1,register allocation: str/width and i/w swapped; the width clamp branch inverted
+func_80019520,src/main/tu_19B90,1,register allocation: i/w swapped; the width clamp branch inverted
 func_800179CC,src/main/tu_18120,3,draft: layout differs
 func_80017F80,src/main/tu_18120,3,draft: word-wrap measuring; block layout differs (0x504 vs 0x42C)
 func_800183AC,src/main/tu_18120,3,draft: word-wrapped drawing; block layout differs (0x51C vs 0x404)
@@ -191,3 +190,9 @@ func_800CA40C,src/seg2/tu_90C10,1,device and its vtable in swapped registers
 func_800CAAE0,src/seg2/tu_90C10,1,matches; the base destructor's atlas row is still func_800CE338
 func_80116838,src/seg2/tu_DE960,3,unverified draft (0x454 vs 0x4A0)
 func_80116CD8,src/seg2/tu_DE960,3,unverified draft of the OBB separating-axis test (0xAC4 vs 0xB6C)
+func_8004B370,src/main/tu_4BF70,1,static constructor's name only (needs rename to _GLOBAL_.I.D_800768F0)
+func_8004B63C,src/main/tu_4C060,1,this and arg in s0/s1 swapped
+func_8004C134,src/main/tu_4C630,1,matches as _._12Unk_8004C158 (needs the rename)
+func_8002DE34,src/main/tu_2DC10,1,"matches; compiled, this key function emits the vtable (D_80002A78, needs the rename to _vt.12Unk_80002A78)"
+func_8002DF60,src/main/tu_2DC10,1,matches as _._12Unk_80002A78 with the vtable renamed
+func_8002DFA8,src/main/tu_2DC10,1,matches with the vtable renamed _vt.12Unk_80002A78

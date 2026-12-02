@@ -43,3 +43,7 @@
 ## Open questions
 - `func_80048024` is `vfunc6` (slot 6, the per-frame update) and the others keep paperboy-n64's
   slot names; no names with evidence yet.
+
+## Reported to the coordinator (pass 3)
+- `func_pal_80048A54`/`func_pal_80048A5C` are linker junk, not functions: cut them as a pal-only
+  `pad/` textbin after `tu_48AD0` and delete the two rows (needs config/tus edits outside M1's list).
