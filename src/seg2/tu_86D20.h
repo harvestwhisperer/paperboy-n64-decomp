@@ -6,6 +6,7 @@
 
 extern "C" {
 extern Unk_800B1938* D_80125894;
+s32 func_800BE940(void);
 }
 
 #endif

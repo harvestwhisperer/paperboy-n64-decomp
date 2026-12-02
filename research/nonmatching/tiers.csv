@@ -110,3 +110,7 @@ func_800C26D4,src/seg2/tu_8A720,1,"matches; waits for the vtable's name (_vt.12U
 func_800CDB20,src/seg2/tu_94AA0,1,"matches; waits for its name (_._12Unk_800B4860), the vtable's and the base destructor's (_._12Unk_800B47B0)"
 func_800CDB4C,src/seg2/tu_94AA0,1,"matches; waits for the vtable's name (_vt.12Unk_800B4860)"
 func_800CDE8C,src/seg2/tu_94AA0,1,"matches; waits for its name (_._12Unk_800CDEF0)"
+func_800BE768,src/seg2/tu_85BC0,2,"levelName's address kept in a saved register (one more saved register, frame 0xC0)"
+func_800BE940,src/seg2/tu_86D20,2,"the last button test becomes sltu; the ROM branches with v0 = 1 in the delay slot"
+func_800BFA94,src/seg2/tu_86D20,1,"matches; waits for its name (_._12Unk_800B1938) and the vtable's"
+func_800BFAC0,src/seg2/tu_86D20,1,"matches; waits for the vtable's name (_vt.12Unk_800B1938)"
