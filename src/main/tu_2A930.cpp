@@ -10,8 +10,8 @@
 // Viewport rectangle -> RSP viewport, and the aspect ratio unless it is fixed. vscale is four
 // times the usual half size; vfunc2 scales the projection by 1/4 to match.
 static inline void N64Camera_setVp(N64Camera* cam) {
-    u32 w = cam->viewport.w - cam->viewport.x;
-    u32 h = cam->viewport.h - cam->viewport.y;
+    u32 w = cam->viewport.right - cam->viewport.left;
+    u32 h = cam->viewport.bottom - cam->viewport.top;
     if (!(cam->flags & CAMERA_FIXED_ASPECT)) {
         cam->aspect = (f32)(s32)w / (f32)(s32)h;
     }
@@ -21,8 +21,8 @@ static inline void N64Camera_setVp(N64Camera* cam) {
     cam->vp.vp.vscale[1] = h * 16;
     cam->vp.vp.vscale[2] = 0x1FF;
     cam->vp.vp.vtrans[2] = 0x1FF;
-    cam->vp.vp.vtrans[0] = ((u16)cam->viewport.x + w) * 4;
-    cam->vp.vp.vtrans[1] = ((u16)cam->viewport.y + h) * 4;
+    cam->vp.vp.vtrans[0] = ((u16)cam->viewport.left + w) * 4;
+    cam->vp.vp.vtrans[1] = ((u16)cam->viewport.top + h) * 4;
 }
 
 void N64Camera::vfunc11() {
@@ -87,12 +87,12 @@ void N64Camera::vfunc2() {  // differs: f0/f2 swapped for the window width term
     f32 near2 = 2.0f * this->nearClip;
 
     if (this->flags & CAMERA_WINDOW) {
-        f32 sx = (1.0f / (this->field_104 - this->field_FC)) * 0.25f;
-        f32 sy = (1.0f / (this->field_108 - this->field_100)) * 0.25f;
+        f32 sx = (1.0f / (this->window.right - this->window.left)) * 0.25f;
+        f32 sy = (1.0f / (this->window.bottom - this->window.top)) * 0.25f;
         this->proj[0][0] = near2 * sx;
-        this->proj[2][0] = (this->field_FC + this->field_104) * -sx;
+        this->proj[2][0] = (this->window.left + this->window.right) * -sx;
         this->proj[1][1] = -(near2 * sy);
-        this->proj[2][1] = (this->field_108 + this->field_100) * sy;
+        this->proj[2][1] = (this->window.bottom + this->window.top) * sy;
     } else {
         f32 angle = this->fov * 0.008726646f;
         f32 cot = __cosf(angle) / __sinf(angle);
@@ -246,11 +246,11 @@ inline void N64Camera::func_8002AB80(GolRenderDevice* device) {
     this->device = device;
     if (device != NULL) {
         GolSurface* surface = device->vfunc6();
-        if (this->viewport.h == 0 || this->viewport.w == 0) {
-            this->viewport.x = 0;
-            this->viewport.y = 0;
-            this->viewport.w = surface->unk26;
-            this->viewport.h = surface->unk28;
+        if (this->viewport.bottom == 0 || this->viewport.right == 0) {
+            this->viewport.left = 0;
+            this->viewport.top = 0;
+            this->viewport.right = surface->unk26;
+            this->viewport.bottom = surface->unk28;
         }
         this->func_8002AAF8();
         this->flags |= CAMERA_VIEW_DIRTY | CAMERA_PROJ_DIRTY;
@@ -262,10 +262,10 @@ inline void N64Camera::func_8002AAF8() {
 }
 
 inline void N64Camera::vfunc4(Viewport* rect) {
-    this->viewport.x = rect->x;
-    this->viewport.w = rect->w;
-    this->viewport.y = rect->y;
-    this->viewport.h = rect->h;
+    this->viewport.left = rect->left;
+    this->viewport.right = rect->right;
+    this->viewport.top = rect->top;
+    this->viewport.bottom = rect->bottom;
     this->func_8002AAF8();
     if (this->flags & CAMERA_WINDOW) {
         this->func_800141D8((f32*)&this->frustum);
@@ -355,11 +355,11 @@ inline void N64Camera::vfunc5(CameraWindow* window) {
         centre[0] = window->left + w * 0.5f;
         centre[1] = window->top + h * 0.5f;
         f32 half = extent * *(f32*)D_80072BA0 * 0.5f;
-        this->field_FC = centre[0] - half;
-        this->field_104 = centre[0] + half;
-        this->field_100 = centre[1] - half;
-        this->field_108 = centre[1] + half;
+        this->window.left = centre[0] - half;
+        this->window.right = centre[0] + half;
+        this->window.top = centre[1] - half;
+        this->window.bottom = centre[1] + half;
     } else {
-        *(CameraWindow*)&this->field_FC = *window;
+        *(CameraWindow*)&this->window.left = *window;
     }
 }

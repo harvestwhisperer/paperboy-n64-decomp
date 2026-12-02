@@ -50,11 +50,12 @@ struct SceneTarget {
 };
 
 // Screen rectangle; w/h hold the right/bottom edges (N64Camera subtracts x/y from them).
+// A screen rectangle by its edges (right and bottom exclusive), in pixels.
 struct Viewport {
-    s32 x, y, w, h;
+    s32 left, top, right, bottom;
 };
 
-// A near-plane window (GolCameraBase::field_FC..field_108 hold one).
+// A near-plane window (GolCameraBase::window).
 struct CameraWindow {
     f32 left;
     f32 top;
@@ -87,10 +88,7 @@ struct GolCameraBase {
     /* 0x028 */ s32 field_28;
     /* 0x02C */ u32 flags;
     /* 0x030 */ FrustumData frustum;
-    /* 0x0FC */ f32 field_FC;
-    /* 0x100 */ f32 field_100;
-    /* 0x104 */ f32 field_104;
-    /* 0x108 */ f32 field_108;
+    /* 0x0FC */ CameraWindow window;  // the explicit near-plane window (flags & CAMERA_WINDOW)
     /* 0x10C */ Viewport viewport;
     /* 0x11C */ // vptr
 

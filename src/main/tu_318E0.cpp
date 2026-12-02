@@ -407,7 +407,7 @@ void N64RenderContext::func_80031D18(Gfx** pgfx, N64Camera* camera) {
     gSPPerspNormalize(gfx++, camera->perspNorm);
     gDPPipeSync(gfx++);
     Viewport sc = camera->viewport;
-    gDPSetScissor(gfx++, G_SC_NON_INTERLACE, sc.x, sc.y, sc.w, sc.h);
+    gDPSetScissor(gfx++, G_SC_NON_INTERLACE, sc.left, sc.top, sc.right, sc.bottom);
     *pgfx = gfx;
 }
 
@@ -904,12 +904,12 @@ void N64RenderContext::func_8003471C() {
     Viewport vp = this->unk8->viewport;
     s32 full = FALSE;
     Gfx* gfx;
-    if (vp.x == 0 && vp.y == 0 && vp.w == this->surface->unk26) {
-        full = vp.h == this->surface->unk28;
+    if (vp.left == 0 && vp.top == 0 && vp.right == this->surface->unk26) {
+        full = vp.bottom == this->surface->unk28;
     }
     if (!full && this->dl[this->frame].reserve(&gfx, 10)) {
         Gfx* start = gfx;
-        gDPSetScissor(gfx++, G_SC_NON_INTERLACE, vp.x, vp.y, vp.w, vp.h);
+        gDPSetScissor(gfx++, G_SC_NON_INTERLACE, vp.left, vp.top, vp.right, vp.bottom);
         this->dl[this->frame].func_8002BC14(gfx - start);
     }
 }
@@ -918,8 +918,8 @@ void N64RenderContext::func_80034884() {
     Viewport vp = this->unk8->viewport;
     s32 full = FALSE;
     Gfx* gfx;
-    if (vp.x == 0 && vp.y == 0 && vp.w == this->surface->unk26) {
-        full = vp.h == this->surface->unk28;
+    if (vp.left == 0 && vp.top == 0 && vp.right == this->surface->unk26) {
+        full = vp.bottom == this->surface->unk28;
     }
     if (!full && this->dl[this->frame].reserve(&gfx, 10)) {
         Gfx* start = gfx;

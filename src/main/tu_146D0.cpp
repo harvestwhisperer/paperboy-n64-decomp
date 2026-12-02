@@ -155,10 +155,10 @@ void GolCameraBase::func_800141D8(f32* out) {
     this->node->vfunc17(out);
 
     f32 ratio = this->farClip / this->nearClip;
-    farExt[0] = this->field_FC * ratio;
-    farExt[2] = this->field_104 * ratio;
-    farExt[1] = this->field_100 * ratio;
-    farExt[3] = this->field_108 * ratio;
+    farExt[0] = this->window.left * ratio;
+    farExt[2] = this->window.right * ratio;
+    farExt[1] = this->window.top * ratio;
+    farExt[3] = this->window.bottom * ratio;
     this->field_20 = farExt[3] - farExt[1];
     this->field_1C = farExt[2] - farExt[0];
 
@@ -178,22 +178,22 @@ void GolCameraBase::func_800141D8(f32* out) {
     dir[1] = farExt[3];
     this->node->vfunc2(dir, out + 12);
 
-    dir[0] = this->field_FC;
-    dir[1] = this->field_100;
+    dir[0] = this->window.left;
+    dir[1] = this->window.top;
     dir[2] = this->nearClip;
     f32* c15 = out + 15;
     this->node->vfunc2(dir, c15);
 
-    dir[1] = this->field_108;
+    dir[1] = this->window.bottom;
     f32* c21 = out + 21;
     this->node->vfunc2(dir, c21);
 
-    dir[0] = this->field_104;
-    dir[1] = this->field_100;
+    dir[0] = this->window.right;
+    dir[1] = this->window.top;
     f32* c18 = out + 18;
     this->node->vfunc2(dir, c18);
 
-    dir[1] = this->field_108;
+    dir[1] = this->window.bottom;
     this->node->vfunc2(dir, out + 24);
 
     e0[0] = out[3] - out[15];
@@ -619,10 +619,10 @@ inline s32 GolCameraBase::func_80015038() {
 inline GolCameraBase::GolCameraBase() {
     node = NULL;
     flags = 3;
-    viewport.x = 0;
-    viewport.w = 0;
-    viewport.y = 0;
-    viewport.h = 0;
+    viewport.left = 0;
+    viewport.right = 0;
+    viewport.top = 0;
+    viewport.bottom = 0;
     sceneTarget = NULL;
     field_28 = 0;
     fov = 40.0f;
