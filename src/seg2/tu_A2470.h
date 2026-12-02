@@ -8,6 +8,9 @@ extern "C" {
 void func_800DA3E8(s32);
 void func_800DA6A8(Unk_800DA834*);
 void func_800DA720(Unk_800DA834*);
+struct Unk_800DA074* func_800DA770(s32 table, const char* name, s32 count);
+void func_800DA588(s32 table, const char* name);
+void func_800DA5A4(s32 table, const char* name);
 }
 
 #endif
