@@ -122,7 +122,7 @@ asm(
     ".globl func_800C86A8\n.set func_800C86A8, func_800C86A8__12Unk_800C87D8P17GolBoundingVolume\n"
     ".globl func_800C86B0\n.set func_800C86B0, func_800C86B0__12Unk_800C87D8Pv\n"
     ".globl func_800C86C8\n.set func_800C86C8, func_800C86C8__12Unk_800C87D8Pv\n"
-    ".globl func_800C86E0\n.set func_800C86E0, func_800C86E0__12Unk_800C87D8Pv\n"
+    ".globl func_800C86E0\n.set func_800C86E0, func_800C86E0__12Unk_800C87D8P12GolBillboard\n"
     ".globl func_800C86F8\n.set func_800C86F8, func_800C86F8__12Unk_800C87D8Pv\n"
     ".globl func_800C8700\n.set func_800C8700, func_800C8700__12Unk_800C87D8P12Unk_800316E4\n"
     ".globl func_800C871C\n.set func_800C871C, func_800C871C__12Unk_800C87D8P12Unk_80000FA0\n"
@@ -131,7 +131,7 @@ asm(
     ".globl func_800C8778\n.set func_800C8778, func_800C8778__12Unk_800C87D8P14GolModelEntity\n"
     ".globl func_800C8794\n.set func_800C8794, func_800C8794__12Unk_800C87D8P21GolModelMaterialTable\n"
     ".globl func_800C879C\n.set func_800C879C, func_800C879C__12Unk_800C87D8P12GolModelBase\n"
-    ".globl func_800C87A4\n.set func_800C87A4, func_800C87A4__12Unk_800C87D8Pv\n"
+    ".globl func_800C87A4\n.set func_800C87A4, func_800C87A4__12Unk_800C87D8P12Unk_800BD150\n"
     ".globl func_800C87AC\n.set func_800C87AC, func_800C87AC__12Unk_800C87D8Pv\n");
 #endif
 
@@ -166,7 +166,7 @@ void Unk_800C87D8::unload(Unk_800C79C0* desc, s32 variant, s32 part) {
         mgr->func_800C9B64(name, desc->unk20, model);
     }
     if (flags & 0x100) {
-        mgr->func_800CA254(unk34);
+        mgr->func_800CA254(billboard);
     }
     if (flags & 0x800) {
         mgr->func_800CA204(unk3C);
@@ -265,7 +265,7 @@ inline Unk_800C87D8::Unk_800C87D8() {
     boundingVolume = NULL;
     bounded = NULL;
     unk30 = NULL;
-    unk34 = NULL;
+    billboard = NULL;
     world = NULL;
     unk40 = 0;
     radius = 0;
@@ -279,8 +279,8 @@ inline void Unk_800C87D8::func_800C87AC(void* p) {
     textures = p;
 }
 
-inline void Unk_800C87D8::func_800C87A4(void* p) {
-    materials = p;
+inline void Unk_800C87D8::func_800C87A4(Unk_800BD150* m) {
+    materials = m;
 }
 
 inline void Unk_800C87D8::func_800C879C(GolModelBase* m) {
@@ -327,8 +327,8 @@ inline void Unk_800C87D8::func_800C86F8(void* p) {
     unk30 = p;
 }
 
-inline void Unk_800C87D8::func_800C86E0(void* p) {
-    unk34 = p;
+inline void Unk_800C87D8::func_800C86E0(GolBillboard* b) {
+    billboard = b;
     flags |= 0x80000;
 }
 
