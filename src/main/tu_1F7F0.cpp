@@ -139,7 +139,7 @@ static inline void setAnim(Unk_80001820* e, u16 anim, s32 startFrame) {
         e->time = 0.0f;
     }
     CmbModelPartData* a = (CmbModelPartData*)(e->animIndex * sizeof(CmbModelPartData) + (u32)e->animSet[0]->parts);
-    e->animVel = *(Vec3f*)a->vec1;
+    e->animVel = a->vel;
     e->vel = e->animVel;
 }
 
@@ -190,7 +190,7 @@ void Unk_80001820::func_8001F038(u16 anim, s32 blendFrames, f32 startTime, s32 a
                 animVel.y = 0.0f;
                 animVel.z = 0.0f;
             }
-            blendVel = *(Vec3f*)animSet[0]->parts[blendAnim].vec1;
+            blendVel = animSet[0]->parts[blendAnim].vel;
         }
     }
 }
@@ -301,12 +301,12 @@ void Unk_80001820::vfunc20(s32 index) {  // differs: one multiply's register ord
     f32 s;
     if (flags & 0x10000) {
         CmbModelPartData* a = (CmbModelPartData*)(animIndex * sizeof(CmbModelPartData) + (u32)animSet[index]->parts);
-        c = *(Vec3f*)a->vec2;
-        rad[0] = a->vec2[3];
+        c = a->bounds.center;
+        rad[0] = a->bounds.radius;
         if (flags & 0x20000) {
             CmbModelPartData* b = (CmbModelPartData*)(blendAnim * sizeof(CmbModelPartData) + (u32)animSet[index]->parts);
-            c2 = *(Vec3f*)b->vec2;
-            rad[1] = b->vec2[3];
+            c2 = b->bounds.center;
+            rad[1] = b->bounds.radius;
             c.x = (c.x + c2.x) * 0.5f;
             c.y = (c.y + c2.y) * 0.5f;
             c.z = (c.z + c2.z) * 0.5f;

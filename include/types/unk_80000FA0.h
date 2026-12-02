@@ -43,7 +43,7 @@ class Unk_80000FA0 : public GolNameTable {
     u16 func_8001170C(s32 idx) asm("func_8001170C");
     void func_800116D0(s32 idx, Vec3f* out) asm("func_800116D0");
     f32 func_800116A8(s32 idx) asm("func_800116A8");
-    void func_80011668(s32 idx, Vec3f* axis, f32* w) asm("func_80011668");
+    void func_80011668(s32 idx, Vec3f* center, f32* radius) asm("func_80011668");
     void func_80011630(s32 idx, f32* out) asm("func_80011630");
 };
 SIZE_ASSERT(Unk_80000FA0, 0x30);
@@ -101,17 +101,17 @@ inline u16 Unk_80000FA0::func_8001170C(s32 idx) {
 }
 
 inline void Unk_80000FA0::func_800116D0(s32 idx, Vec3f* out) {
-    *out = *(Vec3f*)this->parts[idx].vec1;
+    *out = this->parts[idx].vel;
 }
 
 inline f32 Unk_80000FA0::func_800116A8(s32 idx) {
     return this->parts[idx].speed;
 }
 
-inline void Unk_80000FA0::func_80011668(s32 idx, Vec3f* axis, f32* w) {
+inline void Unk_80000FA0::func_80011668(s32 idx, Vec3f* center, f32* radius) {
     CmbModelPartData* p = this->parts;
-    *axis = *(Vec3f*)p[idx].vec2;
-    *w = p[idx].vec2[3];
+    *center = p[idx].bounds.center;
+    *radius = p[idx].bounds.radius;
 }
 
 inline void Unk_80000FA0::func_80011630(s32 idx, f32* out) {
