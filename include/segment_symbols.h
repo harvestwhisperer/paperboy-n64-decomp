@@ -12,6 +12,9 @@ extern char seg3_ROM_START[];
 extern char jam_ROM_START[];
 extern char romfill_ROM_START[];
 
+/* The end of seg3 in RAM: the heap's start. */
+extern char seg3_VRAM_END[];
+
 /* seg2's static-constructor list (link/seg2_ctors), up to func_800BD7E0; the (empty)
  * static-destructor list ends at addr_800BD7E0 */
 extern char D_800BD7D0[];

@@ -423,8 +423,12 @@ with open(input_filename, mode="r") as input_file:
     if len(comm_symbols) > 0 or len(lcomm_symbols) > 0:
         preprocessed.append("\t.section\t.bss\n")
     def bss_align(size: str) -> None:
+        # ASN64 aligns a .comm/.lcomm object of 16 bytes or more to 16, a smaller one over 4 bytes
+        # to 8 (tu_109C0's statics: a 128-byte array after a 4-byte one starts 16 bytes on)
         if bss_align4:
             preprocessed.append("\t.align 2\n")
+        elif int(size) >= 16:
+            preprocessed.append("\t.align 4\n")
         elif int(size) > 4:
             preprocessed.append("\t.align 3\n")
 

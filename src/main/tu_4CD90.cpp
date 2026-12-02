@@ -6,15 +6,6 @@
 #include "src/main/tu_9E10.h"
 #include "src/main/tu_DD50.h"
 
-inline void GolStream::setCurrentDir(const char* src) {
-    if (src) {
-        strncpy(D_80076404, src, 256);
-        D_80076404[255] = '\0';
-    } else {
-        D_80076404[0] = '\0';
-    }
-}
-
 // The index of the effect with this name (case-insensitive, 8 characters), or -1.
 s32 Unk_8004C4B0::func_8004C190(const char* name) {
     u32 i;

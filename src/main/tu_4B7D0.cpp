@@ -1,9 +1,60 @@
 #include "common.h"
 #include "types/heap.h"
+#include "src/main/tu_7FE0.h"
 
-INCLUDE_RODATA("src/main/tu_4B7D0", D_80005410);
+s32 HeapPool::alloc(s32 size, u32 alignShift) {
+    size += 0x3F;
+    size &= ~0x3F;
+    u32 i;
+    for (i = 0; i < 16; i++) {
+        if (this->heaps[i].getSize() == 0) {
+            break;
+        }
+    }
+    if (i >= 16) {
+        __assert("", NULL, 0, NULL);
+    }
 
-INCLUDE_ASM("src/main/tu_4B7D0", alloc__8HeapPoollUl);
+    FreeRegion* r = this->freeList;
+    while (r != NULL && r->size < size) {
+        r = r->next;
+    }
+    if (r == NULL) {
+        __assert("", NULL, 0, NULL);
+    }
+
+    if (r->size - size >= 0x41U) {
+        FreeRegion* nr = (FreeRegion*)((u8*)r + size);
+        nr->size = r->size - size;
+        nr->next = r->next;
+        if (nr->next != NULL) {
+            nr->next->prev = nr;
+        }
+        nr->prev = r;
+        r->size = size;
+        r->next = nr;
+    } else {
+        size = r->size;
+    }
+
+    if (this->freeList == r) {
+        this->freeList = r->next;
+        if (this->freeList != NULL) {
+            this->freeList->prev = NULL;
+        }
+    } else {
+        r->prev->next = r->next;
+    }
+    if (r->next != NULL) {
+        r->next->prev = r->prev;
+    }
+
+    this->heaps[i].bind((u8*)r, size, i, alignShift);
+    this->used[i] = 1;
+    this->idCounter++;
+    this->ids[i] = this->idCounter;
+    return i;
+}
 
 void HeapPool::free(s32 idx) {
     this->bumpId(idx);
@@ -119,7 +170,24 @@ void HeapPool::initHeap(s32 idx) {
     this->heaps[idx].init();
 }
 
-INCLUDE_ASM("src/main/tu_4B7D0", bind__8HeapPoolUlPUcUl);
+s32 HeapPool::bind(u32 size, u8* base, u32 alignShift) {
+    u8* alignedBase = (u8*)ALIGN_UP(base, 0x40);
+    u32 adjustedSize = size - (alignedBase - base);
+    u32 i;
+    for (i = 0; i < 16; i++) {
+        if (this->heaps[i].getSize() == 0) {
+            break;
+        }
+    }
+    if (i >= 16) {
+        __assert("", NULL, 0, NULL);
+    }
+    this->heaps[i].bind(alignedBase, adjustedSize, i, alignShift);
+    this->used[i] = 0;
+    this->idCounter++;
+    this->ids[i] = this->idCounter;
+    return i;
+}
 
 void HeapPool::reset() {
     for (u32 i = 0; i < 16; i++) {
@@ -150,3 +218,10 @@ HeapPool::HeapPool() {
     this->usableSize = 0;
     this->idCounter = 0;
 }
+
+// The linker filled the rest of the word after the TU's one literal with junk.
+#if defined(VERSION_PAL)
+RODATA_JUNK("0xA1, 0x50, 0x59");
+#else
+RODATA_JUNK("0x00, 0x00, 0x00");
+#endif

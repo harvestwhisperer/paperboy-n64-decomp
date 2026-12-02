@@ -44,4 +44,8 @@
 - The draw state behind `unk70` is an `Unk_800025D0` (a `GolCommonDrawState`): `+0x1C` is its
   render device (vtable at 0x12C), `+0x20` its scheduler; `GolApp::unk70` is typed
   `Unk_8000C780*`, so the code casts.
-- Why the global constructor/destructor come first in `.text` (GCC emits them at the end).
+- The global constructor/destructor come first in `.text`; GCC emits them after a TU's
+  ordinary functions and before its deferred inline bodies. `tu_D2C0` ends with an inline body
+  (`func_8000CB14`), so they are most likely a TU of their own, `Unk_80003278 D_80079460;`
+  alone (ROM 0xD730-0xD79C, `.bss` 0x80079460), with a cut at 0xD79C (pal 0xD7AC). They stay
+  asm until then (pass 2: reported).

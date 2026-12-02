@@ -90,6 +90,7 @@ segments:
       - [0x1768, rodatabin, pad/main_80000B68]
       - [0x1770, .rodata, src/main/tu_D730]
       - [0x18E0, .rodata, src/main/tu_DD50]
+      - [0x18E8, rodatabin, pad/main_80000CE8]
       - [0x18F0, .rodata, src/main/tu_E2C0]
       - [0x19A0, .rodata, src/main/tu_11570]
       - [0x1AB0, .rodata, src/main/tu_11890]
@@ -223,6 +224,7 @@ segments:
       - [0x5EE0, .rodata, src/main/tu_4A9C0]
       - [0x5F90, .rodata, src/main/tu_4ACE0]
       - [0x6010, .rodata, src/main/tu_4B7D0]
+      - [0x6014, rodatabin, pad/main_80005414]
       - [0x6020, .rodata, src/main/tu_4C060]
       - [0x6040, .rodata, src/main/tu_4C370]
       - [0x6050, .rodata, src/main/tu_4C630]
@@ -683,7 +685,7 @@ segments:
       - [0x64F5C, textbin, pad/main_8006435C]
       - [0x64F60, .data, lib/libc/src/libc]
       - [0x65064, databin, pad/main_80064464]
-      - [0x65070, data, src/main/tu_7660]
+      - [0x65070, .data, src/main/tu_7660]
       - [0x6B080, data, src/main/tu_7FE0]
       - [0x6B720, .data, src/main/tu_9E10]
       - [0x6B724, databin, pad/main_8006AB24]
@@ -693,9 +695,11 @@ segments:
       - [0x6B9CC, databin, pad/main_8006ADCC]
       - [0x6B9D0, .data, lib/n_audio/src/n_sl]
       - [0x6B9D8, databin, pad/main_8006ADD8]
-      - [0x6B9E0, data, src/main/tu_DD50]
-      - [0x6D1F0, data, src/main/tu_E2C0]
-      - [0x6E1F0, data, src/main/tu_109C0]
+      - [0x6B9E0, .data, src/main/tu_DD50]
+      - [0x6C1E4, databin, pad/main_8006B5E4]
+      - [0x6C1F0, data, src/main/tu_E2C0]
+      - [0x6E1F0, .data, src/main/tu_109C0]
+      - [0x701F8, databin, pad/main_8006F5F8]
       - [0x70200, .data, src/main/tu_11B40]
       - [0x70204, databin, pad/main_8006F604]
       - [0x70210, .data, src/main/tu_12480]
@@ -751,6 +755,8 @@ segments:
       - [0x74D40, .data, src/main/tu_3F820]
       - [0x74D44, databin, pad/main_80074144]
       - [0x74D50, data, src/main/tu_40790]
+      - [0x76D50, .data, src/main/tu_40CC0]
+      - [0x76D54, databin, pad/main_80076154]
       - [0x76D60, .data, src/main/tu_40D10]
       - [0x76D64, databin, pad/main_80076164]
       - [0x76D70, data, src/main/tu_41770]
@@ -809,10 +815,12 @@ segments:
       - [0x79AC0, .data, lib/libultra/src/os/initialize]
       - { start: 0x79AE0, type: .bss, vram: 0x80078EE0, name: lib/libc/src/libc }
       - { start: 0x79AE0, type: bss, vram: 0x80078EE4, name: pad/main_80078EE4 }
-      - { start: 0x79AE0, type: bss, vram: 0x80078EF0, name: src/main/tu_7660 }
+      - { start: 0x79AE0, type: .bss, vram: 0x80078EF0, name: src/main/tu_7660 }
+      - { start: 0x79AE0, type: bss, vram: 0x80079354, name: pad/main_80079354 }
       - { start: 0x79AE0, type: bss, vram: 0x80079360, name: src/main/tu_7FE0 }
       - { start: 0x79AE0, type: bss, vram: 0x80079460, name: src/main/tu_D730 }
-      - { start: 0x79AE0, type: bss, vram: 0x800864B0, name: src/main/tu_109C0 }
+      - { start: 0x79AE0, type: .bss, vram: 0x800864B0, name: src/main/tu_109C0 }
+      - { start: 0x79AE0, type: bss, vram: 0x8008CA38, name: pad/main_8008CA38 }
       - { start: 0x79AE0, type: bss, vram: 0x8008CA40, name: src/main/tu_18120 }
       - { start: 0x79AE0, type: bss, vram: 0x8008CB10, name: src/main/tu_318E0 }
       - { start: 0x79AE0, type: bss, vram: 0x800AE130, name: src/main/tu_3DE40 }

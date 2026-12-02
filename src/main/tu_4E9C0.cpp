@@ -9,15 +9,6 @@
 #include "src/main/tu_DD50.h"
 
 #ifdef NON_MATCHING
-inline void GolStream::setCurrentDir(const char* src) {
-    if (src) {
-        strncpy(D_80076404, src, 256);
-        D_80076404[255] = '\0';
-    } else {
-        D_80076404[0] = '\0';
-    }
-}
-
 // Reads the next token as a string (a virtual call: the parser is reached through a pointer).
 static inline u8* nextString(GolFileParser* parser) {
     parser->nextToken();

@@ -68,3 +68,13 @@ func_800183AC,src/main/tu_18120,3,"draft: word-wrapped drawing; block layout dif
 func_800187B0,src/main/tu_18120,3,"draft: measuring and drawing inlined; differs (0x29C vs 0x26C)"
 func_80018A1C,src/main/tu_18120,2,"the clip == NULL path does not share the unkC tail with the last clamp (0x198 vs 0x178)"
 func_80018B94,src/main/tu_18120,3,"draft: the glyph loop; differs (0x3AC vs 0x398)"
+tri_contains_point,src/main/tu_E2C0,2,branch layout of the inside tests (result register)
+atanf,src/main/tu_E2C0,2,one move fewer and other registers in the series; literals and block order match
+func_800081A0,src/main/tu_8DA0,2,the inlined archive loop is rotated; the ROM keeps the test at the top (j back)
+func_8004A0E0,src/main/tu_4ACE0,3,draft: key switches written as a mapping; loops not laid out as the ROM (test at the top)
+func_8004A490,src/main/tu_4B090,1,register allocation: the ROM holds the parser and buffer addresses in s-registers
+__12Unk_800050C0,src/main/tu_49D50,2,Unk_800051A0 constructor inlined (in-class in its header); the ROM calls it (matches once it is defined inline in tu_4A000)
+func_80049150,src/main/tu_49D50,1,matches; kept asm as the key function while the constructor is a draft (the vtables must stay asm)
+func_8004B9E4,src/main/tu_4C370,1,matches as the destructor _._12Unk_8004BA10; needs that rename (a destructor takes no asm label)
+func_8004B720,src/main/tu_4C060,1,matches as the destructor _._12Unk_8004B74C; needs that rename
+func_8004C720,src/main/tu_4D0D0,1,matches as the destructor _._12Unk_8004C74C; needs that rename

@@ -9,7 +9,6 @@ extern "C" {
 
 /* Does nothing. */
 void func_8004BF54(void);
-extern void* D_80076D40;
 
 #ifdef __cplusplus
 }

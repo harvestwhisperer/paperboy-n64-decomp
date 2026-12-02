@@ -23,9 +23,25 @@
 | `func_8000FDC0` | splits `D_800864B0` at spaces into `argv`/`argc` (max 32) | main thread | matching | |
 | `__pure_virtual` | empty | vtables | matching | |
 | `boot` | boot: `osUnmapTLBAll`, `osInitialize`, starts the idle thread | entry | matching | `boot` (tentative: SDK sample name, paperboy-n64) |
-| `func_8000FEEC` | idle thread: VI/PI managers, starts the main thread, idles; holds `func_8000FF88` (main thread) | thread | asm | |
+| `func_8000FEEC` | idle thread: VI/PI managers, starts the main thread, idles | thread | matching | `idle` (tentative: SDK sample) |
+| `func_8000FF88` | main thread: static constructors, heap over RAM after seg3, argv, `main`, static destructors | thread | matching | `mainproc` (tentative: SDK sample) |
 | `func_80010000` | runs the static destructors | main thread | matching | |
 | `func_8001005C` | runs the static constructors | main thread | matching | |
 
 ## Open questions
-- `func_8000FF88` needs an atlas function row to be written in C (cut from `func_8000FEEC`).
+- `func_8000FF88` (new row) was folded into `func_8000FEEC` (the idle loop never returns).
+- The heap starts at the end of seg3 in RAM: new `segsym` row `seg3_VRAM_END`
+  (`include/segment_symbols.h`). `(u32)seg3_VRAM_END - 0x80000000` matches;
+  `OS_K0_TO_PHYSICAL` folds the subtraction into the relocation.
+- Data, now in the C++: `.data` `D_8006D5F0` (heap size, read by `tu_7FE0`), `D_8006D5F8`
+  (new row: the 0x2000-byte boot stack; `entrypoint` sets `$sp` to its end `D_8006F5F8`, which
+  is now the first word of `pad/main_8006F5F8`), `.bss` the command line, argc/argv, the idle
+  and main threads, their stacks, the PI message queue, all static. Their layout needed the
+  assembler fix below.
+- Toolchain: ASN64 aligns `.lcomm`/`.comm` objects of 16 bytes or more to 16 (argv, 128 bytes,
+  follows the 4-byte argc 16 bytes on); `tools/modern-asn64` aligned them to 8. Fixed there;
+  every TU still matches.
+
+## Reported to the coordinator
+- `D_8006F5F8` is an address (the boot stack's end) used by `boot/entry.s`, not an object:
+  make it a `const` row (`addr_8006F5F8`) or write `D_8006D5F8 + 0x2000` in `entry.s`.

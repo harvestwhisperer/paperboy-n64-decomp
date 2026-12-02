@@ -85,29 +85,30 @@ D_80000B68,rodata,,80000B68,80000B68,,pad/main_80000B68,,auto,linker padding aft
 D_80000B70,rodata,,80000B70,80000B70,,src/main/tu_D730,literal,auto,empty string
 _vt.12Unk_80000B78,rodata,,80000B78,80000B78,,src/main/tu_D730,,auto,
 _vt.12Unk_80000BF8,rodata,,80000BF8,80000BF8,,src/main/tu_D730,static,auto,local copy of Unk_80000BF8's vtable (all its virtuals are inline or pure)
-D_80000CE0,rodata,,80000CE0,80000CE0,,src/main/tu_DD50,,auto,
-D_80000CE4,rodata,,80000CE4,80000CE4,,src/main/tu_DD50,,auto,
-D_80000CF0,rodata,,80000CF0,80000CF0,,src/main/tu_E2C0,,auto,
-D_80000CF4,rodata,,80000CF4,80000CF4,,src/main/tu_E2C0,,auto,
-D_80000CF8,rodata,,80000CF8,80000CF8,,src/main/tu_E2C0,,auto,
-D_80000CFC,rodata,,80000CFC,80000CFC,,src/main/tu_E2C0,,auto,
-D_80000D00,rodata,,80000D00,80000D00,,src/main/tu_E2C0,,auto,
-D_80000D04,rodata,,80000D04,80000D04,,src/main/tu_E2C0,,auto,
-D_80000D08,rodata,,80000D08,80000D08,,src/main/tu_E2C0,,auto,
-D_80000D0C,rodata,,80000D0C,80000D0C,,src/main/tu_E2C0,,auto,
-D_80000D10,rodata,,80000D10,80000D10,,src/main/tu_E2C0,,auto,
-D_80000D14,rodata,,80000D14,80000D14,,src/main/tu_E2C0,,auto,
-D_80000D18,rodata,,80000D18,80000D18,,src/main/tu_E2C0,,auto,
-D_80000D1C,rodata,,80000D1C,80000D1C,,src/main/tu_E2C0,,auto,
-D_80000D20,rodata,,80000D20,80000D20,,src/main/tu_E2C0,,auto,
-D_80000D24,rodata,,80000D24,80000D24,,src/main/tu_E2C0,,auto,
-D_80000D28,rodata,,80000D28,80000D28,,src/main/tu_E2C0,,auto,
-D_80000D2C,rodata,,80000D2C,80000D2C,,src/main/tu_E2C0,,auto,
-D_80000D30,rodata,,80000D30,80000D30,,src/main/tu_E2C0,,auto,
-D_80000D34,rodata,,80000D34,80000D34,,src/main/tu_E2C0,,auto,
-D_80000D38,rodata,,80000D38,80000D38,,src/main/tu_E2C0,,auto,
-D_80000D3C,rodata,,80000D3C,80000D3C,,src/main/tu_E2C0,,auto,
-D_80000D40,rodata,,80000D40,80000D40,,src/main/tu_E2C0,,auto,
+D_80000CE0,rodata,,80000CE0,80000CE0,,src/main/tu_DD50,literal,auto,"""."" (path separator)"
+D_80000CE4,rodata,,80000CE4,80000CE4,,src/main/tu_DD50,global,auto,empty name used for NULL
+D_80000CE8,rodata,,80000CE8,80000CE8,,pad/main_80000CE8,,auto,linker padding after tu_DD50's .rodata
+D_80000CF0,rodata,,80000CF0,80000CF0,,src/main/tu_E2C0,literal,auto,
+D_80000CF4,rodata,,80000CF4,80000CF4,,src/main/tu_E2C0,literal,auto,
+D_80000CF8,rodata,,80000CF8,80000CF8,,src/main/tu_E2C0,literal,auto,
+D_80000CFC,rodata,,80000CFC,80000CFC,,src/main/tu_E2C0,literal,auto,
+D_80000D00,rodata,,80000D00,80000D00,,src/main/tu_E2C0,literal,auto,
+D_80000D04,rodata,,80000D04,80000D04,,src/main/tu_E2C0,literal,auto,
+D_80000D08,rodata,,80000D08,80000D08,,src/main/tu_E2C0,literal,auto,
+D_80000D0C,rodata,,80000D0C,80000D0C,,src/main/tu_E2C0,literal,auto,
+D_80000D10,rodata,,80000D10,80000D10,,src/main/tu_E2C0,literal,auto,
+D_80000D14,rodata,,80000D14,80000D14,,src/main/tu_E2C0,literal,auto,
+D_80000D18,rodata,,80000D18,80000D18,,src/main/tu_E2C0,literal,auto,
+D_80000D1C,rodata,,80000D1C,80000D1C,,src/main/tu_E2C0,literal,auto,
+D_80000D20,rodata,,80000D20,80000D20,,src/main/tu_E2C0,literal,auto,
+D_80000D24,rodata,,80000D24,80000D24,,src/main/tu_E2C0,literal,auto,
+D_80000D28,rodata,,80000D28,80000D28,,src/main/tu_E2C0,literal,auto,
+D_80000D2C,rodata,,80000D2C,80000D2C,,src/main/tu_E2C0,literal,auto,
+D_80000D30,rodata,,80000D30,80000D30,,src/main/tu_E2C0,literal,auto,
+D_80000D34,rodata,,80000D34,80000D34,,src/main/tu_E2C0,literal,auto,
+D_80000D38,rodata,,80000D38,80000D38,,src/main/tu_E2C0,literal,auto,
+D_80000D3C,rodata,,80000D3C,80000D3C,,src/main/tu_E2C0,literal,auto,
+D_80000D40,rodata,,80000D40,80000D40,,src/main/tu_E2C0,literal,auto,
 D_80000D44,rodata,,80000D44,80000D44,,src/main/tu_E2C0,,auto,
 D_80000D48,rodata,,80000D48,80000D48,,src/main/tu_E2C0,,auto,
 D_80000D4C,rodata,,80000D4C,80000D4C,,src/main/tu_E2C0,,auto,
@@ -118,19 +119,19 @@ D_80000D5C,rodata,,80000D5C,80000D5C,,src/main/tu_E2C0,,auto,
 D_80000D60,rodata,,80000D60,80000D60,,src/main/tu_E2C0,,auto,
 D_80000D64,rodata,,80000D64,80000D64,,src/main/tu_E2C0,,auto,
 D_80000D68,rodata,,80000D68,80000D68,,src/main/tu_E2C0,,auto,
-D_80000D6C,rodata,,80000D6C,80000D6C,,src/main/tu_E2C0,,auto,
-D_80000D70,rodata,,80000D70,80000D70,,src/main/tu_E2C0,,auto,
-D_80000D74,rodata,,80000D74,80000D74,,src/main/tu_E2C0,,auto,
-D_80000D78,rodata,,80000D78,80000D78,,src/main/tu_E2C0,,auto,
-D_80000D7C,rodata,,80000D7C,80000D7C,,src/main/tu_E2C0,,auto,
-D_80000D80,rodata,,80000D80,80000D80,,src/main/tu_E2C0,,auto,
-D_80000D84,rodata,,80000D84,80000D84,,src/main/tu_E2C0,,auto,
-D_80000D88,rodata,,80000D88,80000D88,,src/main/tu_E2C0,,auto,
-D_80000D8C,rodata,,80000D8C,80000D8C,,src/main/tu_E2C0,,auto,
-D_80000D90,rodata,,80000D90,80000D90,,src/main/tu_E2C0,,auto,
-D_80000D94,rodata,,80000D94,80000D94,,src/main/tu_E2C0,,auto,
-D_80000D98,rodata,,80000D98,80000D98,,src/main/tu_E2C0,,auto,
-D_80000D9C,rodata,,80000D9C,80000D9C,,src/main/tu_E2C0,,auto,
+D_80000D6C,rodata,,80000D6C,80000D6C,,src/main/tu_E2C0,literal,auto,
+D_80000D70,rodata,,80000D70,80000D70,,src/main/tu_E2C0,literal,auto,
+D_80000D74,rodata,,80000D74,80000D74,,src/main/tu_E2C0,literal,auto,
+D_80000D78,rodata,,80000D78,80000D78,,src/main/tu_E2C0,literal,auto,
+D_80000D7C,rodata,,80000D7C,80000D7C,,src/main/tu_E2C0,literal,auto,
+D_80000D80,rodata,,80000D80,80000D80,,src/main/tu_E2C0,literal,auto,
+D_80000D84,rodata,,80000D84,80000D84,,src/main/tu_E2C0,literal,auto,
+D_80000D88,rodata,,80000D88,80000D88,,src/main/tu_E2C0,literal,auto,
+D_80000D8C,rodata,,80000D8C,80000D8C,,src/main/tu_E2C0,literal,auto,
+D_80000D90,rodata,,80000D90,80000D90,,src/main/tu_E2C0,literal,auto,
+D_80000D94,rodata,,80000D94,80000D94,,src/main/tu_E2C0,literal,auto,
+D_80000D98,rodata,,80000D98,80000D98,,src/main/tu_E2C0,literal,auto,
+D_80000D9C,rodata,,80000D9C,80000D9C,,src/main/tu_E2C0,literal,auto,
 _vt.18GolCommonDrawState,rodata,,80000DA0,80000DA0,,src/main/tu_11570,,tentative,
 jtbl_80000EB0,rodata,,80000EB0,80000EB0,,src/main/tu_11890,literal,auto,
 D_80000ED0,rodata,,80000ED0,80000ED0,,src/main/tu_11890,literal,auto,
@@ -506,9 +507,9 @@ D_80004240,rodata,,80004240,80004240,,src/main/tu_40790,literal,auto,
 D_80004244,rodata,,80004244,80004244,,src/main/tu_40790,literal,auto,
 D_80004248,rodata,,80004248,80004248,,src/main/tu_40790,literal,auto,
 D_8000424C,rodata,,8000424C,8000424C,,pad/main_8000424C,,auto,linker padding after tu_40790's .rodata
-D_80004250,rodata,,80004250,80004250,,src/main/tu_40CC0,,auto,object start after linker junk (tools/sect_junk.py)
-D_80004260,rodata,,80004260,80004260,,src/main/tu_40CC0,,auto,object start before the first referenced label
-D_80004264,rodata,,80004264,80004264,,src/main/tu_40CC0,,auto,
+D_80004250,rodata,,80004250,80004250,,src/main/tu_40CC0,literal,auto,"""file %s\non line %d\n"" (D_80076150)"
+D_80004264,rodata,,80004264,80004264,,src/main/tu_40CC0,literal,auto,""".txt"" (Unk_800400C0::getExtension)"
+_vt.12Unk_800400C0,rodata,,80004270,80004270,,src/main/tu_40CC0,global,auto,Unk_800400C0's vtable
 D_80004320,rodata,,80004320,80004320,,src/main/tu_40D10,literal,auto,"string ""file %s\n"" (D_80076160 points to it)"
 D_8000432C,rodata,,8000432C,8000432C,,src/main/tu_40D10,literal,auto,"string """""
 D_80004330,rodata,,80004330,80004330,,src/main/tu_40D10,literal,auto,"string "".bin"""
@@ -596,7 +597,8 @@ _vt.12Unk_800052E0,rodata,,800052E0,800052E0,,src/main/tu_4A9C0,,auto,
 jtbl_80005390,rodata,,80005390,80005390,,src/main/tu_4ACE0,,auto,
 jtbl_800053B0,rodata,,800053B0,800053B0,,src/main/tu_4ACE0,,auto,
 jtbl_800053E0,rodata,,800053E0,800053E0,,src/main/tu_4ACE0,,auto,
-D_80005410,rodata,,80005410,80005410,,src/main/tu_4B7D0,,auto,
+D_80005410,rodata,,80005410,80005410,,src/main/tu_4B7D0,literal,auto,""""" passed to __assert"
+D_80005414,rodata,,80005414,80005414,,pad/main_80005414,,auto,linker padding after tu_4B7D0's .rodata
 D_80005420,rodata,,80005420,80005420,,src/main/tu_4C060,,auto,
 D_80005428,rodata,,80005428,80005428,,src/main/tu_4C060,,auto,
 D_8000542C,rodata,,8000542C,8000542C,,src/main/tu_4C060,,auto,
@@ -768,14 +770,16 @@ toupper,func,,80006940,80006940,,lib/libc/src/libc,global,tentative,
 shortsort,func,,80006960,80006960,,lib/libc/src/libc,global,tentative,
 swap,func,,80006A10,80006A10,,lib/libc/src/libc,global,tentative,
 func_80006A4C,func,,80006A4C,80006A4C,,lib/libc/src/libc,,auto,
-func_80006A60,func,,80006A60,80006A60,,src/main/tu_7660,,auto,
-func_80006C10,func,,80006C10,80006C10,,src/main/tu_7660,,auto,
-func_8000717C,func,,8000717C,8000717C,,src/main/tu_7660,,auto,
-func_80007294,func,,80007294,80007294,,src/main/tu_7660,,auto,
-func_800072E0,func,,800072E0,800072E0,,src/main/tu_7660,,auto,
-func_80007370,func,,80007370,80007370,,src/main/tu_7660,,auto,
-func_800073C8,func,,800073C8,800073C8,,src/main/tu_7660,,auto,
-func_800073D0,func,,800073D0,800073D0,,src/main/tu_7660,,auto,
+func_80006A60,func,,80006A60,80006A60,,src/main/tu_7660,,auto,SDK nnsched.c nnScCreateScheduler
+func_80006C10,func,,80006C10,80006C10,,src/main/tu_7660,,auto,SDK nnsched.c nnScEventHandler
+func_80006D50,func,,80006D50,80006D50,,src/main/tu_7660,,auto,SDK nnsched.c nnScExecuteAudio
+func_80006F50,func,,80006F50,80006F50,,src/main/tu_7660,,auto,SDK nnsched.c nnScExecuteGraphics
+func_8000717C,func,,8000717C,8000717C,,src/main/tu_7660,,auto,SDK nnsched.c nnScWaitTaskReady
+func_80007294,func,,80007294,80007294,,src/main/tu_7660,,auto,SDK nnsched.c nnScEventBroadcast
+func_800072E0,func,,800072E0,800072E0,,src/main/tu_7660,,auto,SDK nnsched.c nnScRemoveClient
+func_80007370,func,,80007370,80007370,,src/main/tu_7660,,auto,SDK nnsched.c nnScAddClient
+func_800073C8,func,,800073C8,800073C8,,src/main/tu_7660,,auto,SDK nnsched.c nnScGetGfxMQ
+func_800073D0,func,,800073D0,800073D0,,src/main/tu_7660,,auto,SDK nnsched.c nnScGetAudioMQ
 func_800073E0,func,,800073E0,800073E0,,src/main/tu_7FE0,,auto,
 func_8000752C,func,,8000752C,8000752C,,src/main/tu_7FE0,,auto,
 func_80007660,func,,80007660,80007660,,src/main/tu_7FE0,,auto,
@@ -1004,6 +1008,7 @@ func_8000FDC0,func,,8000FDC0,8000FDD0,,src/main/tu_109C0,,auto,
 __pure_virtual,func,,8000FE7C,8000FE8C,,src/main/tu_109C0,,named,
 boot,func,,8000FE84,8000FE94,,src/main/tu_109C0,,tentative,boot function called by entrypoint
 func_8000FEEC,func,,8000FEEC,8000FEFC,,src/main/tu_109C0,,auto,
+func_8000FF88,func,,8000FF88,8000FF98,,src/main/tu_109C0,,auto,"main thread: static constructors, heap, argv, main, static destructors"
 func_80010000,func,,80010000,80010010,,src/main/tu_109C0,,auto,
 func_8001005C,func,,8001005C,8001006C,,src/main/tu_109C0,,auto,
 func_800100C0,func,,800100C0,800100D0,,src/main/tu_10CC0,,auto,
@@ -2870,9 +2875,9 @@ bind__8HeapPoolUlPUcUl,func,,8004B100,8004B140,,src/main/tu_4B7D0,,tentative,
 reset__8HeapPool,func,,8004B1EC,8004B22C,,src/main/tu_4B7D0,,tentative,
 init__8HeapPoolPUcUlUl,func,,8004B268,8004B2A8,,src/main/tu_4B7D0,,tentative,
 __8HeapPool,func,,8004B2F8,8004B338,,src/main/tu_4B7D0,,tentative,
-func_8004B370,func,,8004B370,8004B3B0,,src/main/tu_4BF70,,auto,
-func_8004B390,func,,8004B390,8004B3D0,,src/main/tu_4BF70,,auto,
-func_8004B3BC,func,,8004B3BC,8004B3FC,,src/main/tu_4BF70,,auto,
+func_8004B370,func,,8004B370,8004B3B0,,src/main/tu_4BF70,,auto,static constructor of D_800768F0
+func_8004B390,func,,8004B390,8004B3D0,,src/main/tu_4BF70,,auto,pops the heap-id stack
+func_8004B3BC,func,,8004B3BC,8004B3FC,,src/main/tu_4BF70,,auto,pushes a heap id for operator new
 __builtin_delete,func,,8004B3F0,8004B430,,src/main/tu_4BF70,,named,
 __builtin_new,func,,8004B414,8004B454,,src/main/tu_4BF70,,named,
 func_8004B460,func,,8004B460,8004B4A0,,src/main/tu_4C060,,auto,
@@ -3367,12 +3372,13 @@ __builtin_vec_delete,func,,80064340,800643F0,,lib/gcc/src/_op_vdel,global,lib,
 D_80064360,data,,80064360,80064410,0x100,lib/libc/src/libc,global,auto,
 D_80064460,data,,80064460,80064510,,lib/libc/src/libc,global,auto,
 D_80064464,data,,80064464,80064514,,pad/main_80064464,,auto,linker padding after libc's .data
-D_80064470,data,,80064470,80064520,,src/main/tu_7660,,auto,
-D_80064474,data,,80064474,80064524,,src/main/tu_7660,,auto,
-D_80064478,data,,80064478,80064528,,src/main/tu_7660,,auto,
-D_8006447C,data,,8006447C,8006452C,,src/main/tu_7660,,auto,
-D_80066480,data,,80066480,80066530,,src/main/tu_7660,,auto,
-D_80068480,data,,80068480,80068530,,src/main/tu_7660,,auto,
+D_80064470,data,,80064470,80064520,,src/main/tu_7660,global,auto,framecont: retrace count
+D_80064474,data,,80064474,80064524,,src/main/tu_7660,global,auto,nnsc_perf_index
+D_80064478,data,,80064478,80064528,,src/main/tu_7660,global,auto,nnsc_perf_flag
+D_8006447C,data,,8006447C,8006452C,,src/main/tu_7660,global,auto,nnsc_perf_ptr: the last finished frame's timings
+D_80064480,data,,80064480,80064530,,src/main/tu_7660,global,auto,scheduler thread stack
+D_80066480,data,,80066480,80066530,,src/main/tu_7660,global,auto,audio thread stack
+D_80068480,data,,80068480,80068530,,src/main/tu_7660,global,auto,graphics thread stack
 D_8006A480,data,,8006A480,8006A530,,src/main/tu_7FE0,,auto,
 D_8006AAD0,data,,8006AAD0,8006AB80,,src/main/tu_7FE0,,auto,
 D_8006AAD4,data,,8006AAD4,8006AB84,,src/main/tu_7FE0,,auto,
@@ -3405,11 +3411,14 @@ D_8006ADCC,data,,8006ADCC,8006AE7C,,pad/main_8006ADCC,,auto,linker padding after
 n_alGlobals,data,,8006ADD0,8006AE80,,lib/n_audio/src/n_sl,global,lib,
 n_syn,data,,8006ADD4,8006AE84,,lib/n_audio/src/n_sl,global,lib,
 D_8006ADD8,data,,8006ADD8,8006AE88,,pad/main_8006ADD8,,auto,linker padding after n_sl's .data
-D_8006ADE0,data,,8006ADE0,8006AE90,,src/main/tu_DD50,,auto,
-D_8006B5E0,data,,8006B5E0,8006B690,,src/main/tu_DD50,,auto,
+D_8006ADE0,data,,8006ADE0,8006AE90,,src/main/tu_DD50,global,auto,1024 random numbers 0..1023 (read at the index D_8006B5E0)
+D_8006B5E0,data,,8006B5E0,8006B690,,src/main/tu_DD50,global,auto,"random table index, seeded from osGetTime"
+D_8006B5E4,data,,8006B5E4,8006B694,,pad/main_8006B5E4,,auto,linker padding after tu_DD50's .data
+D_8006B5F0,data,,8006B5F0,8006B6A0,,src/main/tu_E2C0,,auto,"unreferenced cosine table, 1024 steps over a turn"
 D_8006C5F0,data,,8006C5F0,8006C6A0,,src/main/tu_E2C0,,auto,
-D_8006D5F0,data,,8006D5F0,8006D6A0,,src/main/tu_109C0,,auto,
-D_8006F5F8,data,,8006F5F8,8006F6A8,,src/main/tu_109C0,,auto,initial $sp set by entrypoint (top of a .data stack)
+D_8006D5F0,data,,8006D5F0,8006D6A0,,src/main/tu_109C0,global,auto,
+D_8006D5F8,data,,8006D5F8,8006D6A8,,src/main/tu_109C0,global,auto,boot stack (0x2000); entrypoint's $sp starts at its end
+D_8006F5F8,data,,8006F5F8,8006F6A8,,pad/main_8006F5F8,,auto,linker padding after tu_109C0's .data
 D_8006F600,data,,8006F600,8006F6B0,,src/main/tu_11B40,global,auto,heap id for Unk_80000FA0's arrays (-1)
 D_8006F604,data,,8006F604,8006F6B4,,pad/main_8006F604,,auto,linker padding after tu_11B40's .data
 D_8006F610,data,,8006F610,8006F6C0,,src/main/tu_12480,,auto,
@@ -3481,6 +3490,8 @@ D_80074134,data,,80074134,800741E4,,pad/main_80074134,,auto,linker padding after
 D_80074140,data,,80074140,800741F0,,src/main/tu_3F820,global,auto,heap id for sound banks (func_8003F97C sets it)
 D_80074144,data,,80074144,800741F4,,pad/main_80074144,,auto,linker padding after tu_3F820's .data
 D_80074150,data,,80074150,80074200,,src/main/tu_40790,,auto,
+D_80076150,data,,80076150,80076200,,src/main/tu_40CC0,global,auto,"""file %s\non line %d\n"""
+D_80076154,data,,80076154,80076204,,pad/main_80076154,,auto,linker padding after tu_40CC0's .data
 D_80076160,data,,80076160,80076210,,src/main/tu_40D10,global,auto,parseError's message prefix format
 D_80076164,data,,80076164,80076214,,pad/main_80076164,,auto,linker padding after tu_40D10's .data
 D_80076170,data,,80076170,80076220,,src/main/tu_41770,,auto,
@@ -3524,9 +3535,9 @@ D_800768B4,data,,800768B4,80076964,,src/main/tu_49630,global,auto,OSIoMesg of Ro
 D_800768CC,data,,800768CC,8007697C,,src/main/tu_49630,global,auto,message buffer of D_800768D0
 D_800768D0,data,,800768D0,80076980,,src/main/tu_49630,global,auto,OSMesgQueue of RomFile's PI DMA
 D_800768E8,data,,800768E8,80076998,,pad/main_800768E8,,auto,linker padding after tu_49630's .data
-D_800768F0,data,,800768F0,800769A0,,src/main/tu_4BF70,,auto,
-D_80076B00,data,,80076B00,80076BB0,,src/main/tu_4BF70,,auto,
-D_80076B40,data,,80076B40,80076BF0,,src/main/tu_4BF70,,auto,
+D_800768F0,data,,800768F0,800769A0,,src/main/tu_4BF70,global,auto,the HeapPool operator new/delete use
+D_80076B00,data,,80076B00,80076BB0,,src/main/tu_4BF70,global,auto,heap-id stack (16) for operator new
+D_80076B40,data,,80076B40,80076BF0,,src/main/tu_4BF70,global,auto,heap-id stack top
 D_80076B50,data,,80076B50,80076C00,,src/main/tu_4C060,,auto,
 D_80076B54,data,,80076B54,80076C04,,src/main/tu_4C060,,auto,
 D_80076C34,data,,80076C34,80076CE4,,src/main/tu_4C060,,auto,
@@ -3612,19 +3623,21 @@ __osShutdown,data,,80078ECC,80078F7C,0x4,lib/libultra/src/os/initialize,global,l
 __OSGlobalIntMask,data,,80078ED0,80078F80,0x4,lib/libultra/src/os/initialize,global,lib,
 D_80078EE0,bss,,80078EE0,80078F90,0x4,lib/libc/src/libc,global,auto,
 D_80078EE4,bss,,80078EE4,80078F94,,pad/main_80078EE4,,auto,linker padding after libc's .bss
-D_80078EF0,bss,,80078EF0,80078FA0,,src/main/tu_7660,,auto,
-D_80079350,bss,,80079350,80079400,,src/main/tu_7660,,auto,
+D_80078EF0,bss,,80078EF0,80078FA0,,src/main/tu_7660,static,auto,nnsc_perf: per-frame timings (4)
+D_80079350,bss,,80079350,80079400,,src/main/tu_7660,static,auto,nnsc_perf_inptr: the frame being timed
+D_80079354,bss,,80079354,80079404,,pad/main_80079354,,auto,linker padding after tu_7660's .bss
 D_80079360,bss,,80079360,80079410,,src/main/tu_7FE0,,auto,
 D_80079460,bss,,80079460,80079510,,src/main/tu_D730,,auto,
-D_800864B0,bss,,800864B0,80086560,,src/main/tu_109C0,,auto,
-D_800865B0,bss,,800865B0,80086660,,src/main/tu_109C0,,auto,
-D_800865C0,bss,,800865C0,80086670,,src/main/tu_109C0,,auto,
-D_80086640,bss,,80086640,800866F0,,src/main/tu_109C0,,auto,
-D_800867F0,bss,,800867F0,800868A0,,src/main/tu_109C0,,auto,stack of the thread D_80086640 (0x2000)
-D_800887F0,bss,,800887F0,800888A0,,src/main/tu_109C0,,auto,
-D_800889A0,bss,,800889A0,80088A50,,src/main/tu_109C0,,auto,stack of the thread D_800887F0 (0x4000)
-D_8008C9A0,bss,,8008C9A0,8008CA50,,src/main/tu_109C0,,auto,
-D_8008CA20,bss,,8008CA20,8008CAD0,,src/main/tu_109C0,,auto,
+D_800864B0,bss,,800864B0,80086560,,src/main/tu_109C0,static,auto,
+D_800865B0,bss,,800865B0,80086660,,src/main/tu_109C0,static,auto,
+D_800865C0,bss,,800865C0,80086670,,src/main/tu_109C0,static,auto,
+D_80086640,bss,,80086640,800866F0,,src/main/tu_109C0,static,auto,
+D_800867F0,bss,,800867F0,800868A0,,src/main/tu_109C0,static,auto,stack of the thread D_80086640 (0x2000)
+D_800887F0,bss,,800887F0,800888A0,,src/main/tu_109C0,static,auto,
+D_800889A0,bss,,800889A0,80088A50,,src/main/tu_109C0,static,auto,stack of the thread D_800887F0 (0x4000)
+D_8008C9A0,bss,,8008C9A0,8008CA50,,src/main/tu_109C0,static,auto,
+D_8008CA20,bss,,8008CA20,8008CAD0,,src/main/tu_109C0,static,auto,
+D_8008CA38,bss,,8008CA38,8008CAE8,,pad/main_8008CA38,,auto,linker padding after tu_109C0's .bss
 D_8008CA40,bss,,8008CA40,8008CAF0,,src/main/tu_18120,,auto,
 D_8008CA90,bss,,8008CA90,8008CB40,,src/main/tu_18120,,auto,
 D_8008CB10,bss,,8008CB10,8008CBC0,,src/main/tu_318E0,,auto,
@@ -9632,3 +9645,4 @@ D_80148330,data,,80148330,80148540,,src/seg3/tu_108B60,,auto,
 D_80148340,data,,80148340,80148550,,src/seg3/tu_10A650,,auto,
 D_80148350,data,,80148350,80148560,,src/seg3/tu_10B520,,auto,
 D_80148360,data,,80148360,80148570,,src/seg3/tu_10FA40,,auto,
+seg3_VRAM_END,segsym,,80148370,80148580,,,,named,"end of seg3 in RAM, where the heap starts (func_8000FF88)"

@@ -33,8 +33,8 @@
 | `func_800073E0` | Pak font → ASCII | matching |
 | `func_8000752C` | ASCII → Pak font | matching |
 | `func_80007660` | heap setup | NON_MATCHING tier 2 |
-| `func_80007898` | static constructor of `D_8006A480` | asm |
-| `func_800078B8` | static destructor of `D_8006A480` | asm |
+| `func_80007898` | static constructor of `D_8006A480` | asm (compiler-made; TU cut) |
+| `func_800078B8` | static destructor of `D_8006A480` | asm (compiler-made; TU cut) |
 | `func_800078DC` | fatal error handler | NON_MATCHING tier 1 (code matches; linker padding) |
 | `__assert` | assertion handler | matching |
 | `func_800079F4` | main | matching |
@@ -56,6 +56,9 @@
   `"game.jam"` (0x800005C0) to a 16-byte boundary, point to cuts before `func_80007660`
   (already suspected) and before `func_80007A60`, with `func_800078DC`/`__assert`/
   `func_800079F4` as inline bodies of the middle TU (their string order then needs no trick).
+- Written out by hand, `new (&D_8006A480) GameContext;` and `D_8006A480.~GameContext();` (with
+  an inline placement `operator new`) match `func_80007898`/`func_800078B8`; they stay asm because
+  the compiler makes them from the global's definition, which belongs to the TU that ends here.
 - `"game.jam"` is unreferenced: a string of an inline body never emitted.
 
 ## Reported to the coordinator

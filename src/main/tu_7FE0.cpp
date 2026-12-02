@@ -171,6 +171,8 @@ void func_80007660(void) {  // differs: unverified draft (paperboy-n64)
 INCLUDE_ASM("src/main/tu_7FE0", func_80007660);
 #endif
 
+// The compiler's static constructor and destructor of D_8006A480 (GameContext). The compiler
+// writes them after a TU's ordinary functions, so the TU ends here (research/decomp/main_tu_7FE0.md).
 INCLUDE_ASM("src/main/tu_7FE0", func_80007898);
 
 INCLUDE_ASM("src/main/tu_7FE0", func_800078B8);
@@ -243,15 +245,6 @@ s32 func_800079F4(s32 argc, u8** argv) {
 INCLUDE_RODATA("src/main/tu_7FE0", D_800005C0);
 
 INCLUDE_RODATA("src/main/tu_7FE0", D_800005CC);
-
-inline void GolStream::setCurrentDir(const char* src) {
-    if (src) {
-        strncpy(D_80076404, src, 256);
-        D_80076404[255] = '\0';
-    } else {
-        D_80076404[0] = '\0';
-    }
-}
 
 void GameContext::func_80007A60() {
     s32 size = (s32)(D_80129690 - D_800B1700);
