@@ -1,94 +1,431 @@
 #include "common.h"
+#include "types/input/input_device.h"
+#include "types/n64_controller_system.h"
 
+#ifdef NON_MATCHING
+void ControllerDevice::func_80047ED0() {  // differs: 0x10 bytes longer, the stick normalisation scheduled differently
+    f32 nx, ny;
+    s32 v;
+    s32 stick;
+    s32 dz;
+
+    dz = this->deadzone;
+    stick = this->pad->stick_x;
+    if (dz < stick) {
+        v = stick - dz;
+    } else {
+        v = stick + dz;
+        if (stick >= -dz) {
+            v = 0;
+        }
+    }
+    nx = (f32)v / (75.0f - (f32)this->deadzone);
+    if (nx > 1.0f) {
+        nx = 1.0f;
+    } else if (nx < -1.0f) {
+        nx = -1.0f;
+    }
+    this->func_800410E0(nx, *(s32*)&this->sticks[0], 0x40000000);
+
+    dz = this->deadzone;
+    stick = this->pad->stick_y;
+    if (dz < stick) {
+        v = stick - dz;
+    } else {
+        v = stick + dz;
+        if (stick >= -dz) {
+            v = 0;
+        }
+    }
+    ny = (f32)v / (75.0f - (f32)this->deadzone);
+    if (ny > 1.0f) {
+        ny = 1.0f;
+    } else if (ny < -1.0f) {
+        ny = -1.0f;
+    }
+    this->func_800410E0(ny, *(s32*)&this->sticks[1], 0x40000002);
+}
+#else
 INCLUDE_ASM("src/main/tu_48AD0", func_80047ED0);
+#endif
 
+#ifdef NON_MATCHING
+s32 ControllerDevice::vfunc6(s32 arg1) {  // differs: one instruction shorter, the stick normalisation scheduled differently
+    s32 mask;
+    s32 i;
+    s32 v;
+    s32 stick;
+    s32 dz;
+    f32 nx, ny;
+
+    if (this->pad->errno != 0) {
+        return (this->pad->errno & 8) != 0;
+    }
+    this->pad->stick_y = -this->pad->stick_y;
+    if (this->handler != NULL) {
+        if (this->pad->button != this->prevButton) {
+            i = 0;
+            mask = 1;
+            do {
+                s32 curBit = this->pad->button & mask;
+                if (curBit != (this->prevButton & mask)) {
+                    this->onInput(i | 0x30000000, curBit != 0, 1);
+                }
+                i++;
+                mask <<= 1;
+            } while (i < 16);
+        }
+        if (this->hasAnalogHooks != 0) {
+            this->func_80047ED0();
+        }
+    }
+
+    dz = this->deadzone;
+    stick = this->pad->stick_x;
+    if (dz < stick) {
+        v = stick - dz;
+    } else {
+        v = stick + dz;
+        if (stick >= -dz) {
+            v = 0;
+        }
+    }
+    nx = (f32)v / (75.0f - (f32)this->deadzone);
+    if (nx > 1.0f) {
+        nx = 1.0f;
+    } else if (nx < -1.0f) {
+        nx = -1.0f;
+    }
+    this->sticks[0] = nx;
+
+    dz = this->deadzone;
+    stick = this->pad->stick_y;
+    if (dz < stick) {
+        v = stick - dz;
+    } else {
+        v = stick + dz;
+        if (stick >= -dz) {
+            v = 0;
+        }
+    }
+    ny = (f32)v / (75.0f - (f32)this->deadzone);
+    if (ny > 1.0f) {
+        ny = 1.0f;
+    } else if (ny < -1.0f) {
+        ny = -1.0f;
+    }
+    this->sticks[1] = ny;
+
+    *(u32*)&this->prevButton = *(u32*)this->pad;
+    this->prevErrno = *(s16*)((u8*)this->pad + 4);
+    InputDevice::vfunc6(arg1);
+    return 0;
+}
+#else
 INCLUDE_ASM("src/main/tu_48AD0", func_80048024);
+#endif
+
+void ControllerDevice::vfunc26() {
+}
+
+void ControllerDevice::vfunc25() {
+}
+
+void ControllerDevice::vfunc24() {
+}
+
+void ControllerDevice::vfunc23() {
+}
+
+void ControllerDevice::vfunc21() {
+}
+
+void ControllerDevice::vfunc22() {
+}
+
+s32 ControllerDevice::vfunc17() {
+    return 0;
+}
+
+s32 ControllerDevice::vfunc16() {
+    return 0;
+}
+
+s32 ControllerDevice::vfunc14() {
+    return 0;
+}
+
+s32 ControllerDevice::vfunc15() {
+    return 0;
+}
+
+f32 ControllerDevice::getAxisRaw(s32 axis) {
+    return this->sticks[axis];
+}
+
+static inline s32 mapPfsRc(ControllerDevice* self, s32 rc) {
+    switch (rc) {
+        case 0:
+            self->pakPresent = 1;
+            return 0;
+        case 1:
+            self->pakPresent = 0;
+            return 1;
+        case 4:
+            self->pakPresent = 0;
+            return 3;
+        default:
+            self->pakPresent = 0;
+            return 2;
+    }
+}
+
+s32 ControllerDevice::pakCheck() {
+    if (this->system == NULL && this->pakPresent != 0) {
+        return 1;
+    }
+    ((N64ControllerSystem*)this->system)->motorInit(&this->pfs, this->port);
+    return mapPfsRc(this, ((N64ControllerSystem*)this->system)->func_800474F8(&this->pfs));
+}
+
+s32 ControllerDevice::func_8004836C(s32 rc) {
+    return mapPfsRc(this, rc);
+}
+
+s32 ControllerDevice::vfunc37() {
+    if (this->system == NULL && this->pakPresent != 0) {
+        return 1;
+    }
+    return this->func_8004836C(((N64ControllerSystem*)this->system)->motorStop(&this->pfs));
+}
+
+s32 ControllerDevice::vfunc36() {
+    if (this->system == NULL && this->pakPresent != 0) {
+        return 1;
+    }
+    return this->func_8004836C(((N64ControllerSystem*)this->system)->motorStart(&this->pfs));
+}
+
+s32 ControllerDevice::pakInit() {
+    if (this->system == NULL) {
+        return 1;
+    }
+    return this->func_8004836C(((N64ControllerSystem*)this->system)->motorInit(&this->pfs, this->port));
+}
+
+void ControllerDevice::onRepeat(s32 axis, f32 val) {
+    s32 mask = 1;
+    if (!this->enabled) {
+        return;
+    }
+    for (s32 i = 0; i < 7; i++, mask <<= 1) {
+        if (axis == mask) {
+            this->sticks[i] = val;
+        }
+    }
+}
+
+#ifdef NON_MATCHING
+void ControllerDevice::onInput(s32 code, s32 value, s32 deliver) {  // differs: registers of the code index and value
+    s8 state;
+    s32 outCode;
+    s32 codeSave;
+    s32 idx;
+    s32 bit;
+
+    outCode = code & 0xF0000000;
+    idx = code & 0xFFFF;
+    state = value;
+    bit = 1 << idx;
+    codeSave = code;
+
+    switch (outCode) {
+        case 0x30000000:
+            if (state != 0) {
+                this->prevButton = this->prevButton | bit;
+            } else {
+                this->prevButton = this->prevButton & ~bit;
+            }
+            outCode |= this->buttonMap[idx];
+            break;
+        case 0x40000000:
+            this->buttonStates[idx] = state;
+            outCode |= this->analogMap[idx];
+            break;
+    }
+    if (deliver != 0) {
+        InputDevice::Callback* cb = this->handler;
+        if (cb != NULL) {
+            if (state != 0) {
+                cb->onPressed(this, outCode, this->timestamp);
+            } else {
+                cb->onReleased(this, outCode, this->timestamp);
+            }
+        }
+    }
+    InputDevice::onInput(codeSave, state, deliver);
+}
+#else
+INCLUDE_ASM("src/main/tu_48AD0", onInput__16ControllerDevicelll);
+#endif
+
+f32 ControllerDevice::getAxisValue(s32 mask) {
+    s32 m = 1;
+    for (s32 i = 0; i < 2; i++, m <<= 1) {
+        if (mask == m) {
+            return this->sticks[i];
+        }
+    }
+    return 0.0f;
+}
+
+s32 ControllerDevice::getButtonState(s32 code) {
+    switch (code & 0xF0000000) {
+        case 0x30000000:
+            return this->prevButton & (1 << code);
+        case 0x40000000:
+            return this->buttonStates[code & 0xFFFF];
+        default:
+            return 0;
+    }
+}
+
+void ControllerDevice::func_8004869C() {
+    if (this->handler != NULL) {
+        if (this->pad->button != this->prevButton) {
+            s32 i = 0;
+            s32 mask = 1;
+            do {
+                s32 curBit = this->pad->button & mask;
+                if (curBit != (this->prevButton & mask)) {
+                    this->onInput(i | 0x30000000, curBit != 0, 1);
+                }
+                i++;
+                mask <<= 1;
+            } while (i < 16);
+        }
+        if (this->hasAnalogHooks != 0) {
+            this->func_80047ED0();
+        }
+    }
+}
 
 INCLUDE_RODATA("src/main/tu_48AD0", _vt.16ControllerDevice);
 
-INCLUDE_ASM("src/main/tu_48AD0", func_80048250);
+f32 ControllerDevice::func_80048758(s8 raw) {
+    s32 stick;
+    s32 dz;
 
-INCLUDE_ASM("src/main/tu_48AD0", func_80048258);
+    stick = raw;
+    dz = this->deadzone;
+    if (dz >= stick) {
+        if (stick < -dz) {
+            stick += dz;
+        } else {
+            stick = 0;
+        }
+    } else {
+        stick -= dz;
+    }
+    f32 r = (f32)stick / (75.0f - (f32)this->deadzone);
+    if (r > 1.0f) {
+        r = 1.0f;
+    } else if (r < -1.0f) {
+        r = -1.0f;
+    }
+    return r;
+}
 
-INCLUDE_ASM("src/main/tu_48AD0", func_80048260);
+s32 ControllerDevice::disconnect() {
+    if (this->enabled) {
+        return InputDevice::disconnect();
+    }
+    return 1;
+}
 
-INCLUDE_ASM("src/main/tu_48AD0", func_80048268);
+s32 ControllerDevice::func_8004880C(InputManager* system, s32 port) {
+    this->disconnect();
+    this->system = system;
+    this->port = port;
+    this->enabled = 1;
+    return 1;
+}
 
-INCLUDE_ASM("src/main/tu_48AD0", func_80048270);
+void ControllerDevice::init() {
+    InputDevice::init();
+    this->system = NULL;
+    memset(&this->prevButton, 0, 6);
+    memset(this->buttonStates, 0, 4);
+    memset(this->sticks, 0, 8);
+    this->unk44 = 0xE;
+    this->unk48 = 2;
+    this->repeatMask = 3;
+    this->setDeadzone(0xB);
+    this->flagBC = 0;
+    this->flagB8 = 0;
+    this->deviceType = 4;
+    this->unk50 = 2;
+    memset(&this->pfs, 0, 0x68);
+    this->pakPresent = 0;
+}
 
-INCLUDE_ASM("src/main/tu_48AD0", func_80048278);
+ControllerDevice::~ControllerDevice() {
+    disconnect();
+}
 
-INCLUDE_ASM("src/main/tu_48AD0", func_80048280);
+ControllerDevice::ControllerDevice() {
+    init();
+}
 
-INCLUDE_ASM("src/main/tu_48AD0", func_80048288);
+s32 ControllerDevice::func_800489A8() {
+    return this->pakPresent;
+}
 
-INCLUDE_ASM("src/main/tu_48AD0", func_80048290);
+OSPfs* ControllerDevice::func_800489B4() {
+    return &this->pfs;
+}
 
-INCLUDE_ASM("src/main/tu_48AD0", func_80048298);
+void ControllerDevice::func_800489BC(OSContPad* p) {
+    this->pad = p;
+}
 
-INCLUDE_ASM("src/main/tu_48AD0", getAxisRaw__16ControllerDevicel);
+s32 ControllerDevice::vfunc32() {
+    return this->flagBC;
+}
 
-INCLUDE_ASM("src/main/tu_48AD0", pakCheck__16ControllerDevice);
+s32 ControllerDevice::vfunc31() {
+    return this->flagB8;
+}
 
-INCLUDE_ASM("src/main/tu_48AD0", func_8004836C);
+s32 ControllerDevice::vfunc30() {
+    this->flagBC = 0;
+    return 1;
+}
 
-INCLUDE_ASM("src/main/tu_48AD0", func_800483BC);
+void ControllerDevice::vfunc29() {
+    this->flagBC = 1;
+}
 
-INCLUDE_ASM("src/main/tu_48AD0", func_800483C4);
+s32 ControllerDevice::vfunc28() {
+    this->flagB8 = 0;
+    return 1;
+}
 
-INCLUDE_ASM("src/main/tu_48AD0", func_80048414);
+void ControllerDevice::vfunc27() {
+    this->flagB8 = 1;
+}
 
-INCLUDE_ASM("src/main/tu_48AD0", pakInit__16ControllerDevice);
+void ControllerDevice::setDeadzone(s32 dz) {
+    this->deadzone = dz;
+}
 
-INCLUDE_ASM("src/main/tu_48AD0", onRepeat__16ControllerDevicelf);
+s32 ControllerDevice::getAxisCount() {
+    return 2;
+}
 
-INCLUDE_ASM("src/main/tu_48AD0", onInput__16ControllerDevicelll);
-
-INCLUDE_ASM("src/main/tu_48AD0", getAxisValue__16ControllerDevicel);
-
-INCLUDE_ASM("src/main/tu_48AD0", getButtonState__16ControllerDevicel);
-
-INCLUDE_ASM("src/main/tu_48AD0", func_80048694);
-
-INCLUDE_ASM("src/main/tu_48AD0", func_8004869C);
-
-INCLUDE_ASM("src/main/tu_48AD0", func_80048758);
-
-INCLUDE_RODATA("src/main/tu_48AD0", D_80004F80);
-
-INCLUDE_ASM("src/main/tu_48AD0", disconnect__16ControllerDevice);
-
-INCLUDE_ASM("src/main/tu_48AD0", func_8004880C);
-
-INCLUDE_ASM("src/main/tu_48AD0", init__16ControllerDevice);
-
-INCLUDE_ASM("src/main/tu_48AD0", _._16ControllerDevice);
-
-INCLUDE_ASM("src/main/tu_48AD0", __16ControllerDevice);
-
-INCLUDE_ASM("src/main/tu_48AD0", func_800489A8);
-
-INCLUDE_ASM("src/main/tu_48AD0", func_800489B4);
-
-INCLUDE_ASM("src/main/tu_48AD0", func_800489BC);
-
-INCLUDE_ASM("src/main/tu_48AD0", func_800489C4);
-
-INCLUDE_ASM("src/main/tu_48AD0", func_800489D0);
-
-INCLUDE_ASM("src/main/tu_48AD0", func_800489DC);
-
-INCLUDE_ASM("src/main/tu_48AD0", func_800489E8);
-
-INCLUDE_ASM("src/main/tu_48AD0", func_800489F4);
-
-INCLUDE_ASM("src/main/tu_48AD0", func_80048A00);
-
-INCLUDE_ASM("src/main/tu_48AD0", setDeadzone__16ControllerDevicel);
-
-INCLUDE_ASM("src/main/tu_48AD0", getAxisCount__16ControllerDevice);
-
-INCLUDE_ASM("src/main/tu_48AD0", getButtonCount__16ControllerDevice);
+s32 ControllerDevice::getButtonCount() {
+    return 0x10;
+}
 
 #if defined(VERSION_PAL)
 INCLUDE_ASM("src/main/tu_48AD0", func_pal_80048A54);
