@@ -98,3 +98,12 @@
   `gol_camera_base.h` are `Unk_80025E7C_Item`/`GolModelEntity`.
 - `GolMaterial::linked` is the material's texture (`GolSurface`), cast here.
 - `GolSurface` probably had inline `u32` width/height accessors (`Surface_width`/`_height` here).
+
+## Pass 3
+- `func_80034F64` matches: the `gSPTexture` after a texture change takes the shifted width and
+  height from locals (`u32 tw = Surface_width(tex) << 9; u32 th = ...`). With it, `vfunc1`
+  (`func_80036A68`), the constructor and `func_80037824` compiled (stubs for
+  `_vt.16N64RenderContext`, `D_80003018`, `D_80003028` dropped, an `obj_fit` pad of 8 bytes after
+  the `.rodata`), us matches as a whole. pal does not: its `func_80036108` 1.0f literal lies
+  between `_vt.16N64RenderContext` and `D_80003018` (the assembler's literal pool flushed at the
+  vtable's section switch?), so all four stay parked until that is placed.

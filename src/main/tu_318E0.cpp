@@ -1054,7 +1054,7 @@ static inline u32 Surface_depth(GolSurface* s) {
 }
 
 #ifdef NON_MATCHING
-void N64RenderContext::func_80034F64(GolMaterial* material, Gfx** pgfx) {  // differs: gSPTexture after the texture change: _g/w0 in a0/a1 swapped, two insns reordered
+void N64RenderContext::func_80034F64(GolMaterial* material, Gfx** pgfx) {  // differs: none; it makes the compiler emit D_80003028, so it waits with vfunc1 (tiers.csv)
     if (this->unk10F8 != 0) {
         this->func_80034B58(material, pgfx);
     }
@@ -1167,7 +1167,9 @@ void N64RenderContext::func_80034F64(GolMaterial* material, Gfx** pgfx) {  // di
             gDPPipeSync(gfx++);
         }
         GolSurface* tex = material->texture;
-        gSPTexture(gfx++, Surface_width(tex) << 9, Surface_height(tex) << 9, 0, G_TX_RENDERTILE, G_ON);
+        u32 tw = Surface_width(tex) << 9;
+        u32 th = Surface_height(tex) << 9;
+        gSPTexture(gfx++, tw, th, 0, G_TX_RENDERTILE, G_ON);
         u8* addr;
         s32 pitch;
         tex->vfunc2(&addr, &pitch, 3);
@@ -1450,7 +1452,7 @@ void N64RenderContext::vfunc52() {
 }
 
 #ifdef NON_MATCHING
-s32 N64RenderContext::vfunc1() {  // differs: matches, but the compiler emits the vtables after the literals only once func_80034F64 matches (D_80003028)
+s32 N64RenderContext::vfunc1() {  // differs: none; parked with func_80034F64 for pal's literal order (tiers.csv)
     if (this->flags & 2) {
         this->zbuffer.func_8003B2FC((s32)this->drawState, this->surface);
     }
@@ -1687,7 +1689,7 @@ N64RenderContext::~N64RenderContext() {
 }
 
 #ifdef NON_MATCHING
-N64RenderContext::N64RenderContext() {  // differs: matches, but the compiler emits the vtables after the literals only once func_80034F64 matches (D_80003028)
+N64RenderContext::N64RenderContext() {  // differs: none; parked with func_80034F64 for pal's literal order (tiers.csv)
     this->func_80030CE0();
 }
 #else

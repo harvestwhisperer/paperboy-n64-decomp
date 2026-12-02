@@ -322,3 +322,20 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   `.cpp`, not in its header (`tu_49D50`).
 - `.lcomm`/`.comm` objects of 16 bytes or more are 16-aligned by ASN64 (`tu_109C0`'s statics);
   `tools/modern-asn64` does so now.
+- A gbi macro whose arguments are shifted fields (`gSPTexture(gfx++, w << 9, h << 9, ...)`)
+  loads the fields in the ROM's order but shifts them in the other only when the shifted values
+  are locals first (`u32 tw = Surface_width(tex) << 9; u32 th = ...;`) (`func_80034F64`).
+- Two arms that assign the same value under different tests (`if (a) { if (b) A; else C; } else
+  if (b) B; else C;`) are cross-jumped into one block; when the ROM tests a flag twice with a
+  shared fall-through, write the ladder as `else if (!b) C; else ...` (`func_8001A008`).
+- An induction variable the ROM keeps as a sum (`xEnd += maxW` in a spilled slot after a
+  `row * 4` temporary) is a product in the source (`totalWidth - row * maxW`): loop strength
+  reduction makes the sum, and its stack slot comes after the compiler's own temporaries
+  (`func_8001A008`).
+- `#pragma interface` in a class's header lets its key function (here the destructor) be
+  ordinary C while the vtable stays an `INCLUDE_RODATA` (`Unk_80003140`, `tu_38440`).
+- 64-bit stores of pre-shifted index pairs (`*(u64*)gfx = (pair << 1) | ((u64)G_TRI2 << 56)`)
+  give the ROM's `sll`/`srl 31`/`or` with a `lui`/`addiu 0` constant pair (`tu_2F750`).
+- A `.rodata` piece that starts with another TU's vtable (the key function there) followed by
+  the 16-aligned `""` of this TU means the cut is right after the vtable: the vtable is not a
+  local copy (`D_800031C0`, `Unk_800031C0`, `tu_38BD0`/`tu_39890`).
