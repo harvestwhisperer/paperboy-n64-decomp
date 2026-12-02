@@ -198,10 +198,10 @@ D_800019E4,rodata,,800019E4,800019E4,,src/main/tu_21F80,,auto,
 D_800019EC,rodata,,800019EC,800019EC,,src/main/tu_21F80,,auto,
 _vt.12Unk_80001A10,rodata,,80001A10,80001A10,,src/main/tu_21F80,,auto,
 _vt.17GolOrientedEntity,rodata,,80001AC0,80001AC0,,src/main/tu_22520,,tentative,
-D_80001B60,rodata,,80001B60,80001B60,,src/main/tu_22520,,auto,
-D_80001B64,rodata,,80001B64,80001B64,,src/main/tu_22520,,auto,
-D_80001B68,rodata,,80001B68,80001B68,,src/main/tu_22520,,auto,
-D_80001B6C,rodata,,80001B6C,80001B6C,,src/main/tu_22520,,auto,
+D_80001B60,rodata,,80001B60,80001B60,0x4,src/main/tu_22520,literal,auto,-1.0f
+D_80001B64,rodata,,80001B64,80001B64,0x4,src/main/tu_22520,literal,auto,1.0f
+D_80001B68,rodata,,80001B68,80001B68,0x4,src/main/tu_22520,literal,auto,-1.0f
+D_80001B6C,rodata,,80001B6C,80001B6C,0x4,src/main/tu_22520,literal,auto,-1.0f
 D_80001B70,rodata,,80001B70,80001B70,,src/main/tu_23450,,auto,
 D_80001B74,rodata,,80001B74,80001B74,,src/main/tu_23450,,auto,
 jtbl_80001B80,rodata,,80001B80,80001B80,,src/main/tu_23450,,auto,
