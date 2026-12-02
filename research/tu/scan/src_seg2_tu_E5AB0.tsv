@@ -23,4 +23,4 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8011F070	func_8011F070	168	1	1	-	-	0	0		open
 8011F118	func_8011F118	12	0	0	-	-	0	0		no
 8011F124	func_8011F124	8	0	0	-	-	0	0		no
-8011F12C	func_8011F12C		0	0	-	-	0	0		no
+8011F12C	__16GolBoundedEntity		0	0	-	-	0	0		no

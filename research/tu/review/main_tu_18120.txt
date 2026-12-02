@@ -4,10 +4,10 @@
 # bss: 2 labels 8008CA40-8008CB10
 # ctor list: func_80018F2C
 # dtor list: func_80018F6C
-# table D_80001580 (tu_18120, 9 ptrs): func_80017520 func_80019D08 func_800198C4  + elsewhere tu_109C0:6
+# table _vt.11GolFontBase (tu_18120, 9 ptrs): func_80017520 _._11GolFontBase func_800198C4  + elsewhere tu_109C0:6
 # table D_80002A08 (tu_2D1C0, 10 ptrs): func_80017520  + elsewhere tu_2D1C0:8 tu_46B40:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_80017520 | 80017520 | 0x1CC | - | - | tbl:D_80001580 tbl:D_80002A08 | func_800176EC func_800179CC func_80017DA8 func_8001908C | libc | 1 | D_8006F624 D_8008CA40; shared 2 | - | -
+START | func_80017520 | 80017520 | 0x1CC | - | - | tbl:_vt.11GolFontBase tbl:D_80002A08 | func_800176EC func_800179CC func_80017DA8 func_8001908C | libc | 1 | D_8006F624 D_8008CA40; shared 2 | - | -
 no | func_800176EC | 800176EC | 0x1E4 | - | func_80017520 | - | func_80019648 func_80019724 func_80019800 | _op_vdel _op_vnew sprintf | 2: Incomplete font image: %s\nmissing chara | D_8006F624 | - | -
 ro-no ro:shared D_80001530 da:shared D_8006F624 | func_800178D0 | 800178D0 | 0xFC | - | func_80019648 func_80019724 | - | - | - | 0 | D_8006F624 | - | -
 no | func_800179CC | 800179CC | 0x3DC | - | func_80017520 | - | - | - | 1 | - | - | -
@@ -30,14 +30,14 @@ ro-no ro:shared D_80001530 da:shared D_8006F624 | func_80019520 | 80019520 | 0x1
 no | func_80019648 | 80019648 | 0xDC | - | func_800176EC | - | func_800178D0 | - | 0 | D_8006F624 | - | -
 no | func_80019724 | 80019724 | 0xDC | - | func_800176EC | - | func_800178D0 | - | 0 | D_8006F624 | - | -
 ro-no ro:shared D_80001530 da:shared D_8006F624 | func_80019800 | 80019800 | 0xC4 | - | func_800176EC | - | - | - | 0 | D_8006F624 | - | -
-no | func_800198C4 | 800198C4 | 0x60 | - | func_80019D08 | tbl:D_80001580 tu_2D1C0:1 | - | _op_vdel | 0 | - | - | -
+no | func_800198C4 | 800198C4 | 0x60 | - | _._11GolFontBase | tbl:_vt.11GolFontBase tu_2D1C0:1 | - | _op_vdel | 0 | - | - | -
 no | func_80019924 | 80019924 | 0x6C | - | func_80019990 func_80019ABC func_80019BE8 | - | - | _op_vnew tu_4BF70 | 1 | -; shared 1 | - | -
-ro-no ro:shared D_80001580 da:align | func_80019990 | 80019990 | 0x12C | - | - | - | func_80019924 | tu_10CC0 | 0 | - | - | -
+ro-no ro:shared _vt.11GolFontBase da:align | func_80019990 | 80019990 | 0x12C | - | - | - | func_80019924 | tu_10CC0 | 0 | - | - | -
 no | func_80019ABC | 80019ABC | 0x12C | - | - | - | func_80019924 | - | 0 | D_8006F628 | - | -
 no | func_80019BE8 | 80019BE8 | 0xF4 | - | - | tu_17910:1 | func_80019924 | tu_10CC0 | 0 | - | - | -
-no | func_80019CDC | 80019CDC | 0x2C | - | func_80019D58 | - | - | - | 0 | - | - | -
-no | func_80019D08 | 80019D08 | 0x50 | - | - | tbl:D_80001580 tu_2D1C0:1 | func_800198C4 | tu_4BF70 | 1 | - | - | -
-no | func_80019D58 | 80019D58 | 0x40 | - | - | tu_2D1C0:1 | func_80019CDC | - | 1 | - | - | -
+no | func_80019CDC | 80019CDC | 0x2C | - | __11GolFontBase | - | - | - | 0 | - | - | -
+no | _._11GolFontBase | 80019D08 | 0x50 | - | - | tbl:_vt.11GolFontBase tu_2D1C0:1 | func_800198C4 | tu_4BF70 | 1 | - | - | -
+no | __11GolFontBase | 80019D58 | 0x40 | - | - | tu_2D1C0:1 | func_80019CDC | - | 1 | - | - | -
 no | func_80019D98 | 80019D98 | 0x18 | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | func_80019DB0 | 80019DB0 | 0x18 | - | - | - | - | - | 0 | - | - | -
 no | func_80019DC8 | 80019DC8 | 0xC | - | - | - | - | - | 0 | - | - | -

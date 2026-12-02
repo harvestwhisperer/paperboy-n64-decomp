@@ -4,7 +4,7 @@ INCLUDE_RODATA("src/main/tu_2EEA0", D_80002B20);
 
 INCLUDE_ASM("src/main/tu_2EEA0", func_8002E2A0);
 
-INCLUDE_RODATA("src/main/tu_2EEA0", D_80002B30);
+INCLUDE_RODATA("src/main/tu_2EEA0", _vt.12Unk_80002B30);
 
 INCLUDE_ASM("src/main/tu_2EEA0", func_8002E4F4);
 
@@ -26,6 +26,6 @@ INCLUDE_ASM("src/main/tu_2EEA0", func_8002E6F0);
 
 INCLUDE_ASM("src/main/tu_2EEA0", func_8002E728);
 
-INCLUDE_ASM("src/main/tu_2EEA0", func_8002E7C8);
+INCLUDE_ASM("src/main/tu_2EEA0", __12Unk_80002B30);
 
-INCLUDE_ASM("src/main/tu_2EEA0", func_8002E808);
+INCLUDE_ASM("src/main/tu_2EEA0", _._12Unk_80002B30);

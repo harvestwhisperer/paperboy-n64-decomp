@@ -14,11 +14,11 @@ INCLUDE_ASM("src/main/tu_17440", func_8001697C);
 
 INCLUDE_ASM("src/main/tu_17440", func_800169C8);
 
-INCLUDE_RODATA("src/main/tu_17440", D_800012D0);
+INCLUDE_RODATA("src/main/tu_17440", _vt.12GolDrawState);
 
-INCLUDE_ASM("src/main/tu_17440", func_80016A60);
+INCLUDE_ASM("src/main/tu_17440", _._12GolDrawState);
 
-INCLUDE_ASM("src/main/tu_17440", func_80016A90);
+INCLUDE_ASM("src/main/tu_17440", __12GolDrawState);
 
 INCLUDE_ASM("src/main/tu_17440", func_80016AB8);
 

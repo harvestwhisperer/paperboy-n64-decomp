@@ -1,20 +1,20 @@
 # src/main/tu_146D0  us rom 146D0-16104  vram 80013AD0-80015504  45 functions
 # rodata: 6 labels 800010C0-80001140
-# table D_800010C8 (tu_146D0, 11 ptrs): func_80014F8C func_80014E58 func_800148C4  + elsewhere tu_109C0:8
+# table _vt.13GolCameraBase (tu_146D0, 11 ptrs): _._13GolCameraBase func_80014E58 func_800148C4  + elsewhere tu_109C0:8
 # table D_800027D8 (tu_2A930, 11 ptrs): func_800148C4  + elsewhere tu_2A930:10
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | func_80013AD0 | 80013AD0 | 0x708 | - | - | tu_2A930:2 | - | cosf sinf tu_E2C0 | 1 | - | - | -
 no | func_800141D8 | 800141D8 | 0x6EC | - | - | tu_2A930:2 | - | tu_E2C0 | 0 | - | - | -
-no | func_800148C4 | 800148C4 | 0x32C | - | - | tbl:D_800010C8 tbl:D_800027D8 | - | tu_29ED0 | 0 | - | - | -
+no | func_800148C4 | 800148C4 | 0x32C | - | - | tbl:_vt.13GolCameraBase tbl:D_800027D8 | - | tu_29ED0 | 0 | - | - | -
 ro-no ro:align da:- | func_80014BF0 | 80014BF0 | 0x250 | - | - | tu_108210:1 tu_10B520:1 | - | - | 0 | - | - | -
 ro-no ro:align da:- | func_80014E40 | 80014E40 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | func_80014E4C | 80014E4C | 0xC | - | - | tu_10B520:1 | - | - | 0 | - | - | -
-no | func_80014E58 | 80014E58 | 0x8 | - | - | tbl:D_800010C8 | - | - | 0 | - | - | -
-ro-no ro:shared D_800010C8 da:- | func_80014E60 | 80014E60 | 0x44 | - | func_80014EA4 | tu_10B520:1 | - | - | 0 | - | - | -
+no | func_80014E58 | 80014E58 | 0x8 | - | - | tbl:_vt.13GolCameraBase | - | - | 0 | - | - | -
+ro-no ro:shared _vt.13GolCameraBase da:- | func_80014E60 | 80014E60 | 0x44 | - | func_80014EA4 | tu_10B520:1 | - | - | 0 | - | - | -
 no | func_80014EA4 | 80014EA4 | 0x2C | - | - | - | func_80014E60 | - | 0 | - | - | -
-ro-no ro:shared D_800010C8 da:- | func_80014ED0 | 80014ED0 | 0xBC | - | - | tu_A80B0:5 | - | - | 0 | - | - | -
-no | func_80014F8C | 80014F8C | 0x30 | - | - | tbl:D_800010C8 tu_2A930:1 | - | tu_4BF70 | 1 | - | - | -
-no | func_80014FBC | 80014FBC | 0x7C | - | - | tu_2A930:1 | - | - | 5 | - | - | -
+ro-no ro:shared _vt.13GolCameraBase da:- | func_80014ED0 | 80014ED0 | 0xBC | - | - | tu_A80B0:5 | - | - | 0 | - | - | -
+no | _._13GolCameraBase | 80014F8C | 0x30 | - | - | tbl:_vt.13GolCameraBase tu_2A930:1 | - | tu_4BF70 | 1 | - | - | -
+no | __13GolCameraBase | 80014FBC | 0x7C | - | - | tu_2A930:1 | - | - | 5 | - | - | -
 no | func_80015038 | 80015038 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_10B520 tu_1AA60 tu_42940
 no | func_80015044 | 80015044 | 0xC | - | - | - | - | - | 0 | - | - | 7: tu_1077B0 tu_10A650 tu_11B40 tu_41CE0 tu_E5AB0
 open ro:- da:- | func_80015050 | 80015050 | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_18120

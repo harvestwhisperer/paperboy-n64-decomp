@@ -54,4 +54,4 @@ INCLUDE_ASM("src/seg2/tu_E5AB0", func_8011F118);
 
 INCLUDE_ASM("src/seg2/tu_E5AB0", func_8011F124);
 
-INCLUDE_ASM("src/seg2/tu_E5AB0", func_8011F12C);
+INCLUDE_ASM("src/seg2/tu_E5AB0", __16GolBoundedEntity);

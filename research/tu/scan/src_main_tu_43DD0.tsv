@@ -1,41 +1,41 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800431D0	func_800431D0	368					0	3		start
-80043340	func_80043340	716	1	1	-	shared D_80076400	0	3		ro-no
-8004360C	func_8004360C	208	0	0	-	shared D_80076400	0	0		no
-800436DC	func_800436DC	916	0	0	-	shared D_80076400	0	0		no
-80043A70	func_80043A70	592	1	1	-	shared D_80076400	0	0		ro-no
-80043CC0	func_80043CC0	676	1	1	-	shared D_80076400	2	2		ro-no
-80043F64	func_80043F64	444	0	0	shared D_800047F0	shared D_80064360	0	0		no
-80044120	func_80044120	364	1	1	shared D_800047F0	shared D_80064360	0	0		ro-no
-8004428C	func_8004428C	280	0	0	shared D_800047F0	shared D_80064360	0	0		no
-800443A4	func_800443A4	180	0	0	shared D_800047F0	shared D_80064360	0	0		no
-80044458	func_80044458	12	0	0	shared D_800047F0	shared D_80064360	0	0		no
-80044464	func_80044464	8	0	0	shared D_800047F0	shared D_80064360	0	0		no
-8004446C	func_8004446C	8	0	0	shared D_800047F0	shared D_80064360	0	0		no
-80044474	func_80044474	52	0	0	shared D_800047F0	shared D_80064360	0	0		no
-800444A8	func_800444A8	204	0	0	shared D_800047F0	shared D_80064360	1	2		no
-80044574	func_80044574	116	0	0	align	shared D_80064360	0	2		no
-800445E8	func_800445E8	84	0	0	align	shared D_80064360	0	1		no
-8004463C	func_8004463C	96	0	0	align	shared D_80076400	0	0		no
-8004469C	func_8004469C	28	0	0	align	shared D_80076400	0	1		no
-800446B8	func_800446B8	236	0	0	align	shared D_80076400	0	1		no
-800447A4	func_800447A4	96	0	0	align	shared D_80076400	0	0		no
-80044804	func_80044804	48	0	0	align	shared D_80076400	0	0		no
-80044834	func_80044834	104	0	0	align	shared D_80076400	1	0		no
-8004489C	func_8004489C	52	0	0	shared D_800047F8	shared D_80076400	1	0		no
-800448D0	func_800448D0	72	1	1	-	shared D_80076400	0	0		ro-no
-80044918	func_80044918	12	0	0	-	shared D_80076400	0	0		no
-80044924	func_80044924	16	0	0	-	shared D_80076400	0	1		no
-80044934	func_80044934	28	0	0	-	shared D_80076608	0	1		no
-80044950	func_80044950	16	1	1	-	-	0	0		open
-80044960	func_80044960	16	1	1	-	-	0	0		open
-80044970	func_80044970	20	1	1	-	-	0	0		open
-80044984	func_80044984	12	0	0	-	-	0	0		no
-80044990	func_80044990	12	1	1	-	-	0	0		open
-8004499C	func_8004499C	12	0	0	-	-	0	0		no
-800449A8	func_800449A8	12	0	0	-	-	0	0		no
-800449B4	func_800449B4	12	0	0	-	-	0	0		no
-800449C0	func_800449C0	12	1	1	-	-	0	0		open
-800449CC	func_800449CC	12	0	0	-	-	0	0		no
-800449D8	func_800449D8	12	0	0	-	-	0	0		no
-800449E4	func_800449E4		0	0	-	-	0	0		no
+800431D0	findFile__9GolStreamPCc	368					0	3		start
+80043340	open__9GolStreamPCcll	716	1	1	-	shared D_80076400	0	3		ro-no
+8004360C	close__9GolStream	208	0	0	-	shared D_80076400	0	0		no
+800436DC	readAt__9GolStreamUlPvUlPl	916	0	0	-	shared D_80076400	0	0		no
+80043A70	read__9GolStreamPUcl	592	1	1	-	shared D_80076400	0	0		ro-no
+80043CC0	buildPath__9GolStreamPCcT1	676	1	1	-	shared D_80076400	2	2		ro-no
+80043F64	writeAt__9GolStreamlPvl	444	0	0	shared D_800047F0	shared D_80064360	0	0		no
+80044120	writeLine__9GolStreamPvl	364	1	1	shared D_800047F0	shared D_80064360	0	0		ro-no
+8004428C	flush__9GolStream	280	0	0	shared D_800047F0	shared D_80064360	0	0		no
+800443A4	setBuffer__9GolStreamllPUc	180	0	0	shared D_800047F0	shared D_80064360	0	0		no
+80044458	setSectorSize__9GolStreaml	12	0	0	shared D_800047F0	shared D_80064360	0	0		no
+80044464	sync__9GolStream	8	0	0	shared D_800047F0	shared D_80064360	0	0		no
+8004446C	rawWrite__9GolStreamPvl	8	0	0	shared D_800047F0	shared D_80064360	0	0		no
+80044474	resetAllBuffers__9GolStream	52	0	0	shared D_800047F0	shared D_80064360	0	0		no
+800444A8	addSearchPath__9GolStreamPCc	204	0	0	shared D_800047F0	shared D_80064360	1	2		no
+80044574	clearSearchPaths__9GolStream	116	0	0	align	shared D_80064360	0	2		no
+800445E8	isAbsolutePath__9GolStreamPCc	84	0	0	align	shared D_80064360	0	1		no
+8004463C	toUpperCase__9GolStreamPc	96	0	0	align	shared D_80076400	0	0		no
+8004469C	errorMessage__9GolStreaml	28	0	0	align	shared D_80076400	0	1		no
+800446B8	locateInArchives__9GolStream	236	0	0	align	shared D_80076400	0	1		no
+800447A4	reset__9GolStream	96	0	0	align	shared D_80076400	0	0		no
+80044804	init__9GolStream	48	0	0	align	shared D_80076400	0	0		no
+80044834	_._9GolStream	104	0	0	align	shared D_80076400	1	0		no
+8004489C	__9GolStream	52	0	0	shared _vt.9GolStream	shared D_80076400	1	0		no
+800448D0	setCurrentDir__9GolStreamPCc	72	1	1	-	shared D_80076400	0	0		ro-no
+80044918	getCurrentDir__9GolStream	12	0	0	-	shared D_80076400	0	0		no
+80044924	getSearchPathCount__9GolStream	16	0	0	-	shared D_80076400	0	1		no
+80044934	getSearchPath__9GolStreaml	28	0	0	-	shared D_80076608	0	1		no
+80044950	getArchiveCount__9GolStream	16	1	1	-	-	0	0		open
+80044960	getArchives__9GolStream	16	1	1	-	-	0	0		open
+80044970	setArchives__9GolStreamP13GolFileSourceUl	20	1	1	-	-	0	0		open
+80044984	getFileSize__9GolStream	12	0	0	-	-	0	0		no
+80044990	isDirty__9GolStream	12	1	1	-	-	0	0		open
+8004499C	isBuffered__9GolStream	12	0	0	-	-	0	0		no
+800449A8	isArchiveMode__9GolStream	12	0	0	-	-	0	0		no
+800449B4	isCreateMode__9GolStream	12	0	0	-	-	0	0		no
+800449C0	isReadMode__9GolStream	12	1	1	-	-	0	0		open
+800449CC	isSequentialMode__9GolStream	12	0	0	-	-	0	0		no
+800449D8	isOpen__9GolStream	12	0	0	-	-	0	0		no
+800449E4	resetBufferRange__9GolStream		0	0	-	-	0	0		no

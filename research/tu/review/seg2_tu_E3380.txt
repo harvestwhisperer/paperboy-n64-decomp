@@ -1,4 +1,4 @@
 # src/seg2/tu_E3380  us rom E3380-E33CC  vram 8011AFA0-8011AFEC  2 functions
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_8011AFA0 | 8011AFA0 | 0x24 | - | - | tu_E33D0:1 tu_E3450:4 tu_E4490:1 tu_E4500:1 tu_E4560:1 tu_E4630:2 tu_E4710:1 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
-no | func_8011AFC4 | 8011AFC4 | 0x28 | - | - | tu_E33D0:1 tu_E3450:1 tu_E4490:1 tu_E4500:1 tu_E4560:1 tu_E4630:2 tu_E4710:1 | - | - | 0 | - | - | -
+START | _._12Unk_8011AFC4 | 8011AFA0 | 0x24 | - | - | tu_E33D0:1 tu_E3450:4 tu_E4490:1 tu_E4500:1 tu_E4560:1 tu_E4630:2 tu_E4710:1 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
+no | __12Unk_8011AFC4 | 8011AFC4 | 0x28 | - | - | tu_E33D0:1 tu_E3450:1 tu_E4490:1 tu_E4500:1 tu_E4560:1 tu_E4630:2 tu_E4710:1 | - | - | 0 | - | - | -

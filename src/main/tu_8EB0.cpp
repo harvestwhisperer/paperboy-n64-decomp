@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("src/main/tu_8EB0", func_800082B0);
+INCLUDE_ASM("src/main/tu_8EB0", __14GameSubContext);
 
 INCLUDE_ASM("src/main/tu_8EB0", func_8000843C);
 
@@ -64,6 +64,6 @@ INCLUDE_ASM("src/main/tu_8EB0", func_80008FA8);
 
 INCLUDE_ASM("src/main/tu_8EB0", func_800090BC);
 
-INCLUDE_ASM("src/main/tu_8EB0", func_800091C0);
+INCLUDE_ASM("src/main/tu_8EB0", _._14GameSubContext);
 
 INCLUDE_ASM("src/main/tu_8EB0", func_800091EC);

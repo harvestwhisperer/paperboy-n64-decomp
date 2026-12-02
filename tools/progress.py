@@ -38,7 +38,7 @@ import atlas  # noqa: E402
 CLASSES = ["matched", "draft", "asm", "hand", "ultralib"]
 DONE = ["matched", "hand", "ultralib"]
 ASM_INCLUDE = re.compile(r'\.include "(asm/\w+/nonmatchings/[^"]+\.s)"')
-C_STUB = re.compile(r'INCLUDE_ASM\(\s*"[^"]+"\s*,\s*(\w+)\s*\)')
+C_STUB = re.compile(r'INCLUDE_ASM\(\s*"[^"]+"\s*,\s*([\w.$]+)\s*\)')
 ASM_WORD = re.compile(r"\s*/\* [0-9A-F]+ [0-9A-F]{8} [0-9A-F]{8} \*/")
 
 Tus = dict[str, tuple[Counter, Counter]]  # TU -> (bytes per class, functions per class)

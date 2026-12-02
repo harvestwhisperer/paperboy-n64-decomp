@@ -35,8 +35,8 @@ Open from phase 1:
   2.78): 8/8 probes (main, seg2, seg3; free functions and C++ methods), `pal` too. SN 2.7.2 Build
   0001 1/8, KMC 1/8
 - [x] C/C++ pipeline in the Makefile; `tools/compare_func.py` (C++: `mangled:rom` pairs) reads it
-- [x] Two splat boundary misses found by the probes: `func_8004AD70` (an `alabel`),
-  `func_8004AE98` (merged into its predecessor); atlas rows added
+- [x] Two splat boundary misses found by the probes: `free__8HeapPooll` (an `alabel`),
+  `maxFreeSize__8HeapPool` (merged into its predecessor); atlas rows added
 
 Open from phase 2:
 - [ ] `-O2` vs `-O3`: look for inlined small static functions
@@ -198,4 +198,7 @@ Open from phase 6:
   through asm labels; ctor/dtor/vtable mangled with the class name (`atlas/README.md`)
 - [x] First C++ TU matching in every version: `tu_D260` (12 empty virtuals and their vtable)
 - [x] `tools/obj_fit.py`: a compiled section that ends before its piece gets a `pad/` row
+- [x] paperboy-n64's class map (`research/pn64/`): 114 classes, Lego Racers/behaviour names kept
+  (`tentative`), nicknames → `Unk_<vtable>`; 478 names imported (vtables, ctors, dtors, named
+  methods, `__pure_virtual`); tools accept `.`/`$` in symbol names (`_._6GolApp`)
 

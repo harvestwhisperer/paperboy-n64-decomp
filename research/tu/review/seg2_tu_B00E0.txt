@@ -13,8 +13,8 @@ no | func_800E83A4 | 800E83A4 | 0x94 | - | - | - | - | libc | 0 | D_801284B0 | -
 no | func_800E8438 | 800E8438 | 0x8 | - | - | tu_8EB0:1 | - | - | 0 | - | - | -
 ro-no ro:shared D_800B7820 da:shared D_801284B0 | func_800E8440 | 800E8440 | 0x8 | - | - | tu_8EB0:1 | - | - | 0 | - | - | -
 no | func_800E8448 | 800E8448 | 0x1C | - | func_800E7E90 | - | - | libc | 0 | - | - | 1: tu_967F0
-no | func_800E8464 | 800E8464 | 0x50 | - | - | tu_8EB0:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
-no | func_800E84B4 | 800E84B4 | 0x9C | - | - | tu_8EB0:1 | - | - | 0 | -; shared 1 | - | -
+no | _._12Unk_800E84B4 | 800E8464 | 0x50 | - | - | tu_8EB0:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
+no | __12Unk_800E84B4 | 800E84B4 | 0x9C | - | - | tu_8EB0:1 | - | - | 0 | -; shared 1 | - | -
 ro-no ro:shared D_800B7820 da:shared D_801284B0 | func_800E8550 | 800E8550 | 0x68 | - | func_800E7E90 | - | - | libc | 0 | D_801284B0 | - | -
 no | func_800E85B8 | 800E85B8 | 0x18 | - | - | tu_AC440:2 | - | - | 0 | - | - | -
 ro-no ro:shared D_800B7820 da:shared D_801284B0 | func_800E85D0 | 800E85D0 | 0xA4 | - | func_800E7D00 func_800E7DC8 func_800E88F4 func_800E8AC0 func_800E8B80 func_800E8C40 func_800E8CA8 func_800E8D10 func_800E8D78 func_800E8DF0 func_800E8E84 func_800E8F18 | tu_9FDA0:1 | - | libc | 0 | D_801284B0 | - | -

@@ -189,3 +189,481 @@ date,old,new,reason
 2026-12-01,func_80063088,createSpeedParam,library object symbol (tools/lib_syms.py)
 2026-12-01,D_800B16F0,__osFinalrom,library object symbol (tools/lib_syms.py)
 2026-12-01,D_800009F0,_vt.12Unk_800009F0,vtable of the class whose methods are func_8000C660…func_8000C6B8 (compiled in tu_D260)
+2026-12-01,D_800005F8,_vt.11GameContext,paperboy-n64 _vt.11GameContext (Lego Racers class name)
+2026-12-01,D_80000680,_vt.12Unk_80000680,paperboy-n64 _vt.8StructTT
+2026-12-01,D_80000A60,_vt.6GolApp,paperboy-n64 _vt.6GolApp (Lego Racers class name)
+2026-12-01,D_80000B78,_vt.12Unk_80000B78,paperboy-n64 _vt.8StructYY
+2026-12-01,D_80000BF8,_vt.12Unk_80000BF8,paperboy-n64 _vt.17StructYYInnerBase
+2026-12-01,D_80000DA0,_vt.18GolCommonDrawState,paperboy-n64 _vt.18GolCommonDrawState (Lego Racers class name)
+2026-12-01,D_80000EF0,_vt.12Unk_80000EF0,paperboy-n64 _vt.5Galah
+2026-12-01,D_80000FA0,_vt.12Unk_80000FA0,paperboy-n64 _vt.6Numbat
+2026-12-01,D_80001068,_vt.10GolBmpFile,paperboy-n64 _vt.10GolBmpFile (Lego Racers class name)
+2026-12-01,D_800010C8,_vt.13GolCameraBase,paperboy-n64 _vt.13GolCameraBase (Lego Racers class name)
+2026-12-01,D_80001140,_vt.16GolTransformBase,paperboy-n64 _vt.16GolTransformBase (Lego Racers class name)
+2026-12-01,D_80001258,_vt.10GolSurface,paperboy-n64 _vt.10GolSurface (Lego Racers class name)
+2026-12-01,D_800012D0,_vt.12GolDrawState,paperboy-n64 _vt.12GolDrawState (Lego Racers class name)
+2026-12-01,D_80001320,_vt.17GolDisplaySurface,paperboy-n64 _vt.17GolDisplaySurface (Lego Racers class name)
+2026-12-01,D_800013A0,_vt.22GdbModelIndexArrayBase,paperboy-n64 _vt.22GdbModelIndexArrayBase (Lego Racers class name)
+2026-12-01,D_80001580,_vt.11GolFontBase,paperboy-n64 _vt.11GolFontBase (Lego Racers class name)
+2026-12-01,D_80001820,_vt.12Unk_80001820,paperboy-n64 _vt.9Cassowary
+2026-12-01,D_80001910,_vt.12Unk_80001910,paperboy-n64 _vt.8Lorikeet
+2026-12-01,D_80001A10,_vt.12Unk_80001A10,paperboy-n64 _vt.7Rosella
+2026-12-01,D_80001AC0,_vt.17GolOrientedEntity,paperboy-n64 _vt.17GolOrientedEntity (Lego Racers class name)
+2026-12-01,D_80001BF8,_vt.12Unk_80001BF8,paperboy-n64 _vt.7Corella
+2026-12-01,D_80001CA8,_vt.12GolModelBase,paperboy-n64 _vt.12GolModelBase (Lego Racers class name)
+2026-12-01,D_80001D40,_vt.14GolModelEntity,paperboy-n64 _vt.14GolModelEntity (Lego Racers class name)
+2026-12-01,D_80001E78,_vt.12GolNameTable,paperboy-n64 _vt.12GolNameTable (Lego Racers class name)
+2026-12-01,D_80001EC8,_vt.15GolRenderDevice,paperboy-n64 _vt.15GolRenderDevice (Lego Racers class name)
+2026-12-01,D_800020F8,_vt.17GolTexturePalette,paperboy-n64 _vt.17GolTexturePalette (Lego Racers class name)
+2026-12-01,D_80002158,_vt.18GolPalettedTexture,paperboy-n64 _vt.18GolPalettedTexture (Lego Racers class name)
+2026-12-01,D_80002268,_vt.10GolTgaFile,paperboy-n64 _vt.10GolTgaFile (Lego Racers class name)
+2026-12-01,D_800022C8,_vt.18GdbModelIndexArray,paperboy-n64 _vt.18GdbModelIndexArray (Lego Racers class name)
+2026-12-01,D_80002320,_vt.12Unk_80002320,paperboy-n64 _vt.6Budgie
+2026-12-01,D_800023D0,_vt.12Unk_800023D0,paperboy-n64 _vt.9Wedgetail
+2026-12-01,D_80002438,_vt.10GolTexture,paperboy-n64 _vt.10GolTexture (Lego Racers class name)
+2026-12-01,D_800024C8,_vt.14GdbVertexArray,paperboy-n64 _vt.14GdbVertexArray (Lego Racers class name)
+2026-12-01,D_800025D0,_vt.12Unk_800025D0,paperboy-n64 _vt.13StructYYSubA8
+2026-12-01,D_80002850,_vt.12GolTransform,paperboy-n64 _vt.12GolTransform (Lego Racers class name)
+2026-12-01,D_80002918,_vt.12Unk_80002918,paperboy-n64 _vt.19StructYYSubA8Inner1
+2026-12-01,D_80002AC8,_vt.12Unk_80002AC8,paperboy-n64 _vt.5Mulga
+2026-12-01,D_80002B30,_vt.12Unk_80002B30,paperboy-n64 _vt.7Bettong
+2026-12-01,D_80002CF8,_vt.12Unk_80002CF8,paperboy-n64 _vt.7Dunnart
+2026-12-01,D_80002DF0,_vt.16N64RenderContext,paperboy-n64 _vt.16N64RenderContext (Lego Racers class name)
+2026-12-01,D_80003278,_vt.12Unk_80003278,paperboy-n64 _vt.13StructYYInner
+2026-12-01,D_80003460,_vt.12Unk_80003460,paperboy-n64 _vt.6Wombat
+2026-12-01,D_800034F8,_vt.6Bilby,paperboy-n64 _vt.6Bilby
+2026-12-01,D_80003560,_vt.12Unk_80003560,paperboy-n64 _vt.5Clone
+2026-12-01,D_800037A8,_vt.12Unk_800037A8,paperboy-n64 _vt.7Echidna
+2026-12-01,D_80003840,_vt.12Unk_80003840,paperboy-n64 _vt.7Wallaby
+2026-12-01,D_800038F0,_vt.12Unk_800038F0,paperboy-n64 _vt.9Currawong
+2026-12-01,D_80003978,_vt.12Unk_80003978,paperboy-n64 _vt.9Marsupial
+2026-12-01,D_80003AD8,_vt.12Unk_80003AD8,paperboy-n64 _vt.6Quokka
+2026-12-01,D_80003BA0,_vt.12Unk_80003BA0,paperboy-n64 _vt.5Hydra
+2026-12-01,D_80003BF8,_vt.12Unk_80003BF8,paperboy-n64 _vt.14StructWWParent
+2026-12-01,D_80003CE8,_vt.12Unk_80003CE8,paperboy-n64 _vt.8Lyrebird
+2026-12-01,D_80003E38,_vt.12Unk_80003E38,paperboy-n64 _vt.12StructWWBase
+2026-12-01,D_80003EC0,_vt.12Unk_80003EC0,paperboy-n64 _vt.8StructVV
+2026-12-01,D_80004398,_vt.12GolBinParser,paperboy-n64 _vt.12GolBinParser (Lego Racers class name)
+2026-12-01,D_80004458,_vt.12Unk_80004458,paperboy-n64 _vt.6Cuscus
+2026-12-01,D_80004498,_vt.11InputDevice,paperboy-n64 _vt.11InputDevice (Lego Racers class name)
+2026-12-01,D_800045E0,_vt.12InputManager,paperboy-n64 _vt.12InputManager (Lego Racers class name)
+2026-12-01,D_80004630,_vt.12Unk_80004630,paperboy-n64 _vt.6Brolga
+2026-12-01,D_80004668,_vt.12Unk_80004668,paperboy-n64 _vt.6Pigeon
+2026-12-01,D_800047F8,_vt.9GolStream,paperboy-n64 _vt.9GolStream (Lego Racers class name)
+2026-12-01,D_800048D0,_vt.12Unk_800048D0,paperboy-n64 _vt.6Sentry
+2026-12-01,D_80004920,_vt.12SaveGameFile,paperboy-n64 _vt.12SaveGameFile (Lego Racers class name)
+2026-12-01,D_800049C8,_vt.14GolStringTable,paperboy-n64 _vt.14GolStringTable (Lego Racers class name)
+2026-12-01,D_800049F0,_vt.12Unk_800049F0,paperboy-n64 _vt.9Frogmouth
+2026-12-01,D_80004CA0,_vt.13GolFileParser,paperboy-n64 _vt.13GolFileParser (Lego Racers class name)
+2026-12-01,D_80004DC0,_vt.19N64ControllerSystem,paperboy-n64 _vt.19N64ControllerSystem (Lego Racers class name)
+2026-12-01,D_80004E40,_vt.16ControllerDevice,paperboy-n64 _vt.16ControllerDevice (Lego Racers class name)
+2026-12-01,D_80004F90,_vt.7RomFile,paperboy-n64 _vt.7RomFile (Lego Racers class name)
+2026-12-01,D_80005020,_vt.12Unk_80005020,paperboy-n64 _vt.7Penguin
+2026-12-01,D_800050C0,_vt.12Unk_800050C0,paperboy-n64 _vt.7Boobook
+2026-12-01,D_800050E8,_vt.12Unk_800050E8,paperboy-n64 _vt.11Sugarglider
+2026-12-01,D_800051A0,_vt.12Unk_800051A0,paperboy-n64 _vt.5Otter
+2026-12-01,D_800052E0,_vt.12Unk_800052E0,paperboy-n64 _vt.6Magpie
+2026-12-01,func_80007FE0,_._11GameContext,paperboy-n64 _._11GameContext (Lego Racers class name)
+2026-12-01,func_80008040,__11GameContext,paperboy-n64 __11GameContext (Lego Racers class name)
+2026-12-01,func_80008230,_._12Unk_80000680,paperboy-n64 _._8StructTT
+2026-12-01,func_8000827C,__12Unk_80000680,paperboy-n64 __8StructTT
+2026-12-01,func_800082B0,__14GameSubContext,paperboy-n64 __14GameSubContext (Lego Racers class name)
+2026-12-01,func_800091C0,_._14GameSubContext,paperboy-n64 _._14GameSubContext (Lego Racers class name)
+2026-12-01,func_80009458,__12Unk_80009458,paperboy-n64 __8StructWW
+2026-12-01,func_8000C7D4,_._6GolApp,paperboy-n64 _._6GolApp (Lego Racers class name)
+2026-12-01,func_8000C8E0,__6GolApp,paperboy-n64 __6GolApp (Lego Racers class name)
+2026-12-01,func_8000D040,_._12Unk_80000B78,paperboy-n64 _._8StructYY
+2026-12-01,func_8000D0B0,__12Unk_80000B78,paperboy-n64 __8StructYY
+2026-12-01,func_8000D120,_._12Unk_80000BF8,paperboy-n64 _._17StructYYInnerBase
+2026-12-01,func_8000FE7C,__pure_virtual,GCC runtime pure-virtual handler (abstract vtable slots)
+2026-12-01,func_80010778,_._9GolString,paperboy-n64 _._9GolString (Lego Racers class name)
+2026-12-01,func_800107AC,__9GolString,paperboy-n64 __9GolString (Lego Racers class name)
+2026-12-01,func_80010C14,__18GolCommonDrawState,paperboy-n64 __18GolCommonDrawState (Lego Racers class name)
+2026-12-01,func_80010C74,_._18GolCommonDrawState,paperboy-n64 _._18GolCommonDrawState (Lego Racers class name)
+2026-12-01,func_80010C90,read__16CmbModelPartDataP13GolFileParser,paperboy-n64 read__16CmbModelPartDataP13GolFileParser (Lego Racers class name)
+2026-12-01,func_80010E74,setPos__16CmbModelPartDataPf,paperboy-n64 setPos__16CmbModelPartDataPf (Lego Racers class name)
+2026-12-01,func_80010E90,getPos__16CmbModelPartDataPf,paperboy-n64 getPos__16CmbModelPartDataPf (Lego Racers class name)
+2026-12-01,func_80010EAC,wrapValue__16CmbModelPartDataf,paperboy-n64 wrapValue__16CmbModelPartDataf (Lego Racers class name)
+2026-12-01,func_80010EF0,__16CmbModelPartData,paperboy-n64 __16CmbModelPartData (Lego Racers class name)
+2026-12-01,func_80011574,_._12Unk_80000FA0,paperboy-n64 _._6Numbat
+2026-12-01,func_800115C8,__12Unk_80000FA0,paperboy-n64 __6Numbat
+2026-12-01,func_80011614,_._12Unk_80000EF0,paperboy-n64 _._5Galah
+2026-12-01,func_80013A70,__10GolBmpFile,paperboy-n64 __10GolBmpFile (Lego Racers class name)
+2026-12-01,func_80014F8C,_._13GolCameraBase,paperboy-n64 _._13GolCameraBase (Lego Racers class name)
+2026-12-01,func_80014FBC,__13GolCameraBase,paperboy-n64 __13GolCameraBase (Lego Racers class name)
+2026-12-01,func_80015510,packColor__16GolSurfaceFormatPCUc,paperboy-n64 packColor__16GolSurfaceFormatPCUc (Lego Racers class name)
+2026-12-01,func_80015730,unpackColor__16GolSurfaceFormatUlPUc,paperboy-n64 unpackColor__16GolSurfaceFormatUlPUc (Lego Racers class name)
+2026-12-01,func_8001596C,ctzPaletteMask__16GolSurfaceFormat,paperboy-n64 ctzPaletteMask__16GolSurfaceFormat (Lego Racers class name)
+2026-12-01,func_800159A8,ctzUnk10__16GolSurfaceFormat,paperboy-n64 ctzUnk10__16GolSurfaceFormat (Lego Racers class name)
+2026-12-01,func_800159E0,ctzMaskAlpha__16GolSurfaceFormat,paperboy-n64 ctzMaskAlpha__16GolSurfaceFormat (Lego Racers class name)
+2026-12-01,func_80015A18,ctzMaskBlue__16GolSurfaceFormat,paperboy-n64 ctzMaskBlue__16GolSurfaceFormat (Lego Racers class name)
+2026-12-01,func_80015A50,ctzMaskGreen__16GolSurfaceFormat,paperboy-n64 ctzMaskGreen__16GolSurfaceFormat (Lego Racers class name)
+2026-12-01,func_80015A88,ctzMaskRed__16GolSurfaceFormat,paperboy-n64 ctzMaskRed__16GolSurfaceFormat (Lego Racers class name)
+2026-12-01,func_80015AC0,bitWidthPaletteMask__16GolSurfaceFormat,paperboy-n64 bitWidthPaletteMask__16GolSurfaceFormat (Lego Racers class name)
+2026-12-01,func_80015B18,bitWidthUnk10__16GolSurfaceFormat,paperboy-n64 bitWidthUnk10__16GolSurfaceFormat (Lego Racers class name)
+2026-12-01,func_80015B6C,bitWidthMaskAlpha__16GolSurfaceFormat,paperboy-n64 bitWidthMaskAlpha__16GolSurfaceFormat (Lego Racers class name)
+2026-12-01,func_80015BC0,bitWidthMaskBlue__16GolSurfaceFormat,paperboy-n64 bitWidthMaskBlue__16GolSurfaceFormat (Lego Racers class name)
+2026-12-01,func_80015C14,bitWidthMaskGreen__16GolSurfaceFormat,paperboy-n64 bitWidthMaskGreen__16GolSurfaceFormat (Lego Racers class name)
+2026-12-01,func_80015C68,bitWidthMaskRed__16GolSurfaceFormat,paperboy-n64 bitWidthMaskRed__16GolSurfaceFormat (Lego Racers class name)
+2026-12-01,func_80015CC0,removeChild__16GolTransformBaseP16GolTransformBase,paperboy-n64 removeChild__16GolTransformBaseP16GolTransformBase (Lego Racers class name)
+2026-12-01,func_80015D20,addChild__16GolTransformBaseP16GolTransformBase,paperboy-n64 addChild__16GolTransformBaseP16GolTransformBase (Lego Racers class name)
+2026-12-01,func_80015D44,__16GolTransformBase,paperboy-n64 __16GolTransformBase (Lego Racers class name)
+2026-12-01,func_80016548,_._10GolSurface,paperboy-n64 _._10GolSurface (Lego Racers class name)
+2026-12-01,func_80016578,__10GolSurface,paperboy-n64 __10GolSurface (Lego Racers class name)
+2026-12-01,func_80016A60,_._12GolDrawState,paperboy-n64 _._12GolDrawState (Lego Racers class name)
+2026-12-01,func_80016A90,__12GolDrawState,paperboy-n64 __12GolDrawState (Lego Racers class name)
+2026-12-01,func_80016BD4,_._17GolDisplaySurface,paperboy-n64 _._17GolDisplaySurface (Lego Racers class name)
+2026-12-01,func_80016C1C,__17GolDisplaySurface,paperboy-n64 __17GolDisplaySurface (Lego Racers class name)
+2026-12-01,func_80016C88,_._22GdbModelIndexArrayBase,paperboy-n64 _._22GdbModelIndexArrayBase (Lego Racers class name)
+2026-12-01,func_80016CD8,__22GdbModelIndexArrayBase,paperboy-n64 __22GdbModelIndexArrayBase (Lego Racers class name)
+2026-12-01,func_80019D08,_._11GolFontBase,paperboy-n64 _._11GolFontBase (Lego Racers class name)
+2026-12-01,func_80019D58,__11GolFontBase,paperboy-n64 __11GolFontBase (Lego Racers class name)
+2026-12-01,func_8001E828,_._10GolImgFile,paperboy-n64 _._10GolImgFile (Lego Racers class name)
+2026-12-01,func_8001E884,__10GolImgFile,paperboy-n64 __10GolImgFile (Lego Racers class name)
+2026-12-01,func_8002004C,__12Unk_80001820,paperboy-n64 __9Cassowary
+2026-12-01,func_80020EB4,_._21CmbModelPartTrackData,paperboy-n64 _._21CmbModelPartTrackData (Lego Racers class name)
+2026-12-01,func_80020EF8,__21CmbModelPartTrackData,paperboy-n64 __21CmbModelPartTrackData (Lego Racers class name)
+2026-12-01,func_80020F18,_._12Unk_80001910,paperboy-n64 _._8Lorikeet
+2026-12-01,func_800210B4,_._11GolMaterial,paperboy-n64 _._11GolMaterial (Lego Racers class name)
+2026-12-01,func_800210E4,__11GolMaterial,paperboy-n64 __11GolMaterial (Lego Racers class name)
+2026-12-01,func_800218AC,_._21GolModelMaterialTable,paperboy-n64 _._21GolModelMaterialTable (Lego Racers class name)
+2026-12-01,func_800218F0,__21GolModelMaterialTable,paperboy-n64 __21GolModelMaterialTable (Lego Racers class name)
+2026-12-01,func_80021904,_._12Unk_80001A10,paperboy-n64 _._7Rosella
+2026-12-01,func_80022590,__17GolOrientedEntity,paperboy-n64 __17GolOrientedEntity (Lego Racers class name)
+2026-12-01,func_80023A8C,_._12GolModelBase,paperboy-n64 _._12GolModelBase (Lego Racers class name)
+2026-12-01,func_80023AE8,__12GolModelBase,paperboy-n64 __12GolModelBase (Lego Racers class name)
+2026-12-01,func_80023B68,_._12Unk_80001BF8,paperboy-n64 _._7Corella
+2026-12-01,func_8002475C,__14GolModelEntity,paperboy-n64 __14GolModelEntity (Lego Racers class name)
+2026-12-01,func_80024A90,addName__12GolNameTablePCcPv,paperboy-n64 addName__12GolNameTablePCcPv (Lego Racers class name)
+2026-12-01,func_80024C1C,findByValue__12GolNameTablePvPc,paperboy-n64 findByValue__12GolNameTablePvPc (Lego Racers class name)
+2026-12-01,func_80024C80,findByName__12GolNameTablePCc,paperboy-n64 findByName__12GolNameTablePCc (Lego Racers class name)
+2026-12-01,func_80024E5C,_._12GolNameTable,paperboy-n64 _._12GolNameTable (Lego Racers class name)
+2026-12-01,func_80024EAC,__12GolNameTable,paperboy-n64 __12GolNameTable (Lego Racers class name)
+2026-12-01,func_80024EC8,hasEntries__12GolNameTable,paperboy-n64 hasEntries__12GolNameTable (Lego Racers class name)
+2026-12-01,func_80024ED4,hash__12GolNameTablePCc,paperboy-n64 hash__12GolNameTablePCc (Lego Racers class name)
+2026-12-01,func_8002683C,_._15GolRenderDevice,paperboy-n64 _._15GolRenderDevice (Lego Racers class name)
+2026-12-01,func_8002688C,__15GolRenderDevice,paperboy-n64 __15GolRenderDevice (Lego Racers class name)
+2026-12-01,func_80026E80,_._17GolTexturePalette,paperboy-n64 _._17GolTexturePalette (Lego Racers class name)
+2026-12-01,func_80026ED0,__17GolTexturePalette,paperboy-n64 __17GolTexturePalette (Lego Racers class name)
+2026-12-01,func_80027084,_._18GolPalettedTexture,paperboy-n64 _._18GolPalettedTexture (Lego Racers class name)
+2026-12-01,func_800279D8,decompressTgaRle__10GolTgaFilePUcT1,paperboy-n64 decompressTgaRle__10GolTgaFilePUcT1 (Lego Racers class name)
+2026-12-01,func_80028318,__10GolTgaFile,paperboy-n64 __10GolTgaFile (Lego Racers class name)
+2026-12-01,func_80028364,_._10GolTgaFile,paperboy-n64 _._10GolTgaFile (Lego Racers class name)
+2026-12-01,func_800285BC,_._18GdbModelIndexArray,paperboy-n64 _._18GdbModelIndexArray (Lego Racers class name)
+2026-12-01,func_80028604,__18GdbModelIndexArray,paperboy-n64 __18GdbModelIndexArray (Lego Racers class name)
+2026-12-01,func_80028E7C,_._12Unk_800023D0,paperboy-n64 _._9Wedgetail
+2026-12-01,func_80028EC4,__12Unk_800023D0,paperboy-n64 __9Wedgetail
+2026-12-01,func_80028F08,_._12Unk_80002320,paperboy-n64 _._6Budgie
+2026-12-01,func_80029158,__10GolTexture,paperboy-n64 __10GolTexture (Lego Racers class name)
+2026-12-01,func_800292B4,_._10GolTexture,paperboy-n64 _._10GolTexture (Lego Racers class name)
+2026-12-01,func_800297F8,_._14GdbVertexArray,paperboy-n64 _._14GdbVertexArray (Lego Racers class name)
+2026-12-01,func_80029848,__14GdbVertexArray,paperboy-n64 __14GdbVertexArray (Lego Racers class name)
+2026-12-01,func_800298A0,__18GolAttachedSurface,paperboy-n64 __18GolAttachedSurface (Lego Racers class name)
+2026-12-01,func_800298D8,_._18GolAttachedSurface,paperboy-n64 _._18GolAttachedSurface (Lego Racers class name)
+2026-12-01,func_80029BF8,_._12Unk_800025D0,paperboy-n64 _._13StructYYSubA8
+2026-12-01,func_80029C58,__12Unk_800025D0,paperboy-n64 __13StructYYSubA8
+2026-12-01,func_8002AC00,_._9N64Camera,paperboy-n64 _._9N64Camera (Lego Racers class name)
+2026-12-01,func_8002AC60,__9N64Camera,paperboy-n64 __9N64Camera (Lego Racers class name)
+2026-12-01,func_8002B9B0,__12GolTransform,paperboy-n64 __12GolTransform (Lego Racers class name)
+2026-12-01,func_8002BAA0,disableClipping__12Unk_8002BD80,paperboy-n64 disableClipping__9Bowerbird (Lego Racers class name)
+2026-12-01,func_8002BAF4,enableClipping__12Unk_8002BD80,paperboy-n64 enableClipping__9Bowerbird (Lego Racers class name)
+2026-12-01,func_8002BB50,close__12Unk_8002BD80l,paperboy-n64 close__9Bowerbirdl (Lego Racers class name)
+2026-12-01,func_8002BBDC,branch__12Unk_8002BD80P12Unk_8002BD80,paperboy-n64 branch__9BowerbirdP9Bowerbird (Lego Racers class name)
+2026-12-01,func_8002BC28,reserve__12Unk_8002BD80PP3GfxUl,paperboy-n64 reserve__9BowerbirdPP3GfxUl (Lego Racers class name)
+2026-12-01,func_8002BC6C,clear__12Unk_8002BD80,paperboy-n64 clear__9Bowerbird (Lego Racers class name)
+2026-12-01,func_8002BCAC,open__12Unk_8002BD80lUl,paperboy-n64 open__9BowerbirdlUl (Lego Racers class name)
+2026-12-01,func_8002BD3C,_._12Unk_8002BD80,paperboy-n64 _._9Bowerbird
+2026-12-01,func_8002BD80,__12Unk_8002BD80,paperboy-n64 __9Bowerbird
+2026-12-01,func_8002C0C4,_._12Unk_80002918,paperboy-n64 _._19StructYYSubA8Inner1
+2026-12-01,func_8002C10C,__12Unk_80002918,paperboy-n64 __19StructYYSubA8Inner1
+2026-12-01,func_8002E218,_._12Unk_80002AC8,paperboy-n64 _._5Mulga
+2026-12-01,func_8002E260,__12Unk_80002AC8,paperboy-n64 __5Mulga
+2026-12-01,func_8002E7C8,__12Unk_80002B30,paperboy-n64 __7Bettong
+2026-12-01,func_8002E808,_._12Unk_80002B30,paperboy-n64 _._7Bettong
+2026-12-01,func_80030C44,_._12Unk_80002CF8,paperboy-n64 _._7Dunnart
+2026-12-01,func_80030C94,__12Unk_80002CF8,paperboy-n64 __7Dunnart
+2026-12-01,func_800375A4,_._16N64RenderContext,paperboy-n64 _._16N64RenderContext (Lego Racers class name)
+2026-12-01,func_80037640,__16N64RenderContext,paperboy-n64 __16N64RenderContext (Lego Racers class name)
+2026-12-01,func_800399C4,__12Unk_80003460,paperboy-n64 __6Wombat
+2026-12-01,func_80039A04,_._12Unk_80003460,paperboy-n64 _._6Wombat
+2026-12-01,func_80039CCC,_._6Bilby,paperboy-n64 _._6Bilby
+2026-12-01,func_80039D14,__6Bilby,paperboy-n64 __6Bilby
+2026-12-01,func_8003A2B0,_._12Unk_80003560,paperboy-n64 _._5Clone
+2026-12-01,func_8003A2F8,__12Unk_80003560,paperboy-n64 __5Clone
+2026-12-01,func_8003A4B4,_._12Unk_800037A8,paperboy-n64 _._7Echidna
+2026-12-01,func_8003AAB8,__12Unk_80003840,paperboy-n64 __7Wallaby
+2026-12-01,func_8003AAF8,_._12Unk_80003840,paperboy-n64 _._7Wallaby
+2026-12-01,func_8003AF40,__12Unk_800038F0,paperboy-n64 __9Currawong
+2026-12-01,func_8003AF84,_._12Unk_800038F0,paperboy-n64 _._9Currawong
+2026-12-01,func_8003B1FC,_._12Unk_80003978,paperboy-n64 _._9Marsupial
+2026-12-01,func_8003B244,__12Unk_80003978,paperboy-n64 __9Marsupial
+2026-12-01,func_8003B3AC,_._12Unk_8003B3F4,paperboy-n64 _._6Tenrec
+2026-12-01,func_8003B3F4,__12Unk_8003B3F4,paperboy-n64 __6Tenrec
+2026-12-01,func_8003C658,_._12Unk_80003AD8,paperboy-n64 _._6Quokka
+2026-12-01,func_8003C6A0,__12Unk_80003AD8,paperboy-n64 __6Quokka
+2026-12-01,func_8003C700,__12Unk_8003C700,paperboy-n64 __5Node3
+2026-12-01,func_8003C8C0,_._12Unk_80003BF8,paperboy-n64 _._14StructWWParent
+2026-12-01,func_8003C910,__12Unk_80003BF8,paperboy-n64 __14StructWWParent
+2026-12-01,func_8003C940,_._12Unk_80003BA0,paperboy-n64 _._5Hydra
+2026-12-01,func_8003C9E0,_._15MusicGroupState,paperboy-n64 _._15MusicGroupState (Lego Racers class name)
+2026-12-01,func_8003CA10,__15MusicGroupState,paperboy-n64 __15MusicGroupState (Lego Racers class name)
+2026-12-01,func_8003D09C,_._12Unk_80003CE8,paperboy-n64 _._8Lyrebird
+2026-12-01,func_8003D0CC,__12Unk_80003CE8,paperboy-n64 __8Lyrebird
+2026-12-01,func_8003DC20,_._12Unk_80003E38,paperboy-n64 _._12StructWWBase
+2026-12-01,func_8003DC68,__12Unk_80003E38,paperboy-n64 __12StructWWBase
+2026-12-01,func_8003E178,_._12Unk_80003EC0,paperboy-n64 _._8StructVV
+2026-12-01,func_8003E1C0,__12Unk_80003EC0,paperboy-n64 __8StructVV
+2026-12-01,func_8003E204,getOwner__12Unk_80003EC0,paperboy-n64 getOwner__8StructVV (Lego Racers class name)
+2026-12-01,func_8003E210,setOwner__12Unk_80003EC0P12Unk_80003E38,paperboy-n64 setOwner__8StructVVP12StructWWBase (Lego Racers class name)
+2026-12-01,func_8003E218,setNext__12Unk_80003EC0P12Unk_80003EC0,paperboy-n64 setNext__8StructVVP8StructVV (Lego Racers class name)
+2026-12-01,func_8003E220,getNext__12Unk_80003EC0,paperboy-n64 getNext__8StructVV (Lego Racers class name)
+2026-12-01,func_8003E8EC,__12Unk_8003E8EC,paperboy-n64 __8StructUU
+2026-12-01,func_8003FA94,__12Unk_8003FA94,paperboy-n64 __5Node2
+2026-12-01,func_800400C0,parseError__12Unk_800400C0l,paperboy-n64 parseError__9OtherBirdl (Lego Racers class name)
+2026-12-01,func_800400D0,nextToken__12Unk_800400C0,paperboy-n64 nextToken__9OtherBird (Lego Racers class name)
+2026-12-01,func_800400D8,getExtension__12Unk_800400C0,paperboy-n64 getExtension__9OtherBird (Lego Racers class name)
+2026-12-01,func_800400E4,selectDriver__12Unk_800400C0PCc,paperboy-n64 selectDriver__9OtherBirdPCc (Lego Racers class name)
+2026-12-01,func_80040110,selectDriver__12GolBinParserPCc,paperboy-n64 selectDriver__12GolBinParserPCc (Lego Racers class name)
+2026-12-01,func_80040334,nextToken__12GolBinParser,paperboy-n64 nextToken__12GolBinParser (Lego Racers class name)
+2026-12-01,func_80040848,parseError__12GolBinParserl,paperboy-n64 parseError__12GolBinParserl (Lego Racers class name)
+2026-12-01,func_80040910,readBytes__12GolBinParserl,paperboy-n64 readBytes__12GolBinParserl (Lego Racers class name)
+2026-12-01,func_800409C8,readStructDef__12GolBinParser,paperboy-n64 readStructDef__12GolBinParser (Lego Racers class name)
+2026-12-01,func_80040A98,getExtension__12GolBinParser,paperboy-n64 getExtension__12GolBinParser (Lego Racers class name)
+2026-12-01,func_80040AB4,close__12GolBinParser,paperboy-n64 close__12GolBinParser (Lego Racers class name)
+2026-12-01,func_80040AF0,resetStream__12GolBinParser,paperboy-n64 resetStream__12GolBinParser (Lego Racers class name)
+2026-12-01,func_80040B10,__12GolBinParser,paperboy-n64 __12GolBinParser (Lego Racers class name)
+2026-12-01,func_80040B4C,_._12GolBinParser,paperboy-n64 _._12GolBinParser (Lego Racers class name)
+2026-12-01,func_80040FCC,_._12Unk_80004458,paperboy-n64 _._6Cuscus
+2026-12-01,func_8004101C,__12Unk_80004458,paperboy-n64 __6Cuscus
+2026-12-01,func_80041478,pakCheck__11InputDevice,paperboy-n64 pakCheck__11InputDevice (Lego Racers class name)
+2026-12-01,func_800414A0,disable__11InputDevice,paperboy-n64 disable__11InputDevice (Lego Racers class name)
+2026-12-01,func_800414AC,enable__11InputDevice,paperboy-n64 enable__11InputDevice (Lego Racers class name)
+2026-12-01,func_800414B8,isActive__11InputDevice,paperboy-n64 isActive__11InputDevice (Lego Racers class name)
+2026-12-01,func_800414C4,poll__11InputDevice,paperboy-n64 poll__11InputDevice (Lego Racers class name)
+2026-12-01,func_800414D4,getAxisCount__11InputDevice,paperboy-n64 getAxisCount__11InputDevice (Lego Racers class name)
+2026-12-01,func_800414DC,getButtonCount__11InputDevice,paperboy-n64 getButtonCount__11InputDevice (Lego Racers class name)
+2026-12-01,func_800416DC,onInput__11InputDevicelll,paperboy-n64 onInput__11InputDevicelll (Lego Racers class name)
+2026-12-01,func_80041A74,disconnect__11InputDevice,paperboy-n64 disconnect__11InputDevice (Lego Racers class name)
+2026-12-01,func_80041ABC,init__11InputDevice,paperboy-n64 init__11InputDevice (Lego Racers class name)
+2026-12-01,func_80041B48,_._11InputDevice,paperboy-n64 _._11InputDevice (Lego Racers class name)
+2026-12-01,func_80041B98,__11InputDevice,paperboy-n64 __11InputDevice (Lego Racers class name)
+2026-12-01,func_80042038,init__12InputManager,paperboy-n64 init__12InputManager (Lego Racers class name)
+2026-12-01,func_800420A8,_._12InputManager,paperboy-n64 _._12InputManager (Lego Racers class name)
+2026-12-01,func_800420D8,__12InputManager,paperboy-n64 __12InputManager (Lego Racers class name)
+2026-12-01,func_800429B4,_._12Unk_80004630,paperboy-n64 _._6Brolga
+2026-12-01,func_80042A04,__12Unk_80004630,paperboy-n64 __6Brolga
+2026-12-01,func_800430F0,_._12Unk_80004668,paperboy-n64 _._6Pigeon
+2026-12-01,func_80043140,__12Unk_80004668,paperboy-n64 __6Pigeon
+2026-12-01,func_800431D0,findFile__9GolStreamPCc,paperboy-n64 findFile__9GolStreamPCc (Lego Racers class name)
+2026-12-01,func_80043340,open__9GolStreamPCcll,paperboy-n64 open__9GolStreamPCcll (Lego Racers class name)
+2026-12-01,func_8004360C,close__9GolStream,paperboy-n64 close__9GolStream (Lego Racers class name)
+2026-12-01,func_800436DC,readAt__9GolStreamUlPvUlPl,paperboy-n64 readAt__9GolStreamUlPvUlPl (Lego Racers class name)
+2026-12-01,func_80043A70,read__9GolStreamPUcl,paperboy-n64 read__9GolStreamPUcl (Lego Racers class name)
+2026-12-01,func_80043CC0,buildPath__9GolStreamPCcT1,paperboy-n64 buildPath__9GolStreamPCcT1 (Lego Racers class name)
+2026-12-01,func_80043F64,writeAt__9GolStreamlPvl,paperboy-n64 writeAt__9GolStreamlPvl (Lego Racers class name)
+2026-12-01,func_80044120,writeLine__9GolStreamPvl,paperboy-n64 writeLine__9GolStreamPvl (Lego Racers class name)
+2026-12-01,func_8004428C,flush__9GolStream,paperboy-n64 flush__9GolStream (Lego Racers class name)
+2026-12-01,func_800443A4,setBuffer__9GolStreamllPUc,paperboy-n64 setBuffer__9GolStreamllPUc (Lego Racers class name)
+2026-12-01,func_80044458,setSectorSize__9GolStreaml,paperboy-n64 setSectorSize__9GolStreaml (Lego Racers class name)
+2026-12-01,func_80044464,sync__9GolStream,paperboy-n64 sync__9GolStream (Lego Racers class name)
+2026-12-01,func_8004446C,rawWrite__9GolStreamPvl,paperboy-n64 rawWrite__9GolStreamPvl (Lego Racers class name)
+2026-12-01,func_80044474,resetAllBuffers__9GolStream,paperboy-n64 resetAllBuffers__9GolStream (Lego Racers class name)
+2026-12-01,func_800444A8,addSearchPath__9GolStreamPCc,paperboy-n64 addSearchPath__9GolStreamPCc (Lego Racers class name)
+2026-12-01,func_80044574,clearSearchPaths__9GolStream,paperboy-n64 clearSearchPaths__9GolStream (Lego Racers class name)
+2026-12-01,func_800445E8,isAbsolutePath__9GolStreamPCc,paperboy-n64 isAbsolutePath__9GolStreamPCc (Lego Racers class name)
+2026-12-01,func_8004463C,toUpperCase__9GolStreamPc,paperboy-n64 toUpperCase__9GolStreamPc (Lego Racers class name)
+2026-12-01,func_8004469C,errorMessage__9GolStreaml,paperboy-n64 errorMessage__9GolStreaml (Lego Racers class name)
+2026-12-01,func_800446B8,locateInArchives__9GolStream,paperboy-n64 locateInArchives__9GolStream (Lego Racers class name)
+2026-12-01,func_800447A4,reset__9GolStream,paperboy-n64 reset__9GolStream (Lego Racers class name)
+2026-12-01,func_80044804,init__9GolStream,paperboy-n64 init__9GolStream (Lego Racers class name)
+2026-12-01,func_80044834,_._9GolStream,paperboy-n64 _._9GolStream (Lego Racers class name)
+2026-12-01,func_8004489C,__9GolStream,paperboy-n64 __9GolStream (Lego Racers class name)
+2026-12-01,func_800448D0,setCurrentDir__9GolStreamPCc,paperboy-n64 setCurrentDir__9GolStreamPCc (Lego Racers class name)
+2026-12-01,func_80044918,getCurrentDir__9GolStream,paperboy-n64 getCurrentDir__9GolStream (Lego Racers class name)
+2026-12-01,func_80044924,getSearchPathCount__9GolStream,paperboy-n64 getSearchPathCount__9GolStream (Lego Racers class name)
+2026-12-01,func_80044934,getSearchPath__9GolStreaml,paperboy-n64 getSearchPath__9GolStreaml (Lego Racers class name)
+2026-12-01,func_80044950,getArchiveCount__9GolStream,paperboy-n64 getArchiveCount__9GolStream (Lego Racers class name)
+2026-12-01,func_80044960,getArchives__9GolStream,paperboy-n64 getArchives__9GolStream (Lego Racers class name)
+2026-12-01,func_80044970,setArchives__9GolStreamP13GolFileSourceUl,paperboy-n64 setArchives__9GolStreamP13GolFileSourceUl (Lego Racers class name)
+2026-12-01,func_80044984,getFileSize__9GolStream,paperboy-n64 getFileSize__9GolStream (Lego Racers class name)
+2026-12-01,func_80044990,isDirty__9GolStream,paperboy-n64 isDirty__9GolStream (Lego Racers class name)
+2026-12-01,func_8004499C,isBuffered__9GolStream,paperboy-n64 isBuffered__9GolStream (Lego Racers class name)
+2026-12-01,func_800449A8,isArchiveMode__9GolStream,paperboy-n64 isArchiveMode__9GolStream (Lego Racers class name)
+2026-12-01,func_800449B4,isCreateMode__9GolStream,paperboy-n64 isCreateMode__9GolStream (Lego Racers class name)
+2026-12-01,func_800449C0,isReadMode__9GolStream,paperboy-n64 isReadMode__9GolStream (Lego Racers class name)
+2026-12-01,func_800449CC,isSequentialMode__9GolStream,paperboy-n64 isSequentialMode__9GolStream (Lego Racers class name)
+2026-12-01,func_800449D8,isOpen__9GolStream,paperboy-n64 isOpen__9GolStream (Lego Racers class name)
+2026-12-01,func_800449E4,resetBufferRange__9GolStream,paperboy-n64 resetBufferRange__9GolStream (Lego Racers class name)
+2026-12-01,func_800449F0,readLine__13GolFileSourcelPUcUlUlPUl,paperboy-n64 readLine__13GolFileSourcelPUcUlUlPUl (Lego Racers class name)
+2026-12-01,func_80044BC8,load__11GolDirEntryP9GolStream,paperboy-n64 load__11GolDirEntryP9GolStream (Lego Racers class name)
+2026-12-01,func_80045078,findFile__11GolDirEntryPCcP9GolStream,paperboy-n64 findFile__11GolDirEntryPCcP9GolStream (Lego Racers class name)
+2026-12-01,func_80045114,findFolder__11GolDirEntryPCcP9GolStream,paperboy-n64 findFolder__11GolDirEntryPCcP9GolStream (Lego Racers class name)
+2026-12-01,func_800451B0,reset__11GolDirEntry,paperboy-n64 reset__11GolDirEntry (Lego Racers class name)
+2026-12-01,func_80045254,init__11GolDirEntry,paperboy-n64 init__11GolDirEntry (Lego Racers class name)
+2026-12-01,func_800452A4,read__13GolFileSourcelPvlPl,paperboy-n64 read__13GolFileSourcelPvlPl (Lego Racers class name)
+2026-12-01,func_800452D8,close__13GolFileSource,paperboy-n64 close__13GolFileSource (Lego Racers class name)
+2026-12-01,func_800452E4,findFile__13GolFileSourcePCc,paperboy-n64 findFile__13GolFileSourcePCc (Lego Racers class name)
+2026-12-01,func_800453F8,locate__13GolFileSourcePCcPUlT2,paperboy-n64 locate__13GolFileSourcePCcPUlT2 (Lego Racers class name)
+2026-12-01,func_8004553C,reset__13GolFileSource,paperboy-n64 reset__13GolFileSource (Lego Racers class name)
+2026-12-01,func_8004556C,open__13GolFileSourceP9GolStream,paperboy-n64 open__13GolFileSourceP9GolStream (Lego Racers class name)
+2026-12-01,func_80045614,_._13GolFileSource,paperboy-n64 _._13GolFileSource (Lego Racers class name)
+2026-12-01,func_80045664,__13GolFileSource,paperboy-n64 __13GolFileSource (Lego Racers class name)
+2026-12-01,func_800456A8,getCurFile__13GolFileSource,paperboy-n64 getCurFile__13GolFileSource (Lego Racers class name)
+2026-12-01,func_800456B4,getIO__13GolFileSource,paperboy-n64 getIO__13GolFileSource (Lego Racers class name)
+2026-12-01,func_800456C0,hasIO__13GolFileSource,paperboy-n64 hasIO__13GolFileSource (Lego Racers class name)
+2026-12-01,func_800456F0,_._12Unk_800048D0,paperboy-n64 _._6Sentry
+2026-12-01,func_80045720,__12Unk_800048D0,paperboy-n64 __6Sentry
+2026-12-01,func_8004573C,clearFlag__12Unk_800048D0,paperboy-n64 clearFlag__6Sentry (Lego Racers class name)
+2026-12-01,func_80045744,getFlag__12Unk_800048D0,paperboy-n64 getFlag__6Sentry (Lego Racers class name)
+2026-12-01,func_80045750,getState__12Unk_800048D0,paperboy-n64 getState__6Sentry (Lego Racers class name)
+2026-12-01,func_8004575C,isInactive__12Unk_800048D0,paperboy-n64 isInactive__6Sentry (Lego Racers class name)
+2026-12-01,func_80045768,activate__12Unk_800048D0,paperboy-n64 activate__6Sentry (Lego Racers class name)
+2026-12-01,func_80045774,setMode15__12Unk_800048D0,paperboy-n64 setMode15__6Sentry (Lego Racers class name)
+2026-12-01,func_80045780,setMode19__12Unk_800048D0,paperboy-n64 setMode19__6Sentry (Lego Racers class name)
+2026-12-01,func_8004578C,setMode14__12Unk_800048D0,paperboy-n64 setMode14__6Sentry (Lego Racers class name)
+2026-12-01,func_80045798,setMode13__12Unk_800048D0,paperboy-n64 setMode13__6Sentry (Lego Racers class name)
+2026-12-01,func_800457AC,setMode12__12Unk_800048D0,paperboy-n64 setMode12__6Sentry (Lego Racers class name)
+2026-12-01,func_800457B8,reset__12Unk_800048D0,paperboy-n64 reset__6Sentry (Lego Racers class name)
+2026-12-01,func_800457C0,close__12SaveGameFile,paperboy-n64 close__12SaveGameFile (Lego Racers class name)
+2026-12-01,func_8004592C,open__12SaveGameFilePCcll,paperboy-n64 open__12SaveGameFilePCcll (Lego Racers class name)
+2026-12-01,func_8004593C,_._12SaveGameFile,paperboy-n64 _._12SaveGameFile (Lego Racers class name)
+2026-12-01,func_80045C9C,getEntry__14GolStringTableUs,paperboy-n64 getEntry__14GolStringTableUs (Lego Racers class name)
+2026-12-01,func_80045CE0,copyTo__14GolStringTableP9GolStringUs,paperboy-n64 copyTo__14GolStringTableP9GolStringUs (Lego Racers class name)
+2026-12-01,func_80045DEC,init__14GolStringTable,paperboy-n64 init__14GolStringTable (Lego Racers class name)
+2026-12-01,func_80045E50,_._14GolStringTable,paperboy-n64 _._14GolStringTable (Lego Racers class name)
+2026-12-01,func_80045EAC,__14GolStringTable,paperboy-n64 __14GolStringTable (Lego Racers class name)
+2026-12-01,func_80045F18,_._12Unk_800049F0,paperboy-n64 _._9Frogmouth
+2026-12-01,func_80045F40,readFloat__13GolFileParser,paperboy-n64 readFloat__13GolFileParser (Lego Racers class name)
+2026-12-01,func_800461F0,readInt__13GolFileParser,paperboy-n64 readInt__13GolFileParser (Lego Racers class name)
+2026-12-01,func_80046450,expectToken__13GolFileParserl,paperboy-n64 expectToken__13GolFileParserl (Lego Racers class name)
+2026-12-01,func_80046570,beginArray__13GolFileParser,paperboy-n64 beginArray__13GolFileParser (Lego Racers class name)
+2026-12-01,func_800465C4,nextRepeatedToken__13GolFileParser,paperboy-n64 nextRepeatedToken__13GolFileParser (Lego Racers class name)
+2026-12-01,func_8004667C,nextToken__13GolFileParser,paperboy-n64 nextToken__13GolFileParser (Lego Racers class name)
+2026-12-01,func_80046684,setExtension__13GolFileParserPCc,paperboy-n64 setExtension__13GolFileParserPCc (Lego Racers class name)
+2026-12-01,func_800466B4,getExtension__13GolFileParser,paperboy-n64 getExtension__13GolFileParser (Lego Racers class name)
+2026-12-01,func_800466D0,selectDriver__13GolFileParserPCc,paperboy-n64 selectDriver__13GolFileParserPCc (Lego Racers class name)
+2026-12-01,func_80046700,ioError__13GolFileParserl,paperboy-n64 ioError__13GolFileParserl (Lego Racers class name)
+2026-12-01,func_800467B8,errorMessage__13GolFileParserl,paperboy-n64 errorMessage__13GolFileParserl (Lego Racers class name)
+2026-12-01,func_8004680C,close__13GolFileParser,paperboy-n64 close__13GolFileParser (Lego Racers class name)
+2026-12-01,func_80046868,init__13GolFileParser,paperboy-n64 init__13GolFileParser (Lego Racers class name)
+2026-12-01,func_800468E8,_._13GolFileParser,paperboy-n64 _._13GolFileParser (Lego Racers class name)
+2026-12-01,func_80046950,__13GolFileParser,paperboy-n64 __13GolFileParser (Lego Racers class name)
+2026-12-01,func_80046D30,restart__19N64ControllerSystem,paperboy-n64 restart__19N64ControllerSystem (Lego Racers class name)
+2026-12-01,func_80047378,findOrDefault__19N64ControllerSysteml,paperboy-n64 findOrDefault__19N64ControllerSysteml (Lego Racers class name)
+2026-12-01,func_80047398,findByPort__19N64ControllerSysteml,paperboy-n64 findByPort__19N64ControllerSysteml (Lego Racers class name)
+2026-12-01,func_800473C4,pfsFreeBlocks__19N64ControllerSystemP5OSPfsPl,paperboy-n64 pfsFreeBlocks__19N64ControllerSystemP5OSPfsPl (Lego Racers class name)
+2026-12-01,func_80047428,pfsFileState__19N64ControllerSystemP5OSPfslP10OSPfsState,paperboy-n64 pfsFileState__19N64ControllerSystemP5OSPfslP10OSPfsState (Lego Racers class name)
+2026-12-01,func_80047490,pfsNumFiles__19N64ControllerSystemP5OSPfsPlT2,paperboy-n64 pfsNumFiles__19N64ControllerSystemP5OSPfsPlT2 (Lego Racers class name)
+2026-12-01,func_80047558,motorStop__19N64ControllerSystemP5OSPfs,paperboy-n64 motorStop__19N64ControllerSystemP5OSPfs (Lego Racers class name)
+2026-12-01,func_800475B8,motorStart__19N64ControllerSystemP5OSPfs,paperboy-n64 motorStart__19N64ControllerSystemP5OSPfs (Lego Racers class name)
+2026-12-01,func_80047618,motorInit__19N64ControllerSystemP5OSPfsl,paperboy-n64 motorInit__19N64ControllerSystemP5OSPfsl (Lego Racers class name)
+2026-12-01,func_8004767C,pfsRepairId__19N64ControllerSystemP5OSPfs,paperboy-n64 pfsRepairId__19N64ControllerSystemP5OSPfs (Lego Racers class name)
+2026-12-01,func_800476DC,pfsReadWriteFile__19N64ControllerSystemP5OSPfslUcllPUc,paperboy-n64 pfsReadWriteFile__19N64ControllerSystemP5OSPfslUcllPUc (Lego Racers class name)
+2026-12-01,func_8004775C,pfsDeleteFile__19N64ControllerSystemP5OSPfsUsUlPUcT4,paperboy-n64 pfsDeleteFile__19N64ControllerSystemP5OSPfsUsUlPUcT4 (Lego Racers class name)
+2026-12-01,func_800477D4,pfsFindFile__19N64ControllerSystemP5OSPfsUsUlPUcT4Pl,paperboy-n64 pfsFindFile__19N64ControllerSystemP5OSPfsUsUlPUcT4Pl (Lego Racers class name)
+2026-12-01,func_80047854,pfsAllocateFile__19N64ControllerSystemP5OSPfsUsUlPUcT4lPl,paperboy-n64 pfsAllocateFile__19N64ControllerSystemP5OSPfsUsUlPUcT4lPl (Lego Racers class name)
+2026-12-01,func_800478DC,tryInitAccessory__19N64ControllerSystemP5OSPfsl,paperboy-n64 tryInitAccessory__19N64ControllerSystemP5OSPfsl (Lego Racers class name)
+2026-12-01,func_8004798C,pfsInitPak__19N64ControllerSystemP5OSPfsl,paperboy-n64 pfsInitPak__19N64ControllerSystemP5OSPfsl (Lego Racers class name)
+2026-12-01,func_800479F0,pfsIsPlug__19N64ControllerSystemPUc,paperboy-n64 pfsIsPlug__19N64ControllerSystemPUc (Lego Racers class name)
+2026-12-01,func_80047A50,isAbsolute__19N64ControllerSysteml,paperboy-n64 isAbsolute__19N64ControllerSysteml (Lego Racers class name)
+2026-12-01,func_80047A64,isJoyport__19N64ControllerSysteml,paperboy-n64 isJoyport__19N64ControllerSysteml (Lego Racers class name)
+2026-12-01,func_80047A78,getChangeCount__19N64ControllerSystem,paperboy-n64 getChangeCount__19N64ControllerSystem (Lego Racers class name)
+2026-12-01,func_80047A84,poll__19N64ControllerSysteml,paperboy-n64 poll__19N64ControllerSysteml (Lego Racers class name)
+2026-12-01,func_80047B94,shutdown__19N64ControllerSystem,paperboy-n64 shutdown__19N64ControllerSystem (Lego Racers class name)
+2026-12-01,func_80047D34,_._19N64ControllerSystem,paperboy-n64 _._19N64ControllerSystem (Lego Racers class name)
+2026-12-01,func_80047DC4,__19N64ControllerSystem,paperboy-n64 __19N64ControllerSystem (Lego Racers class name)
+2026-12-01,func_80047E6C,init__19N64ControllerSystem,paperboy-n64 init__19N64ControllerSystem (Lego Racers class name)
+2026-12-01,func_800482A0,getAxisRaw__16ControllerDevicel,paperboy-n64 getAxisRaw__16ControllerDevicel (Lego Racers class name)
+2026-12-01,func_800482B4,pakCheck__16ControllerDevice,paperboy-n64 pakCheck__16ControllerDevice (Lego Racers class name)
+2026-12-01,func_80048464,pakInit__16ControllerDevice,paperboy-n64 pakInit__16ControllerDevice (Lego Racers class name)
+2026-12-01,func_800484A8,onRepeat__16ControllerDevicelf,paperboy-n64 onRepeat__16ControllerDevicelf (Lego Racers class name)
+2026-12-01,func_800484E0,onInput__16ControllerDevicelll,paperboy-n64 onInput__16ControllerDevicelll (Lego Racers class name)
+2026-12-01,func_80048610,getAxisValue__16ControllerDevicel,paperboy-n64 getAxisValue__16ControllerDevicel (Lego Racers class name)
+2026-12-01,func_80048648,getButtonState__16ControllerDevicel,paperboy-n64 getButtonState__16ControllerDevicel (Lego Racers class name)
+2026-12-01,func_800487E4,disconnect__16ControllerDevice,paperboy-n64 disconnect__16ControllerDevice (Lego Racers class name)
+2026-12-01,func_8004886C,init__16ControllerDevice,paperboy-n64 init__16ControllerDevice (Lego Racers class name)
+2026-12-01,func_80048924,_._16ControllerDevice,paperboy-n64 _._16ControllerDevice (Lego Racers class name)
+2026-12-01,func_8004896C,__16ControllerDevice,paperboy-n64 __16ControllerDevice (Lego Racers class name)
+2026-12-01,func_80048A0C,setDeadzone__16ControllerDevicel,paperboy-n64 setDeadzone__16ControllerDevicel (Lego Racers class name)
+2026-12-01,func_80048A14,getAxisCount__16ControllerDevice,paperboy-n64 getAxisCount__16ControllerDevice (Lego Racers class name)
+2026-12-01,func_80048A1C,getButtonCount__16ControllerDevice,paperboy-n64 getButtonCount__16ControllerDevice (Lego Racers class name)
+2026-12-01,func_80048B48,rawReadWait__7RomFile,paperboy-n64 rawReadWait__7RomFile (Lego Racers class name)
+2026-12-01,func_80048B74,rawReadAsync__7RomFilePvlPl,paperboy-n64 rawReadAsync__7RomFilePvlPl (Lego Racers class name)
+2026-12-01,func_80048C3C,rawRead__7RomFilePvlPl,paperboy-n64 rawRead__7RomFilePvlPl (Lego Racers class name)
+2026-12-01,func_80048D28,seek__7RomFileUl,paperboy-n64 seek__7RomFileUl (Lego Racers class name)
+2026-12-01,func_80048D48,rawClose__7RomFile,paperboy-n64 rawClose__7RomFile (Lego Racers class name)
+2026-12-01,func_80048D50,rawOpen__7RomFilePCc,paperboy-n64 rawOpen__7RomFilePCc (Lego Racers class name)
+2026-12-01,func_80048E00,_._7RomFile,paperboy-n64 _._7RomFile (Lego Racers class name)
+2026-12-01,func_80048E48,__7RomFile,paperboy-n64 __7RomFile (Lego Racers class name)
+2026-12-01,func_80048FC4,seek__12Unk_80005020Ul,paperboy-n64 seek__7PenguinUl (Lego Racers class name)
+2026-12-01,func_80048FD0,sync__12Unk_80005020,paperboy-n64 sync__7Penguin (Lego Racers class name)
+2026-12-01,func_80048FD8,rawWrite__12Unk_80005020Pvl,paperboy-n64 rawWrite__7PenguinPvl (Lego Racers class name)
+2026-12-01,func_80049048,rawRead__12Unk_80005020PvlPl,paperboy-n64 rawRead__7PenguinPvlPl (Lego Racers class name)
+2026-12-01,func_800490E0,rawClose__12Unk_80005020,paperboy-n64 rawClose__7Penguin (Lego Racers class name)
+2026-12-01,func_800490F4,__12Unk_80005020,paperboy-n64 __7Penguin
+2026-12-01,func_80049134,_._12Unk_80005020,paperboy-n64 _._7Penguin
+2026-12-01,func_8004928C,_._12Unk_800050C0,paperboy-n64 _._7Boobook
+2026-12-01,func_80049324,__12Unk_800050C0,paperboy-n64 __7Boobook
+2026-12-01,func_800493E0,_._12Unk_800050E8,paperboy-n64 _._11Sugarglider
+2026-12-01,func_80049D0C,_._12Unk_800051A0,paperboy-n64 _._5Otter
+2026-12-01,func_80049D54,__12Unk_800051A0,paperboy-n64 __5Otter
+2026-12-01,func_80049DC0,prepare__12Unk_800052E0,paperboy-n64 prepare__6Magpie (Lego Racers class name)
+2026-12-01,func_8004A064,__12Unk_800052E0,paperboy-n64 __6Magpie
+2026-12-01,func_8004A0A4,getLastMatch__12Unk_800052E0,paperboy-n64 getLastMatch__6Magpie (Lego Racers class name)
+2026-12-01,func_8004A0B0,isReady__12Unk_800052E0,paperboy-n64 isReady__6Magpie (Lego Racers class name)
+2026-12-01,func_8004A0C0,_._12Unk_800052E0,paperboy-n64 _._6Magpie
+2026-12-01,func_8004A6F0,alloc__4HeapUl,paperboy-n64 alloc__4HeapUl (Lego Racers class name)
+2026-12-01,func_8004A8C4,free__4HeapPv,paperboy-n64 free__4HeapPv (Lego Racers class name)
+2026-12-01,func_8004AA78,freeBlockCount__4Heap,paperboy-n64 freeBlockCount__4Heap (Lego Racers class name)
+2026-12-01,func_8004AA98,maxFreeBlockSize__4Heap,paperboy-n64 maxFreeBlockSize__4Heap (Lego Racers class name)
+2026-12-01,func_8004AAD4,reset__4Heap,paperboy-n64 reset__4Heap (Lego Racers class name)
+2026-12-01,func_8004AAF0,init__4Heap,paperboy-n64 init__4Heap (Lego Racers class name)
+2026-12-01,func_8004AB78,bind__4HeapPUcUlUlUl,paperboy-n64 bind__4HeapPUcUlUlUl (Lego Racers class name)
+2026-12-01,func_8004ABA4,__4Heap,paperboy-n64 __4Heap (Lego Racers class name)
+2026-12-01,func_8004ABD0,alloc__8HeapPoollUl,paperboy-n64 alloc__8HeapPoollUl (Lego Racers class name)
+2026-12-01,func_8004AD70,free__8HeapPooll,paperboy-n64 free__8HeapPooll (Lego Racers class name)
+2026-12-01,func_8004AE98,maxFreeSize__8HeapPool,paperboy-n64 maxFreeSize__8HeapPool (Lego Racers class name)
+2026-12-01,func_8004AECC,bumpId__8HeapPooll,paperboy-n64 bumpId__8HeapPooll (Lego Racers class name)
+2026-12-01,func_8004AEE8,mergeIds__8HeapPoolll,paperboy-n64 mergeIds__8HeapPoolll (Lego Racers class name)
+2026-12-01,func_8004AF5C,freePtr__8HeapPoolPv,paperboy-n64 freePtr__8HeapPoolPv (Lego Racers class name)
+2026-12-01,func_8004AFE4,allocFrom__8HeapPoollUl,paperboy-n64 allocFrom__8HeapPoollUl (Lego Racers class name)
+2026-12-01,func_8004B0D4,initHeap__8HeapPooll,paperboy-n64 initHeap__8HeapPooll (Lego Racers class name)
+2026-12-01,func_8004B100,bind__8HeapPoolUlPUcUl,paperboy-n64 bind__8HeapPoolUlPUcUl (Lego Racers class name)
+2026-12-01,func_8004B1EC,reset__8HeapPool,paperboy-n64 reset__8HeapPool (Lego Racers class name)
+2026-12-01,func_8004B268,init__8HeapPoolPUcUlUl,paperboy-n64 init__8HeapPoolPUcUlUl (Lego Racers class name)
+2026-12-01,func_8004B2F8,__8HeapPool,paperboy-n64 __8HeapPool (Lego Racers class name)
+2026-12-01,D_800BCD70,_vt.17GolBoundingVolume,paperboy-n64 _vt.17GolBoundingVolume (Lego Racers class name)
+2026-12-01,D_800BD1B0,_vt.14GolWorldEntity,paperboy-n64 _vt.14GolWorldEntity (Lego Racers class name)
+2026-12-01,D_800BD268,_vt.12Unk_800BD268,paperboy-n64 _vt.9Brushtail
+2026-12-01,D_800BD370,_vt.12Unk_800BD370,paperboy-n64 _vt.9Cockatiel
+2026-12-01,D_800BD420,_vt.12Unk_800BD420,paperboy-n64 _vt.10Antechinus
+2026-12-01,D_800BD490,_vt.12GolBillboard,paperboy-n64 _vt.12GolBillboard (Lego Racers class name)
+2026-12-01,func_800CAF7C,_._12Unk_800CAFA0,paperboy-n64 _._7Entry98
+2026-12-01,func_800CAFA0,__12Unk_800CAFA0,paperboy-n64 __7Entry98
+2026-12-01,func_800CB904,_._12Unk_800CB930,paperboy-n64 _._4ObjC
+2026-12-01,func_800CB930,__12Unk_800CB930,paperboy-n64 __4ObjC
+2026-12-01,func_800CE8B4,_._12Unk_800CE964,paperboy-n64 _._5ObjA8
+2026-12-01,func_800CE964,__12Unk_800CE964,paperboy-n64 __5ObjA8
+2026-12-01,func_800DA808,_._12Unk_800DA834,paperboy-n64 _._4ObjD
+2026-12-01,func_800DA834,__12Unk_800DA834,paperboy-n64 __4ObjD
+2026-12-01,func_800E3F14,_._12Unk_800E3F40,paperboy-n64 _._4ObjE
+2026-12-01,func_800E3F40,__12Unk_800E3F40,paperboy-n64 __4ObjE
+2026-12-01,func_800E6980,_._12Unk_800E69AC,paperboy-n64 _._4ObjB
+2026-12-01,func_800E69AC,__12Unk_800E69AC,paperboy-n64 __4ObjB
+2026-12-01,func_800E8464,_._12Unk_800E84B4,paperboy-n64 _._4ObjA
+2026-12-01,func_800E84B4,__12Unk_800E84B4,paperboy-n64 __4ObjA
+2026-12-01,func_8011AFA0,_._12Unk_8011AFC4,paperboy-n64 _._5Koala
+2026-12-01,func_8011AFC4,__12Unk_8011AFC4,paperboy-n64 __5Koala
+2026-12-01,func_8011F12C,__16GolBoundedEntity,paperboy-n64 __16GolBoundedEntity (Lego Racers class name)
+2026-12-01,func_80120AF8,_._17GolBoundingVolume,paperboy-n64 _._17GolBoundingVolume (Lego Racers class name)
+2026-12-01,func_80120B54,__17GolBoundingVolume,paperboy-n64 __17GolBoundingVolume (Lego Racers class name)
+2026-12-01,func_80122848,__14GolWorldEntity,paperboy-n64 __14GolWorldEntity (Lego Racers class name)
+2026-12-01,func_80123264,_._12Unk_800BD268,paperboy-n64 _._9Brushtail
+2026-12-01,func_801232B4,__12Unk_800BD268,paperboy-n64 __9Brushtail
+2026-12-01,func_801247C8,_._12Unk_8012480C,paperboy-n64 _._6Cicada
+2026-12-01,func_8012480C,__12Unk_8012480C,paperboy-n64 __6Cicada
+2026-12-01,func_80125060,_._12Unk_800BD420,paperboy-n64 _._10Antechinus
+2026-12-01,func_801250A8,__12Unk_800BD420,paperboy-n64 __10Antechinus
+2026-12-01,func_801250E8,_._12Unk_800BD370,paperboy-n64 _._9Cockatiel
+2026-12-01,func_801254B8,__12GolBillboard,paperboy-n64 __12GolBillboard (Lego Racers class name)
+2026-12-01,func_801256E0,__8Particle,paperboy-n64 __8Particle (Lego Racers class name)

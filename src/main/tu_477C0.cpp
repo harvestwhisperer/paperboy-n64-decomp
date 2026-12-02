@@ -2,66 +2,66 @@
 
 INCLUDE_ASM("src/main/tu_477C0", func_80046BC0);
 
-INCLUDE_ASM("src/main/tu_477C0", func_80046D30);
+INCLUDE_ASM("src/main/tu_477C0", restart__19N64ControllerSystem);
 
 INCLUDE_ASM("src/main/tu_477C0", func_80046E40);
 
-INCLUDE_ASM("src/main/tu_477C0", func_80047378);
+INCLUDE_ASM("src/main/tu_477C0", findOrDefault__19N64ControllerSysteml);
 
-INCLUDE_ASM("src/main/tu_477C0", func_80047398);
+INCLUDE_ASM("src/main/tu_477C0", findByPort__19N64ControllerSysteml);
 
 INCLUDE_ASM("src/main/tu_477C0", func_800473B8);
 
-INCLUDE_ASM("src/main/tu_477C0", func_800473C4);
+INCLUDE_ASM("src/main/tu_477C0", pfsFreeBlocks__19N64ControllerSystemP5OSPfsPl);
 
-INCLUDE_ASM("src/main/tu_477C0", func_80047428);
+INCLUDE_ASM("src/main/tu_477C0", pfsFileState__19N64ControllerSystemP5OSPfslP10OSPfsState);
 
-INCLUDE_ASM("src/main/tu_477C0", func_80047490);
+INCLUDE_ASM("src/main/tu_477C0", pfsNumFiles__19N64ControllerSystemP5OSPfsPlT2);
 
 INCLUDE_ASM("src/main/tu_477C0", func_800474F8);
 
-INCLUDE_ASM("src/main/tu_477C0", func_80047558);
+INCLUDE_ASM("src/main/tu_477C0", motorStop__19N64ControllerSystemP5OSPfs);
 
-INCLUDE_ASM("src/main/tu_477C0", func_800475B8);
+INCLUDE_ASM("src/main/tu_477C0", motorStart__19N64ControllerSystemP5OSPfs);
 
-INCLUDE_ASM("src/main/tu_477C0", func_80047618);
+INCLUDE_ASM("src/main/tu_477C0", motorInit__19N64ControllerSystemP5OSPfsl);
 
-INCLUDE_ASM("src/main/tu_477C0", func_8004767C);
+INCLUDE_ASM("src/main/tu_477C0", pfsRepairId__19N64ControllerSystemP5OSPfs);
 
-INCLUDE_ASM("src/main/tu_477C0", func_800476DC);
+INCLUDE_ASM("src/main/tu_477C0", pfsReadWriteFile__19N64ControllerSystemP5OSPfslUcllPUc);
 
-INCLUDE_ASM("src/main/tu_477C0", func_8004775C);
+INCLUDE_ASM("src/main/tu_477C0", pfsDeleteFile__19N64ControllerSystemP5OSPfsUsUlPUcT4);
 
-INCLUDE_ASM("src/main/tu_477C0", func_800477D4);
+INCLUDE_ASM("src/main/tu_477C0", pfsFindFile__19N64ControllerSystemP5OSPfsUsUlPUcT4Pl);
 
-INCLUDE_ASM("src/main/tu_477C0", func_80047854);
+INCLUDE_ASM("src/main/tu_477C0", pfsAllocateFile__19N64ControllerSystemP5OSPfsUsUlPUcT4lPl);
 
-INCLUDE_ASM("src/main/tu_477C0", func_800478DC);
+INCLUDE_ASM("src/main/tu_477C0", tryInitAccessory__19N64ControllerSystemP5OSPfsl);
 
-INCLUDE_ASM("src/main/tu_477C0", func_8004798C);
+INCLUDE_ASM("src/main/tu_477C0", pfsInitPak__19N64ControllerSystemP5OSPfsl);
 
-INCLUDE_ASM("src/main/tu_477C0", func_800479F0);
+INCLUDE_ASM("src/main/tu_477C0", pfsIsPlug__19N64ControllerSystemPUc);
 
-INCLUDE_ASM("src/main/tu_477C0", func_80047A50);
+INCLUDE_ASM("src/main/tu_477C0", isAbsolute__19N64ControllerSysteml);
 
-INCLUDE_ASM("src/main/tu_477C0", func_80047A64);
+INCLUDE_ASM("src/main/tu_477C0", isJoyport__19N64ControllerSysteml);
 
-INCLUDE_ASM("src/main/tu_477C0", func_80047A78);
+INCLUDE_ASM("src/main/tu_477C0", getChangeCount__19N64ControllerSystem);
 
-INCLUDE_ASM("src/main/tu_477C0", func_80047A84);
+INCLUDE_ASM("src/main/tu_477C0", poll__19N64ControllerSysteml);
 
-INCLUDE_ASM("src/main/tu_477C0", func_80047B94);
+INCLUDE_ASM("src/main/tu_477C0", shutdown__19N64ControllerSystem);
 
 INCLUDE_ASM("src/main/tu_477C0", func_80047C28);
 
 INCLUDE_ASM("src/main/tu_477C0", func_80047CF4);
 
-INCLUDE_RODATA("src/main/tu_477C0", D_80004DC0);
+INCLUDE_RODATA("src/main/tu_477C0", _vt.19N64ControllerSystem);
 
-INCLUDE_ASM("src/main/tu_477C0", func_80047D34);
+INCLUDE_ASM("src/main/tu_477C0", _._19N64ControllerSystem);
 
-INCLUDE_ASM("src/main/tu_477C0", func_80047DC4);
+INCLUDE_ASM("src/main/tu_477C0", __19N64ControllerSystem);
 
-INCLUDE_ASM("src/main/tu_477C0", func_80047E6C);
+INCLUDE_ASM("src/main/tu_477C0", init__19N64ControllerSystem);
 
 INCLUDE_ASM("src/main/tu_477C0", func_80047EC8);

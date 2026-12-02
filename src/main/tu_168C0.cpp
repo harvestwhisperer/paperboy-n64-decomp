@@ -1,9 +1,9 @@
 #include "common.h"
 
-INCLUDE_ASM("src/main/tu_168C0", func_80015CC0);
+INCLUDE_ASM("src/main/tu_168C0", removeChild__16GolTransformBaseP16GolTransformBase);
 
-INCLUDE_ASM("src/main/tu_168C0", func_80015D20);
+INCLUDE_ASM("src/main/tu_168C0", addChild__16GolTransformBaseP16GolTransformBase);
 
-INCLUDE_RODATA("src/main/tu_168C0", D_80001140);
+INCLUDE_RODATA("src/main/tu_168C0", _vt.16GolTransformBase);
 
-INCLUDE_ASM("src/main/tu_168C0", func_80015D44);
+INCLUDE_ASM("src/main/tu_168C0", __16GolTransformBase);

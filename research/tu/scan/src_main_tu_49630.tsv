@@ -1,14 +1,14 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80048A30	func_80048A30	16					0	1		start
 80048A40	func_80048A40	264	1	1	-	shared D_800768B0	0	0		ro-no
-80048B48	func_80048B48	44	0	0	-	shared D_800768B0	0	1		no
-80048B74	func_80048B74	200	0	0	-	shared D_800768B0	0	2		no
-80048C3C	func_80048C3C	236	0	0	-	shared D_800768B0	0	3		no
-80048D28	func_80048D28	32	0	0	-	shared D_800768D0	0	0		no
-80048D48	func_80048D48	8	0	0	-	shared D_800768D0	0	0		no
-80048D50	func_80048D50	8	1	1	-	shared D_800768D0	0	0		ro-no
+80048B48	rawReadWait__7RomFile	44	0	0	-	shared D_800768B0	0	1		no
+80048B74	rawReadAsync__7RomFilePvlPl	200	0	0	-	shared D_800768B0	0	2		no
+80048C3C	rawRead__7RomFilePvlPl	236	0	0	-	shared D_800768B0	0	3		no
+80048D28	seek__7RomFileUl	32	0	0	-	shared D_800768D0	0	0		no
+80048D48	rawClose__7RomFile	8	0	0	-	shared D_800768D0	0	0		no
+80048D50	rawOpen__7RomFilePCc	8	1	1	-	shared D_800768D0	0	0		ro-no
 80048D58	func_80048D58	8	0	0	-	shared D_800768D0	0	0		no
 80048D60	func_80048D60	116	1	1	-	shared D_800768D0	0	0		ro-no
 80048DD4	func_80048DD4	44	0	0	-	shared D_800768D0	0	2		no
-80048E00	func_80048E00	72	1	1	-	-	1	0		open
-80048E48	func_80048E48		0	0	shared D_80004F90	-	1	0		no
+80048E00	_._7RomFile	72	1	1	-	-	1	0		open
+80048E48	__7RomFile		0	0	shared _vt.7RomFile	-	1	0		no

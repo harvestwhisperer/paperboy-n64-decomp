@@ -18,8 +18,8 @@ INCLUDE_ASM("src/main/tu_12480", func_8001393C);
 
 INCLUDE_ASM("src/main/tu_12480", func_80013A60);
 
-INCLUDE_RODATA("src/main/tu_12480", D_80001068);
+INCLUDE_RODATA("src/main/tu_12480", _vt.10GolBmpFile);
 
-INCLUDE_ASM("src/main/tu_12480", func_80013A70);
+INCLUDE_ASM("src/main/tu_12480", __10GolBmpFile);
 
 INCLUDE_ASM("src/main/tu_12480", func_80013AB0);

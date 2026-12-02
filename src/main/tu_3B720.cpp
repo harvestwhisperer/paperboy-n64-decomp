@@ -14,8 +14,8 @@ INCLUDE_RODATA("src/main/tu_3B720", D_800038E8);
 
 INCLUDE_ASM("src/main/tu_3B720", func_8003AE64);
 
-INCLUDE_RODATA("src/main/tu_3B720", D_800038F0);
+INCLUDE_RODATA("src/main/tu_3B720", _vt.12Unk_800038F0);
 
-INCLUDE_ASM("src/main/tu_3B720", func_8003AF40);
+INCLUDE_ASM("src/main/tu_3B720", __12Unk_800038F0);
 
-INCLUDE_ASM("src/main/tu_3B720", func_8003AF84);
+INCLUDE_ASM("src/main/tu_3B720", _._12Unk_800038F0);

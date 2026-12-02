@@ -17,7 +17,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800224B0	func_800224B0	76	1	1	order	-	0	0		ro-no
 800224FC	func_800224FC	76	0	0	order	-	0	0		no
 80022548	func_80022548	72	0	0	order	-	1	0		no
-80022590	func_80022590	60	1	1	order	-	1	0		ro-no
+80022590	__17GolOrientedEntity	60	1	1	order	-	1	0		ro-no
 800225CC	func_800225CC	76	0	0	align	-	0	0		no
 80022618	func_80022618	52	0	0	align	-	0	0		no
 8002264C	func_8002264C	36	0	0	align	-	0	0		no

@@ -6,9 +6,9 @@ INCLUDE_ASM("src/main/tu_21B40", func_80020FA4);
 
 INCLUDE_RODATA("src/main/tu_21B40", D_800019D0);
 
-INCLUDE_ASM("src/main/tu_21B40", func_800210B4);
+INCLUDE_ASM("src/main/tu_21B40", _._11GolMaterial);
 
-INCLUDE_ASM("src/main/tu_21B40", func_800210E4);
+INCLUDE_ASM("src/main/tu_21B40", __11GolMaterial);
 
 INCLUDE_ASM("src/main/tu_21B40", func_80021148);
 

@@ -22,20 +22,20 @@ INCLUDE_ASM("src/main/tu_3E8E0", func_8003E084);
 
 INCLUDE_RODATA("src/main/tu_3E8E0", D_80003EB8);
 
-INCLUDE_RODATA("src/main/tu_3E8E0", D_80003EC0);
+INCLUDE_RODATA("src/main/tu_3E8E0", _vt.12Unk_80003EC0);
 
 INCLUDE_RODATA("src/main/tu_3E8E0", D_80003F00);
 
-INCLUDE_ASM("src/main/tu_3E8E0", func_8003E178);
+INCLUDE_ASM("src/main/tu_3E8E0", _._12Unk_80003EC0);
 
-INCLUDE_ASM("src/main/tu_3E8E0", func_8003E1C0);
+INCLUDE_ASM("src/main/tu_3E8E0", __12Unk_80003EC0);
 
-INCLUDE_ASM("src/main/tu_3E8E0", func_8003E204);
+INCLUDE_ASM("src/main/tu_3E8E0", getOwner__12Unk_80003EC0);
 
-INCLUDE_ASM("src/main/tu_3E8E0", func_8003E210);
+INCLUDE_ASM("src/main/tu_3E8E0", setOwner__12Unk_80003EC0P12Unk_80003E38);
 
-INCLUDE_ASM("src/main/tu_3E8E0", func_8003E218);
+INCLUDE_ASM("src/main/tu_3E8E0", setNext__12Unk_80003EC0P12Unk_80003EC0);
 
-INCLUDE_ASM("src/main/tu_3E8E0", func_8003E220);
+INCLUDE_ASM("src/main/tu_3E8E0", getNext__12Unk_80003EC0);
 
 INCLUDE_ASM("src/main/tu_3E8E0", func_8003E22C);

@@ -1,31 +1,31 @@
 # src/main/tu_16970  us rom 16970-1743C  vram 80015D70-8001683C  46 functions
 # rodata: 2 labels 800011E0-800012D0
-# table D_80001258 (tu_16970, 13 ptrs): func_80016548 func_800164FC func_800164E0 func_80016494 func_80016478 func_80016470 func_80016468 func_80016460 func_80015D70 func_800162D4 func_80015FD4 func_80016458 func_80016450
-# table D_80001320 (tu_177B0, 15 ptrs): func_800164FC func_800164E0 func_80016494 func_80016478 func_80016470 func_80016468 func_80016460 func_80015D70 func_800162D4 func_80015FD4 func_80016458 func_80016450  + elsewhere tu_177B0:3
-# table D_80002158 (tu_27B10, 16 ptrs): func_800164FC func_800164E0 func_80016494 func_80016478 func_80016470 func_80016468 func_80015D70 func_800162D4 func_80015FD4 func_80016458 func_80016450  + elsewhere tu_27B10:5
-# table D_80002268 (tu_27D10, 10 ptrs): func_80016458  + elsewhere tu_1BE30:1 tu_27D10:8
-# table D_80002438 (tu_29B80, 16 ptrs): func_800164FC func_800164E0 func_80016494 func_80016478 func_80016470 func_80016468 func_80016460 func_80015D70 func_800162D4 func_80015FD4 func_80016458 func_80016450  + elsewhere tu_109C0:2 tu_29B80:2
+# table _vt.10GolSurface (tu_16970, 13 ptrs): _._10GolSurface func_800164FC func_800164E0 func_80016494 func_80016478 func_80016470 func_80016468 func_80016460 func_80015D70 func_800162D4 func_80015FD4 func_80016458 func_80016450
+# table _vt.17GolDisplaySurface (tu_177B0, 15 ptrs): func_800164FC func_800164E0 func_80016494 func_80016478 func_80016470 func_80016468 func_80016460 func_80015D70 func_800162D4 func_80015FD4 func_80016458 func_80016450  + elsewhere tu_177B0:3
+# table _vt.18GolPalettedTexture (tu_27B10, 16 ptrs): func_800164FC func_800164E0 func_80016494 func_80016478 func_80016470 func_80016468 func_80015D70 func_800162D4 func_80015FD4 func_80016458 func_80016450  + elsewhere tu_27B10:5
+# table _vt.10GolTgaFile (tu_27D10, 10 ptrs): func_80016458  + elsewhere tu_1BE30:1 tu_27D10:8
+# table _vt.10GolTexture (tu_29B80, 16 ptrs): func_800164FC func_800164E0 func_80016494 func_80016478 func_80016470 func_80016468 func_80016460 func_80015D70 func_800162D4 func_80015FD4 func_80016458 func_80016450  + elsewhere tu_109C0:2 tu_29B80:2
 # table D_80002550 (tu_2A4A0, 13 ptrs): func_800164FC func_800164E0 func_80016494 func_80016478 func_80016470 func_80016468 func_80016460 func_80015D70 func_800162D4 func_80015FD4 func_80016458 func_80016450  + elsewhere tu_2A4A0:1
-# table D_80002918 (tu_2C9A0, 16 ptrs): func_800164E0 func_80016494 func_80016478 func_80016468 func_80016460 func_80015D70 func_800162D4 func_80015FD4 func_80016458  + elsewhere tu_2C9A0:6 tu_40CC0:1
+# table _vt.12Unk_80002918 (tu_2C9A0, 16 ptrs): func_800164E0 func_80016494 func_80016478 func_80016468 func_80016460 func_80015D70 func_800162D4 func_80015FD4 func_80016458  + elsewhere tu_2C9A0:6 tu_40CC0:1
 # table D_80003360 (tu_39890, 29 ptrs): func_800164FC  + elsewhere tu_109C0:27 tu_39890:1
-# table D_800037A8 (tu_3AF40, 16 ptrs): func_800164FC func_800164E0 func_80016494 func_80016478 func_80016470 func_80016468 func_80015D70 func_800162D4 func_80015FD4 func_80016458 func_80016450  + elsewhere tu_29B80:1 tu_3AF40:4
+# table _vt.12Unk_800037A8 (tu_3AF40, 16 ptrs): func_800164FC func_800164E0 func_80016494 func_80016478 func_80016470 func_80016468 func_80015D70 func_800162D4 func_80015FD4 func_80016458 func_80016450  + elsewhere tu_29B80:1 tu_3AF40:4
 # table D_80003A08 (tu_3BEB0, 13 ptrs): func_800164FC func_800164E0 func_80016494 func_80016478 func_80016470 func_80016468 func_80016460 func_80015D70 func_800162D4 func_80015FD4 func_80016458 func_80016450  + elsewhere tu_3BEB0:1
-# table D_80004398 (tu_40D10, 22 ptrs): func_800164FC  + elsewhere tu_40D10:7 tu_43DD0:8 tu_49630:6
+# table _vt.12GolBinParser (tu_40D10, 22 ptrs): func_800164FC  + elsewhere tu_40D10:7 tu_43DD0:8 tu_49630:6
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_80015D70 | 80015D70 | 0x264 | - | - | tbl:D_80001258 tbl:D_80001320 tbl:D_80002158 tbl:D_80002438 tbl:D_80002550 tbl:D_80002918 tbl:D_800037A8 tbl:D_80003A08 | - | - | 1 | - | - | -
-no | func_80015FD4 | 80015FD4 | 0x300 | - | - | tbl:D_80001258 tbl:D_80001320 tbl:D_80002158 tbl:D_80002438 tbl:D_80002550 tbl:D_80002918 tbl:D_800037A8 tbl:D_80003A08 | - | - | 0 | - | - | -
-no | func_800162D4 | 800162D4 | 0x17C | - | - | tbl:D_80001258 tbl:D_80001320 tbl:D_80002158 tbl:D_80002438 tbl:D_80002550 tbl:D_80002918 tbl:D_800037A8 tbl:D_80003A08 | - | - | 0 | - | - | -
-ro-no ro:align da:- | func_80016450 | 80016450 | 0x8 | - | - | tbl:D_80001258 tbl:D_80001320 tbl:D_80002158 tbl:D_80002438 tbl:D_80002550 tbl:D_800037A8 tbl:D_80003A08 | - | - | 0 | - | - | -
-no | func_80016458 | 80016458 | 0x8 | - | - | tbl:D_80001258 tbl:D_80001320 tbl:D_80002158 tbl:D_80002268 tbl:D_80002438 tbl:D_80002550 tbl:D_80002918 tbl:D_800037A8 tbl:D_80003A08 | - | - | 0 | - | - | -
-ro-no ro:align da:- | func_80016460 | 80016460 | 0x8 | - | - | tbl:D_80001258 tbl:D_80001320 tbl:D_80002438 tbl:D_80002550 tbl:D_80002918 tbl:D_80003A08 | - | - | 0 | - | - | -
-no | func_80016468 | 80016468 | 0x8 | - | - | tbl:D_80001258 tbl:D_80001320 tbl:D_80002158 tbl:D_80002438 tbl:D_80002550 tbl:D_80002918 tbl:D_800037A8 tbl:D_80003A08 | - | - | 0 | - | - | -
-ro-no ro:align da:- | func_80016470 | 80016470 | 0x8 | - | - | tbl:D_80001258 tbl:D_80001320 tbl:D_80002158 tbl:D_80002438 tbl:D_80002550 tbl:D_800037A8 tbl:D_80003A08 | - | - | 0 | - | - | -
-no | func_80016478 | 80016478 | 0x1C | - | - | tbl:D_80001258 tbl:D_80001320 tbl:D_80002158 tbl:D_80002438 tbl:D_80002550 tbl:D_80002918 tbl:D_800037A8 tbl:D_80003A08 | - | - | 0 | - | - | -
-no | func_80016494 | 80016494 | 0x4C | - | - | tbl:D_80001258 tbl:D_80001320 tbl:D_80002158 tbl:D_80002438 tbl:D_80002550 tbl:D_80002918 tbl:D_800037A8 tbl:D_80003A08 | - | - | 0 | - | - | -
-ro-no ro:align da:- | func_800164E0 | 800164E0 | 0x1C | - | - | tbl:D_80001258 tbl:D_80001320 tbl:D_80002158 tbl:D_80002438 tbl:D_80002550 tbl:D_80002918 tbl:D_800037A8 tbl:D_80003A08 tu_318E0:1 | - | - | 0 | - | - | -
-no | func_800164FC | 800164FC | 0x4C | - | - | tbl:D_80001258 tbl:D_80001320 tbl:D_80002158 tbl:D_80002438 tbl:D_80002550 tbl:D_80003360 tbl:D_800037A8 tbl:D_80003A08 tbl:D_80004398 tu_318E0:1 | - | - | 0 | - | - | -
-no | func_80016548 | 80016548 | 0x30 | - | - | tbl:D_80001258 tu_177B0:1 tu_27B10:1 tu_29B80:1 tu_2A4A0:1 tu_3AF40:1 tu_3BEB0:1 | - | tu_4BF70 | 1 | - | - | -
-no | func_80016578 | 80016578 | 0x4C | - | - | tu_177B0:1 tu_29B80:1 tu_2A4A0:1 | - | - | 1 | - | - | -
+START | func_80015D70 | 80015D70 | 0x264 | - | - | tbl:_vt.10GolSurface tbl:_vt.17GolDisplaySurface tbl:_vt.18GolPalettedTexture tbl:_vt.10GolTexture tbl:D_80002550 tbl:_vt.12Unk_80002918 tbl:_vt.12Unk_800037A8 tbl:D_80003A08 | - | - | 1 | - | - | -
+no | func_80015FD4 | 80015FD4 | 0x300 | - | - | tbl:_vt.10GolSurface tbl:_vt.17GolDisplaySurface tbl:_vt.18GolPalettedTexture tbl:_vt.10GolTexture tbl:D_80002550 tbl:_vt.12Unk_80002918 tbl:_vt.12Unk_800037A8 tbl:D_80003A08 | - | - | 0 | - | - | -
+no | func_800162D4 | 800162D4 | 0x17C | - | - | tbl:_vt.10GolSurface tbl:_vt.17GolDisplaySurface tbl:_vt.18GolPalettedTexture tbl:_vt.10GolTexture tbl:D_80002550 tbl:_vt.12Unk_80002918 tbl:_vt.12Unk_800037A8 tbl:D_80003A08 | - | - | 0 | - | - | -
+ro-no ro:align da:- | func_80016450 | 80016450 | 0x8 | - | - | tbl:_vt.10GolSurface tbl:_vt.17GolDisplaySurface tbl:_vt.18GolPalettedTexture tbl:_vt.10GolTexture tbl:D_80002550 tbl:_vt.12Unk_800037A8 tbl:D_80003A08 | - | - | 0 | - | - | -
+no | func_80016458 | 80016458 | 0x8 | - | - | tbl:_vt.10GolSurface tbl:_vt.17GolDisplaySurface tbl:_vt.18GolPalettedTexture tbl:_vt.10GolTgaFile tbl:_vt.10GolTexture tbl:D_80002550 tbl:_vt.12Unk_80002918 tbl:_vt.12Unk_800037A8 tbl:D_80003A08 | - | - | 0 | - | - | -
+ro-no ro:align da:- | func_80016460 | 80016460 | 0x8 | - | - | tbl:_vt.10GolSurface tbl:_vt.17GolDisplaySurface tbl:_vt.10GolTexture tbl:D_80002550 tbl:_vt.12Unk_80002918 tbl:D_80003A08 | - | - | 0 | - | - | -
+no | func_80016468 | 80016468 | 0x8 | - | - | tbl:_vt.10GolSurface tbl:_vt.17GolDisplaySurface tbl:_vt.18GolPalettedTexture tbl:_vt.10GolTexture tbl:D_80002550 tbl:_vt.12Unk_80002918 tbl:_vt.12Unk_800037A8 tbl:D_80003A08 | - | - | 0 | - | - | -
+ro-no ro:align da:- | func_80016470 | 80016470 | 0x8 | - | - | tbl:_vt.10GolSurface tbl:_vt.17GolDisplaySurface tbl:_vt.18GolPalettedTexture tbl:_vt.10GolTexture tbl:D_80002550 tbl:_vt.12Unk_800037A8 tbl:D_80003A08 | - | - | 0 | - | - | -
+no | func_80016478 | 80016478 | 0x1C | - | - | tbl:_vt.10GolSurface tbl:_vt.17GolDisplaySurface tbl:_vt.18GolPalettedTexture tbl:_vt.10GolTexture tbl:D_80002550 tbl:_vt.12Unk_80002918 tbl:_vt.12Unk_800037A8 tbl:D_80003A08 | - | - | 0 | - | - | -
+no | func_80016494 | 80016494 | 0x4C | - | - | tbl:_vt.10GolSurface tbl:_vt.17GolDisplaySurface tbl:_vt.18GolPalettedTexture tbl:_vt.10GolTexture tbl:D_80002550 tbl:_vt.12Unk_80002918 tbl:_vt.12Unk_800037A8 tbl:D_80003A08 | - | - | 0 | - | - | -
+ro-no ro:align da:- | func_800164E0 | 800164E0 | 0x1C | - | - | tbl:_vt.10GolSurface tbl:_vt.17GolDisplaySurface tbl:_vt.18GolPalettedTexture tbl:_vt.10GolTexture tbl:D_80002550 tbl:_vt.12Unk_80002918 tbl:_vt.12Unk_800037A8 tbl:D_80003A08 tu_318E0:1 | - | - | 0 | - | - | -
+no | func_800164FC | 800164FC | 0x4C | - | - | tbl:_vt.10GolSurface tbl:_vt.17GolDisplaySurface tbl:_vt.18GolPalettedTexture tbl:_vt.10GolTexture tbl:D_80002550 tbl:D_80003360 tbl:_vt.12Unk_800037A8 tbl:D_80003A08 tbl:_vt.12GolBinParser tu_318E0:1 | - | - | 0 | - | - | -
+no | _._10GolSurface | 80016548 | 0x30 | - | - | tbl:_vt.10GolSurface tu_177B0:1 tu_27B10:1 tu_29B80:1 tu_2A4A0:1 tu_3AF40:1 tu_3BEB0:1 | - | tu_4BF70 | 1 | - | - | -
+no | __10GolSurface | 80016578 | 0x4C | - | - | tu_177B0:1 tu_29B80:1 tu_2A4A0:1 | - | - | 1 | - | - | -
 no | func_800165C4 | 800165C4 | 0x1C | - | - | - | - | tu_16110 | 0 | - | - | -
 open ro:- da:- | func_800165E0 | 800165E0 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | func_800165EC | 800165EC | 0xC | - | - | - | - | - | 0 | - | - | 17: player tu_108960 tu_10B520 tu_17440 tu_17910 tu_21B40

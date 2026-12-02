@@ -29,7 +29,7 @@ sys.path.insert(0, str(ROOT / "tools/atlas"))
 import atlas  # noqa: E402
 
 MACRO = {"us": "VERSION_US", "pal": "VERSION_PAL"}
-STUB_LINE = re.compile(r'^\s*(#include "common.h"|INCLUDE_(ASM|RODATA)\("[^"]+", \w+\);|#if .*|#endif|)\s*$')
+STUB_LINE = re.compile(r'^\s*(#include "common.h"|INCLUDE_(ASM|RODATA)\("[^"]+", [\w.$]+\);|#if .*|#endif|)\s*$')
 ADDR = re.compile(r"/\* [0-9A-F]+ ([0-9A-F]{8}) ")
 
 
@@ -270,7 +270,7 @@ def main() -> int:
                     print(f"{path.relative_to(ROOT)}: stubs out of date (run tools/gen_c.py)")
                     problems += 1
             else:
-                stubs = set(re.findall(r'INCLUDE_(?:ASM|RODATA)\("[^"]+", (\w+)\)', old))
+                stubs = set(re.findall(r'INCLUDE_(?:ASM|RODATA)\("[^"]+", ([\w.$]+)\)', old))
                 defined = defined_names(old, {name for _, name in items})
                 for kind, name in items:
                     if kind == "RODATA" and name not in stubs and c_only_rodata(tu, name, defined, tu_vers):

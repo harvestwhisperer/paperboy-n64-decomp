@@ -8,9 +8,9 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80042E9C	func_80042E9C	148	0	0	shared D_80004660	shared D_80076380	1	0		no
 80042F30	func_80042F30	156	1	1	shared D_80004660	shared D_80076380	1	1		ro-no
 80042FCC	func_80042FCC	252	0	0	shared D_80004660	shared D_80076380	2	1		no
-800430C8	func_800430C8	40	0	0	shared D_80004668	shared D_80076380	0	1		no
-800430F0	func_800430F0	80	1	1	shared D_80004668	shared D_80076380	1	0		ro-no
-80043140	func_80043140	52	1	1	shared D_80004668	shared D_80076380	1	0		ro-no
+800430C8	func_800430C8	40	0	0	shared _vt.12Unk_80004668	shared D_80076380	0	1		no
+800430F0	_._12Unk_80004668	80	1	1	shared _vt.12Unk_80004668	shared D_80076380	1	0		ro-no
+80043140	__12Unk_80004668	52	1	1	shared _vt.12Unk_80004668	shared D_80076380	1	0		ro-no
 80043174	func_80043174	12	0	0	-	shared D_80076380	0	1		no
 80043180	func_80043180	8	1	1	-	-	0	0		open
 80043188	func_80043188	40	0	0	-	-	0	0		no

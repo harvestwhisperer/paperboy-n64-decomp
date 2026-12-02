@@ -24,11 +24,11 @@ INCLUDE_RODATA("src/main/tu_27750", D_800020F0);
 
 INCLUDE_ASM("src/main/tu_27750", func_80026DA0);
 
-INCLUDE_RODATA("src/main/tu_27750", D_800020F8);
+INCLUDE_RODATA("src/main/tu_27750", _vt.17GolTexturePalette);
 
-INCLUDE_ASM("src/main/tu_27750", func_80026E80);
+INCLUDE_ASM("src/main/tu_27750", _._17GolTexturePalette);
 
-INCLUDE_ASM("src/main/tu_27750", func_80026ED0);
+INCLUDE_ASM("src/main/tu_27750", __17GolTexturePalette);
 
 INCLUDE_ASM("src/main/tu_27750", func_80026EEC);
 

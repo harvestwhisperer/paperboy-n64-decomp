@@ -1,16 +1,16 @@
 # src/main/tu_16110  us rom 16110-168BC  vram 80015510-80015CBC  14 functions
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_80015510 | 80015510 | 0x220 | - | - | tu_16970:1 | - | - | 0 | - | - | -
-open ro:- da:- | func_80015730 | 80015730 | 0x23C | - | - | - | - | - | 0 | - | - | -
-no | func_8001596C | 8001596C | 0x3C | - | - | tu_16970:1 | - | - | 0 | - | - | -
-no | func_800159A8 | 800159A8 | 0x38 | - | - | tu_16970:1 | - | - | 0 | - | - | -
-open ro:- da:- | func_800159E0 | 800159E0 | 0x38 | - | - | tu_16970:1 tu_1BE30:1 | - | - | 0 | - | - | -
-no | func_80015A18 | 80015A18 | 0x38 | - | - | tu_16970:1 tu_1BE30:1 | - | - | 0 | - | - | -
-open ro:- da:- | func_80015A50 | 80015A50 | 0x38 | - | - | tu_16970:1 tu_1BE30:1 | - | - | 0 | - | - | -
-no | func_80015A88 | 80015A88 | 0x38 | - | - | tu_16970:1 tu_1BE30:1 | - | - | 0 | - | - | -
-open ro:- da:- | func_80015AC0 | 80015AC0 | 0x58 | - | - | tu_16970:1 tu_1BE30:1 tu_25B30:1 | - | - | 0 | - | - | -
-no | func_80015B18 | 80015B18 | 0x54 | - | - | tu_16970:1 tu_1BE30:1 tu_25B30:1 | - | - | 0 | - | - | -
-no | func_80015B6C | 80015B6C | 0x54 | - | - | tu_16970:1 tu_1BE30:2 tu_25B30:1 | - | - | 0 | - | - | -
-open ro:- da:- | func_80015BC0 | 80015BC0 | 0x54 | - | - | tu_16970:1 tu_1BE30:2 tu_25B30:1 | - | - | 0 | - | - | -
-no | func_80015C14 | 80015C14 | 0x54 | - | - | tu_16970:1 tu_1BE30:2 tu_25B30:1 | - | - | 0 | - | - | -
-no | func_80015C68 | 80015C68 | 0x54 | - | - | tu_16970:1 tu_1BE30:2 tu_25B30:1 | - | - | 0 | - | - | -
+START | packColor__16GolSurfaceFormatPCUc | 80015510 | 0x220 | - | - | tu_16970:1 | - | - | 0 | - | - | -
+open ro:- da:- | unpackColor__16GolSurfaceFormatUlPUc | 80015730 | 0x23C | - | - | - | - | - | 0 | - | - | -
+no | ctzPaletteMask__16GolSurfaceFormat | 8001596C | 0x3C | - | - | tu_16970:1 | - | - | 0 | - | - | -
+no | ctzUnk10__16GolSurfaceFormat | 800159A8 | 0x38 | - | - | tu_16970:1 | - | - | 0 | - | - | -
+open ro:- da:- | ctzMaskAlpha__16GolSurfaceFormat | 800159E0 | 0x38 | - | - | tu_16970:1 tu_1BE30:1 | - | - | 0 | - | - | -
+no | ctzMaskBlue__16GolSurfaceFormat | 80015A18 | 0x38 | - | - | tu_16970:1 tu_1BE30:1 | - | - | 0 | - | - | -
+open ro:- da:- | ctzMaskGreen__16GolSurfaceFormat | 80015A50 | 0x38 | - | - | tu_16970:1 tu_1BE30:1 | - | - | 0 | - | - | -
+no | ctzMaskRed__16GolSurfaceFormat | 80015A88 | 0x38 | - | - | tu_16970:1 tu_1BE30:1 | - | - | 0 | - | - | -
+open ro:- da:- | bitWidthPaletteMask__16GolSurfaceFormat | 80015AC0 | 0x58 | - | - | tu_16970:1 tu_1BE30:1 tu_25B30:1 | - | - | 0 | - | - | -
+no | bitWidthUnk10__16GolSurfaceFormat | 80015B18 | 0x54 | - | - | tu_16970:1 tu_1BE30:1 tu_25B30:1 | - | - | 0 | - | - | -
+no | bitWidthMaskAlpha__16GolSurfaceFormat | 80015B6C | 0x54 | - | - | tu_16970:1 tu_1BE30:2 tu_25B30:1 | - | - | 0 | - | - | -
+open ro:- da:- | bitWidthMaskBlue__16GolSurfaceFormat | 80015BC0 | 0x54 | - | - | tu_16970:1 tu_1BE30:2 tu_25B30:1 | - | - | 0 | - | - | -
+no | bitWidthMaskGreen__16GolSurfaceFormat | 80015C14 | 0x54 | - | - | tu_16970:1 tu_1BE30:2 tu_25B30:1 | - | - | 0 | - | - | -
+no | bitWidthMaskRed__16GolSurfaceFormat | 80015C68 | 0x54 | - | - | tu_16970:1 tu_1BE30:2 tu_25B30:1 | - | - | 0 | - | - | -

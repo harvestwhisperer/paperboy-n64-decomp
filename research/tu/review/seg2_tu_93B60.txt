@@ -7,5 +7,5 @@ no | func_800CB804 | 800CB804 | 0x70 | - | - | tu_86D20:1 tu_88A80:1 tu_90C10:1 
 no | func_800CB874 | 800CB874 | 0x48 | - | func_800CB8BC func_800CB8D8 | tu_86D20:1 | - | libc | 0 | -; shared 1 | - | 1: tu_43DD0
 no | func_800CB8BC | 800CB8BC | 0x1C | - | - | tu_86D20:1 tu_8EB0:1 | func_800CB874 | - | 0 | - | - | -
 no | func_800CB8D8 | 800CB8D8 | 0x2C | - | - | tu_86D20:1 tu_8EB0:1 | func_800CB874 | libc | 0 | - | - | -
-no | func_800CB904 | 800CB904 | 0x2C | - | - | tu_86D20:1 tu_8EB0:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
-open ro:- da:- | func_800CB930 | 800CB930 | 0x14 | - | - | tu_86D20:1 tu_8EB0:1 | - | - | 0 | -; shared 1 | - | -
+no | _._12Unk_800CB930 | 800CB904 | 0x2C | - | - | tu_86D20:1 tu_8EB0:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
+open ro:- da:- | __12Unk_800CB930 | 800CB930 | 0x14 | - | - | tu_86D20:1 tu_8EB0:1 | - | - | 0 | -; shared 1 | - | -

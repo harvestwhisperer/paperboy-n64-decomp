@@ -1,14 +1,14 @@
 # src/main/tu_28F80  us rom 28F80-29290  vram 80028380-80028690  9 functions
 # rodata: 2 labels 800022C0-800022F0
 # data: 1 labels 80070B70-80070B80
-# table D_800022C8 (tu_28F80, 4 ptrs): func_800285BC func_80028380 func_800284E4 func_8002851C
+# table _vt.18GdbModelIndexArray (tu_28F80, 4 ptrs): _._18GdbModelIndexArray func_80028380 func_800284E4 func_8002851C
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_80028380 | 80028380 | 0x158 | - | - | tbl:D_800022C8 | - | _op_vnew libc tu_46B40 tu_4BF70 | 1 | D_80070B70 | - | -
+START | func_80028380 | 80028380 | 0x158 | - | - | tbl:_vt.18GdbModelIndexArray | - | _op_vnew libc tu_46B40 tu_4BF70 | 1 | D_80070B70 | - | -
 no | func_800284D8 | 800284D8 | 0xC | - | - | tu_7FE0:1 | - | - | 0 | D_80070B70 | - | -
-no | func_800284E4 | 800284E4 | 0x38 | - | func_800285BC | tbl:D_800022C8 | - | _op_vdel | 0 | - | - | -
-no | func_8002851C | 8002851C | 0xA0 | - | - | tbl:D_800022C8 | - | _op_vnew libc tu_4BF70 | 1 | D_80070B70 | - | -
-no | func_800285BC | 800285BC | 0x48 | - | - | tbl:D_800022C8 | func_800284E4 | tu_17880 | 1 | - | - | -
-no | func_80028604 | 80028604 | 0x38 | - | - | tu_23450:2 | - | tu_17880 | 1 | - | - | -
+no | func_800284E4 | 800284E4 | 0x38 | - | _._18GdbModelIndexArray | tbl:_vt.18GdbModelIndexArray | - | _op_vdel | 0 | - | - | -
+no | func_8002851C | 8002851C | 0xA0 | - | - | tbl:_vt.18GdbModelIndexArray | - | _op_vnew libc tu_4BF70 | 1 | D_80070B70 | - | -
+no | _._18GdbModelIndexArray | 800285BC | 0x48 | - | - | tbl:_vt.18GdbModelIndexArray | func_800284E4 | tu_17880 | 1 | - | - | -
+no | __18GdbModelIndexArray | 80028604 | 0x38 | - | - | tu_23450:2 | - | tu_17880 | 1 | - | - | -
 no | func_8002863C | 8002863C | 0xC | - | - | - | - | - | 0 | - | - | 19: tu_108960 tu_10B520 tu_16970 tu_17440 tu_25B30 tu_27750
 no | func_80028648 | 80028648 | 0x38 | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | func_80028680 | 80028680 | 0x10 | - | - | - | - | - | 0 | - | - | -

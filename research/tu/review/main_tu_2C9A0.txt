@@ -1,14 +1,14 @@
 # src/main/tu_2C9A0  us rom 2C9A0-2CD44  vram 8002BDA0-8002C144  9 functions
 # rodata: 2 labels 80002910-800029A0
 # data: 1 labels 80072BC0-80072BD0
-# table D_80002918 (tu_2C9A0, 16 ptrs): func_8002C0C4 func_8002BE6C func_8002BEB8 func_8002BE34 func_8002BF3C func_8002BED8  + elsewhere tu_16970:9 tu_40CC0:1
+# table _vt.12Unk_80002918 (tu_2C9A0, 16 ptrs): _._12Unk_80002918 func_8002BE6C func_8002BEB8 func_8002BE34 func_8002BF3C func_8002BED8  + elsewhere tu_16970:9 tu_40CC0:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | func_8002BDA0 | 8002BDA0 | 0x94 | - | - | tu_318E0:1 | - | - | 0 | - | - | -
-no | func_8002BE34 | 8002BE34 | 0x38 | - | - | tbl:D_80002918 | - | string | 0 | - | - | -
-no | func_8002BE6C | 8002BE6C | 0x4C | - | - | tbl:D_80002918 | - | - | 0 | - | - | -
-no | func_8002BEB8 | 8002BEB8 | 0x14 | - | - | tbl:D_80002918 | - | - | 0 | - | - | -
+no | func_8002BE34 | 8002BE34 | 0x38 | - | - | tbl:_vt.12Unk_80002918 | - | string | 0 | - | - | -
+no | func_8002BE6C | 8002BE6C | 0x4C | - | - | tbl:_vt.12Unk_80002918 | - | - | 0 | - | - | -
+no | func_8002BEB8 | 8002BEB8 | 0x14 | - | - | tbl:_vt.12Unk_80002918 | - | - | 0 | - | - | -
 no | func_8002BECC | 8002BECC | 0xC | - | - | tu_7FE0:1 | - | - | 0 | D_80072BC0 | - | -
-no | func_8002BED8 | 8002BED8 | 0x64 | - | func_8002C0C4 | tbl:D_80002918 | - | _op_vdel tu_177B0 | 0 | - | - | -
-no | func_8002BF3C | 8002BF3C | 0x188 | - | - | tbl:D_80002918 | - | _op_vnew libc tu_4BF70 viblack viswapbuf | 1 | D_80072BC0 | - | -
-no | func_8002C0C4 | 8002C0C4 | 0x48 | - | - | tbl:D_80002918 tu_2A500:1 | func_8002BED8 | tu_177B0 | 1 | - | - | -
-no | func_8002C10C | 8002C10C | 0x38 | - | - | tu_2A500:1 | - | tu_177B0 | 1 | - | - | -
+no | func_8002BED8 | 8002BED8 | 0x64 | - | _._12Unk_80002918 | tbl:_vt.12Unk_80002918 | - | _op_vdel tu_177B0 | 0 | - | - | -
+no | func_8002BF3C | 8002BF3C | 0x188 | - | - | tbl:_vt.12Unk_80002918 | - | _op_vnew libc tu_4BF70 viblack viswapbuf | 1 | D_80072BC0 | - | -
+no | _._12Unk_80002918 | 8002C0C4 | 0x48 | - | - | tbl:_vt.12Unk_80002918 tu_2A500:1 | func_8002BED8 | tu_177B0 | 1 | - | - | -
+no | __12Unk_80002918 | 8002C10C | 0x38 | - | - | tu_2A500:1 | - | tu_177B0 | 1 | - | - | -

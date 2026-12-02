@@ -24,12 +24,12 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80019800	func_80019800	196	1	1	shared D_80001530	shared D_8006F624	0	1		ro-no
 800198C4	func_800198C4	96	0	0	shared D_80001530	align	1	0		no
 80019924	func_80019924	108	0	0	shared D_80001530	align	1	0		no
-80019990	func_80019990	300	1	1	shared D_80001580	align	0	0		ro-no
-80019ABC	func_80019ABC	300	0	0	shared D_80001580	align	0	1		no
-80019BE8	func_80019BE8	244	0	0	shared D_80001580	-	0	0		no
-80019CDC	func_80019CDC	44	0	0	shared D_80001580	-	0	0		no
-80019D08	func_80019D08	80	0	0	shared D_80001580	-	1	0		no
-80019D58	func_80019D58	64	0	0	shared D_80001580	-	1	0		no
+80019990	func_80019990	300	1	1	shared _vt.11GolFontBase	align	0	0		ro-no
+80019ABC	func_80019ABC	300	0	0	shared _vt.11GolFontBase	align	0	1		no
+80019BE8	func_80019BE8	244	0	0	shared _vt.11GolFontBase	-	0	0		no
+80019CDC	func_80019CDC	44	0	0	shared _vt.11GolFontBase	-	0	0		no
+80019D08	_._11GolFontBase	80	0	0	shared _vt.11GolFontBase	-	1	0		no
+80019D58	__11GolFontBase	64	0	0	shared _vt.11GolFontBase	-	1	0		no
 80019D98	func_80019D98	24	0	0	-	-	0	0		no
 80019DB0	func_80019DB0	24	1	1	-	-	0	0		open
 80019DC8	func_80019DC8	12	0	0	-	-	0	0		no

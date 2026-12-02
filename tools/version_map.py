@@ -90,8 +90,8 @@ sys.path.insert(0, str(ROOT / "tools/atlas"))
 import atlas  # noqa: E402
 
 INSN = re.compile(r"/\* ([0-9A-F]+) ([0-9A-F]{8}) ([0-9A-F]{8}) \*/\s+(\S+)\s*(.*)$")
-GLABEL = re.compile(r"^(glabel|dlabel) (\w+)")
-ENDLABEL = re.compile(r"^(?:endlabel|enddlabel) (\w+)")
+GLABEL = re.compile(r"^(glabel|dlabel) ([\w.$]+)")
+ENDLABEL = re.compile(r"^(?:endlabel|enddlabel) ([\w.$]+)")
 SEG = re.compile(r"^(seg\d)_")
 LABEL = re.compile(r"^\s*(?:jlabel\s+)?(\.L\w+):?\s*$")
 BRANCH_TARGET = re.compile(r"(\.L\w+)\s*$")
@@ -99,7 +99,7 @@ FUNC_TARGET = re.compile(r"\b(func_\w+)\s*$")  # a branch to a function name: a 
 CALL_BRANCHES = {"bal", "bgezal", "bltzal", "bgezall", "bltzall"}
 JUMPS = {"j", "jr", "b"}
 FUNCREF = re.compile(r"\bfunc_\w+\b(?!\s*\+)")  # `func_X + 0x8` refers to another start
-FUNCOFF = re.compile(r"%(?:hi|lo)\((\w+) \+ (0x[0-9A-Fa-f]+)\)")
+FUNCOFF = re.compile(r"%(?:hi|lo)\(([\w.$]+) \+ (0x[0-9A-Fa-f]+)\)")
 
 
 PAD_MAX = 0x10  # objects are 0x10-aligned in .text, so a pad is shorter than that

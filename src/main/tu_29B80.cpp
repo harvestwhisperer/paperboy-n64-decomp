@@ -4,9 +4,9 @@ INCLUDE_RODATA("src/main/tu_29B80", D_80002430);
 
 INCLUDE_ASM("src/main/tu_29B80", func_80028F80);
 
-INCLUDE_RODATA("src/main/tu_29B80", D_80002438);
+INCLUDE_RODATA("src/main/tu_29B80", _vt.10GolTexture);
 
-INCLUDE_ASM("src/main/tu_29B80", func_80029158);
+INCLUDE_ASM("src/main/tu_29B80", __10GolTexture);
 
 INCLUDE_ASM("src/main/tu_29B80", func_80029194);
 
@@ -42,4 +42,4 @@ INCLUDE_ASM("src/main/tu_29B80", func_8002929C);
 
 INCLUDE_ASM("src/main/tu_29B80", func_800292A8);
 
-INCLUDE_ASM("src/main/tu_29B80", func_800292B4);
+INCLUDE_ASM("src/main/tu_29B80", _._10GolTexture);

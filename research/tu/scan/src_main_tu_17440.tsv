@@ -1,13 +1,13 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80016840	func_80016840	80					1	0		start
-80016890	func_80016890	48	1	1	shared D_800012D0	-	0	0		ro-no
-800168C0	func_800168C0	8	1	1	shared D_800012D0	-	0	0		ro-no
-800168C8	func_800168C8	8	0	0	shared D_800012D0	-	0	0		no
-800168D0	func_800168D0	172	1	1	shared D_800012D0	-	1	0		ro-no
-8001697C	func_8001697C	76	0	0	shared D_800012D0	-	1	0		no
-800169C8	func_800169C8	152	0	0	shared D_800012D0	-	1	0		no
-80016A60	func_80016A60	48	1	1	shared D_800012D0	-	1	0		ro-no
-80016A90	func_80016A90	40	1	1	shared D_800012D0	-	1	0		ro-no
+80016890	func_80016890	48	1	1	shared _vt.12GolDrawState	-	0	0		ro-no
+800168C0	func_800168C0	8	1	1	shared _vt.12GolDrawState	-	0	0		ro-no
+800168C8	func_800168C8	8	0	0	shared _vt.12GolDrawState	-	0	0		no
+800168D0	func_800168D0	172	1	1	shared _vt.12GolDrawState	-	1	0		ro-no
+8001697C	func_8001697C	76	0	0	shared _vt.12GolDrawState	-	1	0		no
+800169C8	func_800169C8	152	0	0	shared _vt.12GolDrawState	-	1	0		no
+80016A60	_._12GolDrawState	48	1	1	shared _vt.12GolDrawState	-	1	0		ro-no
+80016A90	__12GolDrawState	40	1	1	shared _vt.12GolDrawState	-	1	0		ro-no
 80016AB8	func_80016AB8	16	0	0	-	-	0	0		no
 80016AC8	func_80016AC8	16	0	0	-	-	0	0		no
 80016AD8	func_80016AD8	16	0	0	-	-	0	0		no

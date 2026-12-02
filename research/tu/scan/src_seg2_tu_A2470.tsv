@@ -11,5 +11,5 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800DA6A8	func_800DA6A8	120	0	0	shared D_800B6138	-	0	0		no
 800DA720	func_800DA720	80	1	1	shared D_800B6138	-	2	0		ro-no
 800DA770	func_800DA770	152	1	1	-	-	0	0		open
-800DA808	func_800DA808	44	0	0	-	-	0	0		no
-800DA834	func_800DA834		0	0	-	-	0	0		no
+800DA808	_._12Unk_800DA834	44	0	0	-	-	0	0		no
+800DA834	__12Unk_800DA834		0	0	-	-	0	0		no

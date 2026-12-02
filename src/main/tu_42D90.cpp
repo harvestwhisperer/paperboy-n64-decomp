@@ -22,11 +22,11 @@ INCLUDE_ASM("src/main/tu_42D90", func_8004295C);
 
 INCLUDE_ASM("src/main/tu_42D90", func_80042984);
 
-INCLUDE_RODATA("src/main/tu_42D90", D_80004630);
+INCLUDE_RODATA("src/main/tu_42D90", _vt.12Unk_80004630);
 
-INCLUDE_ASM("src/main/tu_42D90", func_800429B4);
+INCLUDE_ASM("src/main/tu_42D90", _._12Unk_80004630);
 
-INCLUDE_ASM("src/main/tu_42D90", func_80042A04);
+INCLUDE_ASM("src/main/tu_42D90", __12Unk_80004630);
 
 INCLUDE_ASM("src/main/tu_42D90", func_80042A38);
 

@@ -24,11 +24,11 @@ INCLUDE_ASM("src/main/tu_16970", func_800164E0);
 
 INCLUDE_ASM("src/main/tu_16970", func_800164FC);
 
-INCLUDE_RODATA("src/main/tu_16970", D_80001258);
+INCLUDE_RODATA("src/main/tu_16970", _vt.10GolSurface);
 
-INCLUDE_ASM("src/main/tu_16970", func_80016548);
+INCLUDE_ASM("src/main/tu_16970", _._10GolSurface);
 
-INCLUDE_ASM("src/main/tu_16970", func_80016578);
+INCLUDE_ASM("src/main/tu_16970", __10GolSurface);
 
 INCLUDE_ASM("src/main/tu_16970", func_800165C4);
 

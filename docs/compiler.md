@@ -30,8 +30,8 @@ written from the asm here (float leaves in main, seg2 and seg3; seg2's seg3 load
 
 ```
 tools/compare_func.py -t <tc> [--opt="-O2"] [--as asn64|modern] research/compiler/probes.cpp \
-    func_800220D0 func_80022168 func_80046AE0 alloc__13ProbeHeapPoollUl:func_8004ABD0 \
-    free__13ProbeHeapPooll:func_8004AD70 func_800D3138 func_800C0444 func_80134BC0
+    func_800220D0 func_80022168 func_80046AE0 alloc__13ProbeHeapPoollUl:alloc__8HeapPoollUl \
+    free__13ProbeHeapPooll:free__8HeapPooll func_800D3138 func_800C0444 func_80134BC0
 ```
 
 | Toolchain | probes (8) |

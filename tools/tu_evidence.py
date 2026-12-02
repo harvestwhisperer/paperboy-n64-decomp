@@ -35,12 +35,12 @@ sys.path.insert(0, str(ROOT / "tools/atlas"))
 import atlas  # noqa: E402
 import data_map  # noqa: E402
 
-JAL = re.compile(r"\s(?:jal|j)\s+(\w+)\s*$")
+JAL = re.compile(r"\s(?:jal|j)\s+([\w.$]+)\s*$")
 INSN = re.compile(r"^\s*/\* [0-9A-F]+ [0-9A-F]{8} [0-9A-F]{8} \*/\s+(.*?)\s*$")
 LOCAL = re.compile(r"\.L\w+")
 ASCIZ = re.compile(r"\.asciz\s+(\".*\")\s*$")
-DLABEL = re.compile(r"^dlabel (\w+)")
-SLOT = re.compile(r"/\* \w+ (\w{8}) \w+ \*/\s+\.word (\w+)")
+DLABEL = re.compile(r"^dlabel ([\w.$]+)")
+SLOT = re.compile(r"/\* \w+ (\w{8}) \w+ \*/\s+\.word ([\w.$]+)")
 
 
 def short(tu: str) -> str:

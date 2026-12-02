@@ -20,39 +20,39 @@ one TU therefore mean two objects. This explains the extra cuts in EAD50, FD0A0,
 ## seg2
 
 ### src/seg2/tu_EA5D0
-Purpose: the root base class of the game-object/UI hierarchy. Its vtable `D_800BD1B0` (19 slots)
+Purpose: the root base class of the game-object/UI hierarchy. Its vtable `_vt.14GolWorldEntity` (19 slots)
 is the prefix of about 40 derived vtables in main, seg2 and seg3 (all the 76-slot UI-screen vtables
 included). It also holds non-virtual base methods called from many TUs.
-Rejected: `func_80122200` and `func_80122210` (`open`) are both slots of `D_800BD1B0`. One object.
+Rejected: `func_80122200` and `func_80122210` (`open`) are both slots of `_vt.14GolWorldEntity`. One object.
 
 ### src/seg2/tu_EAD50 — 3 objects
 - **Cut `func_80123340` (proven).** `open+`, `.rodata`/`.data` ok. Left: the class with vtable
-  `D_800BD268`. All 16 of its slots in this TU lie left (80122970..801230D8, 80123264), plus its
+  `_vt.12Unk_800BD268`. All 16 of its slots in this TU lie left (80122970..801230D8, 80123264), plus its
   helper/new/delete trio 8012318C/801231D0/80123264 and its heap id `D_801295C0` (setter
   `func_80122CE8`). Right: a module with its own heap id `D_801295D0` (setter `func_80124198`,
   called from tu_7FE0). Its main function `func_80123340` sets up an array of 0x44-byte elements
-  (`func_801256E0` constructs each one). The two heap ids sit in separate 0x10 slots (d). No calls
+  (`__8Particle` constructs each one). The two heap ids sit in separate 0x10 slots (d). No calls
   cross the cut (b). The left part ends in tiny inline-looking copies 80123304..80123334 (f, weak:
   3-instruction bodies).
 - **Cut `func_80124840` (proven).** `open+`. Right: the ".sdb" database class. Its vtable
-  `D_800BD420` (10 slots, 80124840..80125060) lies wholly right, and `D_80003140` (tu_38440, a
+  `_vt.12Unk_800BD420` (10 slots, 80124840..80125060) lies wholly right, and `D_80003140` (tu_38440, a
   derived class in main) reuses three of its slots (c). Right also has 80124D58, 80124E90/80124F2C
-  (called from F5430) and the object's own tail copies (`func_801250E8` = per-object copy behind
-  `D_800BD370`, 80125104..80125170). Left: the element-array module, called from FCA00, E27E0, E3450
+  (called from F5430) and the object's own tail copies (`_._12Unk_800BD370` = per-object copy behind
+  `_vt.12Unk_800BD370`, 80125104..80125170). Left: the element-array module, called from FCA00, E27E0, E3450
   and 90C10 (e). No calls cross the cut (b).
-- Rejected: `func_80124660` (`open+`) is called only by `func_80123340` and `func_801247C8`, both
-  left. `func_80124E70`, `func_80124E80`, `func_80124E90` and `func_80125060` lie inside the
-  `D_800BD420` span. `func_80125140` and `func_80125170` are tail inline copies.
+- Rejected: `func_80124660` (`open+`) is called only by `func_80123340` and `_._12Unk_8012480C`, both
+  left. `func_80124E70`, `func_80124E80`, `func_80124E90` and `_._12Unk_800BD420` lie inside the
+  `_vt.12Unk_800BD420` span. `func_80125140` and `func_80125170` are tail inline copies.
 
 ### src/seg2/tu_ED560
-Purpose: one class derived from the EA5D0 base. Its vtable is `D_800BD490`; `D_800031C0` in
+Purpose: one class derived from the EA5D0 base. Its vtable is `_vt.12GolBillboard`; `D_800031C0` in
 tu_39890 is a derived class in main.
-Rejected: `func_80125530` and `func_80125580`. `func_80125580` is a slot of `D_800BD490`, so the
+Rejected: `func_80125530` and `func_80125580`. `func_80125580` is a slot of `_vt.12GolBillboard`, so the
 class would straddle the cut. `func_801255E0` and `func_80125600` are tail inline copies. One object.
 
 ### src/seg2/tu_EDB10
 Purpose: one small class with vtable `D_800BD560` (75 slots; base classes in tu_25B30/tu_109C0;
-`D_80003560` in tu_3A950 derives from it).
+`_vt.12Unk_80003560` in tu_3A950 derives from it).
 Rejected: all four `open` starts fall inside the `D_800BD560` span. One object.
 
 ## seg3
@@ -203,7 +203,7 @@ Rejected: `func_80140500` is a slot of `D_8012C920`. One object.
   (3 slots, all left), and it has helpers 801430B4/801430E4. It has the same shape as 108210 and
   108580, which are separate TUs (c, e). The getters `func_80143198` and `func_801431D0` read fields
   0x20..0x40, which `func_80142E80` writes, so they stay left. Right: the ".wdb" world class (vtable
-  `D_8012CF40`, slots 801431F0..801471F0; `D_80003AD8` in tu_3C030 derives from it). No calls cross
+  `D_8012CF40`, slots 801431F0..801471F0; `_vt.12Unk_80003AD8` in tu_3C030 derives from it). No calls cross
   the cut (b). Each side's `.rodata` is in order (left 8012CB30..8012CB70, right from `D_8012CB70`).
 - **Cut `func_80147710` (proven).** `open+`. The `.rodata` piece is the decisive evidence.
   `D_8012D000` is a 4-byte -1.0f used by `func_801476D4`; it is followed by `0, 0, 0x8012249C` (a
@@ -234,8 +234,8 @@ record type throughout. `func_80148080` calls `func_8014805C`. One object.
 
 ## cuts
 ```
-src/seg2/tu_EAD50	func_80123340	proven	open+; class D_800BD268 entirely left; separate heap ids D_801295C0|D_801295D0 in own .data slots; no cross calls
-src/seg2/tu_EAD50	func_80124840	proven	open+; .sdb class (vtable D_800BD420) entirely right with its own tail copies; no cross calls with left element-array module
+src/seg2/tu_EAD50	func_80123340	proven	open+; class _vt.12Unk_800BD268 entirely left; separate heap ids D_801295C0|D_801295D0 in own .data slots; no cross calls
+src/seg2/tu_EAD50	func_80124840	proven	open+; .sdb class (vtable _vt.12Unk_800BD420) entirely right with its own tail copies; no cross calls with left element-array module
 src/seg3/tu_FD0A0	func_80135800	proven	open+; junk pad in .data after heap id D_801481D0; right has own heap id D_801481E0; left ends with per-object inline copies
 src/seg3/tu_102110	func_8013AE00	proven	open+; two disjoint 76-slot screen vtables D_8012AF28|D_8012B5E8; right-only .data; same inline virtual emitted on both sides
 src/seg3/tu_108960	func_80142320	likely	open+; two module heap ids D_80148330|D_80148340 each with own setter called by seg3 loader; .cdb loader; but right calls 4 left-only functions
@@ -245,9 +245,9 @@ src/seg3/tu_10B1B0	func_80147710	proven	open+; junk pad in .rodata after D_8012D
 
 ## purpose
 ```
-src/seg2/tu_EA5D0	root base class of the game-object/UI-screen hierarchy (vtable D_800BD1B0 prefixes ~40 derived vtables)
-src/seg2/tu_EAD50	class D_800BD268 | element-array module with heap id D_801295D0 | ".sdb" database class (vtable D_800BD420)
-src/seg2/tu_ED560	one class derived from the EA5D0 base (vtable D_800BD490)
+src/seg2/tu_EA5D0	root base class of the game-object/UI-screen hierarchy (vtable _vt.14GolWorldEntity prefixes ~40 derived vtables)
+src/seg2/tu_EAD50	class _vt.12Unk_800BD268 | element-array module with heap id D_801295D0 | ".sdb" database class (vtable _vt.12Unk_800BD420)
+src/seg2/tu_ED560	one class derived from the EA5D0 base (vtable _vt.12GolBillboard)
 src/seg2/tu_EDB10	one small class (75-slot vtable D_800BD560) derived from a main class
 src/seg3/tu_F5430	scene-element base class (vtable D_801296E8), model lookup by name, member-pointer dispatchers used by F5C80
 src/seg3/tu_F5C80	scene/effect loader (".ceb", ".srf") creating the F5430-derived elements; heap id D_801481A0

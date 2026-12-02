@@ -14,6 +14,6 @@ INCLUDE_RODATA("src/main/tu_9E10", D_80000830);
 
 INCLUDE_ASM("src/main/tu_9E10", func_8000942C);
 
-INCLUDE_ASM("src/main/tu_9E10", func_80009458);
+INCLUDE_ASM("src/main/tu_9E10", __12Unk_80009458);
 
 INCLUDE_ASM("src/main/tu_9E10", func_800094A0);

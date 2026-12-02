@@ -36,11 +36,11 @@ INCLUDE_ASM("src/main/tu_29ED0", func_80029740);
 
 INCLUDE_ASM("src/main/tu_29ED0", func_80029778);
 
-INCLUDE_RODATA("src/main/tu_29ED0", D_800024C8);
+INCLUDE_RODATA("src/main/tu_29ED0", _vt.14GdbVertexArray);
 
-INCLUDE_ASM("src/main/tu_29ED0", func_800297F8);
+INCLUDE_ASM("src/main/tu_29ED0", _._14GdbVertexArray);
 
-INCLUDE_ASM("src/main/tu_29ED0", func_80029848);
+INCLUDE_ASM("src/main/tu_29ED0", __14GdbVertexArray);
 
 INCLUDE_ASM("src/main/tu_29ED0", func_8002986C);
 

@@ -16,8 +16,8 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80029700	func_80029700	64	1	1	shared D_800024C0	-	0	0		ro-no
 80029740	func_80029740	56	1	1	shared D_800024C0	-	1	0		ro-no
 80029778	func_80029778	128	0	0	shared D_800024C0	-	1	0		no
-800297F8	func_800297F8	80	0	0	shared D_800024C8	-	1	0		no
-80029848	func_80029848	36	0	0	shared D_800024C8	-	1	0		no
+800297F8	_._14GdbVertexArray	80	0	0	shared _vt.14GdbVertexArray	-	1	0		no
+80029848	__14GdbVertexArray	36	0	0	shared _vt.14GdbVertexArray	-	1	0		no
 8002986C	func_8002986C	12	0	0	-	-	0	0		no
 80029878	func_80029878	12	0	0	-	-	0	0		no
 80029884	func_80029884	12	0	0	-	-	0	0		no

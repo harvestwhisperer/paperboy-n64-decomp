@@ -1,15 +1,15 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80015510	func_80015510	544					0	0		start
-80015730	func_80015730	572	1	1	-	-	0	0		open
-8001596C	func_8001596C	60	0	0	-	-	0	0		no
-800159A8	func_800159A8	56	0	0	-	-	0	0		no
-800159E0	func_800159E0	56	1	1	-	-	0	0		open
-80015A18	func_80015A18	56	0	0	-	-	0	0		no
-80015A50	func_80015A50	56	1	1	-	-	0	0		open
-80015A88	func_80015A88	56	0	0	-	-	0	0		no
-80015AC0	func_80015AC0	88	1	1	-	-	0	0		open
-80015B18	func_80015B18	84	0	0	-	-	0	0		no
-80015B6C	func_80015B6C	84	0	0	-	-	0	0		no
-80015BC0	func_80015BC0	84	1	1	-	-	0	0		open
-80015C14	func_80015C14	84	0	0	-	-	0	0		no
-80015C68	func_80015C68		0	0	-	-	0	0		no
+80015510	packColor__16GolSurfaceFormatPCUc	544					0	0		start
+80015730	unpackColor__16GolSurfaceFormatUlPUc	572	1	1	-	-	0	0		open
+8001596C	ctzPaletteMask__16GolSurfaceFormat	60	0	0	-	-	0	0		no
+800159A8	ctzUnk10__16GolSurfaceFormat	56	0	0	-	-	0	0		no
+800159E0	ctzMaskAlpha__16GolSurfaceFormat	56	1	1	-	-	0	0		open
+80015A18	ctzMaskBlue__16GolSurfaceFormat	56	0	0	-	-	0	0		no
+80015A50	ctzMaskGreen__16GolSurfaceFormat	56	1	1	-	-	0	0		open
+80015A88	ctzMaskRed__16GolSurfaceFormat	56	0	0	-	-	0	0		no
+80015AC0	bitWidthPaletteMask__16GolSurfaceFormat	88	1	1	-	-	0	0		open
+80015B18	bitWidthUnk10__16GolSurfaceFormat	84	0	0	-	-	0	0		no
+80015B6C	bitWidthMaskAlpha__16GolSurfaceFormat	84	0	0	-	-	0	0		no
+80015BC0	bitWidthMaskBlue__16GolSurfaceFormat	84	1	1	-	-	0	0		open
+80015C14	bitWidthMaskGreen__16GolSurfaceFormat	84	0	0	-	-	0	0		no
+80015C68	bitWidthMaskRed__16GolSurfaceFormat		0	0	-	-	0	0		no

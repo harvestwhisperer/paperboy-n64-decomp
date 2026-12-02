@@ -11,8 +11,8 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80049BC8	func_80049BC8	92	0	0	order	-	0	0		no
 80049C24	func_80049C24	160	0	0	order	-	0	0		no
 80049CC4	func_80049CC4	72	0	0	order	-	0	0		no
-80049D0C	func_80049D0C	72	0	0	order	-	1	0		no
-80049D54	func_80049D54	76	0	0	shared D_800051A0	-	1	0		no
+80049D0C	_._12Unk_800051A0	72	0	0	order	-	1	0		no
+80049D54	__12Unk_800051A0	76	0	0	shared _vt.12Unk_800051A0	-	1	0		no
 80049DA0	func_80049DA0	12	1	1	-	-	0	0		open
 80049DAC	func_80049DAC	8	0	0	-	-	0	0		no
 80049DB4	func_80049DB4		0	0	-	-	0	0		no

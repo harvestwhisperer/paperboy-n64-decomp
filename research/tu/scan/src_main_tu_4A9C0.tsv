@@ -1,8 +1,8 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80049DC0	func_80049DC0	344					0	0		start
+80049DC0	prepare__12Unk_800052E0	344					0	0		start
 80049F18	func_80049F18	244	0	0	-	-	0	0		no
 8004A00C	func_8004A00C	88	0	0	-	-	0	0		no
-8004A064	func_8004A064	64	0	0	-	-	1	0		no
-8004A0A4	func_8004A0A4	12	0	0	shared D_800052E0	-	0	0		no
-8004A0B0	func_8004A0B0	16	1	1	shared D_800052E0	-	0	0		ro-no
-8004A0C0	func_8004A0C0		1	1	shared D_800052E0	-	1	0		ro-no
+8004A064	__12Unk_800052E0	64	0	0	-	-	1	0		no
+8004A0A4	getLastMatch__12Unk_800052E0	12	0	0	shared _vt.12Unk_800052E0	-	0	0		no
+8004A0B0	isReady__12Unk_800052E0	16	1	1	shared _vt.12Unk_800052E0	-	0	0		ro-no
+8004A0C0	_._12Unk_800052E0		1	1	shared _vt.12Unk_800052E0	-	1	0		ro-no

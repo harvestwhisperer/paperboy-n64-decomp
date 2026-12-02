@@ -36,7 +36,7 @@ INCLUDE_RODATA("src/main/tu_39890", D_800031C0);
 
 INCLUDE_RODATA("src/main/tu_39890", D_80003270);
 
-INCLUDE_RODATA("src/main/tu_39890", D_80003278);
+INCLUDE_RODATA("src/main/tu_39890", _vt.12Unk_80003278);
 
 INCLUDE_ASM("src/main/tu_39890", func_80038FC8);
 

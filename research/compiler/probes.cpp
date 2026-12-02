@@ -245,7 +245,7 @@ extern "C" void func_800D3138(Probe800D3138 *s, s32 ticks) {
     s->pos += s->vel * dt;
 }
 
-extern "C" s32 func_8004B100(void *pool, u32 size, void *base, u32 alignShift);
+extern "C" s32 bind__8HeapPoolUlPUcUl(void *pool, u32 size, void *base, u32 alignShift);
 extern "C" u8 D_800768F0[];
 extern "C" u8 seg3_ROM_START[];
 extern "C" u8 jam_ROM_START[];
@@ -254,7 +254,7 @@ extern "C" s32 D_801258DC;
 extern "C" s32 D_801258D8;
 
 extern "C" void func_800C0444(void) {
-    D_801258DC = func_8004B100(D_800768F0, (jam_ROM_START - seg3_ROM_START) & ~3, D_80129690, 3);
+    D_801258DC = bind__8HeapPoolUlPUcUl(D_800768F0, (jam_ROM_START - seg3_ROM_START) & ~3, D_80129690, 3);
     D_801258D8 = 1;
 }
 

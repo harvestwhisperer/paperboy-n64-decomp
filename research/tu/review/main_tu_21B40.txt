@@ -1,11 +1,11 @@
 # src/main/tu_21B40  us rom 21B40-21F80  vram 80020F40-80021380  41 functions
 # rodata: 1 labels 800019D0-800019E0
-# table D_800019D0 (tu_21B40, 1 ptrs): func_800210B4
+# table D_800019D0 (tu_21B40, 1 ptrs): _._11GolMaterial
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | func_80020F40 | 80020F40 | 0x64 | - | - | tu_E1CC0:1 | - | - | 0 | - | - | -
 no | func_80020FA4 | 80020FA4 | 0x110 | - | - | tu_E1CC0:1 tu_E9AE0:2 | - | - | 0 | - | - | -
-no | func_800210B4 | 800210B4 | 0x30 | - | - | tbl:D_800019D0 tu_2F430:1 tu_318E0:2 | - | tu_4BF70 | 1 | - | - | -
-no | func_800210E4 | 800210E4 | 0x64 | - | - | tu_2F430:1 tu_318E0:1 | - | - | 1 | - | - | -
+no | _._11GolMaterial | 800210B4 | 0x30 | - | - | tbl:D_800019D0 tu_2F430:1 tu_318E0:2 | - | tu_4BF70 | 1 | - | - | -
+no | __11GolMaterial | 800210E4 | 0x64 | - | - | tu_2F430:1 tu_318E0:1 | - | - | 1 | - | - | -
 no | func_80021148 | 80021148 | 0x10 | - | - | - | - | - | 0 | - | - | -
 no | func_80021158 | 80021158 | 0x10 | - | - | - | - | - | 0 | - | - | -
 no | func_80021168 | 80021168 | 0x18 | - | - | - | - | - | 0 | - | - | -

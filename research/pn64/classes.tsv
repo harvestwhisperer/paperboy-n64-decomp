@@ -1,0 +1,115 @@
+pn64	ours	kind	vtable	ctor	dtor	methods	tu
+Antechinus	Unk_800BD420	nickname	800BD420	801250A8	80125060	0	tu_ECC20:2
+Bettong	Unk_80002B30	nickname	80002B30	8002E7C8	8002E808	11	tu_2EEA0:13
+Bilby	Unk_800034F8	nickname	800034F8	80039D14	80039CCC	0	tu_3A620:2
+Boobook	Unk_800050C0	nickname	800050C0	80049324	8004928C	0	tu_49D50:2
+Bowerbird	Unk_8002BD80	nickname		8002BD80	8002BD3C	9	tu_2C6A0:11
+Brolga	Unk_80004630	nickname	80004630	80042A04	800429B4	0	tu_42D90:2
+Brushtail	Unk_800BD268	nickname	800BD268	801232B4	80123264	0	tu_EAD50:2
+Budgie	Unk_80002320	nickname	80002320		80028F08	0	tu_29290:1
+Cassowary	Unk_80001820	nickname	80001820	8002004C		0	tu_1F7F0:1
+Cicada	Unk_8012480C	nickname		8012480C	801247C8	0	tu_EB720:2
+Clone	Unk_80003560	nickname	80003560	8003A2F8	8003A2B0	0	tu_3A950:2
+CmbModelPartData	CmbModelPartData	racers		80010EF0		4	tu_11890:5
+CmbModelPartTrackData	CmbModelPartTrackData	racers		80020EF8	80020EB4	8	tu_21010:10
+Cockatiel	Unk_800BD370	nickname	800BD370		801250E8	0	tu_ECC20:1
+ControllerDevice	ControllerDevice	behaviour	80004E40	8004896C	80048924	34	tu_48AD0:36
+Corella	Unk_80001BF8	nickname	80001BF8		80023B68	0	tu_23450:1
+Currawong	Unk_800038F0	nickname	800038F0	8003AF40	8003AF84	6	tu_3B720:8
+Cuscus	Unk_80004458	nickname	80004458	8004101C	80040FCC	0	tu_41770:2
+Dunnart	Unk_80002CF8	nickname	80002CF8	80030C94	80030C44	14	tu_313F0:16
+Echidna	Unk_800037A8	nickname	800037A8		8003A4B4	5	tu_3AF40:6
+Entry98	Unk_800CAFA0	nickname		800CAFA0	800CAF7C	0	tu_932C0:2
+Frogmouth	Unk_800049F0	nickname	800049F0		80045F18	0	tu_465A0:1
+Galah	Unk_80000EF0	nickname	80000EF0		80011614	0	tu_11B40:1
+GameContext	GameContext	behaviour	800005F8	80008040	80007FE0	1	tu_7FE0:3
+GameSubContext	GameSubContext	behaviour		800082B0	800091C0	28	tu_8EB0:30
+GdbModelIndexArray	GdbModelIndexArray	racers	800022C8	80028604	800285BC	0	tu_28F80:2
+GdbModelIndexArrayBase	GdbModelIndexArrayBase	racers	800013A0	80016CD8	80016C88	0	tu_17880:2
+GdbVertexArray	GdbVertexArray	racers	800024C8	80029848	800297F8	19	tu_29ED0:21
+GolApp	GolApp	racers	80000A60	8000C8E0	8000C7D4	27	tu_D2C0:29
+GolAttachedSurface	GolAttachedSurface	racers		800298A0	800298D8	0	tu_2A4A0:2
+GolBillboard	GolBillboard	racers	800BD490	801254B8		8	tu_ED560:9
+GolBinParser	GolBinParser	racers	80004398	80040B10	80040B4C	9	tu_40D10:11
+GolBmpFile	GolBmpFile	racers	80001068	80013A70		1	tu_12480:2
+GolBoundedEntity	GolBoundedEntity	racers		8011F12C		3	tu_E5AB0:4
+GolBoundingVolume	GolBoundingVolume	racers	800BCD70	80120B54	80120AF8	11	tu_E7550:13
+GolCameraBase	GolCameraBase	racers	800010C8	80014FBC	80014F8C	43	tu_146D0:45
+GolCommonDrawState	GolCommonDrawState	racers	80000DA0	80010C14	80010C74	29	tu_11570:31
+GolDirEntry	GolDirEntry	racers				5	tu_455F0:5
+GolDisplaySurface	GolDisplaySurface	racers	80001320	80016C1C	80016BD4	5	tu_177B0:7
+GolDrawState	GolDrawState	racers	800012D0	80016A90	80016A60	7	tu_17440:9
+GolFileParser	GolFileParser	racers	80004CA0	80046950	800468E8	14	tu_46B40:16
+GolFileSource	GolFileSource	racers		80045664	80045614	11	tu_455F0:13
+GolFontBase	GolFontBase	racers	80001580	80019D58	80019D08	21	tu_18120:23
+GolImgFile	GolImgFile	racers		8001E884	8001E828	63	tu_1BE30:65
+GolMaterial	GolMaterial	racers		800210E4	800210B4	2	tu_21B40:4
+GolModelBase	GolModelBase	racers	80001CA8	80023AE8	80023A8C	12	tu_23450:14
+GolModelEntity	GolModelEntity	racers	80001D40	8002475C		46	tu_24A30:47
+GolModelMaterialTable	GolModelMaterialTable	racers		800218F0	800218AC	8	tu_21F80:10
+GolNameTable	GolNameTable	racers	80001E78	80024EAC	80024E5C	8	tu_25690:10
+GolOrientedEntity	GolOrientedEntity	racers	80001AC0	80022590		17	tu_22520:18
+GolPalettedTexture	GolPalettedTexture	racers	80002158		80027084	0	tu_27B10:1
+GolRenderDevice	GolRenderDevice	racers	80001EC8	8002688C	8002683C	74	tu_25B30:76
+GolStream	GolStream	racers	800047F8	8004489C	80044834	38	tu_43DD0:40
+GolString	GolString	racers		800107AC	80010778	16	tu_10CC0:18
+GolStringTable	GolStringTable	racers	800049C8	80045EAC	80045E50	3	tu_465A0:5
+GolSurface	GolSurface	racers	80001258	80016578	80016548	12	tu_16970:14
+GolSurfaceFormat	GolSurfaceFormat	racers				14	tu_16110:14
+GolTexture	GolTexture	racers	80002438	80029158	800292B4	18	tu_29B80:20
+GolTexturePalette	GolTexturePalette	racers	800020F8	80026ED0	80026E80	6	tu_27750:8
+GolTgaFile	GolTgaFile	racers	80002268	80028318	80028364	8	tu_27D10:10
+GolTransform	GolTransform	racers	80002850	8002B9B0		20	tu_2B9C0:21
+GolTransformBase	GolTransformBase	racers	80001140	80015D44		2	tu_168C0:3
+GolWorldEntity	GolWorldEntity	racers	800BD1B0	80122848		29	tu_EA5D0:30
+Heap	Heap	behaviour		8004ABA4		7	tu_4B2F0:8
+HeapPool	HeapPool	behaviour		8004B2F8		11	tu_4B7D0:12
+Hydra	Unk_80003BA0	nickname	80003BA0		8003C940	0	tu_3D370:1
+InputDevice	InputDevice	behaviour	80004498	80041B98	80041B48	27	tu_41CE0:29
+InputManager	InputManager	behaviour	800045E0	800420D8	800420A8	1	tu_42940:3
+Koala	Unk_8011AFC4	nickname		8011AFC4	8011AFA0	0	tu_E3380:2
+Lorikeet	Unk_80001910	nickname	80001910		80020F18	0	tu_21010:1
+Lyrebird	Unk_80003CE8	nickname	80003CE8	8003D0CC	8003D09C	0	tu_3D640:2
+Magpie	Unk_800052E0	nickname	800052E0	8004A064	8004A0C0	4	tu_4A9C0:6
+Marsupial	Unk_80003978	nickname	80003978	8003B244	8003B1FC	7	tu_3BBA0:9
+Mulga	Unk_80002AC8	nickname	80002AC8	8002E260	8002E218	0	tu_2EBF0:2
+MusicGroupState	MusicGroupState	behaviour		8003CA10	8003C9E0	1	tu_3D5E0:3
+N64Camera	N64Camera	behaviour		8002AC60	8002AC00	0	tu_2A930:2
+N64ControllerSystem	N64ControllerSystem	behaviour	80004DC0	80047DC4	80047D34	25	tu_477C0:27
+N64RenderContext	N64RenderContext	behaviour	80002DF0	80037640	800375A4	2	tu_318E0:4
+Node2	Unk_8003FA94	nickname		8003FA94		0	tu_3F820:1
+Node3	Unk_8003C700	nickname		8003C700		0	tu_3D300:1
+Numbat	Unk_80000FA0	nickname	80000FA0	800115C8	80011574	0	tu_11B40:2
+ObjA	Unk_800E84B4	nickname		800E84B4	800E8464	0	tu_B00E0:2
+ObjA8	Unk_800CE964	nickname		800CE964	800CE8B4	0	tu_967F0:2
+ObjB	Unk_800E69AC	nickname		800E69AC	800E6980	0	tu_AC440:2
+ObjC	Unk_800CB930	nickname		800CB930	800CB904	0	tu_93B60:2
+ObjD	Unk_800DA834	nickname		800DA834	800DA808	0	tu_A2470:2
+ObjE	Unk_800E3F40	nickname		800E3F40	800E3F14	0	tu_A80B0:2
+OtherBird	Unk_800400C0	nickname				5	tu_40CC0:5
+Otter	Unk_800051A0	nickname	800051A0	80049D54	80049D0C	15	tu_4A000:17
+Particle	Particle	behaviour		801256E0		1	tu_ED9F0:2
+Penguin	Unk_80005020	nickname	80005020	800490F4	80049134	6	tu_49A80:8
+Pigeon	Unk_80004668	nickname	80004668	80043140	800430F0	0	tu_43650:2
+Quokka	Unk_80003AD8	nickname	80003AD8	8003C6A0	8003C658	0	tu_3C030:2
+RomFile	RomFile	behaviour	80004F90	80048E48	80048E00	9	tu_49630:11
+Rosella	Unk_80001A10	nickname	80001A10		80021904	0	tu_21F80:1
+SaveGameFile	SaveGameFile	behaviour	80004920		8004593C	3	tu_463C0:4
+Sentry	Unk_800048D0	nickname	800048D0	80045720	800456F0	15	tu_462D0:17
+StructTT	Unk_80000680	nickname	80000680	8000827C	80008230	4	tu_8E30:6
+StructTTBase	Unk_800009F0	nickname				12	tu_D260:12
+StructUU	Unk_8003E8EC	nickname		8003E8EC		0	tu_3EE50:1
+StructVV	Unk_80003EC0	nickname	80003EC0	8003E1C0	8003E178	13	tu_3E8E0:15
+StructWW	Unk_80009458	nickname		80009458		2	tu_9E10:3
+StructWWBase	Unk_80003E38	nickname	80003E38	8003DC68	8003DC20	13	tu_3DE40:13 tu_3D370:2
+StructWWParent	Unk_80003BF8	nickname	80003BF8	8003C910	8003C8C0	0	tu_3D370:2
+StructYY	Unk_80000B78	nickname	80000B78	8000D0B0	8000D040	12	tu_D730:14
+StructYYInner	Unk_80003278	nickname	80003278			0	
+StructYYInnerBase	Unk_80000BF8	nickname	80000BF8		8000D120	0	tu_D730:1
+StructYYSubA8	Unk_800025D0	nickname	800025D0	80029C58	80029BF8	9	tu_2A500:11
+StructYYSubA8Inner1	Unk_80002918	nickname	80002918	8002C10C	8002C0C4	6	tu_2C9A0:8
+Sugarglider	Unk_800050E8	nickname	800050E8		800493E0	0	tu_49D50:1
+Tenrec	Unk_8003B3F4	nickname		8003B3F4	8003B3AC	3	tu_3BEB0:5
+Wallaby	Unk_80003840	nickname	80003840	8003AAB8	8003AAF8	11	tu_3B130:13
+Wedgetail	Unk_800023D0	nickname	800023D0	80028EC4	80028E7C	0	tu_29290:2
+Wombat	Unk_80003460	nickname	80003460	800399C4	80039A04	0	tu_3A0B0:2

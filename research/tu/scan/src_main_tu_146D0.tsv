@@ -6,11 +6,11 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80014E40	func_80014E40	12	1	1	align	-	0	0		ro-no
 80014E4C	func_80014E4C	12	0	0	align	-	0	0		no
 80014E58	func_80014E58	8	0	0	align	-	1	0		no
-80014E60	func_80014E60	68	1	1	shared D_800010C8	-	0	0		ro-no
-80014EA4	func_80014EA4	44	0	0	shared D_800010C8	-	0	0		no
-80014ED0	func_80014ED0	188	1	1	shared D_800010C8	-	0	0		ro-no
-80014F8C	func_80014F8C	48	0	0	shared D_800010C8	-	1	0		no
-80014FBC	func_80014FBC	124	0	0	shared D_800010C8	-	5	0		no
+80014E60	func_80014E60	68	1	1	shared _vt.13GolCameraBase	-	0	0		ro-no
+80014EA4	func_80014EA4	44	0	0	shared _vt.13GolCameraBase	-	0	0		no
+80014ED0	func_80014ED0	188	1	1	shared _vt.13GolCameraBase	-	0	0		ro-no
+80014F8C	_._13GolCameraBase	48	0	0	shared _vt.13GolCameraBase	-	1	0		no
+80014FBC	__13GolCameraBase	124	0	0	shared _vt.13GolCameraBase	-	5	0		no
 80015038	func_80015038	12	0	0	-	-	0	0		no
 80015044	func_80015044	12	0	0	-	-	0	0		no
 80015050	func_80015050	12	1	1	-	-	0	0		open

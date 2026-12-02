@@ -1,9 +1,9 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8003AB20	func_8003AB20	588					3	0		start
-8003AD6C	func_8003AD6C	64	0	0	shared D_800038F0	-	1	0		no
-8003ADAC	func_8003ADAC	48	0	0	shared D_800038F0	-	1	0		no
-8003ADDC	func_8003ADDC	48	0	0	shared D_800038F0	-	1	0		no
-8003AE0C	func_8003AE0C	88	0	0	shared D_800038F0	-	1	0		no
-8003AE64	func_8003AE64	220	0	0	shared D_800038F0	-	2	0		no
-8003AF40	func_8003AF40	68	1	1	shared D_800038F0	-	1	0		ro-no
-8003AF84	func_8003AF84		0	0	shared D_800038F0	-	1	0		no
+8003AD6C	func_8003AD6C	64	0	0	shared _vt.12Unk_800038F0	-	1	0		no
+8003ADAC	func_8003ADAC	48	0	0	shared _vt.12Unk_800038F0	-	1	0		no
+8003ADDC	func_8003ADDC	48	0	0	shared _vt.12Unk_800038F0	-	1	0		no
+8003AE0C	func_8003AE0C	88	0	0	shared _vt.12Unk_800038F0	-	1	0		no
+8003AE64	func_8003AE64	220	0	0	shared _vt.12Unk_800038F0	-	2	0		no
+8003AF40	__12Unk_800038F0	68	1	1	shared _vt.12Unk_800038F0	-	1	0		ro-no
+8003AF84	_._12Unk_800038F0		0	0	shared _vt.12Unk_800038F0	-	1	0		no

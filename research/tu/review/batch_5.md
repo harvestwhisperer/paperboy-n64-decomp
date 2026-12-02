@@ -279,7 +279,7 @@ rejected, they are the same class (the fields 0x20-0x28 are used on both sides).
 
 ## src/seg2/tu_E4630
 Purpose: two E3380-derived classes without vtables. Each is a (dtor func_8011C250 / func_8011C2C0
-calling the base dtor func_8011AFA0, ctor func_8011C26C / func_8011C2DC calling func_8011AFC4) pair.
+calling the base dtor _._12Unk_8011AFC4, ctor func_8011C26C / func_8011C2DC calling __12Unk_8011AFC4) pair.
 They are created by the separate factories func_8011B9A8 and func_8011B8D8 in tu_E3450.
 - **Cut before func_8011C2C0: likely.** `open`; no .rodata/.data, so sections say nothing. Every
   other class of the family (E33D0, E4490, E4500, E4560, E4710) is exactly this pair in its own padded

@@ -7,7 +7,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 801253B8	func_801253B8	20	0	0	order	-	0	0		no
 801253CC	func_801253CC	104	0	0	order	-	0	0		no
 80125434	func_80125434	132	0	0	order	-	2	0		no
-801254B8	func_801254B8	108	0	0	shared D_800BD490	-	3	0		no
+801254B8	__12GolBillboard	108	0	0	shared _vt.12GolBillboard	-	3	0		no
 80125524	func_80125524	12	0	0	-	-	0	0		no
 80125530	func_80125530	8	1	1	-	-	0	0		open
 80125538	func_80125538	12	0	0	-	-	0	0		no

@@ -1,12 +1,12 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8002BAA0	func_8002BAA0	84					0	0		start
-8002BAF4	func_8002BAF4	92	0	0	-	-	0	0		no
-8002BB50	func_8002BB50	140	1	1	-	-	0	0		open
-8002BBDC	func_8002BBDC	56	0	0	-	-	0	0		no
+8002BAA0	disableClipping__12Unk_8002BD80	84					0	0		start
+8002BAF4	enableClipping__12Unk_8002BD80	92	0	0	-	-	0	0		no
+8002BB50	close__12Unk_8002BD80l	140	1	1	-	-	0	0		open
+8002BBDC	branch__12Unk_8002BD80P12Unk_8002BD80	56	0	0	-	-	0	0		no
 8002BC14	func_8002BC14	20	0	0	-	-	0	0		no
-8002BC28	func_8002BC28	68	0	0	-	-	0	0		no
-8002BC6C	func_8002BC6C	64	0	0	-	-	0	0		no
-8002BCAC	func_8002BCAC	132	0	0	-	-	1	1		no
+8002BC28	reserve__12Unk_8002BD80PP3GfxUl	68	0	0	-	-	0	0		no
+8002BC6C	clear__12Unk_8002BD80	64	0	0	-	-	0	0		no
+8002BCAC	open__12Unk_8002BD80lUl	132	0	0	-	-	1	1		no
 8002BD30	func_8002BD30	12	1	1	-	shared D_80072BB0	0	1		ro-no
-8002BD3C	func_8002BD3C	68	0	0	-	-	0	0		no
-8002BD80	func_8002BD80		1	1	-	-	0	0		open
+8002BD3C	_._12Unk_8002BD80	68	0	0	-	-	0	0		no
+8002BD80	__12Unk_8002BD80		1	1	-	-	0	0		open

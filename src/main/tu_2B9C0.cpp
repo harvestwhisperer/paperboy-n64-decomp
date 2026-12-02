@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_RODATA("src/main/tu_2B9C0", D_80002850);
+INCLUDE_RODATA("src/main/tu_2B9C0", _vt.12GolTransform);
 
 INCLUDE_ASM("src/main/tu_2B9C0", func_8002ADC0);
 
@@ -46,7 +46,7 @@ INCLUDE_ASM("src/main/tu_2B9C0", func_8002B964);
 
 INCLUDE_RODATA("src/main/tu_2B9C0", D_800028F8);
 
-INCLUDE_ASM("src/main/tu_2B9C0", func_8002B9B0);
+INCLUDE_ASM("src/main/tu_2B9C0", __12GolTransform);
 
 INCLUDE_ASM("src/main/tu_2B9C0", func_8002BA6C);
 

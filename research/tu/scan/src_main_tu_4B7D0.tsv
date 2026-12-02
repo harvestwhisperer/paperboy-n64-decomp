@@ -1,13 +1,13 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8004ABD0	func_8004ABD0	416					1	0		start
-8004AD70	func_8004AD70	296	1	1	shared D_80005410	-	0	0		ro-no
-8004AE98	func_8004AE98	52	0	0	shared D_80005410	-	0	0		no
-8004AECC	func_8004AECC	28	0	0	shared D_80005410	-	0	0		no
-8004AEE8	func_8004AEE8	116	0	0	shared D_80005410	-	0	0		no
-8004AF5C	func_8004AF5C	136	0	0	shared D_80005410	-	0	0		no
-8004AFE4	func_8004AFE4	240	0	0	shared D_80005410	-	0	0		no
-8004B0D4	func_8004B0D4	44	0	0	shared D_80005410	-	0	0		no
-8004B100	func_8004B100	236	1	1	shared D_80005410	-	1	0		ro-no
-8004B1EC	func_8004B1EC	124	0	0	-	-	0	0		no
-8004B268	func_8004B268	144	0	0	-	-	0	0		no
-8004B2F8	func_8004B2F8		0	0	-	-	0	0		no
+8004ABD0	alloc__8HeapPoollUl	416					1	0		start
+8004AD70	free__8HeapPooll	296	1	1	shared D_80005410	-	0	0		ro-no
+8004AE98	maxFreeSize__8HeapPool	52	0	0	shared D_80005410	-	0	0		no
+8004AECC	bumpId__8HeapPooll	28	0	0	shared D_80005410	-	0	0		no
+8004AEE8	mergeIds__8HeapPoolll	116	0	0	shared D_80005410	-	0	0		no
+8004AF5C	freePtr__8HeapPoolPv	136	0	0	shared D_80005410	-	0	0		no
+8004AFE4	allocFrom__8HeapPoollUl	240	0	0	shared D_80005410	-	0	0		no
+8004B0D4	initHeap__8HeapPooll	44	0	0	shared D_80005410	-	0	0		no
+8004B100	bind__8HeapPoolUlPUcUl	236	1	1	shared D_80005410	-	1	0		ro-no
+8004B1EC	reset__8HeapPool	124	0	0	-	-	0	0		no
+8004B268	init__8HeapPoolPUcUlUl	144	0	0	-	-	0	0		no
+8004B2F8	__8HeapPool		0	0	-	-	0	0		no

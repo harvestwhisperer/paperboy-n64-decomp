@@ -1,25 +1,25 @@
 # src/main/tu_29B80  us rom 29B80-29ED0  vram 80028F80-800292D0  20 functions
 # rodata: 2 labels 80002430-800024C0
-# table D_80002438 (tu_29B80, 16 ptrs): func_800292B4 func_80028F80  + elsewhere tu_109C0:2 tu_16970:12
-# table D_800037A8 (tu_3AF40, 16 ptrs): func_80028F80  + elsewhere tu_16970:11 tu_3AF40:4
+# table _vt.10GolTexture (tu_29B80, 16 ptrs): _._10GolTexture func_80028F80  + elsewhere tu_109C0:2 tu_16970:12
+# table _vt.12Unk_800037A8 (tu_3AF40, 16 ptrs): func_80028F80  + elsewhere tu_16970:11 tu_3AF40:4
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_80028F80 | 80028F80 | 0x1D8 | - | - | tbl:D_80002438 tbl:D_800037A8 tu_27B10:1 | - | - | 1 | - | - | -
-no | func_80029158 | 80029158 | 0x3C | - | - | tu_18120:1 tu_2D1C0:1 tu_2DC10:1 tu_3A620:1 | - | tu_16970 | 1 | - | - | -
+START | func_80028F80 | 80028F80 | 0x1D8 | - | - | tbl:_vt.10GolTexture tbl:_vt.12Unk_800037A8 tu_27B10:1 | - | - | 1 | - | - | -
+no | __10GolTexture | 80029158 | 0x3C | - | - | tu_18120:1 tu_2D1C0:1 tu_2DC10:1 tu_3A620:1 | - | tu_16970 | 1 | - | - | -
 no | func_80029194 | 80029194 | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | func_8002919C | 8002919C | 0xC | - | - | - | - | - | 0 | - | - | -
 no | func_800291A8 | 800291A8 | 0x8 | - | - | - | - | - | 0 | - | - | -
-ro-no ro:shared D_80002438 da:- | func_800291B0 | 800291B0 | 0x28 | - | - | - | - | - | 0 | - | - | -
+ro-no ro:shared _vt.10GolTexture da:- | func_800291B0 | 800291B0 | 0x28 | - | - | - | - | - | 0 | - | - | -
 no | func_800291D8 | 800291D8 | 0x28 | - | - | - | - | - | 0 | - | - | -
-ro-no ro:shared D_80002438 da:- | func_80029200 | 80029200 | 0x18 | - | - | - | - | - | 0 | - | - | -
+ro-no ro:shared _vt.10GolTexture da:- | func_80029200 | 80029200 | 0x18 | - | - | - | - | - | 0 | - | - | -
 no | func_80029218 | 80029218 | 0x24 | - | - | - | - | - | 0 | - | - | -
 no | func_8002923C | 8002923C | 0xC | - | - | - | - | - | 0 | - | - | -
 no | func_80029248 | 80029248 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | func_80029254 | 80029254 | 0xC | - | - | - | - | - | 0 | - | - | -
-ro-no ro:shared D_80002438 da:- | func_80029260 | 80029260 | 0xC | - | - | - | - | - | 0 | - | - | -
+ro-no ro:shared _vt.10GolTexture da:- | func_80029260 | 80029260 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | func_8002926C | 8002926C | 0xC | - | - | - | - | - | 0 | - | - | -
 no | func_80029278 | 80029278 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | func_80029284 | 80029284 | 0xC | - | - | - | - | - | 0 | - | - | -
-ro-no ro:shared D_80002438 da:- | func_80029290 | 80029290 | 0xC | - | - | - | - | - | 0 | - | - | -
+ro-no ro:shared _vt.10GolTexture da:- | func_80029290 | 80029290 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | func_8002929C | 8002929C | 0xC | - | - | - | - | - | 0 | - | - | -
 no | func_800292A8 | 800292A8 | 0xC | - | - | - | - | - | 0 | - | - | -
-no | func_800292B4 | 800292B4 | 0x1C | - | - | tbl:D_80002438 | - | tu_16970 | 0 | - | - | 1: tu_2A4A0
+no | _._10GolTexture | 800292B4 | 0x1C | - | - | tbl:_vt.10GolTexture | - | tu_16970 | 0 | - | - | 1: tu_2A4A0

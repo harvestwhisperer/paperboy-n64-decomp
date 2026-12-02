@@ -52,9 +52,9 @@ INCLUDE_ASM("src/main/tu_11570", func_80010B60);
 
 INCLUDE_ASM("src/main/tu_11570", func_80010BC0);
 
-INCLUDE_RODATA("src/main/tu_11570", D_80000DA0);
+INCLUDE_RODATA("src/main/tu_11570", _vt.18GolCommonDrawState);
 
-INCLUDE_ASM("src/main/tu_11570", func_80010C14);
+INCLUDE_ASM("src/main/tu_11570", __18GolCommonDrawState);
 
 INCLUDE_ASM("src/main/tu_11570", func_80010C50);
 
@@ -64,4 +64,4 @@ INCLUDE_ASM("src/main/tu_11570", func_80010C64);
 
 INCLUDE_ASM("src/main/tu_11570", func_80010C6C);
 
-INCLUDE_ASM("src/main/tu_11570", func_80010C74);
+INCLUDE_ASM("src/main/tu_11570", _._18GolCommonDrawState);

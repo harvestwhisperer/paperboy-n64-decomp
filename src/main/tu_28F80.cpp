@@ -10,11 +10,11 @@ INCLUDE_ASM("src/main/tu_28F80", func_800284E4);
 
 INCLUDE_ASM("src/main/tu_28F80", func_8002851C);
 
-INCLUDE_RODATA("src/main/tu_28F80", D_800022C8);
+INCLUDE_RODATA("src/main/tu_28F80", _vt.18GdbModelIndexArray);
 
-INCLUDE_ASM("src/main/tu_28F80", func_800285BC);
+INCLUDE_ASM("src/main/tu_28F80", _._18GdbModelIndexArray);
 
-INCLUDE_ASM("src/main/tu_28F80", func_80028604);
+INCLUDE_ASM("src/main/tu_28F80", __18GdbModelIndexArray);
 
 INCLUDE_ASM("src/main/tu_28F80", func_8002863C);
 

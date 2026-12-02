@@ -34,7 +34,7 @@ INCLUDE_ASM("src/main/tu_3EE50", func_8003E830);
 
 INCLUDE_ASM("src/main/tu_3EE50", func_8003E8A4);
 
-INCLUDE_ASM("src/main/tu_3EE50", func_8003E8EC);
+INCLUDE_ASM("src/main/tu_3EE50", __12Unk_8003E8EC);
 
 INCLUDE_ASM("src/main/tu_3EE50", func_8003E924);
 

@@ -32,7 +32,7 @@ sys.path.insert(0, str(ROOT / "tools/atlas"))
 import atlas  # noqa: E402
 
 LINE = re.compile(r"/\* ([0-9A-F]+) ([0-9A-F]{8})")
-DLABEL = re.compile(r"^dlabel (\w+)")
+DLABEL = re.compile(r"^dlabel ([\w.$]+)")
 ROMS = {"us": "baserom.z64", "pal": "baserom.pal.z64"}
 # labels whose differing words are real version differences (docs/version_diffs.md), not junk
 VERSION_DATA = {

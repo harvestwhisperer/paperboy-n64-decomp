@@ -1,10 +1,10 @@
 # src/seg2/tu_EDB10  us rom EDB10-EDC30  vram 80125730-80125850  7 functions
 # rodata: 1 labels 800BD560-800BD7A0
-# table D_80003560 (tu_3A950, 70 ptrs): func_80125738 func_80125730  + elsewhere tu_25B30:32 tu_3A950:36
+# table _vt.12Unk_80003560 (tu_3A950, 70 ptrs): func_80125738 func_80125730  + elsewhere tu_25B30:32 tu_3A950:36
 # table D_800BD560 (tu_EDB10, 70 ptrs): func_80125834 func_80125738 func_80125744 func_80125730 func_8012577C  + elsewhere tu_109C0:32 tu_25B30:33
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_80125730 | 80125730 | 0x8 | - | - | tbl:D_80003560 tbl:D_800BD560 | - | - | 0 | - | - | -
-no | func_80125738 | 80125738 | 0xC | - | - | tbl:D_80003560 tbl:D_800BD560 | - | - | 0 | - | - | -
+START | func_80125730 | 80125730 | 0x8 | - | - | tbl:_vt.12Unk_80003560 tbl:D_800BD560 | - | - | 0 | - | - | -
+no | func_80125738 | 80125738 | 0xC | - | - | tbl:_vt.12Unk_80003560 tbl:D_800BD560 | - | - | 0 | - | - | -
 no | func_80125744 | 80125744 | 0x38 | - | - | tbl:D_800BD560 tu_3A950:1 | - | tu_11570 | 0 | - | - | -
 no | func_8012577C | 8012577C | 0x74 | - | - | tbl:D_800BD560 tu_3A950:1 | - | tu_11570 | 0 | - | - | -
 ro-no ro:shared D_800BD560 da:- | func_801257F0 | 801257F0 | 0x3C | - | - | tu_3A950:1 | - | tu_25B30 | 1 | - | - | -

@@ -12,8 +12,8 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8002A9F0	func_8002A9F0	264	1	1	shared D_800027D8	-	1	0		ro-no
 8002AAF8	func_8002AAF8	136	0	0	shared D_800027D8	-	0	0		no
 8002AB80	func_8002AB80	128	1	1	shared D_800027D8	-	0	0		ro-no
-8002AC00	func_8002AC00	96	1	1	shared D_800027D8	-	1	0		ro-no
-8002AC60	func_8002AC60	136	1	1	shared D_800027D8	-	1	0		ro-no
+8002AC00	_._9N64Camera	96	1	1	shared D_800027D8	-	1	0		ro-no
+8002AC60	__9N64Camera	136	1	1	shared D_800027D8	-	1	0		ro-no
 8002ACE8	func_8002ACE8	8	0	0	align	-	0	0		no
 8002ACF0	func_8002ACF0	12	1	1	align	-	0	0		ro-no
 8002ACFC	func_8002ACFC	176	0	0	align	-	1	0		no

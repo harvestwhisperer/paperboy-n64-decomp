@@ -1,8 +1,8 @@
 #include "common.h"
 
-INCLUDE_RODATA("src/main/tu_3D370", D_80003BA0);
+INCLUDE_RODATA("src/main/tu_3D370", _vt.12Unk_80003BA0);
 
-INCLUDE_RODATA("src/main/tu_3D370", D_80003BF8);
+INCLUDE_RODATA("src/main/tu_3D370", _vt.12Unk_80003BF8);
 
 INCLUDE_ASM("src/main/tu_3D370", func_8003C770);
 
@@ -14,13 +14,13 @@ INCLUDE_ASM("src/main/tu_3D370", func_8003C870);
 
 INCLUDE_ASM("src/main/tu_3D370", func_8003C8A4);
 
-INCLUDE_ASM("src/main/tu_3D370", func_8003C8C0);
+INCLUDE_ASM("src/main/tu_3D370", _._12Unk_80003BF8);
 
 INCLUDE_RODATA("src/main/tu_3D370", D_80003C74);
 
-INCLUDE_ASM("src/main/tu_3D370", func_8003C910);
+INCLUDE_ASM("src/main/tu_3D370", __12Unk_80003BF8);
 
-INCLUDE_ASM("src/main/tu_3D370", func_8003C940);
+INCLUDE_ASM("src/main/tu_3D370", _._12Unk_80003BA0);
 
 INCLUDE_ASM("src/main/tu_3D370", func_8003C970);
 

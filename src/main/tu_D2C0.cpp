@@ -10,13 +10,13 @@ INCLUDE_ASM("src/main/tu_D2C0", func_8000C780);
 
 INCLUDE_ASM("src/main/tu_D2C0", func_8000C7AC);
 
-INCLUDE_RODATA("src/main/tu_D2C0", D_80000A60);
+INCLUDE_RODATA("src/main/tu_D2C0", _vt.6GolApp);
 
-INCLUDE_ASM("src/main/tu_D2C0", func_8000C7D4);
+INCLUDE_ASM("src/main/tu_D2C0", _._6GolApp);
 
 INCLUDE_RODATA("src/main/tu_D2C0", D_80000AE0);
 
-INCLUDE_ASM("src/main/tu_D2C0", func_8000C8E0);
+INCLUDE_ASM("src/main/tu_D2C0", __6GolApp);
 
 INCLUDE_ASM("src/main/tu_D2C0", func_8000C9B8);
 

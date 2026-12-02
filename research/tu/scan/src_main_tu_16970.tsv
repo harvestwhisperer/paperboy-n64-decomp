@@ -11,8 +11,8 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80016494	func_80016494	76	0	0	align	-	0	0		no
 800164E0	func_800164E0	28	1	1	align	-	0	0		ro-no
 800164FC	func_800164FC	76	0	0	align	-	0	0		no
-80016548	func_80016548	48	0	0	align	-	1	0		no
-80016578	func_80016578	76	0	0	shared D_80001258	-	1	0		no
+80016548	_._10GolSurface	48	0	0	align	-	1	0		no
+80016578	__10GolSurface	76	0	0	shared _vt.10GolSurface	-	1	0		no
 800165C4	func_800165C4	28	0	0	-	-	0	0		no
 800165E0	func_800165E0	12	1	1	-	-	0	0		open
 800165EC	func_800165EC	12	0	0	-	-	0	0		no

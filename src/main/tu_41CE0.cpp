@@ -2,27 +2,27 @@
 
 INCLUDE_RODATA("src/main/tu_41CE0", D_80004490);
 
-INCLUDE_RODATA("src/main/tu_41CE0", D_80004498);
+INCLUDE_RODATA("src/main/tu_41CE0", _vt.11InputDevice);
 
 INCLUDE_ASM("src/main/tu_41CE0", func_800410E0);
 
 INCLUDE_ASM("src/main/tu_41CE0", func_80041270);
 
-INCLUDE_ASM("src/main/tu_41CE0", func_80041478);
+INCLUDE_ASM("src/main/tu_41CE0", pakCheck__11InputDevice);
 
-INCLUDE_ASM("src/main/tu_41CE0", func_800414A0);
+INCLUDE_ASM("src/main/tu_41CE0", disable__11InputDevice);
 
-INCLUDE_ASM("src/main/tu_41CE0", func_800414AC);
+INCLUDE_ASM("src/main/tu_41CE0", enable__11InputDevice);
 
-INCLUDE_ASM("src/main/tu_41CE0", func_800414B8);
+INCLUDE_ASM("src/main/tu_41CE0", isActive__11InputDevice);
 
-INCLUDE_ASM("src/main/tu_41CE0", func_800414C4);
+INCLUDE_ASM("src/main/tu_41CE0", poll__11InputDevice);
 
 INCLUDE_ASM("src/main/tu_41CE0", func_800414CC);
 
-INCLUDE_ASM("src/main/tu_41CE0", func_800414D4);
+INCLUDE_ASM("src/main/tu_41CE0", getAxisCount__11InputDevice);
 
-INCLUDE_ASM("src/main/tu_41CE0", func_800414DC);
+INCLUDE_ASM("src/main/tu_41CE0", getButtonCount__11InputDevice);
 
 INCLUDE_ASM("src/main/tu_41CE0", func_800414E4);
 
@@ -30,7 +30,7 @@ INCLUDE_ASM("src/main/tu_41CE0", func_80041564);
 
 INCLUDE_ASM("src/main/tu_41CE0", func_80041580);
 
-INCLUDE_ASM("src/main/tu_41CE0", func_800416DC);
+INCLUDE_ASM("src/main/tu_41CE0", onInput__11InputDevicelll);
 
 INCLUDE_ASM("src/main/tu_41CE0", func_800416F8);
 
@@ -52,13 +52,13 @@ INCLUDE_ASM("src/main/tu_41CE0", func_800418F8);
 
 INCLUDE_ASM("src/main/tu_41CE0", func_80041988);
 
-INCLUDE_ASM("src/main/tu_41CE0", func_80041A74);
+INCLUDE_ASM("src/main/tu_41CE0", disconnect__11InputDevice);
 
-INCLUDE_ASM("src/main/tu_41CE0", func_80041ABC);
+INCLUDE_ASM("src/main/tu_41CE0", init__11InputDevice);
 
-INCLUDE_ASM("src/main/tu_41CE0", func_80041B48);
+INCLUDE_ASM("src/main/tu_41CE0", _._11InputDevice);
 
-INCLUDE_ASM("src/main/tu_41CE0", func_80041B98);
+INCLUDE_ASM("src/main/tu_41CE0", __11InputDevice);
 
 INCLUDE_ASM("src/main/tu_41CE0", func_80041C00);
 

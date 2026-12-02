@@ -6,7 +6,7 @@ INCLUDE_ASM("src/main/tu_21010", func_80020410);
 
 INCLUDE_ASM("src/main/tu_21010", func_80020548);
 
-INCLUDE_RODATA("src/main/tu_21010", D_80001910);
+INCLUDE_RODATA("src/main/tu_21010", _vt.12Unk_80001910);
 
 INCLUDE_ASM("src/main/tu_21010", func_80020860);
 
@@ -24,8 +24,8 @@ INCLUDE_ASM("src/main/tu_21010", func_80020DB0);
 
 INCLUDE_ASM("src/main/tu_21010", func_80020E40);
 
-INCLUDE_ASM("src/main/tu_21010", func_80020EB4);
+INCLUDE_ASM("src/main/tu_21010", _._21CmbModelPartTrackData);
 
-INCLUDE_ASM("src/main/tu_21010", func_80020EF8);
+INCLUDE_ASM("src/main/tu_21010", __21CmbModelPartTrackData);
 
-INCLUDE_ASM("src/main/tu_21010", func_80020F18);
+INCLUDE_ASM("src/main/tu_21010", _._12Unk_80001910);

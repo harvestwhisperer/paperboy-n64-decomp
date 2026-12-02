@@ -17,7 +17,7 @@ no | func_8003E73C | 8003E73C | 0x4C | - | - | tbl:D_80004028 | - | player | 0 |
 no | func_8003E788 | 8003E788 | 0xA8 | - | - | tbl:D_80004028 | - | player | 0 | - | - | -
 ro-no ro:shared D_80003FA0 da:- | func_8003E830 | 8003E830 | 0x74 | - | func_8003E8A4 | tu_3E8E0:1 | - | _op_vdel player | 0 | - | - | -
 no | func_8003E8A4 | 8003E8A4 | 0x48 | - | - | tbl:D_80004028 | func_8003E830 | tu_3D370 | 1 | - | - | -
-no | func_8003E8EC | 8003E8EC | 0x38 | - | - | tu_3E8E0:1 | - | - | 1 | - | - | -
+no | __12Unk_8003E8EC | 8003E8EC | 0x38 | - | - | tu_3E8E0:1 | - | - | 1 | - | - | -
 no | func_8003E924 | 8003E924 | 0x1C | - | - | tbl:D_80003FA0 | - | tu_49630 | 0 | - | - | 7: tu_1BE30 tu_3DE40 tu_3E8E0 tu_3F820 tu_465A0 tu_8EB0
 open ro:- da:- | func_8003E940 | 8003E940 | 0xC | - | - | - | - | - | 0 | - | - | 17: player tu_10FA40 tu_16970 tu_17440 tu_21B40 tu_27750
 no | func_8003E94C | 8003E94C | 0xC | - | - | - | - | - | 0 | - | - | -

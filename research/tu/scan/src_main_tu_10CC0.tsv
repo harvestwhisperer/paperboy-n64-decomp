@@ -15,8 +15,8 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80010680	func_80010680	60	1	1	-	-	0	0		open
 800106BC	func_800106BC	160	0	0	-	-	0	0		no
 8001075C	func_8001075C	28	0	0	-	-	0	0		no
-80010778	func_80010778	52	0	0	-	-	0	0		no
-800107AC	func_800107AC	24	0	0	-	-	0	0		no
+80010778	_._9GolString	52	0	0	-	-	0	0		no
+800107AC	__9GolString	24	0	0	-	-	0	0		no
 800107C4	func_800107C4	36	0	0	-	-	0	0		no
 800107E8	func_800107E8	44	0	0	-	-	0	0		no
 80010814	func_80010814	264	0	0	-	-	0	0		no

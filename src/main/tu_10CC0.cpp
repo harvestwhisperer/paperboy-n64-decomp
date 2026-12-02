@@ -32,9 +32,9 @@ INCLUDE_ASM("src/main/tu_10CC0", func_800106BC);
 
 INCLUDE_ASM("src/main/tu_10CC0", func_8001075C);
 
-INCLUDE_ASM("src/main/tu_10CC0", func_80010778);
+INCLUDE_ASM("src/main/tu_10CC0", _._9GolString);
 
-INCLUDE_ASM("src/main/tu_10CC0", func_800107AC);
+INCLUDE_ASM("src/main/tu_10CC0", __9GolString);
 
 INCLUDE_ASM("src/main/tu_10CC0", func_800107C4);
 

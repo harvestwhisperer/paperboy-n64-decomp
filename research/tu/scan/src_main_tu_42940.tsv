@@ -2,12 +2,12 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80041D40	func_80041D40	220					0	0		start
 80041E1C	func_80041E1C	288	0	0	-	-	0	0		no
 80041F3C	func_80041F3C	92	0	0	-	-	1	0		no
-80041F98	func_80041F98	60	0	0	shared D_800045E0	-	1	0		no
-80041FD4	func_80041FD4	48	0	0	shared D_800045E0	-	0	0		no
-80042004	func_80042004	52	0	0	shared D_800045E0	-	0	0		no
-80042038	func_80042038	112	0	0	shared D_800045E0	-	1	0		no
-800420A8	func_800420A8	48	0	0	shared D_800045E0	-	1	0		no
-800420D8	func_800420D8	52	0	0	shared D_800045E0	-	1	0		no
+80041F98	func_80041F98	60	0	0	shared _vt.12InputManager	-	1	0		no
+80041FD4	func_80041FD4	48	0	0	shared _vt.12InputManager	-	0	0		no
+80042004	func_80042004	52	0	0	shared _vt.12InputManager	-	0	0		no
+80042038	init__12InputManager	112	0	0	shared _vt.12InputManager	-	1	0		no
+800420A8	_._12InputManager	48	0	0	shared _vt.12InputManager	-	1	0		no
+800420D8	__12InputManager	52	0	0	shared _vt.12InputManager	-	1	0		no
 8004210C	func_8004210C	16	0	0	-	-	0	0		no
 8004211C	func_8004211C	20	0	0	-	-	0	0		no
 80042130	func_80042130	12	1	1	-	-	0	0		open

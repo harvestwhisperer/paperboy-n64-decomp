@@ -28,9 +28,9 @@ INCLUDE_ASM("src/main/tu_2A930", func_8002AAF8);
 
 INCLUDE_ASM("src/main/tu_2A930", func_8002AB80);
 
-INCLUDE_ASM("src/main/tu_2A930", func_8002AC00);
+INCLUDE_ASM("src/main/tu_2A930", _._9N64Camera);
 
-INCLUDE_ASM("src/main/tu_2A930", func_8002AC60);
+INCLUDE_ASM("src/main/tu_2A930", __9N64Camera);
 
 INCLUDE_ASM("src/main/tu_2A930", func_8002ACE8);
 

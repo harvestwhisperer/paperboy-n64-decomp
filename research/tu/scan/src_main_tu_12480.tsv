@@ -5,6 +5,6 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80012CE8	func_80012CE8	676	0	0	shared D_80000FE8	-	2	0		no
 80012F8C	func_80012F8C	2480	0	0	shared D_80000FE8	-	2	0		no
 8001393C	func_8001393C	292	0	0	shared D_80000FE8	-	2	1		no
-80013A60	func_80013A60	16	1	1	shared D_80001068	shared D_8006F610	1	1		ro-no
-80013A70	func_80013A70	64	1	1	shared D_80001068	-	1	0		ro-no
-80013AB0	func_80013AB0		1	1	shared D_80001068	-	1	0		ro-no
+80013A60	func_80013A60	16	1	1	shared _vt.10GolBmpFile	shared D_8006F610	1	1		ro-no
+80013A70	__10GolBmpFile	64	1	1	shared _vt.10GolBmpFile	-	1	0		ro-no
+80013AB0	func_80013AB0		1	1	shared _vt.10GolBmpFile	-	1	0		ro-no

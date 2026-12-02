@@ -33,7 +33,7 @@ no | func_800E6830 | 800E6830 | 0x3C | - | - | tu_A2C70:1 tu_AEDE0:1 | func_800E
 no | func_800E686C | 800E686C | 0x58 | - | - | tu_8EB0:1 | - | - | 0 | - | - | -
 no | func_800E68C4 | 800E68C4 | 0xA0 | - | - | tu_8EB0:1 | - | tu_49D50 tu_4BF70 | 1 | -; shared 1 | - | -
 no | func_800E6964 | 800E6964 | 0x1C | - | - | - | - | libc | 0 | - | - | -
-no | func_800E6980 | 800E6980 | 0x2C | - | - | tu_8EB0:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
-no | func_800E69AC | 800E69AC | 0x10 | - | - | tu_8EB0:1 | - | - | 0 | -; shared 1 | - | -
+no | _._12Unk_800E69AC | 800E6980 | 0x2C | - | - | tu_8EB0:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
+no | __12Unk_800E69AC | 800E69AC | 0x10 | - | - | tu_8EB0:1 | - | - | 0 | -; shared 1 | - | -
 no | func_800E69BC | 800E69BC | 0x1C | - | - | tbl:D_800B7090 | - | tu_463C0 | 0 | - | - | 1: tu_49A80
 no | func_800E69D8 | 800E69D8 | 0x1C | - | - | tbl:D_800B7128 | - | tu_49D50 | 0 | - | - | -

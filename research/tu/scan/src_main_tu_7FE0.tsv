@@ -13,8 +13,8 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80007EC4	func_80007EC4	76	0	0	order	shared D_8006AAF8	0	0		no
 80007F10	func_80007F10	68	1	0	order	shared D_8006AAF8	0	0		no
 80007F54	func_80007F54	140	0	0	order	shared D_8006AAF8	1	1		no
-80007FE0	func_80007FE0	96	1	0	align	shared D_8006AAF8	1	0		no
-80008040	func_80008040	184	1	0	shared D_800005F8	shared D_8006AAF8	3	1		no
+80007FE0	_._11GameContext	96	1	0	align	shared D_8006AAF8	1	0		no
+80008040	__11GameContext	184	1	0	shared _vt.11GameContext	shared D_8006AAF8	3	1		no
 800080F8	func_800080F8	8	0	1	-	-	0	0		no
 80008100	func_80008100	44	1	0	-	-	0	0		no
 8000812C	func_8000812C	12	0	0	-	-	0	0		no

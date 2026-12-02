@@ -4,8 +4,8 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8000C74C	func_8000C74C	52	0	0	-	-	0	0		no
 8000C780	func_8000C780	44	1	1	-	-	0	0		open
 8000C7AC	func_8000C7AC	40	0	0	-	-	0	0		no
-8000C7D4	func_8000C7D4	268	0	0	-	-	1	0		no
-8000C8E0	func_8000C8E0	216	1	1	shared D_80000A60	-	2	0		ro-no
+8000C7D4	_._6GolApp	268	0	0	-	-	1	0		no
+8000C8E0	__6GolApp	216	1	1	shared _vt.6GolApp	-	2	0		ro-no
 8000C9B8	func_8000C9B8	64	0	0	shared D_80000AE0	-	0	0		no
 8000C9F8	func_8000C9F8	12	0	0	shared D_80000AE0	-	0	0		no
 8000CA04	func_8000CA04	32	0	0	shared D_80000AE0	-	0	0		no

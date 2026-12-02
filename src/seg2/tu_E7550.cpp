@@ -38,13 +38,13 @@ INCLUDE_ASM("src/seg2/tu_E7550", func_80120A04);
 
 INCLUDE_ASM("src/seg2/tu_E7550", func_80120AD0);
 
-INCLUDE_RODATA("src/seg2/tu_E7550", D_800BCD70);
+INCLUDE_RODATA("src/seg2/tu_E7550", _vt.17GolBoundingVolume);
 
 INCLUDE_RODATA("src/seg2/tu_E7550", D_800BCD90);
 
-INCLUDE_ASM("src/seg2/tu_E7550", func_80120AF8);
+INCLUDE_ASM("src/seg2/tu_E7550", _._17GolBoundingVolume);
 
-INCLUDE_ASM("src/seg2/tu_E7550", func_80120B54);
+INCLUDE_ASM("src/seg2/tu_E7550", __17GolBoundingVolume);
 
 INCLUDE_ASM("src/seg2/tu_E7550", func_80120B94);
 

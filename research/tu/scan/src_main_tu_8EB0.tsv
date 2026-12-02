@@ -1,5 +1,5 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800082B0	func_800082B0	396					2	0		start
+800082B0	__14GameSubContext	396					2	0		start
 8000843C	func_8000843C	380	0	0	ok	-	1	0		no
 800085B8	func_800085B8	372	0	0	align	-	2	0		no
 8000872C	func_8000872C	288	0	0	shared D_80000770	-	0	0		no
@@ -28,5 +28,5 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80008F50	func_80008F50	88	1	1	shared D_80000770	-	0	0		ro-no
 80008FA8	func_80008FA8	276	0	0	shared D_80000770	-	0	0		no
 800090BC	func_800090BC	260	0	0	shared D_80000770	-	1	0		no
-800091C0	func_800091C0	44	1	1	shared D_80000770	-	0	0		ro-no
+800091C0	_._14GameSubContext	44	1	1	shared D_80000770	-	0	0		ro-no
 800091EC	func_800091EC		0	0	shared D_80000770	-	1	0		no

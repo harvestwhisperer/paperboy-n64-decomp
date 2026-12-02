@@ -72,9 +72,9 @@ INCLUDE_ASM("src/seg2/tu_AC440", func_800E68C4);
 
 INCLUDE_ASM("src/seg2/tu_AC440", func_800E6964);
 
-INCLUDE_ASM("src/seg2/tu_AC440", func_800E6980);
+INCLUDE_ASM("src/seg2/tu_AC440", _._12Unk_800E69AC);
 
-INCLUDE_ASM("src/seg2/tu_AC440", func_800E69AC);
+INCLUDE_ASM("src/seg2/tu_AC440", __12Unk_800E69AC);
 
 INCLUDE_ASM("src/seg2/tu_AC440", func_800E69BC);
 

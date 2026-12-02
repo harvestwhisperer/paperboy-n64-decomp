@@ -16,8 +16,8 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80120954	func_80120954	176	0	0	shared D_800BCCB0	shared D_801295B0	1	1		no
 80120A04	func_80120A04	204	0	0	shared D_800BCCC0	-	1	0		no
 80120AD0	func_80120AD0	40	1	1	shared D_800BCCC0	-	0	0		ro-no
-80120AF8	func_80120AF8	92	0	0	shared D_800BCCC0	-	1	0		no
-80120B54	func_80120B54	64	0	0	shared D_800BCCC0	-	1	0		no
+80120AF8	_._17GolBoundingVolume	92	0	0	shared D_800BCCC0	-	1	0		no
+80120B54	__17GolBoundingVolume	64	0	0	shared D_800BCCC0	-	1	0		no
 80120B94	func_80120B94	28	0	0	shared D_800BCCC0	-	1	0		no
 80120BB0	func_80120BB0	12	1	1	-	-	0	0		open
 80120BBC	func_80120BBC	8	0	0	-	-	0	0		no

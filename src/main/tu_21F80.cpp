@@ -18,12 +18,12 @@ INCLUDE_ASM("src/main/tu_21F80", func_800216C0);
 
 INCLUDE_RODATA("src/main/tu_21F80", D_800019EC);
 
-INCLUDE_RODATA("src/main/tu_21F80", D_80001A10);
+INCLUDE_RODATA("src/main/tu_21F80", _vt.12Unk_80001A10);
 
 INCLUDE_ASM("src/main/tu_21F80", func_80021808);
 
-INCLUDE_ASM("src/main/tu_21F80", func_800218AC);
+INCLUDE_ASM("src/main/tu_21F80", _._21GolModelMaterialTable);
 
-INCLUDE_ASM("src/main/tu_21F80", func_800218F0);
+INCLUDE_ASM("src/main/tu_21F80", __21GolModelMaterialTable);
 
-INCLUDE_ASM("src/main/tu_21F80", func_80021904);
+INCLUDE_ASM("src/main/tu_21F80", _._12Unk_80001A10);

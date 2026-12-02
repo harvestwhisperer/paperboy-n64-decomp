@@ -2,37 +2,37 @@
 # rodata: 2 labels 80004D60-80004E10
 # data: 17 labels 800766A0-800768B0
 # bss: 9 labels 800AE7C0-800AE890
-# table D_80004DC0 (tu_477C0, 9 ptrs): func_80047E6C func_80047D34 func_80047398 func_80047378 func_80047B94 func_80046D30 func_80047A84 func_80047A78  + elsewhere tu_43DD0:1
+# table _vt.19N64ControllerSystem (tu_477C0, 9 ptrs): init__19N64ControllerSystem _._19N64ControllerSystem findByPort__19N64ControllerSysteml findOrDefault__19N64ControllerSysteml shutdown__19N64ControllerSystem restart__19N64ControllerSystem poll__19N64ControllerSysteml getChangeCount__19N64ControllerSystem  + elsewhere tu_43DD0:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | func_80046BC0 | 80046BC0 | 0x170 | - | - | tu_D730:1 | func_80046E40 | createmesgqueue createthread libc recvmesg sched sendmesg startthread tu_48AD0 | 1 | D_800766A0 D_800768A0 D_800AE7C0 D_800AE7E0 D_800AE820 D_800AE838 D_800AE880 | - | -
-ro-no ro:- da:shared D_800766A0 | func_80046D30 | 80046D30 | 0x110 | - | - | tbl:D_80004DC0 | - | libc recvmesg sendmesg tu_48AD0 | 0 | D_800766A0 D_800AE7C0 D_800AE820 | - | -
-ro-no ro:shared D_80004DC0 da:shared D_800766A0 | func_80046E40 | 80046E40 | 0x538 | - | func_80046BC0 func_80047C28 | - | - | contquery contreaddata controller createmesgqueue libc motor pfsallocatefile pfsdeletefile pfsfilestate pfsfreeblocks pfsinitpak pfsisplug pfsnumfiles pfsreadwritefile pfsrepairid pfssearchfile recvmesg sendmesg seteventmesg | 1 | D_800768A4 D_800AE7C0 D_800AE840 D_800AE858 D_800AE860 D_800AE878 | - | -
-no | func_80047378 | 80047378 | 0x20 | - | - | tbl:D_80004DC0 | - | - | 0 | - | - | 1: tu_477C0
-no | func_80047398 | 80047398 | 0x20 | - | - | tbl:D_80004DC0 | - | - | 0 | - | - | 1: tu_477C0
+ro-no ro:- da:shared D_800766A0 | restart__19N64ControllerSystem | 80046D30 | 0x110 | - | - | tbl:_vt.19N64ControllerSystem | - | libc recvmesg sendmesg tu_48AD0 | 0 | D_800766A0 D_800AE7C0 D_800AE820 | - | -
+ro-no ro:shared _vt.19N64ControllerSystem da:shared D_800766A0 | func_80046E40 | 80046E40 | 0x538 | - | func_80046BC0 func_80047C28 | - | - | contquery contreaddata controller createmesgqueue libc motor pfsallocatefile pfsdeletefile pfsfilestate pfsfreeblocks pfsinitpak pfsisplug pfsnumfiles pfsreadwritefile pfsrepairid pfssearchfile recvmesg sendmesg seteventmesg | 1 | D_800768A4 D_800AE7C0 D_800AE840 D_800AE858 D_800AE860 D_800AE878 | - | -
+no | findOrDefault__19N64ControllerSysteml | 80047378 | 0x20 | - | - | tbl:_vt.19N64ControllerSystem | - | - | 0 | - | - | 1: tu_477C0
+no | findByPort__19N64ControllerSysteml | 80047398 | 0x20 | - | - | tbl:_vt.19N64ControllerSystem | - | - | 0 | - | - | 1: tu_477C0
 no | func_800473B8 | 800473B8 | 0xC | - | - | - | - | - | 0 | D_800768A4 | - | -
-no | func_800473C4 | 800473C4 | 0x64 | - | - | tu_4A000:1 | - | recvmesg sendmesg | 0 | D_80076880 D_800AE7C0 D_800AE820 | - | -
-no | func_80047428 | 80047428 | 0x68 | - | - | tu_4A000:2 | - | recvmesg sendmesg | 0 | D_80076860 D_800AE7C0 D_800AE820 | - | -
-ro-no ro:shared D_80004DC0 da:shared D_800766A0 | func_80047490 | 80047490 | 0x68 | - | - | tu_4A000:1 | - | recvmesg sendmesg | 0 | D_80076840 D_800AE7C0 D_800AE820 | - | -
+no | pfsFreeBlocks__19N64ControllerSystemP5OSPfsPl | 800473C4 | 0x64 | - | - | tu_4A000:1 | - | recvmesg sendmesg | 0 | D_80076880 D_800AE7C0 D_800AE820 | - | -
+no | pfsFileState__19N64ControllerSystemP5OSPfslP10OSPfsState | 80047428 | 0x68 | - | - | tu_4A000:2 | - | recvmesg sendmesg | 0 | D_80076860 D_800AE7C0 D_800AE820 | - | -
+ro-no ro:shared _vt.19N64ControllerSystem da:shared D_800766A0 | pfsNumFiles__19N64ControllerSystemP5OSPfsPlT2 | 80047490 | 0x68 | - | - | tu_4A000:1 | - | recvmesg sendmesg | 0 | D_80076840 D_800AE7C0 D_800AE820 | - | -
 no | func_800474F8 | 800474F8 | 0x60 | - | - | tu_48AD0:1 | - | recvmesg sendmesg | 0 | D_80076820 D_800AE7C0 D_800AE820 | - | -
-no | func_80047558 | 80047558 | 0x60 | - | - | tu_48AD0:1 | - | recvmesg sendmesg | 0 | D_80076800 D_800AE7C0 D_800AE820 | - | -
-no | func_800475B8 | 800475B8 | 0x60 | - | - | tu_48AD0:1 | - | recvmesg sendmesg | 0 | D_800767E0 D_800AE7C0 D_800AE820 | - | -
-no | func_80047618 | 80047618 | 0x64 | - | func_800478DC | tu_48AD0:2 | - | recvmesg sendmesg | 0 | D_800767C0 D_800AE7C0 D_800AE820 | - | -
-no | func_8004767C | 8004767C | 0x60 | - | - | tu_4A000:1 | - | recvmesg sendmesg | 0 | D_800767A0 D_800AE7C0 D_800AE820 | - | -
-no | func_800476DC | 800476DC | 0x80 | - | - | tu_49A80:2 | - | recvmesg sendmesg | 0 | D_80076780 D_800AE7C0 D_800AE820 | - | -
-no | func_8004775C | 8004775C | 0x78 | - | - | tu_4A000:2 | - | recvmesg sendmesg | 0 | D_80076760 D_800AE7C0 D_800AE820 | - | -
-no | func_800477D4 | 800477D4 | 0x80 | - | - | tu_49A80:1 tu_4A000:1 | - | recvmesg sendmesg | 0 | D_80076740 D_800AE7C0 D_800AE820 | - | -
-no | func_80047854 | 80047854 | 0x88 | - | - | tu_49A80:1 | - | recvmesg sendmesg | 0 | D_80076720 D_800AE7C0 D_800AE820 | - | -
-no | func_800478DC | 800478DC | 0xB0 | - | - | tu_AC440:2 | func_80047618 | recvmesg sendmesg | 0 | D_80076700 D_800AE7C0 D_800AE820 | - | -
-no | func_8004798C | 8004798C | 0x64 | - | - | tu_4A000:1 | - | recvmesg sendmesg | 0 | D_80076700 D_800AE7C0 D_800AE820 | - | -
-ro-no ro:shared D_80004DC0 da:shared D_800766A0 | func_800479F0 | 800479F0 | 0x60 | - | - | tu_49D50:1 | - | recvmesg sendmesg | 0 | D_800766E0 D_800AE7C0 D_800AE820 | - | -
-ro-no ro:shared D_80004DC0 da:shared D_800766A0 | func_80047A50 | 80047A50 | 0x14 | - | - | tu_4A000:1 | - | - | 0 | - | - | -
-no | func_80047A64 | 80047A64 | 0x14 | - | - | tu_4A000:1 tu_AC440:4 | - | - | 0 | - | - | -
-no | func_80047A78 | 80047A78 | 0xC | - | - | tbl:D_80004DC0 | - | - | 0 | - | - | 2: tu_94AA0 tu_BFF50
-no | func_80047A84 | 80047A84 | 0x110 | - | - | tbl:D_80004DC0 tu_D730:1 | - | - | 0 | - | - | -
-no | func_80047B94 | 80047B94 | 0x94 | - | func_80047D34 | tbl:D_80004DC0 tu_D730:1 | - | stopthread | 0 | - | - | -
+no | motorStop__19N64ControllerSystemP5OSPfs | 80047558 | 0x60 | - | - | tu_48AD0:1 | - | recvmesg sendmesg | 0 | D_80076800 D_800AE7C0 D_800AE820 | - | -
+no | motorStart__19N64ControllerSystemP5OSPfs | 800475B8 | 0x60 | - | - | tu_48AD0:1 | - | recvmesg sendmesg | 0 | D_800767E0 D_800AE7C0 D_800AE820 | - | -
+no | motorInit__19N64ControllerSystemP5OSPfsl | 80047618 | 0x64 | - | tryInitAccessory__19N64ControllerSystemP5OSPfsl | tu_48AD0:2 | - | recvmesg sendmesg | 0 | D_800767C0 D_800AE7C0 D_800AE820 | - | -
+no | pfsRepairId__19N64ControllerSystemP5OSPfs | 8004767C | 0x60 | - | - | tu_4A000:1 | - | recvmesg sendmesg | 0 | D_800767A0 D_800AE7C0 D_800AE820 | - | -
+no | pfsReadWriteFile__19N64ControllerSystemP5OSPfslUcllPUc | 800476DC | 0x80 | - | - | tu_49A80:2 | - | recvmesg sendmesg | 0 | D_80076780 D_800AE7C0 D_800AE820 | - | -
+no | pfsDeleteFile__19N64ControllerSystemP5OSPfsUsUlPUcT4 | 8004775C | 0x78 | - | - | tu_4A000:2 | - | recvmesg sendmesg | 0 | D_80076760 D_800AE7C0 D_800AE820 | - | -
+no | pfsFindFile__19N64ControllerSystemP5OSPfsUsUlPUcT4Pl | 800477D4 | 0x80 | - | - | tu_49A80:1 tu_4A000:1 | - | recvmesg sendmesg | 0 | D_80076740 D_800AE7C0 D_800AE820 | - | -
+no | pfsAllocateFile__19N64ControllerSystemP5OSPfsUsUlPUcT4lPl | 80047854 | 0x88 | - | - | tu_49A80:1 | - | recvmesg sendmesg | 0 | D_80076720 D_800AE7C0 D_800AE820 | - | -
+no | tryInitAccessory__19N64ControllerSystemP5OSPfsl | 800478DC | 0xB0 | - | - | tu_AC440:2 | motorInit__19N64ControllerSystemP5OSPfsl | recvmesg sendmesg | 0 | D_80076700 D_800AE7C0 D_800AE820 | - | -
+no | pfsInitPak__19N64ControllerSystemP5OSPfsl | 8004798C | 0x64 | - | - | tu_4A000:1 | - | recvmesg sendmesg | 0 | D_80076700 D_800AE7C0 D_800AE820 | - | -
+ro-no ro:shared _vt.19N64ControllerSystem da:shared D_800766A0 | pfsIsPlug__19N64ControllerSystemPUc | 800479F0 | 0x60 | - | - | tu_49D50:1 | - | recvmesg sendmesg | 0 | D_800766E0 D_800AE7C0 D_800AE820 | - | -
+ro-no ro:shared _vt.19N64ControllerSystem da:shared D_800766A0 | isAbsolute__19N64ControllerSysteml | 80047A50 | 0x14 | - | - | tu_4A000:1 | - | - | 0 | - | - | -
+no | isJoyport__19N64ControllerSysteml | 80047A64 | 0x14 | - | - | tu_4A000:1 tu_AC440:4 | - | - | 0 | - | - | -
+no | getChangeCount__19N64ControllerSystem | 80047A78 | 0xC | - | - | tbl:_vt.19N64ControllerSystem | - | - | 0 | - | - | 2: tu_94AA0 tu_BFF50
+no | poll__19N64ControllerSysteml | 80047A84 | 0x110 | - | - | tbl:_vt.19N64ControllerSystem tu_D730:1 | - | - | 0 | - | - | -
+no | shutdown__19N64ControllerSystem | 80047B94 | 0x94 | - | _._19N64ControllerSystem | tbl:_vt.19N64ControllerSystem tu_D730:1 | - | stopthread | 0 | - | - | -
 no | func_80047C28 | 80047C28 | 0xCC | - | - | - | func_80046E40 | createmesgqueue createthread libc sched startthread | 1 | D_800768A0 D_800AE7C0 D_800AE7E0 D_800AE820 D_800AE838 D_800AE880 | - | -
 no | func_80047CF4 | 80047CF4 | 0x40 | - | - | - | - | recvmesg sendmesg | 0 | D_800766A0 D_800AE7C0 D_800AE820 | - | -
-no | func_80047D34 | 80047D34 | 0x90 | - | - | tbl:D_80004DC0 tu_D730:1 | func_80047B94 | tu_42940 | 1 | - | - | -
-no | func_80047DC4 | 80047DC4 | 0xA8 | - | - | tu_D730:1 | - | libc tu_42940 tu_48AD0 | 1 | - | - | -
-no | func_80047E6C | 80047E6C | 0x5C | - | - | tbl:D_80004DC0 | - | libc tu_42940 | 0 | - | - | -
+no | _._19N64ControllerSystem | 80047D34 | 0x90 | - | - | tbl:_vt.19N64ControllerSystem tu_D730:1 | shutdown__19N64ControllerSystem | tu_42940 | 1 | - | - | -
+no | __19N64ControllerSystem | 80047DC4 | 0xA8 | - | - | tu_D730:1 | - | libc tu_42940 tu_48AD0 | 1 | - | - | -
+no | init__19N64ControllerSystem | 80047E6C | 0x5C | - | - | tbl:_vt.19N64ControllerSystem | - | libc tu_42940 | 0 | - | - | -
 no | func_80047EC8 | 80047EC8 | 0x8 | - | - | - | - | - | 0 | - | - | -

@@ -1,6 +1,6 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80016C80	func_80016C80	8					1	0		start
-80016C88	func_80016C88	80	0	0	shared D_800013A0	-	1	0		no
-80016CD8	func_80016CD8	24	0	0	shared D_800013A0	-	1	0		no
+80016C88	_._22GdbModelIndexArrayBase	80	0	0	shared _vt.22GdbModelIndexArrayBase	-	1	0		no
+80016CD8	__22GdbModelIndexArrayBase	24	0	0	shared _vt.22GdbModelIndexArrayBase	-	1	0		no
 80016CF0	func_80016CF0	12	1	1	-	-	0	0		open
 80016CFC	func_80016CFC		0	0	-	-	0	0		no

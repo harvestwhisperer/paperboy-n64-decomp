@@ -1,11 +1,11 @@
 # src/main/tu_463C0  us rom 463C0-4659C  vram 800457C0-8004599C  5 functions
 # rodata: 1 labels 80004920-800049C0
-# table D_80004920 (tu_463C0, 19 ptrs): func_8004593C func_8004592C func_800457C0 func_8004582C  + elsewhere tu_109C0:1 tu_29ED0:1 tu_43DD0:7 tu_49630:6
-# table D_80005020 (tu_49A80, 19 ptrs): func_8004592C func_800457C0 func_8004582C  + elsewhere tu_3F580:1 tu_43DD0:5 tu_49630:3 tu_49A80:7
-# table D_800B7090 (tu_AC440, 18 ptrs): func_8004592C func_800457C0 func_8004582C  + elsewhere tu_43DD0:5 tu_49630:3 tu_49A80:6 tu_AC440:1
+# table _vt.12SaveGameFile (tu_463C0, 19 ptrs): _._12SaveGameFile open__12SaveGameFilePCcll close__12SaveGameFile func_8004582C  + elsewhere tu_109C0:1 tu_29ED0:1 tu_43DD0:7 tu_49630:6
+# table _vt.12Unk_80005020 (tu_49A80, 19 ptrs): open__12SaveGameFilePCcll close__12SaveGameFile func_8004582C  + elsewhere tu_3F580:1 tu_43DD0:5 tu_49630:3 tu_49A80:7
+# table D_800B7090 (tu_AC440, 18 ptrs): open__12SaveGameFilePCcll close__12SaveGameFile func_8004582C  + elsewhere tu_43DD0:5 tu_49630:3 tu_49A80:6 tu_AC440:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_800457C0 | 800457C0 | 0x6C | - | func_8004593C | tbl:D_80004920 tbl:D_80005020 tbl:D_800B7090 tu_AC440:3 | - | _op_vdel | 0 | - | - | -
-no | func_8004582C | 8004582C | 0x100 | - | - | tbl:D_80004920 tbl:D_80005020 tbl:D_800B7090 tu_AC440:4 | - | _op_vdel _op_vnew tu_4BF70 | 0 | -; shared 1 | - | -
-no | func_8004592C | 8004592C | 0x8 | - | - | tbl:D_80004920 tbl:D_80005020 tbl:D_800B7090 | - | - | 0 | - | - | -
+START | close__12SaveGameFile | 800457C0 | 0x6C | - | _._12SaveGameFile | tbl:_vt.12SaveGameFile tbl:_vt.12Unk_80005020 tbl:D_800B7090 tu_AC440:3 | - | _op_vdel | 0 | - | - | -
+no | func_8004582C | 8004582C | 0x100 | - | - | tbl:_vt.12SaveGameFile tbl:_vt.12Unk_80005020 tbl:D_800B7090 tu_AC440:4 | - | _op_vdel _op_vnew tu_4BF70 | 0 | -; shared 1 | - | -
+no | open__12SaveGameFilePCcll | 8004592C | 0x8 | - | - | tbl:_vt.12SaveGameFile tbl:_vt.12Unk_80005020 tbl:D_800B7090 | - | - | 0 | - | - | -
 no | func_80045934 | 80045934 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | func_8004593C | 8004593C | 0x60 | - | - | tbl:D_80004920 tu_49A80:1 tu_AC440:6 | func_800457C0 | _op_vdel tu_49630 | 1 | - | - | -
+no | _._12SaveGameFile | 8004593C | 0x60 | - | - | tbl:_vt.12SaveGameFile tu_49A80:1 tu_AC440:6 | close__12SaveGameFile | _op_vdel tu_49630 | 1 | - | - | -

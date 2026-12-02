@@ -10,5 +10,5 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8002E6A0	func_8002E6A0	80	1	1	shared D_80002B20	-	0	0		ro-no
 8002E6F0	func_8002E6F0	56	1	1	shared D_80002B20	-	1	0		ro-no
 8002E728	func_8002E728	160	0	0	shared D_80002B20	-	2	0		no
-8002E7C8	func_8002E7C8	64	0	0	shared D_80002B30	-	1	0		no
-8002E808	func_8002E808		0	0	shared D_80002B30	-	1	0		no
+8002E7C8	__12Unk_80002B30	64	0	0	shared _vt.12Unk_80002B30	-	1	0		no
+8002E808	_._12Unk_80002B30		0	0	shared _vt.12Unk_80002B30	-	1	0		no

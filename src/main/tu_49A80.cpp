@@ -2,18 +2,18 @@
 
 INCLUDE_ASM("src/main/tu_49A80", func_80048E80);
 
-INCLUDE_ASM("src/main/tu_49A80", func_80048FC4);
+INCLUDE_ASM("src/main/tu_49A80", seek__12Unk_80005020Ul);
 
-INCLUDE_ASM("src/main/tu_49A80", func_80048FD0);
+INCLUDE_ASM("src/main/tu_49A80", sync__12Unk_80005020);
 
-INCLUDE_ASM("src/main/tu_49A80", func_80048FD8);
+INCLUDE_ASM("src/main/tu_49A80", rawWrite__12Unk_80005020Pvl);
 
-INCLUDE_ASM("src/main/tu_49A80", func_80049048);
+INCLUDE_ASM("src/main/tu_49A80", rawRead__12Unk_80005020PvlPl);
 
-INCLUDE_ASM("src/main/tu_49A80", func_800490E0);
+INCLUDE_ASM("src/main/tu_49A80", rawClose__12Unk_80005020);
 
-INCLUDE_RODATA("src/main/tu_49A80", D_80005020);
+INCLUDE_RODATA("src/main/tu_49A80", _vt.12Unk_80005020);
 
-INCLUDE_ASM("src/main/tu_49A80", func_800490F4);
+INCLUDE_ASM("src/main/tu_49A80", __12Unk_80005020);
 
-INCLUDE_ASM("src/main/tu_49A80", func_80049134);
+INCLUDE_ASM("src/main/tu_49A80", _._12Unk_80005020);

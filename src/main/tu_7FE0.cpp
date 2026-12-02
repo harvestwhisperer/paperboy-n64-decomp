@@ -36,11 +36,11 @@ INCLUDE_ASM("src/main/tu_7FE0", func_80007F10);
 
 INCLUDE_ASM("src/main/tu_7FE0", func_80007F54);
 
-INCLUDE_RODATA("src/main/tu_7FE0", D_800005F8);
+INCLUDE_RODATA("src/main/tu_7FE0", _vt.11GameContext);
 
-INCLUDE_ASM("src/main/tu_7FE0", func_80007FE0);
+INCLUDE_ASM("src/main/tu_7FE0", _._11GameContext);
 
-INCLUDE_ASM("src/main/tu_7FE0", func_80008040);
+INCLUDE_ASM("src/main/tu_7FE0", __11GameContext);
 
 INCLUDE_ASM("src/main/tu_7FE0", func_800080F8);
 

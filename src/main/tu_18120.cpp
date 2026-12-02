@@ -60,11 +60,11 @@ INCLUDE_ASM("src/main/tu_18120", func_80019BE8);
 
 INCLUDE_ASM("src/main/tu_18120", func_80019CDC);
 
-INCLUDE_RODATA("src/main/tu_18120", D_80001580);
+INCLUDE_RODATA("src/main/tu_18120", _vt.11GolFontBase);
 
-INCLUDE_ASM("src/main/tu_18120", func_80019D08);
+INCLUDE_ASM("src/main/tu_18120", _._11GolFontBase);
 
-INCLUDE_ASM("src/main/tu_18120", func_80019D58);
+INCLUDE_ASM("src/main/tu_18120", __11GolFontBase);
 
 INCLUDE_ASM("src/main/tu_18120", func_80019D98);
 

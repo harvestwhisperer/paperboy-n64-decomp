@@ -28,7 +28,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800E686C	func_800E686C	88	0	1	shared D_800B7090	-	0	0		no
 800E68C4	func_800E68C4	160	0	0	shared D_800B7090	-	1	0		no
 800E6964	func_800E6964	28	0	0	shared D_800B7090	-	0	0		no
-800E6980	func_800E6980	44	1	0	shared D_800B7090	-	0	0		no
-800E69AC	func_800E69AC	16	0	1	shared D_800B7090	-	0	0		no
+800E6980	_._12Unk_800E69AC	44	1	0	shared D_800B7090	-	0	0		no
+800E69AC	__12Unk_800E69AC	16	0	1	shared D_800B7090	-	0	0		no
 800E69BC	func_800E69BC	28	0	1	shared D_800B7090	-	1	0		no
 800E69D8	func_800E69D8		0	0	shared D_800B7128	-	1	0		no

@@ -25,7 +25,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8012263C	func_8012263C	120	0	0	order	-	0	0		no
 801226B4	func_801226B4	200	0	0	order	-	0	0		no
 8012277C	func_8012277C	204	0	0	order	-	0	0		no
-80122848	func_80122848	68	0	0	order	-	1	0		no
+80122848	__14GolWorldEntity	68	0	0	order	-	1	0		no
 8012288C	func_8012288C	80	0	0	-	-	0	0		no
 801228DC	func_801228DC	80	0	0	-	-	0	0		no
 8012292C	func_8012292C	28	0	0	-	-	0	0		no

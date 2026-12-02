@@ -42,5 +42,5 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800E3D1C	func_800E3D1C	248	0	0	shared D_800B699C	-	4	0		no
 800E3E14	func_800E3E14	88	0	0	-	-	0	0		no
 800E3E6C	func_800E3E6C	168	0	0	-	-	0	0		no
-800E3F14	func_800E3F14	44	0	0	-	-	0	0		no
-800E3F40	func_800E3F40		1	1	-	-	0	0		open
+800E3F14	_._12Unk_800E3F40	44	0	0	-	-	0	0		no
+800E3F40	__12Unk_800E3F40		1	1	-	-	0	0		open

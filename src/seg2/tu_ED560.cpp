@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_RODATA("src/seg2/tu_ED560", D_800BD490);
+INCLUDE_RODATA("src/seg2/tu_ED560", _vt.12GolBillboard);
 
 INCLUDE_ASM("src/seg2/tu_ED560", func_80125180);
 
@@ -18,7 +18,7 @@ INCLUDE_ASM("src/seg2/tu_ED560", func_801253CC);
 
 INCLUDE_ASM("src/seg2/tu_ED560", func_80125434);
 
-INCLUDE_ASM("src/seg2/tu_ED560", func_801254B8);
+INCLUDE_ASM("src/seg2/tu_ED560", __12GolBillboard);
 
 INCLUDE_ASM("src/seg2/tu_ED560", func_80125524);
 

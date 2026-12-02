@@ -1,7 +1,7 @@
 # src/main/tu_3D5E0  us rom 3D5E0-3D634  vram 8003C9E0-8003CA34  3 functions
 # rodata: 1 labels 80003C80-80003CC0
-# table D_80003C80 (tu_3D5E0, 7 ptrs): func_8003C9E0  + elsewhere tu_109C0:6
+# table D_80003C80 (tu_3D5E0, 7 ptrs): _._15MusicGroupState  + elsewhere tu_109C0:6
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_8003C9E0 | 8003C9E0 | 0x30 | - | - | tbl:D_80003C80 tu_3E8E0:1 | - | tu_4BF70 | 1 | - | - | -
-ro-no ro:shared D_80003C80 da:- | func_8003CA10 | 8003CA10 | 0x18 | - | - | tu_3E8E0:1 | - | - | 1 | - | - | -
+START | _._15MusicGroupState | 8003C9E0 | 0x30 | - | - | tbl:D_80003C80 tu_3E8E0:1 | - | tu_4BF70 | 1 | - | - | -
+ro-no ro:shared D_80003C80 da:- | __15MusicGroupState | 8003CA10 | 0x18 | - | - | tu_3E8E0:1 | - | - | 1 | - | - | -
 no | func_8003CA28 | 8003CA28 | 0xC | - | - | - | - | - | 0 | - | - | 12: tu_10FA40 tu_16970 tu_17440 tu_17880 tu_21B40 tu_455F0

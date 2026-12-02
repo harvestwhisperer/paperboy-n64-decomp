@@ -92,11 +92,11 @@ INCLUDE_ASM("src/main/tu_25B30", func_800267D0);
 
 INCLUDE_ASM("src/main/tu_25B30", func_8002682C);
 
-INCLUDE_RODATA("src/main/tu_25B30", D_80001EC8);
+INCLUDE_RODATA("src/main/tu_25B30", _vt.15GolRenderDevice);
 
-INCLUDE_ASM("src/main/tu_25B30", func_8002683C);
+INCLUDE_ASM("src/main/tu_25B30", _._15GolRenderDevice);
 
-INCLUDE_ASM("src/main/tu_25B30", func_8002688C);
+INCLUDE_ASM("src/main/tu_25B30", __15GolRenderDevice);
 
 INCLUDE_ASM("src/main/tu_25B30", func_8002692C);
 

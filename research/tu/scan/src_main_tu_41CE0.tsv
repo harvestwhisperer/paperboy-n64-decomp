@@ -1,32 +1,32 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800410E0	func_800410E0	400					0	0		start
 80041270	func_80041270	520	1	1	-	-	0	0		open
-80041478	func_80041478	40	0	0	-	-	1	0		no
-800414A0	func_800414A0	12	1	1	shared D_80004498	-	0	0		ro-no
-800414AC	func_800414AC	12	0	0	shared D_80004498	-	0	0		no
-800414B8	func_800414B8	12	0	0	shared D_80004498	-	0	0		no
-800414C4	func_800414C4	8	0	0	shared D_80004498	-	0	0		no
-800414CC	func_800414CC	8	0	0	shared D_80004498	-	0	0		no
-800414D4	func_800414D4	8	0	0	shared D_80004498	-	1	0		no
-800414DC	func_800414DC	8	0	0	shared D_80004498	-	1	0		no
-800414E4	func_800414E4	128	0	0	shared D_80004498	-	0	0		no
-80041564	func_80041564	28	0	0	shared D_80004498	-	0	0		no
-80041580	func_80041580	348	1	1	shared D_80004498	-	4	0		ro-no
-800416DC	func_800416DC	28	0	0	shared D_80004498	-	1	0		no
-800416F8	func_800416F8	120	0	0	shared D_80004498	-	0	0		no
-80041770	func_80041770	164	1	1	shared D_80004498	-	1	0		ro-no
-80041814	func_80041814	32	0	0	shared D_80004498	-	0	1		no
-80041834	func_80041834	32	0	0	shared D_80004498	shared D_80076180	0	1		no
-80041854	func_80041854	48	0	0	shared D_80004498	shared D_80076180	0	1		no
-80041884	func_80041884	48	0	0	shared D_80004498	shared D_80076180	0	0		no
-800418B4	func_800418B4	40	0	0	shared D_80004498	shared D_80076180	0	0		no
-800418DC	func_800418DC	28	0	0	shared D_80004498	shared D_80076180	0	0		no
-800418F8	func_800418F8	144	0	0	shared D_80004498	shared D_80076180	0	0		no
-80041988	func_80041988	236	0	0	shared D_80004498	shared D_80076180	0	0		no
-80041A74	func_80041A74	72	0	0	shared D_80004498	shared D_80076180	0	0		no
-80041ABC	func_80041ABC	140	0	0	shared D_80004498	shared D_80076180	1	1		no
-80041B48	func_80041B48	80	0	0	shared D_80004498	shared D_80076180	1	0		no
-80041B98	func_80041B98	104	0	0	shared D_80004498	shared D_80076180	1	1		no
+80041478	pakCheck__11InputDevice	40	0	0	-	-	1	0		no
+800414A0	disable__11InputDevice	12	1	1	shared _vt.11InputDevice	-	0	0		ro-no
+800414AC	enable__11InputDevice	12	0	0	shared _vt.11InputDevice	-	0	0		no
+800414B8	isActive__11InputDevice	12	0	0	shared _vt.11InputDevice	-	0	0		no
+800414C4	poll__11InputDevice	8	0	0	shared _vt.11InputDevice	-	0	0		no
+800414CC	func_800414CC	8	0	0	shared _vt.11InputDevice	-	0	0		no
+800414D4	getAxisCount__11InputDevice	8	0	0	shared _vt.11InputDevice	-	1	0		no
+800414DC	getButtonCount__11InputDevice	8	0	0	shared _vt.11InputDevice	-	1	0		no
+800414E4	func_800414E4	128	0	0	shared _vt.11InputDevice	-	0	0		no
+80041564	func_80041564	28	0	0	shared _vt.11InputDevice	-	0	0		no
+80041580	func_80041580	348	1	1	shared _vt.11InputDevice	-	4	0		ro-no
+800416DC	onInput__11InputDevicelll	28	0	0	shared _vt.11InputDevice	-	1	0		no
+800416F8	func_800416F8	120	0	0	shared _vt.11InputDevice	-	0	0		no
+80041770	func_80041770	164	1	1	shared _vt.11InputDevice	-	1	0		ro-no
+80041814	func_80041814	32	0	0	shared _vt.11InputDevice	-	0	1		no
+80041834	func_80041834	32	0	0	shared _vt.11InputDevice	shared D_80076180	0	1		no
+80041854	func_80041854	48	0	0	shared _vt.11InputDevice	shared D_80076180	0	1		no
+80041884	func_80041884	48	0	0	shared _vt.11InputDevice	shared D_80076180	0	0		no
+800418B4	func_800418B4	40	0	0	shared _vt.11InputDevice	shared D_80076180	0	0		no
+800418DC	func_800418DC	28	0	0	shared _vt.11InputDevice	shared D_80076180	0	0		no
+800418F8	func_800418F8	144	0	0	shared _vt.11InputDevice	shared D_80076180	0	0		no
+80041988	func_80041988	236	0	0	shared _vt.11InputDevice	shared D_80076180	0	0		no
+80041A74	disconnect__11InputDevice	72	0	0	shared _vt.11InputDevice	shared D_80076180	0	0		no
+80041ABC	init__11InputDevice	140	0	0	shared _vt.11InputDevice	shared D_80076180	1	1		no
+80041B48	_._11InputDevice	80	0	0	shared _vt.11InputDevice	shared D_80076180	1	0		no
+80041B98	__11InputDevice	104	0	0	shared _vt.11InputDevice	shared D_80076180	1	1		no
 80041C00	func_80041C00	12	1	1	-	-	0	0		open
 80041C0C	func_80041C0C	12	0	0	-	-	0	0		no
 80041C18	func_80041C18	28	0	0	-	-	0	0		no

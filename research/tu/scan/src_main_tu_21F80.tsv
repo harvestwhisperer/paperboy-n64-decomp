@@ -7,6 +7,6 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80021680	func_80021680	64	1	1	shared D_800019E0	shared D_80070B10	0	0		ro-no
 800216C0	func_800216C0	328	1	1	shared D_800019E0	shared D_80070B10	3	0		ro-no
 80021808	func_80021808	164	0	0	shared D_800019E0	shared D_80070B10	1	1		no
-800218AC	func_800218AC	68	0	0	shared D_80001A10	-	0	0		no
-800218F0	func_800218F0	20	1	1	shared D_80001A10	-	0	0		ro-no
-80021904	func_80021904		0	0	shared D_80001A10	-	1	0		no
+800218AC	_._21GolModelMaterialTable	68	0	0	shared _vt.12Unk_80001A10	-	0	0		no
+800218F0	__21GolModelMaterialTable	20	1	1	shared _vt.12Unk_80001A10	-	0	0		ro-no
+80021904	_._12Unk_80001A10		0	0	shared _vt.12Unk_80001A10	-	1	0		no

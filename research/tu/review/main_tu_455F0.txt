@@ -2,24 +2,24 @@
 # rodata: 4 labels 80004880-800048D0
 # data: 1 labels 80076624-80076630
 # bss: 2 labels 800AE770-800AE7C0
-# table D_80004898 (tu_455F0, 6 ptrs): func_800453F8 func_800452D8 func_800449F0 func_800452A4 func_80045614 func_800452E4
+# table D_80004898 (tu_455F0, 6 ptrs): locate__13GolFileSourcePCcPUlT2 close__13GolFileSource readLine__13GolFileSourcelPUcUlUlPUl read__13GolFileSourcelPvlPl _._13GolFileSource findFile__13GolFileSourcePCc
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_800449F0 | 800449F0 | 0x1D8 | - | - | tbl:D_80004898 | - | - | 0 | - | - | -
-no | func_80044BC8 | 80044BC8 | 0x4B0 | - | func_80045078 func_80045114 | - | - | _op_vnew tu_4BF70 | 1 | D_80076624 D_800AE780 | - | -
-no | func_80045078 | 80045078 | 0x9C | - | func_800452E4 func_800453F8 | - | func_80044BC8 | libc | 0 | - | - | -
-no | func_80045114 | 80045114 | 0x9C | - | func_800452E4 func_800453F8 | - | func_80044BC8 | libc | 0 | - | - | -
-ro-no ro:shared D_80004888 da:shared D_80076624 | func_800451B0 | 800451B0 | 0xA4 | - | func_80045288 func_8004553C | - | - | _op_vdel | 0 | - | - | -
-no | func_80045254 | 80045254 | 0x28 | - | func_80045664 | - | - | - | 0 | - | - | -
+START | readLine__13GolFileSourcelPUcUlUlPUl | 800449F0 | 0x1D8 | - | - | tbl:D_80004898 | - | - | 0 | - | - | -
+no | load__11GolDirEntryP9GolStream | 80044BC8 | 0x4B0 | - | findFile__11GolDirEntryPCcP9GolStream findFolder__11GolDirEntryPCcP9GolStream | - | - | _op_vnew tu_4BF70 | 1 | D_80076624 D_800AE780 | - | -
+no | findFile__11GolDirEntryPCcP9GolStream | 80045078 | 0x9C | - | findFile__13GolFileSourcePCc locate__13GolFileSourcePCcPUlT2 | - | load__11GolDirEntryP9GolStream | libc | 0 | - | - | -
+no | findFolder__11GolDirEntryPCcP9GolStream | 80045114 | 0x9C | - | findFile__13GolFileSourcePCc locate__13GolFileSourcePCcPUlT2 | - | load__11GolDirEntryP9GolStream | libc | 0 | - | - | -
+ro-no ro:shared D_80004888 da:shared D_80076624 | reset__11GolDirEntry | 800451B0 | 0xA4 | - | func_80045288 reset__13GolFileSource | - | - | _op_vdel | 0 | - | - | -
+no | init__11GolDirEntry | 80045254 | 0x28 | - | __13GolFileSource | - | - | - | 0 | - | - | -
 no | func_8004527C | 8004527C | 0xC | - | - | tu_7FE0:1 | - | - | 0 | D_80076624 | - | -
-no | func_80045288 | 80045288 | 0x1C | - | - | tu_8DA0:1 tu_D260:1 | func_800451B0 | - | 0 | - | - | -
-no | func_800452A4 | 800452A4 | 0x34 | - | - | tbl:D_80004898 | - | - | 0 | - | - | -
-no | func_800452D8 | 800452D8 | 0xC | - | - | tbl:D_80004898 | - | - | 0 | - | - | -
-no | func_800452E4 | 800452E4 | 0x114 | - | - | tbl:D_80004898 | func_80045078 func_80045114 | - | 0 | D_800AE770 | - | -
-no | func_800453F8 | 800453F8 | 0x144 | - | - | tbl:D_80004898 | func_80045078 func_80045114 | - | 0 | D_800AE770 | - | -
-no | func_8004553C | 8004553C | 0x30 | - | func_80045614 | - | func_800451B0 | - | 0 | - | - | -
-no | func_8004556C | 8004556C | 0xA8 | - | - | tu_D730:1 | - | libc | 2: LJAM ||  | D_800AE780 | - | -
-no | func_80045614 | 80045614 | 0x50 | - | - | tbl:D_80004898 | func_8004553C | tu_4BF70 | 1 | - | - | -
-no | func_80045664 | 80045664 | 0x44 | - | - | tu_D260:1 | func_80045254 | - | 1 | - | - | -
-no | func_800456A8 | 800456A8 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_11B40 tu_1AA60 tu_42940
-no | func_800456B4 | 800456B4 | 0xC | - | - | - | - | - | 0 | - | - | 12: tu_10FA40 tu_16970 tu_17440 tu_17880 tu_21B40 tu_3D5E0
-open ro:- da:- | func_800456C0 | 800456C0 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_10B520 tu_17880 tu_25690 tu_96380 tu_E1460
+no | func_80045288 | 80045288 | 0x1C | - | - | tu_8DA0:1 tu_D260:1 | reset__11GolDirEntry | - | 0 | - | - | -
+no | read__13GolFileSourcelPvlPl | 800452A4 | 0x34 | - | - | tbl:D_80004898 | - | - | 0 | - | - | -
+no | close__13GolFileSource | 800452D8 | 0xC | - | - | tbl:D_80004898 | - | - | 0 | - | - | -
+no | findFile__13GolFileSourcePCc | 800452E4 | 0x114 | - | - | tbl:D_80004898 | findFile__11GolDirEntryPCcP9GolStream findFolder__11GolDirEntryPCcP9GolStream | - | 0 | D_800AE770 | - | -
+no | locate__13GolFileSourcePCcPUlT2 | 800453F8 | 0x144 | - | - | tbl:D_80004898 | findFile__11GolDirEntryPCcP9GolStream findFolder__11GolDirEntryPCcP9GolStream | - | 0 | D_800AE770 | - | -
+no | reset__13GolFileSource | 8004553C | 0x30 | - | _._13GolFileSource | - | reset__11GolDirEntry | - | 0 | - | - | -
+no | open__13GolFileSourceP9GolStream | 8004556C | 0xA8 | - | - | tu_D730:1 | - | libc | 2: LJAM ||  | D_800AE780 | - | -
+no | _._13GolFileSource | 80045614 | 0x50 | - | - | tbl:D_80004898 | reset__13GolFileSource | tu_4BF70 | 1 | - | - | -
+no | __13GolFileSource | 80045664 | 0x44 | - | - | tu_D260:1 | init__11GolDirEntry | - | 1 | - | - | -
+no | getCurFile__13GolFileSource | 800456A8 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_11B40 tu_1AA60 tu_42940
+no | getIO__13GolFileSource | 800456B4 | 0xC | - | - | - | - | - | 0 | - | - | 12: tu_10FA40 tu_16970 tu_17440 tu_17880 tu_21B40 tu_3D5E0
+open ro:- da:- | hasIO__13GolFileSource | 800456C0 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_10B520 tu_17880 tu_25690 tu_96380 tu_E1460

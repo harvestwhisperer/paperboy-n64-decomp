@@ -1,29 +1,29 @@
 #include "common.h"
 
-INCLUDE_ASM("src/main/tu_16110", func_80015510);
+INCLUDE_ASM("src/main/tu_16110", packColor__16GolSurfaceFormatPCUc);
 
-INCLUDE_ASM("src/main/tu_16110", func_80015730);
+INCLUDE_ASM("src/main/tu_16110", unpackColor__16GolSurfaceFormatUlPUc);
 
-INCLUDE_ASM("src/main/tu_16110", func_8001596C);
+INCLUDE_ASM("src/main/tu_16110", ctzPaletteMask__16GolSurfaceFormat);
 
-INCLUDE_ASM("src/main/tu_16110", func_800159A8);
+INCLUDE_ASM("src/main/tu_16110", ctzUnk10__16GolSurfaceFormat);
 
-INCLUDE_ASM("src/main/tu_16110", func_800159E0);
+INCLUDE_ASM("src/main/tu_16110", ctzMaskAlpha__16GolSurfaceFormat);
 
-INCLUDE_ASM("src/main/tu_16110", func_80015A18);
+INCLUDE_ASM("src/main/tu_16110", ctzMaskBlue__16GolSurfaceFormat);
 
-INCLUDE_ASM("src/main/tu_16110", func_80015A50);
+INCLUDE_ASM("src/main/tu_16110", ctzMaskGreen__16GolSurfaceFormat);
 
-INCLUDE_ASM("src/main/tu_16110", func_80015A88);
+INCLUDE_ASM("src/main/tu_16110", ctzMaskRed__16GolSurfaceFormat);
 
-INCLUDE_ASM("src/main/tu_16110", func_80015AC0);
+INCLUDE_ASM("src/main/tu_16110", bitWidthPaletteMask__16GolSurfaceFormat);
 
-INCLUDE_ASM("src/main/tu_16110", func_80015B18);
+INCLUDE_ASM("src/main/tu_16110", bitWidthUnk10__16GolSurfaceFormat);
 
-INCLUDE_ASM("src/main/tu_16110", func_80015B6C);
+INCLUDE_ASM("src/main/tu_16110", bitWidthMaskAlpha__16GolSurfaceFormat);
 
-INCLUDE_ASM("src/main/tu_16110", func_80015BC0);
+INCLUDE_ASM("src/main/tu_16110", bitWidthMaskBlue__16GolSurfaceFormat);
 
-INCLUDE_ASM("src/main/tu_16110", func_80015C14);
+INCLUDE_ASM("src/main/tu_16110", bitWidthMaskGreen__16GolSurfaceFormat);
 
-INCLUDE_ASM("src/main/tu_16110", func_80015C68);
+INCLUDE_ASM("src/main/tu_16110", bitWidthMaskRed__16GolSurfaceFormat);

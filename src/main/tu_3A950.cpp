@@ -70,8 +70,8 @@ INCLUDE_ASM("src/main/tu_3A950", func_8003A228);
 
 INCLUDE_ASM("src/main/tu_3A950", func_8003A26C);
 
-INCLUDE_RODATA("src/main/tu_3A950", D_80003560);
+INCLUDE_RODATA("src/main/tu_3A950", _vt.12Unk_80003560);
 
-INCLUDE_ASM("src/main/tu_3A950", func_8003A2B0);
+INCLUDE_ASM("src/main/tu_3A950", _._12Unk_80003560);
 
-INCLUDE_ASM("src/main/tu_3A950", func_8003A2F8);
+INCLUDE_ASM("src/main/tu_3A950", __12Unk_80003560);

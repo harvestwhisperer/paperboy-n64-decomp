@@ -3,24 +3,24 @@
 # bss: 1 labels 80079460-800864B0
 # ctor list: func_8000CB30
 # dtor list: func_8000CB60
-# table D_80000B78 (tu_D730, 15 ptrs): func_8000D040 func_8000CF9C func_8000CF00 func_8000CE84 func_8000CE78 func_8000CED4 func_8000CEB4 func_8000CCB0 func_8000CF38 func_8000CCA8 func_8000CBF0 func_8000CBE4 func_8000CB9C  + elsewhere tu_D260:2
-# table D_80000BF8 (tu_D730, 28 ptrs): func_8000D120  + elsewhere tu_109C0:27
+# table _vt.12Unk_80000B78 (tu_D730, 15 ptrs): _._12Unk_80000B78 func_8000CF9C func_8000CF00 func_8000CE84 func_8000CE78 func_8000CED4 func_8000CEB4 func_8000CCB0 func_8000CF38 func_8000CCA8 func_8000CBF0 func_8000CBE4 func_8000CB9C  + elsewhere tu_D260:2
+# table _vt.12Unk_80000BF8 (tu_D730, 28 ptrs): _._12Unk_80000BF8  + elsewhere tu_109C0:27
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | func_8000CB30 | 8000CB30 | 0x30 | - | - | - | - | tu_2A500 | 1 | D_80079460 | ctor | -
 open ro:- da:- | func_8000CB60 | 8000CB60 | 0x3C | - | - | - | - | tu_2A500 | 1 | D_80079460 | dtor | -
-no | func_8000CB9C | 8000CB9C | 0x48 | - | - | tbl:D_80000B78 | - | - | 0 | - | - | -
-no | func_8000CBE4 | 8000CBE4 | 0xC | - | - | tbl:D_80000B78 | - | - | 0 | - | - | -
-ro-no ro:shared D_80000B78 da:- | func_8000CBF0 | 8000CBF0 | 0xB8 | - | - | tbl:D_80000B78 | - | _udivdi3 gettime tu_477C0 | 0 | - | - | -
-no | func_8000CCA8 | 8000CCA8 | 0x8 | - | - | tbl:D_80000B78 | - | - | 0 | - | - | -
-ro-no ro:shared D_80000B78 da:- | func_8000CCB0 | 8000CCB0 | 0x128 | - | - | tbl:D_80000B78 | - | - | 0 | - | - | -
+no | func_8000CB9C | 8000CB9C | 0x48 | - | - | tbl:_vt.12Unk_80000B78 | - | - | 0 | - | - | -
+no | func_8000CBE4 | 8000CBE4 | 0xC | - | - | tbl:_vt.12Unk_80000B78 | - | - | 0 | - | - | -
+ro-no ro:shared _vt.12Unk_80000B78 da:- | func_8000CBF0 | 8000CBF0 | 0xB8 | - | - | tbl:_vt.12Unk_80000B78 | - | _udivdi3 gettime tu_477C0 | 0 | - | - | -
+no | func_8000CCA8 | 8000CCA8 | 0x8 | - | - | tbl:_vt.12Unk_80000B78 | - | - | 0 | - | - | -
+ro-no ro:shared _vt.12Unk_80000B78 da:- | func_8000CCB0 | 8000CCB0 | 0x128 | - | - | tbl:_vt.12Unk_80000B78 | - | - | 0 | - | - | -
 no | func_8000CDD8 | 8000CDD8 | 0xA0 | - | func_8000CF9C | - | - | tu_455F0 tu_49630 | 1 | -; shared 2 | - | -
-no | func_8000CE78 | 8000CE78 | 0xC | - | - | tbl:D_80000B78 | - | - | 0 | - | - | -
-no | func_8000CE84 | 8000CE84 | 0x30 | - | - | tbl:D_80000B78 | - | tu_39890 | 0 | - | - | -
-no | func_8000CEB4 | 8000CEB4 | 0x20 | - | - | tbl:D_80000B78 | - | tu_477C0 | 0 | - | - | -
-no | func_8000CED4 | 8000CED4 | 0x2C | - | - | tbl:D_80000B78 | - | tu_477C0 | 0 | - | - | -
-ro-no ro:shared D_80000B78 da:- | func_8000CF00 | 8000CF00 | 0x38 | - | func_8000D040 | tbl:D_80000B78 | - | - | 0 | - | - | -
-no | func_8000CF38 | 8000CF38 | 0x64 | - | - | tbl:D_80000B78 | - | - | 0 | - | - | -
-no | func_8000CF9C | 8000CF9C | 0xA4 | - | - | tbl:D_80000B78 | func_8000CDD8 | gettime | 0 | - | - | -
-ro-no ro:shared D_80000B78 da:- | func_8000D040 | 8000D040 | 0x70 | - | - | tbl:D_80000B78 | func_8000CF00 | tu_2A500 tu_477C0 tu_D260 | 2 | - | - | -
-ro-no ro:shared D_80000B78 da:- | func_8000D0B0 | 8000D0B0 | 0x70 | - | - | tu_7FE0:1 | - | tu_2A500 tu_477C0 tu_4B7D0 tu_D260 | 2 | - | - | -
-ro-no ro:shared D_80000BF8 da:- | func_8000D120 | 8000D120 | 0x30 | - | - | tbl:D_80000BF8 | - | tu_4BF70 | 1 | - | - | -
+no | func_8000CE78 | 8000CE78 | 0xC | - | - | tbl:_vt.12Unk_80000B78 | - | - | 0 | - | - | -
+no | func_8000CE84 | 8000CE84 | 0x30 | - | - | tbl:_vt.12Unk_80000B78 | - | tu_39890 | 0 | - | - | -
+no | func_8000CEB4 | 8000CEB4 | 0x20 | - | - | tbl:_vt.12Unk_80000B78 | - | tu_477C0 | 0 | - | - | -
+no | func_8000CED4 | 8000CED4 | 0x2C | - | - | tbl:_vt.12Unk_80000B78 | - | tu_477C0 | 0 | - | - | -
+ro-no ro:shared _vt.12Unk_80000B78 da:- | func_8000CF00 | 8000CF00 | 0x38 | - | _._12Unk_80000B78 | tbl:_vt.12Unk_80000B78 | - | - | 0 | - | - | -
+no | func_8000CF38 | 8000CF38 | 0x64 | - | - | tbl:_vt.12Unk_80000B78 | - | - | 0 | - | - | -
+no | func_8000CF9C | 8000CF9C | 0xA4 | - | - | tbl:_vt.12Unk_80000B78 | func_8000CDD8 | gettime | 0 | - | - | -
+ro-no ro:shared _vt.12Unk_80000B78 da:- | _._12Unk_80000B78 | 8000D040 | 0x70 | - | - | tbl:_vt.12Unk_80000B78 | func_8000CF00 | tu_2A500 tu_477C0 tu_D260 | 2 | - | - | -
+ro-no ro:shared _vt.12Unk_80000B78 da:- | __12Unk_80000B78 | 8000D0B0 | 0x70 | - | - | tu_7FE0:1 | - | tu_2A500 tu_477C0 tu_4B7D0 tu_D260 | 2 | - | - | -
+ro-no ro:shared _vt.12Unk_80000BF8 da:- | _._12Unk_80000BF8 | 8000D120 | 0x30 | - | - | tbl:_vt.12Unk_80000BF8 | - | tu_4BF70 | 1 | - | - | -

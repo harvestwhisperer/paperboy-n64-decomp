@@ -6,41 +6,41 @@ INCLUDE_RODATA("src/main/tu_46B40", D_80004C10);
 
 INCLUDE_RODATA("src/main/tu_46B40", D_80004C14);
 
-INCLUDE_ASM("src/main/tu_46B40", func_80045F40);
+INCLUDE_ASM("src/main/tu_46B40", readFloat__13GolFileParser);
 
-INCLUDE_ASM("src/main/tu_46B40", func_800461F0);
+INCLUDE_ASM("src/main/tu_46B40", readInt__13GolFileParser);
 
-INCLUDE_ASM("src/main/tu_46B40", func_80046450);
+INCLUDE_ASM("src/main/tu_46B40", expectToken__13GolFileParserl);
 
-INCLUDE_ASM("src/main/tu_46B40", func_80046570);
+INCLUDE_ASM("src/main/tu_46B40", beginArray__13GolFileParser);
 
 INCLUDE_ASM("src/main/tu_46B40", func_800465BC);
 
-INCLUDE_ASM("src/main/tu_46B40", func_800465C4);
+INCLUDE_ASM("src/main/tu_46B40", nextRepeatedToken__13GolFileParser);
 
-INCLUDE_ASM("src/main/tu_46B40", func_8004667C);
+INCLUDE_ASM("src/main/tu_46B40", nextToken__13GolFileParser);
 
-INCLUDE_ASM("src/main/tu_46B40", func_80046684);
+INCLUDE_ASM("src/main/tu_46B40", setExtension__13GolFileParserPCc);
 
-INCLUDE_ASM("src/main/tu_46B40", func_800466B4);
+INCLUDE_ASM("src/main/tu_46B40", getExtension__13GolFileParser);
 
-INCLUDE_ASM("src/main/tu_46B40", func_800466D0);
+INCLUDE_ASM("src/main/tu_46B40", selectDriver__13GolFileParserPCc);
 
-INCLUDE_ASM("src/main/tu_46B40", func_80046700);
+INCLUDE_ASM("src/main/tu_46B40", ioError__13GolFileParserl);
 
-INCLUDE_ASM("src/main/tu_46B40", func_800467B8);
+INCLUDE_ASM("src/main/tu_46B40", errorMessage__13GolFileParserl);
 
-INCLUDE_ASM("src/main/tu_46B40", func_8004680C);
+INCLUDE_ASM("src/main/tu_46B40", close__13GolFileParser);
 
-INCLUDE_ASM("src/main/tu_46B40", func_80046868);
+INCLUDE_ASM("src/main/tu_46B40", init__13GolFileParser);
 
-INCLUDE_RODATA("src/main/tu_46B40", D_80004CA0);
+INCLUDE_RODATA("src/main/tu_46B40", _vt.13GolFileParser);
 
 INCLUDE_RODATA("src/main/tu_46B40", D_80004D50);
 
-INCLUDE_ASM("src/main/tu_46B40", func_800468E8);
+INCLUDE_ASM("src/main/tu_46B40", _._13GolFileParser);
 
-INCLUDE_ASM("src/main/tu_46B40", func_80046950);
+INCLUDE_ASM("src/main/tu_46B40", __13GolFileParser);
 
 INCLUDE_ASM("src/main/tu_46B40", func_8004698C);
 

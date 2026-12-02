@@ -1,10 +1,10 @@
 # src/main/tu_4B2F0  us rom 4B2F0-4B7C4  vram 8004A6F0-8004ABC4  8 functions
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_8004A6F0 | 8004A6F0 | 0x1D4 | - | - | tu_4B7D0:1 | - | - | 0 | - | - | -
-no | func_8004A8C4 | 8004A8C4 | 0x1B4 | - | - | tu_4B7D0:1 | - | - | 0 | - | - | -
-no | func_8004AA78 | 8004AA78 | 0x20 | - | - | - | - | - | 0 | - | - | -
-no | func_8004AA98 | 8004AA98 | 0x3C | - | - | tu_3DE40:1 | - | - | 0 | - | - | -
-no | func_8004AAD4 | 8004AAD4 | 0x1C | - | - | tu_4B7D0:2 | - | - | 0 | - | - | -
-open ro:- da:- | func_8004AAF0 | 8004AAF0 | 0x88 | - | func_8004AB78 | tu_4B7D0:1 | - | - | 0 | - | - | -
-no | func_8004AB78 | 8004AB78 | 0x2C | - | - | tu_4B7D0:2 | func_8004AAF0 | - | 0 | - | - | -
-no | func_8004ABA4 | 8004ABA4 | 0x20 | - | - | tu_4B7D0:1 | - | - | 0 | - | - | -
+START | alloc__4HeapUl | 8004A6F0 | 0x1D4 | - | - | tu_4B7D0:1 | - | - | 0 | - | - | -
+no | free__4HeapPv | 8004A8C4 | 0x1B4 | - | - | tu_4B7D0:1 | - | - | 0 | - | - | -
+no | freeBlockCount__4Heap | 8004AA78 | 0x20 | - | - | - | - | - | 0 | - | - | -
+no | maxFreeBlockSize__4Heap | 8004AA98 | 0x3C | - | - | tu_3DE40:1 | - | - | 0 | - | - | -
+no | reset__4Heap | 8004AAD4 | 0x1C | - | - | tu_4B7D0:2 | - | - | 0 | - | - | -
+open ro:- da:- | init__4Heap | 8004AAF0 | 0x88 | - | bind__4HeapPUcUlUlUl | tu_4B7D0:1 | - | - | 0 | - | - | -
+no | bind__4HeapPUcUlUlUl | 8004AB78 | 0x2C | - | - | tu_4B7D0:2 | init__4Heap | - | 0 | - | - | -
+no | __4Heap | 8004ABA4 | 0x20 | - | - | tu_4B7D0:1 | - | - | 0 | - | - | -

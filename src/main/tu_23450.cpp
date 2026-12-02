@@ -12,7 +12,7 @@ INCLUDE_ASM("src/main/tu_23450", func_80023000);
 
 INCLUDE_ASM("src/main/tu_23450", func_800232E0);
 
-INCLUDE_RODATA("src/main/tu_23450", D_80001BF8);
+INCLUDE_RODATA("src/main/tu_23450", _vt.12Unk_80001BF8);
 
 INCLUDE_ASM("src/main/tu_23450", func_80023638);
 
@@ -38,13 +38,13 @@ INCLUDE_ASM("src/main/tu_23450", func_80023910);
 
 INCLUDE_ASM("src/main/tu_23450", func_800239C0);
 
-INCLUDE_RODATA("src/main/tu_23450", D_80001CA8);
+INCLUDE_RODATA("src/main/tu_23450", _vt.12GolModelBase);
 
-INCLUDE_ASM("src/main/tu_23450", func_80023A8C);
+INCLUDE_ASM("src/main/tu_23450", _._12GolModelBase);
 
-INCLUDE_ASM("src/main/tu_23450", func_80023AE8);
+INCLUDE_ASM("src/main/tu_23450", __12GolModelBase);
 
-INCLUDE_ASM("src/main/tu_23450", func_80023B68);
+INCLUDE_ASM("src/main/tu_23450", _._12Unk_80001BF8);
 
 INCLUDE_ASM("src/main/tu_23450", func_80023B84);
 

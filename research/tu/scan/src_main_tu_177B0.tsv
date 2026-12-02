@@ -1,8 +1,8 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80016BB0	func_80016BB0	12					1	0		start
-80016BBC	func_80016BBC	24	0	0	shared D_80001320	-	1	0		no
-80016BD4	func_80016BD4	72	0	0	shared D_80001320	-	1	0		no
-80016C1C	func_80016C1C	60	0	0	shared D_80001320	-	1	0		no
+80016BBC	func_80016BBC	24	0	0	shared _vt.17GolDisplaySurface	-	1	0		no
+80016BD4	_._17GolDisplaySurface	72	0	0	shared _vt.17GolDisplaySurface	-	1	0		no
+80016C1C	__17GolDisplaySurface	60	0	0	shared _vt.17GolDisplaySurface	-	1	0		no
 80016C58	func_80016C58	12	0	0	-	-	0	0		no
 80016C64	func_80016C64	12	0	0	-	-	0	0		no
 80016C70	func_80016C70		1	1	-	-	0	0		open

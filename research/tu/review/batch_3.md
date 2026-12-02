@@ -19,7 +19,7 @@ Addresses are us vram unless marked "rom".
   (`D_801258C0`), tu_93B60 (`D_801272F0`), tu_93D30 (`D_80127304`), tu_94390 (both halves), tu_96EA0
   (left half, `D_801274C0`) and tu_9C470 (`D_80127670`).
 - **Chunk-file loaders live one per object.** These functions use the tu_40D10/tu_43DD0 chunk reader
-  and the tu_46B40 value reader (`func_800461F0`, `func_80046450`, `func_800468E8`).
+  and the tu_46B40 value reader (`readInt__13GolFileParser`, `expectToken__13GolFileParserl`, `_._13GolFileParser`).
   tu_4ACE0, tu_4B090, tu_4E9C0, tu_8AF90, tu_8E850 and tu_8F7D0 are pad-delimited TUs that each hold
   exactly one such loader, and tu_8F080 holds one loader plus a 0x8 trailer. That backs the cuts in
   the three two-loader TUs (tu_4ECE0, tu_8AB10, tu_8F360).
@@ -32,78 +32,78 @@ Addresses are us vram unless marked "rom".
 ## main
 
 ### src/main/tu_462D0
-Purpose: two small classes. Class A has vtable `D_800048D0`, a ctor `func_80045720` that zeroes the
+Purpose: two small classes. Class A has vtable `_vt.12Unk_800048D0`, a ctor `__12Unk_800048D0` that zeroes the
 status (+0) and the flag (+4), four type-id virtuals that return 6, and a run of status
-setters/getters on +0/+4 (`func_8004573C`..`func_800457B8`). It is the base of tu_4A000's pak
-manager. Class B has vtable `D_80004920`: a ROM stream with a heap buffer (`func_8004582C` open,
-`func_800457C0` close, dtor `func_8004593C` → `func_80048E00`), derived from tu_49630's stream base.
-- **Cut before `func_800457C0`, proven.** Verdict `open+` (`D_800048D0` left, `D_80004920` right, in
+setters/getters on +0/+4 (`clearFlag__12Unk_800048D0`..`reset__12Unk_800048D0`). It is the base of tu_4A000's pak
+manager. Class B has vtable `_vt.12SaveGameFile`: a ROM stream with a heap buffer (`func_8004582C` open,
+`close__12SaveGameFile` close, dtor `_._12SaveGameFile` → `_._7RomFile`), derived from tu_49630's stream base.
+- **Cut before `close__12SaveGameFile`, proven.** Verdict `open+` (`_vt.12Unk_800048D0` left, `_vt.12SaveGameFile` right, in
   order). Classes: each vtable holds only its own side. The setter run that ends A works on A's layout
   (status +0, flag +4, vtable +8), while B keeps its vtable at +0x28. No calls cross. Different
   hierarchies: A is the base of tu_4A000's pak manager, B derives from the ROM stream.
-- Rejected `func_800456E0` and `func_800456F0` (`open`): both inside vtable `D_800048D0`.
-  Rejected `func_80045750` and `func_80045780` (`open+`): inside A's trailing setter run.
+- Rejected `func_800456E0` and `_._12Unk_800048D0` (`open`): both inside vtable `_vt.12Unk_800048D0`.
+  Rejected `getState__12Unk_800048D0` and `setMode19__12Unk_800048D0` (`open+`): inside A's trailing setter run.
 
 ### src/main/tu_465A0
-Purpose: a file-opening class (vtable `D_800049C8`; `func_800459A0` builds a stream through
-`func_80048E48`/`func_80048E00`) and its stream subclass (vtable `D_800049F0`, dtor `func_80045F18` at
+Purpose: a file-opening class (vtable `_vt.14GolStringTable`; `func_800459A0` builds a stream through
+`__7RomFile`/`_._7RomFile`) and its stream subclass (vtable `_vt.12Unk_800049F0`, dtor `_._12Unk_800049F0` at
 the end).
 - Rejected `func_80045ED0` (`open`): `func_80045EE8` on the right is the only caller of
-  `func_80045C18` on the left. `D_80076630` is shared by `func_800459A0`, `func_80045DEC` and
+  `func_80045C18` on the left. `D_80076630` is shared by `func_800459A0`, `init__14GolStringTable` and
   `func_80045ED0`. One object.
 
 ### src/main/tu_46B40
-Purpose: the typed value reader. `func_80045F40`, `func_800461F0` and `func_80046450` read
+Purpose: the typed value reader. `readFloat__13GolFileParser`, `readInt__13GolFileParser` and `expectToken__13GolFileParserl` read
 fixed-point values (scales 1/4096, 1/32, 1/127) through jump tables. Fan-in is very wide. It has
-vtable `D_80004CA0`, whose dtor `func_8004680C` sits in about 20 derived vtables, plus ".txt" and
+vtable `_vt.13GolFileParser`, whose dtor `close__13GolFileParser` sits in about 20 derived vtables, plus ".txt" and
 sprintf file-name helpers.
 - Rejected `func_800469A0`, `func_800469D0` and `func_80046AA0` (`open`): all inside the trailing
   class-body run (`func_80046994`..`func_80046ABC`). `func_80046A4C`..`func_80046ABC` are called only
-  by `func_80046450`. One object.
+  by `expectToken__13GolFileParserl`. One object.
 
 ### src/main/tu_477C0
 Purpose: the controller / Controller Pak / rumble service thread (osContQuery, osPfs*, osMotor*,
-message-queue request wrappers), with vtables `D_80004DC0` and `D_80004E40`.
-- Rejected `func_800489D0` and `func_80048A00` (`open`): both are slots of vtable `D_80004E40`, in
+message-queue request wrappers), with vtables `_vt.19N64ControllerSystem` and `_vt.16ControllerDevice`.
+- Rejected `func_800489D0` and `func_80048A00` (`open`): both are slots of vtable `_vt.16ControllerDevice`, in
   the trailing virtual run. One object.
 
 ### src/main/tu_49630
 Purpose: three stream classes.
-- A, `func_80048A30`..`func_80048E48`: the ROM stream base, read by PI DMA (osPiStartDma,
-  osInvalDCache, a message queue). Vtable `D_80004F90`; its methods sit in about 30 derived vtables.
-  Ctor `func_80048E48` and dtor `func_80048E00` are called from many TUs. Private `.data` is
+- A, `func_80048A30`..`__7RomFile`: the ROM stream base, read by PI DMA (osPiStartDma,
+  osInvalDCache, a message queue). Vtable `_vt.7RomFile`; its methods sit in about 30 derived vtables.
+  Ctor `__7RomFile` and dtor `_._7RomFile` are called from many TUs. Private `.data` is
   `D_800768B0`..`D_800768D0`.
-- B, `func_80048E80`..`func_80049134`: a Controller Pak file stream. Vtable `D_80005020`, ctor
-  `func_800490F4`. It calls tu_477C0's pak requests and derives from tu_462D0's class B.
-- C, `func_80049150`..`func_800493E0`: a multiple-inheritance class. Vtable `D_800050C0` plus
-  `D_800050E8`, which overrides tu_4A000's pak-manager vtable. Ctor `func_80049324`, dtor
-  `func_8004928C`.
+- B, `func_80048E80`..`_._12Unk_80005020`: a Controller Pak file stream. Vtable `_vt.12Unk_80005020`, ctor
+  `__12Unk_80005020`. It calls tu_477C0's pak requests and derives from tu_462D0's class B.
+- C, `func_80049150`..`_._12Unk_800050E8`: a multiple-inheritance class. Vtable `_vt.12Unk_800050C0` plus
+  `_vt.12Unk_800050E8`, which overrides tu_4A000's pak-manager vtable. Ctor `__12Unk_800050C0`, dtor
+  `_._12Unk_800050C0`.
 
 Cuts:
-- **Cut before `func_80048E80`, proven.** Verdict `open+` (`D_80004F90` left, `D_80005020` right).
+- **Cut before `func_80048E80`, proven.** Verdict `open+` (`_vt.7RomFile` left, `_vt.12Unk_80005020` right).
   Each vtable holds only its own side's functions; inherited slots don't count. All `.data` belongs
   to A. Backends differ: A uses PI DMA, B uses Controller Pak requests. Derived stream classes live
   in their own objects elsewhere (tu_462D0's class B, tu_465A0).
-- **Cut before `func_80049150`, likely.** Verdict `open+` (`D_80005020` left,
-  `D_800050C0`/`D_800050E8` right). The classes and vtables are separate and no calls cross. But both
+- **Cut before `func_80049150`, likely.** Verdict `open+` (`_vt.12Unk_80005020` left,
+  `_vt.12Unk_800050C0`/`_vt.12Unk_800050E8` right). The classes and vtables are separate and no calls cross. But both
   sides lean on tu_477C0/tu_4A000 pak code, so the semantic evidence is only a change of class.
-- Rejected `func_80048E00` (`open`): it splits A's ctor/dtor from A's vtable methods.
-  Rejected `func_80048FD0` and `func_800490E0` (`open+`): inside B.
+- Rejected `_._7RomFile` (`open`): it splits A's ctor/dtor from A's vtable methods.
+  Rejected `sync__12Unk_80005020` and `rawClose__12Unk_80005020` (`open+`): inside B.
   Rejected `func_80049170` and `func_800491D0` (`open+`): inside C.
-  Rejected `func_800493B0` and `func_800493E0` (`open`): C's trailing run and its own vtable slot.
+  Rejected `func_800493B0` and `_._12Unk_800050E8` (`open`): C's trailing run and its own vtable slot.
 
 ### src/main/tu_4A000
-Purpose: left, `func_80049400`..`func_80049D54`, is the Controller Pak manager (vtable
-`D_800051A0`, switch tables on pak status, tu_477C0 requests). Its ctor/dtor
-`func_80049D54`/`func_80049D0C` call tu_462D0's class A. Right, `func_80049DC0`..`func_8004A0C0`, is
-a sorted name table (qsort, toupper, strnicmp) derived from the tu_46B40 reader (vtable `D_800052E0`,
-ctor `func_8004A064` → `func_80046950`), used by tu_8D9F0.
-- **Cut before `func_80049DC0`, proven.** Verdict `open+` (jump tables and `D_800051A0` left,
-  `D_800052E0` right, in order). The vtables are disjoint. The trailing run
+Purpose: left, `func_80049400`..`__12Unk_800051A0`, is the Controller Pak manager (vtable
+`_vt.12Unk_800051A0`, switch tables on pak status, tu_477C0 requests). Its ctor/dtor
+`__12Unk_800051A0`/`_._12Unk_800051A0` call tu_462D0's class A. Right, `prepare__12Unk_800052E0`..`_._12Unk_800052E0`, is
+a sorted name table (qsort, toupper, strnicmp) derived from the tu_46B40 reader (vtable `_vt.12Unk_800052E0`,
+ctor `__12Unk_800052E0` → `__13GolFileParser`), used by tu_8D9F0.
+- **Cut before `prepare__12Unk_800052E0`, proven.** Verdict `open+` (jump tables and `_vt.12Unk_800051A0` left,
+  `_vt.12Unk_800052E0` right, in order). The vtables are disjoint. The trailing run
   `func_80049DA0`..`func_80049DB4` ends the left object. No calls cross. Callers differ (tu_49630
   vs tu_8D9F0), and so do the bases (tu_462D0's A vs the tu_46B40 reader).
 - Rejected `func_80049DA0` (`open+`): it would open the right object with a class-body run.
-  Rejected `func_8004A0B0` and `func_8004A0C0` (`open`): the right object's trailing run and virtual.
+  Rejected `isReady__12Unk_800052E0` and `_._12Unk_800052E0` (`open`): the right object's trailing run and virtual.
 
 ### src/main/tu_4B220
 Purpose: helpers for a 32-entry flag array (count bit31/bit30 flags, clear). All four are used by
@@ -114,8 +114,8 @@ tu_932C0.
 Purpose: the heap allocator. Free-list blocks have packed headers: 25-bit size, flag bits, and a
 6-bit heap id at bit 26. The callers are in tu_4B7D0.
 - Rejected `func_8004A770` (`open`): it is not a function start (see Outside scope).
-  Rejected `func_8004AAF0` (`open`): same heap struct (+0..+0x14) as the rest, and called by
-  `func_8004AB78`. One object.
+  Rejected `init__4Heap` (`open`): same heap struct (+0..+0x14) as the rest, and called by
+  `bind__4HeapPUcUlUlUl`. One object.
 
 ### src/main/tu_4BF70
 Purpose: the global heap instance (static ctor `func_8004B370` initialises `D_800768F0`), the
@@ -257,8 +257,8 @@ tu_94AA0, tu_96EA0 and tu_98090.
 
 ### src/seg2/tu_932C0
 Purpose: a settings/map object. It has a flag set at +0xB8 (tu_4B220 helpers) and five "NONE" name
-slots ("Map: On"). Ctor is `func_800CAFA0`, then come the bit set/test accessors.
-- Rejected `func_800CAFA0` (`open`): it builds the +0xB8 flag set that `func_800CAEE0`..`func_800CAF48`
+slots ("Map: On"). Ctor is `__12Unk_800CAFA0`, then come the bit set/test accessors.
+- Rejected `__12Unk_800CAFA0` (`open`): it builds the +0xB8 flag set that `func_800CAEE0`..`func_800CAF48`
   read.
   Rejected `func_800CB040` and `func_800CB080` (`open`): the trailing class-body accessors. One object.
 
@@ -273,7 +273,7 @@ Purpose: the DMB scene-data container (singleton `D_801272E0`), filled by tu_8AB
 
 ### src/seg2/tu_93B60
 Purpose: GameData path/string helpers (base path `D_80076404`) and singleton `D_801272F0`.
-- Rejected `func_800CB930` (`open`): the trailing singleton pair. One object.
+- Rejected `__12Unk_800CB930` (`open`): the trailing singleton pair. One object.
 
 ### src/seg2/tu_93D30
 Purpose: an event/handler registry singleton (`D_80127304`). It has two arrays of 12-byte linked
@@ -348,10 +348,10 @@ wrapping tu_984C0 base methods. Both are called from tu_86D20.
 
 ## cuts
 ```
-src/main/tu_462D0	func_800457C0	proven	open+; vtable D_800048D0 class (status setters run ends it) vs ROM-stream subclass D_80004920
-src/main/tu_49630	func_80048E80	proven	open+; PI-DMA stream base (vtable D_80004F90, all .data) vs Controller Pak stream D_80005020
-src/main/tu_49630	func_80049150	likely	open+; separate class D_800050C0/D_800050E8 (MI over tu_4A000 pak manager), no cross calls
-src/main/tu_4A000	func_80049DC0	proven	open+; pak manager D_800051A0 + trailing run vs sorted name table D_800052E0 (reader subclass)
+src/main/tu_462D0	close__12SaveGameFile	proven	open+; vtable _vt.12Unk_800048D0 class (status setters run ends it) vs ROM-stream subclass _vt.12SaveGameFile
+src/main/tu_49630	func_80048E80	proven	open+; PI-DMA stream base (vtable _vt.7RomFile, all .data) vs Controller Pak stream _vt.12Unk_80005020
+src/main/tu_49630	func_80049150	likely	open+; separate class _vt.12Unk_800050C0/_vt.12Unk_800050E8 (MI over tu_4A000 pak manager), no cross calls
+src/main/tu_4A000	prepare__12Unk_800052E0	proven	open+; pak manager _vt.12Unk_800051A0 + trailing run vs sorted name table _vt.12Unk_800052E0 (reader subclass)
 src/main/tu_4ECE0	func_8004E250	proven	open+; SMB loader vs SRB loader, different consumers; loaders are one per object
 src/seg2/tu_88A80	func_800C1120	proven	open+; cinema state D_800B1C40 (+private .data) vs main-level state D_800B1CB0; one state class per object
 src/seg2/tu_8AB10	func_800C28A0	proven	open+; BBB loader vs .DMB loader (tu_93480 consumer); loaders are one per object
@@ -363,12 +363,12 @@ src/seg2/tu_96EA0	func_800CEC50	proven	open+; string-record subclass D_800B4960 
 
 ## purpose
 ```
-src/main/tu_462D0	two classes: status base (vtable D_800048D0) and buffered ROM-stream subclass (D_80004920)
-src/main/tu_465A0	file-opening class (vtable D_800049C8) with a stream subclass (D_800049F0)
-src/main/tu_46B40	typed value reader (fixed-point reads, jump tables; vtable D_80004CA0) and .txt name helpers
+src/main/tu_462D0	two classes: status base (vtable _vt.12Unk_800048D0) and buffered ROM-stream subclass (_vt.12SaveGameFile)
+src/main/tu_465A0	file-opening class (vtable _vt.14GolStringTable) with a stream subclass (_vt.12Unk_800049F0)
+src/main/tu_46B40	typed value reader (fixed-point reads, jump tables; vtable _vt.13GolFileParser) and .txt name helpers
 src/main/tu_477C0	controller / Controller Pak / rumble service thread with message-queue request wrappers
-src/main/tu_49630	PI-DMA ROM stream base (D_80004F90), Controller Pak stream (D_80005020), MI pak class (D_800050C0)
-src/main/tu_4A000	Controller Pak manager (D_800051A0) and sorted name table on the reader (D_800052E0)
+src/main/tu_49630	PI-DMA ROM stream base (_vt.7RomFile), Controller Pak stream (_vt.12Unk_80005020), MI pak class (_vt.12Unk_800050C0)
+src/main/tu_4A000	Controller Pak manager (_vt.12Unk_800051A0) and sorted name table on the reader (_vt.12Unk_800052E0)
 src/main/tu_4B220	32-entry flag array helpers for tu_932C0
 src/main/tu_4B2F0	heap allocator (free-list blocks with packed size/flag/id headers)
 src/main/tu_4BF70	global heap instance (static ctor), heap stack, operator new/delete
@@ -409,10 +409,10 @@ src/seg2/tu_9C470	sin-driven update and singleton wrapper (D_80127670) over tu_9
 early `jr $ra`, and spimdisasm split there. GCC 2.8 has no sibling calls, so a `b*`/`j` to a
 `func_` label is always internal. Each of these labels should be merged into the function named
 after "in":
-- main: `func_80045CB0` and `func_80045CD8` (in `func_80045C9C`); `func_800466C8` (in
-  `func_800466B4`); `func_800483A8`, `func_800483B4` and `func_800483BC` (in `func_8004836C`);
-  `func_80048680` and `func_80048694` (in `func_80048648`); `func_80048D40` (in `func_80048D28`);
-  `func_8004A770` (in `func_8004A6F0`); `func_8004AA4C` (in `func_8004A8C4`); `func_8004D6B0` (in
+- main: `func_80045CB0` and `func_80045CD8` (in `getEntry__14GolStringTableUs`); `func_800466C8` (in
+  `getExtension__13GolFileParser`); `func_800483A8`, `func_800483B4` and `func_800483BC` (in `func_8004836C`);
+  `func_80048680` and `func_80048694` (in `getButtonState__16ControllerDevicel`); `func_80048D40` (in `seek__7RomFileUl`);
+  `func_8004A770` (in `alloc__4HeapUl`); `func_8004AA4C` (in `free__4HeapPv`); `func_8004D6B0` (in
   `func_8004D614`).
 - seg2: `func_800CB360` (in `func_800CB344`); `func_800CB690` (in `func_800CB664`);
   `func_800CD744` (in `func_800CD720`); `func_800CD9A0` and `func_800CD9B8` (in `func_800CD970`);

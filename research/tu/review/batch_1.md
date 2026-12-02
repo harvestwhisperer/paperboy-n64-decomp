@@ -11,11 +11,11 @@ How to read the evidence:
   TUs, at 0x80000B68 (tu_D260) and 0x800018F8 (tu_1F7F0).
 - **Rodata ordering is weak evidence here.** Vtables sit at the end of an object's rodata (tu_8EB0,
   tu_9E10, tu_8DA0, tu_D260), or straight after the functions that first need them (tu_146D0:
-  floats of func_80014FBC follow the vtable). So "vtable before a later function's constants" does
+  floats of __13GolCameraBase follow the vtable). So "vtable before a later function's constants" does
   not separate objects.
 - **Inline-virtual copy.** The 0x1C-byte inline-virtual copy that calls tu_49630 has 7 identical
   copies: 800091EC, 8000CB14, 8001EBD0, 8003DCA4, 8003E22C, 8003FB6C, 80045F18. The variant that
-  calls `func_800468E8` has 19 copies: 80011614, 80020F18, 80021904, … Each copy sits in the object
+  calls `_._13GolFileParser` has 19 copies: 80011614, 80020F18, 80021904, … Each copy sits in the object
   that emits the loader vtable holding it, usually at or near the object's end (kind f).
 
 ## src/main/tu_7660
@@ -52,7 +52,7 @@ How to read the evidence:
 - **Purpose:**
   - func_800081A0 is a free function. It runs func_80045288 over the 0x34-byte entries of
     `(*D_8006AB04)->0x48`, then copies "GAMEDATA" into the current-directory buffer D_80076404.
-  - The rest is a small class with vtable D_80000680: dtor 80008230, ctor 8000827C, setters on
+  - The rest is a small class with vtable _vt.12Unk_80000680: dtor 80008230, ctor 8000827C, setters on
     +0x8/+0xC. Its base methods are the 12 empty stubs in tu_D260.
 - **Cut, likely: func_80008230.**
   - The verdict is `open+`: the string at 0x80000670 (0x10 bytes) is used only by 800081A0, and the
@@ -64,7 +64,7 @@ How to read the evidence:
 ## src/main/tu_8EB0
 
 - **Purpose:** the game-flow singleton class.
-  - func_800082B0 stores `this` in D_8006AB10; func_800091C0 (its deleting dtor) clears it.
+  - __14GameSubContext stores `this` in D_8006AB10; _._14GameSubContext (its deleting dtor) clears it.
   - Strings: "TITLES", "PLAYER", "GAMEEND", "\GameData\nothing.txt".
   - Its sub-object vtable D_80000770 ends with the inline copy 800091EC.
 - **Rejected:**
@@ -85,15 +85,15 @@ How to read the evidence:
 
 - **Purpose (two objects):**
   1. 8000C660–8000CB14: 12 empty virtual stubs, then an abstract base class.
-     - The stubs are inherited unchanged by D_800005F8, D_80000680 and D_800B1938.
-     - The base class has vtable D_80000A60 (with pure virtuals), dtor C7D4 and ctor C8E0.
+     - The stubs are inherited unchanged by _vt.11GameContext, _vt.12Unk_80000680 and D_800B1938.
+     - The base class has vtable _vt.6GolApp (with pure virtuals), dtor C7D4 and ctor C8E0.
      - C8E0 builds two members with vtable D_80000AE0.
      - Then come the unused accessors C9B8–CB08 on the same fields (+0x68…+0x98), and the inline copy
        CB14 (in D_80000AE0).
   2. 8000CB30–8000D6B4:
      - The static object D_80079460: ctor-list CB30, dtor-list CB60. Its derived vtable is
-       D_80003278 in tu_39890; its base is the abstract D_80000BF8 with dtor D120.
-     - The derived display/system class with vtable D_80000B78: ctor D0B0 (called from tu_7FE0),
+       _vt.12Unk_80003278 in tu_39890; its base is the abstract _vt.12Unk_80000BF8 with dtor D120.
+     - The derived display/system class with vtable _vt.12Unk_80000B78: ctor D0B0 (called from tu_7FE0),
        dtor D040. CB9C reads `osTvType`; the class also uses `osGetTime`.
      - Generic string utilities D150–D620:
        - D150 parses a decimal string to a float.
@@ -105,12 +105,12 @@ How to read the evidence:
        table D_8006ADE0.
 - **Cut, proven: func_8000CB30.**
   - `.rodata` has junk at 0x80000B68–0x80000B70, after the 0x88-byte vtable D_80000AE0. In us it is
-    "ere open"; in pal it is 0D0A0D0A 0D0A0D0A. So D_80000A60/D_80000AE0 end one object and
+    "ere open"; in pal it is 0D0A0D0A 0D0A0D0A. So _vt.6GolApp/D_80000AE0 end one object and
     D_80000B70 starts the next. That pins the cut between C8E0 (last user of D_80000AE0) and CB60
-    (first user of D_80000BF8).
+    (first user of _vt.12Unk_80000BF8).
   - Among the aligned starts there, only CB30 lies after CB14, the inline copy that belongs with
     vtable D_80000AE0 (kind f, the same placement as 800091EC at the end of tu_8EB0).
-  - Kind c: D_80000B78's class derives from D_80000A60's. It inherits C71C and C780 and calls the base
+  - Kind c: _vt.12Unk_80000B78's class derives from _vt.6GolApp's. It inherits C71C and C780 and calls the base
     ctor and dtor C8E0/C7D4 across the cut, which is ordinary cross-file inheritance.
   - Kind g: the cut puts the ctor/dtor pair in the second object.
 - **Rejected:**
@@ -147,8 +147,8 @@ How to read the evidence:
 ## src/main/tu_11570
 
 - **Purpose:**
-  1. 80010970–80010C74: a class with vtable D_80000DA0 (33 entries).
-     - Its ctor C14 calls the base ctor func_80016A90 (tu_17440).
+  1. 80010970–80010C74: a class with vtable _vt.18GolCommonDrawState (33 entries).
+     - Its ctor C14 calls the base ctor __12GolDrawState (tu_17440).
      - It has a child list (+0x18 head, +0x44 next: A10 removes, A6C adds), stubs, and accessors.
   2. 80010C90–80010F34: a 0x34-byte key/element struct.
      - C90 parses it with the tu_46B40 tokenizer and a jump table.
@@ -156,7 +156,7 @@ How to read the evidence:
      - The .adb class (tu_11B40) uses it as an array element, and so do tu_1F7F0, tu_90C10 and
        tu_C2F00.
 - **Cut, proven: func_80010C90.**
-  - The verdict is `open+`: vtable D_80000DA0 lies at 0x80000DA0–0x80000EB0; jtbl_80000EB0 and the
+  - The verdict is `open+`: vtable _vt.18GolCommonDrawState lies at 0x80000DA0–0x80000EB0; jtbl_80000EB0 and the
     floats ED0/ED4 serve the right side.
   - Kind b: the caller sets are disjoint (left: tu_2A500, tu_318E0, tu_EDB10; right: tu_11B40,
     tu_1F7F0, tu_8FDA0, tu_90C10, tu_C2F00), and there are no cross calls.
@@ -174,7 +174,7 @@ How to read the evidence:
 - **Purpose:** the ".adb" animation-database class.
   - It holds an array of 0x34-byte elements (the struct from tu_11570) at +0x28, with the count at
     +0x2C.
-  - It has a loader vtable D_80000EF0 with the inline copy 80011614.
+  - It has a loader vtable _vt.12Unk_80000EF0 with the inline copy 80011614.
   - 80011500 is the global setter for D_8006F600, called from tu_7FE0.
   - The rest are accessors.
   - The TU-end junk in `.rodata` at 0x80000FD8 reads "version ".
@@ -186,7 +186,7 @@ How to read the evidence:
 - **Purpose:** the ".bmp" image reader class with vtable D_80001068. Its ctor 80013A70 is used for the
   static D_8006F630 in tu_1AA60.
 - **Rejected:**
-  - 80013AB0: in D_80001068 together with every other function of the TU.
+  - 80013AB0: in _vt.10GolBmpFile together with every other function of the TU.
 
 ## src/main/tu_146D0
 
@@ -209,7 +209,7 @@ How to read the evidence:
 ## src/main/tu_168C0
 
 - **Purpose:** an abstract list-node base class.
-  - Vtable D_80001140 holds only pure virtuals.
+  - Vtable _vt.16GolTransformBase holds only pure virtuals.
   - The ctor is 80015D44. 80015CC0 unlinks a node and 80015D20 links one.
 - **Rejected:**
   - 80015CE0: not a function start.
@@ -218,7 +218,7 @@ How to read the evidence:
 ## src/main/tu_16970
 
 - **Purpose:** an image/surface base class.
-  - Vtable D_80001258 is inherited by about 10 classes.
+  - Vtable _vt.10GolSurface is inherited by about 10 classes.
   - It has a pixel-format descriptor at +0, dimensions and flags up to +0x28, and the vtable at +0x2C.
   - The rest are accessors and thunks into tu_16110.
 - **Rejected:**
@@ -226,7 +226,7 @@ How to read the evidence:
 
 ## src/main/tu_17440
 
-- **Purpose:** the base class with vtable D_800012D0 (list/owner management), base of tu_11570's
+- **Purpose:** the base class with vtable _vt.12GolDrawState (list/owner management), base of tu_11570's
   class. It ends in an accessor tail.
 - **Rejected:**
   - 80016890, 800168C0, 800168D0, 80016A60: all in D_800012D0.
@@ -234,7 +234,7 @@ How to read the evidence:
 
 ## src/main/tu_177B0
 
-- **Purpose:** a small image-derived class with vtable D_80001320 (base in tu_16970).
+- **Purpose:** a small image-derived class with vtable _vt.17GolDisplaySurface (base in tu_16970).
 - **Rejected:**
   - 80016C70: an inline copy at the end.
 
@@ -247,7 +247,7 @@ How to read the evidence:
 ## src/main/tu_18120
 
 - **Purpose:** the font class ("Incomplete font image: %s\nmissing character %x\n").
-  - Vtable D_80001580; static instance D_8008CA40 with ctor/dtor 80018F2C/80018F6C.
+  - Vtable _vt.11GolFontBase; static instance D_8008CA40 with ctor/dtor 80018F2C/80018F6C.
   - The rest are font accessors (colour +0x38, flags +0x28).
 - **Rejected:**
   - 80019DB0, 80019E00: font accessors in the tail.
@@ -274,7 +274,7 @@ How to read the evidence:
 
 - **Purpose (two objects):**
   1. 8001EBF0–8001FFC8 and 8002004C–800203DC: an animated-object class.
-     - Vtable D_80001820, ctor 8002004C. Its base methods are in tu_21B40 and tu_23450.
+     - Vtable _vt.12Unk_80001820, ctor 8002004C. Its base methods are in tu_21B40 and tu_23450.
      - It samples .adb keys through 80020860/80020B00.
      - It ends in accessors. 80020330–800203DC use the helper 8001FF28.
   2. 80020410–80020F34: the ".adb" loader/sampler.
@@ -282,7 +282,7 @@ How to read the evidence:
      - 80020860/80020B00 interpolate position and rotation keys.
      - 80020DA4 is the global setter for D_80070B00, called from tu_7FE0.
      - 80020DB0–80020EF8 are helpers that tu_11B40 calls.
-     - Loader vtable D_80001910; its inline copy 80020F18 ends the object.
+     - Loader vtable _vt.12Unk_80001910; its inline copy 80020F18 ends the object.
 - **Cut, proven: func_80020410.**
   - `.rodata` has junk at 0x800018F8–0x80001900: 80009F20 80009F20 in us, "ocated;\r" in pal. No
     alignment inside one object needs this gap (D_80001900 is a word). So D_800018F4 (used by
@@ -310,10 +310,10 @@ How to read the evidence:
   2. 80021380–80021904: the ".gdb" material-library loader.
      - String "<name>: Material assignment failed".
      - Global setter 8002151C (D_80070B10, called from tu_7FE0).
-     - Loader vtable D_80001A10; its inline copy 80021904 is last.
+     - Loader vtable _vt.12Unk_80001A10; its inline copy 80021904 is last.
   3. 80021920–80022844: a 3D-object base class.
-     - Its methods fill D_80001AC0 (ctor 80022590) and are inherited by D_80001820 (tu_1F7F0),
-       D_80001D40 (tu_23450) and D_800BCB00 (tu_E5930).
+     - Its methods fill _vt.17GolOrientedEntity (ctor 80022590) and are inherited by _vt.12Unk_80001820 (tu_1F7F0),
+       _vt.14GolModelEntity (tu_23450) and D_800BCB00 (tu_E5930).
      - It uses tu_E2C0 maths.
 - **Cut, proven: func_80021380.**
   - The verdict is `open+`: the 0x10-byte vtable D_800019D0 is the Material object's only rodata;
@@ -323,8 +323,8 @@ How to read the evidence:
   - Kind e: this is the same "element type, then database loader" split that tu_11570[C90…] and
     tu_11B40 show across a sure pad.
 - **Cut, proven: func_80021920.**
-  - The verdict is `open+`: the loader's rodata ends with vtable D_80001A10 at 0x80001AC0; the right
-    side has vtable D_80001AC0 and the floats at 0x80001B60.
+  - The verdict is `open+`: the loader's rodata ends with vtable _vt.12Unk_80001A10 at 0x80001AC0; the right
+    side has vtable _vt.17GolOrientedEntity and the floats at 0x80001B60.
   - Kind f: the loader's inline copy 80021904 sits directly before the cut, as 80020F18 does at the
     end of tu_1F7F0's loader.
   - Kind c: everything right of the cut fills 3D-object vtables. Nothing left of it does.
@@ -333,7 +333,7 @@ How to read the evidence:
 - **Rejected:**
   - 21180, 211B0, 211E0, 21260, 21290, 212E0, 21310, 21320, 21350: Material accessors.
   - 218F0: the loader's init.
-  - 220D0: D_80001AC0 holds methods on both sides of it.
+  - 220D0: _vt.17GolOrientedEntity holds methods on both sides of it.
 
 ## Outside scope
 
@@ -353,12 +353,12 @@ How to read the evidence:
     8002014C, 800201C4 and 800202B8.
 - **Spurious `ro:order` from cross-TU constant references.** The scan counts these as the TU's own
   rodata.
-  - tu_D260: func_8000CB30 and func_8000D0B0 reference D_80003278, a vtable in tu_39890's rodata. That
+  - tu_D260: func_8000CB30 and __12Unk_80000B78 reference _vt.12Unk_80003278, a vtable in tu_39890's rodata. That
     makes D150, D200, D270 and D2C0 `ro-no ro:order`.
-  - Without D_80003278, a cut at **func_8000D150** would be `open+`: the left side uses D_80000B70,
-    D_80000B78 and D_80000BF8; the right uses the 0x10-aligned D_80000CE0 "." and D_80000CE4 "".
+  - Without _vt.12Unk_80003278, a cut at **func_8000D150** would be `open+`: the left side uses D_80000B70,
+    _vt.12Unk_80000B78 and _vt.12Unk_80000BF8; the right uses the 0x10-aligned D_80000CE0 "." and D_80000CE4 "".
   - Semantically D150–D690 are generic string/8.3-name utilities with no calls to or from the
-    D_80000B78 class, and callers in about 40 seg2/seg3 TUs.
+    _vt.12Unk_80000B78 class, and callers in about 40 seg2/seg3 TUs.
   - I would rate it likely. The coordinator should rescan with foreign labels excluded.
   - tu_1AA60: func_80019E60 copies the 8-byte constant D_80002430 from tu_29B80's rodata. That causes
     the `ro:order` verdicts at 8001A470, 8001AD40, 8001ADA0–8001AEC0.
@@ -369,7 +369,7 @@ How to read the evidence:
 - **Labels that absorb end-of-TU junk.**
   - D_80000AE0 is 0x88 + 8 bytes of junk.
   - D_80000ED4 (tu_11570) continues into "thou…" junk at 0x80000ED8.
-  - D_80000FA0 (tu_11B40) ends in "version ".
+  - _vt.12Unk_80000FA0 (tu_11B40) ends in "version ".
   - D_80000770 (tu_8EB0) ends in "e \"gvtx.".
   - D_80000CE4 (tu_D260) is "" followed by "\r\n//TReal s".
 - **The .data owner of the cosine table may be wrong.** D_8006B5E0 (the random index, owner tu_D260)
@@ -385,7 +385,7 @@ How to read the evidence:
   - tu_10CC0: a 16-bit string class.
   - tu_D260: D150 parses a decimal string to a float; D5CC builds name.ext; D620 is a bounded
     strcat; D690 seeds the random table.
-  - func_8000FE7C (tu_109C0) fills every pure-virtual slot (`__pure_virtual`-like).
+  - __pure_virtual (tu_109C0) fills every pure-virtual slot (`__pure_virtual`-like).
   - tu_21B40: the Material class and the ".gdb" material library.
   - tu_1F7F0/tu_11B40: ".adb" animation data.
   - tu_12480: ".bmp" reader. tu_1BE30: ".img".
@@ -393,37 +393,37 @@ How to read the evidence:
 ## cuts
 ```
 src/main/tu_7FE0	func_80007660	likely	800073E0/8000752C are font-code<->ASCII converters used only by tu_4A000; rest is the main app object (sections silent)
-src/main/tu_8DA0	func_80008230	likely	open+: free GAMEDATA/list function 800081A0 vs small class with vtable D_80000680; disjoint callers
+src/main/tu_8DA0	_._12Unk_80000680	likely	open+: free GAMEDATA/list function 800081A0 vs small class with vtable _vt.12Unk_80000680; disjoint callers
 src/main/tu_D260	func_8000CB30	proven	rodata junk at 0x80000B68 (us "ere open", pal CRLF) ends base-class rodata; inline copy CB14 closes object 1; ctor/dtor + derived class follow
-src/main/tu_11570	func_80010C90	proven	open+: list class with vtable D_80000DA0 vs 0x34-byte .adb element struct; disjoint callers, no cross calls
-src/main/tu_1F7F0	func_80020410	proven	rodata junk at 0x800018F8 (us 80009F20x2, pal "ocated;\r"); .adb loader object (vtable D_80001910, D_80070B00, copy 80020F18)
-src/main/tu_21B40	func_80021380	proven	open+: Material class (vtable D_800019D0) vs .gdb material-library loader (vtable D_80001A10); disjoint calls
-src/main/tu_21B40	func_80021920	proven	open+: loader ends with inline copy 80021904; 3D-object base class (vtable D_80001AC0, shared by 1820/1D40/BCB00) follows
+src/main/tu_11570	read__16CmbModelPartDataP13GolFileParser	proven	open+: list class with vtable _vt.18GolCommonDrawState vs 0x34-byte .adb element struct; disjoint callers, no cross calls
+src/main/tu_1F7F0	func_80020410	proven	rodata junk at 0x800018F8 (us 80009F20x2, pal "ocated;\r"); .adb loader object (vtable _vt.12Unk_80001910, D_80070B00, copy 80020F18)
+src/main/tu_21B40	func_80021380	proven	open+: Material class (vtable D_800019D0) vs .gdb material-library loader (vtable _vt.12Unk_80001A10); disjoint calls
+src/main/tu_21B40	func_80021920	proven	open+: loader ends with inline copy 80021904; 3D-object base class (vtable _vt.17GolOrientedEntity, shared by 1820/1D40/BCB00) follows
 ```
 
 ## purpose
 ```
 src/main/tu_7660	SDK sched.c-style RCP/VI scheduler (VIDEO/RSP/RDP msgs 666/667/668, client list at +0x668)
 src/main/tu_7FE0	font-code/ASCII converters + main application object (subsystem setup, error strings, segment loading, ctor/dtor)
-src/main/tu_8DA0	GAMEDATA directory/list reset function + small class with vtable D_80000680
+src/main/tu_8DA0	GAMEDATA directory/list reset function + small class with vtable _vt.12Unk_80000680
 src/main/tu_8EB0	game-flow singleton class (D_8006AB10; TITLES/PLAYER/GAMEEND)
 src/main/tu_9E10	audio paths (GAMEDATA\AUDIO\AUDION64, GAMEMSC) + audio-manager singleton (D_8006AB20, vtable D_80000830)
-src/main/tu_D260	12 base virtual stubs + abstract base class D_80000A60; derived system class D_80000B78 with static object D_80079460; string/8.3-name utilities; random seed
+src/main/tu_D260	12 base virtual stubs + abstract base class _vt.6GolApp; derived system class _vt.12Unk_80000B78 with static object D_80079460; string/8.3-name utilities; random seed
 src/main/tu_E2C0	vector/matrix maths (sqrtf/sinf/cosf, acos table D_8006C5F0)
 src/main/tu_10CC0	16-bit wide string class and wide-char helpers
-src/main/tu_11570	list-owning class with vtable D_80000DA0 + 0x34-byte .adb key/element struct
-src/main/tu_11B40	.adb animation database class (array of 0x34-byte elements, loader vtable D_80000EF0)
-src/main/tu_12480	.bmp image reader class (vtable D_80001068)
-src/main/tu_146D0	transform/orientation class with vtable D_800010C8 (sin/cos, pi/360)
+src/main/tu_11570	list-owning class with vtable _vt.18GolCommonDrawState + 0x34-byte .adb key/element struct
+src/main/tu_11B40	.adb animation database class (array of 0x34-byte elements, loader vtable _vt.12Unk_80000EF0)
+src/main/tu_12480	.bmp image reader class (vtable _vt.10GolBmpFile)
+src/main/tu_146D0	transform/orientation class with vtable _vt.13GolCameraBase (sin/cos, pi/360)
 src/main/tu_16110	pixel-format channel-mask helpers (shift/width/extract)
-src/main/tu_168C0	abstract list-node base class (vtable D_80001140, all pure virtual)
-src/main/tu_16970	image/surface base class (vtable D_80001258) with pixel-format accessors
-src/main/tu_17440	base class with vtable D_800012D0 (owner/list management), base of tu_11570's class
-src/main/tu_177B0	small image-derived class (vtable D_80001320)
-src/main/tu_17880	small class (vtable D_800013A0)
+src/main/tu_168C0	abstract list-node base class (vtable _vt.16GolTransformBase, all pure virtual)
+src/main/tu_16970	image/surface base class (vtable _vt.10GolSurface) with pixel-format accessors
+src/main/tu_17440	base class with vtable _vt.12GolDrawState (owner/list management), base of tu_11570's class
+src/main/tu_177B0	small image-derived class (vtable _vt.17GolDisplaySurface)
+src/main/tu_17880	small class (vtable _vt.22GdbModelIndexArrayBase)
 src/main/tu_18120	font class ("Incomplete font image"), static instance D_8008CA40
 src/main/tu_1AA60	image/texture class (vtable D_800015D0) with static readers D_8006F630/D_80070508
 src/main/tu_1BE30	.img image class with pixel-format converters
-src/main/tu_1F7F0	animated-object class (vtable D_80001820) + .adb animation loader/sampler
-src/main/tu_21B40	Material class + .gdb material-library loader + 3D-object base class (vtable D_80001AC0)
+src/main/tu_1F7F0	animated-object class (vtable _vt.12Unk_80001820) + .adb animation loader/sampler
+src/main/tu_21B40	Material class + .gdb material-library loader + 3D-object base class (vtable _vt.17GolOrientedEntity)
 ```

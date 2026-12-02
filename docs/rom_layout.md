@@ -29,7 +29,7 @@ then overwrites; seg2 and seg3 are loaded by code:
   calls into it.
 - **seg3**: `func_800C01F0` (seg2) clears 0x80129690–0x80148370 and loads `seg3_ROM_START` –
   `jam_ROM_START` to 0x80129690 through `func_80055CB0`; `func_800C0444` starts the same load
-  through `func_8004B100` (an asynchronous read?) and records it in `D_801258DC`/`D_801258D8`.
+  through `bind__8HeapPoolUlPUcUl` (an asynchronous read?) and records it in `D_801258DC`/`D_801258D8`.
   seg3 is the only code loaded there, so its vram is unique and no symbol needs a segment tag.
 
 `seg2`/`seg3` are placeholder segment names until their roles are known.
@@ -138,7 +138,7 @@ Junk after a jump table looks like more cases: stale code pointers relocate like
 into two such words; in `us` they point into another TU's function (`func_800C2BB0`), which only
 links while the table is in the same object as that function. The atlas gives the table its size
 (0x20) and the junk its own row (`D_800B5288`, raw words). Other tables end in zero words or, in
-`us` `jtbl_800052B0`, a pointer to a function start (`func_80044120`); both link as they are.
+`us` `jtbl_800052B0`, a pointer to a function start (`writeLine__9GolStreamPvl`); both link as they are.
 
 Commons (libultra's): the SN linker put each one right after the `.bss` statics of the first
 linked object that declares it, and relocated a `.data` pointer to a common to its address plus
@@ -159,8 +159,8 @@ right after junk is preferred), and
 
 - Pieces per version: `.rodata` 314, `.data` 151, `.bss` 35.
 - `.rodata` is file-local: of 2755 referenced labels, 2736 are used by their owner alone. The 19
-  used from another TU are vtables that a constructor elsewhere stores (`D_80003278`, three in
-  seg2, ...), tables shared by related classes in neighbouring TUs (`D_800037A8`, ...), libultra
+  used from another TU are vtables that a constructor elsewhere stores (`_vt.12Unk_80003278`, three in
+  seg2, ...), tables shared by related classes in neighbouring TUs (`_vt.12Unk_800037A8`, ...), libultra
   tables shared by two objects (`__osRcpImTable`-like `__osRcpImTable`, cosf/sinf), the linker lists,
   and the load addresses of seg2 (`D_800B1700`, = the end of main's `.bss`) and seg3
   (`D_80129690`).

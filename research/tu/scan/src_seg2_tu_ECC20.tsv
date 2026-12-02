@@ -1,20 +1,20 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80124840	func_80124840	380					3	0		start
-801249BC	func_801249BC	332	0	0	shared D_800BD370	-	0	0		no
-80124B08	func_80124B08	592	0	0	shared D_800BD370	-	0	0		no
-80124D58	func_80124D58	272	0	0	shared D_800BD370	-	0	0		no
-80124E68	func_80124E68	8	0	0	shared D_800BD370	-	1	0		no
-80124E70	func_80124E70	8	1	1	shared D_800BD370	-	1	0		ro-no
-80124E78	func_80124E78	8	0	0	shared D_800BD370	-	1	0		no
-80124E80	func_80124E80	8	1	1	shared D_800BD370	-	1	0		ro-no
-80124E88	func_80124E88	8	0	0	shared D_800BD370	-	1	0		no
-80124E90	func_80124E90	156	1	1	shared D_800BD370	-	0	0		ro-no
-80124F2C	func_80124F2C	156	0	0	shared D_800BD370	-	0	0		no
-80124FC8	func_80124FC8	44	0	0	shared D_800BD370	-	1	0		no
-80124FF4	func_80124FF4	108	0	0	shared D_800BD370	-	0	0		no
-80125060	func_80125060	72	1	1	shared D_800BD370	-	1	0		ro-no
-801250A8	func_801250A8	64	0	0	shared D_800BD370	-	1	0		no
-801250E8	func_801250E8	28	0	0	shared D_800BD370	-	1	0		no
+801249BC	func_801249BC	332	0	0	shared _vt.12Unk_800BD370	-	0	0		no
+80124B08	func_80124B08	592	0	0	shared _vt.12Unk_800BD370	-	0	0		no
+80124D58	func_80124D58	272	0	0	shared _vt.12Unk_800BD370	-	0	0		no
+80124E68	func_80124E68	8	0	0	shared _vt.12Unk_800BD370	-	1	0		no
+80124E70	func_80124E70	8	1	1	shared _vt.12Unk_800BD370	-	1	0		ro-no
+80124E78	func_80124E78	8	0	0	shared _vt.12Unk_800BD370	-	1	0		no
+80124E80	func_80124E80	8	1	1	shared _vt.12Unk_800BD370	-	1	0		ro-no
+80124E88	func_80124E88	8	0	0	shared _vt.12Unk_800BD370	-	1	0		no
+80124E90	func_80124E90	156	1	1	shared _vt.12Unk_800BD370	-	0	0		ro-no
+80124F2C	func_80124F2C	156	0	0	shared _vt.12Unk_800BD370	-	0	0		no
+80124FC8	func_80124FC8	44	0	0	shared _vt.12Unk_800BD370	-	1	0		no
+80124FF4	func_80124FF4	108	0	0	shared _vt.12Unk_800BD370	-	0	0		no
+80125060	_._12Unk_800BD420	72	1	1	shared _vt.12Unk_800BD370	-	1	0		ro-no
+801250A8	__12Unk_800BD420	64	0	0	shared _vt.12Unk_800BD370	-	1	0		no
+801250E8	_._12Unk_800BD370	28	0	0	shared _vt.12Unk_800BD370	-	1	0		no
 80125104	func_80125104	8	0	0	-	-	0	0		no
 8012510C	func_8012510C	12	0	0	-	-	0	0		no
 80125118	func_80125118	12	0	0	-	-	0	0		no

@@ -12,13 +12,13 @@ INCLUDE_ASM("src/main/tu_42940", func_80041FD4);
 
 INCLUDE_ASM("src/main/tu_42940", func_80042004);
 
-INCLUDE_ASM("src/main/tu_42940", func_80042038);
+INCLUDE_ASM("src/main/tu_42940", init__12InputManager);
 
-INCLUDE_RODATA("src/main/tu_42940", D_800045E0);
+INCLUDE_RODATA("src/main/tu_42940", _vt.12InputManager);
 
-INCLUDE_ASM("src/main/tu_42940", func_800420A8);
+INCLUDE_ASM("src/main/tu_42940", _._12InputManager);
 
-INCLUDE_ASM("src/main/tu_42940", func_800420D8);
+INCLUDE_ASM("src/main/tu_42940", __12InputManager);
 
 INCLUDE_ASM("src/main/tu_42940", func_8004210C);
 

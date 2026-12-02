@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_RODATA("src/main/tu_24A30", D_80001D40);
+INCLUDE_RODATA("src/main/tu_24A30", _vt.14GolModelEntity);
 
 INCLUDE_ASM("src/main/tu_24A30", func_80023E30);
 
@@ -50,7 +50,7 @@ INCLUDE_ASM("src/main/tu_24A30", func_80024664);
 
 INCLUDE_ASM("src/main/tu_24A30", func_800246C8);
 
-INCLUDE_ASM("src/main/tu_24A30", func_8002475C);
+INCLUDE_ASM("src/main/tu_24A30", __14GolModelEntity);
 
 INCLUDE_ASM("src/main/tu_24A30", func_800247DC);
 

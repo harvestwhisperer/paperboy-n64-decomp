@@ -1,10 +1,10 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80039A20	func_80039A20	84					1	0		start
-80039A74	func_80039A74	32	0	0	shared D_800034F8	-	1	0		no
-80039A94	func_80039A94	12	0	0	shared D_800034F8	-	0	1		no
-80039AA0	func_80039AA0	148	1	1	shared D_800034F8	shared D_80074090	1	0		ro-no
-80039B34	func_80039B34	28	0	0	shared D_800034F8	shared D_80074090	1	0		no
-80039B50	func_80039B50	136	1	1	shared D_800034F8	shared D_80074090	1	0		ro-no
-80039BD8	func_80039BD8	244	0	0	shared D_800034F8	shared D_80074090	2	1		no
-80039CCC	func_80039CCC	72	0	0	shared D_800034F8	-	1	0		no
-80039D14	func_80039D14		0	0	shared D_800034F8	-	1	0		no
+80039A74	func_80039A74	32	0	0	shared _vt.6Bilby	-	1	0		no
+80039A94	func_80039A94	12	0	0	shared _vt.6Bilby	-	0	1		no
+80039AA0	func_80039AA0	148	1	1	shared _vt.6Bilby	shared D_80074090	1	0		ro-no
+80039B34	func_80039B34	28	0	0	shared _vt.6Bilby	shared D_80074090	1	0		no
+80039B50	func_80039B50	136	1	1	shared _vt.6Bilby	shared D_80074090	1	0		ro-no
+80039BD8	func_80039BD8	244	0	0	shared _vt.6Bilby	shared D_80074090	2	1		no
+80039CCC	_._6Bilby	72	0	0	shared _vt.6Bilby	-	1	0		no
+80039D14	__6Bilby		0	0	shared _vt.6Bilby	-	1	0		no

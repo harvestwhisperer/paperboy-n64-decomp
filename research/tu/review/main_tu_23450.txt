@@ -1,30 +1,30 @@
 # src/main/tu_23450  us rom 23450-24A30  vram 80022850-80023E30  42 functions
 # rodata: 12 labels 80001B70-80001D40
 # data: 1 labels 80070B20-80070B30
-# table D_80001BF8 (tu_23450, 21 ptrs): func_80023B68  + elsewhere tu_40CC0:5 tu_43DD0:8 tu_46B40:1 tu_49630:6
-# table D_80001CA8 (tu_23450, 17 ptrs): func_80022BE4 func_80023910 func_800237E4 func_80023908 func_80023A8C func_80022850 func_80022AFC func_800238FC func_800238B4 func_800238A8 func_80023898 func_800232E0 func_800237B4 func_80023788  + elsewhere tu_109C0:3
+# table _vt.12Unk_80001BF8 (tu_23450, 21 ptrs): _._12Unk_80001BF8  + elsewhere tu_40CC0:5 tu_43DD0:8 tu_46B40:1 tu_49630:6
+# table _vt.12GolModelBase (tu_23450, 17 ptrs): func_80022BE4 func_80023910 func_800237E4 func_80023908 _._12GolModelBase func_80022850 func_80022AFC func_800238FC func_800238B4 func_800238A8 func_80023898 func_800232E0 func_800237B4 func_80023788  + elsewhere tu_109C0:3
 # table D_80002C58 (tu_2F750, 18 ptrs): func_80022BE4 func_80023910 func_800237E4 func_800238FC func_800238B4 func_800238A8 func_80023898 func_800232E0 func_800237B4 func_80023788 func_80022850  + elsewhere tu_2F750:7
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_80022850 | 80022850 | 0x2AC | - | - | tbl:D_80001CA8 tbl:D_80002C58 tu_2F750:1 | - | tu_21F80 tu_40D10 tu_46B40 tu_4BF70 | 4: .gdb ||  | - | - | -
-no | func_80022AFC | 80022AFC | 0xE8 | - | func_80023A8C | tbl:D_80001CA8 tu_2F750:1 | - | _op_vdel tu_21F80 | 0 | - | - | -
-no | func_80022BE4 | 80022BE4 | 0x41C | - | - | tbl:D_80001CA8 tbl:D_80002C58 | - | _op_vnew tu_46B40 tu_4BF70 | 2 | -; shared 1 | - | -
+START | func_80022850 | 80022850 | 0x2AC | - | - | tbl:_vt.12GolModelBase tbl:D_80002C58 tu_2F750:1 | - | tu_21F80 tu_40D10 tu_46B40 tu_4BF70 | 4: .gdb ||  | - | - | -
+no | func_80022AFC | 80022AFC | 0xE8 | - | _._12GolModelBase | tbl:_vt.12GolModelBase tu_2F750:1 | - | _op_vdel tu_21F80 | 0 | - | - | -
+no | func_80022BE4 | 80022BE4 | 0x41C | - | - | tbl:_vt.12GolModelBase tbl:D_80002C58 | - | _op_vnew tu_46B40 tu_4BF70 | 2 | -; shared 1 | - | -
 ro-no ro:shared D_80001B70 da:- | func_80023000 | 80023000 | 0x2E0 | - | - | - | - | _op_vdel _op_vnew tu_4BF70 tu_E2C0 | 1 | -; shared 1 | - | -
-ro-no ro:shared D_80001B70 da:- | func_800232E0 | 800232E0 | 0x358 | - | - | tbl:D_80001CA8 tbl:D_80002C58 | - | sqrtf | 4 | - | - | -
+ro-no ro:shared D_80001B70 da:- | func_800232E0 | 800232E0 | 0x358 | - | - | tbl:_vt.12GolModelBase tbl:D_80002C58 | - | sqrtf | 4 | - | - | -
 no | func_80023638 | 80023638 | 0x144 | - | - | tu_10B520:1 | - | - | 0 | - | - | -
 no | func_8002377C | 8002377C | 0xC | - | - | tu_7FE0:1 | - | - | 0 | -; shared 1 | - | -
-no | func_80023788 | 80023788 | 0x2C | - | - | tbl:D_80001CA8 tbl:D_80002C58 | - | - | 0 | - | - | -
-no | func_800237B4 | 800237B4 | 0x30 | - | - | tbl:D_80001CA8 tbl:D_80002C58 | - | - | 0 | - | - | -
-no | func_800237E4 | 800237E4 | 0xB4 | - | - | tbl:D_80001CA8 tbl:D_80002C58 | - | tu_29ED0 tu_4BF70 | 1 | -; shared 1 | - | -
-no | func_80023898 | 80023898 | 0x10 | - | - | tbl:D_80001CA8 tbl:D_80002C58 | - | - | 0 | - | - | -
-no | func_800238A8 | 800238A8 | 0xC | - | - | tbl:D_80001CA8 tbl:D_80002C58 | - | - | 0 | - | - | -
-no | func_800238B4 | 800238B4 | 0x48 | - | - | tbl:D_80001CA8 tbl:D_80002C58 | - | - | 0 | - | - | -
-no | func_800238FC | 800238FC | 0xC | - | - | tbl:D_80001CA8 tbl:D_80002C58 | - | - | 0 | - | - | -
-no | func_80023908 | 80023908 | 0x8 | - | - | tbl:D_80001CA8 | - | - | 0 | - | - | -
-ro-no ro:shared D_80001B70 da:- | func_80023910 | 80023910 | 0xB0 | - | - | tbl:D_80001CA8 tbl:D_80002C58 | - | tu_28F80 tu_4BF70 | 1 | -; shared 1 | - | -
+no | func_80023788 | 80023788 | 0x2C | - | - | tbl:_vt.12GolModelBase tbl:D_80002C58 | - | - | 0 | - | - | -
+no | func_800237B4 | 800237B4 | 0x30 | - | - | tbl:_vt.12GolModelBase tbl:D_80002C58 | - | - | 0 | - | - | -
+no | func_800237E4 | 800237E4 | 0xB4 | - | - | tbl:_vt.12GolModelBase tbl:D_80002C58 | - | tu_29ED0 tu_4BF70 | 1 | -; shared 1 | - | -
+no | func_80023898 | 80023898 | 0x10 | - | - | tbl:_vt.12GolModelBase tbl:D_80002C58 | - | - | 0 | - | - | -
+no | func_800238A8 | 800238A8 | 0xC | - | - | tbl:_vt.12GolModelBase tbl:D_80002C58 | - | - | 0 | - | - | -
+no | func_800238B4 | 800238B4 | 0x48 | - | - | tbl:_vt.12GolModelBase tbl:D_80002C58 | - | - | 0 | - | - | -
+no | func_800238FC | 800238FC | 0xC | - | - | tbl:_vt.12GolModelBase tbl:D_80002C58 | - | - | 0 | - | - | -
+no | func_80023908 | 80023908 | 0x8 | - | - | tbl:_vt.12GolModelBase | - | - | 0 | - | - | -
+ro-no ro:shared D_80001B70 da:- | func_80023910 | 80023910 | 0xB0 | - | - | tbl:_vt.12GolModelBase tbl:D_80002C58 | - | tu_28F80 tu_4BF70 | 1 | -; shared 1 | - | -
 ro-no ro:shared D_80001B70 da:- | func_800239C0 | 800239C0 | 0xCC | - | - | tu_2F750:1 | - | _op_vnew tu_28F80 tu_4BF70 | 1 | -; shared 1 | - | -
-no | func_80023A8C | 80023A8C | 0x5C | - | - | tbl:D_80001CA8 tu_2F750:1 | func_80022AFC | tu_21F80 tu_4BF70 | 1 | - | - | -
-no | func_80023AE8 | 80023AE8 | 0x80 | - | - | tu_2F750:1 | - | tu_21F80 | 3 | - | - | -
-no | func_80023B68 | 80023B68 | 0x1C | - | - | tbl:D_80001BF8 | - | tu_46B40 | 0 | - | - | 19: tu_10A650 tu_10B520 tu_10FA40 tu_11B40 tu_17910 tu_21010
+no | _._12GolModelBase | 80023A8C | 0x5C | - | - | tbl:_vt.12GolModelBase tu_2F750:1 | func_80022AFC | tu_21F80 tu_4BF70 | 1 | - | - | -
+no | __12GolModelBase | 80023AE8 | 0x80 | - | - | tu_2F750:1 | - | tu_21F80 | 3 | - | - | -
+no | _._12Unk_80001BF8 | 80023B68 | 0x1C | - | - | tbl:_vt.12Unk_80001BF8 | - | tu_46B40 | 0 | - | - | 19: tu_10A650 tu_10B520 tu_10FA40 tu_11B40 tu_17910 tu_21010
 no | func_80023B84 | 80023B84 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
 no | func_80023B94 | 80023B94 | 0xC | - | - | - | - | - | 0 | - | - | 9: tu_108960 tu_17910 tu_41CE0 tu_43650 tu_90C10 tu_B38C0
 open ro:- da:- | func_80023BA0 | 80023BA0 | 0x10 | - | - | - | - | - | 0 | - | - | -

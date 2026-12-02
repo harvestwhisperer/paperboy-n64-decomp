@@ -10,9 +10,9 @@ INCLUDE_RODATA("src/main/tu_27B10", D_80002150);
 
 INCLUDE_ASM("src/main/tu_27B10", func_80026F68);
 
-INCLUDE_RODATA("src/main/tu_27B10", D_80002158);
+INCLUDE_RODATA("src/main/tu_27B10", _vt.18GolPalettedTexture);
 
-INCLUDE_ASM("src/main/tu_27B10", func_80027084);
+INCLUDE_ASM("src/main/tu_27B10", _._18GolPalettedTexture);
 
 INCLUDE_ASM("src/main/tu_27B10", func_800270D8);
 

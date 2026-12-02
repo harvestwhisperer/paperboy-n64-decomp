@@ -14,5 +14,5 @@ no | func_800DA618 | 800DA618 | 0x90 | - | - | - | - | libc tu_DD50 | 0 | - | - 
 no | func_800DA6A8 | 800DA6A8 | 0x78 | - | - | tu_8EB0:1 | - | tu_A1D70 | 0 | - | - | -
 ro-no ro:shared D_800B6138 da:- | func_800DA720 | 800DA720 | 0x50 | - | - | tu_8EB0:1 | - | tu_4ACE0 tu_93B60 | 2: headline.hdb ||  | -; shared 1 | - | -
 open ro:- da:- | func_800DA770 | 800DA770 | 0x98 | - | - | tu_4ACE0:1 | - | tu_4BF70 tu_A1D70 tu_DD50 | 0 | - | - | -
-no | func_800DA808 | 800DA808 | 0x2C | - | - | tu_8EB0:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
-no | func_800DA834 | 800DA834 | 0x50 | - | - | tu_8EB0:1 | - | - | 0 | -; shared 1 | - | -
+no | _._12Unk_800DA834 | 800DA808 | 0x2C | - | - | tu_8EB0:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
+no | __12Unk_800DA834 | 800DA834 | 0x50 | - | - | tu_8EB0:1 | - | - | 0 | -; shared 1 | - | -

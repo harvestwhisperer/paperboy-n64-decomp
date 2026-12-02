@@ -1,7 +1,7 @@
 # src/main/tu_2A4A0  us rom 2A4A0-2A4F4  vram 800298A0-800298F4  2 functions
 # rodata: 1 labels 80002550-800025C0
-# table D_80002550 (tu_2A4A0, 13 ptrs): func_800298D8  + elsewhere tu_16970:12
-# table D_800034F8 (tu_3A620, 12 ptrs): func_800298D8  + elsewhere tu_25690:1 tu_29290:3 tu_3A620:7
+# table D_80002550 (tu_2A4A0, 13 ptrs): _._18GolAttachedSurface  + elsewhere tu_16970:12
+# table _vt.6Bilby (tu_3A620, 12 ptrs): _._18GolAttachedSurface  + elsewhere tu_25690:1 tu_29290:3 tu_3A620:7
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_800298A0 | 800298A0 | 0x38 | - | - | tu_3BEB0:1 | - | tu_16970 | 1 | - | - | -
-no | func_800298D8 | 800298D8 | 0x1C | - | - | tbl:D_80002550 tbl:D_800034F8 | - | tu_16970 | 0 | - | - | 1: tu_29B80
+START | __18GolAttachedSurface | 800298A0 | 0x38 | - | - | tu_3BEB0:1 | - | tu_16970 | 1 | - | - | -
+no | _._18GolAttachedSurface | 800298D8 | 0x1C | - | - | tbl:D_80002550 tbl:_vt.6Bilby | - | tu_16970 | 0 | - | - | 1: tu_29B80

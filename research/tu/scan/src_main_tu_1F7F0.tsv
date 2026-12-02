@@ -1,26 +1,26 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8001EBF0	func_8001EBF0	1096					2	0		start
-8001F038	func_8001F038	880	0	0	shared D_80001820	-	3	0		no
-8001F3A8	func_8001F3A8	1000	0	0	shared D_80001820	-	3	0		no
-8001F790	func_8001F790	588	1	1	shared D_80001820	-	2	0		ro-no
-8001F9DC	func_8001F9DC	124	0	0	shared D_80001820	-	0	0		no
-8001FA58	func_8001FA58	124	0	0	shared D_80001820	-	0	0		no
-8001FAD4	func_8001FAD4	128	0	0	shared D_80001820	-	0	0		no
-8001FB54	func_8001FB54	128	0	0	shared D_80001820	-	0	0		no
-8001FBD4	func_8001FBD4	124	0	0	shared D_80001820	-	0	0		no
-8001FC50	func_8001FC50	300	1	1	shared D_80001820	-	2	0		ro-no
-8001FD7C	func_8001FD7C	316	0	0	shared D_80001820	-	1	0		no
-8001FEB8	func_8001FEB8	28	0	0	shared D_80001820	-	0	0		no
-8001FED4	func_8001FED4	40	0	0	shared D_80001820	-	0	0		no
-8001FEFC	func_8001FEFC	44	0	0	shared D_80001820	-	0	0		no
-8001FF28	func_8001FF28	32	0	0	shared D_80001820	-	0	0		no
-8001FF48	func_8001FF48	84	0	0	shared D_80001820	-	1	0		no
-8001FF9C	func_8001FF9C	44	0	0	shared D_80001820	-	1	0		no
-8001FFC8	func_8001FFC8	60	0	0	shared D_80001820	-	1	0		no
-80020004	func_80020004	72	0	0	shared D_80001820	-	0	0		no
-8002004C	func_8002004C	60	0	0	shared D_80001820	-	1	0		no
-80020088	func_80020088	20	0	0	shared D_80001820	-	0	0		no
-8002009C	func_8002009C	20	0	0	shared D_80001820	-	1	0		no
+8001F038	func_8001F038	880	0	0	shared _vt.12Unk_80001820	-	3	0		no
+8001F3A8	func_8001F3A8	1000	0	0	shared _vt.12Unk_80001820	-	3	0		no
+8001F790	func_8001F790	588	1	1	shared _vt.12Unk_80001820	-	2	0		ro-no
+8001F9DC	func_8001F9DC	124	0	0	shared _vt.12Unk_80001820	-	0	0		no
+8001FA58	func_8001FA58	124	0	0	shared _vt.12Unk_80001820	-	0	0		no
+8001FAD4	func_8001FAD4	128	0	0	shared _vt.12Unk_80001820	-	0	0		no
+8001FB54	func_8001FB54	128	0	0	shared _vt.12Unk_80001820	-	0	0		no
+8001FBD4	func_8001FBD4	124	0	0	shared _vt.12Unk_80001820	-	0	0		no
+8001FC50	func_8001FC50	300	1	1	shared _vt.12Unk_80001820	-	2	0		ro-no
+8001FD7C	func_8001FD7C	316	0	0	shared _vt.12Unk_80001820	-	1	0		no
+8001FEB8	func_8001FEB8	28	0	0	shared _vt.12Unk_80001820	-	0	0		no
+8001FED4	func_8001FED4	40	0	0	shared _vt.12Unk_80001820	-	0	0		no
+8001FEFC	func_8001FEFC	44	0	0	shared _vt.12Unk_80001820	-	0	0		no
+8001FF28	func_8001FF28	32	0	0	shared _vt.12Unk_80001820	-	0	0		no
+8001FF48	func_8001FF48	84	0	0	shared _vt.12Unk_80001820	-	1	0		no
+8001FF9C	func_8001FF9C	44	0	0	shared _vt.12Unk_80001820	-	1	0		no
+8001FFC8	func_8001FFC8	60	0	0	shared _vt.12Unk_80001820	-	1	0		no
+80020004	func_80020004	72	0	0	shared _vt.12Unk_80001820	-	0	0		no
+8002004C	__12Unk_80001820	60	0	0	shared _vt.12Unk_80001820	-	1	0		no
+80020088	func_80020088	20	0	0	shared _vt.12Unk_80001820	-	0	0		no
+8002009C	func_8002009C	20	0	0	shared _vt.12Unk_80001820	-	1	0		no
 800200B0	func_800200B0	16	1	1	-	-	0	0		open
 800200C0	func_800200C0	52	1	1	-	-	0	0		open
 800200F4	func_800200F4	16	0	0	-	-	0	0		no

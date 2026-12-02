@@ -4,25 +4,25 @@
 # bss: 7 labels 800AE130-800AE770
 # table D_80000830 (tu_9E10, 14 ptrs): func_8003D240 func_8003D5AC func_8003D86C func_8003D804 func_8003DB54 func_8003DAB8 func_8003DA38 func_8003D99C func_8003D938 func_8003D8D8 func_8003D7B8  + elsewhere tu_3D370:2 tu_9E10:1
 # table D_80003DB0 (tu_3DE40, 16 ptrs): func_8003DCA4  + elsewhere tu_43DD0:9 tu_49630:6
-# table D_80003E38 (tu_3DE40, 14 ptrs): func_8003DC20 func_8003D240 func_8003D5AC func_8003D86C func_8003D804 func_8003DB54 func_8003DAB8 func_8003DA38 func_8003D99C func_8003D938 func_8003D8D8 func_8003D7B8  + elsewhere tu_3D370:2
+# table _vt.12Unk_80003E38 (tu_3DE40, 14 ptrs): _._12Unk_80003E38 func_8003D240 func_8003D5AC func_8003D86C func_8003D804 func_8003DB54 func_8003DAB8 func_8003DA38 func_8003D99C func_8003D938 func_8003D8D8 func_8003D7B8  + elsewhere tu_3D370:2
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_8003D240 | 8003D240 | 0x36C | - | - | tbl:D_80000830 tbl:D_80003E38 | func_8003D6AC | _op_vnew createmesgqueue createthread libc player sched startthread tu_43DD0 tu_49630 tu_4B2F0 tu_4BF70 | 5: genmidi.ptr || genmidi.wbk ||  | D_800740D0 D_80074114 D_800AE130 D_800AE140 D_800AE160 D_800AE1A0 D_800AE1B8 D_800AE1C0 D_800AE370; shared 1 | - | -
-no | func_8003D5AC | 8003D5AC | 0x100 | - | func_8003DC20 | tbl:D_80000830 tbl:D_80003E38 | - | _op_vdel libc player tu_3D370 | 0 | - | - | -
+START | func_8003D240 | 8003D240 | 0x36C | - | - | tbl:D_80000830 tbl:_vt.12Unk_80003E38 | func_8003D6AC | _op_vnew createmesgqueue createthread libc player sched startthread tu_43DD0 tu_49630 tu_4B2F0 tu_4BF70 | 5: genmidi.ptr || genmidi.wbk ||  | D_800740D0 D_80074114 D_800AE130 D_800AE140 D_800AE160 D_800AE1A0 D_800AE1B8 D_800AE1C0 D_800AE370; shared 1 | - | -
+no | func_8003D5AC | 8003D5AC | 0x100 | - | _._12Unk_80003E38 | tbl:D_80000830 tbl:_vt.12Unk_80003E38 | - | _op_vdel libc player tu_3D370 | 0 | - | - | -
 no | func_8003D6AC | 8003D6AC | 0xC0 | - | func_8003D240 | - | - | player recvmesg sendmesg | 0 | D_800740D4 D_800AE140 D_800AE1A0 | - | -
 no | func_8003D76C | 8003D76C | 0xC | - | - | tu_7FE0:1 | - | - | 0 | D_80074114 | - | -
 no | func_8003D778 | 8003D778 | 0x40 | - | - | tu_3EE50:2 | - | recvmesg sendmesg | 0 | D_800740F4 D_800AE140 D_800AE1A0 | - | -
-no | func_8003D7B8 | 8003D7B8 | 0x4C | - | - | tbl:D_80000830 tbl:D_80003E38 | - | tu_3F820 | 0 | - | - | -
-no | func_8003D804 | 8003D804 | 0x68 | - | - | tbl:D_80000830 tbl:D_80003E38 | - | tu_3E8E0 tu_3F820 | 0 | - | - | -
-no | func_8003D86C | 8003D86C | 0x6C | - | - | tbl:D_80000830 tbl:D_80003E38 | - | tu_3E8E0 tu_3F820 | 0 | - | - | -
-no | func_8003D8D8 | 8003D8D8 | 0x60 | - | - | tbl:D_80000830 tbl:D_80003E38 | - | tu_3D370 tu_4BF70 | 0 | - | - | -
-no | func_8003D938 | 8003D938 | 0x64 | - | - | tbl:D_80000830 tbl:D_80003E38 | - | tu_3D300 tu_4BF70 | 1 | -; shared 1 | - | -
-no | func_8003D99C | 8003D99C | 0x9C | - | - | tbl:D_80000830 tbl:D_80003E38 | - | - | 0 | - | - | -
-no | func_8003DA38 | 8003DA38 | 0x80 | - | - | tbl:D_80000830 tbl:D_80003E38 | - | tu_3F820 tu_4BF70 | 1 | -; shared 1 | - | -
-no | func_8003DAB8 | 8003DAB8 | 0x9C | - | - | tbl:D_80000830 tbl:D_80003E38 | - | - | 0 | - | - | -
-no | func_8003DB54 | 8003DB54 | 0x80 | - | - | tbl:D_80000830 tbl:D_80003E38 | - | tu_3E8E0 tu_4BF70 | 1 | -; shared 1 | - | -
-no | func_8003DBD4 | 8003DBD4 | 0x4C | - | func_8003DC68 | - | - | libc | 0 | - | - | -
-ro-no ro:shared D_80003DB0 da:- | func_8003DC20 | 8003DC20 | 0x48 | - | - | tbl:D_80003E38 tu_9E10:1 | func_8003D5AC | tu_3D370 | 1 | - | - | -
-no | func_8003DC68 | 8003DC68 | 0x3C | - | - | tu_9E10:1 | func_8003DBD4 | tu_3D370 | 1 | - | - | -
+no | func_8003D7B8 | 8003D7B8 | 0x4C | - | - | tbl:D_80000830 tbl:_vt.12Unk_80003E38 | - | tu_3F820 | 0 | - | - | -
+no | func_8003D804 | 8003D804 | 0x68 | - | - | tbl:D_80000830 tbl:_vt.12Unk_80003E38 | - | tu_3E8E0 tu_3F820 | 0 | - | - | -
+no | func_8003D86C | 8003D86C | 0x6C | - | - | tbl:D_80000830 tbl:_vt.12Unk_80003E38 | - | tu_3E8E0 tu_3F820 | 0 | - | - | -
+no | func_8003D8D8 | 8003D8D8 | 0x60 | - | - | tbl:D_80000830 tbl:_vt.12Unk_80003E38 | - | tu_3D370 tu_4BF70 | 0 | - | - | -
+no | func_8003D938 | 8003D938 | 0x64 | - | - | tbl:D_80000830 tbl:_vt.12Unk_80003E38 | - | tu_3D300 tu_4BF70 | 1 | -; shared 1 | - | -
+no | func_8003D99C | 8003D99C | 0x9C | - | - | tbl:D_80000830 tbl:_vt.12Unk_80003E38 | - | - | 0 | - | - | -
+no | func_8003DA38 | 8003DA38 | 0x80 | - | - | tbl:D_80000830 tbl:_vt.12Unk_80003E38 | - | tu_3F820 tu_4BF70 | 1 | -; shared 1 | - | -
+no | func_8003DAB8 | 8003DAB8 | 0x9C | - | - | tbl:D_80000830 tbl:_vt.12Unk_80003E38 | - | - | 0 | - | - | -
+no | func_8003DB54 | 8003DB54 | 0x80 | - | - | tbl:D_80000830 tbl:_vt.12Unk_80003E38 | - | tu_3E8E0 tu_4BF70 | 1 | -; shared 1 | - | -
+no | func_8003DBD4 | 8003DBD4 | 0x4C | - | __12Unk_80003E38 | - | - | libc | 0 | - | - | -
+ro-no ro:shared D_80003DB0 da:- | _._12Unk_80003E38 | 8003DC20 | 0x48 | - | - | tbl:_vt.12Unk_80003E38 tu_9E10:1 | func_8003D5AC | tu_3D370 | 1 | - | - | -
+no | __12Unk_80003E38 | 8003DC68 | 0x3C | - | - | tu_9E10:1 | func_8003DBD4 | tu_3D370 | 1 | - | - | -
 no | func_8003DCA4 | 8003DCA4 | 0x1C | - | - | tbl:D_80003DB0 | - | tu_49630 | 0 | - | - | 7: tu_1BE30 tu_3E8E0 tu_3EE50 tu_3F820 tu_465A0 tu_8EB0
 open ro:- da:- | func_8003DCC0 | 8003DCC0 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_10B520 tu_94AA0 tu_A2C70 tu_BFF50 tu_D260
 no | func_8003DCCC | 8003DCCC | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_11570 tu_18120 tu_23450 tu_94AA0 tu_E1460

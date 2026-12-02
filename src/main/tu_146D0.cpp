@@ -20,11 +20,11 @@ INCLUDE_ASM("src/main/tu_146D0", func_80014EA4);
 
 INCLUDE_ASM("src/main/tu_146D0", func_80014ED0);
 
-INCLUDE_RODATA("src/main/tu_146D0", D_800010C8);
+INCLUDE_RODATA("src/main/tu_146D0", _vt.13GolCameraBase);
 
-INCLUDE_ASM("src/main/tu_146D0", func_80014F8C);
+INCLUDE_ASM("src/main/tu_146D0", _._13GolCameraBase);
 
-INCLUDE_ASM("src/main/tu_146D0", func_80014FBC);
+INCLUDE_ASM("src/main/tu_146D0", __13GolCameraBase);
 
 INCLUDE_RODATA("src/main/tu_146D0", D_80001134);
 

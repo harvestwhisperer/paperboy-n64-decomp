@@ -1,18 +1,18 @@
 # src/main/tu_17440  us rom 17440-177A8  vram 80016840-80016BA8  28 functions
 # rodata: 1 labels 800012D0-80001320
-# table D_80000DA0 (tu_11570, 33 ptrs): func_800168C8 func_800168C0 func_80016890  + elsewhere tu_109C0:2 tu_11570:28
-# table D_800012D0 (tu_17440, 9 ptrs): func_80016A60 func_800168C8 func_800168C0 func_800169C8 func_80016840 func_80016890 func_8001697C func_800168D0  + elsewhere tu_109C0:1
-# table D_800025D0 (tu_2A500, 33 ptrs): func_80016890  + elsewhere tu_11570:27 tu_2A500:5
+# table _vt.18GolCommonDrawState (tu_11570, 33 ptrs): func_800168C8 func_800168C0 func_80016890  + elsewhere tu_109C0:2 tu_11570:28
+# table _vt.12GolDrawState (tu_17440, 9 ptrs): _._12GolDrawState func_800168C8 func_800168C0 func_800169C8 func_80016840 func_80016890 func_8001697C func_800168D0  + elsewhere tu_109C0:1
+# table _vt.12Unk_800025D0 (tu_2A500, 33 ptrs): func_80016890  + elsewhere tu_11570:27 tu_2A500:5
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_80016840 | 80016840 | 0x50 | - | - | tbl:D_800012D0 tu_11570:1 | - | - | 0 | - | - | -
-ro-no ro:shared D_800012D0 da:- | func_80016890 | 80016890 | 0x30 | - | - | tbl:D_80000DA0 tbl:D_800012D0 tbl:D_800025D0 | - | - | 0 | - | - | -
-ro-no ro:shared D_800012D0 da:- | func_800168C0 | 800168C0 | 0x8 | - | - | tbl:D_80000DA0 tbl:D_800012D0 | - | - | 0 | - | - | -
-no | func_800168C8 | 800168C8 | 0x8 | - | - | tbl:D_80000DA0 tbl:D_800012D0 | - | - | 0 | - | - | -
-ro-no ro:shared D_800012D0 da:- | func_800168D0 | 800168D0 | 0xAC | - | func_800169C8 | tbl:D_800012D0 tu_11570:1 | - | - | 0 | - | - | -
-no | func_8001697C | 8001697C | 0x4C | - | - | tbl:D_800012D0 tu_11570:1 | - | - | 0 | - | - | -
-no | func_800169C8 | 800169C8 | 0x98 | - | - | tbl:D_800012D0 tu_11570:1 | func_800168D0 | - | 0 | - | - | -
-ro-no ro:shared D_800012D0 da:- | func_80016A60 | 80016A60 | 0x30 | - | - | tbl:D_800012D0 tu_11570:1 tu_2A500:1 | - | tu_4BF70 | 1 | - | - | -
-ro-no ro:shared D_800012D0 da:- | func_80016A90 | 80016A90 | 0x28 | - | - | tu_11570:1 | - | - | 1 | - | - | -
+START | func_80016840 | 80016840 | 0x50 | - | - | tbl:_vt.12GolDrawState tu_11570:1 | - | - | 0 | - | - | -
+ro-no ro:shared _vt.12GolDrawState da:- | func_80016890 | 80016890 | 0x30 | - | - | tbl:_vt.18GolCommonDrawState tbl:_vt.12GolDrawState tbl:_vt.12Unk_800025D0 | - | - | 0 | - | - | -
+ro-no ro:shared _vt.12GolDrawState da:- | func_800168C0 | 800168C0 | 0x8 | - | - | tbl:_vt.18GolCommonDrawState tbl:_vt.12GolDrawState | - | - | 0 | - | - | -
+no | func_800168C8 | 800168C8 | 0x8 | - | - | tbl:_vt.18GolCommonDrawState tbl:_vt.12GolDrawState | - | - | 0 | - | - | -
+ro-no ro:shared _vt.12GolDrawState da:- | func_800168D0 | 800168D0 | 0xAC | - | func_800169C8 | tbl:_vt.12GolDrawState tu_11570:1 | - | - | 0 | - | - | -
+no | func_8001697C | 8001697C | 0x4C | - | - | tbl:_vt.12GolDrawState tu_11570:1 | - | - | 0 | - | - | -
+no | func_800169C8 | 800169C8 | 0x98 | - | - | tbl:_vt.12GolDrawState tu_11570:1 | func_800168D0 | - | 0 | - | - | -
+ro-no ro:shared _vt.12GolDrawState da:- | _._12GolDrawState | 80016A60 | 0x30 | - | - | tbl:_vt.12GolDrawState tu_11570:1 tu_2A500:1 | - | tu_4BF70 | 1 | - | - | -
+ro-no ro:shared _vt.12GolDrawState da:- | __12GolDrawState | 80016A90 | 0x28 | - | - | tu_11570:1 | - | - | 1 | - | - | -
 no | func_80016AB8 | 80016AB8 | 0x10 | - | - | - | - | - | 0 | - | - | -
 no | func_80016AC8 | 80016AC8 | 0x10 | - | - | - | - | - | 0 | - | - | -
 no | func_80016AD8 | 80016AD8 | 0x10 | - | - | - | - | - | 0 | - | - | -

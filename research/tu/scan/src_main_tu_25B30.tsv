@@ -45,8 +45,8 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8002676C	func_8002676C	100	0	0	align	-	0	0		no
 800267D0	func_800267D0	92	1	1	align	-	0	0		ro-no
 8002682C	func_8002682C	16	0	0	align	-	0	0		no
-8002683C	func_8002683C	80	0	0	align	-	1	0		no
-8002688C	func_8002688C	160	0	0	shared D_80001EC8	-	1	0		no
+8002683C	_._15GolRenderDevice	80	0	0	align	-	1	0		no
+8002688C	__15GolRenderDevice	160	0	0	shared _vt.15GolRenderDevice	-	1	0		no
 8002692C	func_8002692C	16	0	0	-	-	0	0		no
 8002693C	func_8002693C	16	0	0	-	-	0	0		no
 8002694C	func_8002694C	16	0	0	-	-	0	0		no

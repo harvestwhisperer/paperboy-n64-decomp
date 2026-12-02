@@ -45,5 +45,5 @@ no | func_800E3CBC | 800E3CBC | 0x60 | - | - | - | - | - | 0 | -; shared 2 | - |
 no | func_800E3D1C | 800E3D1C | 0xF8 | - | func_800E0E44 func_800E3E14 | - | - | tu_146D0 | 4 | -; shared 2 | - | -
 no | func_800E3E14 | 800E3E14 | 0x58 | - | - | - | func_800E3D1C | - | 0 | -; shared 1 | - | -
 no | func_800E3E6C | 800E3E6C | 0xA8 | - | - | tu_1049B0:1 | - | tu_94AA0 tu_DD50 | 0 | -; shared 2 | - | -
-no | func_800E3F14 | 800E3F14 | 0x2C | - | - | tu_8EB0:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
-open ro:- da:- | func_800E3F40 | 800E3F40 | 0x4C | - | - | tu_8EB0:1 | - | - | 0 | -; shared 1 | - | -
+no | _._12Unk_800E3F40 | 800E3F14 | 0x2C | - | - | tu_8EB0:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
+open ro:- da:- | __12Unk_800E3F40 | 800E3F40 | 0x4C | - | - | tu_8EB0:1 | - | - | 0 | -; shared 1 | - | -

@@ -1,17 +1,17 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800307F0	func_800307F0	200					1	0		start
-800308B8	func_800308B8	12	0	0	shared D_80002CF8	-	1	0		no
-800308C4	func_800308C4	12	0	0	shared D_80002CF8	-	1	0		no
-800308D0	func_800308D0	8	1	1	shared D_80002CF8	-	1	0		ro-no
-800308D8	func_800308D8	12	0	0	shared D_80002CF8	-	0	1		no
-800308E4	func_800308E4	124	0	0	shared D_80002CF8	shared D_80072C10	1	0		no
-80030960	func_80030960	204	1	1	shared D_80002CF8	shared D_80072C10	1	0		ro-no
-80030A2C	func_80030A2C	168	0	0	shared D_80002CF8	shared D_80072C10	1	0		no
-80030AD4	func_80030AD4	124	0	0	shared D_80002CF8	shared D_80072C10	1	0		no
-80030B50	func_80030B50	56	1	1	shared D_80002CF8	shared D_80072C10	0	0		ro-no
-80030B88	func_80030B88	188	0	0	shared D_80002CF8	shared D_80072C10	1	1		no
-80030C44	func_80030C44	80	0	0	shared D_80002CF8	shared D_80072C10	1	0		no
-80030C94	func_80030C94	28	0	0	shared D_80002CF8	shared D_80072C10	1	0		no
+800308B8	func_800308B8	12	0	0	shared _vt.12Unk_80002CF8	-	1	0		no
+800308C4	func_800308C4	12	0	0	shared _vt.12Unk_80002CF8	-	1	0		no
+800308D0	func_800308D0	8	1	1	shared _vt.12Unk_80002CF8	-	1	0		ro-no
+800308D8	func_800308D8	12	0	0	shared _vt.12Unk_80002CF8	-	0	1		no
+800308E4	func_800308E4	124	0	0	shared _vt.12Unk_80002CF8	shared D_80072C10	1	0		no
+80030960	func_80030960	204	1	1	shared _vt.12Unk_80002CF8	shared D_80072C10	1	0		ro-no
+80030A2C	func_80030A2C	168	0	0	shared _vt.12Unk_80002CF8	shared D_80072C10	1	0		no
+80030AD4	func_80030AD4	124	0	0	shared _vt.12Unk_80002CF8	shared D_80072C10	1	0		no
+80030B50	func_80030B50	56	1	1	shared _vt.12Unk_80002CF8	shared D_80072C10	0	0		ro-no
+80030B88	func_80030B88	188	0	0	shared _vt.12Unk_80002CF8	shared D_80072C10	1	1		no
+80030C44	_._12Unk_80002CF8	80	0	0	shared _vt.12Unk_80002CF8	shared D_80072C10	1	0		no
+80030C94	__12Unk_80002CF8	28	0	0	shared _vt.12Unk_80002CF8	shared D_80072C10	1	0		no
 80030CB0	func_80030CB0	16	1	1	-	shared D_80072C10	0	1		ro-no
 80030CC0	func_80030CC0	12	1	1	-	-	0	0		open
 80030CCC	func_80030CCC		0	0	-	-	0	0		no

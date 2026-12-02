@@ -1,16 +1,16 @@
 # src/main/tu_42940  us rom 42940-42D8C  vram 80041D40-8004218C  18 functions
 # rodata: 1 labels 800045E0-80004630
-# table D_800045E0 (tu_42940, 9 ptrs): func_80042038 func_800420A8 func_80041F98 func_80041F3C  + elsewhere tu_109C0:4 tu_25B30:1
+# table _vt.12InputManager (tu_42940, 9 ptrs): init__12InputManager _._12InputManager func_80041F98 func_80041F3C  + elsewhere tu_109C0:4 tu_25B30:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | func_80041D40 | 80041D40 | 0xDC | - | - | - | - | - | 0 | - | - | -
 no | func_80041E1C | 80041E1C | 0x120 | - | - | - | - | - | 0 | - | - | -
-no | func_80041F3C | 80041F3C | 0x5C | - | - | tbl:D_800045E0 | - | - | 0 | - | - | -
-no | func_80041F98 | 80041F98 | 0x3C | - | - | tbl:D_800045E0 | - | - | 0 | - | - | -
+no | func_80041F3C | 80041F3C | 0x5C | - | - | tbl:_vt.12InputManager | - | - | 0 | - | - | -
+no | func_80041F98 | 80041F98 | 0x3C | - | - | tbl:_vt.12InputManager | - | - | 0 | - | - | -
 no | func_80041FD4 | 80041FD4 | 0x30 | - | - | - | - | - | 0 | - | - | -
 no | func_80042004 | 80042004 | 0x34 | - | - | - | - | - | 0 | - | - | -
-no | func_80042038 | 80042038 | 0x70 | - | func_800420D8 | tbl:D_800045E0 tu_477C0:2 | - | libc | 0 | - | - | -
-no | func_800420A8 | 800420A8 | 0x30 | - | - | tbl:D_800045E0 tu_477C0:1 | - | tu_4BF70 | 1 | - | - | -
-no | func_800420D8 | 800420D8 | 0x34 | - | - | tu_477C0:1 | func_80042038 | - | 1 | - | - | -
+no | init__12InputManager | 80042038 | 0x70 | - | __12InputManager | tbl:_vt.12InputManager tu_477C0:2 | - | libc | 0 | - | - | -
+no | _._12InputManager | 800420A8 | 0x30 | - | - | tbl:_vt.12InputManager tu_477C0:1 | - | tu_4BF70 | 1 | - | - | -
+no | __12InputManager | 800420D8 | 0x34 | - | - | tu_477C0:1 | init__12InputManager | - | 1 | - | - | -
 no | func_8004210C | 8004210C | 0x10 | - | - | - | - | - | 0 | - | - | -
 no | func_8004211C | 8004211C | 0x14 | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | func_80042130 | 80042130 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_3F580 tu_41CE0 tu_EAD50

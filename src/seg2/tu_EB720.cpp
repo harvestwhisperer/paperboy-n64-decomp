@@ -40,6 +40,6 @@ INCLUDE_ASM("src/seg2/tu_EB720", func_80124660);
 
 INCLUDE_ASM("src/seg2/tu_EB720", func_8012474C);
 
-INCLUDE_ASM("src/seg2/tu_EB720", func_801247C8);
+INCLUDE_ASM("src/seg2/tu_EB720", _._12Unk_8012480C);
 
-INCLUDE_ASM("src/seg2/tu_EB720", func_8012480C);
+INCLUDE_ASM("src/seg2/tu_EB720", __12Unk_8012480C);
