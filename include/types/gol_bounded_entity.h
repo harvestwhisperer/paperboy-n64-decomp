@@ -11,7 +11,7 @@ struct GolBoundedEntity : public GolOrientedEntity {
     /* 0x6C */ s32 unk6C;
 
     GolBoundedEntity();
-    void func_8011F070(Vec3f* a, Vec3f* b, TriData* triData, Vec3f* hitPoint, s32* hitIndex) asm("func_8011F070");
+    s32 func_8011F070(Vec3f* a, Vec3f* b, TriData* triData, Vec3f* hitPoint, s32* hitIndex) asm("func_8011F070");
     void func_8011F118() asm("func_8011F118");
     void func_8011F124(GolBoundingVolume* j) asm("func_8011F124");
 };
