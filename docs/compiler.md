@@ -76,6 +76,40 @@ only by splat's boundaries in `pal`, a junk tail word and a split made by a junk
   ordinary definitions first, in source order; `inline` and in-class bodies are deferred and
   emitted after the vtables in reverse order; vtables in reverse class-declaration order; a
   polymorphic class's inline members are all emitted where its vtable is.
+- Asm labels and inline bodies don't mix (pass 1): cc1pln64 never emits an inline method that has
+  an asm label, in class (`virtual inline ... asm(...)`) or out of class. A virtual declared with a
+  label and defined `inline` later still counts as the key function, so the vtable and every
+  deferred inline body of the TU (the constructor included) disappear. An in-class body can't
+  take a label at all (parse error). So inline placeholder methods keep mangled names
+  (`func_80049DA0__12Unk_800051A0`) or get real names; until then they stay `INCLUDE_ASM`.
+  `#pragma interface` in the header plus `#pragma implementation` in the TU is the way out
+  where a header's accessors must be labelled (`gol_model_base.h`, `tu_23450`).
+- The key function is the first virtual, in declaration order, not declared inline; the vtable
+  is emitted only in the TU that defines it.
+- A class with only pure virtuals, or one whose derived class adds none, has no key function:
+  its vtable is a local copy where it is constructed (`_vt.16GolTransformBase`), and a derived
+  class that adds no virtuals stores its base's vtable (`GolBoundedEntity`).
+- Inline members of a non-polymorphic class are local (`t`) symbols in each TU that uses them
+  (BspNode's `func_80120178`...`func_80120200`).
+- An implicit destructor of a class with nothing to destroy is emitted after the vtable, does not
+  store the vptr, and only calls the base destructor (`_._18GolCommonDrawState`).
+- Data: a global string pointer (`char* p = "...";`) puts its literal at the start of the TU's
+  `.rodata`, ahead of every function's literals. Explicitly zero-initialised globals go to
+  `.data`, in definition order; a C++ global without initialiser also lands in `.data`, so
+  `.bss` scratch is `static` (`.lcomm`). A namespace-scope `const` array is static and emitted
+  after the vtable (`D_80004D50`). A per-TU heap id (`s32 = -1`) in `.data` is a recurring pattern.
+- Literal order: string literals are emitted when the function using them is parsed, so an
+  inline function's literals come where it is defined, not where its body is output; jump
+  tables are emitted with their function's body, after its literals. A string the ROM places
+  after a later function's literal can't be reproduced as a literal (`tu_21F80`). `__assert("")`'s
+  empty string is the zero word at the start of several TUs' `.rodata`; as the last literal it
+  ends mid-word, followed by linker junk (`RODATA_JUNK`).
+- A vtable that the ROM places before the float literals: write every body from the first
+  literal user onward `inline`, in reverse ROM order, after an ordinary prefix (`tu_EA5D0`,
+  `tu_2B9C0`); `#pragma interface`/`implementation` does not move the vtable.
+- libultra's `PR/gu.h` has no C++ guard: include it inside `extern "C"` (`include/ultra_gu.h`),
+  or `sqrtf` gets C++ linkage and is not the inline `sqrt.s` the ROM has. Same for `PR/sched.h`.
+- A comparator passed to libc `qsort` from C++ must return `int`, not `s32` (`long`).
 
 ## Pipeline
 
@@ -123,3 +157,28 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   (`func_800D3138`: `D_800B5228` is that literal, not a variable).
 - A `void` function whose last store is `= 1` keeps the 1 in `$v0`; giving it a return value of
   1 adds a copy (`func_800C0444`).
+
+- `ptr->Class::vfuncN()` gives the direct `jal` the ROM has for a call on an embedded member of
+  known type (`Unk_800025D0::vfunc10`).
+- A per-case local copy of a parameter (`u32 v = fill;`) and a separate row-size variable
+  reproduce extra moves; reusing the parameter drops them (`func_80015D70`).
+- `while (d < end) { *d = *s; d++; s++; }` puts `s = src` in the branch delay slot; the
+  `if (d < end) { s = src; do ... }` form adds an instruction (`func_80015FD4`).
+- `x > 0x40 ? 0x40 : x` inverts the branch; an if/else matches (`GolFileSource::readLine`).
+- `archive[i].io` on a 0x34-byte struct hoists the `lui`; the ROM's late global load comes from
+  `*(T**)((u32)(i * sizeof(GolFileSource)) + (u32)D_800763F8)` (`func_80048D60`, `selectDriver`).
+- A local `union { s32; f32; }` is the same code as `*(f32*)&s32var`.
+- Leaving a `do`/`while` with `goto` past the code after it lays blocks out differently from
+  `break` (`strncpy`, `strncat`).
+- `s32 err = x & 8; return err != 0;` is `andi; sltu`; `return (x & 8) != 0;` is `srl; andi`
+  (`ControllerDevice::vfunc6`).
+- A function with its own copy of another function's float literals has that function inlined:
+  write the body as a `static inline` helper (`func_80047ED0`, `vfunc6`).
+- `lwl`/`lwr` + `lh`, then `swl`/`swr` + `sh`, is a 6-byte, 2-aligned struct copy (`OSContPad`).
+- `strnicmp` matched only with `u8` locals assigned inside the call,
+  `to_upper(a = *s1) != to_upper(b = *s2)`, then `to_upper(a) > to_upper(b)`.
+- splat turns a `j` target inside a function into a function row; delete the row when C covers
+  the range (`func_800483BC`, `func_80048694`).
+- Once a callee is defined before its callers (as reverse inline order requires), the compiler
+  inlines it one level by itself; paperboy-n64 sometimes wrote that level out by hand
+  (`tu_2B9C0`: `vfunc1`, `func_8002B1D0` around the recursive `func_8002B3B0`).
