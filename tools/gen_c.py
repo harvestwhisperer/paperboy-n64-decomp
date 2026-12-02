@@ -172,7 +172,7 @@ def source_name(name: str) -> str | None:
     return None
 
 
-LABELED = re.compile(r"(~?\w+)\s*\([^;{}()]*\)[^;{}]*?\basm\(\"([\w.$]+)\"\)\s*;")
+LABELED = re.compile(r"(~?\w+)\s*\((?:[^;{}()]|\([^;{}()]*\))*\)[^;{}]*?\basm\(\"([\w.$]+)\"\)\s*;")
 COMMENT = re.compile(r"//[^\n]*|/\*.*?\*/", re.S)
 CLASS_HEAD = re.compile(r"\b(?:class|struct)\s+(\w+)\s*(?::[^{;]*)?\{")
 
