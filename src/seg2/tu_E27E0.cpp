@@ -1,4 +1,5 @@
 #include "common.h"
+#include "types/unk_8012480C.h"
 #include "types/unk_800BC8F8.h"
 #include "types/unk_800BC6D0_owner.h"
 #include "types/unk_8011C19C.h"
@@ -36,12 +37,12 @@ s32 Unk_800BC8F8::vfunc3(s32 dt) {
                     elapsed = 0;
                 }
             }
-            func_801234F4(((Unk_800CAA20*)unk0)->unk3C, dt);
+            ((Unk_8012480C*)((Unk_800CAA20*)unk0)->unk3C)->func_801234F4(dt);
             if (unk60 != 0) {
                 Vec3f pos;
                 owner->vfunc2(&pos);
                 addOffset(&pos, &offset);
-                func_80123654(((Unk_800CAA20*)unk0)->unk3C, dt, unk64, unk68, &pos);
+                ((Unk_8012480C*)((Unk_800CAA20*)unk0)->unk3C)->func_80123654(dt, unk64, unk68, &pos);
             }
         } else {
             vfunc11(D_80129590->lists[2].func_8011C770(this));
@@ -68,7 +69,7 @@ void Unk_800BC8F8::vfunc11(Unk_800CAA20* handle) {
 
     Unk_800BC6D0::vfunc11(handle);
     textures = (Unk_800023D0*)record->unkC;
-    func_801245C4(handle->unk3C, textures->vfunc11(0), unk20, unk28, unk24, unk2C, unk30, &unk38);
+    ((Unk_8012480C*)handle->unk3C)->func_801245C4((GolMaterial*)textures->vfunc11(0), unk20, unk28, unk24, unk2C, unk30, (Vec3f*)&unk38);
 }
 #else
 INCLUDE_ASM("src/seg2/tu_E27E0", func_8011ABF4);
@@ -85,7 +86,7 @@ void Unk_800BC8F8::vfunc9() {
 s32 Unk_800BC8F8::vfunc4() {
     Unk_800BC6D0::vfunc4();
     if (unk1C != 0 && unk0 != 0) {
-        func_801238E8(((Unk_800CAA20*)unk0)->unk3C, D_8006AB04->unk48->unk78);
+        ((Unk_8012480C*)((Unk_800CAA20*)unk0)->unk3C)->func_801238E8((GolRenderDevice*)D_8006AB04->unk48->unk78);
     }
     return 0;
 }

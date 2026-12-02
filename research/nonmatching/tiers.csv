@@ -162,3 +162,18 @@ func_8002F868,src/main/tu_2F750,3,"registers and frame: the ROM keeps dt on the 
 func_8002FCB4,src/main/tu_2F750,2,"registers; the ROM spills the hoisted 0x10000000 around the material call"
 func_8003B430,src/main/tu_3C030,1,"code matches; the key function: it emits the vtable and the empty-string literal, which wait for func_8003B8D4"
 func_8003B8D4,src/main/tu_3C030,2,"the billboard loop's address arithmetic (offset + base) and registers"
+func_80121700,src/seg2/tu_E9AE0,1,v0/v1 and t-register choices in three blocks (flags constant; jump-table base; string copy)
+func_80121E50,src/seg2/tu_E9AE0,1,material and the index swap s0/s1
+func_80123340,src/seg2/tu_EB720,1,register allocation (factory/count swap s0/s1) and scheduling of the vfunc9 arguments
+func_801234F4,src/seg2/tu_EB720,1,register allocation (this s1/s2; the next pointer kept in a0 and s2)
+func_80123654,src/seg2/tu_EB720,2,register allocation and scheduling in the particle loop
+func_80123864,src/seg2/tu_EB720,1,register allocation in the free-list branch
+func_801238E8,src/seg2/tu_EB720,2,register allocation (this s3/s4); the draw-index setup copies the base three times
+func_80123C08,src/seg2/tu_EB720,1,scheduling of the triangle-index increments
+func_8011D6D0,src/seg2/tu_E5AB0,1,matches alone; compiled here its parser's local vtable and destructor would precede GolBoundedEntity (needs the TU cut at 0xE7450)
+func_8011DC28,src/seg2/tu_E5AB0,3,draft from the control flow; unverified
+func_8011E138,src/seg2/tu_E5AB0,3,draft from the control flow; unverified
+func_8011E3E0,src/seg2/tu_E5AB0,3,draft from the control flow; unverified
+func_8011E684,src/seg2/tu_E5AB0,3,draft from the control flow; unverified
+func_8011E974,src/seg2/tu_E5AB0,3,draft from the control flow; unverified
+func_8011ED0C,src/seg2/tu_E5AB0,1,one extra register copy of the list pointer before the loop

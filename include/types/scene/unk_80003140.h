@@ -10,32 +10,9 @@
 #include "types/gol_name_table.h"
 #include "types/camera/gol_transform.h"
 #include "types/vector.h"
+#include "types/unk_800BD420.h"
 
-// A hierarchy of `count` transforms by name (seg2 tu_ECC20): what a model entity's slot hangs
-// off (GolModelEntity::vfunc23); slot 7 gives node i.
-class Unk_800BD420 : public GolNameTable {
-  public:
-    /* 0x0C */ s32 frame;  // pose stamp: Unk_80001820 poses a hierarchy once per frame
-    /* 0x10 */ u32 count;
-    /* 0x14 */ s32 unk14;
-
-    Unk_800BD420();
-    virtual ~Unk_800BD420();
-    virtual void vfunc2(u32 size) asm("func_80124FF4");
-    virtual void vfunc3() asm("func_80124FC8");
-    virtual void vfunc4() = 0;
-    virtual void vfunc5(const char* name, s32 useBinaryParser) asm("func_80124840"); // loads `name`
-    virtual void vfunc6() asm("func_801249BC");
-    virtual GolTransform* vfunc7(s32 index) = 0;
-    virtual s32 vfunc8(GolTransform* node) asm("func_80124E88");
-    virtual void vfunc9(f32* root) asm("func_80124E80");
-    virtual void vfunc10(Mat4f* root) asm("func_80124E78");
-    virtual void vfunc11(s32 index, f32* out) asm("func_80124E70");
-    virtual void vfunc12() asm("func_80124E68");
-};
-SIZE_ASSERT(Unk_800BD420, 0x18);
-
-// A hierarchy of unk10 GolTransform nodes (a skeleton): world matrices from a root matrix, and
+// A hierarchy of `count` GolTransform nodes (a skeleton): world matrices from a root matrix, and
 // RSP matrices for drawing them.
 class Unk_80003140 : public Unk_800BD420 {
   public:

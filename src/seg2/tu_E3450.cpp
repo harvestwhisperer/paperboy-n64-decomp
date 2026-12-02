@@ -1,4 +1,5 @@
 #include "common.h"
+#include "types/unk_8012480C.h"
 #include "types/unk_8011C070.h"
 #include "types/unk_8011B00C.h"
 #include "types/unk_8011C0CC.h"
@@ -122,7 +123,7 @@ void Unk_8011C070::func_8011B3E8(Unk_8011C19C* rec) {
     rec->unk10 = func_800C8D94(res, rec->unk6C);
     rec->unkC = (s32)func_800C8FF8(D_801272D0, rec->unk6C);
     handle = func_800CAA20(res, 0, 0, 0, 0x800, D_8006AB04->unk10);
-    func_80123340(handle->unk3C, D_8006AB04->unk48->unk6C, D_8006AB04->unk48->unk78, 20, 20);
+    ((Unk_8012480C*)handle->unk3C)->func_80123340((Unk_80123340*)D_8006AB04->unk48->unk6C, D_8006AB04->unk48->unk78, 20, 20);
     D_80129590->lists[2].func_8011C8D8(handle);
     rec->unk8 = (s32)handle;
 }

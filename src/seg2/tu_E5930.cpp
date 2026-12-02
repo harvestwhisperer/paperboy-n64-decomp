@@ -2,13 +2,14 @@
 #include "types/gol_model_entity.h"
 #include "types/render/gol_render_device.h"
 #include "src/seg2/tu_E5AB0.h"
+#include "types/unk_800BCC90.h"
 
 void Unk_800316E4::func_8011D550() {
     u32 i;
 
     for (i = 0; i < N_ANIM_SLOTS; i++) {
         if (unk84[i] != NULL) {
-            func_8011EC74(unk84[i]);
+            ((Unk_800BCC90*)unk84[i])->func_8011EC74();
         }
     }
     func_8002205C();

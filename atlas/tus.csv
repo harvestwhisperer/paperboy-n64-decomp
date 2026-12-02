@@ -913,6 +913,7 @@ pad/main_80005138,pad,,,split,linker padding after tu_49D50's .rodata
 pad/main_80002848,pad,,,split,linker padding after tu_2A930's .rodata
 pad/main_800740A4,pad,,,split,linker padding after tu_3AF40's .data
 pad/main_80004658,pad,,,split,linker padding after tu_42D90's .rodata
+pad/seg2_800BD798,pad,,,split,linker padding after tu_EDB10's .rodata
 pad/main_80072C04,pad,,,split,linker padding after tu_2F430's .data
 pad/main_80076D64,pad,,,split,linker padding after tu_4DF80's .data
 pad/main_80076D74,pad,,,split,linker padding after tu_4E3C0's .data
@@ -922,3 +923,9 @@ pad/seg2_800BC9E4,pad,,,split,linker padding after tu_E47D0's .rodata
 pad/seg2_800B1AF4,pad,,,split,linker padding after tu_87F60's .rodata
 pad/seg2_800B1B1C,pad,,,split,linker padding after tu_881A0's .rodata
 pad/main_80003448,pad,,,split,linker padding after tu_39890's .rodata
+pad/seg2_800BCF64,pad,,,split,linker padding after tu_E99D0's .rodata
+pad/seg2_800BCF38,pad,,,split,linker padding after tu_E9740's .rodata
+pad/seg2_800BCEC8,pad,,,split,linker padding after tu_E8FD0's .rodata
+pad/seg2_800BD488,pad,,,split,linker padding after tu_ECC20's .rodata
+pad/seg2_801295C4,pad,,,split,linker padding after tu_EAD50's .data
+pad/seg2_800BD358,pad,,,split,linker padding after tu_EB720's .rodata

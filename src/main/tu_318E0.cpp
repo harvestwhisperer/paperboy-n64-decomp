@@ -22,6 +22,7 @@
 #include "src/main/tu_7FE0.h"
 #include "src/main/tu_E2C0.h"
 #include "src/seg2/tu_E5AB0.h"
+#include "types/unk_800BCC90.h"
 
 void N64RenderContext::func_80030CE0() {
     this->unk150 = 0;
@@ -276,7 +277,7 @@ void N64RenderContext::vfunc36(Unk_800316E4* entity) {  // differs: $a0/$v1 swap
         return;
     }
     void* tree = entity->unk84[result.pad];
-    func_8011DC28(tree, &this->unk48, (void**)&lists[0], (void**)&lists[1]);
+    ((Unk_800BCC90*)tree)->func_8011DC28(&this->unk48, (Unk_800BCC90_Leaf**)&lists[0], (Unk_800BCC90_Leaf**)&lists[1]);
     if (this->mtxCount >= 640) {
         this->mtxCount = 0;
     }
