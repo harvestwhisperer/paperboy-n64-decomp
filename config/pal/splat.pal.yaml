@@ -1341,6 +1341,7 @@ segments:
       - [0xE5B30, cpp, src/seg2/tu_E5930]
       - [0xE5CA8, textbin, pad/seg2_8011D6C8]
       - [0xE5CB0, cpp, src/seg2/tu_E5AB0]
+      - [0xE7650, cpp, src/seg2/tu_E7450]
       - [0xE7748, textbin, pad/seg2_8011F168]
       - [0xE7750, cpp, src/seg2/tu_E7550]
       - [0xE91C8, textbin, pad/seg2_80120BE8]

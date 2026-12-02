@@ -1,6 +1,27 @@
 #include "common.h"
 #include "types/unk_800BCC90.h"
-#include "types/gol_bounded_entity.h"
+
+// Emitted after the vtables and the parser's local destructor, in reverse order of definition.
+inline s32 Unk_800BCC90::func_8011F064() {
+    return nodes != NULL;
+}
+
+inline u32 Unk_800BCC90::func_8011F058() {
+    return nodeCount;
+}
+
+inline Unk_800BCC90_Node* Unk_800BCC90::func_8011F048(u32 index) {
+    return &nodes[index];
+}
+
+inline Unk_800BCC90_Leaf* Unk_800BCC90::func_8011F03C() {
+    return first;
+}
+
+inline Unk_800BCC90_Leaf* Unk_800BCC90::func_8011F030() {
+    return last;
+}
+
 #include "types/gol_camera_base.h"
 #include "types/gol_bin_parser.h"
 #include "types/gol_file_parser.h"
@@ -16,8 +37,7 @@ static inline f32 plane_dot(Unk_800BCC90_Node* n, f32* p) {
     return n->split.nx * p[0] + n->split.ny * p[1] + n->split.nz * p[2];
 }
 
-#ifdef NON_MATCHING
-void Unk_800BCC90::vfunc2(const char* path, s32 binary) {  // differs: matches alone, but its parser's local vtable and destructor would precede GolBoundedEntity (needs the TU cut)
+void Unk_800BCC90::vfunc2(const char* path, s32 binary) {
     GolFileParser* file;
     u32 token;
 
@@ -56,13 +76,6 @@ void Unk_800BCC90::vfunc2(const char* path, s32 binary) {  // differs: matches a
     file->close();
     delete file;
 }
-#else
-INCLUDE_RODATA("src/seg2/tu_E5AB0", D_800BCBD0);
-
-INCLUDE_ASM("src/seg2/tu_E5AB0", func_8011D6D0);
-
-INCLUDE_RODATA("src/seg2/tu_E5AB0", D_800BCBE0);
-#endif
 
 void Unk_800BCC90::func_8011D8B0(GolFileParser* file) {
     u32 i;
@@ -73,7 +86,7 @@ void Unk_800BCC90::func_8011D8B0(GolFileParser* file) {
     root = nodes;
     func_8004B390();
     if (nodes == NULL) {
-        __assert(D_800BCBD0, 0, 0, 0);
+        __assert("", 0, 0, 0);
     }
     for (i = 0; i < nodeCount; i++) {
         s32 token = file->nextToken();
@@ -145,7 +158,7 @@ void Unk_800BCC90::func_8011DAF0(GolFileParser* file) {
     bounds = new Unk_800BCC90_Bound[boundCount];
     func_8004B390();
     if (bounds == NULL) {
-        __assert(D_800BCBD0, 0, 0, 0);
+        __assert("", 0, 0, 0);
     }
     for (i = 0; i < boundCount; i++) {
         bounds[i].v[0] = file->readFloat();
@@ -728,7 +741,7 @@ void Unk_800BCC90::func_8011EEC4(GolFileParser* file) {
     visList = new u16[visCount];
     func_8004B390();
     if (visList == NULL) {
-        __assert(D_800BCBD0, 0, 0, 0);
+        __assert("", 0, 0, 0);
     }
     for (i = 0; i < visCount; i++) {
         visList[i] = file->readInt();
@@ -751,48 +764,4 @@ Unk_800BCC90::Unk_800BCC90() {
     visList = NULL;
     first = NULL;
     last = NULL;
-}
-
-INCLUDE_ASM("src/seg2/tu_E5AB0", func_8011F014);
-
-Unk_800BCC90_Leaf* Unk_800BCC90::func_8011F030() {
-    return last;
-}
-
-Unk_800BCC90_Leaf* Unk_800BCC90::func_8011F03C() {
-    return first;
-}
-
-Unk_800BCC90_Node* Unk_800BCC90::func_8011F048(u32 index) {
-    return &nodes[index];
-}
-
-u32 Unk_800BCC90::func_8011F058() {
-    return nodeCount;
-}
-
-s32 Unk_800BCC90::func_8011F064() {
-    return nodes != NULL;
-}
-
-void GolBoundedEntity::func_8011F070(Vec3f* a, Vec3f* b, TriData* triData, Vec3f* hitPoint, s32* hitIndex) {
-    Vec3f localA;
-    Vec3f localB;
-    vfunc13(a, &localA);
-    vfunc13(b, &localB);
-    boundingVolume->func_8011F7B4(&localA, &localB, triData, hitPoint, hitIndex, NULL);
-}
-
-void GolBoundedEntity::func_8011F118() {
-    boundingVolume = NULL;
-    unk6C = 0;
-}
-
-void GolBoundedEntity::func_8011F124(GolBoundingVolume* j) {
-    boundingVolume = j;
-}
-
-GolBoundedEntity::GolBoundedEntity() {
-    boundingVolume = NULL;
-    unk6C = 0;
 }

@@ -122,7 +122,6 @@ func_80123654,src/seg2/tu_EB720,2,register allocation and scheduling in the part
 func_80123864,src/seg2/tu_EB720,1,register allocation in the free-list branch
 func_801238E8,src/seg2/tu_EB720,2,register allocation (this s3/s4); the draw-index setup copies the base three times
 func_80123C08,src/seg2/tu_EB720,1,scheduling of the triangle-index increments
-func_8011D6D0,src/seg2/tu_E5AB0,1,matches alone; compiled here its parser's local vtable and destructor would precede GolBoundedEntity (needs the TU cut at 0xE7450)
 func_8011DC28,src/seg2/tu_E5AB0,3,draft from the control flow; unverified
 func_8011E138,src/seg2/tu_E5AB0,3,draft from the control flow; unverified
 func_8011E3E0,src/seg2/tu_E5AB0,3,draft from the control flow; unverified
