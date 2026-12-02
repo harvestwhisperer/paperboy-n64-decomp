@@ -527,37 +527,38 @@ void Unk_80002C58::vfunc10() {
     GolModelBase::vfunc10();
 }
 
-void func_80030510(Unk_80002C58* self, GolRenderDevice* ctx, u16 type, s32 vertexCount,
-                   s32 faceCount, u32 commandCount, u32 materialCount) {
-    if (self->unk20 != NULL) {
-        self->vfunc10();
+// Sets up an empty model: `materialCount` materials, `vertexCount` vertices of array `type`,
+// room for `faceCount` faces and `commandCount` commands.
+void Unk_80002C58::vfunc9(GolRenderDevice* ctx, u16 type, s32 vertexCount, s32 faceCount, u32 commandCount, u32 materialCount) {
+    if (unk20 != NULL) {
+        vfunc10();
     }
     if (materialCount != 0) {
-        self->materialTable.func_80021808(ctx, materialCount);
+        materialTable.func_80021808(ctx, materialCount);
     }
     func_8004B3BC(D_80070B20);
     switch (type) {
         case 1:
-            self->vertices = new Unk_80003460;
+            vertices = new Unk_80003460;
             break;
         case 2:
-            self->vertices = new Unk_80003840;
+            vertices = new Unk_80003840;
             break;
         case 3:
-            self->vertices = new Unk_800038F0;
+            vertices = new Unk_800038F0;
             break;
         default:
             __assert(D_80002C40, NULL, 0, NULL);
             break;
     }
-    self->unkC = self->vertices;
+    unkC = vertices;
     func_8004B390();
-    if (self->vertices == NULL) {
+    if (vertices == NULL) {
         __assert(D_80002C40, NULL, 0, NULL);
     }
-    func_800239C0(self, faceCount, commandCount);
-    self->vertices->vfunc3(vertexCount);
-    self->maxDlSize = 0;
+    func_800239C0(this, faceCount, commandCount);
+    vertices->vfunc3(vertexCount);
+    maxDlSize = 0;
 }
 
 void Unk_80002C58::vfunc8(GolRenderDevice* ctx, const char* path, s32 useBinaryParser) {

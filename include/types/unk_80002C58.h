@@ -37,8 +37,8 @@ struct Unk_80002C58 : GolModelBase {
     void vfunc6(GolFileParser* file) asm("func_80030280");  // reads an Unk_80003840
     ~Unk_80002C58();
     void vfunc8(GolRenderDevice* ctx, const char* path, s32 useBinaryParser) asm("func_80030690");
-    // Slot 9 takes arguments GolModelBase's declaration lacks: func_80030510 (tu_2F750.h).
-    void vfunc9() asm("func_80030510");
+    // type 1 Unk_80003460, 2 Unk_80003840, 3 Unk_800038F0
+    void vfunc9(GolRenderDevice* ctx, u16 type, s32 vertexCount, s32 faceCount, u32 commandCount, u32 materialCount) asm("func_80030510");
     void vfunc10() asm("func_8003049C");                    // releases the vertex array
 
     void func_800300CC(Unk_800300CC* set) asm("func_800300CC");

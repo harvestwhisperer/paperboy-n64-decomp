@@ -40,7 +40,7 @@
 | `func_800301C4` | display-list size of the command list | NON_MATCHING tier 1 |
 | `func_80030280`/`func_80030334`/`func_800303E8` | slots 6/5/4: read a vertex array | matching |
 | `func_8003049C` | slot 10: free the vertex array, then the base's | matching |
-| `func_80030510` | slot 9 (free function: the base declares no arguments) | matching |
+| `func_80030510` | slot 9: set up an empty model (materials, vertex array of `type`, faces, commands) | matching |
 | `func_80030690` | slot 8: load, then bounds and `dlSize` | matching |
 | `_._12Unk_80002C58` | destructor | NON_MATCHING tier 1 (matches; rename pending) |
 | `__12Unk_80002C58` | constructor | matching (asm label) |
