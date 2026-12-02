@@ -6,7 +6,11 @@
 #include "types/scene/gol_billboard.h"
 
 extern "C" {
-s32 func_800383C0(GolBillboard* billboard, N64RenderContext* ctx, Unk_8002BD80* dl, Vec3f* pos, Vec3f* dir, Mtx* m);
+// Unk_800031C0's quad vertex tables, by frames per row (1, 2, 3, 4).
+extern Vtx D_80072C80[32];
+extern Vtx D_80072E80[64];
+extern Vtx D_80073280[96];
+extern Vtx D_80073880[128];
 }
 
 #endif

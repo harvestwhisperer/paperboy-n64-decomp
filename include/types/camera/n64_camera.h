@@ -16,10 +16,10 @@ class N64Camera : public GolCameraBase {
     /* 0x230 */ Mat4f projection;
     /* 0x270 */ GolRenderDevice* device;
     /* 0x274 */ s32 unk274;
-    /* 0x278 */ Vp viewport;
+    /* 0x278 */ Vp vp;
     /* 0x288 */ u16 perspNorm;
 };
 OFFSET_ASSERT(N64Camera, projection, 0x230);
-OFFSET_ASSERT(N64Camera, viewport, 0x278);
+OFFSET_ASSERT(N64Camera, vp, 0x278);
 
 #endif

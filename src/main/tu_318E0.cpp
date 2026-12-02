@@ -6,6 +6,7 @@
 #include "types/render/draw_state.h"
 #include "types/gol_model_entity.h"
 #include "types/scene/gol_billboard.h"
+#include "types/scene/unk_800031C0.h"
 #include "types/camera/n64_camera.h"
 #include "types/unk_80002C58.h"
 #include "types/gol_stream.h"
@@ -154,16 +155,18 @@ static inline s32 N64RenderContext_isBillboard(GolModelBase* model) {
     return result;
 }
 
-// libultra's guMtxF2L: float matrix to the RSP's fixed-point Mtx.
-static inline void N64RenderContext_guMtxF2L(f32 mf[4][4], Mtx* m) {
+// libultra's guMtxF2L on a camera's projection: float matrix to the RSP's fixed-point Mtx.
+static inline void N64RenderContext_guMtxF2L(N64Camera* camera, Mtx* m) {
+    s32 i;
+    s32 j;
     s32* ai = (s32*)&m->m[0][0];
     s32* af = (s32*)&m->m[2][0];
-    s32 i = 0;
+    i = 0;
     do {
-        s32 j = 0;
+        j = 0;
         do {
-            s32 e1 = (s32)(mf[i][j * 2] * 65536.0f);
-            s32 e2 = (s32)(mf[i][j * 2 + 1] * 65536.0f);
+            s32 e1 = FTOFIX32(camera->projection.m[i][j * 2]);
+            s32 e2 = FTOFIX32(camera->projection.m[i][j * 2 + 1]);
             *(ai++) = (e1 & 0xFFFF0000) | ((e2 >> 16) & 0xFFFF);
             *(af++) = ((e1 << 16) & 0xFFFF0000) | (e2 & 0xFFFF);
             j++;
@@ -216,7 +219,7 @@ void N64RenderContext::func_80031170(GolModelEntity* entity, Unk_8002BD80* dl, s
                 this->unkCA0 = 0;
             }
             Mtx* proj = &this->unk3A0[this->unkCA0];
-            N64RenderContext_guMtxF2L(((N64Camera*)camera)->projection.m, proj);
+            N64RenderContext_guMtxF2L((N64Camera*)camera, proj);
             this->func_80037208(proj);
         }
     }
@@ -342,7 +345,7 @@ void N64RenderContext::vfunc45(GolBillboard* billboard) {
     } else {
         this->dl[this->frame].enableClipping();
     }
-    func_800383C0(billboard, this, &this->dl[this->frame], &pos, &dir, m);
+    ((Unk_800031C0*)billboard)->func_800383C0(this, &this->dl[this->frame], &pos, &dir, m);
 }
 
 void N64RenderContext::func_80031B58(Unk_800025D0* drawState, Unk_80002918* surface, s32 useZBuffer, s32) {
@@ -384,8 +387,6 @@ void N64RenderContext::func_80031B58(Unk_800025D0* drawState, Unk_80002918* surf
 
 void N64RenderContext::func_80031D18(Gfx** pgfx, N64Camera* camera) {
     Gfx* gfx = *pgfx;
-    s32 i;
-    s32 j;
     camera->vfunc11();
     this->unk48 = camera->frustum;
 
@@ -393,31 +394,18 @@ void N64RenderContext::func_80031D18(Gfx** pgfx, N64Camera* camera) {
         this->unkCA4 = 0;
     }
     Vp* vp = &this->unkBA0[this->unkCA4];
-    *vp = camera->viewport;
+    *vp = camera->vp;
     gSPViewport(gfx++, OS_K0_TO_PHYSICAL(vp));
 
     if (++this->unkCA0 >= 32) {
         this->unkCA0 = 0;
     }
     Mtx* m = &this->unk3A0[this->unkCA0];
-    s32* ai = (s32*)&m->m[0][0];
-    s32* af = (s32*)&m->m[2][0];
-    i = 0;
-    do {
-        j = 0;
-        do {
-            s32 e1 = FTOFIX32(camera->projection.m[i][j * 2]);
-            s32 e2 = FTOFIX32(camera->projection.m[i][j * 2 + 1]);
-            *(ai++) = (e1 & 0xFFFF0000) | ((e2 >> 16) & 0xFFFF);
-            *(af++) = ((e1 << 16) & 0xFFFF0000) | (e2 & 0xFFFF);
-            j++;
-        } while (j < 2);
-        i++;
-    } while (i < 4);
+    N64RenderContext_guMtxF2L(camera, m);
     gSPMatrix(gfx++, OS_K0_TO_PHYSICAL(m), G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
     gSPPerspNormalize(gfx++, camera->perspNorm);
     gDPPipeSync(gfx++);
-    Viewport sc = camera->GolCameraBase::viewport;
+    Viewport sc = camera->viewport;
     gDPSetScissor(gfx++, G_SC_NON_INTERLACE, sc.x, sc.y, sc.w, sc.h);
     *pgfx = gfx;
 }

@@ -24,3 +24,4 @@ func_80033FD8,src/main/tu_318E0,2,"`this` in $s0 not $s2, the model in $s2 not $
 func_80036A68,src/main/tu_318E0,1,"matches; as C it emits the vtables, which the ROM has after D_80003028, so it waits for func_80034F64"
 __16N64RenderContext,src/main/tu_318E0,1,"matches; as C it emits Unk_80003018's local vtable and destructor (D_80003018, func_80037824), so it waits with vfunc1"
 func_8003A0D4,src/main/tu_3A950,1,"arg.flags is loaded before the surface and camera, the ROM loads it last"
+func_800383C0,src/main/tu_38BD0,2,"`verts` stays in $s7 where the ROM spills it (frame 0x98 vs 0xA0); a beq for a beql; one instruction shorter"
