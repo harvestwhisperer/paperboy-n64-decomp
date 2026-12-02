@@ -29,13 +29,13 @@ class Unk_800B8BC8 : public Unk_800B4700 {
     virtual void vfunc26() asm("func_800FA5C0");
     virtual void vfunc27() asm("func_800FA554");
     virtual void vfunc28() asm("func_800F9F94");
-    virtual void vfunc29() asm("func_800FA014");
+    virtual s32 vfunc29() asm("func_800FA014");
     virtual void vfunc30(Vec3f* a, Vec3f* b) asm("func_800FA188");
     virtual void vfunc31() asm("func_800FA104");
     virtual void vfunc32(Vec3f* pos, s32 arg) asm("func_800FA040");
     virtual void vfunc33(Vec3f* v, f32* f) asm("func_800FA02C");
-    virtual void vfunc34() asm("func_800FA024");
-    virtual void vfunc35() asm("func_800F8064");
+    virtual void vfunc34(Vec3f* v, f32 f) asm("func_800FA024");
+    virtual void vfunc35(Vec3f* offset, Vec3f* v, const char* name) asm("func_800F8064");
     virtual void vfunc36() asm("func_800FA880");
     virtual void vfunc37() asm("func_800FA878");
     virtual void vfunc38() asm("func_800FA504");
@@ -53,9 +53,9 @@ class Unk_800B8BC8 : public Unk_800B4700 {
     virtual void vfunc50() asm("func_800F94B4");
     virtual void vfunc51() asm("func_800F9A68");
     virtual void vfunc52() asm("func_800F9A3C");
-    virtual void vfunc53() asm("func_800F9860");
-    virtual void vfunc54() asm("func_800F88F8");
-    virtual void vfunc55() asm("func_800F9594");
+    virtual void vfunc53(Unk_800B8BC8* other) asm("func_800F9860");
+    virtual void vfunc54(Unk_800B8BC8* other) asm("func_800F88F8");
+    virtual void vfunc55(s32 msg) asm("func_800F9594");
     virtual void vfunc56() asm("func_800F958C");
 
     s32 func_800F7DC0(Unk_800B8BC8* other, f32* depth, Vec3f* normal, Vec3f* point) asm("func_800F7DC0");

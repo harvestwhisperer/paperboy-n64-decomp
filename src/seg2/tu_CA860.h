@@ -15,6 +15,7 @@ s32 func_80106110(Unk_80128FD8*);
 extern void* D_80128710;
 extern void* D_801286E0;
 extern Unk_800F7678* D_80128720;
+s32 func_80105AF0(Unk_80128FD8* player);
 #ifdef __cplusplus
 }
 #endif

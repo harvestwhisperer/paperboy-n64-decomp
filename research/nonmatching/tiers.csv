@@ -145,3 +145,15 @@ func_800EF510,src/seg2/tu_B78F0,2,saved registers shifted by one; frame 8 bytes 
 func_800EFC40,src/seg2/tu_B78F0,1,the copy of tri is scheduled after the call setup
 func_800EFCE4,src/seg2/tu_B78F0,2,z + 4 / z - 96 computed before the memset of the temporaries
 _._12Unk_800EFF10,src/seg2/tu_B78F0,1,matches; needs its atlas name _._12Unk_800EFF10
+func_800EC540,src/seg2/tu_B4920,2,saved registers and loop layout differ
+func_800EC77C,src/seg2/tu_B4920,2,loop layout and register allocation differ
+func_800EC9D4,src/seg2/tu_B4920,2,the link pointers are kept in other registers; loop layout differs
+func_800ECE04,src/seg2/tu_B4920,1,register allocation in the first unlink
+func_800ECE90,src/seg2/tu_B4920,2,loop layout differs (the accept/advance loops)
+func_800ED16C,src/seg2/tu_B4920,2,scheduling of the push vectors; frame size
+func_800ED448,src/seg2/tu_B4920,2,register allocation; the copies of the positions
+func_800ED604,src/seg2/tu_B4920,3,draft: control flow of the kind swap and the push; the player field 0x270 read raw
+func_800ED9B8,src/seg2/tu_B4920,3,draft: branch layout of the hit messages; flag bit 16 tested with lhu; player and description fields read raw
+func_800EE6E8,src/seg2/tu_B4920,1,band addresses computed as this + (i * 24 + 8) instead of (i * 24 + this) + 8
+func_800EE994,src/seg2/tu_B4920,2,register allocation; the distance helper
+_._12Unk_800EF238,src/seg2/tu_B4920,1,matches; needs its atlas name _._12Unk_800EF238
