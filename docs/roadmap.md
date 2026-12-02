@@ -275,4 +275,7 @@ Open from phase 6:
   resolved), plus libultra/libc, the `extern "C"` declarations of `src/**/*.h` and 1,369 method
   prototypes with `this`, each checked by m2c's parser; `tools/m2c.py FUNC` runs m2c with it and
   the TU's rodata
+- [ ] Pass 2: the main segment's remaining asm, 838 functions in 57 TUs (6 workers,
+  `research/decomp/pass2.md`)
+- [ ] Later passes: seg2 (2,579 functions) and seg3 (710)
 
