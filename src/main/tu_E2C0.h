@@ -15,6 +15,7 @@ void quat_to_mat3(f32* quaternion, f32* matrix);
 void vec3_normalize(Vec3f* in, Vec3f* out);
 void vec2_normalize(f32* in, f32* out);
 extern const f32 D_8006C5F0[1024];
+void func_8000DAC4(f32 (*a)[4], f32 (*b)[4], f32 (*out)[4]);
 }
 
 #endif

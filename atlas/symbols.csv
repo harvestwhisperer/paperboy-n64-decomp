@@ -379,10 +379,10 @@ _vt.16N64RenderContext,rodata,,80002DF0,80002DF0,,src/main/tu_318E0,,tentative,
 D_80003018,rodata,,80003018,80003020,,src/main/tu_318E0,,auto,
 D_pal_80003018,rodata,,,80003018,,,,auto,
 D_80003028,rodata,,80003028,80003030,,src/main/tu_318E0,,auto,
-D_80003130,rodata,,80003130,80003130,,src/main/tu_38440,,auto,
+D_80003130,rodata,,80003130,80003130,,src/main/tu_38440,,auto,"""""; Unk_80003140::vfunc4's assert string"
 D_80003134,rodata,,80003134,80003134,,src/main/tu_38440,,auto,
 D_80003138,rodata,,80003138,80003138,,src/main/tu_38440,,auto,
-D_80003140,rodata,,80003140,80003140,,src/main/tu_38440,,auto,
+D_80003140,rodata,,80003140,80003140,,src/main/tu_38440,,auto,vtable of Unk_80003140 (rename to _vt.12Unk_80003140)
 D_800031A8,rodata,,800031A8,800031A8,,src/main/tu_38440,,auto,
 D_800031AC,rodata,,800031AC,800031AC,,src/main/tu_38440,,auto,
 D_800031B0,rodata,,800031B0,800031B0,,src/main/tu_38BD0,,auto,
@@ -2087,20 +2087,20 @@ func_8003777C,func,,8003777C,800377A4,,src/main/tu_318E0,,auto,
 func_800377CC,func,,800377CC,800377F4,,src/main/tu_318E0,,auto,
 func_800377F8,func,,800377F8,80037820,,src/main/tu_318E0,,auto,
 func_80037824,func,,80037824,8003784C,,src/main/tu_318E0,,auto,
-func_80037840,func,,80037840,80037870,,src/main/tu_38440,,auto,
-func_800379A0,func,,800379A0,800379D0,,src/main/tu_38440,,auto,
-func_80037C08,func,,80037C08,80037C38,,src/main/tu_38440,,auto,
-func_80037C14,func,,80037C14,80037C44,,src/main/tu_38440,,auto,
-func_80037C4C,func,,80037C4C,80037C7C,,src/main/tu_38440,,auto,
-func_80037C54,func,,80037C54,80037C84,,src/main/tu_38440,,auto,
-func_80037CCC,func,,80037CCC,80037CFC,,src/main/tu_38440,,auto,
-func_80037D54,func,,80037D54,80037D84,,src/main/tu_38440,,auto,
-func_80037E3C,func,,80037E3C,80037E6C,,src/main/tu_38440,,auto,
-func_80037E54,func,,80037E54,80037E84,,src/main/tu_38440,,auto,
-func_80037F04,func,,80037F04,80037F34,,src/main/tu_38440,,auto,
-func_80037F44,func,,80037F44,80037F74,,src/main/tu_38440,,auto,
-func_80037F8C,func,,80037F8C,80037FBC,,src/main/tu_38440,,auto,
-func_80037FC4,func,,80037FC4,80037FF4,,src/main/tu_38440,,auto,
+func_80037840,func,,80037840,80037870,,src/main/tu_38440,,auto,"Unk_80003140: world matrices from a root, then one Mtx per node"
+func_800379A0,func,,800379A0,800379D0,,src/main/tu_38440,,auto,Unk_80003140: like func_80037840 with translations scaled
+func_80037C08,func,,80037C08,80037C38,,src/main/tu_38440,,auto,set D_80072C70 (Unk_80003140 heap id)
+func_80037C14,func,,80037C14,80037C44,,src/main/tu_38440,,auto,Unk_80003140::vfunc8: index of a node
+func_80037C4C,func,,80037C4C,80037C7C,,src/main/tu_38440,,auto,Unk_80003140::vfunc12: empty
+func_80037C54,func,,80037C54,80037C84,,src/main/tu_38440,,auto,Unk_80003140::vfunc11: node world matrix as 4x3
+func_80037CCC,func,,80037CCC,80037CFC,,src/main/tu_38440,,auto,Unk_80003140::vfunc10: world matrices from a root matrix
+func_80037D54,func,,80037D54,80037D84,,src/main/tu_38440,,auto,"Unk_80003140::vfunc9: root from a 4x3 (or identity), then vfunc10"
+func_80037E3C,func,,80037E3C,80037E6C,,src/main/tu_38440,,auto,Unk_80003140::vfunc7: node by index
+func_80037E54,func,,80037E54,80037E84,,src/main/tu_38440,,auto,Unk_80003140::vfunc4: allocate unk10 GolTransform nodes
+func_80037F04,func,,80037F04,80037F34,,src/main/tu_38440,,auto,Unk_80003140::vfunc3: free the nodes
+func_80037F44,func,,80037F44,80037F74,,src/main/tu_38440,,auto,Unk_80003140 destructor (rename to _._12Unk_80003140)
+func_80037F8C,func,,80037F8C,80037FBC,,src/main/tu_38440,,auto,Unk_80003140 constructor (label kept; created by Unk_80003278::vfunc6)
+func_80037FC4,func,,80037FC4,80037FF4,,src/main/tu_38440,,auto,Unk_80003140: the node array
 func_80037FD0,func,,80037FD0,80038000,,src/main/tu_38BD0,,auto,
 func_8003816C,func,,8003816C,8003819C,,src/main/tu_38BD0,,auto,
 func_800383C0,func,,800383C0,800383F0,,src/main/tu_38BD0,,auto,
@@ -3436,7 +3436,7 @@ D_80072C24,data,,80072C24,80072CD4,,src/main/tu_318E0,,auto,
 D_80072C28,data,,80072C28,80072CD8,,src/main/tu_318E0,,auto,
 D_80072C2C,data,,80072C2C,80072CDC,,src/main/tu_318E0,,auto,
 D_80072C30,data,,80072C30,80072CE0,,src/main/tu_318E0,,auto,
-D_80072C70,data,,80072C70,80072D20,,src/main/tu_38440,,auto,
+D_80072C70,data,,80072C70,80072D20,,src/main/tu_38440,global,auto,s32 heap id for Unk_80003140 nodes
 D_80072C80,data,,80072C80,80072D30,,src/main/tu_38BD0,,auto,
 D_80072E80,data,,80072E80,80072F30,,src/main/tu_38BD0,,auto,
 D_80073280,data,,80073280,80073330,,src/main/tu_38BD0,,auto,

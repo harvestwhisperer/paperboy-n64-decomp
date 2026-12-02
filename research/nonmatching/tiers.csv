@@ -14,3 +14,9 @@ func_8003DAB8,src/main/tu_3DE40,2,the found-in-walk unlink is placed after the l
 func_80007660,src/main/tu_7FE0,2,register allocation of the running total (a1/s1) and one instruction more
 func_800078DC,src/main/tu_7FE0,1,the code matches; the ROM has 8 bytes of linker padding after its jump table (TU boundary before func_80007A60)
 func_80029FD4,src/main/tu_2A930,1,"window branch: width term in $f0/$f2 swapped"
+func_80037840,src/main/tu_38440,2,"world matrix indexed through a pointer (node + 0x50) where the ROM indexes node + i*16 + j*8; parent test laid out the other way"
+func_800379A0,src/main/tu_38440,2,"same shapes as func_80037840; 3 instructions short"
+func_80037CCC,src/main/tu_38440,2,"the parentless arm is laid out last in the ROM (bnez + j)"
+func_80037E54,src/main/tu_38440,1,"code matches; its """" literal (D_80003130) leads the .rodata, before func_80037840's"
+func_80037F44,src/main/tu_38440,1,"code matches as _._12Unk_80003140 (rename pending)"
+func_80037F8C,src/main/tu_38440,1,"code matches; stores _vt.12Unk_80003140 (D_80003140, rename pending)"
