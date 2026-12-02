@@ -5,6 +5,8 @@
 #include "src/main/tu_4E3C0.h"
 #include "src/main/tu_DD50.h"
 
+u32 D_80076D60 = 0;
+
 void Unk_8004D5DC::func_8004D380(s32 arg1, u16 id, f32 arg3) {
     Unk_8004DB70* sound = this->bank->func_8004D614(id);
 
