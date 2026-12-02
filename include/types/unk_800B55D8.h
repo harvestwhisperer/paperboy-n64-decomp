@@ -22,7 +22,7 @@ class Unk_800B55D8 {
     /* 0x1C */ Unk_800B55D8_Sub unk1C[3];
     /* 0x34 */ Unk_800B55D8_Sub unk34[2];
     /* 0x44 */ Unk_800B55D8_Sub unk44[2];
-    /* 0x54 */ s32 unk54[2];
+    /* 0x54 */ f32 unk54[2];
     /* 0x5C */ s32 unk5C;
     /* 0x60 */ s32 unk60;
     /* 0x64 */ // vtable
@@ -30,7 +30,7 @@ class Unk_800B55D8 {
     virtual void vfunc1() = 0;
     virtual void vfunc2() = 0;
     virtual s32 vfunc3() = 0;
-    virtual void vfunc4() = 0;
+    virtual void vfunc4(s32 a) = 0;
     virtual void vfunc5() = 0;
 
     Unk_800B55D8();

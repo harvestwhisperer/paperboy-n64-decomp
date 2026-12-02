@@ -16,7 +16,7 @@ class Unk_800B57B8 : public Unk_800B55D8 {
     void vfunc1() asm("func_800D60E8");
     void vfunc2() asm("func_800D60E0");
     s32 vfunc3() asm("func_800D5ED0");
-    void vfunc4() asm("func_800D60D0");
+    void vfunc4(s32 a) asm("func_800D60D0");
     void vfunc5() asm("func_800D60D8");
 
     void func_800D6148(s32 value) asm("func_800D6148");

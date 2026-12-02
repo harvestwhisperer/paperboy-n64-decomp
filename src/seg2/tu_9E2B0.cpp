@@ -77,7 +77,7 @@ s32 Unk_800B57B8::vfunc3() {
     return -1;
 }
 
-void Unk_800B57B8::vfunc4() {
+void Unk_800B57B8::vfunc4(s32 a) {
 }
 
 void Unk_800B57B8::vfunc5() {

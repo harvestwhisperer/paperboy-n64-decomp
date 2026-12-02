@@ -964,3 +964,4 @@ pad/seg2_801258C4,pad,,,split,linker padding after tu_881A0's .data
 pad/seg2_800B5608,pad,,,split,linker padding after tu_9CA70's .rodata
 pad/seg2_800B57E8,pad,,,split,linker padding after tu_9E2B0's .rodata
 pad/seg2_800B4DD8,pad,,,split,linker padding after tu_984C0's .rodata
+pad/seg2_800B56F8,pad,,,split,linker padding after tu_9CD20's .rodata
