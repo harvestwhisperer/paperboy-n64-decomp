@@ -71,7 +71,7 @@ void Unk_800B1E60::vfunc3() {  // differs: levelName's address kept in a saved r
     } else {
         func_800DCED4(D_80128010, "MCB0");
     }
-    Unk_800B46D8_Color black;
+    ColorRGBA black;
     memset(&black, 0, 4);
     black.a = 0xFF;
     D_801272D0->func_800CAAAC(black);

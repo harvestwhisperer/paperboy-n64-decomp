@@ -31,7 +31,7 @@ INCLUDE_RODATA("src/seg2/tu_89D80", D_800B1D70);
 void Unk_800B1DD0::vfunc3() {  // differs: levelName's address kept in a saved register; ldb reloaded
     char name[16];
     char levelName[8];
-    Unk_800B46D8_Color black;
+    ColorRGBA black;
 
     Unk_800B1B40::vfunc3();
     black.r = 0;

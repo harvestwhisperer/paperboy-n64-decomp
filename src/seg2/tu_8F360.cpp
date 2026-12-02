@@ -45,11 +45,11 @@ void func_800C6F80(const char* path) {
         while ((token = parser.nextToken()) != 6) {
             switch (token) {
                 case 0x28:
-                    strncpy(rec->unk10, (char*)nextString(&parser), 8);
+                    strncpy(rec->name, (char*)nextString(&parser), 8);
                     rec->unk0 = parser.nextToken();
                     break;
                 case 0x29:
-                    strncpy(rec->unk18, (char*)nextString(&parser), 8);
+                    strncpy(rec->name2, (char*)nextString(&parser), 8);
                     break;
                 case 0x2B:
                     rec->unk4 = parser.readFloat();

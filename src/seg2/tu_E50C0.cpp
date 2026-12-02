@@ -68,7 +68,7 @@ s32 Unk_800BCA78::vfunc3(s32 dt) {
     if (next != NULL) {
         next->vfunc3(dt);
     }
-    if (unk1C != 0 && unk0 == 0) {
+    if (unk1C != 0 && obj == 0) {
         vfunc11(D_80129590->lists[5].func_8011C770(this));
     }
     return 0;

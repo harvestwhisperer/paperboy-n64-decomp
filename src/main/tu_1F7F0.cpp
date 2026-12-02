@@ -146,7 +146,7 @@ static inline void setAnim(Unk_80001820* e, u16 anim, s32 startFrame) {
 // Starts animation `anim`: at once (blendFrames 0, from startTime), or blended in over
 // blendFrames frames.
 #ifdef NON_MATCHING
-void Unk_80001820::func_8001F038(u16 anim, s32 blendFrames, f32 startTime, s32 a4, s32 a5, s32 loop) {  // differs: the ROM loads stack arguments a4/a5 where used, not at entry
+void Unk_80001820::func_8001F038(s32 anim, s32 blendFrames, f32 startTime, s32 a4, s32 a5, s32 loop) {  // differs: the ROM loads stack arguments a4/a5 where used, not at entry
     resetPosed(this);
     if (blendFrames == 0) {
         setAnim(this, anim, startTime == 0.0f ? 0 : (s32)(startTime / animSet[0]->parts[animIndex].speed));

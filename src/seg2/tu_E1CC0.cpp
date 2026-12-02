@@ -19,10 +19,10 @@ INCLUDE_RODATA("src/seg2/tu_E1CC0", D_800BC810);
 
 s32 Unk_800BC810::vfunc4() {
     Unk_800BC6D0::vfunc4();
-    if (unk1C != 0 && unk0 != 0) {
+    if (unk1C != 0 && obj != 0) {
         if (record->unk0 == 0x28) {
             if (enabled != 0) {
-                ((Unk_800CAA20*)unk0)->model->vfunc8((GolRenderDevice*)D_8006AB04->unk48->unk78);
+                ((Unk_800CAA20*)obj)->model->vfunc8((GolRenderDevice*)D_8006AB04->unk48->unk78);
             }
         } else {
             s32 show = FALSE;
@@ -32,7 +32,7 @@ s32 Unk_800BC810::vfunc4() {
                 show = bit == 0;
             }
             if (show) {
-                ((Unk_800CAA20*)unk0)->model->vfunc8((GolRenderDevice*)D_8006AB04->unk48->unk78);
+                ((Unk_800CAA20*)obj)->model->vfunc8((GolRenderDevice*)D_8006AB04->unk48->unk78);
             }
         }
     }
@@ -49,8 +49,8 @@ void Unk_800BC810::vfunc7() {
         case 0x27:
             break;
         case 0x28:
-            if (unk1C != 0 && unk0 != 0) {
-                GolModelEntity* model = ((Unk_800CAA20*)unk0)->model;
+            if (unk1C != 0 && obj != 0) {
+                GolModelEntity* model = ((Unk_800CAA20*)obj)->model;
                 model->halfExtent = -1.0f;
                 model->scale = 1.0f;
             }

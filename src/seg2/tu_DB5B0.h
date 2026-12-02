@@ -3,9 +3,15 @@
 
 #include "common.h"
 
-extern "C" {
+class Unk_801133E8;
 struct Unk_801133E8;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
 extern Unk_801133E8* D_80129050;
+#ifdef __cplusplus
 }
+#endif
 
 #endif

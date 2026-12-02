@@ -50,7 +50,7 @@ void Unk_8011C9A4::func_8011C5BC(Unk_800CAA20* handle) {
             entries[count - 1] = tmp;
             active--;
             entries[count - 1].effect = NULL;
-            func_800CA9D4(D_801272D0, handle, 0, 0, 0);
+            D_801272D0->func_800CA9D4((Unk_800C87D8*)handle, NULL, 0, 0);
             return;
         }
     }

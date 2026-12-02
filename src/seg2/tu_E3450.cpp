@@ -15,6 +15,7 @@
 #include "src/seg2/tu_E3450.h"
 #include "src/seg2/tu_E4DB0.h"
 #include "src/seg2/tu_90C10.h"
+#include "types/unk_800CAA20.h"
 #include "src/seg2/tu_BCFA0.h"
 #include "src/seg2/tu_CA860.h"
 #include "src/seg2/tu_EB720.h"
@@ -117,12 +118,12 @@ void Unk_8011C070::func_8011B21C() {
 #ifdef NON_MATCHING
 // differs: D_8006AB04 loads and the 20s scheduled differently
 void Unk_8011C070::func_8011B3E8(Unk_8011C19C* rec) {
-    void* res = D_801272D0;
+    Unk_800B46D8* res = D_801272D0;
     Unk_800CAA20* handle;
 
-    rec->unk10 = func_800C8D94(res, rec->unk6C);
-    rec->unkC = (s32)func_800C8FF8(D_801272D0, rec->unk6C);
-    handle = func_800CAA20(res, 0, 0, 0, 0x800, D_8006AB04->unk10);
+    rec->unk10 = (s32)res->func_800C8D94(rec->unk6C);
+    rec->unkC = (s32)D_801272D0->func_800C8FF8(rec->unk6C);
+    handle = (Unk_800CAA20*)res->func_800CAA20(NULL, 0, 0, 0x800, D_8006AB04->unk10);
     ((Unk_8012480C*)handle->unk3C)->func_80123340((Unk_80123340*)D_8006AB04->unk48->unk6C, D_8006AB04->unk48->unk78, 20, 20);
     D_80129590->lists[2].func_8011C8D8(handle);
     rec->unk8 = (s32)handle;
@@ -134,14 +135,14 @@ INCLUDE_ASM("src/seg2/tu_E3450", func_8011B3E8);
 #ifdef NON_MATCHING
 // differs: saved-register order; D_8006AB04 loads scheduled differently
 void Unk_8011C070::func_8011B4B8(Unk_8011C34C* rec) {
-    void* res = D_801272D0;
+    Unk_800B46D8* res = D_801272D0;
     u32 i;
 
-    rec->unk10 = func_800C8D94(res, rec->unk20);
-    rec->unkC = (s32)func_800C8FF8(D_801272D0, rec->unk20);
+    rec->unk10 = (s32)res->func_800C8D94(rec->unk20);
+    rec->unkC = (s32)D_801272D0->func_800C8FF8(rec->unk20);
     rec->handles = new Unk_800CAA20*[rec->count];
     for (i = 0; i < rec->count; i++) {
-        Unk_800CAA20* handle = func_800CAA20(res, 0, 0, 0, 0x1000, D_8006AB04->unk10);
+        Unk_800CAA20* handle = (Unk_800CAA20*)res->func_800CAA20(NULL, 0, 0, 0x1000, D_8006AB04->unk10);
         *handle->unk3C = D_8006AB04->unk48->unk6C;
         D_80129590->lists[5].func_8011C8D8(handle);
         rec->handles[i] = handle;
@@ -154,16 +155,16 @@ INCLUDE_ASM("src/seg2/tu_E3450", func_8011B4B8);
 void Unk_8011C070::func_8011B5C4(Unk_8011C0CC* rec) {
     Unk_800CAA20* handle = (Unk_800CAA20*)rec->unk8;
     rec->unk8 = 0;
-    func_800CA9D4(D_801272D0, handle, func_800F5120(D_80128710, rec->unk20), 0, 0);
+    D_801272D0->func_800CA9D4((Unk_800C87D8*)handle, (Unk_800C79C0*)func_800F5120(D_80128710, rec->unk20), 0, 0);
 }
 
 #ifdef NON_MATCHING
 // differs: D_8006AB04->unk10 loaded after the 15
 void Unk_8011C070::func_8011B618(Unk_8011C0CC* rec) {
-    void* res = D_801272D0;
+    Unk_800B46D8* res = D_801272D0;
     Unk_800CAA20* handle;
 
-    handle = func_800CAA20(res, func_800F5120(D_80128710, rec->unk20), 0, 0, 15, D_8006AB04->unk10);
+    handle = (Unk_800CAA20*)res->func_800CAA20((Unk_800C79C0*)func_800F5120(D_80128710, rec->unk20), 0, 0, 15, D_8006AB04->unk10);
     D_80129590->lists[1].func_8011C7F4(recordName(rec), handle);
     rec->unk8 = (s32)handle;
 }
@@ -178,13 +179,13 @@ void Unk_8011C070::func_8011B6AC(Unk_8011B00C* rec) {
 }
 
 void Unk_8011C070::func_8011B6B4(Unk_8011C34C* rec) {
-    void* res = D_801272D0;
+    Unk_800B46D8* res = D_801272D0;
     u32 i;
 
-    func_800C8EE8(res, rec->unk20, rec->unk10);
-    func_800CA83C(res, rec->unk20, rec->unkC);
+    res->func_800C8EE8(rec->unk20, (Unk_800034F8*)rec->unk10);
+    res->func_800CA83C(rec->unk20, (Unk_80002BC8*)rec->unkC);
     for (i = 0; i < rec->count; i++) {
-        func_800CA9D4(res, rec->handles[i], 0, 0, 0);
+        res->func_800CA9D4((Unk_800C87D8*)rec->handles[i], NULL, 0, 0);
         rec->handles[i] = NULL;
     }
     if (rec->handles != NULL) {
@@ -195,12 +196,12 @@ void Unk_8011C070::func_8011B6B4(Unk_8011C34C* rec) {
 
 void Unk_8011C070::func_8011B780(Unk_8011C19C* rec) {
     Unk_800CAA20* handle = (Unk_800CAA20*)rec->unk8;
-    void* res = D_801272D0;
+    Unk_800B46D8* res = D_801272D0;
 
     rec->unk8 = 0;
-    func_800C8EE8(res, rec->unk6C, rec->unk10);
-    func_800CA83C(res, rec->unk6C, rec->unkC);
-    func_800CA9D4(res, handle, 0, 0, 0);
+    res->func_800C8EE8(rec->unk6C, (Unk_800034F8*)rec->unk10);
+    res->func_800CA83C(rec->unk6C, (Unk_80002BC8*)rec->unkC);
+    res->func_800CA9D4((Unk_800C87D8*)handle, NULL, 0, 0);
 }
 
 void Unk_8011C070::func_8011B804(Unk_8011C13C* rec) {

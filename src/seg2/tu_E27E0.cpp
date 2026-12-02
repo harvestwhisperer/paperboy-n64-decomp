@@ -25,7 +25,7 @@ s32 Unk_800BC8F8::vfunc3(s32 dt) {
         next->vfunc3(dt);
     }
     if (unk1C != 0) {
-        Unk_800CAA20* handle = (Unk_800CAA20*)unk0;
+        Unk_800CAA20* handle = (Unk_800CAA20*)obj;
         if (handle != NULL) {
             if (enabled != 0) {
                 u32 period = ((Unk_8011C19C*)record)->unk40;
@@ -37,12 +37,12 @@ s32 Unk_800BC8F8::vfunc3(s32 dt) {
                     elapsed = 0;
                 }
             }
-            ((Unk_8012480C*)((Unk_800CAA20*)unk0)->unk3C)->func_801234F4(dt);
+            ((Unk_8012480C*)((Unk_800CAA20*)obj)->unk3C)->func_801234F4(dt);
             if (unk60 != 0) {
                 Vec3f pos;
                 owner->vfunc2(&pos);
                 addOffset(&pos, &offset);
-                ((Unk_8012480C*)((Unk_800CAA20*)unk0)->unk3C)->func_80123654(dt, unk64, unk68, &pos);
+                ((Unk_8012480C*)((Unk_800CAA20*)obj)->unk3C)->func_80123654(dt, unk64, unk68, &pos);
             }
         } else {
             vfunc11(D_80129590->lists[2].func_8011C770(this));
@@ -85,8 +85,8 @@ void Unk_800BC8F8::vfunc9() {
 
 s32 Unk_800BC8F8::vfunc4() {
     Unk_800BC6D0::vfunc4();
-    if (unk1C != 0 && unk0 != 0) {
-        ((Unk_8012480C*)((Unk_800CAA20*)unk0)->unk3C)->func_801238E8((GolRenderDevice*)D_8006AB04->unk48->unk78);
+    if (unk1C != 0 && obj != 0) {
+        ((Unk_8012480C*)((Unk_800CAA20*)obj)->unk3C)->func_801238E8((GolRenderDevice*)D_8006AB04->unk48->unk78);
     }
     return 0;
 }

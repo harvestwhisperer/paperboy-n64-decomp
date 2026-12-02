@@ -5,6 +5,7 @@
 #include "types/game.h"
 
 struct Unk_800F7678;
+class Unk_800B8730;
 
 #ifdef __cplusplus
 extern "C" {

@@ -1,15 +1,42 @@
 #include "common.h"
+#include "types/unk_800BC330.h"
+#include "types/unk_800C87D8.h"
+#include "types/unk_800B46D8.h"
+#include "types/render/gol_render_device.h"
+#include "types/gol_model_entity.h"
+#include "types/game.h"
+#include "types/app.h"
+#include "src/main/tu_7FE0.h"
+#include "src/seg2/tu_90C10.h"
 
-INCLUDE_ASM("src/seg2/tu_DDCC0", func_801158E0);
+// The render device (GolApp::unk78, typed s32 in app.h).
+#define GAME_DEVICE() ((GolRenderDevice*)D_8006AB04->unk48->unk78)
 
-INCLUDE_ASM("src/seg2/tu_DDCC0", func_80115924);
+s32 Unk_800BC330::vfunc4() {
+    GAME_DEVICE()->vfunc36(obj->unk24);
+    return 0;
+}
 
-INCLUDE_ASM("src/seg2/tu_DDCC0", func_8011592C);
+s32 Unk_800BC330::vfunc3(s32 steps) {
+    return 0;
+}
 
-INCLUDE_ASM("src/seg2/tu_DDCC0", func_80115974);
+void Unk_800BC330::vfunc2() {
+    D_801272D0->func_800CA9D4(obj, desc, variant, 0);
+    Unk_800BC580::vfunc2();
+}
 
-INCLUDE_RODATA("src/seg2/tu_DDCC0", D_800BC330);
+s32 Unk_800BC330::vfunc6(Unk_800C79C0* desc, u8 variant, s32 binary) {
+    Unk_800BC580::vfunc6(desc, variant, binary);
+    obj = D_801272D0->func_800CAA20(desc, variant, 0, 0x4F, binary);
+    return 0;
+}
 
-INCLUDE_ASM("src/seg2/tu_DDCC0", func_801159EC);
+Unk_800BC330::~Unk_800BC330() {
+}
 
-INCLUDE_ASM("src/seg2/tu_DDCC0", func_80115A10);
+Unk_800BC330::Unk_800BC330() {
+}
+
+// The destructor's atlas name until the atlas has the compiler's.
+asm(".globl func_801159EC\n.set func_801159EC, _._12Unk_800BC330");

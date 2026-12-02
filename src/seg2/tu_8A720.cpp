@@ -30,7 +30,7 @@ void Unk_800B1EE8::vfunc3() {  // differs: one more saved register (the stack ad
     char path[0x400];
     char name[16];
     char levelName[8];
-    Unk_800B46D8_Color black;
+    ColorRGBA black;
 
     Unk_800B1B40::vfunc3();
     black.r = 0;

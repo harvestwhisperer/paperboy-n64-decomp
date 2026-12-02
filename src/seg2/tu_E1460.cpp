@@ -4,11 +4,11 @@
 
 void Unk_800BC6D0::vfunc12() {
     D_80129570->func_801195D8(this);
-    unk0 = 0;
+    obj = 0;
 }
 
 void Unk_800BC6D0::vfunc11(Unk_800CAA20* handle) {
-    unk0 = (s32)handle;
+    obj = (Unk_800C87D8*)handle;
     if (unk1C == 0) {
         vfunc12();
     }
@@ -33,9 +33,9 @@ s32 Unk_800BC6D0::vfunc3(s32 dt) {
     if (next != NULL) {
         next->vfunc3(dt);
     }
-    if (unk0 != 0 && unk1C == 0) {
+    if (obj != 0 && unk1C == 0) {
         vfunc12();
-    } else if (unk1C != 0 && unk0 == 0) {
+    } else if (unk1C != 0 && obj == 0) {
         D_80129570->func_801195E0(this);
     }
     return 0;
@@ -80,11 +80,11 @@ s8 Unk_800BC6D0::func_80119280() {
 }
 
 s32 Unk_800BC6D0::func_8011928C() {
-    return unk1C != 0 && unk0 != 0;
+    return unk1C != 0 && obj != 0;
 }
 
 s32 Unk_800BC6D0::func_801192A8() {
-    return unk0 != 0;
+    return obj != 0;
 }
 
 s32 Unk_800BC6D0::func_801192B4() {

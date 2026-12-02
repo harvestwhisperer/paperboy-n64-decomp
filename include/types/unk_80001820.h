@@ -40,7 +40,7 @@ struct Unk_80001820 : GolModelEntity {
     Unk_800BD420* vfunc23(s32 index) asm("func_8002009C");
     void vfunc24(s32 index) asm("func_8001EBF0");
 
-    void func_8001F038(u16 anim, s32 blendFrames, f32 startTime, s32 a4, s32 a5, s32 loop) asm("func_8001F038");
+    void func_8001F038(s32 anim, s32 blendFrames, f32 startTime, s32 a4, s32 a5, s32 loop) asm("func_8001F038");
     void func_8001F9DC(s32 index, s32 part, s32 anim, f32* outRot) asm("func_8001F9DC");
     void func_8001FA58(s32 index, s32 part, s32 anim, Vec3f* outPos) asm("func_8001FA58");
     void func_8001FAD4(s32 index, s32 part, s32 anim, s32 frame, f32* outRot) asm("func_8001FAD4");

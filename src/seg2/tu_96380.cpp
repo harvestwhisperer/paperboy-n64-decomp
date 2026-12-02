@@ -1,5 +1,6 @@
 #include "common.h"
 #pragma implementation "unk_800B48A8.h"
+#include "src/main/tu_7FE0.h"
 #include "src/seg2/tu_96380.h"
 
 INCLUDE_RODATA("src/seg2/tu_96380", D_800B4880);

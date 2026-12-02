@@ -105,10 +105,13 @@ $(BUILD_DIR)/%.o: %.c $$(wildcard $(ASM_DIR)/nonmatchings/$$*/*.s)
 	$(CC1) $(CFLAGS) $(@:.o=.i) -o $(@:.o=.cc.s)
 	$(ASN64) $(AS) $(@:.o=.cc.s) $(C_ASFLAGS) -o $@
 
+# cc1pln64 accepts a call to an undeclared function (an implicit `int f(...)`) with a warning:
+# that changes the code, so it fails the build.
 $(BUILD_DIR)/%.o: %.cpp $$(wildcard $(ASM_DIR)/nonmatchings/$$*/*.s)
 	@mkdir -p $(dir $@)
 	$(CPP) $(CXX_CPPFLAGS) -MMD -MP -MT $@ -MF $(@:.o=.d) -o $(@:.o=.ii) $<
-	$(CC1PL) $(CFLAGS) $(@:.o=.ii) -o $(@:.o=.cc.s)
+	$(CC1PL) $(CFLAGS) $(@:.o=.ii) -o $(@:.o=.cc.s) 2> $(@:.o=.err); s=$$?; cat $(@:.o=.err) >&2; \
+	    if grep -q "implicit declaration" $(@:.o=.err); then echo "$<: call to an undeclared function" >&2; exit 1; fi; exit $$s
 	$(ASN64) $(AS) $(@:.o=.cc.s) $(C_ASFLAGS) -o $@
 
 # libultra (splat segment type `ultralib`): the members of ultralib's 2.0J libgultra_rom archive
@@ -159,7 +162,8 @@ check-nm:
 	@set -e; n=0; for f in $$(grep -rlE '^#if(def[[:space:]]+|[[:space:]]+defined[[:space:]]*\(?)NON_MATCHING' src lib --include='*.c' --include='*.cpp'); do \
 	    case $$f in *.cpp) pp="$(CXX_CPPFLAGS)"; cc="$(CC1PL)";; *) pp="$(C_CPPFLAGS)"; cc="$(CC1)";; esac; \
 	    o=build/$(VERSION)-nm/$${f%.*}; mkdir -p $$(dirname $$o); \
-	    $(CPP) $$pp -DNON_MATCHING -o $$o.i $$f; $$cc $(CFLAGS) $$o.i -o $$o.s; \
+	    $(CPP) $$pp -DNON_MATCHING -o $$o.i $$f; $$cc $(CFLAGS) $$o.i -o $$o.s 2> $$o.err || { cat $$o.err; exit 1; }; \
+	    if grep -q "implicit declaration" $$o.err; then grep "implicit declaration" $$o.err; echo "$$f: call to an undeclared function"; exit 1; fi; \
 	    $(ASN64) $(AS) $$o.s $(C_ASFLAGS) -o $$o.o; n=$$((n+1)); \
 	done; echo "check-nm: $$n file(s) with NON_MATCHING drafts compile and assemble ($(VERSION))"
 

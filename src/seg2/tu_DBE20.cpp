@@ -1,5 +1,11 @@
 #include "common.h"
 
+INCLUDE_RODATA("src/seg2/tu_DBE20", D_800BBAD0);
+
+INCLUDE_RODATA("src/seg2/tu_DBE20", D_800BBB18);
+
+INCLUDE_RODATA("src/seg2/tu_DBE20", D_800BBB1C);
+
 INCLUDE_RODATA("src/seg2/tu_DBE20", D_800BBB20);
 
 INCLUDE_RODATA("src/seg2/tu_DBE20", D_800BBB24);

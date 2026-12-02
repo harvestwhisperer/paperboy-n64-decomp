@@ -50,7 +50,7 @@ void Unk_800B1CB0::vfunc3() {  // differs: levelName's address not kept in a sav
     unk18 = new Unk_800D991C;
     func_800D9890(unk18);
     ldb = new Unk_800B4A38;
-    func_800CFEC4(ldb, "UI", D_8006AB04->unk10 ? "MT.LDB" : "MT.LDF");
+    ldb->func_800CFEC4("UI", D_8006AB04->unk10 ? "MT.LDB" : "MT.LDF");
     char dbName[8];
     func_8000D270(dbName, "MT");
     func_8000D2FC(ldb->name, dbName);
@@ -79,7 +79,7 @@ void Unk_800B1CB0::vfunc3() {  // differs: levelName's address not kept in a sav
     }
     sub->unk5DC = (u32)level;
     func_800F95D4(D_80127310->func_800CC3B8("BG"), &level->unk44, 4);
-    D_801272D0->func_800CAAAC(*(Unk_800B46D8_Color*)&level->unk44);
+    D_801272D0->func_800CAAAC(*(ColorRGBA*)&level->unk44);
     table->func_800CD188();
     sub->unk5F0 = 0;
     D_80125894->unk88 = 1;

@@ -5,11 +5,15 @@
 
 struct Unk_800CEAC0;
 struct Unk_800F252C;
+class Unk_800B8730;
+struct Unk_800F3CE8;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 Unk_800F252C* func_800F252C(void*, Unk_800CEAC0*);
+void func_800F3C08(Unk_800B8730* mgr, Unk_800F3CE8* odb);
+Unk_800F3CE8* func_800F3CE8(Unk_800B8730* mgr, const char* name);
 #ifdef __cplusplus
 }
 #endif
