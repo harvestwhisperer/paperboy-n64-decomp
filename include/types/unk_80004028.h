@@ -33,7 +33,7 @@ class Unk_80004028 : public Unk_80003BA0 {
     virtual void vfunc6(f32 volume) asm("func_8003E4C8");
     virtual void vfunc7(f32 pan) asm("func_8003E440");
     virtual void vfunc8() asm("func_8003E438");
-    virtual void vfunc9(s32 tempo) asm("func_8003E40C");
+    virtual void vfunc9(u16 tempo) asm("func_8003E40C");
 
     void func_8003E250(const char* name) asm("func_8003E250");
     void func_8003E830() asm("func_8003E830");

@@ -18,9 +18,9 @@ class Unk_8004BA10 {
     /* 0xC */ s32 track;
 
     void func_8004B770() asm("func_8004B770");
-    void func_8004B898(s32 volume) asm("func_8004B898");
+    void func_8004B898(u8 volume) asm("func_8004B898");
     void func_8004B8E4() asm("func_8004B8E4");
-    void func_8004B928(s32 track, s32 arg) asm("func_8004B928");
+    void func_8004B928(s32 track, s32 loop) asm("func_8004B928");
     void func_8004B9CC() asm("func_8004B9CC");
     void func_8004B9D8() asm("func_8004B9D8");
     ~Unk_8004BA10();

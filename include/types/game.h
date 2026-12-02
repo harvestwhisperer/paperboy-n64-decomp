@@ -78,7 +78,9 @@ class Unk_800E3F40 {
 
 // The object at D_801274A0 (paperboy-n64 `ObjF`); full size unknown.
 struct Unk_801274A0 {
-    /* 0x00 */ u8 pad0[0x1D];
+    /* 0x00 */ u8 pad0[0x1];
+    /* 0x01 */ u8 musicVolume; // 0..150
+    /* 0x02 */ u8 pad2[0x1B];
     /* 0x1D */ u8 unk1D;
     /* 0x1E */ u8 unk1E;
 };

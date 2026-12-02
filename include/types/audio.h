@@ -209,7 +209,7 @@ class Unk_80000830 : public Unk_80003E38 {
     virtual ~Unk_80000830();
 
     void func_80009210() asm("func_80009210");
-    void func_80009270(s32) asm("func_80009270");
+    Unk_80004028* func_80009270(s32 track) asm("func_80009270");
     void func_800092F8() asm("func_800092F8");
     void func_80009350(s32 channels) asm("func_80009350");
     static Unk_80000830* func_800094A0() asm("func_800094A0");

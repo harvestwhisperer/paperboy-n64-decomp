@@ -606,8 +606,8 @@ D_80005414,rodata,,80005414,80005414,,pad/main_80005414,,auto,linker padding aft
 D_80005420,rodata,,80005420,80005420,,src/main/tu_4C060,,auto,
 D_80005428,rodata,,80005428,80005428,,src/main/tu_4C060,,auto,
 D_8000542C,rodata,,8000542C,8000542C,,src/main/tu_4C060,,auto,
-D_80005440,rodata,,80005440,80005440,,src/main/tu_4C370,,auto,
-D_8000544C,rodata,,8000544C,8000544C,,src/main/tu_4C370,,auto,
+D_80005440,rodata,,80005440,80005440,,src/main/tu_4C370,,auto,string GAMEDATA (stub: it precedes func_8004B898's float literal)
+D_8000544C,rodata,,8000544C,8000544C,,src/main/tu_4C370,literal,auto,float 150
 D_80005450,rodata,,80005450,80005450,,src/main/tu_4C630,,auto,
 D_80005454,rodata,,80005454,80005454,,src/main/tu_4C630,,auto,
 D_80005458,rodata,,80005458,80005458,,src/main/tu_4C630,,auto,
