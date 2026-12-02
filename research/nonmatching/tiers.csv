@@ -125,3 +125,5 @@ func_80119FF0,src/seg2/tu_E1CC0,1,matches; rename pending (_._12Unk_800BC810 and
 func_8011A014,src/seg2/tu_E1CC0,1,matches; rename pending (_vt.12Unk_800BC810)
 func_8011D5DC,src/seg2/tu_E5930,2,the ROM computes slot 0's offset at run time (li 0; sll 2; addu)
 func_8011D668,src/seg2/tu_E5930,1,matches; rename pending (the vtable D_800BCB00)
+func_8011D4DC,src/seg2/tu_E50C0,1,matches; rename pending (_._12Unk_800BCA78 and its vtable)
+func_8011D500,src/seg2/tu_E50C0,1,matches; rename pending (_vt.12Unk_800BCA78)
