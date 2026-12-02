@@ -4,6 +4,8 @@
 #include "src/main/tu_4EE50.h"
 #include "src/main/tu_DD50.h"
 
+Unk_8004DB44* D_80076D70 = NULL;
+
 // Grows the bank array by 20.
 static inline void Unk_8004DB44_grow(Unk_8004DB44* list) {
     Unk_8004D7A0** banks = new Unk_8004D7A0*[list->capacity + 20];
