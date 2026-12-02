@@ -322,3 +322,33 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   `.cpp`, not in its header (`tu_49D50`).
 - `.lcomm`/`.comm` objects of 16 bytes or more are 16-aligned by ASN64 (`tu_109C0`'s statics);
   `tools/modern-asn64` does so now.
+- A class that declares no virtual of its own but its (implicitly virtual) destructor gets its
+  vtable emitted, global, in the TU that defines its constructor, even with the destructor
+  defined elsewhere (`tu_92F70`, `_vt.12Unk_800B4700`).
+- Stores the ROM makes before an embedded member's constructor call are member initialisers
+  (`: a(0), b(-1)`), not assignments in the body (`__12Unk_800CAFA0`).
+- `#pragma interface` in a header and `#pragma implementation` in the TU emit the header's
+  inline members, global, at the end of `.text` in reverse definition order, while still
+  inlining them in the TU; non-polymorphic classes included (`tu_93480`, `tu_94390`,
+  `tu_96380`). A function emitted in place that is also inlined into earlier functions has its
+  body twice in the source: a `static inline` helper and the function (`func_800CC224`).
+- A load the ROM repeats at loop entry and at the bottom of the body (bisection) is written
+  before the loop and again at the end of the body; cross-jumping merges them
+  (`func_800CC29C`, `pair = pairs[mid]`).
+- A switch tree that tests `== N` and then `< N+1` before the next case has an empty case below
+  N (`func_800C6CA0`: `case 0x2B: break;`).
+- One token variable reused by nested loops and switches keeps the ROM's register and copies
+  (`func_800C6CA0`, `func_800C6058`); a body-local (`s8 index = i;`) keeps an inner loop
+  top-tested.
+- A local object constructed after a call is declared after it (`strcpy(path, name);
+  GolBinParser parser;`, `func_800C28A0`); slots still follow declaration order.
+- A global read through a `static inline` getter is loaded into the argument register and
+  copied to the saved one (`lw $a0; ... addu $s3, $a0`); read into a local it is loaded into
+  the saved register (`func_800CFEC4`).
+- Parser calls through `GolFileParser* p = &parser` keep the parser address in `$s0` from the
+  first call, and a field read through an inline accessor loads from that register
+  (`func_800C6F80`, `lw $s4, 0x38($s0)`).
+- A reloaded field as an array size (`new T*[this->count]` after `this->count = count;`) gives
+  the ROM's extra copy of the parameter (`func_800CBEB0`).
+- `(T*)(i * sizeof(T) + (u32)base)` also orders `addu` as offset + base for array elements
+  taken by address (`func_800CB38C`).
