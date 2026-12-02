@@ -309,6 +309,11 @@ def main() -> int:
                 # destructor of a class the TU constructs) have no definition in the source
                 defined |= {r["name"] for r in rows if r["tu"] == tu and r["scope"] == "static"
                             and "local copy" in r["notes"]}
+                # a placeholder whose C++ name waits for a rename, given first in its notes
+                # (`_vt.12Unk_80002A08 (rename pending)`): defined when that name is
+                pending = {r["name"]: r["notes"].split()[0] for r in rows
+                           if r["tu"] == tu and "(rename pending)" in r["notes"]}
+                defined |= {n for n, m in pending.items() if defined_names(old, {m})}
                 for kind, name in items:
                     if kind == "RODATA" and name not in stubs and c_only_rodata(tu, name, defined, tu_vers):
                         continue  # data of a C function (e.g. a local array's initializer): cc1n64 emits it

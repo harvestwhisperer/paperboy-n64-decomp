@@ -316,8 +316,9 @@ _vt.12Unk_80002918,rodata,,80002918,80002918,,src/main/tu_2C9A0,,auto,
 D_80002998,rodata,,80002998,80002998,,pad/main_80002998,,auto,linker padding after tu_2C9A0's .rodata
 D_800029A0,rodata,,800029A0,800029A0,,src/main/tu_2CD50,literal,auto,
 D_800029A8,rodata,,800029A8,800029A8,,src/main/tu_2CD50,global,auto,_vt.12Unk_800029A8 (rename pending)
-D_80002A00,rodata,,80002A00,80002A00,,src/main/tu_2D1C0,,auto,
-D_80002A08,rodata,,80002A08,80002A08,,src/main/tu_2D1C0,,auto,
+D_80002A00,rodata,,80002A00,80002A00,,src/main/tu_2D1C0,literal,auto,
+D_80002A08,rodata,,80002A08,80002A08,,src/main/tu_2D1C0,global,auto,_vt.12Unk_80002A08 (rename pending)
+D_80002A58,rodata,,80002A58,80002A58,,pad/main_80002A58,,auto,linker padding after tu_2D1C0's .rodata
 D_80002A60,rodata,,80002A60,80002A60,,src/main/tu_2DC10,,auto,
 D_80002A64,rodata,,80002A64,80002A64,,src/main/tu_2DC10,,auto,
 D_80002A68,rodata,,80002A68,80002A68,,src/main/tu_2DC10,,auto,
@@ -1914,8 +1915,8 @@ func_8002CCD8,func,,8002CCD8,8002CCD8,,src/main/tu_2D1C0,,auto,
 func_8002CD78,func,,8002CD78,8002CD78,,src/main/tu_2D1C0,,auto,
 func_8002CEC0,func,,8002CEC0,8002CEC0,,src/main/tu_2D1C0,,auto,
 func_8002CEE0,func,,8002CEE0,8002CEE0,,src/main/tu_2D1C0,,auto,
-func_8002CF80,func,,8002CF80,8002CF80,,src/main/tu_2D1C0,,auto,
-func_8002CFC8,func,,8002CFC8,8002CFC8,,src/main/tu_2D1C0,,auto,
+func_8002CF80,func,,8002CF80,8002CF80,,src/main/tu_2D1C0,,auto,_._12Unk_80002A08 (rename pending)
+func_8002CFC8,func,,8002CFC8,8002CFC8,,src/main/tu_2D1C0,,auto,Unk_80002A08 constructor (asm label)
 func_8002D010,func,,8002D010,8002D010,,src/main/tu_2DC10,,auto,
 func_8002DBBC,func,,8002DBBC,8002DBBC,,src/main/tu_2DC10,,auto,
 func_8002DBC8,func,,8002DBC8,8002DBC8,,src/main/tu_2DC10,,auto,

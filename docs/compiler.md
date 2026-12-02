@@ -198,3 +198,11 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   unrotated (test at the top, `j` back), as the ROM often has (`func_80028A38`, `func_80039B50`).
 - A class with only pure virtuals declared in a `#pragma interface` header gets its vtable
   emitted in the `#pragma implementation` TU; keep such interfaces in a header of their own.
+- gbi macros on a member pointer (`gDPPipeSync(this->dl++)`) give the ROM's
+  `lw; addu; addiu; sw` per command. A cached-state update the ROM schedules between the
+  command's constant and its store is written after the macro, as `state |= a; state &= ~b;`
+  (`func_8002C778`).
+- Two locals the ROM keeps in swapped registers: declare them (without initialiser) in the
+  other order; pseudos are numbered at declaration (`func_8002CD78`, `du`/`dv`).
+- Values the ROM loads once and reuses after a store through `this` are locals in the source
+  (`func_8002CD78`: the rectangles' coordinates).
