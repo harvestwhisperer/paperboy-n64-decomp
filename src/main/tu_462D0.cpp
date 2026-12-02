@@ -1,37 +1,77 @@
 #include "common.h"
+#include "types/unk_800048D0.h"
 
-INCLUDE_ASM("src/main/tu_462D0", func_800456D0);
+s32 Unk_800048D0::vfunc6(FileInfo*) {
+    return 6;
+}
 
-INCLUDE_ASM("src/main/tu_462D0", func_800456D8);
+s32 Unk_800048D0::vfunc9(s32, FileInfo*) {
+    return 6;
+}
 
-INCLUDE_ASM("src/main/tu_462D0", func_800456E0);
+s32 Unk_800048D0::vfunc8(s32*) {
+    return 6;
+}
 
-INCLUDE_ASM("src/main/tu_462D0", func_800456E8);
+s32 Unk_800048D0::vfunc7(s32*, s32*) {
+    return 6;
+}
 
-INCLUDE_RODATA("src/main/tu_462D0", _vt.12Unk_800048D0);
+Unk_800048D0::~Unk_800048D0() {
+}
 
-INCLUDE_ASM("src/main/tu_462D0", _._12Unk_800048D0);
+Unk_800048D0::Unk_800048D0() {
+    state = 0;
+    flag = 0;
+}
 
-INCLUDE_ASM("src/main/tu_462D0", __12Unk_800048D0);
+void Unk_800048D0::clearFlag() {
+    flag = 0;
+}
 
-INCLUDE_ASM("src/main/tu_462D0", clearFlag__12Unk_800048D0);
+s32 Unk_800048D0::getFlag() {
+    return flag;
+}
 
-INCLUDE_ASM("src/main/tu_462D0", getFlag__12Unk_800048D0);
+s32 Unk_800048D0::getState() {
+    return state;
+}
 
-INCLUDE_ASM("src/main/tu_462D0", getState__12Unk_800048D0);
+s32 Unk_800048D0::isInactive() {
+    return state == 0;
+}
 
-INCLUDE_ASM("src/main/tu_462D0", isInactive__12Unk_800048D0);
+s32 Unk_800048D0::activate() {
+    state = 1;
+    return 1;
+}
 
-INCLUDE_ASM("src/main/tu_462D0", activate__12Unk_800048D0);
+s32 Unk_800048D0::setMode15() {
+    state = 0x15;
+    return 0x15;
+}
 
-INCLUDE_ASM("src/main/tu_462D0", setMode15__12Unk_800048D0);
+s32 Unk_800048D0::setMode19() {
+    state = 0x19;
+    return 0x19;
+}
 
-INCLUDE_ASM("src/main/tu_462D0", setMode19__12Unk_800048D0);
+s32 Unk_800048D0::setMode14() {
+    state = 0x14;
+    return 0x14;
+}
 
-INCLUDE_ASM("src/main/tu_462D0", setMode14__12Unk_800048D0);
+s32 Unk_800048D0::setMode13() {
+    flag = 1;
+    state = 0x13;
+    return 0x13;
+}
 
-INCLUDE_ASM("src/main/tu_462D0", setMode13__12Unk_800048D0);
+s32 Unk_800048D0::setMode12() {
+    state = 0x12;
+    return 0x12;
+}
 
-INCLUDE_ASM("src/main/tu_462D0", setMode12__12Unk_800048D0);
-
-INCLUDE_ASM("src/main/tu_462D0", reset__12Unk_800048D0);
+void Unk_800048D0::reset() {
+    state = 0;
+}

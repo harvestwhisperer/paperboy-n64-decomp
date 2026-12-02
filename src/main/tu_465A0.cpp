@@ -1,35 +1,176 @@
 #include "common.h"
+#include "types/gol_stream.h"
+#include "types/gol_string_table.h"
+#include "types/gol_string.h"
+#include "src/main/tu_465A0.h"
+#include "src/main/tu_4BF70.h"
+#include "src/main/tu_10CC0.h"
+#include "src/main/tu_7FE0.h"
 
-INCLUDE_RODATA("src/main/tu_465A0", D_800049C0);
+s32 D_80076630 = -1;
 
-INCLUDE_ASM("src/main/tu_465A0", func_800459A0);
+s32 GolStringTable::load(const char* filename) {
+    u8 buf[2];
+    Unk_80000AE0 file;
+    s32 bytesRead;
+    s32 offset;
+    u16 dataCount;
+    s32 i;
+    u16 value;
 
-INCLUDE_ASM("src/main/tu_465A0", func_80045C18);
+    if (indices) {
+        freeBuffers();
+    }
 
-INCLUDE_ASM("src/main/tu_465A0", getEntry__14GolStringTableUs);
+    if (file.open(filename, 2, 0)) {
+        return 0;
+    }
+    if (file.readAt(0, buf, 2, &bytesRead) || bytesRead != 2) {
+        return 0;
+    }
 
-INCLUDE_ASM("src/main/tu_465A0", copyTo__14GolStringTableP9GolStringUs);
+    offset = 2;
+    count = buf[0] + (buf[1] << 8);
 
-INCLUDE_ASM("src/main/tu_465A0", func_80045D3C);
+    if (file.readAt(offset, buf, offset, &bytesRead)) {
+        return 0;
+    }
+    if (bytesRead != offset) {
+        return 0;
+    }
 
-INCLUDE_ASM("src/main/tu_465A0", func_80045D8C);
+    dataCount = buf[0] | (buf[1] << 8);
 
-INCLUDE_ASM("src/main/tu_465A0", init__14GolStringTable);
+    func_8004B3BC(D_80076630);
+    indices = new u16[count];
+    data = new u16[dataCount];
+    func_8004B390();
 
-INCLUDE_RODATA("src/main/tu_465A0", _vt.14GolStringTable);
+    offset = 4;
 
-INCLUDE_RODATA("src/main/tu_465A0", _vt.12Unk_800049F0);
+    if (indices == NULL || data == NULL) {
+        func_800079A8("", 0, 0, 0);
+    }
 
-INCLUDE_ASM("src/main/tu_465A0", _._14GolStringTable);
+    if (file.readAt(offset, indices, count * 2, &bytesRead)) {
+        return 0;
+    }
 
-INCLUDE_ASM("src/main/tu_465A0", __14GolStringTable);
+    offset += bytesRead;
 
-INCLUDE_ASM("src/main/tu_465A0", func_80045ED0);
+    u8* ptr = (u8*)indices;
+    for (i = 0; i < count; i++) {
+        value = ptr[0] + (ptr[1] << 8);
+        indices[i] = value;
+        ptr += 2;
+    }
 
-INCLUDE_ASM("src/main/tu_465A0", func_80045EDC);
+    if (file.readAt(offset, data, dataCount * 2, &bytesRead)) {
+        return 0;
+    }
 
-INCLUDE_ASM("src/main/tu_465A0", func_80045EE8);
+    file.close();
 
-INCLUDE_ASM("src/main/tu_465A0", func_80045F0C);
+    ptr = (u8*)data;
+    for (i = 0; i < dataCount;) {
+        value = ptr[0] + (ptr[1] << 8);
+        ptr += 2;
+        data[i++] = value;
+    }
 
-INCLUDE_ASM("src/main/tu_465A0", _._12Unk_800049F0);
+    return 1;
+}
+
+u16 GolStringTable::find(u16* key) {
+    for (s32 i = 0; i < count; i++) {
+        if (func_8001091C(key, data + indices[i])) {
+            return i;
+        }
+    }
+    return 0xFFFF;
+}
+
+u16* GolStringTable::getEntry(u16 index) {
+    if (data == NULL) {
+        return NULL;
+    }
+    if (count < index) {
+        return NULL;
+    }
+    return data + indices[index];
+}
+
+s32 GolStringTable::copyTo(GolString* dst, u16 index) {
+    if (data == NULL) {
+        return 0;
+    }
+    if (count < index) {
+        return 0;
+    }
+    return dst->func_800106BC(data + indices[index], 0);
+}
+
+void GolStringTable::freeBuffers() {
+    if (indices) {
+        delete[] indices;
+    }
+    if (data) {
+        delete[] data;
+    }
+    indices = NULL;
+    data = NULL;
+}
+
+s32 GolStringTable::cleanup() {
+    if (loaded) {
+        if (data) {
+            delete data;
+        }
+        if (indices) {
+            delete indices;
+        }
+        data = NULL;
+        indices = NULL;
+    }
+    return 1;
+}
+
+s32 GolStringTable::init() {
+    if (loaded) {
+        cleanup();
+    }
+    if (D_80076630 == -1) {
+        return 0;
+    }
+    loaded = 1;
+    return 1;
+}
+
+GolStringTable::~GolStringTable() {
+    if (loaded) {
+        cleanup();
+    }
+}
+
+GolStringTable::GolStringTable() {
+    loaded = 0;
+    indices = NULL;
+    data = NULL;
+    count = 0;
+}
+
+void GolStringTable::setHeapId(s32 value) {
+    D_80076630 = value;
+}
+
+u16 GolStringTable::getCount() {
+    return count;
+}
+
+u16 GolStringTable::findIndirect(u16** key) {
+    return find(*key);
+}
+
+u8 GolStringTable::isLoaded() {
+    return loaded;
+}

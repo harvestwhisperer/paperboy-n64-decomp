@@ -1,13 +1,68 @@
 #include "common.h"
+#include "types/save/save_game_file.h"
+#include "src/main/tu_43DD0.h"
+#include "src/main/tu_4BF70.h"
 
-INCLUDE_ASM("src/main/tu_463C0", close__12SaveGameFile);
+s32 SaveGameFile::close() {
+    if (!(this->openFlags & 0x20)) {
+        if (this->buffer != NULL) {
+            delete[] this->buffer;
+            this->buffer = NULL;
+        }
+    }
+    s32 r = this->rawClose();
+    this->bufferStart = 0;
+    this->bufferEnd = 0;
+    this->openFlags = 0;
+    this->state = 0;
+    return r;
+}
 
-INCLUDE_ASM("src/main/tu_463C0", func_8004582C);
+s32 SaveGameFile::vfunc18(Unk_800051A0* otter, const char* path, s32 openFlags, s32 capacity, s32 length) {
+    this->openFlags = openFlags;
+    this->state = 0;
+    this->readCursor = 0;
+    this->bufferStart = 0;
+    this->bufferEnd = 0;
+    this->fileOffset = 0;
+    s32 r = this->vfunc17(otter, path, length);
+    if (r != 0)
+        return r;
+    this->state = 1;
+    if (openFlags & 0x20 && this->buffer) {
+    } else {
+        if (this->buffer != NULL) {
+            delete[] this->buffer;
+            this->buffer = NULL;
+        }
+        if (capacity != 0) {
+            capacity += (capacity & 1);
+            func_8004B3BC(D_80076504);
+            this->buffer = new u8[capacity];
+            func_8004B390();
+            if (this->buffer == NULL) {
+                this->close();
+                return 4;
+            }
+        }
+        this->bufferCapacity = capacity;
+    }
 
-INCLUDE_ASM("src/main/tu_463C0", open__12SaveGameFilePCcll);
+    return 0;
+}
 
-INCLUDE_ASM("src/main/tu_463C0", func_80045934);
+s32 SaveGameFile::open(const char*, s32, s32) {
+    return 8;
+}
 
-INCLUDE_RODATA("src/main/tu_463C0", _vt.12SaveGameFile);
+s32 SaveGameFile::func_80045934() {
+    return 8;
+}
 
-INCLUDE_ASM("src/main/tu_463C0", _._12SaveGameFile);
+SaveGameFile::~SaveGameFile() {
+    if (this->buffer != NULL) {
+        delete[] this->buffer;
+        this->buffer = NULL;
+    }
+    this->close();
+}

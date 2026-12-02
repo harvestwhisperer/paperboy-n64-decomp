@@ -503,9 +503,11 @@ D_8000488C,rodata,,8000488C,8000488C,,src/main/tu_455F0,,auto,
 _vt.13GolFileSource,rodata,,80004898,80004898,,src/main/tu_455F0,,tentative,
 _vt.12Unk_800048D0,rodata,,800048D0,800048D0,,src/main/tu_462D0,,auto,
 _vt.12SaveGameFile,rodata,,80004920,80004920,,src/main/tu_463C0,,tentative,
-D_800049C0,rodata,,800049C0,800049C0,,src/main/tu_465A0,,auto,
+D_800049B8,rodata,,800049B8,800049B8,,pad/main_800049B8,,auto,linker padding after tu_463C0's .rodata
+D_800049C0,rodata,,800049C0,800049C0,,src/main/tu_465A0,literal,auto,"string """""
 _vt.14GolStringTable,rodata,,800049C8,800049C8,,src/main/tu_465A0,,tentative,
-_vt.12Unk_800049F0,rodata,,800049F0,800049F0,,src/main/tu_465A0,,auto,
+_vt.12Unk_800049F0,rodata,,800049F0,800049F0,,src/main/tu_465A0,static,auto,local copy of _vt.12Unk_80000AE0 (the compiler emits it in each TU that constructs one)
+D_80004A78,rodata,,80004A78,80004A78,,pad/main_80004A78,,auto,linker padding after tu_465A0's .rodata
 D_80004A80,rodata,,80004A80,80004A80,,src/main/tu_46B40,,auto,object start after linker junk (tools/sect_junk.py)
 D_80004C10,rodata,,80004C10,80004C10,,src/main/tu_46B40,,auto,
 D_80004C14,rodata,,80004C14,80004C14,,src/main/tu_46B40,,auto,
@@ -733,6 +735,7 @@ func_80007660,func,,80007660,80007660,,src/main/tu_7FE0,,auto,
 func_80007898,func,,80007898,80007898,,src/main/tu_7FE0,,auto,
 func_800078B8,func,,800078B8,800078B8,,src/main/tu_7FE0,,auto,
 func_800078DC,func,,800078DC,800078DC,,src/main/tu_7FE0,,auto,
+func_800079A8,func,,800079A8,800079A8,,src/main/tu_7FE0,,auto,__assert in paperboy-n64 (8260.cpp)
 func_80007A60,func,,80007A60,80007A60,,src/main/tu_7FE0,,auto,
 func_80007CB8,func,,80007CB8,80007CB8,,src/main/tu_7FE0,,auto,
 func_80007D14,func,,80007D14,80007D14,,src/main/tu_7FE0,,auto,
@@ -2628,7 +2631,7 @@ func_80045ED0,func,,80045ED0,80045F00,,src/main/tu_465A0,,auto,
 func_80045EDC,func,,80045EDC,80045F0C,,src/main/tu_465A0,,auto,
 func_80045EE8,func,,80045EE8,80045F18,,src/main/tu_465A0,,auto,
 func_80045F0C,func,,80045F0C,80045F3C,,src/main/tu_465A0,,auto,
-_._12Unk_800049F0,func,,80045F18,80045F48,,src/main/tu_465A0,,auto,
+_._12Unk_800049F0,func,,80045F18,80045F48,,src/main/tu_465A0,static,auto,local copy of Unk_80000AE0's inline destructor (_._12Unk_80000AE0)
 readFloat__13GolFileParser,func,,80045F40,80045F70,,src/main/tu_46B40,,tentative,
 readInt__13GolFileParser,func,,800461F0,80046220,,src/main/tu_46B40,,tentative,
 expectToken__13GolFileParserl,func,,80046450,80046480,,src/main/tu_46B40,,tentative,
@@ -3424,7 +3427,8 @@ D_80076508,data,,80076508,800765B8,,src/main/tu_43DD0,,auto,
 D_80076608,data,,80076608,800766B8,,src/main/tu_43DD0,,auto,
 D_80076620,data,,80076620,800766D0,,src/main/tu_43DD0,,auto,pointer to D_80004870
 D_80076624,data,,80076624,800766D4,,src/main/tu_455F0,,auto,
-D_80076630,data,,80076630,800766E0,,src/main/tu_465A0,,auto,
+D_80076630,data,,80076630,800766E0,,src/main/tu_465A0,global,auto,string table heap id (setHeapId)
+D_80076634,data,,80076634,800766E4,,pad/main_80076634,,auto,linker padding after tu_465A0's .data
 D_80076640,data,,80076640,800766F0,,src/main/tu_46B40,,auto,
 D_80076644,data,,80076644,800766F4,,src/main/tu_46B40,,auto,
 D_800766A0,data,,800766A0,80076750,,src/main/tu_477C0,,auto,
