@@ -80,4 +80,21 @@ struct TiledSurface {
 };
 SIZE_ASSERT(TiledSurface, 0x50);
 
+struct Unk_800037A8;
+
+// tu_2DC10's TiledSurface: owns its tiles (Unk_800037A8, a GolTexture) as one array.
+struct Unk_80002A78 : TiledSurface {
+    /* 0x50 */ Unk_800037A8* tiles;
+
+    Unk_80002A78() asm("func_8002DFA8");
+    ~Unk_80002A78();
+    void vfunc1() asm("func_8002DE34");
+    void vfunc2() asm("func_8002DDD0");
+    void vfunc3() asm("func_8002DCD0");
+    void vfunc4(u32 row, u32 col, GolSurfaceFormat* format) asm("func_8002DC40");
+    void vfunc7() asm("func_8002DE98");
+    GolTexture* vfunc8(u32 row, u32 col) asm("func_8002DBC8");
+};
+SIZE_ASSERT(Unk_80002A78, 0x54);
+
 #endif

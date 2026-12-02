@@ -16,3 +16,5 @@ func_800078DC,src/main/tu_7FE0,1,the code matches; the ROM has 8 bytes of linker
 func_8001A008,src/main/tu_1AA60,2,"passes an argument to GolRenderDevice::vfunc66/67 (none in the ROM: header signature); size in s4, not s5"
 func_8001A470,src/main/tu_1AA60,1,register allocation of the loop counters
 func_8001AEC0,src/main/tu_1AA60,1,"matches; kept asm until the atlas names it _._12TiledSurface"
+_._12Unk_80002AC8,src/main/tu_2EBF0,2,"calls the implicit Unk_80024F30 destructor, not the seg2 base's func_8012118C (base class not modelled)"
+__12Unk_80002AC8,src/main/tu_2EBF0,2,"calls GolNameTable's constructor, not the seg2 base's func_801211D4 (base class not modelled)"

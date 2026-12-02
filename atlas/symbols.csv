@@ -323,8 +323,9 @@ D_80002A68,rodata,,80002A68,80002A68,,src/main/tu_2DC10,,auto,
 D_80002A6C,rodata,,80002A6C,80002A6C,,src/main/tu_2DC10,,auto,
 D_80002A70,rodata,,80002A70,80002A70,,src/main/tu_2DC10,,auto,
 D_80002A78,rodata,,80002A78,80002A78,,src/main/tu_2DC10,,auto,
-D_80002AC0,rodata,,80002AC0,80002AC0,,src/main/tu_2EBF0,,auto,
-_vt.12Unk_80002AC8,rodata,,80002AC8,80002AC8,,src/main/tu_2EBF0,,auto,
+D_80002AC0,rodata,,80002AC0,80002AC0,,src/main/tu_2EBF0,literal,auto,""""" (__assert message of func_8002E154)"
+_vt.12Unk_80002AC8,rodata,,80002AC8,80002AC8,,src/main/tu_2EBF0,,auto,vtable of Unk_80002AC8 (a texture set; emitted by tu_2EBF0's C)
+D_80002B18,rodata,,80002B18,80002B18,,pad/main_80002B18,,auto,linker padding after tu_2EBF0's .rodata
 D_80002B20,rodata,,80002B20,80002B20,,src/main/tu_2EEA0,literal,auto,empty string
 D_80002B24,rodata,,80002B24,80002B24,,src/main/tu_2EEA0,literal,auto,float 127
 D_80002B28,rodata,,80002B28,80002B28,,src/main/tu_2EEA0,literal,auto,float 32
