@@ -3,7 +3,6 @@
 #include "types/gol_stream.h"
 #include "src/main/tu_8EB0.h"
 #include "src/main/tu_4C370.h"
-#include "src/seg2/tu_93B60.h"
 #include "src/seg2/tu_93D30.h"
 #include "src/seg2/tu_94AA0.h"
 #include "src/seg2/tu_967F0.h"
@@ -361,8 +360,8 @@ void GameSubContext::func_80008DB8() {
     obj->vfunc44(0xCD);
     obj->vfunc54(obj);
     Unk_800CB950 p(obj, obj, 0x2E);
-    s32 arg1 = D_80127304;
-    func_800CB950(arg1, p, 1);
+    Unk_800CBF94* arg1 = D_80127304;
+    arg1->func_800CB950(p, 1);
     if (unk104 != 0) {
         func_800CED50(D_801274D0);
     }
@@ -437,12 +436,12 @@ void GameSubContext::func_800090BC() {
         func_800E68C4(unkA0);
     }
     Unk_800CB930* tmp = new Unk_800CB930();
-    func_800CB8D8(tmp, D_80000750);
+    tmp->func_800CB8D8(D_80000750);
     if (unkA4 == NULL) {
         unkA4 = new Unk_800DA834();
         func_800DA720(unkA4);
     }
-    func_800CB8BC(tmp);
+    tmp->func_800CB8BC();
     delete tmp;
     if (unkAC == NULL) {
         unkAC = new Unk_800E3F40();

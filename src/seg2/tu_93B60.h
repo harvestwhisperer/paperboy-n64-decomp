@@ -4,9 +4,7 @@
 #include "common.h"
 #include "types/game.h"
 
-extern "C" {
-void func_800CB8BC(Unk_800CB930*);
-void func_800CB8D8(Unk_800CB930*, const char*);
-}
+// The working directory (Unk_800CB930's constructor sets it, its destructor clears it).
+extern Unk_800CB930* D_801272F0;
 
 #endif

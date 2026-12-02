@@ -5,6 +5,7 @@
 #include "PR/os.h"
 #include "types/unk_80000680.h"
 #include "types/unk_8004a6ac.h"
+#include "types/unk_800CB950.h"
 
 class Unk_80000B78;
 class Unk_80000830;
@@ -80,13 +81,21 @@ class Unk_800E69AC {
     ~Unk_800E69AC();
 };
 
+// tu_93B60: the game's working directory (its one instance is D_801272F0): a path, pushed and
+// popped one component at a time, each change copied to GolStream's current directory.
 class Unk_800CB930 {
   public:
-    /* 0x000 */ u8 pad0[0x100];
+    /* 0x000 */ char path[0x100];
 
-    Unk_800CB930();
+    void func_800CB780() asm("func_800CB780");
+    void func_800CB804(const char* name) asm("func_800CB804");
+    void func_800CB874() asm("func_800CB874");
+    void func_800CB8BC() asm("func_800CB8BC");
+    void func_800CB8D8(const char* s) asm("func_800CB8D8");
     ~Unk_800CB930();
+    Unk_800CB930();
 };
+SIZE_ASSERT(Unk_800CB930, 0x100);
 
 class Unk_800DA834 {
   public:
@@ -197,16 +206,6 @@ class Unk_80128FD8 : public Unk_80128FD8_Base {
   public:
     /* 0x034 */ u8 pad34[0x1D8 - 0x34];
     /* 0x1D8 */ u32 unk1D8;
-};
-
-// A 12-byte argument func_800CB950 takes by value (paperboy-n64 `Pkt12`).
-struct Unk_800CB950 {
-    Unk_80128FD8* a;
-    Unk_80128FD8* b;
-    s32 c;
-
-    Unk_800CB950(Unk_80128FD8* aa, Unk_80128FD8* bb, s32 cc) : a(aa), b(bb), c(cc) {
-    }
 };
 
 // A game state object (title, level, ...) func_800BFF50 creates for the state it enters

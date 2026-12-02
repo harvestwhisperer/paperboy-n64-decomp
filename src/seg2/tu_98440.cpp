@@ -14,5 +14,5 @@ asm(".globl _._12Unk_800B4A50\n.set _._12Unk_800B4A50, func_800D0060\n"
 Unk_800B4A50::Unk_800B4A50() {
 }
 
-void Unk_800B4A50::vfunc20(Vec3f v) {
+void Unk_800B4A50::vfunc20(Unk_800CB950 msg) {
 }
