@@ -45,7 +45,28 @@ Open from phase 2:
 - [ ] Junk-filled linker pads: which linker (psylink version)?
 
 ## 3. Library identification
-- [ ] libultra version; libmus/libnaudio; libc; C++ runtime; libgcc; RSP microcode
+- [x] libultra 2.0J `libgultra_rom`: 130 objects in `.text` (`pal` 132), cut and named in every
+  version (`tools/ultralib.py scan`, `research/libs/README.md`)
+- [x] libmus: 3.14 with `SUPPORT_NAUDIO`, all 135 functions exact with the game's compiler
+- [x] n_audio (the `n_gaudio_sc` source): 29 objects inside game code; 50/52 functions
+  exact, three objects are a different revision (`lib/n_audio/README.md`)
+- [x] libgcc 2.8.1: `__divdi3`, `__udivdi3`, `__umoddi3`, `__builtin_vec_new`/`delete`, exact
+  (`lib/gcc/src/libgcc2.c`)
+- [x] libc: the developer's MSVC-style C runtime, one object (names tentative)
+- [x] RSP: `rspboot`, F3DEX2.NoN fifo 2.08, `n_aspMain` (text and data pieces, segment symbols)
+- [x] Every junk pad around the library objects cut (`pad/` pieces, 29); seg2/seg3 hold no library code
+- [x] modern-asn64: 32-bit `li`/`la` count as two instructions in the hi/lo hazard
+
+Open from phase 3:
+- [ ] Vendor libmus/n_audio source and link libultra from the archive (phase 6); port the rest of
+  `tools/ultralib.py` (check/apply/objs/pieces assume a text-first layout)
+- [ ] libultra statics and data/bss objects; libultra/libmus/n_audio `.rodata`/`.data`/`.bss` pieces
+- [ ] The 0x60 zero bytes inside libultra (`pad/main_80062E00`): a zero-filled object?
+- [ ] `n_alSynSetFXtype`, `_n_timeToSamples`: the n_audio revision the game has
+- [ ] `nnsched` (Nintendo's kantan-demo scheduler, C++) and the game's `__builtin_new`/`delete`:
+  game code with SDK-sample names (phase 8)
+- [ ] Lego Racers: measure the shared engine code (coddog / function cross-match)
+- [ ] splat `gfx_ucode: f3dex` → `f3dex2` once display lists are disassembled
 
 ## 4. Cross-version mapping
 - [ ] Port `version_map.py`/`data_map.py`; atlas rows for every function and data label

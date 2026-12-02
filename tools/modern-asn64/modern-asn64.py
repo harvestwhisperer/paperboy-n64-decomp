@@ -88,6 +88,20 @@ compare_mnemonics: Set[str] = {
 
 SYMBOLIC_MEMOPS = {"lw", "lh", "lhu", "lb", "lbu", "sw", "sh", "sb", "lwc1", "swc1"}
 
+
+def li_la_words(identifier: str, operands: str) -> int:
+    """Instructions an `li`/`la` macro expands to: 1 or 2."""
+    value = operands.split(",", 1)[-1].strip()
+    if identifier == "la":
+        return 2
+    try:
+        v = int(value, 0) & 0xFFFFFFFF
+    except ValueError:
+        return 2
+    if v < 0x10000 or v >= 0xFFFF8000 or v & 0xFFFF == 0:
+        return 1  # addiu/ori/lui alone
+    return 2
+
 def get_line_tokens(line: str) -> List[str]:
     stripped: str = line.strip().split("#")[0].strip()
     return [s.strip() for s in stripped.split()]
@@ -388,6 +402,11 @@ with open(input_filename, mode="r") as input_file:
                         and "(" in tokens[1]
                         and re.match(r"[A-Za-z_.]", tokens[1].split(",", 1)[-1].strip())):
                     mfhilo_delay_count -= 2
+                # `li` of a 32-bit value (lui + ori) and `la` (lui + addiu) are two instructions
+                # (Paperboy libmus __MusIntSamplesInit: mflo; li; multu has no nop)
+                elif mfhilo_delay_count > 0 and identifier in ("li", "la") and len(tokens) > 1 \
+                        and li_la_words(identifier, tokens[1]) == 2:
+                    mfhilo_delay_count -= 1
                 # in reorder mode a branch is followed by the nop added above
                 elif mfhilo_delay_count > 0 and is_branch and is_reorder:
                     mfhilo_delay_count -= 1

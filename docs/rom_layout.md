@@ -49,6 +49,10 @@ The ends of the `.rodata` regions hold tables of `{0, function}` word pairs (G++
 entries: `delta`/`index` halves, then the function), e.g. 0x85B40 in seg2; `0x8000FE7C`, used in
 many slots, looks like a pure-virtual stub.
 
+Main `.text` holds the libraries (`research/libs/README.md`): libc at its start, n_audio at
+0xA0B0–0xD254 inside game code, then after the game code the RSP text (0x4F0A0), libmus
+(0x51160), libultra 2.0J (0x558D0) and libgcc (0x63EA0) up to `.data`.
+
 ## Junk padding
 
 The linker fills the gaps between objects with junk instead of zeros: stale source text

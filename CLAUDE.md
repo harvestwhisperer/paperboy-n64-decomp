@@ -84,6 +84,11 @@ ROMs (`baserom.z64` = `us`, `baserom.pal.z64`) sit in the repo root, untracked. 
   (masks relocations, reads the Makefile's flags; the full build is the final check).
 - `s32`/`u32` are libultra's `long`/`unsigned long`: they mangle as `l`/`Ul`.
 - Before matching, read the pattern log at the end of `docs/compiler.md`, and add to it.
+- Libraries (`docs/compiler.md`, `lib/<lib>/README.md`): libultra 2.0J `libgultra_rom` (ultralib
+  submodule, `tools/setup/setup_ultralib.sh`); libmus (3.14, `SUPPORT_NAUDIO`), n_audio,
+  libgcc 2.8.1 and the developer's libc were compiled with the game's own `cc1n64 -O2`.
+  `tools/lib_locate.py SRC [cpp flags]` finds a source file's functions in the ROM;
+  `tools/lib_text.py` holds the library cuts (`research/libs/text_<ver>.tsv`).
 
 ## Subagents and parallel sessions
 

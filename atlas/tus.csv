@@ -1,13 +1,216 @@
 tu,category,us,pal,status,notes
+lib/libultra/src/io/visetyscale,lib/libultra,,602B0-60300,lib,
+lib/libultra/src/os/afterprenmi,lib/libultra,,63AF0-63B10,lib,
 boot/entry,boot,1000-1060,1000-1060,split,hand-written entry stub (SN template)
-src/main_text,coarse,6BD0-C3F8,6BD0-C408,coarse,main .text up to the first junk pad; to be cut into TUs
+lib/libc/src/libc,lib/libc,6BD0-7654,6BD0-7654,lib,
+pad/main_80006A54,pad,7654-7660,7654-7660,split,linker padding: junk bytes
+src/text_80006A60,coarse,7660-A0B0,7660-A0C0,coarse,game .text block between library objects
+lib/n_audio/src/n_auxbus,lib/n_audio,A0B0-A150,A0C0-A160,lib,
+lib/n_audio/src/n_drvrNew,lib/n_audio,A150-A664,A160-A674,lib,
+pad/main_80009A64,pad,A664-A670,A674-A680,split,linker padding: junk bytes
+lib/n_audio/src/n_env,lib/n_audio,A670-B004,A680-B014,lib,
+pad/main_8000A404,pad,B004-B010,B014-B020,split,linker padding: junk bytes
+lib/n_audio/src/n_load,lib/n_audio,B010-B714,B020-B724,lib,
+pad/main_8000AB14,pad,B714-B720,B724-B730,split,linker padding: junk bytes
+lib/n_audio/src/n_mainbus,lib/n_audio,B720-B798,B730-B7A8,lib,
+pad/main_8000AB98,pad,B798-B7A0,B7A8-B7B0,split,linker padding: junk bytes
+lib/n_audio/src/n_resample,lib/n_audio,B7A0-B960,B7B0-B970,lib,
+lib/n_audio/src/n_reverb,lib/n_audio,B960-C330,B970-C340,lib,
+lib/n_audio/src/n_save,lib/n_audio,C330-C37C,C340-C38C,lib,
+pad/main_8000B77C,pad,C37C-C380,C38C-C390,split,linker padding: junk bytes
+lib/n_audio/src/n_sl,lib/n_audio,C380-C3F8,C390-C408,lib,
 pad/main_8000B7F8,pad,C3F8-C400,C408-C410,split,linker padding: junk bytes (decode as j in pal)
-src/text_8000B800,coarse,C400-C44C,C410-C45C,coarse,main .text block between junk pads
+lib/n_audio/src/n_synaddplayer,lib/n_audio,C400-C44C,C410-C45C,lib,
 pad/main_8000B84C,pad,C44C-C450,C45C-C460,split,linker padding: junk bytes (decode as j in pal)
-src/text_8000B850,coarse,C450-109BC,C460-109CC,coarse,main .text block between junk pads
+lib/n_audio/src/n_synallocfx,lib/n_audio,C450-C4A4,C460-C4B4,lib,
+pad/main_8000B8A4,pad,C4A4-C4B0,C4B4-C4C0,split,linker padding: junk bytes
+lib/n_audio/src/n_synallocvoice,lib/n_audio,C4B0-C690,C4C0-C6A0,lib,
+lib/n_audio/src/n_syndelete,lib/n_audio,C690-C6A0,C6A0-C6B0,lib,
+lib/n_audio/src/n_synfreefx,lib/n_audio,C6A0-C6A8,C6B0-C6B8,lib,
+pad/main_8000BAA8,pad,C6A8-C6B0,C6B8-C6C0,split,linker padding: junk bytes
+lib/n_audio/src/n_synfreevoice,lib/n_audio,C6B0-C740,C6C0-C750,lib,
+lib/n_audio/src/n_syngetfxref,lib/n_audio,C740-C770,C750-C780,lib,
+lib/n_audio/src/n_syngetpriority,lib/n_audio,C770-C77C,C780-C78C,lib,
+pad/main_8000BB7C,pad,C77C-C780,C78C-C790,split,linker padding: junk bytes
+lib/n_audio/src/n_synremoveplayer,lib/n_audio,C780-C81C,C790-C82C,lib,
+pad/main_8000BC1C,pad,C81C-C820,C82C-C830,split,linker padding: junk bytes
+lib/n_audio/src/n_synsetfxmix,lib/n_audio,C820-C8B8,C830-C8C8,lib,
+pad/main_8000BCB8,pad,C8B8-C8C0,C8C8-C8D0,split,linker padding: junk bytes
+lib/n_audio/src/n_synsetfxparam,lib/n_audio,C8C0-C8E0,C8D0-C8F0,lib,
+lib/n_audio/src/n_synsetfxtype,lib/n_audio,C8E0-C950,C8F0-C960,lib,
+lib/n_audio/src/n_synsetpan,lib/n_audio,C950-C9D0,C960-C9E0,lib,
+lib/n_audio/src/n_synsetpitch,lib/n_audio,C9D0-CA50,C9E0-CA60,lib,
+lib/n_audio/src/n_synsetpriority,lib/n_audio,CA50-CA58,CA60-CA68,lib,
+pad/main_8000BE58,pad,CA58-CA60,CA68-CA70,split,linker padding: junk bytes
+lib/n_audio/src/n_synsetvol,lib/n_audio,CA60-CB08,CA70-CB18,lib,
+pad/main_8000BF08,pad,CB08-CB10,CB18-CB20,split,linker padding: junk bytes
+lib/n_audio/src/n_synstartvoice,lib/n_audio,CB10-CB94,CB20-CBA4,lib,
+pad/main_8000BF94,pad,CB94-CBA0,CBA4-CBB0,split,linker padding: junk bytes
+lib/n_audio/src/n_synstartvoiceparam,lib/n_audio,CBA0-CC94,CBB0-CCA4,lib,
+pad/main_8000C094,pad,CC94-CCA0,CCA4-CCB0,split,linker padding: junk bytes
+lib/n_audio/src/n_synstopvoice,lib/n_audio,CCA0-CD10,CCB0-CD20,lib,
+lib/n_audio/src/n_synthesizer,lib/n_audio,CD10-D254,CD20-D264,lib,
+pad/main_8000C654,pad,D254-D260,D264-D270,split,linker padding: junk bytes
+src/text_8000C660,coarse,D260-109BC,D270-109CC,coarse,game .text block between library objects
 pad/main_8000FDBC,pad,109BC-109C0,109CC-109D0,split,linker padding: junk bytes (decode as j in pal)
 src/text_8000FDC0,coarse,109C0-11B38,109D0-11B48,coarse,main .text block between junk pads
 pad/main_80010F38,pad,11B38-11B40,11B48-11B50,split,linker padding: junk bytes (source text; decode as j in pal)
-src/text_80010F40,coarse,11B40-64F60,11B50-65010,coarse,main .text up to .data; to be cut into TUs
+src/text_80010F40,coarse,11B40-4F0A0,11B50-4F0E0,coarse,main .text up to .data; to be cut into TUs
+rsp/rspboot,rsp,4F0A0-4F170,4F0E0-4F1B0,lib,RSP microcode text
+rsp/gspF3DEX2_NoN_fifo,rsp,4F170-50500,4F1B0-50540,lib,RSP microcode text
+rsp/n_aspMain,rsp,50500-51160,50540-511A0,lib,RSP microcode text
+lib/libmus/src/player,lib/libmus,51160-5459C,511A0-545DC,lib,
+pad/main_8005399C,pad,5459C-545A0,545DC-545E0,split,linker padding: junk bytes
+lib/libmus/src/player_fx,lib/libmus,545A0-54DC0,545E0-54E00,lib,
+lib/libmus/src/aud_dma,lib/libmus,54DC0-55214,54E00-55254,lib,
+pad/main_80054614,pad,55214-55220,55254-55260,split,linker padding: junk bytes
+lib/libmus/src/aud_sched,lib/libmus,55220-553D4,55260-55414,lib,
+pad/main_800547D4,pad,553D4-553E0,55414-55420,split,linker padding: junk bytes
+lib/libmus/src/aud_thread,lib/libmus,553E0-55674,55420-556B4,lib,
+pad/main_80054A74,pad,55674-55680,556B4-556C0,split,linker padding: junk bytes
+lib/libmus/src/aud_samples,lib/libmus,55680-55794,556C0-557D4,lib,
+pad/main_80054B94,pad,55794-557A0,557D4-557E0,split,linker padding: junk bytes
+lib/libmus/src/lib_memory,lib/libmus,557A0-558D0,557E0-55910,lib,
+lib/libultra/src/os/setintmask,lib/libultra,558D0-55970,55910-559B0,lib,
+lib/libultra/src/io/pimgr,lib/libultra,55970-55B00,559B0-55B40,lib,
+lib/libultra/src/os/interrupt,lib/libultra,55B00-55B90,55B40-55BD0,lib,
+lib/libultra/src/io/pirawdma,lib/libultra,55B90-55C60,55BD0-55CA0,lib,
+lib/libultra/src/io/epirawdma,lib/libultra,55C60-55E50,55CA0-55E90,lib,
+lib/libultra/src/io/epidma,lib/libultra,55E50-55EF0,55E90-55F30,lib,
+lib/libultra/src/io/pigetcmdq,lib/libultra,55EF0-55F10,55F30-55F50,lib,
+lib/libultra/src/io/cartrominit,lib/libultra,55F10-56090,55F50-560D0,lib,
+lib/libultra/src/io/devmgr,lib/libultra,56090-56450,560D0-56490,lib,
+lib/libultra/src/os/setglobalintmask,lib/libultra,56450-56490,56490-564D0,lib,
+lib/libultra/src/os/resetglobalintmask,lib/libultra,56490-564E0,564D0-56520,lib,
+lib/libultra/src/io/epirawread,lib/libultra,564E0-56650,56520-56690,lib,
+lib/libultra/src/io/epirawwrite,lib/libultra,56650-567C0,56690-56800,lib,
+lib/libultra/src/io/piacs,lib/libultra,567C0-568B0,56800-568F0,lib,
+lib/libultra/src/io/pidma,lib/libultra,568B0-56960,568F0-569A0,lib,
+lib/libultra/src/io/aigetlen,lib/libultra,56960-56970,569A0-569B0,lib,
+lib/libultra/src/io/aigetstat,lib/libultra,56970-56980,569B0-569C0,lib,
+lib/libultra/src/io/aisetfreq,lib/libultra,56980-56AA0,569C0-56AE0,lib,
+lib/libultra/src/io/aisetnextbuf,lib/libultra,56AA0-56B40,56AE0-56B80,lib,
+lib/libultra/src/io/ai,lib/libultra,56B40-56B60,56B80-56BA0,lib,
+lib/libultra/src/audio/drvrnew,lib/libultra,56B60-57390,56BA0-573D0,lib,
+lib/libultra/src/audio/load,lib/libultra,57390-57EA0,573D0-57EE0,lib,
+lib/libultra/src/audio/auxbus,lib/libultra,57EA0-57FB0,57EE0-57FF0,lib,
+lib/libultra/src/audio/env,lib/libultra,57FB0-58C60,57FF0-58CA0,lib,
+lib/libultra/src/audio/filter,lib/libultra,58C60-58C80,58CA0-58CC0,lib,
+lib/libultra/src/audio/mainbus,lib/libultra,58C80-58DF0,58CC0-58E30,lib,
+lib/libultra/src/audio/resample,lib/libultra,58DF0-590A0,58E30-590E0,lib,
+lib/libultra/src/audio/reverb,lib/libultra,590A0-59C40,590E0-59C80,lib,
+lib/libultra/src/audio/save,lib/libultra,59C40-59D10,59C80-59D50,lib,
+lib/libultra/src/audio/sl,lib/libultra,59D10-59DC0,59D50-59E00,lib,
+lib/libultra/src/audio/heapinit,lib/libultra,59DC0-59E00,59E00-59E40,lib,
+lib/libultra/src/audio/heapalloc,lib/libultra,59E00-59E50,59E40-59E90,lib,
+lib/libultra/src/audio/copy,lib/libultra,59E50-59E90,59E90-59ED0,lib,
+lib/libultra/src/audio/synthesizer,lib/libultra,59E90-5A4D0,59ED0-5A510,lib,
+lib/libultra/src/audio/syndelete,lib/libultra,5A4D0-5A4E0,5A510-5A520,lib,
+lib/libultra/src/audio/synallocfx,lib/libultra,5A4E0-5A580,5A520-5A5C0,lib,
+lib/libultra/src/os/invaldcache,lib/libultra,5A580-5A630,5A5C0-5A670,lib,
+lib/libultra/src/os/invalicache,lib/libultra,5A630-5A6B0,5A670-5A6F0,lib,
+lib/libultra/src/os/writebackdcache,lib/libultra,5A6B0-5A730,5A6F0-5A770,lib,
+lib/libultra/src/os/writebackdcacheall,lib/libultra,5A730-5A760,5A770-5A7A0,lib,
+lib/libultra/src/io/contquery,lib/libultra,5A760-5A800,5A7A0-5A840,lib,
+lib/libultra/src/io/contreaddata,lib/libultra,5A800-5A9E0,5A840-5AA20,lib,
+lib/libultra/src/io/controller,lib/libultra,5A9E0-5ACF0,5AA20-5AD30,lib,
+lib/libultra/src/os/virtualtophysical,lib/libultra,5ACF0-5AD50,5AD30-5AD90,lib,
+lib/libultra/src/gu/sqrtf,lib/libultra,5AD50-5AD60,5AD90-5ADA0,lib,
+lib/libultra/src/gu/cosf,lib/libultra,5AD60-5AEB0,5ADA0-5AEF0,lib,
+lib/libultra/src/gu/ortho,lib/libultra,5AEB0-5B130,5AEF0-5B170,lib,
+lib/libultra/src/gu/mtxutil,lib/libultra,5B130-5B3B0,5B170-5B3F0,lib,
+lib/libultra/src/gu/sinf,lib/libultra,5B3B0-5B550,5B3F0-5B590,lib,
+lib/libultra/src/libc/bzero,lib/libultra,5B550-5B5F0,5B590-5B630,lib,
+lib/libultra/src/libc/string,lib/libultra,5B5F0-5B680,5B630-5B6C0,lib,
+lib/libultra/src/libc/sprintf,lib/libultra,5B680-5B710,5B6C0-5B750,lib,
+lib/libultra/src/libc/xprintf,lib/libultra,5B710-5C140,5B750-5C180,lib,
+lib/libultra/src/libc/xlitob,lib/libultra,5C140-5C390,5C180-5C3D0,lib,
+lib/libultra/src/libc/ldiv,lib/libultra,5C390-5C550,5C3D0-5C590,lib,
+lib/libultra/src/libc/xldtob,lib/libultra,5C550-5CFD0,5C590-5D010,lib,
+lib/libultra/src/os/createmesgqueue,lib/libultra,5CFD0-5D000,5D010-5D040,lib,
+lib/libultra/src/os/jammesg,lib/libultra,5D000-5D140,5D040-5D180,lib,
+lib/libultra/src/os/exceptasm,lib/libultra,5D140-5DAB0,5D180-5DAF0,lib,
+lib/libultra/src/os/recvmesg,lib/libultra,5DAB0-5DBE0,5DAF0-5DC20,lib,
+lib/libultra/src/os/sendmesg,lib/libultra,5DBE0-5DD10,5DC20-5DD50,lib,
+lib/libultra/src/os/seteventmesg,lib/libultra,5DD10-5DDC0,5DD50-5DE00,lib,
+lib/libultra/src/io/sptask,lib/libultra,5DDC0-5E000,5DE00-5E040,lib,
+lib/libultra/src/libc/bcopy,lib/libultra,5E000-5E320,5E040-5E360,lib,
+lib/libultra/src/io/sp,lib/libultra,5E320-5E340,5E360-5E380,lib,
+lib/libultra/src/io/spsetstat,lib/libultra,5E340-5E350,5E380-5E390,lib,
+lib/libultra/src/io/spsetpc,lib/libultra,5E350-5E380,5E390-5E3C0,lib,
+lib/libultra/src/io/sprawdma,lib/libultra,5E380-5E410,5E3C0-5E450,lib,
+lib/libultra/src/io/sptaskyield,lib/libultra,5E410-5E430,5E450-5E470,lib,
+lib/libultra/src/io/sptaskyielded,lib/libultra,5E430-5E480,5E470-5E4C0,lib,
+lib/libultra/src/io/spgetstat,lib/libultra,5E480-5E490,5E4C0-5E4D0,lib,
+lib/libultra/src/sched/sched,lib/libultra,5E490-5EEA0,5E4D0-5EEE0,lib,
+lib/libultra/src/io/dpsetnextbuf,lib/libultra,5EEA0-5EF40,5EEE0-5EF80,lib,
+lib/libultra/src/io/dp,lib/libultra,5EF40-5EF60,5EF80-5EFA0,lib,
+lib/libultra/src/io/sirawdma,lib/libultra,5EF60-5F010,5EFA0-5F050,lib,
+lib/libultra/src/io/siacs,lib/libultra,5F010-5F100,5F050-5F140,lib,
+lib/libultra/src/os/createthread,lib/libultra,5F100-5F1D0,5F140-5F210,lib,
+lib/libultra/src/os/destroythread,lib/libultra,5F1D0-5F2B0,5F210-5F2F0,lib,
+lib/libultra/src/os/getthreadpri,lib/libultra,5F2B0-5F2D0,5F2F0-5F310,lib,
+lib/libultra/src/os/setthreadpri,lib/libultra,5F2D0-5F3A0,5F310-5F3E0,lib,
+lib/libultra/src/os/startthread,lib/libultra,5F3A0-5F4C0,5F3E0-5F500,lib,
+lib/libultra/src/os/stopthread,lib/libultra,5F4C0-5F580,5F500-5F5C0,lib,
+lib/libultra/src/os/thread,lib/libultra,5F580-5F5C0,5F5C0-5F600,lib,
+lib/libultra/src/os/yieldthread,lib/libultra,5F5C0-5F610,5F600-5F650,lib,
+lib/libultra/src/os/gettime,lib/libultra,5F610-5F6A0,5F650-5F6E0,lib,
+lib/libultra/src/os/getcount,lib/libultra,5F6A0-5F6B0,5F6E0-5F6F0,lib,
+lib/libultra/src/os/settimer,lib/libultra,5F6B0-5F750,5F6F0-5F790,lib,
+lib/libultra/src/os/timerintr,lib/libultra,5F750-5FA50,5F790-5FA90,lib,
+lib/libultra/src/os/setcompare,lib/libultra,5FA50-5FA60,5FA90-5FAA0,lib,
+lib/libultra/src/os/probetlb,lib/libultra,5FA60-5FB20,5FAA0-5FB60,lib,
+lib/libultra/src/os/unmaptlball,lib/libultra,5FB20-5FB70,5FB60-5FBB0,lib,
+lib/libultra/src/io/vigetcurrframebuf,lib/libultra,5FB70-5FBB0,5FBB0-5FBF0,lib,
+lib/libultra/src/io/vi,lib/libultra,5FBB0-5FCC0,5FBF0-5FD00,lib,
+lib/libultra/src/io/vigetnextframebuf,lib/libultra,5FCC0-5FD00,5FD00-5FD40,lib,
+lib/libultra/src/io/vimgr,lib/libultra,5FD00-60040,5FD40-60080,lib,
+lib/libultra/src/io/vigetcurrcontext,lib/libultra,60040-60050,60080-60090,lib,
+lib/libultra/src/io/visetevent,lib/libultra,60050-600B0,60090-600F0,lib,
+lib/libultra/src/io/visetmode,lib/libultra,600B0-60100,600F0-60140,lib,
+lib/libultra/src/io/visetspecial,lib/libultra,60100-60270,60140-602B0,lib,
+lib/libultra/src/io/viswapbuf,lib/libultra,60270-602C0,60300-60350,lib,
+lib/libultra/src/io/viswapcontext,lib/libultra,602C0-605D0,60350-60660,lib,
+lib/libultra/src/io/viblack,lib/libultra,605D0-60630,60660-606C0,lib,
+lib/libultra/src/io/motor,lib/libultra,60630-609C0,606C0-60A50,lib,
+lib/libultra/src/io/crc,lib/libultra,609C0-60AB0,60A50-60B40,lib,
+lib/libultra/src/io/pfsallocatefile,lib/libultra,60AB0-60EE0,60B40-60F70,lib,
+lib/libultra/src/io/pfsdeletefile,lib/libultra,60EE0-61100,60F70-61190,lib,
+lib/libultra/src/io/pfsreadwritefile,lib/libultra,61100-61540,61190-615D0,lib,
+lib/libultra/src/io/pfsfilestate,lib/libultra,61540-616E0,615D0-61770,lib,
+lib/libultra/src/io/pfssearchfile,lib/libultra,616E0-618A0,61770-61930,lib,
+lib/libultra/src/io/pfsisplug,lib/libultra,618A0-61B80,61930-61C10,lib,
+lib/libultra/src/io/pfsfreeblocks,lib/libultra,61B80-61C90,61C10-61D20,lib,
+lib/libultra/src/io/pfsnumfiles,lib/libultra,61C90-61D90,61D20-61E20,lib,
+lib/libultra/src/io/pfsinitpak,lib/libultra,61D90-62060,61E20-620F0,lib,
+lib/libultra/src/libc/bcmp,lib/libultra,62060-62170,620F0-62200,lib,
+lib/libultra/src/io/pfschecker,lib/libultra,62170-62890,62200-62920,lib,
+lib/libultra/src/io/pfsrepairid,lib/libultra,62890-628F0,62920-62980,lib,
+lib/libultra/src/io/pfsgetstatus,lib/libultra,628F0-62B00,62980-62B90,lib,
+lib/libultra/src/io/pfsselectbank,lib/libultra,62B00-62B70,62B90-62C00,lib,
+lib/libultra/src/io/contpfs,lib/libultra,62B70-63600,62C00-63690,lib,
+lib/libultra/src/io/contramread,lib/libultra,63600-637F0,63690-63880,lib,
+lib/libultra/src/io/contramwrite,lib/libultra,637F0-63A00,63880-63A90,lib,
+pad/main_80062E00,pad,63A00-63A60,63A90-63AF0,split,linker padding: junk bytes
+lib/libultra/src/os/initialize,lib/libultra,63A60-63D40,63B10-63DF0,lib,
+lib/libultra/src/os/getcause,lib/libultra,63D40-63D50,63DF0-63E00,lib,
+lib/libultra/src/os/getsr,lib/libultra,63D50-63D60,63E00-63E10,lib,
+lib/libultra/src/os/setfpccsr,lib/libultra,63D60-63D70,63E10-63E20,lib,
+lib/libultra/src/os/setsr,lib/libultra,63D70-63D80,63E20-63E30,lib,
+lib/libultra/src/io/sirawread,lib/libultra,63D80-63DD0,63E30-63E80,lib,
+lib/libultra/src/io/si,lib/libultra,63DD0-63DF0,63E80-63EA0,lib,
+lib/libultra/src/io/sirawwrite,lib/libultra,63DF0-63E40,63EA0-63EF0,lib,
+lib/libultra/src/os/maptlbrdb,lib/libultra,63E40-63EA0,63EF0-63F50,lib,
+lib/gcc/src/_divdi3,lib/gcc,63EA0-6448C,63F50-6453C,lib,
+pad/main_8006388C,pad,6448C-64490,6453C-64540,split,linker padding: junk bytes
+lib/gcc/src/_udivdi3,lib/gcc,64490-64A14,64540-64AC4,lib,
+pad/main_80063E14,pad,64A14-64A20,64AC4-64AD0,split,linker padding: junk bytes
+lib/gcc/src/_umoddi3,lib/gcc,64A20-64F14,64AD0-64FC4,lib,
+pad/main_80064314,pad,64F14-64F20,64FC4-64FD0,split,linker padding: junk bytes
+lib/gcc/src/_op_vnew,lib/gcc,64F20-64F3C,64FD0-64FEC,lib,
+pad/main_8006433C,pad,64F3C-64F40,64FEC-64FF0,split,linker padding: junk bytes
+lib/gcc/src/_op_vdel,lib/gcc,64F40-64F5C,64FF0-6500C,lib,
+pad/main_8006435C,pad,64F5C-64F60,6500C-65010,split,linker padding: junk bytes
 src/seg2_text,coarse,85BC0-EDC60,85CC0-EDE60,coarse,seg2 .text; to be cut into TUs
 src/seg3_text,coarse,F5430-1104D0,F5640-1106E0,coarse,seg3 .text; to be cut into TUs

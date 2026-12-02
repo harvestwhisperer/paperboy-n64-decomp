@@ -1,0 +1,207 @@
+lib	tu	rom	size	how
+libc	lib/libc/src/libc	6BD0	A84	behaviour (MSVC-style CRT)
+pad		7654	C	junk
+n_audio	lib/n_audio/src/n_auxbus	A0C0	A0	1/1 functions exact
+n_audio	lib/n_audio/src/n_drvrNew	A160	514	2/2 functions exact
+pad		A674	C	junk
+n_audio	lib/n_audio/src/n_env	A680	994	3/5 functions exact
+pad		B014	C	junk
+n_audio	lib/n_audio/src/n_load	B020	704	3/3 functions exact
+pad		B724	C	junk
+n_audio	lib/n_audio/src/n_mainbus	B730	78	1/1 functions exact
+pad		B7A8	8	junk
+n_audio	lib/n_audio/src/n_resample	B7B0	1C0	2/2 functions exact
+n_audio	lib/n_audio/src/n_reverb	B970	9D0	6/6 functions exact
+n_audio	lib/n_audio/src/n_save	C340	4C	1/1 functions exact
+pad		C38C	4	junk
+n_audio	lib/n_audio/src/n_sl	C390	78	2/2 functions exact
+pad		C408	8	junk
+n_audio	lib/n_audio/src/n_synaddplayer	C410	4C	1/1 functions exact
+pad		C45C	4	junk
+n_audio	lib/n_audio/src/n_synallocfx	C460	54	1/1 functions exact
+pad		C4B4	C	junk
+n_audio	lib/n_audio/src/n_synallocvoice	C4C0	1E0	2/2 functions exact
+n_audio	lib/n_audio/src/n_syndelete	C6A0	10	1/1 functions exact
+n_audio	lib/n_audio/src/n_synfreefx	C6B0	8	1/1 functions exact
+pad		C6B8	8	junk
+n_audio	lib/n_audio/src/n_synfreevoice	C6C0	90	1/1 functions exact
+n_audio	lib/n_audio/src/n_syngetfxref	C750	30	1/1 functions exact
+n_audio	lib/n_audio/src/n_syngetpriority	C780	C	1/1 functions exact
+pad		C78C	4	junk
+n_audio	lib/n_audio/src/n_synremoveplayer	C790	9C	1/1 functions exact
+pad		C82C	4	junk
+n_audio	lib/n_audio/src/n_synsetfxmix	C830	98	1/1 functions exact
+pad		C8C8	8	junk
+n_audio	lib/n_audio/src/n_synsetfxparam	C8D0	20	1/1 functions exact
+n_audio	lib/n_audio/src/n_synsetfxtype	C8F0	70	placed after the previous object
+n_audio	lib/n_audio/src/n_synsetpan	C960	80	1/1 functions exact
+n_audio	lib/n_audio/src/n_synsetpitch	C9E0	80	1/1 functions exact
+n_audio	lib/n_audio/src/n_synsetpriority	CA60	8	1/1 functions exact
+pad		CA68	8	junk
+n_audio	lib/n_audio/src/n_synsetvol	CA70	A8	1/1 functions exact
+pad		CB18	8	junk
+n_audio	lib/n_audio/src/n_synstartvoice	CB20	84	1/1 functions exact
+pad		CBA4	C	junk
+n_audio	lib/n_audio/src/n_synstartvoiceparam	CBB0	F4	1/1 functions exact
+pad		CCA4	C	junk
+n_audio	lib/n_audio/src/n_synstopvoice	CCB0	70	1/1 functions exact
+n_audio	lib/n_audio/src/n_synthesizer	CD20	544	4/8 functions exact
+pad		D264	C	junk
+rsp	rsp/rspboot	4F0E0	D0	identical bytes
+rsp	rsp/gspF3DEX2_NoN_fifo	4F1B0	1390	between rspboot and n_aspMain
+rsp	rsp/n_aspMain	50540	C60	identical bytes
+libmus	lib/libmus/src/player	511A0	343C	107/107 functions exact
+pad		545DC	4	junk
+libmus	lib/libmus/src/player_fx	545E0	820	9/9 functions exact
+libmus	lib/libmus/src/aud_dma	54E00	454	5/5 functions exact
+pad		55254	C	junk
+libmus	lib/libmus/src/aud_sched	55260	1B4	4/4 functions exact
+pad		55414	C	junk
+libmus	lib/libmus/src/aud_thread	55420	294	2/2 functions exact
+pad		556B4	C	junk
+libmus	lib/libmus/src/aud_samples	556C0	114	2/2 functions exact
+pad		557D4	C	junk
+libmus	lib/libmus/src/lib_memory	557E0	130	6/6 functions exact
+libultra	lib/libultra/src/os/setintmask	55910	A0	archive
+libultra	lib/libultra/src/io/pimgr	559B0	190	archive
+libultra	lib/libultra/src/os/interrupt	55B40	90	archive
+libultra	lib/libultra/src/io/pirawdma	55BD0	D0	archive
+libultra	lib/libultra/src/io/epirawdma	55CA0	1F0	archive
+libultra	lib/libultra/src/io/epidma	55E90	A0	archive
+libultra	lib/libultra/src/io/pigetcmdq	55F30	20	archive
+libultra	lib/libultra/src/io/cartrominit	55F50	180	archive
+libultra	lib/libultra/src/io/devmgr	560D0	3C0	archive
+libultra	lib/libultra/src/os/setglobalintmask	56490	40	archive
+libultra	lib/libultra/src/os/resetglobalintmask	564D0	50	archive
+libultra	lib/libultra/src/io/epirawread	56520	170	archive
+libultra	lib/libultra/src/io/epirawwrite	56690	170	archive
+libultra	lib/libultra/src/io/piacs	56800	F0	archive
+libultra	lib/libultra/src/io/pidma	568F0	B0	archive
+libultra	lib/libultra/src/io/aigetlen	569A0	10	archive
+libultra	lib/libultra/src/io/aigetstat	569B0	10	archive
+libultra	lib/libultra/src/io/aisetfreq	569C0	120	archive
+libultra	lib/libultra/src/io/aisetnextbuf	56AE0	A0	archive
+libultra	lib/libultra/src/io/ai	56B80	20	archive
+libultra	lib/libultra/src/audio/drvrnew	56BA0	830	archive
+libultra	lib/libultra/src/audio/load	573D0	B10	archive
+libultra	lib/libultra/src/audio/auxbus	57EE0	110	archive
+libultra	lib/libultra/src/audio/env	57FF0	CB0	archive
+libultra	lib/libultra/src/audio/filter	58CA0	20	archive
+libultra	lib/libultra/src/audio/mainbus	58CC0	170	archive
+libultra	lib/libultra/src/audio/resample	58E30	2B0	archive
+libultra	lib/libultra/src/audio/reverb	590E0	BA0	archive
+libultra	lib/libultra/src/audio/save	59C80	D0	archive
+libultra	lib/libultra/src/audio/sl	59D50	B0	archive
+libultra	lib/libultra/src/audio/heapinit	59E00	40	archive
+libultra	lib/libultra/src/audio/heapalloc	59E40	50	archive
+libultra	lib/libultra/src/audio/copy	59E90	40	archive
+libultra	lib/libultra/src/audio/synthesizer	59ED0	640	archive
+libultra	lib/libultra/src/audio/syndelete	5A510	10	archive
+libultra	lib/libultra/src/audio/synallocfx	5A520	A0	archive
+libultra	lib/libultra/src/os/invaldcache	5A5C0	B0	archive
+libultra	lib/libultra/src/os/invalicache	5A670	80	archive
+libultra	lib/libultra/src/os/writebackdcache	5A6F0	80	archive
+libultra	lib/libultra/src/os/writebackdcacheall	5A770	30	archive
+libultra	lib/libultra/src/io/contquery	5A7A0	A0	archive
+libultra	lib/libultra/src/io/contreaddata	5A840	1E0	archive
+libultra	lib/libultra/src/io/controller	5AA20	310	archive
+libultra	lib/libultra/src/os/virtualtophysical	5AD30	60	archive
+libultra	lib/libultra/src/gu/sqrtf	5AD90	10	archive
+libultra	lib/libultra/src/gu/cosf	5ADA0	150	archive
+libultra	lib/libultra/src/gu/ortho	5AEF0	280	archive
+libultra	lib/libultra/src/gu/mtxutil	5B170	280	archive
+libultra	lib/libultra/src/gu/sinf	5B3F0	1A0	archive
+libultra	lib/libultra/src/libc/bzero	5B590	A0	archive
+libultra	lib/libultra/src/libc/string	5B630	90	archive
+libultra	lib/libultra/src/libc/sprintf	5B6C0	90	archive
+libultra	lib/libultra/src/libc/xprintf	5B750	A30	archive
+libultra	lib/libultra/src/libc/xlitob	5C180	250	archive
+libultra	lib/libultra/src/libc/ldiv	5C3D0	1C0	archive
+libultra	lib/libultra/src/libc/xldtob	5C590	A80	archive
+libultra	lib/libultra/src/os/createmesgqueue	5D010	30	archive
+libultra	lib/libultra/src/os/jammesg	5D040	140	archive
+libultra	lib/libultra/src/os/exceptasm	5D180	970	archive
+libultra	lib/libultra/src/os/recvmesg	5DAF0	130	archive
+libultra	lib/libultra/src/os/sendmesg	5DC20	130	archive
+libultra	lib/libultra/src/os/seteventmesg	5DD50	B0	archive
+libultra	lib/libultra/src/io/sptask	5DE00	240	archive
+libultra	lib/libultra/src/libc/bcopy	5E040	320	archive
+libultra	lib/libultra/src/io/sp	5E360	20	archive
+libultra	lib/libultra/src/io/spsetstat	5E380	10	archive
+libultra	lib/libultra/src/io/spsetpc	5E390	30	archive
+libultra	lib/libultra/src/io/sprawdma	5E3C0	90	archive
+libultra	lib/libultra/src/io/sptaskyield	5E450	20	archive
+libultra	lib/libultra/src/io/sptaskyielded	5E470	50	archive
+libultra	lib/libultra/src/io/spgetstat	5E4C0	10	archive
+libultra	lib/libultra/src/sched/sched	5E4D0	A10	archive
+libultra	lib/libultra/src/io/dpsetnextbuf	5EEE0	A0	archive
+libultra	lib/libultra/src/io/dp	5EF80	20	archive
+libultra	lib/libultra/src/io/sirawdma	5EFA0	B0	archive
+libultra	lib/libultra/src/io/siacs	5F050	F0	archive
+libultra	lib/libultra/src/os/createthread	5F140	D0	archive
+libultra	lib/libultra/src/os/destroythread	5F210	E0	archive
+libultra	lib/libultra/src/os/getthreadpri	5F2F0	20	archive
+libultra	lib/libultra/src/os/setthreadpri	5F310	D0	archive
+libultra	lib/libultra/src/os/startthread	5F3E0	120	archive
+libultra	lib/libultra/src/os/stopthread	5F500	C0	archive
+libultra	lib/libultra/src/os/thread	5F5C0	40	archive
+libultra	lib/libultra/src/os/yieldthread	5F600	50	archive
+libultra	lib/libultra/src/os/gettime	5F650	90	archive
+libultra	lib/libultra/src/os/getcount	5F6E0	10	archive
+libultra	lib/libultra/src/os/settimer	5F6F0	A0	archive
+libultra	lib/libultra/src/os/timerintr	5F790	300	archive
+libultra	lib/libultra/src/os/setcompare	5FA90	10	archive
+libultra	lib/libultra/src/os/probetlb	5FAA0	C0	archive
+libultra	lib/libultra/src/os/unmaptlball	5FB60	50	archive
+libultra	lib/libultra/src/io/vigetcurrframebuf	5FBB0	40	archive
+libultra	lib/libultra/src/io/vi	5FBF0	110	archive
+libultra	lib/libultra/src/io/vigetnextframebuf	5FD00	40	archive
+libultra	lib/libultra/src/io/vimgr	5FD40	340	archive
+libultra	lib/libultra/src/io/vigetcurrcontext	60080	10	archive
+libultra	lib/libultra/src/io/visetevent	60090	60	archive
+libultra	lib/libultra/src/io/visetmode	600F0	50	archive
+libultra	lib/libultra/src/io/visetspecial	60140	170	archive
+libultra	lib/libultra/src/io/visetyscale	602B0	50	archive
+libultra	lib/libultra/src/io/viswapbuf	60300	50	archive
+libultra	lib/libultra/src/io/viswapcontext	60350	310	archive
+libultra	lib/libultra/src/io/viblack	60660	60	archive
+libultra	lib/libultra/src/io/motor	606C0	390	archive
+libultra	lib/libultra/src/io/crc	60A50	F0	archive
+libultra	lib/libultra/src/io/pfsallocatefile	60B40	430	archive
+libultra	lib/libultra/src/io/pfsdeletefile	60F70	220	archive
+libultra	lib/libultra/src/io/pfsreadwritefile	61190	440	archive
+libultra	lib/libultra/src/io/pfsfilestate	615D0	1A0	archive
+libultra	lib/libultra/src/io/pfssearchfile	61770	1C0	archive
+libultra	lib/libultra/src/io/pfsisplug	61930	2E0	archive
+libultra	lib/libultra/src/io/pfsfreeblocks	61C10	110	archive
+libultra	lib/libultra/src/io/pfsnumfiles	61D20	100	archive
+libultra	lib/libultra/src/io/pfsinitpak	61E20	2D0	archive
+libultra	lib/libultra/src/libc/bcmp	620F0	110	archive
+libultra	lib/libultra/src/io/pfschecker	62200	720	archive
+libultra	lib/libultra/src/io/pfsrepairid	62920	60	archive
+libultra	lib/libultra/src/io/pfsgetstatus	62980	210	archive
+libultra	lib/libultra/src/io/pfsselectbank	62B90	70	archive
+libultra	lib/libultra/src/io/contpfs	62C00	A90	archive
+libultra	lib/libultra/src/io/contramread	63690	1F0	archive
+libultra	lib/libultra/src/io/contramwrite	63880	210	archive
+pad		63A90	60	gap
+libultra	lib/libultra/src/os/afterprenmi	63AF0	20	archive
+libultra	lib/libultra/src/os/initialize	63B10	2E0	archive
+libultra	lib/libultra/src/os/getcause	63DF0	10	archive
+libultra	lib/libultra/src/os/getsr	63E00	10	archive
+libultra	lib/libultra/src/os/setfpccsr	63E10	10	archive
+libultra	lib/libultra/src/os/setsr	63E20	10	archive
+libultra	lib/libultra/src/io/sirawread	63E30	50	archive
+libultra	lib/libultra/src/io/si	63E80	20	archive
+libultra	lib/libultra/src/io/sirawwrite	63EA0	50	archive
+libultra	lib/libultra/src/os/maptlbrdb	63EF0	60	archive
+gcc	lib/gcc/src/_divdi3	63F50	5EC	1/1 functions exact
+pad		6453C	4	junk
+gcc	lib/gcc/src/_udivdi3	64540	584	1/1 functions exact
+pad		64AC4	C	junk
+gcc	lib/gcc/src/_umoddi3	64AD0	4F4	1/1 functions exact
+pad		64FC4	C	junk
+gcc	lib/gcc/src/_op_vnew	64FD0	1C	1/1 functions exact
+pad		64FEC	4	junk
+gcc	lib/gcc/src/_op_vdel	64FF0	1C	1/1 functions exact
+pad		6500C	4	junk

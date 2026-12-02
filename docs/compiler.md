@@ -8,7 +8,7 @@ This is the toolchain paperboy-n64 and Lego Racers used. It is *not* SN's older
 
 ## Evidence in the ROM
 
-Counts over `us` `.text` (splat output; main includes libultra and libmus, which phase 3 separates):
+Counts over `us` `.text` (splat output; main includes the libraries, `research/libs/README.md`):
 
 | Sign | main (96k insns) | seg2 (107k) | seg3 (28k) | Reading |
 |---|---|---|---|---|
@@ -70,12 +70,28 @@ preprocessor and assembler flags from the Makefile (`make print-cpp`, `print-cxx
 modern-asn64 is [paperboy-n64](https://github.com/marijnvdwerf/paperboy-n64)'s copy (upstream:
 [RocketRet/modern-asn64](https://github.com/RocketRet/modern-asn64)) plus fixes. Its
 switches (`--keep-commons`, `--bss-align4`, `--no-ldc1`) are off until this game's objects show
-which apply (phase 6).
+which apply (phase 6). Fixed here: a 32-bit `li` (`lui` + `ori`) and `la` count as two
+instructions in the `mflo`/`mfhi` hazard window (libmus `__MusIntSamplesInit`; real ASN64 2.78
+agrees).
+
+## Libraries
+
+| Library | Version | How it is checked | Flags |
+|---|---|---|---|
+| libultra | 2.0J `libgultra_rom` (ultralib submodule) | `tools/ultralib.py scan`: 130 members (`pal` 132) in one run, relocations masked | archive build |
+| libmus | 3.14 minus three dated changes, with `SUPPORT_NAUDIO` | `tools/lib_locate.py`: 135/135 functions exact | `-O2 -G0`, `-Iultralib/include/PR -DSUPPORT_NAUDIO` |
+| n_audio | the `n_gaudio_sc` source, a slightly different revision | 50 of 52 functions exact, three objects changed | `-O2 -G0 -DN_MICRO` |
+| libgcc | GCC 2.8.1 `libgcc2.c` (`L_divdi3`, `L_udivdi3`, `L_umoddi3`, `L_op_vnew`, `L_op_vdel`) | exact | `-O2 -G0` |
+| libc | the developer's MSVC-style CRT (no source) | 12 drafts exact | `-O2 -G0` |
+| RSP | `rspboot`, F3DEX2.NoN fifo 2.08, `n_aspMain` | bytes / version string / code references | — |
+
+Everything but libultra was compiled by the game's own compiler and flags (`cc1n64`, C), so
+these libraries can be built from source in phase 6. Details: `lib/<lib>/README.md`,
+`research/libs/README.md`.
 
 ## Open
 
-- Libraries' compilers (phase 3): libultra, libmus, libc and the C++ runtime may be prebuilt
-  objects from other toolchains.
+- Linker: junk-filled pads, rodata-first section order (`docs/rom_layout.md`).
 - Linker: junk-filled pads, rodata-first section order (`docs/rom_layout.md`).
 - Exceptions/RTTI: none seen so far (no `__throw`, no type-info strings).
 
