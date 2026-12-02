@@ -1,1 +1,2 @@
 function,tu,tier,differs
+func_80024DD4,src/main/tu_25690,1,same code; an asm-labelled inline method is never emitted (needs a real name)
