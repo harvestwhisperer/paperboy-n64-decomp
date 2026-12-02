@@ -4,6 +4,7 @@
 #include "common.h"
 #include "lib/libmus/src/libmus.h"
 #include "types/gol_stream.h"
+#include "types/unk_80003BF8.h"
 
 class Unk_800009F0;
 class Unk_80000680;
@@ -20,7 +21,6 @@ class GolDrawState;
 class GolCommonDrawState;
 class Unk_80002918;
 class Unk_800025D0;
-class Unk_80004028_Base;
 class Unk_80004028;
 class MusicGroupState;
 class Unk_80003EC0;
@@ -28,23 +28,7 @@ class Unk_80003BF8;
 class Unk_80003E38;
 class Unk_80000830;
 
-class Unk_80004028_Base {
-  public:
-    /* 0x00 */ // vtable
-
-    virtual ~Unk_80004028_Base();
-    virtual void vfunc1() = 0;
-    virtual void vfunc2() = 0;
-    virtual void vfunc3() = 0;
-    virtual void vfunc4() = 0;
-    virtual void vfunc5() = 0;
-    virtual void vfunc6() = 0;
-    virtual void vfunc7() = 0;
-    virtual void vfunc8() = 0;
-    virtual void vfunc9() = 0;
-};
-
-class Unk_80004028 : public Unk_80004028_Base {
+class Unk_80004028 : public Unk_80003BA0 {
   public:
     /* 0x04 */ class Unk_80003EC0* owner;
     /* 0x08 */ Unk_80004028* next;
@@ -137,40 +121,6 @@ class Unk_80004100 : public Unk_80004100_Base {
     virtual ~Unk_80004100();
 };
 
-// A 0x50-byte object the music player allocates (paperboy-n64 `Node3`).
-class Unk_8003C700 {
-  public:
-    /* 0x00 */ char data[0x50];
-
-    Unk_8003C700();
-};
-
-class Unk_80003BF8 {
-  public:
-    /* 0x00 */ s32 unk0;
-    /* 0x04 */ char pad04[0x4];
-    /* 0x08 */ s32 unk8;
-    /* 0x0C */ s32 unkC;
-    /* 0x10 */ s32 unk10;
-    /* 0x14 */ // vtable
-
-    Unk_80003BF8();
-    virtual ~Unk_80003BF8();
-    virtual void vfunc1() = 0;
-    virtual void vfunc2() asm("func_8003C8A4");
-    virtual void vfunc3() = 0;
-    virtual void vfunc4() = 0;
-    virtual Unk_80003EC0* vfunc5() = 0;
-    virtual void vfunc6(Unk_80003EC0*) = 0;
-    virtual class Unk_80004100* vfunc7() = 0;
-    virtual void vfunc8() = 0;
-    virtual class Unk_8003C700* vfunc9() = 0;
-    virtual void vfunc10(void*) = 0;
-    virtual void vfunc11() asm("func_8003C7D0");
-    virtual void vfunc12() asm("func_8003C770");
-    virtual void vfunc13() = 0;
-};
-
 class Unk_80003E38 : public Unk_80003BF8 {
   public:
     /* 0x18 */ musConfig config;
@@ -184,18 +134,16 @@ class Unk_80003E38 : public Unk_80003BF8 {
 
     Unk_80003E38();
     virtual ~Unk_80003E38();
-    virtual void vfunc1() asm("func_8003D240");
+    virtual s32 vfunc1(s32 channels) asm("func_8003D240");
     virtual void vfunc2() asm("func_8003D5AC");
     virtual void vfunc3() asm("func_8003D86C");
     virtual void vfunc4() asm("func_8003D804");
     virtual Unk_80003EC0* vfunc5() asm("func_8003DB54");
     virtual void vfunc6(Unk_80003EC0*) asm("func_8003DAB8");
     virtual class Unk_80004100* vfunc7() asm("func_8003DA38");
-    virtual void vfunc8() asm("func_8003D99C");
-    virtual class Unk_8003C700* vfunc9() asm("func_8003D938");
-    virtual void vfunc10(void*) asm("func_8003D8D8");
-    virtual void vfunc11() asm("func_8003C7D0");
-    virtual void vfunc12() asm("func_8003C770");
+    virtual void vfunc8(Unk_80004100*) asm("func_8003D99C");
+    virtual Unk_8003C700* vfunc9() asm("func_8003D938");
+    virtual void vfunc10(Unk_8003C700*) asm("func_8003D8D8");
     virtual void vfunc13() asm("func_8003D7B8");
 };
 
@@ -211,7 +159,7 @@ class Unk_80000830 : public Unk_80003E38 {
     void func_80009210() asm("func_80009210");
     void func_80009270(s32) asm("func_80009270");
     void func_800092F8() asm("func_800092F8");
-    void func_80009350(s32) asm("func_80009350");
+    void func_80009350(s32 channels) asm("func_80009350");
     static Unk_80000830* func_800094A0() asm("func_800094A0");
 };
 

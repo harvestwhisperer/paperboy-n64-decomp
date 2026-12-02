@@ -37,9 +37,9 @@ void Unk_80000830::func_800092F8() {
     this->vfunc2();
 }
 
-void Unk_80000830::func_80009350(s32) {
+void Unk_80000830::func_80009350(s32 channels) {
     this->unk78 = 1;
-    this->vfunc1();
+    this->vfunc1(channels);
     this->unk7C = this->vfunc5();
     GolStream::setCurrentDir("GAMEDATA\\AUDIO\\AUDION64");
     this->unk7C->vfunc1("GAMEMSC");

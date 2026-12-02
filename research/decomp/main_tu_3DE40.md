@@ -20,7 +20,7 @@
 ## Functions (ROM order)
 | Function | What | Status |
 |---|---|---|
-| `func_8003D240` | `vfunc1(channels)`: load banks, `MusInitialize`, start the thread | NON_MATCHING tier 3 (unverified; signature) |
+| `func_8003D240` | `vfunc1(channels)`: load banks, `MusInitialize`, start the thread | NON_MATCHING tier 2 (the file object's fields go through a register; heap address order) |
 | `func_8003D5AC` | `vfunc2`: stop, free lists and banks | matching |
 | `func_8003D6AC` | audio thread | matching |
 | `func_8003D76C` | set heap id `D_80074114` | matching |
@@ -28,11 +28,11 @@
 | `func_8003D7B8` | `vfunc13`: update every `Unk_80004100` | matching |
 | `func_8003D804` | `vfunc4`: pause all | matching |
 | `func_8003D86C` | `vfunc3`: resume all | matching |
-| `func_8003D8D8` | `vfunc10`: release a handle | matching |
-| `func_8003D938` | `vfunc9`: new `Unk_8003C700` | matching |
-| `func_8003D99C` | `vfunc8(node)`: unlink and delete an `Unk_80004100` | asm (the class declares `vfunc8()` without the parameter) |
+| `func_8003D8D8` | `vfunc10(l)`: deactivate, unlink and delete a listener (`Unk_8003C700`) | matching |
+| `func_8003D938` | `vfunc9`: new listener `Unk_8003C700` | matching |
+| `func_8003D99C` | `vfunc8(node)`: unlink and delete an `Unk_80004100` | NON_MATCHING tier 1 (argument copy placement) |
 | `func_8003DA38` | `vfunc7`: new `Unk_80004100`, push on `unk6C` | matching |
-| `func_8003DAB8` | `vfunc6(group)`: unlink and delete a music group | NON_MATCHING tier 2 (block placement) |
+| `func_8003DAB8` | `vfunc6(group)`: unlink and delete a music group | NON_MATCHING tier 1 (argument copy placement) |
 | `func_8003DB54` | `vfunc5`: new music group, push on `unk68` | matching |
 | `func_8003DBD4` | clears the fields | matching |
 | `_._12Unk_80003E38` | destructor (`vfunc2`) | matching (was asm in paperboy-n64) |
@@ -42,7 +42,8 @@
 | `func_8003DCCC` | channel count | matching |
 | `func_8003DCD8` | set the scheduler | matching |
 
-## Reported to the coordinator
-- `Unk_80003BF8::vfunc1`/`Unk_80003E38::vfunc1` take an `s32` channel count and return `s32`
-  (`func_80009350` passes its argument through); `vfunc8` takes an `Unk_80004100*`.
-- `_._12Unk_80004100` is `_._12Unk_80004100` (slot 12 of `_vt.12Unk_80004100`, in-charge destructor).
+## Notes
+- Pass 2: `vfunc1` takes the channel count (`Unk_80000830::func_80009350` passes its argument
+  on), `vfunc8` the node, `vfunc10`/`vfunc11`/`vfunc12` a listener (`Unk_80003BF8`).
+- The unlink loops match the shape `cur = prev->next; while (1) { if (cur == NULL) break; ... }`
+  (a `for` loop is rotated: `bnez` back instead of the ROM's `j` to the test).
