@@ -918,3 +918,4 @@ pad/main_80076D64,pad,,,split,linker padding after tu_4DF80's .data
 pad/main_80076D74,pad,,,split,linker padding after tu_4E3C0's .data
 pad/main_80076D84,pad,,,split,linker padding after tu_4E790's .data
 pad/seg2_800BCF64,pad,,,split,linker padding after tu_E99D0's .rodata
+pad/seg2_800BCF38,pad,,,split,linker padding after tu_E9740's .rodata
