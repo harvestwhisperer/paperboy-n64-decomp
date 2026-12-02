@@ -13,3 +13,5 @@ func_8003D240,src/main/tu_3DE40,3,unverified draft (paperboy-n64): vfunc1 takes 
 func_8003DAB8,src/main/tu_3DE40,2,the found-in-walk unlink is placed after the loop; the ROM places it before
 func_80007660,src/main/tu_7FE0,2,register allocation of the running total (a1/s1) and one instruction more
 func_800078DC,src/main/tu_7FE0,1,the code matches; the ROM has 8 bytes of linker padding after its jump table (TU boundary before func_80007A60)
+tri_contains_point,src/main/tu_E2C0,2,branch layout of the inside tests (result register)
+atanf,src/main/tu_E2C0,2,one move fewer and other registers in the series; literals and block order match
