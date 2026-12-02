@@ -6,7 +6,7 @@
 #include "types/unk_800D991C.h"
 
 extern "C" {
-extern s32 D_80127950;
+extern Unk_800DA834* D_80127950;
 void func_800D8890(u32);
 void func_800D956C(s32);
 void func_800D962C(s32);

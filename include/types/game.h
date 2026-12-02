@@ -303,7 +303,7 @@ class GameSubContext {
     /* 0x120 */ u32 unk120;
     /* 0x124 */ u32 unk124;
     /* 0x128 */ u32 unk128;
-    /* 0x12C */ u32 pad12C;
+    /* 0x12C */ u32 unk12C; // set: the next level start renames unk110 to "LV1" and clears it
     /* 0x130 */ u32 unk130;
     /* 0x134 */ u32 unk134;
     /* 0x138 */ u32 unk138;

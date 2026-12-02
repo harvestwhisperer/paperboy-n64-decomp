@@ -58,7 +58,7 @@ void Unk_800B1EE8::vfunc3() {  // differs: one more saved register (the stack ad
     func_80113A40(unk1C, 1, 5);
     unk24 = new Unk_800B4960;
     strcpy(path, "LEVELS\\");
-    strcat(path, ((Unk_800DA834*)D_80127950)->unkC4);
+    strcat(path, D_80127950->unkC4);
     strcat(path, ".LDB");
     unk24->func_800CEB44(path, "STBASIC");
     D_80129570->func_801197B8__12Unk_801198C8();
