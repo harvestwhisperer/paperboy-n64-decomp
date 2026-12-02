@@ -6,9 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-
 extern s32 D_80076630;
-
 #ifdef __cplusplus
 }
 #endif

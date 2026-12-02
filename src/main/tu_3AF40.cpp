@@ -1,20 +1,59 @@
 #include "common.h"
+#include "types/unk_800037A8.h"
+#include "src/main/tu_3AF40.h"
+#include "src/main/tu_4BF70.h"
+#include "src/main/tu_7FE0.h"
 
-INCLUDE_ASM("src/main/tu_3AF40", func_8003A340);
+void Unk_800037A8::func_8003A340(s32 val) {
+    D_800740A0 = val;
+}
 
-INCLUDE_ASM("src/main/tu_3AF40", func_8003A34C);
+GolPaletteBase* Unk_800037A8::vfunc8() {
+    return &palette;
+}
 
-INCLUDE_ASM("src/main/tu_3AF40", func_8003A354);
+void Unk_800037A8::vfunc15() {
+    palette.func_80030B50();
+    if (unk18 != NULL) {
+        delete[] unk18;
+        unk18 = NULL;
+    }
+    unk22 = 0;
+}
 
-INCLUDE_RODATA("src/main/tu_3AF40", D_800037A0);
+void Unk_800037A8::vfunc14(GolRenderDevice* ctx, GolSurfaceFormat* pf, s32 w, s32 h) {
+    if (unk22 & 1) {
+        vfunc15();
+    }
 
-INCLUDE_ASM("src/main/tu_3AF40", func_8003A398);
+    unk26 = w;
+    unk28 = h;
+    unk22 |= 1;
 
-INCLUDE_RODATA("src/main/tu_3AF40", _vt.12Unk_800037A8);
+    hdr = *pf;
 
-INCLUDE_ASM("src/main/tu_3AF40", _._12Unk_800037A8);
+    if (pf->paletteMask != 0) {
+        palette.func_80030B88(pf);
+    }
 
-INCLUDE_ASM("src/main/tu_3AF40", func_8003A508);
+    unk20 = ((u32)(w * pf->bitDepth) + 7) >> 3;
+
+    func_8004B3BC(D_800740A0);
+    unk18 = new u8[unk20 * h];
+    func_8004B390();
+
+    if (unk18 == NULL) {
+        func_800079A8("", 0, 0, 0);
+    }
+}
+
+Unk_800037A8::~Unk_800037A8() {
+    vfunc15();
+}
+
+s32 Unk_800037A8::func_8003A508() {
+    return D_800740A0;
+}
 
 INCLUDE_ASM("src/main/tu_3AF40", func_8003A518);
 

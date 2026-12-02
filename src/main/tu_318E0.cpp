@@ -1,4 +1,5 @@
 #include "common.h"
+#include "types/render/gol_render_device.h"
 
 INCLUDE_ASM("src/main/tu_318E0", func_80030CE0);
 
@@ -66,7 +67,8 @@ INCLUDE_ASM("src/main/tu_318E0", func_8003636C);
 
 INCLUDE_ASM("src/main/tu_318E0", func_800363A0);
 
-INCLUDE_ASM("src/main/tu_318E0", func_80036418);
+UNK N64RenderContext::vfunc33(UNK) {
+}
 
 INCLUDE_ASM("src/main/tu_318E0", func_80036420);
 
@@ -98,7 +100,8 @@ INCLUDE_ASM("src/main/tu_318E0", func_8003697C);
 
 INCLUDE_ASM("src/main/tu_318E0", func_80036A54);
 
-INCLUDE_ASM("src/main/tu_318E0", func_80036A60);
+UNK N64RenderContext::vfunc52(UNK) {
+}
 
 INCLUDE_ASM("src/main/tu_318E0", func_80036A68);
 

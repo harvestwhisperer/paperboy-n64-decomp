@@ -7,7 +7,6 @@ class GolFileParser;
 
 struct Unk_80002B30 : Unk_80003978 {
     Unk_80002B30();
-    ~Unk_80002B30(); // TODO: remove — auto-generated, not an override
 
     void vfunc2(GolFileParser* parser) asm("func_8002E2A0");
     void vfunc3(s32 newCount) asm("func_8002E728");

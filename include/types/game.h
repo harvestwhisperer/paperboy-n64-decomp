@@ -2,14 +2,217 @@
 #define GAME_H
 
 #include "common.h"
+#include "PR/os.h"
+#include "types/unk_80000680.h"
 
-// Forward declarations of file-local types used by GameSubContext as pointers
-class Unk_800CAFA0;
-class Unk_800E84B4;
-class Unk_800E69AC;
-class Unk_800DA834;
-class Unk_800CE964;
-class Unk_800E3F40;
+class Unk_80000B78;
+class Unk_80000830;
+class Unk_80003278;
+
+// Objects GameSubContext creates (paperboy-n64 `Entry98`, `ObjA8`, `ObjA`..`ObjE`); only their
+// sizes and the fields it touches are known.
+
+// One of the 0x1C entries of GameSubContext::unk98.
+class Unk_800CAFA0 {
+  public:
+    /* 0x000 */ u8 pad0[0x13C];
+    /* 0x13C */ u8 unk13C; // bit flags
+    /* 0x13D */ u8 pad13D[3];
+    /* 0x140 */ u32 unk140;
+
+    Unk_800CAFA0();
+    ~Unk_800CAFA0();
+};
+SIZE_ASSERT(Unk_800CAFA0, 0x144);
+
+class Unk_800CE964 {
+  public:
+    /* 0x00 */ u8 pad0[0x20];
+    /* 0x20 */ u32 unk20[0x1C];
+    /* 0x90 */ u8 unk90[0x30];
+
+    Unk_800CE964();
+    ~Unk_800CE964();
+};
+SIZE_ASSERT(Unk_800CE964, 0xC0);
+
+class Unk_800E84B4 {
+  public:
+    /* 0x000 */ u8 pad0[0x284];
+
+    Unk_800E84B4();
+    ~Unk_800E84B4();
+};
+
+class Unk_800E69AC {
+  public:
+    /* 0x000 */ u8 pad0[0xC24];
+
+    Unk_800E69AC();
+    ~Unk_800E69AC();
+};
+
+class Unk_800CB930 {
+  public:
+    /* 0x000 */ u8 pad0[0x100];
+
+    Unk_800CB930();
+    ~Unk_800CB930();
+};
+
+class Unk_800DA834 {
+  public:
+    /* 0x000 */ u8 pad0[0x104];
+
+    Unk_800DA834();
+    ~Unk_800DA834();
+};
+
+class Unk_800E3F40 {
+  public:
+    /* 0x000 */ u8 pad0[0x658];
+
+    Unk_800E3F40();
+    ~Unk_800E3F40();
+};
+
+// The object at D_801274A0 (paperboy-n64 `ObjF`); full size unknown.
+struct Unk_801274A0 {
+    /* 0x00 */ u8 pad0[0x1D];
+    /* 0x1D */ u8 unk1D;
+    /* 0x1E */ u8 unk1E;
+};
+
+// An entry of the table at D_80127330.
+struct Unk_80127330_Entry {
+    /* 0x00 */ u8 pad0[0x20];
+    /* 0x20 */ s32 unk20;
+    /* 0x24 */ s32 unk24;
+};
+
+// The table at D_80127330.
+struct Unk_80127330 {
+    /* 0x00 */ u8 pad0[0x4C];
+    /* 0x4C */ Unk_80127330_Entry** unk4C;
+};
+
+// The object at D_80128620.
+struct Unk_80128620 {
+    /* 0x000 */ u8 pad0[0x240];
+    /* 0x240 */ u32 unk240;
+};
+
+// Places the vptr of the object at D_80128FD8 after its first 0x30 bytes of data.
+class Unk_80128FD8_Base {
+  public:
+    /* 0x00 */ u8 pad0[0x30];
+    /* 0x30 */ // vtable
+
+    virtual void vfunc1() = 0;
+    virtual void vfunc2() = 0;
+    virtual void vfunc3() = 0;
+    virtual void vfunc4() = 0;
+    virtual void vfunc5() = 0;
+    virtual void vfunc6() = 0;
+    virtual void vfunc7() = 0;
+    virtual void vfunc8() = 0;
+    virtual void vfunc9() = 0;
+    virtual void vfunc10() = 0;
+    virtual void vfunc11() = 0;
+    virtual void vfunc12() = 0;
+    virtual void vfunc13() = 0;
+    virtual void vfunc14() = 0;
+    virtual void vfunc15() = 0;
+    virtual void vfunc16() = 0;
+    virtual void vfunc17() = 0;
+    virtual void vfunc18() = 0;
+    virtual void vfunc19() = 0;
+    virtual void vfunc20() = 0;
+    virtual void vfunc21() = 0;
+    virtual void vfunc22() = 0;
+    virtual void vfunc23() = 0;
+    virtual void vfunc24() = 0;
+    virtual void vfunc25() = 0;
+    virtual void vfunc26() = 0;
+    virtual void vfunc27() = 0;
+    virtual void vfunc28() = 0;
+    virtual void vfunc29() = 0;
+    virtual void vfunc30() = 0;
+    virtual void vfunc31() = 0;
+    virtual void vfunc32() = 0;
+    virtual void vfunc33() = 0;
+    virtual void vfunc34() = 0;
+    virtual void vfunc35() = 0;
+    virtual void vfunc36() = 0;
+    virtual void vfunc37() = 0;
+    virtual void vfunc38() = 0;
+    virtual void vfunc39() = 0;
+    virtual void vfunc40() = 0;
+    virtual void vfunc41() = 0;
+    virtual void vfunc42() = 0;
+    virtual void vfunc43() = 0;
+    virtual void vfunc44(s32) = 0;
+    virtual void vfunc45() = 0;
+    virtual void vfunc46() = 0;
+    virtual void vfunc47() = 0;
+    virtual void vfunc48() = 0;
+    virtual void vfunc49() = 0;
+    virtual void vfunc50() = 0;
+    virtual void vfunc51() = 0;
+    virtual void vfunc52() = 0;
+    virtual void vfunc53() = 0;
+    virtual void vfunc54(Unk_80128FD8_Base*) = 0;
+};
+
+// The object at D_80128FD8 (paperboy-n64 `ObjDB8`).
+class Unk_80128FD8 : public Unk_80128FD8_Base {
+  public:
+    /* 0x034 */ u8 pad34[0x1D8 - 0x34];
+    /* 0x1D8 */ u32 unk1D8;
+};
+
+// A 12-byte argument func_800CB950 takes by value (paperboy-n64 `Pkt12`).
+struct Unk_800CB950 {
+    Unk_80128FD8* a;
+    Unk_80128FD8* b;
+    s32 c;
+
+    Unk_800CB950(Unk_80128FD8* aa, Unk_80128FD8* bb, s32 cc) : a(aa), b(bb), c(cc) {
+    }
+};
+
+// A game state object (title, level, ...) func_800BFF50 creates for the state it enters
+// (paperboy-n64 `Obj`); only seen through this interface.
+class Unk_800BFF50 {
+  public:
+    /* 0x00 */ char pad0[0x8];
+    /* 0x08 */ s32 state;
+    /* 0x0C */ // vtable
+
+    virtual void vfunc1();
+    virtual void vfunc2(s32 arg);
+    virtual void vfunc3();
+    virtual void vfunc4();
+};
+
+// The 0xC-byte object func_800BFF50 creates each state change (paperboy-n64 `SceneNode`).
+struct Unk_800BFF2C {
+    /* 0x00 */ char pad0[0x8];
+    /* 0x08 */ Unk_800BFF50* child;
+};
+
+// Three words GameSubContext clears together (twice: 0x18C, 0x1A4).
+struct GameSubContext_Sub {
+    /* 0x0 */ u32 unk0;
+    /* 0x4 */ u32 unk4;
+    /* 0x8 */ u32 unk8;
+
+    void clear() {
+        unk8 = 0;
+        unk4 = 0;
+        unk0 = 0;
+    }
+};
 
 class GameSubContext {
   public:
@@ -112,13 +315,9 @@ class GameSubContext {
     /* 0x178 */ u32 unk178;
     /* 0x17C */ u8 pad17C[12];
     /* 0x188 */ u32 unk188;
-    /* 0x18C */ u32 unk18C;
-    /* 0x190 */ u32 unk190;
-    /* 0x194 */ u32 unk194;
+    /* 0x18C */ GameSubContext_Sub unk18C;
     /* 0x198 */ u8 pad198[12];
-    /* 0x1A4 */ u32 unk1A4;
-    /* 0x1A8 */ u32 unk1A8;
-    /* 0x1AC */ u32 unk1AC;
+    /* 0x1A4 */ GameSubContext_Sub unk1A4;
     /* 0x1B0 */ char unk1B0[7]; // "TITLES"
     /* 0x1B7 */ u8 pad1B7;
     /* 0x1B8 */ u8 pad1B8[0x3F8];
@@ -144,5 +343,44 @@ class GameSubContext {
 };
 
 extern GameSubContext* D_8006AB10;
+
+// The game object (paperboy-n64 `GameContext`, a behaviour name): owns the app, the audio
+// manager and the game state; its one instance is D_8006A480.
+class GameContext : public Unk_800009F0 {
+  public:
+    /* 0x004 */ s32 unk4;
+    /* 0x008 */ s32 unk8;
+    /* 0x00C */ s32 unkC;
+    /* 0x010 */ s32 unk10;
+    /* 0x014 */ OSMesgQueue unk14;
+    /* 0x02C */ OSMesg unk2C;
+    /* 0x030 */ OSIoMesg unk30;
+    /* 0x048 */ Unk_80000B78* unk48;
+    /* 0x04C */ Unk_80000830* unk4C;
+    /* 0x050 */ s32 unk50;
+    /* 0x054 */ GameSubContext unk54;
+
+    GameContext();
+    virtual ~GameContext();
+
+    void func_80007A60() asm("func_80007A60");
+    void func_80007D70() asm("func_80007D70");
+    void func_80007DE0() asm("func_80007DE0");
+    void func_80007EC4() asm("func_80007EC4");
+    void func_80007F10() asm("func_80007F10");
+    s32 func_80007F54(s32, u8**) asm("func_80007F54");
+
+    GameSubContext* func_800080F8() asm("func_800080F8");
+    void func_80008100() asm("func_80008100");
+    Unk_80000B78* func_8000812C() asm("func_8000812C");
+    s32 func_80008138() asm("func_80008138");
+    Unk_80003278* func_80008148() asm("func_80008148");
+    Unk_80000B78* func_80008158() asm("func_80008158");
+    s32 func_80008164() asm("func_80008164");
+    static s32 func_80008174() asm("func_80008174");
+    static GameContext* func_80008184() asm("func_80008184");
+    s32 func_80008194() asm("func_80008194");
+};
+SIZE_ASSERT(GameContext, 0x650);
 
 #endif

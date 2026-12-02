@@ -1,9 +1,13 @@
 #include "common.h"
+#include "types/audio.h"
 
-INCLUDE_RODATA("src/main/tu_3D5E0", _vt.15MusicGroupState);
+MusicGroupState::~MusicGroupState() {
+}
 
-INCLUDE_ASM("src/main/tu_3D5E0", _._15MusicGroupState);
+MusicGroupState::MusicGroupState() {
+    this->unk0 = 0;
+}
 
-INCLUDE_ASM("src/main/tu_3D5E0", __15MusicGroupState);
-
-INCLUDE_ASM("src/main/tu_3D5E0", func_8003CA28);
+u32 MusicGroupState::func_8003CA28() {
+    return this->unk0;
+}

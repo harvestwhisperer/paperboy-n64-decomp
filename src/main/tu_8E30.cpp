@@ -1,15 +1,27 @@
 #include "common.h"
+#include "types/unk_80000680.h"
 
-INCLUDE_RODATA("src/main/tu_8E30", _vt.12Unk_80000680);
+Unk_80000680::~Unk_80000680() {
+}
 
-INCLUDE_ASM("src/main/tu_8E30", _._12Unk_80000680);
+void Unk_80000680::func_80008260() {
+    unk8 = 0;
+    unkC = 0;
+}
 
-INCLUDE_ASM("src/main/tu_8E30", func_80008260);
+void Unk_80000680::func_8000826C() {
+    unk8 = 1;
+    unkC = 0;
+}
 
-INCLUDE_ASM("src/main/tu_8E30", func_8000826C);
+Unk_80000680::Unk_80000680() {
+    unk8 = 0;
+}
 
-INCLUDE_ASM("src/main/tu_8E30", __12Unk_80000680);
+void Unk_80000680::func_80008294() {
+    unkC = 0;
+}
 
-INCLUDE_ASM("src/main/tu_8E30", func_80008294);
-
-INCLUDE_ASM("src/main/tu_8E30", func_8000829C);
+u32 Unk_80000680::func_8000829C() {
+    return unk8;
+}
