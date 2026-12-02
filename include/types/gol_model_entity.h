@@ -78,9 +78,19 @@ struct GolModelEntity : public GolOrientedEntity {
 };
 
 // A model entity GolRenderDevice::vfunc36 draws: it adds an object per model slot that
-// func_8011DC28 tests against the frustum.
+// func_8011DC28 tests against the frustum. Its vtable (D_800BCB00) and constructor are in
+// tu_E5930, so its placeholder name would be Unk_800BCB00.
 struct Unk_800316E4 : public GolModelEntity {
     /* 0x84 */ void* unk84[N_ANIM_SLOTS];
+
+    Unk_800316E4() asm("func_8011D668");
+    void vfunc8(GolRenderDevice* dev) asm("func_8011D5AC");
+    void vfunc22() asm("func_8011D5FC");
+    virtual void vfunc25(GolModelBase* model, void* node, f32 radius) asm("func_8011D630");
+
+    void func_8011D550() asm("func_8011D550");
+    void func_8011D5DC(GolModelBase* model, void* node, f32 radius) asm("func_8011D5DC");
+    void* func_8011D6B4(s32 index) asm("func_8011D6B4");
 };
 
 #endif
