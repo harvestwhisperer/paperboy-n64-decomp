@@ -879,3 +879,5 @@ pad/seg2_801295E4,pad,,,split,linker padding after tu_88330's .bss
 pad/seg2_800B1B3C,pad,,,split,linker padding after tu_88330's .rodata
 pad/main_80005414,pad,,,split,linker padding after tu_4B7D0's .rodata
 pad/main_80079354,pad,,,split,linker padding after tu_7660's .bss
+pad/main_80000CE8,pad,,,split,linker padding after tu_DD50's .rodata
+pad/main_8006B5E4,pad,,,split,linker padding after tu_DD50's .data

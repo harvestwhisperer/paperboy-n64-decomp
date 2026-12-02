@@ -85,8 +85,9 @@ D_80000B68,rodata,,80000B68,80000B68,,pad/main_80000B68,,auto,linker padding aft
 D_80000B70,rodata,,80000B70,80000B70,,src/main/tu_D730,literal,auto,empty string
 _vt.12Unk_80000B78,rodata,,80000B78,80000B78,,src/main/tu_D730,,auto,
 _vt.12Unk_80000BF8,rodata,,80000BF8,80000BF8,,src/main/tu_D730,static,auto,local copy of Unk_80000BF8's vtable (all its virtuals are inline or pure)
-D_80000CE0,rodata,,80000CE0,80000CE0,,src/main/tu_DD50,,auto,
-D_80000CE4,rodata,,80000CE4,80000CE4,,src/main/tu_DD50,,auto,
+D_80000CE0,rodata,,80000CE0,80000CE0,,src/main/tu_DD50,literal,auto,"""."" (path separator)"
+D_80000CE4,rodata,,80000CE4,80000CE4,,src/main/tu_DD50,global,auto,empty name used for NULL
+D_80000CE8,rodata,,80000CE8,80000CE8,,pad/main_80000CE8,,auto,linker padding after tu_DD50's .rodata
 D_80000CF0,rodata,,80000CF0,80000CF0,,src/main/tu_E2C0,,auto,
 D_80000CF4,rodata,,80000CF4,80000CF4,,src/main/tu_E2C0,,auto,
 D_80000CF8,rodata,,80000CF8,80000CF8,,src/main/tu_E2C0,,auto,
@@ -3389,8 +3390,10 @@ D_8006ADCC,data,,8006ADCC,8006AE7C,,pad/main_8006ADCC,,auto,linker padding after
 n_alGlobals,data,,8006ADD0,8006AE80,,lib/n_audio/src/n_sl,global,lib,
 n_syn,data,,8006ADD4,8006AE84,,lib/n_audio/src/n_sl,global,lib,
 D_8006ADD8,data,,8006ADD8,8006AE88,,pad/main_8006ADD8,,auto,linker padding after n_sl's .data
-D_8006ADE0,data,,8006ADE0,8006AE90,,src/main/tu_DD50,,auto,
-D_8006B5E0,data,,8006B5E0,8006B690,,src/main/tu_DD50,,auto,
+D_8006ADE0,data,,8006ADE0,8006AE90,,src/main/tu_DD50,global,auto,1024 random numbers 0..1023 (read at the index D_8006B5E0)
+D_8006B5E0,data,,8006B5E0,8006B690,,src/main/tu_DD50,global,auto,"random table index, seeded from osGetTime"
+D_8006B5E4,data,,8006B5E4,8006B694,,pad/main_8006B5E4,,auto,linker padding after tu_DD50's .data
+D_8006B5F0,data,,8006B5F0,8006B6A0,,src/main/tu_E2C0,,auto,"unreferenced cosine table, 1024 steps over a turn"
 D_8006C5F0,data,,8006C5F0,8006C6A0,,src/main/tu_E2C0,,auto,
 D_8006D5F0,data,,8006D5F0,8006D6A0,,src/main/tu_109C0,,auto,
 D_8006F5F8,data,,8006F5F8,8006F6A8,,src/main/tu_109C0,,auto,initial $sp set by entrypoint (top of a .data stack)
