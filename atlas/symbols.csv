@@ -5451,8 +5451,9 @@ D_800BCD94,rodata,,800BCD94,800BCE94,,pad/seg2_800BCD94,,auto,linker padding aft
 D_800BCDA0,rodata,,800BCDA0,800BCEA0,,src/seg2/tu_E8FD0,,auto,
 D_800BCDA4,rodata,,800BCDA4,800BCEA4,,src/seg2/tu_E8FD0,,auto,
 jtbl_800BCDB0,rodata,,800BCDB0,800BCEB0,,src/seg2/tu_E8FD0,,auto,
-D_800BCDC8,rodata,,800BCDC8,800BCEC8,,src/seg2/tu_E8FD0,,auto,
+D_800BCDC8,rodata,,800BCDC8,800BCEC8,,src/seg2/tu_E8FD0,static,auto,local copy of _vt.12Unk_80001910 (the compiler emits it in each TU that constructs one)
 D_800BCE78,rodata,,800BCE78,800BCF78,,src/seg2/tu_E8FD0,,auto,
+D_800BCEC8,rodata,,800BCEC8,800BCFC8,,pad/seg2_800BCEC8,,auto,linker padding after tu_E8FD0's .rodata
 D_800BCED0,rodata,,800BCED0,800BCFD0,,src/seg2/tu_E9740,,auto,
 D_800BCED4,rodata,,800BCED4,800BCFD4,,src/seg2/tu_E9740,,auto,
 D_800BCEE0,rodata,,800BCEE0,800BCFE0,,src/seg2/tu_E9740,,auto,
@@ -8007,7 +8008,7 @@ func_80121058,func,,80121058,80121258,,src/seg2/tu_E8FD0,,auto,
 func_8012110C,func,,8012110C,8012130C,,src/seg2/tu_E8FD0,,auto,
 func_8012118C,func,,8012118C,8012138C,,src/seg2/tu_E8FD0,,auto,
 func_801211D4,func,,801211D4,801213D4,,src/seg2/tu_E8FD0,,auto,
-func_80121214,func,,80121214,80121414,,src/seg2/tu_E8FD0,,auto,
+func_80121214,func,,80121214,80121414,,src/seg2/tu_E8FD0,static,auto,local copy of Unk_80001910's implicit destructor (_._12Unk_80001910)
 func_80121230,func,,80121230,80121430,,src/seg2/tu_E8FD0,,auto,
 func_8012123C,func,,8012123C,8012143C,,src/seg2/tu_E8FD0,,auto,
 func_80121264,func,,80121264,80121464,,src/seg2/tu_E8FD0,,auto,

@@ -322,3 +322,15 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   `.cpp`, not in its header (`tu_49D50`).
 - `.lcomm`/`.comm` objects of 16 bytes or more are 16-aligned by ASN64 (`tu_109C0`'s statics);
   `tools/modern-asn64` does so now.
+- A local `char buf[N] = "literal";` copies the literal with `lwl`/`lwr`/`swl`/`swr` (a char
+  array is byte-aligned); the ROM's aligned `lw`/`sw` block copy of exactly the literal's length
+  comes from `char buf[N]; strcpy(buf, "literal");` (the builtin knows both alignments)
+  (`func_801215FC`).
+- A string-scan loop the ROM rotates with the pointer in its own register and an index in the
+  delay slot is `for (len = 0; s[len] != '\0'; len++)`; walking a pointer `p` alongside `len`
+  schedules differently (`func_80121360`).
+- A derived class may make an inherited virtual pure again (`const char* vfunc5() = 0;`): the
+  ROM's vtable has `__pure_virtual` in a slot the base defines (`Unk_800BCEE0`).
+- The compiler's local implicit destructor of a constructed class (`_._12Unk_80001910`) comes
+  before the TU's deferred inline bodies only if those bodies are defined before the class's
+  header is included (`tu_E8FD0`; `tu_E7550` gets it from its header's include order).

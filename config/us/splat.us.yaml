@@ -1004,6 +1004,7 @@ segments:
       - [0x85090, .rodata, src/seg2/tu_E7550]
       - [0x85174, rodatabin, pad/seg2_800BCD94]
       - [0x85180, .rodata, src/seg2/tu_E8FD0]
+      - [0x852A8, rodatabin, pad/seg2_800BCEC8]
       - [0x852B0, .rodata, src/seg2/tu_E9740]
       - [0x85318, rodatabin, pad/seg2_800BCF38]
       - [0x85320, .rodata, src/seg2/tu_E99D0]
