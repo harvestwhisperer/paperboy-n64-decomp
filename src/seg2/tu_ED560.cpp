@@ -2,6 +2,7 @@
 #include "types/scene/gol_billboard.h"
 #include "types/render/gol_render_device.h"
 #include "src/main/tu_29ED0.h"
+#include "types/gol_camera_base.h"
 #include "ultra_gu.h"
 
 s32 GolBillboard::vfunc9() {
@@ -142,16 +143,17 @@ inline void GolBillboard::vfunc21() {
     unk4C = 0;
 }
 
-inline void GolBillboard::vfunc6(Vec3f* frustum, GolWorldEntity_FrustumResult* out) {
+inline void GolBillboard::vfunc6(FrustumData* frustum, GolWorldEntity_FrustumResult* out) {
+    Vec3f* eye = (Vec3f*)frustum->near.header;
     Vec3f myPos;
     func_80122414(&myPos);
     out->pad = 0;
     f32 radius = unk50;
     if (radius != 9.999999934e+36f) {
         Vec3f* p = &myPos;
-        f32 dx = frustum->x - p->x;
-        f32 dy = frustum->y - p->y;
-        f32 dz = frustum->z - p->z;
+        f32 dx = eye->x - p->x;
+        f32 dy = eye->y - p->y;
+        f32 dz = eye->z - p->z;
         f32 distSq = dx * dx + dy * dy + dz * dz;
         if (distSq == 0.0f) {
             out->result = 0;
@@ -162,5 +164,5 @@ inline void GolBillboard::vfunc6(Vec3f* frustum, GolWorldEntity_FrustumResult* o
             return;
         }
     }
-    out->result = func_80029480((FrustumData*)frustum, &myPos, func_801223AC());
+    out->result = func_80029480(frustum, &myPos, func_801223AC());
 }

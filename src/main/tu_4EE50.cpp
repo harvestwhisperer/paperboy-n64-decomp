@@ -1,4 +1,5 @@
 #include "common.h"
+#include "types/sfx.h"
 #include "types/audio.h"
 #include "types/game.h"
 #include "types/gol_bin_parser.h"
@@ -45,7 +46,7 @@ void func_8004E250(const char* name, void* sounds) {  // differs: the count is c
     count = parser.readInt();
     parser.expectToken(8);
     parser.expectToken(5);
-    func_8004D6B8(sounds, count);
+    ((Unk_8004D7A0*)sounds)->func_8004D6B8(count);
     table = D_80076D80;
     i = count;
     while (--i != 0xFFFF) {
@@ -57,7 +58,7 @@ void func_8004E250(const char* name, void* sounds) {  // differs: the count is c
         if (((u32*)D_80128620)[0x250 / 4] != 0 && (u32)(token - 0x29) < 2) {
             func_8000D270(effect, "METALBIG");
         }
-        func_8004D5F0(sounds, i, token - 0x29, func_8004DBAC(table, name, effect));
+        ((Unk_8004D7A0*)sounds)->func_8004D5F0(i, token - 0x29, ((Unk_8004DDA0*)table)->func_8004DBAC((s32)name, effect));
     }
     expectCloseBrace(&parser);
     parser.close();

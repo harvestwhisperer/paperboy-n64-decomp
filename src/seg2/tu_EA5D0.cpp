@@ -89,12 +89,12 @@ inline void GolWorldEntity::vfunc5(f32 dt) {
     maxBound = pos.x + halfExtent;
 }
 
-inline void GolWorldEntity::vfunc6(Vec3f* frustum, GolWorldEntity_FrustumResult* out) {
+inline void GolWorldEntity::vfunc6(FrustumData* frustum, GolWorldEntity_FrustumResult* out) {
     if (halfExtent < 0.0f) {
         vfunc1();
     }
     out->pad = 0;
-    out->result = func_80029480((FrustumData*)frustum, &pos, halfExtent);
+    out->result = func_80029480(frustum, &pos, halfExtent);
 }
 
 inline f32 GolWorldEntity::func_801225B0(Vec3f* point) {

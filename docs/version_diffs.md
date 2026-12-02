@@ -65,3 +65,9 @@ Data labels only in `pal`: ten `.rodata` (floats, `": Duplicate name encountered
 `.rodata` labels stay unpaired: five are splat's cuts that no code refers to (they get no atlas
 row); `D_800B67C0` and `D_800B67F0` are used only by changed code, and their `pal` candidates
 (0x800B6890, 0x800B68DC) disagree with the neighbours' deltas.
+
+## Class layout differences
+
+| Class | Change |
+|---|---|
+| `Unk_80004630` (`tu_42D90`) | `pal`'s vtable has no slot 5 (`us`: `func_80039D68`, an empty method); linker junk follows it (`pad/main_80004658`, `pal` only) |

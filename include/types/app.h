@@ -17,6 +17,8 @@ class GolApp;
 class Unk_80000BF8;
 class Unk_80003278;
 class Unk_80000B78;
+class N64Camera;
+class Unk_80003140;
 class GolDrawState;
 class GolCommonDrawState;
 class Unk_80002918;
@@ -106,14 +108,15 @@ class Unk_80000BF8 {
     /* 0x00 */ // vtable
 
     virtual ~Unk_80000BF8() {}
-    virtual void vfunc1() = 0;
+    // slot 1: the platform's draw state; slots 2-14 create platform objects, 15-27 delete them
+    virtual Unk_800025D0* vfunc1() = 0;
     virtual void vfunc2() = 0;
     virtual void vfunc3() = 0;
     virtual void vfunc4() = 0;
     virtual void vfunc5() = 0;
-    virtual void vfunc6() = 0;
+    virtual Unk_80003140* vfunc6() = 0;
     virtual void vfunc7() = 0;
-    virtual void vfunc8() = 0;
+    virtual N64Camera* vfunc8() = 0;
     virtual void vfunc9() = 0;
     virtual void vfunc10() = 0;
     virtual void vfunc11() = 0;
@@ -124,9 +127,9 @@ class Unk_80000BF8 {
     virtual void vfunc16() = 0;
     virtual void vfunc17() = 0;
     virtual void vfunc18() = 0;
-    virtual void vfunc19() = 0;
+    virtual void vfunc19(Unk_80003140* obj) = 0;
     virtual void vfunc20() = 0;
-    virtual void vfunc21() = 0;
+    virtual void vfunc21(N64Camera* camera) = 0;
     virtual void vfunc22() = 0;
     virtual void vfunc23() = 0;
     virtual void vfunc24() = 0;
@@ -135,18 +138,21 @@ class Unk_80000BF8 {
     virtual void vfunc27() = 0;
 };
 
+// The N64 platform: its draw state and a factory for the platform's objects (camera, render
+// device, textures, transform hierarchies, ...), each made with the heap D_80074080.
 class Unk_80003278 : public Unk_80000BF8 {
   public:
-    /* 0x04 */ s32 unk4;
+    /* 0x0004 */ s32 unk4;
+    /* 0x0008 */ Unk_800025D0 drawState;
 
-    virtual void vfunc1() asm("func_80039420");
+    virtual Unk_800025D0* vfunc1() asm("func_80039420");
     virtual void vfunc2() asm("func_800393BC");
     virtual void vfunc3() asm("func_80039358");
     virtual void vfunc4() asm("func_800392F4");
     virtual void vfunc5() asm("func_80039290");
-    virtual void vfunc6() asm("func_8003922C");
+    virtual Unk_80003140* vfunc6() asm("func_8003922C");
     virtual void vfunc7() asm("func_800391C8");
-    virtual void vfunc8() asm("func_80039164");
+    virtual N64Camera* vfunc8() asm("func_80039164");
     virtual void vfunc9() asm("func_80039100");
     virtual void vfunc10() asm("func_8003909C");
     virtual void vfunc11() asm("func_80039038");
@@ -157,9 +163,9 @@ class Unk_80003278 : public Unk_80000BF8 {
     virtual void vfunc16() asm("func_80038EA0");
     virtual void vfunc17() asm("func_80038E70");
     virtual void vfunc18() asm("func_80038E40");
-    virtual void vfunc19() asm("func_80038E10");
+    virtual void vfunc19(Unk_80003140* obj) asm("func_80038E10");
     virtual void vfunc20() asm("func_80038DE0");
-    virtual void vfunc21() asm("func_80038DB0");
+    virtual void vfunc21(N64Camera* camera) asm("func_80038DB0");
     virtual void vfunc22() asm("func_80038D80");
     virtual void vfunc23() asm("func_80038D50");
     virtual void vfunc24() asm("func_80038D20");
@@ -167,11 +173,11 @@ class Unk_80003278 : public Unk_80000BF8 {
     virtual void vfunc26() asm("func_80038CCC");
     virtual void vfunc27() asm("func_80038C9C");
 };
+SIZE_ASSERT(Unk_80003278, 0xD048);
 
 class Unk_80000B78 : public GolApp {
   public:
     /* 0x00A0 */ Unk_80003278 inner;
-    /* 0x00A8 */ Unk_800025D0 subA8;
     /* 0x0D0E8 */ N64ControllerSystem subD0E8;
     /* 0x11898 */ HeapPool sub11898;
     /* 0x11AA8 */ s32 unk11AA8;

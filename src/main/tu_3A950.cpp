@@ -1,4 +1,5 @@
 #include "common.h"
+#include "types/camera/n64_camera.h"
 #include "types/render/unk_80003560.h"
 #include "types/render/draw_state.h"
 #include "src/main/tu_2A930.h"
@@ -121,7 +122,7 @@ void Unk_80003560::vfunc24() {
 // Starts a frame on its own surface with its own camera through the render context.
 void Unk_80003560::vfunc70(Unk_8003A0D4 arg) {  // differs: arg.flags is loaded before the surface and camera
     this->ctx->func_80036E64();
-    func_8002A9C8(this->unk8, this->ctx->frame);
+    ((N64Camera*)this->unk8)->func_8002A9C8(this->ctx->frame);
     FrustumData frustum = this->unk8->frustum;
     this->ctx->unk48 = frustum;
     this->ctx->func_80036D84(arg.flags, this->surface, this->unk8, &this->clearColor);
@@ -132,7 +133,7 @@ INCLUDE_ASM("src/main/tu_3A950", func_8003A0D4);
 
 void Unk_80003560::vfunc9(GolCameraBase* camera) {
     this->unk8 = camera;
-    func_8002AB80(camera, this);
+    ((N64Camera*)camera)->func_8002AB80(this);
 }
 
 void Unk_80003560::vfunc8(ColorRGBA* color) {
@@ -142,7 +143,7 @@ void Unk_80003560::vfunc8(ColorRGBA* color) {
 void Unk_80003560::vfunc7() {
     this->Unk_800BD560::vfunc7();
     if (this->unk8 != NULL) {
-        func_8002AB80(this->unk8, NULL);
+        ((N64Camera*)this->unk8)->func_8002AB80(NULL);
         this->unk8 = NULL;
     }
     this->ctx = NULL;

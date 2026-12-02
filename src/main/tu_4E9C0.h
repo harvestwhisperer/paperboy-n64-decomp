@@ -3,8 +3,12 @@
 
 #include "common.h"
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void func_8004DDC0(const char* name);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

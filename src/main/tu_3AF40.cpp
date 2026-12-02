@@ -4,6 +4,8 @@
 #include "src/main/tu_4BF70.h"
 #include "src/main/tu_7FE0.h"
 
+s32 D_800740A0 = -1;
+
 void Unk_800037A8::func_8003A340(s32 val) {
     D_800740A0 = val;
 }
@@ -55,6 +57,10 @@ s32 Unk_800037A8::func_8003A508() {
     return D_800740A0;
 }
 
-INCLUDE_ASM("src/main/tu_3AF40", func_8003A518);
+void Unk_800037A8::func_8003A518(u16 val) {
+    unk34 = val;
+}
 
-INCLUDE_ASM("src/main/tu_3AF40", func_8003A520);
+void Unk_800037A8::func_8003A520(u16 val) {
+    flags = val;
+}

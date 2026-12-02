@@ -1,3 +1,10 @@
 #include "common.h"
+#include "types/sfx.h"
 
-INCLUDE_ASM("src/main/tu_4E770", func_8004DB70);
+Unk_8004DB70::Unk_8004DB70() {
+    this->next = NULL;
+    this->variant = NULL;
+    this->flag = 0;
+    this->variantCount = 0;
+    this->name[0] = 0;
+}

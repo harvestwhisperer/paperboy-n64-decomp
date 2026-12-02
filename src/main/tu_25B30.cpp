@@ -431,7 +431,7 @@ void GolRenderDevice::vfunc41(GolModelEntity* arg1) {
     Vec3f sp38;
     Vec3f sp48;
 
-    arg1->vfunc6((Vec3f*)&this->unk48, &geom);
+    arg1->vfunc6(&this->unk48, &geom);
     if (geom.result != 0) {
         Unk_80025E7C_Item* item = arg1->vfunc23(geom.pad);
         if (item == NULL) {
@@ -468,7 +468,7 @@ void GolRenderDevice::vfunc42(GolModelEntity* arg1, Vec3f* arg2, Vec3f* arg3, Ve
     Vec3f sp38, sp48;
     f32 fv1, fv0;
 
-    arg1->vfunc6((Vec3f*)&this->unk48, &geom);
+    arg1->vfunc6(&this->unk48, &geom);
     if (geom.result != 0) {
         arg1->vfunc17(&geom.vec_a, &geom.vec_b);
         f32 dot = geom.vec_a.x * arg4->x + geom.vec_a.y * arg4->y + geom.vec_a.z * arg4->z;

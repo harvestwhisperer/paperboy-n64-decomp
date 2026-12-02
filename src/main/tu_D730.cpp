@@ -89,7 +89,7 @@ void Unk_80000B78::vfunc5() {
 
 void Unk_80000B78::vfunc4() {
     this->unk6C = &this->inner;
-    this->unk70 = (Unk_800025D0*)func_80039420(&this->inner);
+    this->unk70 = (Unk_800025D0*)this->inner.vfunc1();
 }
 
 void Unk_80000B78::vfunc7() {

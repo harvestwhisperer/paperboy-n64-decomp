@@ -1,5 +1,6 @@
 #include "common.h"
 #include "types/audio.h"
+#include "types/sfx.h"
 #include "types/gol_bin_parser.h"
 #include "src/main/tu_43DD0.h"
 #include "src/main/tu_4C630.h"
@@ -83,7 +84,7 @@ void func_8004DDC0(const char* name) {  // differs: one switch case constant in 
                 parser.expectToken(6);
                 id = func_8004C590(sets, effect);
                 if (id >= 0) {
-                    Unk_8004DB70* entry = func_8004DC54(table, group);
+                    Unk_8004DB70* entry = ((Unk_8004DDA0*)table)->func_8004DC54(group);
                     entry->effect = id;
                     entry->flag = flag;
                     entry->volume = (f32)(u8)volume / 100.0;

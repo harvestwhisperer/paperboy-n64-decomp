@@ -289,8 +289,8 @@ D_800025C4,rodata,,800025C4,800025C4,,src/main/tu_2A500,literal,auto,
 D_800025C8,rodata,,800025C8,800025C8,,src/main/tu_2A500,literal,auto,
 _vt.12Unk_800025D0,rodata,,800025D0,800025D0,,src/main/tu_2A500,,auto,
 D_800026E0,rodata,,800026E0,800026E0,,src/main/tu_2A500,static,auto,
-D_800027A0,rodata,,800027A0,800027A0,,src/main/tu_2A930,,auto,
-D_800027A4,rodata,,800027A4,800027A4,,src/main/tu_2A930,,auto,
+D_800027A0,rodata,,800027A0,800027A0,0x4,src/main/tu_2A930,literal,auto,1.0f
+D_800027A4,rodata,,800027A4,800027A4,,src/main/tu_2A930,,auto,N64Camera::vfunc2 literals (asm while it is NON_MATCHING)
 D_800027A8,rodata,,800027A8,800027A8,,src/main/tu_2A930,,auto,
 D_800027AC,rodata,,800027AC,800027AC,,src/main/tu_2A930,,auto,
 D_800027B0,rodata,,800027B0,800027B0,,src/main/tu_2A930,,auto,
@@ -298,15 +298,16 @@ D_800027B4,rodata,,800027B4,800027B4,,src/main/tu_2A930,,auto,
 D_800027B8,rodata,,800027B8,800027B8,,src/main/tu_2A930,,auto,
 D_800027BC,rodata,,800027BC,800027BC,,src/main/tu_2A930,,auto,
 D_800027C0,rodata,,800027C0,800027C0,,src/main/tu_2A930,,auto,
-D_800027C4,rodata,,800027C4,800027C4,,src/main/tu_2A930,,auto,
-D_800027C8,rodata,,800027C8,800027C8,,src/main/tu_2A930,,auto,
-D_800027CC,rodata,,800027CC,800027CC,,src/main/tu_2A930,,auto,
-D_800027D0,rodata,,800027D0,800027D0,,src/main/tu_2A930,,auto,
+D_800027C4,rodata,,800027C4,800027C4,0x4,src/main/tu_2A930,literal,auto,1.0f
+D_800027C8,rodata,,800027C8,800027C8,0x4,src/main/tu_2A930,literal,auto,0.25f
+D_800027CC,rodata,,800027CC,800027CC,0x4,src/main/tu_2A930,literal,auto,1.0f
+D_800027D0,rodata,,800027D0,800027D0,0x4,src/main/tu_2A930,literal,auto,65536.0f
 _vt.9N64Camera,rodata,,800027D8,800027D8,,src/main/tu_2A930,,tentative,
-D_80002838,rodata,,80002838,80002838,,src/main/tu_2A930,,auto,
-D_8000283C,rodata,,8000283C,8000283C,,src/main/tu_2A930,,auto,
-D_80002840,rodata,,80002840,80002840,,src/main/tu_2A930,,auto,
-D_80002844,rodata,,80002844,80002844,,src/main/tu_2A930,,auto,
+D_80002838,rodata,,80002838,80002838,0x4,src/main/tu_2A930,literal,auto,0.017453292f
+D_8000283C,rodata,,8000283C,8000283C,0x4,src/main/tu_2A930,literal,auto,1.0f
+D_80002840,rodata,,80002840,80002840,0x4,src/main/tu_2A930,literal,auto,0.5f
+D_80002844,rodata,,80002844,80002844,0x4,src/main/tu_2A930,literal,auto,65536.0f
+D_80002848,rodata,,80002848,80002848,,pad/main_80002848,,auto,linker padding after tu_2A930's .rodata
 _vt.12GolTransform,rodata,,80002850,80002850,,src/main/tu_2B9C0,,tentative,
 D_800028F0,rodata,,800028F0,800028F0,0x4,src/main/tu_2B9C0,literal,auto,2.0f
 D_800028F4,rodata,,800028F4,800028F4,0x4,src/main/tu_2B9C0,literal,auto,1.0f
@@ -387,20 +388,20 @@ _vt.16N64RenderContext,rodata,,80002DF0,80002DF0,,src/main/tu_318E0,,tentative,
 D_80003018,rodata,,80003018,80003020,,src/main/tu_318E0,,auto,
 D_pal_80003018,rodata,,,80003018,,,,auto,
 D_80003028,rodata,,80003028,80003030,,src/main/tu_318E0,,auto,
-D_80003130,rodata,,80003130,80003130,,src/main/tu_38440,,auto,
+D_80003130,rodata,,80003130,80003130,,src/main/tu_38440,,auto,"""""; Unk_80003140::vfunc4's assert string"
 D_80003134,rodata,,80003134,80003134,,src/main/tu_38440,,auto,
 D_80003138,rodata,,80003138,80003138,,src/main/tu_38440,,auto,
-D_80003140,rodata,,80003140,80003140,,src/main/tu_38440,,auto,
+D_80003140,rodata,,80003140,80003140,,src/main/tu_38440,,auto,vtable of Unk_80003140 (rename to _vt.12Unk_80003140)
 D_800031A8,rodata,,800031A8,800031A8,,src/main/tu_38440,,auto,
 D_800031AC,rodata,,800031AC,800031AC,,src/main/tu_38440,,auto,
 D_800031B0,rodata,,800031B0,800031B0,,src/main/tu_38BD0,literal,auto,
 D_800031B4,rodata,,800031B4,800031B4,,src/main/tu_38BD0,literal,auto,
 D_800031B8,rodata,,800031B8,800031B8,,src/main/tu_38BD0,literal,auto,
 D_800031BC,rodata,,800031BC,800031BC,,src/main/tu_38BD0,,auto,
-D_800031C0,rodata,,800031C0,800031C0,,src/main/tu_39890,,auto,
-D_80003270,rodata,,80003270,80003270,,src/main/tu_39890,,auto,
+D_800031C0,rodata,,800031C0,800031C0,,src/main/tu_39890,,auto,local copy of the vtable of a GolBillboard subclass (vfunc20 = func_80037FD0)
+D_80003270,rodata,,80003270,80003270,,src/main/tu_39890,,auto,""""""
 _vt.12Unk_80003278,rodata,,80003278,80003278,,src/main/tu_39890,,auto,
-D_80003360,rodata,,80003360,80003360,,src/main/tu_39890,,auto,
+D_80003360,rodata,,80003360,80003360,,src/main/tu_39890,,auto,local copy of Unk_80000BF8 vtable (rename to _vt.12Unk_80000BF8; static)
 D_80003450,rodata,,80003450,80003450,,src/main/tu_3A0B0,literal,auto,empty string
 D_80003454,rodata,,80003454,80003454,,src/main/tu_3A0B0,literal,auto,float 127
 D_80003458,rodata,,80003458,80003458,,src/main/tu_3A0B0,literal,auto,float 32
@@ -519,7 +520,7 @@ D_80004390,rodata,,80004390,80004390,,src/main/tu_40D10,literal,auto,
 D_80004394,rodata,,80004394,80004394,,src/main/tu_40D10,literal,auto,
 _vt.12GolBinParser,rodata,,80004398,80004398,,src/main/tu_40D10,,tentative,
 D_80004448,rodata,,80004448,80004448,,pad/main_80004448,,auto,linker padding after tu_40D10's .rodata
-D_80004450,rodata,,80004450,80004450,,src/main/tu_41770,,auto,
+D_80004450,rodata,,80004450,80004450,,src/main/tu_41770,literal,auto,""""""
 _vt.12Unk_80004458,rodata,,80004458,80004458,,src/main/tu_41770,,auto,
 D_80004490,rodata,,80004490,80004490,,src/main/tu_41CE0,static,auto,zero entry returned for an unknown code (static local of an inline helper)
 _vt.11InputDevice,rodata,,80004498,80004498,,src/main/tu_41CE0,,tentative,
@@ -530,8 +531,9 @@ D_800045DC,rodata,,800045DC,800045DC,,src/main/tu_41CE0,literal,auto,float liter
 _vt.12InputManager,rodata,,800045E0,800045E0,,src/main/tu_42940,,tentative,
 D_80004628,rodata,,80004628,80004628,,pad/main_80004628,,auto,linker padding after tu_42940's .rodata
 _vt.12Unk_80004630,rodata,,80004630,80004630,,src/main/tu_42D90,,auto,
-D_80004660,rodata,,80004660,80004660,,src/main/tu_43650,,auto,
-D_80004664,rodata,,80004664,80004664,,src/main/tu_43650,,auto,
+D_80004658,rodata,,,80004658,,pad/main_80004658,,auto,linker padding after tu_42D90's .rodata (pal: its vtable has no slot 5)
+D_80004660,rodata,,80004660,80004660,0x4,src/main/tu_43650,literal,auto,""""""
+D_80004664,rodata,,80004664,80004664,,src/main/tu_43650,literal,auto,"""\\"""
 _vt.12Unk_80004668,rodata,,80004668,80004668,,src/main/tu_43650,,auto,
 D_80004690,rodata,,80004690,80004690,,src/main/tu_43DD0,literal,auto,"string ""Not a error"", first of the error strings in D_80076390"
 D_800047F0,rodata,,800047F0,800047F0,,src/main/tu_43DD0,literal,auto,"string """""
@@ -624,8 +626,8 @@ D_80005490,rodata,,80005490,80005490,,src/main/tu_4CD90,literal,auto,string GAME
 D_800054A8,rodata,,800054A8,800054A8,,src/main/tu_4CD90,literal,auto,string GAMEDATA\AUDIO
 D_800054B8,rodata,,800054B8,800054B8,,src/main/tu_4CD90,literal,auto,string GAMEDATA
 D_800054C4,rodata,,800054C4,800054C4,,pad/main_800054C4,,auto,linker padding after tu_4CD90's .rodata
-D_800054D0,rodata,,800054D0,800054D0,,src/main/tu_4D370,,auto,
-D_800054DC,rodata,,800054DC,800054DC,,src/main/tu_4D370,,auto,
+D_800054D0,rodata,,800054D0,800054D0,,src/main/tu_4D370,,auto,"Vec3f {0,0,1}: default listener forward"
+D_800054DC,rodata,,800054DC,800054DC,,src/main/tu_4D370,,auto,"Vec3f {0,1,0}: default listener up"
 D_800054F0,rodata,,800054F0,800054F0,,src/main/tu_4E9C0,,auto,
 D_80005500,rodata,,80005500,80005500,,src/main/tu_4E9C0,,auto,
 D_80005504,rodata,,80005504,80005504,,src/main/tu_4E9C0,,auto,
@@ -1857,25 +1859,25 @@ func_80029CDC,func,,80029CDC,80029CDC,,src/main/tu_2A500,,auto,
 func_80029CEC,func,,80029CEC,80029CEC,,src/main/tu_2A500,,auto,
 func_80029D00,func,,80029D00,80029D00,,src/main/tu_2A500,,auto,
 func_80029D08,func,,80029D08,80029D08,,src/main/tu_2A500,,auto,
-func_80029D30,func,,80029D30,80029D30,,src/main/tu_2A930,,auto,
-func_80029E3C,func,,80029E3C,80029E3C,,src/main/tu_2A930,,auto,
-func_80029FD4,func,,80029FD4,80029FD4,,src/main/tu_2A930,,auto,
-func_8002A1CC,func,,8002A1CC,8002A1CC,,src/main/tu_2A930,,auto,
-func_8002A3F8,func,,8002A3F8,8002A3F8,,src/main/tu_2A930,,auto,
-func_8002A620,func,,8002A620,8002A620,,src/main/tu_2A930,,auto,
-func_8002A778,func,,8002A778,8002A778,,src/main/tu_2A930,,auto,
-func_8002A8C0,func,,8002A8C0,8002A8C0,,src/main/tu_2A930,,auto,
-func_8002A944,func,,8002A944,8002A944,,src/main/tu_2A930,,auto,
-func_8002A9C8,func,,8002A9C8,8002A9C8,,src/main/tu_2A930,,auto,
-func_8002A9F0,func,,8002A9F0,8002A9F0,,src/main/tu_2A930,,auto,
-func_8002AAF8,func,,8002AAF8,8002AAF8,,src/main/tu_2A930,,auto,
-func_8002AB80,func,,8002AB80,8002AB80,,src/main/tu_2A930,,auto,
+func_80029D30,func,,80029D30,80029D30,,src/main/tu_2A930,,auto,"N64Camera::vfunc11: rebuild stale view/projection, viewProj = view x proj"
+func_80029E3C,func,,80029E3C,80029E3C,,src/main/tu_2A930,,auto,N64Camera::vfunc1: view matrix from the transform's axes and position
+func_80029FD4,func,,80029FD4,80029FD4,,src/main/tu_2A930,,auto,N64Camera::vfunc2: projection (fov or near-plane window) and perspNorm
+func_8002A1CC,func,,8002A1CC,8002A1CC,,src/main/tu_2A930,,auto,N64Camera::vfunc9: world point -> screen (viewProj + viewport)
+func_8002A3F8,func,,8002A3F8,8002A3F8,,src/main/tu_2A930,,auto,viewProj scaled about a point -> Mtx
+func_8002A620,func,,8002A620,8002A620,,src/main/tu_2A930,,auto,N64Camera::vfunc5: set near-plane window (minimum size D_80072BA0/BA4)
+func_8002A778,func,,8002A778,8002A778,,src/main/tu_2A930,,auto,N64Camera::vfunc8: world point -> view space
+func_8002A8C0,func,,8002A8C0,8002A8C0,,src/main/tu_2A930,,auto,N64Camera::vfunc7: copy projection matrix
+func_8002A944,func,,8002A944,8002A944,,src/main/tu_2A930,,auto,N64Camera::vfunc6: copy view matrix
+func_8002A9C8,func,,8002A9C8,8002A9C8,,src/main/tu_2A930,,auto,N64Camera: calls vfunc11 (update)
+func_8002A9F0,func,,8002A9F0,8002A9F0,,src/main/tu_2A930,,auto,N64Camera::vfunc4: set viewport rectangle
+func_8002AAF8,func,,8002AAF8,8002AAF8,,src/main/tu_2A930,,auto,N64Camera: viewport rectangle -> Vp and aspect
+func_8002AB80,func,,8002AB80,8002AB80,,src/main/tu_2A930,,auto,N64Camera: bind to a GolRenderDevice
 _._9N64Camera,func,,8002AC00,8002AC00,,src/main/tu_2A930,,tentative,
 __9N64Camera,func,,8002AC60,8002AC60,,src/main/tu_2A930,,tentative,
-func_8002ACE8,func,,8002ACE8,8002ACE8,,src/main/tu_2A930,,auto,
-func_8002ACF0,func,,8002ACF0,8002ACF0,,src/main/tu_2A930,,auto,
-func_8002ACFC,func,,8002ACFC,8002ACFC,,src/main/tu_2A930,,auto,
-func_8002ADAC,func,,8002ADAC,8002ADAC,,src/main/tu_2A930,,auto,
+func_8002ACE8,func,,8002ACE8,8002ACE8,,src/main/tu_2A930,,auto,N64Camera: &vp
+func_8002ACF0,func,,8002ACF0,8002ACF0,,src/main/tu_2A930,,auto,N64Camera: perspNorm
+func_8002ACFC,func,,8002ACFC,8002ACFC,,src/main/tu_2A930,,auto,N64Camera: viewProj -> Mtx (guMtxF2L)
+func_8002ADAC,func,,8002ADAC,8002ADAC,,src/main/tu_2A930,,auto,N64Camera: set perspNorm
 func_8002ADC0,func,,8002ADC0,8002ADC0,,src/main/tu_2B9C0,,auto,
 func_8002AF2C,func,,8002AF2C,8002AF2C,,src/main/tu_2B9C0,,auto,
 func_8002AF90,func,,8002AF90,8002AF90,,src/main/tu_2B9C0,,auto,
@@ -2111,34 +2113,34 @@ func_8003777C,func,,8003777C,800377A4,,src/main/tu_318E0,,auto,
 func_800377CC,func,,800377CC,800377F4,,src/main/tu_318E0,,auto,
 func_800377F8,func,,800377F8,80037820,,src/main/tu_318E0,,auto,
 func_80037824,func,,80037824,8003784C,,src/main/tu_318E0,,auto,
-func_80037840,func,,80037840,80037870,,src/main/tu_38440,,auto,
-func_800379A0,func,,800379A0,800379D0,,src/main/tu_38440,,auto,
-func_80037C08,func,,80037C08,80037C38,,src/main/tu_38440,,auto,
-func_80037C14,func,,80037C14,80037C44,,src/main/tu_38440,,auto,
-func_80037C4C,func,,80037C4C,80037C7C,,src/main/tu_38440,,auto,
-func_80037C54,func,,80037C54,80037C84,,src/main/tu_38440,,auto,
-func_80037CCC,func,,80037CCC,80037CFC,,src/main/tu_38440,,auto,
-func_80037D54,func,,80037D54,80037D84,,src/main/tu_38440,,auto,
-func_80037E3C,func,,80037E3C,80037E6C,,src/main/tu_38440,,auto,
-func_80037E54,func,,80037E54,80037E84,,src/main/tu_38440,,auto,
-func_80037F04,func,,80037F04,80037F34,,src/main/tu_38440,,auto,
-func_80037F44,func,,80037F44,80037F74,,src/main/tu_38440,,auto,
-func_80037F8C,func,,80037F8C,80037FBC,,src/main/tu_38440,,auto,
-func_80037FC4,func,,80037FC4,80037FF4,,src/main/tu_38440,,auto,
+func_80037840,func,,80037840,80037870,,src/main/tu_38440,,auto,"Unk_80003140: world matrices from a root, then one Mtx per node"
+func_800379A0,func,,800379A0,800379D0,,src/main/tu_38440,,auto,Unk_80003140: like func_80037840 with translations scaled
+func_80037C08,func,,80037C08,80037C38,,src/main/tu_38440,,auto,set D_80072C70 (Unk_80003140 heap id)
+func_80037C14,func,,80037C14,80037C44,,src/main/tu_38440,,auto,Unk_80003140::vfunc8: index of a node
+func_80037C4C,func,,80037C4C,80037C7C,,src/main/tu_38440,,auto,Unk_80003140::vfunc12: empty
+func_80037C54,func,,80037C54,80037C84,,src/main/tu_38440,,auto,Unk_80003140::vfunc11: node world matrix as 4x3
+func_80037CCC,func,,80037CCC,80037CFC,,src/main/tu_38440,,auto,Unk_80003140::vfunc10: world matrices from a root matrix
+func_80037D54,func,,80037D54,80037D84,,src/main/tu_38440,,auto,"Unk_80003140::vfunc9: root from a 4x3 (or identity), then vfunc10"
+func_80037E3C,func,,80037E3C,80037E6C,,src/main/tu_38440,,auto,Unk_80003140::vfunc7: node by index
+func_80037E54,func,,80037E54,80037E84,,src/main/tu_38440,,auto,Unk_80003140::vfunc4: allocate unk10 GolTransform nodes
+func_80037F04,func,,80037F04,80037F34,,src/main/tu_38440,,auto,Unk_80003140::vfunc3: free the nodes
+func_80037F44,func,,80037F44,80037F74,,src/main/tu_38440,,auto,Unk_80003140 destructor (rename to _._12Unk_80003140)
+func_80037F8C,func,,80037F8C,80037FBC,,src/main/tu_38440,,auto,Unk_80003140 constructor (label kept; created by Unk_80003278::vfunc6)
+func_80037FC4,func,,80037FC4,80037FF4,,src/main/tu_38440,,auto,Unk_80003140: the node array
 func_80037FD0,func,,80037FD0,80038000,,src/main/tu_38BD0,,auto,
 func_8003816C,func,,8003816C,8003819C,,src/main/tu_38BD0,,auto,
 func_800383C0,func,,800383C0,800383F0,,src/main/tu_38BD0,,auto,
 func_80038C5C,func,,80038C5C,80038C8C,,src/main/tu_38BD0,,auto,
-func_80038C90,func,,80038C90,80038CC0,,src/main/tu_39890,,auto,
+func_80038C90,func,,80038C90,80038CC0,,src/main/tu_39890,,auto,set D_80074080 (Unk_80003278 factory heap id)
 func_80038C9C,func,,80038C9C,80038CCC,,src/main/tu_39890,,auto,
 func_80038CCC,func,,80038CCC,80038CFC,,src/main/tu_39890,,auto,
 func_80038CFC,func,,80038CFC,80038D2C,,src/main/tu_39890,,auto,
 func_80038D20,func,,80038D20,80038D50,,src/main/tu_39890,,auto,
 func_80038D50,func,,80038D50,80038D80,,src/main/tu_39890,,auto,
 func_80038D80,func,,80038D80,80038DB0,,src/main/tu_39890,,auto,
-func_80038DB0,func,,80038DB0,80038DE0,,src/main/tu_39890,,auto,
+func_80038DB0,func,,80038DB0,80038DE0,,src/main/tu_39890,,auto,Unk_80003278::vfunc21: delete an N64Camera
 func_80038DE0,func,,80038DE0,80038E10,,src/main/tu_39890,,auto,
-func_80038E10,func,,80038E10,80038E40,,src/main/tu_39890,,auto,
+func_80038E10,func,,80038E10,80038E40,,src/main/tu_39890,,auto,Unk_80003278::vfunc19: delete an Unk_80003140
 func_80038E40,func,,80038E40,80038E70,,src/main/tu_39890,,auto,
 func_80038E70,func,,80038E70,80038EA0,,src/main/tu_39890,,auto,
 func_80038EA0,func,,80038EA0,80038ED0,,src/main/tu_39890,,auto,
@@ -2149,16 +2151,16 @@ func_80038FC8,func,,80038FC8,80038FF8,,src/main/tu_39890,,auto,
 func_80039038,func,,80039038,80039068,,src/main/tu_39890,,auto,
 func_8003909C,func,,8003909C,800390CC,,src/main/tu_39890,,auto,
 func_80039100,func,,80039100,80039130,,src/main/tu_39890,,auto,
-func_80039164,func,,80039164,80039194,,src/main/tu_39890,,auto,
+func_80039164,func,,80039164,80039194,,src/main/tu_39890,,auto,Unk_80003278::vfunc8: new N64Camera
 func_800391C8,func,,800391C8,800391F8,,src/main/tu_39890,,auto,
-func_8003922C,func,,8003922C,8003925C,,src/main/tu_39890,,auto,
+func_8003922C,func,,8003922C,8003925C,,src/main/tu_39890,,auto,Unk_80003278::vfunc6: new Unk_80003140
 func_80039290,func,,80039290,800392C0,,src/main/tu_39890,,auto,
 func_800392F4,func,,800392F4,80039324,,src/main/tu_39890,,auto,
 func_80039358,func,,80039358,80039388,,src/main/tu_39890,,auto,
 func_800393BC,func,,800393BC,800393EC,,src/main/tu_39890,,auto,
-func_80039420,func,,80039420,80039450,,src/main/tu_39890,,auto,
+func_80039420,func,,80039420,80039450,,src/main/tu_39890,,auto,Unk_80003278::vfunc1: &drawState
 _._12Unk_80003278,func,,80039428,80039458,,src/main/tu_39890,,auto,
-func_8003947C,func,,8003947C,800394AC,,src/main/tu_39890,,auto,
+func_8003947C,func,,8003947C,800394AC,,src/main/tu_39890,,auto,Unk_80000BF8 inline destructor (local copy; rename to _._12Unk_80000BF8)
 func_800394B0,func,,800394B0,800394E0,,src/main/tu_3A0B0,,auto,
 func_800396F0,func,,800396F0,80039720,,src/main/tu_3A0B0,,auto,
 func_80039738,func,,80039738,80039768,,src/main/tu_3A0B0,,auto,
@@ -2224,8 +2226,8 @@ func_8003A354,func,,8003A354,8003A384,,src/main/tu_3AF40,,auto,
 func_8003A398,func,,8003A398,8003A3C8,,src/main/tu_3AF40,,auto,
 _._12Unk_800037A8,func,,8003A4B4,8003A4E4,,src/main/tu_3AF40,,auto,
 func_8003A508,func,,8003A508,8003A538,,src/main/tu_3AF40,,auto,
-func_8003A518,func,,8003A518,8003A548,,src/main/tu_3AF40,,auto,
-func_8003A520,func,,8003A520,8003A550,,src/main/tu_3AF40,,auto,
+func_8003A518,func,,8003A518,8003A548,,src/main/tu_3AF40,,auto,Unk_800037A8: set unk34
+func_8003A520,func,,8003A520,8003A550,,src/main/tu_3AF40,,auto,Unk_800037A8: set flags
 func_8003A530,func,,8003A530,8003A560,,src/main/tu_3B130,,auto,
 func_8003A7A4,func,,8003A7A4,8003A7D4,,src/main/tu_3B130,,auto,
 func_8003A7AC,func,,8003A7AC,8003A7DC,,src/main/tu_3B130,,auto,
@@ -2469,24 +2471,24 @@ close__12GolBinParser,func,,80040AB4,80040AE4,,src/main/tu_40D10,,tentative,
 resetStream__12GolBinParser,func,,80040AF0,80040B20,,src/main/tu_40D10,,tentative,
 __12GolBinParser,func,,80040B10,80040B40,,src/main/tu_40D10,,tentative,
 _._12GolBinParser,func,,80040B4C,80040B7C,,src/main/tu_40D10,,tentative,
-func_80040B70,func,,80040B70,80040BA0,,src/main/tu_41770,,auto,
-func_80040B80,func,,80040B80,80040BB0,,src/main/tu_41770,,auto,
-func_80040C20,func,,80040C20,80040C50,,src/main/tu_41770,,auto,
-func_80040CB0,func,,80040CB0,80040CE0,,src/main/tu_41770,,auto,
-func_80040D4C,func,,80040D4C,80040D7C,,src/main/tu_41770,,auto,
-func_80040DDC,func,,80040DDC,80040E0C,,src/main/tu_41770,,auto,
-func_80040E20,func,,80040E20,80040E50,,src/main/tu_41770,,auto,
-func_80040E90,func,,80040E90,80040EC0,,src/main/tu_41770,,auto,
-func_80040EE8,func,,80040EE8,80040F18,,src/main/tu_41770,,auto,
-func_80040F9C,func,,80040F9C,80040FCC,,src/main/tu_41770,,auto,
+func_80040B70,func,,80040B70,80040BA0,,src/main/tu_41770,,auto,"Unk_80004458: reset head, tail, count"
+func_80040B80,func,,80040B80,80040BB0,,src/main/tu_41770,,auto,"Unk_80004458::vfunc3: push, flags 1/1"
+func_80040C20,func,,80040C20,80040C50,,src/main/tu_41770,,auto,Unk_80004458::vfunc2: push
+func_80040CB0,func,,80040CB0,80040CE0,,src/main/tu_41770,,auto,"Unk_80004458::vfunc1: push, flag C"
+func_80040D4C,func,,80040D4C,80040D7C,,src/main/tu_41770,,auto,Unk_80004458: push (NULL when full)
+func_80040DDC,func,,80040DDC,80040E0C,,src/main/tu_41770,,auto,Unk_80004458: pop newest
+func_80040E20,func,,80040E20,80040E50,,src/main/tu_41770,,auto,Unk_80004458: pop oldest
+func_80040E90,func,,80040E90,80040EC0,,src/main/tu_41770,,auto,Unk_80004458::vfunc6: free the buffer
+func_80040EE8,func,,80040EE8,80040F18,,src/main/tu_41770,,auto,Unk_80004458::vfunc5: allocate capacity entries (heap D_80076170)
+func_80040F9C,func,,80040F9C,80040FCC,,src/main/tu_41770,,auto,Unk_80004458: init (constructor body)
 _._12Unk_80004458,func,,80040FCC,80040FFC,,src/main/tu_41770,,auto,
 __12Unk_80004458,func,,8004101C,8004104C,,src/main/tu_41770,,auto,
-func_80041050,func,,80041050,80041080,,src/main/tu_41770,,auto,
-func_80041068,func,,80041068,80041098,,src/main/tu_41770,,auto,
-func_80041074,func,,80041074,800410A4,,src/main/tu_41770,,auto,
-func_80041088,func,,80041088,800410B8,,src/main/tu_41770,,auto,
-func_80041094,func,,80041094,800410C4,,src/main/tu_41770,,auto,
-func_800410A0,func,,800410A0,800410D0,,src/main/tu_41770,,auto,
+func_80041050,func,,80041050,80041080,,src/main/tu_41770,,auto,Unk_80004458: previous index
+func_80041068,func,,80041068,80041098,,src/main/tu_41770,,auto,set D_80076170 (Unk_80004458 heap id)
+func_80041074,func,,80041074,800410A4,,src/main/tu_41770,,auto,Unk_80004458: full
+func_80041088,func,,80041088,800410B8,,src/main/tu_41770,,auto,Unk_80004458: empty
+func_80041094,func,,80041094,800410C4,,src/main/tu_41770,,auto,Unk_80004458: allocated flag
+func_800410A0,func,,800410A0,800410D0,,src/main/tu_41770,,auto,Unk_80004458: next index
 func_800410E0,func,,800410E0,80041110,,src/main/tu_41CE0,,auto,
 func_80041270,func,,80041270,800412A0,,src/main/tu_41CE0,,auto,
 pakCheck__11InputDevice,func,,80041478,800414A8,,src/main/tu_41CE0,,tentative,
@@ -2559,38 +2561,38 @@ func_8004215C,func,,8004215C,8004218C,,src/main/tu_42940,,auto,
 func_80042168,func,,80042168,80042198,,src/main/tu_42940,,auto,
 func_80042174,func,,80042174,800421A4,,src/main/tu_42940,,auto,
 func_80042180,func,,80042180,800421B0,,src/main/tu_42940,,auto,
-func_80042190,func,,80042190,800421C0,,src/main/tu_42D90,,auto,
-func_800422A4,func,,800422A4,800422D4,,src/main/tu_42D90,,auto,
-func_80042444,func,,80042444,80042474,,src/main/tu_42D90,,auto,
-func_800425A8,func,,800425A8,800425D8,,src/main/tu_42D90,,auto,
-func_8004267C,func,,8004267C,800426AC,,src/main/tu_42D90,,auto,
-func_8004278C,func,,8004278C,800427BC,,src/main/tu_42D90,,auto,
-func_800427E4,func,,800427E4,80042814,,src/main/tu_42D90,,auto,
-func_80042804,func,,80042804,80042834,,src/main/tu_42D90,,auto,
-func_80042910,func,,80042910,80042940,,src/main/tu_42D90,,auto,
-func_8004295C,func,,8004295C,8004298C,,src/main/tu_42D90,,auto,
-func_80042984,func,,80042984,800429B4,,src/main/tu_42D90,,auto,
+func_80042190,func,,80042190,800421C0,,src/main/tu_42D90,,auto,Unk_80004630: direction of the held buttons
+func_800422A4,func,,800422A4,800422D4,,src/main/tu_42D90,,auto,Unk_80004630::vfunc1: button press -> direction change
+func_80042444,func,,80042444,80042474,,src/main/tu_42D90,,auto,Unk_80004630::vfunc3: button repeat -> direction repeat
+func_800425A8,func,,800425A8,800425D8,,src/main/tu_42D90,,auto,Unk_80004630::vfunc2: button release -> direction change
+func_8004267C,func,,8004267C,800426AC,,src/main/tu_42D90,,auto,Unk_80004630: direction a code makes
+func_8004278C,func,,8004278C,800427BC,,src/main/tu_42D90,,auto,InputDevice key repeat for an Unk_80004630 listener
+func_800427E4,func,,800427E4,80042814,,src/main/tu_42D90,,auto,Unk_80004630: index mod 4
+func_80042804,func,,80042804,80042834,,src/main/tu_42D90,,auto,InputDevice tick for an Unk_80004630 listener (50-unit settle)
+func_80042910,func,,80042910,80042940,,src/main/tu_42D90,,auto,Unk_80004630: shut down
+func_8004295C,func,,8004295C,8004298C,,src/main/tu_42D90,,auto,Unk_80004630: set id and the four button codes
+func_80042984,func,,80042984,800429B4,,src/main/tu_42D90,,auto,Unk_80004630: init (constructor body)
 _._12Unk_80004630,func,,800429B4,800429E4,,src/main/tu_42D90,,auto,
 __12Unk_80004630,func,,80042A04,80042A34,,src/main/tu_42D90,,auto,
-func_80042A38,func,,80042A38,80042A68,,src/main/tu_42D90,,auto,
-func_80042A44,func,,80042A44,80042A74,,src/main/tu_42D90,,auto,
-func_80042A50,func,,80042A50,80042A80,,src/main/tu_43650,,auto,
-func_80042BB8,func,,80042BB8,80042BE8,,src/main/tu_43650,,auto,
-func_80042C90,func,,80042C90,80042CC0,,src/main/tu_43650,,auto,
-func_80042CAC,func,,80042CAC,80042CDC,,src/main/tu_43650,,auto,
-func_80042D68,func,,80042D68,80042D98,,src/main/tu_43650,,auto,
-func_80042E3C,func,,80042E3C,80042E6C,,src/main/tu_43650,,auto,
-func_80042E9C,func,,80042E9C,80042ECC,,src/main/tu_43650,,auto,
-func_80042F30,func,,80042F30,80042F60,,src/main/tu_43650,,auto,
-func_80042FCC,func,,80042FCC,80042FFC,,src/main/tu_43650,,auto,
-func_800430C8,func,,800430C8,800430F8,,src/main/tu_43650,,auto,
+func_80042A38,func,,80042A38,80042A68,,src/main/tu_42D90,,auto,Unk_80004630: direction
+func_80042A44,func,,80042A44,80042A74,,src/main/tu_42D90,,auto,Unk_80004630: active
+func_80042A50,func,,80042A50,80042A80,,src/main/tu_43650,,auto,Unk_80004668: intern a string (find or add)
+func_80042BB8,func,,80042BB8,80042BE8,,src/main/tu_43650,,auto,Unk_80004668: bucket statistics (walks the wrong list)
+func_80042C90,func,,80042C90,80042CC0,,src/main/tu_43650,,auto,"Unk_80004668: an entry's string, ""\\"" for none"
+func_80042CAC,func,,80042CAC,80042CDC,,src/main/tu_43650,,auto,Unk_80004668::vfunc2: add a string to a bucket
+func_80042D68,func,,80042D68,80042D98,,src/main/tu_43650,,auto,Unk_80004668: find a string
+func_80042E3C,func,,80042E3C,80042E6C,,src/main/tu_43650,,auto,Unk_80004668: bucket index (ELF hash)
+func_80042E9C,func,,80042E9C,80042ECC,,src/main/tu_43650,,auto,Unk_80004668::vfunc1: free all entries
+func_80042F30,func,,80042F30,80042F60,,src/main/tu_43650,,auto,Unk_80004668::vfunc4: free the table
+func_80042FCC,func,,80042FCC,80042FFC,,src/main/tu_43650,,auto,Unk_80004668::vfunc3: allocate buckets and pool (heap D_80076380)
+func_800430C8,func,,800430C8,800430F8,,src/main/tu_43650,,auto,Unk_80004668: init (constructor body)
 _._12Unk_80004668,func,,800430F0,80043120,,src/main/tu_43650,,auto,
 __12Unk_80004668,func,,80043140,80043170,,src/main/tu_43650,,auto,
-func_80043174,func,,80043174,800431A4,,src/main/tu_43650,,auto,
-func_80043180,func,,80043180,800431B0,,src/main/tu_43650,,auto,
-func_80043188,func,,80043188,800431B8,,src/main/tu_43650,,auto,
-func_800431B0,func,,800431B0,800431E0,,src/main/tu_43650,,auto,
-func_800431BC,func,,800431BC,800431EC,,src/main/tu_43650,,auto,
+func_80043174,func,,80043174,800431A4,,src/main/tu_43650,,auto,set D_80076380 (Unk_80004668 heap id)
+func_80043180,func,,80043180,800431B0,,src/main/tu_43650,,auto,Unk_80004668: set unk14
+func_80043188,func,,80043188,800431B8,,src/main/tu_43650,,auto,Unk_80004668: unk14 = intern(str)
+func_800431B0,func,,800431B0,800431E0,,src/main/tu_43650,,auto,Unk_80004668: unk14
+func_800431BC,func,,800431BC,800431EC,,src/main/tu_43650,,auto,Unk_80004668: allocated
 findFile__9GolStreamPCc,func,,800431D0,80043200,,src/main/tu_43DD0,,tentative,
 open__9GolStreamPCcll,func,,80043340,80043370,,src/main/tu_43DD0,,tentative,
 close__9GolStream,func,,8004360C,8004363C,,src/main/tu_43DD0,,tentative,
@@ -2934,59 +2936,59 @@ func_8004C67C,func,,8004C67C,8004C6BC,,src/main/tu_4D0D0,,auto,
 func_8004C714,func,,8004C714,8004C754,,src/main/tu_4D0D0,,auto,
 func_8004C720,func,,8004C720,8004C760,,src/main/tu_4D0D0,,auto,
 func_8004C74C,func,,8004C74C,8004C78C,,src/main/tu_4D0D0,,auto,
-func_8004C770,func,,8004C770,8004C7B0,,src/main/tu_4D370,,auto,
-func_8004C8B8,func,,8004C8B8,8004C8F8,,src/main/tu_4D370,,auto,
-func_8004CAA4,func,,8004CAA4,8004CAE4,,src/main/tu_4D370,,auto,
-func_8004CC2C,func,,8004CC2C,8004CC6C,,src/main/tu_4D370,,auto,
-func_8004CC90,func,,8004CC90,8004CCD0,,src/main/tu_4D370,,auto,
-func_8004CCF4,func,,8004CCF4,8004CD34,,src/main/tu_4D370,,auto,
-func_8004CDC0,func,,8004CDC0,8004CE00,,src/main/tu_4D370,,auto,
-func_8004CE60,func,,8004CE60,8004CEA0,,src/main/tu_4D370,,auto,
-func_8004CED4,func,,8004CED4,8004CF14,,src/main/tu_4D370,,auto,
-func_8004CEF4,func,,8004CEF4,8004CF34,,src/main/tu_4D370,,auto,
-func_8004CF78,func,,8004CF78,8004CFB8,,src/main/tu_4D370,,auto,
-func_8004CFE8,func,,8004CFE8,8004D028,,src/main/tu_4D370,,auto,
-func_8004D054,func,,8004D054,8004D094,,src/main/tu_4D370,,auto,
-func_8004D0B8,func,,8004D0B8,8004D0F8,,src/main/tu_4D370,,auto,
-func_8004D11C,func,,8004D11C,8004D15C,,src/main/tu_4D370,,auto,
-func_8004D1C0,func,,8004D1C0,8004D200,,src/main/tu_4D370,,auto,
-func_8004D22C,func,,8004D22C,8004D26C,,src/main/tu_4D370,,auto,
-func_8004D24C,func,,8004D24C,8004D28C,,src/main/tu_4D370,,auto,
-func_8004D324,func,,8004D324,8004D364,,src/main/tu_4D370,,auto,
-func_8004D350,func,,8004D350,8004D390,,src/main/tu_4D370,,auto,
-func_8004D380,func,,8004D380,8004D3C0,,src/main/tu_4DF80,,auto,
-func_8004D3EC,func,,8004D3EC,8004D42C,,src/main/tu_4DF80,,auto,
-func_8004D44C,func,,8004D44C,8004D48C,,src/main/tu_4DF80,,auto,
-func_8004D478,func,,8004D478,8004D4B8,,src/main/tu_4DF80,,auto,
-func_8004D4A4,func,,8004D4A4,8004D4E4,,src/main/tu_4DF80,,auto,
-func_8004D4C8,func,,8004D4C8,8004D508,,src/main/tu_4DF80,,auto,
-func_8004D524,func,,8004D524,8004D564,,src/main/tu_4DF80,,auto,
-func_8004D560,func,,8004D560,8004D5A0,,src/main/tu_4DF80,,auto,
-func_8004D5B8,func,,8004D5B8,8004D5F8,,src/main/tu_4DF80,,auto,
-func_8004D5DC,func,,8004D5DC,8004D61C,,src/main/tu_4DF80,,auto,
-func_8004D5F0,func,,8004D5F0,8004D630,,src/main/tu_4DF80,,auto,
-func_8004D614,func,,8004D614,8004D654,,src/main/tu_4DF80,,auto,
-func_8004D6B8,func,,8004D6B8,8004D6F8,,src/main/tu_4DF80,,auto,
-func_8004D704,func,,8004D704,8004D744,,src/main/tu_4DF80,,auto,
-func_8004D758,func,,8004D758,8004D798,,src/main/tu_4DF80,,auto,
-func_8004D77C,func,,8004D77C,8004D7BC,,src/main/tu_4DF80,,auto,
-func_8004D7A0,func,,8004D7A0,8004D7E0,,src/main/tu_4DF80,,auto,
-func_8004D7C0,func,,8004D7C0,8004D800,,src/main/tu_4E3C0,,auto,
-func_8004D908,func,,8004D908,8004D948,,src/main/tu_4E3C0,,auto,
-func_8004D9EC,func,,8004D9EC,8004DA2C,,src/main/tu_4E3C0,,auto,
-func_8004DA68,func,,8004DA68,8004DAA8,,src/main/tu_4E3C0,,auto,
-func_8004DB0C,func,,8004DB0C,8004DB4C,,src/main/tu_4E3C0,,auto,
-func_8004DB18,func,,8004DB18,8004DB58,,src/main/tu_4E3C0,,auto,
-func_8004DB44,func,,8004DB44,8004DB84,,src/main/tu_4E3C0,,auto,
-func_8004DB70,func,,8004DB70,8004DBB0,,src/main/tu_4E770,,auto,
-func_8004DB90,func,,8004DB90,8004DBD0,,src/main/tu_4E790,,auto,
-func_8004DBAC,func,,8004DBAC,8004DBEC,,src/main/tu_4E790,,auto,
-func_8004DC00,func,,8004DC00,8004DC40,,src/main/tu_4E790,,auto,
-func_8004DC54,func,,8004DC54,8004DC94,,src/main/tu_4E790,,auto,
-func_8004DCF4,func,,8004DCF4,8004DD34,,src/main/tu_4E790,,auto,
-func_8004DD68,func,,8004DD68,8004DDA8,,src/main/tu_4E790,,auto,
-func_8004DD74,func,,8004DD74,8004DDB4,,src/main/tu_4E790,,auto,
-func_8004DDA0,func,,8004DDA0,8004DDE0,,src/main/tu_4E790,,auto,
+func_8004C770,func,,8004C770,8004C7B0,,src/main/tu_4D370,,auto,"Unk_8004D350: shut down (voices, banks, registry)"
+func_8004C8B8,func,,8004C8B8,8004C8F8,,src/main/tu_4D370,,auto,Unk_8004D350: start a sound on a free/finished/oldest voice
+func_8004CAA4,func,,8004CAA4,8004CAE4,,src/main/tu_4D370,,auto,Unk_8004D350: audio listener follows D_80128FD8
+func_8004CC2C,func,,8004CC2C,8004CC6C,,src/main/tu_4D370,,auto,Unk_8004D350: func_8004BCE0 on every voice
+func_8004CC90,func,,8004CC90,8004CCD0,,src/main/tu_4D370,,auto,Unk_8004D350: func_8004BD90 on every voice
+func_8004CCF4,func,,8004CCF4,8004CD34,,src/main/tu_4D370,,auto,Unk_8004D350: set volume of a group's sound
+func_8004CDC0,func,,8004CDC0,8004CE00,,src/main/tu_4D370,,auto,Unk_8004D350: is a group's sound playing
+func_8004CE60,func,,8004CE60,8004CEA0,,src/main/tu_4D370,,auto,Unk_8004D350: stop all voices
+func_8004CED4,func,,8004CED4,8004CF14,,src/main/tu_4D370,,auto,Unk_8004D350: registry func_8004DB90
+func_8004CEF4,func,,8004CEF4,8004CF34,,src/main/tu_4D370,,auto,Unk_8004D350: set master volume (u8)
+func_8004CF78,func,,8004CF78,8004CFB8,,src/main/tu_4D370,,auto,"Unk_8004D350: per frame: listener, then each voice"
+func_8004CFE8,func,,8004CFE8,8004D028,,src/main/tu_4D370,,auto,"Unk_8004D350: per frame, each voice"
+func_8004D054,func,,8004D054,8004D094,,src/main/tu_4D370,,auto,Unk_8004D350: stop a group's first playing voice
+func_8004D0B8,func,,8004D0B8,8004D0F8,,src/main/tu_4D370,,auto,Unk_8004D350: stop a group's first voice
+func_8004D11C,func,,8004D11C,8004D15C,,src/main/tu_4D370,,auto,Unk_8004D350: stop a group's sound
+func_8004D1C0,func,,8004D1C0,8004D200,,src/main/tu_4D370,,auto,Unk_8004D350: take the audio driver's listener
+func_8004D22C,func,,8004D22C,8004D26C,,src/main/tu_4D370,,auto,Unk_8004D350: func_8004C618 on unkC
+func_8004D24C,func,,8004D24C,8004D28C,,src/main/tu_4D370,,auto,"Unk_8004D350: create registry, bank list, 8 voices"
+func_8004D324,func,,8004D324,8004D364,,src/main/tu_4D370,,auto,Unk_8004D350 destructor (rename to _._12Unk_8004D350)
+func_8004D350,func,,8004D350,8004D390,,src/main/tu_4D370,,auto,Unk_8004D350 (sound player) constructor (label kept)
+func_8004D380,func,,8004D380,8004D3C0,,src/main/tu_4DF80,,auto,Unk_8004D5DC: play a bank sound (player func_8004CCF4)
+func_8004D3EC,func,,8004D3EC,8004D42C,,src/main/tu_4DF80,,auto,Unk_8004D5DC: player func_8004CDC0 for a bank sound
+func_8004D44C,func,,8004D44C,8004D48C,,src/main/tu_4DF80,,auto,Unk_8004D5DC: player func_8004D054 for its group
+func_8004D478,func,,8004D478,8004D4B8,,src/main/tu_4DF80,,auto,Unk_8004D5DC: player func_8004D0B8 for its group
+func_8004D4A4,func,,8004D4A4,8004D4E4,,src/main/tu_4DF80,,auto,Unk_8004D5DC: bank has the sound id
+func_8004D4C8,func,,8004D4C8,8004D508,,src/main/tu_4DF80,,auto,Unk_8004D5DC: player func_8004C8B8 for a bank sound
+func_8004D524,func,,8004D524,8004D564,,src/main/tu_4DF80,,auto,Unk_8004D5DC: close
+func_8004D560,func,,8004D560,8004D5A0,,src/main/tu_4DF80,,auto,Unk_8004D5DC: open a bank by name
+func_8004D5B8,func,,8004D5B8,8004D5F8,,src/main/tu_4DF80,,auto,Unk_8004D5DC destructor (rename to _._12Unk_8004D5DC)
+func_8004D5DC,func,,8004D5DC,8004D61C,,src/main/tu_4DF80,,auto,Unk_8004D5DC constructor (label kept)
+func_8004D5F0,func,,8004D5F0,8004D630,,src/main/tu_4DF80,,auto,Unk_8004D7A0: set sound id and sound
+func_8004D614,func,,8004D614,8004D654,,src/main/tu_4DF80,,auto,"Unk_8004D7A0: sound for an id (variants in turn, D_80076D60)"
+func_8004D6B8,func,,8004D6B8,8004D6F8,,src/main/tu_4DF80,,auto,Unk_8004D7A0: allocate count ids/sounds
+func_8004D704,func,,8004D704,8004D744,,src/main/tu_4DF80,,auto,Unk_8004D7A0: free
+func_8004D758,func,,8004D758,8004D798,,src/main/tu_4DF80,,auto,Unk_8004D7A0: set loaded and name
+func_8004D77C,func,,8004D77C,8004D7BC,,src/main/tu_4DF80,,auto,Unk_8004D7A0 destructor (rename to _._12Unk_8004D7A0)
+func_8004D7A0,func,,8004D7A0,8004D7E0,,src/main/tu_4DF80,,auto,Unk_8004D7A0 (sound bank) constructor (label kept)
+func_8004D7C0,func,,8004D7C0,8004D800,,src/main/tu_4E3C0,,auto,"Unk_8004DB44: bank by name, loading the .SRB if missing"
+func_8004D908,func,,8004D908,8004D948,,src/main/tu_4E3C0,,auto,Unk_8004DB44: load a bank
+func_8004D9EC,func,,8004D9EC,8004DA2C,,src/main/tu_4E3C0,,auto,Unk_8004DB44: grow the bank array by 20
+func_8004DA68,func,,8004DA68,8004DAA8,,src/main/tu_4E3C0,,auto,Unk_8004DB44: free all banks
+func_8004DB0C,func,,8004DB0C,8004DB4C,,src/main/tu_4E3C0,,auto,Unk_8004DB44: activate
+func_8004DB18,func,,8004DB18,8004DB58,,src/main/tu_4E3C0,,auto,Unk_8004DB44 destructor (rename to _._12Unk_8004DB44)
+func_8004DB44,func,,8004DB44,8004DB84,,src/main/tu_4E3C0,,auto,Unk_8004DB44 (bank list) constructor (label kept)
+func_8004DB70,func,,8004DB70,8004DBB0,,src/main/tu_4E770,,auto,Unk_8004DB70 (named sound) constructor (label kept)
+func_8004DB90,func,,8004DB90,8004DBD0,,src/main/tu_4E790,,auto,Unk_8004DDA0: calls func_8004DDC0
+func_8004DBAC,func,,8004DBAC,8004DBEC,,src/main/tu_4E790,,auto,Unk_8004DDA0: sound by name (unused first argument)
+func_8004DC00,func,,8004DC00,8004DC40,,src/main/tu_4E790,,auto,Unk_8004DDA0: sound by name
+func_8004DC54,func,,8004DC54,8004DC94,,src/main/tu_4E790,,auto,Unk_8004DDA0: add a sound (variant of a same-named one)
+func_8004DCF4,func,,8004DCF4,8004DD34,,src/main/tu_4E790,,auto,Unk_8004DDA0: free all sounds
+func_8004DD68,func,,8004DD68,8004DDA8,,src/main/tu_4E790,,auto,Unk_8004DDA0: activate
+func_8004DD74,func,,8004DD74,8004DDB4,,src/main/tu_4E790,,auto,Unk_8004DDA0 destructor (rename to _._12Unk_8004DDA0)
+func_8004DDA0,func,,8004DDA0,8004DDE0,,src/main/tu_4E790,,auto,Unk_8004DDA0 (sound registry) constructor (label kept)
 func_8004DDC0,func,,8004DDC0,8004DE00,,src/main/tu_4E9C0,,auto,
 func_8004E0E0,func,,8004E0E0,8004E120,,src/main/tu_4ECE0,,auto,
 func_8004E250,func,,8004E250,8004E290,,src/main/tu_4EE50,,auto,
@@ -3450,8 +3452,8 @@ D_80070B80,data,,80070B80,80070C30,,src/main/tu_29290,global,auto,load texture i
 D_80070B84,data,,80070B84,80070C34,,pad/main_80070B84,,auto,linker padding after tu_29290's .data
 D_80070B90,data,,80070B90,80070C40,,src/main/tu_29ED0,global,auto,
 D_80070B94,data,,80070B94,80070C44,,pad/main_80070B94,,auto,0x200C zero bytes after tu_29ED0's .data: its padding and an unreferenced 0x2000-byte block (owner unknown)
-D_80072BA0,data,,80072BA0,80072C50,,src/main/tu_2A930,,auto,
-D_80072BA4,data,,80072BA4,80072C54,,src/main/tu_2A930,,auto,
+D_80072BA0,data,,80072BA0,80072C50,,src/main/tu_2A930,,auto,f32 0.015625: N64Camera::vfunc5 minimum window width
+D_80072BA4,data,,80072BA4,80072C54,,src/main/tu_2A930,,auto,f32 0.02083: N64Camera::vfunc5 minimum window height
 D_80072BB0,data,,80072BB0,80072C60,,src/main/tu_2C6A0,,auto,
 D_80072BB4,data,,80072BB4,80072C64,,pad/main_80072BB4,,auto,linker padding after tu_2C6A0's .data
 D_80072BC0,data,,80072BC0,80072C70,,src/main/tu_2C9A0,,auto,
@@ -3468,7 +3470,7 @@ D_80072C24,data,,80072C24,80072CD4,,src/main/tu_318E0,,auto,
 D_80072C28,data,,80072C28,80072CD8,,src/main/tu_318E0,,auto,
 D_80072C2C,data,,80072C2C,80072CDC,,src/main/tu_318E0,,auto,
 D_80072C30,data,,80072C30,80072CE0,,src/main/tu_318E0,,auto,
-D_80072C70,data,,80072C70,80072D20,,src/main/tu_38440,,auto,
+D_80072C70,data,,80072C70,80072D20,,src/main/tu_38440,global,auto,s32 heap id for Unk_80003140 nodes
 D_80072C80,data,,80072C80,80072D30,,src/main/tu_38BD0,,auto,
 D_80072E80,data,,80072E80,80072F30,,src/main/tu_38BD0,,auto,
 D_80073280,data,,80073280,80073330,,src/main/tu_38BD0,,auto,
@@ -3476,7 +3478,8 @@ D_80073880,data,,80073880,80073930,,src/main/tu_38BD0,,auto,
 D_80074080,data,,80074080,80074130,,src/main/tu_39890,,auto,
 D_80074090,data,,80074090,80074140,,src/main/tu_3A620,global,auto,heap id for Unk_800034F8's textures (-1)
 D_80074094,data,,80074094,80074144,,pad/main_80074094,,auto,linker padding after tu_3A620's .data
-D_800740A0,data,,800740A0,80074150,,src/main/tu_3AF40,,auto,
+D_800740A0,data,,800740A0,80074150,,src/main/tu_3AF40,global,auto,s32 heap id for Unk_800037A8 buffers
+D_800740A4,data,,800740A4,80074154,,pad/main_800740A4,,auto,linker padding after tu_3AF40's .data
 D_800740B0,data,,800740B0,80074160,,src/main/tu_3B130,,auto,
 D_800740B4,data,,800740B4,80074164,,pad/main_800740B4,,auto,linker padding after tu_3B130's .data
 D_800740C0,data,,800740C0,80074170,,src/main/tu_3BEB0,,auto,
@@ -3495,9 +3498,9 @@ D_80076150,data,,80076150,80076200,,src/main/tu_40CC0,global,auto,"""file %s\non
 D_80076154,data,,80076154,80076204,,pad/main_80076154,,auto,linker padding after tu_40CC0's .data
 D_80076160,data,,80076160,80076210,,src/main/tu_40D10,global,auto,parseError's message prefix format
 D_80076164,data,,80076164,80076214,,pad/main_80076164,,auto,linker padding after tu_40D10's .data
-D_80076170,data,,80076170,80076220,,src/main/tu_41770,,auto,
+D_80076170,data,,80076170,80076220,,src/main/tu_41770,global,auto,s32 heap id for Unk_80004458 buffers
 D_80076180,data,,80076180,80076230,,src/main/tu_41CE0,,auto,
-D_80076380,data,,80076380,80076430,,src/main/tu_43650,,auto,
+D_80076380,data,,80076380,80076430,,src/main/tu_43650,global,auto,s32 heap id for Unk_80004668 (reset to -1 on free)
 D_80076390,data,,80076390,80076440,,src/main/tu_43DD0,global,auto,error message table (GolStream::errorMessage)
 D_800763F8,data,,800763F8,800764A8,,src/main/tu_43DD0,global,auto,archive array (GolStream::setArchives)
 D_800763FC,data,,800763FC,800764AC,,src/main/tu_43DD0,global,auto,archive count
@@ -3545,10 +3548,10 @@ D_80076C34,data,,80076C34,80076CE4,,src/main/tu_4C060,,auto,
 D_80076D20,data,,80076D20,80076DD0,,src/main/tu_4C370,,auto,
 D_80076D30,data,,80076D30,80076DE0,,src/main/tu_4C630,,auto,
 D_80076D40,data,,80076D40,80076DF0,,src/main/tu_4C630,,auto,
-D_80076D50,data,,80076D50,80076E00,,src/main/tu_4DF80,,auto,
-D_80076D60,data,,80076D60,80076E10,,src/main/tu_4DF80,,auto,
-D_80076D70,data,,80076D70,80076E20,,src/main/tu_4DF80,,auto,
-D_80076D80,data,,80076D80,80076E30,,src/main/tu_4E790,,auto,
+D_80076D50,data,,80076D50,80076E00,,src/main/tu_4D370,global,auto,Unk_8004D350* the sound player (set by its constructor)
+D_80076D60,data,,80076D60,80076E10,,src/main/tu_4DF80,global,auto,u32 counter picking sound variants
+D_80076D70,data,,80076D70,80076E20,,src/main/tu_4E3C0,global,auto,Unk_8004DB44* the bank list (set by its constructor)
+D_80076D80,data,,80076D80,80076E30,,src/main/tu_4E790,global,auto,Unk_8004DDA0* the sound registry (set by its constructor)
 gspF3DEX2_NoN_fifoDataStart,data,,80076D90,80076E40,0x420,rsp/gspF3DEX2_NoN_fifo,global,lib,F3DEX2.NoN fifo 2.08 data
 gspF3DEX2_NoN_fifoDataEnd,const,,800771B0,80077260,,rsp/gspF3DEX2_NoN_fifo,global,lib,end of F3DEX2.NoN fifo data (= n_aspMainDataStart); N64RenderContext::vfunc60
 n_aspMainDataStart,data,,800771B0,80077260,0x2B0,rsp/n_aspMain,global,lib,n_audio microcode data

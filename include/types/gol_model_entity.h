@@ -29,7 +29,7 @@ struct GolModelEntity : public GolOrientedEntity {
 
     void vfunc1() asm("func_800243A4");
     void vfunc4(s32 dt) asm("func_800241D4");
-    void vfunc6(Vec3f* point, GolWorldEntity_FrustumResult* result) asm("func_80024418");
+    void vfunc6(FrustumData* frustum, GolWorldEntity_FrustumResult* result) asm("func_80024418");
     void vfunc8(GolRenderDevice* dev) asm("func_80024090");
     s32 vfunc9() asm("func_80023E30");
     void vfunc10(void* arg) asm("func_80024028");

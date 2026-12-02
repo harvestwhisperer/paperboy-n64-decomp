@@ -154,19 +154,7 @@ class Unk_8004C4B0 {
 };
 SIZE_ASSERT(Unk_8004C4B0, 0x14);
 
-// A named sound of the `.SPB` table (tu_4E9C0): an effect of a sound set with its volume;
-// sounds with one name are chained (constructor func_8004DB70, table functions in tu_4E790).
-class Unk_8004DB70 {
-  public:
-    /* 0x00 */ Unk_8004DB70* next;    // next name in the table
-    /* 0x04 */ Unk_8004DB70* variant; // next sound with this name
-    /* 0x08 */ char name[8];
-    /* 0x10 */ s32 effect;            // set << 16 | effect index (func_8004C590)
-    /* 0x14 */ f32 volume;
-    /* 0x18 */ s32 flag;
-    /* 0x1C */ s32 variants;
-};
-SIZE_ASSERT(Unk_8004DB70, 0x20);
+class Unk_8004DB70;  // types/sfx.h
 
 // Eight empty virtuals; no constructor stores the vtable (tu_3DE00).
 class Unk_80003D40 {

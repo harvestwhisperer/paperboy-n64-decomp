@@ -1,4 +1,5 @@
 #include "common.h"
+#include "types/scene/unk_80003140.h"
 #include "ultra_gu.h"
 #include "PR/os.h"
 #include "PR/ucode.h"
@@ -107,7 +108,7 @@ static inline void N64RenderContext_mtxF2L(N64RenderContext* ctx, Mtx* m) {
 #ifdef NON_MATCHING
 void N64RenderContext::vfunc43(GolModelEntity* entity, f32 f1, f32 f2) {  // differs: the skeleton call keeps `override` in $s5 where the ROM copies it to $s0
     GolWorldEntity_FrustumResult result;
-    entity->vfunc6((Vec3f*)&this->unk48, &result);
+    entity->vfunc6(&this->unk48, &result);
     if (result.result == 0) {
         return;
     }
@@ -133,7 +134,7 @@ void N64RenderContext::vfunc43(GolModelEntity* entity, f32 f1, f32 f2) {  // dif
         this->mtxCount = first + this->unk10E4->unk10;
         entity->vfunc24(result.pad);
         Mtx* bones = &this->mtx[first];
-        func_80037840(this->unk10E4, &this->mtxF, bones);
+        ((Unk_80003140*)this->unk10E4)->func_80037840(&this->mtxF, bones);
         model->func_8002F868(this, &this->dl[this->frame], m, bones, this->unk10E4->unk10, override, f1, f2);
         return;
     }
@@ -165,8 +166,8 @@ static inline void N64RenderContext_guMtxF2L(N64Camera* camera, Mtx* m) {
     do {
         j = 0;
         do {
-            s32 e1 = FTOFIX32(camera->projection.m[i][j * 2]);
-            s32 e2 = FTOFIX32(camera->projection.m[i][j * 2 + 1]);
+            s32 e1 = FTOFIX32(camera->viewProj[i][j * 2]);
+            s32 e2 = FTOFIX32(camera->viewProj[i][j * 2 + 1]);
             *(ai++) = (e1 & 0xFFFF0000) | ((e2 >> 16) & 0xFFFF);
             *(af++) = ((e1 << 16) & 0xFFFF0000) | (e2 & 0xFFFF);
             j++;
@@ -200,7 +201,7 @@ void N64RenderContext::func_80031170(GolModelEntity* entity, Unk_8002BD80* dl, s
         }
         this->mtxF.m[3][2] = pos.z;
         Mtx* proj = &this->unk3A0[this->unkCA0];
-        func_8002A3F8(camera, proj, entity->scale * entity->anim[idx]->unk40, &pos);
+        ((N64Camera*)camera)->func_8002A3F8(proj, entity->scale * entity->anim[idx]->unk40, (f32*)&pos);
         this->func_80037208(proj);
     } else {
         entity->func_800243D0(&this->mtxF, idx);
@@ -235,7 +236,7 @@ void N64RenderContext::func_80031170(GolModelEntity* entity, Unk_8002BD80* dl, s
         this->mtxCount = first + skeleton->unk10;
         if (billboard) {
             f32 scale = entity->scale * entity->anim[idx]->unk40;
-            func_800379A0(skeleton, &this->mtxF, bones, scale);
+            ((Unk_80003140*)skeleton)->func_800379A0(&this->mtxF, bones, scale);
             if (this->mtxCount + skeleton->unk10 > 640) {
                 this->mtxCount = 0;
             }
@@ -249,14 +250,14 @@ void N64RenderContext::func_80031170(GolModelEntity* entity, Unk_8002BD80* dl, s
                 pos.x = bone->unk80;
                 pos.y = bone->unk84;
                 pos.z = bone->unk88;
-                func_8002A3F8(camera, out, scale, &pos);
+                ((N64Camera*)camera)->func_8002A3F8(out, scale, (f32*)&pos);
                 bone++;
                 out++;
             }
             model->func_8002F530(this, dl, m, bones, bones2, skeleton->unk10, override);
             return;
         }
-        func_80037840(skeleton, &this->mtxF, bones);
+        ((Unk_80003140*)skeleton)->func_80037840(&this->mtxF, bones);
         model->func_8002F21C(this, dl, m, bones, skeleton->unk10, override);
         return;
     }
@@ -270,7 +271,7 @@ INCLUDE_ASM("src/main/tu_318E0", func_80031170);
 void N64RenderContext::vfunc36(Unk_800316E4* entity) {  // differs: $a0/$v1 swapped in the billboard tests; the front/back flag is computed with srl/xori
     GolWorldEntity_FrustumResult result;
     Unk_8011DC28_Node* lists[2];
-    entity->vfunc6((Vec3f*)&this->unk48, &result);
+    entity->vfunc6(&this->unk48, &result);
     if (result.result == 0) {
         return;
     }
@@ -328,7 +329,7 @@ void N64RenderContext::vfunc45(GolBillboard* billboard) {
     GolWorldEntity_FrustumResult result;
     Vec3f pos;
     Vec3f dir;
-    billboard->vfunc6((Vec3f*)&this->unk48, &result);
+    billboard->vfunc6(&this->unk48, &result);
     if (result.result == 0) {
         return;
     }
@@ -789,7 +790,7 @@ INCLUDE_ASM("src/main/tu_318E0", func_80033528);
 void N64RenderContext::vfunc37(GolModelEntity* entity, Unk_80033FD8* cb, s32 idx) {  // differs: `this` in $s0 not $s2, the model in $s2 not $s3; two instructions shorter
     GolWorldEntity_FrustumResult result;
     if (idx == -1) {
-        entity->vfunc6((Vec3f*)&this->unk48, &result);
+        entity->vfunc6(&this->unk48, &result);
         if (result.result == 0) {
             return;
         }
@@ -1513,7 +1514,7 @@ static inline void N64RenderContext_beginFrame(N64RenderContext* ctx, s32 flags,
 }
 
 void N64RenderContext::vfunc23(s32 flags) {
-    func_8002A9C8(this->unk8, this->frame);
+    ((N64Camera*)this->unk8)->func_8002A9C8(this->frame);
     this->unk48 = this->unk8->frustum;
     if (this->unk154 & 1) {
         this->func_80031FFC(flags, this->surface, this->unk8, &this->unk200);
@@ -1624,7 +1625,7 @@ void N64RenderContext::func_800372D4() {
 
 void N64RenderContext::vfunc7() {
     if (this->unk8 != NULL) {
-        func_8002AB80(this->unk8, NULL);
+        ((N64Camera*)this->unk8)->func_8002AB80(NULL);
         this->unk8 = NULL;
     }
     this->func_800372A4();
@@ -1654,7 +1655,7 @@ void N64RenderContext::vfunc44(GolModelEntity* entity, GolWorldEntity_FrustumRes
 
 void N64RenderContext::vfunc35(GolModelEntity* entity) {
     GolWorldEntity_FrustumResult result;
-    entity->vfunc6((Vec3f*)&this->unk48, &result);
+    entity->vfunc6(&this->unk48, &result);
     if (result.result != 0) {
         if (result.result == 2) {
             this->dl[this->frame].disableClipping();
@@ -1667,10 +1668,10 @@ void N64RenderContext::vfunc35(GolModelEntity* entity) {
 
 void N64RenderContext::vfunc9(GolCameraBase* camera) {
     if (this->unk8 != NULL) {
-        func_8002AB80(this->unk8, NULL);
+        ((N64Camera*)this->unk8)->func_8002AB80(NULL);
     }
     this->unk8 = camera;
-    func_8002AB80(camera, this);
+    ((N64Camera*)camera)->func_8002AB80(this);
 }
 
 GolCommonDrawState* N64RenderContext::vfunc5() {

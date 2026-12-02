@@ -4,10 +4,13 @@
 #include "common.h"
 #include "types/render/gol_render_device.h"
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void func_80037C08(s32);
-void func_80037840(Unk_80025E7C_Skeleton* skeleton, Mat4f* m, Mtx* out);
-void func_800379A0(Unk_80025E7C_Skeleton* skeleton, Mat4f* m, Mtx* out, f32 scale);
+extern s32 D_80072C70;
+#ifdef __cplusplus
 }
+#endif
 
 #endif

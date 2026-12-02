@@ -4,7 +4,9 @@
 #include "common.h"
 #include "types/vector.h"
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 extern f32 D_8006B5F0[1024];
 extern f32 D_8006C5F0[1024];
 void mat4_mul(f32 (*a)[4], f32 (*b)[4], f32 (*out)[4]);
@@ -34,6 +36,8 @@ void func_8000F9D8(Vec3f* axis, f32 angle, f32 (*out)[4]);
 void func_8000FB10(Vec3f* axis, f32 angle, f32 (*out)[3]);
 void vec3_normalize(Vec3f* in, Vec3f* out);
 void vec2_normalize(f32* in, f32* out);
+#ifdef __cplusplus
 }
+#endif
 
 #endif
