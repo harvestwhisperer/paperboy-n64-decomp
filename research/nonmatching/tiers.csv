@@ -141,3 +141,34 @@ func_800CA40C,src/seg2/tu_90C10,1,device and its vtable in swapped registers
 func_80116838,src/seg2/tu_DE960,3,unverified draft (0x454 vs 0x4A0)
 func_80116CD8,src/seg2/tu_DE960,3,unverified draft of the OBB separating-axis test (0xAC4 vs 0xB6C)
 func_8004B63C,src/main/tu_4C060,1,this and arg in s0/s1 swapped
+func_800EAE58,src/seg2/tu_B31D0,1,matches; needs its atlas name (_._12Unk_800EAEE4)
+func_800EAF40,src/seg2/tu_B31D0,1,head loaded into a0 then copied; calls _._12Unk_800EAEE4 (func_800EAE58)
+func_800EB344,src/seg2/tu_B31D0,1,matches; needs its atlas name (_._12Unk_800EB370)
+func_800EB3A4,src/seg2/tu_B3770,1,matches; needs its atlas name (_._12Unk_800EB46C)
+func_800EC4F0,src/seg2/tu_B48D0,1,matches; needs its atlas name (_._12Unk_800EC514)
+func_800EB664,src/seg2/tu_B38C0,1,matches; needs its atlas name (_._12Unk_800B85A8)
+func_800EB688,src/seg2/tu_B38C0,1,matches; stores the vtable by its mangled name (_vt.12Unk_800B85A8 = D_800B85A8)
+func_800EB860,src/seg2/tu_B38C0,1,matches; delete[] calls the element destructors by mangled names (func_800EC4F0 func_800CFC58 func_800F0958 func_801130E8)
+func_800EC41C,src/seg2/tu_B38C0,1,matches; needs its atlas name (_._12Unk_800EC440)
+func_800F1E1C,src/seg2/tu_BA020,1,matches; delete calls _._12Unk_800F1B78 (still func_800F1B54)
+func_800F1EA0,src/seg2/tu_BA020,1,matches; delete calls _._12Unk_800F1B78 (still func_800F1B54)
+func_800F1F54,src/seg2/tu_BA020,1,matches; needs its atlas name (_._12Unk_800F1F80)
+func_800F3DFC,src/seg2/tu_BA380,1,path arguments set in the other order; delete calls _._12Unk_800EC440 (still func_800EC41C)
+func_800F461C,src/seg2/tu_BA380,1,matches; needs its atlas name (_._12Unk_800B8730)
+func_800F4648,src/seg2/tu_BA380,1,matches; stores the vtable by its mangled name (_vt.12Unk_800B8730 = D_800B8730)
+func_800EF510,src/seg2/tu_B78F0,2,saved registers shifted by one; frame 8 bytes larger
+func_800EFC40,src/seg2/tu_B78F0,1,the copy of tri is scheduled after the call setup
+func_800EFCE4,src/seg2/tu_B78F0,2,z + 4 / z - 96 computed before the memset of the temporaries
+_._12Unk_800EFF10,src/seg2/tu_B78F0,1,matches; needs its atlas name _._12Unk_800EFF10
+func_800EC540,src/seg2/tu_B4920,2,saved registers and loop layout differ
+func_800EC77C,src/seg2/tu_B4920,2,loop layout and register allocation differ
+func_800EC9D4,src/seg2/tu_B4920,2,the link pointers are kept in other registers; loop layout differs
+func_800ECE04,src/seg2/tu_B4920,1,register allocation in the first unlink
+func_800ECE90,src/seg2/tu_B4920,2,loop layout differs (the accept/advance loops)
+func_800ED16C,src/seg2/tu_B4920,2,scheduling of the push vectors; frame size
+func_800ED448,src/seg2/tu_B4920,2,register allocation; the copies of the positions
+func_800ED604,src/seg2/tu_B4920,3,draft: control flow of the kind swap and the push; the player field 0x270 read raw
+func_800ED9B8,src/seg2/tu_B4920,3,draft: branch layout of the hit messages; flag bit 16 tested with lhu; player and description fields read raw
+func_800EE6E8,src/seg2/tu_B4920,1,band addresses computed as this + (i * 24 + 8) instead of (i * 24 + this) + 8
+func_800EE994,src/seg2/tu_B4920,2,register allocation; the distance helper
+_._12Unk_800EF238,src/seg2/tu_B4920,1,matches; needs its atlas name _._12Unk_800EF238
