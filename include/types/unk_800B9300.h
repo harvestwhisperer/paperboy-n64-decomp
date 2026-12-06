@@ -17,7 +17,10 @@ class Unk_800B9300 : public Unk_800B8BC8 {
     /* 0x0D7 */ s8 unkD7;
     /* 0x0D8 */ u8 padD8[0xE8 - 0xD8];
     /* 0x0E8 */ void* list; // the object list it collides with (tu_CFE20)
-    /* 0x0EC */ u8 padEC[0x11C - 0xEC];
+    /* 0x0EC */ u8 padEC[0x10C - 0xEC];
+    /* 0x10C */ s8 unk10C;
+    /* 0x10D */ s8 pathIndex; // tu_D71A0
+    /* 0x10E */ u8 pad10E[0x11C - 0x10E];
     /* 0x11C */ Unk_800B9300* target;
     /* 0x120 */ u8 pad120[0x130 - 0x120];
     /* 0x130 */ Vec3f vel;

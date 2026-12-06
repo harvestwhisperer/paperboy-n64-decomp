@@ -9,12 +9,14 @@
 #include "types/unk_800BC580.h"
 
 class Unk_800B9300;
+class Unk_80113180;
 
 // What 0x70 of Unk_800B8BC8 points to: a name at 0x2C, a count at 0x90 (tu_D04A0), flags at 0x98.
 struct Unk_800B8BC8_Sub {
     /* 0x00 */ u8 pad0[0x2C];
     /* 0x2C */ char name[8];
-    /* 0x34 */ u8 pad34[0x90 - 0x34];
+    /* 0x34 */ u8 pad34[0x8C - 0x34];
+    /* 0x8C */ s32 unk8C; // tu_D71A0's default for its 0x1C
     /* 0x90 */ s32 unk90;
     /* 0x94 */ u8 pad94[0x98 - 0x94];
     /* 0x98 */ u16 unk98; // 0x2000: tu_D5D70's objects never stand on the ground's normal
@@ -29,7 +31,8 @@ class Unk_800B8BC8 : public Unk_800B4700 {
     /* 0x5C */ Unk_800BC580* world; // the world object it drives
     /* 0x60 */ u8 pad60[0x70 - 0x60];
     /* 0x70 */ Unk_800B8BC8_Sub* unk70;
-    /* 0x74 */ u8 pad74[0x8C - 0x74];
+    /* 0x74 */ Unk_80113180* paths; // tu_D71A0's behaviour follows paths[unk10D]
+    /* 0x78 */ u8 pad78[0x8C - 0x78];
     /* 0x8C */ Unk_800B9300* leader; // the object it follows (tu_D0A00)
     /* 0x90 */ u8 pad90[0x94 - 0x90];
     union {
@@ -84,6 +87,7 @@ class Unk_800B8BC8 : public Unk_800B4700 {
     void func_800FA530() asm("func_800FA530");               // clears flags bit 0
     f32 func_800FA2E8() asm("func_800FA2E8");                // the world object's radius
     s32 func_800F9820() asm("func_800F9820");
+    Unk_80113180* func_800F9568(s32 index) asm("func_800F9568"); // &paths[index]
     s32 func_800F9850() asm("func_800F9850");
     s32 func_800F7DC0(Unk_800B8BC8* other, f32* depth, Vec3f* normal, Vec3f* point) asm("func_800F7DC0");
 };
