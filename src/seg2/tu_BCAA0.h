@@ -7,6 +7,8 @@ struct Unk_800C79C0;
 
 extern "C" {
 void func_800F47CC(Unk_800C79C0* desc);
+class Unk_800B8BC8;
+void func_800F4880(void* list, Unk_800B8BC8* obj);
 }
 
 #endif

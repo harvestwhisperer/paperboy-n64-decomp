@@ -41,6 +41,9 @@ struct Unk_800C6CA0 {
 
     void func_800F46DC() asm("func_800F46DC");
     void func_800F4710(u32 count) asm("func_800F4710");
+    Unk_800C6CA0() asm("func_800F47B4");
+    void func_800F46C0(const char* name) asm("func_800F46C0");
+    void func_800F474C() asm("func_800F474C");
 };
 
 #endif

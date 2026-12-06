@@ -3,18 +3,25 @@
 
 #include "common.h"
 #include "types/unk_800B4700.h"
+#include "types/vector.h"
 
 // tu_BFF50's game object (the player's base; the items of Unk_800B85A8's lists). Only its
 // vtable is known here: placeholders for the ROM's slots 22..56.
 class Unk_800B8BC8 : public Unk_800B4700 {
   public:
+    /* 0x38 */ u8 pad38[0x70 - 0x38];
+    /* 0x70 */ void* unk70; // the tu_BCAA0 list it is in (func_800F4880 removes it)
+    /* 0x74 */ u8 pad74[0x94 - 0x74];
+    /* 0x94 */ u32 flags; // bit 5: has an `.OBB` holder (tu_C2F00's functions apply)
+    /* 0x98 */ u8 pad98[0xD4 - 0x98];
+
     virtual ~Unk_800B8BC8();
     virtual void vfunc22() asm("func_800F9BF8");
     virtual void vfunc23() asm("func_800FA644");
     virtual void vfunc24() asm("func_800F7B70");
     virtual void vfunc25() asm("func_800FAA60");
-    virtual void vfunc26() asm("func_800FA5C0");
-    virtual void vfunc27() asm("func_800FA554");
+    virtual void vfunc26(s32 steps) asm("func_800FA5C0");
+    virtual void vfunc27(u32 flags) asm("func_800FA554");
     virtual void vfunc28() asm("func_800F9F94");
     virtual void vfunc29() asm("func_800FA014");
     virtual void vfunc30() asm("func_800FA188");
@@ -44,6 +51,12 @@ class Unk_800B8BC8 : public Unk_800B4700 {
     virtual void vfunc54() asm("func_800F88F8");
     virtual void vfunc55() asm("func_800F9594");
     virtual void vfunc56() asm("func_800F958C");
+
+    void func_800F92BC(s32 flags) asm("func_800F92BC");
+    void func_800FA30C(Vec3f* out) asm("func_800FA30C");
+    void func_800FA3DC() asm("func_800FA3DC");
+    void func_800FA530() asm("func_800FA530");
 };
+SIZE_ASSERT(Unk_800B8BC8, 0xD4);
 
 #endif

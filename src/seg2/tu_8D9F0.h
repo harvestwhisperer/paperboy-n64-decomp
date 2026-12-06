@@ -20,6 +20,8 @@ void* func_800C6338(void* p);
 const char* func_800C63B4(s32 value, const char* name);
 struct Unk_800EAEE4;
 void func_800C6058(Unk_800EAEE4* obj, GolFileParser* parser);
+class Unk_800EC440;
+void func_800C5610(Unk_800EC440* obj, const char* name);
 }
 
 #endif
