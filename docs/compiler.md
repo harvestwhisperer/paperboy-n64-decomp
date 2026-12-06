@@ -489,3 +489,19 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   declare the callee with the parameter (`Unk_8004D350::func_8004CF78(s32)`).
 - `new T[n]` of a class with an implicit inline constructor and a destructor gives the ROM's
   cookie, loop and inlined base/member constructors (`func_8002DCD0`, `func_8004D24C`).
+- A flag the ROM materialises and then tests (`li v1, 0` in a delay slot, `sltu v1, $zero, v0`,
+  `beqz v1`) comes from a `static inline` helper returning `a && b` (`return c->down[11] &&
+  c->player->unk1B4 != 0;`); the same `&&` written in the `if` branches directly
+  (`func_800D6150`, `func_801062C8`).
+- `if (a) { x = 0; if (b) x = f() != 0; }` after `x = 0` at the top gives the ROM's second
+  zero in a delay slot; `if (a && b) x = ...` drops it (`func_80103200`).
+- Switch cases that each end in the same test (`if (tab[i] == code) return i;`) are
+  cross-jumped into the first case's copy, which the other cases jump back to; one test after
+  the switch puts it after the last case instead (`func_800D6CC0`).
+- A `u8` field read into a `u8` local is masked again (`andi 0xFF`) before compares; a `u32`
+  local is not (`func_8010735C`).
+- A call result the ROM compares without masking (`lbu` in the callee) has an `s32` return
+  type, not `u8` (`func_800EB390` from `func_80105E24`).
+- The vtable of a class whose methods are all overrides is emitted with the first virtual
+  *declared* in the class: when that one is parked (`INCLUDE_ASM`), declare a compiled virtual
+  first (`Unk_800B5918::vfunc5`, tu_9E530).
