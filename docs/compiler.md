@@ -489,3 +489,20 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   declare the callee with the parameter (`Unk_8004D350::func_8004CF78(s32)`).
 - `new T[n]` of a class with an implicit inline constructor and a destructor gives the ROM's
   cookie, loop and inlined base/member constructors (`func_8002DCD0`, `func_8004D24C`).
+- `asm(".set _._12Base, func_X")` with `func_X` defined in another object lets compiled code call
+  a base class's destructor still under its placeholder: the relocation goes to `func_X`
+  (`tu_984C0`, `_._12Unk_800B9300`).
+- `v->x = v->y = v->z = 0.0f;` in a `static inline` helper taking the member's address gives the
+  ROM's zeroing order (z, y through a copied pointer, x later from `this`) in constructors
+  (`Unk_800B4B20`, `Unk_800B4F90`).
+- A `.rodata` vector several functions copy (`lw`/`sw` of three words from one label) is a shared
+  constant: write `Vec3f v = D_X;` with `D_X` an extern stub; a local aggregate initialiser
+  gives each function its own copy (`tu_98F50`).
+- In-class inline members of a `#pragma interface` header that the TU's `#pragma
+  implementation` emits are not seen by `gen_c --check`; define them `inline` out of class in
+  the TU, before their first user (`Unk_800D5E54_Port`, `tu_9D0B0`).
+- A clamp the ROM writes as `lwc1 v; lwc1 max; c.lt.s max, v` is `if (v > max)`; `if (max < v)`
+  loads `max` first (`func_800D3198`, `func_800D37F0`).
+- A switch's case bodies are laid out in source order: the ROM order of the bodies gives the
+  case order, with `case -1: break;` when the jump table starts one below the first case
+  (`tu_9E2B0`, `tu_9CD20`, `func_800D5224`).
