@@ -220,7 +220,7 @@ s32 Unk_800B8730::func_800F3FF0(const char* name) {
 }
 
 void Unk_800B8730::func_800F4078(Unk_800B8BC8* obj) {
-    func_800F4880(obj->unk70, obj);
+    func_800F4880(obj->desc, obj);
     obj->vfunc24();
     delete obj;
 }

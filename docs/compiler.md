@@ -489,3 +489,16 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   declare the callee with the parameter (`Unk_8004D350::func_8004CF78(s32)`).
 - `new T[n]` of a class with an implicit inline constructor and a destructor gives the ROM's
   cookie, loop and inlined base/member constructors (`func_8002DCD0`, `func_8004D24C`).
+- A 12-byte temporary zeroed with `memset` and then filled, copied word by word into a `Vec3f` local, is a
+  class derived from `Vec3f` whose inline constructor takes `const f32&` and memsets: `Vec3f a =
+  V(p->x, p->y, p->z);` (the loads follow the memset; a later local reuses the temporary's slot)
+  (`func_800EF828`). With an offset argument (`p->z + 4.0f`) the sum is computed before the memset;
+  the ROM's after it is open (`func_800EFCE4`, `func_800EF510`).
+- Vectors zeroed z, y, x with the address in a register (`addiu $v0, $a0, 0xC; sw 8($v0); sw 4($v0);
+  sw 0xC($a0)`) come from a `static inline void zero(Vec3f* v)` helper; float zeros stored directly
+  go through `sw $zero`, a chained `x = y = z = 0.0f` through an FPR (`func_800EFE30`).
+- List code that keeps an object's embedded link in a saved register (`addiu $s2, $a1, 0x38`) and walks
+  with an unrotated loop is `Link* link = &obj->link;` plus `while (1) { if (cur == NULL) break; ... }`
+  (`func_800ECC60`).
+- `if (!f()) r = 0; else { ...; r = 1; } return r;` gives the ROM's `bnez` over a `j` with the 0 in
+  the delay slot; early returns put the 0 last (`func_800EF3F4`).
