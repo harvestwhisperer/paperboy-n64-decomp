@@ -637,11 +637,11 @@ void Unk_800EF238::func_800ED9B8(Unk_800B8BC8* a, Unk_800B8BC8* b, f32* depth, V
             b->vfunc33(&vel, &speed);
         }
         if ((a->flags >> 9) & 1) {
-            if (func_80105AF0(D_80128FD8) == 0 && vel.z < -10.0f && point->z < entries[0].pos.z) {
+            if (D_80128FD8->func_80105AF0() == 0 && vel.z < -10.0f && point->z < entries[0].pos.z) {
                 mover = a;
             }
         } else if ((b->flags >> 9) & 1) {
-            if (func_80105AF0(D_80128FD8) == 0 && vel.z < -10.0f && point->z < entries[1].pos.z) {
+            if (D_80128FD8->func_80105AF0() == 0 && vel.z < -10.0f && point->z < entries[1].pos.z) {
                 mover = b;
             }
         }

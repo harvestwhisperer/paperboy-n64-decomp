@@ -219,3 +219,12 @@ func_800E8FAC,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8FAC__1
 func_800D8A30,src/seg2/tu_9FDA0,1,matches; needs its atlas name _._12Unk_800D8A54
 func_800D8C94,src/seg2/tu_9FDA0,1,v0/v1 swapped in the modulo by 3
 func_800D9898,src/seg2/tu_9FDA0,1,matches; needs its atlas name _._12Unk_800D991C
+func_800D6B40,src/seg2/tu_9E530,1,the 0x30000000 constant and the table pointer copy swap
+func_8010269C,src/seg2/tu_CA860,2,the award block and the loop are laid out differently (an extra frame slot)
+func_80102808,src/seg2/tu_CA860,3,unverified draft (register use and order widely)
+func_80104568,src/seg2/tu_CA860,3,unverified draft (branch layout of the busy/distance tests)
+func_80104744,src/seg2/tu_CA860,3,unverified draft (vector temporaries and order)
+func_8010564C,src/seg2/tu_CA860,3,unverified draft (switches and the font sizes)
+func_80106DA0,src/seg2/tu_CA860,1,the slot goes to $a2 (the ROM keeps it there across the call)
+func_80107404,src/seg2/tu_CA860,1,matches; needs its atlas name (_._12Unk_80128FD8) and the base's (_._12Unk_800B9300)
+func_800F4400,src/seg2/tu_BA380,1,register swap: the ROM keeps flags in a1 (vfunc27 takes no argument)

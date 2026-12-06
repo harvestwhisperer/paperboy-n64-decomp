@@ -25,6 +25,14 @@ struct Unk_800EFF10_Vec3 : public Vec3f {
 // A point that follows the ground of the world's collision geometry (made by the player and
 // the effect objects): where it is and was, the ground point and the triangle under it, the
 // ground's normal, whether it stands on that triangle and the triangle's index.
+// What a ground query found (Unk_800EFEBC::surface, the material's unk10): a kind word, and a
+// word at 0x20 (the player tests both).
+struct Unk_800EFEBC_Surface {
+    /* 0x00 */ s32 kind;
+    /* 0x04 */ u8 pad4[0x20 - 0x4];
+    /* 0x20 */ s32 unk20;
+};
+
 class Unk_800EFEBC {
   public:
     /* 0x00 */ Vec3f pos;
@@ -33,7 +41,7 @@ class Unk_800EFEBC {
     /* 0x24 */ TriData tri;
     /* 0x58 */ Vec3f normal;
     /* 0x64 */ s32 onGround;
-    /* 0x68 */ s32 triIndex;
+    /* 0x68 */ Unk_800EFEBC_Surface* surface;
 
     Unk_800EFEBC() asm("func_800EFEBC");
     void func_800EFE30() asm("func_800EFE30");

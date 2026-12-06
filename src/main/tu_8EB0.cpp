@@ -177,7 +177,7 @@ INCLUDE_RODATA("src/main/tu_8EB0", D_8000075C);
 
 void GameSubContext::func_8000884C(s32 arg1) {
     s32 skip = 0;
-    if (func_80106110(D_80128FD8) != 0 || D_80128620->invinc != 0) {
+    if (D_80128FD8->func_80106110() != 0 || D_80128620->invinc != 0) {
         skip = 1;
     }
     if (skip == 0 && D_80128FD8->unk1D8 == 0) {

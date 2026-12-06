@@ -4206,6 +4206,7 @@ jtbl_800B5880,rodata,,800B5880,800B5940,,src/seg2/tu_9E530,,auto,
 D_800B5910,rodata,,800B5910,800B59D0,,src/seg2/tu_9E530,,auto,
 D_800B5914,rodata,,800B5914,800B59D4,,src/seg2/tu_9E530,,auto,
 D_800B5918,rodata,,800B5918,800B59D8,,src/seg2/tu_9E530,,auto,
+D_800B5948,rodata,,800B5948,800B5A08,,pad/seg2_800B5948,,auto,linker padding after tu_9E530's .rodata
 D_800B5960,rodata,,800B5960,800B5A20,,src/seg2/tu_9F5C0,,auto,object start before the first referenced label
 D_800B5968,rodata,,800B5968,800B5A28,,src/seg2/tu_9F5C0,,auto,
 D_800B5BD0,rodata,,800B5BD0,800B5C90,,src/seg2/tu_9F7C0,,auto,object start before the first referenced label

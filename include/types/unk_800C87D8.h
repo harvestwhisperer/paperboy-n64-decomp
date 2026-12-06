@@ -28,7 +28,9 @@ class Unk_800BD420;
 // database): `names[variant][part]` are the resource names, `flags` its options.
 struct Unk_800C79C0 {
     /* 0x00 */ char name[8];
-    /* 0x08 */ u8 pad8[0x18];
+    /* 0x08 */ u8 pad8[0x8];
+    /* 0x10 */ char unk10[8]; // a model name (the player sets "SCPGIRL"); R1 reads a sound bank here
+    /* 0x18 */ u8 pad18[0x8];
     /* 0x20 */ s32 unk20;
     /* 0x24 */ u8 pad24[8];
     /* 0x2C */ char names[3][2][8];

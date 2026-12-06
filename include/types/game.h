@@ -8,6 +8,7 @@
 #include "types/unk_800CB950.h"
 #include "types/unk_800DA834.h"
 #include "types/unk_800E84B4.h"
+#include "types/unk_80128FD8.h"
 
 class Unk_80000B78;
 class Unk_80000830;
@@ -121,75 +122,6 @@ struct Unk_801274A0 {
     /* 0x02 */ u8 pad2[0x1B];
     /* 0x1D */ u8 unk1D;
     /* 0x1E */ u8 unk1E;
-};
-
-// Places the vptr of the object at D_80128FD8 after its first 0x30 bytes of data.
-class Unk_80128FD8_Base {
-  public:
-    /* 0x00 */ u8 pad0[0x30];
-    /* 0x30 */ // vtable
-
-    virtual void vfunc1() = 0;
-    virtual void vfunc2() = 0;
-    virtual void vfunc3() = 0;
-    virtual void vfunc4() = 0;
-    virtual void vfunc5() = 0;
-    virtual void vfunc6() = 0;
-    virtual void vfunc7() = 0;
-    virtual void vfunc8() = 0;
-    virtual void vfunc9() = 0;
-    virtual void vfunc10() = 0;
-    virtual void vfunc11() = 0;
-    virtual void vfunc12() = 0;
-    virtual void vfunc13() = 0;
-    virtual void vfunc14() = 0;
-    virtual void vfunc15() = 0;
-    virtual void vfunc16() = 0;
-    virtual void vfunc17() = 0;
-    virtual void vfunc18() = 0;
-    virtual void vfunc19() = 0;
-    virtual void vfunc20() = 0;
-    virtual void vfunc21() = 0;
-    virtual void vfunc22() = 0;
-    virtual void vfunc23() = 0;
-    virtual void vfunc24() = 0;
-    virtual void vfunc25() = 0;
-    virtual void vfunc26() = 0;
-    virtual void vfunc27() = 0;
-    virtual void vfunc28() = 0;
-    virtual void vfunc29() = 0;
-    virtual void vfunc30() = 0;
-    virtual void vfunc31() = 0;
-    virtual void vfunc32() = 0;
-    virtual void vfunc33() = 0;
-    virtual void vfunc34() = 0;
-    virtual void vfunc35() = 0;
-    virtual void vfunc36() = 0;
-    virtual void vfunc37() = 0;
-    virtual void vfunc38() = 0;
-    virtual void vfunc39() = 0;
-    virtual void vfunc40() = 0;
-    virtual void vfunc41() = 0;
-    virtual void vfunc42() = 0;
-    virtual void vfunc43() = 0;
-    virtual void vfunc44(s32) = 0;
-    virtual void vfunc45() = 0;
-    virtual void vfunc46() = 0;
-    virtual void vfunc47() = 0;
-    virtual void vfunc48() = 0;
-    virtual void vfunc49() = 0;
-    virtual void vfunc50() = 0;
-    virtual void vfunc51() = 0;
-    virtual void vfunc52() = 0;
-    virtual void vfunc53() = 0;
-    virtual void vfunc54(Unk_80128FD8_Base*) = 0;
-};
-
-// The object at D_80128FD8 (paperboy-n64 `ObjDB8`).
-class Unk_80128FD8 : public Unk_80128FD8_Base {
-  public:
-    /* 0x034 */ u8 pad34[0x1D8 - 0x34];
-    /* 0x1D8 */ u32 unk1D8;
 };
 
 // Three words GameSubContext clears together (twice: 0x18C, 0x1A4).

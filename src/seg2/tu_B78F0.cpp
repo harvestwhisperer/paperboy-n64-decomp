@@ -39,7 +39,7 @@ s32 Unk_800EFF10::func_800EF510(Unk_800EFEBC* p) {  // differs: saved registers 
         p->onGround = 1;
         geo->vfunc12(ground, &local);
         *ground = local;
-        p->triIndex = ((GolMaterial*)mat)->unk10;
+        p->surface = (Unk_800EFEBC_Surface*)((GolMaterial*)mat)->unk10;
         local.x = tri->normal.x;
         local.y = tri->normal.y;
         local.z = tri->normal.z;
@@ -183,7 +183,7 @@ static inline void zero(Vec3f* v) {
 }
 
 void Unk_800EFEBC::func_800EFE30() {
-    triIndex = 0;
+    surface = NULL;
     zero(&pos);
     zero(&prev);
     zero(&ground);

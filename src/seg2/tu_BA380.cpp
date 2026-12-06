@@ -238,8 +238,9 @@ INCLUDE_ASM("src/seg2/tu_BA380", func_800F41F4);
 
 INCLUDE_ASM("src/seg2/tu_BA380", func_800F42F0);
 
+#ifdef NON_MATCHING
 // vfunc27 of every object with flags bits 0 and 8.
-void Unk_800B8730::func_800F4400() {
+void Unk_800B8730::func_800F4400() {  // differs: the ROM keeps flags in a1 and the test in a0 (vfunc27 takes no argument)
     for (u32 i = 0; i < count; i++) {
         Unk_800B8BC8* obj = items[i];
         u32 flags = obj->flags;
@@ -248,10 +249,13 @@ void Unk_800B8730::func_800F4400() {
             on = (flags >> 8) & 1;
         }
         if (on) {
-            obj->vfunc27(flags);
+            obj->vfunc27();
         }
     }
 }
+#else
+INCLUDE_ASM("src/seg2/tu_BA380", func_800F4400);
+#endif
 
 INCLUDE_ASM("src/seg2/tu_BA380", func_800F4484);
 

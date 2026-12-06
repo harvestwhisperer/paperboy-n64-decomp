@@ -4,7 +4,9 @@
 #include "common.h"
 #include "types/game.h"
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 extern Unk_801274A0* D_801274A0;
 void func_800CE410(Unk_801274A0*);
 void func_800CE81C(Unk_801274A0*, s32);
@@ -13,6 +15,9 @@ void func_800CE8E0(Unk_801274A0*, const char*);
 void func_800CE944(u8*);
 void func_800CEA3C(Unk_801274A0*, s32, s32);
 void func_800CE780(Unk_801274A0*, u8);
+u8 func_800CE7A8(Unk_801274A0*);
+#ifdef __cplusplus
 }
+#endif
 
 #endif
