@@ -5,8 +5,7 @@
 #include "types/game.h"
 
 extern "C" {
-void func_800E686C(Unk_800E69AC*);
-void func_800E68C4(Unk_800E69AC*);
+extern s32 D_80128490;
 }
 
 #endif

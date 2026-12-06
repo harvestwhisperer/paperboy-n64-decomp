@@ -73,18 +73,67 @@ class Unk_800E84B4 {
     ~Unk_800E84B4();
 };
 
+// The save image tu_AC440 writes to and reads from the Controller Pak file "PBOY.1": the
+// options, the high scores and the progress of the routes; 12345 at the end marks it valid.
+struct Unk_800E69AC_Save {
+    /* 0x000 */ u8 pad0[0xB08];
+    /* 0xB08 */ s32 magic;
+};
+SIZE_ASSERT(Unk_800E69AC_Save, 0xB0C);
+
+class Unk_800050C0;
+class Unk_800051A0;
+
+// tu_AC440: the Controller Pak menus' saving and loading (constructor func_800E69AC, one
+// instance D_80127954, GameSubContext::unkA0): finds the first controller with a pak, saves the
+// game to "PBOY.1" or loads it, and picks the screen (Unk_800B6950::func_800DE8F4) that tells
+// the player how it went.
 class Unk_800E69AC {
   public:
-    /* 0x000 */ u8 pad0[0xC24];
+    /* 0x000 */ Unk_800050C0* paks;
+    /* 0x004 */ char screen[5];  // the screen to return to
+    /* 0x009 */ u8 save[0xC00];  // an Unk_800E69AC_Save, then padding
+    /* 0xC0C */ s32 unkC0C;
+    /* 0xC10 */ s32 mode;        // 1..5: what the menu is doing
+    /* 0xC14 */ s32 lastStatus;  // the pak's status when last checked
+    /* 0xC18 */ s32 busy;
+    /* 0xC1C */ s32 unkC1C;
+    /* 0xC20 */ s32 unkC20;
 
     Unk_800E69AC();
     ~Unk_800E69AC();
 
+    void func_800E4060() asm("func_800E4060");
+    s32 func_800E4184(s32 result) asm("func_800E4184");
+    s32 func_800E45B0() asm("func_800E45B0");
+    s32 func_800E46D0() asm("func_800E46D0");
     s32 func_800E47AC() asm("func_800E47AC");
+    void func_800E4898() asm("func_800E4898");
+    void func_800E4A34() asm("func_800E4A34");
+    void func_800E4BD4() asm("func_800E4BD4");
+    void func_800E4DF8() asm("func_800E4DF8");
+    void func_800E5044() asm("func_800E5044");
+    void func_800E5684() asm("func_800E5684");
+    s32 func_800E5B98() asm("func_800E5B98");
     void func_800E5BB8() asm("func_800E5BB8");
+    void func_800E5CE8() asm("func_800E5CE8");
+    void func_800E5F1C() asm("func_800E5F1C");
+    void func_800E605C(s32 dt) asm("func_800E605C");
+    void func_800E623C() asm("func_800E623C");
+    void func_800E6330() asm("func_800E6330");
+    Unk_800051A0* func_800E641C() asm("func_800E641C");
+    u8 func_800E64A8() asm("func_800E64A8");
     s32 func_800E6510() asm("func_800E6510");
+    s32 func_800E6520(Unk_800051A0* pak) asm("func_800E6520");
+    s32 func_800E65C4(s32* status) asm("func_800E65C4");
     s32 func_800E6750() asm("func_800E6750");
+    void func_800E67E4(s32 a) asm("func_800E67E4");
+    void func_800E6830() asm("func_800E6830");
+    void func_800E686C() asm("func_800E686C");
+    void func_800E68C4() asm("func_800E68C4");
+    void func_800E6964(const char* name) asm("func_800E6964");
 };
+SIZE_ASSERT(Unk_800E69AC, 0xC24);
 
 // tu_93B60: the game's working directory (its one instance is D_801272F0): a path, pushed and
 // popped one component at a time, each change copied to GolStream's current directory.

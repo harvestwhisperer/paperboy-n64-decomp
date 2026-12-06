@@ -417,7 +417,7 @@ void GameSubContext::func_80008FA8() {
     delete[] unk98;
     func_800E8438(unk9C);
     delete unk9C;
-    func_800E686C(unkA0);
+    unkA0->func_800E686C();
     delete unkA0;
     func_800DA6A8(unkA4);
     delete unkA4;
@@ -433,7 +433,7 @@ void GameSubContext::func_800090BC() {
     }
     if (unkA0 == NULL) {
         unkA0 = new Unk_800E69AC();
-        func_800E68C4(unkA0);
+        unkA0->func_800E68C4();
     }
     Unk_800CB930* tmp = new Unk_800CB930();
     tmp->func_800CB8D8(D_80000750);
