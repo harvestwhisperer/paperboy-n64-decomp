@@ -157,3 +157,32 @@ func_800F54F0,src/seg2/tu_BD780,1,matches; needs its atlas name (_._12Unk_800B88
 func_800F5514,src/seg2/tu_BD780,1,matches; needs the vtable's atlas name (_vt.12Unk_800B88D0)
 func_8010215C,src/seg2/tu_CA340,1,matches; needs its atlas name (_._12Unk_800B9528; vtable _vt.12Unk_800B9528)
 func_80102180,src/seg2/tu_CA340,1,matches; needs the vtable's atlas name (_vt.12Unk_800B9528)
+func_800FAB20,src/seg2/tu_C2F00,1,float registers of the three tests
+func_800FAC64,src/seg2/tu_C2F00,2,the ROM reads the offset through a pointer copy and schedules the bisection differently
+func_800FAFEC,src/seg2/tu_C2F00,2,the timer array's construction loop and the copy loops' shape
+func_800FB21C,src/seg2/tu_C2F00,2,needs the atlas name of func_800CFC58 (_._12Unk_800CFC7C) for delete[]; the actions loop shape
+func_800FB360,src/seg2/tu_C2F00,2,branch layout of the slow-motion and update tests
+func_800FB67C,src/seg2/tu_C2F00,3,needs the atlas name of func_800F0B50 (_._12Unk_800F0B74); the message temporaries' layout
+func_800FB8D0,src/seg2/tu_C2F00,2,layout of the command search loops
+func_800FEFFC,src/seg2/tu_C2F00,2,the u8 state's register and the velocity copy
+func_800FF28C,src/seg2/tu_C2F00,2,needs the atlas name of func_800F0B50 (_._12Unk_800F0B74); vector copies
+func_800FF434,src/seg2/tu_C2F00,2,needs the atlas name of func_800F0B50 (_._12Unk_800F0B74); vector copies
+func_800FF5D4,src/seg2/tu_C2F00,2,needs the atlas name of func_800F0B50 (_._12Unk_800F0B74); vector copies
+func_800FF76C,src/seg2/tu_C2F00,2,loop shape and the farthest point's copy
+func_800FFCF4,src/seg2/tu_C2F00,2,case layout and the vector temporaries
+func_800FFF64,src/seg2/tu_C2F00,3,stack layout of the vector temporaries and the order of the sums
+func_80100348,src/seg2/tu_C2F00,1,the animation count and index swap registers
+func_80100410,src/seg2/tu_C2F00,1,the animation index's register
+func_801004D8,src/seg2/tu_C2F00,2,the reflection's temporaries
+func_801006EC,src/seg2/tu_C2F00,2,branch layout of the house-table choice
+func_80100920,src/seg2/tu_C2F00,1,the loop's registers
+func_80100EB8,src/seg2/tu_C2F00,1,the null group's store is scheduled earlier
+func_80100F78,src/seg2/tu_C2F00,2,the search loop's layout
+func_8010112C,src/seg2/tu_C2F00,2,the loop's shape (the ROM tests the masked index at the top)
+func_80101260,src/seg2/tu_C2F00,2,the position copy
+func_801014B4,src/seg2/tu_C2F00,2,needs the atlas name of func_800F0B50 (_._12Unk_800F0B74); the random index
+func_80101570,src/seg2/tu_C2F00,1,matches; needs the atlas name of func_800F0B50 (_._12Unk_800F0B74)
+func_80101630,src/seg2/tu_C2F00,2,the switch's layout
+func_80101C1C,src/seg2/tu_C2F00,1,matches; needs the atlas name of func_800EC41C (_._12Unk_800EC440)
+func_80101DDC,src/seg2/tu_C2F00,1,matches; needs its atlas name (_._12Unk_800B9300) and the base destructor and vtable names
+func_80101E00,src/seg2/tu_C2F00,1,matches; needs the vtable's atlas name (_vt.12Unk_800B9300)

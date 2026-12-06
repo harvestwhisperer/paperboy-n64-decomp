@@ -7,6 +7,7 @@ struct Unk_800CEAC0;
 struct Unk_800F252C;
 class Unk_800B8730;
 struct Unk_800F3CE8;
+struct Unk_800EC440;
 
 #ifdef __cplusplus
 extern "C" {
@@ -14,6 +15,7 @@ extern "C" {
 Unk_800F252C* func_800F252C(void*, Unk_800CEAC0*);
 void func_800F3C08(Unk_800B8730* mgr, Unk_800F3CE8* odb);
 Unk_800F3CE8* func_800F3CE8(Unk_800B8730* mgr, const char* name);
+void func_800F3DFC(Unk_800B8730* mgr, Unk_800EC440* script);
 #ifdef __cplusplus
 }
 #endif

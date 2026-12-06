@@ -10,10 +10,15 @@
 #include "types/unk_800B4700.h"
 #include "types/sfx.h"
 #include "types/unk_800C87D8.h"
+#include "types/unk_800BC418.h"
+#include "types/unk_800BC6D0.h"
 
-class Unk_800BC580;
+class Unk_800BC418;
+class Unk_800BC8F8;
 class Unk_800BBAA0;
+class Unk_800BC6D0;
 class Unk_80113994;
+struct Unk_80112BE0;
 
 // A group of object descriptions (their indices in the database D_80128710), whose objects
 // the iterator Unk_800F0B74 walks (tu_B8300).
@@ -31,8 +36,8 @@ SIZE_ASSERT(Unk_800B8BC8_Group, 0x10);
 class Unk_800B8BC8 : public Unk_800B4700 {
   public:
     /* 0x38 */ u8 unk38[0x24];
-    /* 0x5C */ Unk_800BC580* obj;
-    /* 0x60 */ Unk_800BBAA0* unk60; // a list linked through 0x8
+    /* 0x5C */ Unk_800BC418* obj;
+    /* 0x60 */ Unk_800BC6D0* effects; // its effects, linked through `next`
     /* 0x64 */ u8 unk64;
     /* 0x65 */ u8 pad65;
     /* 0x66 */ u8 unk66;            // count of unk74
@@ -41,17 +46,19 @@ class Unk_800B8BC8 : public Unk_800B4700 {
     /* 0x69 */ u8 pad69[3];
     /* 0x6C */ void* unk6C;
     /* 0x70 */ Unk_800C79C0* desc;
-    /* 0x74 */ void* unk74;         // 0x30 each, func_80112BE0 (tu_D9920)
+    /* 0x74 */ Unk_80112BE0* points; // point sets
     /* 0x78 */ Unk_80113994* spheres;
     /* 0x7C */ void* unk7C;         // 0x14 each
     /* 0x80 */ s32* unk80;
     /* 0x84 */ Unk_800B8BC8** children;
     /* 0x88 */ Unk_800B8BC8* next; // in desc's list
-    /* 0x8C */ s32 unk8C;
+    /* 0x8C */ Unk_800B8BC8* parent;
     /* 0x90 */ u32 childCount;
     /* 0x94 */ u32 flags;
     /* 0x98 */ Unk_8004D5DC sound;
-    /* 0xA4 */ u8 padA4[0x24];
+    /* 0xA4 */ Vec3f startPos;
+    /* 0xB0 */ Vec3f startDir;
+    /* 0xBC */ Vec3f startUp;
     /* 0xC8 */ s32 unkC8;
     /* 0xCC */ s32 unkCC;
     /* 0xD0 */ s32 unkD0;
@@ -60,7 +67,7 @@ class Unk_800B8BC8 : public Unk_800B4700 {
     virtual void vfunc20(Unk_800CB950 msg) asm("func_800D00C4");
     virtual ~Unk_800B8BC8();
     virtual void vfunc22() asm("func_800F9BF8");
-    virtual void vfunc23(Unk_800BC580* obj) asm("func_800FA644");
+    virtual void vfunc23(Unk_800BC418* obj) asm("func_800FA644");
     virtual void vfunc24() asm("func_800F7B70"); // releases what the object loaded
     virtual void vfunc25() asm("func_800FAA60");
     virtual void vfunc26(u32 steps) asm("func_800FA5C0"); // advances by `steps` frames
@@ -97,8 +104,8 @@ class Unk_800B8BC8 : public Unk_800B4700 {
 
     s32 func_800F7DC0(Unk_800B8BC8* other, void* a, void* b, void* c) asm("func_800F7DC0");
     void func_800F7F70(Unk_800B8BC8* parent) asm("func_800F7F70");
-    void func_800F97B8() asm("func_800F97B8");
-    void func_800F9810(Unk_800BBAA0* o) asm("func_800F9810");
+    Unk_800BC8F8* func_800F97B8(const char* name) asm("func_800F97B8"); // a child by name
+    void func_800F9810(Unk_800BC6D0* effect) asm("func_800F9810"); // adds an effect
     u8 func_800F9EC0() asm("func_800F9EC0");
     u8 func_800F9ECC() asm("func_800F9ECC");
     u8 func_800F9ED8() asm("func_800F9ED8");

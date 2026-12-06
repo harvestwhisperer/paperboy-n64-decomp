@@ -2,14 +2,14 @@
 #include "types/unk_800B9720.h"
 #include "types/unk_800BC580.h"
 
-// Draws the object and its unk60 list when it is shown (flag 1).
+// Draws the object and its effects list when it is shown (flag 1).
 s32 Unk_800B9720::vfunc27() {
     if (!(flags & 1)) {
         return 0;
     }
     s32 drawn = obj->vfunc4();
-    if (unk60 != NULL) {
-        unk60->vfunc4();
+    if (effects != NULL) {
+        effects->vfunc4();
     }
     return drawn;
 }

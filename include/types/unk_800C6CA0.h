@@ -12,6 +12,7 @@ struct Unk_800EB46C {
     Unk_800EB46C* func_800EB3C8() asm("func_800EB3C8"); // its constructor (8 bytes)
     void func_800EB3D8() asm("func_800EB3D8");
     ~Unk_800EB46C(); // func_800EB3A4
+    u8 func_800EB424(s32 token) asm("func_800EB424"); // the index of `token`
 };
 
 // One 0x30-byte record of an `.ODB` file: a name, a word and three vectors.

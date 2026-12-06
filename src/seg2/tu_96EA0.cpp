@@ -6,6 +6,7 @@
 #include "src/seg2/tu_CA860.h"
 #include "src/main/tu_DD50.h"
 #include "types/unk_800F252C.h"
+#include "types/unk_800B9300.h"
 
 Unk_800B4960* D_801274C0 = NULL;
 
@@ -14,7 +15,7 @@ void* Unk_800B4960::vfunc1(Unk_800CEAC0* arg, s32 a2) {
     u8 b = arg->unk4D;
     Unk_800F252C* obj = func_800F252C(unk48, arg);
     if ((obj->unk94 >> 5) & 1) {
-        func_80100878(obj, a, b);
+        ((Unk_800B9300*)obj)->func_80100878(a, b);
     }
     return obj;
 }

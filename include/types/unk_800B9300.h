@@ -14,6 +14,7 @@ struct Unk_800EC440;
 struct Unk_800CFC7C;
 struct Unk_8010CF90;
 struct Unk_800F3CE8;
+struct Unk_800F7678_Entry;
 
 // One command of an object's script (Unk_800EC440): a key the object reacts to and the
 // variant it applies to.
@@ -25,21 +26,21 @@ struct Unk_800B9300_Cmd {
 
 // A round object driven by a script (tu_C2F00): the script (`script`) maps message keys to
 // command lists run by func_800FBA94, per state (`state`); it can follow a target, keeps
-// timers (unk108), groups of objects it reacts to (unkE8) and its own effects (unkDC).
+// variables (`vars`), timers, groups of objects it reacts to and its actions (one per state).
 // Subclasses: tu_BD780, tu_C2E50, tu_CA340, tu_CA5E0, tu_CA700, tu_CA7B0, tu_CFE20, tu_D01A0,
 // tu_D0250, tu_D03F0, tu_D04A0.
 class Unk_800B9300 : public Unk_800B8BC8 {
   public:
     /* 0x0D4 */ u8 state;
-    /* 0x0D5 */ u8 effect;    // the entry of unkDC in use
+    /* 0x0D5 */ u8 action;    // the entry of `actions` in use
     /* 0x0D6 */ u8 anim;      // 0xFF: none
     /* 0x0D7 */ u8 prevState;
     /* 0x0D8 */ Unk_800EC440* script;
-    /* 0x0DC */ Unk_8010CF90** effects;
-    /* 0x0E0 */ u32 effectCount;
+    /* 0x0DC */ Unk_8010CF90** actions;  // one per entry of the script
+    /* 0x0E0 */ u32 actionCount;
     /* 0x0E4 */ u32 groupCount;
     /* 0x0E8 */ Unk_800B8BC8_Group* groups;
-    /* 0x0EC */ u32 groupMask;  // groups whose objects get message 0x33 near this one
+    /* 0x0EC */ s32 groupMask;  // groups whose objects get message 0x33 near this one
     /* 0x0F0 */ f32 nearDistSq; // 15 * 15
     /* 0x0F4 */ u32 timerCount;
     /* 0x0F8 */ Unk_800CFC7C* timers;
@@ -50,7 +51,7 @@ class Unk_800B9300 : public Unk_800B8BC8 {
     /* 0x10C */ s8 unk10C;
     /* 0x10D */ s8 unk10D;
     /* 0x10E */ u8 pad10E[2];
-    /* 0x110 */ void* unk110;
+    /* 0x110 */ Unk_800F7678_Entry* slot;
     /* 0x114 */ Unk_800B4700* sender;   // the message being handled
     /* 0x118 */ Unk_800B9300* other;
     /* 0x11C */ GolWorldEntity* target;
@@ -89,9 +90,9 @@ class Unk_800B9300 : public Unk_800B8BC8 {
     void func_800FB564() asm("func_800FB564");
     void func_800FB67C() asm("func_800FB67C");
     void func_800FB8D0(s32 key) asm("func_800FB8D0");
-    void func_800FBA94(Unk_800B9300_Cmd* cmd) asm("func_800FBA94");
+    void func_800FBA94(u8* code) asm("func_800FBA94");
     void func_800FEFFC(u8 state) asm("func_800FEFFC");
-    Unk_800B8BC8* func_800FF28C(u32 group, f32 x, f32 y, f32 z) asm("func_800FF28C");
+    Unk_800B8BC8* func_800FF28C(u32 group, Vec3f point) asm("func_800FF28C");
     Unk_800B8BC8* func_800FF434(u32 group) asm("func_800FF434");
     Unk_800B8BC8* func_800FF5D4(u32 group) asm("func_800FF5D4");
     Vec3f* func_800FF76C(u32 i) asm("func_800FF76C");
@@ -102,19 +103,19 @@ class Unk_800B9300 : public Unk_800B8BC8 {
     void func_801006EC() asm("func_801006EC");
     void func_801007E0(u32 i, s32 value) asm("func_801007E0");
     void func_80100878(u8 anim, u8 seconds) asm("func_80100878");
-    s32 func_80100AEC() asm("func_80100AEC");
+    GolWorldEntity* func_80100AEC() asm("func_80100AEC");
     void func_80100AF8(GolWorldEntity* target) asm("func_80100AF8");
     void func_80100B48(Vec3f* pos) asm("func_80100B48");
     void func_80100B68(Vec3f* out) asm("func_80100B68");
     void func_80100BB4(Vec3f* out) asm("func_80100BB4");
     s32 func_80100C08(Unk_80113994* sphere) asm("func_80100C08");
-    void* func_80100DB8() asm("func_80100DB8");
-    void func_80100DC4(void* p) asm("func_80100DC4");
+    Unk_800F7678_Entry* func_80100DB8() asm("func_80100DB8");
+    void func_80100DC4(Unk_800F7678_Entry* slot) asm("func_80100DC4");
     void func_80100EB8() asm("func_80100EB8");
     void func_80100F30(u32 n) asm("func_80100F30");
     void func_80100F38(Unk_800B8BC8_Group* g) asm("func_80100F38");
     void func_80100F40() asm("func_80100F40");
-    Unk_800BBAA0* func_80100F78(s8 i) asm("func_80100F78");
+    Unk_800BC6D0* func_80100F78(s8 i) asm("func_80100F78");
     s32 func_80100FF0(s32 key) asm("func_80100FF0");
     void func_80101030(s32 key, s32 value) asm("func_80101030");
     s32 func_80101078(s32 key) asm("func_80101078");
@@ -122,20 +123,21 @@ class Unk_800B9300 : public Unk_800B8BC8 {
     u8 func_8010112C(u32 i, Vec3f* pos) asm("func_8010112C");
     Vec3f* func_80101260(u32 i) asm("func_80101260");
     Vec3f* func_80101328(u32 i) asm("func_80101328");
-    Vec3f* func_80101418(u32 i, u8 j) asm("func_80101418");
+    Vec3f* func_80101418(u32 i, u32 j) asm("func_80101418");
     Unk_800B8BC8* func_801014B4(u32 group) asm("func_801014B4");
     Unk_800B8BC8* func_80101570(u32 group, u32 i) asm("func_80101570");
-    s32 func_80101630(u8** pc, u8* out) asm("func_80101630");
+    char* func_801015E4(char** pc) asm("func_801015E4");
+    s32 func_80101630(u8** pc, u8* index) asm("func_80101630");
     void func_801016B0(u32 frames) asm("func_801016B0");
     void func_8010176C(void* cmd) asm("func_8010176C");
-    void func_8010185C() asm("func_8010185C");
+    s32 func_8010185C(s32 key) asm("func_8010185C");
     void func_801018B4(s32 key) asm("func_801018B4");
     void func_8010199C() asm("func_8010199C");
     void func_801019EC() asm("func_801019EC");
     void func_80101A08() asm("func_80101A08");
     void func_80101A30() asm("func_80101A30");
     void func_80101A4C() asm("func_80101A4C");
-    void func_80101AE8(u32 count, s32* ids) asm("func_80101AE8");
+    void func_80101AE8(u32 count, u8* ids) asm("func_80101AE8");
     void func_80101C1C() asm("func_80101C1C");
     void func_80101C44() asm("func_80101C44");
     void func_80101ECC(f32 speed) asm("func_80101ECC");
