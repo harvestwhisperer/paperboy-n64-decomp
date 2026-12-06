@@ -16,7 +16,7 @@ class Unk_800BB328 : public Unk_800BB200 {
     /* 0x10 */ Unk_800EFEBC probe;
     /* 0x7C */ f32 height;
 
-    virtual void vfunc2(void* arg) asm("func_80109450");
+    virtual void vfunc2(Unk_800BB200_Arg arg) asm("func_80109450");
     virtual void vfunc3() asm("func_801093F4");
     virtual void vfunc4(s32 dt) asm("func_80108810");
     ~Unk_800BB328();

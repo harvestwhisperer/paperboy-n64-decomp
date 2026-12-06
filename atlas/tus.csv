@@ -965,3 +965,10 @@ pad/seg2_800BB1F8,pad,,,split,linker padding after tu_D04A0's .rodata
 pad/seg2_800BB238,pad,,,split,linker padding after tu_D0710's .rodata
 pad/seg2_800BB288,pad,,,split,linker padding after tu_D07B0's .rodata
 pad/seg2_800BB2C8,pad,,,split,linker padding after tu_D0A00's .rodata
+pad/seg2_800BB618,pad,,,split,linker padding after tu_D5D00's .rodata
+pad/seg2_800BB6F8,pad,,,split,linker padding after tu_D6590's .rodata
+pad/seg2_800BB73C,pad,,,split,linker padding after tu_D6680's .rodata
+pad/seg2_800BB828,pad,,,split,linker padding after tu_D6F50's .rodata
+pad/seg2_800BB794,pad,,,split,linker padding after tu_D67B0's .rodata
+pad/seg2_800BB878,pad,,,split,linker padding after tu_D6FC0's .rodata
+pad/seg2_80129044,pad,,,split,linker padding after tu_D9810's .data

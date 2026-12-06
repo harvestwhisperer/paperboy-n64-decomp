@@ -16,7 +16,7 @@ class Unk_800BB250 : public Unk_800BB200 {
     ~Unk_800BB250();
     Unk_800BB250() asm("func_80108574");
     virtual void vfunc3() asm("func_801085B4");
-    virtual void vfunc2(void* target) asm("func_80108614"); // sets `target`
+    virtual void vfunc2(Unk_800BB200_Arg target) asm("func_80108614"); // sets `target`
 };
 SIZE_ASSERT(Unk_800BB250, 0x10);
 

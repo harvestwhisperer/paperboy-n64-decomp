@@ -40,7 +40,7 @@ void Unk_800BB328::vfunc4(s32 dt) {  // differs: unverified draft
     f32 weight;
     f32 blend;
     f32 accel;
-    GolWorldEntity* target;
+    Unk_800B9300* target;
     Unk_800B9300* near;
 
     worldUp.x = 0.0f;
@@ -97,7 +97,7 @@ void Unk_800BB328::vfunc4(s32 dt) {  // differs: unverified draft
             probePos.y = center.y + other.y;
             probePos.z = center.z + other.z;
             near = D_80129040->table.func_800EEBC4(&probePos, reach, obj);
-            if (near != NULL && (GolWorldEntity*)near != target) {
+            if (near != NULL && near != target) {
                 f32 dist;
                 f32 ratio;
 
@@ -222,8 +222,8 @@ INCLUDE_ASM("src/seg2/tu_D0BF0", func_80108810);
 #endif
 
 // The inline tail, emitted after the vtable in reverse order.
-inline void Unk_800BB328::vfunc2(void* arg) {
-    unkC = arg;
+inline void Unk_800BB328::vfunc2(Unk_800BB200_Arg arg) {
+    unkC = arg.p;
 }
 
 // Clears the probe; the height above the ground is key 0x28, if the object has it.

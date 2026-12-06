@@ -2,6 +2,8 @@
 #include "types/unk_80111504.h"
 #include "src/seg2/tu_D9810.h"
 
+Unk_80111504* D_80129040 = NULL;
+
 void Unk_80111504::func_80111430(s32 n) {
     table.func_800EF14C(n);
 }

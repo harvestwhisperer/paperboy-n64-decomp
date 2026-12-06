@@ -15,7 +15,7 @@ void Unk_800BB200::vfunc4(s32 dt) {
 void Unk_800BB200::vfunc3() {
 }
 
-void Unk_800BB200::vfunc2(void* arg) {
+void Unk_800BB200::vfunc2(Unk_800BB200_Arg arg) {
 }
 
 void Unk_800BB200::func_80108398() {

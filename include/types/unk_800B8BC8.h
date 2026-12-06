@@ -30,9 +30,15 @@ class Unk_800B8BC8 : public Unk_800B4700 {
     /* 0x74 */ u8 pad74[0x8C - 0x74];
     /* 0x8C */ Unk_800B9300* leader; // the object it follows (tu_D0A00)
     /* 0x90 */ u8 pad90[0x94 - 0x90];
-    /* 0x94 */ u32 flags; // bit 0: active
+    union {
+        /* 0x94 */ u32 flags; // bit 0: active
+        /* 0x94 */ u16 flagsHi; // tu_D6FC0 tests bit 0 (0x10000) through it
+    };
     /* 0x98 */ Unk_8004D5DC sound;
-    /* 0xA4 */ u8 padA4[0xD4 - 0xA4];
+    /* 0xA4 */ Vec3f homePos; // where tu_D6590's behaviour puts it back
+    /* 0xB0 */ Vec3f homeDir;
+    /* 0xBC */ Vec3f homeUp;
+    /* 0xC8 */ u8 padC8[0xD4 - 0xC8];
 
     Unk_800B8BC8() asm("func_800FA6E0");
     virtual ~Unk_800B8BC8();

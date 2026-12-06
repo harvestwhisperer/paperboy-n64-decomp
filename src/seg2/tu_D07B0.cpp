@@ -68,8 +68,8 @@ void Unk_800BB250::vfunc3() {
     obj->vfunc34(&dir, 0.0f);
 }
 
-void Unk_800BB250::vfunc2(void* target) {
-    this->target = (GolWorldEntity*)target;
+void Unk_800BB250::vfunc2(Unk_800BB200_Arg target) {
+    this->target = (GolWorldEntity*)target.p;
 }
 
 // The destructor's atlas name; the base destructor's asm name.

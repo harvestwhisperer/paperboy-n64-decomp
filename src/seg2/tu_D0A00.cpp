@@ -46,8 +46,8 @@ void Unk_800BB290::vfunc3() {
     obj->vfunc34(&dir, 0.0f);
 }
 
-void Unk_800BB290::vfunc2(void* arg) {
-    unkC = arg;
+void Unk_800BB290::vfunc2(Unk_800BB200_Arg arg) {
+    unkC = arg.p;
 }
 
 // The destructor's atlas name.

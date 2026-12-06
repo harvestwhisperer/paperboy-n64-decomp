@@ -1,11 +1,24 @@
 #include "common.h"
+#include "types/unk_800BB6C0.h"
+#include "types/unk_800B9300.h"
 
-INCLUDE_RODATA("src/seg2/tu_D6590", D_800BB6C0);
+Unk_800BB6C0::~Unk_800BB6C0() {
+}
 
-INCLUDE_ASM("src/seg2/tu_D6590", func_8010E1B0);
+Unk_800BB6C0::Unk_800BB6C0() {
+    kind = 0x37;
+    obj = NULL;
+}
 
-INCLUDE_ASM("src/seg2/tu_D6590", func_8010E1D4);
+void Unk_800BB6C0::vfunc4(s32 dt) {
+}
 
-INCLUDE_ASM("src/seg2/tu_D6590", func_8010E214);
+// Back home, at rest.
+void Unk_800BB6C0::vfunc3() {
+    obj->vfunc34(&obj->homeDir, 0.0f);
+    obj->vfunc32(&obj->homePos, 0);
+    obj->vfunc31(&obj->homeDir, &obj->homeUp);
+}
 
-INCLUDE_ASM("src/seg2/tu_D6590", func_8010E21C);
+// The destructor's atlas name.
+asm(".globl func_8010E1B0\n.set func_8010E1B0, _._12Unk_800BB6C0\n");
