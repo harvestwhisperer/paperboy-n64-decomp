@@ -140,7 +140,21 @@ void Unk_800DC554::func_800DC3A0() {
 
 INCLUDE_ASM("src/seg2/tu_A2C70", func_800DC3BC);
 
+#ifdef NON_MATCHING
+// differs: matches; its names are the literals at the head of .rodata (a header inline's), which asm keeps there
+void Unk_800DC554::func_800DC418() {
+    Unk_800CC5A0* names = D_80127310;
+    dumy = (Unk_800B8BC8*)names->func_800CC3B8("DUMY");
+    puf = (Unk_800B8BC8*)names->func_800CC3B8("PUF");
+    ihlt = (Unk_800B8BC8*)names->func_800CC3B8("IHLT");
+    ibos = (Unk_800B8BC8*)names->func_800CC3B8("IBOS");
+    sub = (Unk_800B8BC8*)names->func_800CC3B8("SUB");
+    scor = (Unk_800B8BC8*)names->func_800CC3B8("SCOR");
+    time = (Unk_800B8BC8*)names->func_800CC3B8("TIME");
+}
+#else
 INCLUDE_ASM("src/seg2/tu_A2C70", func_800DC418);
+#endif
 
 void Unk_800DC554::func_800DC4D4() {
     unk20 = D_80127330->func_800CD8D0();
@@ -415,9 +429,23 @@ void Unk_800B6950::func_800DE5AC() {
     focus = keep;
 }
 
+#ifdef NON_MATCHING
+// differs: matches; its "TIME" is func_800DD2C0's literal, which asm keeps
+s32 Unk_800B6950::func_800DE67C() {
+    return ((Unk_800B8BC8*)D_80127310->func_800CC3B8("TIME"))->record->unk54;
+}
+#else
 INCLUDE_ASM("src/seg2/tu_A2C70", func_800DE67C);
+#endif
 
+#ifdef NON_MATCHING
+// differs: matches; its "TIME" is func_800DD2C0's literal, which asm keeps
+void Unk_800B6950::func_800DE6AC(s32 value) {
+    ((Unk_800B8BC8*)D_80127310->func_800CC3B8("TIME"))->record->unk54 = value;
+}
+#else
 INCLUDE_ASM("src/seg2/tu_A2C70", func_800DE6AC);
+#endif
 
 // vfunc6.
 void Unk_800B6950::vfunc6() {
@@ -781,7 +809,14 @@ INCLUDE_ASM("src/seg2/tu_A2C70", func_800DF9C8);
 
 INCLUDE_RODATA("src/seg2/tu_A2C70", D_800B6950);
 
+#ifdef NON_MATCHING
+// differs: matches; needs its atlas name (_._12Unk_800B6950) and its base's (_._12Unk_800B85A8)
+Unk_800B6950::~Unk_800B6950() {
+    D_80128010 = NULL;
+}
+#else
 INCLUDE_ASM("src/seg2/tu_A2C70", func_800DFA40);
+#endif
 
 Unk_800B6950::Unk_800B6950() {
     D_80128010 = this;

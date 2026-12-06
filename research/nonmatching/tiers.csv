@@ -167,3 +167,7 @@ func_800E65C4,src/seg2/tu_AC440,2,the save image copy is a word loop in the ROM
 func_800E6750,src/seg2/tu_AC440,2,the pak check's return paths
 func_800E68C4,src/seg2/tu_AC440,1,"matches; constructs Unk_800B7128, whose local vtable copy waits for the TU's other users"
 func_800DC340,src/seg2/tu_A2C70,1,the else value is loaded before the test instead of in its own branch
+func_800DC418,src/seg2/tu_A2C70,1,"matches; its names are the literals at the head of .rodata (a header inline's), which asm keeps there"
+func_800DE67C,src/seg2/tu_A2C70,1,"matches; its ""TIME"" is func_800DD2C0's literal, which asm keeps"
+func_800DE6AC,src/seg2/tu_A2C70,1,"matches; its ""TIME"" is func_800DD2C0's literal, which asm keeps"
+func_800DFA40,src/seg2/tu_A2C70,1,matches; needs its atlas name (_._12Unk_800B6950) and its base's (_._12Unk_800B85A8)

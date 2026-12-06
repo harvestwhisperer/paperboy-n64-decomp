@@ -188,6 +188,7 @@ class Unk_800B6950 : public Unk_800B85A8 {
     void func_pal_800DFCB8(s32 value) asm("func_pal_800DFCB8");
 #endif
     s32 func_800DE530(u8 level) asm("func_800DE530");
+    s32 func_800DE67C() asm("func_800DE67C");
     u8 func_800DE778() asm("func_800DE778");
 };
 #if defined(VERSION_PAL)
