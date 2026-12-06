@@ -161,3 +161,10 @@ func_800E72A8,src/seg2/tu_AEDE0,1,matches; kept asm while func_800E6FF8 (shared 
 func_800E7370,src/seg2/tu_AEDE0,1,"matches; needs its atlas name __12Unk_800B72C0 (and _vt.12Unk_800B72C0)"
 func_800E7548,src/seg2/tu_AEDE0,1,matches; kept asm while func_800E6E74 (shared EMPTY literal) is
 func_800E7620,src/seg2/tu_AEDE0,1,matches; needs its atlas name _._12Unk_800B72C0
+func_800E9E40,src/seg2/tu_B2220,2,"the step-6 test folds 0x10|0x20 into one mask; the clock not in a0 for func_800CFB3C"
+func_800EA7F4,src/seg2/tu_B2220,2,the ROM allocates an empty 16-byte frame
+func_800EA80C,src/seg2/tu_B2220,1,the ROM copies this to a0 again before func_800EA7E4
+func_800EA8C8,src/seg2/tu_B2220,1,s0/s1 swapped (the clock and the camera)
+func_800EAACC,src/seg2/tu_B2220,2,0x10|0x20 folded into one mask test
+func_800EACD4,src/seg2/tu_B2220,2,4|8 folded into one mask test
+func_800EADA4,src/seg2/tu_B2220,1,matches; needs its atlas name _._12Unk_800EADD0

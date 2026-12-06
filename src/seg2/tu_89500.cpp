@@ -75,7 +75,7 @@ void Unk_800B1CB0::vfunc3() {  // differs: levelName's address not kept in a sav
     D_801282B0->func_800E1BDC();
     if (sub->unk168 == 0 && sub->unk164 == 0 && index == 0) {
         unk24 = new Unk_800EADD0;
-        func_800EAD84(unk24, 0);
+        unk24->func_800EAD84(0);
     }
     sub->unk5DC = (u32)level;
     func_800F95D4(D_80127310->func_800CC3B8("BG"), &level->unk44, 4);
@@ -98,7 +98,7 @@ void Unk_800B1CB0::vfunc4() {
         table->func_800CD278();
     }
     if (unk24 != NULL) {
-        func_800EAD7C(unk24);
+        unk24->func_800EAD7C();
         if (unk24 != NULL) {
             func_800EADA4(unk24, 3);
         }
@@ -124,7 +124,7 @@ void Unk_800B1CB0::vfunc5() {
 void Unk_800B1CB0::vfunc6(s32 dt) {
     Unk_800B1B40::vfunc6(dt);
     if (unk24 != NULL) {
-        func_800E9E40(unk24, dt);
+        unk24->func_800E9E40(dt);
     }
 }
 

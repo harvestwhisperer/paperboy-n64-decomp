@@ -51,6 +51,9 @@ class Unk_800B9300 : public Unk_800B8BC8 {
     virtual void vfunc57() asm("func_80101C78");
     virtual void vfunc58(s32, u8) asm("func_800FFCF4");
     virtual void vfunc59(u8) asm("func_80100E50");
+
+    s32 func_80100FF0(s32 key) asm("func_80100FF0");
+    void func_80101030(s32 key, s32 value) asm("func_80101030");
 };
 
 #endif

@@ -7,6 +7,7 @@
 extern "C" {
 extern Unk_800D5E54* D_80127700;
 void func_800D5884(Unk_800D5E54*, f32);
+void func_800D5914(Unk_800D5E54*, s32 on);
 }
 
 #endif

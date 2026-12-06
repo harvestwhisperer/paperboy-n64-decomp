@@ -4702,12 +4702,13 @@ D_800B7DD4,rodata,,800B7DD4,800B7ED4,,src/seg2/tu_B1CC0,,auto,
 D_800B7DD8,rodata,,800B7DD8,800B7ED8,,src/seg2/tu_B1CC0,,auto,
 D_800B8520,rodata,,800B8520,800B8620,,src/seg2/tu_B2220,,auto,object start before the first referenced label
 jtbl_800B8528,rodata,,800B8528,800B8628,,src/seg2/tu_B2220,,auto,
-D_800B8570,rodata,,800B8570,800B8670,,src/seg2/tu_B2220,,auto,
-D_800B8578,rodata,,800B8578,800B8678,,src/seg2/tu_B2220,,auto,
-D_800B8580,rodata,,800B8580,800B8680,,src/seg2/tu_B2220,,auto,
-D_800B858C,rodata,,800B858C,800B868C,,src/seg2/tu_B2220,,auto,
-D_800B8594,rodata,,800B8594,800B8694,,src/seg2/tu_B2220,,auto,
-D_800B8598,rodata,,800B8598,800B8698,,src/seg2/tu_B2220,,auto,
+D_800B8570,rodata,,800B8570,800B8670,,src/seg2/tu_B2220,literal,auto,
+D_800B8578,rodata,,800B8578,800B8678,,src/seg2/tu_B2220,literal,auto,
+D_800B8580,rodata,,800B8580,800B8680,,src/seg2/tu_B2220,literal,auto,
+D_800B858C,rodata,,800B858C,800B868C,,src/seg2/tu_B2220,literal,auto,
+D_800B8594,rodata,,800B8594,800B8694,,src/seg2/tu_B2220,literal,auto,
+D_800B8598,rodata,,800B8598,800B8698,,src/seg2/tu_B2220,literal,auto,
+D_800B859C,rodata,,800B859C,800B869C,,pad/seg2_800B859C,,auto,linker padding after tu_B2220's .rodata
 D_800B85A0,rodata,,800B85A0,800B86A0,,src/seg2/tu_B38C0,,auto,object start before the first referenced label
 D_800B85A8,rodata,,800B85A8,800B86A8,,src/seg2/tu_B38C0,,auto,
 D_800B85E0,rodata,,800B85E0,800B86E0,,src/seg2/tu_B4920,,auto,object start before the first referenced label
