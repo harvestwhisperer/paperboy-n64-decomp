@@ -7,7 +7,7 @@
   object description (`desc`, `Unk_800C79C0`), with effects (`effects`, `Unk_800BC6D0` list),
   collision spheres (`spheres`, `Unk_80113994`), named data blocks (`blobs`, `Unk_800F097C`),
   items (`items`, `Unk_80113180`), int values, a copy of its record's properties block, children
-  that follow it (`children`/`parent`), flags (`GAMEOBJ_*`) and a sound handle (`sounds`,
+  that follow it (`children`/`parent`), the next instance of its description (`next`), flags (`GAMEOBJ_*`) and a sound handle (`sounds`,
   `Unk_8004D5DC`). The object list's records (`Unk_800F1B78`, tu_B8300) build them
   (`func_800F8484`). Every game-object class (tu_C2F00, tu_C2E50, tu_CA860, tu_CFE20.., seg3)
   derives from it: 35 new virtuals (slots 22-56).

@@ -4742,9 +4742,10 @@ D_800B8660,rodata,,800B8660,800B8760,,src/seg2/tu_B78F0,,auto,
 D_800B8664,rodata,,800B8664,800B8764,,src/seg2/tu_B78F0,,auto,
 D_800B8668,rodata,,800B8668,800B8768,,src/seg2/tu_B78F0,,auto,
 D_800B866C,rodata,,800B866C,800B876C,,src/seg2/tu_B78F0,,auto,
-D_800B8670,rodata,,800B8670,800B8770,,src/seg2/tu_B8300,,auto,
+D_800B8670,rodata,,800B8670,800B8770,,src/seg2/tu_B8300,literal,auto,"""NULL"" (the properties blocks names)"
 jtbl_800B8678,rodata,,800B8678,800B8778,,src/seg2/tu_B8300,,auto,
-D_800B8694,rodata,,800B8694,800B8794,,src/seg2/tu_B8300,,auto,
+D_800B8694,rodata,,800B8694,800B8794,,src/seg2/tu_B8300,literal,auto,
+D_800B8698,rodata,,800B8698,800B8798,,pad/seg2_800B8698,,auto,linker padding after tu_B8300's .rodata
 D_800B86A0,rodata,,800B86A0,800B87A0,,src/seg2/tu_BA380,,auto,
 D_800B86A4,rodata,,800B86A4,800B87A4,,src/seg2/tu_BA380,,auto,
 D_800B86A8,rodata,,800B86A8,800B87A8,,src/seg2/tu_BA380,,auto,

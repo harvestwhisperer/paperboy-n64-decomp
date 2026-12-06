@@ -62,7 +62,7 @@ class Unk_800B8BC8 : public Unk_800B4700 {
     /* 0x7C */ Unk_800F097C* blobs;      // named data blocks
     /* 0x80 */ s32* values;
     /* 0x84 */ Unk_800B8BC8** children;  // follow this object (func_800F7F70)
-    /* 0x88 */ s32 unk88;
+    /* 0x88 */ Unk_800B8BC8* next;   // the next instance of its description (tu_B8300)
     /* 0x8C */ Unk_800B8BC8* parent;
     /* 0x90 */ u32 numChildren;
     /* 0x94 */ u32 flags;                // GAMEOBJ_*
@@ -90,11 +90,11 @@ class Unk_800B8BC8 : public Unk_800B4700 {
     void func_800FAA4C(Unk_800B8BC8* p) {
         parent = p;
     }
-    void func_800FAA44(s32 v) {
-        unk88 = v;
+    void func_800FAA44(Unk_800B8BC8* obj) {
+        next = obj;
     }
-    s32 func_800FAA38() {
-        return unk88;
+    Unk_800B8BC8* func_800FAA38() {
+        return next;
     }
     Unk_800BC580* func_800FAA2C() {
         return obj;

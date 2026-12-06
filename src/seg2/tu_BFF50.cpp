@@ -1058,7 +1058,7 @@ Unk_800B8BC8::~Unk_800B8BC8() {  // differs: matches; needs its atlas name (_._1
 INCLUDE_ASM("src/seg2/tu_BFF50", func_800FA684);
 #endif
 
-Unk_800B8BC8::Unk_800B8BC8() : obj(NULL), effects(NULL), props(NULL), desc(NULL), items(NULL), spheres(NULL), blobs(NULL), values(NULL), children(NULL), unk88(0), parent(NULL), numChildren(0), flags(GAMEOBJ_ACTIVE | GAMEOBJ_SOUND_4 | GAMEOBJ_LISTED) {
+Unk_800B8BC8::Unk_800B8BC8() : obj(NULL), effects(NULL), props(NULL), desc(NULL), items(NULL), spheres(NULL), blobs(NULL), values(NULL), children(NULL), next(NULL), parent(NULL), numChildren(0), flags(GAMEOBJ_ACTIVE | GAMEOBJ_SOUND_4 | GAMEOBJ_LISTED) {
     unkC8 = 0xA0;
     unkD0 = 0;
 }
