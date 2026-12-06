@@ -168,3 +168,4 @@ func_800EA8C8,src/seg2/tu_B2220,1,s0/s1 swapped (the clock and the camera)
 func_800EAACC,src/seg2/tu_B2220,2,0x10|0x20 folded into one mask test
 func_800EACD4,src/seg2/tu_B2220,2,4|8 folded into one mask test
 func_800EADA4,src/seg2/tu_B2220,1,matches; needs its atlas name _._12Unk_800EADD0
+func_800E3AD0,src/seg2/tu_A80B0,1,registers: the loop's index offset and pointer in other saved registers

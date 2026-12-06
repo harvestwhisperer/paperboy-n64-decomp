@@ -27,6 +27,7 @@ void func_800DED84(Unk_800B6950*);
 void func_800DF9C8(Unk_800B6950*);
 void* func_800DCA68(void*, Unk_800CEAC0*, s32);
 void func_800DE878(Unk_800B6950*);
+u32 func_800DE778(Unk_800B6950*, const char* level); // a count for the level (tu_A80B0 loops over it)
 #ifdef __cplusplus
 }
 #endif

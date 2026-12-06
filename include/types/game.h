@@ -120,11 +120,52 @@ class Unk_800DA834 {
     ~Unk_800DA834();
 };
 
+// tu_A80B0: the round's map of the route (one instance, D_801282B0; GameSubContext::unkAC):
+// the subscribers' houses (`houses`, from D_80128720 or the "HVhers3" object), their states,
+// the objects that mark them (`markers`), the house nearest the player (`nearest`), and the map
+// screen's projection (`width`/`height`, `originX`/`originY`).
 class Unk_800E3F40 {
   public:
-    /* 0x000 */ u8 pad0[0x60];
-    /* 0x060 */ s32 unk60;  // tested by Unk_800BC810::vfunc4
-    /* 0x064 */ u8 pad64[0x658 - 0x64];
+    /* 0x000 */ u8 pad0[0x4];
+    /* 0x004 */ Unk_800B8BC8* unk4;  // its model's entity is drawn with the map camera
+    /* 0x008 */ Unk_800B8BC8* unk8;
+    /* 0x00C */ u8 padC[0x24 - 0xC];
+    /* 0x024 */ u32 unk24;           // width of a marker
+    /* 0x028 */ u32 unk28;           // height of a marker
+    /* 0x02C */ u8 count;            // houses
+    /* 0x02D */ u8 pad2D[3];
+    /* 0x030 */ f32 unk30;           // from LEVELS\<level>.scb
+    /* 0x034 */ f32 unk34;
+    /* 0x038 */ f32 unk38;
+    /* 0x03C */ void* unk3C;         // the "HVhers3" object
+    /* 0x040 */ s32 unk40;           // blinks every 100 ms
+    /* 0x044 */ s32 unk44;
+    /* 0x048 */ s32 unk48;
+    /* 0x04C */ s32 unk4C;           // blinks every 500 ms while unk44
+    /* 0x050 */ s32 unk50;           // blinks every 500 ms while unk48
+    /* 0x054 */ s32 unk54;
+    /* 0x058 */ s32 unk58;           // blinks every 500 ms while unk54
+    /* 0x05C */ s32 nearest;         // index into houses, -1 if none
+    /* 0x060 */ s32 unk60;           // tested by Unk_800BC810::vfunc4
+    /* 0x064 */ u8 pad64[4];
+    /* 0x068 */ s32 unk68;
+    /* 0x06C */ s32 unk6C;
+    /* 0x070 */ s32 unk70[30];
+    /* 0x0E8 */ s32 unkE8[30];
+    /* 0x160 */ Vec3f houses[50];
+    /* 0x3B8 */ s32 shown[50];
+    /* 0x480 */ s32 unk480[30];
+    /* 0x4F8 */ s32 unk4F8[30];
+    /* 0x570 */ Unk_800B9300* markers[50];
+    /* 0x638 */ s32 markerCount;
+    /* 0x63C */ s32 shownCount;
+    /* 0x640 */ u8 pad640[4];
+    /* 0x644 */ u8 unk644;
+    /* 0x645 */ u8 unk645;
+    /* 0x646 */ u8 unk646;
+    /* 0x647 */ u8 pad647[0x650 - 0x647];
+    /* 0x650 */ u32 originX;
+    /* 0x654 */ u32 originY;
 
     Unk_800E3F40();
     ~Unk_800E3F40();
@@ -135,7 +176,18 @@ class Unk_800E3F40 {
     void func_800E2AC0() asm("func_800E2AC0");
     void func_800E3824(s32) asm("func_800E3824");
     void func_800E3BCC(s32) asm("func_800E3BCC");
+    void func_800E3260() asm("func_800E3260");
+    void func_800E33F8(s32 dt) asm("func_800E33F8");
+    void func_800E3774() asm("func_800E3774");
+    void func_800E38A8() asm("func_800E38A8");
+    void func_800E38B0(Vec3f* in, Vec3f* out) asm("func_800E38B0");
+    s32 func_800E3A58(Vec3f* out) asm("func_800E3A58");
+    void func_800E3AD0(Vec3f* pos) asm("func_800E3AD0");
+    void func_800E3C90() asm("func_800E3C90");
+    void func_800E35A4() asm("func_800E35A4");
+    void func_800E3620() asm("func_800E3620");
 };
+SIZE_ASSERT(Unk_800E3F40, 0x658);
 
 // The object at D_801274A0 (paperboy-n64 `ObjF`); full size unknown.
 struct Unk_801274A0 {
