@@ -4423,7 +4423,8 @@ D_800B651C,rodata,,800B651C,800B65DC,,src/seg2/tu_A2C70,,auto,
 D_800B6520,rodata,,800B6520,800B65E0,,src/seg2/tu_A2C70,,auto,
 D_800B6524,rodata,,800B6524,800B65E4,,src/seg2/tu_A2C70,,auto,
 D_800B6528,rodata,,800B6528,800B65E8,,src/seg2/tu_A2C70,,auto,
-D_800B652C,rodata,,800B652C,800B65EC,,src/seg2/tu_A2C70,,auto,
+D_800B652C,rodata,,800B652C,800B65EC,,src/seg2/tu_A2C70,literal,auto,
+D_800B6530,rodata,,800B6530,800B65F0,,src/seg2/tu_A2C70,,auto,"NULL"/"MCB0"/"ECIN": a header inline's literals, no reference
 D_800B6548,rodata,,800B6548,800B6608,,src/seg2/tu_A2C70,,auto,
 D_800B6580,rodata,,800B6580,800B6640,,src/seg2/tu_A2C70,,auto,
 D_800B6588,rodata,,800B6588,800B6648,,src/seg2/tu_A2C70,,auto,
@@ -4461,7 +4462,7 @@ D_pal_800B68E8,rodata,,,800B68E8,,,,auto,
 D_pal_800B68EC,rodata,,,800B68EC,,,,auto,
 D_800B68F4,rodata,,800B68F4,800B69EC,,src/seg2/tu_A2C70,,auto,
 jtbl_800B68F8,rodata,,800B68F8,800B69F0,,src/seg2/tu_A2C70,,auto,
-D_800B6948,rodata,,800B6948,800B6A40,,src/seg2/tu_A2C70,,auto,
+D_800B6948,rodata,,800B6948,800B6A40,,src/seg2/tu_A2C70,literal,auto,
 D_800B694C,rodata,,800B694C,800B6A44,,src/seg2/tu_A2C70,,auto,
 D_800B6950,rodata,,800B6950,800B6A48,,src/seg2/tu_A2C70,,auto,_vt.12Unk_800B6950 (rename pending)
 D_800B6990,rodata,,800B6990,800B6A80,,src/seg2/tu_A80B0,,auto,object start before the first referenced label

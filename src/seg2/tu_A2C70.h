@@ -9,6 +9,9 @@
 extern "C" {
 extern Unk_800DC554* D_80127AD0;
 extern Unk_800B6950* D_80128010;
+extern char D_80128030[];      // the name of the screen shown last
+extern s32 D_801295F0;         // GameSubContext::unk178 when it was shown
+extern const char D_800B6590[]; // "LV1", the first of the level screens' names
 // The screen manager's action tables (Unk_800B6950::actionCounts[0..5]).
 extern Unk_800B6950_Action* D_80128014;
 extern Unk_800B6950_Action* D_80128018;

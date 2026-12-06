@@ -19,6 +19,7 @@
 #include "src/seg2/tu_BCAA0.h"
 #include "src/seg2/tu_CA860.h"
 #include "src/seg3/tu_102110.h"
+#include "src/seg3/tu_FE880.h"
 
 // Keeps the vtable's atlas name for asm users until the rename.
 __asm__(".globl _vt.12Unk_800B6950\n.set _vt.12Unk_800B6950, D_800B6950\n");
@@ -110,11 +111,32 @@ void Unk_800DC554::func_800DC22C() {
 
 INCLUDE_ASM("src/seg2/tu_A2C70", func_800DC260);
 
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DC324);
+void Unk_800DC554::func_800DC324() {
+    unk34 = -5.0f;
+    unk38 = -8.0f;
+}
 
+// Places the "SUB" text by the level's kind.
+#ifdef NON_MATCHING
+// differs: the else value is loaded before the test instead of in its own branch
+void Unk_800DC554::func_800DC340() {
+    f32 x;
+    if (D_80127330->levels[D_8006AB10->unkE4]->unk24 == 1) {
+        x = 12.0f;
+    } else {
+        x = -1.0f;
+    }
+    unk2C = x;
+    unk30 = -12.0f;
+}
+#else
 INCLUDE_ASM("src/seg2/tu_A2C70", func_800DC340);
+#endif
 
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DC3A0);
+void Unk_800DC554::func_800DC3A0() {
+    unk24 = -1.0f;
+    unk28 = -12.0f;
+}
 
 INCLUDE_ASM("src/seg2/tu_A2C70", func_800DC3BC);
 
@@ -124,9 +146,15 @@ void Unk_800DC554::func_800DC4D4() {
     unk20 = D_80127330->func_800CD8D0();
 }
 
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DC508);
+void Unk_800DC554::func_800DC508() {
+    unk10 = 1.0f;
+}
 
-INCLUDE_RODATA("src/seg2/tu_A2C70", D_800B652C);
+void Unk_800DC554::func_800DC518() {
+    unkC = 1.0f;
+}
+
+INCLUDE_RODATA("src/seg2/tu_A2C70", D_800B6530);
 
 INCLUDE_RODATA("src/seg2/tu_A2C70", D_800B6548);
 
@@ -146,7 +174,6 @@ INCLUDE_RODATA("src/seg2/tu_A2C70", D_pal_800B6890);
 INCLUDE_RODATA("src/seg2/tu_A2C70", D_800B67C0);
 
 #endif
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DC518);
 
 Unk_800DC554::~Unk_800DC554() {
     D_80127AD0 = NULL;
@@ -185,7 +212,33 @@ INCLUDE_ASM("src/seg2/tu_A2C70", func_800DC944);
 
 INCLUDE_ASM("src/seg2/tu_A2C70", func_800DCA68);
 
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DCED4);
+// Shows the screen whose first element is named `name` and focuses it.
+void Unk_800B6950::func_800DCED4(const char* name) {
+    Unk_800B7570* e;
+    D_801295F0 = D_8006AB10->unk178;
+    strcpy(D_80128030, name);
+    e = (Unk_800B7570*)names->func_800CC3B8(name);
+    focus = e;
+    screen = e;
+    for (; e != NULL; e = e->func_800E7650(UI_LINK_NEXT)) {
+        e->vfunc61();
+        if (e->record->hidden != 0) {
+            e->func_800FA530();
+        } else {
+            e->func_800FA544();
+        }
+        Unk_800B7570* child = e->func_800E7650(UI_LINK_CHILD);
+        if (child != NULL) {
+            func_800DF020(child);
+        }
+        if (e->func_800E7A04()) {
+            func_8013ACDC(e);
+        }
+    }
+    screen->vfunc60();
+    unk40->func_800D5914(0);
+    unk70 = 1;
+}
 
 INCLUDE_ASM("src/seg2/tu_A2C70", func_800DCFF0);
 
@@ -262,9 +315,42 @@ s32 Unk_800B6950::func_800DD7BC(Unk_800B7570* e) {
 
 INCLUDE_ASM("src/seg2/tu_A2C70", func_800DD8D8);
 
-INCLUDE_RODATA("src/seg2/tu_A2C70", D_800B6948);
-
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DDCA4);
+// Leaves the shown screen for `next`, remembering the way back.
+void Unk_800B6950::func_800DDCA4(Unk_800B7570* next) {
+    Unk_800B7570* e;
+    next->func_800E787C(screen->record->links[0]);
+    prevFocus = focus;
+    prevScreen = screen;
+    if (next->def->kind == 3) {
+        func_80136DA0(next, "");
+    }
+    for (e = screen; e != NULL; e = e->func_800E7650(UI_LINK_NEXT)) {
+        e->func_800FA530();
+        Unk_800B7570* child = e->func_800E7650(UI_LINK_CHILD);
+        if (child != NULL) {
+            func_800DEEC8(child);
+        }
+    }
+    e = next;
+    focus = e;
+    screen = e;
+    for (; e != NULL; e = e->func_800E7650(UI_LINK_NEXT)) {
+        e->vfunc61();
+        if (e->record->hidden != 0) {
+            e->func_800FA530();
+        } else {
+            e->func_800FA544();
+        }
+        Unk_800B7570* child = e->func_800E7650(UI_LINK_CHILD);
+        if (child != NULL) {
+            func_800DF020(child);
+        }
+        if (e->func_800E7A04()) {
+            func_8013ACDC(e);
+        }
+    }
+    screen->vfunc60();
+}
 
 INCLUDE_ASM("src/seg2/tu_A2C70", func_800DDE08);
 
@@ -309,7 +395,25 @@ s32 Unk_800B6950::func_800DE530(u8 level) {
     return ok;
 }
 
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DE5AC);
+// Goes back to the level select, focusing the element the manager kept (unk5C).
+void Unk_800B6950::func_800DE5AC() {
+    Unk_800B7570* e;
+    Unk_800B7570* keep = D_80128010->unk5C;
+    for (e = screen; e != NULL; e = e->func_800E7650(UI_LINK_NEXT)) {
+        e->func_800FA530();
+        Unk_800B7570* child = e->func_800E7650(UI_LINK_CHILD);
+        if (child != NULL) {
+            func_800DEEC8(child);
+        }
+    }
+    screen = NULL;
+    unk70 = 0;
+    unk40->func_800D5914(1);
+    func_800DCED4(D_800B6590);
+    focus->vfunc61();
+    keep->vfunc60();
+    focus = keep;
+}
 
 INCLUDE_ASM("src/seg2/tu_A2C70", func_800DE67C);
 
