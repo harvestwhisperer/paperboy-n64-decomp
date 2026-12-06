@@ -4,6 +4,8 @@
 #include "common.h"
 #include "types/unk_800B8BC8.h"
 
+class Unk_800BC8F8;
+
 // tu_C2F00's 0x14C-byte class (worker R2 owns it), defined here only as far as the effect
 // classes of tu_CFE20 .. tu_D04A0 (its subclasses) need it: its overrides and three new
 // virtuals (their vtables copy every slot), constructor, destructor and the fields they use.
@@ -49,6 +51,7 @@ class Unk_800B9300 : public Unk_800B8BC8 {
 
     void func_800FB8D0(s32 key) asm("func_800FB8D0");
     void func_800FEFFC(s32 arg) asm("func_800FEFFC");
+    Unk_800BC8F8* func_80100F78(s32 index) asm("func_80100F78"); // its effect `index`, by name
     s32 func_80100FF0(s32 key) asm("func_80100FF0");
     s32 func_80101078(s32 key) asm("func_80101078");
     Unk_800B9300* func_80100AEC() asm("func_80100AEC");     // target

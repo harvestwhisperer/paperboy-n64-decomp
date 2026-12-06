@@ -144,3 +144,6 @@ func_8004B63C,src/main/tu_4C060,1,this and arg in s0/s1 swapped
 func_80107A40,src/seg2/tu_CFE20,1,matches; needs the player field Unk_80128FD8::unk254 (worker R3)
 func_80108620,src/seg2/tu_D0A00,1,the last copy's two pointer chains load in the other order
 func_80108810,src/seg2/tu_D0BF0,3,unverified draft (0xAB8 vs 0xAF4)
+func_8010E610,src/seg2/tu_D69F0,2,an extra saved float register and one instruction (0x498 vs 0x494)
+func_8010D990,src/seg2/tu_D5D70,3,unverified draft (0x470 vs 0x494)
+func_8010D280,src/seg2/tu_D5660,3,unverified draft (0x4E8 vs 0x4FC)
