@@ -19,7 +19,7 @@ class Unk_800BB200 {
     virtual void vfunc1(s32 kind, Unk_800B9300* obj) asm("func_801083A0"); // sets both
     virtual void vfunc2(void* arg) asm("func_80108390");
     virtual void vfunc3() asm("func_80108388");                // starts
-    virtual void vfunc4() asm("func_80108380");                // updates
+    virtual void vfunc4(s32 dt) asm("func_80108380");          // updates (dt in ms)
     virtual void vfunc5() asm("func_801083C0");
     virtual void vfunc6() asm("func_801083B8");
 

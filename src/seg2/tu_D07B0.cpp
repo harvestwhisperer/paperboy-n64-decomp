@@ -27,7 +27,7 @@ static inline void flatten(Vec3f* dir) {
 }
 
 // Turns the object toward the target; a direction steeper than 30 degrees is clamped to it.
-void Unk_800BB250::vfunc4() {
+void Unk_800BB250::vfunc4(s32 dt) {
     Vec3f pos = obj->pos;
     Vec3f targetPos;
     Vec3f dir;

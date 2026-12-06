@@ -9,7 +9,7 @@ Unk_800BB200::Unk_800BB200() {
     obj = NULL;
 }
 
-void Unk_800BB200::vfunc4() {
+void Unk_800BB200::vfunc4(s32 dt) {
 }
 
 void Unk_800BB200::vfunc3() {

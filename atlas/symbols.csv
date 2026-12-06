@@ -5000,7 +5000,7 @@ D_800BB314,rodata,,800BB314,800BB414,,src/seg2/tu_D0BF0,,auto,
 D_800BB318,rodata,,800BB318,800BB418,,src/seg2/tu_D0BF0,,auto,
 D_800BB31C,rodata,,800BB31C,800BB41C,,src/seg2/tu_D0BF0,,auto,
 D_800BB320,rodata,,800BB320,800BB420,,src/seg2/tu_D0BF0,,auto,
-D_800BB328,rodata,,800BB328,800BB428,,src/seg2/tu_D0BF0,,auto,
+D_800BB328,rodata,,800BB328,800BB428,,src/seg2/tu_D0BF0,global,auto,_vt.12Unk_800BB328 (rename pending)
 D_800BB360,rodata,,800BB360,800BB460,,src/seg2/tu_D1840,,auto,
 D_800BB364,rodata,,800BB364,800BB464,,src/seg2/tu_D1840,,auto,
 D_800BB368,rodata,,800BB368,800BB468,,src/seg2/tu_D1840,,auto,
@@ -7523,10 +7523,10 @@ func_80108760,func,,80108760,80108960,,src/seg2/tu_D0A00,,auto,__12Unk_800BB290 
 func_801087A0,func,,801087A0,801089A0,,src/seg2/tu_D0A00,,auto,
 func_80108800,func,,80108800,80108A00,,src/seg2/tu_D0A00,,auto,
 func_80108810,func,,80108810,80108A10,,src/seg2/tu_D0BF0,,auto,
-func_80109304,func,,80109304,80109504,,src/seg2/tu_D0BF0,,auto,
-func_80109328,func,,80109328,80109528,,src/seg2/tu_D0BF0,,auto,
-func_80109388,func,,80109388,80109588,,src/seg2/tu_D0BF0,,auto,
-func_801093AC,func,,801093AC,801095AC,,src/seg2/tu_D0BF0,,auto,
+func_80109304,func,,80109304,80109504,,src/seg2/tu_D0BF0,,auto,_._12Unk_80109328 (rename pending)
+func_80109328,func,,80109328,80109528,,src/seg2/tu_D0BF0,,auto,__12Unk_80109328 (rename pending)
+func_80109388,func,,80109388,80109588,,src/seg2/tu_D0BF0,,auto,_._12Unk_800BB328 (rename pending)
+func_801093AC,func,,801093AC,801095AC,,src/seg2/tu_D0BF0,,auto,__12Unk_800BB328 (rename pending)
 func_801093F4,func,,801093F4,801095F4,,src/seg2/tu_D0BF0,,auto,
 func_80109450,func,,80109450,80109650,,src/seg2/tu_D0BF0,,auto,
 func_80109460,func,,80109460,80109660,,src/seg2/tu_D1840,,auto,
@@ -7551,8 +7551,8 @@ func_8010D280,func,,8010D280,8010D480,,src/seg2/tu_D5660,,auto,
 func_8010D77C,func,,8010D77C,8010D97C,,src/seg2/tu_D5660,,auto,
 func_8010D7A0,func,,8010D7A0,8010D9A0,,src/seg2/tu_D5660,,auto,
 func_8010D7E8,func,,8010D7E8,8010D9E8,,src/seg2/tu_D5660,,auto,
-func_8010D8B0,func,,8010D8B0,8010DAB0,,src/seg2/tu_D5C90,,auto,
-func_8010D8D4,func,,8010D8D4,8010DAD4,,src/seg2/tu_D5C90,,auto,
+func_8010D8B0,func,,8010D8B0,8010DAB0,,src/seg2/tu_D5C90,,auto,_._12Unk_8010D8D4 (rename pending)
+func_8010D8D4,func,,8010D8D4,8010DAD4,,src/seg2/tu_D5C90,,auto,__12Unk_8010D8D4 (rename pending)
 func_8010D920,func,,8010D920,8010DB20,,src/seg2/tu_D5D00,,auto,
 func_8010D944,func,,8010D944,8010DB44,,src/seg2/tu_D5D00,,auto,
 func_8010D984,func,,8010D984,8010DB84,,src/seg2/tu_D5D00,,auto,

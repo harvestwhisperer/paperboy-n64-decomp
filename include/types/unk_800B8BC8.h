@@ -74,6 +74,9 @@ class Unk_800B8BC8 : public Unk_800B4700 {
 
     void func_800FA30C(Vec3f* out) asm("func_800FA30C"); // the world object's position
     void func_800FA530() asm("func_800FA530");               // clears flags bit 0
+    f32 func_800FA2E8() asm("func_800FA2E8");                // the world object's radius
+    s32 func_800F9820() asm("func_800F9820");
+    s32 func_800F9850() asm("func_800F9850");
     s32 func_800F7DC0(Unk_800B8BC8* other, f32* depth, Vec3f* normal, Vec3f* point) asm("func_800F7DC0");
 };
 SIZE_ASSERT(Unk_800B8BC8, 0xD4);

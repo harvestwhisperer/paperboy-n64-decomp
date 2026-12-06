@@ -3,6 +3,8 @@
 
 #include "common.h"
 
+class Unk_800EFEBC;
+
 // tu_B78F0's class with one instance (D_801286B0 while it lives); the base of tu_D9810's
 // effect system. Only what tu_D9810 needs is declared here.
 class Unk_800EFF10 {
@@ -12,6 +14,7 @@ class Unk_800EFF10 {
     Unk_800EFF10() asm("func_800EFF10");
     ~Unk_800EFF10();
 
+    void func_800EF510(Unk_800EFEBC* probe) asm("func_800EF510"); // finds the ground below
     void func_800EFCD4() asm("func_800EFCD4");
     void func_800EFCDC() asm("func_800EFCDC");
 };

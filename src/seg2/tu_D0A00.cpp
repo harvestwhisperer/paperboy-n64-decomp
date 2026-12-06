@@ -10,7 +10,7 @@ static inline Unk_80001820* animOf(Unk_800B8BC8* o) {
 
 #ifdef NON_MATCHING
 // Puts the object where its leader is, facing the same way, in the same state.
-void Unk_800BB290::vfunc4() {  // differs: the last copy's two pointer chains load in the other order
+void Unk_800BB290::vfunc4(s32 dt) {  // differs: the last copy's two pointer chains load in the other order
     Unk_800B9300* leader = obj->leader;
     Vec3f pos = leader->pos;
     Vec3f dir;

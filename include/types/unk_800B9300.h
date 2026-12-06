@@ -15,7 +15,9 @@ class Unk_800B9300 : public Unk_800B8BC8 {
     /* 0x0D7 */ s8 unkD7;
     /* 0x0D8 */ u8 padD8[0xE8 - 0xD8];
     /* 0x0E8 */ void* list; // the object list it collides with (tu_CFE20)
-    /* 0x0EC */ u8 padEC[0x130 - 0xEC];
+    /* 0x0EC */ u8 padEC[0x11C - 0xEC];
+    /* 0x11C */ GolWorldEntity* target;
+    /* 0x120 */ u8 pad120[0x130 - 0x120];
     /* 0x130 */ Vec3f vel;
     /* 0x13C */ f32 speed;
     /* 0x140 */ u8 pad140[0x144 - 0x140];
@@ -45,9 +47,12 @@ class Unk_800B9300 : public Unk_800B8BC8 {
     virtual void vfunc58() asm("func_800FFCF4");
     virtual void vfunc59(u8 event) asm("func_80100E50");
 
+    void func_800FB8D0(s32 key) asm("func_800FB8D0");
     void func_800FEFFC(s32 arg) asm("func_800FEFFC");
     s32 func_80100FF0(s32 key) asm("func_80100FF0");
     s32 func_80101078(s32 key) asm("func_80101078");
+    GolWorldEntity* func_80100AEC() asm("func_80100AEC");   // target
+    void func_80100BB4(Vec3f* out) asm("func_80100BB4");    // the target's position
 };
 SIZE_ASSERT(Unk_800B9300, 0x14C);
 

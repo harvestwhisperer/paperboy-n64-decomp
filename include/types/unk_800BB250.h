@@ -12,7 +12,7 @@ class Unk_800BB250 : public Unk_800BB200 {
   public:
     /* 0xC */ GolWorldEntity* target;
 
-    virtual void vfunc4() asm("func_801083D0");
+    virtual void vfunc4(s32 dt) asm("func_801083D0");
     ~Unk_800BB250();
     Unk_800BB250() asm("func_80108574");
     virtual void vfunc3() asm("func_801085B4");

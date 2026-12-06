@@ -12,7 +12,7 @@ class Unk_800BB290 : public Unk_800BB200 {
 
     virtual void vfunc2(void* arg) asm("func_80108800"); // first: the key function
     virtual void vfunc3() asm("func_801087A0");
-    virtual void vfunc4() asm("func_80108620");
+    virtual void vfunc4(s32 dt) asm("func_80108620");
     ~Unk_800BB290();
     Unk_800BB290() asm("func_80108760");
 };

@@ -143,3 +143,4 @@ func_80116CD8,src/seg2/tu_DE960,3,unverified draft of the OBB separating-axis te
 func_8004B63C,src/main/tu_4C060,1,this and arg in s0/s1 swapped
 func_80107A40,src/seg2/tu_CFE20,1,matches; needs the player field Unk_80128FD8::unk254 (worker R3)
 func_80108620,src/seg2/tu_D0A00,1,the last copy's two pointer chains load in the other order
+func_80108810,src/seg2/tu_D0BF0,3,unverified draft (0xAB8 vs 0xAF4)
