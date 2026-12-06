@@ -7783,8 +7783,8 @@ func_80118D38,func,,80118D38,80118F38,,src/seg2/tu_E0240,,auto,
 func_80118DD8,func,,80118DD8,80118FD8,,src/seg2/tu_E0240,,auto,
 func_80118E6C,func,,80118E6C,8011906C,,src/seg2/tu_E0240,,auto,
 func_80118F60,func,,80118F60,80119160,,src/seg2/tu_E0240,,auto,
-func_80119004,func,,80119004,80119204,,src/seg2/tu_E0240,,auto,
-func_80119048,func,,80119048,80119248,,src/seg2/tu_E0240,,auto,
+func_80119004,func,,80119004,80119204,,src/seg2/tu_E0240,,auto,_._12Unk_80119048 (rename pending)
+func_80119048,func,,80119048,80119248,,src/seg2/tu_E0240,,auto,__12Unk_80119048 (rename pending)
 func_80119080,func,,80119080,80119280,,src/seg2/tu_E1460,,auto,
 func_801190B4,func,,801190B4,801192B4,,src/seg2/tu_E1460,,auto,
 func_801190EC,func,,801190EC,801192EC,,src/seg2/tu_E1460,,auto,
