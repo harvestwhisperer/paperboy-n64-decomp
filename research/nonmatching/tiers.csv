@@ -189,3 +189,21 @@ func_80101E00,src/seg2/tu_C2F00,1,matches; needs the vtable's atlas name (_vt.12
 func_800F55C0,src/seg2/tu_BD9A0,2,search loop and array growth laid out differently
 func_800F5708,src/seg2/tu_BD9A0,2,search loop and array growth laid out differently
 func_800F5CF8,src/seg2/tu_BD9A0,2,the flag tests' branch layout
+func_800F5FD0,src/seg2/tu_BE2F0,1,the subscriber word's register
+func_800F615C,src/seg2/tu_BE2F0,2,the variable's value: the ROM keeps the s8 of sub != 0 differently
+func_800F639C,src/seg2/tu_BE2F0,2,branch layout of the two ranks
+func_800F65F8,src/seg2/tu_BE2F0,2,the search loop's layout (0x10 bytes shorter)
+func_800F677C,src/seg2/tu_BE2F0,2,the search loop's layout (0x18 bytes shorter)
+func_800F6898,src/seg2/tu_BE2F0,1,one instruction scheduled differently
+func_800F6A30,src/seg2/tu_BE2F0,1,the order of the counters' stores
+func_800F6BA0,src/seg2/tu_BE2F0,2,the save-table loop and the empty count loop
+func_800F6EE0,src/seg2/tu_BE2F0,1,the index register at the return
+func_800F7114,src/seg2/tu_BE2F0,2,the empty loop after the subscriptions
+func_800F71BC,src/seg2/tu_BE2F0,2,the save words' bit packing
+func_800F727C,src/seg2/tu_BE2F0,2,the load loop's pointers
+func_800F7344,src/seg2/tu_BE2F0,1,the order of the counters' stores
+func_800F785C,src/seg2/tu_BE2F0,2,the path buffer's initialisation
+func_800F79A8,src/seg2/tu_BE2F0,1,the houses' construction loop and the stores around it
+func_800F7AAC,src/seg2/tu_BE2F0,2,the search loop's layout
+func_800F7AE8,src/seg2/tu_BE2F0,2,the search loop's layout
+func_800F7B38,src/seg2/tu_BE2F0,1,the count's store and the size's mask
