@@ -4,6 +4,8 @@
 #include "common.h"
 #include "types/unk_800B8BC8.h"
 
+class Unk_800BC8F8;
+
 // What Unk_800B9300's unk110 points to (func_80100DB8): three words.
 struct Unk_800B9300_Link {
     /* 0x0 */ s32 unk0;

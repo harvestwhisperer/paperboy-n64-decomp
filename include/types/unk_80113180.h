@@ -10,6 +10,7 @@ class Unk_80113180 {
 
     Unk_80113180() asm("func_80113180");
     ~Unk_80113180();
+    void func_80112E90(Unk_80113180* src) asm("func_80112E90"); // copies src into it
 };
 SIZE_ASSERT(Unk_80113180, 0x30);
 

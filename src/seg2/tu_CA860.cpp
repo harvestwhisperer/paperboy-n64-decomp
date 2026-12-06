@@ -173,7 +173,7 @@ void Unk_80128FD8::vfunc28() {  // differs: unverified draft (register use and o
             case 9: {
                 f32 out;
                 unk518 = 0;
-                func_80112260(unk74, &unk518, p, &unk500, &unk50C, &out);
+                func_80112260(items, &unk518, p, &unk500, &unk50C, &out);
                 FIELD(f32, D_8012765C, 0x454) = out;
                 FIELD(Vec3f, D_8012765C, 0x448) = unk500;
                 break;
@@ -534,7 +534,7 @@ void Unk_80128FD8::vfunc54(Unk_800B8BC8* other) {  // differs: unverified draft 
             unk230 = 0.0f;
             func_8000D270(name, "FXfont2");
             tricks.func_801075A4();
-            fx = func_800F97B8(name);
+            fx = (Unk_800BC8F8*)func_800F97B8(name);
             if (fx != NULL) {
                 switch (FIELD(s32, D_8012765C, 0x2B4)) {
                     case 0:
@@ -749,7 +749,7 @@ void Unk_80128FD8::func_80105D84() {
 
 // Whether the ground under the player is a ramp (0x8D, 0x9F, 0xA0).
 s32 Unk_80128FD8::func_80105E24() {
-    s32 kind = func_800EB390(FIELD(void*, trackObjs, 0x18), unkD6);
+    s32 kind = func_800EB390(FIELD(void*, obj, 0x18), unkD6);
     if (kind == 0x8D || kind == 0x9F || kind == 0xA0) {
         return 1;
     }
@@ -767,7 +767,7 @@ void Unk_80128FD8::func_80105EB4(const char* str) {
     Unk_800BC8F8* fx;
 
     func_8000D270(name, D_800BA63C);
-    fx = func_800F97B8(name);
+    fx = (Unk_800BC8F8*)func_800F97B8(name);
     if (fx != NULL) {
         fx->func_8011A580(str, (s32)this);
     }
@@ -1133,7 +1133,7 @@ void Unk_80128FD8::func_80106C74() {
 // Plays the effect `name` if it is not empty.
 void Unk_80128FD8::func_80106D08(const char* name) {
     if (*name != 0) {
-        func_800F97B8(name)->func_8011A760(0, NULL, -1);
+        ((Unk_800BC8F8*)func_800F97B8(name))->func_8011A760(0, NULL, -1);
     }
 }
 
@@ -1174,7 +1174,7 @@ s32 Unk_80128FD8::func_80106DA0(s32 n) {  // differs: the slot goes to $a2 (the 
     {
         char name[8];
         func_8000D270(name, D_800BA478);
-        func_800F97B8(name)->func_8011A760(0, NULL, -1);
+        ((Unk_800BC8F8*)func_800F97B8(name))->func_8011A760(0, NULL, -1);
     }
     cur += n;
     if (max < cur) {
@@ -1195,7 +1195,7 @@ s32 Unk_80128FD8::func_80106EA4(s32 n) {
         vfunc44(0xBF);
         func_80101030(0x3A, n);
         func_8000D270(name, D_800BA46C);
-        func_800F97B8(name)->func_8011A760(0, NULL, -1);
+        ((Unk_800BC8F8*)func_800F97B8(name))->func_8011A760(0, NULL, -1);
         return 1;
     }
     return 0;

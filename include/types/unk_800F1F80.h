@@ -3,6 +3,8 @@
 
 #include "common.h"
 
+struct Unk_800C79C0;
+
 class Unk_800F1B78;
 
 // tu_BA020: a growing list of tu_B8300's 0x90-byte objects (Unk_800F1B78), each knowing its
@@ -17,7 +19,7 @@ class Unk_800F1F80 {
     Unk_800F1F80() asm("func_800F1F80");
     ~Unk_800F1F80();
 
-    Unk_800F1B78* func_800F1C40(s32 arg) asm("func_800F1C40");
+    Unk_800F1B78* func_800F1C40(Unk_800C79C0* desc) asm("func_800F1C40");
     u8 func_800F1D78(Unk_800F1B78* obj) asm("func_800F1D78");
     void func_800F1E1C(Unk_800F1B78* obj) asm("func_800F1E1C");
     void func_800F1EA0() asm("func_800F1EA0");

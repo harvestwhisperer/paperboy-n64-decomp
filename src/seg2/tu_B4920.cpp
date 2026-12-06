@@ -431,7 +431,7 @@ void func_800ED448(Unk_800B8BC8* a, Unk_800B8BC8* b, f32 depth, Vec3f normal, Ve
     TriData triA;
     TriData triB;
 
-    if (a == b->unk8C || b == a->unk8C || depth < 0.0625f) {
+    if (a == b->parent || b == a->parent || depth < 0.0625f) {
         return;
     }
     D_801286A0++;
@@ -485,7 +485,7 @@ void func_800ED604(Unk_800B8BC8* a, Unk_800B8BC8* b, f32 t) {  // differs: draft
     s32 ka;
     s32 kb;
 
-    if (a == b->unk8C || b == a->unk8C) {
+    if (a == b->parent || b == a->parent) {
         return;
     }
     kb = b->desc->unk64;

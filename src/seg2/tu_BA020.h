@@ -5,6 +5,7 @@
 
 class Unk_800F1F80;
 struct Unk_800CEAC0;
+struct Unk_800C79C0;
 
 #ifdef __cplusplus
 extern "C" {

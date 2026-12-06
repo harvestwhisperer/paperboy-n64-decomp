@@ -6,7 +6,7 @@
 #include "src/seg2/tu_BA020.h"
 
 // Makes an object in the next slot (growing the list by 20) and gives it `arg`.
-Unk_800F1B78* Unk_800F1F80::func_800F1C40(s32 arg) {
+Unk_800F1B78* Unk_800F1F80::func_800F1C40(Unk_800C79C0* desc) {
     if (count >= capacity) {
         Unk_800F1B78** grown = new Unk_800F1B78*[capacity + 20];
         if (capacity != 0) {
@@ -31,7 +31,7 @@ Unk_800F1B78* Unk_800F1F80::func_800F1C40(s32 arg) {
     func_8004B390();
     obj->index = count;
     items[count] = obj;
-    items[count]->unk4 = arg;
+    items[count]->desc = desc;
     count++;
     return obj;
 }
