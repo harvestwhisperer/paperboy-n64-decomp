@@ -1,6 +1,9 @@
 #ifndef UNK_800B6950_H
 #define UNK_800B6950_H
 
+// The vtable stays asm (INCLUDE_RODATA in tu_A2C70): this keeps the compiler from emitting it.
+#pragma interface
+
 #include "common.h"
 #include "types/unk_800B85A8.h"
 #include "types/vector.h"
@@ -11,8 +14,16 @@ class Unk_800DC554;
 struct Unk_800CEAC0;
 struct Unk_800D5E54;
 
-// One entry of a screen manager's action tables (D_80128014..D_80128028, 0x6E ends a table): a
-// result code, an element's name and the element, found by name when the table is chosen.
+// The result code that ends an action table (pal has two more codes).
+#if defined(VERSION_PAL)
+#define UI_ACTIONS_END 0x70
+#else
+#define UI_ACTIONS_END 0x6E
+#endif
+
+// One entry of a screen manager's action tables (D_80128014..D_80128028, UI_ACTIONS_END ends a
+// table): a result code, an element's name and the element, found by name when the table is
+// chosen.
 struct Unk_800B6950_Action {
     /* 0x0 */ s32 result;
     /* 0x4 */ const char* name;
@@ -71,7 +82,7 @@ class Unk_800B6950 : public Unk_800B85A8 {
 
     Unk_800B6950() asm("func_800DFA6C");
     virtual ~Unk_800B6950();
-    virtual void vfunc4(u32 dt) asm("func_800DD6BC");
+    virtual void vfunc4(s32 dt) asm("func_800DD6BC");
     virtual void vfunc5() asm("func_800DC5C0");
     virtual void vfunc6() asm("func_800DE6E8");
 
@@ -89,8 +100,8 @@ class Unk_800B6950 : public Unk_800B85A8 {
     void func_800DE4F4(const char* text) asm("func_800DE4F4");
     void func_800DE5AC() asm("func_800DE5AC");
     void func_800DE6AC(s32 value) asm("func_800DE6AC");
-    void func_800DE7A0(Unk_800B7570* e) asm("func_800DE7A0");
-    void func_800DE7C0(Unk_800B7570* e) asm("func_800DE7C0");
+    Unk_800B7570* func_800DE7A0(Unk_800B7570* e) asm("func_800DE7A0");
+    Unk_800B7570* func_800DE7C0(Unk_800B7570* e) asm("func_800DE7C0");
     void func_800DE7E0(const char* name) asm("func_800DE7E0");
     void func_800DE81C(Unk_800B7570* e) asm("func_800DE81C");
     void func_800DE878() asm("func_800DE878");
@@ -103,7 +114,7 @@ class Unk_800B6950 : public Unk_800B85A8 {
     void func_800DEC5C() asm("func_800DEC5C");
     void func_800DECF0() asm("func_800DECF0");
     void func_800DED84() asm("func_800DED84");
-    void func_800DEE3C(const char* name) asm("func_800DEE3C");
+    s32 func_800DEE3C(const char* name) asm("func_800DEE3C");
     void func_800DEE5C() asm("func_800DEE5C");
     void func_800DEEC8(Unk_800B7570* e) asm("func_800DEEC8");
     void func_800DEF34(Unk_800B8BC8* e) asm("func_800DEF34");
@@ -128,6 +139,56 @@ class Unk_800B6950 : public Unk_800B85A8 {
     Unk_800B7570* func_800DF8BC(Unk_800CEAC0* desc) asm("func_800DF8BC");
     Unk_800B7570* func_800DF944(Unk_800CEAC0* desc) asm("func_800DF944");
     void func_800DF9C8() asm("func_800DF9C8");
+    void func_800DFADC(s32 value) asm("func_800DFADC");
+    Unk_800B7570* func_800DFAE4() asm("func_800DFAE4");
+    char* func_800DFAF0() asm("func_800DFAF0");
+    char* func_800DFAF8() asm("func_800DFAF8");
+    s32 func_800DFB00() asm("func_800DFB00");
+    s32 func_800DFB0C() asm("func_800DFB0C");
+    s32 func_800DFB18() asm("func_800DFB18");
+    char* func_800DFB24() asm("func_800DFB24");
+    char* func_800DFB2C() asm("func_800DFB2C");
+    char* func_800DFB34() asm("func_800DFB34");
+    s32 func_800DFB3C() asm("func_800DFB3C");
+    s32 func_800DFB48() asm("func_800DFB48");
+    Unk_800B7570* func_800DFB54() asm("func_800DFB54");
+    Unk_800B7570* func_800DFB60() asm("func_800DFB60");
+    s32 func_800DFB6C() asm("func_800DFB6C");
+    s32 func_800DFB78() asm("func_800DFB78");
+    s32 func_800DFB84() asm("func_800DFB84");
+    s32 func_800DFB90() asm("func_800DFB90");
+    s32 func_800DFB9C() asm("func_800DFB9C");
+    f32 func_800DFBA8() asm("func_800DFBA8");
+    void func_800DFBB4(Unk_800B7570* e) asm("func_800DFBB4");
+    void func_800DFBBC() asm("func_800DFBBC");
+    void func_800DFBC4(const char* text) asm("func_800DFBC4");
+    void func_800DFBF4(const char* text) asm("func_800DFBF4");
+    void func_800DFC24(s32 value) asm("func_800DFC24");
+    void func_800DFC2C(s32 value) asm("func_800DFC2C");
+    void func_800DFC34(s32 value) asm("func_800DFC34");
+    void func_800DFC3C(s32 value) asm("func_800DFC3C");
+    void func_800DFC44(Unk_800B7570* e) asm("func_800DFC44");
+    void func_800DFC4C(Unk_800B7570* e) asm("func_800DFC4C");
+    void func_800DFC54(s32 value) asm("func_800DFC54");
+    void func_800DFC5C(s32 value) asm("func_800DFC5C");
+    void func_800DFC64(s32 value) asm("func_800DFC64");
+    void func_800DFC6C(s32 value) asm("func_800DFC6C");
+    void func_800DFC74(s32 value) asm("func_800DFC74");
+    void func_800DFC7C(s32 value) asm("func_800DFC7C");
+    void func_800DFC84(s32 value) asm("func_800DFC84");
+    void func_800DFC8C(f32 value) asm("func_800DFC8C");
+    void func_800DFC94(Unk_800B7570* e) asm("func_800DFC94");
+    Unk_800B7570* func_800DFC9C() asm("func_800DFC9C");
+    Unk_800B7570* func_800DFCA8() asm("func_800DFCA8");
+    static Unk_800B6950* func_800DFCB4() asm("func_800DFCB4");
+#if defined(VERSION_PAL)
+    s32 func_pal_800DFCAC() asm("func_pal_800DFCAC");
+#endif
+#if defined(VERSION_PAL)
+    void func_pal_800DFCB8(s32 value) asm("func_pal_800DFCB8");
+#endif
+    s32 func_800DE530(u8 level) asm("func_800DE530");
+    u8 func_800DE778() asm("func_800DE778");
 };
 #if defined(VERSION_PAL)
 SIZE_ASSERT(Unk_800B6950, 0x134);

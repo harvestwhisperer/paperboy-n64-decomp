@@ -51,6 +51,8 @@ class Unk_800DC554 {
     void func_800DB87C(Unk_800CC5A0* names) asm("func_800DB87C");
     void func_800DBCCC(Unk_800CC5A0* names, Unk_800B6950* ui) asm("func_800DBCCC");
     void func_800DBE1C(s8 value, s8 max, const char* name) asm("func_800DBE1C");
+    void func_800DBFD0() asm("func_800DBFD0");
+    void func_800DC168(u8 n, char* out) asm("func_800DC168");
     void func_800DC024(Unk_801158A8* font, Unk_800CC5A0* names, Unk_800B6950* ui) asm("func_800DC024");
     void func_800DC160() asm("func_800DC160");
     void func_800DC1EC() asm("func_800DC1EC");

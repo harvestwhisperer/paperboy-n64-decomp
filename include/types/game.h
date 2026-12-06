@@ -178,6 +178,8 @@ class Unk_800E3F40 {
     void func_800E2AC0() asm("func_800E2AC0");
     void func_800E3824(s32) asm("func_800E3824");
     void func_800E3BCC(s32) asm("func_800E3BCC");
+    void func_800DFE00() asm("func_800DFE00");
+    void func_800E2F54(u32 dt) asm("func_800E2F54");
 };
 
 // The object at D_801274A0 (paperboy-n64 `ObjF`); full size unknown.

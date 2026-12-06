@@ -878,7 +878,11 @@ INCLUDE_RODATA("src/seg2/tu_AC440", D_800B7128);
 void Unk_800E69AC::func_800E68C4() {
     paks = new Unk_800B7128;
     screen[0] = '\0';
-    paks->func_80049208(D_8006AB04->unk48->vfunc13(), 0x3544, 0x4E595045);
+#if defined(VERSION_PAL)
+    paks->func_80049208(D_8006AB04->unk48->vfunc13(), 0x3544, 0x4E595050); // "NYPP"
+#else
+    paks->func_80049208(D_8006AB04->unk48->vfunc13(), 0x3544, 0x4E595045); // "NYPE"
+#endif
     unkC0C = 0;
     mode = 0;
     lastStatus = 0;

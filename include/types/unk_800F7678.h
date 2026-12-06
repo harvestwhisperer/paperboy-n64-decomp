@@ -16,6 +16,7 @@ struct Unk_800F7678_Entry {
 // tu_BE2F0's object at D_80128720 (tu_CA860): func_800F7678 hands out its next free slot.
 struct Unk_800F7678 {
     Unk_800F7678_Entry* func_800F7678() asm("func_800F7678");
+    u8 func_800F77A0() asm("func_800F77A0");
 };
 
 #endif

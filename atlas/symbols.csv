@@ -4463,7 +4463,7 @@ D_800B68F4,rodata,,800B68F4,800B69EC,,src/seg2/tu_A2C70,,auto,
 jtbl_800B68F8,rodata,,800B68F8,800B69F0,,src/seg2/tu_A2C70,,auto,
 D_800B6948,rodata,,800B6948,800B6A40,,src/seg2/tu_A2C70,,auto,
 D_800B694C,rodata,,800B694C,800B6A44,,src/seg2/tu_A2C70,,auto,
-D_800B6950,rodata,,800B6950,800B6A48,,src/seg2/tu_A2C70,,auto,
+D_800B6950,rodata,,800B6950,800B6A48,,src/seg2/tu_A2C70,,auto,_vt.12Unk_800B6950 (rename pending)
 D_800B6990,rodata,,800B6990,800B6A80,,src/seg2/tu_A80B0,,auto,object start before the first referenced label
 D_800B6998,rodata,,800B6998,800B6A88,,src/seg2/tu_A80B0,,auto,
 D_800B699C,rodata,,800B699C,800B6A8C,,src/seg2/tu_A80B0,,auto,
@@ -6321,7 +6321,7 @@ func_800DC418,func,,800DC418,800DC548,,src/seg2/tu_A2C70,,auto,
 func_800DC4D4,func,,800DC4D4,800DC604,,src/seg2/tu_A2C70,,auto,
 func_800DC508,func,,800DC508,800DC638,,src/seg2/tu_A2C70,,auto,
 func_800DC518,func,,800DC518,800DC648,,src/seg2/tu_A2C70,,auto,
-func_800DC528,func,,800DC528,800DC658,,src/seg2/tu_A2C70,,auto,
+func_800DC528,func,,800DC528,800DC658,,src/seg2/tu_A2C70,,auto,_._12Unk_800DC554 (rename pending)
 func_800DC554,func,,800DC554,800DC684,,src/seg2/tu_A2C70,,auto,
 func_800DC5C0,func,,800DC5C0,800DC6F0,,src/seg2/tu_A2C70,,auto,
 func_800DC944,func,,800DC944,800DCAEC,,src/seg2/tu_A2C70,,auto,

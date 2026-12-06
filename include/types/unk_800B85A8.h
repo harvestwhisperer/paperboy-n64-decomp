@@ -20,7 +20,7 @@ class Unk_800B85A8 : public Unk_800B48A8 {
 
     Unk_800B85A8() asm("func_800EB688");
     virtual ~Unk_800B85A8();
-    virtual void vfunc4(u32 dt) = 0;
+    virtual void vfunc4(s32 dt) = 0;
     virtual void vfunc5() asm("func_800EB700");
     virtual void vfunc6() asm("func_800EB858");
 
