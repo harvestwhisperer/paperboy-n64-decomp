@@ -148,3 +148,4 @@ func_800D4808,src/seg2/tu_9CA70,1,addu operand order (ROM map + offset)
 func_800D00E0,src/seg2/tu_984C0,2,series-loop register allocation; the blends' temporaries are written through a pointer register
 func_800D0340,src/seg2/tu_984C0,1,float register allocation
 func_800D0430,src/seg2/tu_984C0,1,float register allocation
+func_800D4090,src/seg2/tu_9C470,1,"float registers of the camera window; the viewport top store is scheduled before the first device call"

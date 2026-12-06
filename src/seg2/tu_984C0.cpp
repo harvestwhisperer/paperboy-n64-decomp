@@ -1,6 +1,6 @@
 #include "common.h"
 #include "types/unk_800B4B20.h"
-#include "types/gol_camera_base.h"
+#include "types/camera/n64_camera.h"
 #include "types/game.h"
 #include "src/seg2/tu_984C0.h"
 #include "src/seg2/tu_9C470.h"
