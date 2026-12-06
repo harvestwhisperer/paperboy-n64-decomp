@@ -489,3 +489,24 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   declare the callee with the parameter (`Unk_8004D350::func_8004CF78(s32)`).
 - `new T[n]` of a class with an implicit inline constructor and a destructor gives the ROM's
   cookie, loop and inlined base/member constructors (`func_8002DCD0`, `func_8004D24C`).
+- In-class bodies of a non-polymorphic class under `#pragma implementation` came out in reverse
+  declaration order (tu_97030's event class, three bodies); defined `inline` out of class in the
+  `.cpp` (before their first caller, so they are still inlined) they come out in reverse
+  definition order, which `gen_c --check` also sees (`Unk_800CFC7C`).
+- A global the ROM loads before stores through `this` (which could alias it) is read into a
+  local at that point in the source; reading it later where it is used gives a late load
+  (`func_800CEEFC`: `GameSubContext* sub = D_8006AB10;` before the `shown` ladder).
+- A method one caller calls with an extra argument it ignores (the ROM sets `$a1` there and not
+  at another call): declare both forms with the same asm label (`Unk_800CFBA0::func_800CF644`).
+- `switch` range tests come out `slti` on an `s32` and `sltiu` on a `u32` operand: the ROM's
+  `sltiu` needs `switch ((u32)field)` (`func_800CCD18`).
+- `if (i == 0) { if (x != 0) return 1; } return 0;` gives the ROM's `bnel` with the 0 in the delay
+  slot and a branch on `x`; `return i == 0 && x != 0` and flag forms fold into `sltu`
+  (`func_800CCD18`).
+- A loop whose head reads `a = active` into one register and then copies it to the loop's own
+  (`addu $a1, $a0`) is `while (1) { T* head = active; if (head == NULL || ...) break; e = head; ...}`
+  (`func_800CF778`, tier 1 still).
+- A struct copy the ROM does with integer `lw`/`sw` of a local `Vec3f` is `dst = local;`; the
+  component form uses `lwc1`/`swc1` (`func_80118DD8`).
+- An unused argument register at a call site with no visible setter: the callee's other caller
+  passes something there; give the method an unused parameter only where the ROM sets it.
