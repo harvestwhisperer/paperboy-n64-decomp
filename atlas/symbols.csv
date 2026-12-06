@@ -4197,7 +4197,8 @@ D_800B5710,rodata,,800B5710,800B57D0,,src/seg2/tu_9D0B0,,auto,
 D_800B5714,rodata,,800B5714,800B57D4,,src/seg2/tu_9D0B0,,auto,
 D_800B5718,rodata,,800B5718,800B57D8,,src/seg2/tu_9D0B0,,auto,
 D_800B571C,rodata,,800B571C,800B57DC,,src/seg2/tu_9D0B0,,auto,
-D_800B5720,rodata,,800B5720,800B57E0,,src/seg2/tu_9D0B0,,auto,
+D_800B5720,rodata,,800B5720,800B57E0,,src/seg2/tu_9D0B0,literal,auto,
+D_800B5724,rodata,,800B5724,800B57E4,,pad/seg2_800B5724,,auto,linker padding after tu_9D0B0's .rodata
 D_800B5730,rodata,,800B5730,800B57F0,,src/seg2/tu_9E2B0,,auto,"""NULL"", unreferenced: a literal of an inline function in a header the TU includes (the UI hub's?)"
 D_800B5738,rodata,,800B5738,800B57F8,0x80,src/seg2/tu_9E2B0,literal,auto,jump table of func_800D5ED0's switch (32 cases)
 D_800B57B8,rodata,,800B57B8,800B5878,0x30,src/seg2/tu_9E2B0,,auto,_vt.12Unk_800B57B8 (rename pending); Unk_800B57B8's vtable
@@ -6142,10 +6143,10 @@ func_800D5BD4,func,,800D5BD4,800D5D04,,src/seg2/tu_9D0B0,,auto,
 func_800D5C74,func,,800D5C74,800D5DA4,,src/seg2/tu_9D0B0,,auto,
 func_800D5D3C,func,,800D5D3C,800D5E6C,,src/seg2/tu_9D0B0,,auto,
 func_800D5DB8,func,,800D5DB8,800D5EE8,,src/seg2/tu_9D0B0,,auto,
-func_800D5E04,func,,800D5E04,800D5F34,,src/seg2/tu_9D0B0,,auto,
+func_800D5E04,func,,800D5E04,800D5F34,,src/seg2/tu_9D0B0,,auto,_._12Unk_800D5E54 (rename pending); destructor
 func_800D5E54,func,,800D5E54,800D5F84,,src/seg2/tu_9D0B0,,auto,
-func_800D5E90,func,,800D5E90,800D5FC0,,src/seg2/tu_9D0B0,,auto,
-func_800D5EB4,func,,800D5EB4,800D5FE4,,src/seg2/tu_9D0B0,,auto,
+func_800D5E90,func,,800D5E90,800D5FC0,,src/seg2/tu_9D0B0,,auto,_._17Unk_800D5E54_Port (rename pending); the port's destructor (#pragma implementation copy)
+func_800D5EB4,func,,800D5EB4,800D5FE4,,src/seg2/tu_9D0B0,,auto,__17Unk_800D5E54_Port (rename pending); the port's constructor (#pragma implementation copy)
 func_800D5ED0,func,,800D5ED0,800D6000,,src/seg2/tu_9E2B0,,auto,
 func_800D60D0,func,,800D60D0,800D6200,,src/seg2/tu_9E2B0,,auto,
 func_800D60D8,func,,800D60D8,800D6208,,src/seg2/tu_9E2B0,,auto,
@@ -8274,9 +8275,9 @@ D_801276A0,data,,801276A0,801278A0,,src/seg2/tu_9D0B0,,auto,
 D_801276A8,data,,801276A8,801278A8,,src/seg2/tu_9D0B0,,auto,
 D_801276C8,data,,801276C8,801278C8,,src/seg2/tu_9D0B0,,auto,
 D_801276E8,data,,801276E8,801278E8,,src/seg2/tu_9D0B0,,auto,
-D_80127700,data,,80127700,80127900,,src/seg2/tu_9D0B0,,auto,
-D_80127704,data,,80127704,80127904,,src/seg2/tu_9D0B0,,auto,
-D_80127708,data,,80127708,80127908,,src/seg2/tu_9D0B0,,auto,
+D_80127700,data,,80127700,80127900,,src/seg2/tu_9D0B0,,auto,Unk_800D5E54* (the input router)
+D_80127704,data,,80127704,80127904,,src/seg2/tu_9D0B0,,auto,f32: the stick x func_800D4E54 saw last
+D_80127708,data,,80127708,80127908,,src/seg2/tu_9D0B0,,auto,f32: the stick y func_800D4E54 saw last
 D_80127710,data,,80127710,80127910,,,,auto,
 D_80127730,data,,80127730,80127930,,src/seg2/tu_9E530,,auto,
 D_80127738,data,,80127738,80127938,,src/seg2/tu_9E530,,auto,

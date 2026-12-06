@@ -103,7 +103,7 @@ s32 Unk_800B56C8::vfunc3() {
 }
 
 void Unk_800B56C8::vfunc4(s32 a) {
-    unk68->vfunc61(a, unk54[0], unk54[1], 0);
+    unk68->vfunc61(a, axes[0], axes[1], 0);
 }
 
 void Unk_800B56C8::vfunc2() {
@@ -115,10 +115,10 @@ void Unk_800B56C8::vfunc5() {
 void Unk_800B56C8::vfunc1() {
     s32 i;
     for (i = 0; i < 6; i++) {
-        ((s32*)unk1C)[i] = 0;
+        ((s32*)maps)[i] = 0;
     }
     for (i = 0; i < 2; i++) {
-        unk54[i] = 0;
+        axes[i] = 0;
     }
     vfunc2();
 }

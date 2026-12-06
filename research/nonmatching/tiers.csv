@@ -149,3 +149,13 @@ func_800D00E0,src/seg2/tu_984C0,2,series-loop register allocation; the blends' t
 func_800D0340,src/seg2/tu_984C0,1,float register allocation
 func_800D0430,src/seg2/tu_984C0,1,float register allocation
 func_800D4090,src/seg2/tu_9C470,1,"float registers of the camera window; the viewport top store is scheduled before the first device call"
+func_800D4CD0,src/seg2/tu_9D0B0,2,port loop counter/offset registers; flags set through a computed address (offset + this)
+func_800D4DA0,src/seg2/tu_9D0B0,2,the ROM reloads the port's flags for each test (offset + this)
+func_800D4E54,src/seg2/tu_9D0B0,1,handler and device swap saved registers; float zero register
+func_800D5224,src/seg2/tu_9D0B0,1,this and the bound handler swap saved registers
+func_800D5358,src/seg2/tu_9D0B0,2,loop counter and pointer registers differ; six instructions shorter
+func_800D5668,src/seg2/tu_9D0B0,2,port loop address computation (offset + this; flags reloaded)
+func_800D5760,src/seg2/tu_9D0B0,1,the maps element address is copied to a second register (as in func_800D47B0)
+func_800D5B20,src/seg2/tu_9D0B0,2,the ROM reloads the port's flags for each test (offset + this)
+func_800D5BD4,src/seg2/tu_9D0B0,2,the ROM reloads the port's flags for each test (offset + this)
+func_800D5C74,src/seg2/tu_9D0B0,2,the port's address is offset + this

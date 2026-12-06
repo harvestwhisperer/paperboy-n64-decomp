@@ -38,14 +38,14 @@ void Unk_800B55D8::func_800D4740(s32 i, Unk_800B55D8_Sub v) {
 }
 
 #ifdef NON_MATCHING
-static inline void Unk_800B55D8_set1C(Unk_800B55D8* self, s32 i, s32 a, s32 b) {
-    self->unk1C[i].unk0 = a;
-    self->unk1C[i].unk4 = b;
+static inline void Unk_800B55D8_setMaps(Unk_800B55D8* self, s32 i, u16* buttons, u16* axes) {
+    self->maps[i].buttons = buttons;
+    self->maps[i].axes = axes;
 }
 
-void Unk_800B55D8::func_800D4760(Unk_800B55D8_Sub* src) {  // differs: one pointer for both fields; ROM keeps two offsets added to this
+void Unk_800B55D8::func_800D4760(Unk_800B55D8_Maps* src) {  // differs: one pointer for both fields; ROM keeps two offsets added to this
     for (s32 i = 0; i < 3; i++) {
-        Unk_800B55D8_set1C(this, i, src[i].unk0, src[i].unk4);
+        Unk_800B55D8_setMaps(this, i, src[i].buttons, src[i].axes);
     }
 }
 #else
@@ -53,9 +53,9 @@ INCLUDE_ASM("src/seg2/tu_9CA70", func_800D4760);
 #endif
 
 #ifdef NON_MATCHING
-void Unk_800B55D8::func_800D47B0(s32 i, s32 a, s32 b) {  // differs: ROM copies the element address to a second register
-    unk1C[i].unk0 = a;
-    unk1C[i].unk4 = b;
+void Unk_800B55D8::func_800D47B0(s32 i, u16* buttons, u16* axes) {  // differs: ROM copies the element address to a second register
+    maps[i].buttons = buttons;
+    maps[i].axes = axes;
 }
 #else
 INCLUDE_ASM("src/seg2/tu_9CA70", func_800D47B0);
