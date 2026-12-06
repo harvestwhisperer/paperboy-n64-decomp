@@ -489,3 +489,12 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   declare the callee with the parameter (`Unk_8004D350::func_8004CF78(s32)`).
 - `new T[n]` of a class with an implicit inline constructor and a destructor gives the ROM's
   cookie, loop and inlined base/member constructors (`func_8002DCD0`, `func_8004D24C`).
+- A loop counter zeroed by the `for` initialiser lands in the delay slot of the call before
+  the loop, as the ROM has; declared and zeroed earlier (`u32 i = 0;` at the top) it is
+  scheduled before the call's argument setup (tu_BD9A0 `func_800F5858`, `func_800F59C4`).
+- A method that ignores an argument the callee still gets (`func_8010185C(key)` passes its own
+  `$a1` on to `func_800EC3E0` without setting it): the ROM's missing `li $a1` means the
+  argument is the caller's parameter, not a constant (tu_C2F00).
+- Self tail recursion in a `void` function stays a `jal` here (with or without
+  `return f(...)`); the ROM's jump back to the top (`j func_800F5218`, no frame) is not
+  reproduced yet (tu_BCFA0).
