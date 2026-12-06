@@ -185,3 +185,6 @@ func_800E8DF0,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8DF0__1
 func_800E8E84,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8E84__12Unk_800E84B4l
 func_800E8F18,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8F18__12Unk_800E84B4l
 func_800E8FAC,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8FAC__12Unk_800E84B4l
+func_800D8A30,src/seg2/tu_9FDA0,1,matches; needs its atlas name _._12Unk_800D8A54
+func_800D8C94,src/seg2/tu_9FDA0,1,v0/v1 swapped in the modulo by 3
+func_800D9898,src/seg2/tu_9FDA0,1,matches; needs its atlas name _._12Unk_800D991C

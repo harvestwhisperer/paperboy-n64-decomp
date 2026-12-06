@@ -78,6 +78,7 @@ class Unk_800E69AC {
     void func_800E5BB8() asm("func_800E5BB8");
     s32 func_800E6510() asm("func_800E6510");
     s32 func_800E6750() asm("func_800E6750");
+    void func_800E4A34() asm("func_800E4A34");
 };
 
 // tu_93B60: the game's working directory (its one instance is D_801272F0): a path, pushed and

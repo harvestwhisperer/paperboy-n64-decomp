@@ -11,9 +11,21 @@ void func_800D8890(u32);
 void func_800D956C(s32);
 void func_800D962C(s32);
 void func_800D9700(s32);
-void func_800D9890(Unk_800D991C*);
 void func_800D9898(Unk_800D991C*, s32);
 extern Unk_800E69AC* D_80127954;
+extern Unk_800D991C* D_80127970;
+extern Unk_800D8A54_Handler D_80127974[41];
+void func_800D8C94(u32 arg);
+void func_800D8F38(s32);
+void func_800D9214(Unk_800D92D4* table, const char* name);
+int func_800D92D4(const void* a, const void* b);
+void func_800D945C(u8 volume);
+void func_800D9658(s32);
+void func_800D966C(s32);
+void func_800D9680(s32);
+void func_800D96C0(s32);
+void func_800D9870(u8 value);
+void func_800D9880(u8 value);
 }
 
 #endif
