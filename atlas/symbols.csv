@@ -4164,7 +4164,7 @@ D_800B52F4,rodata,,800B52F4,800B53B4,,src/seg2/tu_9BBD0,,auto,
 D_800B52F8,rodata,,800B52F8,800B53B8,,src/seg2/tu_9BBD0,,auto,
 D_800B52FC,rodata,,800B52FC,800B53BC,,src/seg2/tu_9BBD0,,auto,
 D_800B5300,rodata,,800B5300,800B53C0,,src/seg2/tu_9BBD0,,auto,
-D_800B5308,rodata,,800B5308,800B53C8,,src/seg2/tu_9BBD0,,auto,
+D_800B5308,rodata,,800B5308,800B53C8,,src/seg2/tu_9BBD0,,auto,_vt.12Unk_800B5308 (rename pending); Unk_800B5308's vtable
 D_800B5580,rodata,,800B5580,800B5640,,src/seg2/tu_9C470,,auto,
 D_800B5584,rodata,,800B5584,800B5644,,src/seg2/tu_9C470,,auto,
 D_800B5588,rodata,,800B5588,800B5648,,src/seg2/tu_9C470,,auto,
@@ -6076,8 +6076,8 @@ func_800D37CC,func,,800D37CC,800D38FC,,src/seg2/tu_98F50,,auto,
 func_800D37D8,func,,800D37D8,800D3908,,src/seg2/tu_98F50,,auto,
 func_800D37F0,func,,800D37F0,800D3920,,src/seg2/tu_9BBD0,,auto,
 func_800D3F48,func,,800D3F48,800D4078,,src/seg2/tu_9BBD0,,auto,
-func_800D3F64,func,,800D3F64,800D4094,,src/seg2/tu_9BBD0,,auto,
-func_800D3F90,func,,800D3F90,800D40C0,,src/seg2/tu_9BBD0,,auto,
+func_800D3F64,func,,800D3F64,800D4094,,src/seg2/tu_9BBD0,,auto,_._12Unk_800B5308 (rename pending); destructor
+func_800D3F90,func,,800D3F90,800D40C0,,src/seg2/tu_9BBD0,,auto,constructor (__12Unk_800B5308)
 func_800D3FCC,func,,800D3FCC,800D40FC,,src/seg2/tu_9BBD0,,auto,
 func_800D3FD4,func,,800D3FD4,800D4104,,src/seg2/tu_9BBD0,,auto,
 func_800D3FE4,func,,800D3FE4,800D4114,,src/seg2/tu_9BBD0,,auto,
@@ -8268,7 +8268,7 @@ D_80127644,data,,80127644,80127844,,src/seg2/tu_98F50,,auto,
 D_80127654,data,,80127654,80127854,,src/seg2/tu_98F50,,auto,
 D_80127658,data,,80127658,80127858,,src/seg2/tu_98F50,,auto,
 D_8012765C,data,,8012765C,8012785C,,src/seg2/tu_98F50,,auto,
-D_80127660,data,,80127660,80127860,,src/seg2/tu_9BBD0,,auto,
+D_80127660,data,,80127660,80127860,,src/seg2/tu_9BBD0,,auto,Unk_800B5308* (tu_9BBD0's free camera driver)
 D_80127670,data,,80127670,80127870,,src/seg2/tu_9C470,,auto,Unk_800D4674* (the camera rig)
 D_80127680,data,,80127680,80127880,,,,auto,
 D_801276A0,data,,801276A0,801278A0,,src/seg2/tu_9D0B0,,auto,

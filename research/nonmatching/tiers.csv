@@ -159,3 +159,4 @@ func_800D5760,src/seg2/tu_9D0B0,1,the maps element address is copied to a second
 func_800D5B20,src/seg2/tu_9D0B0,2,the ROM reloads the port's flags for each test (offset + this)
 func_800D5BD4,src/seg2/tu_9D0B0,2,the ROM reloads the port's flags for each test (offset + this)
 func_800D5C74,src/seg2/tu_9D0B0,2,the port's address is offset + this
+func_800D37F0,src/seg2/tu_9BBD0,2,"float register allocation through the steering updates and the integration (same length)"

@@ -22,10 +22,10 @@ class Unk_800B4B20 : public Unk_800B9300 {
     /* 0x168 */ Vec3f unk168;
     /* 0x174 */ Vec3f unk174;
     /* 0x180 */ Vec3f unk180;
-    /* 0x18C */ s32 unk18C;
-    /* 0x190 */ s32 unk190;
-    /* 0x194 */ s32 unk194;
-    /* 0x198 */ s32 unk198;
+    /* 0x18C */ f32 unk18C;
+    /* 0x190 */ f32 unk190;
+    /* 0x194 */ f32 unk194;
+    /* 0x198 */ f32 unk198;
     /* 0x19C */ f32 unk19C;
     /* 0x1A0 */ f32 unk1A0;
     /* 0x1A4 */ f32 unk1A4;
