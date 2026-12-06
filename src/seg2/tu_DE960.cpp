@@ -348,7 +348,7 @@ void func_80117844(Unk_80117844* box, Vec3f* center, Vec3f* extent, Mat3f* axes)
     box->axes.m[2][2] = axes->m[2][2];
 }
 
-s32 Unk_800BC580::vfunc7(GolWorldEntity* other) {
+s32 Unk_800BC580::vfunc7(GolWorldEntity* other, f32* depth, Vec3f* normal, Vec3f* point) {
     return obj->entity->vfunc7(other);
 }
 

@@ -489,3 +489,23 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   declare the callee with the parameter (`Unk_8004D350::func_8004CF78(s32)`).
 - `new T[n]` of a class with an implicit inline constructor and a destructor gives the ROM's
   cookie, loop and inlined base/member constructors (`func_8002DCD0`, `func_8004D24C`).
+- A u16 parameter is re-truncated (`andi 0xFFFF`) by both the caller and a callee that passes it
+  on; ids passed through raw are `s32` all the way, the `u16` conversion inside the last callee
+  (`Unk_8004D5DC::func_8004D4A4`, tu_BFF50's sound virtuals).
+- `addiu $a0, $a0, 0x98` before testing a member object's field is a local pointer to the member
+  (`Unk_8004D5DC* s = &sounds; if (s->bank != NULL) s->f();`); `sounds.bank` tests first
+  (tu_BFF50 vfunc45-51).
+- Two locals' addresses the ROM keeps in saved registers from before the first call (`addiu $s1,
+  $sp, 0x10` ahead of `getPos`) where one is used only twice: an explicit `Vec3f* p = &pos;`
+  (`func_800F91A0`).
+- `(flags >> 16) & 1` on a `u32` field gives `lhu; andi 1`, `(flags >> 7) & 1` gives `lbu 3;
+  srl 7` (tu_BFF50's in-class accessors).
+- An in-class accessor `if (a) return x; return 0;` lays out differently out of line and inlined;
+  `s32 r; if (a) r = x; else r = 0; return r;` matched both (`func_800FA810`).
+- Locals declared in a loop body keep it top-tested even when only assigned there: declaring
+  `r`, `g`, `b` before the loop gave the ROM's rotated loop (`func_800F92BC`).
+- A body-local result (`s32 differs = cmp(...); if (differs == 0) return p;`) keeps a list
+  search top-tested with the `return NULL` after the loop (`func_800F97B8`).
+- `&colors[i]` in a loop gives the ROM's `a1 = i` set in the branch delay slot; `colors++`
+  orders the argument registers the other way (`func_800F95D4`).
+- `char name[8] = "";` copies the `""` byte from `.rodata` and memsets the other 7.

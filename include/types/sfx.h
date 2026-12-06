@@ -178,12 +178,12 @@ class Unk_8004D5DC {
     /* 0x04 */ Vec3f* pos;
     /* 0x08 */ Unk_8004D7A0* bank;
 
-    void func_8004D380(Unk_8004C158_Owner* owner, u16 id, f32 volume) asm("func_8004D380");
-    s32 func_8004D3EC(Unk_8004C158_Owner* owner, u16 id) asm("func_8004D3EC");
+    void func_8004D380(Unk_8004C158_Owner* owner, s32 id, f32 volume) asm("func_8004D380");
+    s32 func_8004D3EC(Unk_8004C158_Owner* owner, s32 id) asm("func_8004D3EC");
     void func_8004D44C() asm("func_8004D44C");
     void func_8004D478() asm("func_8004D478");
-    s32 func_8004D4A4(u16 id) asm("func_8004D4A4");
-    void func_8004D4C8(Unk_8004C158_Owner* owner, u16 id) asm("func_8004D4C8");
+    s32 func_8004D4A4(s32 id) asm("func_8004D4A4");
+    void func_8004D4C8(Unk_8004C158_Owner* owner, s32 id) asm("func_8004D4C8");
     void func_8004D524() asm("func_8004D524");
     void func_8004D560(const char* bankName, Vec3f* pos) asm("func_8004D560");
     ~Unk_8004D5DC();

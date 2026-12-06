@@ -8,7 +8,7 @@
 #include "src/main/tu_4C630.h"
 #include "src/main/tu_4D0D0.h"
 #include "src/seg2/tu_B00E0.h"
-#include "src/seg2/tu_BFF50.h"
+#include "types/unk_800B8BC8.h"
 #include "src/seg2/tu_CA860.h"
 
 u32 D_80076D30 = 0;
@@ -93,7 +93,7 @@ void Unk_8004C158::func_8004BBE4() {
     if (isPlaying(this)) {
         s32 fade = FALSE;
         if (!((this->owner->flags >> 9) & 1)) {
-            fade = func_800F9458(this->owner) == 0;
+            fade = ((Unk_800B8BC8*)this->owner)->func_800F9458() == 0;
         }
         if (fade) {
             this->fade *= 0.9f;
