@@ -186,3 +186,6 @@ func_80101630,src/seg2/tu_C2F00,2,the switch's layout
 func_80101C1C,src/seg2/tu_C2F00,1,matches; needs the atlas name of func_800EC41C (_._12Unk_800EC440)
 func_80101DDC,src/seg2/tu_C2F00,1,matches; needs its atlas name (_._12Unk_800B9300) and the base destructor and vtable names
 func_80101E00,src/seg2/tu_C2F00,1,matches; needs the vtable's atlas name (_vt.12Unk_800B9300)
+func_800F55C0,src/seg2/tu_BD9A0,2,search loop and array growth laid out differently
+func_800F5708,src/seg2/tu_BD9A0,2,search loop and array growth laid out differently
+func_800F5CF8,src/seg2/tu_BD9A0,2,the flag tests' branch layout

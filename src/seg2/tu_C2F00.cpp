@@ -125,7 +125,7 @@ void Unk_800B9300::vfunc28() {
     Unk_800B8BC8::vfunc28();
     if (func_80101078(0x31) != 0) {
         if (slot != NULL) {
-            func_80101030(0x31, slot->unk0);
+            func_80101030(0x31, slot->subscriber);
         }
     }
     u32 i = 0;
@@ -937,9 +937,9 @@ void Unk_800B9300::func_801006EC() {  // differs: branch layout of the house-tab
     if (desc->flags & 0x1000) {
         GolModelMaterialTable* table;
         if (slot != NULL) {
-            if (slot->unk0 != 0) {
+            if (slot->subscriber != 0) {
                 s32 both = FALSE;
-                if (slot->unk4 != 0 || slot->unk8 != 0) {
+                if (slot->delivered != 0 || slot->bonus != 0) {
                     both = TRUE;
                 }
                 if (!both) {

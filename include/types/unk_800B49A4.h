@@ -6,6 +6,8 @@
 
 #include "common.h"
 
+class Unk_800B4860;
+
 // A timer of a round object (0x1C bytes; Unk_800B9300::timers).
 struct Unk_800CFC7C {
     /* 0x00 */ u8 pad0[0x18];
@@ -27,6 +29,7 @@ class Unk_800B49A4 {
 
     void func_800CF2D0(Unk_800CFC7C* timer, s32 frames) asm("func_800CF2D0");
     s32 func_800CFB3C() asm("func_800CFB3C");
+    void func_800CFA4C(s32 sound, Unk_800B4860* level) asm("func_800CFA4C");
 };
 
 #endif

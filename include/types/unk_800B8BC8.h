@@ -60,7 +60,8 @@ class Unk_800B8BC8 : public Unk_800B4700 {
     /* 0xB0 */ Vec3f startDir;
     /* 0xBC */ Vec3f startUp;
     /* 0xC8 */ s32 unkC8;
-    /* 0xCC */ s32 unkCC;
+    /* 0xCC */ u16 unkCC;        // the days it is shown (tu_BD9A0)
+    /* 0xCE */ u16 padCE;
     /* 0xD0 */ s32 unkD0;
 
     Unk_800B8BC8() asm("func_800FA6E0");
@@ -114,7 +115,7 @@ class Unk_800B8BC8 : public Unk_800B4700 {
     void func_800FA37C() asm("func_800FA37C");
     void func_800FA3DC() asm("func_800FA3DC");
     void func_800FA4B8() asm("func_800FA4B8");
-    void func_800FA530() asm("func_800FA530");
+    void func_800FA530(s32 arg) asm("func_800FA530");
     void func_800FA544() asm("func_800FA544");
 };
 SIZE_ASSERT(Unk_800B8BC8, 0xD4);
