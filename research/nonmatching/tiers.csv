@@ -152,3 +152,12 @@ func_800E9000,src/seg2/tu_B13E0,2,"D_801274A0 kept in two registers in the ROM, 
 func_800E9138,src/seg2/tu_B13E0,1,matches; needs its atlas name _._12Unk_800B78B0
 func_800E915C,src/seg2/tu_B13E0,1,"matches; needs its atlas name __12Unk_800B78B0 (and _vt.12Unk_800B78B0)"
 func_800E91AC,src/seg2/tu_B13E0,2,colour chosen by branch and jump in the ROM; ours sets 1 before the branch
+func_800E6A00,src/seg2/tu_AEDE0,2,the ROM keeps the colour 5 in a register (bnel); frame 8 bytes larger
+func_800E6E74,src/seg2/tu_AEDE0,2,one saved register more; the PBOY.1 test builds a flag
+func_800E6FF8,src/seg2/tu_AEDE0,2,the ROM keeps D_80128010 and D_80127310 in two registers each
+func_800E716C,src/seg2/tu_AEDE0,1,matches; kept asm while func_800E6FF8 (shared MCB literals) is
+func_800E7214,src/seg2/tu_AEDE0,1,matches; kept asm while func_800E6FF8 (shared MCB literals) is
+func_800E72A8,src/seg2/tu_AEDE0,1,matches; kept asm while func_800E6FF8 (shared MCB literals) is
+func_800E7370,src/seg2/tu_AEDE0,1,"matches; needs its atlas name __12Unk_800B72C0 (and _vt.12Unk_800B72C0)"
+func_800E7548,src/seg2/tu_AEDE0,1,matches; kept asm while func_800E6E74 (shared EMPTY literal) is
+func_800E7620,src/seg2/tu_AEDE0,1,matches; needs its atlas name _._12Unk_800B72C0

@@ -954,6 +954,7 @@ segments:
       - [0x7F180, .rodata, src/seg2/tu_AC370]
       - [0x7F330, .rodata, src/seg2/tu_AC440]
       - [0x7F530, .rodata, src/seg2/tu_AEDE0]
+      - [0x7F914, rodatabin, pad/seg2_800B7534]
       - [0x7F920, .rodata, src/seg2/tu_AFA30]
       - [0x7FBC0, .rodata, src/seg2/tu_B00E0]
       - [0x7FC70, .rodata, src/seg2/tu_B13E0]

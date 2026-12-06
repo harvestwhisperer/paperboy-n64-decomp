@@ -11,6 +11,7 @@
 class Unk_80000B78;
 class Unk_80000830;
 class Unk_80003278;
+struct Unk_800051A0;
 
 // Objects GameSubContext creates (paperboy-n64 `Entry98`, `ObjA8`, `ObjA`..`ObjE`); only their
 // sizes and the fields it touches are known.
@@ -85,6 +86,10 @@ class Unk_800E69AC {
     void func_800E5BB8() asm("func_800E5BB8");
     s32 func_800E6510() asm("func_800E6510");
     s32 func_800E6750() asm("func_800E6750");
+    Unk_800051A0* func_800E641C() asm("func_800E641C"); // the pak in use
+    s32 func_800E65C4(s32* err) asm("func_800E65C4");
+    void func_800E67E4(s32 arg) asm("func_800E67E4");
+    void func_800E6830() asm("func_800E6830");
 };
 
 // tu_93B60: the game's working directory (its one instance is D_801272F0): a path, pushed and
