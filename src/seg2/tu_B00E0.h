@@ -3,11 +3,11 @@
 
 #include "common.h"
 #include "types/game.h"
+#include "types/unk_800E84B4.h"
 
 extern "C" {
-extern Unk_80128620* D_80128620;
-void func_800E8438(Unk_800E84B4*);
-void func_800E8440(Unk_800E84B4*);
+extern Unk_800E84B4* D_80128620;
+extern Unk_800E84B4_Cheat D_801284B0[UNK_800E84B4_CHEATS];
 }
 
 #endif

@@ -34,8 +34,8 @@ void func_8004A490(const char* path) {  // differs: register allocation (the ROM
                 readString(&file, first);
                 readString(&file, second);
                 if (id == D_8006AB10->unk158) {
-                    func_800DA5A4(D_80127950, first);
-                    func_800DA588(D_80127950, second);
+                    D_80127950->func_800DA5A4(first);
+                    D_80127950->func_800DA588(second);
                 }
             }
             file.expectToken(TOKEN_CLOSE_BRACE);

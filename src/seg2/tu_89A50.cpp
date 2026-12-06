@@ -36,7 +36,7 @@ void Unk_800B1D20::vfunc3() {  // differs: keeps levelName's address in $s0 (the
     func_8000D2C0(name, levelName);
     strcpy(D_8006AB10->unk17C, name);
     unk18 = new Unk_800D991C;
-    func_800D9890(unk18);
+    unk18->func_800D9890();
     ldb = new Unk_800B4A38;
     ldb->func_800CFEC4("UI", "PREGAME.LDB");
     func_8000D270(dbName, "PREGAME");

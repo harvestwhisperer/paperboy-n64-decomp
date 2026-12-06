@@ -502,3 +502,28 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   (`func_800ECC60`).
 - `if (!f()) r = 0; else { ...; r = 1; } return r;` gives the ROM's `bnez` over a `j` with the 0 in
   the delay slot; early returns put the 0 last (`func_800EF3F4`).
+- `#pragma implementation` emits a class's inline *members* defined in the .cpp (static ones
+  too) at the end of `.text` in reverse order of definition, unreferenced ones included; free
+  `inline` functions are never emitted that way (not in the .cpp, not declared in an interface
+  header, not declared `inline` there). Their literals come out where they are parsed, which
+  orders `.rodata` ahead of the TU's ordinary functions (tu_B00E0's cheat functions; a whole-TU
+  build matched).
+- An inline function's string literals are emitted in every TU that parses its body, used or
+  not: a widely included header with such a body explains the unused "NULL" at the head of many
+  TUs' `.rodata`; bodies with literals belong where only their TU sees them (tu_B00E0).
+- `strcpy(field, "TT1")` is expanded inline; the ROM's `jal strcpy` with a constant source came
+  from a `static inline` setter taking the string as a parameter (`func_800E893C`).
+- `p->field = f()` with `p` a global loads `p` after the call; the ROM's load into a saved
+  register before the call came from `T* p = global; p->field = f();` (`func_800E893C`).
+- A search loop whose found pointer the ROM copies to another saved register (`addu $s3, $s0`)
+  before the compare is written with a `static inline` accessor returning `&entries[i]`
+  (`func_800D8A64`, `func_800D8B50`).
+- `while (!done) { if (i >= n) break; ...; i++; }` gives the ROM's loop with the bound tested
+  at the top and `done` at the bottom (`beqz` back, `i++` in its delay slot); indexing
+  `table[i]` there keeps the base register where an advancing pointer becomes `table + 5`
+  (`func_800D9214`).
+- `if (e != NULL) { e->f(); return 1; } return 0;` gives `bnez` to the call with the 0 return
+  laid out first, as the ROM has (`func_800D8A64`).
+- A deleting destructor's loop over a member array of a class with an empty inline destructor
+  stays as an empty counting loop (`_._12Unk_800E84B4`); a member initialiser (`: count(0)`)
+  gives the store before the array's construction loop.

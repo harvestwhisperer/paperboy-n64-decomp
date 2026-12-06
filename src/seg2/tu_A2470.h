@@ -2,15 +2,10 @@
 #define SRC_SEG2_TU_A2470_H
 
 #include "common.h"
-#include "types/game.h"
+#include "types/unk_800DA834.h"
 
 extern "C" {
-void func_800DA3E8(s32);
-void func_800DA6A8(Unk_800DA834*);
-void func_800DA720(Unk_800DA834*);
-struct Unk_800DA074* func_800DA770(s32 table, const char* name, s32 count);
-void func_800DA588(s32 table, const char* name);
-void func_800DA5A4(s32 table, const char* name);
+extern s32 D_80127AC0;
 }
 
 #endif

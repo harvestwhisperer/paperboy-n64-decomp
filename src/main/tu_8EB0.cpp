@@ -104,7 +104,7 @@ void GameSubContext::func_8000843C() {
     func_800CEA3C(d, 0, -1);
     d->unk1E = 0x2D;
     d->unk1D = 0x32;
-    func_800DA3E8(D_80127950);
+    D_80127950->func_800DA3E8();
 }
 
 void GameSubContext::func_800085B8() {
@@ -177,7 +177,7 @@ INCLUDE_RODATA("src/main/tu_8EB0", D_8000075C);
 
 void GameSubContext::func_8000884C(s32 arg1) {
     s32 skip = 0;
-    if (func_80106110(D_80128FD8) != 0 || D_80128620->unk240 != 0) {
+    if (func_80106110(D_80128FD8) != 0 || D_80128620->invinc != 0) {
         skip = 1;
     }
     if (skip == 0 && D_80128FD8->unk1D8 == 0) {
@@ -415,11 +415,11 @@ u8 GameSubContext::func_80008F50(u8 idx) {
 
 void GameSubContext::func_80008FA8() {
     delete[] unk98;
-    func_800E8438(unk9C);
+    unk9C->func_800E8438();
     delete unk9C;
     func_800E686C(unkA0);
     delete unkA0;
-    func_800DA6A8(unkA4);
+    unkA4->func_800DA6A8();
     delete unkA4;
     delete unkA8;
     func_800E38A0(unkAC);
@@ -429,7 +429,7 @@ void GameSubContext::func_80008FA8() {
 void GameSubContext::func_800090BC() {
     if (unk9C == NULL) {
         unk9C = new Unk_800E84B4();
-        func_800E8440(unk9C);
+        unk9C->func_800E8440();
     }
     if (unkA0 == NULL) {
         unkA0 = new Unk_800E69AC();
@@ -439,7 +439,7 @@ void GameSubContext::func_800090BC() {
     tmp->func_800CB8D8(D_80000750);
     if (unkA4 == NULL) {
         unkA4 = new Unk_800DA834();
-        func_800DA720(unkA4);
+        unkA4->func_800DA720();
     }
     tmp->func_800CB8BC();
     delete tmp;

@@ -6,6 +6,8 @@
 #include "types/unk_80000680.h"
 #include "types/unk_8004a6ac.h"
 #include "types/unk_800CB950.h"
+#include "types/unk_800DA834.h"
+#include "types/unk_800E84B4.h"
 
 class Unk_80000B78;
 class Unk_80000830;
@@ -65,14 +67,6 @@ class Unk_800CE964 {
 };
 SIZE_ASSERT(Unk_800CE964, 0xC0);
 
-class Unk_800E84B4 {
-  public:
-    /* 0x000 */ u8 pad0[0x284];
-
-    Unk_800E84B4();
-    ~Unk_800E84B4();
-};
-
 class Unk_800E69AC {
   public:
     /* 0x000 */ u8 pad0[0xC24];
@@ -84,6 +78,7 @@ class Unk_800E69AC {
     void func_800E5BB8() asm("func_800E5BB8");
     s32 func_800E6510() asm("func_800E6510");
     s32 func_800E6750() asm("func_800E6750");
+    void func_800E4A34() asm("func_800E4A34");
 };
 
 // tu_93B60: the game's working directory (its one instance is D_801272F0): a path, pushed and
@@ -101,18 +96,6 @@ class Unk_800CB930 {
     Unk_800CB930();
 };
 SIZE_ASSERT(Unk_800CB930, 0x100);
-
-class Unk_800DA834 {
-  public:
-    /* 0x000 */ u8 pad0[0x84];
-    /* 0x084 */ s32 unk84;
-    /* 0x088 */ u8 pad88[0xC4 - 0x88];
-    /* 0x0C4 */ char unkC4[8];   // a level name
-    /* 0x0CC */ u8 padCC[0x104 - 0xCC];
-
-    Unk_800DA834();
-    ~Unk_800DA834();
-};
 
 class Unk_800E3F40 {
   public:
@@ -138,16 +121,6 @@ struct Unk_801274A0 {
     /* 0x02 */ u8 pad2[0x1B];
     /* 0x1D */ u8 unk1D;
     /* 0x1E */ u8 unk1E;
-};
-
-// The object at D_80128620.
-struct Unk_80128620 {
-    /* 0x000 */ u8 pad0[0x240];
-    /* 0x240 */ u32 unk240;
-    /* 0x244 */ u32 unk244;
-    /* 0x248 */ u32 unk248; // set: sound effects use the index before their own
-    /* 0x24C */ u32 unk24C; // set: tu_4EE50 replaces the sounds of kind 0
-    /* 0x250 */ u32 unk250; // set: tu_4EE50 replaces the sounds of kind 1
 };
 
 // Places the vptr of the object at D_80128FD8 after its first 0x30 bytes of data.

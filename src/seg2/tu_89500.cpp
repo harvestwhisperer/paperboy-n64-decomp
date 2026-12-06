@@ -48,7 +48,7 @@ void Unk_800B1CB0::vfunc3() {  // differs: levelName's address not kept in a sav
     strcpy(game->unk54.unk17C, name);
     func_800D5884(D_80127700, 1.0f);
     unk18 = new Unk_800D991C;
-    func_800D9890(unk18);
+    unk18->func_800D9890();
     ldb = new Unk_800B4A38;
     ldb->func_800CFEC4("UI", D_8006AB04->unk10 ? "MT.LDB" : "MT.LDF");
     char dbName[8];

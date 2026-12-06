@@ -47,7 +47,7 @@ void Unk_800B1DD0::vfunc3() {  // differs: levelName's address kept in a saved r
     func_8000D2C0(name, levelName);
     D_80128010->unkB4 = 0;
     unk18 = new Unk_800D991C;
-    func_800D9890(unk18);
+    unk18->func_800D9890();
     ldb = new Unk_800B4A38;
     ldb->func_800CFEC4("UI", D_8006AB04->unk10 ? "UI.LDB" : "UI.LDF");
     char dbName[8];

@@ -172,3 +172,50 @@ func_800ED9B8,src/seg2/tu_B4920,3,draft: branch layout of the hit messages; flag
 func_800EE6E8,src/seg2/tu_B4920,1,band addresses computed as this + (i * 24 + 8) instead of (i * 24 + this) + 8
 func_800EE994,src/seg2/tu_B4920,2,register allocation; the distance helper
 _._12Unk_800EF238,src/seg2/tu_B4920,1,matches; needs its atlas name _._12Unk_800EF238
+func_800D9B94,src/seg2/tu_A1D70,2,the ROM keeps the 1 of the used-flag stores in a saved register ($s6/$s7); one saved register more
+func_800D9ED0,src/seg2/tu_A1D70,1,matches; needs its atlas name _._12Unk_800D9EF4
+func_800D9EF4,src/seg2/tu_A1D70,1,matches; needs its atlas name __12Unk_800D9EF4
+func_800DA050,src/seg2/tu_A1D70,1,matches; needs its atlas name _._12Unk_800DA074
+func_800DA074,src/seg2/tu_A1D70,1,matches; needs its atlas name __12Unk_800DA074
+func_800DA090,src/seg2/tu_A2470,2,the ROM reloads list->kind (dead) after each failed pick of the fall-through switch
+func_800E7E90,src/seg2/tu_B00E0,2,the entered-check loop adds 4 to its offset giv instead of using it as the displacement
+func_800E82E4,src/seg2/tu_B00E0,2,entries[i] is strength-reduced to a pointer; the ROM keeps an offset and adds this
+func_800E83A4,src/seg2/tu_B00E0,2,the loop adds 4 to its offset giv instead of using it as the displacement
+func_800E85D0,src/seg2/tu_B00E0,2,entries[i] is strength-reduced to a pointer; the ROM keeps an offset and adds this
+func_800E8790,src/seg2/tu_B00E0,2,the loop adds 4 to its offset giv instead of using it as the displacement
+func_800E7D00,src/seg2/tu_B00E0,1,matches; its literals need the inline cheat functions (renamed) before it
+func_800E7DC8,src/seg2/tu_B00E0,1,matches; its literals need the inline cheat functions (renamed) before it
+func_800E8FC0,src/seg2/tu_B00E0,1,matches; needs its atlas name _._12Unk_800E8FE4
+func_800E8FE4,src/seg2/tu_B00E0,1,matches; needs its atlas name __12Unk_800E8FE4
+func_800E88F4,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E88F4__12Unk_800E84B4l
+func_800E893C,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E893C__12Unk_800E84B4l
+func_800E89A4,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E89A4__12Unk_800E84B4l
+func_800E89B4,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E89B4__12Unk_800E84B4l
+func_800E89C4,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E89C4__12Unk_800E84B4l
+func_800E89D4,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E89D4__12Unk_800E84B4l
+func_800E89E4,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E89E4__12Unk_800E84B4l
+func_800E89F4,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E89F4__12Unk_800E84B4l
+func_800E8A04,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8A04__12Unk_800E84B4l
+func_800E8A14,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8A14__12Unk_800E84B4l
+func_800E8A28,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8A28__12Unk_800E84B4l
+func_800E8A38,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8A38__12Unk_800E84B4l
+func_800E8A60,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8A60__12Unk_800E84B4l
+func_800E8A70,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8A70__12Unk_800E84B4l
+func_800E8A80,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8A80__12Unk_800E84B4l
+func_800E8A90,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8A90__12Unk_800E84B4l
+func_800E8AA0,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8AA0__12Unk_800E84B4l
+func_800E8AB0,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8AB0__12Unk_800E84B4l
+func_800E8AC0,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8AC0__12Unk_800E84B4l
+func_800E8B80,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8B80__12Unk_800E84B4l
+func_800E8C40,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8C40__12Unk_800E84B4l
+func_800E8CA8,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8CA8__12Unk_800E84B4l
+func_800E8D10,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8D10__12Unk_800E84B4l
+func_800E8D78,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8D78__12Unk_800E84B4l
+func_800E8DE0,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8DE0__12Unk_800E84B4l
+func_800E8DF0,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8DF0__12Unk_800E84B4l
+func_800E8E84,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8E84__12Unk_800E84B4l
+func_800E8F18,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8F18__12Unk_800E84B4l
+func_800E8FAC,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8FAC__12Unk_800E84B4l
+func_800D8A30,src/seg2/tu_9FDA0,1,matches; needs its atlas name _._12Unk_800D8A54
+func_800D8C94,src/seg2/tu_9FDA0,1,v0/v1 swapped in the modulo by 3
+func_800D9898,src/seg2/tu_9FDA0,1,matches; needs its atlas name _._12Unk_800D991C
