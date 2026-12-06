@@ -98,7 +98,7 @@ class Unk_800B4860 : public Unk_800B47B0 {
     s32 func_800CD780() asm("func_800CD780");
     u32 func_800CD788(const char* name) asm("func_800CD788");
     Unk_800CDEF0* func_800CD808(const char* name) asm("func_800CD808");
-    void func_800CD8A8() asm("func_800CD8A8");
+    s32 func_800CD8A8() asm("func_800CD8A8");
     s32 func_800CD8D0() asm("func_800CD8D0");
     f32 func_800CD970(u8 level) asm("func_800CD970");
     s32 func_800CD9C8(u8 level) asm("func_800CD9C8");

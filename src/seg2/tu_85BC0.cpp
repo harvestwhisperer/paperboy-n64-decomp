@@ -1,4 +1,5 @@
 #include "common.h"
+#include "types/unk_800CFBA0.h"
 #include "types/game.h"
 #include "types/unk_8004b74c.h"
 #include "types/unk_800B1938.h"
@@ -39,7 +40,7 @@ void Unk_800B1938::func_800BE768() {  // differs: unverified
     GameSubContext* sub = D_8006AB10;
 
     sub->unk100 = 1;
-    func_800CFAE4(D_801274D0, 1);
+    D_801274D0->func_800CFAE4(1);
     Unk_800CDEF0* level = D_80127330->levels[sub->unkE4];
     func_8000D2FC(levelName, level->name);
     func_8000D2C0(name, levelName);

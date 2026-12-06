@@ -149,8 +149,8 @@ Unk_800CDEF0* Unk_800B4860::func_800CD808(const char* name) {
     return found;
 }
 
-void Unk_800B4860::func_800CD8A8() {
-    unk64 = func_800CCE40();
+s32 Unk_800B4860::func_800CD8A8() {
+    return unk64 = func_800CCE40();
 }
 
 INCLUDE_ASM("src/seg2/tu_94AA0", func_800CD8D0);

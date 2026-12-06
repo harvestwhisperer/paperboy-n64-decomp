@@ -1,4 +1,5 @@
 #include "common.h"
+#include "types/unk_800CFBA0.h"
 #include "types/game.h"
 #include "types/unk_800B1DD0.h"
 #include "types/unk_800B4860.h"
@@ -60,7 +61,7 @@ void Unk_800B1DD0::vfunc3() {  // differs: levelName's address kept in a saved r
     func_800E3F98(unk24);
     unk1C = new Unk_801158A8;
     func_80113A40(unk1C, 1, 3);
-    func_800CFAE4(D_801274D0, 1);
+    D_801274D0->func_800CFAE4(1);
     switch (sub->unk178) {
         case 2:
         case 3:

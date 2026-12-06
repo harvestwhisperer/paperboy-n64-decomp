@@ -1,4 +1,5 @@
 #include "common.h"
+#include "types/unk_800CFBA0.h"
 #include "types/game.h"
 #include "types/unk_800B1EE8.h"
 #include "types/unk_800B46D8.h"
@@ -62,7 +63,7 @@ void Unk_800B1EE8::vfunc3() {  // differs: one more saved register (the stack ad
     strcat(path, ".LDB");
     unk24->func_800CEB44(path, "STBASIC");
     D_80129570->func_801197B8__12Unk_801198C8();
-    func_800CFAE4(D_801274D0, 1);
+    D_801274D0->func_800CFAE4(1);
     func_800DCED4(D_80128010, "SPNP");
     func_800DF9C8(ui);
 }

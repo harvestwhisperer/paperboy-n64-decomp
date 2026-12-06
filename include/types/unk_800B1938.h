@@ -15,7 +15,7 @@ class Unk_800CB930;
 class Unk_800BFDA4;
 class Unk_800B4860;
 class Unk_800B46D8;
-class Unk_800B49A4;
+class Unk_800CFBA0;
 class Unk_800B5308;
 class Unk_800B55D8;
 class Unk_800B8730;
@@ -44,7 +44,7 @@ class Unk_800B1938 : public Unk_80000680 {
     /* 0x1C */ Unk_800BFDA4* unk1C;  // debug text ("game.fdb")
     /* 0x20 */ Unk_800CBF94* unk20;
     /* 0x24 */ Unk_800EB370* unk24;
-    /* 0x28 */ Unk_800B49A4* unk28;
+    /* 0x28 */ Unk_800CFBA0* unk28;
     /* 0x2C */ Unk_80111504* unk2C;
     /* 0x30 */ Unk_801133E8* unk30;  // "LEVELS\GROUND.PGB"
     /* 0x34 */ Unk_800B8730* unk34;

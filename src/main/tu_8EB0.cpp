@@ -1,4 +1,5 @@
 #include "common.h"
+#include "types/unk_800CFBA0.h"
 #include "types/game.h"
 #include "types/gol_stream.h"
 #include "src/main/tu_8EB0.h"
@@ -363,7 +364,7 @@ void GameSubContext::func_80008DB8() {
     Unk_800CBF94* arg1 = D_80127304;
     arg1->func_800CB950(p, 1);
     if (unk104 != 0) {
-        func_800CED50(D_801274D0);
+        D_801274D0->func_800CED50();
     }
 }
 
