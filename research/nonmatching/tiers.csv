@@ -160,3 +160,4 @@ func_801181C4,src/seg2/tu_E0240,2,the row loops differ (jitter read through a te
 func_80118458,src/seg2/tu_E0240,2,the ROM reloads each command word between the ORs
 func_801185F4,src/seg2/tu_E0240,3,draft from the control flow (curve control point; stack layout)
 func_80118C74,src/seg2/tu_E0240,2,the index loop keeps fewer pointers
+func_800C73F0,src/seg2/tu_8F7D0,2,registers and scheduling differ (size 0x10 smaller); the structure follows the asm

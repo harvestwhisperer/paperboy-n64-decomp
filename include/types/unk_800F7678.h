@@ -22,7 +22,8 @@ struct Unk_800F7678 {
     /* 0xB05 */ u8 unkB05; // counted by func_800F6A30
     /* 0xB06 */ u8 unkB06;
     /* 0xB07 */ u8 unkB07;
-    /* 0xB08 */ s8 unkB08[0xC]; // func_800F6ED0(i)
+    /* 0xB08 */ s8 unkB08[8]; // func_800F6ED0(i), set by func_800F6EC4
+    /* 0xB10 */ s32 unkB10;    // tokens 0x48/0x49 of a .UDB
     /* 0xB14 */ s32 unkB14;
     /* 0xB18 */ s32 unkB18;
     /* 0xB1C */ s32 unkB1C;
@@ -32,6 +33,7 @@ struct Unk_800F7678 {
     Unk_800F7678_Entry* func_800F7678() asm("func_800F7678");
     void func_800F6A30() asm("func_800F6A30");
     s8 func_800F6ED0(s32 i) asm("func_800F6ED0");
+    void func_800F6EC4(s32 i, u8 v) asm("func_800F6EC4");
     u8 func_800F77A0() asm("func_800F77A0");
     // The level table's (tu_94AA0) calls; the constructor stores D_80128720.
     Unk_800F7678() asm("func_800F79A8");
