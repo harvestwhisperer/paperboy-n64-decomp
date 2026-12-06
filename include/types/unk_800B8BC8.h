@@ -2,12 +2,24 @@
 #define UNK_800B8BC8_H
 
 #include "common.h"
+#include "types/vector.h"
 #include "types/unk_800B4700.h"
+
+class Unk_800BC8F8;
+
+// What Unk_800B8BC8's unk70 points to: its model name at 0x10 and its kind at 0x64.
+struct Unk_800B8BC8_Desc {
+    /* 0x00 */ u8 unk0;
+    /* 0x01 */ u8 unk1;
+    /* 0x02 */ u8 pad2[0x10 - 0x2];
+    /* 0x10 */ char name[0x54];
+    /* 0x64 */ s32 unk64;
+};
 
 // tu_BFF50's class (vtable D_800B8BC8, constructor func_800FA6E0, destructor func_800FA684): the
 // world entity the round's objects derive from (tu_C2F00's Unk_800B9300, the player). Members
 // 0x38..0xD4. This definition holds the virtual slots (from the ROM's vtables) and the members
-// the player's code (tu_CA860, tu_9E530) uses; tu_BFF50's owner holds the rest.
+// and methods the player's code (tu_CA860, tu_9E530) uses; tu_BFF50's owner holds the rest.
 class Unk_800B8BC8 : public Unk_800B4700 {
   public:
     /* 0x38 */ u8 pad38[0x48 - 0x38];
@@ -20,7 +32,7 @@ class Unk_800B8BC8 : public Unk_800B4700 {
     /* 0x64 */ u8 pad64[0x68 - 0x64];
     /* 0x68 */ s32 unk68;
     /* 0x6C */ u8 pad6C[0x70 - 0x6C];
-    /* 0x70 */ void* unk70;
+    /* 0x70 */ Unk_800B8BC8_Desc* unk70;
     /* 0x74 */ s32 unk74;
     /* 0x78 */ u8 pad78[0x84 - 0x78];
     /* 0x84 */ s32 unk84;
@@ -37,16 +49,16 @@ class Unk_800B8BC8 : public Unk_800B4700 {
     virtual void vfunc23() asm("func_800FA644");
     virtual void vfunc24() asm("func_800F7B70");
     virtual void vfunc25() asm("func_800FAA60");
-    virtual void vfunc26() asm("func_800FA5C0");
-    virtual void vfunc27() asm("func_800FA554");
+    virtual void vfunc26(s32 dt) asm("func_800FA5C0");
+    virtual s32 vfunc27() asm("func_800FA554");
     virtual void vfunc28() asm("func_800F9F94");
-    virtual void vfunc29() asm("func_800FA014");
-    virtual void vfunc30() asm("func_800FA188");
-    virtual void vfunc31() asm("func_800FA104");
-    virtual void vfunc32() asm("func_800FA040");
-    virtual void vfunc33() asm("func_800FA02C");
-    virtual void vfunc34() asm("func_800FA024");
-    virtual void vfunc35() asm("func_800F8064");
+    virtual s32 vfunc29() asm("func_800FA014");
+    virtual void vfunc30(Vec3f* dir, Vec3f* up) asm("func_800FA188");
+    virtual void vfunc31(Vec3f* dir, Vec3f* up) asm("func_800FA104");
+    virtual void vfunc32(Vec3f* pos, s32 a2) asm("func_800FA040");
+    virtual void vfunc33(Vec3f* pos, f32* angle) asm("func_800FA02C");
+    virtual void vfunc34(Vec3f* pos, f32 angle) asm("func_800FA024");
+    virtual void vfunc35(Vec3f* a, Vec3f* b, s8* c) asm("func_800F8064");
     virtual void vfunc36() asm("func_800FA880");
     virtual void vfunc37() asm("func_800FA878");
     virtual void vfunc38() asm("func_800FA504");
@@ -59,15 +71,27 @@ class Unk_800B8BC8 : public Unk_800B4700 {
     virtual void vfunc45() asm("func_800F9A10");
     virtual void vfunc46() asm("func_800F99E4");
     virtual void vfunc47() asm("func_800F9AF0");
-    virtual void vfunc48() asm("func_800F9AC4");
+    virtual s32 vfunc48(s32 id) asm("func_800F9AC4");
     virtual void vfunc49() asm("func_800F94E0");
     virtual void vfunc50() asm("func_800F94B4");
     virtual void vfunc51() asm("func_800F9A68");
-    virtual void vfunc52() asm("func_800F9A3C");
+    virtual void vfunc52(s32 id, f32 t) asm("func_800F9A3C");
     virtual void vfunc53() asm("func_800F9860");
     virtual void vfunc54(Unk_800B8BC8* other) asm("func_800F88F8");
     virtual void vfunc55() asm("func_800F9594");
-    virtual void vfunc56() asm("func_800F958C");
+    virtual void vfunc56(f32 speed) asm("func_800F958C");
+
+    void func_800F8CD4() asm("func_800F8CD4");
+    void func_800F92BC(s32 a1) asm("func_800F92BC");
+    Unk_800BC8F8* func_800F97B8(const char* name) asm("func_800F97B8");
+    void func_800F9FCC(f32 scale) asm("func_800F9FCC");
+    f32 func_800F9FEC() asm("func_800F9FEC");
+    void func_800FA30C(Vec3f* out) asm("func_800FA30C");
+    void func_800FA37C() asm("func_800FA37C");
+    void func_800FA3DC() asm("func_800FA3DC");
+    void func_800FA4B8() asm("func_800FA4B8");
+    void func_800FA530() asm("func_800FA530");
+    void func_800FA544() asm("func_800FA544");
 };
 
 #endif

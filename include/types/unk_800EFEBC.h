@@ -4,6 +4,13 @@
 #include "common.h"
 #include "types/vector.h"
 
+// What an Unk_800EFEBC found (its unk68): a kind word, and a word at 0x20.
+struct Unk_800EFEBC_Hit {
+    /* 0x00 */ s32 kind;
+    /* 0x04 */ u8 pad4[0x20 - 0x4];
+    /* 0x20 */ s32 unk20;
+};
+
 // tu_B78F0's 0x6C-byte object (constructor func_800EFEBC, cleared by func_800EFE30; the player
 // holds six). This definition holds what the player's code (tu_CA860) uses; tu_B78F0's owner
 // holds the rest.
@@ -19,11 +26,9 @@ class Unk_800EFEBC {
     /* 0x4C */ s32 unk4C;
     /* 0x50 */ s32 unk50;
     /* 0x54 */ s32 unk54;
-    /* 0x58 */ s32 unk58;
-    /* 0x5C */ s32 unk5C;
-    /* 0x60 */ f32 unk60;
+    /* 0x58 */ Vec3f unk58; // (0, 0, 1) when built
     /* 0x64 */ s32 unk64;
-    /* 0x68 */ void* unk68;
+    /* 0x68 */ Unk_800EFEBC_Hit* unk68;
 
     Unk_800EFEBC() asm("func_800EFEBC");
 };
