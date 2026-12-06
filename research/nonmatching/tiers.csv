@@ -160,3 +160,6 @@ func_800D5B20,src/seg2/tu_9D0B0,2,the ROM reloads the port's flags for each test
 func_800D5BD4,src/seg2/tu_9D0B0,2,the ROM reloads the port's flags for each test (offset + this)
 func_800D5C74,src/seg2/tu_9D0B0,2,the port's address is offset + this
 func_800D37F0,src/seg2/tu_9BBD0,2,"float register allocation through the steering updates and the integration (same length)"
+func_800D0B70,src/seg2/tu_98F50,1,the table row address is computed into $v1 instead of $v0
+func_800D0C48,src/seg2/tu_98F50,2,register allocation and store order of the zeroed vectors (same length)
+func_800D3314,src/seg2/tu_98F50,1,float register allocation (the ROM computes a*b first)

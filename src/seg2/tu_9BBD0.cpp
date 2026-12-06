@@ -156,7 +156,7 @@ void Unk_800B5308::vfunc60(s32 dt, s32 selected) {  // differs: float register a
     vz = unk15C.z * unk18C;
     flat = unk15C;
     flat.z = 0.0f;
-    vec2_normalize((f32*)&flat, (f32*)&flat);
+    vec3_normalize(&flat, &flat);
     f32 fx = flat.x * unk198;
     f32 fy = flat.y * unk198;
     f32 sx = side.x * unk194;
