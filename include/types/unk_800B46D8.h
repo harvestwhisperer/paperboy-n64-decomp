@@ -26,6 +26,8 @@ class Unk_80002C58;
 class Unk_800BCC90;
 class GolBillboard;
 class Unk_800C87D8;
+struct Unk_80119048;
+class Unk_8012480C;
 struct Unk_800C79C0;
 class Unk_800BD420;
 
@@ -74,9 +76,9 @@ class Unk_800B46D8 : public Unk_800B48A8 {
     GolBoundingVolume* func_800C9F54(const char* name) asm("func_800C9F54");
     GolBillboard* func_800CA08C(const char* name) asm("func_800CA08C");
     void func_800CA1B4(void* p) asm("func_800CA1B4");
-    void* func_800CA1E0() asm("func_800CA1E0");
+    Unk_80119048* func_800CA1E0() asm("func_800CA1E0");
     void func_800CA204(void* p) asm("func_800CA204");
-    void* func_800CA230() asm("func_800CA230");
+    Unk_8012480C* func_800CA230() asm("func_800CA230");
     void func_800CA254(GolBillboard* b) asm("func_800CA254");
     void func_800CA278(GolBoundedEntity* e) asm("func_800CA278");
     GolBoundedEntity* func_800CA294() asm("func_800CA294");

@@ -58,6 +58,7 @@ struct Unk_80119048 {
     /* 0x128 */ Vec3f* jitter;
     /* 0x12C */ f32 unk12C;
     /* 0x130 */ f32 unk130;
+    /* 0x134 */ s32 unk134;
 
     void func_80117E60(Unk_80119048_Params* params) asm("func_80117E60");
     void func_80118058(Vec3f* pos, Vec3f* dir) asm("func_80118058");
@@ -77,6 +78,6 @@ struct Unk_80119048 {
     ~Unk_80119048();
     Unk_80119048() asm("func_80119048");
 };
-SIZE_ASSERT(Unk_80119048, 0x134);
+SIZE_ASSERT(Unk_80119048, 0x138);
 
 #endif

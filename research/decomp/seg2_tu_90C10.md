@@ -32,11 +32,11 @@
 | `func_800C9564`/`func_800C9788` | ADB acquire (0.8 scale unless full size)/release | matching |
 | `func_800C98A4`/`func_800CA72C` | BDB acquire/release | matching |
 | `func_800C99D8`/`func_800C9B64` | GDB acquire (shared or own)/release | matching |
-| `func_800C9C7C` | per-frame draw of the world (background "BG", camera, fog) | asm (needs tu_A2C70, tu_BA380, tu_9C470, tu_D6330, tu_B00E0, tu_94390 declarations) |
+| `func_800C9C7C` | per-frame draw of the world (background "BG", camera, fog) | asm: needs the world-object class of tu_BFF50 (vptr 0x30, slot at 0xD8), `GolRenderDevice` slots past 0x190, tu_A2C70 declarations |
 | `func_800C9F54`/`func_800CA2DC` | BVB acquire/release | matching |
-| `func_800CA08C` | makes the billboard (`GolBillboard`) | asm (needs tu_E1810's `D_80129580`, tu_E3450's `func_8011BF40`, GolBillboard slot 20) |
-| `func_800CA1B4`..`func_800CA230` | delete/make the `unk3C` objects (`Unk_8012480C`, tu_E0240's 0x138 class) | asm (their classes have no headers yet) |
-| `func_800CA254`..`func_800CA6D4` | delete/make the entities and material tables | matching, but `func_800CA59C` asm (`Unk_800316E4` slot 25 not declared) |
+| `func_800CA08C` | makes the billboard (`GolBillboard`) of a Master.EDB record (`D_80129580->func_8011BF40(name)`: its size at 0x24/0x28) | asm: `Unk_8011AFC4` (tu_E3450) has no fields past 0x1C |
+| `func_800CA1B4`..`func_800CA230` | delete/make the `unk3C` objects (tu_E0240's trail `Unk_80119048`, `Unk_8012480C`) | matching (pass 4) |
+| `func_800CA254`..`func_800CA6D4` | delete/make the entities and material tables | matching, `func_800CA59C` too (pass 4) |
 | `func_800CA94C` | index of a file name | matching |
 | `func_800CA9D4`, `func_800CAA20` | delete / make and load a track object | matching |
 | `func_800CAAAC` | sets the clear colour | matching |
