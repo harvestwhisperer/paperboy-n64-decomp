@@ -35,7 +35,9 @@ class Unk_800CAFA0 {
     /* 0x01C */ s32 unk1C;
     /* 0x020 */ s32 unk20;
     /* 0x024 */ s32 unk24;
-    /* 0x028 */ u8 pad28[0xC];
+    /* 0x028 */ s32 unk28;
+    /* 0x02C */ s32 unk2C;
+    /* 0x030 */ s32 unk30;
     /* 0x034 */ Unk_800CAFA0_Entry entries[5];
     /* 0x0AC */ s32 unkAC;
     /* 0x0B0 */ s32 unkB0;
@@ -119,11 +121,17 @@ class Unk_800E3F40 {
     void func_800E2AC0() asm("func_800E2AC0");
     void func_800E3824(s32) asm("func_800E3824");
     void func_800E3BCC(s32) asm("func_800E3BCC");
+    void func_800E32B0() asm("func_800E32B0");
+    void func_800E334C() asm("func_800E334C");
 };
 
 // The object at D_80128620.
 struct Unk_80128620 {
-    /* 0x000 */ u8 pad0[0x240];
+    /* 0x000 */ u8 pad0[0x22C];
+    /* 0x22C */ u32 unk22C; // set: levels 0..11 unlocked (tu_94AA0)
+    /* 0x230 */ u32 unk230; // set: levels 0..18 unlocked
+    /* 0x234 */ u32 unk234; // set: every level unlocked
+    /* 0x238 */ u8 pad238[8];
     /* 0x240 */ u32 unk240;
     /* 0x244 */ u32 unk244;
     /* 0x248 */ u32 unk248; // set: sound effects use the index before their own
@@ -134,6 +142,8 @@ struct Unk_80128620 {
     /* 0x26C */ u32 unk26C; // set: ... gives 0
     /* 0x270 */ u32 unk270; // set: ... gives 0xB4
     /* 0x274 */ u32 unk274; // set: ... gives a random 0x1C..0x5B
+    /* 0x278 */ u32 unk278;
+    /* 0x27C */ u32 unk27C; // set: Unk_800B4860::func_800CD970 gives 45
 };
 
 // Places the vptr of the object at D_80128FD8 after its first 0x30 bytes of data.

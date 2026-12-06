@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 extern Unk_800B4860* D_80127330;
-extern s32 D_80127334[];
+extern s32 D_80127334[28];
 extern f32 D_801273A4[28];
 extern s32 D_80127414[];
 Unk_800B4860* func_800CDD94(void);

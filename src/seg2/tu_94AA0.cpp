@@ -5,28 +5,379 @@
 #include "src/main/tu_DD50.h"
 #include "src/seg2/tu_94AA0.h"
 #include "src/seg2/tu_BA380.h"
+#include "types/unk_800B1B40.h"
+#include "types/unk_800CFBA0.h"
+#include "types/unk_800EADD0.h"
+#include "types/unk_800F7678.h"
+#include "src/main/tu_8660.h"
+#include "src/seg2/tu_885D0.h"
+#include "src/seg2/tu_8BA90.h"
+#include "src/seg2/tu_8F7D0.h"
+#include "src/seg2/tu_967F0.h"
+#include "src/seg2/tu_97030.h"
+#include "src/seg2/tu_A2C70.h"
+#include "src/seg2/tu_A80B0.h"
+#include "src/seg2/tu_B00E0.h"
+#include "src/seg2/tu_B2220.h"
+#include "src/seg2/tu_CA860.h"
 
+// The level's measure for its grade, kept in unk58: what is left of D_80128720's count (kind 0)
+// or unk84 (kind 1).
+static inline s32 calc58(Unk_800B4860* t) {
+    switch (t->levels[D_8006AB10->unkE4]->unk24) {
+        case 0: {
+            Unk_800F7678* o = D_80128720;
+            s32 n;
+            o->func_800F6A30();
+            n = o->unkB05;
+            o->func_800F6A30();
+            t->unk58 = n - o->unkB07;
+            break;
+        }
+        case 1:
+            t->unk58 = t->unk84;
+            break;
+    }
+    return t->unk58;
+}
+
+#ifdef NON_MATCHING
+#else
 INCLUDE_RODATA("src/seg2/tu_94AA0", D_800B4800);
+#endif
 
+#ifdef NON_MATCHING
+// Loads the levels of `path` (a LEVELS\*.UDB) and the current level's database
+// (levels\<name>.LDB, or .LDF from text), then resets the score.
+void Unk_800B4860::func_800CC6C0(const char* path) {  // differs: the frame is 0x18 bytes larger and saved registers differ
+    GameSubContext* sub = D_8006AB10;
+    Unk_800CDEF0* level;
+    char* name;
+    char a[8];
+    char b[8];
+    char c[8];
+    char file[0x20];
+
+    sub->func_80008C74();
+    unk0 = (s32)D_80128710;
+    unk48 = (s32)D_801286E0;
+    unk60 = new Unk_800F7678;
+    func_800C73F0(path, 1);
+    level = levels[sub->unkE4];
+    if (sub->unk5EC != -1) {
+        level->func_800CDE10(sub->unk5EC);
+    }
+    name = level->name;
+    func_8000D2FC(a, name);
+    if (D_801258D0->vfunc7() == 0) {
+        func_8000D270(a, "Empty");
+    }
+    unk60->func_800F785C(a);
+    unk60->func_800F727C(&sub->unk98[sub->unkE4].slots);
+    func_8000D2FC(b, name);
+    func_8000D2C0(c, b);
+    if (D_801258D0->vfunc7() == 0) {
+        strcpy(c, "Empty");
+    }
+    {
+        char path2[0x20] = "levels\\";
+        strcat(path2, c);
+        if (D_8006AB04->unk10 != 0) {
+            strcat(path2, ".LDB");
+        } else {
+            strcat(path2, ".LDF");
+        }
+        func_800C4D2C(path2, this, 0, 1);
+    }
+    unk60->func_800F7800();
+    func_800F3484((void*)unk48);
+    unk58 = unk5C = func_800F33E4((void*)unk48);
+    unk68 = 0;
+    unk6C = 0;
+    unk70 = 0;
+    unk74 = 0;
+    unk78 = 0;
+    unk7C = 0;
+    unk80 = 0;
+    unk84 = 0;
+    unk88 = 0;
+}
+#else
 INCLUDE_ASM("src/seg2/tu_94AA0", func_800CC6C0);
+#endif
 
+// Unloads: in game mode 5 (unless unk168/unk164/unk5F0) keeps the level's slots, then frees the
+// level objects and the table.
+#ifdef NON_MATCHING
+void Unk_800B4860::func_800CC924() {  // differs: matches; needs the atlas name of func_800F7924 (_._12Unk_800F7678)
+    GameSubContext* sub = D_8006AB10;
+    u32 i;
+
+    if (sub->func_80008C74() == 5 && sub->unk168 == 0 && sub->unk164 == 0 && sub->unk5F0 == 0) {
+        unk60->func_800F6D74(0);
+        unk60->func_800F71BC(&sub->unk98[sub->unkE4].slots);
+        if (levels[sub->unkE4]->unk24 == 0) {
+            D_801282B0->func_800E334C();
+            D_801282B0->func_800E32B0();
+            Unk_800F7678* o = D_80128720;
+            Unk_800E3F40* t = D_801282B0;
+            o->func_800F6A30();
+            s32 v = o->unkB14;
+            t->pad0[0x2D] = v;
+        }
+    }
+    unk60->func_800F77AC();
+    delete unk60;
+    func_800CABF0();
+    for (i = 0; i < count; i++) {
+        if (levels[i] != NULL) {
+            delete levels[i];
+        }
+    }
+    if (capacity != 0 && levels != NULL) {
+        delete[] levels;
+    }
+    unk48 = 0;
+}
+#else
 INCLUDE_ASM("src/seg2/tu_94AA0", func_800CC924);
+#endif
 
+#ifdef NON_MATCHING
+// Whether level `level` is open: the first two and level 3 always; one with a prerequisite
+// (D_80127334) once that one is open and finished; else by its kind.
+s32 Unk_800B4860::func_800CCAAC(u8 level) {  // differs: the kind tests are laid out differently
+    GameSubContext* sub = D_8006AB10;
+    s32 kind;
+
+    if (sub->unk120 == 1) {
+        return 1;
+    }
+    if (level < 2) {
+        return 1;
+    }
+    if (level == 3) {
+        return 1;
+    }
+    if (D_80127334[level] != -1) {
+        s32 r = func_800CCAAC((u8)D_80127334[level]) != 0;
+        if (D_801274A0->unk20[(u8)D_80127334[level]] == 0) {
+            r = 0;
+        }
+        if (sub->unk5EC != -1) {
+            r = 1;
+        }
+        return r;
+    }
+    kind = levels[level]->unk24;
+    if ((u32)kind >= 7) {
+        if (kind != 7) {
+            return 1;
+        }
+    } else if (kind != 0) {
+        return (s8)sub->func_80008F50(level - 1) > 2;
+    }
+    return sub->func_8000872C(level) >= levels[level]->func_800CDE24();
+}
+#else
 INCLUDE_ASM("src/seg2/tu_94AA0", func_800CCAAC);
+#endif
 
-INCLUDE_ASM("src/seg2/tu_94AA0", func_800CCC0C);
+// Adds the bonus of the level's kind to the score.
+void Unk_800B4860::func_800CCC0C() {
+    switch (levels[D_8006AB10->unkE4]->unk24) {
+        case 2:
+            unk68 += 250;
+            unk70 += 250;
+            break;
+        case 4:
+            unk68 += 250;
+            unk74 += 250;
+            break;
+        case 7:
+            unk68 += 2500;
+            unk80 += 2500;
+            break;
+        case 3:
+            unk68 += 1000;
+            unk7C += 1000;
+            break;
+        case 5:
+            unk68 += 500;
+            unk78 += 500;
+            break;
+    }
+    unk58 = func_800F33E4((void*)unk48);
+    func_800DBFD0(D_80127AD0);
+}
 
-INCLUDE_ASM("src/seg2/tu_94AA0", func_800CCD18);
+// Whether the level's goal is met (unk58 down to 0), or, on level 0, D_80128630's unk14.
+s32 Unk_800B4860::func_800CCD18() {
+    u8 index = D_8006AB10->unkE4;
 
-INCLUDE_ASM("src/seg2/tu_94AA0", func_800CCE40);
+    switch ((u32)levels[index]->unk24) {
+        case 0:
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+        case 7:
+            if (calc58(this) == 0) {
+                return 1;
+            }
+            break;
+    }
+    if (index == 0) {
+        if (D_80128630->unk14 != 0) {
+            return 1;
+        }
+    }
+    return 0;
+}
 
-INCLUDE_ASM("src/seg2/tu_94AA0", func_800CCF0C);
+// The level's grade 0..3: its measure against the level's three thresholds.
+s32 Unk_800B4860::func_800CCE40() {
+    Unk_800CDEF0* level = levels[D_8006AB10->unkE4];
+    s32 v = 0;
 
+    switch (level->unk24) {
+        case 2:
+        case 4:
+        case 5:
+            v = unk5C - unk58;
+            break;
+        case 3:
+        case 6:
+            if (func_800CCD18() != 0) {
+                v = D_801274D0->left;
+                break;
+            }
+        case 0:
+        case 7:
+            return 0;
+        case 1:
+            v = unk84;
+            break;
+    }
+    if (v >= level->unk30) {
+        return 3;
+    }
+    if (v >= level->unk34) {
+        return 2;
+    }
+    return v >= level->unk38;
+}
+
+// Enters `score` with the player's name into the level's five best; whether it beats the best.
+s32 Unk_800B4860::func_800CCF0C(u32 score) {
+    Unk_800CAFA0* e = &D_8006AB10->unk98[D_8006AB10->unkE4];
+    u32 best = e->entries[0].unk0;
+    Unk_800CAFA0_Entry tab[6];
+    u32 i;
+
+    for (i = 0; i < 5; i++) {
+        tab[i].unk0 = e->entries[i].unk0;
+        strcpy(tab[i].name, e->entries[i].name);
+    }
+    tab[5].unk0 = score;
+    strcpy(tab[5].name, D_801274A0->name);
+    qsort(tab, 6, sizeof(Unk_800CAFA0_Entry), func_800CD720);
+    for (i = 0; i < 5; i++) {
+        e->entries[i].unk0 = tab[i].unk0;
+        strcpy(e->entries[i].name, tab[i].name);
+    }
+    return best < score;
+}
+
+#ifdef NON_MATCHING
+// Stores the round's results in the level's record.
+void Unk_800B4860::func_800CD03C() {  // differs: D_8006AB10 is reloaded earlier
+    GameSubContext* sub = D_8006AB10;
+    Unk_800CAFA0* e = &sub->unk98[(u8)sub->unkE4];
+
+    e->unk4 = (u32*)(unk68 + func_800CD780());
+    e->unk8 = unk6C;
+    e->unkC = unk70;
+    e->unk10 = unk74;
+    e->unk14 = unk78;
+    e->unk18 = unk7C;
+    e->unk1C = unk80;
+    e->unk20 = unk84;
+    e->unk24 = unk88;
+    e->unk28 = 0;
+    e->unk2C = calc58(this);
+    e->unk30 = unk5C;
+    e->unk0 = unk64;
+    sub->unkF8 = D_801274D0->shown;
+}
+#else
 INCLUDE_ASM("src/seg2/tu_94AA0", func_800CD03C);
+#endif
 
+#ifdef NON_MATCHING
+// Fills the settings' level record (D_801274A0's unk90) for the current level.
+void Unk_800B4860::func_800CD188() {  // differs: the record's stores are ordered differently
+    GameSubContext* sub = D_8006AB10;
+    Unk_800CE920* r = &D_801274A0->unk90;
+    u32 cur = sub->unkE4;
+    u8 index = cur;
+    Unk_800CAFA0* e;
+
+    r->unk0 = levels[index]->unk24;
+    r->unk1 = cur;
+    r->unk4 = 0;
+    e = &sub->unk98[index];
+    r->unk2 = e->unk140;
+    r->unk8 = 0;
+    r->unkC = 0;
+    r->unk3 = e->unk140;
+    if ((s8)sub->func_80008F50(index) == 1) {
+        r->unk8 = 1;
+    }
+    if ((s8)sub->func_80008F50(index) == 2) {
+        r->unkC = 1;
+    }
+}
+#else
 INCLUDE_ASM("src/seg2/tu_94AA0", func_800CD188);
+#endif
 
+#ifdef NON_MATCHING
+// Updates the settings' level record after a round.
+void Unk_800B4860::func_800CD278() {  // differs: the record's flag tests are laid out differently
+    GameSubContext* sub = D_8006AB10;
+    u32 cur = sub->unkE4;
+    u8 index = cur;
+    Unk_800CE920* r = &D_801274A0->unk90;
+    Unk_800F7678* o;
+    s8 v;
+
+    r->unk0 = levels[index]->unk24;
+    r->unk1 = cur;
+    o = D_80128720;
+    o->func_800F6A30();
+    r->unk10 = o->unkB14;
+    if (r->unk8 == 0) {
+        v = sub->func_80008F50(index);
+        if (v == 1) {
+            r->unk8 = v;
+        }
+    } else {
+        r->unk8 = 0;
+    }
+    if (r->unkC != 0) {
+        r->unkC = 0;
+    } else if ((s8)sub->func_80008F50(cur) == 2) {
+        r->unkC = 1;
+    }
+    if (r->unk2 < unk64) {
+        r->unk4 = 1;
+        r->unk2 = unk64;
+    }
+}
+#else
 INCLUDE_ASM("src/seg2/tu_94AA0", func_800CD278);
+#endif
 
 // Resets the per-level values of D_801273A4 (levels 11, 18 and 27: 255).
 void func_800CD398(void) {
@@ -65,15 +416,72 @@ void func_800CD398(void) {
 __asm__(".pushsection .rodata\n    .align 3\n.popsection\n");
 INCLUDE_RODATA("src/seg2/tu_94AA0", _vt.12Unk_800B4860);
 
-INCLUDE_ASM("src/seg2/tu_94AA0", func_800CD424);
+#ifdef NON_MATCHING
+// Whether level `level`'s count (its slots', else its own) reaches its target.
+s32 Unk_800B4860::func_800CD424(u8 level) {  // differs: the two table addresses are summed in the other order
+    Unk_800CAFA0* e = (Unk_800CAFA0*)((u32)D_8006AB10->unk98 + level * sizeof(Unk_800CAFA0));
+    Unk_800CDEF0* l = D_80127330->levels[level];
+    Unk_8004A6AC* s = &e->slots;
+    u8 n;
 
+    if (s->unk0 == 0) {
+        n = l->unk20;
+    } else {
+        n = s->func_8004A620();
+    }
+    return n >= (u8)l->unk2C;
+}
+#else
+INCLUDE_ASM("src/seg2/tu_94AA0", func_800CD424);
+#endif
+
+#ifdef NON_MATCHING
+// Whether the current level of game mode 5 counts (D_801282B0's unk60 set, not the first level).
+s32 Unk_800B4860::func_800CD4AC() {  // differs: D_8006AB10 is loaded into s0 directly
+    GameSubContext* sub = D_8006AB10;
+    Unk_800CE964* s = D_801274A0;
+    Unk_800CDEF0* level;
+    s32 kind;
+
+    if (sub->func_80008C74() != 5) {
+        return 0;
+    }
+    if (D_801282B0->unk60 == 0) {
+        return 0;
+    }
+    level = levels[sub->unkE4];
+    if (sub->unkE4 == 0) {
+        return 0;
+    }
+    kind = level->unk24;
+    if (kind == 7 || kind == 3) {
+        return 0;
+    }
+    if (kind == 1) {
+        return 0;
+    }
+    if (kind != 0) {
+        return 1;
+    }
+    if (s->difficulty != 0) {
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("src/seg2/tu_94AA0", func_800CD4AC);
+#endif
 
 s32 Unk_800B4860::func_800CD56C(u8 level) {
     return D_80127414[level];
 }
 
-INCLUDE_ASM("src/seg2/tu_94AA0", func_800CD58C);
+void Unk_800B4860::func_800CD58C() {
+    Unk_800CE964* s = D_801274A0;
+    u8 index = D_8006AB10->unkE4;
+
+    s->unk20[index] = func_800CCD18();
+}
 
 // How many of the unk8C ids in unk90 GameSubContext::func_80008D3C accepts.
 s32 Unk_800B4860::func_800CD5D8() {
@@ -104,9 +512,38 @@ void Unk_800B4860::func_800CD690(s32 v) {
     unk8C++;
 }
 
-INCLUDE_ASM("src/seg2/tu_94AA0", func_800CD6B0);
+// The sum of every level's best score.
+s32 Unk_800B4860::func_800CD6B0() {
+    s32 sum = 0;
+    u32 i = 0;
+    Unk_800CAFA0* e = D_8006AB10->unk98;
 
-INCLUDE_ASM("src/seg2/tu_94AA0", func_800CD6E8);
+    while (1) {
+        if (i >= 0x1C) {
+            break;
+        }
+        i++;
+        sum += e->entries[0].unk0;
+        e++;
+    }
+    return sum;
+}
+
+s32 Unk_800B4860::func_800CD6E8() {
+    s32 sum = 0;
+    u32 i = 0;
+    Unk_800CAFA0* e = D_8006AB10->unk98;
+
+    while (1) {
+        if (i >= 0x1C) {
+            break;
+        }
+        i++;
+        sum += e->entries[0].unk0;
+        e++;
+    }
+    return sum;
+}
 
 // qsort comparator of func_800CCF0C: entries by their first word, largest first.
 int func_800CD720(const void* a, const void* b) {
@@ -121,7 +558,15 @@ int func_800CD720(const void* a, const void* b) {
     return -1;
 }
 
+#ifdef NON_MATCHING
+// The current level's best score.
+s32 Unk_800B4860::func_800CD74C() {  // differs: base and offset are added in the other order
+    GameSubContext* sub = D_8006AB10;
+    return ((Unk_800CAFA0*)((u32)sub->unk98 + sub->unkE4 * sizeof(Unk_800CAFA0)))->entries[0].unk0;
+}
+#else
 INCLUDE_ASM("src/seg2/tu_94AA0", func_800CD74C);
+#endif
 
 s32 Unk_800B4860::func_800CD780() {
     return 0;
@@ -153,13 +598,47 @@ s32 Unk_800B4860::func_800CD8A8() {
     return unk64 = func_800CCE40();
 }
 
-INCLUDE_ASM("src/seg2/tu_94AA0", func_800CD8D0);
+s32 Unk_800B4860::func_800CD8D0() {
+    return calc58(this);
+}
 
-INCLUDE_ASM("src/seg2/tu_94AA0", func_800CD970);
+// Level `level`'s D_801273A4 value (45 while D_80128620's unk27C is set), else 1023.
+f32 Unk_800B4860::func_800CD970(u8 level) {
+    if (level < 0x1C) {
+        if (D_80128620->unk27C != 0) {
+            return 45.0f;
+        }
+        return D_801273A4[level];
+    }
+    return 1023.0f;
+}
 
-INCLUDE_ASM("src/seg2/tu_94AA0", func_800CD9C8);
+// Whether level `level` is unlocked by one of D_80128620's flags (all, 19 or 12 levels).
+s32 Unk_800B4860::func_800CD9C8(u8 level) {
+    Unk_80128620* c = D_80128620;
 
-INCLUDE_ASM("src/seg2/tu_94AA0", func_800CDA14);
+    if (c->unk234 != 0) {
+        return level < 0x1C;
+    }
+    if (c->unk230 != 0) {
+        return level < 0x13;
+    }
+    if (c->unk22C != 0) {
+        return level < 0xC;
+    }
+    return 0;
+}
+
+// Whether level `level` can be played at this difficulty: 0..11 always, 12..18 not on easy.
+s32 Unk_800B4860::func_800CDA14(u8 level) {
+    if (level < 0xC) {
+        return 1;
+    }
+    if (level < 0x13 && D_801274A0->difficulty == 0) {
+        return 0;
+    }
+    return 1;
+}
 
 void* Unk_800B4860::vfunc1(Unk_800CEAC0* arg, s32 a2) {
     return func_800F252C((void*)unk48, arg);

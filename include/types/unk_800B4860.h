@@ -7,7 +7,7 @@
 #include "types/surface/color.h"
 #include "types/unk_800B47B0.h"
 
-class Unk_800F79A8;
+struct Unk_800F7678;
 
 // A level of the level table (constructor __12Unk_800CDEF0, destructor _._12Unk_800CDEF0), read from
 // `LEVELS\*.UDB`.
@@ -59,7 +59,7 @@ class Unk_800B4860 : public Unk_800B47B0 {
     /* 0x54 */ u32 capacity;
     /* 0x58 */ s32 unk58;
     /* 0x5C */ s32 unk5C;
-    /* 0x60 */ Unk_800F79A8* unk60;
+    /* 0x60 */ Unk_800F7678* unk60;
     /* 0x64 */ s32 unk64;
     /* 0x68 */ s32 unk68;         // score: the sum of unk6C..unk88
     /* 0x6C */ s32 unk6C;
@@ -90,6 +90,9 @@ class Unk_800B4860 : public Unk_800B47B0 {
     void func_800CD278() asm("func_800CD278");
     s32 func_800CD424(u8 level) asm("func_800CD424");
     s32 func_800CD4AC() asm("func_800CD4AC");
+    s32 func_800CD6B0() asm("func_800CD6B0");
+    s32 func_800CD6E8() asm("func_800CD6E8");
+    s32 func_800CD74C() asm("func_800CD74C");
     s32 func_800CD56C(u8 level) asm("func_800CD56C");
     void func_800CD58C() asm("func_800CD58C");
     s32 func_800CD5D8() asm("func_800CD5D8");
