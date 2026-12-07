@@ -38,6 +38,7 @@ struct Unk_800C6CA0 {
     /* 0x00 */ char name[8]; // also the file name
     /* 0x08 */ Unk_800EB46C* unk8;
     /* 0x0C */ Unk_800C6CA0_Record* records;
+    /* 0x10 */ u32 count;
 
     void func_800F46DC() asm("func_800F46DC");
     void func_800F4710(u32 count) asm("func_800F4710");
@@ -45,5 +46,6 @@ struct Unk_800C6CA0 {
     void func_800F46C0(const char* name) asm("func_800F46C0");
     void func_800F474C() asm("func_800F474C");
 };
+SIZE_ASSERT(Unk_800C6CA0, 0x14);
 
 #endif

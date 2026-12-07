@@ -6,12 +6,13 @@
 
 class Unk_800B9300;
 struct Unk_800F7678;
+struct Unk_800F7678_Entry;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void* func_800F6144(void* obj, s32 i);
-void* func_800F76DC(Unk_800F7678* obj, u8 i);
+u8 func_800F5F10(Unk_800F7678_Entry* house);
+extern const char D_800B8B68[]; // ".scb"
 #ifdef __cplusplus
 }
 #endif

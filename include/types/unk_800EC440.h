@@ -8,7 +8,7 @@ class Unk_800EC514;
 class Unk_800F097C;
 class Unk_80113180;
 class Unk_80113994;
-class Unk_800F7A64;
+struct Unk_800F7A64;
 class Unk_800CFC7C;
 
 // One 16-byte record the `.OBB` holder looks up by its first word (func_800EC3E0): its scripts.

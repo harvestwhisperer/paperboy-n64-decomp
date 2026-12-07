@@ -589,7 +589,7 @@ void Unk_800B46D8::func_800CA9D4(Unk_800C87D8* obj, Unk_800C79C0* desc, u8 varia
 // Makes and loads a track object (the parts in `parts`) for part `part` of variant `variant`.
 Unk_800C87D8* Unk_800B46D8::func_800CAA20(Unk_800C79C0* desc, u8 variant, u8 part, s32 parts, s32 binary) {
     if (desc != NULL) {
-        func_800F47CC(desc);
+        desc->func_800F47CC();
     }
     cur = new Unk_800C87D8;
     this->binary = binary;

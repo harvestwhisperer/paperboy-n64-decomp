@@ -678,8 +678,8 @@ void Unk_800EF238::func_800ED9B8(Unk_800B8BC8* a, Unk_800B8BC8* b, f32* depth, V
                     Unk_800EFF10_Vec3 v;
                     Vec3f offset = D_800B8600;
                     scorer->vfunc35(&offset, &v, "GIcon");
-                    func_80100F78(D_80128FD8, 0xE)->func_8011A760((s32)scorer, NULL, -1);
-                    func_80100F78(D_80128FD8, 0xD)->func_8011A760((s32)scorer, NULL, -1);
+                    ((Unk_800BC8F8*)D_80128FD8->func_80100F78(0xE))->func_8011A760((s32)scorer, NULL, -1);
+                    ((Unk_800BC8F8*)D_80128FD8->func_80100F78(0xD))->func_8011A760((s32)scorer, NULL, -1);
                     D_80128FD8->vfunc44(0xD7);
                 }
             }

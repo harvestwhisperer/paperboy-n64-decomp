@@ -8,7 +8,7 @@
 #include "types/unk_800F097C.h"
 #include "types/unk_80113180.h"
 #include "types/unk_80113994.h"
-#include "types/unk_800F7A64.h"
+#include "types/unk_800F7678.h"
 #include "types/gol_world_entity.h"
 #include "types/game.h"
 #include "src/main/tu_4BF90.h"

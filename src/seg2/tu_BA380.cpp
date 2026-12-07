@@ -1,4 +1,6 @@
 #include "common.h"
+#include "types/unk_800C87D8.h"
+#include "types/unk_800B9300.h"
 #include "types/unk_800B8730.h"
 #include "types/unk_800B8BC8.h"
 #include "types/unk_800EC440.h"
@@ -82,7 +84,7 @@ void Unk_800B8730::vfunc6() {
         f32 dy = cur->y - pos.y;
         f32 dz = cur->z - pos.z;
         if (dx * dx + dy * dy + dz * dz < limit) {
-            func_80101A30(obj);
+            ((Unk_800B9300*)obj)->func_80101A30();
         }
     }
 }
@@ -102,8 +104,8 @@ u32 Unk_800B8730::func_800F33E4() {
     u32 total = 0;
     for (u32 i = 0; i < count; i++) {
         Unk_800B8BC8* obj = items[i];
-        if (((obj->flags >> 5) & 1) && func_80101078(obj, 0x41) != 0) {
-            total += func_80100FF0(obj, 0x41);
+        if (((obj->flags >> 5) & 1) && ((Unk_800B9300*)obj)->func_80101078(0x41) != 0) {
+            total += (s8)((Unk_800B9300*)obj)->func_80100FF0(0x41);
         }
     }
     return total;
@@ -129,7 +131,7 @@ void Unk_800B8730::func_800F362C(s32 arg) {
     for (u32 i = 0; i < count; i++) {
         Unk_800B8BC8* obj = items[i];
         if ((obj->flags >> 5) & 1) {
-            func_800FB8D0(obj, arg);
+            ((Unk_800B9300*)obj)->func_800FB8D0(arg);
         }
     }
 }
@@ -139,7 +141,7 @@ void Unk_800B8730::func_800F36A4() {
         Unk_800B8BC8* obj = items[i];
         i++;
         if ((obj->flags >> 5) & 1) {
-            func_80100EB8(obj);
+            ((Unk_800B9300*)obj)->func_80100EB8();
         }
     }
 }
@@ -220,7 +222,7 @@ s32 Unk_800B8730::func_800F3FF0(const char* name) {
 }
 
 void Unk_800B8730::func_800F4078(Unk_800B8BC8* obj) {
-    func_800F4880(obj->desc, obj);
+    obj->desc->func_800F4880(obj);
     obj->vfunc24();
     delete obj;
 }

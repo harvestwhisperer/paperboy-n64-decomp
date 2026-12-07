@@ -5,8 +5,12 @@
 
 class Unk_800EB370;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 extern Unk_800EB370* D_80128690;
+#ifdef __cplusplus
 }
+#endif
 
 #endif

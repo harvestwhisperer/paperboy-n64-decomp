@@ -1,5 +1,7 @@
 #include "common.h"
 #include "types/unk_800B8BC8.h"
+#include "types/unk_800B9300.h"
+#include "types/unk_800F537C.h"
 #include "types/unk_800BC580.h"
 #include "types/unk_800BC6D0.h"
 #include "types/unk_800BC3F0.h"
@@ -172,9 +174,9 @@ void Unk_800B8BC8::vfunc35(Vec3f* axes, Vec3f* local, const char* name) {  // di
     Unk_800B8BC8* child;
 
     func_8000D270(buf, name);
-    child = (Unk_800B8BC8*)func_800F252C(D_801286E0, (Unk_800CEAC0*)D_801286D0->func_800F1C40((Unk_800C79C0*)func_800F5120(D_80128710, buf)));
+    child = (Unk_800B8BC8*)func_800F252C(D_801286E0, (Unk_800CEAC0*)D_801286D0->func_800F1C40(((Unk_800F537C*)D_80128710)->func_800F5120(buf)));
     if (child->flags & GAMEOBJ_INSTANCED) {
-        func_80100EB8(child);
+        ((Unk_800B9300*)child)->func_80100EB8();
         child->vfunc28();
     }
     vfunc30(&fwd, &up);

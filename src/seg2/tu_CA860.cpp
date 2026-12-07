@@ -1,4 +1,7 @@
 #include "common.h"
+#include "types/unk_800F7678.h"
+#include "types/unk_800EC440.h"
+#include "types/unk_800F537C.h"
 #include "src/seg2/tu_CA860.h"
 #include "types/unk_80128FD8.h"
 #include "types/game.h"
@@ -158,7 +161,7 @@ static inline s32 Player_turning(Unk_80128FD8* p) {
 void Unk_80128FD8::vfunc28() {  // differs: unverified draft (register use and order widely)
     Vec3f p = pos;
     f32 speed;
-    s32 list;
+    Unk_800C79C0* list;
     Unk_800B9300* first;
     Unk_800B9300* o;
     s8 a;
@@ -186,8 +189,8 @@ void Unk_80128FD8::vfunc28() {  // differs: unverified draft (register use and o
         speed = 2.0f;
     }
     func_8000D270(unk1E0, "gopapr");
-    list = func_800F5120(D_80128710, unk1E0);
-    first = func_800F4854(list);
+    list = ((Unk_800F537C*)D_80128710)->func_800F5120(unk1E0);
+    first = (Unk_800B9300*)list->func_800F4854();
     if (FIELD(s32, D_80128620, 0x280) != 0) {
         first->vfunc56(4.0f);
     } else {
@@ -198,7 +201,7 @@ void Unk_80128FD8::vfunc28() {  // differs: unverified draft (register use and o
             o->func_800F9FCC(o->func_800F9FEC() * 4.0f);
         }
         o->flags |= 0x10000;
-        o = func_800F4854(list);
+        o = (Unk_800B9300*)list->func_800F4854();
         if (o == first) {
             break;
         }
@@ -208,36 +211,36 @@ void Unk_80128FD8::vfunc28() {  // differs: unverified draft (register use and o
     unk4E8 = 0;
     unk4F4 = 40;
     if (func_80101078(0x45)) {
-        unk4E8 = func_80100FF0(0x45);
+        unk4E8 = (s8)func_80100FF0(0x45);
     }
     if (func_80101078(0x46)) {
-        unk4EC = func_80100FF0(0x46);
+        unk4EC = (s8)func_80100FF0(0x46);
     }
     if (func_80101078(0x47)) {
-        unk4F0 = func_80100FF0(0x47);
+        unk4F0 = (s8)func_80100FF0(0x47);
     }
     if (func_80101078(0x48)) {
-        unk4F4 = func_80100FF0(0x48);
+        unk4F4 = (s8)func_80100FF0(0x48);
     }
     D_8006AB10->unkFC = 1;
     if (func_80101078(0x43)) {
-        D_8006AB10->unkFD = func_80100FF0(0x43);
-        D_8006AB10->unkFC = func_80100FF0(0x43);
+        D_8006AB10->unkFD = (s8)func_80100FF0(0x43);
+        D_8006AB10->unkFC = (s8)func_80100FF0(0x43);
     }
     D_8006AB10->unk104 = 1;
     if (func_80101078(0x44)) {
-        D_8006AB10->unk104 = func_80100FF0(0x44);
+        D_8006AB10->unk104 = (s8)func_80100FF0(0x44);
     }
     a = 1;
     if (func_80101078(0x49)) {
-        a = func_80100FF0(0x49);
+        a = (s8)func_80100FF0(0x49);
     }
     b = 0;
     if (a != 0) {
         D_8006AB10->func_80008EAC();
     }
     if (func_80101078(0x4A)) {
-        b = func_80100FF0(0x4A);
+        b = (s8)func_80100FF0(0x4A);
     }
     if (b != 0) {
         D_8006AB10->func_80008EA0();
@@ -278,18 +281,18 @@ void Unk_80128FD8::func_80103200() {
     s32 ok = 0;
 
     if (FIELD(s32, D_801282B0, 0x60) != 0 && FIELD(s32, D_801274D0, 0x34) != 0) {
-        ok = (u32)values[3] > 0;
+        ok = (u32)vars[3] > 0;
     }
     if (left) {
         l = 0;
         if (ok) {
-            l = func_8010185C(0x79, unkD4) != 0;
+            l = func_8010185C(0x79, state) != 0;
         }
     }
     if (right) {
         r = 0;
         if (ok) {
-            r = func_8010185C(0x7C, unkD4) != 0;
+            r = func_8010185C(0x7C, state) != 0;
         }
     }
     if (unk1C4 != 0) {
@@ -363,14 +366,14 @@ Unk_800B8BC8* Unk_80128FD8::func_80104568() {  // differs: unverified draft (bra
     ahead.y = saved.y + dir.y;
     ahead.z = saved.z + dir.z;
     vfunc32(&ahead, 0);
-    t = func_800FF434(2);
+    t = (Unk_800B9300*)func_800FF434(2);
     if (t != NULL) {
-        if (t->func_80100DB8()->unk0 == 0) {
+        if (t->func_80100DB8()->subscriber == 0) {
             t = NULL;
         } else {
-            Unk_800B9300_Link* l = t->func_80100DB8();
+            Unk_800F7678_Entry* l = t->func_80100DB8();
             s32 busy = 0;
-            if (l->unk4 != 0 || l->unk8 != 0) {
+            if (l->delivered != 0 || l->bonus != 0) {
                 busy = 1;
             }
             if (busy) {
@@ -611,7 +614,7 @@ void Unk_80128FD8::func_80105878() {
                 vfunc44(0xBE);
             }
         }
-        top = values[func_800EC374(props, 0x32)];
+        top = vars[(u8)script->func_800EC374(0x32)];
         speed = 0.0f;
         vfunc33(&p, &speed);
         t = speed / top;
@@ -749,7 +752,7 @@ void Unk_80128FD8::func_80105D84() {
 
 // Whether the ground under the player is a ramp (0x8D, 0x9F, 0xA0).
 s32 Unk_80128FD8::func_80105E24() {
-    s32 kind = func_800EB390(FIELD(void*, obj, 0x18), unkD6);
+    s32 kind = func_800EB390(FIELD(void*, obj, 0x18), anim);
     if (kind == 0x8D || kind == 0x9F || kind == 0xA0) {
         return 1;
     }
@@ -758,7 +761,7 @@ s32 Unk_80128FD8::func_80105E24() {
 
 // Shows effect `id` at `a2`.
 void Unk_80128FD8::func_80105E74(s8 id, s32 a2) {
-    func_80100F78(id)->func_8011A760(a2, NULL, -1);
+    ((Unk_800BC8F8*)func_80100F78(id))->func_8011A760(a2, NULL, -1);
 }
 
 // Writes `str` in the "FXfont" effect.
@@ -774,8 +777,8 @@ void Unk_80128FD8::func_80105EB4(const char* str) {
 }
 
 void Unk_80128FD8::func_80105F10(s32 a1) {
-    if (unk104 >= 30) {
-        values[29] = a1;
+    if (varCount >= 30) {
+        vars[29] = a1;
     }
 }
 
@@ -842,7 +845,7 @@ s32 Unk_80128FD8::func_80106110() {
 // Whether the player can throw: not stunned (0x1D8), not in the air (flag 0x10) and on a
 // paper route (the current lane's word is 0x3A).
 s32 Unk_80128FD8::func_80106140() {
-    s32* lane = unkDC[unkD5];
+    s32* lane = (s32*)Unk_800B9300::actions[action];
     if (unk1D8 > 0) {
         return 0;
     }
@@ -970,7 +973,7 @@ void Unk_80128FD8::func_80106654() {
         func_800FB8D0(0x7D);
     }
     if (FIELD(s32, D_80128620, 0x238) != 0) {
-        values[3]++;
+        vars[3]++;
     }
     actions |= 0x1000;
 }
@@ -982,7 +985,7 @@ void Unk_80128FD8::func_801066C8() {
             func_800FB8D0(0x7C);
         }
         if (FIELD(s32, D_80128620, 0x238) != 0) {
-            values[3]++;
+            vars[3]++;
         }
         actions |= 0x4000;
     }
@@ -1001,7 +1004,7 @@ void Unk_80128FD8::func_80106794() {
         func_800FB8D0(0x7A);
     }
     if (FIELD(s32, D_80128620, 0x238) != 0) {
-        values[3]++;
+        vars[3]++;
     }
     actions |= 0x800;
 }
@@ -1013,7 +1016,7 @@ void Unk_80128FD8::func_80106808() {
             func_800FB8D0(0x79);
         }
         if (FIELD(s32, D_80128620, 0x238) != 0) {
-            values[3]++;
+            vars[3]++;
         }
         actions |= 0x2000;
     }
@@ -1061,7 +1064,7 @@ s32 Unk_80128FD8::func_80106A4C(Unk_800B8BC8* obj) {
     if (((Unk_800B9300*)obj)->func_80100DB8() == NULL) {
         return 0;
     }
-    return func_800F6144(((Unk_800B9300*)obj)->func_80100DB8(), 1) == obj;
+    return ((Unk_800B9300*)obj)->func_80100DB8()->func_800F6144(1) == obj;
 }
 
 // Whether `obj` (flag 0x20) can take a paper: its kind is not 0xE or 0xA.
@@ -1099,7 +1102,7 @@ void Unk_80128FD8::vfunc42() {
 void Unk_80128FD8::func_80106B94(s32 a1) {
     Vec3f p;
     f32 angle;
-    s32 list;
+    Unk_800C79C0* list;
     Unk_800B9300* first;
     Unk_800B9300* o;
 
@@ -1107,13 +1110,13 @@ void Unk_80128FD8::func_80106B94(s32 a1) {
     func_800CFA14(D_801274D0, a1);
     vfunc42();
     vfunc34(&p, angle);
-    list = func_800F5120(D_80128710, unk1E0);
-    o = func_800F4854(list);
+    list = ((Unk_800F537C*)D_80128710)->func_800F5120(unk1E0);
+    o = (Unk_800B9300*)list->func_800F4854();
     if (o != NULL) {
         first = o;
         do {
             o->vfunc42();
-            o = func_800F4854(list);
+            o = (Unk_800B9300*)list->func_800F4854();
         } while (o != first && o != NULL);
     }
 }
@@ -1160,14 +1163,14 @@ s32 Unk_80128FD8::func_80106DA0(s32 n) {  // differs: the slot goes to $a2 (the 
 
     u8 slot;
 
-    func_800EC374(props, 0x37);
+    script->func_800EC374(0x37);
     if (func_80101078(0x38) != 0) {
-        slot = func_800EC374(props, 0x38);
+        slot = script->func_800EC374(0x38);
     } else {
-        slot = func_800EC374(props, 0x37);
+        slot = script->func_800EC374(0x37);
     }
-    max = FIELD(s32*, props, 0x1C)[slot];
-    cur = func_80100FF0(0x37);
+    max = script->unk1C[slot];
+    cur = (s8)func_80100FF0(0x37);
     if (cur >= max) {
         return 0;
     }
@@ -1190,7 +1193,7 @@ INCLUDE_ASM("src/seg2/tu_CA860", func_80106DA0);
 // Takes power-up `n` (3 and up, property 0x3A): sound 0xBF and "FXpowrup". Returns whether it
 // was new.
 s32 Unk_80128FD8::func_80106EA4(s32 n) {
-    if (n >= 3 && func_80100FF0(0x3A) != n) {
+    if (n >= 3 && (s8)func_80100FF0(0x3A) != n) {
         char name[8];
         vfunc44(0xBF);
         func_80101030(0x3A, n);
@@ -1204,7 +1207,7 @@ s32 Unk_80128FD8::func_80106EA4(s32 n) {
 // The single-action presses and releases (Unk_800B5918::func_800D6150): each sets its held
 // state, its `actions` bit and sends its message.
 void Unk_80128FD8::func_80106F50() {
-    unk194 = func_80100FF0(0x3A);
+    unk194 = (s8)func_80100FF0(0x3A);
     func_801068D4(0x77);
     actions |= 0x2000000;
 }
@@ -1347,7 +1350,7 @@ void Unk_80128FD8::func_8010735C() {
     u32 state;
 
     unk154 = 1;
-    state = unkD4;
+    state = this->state;
     actions |= 1;
     if (state < 2 || state == 0x40 || state == 0x41) {
         if (!Player_noTarget(this)) {
@@ -1370,7 +1373,7 @@ INCLUDE_ASM("src/seg2/tu_CA860", func_80107404);
 // vfunc24: keeps the power-up (property 0x3A) in the game context, then the base's.
 void Unk_80128FD8::vfunc24() {
     GameSubContext* ctx = D_8006AB10;
-    ctx->unkE0 = func_80100FF0(0x3A);
+    ctx->unkE0 = (s8)func_80100FF0(0x3A);
     Unk_800B9300::vfunc24();
 }
 
@@ -1384,7 +1387,7 @@ void Unk_80128FD8::vfunc60(s32 a1, f32 x, f32 y) {
 // vfunc57: the base's, then a fresh round state (flag 0x200).
 void Unk_80128FD8::vfunc57() {
     Unk_800B9300::vfunc57();
-    unk13C = 0;
+    speed = 0;
     unk22C = 0.0f;
     unk230 = 0.0f;
     unk23C.x = 0.0f;
@@ -1626,7 +1629,7 @@ s32 Unk_80128FD8::func_801078B0() {
 }
 
 s32 Unk_80128FD8::func_801078BC() {
-    return unkD4 == 0x33;
+    return state == 0x33;
 }
 
 s32 Unk_80128FD8::func_801078CC() {

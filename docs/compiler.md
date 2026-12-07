@@ -563,3 +563,12 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - `&colors[i]` in a loop gives the ROM's `a1 = i` set in the branch delay slot; `colors++`
   orders the argument registers the other way (`func_800F95D4`).
 - `char name[8] = "";` copies the `""` byte from `.rodata` and memsets the other 7.
+- A loop counter zeroed by the `for` initialiser lands in the delay slot of the call before
+  the loop, as the ROM has; declared and zeroed earlier (`u32 i = 0;` at the top) it is
+  scheduled before the call's argument setup (tu_BD9A0 `func_800F5858`, `func_800F59C4`).
+- A method that ignores an argument the callee still gets (`func_8010185C(key)` passes its own
+  `$a1` on to `func_800EC3E0` without setting it): the ROM's missing `li $a1` means the
+  argument is the caller's parameter, not a constant (tu_C2F00).
+- Self tail recursion in a `void` function stays a `jal` here (with or without
+  `return f(...)`); the ROM's jump back to the top (`j func_800F5218`, no frame) is not
+  reproduced yet (tu_BCFA0).

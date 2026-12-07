@@ -16,6 +16,8 @@ void func_800CE944(u8*);
 void func_800CEA3C(Unk_801274A0*, s32, s32);
 void func_800CE780(Unk_801274A0*, u8);
 u8 func_800CE7A8(Unk_801274A0*);
+extern s32 D_80127494; // the first of the jump-rank sounds
+extern s32 D_80127498; // the delivery sound
 #ifdef __cplusplus
 }
 #endif

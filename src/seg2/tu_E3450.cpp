@@ -17,6 +17,7 @@
 #include "src/seg2/tu_90C10.h"
 #include "types/unk_800CAA20.h"
 #include "src/seg2/tu_BCFA0.h"
+#include "types/unk_800F537C.h"
 #include "src/seg2/tu_CA860.h"
 #include "src/seg2/tu_EB720.h"
 
@@ -155,7 +156,7 @@ INCLUDE_ASM("src/seg2/tu_E3450", func_8011B4B8);
 void Unk_8011C070::func_8011B5C4(Unk_8011C0CC* rec) {
     Unk_800CAA20* handle = (Unk_800CAA20*)rec->unk8;
     rec->unk8 = 0;
-    D_801272D0->func_800CA9D4((Unk_800C87D8*)handle, (Unk_800C79C0*)func_800F5120(D_80128710, rec->unk20), 0, 0);
+    D_801272D0->func_800CA9D4((Unk_800C87D8*)handle, ((Unk_800F537C*)D_80128710)->func_800F5120(rec->unk20), 0, 0);
 }
 
 #ifdef NON_MATCHING
@@ -164,7 +165,7 @@ void Unk_8011C070::func_8011B618(Unk_8011C0CC* rec) {
     Unk_800B46D8* res = D_801272D0;
     Unk_800CAA20* handle;
 
-    handle = (Unk_800CAA20*)res->func_800CAA20((Unk_800C79C0*)func_800F5120(D_80128710, rec->unk20), 0, 0, 15, D_8006AB04->unk10);
+    handle = (Unk_800CAA20*)res->func_800CAA20(((Unk_800F537C*)D_80128710)->func_800F5120(rec->unk20), 0, 0, 15, D_8006AB04->unk10);
     D_80129590->lists[1].func_8011C7F4(recordName(rec), handle);
     rec->unk8 = (s32)handle;
 }

@@ -1,4 +1,6 @@
 #include "common.h"
+#include "types/unk_800B9300.h"
+#include "types/unk_800F537C.h"
 #include "types/unk_800F1B78.h"
 #include "types/unk_800F097C.h"
 #include "types/unk_800F0CF8.h"
@@ -37,7 +39,7 @@ static inline s32 descIndex(Unk_800C79C0* desc) {
 // names; unk10 is the group. `*outCount` gets the number of groups.
 #ifdef NON_MATCHING
 Unk_800F0CF8* func_800EFF20(Unk_800F097C* blobs, u32 count, u32* outCount) {  // differs: draft
-    void* db = D_80128710;
+    Unk_800F537C* db = (Unk_800F537C*)D_80128710;
     Unk_800F0CF8* groups = NULL;
     u32 maxGroup;
     u32 i;
@@ -76,12 +78,12 @@ Unk_800F0CF8* func_800EFF20(Unk_800F097C* blobs, u32 count, u32* outCount) {  //
     for (i = 0; i < count; i++, blobs++) {
         u8 g = blobs->unk10;
         if (blobs->size == 0) {
-            if (func_800F4FB4(db, blobs->name)) {
-                groups[g].descs[groups[g].numDescs++] = func_800F5034(db, blobs->name);
+            if (db->func_800F4FB4(blobs->name)) {
+                groups[g].descs[groups[g].numDescs++] = db->func_800F5034(blobs->name);
             }
         } else {
             for (j = 0; j < blobs->size; j++) {
-                groups[g].objects[groups[g].numObjects++] = func_800F4DB8(db, blobs, blobs->data[j]);
+                groups[g].objects[groups[g].numObjects++] = db->func_800F4DB8(blobs->name, blobs->data[j]);
             }
         }
     }
@@ -94,7 +96,7 @@ INCLUDE_ASM("src/seg2/tu_B8300", func_800EFF20);
 // Starts walking `g`: its objects, then the instances of its descriptions from the first one
 // that has any; `total` counts them all.
 static inline void iterStart(Unk_800F0B74* it, Unk_800F0CF8* g) {
-    void* db = D_80128710;
+    Unk_800F537C* db = (Unk_800F537C*)D_80128710;
     u32 i;
 
     it->group = g;
@@ -104,7 +106,7 @@ static inline void iterStart(Unk_800F0B74* it, Unk_800F0CF8* g) {
     it->cur = NULL;
     it->descIndex = 0;
     while (it->descIndex < it->group->numDescs) {
-        Unk_800C79C0* desc = func_800F5108(db, it->group->descs[it->descIndex]);
+        Unk_800C79C0* desc = db->func_800F5108(it->group->descs[it->descIndex]);
         it->count = descInstanceCount(desc);
         if (it->count != 0) {
             it->cur = descFirstInstance(desc);
@@ -113,7 +115,7 @@ static inline void iterStart(Unk_800F0B74* it, Unk_800F0CF8* g) {
         it->descIndex++;
     }
     for (i = it->descIndex; i < it->group->numDescs; i++) {
-        it->total += descInstanceCount(func_800F5108(db, it->group->descs[i]));
+        it->total += descInstanceCount(db->func_800F5108(it->group->descs[i]));
     }
 }
 
@@ -153,7 +155,7 @@ void Unk_800F0CF8::func_800F02FC(s32 arg, Unk_800B8BC8* parent) {
             continue;
         }
         if (obj->func_800FAA1C()) {
-            func_800FB8D0(obj, arg);
+            ((Unk_800B9300*)obj)->func_800FB8D0(arg);
         }
     }
 }
@@ -180,7 +182,7 @@ void Unk_800F0CF8::func_800F0458(Unk_800CB950 msg, Unk_800B8BC8* parent) {
 // The group's object number `index`.
 #ifdef NON_MATCHING
 Unk_800B8BC8* Unk_800F0B74::func_800F05E4(u32 index) {  // differs: draft: the description walk is shaped differently
-    void* db;
+    Unk_800F537C* db;
     Unk_800C79C0* desc;
     u32 i;
 
@@ -190,12 +192,12 @@ Unk_800B8BC8* Unk_800F0B74::func_800F05E4(u32 index) {  // differs: draft: the d
     if (cur == NULL) {
         return NULL;
     }
-    db = D_80128710;
-    desc = func_800F5108(db, group->descs[descIndex]);
+    db = (Unk_800F537C*)D_80128710;
+    desc = db->func_800F5108(group->descs[descIndex]);
     while (base + count < index) {
         base += count;
         descIndex++;
-        desc = func_800F5108(db, group->descs[descIndex]);
+        desc = db->func_800F5108(group->descs[descIndex]);
         count = descInstanceCount(desc);
     }
     index -= base;
@@ -232,11 +234,11 @@ Unk_800B8BC8* Unk_800F0B74::func_800F0708() {  // differs: first branch and the 
         if (descIndex >= group->numDescs) {
             cur = NULL;
         } else {
-            void* db = D_80128710;
+            Unk_800F537C* db = (Unk_800F537C*)D_80128710;
             Unk_800C79C0* desc;
 
             while (1) {
-                desc = func_800F5108(db, group->descs[descIndex]);
+                desc = db->func_800F5108(group->descs[descIndex]);
                 count = descInstanceCount(desc);
                 if (count != 0) {
                     cur = descFirstInstance(desc);
