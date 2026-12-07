@@ -363,3 +363,7 @@ func_80142320,src/seg3/tu_10A650,1,matches; the text parser's local vtable copy 
 func_8014266C,src/seg3/tu_10A650,2,"the loop is rotated here and its counter is set up earlier; its """" literal is func_80142320's (asm)"
 func_80142C0C,src/seg3/tu_10A650,1,"matches; its """" literal is func_80142320's (asm)"
 func_80142D3C,src/seg3/tu_10A650,1,matches; needs its atlas name (_._12Unk_80142D84)
+func_80147710,src/seg3/tu_10FA40,1,matches; the text parser's local vtable copy and implicit destructor need their atlas names (_vt.12Unk_8012D020 for D_8012D020, _._12Unk_8012D020 for func_80147DC4)
+func_80147864,src/seg3/tu_10FA40,2,"s4/s5 swapped, the assert's zero arguments; its """" literal is func_80147710's (asm)"
+func_801479E4,src/seg3/tu_10FA40,3,"draft: the token checks and the loop are laid out differently; its """" literal is func_80147710's (asm)"
+func_80147D50,src/seg3/tu_10FA40,1,matches; needs its atlas name (_._12Unk_8012D0D0)

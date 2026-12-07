@@ -664,3 +664,15 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   its callers mask or sign-extend the result themselves (`func_800EC374` keeps
   `return (u8)...`; `func_80100FF0` returns `s8` straight from an `s32` array, and its callers'
   `sll`/`sra` need no cast).
+- A derived class whose destructor is declared but defined in no TU still gets its vtable
+  emitted where its other overrides are defined; `#pragma interface` in its header keeps the
+  vtable an `INCLUDE_RODATA` stub (with `.globl _vt.X; .set _vt.X, D_<vram>` for compiled
+  constructors), while the destructor keeps its placeholder (tu_108210, tu_108580, tu_10B1B0).
+  A base whose destructor is its first virtual needs nothing (tu_108960).
+- A zero word between a TU's last string and its vtable that nothing references is the
+  vtable's `.align 3`, not a second `""` (tu_1077B0, tu_10FA40).
+- Flags updated in both arms of an `if`/`else` before a call (`flags = (flags & ~0xC) | 8;` /
+  `flags &= ~0xC;`) keep the ROM's shared store ahead of the call; one store after the `if`
+  through a local is scheduled into the call's delay slot (`func_801412B8`).
+- `a < n && b <= c` with the second test materialised (`sltu; xori 1; beqz`) is a `static inline`
+  helper returning `b <= c` (`func_80141634`).
