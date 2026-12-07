@@ -1,23 +1,45 @@
 #ifndef UNK_801296E8_H
 #define UNK_801296E8_H
 
-#include "common.h"
+// The vtable stays asm (INCLUDE_RODATA in tu_F5430) while the destructor waits for its name:
+// this keeps the compiler from emitting it.
+#pragma interface
 
-// Stand-in by pass 6's worker A (tu_F5C80) for tu_F5430's scene-element base class (vtable
-// D_801296E8), which worker B owns: only what tu_F5C80 needs. Its data comes before the vptr.
+#include "common.h"
+#include "types/vector.h"
+
+struct GolFileParser;
+class Unk_801299F0;
+struct GolWorldEntity;
+struct GolModelEntity;
+
+// The base of seg3's scene elements (tu_F5430, vtable D_801296E8): the cinema player
+// (tu_F5C80) creates them from its `.ceb` file and drives them through the movie's events.
+// Each element is attached to up to three world objects, looked up by name while parsing
+// (func_8012D100) or handed over by an event (vfunc4..vfunc6).
 class Unk_801296E8 {
   public:
-    /* 0x00 */ u8 pad0[0x10];
-    /* 0x10 */ // vptr
+    /* 0x00 */ GolWorldEntity* entity;  // any model (vfunc4)
+    /* 0x04 */ GolWorldEntity* unk4;    // a model or bsp model (vfunc5)
+    /* 0x08 */ GolModelEntity* jointed; // a jointed model (vfunc6)
+    /* 0x0C */ s32 started;
+    /* 0x10 */ // vtable
 
     Unk_801296E8() asm("func_8012D5E8");
-    virtual ~Unk_801296E8();
-    virtual void vfunc2() asm("func_8012D59C");
-    virtual void vfunc3() asm("func_8012D564");
-    virtual void vfunc4() asm("func_8012D52C");
-    virtual void vfunc5() asm("func_8012D4F4");
-    virtual void vfunc6() asm("func_8012D4BC");
-    virtual void vfunc7() asm("func_8012D4B4"); // back to the start state (an effect turned off)
+    virtual ~Unk_801296E8();                                            // func_8012D5B8
+    virtual void vfunc2() asm("func_8012D59C");                         // start
+    virtual void vfunc3(Vec3f* pos, Vec3f* a, Vec3f* b) asm("func_8012D564");  // place
+    virtual void vfunc4(GolWorldEntity* entity) asm("func_8012D52C");
+    virtual void vfunc5(GolWorldEntity* entity) asm("func_8012D4F4");
+    virtual void vfunc6(GolModelEntity* jointed) asm("func_8012D4BC");
+    virtual void vfunc7() asm("func_8012D4B4");                         // stop
+
+    void func_8012D100(GolFileParser* parser, Unk_801299F0* player, u32 token) asm("func_8012D100");
+    void func_8012D2A4(s32 joint, Vec3f* outX, Vec3f* outZ) asm("func_8012D2A4");
+    void func_8012D3C8(s32 joint, Vec3f* out) asm("func_8012D3C8");
+    void func_8012D5A4() asm("func_8012D5A4");
+    void func_8012D61C() asm("func_8012D61C");
+    void func_8012D624() asm("func_8012D624");
 };
 SIZE_ASSERT(Unk_801296E8, 0x14);
 

@@ -367,3 +367,18 @@ func_801390CC,src/seg3/tu_FF910,2,the level index is masked once instead of at e
 func_8013937C,src/seg3/tu_FF910,2,registers and scheduling; 2 instructions short
 func_801395CC,src/seg3/tu_FF910,2,registers (the found element's copy); delay-slot use; 2 instructions short
 func_80139800,src/seg3/tu_FF910,2,registers and scheduling; 1 instruction short
+func_8012D5B8,src/seg3/tu_F5430,1,matches; needs its atlas name (_._12Unk_801296E8)
+func_80133DE0,src/seg3/tu_FC110,2,the ROM passes GolRenderDevice::vfunc34 a sixth argument (0) its declaration lacks
+func_80134158,src/seg3/tu_FC110,1,matches; needs its atlas name (_._12Unk_8013419C)
+func_80134678,src/seg3/tu_FC500,1,matches; needs its atlas name (_._12Unk_801346BC)
+func_80131B3C,src/seg3/tu_F9800,1,matches; needs its atlas name (_._12Unk_80129AF0)
+func_80131E64,src/seg3/tu_F9800,1,matches; needs its atlas name (_._12Unk_80129B60)
+func_801335D4,src/seg3/tu_FB4B0,1,matches; needs its atlas name (_._12Unk_80129D10)
+func_80135C68,src/seg3/tu_FDB30,1,matches; needs its atlas name (_._12Unk_80135CAC)
+func_80134910,src/seg3/tu_FCA00,1,the random table's address is in $a0 instead of $a2
+func_80134CAC,src/seg3/tu_FCA00,1,matches; needs its atlas name (_._12Unk_80134CFC)
+func_80134D30,src/seg3/tu_FCA00,1,matches; needs its atlas name (_._12Unk_80134D5C)
+func_80134D70,src/seg3/tu_FD0A0,1,matches; compiled it emits the text parser's local vtable copy after this class's vtable stub
+func_80135090,src/seg3/tu_FD0A0,2,slot search loop rotated; the slot address is hoisted out of the emitter loop
+func_801355C4,src/seg3/tu_FD0A0,1,matches; delete[] needs _._12Unk_80135CAC and _._12Unk_80134CFC
+func_801356B0,src/seg3/tu_FD0A0,1,matches; needs its atlas name (_._12Unk_80129ED0)
