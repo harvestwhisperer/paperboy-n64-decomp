@@ -3,8 +3,13 @@
 
 #include "common.h"
 
+#ifdef __cplusplus
 extern "C" {
-void func_800D0338(void*, f32);
+#endif
+// a * b * c.
+f32 func_800D0500(f32 a, f32 b, f32 c);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

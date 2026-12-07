@@ -383,10 +383,10 @@ void Unk_800CFBA0::func_800CF644(Unk_800B1938* unused) {
         func_800EB708(D_801286E0);
         D_80128FD8->vfunc42();
         ((Unk_800B8730*)D_801286E0)->func_800F362C(0x36);
-        func_800D0B70(D_8012765C, 6);
-        func_800D0338(D_8012765C, 5.0f);
+        D_8012765C->func_800D0B70(6);
+        D_8012765C->func_800D0338(5.0f);
     }
-    func_800D5ABC(D_80127700);
+    D_80127700->func_800D5ABC();
 }
 
 void Unk_800CFBA0::func_800CF708() {
@@ -523,10 +523,10 @@ void Unk_800CFBA0::func_800CFAE4(s32 on)  {  // differs: D_8006AB10 is loaded be
 
     sub->unk5CC = on;
     if (on) {
-        func_800D5BD4(t, 0);
-        func_800D5ABC(t);
+        t->func_800D5BD4(0);
+        t->func_800D5ABC();
     } else {
-        func_800D5B20(t, 0);
+        t->func_800D5B20(0);
     }
 }
 #else

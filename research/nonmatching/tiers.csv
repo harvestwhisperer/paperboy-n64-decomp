@@ -386,3 +386,25 @@ func_800EAACC,src/seg2/tu_B2220,2,0x10|0x20 folded into one mask test
 func_800EACD4,src/seg2/tu_B2220,2,4|8 folded into one mask test
 func_800EADA4,src/seg2/tu_B2220,1,matches; needs its atlas name _._12Unk_800EADD0
 func_800E3AD0,src/seg2/tu_A80B0,1,registers: the loop's index offset and pointer in other saved registers
+func_800D4760,src/seg2/tu_9CA70,2,"one pointer for both fields; ROM keeps two offsets (0x1C+8i, 0x20+8i) added to this"
+func_800D47B0,src/seg2/tu_9CA70,2,ROM computes i*8+this and copies it to a second register for the second store
+func_800D47C8,src/seg2/tu_9CA70,1,addu operand order (ROM map + offset)
+func_800D4808,src/seg2/tu_9CA70,1,addu operand order (ROM map + offset)
+func_800D00E0,src/seg2/tu_984C0,2,series-loop register allocation; the blends' temporaries are written through a pointer register
+func_800D0340,src/seg2/tu_984C0,1,float register allocation
+func_800D0430,src/seg2/tu_984C0,1,float register allocation
+func_800D4090,src/seg2/tu_9C470,1,"float registers of the camera window; the viewport top store is scheduled before the first device call"
+func_800D4CD0,src/seg2/tu_9D0B0,2,port loop counter/offset registers; flags set through a computed address (offset + this)
+func_800D4DA0,src/seg2/tu_9D0B0,2,the ROM reloads the port's flags for each test (offset + this)
+func_800D4E54,src/seg2/tu_9D0B0,1,handler and device swap saved registers; float zero register
+func_800D5224,src/seg2/tu_9D0B0,1,this and the bound handler swap saved registers
+func_800D5358,src/seg2/tu_9D0B0,2,loop counter and pointer registers differ; six instructions shorter
+func_800D5668,src/seg2/tu_9D0B0,2,port loop address computation (offset + this; flags reloaded)
+func_800D5760,src/seg2/tu_9D0B0,1,the maps element address is copied to a second register (as in func_800D47B0)
+func_800D5B20,src/seg2/tu_9D0B0,2,the ROM reloads the port's flags for each test (offset + this)
+func_800D5BD4,src/seg2/tu_9D0B0,2,the ROM reloads the port's flags for each test (offset + this)
+func_800D5C74,src/seg2/tu_9D0B0,2,the port's address is offset + this
+func_800D37F0,src/seg2/tu_9BBD0,2,"float register allocation through the steering updates and the integration (same length)"
+func_800D0B70,src/seg2/tu_98F50,1,the table row address is computed into $v1 instead of $v0
+func_800D0C48,src/seg2/tu_98F50,2,register allocation and store order of the zeroed vectors (same length)
+func_800D3314,src/seg2/tu_98F50,1,float register allocation (the ROM computes a*b first)

@@ -478,10 +478,10 @@ u8 Unk_800B5918::func_800D6E90(u16 i) {
 void Unk_800B5918::vfunc4(s32 a1) {
     if (player != NULL) {
         if (D_8006AB10->unk168 != 0) {
-            stick[0] = D_801272E0->func_800CB344()->unk10[0];
-            stick[1] = D_801272E0->func_800CB344()->unk10[1];
+            axes[0] = D_801272E0->func_800CB344()->unk10[0];
+            axes[1] = D_801272E0->func_800CB344()->unk10[1];
         }
-        player->vfunc60(a1, stick[0], stick[1]);
+        player->vfunc60(a1, axes[0], axes[1]);
     }
 }
 
@@ -499,10 +499,10 @@ void Unk_800B5918::vfunc1() {
     s32 i;
     player = NULL;
     for (i = 5; i >= 0; i--) {
-        unk1C[i] = 0;
+        ((s32*)maps)[i] = 0;
     }
     for (i = 1; i >= 0; i--) {
-        stick[i] = 0.0f;
+        axes[i] = 0.0f;
     }
     vfunc2();
     Controls_snapshot(this, 0);

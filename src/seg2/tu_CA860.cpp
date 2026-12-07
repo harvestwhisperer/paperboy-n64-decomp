@@ -1044,7 +1044,7 @@ void Unk_80128FD8::func_8010691C() {
         Vec3f s;
         Unk_800B8BC8* mark = (Unk_800B8BC8*)D_80127310->func_800CC3B8(D_800BA418);
         ((Unk_800B8BC8*)unk25C)->func_800FA30C(&p);
-        func_800D4450(D_80127670, &p, &s);
+        D_80127670->func_800D4450((f32*)&p, (f32*)&s);
         s.x = s.x * 32.0f / (s32)D_8006AAF0 - 16.0f;
         s.y = 12.0f - s.y * 24.0f / (s32)D_8006AAF4;
         mark->vfunc32(&s, 1);
@@ -1128,7 +1128,7 @@ void Unk_80128FD8::func_80106C74() {
     char name[8];
 
     func_800F31FC(D_801286E0, this);
-    D_8012765C->unk2C8 += -600.0f;
+    D_8012765C->springVel += -600.0f;
     func_8000D270(name, D_800BA504);
     func_800F97B8(name)->vfunc7();
     vfunc44(0xC4);

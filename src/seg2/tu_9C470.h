@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "types/vector.h"
+#include "types/unk_800D4674.h"
 
 class Unk_800B9300;
 struct Unk_800F7678;
@@ -10,8 +11,7 @@ struct Unk_800F7678;
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern void* D_80127670;
-void func_800D4450(void* view, Vec3f* in, Vec3f* out);
+extern Unk_800D4674* D_80127670;
 #ifdef __cplusplus
 }
 #endif

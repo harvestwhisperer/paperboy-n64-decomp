@@ -47,7 +47,7 @@ void Unk_800B1CB0::vfunc3() {  // differs: levelName's address not kept in a sav
     func_8000D2FC(levelName, level->name);
     func_8000D2C0(name, levelName);
     strcpy(game->unk54.unk17C, name);
-    func_800D5884(D_80127700, 1.0f);
+    D_80127700->func_800D5884(1.0f);
     unk18 = new Unk_800D991C;
     unk18->func_800D9890();
     ldb = new Unk_800B4A38;
@@ -90,7 +90,7 @@ INCLUDE_ASM("src/seg2/tu_89500", func_800C1120);
 #endif
 
 void Unk_800B1CB0::vfunc4() {
-    func_800D5884(D_80127700, 1.0f);
+    D_80127700->func_800D5884(1.0f);
     if (D_8006AB10->unk5F0 == 0) {
         Unk_800B4860* table = D_80127330;
         table->func_800CD03C();

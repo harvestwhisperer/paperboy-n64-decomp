@@ -54,7 +54,7 @@ void Unk_800B1DD0::vfunc3() {  // differs: levelName's address kept in a saved r
     char dbName[8];
     func_8000D270(dbName, "UI");
     func_8000D2FC(ldb->name, dbName);
-    func_800D5884(D_80127700, 2.0f);
+    D_80127700->func_800D5884(2.0f);
     ui->func_800DECF0();
     ui->vfunc6();
     unk24 = new Unk_800E4044;
@@ -117,7 +117,7 @@ void Unk_800B1DD0::vfunc6(s32 dt) {
 }
 
 void Unk_800B1DD0::vfunc4() {
-    func_800D5884(D_80127700, 1.0f);
+    D_80127700->func_800D5884(1.0f);
     ldb->func_800CFE9C();
     delete ldb;
     if (unk18 != NULL) {

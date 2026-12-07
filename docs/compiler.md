@@ -609,3 +609,20 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   (`func_800E6BBC`: 0x68 and an inlined helper's 0x20; `func_800E6FF8`: 0x18).
 - Open: `(a & 0x10) || (a & 0x20)` folds into one `andi 0x30` test; the ROM tests the bits one
   by one (`func_800EAACC`, `func_800EACD4`); if/else-if flags and `== 0x20` did not stop it.
+- `asm(".set _._12Base, func_X")` with `func_X` defined in another object lets compiled code call
+  a base class's destructor still under its placeholder: the relocation goes to `func_X`
+  (`tu_984C0`, `_._12Unk_800B9300`).
+- `v->x = v->y = v->z = 0.0f;` in a `static inline` helper taking the member's address gives the
+  ROM's zeroing order (z, y through a copied pointer, x later from `this`) in constructors
+  (`Unk_800B4B20`, `Unk_800B4F90`).
+- A `.rodata` vector several functions copy (`lw`/`sw` of three words from one label) is a shared
+  constant: write `Vec3f v = D_X;` with `D_X` an extern stub; a local aggregate initialiser
+  gives each function its own copy (`tu_98F50`).
+- In-class inline members of a `#pragma interface` header that the TU's `#pragma
+  implementation` emits are not seen by `gen_c --check`; define them `inline` out of class in
+  the TU, before their first user (`Unk_800D5E54_Port`, `tu_9D0B0`).
+- A clamp the ROM writes as `lwc1 v; lwc1 max; c.lt.s max, v` is `if (v > max)`; `if (max < v)`
+  loads `max` first (`func_800D3198`, `func_800D37F0`).
+- A switch's case bodies are laid out in source order: the ROM order of the bodies gives the
+  case order, with `case -1: break;` when the jump table starts one below the first case
+  (`tu_9E2B0`, `tu_9CD20`, `func_800D5224`).
