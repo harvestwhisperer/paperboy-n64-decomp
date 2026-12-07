@@ -21,7 +21,7 @@ class Unk_8012A510 : public Unk_800B7570 {
     /* 0x19C */ s32 unk19C;
     /* 0x1A0 */ s32 focused;
 
-    Unk_8012A510() asm("func_80136F20");
+    Unk_8012A510();
     virtual ~Unk_8012A510();
     void vfunc24() asm("func_80136FC0");
     void vfunc26(s32 dt) asm("func_80136FDC");

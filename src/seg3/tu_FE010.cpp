@@ -61,26 +61,16 @@ void Unk_80129F60::vfunc60() {
     vfunc44(0xEC);
 }
 
-INCLUDE_RODATA("src/seg3/tu_FE010", D_80129F60);
+INCLUDE_RODATA("src/seg3/tu_FE010", _vt.12Unk_80129F60);
 
-#ifdef NON_MATCHING
-// differs: matches; needs its atlas name (_._12Unk_80129F60)
 Unk_80129F60::~Unk_80129F60() {
 }
-#else
-INCLUDE_ASM("src/seg3/tu_FE010", func_80135F20);
-#endif
 
-#ifdef NON_MATCHING
-// differs: matches; needs the vtable's atlas name (_vt.12Unk_80129F60)
 Unk_80129F60::Unk_80129F60() {
     value = 50;
     step = 0;
     focused = 0;
 }
-#else
-INCLUDE_ASM("src/seg3/tu_FE010", func_80135F44);
-#endif
 
 void Unk_80129F60::vfunc24() {
     Unk_800B7570::vfunc24();

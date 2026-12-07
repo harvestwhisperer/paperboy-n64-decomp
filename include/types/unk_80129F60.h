@@ -19,7 +19,7 @@ class Unk_80129F60 : public Unk_800B7570 {
     /* 0x188 */ s32 changed; // pose the model at the next update even if `step` is 0
     /* 0x18C */ s32 focused;
 
-    Unk_80129F60() asm("func_80135F44");
+    Unk_80129F60();
     virtual ~Unk_80129F60();
     void vfunc24() asm("func_80135F88");
     void vfunc26(s32 dt) asm("func_80135FA4");

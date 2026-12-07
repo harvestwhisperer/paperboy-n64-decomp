@@ -19,7 +19,7 @@
   `D_80127968` (tu_9FDA0's data).
 - Strings: "NULL", the element names above, "%d", "NEED", "GET", "+%d", "TOTAL", "of %d",
   "LEVEL", "COMPLETE!", "SCORE", "INFO", "%c", "STTutor".
-- Data owned: `.rodata` (literals, the vtable `D_8012AC58` as a stub); `.data` `D_801481F0`..
+- Data owned: `.rodata` (literals, the vtable `_vt.12Unk_8012AC58` as a stub); `.data` `D_801481F0`..
   `D_80148204` (turn state, blink timer; `tu_FF910.h`). The junk after the last literal (1.7f) is
   `pad/seg3_8012AED8`.
 - Types: `include/types/unk_8012AC58.h`. Declared in `tu_9FDA0.h`: `D_80127958`..`D_80127968`.
@@ -46,7 +46,7 @@
 | `func_80139264` | the first level not yet open | slot 62 | matching | |
 | `func_8013937C`, `func_801395CC`, `func_80139718`, `func_80139800` | slots 63, 65, 67, 69: turns | vtable | NON_MATCHING tier 2, tier 2, matching, tier 2 | |
 | `func_801399E8` | slot 61: not shown | vtable | matching | |
-| `func_801399F0`, `func_80139A14` | destructor, constructor | vtable, `func_800DF47C` | NON_MATCHING tier 1: atlas names | `_._12Unk_8012AC58`, `__12Unk_8012AC58` |
+| `_._12Unk_8012AC58`, `__12Unk_8012AC58` | destructor, constructor | vtable, `func_800DF47C` | NON_MATCHING tier 1: atlas names | `_._12Unk_8012AC58`, `__12Unk_8012AC58` |
 | `func_80139A48` | slot 24 | vtable | matching | |
 | `func_80139A64`..`func_80139C90` | inline tail: text scale 1.3, the arrows' update, "SBHP" placement, the name on "OVMM", empties | none | matching | |
 | `func_80139C98` | slot 57: hidden, everything reset | vtable | matching | |
@@ -59,6 +59,6 @@
 - `Unk_800CE964::unk20[]` is indexed by level - 1 for levels 12 and 19.
 
 ## Reported to the coordinator
-- Renames: `func_801399F0 -> _._12Unk_8012AC58`, `func_80139A14 -> __12Unk_8012AC58`,
-  `D_8012AC58 -> _vt.12Unk_8012AC58` (auto).
+- Renames: `_._12Unk_8012AC58 -> _._12Unk_8012AC58`, `__12Unk_8012AC58 -> __12Unk_8012AC58`,
+  `_vt.12Unk_8012AC58 -> _vt.12Unk_8012AC58` (auto).
 - Layout: `GameSubContext` 0x15C `u8`; `func_80008F50` returns `s8`.

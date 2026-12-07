@@ -25,7 +25,7 @@ class Unk_8012AC58 : public Unk_800B7570 {
     /* 0x188 */ s32 turning;  // a turn animation is playing
     /* 0x18C */ s32 unk18C;
 
-    Unk_8012AC58() asm("func_80139A14");
+    Unk_8012AC58();
     virtual ~Unk_8012AC58();
     void vfunc24() asm("func_80139A48");
     void vfunc26(s32 dt) asm("func_80138C08");

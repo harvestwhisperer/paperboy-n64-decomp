@@ -17,7 +17,7 @@
   "BYWV" and steps "NGG"'s options; any other opener takes the name as its caption.
 - Strings: "NULL" (stub), "" (the `\xNN` number buffer), "%c", " END", "\\x27", "\\x26", " ",
   "SCEC", "SCOK", "SCNO", "NGN", "PAPERBOY", "BY", "BYWV", "NGG", "PAPERGIRL".
-- Data owned: `.rodata` "NULL", the literals, the vtable `D_8012A510` (stub; the two words after
+- Data owned: `.rodata` "NULL", the literals, the vtable `_vt.12Unk_8012A510` (stub; the two words after
   its 76 slots, 10.0f and 45.0f, are junk inside the stub).
 - Types: `include/types/unk_8012A510.h`. `func_80136DA0` (the tu_A2C70 call in
   `func_800DDCA4`) is now `Unk_8012A510::func_80136DA0`; the TU's header `tu_FE880.h` is gone.
@@ -38,8 +38,8 @@
 | `func_80136DE4` | appends text (fewer than 10 letters) | slot 62 | matching | |
 | `func_80136E44` | the caption (`props->text`) | slots 27, 62 | matching | |
 | `func_80136E50` | slot 61: loses the focus | vtable | matching | |
-| `func_80136EFC` | destructor | vtable | NON_MATCHING tier 1: needs its atlas name | `_._12Unk_8012A510` |
-| `func_80136F20` | constructor | `func_800DF25C` | NON_MATCHING tier 1: needs the vtable's name | `__12Unk_8012A510` |
+| `_._12Unk_8012A510` | destructor | vtable | NON_MATCHING tier 1: needs its atlas name | `_._12Unk_8012A510` |
+| `__12Unk_8012A510` | constructor | `func_800DF25C` | NON_MATCHING tier 1: needs the vtable's name | `__12Unk_8012A510` |
 | `func_80136F68`, `func_80136F70`, `func_80136F78` | slots 63, 65, 67: `return 1` | vtable | matching | |
 | `func_80136F80` | slot 69: sets `unk19C` when the hub's `func_800DE7A0` finds a link | vtable | matching | |
 | `func_80136FC0`, `func_80136FDC`, `func_8013700C` | slots 24, 26, 57 | vtable | matching | |
@@ -47,5 +47,5 @@
 | `func_801370B8`..`func_801370F0` | slots 74..64: empty | vtable | matching | |
 
 ## Reported to the coordinator
-- Renames: `func_80136EFC -> _._12Unk_8012A510`, `func_80136F20 -> __12Unk_8012A510`,
-  `D_8012A510 -> _vt.12Unk_8012A510` (auto).
+- Renames: `_._12Unk_8012A510 -> _._12Unk_8012A510`, `__12Unk_8012A510 -> __12Unk_8012A510`,
+  `_vt.12Unk_8012A510 -> _vt.12Unk_8012A510` (auto).

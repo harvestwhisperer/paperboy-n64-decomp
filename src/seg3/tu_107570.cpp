@@ -47,23 +47,13 @@ s32 Unk_8012C538::vfunc69() {
     return 1;
 }
 
-INCLUDE_RODATA("src/seg3/tu_107570", D_8012C538);
+INCLUDE_RODATA("src/seg3/tu_107570", _vt.12Unk_8012C538);
 
-#ifdef NON_MATCHING
-// differs: matches; needs the base's and its own atlas names (_._12Unk_80129F60, _._12Unk_8012C538)
 Unk_8012C538::~Unk_8012C538() {
 }
-#else
-INCLUDE_ASM("src/seg3/tu_107570", func_8013F3D0);
-#endif
 
-#ifdef NON_MATCHING
-// differs: matches; needs the vtable's atlas name (_vt.12Unk_8012C538)
 Unk_8012C538::Unk_8012C538() {
 }
-#else
-INCLUDE_ASM("src/seg3/tu_107570", func_8013F3F4);
-#endif
 
 void Unk_8012C538::vfunc24() {
     Unk_80129F60::vfunc24();

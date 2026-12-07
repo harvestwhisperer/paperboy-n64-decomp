@@ -62,7 +62,7 @@ void Unk_8012A208::vfunc61() {
 
 // The stub lacks the vtable's 8-byte alignment.
 __asm__(".pushsection .rodata\n    .align 3\n.popsection\n");
-INCLUDE_RODATA("src/seg3/tu_FE470", D_8012A208);
+INCLUDE_RODATA("src/seg3/tu_FE470", _vt.12Unk_8012A208);
 
 // Starts the lines below the window.
 void Unk_8012A208::vfunc60() {
@@ -76,21 +76,11 @@ void Unk_8012A208::vfunc60() {
     events->func_800D8A64(func_800E79BC()->names[0], 0x7A, 0);
 }
 
-#ifdef NON_MATCHING
-// differs: matches; needs its atlas name (_._12Unk_8012A208)
 Unk_8012A208::~Unk_8012A208() {
 }
-#else
-INCLUDE_ASM("src/seg3/tu_FE470", func_801363D8);
-#endif
 
-#ifdef NON_MATCHING
-// differs: matches; needs the vtable's atlas name (_vt.12Unk_8012A208)
 Unk_8012A208::Unk_8012A208() {
 }
-#else
-INCLUDE_ASM("src/seg3/tu_FE470", func_801363FC);
-#endif
 
 void Unk_8012A208::vfunc24() {
     Unk_800B7570::vfunc24();

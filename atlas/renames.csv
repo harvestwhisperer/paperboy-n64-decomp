@@ -1210,3 +1210,22 @@ date,old,new,reason
 2026-12-06,func_8012D950,__12Unk_801299F0,constructor of the scene (tu_F5C80; stores _vt.12Unk_801299F0)
 2026-12-06,func_8012DA28,_._12Unk_801299F0,deleting destructor of the scene
 2026-12-06,D_801299F0,_vt.12Unk_801299F0,"the scene vtable, compiled in tu_F5C80"
+2026-12-06,func_80135F20,_._12Unk_80129F60,destructor of Unk_80129F60 (tu with its vtable; deletes on flags & 1)
+2026-12-06,func_80135F44,__12Unk_80129F60,constructor of Unk_80129F60 (stores _vt.12Unk_80129F60)
+2026-12-06,D_80129F60,_vt.12Unk_80129F60,vtable of Unk_80129F60
+2026-12-06,func_801363D8,_._12Unk_8012A208,destructor of Unk_8012A208 (tu with its vtable; deletes on flags & 1)
+2026-12-06,func_801363FC,__12Unk_8012A208,constructor of Unk_8012A208 (stores _vt.12Unk_8012A208)
+2026-12-06,D_8012A208,_vt.12Unk_8012A208,vtable of Unk_8012A208
+2026-12-06,func_80136EFC,_._12Unk_8012A510,destructor of Unk_8012A510 (tu with its vtable; deletes on flags & 1)
+2026-12-06,func_80136F20,__12Unk_8012A510,constructor of Unk_8012A510 (stores _vt.12Unk_8012A510)
+2026-12-06,D_8012A510,_vt.12Unk_8012A510,vtable of Unk_8012A510
+2026-12-06,func_801374B0,_._12Unk_8012A7B8,destructor of Unk_8012A7B8 (tu with its vtable; deletes on flags & 1)
+2026-12-06,func_801374D4,__12Unk_8012A7B8,constructor of Unk_8012A7B8 (stores _vt.12Unk_8012A7B8)
+2026-12-06,D_8012A7B8,_vt.12Unk_8012A7B8,vtable of Unk_8012A7B8
+2026-12-06,func_801399F0,_._12Unk_8012AC58,destructor of Unk_8012AC58 (tu with its vtable; deletes on flags & 1)
+2026-12-06,func_80139A14,__12Unk_8012AC58,constructor of Unk_8012AC58 (stores _vt.12Unk_8012AC58)
+2026-12-06,D_8012AC58,_vt.12Unk_8012AC58,vtable of Unk_8012AC58
+2026-12-06,func_8013F3D0,_._12Unk_8012C538,destructor of Unk_8012C538 (tu with its vtable; deletes on flags & 1)
+2026-12-06,func_8013F3F4,__12Unk_8012C538,constructor of Unk_8012C538 (stores _vt.12Unk_8012C538)
+2026-12-06,D_8012C538,_vt.12Unk_8012C538,vtable of Unk_8012C538
+2026-12-06,D_8012CF40,_vt.12Unk_8012CF40,"the .wdb world vtable, compiled in tu_10B520"

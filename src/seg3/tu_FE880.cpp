@@ -228,18 +228,11 @@ void Unk_8012A510::vfunc61() {
     focused = 0;
 }
 
-INCLUDE_RODATA("src/seg3/tu_FE880", D_8012A510);
+INCLUDE_RODATA("src/seg3/tu_FE880", _vt.12Unk_8012A510);
 
-#ifdef NON_MATCHING
-// differs: matches; needs its atlas name (_._12Unk_8012A510)
 Unk_8012A510::~Unk_8012A510() {
 }
-#else
-INCLUDE_ASM("src/seg3/tu_FE880", func_80136EFC);
-#endif
 
-#ifdef NON_MATCHING
-// differs: matches; needs the vtable's atlas name (_vt.12Unk_8012A510)
 Unk_8012A510::Unk_8012A510() {
     unk19C = 0;
     len = 0;
@@ -247,9 +240,6 @@ Unk_8012A510::Unk_8012A510() {
     name2[0] = '\0';
     focused = 0;
 }
-#else
-INCLUDE_ASM("src/seg3/tu_FE880", func_80136F20);
-#endif
 
 s32 Unk_8012A510::vfunc63() {
     return 1;

@@ -128,27 +128,27 @@ is called by `func_80134CAC`. One object.
   this.
 
 ### src/seg3/tu_FE010
-Purpose: the base UI-screen class (76-slot vtable `D_80129F60`, derived from EA5D0). FF430 and
+Purpose: the base UI-screen class (76-slot vtable `_vt.12Unk_80129F60`, derived from EA5D0). FF430 and
 107570 derive from it and call its methods.
 Rejected: `func_80135E90` and `func_80135EA0` (`open+`) would put `func_80135EA0` on the right,
-and it is called only by `func_80135CE0` (left). `func_80135EE0`, `func_80135F20` and the `open`
-starts 801360D0..80136130 are inside the `D_80129F60` span or at its tail. One object.
+and it is called only by `func_80135CE0` (left). `func_80135EE0`, `_._12Unk_80129F60` and the `open`
+starts 801360D0..80136130 are inside the `_vt.12Unk_80129F60` span or at its tail. One object.
 
 ### src/seg3/tu_FE470
-Purpose: one UI-screen class (vtable `D_8012A208`).
-Rejected: all `open` starts (80136500..80136540) are slots of `D_8012A208`. One object.
+Purpose: one UI-screen class (vtable `_vt.12Unk_8012A208`).
+Rejected: all `open` starts (80136500..80136540) are slots of `_vt.12Unk_8012A208`. One object.
 
 ### src/seg3/tu_FE880
 Purpose: a UI screen for player/character entry ("PAPERBOY", "PAPERGIRL", " END", "%c", "SCEC",
-"NGN", "NGG"; vtable `D_8012A510`).
+"NGN", "NGG"; vtable `_vt.12Unk_8012A510`).
 Rejected: `func_80136DA0` (`open+`). `func_80136DBC` (right) is called only by `func_80136790`
-(left). `func_80136E50` (`open+`) splits `D_8012A510`. The remaining `open` starts are inside the
+(left). `func_80136E50` (`open+`) splits `_vt.12Unk_8012A510`. The remaining `open` starts are inside the
 vtable span. One object.
 
 ### src/seg3/tu_FF910
 Purpose: the level-complete/medal screen ("LEVEL", "COMPLETE!", "BRONZE", "SILVER", "GOLD",
-"SCORE", "INFO", "STTutor"; vtable `D_8012AC58`).
-Rejected: `func_80139D50` lies inside the `D_8012AC58` span. One object.
+"SCORE", "INFO", "STTutor"; vtable `_vt.12Unk_8012AC58`).
+Rejected: `func_80139D50` lies inside the `_vt.12Unk_8012AC58` span. One object.
 
 ### src/seg3/tu_102110 — 2 objects
 - **Cut `func_8013AE00` (proven).** `open+`. The TU holds two 76-slot UI-screen vtables that do not
@@ -166,8 +166,8 @@ vtable `D_8012B938`).
 Rejected: all `open` starts (8013C620..8013C670) are slots of `D_8012B938`. One object.
 
 ### src/seg3/tu_107570
-Purpose: a UI screen derived from FE010's screen class (vtable `D_8012C538`).
-Rejected: `func_8013F3C0`, `func_8013F3D0` and `func_8013F460` are slots of `D_8012C538`. One object.
+Purpose: a UI screen derived from FE010's screen class (vtable `_vt.12Unk_8012C538`).
+Rejected: `func_8013F3C0`, `_._12Unk_8012C538` and `func_8013F460` are slots of `_vt.12Unk_8012C538`. One object.
 
 ### src/seg3/tu_108210
 Purpose: a subclass of the 108960 object base, created by 108960 (": Unable to find named camera";
@@ -203,7 +203,7 @@ Rejected: `func_80140500` is a slot of `D_8012C920`. One object.
   (3 slots, all left), and it has helpers 801430B4/801430E4. It has the same shape as 108210 and
   108580, which are separate TUs (c, e). The getters `func_80143198` and `func_801431D0` read fields
   0x20..0x40, which `func_80142E80` writes, so they stay left. Right: the ".wdb" world class (vtable
-  `D_8012CF40`, slots 801431F0..801471F0; `_vt.12Unk_80003AD8` in tu_3C030 derives from it). No calls cross
+  `_vt.12Unk_8012CF40`, slots 801431F0..801471F0; `_vt.12Unk_80003AD8` in tu_3C030 derives from it). No calls cross
   the cut (b). Each side's `.rodata` is in order (left 8012CB30..8012CB70, right from `D_8012CB70`).
 - **Cut `func_80147710` (proven).** `open+`. The `.rodata` piece is the decisive evidence.
   `D_8012D000` is a 4-byte -1.0f used by `func_801476D4`; it is followed by `0, 0, 0x8012249C` (a
@@ -220,7 +220,7 @@ Rejected: `func_80140500` is a slot of `D_8012C920`. One object.
   They would form a 2-function object whose `.rodata` is `D_8012D000` alone. 108960 shows that inline
   copies are not always last in an object, so I do not propose it.
 - Rejected: `func_801431D0` (getter of the left class). `func_80146C50`..`_._12Unk_8012CF40` (`open+`)
-  are inside the `D_8012CF40` span and called by `func_801431F0`. `func_801474C0`..`func_80147680`
+  are inside the `_vt.12Unk_8012CF40` span and called by `func_801431F0`. `func_801474C0`..`func_80147680`
   (`open+`) would put `func_801476B0`/`func_801476D4`, which `func_801455C8`/`func_801452C0` call, on
   the far side of an empty-sectioned boundary. `func_80147C70` and `func_80147D50` split
   `D_8012D0D0`. `func_80147DE0` and `func_80147E10` are tail inline copies.
@@ -239,7 +239,7 @@ src/seg2/tu_EAD50	func_80124840	proven	open+; .sdb class (vtable _vt.12Unk_800BD
 src/seg3/tu_FD0A0	func_80135800	proven	open+; junk pad in .data after heap id D_801481D0; right has own heap id D_801481E0; left ends with per-object inline copies
 src/seg3/tu_102110	func_8013AE00	proven	open+; two disjoint 76-slot screen vtables D_8012AF28|D_8012B5E8; right-only .data; same inline virtual emitted on both sides
 src/seg3/tu_108960	func_80142320	likely	open+; two module heap ids D_80148330|D_80148340 each with own setter called by seg3 loader; .cdb loader; but right calls 4 left-only functions
-src/seg3/tu_10B1B0	func_801431F0	proven	open+; 108960-base subclass (vtable D_8012CB30, like tu_108210/108580) vs .wdb world class (vtable D_8012CF40); no cross calls
+src/seg3/tu_10B1B0	func_801431F0	proven	open+; 108960-base subclass (vtable D_8012CB30, like tu_108210/108580) vs .wdb world class (vtable _vt.12Unk_8012CF40); no cross calls
 src/seg3/tu_10B1B0	func_80147710	proven	open+; junk pad in .rodata after D_8012D000 before .mab; separate heap ids D_80148350|D_80148360; duplicate inline-vtable copy 80147398=80147DC4
 ```
 
@@ -259,8 +259,8 @@ src/seg3/tu_FC110	helper routines used only by FC500
 src/seg3/tu_FC500	module with heap id D_801481C0, created from F5C80, uses FC110
 src/seg3/tu_FCA00	helpers on EAD50 element-array instances, used by FD0A0 and FA220
 src/seg3/tu_FD0A0	".emb" loader with heap id D_801481D0 | class with own heap id D_801481E0
-src/seg3/tu_FE010	base UI-screen class (vtable D_80129F60) reused by FF430 and 107570
-src/seg3/tu_FE470	one UI-screen class (vtable D_8012A208)
+src/seg3/tu_FE010	base UI-screen class (vtable _vt.12Unk_80129F60) reused by FF430 and 107570
+src/seg3/tu_FE470	one UI-screen class (vtable _vt.12Unk_8012A208)
 src/seg3/tu_FE880	UI screen for player/character entry (PAPERBOY/PAPERGIRL, END)
 src/seg3/tu_FF910	level-complete / medal screen (LEVEL COMPLETE!, BRONZE/SILVER/GOLD, SCORE)
 src/seg3/tu_102110	UI screen ("UI Static"/"UI BUTTON") | level results screen (FIREFLIES/POINTS/BRAINS/FROGS/ALIENS)

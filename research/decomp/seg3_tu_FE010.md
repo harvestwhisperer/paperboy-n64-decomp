@@ -10,7 +10,7 @@
   actions set `step` to -1/0/+1 and report the value).
 - Strings: "NULL" (unreferenced; stays a stub).
 - Data owned: `.rodata` "NULL", the literals of `func_80135CE0` and `func_80136034`, the vtable
-  `D_80129F60` (76 slots; stub). The linker's junk after the last literal (1.5f) is
+  `_vt.12Unk_80129F60` (76 slots; stub). The linker's junk after the last literal (1.5f) is
   `pad/seg3_8012A1D4`.
 - Types: `include/types/unk_80129F60.h` (`#pragma interface`: the vtable stays a stub).
 - Emission: overrides and helpers in ROM order around the vtable stub; the slots after it are
@@ -25,8 +25,8 @@
 | `func_80135E90` | sets the value and `changed` | (none in us) | matching | |
 | `func_80135EA0` | value += step, clamped to 0..100 | `func_80135CE0` | matching | |
 | `func_80135ED8`, `func_80135EE0`, `func_80135EE8` | slots 62 (empty), 61 (focus off), 60 (focus on, sound 0xEC) | vtable, tu_107570 | matching | |
-| `func_80135F20` | destructor | derived destructors | NON_MATCHING tier 1: needs its atlas name | `_._12Unk_80129F60` |
-| `func_80135F44` | constructor (value 50) | derived constructors | NON_MATCHING tier 1: needs the vtable's name | `__12Unk_80129F60` |
+| `_._12Unk_80129F60` | destructor | derived destructors | NON_MATCHING tier 1: needs its atlas name | `_._12Unk_80129F60` |
+| `__12Unk_80129F60` | constructor (value 50) | derived constructors | NON_MATCHING tier 1: needs the vtable's name | `__12Unk_80129F60` |
 | `func_80135F88` | slot 24: the base's | vtable, derived | matching | |
 | `func_80135FA4` | slot 26: `func_80135CE0`, then the model's vfunc3(dt) | vtable, derived | matching | |
 | `func_80135FF0` | slot 57: the base's, then clears flag 0x10000 | vtable, derived | matching | |
@@ -40,5 +40,5 @@
   `slti`/`bnel` needs the comparison against a register at expansion.
 
 ## Reported to the coordinator
-- Renames: `func_80135F20 -> _._12Unk_80129F60`, `func_80135F44 -> __12Unk_80129F60`,
-  `D_80129F60 -> _vt.12Unk_80129F60` (auto).
+- Renames: `_._12Unk_80129F60 -> _._12Unk_80129F60`, `__12Unk_80129F60 -> __12Unk_80129F60`,
+  `_vt.12Unk_80129F60 -> _vt.12Unk_80129F60` (auto).

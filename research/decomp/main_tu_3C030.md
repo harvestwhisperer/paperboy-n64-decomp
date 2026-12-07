@@ -2,7 +2,7 @@
 
 ## Summary
 - Purpose: `Unk_80003AD8` derives from a seg3 scene class (`Unk_8012CF40`, vtable
-  `D_8012CF40`, tu_10B520) that reads a scene description: per kind of resource a count and
+  `_vt.12Unk_8012CF40`, tu_10B520) that reads a scene description: per kind of resource a count and
   a table of 8-character names (0x08..0x7C), and arrays of entities (0x98 `GolModelEntity`s,
   0x9C `Unk_80001820` animated entities, 0xA0 0x88-byte items). This class allocates
   (`vfunc3`), loads (`vfunc4`: name + ".tdf", ".mdf", ".adf", ".gdf", ".sdf", ".bdf", ".maf"),

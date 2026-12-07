@@ -12,7 +12,7 @@
 // down (`step` +1/-1); actions 6 and 8 stop it and report the value (events 0x5B/0x5C).
 class Unk_8012C538 : public Unk_80129F60 {
   public:
-    Unk_8012C538() asm("func_8013F3F4");
+    Unk_8012C538();
     virtual ~Unk_8012C538();
     void vfunc24() asm("func_8013F428");
     void vfunc26(s32 dt) asm("func_8013F444");

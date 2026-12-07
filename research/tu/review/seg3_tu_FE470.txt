@@ -1,25 +1,25 @@
 # src/seg3/tu_FE470  us rom FE470-FE878  vram 80136140-80136548  21 functions
 # rodata: 15 labels 8012A1E0-8012A490
-# table D_8012A208 (tu_FE470, 76 ptrs): func_801363D8 func_80136430 func_8013644C func_80136140 func_801364DC func_80136338 func_80136330 func_80136328 func_80136320 func_80136540 func_80136318 func_80136538 func_80136520 func_80136518 func_80136530 func_80136528 func_80136510 func_80136508 func_80136500 func_801364F8  + elsewhere tu_AFA30:2 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
+# table _vt.12Unk_8012A208 (tu_FE470, 76 ptrs): _._12Unk_8012A208 func_80136430 func_8013644C func_80136140 func_801364DC func_80136338 func_80136330 func_80136328 func_80136320 func_80136540 func_80136318 func_80136538 func_80136520 func_80136518 func_80136530 func_80136528 func_80136510 func_80136508 func_80136500 func_801364F8  + elsewhere tu_AFA30:2 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_80136140 | 80136140 | 0x1D8 | - | - | tbl:D_8012A208 | - | tu_DBE20 | 7 | -; shared 2 | - | -
-no | func_80136318 | 80136318 | 0x8 | - | - | tbl:D_8012A208 | - | - | 0 | - | - | -
-ro-no ro:shared D_8012A208 da:- | func_80136320 | 80136320 | 0x8 | - | - | tbl:D_8012A208 | - | - | 0 | - | - | -
-no | func_80136328 | 80136328 | 0x8 | - | - | tbl:D_8012A208 | - | - | 0 | - | - | -
-ro-no ro:shared D_8012A208 da:- | func_80136330 | 80136330 | 0x8 | - | - | tbl:D_8012A208 | - | - | 0 | - | - | -
-no | func_80136338 | 80136338 | 0xA0 | - | - | tbl:D_8012A208 | - | tu_9FDA0 tu_AFA30 | 4 | -; shared 1 | - | -
-no | func_801363D8 | 801363D8 | 0x24 | - | - | tbl:D_8012A208 | - | tu_AFA30 | 1 | - | - | -
-no | func_801363FC | 801363FC | 0x34 | - | - | tu_A2C70:1 | - | tu_AFA30 | 1 | - | - | -
-ro-no ro:shared D_8012A208 da:- | func_80136430 | 80136430 | 0x1C | - | - | tbl:D_8012A208 | - | tu_AFA30 | 0 | - | - | 12: tu_102110 tu_103130 tu_103CB0 tu_1049B0 tu_9F5C0 tu_9F7C0
-no | func_8013644C | 8013644C | 0x90 | - | - | tbl:D_8012A208 | - | tu_A2C70 | 2 | -; shared 1 | - | -
-no | func_801364DC | 801364DC | 0x1C | - | - | tbl:D_8012A208 | - | tu_AFA30 | 0 | - | - | 1: tu_B13E0
-no | func_801364F8 | 801364F8 | 0x8 | - | - | tbl:D_8012A208 | - | - | 0 | - | - | -
-ro-no ro:shared D_8012A208 da:- | func_80136500 | 80136500 | 0x8 | - | - | tbl:D_8012A208 | - | - | 0 | - | - | -
-no | func_80136508 | 80136508 | 0x8 | - | - | tbl:D_8012A208 | - | - | 0 | - | - | -
-ro-no ro:shared D_8012A208 da:- | func_80136510 | 80136510 | 0x8 | - | - | tbl:D_8012A208 | - | - | 0 | - | - | -
-no | func_80136518 | 80136518 | 0x8 | - | - | tbl:D_8012A208 | - | - | 0 | - | - | -
-ro-no ro:shared D_8012A208 da:- | func_80136520 | 80136520 | 0x8 | - | - | tbl:D_8012A208 | - | - | 0 | - | - | -
-no | func_80136528 | 80136528 | 0x8 | - | - | tbl:D_8012A208 | - | - | 0 | - | - | -
-ro-no ro:shared D_8012A208 da:- | func_80136530 | 80136530 | 0x8 | - | - | tbl:D_8012A208 | - | - | 0 | - | - | -
-no | func_80136538 | 80136538 | 0x8 | - | - | tbl:D_8012A208 | - | - | 0 | - | - | -
-ro-no ro:shared D_8012A208 da:- | func_80136540 | 80136540 | 0x8 | - | - | tbl:D_8012A208 | - | - | 0 | - | - | -
+START | func_80136140 | 80136140 | 0x1D8 | - | - | tbl:_vt.12Unk_8012A208 | - | tu_DBE20 | 7 | -; shared 2 | - | -
+no | func_80136318 | 80136318 | 0x8 | - | - | tbl:_vt.12Unk_8012A208 | - | - | 0 | - | - | -
+ro-no ro:shared _vt.12Unk_8012A208 da:- | func_80136320 | 80136320 | 0x8 | - | - | tbl:_vt.12Unk_8012A208 | - | - | 0 | - | - | -
+no | func_80136328 | 80136328 | 0x8 | - | - | tbl:_vt.12Unk_8012A208 | - | - | 0 | - | - | -
+ro-no ro:shared _vt.12Unk_8012A208 da:- | func_80136330 | 80136330 | 0x8 | - | - | tbl:_vt.12Unk_8012A208 | - | - | 0 | - | - | -
+no | func_80136338 | 80136338 | 0xA0 | - | - | tbl:_vt.12Unk_8012A208 | - | tu_9FDA0 tu_AFA30 | 4 | -; shared 1 | - | -
+no | _._12Unk_8012A208 | 801363D8 | 0x24 | - | - | tbl:_vt.12Unk_8012A208 | - | tu_AFA30 | 1 | - | - | -
+no | __12Unk_8012A208 | 801363FC | 0x34 | - | - | tu_A2C70:1 | - | tu_AFA30 | 1 | - | - | -
+ro-no ro:shared _vt.12Unk_8012A208 da:- | func_80136430 | 80136430 | 0x1C | - | - | tbl:_vt.12Unk_8012A208 | - | tu_AFA30 | 0 | - | - | 12: tu_102110 tu_103130 tu_103CB0 tu_1049B0 tu_9F5C0 tu_9F7C0
+no | func_8013644C | 8013644C | 0x90 | - | - | tbl:_vt.12Unk_8012A208 | - | tu_A2C70 | 2 | -; shared 1 | - | -
+no | func_801364DC | 801364DC | 0x1C | - | - | tbl:_vt.12Unk_8012A208 | - | tu_AFA30 | 0 | - | - | 1: tu_B13E0
+no | func_801364F8 | 801364F8 | 0x8 | - | - | tbl:_vt.12Unk_8012A208 | - | - | 0 | - | - | -
+ro-no ro:shared _vt.12Unk_8012A208 da:- | func_80136500 | 80136500 | 0x8 | - | - | tbl:_vt.12Unk_8012A208 | - | - | 0 | - | - | -
+no | func_80136508 | 80136508 | 0x8 | - | - | tbl:_vt.12Unk_8012A208 | - | - | 0 | - | - | -
+ro-no ro:shared _vt.12Unk_8012A208 da:- | func_80136510 | 80136510 | 0x8 | - | - | tbl:_vt.12Unk_8012A208 | - | - | 0 | - | - | -
+no | func_80136518 | 80136518 | 0x8 | - | - | tbl:_vt.12Unk_8012A208 | - | - | 0 | - | - | -
+ro-no ro:shared _vt.12Unk_8012A208 da:- | func_80136520 | 80136520 | 0x8 | - | - | tbl:_vt.12Unk_8012A208 | - | - | 0 | - | - | -
+no | func_80136528 | 80136528 | 0x8 | - | - | tbl:_vt.12Unk_8012A208 | - | - | 0 | - | - | -
+ro-no ro:shared _vt.12Unk_8012A208 da:- | func_80136530 | 80136530 | 0x8 | - | - | tbl:_vt.12Unk_8012A208 | - | - | 0 | - | - | -
+no | func_80136538 | 80136538 | 0x8 | - | - | tbl:_vt.12Unk_8012A208 | - | - | 0 | - | - | -
+ro-no ro:shared _vt.12Unk_8012A208 da:- | func_80136540 | 80136540 | 0x8 | - | - | tbl:_vt.12Unk_8012A208 | - | - | 0 | - | - | -

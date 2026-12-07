@@ -14,7 +14,7 @@
 // with the value); the other actions stop it and play D_80076D50's func_8004CE60.
 class Unk_8012A7B8 : public Unk_80129F60 {
   public:
-    Unk_8012A7B8() asm("func_801374D4");
+    Unk_8012A7B8();
     virtual ~Unk_8012A7B8();
     void vfunc24() asm("func_80137508");
     void vfunc26(s32 dt) asm("func_80137524");

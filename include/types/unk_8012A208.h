@@ -21,7 +21,7 @@ class Unk_8012A208 : public Unk_800B7570 {
     /* 0x190 */ f32 lineHeight;
     /* 0x194 */ f32 end;        // `pos` at which the last line has left
 
-    Unk_8012A208() asm("func_801363FC");
+    Unk_8012A208();
     virtual ~Unk_8012A208();
     void vfunc24() asm("func_80136430");
     void vfunc26(s32 dt) asm("func_8013644C");
