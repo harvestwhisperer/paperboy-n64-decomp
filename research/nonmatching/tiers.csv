@@ -353,3 +353,15 @@ func_8012D5B8,src/seg3/tu_F5430,1,matches; needs its atlas name (_._12Unk_801296
 func_8012D5E8,src/seg3/tu_F5430,1,matches; needs its atlas name (__12Unk_801296E8)
 func_8012D934,src/seg3/tu_F5430,1,matches; needs its atlas name (__12Unk_8012D934)
 func_80133D84,src/seg3/tu_FBD10,1,matches; needs its atlas name (__12Unk_80129DA0)
+func_80135C68,src/seg3/tu_FDB30,1,matches; needs its atlas name (_._12Unk_80135CAC)
+func_80135CAC,src/seg3/tu_FDB30,1,matches; needs its atlas name (__12Unk_80135CAC)
+func_80134910,src/seg3/tu_FCA00,1,the random table's address is in $a0 instead of $a2
+func_80134CAC,src/seg3/tu_FCA00,1,matches; needs its atlas name (_._12Unk_80134CFC)
+func_80134CFC,src/seg3/tu_FCA00,1,matches; needs its atlas name (__12Unk_80134CFC)
+func_80134D30,src/seg3/tu_FCA00,1,matches; needs its atlas name (_._12Unk_80134D5C)
+func_80134D5C,src/seg3/tu_FCA00,1,matches; needs its atlas name (__12Unk_80134D5C)
+func_80134D70,src/seg3/tu_FD0A0,1,matches; compiled it emits the text parser's local vtable copy after this class's vtable stub
+func_80135090,src/seg3/tu_FD0A0,2,slot search loop rotated; the slot address is hoisted out of the emitter loop
+func_801355C4,src/seg3/tu_FD0A0,1,matches; delete[] needs _._12Unk_80135CAC and _._12Unk_80134CFC
+func_801356B0,src/seg3/tu_FD0A0,1,matches; needs its atlas name (_._12Unk_80129ED0)
+func_80135734,src/seg3/tu_FD0A0,1,matches; needs its atlas name (__12Unk_80129ED0)
