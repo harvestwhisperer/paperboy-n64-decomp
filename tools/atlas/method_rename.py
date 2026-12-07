@@ -43,7 +43,7 @@ import atlas  # noqa: E402
 CC1PL = ROOT / "tools/sn/gcc-2.8.1-sn/cc1pln64.exe"
 COMMENT = re.compile(r"//[^\n]*|/\*.*?\*/", re.S)
 STRING = re.compile(r'"(?:[^"\\\n]|\\.)*"')
-CLASS_HEAD = re.compile(r"\b(class|struct|union)\s+([A-Za-z_]\w*)\s*(?::\s*([^{;]*))?\{")
+CLASS_HEAD = re.compile(r"\b(class|struct|union)\s+([A-Za-z_]\w*)(?!\s*::)\s*(?::\s*([^{;]*))?\{")
 INCLUDE_LINE = re.compile(r"^[ \t]*INCLUDE_(?:ASM|RODATA)\(.*$", re.M)
 
 
@@ -188,7 +188,7 @@ def compile_errors(files: list[Path], jobs: int) -> list[str]:
             return r.stderr
         r = subprocess.run(["wibo", str(CC1PL), "-quiet", "-G0", "-O2", f"{base}.ii", "-o", f"{base}.s"],
                            cwd=ROOT, capture_output=True, text=True)
-        return r.stderr if r.returncode else ""
+        return r.stderr if r.returncode or "implicit declaration" in r.stderr else ""
     with ThreadPoolExecutor(jobs) as ex:
         out = [e for e in ex.map(run, tasks) if e]
     subprocess.run(["rm", "-rf", str(tmp)])
@@ -196,10 +196,10 @@ def compile_errors(files: list[Path], jobs: int) -> list[str]:
 
 
 NO_MEMBER = [
-    re.compile(r"^(.+?):(\d+): no matching function for call to `(?:const )?(\w+)::(vfunc\d+) \("),
-    re.compile(r"^(.+?):(\d+): `?(?:class |struct )?(\w+)'? has no member named `(vfunc\d+)'"),
+    re.compile(r"^(.+?):(\d+): no matching function for call to `(?:const )?(\w+)::(\w+) \("),
+    re.compile(r"^(.+?):(\d+): `?(?:class |struct )?(\w+)'? has no member named `(\w+)'"),
 ]
-THIS_NO_MEMBER = re.compile(r"^(.+?):(\d+): `this' has no member named `(vfunc\d+)'")
+THIS_NO_MEMBER = re.compile(r"^(.+?):(\d+): (?:`this' has no member named `(\w+)'|warning: implicit declaration of function `int (\w+)\(\.\.\.\)')")
 IN_METHOD = re.compile(r"In method `.*?(\w+)::~?\w+\s*\(")
 
 
@@ -214,6 +214,9 @@ def call_site_fixes(errors: list[str], slots: dict[tuple[str, str], str], classe
             if m:
                 ctx = m[1]
                 continue
+            if "In function `" in ln or "At top level:" in ln:
+                ctx = None
+                continue
             hit = None
             for rx in NO_MEMBER:
                 m = rx.match(ln)
@@ -221,7 +224,7 @@ def call_site_fixes(errors: list[str], slots: dict[tuple[str, str], str], classe
                     hit = (m[1], int(m[2]), m[3], m[4])
             m = THIS_NO_MEMBER.match(ln)
             if m and ctx:
-                hit = (m[1], int(m[2]), ctx, m[3])
+                hit = (m[1], int(m[2]), ctx, m[3] or m[4])
             if hit:
                 f, line, cls, slot = hit
                 new = next((slots[(a, slot)] for a in ancestors(classes, cls) if (a, slot) in slots), None)
@@ -269,18 +272,47 @@ def parse_stabs(asm: str) -> dict[str, str]:
     return recs
 
 
-def mangled(recs: dict[str, str], cls: str, meth: str) -> str | None:
+ENTRY = re.compile(r".*?:([^;:]*);[0-2]([A-D])([.*?])")
+
+
+def group_entries(recs: dict[str, str], cls: str, meth: str) -> list[tuple[str, str]]:
+    """The overloads of cls::meth in its stabs record, in order: (argument mangling or asm label,
+    qualifier letter A plain / B const / C volatile / D const volatile)."""
     rec = recs.get(cls)
     if rec is None:
+        return []
+    out = []
+    # a name can head more than one group (the implicit copy constructor, then the declared ones)
+    for g in re.finditer(r"[;=]" + re.escape(meth) + "::", rec):
+        pos = g.end()
+        while True:
+            m = ENTRY.match(rec, pos)
+            if not m:
+                break
+            out.append((m[1], m[2]))
+            pos = m.end()
+            if m[3] == "*":  # virtual: `<index>;<class type>;`
+                v = re.compile(r"[^;]*;[^;]*;").match(rec, pos)
+                pos = v.end() if v else pos
+            if rec.startswith(";", pos):  # end of this method's overloads
+                break
+    return out
+
+
+def mangled_name(cls: str, meth: str, phys: str, qual: str) -> str | None:
+    if phys.startswith("func_") or "__" in phys:
+        return None  # still an asm label: its declaration kept it
+    const = "C" if qual in "BD" else ""
+    if meth == cls:  # constructor
+        return f"__{len(cls)}{cls}{phys}"
+    return f"{meth}__{const}{len(cls)}{cls}{phys}"
+
+
+def mangled(recs: dict[str, str], cls: str, meth: str, index: int = 0) -> str | None:
+    ents = group_entries(recs, cls, meth)
+    if index >= len(ents):
         return None
-    i = rec.find(f";{meth}::")
-    if i < 0:
-        return None
-    m = re.compile(r".*?:([^;:]*);[0-2]([A-D])([.*?])").match(rec, i + len(meth) + 3)
-    if not m:
-        return None
-    const = "C" if m[2] in "BD" else ""
-    return f"{meth}__{const}{len(cls)}{cls}{m[1]}"
+    return mangled_name(cls, meth, *ents[index])
 
 
 # ------------------------------------------------------------------- main
@@ -289,9 +321,11 @@ def main() -> int:
     ap.add_argument("map")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--jobs", type=int, default=4)
+    ap.add_argument("--ctors", action="store_true",
+                    help="also give constructors declared with a func_ asm label their mangled names")
     a = ap.parse_args()
 
-    rows = list(csv.DictReader(open(a.map), delimiter="\t"))
+    rows = list(csv.DictReader(open(a.map), delimiter="\t")) if a.map != "-" else []
     rows = [r for r in rows if r["kind"] in ("method", "vslot")]
     classes = parse_classes()
     atlas_names = {r["name"] for r in atlas.read_csv(atlas.SYMBOLS, atlas.SYM_FIELDS)}
@@ -302,12 +336,28 @@ def main() -> int:
     named_already: list[str] = []
     slots: dict[tuple[str, str], str] = {}   # (root, vfuncN) -> new
     slot_classes: dict[tuple[str, str], list[str]] = {}
+    ident0: dict[str, str] = {}              # label -> the declaration's identifier before the edits
+    direct: list[tuple[str, str, str, str]] = []  # atlas items known without the probe
+    sym_rows = {r["name"]: r for r in atlas.read_csv(atlas.SYMBOLS, atlas.SYM_FIELDS)}
+    # placeholders also declared as free functions (a TU header's extern "C" list): C code calls
+    # them by that name, so they keep it and their asm labels
+    c_free = set()
+    for h in (ROOT / "src").rglob("*.h"):
+        c_free |= set(re.findall(r"\b(func_\w+)\s*\(", blank(h.read_text(errors="replace"))))
 
     for r in rows:
         old, new, why, st = r["old"], r["new"], r["why"], r.get("status") or "tentative"
         if r["kind"] == "method":
             if old not in atlas_names:
                 skipped.append(f"{old}: not in the atlas")
+                continue
+            if old in c_free:
+                skipped.append(f"{old}: also an extern \"C\" function; keeps its name")
+                continue
+            pm = re.fullmatch(r"(func_(?:pal_)?[0-9A-F]{8})(__\d.*)", old)
+            if pm:  # mangled already under a placeholder identifier: only the name part changes
+                plain[pm[1]] = new
+                direct.append((old, new + pm[2], st, why))
                 continue
             decls = label_decls(old)
             if not decls:
@@ -327,10 +377,11 @@ def main() -> int:
                 plain[old] = new
             else:
                 named_already.append(old)  # identifier is the new name already: only the label goes
+            ident0[old] = next(d[2] for d, o in zip(decls, owners) if o == base[0])
             todo.append((base[0], new, old, st, why))
         else:
             root, _, slot = old.partition("::")
-            if root not in classes or not re.fullmatch(r"vfunc\d+", slot):
+            if root not in classes or not re.fullmatch(r"(?:vfunc\d+|func_[0-9A-F]{8})", slot):
                 skipped.append(f"{old}: no class {root} or not a vfuncN slot")
                 continue
             hier = descendants(classes, root)
@@ -344,25 +395,45 @@ def main() -> int:
             slots[(root, slot)] = new
             slot_classes[(root, slot)] = hier
 
+    if a.ctors:  # Class(...) asm("func_X"): the identifier stays, the label goes
+        for c in classes.values():
+            body = c.path.read_text(errors="replace")[c.start:c.end]
+            for m in re.finditer(r"\b" + re.escape(c.name) + DECL_TAIL + r'asm\("(func_\w+)"\)', body):
+                lab = m[1]
+                r = sym_rows.get(lab)
+                if not r or r["scope"] == "static" or len(label_decls(lab)) != 1 or lab in c_free:
+                    skipped.append(f"{lab}: constructor of {c.name} left (local copy or declared twice)")
+                    continue
+                named_already.append(lab)
+                ident0[lab] = c.name
+                todo.append((c.name, c.name, lab, r["status"] if r["status"] != "auto" else "", "constructor"))
+
     if a.dry_run:
         print(f"methods {len(plain)}, slots {len(slots)}; skipped {len(skipped)}")
         print("\n".join("  " + s for s in skipped))
         return 0
 
+    recs0 = stabs_methods()  # before the edits: where each label sits among its overloads
+
     # 1. methods: identifier everywhere in code, labels off the base declaration
     labels_kept: list[str] = []
+    drops = []  # decided on the unedited headers, then applied (each edit shifts later offsets)
     for cls, new, old, _, _ in [t for t in todo if t[2] in plain or t[2] in named_already]:
         for p, off, ident in label_decls(old):
             if class_at(classes, p, off) == cls:
-                drop_label(p, ident, old)
+                drops.append((p, ident, old))
             else:
                 labels_kept.append(f"{old} in {class_at(classes, p, off)}")
+    for p, ident, old in drops:
+        drop_label(p, ident, old)
     if plain:
-        rx = re.compile(atlas.WORD.format("(?:" + "|".join(map(re.escape, sorted(plain, key=len, reverse=True))) + ")"))
+        # a member access (`obj.func_X()`) may follow a dot: unlike atlas.WORD, allow it
+        rx = re.compile(r"(?<![A-Za-z0-9_$])(?:" + "|".join(map(re.escape, sorted(plain, key=len, reverse=True))) + r")(?![A-Za-z0-9_$])")
         for p in c_files():
             edit_file(p, lambda t: code_sub(t, rx, lambda m: plain[m[0]]))
 
     # 2. slots: declarations in each class body, Class::vfuncN anywhere
+    classes = parse_classes()
     decl_rx = lambda slot: re.compile(r"\b" + slot + r"(" + DECL_TAIL + r')\s*asm\("(\w+)"\)')
     for (root, slot), new in slots.items():
         hier = slot_classes[(root, slot)]
@@ -373,9 +444,12 @@ def main() -> int:
             for m in decl_rx(slot).finditer(k.path.read_text(errors="replace")[k.start:k.end]):
                 by_label[m[2]].append(c)
         owner = {lab: next(c for c in cs if not any(x != c and x in ancestors(classes, c) for x in cs))
-                 for lab, cs in by_label.items()}
-        for lab, cs in by_label.items():
+                 for lab, cs in by_label.items() if lab not in c_free}
+        for lab in [l for l in by_label if l in c_free]:
+            skipped.append(f"{lab}: also an extern \"C\" function; {slot} keeps it as its label")
+        for lab, cs in [(l, cs) for l, cs in by_label.items() if l in owner]:
             labels_kept += [f"{lab} in {c}" for c in cs if c != owner[lab]]
+            ident0[lab] = slot
             todo.append((owner[lab], new, lab, "", ""))
         for c in hier:
             k = classes[c]
@@ -421,12 +495,15 @@ def main() -> int:
     for cls, new, lab, st, why in todo:
         if lab in seen or lab not in atlas_names:
             continue
-        mg = mangled(recs, cls, new)
+        before = [p for p, _ in group_entries(recs0, cls, ident0.get(lab, new))]
+        idx = before.index(lab) if lab in before else 0
+        mg = mangled(recs, cls, new, idx)
         if not mg:
-            skipped.append(f"{lab}: no stabs record for {cls}::{new}")
+            skipped.append(f"{lab}: no stabs entry for {cls}::{new} (overload {idx})")
             continue
         seen.add(lab)
         items.append((lab, mg, st, why))
+    items += direct
     if labels_kept:
         print("labels kept in redeclaring classes:\n  " + "\n  ".join(labels_kept))
     if skipped:
