@@ -116,7 +116,7 @@ INCLUDE_ASM("src/seg2/tu_9C470", func_800D4090);
 INCLUDE_RODATA("src/seg2/tu_9C470", D_800B55B4);
 #endif
 
-void Unk_800D4674::func_800D4450(f32* point, f32* out) {
+void Unk_800D4674::func_800D4450(Vec3f* point, Vec3f* out) {
     unk10[unk3C]->func_800D04D0(point, out);
 }
 

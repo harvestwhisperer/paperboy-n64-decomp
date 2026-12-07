@@ -29,7 +29,7 @@ class Unk_800D4674 {
     Unk_800D4674() asm("__12Unk_800D4674");
     ~Unk_800D4674();
     void func_800D4090() asm("func_800D4090");
-    void func_800D4450(f32* point, f32* out) asm("func_800D4450");
+    void func_800D4450(Vec3f* point, Vec3f* out) asm("func_800D4450");
     void func_800D447C(Mat3f* out) asm("func_800D447C");
     void func_800D44A8(Vec3f* out) asm("func_800D44A8");
     void func_800D44D4(Vec3f* out) asm("func_800D44D4");

@@ -74,7 +74,7 @@ void Unk_800B4860::func_800CC6C0(const char* path) {  // differs: the frame is 0
         func_8000D270(a, "Empty");
     }
     unk60->func_800F785C(a);
-    unk60->func_800F727C((s32*)&sub->unk98[sub->unkE4].slots);
+    unk60->func_800F727C(&sub->unk98[sub->unkE4].slots);
     func_8000D2FC(b, name);
     func_8000D2C0(c, b);
     if (D_801258D0->vfunc7() == 0) {
@@ -116,7 +116,7 @@ void Unk_800B4860::func_800CC924() {  // differs: the ROM passes 0 in $a1 to fun
 
     if (sub->func_80008C74() == 5 && sub->unk168 == 0 && sub->unk164 == 0 && sub->unk5F0 == 0) {
         unk60->func_800F6D74();
-        unk60->func_800F71BC((s32*)&sub->unk98[sub->unkE4].slots);
+        unk60->func_800F71BC(&sub->unk98[sub->unkE4].slots);
         if (levels[sub->unkE4]->unk24 == 0) {
             D_801282B0->func_800E334C();
             D_801282B0->func_800E32B0();

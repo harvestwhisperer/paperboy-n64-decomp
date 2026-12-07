@@ -10,7 +10,6 @@
 #include "src/main/tu_DD50.h"
 #include "src/seg2/tu_967F0.h"
 #include "src/seg2/tu_9FDA0.h"
-#include "src/seg2/tu_B3770.h"
 #include "src/seg2/tu_DBE20.h"
 
 INCLUDE_RODATA("src/seg2/tu_B1680", D_800B7B20);
@@ -48,9 +47,9 @@ s32 Unk_800B7B50::vfunc27() {
         obj->obj->entity->vfunc19(&rot);
     }
     Unk_800B7570::vfunc27();
-    Unk_800B7B50_Desc* desc;
+    Unk_800F1B78_Props* desc;
     Unk_801158A8* text = D_80129060;
-    desc = (Unk_800B7B50_Desc*)props;
+    desc = props;
     text->unkC = 1;
     if (desc != NULL) {
         char shape[8];
@@ -88,22 +87,22 @@ static inline void blendTo(Unk_80001820* e, u16 anim) {
 // The boy's or the girl's animation for the "BY", "SBBY" and "BYWV" items.
 void Unk_800B7B50::func_800E94E8() {
     s32 character = FALSE;
-    if (strcmp("BY", (const char*)func_800E79BC()) == 0) {
+    if (strcmp("BY", func_800E79BC()->names[0]) == 0) {
         character = TRUE;
-    } else if (strcmp("SBBY", (const char*)func_800E79BC()) == 0) {
+    } else if (strcmp("SBBY", func_800E79BC()->names[0]) == 0) {
         character = TRUE;
-    } else if (strcmp("BYWV", (const char*)func_800E79BC()) == 0) {
+    } else if (strcmp("BYWV", func_800E79BC()->names[0]) == 0) {
         character = TRUE;
     }
     if (character) {
         Unk_800BC418* model = (Unk_800BC418*)obj;
         if (D_801274A0->unk18 == 0) {
-            obj->obj->animEntity->func_8001FEB8((u8)((Unk_800EB3C8*)model->data)->func_800EB424(0xBD));
-            u8 anim = ((Unk_800EB3C8*)((Unk_800BC418*)obj)->data)->func_800EB424(0xBD);
+            obj->obj->animEntity->func_8001FEB8((u8)model->data->func_800EB424(0xBD));
+            u8 anim = ((Unk_800BC418*)obj)->data->func_800EB424(0xBD);
             blendTo(obj->obj->animEntity, anim);
         } else {
-            obj->obj->animEntity->func_8001FEB8((u8)((Unk_800EB3C8*)model->data)->func_800EB424(0xBF));
-            u8 anim = ((Unk_800EB3C8*)((Unk_800BC418*)obj)->data)->func_800EB424(0xBF);
+            obj->obj->animEntity->func_8001FEB8((u8)model->data->func_800EB424(0xBF));
+            u8 anim = ((Unk_800BC418*)obj)->data->func_800EB424(0xBF);
             blendTo(obj->obj->animEntity, anim);
         }
     }
@@ -113,26 +112,26 @@ INCLUDE_ASM("src/seg2/tu_B1680", func_800E94E8);
 #endif
 
 void Unk_800B7B50::vfunc62() {
-    s32 anim = (u8)((Unk_800EB3C8*)((Unk_800BC418*)obj)->data)->func_800EB424(0xB7);
+    s32 anim = (u8)((Unk_800BC418*)obj)->data->func_800EB424(0xB7);
     if (anim != 0xFF) {
         obj->obj->animEntity->func_8001FEB8(anim);
     }
-    anim = (u8)((Unk_800EB3C8*)((Unk_800BC418*)obj)->data)->func_800EB424(0x4D);
+    anim = (u8)((Unk_800BC418*)obj)->data->func_800EB424(0x4D);
     if (anim != 0xFF) {
         blendTo(obj->obj->animEntity, anim);
     }
     Unk_800D991C* events = D_80127970;
-    events->func_800D8A64((const char*)func_800E79BC(), 0x58, 0);
+    events->func_800D8A64(func_800E79BC()->names[0], 0x58, 0);
 }
 
 void Unk_800B7B50::vfunc61() {
     Unk_800D991C* events = D_80127970;
-    events->func_800D8A64((const char*)func_800E79BC(), 0x7B, 0);
+    events->func_800D8A64(func_800E79BC()->names[0], 0x7B, 0);
 }
 
 void Unk_800B7B50::vfunc60() {
     Unk_800D991C* events = D_80127970;
-    events->func_800D8A64((const char*)func_800E79BC(), 0x7A, 0);
+    events->func_800D8A64(func_800E79BC()->names[0], 0x7A, 0);
 }
 
 Unk_800B7B50::~Unk_800B7B50() {

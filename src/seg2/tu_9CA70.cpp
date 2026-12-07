@@ -63,8 +63,8 @@ INCLUDE_ASM("src/seg2/tu_9CA70", func_800D47B0);
 
 #ifdef NON_MATCHING
 void Unk_800B55D8::func_800D47C8(Unk_80004458_Entry* e, u16 value) {  // differs: addu operand order (map + offset)
-    s32 button = (u16)e->unk4;
-    ((InputDevice*)e->unk0)->func_80041834()[button] = value;
+    s32 button = (u16)e->code;
+    e->dev->func_80041834()[button] = value;
 }
 #else
 INCLUDE_ASM("src/seg2/tu_9CA70", func_800D47C8);
@@ -72,27 +72,27 @@ INCLUDE_ASM("src/seg2/tu_9CA70", func_800D47C8);
 
 #ifdef NON_MATCHING
 u16 Unk_800B55D8::func_800D4808(Unk_80004458_Entry* e) {  // differs: addu operand order (map + offset)
-    s32 button = (u16)e->unk4;
-    return ((InputDevice*)e->unk0)->func_80041834()[button];
+    s32 button = (u16)e->code;
+    return e->dev->func_80041834()[button];
 }
 #else
 INCLUDE_ASM("src/seg2/tu_9CA70", func_800D4808);
 #endif
 
 s32 Unk_800B55D8::func_800D483C(Unk_80004458_Entry* e) {
-    s32 button = (u16)e->unk4;
+    s32 button = (u16)e->code;
     if (button == -1) {
         return button;
     }
-    if (e->unkC != 0) {
+    if (e->pressed != 0) {
         return button;
     }
     return button + 1;
 }
 
 u16* Unk_800B55D8::func_800D4868(Unk_80004458_Entry* e) {
-    s32 button = (u16)e->unk4;
-    return &((InputDevice*)e->unk0)->func_80041834()[button];
+    s32 button = (u16)e->code;
+    return &e->dev->func_80041834()[button];
 }
 
 Unk_800B55D8::~Unk_800B55D8() {

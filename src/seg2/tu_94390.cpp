@@ -13,7 +13,7 @@ inline Unk_800CC5A0::Unk_800CC5A0() {
     count = 0;
     capacity = 200;
     pairs = new Unk_800CC5A0_Pair*[200];
-    func_800CBFB0("NULL", 0);
+    func_800CBFB0("NULL", NULL);
 }
 
 inline Unk_800CC5A0::~Unk_800CC5A0() {
@@ -70,7 +70,7 @@ static inline void Unk_800CC5A0_insert(Unk_800CC5A0_Pair** pairs, Unk_800CC5A0_P
     }
 }
 
-void Unk_800CC5A0::func_800CBFB0(const char* name, s32 value) {
+void Unk_800CC5A0::func_800CBFB0(const char* name, Unk_800B8BC8* value) {
     s32 hash = func_800CC4AC(name);
     if (count == capacity) {
         func_800CC440();
@@ -82,7 +82,7 @@ void Unk_800CC5A0::func_800CBFB0(const char* name, s32 value) {
     count++;
 }
 
-void Unk_800CC5A0::func_800CC104(s32 hash, s32 value) {
+void Unk_800CC5A0::func_800CC104(s32 hash, Unk_800B8BC8* value) {
     if (count == capacity) {
         func_800CC440();
     }
@@ -144,11 +144,11 @@ Unk_800CC5A0_Pair* Unk_800CC5A0::func_800CC358(s32 hash) {
     return Unk_800CC5A0_find(this, hash);
 }
 
-s32 Unk_800CC5A0::func_800CC3B8(const char* name) {
+Unk_800B8BC8* Unk_800CC5A0::func_800CC3B8(const char* name) {
     return func_800CC358(func_800CC4AC(name))->value;
 }
 
-s32 Unk_800CC5A0::func_800CC420(s32 hash) {
+Unk_800B8BC8* Unk_800CC5A0::func_800CC420(s32 hash) {
     return func_800CC358(hash)->value;
 }
 

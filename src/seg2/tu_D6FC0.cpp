@@ -12,7 +12,7 @@ void Unk_800BB840::vfunc3() {
 
     memset(&vel, 0, sizeof(vel));
     obj->vfunc34(&vel, 0.0f);
-    if (*(u16*)&obj->flags & 1) {
+    if (obj->func_800FA9E0()) {
         up = worldUp;
         obj->vfunc30(&dir, &side);
         side.x = dir.y * up.z - dir.z * up.y;

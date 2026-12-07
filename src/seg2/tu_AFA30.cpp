@@ -13,24 +13,21 @@
 
 INCLUDE_RODATA("src/seg2/tu_AFA30", D_800B7540);
 
-// The element's own use of Unk_800B8BC8 words the base names otherwise (0x4B..0x55, 0x7C).
-#define FIELD(type, obj, off) (*(type*)((u8*)(obj) + (off)))
-
 // Link `slot`, looked up by its record's name on first use; the "back" link of a kind-3 element
 // that ends a list (or whose links[8] is a kind-8 element) is the current screen's.
 Unk_800B7570* Unk_800B7570::func_800E7650(s32 slot) {
     Unk_800B7570** link = &links[slot];
-    Unk_800B7570_Props* rec;
+    Unk_800F1B78_Props* rec;
     if (*link == NULL) {
         Unk_800CC5A0* names = D_80127310;
-        rec = (Unk_800B7570_Props*)props;
+        rec = props;
         if (rec != NULL) {
-            *link = (Unk_800B7570*)names->func_800CC3B8(rec->links[slot]);
+            *link = (Unk_800B7570*)names->func_800CC3B8(rec->names[slot]);
         }
     }
     if (slot == UI_LINK_BACK && desc->unk64 == 3) {
         s32 last = FALSE;
-        rec = (Unk_800B7570_Props*)props;
+        rec = props;
         if (func_800E79C8()) {
             last = TRUE;
         } else if (strcmp(rec->text, " END") == 0) {
@@ -123,31 +120,31 @@ void Unk_800B7570::func_800E7918() {  // differs: the first call sets $a0 in its
 INCLUDE_ASM("src/seg2/tu_AFA30", func_800E7918);
 #endif
 
-void Unk_800B7570::func_800E7958(Vec3f* v) {
-    FIELD(Vec3f, this, 0x7C).x = v->x;
-    FIELD(Vec3f, this, 0x7C).y = v->y;
-    FIELD(Vec3f, this, 0x7C).z = v->z;
+void Unk_800F1B78_Props4::func_800E7958(Vec3f* v) {
+    unk7C.x = v->x;
+    unk7C.y = v->y;
+    unk7C.z = v->z;
 }
 
-void Unk_800B7570::func_800E7974(Vec3f* out) {
-    out->x = FIELD(Vec3f, this, 0x7C).x;
-    out->y = FIELD(Vec3f, this, 0x7C).y;
-    out->z = FIELD(Vec3f, this, 0x7C).z;
+void Unk_800F1B78_Props4::func_800E7974(Vec3f* out) {
+    out->x = unk7C.x;
+    out->y = unk7C.y;
+    out->z = unk7C.z;
 }
 
-void Unk_800B7570::func_800E7990(s32 value) {
-    FIELD(s32, this, 0x50) = value;
+void Unk_800F1B78_Props::func_800E7990(s32 value) {
+    hidden = value;
 }
 
-void Unk_800B7570::func_800E7998(u8* rgba) {
-    FIELD(u8, this, 0x4B) = rgba[0];
-    FIELD(u8, this, 0x4C) = rgba[1];
-    FIELD(u8, this, 0x4D) = rgba[2];
-    FIELD(u8, this, 0x4E) = rgba[3];
+void Unk_800F1B78_Props::func_800E7998(u8* rgba) {
+    color[0] = rgba[0];
+    color[1] = rgba[1];
+    color[2] = rgba[2];
+    color[3] = rgba[3];
 }
 
-Unk_800B7570_Props* Unk_800B7570::func_800E79BC() {
-    return (Unk_800B7570_Props*)props;
+Unk_800F1B78_Props* Unk_800B7570::func_800E79BC() {
+    return props;
 }
 
 // Whether links[8] is a kind-8 element.
@@ -167,10 +164,10 @@ s32 Unk_800B7570::func_800E7A04() {
     return desc->unk64 == 8;
 }
 
-void Unk_800B7570::func_800E7A18() {
-    FIELD(u8, this, 0x55)++;
-    if (FIELD(u8, this, 0x55) >= FIELD(u8, this, 0x54)) {
-        FIELD(u8, this, 0x55) = 0;
+void Unk_800F1B78_Props2::func_800E7A18() {
+    index++;
+    if (index >= count) {
+        index = 0;
     }
 }
 
@@ -202,7 +199,7 @@ static inline void playAnim(Unk_800B7570* e, s32 id) {
     Unk_800BC580* m = e->obj;
     s32 count = m->obj->anims->numParts;
     s32 first = 0;
-    u8 anim = ((Unk_800EB3C8*)((Unk_800BC418*)m)->data)->func_800EB424(id);
+    u8 anim = ((Unk_800BC418*)m)->data->func_800EB424(id);
     if (anim >= first && anim < count) {
         e->obj->obj->animEntity->flags |= 0x10000;
         e->obj->obj->animEntity->func_8001FEB8(anim);

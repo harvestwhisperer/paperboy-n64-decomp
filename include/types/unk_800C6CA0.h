@@ -14,7 +14,7 @@ struct Unk_800EB3C8 {
     Unk_800EB3C8() asm("__12Unk_800EB3C8");
     ~Unk_800EB3C8();
 
-    u8 func_800EB390(s32 i) asm("func_800EB390");
+    s32 func_800EB390(s32 i) asm("func_800EB390");
     void func_800EB3D8() asm("func_800EB3D8");
     u8 func_800EB424(s32 value) asm("func_800EB424");
     void func_800EB46C(s32 token, s8 index) asm("func_800EB46C");

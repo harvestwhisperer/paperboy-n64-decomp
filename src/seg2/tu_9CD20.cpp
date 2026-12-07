@@ -115,7 +115,7 @@ void Unk_800B56C8::vfunc5() {
 void Unk_800B56C8::vfunc1() {
     s32 i;
     for (i = 0; i < 6; i++) {
-        ((s32*)maps)[i] = 0;
+        mapList[i] = NULL;
     }
     for (i = 0; i < 2; i++) {
         axes[i] = 0;

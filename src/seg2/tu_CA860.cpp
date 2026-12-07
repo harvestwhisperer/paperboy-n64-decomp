@@ -14,6 +14,9 @@
 #include "types/unk_800C87D8.h"
 #include "types/unk_8004b74c.h"
 #include "types/unk_800D5E54.h"
+#include "types/unk_800BC418.h"
+#include "types/unk_800C6CA0.h"
+#include "types/unk_800BB200.h"
 #include "src/main/tu_DD50.h"
 #include "src/main/tu_4C060.h"
 #include "src/main/tu_4C370.h"
@@ -29,7 +32,6 @@
 #include "src/seg2/tu_9E530.h"
 #include "src/seg2/tu_A2C70.h"
 #include "src/seg2/tu_A80B0.h"
-#include "src/seg2/tu_B3770.h"
 #include "src/seg2/tu_B38C0.h"
 #include "src/seg2/tu_B4920.h"
 #include "src/seg2/tu_D9810.h"
@@ -179,8 +181,8 @@ void Unk_800BA688::vfunc28() {  // differs: unverified draft (register use and o
                 f32 out;
                 unk518 = 0;
                 items->func_80112260(&unk518, p, &unk500, &unk50C, &out);
-                FIELD(f32, D_8012765C, 0x454) = out;
-                FIELD(Vec3f, D_8012765C, 0x448) = unk500;
+                D_8012765C->unk454 = out;
+                D_8012765C->unk448 = unk500;
                 break;
             }
         }
@@ -282,7 +284,7 @@ void Unk_800BA688::func_80103200() {
     s32 r = 0;
     s32 ok = 0;
 
-    if (FIELD(s32, D_801282B0, 0x60) != 0 && D_801274D0->running != 0) {
+    if (D_801282B0->unk60 != 0 && D_801274D0->running != 0) {
         ok = (u32)vars[3] > 0;
     }
     if (left) {
@@ -424,7 +426,7 @@ void Unk_800BA688::func_80104744(s32 a1) {  // differs: unverified draft (vector
 
     vfunc30(&dir, &up);
     if (D_801274D0->func_800CFB3C() == 0 && func_80106140() != 0) {
-        shadow = (Unk_800B8BC8*)D_80127310->func_800CC3B8("SHAD");
+        shadow = D_80127310->func_800CC3B8("SHAD");
         if (!(shadow->flags & 1)) {
             shadow->func_800FA544();
         }
@@ -541,7 +543,7 @@ void Unk_800BA688::vfunc54(Unk_800B8BC8* other) {  // differs: unverified draft 
             tricks.func_801075A4();
             fx = (Unk_800BC8F8*)func_800F97B8(name);
             if (fx != NULL) {
-                switch (FIELD(s32, D_8012765C, 0x2B4)) {
+                switch (D_8012765C->gear) {
                     case 0:
                         fx->unk20 = 1.5f;
                         fx->unk28 = 2.0f;
@@ -747,14 +749,14 @@ void Unk_800BA688::func_80105D84() {
             r->func_800CFAE4(0);
         }
     }
-    FIELD(Unk_800B55D8*, D_80127700, 0x8)->vfunc2();
+    D_80127700->handlers[1]->vfunc2();
     func_8010335C();
     func_800FB8D0(0x37);
 }
 
 // Whether the ground under the player is a ramp (0x8D, 0x9F, 0xA0).
 s32 Unk_800BA688::func_80105E24() {
-    s32 kind = func_800EB390(FIELD(void*, obj, 0x18), anim);
+    s32 kind = ((Unk_800BC418*)obj)->data->func_800EB390(anim);
     if (kind == 0x8D || kind == 0x9F || kind == 0xA0) {
         return 1;
     }
@@ -844,17 +846,17 @@ s32 Unk_800BA688::func_80106110() {
     return vfunc29() > 100;
 }
 
-// Whether the player can throw: not stunned (0x1D8), not in the air (flag 0x10) and on a
-// paper route (the current lane's word is 0x3A).
+// Whether the player can throw: not stunned (0x1D8), not in the air (flag 0x10) and with a
+// behaviour of kind 0x3A in use.
 s32 Unk_800BA688::func_80106140() {
-    s32* lane = (s32*)Unk_800B9300::actions[action];
+    Unk_800BB200* cur = Unk_800B9300::actions[action];
     if (unk1D8 > 0) {
         return 0;
     }
     if ((flags >> 4) & 1) {
         return 0;
     }
-    return *lane == 0x3A;
+    return cur->kind == 0x3A;
 }
 
 // Switches `model` to animation `anim`, keeping the phase of the current one.
@@ -1043,9 +1045,9 @@ void Unk_800BA688::func_8010691C() {
     if (unk25C != 0) {
         Vec3f p;
         Vec3f s;
-        Unk_800B8BC8* mark = (Unk_800B8BC8*)D_80127310->func_800CC3B8(D_800BA418);
+        Unk_800B8BC8* mark = D_80127310->func_800CC3B8(D_800BA418);
         ((Unk_800B8BC8*)unk25C)->func_800FA30C(&p);
-        D_80127670->func_800D4450((f32*)&p, (f32*)&s);
+        D_80127670->func_800D4450(&p, &s);
         s.x = s.x * 32.0f / (s32)D_8006AAF0 - 16.0f;
         s.y = 12.0f - s.y * 24.0f / (s32)D_8006AAF4;
         mark->vfunc32(&s, 1);
@@ -1085,7 +1087,7 @@ s32 Unk_800BA688::func_80106AAC(Unk_800B8BC8* obj) {
 // Aims at nothing for `a1` ticks: shows the marker ("TAR").
 void Unk_800BA688::func_80106AEC(s32 a1) {
     unk258 = a1;
-    ((Unk_800B8BC8*)D_80127310->func_800CC3B8(D_800BA418))->func_800FA544();
+    D_80127310->func_800CC3B8(D_800BA418)->func_800FA544();
 }
 
 // vfunc42: event 8 when the player can throw, the base's, then a stop where it stands.

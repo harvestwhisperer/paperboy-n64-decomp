@@ -142,13 +142,13 @@ INCLUDE_ASM("src/seg2/tu_A2C70", func_800DC3BC);
 // differs: matches; its names are the literals at the head of .rodata (a header inline's), which asm keeps there
 void Unk_800DC554::func_800DC418() {
     Unk_800CC5A0* names = D_80127310;
-    dumy = (Unk_800B8BC8*)names->func_800CC3B8("DUMY");
-    puf = (Unk_800B8BC8*)names->func_800CC3B8("PUF");
-    ihlt = (Unk_800B8BC8*)names->func_800CC3B8("IHLT");
-    ibos = (Unk_800B8BC8*)names->func_800CC3B8("IBOS");
-    sub = (Unk_800B8BC8*)names->func_800CC3B8("SUB");
-    scor = (Unk_800B8BC8*)names->func_800CC3B8("SCOR");
-    time = (Unk_800B8BC8*)names->func_800CC3B8("TIME");
+    dumy = names->func_800CC3B8("DUMY");
+    puf = names->func_800CC3B8("PUF");
+    ihlt = names->func_800CC3B8("IHLT");
+    ibos = names->func_800CC3B8("IBOS");
+    sub = names->func_800CC3B8("SUB");
+    scor = names->func_800CC3B8("SCOR");
+    time = names->func_800CC3B8("TIME");
 }
 #else
 INCLUDE_ASM("src/seg2/tu_A2C70", func_800DC418);
@@ -234,7 +234,7 @@ void Unk_800B6950::func_800DCED4(const char* name) {
     screen = e;
     for (; e != NULL; e = e->func_800E7650(UI_LINK_NEXT)) {
         e->vfunc61();
-        if (((Unk_800B7570_Props*)e->props)->hidden != 0) {
+        if (e->props->hidden != 0) {
             e->func_800FA530();
         } else {
             e->func_800FA544();
@@ -330,7 +330,7 @@ INCLUDE_ASM("src/seg2/tu_A2C70", func_800DD8D8);
 // Leaves the shown screen for `next`, remembering the way back.
 void Unk_800B6950::func_800DDCA4(Unk_800B7570* next) {
     Unk_800B7570* e;
-    next->func_800E787C(((Unk_800B7570_Props*)screen->props)->links[0]);
+    next->func_800E787C(screen->props->names[0]);
     prevFocus = focus;
     prevScreen = screen;
     if (next->desc->unk64 == 3) {
@@ -348,7 +348,7 @@ void Unk_800B6950::func_800DDCA4(Unk_800B7570* next) {
     screen = e;
     for (; e != NULL; e = e->func_800E7650(UI_LINK_NEXT)) {
         e->vfunc61();
-        if (((Unk_800B7570_Props*)e->props)->hidden != 0) {
+        if (e->props->hidden != 0) {
             e->func_800FA530();
         } else {
             e->func_800FA544();
@@ -429,8 +429,9 @@ void Unk_800B6950::func_800DE5AC() {
 
 #ifdef NON_MATCHING
 // differs: matches; its "TIME" is func_800DD2C0's literal, which asm keeps
+// TIME's block type is not known: a word at 0x54 (types 3, 5 and 6 have one; read as 3).
 s32 Unk_800B6950::func_800DE67C() {
-    return ((Unk_800B7570_Props*)((Unk_800B8BC8*)D_80127310->func_800CC3B8("TIME"))->props)->unk54;
+    return ((Unk_800F1B78_Props3*)D_80127310->func_800CC3B8("TIME")->props)->unk54;
 }
 #else
 INCLUDE_ASM("src/seg2/tu_A2C70", func_800DE67C);
@@ -438,8 +439,9 @@ INCLUDE_ASM("src/seg2/tu_A2C70", func_800DE67C);
 
 #ifdef NON_MATCHING
 // differs: matches; its "TIME" is func_800DD2C0's literal, which asm keeps
+// TIME's block type is not known: a word at 0x54 (types 3, 5 and 6 have one; read as 3).
 void Unk_800B6950::func_800DE6AC(s32 value) {
-    ((Unk_800B7570_Props*)((Unk_800B8BC8*)D_80127310->func_800CC3B8("TIME"))->props)->unk54 = value;
+    ((Unk_800F1B78_Props3*)D_80127310->func_800CC3B8("TIME")->props)->unk54 = value;
 }
 #else
 INCLUDE_ASM("src/seg2/tu_A2C70", func_800DE6AC);
@@ -684,7 +686,7 @@ void Unk_800B6950::func_800DED84() {
     hud->func_800DC4D4();
 }
 
-s32 Unk_800B6950::func_800DEE3C(const char* name) {
+Unk_800B8BC8* Unk_800B6950::func_800DEE3C(const char* name) {
     return names->func_800CC3B8(name);
 }
 
@@ -720,7 +722,7 @@ void Unk_800B6950::func_800DEF50() {
     Unk_800B7570* e;
     for (e = screen; e != NULL; e = e->func_800E7650(UI_LINK_NEXT)) {
         e->vfunc61();
-        if (((Unk_800B7570_Props*)e->props)->hidden != 0) {
+        if (e->props->hidden != 0) {
             e->func_800FA530();
         } else {
             e->func_800FA544();
@@ -740,7 +742,7 @@ void Unk_800B6950::func_800DEF50() {
 void Unk_800B6950::func_800DF020(Unk_800B7570* e) {
     for (; e != NULL; e = e->func_800E7650(UI_LINK_NEXT)) {
         e->vfunc61();
-        if (((Unk_800B7570_Props*)e->props)->hidden != 0) {
+        if (e->props->hidden != 0) {
             e->func_800FA530();
         } else {
             e->func_800FA544();
@@ -757,7 +759,7 @@ void Unk_800B6950::func_800DF020(Unk_800B7570* e) {
 
 void Unk_800B6950::func_800DF0D8(Unk_800B7570* e) {
     e->vfunc61();
-    if (((Unk_800B7570_Props*)e->props)->hidden != 0) {
+    if (e->props->hidden != 0) {
         e->func_800FA530();
     } else {
         e->func_800FA544();

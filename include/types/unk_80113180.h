@@ -14,7 +14,7 @@ class Unk_80113180 {
     /* 0x00 */ s32 type;
     /* 0x04 */ f32 unk4;
     /* 0x08 */ f32 tension;
-    /* 0x0C */ u32 count;
+    /* 0x0C */ u32 count;      // tu_C2F00 reads it as a byte (`(u8)count`: lbu 0xF)
     /* 0x10 */ s32 unk10;
     /* 0x14 */ s32 closed;
     /* 0x18 */ s32 relative;

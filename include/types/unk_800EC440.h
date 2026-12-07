@@ -41,7 +41,7 @@ class Unk_800EC440 {
     /* 0x48 */ u32 count10;
     /* 0x4C */ u32 count14;
     /* 0x50 */ s32 unk50;
-    /* 0x54 */ u8* unk54;
+    /* 0x54 */ char (*unk54)[8];      // unk50 effect names
     /* 0x58 */ char name[8];
 
     Unk_800EC440() asm("__12Unk_800EC440");

@@ -13,6 +13,7 @@ extern "C" {
 class ControllerDevice;
 class InputManager;
 class GolStringTable;
+struct Unk_80004458_Entry;
 
 class InputDevice {
   public:
@@ -184,11 +185,12 @@ class ControllerDevice : public InputDevice {
     void func_800489BC(OSContPad* p) asm("func_800489BC");
 };
 
+// Receives a device's button events; Unk_80004458 (an input handler's event queue) queues them.
 class InputDevice::Callback {
   public:
-    virtual void onPressed(InputDevice* dev, s32 code, s32 userData) = 0;
-    virtual void onReleased(InputDevice* dev, s32 code, s32 userData) = 0;
-    virtual void onRepeat(InputDevice* dev, s32 code, s32 userData) = 0;
+    virtual Unk_80004458_Entry* onPressed(InputDevice* dev, s32 code, s32 time) = 0;
+    virtual Unk_80004458_Entry* onReleased(InputDevice* dev, s32 code, s32 time) = 0;
+    virtual Unk_80004458_Entry* onRepeat(InputDevice* dev, s32 code, s32 time) = 0;
 };
 
 #endif

@@ -14,11 +14,13 @@
   `.rodata`), " END" (end-of-list marker in a record's text), "EB1", the delimiters " \n".
 - Data owned: `.rodata` the vtable `_vt.12Unk_800B7570` (kept asm: `#pragma interface` in
   `unk_800B7570.h`), floats 0.5 and 1.5 (`func_800E7730`, after the vtable).
-- Types: `include/types/unk_800B7570.h` (with the properties block `Unk_800B7570_Props`, read
-  through `Unk_800B8BC8::props`). The element kind is `Unk_800C79C0::unk64` (`desc`); the model's
-  animation ids are `((Unk_800BC418*)obj)->data`, tu_B3770's `Unk_800EB3C8`. The element's own
-  uses of base words 0x4B..0x55 and 0x7C (colour, a value, a counter pair, a vector) go through
-  a raw-offset `FIELD` cast: the base names them otherwise.
+- Types: `include/types/unk_800B7570.h`; the properties block (`Unk_800B8BC8::props`) is
+  `Unk_800F1B78_Props` (`unk_800F1B78_props.h`). The element kind is `Unk_800C79C0::unk64`
+  (`desc`); the model's animation ids are `((Unk_800BC418*)obj)->data`, tu_B3770's
+  `Unk_800EB3C8`. `func_800E7958`/`7974` (Props4's vector at 0x7C), `func_800E7990`/`7998` (the
+  block's `hidden` and colour) and `func_800E7A18` (Props2's option index) are methods of the
+  properties block, not of the element: every caller passes a block (`obj->props`,
+  `rec->props`) in `$a0`.
 - Versions: identical code.
 
 ## Functions (ROM order)

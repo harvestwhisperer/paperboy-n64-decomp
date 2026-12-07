@@ -392,13 +392,13 @@ INCLUDE_ASM("src/seg2/tu_BE2F0", func_800F6A30);
 // Counts like func_800F6A30 from saved data (`save[0]` set), then marks `n` saved houses
 // subscribed in D_801282B0's table.
 #ifdef NON_MATCHING
-void Unk_800F79A8::func_800F6BA0(u8 n, s32* save) {  // differs: the save-table loop and the empty count loop
+void Unk_800F79A8::func_800F6BA0(u8 n, Unk_8004A6AC* save) {  // differs: the save-table loop and the empty count loop
     damagedCount = 0;
     total = 0;
     subscribers = 0;
     delivered = 0;
     deliveredSubs = 0;
-    if (save[0] != 0) {
+    if (save->unk0 != 0) {
         u32 c = count;
         for (u32 i = 0; i < c; i++) {
             Unk_800F79A8_Entry* h = order[i];
@@ -426,7 +426,7 @@ void Unk_800F79A8::func_800F6BA0(u8 n, s32* save) {  // differs: the save-table 
     }
     u32 m = D_801282B0->pad0[0x2C];
     for (u32 j = 0; j < n && j < m; j++) {
-        save[j + 1] |= 0x40000000;
+        save->slots[j].unkBit30 = 1;
     }
     *(s32*)&D_801282B0->pad64[0x63C - 0x64] = n;
     for (u32 k = 1; k < m; k++) {
@@ -561,18 +561,17 @@ void Unk_800F79A8::func_800F7114(u8 n) {  // differs: the empty loop after the s
 INCLUDE_ASM("src/seg2/tu_BE2F0", func_800F7114);
 #endif
 
-// Saves the houses' subscriptions (bit 30 of save[1 + i]; bit 31 marks the entry).
+// Saves the houses' subscriptions (save slot i's unkBit30; unkBit31 marks the slot).
 #ifdef NON_MATCHING
-void Unk_800F79A8::func_800F71BC(s32* save) {  // differs: the save words' bit packing
+void Unk_800F79A8::func_800F71BC(Unk_8004A6AC* save) {  // differs: the save words' bit packing
     func_800F6A30();
-    s32* p = save + 1;
     for (u32 i = 0; i < count; i++) {
-        *p = (*p & ~0x40000000) | ((func_800F76DC(i)->subscriber & 1) << 30) | 0x80000000;
-        p++;
+        save->slots[i].unkBit30 = func_800F76DC(i)->subscriber;
+        save->slots[i].unkBit31 = 1;
     }
     s32 r = D_8006AB10->func_80008C68();
     if (r == 1) {
-        save[0] = r;
+        save->unk0 = r;
     }
 }
 #else
@@ -581,16 +580,16 @@ INCLUDE_ASM("src/seg2/tu_BE2F0", func_800F71BC);
 
 // Loads the houses' subscriptions (none saved: the level's first ones).
 #ifdef NON_MATCHING
-void Unk_800F79A8::func_800F727C(s32* save) {  // differs: the load loop's pointers
+void Unk_800F79A8::func_800F727C(Unk_8004A6AC* save) {  // differs: the load loop's pointers
     func_800F6A30();
-    if (save[0] == 0) {
+    if (save->unk0 == 0) {
         func_800F7114(D_80127330->levels[D_8006AB10->unkE4]->func_800CDE18());
         return;
     }
-    s32* p = save + 1;
+    Unk_8004A6AC_Slot* p = save->slots;
     Unk_800F79A8_Entry** h = order;
     for (u32 i = 0; i < count; i++) {
-        h[i]->func_800F615C((*p++ << 1) >> 31);
+        h[i]->func_800F615C(p++->unkBit30);
     }
 }
 #else
@@ -599,13 +598,13 @@ INCLUDE_ASM("src/seg2/tu_BE2F0", func_800F727C);
 
 // Counts like func_800F6A30 from saved data.
 #ifdef NON_MATCHING
-void Unk_800F79A8::func_800F7344(s32 unused, s32* save) {  // differs: the order of the counters' stores
+void Unk_800F79A8::func_800F7344(s32 unused, Unk_8004A6AC* save) {  // differs: the order of the counters' stores
     damagedCount = 0;
     total = 0;
     subscribers = 0;
     delivered = 0;
     deliveredSubs = 0;
-    if (save[0] != 0) {
+    if (save->unk0 != 0) {
         u32 n = count;
         for (u32 i = 0; i < n; i++) {
             Unk_800F79A8_Entry* h = order[i];
@@ -636,8 +635,8 @@ void Unk_800F79A8::func_800F7344(s32 unused, s32* save) {  // differs: the order
 INCLUDE_ASM("src/seg2/tu_BE2F0", func_800F7344);
 #endif
 
-void Unk_800F79A8::func_800F74A4(s32* save, s32 level) {
-    if (save[0] == 0) {
+void Unk_800F79A8::func_800F74A4(Unk_8004A6AC* save, s32 level) {
+    if (save->unk0 == 0) {
         func_800F6BA0(D_80127330->levels[level]->func_800CDE18(), save);
     }
 }
@@ -779,7 +778,7 @@ Unk_800F79A8::Unk_800F79A8() {  // differs: the houses' construction loop and th
     thresholds[1] = 2;
     thresholds[2] = 1;
     thresholds[3] = 0;
-    unkB0C = 1;
+    thresholds[4] = 1;
 }
 #else
 INCLUDE_ASM("src/seg2/tu_BE2F0", __12Unk_800F79A8);

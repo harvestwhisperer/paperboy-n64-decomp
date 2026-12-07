@@ -79,7 +79,7 @@ void Unk_800B1CB0::vfunc3() {  // differs: levelName's address not kept in a sav
         unk24->func_800EAD84(0);
     }
     sub->unk5DC = (u32)level;
-    ((Unk_800B8BC8*)D_80127310->func_800CC3B8("BG"))->func_800F95D4(&level->unk44, 4);
+    D_80127310->func_800CC3B8("BG")->func_800F95D4(&level->unk44, 4);
     D_801272D0->func_800CAAAC(*(ColorRGBA*)&level->unk44);
     table->func_800CD188();
     sub->unk5F0 = 0;

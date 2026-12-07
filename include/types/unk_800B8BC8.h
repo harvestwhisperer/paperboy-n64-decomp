@@ -18,6 +18,7 @@ class Unk_80113994;
 class Unk_800F097C;
 class Unk_800F1B78;
 struct Unk_800C79C0;
+struct Unk_800F1B78_Props;
 
 // Unk_800B8BC8::flags
 #define GAMEOBJ_ACTIVE 0x1         // updated and drawn
@@ -55,7 +56,7 @@ class Unk_800B8BC8 : public Unk_800B4700 {
     /* 0x67 */ u8 numSpheres;
     /* 0x68 */ u8 numBlobs;
     /* 0x69 */ u8 numValues;
-    /* 0x6C */ u8* props;                // a copy of the record's properties block
+    /* 0x6C */ Unk_800F1B78_Props* props; // a copy of the record's properties block
     /* 0x70 */ Unk_800C79C0* desc;       // the object description it was made from
     /* 0x74 */ Unk_80113180* items;
     /* 0x78 */ Unk_80113994* spheres;    // collision spheres
@@ -165,7 +166,7 @@ class Unk_800B8BC8 : public Unk_800B4700 {
     s32* func_800FA8D0() {
         return values;
     }
-    u8* func_800FA8C4() {
+    Unk_800F1B78_Props* func_800FA8C4() {
         return props;
     }
     s32 func_800FA8B8() {

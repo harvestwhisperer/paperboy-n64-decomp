@@ -114,7 +114,7 @@ class Unk_800B6950 : public Unk_800B85A8 {
     void func_800DEC5C() asm("func_800DEC5C");
     void func_800DECF0() asm("func_800DECF0");
     void func_800DED84() asm("func_800DED84");
-    s32 func_800DEE3C(const char* name) asm("func_800DEE3C");
+    Unk_800B8BC8* func_800DEE3C(const char* name) asm("func_800DEE3C");
     void func_800DEE5C() asm("func_800DEE5C");
     void func_800DEEC8(Unk_800B7570* e) asm("func_800DEEC8");
     void func_800DEF34(Unk_800B8BC8* e) asm("func_800DEF34");
