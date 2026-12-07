@@ -349,3 +349,5 @@ func_800FF434,src/seg2/tu_C2F00,2,vector copies
 func_800FF5D4,src/seg2/tu_C2F00,2,vector copies
 func_801014B4,src/seg2/tu_C2F00,2,the random index
 func_800CC924,src/seg2/tu_94AA0,1,the ROM passes 0 in $a1 to func_800F6D74 (declared without arguments)
+func_8013A5B8,src/seg3/tu_102110,1,s2/s3 swapped (the next item's properties and an index)
+func_8013AC00,src/seg3/tu_102110,1,matches; needs its atlas name (_._12Unk_8012AF28)

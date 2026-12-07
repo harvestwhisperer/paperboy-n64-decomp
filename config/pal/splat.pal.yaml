@@ -1498,6 +1498,7 @@ segments:
       - [0xF2CC0, .rodata, src/seg3/tu_FF430]
       - [0xF2F60, .rodata, src/seg3/tu_FF910]
       - [0xF3420, .rodata, src/seg3/tu_102110]
+      - [0xF36D8, rodatabin, pad/seg3_8012B198]
       - [0xF36E0, .rodata, src/seg3/tu_103130]
       - [0xF3D90, .rodata, src/seg3/tu_103CB0]
       - [0xF40F0, .rodata, src/seg3/tu_1049B0]
