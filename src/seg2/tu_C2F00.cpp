@@ -235,7 +235,7 @@ void Unk_800B9300::vfunc24() {  // differs: the actions loop shape
         script = NULL;
     }
     if (odb != NULL) {
-        func_800F3C08((Unk_800B8730*)D_801286E0, odb);
+        D_801286E0->func_800F3C08(odb);
         odb = NULL;
     }
     Unk_800B8BC8::vfunc24();
@@ -1644,6 +1644,6 @@ GolWorldEntity* Unk_800B9300::func_80101F40() {
     return target;
 }
 
-void Unk_800B9300::func_80101F4C(Unk_800F3CE8* odb) {
+void Unk_800B9300::func_80101F4C(Unk_800C6CA0* odb) {
     this->odb = odb;
 }

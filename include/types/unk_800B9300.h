@@ -13,7 +13,7 @@ class Unk_80113994;
 class Unk_800EC440;
 class Unk_800CFC7C;
 class Unk_800BB200;
-struct Unk_800F3CE8;
+struct Unk_800C6CA0;
 struct Unk_800F79A8_Entry;
 class Unk_800F0CF8;
 struct Unk_800EAE7C;
@@ -55,7 +55,7 @@ class Unk_800B9300 : public Unk_800B8BC8 {
     /* 0x13C */ f32 speed;
     /* 0x140 */ f32 animDist;
     /* 0x144 */ f32 animSpeed;
-    /* 0x148 */ Unk_800F3CE8* odb;
+    /* 0x148 */ Unk_800C6CA0* odb;
 
     Unk_800B9300() asm("func_80101E00");
     virtual void vfunc20(Unk_800CB950 msg) asm("func_80101938");
@@ -145,7 +145,7 @@ class Unk_800B9300 : public Unk_800B8BC8 {
     s32 func_80101F28() asm("func_80101F28");
     void func_80101F38(Unk_800EC440* script) asm("func_80101F38");
     GolWorldEntity* func_80101F40() asm("func_80101F40");
-    void func_80101F4C(Unk_800F3CE8* odb) asm("func_80101F4C");
+    void func_80101F4C(Unk_800C6CA0* odb) asm("func_80101F4C");
 };
 SIZE_ASSERT(Unk_800B9300, 0x14C);
 

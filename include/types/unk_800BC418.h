@@ -4,11 +4,7 @@
 #include "common.h"
 #include "types/unk_800BC580.h"
 
-// An object database (`<name>.ODB`) as D_801286E0's func_800F3CE8 returns it.
-struct Unk_800F3CE8 {
-    /* 0x00 */ u8 pad0[8];
-    /* 0x08 */ void* data;
-};
+struct Unk_800C6CA0;
 
 // A world object of up to two animated track objects (one per part name of its variant; a
 // part named like an earlier one is skipped), each with an optional object database.
@@ -16,7 +12,7 @@ class Unk_800BC418 : public Unk_800BC580 {
   public:
     /* 0x18 */ void* data;            // data of the shown part's database
     /* 0x1C */ void* datas[2];
-    /* 0x24 */ Unk_800F3CE8* odbs[2];
+    /* 0x24 */ Unk_800C6CA0* odbs[2]; // `.ODB` databases from D_801286E0->func_800F3CE8
 
     Unk_800BC418() asm("__12Unk_800BC418");
     void vfunc2() asm("func_8011620C");

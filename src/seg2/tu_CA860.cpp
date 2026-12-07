@@ -37,6 +37,7 @@
 #include "types/unk_80113180.h"
 #include "src/seg2/tu_B00E0.h"
 #include "src/seg2/tu_BA380.h"
+#include "types/unk_800B8730.h"
 #include "src/seg2/tu_BCAA0.h"
 #include "src/seg2/tu_BCFA0.h"
 #include "src/seg2/tu_BE2F0.h"
@@ -1128,7 +1129,7 @@ void Unk_800BA688::func_80106B94(s32 a1) {
 void Unk_800BA688::func_80106C74() {
     char name[8];
 
-    func_800F31FC(D_801286E0, this);
+    D_801286E0->func_800F31FC(this);
     D_8012765C->springVel += -600.0f;
     func_8000D270(name, D_800BA504);
     func_800F97B8(name)->vfunc7();
