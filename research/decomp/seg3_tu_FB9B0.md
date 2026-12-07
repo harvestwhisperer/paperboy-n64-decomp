@@ -18,7 +18,7 @@
 | `func_80133890` | vfunc2: starts a fade, sets its colour | vtable | matching | |
 | `func_8013391C` | clears the fields and the base's | — | matching | |
 | `func_80133958` | clears the fields | constructor | matching | |
-| `func_80133980` | constructor | F5C80 | parked: matches; needs `__12Unk_80129D60` | |
+| `func_80133980` | constructor | F5C80 | matching (asm label; the vtable through `.set _vt...`) | |
 | `func_801339BC` | the compiler's implicit destructor | vtable | asm (emitted with the vtable) | `_._12Unk_80129D60` |
 
 ## Reported to the coordinator

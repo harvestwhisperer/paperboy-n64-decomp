@@ -22,7 +22,7 @@
 | `func_80133BD0` | clears the fields and the base's | none | matching | |
 | `func_80133C20` | parses the `{ }` block: 0x2C constants, 0x2D start, 0x2E rate, else the base's tokens | F5C80 `func_8012F320` | matching | |
 | `func_80133D48` | clears the fields | constructor | matching | |
-| `func_80133D84` | constructor | F5C80 | parked: matches; needs `__12Unk_80129DA0` | |
+| `func_80133D84` | constructor | F5C80 | matching (asm label; the vtable through `.set _vt...`) | |
 | `func_80133DC0` | the compiler's implicit destructor | vtable | asm (emitted with the vtable) | `_._12Unk_80129DA0` |
 
 ## Reported to the coordinator

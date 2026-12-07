@@ -7,7 +7,7 @@
 
 // Parses the element's block: duration (0x61), direction (0x62), material name (0x65), colour
 // (0x66) and the common tokens; then looks the material up.
-void Unk_80129D60::func_80133680(GolFileParser* parser, Unk_8012D950* player, Unk_801346BC* pool, GolRenderDevice* dev) {
+void Unk_80129D60::func_80133680(GolFileParser* parser, Unk_801299F0* player, Unk_801346BC* pool, GolRenderDevice* dev) {
     char name[8];
     u32 token;
 
@@ -103,13 +103,12 @@ void Unk_80129D60::func_80133958() {
 
 INCLUDE_RODATA("src/seg3/tu_FB9B0", D_80129D60);
 
-#ifdef NON_MATCHING
-Unk_80129D60::Unk_80129D60() {  // differs: matches; needs its atlas name (__12Unk_80129D60)
+// The constructor stores the vtable by its compiler name.
+asm(".set _vt.12Unk_80129D60, D_80129D60");
+
+Unk_80129D60::Unk_80129D60() {
     func_80133958();
 }
-#else
-INCLUDE_ASM("src/seg3/tu_FB9B0", func_80133980);
-#endif
 
 // The compiler's implicit destructor (_._12Unk_80129D60), emitted with the vtable.
 INCLUDE_ASM("src/seg3/tu_FB9B0", func_801339BC);

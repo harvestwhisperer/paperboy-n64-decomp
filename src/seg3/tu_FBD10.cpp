@@ -85,7 +85,7 @@ void Unk_80129DA0::func_80133BD0() {
 
 // Parses the element's block: the constants (0x2C), start values (0x2D), rates (0x2E) and the
 // common tokens.
-void Unk_80129DA0::func_80133C20(GolFileParser* parser, Unk_8012D950* player) {
+void Unk_80129DA0::func_80133C20(GolFileParser* parser, Unk_801299F0* player) {
     u32 token;
 
     parser->expectToken(5);
@@ -132,13 +132,12 @@ void Unk_80129DA0::func_80133D48() {
 
 INCLUDE_RODATA("src/seg3/tu_FBD10", D_80129DA0);
 
-#ifdef NON_MATCHING
-Unk_80129DA0::Unk_80129DA0() {  // differs: matches; needs its atlas name (__12Unk_80129DA0)
+// The constructor stores the vtable by its compiler name.
+asm(".set _vt.12Unk_80129DA0, D_80129DA0");
+
+Unk_80129DA0::Unk_80129DA0() {
     func_80133D48();
 }
-#else
-INCLUDE_ASM("src/seg3/tu_FBD10", func_80133D84);
-#endif
 
 // The compiler's implicit destructor (_._12Unk_80129DA0), emitted with the vtable.
 INCLUDE_ASM("src/seg3/tu_FBD10", func_80133DC0);

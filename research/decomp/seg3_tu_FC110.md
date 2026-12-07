@@ -19,7 +19,7 @@
 | `func_80134114` | clears every field (the constructor's) | constructor | matching | |
 | `func_8013413C` | stop (calls `func_801340B8`) | destructor, FC500 | matching | |
 | `func_80134158` | destructor | FC500 (`delete[]`) | parked: matches; needs `_._12Unk_8013419C` | |
-| `func_8013419C` | constructor | FC500 (`new[]`) | parked: matches; needs `__12Unk_8013419C` | |
+| `func_8013419C` | constructor | FC500 (`new[]`) | matching (asm label) | |
 
 ## Open questions
 - `GolRenderDevice::vfunc34` (the textured triangle) takes a sixth argument the main

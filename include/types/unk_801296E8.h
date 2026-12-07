@@ -1,15 +1,15 @@
 #ifndef UNK_801296E8_H
 #define UNK_801296E8_H
 
-// The vtable stays asm (INCLUDE_RODATA in tu_F5430) while the constructor and destructor wait
-// for their names: this keeps the compiler from emitting it.
+// The vtable stays asm (INCLUDE_RODATA in tu_F5430) while the destructor waits for its name:
+// this keeps the compiler from emitting it.
 #pragma interface
 
 #include "common.h"
 #include "types/vector.h"
 
-class GolFileParser;
-class Unk_8012D950;
+struct GolFileParser;
+class Unk_801299F0;
 struct GolWorldEntity;
 struct GolModelEntity;
 
@@ -25,7 +25,7 @@ class Unk_801296E8 {
     /* 0x0C */ s32 started;
     /* 0x10 */ // vtable
 
-    Unk_801296E8();                                                     // func_8012D5E8
+    Unk_801296E8() asm("func_8012D5E8");
     virtual ~Unk_801296E8();                                            // func_8012D5B8
     virtual void vfunc2() asm("func_8012D59C");                         // start
     virtual void vfunc3(Vec3f* pos, Vec3f* a, Vec3f* b) asm("func_8012D564");  // place
@@ -34,7 +34,7 @@ class Unk_801296E8 {
     virtual void vfunc6(GolModelEntity* jointed) asm("func_8012D4BC");
     virtual void vfunc7() asm("func_8012D4B4");                         // stop
 
-    void func_8012D100(GolFileParser* parser, Unk_8012D950* player, u32 token) asm("func_8012D100");
+    void func_8012D100(GolFileParser* parser, Unk_801299F0* player, u32 token) asm("func_8012D100");
     void func_8012D2A4(s32 joint, Vec3f* outX, Vec3f* outZ) asm("func_8012D2A4");
     void func_8012D3C8(s32 joint, Vec3f* out) asm("func_8012D3C8");
     void func_8012D5A4() asm("func_8012D5A4");

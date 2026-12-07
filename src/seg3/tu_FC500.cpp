@@ -5,8 +5,8 @@
 #include "src/main/tu_8260.h"
 #include "src/seg3/tu_FC500.h"
 
-// Unk_8013419C's constructor and destructor are still under their placeholders (tu_FC110).
-asm(".set __12Unk_8013419C, func_8013419C\n.set _._12Unk_8013419C, func_80134158");
+// Unk_8013419C's destructor is still under its placeholder (tu_FC110).
+asm(".set _._12Unk_8013419C, func_80134158");
 
 static inline Unk_8013419C* fadeAt(Unk_801346BC* pool, u32 i) {
     return (Unk_8013419C*)(i * sizeof(Unk_8013419C) + (u32)pool->fades);
@@ -24,7 +24,7 @@ static inline void clear(Unk_801346BC* pool) {
 }
 
 // Makes room for `count` fades (on the module's heap), dropping the old ones.
-void Unk_801346BC::func_801341D0(u32 count) {
+void Unk_801346BC::func_801341D0(s32 count) {
     if (fades != NULL) {
         clear(this);
     }
@@ -68,7 +68,7 @@ void Unk_801346BC::func_801343A8(GolRenderDevice* dev) {
     }
 }
 
-void Unk_801346BC::func_80134428(u32 dt) {
+void Unk_801346BC::func_80134428(s32 dt) {
     for (u32 i = 0; i < count; i++) {
         Unk_8013419C* fade = fadeAt(this, i);
         if (fade->flags & 1) {
@@ -122,11 +122,7 @@ Unk_801346BC::~Unk_801346BC() {  // differs: matches; needs its atlas name (_._1
 INCLUDE_ASM("src/seg3/tu_FC500", func_80134678);
 #endif
 
-#ifdef NON_MATCHING
-Unk_801346BC::Unk_801346BC() {  // differs: matches; needs its atlas name (__12Unk_801346BC)
+Unk_801346BC::Unk_801346BC() {
     fades = NULL;
     count = 0;
 }
-#else
-INCLUDE_ASM("src/seg3/tu_FC500", func_801346BC);
-#endif

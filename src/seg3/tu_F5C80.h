@@ -3,18 +3,9 @@
 
 #include "common.h"
 
-class Unk_8012D950;
-struct GolWorldEntity;
-struct GolModelEntity;
-
 extern "C" {
+extern s32 D_801481A0;
 void func_8013084C(s32 heap);
-void func_801308E8(Unk_8012D950*, s32);
-void func_801309D4(Unk_8012D950*, s32);
-void func_80130A4C(Unk_8012D950*, s32);
-GolWorldEntity* func_80130888(Unk_8012D950* player, const char* name);
-GolModelEntity* func_801308A8(Unk_8012D950* player, const char* name);
-GolWorldEntity* func_801308C8(Unk_8012D950* player, const char* name);
 }
 
 #endif

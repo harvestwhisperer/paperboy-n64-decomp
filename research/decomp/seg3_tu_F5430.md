@@ -34,7 +34,7 @@ them to store the object first (`if (unk == NULL) unk = arg;`). vfunc7 stops the
 | `func_8012D59C` | vfunc2: start (empty) | vtable | matching | |
 | `func_8012D5A4` | clears the attachments and `started` | constructor, subclasses' resets | matching | |
 | `func_8012D5B8` | destructor | subclasses' destructors | parked: matches; needs `_._12Unk_801296E8` | |
-| `func_8012D5E8` | constructor | subclasses' constructors | parked: matches; needs `__12Unk_801296E8` | |
+| `func_8012D5E8` | constructor | subclasses' constructors | matching (asm label; the vtable through `.set _vt...`) | |
 | `func_8012D61C` | `started = FALSE` | — | matching | |
 | `func_8012D624` | `started = TRUE` | — | matching | |
 | `func_8012D630` | attach event: by kind, vfunc6 (2), vfunc5 (1, 3) or vfunc4 | F5C80 | matching | |
@@ -44,7 +44,7 @@ them to store the object first (`if (unk == NULL) unk = arg;`). vfunc7 stops the
 | `func_8012D848` | event naming an attach event: vfunc6 with its object, else vfunc2 | F5C80 | matching | |
 | `func_8012D8D8` | event: vfunc2 (same body) | F5C80 | matching | |
 | `func_8012D928` | sets `active` and the element | F5C80 | matching | |
-| `func_8012D934` | binding constructor | F5C80 (`new[]`) | parked: matches; needs `__12Unk_8012D934` | |
+| `func_8012D934` | binding constructor | F5C80 (`new[]`) | matching (asm label) | |
 
 Each event method stops the element (vfunc7) instead while the binding is inactive.
 
