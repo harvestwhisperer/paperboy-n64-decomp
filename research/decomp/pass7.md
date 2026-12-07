@@ -38,16 +38,20 @@ else its main user): `research/naming/pass7_owners.tsv`.
 
 ## Brief (each worker gets this, with its row)
 
-You are worker `<W>` of pass 7, the naming pass of the Paperboy (N64) decomp, in your own git
-worktree. You own the TUs of your row in `research/naming/pass7_tus.tsv` and the classes of your
-row in `research/naming/pass7_owners.tsv`. Your deliverable is one file,
+You are worker `<W>` of pass 7, the naming pass of the Paperboy (N64) decomp, working read-only
+in the main checkout beside eight other workers. You own the TUs of
+your row in `research/naming/pass7_tus.tsv` and the classes of your row in
+`research/naming/pass7_owners.tsv`. Your deliverable is one file,
 `research/naming/pass7_<W>.tsv`: proposed names for the placeholders you own, each with its
 evidence. You edit nothing else; the coordinator applies the names.
 
 Setup and reading:
-1. In your worktree root: `sh tools/setup/worktree.sh && make split VERSION=us` (gives you
-   `asm/us/` for functions that are still asm). Never commit the links; commit only your TSV.
-   Scratch files go under `build/scratch/`.
+1. Read only. Run no builds and no compilers: no `make`, no splat, no `tools/m2c.py`,
+   `compare_func.py` or `m2c_ctx.py`, no `wibo`; nine workers share one machine. The asm of
+   every function is already in `asm/us/` (`nonmatchings/<tu>/<func>.s`, and `asm/us/*.s`).
+   Use grep, reading files, `tools/atlas/atlas.py show`, and small Python scripts that only read.
+   Do not spawn subagents. Do not run git commands that change anything; the coordinator commits.
+   Scratch files go under `build/scratch/<W>/`.
 2. Read `CLAUDE.md`, `atlas/README.md` (placeholders, descriptive names), and this file.
 3. Evidence, strongest first:
    - strings the code uses: `research/strings/README.md`, the `.rodata` the function loads, the
@@ -105,8 +109,8 @@ Output: `research/naming/pass7_<W>.tsv`, tab-separated, header
 - Constructors, destructors and vtables follow their class: no rows for them.
 
 Rules:
-- No edits to code, headers, the atlas or notes; no renames. Commit only your TSV (one commit at
-  the end is enough; end the message with the session's trailer lines).
+- No edits to code, headers, the atlas or notes; no renames; no commits. Write your TSV as you
+  go (a TU at a time), so a stopped run leaves its work behind.
 - Report at the end: the counts per kind (named / kept), the placeholders you kept and why, the
   `cross:` rows, any clash or doubt you noticed (two classes that look like one, a misnamed
   existing class), and names of fields that would make your method names read better (as

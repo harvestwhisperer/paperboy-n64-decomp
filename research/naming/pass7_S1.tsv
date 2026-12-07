@@ -1,0 +1,567 @@
+kind	old	new	status	why
+class	Unk_800C2730	BbbRecord	named	one six-float record of a `.BBB` file (string "BBB"), loaded beside a skeleton
+func	func_800C2730	Bbb_Read	named	reads `<name>.BBB` (string "BBB")
+tu	src/seg2/tu_8AB10	src/seg2/bbb_reader	named	holds only the `.BBB` reader (string "BBB")
+func	func_800C28A0	Dmb_Read	named	reads `<name>.DMB` (string ".DMB") into the demo recording
+tu	src/seg2/tu_8AC80	src/seg2/dmb_reader	named	holds only the `.DMB` (demo) reader (string ".DMB")
+func	func_800C2BB0	Edb_Read	named	reads "Master.EDB" into the effect record database `D_80129580`
+tu	src/seg2/tu_8AF90	src/seg2/edb_reader	named	holds only the `Master.EDB` reader (string "Master.EDB")
+class	Unk_800CB588	DemoRecording	tentative	frames of input read from `demos\<name>.DMB`, played back by the player's controls while GameSubContext 0x168 is set
+class	Unk_800CB710	DemoFrame	tentative	one frame of a demo: button events, two stick values, a hold count
+class	Unk_800CB768	DemoEvent	tentative	(event code, time) pair the player's controls replay as a button event
+data	D_801272E0	gDemoRecording	tentative	the DemoRecording instance (set by its constructor)
+method	func_800CB0A0	release	tentative	gives back every frame's events, deletes both arrays, clears
+method	func_800CB1AC	addEvent	tentative	appends an event to the current frame (the controls record into it)
+method	func_800CB258	setStick	tentative	sets the current frame's two stick values
+method	func_800CB2A0	recordFrame	tentative	empty; the game loop calls it each frame while recording (GameSubContext 0x164)
+method	func_800CB2A8	setHeader	tentative	stores the two ints of the `.DMB` header token 0x27
+method	func_800CB2B4	advance	tentative	holds a frame for its count, then moves to the next; sets finished near the end
+method	func_800CB344	getFrame	tentative	current frame or NULL past the end
+method	func_800CB374	finish	tentative	sets finished (the controls call it on a real button press during playback)
+method	func_800CB380	isFinished	tentative	returns the finished flag the game loop polls to end the demo
+method	func_800CB38C	framesDiffer	tentative	whether two frames differ (events or stick values)
+method	func_800CB400	rewind	tentative	rewinds every frame's cursor and the frame index
+method	func_800CB434	freeEvents	tentative	pool release (empty)
+method	func_800CB43C	allocEvents	tentative	carves n events from the pool
+method	func_800CB45C	allocate	tentative	allocates count frames and a pool of poolSize events
+method	func_800CB554	clearFinished	tentative	finished = 0
+method	func_800CB5CC	addEvent	tentative	frame: appends an event from the pool
+method	func_800CB664	nextEvent	tentative	frame: next event or NULL
+method	func_800CB698	rewind	tentative	frame: cursor = 0
+method	func_800CB6A0	release	tentative	frame: gives its events back to the pool, clears
+tu	src/seg2/tu_93480	src/seg2/demo_recording	tentative	holds the DemoRecording class and its frame/event elements
+func	func_800C36B0	Ldb_ReadProps	tentative	reads an object record's properties block (func_800F0EBC by type, then its fields)
+func	func_800C3DB4	Ldb_ReadPropsName	tentative	reads a string into the properties block's name (+0x37)
+func	func_800C3E30	Ldb_ReadPropsColor	tentative	reads four ints into the properties block's colour (func_800E7998)
+func	func_800C3EC4	Ldb_ReadPropsHidden	tentative	reads an int into the properties block's hidden flag (func_800E7990)
+func	func_800C3F28	Ldb_ReadPaths	tentative	reads an object record's paths (tu_D9920 Unk_80113180: points, type, tension)
+func	func_800C4258	Ldb_ReadSpheres	tentative	reads an object record's spheres (tu_DB7E0 Unk_80113994)
+func	func_800C43F4	Ldb_ReadDataBlocks	tentative	reads an object record's named data blocks (tu_B8300 Unk_800F097C)
+func	func_800C45C0	Ldb_ReadObject	tentative	reads one object record into the object list D_801286D0 (place, flags, items, props, paths, spheres, blocks)
+func	func_800C4C14	Ldb_ReadCommand	tentative	reads one UI command (name, kind, key) into the registry D_80127970
+func	func_800C4D2C	Ldb_Read	named	reads a `.LDB`/`.LDF` (callers build "UI.LDB", "MT.LDB", "levels\%s.LDB") into a LevelDb, then makes its objects
+func	func_800C5200	Ldb_ReadColors	tentative	reads [n] RGB triples into the UI command registry's colour table (+0x8C5); no callers
+func	func_800C52E8	Ldb_ReadPlacement	tentative	reads three vectors into a record's 0x1C/0x34/0x28 (position, direction, up); no callers
+func	func_800C53DC	Ldb_ReadItems	tentative	reads an object record's item list (func_800F1694 count, func_800F12F0 array); no callers
+func	func_800C54F4	Ldb_SkipRecords	tentative	reads [n] records and discards them; no callers
+tu	src/seg2/tu_8BA90	src/seg2/ldb_reader	tentative	holds the `.LDB` level/screen database reader and its section readers
+class	Unk_800B4028	ObbParser	tentative	keyword parser whose getExtension is ".OBB", over the `.OBB` script keyword table ("Variables", "Regions", ..., VAR_*)
+func	func_800C5610	Obb_Load	named	loads `<name>.OBB` (strings "OBB", "VAR_") into a script holder
+func	func_800C6058	Obb_CompileScript	tentative	compiles a `{ 0x35 size ... }` script block into a holder's byte code
+func	func_800C63B4	Obb_FindKeywordName	tentative	name of the keyword with a value and a prefix ("VAR_") in the keyword table
+data	D_801258F0	gObbKeywordsReady	tentative	ready flag of the `.OBB` keyword table (ObbParser readyFlag)
+data	D_801258F4	gObbKeywords	tentative	the 0x21C `.OBB` script keywords (token, name: "Variables", "Regions", VAR_*)
+data	D_80127244	gObbKeywordIndex	tentative	first-letter index of the `.OBB` keyword table (ObbParser alphaIndex)
+tu	src/seg2/tu_8D9F0	src/seg2/obb_loader	named	holds the `.OBB` loader, its script compiler and keyword parser (string ".OBB")
+func	func_800C6470	Ocb_Read	named	reads a `.OCB` object-definition file ("CHARDEFS.OCB", "UIDEFS.OCB") into the description database D_80128710
+tu	src/seg2/tu_8E850	src/seg2/ocb_reader	named	holds only the `.OCB` reader (object definitions)
+func	func_800C6CA0	Odb_Read	named	reads `<obj name>.ODB` (string "ODB")
+tu	src/seg2/tu_8F080	src/seg2/odb_reader	named	holds the `.ODB` reader (string "ODB") and an unused identity function
+func	func_800C6F80	Pgb_Read	named	reads the ground table D_80129050 from "LEVELS\GROUND.PGB" (its caller's path)
+func	func_800C7180	Scb_Read	named	reads `levels\<name>.scb` (caller's ".scb") into the route's houses D_80128720
+tu	src/seg2/tu_8F360	src/seg2/pgb_scb_reader	named	holds the `.PGB` (ground table) and `.scb` (route houses) readers
+func	func_800C73F0	Udb_Read	named	reads a level list (LEVELS\EASY.UDB, MEDIUM.UDB, HARD.UDB) into the level table D_80127330
+tu	src/seg2/tu_8F7D0	src/seg2/udb_reader	named	holds only the `.UDB` level-list reader
+class	Unk_800C87D8	TrackObj	tentative	the track-object manager pushes the heap tag "TrackObj" while making these; resources of one world object
+method	func_800C79C0	load	tentative	loads the resources a description asks for and makes the entity (already the C identifier)
+method	func_800C7DD0	unload	tentative	releases them (already the C identifier)
+method	func_800C8040	update	tentative	advances the animated model (already the C identifier)
+method	func_800C8144	getRadius	tentative	cached bounding radius (already the C identifier)
+method	func_800C8270	getExtents	tentative	half extents (already the C identifier)
+method	func_800C8390	getPos	tentative	entity's world position (already the C identifier)
+method	func_800C8420	getSkeletonPos	tentative	skeleton root position (already the C identifier)
+method	func_800C84C8	getRotation	tentative	rotation of the skeleton root or entity (already the C identifier)
+method	func_800C858C	setAnimFrom	tentative	animEntity->func_8001FD7C(anim, startFrame): set the animation from a frame
+method	func_800C85AC	setAnim	tentative	animEntity->func_8001FEB8(anim): set the animation from frame 0
+method	func_800C85CC	playAnim	tentative	blends to an animation over 30 frames, or restarts it once ended
+method	func_800C867C	getKind	tentative	flags & TRACKOBJ_KIND
+method	func_800C868C	setBounded	tentative	sets bounded (and world), TRACKOBJ_BOUNDED
+method	func_800C86A8	setBoundingVolume	tentative	sets boundingVolume (BVB)
+method	func_800C86B0	setTrail	tentative	unk3C = the trail the manager's func_800CA1E0 makes (tu_E0240), flag 0x1000000
+method	func_800C86C8	setParticles	tentative	unk3C = the particle system func_800CA230 makes (tu_EAD50 Unk_8012480C), flag 0x800000
+method	func_800C86E0	setBillboard	tentative	sets billboard, flag 0x80000
+method	func_800C86F8	setBdb	tentative	sets the BDB resource (Unk_800BCC90) at 0x30
+method	func_800C8700	setCulledEntity	tentative	sets the frustum-culled model entity Unk_800316E4 (and world), TRACKOBJ_UNK24
+method	func_800C871C	setAnims	tentative	sets anims (ADB)
+method	func_800C8724	setSkeleton	tentative	sets skeleton (SDB), TRACKOBJ_SKELETON unless animated
+method	func_800C8748	setAnimEntity	tentative	sets animEntity (and world), TRACKOBJ_ANIMATED
+method	func_800C8778	setEntity	tentative	sets the model entity (and world), TRACKOBJ_MODEL
+method	func_800C8794	setMaterialTable	tentative	sets materialTable
+method	func_800C879C	setModel	tentative	sets model (GDB)
+method	func_800C87A4	setMaterials	tentative	sets materials (MDB)
+method	func_800C87AC	setTextures	tentative	sets textures (TDB)
+tu	src/seg2/tu_8FDA0	src/seg2/track_obj	tentative	holds the TrackObj class
+class	Unk_800B46D8	TrackObjManager	tentative	loads track-object resources (.TDB/.MDB/.GDB/.SDB/.ADB/.BDB/.BVB) once each and makes TrackObjs (heap tag "TrackObj")
+data	D_801272D0	gTrackObjManager	tentative	the TrackObjManager instance (set by its constructor)
+method	func_800C8830	loadHouseSets	tentative	loads the house sets "ssnons", "sssubs", "ssdelv" and "generic" with their material tables
+method	func_800C8AEC	enterTrackDir	tentative	makes GAMEDATA\TRACKS\<track> the current directory (".WDF"), then GAMEDATA
+method	func_800C8BFC	releaseHouseSets	tentative	releases the house sets
+method	func_800C8D94	acquireTextures	tentative	texture table `name`.TDB/.TDF, loaded by its first user
+method	func_800C8EE8	releaseTextures	tentative	TDB release
+method	func_800C8FF8	acquireMaterials	tentative	material set `name`.MDB/.MDF
+method	func_800C9130	acquireSkeleton	tentative	skeleton `name`.SDB/.SDF (and its .BBB data)
+method	func_800C9358	releaseSkeleton	tentative	SDB (and BBB) release
+method	func_800C9564	acquireAnims	tentative	animation set `name`.ADB/.ADF (0.8 scale unless full size)
+method	func_800C9788	releaseAnims	tentative	ADB release
+method	func_800C98A4	acquireBdb	tentative	`name`.BDB/.BDF
+method	func_800C99D8	acquireModel	tentative	model `name`.GDB/.GDF (shared or own)
+method	func_800C9B64	releaseModel	tentative	GDB release
+method	func_800C9C7C	drawWorld	tentative	per-frame draw of the world (background "BG", camera, fog)
+method	func_800C9F54	acquireBoundingVolume	tentative	bounding volume `name`.BVB/.BVF
+method	func_800CA08C	makeBillboard	tentative	makes the GolBillboard of a Master.EDB record by name
+method	func_800CA1B4	deleteTrail	tentative	deletes a trail (tu_E0240)
+method	func_800CA1E0	makeTrail	tentative	makes a trail (tu_E0240 Unk_80119048)
+method	func_800CA204	deleteParticles	tentative	deletes a particle system (tu_EAD50)
+method	func_800CA230	makeParticles	tentative	makes a particle system (tu_EAD50 Unk_8012480C)
+method	func_800CA254	deleteBillboard	tentative	deletes the current object's billboard
+method	func_800CA278	deleteBounded	tentative	deletes a bounded entity
+method	func_800CA294	makeBounded	tentative	a GolBoundedEntity on the current object's bounding volume
+method	func_800CA2DC	releaseBoundingVolume	tentative	BVB release
+method	func_800CA458	deleteEntity	tentative	deletes a model entity
+method	func_800CA494	makeEntity	tentative	a GolModelEntity of the current object's model (0.8 scale unless full size)
+method	func_800CA560	deleteCulledEntity	tentative	deletes an Unk_800316E4 culled model entity
+method	func_800CA59C	makeCulledEntity	tentative	makes an Unk_800316E4 culled model entity
+method	func_800CA604	deleteAnimEntity	tentative	deletes an animated model entity
+method	func_800CA640	makeAnimEntity	tentative	makes an animated model entity (Unk_80001820)
+method	func_800CA69C	deleteMaterialTable	tentative	deletes a GolModelMaterialTable
+method	func_800CA6D4	makeMaterialTable	tentative	makes a GolModelMaterialTable
+method	func_800CA72C	releaseBdb	tentative	BDB release
+method	func_800CA83C	releaseMaterials	tentative	MDB release
+method	func_800CA94C	findResource	tentative	index of a file name in the name table (adds it when new)
+method	func_800CA9D4	deleteTrackObj	tentative	unloads and deletes a track object
+method	func_800CAA20	makeTrackObj	tentative	makes and loads a track object for a description
+method	func_800CAAAC	setClearColor	tentative	device->vfunc8(&color): the clear colour (constructor passes the sky colour)
+method	func_800CAB50	getHouseTable	tentative	houseTables[i]
+method	func_800CAB64	getDevice	tentative	returns device
+method	func_800CAB7C	getInstance	tentative	static: returns D_801272D0
+tu	src/seg2/tu_90C10	src/seg2/track_obj_manager	tentative	holds the TrackObjManager class
+class	Unk_800B4700	DispatchEntity	tentative	MessageEntity with the message dispatcher slot at 0x34 (-1 when unregistered); base of the game's world objects
+tu	src/seg2/tu_92F70	src/seg2/dispatch_entity	tentative	holds the DispatchEntity class
+class	Unk_800B4A50	MessageEntity	tentative	GolWorldEntity that adds slot 20, which receives a dispatcher message by value
+vslot	Unk_800B4A50::vfunc20	onMessage	tentative	receives a message the dispatcher sends (func_800CB950); empty in the base
+tu	src/seg2/tu_98440	src/seg2/message_entity	tentative	holds the MessageEntity class
+class	Unk_800CBF94	MessageDispatcher	tentative	objects register in slots with a type; listeners subscribe per object or per type; func_800CB950 sends a message to sender, receiver and their listeners
+class	Unk_800CBF94_Node	MessageListener	tentative	a subscriber: object, message key, next
+class	Unk_800CBF94_Slot	MessageSender	tentative	a registered object: object, type, its listeners
+data	D_80127300	gMessageDispatcherNextSlot	tentative	next free dispatcher slot (func_800CBD7C)
+data	D_80127304	gMessageDispatcher	tentative	the MessageDispatcher instance (set by its constructor)
+method	func_800CB950	send	tentative	sends a message to its two objects and their listeners (flags bits 0/1)
+method	func_800CBC8C	subscribeType	tentative	subscribes obj to a key of every object of a type
+method	func_800CBD00	subscribeSlot	tentative	subscribes obj to a key of the object in a slot
+method	func_800CBD7C	registerObject	tentative	registers obj with a type in the next slot (obj->unk34 = slot)
+method	func_800CBDB8	release	tentative	frees every listener and both arrays
+method	func_800CBEB0	allocate	tentative	allocates typeCount type lists and slotCount slots
+tu	src/seg2/tu_93D30	src/seg2/message_dispatcher	tentative	holds the MessageDispatcher class
+class	Unk_800CB950	DispatchMessage	tentative	cross: S3 (tu_C2F00) owns it; the 12-byte message the dispatcher sends (two objects, a key)
+class	Unk_800B47B0	LevelDb	tentative	base of what a `.LDB` (levels\%s.LDB, UI\*.LDB) loads into: six strings, start view (eye/target/up at 0x1C..0x3C), makes each object record through slot 1
+vslot	Unk_800B47B0::vfunc1	createObject	tentative	makes the object of an object record (func_800C4D2C calls it per record; overrides go to the round object manager or the UI hub)
+vslot	Unk_800B47B0::vfunc2	getWorld	tentative	returns unk48, the manager the objects go into (D_801286E0 or the UI hub D_80128010)
+method	func_800CABF0	clearStrings	tentative	frees the strings at 0x4..0x14 and clears 0x0..0x18
+tu	src/seg2/tu_92FD0	src/seg2/level_db	tentative	holds the LevelDb base class
+class	Unk_800B4960	WorldLevelDb	tentative	LevelDb whose objects go to the round's object manager D_801286E0; the paper screen loads LEVELS\<name>.LDB into it
+data	D_801274C0	gWorldLevelDb	tentative	the WorldLevelDb instance (set by its constructor; seg3's title camera reads its start view)
+method	func_800CEB28	clear	tentative	clears the base's strings
+method	func_800CEB44	load	tentative	unk0 = object database, unk48 = D_801286E0, then Ldb_Read
+method	func_800CEBF4	getName	tentative	copies the 8-character name at 0x6C out
+method	func_800CEC18	setName	tentative	sets the name at 0x6C
+method	func_800CEC40	getInstance	tentative	static: returns D_801274C0
+tu	src/seg2/tu_96EA0	src/seg2/world_level_db	tentative	holds the WorldLevelDb class
+class	Unk_800B4A38	UiLevelDb	tentative	LevelDb the game states load from "UI" ("UI.LDB", "MT.LDB", "PAPER.LDB"); its objects go to the UI hub D_80128010
+data	D_80127530	gUiLevelDb	tentative	the UiLevelDb instance
+method	func_800CFCB0	loadHazard	tentative	reads `<TYPE>.LDB` of the level's hazard type (ALIEN, BRAIN, DYNAMITE, FLAG, FIRE, ZOMBIE, FROG, MBOX, ANIMAL)
+method	func_800CFE9C	clear	tentative	clears the base's strings and unk48
+method	func_800CFEC4	load	tentative	pushes the directory, Ldb_Read the path, then the hazard's .LDB, pops
+method	func_800D0000	getName	tentative	copies the name at 0x6C out
+method	func_800D0024	setName	tentative	sets the name at 0x6C
+method	func_800D004C	getInstance	tentative	static: returns D_80127530
+tu	src/seg2/tu_98090	src/seg2/ui_level_db	tentative	holds the UiLevelDb class
+class	Unk_800CAFA0	LevelRecord	tentative	GameSubContext keeps one per level (0x1C): five best scores with names ("NONE"), best grade (0x140), saved house subscriptions (slots)
+class	Unk_800CAFA0_Entry	LevelHighScore	tentative	(score, player name) of a LevelRecord's top five, sorted by func_800CD720
+method	func_800CAEE0	countSubscribers	tentative	slots.func_8004A620: houses with the subscriber flag (bit 30) in the saved table; tu_8EB0 compares with the level's start count
+method	func_800CAF14	getSubscriberCount	tentative	same count through func_8004A67C (identical to func_8004A620)
+method	func_800CAF48	countMarked	tentative	slots.func_8004A650: saved entries with bit 31
+method	func_800CB040	setFlag	tentative	sets or clears bit n of *unk4
+method	func_800CB080	testFlag	tentative	tests bit n of *unk4
+tu	src/seg2/tu_932C0	src/seg2/level_record	tentative	holds the LevelRecord class
+class	Unk_800CB930	DirectoryStack	tentative	a 0x100-byte path: push appends `\name`, pop cuts at the last `\`; every change goes to GolStream::setCurrentDir; used around every seg2 database load
+data	D_801272F0	gDirectoryStack	tentative	the DirectoryStack instance (set by its constructor)
+method	func_800CB780	pop	tentative	drops the last `\name`, sets the current directory
+method	func_800CB804	push	tentative	appends `\name`, sets the current directory
+method	func_800CB874	apply	tentative	sets the current directory to the path
+method	func_800CB8BC	clear	tentative	clears the path and the current directory
+method	func_800CB8D8	set	tentative	sets the path to a string
+tu	src/seg2/tu_93B60	src/seg2/directory_stack	tentative	holds the DirectoryStack class
+class	Unk_800CC5A0	ObjectNameTable	tentative	game objects (UI items among them) by name hash, sorted, bisection; built with ("NULL", 0) by every game state; seg3 and the UI find items by name in it
+data	D_80127310	gObjectNameTable	tentative	the ObjectNameTable instance (set by its constructor)
+data	D_80127314	gObjectNameTableAlt	tentative	second copy of the instance pointer, set and cleared with D_80127310; read by nothing
+method	func_800CBFB0	add	tentative	inserts (hash of name, value)
+method	func_800CC104	addHash	tentative	inserts (hash, value)
+method	func_800CC224	insertSorted	tentative	static: inserts a pair into a sorted array of n
+method	func_800CC29C	findPair	tentative	pair by name
+method	func_800CC358	findPairByHash	tentative	pair by hash (bisection)
+method	func_800CC3B8	find	tentative	value by name
+method	func_800CC420	findByHash	tentative	value by hash
+method	func_800CC440	grow	tentative	grows the array by 20
+method	func_800CC4AC	hash	tentative	a name's hash (its bytes, last first)
+tu	src/seg2/tu_94390	src/seg2/object_name_table	tentative	holds the ObjectNameTable class
+class	Unk_800CC6AC	IdList	tentative	ten words and a list of up to three ids; nothing in the ROM uses it
+data	D_80127320	gIdList	tentative	the IdList instance (set by its constructor; read by nothing)
+method	func_800CC600	indexOf	tentative	index of an id, -1 if absent
+method	func_800CC62C	add	tentative	appends an id
+method	func_800CC64C	reset	tentative	resets the words (three to -1) and the list
+tu	src/seg2/tu_949E0	src/seg2/id_list	tentative	holds the unused IdList class
+class	Unk_800B4860	LevelTable	tentative	the levels of a LEVELS\*.UDB, the current level's database (levels\%s.LDB) and the round's score; a LevelDb
+class	Unk_800CDEF0	LevelInfo	tentative	one level of the level table (0x5C bytes from the .UDB: names, kind, colours, start subscriber count)
+data	D_80127330	gLevelTable	tentative	the LevelTable instance
+data	D_80127334	gLevelPrerequisites	tentative	per level (28): the level that must be open and finished first, -1 none (func_800CCAAC)
+data	D_801273A4	gLevelFarClip	tentative	per level (28) far clip distance (255 on levels 11, 18, 27; func_800CD970 gives 45 under the magoo cheat) stored to GameSubContext 0xC0
+data	D_80127414	gLevelHazards	tentative	per level hazard type (1 ALIEN .. 10 ANIMAL; func_800CFCB0 loads its .LDB)
+func	func_800CD398	LevelTable_InitFarClips	tentative	static initializer (seg2 ctor list): fills D_801273A4
+func	func_800CDD94	LevelTable_GetInstance	tentative	returns D_80127330
+method	func_800CC6C0	load	tentative	loads the levels of a .UDB and the current level's .LDB/.LDF, resets the score
+method	func_800CC924	unload	tentative	keeps the level's slots (game mode 5), frees the level objects and the table
+method	func_800CCAAC	isLevelOpen	tentative	whether a level is open (first ones always; else its prerequisite or its kind)
+method	func_800CCC0C	addKindBonus	tentative	adds the bonus of the level's kind to the score
+method	func_800CCD18	isGoalMet	tentative	the level's goal is met (measure down to 0; level 0 a tutorial flag)
+method	func_800CCE40	calcGrade	tentative	the level's grade 0..3 from its three thresholds
+method	func_800CCF0C	enterHighScore	tentative	enters a score with the player's name into the level's five best; whether it beats the best
+method	func_800CD03C	storeResults	tentative	stores the round's results in the level's LevelRecord
+method	func_800CD188	beginRoundSummary	tentative	fills the settings' round summary (D_801274A0->unk90) for the current level
+method	func_800CD278	endRoundSummary	tentative	updates the settings' round summary after a round
+method	func_800CD424	isTargetReached	tentative	whether a level's count (saved slots, else its own) reaches its target
+method	func_800CD4AC	isScoredLevel	tentative	whether the current level of game mode 5 counts (not the first level)
+method	func_800CD56C	getHazard	tentative	D_80127414[level]: the level's hazard type
+method	func_800CD58C	storeGoalMet	tentative	settings unk20[level] = isGoalMet()
+method	func_800CD5D8	countAcceptedIds	tentative	how many of the ids in unk90 GameSubContext::func_80008D3C accepts
+method	func_800CD658	findId	tentative	index of an id in unk90, or -1
+method	func_800CD690	addId	tentative	appends an id to unk90
+method	func_800CD6B0	sumBestScores	tentative	sum of every level's best score
+method	func_800CD6E8	getTotalBestScore	tentative	same sum (the copy tu_9FDA0 and seg3 call)
+method	func_800CD74C	getBestScore	tentative	the current level's best score
+method	func_800CD780	getExtraScore	tentative	returns 0; added to the score by func_800CDCB4
+method	func_800CD788	findIndex	tentative	index of the level called name, or -1
+method	func_800CD808	find	tentative	the level called name, or NULL
+method	func_800CD8A8	updateGrade	tentative	unk64 = calcGrade()
+method	func_800CD8D0	calcRemaining	tentative	the level's measure unk58: what is left of the route count (kind 0) or unk84 (kind 1)
+method	func_800CD970	getFarClip	tentative	level's far clip (D_801273A4; 45 under the magoo cheat), else 1023
+method	func_800CD9C8	isUnlockedByCheat	tentative	whether a D_80128620 flag unlocks the level (all, 19 or 12 levels)
+method	func_800CDA14	isAllowedAtDifficulty	tentative	levels 12..18 are not played on easy
+method	func_800CDA70	addLevel	tentative	appends a new LevelInfo (grows by 32)
+method	func_800CDBC8	getCount	tentative	returns count
+method	func_800CDCB4	getTotalScore	tentative	score + getExtraScore()
+method	func_800CDD40	getScore	tentative	returns unk68, the score (sum of the eight counters)
+method	func_800CDD4C	getGrade	tentative	returns unk64, the grade stored by updateGrade
+method	func_800CDDA4	getLastGrade	tentative	returns unk64 again (second copy)
+method	func_800CDD64	getLevel	tentative	levels[i]
+method	func_800CDD88	getObjectManager	tentative	returns unk48 (D_801286E0)
+method	func_800CDDB0	pickRandomEntry	tentative	a random entry of the level's byte list unk40 (D_8006ADE0 table)
+method	func_800CDE10	setStartSubscribers	tentative	sets unk20, the count tu_8EB0 uses when a level has no saved subscribers
+method	func_800CDE18	getStartSubscribers	tentative	returns unk20
+tu	src/seg2/tu_94AA0	src/seg2/level_table	tentative	holds the LevelTable and LevelInfo classes
+class	Unk_800B48A8	LongNameTable	tentative	GolNameTable (tu_25690) again with 12-character names (8.3 file names in TrackObjManager) and prime capacities; ": Duplicate name encountered"
+vslot	Unk_800B48A8::vfunc2	init	tentative	allocates a prime capacity >= size and clears; GolNameTable's slot 2 is init__12GolNameTableUl
+vslot	Unk_800B48A8::vfunc3	clear	tentative	frees the entries
+data	D_800B48C8	sPrimeCapacities	tentative	the 16 primes init rounds the capacity up to
+method	func_800CDFA0	findByValue	tentative	GolNameTable::findByValue with 12-character names (copies the name out)
+method	func_800CE004	findByName	tentative	GolNameTable::findByName
+method	func_800CE10C	addName	tentative	GolNameTable::addName (asserts ": Duplicate name encountered")
+method	func_800CE3A4	hasEntries	tentative	GolNameTable::hasEntries
+method	func_800CE3B0	hash	tentative	GolNameTable::hash
+tu	src/seg2/tu_96380	src/seg2/long_name_table	tentative	holds the LongNameTable class
+class	Unk_800CE964	GameSettings	tentative	sound and music volumes, difficulty (its LEVELS\EASY/MEDIUM/HARD.UDB), player name "PLAYER", girl flag, camera zoom, throw angle
+class	Unk_800CE920	RoundSummary	tentative	the settings' 0x14-byte record of the current round (unk90), filled by LevelTable::beginRoundSummary and endRoundSummary
+data	D_801274A0	gGameSettings	tentative	the GameSettings instance (set by its constructor)
+data	D_801274A4	gLevelZoomOverrides	tentative	per level (0x1C) camera zoom step, -1 none (getCameraZoom/setCameraZoom)
+data	D_80127490	gSecondsPerSubscriber	tentative	`.UDB` token 0x30; the round clock adds this many seconds per subscriber (tu_97030)
+data	D_80127494	gPerfectTimeBonus	tentative	`.UDB` token 0x2F; seconds added (plus rank) with the "PERFECT" message (tu_BD9A0)
+data	D_80127498	gDeliveryTimeBonus	tentative	`.UDB` token 0x2E; seconds added with the "DELIVERY" message (tu_BD9A0)
+method	func_800CE410	applyCharacterAnims	tentative	game mode 1: animation 0xBD (boy) or 0xBF (girl) on the "BY" and "BYWV" UI models
+method	func_800CE538	blendCharacterAnims	tentative	the same with blend animations (0xC0/0xBD, 0xBE/0xBF) and model flags
+method	func_800CE758	setSfxVolume	tentative	sets sfxVolume and tells the sound player
+method	func_800CE780	setMusicVolume	tentative	sets musicVolume and tells the music player
+method	func_800CE7A8	getThrowAngle	tentative	unk1D, unless a cheat forces 90 (sides), 0 (fronts), 180 (backward) or a random angle
+method	func_800CE81C	setDifficulty	tentative	sets the difficulty, loads its .UDB
+method	func_800CE8AC	setGirl	tentative	sets unk18: tu_B13E0 passes `girl`; picks PBOY/PGRL and the BY animations
+method	func_800CE8E0	setName	tentative	copies the player's name in
+method	func_800CE944	clear	tentative	RoundSummary: clears it
+method	func_800CEA3C	setCameraZoom	tentative	sets the zoom step (level override in D_801274A4, else unk1C); the chase camera reports its 8-step zoom here
+method	func_800CEA74	getCameraZoom	tentative	the level's zoom step override, else unk1C
+tu	src/seg2/tu_967F0	src/seg2/game_settings	tentative	holds the GameSettings class
+class	Unk_800CFBA0	RoundClock	tentative	the round's time limit and time left, elapsed ms (slow time), frame rate and a queue of 0x100 timed events
+class	Unk_800CFC7C	TimedEvent	tentative	one queued event of the RoundClock: id, time, repeat, period, kind, next, target object
+data	D_801274D0	gRoundClock	tentative	the RoundClock instance
+data	D_801274D8	gFrameTimeIndex	tentative	index into the 15 frame times of the frame-rate meter (func_800CF190)
+data	D_801274DC	gLastFrameTime	tentative	last frame's time stamp of the frame-rate meter
+data	D_801274E0	gSpanTimerTotal	tentative	sum of the timed spans (osGetTime)
+data	D_801274E4	gSpanTimerCurrent	tentative	the running span (minus its start time)
+data	D_801274E8	gSpanTimerCount	tentative	number of timed spans
+data	D_801274EC	gFrameTimes	tentative	the last 15 frame times of the frame-rate meter
+func	func_800CF464	SpanTimer_Now	tentative	osGetTime()
+func	func_800CF484	SpanTimer_Invalidate	tentative	span count = -1
+func	func_800CF494	SpanTimer_GetMean	tentative	the mean of the timed spans
+func	func_800CF4C0	SpanTimer_End	tentative	ends a timed span, adds it to the total
+func	func_800CF510	SpanTimer_Start	tentative	starts a timed span
+func	func_800CF53C	SpanTimer_Reset	tentative	clears total, current and count
+method	func_800CEC50	reset	tentative	resets the clock for the current level
+method	func_800CED50	endRound	tentative	keeps the level's best grade, has the player react, stops the clock
+method	func_800CEEFC	update	tentative	per-frame update: time left, warnings, end of round, due events
+method	func_800CF190	updateFrameRate	tentative	frame rate over the last 15 frames, rate clamped 0.5..1.5
+method	func_800CF2D0	reschedule	tentative	requeues an event after a delay
+method	func_800CF558	addSecondsWhileRunning	tentative	adds seconds to the limit while the round runs
+method	func_800CF5B8	onRoundEnd	tentative	empty; endRound calls it first
+method	func_800CF5C8	warnLastSeconds	tentative	player vfunc44(0xA1) in each of the last 6 seconds
+method	func_800CF604	warnThirtySeconds	tentative	player vfunc44(0xD8) when 30 seconds are left
+method	func_800CF638	stop	tentative	running = 0, unk38 = 0
+method	func_800CF644	stopClock	tentative	stops the clock: the limit becomes the time taken
+method	func_800CF708	release	tentative	empty; the session's teardown (func_800BF568) calls it
+method	func_800CF710	unqueue	tentative	takes an event off the queue into the free list
+method	func_800CF778	fireDueEvents	tentative	sends due events to func_800FB8D0(arg, kind), repeats them
+method	func_800CF850	cancel	tentative	cancels an event
+method	func_800CF8A8	findEvent	tentative	event by id
+method	func_800CF8DC	queue	tentative	inserts an event sorted by time
+method	func_800CF9B0	allocEvent	tentative	takes an event from the free list
+method	func_800CF9CC	freeEvent	tentative	gives an event back to the free list
+method	func_800CF9E8	endSlowTime	tentative	ends slow time (tells D_801286E0)
+method	func_800CFA14	startSlowTime	tentative	time runs at a sixth for ms (tells D_801286E0)
+method	func_800CFA4C	addSeconds	tentative	adds seconds to the limit (delivery/perfect bonuses)
+method	func_800CFA6C	addSubscriberTime	tentative	adds D_80127490 seconds per route subscriber to the limit
+method	func_800CFAE4	setPaused	tentative	GameSubContext::unk5CC = on; pauses or resumes rumble
+method	func_800CFB3C	isPaused	tentative	GameSubContext::unk5CC (the player's action setters send nothing while it is set)
+method	func_800CFC24__12Unk_800CFC7CP12Unk_800CFC7C	copy	tentative	TimedEvent: copies another event (inline)
+tu	src/seg2/tu_97030	src/seg2/round_clock	tentative	holds the RoundClock class, its TimedEvent and the span timers
+class	Unk_800B4B20	CameraDriver	tentative	round object that moves a camera (set through slot 62): smoothed position/forward toward targets, view angle; the camera rig runs up to two (D_80127670); bases of the chase and free cameras
+vslot	Unk_800B4B20::vfunc60	updateCamera	tentative	per-frame step the camera rig runs with "selected" (FreeCamera flies, ChaseCamera follows the player)
+vslot	Unk_800B4B20::vfunc61	setTurnInput	tentative	stick turn inputs from the input handlers' vfunc4 (FreeCamera keeps the previous pair)
+vslot	Unk_800B4B20::vfunc62	setCamera	tentative	sets the GolCameraBase it drives
+vslot	Unk_800B4B20::vfunc63	strafePlus	tentative	input code 22: FreeCamera side rate +step, ChaseCamera 0x420 = +1
+vslot	Unk_800B4B20::vfunc64	strafePlusOff	tentative	input code 23: side rate 0
+vslot	Unk_800B4B20::vfunc65	strafeMinus	tentative	input code 24: side rate -step
+vslot	Unk_800B4B20::vfunc66	strafeMinusOff	tentative	input code 25: side rate 0
+vslot	Unk_800B4B20::vfunc67	liftPlus	tentative	input code 26: FreeCamera vertical rate +step, ChaseCamera 0x424 = -1
+vslot	Unk_800B4B20::vfunc68	liftPlusOff	tentative	input code 27: vertical rate 0
+vslot	Unk_800B4B20::vfunc69	liftMinus	tentative	input code 28: vertical rate -step
+vslot	Unk_800B4B20::vfunc70	liftMinusOff	tentative	input code 29: vertical rate 0
+vslot	Unk_800B4B20::vfunc71	advancePlus	tentative	input code 30: FreeCamera forward rate +step, ChaseCamera 0x428 = +1
+vslot	Unk_800B4B20::vfunc72	advancePlusOff	tentative	input code 31: forward rate 0
+vslot	Unk_800B4B20::vfunc73	advanceMinus	tentative	input code 32: forward rate -step
+vslot	Unk_800B4B20::vfunc74	advanceMinusOff	tentative	input code 33: forward rate 0
+vslot	Unk_800B4B20::vfunc75	glidePlus	tentative	input code 34: FreeCamera level-forward rate +step, ChaseCamera 0x42C = +1
+vslot	Unk_800B4B20::vfunc76	glidePlusOff	tentative	input code 35: level-forward rate 0
+vslot	Unk_800B4B20::vfunc77	glideMinus	tentative	input code 36: level-forward rate -step
+vslot	Unk_800B4B20::vfunc78	glideMinusOff	tentative	input code 37: level-forward rate 0
+func	func_800D0500	Math_Product3	tentative	returns a * b * c
+method	func_800D00E0	followTarget	tentative	blends position and forward toward the entity's position and the targets unk174/unk180 by exp(-dt k)
+method	func_800D0338	setBlendRate	tentative	sets unk1D8, the k of followTarget (the player's stun sets 100, the round end 5)
+method	func_800D0340	getFarPoint	tentative	a point ahead of the entity at the camera's far distance
+method	func_800D0430	setViewAngle	tentative	sets the view angle and the camera's 4:3 window
+method	func_800D04D0	project	tentative	camera->vfunc9: projects a point
+method	func_800D0514	setGoalDir	tentative	sets unk180, the forward target of followTarget (not the base GameObject name)
+method	func_800D0534	getGoalDir	tentative	returns unk180 (not the base GameObject name)
+method	func_800D0554	setGoalPos	tentative	sets unk174, the position target of followTarget (not the base GameObject name)
+method	func_800D0574	getGoalPos	tentative	returns unk174 (not the base GameObject name)
+method	func_800D0594	getViewMatrix	tentative	3x3 orientation (up x forward, -up, forward) (not the base GameObject name)
+method	func_800D0658	getUp	tentative	returns the up vector unk168
+method	func_800D0678	getForward	tentative	returns the forward vector unk15C
+method	func_800D0698	decreaseSpeed	tentative	lowers the rate step unk1BC by 1/256 (input code 20)
+method	func_800D06C4	increaseSpeed	tentative	raises the rate step unk1BC by 1/256 and rescales the target rates (input code 18)
+method	func_800D07CC	resetSteering	tentative	resets the rate and turn state
+method	func_800D0A24	getBlendRate	tentative	returns unk1D8
+method	func_800D0A30	setForward	tentative	sets unk15C
+method	func_800D0A50	setSmoothedPos	tentative	sets unk150 (not the base GameObject name)
+method	func_800D0B60	getCamera	tentative	returns camera
+tu	src/seg2/tu_984C0	src/seg2/camera_driver	tentative	holds the CameraDriver class
+class	Unk_800B4F90	ChaseCamera	tentative	CameraDriver that follows the player (unk1E0): zoom presets, spring, ground and object avoidance; tu_CA860's earthquake "drops the camera" through it, input code 38 cycles its zoom
+data	D_80127540	gChaseCameraZoomPresets	tentative	7 rows of 9 floats (speeds, angles, view angle) applyZoomPreset copies; row 6 at the round end
+data	D_8012763C	gChaseCameraSnap	tentative	set by requestSnap (and the constructor); the next step places the camera at once and clears it
+data	D_8012765C	gChaseCamera	tentative	the ChaseCamera instance (set by its constructor)
+func	func_800D3314	Math_TriangleAngle	tentative	law-of-cosines angle through main's acos table D_8006C5F0
+func	func_800D33CC	Ground_DropPoint	tentative	drops a point onto the ground (func_800EFC40), returns the hit
+func	func_800D37D8	ChaseCamera_GetInstance	tentative	returns D_8012765C
+method	func_800D0B70	applyZoomPreset	tentative	copies a row of D_80127540 into the camera (speeds, angles to radians, view angle)
+method	func_800D0F74	trackTarget	tentative	follows unk1E0 (the player's 0x494, 0x234)
+method	func_800D11D0	updateView	tentative	part of the step: zoom preset, view angle, the target's heading (815 lines)
+method	func_800D1DE8	calcHeading	tentative	heading and side vectors from the target
+method	func_800D1F6C	updateTargets	tentative	part of the step: sets the target position, direction and blend rate (setTargetPos/Dir)
+method	func_800D2DF4	pushOutOf	tentative	pushes the camera out of another object's radius
+method	func_800D3138	stepSpring	tentative	damped spring step (0x2C4..0x2D4)
+method	func_800D3198	updateSlope	tentative	unk2B0 from the ground slope, clamped
+method	func_800D3224	attachToPlayer	tentative	finds the player's object 3 (func_800FF28C) and registers with D_80129040
+method	func_800D33BC	requestSnap	tentative	D_8012763C = 1
+method	func_800D3490	calcFollowOffset	tentative	offset to the followed object
+method	func_800D34E4	follow	tentative	sets the object to follow (tu_86D20)
+method	func_800D35B8	setZoomStep	tentative	maps the 8-step zoom selector onto presets 0,1,2,3,4,3,2,1
+method	func_800D3638	cycleZoom	tentative	next zoom step (not on levels 18 and 27), saved through GameSettings::setCameraZoom
+method	func_800D379C	addSpringVelocity	tentative	springVel += value (the earthquake drops the camera with -600)
+method	func_800D37B0	getZoomPreset	tentative	returns the preset index (0x2B4)
+tu	src/seg2/tu_98F50	src/seg2/chase_camera	tentative	holds the ChaseCamera class
+data	D_800B4E0C	sChaseCameraUp	tentative	const Vec3f (0, 0, 1) the chase camera's step functions share
+class	Unk_800B5308	FreeCamera	tentative	CameraDriver that flies freely: target rates per axis set by the input slots, clamped to ±1023 per axis
+data	D_80127660	gFreeCamera	tentative	the FreeCamera instance (set by its constructor)
+func	func_800D407C	FreeCamera_GetInstance	tentative	returns D_80127660
+tu	src/seg2/tu_9BBD0	src/seg2/free_camera	tentative	holds the FreeCamera class
+class	Unk_800D4674	CameraRig	tentative	two N64Cameras (game view and a fixed one) registered with the render device, and up to two CameraDrivers, one selected
+data	D_80127670	gCameraRig	tentative	the CameraRig instance (set by its constructor)
+method	func_800D4090	setup	tentative	makes and registers the two cameras (view angle and clip distances from GameSubContext)
+method	func_800D4450	project	tentative	the selected driver's project
+method	func_800D447C	getOrientation	tentative	the selected driver's orientation
+method	func_800D44A8	getUp	tentative	the selected driver's up vector
+method	func_800D44D4	getForward	tentative	the selected driver's forward vector
+method	func_800D4500	setDriver	tentative	sets driver i; selects it if none is selected
+method	func_800D452C	selectDriver	tentative	selects driver i and resets it
+method	func_800D4564	releaseCameras	tentative	gives the cameras back to the factory
+method	func_800D45C8	update	tentative	runs each driver's updateCamera with "selected"
+tu	src/seg2/tu_9C470	src/seg2/camera_rig	tentative	holds the CameraRig class
+class	Unk_800B55D8	InputHandler	tentative	abstract input handler: a queue of input events a bound InputDevice pushes into, button maps per device, button codes for the two analog values
+class	Unk_800B55D8_Sub	AxisButtonPair	tentative	the (plus, minus) button codes of one analog axis (tables at 0x34 and 0x44)
+vslot	Unk_800B55D8::vfunc1	reset	tentative	clears the handler (tu_86D20 calls it after building), then clearState
+vslot	Unk_800B55D8::vfunc2	clearState	tentative	clears the handler's button state (PlayerInput clears both button sets)
+vslot	Unk_800B55D8::vfunc3	processEvents	tentative	drains the queued events; returns 0, 2 or 8 to end the input or -1 (Unk_800D5E54::func_800D5224 runs it)
+vslot	Unk_800B55D8::vfunc4	updateAnalog	tentative	per frame with dt: passes the two analog values on (camera turn, player stick)
+method	func_800D4690	setPadAxisButtons	tentative	copies two AxisButtonPairs into unk44 (buttons of the controllers that add ±1 to the axes)
+method	func_800D46D8	setPadAxisButton	tentative	sets unk44[i]
+method	func_800D46F8	setAuxAxisButtons	tentative	copies two AxisButtonPairs into unk34 (buttons of device 2, unk38)
+method	func_800D4740	setAuxAxisButton	tentative	sets unk34[i]
+method	func_800D4760	setMaps	tentative	copies the three device slots' button and axis maps
+method	func_800D47B0	setMap	tentative	sets device slot i's button and axis maps
+method	func_800D47C8	writeButtonMap	tentative	writes the event's slot of its device's button map
+method	func_800D4808	readButtonMap	tentative	reads the event's slot of its device's button map
+method	func_800D483C	getEventCode	tentative	the event's button, plus one when pressed (the subclasses switch on it)
+method	func_800D4868	getButtonMapSlot	tentative	address of the event's slot in its device's button map
+tu	src/seg2/tu_9CA70	src/seg2/input_handler	tentative	holds the InputHandler base class
+class	Unk_800B56C8	CameraInput	tentative	InputHandler that drives a CameraDriver (unk68): codes 10..17 turn rates, 18/20 speed, 22..37 slots 63..78, 38 the chase camera's zoom
+tu	src/seg2/tu_9CD20	src/seg2/camera_input	tentative	holds the CameraInput class
+class	Unk_800B57B8	MenuInput	tentative	InputHandler that turns events into navigation codes for the UI hub D_80128010 (func_800DD8D8)
+tu	src/seg2/tu_9E2B0	src/seg2/menu_input	tentative	holds the MenuInput class
+data	D_80127680	gCameraInputButtonMap	tentative	16 event codes per controller button: the button map CameraInput gets (D_801276E8); in tu_9C470's data piece, owner open
+class	Unk_800D5E54	InputRouter	tentative	binds the controller system's devices to up to four InputHandlers by mode, runs them each frame, turns the stick into events, drives the rumble paks
+data	D_80127700	gInputRouter	tentative	the InputRouter instance (the game session's unk4C)
+data	D_80127704	gLastStickX	tentative	stick x stickToEvents saw last
+data	D_80127708	gLastStickY	tentative	stick y stickToEvents saw last
+data	D_801276A0	gCameraInputAxisMap	tentative	axis map in D_801276E8 (codes 0xA, 0xC, 0xE, 0x10)
+data	D_801276A8	gCameraInputAuxAxes	tentative	AxisButtonPair[2] tu_86D20 gives both CameraInputs through setAuxAxisButtons
+data	D_801276C8	gCameraInputPadAxes	tentative	AxisButtonPair[2] (codes 0x30000008..B) tu_86D20 gives both CameraInputs through setPadAxisButtons
+data	D_801276E8	gCameraInputMaps	tentative	the three device slots' button and axis maps tu_86D20 gives both CameraInputs through setMaps
+func	func_800D58D4	Input_FindCode	tentative	index of a code in a 16-entry button map
+method	func_800D4CD0	init	tentative	controller system, handlers, rumble paks
+method	func_800D4DA0	stopRumble	tentative	stops a port's rumble (ControllerDevice slot 37)
+method	func_800D4E54	stickToEvents	tentative	turns the bound device's stick into press/release events in the handler's queue (threshold 32)
+method	func_800D5224	processEvents	tentative	runs every handler's processEvents, returns the first result 0, 2 or 8
+method	func_800D5358	calcAxes	tentative	a handler's two analog values (stick plus axis buttons, clamped to ±1)
+method	func_800D5668	update	tentative	per frame: analog values and updateAnalog of each handler, rumble countdown
+method	func_800D5760	bind	tentative	binds a device to a handler (its queue and maps), -1 unbinds
+method	func_800D5884	setDeadZone	tentative	sets the stick dead zone (x 11)
+method	func_800D5914	setMode	tentative	sets the mode and rebinds the devices
+method	func_800D5A20	setHandler	tentative	sets handler i
+method	func_800D5A30	unbindAll	tentative	unbinds every device, stops the rumble
+method	func_800D5A9C	replayPlayerInput	tentative	PlayerInput::func_800D7030 on handler 1: replays the button changes since the pause
+method	func_800D5ABC	checkRumblePaks	tentative	checks each port for a rumble pak
+method	func_800D5B20	resumeRumble	tentative	resumes a paused rumble
+method	func_800D5BD4	pauseRumble	tentative	pauses a port's rumble
+method	func_800D5C74	startRumble	tentative	starts a rumble on a port for a time at a strength
+method	func_800D5D3C	hasRumblePak	tentative	whether port 0 has a rumble pak
+method	func_800D5DB8	clearQueues	tentative	clears every handler's queue
+tu	src/seg2/tu_9D0B0	src/seg2/input_router	tentative	holds the InputRouter class
+data	D_80127710	gMenuInputButtonMap	tentative	button map MenuInput gets (in D_80127778); in tu_9D0B0's data piece
+class	Unk_800B5918	PlayerInput	tentative	InputHandler that drives the player (D_80128FD8): events 10..30 to the action setters ("Go", "Jump", "Zoom", ...), pause snapshot and replay, demo playback
+class	Unk_800B5918_Buttons	ButtonState	tentative	time, 18 down flags and 18 change times of the controller buttons
+class	Unk_800B5918_Action	ControlAction	tentative	an action of the controls screen: id and name ("Go", "Jump", "Zoom", "Brake", "Look", "Throw L", ...)
+class	Unk_800B5918_Button	ControllerButton	tentative	a controller button: name ("CCST", "CCA", "CCB", ...) and code
+data	D_800B57F0	sDoublePressWindows	tentative	300 and 175: the double-press windows in ticks (the code uses them as immediates)
+data	D_80127730	gMenuInputAxisMap	tentative	axis map MenuInput gets (in D_80127778)
+data	D_80127738	gMenuInputAuxAxes	tentative	AxisButtonPair[2] tu_86D20 gives MenuInput through setAuxAxisButtons
+data	D_80127758	gMenuInputPadAxes	tentative	AxisButtonPair[2] (codes 0x30000008..B) tu_86D20 gives MenuInput through setPadAxisButtons
+data	D_80127778	gMenuInputMaps	tentative	the three device slots' button and axis maps tu_86D20 gives MenuInput through setMaps
+data	D_80127790	gControlActions	tentative	the ControlActions "Go", "Jump", "Zoom", "Brake", "Look", "Throw L", "Throw R", "Pause", "Powerup"
+data	D_80127810	gControllerButtons	tentative	the ControllerButtons "CCST", "CCA", "CCB", "CCCN", "CCCE", "CCCW", "CCCS", "CCRS", "CCLS", "CCZ" with codes
+data	D_80127860	gLayoutSlotGlyphs	tentative	16 bytes per layout slot (6, 5, 4, 3, 0.., 2, 1) the text drawer tu_DBE20 reads through getSlotGlyph
+data	D_80127870	gButtonLayoutA	tentative	button layout 0 (16 controller codes) selectLayout picks by the game context's 0x130
+data	D_80127890	gButtonLayoutB	tentative	button layout 1
+data	D_801278B0	gButtonLayoutC	tentative	button layout 2
+data	D_801278D0	gButtonLayoutD	tentative	button layout 3
+data	D_801278F0	gPlayerInputStickMap	tentative	the stick directions' codes (in D_8012793C)
+data	D_801278F8	gPlayerInputAuxAxes	tentative	AxisButtonPair[2] tu_86D20 gives PlayerInput through setAuxAxisButtons
+data	D_80127918	gPlayerInputPadAxes	tentative	AxisButtonPair[2] (codes 0x30000008..B) tu_86D20 gives PlayerInput through setPadAxisButtons
+data	D_80127938	gButtonLayout	tentative	the current button layout (selectLayout); first word of PlayerInput's maps
+data	D_8012793C	gStickLayout	tentative	PlayerInput's stick map (D_801278F0), after gButtonLayout in its maps
+func	func_800D6B40	PlayerInput_IsHeld	tentative	whether the input mapped to a code is held (layout buttons, then stick past 0.25); the player reads its actions with it
+method	func_800D6150	handleEvent	tentative	maps one event to the player's actions (notes: HandleEvent)
+method	func_800D6CC0	findLayoutSlot	tentative	slot of a code in the current layout
+method	func_800D6D84	selectLayout	tentative	D_80127938 = layout by the game context's 0x130
+method	func_800D6E18	getButton	tentative	ControllerButton entry i
+method	func_800D6E30	getButtonCode	tentative	code of ControllerButton i
+method	func_800D6E4C	getActionName	tentative	name of the action with an id
+method	func_800D6E90	getSlotGlyph	tentative	D_80127860[i]
+method	func_800D7030	replayChanges	tentative	replays the button changes since the snapshot (after a pause)
+method	func_800D7110	snapshot	tentative	snapshots the button state at a time
+method	func_800D7140	getStamp	tentative	ButtonState: change time of a button (already the C identifier)
+method	func_800D7160	getDown	tentative	ButtonState: down flag (already the C identifier)
+method	func_800D7180	set	tentative	ButtonState: sets a button's flag and time (already the C identifier)
+method	func_800D71AC	clear	tentative	ButtonState: clears it (already the C identifier)
+tu	src/seg2/tu_9E530	src/seg2/player_input	tentative	holds the PlayerInput class and its button tables
+class	Unk_800B5968	UiBackgroundItem	tentative	UI item (Unk_800B7570 subclass, vtable D_800B5968, constructor func_800D7214 from the hub's factory): its slot 27 sets the clear colour from the item's colour (TrackObjManager::setClearColor); the states' "BG" item
+tu	src/seg2/tu_9F5C0	src/seg2/ui_background_item	tentative	holds the UiBackgroundItem class
+class	Unk_800B5BF0	UiCommandItem	tentative	UI item whose input slots play an animation and run the UI command named after the item (D_80127970 kinds 0x5D, 0x5E, 0x58, 0x7A, 0x98); draws "Name: " + its name
+tu	src/seg2/tu_9F7C0	src/seg2/ui_command_item	tentative	holds the UiCommandItem class
+class	Unk_800D991C	UiCommandRegistry	tentative	up to 0x70 named UI commands (name, kind, key → handler from D_80127974) the menus run by name (func_800D8A64); every game state makes it
+class	Unk_800D8A54	UiCommand	tentative	one named command: name, kind, key and the handler the key selects
+class	Unk_800D92D4	HighScoreEntry	tentative	entry of the high-score screens' tables (score, name), sorted by func_800D92D4
+data	D_80127970	gUiCommandRegistry	tentative	the UiCommandRegistry instance (set by its constructor)
+data	D_80127974	gUiCommandHandlers	tentative	the 41 {key, handler} pairs (keys 0x68..) a command's key selects from
+data	D_80127950	gHeadlineDb	tentative	the headlines instance (tu_A2470 Unk_800DA834, UI\headline.hdb; GameSubContext::unkA4)
+data	D_80127954	gPakSaveMenu	tentative	tu_AC440's Controller Pak save/load driver (Unk_800E69AC; GameSubContext::unkA0)
+method	func_800D8A64	run	tentative	runs the named command's handler with arg (0 when none)
+method	func_800D8B50	find	tentative	the command with a name and kind, or NULL
+method	func_800D8C08	nextSlot	tentative	the next command slot (count, up to 0x6F)
+method	func_800D8C28	setKey	tentative	UiCommand: sets the key and the handler it selects
+method	func_800D8C70	setKind	tentative	UiCommand: sets the kind
+method	func_800D8C78	setName	tentative	UiCommand: sets the name
+method	func_800D9890	clearFlag	tentative	clears unk8C4 (each game state after building it)
+func	func_800D79C0	UiCmd_GoNextScreen	tentative	goes to screen "NGGO" after a "DID1".."DID3" item, else "GMWM" (func_800DDCA4)
+func	func_800D7AD8	UiCmd_FillScoreScreen	tentative	fills "YSC1" (level name), "YSC3" (score "%d"), "YSC4" (player name)
+func	func_800D7BE0	UiCmd_FillHighScoresO	tentative	fills "OHT1".."OHTA" ("%06d", "NONE") from every level's scores, sorted
+func	func_800D7F3C	UiCmd_FillHighScoresN	tentative	fills "NHT1".."NHTA" for the selected level (GameSubContext 0xE8)
+func	func_800D80EC	UiCmd_FillHighScoresB	tentative	fills "BHT1".."BHTA" for the selected level
+func	func_800D8284	UiCmd_NextLevelB	tentative	"BHAR": the next level on the B screen, refills it
+func	func_800D839C	UiCmd_FillLevelNameN	tentative	"NHB4" = the selected level's name ("DUMY" measured at 1.5)
+func	func_800D8454	UiCmd_PrevLevelB	tentative	"BHAL": the previous level on the B screen, refills it
+func	func_800D85AC	UiCmd_NextLevelN	tentative	"NHAR": the next level on the N screen, refills it
+func	func_800D86AC	UiCmd_PrevLevelN	tentative	"NHAL": the previous level on the N screen, refills it
+func	func_800D87A0	UiCmd_OpenSoundMenu	tentative	"SND": animates "SDSW", sets the sliders "SDSE"/"SDM" to the sfx and music volumes
+func	func_800D8890	UiCmd_ShowControls	tentative	controls screen: selects the layout, rebinds, fills the button and action names
+func	func_800D8C94	UiCmd_SetDifficulty	tentative	handler 0x6B: GameSettings::setDifficulty(arg % 3), then GameSubContext refresh
+func	func_800D8CE8	UiCmd_ToggleCheatList	tentative	cheats list toggle on the hub (D_80128620's name entries)
+func	func_800D8D7C	UiCmd_OpenLevelEntry	tentative	"LBX1": formats "LE%dE" from its 0x184 and gives that item the focus (func_800DE81C)
+func	func_800D8DE8	UiCmd_ShowPakScreen	tentative	shows the screen the Controller Pak driver (D_80127954+4) names
+func	func_800D8E30	UiCmd_FillLayoutChoice	tentative	"CCPT" item's index = GameSubContext 0x130 (the button layout)
+func	func_800D8E6C	UiCmd_FillAngleSliders	tentative	sliders "SE3" (throw angle) and "SE4" (GameSettings 0x1E)
+func	func_800D8EFC	UiCmd_SelectSnd	tentative	"SND" item's slot 0x258
+func	func_800D8F38	UiCmd_LoadGame	tentative	D_80127954->func_800E4A34: loads the game and goes to "LV1"
+func	func_800D8F5C	UiCmd_SaveGame	tentative	D_80127954 func_800E4DF8/func_800E4BD4: saves the game (modes 4, 5)
+func	func_800D8FAC	UiCmd_SelectSdlm	tentative	"SDLM" item's slot 0x258
+func	func_800D8FE8	UiCmd_ShowSdlm	tentative	"SDLM", animates "SDSW" (0xBA)
+func	func_800D9070	UiCmd_SelectSdls	tentative	"SDLS" item's slot 0x258
+func	func_800D90AC	UiCmd_FillLevelNameB	tentative	"BHB4" = the selected level's name
+func	func_800D9110	UiCmd_RefreshB	tentative	refills the B screen (scores and level name)
+func	func_800D9190	UiCmd_RefreshN	tentative	refills the N screen (scores and level name)
+func	func_800D9214	HighScore_AddName	tentative	adds a name to a ten-entry high-score table unless it is there
+func	func_800D92D4	HighScore_Compare	tentative	qsort order of HighScoreEntries: higher scores first
+func	func_800D9370	UiCmd_FillTotalScore	tentative	"GWC4" = "%d" of every level's best score
+func	func_800D93D4	UiCmd_ShowSdls	tentative	"SDLS", animates "SDSW" (0xBB)
+func	func_800D945C	UiCmd_SetMusicVolume	tentative	handler 0x69: GameSettings::setMusicVolume and the music player
+func	func_800D949C	UiCmd_LeaveSoundMenu	tentative	stops the sounds (func_8004CE60), back to the hub's screen
+func	func_800D9508	UiCmd_SetSfxVolume	tentative	GameSettings::setSfxVolume and plays a test sound (0x105)
+func	func_800D956C	UiCmd_CountdownToDemo	tentative	counts GameSubContext 0x5BC down by dt; at 0 starts a demo round ("LV1", 0x5C4, 10000 ms)
+func	func_800D962C	UiCmd_ResetAttract	tentative	idle countdown 30000 ms, clears the demo record/playback flags (the cinema calls it)
+func	func_800D9658	UiCmd_ResetIdleTimer	tentative	idle countdown back to 30000 ms
+func	func_800D9680	UiCmd_PlayMusic1E	tentative	plays music track 0x1E unless current
+func	func_800D96C0	UiCmd_PlayMusic1D	tentative	plays music track 0x1D unless current
+func	func_800D9700	UiCmd_PlayMusic1C	tentative	plays music track 0x1C unless current
+func	func_800D9740	UiCmd_ShowPakDelete	tentative	"MCB0" func_800E716C: shows the delete buttons for an existing note
+func	func_800D9784	UiCmd_PakDelete	tentative	"MCB0" func_800E6FF8: asks, then deletes
+func	func_800D97B4	UiCmd_PakAbortDelete	tentative	"MCB0" func_800E7214: aborts the delete
+func	func_800D9880	UiCmd_SetThrowAngle	tentative	GameSettings unk1D = value (the throw angle, "SE3" slider)
+tu	src/seg2/tu_9FDA0	src/seg2/ui_commands	tentative	holds the UiCommandRegistry and the UI command handlers
+func	func_800CD720	LevelTable_CompareScores	tentative	qsort comparator of enterHighScore: entries by score, largest first
+data	D_80127958	gNextLevelIndex	tentative	s8: the first level along link 7 (else 4) not yet open, recorded by seg3's level select (func_80139264); the results screen reads it
+data	D_80127968	gNextLevelName	tentative	char[8] ("NULL"): that level's name (func_80139264)
+data	D_80127960	gLockedLevelTimer	tentative	ms countdown the level select sets to 3000 when the "RGAR" arrow refuses a closed level; hides "LEVEL COMPLETE!" while running
