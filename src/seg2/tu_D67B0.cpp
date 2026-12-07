@@ -21,7 +21,7 @@ inline void Unk_800BB740::vfunc3() {
     dir0 = dir;
     angle = 0.0f;
     if (obj->func_80101078(0x33)) {
-        rate = (s8)obj->func_80100FF0(0x33) * 0.19634955f;
+        rate = obj->func_80100FF0(0x33) * 0.19634955f;
     } else {
         rate = 6.2831855f;
     }

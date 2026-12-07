@@ -5,17 +5,17 @@
 #include "src/seg2/tu_C2F00.h"
 #include "src/seg2/tu_CA860.h"
 #include "src/main/tu_DD50.h"
-#include "types/unk_800F252C.h"
+#include "types/unk_800B8730.h"
 #include "types/unk_800B9300.h"
 
 Unk_800B4960* D_801274C0 = NULL;
 
-void* Unk_800B4960::vfunc1(Unk_800CEAC0* arg, s32 a2) {
+void* Unk_800B4960::vfunc1(Unk_800F1B78* arg, s32 a2) {
     u8 a = arg->unk4C;
     u8 b = arg->unk4D;
-    Unk_800F252C* obj = func_800F252C(unk48, arg);
-    if ((obj->unk94 >> 5) & 1) {
-        ((Unk_800B9300*)obj)->func_80100878(a, b);
+    Unk_800B9300* obj = unk48->func_800F252C(arg, a2);
+    if ((obj->flags >> 5) & 1) {
+        obj->func_80100878(a, b);
     }
     return obj;
 }

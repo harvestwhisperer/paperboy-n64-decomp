@@ -20,7 +20,7 @@ void Unk_800BB9E8::vfunc3() {
 
     obj->vfunc30(&dir, &up);
     vel = dir;
-    speed = (s8)obj->func_80100FF0(0x32);
+    speed = obj->func_80100FF0(0x32);
     obj->vfunc34(&vel, speed);
     probe.func_800EFE30();
 }

@@ -1,6 +1,9 @@
 #include "common.h"
 #include "types/unk_800BC880.h"
-#include "types/unk_800BC6D0_owner.h"
+#include "types/unk_800B8BC8.h"
+#include "types/unk_800BC580.h"
+#include "types/unk_800C87D8.h"
+#include "types/unk_80002BC8.h"
 #include "types/unk_8011C13C.h"
 #include "types/unk_800023D0.h"
 #include "types/gol_surface.h"
@@ -69,9 +72,9 @@ void Unk_800BC880::vfunc2() {
     Unk_800BC6D0::vfunc2();
 }
 
-void Unk_800BC880::vfunc6(s32 type, Unk_800BC6D0_Owner* owner, Unk_8011AFC4* record) {
+void Unk_800BC880::vfunc6(s32 type, Unk_800B8BC8* owner, Unk_8011AFC4* record) {
     Unk_8011C13C* rec = (Unk_8011C13C*)record;
-    GolTexture* tex;
+    GolMaterial* mat;
 
     first = rec->unk20;
     texture = rec->unk2C;
@@ -79,9 +82,9 @@ void Unk_800BC880::vfunc6(s32 type, Unk_800BC6D0_Owner* owner, Unk_8011AFC4* rec
     rate = rec->unk28;
     period = 1000 / rate;
     Unk_800BC6D0::vfunc6(type, owner, record);
-    tex = (*owner->unk5C)->textures->vfunc11(texture);
-    if (tex != NULL) {
-        surface = *(GolSurface**)tex;
+    mat = owner->obj->obj->materials->vfunc11(texture);
+    if (mat != NULL) {
+        surface = mat->texture;
     } else {
         surface = NULL;
     }

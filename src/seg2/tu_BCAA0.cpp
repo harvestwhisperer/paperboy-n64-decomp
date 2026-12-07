@@ -49,7 +49,7 @@ Unk_800C6CA0::Unk_800C6CA0() {
 void Unk_800C79C0::func_800F47CC() {
     u32 i = 0;
     if (marked == 0) {
-        Unk_800F537C* db = (Unk_800F537C*)D_80128710;
+        Unk_800F537C* db = D_80128710;
         marked = 1;
         for (; i < partCount; i++) {
             Unk_800C79C0* d = db->func_800F5120(parts[i]);

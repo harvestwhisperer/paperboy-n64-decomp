@@ -659,3 +659,8 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   `vec3_clear` (stores z, y, x through the pointer) (`func_8010DF50`, `__12Unk_800BB8A0`).
 - A distance written through `static inline f32 vec3_dist(Vec3f* a, Vec3f* b)` with the squared
   terms in their own locals gives the ROM's `sqrt.s`/`sqrtf` sequence (`func_80107E70`).
+- Return values narrower than a word are not extended by the callee: a `u8`/`s8` function
+  returning a wider value emits no `andi`/`sll`+`sra` unless the `return` casts explicitly, and
+  its callers mask or sign-extend the result themselves (`func_800EC374` keeps
+  `return (u8)...`; `func_80100FF0` returns `s8` straight from an `s32` array, and its callers'
+  `sll`/`sra` need no cast).

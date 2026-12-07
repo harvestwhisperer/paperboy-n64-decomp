@@ -7,7 +7,7 @@
 
 u32 D_80076D60 = 0;
 
-void Unk_8004D5DC::func_8004D380(Unk_8004C158_Owner* owner, s32 id, f32 volume) {
+void Unk_8004D5DC::func_8004D380(Unk_800B8BC8* owner, s32 id, f32 volume) {
     Unk_8004DB70* sound = this->bank->func_8004D614(id);
 
     if (sound != NULL) {
@@ -18,7 +18,7 @@ void Unk_8004D5DC::func_8004D380(Unk_8004C158_Owner* owner, s32 id, f32 volume) 
     }
 }
 
-s32 Unk_8004D5DC::func_8004D3EC(Unk_8004C158_Owner* owner, s32 id) {
+s32 Unk_8004D5DC::func_8004D3EC(Unk_800B8BC8* owner, s32 id) {
     Unk_8004DB70* sound = this->bank->func_8004D614(id);
 
     if (sound != NULL) {
@@ -42,7 +42,7 @@ s32 Unk_8004D5DC::func_8004D4A4(s32 id) {
     return this->bank->func_8004D614(id) != NULL;
 }
 
-void Unk_8004D5DC::func_8004D4C8(Unk_8004C158_Owner* owner, s32 id) {
+void Unk_8004D5DC::func_8004D4C8(Unk_800B8BC8* owner, s32 id) {
     Unk_8004DB70* sound = this->bank->func_8004D614(id);
 
     if (sound != NULL) {

@@ -338,8 +338,8 @@ s32 Unk_800EC440::func_800EC354(s32 value) {
     return unk18->func_800F7AAC(value);
 }
 
-s32 Unk_800EC440::func_800EC374(s32 value) {
-    return (u8)unk18->func_800F7AE8(value);
+u8 Unk_800EC440::func_800EC374(s32 value) {
+    return (u8)unk18->func_800F7AE8(value); // the cast masks; a u8 return type alone does not
 }
 
 s32 Unk_800EC440::func_800EC398(s32 i) {

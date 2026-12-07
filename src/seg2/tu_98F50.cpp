@@ -110,9 +110,9 @@ Unk_800B4F90::Unk_800B4F90() {  // differs: register allocation and store order 
     springMass = 1.0f;
     springDamping = 8.0f;
     springStiffness = 200.0f;
-    unk23C = ((Unk_800B9300*)D_80128FD8)->pos;
-    ((Unk_800B9300*)D_80128FD8)->vfunc30(&unk248, &dummy);
-    ((Unk_800B9300*)D_80128FD8)->vfunc30(&unk27C, &dummy);
+    unk23C = D_80128FD8->pos;
+    D_80128FD8->vfunc30(&unk248, &dummy);
+    D_80128FD8->vfunc30(&unk27C, &dummy);
     Vec3f_sub(&unk270, &unk23C, &unk27C);
     func_800D33BC();
     unk460 = 0;

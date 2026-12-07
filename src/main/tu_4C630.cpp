@@ -93,7 +93,7 @@ void Unk_8004C158::func_8004BBE4() {
     if (isPlaying(this)) {
         s32 fade = FALSE;
         if (!((this->owner->flags >> 9) & 1)) {
-            fade = ((Unk_800B8BC8*)this->owner)->func_800F9458() == 0;
+            fade = this->owner->func_800F9458() == 0;
         }
         if (fade) {
             this->fade *= 0.9f;
@@ -146,7 +146,7 @@ static inline Unk_8004C4B0* soundSet(u8 slot) {
 }
 
 // Takes a source for `effect` from its set's bank, at `pos`.
-void Unk_8004C158::func_8004BE54(Unk_8004C158_Owner* owner, Vec3f* pos, s32 effect, Unk_8004DB70* sound) {
+void Unk_8004C158::func_8004BE54(Unk_800B8BC8* owner, Vec3f* pos, s32 effect, Unk_8004DB70* sound) {
     Unk_8004C4B0* set;
     u16 index;
 

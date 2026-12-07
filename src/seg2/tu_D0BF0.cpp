@@ -42,7 +42,7 @@ void Unk_800BB328::vfunc4(s32 dt) {  // differs: unverified draft
     f32 weight;
     f32 blend;
     f32 accel;
-    GolWorldEntity* target;
+    Unk_800B9300* target;
     Unk_800B8BC8* near;
 
     worldUp.x = 0.0f;
@@ -51,7 +51,7 @@ void Unk_800BB328::vfunc4(s32 dt) {  // differs: unverified draft
     t = dt * 0.001f;
     speed = 0.0f;
     if (obj->func_80101078(0x33)) {
-        turnRate = (s8)obj->func_80100FF0(0x33) * 0.25f;
+        turnRate = obj->func_80100FF0(0x33) * 0.25f;
     }
     pos = obj->pos;
     pos.z -= height;
@@ -99,7 +99,7 @@ void Unk_800BB328::vfunc4(s32 dt) {  // differs: unverified draft
             probePos.y = center.y + other.y;
             probePos.z = center.z + other.z;
             near = D_80129040->table.func_800EEBC4(&probePos, reach, obj);
-            if (near != NULL && near != (Unk_800B8BC8*)target) {
+            if (near != NULL && near != target) {
                 f32 dist;
                 f32 ratio;
 
@@ -149,9 +149,9 @@ void Unk_800BB328::vfunc4(s32 dt) {  // differs: unverified draft
 
         pos = probe.ground;
         up = probe.normal;
-        target_speed = (s8)obj->func_80100FF0(0x32);
+        target_speed = obj->func_80100FF0(0x32);
         if (obj->func_80101078(0x3D)) {
-            rate = (s8)obj->func_80100FF0(0x3D);
+            rate = obj->func_80100FF0(0x3D);
         }
         speed += (target_speed - speed) * rate * t * 0.125f;
         if (worldUp.x * up.x + worldUp.y * up.y + worldUp.z * up.z < 0.5) {
@@ -232,7 +232,7 @@ inline void Unk_800BB328::vfunc2(Unk_800BB200_Arg arg) {
 inline void Unk_800BB328::vfunc3() {
     probe.func_800EFE30();
     if (obj->func_80101078(0x28)) {
-        height = (s8)obj->func_80100FF0(0x28);
+        height = obj->func_80100FF0(0x28);
     } else {
         height = 0.0f;
     }

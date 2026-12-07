@@ -327,7 +327,7 @@ void Unk_800E3F40::func_800E3AD0(Vec3f* pos) {
     if (markerCount != 0) {
         best = 1000000.0f;
         for (i = 0; i < markerCount; i++) {
-            if ((s8)markers[i]->func_80100FF0(0x41) != 0) {
+            if (markers[i]->func_80100FF0(0x41) != 0) {
                 f32 dx = pos->x - houses[i].x;
                 f32 dy = pos->y - houses[i].y;
                 f32 dz = pos->z - houses[i].z;

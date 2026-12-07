@@ -60,8 +60,8 @@ void Unk_800B4860::func_800CC6C0(const char* path) {  // differs: the frame is 0
     char file[0x20];
 
     sub->func_80008C74();
-    unk0 = (s32)D_80128710;
-    unk48 = (s32)D_801286E0;
+    unk0 = D_80128710;
+    unk48 = D_801286E0;
     unk60 = new Unk_800F79A8;
     func_800C73F0(path, 1);
     level = levels[sub->unkE4];
@@ -91,8 +91,8 @@ void Unk_800B4860::func_800CC6C0(const char* path) {  // differs: the frame is 0
         func_800C4D2C(path2, this, 0, 1);
     }
     unk60->func_800F7800();
-    ((Unk_800B8730*)unk48)->func_800F3484();
-    unk58 = unk5C = ((Unk_800B8730*)unk48)->func_800F33E4();
+    unk48->func_800F3484();
+    unk58 = unk5C = unk48->func_800F33E4();
     unk68 = 0;
     unk6C = 0;
     unk70 = 0;
@@ -208,7 +208,7 @@ void Unk_800B4860::func_800CCC0C() {
             unk78 += 500;
             break;
     }
-    unk58 = ((Unk_800B8730*)unk48)->func_800F33E4();
+    unk58 = unk48->func_800F33E4();
     D_80127AD0->func_800DBFD0();
 }
 
@@ -641,8 +641,8 @@ s32 Unk_800B4860::func_800CDA14(u8 level) {
     return 1;
 }
 
-void* Unk_800B4860::vfunc1(Unk_800CEAC0* arg, s32 a2) {
-    return func_800F252C((void*)unk48, arg);
+void* Unk_800B4860::vfunc1(Unk_800F1B78* arg, s32 a2) {
+    return unk48->func_800F252C(arg, a2);
 }
 
 // Appends a new level and returns it, growing the table by 32 entries when it is full.
@@ -779,10 +779,10 @@ Unk_800CDEF0* Unk_800B4860::func_800CDD64(s32 i) {
 }
 
 void* Unk_800B4860::vfunc2() {
-    return (void*)unk48;
+    return unk48;
 }
 
-s32 Unk_800B4860::func_800CDD88() {
+Unk_800B8730* Unk_800B4860::func_800CDD88() {
     return unk48;
 }
 

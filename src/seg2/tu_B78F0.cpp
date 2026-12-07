@@ -1,6 +1,7 @@
 #include "common.h"
 #include "types/unk_800EFF10.h"
-#include "types/unk_800F252C.h"
+#include "types/unk_800BB018.h"
+#include "types/unk_800BC580.h"
 #include "types/unk_800C87D8.h"
 #include "types/gol_bounded_entity.h"
 #include "types/gol_material.h"
@@ -16,7 +17,7 @@ s32 Unk_800EFF10::func_800EF510(Unk_800EFEBC* p) {  // differs: saved registers 
     Vec3f* ground = &p->ground;
     Vec3f saved = *ground;
     Vec3f* prev = &p->prev;
-    GolBoundedEntity* geo = world->unk14C[0]->bounded;
+    GolBoundedEntity* geo = world->carried->obj->bounded;
     TriData* tri = &p->tri;
 
     if (p->onGround) {
@@ -64,7 +65,7 @@ INCLUDE_ASM("src/seg2/tu_B78F0", func_800EF510);
 // Puts out on the ground under pos: on tri if useTri and pos is above it, else along a ray
 // (4 above to 64 below, or 512 both ways if far).
 void Unk_800EFF10::func_800EF828(Vec3f* pos, TriData* tri, Vec3f* out, s32 useTri, s32 far) {
-    GolBoundedEntity* geo = world->unk14C[0]->bounded;
+    GolBoundedEntity* geo = world->carried->obj->bounded;
     Vec3f local;
 
     if (useTri) {
@@ -105,7 +106,7 @@ void Unk_800EFF10::func_800EF828(Vec3f* pos, TriData* tri, Vec3f* out, s32 useTr
 // Casts a ray from a to b: the hit point, the triangle, its normal (in world space) and the
 // hit triangle's material index (unk10); returns whether it hit.
 s32 Unk_800EFF10::func_800EFAE0(Vec3f* a, Vec3f* b, TriData* tri, Vec3f* hit, Vec3f* normal, s32* index) {
-    GolBoundedEntity* geo = world->unk14C[0]->bounded;
+    GolBoundedEntity* geo = world->carried->obj->bounded;
     Vec3f local;
     s32 mat;
 
@@ -132,7 +133,7 @@ s32 Unk_800EFF10::func_800EFAE0(Vec3f* a, Vec3f* b, TriData* tri, Vec3f* hit, Ve
 #ifdef NON_MATCHING
 s32 Unk_800EFF10::func_800EFC40(Vec3f* a, Vec3f* b, TriData* tri, Vec3f* hit) {  // differs: the copy of tri is scheduled after the call setup
     s32 r;
-    r = world->unk14C[0]->bounded->func_8011F070(a, b, tri, hit, NULL);
+    r = world->carried->obj->bounded->func_8011F070(a, b, tri, hit, NULL);
     if (tri->normal.x == 0.0f && tri->normal.y == 0.0f && tri->normal.z == 0.0f) {
         tri->normal.z = 1.0f;
     }
@@ -142,7 +143,7 @@ s32 Unk_800EFF10::func_800EFC40(Vec3f* a, Vec3f* b, TriData* tri, Vec3f* hit) { 
 INCLUDE_ASM("src/seg2/tu_B78F0", func_800EFC40);
 #endif
 
-void Unk_800EFF10::func_800EFCCC(Unk_800F252C* w) {
+void Unk_800EFF10::func_800EFCCC(Unk_800BB018* w) {
     world = w;
 }
 
@@ -160,7 +161,7 @@ s32 Unk_800EFF10::func_800EFCE4(Vec3f* pos) {  // differs: z + 4 / z - 96 comput
     Vec3f local;
     Vec3f a = Unk_800EFF10_Vec3(pos->x, pos->y, pos->z + 4.0f);
     Vec3f b = Unk_800EFF10_Vec3(pos->x, pos->y, pos->z - 96.0f);
-    GolBoundedEntity* geo = world->unk14C[0]->bounded;
+    GolBoundedEntity* geo = world->carried->obj->bounded;
     s32 mat;
 
     if (geo->func_8011F070(&a, &b, &tri, &hit, &mat)) {

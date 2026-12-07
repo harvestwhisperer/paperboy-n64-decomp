@@ -136,7 +136,7 @@ void Unk_800B9300::vfunc28() {
     u32 i = 0;
     if (script != NULL) {
         for (; i < script->unk50; i++) {
-            Unk_800BC6D0* fx = D_80129570->func_80119430(script->unk54[i], (Unk_800BC6D0_Owner*)this);
+            Unk_800BC6D0* fx = D_80129570->func_80119430(script->unk54[i], this);
             fx->vfunc9();
             func_800F9810(fx);
         }
@@ -172,11 +172,11 @@ void Unk_800B9300::func_800FAFEC() {  // differs: the timer array's construction
         timers = NULL;
     } else {
         timers = new Unk_800CFC7C[timerCount];
-        u8* src = (u8*)script->unk28;
+        Unk_800CFC7C* src = script->unk28;
         for (u32 i = 0; i < timerCount; i++) {
-            timers[i].func_800CFC24((Unk_800CFC7C*)src);
-            src += 0x1C;
-            timers[i].arg = (s32)this;
+            timers[i].func_800CFC24(src);
+            src++;
+            timers[i].arg = this;
         }
     }
     varCount = script->count1C;
@@ -231,11 +231,11 @@ void Unk_800B9300::vfunc24() {  // differs: the actions loop shape
         actionCount = 0;
     }
     if (script != NULL) {
-        ((Unk_800B8730*)D_801286E0)->func_800F3DFC(script);
+        D_801286E0->func_800F3DFC(script);
         script = NULL;
     }
     if (odb != NULL) {
-        func_800F3C08((Unk_800B8730*)D_801286E0, odb);
+        D_801286E0->func_800F3C08(odb);
         odb = NULL;
     }
     Unk_800B8BC8::vfunc24();
@@ -780,13 +780,13 @@ void Unk_800B9300::vfunc35(Vec3f* offset, Vec3f* part, const char* name) {  // d
     char key[8];
     Unk_800B9300* o;
     func_8000D270(key, name);
-    Unk_800C79C0* d = ((Unk_800F537C*)D_80128710)->func_800F5120(key);
+    Unk_800C79C0* d = D_80128710->func_800F5120(key);
     if (d->cur != NULL) {
         o = (Unk_800B9300*)d->func_800F4854();
         o->func_800FA4B8();
         o->func_800FEFFC(0);
     } else {
-        o = (Unk_800B9300*)func_800F252C(D_801286E0, (Unk_800CEAC0*)D_801286D0->func_800F1C40(d));
+        o = D_801286E0->func_800F252C(D_801286D0->func_800F1C40(d), 1);
         o->func_80100EB8();
         o->vfunc28();
     }
@@ -1043,7 +1043,7 @@ void Unk_800B9300::vfunc55(s32 kind) {
             func_8000D270(font, "FXfont");
             sprintf(text, D_800B8FA0, points);
             if ((flags >> 5) & 1) {
-                Unk_800BC8F8* fx = (Unk_800BC8F8*)((Unk_800B8BC8*)D_80128FD8)->func_800F97B8(font);
+                Unk_800BC8F8* fx = (Unk_800BC8F8*)D_80128FD8->func_800F97B8(font);
                 if (fx != NULL) {
                     fx->func_8011A580(text, (s32)this);
                 }
@@ -1055,12 +1055,12 @@ void Unk_800B9300::vfunc55(s32 kind) {
 
 INCLUDE_RODATA("src/seg2/tu_C2F00", _vt.12Unk_800B9300);
 
-GolWorldEntity* Unk_800B9300::func_80100AEC() {
+Unk_800B9300* Unk_800B9300::func_80100AEC() {
     return target;
 }
 
 // Follows `target` (its position into targetPos), or nothing.
-void Unk_800B9300::func_80100AF8(GolWorldEntity* target) {
+void Unk_800B9300::func_80100AF8(Unk_800B9300* target) {
     this->target = target;
     if (target != NULL) {
         target->vfunc2(&targetPos);
@@ -1220,12 +1220,12 @@ INCLUDE_ASM("src/seg2/tu_C2F00", func_80100F78);
 #endif
 
 // The variable the script keeps for message `key`.
-s32 Unk_800B9300::func_80100FF0(s32 key) {
-    return vars[(u8)script->func_800EC374(key)];
+s8 Unk_800B9300::func_80100FF0(s32 key) {
+    return vars[script->func_800EC374(key)];
 }
 
 void Unk_800B9300::func_80101030(s32 key, s32 value) {
-    vars[(u8)script->func_800EC374(key)] = value;
+    vars[script->func_800EC374(key)] = value;
 }
 
 // Whether the script keeps a variable for message `key`.
@@ -1399,7 +1399,7 @@ void Unk_800B9300::func_8010176C(Unk_800EAE7C* cmd) {
 // The variable for message 0x35, else the description's unk70.
 s32 Unk_800B9300::vfunc29() {
     if (script != NULL && script->func_800EC354(0x35) != 0) {
-        return vars[(u8)script->func_800EC374(0x35)];
+        return vars[script->func_800EC374(0x35)];
     }
     return desc->unk70;
 }
@@ -1640,10 +1640,10 @@ void Unk_800B9300::func_80101F38(Unk_800EC440* script) {
     this->script = script;
 }
 
-GolWorldEntity* Unk_800B9300::func_80101F40() {
+Unk_800B9300* Unk_800B9300::func_80101F40() {
     return target;
 }
 
-void Unk_800B9300::func_80101F4C(Unk_800F3CE8* odb) {
+void Unk_800B9300::func_80101F4C(Unk_800C6CA0* odb) {
     this->odb = odb;
 }

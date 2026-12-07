@@ -8,11 +8,11 @@
 // instance is D_801274C0. unk48 is D_801286E0 (tu_CA860) when loaded.
 class Unk_800B4960 : public Unk_800B47B0 {
   public:
-    /* 0x48 */ void* unk48;
+    /* 0x48 */ Unk_800B8730* unk48;
     /* 0x4C */ u8 pad4C[0x20];
     /* 0x6C */ char unk6C[9];
 
-    virtual void* vfunc1(Unk_800CEAC0* arg, s32 a2) asm("func_800CEAC0");
+    virtual void* vfunc1(Unk_800F1B78* arg, s32 a2) asm("func_800CEAC0");
     void func_800CEB28() asm("func_800CEB28");
     void func_800CEB44(const char* path, const char* name) asm("func_800CEB44"); // name: unused
     ~Unk_800B4960();

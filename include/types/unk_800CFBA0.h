@@ -7,6 +7,7 @@
 #include "common.h"
 
 class Unk_800B1938;
+class Unk_800B9300;
 
 // A timed event of Unk_800CFBA0's queue (0x1C bytes): it fires at `time` (ms of the round,
 // Unk_800CFBA0::clock) with `kind`/`arg` (func_800FB8D0), then `repeat` more times every
@@ -19,7 +20,7 @@ class Unk_800CFC7C {
     /* 0x0C */ u32 period;
     /* 0x10 */ s32 kind; // 0x27 when built
     /* 0x14 */ Unk_800CFC7C* next;
-    /* 0x18 */ s32 arg;
+    /* 0x18 */ Unk_800B9300* arg; // the object whose script gets `kind`
 
     // Inline, defined in tu_97030.
     Unk_800CFC7C();

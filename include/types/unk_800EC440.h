@@ -65,7 +65,7 @@ class Unk_800EC440 {
     Unk_80113180* func_800EC310(s32 i) asm("func_800EC310");
     s32 func_800EC328(s32 i) asm("func_800EC328");
     s32 func_800EC354(s32 value) asm("func_800EC354");
-    s32 func_800EC374(s32 value) asm("func_800EC374");
+    u8 func_800EC374(s32 value) asm("func_800EC374");
     s32 func_800EC398(s32 i) asm("func_800EC398");
     Unk_800EC514* func_800EC3B8(s32 i) asm("func_800EC3B8");
     Unk_800EAE7C* func_800EC3D0(s32 i) asm("func_800EC3D0");

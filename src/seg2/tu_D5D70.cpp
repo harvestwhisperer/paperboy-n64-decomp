@@ -113,7 +113,7 @@ void Unk_800BB640::vfunc3() {
 
     obj->vfunc30(&dir, &up);
     vec3_normalize(&dir, &vel);
-    speed = (s8)obj->func_80100FF0(0x32);
+    speed = obj->func_80100FF0(0x32);
     vec3_scale(&vel, speed);
     obj->vfunc34(&vel, speed);
     probe.func_800EFE30();

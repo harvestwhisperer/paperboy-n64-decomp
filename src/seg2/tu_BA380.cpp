@@ -105,7 +105,7 @@ u32 Unk_800B8730::func_800F33E4() {
     for (u32 i = 0; i < count; i++) {
         Unk_800B8BC8* obj = items[i];
         if (((obj->flags >> 5) & 1) && ((Unk_800B9300*)obj)->func_80101078(0x41) != 0) {
-            total += (s8)((Unk_800B9300*)obj)->func_80100FF0(0x41);
+            total += ((Unk_800B9300*)obj)->func_80100FF0(0x41);
         }
     }
     return total;
@@ -170,16 +170,15 @@ INCLUDE_ASM("src/seg2/tu_BA380", func_800F3AF8);
 
 INCLUDE_ASM("src/seg2/tu_BA380", func_800F3B5C);
 
-// Drops a reference to an `.ODB` database, freeing it with the last (tu_DE2B0's Unk_800F3CE8 is
-// the Unk_800C6CA0 made by func_800F3CE8).
-void func_800F3C08(Unk_800B8730* mgr, Unk_800F3CE8* odb) {
-    if (odb != NULL && ((Unk_800C6CA0*)odb)->name[0] != '\0') {
+// Drops a reference to an `.ODB` database, freeing it with the last.
+void Unk_800B8730::func_800F3C08(Unk_800C6CA0* odb) {
+    if (odb != NULL && odb->name[0] != '\0') {
         char path[0x18];
-        func_8000D5CC(path, ((Unk_800C6CA0*)odb)->name, D_800B871C);
-        s32 i = mgr->index(path);
-        if (--mgr->refs[i] == 0) {
-            ((Unk_800C6CA0*)odb)->func_800F474C();
-            delete (Unk_800C6CA0*)odb;
+        func_8000D5CC(path, odb->name, D_800B871C);
+        s32 i = index(path);
+        if (--refs[i] == 0) {
+            odb->func_800F474C();
+            delete odb;
         }
     }
 }
@@ -309,6 +308,6 @@ Unk_800B8BC8* Unk_800B8730::func_800F469C() {
     return unk4DC;
 }
 
-void* func_800F46A8() {
+Unk_800B8730* func_800F46A8() {
     return D_801286E0;
 }

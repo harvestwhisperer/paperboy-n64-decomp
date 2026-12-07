@@ -1,5 +1,7 @@
 #include "common.h"
 #include "types/unk_800BC418.h"
+#include "types/unk_800B8730.h"
+#include "types/unk_800C6CA0.h"
 #include "types/unk_800C87D8.h"
 #include "types/unk_800B46D8.h"
 #include "types/unk_80001820.h"
@@ -54,8 +56,8 @@ s32 Unk_800BC418::vfunc6(Unk_800C79C0* desc, u8 variant, s32 binary) {
             }
             func_8000D5CC(path, desc->names[this->variant][part], "ODB");
             if (GolStream::findFile(path) != 8) {
-                odbs[part] = func_800F3CE8(odbMgr, desc->names[this->variant][part]);
-                datas[part] = odbs[part]->data;
+                odbs[part] = odbMgr->func_800F3CE8(desc->names[this->variant][part]);
+                datas[part] = odbs[part]->unk8;
             }
         }
     }
@@ -97,7 +99,7 @@ void Unk_800BC418::vfunc2() {
         }
         datas[part] = NULL;
         if (odbs[part] != NULL) {
-            func_800F3C08(odbMgr, odbs[part]);
+            odbMgr->func_800F3C08(odbs[part]);
         }
         part++;
     } while (part < 2);

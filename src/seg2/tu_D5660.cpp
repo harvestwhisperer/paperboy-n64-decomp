@@ -101,7 +101,7 @@ void Unk_800BB598::vfunc4(s32 dt) {  // differs: unverified draft
     if (e != -0x7F) {
         if (e >= 0) {
             // The player as the Unk_800B9300 it derives from (worker R3's class).
-            ((Unk_800BC8F8*)((Unk_800B9300*)D_80128FD8)->func_80100F78(e))->func_8011A760((s32)obj, NULL, -1);
+            ((Unk_800BC8F8*)D_80128FD8->func_80100F78(e))->func_8011A760((s32)obj, NULL, -1);
         } else {
             D_80129030++;
             if (D_80129030 & 1) {
@@ -129,7 +129,7 @@ Unk_800BB598::Unk_800BB598() {
 // Reads gravity (key 0x34, else -16; a third of it with the flag) and the effect (key 0x42).
 inline void Unk_800BB598::vfunc3() {
     if (obj->func_80101078(0x34)) {
-        gravity = (s8)obj->func_80100FF0(0x34);
+        gravity = obj->func_80100FF0(0x34);
     } else {
         gravity = -16.0f;
     }

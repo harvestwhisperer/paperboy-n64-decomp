@@ -4,7 +4,9 @@
 #include "common.h"
 #include "types/unk_800B85A8.h"
 
+class Unk_800B9300;
 class Unk_800C6CA0;
+class Unk_800F1B78;
 class Unk_800EC440;
 
 #define UNK_800B8730_MAX_NAMES 200
@@ -31,6 +33,7 @@ class Unk_800B8730 : public Unk_800B85A8 {
 
     inline s32 index(const char* key);
 
+    Unk_800B9300* func_800F252C(Unk_800F1B78* rec, s32 arg) asm("func_800F252C");
     s32 func_800F30DC(Unk_800B8BC8* obj) asm("func_800F30DC");
     void func_800F31FC(Unk_800B8BC8* obj) asm("func_800F31FC");
     void func_800F3378(s32 flags) asm("func_800F3378");

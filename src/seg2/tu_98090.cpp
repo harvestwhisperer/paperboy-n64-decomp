@@ -55,7 +55,7 @@ void Unk_800B4A38::func_800CFCB0() {
     }
 }
 
-void* Unk_800B4A38::vfunc1(Unk_800CEAC0* arg, s32 a2) {
+void* Unk_800B4A38::vfunc1(Unk_800F1B78* arg, s32 a2) {
     return ((Unk_800B6950*)unk48)->func_800DCA68(arg, a2);
 }
 

@@ -31,7 +31,7 @@ void Unk_800BB8A0::vfunc4(s32 dt) {  // differs: unverified draft
     if (path == NULL || path->count == 0) {
         return;
     }
-    speed = (s8)obj->func_80100FF0(0x32);
+    speed = obj->func_80100FF0(0x32);
     obj->vfunc30(&dir, &up);
     if (forward == 1) {
         dist += speed * t;
@@ -197,14 +197,14 @@ void Unk_800BB8A0::vfunc6() {
 
 // Takes the object's path and speed.
 void Unk_800BB8A0::vfunc3() {
-    speed = (s8)obj->func_80100FF0(0x32);
+    speed = obj->func_80100FF0(0x32);
     path = obj->func_800F9568(obj->unk10D);
     if (path != NULL) {
         path->func_80111688();
     }
     unk1C = 1;
     if (obj->func_80101078(0x3C)) {
-        if ((s8)obj->func_80100FF0(0x3C) == 0) {
+        if (obj->func_80100FF0(0x3C) == 0) {
             unk1C = 0;
         }
     } else {

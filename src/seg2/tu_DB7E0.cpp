@@ -1,6 +1,7 @@
 #include "common.h"
 #include "types/unk_80113994.h"
-#include "types/unk_800BBAA0.h"
+#include "types/unk_800B8BC8.h"
+#include "types/unk_800BC580.h"
 #include "types/unk_800C87D8.h"
 #include "types/gol_model_entity.h"
 
@@ -39,7 +40,7 @@ inline void Unk_80113994::fromWorld(Vec3f* world) {
     }
 }
 
-void Unk_80113994::func_80113400(Unk_80113994_Parent* newParent) {
+void Unk_80113994::func_80113400(Unk_800B8BC8* newParent) {
     Vec3f world;
 
     toWorld(&world);
