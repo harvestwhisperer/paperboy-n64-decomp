@@ -12,7 +12,6 @@
 #include "src/seg2/tu_984C0.h"
 #include "src/seg2/tu_98F50.h"
 #include "src/seg2/tu_9D0B0.h"
-#include "src/seg2/tu_B38C0.h"
 #include "types/unk_800B8730.h"
 #include "src/seg2/tu_BA380.h"
 #include "src/seg2/tu_C2F00.h"
@@ -380,7 +379,7 @@ void Unk_800CFBA0::func_800CF644(Unk_800B1938* unused) {
         slowLeft = 0;
         unk38 = 1;
         limit = elapsed / 1000;
-        func_800EB708(D_801286E0);
+        D_801286E0->func_800EB708();
         D_80128FD8->vfunc42();
         D_801286E0->func_800F362C(0x36);
         D_8012765C->func_800D0B70(6);
@@ -487,14 +486,14 @@ void Unk_800CFBA0::func_800CF9CC(Unk_800CFC7C* e) {
 void Unk_800CFBA0::func_800CF9E8() {
     slow = 0;
     slowLeft = 0;
-    func_800EB708(D_801286E0);
+    D_801286E0->func_800EB708();
 }
 
 // Slows the time for `ms` more.
 void Unk_800CFBA0::func_800CFA14(u32 ms) {
     slow = 1;
     slowLeft += ms;
-    func_800EB710(D_801286E0, ms);
+    D_801286E0->func_800EB710(ms);
 }
 
 // Adds `seconds` to the time limit.

@@ -136,7 +136,7 @@ void Unk_800B9300::vfunc28() {
     u32 i = 0;
     if (script != NULL) {
         for (; i < script->unk50; i++) {
-            Unk_800BC6D0* fx = D_80129570->func_80119430(((char(*)[8])script->unk54)[i], (Unk_800BC6D0_Owner*)this);
+            Unk_800BC6D0* fx = D_80129570->func_80119430(((char(*)[8])script->unk54)[i], this);
             fx->vfunc9();
             func_800F9810(fx);
         }
@@ -780,7 +780,7 @@ void Unk_800B9300::vfunc35(Vec3f* offset, Vec3f* part, const char* name) {  // d
     char key[8];
     Unk_800B9300* o;
     func_8000D270(key, name);
-    Unk_800C79C0* d = ((Unk_800F537C*)D_80128710)->func_800F5120(key);
+    Unk_800C79C0* d = D_80128710->func_800F5120(key);
     if (d->cur != NULL) {
         o = (Unk_800B9300*)d->func_800F4854();
         o->func_800FA4B8();

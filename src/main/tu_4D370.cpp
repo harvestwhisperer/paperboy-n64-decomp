@@ -50,7 +50,7 @@ INCLUDE_ASM("src/main/tu_4D370", func_8004C770);
 #ifdef NON_MATCHING
 // Starts `sound` on a voice unless it is already playing: a free voice, else one that has
 // finished, else the oldest one that may be cut, else voice 0.
-void Unk_8004D350::func_8004C8B8(Unk_8004C158_Owner* owner, Vec3f* pos, s32 effect, Unk_8004DB70* sound) {  // differs: voice search loops shaped differently
+void Unk_8004D350::func_8004C8B8(Unk_800B8BC8* owner, Vec3f* pos, s32 effect, Unk_8004DB70* sound) {  // differs: voice search loops shaped differently
     u32 i;
     u32 j;
     u32 oldest;
@@ -152,7 +152,7 @@ void Unk_8004D350::func_8004CC90() {
 
 #ifdef NON_MATCHING
 // Sets the volume of the voices playing `data` for `group`.
-void Unk_8004D350::func_8004CCF4(Unk_8004C158_Owner* owner, Vec3f* pos, s32 effect, Unk_8004DB70* sound, f32 volume) {  // differs: the data/group test is a flag variable in the ROM
+void Unk_8004D350::func_8004CCF4(Unk_800B8BC8* owner, Vec3f* pos, s32 effect, Unk_8004DB70* sound, f32 volume) {  // differs: the data/group test is a flag variable in the ROM
     u32 i;
 
     for (i = 0; i < NUM_VOICES; i++) {
@@ -169,7 +169,7 @@ INCLUDE_ASM("src/main/tu_4D370", func_8004CCF4);
 
 #ifdef NON_MATCHING
 // Whether a voice is playing `data` for `group`.
-s32 Unk_8004D350::func_8004CDC0(Unk_8004C158_Owner* owner, Vec3f* pos, s32 effect, Unk_8004DB70* sound) {  // differs: the data/group test is a flag variable in the ROM
+s32 Unk_8004D350::func_8004CDC0(Unk_800B8BC8* owner, Vec3f* pos, s32 effect, Unk_8004DB70* sound) {  // differs: the data/group test is a flag variable in the ROM
     u32 i;
 
     for (i = 0; i < NUM_VOICES; i++) {

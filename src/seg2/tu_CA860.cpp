@@ -30,7 +30,6 @@
 #include "src/seg2/tu_A2C70.h"
 #include "src/seg2/tu_A80B0.h"
 #include "src/seg2/tu_B3770.h"
-#include "src/seg2/tu_B38C0.h"
 #include "src/seg2/tu_B4920.h"
 #include "src/seg2/tu_D9810.h"
 #include "types/unk_80111504.h"
@@ -192,7 +191,7 @@ void Unk_800BA688::vfunc28() {  // differs: unverified draft (register use and o
         speed = 2.0f;
     }
     func_8000D270(unk1E0, "gopapr");
-    list = ((Unk_800F537C*)D_80128710)->func_800F5120(unk1E0);
+    list = D_80128710->func_800F5120(unk1E0);
     first = (Unk_800B9300*)list->func_800F4854();
     if (D_80128620->sunday != 0) {
         first->vfunc56(4.0f);
@@ -868,11 +867,11 @@ void func_80106194(Unk_80001820* model, s32 anim, s32 blend) {
 
 // vfunc37, vfunc36: the object manager's func_800EB57C / func_800EB5F0 (D_801286E0).
 void Unk_800BA688::vfunc37() {
-    func_800EB57C(D_801286E0);
+    D_801286E0->func_800EB57C();
 }
 
 void Unk_800BA688::vfunc36() {
-    func_800EB5F0(D_801286E0);
+    D_801286E0->func_800EB5F0();
 }
 
 // Whether any of the four throw actions is held (inline in the original: func_80107934).
@@ -1113,7 +1112,7 @@ void Unk_800BA688::func_80106B94(s32 a1) {
     D_801274D0->func_800CFA14(a1);
     vfunc42();
     vfunc34(&p, angle);
-    list = ((Unk_800F537C*)D_80128710)->func_800F5120(unk1E0);
+    list = D_80128710->func_800F5120(unk1E0);
     o = (Unk_800B9300*)list->func_800F4854();
     if (o != NULL) {
         first = o;

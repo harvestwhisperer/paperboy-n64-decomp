@@ -292,7 +292,7 @@ void Unk_800F79A8_Entry::func_800F680C() {
 #ifdef NON_MATCHING
 void Unk_800F79A8_Entry::func_800F6898() {  // differs: one instruction scheduled differently
     Unk_800F79A8* route = D_80128720;
-    Unk_800F537C* db = (Unk_800F537C*)D_80128710;
+    Unk_800F537C* db = D_80128710;
     for (u32 i = 0; i < keyCount; i++) {
         Unk_800F79A8_Key* key = &keys[i];
         Unk_800B8BC8* o = db->func_800F4DB8(key->name, key->value);

@@ -24,7 +24,7 @@ static inline Unk_8011AFC4* useRecord(const char* name) {
     return r;
 }
 
-Unk_800BC6D0* Unk_801198C8::func_80119430(const char* name, Unk_800BC6D0_Owner* owner) {
+Unk_800BC6D0* Unk_801198C8::func_80119430(const char* name, Unk_800B8BC8* owner) {
     Unk_8011AFC4* record;
     s32 type;
     Unk_800BC6D0* effect = NULL;

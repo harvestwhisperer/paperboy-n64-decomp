@@ -5,12 +5,13 @@
 #include "types/unk_800F1B78.h"
 
 class Unk_800B8730;
+class Unk_800F537C;
 
 // tu_92FD0: the base of the level sections tu_94AA0, tu_96EA0 and tu_98090 build from a script
 // (func_800C4D2C fills its strings): a word, six heap strings, and two pure virtuals.
 class Unk_800B47B0 {
   public:
-    /* 0x00 */ s32 unk0;
+    /* 0x00 */ Unk_800F537C* unk0; // the object database (D_80128710)
     /* 0x04 */ char* unk4;
     /* 0x08 */ char* unk8;
     /* 0x0C */ char* unkC;

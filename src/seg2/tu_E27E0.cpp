@@ -1,7 +1,7 @@
 #include "common.h"
 #include "types/unk_8012480C.h"
 #include "types/unk_800BC8F8.h"
-#include "types/unk_800BC6D0_owner.h"
+#include "types/unk_800B8BC8.h"
 #include "types/unk_8011C19C.h"
 #include "types/unk_8011CB30.h"
 #include "types/unk_800023D0.h"
@@ -95,7 +95,7 @@ void Unk_800BC8F8::vfunc2() {
     Unk_800BC6D0::vfunc2();
 }
 
-void Unk_800BC8F8::vfunc6(s32 type, Unk_800BC6D0_Owner* owner, Unk_8011AFC4* record) {
+void Unk_800BC8F8::vfunc6(s32 type, Unk_800B8BC8* owner, Unk_8011AFC4* record) {
     Unk_8011C19C* rec = (Unk_8011C19C*)record;
 
     unk20 = rec->unk28;

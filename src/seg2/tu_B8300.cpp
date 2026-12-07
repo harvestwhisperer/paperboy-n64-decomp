@@ -35,7 +35,7 @@ static inline s32 descIndex(Unk_800C79C0* desc) {
 // names; unk10 is the group. `*outCount` gets the number of groups.
 #ifdef NON_MATCHING
 Unk_800F0CF8* func_800EFF20(Unk_800F097C* blobs, u32 count, u32* outCount) {  // differs: draft
-    Unk_800F537C* db = (Unk_800F537C*)D_80128710;
+    Unk_800F537C* db = D_80128710;
     Unk_800F0CF8* groups = NULL;
     u32 maxGroup;
     u32 i;
@@ -98,7 +98,7 @@ inline Unk_800F0B74::~Unk_800F0B74() {
 // Starts walking `g`: its objects, then the instances of its descriptions from the first one
 // that has any; `total` counts them all.
 static inline void iterStart(Unk_800F0B74* it, Unk_800F0CF8* g) {
-    Unk_800F537C* db = (Unk_800F537C*)D_80128710;
+    Unk_800F537C* db = D_80128710;
     u32 i;
 
     it->group = g;
@@ -194,7 +194,7 @@ Unk_800B8BC8* Unk_800F0B74::func_800F05E4(u32 index) {  // differs: draft: the d
     if (cur == NULL) {
         return NULL;
     }
-    db = (Unk_800F537C*)D_80128710;
+    db = D_80128710;
     desc = db->func_800F5108(group->descs[descIndex]);
     while (base + count < index) {
         base += count;
@@ -236,7 +236,7 @@ Unk_800B8BC8* Unk_800F0B74::func_800F0708() {  // differs: first branch and the 
         if (descIndex >= group->numDescs) {
             cur = NULL;
         } else {
-            Unk_800F537C* db = (Unk_800F537C*)D_80128710;
+            Unk_800F537C* db = D_80128710;
             Unk_800C79C0* desc;
 
             while (1) {

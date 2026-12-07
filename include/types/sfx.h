@@ -20,11 +20,7 @@ class Unk_8004DB70;
 class Unk_80004090;
 class Unk_80004100;
 
-// The game object a sound belongs to (seg2); only its flags are read here.
-struct Unk_8004C158_Owner {
-    /* 0x00 */ u8 pad0[0x94];
-    /* 0x94 */ u32 flags; // 0x200: the sound keeps its volume
-};
+class Unk_800B8BC8; // the game object a sound belongs to (seg2)
 
 // One of the player's eight voices (tu_4C630, constructor __12Unk_8004C158): a positioned sound of a
 // loaded bank that follows a position (or the listener), restarts when it loops and fades out
@@ -37,7 +33,7 @@ class Unk_8004C158 {
     /* 0x0C */ s32 stopped;
     /* 0x10 */ s32 paused;
     /* 0x14 */ Vec3f* pos;
-    /* 0x18 */ Unk_8004C158_Owner* owner;
+    /* 0x18 */ Unk_800B8BC8* owner;
     /* 0x1C */ Unk_80004090* source;
     /* 0x20 */ Unk_80004100* bank;
     /* 0x24 */ Unk_8004DB70* sound;
@@ -51,7 +47,7 @@ class Unk_8004C158 {
     void func_8004BD90() asm("func_8004BD90");
     s32 func_8004BDEC() asm("func_8004BDEC");
     void func_8004BDF8() asm("func_8004BDF8");
-    void func_8004BE54(Unk_8004C158_Owner* owner, Vec3f* pos, s32 effect, Unk_8004DB70* sound) asm("func_8004BE54");
+    void func_8004BE54(Unk_800B8BC8* owner, Vec3f* pos, s32 effect, Unk_8004DB70* sound) asm("func_8004BE54");
     void func_8004BF3C(f32 pitch) asm("func_8004BF3C");
     void func_8004BF5C(f32 volume) asm("func_8004BF5C");
     void func_8004BF88(f32 volume) asm("func_8004BF88");
@@ -78,12 +74,12 @@ class Unk_8004D350 {
     /* 0x1D */ u8 pad1D[3];
 
     void func_8004C770() asm("func_8004C770");
-    void func_8004C8B8(Unk_8004C158_Owner* owner, Vec3f* pos, s32 effect, Unk_8004DB70* sound) asm("func_8004C8B8");
+    void func_8004C8B8(Unk_800B8BC8* owner, Vec3f* pos, s32 effect, Unk_8004DB70* sound) asm("func_8004C8B8");
     void func_8004CAA4() asm("func_8004CAA4");
     void func_8004CC2C() asm("func_8004CC2C");
     void func_8004CC90() asm("func_8004CC90");
-    void func_8004CCF4(Unk_8004C158_Owner* owner, Vec3f* pos, s32 effect, Unk_8004DB70* sound, f32 volume) asm("func_8004CCF4");
-    s32 func_8004CDC0(Unk_8004C158_Owner* owner, Vec3f* pos, s32 effect, Unk_8004DB70* sound) asm("func_8004CDC0");
+    void func_8004CCF4(Unk_800B8BC8* owner, Vec3f* pos, s32 effect, Unk_8004DB70* sound, f32 volume) asm("func_8004CCF4");
+    s32 func_8004CDC0(Unk_800B8BC8* owner, Vec3f* pos, s32 effect, Unk_8004DB70* sound) asm("func_8004CDC0");
     void func_8004CE60() asm("func_8004CE60");
     void func_8004CED4(const char* name) asm("func_8004CED4");
     void func_8004CEF4(u8 volume) asm("func_8004CEF4");
@@ -178,12 +174,12 @@ class Unk_8004D5DC {
     /* 0x04 */ Vec3f* pos;
     /* 0x08 */ Unk_8004D7A0* bank;
 
-    void func_8004D380(Unk_8004C158_Owner* owner, s32 id, f32 volume) asm("func_8004D380");
-    s32 func_8004D3EC(Unk_8004C158_Owner* owner, s32 id) asm("func_8004D3EC");
+    void func_8004D380(Unk_800B8BC8* owner, s32 id, f32 volume) asm("func_8004D380");
+    s32 func_8004D3EC(Unk_800B8BC8* owner, s32 id) asm("func_8004D3EC");
     void func_8004D44C() asm("func_8004D44C");
     void func_8004D478() asm("func_8004D478");
     s32 func_8004D4A4(s32 id) asm("func_8004D4A4");
-    void func_8004D4C8(Unk_8004C158_Owner* owner, s32 id) asm("func_8004D4C8");
+    void func_8004D4C8(Unk_800B8BC8* owner, s32 id) asm("func_8004D4C8");
     void func_8004D524() asm("func_8004D524");
     void func_8004D560(const char* bankName, Vec3f* pos) asm("func_8004D560");
     ~Unk_8004D5DC();

@@ -28,7 +28,7 @@ class Unk_800BC880 : public Unk_800BC6D0 {
     s32 vfunc3(s32 dt) asm("func_8011A214");
     s32 vfunc4() asm("func_8011A1F4");
     ~Unk_800BC880();
-    void vfunc6(s32 type, Unk_800BC6D0_Owner* owner, Unk_8011AFC4* record) asm("func_8011A2DC");
+    void vfunc6(s32 type, Unk_800B8BC8* owner, Unk_8011AFC4* record) asm("func_8011A2DC");
     void vfunc7() asm("func_8011A3EC");
     void vfunc8() asm("func_8011A3E4");
     void vfunc9() asm("func_8011A1D8");

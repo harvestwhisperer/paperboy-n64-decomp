@@ -30,7 +30,7 @@ void Unk_800BC960::vfunc2() {
     Unk_800BC6D0::vfunc2();
 }
 
-void Unk_800BC960::vfunc6(s32 type, Unk_800BC6D0_Owner* owner, Unk_8011AFC4* record) {
+void Unk_800BC960::vfunc6(s32 type, Unk_800B8BC8* owner, Unk_8011AFC4* record) {
     Unk_800BC6D0::vfunc6(type, owner, record);
 }
 

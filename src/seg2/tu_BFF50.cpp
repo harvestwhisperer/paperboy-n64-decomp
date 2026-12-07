@@ -170,7 +170,7 @@ void Unk_800B8BC8::vfunc35(Vec3f* axes, Vec3f* local, const char* name) {  // di
     Unk_800B8BC8* child;
 
     func_8000D270(buf, name);
-    child = D_801286E0->func_800F252C(D_801286D0->func_800F1C40(((Unk_800F537C*)D_80128710)->func_800F5120(buf)), 1);
+    child = D_801286E0->func_800F252C(D_801286D0->func_800F1C40(D_80128710->func_800F5120(buf)), 1);
     if (child->flags & GAMEOBJ_INSTANCED) {
         ((Unk_800B9300*)child)->func_80100EB8();
         child->vfunc28();
@@ -276,7 +276,7 @@ void Unk_800B8BC8::func_800F8484(Unk_800F1B78* rec) {
             spheres[i].func_801138F4(&rec->func_800F1340()[i]);
             Unk_80113994* sphere = (Unk_80113994*)(i * sizeof(Unk_80113994) + (u32)spheres);
             if (sphere->flags & 1) {
-                sphere->func_80113400((Unk_80113994_Parent*)this);
+                sphere->func_80113400(this);
             }
         }
     }
@@ -702,7 +702,7 @@ void Unk_800B8BC8::vfunc51(s32 id, f32 volume) {
         Unk_8004D5DC* s = &sounds;
 
         if (s->bank != NULL) {
-            s->func_8004D380((Unk_8004C158_Owner*)this, id, volume);
+            s->func_8004D380(this, id, volume);
         }
     }
 }
@@ -718,7 +718,7 @@ s32 Unk_800B8BC8::vfunc47(s32 id) {
         if (s->bank == NULL) {
             return 0;
         }
-        return s->func_8004D3EC((Unk_8004C158_Owner*)this, id);
+        return s->func_8004D3EC(this, id);
     }
     return 0;
 }
@@ -734,7 +734,7 @@ void Unk_800B8BC8::vfunc43(s32 id) {
     func_8000D374((const char*)desc, name);
     Unk_8004D5DC* s = &sounds;
     if (s->bank != NULL) {
-        s->func_8004D4C8((Unk_8004C158_Owner*)this, id);
+        s->func_8004D4C8(this, id);
     }
 }
 
