@@ -37,6 +37,7 @@ class Unk_800B1C40 : public Unk_800B1B40 {
     virtual void vfunc4() asm("func_800C0E84");
     virtual void vfunc5() asm("func_800C0E18");
     virtual void vfunc6(s32 dt) asm("func_800C0AAC");
+    void func_800C0F40() asm("func_800C0F40");
 };
 SIZE_ASSERT(Unk_800B1C40, 0x238);
 
