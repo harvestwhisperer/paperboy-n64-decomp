@@ -2,30 +2,21 @@
 #define UTIL_UNK_80004458_H
 
 #include "common.h"
+#include "types/input/input_device.h"
 
-// One queued entry: three words and two flags.
+// One queued input event: the arguments of the InputDevice::Callback slot that queued it.
 struct Unk_80004458_Entry {
-    /* 0x00 */ s32 unk0;
-    /* 0x04 */ s32 unk4;
-    /* 0x08 */ s32 unk8;
-    /* 0x0C */ u8 unkC;
-    /* 0x0D */ u8 unkD;
+    /* 0x00 */ InputDevice* dev;
+    /* 0x04 */ s32 code;    // the device's code; the button is its low half (read as a u16)
+    /* 0x08 */ s32 time;    // the device's timestamp
+    /* 0x0C */ u8 pressed;  // set by onPressed and onRepeat
+    /* 0x0D */ u8 repeat;   // set by onRepeat
 };
 SIZE_ASSERT(Unk_80004458_Entry, 0x10);
 
-// Places Unk_80004458's vptr before its data; its three slots push an entry.
-class Unk_80004458_Base {
-  public:
-    /* 0x00 */ // vtable
-
-    virtual Unk_80004458_Entry* vfunc1(s32 a, s32 b, s32 c) = 0;
-    virtual Unk_80004458_Entry* vfunc2(s32 a, s32 b, s32 c) = 0;
-    virtual Unk_80004458_Entry* vfunc3(s32 a, s32 b, s32 c) = 0;
-};
-
-// A fixed-size ring buffer of entries (FIFO, with a LIFO pop), allocated by vfunc5 from the heap
-// D_80076170.
-class Unk_80004458 : public Unk_80004458_Base {
+// A fixed-size ring buffer of input events (FIFO, with a LIFO pop), allocated by vfunc5 from
+// the heap D_80076170. As a device's callback it queues every event it receives.
+class Unk_80004458 : public InputDevice::Callback {
   public:
     /* 0x04 */ u8 allocated;
     /* 0x08 */ Unk_80004458_Entry* entries;
@@ -34,16 +25,16 @@ class Unk_80004458 : public Unk_80004458_Base {
     /* 0x14 */ s32 capacity;
     /* 0x18 */ s32 count;
 
-    Unk_80004458_Entry* vfunc1(s32 a, s32 b, s32 c) asm("func_80040CB0");
-    Unk_80004458_Entry* vfunc2(s32 a, s32 b, s32 c) asm("func_80040C20");
-    Unk_80004458_Entry* vfunc3(s32 a, s32 b, s32 c) asm("func_80040B80");
+    Unk_80004458_Entry* onPressed(InputDevice* dev, s32 code, s32 time) asm("func_80040CB0");
+    Unk_80004458_Entry* onReleased(InputDevice* dev, s32 code, s32 time) asm("func_80040C20");
+    Unk_80004458_Entry* onRepeat(InputDevice* dev, s32 code, s32 time) asm("func_80040B80");
     virtual ~Unk_80004458();
     virtual s32 vfunc5(s32 capacity) asm("func_80040EE8");
     virtual s32 vfunc6() asm("func_80040E90");
 
     Unk_80004458();
     void func_80040B70() asm("func_80040B70");
-    Unk_80004458_Entry* func_80040D4C(s32 a, s32 b, s32 c) asm("func_80040D4C");
+    Unk_80004458_Entry* func_80040D4C(InputDevice* dev, s32 code, s32 time) asm("func_80040D4C");
     Unk_80004458_Entry* func_80040DDC() asm("func_80040DDC");
     Unk_80004458_Entry* func_80040E20() asm("func_80040E20");
     void func_80040F9C() asm("func_80040F9C");

@@ -11,57 +11,58 @@ void Unk_80004458::func_80040B70() {
 }
 
 // Appends an entry at the tail; NULL when full.
-static inline Unk_80004458_Entry* Unk_80004458_push(Unk_80004458* q, s32 a, s32 b, s32 c) {
+static inline Unk_80004458_Entry* Unk_80004458_push(Unk_80004458* q, InputDevice* dev, s32 code,
+                                                     s32 time) {
     Unk_80004458_Entry* e = &q->entries[q->tail];
 
     if (q->count == q->capacity) {
         e = NULL;
     } else {
-        e->unk0 = a;
-        e->unk4 = b;
-        e->unk8 = c;
-        e->unkD = 0;
-        e->unkC = 0;
+        e->dev = dev;
+        e->code = code;
+        e->time = time;
+        e->repeat = 0;
+        e->pressed = 0;
         q->count++;
         q->tail = (q->tail + 1) % q->capacity;
     }
     return e;
 }
 
-Unk_80004458_Entry* Unk_80004458::vfunc3(s32 a, s32 b, s32 c) {
-    Unk_80004458_Entry* e = Unk_80004458_push(this, a, b, c);
+Unk_80004458_Entry* Unk_80004458::onRepeat(InputDevice* dev, s32 code, s32 time) {
+    Unk_80004458_Entry* e = Unk_80004458_push(this, dev, code, time);
 
     if (e != NULL) {
-        e->unkC = 1;
-        e->unkD = 1;
+        e->pressed = 1;
+        e->repeat = 1;
     }
     return e;
 }
 
-Unk_80004458_Entry* Unk_80004458::vfunc2(s32 a, s32 b, s32 c) {
-    return Unk_80004458_push(this, a, b, c);
+Unk_80004458_Entry* Unk_80004458::onReleased(InputDevice* dev, s32 code, s32 time) {
+    return Unk_80004458_push(this, dev, code, time);
 }
 
-Unk_80004458_Entry* Unk_80004458::vfunc1(s32 a, s32 b, s32 c) {
-    Unk_80004458_Entry* e = Unk_80004458_push(this, a, b, c);
+Unk_80004458_Entry* Unk_80004458::onPressed(InputDevice* dev, s32 code, s32 time) {
+    Unk_80004458_Entry* e = Unk_80004458_push(this, dev, code, time);
 
     if (e != NULL) {
-        e->unkC = 1;
+        e->pressed = 1;
     }
     return e;
 }
 
-Unk_80004458_Entry* Unk_80004458::func_80040D4C(s32 a, s32 b, s32 c) {
+Unk_80004458_Entry* Unk_80004458::func_80040D4C(InputDevice* dev, s32 code, s32 time) {
     Unk_80004458_Entry* e = &this->entries[this->tail];
 
     if (this->count == this->capacity) {
         return NULL;
     }
-    e->unk0 = a;
-    e->unk4 = b;
-    e->unk8 = c;
-    e->unkD = 0;
-    e->unkC = 0;
+    e->dev = dev;
+    e->code = code;
+    e->time = time;
+    e->repeat = 0;
+    e->pressed = 0;
     this->count++;
     this->tail = (this->tail + 1) % this->capacity;
     return e;

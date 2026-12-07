@@ -1045,7 +1045,7 @@ void Unk_800BA688::func_8010691C() {
         Vec3f s;
         Unk_800B8BC8* mark = (Unk_800B8BC8*)D_80127310->func_800CC3B8(D_800BA418);
         ((Unk_800B8BC8*)unk25C)->func_800FA30C(&p);
-        D_80127670->func_800D4450((f32*)&p, (f32*)&s);
+        D_80127670->func_800D4450(&p, &s);
         s.x = s.x * 32.0f / (s32)D_8006AAF0 - 16.0f;
         s.y = 12.0f - s.y * 24.0f / (s32)D_8006AAF4;
         mark->vfunc32(&s, 1);

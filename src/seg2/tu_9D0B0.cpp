@@ -57,7 +57,7 @@ INCLUDE_ASM("src/seg2/tu_9D0B0", func_800D4DA0);
 
 #ifdef NON_MATCHING
 void Unk_800D5E54::func_800D4E54(Unk_800B55D8* handler, ControllerDevice* dev) {  // differs: the handler and device swap registers; float zero kept in another register
-    Unk_80004458_Base* q = &handler->queue;
+    InputDevice::Callback* q = &handler->queue;
     f32 x = dev->getAxisValue(1);
     f32 y = dev->getAxisValue(2);
     f32 ax;
@@ -80,45 +80,45 @@ void Unk_800D5E54::func_800D4E54(Unk_800B55D8* handler, ControllerDevice* dev) {
     if (x != 0.0f) {
         if (x > 0.0f) {
             if (D_80127704 < 0.0f) {
-                q->vfunc2((s32)dev, dev->func_80041814()[1], 0);
+                q->onReleased(dev, dev->func_80041814()[1], 0);
             }
             if (D_80127704 <= 0.0f) {
-                q->vfunc1((s32)dev, dev->func_80041814()[0], 0);
+                q->onPressed(dev, dev->func_80041814()[0], 0);
             }
         } else {
             if (D_80127704 > 0.0f) {
-                q->vfunc2((s32)dev, dev->func_80041814()[0], 0);
+                q->onReleased(dev, dev->func_80041814()[0], 0);
             }
             if (D_80127704 >= 0.0f) {
-                q->vfunc1((s32)dev, dev->func_80041814()[1], 0);
+                q->onPressed(dev, dev->func_80041814()[1], 0);
             }
         }
     } else if (D_80127704 < 0.0f) {
-        q->vfunc2((s32)dev, dev->func_80041814()[1], 0);
+        q->onReleased(dev, dev->func_80041814()[1], 0);
     } else if (D_80127704 > 0.0f) {
-        q->vfunc2((s32)dev, dev->func_80041814()[0], 0);
+        q->onReleased(dev, dev->func_80041814()[0], 0);
     }
 
     if (y != 0.0f) {
         if (y > 0.0f) {
             if (D_80127708 < 0.0f) {
-                q->vfunc2((s32)dev, dev->func_80041814()[2], 0);
+                q->onReleased(dev, dev->func_80041814()[2], 0);
             }
             if (D_80127708 <= 0.0f) {
-                q->vfunc1((s32)dev, dev->func_80041814()[3], 0);
+                q->onPressed(dev, dev->func_80041814()[3], 0);
             }
         } else {
             if (D_80127708 > 0.0f) {
-                q->vfunc2((s32)dev, dev->func_80041814()[3], 0);
+                q->onReleased(dev, dev->func_80041814()[3], 0);
             }
             if (D_80127708 >= 0.0f) {
-                q->vfunc1((s32)dev, dev->func_80041814()[2], 0);
+                q->onPressed(dev, dev->func_80041814()[2], 0);
             }
         }
     } else if (D_80127708 < 0.0f) {
-        q->vfunc2((s32)dev, dev->func_80041814()[2], 0);
+        q->onReleased(dev, dev->func_80041814()[2], 0);
     } else if (D_80127708 > 0.0f) {
-        q->vfunc2((s32)dev, dev->func_80041814()[3], 0);
+        q->onReleased(dev, dev->func_80041814()[3], 0);
     }
 
     D_80127704 = x;
@@ -174,7 +174,7 @@ void Unk_800D5E54::func_800D5358(s32 i) {  // differs: loop and pointer register
     }
     for (s32 port = 0; port < 1; port++) {
         dev = input->entries[port];
-        if (dev == NULL || (Unk_800B55D8*)dev->handler != h) {
+        if (dev == NULL || dev->handler != &h->queue) {
             continue;
         }
         for (a = 0; a < 2; a++) {
@@ -188,13 +188,13 @@ void Unk_800D5E54::func_800D5358(s32 i) {  // differs: loop and pointer register
         }
     }
     dev = input->unk3C;
-    if (dev != NULL && (Unk_800B55D8*)dev->handler == h) {
+    if (dev != NULL && dev->handler == &h->queue) {
         for (a = 0; a < 2; a++) {
             axes[a] += dev->getAxisValue(1 << a) * 0.0625f;
         }
     }
     dev = input->unk38;
-    if (dev != NULL && (Unk_800B55D8*)dev->handler == h) {
+    if (dev != NULL && dev->handler == &h->queue) {
         for (a = 0; a < 2; a++) {
             if (dev->getButtonState(h->unk34[a].unk0)) {
                 axes[a] += 1.0f;
@@ -270,7 +270,7 @@ void Unk_800D5E54::func_800D5760(s32 handler, s32 device) {  // differs: the map
         dev->func_80041854(NULL, NULL);
         dev->disable();
     } else if (handlers[handler] != NULL) {
-        dev->handler = (InputDevice::Callback*)handlers[handler];
+        dev->handler = &handlers[handler]->queue;
         dev->hasAnalogHooks = 1;
         dev->enable();
         dev->func_80041854(Handler_maps(handlers[handler], device)->buttons,

@@ -2476,9 +2476,9 @@ resetStream__12GolBinParser,func,,80040AF0,80040B20,,src/main/tu_40D10,,tentativ
 __12GolBinParser,func,,80040B10,80040B40,,src/main/tu_40D10,,tentative,
 _._12GolBinParser,func,,80040B4C,80040B7C,,src/main/tu_40D10,,tentative,
 func_80040B70,func,,80040B70,80040BA0,,src/main/tu_41770,,auto,"Unk_80004458: reset head, tail, count"
-func_80040B80,func,,80040B80,80040BB0,,src/main/tu_41770,,auto,"Unk_80004458::vfunc3: push, flags 1/1"
-func_80040C20,func,,80040C20,80040C50,,src/main/tu_41770,,auto,Unk_80004458::vfunc2: push
-func_80040CB0,func,,80040CB0,80040CE0,,src/main/tu_41770,,auto,"Unk_80004458::vfunc1: push, flag C"
+func_80040B80,func,,80040B80,80040BB0,,src/main/tu_41770,,auto,"Unk_80004458::onRepeat (InputDevice::Callback slot 3): queue, pressed and repeat"
+func_80040C20,func,,80040C20,80040C50,,src/main/tu_41770,,auto,Unk_80004458::onReleased (InputDevice::Callback slot 2): queue
+func_80040CB0,func,,80040CB0,80040CE0,,src/main/tu_41770,,auto,"Unk_80004458::onPressed (InputDevice::Callback slot 1): queue, pressed"
 func_80040D4C,func,,80040D4C,80040D7C,,src/main/tu_41770,,auto,Unk_80004458: push (NULL when full)
 func_80040DDC,func,,80040DDC,80040E0C,,src/main/tu_41770,,auto,Unk_80004458: pop newest
 func_80040E20,func,,80040E20,80040E50,,src/main/tu_41770,,auto,Unk_80004458: pop oldest

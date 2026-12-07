@@ -330,7 +330,7 @@ s32 Unk_800B5918::vfunc3() {
         } else {
             Unk_80004458_Entry* e = queue.func_80040E20();
             event = func_800D483C(e);
-            time = e->unk8;
+            time = e->time;
         }
         if (recorder != NULL) {
             recorder->func_800CB1AC(event, time);

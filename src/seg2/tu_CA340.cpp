@@ -16,7 +16,7 @@
 // above D_8012765C instead.
 void Unk_800B9528::vfunc26(s32 steps) {
     if (desc->kind == 9) {
-        Vec3f pos = *(Vec3f*)D_8012765C;
+        Vec3f pos = D_8012765C->pos;
         pos.z += 1.0f;
         vfunc32(&pos, 1);
         return;

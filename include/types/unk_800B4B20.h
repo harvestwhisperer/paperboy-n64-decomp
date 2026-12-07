@@ -72,7 +72,7 @@ class Unk_800B4B20 : public Unk_800B9300 {
     void func_800D0338(f32 value) asm("func_800D0338");
     void func_800D0340(Vec3f* out) asm("func_800D0340");
     void func_800D0430(f32 angle) asm("func_800D0430");
-    void func_800D04D0(f32* point, f32* out) asm("func_800D04D0");
+    void func_800D04D0(Vec3f* point, Vec3f* out) asm("func_800D04D0");
     void func_800D0514(Vec3f* v) asm("func_800D0514");
     void func_800D0534(Vec3f* out) asm("func_800D0534");
     void func_800D0554(Vec3f* v) asm("func_800D0554");

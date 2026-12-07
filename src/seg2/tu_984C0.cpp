@@ -110,8 +110,8 @@ void Unk_800B4B20::func_800D0430(f32 angle) {  // differs: float register alloca
 INCLUDE_ASM("src/seg2/tu_984C0", func_800D0430);
 #endif
 
-void Unk_800B4B20::func_800D04D0(f32* point, f32* out) {
-    camera->vfunc9(point, out);
+void Unk_800B4B20::func_800D04D0(Vec3f* point, Vec3f* out) {
+    camera->vfunc9(&point->x, &out->x);
 }
 
 f32 func_800D0500(f32 a, f32 b, f32 c) {
