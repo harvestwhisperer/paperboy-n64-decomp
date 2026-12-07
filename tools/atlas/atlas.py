@@ -51,7 +51,7 @@ CODE_TYPES = {"asm", "c", "cpp", "hasm", "textbin", "ultralib"}
 # Trees that rename/reconcile rewrite. asm/ and build/ are regenerated, never edited.
 REWRITE_DIRS = ["src", "lib", "boot", "include", "docs", "research"]
 # The roadmap, pass plans and merge notes record names as they were: renames leave them alone.
-REWRITE_SKIP = ("docs/roadmap.md", "research/decomp/pass*")
+REWRITE_SKIP = ("docs/roadmap.md", "research/decomp/pass*", "research/naming/*")
 REWRITE_EXT = {".c", ".cpp", ".h", ".hpp", ".inc", ".md", ".txt", ".s", ".csv", ".tsv"}
 
 # Symbol names are linker names: C++ symbols keep their SN (cfront-style) mangling, which uses

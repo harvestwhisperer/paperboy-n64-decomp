@@ -33,6 +33,10 @@ tools/atlas/atlas.py rename OLD NEW "why" [--tentative]
 tools/atlas/atlas.py rename --map FILE      many at once: TSV `old new status why` (status named|tentative|lib)
 tools/atlas/atlas.py tu-rename OLD NEW "why"  rename a TU id (journaled too); or tu-rename --map FILE (TSV `old new why`)
 tools/atlas/atlas.py reconcile              re-apply all journaled renames (fixes stale references after merges)
+tools/atlas/method_rename.py MAP           name C++ methods (`method func_X newName`) and virtual slots
+                                            (`vslot Root::vfuncN newName`): renames the identifier in the
+                                            C++ (overrides and call sites too), drops the asm labels, and
+                                            gives each row the mangled name the compiler reports (-gstabs+)
 tools/atlas/atlas.py absorb BASE SIZE [ELEM ...]  make BASE one object of SIZE bytes: delete the rows of the
                                             labels inside it (same offset in every version); then the C uses its fields
 ```
@@ -96,7 +100,8 @@ Columns: `name,kind,seg,us,pal,size,tu,scope,status,notes`
   vtables it emits). Constructors and destructors take their mangled names with the class's
   name (`__12Unk_800009F0`, `_._12Unk_800009F0`; a destructor cannot carry an asm label), and
   so does the vtable (`_vt.12Unk_800009F0`). `atlas.py rename` keeps such names `auto`.
-  Once a method is named, its row takes the mangled name and the asm label goes.
+  Once a method is named, its row takes the mangled name and the asm label goes. `tools/atlas/method_rename.py`
+  does both.
 ### Descriptive names
 
 - Library code, and game code taken from a library or SDK sample: the library's own spelling
