@@ -353,9 +353,6 @@ func_8012D5B8,src/seg3/tu_F5430,1,matches; needs its atlas name (_._12Unk_801296
 func_80133DE0,src/seg3/tu_FC110,2,the ROM passes GolRenderDevice::vfunc34 a sixth argument (0) its declaration lacks
 func_80134158,src/seg3/tu_FC110,1,matches; needs its atlas name (_._12Unk_8013419C)
 func_80134678,src/seg3/tu_FC500,1,matches; needs its atlas name (_._12Unk_801346BC)
-func_8012D5E8,src/seg3/tu_F5430,1,matches; needs its atlas name (__12Unk_801296E8)
-func_8012D934,src/seg3/tu_F5430,1,matches; needs its atlas name (__12Unk_8012D934)
-func_80133D84,src/seg3/tu_FBD10,1,matches; needs its atlas name (__12Unk_80129DA0)
 func_80131B3C,src/seg3/tu_F9800,1,matches; needs its atlas name (_._12Unk_80129AF0)
 func_80131E64,src/seg3/tu_F9800,1,matches; needs its atlas name (_._12Unk_80129B60)
 func_801335D4,src/seg3/tu_FB4B0,1,matches; needs its atlas name (_._12Unk_80129D10)
