@@ -5303,8 +5303,8 @@ seg3	8012D848	func_8012D848	8012DA58	func_8012D848	same	1.000	36	36	asm/us/nonma
 seg3	8012D8D8	func_8012D8D8	8012DAE8	func_8012D8D8	same	1.000	20	20	asm/us/nonmatchings/src/seg3/tu_F5430/func_8012D8D8.s
 seg3	8012D928	func_8012D928	8012DB38	func_8012D928	same	1.000	3	3	asm/us/nonmatchings/src/seg3/tu_F5430/func_8012D928.s
 seg3	8012D934	func_8012D934	8012DB44	func_8012D934	same	1.000	5	5	asm/us/nonmatchings/src/seg3/tu_F5430/func_8012D934.s
-seg3	8012D950	func_8012D950	8012DB60	func_8012D950	same	1.000	54	54	asm/us/nonmatchings/src/seg3/tu_F5C80/func_8012D950.s
-seg3	8012DA28	func_8012DA28	8012DC38	func_8012DA28	same	1.000	77	77	asm/us/nonmatchings/src/seg3/tu_F5C80/func_8012DA28.s
+seg3	8012D950	__12Unk_801299F0	8012DB60	__12Unk_801299F0	same	1.000	54	54	asm/us/nonmatchings/src/seg3/tu_F5C80/func_8012D950.s
+seg3	8012DA28	_._12Unk_801299F0	8012DC38	_._12Unk_801299F0	same	1.000	77	77	asm/us/nonmatchings/src/seg3/tu_F5C80/func_8012DA28.s
 seg3	8012DB5C	func_8012DB5C	8012DD6C	func_8012DB5C	same	1.000	61	61	asm/us/nonmatchings/src/seg3/tu_F5C80/func_8012DB5C.s
 seg3	8012DC50	func_8012DC50	8012DE60	func_8012DC50	same	1.000	375	375	asm/us/nonmatchings/src/seg3/tu_F5C80/func_8012DC50.s
 seg3	8012E22C	func_8012E22C	8012E43C	func_8012E22C	same	1.000	470	470	asm/us/nonmatchings/src/seg3/tu_F5C80/func_8012E22C.s

@@ -75,10 +75,6 @@ s32 D_801481A0 = -1;
 // tu_FC500's destructor, still under its placeholder name.
 asm(".set _._12Unk_801346BC, func_80134678\n");
 
-// The constructor and destructor keep their atlas names until the rename.
-asm(".globl func_8012D950\n.set func_8012D950, __12Unk_801299F0\n"
-    ".globl func_8012DA28\n.set func_8012DA28, _._12Unk_801299F0\n");
-
 Unk_801299F0::Unk_801299F0() {
     func_8012DB5C();
 }

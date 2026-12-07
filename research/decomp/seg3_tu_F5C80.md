@@ -1,7 +1,7 @@
 # src/seg3/tu_F5C80 — Unk_801299F0, the scene (".ceb" loader, effects)
 
 ## Summary
-- Purpose: `Unk_801299F0` (vtable `D_801299F0`, 0x228 bytes), a scene read from a binary
+- Purpose: `Unk_801299F0` (vtable `_vt.12Unk_801299F0`, 0x228 bytes), a scene read from a binary
   `<name>.ceb` (`GolBinParser`) or a text file (`Unk_80001910`, extension from the parser) by
   `func_8012DC50`. Its tokens: 0x27 `.emb` sets (tu_FD0A0's `Unk_80129ED0`, each with a
   tu_10FA40 `Unk_8012D0D0`), 0x28 string tables (`GolStringTable`, `<name>.srf`), 0x29 fonts
@@ -24,7 +24,7 @@
 - Strings: `""` (assert), `.ceb`, `.srf`, `Unable to open: `, `: Unable to find effect`; float
   0.001f. All are literals.
 - Data owned: `.rodata` the literals, two jump tables, the compiler's local copy of
-  `_vt.12Unk_80001910` (`D_80129940`, static), `_vt.12Unk_801299F0` (`D_801299F0`); `.data`
+  `_vt.12Unk_80001910` (`D_80129940`, static), `_vt.12Unk_801299F0` (`_vt.12Unk_801299F0`); `.data`
   `D_801481A0` (heap id, -1; then linker junk, `pad/seg3_801481A4`). The object carries every
   section now.
 - Types: `include/types/unk_801299F0.h` (`Unk_801299F0`, `Unk_801299F0_Base`). Stand-ins for
@@ -37,8 +37,8 @@
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `func_8012D950` | constructor (listener, 19 name tables, `func_8012DB5C`) | tu_88A80 | matching (alias of `__12Unk_801299F0`) | `__12Unk_801299F0` |
-| `func_8012DA28` | destructor (`func_8012E22C`, name tables) | vtable | matching (alias) | `_._12Unk_801299F0` |
+| `__12Unk_801299F0` | constructor (listener, 19 name tables, `func_8012DB5C`) | tu_88A80 | matching (alias of `__12Unk_801299F0`) | `__12Unk_801299F0` |
+| `_._12Unk_801299F0` | destructor (`func_8012E22C`, name tables) | vtable | matching (alias) | `_._12Unk_801299F0` |
 | `func_8012DB5C` | clears every count and pointer | ctor, `func_8012E22C` | matching | |
 | `func_8012DC50` | loads a scene (platform, device, sound player, movie set, name, binary) | tu_88A80 | matching | |
 | `func_8012E22C` | frees everything | dtor, `func_8012DC50` | matching | |
@@ -66,7 +66,7 @@
   camera): tu_88A80 casts it.
 
 ## Reported to the coordinator
-- Renames: `func_8012D950 __12Unk_801299F0`, `func_8012DA28 _._12Unk_801299F0`,
-  `D_801299F0 _vt.12Unk_801299F0` (auto); then delete the `.set` aliases in tu_F5C80.cpp.
+- Renames: `__12Unk_801299F0 __12Unk_801299F0`, `_._12Unk_801299F0 _._12Unk_801299F0`,
+  `_vt.12Unk_801299F0 _vt.12Unk_801299F0` (auto); then delete the `.set` aliases in tu_F5C80.cpp.
 - Class name: tu_88A80's `Unk_8012D950` (forward declaration and `Unk_800B1C40::player`) is
   this class, `Unk_801299F0` (vtable rule).

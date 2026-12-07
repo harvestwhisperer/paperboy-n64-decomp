@@ -8435,7 +8435,7 @@ D_80129844,rodata,,80129844,80129A54,,src/seg3/tu_F5C80,literal,auto,: Unable to
 jtbl_80129860,rodata,,80129860,80129A70,,src/seg3/tu_F5C80,literal,auto,func_8012FFFC element-kind switch
 D_80129938,rodata,,80129938,80129B48,,src/seg3/tu_F5C80,literal,auto,0.001f (ms to s)
 D_80129940,rodata,,80129940,80129B50,,src/seg3/tu_F5C80,static,auto,local copy of _vt.12Unk_80001910 (the compiler emits it in each TU that constructs one)
-D_801299F0,rodata,,801299F0,80129C00,,src/seg3/tu_F5C80,global,auto,_vt.12Unk_801299F0 (the scene; rename pending)
+_vt.12Unk_801299F0,rodata,,801299F0,80129C00,,src/seg3/tu_F5C80,global,auto,_vt.12Unk_801299F0 (the scene; rename pending)
 jtbl_80129A60,rodata,,80129A60,80129C70,,src/seg3/tu_F9800,,auto,
 D_80129AF0,rodata,,80129AF0,80129D00,,src/seg3/tu_F9800,,auto,
 D_80129B40,rodata,,80129B40,80129D50,,src/seg3/tu_F9800,,auto,
@@ -9023,8 +9023,8 @@ func_8012D848,func,,8012D848,8012DA58,,src/seg3/tu_F5430,,auto,
 func_8012D8D8,func,,8012D8D8,8012DAE8,,src/seg3/tu_F5430,,auto,
 func_8012D928,func,,8012D928,8012DB38,,src/seg3/tu_F5430,,auto,
 func_8012D934,func,,8012D934,8012DB44,,src/seg3/tu_F5430,,auto,
-func_8012D950,func,,8012D950,8012DB60,,src/seg3/tu_F5C80,,auto,
-func_8012DA28,func,,8012DA28,8012DC38,,src/seg3/tu_F5C80,,auto,
+__12Unk_801299F0,func,,8012D950,8012DB60,,src/seg3/tu_F5C80,,auto,
+_._12Unk_801299F0,func,,8012DA28,8012DC38,,src/seg3/tu_F5C80,,auto,
 func_8012DB5C,func,,8012DB5C,8012DD6C,,src/seg3/tu_F5C80,,auto,
 func_8012DC50,func,,8012DC50,8012DE60,,src/seg3/tu_F5C80,,auto,
 func_8012E22C,func,,8012E22C,8012E43C,,src/seg3/tu_F5C80,,auto,

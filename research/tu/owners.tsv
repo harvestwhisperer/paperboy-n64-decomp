@@ -2979,7 +2979,7 @@ us_vram	name	section	tu	basis	referenced_by
 80129860	jtbl_80129860	rodata	src/seg3/tu_F5C80	ref	src/seg3/tu_F5C80
 80129938	D_80129938	rodata	src/seg3/tu_F5C80	ref	src/seg3/tu_F5C80
 80129940	D_80129940	rodata	src/seg3/tu_F5C80	ref	src/seg3/tu_F5C80
-801299F0	D_801299F0	rodata	src/seg3/tu_F5C80	ref	src/seg3/tu_F5C80
+801299F0	_vt.12Unk_801299F0	rodata	src/seg3/tu_F5C80	ref	src/seg3/tu_F5C80
 80129A60	jtbl_80129A60	rodata	src/seg3/tu_F9800	ref	src/seg3/tu_F9800
 80129AF0	D_80129AF0	rodata	src/seg3/tu_F9800	ref	src/seg3/tu_F9800
 80129B40	D_80129B40	rodata	src/seg3/tu_F9800	ref	src/seg3/tu_F9800

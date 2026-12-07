@@ -1207,3 +1207,6 @@ date,old,new,reason
 2026-12-06,func_80040CB0,onPressed__12Unk_80004458P11InputDevicell,InputDevice::Callback slot 1 (queues the pressed event); slot names are InputDevice::Callback's
 2026-12-06,func_80040C20,onReleased__12Unk_80004458P11InputDevicell,InputDevice::Callback slot 2 (released)
 2026-12-06,func_80040B80,onRepeat__12Unk_80004458P11InputDevicell,InputDevice::Callback slot 3 (pressed + repeat)
+2026-12-06,func_8012D950,__12Unk_801299F0,constructor of the scene (tu_F5C80; stores _vt.12Unk_801299F0)
+2026-12-06,func_8012DA28,_._12Unk_801299F0,deleting destructor of the scene
+2026-12-06,D_801299F0,_vt.12Unk_801299F0,"the scene vtable, compiled in tu_F5C80"
