@@ -502,6 +502,11 @@ def main() -> int:
             skipped.append(f"{lab}: no stabs entry for {cls}::{new} (overload {idx})")
             continue
         seen.add(lab)
+        if mg == lab:
+            continue  # the label was its mangled name already: only the label went
+        if mg in atlas_names:
+            skipped.append(f"{lab}: {mg} exists in the atlas already; NOT renamed (its label is gone: fix by hand)")
+            continue
         items.append((lab, mg, st, why))
     items += direct
     if labels_kept:

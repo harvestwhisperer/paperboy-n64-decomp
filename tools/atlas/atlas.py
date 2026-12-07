@@ -310,7 +310,16 @@ def word_sub(pairs: dict[str, str]):
         return lambda t: t
     alt = "|".join(re.escape(k) for k in sorted(pairs, key=len, reverse=True))
     rx = re.compile(WORD.format(f"(?:{alt})"))
-    return lambda t: rx.sub(lambda m: pairs[m.group(0)], t)
+    # a plain name may be followed by a member access (`gHeapPool.bind(`): a dot after it does not
+    # make it part of a longer linker name
+    plain = [k for k in pairs if not linker_only(k)]
+    px = re.compile(r"(?<![A-Za-z0-9_.$])(?:" + "|".join(re.escape(k) for k in sorted(plain, key=len, reverse=True))
+                    + r")(?=\.[A-Za-z_])") if plain else None
+
+    def sub(t):
+        t = rx.sub(lambda m: pairs[m.group(0)], t)
+        return px.sub(lambda m: pairs[m.group(0)], t) if px else t
+    return sub
 
 
 def rewrite_tree(pairs: list[tuple[str, str]]) -> int:
@@ -646,7 +655,9 @@ def cmd_tu_rename(items: list[tuple[str, str, str]]) -> int:
                          (ROOT / f"{old}.s", ROOT / f"{new}.s"),
                          (ROOT / f"{old}.h", ROOT / f"{new}.h"),
                          (ROOT / "research/decomp" / f"{Path(old).name}.md",
-                          ROOT / "research/decomp" / f"{Path(new).name}.md")):
+                          ROOT / "research/decomp" / f"{Path(new).name}.md"),
+                         (ROOT / "research/decomp" / f"{Path(old).parent.name}_{Path(old).name}.md",
+                          ROOT / "research/decomp" / f"{Path(new).parent.name}_{Path(new).name}.md")):
             if src.exists():
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 src.rename(dst)
@@ -655,6 +666,25 @@ def cmd_tu_rename(items: list[tuple[str, str, str]]) -> int:
                     guard = lambda tu: re.sub(r"\W", "_", tu).upper() + "_H"
                     dst.write_text(dst.read_text().replace(guard(old), guard(new)))
     changed += rewrite_tree([(o, n) for o, n in pairs if "/" in o])
+    # a game TU's bare id in prose and comments (`tu_9D0B0`, `seg2_tu_9D0B0` in note names)
+    bare = {}
+    for o, n in pairs:
+        if re.fullmatch(r"src/\w+/tu_[0-9A-F]+", o):
+            seg, ob, nb = Path(o).parent.name, Path(o).name, Path(n).name
+            bare[ob], bare[f"{seg}_{ob}"] = nb, f"{seg}_{nb}"
+    if bare:
+        rx = re.compile(r"(?<![\w/])(" + "|".join(map(re.escape, sorted(bare, key=len, reverse=True))) + r")(?!\w)")
+        for d in REWRITE_DIRS:
+            for p in (ROOT / d).rglob("*") if (ROOT / d).exists() else []:
+                if not p.is_file() or p.suffix not in REWRITE_EXT:
+                    continue
+                if any(p.relative_to(ROOT).match(g) for g in REWRITE_SKIP):
+                    continue
+                text = p.read_text(errors="replace")
+                nw = rx.sub(lambda m: bare[m[1]], text)
+                if nw != text:
+                    p.write_text(nw)
+                    changed += 1
     journal(items)
     print(f"tu-rename: {len(pairs)} TU(s); {changed} file(s) rewritten, {moved} source file(s) moved")
     return 0
