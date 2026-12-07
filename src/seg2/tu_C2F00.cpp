@@ -231,7 +231,7 @@ void Unk_800B9300::vfunc24() {  // differs: the actions loop shape
         actionCount = 0;
     }
     if (script != NULL) {
-        ((Unk_800B8730*)D_801286E0)->func_800F3DFC(script);
+        D_801286E0->func_800F3DFC(script);
         script = NULL;
     }
     if (odb != NULL) {
@@ -786,7 +786,7 @@ void Unk_800B9300::vfunc35(Vec3f* offset, Vec3f* part, const char* name) {  // d
         o->func_800FA4B8();
         o->func_800FEFFC(0);
     } else {
-        o = (Unk_800B9300*)func_800F252C(D_801286E0, (Unk_800CEAC0*)D_801286D0->func_800F1C40(d));
+        o = D_801286E0->func_800F252C(D_801286D0->func_800F1C40(d), 1);
         o->func_80100EB8();
         o->vfunc28();
     }

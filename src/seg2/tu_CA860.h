@@ -14,7 +14,7 @@ extern "C" {
 #endif
 extern Unk_800BA688* D_80128FD8;
 extern void* D_80128710;
-extern void* D_801286E0;
+extern Unk_800B8730* D_801286E0;
 extern Unk_800F79A8* D_80128720;
 extern Unk_800BA688_Trick D_80128740[];
 extern s32 D_80128FD0;

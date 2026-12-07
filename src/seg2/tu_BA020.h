@@ -4,7 +4,7 @@
 #include "common.h"
 
 class Unk_800F1F80;
-struct Unk_800CEAC0;
+class Unk_800F1B78;
 struct Unk_800C79C0;
 
 #ifdef __cplusplus

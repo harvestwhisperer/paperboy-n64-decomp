@@ -14,7 +14,7 @@ class Unk_800B4A38 : public Unk_800B47B0 {
     /* 0x6C */ char unk6C[9];
 
     void func_800CFCB0() asm("func_800CFCB0");
-    virtual void* vfunc1(Unk_800CEAC0* arg, s32 a2) asm("func_800CFE7C");
+    virtual void* vfunc1(Unk_800F1B78* arg, s32 a2) asm("func_800CFE7C");
     void func_800CFE9C() asm("func_800CFE9C");
     void func_800CFEC4(const char* dir, const char* path) asm("func_800CFEC4");
     ~Unk_800B4A38();

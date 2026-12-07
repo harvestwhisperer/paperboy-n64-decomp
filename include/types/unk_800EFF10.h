@@ -5,7 +5,7 @@
 #include "types/vector.h"
 #include "types/gol_bounding_volume.h"
 
-struct Unk_800F252C;
+class Unk_800BB018;
 class Unk_800B8BC8;
 
 // A vector built zeroed and then filled (tu_B78F0 and tu_B4920 build their ray ends with it;
@@ -48,12 +48,12 @@ class Unk_800EFEBC {
 };
 SIZE_ASSERT(Unk_800EFEBC, 0x6C);
 
-// tu_B78F0: ground and ray queries against the collision geometry of the world object
-// (Unk_800F252C) set by func_800EFCCC; the base of Unk_80111504 (tu_D9810), whose one
+// tu_B78F0: ground and ray queries against the collision geometry of the world object set by
+// func_800EFCCC (an Unk_800BB018 whose carried object's track object is the geometry); the base of Unk_80111504 (tu_D9810), whose one
 // instance is also D_801286B0.
 class Unk_800EFF10 {
   public:
-    /* 0x0 */ Unk_800F252C* world;
+    /* 0x0 */ Unk_800BB018* world;
 
     Unk_800EFF10() asm("func_800EFF10");
     ~Unk_800EFF10();
@@ -63,7 +63,7 @@ class Unk_800EFF10 {
     void func_800EF828(Vec3f* pos, TriData* tri, Vec3f* out, s32 useTri, s32 far) asm("func_800EF828");
     s32 func_800EFAE0(Vec3f* a, Vec3f* b, TriData* tri, Vec3f* hit, Vec3f* normal, s32* index) asm("func_800EFAE0");
     s32 func_800EFC40(Vec3f* a, Vec3f* b, TriData* tri, Vec3f* hit) asm("func_800EFC40");
-    void func_800EFCCC(Unk_800F252C* world) asm("func_800EFCCC");
+    void func_800EFCCC(Unk_800BB018* world) asm("func_800EFCCC");
     void func_800EFCD4() asm("func_800EFCD4");
     void func_800EFCDC() asm("func_800EFCDC");
     s32 func_800EFCE4(Vec3f* pos) asm("func_800EFCE4");

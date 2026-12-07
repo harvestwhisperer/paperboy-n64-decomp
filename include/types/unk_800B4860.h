@@ -53,7 +53,7 @@ SIZE_ASSERT(Unk_800CDEF0, 0x5C);
 // (`levels\%s.LDB`/`.LDF`) and score. Its one instance is D_80127330.
 class Unk_800B4860 : public Unk_800B47B0 {
   public:
-    /* 0x48 */ s32 unk48;
+    /* 0x48 */ Unk_800B8730* unk48; // D_801286E0
     /* 0x4C */ Unk_800CDEF0** levels;
     /* 0x50 */ u32 count;
     /* 0x54 */ u32 capacity;
@@ -75,7 +75,7 @@ class Unk_800B4860 : public Unk_800B47B0 {
 
     Unk_800B4860() asm("__12Unk_800B4860");
     ~Unk_800B4860();
-    virtual void* vfunc1(Unk_800CEAC0* arg, s32 a2) asm("func_800CDA50");
+    virtual void* vfunc1(Unk_800F1B78* arg, s32 a2) asm("func_800CDA50");
     virtual void* vfunc2() asm("func_800CDD7C");
 
     void func_800CC6C0(const char* path) asm("func_800CC6C0");
@@ -129,7 +129,7 @@ class Unk_800B4860 : public Unk_800B47B0 {
     s32 func_800CDD4C() asm("func_800CDD4C");
     s32 func_800CDD58() asm("func_800CDD58");
     Unk_800CDEF0* func_800CDD64(s32 i) asm("func_800CDD64");
-    s32 func_800CDD88() asm("func_800CDD88");
+    Unk_800B8730* func_800CDD88() asm("func_800CDD88");
     s32 func_800CDDA4() asm("func_800CDDA4");
 };
 SIZE_ASSERT(Unk_800B4860, 0x9C);

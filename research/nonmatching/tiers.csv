@@ -171,7 +171,7 @@ func_8010564C,src/seg2/tu_CA860,3,unverified draft (switches and the font sizes)
 func_80106DA0,src/seg2/tu_CA860,1,the slot goes to $a2 (the ROM keeps it there across the call)
 func_800F4400,src/seg2/tu_BA380,1,register swap: the ROM keeps flags in a1 (vfunc27 takes no argument)
 func_800F7DC0,src/seg2/tu_BFF50,2,"the parents are compared through a0/a1 copies in the ROM; branch layout"
-func_800F8064,src/seg2/tu_BFF50,3,"draft; func_800F252C takes a third argument (1), not in its declaration yet"
+func_800F8064,src/seg2/tu_BFF50,3,"draft: frame 0x50 bytes larger, flag test and register allocation"
 func_800F89F8,src/seg2/tu_BFF50,3,"draft: clamp loop and literal order differ (0x2EC vs 0x2DC)"
 func_800F8CD4,src/seg2/tu_BFF50,3,"draft: per-node matrix maths unverified"
 func_800F9BF8,src/seg2/tu_BFF50,1,"second name copy's arguments set in the other order (delay slots)"

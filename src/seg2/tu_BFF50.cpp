@@ -14,6 +14,7 @@
 #include "types/unk_8011AFC4.h"
 #include "types/unk_80111504.h"
 #include "types/unk_800B4860.h"
+#include "types/unk_800B8730.h"
 #include "types/unk_80002C58.h"
 #include "types/unk_800BD420.h"
 #include "types/gol_model_entity.h"
@@ -154,7 +155,7 @@ void Unk_800B8BC8::func_800F7F70(Unk_800B8BC8* parent) {
 // Makes the object `name` of the object list and attaches it to this one: placed at `local`
 // (in this object's frame), turned like this object, with this object's vfunc33 vector plus
 // its forward/side/up axes scaled by `axes`.
-void Unk_800B8BC8::vfunc35(Vec3f* axes, Vec3f* local, const char* name) {  // differs: draft; func_800F252C takes a third argument (1)
+void Unk_800B8BC8::vfunc35(Vec3f* axes, Vec3f* local, const char* name) {  // differs: draft
     char buf[0x58];
     Vec3f pos;
     Vec3f vec;
@@ -169,7 +170,7 @@ void Unk_800B8BC8::vfunc35(Vec3f* axes, Vec3f* local, const char* name) {  // di
     Unk_800B8BC8* child;
 
     func_8000D270(buf, name);
-    child = (Unk_800B8BC8*)func_800F252C(D_801286E0, (Unk_800CEAC0*)D_801286D0->func_800F1C40(((Unk_800F537C*)D_80128710)->func_800F5120(buf)));
+    child = D_801286E0->func_800F252C(D_801286D0->func_800F1C40(((Unk_800F537C*)D_80128710)->func_800F5120(buf)), 1);
     if (child->flags & GAMEOBJ_INSTANCED) {
         ((Unk_800B9300*)child)->func_80100EB8();
         child->vfunc28();

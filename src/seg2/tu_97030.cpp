@@ -382,7 +382,7 @@ void Unk_800CFBA0::func_800CF644(Unk_800B1938* unused) {
         limit = elapsed / 1000;
         func_800EB708(D_801286E0);
         D_80128FD8->vfunc42();
-        ((Unk_800B8730*)D_801286E0)->func_800F362C(0x36);
+        D_801286E0->func_800F362C(0x36);
         D_8012765C->func_800D0B70(6);
         D_8012765C->func_800D0338(5.0f);
     }
