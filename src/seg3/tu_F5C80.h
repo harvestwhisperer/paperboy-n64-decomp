@@ -6,6 +6,7 @@
 class Unk_8012D950;
 struct GolWorldEntity;
 struct GolModelEntity;
+class GolStringTable;
 
 extern "C" {
 void func_8013084C(s32 heap);
@@ -15,6 +16,7 @@ void func_80130A4C(Unk_8012D950*, s32);
 GolWorldEntity* func_80130888(Unk_8012D950* player, const char* name);
 GolModelEntity* func_801308A8(Unk_8012D950* player, const char* name);
 GolWorldEntity* func_801308C8(Unk_8012D950* player, const char* name);
+GolStringTable* func_80130858(Unk_8012D950* player, u16 index);
 }
 
 #endif
