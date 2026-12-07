@@ -417,9 +417,9 @@ Open from phase 6:
   | E | behaviour/effect classes, path, text drawer | 163 | 27 | 15 |
 
   Open from pass 4:
-  - [ ] Class names against the rule (rename the class, then its atlas rows): the player
-    `Unk_800BA688` → `Unk_800BA688` (vtable), `Unk_800EB3C8` → `Unk_800EB3C8`, `Unk_800EAE7C` →
-    `Unk_800EAE7C`, `Unk_800F79A8` → `Unk_800F79A8` (constructors; no vtables)
+  - [x] Class names against the rule (`atlas.py class-rename`, 6f879b7): the player
+    `Unk_80128FD8` → `Unk_800BA688` (vtable), `Unk_800EB46C` → `Unk_800EB3C8`, `Unk_800EAEE4` →
+    `Unk_800EAE7C`, `Unk_800F7678` → `Unk_800F79A8` (constructors; no vtables)
   - [ ] Types to unify (casts the merges left; `research/decomp/pass4_merge_notes.md` lists each): `Unk_800CEAC0`
     is `Unk_800F1B78`; `Unk_800F252C` is `Unk_800B9300`; `Unk_800F3CE8` is `Unk_800C6CA0`;
     `Unk_800BC6D0_Owner`, `Unk_8004C158_Owner`, `Unk_80113994_Parent` are `Unk_800B8BC8`;
@@ -445,8 +445,9 @@ Open from phase 6:
     (subclasses of `Unk_800B7570`, now merged); `tu_A2C70`'s and `tu_BA380`'s factories (seg3
     classes); the big state machines (`func_800FBA94`, `func_80109894`, tu_CA860's four, tu_98F50's
     three); L's ten unstarted TUs
-  - [ ] Tools: `atlas.py rename` rewrites a method's C++ name to its mangled name (fix the tool);
-    `reconcile` takes ~10 minutes (1,182 regexes per file); `merge_resolve.py header` re-adds free
+  - [x] Tools: `atlas.py rename` rewrote a method's C++ name to its mangled name, and
+    `reconcile` took ~10 minutes (both fixed in 6f879b7)
+  - [ ] Tools: `merge_resolve.py header` re-adds free
     declarations of functions that became methods (`tools/drop_free_decls.py` removes them after);
     `obj_fit --apply` skips junk tails of 0x10 bytes or more; `compare_func` compares at linked
     addresses, so one grown function shifts every later comparison (a per-function compare
