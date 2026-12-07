@@ -1,0 +1,803 @@
+kind	old	new	status	why
+func	func_800073E0	Pak_NoteNameToAscii	tentative	maps Controller Pak note charset (0x0F space, 0x10 digits, 0x1A letters) to ASCII; reads OSPfsState game_name/ext_name
+func	func_8000752C	Pak_AsciiToNoteName	tentative	inverse: toupper ASCII to Controller Pak note charset for osPfs names
+tu	src/main/tu_7660	src/main/nnsched	named	SDK nnsched.c (nnScCreateScheduler...)
+tu	src/main/tu_7FE0	src/main/pak_note_name	tentative	the two Controller Pak note-name charset converters
+func	func_80007660	Game_InitHeaps	tentative	carves the heap pool D_800768F0 into the subsystem heaps and hands each id to its subsystem
+func	func_80007898	_GLOBAL_.I.gGameContext	tentative	static constructor of D_8006A480 (follows the global's name)
+func	func_800078B8	_GLOBAL_.D.gGameContext	tentative	static destructor of D_8006A480 (follows the global's name)
+func	func_800078DC	Error_Halt	tentative	error code to message ("Out of memory error occured"...), sprintf "%s,\nfile %s, line %d", break 7; __assert's sibling
+func	func_800079F4	Game_Main	tentative	main(argc, argv) called by boot: heap setup, create/run/destroy the GameContext (not `main`: gcc would add __main)
+data	D_8006A480	gGameContext	tentative	the GameContext global (static ctor/dtor pair)
+data	D_8006AAD0	gFrameBufferHeap	tentative	heap id handed to the frame buffer (tu_2C9A0 func_8002BECC)
+data	D_8006AAD4	gDisplayListHeap	tentative	heap id handed to the display-list buffer Unk_8002BD80 and the render context
+data	D_8006AAD8	gFileHeap	tentative	heap id for GolStream's sector buffer and the archive reader
+data	D_8006AADC	gMusicHeap	tentative	heap id handed to the music player (tu_3DE40)
+data	D_8006AAE0	gSongHeap	tentative	heap id handed to the music group and song (tu_3E8E0, tu_3EE50)
+data	D_8006AAE4	gSoundBankHeap	tentative	heap id handed to the sound bank (func_8003F97C), reset per game state
+data	D_8006AAE8	gGameHeap	tentative	the remaining pool: default heap of operator new and every game subsystem
+data	D_8006AAEC	gSurfaceHeap	tentative	heap id handed to the attached 16-bit surface Unk_80003A08
+data	D_80079360	gErrorText	tentative	buffer the error/assert handlers sprintf into before break 7
+method	func_80007A60	mainLoop	tentative	loads seg2, sets every heap id, runs seg2 ctors, loops the game state machine
+func	func_80007CB8	Seg2_RunDestructors	tentative	walks seg2's .dtors list calling each entry
+func	func_80007D14	Seg2_RunConstructors	tentative	walks seg2's .ctors list calling each entry
+method	func_80007D70	shutdown	tentative	stops and deletes the music manager, releases the display
+method	func_80007DE0	startup	tentative	sets the display mode, creates and starts the music manager in GAMEDATA\AUDIO
+method	func_80007EC4	run	tentative	startup, mainLoop, shutdown when the app opened
+method	func_80007F10	destroyApp	tentative	deletes the app object unk48
+method	func_80007F54	createApp	tentative	new Unk_80000B78, opens it with "Paperboy"/"game.jam"; called by main with argc/argv
+method	func_800080F8	getSubContext	tentative	returns &unk54 (the GameSubContext)
+method	func_80008100	getControllerSystem	tentative	returns the app's vfunc13 (N64ControllerSystem)
+method	func_8000812C	getApp	tentative	returns unk48 (the app)
+method	func_80008138	getRenderDevice	tentative	returns the app's unk78 (the render device it stores in vfunc9)
+method	func_80008148	getPlatform	tentative	returns the app's unk6C (the N64 platform factory Unk_80003278)
+method	func_80008158	getGameApp	tentative	returns unk48 (second getter of the app, typed apart in the original?)
+method	func_80008164	isAppOpen	tentative	app flag bit 0 (set by the app's open)
+method	func_80008174	exists	tentative	static: instance pointer D_8006AB04 != 0
+method	func_80008184	instance	tentative	static: returns D_8006AB04
+data	D_8006AAF0	gScreenWidth	tentative	320, passed as the display mode width
+data	D_8006AAF4	gScreenHeight	tentative	240, display mode height
+data	D_8006AAF8	gScreenDepth	tentative	16, display mode bit depth
+data	D_8006AAFC	gArchiveName	tentative	char* to "game.jam", passed to the app's open
+data	D_8006AB00	gCameraFar	tentative	127.0f into GameSubContext unkC0, which the cameras pass to Camera_setFar
+data	D_8006AB04	gGameContextPtr	tentative	the GameContext instance (set by its ctor, cleared by its dtor)
+data	D_8006AB10	gGameSubContext	tentative	the GameSubContext instance (set by its ctor)
+func	func_800081A0	Game_CloseArchives	tentative	closes every archive of the app and returns to "GAMEDATA"
+class	Unk_80000680	GameSessionBase	tentative	base of the per-state game session Unk_800B1938 (create/run/destroy slots, an active flag)
+method	func_80008260	deactivate	tentative	unk8 = 0, unkC = 0; called when the state's session ends
+method	func_8000826C	activate	tentative	unk8 = 1, unkC = 0; called when the state's session starts
+method	func_8000829C	isActive	tentative	returns unk8 (the active flag)
+vslot	Unk_80000680::vfunc13	runFrame	tentative	Unk_800B1938's: pause menu, then calls vfunc14
+vslot	Unk_80000680::vfunc14	update	tentative	Unk_800B1938's: the session's per-frame work (UI command switch)
+vslot	Unk_80000680::vfunc16	create	tentative	called with ("paperboy.udb", 1): creates the session's subsystems
+vslot	Unk_80000680::vfunc17	destroy	tentative	destroys the session's subsystems before delete
+vslot	Unk_80000680::vfunc18	run	tentative	the state's per-frame entry (Unk_800BFF2C::func_800BFE30); calls vfunc13
+class	Unk_800009F0	GameComponent	tentative	base with twelve empty virtuals shared by GameContext and GameSessionBase
+method	func_8000843C	resetProgress	tentative	new level-entry array, reset unlocked levels, player name "PLAYER" (new game)
+method	func_800085B8	init	tentative	allocates the 0x1C level entries, reads \GameData\nothing.txt, opens levels 0, 1, 3
+method	func_8000872C	getScoreTotal	tentative	sums each level's score and rating bonus
+method	func_8000884C	takeDamage	tentative	lowers health unkFE (low-health sound, killPlayer at 0), updates the IHLT gauge
+method	func_80008938	updateUnlockedLevels	tentative	recomputes which levels are open (unk24) from scores and level flags
+method	func_80008B88	resetUnlockedLevels	tentative	clears unk24, opens levels 0, 1, 3
+method	func_80008BCC	finishLevel	tentative	after the last level (0x1B, all done) state 6 "GAMEEND", else state 1
+method	func_80008C58	advanceState	tentative	state = next state, next = 0
+method	func_80008C68	getNextState	tentative	returns unk4
+method	func_80008C74	getState	tentative	returns unk0
+method	func_80008C80	setNextState	tentative	unk4 = arg
+method	func_80008CE4	setLevelFlag	tentative	sets bit N of the current level's flags (unk13C)
+method	func_80008D3C	testLevelFlag	tentative	tests bit N of the current level's flags
+method	func_80008D78	testLevelFlagAt	tentative	tests bit N of level idx's flags
+method	func_80008DB8	killPlayer	tentative	player vfunc44(0xCD), sends event 0x2E: health reached 0
+method	func_80008E80	addLives	tentative	unkFC (lives, starts at unkFD = 3) += delta
+method	func_80008E90	addLife	tentative	unkFC += 1
+method	func_80008EA0	resetLives	tentative	unkFC = unkFD (3)
+method	func_80008EAC	resetHealth	tentative	unkFE = unkFF (max health 0x64)
+method	func_80008EB8	addHealth	tentative	raises health up to unkFF, updates the IHLT gauge
+method	func_80008F48	setHelpPage	tentative	unk158 = the help page tu_A2470 opens
+method	func_80008F50	countLevelFlags	tentative	popcount of level idx's flag bits
+method	func_80008FA8	destroy	tentative	deletes the level entries and the helper objects it created
+method	func_800090BC	createHelpers	tentative	creates the seg2 helper objects unk9C..unkAC once
+class	Unk_80000830	GameMusic	tentative	the game's music player subclass: loads GAMEMSC from GAMEDATA\AUDIO\AUDION64, plays songs
+method	func_80009210	stopSong	tentative	stops and frees the current song
+method	func_80009270	playSong	tentative	starts song N (track) from the music group
+method	func_800092F8	shutdown	tentative	stops, frees the group, shuts the player down
+method	func_80009350	init	tentative	initialises the player with N channels, loads GAMEMSC
+method	func_800094A0	instance	tentative	static: returns D_8006AB20
+data	D_8006AB20	gGameMusic	tentative	the GameMusic instance (ctor sets, dtor clears)
+tu	src/main/tu_8260	src/main/game_main	tentative	heap setup, the GameContext global, error/assert handlers, main
+tu	src/main/tu_8660	src/main/game_context	tentative	GameContext methods
+tu	src/main/tu_8DA0	src/main/game_close_archives	tentative	one function: closes the app's archives
+tu	src/main/tu_8E30	src/main/game_session_base	tentative	Unk_80000680 (GameSessionBase)
+tu	src/main/tu_8EB0	src/main/game_sub_context	tentative	GameSubContext
+tu	src/main/tu_9E10	src/main/game_music	tentative	Unk_80000830 (GameMusic)
+tu	src/main/tu_D260	src/main/game_component	tentative	the twelve empty virtuals of Unk_800009F0 (GameComponent)
+method	func_8000C6C0	closeArchives	tentative	closes each of the unk68 archives (inlined by Game_CloseArchives)
+method	func_8000C7AC	releaseDisplay	tentative	non-virtual wrapper calling vfunc10 (closeDisplay)
+method	func_8000C9B8	reset	tentative	clears every field (the destructor's body)
+method	func_8000C9F8	getFlags	tentative	returns unk0 (open/display flags)
+method	func_8000CA04	getArchive	tentative	returns &archives[idx]
+method	func_8000CA54	getArchiveCount	tentative	returns unk68, the number of open archives
+method	func_8000CA84	setMaxFrameTicks	tentative	unk94: the cap vfunc12 applies to the frame time
+method	func_8000CA8C	getMaxFrameTicks	tentative	returns unk94
+method	func_8000CA98	getFrameTicks	tentative	returns unk90, the last frame's time (osGetTime delta / 46875)
+method	func_8000CAA4	getTimeStamp	tentative	returns unk8C (osGetTime / 1000000, set each frame)
+method	func_8000CAB0	getRenderDevice	tentative	returns unk78, the draw state's render device stored by vfunc9
+method	func_8000CABC	getRenderSurface	tentative	returns unk74, the render device's vfunc6 surface
+method	func_8000CAC8	getDrawState	tentative	returns unk70
+method	func_8000CAD4	getPlatform	tentative	returns unk6C (the N64 platform factory)
+method	func_8000CAFC	isDisplayOpen	tentative	flag 2, set by vfunc9 and cleared by vfunc10
+method	func_8000CB08	isOpen	tentative	flag 1, set by vfunc2 (open)
+vslot	GolApp::vfunc1	swapBuffers	tentative	calls the draw state's vfunc7 (display surface swap)
+vslot	GolApp::vfunc2	open	tentative	N64App's: (title, doInit) opens the ROM archive, creates the draw state, sets flag 1
+vslot	GolApp::vfunc3	close	tentative	N64App's: closeDisplay, clears the flags; the destructor calls it
+vslot	GolApp::vfunc4	createDrawState	tentative	N64App's: platform = &inner, draw state = inner.vfunc1()
+vslot	GolApp::vfunc5	releaseDrawState	tentative	N64App's: clears unk6C and unk70
+vslot	GolApp::vfunc6	startControllers	tentative	N64App's: gives the controller system the scheduler and starts it
+vslot	GolApp::vfunc7	stopControllers	tentative	N64App's: controller system shutdown
+vslot	GolApp::vfunc8	setDisplayMode	tentative	(w, h, depth, flags) forwards to vfunc9
+vslot	GolApp::vfunc9	openDisplay	tentative	N64App's: stores w/h/depth, sets the draw state's mode, render device, flag 2, starts controllers
+vslot	GolApp::vfunc10	closeDisplay	tentative	N64App's: clears the device pointers, closes the draw state, clears flag 2
+vslot	GolApp::vfunc12	updateFrame	tentative	N64App's: frame time from osGetTime (capped by unk94), polls the controllers
+vslot	GolApp::vfunc13	getControllerSystem	tentative	N64App's: returns the embedded N64ControllerSystem
+vslot	GolApp::vfunc14	getVideoFlags	tentative	N64App's: draw-state flags from the app flags and osTvType (0x10 PAL, 0x100000 MPAL)
+class	Unk_80000B78	N64App	tentative	the game's GolApp: LJAM archive in ROM, N64 platform, N64ControllerSystem, osTvType (N64* like N64Camera)
+method	func_8000CDD8	openRomArchive	tentative	opens jam_ROM_START..romfill_ROM_START as the app's archive and file source
+func	func_8000CB30	_GLOBAL_.I.gN64Platform	tentative	static constructor of D_80079460 (follows the global's name)
+func	func_8000CB60	_GLOBAL_.D.gN64Platform	tentative	static destructor of D_80079460 (follows the global's name)
+data	D_80079460	gN64Platform	tentative	static Unk_80003278 (the N64 platform with its draw state at +8)
+class	Unk_80000BF8	GolPlatform	tentative	abstract platform: slot 1 the draw state, 2-14 create platform objects, 15-27 delete them (N64 subclass Unk_80003278)
+vslot	Unk_80000BF8::vfunc1	getDrawState	tentative	Unk_80003278's returns its embedded draw state
+vslot	Unk_80000BF8::vfunc2	createSceneResources	tentative	news an Unk_80003AD8 (scene resources .tdf/.mdf/...)
+vslot	Unk_80000BF8::vfunc3	createTextureTable	tentative	news an Unk_800034F8 (texture table)
+vslot	Unk_80000BF8::vfunc4	createMaterialSet	tentative	news an Unk_80002BC8 (material set)
+vslot	Unk_80000BF8::vfunc5	createVertexModel	tentative	news an Unk_80002C58 (vertex-array model)
+vslot	Unk_80000BF8::vfunc6	createTransformTree	tentative	news an Unk_80003140 (GolTransform hierarchy)
+vslot	Unk_80000BF8::vfunc7	createBspTree	tentative	news an Unk_800BCC90 (.bdb BSP tree)
+vslot	Unk_80000BF8::vfunc8	createCamera	tentative	news an N64Camera
+vslot	Unk_80000BF8::vfunc9	createRenderDevice	tentative	news an Unk_80003560 (render device)
+vslot	Unk_80000BF8::vfunc10	createTiledImage	tentative	news an Unk_80002A78 (tiled image)
+vslot	Unk_80000BF8::vfunc11	createFont	tentative	news an Unk_80002A08 (N64 font)
+vslot	Unk_80000BF8::vfunc12	createBillboard	tentative	news an Unk_800031C0 (GolBillboard subclass)
+vslot	Unk_80000BF8::vfunc13	createTiledTextureSet	tentative	news an Unk_80002AC8 (tiled texture set)
+vslot	Unk_80000BF8::vfunc14	createFontTable	tentative	news an Unk_800029A8 (font table)
+vslot	Unk_80000BF8::vfunc15	destroySceneResources	tentative	deletes what vfunc2 made
+vslot	Unk_80000BF8::vfunc16	destroyTextureTable	tentative	deletes what vfunc3 made
+vslot	Unk_80000BF8::vfunc17	destroyMaterialSet	tentative	deletes what vfunc4 made
+vslot	Unk_80000BF8::vfunc18	destroyVertexModel	tentative	deletes what vfunc5 made
+vslot	Unk_80000BF8::vfunc19	destroyTransformTree	tentative	deletes what vfunc6 made
+vslot	Unk_80000BF8::vfunc20	destroyBspTree	tentative	deletes what vfunc7 made
+vslot	Unk_80000BF8::vfunc21	destroyCamera	tentative	deletes what vfunc8 made
+vslot	Unk_80000BF8::vfunc22	destroyRenderDevice	tentative	deletes what vfunc9 made
+vslot	Unk_80000BF8::vfunc23	destroyTiledImage	tentative	deletes what vfunc10 made
+vslot	Unk_80000BF8::vfunc24	destroyFont	tentative	deletes what vfunc11 made
+vslot	Unk_80000BF8::vfunc25	destroyBillboard	tentative	deletes what vfunc12 made
+vslot	Unk_80000BF8::vfunc26	destroyTiledTextureSet	tentative	deletes what vfunc13 made
+vslot	Unk_80000BF8::vfunc27	destroyFontTable	tentative	deletes what vfunc14 made
+tu	src/main/tu_D2C0	src/main/gol_app	tentative	GolApp
+tu	src/main/tu_D730	src/main/n64_app	tentative	Unk_80000B78 (N64App) and the static N64 platform
+func	func_8000D150	Str_ParseFixed	tentative	parses "[-]int[.frac]" as 20.12 fixed point, returned as a float
+func	func_8000D270	Name8_Copy	tentative	strncpy 8 chars, NULs every dot
+func	func_8000D2C0	Name8_ToString	tentative	copies an 8-char name field into a terminated string (NULL: "")
+func	func_8000D2FC	Name8_ToBaseName	tentative	the same, cut at a dot (only the first char tested)
+func	func_8000D374	Name8_ICompare	tentative	case-insensitive compare of two 8-char name fields
+func	func_8000D438	Name12_Copy	tentative	strncpy 12 chars
+func	func_8000D454	Name12_ToString	tentative	Name8_ToString for 12 chars
+func	func_8000D490	Name12_ToBaseName	tentative	Name8_ToBaseName for 12 chars
+func	func_8000D508	Name12_ICompare	tentative	Name8_ICompare for 12 chars
+func	func_8000D5CC	Name8_MakeFileName	tentative	builds "name.ext" from an 8-char name and an extension
+func	func_8000D620	Str_AppendBounded	tentative	appends while strlen(dst) < maxLen
+func	func_8000D690	Rand_Seed	tentative	seeds the random table index from osGetTime
+data	D_8006ADE0	gRandTable	tentative	1024 random numbers 0..1023 read in turn
+data	D_8006B5E0	gRandIndex	tentative	read index into gRandTable
+data	D_80000CE4	gEmptyName	tentative	one zero byte standing for a NULL name
+tu	src/main/tu_DD50	src/main/name_utils	tentative	8/12-char name helpers, fixed-point parse, random table
+func	func_8000DAC4	mat4_mul_affine	tentative	4x4 product of affine matrices (3x3 plus translation row)
+func	func_8000DD20	mat43_mul	tentative	the same on 4x3 matrices
+func	func_8000E3E4	mat4_to_quat	tentative	rotation part of a 4x4 to quaternion (sibling of mat3_to_quat)
+func	func_8000E6A0	quat_slerp	tentative	quaternion slerp using the acos table
+func	func_8000E884	vec3_rotate_axis_angle	tentative	builds the axis-angle 3x3 and multiplies the vector
+func	func_8000ED38	vec3_move_toward	tentative	moves pos toward target by speed*dt, returns 1 on arrival
+func	func_8000EF44	mat3_mul_transpose	tentative	3x3 product a * b^T on flat arrays
+func	func_8000F0F8	vec4_reflect	tentative	reflects xyz about n, negates w
+func	func_8000F18C	vec3_reflect	tentative	reflects v about n
+func	func_8000F214	vec4_reflect_swapyz	tentative	vec4_reflect with n's y/z swapped
+func	func_8000F288	vec3_reflect_swapyz	tentative	vec3_reflect with n's y/z swapped
+func	func_8000F2F0	vec3_reflect_plane	tentative	reflects a point in the plane (n, d)
+func	func_8000F380	vec3_mul_mat3	tentative	v * m with v by value
+func	func_8000F620	quat_to_mat4	tentative	quaternion to 4x4 (sibling of quat_to_mat3)
+func	func_8000F858	quat_to_axis_angle	tentative	quaternion to axis and angle
+func	func_8000F95C	quat_from_axis_angle	tentative	axis and angle to quaternion
+func	func_8000F9D8	mat4_from_axis_angle	tentative	axis and angle to 4x4 rotation, zero translation
+func	func_8000FB10	mat43_from_axis_angle	tentative	axis and angle to 4x3
+data	D_8006B5F0	gCosTable	tentative	unreferenced cosine table, 1024 steps over a turn
+data	D_8006C5F0	gAcosTable	tentative	acos over [-1, 1] in 1024 steps (quat_slerp, tu_25B30)
+tu	src/main/tu_E2C0	src/main/math	tentative	matrix, quaternion and vector math
+func	func_8000FDC0	Boot_ParseArgs	tentative	splits the command-line buffer at spaces into argv/argc (max 32)
+func	func_8000FEEC	idle	tentative	SDK sample name: idle thread starting the VI/PI managers and the main thread
+func	func_8000FF88	mainproc	tentative	SDK sample name: main thread, static ctors, heap, argv, Game_Main, static dtors
+func	func_80010000	Boot_RunDestructors	tentative	walks main's .dtors list (link/main_dtors)
+func	func_8001005C	Boot_RunConstructors	tentative	walks main's .ctors list (link/main_ctors)
+data	D_8006D5F0	gHeapSize	tentative	size of the heap pool over RAM after seg3, set by mainproc
+data	D_8006D5F8	gBootStack	tentative	0x2000-byte boot stack; entrypoint's $sp starts at its end
+data	D_800864B0	sArgBuffer	tentative	the command line Boot_ParseArgs splits
+data	D_800865B0	sArgc	tentative	argc passed to Game_Main
+data	D_800865C0	sArgv	tentative	argv[32] passed to Game_Main
+data	D_80086640	sIdleThread	tentative	the idle thread (boot starts it)
+data	D_800867F0	sIdleStack	tentative	the idle thread's 0x2000 stack
+data	D_800887F0	sMainThread	tentative	the main thread (idle starts it)
+data	D_800889A0	sMainStack	tentative	the main thread's 0x4000 stack
+data	D_8008C9A0	sPiMesgBuf	tentative	osCreatePiManager's 32 messages
+data	D_8008CA20	sPiMesgQueue	tentative	osCreatePiManager's queue
+tu	src/main/tu_109C0	src/main/boot	tentative	boot, the idle and main threads, the static ctor/dtor runners, __pure_virtual
+method	func_800100C0	countLines	tentative	1 + number of '\n' in the string
+method	func_80010118	copyLineToName8	tentative	current line into an 8-byte zero-filled u8 name
+method	func_800101A4	copyLineToAscii	tentative	current line into a NUL-terminated u8 string
+method	func_800101F8	copyFrom	tentative	copies a u16 string in if it fits the capacity
+method	func_80010280	copyFromString	tentative	copies another GolString (and its line) in
+method	func_800102FC	equals	tentative	current line equals a u16 string
+method	func_80010374	equalsString	tentative	current line equals another GolString's
+method	func_800103F0	append	tentative	appends a u16 string within the capacity
+method	func_800104B8	appendString	tentative	appends another GolString
+method	func_80010564	nextLine	tentative	moves the line window (unk6..length) to the next '\n'-separated line
+method	func_800105E0	firstLine	tentative	line window to the first line
+method	func_80010640	selectAll	tentative	window over the whole string
+method	func_80010680	attach	tentative	shares another GolString's buffer and capacity
+method	func_800106BC	attachBuffer	tentative	wraps a u16 buffer with a capacity (0: its length + 1)
+method	func_8001075C	charAt	tentative	pointer to character i of the current line
+func	func_800107C4	WStr_ToAscii	tentative	u16 to u8 string copy (as written it never advances the source: bug)
+func	func_800107E8	WStr_FromAscii	tentative	u8 to u16 string
+func	func_80010814	WStr_FromInt	tentative	decimal number to u16 string
+func	func_8001091C	WStr_Equals	tentative	u16 string equality
+func	func_80010944	WStr_Length	tentative	u16 string length
+tu	src/main/tu_10CC0	src/main/gol_string	tentative	GolString and the u16 string helpers
+method	func_80010A10	removeDevice	tentative	unlinks a render device from the list unk18
+method	func_80010A6C	addDevice	tentative	pushes a render device on the list unk18
+method	func_80010C50	getCurrentDevice	tentative	returns unk1C
+vslot	GolCommonDrawState::vfunc10	startRenderContext	tentative	pure; called after the mode is set: Unk_800025D0's starts or resets the N64 render context
+tu	src/main/tu_11570	src/main/gol_common_draw_state	tentative	GolCommonDrawState
+vslot	GolDrawState::vfunc1	applyVideoMode	tentative	pure; Unk_800025D0's picks and sets the VI mode from the flags
+vslot	GolDrawState::vfunc3	enableDitherFilter	tentative	empty here; Unk_800025D0's turns the dither filter on
+vslot	GolDrawState::vfunc4	disableDitherFilter	tentative	empty here; Unk_800025D0's turns the dither filter off
+vslot	GolDrawState::vfunc5	resetMode	tentative	closes if open, marks suspended, setMode again
+vslot	GolDrawState::vfunc6	close	tentative	clears the open flag, releases the surface's buffers
+vslot	GolDrawState::vfunc7	swapBuffers	tentative	the display surface's vfunc6 (swap front/back)
+vslot	GolDrawState::vfunc8	suspend	tentative	sets flag 2, releases the surface's buffers
+vslot	GolDrawState::vfunc9	setMode	tentative	(w, h, depth, flags; 0 = 320x240x16), applyVideoMode, surface allocates
+method	func_80016B90	getWidth	tentative	returns unk0
+method	func_80016B84	getHeight	tentative	returns unk4
+method	func_80016B78	getDepth	tentative	returns unk8 (bits per pixel)
+method	func_80016B9C	getSurface	tentative	returns unk10 (GolDisplaySurface)
+method	func_80016B6C	isOpen	tentative	flag 1, set by setMode, cleared by close
+method	func_80016B60	isSuspended	tentative	flag 2, set by suspend/resetMode, cleared by setMode
+method	func_80016B54	isInterlaced	tentative	flag 4: the VI mode's F (interlaced) variant
+method	func_80016B48	isAntiAliased	tentative	flag 8: the VI mode's A variant
+method	func_80016B3C	isPal	tentative	flag 0x10: PAL VI modes (set from osTvType)
+method	func_80016B30	isGammaOn	tentative	flag 0x20: OS_VI_GAMMA_ON
+method	func_80016B24	isGammaDither	tentative	flag 0x40: OS_VI_GAMMA_DITHER_ON
+method	func_80016B18	isDitherFilter	tentative	sits where the 0x80 (dither filter) test would be but tests 0x40
+method	func_80016B0C	isDivotOn	tentative	flag 0x100: OS_VI_DIVOT_ON
+tu	src/main/tu_17440	src/main/gol_draw_state	tentative	GolDrawState
+tu	src/main/tu_11890	src/main/cmb_model_part_data	tentative	CmbModelPartData
+class	Unk_80000FA0	GolAnimationTable	tentative	the .adb animation table: a GolNameTable of named animations (CmbModelPartData), tracks, keyframes; cf. GolModelMaterialTable
+class	Unk_80000EF0	GolAnimationTextParser	tentative	the text-file parser GolAnimationTable loads with (leaf of Unk_800400C0)
+vslot	Unk_80000FA0::vfunc4	readTracks	tentative	(file) reads the part-track array (token 0x2B)
+vslot	Unk_80000FA0::vfunc5	readAnims	tentative	(file) reads the named CmbModelPartData entries (token 0x2C)
+vslot	Unk_80000FA0::vfunc6	load	tentative	(name, binary) loads the .adb with GolBinParser or the text parser
+method	func_800113CC	mirrorY	tentative	negates y of every animation's vectors and of the keyframes
+func	func_80011500	AnimationTable_SetHeap	tentative	sets the heap id D_8006F600 (called from GameContext::mainLoop with gGameHeap)
+data	D_8006F600	gAnimationTableHeap	tentative	heap id for GolAnimationTable's arrays (-1 until set)
+method	func_80011870	isLoaded	tentative	parts != NULL
+method	func_80011864	getAnimCount	tentative	returns numParts
+method	func_80011844	getAnim	tentative	&parts[idx]
+method	func_80011828	findAnim	tentative	CmbModelPartData by name through the name table
+method	func_800117D8	findAnimIndex	tentative	index of the named entry, -1 if none
+method	func_800117C0	getTrack	tentative	&tracks[idx]
+method	func_800117B4	getTrackCount	tentative	returns numTracks
+method	func_800117AC	getTrackData	tentative	&trackData (the keyframes)
+method	func_80011784	getLastFrame	tentative	parts[idx].field24 - 1 (field24 is the frame count, tu_1F7F0)
+method	func_8001175C	getFrameCount	tentative	parts[idx].field24
+method	func_80011734	getNumFrames	tentative	parts[idx].field24 again (a second accessor)
+method	func_8001170C	getWrapFrames	tentative	parts[idx].field26 (the wrapValue modulus)
+method	func_800116D0	getVelocity	tentative	parts[idx].vel
+method	func_800116A8	getSpeed	tentative	parts[idx].speed
+method	func_80011668	getBounds	tentative	parts[idx].bounds center and radius
+method	func_80011630	getAnimPos	tentative	parts[idx].getPos
+tu	src/main/tu_11B40	src/main/gol_animation_table	tentative	Unk_80000FA0 (GolAnimationTable)
+data	D_8006F610	gBmpExtension	tentative	char* to ".bmp": appended to names without it, returned by GolBmpFile's getExtension
+tu	src/main/tu_12480	src/main/gol_bmp_file	tentative	GolBmpFile
+vslot	GolImgFile::vfunc1	readHeader	tentative	called by open; GolBmpFile's parses the header and palette
+vslot	GolImgFile::vfunc3	open	tentative	(filename) opens the file (asserts with the stream error), clears the format, readHeader
+vslot	GolImgFile::vfunc4	close	tentative	closes the file, frees the palette map; the destructor calls it
+vslot	GolImgFile::vfunc5	getExtension	tentative	".img" here, ".bmp" in GolBmpFile
+vslot	GolImgFile::vfunc6	readToSurface	tentative	(surface, flip, transColor) GolBmpFile's decodes into a surface (scaled, flipped)
+vslot	GolImgFile::vfunc7	readToTiledSurface	tentative	(tiled surface, flip, transColor) GolBmpFile's decodes into a TiledSurface
+vslot	GolImgFile::vfunc8	readToBuffer	tentative	(dst) GolBmpFile's decodes into a plain buffer
+vslot	GolImgFile::vfunc9	decodeToSurface	tentative	(src buffer, surface, flip, transColor) GolBmpFile's decodes from memory
+method	func_8001B230	mapPalette	tentative	maps the image palette onto a destination GolPaletteBase (colour key, free range)
+method	func_8001B5C8	findOrAddColor	tentative	index of a colour in the destination palette map, appending it if new
+method	func_8001B794	setupConversion	tentative	shifts/masks for converting to a destination format with a colour key
+method	func_8001BAE0	convertRow	tentative	dispatches one row to the converter for source/destination depth
+method	func_8001BD54	convertRowRgbTo8	tentative	true-colour row to 8-bit pixels
+method	func_8001BF54	convertRowRgbTo16	tentative	true-colour row to 16-bit pixels
+method	func_8001C158	convertRowRgbTo24	tentative	true-colour row to 24-bit pixels
+method	func_8001C3AC	convertRowRgbTo32	tentative	true-colour row to 32-bit pixels
+method	func_8001C5B0	convertRowIdx4To8	tentative	4-bit indexed row to 8-bit direct colour
+method	func_8001C8E4	convertRowIdx4To16	tentative	4-bit indexed row to 16-bit
+method	func_8001CC1C	convertRowIdx4To24	tentative	4-bit indexed row to 24-bit
+method	func_8001D040	convertRowIdx4To32	tentative	4-bit indexed row to 32-bit
+method	func_8001D378	convertRowIdx8To24	tentative	8-bit indexed row to 24-bit
+method	func_8001D500	scaleRow	tentative	stretches a row horizontally by scaleX (GolBmpFile, tu_27D10 use it)
+method	func_8001D738	downsampleRows16	tentative	2x2 box of two source rows to one 16-bit row
+method	func_8001DCFC	downsampleRows8	tentative	2x downsample of two 8-bit rows
+method	func_8001DD90	convertImageHalf	tentative	half-size conversion of a whole image with the downsamplers
+method	func_8001DEC0	convertImage	tentative	whole image to a destination format (palette map, integer scale, vertical flip)
+method	func_8001E0BC	setImage	tentative	closes, sets format, width, height, stride and palette for an in-memory image
+method	func_8001E1DC	convertRowIdx8To32	tentative	8-bit indexed row to 32-bit
+method	func_8001E320	convertRowIdx8To16	tentative	8-bit indexed row to 16-bit
+method	func_8001E464	convertRowIdx8To8	tentative	8-bit indexed row to 8-bit direct colour
+method	func_8001E5A4	remapRowIdx8	tentative	8-bit indices through the palette map unk4A4
+method	func_8001E5E0	expandRowIdx4To8	tentative	4-bit indices to 8-bit through the palette map
+method	func_8001E65C	remapRowIdx4	tentative	4-bit indices through the palette map
+method	func_8001E6C0	remapRowIdx4Alt	tentative	identical copy of remapRowIdx4 chosen when unk5A4 is set
+method	func_8001E94C	disableBlackRemap	tentative	unk5A8 = 0
+method	func_8001E954	enableBlackRemap	tentative	unk5A8 = 1: mapPalette maps pure-black entries through D_80070AF0
+method	func_8001E974	getImageSize	tentative	stride * height
+method	func_8001E98C	setColorKey	tentative	copies 4 bytes into unk9C (the colour key replacement)
+method	func_8001E9A4	setPalette	tentative	copies 256 RGBA entries into the palette
+method	func_8001EA40	getPalette	tentative	returns the palette
+method	func_8001EA48	getPaletteMask	tentative	pixelFormat.paletteMask
+method	func_8001EA60	getAlphaMask	tentative	pixelFormat.maskAlpha
+method	func_8001EA6C	getBlueMask	tentative	pixelFormat.maskBlue
+method	func_8001EA78	getGreenMask	tentative	pixelFormat.maskGreen
+method	func_8001EA84	getRedMask	tentative	pixelFormat.maskRed
+method	func_8001EA90	getPaletteBits	tentative	bit width of the palette mask
+method	func_8001EAC8	getAlphaBits	tentative	bit width of the alpha mask
+method	func_8001EAE4	getBlueBits	tentative	bit width of the blue mask
+method	func_8001EB00	getGreenBits	tentative	bit width of the green mask
+method	func_8001EB1C	getRedBits	tentative	bit width of the red mask
+method	func_8001EB44	hasAlpha	tentative	maskAlpha != 0
+method	func_8001EB50	isPaletted	tentative	paletteMask != 0
+method	func_8001EB5C	getBitDepth	tentative	pixelFormat.bitDepth
+method	func_8001EB68	getFormat	tentative	copies the pixel format out
+method	func_8001EBA0	getHeight	tentative	unk44
+method	func_8001EBAC	getStride	tentative	unk48 (bytes per source row)
+method	func_8001EBB8	getWidth	tentative	unk40
+method	func_8001EBC4	isOpen	tentative	file.state & 1
+data	D_80070AF0	gImgBlackColor	tentative	ColorRGBA mapPalette uses for pure-black entries when enableBlackRemap
+vslot	GolPaletteBase::vfunc1	getEntries	tentative	(dst, start, num) reads palette entries out (mapPalette)
+vslot	GolPaletteBase::vfunc2	setEntries	tentative	(colors, start, num) writes palette entries
+vslot	GolPaletteBase::vfunc3	getEntry	tentative	(dst, index) reads one entry
+vslot	GolPaletteBase::vfunc4	copyFrom	tentative	(src palette)
+vslot	GolPaletteBase::vfunc5	findColor	tentative	(rgba) index of a colour
+vslot	GolPaletteBase::vfunc6	getFirstFree	tentative	first entry mapPalette may write (entries before it are kept)
+vslot	GolPaletteBase::vfunc7	getFreeCount	tentative	entries mapPalette may write
+vslot	GolPaletteBase::vfunc8	getCount	tentative	total entries
+tu	src/main/tu_1BE30	src/main/gol_img_file	tentative	GolImgFile
+vslot	GolTransformBase::vfunc1	updateWorld	tentative	GolTransform's: world matrix from the local one, pushed down the child tree
+vslot	GolTransformBase::vfunc2	transformPoint	tentative	GolTransform's: point through the local 3x4 (rotation + translation)
+vslot	GolTransformBase::vfunc3	inverseTransformPoint	tentative	GolTransform's: point back into local space
+vslot	GolTransformBase::vfunc4	transformVector	tentative	GolTransform's: vector through the rotation rows
+vslot	GolTransformBase::vfunc5	inverseTransformVector	tentative	GolTransform's: vector through the transposed rotation
+vslot	GolTransformBase::vfunc6	getRotation	tentative	GolTransform's: rotation to quaternion (mat3_to_quat)
+vslot	GolTransformBase::vfunc7	getAxes	tentative	GolTransform's: (forward, up, right) = rows 2, 1, 0
+vslot	GolTransformBase::vfunc8	getForwardUp	tentative	GolTransform's: rows 2 and 1
+vslot	GolTransformBase::vfunc9	getRightForward	tentative	GolTransform's: rows 0 and 2
+vslot	GolTransformBase::vfunc10	setForwardUp	tentative	GolTransform's: orthonormal rotation from forward (row 2) and up (row 1); the camera's look-at uses it
+vslot	GolTransformBase::vfunc11	setRightForward	tentative	GolTransform's: orthonormal rotation from right (row 0) and forward (row 2)
+vslot	GolTransformBase::vfunc12	setRotation	tentative	GolTransform's: quaternion to rotation rows
+vslot	GolTransformBase::vfunc13	getRight	tentative	GolTransform's: row 0
+vslot	GolTransformBase::vfunc14	getUp	tentative	GolTransform's: row 1
+vslot	GolTransformBase::vfunc15	getForward	tentative	GolTransform's: row 2 (the camera's view direction)
+vslot	GolTransformBase::vfunc16	distanceSqTo	tentative	GolTransform's: squared distance from the translation to a point
+vslot	GolTransformBase::vfunc17	getPosition	tentative	GolTransform's: the translation row
+vslot	GolTransformBase::vfunc18	setPosition	tentative	GolTransform's: sets the translation row
+vslot	GolTransformBase::vfunc19	copyFrom	tentative	GolTransform's: copies another transform's local matrix
+tu	src/main/tu_168C0	src/main/gol_transform_base	tentative	GolTransformBase
+vslot	GolCameraBase::vfunc1	updateView	tentative	header: rebuild the view matrix from the node
+vslot	GolCameraBase::vfunc2	updateProjection	tentative	header: rebuild the projection matrix
+vslot	GolCameraBase::vfunc4	setViewport	tentative	header: set the viewport rectangle
+vslot	GolCameraBase::vfunc5	setWindow	tentative	header: set an explicit near-plane window
+vslot	GolCameraBase::vfunc6	getViewMatrix	tentative	header: copy the view matrix out
+vslot	GolCameraBase::vfunc7	getProjectionMatrix	tentative	header: copy the projection matrix out
+vslot	GolCameraBase::vfunc8	worldToView	tentative	header: world point to view space
+vslot	GolCameraBase::vfunc9	worldToScreen	tentative	N64Camera's: point through viewProj with y flipped (empty in the base)
+vslot	GolCameraBase::vfunc10	testSphere	tentative	(pos, radius, outHit) sphere against the view frustum
+vslot	GolCameraBase::vfunc11	update	tentative	header: rebuild whichever matrices are stale
+method	func_80013AD0	buildFrustum	tentative	frustum corners and planes from fov/aspect/near/far
+method	func_800141D8	buildWindowFrustum	tentative	the same from the explicit near-plane window (CAMERA_WINDOW)
+method	func_80014BF0	snapToTarget	tentative	places the camera at the target entity's node field_28 (world position and axes)
+method	func_80014E40	clearTarget	tentative	sceneTarget = NULL, node index 0
+method	func_80014E4C	setTarget	tentative	(entity, node index)
+method	func_80014E60	setAspect	tentative	> 0 fixes the aspect (CAMERA_FIXED_ASPECT), else automatic; marks both dirty
+method	func_80014EA4	setProjection	tentative	(fov, near, far, aspect)
+method	func_80014ED0	lookAt	tentative	(eye, target, up) through the node's setForwardUp and setPosition
+method	func_80015038	getTargetNode	tentative	returns field_28 (node index in the target)
+method	func_80015044	getTarget	tentative	returns sceneTarget
+method	func_80015050	hasTarget	tentative	sceneTarget != NULL
+method	func_8001505C	getViewport	tentative	copies the viewport out
+method	func_80015084	hasWindow	tentative	flags & CAMERA_WINDOW
+method	func_80015090	isProjectionValid	tentative	!(flags & CAMERA_PROJ_DIRTY)
+method	func_800150A4	isViewValid	tentative	!(flags & CAMERA_VIEW_DIRTY)
+method	func_800150B4	getFarHalfHeight	tentative	field_20 = tan(fov/2) * far
+method	func_800150C0	getFarHalfWidth	tentative	field_1C = aspect * far half height
+method	func_800150CC	getNearHalfHeight	tentative	field_18
+method	func_800150D8	getNearHalfWidth	tentative	field_14
+method	func_800150E4	getPosition	tentative	node getPosition
+method	func_80015114	setFar	tentative	farClip, marks the projection dirty
+method	func_80015128	getFar	tentative	farClip
+method	func_80015134	setNear	tentative	nearClip, marks the projection dirty
+method	func_80015148	getNear	tentative	nearClip
+method	func_80015154	getAspect	tentative	aspect
+method	func_80015160	getFov	tentative	fov
+method	func_8001516C	setFov	tentative	fov, marks the projection dirty
+method	func_80015180	setPosition	tentative	node setPosition, marks the view dirty
+method	func_800151C8	copyTransform	tentative	node copyFrom(*arg), marks the view dirty
+method	func_80015210	setOrientation	tentative	node setForwardUp(dir, up), marks the view dirty
+method	func_80015258	getOrientation	tentative	node getForwardUp
+method	func_80015288	getRight	tentative	node getRight
+method	func_800152B8	getLeft	tentative	negated node getRight
+method	func_80015314	getForward	tentative	node getForward
+method	func_80015344	getBackward	tentative	negated node getForward
+method	func_800153A0	getUp	tentative	node getUp
+method	func_800153D0	getDown	tentative	negated node getUp
+method	func_8001542C	getFrustumNear	tentative	copies frustum.near out
+method	func_8001547C	getFrustum	tentative	&frustum
+method	func_80015484	copyFrustum	tentative	copies the frustum out
+method	func_800154D4	transformPoint	tentative	node transformPoint
+tu	src/main/tu_146D0	src/main/gol_camera_base	tentative	GolCameraBase
+method	func_8001EA54	getIntensityMask	tentative	pixelFormat.unk10, the intensity mask (N64RenderContext's I4/I8/IA formats set it: 0xF, 0xFF, 0xE, 0xF0, 0xFF00)
+method	func_8001EAAC	getIntensityBits	tentative	bit width of the intensity mask
+method	func_8001EB38	hasIntensity	tentative	intensity mask != 0
+vslot	GolSurface::vfunc2	lock	tentative	(out addr, out pitch, mode) locks the front buffer unk18 (flags unk22)
+vslot	GolSurface::vfunc3	unlock	tentative	clears the lock flags of unk22
+vslot	GolSurface::vfunc4	lockBack	tentative	the same for the second buffer unk1C (flags unk24)
+vslot	GolSurface::vfunc5	unlockBack	tentative	clears the lock flags of unk24
+vslot	GolSurface::vfunc6	swapBuffers	tentative	empty here; the frame buffer Unk_80002918 swaps front and back
+vslot	GolSurface::vfunc8	getPalette	tentative	NULL here
+vslot	GolSurface::vfunc9	fill	tentative	fills with a pixel value (4..32-bit)
+vslot	GolSurface::vfunc10	blit	tentative	(x, y, src surface, clip) copies from another surface, palette too
+vslot	GolSurface::vfunc11	blitRaw	tentative	(x, y, addr, pitch, clip) copies a rectangle from memory
+vslot	GolSurface::vfunc13	copyFrontToBack	tentative	empty here; Unk_80002918's memcpys the front buffer into the back buffer
+func	func_800165C4	GolSurface_PackColor	tentative	hdr.packColor(rgba)
+func	func_800165E0	GolSurface_GetPaletteMask	tentative	hdr.paletteMask
+func	func_800165EC	GolSurface_GetIntensityMask	tentative	hdr.unk10 (intensity mask)
+func	func_800165F8	GolSurface_GetAlphaMask	tentative	hdr.maskAlpha
+func	func_80016604	GolSurface_GetBlueMask	tentative	hdr.maskBlue
+func	func_80016610	GolSurface_GetGreenMask	tentative	hdr.maskGreen
+func	func_8001661C	GolSurface_GetRedMask	tentative	hdr.maskRed
+func	func_80016628	GolSurface_GetPaletteShift	tentative	ctz of the palette mask
+func	func_80016644	GolSurface_GetIntensityShift	tentative	ctz of the intensity mask
+func	func_80016660	GolSurface_GetAlphaShift	tentative	ctz of the alpha mask
+func	func_8001667C	GolSurface_GetBlueShift	tentative	ctz of the blue mask
+func	func_80016698	GolSurface_GetGreenShift	tentative	ctz of the green mask
+func	func_800166B4	GolSurface_GetRedShift	tentative	ctz of the red mask
+func	func_800166D0	GolSurface_GetPaletteBits	tentative	bit width of the palette mask
+func	func_800166EC	GolSurface_GetIntensityBits	tentative	bit width of the intensity mask
+func	func_80016708	GolSurface_GetAlphaBits	tentative	bit width of the alpha mask
+func	func_80016724	GolSurface_GetBlueBits	tentative	bit width of the blue mask
+func	func_80016740	GolSurface_GetGreenBits	tentative	bit width of the green mask
+func	func_8001675C	GolSurface_GetRedBits	tentative	bit width of the red mask
+func	func_80016778	GolSurface_HasIntensity	tentative	intensity mask != 0
+func	func_80016784	GolSurface_HasAlpha	tentative	maskAlpha != 0
+func	func_80016790	GolSurface_IsPaletted	tentative	paletteMask != 0
+func	func_800167A8	GolSurface_IsBackLocked	tentative	unk24 & 2 (lockBack's flag)
+func	func_800167B4	GolSurface_IsLocked	tentative	unk22 & 2 (lock's flag)
+func	func_800167C0	GolSurface_IsAllocated	tentative	unk22 & 1: GolDrawState releases the buffers only when set
+func	func_800167CC	GolSurface_CopyFormat	tentative	copies the format into another surface
+func	func_80016800	GolSurface_GetBitDepth	tentative	hdr.bitDepth
+func	func_8001680C	GolSurface_GetHeight	tentative	unk28
+func	func_80016818	GolSurface_GetNumRows	tentative	unk28 again (a second accessor)
+func	func_80016824	GolSurface_GetWidth	tentative	unk26
+func	func_80016830	GolSurface_GetNumColumns	tentative	unk26 again (a second accessor)
+tu	src/main/tu_16970	src/main/gol_surface	tentative	GolSurface and its format accessors
+tu	src/main/tu_16110	src/main/gol_surface_format	tentative	GolSurfaceFormat
+vslot	GolDisplaySurface::vfunc14	allocate	tentative	(draw state, w, h, bpp) GolDrawState::setMode calls it; Unk_80002918's allocates the buffers
+vslot	GolDisplaySurface::vfunc15	release	tentative	clears the owner and flags; Unk_80002918's frees both buffers; GolDrawState close/suspend call it
+method	func_80016C70	getDrawState	tentative	returns unk30 (the owning GolDrawState)
+tu	src/main/tu_177B0	src/main/gol_display_surface	tentative	GolDisplaySurface
+vslot	GdbModelIndexArrayBase::vfunc2	read	tentative	pure: parses the array from a GolFileParser
+vslot	GdbModelIndexArrayBase::func_80016C80	free	tentative	virtual: clears the count; the destructor calls it (GdbModelIndexArray frees the array)
+method	func_80016CF0	getCount	tentative	returns unk0 (the element count)
+method	func_80016CFC	isLoaded	tentative	count != 0
+tu	src/main/tu_17880	src/main/gdb_model_index_array_base	tentative	GdbModelIndexArrayBase
+class	Unk_80001498	GolFontTable	tentative	the .fdb font table: a GolNameTable of fonts with their character sets, on the render device's font list (cf. GolModelMaterialTable)
+class	Unk_800013E8	GolFontTableTextParser	tentative	the text-file parser GolFontTable loads with (leaf of Unk_800400C0)
+vslot	Unk_80001498::vfunc4	allocArrays	tentative	pure; the subclass allocates the font and character-set arrays for count fonts
+vslot	Unk_80001498::vfunc5	allocCharSet	tentative	pure; (i) allocates character set i
+vslot	Unk_80001498::vfunc6	freeArrays	tentative	pure; frees the arrays
+vslot	Unk_80001498::vfunc7	invalidate	tentative	called by the render device's vfunc2 (device lost); empty here
+vslot	Unk_80001498::vfunc8	restore	tentative	called by the render device's vfunc1 (device restored); empty here
+vslot	Unk_80001498::vfunc9	load	tentative	(device, name, binary) loads a .fdb (binary or text) and builds the fonts
+vslot	Unk_80001498::vfunc10	getFont	tentative	pure; (i) the subclass's font i
+method	func_800171D0	readCharList	tentative	reads a "[ ... ]" list of characters or codes into a character set
+method	func_80017398	buildFonts	tentative	builds every font from its character set (GolFontBase::func_80019BE8)
+method	func_800174C8	isLoaded	tentative	count != 0
+method	func_800174D4	findFont	tentative	font by name through the name table
+method	func_800174FC	getCount	tentative	returns count
+method	func_80017508	getNext	tentative	next table on the device's font list
+tu	src/main/tu_17910	src/main/gol_font_table	tentative	Unk_80001498 (GolFontTable)
+vslot	GolFontBase::vfunc1	build	tentative	(image name, device) builds the glyph table and strips from the font image
+vslot	GolFontBase::vfunc2	createStrips	tentative	pure: the subclass creates the glyph strips in the device's format
+vslot	GolFontBase::vfunc3	getStrip	tentative	pure: (i) strip surface i
+vslot	GolFontBase::vfunc4	beginDraw	tentative	header: begin a string of numChars glyphs
+vslot	GolFontBase::vfunc5	selectStrip	tentative	header: select strip surface idx
+vslot	GolFontBase::vfunc6	drawGlyph	tentative	header: draw one glyph (src rect, dst rect)
+vslot	GolFontBase::vfunc7	endDraw	tentative	header: end the string
+vslot	GolFontBase::vfunc9	free	tentative	frees the glyph table, resets the fields; the destructor calls it
+method	func_800176EC	measureGlyphs	tentative	scans the image's glyph columns, asserts "Incomplete font image"
+method	func_800178D0	isSeparatorColumn	tentative	a pixel column equal to the reference column
+method	func_800179CC	packStrips	tentative	packs the glyphs into strips within the device's texture limits
+method	func_80017DA8	blitGlyphs	tentative	blits the glyphs from the image into the strips
+method	func_80017F80	measureWrapped	tentative	size of word-wrapped GolString text (max width, line gap)
+method	func_800183AC	drawWrapped	tentative	draws word-wrapped GolString text (optional centring)
+method	func_800187B0	drawInBox	tentative	draws a GolString scaled into a box
+method	func_80018A1C	getClipRect	tentative	the clip rectangle (screen when NULL), clamped
+method	func_80018B94	drawGlyphs	tentative	draws count glyphs of the index buffer D_8008CA90, clipped
+func	func_80018F2C	_GLOBAL_.I.gFontTexture	tentative	static constructor of D_8008CA40 (follows the global's name)
+func	func_80018F6C	_GLOBAL_.D.gFontTexture	tentative	static destructor of D_8008CA40 (follows the global's name)
+data	D_8006F620	gFontHeap	tentative	heap id for the glyph tables (func_80019080 sets it)
+data	D_8006F624	gFontTexturePtr	tentative	points at D_8008CA40 while a font is built
+data	D_8006F628	gDefaultCharSet	tentative	char* to the default character set string (used when no set is given)
+data	D_8008CA40	gFontTexture	tentative	the GolPalettedTexture the font image is loaded into
+data	D_8008CA90	gGlyphIndexBuf	tentative	up to 0x80 glyph indices drawGlyphs draws
+func	func_80018F90	Font_ClipGlyph	tentative	clips a glyph's source/destination rectangles (scaled)
+func	func_80019080	Font_SetHeap	tentative	sets D_8006F620
+func	func_8001908C	Font_CompareGlyphs	tentative	qsort comparator of glyphs by character code
+method	func_800190B8	drawString	tentative	draws a GolString in runs of 0x80 glyphs
+method	func_80019250	drawCString	tentative	draws a C string in runs of 0x80 glyphs
+method	func_80019398	findGlyph	tentative	binary search of the glyph for a character (0 if none)
+method	func_80019408	measureCString	tentative	width/height of a C string
+method	func_80019520	measureString	tentative	width/height of a GolString
+method	func_80019648	countSeparatorColumns	tentative	separator columns from x
+method	func_80019724	countGlyphColumns	tentative	glyph columns from x
+method	func_80019800	readReferenceColumn	tentative	reads the separator reference column
+method	func_80019924	allocGlyphs	tentative	allocates N glyph entries on gFontHeap
+method	func_80019990	createFromString	tentative	(image, device, key colour, GolString set, count) then build
+method	func_80019ABC	createFromCString	tentative	the same with a C string set (gDefaultCharSet when NULL)
+method	func_80019BE8	createFromTable	tentative	(device, set, count) with the image name at unk2C; GolFontTable::buildFonts calls it
+method	func_80019CDC	reset	tentative	clears the fields, white primitive colour
+method	func_80019D98	getColor	tentative	copies unk38 (the primitive colour) out
+method	func_80019DB0	setColor	tentative	sets unk38
+method	func_80019DC8	isColorKeyed	tentative	unk28 & 0x20 (set with a key colour, like TiledSurface's texFlags)
+method	func_80019DD4	setSpacing	tentative	unk1C, added to each advance
+method	func_80019DDC	getSpacing	tentative	unk1C
+method	func_80019DE8	isBuilt	tentative	glyph table != NULL
+method	func_80019DF4	getHeight	tentative	unk18
+method	func_80019E00	setImageName	tentative	the 8-character image file name at unk2C
+method	func_80019E28	setColorKey	tentative	unk34 and flag 0x800, as TiledSurface's colour key
+method	func_80019E48	setFlags	tentative	unk28 (8 BMP image, 0x10 TGA image, 0x20 keyed)
+class	Rect16970	GolRect	tentative	clip/source rectangle of GolSurface::blit and the font drawing (four s32)
+tu	src/main/tu_18120	src/main/gol_font_base	tentative	GolFontBase: building, measuring, drawing
+tu	src/main/tu_19B90	src/main/gol_font_base_inline	tentative	GolFontBase's small (header-inline) methods
+vslot	TiledSurface::vfunc1	allocTileWidths	tentative	header: allocates tileWidths
+vslot	TiledSurface::vfunc2	allocTileHeights	tentative	header: allocates tileHeights
+vslot	TiledSurface::vfunc3	allocTiles	tentative	header: allocates the tiles
+vslot	TiledSurface::vfunc4	setupTile	tentative	header: (row, col, format) sets up one tile
+vslot	TiledSurface::vfunc5	load	tentative	loads the image `name` (TGA or BMP reader) into the tiles
+vslot	TiledSurface::vfunc7	reset	tentative	resets the fields; the destructor calls it
+vslot	TiledSurface::vfunc8	getTile	tentative	header: the GolTexture at (row, col)
+method	func_8001A008	computeGrid	tentative	row/column counts and tile sizes from the device limits, then setupTiles
+method	func_8001A470	computeGridPow2	tentative	the same for power-of-two square tiles
+method	func_8001AC14	setupTiles	tentative	sets up each tile not yet set up (flags, colour key, vfunc4)
+func	func_8001AD40	_GLOBAL_.I.gBmpReader	tentative	static constructor of D_8006F630 and D_80070508
+func	func_8001AD6C	_GLOBAL_.D.gBmpReader	tentative	static destructor of D_8006F630 and D_80070508
+data	D_8006F630	gBmpReader	tentative	the shared GolBmpFile image reader (texFlags 8)
+data	D_80070508	gTgaReader	tentative	the shared GolTgaFile image reader (texFlags 0x10)
+tu	src/main/tu_1AA60	src/main/tiled_surface	tentative	TiledSurface's loader and grid code, the shared image readers
+method	func_8001ADA0	pickTileSize	tentative	(min, max, left) a power-of-two tile size for the remaining extent
+method	func_8001AE20	roundUpPow2	tentative	next power of two
+method	func_8001AE54	clear	tentative	resets every field (flags 0x22, white colour)
+method	func_8001AF64	getColor	tentative	copies unk46 out (white by default)
+method	func_8001AF7C	setColor	tentative	sets unk46
+method	func_8001AF94	getTileSize	tentative	(row, col) width and height of a tile
+method	func_8001B0B0	isLoaded	tentative	flag 1, set with 0x280 once the grid is computed
+method	func_8001B0BC	getName	tentative	copies the 8-character image name
+method	func_8001B0E4	getFlags	tentative	returns flags
+method	func_8001B0F0	getFormat	tentative	&format
+method	func_8001B0F8	getAvgTileHeight	tentative	totalHeight / colCount
+method	func_8001B11C	getAvgTileWidth	tentative	totalWidth / rowCount
+method	func_8001B140	getTotalHeight	tentative	totalHeight
+method	func_8001B14C	getTotalWidth	tentative	totalWidth
+method	func_8001B158	getColCount	tentative	colCount
+method	func_8001B164	getRowCount	tentative	rowCount
+method	func_8001B180	useTga	tentative	texFlags: set 0x10 (load with the TGA reader), clear 8
+method	func_8001B194	useBmp	tentative	texFlags: set 8 (BMP reader), clear 0x10
+method	func_8001B1A8	getColorKey	tentative	copies colorKey out
+method	func_8001B1C0	isColorKeyed	tentative	texFlags & 0x20
+method	func_8001B1D0	setDevice	tentative	device
+method	func_8001B1D8	setName	tentative	the 8-character image name
+method	func_8001B200	setColorKey	tentative	colorKey and texFlags 0x800
+method	func_8001B220	setTexFlags	tentative	texFlags
+tu	src/main/tu_1B9A0	src/main/tiled_surface_methods	tentative	the rest of TiledSurface (tile sizes, reset, accessors)
+class	Unk_80001820	GolAnimatedEntity	tentative	GolModelEntity that plays GolAnimationTable animations on a skeleton, with blending and queuing
+method	func_8001F038	playAnim	tentative	(anim, blend frames, start time, ..., loop) starts an animation now or blended
+method	func_8001F9DC	getEndRotation	tentative	rotation of part p at an animation's last frame
+method	func_8001FA58	getEndOffset	tentative	offset of part p at an animation's last frame
+method	func_8001FAD4	getRotationAt	tentative	rotation of part p at a frame
+method	func_8001FB54	getOffsetAt	tentative	offset of part p at a frame
+method	func_8001FBD4	isFinished	tentative	non-looping and at the end
+method	func_8001FD7C	setAnimAt	tentative	switches to an animation now, from a frame
+method	func_8001FEB8	setAnim	tentative	switches to an animation from frame 0
+method	func_8001FED4	attachSkeleton	tentative	(skeleton, animation table, radius) for every slot
+method	func_8001FEFC	attachModelSkeleton	tentative	the same with a model
+method	func_8001FF28	clearPosedFrames	tentative	clears the posed-frame stamps so the skeleton is posed again
+method	func_8001FF48	resetAnim	tentative	resets the animation state
+method	func_8001FFC8	setup	tentative	(skeleton, table, radius) set up
+method	func_80020004	setupWithModel	tentative	(model, skeleton, table, radius) set up
+method	func_80020088	getAnimTable	tentative	animSet[i]
+method	func_800200B0	hasWrapped	tentative	flag 0x2000000: the animation wrapped this step
+method	func_800200C0	getCurrentFrame	tentative	time / speed of the active (blend target while blending) animation
+method	func_800200F4	getFrame	tentative	time / speed
+method	func_80020104	getCurrentTime	tentative	blendTime while blending, else time
+method	func_80020130	getTime	tentative	time
+method	func_8002013C	setBlendSpeed	tentative	blendSpeed
+method	func_80020144	setSpeed	tentative	speed (time per frame)
+method	func_8002014C	getCurrentSpeed	tentative	blendSpeed while blending, else speed
+method	func_80020178	getSpeed	tentative	speed
+method	func_80020184	setBlendRate	tentative	blendRate
+method	func_8002018C	getBlendRate	tentative	blendRate
+method	func_80020198	getBlend	tentative	blend
+method	func_800201A4	getNextAnim	tentative	blendAnim while blending or queued, else -1
+method	func_800201C4	getCurrentAnim	tentative	blendAnim while blending, else animIndex
+method	func_800201F0	getAnim	tentative	animIndex
+method	func_800201FC	queueAnim	tentative	(anim, loop) starts it when the current one ends (flag 0x100000)
+method	func_80020260	clearLoop	tentative	clears flag 0x40000
+method	func_80020278	setLoop	tentative	sets flag 0x40000
+method	func_8002028C	stopPlaying	tentative	clears flag 0x10000 (playing)
+method	func_800202A4	startPlaying	tentative	sets flag 0x10000 (playing)
+method	func_800202B8	isCurrentLooping	tentative	loop flag of the active animation
+method	func_800202E0	isNextLooping	tentative	flag 0x400000
+method	func_800202F0	isLooping	tentative	flag 0x40000
+method	func_80020300	isLoopSet	tentative	flag 0x40000 again (a second accessor)
+method	func_80020310	isBlending	tentative	flag 0x20000
+method	func_80020320	isPlaying	tentative	flag 0x10000
+method	func_80020330	setBlendFrame	tentative	blendTime = frame * blendSpeed
+method	func_8002036C	setBlendTime	tentative	blendTime
+method	func_800203A0	setFrameIndex	tentative	time = frame * speed
+method	func_800203DC	setTime	tentative	time
+tu	src/main/tu_1F7F0	src/main/gol_animated_entity	tentative	Unk_80001820 (GolAnimatedEntity)
+method	func_80020410	load	tentative	(name, binary) loads the track arrays from a .adb or a text file
+method	func_80020548	read	tentative	parses the { OFFSET [..] ROTATION [..] TIME [..] } blocks
+method	func_80020860	sampleOffset	tentative	a track's offset at a time (linear, wrapping)
+method	func_80020B00	sampleRotation	tentative	a track's rotation at a time (quat_nlerp)
+method	func_80020D24	getRotation	tentative	rotation key i as four floats (s8 / 127)
+method	func_80020DA4	setHeap	tentative	static: sets D_80070B00 (called from GameContext::mainLoop)
+method	func_80020DB0	mirrorY	tentative	negates offset y and rotation y, w
+method	func_80020E40	free	tentative	frees the three arrays
+data	D_80070B00	gTrackDataHeap	tentative	heap id for CmbModelPartTrackData's arrays (-1 until set)
+class	Unk_80001910	GolTrackTextParser	tentative	the text-file parser CmbModelPartTrackData loads with (leaf of Unk_800400C0)
+tu	src/main/tu_21010	src/main/cmb_model_part_track_data	tentative	CmbModelPartTrackData
+method	func_80020F40	exportTo	tentative	writes flags, texture, colours and state bytes to a 0x14-byte record (PeacockExport)
+method	func_80020FA4	importFrom	tentative	reads that record, adjusting blend/alpha state for the render context's flags 0x80/0x100
+method	func_80021180	setTexture	tentative	texture
+method	func_80021188	getTexture	tentative	texture
+method	func_800211C8	getSrcBlend	tentative	unk1E: the blend factor N64RenderContext reads with flag 0x100 (6 with unk1F 1 = additive)
+method	func_800211D4	setDstBlend	tentative	unk1F from a byte
+method	func_800211E0	getDstBlend	tentative	unk1F
+method	func_800211EC	getTextureName	tentative	copies the 8-character name unk14 out
+method	func_80021214	setTextureName	tentative	sets the 8-character name unk14
+method	func_8002123C	getDstBlendFactor	tentative	unk1F again (a second accessor)
+method	func_80021248	getSrcBlendFactor	tentative	unk1E again (a second accessor)
+method	func_80021260	isBlendedOrFogged	tentative	flags & 0x1100
+method	func_8002126C	isBlended	tentative	flag 0x100: N64RenderContext's blend render modes
+method	func_80021278	isAlphaTested	tentative	flag 0x40: G_AC_THRESHOLD with blend colour alpha unk1D
+method	func_80021284	isFogged	tentative	flag 0x1000: fog colour alpha unk1F
+method	func_80021290	isPointFiltered	tentative	flag 0x800: G_TF_POINT, else bilinear
+method	func_800212E0	isDecal	tentative	flag 0x10: G_CC_DECALRGB(A), else modulate
+method	func_800212EC	isTextured	tentative	flag 8: texture loaded, else G_CC_SHADE
+method	func_800212F8	isSmoothShaded	tentative	flag 4: G_SHADING_SMOOTH
+method	func_80021304	isFlatShaded	tentative	flag 2 (shading without G_SHADING_SMOOTH)
+method	func_80021310	isUnshaded	tentative	neither shading flag
+method	func_80021320	getAlphaFunc	tentative	unk1C (set to 2 with alpha test by importFrom)
+method	func_8002132C	getAlphaRef	tentative	unk1D, the alpha-compare threshold
+method	func_80021338	getColor1	tentative	copies color1 out
+method	func_80021350	getColor2	tentative	copies color2 out
+method	func_80021374	getFlags	tentative	flags
+tu	src/main/tu_21B40	src/main/gol_material	tentative	GolMaterial
+method	func_80021380	read	tentative	parses "[ name ... ]" and looks each material up in the render device
+method	func_8002151C	setHeap	tentative	static: sets D_80070B10 (called from GameContext::mainLoop)
+method	func_80021528	setMaterial	tentative	entry i = a material
+method	func_8002153C	setMaterialByName	tentative	entry i = the device's material of that name (asserts ": Material assignment failed")
+method	func_800215DC	findMaterial	tentative	index of a material by name, or -1
+method	func_80021680	free	tentative	frees the array
+method	func_800216C0	load	tentative	(device, name, binary) from a .gdb or a text file
+method	func_80021808	alloc	tentative	allocates count empty entries
+data	D_80070B10	gMaterialTableHeap	tentative	heap id for GolModelMaterialTable's arrays (-1 until set)
+data	D_800019EC	sMaterialAssignFailed	named	string ": Material assignment failed"
+class	Unk_80001A10	GolMaterialTextParser	tentative	the text-file parser GolModelMaterialTable loads with (leaf of Unk_800400C0)
+tu	src/main/tu_21F80	src/main/gol_model_material_table	tentative	GolModelMaterialTable
+method	func_80021A74	setOrientationYUp	tentative	rotation from direction and up with up in row 1 (vfunc16 puts it in row 2)
+method	func_80021BC8	setOrientationFixedUp	tentative	rotation from direction and the normalised up kept as given
+method	func_80021E88	toLocalMatrix	tentative	R^T * M * R into out
+method	func_8002205C	mirrorY	tentative	mirrors the orientation and translation in y
+method	func_800220D0	getScaledMatrix	tentative	rotation times a scale into a 4x4
+method	func_80022144	setHalfExtent	tentative	halfExtent and the x bounds around pos
+method	func_80022168	setPos	tentative	pos and the x bounds around it
+method	func_800224FC	getMatrix4	tentative	rotation into a 4x4
+method	func_80022548	resetTransform	tentative	zero velocity, identity rotation, zero translation (constructor)
+method	func_800225CC	getAxes	tentative	the three rotation rows
+method	func_8002264C	setRotationQuat	tentative	quat_to_mat3 into the rotation
+method	func_80022670	getMatrix34	tentative	rotation (transposed) and translation into 12 floats
+method	func_800226D4	getRotationQuat	tentative	mat3_to_quat of the rotation
+method	func_800226F0	getUp	tentative	row 2 (vfunc16's up)
+method	func_8002270C	getSide	tentative	row 1 (up x dir)
+method	func_80022728	getForward	tentative	row 0 (vfunc16's direction)
+method	func_80022744	writeTranslation	tentative	translation into a 4x4's last row
+method	func_80022760	copyTransform	tentative	rotation and translation from another entity
+method	func_800227D0	copyRotation	tentative	rotation from another entity
+method	func_8002281C	copyTranslation	tentative	translation from another entity
+vslot	GolWorldEntity::vfunc2	getTranslation	tentative	cross: GolOrientedEntity's returns its translation
+vslot	GolWorldEntity::vfunc3	setTranslation	tentative	cross: GolOrientedEntity's sets its translation
+vslot	GolWorldEntity::vfunc12	localToWorld	tentative	cross: GolOrientedEntity's point local to world
+vslot	GolWorldEntity::vfunc13	worldToLocal	tentative	cross: GolOrientedEntity's point world to local
+vslot	GolWorldEntity::vfunc14	vectorToWorld	tentative	cross: GolOrientedEntity's vector local to world
+vslot	GolWorldEntity::vfunc15	vectorToLocal	tentative	cross: GolOrientedEntity's vector world to local
+vslot	GolWorldEntity::vfunc16	setOrientation	tentative	cross: GolOrientedEntity's rotation from direction (row 0) and up (row 2)
+vslot	GolWorldEntity::vfunc17	getOrientation	tentative	cross: GolOrientedEntity's rows 0 and 2 (direction, up)
+vslot	GolWorldEntity::vfunc18	getRotation	tentative	cross: GolOrientedEntity's copies the 3x3 out
+vslot	GolWorldEntity::vfunc19	setRotation	tentative	cross: GolOrientedEntity's sets the 3x3
+tu	src/main/tu_22520	src/main/gol_oriented_entity	tentative	GolOrientedEntity
+vslot	GolModelBase::vfunc1	readCommands	tentative	token 0x2E: parses the draw-command list with a reference stack
+vslot	GolModelBase::vfunc2	readIndices	tentative	token 0x2D: news a GdbModelIndexArray and reads it
+vslot	GolModelBase::vfunc3	readVertices	tentative	token 0x34: news a GdbVertexArray and reads it
+vslot	GolModelBase::vfunc4	readUvVertices	tentative	token 0x28, pure; Unk_80002C58's reads an Unk_80003460 (position + UV)
+vslot	GolModelBase::vfunc5	readColorVertices	tentative	token 0x2A, pure; Unk_80002C58's reads an Unk_80002B30 (position, UV, colour)
+vslot	GolModelBase::vfunc6	readNormalVertices	tentative	token 0x29, empty here; Unk_80002C58's reads an Unk_80003840 (position, UV, normal)
+vslot	GolModelBase::vfunc8	load	tentative	(device, path, binary) loads a .gdb or text model
+vslot	GolModelBase::vfunc9	create	tentative	header: sets up an empty model of a vertex-array type with counts
+vslot	GolModelBase::vfunc10	free	tentative	frees vertices, planes, indices, commands, materials; the destructor calls it
+vslot	GolModelBase::vfunc11	getVertexArray	tentative	*out = unkC
+vslot	GolModelBase::vfunc12	markDirtyAndBound	tentative	(flags, update) ORs unk44 and optionally recomputes the bounding sphere
+vslot	GolModelBase::vfunc13	getIndexArray	tentative	*out = unk14
+vslot	GolModelBase::vfunc14	markDirty	tentative	ORs flags into unk44 (set to 1 by the command writers)
+vslot	GolModelBase::vfunc15	computeBounds	tentative	(center, radius, scale) bounding sphere and half extents of the vertices
+func	func_80023000	GolModelBase_ComputePlanes	tentative	computes the per-face planes (unk18)
+func	func_80023638	GolModelBase_MirrorY	tentative	mirrors the vertices in y and flips the winding
+func	func_8002377C	GolModelBase_SetHeap	tentative	sets D_80070B20 (called from GameContext::mainLoop)
+func	func_800239C0	GolModelBase_AllocFacesAndCommands	tentative	news the index array and the command array (end command first)
+data	D_80070B20	gModelHeap	tentative	heap id for GolModelBase's arrays (-1 until set)
+method	func_80023B84	getHeap	tentative	static: D_80070B20
+method	func_80023B94	getIndexArrayPtr	tentative	returns unk14
+method	func_80023BA0	getFaceCount	tentative	unk14's element count
+method	func_80023BB0	hasNormals	tentative	vertex-array type 2 or 3 (the normal arrays Unk_80003840/Unk_800038F0)
+method	func_80023BDC	getPlane	tentative	&unk18[idx]
+method	func_80023BEC	setScale	tentative	unk40 (token 0x33)
+method	func_80023BF4	getScale	tentative	unk40
+method	func_80023C00	isDirty	tentative	unk44
+method	func_80023C0C	writeEndCmd	tentative	command 0x6: end
+method	func_80023C2C	writeMaterialCmd	tentative	command 0x4: material switch
+method	func_80023C6C	writeTextureCmd	tentative	command 0x5: texture switch
+method	func_80023CAC	writeStripCmd	tentative	command 0x1: strip
+method	func_80023D00	writeTriangleCmd	tentative	command 0x0: triangles (count - 1 in bits 16-21)
+method	func_80023D74	setCommand	tentative	unk20[idx] = val
+method	func_80023D88	getCommands	tentative	unk20
+method	func_80023D94	getCommand	tentative	unk20[idx]
+method	func_80023DAC	getCommandCount	tentative	unk1C
+method	func_80023DB8	setBounds	tentative	bounding sphere centre and radius
+method	func_80023DD8	getHalfExtents	tentative	unk34 = bbox max - centre (computeBounds)
+method	func_80023DF8	getBounds	tentative	bounding sphere centre and radius
+method	func_80023E1C	getMaterialTable	tentative	&materialTable
+method	func_80023E24	hasCommands	tentative	unk20 != NULL
+class	Unk_80001BF8	GolModelTextParser	tentative	the text-file parser GolModelBase loads with (leaf of Unk_800400C0)
+class	PlatypusPlane	GolFacePlane	tentative	paperboy-n64 nickname: a face plane (normal, distance) of GolModelBase::unk18
+tu	src/main/tu_23450	src/main/gol_model_base	tentative	GolModelBase
+vslot	GolModelEntity::vfunc20	updateBounds	tentative	(lod) bounding sphere from model slot i, scaled, into world space
+vslot	GolModelEntity::vfunc21	setModel	tentative	(model, distance) resets if set, model slot 0, flag 1
+vslot	GolModelEntity::vfunc22	reset	tentative	clears flags, spin, scale, every model slot, the transform
+vslot	GolModelEntity::vfunc23	getSkeleton	tentative	header: the hierarchy of model slot idx (NULL here; GolAnimatedEntity's skeleton)
+vslot	GolModelEntity::vfunc24	poseSkeleton	tentative	header: poses the hierarchy of slot idx (empty here)
+method	func_80023EA8	setPitchSpeed	tentative	pitchVel = val * 65.536, flag 8
+method	func_80023ED4	setYawSpeed	tentative	yawVel = val * 65.536, flag 8
+method	func_80023F00	getPitchSpeed	tentative	pitchVel / 65.536
+method	func_80023F1C	getYawSpeed	tentative	yawVel / 65.536
+method	func_80023F38	setPitch	tentative	pitchRate (u16 angle) = val * 65536, flag 8
+method	func_80023F64	setYaw	tentative	yawRate (u16 angle) = val * 65536, flag 8
+method	func_80023F90	getPitch	tentative	pitchRate / 65536 (the device's vfunc43 draw)
+method	func_80023FB0	getYaw	tentative	yawRate / 65536
+method	func_8002414C	getLodBounds	tentative	(lod, out centre, out radius) bounding sphere of a model slot
+method	func_800243D0	getLodMatrix	tentative	(out 4x4, lod) rotation scaled by scale * the model's scale
+method	func_8002453C	selectLod	tentative	picks the model slot whose distance threshold covers the viewer's squared distance
+method	func_80024648	addLodModel	tentative	(model, distance) inserts a model slot sorted by distance
+method	func_800247DC	getMatrix34Scaled	tentative	3x4 scaled transform
+method	func_800248D8	clearRotated	tentative	clears flag 4 (vfunc8 then skips the device's vfunc41 draw)
+method	func_800248EC	setRotated	tentative	sets flag 4 (vfunc8 draws through the device's vfunc41)
+method	func_800248FC	isRotated	tentative	flag 4
+method	func_80024938	isSpinning	tentative	yaw or pitch velocity non-zero
+method	func_8002495C	hasSpin	tentative	the same again (a second accessor)
+method	func_80024980	getLodForDistance	tentative	first model slot whose distance >= dist (1 if none)
+method	func_800249B4	setScale	tentative	scale, invalidates the bounds
+method	func_800249C8	getModelScale	tentative	scale * model slot's scale
+method	func_800249E8	getScale	tentative	scale
+method	func_800249F4	setLodDistance	tentative	animRadius[slot]
+method	func_80024A04	getLodDistance	tentative	animRadius[slot]
+method	func_80024A18	getModel	tentative	anim[slot]
+method	func_80024A2C	setOverrideModel	tentative	overrideAnim[0] (slot 0 only)
+method	func_80024A3C	getOverrideModel	tentative	overrideAnim[slot]
+method	func_80024A50	getDrawModel	tentative	the override model if any, else the model
+method	func_80024A78	hasModel	tentative	flag 1, set by setModel
+vslot	GolWorldEntity::vfunc4	update	tentative	cross: GolModelEntity's moves by velocity * dt and spins
+vslot	GolWorldEntity::vfunc6	cullFrustum	tentative	cross: GolModelEntity's tests its sphere against the camera frustum (func_80029480)
+vslot	GolWorldEntity::vfunc8	draw	tentative	cross: GolModelEntity's draws through the render device
+vslot	GolWorldEntity::vfunc9	isTransparent	tentative	cross: GolModelEntity's: any material with flags 0x1100 (blend/fog)
+tu	src/main/tu_24A30	src/main/gol_model_entity	tentative	GolModelEntity
+vslot	GolNameTable::vfunc3	clear	tentative	cross: GolAnimationTable's frees everything and resets the table; GolFontTable's unregisters from the device and clears; the destructors call it

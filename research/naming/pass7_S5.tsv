@@ -1,0 +1,503 @@
+kind	old	new	status	why
+class	Unk_8011C0CC	ModelEffectRecord	tentative	Master.EDB record of type 0x50000: names the model resource its effect (Unk_800BC810) loads into list 1
+tu	src/seg2/tu_E4490	src/seg2/model_effect_record	tentative	holds ModelEffectRecord's constructor/destructor
+class	Unk_8011C13C	PaletteCycleRecord	tentative	Master.EDB record of type 0x60000: first, last, rate, texture of the palette-cycling effect Unk_800BC880
+tu	src/seg2/tu_E4500	src/seg2/palette_cycle_record	tentative	holds PaletteCycleRecord's constructor/destructor
+class	Unk_8011C19C	ParticleEffectRecord	tentative	Master.EDB record of type 0x30000: names the particle system (list 2, tu_EB720) its effect Unk_800BC8F8 drives
+tu	src/seg2/tu_E4560	src/seg2/particle_effect_record	tentative	holds ParticleEffectRecord's constructor/destructor
+class	Unk_8011C26C	EffectType2Record	tentative	Master.EDB record of type 0x20000; its effect (Unk_800BC960) only calls the base, nothing to load
+class	Unk_8011C2DC	EffectType1Record	tentative	Master.EDB record of type 0x10000; its effect (Unk_800BC9F0) only calls the base, nothing to load
+tu	src/seg2/tu_E4630	src/seg2/effect_type_records	tentative	holds the two records of the no-op effect types 0x20000 and 0x10000
+class	Unk_8011C34C	TrailEffectRecord	tentative	Master.EDB record of type 0x70000: names the trail resource (list 5) of the trail effect Unk_800BCA78, count handles
+tu	src/seg2/tu_E4710	src/seg2/trail_effect_record	tentative	holds TrailEffectRecord's constructor/destructor
+class	Unk_8011C9A4	EffectResourceList	tentative	list of named resource handles the effects claim by priority (six in Unk_8011CB30)
+method	func_8011C3F0	claimSlot	tentative	hands slot i to an effect (stopping the old holder) and sorts it in by priority
+method	func_8011C5BC	removeHandle	tentative	finds a handle, moves its slot to the end, releases the resource
+method	func_8011C6CC	claimByName	tentative	claims the slot whose name matches
+method	func_8011C770	claimAny	tentative	claims the last free slot, else slot 0 (lowest priority)
+method	func_8011C7A8	canClaim	tentative	a free slot, or the priority beats slot 0's holder
+method	func_8011C7F4	addNamed	tentative	appends a handle under a name (grows by 20)
+method	func_8011C8D8	add	tentative	appends a handle with the name ""
+method	func_8011C930	update	tentative	empty; per-frame call from the session frame (func_800BDC7C via Unk_801198C8::func_80119734)
+method	func_8011C938	clear	tentative	frees the entries, kind back to 7
+method	func_8011C978	setKind	tentative	sets kind (the list's index)
+tu	src/seg2/tu_E47D0	src/seg2/effect_resource_list	tentative	holds EffectResourceList
+class	Unk_8011CB30	EffectResources	tentative	the effects' six EffectResourceLists, one instance
+method	func_8011C9D0	update	tentative	passes the per-frame call to each list
+method	func_8011CA24	beginLoad	tentative	empty; called by the master's load (directory "FX") before the records load
+method	func_8011CA2C	clear	tentative	clears every list (master's shutdown)
+method	func_8011CA70	initKinds	tentative	gives list i the kind i (after construction)
+data	D_80129590	gEffectResources	tentative	the one EffectResources (set by its constructor)
+tu	src/seg2/tu_E4DB0	src/seg2/effect_resources	tentative	holds EffectResources and its instance
+class	Unk_800BC9F0	EffectType1	tentative	effect of Master.EDB type 0x10000 (Unk_801198C8::func_80119430): every override only calls the base
+tu	src/seg2/tu_E4F80	src/seg2/effect_type1	tentative	holds EffectType1
+class	Unk_800BCA78	TrailEffect	tentative	effect of Master.EDB type 0x70000: a list-5 trail (tu_E0240 Unk_80119048) built from its record, with jittered points
+method	func_8011D234	refillJitter	tentative	refills every jitter offset from the random table
+method	func_8011D2D8	nextJitter	tentative	refills the next jitter offset
+data	D_800BCAF0	gTrailColor0	tentative	first of the three colours slot 11 hands to the trail (Unk_80119048::func_80118C3C)
+data	D_800BCAF4	gTrailColor1	tentative	second trail colour (white)
+data	D_800BCAF8	gTrailColor2	tentative	third trail colour
+tu	src/seg2/tu_E50C0	src/seg2/trail_effect	tentative	holds TrailEffect
+class	Unk_800316E4	GolVisModelEntity	tentative	GolModelEntity with a visibility tree (Unk_800BCC90) per model slot; N64RenderContext::vfunc36 culls it through the tree
+method	func_8011D550	mirrorWithTrees	tentative	mirrors each slot's tree in y, then the orientation (GolOrientedEntity::func_8002205C); called by the scene's mirror
+method	func_8011D5DC	setFirstSlot	tentative	sets slot 0's model, tree and radius (non-virtual twin of slot 25)
+vslot	Unk_800316E4::vfunc25	setModelTree	tentative	new slot: sets the model and radius (vfunc21) and slot 0's tree
+method	func_8011D6B4	getTree	tentative	returns the visibility tree of slot i
+tu	src/seg2/tu_E5930	src/seg2/gol_vis_model_entity	tentative	holds GolVisModelEntity
+class	Unk_800BCC90	VisTree	tentative	BSP visibility tree of the scene (.bdb): split nodes, leaf boxes, visible-leaf lists; culls into a front-to-back leaf list
+vslot	Unk_800BCC90::vfunc2	load	tentative	reads the tree from a text or binary .bdb file
+vslot	Unk_800BCC90::vfunc3	release	tentative	frees nodes, bounds and the visible-leaf list (destructor calls it)
+method	func_8011D8B0	readNodes	tentative	reads token 0x27: split planes and leaves
+method	func_8011DAF0	readBounds	tentative	reads token 0x2A: the leaf bounding boxes
+method	func_8011DC28	cullFrustum	tentative	links the leaves inside a frustum into a front-to-back list
+method	func_8011E138	cullToPoint	tentative	links the leaves between the eye and a second point
+method	func_8011E3E0	cullSphere	tentative	links the leaves within a radius of a point
+method	func_8011E684	cullPoints	tentative	links the leaves a point set reaches (into first/last)
+method	func_8011E974	cullPointsTo	tentative	same as cullPoints with out parameters
+func	func_8011EC68	VisTree_SetHeapId	tentative	sets the heap id the tree arrays allocate from
+method	func_8011EC74	mirrorY	tentative	negates the split normals' y and the boxes' y
+method	func_8011ED0C	cullFrustumVis	tentative	frustum-tests only the leaves in the camera leaf's visible-leaf list
+method	func_8011EEC4	readVisList	tentative	reads token 0x2B: the visible-leaf index list
+method	func_8011F030	getLast	tentative	returns last (inline accessor)
+method	func_8011F03C	getFirst	tentative	returns first (inline accessor)
+method	func_8011F048	getNode	tentative	returns node i (inline accessor)
+method	func_8011F058	getNodeCount	tentative	returns nodeCount (inline accessor)
+method	func_8011F064	isLoaded	tentative	nodes != NULL (inline accessor)
+data	D_801295A0	gVisTreeHeapId	tentative	heap id of the tree arrays (-1: default; setter func_8011EC68)
+tu	src/seg2/tu_E5AB0	src/seg2/vis_tree	tentative	holds VisTree
+method	func_8011F070	rayTest	tentative	transforms a segment into local space, ray-tests the bounding volume
+method	func_8011F118	clearVolume	tentative	clears the volume pointer and unk6C
+method	func_8011F124	setVolume	tentative	sets the bounding volume
+tu	src/seg2/tu_E7450	src/seg2/gol_bounded_entity	tentative	holds GolBoundedEntity (Lego Racers name)
+vslot	GolBoundingVolume::vfunc2	load	tentative	loads from a text or binary .bvb file
+vslot	GolBoundingVolume::vfunc3	release	tentative	frees nodes, faces, vertices, materials (destructor calls it)
+method	func_8011F404	readNodes	tentative	reads the nodes with float normals
+method	func_8011F5F4	readNodesFixed	tentative	reads the nodes with 2.30 fixed-point normals
+method	func_8011F7B4	rayTest	tentative	segment ray test with an explicit stack
+method	func_8011FF88	computeDepth	tentative	tree depth (sizes the ray-test stack)
+func	func_801200B0	BoundingVolume_MirrorY	tentative	mirrors nodes and vertices in y and flips the face winding
+func	func_8012016C	BoundingVolume_SetHeapId	tentative	sets the heap id the volumes allocate from
+method	func_80120178	dot	tentative	BspNode::dot, already named in the C++ (static copy; asm label only)
+method	func_801201A8	getNormal	tentative	BspNode::getNormal, already named in the C++ (static copy)
+method	func_801201C4	setNormalFromInt	tentative	BspNode::setNormalFromInt, already named in the C++ (static copy)
+method	func_80120200	setNormal	tentative	BspNode::setNormal, already named in the C++ (static copy)
+method	func_8012021C	containsPoint	tentative	walks the tree for a point: inside a solid leaf
+method	func_80120344	resolveHit	tentative	hit point, face and plane of the crossing found by rayTest
+method	func_8012084C	readFaces	tentative	reads the faces (token 0x2D)
+method	func_80120954	readVertices	tentative	reads the vertex array (token 0x34)
+method	func_80120AD0	reset	tentative	clears the fields (constructor)
+method	func_80120BB0	getVertices	tentative	returns mesh (inline accessor)
+method	func_80120BBC	getOwnMaterials	tentative	returns &materialTable (inline accessor)
+method	func_80120BC4	setMaterials	tentative	sets materialTablePtr (NULL: its own table)
+method	func_80120BDC	isLoaded	tentative	nodes != NULL (inline accessor)
+data	D_801295B0	gBoundingVolumeHeapId	tentative	heap the volumes allocate from (setter func_8012016C)
+data	D_80129650	sRayDelta	tentative	scratch: end - start of the ray test (resolveHit)
+data	D_80129660	sEdge0	tentative	scratch: first triangle edge of resolveHit
+data	D_80129670	sEdge1	tentative	scratch: second triangle edge of resolveHit
+data	D_80129680	sHitNormal	tentative	scratch: the hit plane's normal of resolveHit
+tu	src/seg2/tu_E7550	src/seg2/gol_bounding_volume	tentative	holds GolBoundingVolume (Lego Racers name)
+class	Unk_800BCE78	GolImageDatabase	tentative	GolNameTable of tiled images read from an .idb file (string ".idb"), on the render device's fourth resource list
+vslot	Unk_800BCE78::vfunc4	allocImages	tentative	pure; Unk_80002AC8's allocates count images
+vslot	Unk_800BCE78::vfunc5	unloadImages	tentative	empty here; Unk_80002AC8's resets every loaded image (TiledSurface::vfunc7)
+vslot	Unk_800BCE78::vfunc6	reloadImages	tentative	empty here; Unk_80002AC8's loads every image not loaded (func_8012110C)
+vslot	Unk_800BCE78::vfunc7	createEmpty	tentative	makes count empty images on a device
+vslot	Unk_800BCE78::vfunc8	load	tentative	reads the database from a text or binary .idb file
+vslot	Unk_800BCE78::vfunc9	getImage	tentative	pure; returns the image at an index
+method	func_8012110C	loadImages	tentative	loads every image not loaded yet (TiledSurface vfunc5)
+method	func_80121230	hasImages	tentative	any images (inline accessor)
+method	func_8012123C	findImage	tentative	finds an image by name
+method	func_80121264	getCount	tentative	returns count (inline accessor)
+method	func_80121270	setColorKey	tentative	sets an image's colour key
+method	func_801212C0	setImageFlags	tentative	sets an image's texture flags
+method	func_801212F8	setImageName	tentative	sets an image's name
+method	func_8012134C	getNext	tentative	the next database on the device's list
+method	func_80121358	setNext	tentative	sets the list link
+tu	src/seg2/tu_E8FD0	src/seg2/gol_image_database	tentative	holds GolImageDatabase
+class	Unk_800BCEE0	GolImgFileWriter	tentative	GolImgFile that opens its file for writing (GolStream mode 5) and adds the extension: an abstract image writer
+vslot	Unk_800BCEE0::vfunc10	writeImage	tentative	new pure slot of the writer base; no implementation in the ROM
+class	Unk_801215CC	PackedColor	tentative	4-byte RGBA colour with a constructor (opaque white) and a by-value setter
+method	func_801215B0	set	tentative	copies a colour passed by value
+tu	src/seg2/tu_E9740	src/seg2/gol_img_file_writer	tentative	holds GolImgFileWriter and PackedColor
+class	Unk_801216E4	MaterialKey	tentative	key of a .mab material animation: a material found by name and the number read with it (tu_10FA40 keys)
+method	func_801215F0	clear	tentative	clears both fields
+method	func_801215FC	setByName	tentative	looks a material up by name on the device (asserts "Unable to find named material: "), stores the value
+tu	src/seg2/tu_E99D0	src/seg2/material_key	tentative	holds MaterialKey
+class	Unk_800BD150	GolMaterialDatabase	tentative	GolNameTable of materials read from an .mdb file (string ".mdb"), on the render device's first resource list
+vslot	Unk_800BD150::vfunc4	unloadMaterials	tentative	empty here; Unk_80002BC8's unloads every material
+vslot	Unk_800BD150::vfunc5	reloadMaterials	tentative	empty here; Unk_80002BC8's loads every material not loaded (func_80121E50)
+vslot	Unk_800BD150::vfunc6	allocMaterials	tentative	pure; Unk_80002BC8's allocates count materials
+vslot	Unk_800BD150::vfunc7	loadMaterial	tentative	pure; loads material i
+vslot	Unk_800BD150::vfunc8	load	tentative	reads the database from a text or binary .mdb file
+vslot	Unk_800BD150::vfunc9	createFromSource	tentative	count materials with settings copied from a MaterialSource
+vslot	Unk_800BD150::vfunc10	createDefault	tentative	count default materials on a device
+vslot	Unk_800BD150::vfunc11	getMaterial	tentative	pure; returns material i
+method	func_80121E50	loadMaterials	tentative	loads every material whose loaded bit is clear, applying the source's settings first
+method	func_80122194	hasDevice	tentative	device != NULL (inline accessor)
+method	func_801221A0	findMaterial	tentative	finds a material by name
+method	func_801221C8	getCount	tentative	returns count (inline accessor)
+method	func_801221D4	getNext	tentative	the next database on the device's list
+method	func_801221E0	setNext	tentative	sets the list link
+class	Unk_80121E50	MaterialSource	tentative	what GolMaterialDatabase::vfunc9 copies material settings from (interface)
+vslot	Unk_80121E50::vfunc1	getSettings	tentative	fills material i's settings (PeacockExport)
+class	PeacockExport	GolMaterialSettings	tentative	paperboy-n64 nickname: the settings GolMaterial exports (func_80020F40) and applies (func_80020FA4); what .mdb blocks fill
+class	PeacockContext	GolRenderDeviceCaps	tentative	paperboy-n64 nickname: the render device seen as its first word (flags 0x80/0x100 tested by GolMaterial::func_80020FA4); callers cast the device
+tu	src/seg2/tu_E9AE0	src/seg2/gol_material_database	tentative	holds GolMaterialDatabase
+vslot	GolWorldEntity::vfunc1	computeBounds	tentative	called whenever halfExtent < 0 to recompute the radius (base resets it; GolModelEntity's from model slot 0)
+vslot	GolWorldEntity::vfunc2	getPosition	tentative	copies pos out (GolOrientedEntity: the translation)
+vslot	GolWorldEntity::vfunc3	setPosition	tentative	sets pos and the x bounds
+vslot	GolWorldEntity::vfunc4	update	tentative	advances by whole steps (pos += vel * steps); the scene calls it every frame with dt
+vslot	GolWorldEntity::vfunc5	integrate	tentative	pos += vel * dt (float)
+vslot	GolWorldEntity::vfunc6	testFrustum	tentative	frustum test of the bounding sphere (func_80029480)
+vslot	GolWorldEntity::vfunc7	overlaps	tentative	sphere-sphere overlap with another entity
+vslot	GolWorldEntity::vfunc8	draw	tentative	draws on a render device (GolModelEntity's draws the model)
+vslot	GolWorldEntity::vfunc9	isTranslucent	tentative	0 here; GolModelEntity's: a material of model 0 has flags 0x1100
+vslot	GolWorldEntity::vfunc10	adjustColors	tentative	empty here; GolModelEntity hands it to its models' vertex arrays, which save and adjust the vertex colours (Unk_80003978::vfunc14); the colour-ramp element (Unk_80129DA0) calls it
+vslot	GolWorldEntity::vfunc11	restoreColors	tentative	empty here; GolModelEntity: vertex arrays restore the saved colours (vfunc15); the colour-ramp element calls it on stop
+vslot	GolWorldEntity::vfunc12	localToWorld	tentative	local point to world (+pos; GolOrientedEntity: R*p + t)
+vslot	GolWorldEntity::vfunc13	worldToLocal	tentative	world point to local (-pos; GolOrientedEntity: inverse transform)
+vslot	GolWorldEntity::vfunc14	localToWorldDir	tentative	local direction to world (identity; GolOrientedEntity: R*v)
+vslot	GolWorldEntity::vfunc15	worldToLocalDir	tentative	world direction to local (identity; GolOrientedEntity: transposed R)
+vslot	GolWorldEntity::vfunc16	setOrientation	tentative	orientation from a direction and an up vector (GolOrientedEntity builds the rotation)
+vslot	GolWorldEntity::vfunc17	getAxes	tentative	rotation rows 0 and 2 (base: x and z unit vectors)
+vslot	GolWorldEntity::vfunc18	getRotation	tentative	rotation matrix out (identity here)
+vslot	GolWorldEntity::vfunc19	setRotation	tentative	sets the rotation matrix (empty here)
+method	func_80122314	setTarget	tentative	sets target
+method	func_80122330	setRadius	tentative	sets halfExtent and the x bounds
+method	func_80122354	placeAt	tentative	sets pos and the x bounds (vfunc3's body)
+method	func_80122390	getTarget	tentative	copies target out
+method	func_801223AC	getRadius	tentative	halfExtent, recomputed when negative
+method	func_80122414	getCenter	tentative	pos after recomputing the radius
+method	func_801225B0	distanceSq	tentative	squared distance from pos to a point
+method	func_8012288C	getMaxX	tentative	maxBound (recomputed when the radius is negative)
+method	func_801228DC	getMinX	tentative	minBound (recomputed when the radius is negative)
+method	func_8012292C	setVelocity	tentative	sets vel
+method	func_80122948	getVelocity	tentative	copies vel out
+tu	src/seg2/tu_EA5D0	src/seg2/gol_world_entity	tentative	holds GolWorldEntity (Lego Racers name)
+class	Unk_800BD268	GolEntityGroup	tentative	GolWorldEntity holding child entities that move as one (centre and radius from the children; calls go to every child or the first)
+func	func_80122CE8	EntityGroup_SetHeapId	tentative	sets the heap id the child arrays allocate from
+method	func_80123154	addChild	tentative	appends a child, updates invCount
+method	func_8012318C	freeChildren	tentative	frees the child array (destructor)
+method	func_801231D0	allocChildren	tentative	allocates the child array of a capacity
+method	func_80123304	getChild	tentative	child i (inline accessor)
+method	func_8012331C	getCount	tentative	count (inline accessor)
+method	func_80123328	getCapacity	tentative	capacity (inline accessor)
+method	func_80123334	hasChildren	tentative	the array exists (inline accessor)
+data	D_801295C0	gEntityGroupHeapId	tentative	heap id of the child arrays (-1: default; setter func_80122CE8)
+tu	src/seg2/tu_EAD50	src/seg2/gol_entity_group	tentative	holds GolEntityGroup
+class	Unk_8012480C	ParticleSystem	tentative	pool of Particles on free/active lists, aged and moved under an acceleration, drawn as camera-facing quads into a model
+method	func_80123340	init	tentative	gets the model from the factory, sizes it, allocates count particles
+method	func_801234F4	update	tentative	ages and moves the particles; expired ones go back to the free list
+method	func_80123654	steerTowards	tentative	steers the particles towards a point with a speed limit
+method	func_80123864	takeParticle	tentative	a free particle, else the oldest active one
+method	func_801238E8	draw	tentative	builds the quads into the model and hands the entity to the device
+method	func_80123C08	buildQuad	tentative	one particle's camera-facing quad (four vertices, two triangles)
+method	func_8012409C	flushBatch	tentative	closes a batch of up to 10 triangles with a draw command
+func	func_80124198	ParticleSystem_SetHeapId	tentative	sets the heap id the particle arrays allocate from
+method	func_801241A4	emitMaterial	tentative	material change: table entry, colour, material command
+method	func_80124260	freeAll	tentative	puts every particle on the free list
+method	func_801242E8	reset	tentative	when running: frees all particles and clears material and size
+method	func_80124348	stop	tentative	resets now when empty, else when the last particle expires (flag 0x10)
+method	func_80124384	spawn	tentative	spawns a particle at a position with a velocity and lifetime
+method	func_801244B4	setShape	tentative	quad size, growth, radius and acceleration
+method	func_801245C4	setShapeAndMaterial	tentative	setShape with a material
+method	func_80124614	setShapeAndColors	tentative	setShape with three words (unkC4/unkC0/unkBC, cleared by the material variant)
+method	func_80124660	release	tentative	frees the particles and gives the model back to the factory (destructor)
+method	func_8012474C	clearFields	tentative	clears the fields (constructor)
+data	D_801295D0	gParticleSystemHeapId	tentative	heap id of the particle arrays (-1: default; setter func_80124198)
+tu	src/seg2/tu_EB720	src/seg2/particle_system	tentative	holds ParticleSystem
+class	Unk_800BD420	GolSkeletonBase	tentative	GolNameTable of named transforms linked into a hierarchy, read from an .sdb file (string ".sdb"); base of the skeleton Unk_80003140; GolModelEntity::vfunc23 returns it as a slot's skeleton
+vslot	Unk_800BD420::vfunc4	allocTransforms	tentative	pure; Unk_80003140's allocates count GolTransforms
+vslot	Unk_800BD420::vfunc5	load	tentative	reads the hierarchy from a text or binary .sdb file
+vslot	Unk_800BD420::vfunc6	copyFrom	tentative	copies another skeleton (names, hierarchy, transforms)
+vslot	Unk_800BD420::vfunc7	getTransform	tentative	pure; transform i
+vslot	Unk_800BD420::vfunc8	indexOf	tentative	0 here; Unk_80003140's: a node's index
+vslot	Unk_800BD420::vfunc9	poseAffine	tentative	empty here; Unk_80003140's: world matrices from a 4x3 root (identity if NULL) via vfunc10
+vslot	Unk_800BD420::vfunc10	pose	tentative	empty here; Unk_80003140's: every node's world matrix from a 4x4 root
+vslot	Unk_800BD420::vfunc11	getNodeMatrix	tentative	empty here; Unk_80003140's: a node's world matrix as 4x3
+method	func_80124B08	readBlock	tentative	reads one 0x27 block of named transforms (position, quaternion, parent)
+method	func_80124D58	mirrorY	tentative	mirrors every transform in y (the scene's mirror, func_8014669C)
+method	func_80124E90	directionToRoot	tentative	carries a vector from transform i up through its parents (GolTransform vfunc4: rotation only)
+method	func_80124F2C	pointToRoot	tentative	carries a point from transform i up through its parents (GolTransform vfunc2: rotation and translation)
+method	func_80125118	getCount	tentative	count (inline accessor)
+method	func_80125124	findTransform	tentative	transform by name (findByName)
+method	func_80125140	isLoaded	tentative	count != 0 (inline accessor)
+method	func_8012514C	nextFrame	tentative	increments the pose stamp, skipping -1
+method	func_80125170	getFrame	tentative	the pose stamp (inline accessor)
+tu	src/seg2/tu_ECC20	src/seg2/gol_skeleton_base	tentative	holds GolSkeletonBase
+vslot	GolBillboard::vfunc20	setImage	tentative	new slot: material, width, height, view distance; radius from the half diagonal
+vslot	GolBillboard::vfunc21	clearImage	tentative	new slot: clears material, flags and size
+method	func_801251EC	getCurrentMaterial	tentative	the material, or the current frame's when animated
+method	func_80125224	testRange	tentative	in-range test against the view distance
+method	func_801253CC	setAnimatedImage	tentative	setImage with a frame table and frame index (flag 4)
+method	func_80125524	getFrames	tentative	the frame table (inline accessor)
+method	func_80125530	setViewDistance	tentative	sets unk50 (default 1e37 = unlimited)
+method	func_80125538	getViewDistance	tentative	unk50 (inline accessor)
+method	func_80125544	clearFacing	tentative	clears flag 2 (facing vector)
+method	func_80125554	setFacing	tentative	sets the facing vector unk3C and flag 2
+method	func_8012559C	setHeight	tentative	sets unk4C
+method	func_801255A4	setWidth	tentative	sets unk48
+method	func_801255AC	getOrigin	tentative	position after recomputing the radius (GolWorldEntity::func_80122414)
+method	func_801255C8	getHeight	tentative	unk4C (inline accessor)
+method	func_801255D4	getWidth	tentative	unk48 (inline accessor)
+method	func_801255E0	setMaterial	tentative	sets material
+method	func_801255E8	isAnimated	tentative	flag 4
+method	func_801255F4	hasFacing	tentative	flag 2
+method	func_80125600	hasImage	tentative	flag 1 (set by setImage)
+tu	src/seg2/tu_ED560	src/seg2/gol_billboard	tentative	holds GolBillboard (Lego Racers name)
+method	func_80125610	step	tentative	one integration step under a constant acceleration
+tu	src/seg2/tu_ED9F0	src/seg2/particle	tentative	holds Particle
+class	Unk_800BD560	GolSurfaceDevice	tentative	GolRenderDevice attached to a draw state's device list with a target surface (vfunc69), detached by vfunc7
+vslot	Unk_800BD560::vfunc69	attach	tentative	new slot: (re)attaches to a draw state with a target surface
+vslot	Unk_800BD560::vfunc70	beginFrame	tentative	new pure slot; Unk_80003560's sets the camera frustum and starts the context's frame with the surface and clear colour
+method	func_8012582C	setSurface	tentative	sets the target surface
+tu	src/seg2/tu_EDB10	src/seg2/gol_surface_device	tentative	holds GolSurfaceDevice
+tu	src/seg2/tu_EDC30	src/seg2/empty_virtuals	tentative	holds only the out-of-line bodies of an unused class's five empty virtuals (Unk_800BD7A0)
+class	Unk_801296E8	CinemaElement	tentative	base of the cinema scene's elements (.ceb): attached to up to three world objects, started/stopped by movie events
+vslot	Unk_801296E8::vfunc2	start	tentative	starts the element (empty here)
+vslot	Unk_801296E8::vfunc3	startAt	tentative	place event: position and two vectors; base starts unless started
+vslot	Unk_801296E8::vfunc4	attachEntity	tentative	attaches any model, then starts unless started
+vslot	Unk_801296E8::vfunc5	attachModel	tentative	attaches a model or bsp model, then vfunc4 unless started
+vslot	Unk_801296E8::vfunc6	attachJointed	tentative	attaches a jointed model, then vfunc5 unless started
+vslot	Unk_801296E8::vfunc7	stop	tentative	stops the element (empty here)
+method	func_8012D100	parseModel	tentative	tokens 0x5D/0x5E/0x5F: attaches the named jointed model / model / bsp model (": unable to find ...")
+method	func_8012D2A4	getJointAxes	tentative	world directions of a joint's x and z axes
+method	func_8012D3C8	getJointPosition	tentative	world position of a joint (scaled by the model)
+method	func_8012D5A4	reset	tentative	clears the attachments and started
+method	func_8012D61C	clearStarted	tentative	started = FALSE
+method	func_8012D624	setStarted	tentative	started = TRUE
+class	Unk_8012D934	CinemaEffect	tentative	the scene's effect (.ceb tokens 0x50..0x5B, ": Unable to find effect"): a switch forwarding one kind of movie event to an element
+method	func_8012D630	onModelEvent	tentative	model events (listener slots 5/6): attaches the event's model by kind (vfunc6/5/4)
+method	func_8012D700	onLightEvent	tentative	light events (slots 11/12): starts the element
+method	func_8012D750	onAmbientEvent	tentative	ambient-colour events (slots 9/10): starts the element
+method	func_8012D7A0	onPlaceEvent	tentative	position events (Unk_8012CB30, slots 7/8): vfunc3 with the event's position and vectors
+method	func_8012D848	onCameraEvent	tentative	camera events (slots 3/4): attaches the camera's model (vfunc6), else starts
+method	func_8012D8D8	onEvent	tentative	plain events (slots 1/2): starts the element
+method	func_8012D928	bind	tentative	sets on and the target element
+tu	src/seg3/tu_F5430	src/seg3/cinema_element	tentative	holds CinemaElement and CinemaEffect
+class	Unk_801299F0	CinemaScene	tentative	the cinema's scene read from a .ceb file (string ".ceb"): .emb sets, string tables, fonts, image sets, sound banks, elements and effects; the movie listener
+method	func_8012DB5C	clearFields	tentative	clears every count and pointer (constructor)
+method	func_8012DC50	load	tentative	loads a scene: reads the .ceb tokens, then loads the files
+method	func_8012E22C	release	tentative	frees everything (destructor)
+method	func_8012E984	readEmbSets	tentative	token 0x27: .emb particle-effect sets
+method	func_8012EBA4	readStringTables	tentative	token 0x28: string tables (.srf)
+method	func_8012ED88	loadStringTables	tentative	loads the .srf string tables ("Unable to open: ")
+method	func_8012EEAC	readSoundBanks	tentative	token 0x5C: sound banks
+method	func_8012F050	readFonts	tentative	token 0x29: fonts
+method	func_8012F1B8	readImageSets	tentative	token 0x2A: image sets
+method	func_8012F320	readColorRamps	tentative	token 0x2B: colour-ramp elements (tu_FBD10)
+method	func_8012F4E8	readSounds	tentative	token 0x2F: sound elements (tu_FA860)
+method	func_8012F6B0	readPositionalSounds	tentative	token 0x36: positional sound elements (tu_FAC90)
+method	func_8012F878	readParticles	tentative	token 0x3C: particle-effect elements (tu_FA220)
+method	func_8012FA40	readFades	tentative	token 0x60: fade elements (tu_FB9B0) and the fade pool
+method	func_8012FC5C	readTexts	tentative	token 0x3F: text elements (tu_FB4B0)
+method	func_8012FE28	readImages	tentative	token 0x4D: image elements (tu_F9800)
+method	func_8012FFFC	readEffects	tentative	tokens 0x50..0x5B: one kind of effect, chained per name
+method	func_8013038C	update	tentative	advances the elements, fades and .emb sets by dt
+method	func_80130564	placeListener	tentative	puts the sound listener at the camera's node
+method	func_801306DC	stopElements	tentative	calls every element's vfunc7
+func	func_8013084C	CinemaScene_SetHeapId	tentative	sets the heap id the scene's arrays allocate from
+method	func_80130858	getStringTable	tentative	string table i (table 0 replaceable)
+method	func_80130888	findBspModel	named	looks a name up in the movie set; its caller's message ": unable to find bsp model"
+method	func_801308A8	findJointedModel	named	looks a name up in the movie set; its caller's message ": unable to find jointed model"
+method	func_801308C8	findModel	named	looks a name up in the movie set; its caller's message ": unable to find model"
+method	func_801308E8	drawScreen	tentative	draws the image and text elements and the fades
+method	func_801309D4	drawEffects	tentative	draws the .emb sets' emitters
+method	func_80130A4C	drawEffectsLate	tentative	places the listener, then the .emb sets' second draw pass
+method	func_80130F34	bindImages	tentative	image elements find their images after loading
+method	func_80130F98	bindTexts	tentative	text elements fetch their strings and fonts after loading
+method	func_80131000	loadImageSets	tentative	loads the image sets
+method	func_801310D8	loadFonts	tentative	loads the fonts
+method	func_801311B0	loadSoundBanks	tentative	loads the sound banks
+method	func_80131254	loadEmbSets	tentative	loads the .emb sets
+method	func_80131354	fileExists	tentative	whether name+ext is a file
+method	func_8013141C	getTextCount	tentative	count of text elements (inline accessor)
+method	func_80131428	setStringTable0	tentative	replaces string table 0
+method	func_80131430	getStringTable0	tentative	the replacement of string table 0
+method	func_8013143C	findText	tentative	text element by name
+method	func_80131458	getEmbSet	tentative	.emb set i
+method	func_80131480	getEmbSetCount	tentative	embCount (inline accessor)
+method	func_8013148C	getStringTableCount	tentative	stringTableCount (inline accessor)
+method	func_80131498	getSoundBank	tentative	sound bank i
+method	func_801314B0	getSoundBankCount	tentative	soundBankCount (inline accessor)
+method	func_801314BC	isLoaded	tentative	platform != NULL
+data	D_801481A0	gCinemaSceneHeapId	tentative	heap id of the scene arrays (-1: default; setter func_8013084C)
+tu	src/seg3/tu_F5C80	src/seg3/cinema_scene	tentative	holds CinemaScene
+class	Unk_80129AF0	CinemaScreenElement	tentative	abstract cinema element drawn on the screen: a rectangle that moves and grows, centred in the viewport unless given
+vslot	Unk_80129AF0::vfunc8	measure	tentative	pure: the content's width and height
+vslot	Unk_80129AF0::vfunc9	drawContent	tentative	pure: draws the content into a pixel rectangle with a scale
+method	func_801314D0	parseScreenToken	tentative	parses a screen-element token (0x43..0x4C, 0x66)
+method	func_80131648	draw	tentative	draws the element (laid out first if needed)
+method	func_80131828	layout	tentative	centres the rectangle in the viewport where the file gave no value
+method	func_801319CC	update	tentative	moves and grows the rectangle by dt
+method	func_80131AA4	resetScreen	tentative	clears the screen fields (destructor's copy)
+method	func_80131AF0	initScreen	tentative	clears the screen fields (constructor, subclasses)
+class	Unk_80129B60	CinemaImage	tentative	screen element drawing a tiled texture of the device (": Unable to find image")
+method	func_80131C98	resetImage	tentative	reset (and the bases')
+method	func_80131CCC	bindImage	tentative	finds the image on the device; asserts ": Unable to find image"
+method	func_80131D48	parseImage	tentative	parses the image's block (token 0x4D)
+method	func_80131E44	initImage	tentative	init (constructor)
+tu	src/seg3/tu_F9800	src/seg3/cinema_screen_element	tentative	holds CinemaScreenElement and CinemaImage
+class	Unk_80129BC8	CinemaParticles	tentative	cinema element starting a named effect of an .emb set at a position, an object or a joint
+method	func_80131EF0	parseParticles	tentative	parses the block: 0x3D effect, 0x39 position, 0x3E axes, 0x3A, 0x3B joint
+method	func_801320E4	update	tentative	keeps a running effect on its joint
+method	func_801321CC	startEffect	tentative	starts the effect on the .emb set
+method	func_8013244C	resetParticles	tentative	clears the fields and the base's
+method	func_80132498	initParticles	tentative	clears the fields (constructor)
+tu	src/seg3/tu_FA220	src/seg3/cinema_particles	tentative	holds CinemaParticles
+class	Unk_80129C10	CinemaSound	tentative	cinema element playing a sound-bank effect with volume, pan, pitch, priority, loop
+method	func_80132604	update	tentative	stops once the voice has finished
+method	func_801326AC	resetSound	tentative	clears the fields (volume, pitch 1.0) and the base's
+method	func_801326EC	parseSoundToken	tentative	parses one sound token (0x30..0x35); FALSE for others
+method	func_80132800	parseSound	tentative	parses the block
+method	func_801328D0	initSound	tentative	clears the fields (constructor)
+method	func_80132938	hasBank	tentative	bank != NULL
+tu	src/seg3/tu_FA860	src/seg3/cinema_sound	tentative	holds CinemaSound
+class	Unk_80129C98	CinemaPositionalSound	tentative	CinemaSound played as a 3D source with min/max distances at a position, an object or a joint
+method	func_80132960	parsePositional	tentative	parses the block: 0x37/0x38 distances, 0x39 position, 0x3A object, 0x3B joint
+method	func_80132C30	updatePositional	tentative	keeps the source on the object/joint; stops when finished
+method	func_80132E50	startSourceAt	tentative	starts the source at a position
+method	func_80133068	resetPositional	tentative	clears the fields and the bases'
+method	func_801330C4	initPositional	tentative	clears the fields (constructor)
+tu	src/seg3/tu_FAC90	src/seg3/cinema_positional_sound	tentative	holds CinemaPositionalSound
+class	Unk_80129D10	CinemaText	tentative	screen element drawing a text in a named font (": Unable to find font"): its own or a string-table entry
+method	func_80133180	parseText	tentative	parses the block (0x40, 0x41, 0x42, screen tokens)
+method	func_80133464	resetText	tentative	frees the text, clears the fields (and the bases')
+method	func_801334D0	bindText	tentative	fetches the string-table entry, finds the font
+method	func_801335A8	initText	tentative	init (constructor)
+func	func_8013366C	CinemaText_SetHeapId	tentative	sets the heap id the texts allocate from
+data	D_801481B0	gCinemaTextHeapId	tentative	heap id of the text elements' strings (-1: default)
+tu	src/seg3/tu_FB4B0	src/seg3/cinema_text	tentative	holds CinemaText
+class	Unk_80129D60	CinemaFade	tentative	cinema element starting a fade (in/out) of the scene's fade pool with a colour, material and duration
+method	func_80133680	parseFade	tentative	parses the block: 0x61 duration, 0x62 direction, 0x65 material, 0x66 colour
+method	func_80133830	pollFade	tentative	forgets the fade once it has finished
+method	func_8013391C	resetFade	tentative	clears the fields and the base's
+method	func_80133958	initFade	tentative	clears the fields (constructor)
+tu	src/seg3/tu_FB9B0	src/seg3/cinema_fade	tentative	holds CinemaFade
+class	Unk_80129DA0	CinemaColorRamp	tentative	cinema element ramping three values into its object's vertex-colour adjustment (GolWorldEntity::vfunc10)
+method	func_801339E0	apply	tentative	hands the constants and the current values to the object
+method	func_80133A54	update	tentative	steps the values by rate * dt
+method	func_80133BD0	resetRamp	tentative	clears the fields and the base's
+method	func_80133C20	parseRamp	tentative	parses the block: 0x2C constants, 0x2D start, 0x2E rate
+method	func_80133D48	initRamp	tentative	clears the fields (constructor)
+tu	src/seg3/tu_FBD10	src/seg3/cinema_color_ramp	tentative	holds CinemaColorRamp
+class	Unk_8013419C	ScreenFade	tentative	one fade: a quad over a viewport whose alpha runs between opaque and clear over a duration
+method	func_80133DE0	draw	tentative	draws the quad with the current alpha
+method	func_80134044	update	tentative	counts down; done at zero, stopped on the next update
+method	func_801340B8	stop	tentative	clears every field
+method	func_801340E0	start	tentative	start(duration, fadeIn, material, camera)
+method	func_80134114	init	tentative	clears every field (constructor)
+method	func_8013413C	release	tentative	stop (destructor)
+tu	src/seg3/tu_FC110	src/seg3/screen_fade	tentative	holds ScreenFade
+class	Unk_801346BC	ScreenFadePool	tentative	array of ScreenFades owned by the cinema scene
+method	func_801341D0	init	tentative	drops the old fades, allocates count
+func	func_8013432C	ScreenFadePool_SetHeapId	tentative	sets the heap id of the fade pool
+method	func_80134338	stopAll	tentative	stops every running fade
+method	func_801343A8	draw	tentative	draws every running fade
+method	func_80134428	update	tentative	updates every running fade
+method	func_801344A8	isRunning	tentative	whether any fade runs
+method	func_801344F0	stopFade	tentative	stops one fade if it runs
+method	func_80134520	startFade	tentative	starts a fade in the first free slot
+method	func_801345B8	release	tentative	deletes the fades (destructor)
+data	D_801481C0	gScreenFadePoolHeapId	tentative	heap id of the fade pool (-1: default)
+tu	src/seg3/tu_FC500	src/seg3/screen_fade_pool	tentative	holds ScreenFadePool
+class	Unk_80134CFC	ParticleEmitter	tentative	runs an emitter description on an embedded ParticleSystem: spawns at intervals with a chance, ends after the duration
+class	Unk_80134D5C	EmitterSlot	tentative	the .emb set's slot holding a running emitter (flag 1: in use)
+method	func_801346D0	orient	tentative	forward, side, up basis from two vectors
+method	func_80134834	start	tentative	starts a description: particle look, acceleration, timers
+method	func_80134910	update	tentative	duration, spawns, moves the particles
+method	func_80134AD0	draw	tentative	draws the particles
+method	func_80134AEC	drawLate	tentative	empty second draw pass (gets the device)
+method	func_80134AF4	finish	tentative	lets the particles finish (ParticleSystem::stop), unlinks
+method	func_80134B24	kill	tentative	stops at once (ParticleSystem::reset), unlinks
+method	func_80134B54	setVelocity	tentative	vel from a per-second vector
+method	func_80134B88	getPosition	tentative	copies pos out
+method	func_80134BA4	setPosition	tentative	sets pos
+method	func_80134BC0	getBasis	tentative	copies the basis out
+method	func_80134C0C	setup	tentative	sets the particle system up on the platform
+method	func_80134C34	reset	tentative	identity basis, fields cleared (constructor)
+method	func_80134C90	release	tentative	reset (destructor)
+tu	src/seg3/tu_FCA00	src/seg3/particle_emitter	tentative	holds ParticleEmitter and EmitterSlot
+class	Unk_80129ED0	ParticleEffectSet	tentative	GolNameTable of emitter descriptions read from an .emb file (string ".emb"), with a pool of emitters
+class	Unk_80129E20	EmbTextParser	tentative	the text parser (leaf of Unk_800400C0) the .emb set reads text files with
+method	func_80134D70	load	tentative	reads the .emb file and sets up count emitters
+method	func_80135090	startEffect	tentative	starts a named effect on a free (or lower-priority) emitter; returns the slot of a looping one
+func	func_80135300	ParticleEffectSet_SetHeapId	tentative	sets the heap id of the .emb sets
+method	func_8013530C	draw	tentative	draws the running emitters
+method	func_8013538C	drawLate	tentative	the running emitters' second (empty) draw pass
+method	func_8013540C	update	tentative	updates the running emitters
+method	func_8013548C	stopAll	tentative	stops every running emitter
+method	func_801354FC	endEffect	tentative	lets a slot's effect finish, frees the slot
+method	func_80135540	stopEffect	tentative	stops a slot's effect at once, frees the slot
+method	func_80135584	hasEffect	tentative	whether a description has the name
+method	func_801355A4	getEmitter	tentative	emitter i
+method	func_801357CC	getHeapId	tentative	the heap id (static)
+method	func_801357DC	isLoaded	tentative	descriptions are loaded
+method	func_801357E8	getEmitterCount	tentative	emitter count
+method	func_801357F4	getEffectCount	tentative	description count
+data	D_801481D0	gParticleEffectSetHeapId	tentative	heap id of the .emb sets (setter func_80135300)
+tu	src/seg3/tu_FD0A0	src/seg3/particle_effect_set	tentative	holds ParticleEffectSet
+class	Unk_80135CAC	EmitterDesc	tentative	named emitter description of an .emb file: spawn velocities, interval, chance, priority, particle size/growth/lifetime/look, duration
+method	func_80135800	parse	tentative	parses one description into the set's name table
+method	func_80135B74	getAccel	tentative	copies the acceleration
+method	func_80135B90	getSpawnVelocity	tentative	copies spawn velocity i
+method	func_80135BD0	reset	tentative	resets the fields (size 1, duration -1)
+method	func_80135C28	release	tentative	frees the points and resets (destructor)
+data	D_801481E0	gEmitterDescHeapId	tentative	heap id of the descriptions' spawn points
+tu	src/seg3/tu_FDB30	src/seg3/emitter_desc	tentative	holds EmitterDesc
+class	Unk_80129F60	MenuSlider	tentative	menu item that is a slider: value 0..100 poses the model's animation 0x4D; base of the sound menu's sliders
+method	func_80135CE0	stepAndPose	tentative	steps the value, poses animation 0x4D at value%
+method	func_80135E84	getValue	tentative	the value
+method	func_80135E90	setValue	tentative	sets the value and changed
+method	func_80135EA0	applyStep	tentative	value += step, clamped to 0..100
+method	func_801360C4	getStep	tentative	the step
+method	func_80136130	setStep	tentative	sets the step
+tu	src/seg3/tu_FE010	src/seg3/menu_slider	tentative	holds MenuSlider
+class	Unk_8012A208	MenuTextScroller	tentative	menu item scrolling lines of text up (the credits-style scroller), fading them at the edges
+tu	src/seg3/tu_FE470	src/seg3/menu_text_scroller	tentative	holds MenuTextScroller
+class	Unk_8012A510	MenuNameEntry	tentative	the name-entry screen's text field and its keys (" END", "\x27" delete, "NGN" name, "SCEC" secret code)
+method	func_80136910	finishEntry	tentative	ends the entry: secret code ("SCEC"), player name ("NGN", PAPERBOY/PAPERGIRL), or the opener's caption
+method	func_80136D6C	decLength	tentative	one letter less
+method	func_80136DA0	setName	tentative	sets name
+method	func_80136DBC	deleteLetter	tentative	deletes the last letter
+method	func_80136DE4	appendText	tentative	appends text (up to 10 letters)
+method	func_80136E44	getCaption	tentative	the caption (props->text)
+method	func_80137094	getLength	tentative	len
+method	func_801370A0	getName	tentative	name
+method	func_801370A8	incLength	tentative	one letter more
+tu	src/seg3/tu_FE880	src/seg3/menu_name_entry	tentative	holds MenuNameEntry
+class	Unk_8012A7B8	SoundMenuSlider	tentative	MenuSlider as the sound menu's "SDSE"/"SDM" items, placed on "SDRD", reporting the value as events
+tu	src/seg3/tu_FF430	src/seg3/sound_menu_slider	tentative	holds SoundMenuSlider
+class	Unk_8012AC58	LevelSign	tentative	menu item: one level's sign on the level-select screen (name, medal, counts, arrows "LRAR"/"RRAR", prompts)
+method	func_801375E0	drawArrows	tentative	the arrows, "NEED", "GET n"
+method	func_80137AD0	drawMedal	tentative	the medal ("BRONZE"/"SILVER"/"GOLD") and "+n"
+method	func_80137DD4	drawCounts	tentative	counts, "TOTAL", "of %d", "LEVEL COMPLETE!"
+method	func_80138170	drawScore	tentative	"SCORE"/"TOTAL" (unused)
+method	func_801386F4	drawInfoPanel	tentative	the info panel (link 5): medal or coins
+method	func_80139264	findNextLocked	tentative	records the first level not yet open along link 7 (else 4)
+method	func_80139A64	setTextScale	tentative	text scale 1.3 (static)
+method	func_80139A84	updateArrows	tentative	advances the four arrow elements
+method	func_80139B64	placeSbhp	tentative	places the "SBHP" element 4 above a position (static)
+method	func_80139BFC	drawName	tentative	the level's name on "OVMM"
+method	func_80139D30	clearPromptTimers	tentative	clears the "points needed"/"coins needed" prompt timers (static)
+method	func_80139D44	getNextLevelName	tentative	the name of the first level not yet open (static)
+method	func_80139D50	setNextLevelName	tentative	sets that name (static)
+method	func_80139D84	getNextLevel	tentative	the first level not yet open, -1: none (static)
+data	D_801481F0	gLevelSignTurn	tentative	the turn animation playing: towards link 6, 7, 4 or 5 (0..3)
+data	D_801481F4	gLevelSignTurning	tentative	a turn animation plays
+data	D_801481F8	gLevelSignTurnEnded	tentative	the turn animation has ended
+data	D_801481FC	gLevelSignBlink	tentative	blinking on (the shown level's result passes 3)
+data	D_80148200	gLevelSignBlinkPhase	tentative	toggles every half second while blinking
+data	D_80148204	gLevelSignBlinkTimer	tentative	ms since the last toggle
+tu	src/seg3/tu_FF910	src/seg3/level_sign	tentative	holds LevelSign
+class	PotorooTruffle	ColorAdjust	tentative	cross: M2 owns; per-channel shift and add of vertex colours (Unk_80003978::vfunc14: (c >> shift) + add); Unk_80129DA0_Arg (tu_FBD10) has the same layout and use: merge
+class	Unk_800BC6D0	Effect	tentative	cross: S4 owns; base of the seven Master.EDB effect classes (record types 0x10000..0x70000)
+class	Unk_800BC810	ModelEffect	tentative	cross: S4 owns; effect of type 0x50000 (record ModelEffectRecord): keeps and draws a model resource
+class	Unk_800BC880	PaletteCycleEffect	tentative	cross: S4 owns; effect of type 0x60000 (record PaletteCycleRecord): cycles palette entries first..last
+class	Unk_800BC8F8	ParticleEffect	tentative	cross: S4 owns; effect of type 0x30000 (record ParticleEffectRecord): drives a ParticleSystem from list 2
+class	Unk_800BC960	EffectType2	tentative	cross: S4 owns; effect of type 0x20000 that only calls the base (pairs with EffectType1, EffectType2Record)
+class	Unk_800BC740	EffectType4	tentative	cross: S4 owns; effect of type 0x40000 that only calls the base
+class	Unk_8011B00C	EffectType4Record	tentative	cross: S4 owns; Master.EDB record of type 0x40000
+class	Unk_8011AFC4	EffectRecord	tentative	cross: S4 owns; base of the Master.EDB records
+class	Unk_8011C070	EffectDatabase	tentative	cross: S4 owns; the Master.EDB record database
+class	Unk_801198C8	EffectMaster	tentative	cross: S4 owns; loads Master.EDB, makes effects by record name
+class	Unk_80024F30	GolImageDatabase	tentative	cross: M2 owns; a partial second model of the class of vtable _vt.12Unk_800BCE78 (tu_E8FD0): merge into it; Unk_80002AC8 should derive from it

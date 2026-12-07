@@ -1,0 +1,508 @@
+kind	old	new	status	why
+class	Unk_800F1F80	ObjectRecordList	tentative	growing array of the object list's records (Unk_800F1B78), each knowing its slot; one instance
+method	func_800F1C40	add	tentative	makes a record for a description in the next slot (grows by 20), on the record heap
+method	func_800F1D78	coinRank	tentative	record's rank among those with GAMEOBJ_COIN (the level's coin index), 0xFF if absent
+method	func_800F1E1C	remove	tentative	frees one record and trims free slots off the end
+method	func_800F1EA0	removeAll	tentative	frees every record and the array
+data	D_801286D0	gObjectRecordList	tentative	the ObjectRecordList instance (set by its constructor)
+data	D_801286D4	gObjectRecordHeap	tentative	heap id the records are made in (set from D_8006AAE8 by tu_8660)
+class	Unk_800F1B78	ObjectRecord	tentative	cross: (agrees with S2) a record of the object list a GameObject is made from (S2's class)
+tu	src/seg2/tu_BA020	src/seg2/object_record_list	tentative	ObjectRecordList only
+class	Unk_800B8730	GameObjectManager	tentative	makes the game object of each object record by description class, runs/draws them, shares .OBB/.ODB files by name
+vslot	Unk_800B85A8::vfunc4	update	tentative	cross: GameObjectManager's runs its objects each frame (steps), waking near ones and sleeping far ones
+vslot	Unk_800B85A8::vfunc5	draw	tentative	cross: GameObjectManager's draws the objects in front of the camera, fading them out with distance
+vslot	Unk_800B85A8::vfunc6	startObjects	tentative	cross: GameObjectManager's runs every object's start (GameObject::start) and wakes those near the player
+method	func_800F23B4	initRegions	tentative	gives a new object the regions (spheres) of its script that a bit word selects
+method	func_800F252C	makeObject	tentative	makes the game object of an object record: factory by description class (0x64), script (.OBB), database (.ODB), arrays
+method	func_800F2E90	makeCollideObject	tentative	factory for class 20: CollideObject (Unk_800BB018) and its second world object, loaded as "COLLIDE" when the description says so
+method	func_800F30DC	isInGameMode	tentative	whether a record-made object belongs to this game mode/day (D_801274A0 mode, route statistics, the record's day bits)
+method	func_800F31FC	slamNearby	tentative	sends EV_Slam (0x2E) to the objects within 50 units of one
+method	func_800F3378	setBrightness	tentative	GameObject::setBrightness on every object
+method	func_800F33E4	sumBonus	tentative	sum of the VAR_BONUS (0x41) variables of the scripted objects
+method	func_800F3484	retireOutOfMode	tentative	takes out of the world the record-made objects isInGameMode rejects
+method	func_800F362C	broadcast	tentative	runs the handler of an event key on every scripted object
+method	func_800F36A4	makeAllGroups	tentative	ScriptedObject::makeGroups on every scripted object
+method	func_800F3710	makeChaseCamera	tentative	factory for class 24: ChaseCamera (Unk_800B4F90, S1), 0x464 bytes
+method	func_800F3774	makeCameraDriver	tentative	factory for class 23: CameraDriver (Unk_800B4B20, S1), 0x1E0 bytes
+method	func_800F3798	makeClass6Object	tentative	factory for class 6: Unk_800B9720
+method	func_800F37FC	makeBrightObject	tentative	factory for class 10: Unk_800B9900, vertex colours doubled (setBrightness 0x200)
+method	func_800F386C	makeNewspaper	tentative	factory for class 14: Newspaper (Unk_800BAC50)
+method	func_800F38D0	makePulsingObject	tentative	factory for class 4: PulsingObject (Unk_800B9528)
+method	func_800F3934	makeClass15Object	tentative	factory for class 15: Unk_800BAE30
+method	func_800F3998	makeClass13Object	tentative	factory for class 13: Unk_800BAA70
+method	func_800F39FC	makeScriptedObject	tentative	factory for class 18: a plain ScriptedObject (on the free heap when set)
+method	func_800F3A94	makeBackdrop	tentative	factory for class 9: a plain GameObject kept as unk4E0, drawn apart with render state around it (sky/backdrop?)
+method	func_800F3AF8	makeCollectable	tentative	factory for class 12: Collectable (Unk_800BA890)
+method	func_800F3B5C	makePlayer	tentative	factory for class 11: the Player (Unk_800BA688), 0x554 bytes
+method	func_800F3C08	releaseOdb	tentative	drops a reference to an .ODB database, freeing it with the last (string "ODB")
+method	func_800F3CE8	getOdb	tentative	the .ODB database of a name, read with its first reference (string "ODB")
+method	func_800F3DFC	releaseObb	tentative	drops a reference to an .OBB script, freeing it with the last (string "OBB")
+method	func_800F3EE4	getObb	tentative	the .OBB script of a name, loaded with its first reference (string "OBB")
+method	func_800F3FF0	indexOf	tentative	slot of a name in the shared-file name table (added if new)
+method	func_800F4078	destroyObject	tentative	unlinks an object from its description's list, releases and deletes it
+method	func_800F40E4	initPaths	tentative	gives a new object the paths of its script that a bit word selects
+method	func_800F41F4	initValues	tentative	gives a new object the variables of its script that a bit word selects (values and vars)
+method	func_800F42F0	initGroupDefs	tentative	gives a new object the group definitions (GroupDef) of its script that a bit word selects
+method	func_800F4400	drawFlagged	tentative	draws every active object with GAMEOBJ_100
+method	func_800F4484	drawBackdrop	tentative	draws the class-9 object (unk4E0) between two render-device state changes (tu_90C10)
+method	func_800F4524	updateBackdrop	tentative	advances the class-9 object (unk4E0) by steps (tu_85BC0)
+method	func_800F4558	destroyAll	tentative	destroys every object and the list
+method	func_800F45E8	init	tentative	clears the list and makes the 200-entry name table
+func	func_800F46A8	GameObjectManager_Get	tentative	returns D_801286E0
+data	D_801286E0	gGameObjectManager	tentative	the GameObjectManager instance (set by its constructor)
+tu	src/seg2/tu_BA380	src/seg2/game_object_manager	tentative	GameObjectManager only
+method	func_800F3524	matchesGameMode	tentative	the record's mode bits (unkCC 0x100/0x200/0x400) against the game mode (D_801274A0 0x4); no callers
+method	func_800F35A0	matchesSubscriberCount	tentative	the record's 0x1000/0x2000 bits: route subscribers above/below unkCE; no callers
+class	Unk_800C6CA0	OdbFile	tentative	what an `.ODB` file is read into (string "ODB"): name, byte table, records; shared by name through GameObjectManager
+class	Unk_800C6CA0_Record	OdbRecord	tentative	one 0x30-byte record of an `.ODB` file: a name, a word, three vectors
+method	func_800F46C0	setName	tentative	copies the file's name
+method	func_800F46DC	allocTable	tentative	makes the byte table (Unk_800EB3C8) the reader fills
+method	func_800F4710	allocRecords	tentative	allocates count records
+method	func_800F474C	release	tentative	frees the byte table and the records
+class	Unk_800C79C0	ObjectDesc	tentative	an object description read from the `.OCB` files: names of its resources per variant/part, class (0x64), kind, flags, points, sound bank; lists its game objects
+method	func_800F47CC	mark	tentative	marks the description and, recursively, the descriptions it uses (its parts)
+method	func_800F4854	nextObject	tentative	its next game object in turn (round robin from cur)
+method	func_800F4880	removeObject	tentative	unlinks a game object from its list
+method	func_800F48CC	addObject	tentative	appends a game object to its list
+method	func_800F4954	allocParts	tentative	allocates the names (0x30 each) of the descriptions it uses
+method	func_800F49BC	setSpawnName	tentative	copies the name (0x9E) of the description GameObjectManager::makeObject makes 0x94 extra objects of
+method	func_800F49D8	setSoundBank	tentative	copies the sound bank name (0x10) GameObject::openSounds opens
+method	func_800F4A10	setName	tentative	sets the name; resource names not given yet take it
+class	Unk_800F537C	ObjectDescDb	tentative	the object descriptions of the game (`.OCB` files) by name; one instance (Unk_800B1938 0x3C)
+method	func_800F4BC0	add	tentative	adds an empty description (grows by 20, on the free heap when set)
+method	func_800F4D54	remove	tentative	removes and deletes a description
+method	func_800F4DB8	findObject	tentative	the game object of description `name` whose record id (GameObject 0x64) is `key`
+method	func_800F4E70	getObject	tentative	the nth game object of description `name`
+method	func_800F4F24	getKind	tentative	the kind (0x5C) of description `name`
+method	func_800F4FB4	contains	tentative	whether there is a description `name`
+method	func_800F5034	indexOf	tentative	index of description `name`
+method	func_800F50B4	getNth	tentative	the nth non-empty description
+method	func_800F5108	getAt	tentative	the description at an index
+method	func_800F5120	find	tentative	the description `name` (the last one if none)
+method	func_800F51C4	findByClass	tentative	the first description of a class (0x64)
+func	func_800F5218	Str_CopyLower	tentative	copies a string in lower case (recursive)
+method	func_800F5254	removeAll	tentative	removes every description
+method	func_800F52D8	load	tentative	reads the descriptions of an `.OCB` file (tu_8E850's reader)
+method	func_800F52F8	loadFromDir	tentative	reads an `.OCB` file from another directory (D_801272F0 pushed and popped)
+data	D_80128710	gObjectDescDb	tentative	the ObjectDescDb instance (set by its constructor)
+tu	src/seg2/tu_BCAA0	src/seg2/object_desc	tentative	members of ObjectDesc and OdbFile
+tu	src/seg2/tu_BCFA0	src/seg2/object_desc_db	tentative	ObjectDescDb only
+class	Unk_800B8BC8	GameObject	tentative	the base of every round object: a world entity showing a world object made from an ObjectDesc, with effects, regions, paths, group definitions (GroupDef), values, children, sounds (paperboy-n64's game objects)
+vslot	Unk_800B8BC8::vfunc22	openSounds	tentative	opens the sound bank its description names (else the one named like the description)
+vslot	Unk_800B8BC8::vfunc23	setWorldObject	tentative	sets the world object it shows and takes its radius
+vslot	Unk_800B8BC8::vfunc24	release	tentative	frees effects, children, world object, arrays, properties and sounds
+vslot	Unk_800B8BC8::vfunc25	init	tentative	empty here; ScriptedObject's sets the near-event groups and VAR_NEAR distance once the script is in
+vslot	Unk_800B8BC8::vfunc26	advance	tentative	the frame update (steps; GolWorldEntity::update is taken); here advances the effects
+vslot	Unk_800B8BC8::vfunc27	render	tentative	draws the world object and effects when GAMEOBJ_ACTIVE (GolWorldEntity::draw is taken)
+vslot	Unk_800B8BC8::vfunc28	start	tentative	start of the round: coin check, opens the sounds (GameObjectManager's start runs it)
+vslot	Unk_800B8BC8::vfunc29	getMass	tentative	the description's 0x70; ScriptedObject's reads VAR_MASS (0x35) first
+vslot	Unk_800B8BC8::vfunc30	getOrientation	tentative	direction and up vectors of the world object
+vslot	Unk_800B8BC8::vfunc31	turnTo	tentative	sets direction and up, children follow (GolWorldEntity::setOrientation is taken)
+vslot	Unk_800B8BC8::vfunc32	moveTo	tentative	sets the position (world object, children, moving-object table; GolWorldEntity::setPosition is taken)
+vslot	Unk_800B8BC8::vfunc33	getMotion	tentative	velocity and speed (zero here); the script's GETSPEED reads it
+vslot	Unk_800B8BC8::vfunc34	setMotion	tentative	sets velocity and speed (nothing here; moving behaviours call it)
+vslot	Unk_800B8BC8::vfunc35	shoot	tentative	script command SHOOT (0x4C): makes an object by description name, placed and launched from this one
+vslot	Unk_800B8BC8::vfunc36	nextAnim	tentative	ScriptedObject's plays the model's next animation (empty here)
+vslot	Unk_800B8BC8::vfunc37	prevAnim	tentative	ScriptedObject's plays the model's previous animation (empty here)
+vslot	Unk_800B8BC8::vfunc38	remove	tentative	script command DELETE (0x6B): takes it out of the world (GAMEOBJ_REMOVED, inactive, pass-through)
+vslot	Unk_800B8BC8::vfunc39	hide	tentative	GAMEOBJ_HIDDEN then remove
+vslot	Unk_800B8BC8::vfunc40	retire	tentative	sets unkD0, which silences its sounds; used on objects not in this mode/day
+vslot	Unk_800B8BC8::vfunc41	freeze	tentative	script command FREEZE (0x9A): slowed to a rate for some frames (GAMEOBJ_10)
+vslot	Unk_800B8BC8::vfunc42	unfreeze	tentative	script command UNFREEZE (0x9B): ends the slow motion
+vslot	Unk_800B8BC8::vfunc43	playBankSound	tentative	plays sound id of its bank (game id - S_Hit1)
+vslot	Unk_800B8BC8::vfunc44	playSound	tentative	plays a game sound id (S_* keywords, 0xA1-based); the script's sound commands
+vslot	Unk_800B8BC8::vfunc45	stopSound	tentative	stops its first voice; script command STOP (0x8F) and S_QUIET
+vslot	Unk_800B8BC8::vfunc46	stopLoops	tentative	stops its first looping voice; S_QUIET_LOOPS, DELETE, DISAPPEAR
+vslot	Unk_800B8BC8::vfunc47	isBankSoundPlaying	tentative	whether a voice plays bank sound id for it
+vslot	Unk_800B8BC8::vfunc48	isSoundPlaying	tentative	the same by game sound id
+vslot	Unk_800B8BC8::vfunc49	hasBankSound	tentative	whether its bank has sound id
+vslot	Unk_800B8BC8::vfunc50	hasSound	tentative	the same by game sound id
+vslot	Unk_800B8BC8::vfunc51	setBankSoundVolume	tentative	sets the volume of its voices playing bank sound id
+vslot	Unk_800B8BC8::vfunc52	setSoundVolume	tentative	the same by game sound id
+vslot	Unk_800B8BC8::vfunc53	bump	tentative	collision of kind EV_Bump/EV_Hit (0x2C/0x2D, tu_B4920): S_Hit1 and the class sounds
+vslot	Unk_800B8BC8::vfunc54	crash	tentative	collision of kind EV_Slam/EV_Smash (tu_B4920): S_Hit2 (else S_Hit1), class sounds; the Player writes "CRASH"/"KAPOW"
+vslot	Unk_800B8BC8::vfunc55	addScore	tentative	adds the description's points to the level's score (x1.5 for EV_Slam)
+vslot	Unk_800B8BC8::vfunc56	scaleParts	tentative	empty here; ScriptedObject's scales the positions of the model's parts
+method	func_800F7DC0	testCollision	tentative	whether it touches another object (never parent/child/sibling), with depth, normal and point
+method	func_800F7F70	followParent	tentative	places a child at its offset and orientation in the parent's frame
+method	func_800F839C	dropCoin	tentative	drops the coin ("GIcoin") 20 units above it, once per level and object
+method	func_800F8484	initFromRecord	tentative	takes description, place, flags, arrays and properties from an object record
+method	func_800F879C	allocPaths	tentative	makes count paths (Unk_80113180), on the free heap when set
+method	func_800F89F8	showDebugBox	tentative	shows the debug box ("GBOX") with extents and orientation
+method	func_800F8CD4	showDebugBoxes	tentative	shows its bounding boxes (world object's, or one per skeleton node from the BBB file)
+method	func_800F91A0	showDebugSphere	tentative	shows the debug sphere ("GSPH") around its world object
+method	func_800F92BC	setBrightness	tentative	scales its model's vertex colours by brightness/256
+method	func_800F9458	isBoss	named	whether the description's name contains "BOSS"
+method	func_800F950C	setValue	tentative	values[i] = v
+method	func_800F9520	getValue	tentative	values[i]
+method	func_800F9538	getGroupDef	tentative	&blobs[i] (Unk_800F097C)
+method	func_800F9550	getRegion	tentative	&spheres[i] (Unk_80113994, S4: Region)
+method	func_800F9568	getPath	tentative	&items[i] (Unk_80113180, a path)
+method	func_800F95D4	setVertexColors	tentative	sets its model's vertex colours
+method	func_800F96A4	showDebugSphereAt	tentative	shows the debug sphere ("GSPH") of a radius at a point
+method	func_800F97B8	findEffect	tentative	its effect made from the Master.EDB record `name`
+method	func_800F9810	addEffect	tentative	pushes an effect on its list
+method	func_800F9820	staysUpright	tentative	!(desc flags & 2): moving behaviours keep its up vector vertical (tu_D0BF0)
+method	func_800F9850	followsGround	tentative	desc flags & 1: always put on the ground (tu_D0BF0, tu_B4920)
+method	func_800F9934	playClassSounds	tentative	S_ClassA/S_ClassC (0xD0/0xD1) on the other by its description's 2nd letter, then S_PAPHIT (0xDC)
+method	func_800F9BDC	closeSounds	tentative	releases its sound bank
+method	func_800F9C88	allocValues	tentative	makes count values
+method	func_800F9CE4	allocGroupDefs	tentative	makes count group definitions (GroupDef)
+method	func_800F9DCC	allocRegions	tentative	makes count regions (spheres)
+method	func_800F9EB4	getValueCount	tentative	numValues
+method	func_800F9EC0	getGroupDefCount	tentative	numBlobs
+method	func_800F9ECC	getRegionCount	tentative	numSpheres
+method	func_800F9ED8	getPathCount	tentative	numItems (paths)
+method	func_800F9EEC	checkCoin	tentative	marks the coin dropped when the level already gave it (or coins are off)
+method	func_800F9FCC	setScale	tentative	sets its model entity's scale
+method	func_800F9FEC	getScale	tentative	its model entity's scale (1 without one)
+method	func_800FA1C8	getTop	tentative	world object's y + radius
+method	func_800FA210	getBottom	tentative	world object's y - radius
+method	func_800FA258	getRight	tentative	world object's x + radius
+method	func_800FA2A0	getLeft	tentative	world object's x - radius
+method	func_800FA2E8	getBoundRadius	tentative	its world object's radius
+method	func_800FA30C	getObjectCenter	tentative	its world object's position
+method	func_800FA330	collidesWith	tentative	testCollision unless either is pass-through
+method	func_800FA37C	clearPassThrough	tentative	script command PASSTHRUOFF (0x87): back into the collision table unless the description keeps it out
+method	func_800FA3DC	setPassThrough	tentative	script command PASSTHRU (0x86): out of the collision table (GAMEOBJ_LISTED)
+method	func_800FA41C	unhide	tentative	clears GAMEOBJ_HIDDEN and restores it if removed
+method	func_800FA4B8	restore	tentative	puts a removed object back into the world
+method	func_800FA530	disappear	tentative	script command DISAPPEAR (0x6C): clears GAMEOBJ_ACTIVE
+method	func_800FA544	appear	tentative	script command APPEAR (0x6D): sets GAMEOBJ_ACTIVE
+method	func_800FA5F4	setChild	tentative	children[i] = child
+method	func_800FA608	allocChildren	tentative	makes room for count children
+method	func_800FA768	getRecordId	tentative	unk64, the record's id (ObjectDescDb::findObject's key)
+method	func_800FA774	clearOnGround	tentative	clears GAMEOBJ_NO_Z (0x40)
+method	func_800FA788	setOnGround	tentative	sets GAMEOBJ_NO_Z: kept on the ground, collides without the depth test
+method	func_800FA798	isOnGround	tentative	GAMEOBJ_NO_Z (0x40)
+method	func_800FA7CC	isFrozen	tentative	GAMEOBJ_10 (set by freeze)
+method	func_800FA810	canPlaySounds	tentative	GAMEOBJ_SOUND_4/8 set and not retired
+method	func_800FA834	isRetired	tentative	unkD0 (set by retire)
+method	func_800FA840	isHidden	tentative	GAMEOBJ_HIDDEN
+method	func_800FA850	isRemoved	tentative	GAMEOBJ_REMOVED
+method	func_800FA860	isActive	tentative	GAMEOBJ_ACTIVE
+method	func_800FA86C	isPassThrough	tentative	GAMEOBJ_LISTED (0x80): out of the collision table
+method	func_800FA888	copyPosition	tentative	*out = pos
+method	func_800FA8A4	getLink	tentative	&link (Unk_801113AC)
+method	func_800FA8AC	getDesc	tentative	desc
+method	func_800FA8B8	hasProps	tentative	props != NULL
+method	func_800FA8C4	getProps	tentative	props
+method	func_800FA8D0	getValues	tentative	values
+method	func_800FA8DC	getGroupDefs	tentative	blobs
+method	func_800FA8E8	getRegions	tentative	spheres (regions)
+method	func_800FA8F4	getPaths	tentative	items (paths)
+method	func_800FA938	isCoinDropped	tentative	GAMEOBJ_COIN_DROPPED
+method	func_800FA948	setCoinDropped	tentative	sets/clears GAMEOBJ_COIN_DROPPED
+method	func_800FA970	hasCoin	tentative	GAMEOBJ_COIN
+method	func_800FA980	setCoin	tentative	sets/clears GAMEOBJ_COIN
+method	func_800FAA0C	keepsSoundVolume	tentative	GAMEOBJ_200: its sounds keep their volume (tu_4C630)
+method	func_800FAA1C	isInstanced	tentative	GAMEOBJ_INSTANCED: made from an object record
+method	func_800FAA2C	getWorldObject	tentative	obj
+method	func_800FAA38	getNext	tentative	next instance of its description
+method	func_800FAA44	setNext	tentative	sets next
+method	func_800FAA4C	setParent	tentative	sets parent
+method	func_800FAA54	getParent	tentative	parent
+tu	src/seg2/tu_BFF50	src/seg2/game_object	tentative	GameObject only
+class	Unk_800B9300	ScriptedObject	tentative	GameObject run by its `.OBB` script: events (EV_*) to command lists per behaviour state, variables (VAR_*), timers, groups, paths, regions, one motion state per behaviour
+vslot	Unk_800B4A50::vfunc20	onMessage	tentative	cross: ScriptedObject's runs the handler of the dispatcher message's key (S1's name)
+vslot	Unk_800B9300::vfunc57	reset	tentative	state, previous state, motion state, animation and slow frames back to 0 (every subclass resets its own on top)
+vslot	Unk_800B9300::vfunc58	perform	tentative	script commands JUMP/TURBO/STRAFE/POWERUP (0x48..0x4A, 0x4D) with an amount: pushes along up/forward/side; Player jumps
+vslot	Unk_800B9300::vfunc59	custom	tentative	script command CUSTOM (0x65) with an id: kind 9 ends the round, 10 "CHECKPOINT"; Player's 20 round events, Collectable's pick-up
+func	func_800FAB20	Script_GetQuadrant	tentative	script command GETQUADRANT (0x6F): quadrant (0..3) of a point against a direction and its side vector
+func	func_800FAC64	Script_InterceptDir	tentative	script command AIM: direction to where a moving point leaves a growing sphere (bisection), normalized
+method	func_800FAFEC	setupScript	tentative	makes the timers and variables the script asks for (VAR values from the description) and starts the state's animation
+method	func_800FB564	checkRegions	tentative	sends EV_EnterRegion/EV_LeaveRegion (0x38/0x39) for its watched spheres
+method	func_800FB67C	sendNear	tentative	sends EV_Near (0x33) to the near objects of the groups in groupMask
+method	func_800FB8D0	handleEvent	tentative	runs the script's handler of an event key (group and region filters); script command EVENT (0x66)
+method	func_800FBA94	interpret	tentative	the script interpreter: IF.., MOV.., B, TARGET.., SEND.., FREEZE.. (opcodes 0x29..0xE6, keyword table D_801258F4)
+method	func_800FEFFC	enterBehavior	tentative	script command B (0x3D): EV_ExitBehavior, new state, EV_InitBehavior, its animation and motion state
+method	func_800FF28C	nearestInGroupTo	tentative	the object of a group nearest to a point
+method	func_800FF434	nearestInGroup	tentative	TARGETNEAREST G: the object of a group nearest to this one
+method	func_800FF5D4	farthestInGroup	tentative	TARGETFARTHEST G: the object of a group farthest from this one
+method	func_800FF76C	farthestPathPoint	tentative	TARGETFARTHEST P: the point of a path farthest from it
+method	func_800FF8C8	nearestRegionPoint	tentative	TARGETNEAREST R: the point of a sphere's surface nearest to it
+method	func_800FFA20	farthestRegionPoint	tentative	TARGETFARTHEST R: the point of a sphere's surface farthest from it
+method	func_800FFB78	randomRegionPoint	tentative	TARGETRANDOM R: a random point around a sphere's centre
+method	func_801004D8	bounce	tentative	script command BOUNCE (0x73): reflects its velocity off another object, scaled by 1 + percent/100
+method	func_801006EC	applyHouseMaterials	tentative	a house (desc flag 0x1000) takes the materials of its house state, then its children
+method	func_801007E0	setVarAt	tentative	vars[i] = value when in range
+method	func_80100878	setPose	tentative	animation anim at a time in seconds, stopped
+method	func_80100AEC	getTargetObject	tentative	target (GolWorldEntity::getTarget is another field)
+method	func_80100AF8	setTargetObject	tentative	script commands TARGET/TARGETPBOY/TARGETSELF/UNTARGET: follows an object (its position into targetPos)
+method	func_80100B48	setTargetPoint	tentative	a fixed target point, no object
+method	func_80100B68	getTargetCenter	tentative	the target object's centre, else targetPos
+method	func_80100BB4	getTargetPos	tentative	the target object's position, else targetPos
+method	func_80100C08	isInRegion	tentative	whether its position is inside a sphere (IFIN/IFNIN)
+method	func_80100DB8	getHouse	tentative	slot: the route house it belongs to
+method	func_80100DC4	setHouse	tentative	sets the house and registers its record-made children in it
+method	func_80100EB8	makeGroups	tentative	builds its groups from its group definitions (GroupDef) (the script's Groups)
+method	func_80100F30	setGroupCount	tentative	groupCount = n
+method	func_80100F38	setGroups	tentative	groups = g
+method	func_80100F40	freeGroups	tentative	frees the groups
+method	func_80100F78	findScriptEffect	tentative	its effect made from the script's effect i (STARTFX..)
+method	func_80100FF0	getVar	tentative	the variable the script keeps for key (VAR_*)
+method	func_80101030	setVar	tentative	sets the variable for key (VAR_*)
+method	func_80101078	hasVar	tentative	whether the script keeps a variable for key
+method	func_801010A0	regionCenter	tentative	TARGETINDEX R: the centre of sphere i
+method	func_8010112C	nearestPathPointIndex	tentative	SETPATHNODE: index of a path's point nearest to a position
+method	func_80101260	nearestPathPoint	tentative	TARGETNEAREST P: a path's point nearest to it
+method	func_80101328	randomPathPoint	tentative	TARGETRANDOM P: a random point of a path
+method	func_80101418	pathPoint	tentative	TARGETINDEX P: point j of path i
+method	func_801014B4	randomInGroup	tentative	TARGETRANDOM G: a random object of a group
+method	func_80101570	groupMember	tentative	TARGETINDEX G: object i of a group
+method	func_801015E4	readString	tentative	reads a string argument of a script command
+method	func_80101630	readArg	tentative	reads a number argument (a variable through V, or a byte) of a script command
+method	func_801016B0	setAnimDelay	tentative	script commands TRANS/PUBERTY: plays the animation n frames slower (0 stops it at its first frame)
+method	func_8010176C	runCommands	tentative	runs a command list (Unk_800EAE7C) through interpret
+method	func_8010185C	handlesEvent	tentative	whether the current behaviour state handles an event key
+method	func_801018B4	signal	tentative	sends an event to its record-made children and itself
+method	func_8010199C	deactivate	tentative	clears the awake flag (4), stops loops, EV_NotActive (0x31)
+method	func_801019EC	sleep	tentative	deactivate; GameObjectManager::update calls it for far objects
+method	func_80101A08	activate	tentative	sets the awake flag (4), EV_Active (0x30)
+method	func_80101A30	wake	tentative	activate; GameObjectManager calls it for objects near the player
+method	func_80101A4C	findNearGroups	tentative	groupMask from the script's EV_Near (0x33) handlers
+method	func_80101AE8	makeMotionStates	tentative	makes one motion state (MotionState factory D_80129020) per behaviour state and starts the first
+method	func_80101C1C	deleteScript	tentative	deletes its script
+method	func_80101C44	newScript	tentative	makes an empty script (Unk_800EC440)
+func	func_80101C90	Script_IsOnSide	tentative	whether to-from lies on the side dir x up points to (no callers)
+func	func_80101D58	Script_IsAhead	tentative	whether to-from points along dir (no callers)
+method	func_80101ECC	setAnimSpeed	tentative	animSpeed = speed
+method	func_80101ED4	getAnimSpeed	tentative	animSpeed
+method	func_80101EE0	getState	tentative	the behaviour state
+method	func_80101EEC	getPathIndex	tentative	unk10D, set by the P command (0x45); tu_D71A0 follows that path
+method	func_80101EF8	getRegionIndex	tentative	unk10C, set by the R command (0x46); tu_D7A70 uses that sphere
+method	func_80101F04	getGroupCount	tentative	groupCount
+method	func_80101F10	getGroups	tentative	groups
+method	func_80101F1C	getScript	tentative	script
+method	func_80101F28	isAwake	tentative	flag 4 (set by activate)
+method	func_80101F38	setScript	tentative	script = s
+method	func_80101F40	targetObject	tentative	target (a second getter)
+method	func_80101F4C	setOdb	tentative	odb = the object's .ODB file
+data	D_80129600	sAddTimeText	tentative	.bss text buffer the ADDTIME command prints the added time into ("%d")
+data	D_80129610	sScriptPoint	tentative	.bss point the path/region queries return
+tu	src/seg2/tu_C2F00	src/seg2/scripted_object	tentative	ScriptedObject and the script interpreter
+class	Unk_800B88D0	BillboardObject	tentative	ScriptedObject shown as its world object's billboard (GolBillboard): moves the billboard, keeps its own direction and up
+vslot	Unk_800B88D0::vfunc60	getBillboardPos	tentative	position of its billboard, else its own
+tu	src/seg2/tu_BD780	src/seg2/billboard_object	tentative	BillboardObject only
+class	Unk_800B9528	PulsingObject	tentative	ScriptedObject made for class 4 whose model's scale pulses (cos t cos 3t / 2 + 1.5) and is drawn with a matching render-device setting
+tu	src/seg2/tu_CA340	src/seg2/pulsing_object	tentative	PulsingObject only
+class	Unk_800BA890	Collectable	tentative	ScriptedObject made for class 12 (gi* items: coin, bundle, power-ups): its custom event gives it to the player (VAR_POWERUP 0x3A), S_Misc1, then it goes; EV_Register1 to what it touches
+tu	src/seg2/tu_CFE20	src/seg2/collectable	tentative	Collectable only
+class	Unk_800BAC50	Newspaper	tentative	ScriptedObject made for class 14, handed out in turn by ObjectDesc (papers): keeps where it was thrown; PERFECT measures its distance
+method	func_80107E70	getThrowDistance	tentative	distance from where it was thrown; the script's PERFECT passes it to the house (distance texts)
+method	func_80107FCC	getThrowPos	tentative	the start point
+method	func_80107FEC	setThrowPos	tentative	sets the start point
+tu	src/seg2/tu_D0250	src/seg2/newspaper	tentative	Newspaper only
+class	Unk_800BB018	CollideObject	tentative	ScriptedObject made for class 20 with a second world object (loaded as "COLLIDE" when the description says so) moved and turned with it
+method	func_8010817C	setCollider	tentative	sets the second world object
+method	func_80108318	getCollider	tentative	the second world object
+tu	src/seg2/tu_D04A0	src/seg2/collide_object	tentative	CollideObject only
+class	Unk_800BB200	MotionState	tentative	base of the motion behaviours (tu_D5370's factory): its kind is the MS_* keyword value (0x28 MS_Animation .. 0x44 MS_Smashing; section "MotionStates" of the .OBB), the object it drives
+vslot	Unk_800BB200::vfunc1	init	tentative	sets kind and object (the factory calls it)
+vslot	Unk_800BB200::vfunc2	setParam	tentative	takes the parameter of the behaviour (a target, a leader, a speed...)
+vslot	Unk_800BB200::vfunc3	start	tentative	starts the motion (ScriptedObject::enterBehavior)
+vslot	Unk_800BB200::vfunc4	update	tentative	moves the object each frame (dt)
+vslot	Unk_800BB200::vfunc5	reverse	tentative	path motion (tu_D71A0) turns its direction; script command REVERSE
+vslot	Unk_800BB200::vfunc6	reset	tentative	path motion (tu_D71A0) back to its first point and forward
+method	func_80108398	stop	tentative	does nothing; the factory calls it before deleting a motion state
+method	func_801083AC	getKind	tentative	kind (MS_* value)
+tu	src/seg2/tu_D0710	src/seg2/motion_state	tentative	MotionState only
+class	Unk_800F79A8	Route	tentative	the paper route: 32 houses, those on the route in order, delivery statistics, subscriptions saved per level; reads levels\<name>.scb
+class	Unk_800F79A8_Entry	House	tentative	a house of the route: subscriber, delivered, bonus, damaged, its objects (the first is the house itself), attached children, keys, name
+class	Unk_800F79A8_Key	HouseKey	tentative	a key naming an object of a house: description name + record id
+class	Unk_800F7A64	ByteSet	tentative	a set of bytes (count + array); the .OBB scripts' unk18 (tu_B38C0)
+method	func_800F55C0	addObject	tentative	adds an object to the house's list, taking it out of its previous house's
+method	func_800F5708	addChild	tentative	adds an object to the house's second list (record-made children, Route::attachChild)
+method	func_800F5858	deliver	tentative	script command DELIVERY: a paper to a subscriber's house: "NICE"/"DELIVERY", 250 points, EV_Delivery (0x47), S_Delivery
+method	func_800F59C4	perfect	tentative	script command PERFECT: a paper into the house: distance text ("PERFECT".."PSYCHO! %d FT."), 500 points, EV_Perfect (0x48), S_Perfect
+method	func_800F5CF8	hideNotToday	tentative	hides the house's objects whose day flags (GameObject 0xCC) do not match today's
+method	func_800F5E20	playSound	tentative	vfunc44 (GameObject::playSound) on the house's objects
+method	func_800F5E98	playBankSound	tentative	vfunc43 (GameObject::playBankSound) on the house's objects
+method	func_800F5F3C	hasKey	tentative	whether the house has the key name = value
+method	func_800F5FD0	isShownToday	tentative	day flags 1/2/4 at a subscriber's house, 0x10/0x20 at the others (the test hideNotToday inlines)
+method	func_800F6040	isShownOnDay	tentative	the same test written out (0x20 tested twice)
+method	func_800F60BC	isHouseObject	tentative	whether an object is the house's first (the house itself)
+method	func_800F60D0	setName	tentative	copies the house's name
+method	func_800F6144	getObject	tentative	objsA[i]
+method	func_800F615C	setSubscriber	tentative	makes the house a subscriber's or not; its objects' VAR_SUBSCRIBING (0x31) follows
+method	func_800F6200	bigStunt	tentative	script command BIGSTUNT: EV_BigStunt (0x4D) to the house's objects
+method	func_800F625C	stunt	tentative	script command STUNT: EV_Stunt (0x4C) to the house's objects
+method	func_800F62B8	damage	tentative	script command DAMAGE: a subscriber's house damaged once: the player's bank sound 0x29, EV_Damage (0x49)
+method	func_800F6368	playPlayerSound	tentative	the player's sound 0xF0 (no callers)
+method	func_800F639C	getRank	tentative	the house's rank for a percentage (0..2 for a subscriber, 0..1 otherwise)
+method	func_800F63E8	setObjectsVar	tentative	sets variable key of the house's objects
+method	func_800F6480	sendEvent	tentative	event key to the house's objects
+method	func_800F64E8	applyMaterials	tentative	ScriptedObject::applyHouseMaterials on its objects
+method	func_800F6540	clear	tentative	its objects leave it, its keys go
+method	func_800F65F8	removeChild	tentative	takes an object out of the second list
+method	func_800F6698	addKey	tentative	adds a key name = value (grows by 20)
+method	func_800F677C	removeObject	tentative	takes an object out of the first list (after the house itself)
+method	func_800F680C	freeLists	tentative	frees the object lists and keys
+method	func_800F6898	joinObjects	tentative	joins the objects its keys name and sets them up
+func	func_800F5F10	Route_HouseIndex	tentative	index of a house on the route (D_80128720)
+method	func_800F6A30	updateStats	tentative	counts houses, subscribers, delivered, damaged and the percentages when dirty
+method	func_800F6BA0	restoreSaved	tentative	counts from saved data, then marks n saved houses subscribed in D_801282B0's table
+method	func_800F6D74	finish	tentative	end of the route: subscribers gained by the thresholds, at least one kept
+method	func_800F6EC4	setThreshold	tentative	thresholds[i] = value (tu_8F7D0)
+method	func_800F6ED0	getThreshold	tentative	thresholds[i]
+method	func_800F6EE0	indexOf	tentative	index of a house on the route (-1)
+method	func_800F6F38	findHouse	tentative	the house with the key name = value
+method	func_800F6FD8	addSubscriber	tentative	the first house not a subscriber's becomes one
+method	func_800F7054	hasSubscriber	tentative	whether any house is a subscriber's
+method	func_800F70A8	hideNotToday	tentative	House::hideNotToday on every house
+method	func_800F7114	subscribeFirst	tentative	makes the first n houses subscribers'
+method	func_800F71BC	saveSubscriptions	tentative	saves the houses' subscriptions in the save words (bit 30; bit 31 marks the word)
+method	func_800F727C	loadSubscriptions	tentative	loads the houses' subscriptions (none saved: the level's first ones)
+method	func_800F7344	statsFromSave	tentative	counts like updateStats from saved data
+method	func_800F74A4	initFromSave	tentative	restoreSaved with the level's house count when the save is empty
+method	func_800F7508	leaveHouse	tentative	an object leaves its house; the house's own object takes the house off the route
+method	func_800F75D8	attachChild	tentative	puts an object in a house's second list, or takes it out of its house's
+method	func_800F7628	attachObject	tentative	puts an object in a house's first list, or takes it out of its house's
+method	func_800F7678	addHouse	tentative	a free house, added to the route
+method	func_800F76DC	getHouse	tentative	house i of the route (the first if out of range)
+method	func_800F7708	removeHouse	tentative	takes a house off the route
+method	func_800F77A0	getCount	tentative	count of houses on the route
+method	func_800F77AC	clear	tentative	frees every house's lists, count = 0
+method	func_800F7800	joinAll	tentative	joins every house's objects, then hides those not shown today
+method	func_800F785C	load	named	reads the houses of a level (strings "levels\\", ".scb")
+method	func_800F7A74	clear	tentative	frees the bytes, count = 0
+method	func_800F7AAC	contains	tentative	whether a value is in the set
+method	func_800F7AE8	indexOf	tentative	index of a value (count if absent)
+method	func_800F7B20	setAt	tentative	items[i] = v
+method	func_800F7B38	alloc	tentative	makes room for n bytes
+data	D_80128720	gRoute	tentative	the Route instance (0xB28 bytes)
+tu	src/seg2/tu_BD9A0	src/seg2/house_events	tentative	House's object lists and delivery events (DELIVERY, PERFECT), today's objects
+tu	src/seg2/tu_BE2F0	src/seg2/route	tentative	Route, House (the rest) and ByteSet
+class	Unk_800BA688	Player	tentative	the paperboy (bike and rider; paperboy-n64 ObjDB8): ScriptedObject made for class 11, control actions send EV_Accelerate..EV_ThrowPowerPaperRight, throws papers, tricks, crashes; D_80128FD8
+class	Unk_800BA688_Tricks	TrickCounter	tentative	counts a jump's quarter turns in two angles and awards the first trick of the table those counts reach
+class	Unk_800BA688_Trick	Trick	tentative	one entry of the trick table: name ("NO WAY", "KING%CSPIN"..), label, four turn counts, points, sound
+vslot	Unk_800BA688::vfunc60	setStick	tentative	the stick (x, y) from the controls, then the throw arrows
+method	func_80102480	addTurns	tentative	adds angle changes, counting quarter turns (sound S_THROW 0xDE on the first and every 16th)
+method	func_8010269C	award	tentative	ends a jump: the first trick of D_80128740 its turn counts reach (sound, name, label, points)
+method	func_80107500	showOnHud	tentative	shows a trick's label and points ("+%d", "%d") on the HUD
+method	func_801075A4__19Unk_800BA688_Tricks	startJump	tentative	no turns, angles 0, rates 1 (inline)
+method	func_80103200	updateArrows	tentative	shows the throw arrows of the two throw buttons when a target can take a paper
+method	func_8010335C	readInputs	tentative	reads the held control inputs into the action states
+method	func_80104568	findAimTarget	tentative	the object the player aims at (in front within 30 units, else the nearest that canTakePaper)
+method	func_80104744	placeShadow	tentative	places the shadow ("SHAD") under the bike between the wheel probes, faded with height
+method	func_80105878	updateRiding	tentative	riding animation and sounds of the ground, phase from the speed against VAR_SPEED
+method	func_80105A24	getGroundSound	tentative	riding sound of the ground under the wheel (S_GROUND* 0xB5..; S_QUIET_LOOPS none, S_SKID turning)
+method	func_80105AF0	rightIfFlipped	tentative	rights the player when upside down: crashes into itself and gets EV_Slam (0x2E)
+method	func_80105D84	unpause	tentative	ends the pause the player started: actions cleared, music and round resumed, EV_Unpause (0x37)
+method	func_80105E24	isOnRamp	tentative	whether the ground under the front wheel is a ramp (surface kinds 0x8D, 0x9F, 0xA0)
+method	func_80105E74	spitEffect	tentative	starts script effect id once at a place (SPITFXP's call)
+method	func_80105EB4	showText	tentative	writes a text in the "FXfont" effect ("CHECKPOINT")
+method	func_80105F30	hideArrow	tentative	hides the throw arrow ("GIarrow")
+method	func_80105F88	showArrowRight	tentative	shows the throw arrow to the right
+method	func_80105FE4	showArrowLeft	tentative	shows the throw arrow to the left
+method	func_80106040	resume	tentative	ends a pause: music and round clock resumed
+method	func_80106098	pause	tentative	starts a pause when the round allows: music and round clock paused, input locked
+method	func_80106110	isFast	tentative	mass/speed (vfunc29) above 100
+method	func_80106140	canThrow	tentative	not stunned, not in the air, a motion state of kind MS_Driving (0x3A) in use; script GETPBOK
+func	func_80106194	Model_SwitchAnim	tentative	switches an animated model to another animation, keeping the current phase
+method	func_80106268	releasePose4	tentative	EV_NoPose4 (0x85)
+method	func_801062C8	pressPose4	tentative	EV_Pose4 (0x84)
+method	func_80106364	releasePose3	tentative	EV_NoPose3 (0x83)
+method	func_801063C4	pressPose3	tentative	EV_Pose3 (0x82)
+method	func_80106460	releasePose2	tentative	EV_NoPose2 (0x81)
+method	func_801064C0	pressPose2	tentative	EV_Pose2 (0x80)
+method	func_8010655C	releasePose1	tentative	EV_NoPose1 (0x7F)
+method	func_801065BC	pressPose1	tentative	EV_Pose1 (0x7E)
+method	func_80106654	throwPowerRight	tentative	EV_ThrowPowerPaperRight (0x7D)
+method	func_801066C8	throwRight	tentative	EV_ThrowPaperRight (0x7C), on the ground only
+method	func_80106750	windUpRight	tentative	EV_ThrowPaperRightWindup (0x7B)
+method	func_80106794	throwPowerLeft	tentative	EV_ThrowPowerPaperLeft (0x7A)
+method	func_80106808	throwLeft	tentative	EV_ThrowPaperLeft (0x79), on the ground only
+method	func_80106890	windUpLeft	tentative	EV_ThrowPaperLeftWindup (0x78)
+method	func_801068D4	sendInput	tentative	sends an input event to itself unless the round is paused
+method	func_8010691C	placeMarker	tentative	places the target marker ("TAR") over the aimed object
+method	func_80106A18	findNearHouseTarget	tentative	the nearest object within 45 units isHouseTarget accepts
+method	func_80106A4C	isHouseTarget	tentative	whether a record-made object is its house's second object (House::getObject(1))
+method	func_80106AAC	canTakePaper	tentative	whether a record-made object is not of description kind 0xE (paper) or 0xA
+method	func_80106AEC	showMarker	tentative	shows the marker ("TAR") for some ticks
+method	func_80106B94	unfreezeWithPapers	tentative	unfreezes the player and every paper object (its "gopapr" list), clock sound first
+method	func_80106C74	earthquake	tentative	out of the object manager, camera dropped, "FXQUAKE" and S_EARTHQ (0xC4)
+method	func_80106D08	playEffect	tentative	plays a named effect when the name is not empty
+method	func_80106D44	endStun	tentative	stun over: camera back to 100, collisions back
+method	func_80106D84	stun	tentative	stunned for t ticks, pass-through meanwhile
+method	func_80106DA0	pickUpBundle	tentative	takes a bundle of papers (VAR_PAPERS up to VAR_MAXPAPERS): "FXbundle"; 0 when full
+method	func_80106EA4	takePowerup	tentative	takes power-up n (VAR_POWERUP): S_POWRGT (0xBF), "FXpowrup"; whether it was new
+method	func_80106F50	activatePowerup	tentative	EV_ActivatePowerup (0x77)
+method	func_80106F98	windUpPowerup	tentative	EV_PowerupWindup (0x76)
+method	func_80106FB4	pressWheelie	tentative	EV_Wheelie (0x75)
+method	func_80106FD8	releaseLeanBack	tentative	EV_NoLeanBackward (0x74)
+method	func_8010700C	pressLeanBack	tentative	EV_LeanBackward (0x73)
+method	func_80107040	releaseLeanForward	tentative	EV_NoLeanForward (0x72)
+method	func_80107074	pressLeanForward	tentative	EV_LeanForward (0x71)
+method	func_801070A8	fullBunnyHop	tentative	EV_FullBunnyHop (0x70)
+method	func_801070D4	shortBunnyHop	tentative	EV_ShortBunnyHop (0x6F)
+method	func_80107100	windUpBunnyHop	tentative	EV_BunnyHopWindup (0x6E)
+method	func_80107124	releaseSkidBack	tentative	held word 0x170 off; pressed with accelerate+brake and the lean-back direction (no event)
+method	func_8010712C	pressSkidBack	tentative	held word 0x170 on (accelerate+brake+lean back, tu_9E530)
+method	func_80107138	releaseSkidForward	tentative	held word 0x16C off
+method	func_80107140	pressSkidForward	tentative	held word 0x16C on (accelerate+brake+lean forward, tu_9E530)
+method	func_8010714C	releaseSkidRight	tentative	EV_NoSkidTurnRight (0x6D)
+method	func_8010717C	pressSkidRight	tentative	EV_SkidTurnRight (0x6C)
+method	func_801071AC	releaseSkidLeft	tentative	EV_NoSkidTurnLeft (0x6B)
+method	func_801071DC	pressSkidLeft	tentative	EV_SkidTurnLeft (0x6A)
+method	func_8010720C	releaseTurnRight	tentative	EV_NoTurnRight (0x69)
+method	func_8010723C	pressTurnRight	tentative	EV_TurnRight (0x68)
+method	func_8010726C	releaseTurnLeft	tentative	EV_NoTurnLeft (0x67)
+method	func_8010729C	pressTurnLeft	tentative	EV_TurnLeft (0x66)
+method	func_801072CC	releaseBrake	tentative	EV_NoBrake (0x65)
+method	func_801072FC	pressBrake	tentative	EV_Brake (0x64)
+method	func_8010732C	releaseAccelerate	tentative	EV_NoAccelerate (0x63)
+method	func_8010735C	pressAccelerate	tentative	accelerate held; from a stand a TURBO push and EV_Stand (0x8B)
+method	func_80107644	isArrowRight	tentative	the right throw arrow is shown (0x1C8)
+method	func_80107650	isArrowLeft	tentative	the left throw arrow is shown (0x1C4)
+method	func_80107670	addActions	tentative	actions |= bits
+method	func_80107680	clearActions	tentative	actions = 0
+method	func_80107688	getActions	tentative	actions
+method	func_801076A0	getSmashDamage	tentative	0x4F4 from VAR_SMASHDAMAGE (0x48)
+method	func_801076AC	getSlamDamage	tentative	0x4F0 from VAR_SLAMDAMAGE (0x47)
+method	func_801076B8	getHitDamage	tentative	0x4EC from VAR_HITDAMAGE (0x46)
+method	func_801076C4	getBumpDamage	tentative	0x4E8 from VAR_BUMPDAMAGE (0x45)
+method	func_801076D0	getProbe5	tentative	&probe 0x47C (GroundProbe)
+method	func_801076D8	getProbe4	tentative	&probe 0x410 (front wheel's, ground kind and ramps)
+method	func_801076E0	getProbe3	tentative	&probe 0x3A4
+method	func_801076E8	getProbe2	tentative	&probe 0x338
+method	func_801076F0	getProbe1	tentative	&probe 0x2CC
+method	func_801076F8	getProbe0	tentative	&probe 0x260
+method	func_80107700	getStunTime	tentative	0x1D8, the stun countdown
+method	func_801077C0	getStickY	tentative	0x1D4 (setStick's y)
+method	func_801077CC	getStickX	tentative	0x1D0 (setStick's x)
+method	func_801077D8	isSkidTurning	tentative	skid turn left or right held
+method	func_80107834	setWheelieHeld	tentative	0x174 = v
+method	func_80107898	isInputLocked	tentative	0x1C0: set by pause, the controls ignore events meanwhile
+method	func_801078CC	hasNoTarget	tentative	0x1A0 and 0x1A4 both clear (Player_noTarget)
+method	func_80107934	isPosing	tentative	any of the four pose actions held (0x184..0x190)
+method	func_80107954	isPose4Held	tentative	0x190
+method	func_80107960	isPose3Held	tentative	0x18C
+method	func_8010796C	isPose2Held	tentative	0x188
+method	func_80107978	isPose1Held	tentative	0x184
+method	func_80107984	isThrowRightHeld	tentative	0x180
+method	func_80107990	isThrowLeftHeld	tentative	0x17C
+method	func_8010799C	isBunnyHopHeld	tentative	0x178
+method	func_801079A8	isWheelieHeld	tentative	0x174
+method	func_801079B4	isSkidBackHeld	tentative	0x170
+method	func_801079C0	isSkidForwardHeld	tentative	0x16C
+method	func_801079CC	isSkidRightHeld	tentative	0x168
+method	func_801079D8	isSkidLeftHeld	tentative	0x164
+method	func_801079E4	isTurnRightHeld	tentative	0x160
+method	func_801079F0	isTurnLeftHeld	tentative	0x15C
+method	func_801079FC	isBrakeHeld	tentative	0x158
+method	func_80107A08	isAccelerateHeld	tentative	0x154
+method	func_80107A14	exists	tentative	static: D_80128FD8 != NULL
+method	func_80107A24	get	tentative	static: D_80128FD8
+data	D_80128740	gTricks	tentative	the trick table (137 Trick entries)
+data	D_80128FD0	gTrickCount	tentative	137, the trick table's size
+data	D_80128FD4	gRidingSoundDelay	tentative	countdown before the riding sound changes (5 frames)
+data	D_80128FD8	gPlayer	tentative	the Player instance
+class	Unk_800EFEBC	GroundProbe	tentative	a point probed against the ground: position, previous, ground point, triangle, normal, on-ground, surface; six per Player (wheels/body)
+tu	src/seg2/tu_CA860	src/seg2/player	tentative	Player, TrickCounter and the trick table
+class	Unk_800CB950	DispatchMessage	tentative	the 12-byte message the dispatcher (tu_93D30) passes by value to onMessage: two objects and an event key (paperboy-n64 Pkt12); S1's name
+class	Unk_800EC440	ObjectBehavior	tentative	cross: (agrees with S2) what a ScriptedObject's <name>.OBB loads into (its `script`)
+class	Unk_8010D22C	MotionStateFactory	tentative	cross: D_80129020, makes a MotionState by MS_* kind (0x27..0x44) for an object and deletes it (S4's class)
+method	func_800FA7F0	enableSounds	tentative	sets GAMEOBJ_SOUND_8 (sounds play with it or 4 while not retired)
+method	func_800FA7DC	disableSounds	tentative	clears GAMEOBJ_SOUND_8
+method	func_800FA800	soundsEnabled	tentative	GAMEOBJ_SOUND_8

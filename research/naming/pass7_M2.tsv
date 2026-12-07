@@ -1,0 +1,546 @@
+kind	old	new	status	why
+method	func_80024C10	setHeapId	tentative	static setter of the table heap id (as GolStringTable::setHeapId)
+vslot	GolNameTable::vfunc2	init	tentative	allocates and clears `size` entries (atlas row already init__12GolNameTableUl)
+vslot	GolNameTable::vfunc3	destroy	tentative	frees the entries; the destructor and GolRenderDevice::destroyResources call it
+data	D_80070B30	gNameTableHeapId	tentative	heap id for the entry arrays (-1; setHeapId sets it)
+tu	src/main/tu_25690	src/main/gol_name_table	tentative	holds GolNameTable
+method	func_80024F30	destroyResources	tentative	frees the format list and destroys every resource set; destructor calls it
+vslot	GolRenderDevice::vfunc1	restore	tentative	restores every texture, tiled, material and font set (N64: re-creates the z-buffer)
+vslot	GolRenderDevice::vfunc2	release	tentative	releases the formats and every resource set (N64: waits for tasks, frees the z-buffer)
+vslot	GolRenderDevice::vfunc4	findFormat	tentative	picks the closest supported surface format for a requested one
+vslot	GolRenderDevice::vfunc5	getDrawState	tentative	N64RenderContext returns drawState
+vslot	GolRenderDevice::vfunc6	getSurface	tentative	returns the surface the device draws into
+vslot	GolRenderDevice::vfunc7	close	tentative	N64: detaches the camera, clears the display lists, destroys resources, resets
+vslot	GolRenderDevice::vfunc8	setClearColor	tentative	N64: stores unk200, the colour beginScene clears to
+vslot	GolRenderDevice::vfunc9	setCamera	tentative	N64: attaches the camera (unk8) both ways
+vslot	GolRenderDevice::vfunc10	detachCamera	tentative	clears unk8; N64Camera's destructor calls it
+vslot	GolRenderDevice::vfunc11	clearLights	tentative	clears the light count, ambient and lights, flag 0x8000
+vslot	GolRenderDevice::vfunc12	setAmbientLight	tentative	stores the ambient colour (N64: unk2D40 for the Lights3 ambient)
+vslot	GolRenderDevice::vfunc13	addLight	tentative	queues one of up to three directional lights
+vslot	GolRenderDevice::vfunc22	beginSceneOn	tentative	ignores its first argument and calls beginScene(flags)
+vslot	GolRenderDevice::vfunc23	beginScene	tentative	N64: opens the frame's display list, clears and sets up the RSP/RDP, applies the camera
+vslot	GolRenderDevice::vfunc24	applyCamera	tentative	N64: re-applies the camera's viewport and projection
+vslot	GolRenderDevice::vfunc26	drawCString	tentative	N64: GolFontBase draws a C string (func_80019250)
+vslot	GolRenderDevice::vfunc27	drawString	tentative	N64: GolFontBase draws a GolString (func_800190B8)
+vslot	GolRenderDevice::vfunc28	drawStringFitted	tentative	N64: GolFontBase draws a GolString scaled into a box (func_800187B0)
+vslot	GolRenderDevice::vfunc29	drawImageRegionClipped	tentative	N64: tiled image, source rect to destination rect, clip rect (func_8002D010)
+vslot	GolRenderDevice::vfunc30	drawImageClipped	tentative	N64: whole tiled image into a rect, clip rect (func_8002DBF8)
+vslot	GolRenderDevice::vfunc31	drawImageRegion	tentative	N64: tiled image, source x/y/w/h to destination x/y/w/h
+vslot	GolRenderDevice::vfunc32	drawImage	tentative	N64: whole tiled image at x/y/w/h
+vslot	GolRenderDevice::vfunc34	drawScreenTriangle	tentative	N64: one screen-space textured triangle
+vslot	GolRenderDevice::vfunc35	drawModel	tentative	frustum-tests and draws a model entity
+vslot	GolRenderDevice::vfunc36	drawSortedModel	tentative	N64: draws a model whose tree is sorted front/back to the view (func_8011DC28)
+vslot	GolRenderDevice::vfunc37	drawModelTransformed	tentative	N64: draws with the vertices transformed on the CPU for a callback (Unk_80033FD8)
+vslot	GolRenderDevice::vfunc39	drawModelWithCallback	tentative	N64: enables the callback hooks, then drawModelTransformed
+vslot	GolRenderDevice::vfunc41	drawModelEnvMapped	tentative	texture scroll from the entity's direction through an acos table, then drawModelScrolled
+vslot	GolRenderDevice::vfunc42	drawModelEnvMappedAxes	tentative	as drawModelEnvMapped against three given axes
+vslot	GolRenderDevice::vfunc43	drawModelScrolled	tentative	N64: draws a model with its texture scrolled by (s, t) (N64Model::func_8002EE10); base: drawModel
+vslot	GolRenderDevice::vfunc44	drawModelCulled	tentative	draws a model with a frustum result already computed
+vslot	GolRenderDevice::vfunc45	drawBillboard	tentative	N64: frustum-tests and draws a GolBillboard
+vslot	GolRenderDevice::vfunc46	setAlphaOverride	tentative	N64: forces the fog-alpha blend for every material (pulsing fade in tu_CA340)
+vslot	GolRenderDevice::vfunc47	clearAlphaOverride	tentative	N64: ends setAlphaOverride
+vslot	GolRenderDevice::vfunc55	enableDither	tentative	N64: gDPSetColorDither G_CD_BAYER
+vslot	GolRenderDevice::vfunc56	disableDither	tentative	N64: gDPSetColorDither G_CD_DISABLE
+vslot	GolRenderDevice::vfunc57	enableZBuffer	tentative	N64: sets G_ZBUFFER and flag 0x20
+vslot	GolRenderDevice::vfunc58	disableZBuffer	tentative	N64: clears G_ZBUFFER and flag 0x20
+vslot	GolRenderDevice::vfunc60	endScene	tentative	N64: closes the display list and submits the graphics task
+vslot	GolRenderDevice::vfunc61	waitIdle	tentative	N64: waits until every submitted task is done
+vslot	GolRenderDevice::vfunc62	getMinTextureWidth	tentative	TiledSurface::func_8001A008 local minW
+vslot	GolRenderDevice::vfunc63	getMaxTextureWidth	tentative	TiledSurface::func_8001A008 local maxW
+vslot	GolRenderDevice::vfunc64	getMinTextureHeight	tentative	TiledSurface::func_8001A008 local minH
+vslot	GolRenderDevice::vfunc65	getMaxTextureHeight	tentative	TiledSurface::func_8001A008 local maxH
+vslot	GolRenderDevice::vfunc66	needsPow2Textures	tentative	TiledSurface::func_8001A008 local pow2
+vslot	GolRenderDevice::vfunc67	needsSquareTextures	tentative	TiledSurface::func_8001A008 local square
+method	func_800264FC	findMaterial	tentative	looks a name up in each material set
+method	func_80026560	removeMaterialSet	tentative	unlinks a set from materialSets
+method	func_800265BC	addMaterialSet	tentative	pushes a set on materialSets
+method	func_800265CC	findTexture	tentative	looks a name up in each texture set
+method	func_80026630	removeTextureSet	tentative	unlinks a set from textureSets
+method	func_8002668C	addTextureSet	tentative	pushes a set on textureSets
+method	func_8002669C	findTiledSurface	tentative	looks a name up in each tiled set
+method	func_80026700	removeTiledSet	tentative	unlinks a set from tiledSets
+method	func_8002675C	addTiledSet	tentative	pushes a set on tiledSets
+method	func_8002676C	findFont	tentative	looks a name up in each font set
+method	func_800267D0	removeFontSet	tentative	unlinks a set from fontSets
+method	func_8002682C	addFontSet	tentative	pushes a set on fontSets
+method	func_8002696C	hasLights	tentative	flag 0x8000, set by addLight/setAmbientLight
+method	func_80026978	getAlphaOverride	tentative	unk6, set by setAlphaOverride
+method	func_80026984	getAlphaOverrideMode	tentative	unk4, setAlphaOverride's second argument
+method	func_80026990	hasAlphaOverride	tentative	flag 0x4000, set by setAlphaOverride
+method	func_8002699C	getCameraPosition	tentative	asks the camera's node (GolTransformBase slot 17)
+method	func_800269D0	getCameraNearFrustum	tentative	copies the camera's FrustumNearData
+method	func_80026A24	getFrustum	tentative	returns unk48, the frustum models are tested against
+method	func_80026A2C	getLight	tentative	unk120[i]
+method	func_80026A40	getLightCount	tentative	unk118
+method	func_80026A4C	getAmbientLight	tentative	unk11C, set by setAmbientLight
+method	func_80026A58	getCamera	tentative	unk8, set by setCamera
+method	func_80026A64	getCameraFrustum	tentative	copies the camera's FrustumData
+method	func_80026AD0	usesAlphaColorKey	tentative	flag 0x200: GolTexture::vfunc16 stores a zero colour key and sets texture flag 0x80
+method	func_80026B00	isAntiAliased	tentative	flag 0x40: N64 sets it from the draw state's AA bit; selects G_RM_AA_* modes
+method	func_80026B0C	isZBufferEnabled	tentative	flag 0x20, set/cleared by enableZBuffer/disableZBuffer
+method	func_80026B18	hasZBuffer	tentative	flag 0x2, set when N64RenderContext opens with a z-buffer
+method	func_80026B24	isOpen	tentative	flag 0x1, set on open; close runs when it is set
+method	func_80026B30	getNext	tentative	next, the draw state's device list link
+method	func_80026B3C	setNext	tentative	sets next
+tu	src/main/tu_25B30	src/main/gol_render_device	tentative	holds GolRenderDevice
+method	func_80026B50	setHeapId	tentative	static setter of the palette heap id
+method	func_80026D68	free	tentative	frees the entries, count 0; destructor calls it
+method	func_80026DA0	allocate	tentative	allocates 1 << bitDepth zeroed entries for a surface format
+method	func_80026EEC	getData	tentative	returns data
+method	func_80026EF8	hasData	tentative	data != NULL
+data	D_80070B40	gTexturePaletteHeapId	tentative	heap id for palette entries (-1; setHeapId sets it)
+vslot	GolPaletteBase::vfunc1	getColors	tentative	cross: M1 owns GolPaletteBase; GolTexturePalette copies num entries from start out
+vslot	GolPaletteBase::vfunc2	setColors	tentative	cross: M1; GolTexturePalette copies num entries in at start
+vslot	GolPaletteBase::vfunc3	getColor	tentative	cross: M1; GolTexturePalette copies entry index out
+vslot	GolPaletteBase::vfunc4	copyFrom	tentative	cross: M1; GolTexturePalette reads another palette's entries
+vslot	GolPaletteBase::vfunc5	findColor	tentative	cross: M1; GolTexturePalette returns the index of an RGBA colour or -1
+vslot	GolPaletteBase::vfunc7	getCount	tentative	cross: M1; GolTexturePalette returns count; copyFrom sizes the copy with it
+tu	src/main/tu_27750	src/main/gol_texture_palette	tentative	holds GolTexturePalette
+method	func_80026F10	setHeapId	tentative	static setter of the pixel buffer heap id
+method	func_800270D8	getHeapId	tentative	static getter of the pixel buffer heap id
+method	func_800270E8	getTexturePalette	tentative	returns the embedded palette (getPalette left for GolSurface's slot 8)
+data	D_80070B50	gPalettedTextureHeapId	tentative	heap id for pixel buffers (-1; setHeapId sets it)
+tu	src/main/tu_27B10	src/main/gol_paletted_texture	tentative	holds GolPalettedTexture
+vslot	GolImgFile::vfunc1	readHeader	tentative	cross: M1 owns GolImgFile; GolTgaFile parses the header and colour map
+vslot	GolImgFile::vfunc3	open	tentative	cross: M1; GolTgaFile opens the file, adding its extension
+vslot	GolImgFile::vfunc5	getExtension	tentative	cross: M1; GolTgaFile returns ".tga"
+vslot	GolImgFile::vfunc6	readIntoSurface	tentative	cross: M1; GolTgaFile decodes the pixels into a GolSurface (flip, colour key)
+vslot	GolImgFile::vfunc7	readIntoTiledSurface	tentative	cross: M1; GolTgaFile decodes into a TiledSurface's tiles
+data	D_80070B60	gTgaExtension	named	points to the string ".tga"
+tu	src/main/tu_27D10	src/main/gol_tga_file	tentative	holds GolTgaFile
+vslot	GolTexture::vfunc14	create	tentative	GolPalettedTexture: allocates pixels (and palette) for device, format, w, h
+vslot	GolTexture::vfunc15	destroy	tentative	GolPalettedTexture: frees palette and pixels; destructor calls it
+vslot	GolTexture::vfunc16	loadImage	tentative	picks a device format for a GolImgFile, creates, has the image decode itself in
+method	func_8002919C	getFlags	tentative	returns flags
+method	func_800291A8	setFlags	tentative	sets flags
+method	func_80029200	getColorKey	tentative	copies unk30, the colour key loadImage passes to the image
+method	func_80029218	setColorKey	tentative	sets unk30 (alpha 0) and flag 0x800
+method	func_80029248	isColorKeyed	tentative	flag 0x20: loadImage passes the colour key
+method	func_80029284	isFlipped	tentative	flag 0x4: loadImage passes it as the image's flip flag
+data	D_80002430	gZeroColorKey	tentative	const zero ColorRGBA loadImage stores when the device sets flag 0x200
+tu	src/main/tu_29B80	src/main/gol_texture	tentative	holds GolTexture
+vslot	GdbModelIndexArray::func_8002851C	allocate	tentative	allocates count zeroed triangles (first declared here, slot 4)
+func	func_800284D8	GdbModelIndexArray_SetHeapId	tentative	sets the triangle arrays' heap id
+method	func_8002863C	getTriangles	tentative	returns the entry array (a flag byte and three vertex indices each)
+method	func_80028648	setTriangle	tentative	copies one entry's three vertex indices
+method	func_80028680	getTriangle	tentative	address of entry i
+data	D_80070B70	gModelIndexArrayHeapId	tentative	heap id for the triangle arrays (-1)
+vslot	GdbModelIndexArrayBase::vfunc2	read	tentative	cross: M1 owns the base; GdbModelIndexArray parses [ a b c ... ] triples from a GolFileParser
+vslot	GdbModelIndexArrayBase::func_80016C80	free	tentative	cross: M1; GdbModelIndexArray frees the array (destructor calls it)
+tu	src/main/tu_28F80	src/main/gdb_model_index_array	tentative	holds GdbModelIndexArray
+class	Unk_800023D0	GolTextureSet	tentative	named table of textures (.tdb) on GolRenderDevice::textureSets
+class	Unk_80002320	GolTextureSetParser	tentative	the text parser GolTextureSet reads .tdb text with
+class	Unk_80028A38	GolTextureSource	tentative	supplies texture images to GolTextureSet instead of image files
+vslot	Unk_800023D0::vfunc4	release	tentative	GolRenderDevice::release calls it on each texture set
+vslot	Unk_800023D0::vfunc5	restore	tentative	GolRenderDevice::restore calls it on each texture set
+vslot	Unk_800023D0::vfunc6	allocTextures	tentative	subclass allocates count textures
+vslot	Unk_800023D0::vfunc7	createTexture	tentative	subclass creates texture idx's surface (format, width, height)
+vslot	Unk_800023D0::vfunc8	load	tentative	reads a .tdb (binary or text), registers with the device, loads the images
+vslot	Unk_800023D0::vfunc9	loadFromSource	tentative	sets up count textures from a GolTextureSource
+vslot	Unk_800023D0::vfunc10	setup	tentative	sets up count empty textures on a device
+vslot	Unk_800023D0::vfunc11	getTexture	tentative	subclass returns texture idx
+vslot	Unk_80028A38::vfunc1	getInfo	tentative	fills GolTextureSource_Info for texture idx
+vslot	Unk_80028A38::vfunc2	readImage	tentative	fills texture idx's pixels
+method	func_80028A38	loadImages	tentative	loads every texture's image from the source or its image file
+method	func_80028F70	setNext	tentative	next = node
+method	func_80028F64	getNext	tentative	returns next
+method	func_80028F58	getCount	tentative	returns count
+method	func_80028F30	findTexture	tentative	findByName when the table has entries
+method	func_80028F24	hasDevice	tentative	device != NULL
+func	func_80028CE8	TextureSet_SetLoadImages	tentative	sets gTextureSetLoadImages (seg3 tu_10B520 calls it)
+data	D_80070B80	gTextureSetLoadImages	tentative	1: load texture images when a set is set up
+tu	src/main/tu_29290	src/main/gol_texture_set	tentative	holds GolTextureSet (.tdb)
+func	func_800292D0	Frustum_TestBox	tentative	box (min, max) against a FrustumData's six planes: 0 outside, 1 crossing, 2 inside
+func	func_80029480	Frustum_TestSphere	tentative	sphere against a FrustumData's six planes: 0 outside, 1 crossing, 2 inside
+vslot	GdbVertexArray::vfunc2	read	tentative	parses an array of float triples from a GolFileParser
+vslot	GdbVertexArray::vfunc3	allocate	tentative	allocates n vertices
+vslot	GdbVertexArray::vfunc4	free	tentative	frees the vertices
+vslot	GdbVertexArray::vfunc6	getPosition	tentative	vertex i's position (N64RenderContext::func_800341F0)
+vslot	GdbVertexArray::vfunc7	getTexCoord	tentative	vertex i's texture coordinates (func_800341F0 stores them as uv)
+vslot	GdbVertexArray::vfunc8	getNormal	tentative	vertex i's normal (func_800341F0 transforms it)
+vslot	GdbVertexArray::vfunc9	getColor	tentative	vertex i's RGBA bytes (func_800341F0, unlit path)
+vslot	GdbVertexArray::vfunc10	setPosition	tentative	sets vertex i's position
+vslot	GdbVertexArray::vfunc11	setTexCoord	tentative	setter matching getTexCoord
+vslot	GdbVertexArray::vfunc12	setNormal	tentative	setter matching getNormal
+vslot	GdbVertexArray::vfunc13	setColor	tentative	setter matching getColor
+vslot	GdbVertexArray::vfunc14	adjustColors	tentative	Unk_80003978: saves the colours, then shifts and offsets each channel
+vslot	GdbVertexArray::vfunc15	restoreColors	tentative	Unk_80003978: puts back the colours adjustColors saved
+method	func_80029654	setHeapId	tentative	static setter of the vertex heap id
+method	func_8002986C	getType	tentative	unk2: the vertex format (5 here; 1 coloured, 2 and 3 carry normals and are drawn lit by N64RenderContext)
+method	func_80029878	getCount	tentative	unk0
+method	func_80029884	hasVertices	tentative	unk0 != 0
+method	func_80029890	getPositions	tentative	unk4, the Vec3f array
+data	D_80070B90	gVertexArrayHeapId	tentative	heap id for the vertex arrays (-1)
+class	PotorooTruffle	VertexColorAdjust	tentative	per-channel shift and offset adjustColors applies (paperboy-n64 nickname)
+tu	src/main/tu_29ED0	src/main/gdb_vertex_array	tentative	frustum tests and GdbVertexArray
+tu	src/main/tu_2A4A0	src/main/gol_attached_surface	tentative	holds GolAttachedSurface's constructor and vtable
+class	Unk_800025D0	N64DrawState	tentative	the N64 GolCommonDrawState: VI mode, scheduler, display surface, N64RenderContext
+method	func_80029AEC	applyViFeatures	tentative	osViSetSpecialFeatures from the gamma, dither, divot flags
+method	func_80029CDC	clearUnblankOnSwap	tentative	clears unkD03C, the flag that unblanks the screen at the first buffer swap
+method	func_80029CEC	isUnblankOnSwap	tentative	returns unkD03C
+method	func_80029D00	getScheduler	tentative	returns the OSSched
+method	func_80029D08	getSchedulerCmdQueue	tentative	osScGetCmdQ on the scheduler
+data	D_80070BA0	gSchedulerStack	tentative	u64[0x400] stack of the scheduler thread (its end is passed)
+data	D_800026E0	sViModeTable	tentative	static OS_VI_* mode table indexed by TV type and flags
+vslot	GolDrawState::vfunc1	setVideoMode	tentative	cross: M1 owns GolDrawState; N64DrawState picks and patches the VI mode from its flags
+vslot	GolDrawState::vfunc3	enableDitherFilter	tentative	cross: M1; N64DrawState sets flag 0x80, OS_VI_DITHER_FILTER_ON
+vslot	GolDrawState::vfunc4	disableDitherFilter	tentative	cross: M1; N64DrawState clears flag 0x80
+vslot	GolCommonDrawState::vfunc10	openRenderDevice	tentative	cross: M1; N64DrawState opens (or restores) its N64RenderContext on the display surface
+tu	src/main/tu_2A500	src/main/n64_draw_state	tentative	holds N64DrawState
+vslot	GolCameraBase::vfunc1	updateView	tentative	cross: M1 owns GolCameraBase; N64Camera inverts the node into the view matrix
+vslot	GolCameraBase::vfunc2	updateProjection	tentative	cross: M1; N64Camera builds the projection (fov or window) and perspNorm
+vslot	GolCameraBase::vfunc4	setViewport	tentative	cross: M1; N64Camera sets the viewport, rebuilds frustum and projection
+vslot	GolCameraBase::vfunc5	setWindow	tentative	cross: M1; N64Camera sets the near-plane window (off-axis projection)
+vslot	GolCameraBase::vfunc6	getViewMatrix	tentative	cross: M1; N64Camera copies view out
+vslot	GolCameraBase::vfunc7	getProjectionMatrix	tentative	cross: M1; N64Camera copies proj out
+vslot	GolCameraBase::vfunc8	worldToView	tentative	cross: M1; N64Camera transforms a world point to view space
+vslot	GolCameraBase::vfunc9	worldToScreen	tentative	cross: M1; N64Camera projects a world point to screen x, y, z as the RSP would
+vslot	GolCameraBase::vfunc11	updateMatrices	tentative	cross: M1; N64Camera recomputes whichever of viewport, view, projection is stale
+method	func_8002A3F8	getScaledViewProjMtx	tentative	viewProj scaled about a world point, as an Mtx (billboards in N64RenderContext)
+method	func_8002A9C8	prepare	tentative	calls updateMatrices; N64RenderContext::beginScene calls it with the frame
+method	func_8002AAF8	updateVp	tentative	viewport rectangle to the RSP Vp
+method	func_8002AB80	bindDevice	tentative	attaches to a render device; an empty viewport becomes the surface size
+method	func_8002ACE8	getVp	tentative	returns &vp
+method	func_8002ACF0	getPerspNorm	tentative	returns perspNorm
+method	func_8002ACFC	getViewProjMtx	tentative	viewProj to an Mtx (guMtxF2L by hand)
+method	func_8002ADAC	setPerspNorm	tentative	sets perspNorm
+data	D_80072BA0	gCameraMinWindowWidth	tentative	f32 0.015625: setWindow's minimum width (fraction of the near plane)
+data	D_80072BA4	gCameraMinWindowHeight	tentative	f32 0.02083: setWindow's minimum height
+tu	src/main/tu_2A930	src/main/n64_camera	tentative	holds N64Camera
+vslot	GolTransformBase::vfunc1	updateWorld	tentative	cross: M1 owns GolTransformBase; GolTransform recomputes world and pushes it down the children
+vslot	GolTransformBase::vfunc2	transformPoint	tentative	cross: M1; GolTransform: point by the local rotation plus translation
+vslot	GolTransformBase::vfunc3	inverseTransformPoint	tentative	cross: M1; GolTransform: parent-space point into local space
+vslot	GolTransformBase::vfunc4	transformVector	tentative	cross: M1; GolTransform: vector by the local rotation
+vslot	GolTransformBase::vfunc5	inverseTransformVector	tentative	cross: M1; GolTransform: vector by the transposed rotation
+vslot	GolTransformBase::vfunc6	getRotation	tentative	cross: M1; GolTransform: rotation as a quaternion (mat3_to_quat)
+vslot	GolTransformBase::vfunc7	getAxes	tentative	cross: M1; GolTransform: rows 2, 1, 0 (z, y, x axes)
+vslot	GolTransformBase::vfunc8	getAxesZY	tentative	cross: M1; GolTransform: rows 2 and 1
+vslot	GolTransformBase::vfunc9	getAxesXZ	tentative	cross: M1; GolTransform: rows 0 and 2
+vslot	GolTransformBase::vfunc10	setAxesZY	tentative	cross: M1; GolTransform: orthonormal basis from a z direction and a y hint
+vslot	GolTransformBase::vfunc11	setAxesXZ	tentative	cross: M1; GolTransform: orthonormal basis from an x direction and a z hint
+vslot	GolTransformBase::vfunc12	setRotation	tentative	cross: M1; GolTransform: rotation from a quaternion
+vslot	GolTransformBase::vfunc13	getAxisX	tentative	cross: M1; GolTransform: row 0
+vslot	GolTransformBase::vfunc14	getAxisY	tentative	cross: M1; GolTransform: row 1
+vslot	GolTransformBase::vfunc15	getAxisZ	tentative	cross: M1; GolTransform: row 2
+vslot	GolTransformBase::vfunc16	distanceSquaredTo	tentative	cross: M1; GolTransform: squared distance from the translation to a point
+vslot	GolTransformBase::vfunc17	getPosition	tentative	cross: M1; GolTransform: copies the translation out
+vslot	GolTransformBase::vfunc18	setPosition	tentative	cross: M1; GolTransform: sets the translation
+vslot	GolTransformBase::vfunc19	copyFrom	tentative	cross: M1; GolTransform: copies another transform's local matrix
+method	func_8002B1D0	updateWorldScaled	tentative	world matrix with a uniform scale, then the children
+method	func_8002B3B0	updateFromParent	tentative	world = local x parent's world, recursively for the children
+method	func_8002BA6C	getWorldPosition	tentative	copies world row 3 out
+method	func_8002BA88	getWorldMatrix	tentative	returns world
+method	func_8002BA90	getLocalMatrix	tentative	returns local
+tu	src/main/tu_2B9C0	src/main/gol_transform	tentative	holds GolTransform
+class	Unk_8002BD80	N64DisplayList	tentative	an F3DEX2 display-list buffer: open, reserve, commit, branch, close (paperboy-n64 Bowerbird)
+method	func_8002BC14	commit	tentative	advances count by the n words a reserve filled
+method	func_8002BD30	setHeapId	tentative	static setter of the buffer heap id
+data	D_80072BB0	gDisplayListHeapId	tentative	heap id for display-list buffers (-1)
+tu	src/main/tu_2C6A0	src/main/n64_display_list	tentative	holds N64DisplayList
+class	Unk_80002918	N64FrameBuffer	tentative	the N64 GolDisplaySurface: two RGBA5551 buffers, swapped each frame
+method	func_8002BDA0	fill	tentative	fills both buffers with a colour (endScene spins on it after reset)
+method	func_8002BECC	setHeapId	tentative	static setter of the buffer heap id
+data	D_80072BC0	gFrameBufferHeapId	tentative	heap id for the frame buffers (-1)
+vslot	GolSurface::vfunc2	lock	tentative	cross: M1 owns GolSurface; returns address and pitch (N64FrameBuffer: the back buffer)
+vslot	GolSurface::vfunc3	unlock	tentative	cross: M1; ends lock
+vslot	GolSurface::vfunc6	swapBuffers	tentative	cross: M1; N64FrameBuffer swaps front and back
+vslot	GolDisplaySurface::vfunc14	create	tentative	cross: M1; N64FrameBuffer allocates both buffers, clears and shows them
+vslot	GolDisplaySurface::vfunc15	destroy	tentative	cross: M1; N64FrameBuffer frees both buffers (destructor calls it)
+tu	src/main/tu_2C9A0	src/main/n64_frame_buffer	tentative	holds N64FrameBuffer
+class	Unk_800029A8	N64FontSet	tentative	the font set (Unk_80001498) that owns its N64Font array and per-font character arrays
+method	func_8002C2CC	setHeapId	tentative	static setter of the arrays' heap id
+data	D_80072BD0	gFontSetHeapId	tentative	heap id for N64FontSet's fonts and arrays (-1)
+vslot	Unk_80001498::vfunc4	allocFonts	tentative	cross: M1 owns Unk_80001498; N64FontSet allocates the fonts and the arrays
+vslot	Unk_80001498::vfunc5	allocCharArray	tentative	cross: M1; N64FontSet allocates character array idx
+vslot	Unk_80001498::vfunc6	freeArrays	tentative	cross: M1; N64FontSet frees the per-font arrays
+vslot	Unk_80001498::vfunc10	getFont	tentative	cross: M1; N64FontSet returns font idx
+tu	src/main/tu_2CD50	src/main/n64_font_set	tentative	holds N64FontSet
+class	Unk_80002A08	N64Font	tentative	the GolFontBase that draws glyphs as RDP texture rectangles
+vslot	GolFontBase::vfunc2	createStrips	tentative	cross: M1 owns GolFontBase; N64Font creates its glyph strip textures
+vslot	GolFontBase::vfunc3	getStrip	tentative	cross: M1; N64Font returns strip idx
+vslot	GolFontBase::vfunc4	beginDraw	tentative	cross: M1; N64Font reserves the display list and sets the RDP up for numChars glyphs
+vslot	GolFontBase::vfunc5	selectStrip	tentative	cross: M1; N64Font loads strip idx's TLUT and texture
+vslot	GolFontBase::vfunc6	drawGlyph	tentative	cross: M1; N64Font draws one glyph as a texture rectangle
+vslot	GolFontBase::vfunc7	endDraw	tentative	cross: M1; N64Font restores perspective and commits the reservation
+vslot	GolFontBase::vfunc9	freeStrips	tentative	cross: M1; N64Font frees the strips (destructor calls it)
+tu	src/main/tu_2D1C0	src/main/n64_font	tentative	holds N64Font
+class	Unk_80002A78	N64TiledSurface	tentative	the TiledSurface whose tiles are N64 paletted textures, drawn as texture rectangles
+func	func_8002D010	N64TiledSurface_DrawRegion	tentative	draws a source rect of the image into a destination rect (texture rectangles; clip)
+func	func_8002DBF8	N64TiledSurface_Draw	tentative	draws the whole image into a rect through N64TiledSurface_DrawRegion
+func	func_8002DBBC	N64TiledSurface_SetHeapId	tentative	sets the tile arrays' heap id
+data	D_80072BE0	gTiledSurfaceHeapId	tentative	heap id for N64TiledSurface's arrays and tiles (-1)
+vslot	TiledSurface::vfunc1	allocTileWidths	tentative	cross: M1 owns TiledSurface; header comment "allocates tileWidths"
+vslot	TiledSurface::vfunc2	allocTileHeights	tentative	cross: M1; header comment "allocates tileHeights"
+vslot	TiledSurface::vfunc3	allocTiles	tentative	cross: M1; header comment "allocates the tiles"
+vslot	TiledSurface::vfunc4	setupTile	tentative	cross: M1; header comment "sets up one tile"
+vslot	TiledSurface::vfunc8	getTile	tentative	cross: M1; header comment "the tile at (row, col)"
+tu	src/main/tu_2DC10	src/main/n64_tiled_surface	tentative	holds N64TiledSurface and its draw routines
+class	Unk_80024F30	GolTiledSurfaceSet	tentative	device tiledSets entry: a name table of tiled surfaces with device and link; models S5's Unk_800BCE78 (same class: see report)
+vslot	Unk_80024F30::vfunc4	allocSurfaces	tentative	N64TiledSurfaceSet allocates count N64TiledSurfaces
+vslot	Unk_80024F30::vfunc5	release	tentative	GolRenderDevice::release calls it on each tiled set; N64TiledSurfaceSet resets the loaded surfaces
+vslot	Unk_80024F30::vfunc6	restore	tentative	GolRenderDevice::restore calls it on each tiled set
+vslot	Unk_80024F30::vfunc7	setup	tentative	seg2 base func_80121058(device, count): registers the set with the device, sets count
+vslot	Unk_80024F30::vfunc8	load	tentative	(device, path, binary) like GolTextureSet::load
+class	Unk_80002AC8	N64TiledSurfaceSet	tentative	GolTiledSurfaceSet holding count N64TiledSurfaces
+method	func_8002DFF0	setHeapId	tentative	static setter of the surface array heap id (tu_7FE0 calls it)
+vslot	Unk_80002AC8::vfunc9	getSurface	tentative	returns surface index (seg2 base declares it pure)
+data	D_80072BF0	gTiledSurfaceSetHeapId	tentative	heap id for N64TiledSurfaceSet's arrays (-1)
+tu	src/main/tu_2EBF0	src/main/n64_tiled_surface_set	tentative	holds N64TiledSurfaceSet
+class	Unk_80002B30	N64ColorVertexArray	tentative	N64VertexArray parsed as x y z u v r g b a (type 1)
+tu	src/main/tu_2EEA0	src/main/n64_color_vertex_array	tentative	holds N64ColorVertexArray
+class	Unk_80003460	N64TexVertexArray	tentative	N64VertexArray parsed as x y z u v, colour white (type 1)
+tu	src/main/tu_3A0B0	src/main/n64_tex_vertex_array	tentative	holds N64TexVertexArray
+class	Unk_800034F8	N64TextureSet	tentative	the GolTextureSet that owns an N64Texture array
+method	func_80039A94	setHeapId	tentative	static setter of the texture array heap id (tu_7FE0 calls it)
+data	D_80074090	gTextureSetHeapId	tentative	heap id for N64TextureSet's textures (-1)
+tu	src/main/tu_3A620	src/main/n64_texture_set	tentative	holds N64TextureSet
+class	Unk_800037A8	N64Texture	tentative	GolTexture with an embedded RGBA5551 palette (N64Palette)
+method	func_8003A340	setHeapId	tentative	static setter of the pixel buffer heap id
+method	func_8003A508	getHeapId	tentative	static getter of the pixel buffer heap id
+method	func_8003A520	setTextureFlags	tentative	stores GolTexture::flags (no callers; setFlags is the base's)
+data	D_800740A0	gN64TextureHeapId	tentative	heap id for N64Texture pixel buffers (-1)
+tu	src/main/tu_3AF40	src/main/n64_texture	tentative	holds N64Texture
+class	Unk_80003840	N64LitVertexArray	tentative	N64VertexArray whose colour bytes hold the normal, parsed as x y z u v nx ny nz (type 2)
+data	D_800740B0	gN64VertexArrayHeapId	tentative	heap id every N64VertexArray subclass allocates from (-1)
+tu	src/main/tu_3B130	src/main/n64_lit_vertex_array	tentative	holds N64LitVertexArray and the vertex arrays' heap id
+class	Unk_800038F0	N64ColorNormalVertexArray	tentative	N64ColorVertexArray plus a float normal array (type 3 with normals)
+tu	src/main/tu_3B720	src/main/n64_color_normal_vertex_array	tentative	holds N64ColorNormalVertexArray
+class	Unk_80003978	N64VertexArray	tentative	GdbVertexArray of 16-byte RSP-style vertices (s16 position, s16 uv, RGBA)
+method	func_8003B1B4	setVertexHeapId	tentative	static setter of gN64VertexArrayHeapId (setHeapId is GdbVertexArray's)
+method	func_8003B284	getVertex	tentative	&unkC[index]
+method	func_8003B294	getNumVertices	tentative	unk0 (getCount is the base's)
+method	func_8003B2A0	isAllocated	tentative	unk0 != 0
+tu	src/main/tu_3BBA0	src/main/n64_vertex_array	tentative	holds N64VertexArray
+class	Unk_80003A08	N64ZBuffer	tentative	16-bit GolAttachedSurface sized after another surface; N64RenderContext::zbuffer
+method	func_8003B2B0	free	tentative	frees the buffer, clears the size (N64RenderContext::release)
+method	func_8003B2FC	allocate	tentative	allocates a 16-bit buffer the size of a surface (N64RenderContext open/restore)
+method	func_8003B3A0	setHeapId	tentative	static setter of the buffer heap id
+data	D_800740C0	gZBufferHeapId	tentative	heap id for the z-buffer (-1)
+tu	src/main/tu_3BEB0	src/main/n64_zbuffer	tentative	holds N64ZBuffer
+class	Unk_80002BC8	N64MaterialSet	tentative	the material set (seg2 Unk_800BD150) owning an N64Material array
+method	func_8002E874	setHeapId	tentative	static setter of the material array heap id (tu_7FE0 calls it)
+data	D_80072C00	gMaterialSetHeapId	tentative	heap id for N64MaterialSet's materials (-1)
+class	Unk_800BD150	GolMaterialSet	tentative	cross: S5 owns it; device materialSets entry, reads .mdb; same shape as GolTextureSet
+vslot	Unk_800BD150::vfunc4	release	tentative	cross: S5; GolRenderDevice::release calls it on each material set (N64MaterialSet unloads all)
+vslot	Unk_800BD150::vfunc5	restore	tentative	cross: S5; GolRenderDevice::restore calls it (func_80121E50 reloads)
+vslot	Unk_800BD150::vfunc6	allocMaterials	tentative	cross: S5; N64MaterialSet allocates count materials
+vslot	Unk_800BD150::vfunc7	loadMaterial	tentative	cross: S5; N64MaterialSet loads material index
+vslot	Unk_800BD150::vfunc8	load	tentative	cross: S5; reads a .mdb, as GolTextureSet::load
+vslot	Unk_800BD150::vfunc9	loadFromSource	tentative	cross: S5; as GolTextureSet::loadFromSource
+vslot	Unk_800BD150::vfunc10	setup	tentative	cross: S5; count default materials, as GolTextureSet::setup
+vslot	Unk_800BD150::vfunc11	getMaterial	tentative	cross: S5; N64MaterialSet returns material index
+tu	src/main/tu_2F430	src/main/n64_material_set	tentative	holds N64MaterialSet
+class	Unk_80002C28	N64Material	tentative	GolMaterial element of N64MaterialSet with a loaded flag (flags bit 0)
+method	func_8002EB00	unload	tentative	empty; N64MaterialSet::release and load call it
+method	func_8002EB08	load	tentative	unloads if loaded, then sets the loaded flag
+tu	src/main/tu_2F700	src/main/n64_material	tentative	holds N64Material's methods
+class	Unk_80002CF8	N64Palette	tentative	GolPaletteBase storing RGBA5551 entries
+method	func_800308D8	setHeapId	tentative	static setter of the entry heap id
+method	func_80030B50	free	tentative	frees the entries
+method	func_80030B88	allocate	tentative	allocates 2^depth entries for a surface format
+method	func_80030CB0	getHeapId	tentative	static getter of the entry heap id
+method	func_80030CC0	getData	tentative	returns data
+method	func_80030CCC	hasData	tentative	data != NULL
+data	D_80072C10	gN64PaletteHeapId	tentative	heap id for N64Palette entries (-1)
+tu	src/main/tu_313F0	src/main/n64_palette	tentative	holds N64Palette
+class	Unk_80002C58	N64Model	tentative	GolModelBase drawn from one N64VertexArray and a command list turned into display lists
+class	Unk_800300CC	N64Model_NodeList	tentative	the tree view computeMaxDlSize sizes display lists over (count, 0x20-byte items)
+method	func_8002EB50	buildDisplayList	tentative	command list to display list with the model matrix
+method	func_8002EE10	buildDisplayListScrolled	tentative	the same with every loaded vertex's ST scrolled by (s, t)
+method	func_8002F21C	buildSkinnedDisplayList	tentative	bone commands load bone matrices
+method	func_8002F530	buildSkinnedDisplayListProj	tentative	skinned, with a projection matrix per bone as well
+method	func_8002F868	buildSkinnedDisplayListScrolled	tentative	skinned and texture-scrolled
+method	func_8002FCB4	buildNodeDisplayList	tentative	one sorted tree node's run of the command list
+method	func_8002FF7C	drawTransformed	tentative	runs the command list on the render context's CPU-transform path (drawModelTransformed)
+method	func_800300CC	computeMaxDlSize	tentative	largest display-list size over a node list's used entries (maxDlSize)
+method	func_800301C4	computeDlSize	tentative	display-list commands a run of the command list needs
+method	func_800307C8	getVertices	tentative	returns vertices
+method	func_800307D4	getMaxDlSize	tentative	returns maxDlSize
+method	func_800307E0	getDlSize	tentative	returns dlSize
+vslot	GolModelBase::vfunc4	readTexVertices	tentative	cross: M1 owns GolModelBase; N64Model reads an N64TexVertexArray
+vslot	GolModelBase::vfunc5	readColorVertices	tentative	cross: M1; N64Model reads an N64ColorVertexArray
+vslot	GolModelBase::vfunc6	readLitVertices	tentative	cross: M1; N64Model reads an N64LitVertexArray
+vslot	GolModelBase::vfunc8	load	tentative	cross: M1; N64Model loads, then bounds and dlSize
+vslot	GolModelBase::vfunc9	setup	tentative	cross: M1; N64Model sets up an empty model (vertex array of a type, faces, commands, materials)
+vslot	GolModelBase::vfunc10	free	tentative	cross: M1; N64Model frees its vertex array, then the base's
+tu	src/main/tu_2F750	src/main/n64_model	tentative	holds N64Model
+method	func_80030CE0	reset	tentative	resets every field, the ortho matrix and the display-list size (constructor, close)
+method	func_80031170	emitModel	tentative	model matrix (lit or not), skeleton bones, then the N64Model's display list for part idx
+method	func_80031B58	open	tentative	opens on a draw state and frame buffer: z-buffer, formats, starts the pre-NMI thread
+method	func_80031D18	emitCamera	tentative	viewport, projection, perspective normalisation and scissor of a camera into a display list
+method	func_80031FFC	setupFrame	tentative	z-buffer clear, colour image, optional fill, RSP/RDP init, camera, state caches
+method	func_80032CD0	initFormats	tentative	the nine supported surface formats (I4..CI8)
+method	func_80033528	emitTextureLoad	tentative	loads a surface into TMEM as tile 0 in its RDP format, clamped
+method	func_800341F0	transformVertices	tentative	transforms a run of the vertex array on the CPU for the draw callback
+method	func_8003471C	setViewportScissor	tentative	scissor back to the camera viewport after a 2D draw
+method	func_80034884	setFullScissor	tentative	scissor to the whole surface before a 2D draw
+method	func_80034B58	emitLights	tentative	a material's ambient and directional light colours into a Lights3
+method	func_80034F64	emitMaterial	tentative	a material's render state (combine, render mode, alpha, filter, texture) where it changed
+func	func_80036108	N64RenderContext_PreNmiThread	tentative	thread: waits for the pre-NMI message, stops task submission and ROM reads
+method	func_80036158	disableLighting	tentative	gSPClearGeometryMode G_LIGHTING
+method	func_800361E8	enableLighting	tentative	gSPSetGeometryMode G_LIGHTING
+method	func_800362D8	runCallbackDraw	tentative	sets the draw batch's range and calls the callback's slot 4
+method	func_8003631C	setBoneMatrix	tentative	vertex transform uses bone's world matrix
+method	func_80036360	setCallbackMaterial	tentative	stores the current material in both callback batches
+method	func_80036AEC	setZBufferEnabled	tentative	G_ZBUFFER on or off and flag 0x20
+func	func_80036BF4	N64RenderContext_SetHeapId	tentative	sets gRenderContextHeapId
+method	func_80036D84	beginSceneOnTarget	tentative	beginScene into a given target with a given camera and clear colour
+method	func_80036E64	waitForFreeTask	tentative	waits while two tasks are in flight
+method	func_80037000	applyCameraFor	tentative	applyCamera with a given camera
+method	func_80037208	emitProjection	tentative	gSPMatrix projection load
+method	func_800372A4	freeDisplayLists	tentative	clears both display lists
+method	func_800372D4	openDisplayLists	tentative	opens both display lists at gDisplayListSize
+method	func_80037378	computeModelMatrix	tentative	entity part idx's rotation and translation into mtxF
+func	func_80037598	N64RenderContext_SetDisplayListSize	tentative	sets gDisplayListSize
+method	func_800376DC	setAlphaRef	tentative	unk140, the alpha-compare blend colour emitMaterial caches
+method	func_800376E4	setBlendParam	tentative	unk148, the material blend parameter emitMaterial caches
+method	func_800376EC	setBlendMode	tentative	unk144, the material blend mode emitMaterial caches
+method	func_80037700	getAlphaRef	tentative	returns unk140
+method	func_8003770C	getBlendParam	tentative	returns unk148
+method	func_80037718	getBlendMode	tentative	returns unk144
+method	func_80037724	setStateFlags	tentative	unk130, the material flags emitMaterial last emitted
+method	func_8003772C	getStateFlags	tentative	returns unk130
+method	func_80037738	setCurrentTexture	tentative	unk14C, the texture loaded last
+method	func_80037740	getCurrentTexture	tentative	returns unk14C
+method	func_8003774C	setCallbackVertexBase	tentative	unkCC8.unk10, the draw batch's first vertex
+method	func_80037754	getDisplayList	tentative	&dl[frame]
+method	func_80037770	getFrame	tentative	returns frame
+method	func_8003777C	setFrustum	tentative	copies a FrustumData into unk48
+method	func_800377CC	allocProjMtx	tentative	next Mtx of the 32-entry projection ring
+method	func_800377F8	allocViewport	tentative	next Vp of the 16-entry viewport ring
+data	D_80072C20	gRenderContextHeapId	tentative	heap id for the format list (-1)
+data	D_80072C24	gPreNmiThreadStarted	tentative	set once open has started the pre-NMI thread
+data	D_80072C28	gGfxSubmitEnabled	tentative	cleared on pre-NMI; endScene then stops submitting
+data	D_80072C2C	gDisplayListSize	tentative	display-list size openDisplayLists uses (0x1E000)
+data	D_80072C30	gOrthoMtx	tentative	guOrtho matrix drawScreenTriangle forces
+data	D_80003028	sRenderModeTable	tentative	64 othermode-L render-mode words emitMaterial indexes
+data	D_8008CB10	gRspDramStack	tentative	OSTask dram_stack of the graphics task
+data	D_8008CF10	gRspFifoBuffer	tentative	OSTask output_buff (F3DEX2 fifo)
+data	D_800ACF10	gRspYieldBuffer	tentative	OSTask yield_data_ptr
+data	D_800ADB10	gPreNmiMsgQueue	tentative	the pre-NMI thread's scheduler client queue
+data	D_800ADB30	gPreNmiMsgBuf	tentative	its message buffer
+data	D_800ADB70	gPreNmiThread	tentative	the pre-NMI OSThread
+data	D_800ADD20	gPreNmiThreadStack	tentative	its stack (open passes the base as the top)
+data	D_800AE120	gPreNmiScClient	tentative	OSScClient registered with the scheduler
+class	Unk_80033FD8	DrawCallback	tentative	callback drawModelTransformed runs around a CPU-transformed draw
+vslot	Unk_80033FD8::vfunc1	begin	tentative	called before the model's commands run (ctx, entity, idx)
+vslot	Unk_80033FD8::vfunc2	end	tentative	called after them
+vslot	Unk_80033FD8::vfunc3	onVertices	tentative	transformVertices hands it the transformed vertices
+vslot	Unk_80033FD8::vfunc4	onDraw	tentative	runCallbackDraw hands it a draw range
+class	Unk_80033098	ScreenVertex	tentative	a vertex of drawScreenTriangle: screen x, y, z, s, t, colour
+class	Unk_800263C0	DirectionalLight	tentative	what addLight queues: colour and direction
+class	Unk_80025E7C_Geom	GolWorldEntity_FrustumDirs	tentative	frustum result plus the entity's two direction vectors (drawModelEnvMapped)
+class	Unk_8011DC28_Node	SortedTreeNode	tentative	node of the front-to-back / back-to-front lists drawSortedModel walks
+tu	src/main/tu_318E0	src/main/n64_render_context	tentative	holds N64RenderContext
+class	Unk_80003140	N64Skeleton	tentative	Unk_800BD420 owning count GolTransform nodes; world matrices from a root and one RSP Mtx per node
+method	func_80037840	buildBoneMatrices	tentative	world matrices from root, one Mtx per node (N64RenderContext::emitModel)
+method	func_800379A0	buildScaledBoneMatrices	tentative	the same with each node's translation scaled
+func	func_80037C08	N64Skeleton_SetHeapId	tentative	sets gSkeletonHeapId (tu_7FE0 calls it)
+method	func_80037FC4	getNodes	tentative	returns nodes
+data	D_80072C70	gSkeletonHeapId	tentative	heap id for the node arrays (-1)
+vslot	Unk_800BD420::vfunc4	allocNodes	tentative	cross: S5 owns Unk_800BD420; N64Skeleton allocates count GolTransforms
+vslot	Unk_800BD420::vfunc7	getNode	tentative	cross: S5; N64Skeleton returns node index (GolRenderDevice::drawModelEnvMapped reads its axes)
+vslot	Unk_800BD420::vfunc8	indexOfNode	tentative	cross: S5; N64Skeleton returns a node's index
+vslot	Unk_800BD420::vfunc9	updateFromMatrix43	tentative	cross: S5; N64Skeleton: 4x3 root (identity if NULL), then vfunc10
+vslot	Unk_800BD420::vfunc10	update	tentative	cross: S5; N64Skeleton: world matrices from a 4x4 root
+vslot	Unk_800BD420::vfunc11	getNodeMatrix	tentative	cross: S5; N64Skeleton: node index's world matrix as 4x3
+tu	src/main/tu_38440	src/main/n64_skeleton	tentative	holds N64Skeleton
+class	Unk_800031C0	N64Billboard	tentative	GolBillboard whose texture is a strip of 32-texel-high frames drawn as quads
+method	func_8003816C	buildMatrix	tentative	camera-facing matrix scaled to the frame size, origin at the entity
+method	func_800383C0	draw	tentative	matrix, material, TLUT, then per frame a tile load and two triangles (N64RenderContext::drawBillboard)
+method	func_80038C5C	setAnimEntry	tentative	forwards to GolBillboard::func_801253CC (set animation entry)
+vslot	GolBillboard::vfunc20	setup	tentative	cross: S5 owns GolBillboard; (material, width, height, radius); N64Billboard then lays out the frames
+data	D_80072C80	gBillboardQuads1	tentative	Vtx quad table for one frame per row (32 vertices)
+data	D_80072E80	gBillboardQuads2	tentative	Vtx quad table for two frames per row (64 vertices)
+data	D_80073280	gBillboardQuads3	tentative	Vtx quad table for three frames per row (96 vertices)
+data	D_80073880	gBillboardQuads4	tentative	Vtx quad table for four frames per row (128 vertices)
+tu	src/main/tu_38BD0	src/main/n64_billboard	tentative	holds N64Billboard's methods
+class	Unk_80003278	N64Platform	tentative	the N64 platform object: embeds the N64DrawState and creates/destroys every N64 engine object
+func	func_80038C90	N64Platform_SetHeapId	tentative	sets gPlatformHeapId
+data	D_80074080	gPlatformHeapId	tentative	heap id the factory slots allocate under (-1)
+vslot	Unk_80000BF8::vfunc1	getDrawState	tentative	cross: M1 owns Unk_80000BF8; N64Platform returns its N64DrawState
+vslot	Unk_80000BF8::vfunc2	createScene	tentative	cross: M1; new N64Scene
+vslot	Unk_80000BF8::vfunc3	createTextureSet	tentative	cross: M1; new N64TextureSet
+vslot	Unk_80000BF8::vfunc4	createMaterialSet	tentative	cross: M1; new N64MaterialSet
+vslot	Unk_80000BF8::vfunc5	createModel	tentative	cross: M1; new N64Model
+vslot	Unk_80000BF8::vfunc6	createSkeleton	tentative	cross: M1; new N64Skeleton
+vslot	Unk_80000BF8::vfunc7	createSortTree	tentative	cross: M1; new Unk_800BCC90 (.bdf tree drawSortedModel walks)
+vslot	Unk_80000BF8::vfunc8	createCamera	tentative	cross: M1; new N64Camera
+vslot	Unk_80000BF8::vfunc9	createOffscreenDevice	tentative	cross: M1; new N64OffscreenDevice
+vslot	Unk_80000BF8::vfunc10	createTiledSurface	tentative	cross: M1; new N64TiledSurface
+vslot	Unk_80000BF8::vfunc11	createFont	tentative	cross: M1; new N64Font
+vslot	Unk_80000BF8::vfunc12	createBillboard	tentative	cross: M1; new N64Billboard
+vslot	Unk_80000BF8::vfunc13	createTiledSurfaceSet	tentative	cross: M1; new N64TiledSurfaceSet
+vslot	Unk_80000BF8::vfunc14	createFontSet	tentative	cross: M1; new N64FontSet
+vslot	Unk_80000BF8::vfunc15	destroyScene	tentative	cross: M1; deletes what createScene made
+vslot	Unk_80000BF8::vfunc16	destroyTextureSet	tentative	cross: M1; mirror of createTextureSet
+vslot	Unk_80000BF8::vfunc17	destroyMaterialSet	tentative	cross: M1; mirror of createMaterialSet
+vslot	Unk_80000BF8::vfunc18	destroyModel	tentative	cross: M1; mirror of createModel
+vslot	Unk_80000BF8::vfunc19	destroySkeleton	tentative	cross: M1; mirror of createSkeleton
+vslot	Unk_80000BF8::vfunc20	destroySortTree	tentative	cross: M1; mirror of createSortTree
+vslot	Unk_80000BF8::vfunc21	destroyCamera	tentative	cross: M1; mirror of createCamera
+vslot	Unk_80000BF8::vfunc22	destroyOffscreenDevice	tentative	cross: M1; mirror of createOffscreenDevice
+vslot	Unk_80000BF8::vfunc23	destroyTiledSurface	tentative	cross: M1; mirror of createTiledSurface
+vslot	Unk_80000BF8::vfunc24	destroyFont	tentative	cross: M1; mirror of createFont
+vslot	Unk_80000BF8::vfunc25	destroyBillboard	tentative	cross: M1; mirror of createBillboard
+vslot	Unk_80000BF8::vfunc26	destroyTiledSurfaceSet	tentative	cross: M1; mirror of createTiledSurfaceSet
+vslot	Unk_80000BF8::vfunc27	destroyFontSet	tentative	cross: M1; mirror of createFontSet
+tu	src/main/tu_39890	src/main/n64_platform	tentative	holds N64Platform
+class	Unk_80003560	N64OffscreenDevice	tentative	render device drawing through the draw state's N64RenderContext into its own surface, camera, clear colour
+class	Unk_8003A0D4	N64OffscreenDevice_BeginArgs	tentative	what vfunc70 takes by value; only the frame flags word is used
+tu	src/main/tu_3A950	src/main/n64_offscreen_device	tentative	holds N64OffscreenDevice
+class	Unk_80003AD8	N64Scene	tentative	scene resources (.tdf .mdf .adf .gdf .sdf .bdf .maf): allocates, loads, frees, draws them
+tu	src/main/tu_3C030	src/main/n64_scene	tentative	holds N64Scene
+vslot	Unk_8012CF40::vfunc3	allocResources	tentative	cross: T1 owns Unk_8012CF40; N64Scene allocates every resource array
+vslot	Unk_8012CF40::vfunc4	loadResources	tentative	cross: T1; N64Scene loads each from name + .tdf/.mdf/.adf/.gdf/.sdf/.bdf/.maf
+vslot	Unk_8012CF40::vfunc8	drawSortedItems	tentative	cross: T1; N64Scene: GolRenderDevice::drawSortedModel on every 0x88-byte item
+vslot	Unk_8012CF40::vfunc9	drawEntities	tentative	cross: T1; N64Scene draws the GolModelEntities
+vslot	Unk_8012CF40::vfunc10	drawAnimatedEntities	tentative	cross: T1; N64Scene draws the animated entities
+vslot	Unk_8012CF40::vfunc11	drawBillboards	tentative	cross: T1; N64Scene: GolRenderDevice::drawBillboard on each
+vslot	Unk_8012CF40::vfunc12	getTextureSet	tentative	cross: T1; N64Scene returns texture set i
+vslot	Unk_8012CF40::vfunc13	getMaterialSet	tentative	cross: T1; material set i
+vslot	Unk_8012CF40::vfunc14	getAnimationSet	tentative	cross: T1; animation set i (.adf)
+vslot	Unk_8012CF40::vfunc15	getModel	tentative	cross: T1; model i (.gdf)
+vslot	Unk_8012CF40::vfunc16	getMaterialTable	tentative	cross: T1; material table i
+vslot	Unk_8012CF40::vfunc17	getSkeleton	tentative	cross: T1; skeleton i (.sdf)
+vslot	Unk_8012CF40::vfunc18	getSortTree	tentative	cross: T1; Unk_800BCC90 i (.bdf)
+vslot	Unk_8012CF40::vfunc19	getBillboard	tentative	cross: T1; billboard i
+vslot	Unk_8012CF40::vfunc20	getMaf	tentative	cross: T1; Unk_8012D0D0 i (.maf)
+vslot	Unk_8012CF40::vfunc21	getCamera	tentative	cross: T1; camera i
+class	Unk_8003C700	SoundListener	tentative	position, velocity, three axes, speed of sound for the Doppler shift (paperboy-n64 Node3)
+tu	src/main/tu_3D300	src/main/sound_listener	tentative	holds SoundListener's constructor
+class	Unk_80003BF8	SoundSystemBase	tentative	the libmus sound player's interface: setup, music groups, sources, listeners
+vslot	Unk_80003BF8::vfunc1	init	tentative	Unk_80003E38: loads genmidi banks, MusInitialize(channels), starts the audio thread
+vslot	Unk_80003BF8::vfunc2	shutdown	tentative	resets flags and lists; Unk_80003E38 stops all music and frees everything
+vslot	Unk_80003BF8::vfunc3	resumeAll	tentative	Unk_80003E38: resumes every music group
+vslot	Unk_80003BF8::vfunc4	pauseAll	tentative	Unk_80003E38: pauses every music group
+vslot	Unk_80003BF8::vfunc5	createMusicGroup	tentative	Unk_80003E38: new Unk_80003EC0 on its list
+vslot	Unk_80003BF8::vfunc6	destroyMusicGroup	tentative	Unk_80003E38: unlinks and deletes one
+vslot	Unk_80003BF8::vfunc7	createSoundSource	tentative	Unk_80003E38: new Unk_80004100 on its list
+vslot	Unk_80003BF8::vfunc8	destroySoundSource	tentative	Unk_80003E38: unlinks and deletes one
+vslot	Unk_80003BF8::vfunc9	createListener	tentative	Unk_80003E38: new SoundListener
+vslot	Unk_80003BF8::vfunc10	destroyListener	tentative	Unk_80003E38: deactivates, unlinks and deletes a listener
+vslot	Unk_80003BF8::vfunc11	activateListener	tentative	pushes a listener on the active list unless present
+vslot	Unk_80003BF8::vfunc12	deactivateListener	tentative	unlinks a listener from the active list
+vslot	Unk_80003BF8::vfunc13	update	tentative	Unk_80003E38: updates every Unk_80004100
+method	func_8003C804	removeListener	tentative	unlinks a listener from the listener list and returns it
+method	func_8003C870	addListener	tentative	pushes a listener on the listener list unless present
+method	func_8003C9AC	isInitialized	tentative	flag bit 0 (initialised)
+class	Unk_80003BA0	SongPlayerBase	tentative	the song player's interface (Unk_80004028 implements it)
+vslot	Unk_80003BA0::vfunc1	play	tentative	Unk_80004028: MusStartSong, looping or not
+vslot	Unk_80003BA0::vfunc2	stop	tentative	Unk_80004028: stops the song
+vslot	Unk_80003BA0::vfunc3	pause	tentative	Unk_80004028: pauses with a fade-out
+vslot	Unk_80003BA0::vfunc4	resume	tentative	Unk_80004028: resumes
+vslot	Unk_80003BA0::vfunc5	isPlaying	tentative	Unk_80004028: playing?
+vslot	Unk_80003BA0::vfunc6	setVolume	tentative	Unk_80004028: volume 0..0x100
+vslot	Unk_80003BA0::vfunc7	setPan	tentative	Unk_80004028: pan 0..0x100
+vslot	Unk_80003BA0::vfunc9	setTempo	tentative	Unk_80004028: tempo
+tu	src/main/tu_3D370	src/main/sound_system_base	tentative	holds SoundSystemBase and SongPlayerBase's vtables and inline bodies
+vslot	Unk_800BD560::vfunc69	attach	tentative	cross: S5 owns Unk_800BD560; attaches the device to a draw state's device list with a surface
+vslot	Unk_800BD560::vfunc70	beginOffscreenScene	tentative	cross: S5; N64OffscreenDevice begins a frame on its own surface, camera, clear colour
+class	BandicootEntry	GolNameTable_Entry	tentative	an 8-character name and a value pointer (paperboy-n64 nickname)
+vslot	GdbVertexArray::vfunc5	freeNormals	tentative	empty here; N64ColorNormalVertexArray frees its normal array
+vslot	GolSurface::vfunc8	getPalette	tentative	cross: M1 owns GolSurface; GolPalettedTexture and N64Texture return their palette
+vslot	GolSurface::vfunc13	copyFrontToBack	tentative	cross: M1; N64FrameBuffer copies the front buffer into the back one
+vslot	TiledSurface::vfunc7	reset	tentative	cross: M1; header comment "resets the fields"; N64TiledSurface frees all first
+vslot	Unk_8012CF40::vfunc7	freeResources	tentative	cross: T1; header comment "frees everything"; N64Scene deletes every array

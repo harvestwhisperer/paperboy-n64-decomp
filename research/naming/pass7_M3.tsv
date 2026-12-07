@@ -1,0 +1,600 @@
+kind	old	new	status	why
+class	MusicGroupState	MusicBank	tentative	interface of a music bank: load(name) opens <name>.mbk and lists its songs (replaces paperboy-n64's behaviour name)
+method	func_8003CA28	getSongCount	tentative	returns unk0, the song count read from the .mbk
+vslot	MusicGroupState::vfunc1	load	tentative	Unk_80003EC0's opens <name>.mbk and reads the song names
+vslot	MusicGroupState::vfunc2	unload	tentative	frees the songs and the name table
+vslot	MusicGroupState::vfunc3	isLoaded	tentative	returns whether the song names are loaded
+vslot	MusicGroupState::vfunc4	createSong	tentative	new Unk_80004028 for song name i, pushed on the song list
+vslot	MusicGroupState::vfunc5	destroySong	tentative	unlinks, stops and deletes a song
+vslot	MusicGroupState::vfunc6	getDriver	tentative	returns the owning audio driver (Unk_80003E38)
+tu	src/main/tu_3D5E0	src/main/music_bank	tentative	holds only MusicGroupState (music bank interface)
+class	Unk_80003CE8	SoundSource	tentative	3D sound source: distance attenuation, pan, Doppler pitch for listeners
+method	func_8003CA40	computeWithoutListener	tentative	outputs with the position taken relative to the origin
+method	func_8003CC08	computeForListener	tentative	volume, pan and Doppler pitch for one listener
+method	func_8003CE94	getVolume	tentative	volume divided by the driver's sfx volume
+method	func_8003CEE8	setVolume	tentative	volume times the driver's sfx volume
+method	func_8003D12C	setDistances	tentative	stores min/max distances squared
+method	func_8003D150	getVelocity	tentative	copies vel out
+method	func_8003D16C	setVelocity	tentative	copies vel in
+method	func_8003D188	getPosition	tentative	copies pos out
+method	func_8003D1A8	setPosition	tentative	copies pos in
+method	func_8003D1C8	getOutPan	tentative	returns outPan
+method	func_8003D1D4	getOutPitch	tentative	returns outPitch
+method	func_8003D1E0	getPitch	tentative	returns pitch
+method	func_8003D1EC	setPitch	tentative	stores pitch
+method	func_8003D1F4	getOutVolume	tentative	returns outVolume
+vslot	Unk_80003CE8::vfunc1	start	tentative	Unk_80004090's starts its voice (arg: loop)
+vslot	Unk_80003CE8::vfunc2	stop	tentative	Unk_80004090's stops its voice
+vslot	Unk_80003CE8::vfunc3	isPlaying	tentative	Unk_80004090's asks its voice
+vslot	Unk_80003CE8::vfunc4	getBank	tentative	returns the sound bank (Unk_80004100*)
+vslot	Unk_80003CE8::vfunc5	setPriority	tentative	Unk_80004090's forwards the priority to its voice
+vslot	Unk_80003CE8::vfunc6	update	tentative	mixes the outputs over all active listeners each frame
+tu	src/main/tu_3D640	src/main/sound_source	tentative	holds only Unk_80003CE8
+class	Unk_80003D40	NullSoundVoice	tentative	eight empty virtuals with the slot shape of Unk_800041F0_Base (slot 3 int, slot 8 pointer); never constructed
+tu	src/main/tu_3DE00	src/main/null_sound_voice	tentative	holds only Unk_80003D40
+vslot	Unk_80003D40::vfunc1	start	tentative	slot shape of Unk_800041F0_Base::vfunc1 (empty here)
+vslot	Unk_80003D40::vfunc2	stop	tentative	slot shape of Unk_800041F0_Base::vfunc2 (empty here)
+vslot	Unk_80003D40::vfunc3	isPlaying	tentative	slot shape of Unk_800041F0_Base::vfunc3 (returns 0 here)
+vslot	Unk_80003D40::vfunc4	setVolume	tentative	slot shape of Unk_800041F0_Base::vfunc4 (empty here)
+vslot	Unk_80003D40::vfunc5	setPan	tentative	slot shape of Unk_800041F0_Base::vfunc5 (empty here)
+vslot	Unk_80003D40::vfunc6	setPitch	tentative	slot shape of Unk_800041F0_Base::vfunc6 (empty here)
+vslot	Unk_80003D40::vfunc7	setPriority	tentative	slot shape of Unk_800041F0_Base::vfunc7 (empty here)
+vslot	Unk_80003D40::vfunc8	getBank	tentative	slot shape of Unk_800041F0_Base::vfunc8 (returns NULL here)
+class	Unk_80003E38	MusAudioDriver	tentative	the libmus implementation of the audio driver interface: genmidi banks, MusInitialize, audio thread, music banks, sound banks, listeners
+method	func_8003D778	syncAudioThread	tentative	posts message 0x63 to the audio thread and waits for the next retrace
+func	func_8003D6AC	MusAudioDriver_ThreadMain	tentative	the audio thread's entry (osCreateThread): retrace/pre-NMI/sync messages
+func	func_8003D76C	MusAudioDriver_SetHeapId	tentative	sets the heap id D_80074114 used for the audio heap and banks
+func	func_8003DBD4	MusAudioDriver_Clear	tentative	clears musConfig, heap, banks, lists, paused flag, scheduler
+func	func_8003DCC0	MusAudioDriver_IsPaused	tentative	returns unk70, set by pauseAll (vfunc3), cleared by resumeAll
+func	func_8003DCCC	MusAudioDriver_GetChannelCount	tentative	returns config.channels
+func	func_8003DCD8	MusAudioDriver_SetScheduler	tentative	stores the OSSched for osScAddClient
+data	D_800740D0	gAudioThreadStarted	tentative	set once the audio thread is created and started
+data	D_800740D4	gAudioSyncReplyMsg	tentative	message the audio thread sends on the retrace after a sync request
+data	D_800740F4	gAudioSyncRequestMsg	tentative	OSScMsg of type 0x63 posted by syncAudioThread
+data	D_80074114	gAudioDriverHeapId	tentative	heap id of the audio heap and genmidi banks (MusAudioDriver_SetHeapId)
+data	D_80074120	gMusicBankHeapId	tentative	heap id of music banks' song names (func_8003DE3C sets it)
+data	D_800AE130	gAudioScClient	tentative	OSScClient passed to osScAddClient
+data	D_800AE140	gAudioThreadMQ	tentative	the audio thread's scheduler/sync message queue
+data	D_800AE160	gAudioThreadMsgBuf	tentative	16-entry buffer of gAudioThreadMQ
+data	D_800AE1A0	gAudioSyncMQ	tentative	queue the audio thread answers sync requests on
+data	D_800AE1B8	gAudioSyncMsgBuf	tentative	1-entry buffer of gAudioSyncMQ
+data	D_800AE1C0	gAudioThread	tentative	OSThread of the audio thread (priority 0x3D)
+data	D_800AE370	gAudioThreadStack	tentative	0x400-byte stack of the audio thread
+vslot	Unk_80003BF8::vfunc1	init	tentative	cross: Unk_80003E38's loads genmidi banks and calls MusInitialize(channels)
+vslot	Unk_80003BF8::vfunc2	shutdown	tentative	cross: stops all music, frees lists and banks
+vslot	Unk_80003BF8::vfunc3	pauseAll	tentative	cross: Unk_80003E38's sets paused and pauses every music bank and sound bank
+vslot	Unk_80003BF8::vfunc4	resumeAll	tentative	cross: clears paused and resumes every music bank and sound bank
+vslot	Unk_80003BF8::vfunc5	createMusicBank	tentative	cross: new Unk_80003EC0 pushed on unk68
+vslot	Unk_80003BF8::vfunc6	destroyMusicBank	tentative	cross: unlinks and deletes a music bank
+vslot	Unk_80003BF8::vfunc7	createSoundBank	tentative	cross: new Unk_80004100 pushed on unk6C
+vslot	Unk_80003BF8::vfunc8	destroySoundBank	tentative	cross: unlinks and deletes a sound bank
+vslot	Unk_80003BF8::vfunc9	createListener	tentative	cross: new Unk_8003C700 listener
+vslot	Unk_80003BF8::vfunc10	destroyListener	tentative	cross: deactivates, unlinks and deletes a listener
+vslot	Unk_80003BF8::vfunc13	update	tentative	cross: per frame, each sound bank updates for the active listeners
+class	Unk_80003BF8	AudioDriver	tentative	cross: the audio driver interface MusAudioDriver implements (listeners, music banks, sound banks)
+class	Unk_8003C700	SoundListener	tentative	cross: listener position/velocity/axes used by SoundSource for attenuation and Doppler
+tu	src/main/tu_3DE40	src/main/mus_audio_driver	tentative	holds only Unk_80003E38 and its audio thread
+class	Unk_80003EC0	MusMusicBank	tentative	libmus music bank: <name>.mbk lists 8-character song names, each song a <name>.bin (Unk_80004028)
+method	func_8003DCE0	readSongNames	tentative	reads the count and the 8-character song names from the .mbk stream
+method	func_8003DE48	resumeSongs	tentative	calls every song's vfunc4 (resume); called by the driver's resumeAll
+method	func_8003DE90	pauseSongs	tentative	calls every song's vfunc3 (pause); called by the driver's pauseAll
+func	func_8003DE3C	MusMusicBank_SetHeapId	tentative	sets the heap id D_80074120 (tu_8260)
+tu	src/main/tu_3E8E0	src/main/mus_music_bank	tentative	holds only Unk_80003EC0
+class	Unk_80003BA0	Song	tentative	cross: the song interface Unk_80004028 implements (play, stop, pause, resume, volume, pan, tempo)
+vslot	Unk_80003BA0::vfunc1	play	tentative	cross: Unk_80004028's MusStartSong (arg: loop)
+vslot	Unk_80003BA0::vfunc2	stop	tentative	cross: Unk_80004028's stops the song
+vslot	Unk_80003BA0::vfunc3	pause	tentative	cross: fades out and MusHandlePause
+vslot	Unk_80003BA0::vfunc4	resume	tentative	cross: MusHandleUnPause and restores the volume
+vslot	Unk_80003BA0::vfunc5	isPlaying	tentative	cross: flags & 2
+vslot	Unk_80003BA0::vfunc6	setVolume	tentative	cross: volume 0..1 scaled to 0..0x100
+vslot	Unk_80003BA0::vfunc7	setPan	tentative	cross: pan scaled to 0..0x100
+vslot	Unk_80003BA0::vfunc9	setTempo	tentative	cross: MusHandleSetTempo
+class	Unk_80004028	MusSong	tentative	libmus song: <name>.bin loaded into a buffer and played with MusStartSong
+method	func_8003E250	load	tentative	loads <name>.bin in 0x1000-byte reads
+method	func_8003E830	unload	tentative	stops and frees the song data
+method	func_8003E940	getOwner	tentative	returns owner (the music bank), as Unk_80003EC0::getOwner
+method	func_8003E94C	isLoaded	tentative	flags & 1
+method	func_8003E958	setOwner	tentative	stores owner
+method	func_8003E960	setNext	tentative	stores next
+method	func_8003E968	getNext	tentative	returns next
+func	func_8003E42C	MusSong_SetHeapId	tentative	sets the heap id D_80074130 (tu_8260)
+data	D_80074130	gSongHeapId	tentative	heap id of song data
+tu	src/main/tu_3EE50	src/main/mus_song	tentative	holds only Unk_80004028
+class	Unk_80004090	MusSoundSource	tentative	a SoundSource that drives an embedded libmus voice (Unk_800041F0); the bank pools 48
+method	func_8003EA5C	releaseVoice	tentative	releases the embedded voice
+method	func_8003EA78	init	tentative	resets the source and takes the voice for an effect
+method	func_8003EB78	resume	tentative	resumes the voice
+method	func_8003EB94	pause	tentative	pauses the voice
+method	func_8003EBB0	poll	tentative	polls the voice's libmus handle
+method	func_8003EBE8	isInUse	tentative	voice in-use flag
+method	func_8003EBF4	setBank	tentative	sets the bank, and the voice's
+method	func_8003EC00	setNext	tentative	stores next
+method	func_8003EC08	getNext	tentative	returns next
+tu	src/main/tu_3F580	src/main/mus_sound_source	tentative	holds only Unk_80004090
+class	Unk_80004100_Base	SoundBank	tentative	interface of a sound-effect bank (load, voices, positioned sounds); its slots are rooted here
+class	Unk_80004100	MusSoundBank	tentative	libmus sound-effect bank: <name>.ptr/.bfx/.wbk, 48 pooled voices and 48 pooled sources
+vslot	Unk_80004100_Base::vfunc1	load	tentative	loads <name>.ptr, .bfx, .wbk and initialises them in libmus
+vslot	Unk_80004100_Base::vfunc2	unload	tentative	stops and frees everything
+vslot	Unk_80004100_Base::vfunc3	isLoaded	tentative	returns whether the banks are loaded
+vslot	Unk_80004100_Base::vfunc4	getEffectCount	tentative	returns numEffects (MusFxBankNumberOfEffects)
+vslot	Unk_80004100_Base::vfunc5	playEffect	tentative	plays an effect once on a pooled voice
+vslot	Unk_80004100_Base::vfunc6	createVoice	tentative	new voice for an effect, on the voices list
+vslot	Unk_80004100_Base::vfunc7	destroyVoice	tentative	unlinks and deletes a voice
+vslot	Unk_80004100_Base::vfunc8	playEffectAt	tentative	plays an effect once at a position (pooled source: pos, min/max distance, volume, pitch)
+vslot	Unk_80004100_Base::vfunc9	createSource	tentative	new positioned sound for an effect, on the sources list
+vslot	Unk_80004100_Base::vfunc10	destroySource	tentative	unlinks and deletes a positioned sound
+vslot	Unk_80004100_Base::vfunc11	getDriver	tentative	returns owner (the audio driver)
+method	func_8003F1EC	poll	tentative	polls every voice, releasing finished pooled ones
+method	func_8003F388	update	tentative	per frame: poll, then update the positioned sounds for the listeners
+method	func_8003F4AC	pause	tentative	pauses every voice and source; called by the driver's pauseAll
+method	func_8003F5E0	resume	tentative	resumes every voice and source; called by the driver's resumeAll
+method	func_8003F9A0	clear	tentative	clears the fields (constructor)
+method	func_8003FB2C	getFxBank	tentative	returns fxBank
+method	func_8003FB38	getPtrBank	tentative	returns ptrBank
+method	func_8003FB44	getOwner	tentative	returns owner (the audio driver)
+method	func_8003FB50	setOwner	tentative	stores owner
+method	func_8003FB58	setNext	tentative	stores next
+method	func_8003FB60	getNext	tentative	returns next
+func	func_8003F97C	MusSoundBank_SetHeapId	tentative	sets the heap id D_80074140 (tu_8660)
+data	D_80074140	gSoundBankHeapId	tentative	heap id of sound bank files
+tu	src/main/tu_3F820	src/main/mus_sound_bank	tentative	holds only Unk_80004100
+class	Unk_800041F0_Base	SoundVoice	tentative	interface of one sound-effect voice (start, stop, volume, pan, pitch, priority); its slots are rooted here
+class	Unk_800041F0	MusSoundVoice	tentative	one libmus effect handle of a sound bank (MusStartEffect2, MusHandleAsk)
+vslot	Unk_800041F0_Base::vfunc1	start	tentative	MusStartEffect2 with the bank's banks (arg: loop)
+vslot	Unk_800041F0_Base::vfunc2	stop	tentative	stops the effect
+vslot	Unk_800041F0_Base::vfunc3	isPlaying	tentative	playing flag
+vslot	Unk_800041F0_Base::vfunc4	setVolume	tentative	volume 0..0x100 times the driver's sfx volume
+vslot	Unk_800041F0_Base::vfunc5	setPan	tentative	pan 0..0x100, centred when the driver is mono
+vslot	Unk_800041F0_Base::vfunc6	setPitch	tentative	pitch ratio through the semitone table
+vslot	Unk_800041F0_Base::vfunc7	setPriority	tentative	stores priority
+vslot	Unk_800041F0_Base::vfunc8	getBank	tentative	returns the bank
+method	func_8003FB9C	resume	tentative	restarts a paused looping sound
+method	func_8003FBD8	pause	tentative	pauses the effect
+method	func_8003FC3C	poll	tentative	clears the playing flags once MusHandleAsk reports it done
+method	func_8003FF80	release	tentative	stops and frees the voice back to the pool
+method	func_8003FFC8	init	tentative	init for an effect number
+method	func_80040080	getOwner	tentative	returns bank (non-virtual twin of getBank)
+method	func_8004008C	isInUse	tentative	flags & 1
+method	func_80040098	setOwner	tentative	stores bank
+method	func_800400A0	setNext	tentative	stores next
+method	func_800400A8	getNext	tentative	returns next
+data	D_80074150	gSemitoneTable	tentative	2048 floats 12*log2(i/1024): pitch ratio to semitone offset (setPitch)
+tu	src/main/tu_40790	src/main/mus_sound_voice	tentative	holds only Unk_800041F0
+class	Unk_800400C0	GolTextParser	tentative	the GolFileParser with default ".txt" extension and no-op virtuals; base of the text-file parsers (local vtable copies)
+vslot	GolFileParser::vfunc21	lookupKeyword	tentative	Unk_800052E0's finds (name, len) in its keyword table (strnicmp) and returns its value; parseError(0xD) if missing
+data	D_80076150	gTextParserErrorFormat	tentative	pointer to "file %s\non line %d\n"
+tu	src/main/tu_40CC0	src/main/gol_text_parser	tentative	holds only Unk_800400C0
+data	D_80076160	gBinParserErrorFormat	tentative	pointer to "file %s\n", GolBinParser::parseError's message prefix
+tu	src/main/tu_40D10	src/main/gol_bin_parser	tentative	holds only GolBinParser
+method	func_8004698C	getString	tentative	returns stringValue (as getInt/getFloat)
+method	func_800469DC	readString	tentative	nextToken, then returns stringValue
+method	func_80046A14	readName	tentative	byte-identical twin of func_800469DC (nextToken, returns stringValue)
+data	D_80076640	gIoErrorFormat	tentative	pointer to "I/O error occurred\nfile %s\n" (ioError)
+data	D_80076644	gParseErrorMessages	tentative	table of parser error strings ("Syntax error", "Expected left curly", ...), errorMessage(code)
+data	D_80004D50	sArrayTokenSequence	tentative	static const token sequence of an array header (bracket, int, bracket, bracket) for nextRepeatedToken
+class	ParrotDriver	GolStreamBufferView	tentative	partial view of GolStream: 0x18 bufferStart, 0x1C bufferEnd, 0x20 buffer (readFloat/readInt decode the stream's buffer directly); better replaced by GolStream*
+tu	src/main/tu_46B40	src/main/gol_file_parser	tentative	holds only GolFileParser
+class	Unk_800052E0	GolKeywordParser	tentative	text parser with a keyword table sorted and indexed by first letter (qsort, strnicmp)
+func	func_8004A00C	GolKeywordParser_CompareEntries	tentative	static qsort comparator: upper-cased first letters of two keyword entries
+tu	src/main/tu_4A9C0	src/main/gol_keyword_parser	tentative	holds only Unk_800052E0
+class	Unk_80004458	InputEventQueue	tentative	ring buffer of input events; as an InputDevice::Callback it queues every press/release/repeat it receives
+class	Unk_80004458_Entry	InputEvent	tentative	one queued event: device, code, time, pressed and repeat flags (the Callback's arguments)
+method	func_80040B70	clear	tentative	resets head, tail and count
+method	func_80040D4C	push	tentative	appends an event with no flags set
+method	func_80040DDC	popNewest	tentative	takes back the most recent event
+method	func_80040E20	pop	tentative	removes and returns the oldest event
+vslot	Unk_80004458::vfunc5	allocate	tentative	allocates capacity entries from heap D_80076170
+vslot	Unk_80004458::vfunc6	release	tentative	frees the buffer (also the destructor's)
+method	func_80040F9C	init	tentative	the constructor's body: clears the fields
+method	func_80041050	prevIndex	tentative	index before i, wrapping
+method	func_80041068	setHeapId	tentative	static: sets D_80076170
+method	func_80041074	isFull	tentative	count == capacity
+method	func_80041088	isEmpty	tentative	count == 0
+method	func_80041094	isAllocated	tentative	returns allocated
+method	func_800410A0	nextIndex	tentative	index after i, wrapping
+data	D_80076170	gInputEventQueueHeapId	tentative	heap id of InputEventQueue buffers
+tu	src/main/tu_41770	src/main/input_event_queue	tentative	holds only Unk_80004458
+method	func_800410E0	sendAxisChange	tentative	turns an axis value change into press/release of its +/- codes (0x40000000)
+method	func_80041270	updateRepeat	tentative	key repeat: re-sends held buttons/axes to the handler's onRepeat
+method	func_800414E4	removeListener	tentative	removes a listener from listeners[]
+method	func_80041564	addListener	tentative	appends a listener to listeners[]
+method	func_80041580	getDirection	tentative	one of eight directions (0 none) of two axes, with atanf
+method	func_800416F8	resetRepeatAxes	tentative	calls onRepeat(mask, 0) for every bit of repeatMask
+method	func_80041814	getAnalogMap	tentative	returns analogMap
+method	func_80041834	getButtonMap	tentative	returns buttonMap
+method	func_80041854	setCodeMaps	tentative	sets buttonMap and analogMap (identity map D_80076180 for NULL)
+method	func_80041884	setName	tentative	copies the device name (0x1F characters)
+method	func_800418B4	setRepeat	tentative	sets repeat rate and delay and enables repeat, or disables it
+method	func_800418DC	enableRepeat	tentative	sets repeat rate and delay and enables repeat
+method	func_80041988	releaseAllButtons	tentative	sends a release (onInput value 0) for every held button
+method	func_80041C00	isDirty	tentative	returns dirty
+method	func_80041C0C	setDirty	tentative	sets dirty
+method	func_80041C18	setRepeatInterval	tentative	enableRepeat(n, n)
+method	func_80041C34	disableRepeat	tentative	clears repeatEnabled
+method	func_80041C3C	enableAnalogHooks	tentative	sets hasAnalogHooks
+method	func_80041C48	disableAnalogHooks	tentative	clears hasAnalogHooks
+method	func_80041C50	setAnalogNames	tentative	sets the GolStringTable of analog code names
+method	func_80041C58	setButtonNames	tentative	sets the GolStringTable of button code names
+method	func_80041C60	setRepeatRate	tentative	setRepeat(rate, current delay)
+method	func_80041C88	setDeviceType	tentative	stores deviceType
+method	func_80041C90	setHandler	tentative	stores the InputDevice::Callback
+method	func_80041CA4	getPort	tentative	returns port
+method	func_80041CBC	getDeviceType	tentative	returns deviceType
+method	func_80041CC8	getRepeatMask	tentative	returns repeatMask
+method	func_80041CD4	getName	tentative	returns name
+method	func_80041CF4	getRepeatRate	tentative	returns repeatRate
+method	func_80041D00	getHandler	tentative	returns the InputDevice::Callback
+method	func_80041D28	getAnalogHooks	tentative	returns hasAnalogHooks (a method cannot share the field's name)
+method	func_80041D34	isEnabled	tentative	returns enabled
+func	func_80041D1C	Input_GetCodeType	tentative	code & 0xF0000000: the device-type nibble of an input code
+vslot	InputDevice::vfunc6	update	tentative	per tick: advances the timestamp, ticks the listeners, runs key repeat (ControllerDevice's reads its pad first)
+vslot	InputDevice::vfunc10	getCodeName	tentative	entry of the button/analog GolStringTable for a code (empty entry for unknown types)
+vslot	InputDevice::vfunc36	motorStart	tentative	ControllerDevice's posts osMotorStart through the controller system
+vslot	InputDevice::vfunc37	motorStop	tentative	ControllerDevice's posts osMotorStop through the controller system
+data	D_80076180	gIdentityCodeMap	tentative	u16[256] identity map the constructor fills; default buttonMap/analogMap
+tu	src/main/tu_41CE0	src/main/input_device	tentative	holds only InputDevice (paperboy-n64 input_device.cpp)
+method	func_80041D40	resumeDevices	tentative	re-enables the devices suspendDevices disabled
+method	func_80041E1C	suspendDevices	tentative	disables every active device, remembering which
+method	func_80041FD4	disableAllAnalogHooks	tentative	clears hasAnalogHooks on every entry
+method	func_80042004	enableAllAnalogHooks	tentative	sets hasAnalogHooks on every entry
+method	func_8004211C	getEntry	tentative	returns entries[i]
+method	func_80042130	getExtraDeviceB	tentative	returns unk3C, the second device findOrDefault checks before the entries
+method	func_8004213C	getExtraDeviceA	tentative	returns unk38, the first device findOrDefault checks before the entries
+method	func_8004215C	getCount	tentative	returns count
+method	func_80042180	isStarted	tentative	returns unk28, set by N64ControllerSystem::start and tested by its thread and shutdown
+tu	src/main/tu_42940	src/main/input_manager	tentative	holds only InputManager (paperboy-n64 input_manager.cpp)
+class	Unk_80004630	DirectionPad	tentative	InputDevice listener turning four direction buttons into eight directions (codes 0x5<id><dir>)
+vslot	Unk_80004630_Base::vfunc1	onPressed	tentative	a button press (same order as InputDevice::Callback)
+vslot	Unk_80004630_Base::vfunc2	onReleased	tentative	a button release
+vslot	Unk_80004630_Base::vfunc3	onRepeat	tentative	a button repeat
+method	func_80042190	getHeldDirection	tentative	direction of the held buttons
+method	func_8004267C	getCodeDirection	tentative	direction a code makes with the held neighbours
+method	func_800427E4	wrapIndex	tentative	index mod 4
+method	func_80042910	shutdown	tentative	the destructor's body
+method	func_8004295C	bind	tentative	sets id and the four codes, activates
+method	func_80042984	init	tentative	the constructor's body
+method	func_80042A38	getDirection	tentative	returns direction
+method	func_80042A44	isActive	tentative	returns active
+func	func_8004278C	DirectionPad_OnKeyRepeat	tentative	InputDevice's key repeat: resends the current direction
+func	func_80042804	DirectionPad_Tick	tentative	InputDevice::update's per-tick call: settles a change after 50 time units and reports it
+tu	src/main/tu_42D90	src/main/direction_pad	tentative	holds only Unk_80004630
+method	func_80046BC0	start	tentative	starts the thread, queries the controllers, binds a device per connected port
+method	func_800474F8	motorForceStop	tentative	posts request 0x17: osMotorStop three times
+func	func_80046E40	ControllerSystem_ThreadMain	tentative	the controller thread: reads pads on retrace, serves Pak/Rumble requests
+func	func_800473B8	ControllerSystem_SetReadCallback	tentative	sets D_800768A4, called after each pad read (paperboy-n64 setEventCallback)
+data	D_800766A0	gContQueryMsg	tentative	request 7: query the controllers
+data	D_800766C0	gContReplyMsg	tentative	the thread's reply to every request
+data	D_800766E0	gPfsIsPlugMsg	tentative	request 10: osPfsIsPlug
+data	D_80076700	gPfsInitPakMsg	tentative	request 11: osPfsInitPak
+data	D_80076720	gPfsAllocateFileMsg	tentative	request 12: osPfsAllocateFile
+data	D_80076740	gPfsFindFileMsg	tentative	request 13: osPfsFindFile
+data	D_80076760	gPfsDeleteFileMsg	tentative	request 14: osPfsDeleteFile
+data	D_80076780	gPfsReadWriteFileMsg	tentative	request 15: osPfsReadWriteFile
+data	D_800767A0	gPfsRepairIdMsg	tentative	request 16: osPfsRepairId
+data	D_800767C0	gMotorInitMsg	tentative	request 17: osMotorInit
+data	D_800767E0	gMotorStartMsg	tentative	request 18: osMotorStart
+data	D_80076800	gMotorStopMsg	tentative	request 19: osMotorStop
+data	D_80076820	gMotorForceStopMsg	tentative	request 23: osMotorStop three times
+data	D_80076840	gPfsNumFilesMsg	tentative	request 20: osPfsNumFiles
+data	D_80076860	gPfsFileStateMsg	tentative	request 21: osPfsFileState
+data	D_80076880	gPfsFreeBlocksMsg	tentative	request 22: osPfsFreeBlocks
+data	D_800768A0	gContThreadStarted	tentative	set once start has created the thread
+data	D_800768A4	gContReadCallback	tentative	function called after each pad read
+data	D_800AE7C0	gContRequestMQ	tentative	the thread's request/scheduler queue
+data	D_800AE7E0	gContRequestMsgBuf	tentative	16-entry buffer of gContRequestMQ
+data	D_800AE820	gContReplyMQ	tentative	queue the thread answers requests on
+data	D_800AE838	gContReplyMsgBuf	tentative	1-entry buffer of gContReplyMQ
+data	D_800AE840	gContSiMQ	tentative	SI event queue (osSetEventMesg 5) of osCont*/osPfs*/osMotor*
+data	D_800AE858	gContSiMsgBuf	tentative	1-entry buffer of gContSiMQ
+data	D_800AE860	gContSpareMQ	tentative	queue the thread creates and never uses
+data	D_800AE878	gContSpareMsgBuf	tentative	1-entry buffer of gContSpareMQ
+data	D_800AE880	gContScClient	tentative	OSScClient of the controller thread
+tu	src/main/tu_477C0	src/main/n64_controller_system	tentative	holds only N64ControllerSystem (paperboy-n64 n64_controller_system.cpp)
+method	func_80047ED0	sendStickChanges	tentative	sends stick movement as axis press/release codes
+method	func_8004836C	mapPakResult	tentative	libultra Pak result to 0 ok / 1 none / 2 / 3
+method	func_8004869C	sendButtonChanges	tentative	calls onInput for every button bit that changed since prev
+method	func_80048758	scaleStick	tentative	raw stick value to [-1, 1] over 75 units with the dead zone
+method	func_8004880C	bind	tentative	disconnects, then binds to a controller system and port and enables
+method	func_800489A8	isPakPresent	tentative	returns pakPresent
+method	func_800489B4	getPfs	tentative	returns &pfs
+method	func_800489BC	setPad	tentative	sets the OSContPad the device reads
+tu	src/main/tu_48AD0	src/main/controller_device	tentative	holds only ControllerDevice (paperboy-n64 48AD0.cpp)
+class	Unk_80004668	StringHashTable	tentative	ELF-hash table of strings copied into one pool (path names, "\\" for none); unreferenced in the ROM
+method	func_80042A50	intern	tentative	finds a string or adds it
+method	func_80042BB8	getStats	tentative	fills Unk_80004668_Stats (used buckets, longest chain, average, pool used)
+method	func_80042C90	getEntryString	tentative	an entry's string, "\\" for NULL
+vslot	Unk_80004668::vfunc2	addToBucket	tentative	adds a string at a bucket's head, copying it into the pool
+method	func_80042D68	find	tentative	looks a string up
+method	func_80042E3C	hash	tentative	bucket index of a string (ELF hash)
+vslot	Unk_80004668::vfunc1	clear	tentative	frees the entries
+vslot	Unk_80004668::vfunc4	release	tentative	frees buckets and pool, resets the heap id (destructor's)
+vslot	Unk_80004668::vfunc3	allocate	tentative	allocates bucketCount buckets and a poolSize pool
+method	func_800430C8	init	tentative	the constructor's body
+method	func_80043174	setHeapId	tentative	static: sets D_80076380
+method	func_80043180	setCurrent	tentative	stores unk14
+method	func_80043188	internCurrent	tentative	interns a string into unk14
+method	func_800431B0	getCurrent	tentative	returns unk14
+method	func_800431BC	isAllocated	tentative	returns allocated
+data	D_80076380	gStringHashTableHeapId	tentative	heap id of Unk_80004668's buffers
+tu	src/main/tu_43650	src/main/string_hash_table	tentative	holds only Unk_80004668
+data	D_80076390	gGolStreamErrorMessages	tentative	the 18 I/O error strings ("Not a error", "File not found", ...), GolStream::errorMessage
+data	D_800763F8	gGolStreamArchives	tentative	archive array (GolStream::setArchives)
+data	D_800763FC	gGolStreamArchiveCount	tentative	archive count (GolStream::getArchiveCount)
+data	D_80076400	gGolStreamSearchPathCount	tentative	search path count (GolStream::getSearchPathCount)
+data	D_80076404	gGolStreamCurrentDir	tentative	current directory, 0x100 (GolStream::setCurrentDir)
+data	D_80076504	gGolStreamHeapId	tentative	heap id of stream buffers (GolStream::setSectorSize)
+data	D_80076508	gGolStreamPath	tentative	path buffer GolStream::buildPath fills
+data	D_80076608	gGolStreamSearchPaths	tentative	search paths (GolStream::addSearchPath)
+tu	src/main/tu_43DD0	src/main/gol_stream	tentative	holds only GolStream
+method	func_80045288	resetRoot	tentative	resets the root directory node (GolApp)
+func	func_8004527C	GolDirEntry_SetHeapId	tentative	sets D_80076624, the heap id of directory nodes
+data	D_80076620	gJamReadErrorMessage	tentative	pointer to "Error reading JAM file."
+data	D_80076624	gGolDirEntryHeapId	tentative	heap id of loaded directory nodes
+data	D_800AE770	gJamNameBuffer	tentative	name buffer findFile/locate walk a path with
+data	D_800AE780	gJamLineBuffer	tentative	0x40-byte chunk buffer of readLine
+tu	src/main/tu_455F0	src/main/gol_file_source	tentative	holds GolFileSource and GolDirEntry, the "LJAM" archive reader
+class	Unk_800048D0	SaveFileSystem	tentative	abstract save file system: state codes, unsupported (6) defaults; Unk_800051A0 implements it on a Controller Pak
+vslot	Unk_800048D0::vfunc2	mount	tentative	Unk_800051A0's inits the pak if present
+vslot	Unk_800048D0::vfunc3	repair	tentative	Unk_800051A0's osPfsRepairId, then re-init
+vslot	Unk_800048D0::vfunc4	findFile	tentative	Unk_800051A0's osPfsFindFile of a "NAME.EXT" path
+vslot	Unk_800048D0::vfunc5	deleteFile	tentative	osPfsDeleteFile by name
+vslot	Unk_800048D0::vfunc6	deleteFileInfo	tentative	osPfsDeleteFile by FileInfo
+vslot	Unk_800048D0::vfunc7	getFileCounts	tentative	osPfsNumFiles (max files, files used)
+vslot	Unk_800048D0::vfunc8	getFreeBlocks	tentative	osPfsFreeBlocks
+vslot	Unk_800048D0::vfunc9	getFileInfo	tentative	file i's FileInfo from osPfsFileState
+tu	src/main/tu_462D0	src/main/save_file_system	tentative	holds only Unk_800048D0
+vslot	SaveGameFile::vfunc17	openPakFile	tentative	Unk_80005020's allocates (write) or finds (read) the pak file of a path
+vslot	SaveGameFile::vfunc18	openOnPak	tentative	resets the stream, openPakFile, then (re)allocates the stream buffer
+tu	src/main/tu_463C0	src/main/save_game_file	tentative	holds only SaveGameFile
+data	D_80076630	gGolStringTableHeapId	tentative	heap id of string table buffers (GolStringTable::setHeapId)
+tu	src/main/tu_465A0	src/main/gol_string_table	tentative	holds only GolStringTable
+tu	src/main/tu_476E0	src/main/lzss	tentative	holds only lzss_decompress (paperboy-n64 lzss.c)
+method	func_80048A30	haltReads	tentative	static: sets D_800768B0, after which every rawRead spins forever (called by tu_318E0)
+method	func_80048A40	openRom	tentative	opens a ROM range (offset, size) with flags and a buffer (jam_ROM_START in tu_D730)
+method	func_80048D58	rawFindFile	tentative	static: returns 8, file lookup unsupported (GolStream::findFile's fallback)
+func	func_80048D60	RomFile_GetRomAddress	tentative	ROM address of a stream, through archive streams (wave banks are left in ROM)
+func	func_80048DD4	RomFile_InitDma	tentative	creates the PI DMA message queue D_800768D0
+data	D_800768B0	gRomFileHalted	tentative	set by haltReads: rawRead loops forever
+data	D_800768B4	gRomFileIoMesg	tentative	OSIoMesg of osPiStartDma
+data	D_800768CC	gRomFileDmaMsgBuf	tentative	message buffer of D_800768D0
+data	D_800768D0	gRomFileDmaMQ	tentative	PI DMA completion queue
+tu	src/main/tu_49630	src/main/rom_file	tentative	holds only RomFile
+class	Unk_80005020	PakSaveFile	tentative	SaveGameFile whose raw I/O is osPfsReadWriteFile on a Controller Pak file
+tu	src/main/tu_49A80	src/main/pak_save_file	tentative	holds only Unk_80005020
+class	Unk_800050C0	PakManager	tentative	the Controller Pak manager: one file system per port, plugged bitmask, company and game codes
+class	Unk_800050E8	PakSlot	tentative	an Unk_800051A0 adding nothing, one per port in the manager (vtable a local copy; may be Unk_800051A0 itself)
+vslot	Unk_800050C0_Base::func_80049150	getPak	tentative	port i's file system
+vslot	Unk_800050C0_Base::func_80049168	getPortCount	tentative	returns 4
+vslot	Unk_800050C0_Base::func_80049170	detachAll	tentative	detaches every pak
+method	func_800491D0	isPlugged	tentative	plugged bit of a port
+method	func_800491E4	refreshPlugged	tentative	refreshes the plugged bitmask (pfsIsPlug)
+method	func_80049208	attach	tentative	attaches to a controller system with the company and game codes, each pak with its port
+method	func_800493B0	getGameCode	tentative	returns gameCode
+method	func_800493BC	getCompanyCode	tentative	returns companyCode
+method	func_800493C8	getSystem	tentative	returns the N64ControllerSystem
+method	func_800493D4	hasSystem	tentative	system != NULL
+tu	src/main/tu_49D50	src/main/pak_manager	tentative	holds only Unk_800050C0
+class	Unk_800051A0	PakFileSystem	tentative	one controller port's OSPfs through N64ControllerSystem: init, repair, find, delete, list
+method	func_80049980	splitPath	tentative	static: "NAME.EXT" to the pak's 16-byte name and 4-byte extension
+method	func_80049B50	detach	tentative	forgets the manager (destructor)
+method	func_80049B58	setStateFromPfsError	tentative	maps PFS_ERR_* to the state code
+method	func_80049CC4	attach	tentative	attaches to the manager and a port, inits if present
+method	func_80049DA0	getManager	tentative	returns unkC (the Unk_800050C0); in-class inline body
+method	func_80049DAC	getPfs	tentative	returns &pfs; in-class inline body
+method	func_80049DB4	hasManager	tentative	unkC != NULL; in-class inline body
+tu	src/main/tu_4A000	src/main/pak_file_system	tentative	holds only Unk_800051A0
+func	func_8004A0E0	Headline_LoadLists	tentative	parses UI\headline.hdb (func_800DA720) into D_80127950's named headline lists
+tu	src/main/tu_4ACE0	src/main/headline_lists	tentative	holds only the headline.hdb list loader
+func	func_8004A490	Headline_LoadPage	tentative	parses a .HLB page file (func_800DA210: GENERAL.HLB/HEADLINE.HLB), keeps the two strings of the current id
+tu	src/main/tu_4B090	src/main/headline_page	tentative	holds only the .HLB page reader
+class	Unk_8004A6AC	LevelSlotFlags	tentative	32 two-flag slots per level record (Unk_800CAFA0, 0x1C levels); flag 30 counted as "got" on the level-complete sign
+method	func_8004A620	countFlag30	tentative	counts slots with the bit-30 flag (the "got" count of func_80137DD4)
+method	func_8004A650	countFlag31	tentative	counts slots with the bit-31 flag
+method	func_8004A67C	countFlag30Copy	tentative	identical twin of func_8004A620 (tu_8EB0's totals)
+tu	src/main/tu_4B220	src/main/level_slot_flags	tentative	holds only Unk_8004A6AC
+tu	src/main/tu_4B2F0	src/main/heap	tentative	holds only Heap (paperboy-n64 heap.cpp)
+tu	src/main/tu_4B7D0	src/main/heap_pool	tentative	holds only HeapPool (paperboy-n64 heap_pool.cpp)
+data	D_800768F0	gHeapPool	tentative	the game's one HeapPool, used by __builtin_new/__builtin_delete
+tu	src/main/tu_4BF70	src/main/heap_pool_global	tentative	defines only the global HeapPool and its static constructor
+func	func_8004B390	Heap_PopId	tentative	pops the heap-id stack (worker proposal in main_tu_4BF90.md)
+func	func_8004B3BC	Heap_PushId	tentative	pushes a heap id for the next operator new (worker proposal)
+data	D_80076B00	gHeapIdStack	tentative	s32[16] heap-id stack of operator new
+data	D_80076B40	gHeapIdStackTop	tentative	top index of gHeapIdStack
+tu	src/main/tu_4BF90	src/main/operator_new	tentative	__builtin_new/__builtin_delete over the global HeapPool, and the heap-id stack
+class	Unk_8004B74C	SoundFrontEnd	tentative	singleton that starts the sfx player (sound sets "General" + the level's two, or "ui") and the music player, pauses, updates and tears them down
+method	func_8004B460	start	tentative	new sfx player, loads the sound sets and the "game" sounds, new music player
+method	func_8004B594	stopAllSounds	tentative	sfx player's stopAll
+method	func_8004B5B4	isPaused	tentative	returns unk4
+method	func_8004B5C0	resume	tentative	resumes the sound effects
+method	func_8004B5FC	pause	tentative	pauses the sound effects
+method	func_8004B63C	update	tentative	per frame: audio driver update (vfunc13), sfx player, music tempo
+method	func_8004B69C	shutdown	tentative	deletes the music player and the sfx player
+method	func_8004B700	attachListener	tentative	sfx player's attachListener (frees set names, takes the driver's listener)
+data	D_80076B50	gSoundFrontEnd	tentative	the singleton (constructor sets, destructor clears)
+data	D_80076B54	gLevelSoundSetsA	tentative	char[28][8] first sound set per level ("Const", "Trailer", ...)
+data	D_80076C34	gLevelSoundSetsB	tentative	char[28][8] second sound set per level ("Docks", ...)
+tu	src/main/tu_4C060	src/main/sound_front_end	tentative	holds only Unk_8004B74C
+class	Unk_8004BA10	MusicPlayer	tentative	singleton music player: plays a track of the audio driver, volume from the settings, tempo flags
+method	func_8004B770	applyTempo	tentative	applies a pending tempo change: (10 + 2n)% faster for n flags set
+method	func_8004B898	setVolume	tentative	song vfunc6(volume / 150)
+method	func_8004B8E4	stop	tentative	stops the music
+method	func_8004B928	play	tentative	starts a track (loop), sets its volume, back to GAMEDATA
+method	func_8004B9CC	reset	tentative	clears active and the track
+method	func_8004B9D8	activate	tentative	sets active
+func	func_8004B848	MusicPlayer_ClearTempoFlag	tentative	clears a speed-up flag (0x01..0x08) and marks the tempo dirty (tu_8EB0)
+func	func_8004B878	MusicPlayer_SetTempoFlag	tentative	sets a speed-up flag and marks the tempo dirty (tu_8EB0)
+data	D_80076D20	gMusicPlayer	tentative	the singleton (constructor sets, destructor clears)
+tu	src/main/tu_4C370	src/main/music_player	tentative	holds only Unk_8004BA10
+class	Unk_8004C158	SfxVoice	tentative	one of the sfx player's eight voices: a pooled positioned source that follows a position, loops and fades
+method	func_8004BA30	update	tentative	per frame: restart delay, loop restart, follows its position (or the listener's)
+method	func_8004BBE4	fadeOut	tentative	fades out x0.9 per frame while the owner allows
+method	func_8004BCE0	resume	tentative	resumes the source
+method	func_8004BD90	pause	tentative	pauses the source
+method	func_8004BDEC	isLooping	tentative	returns loop
+method	func_8004BDF8	release	tentative	frees the voice, its source back to the bank
+method	func_8004BE54	assign	tentative	takes a source from the effect's set's bank for (owner, pos, effect, sound)
+method	func_8004BF3C	setPitch	tentative	sets the source's pitch
+method	func_8004BF5C	setSourceVolume	tentative	sets the source's volume
+method	func_8004BF88	setVolume	tentative	sound volume x fade x player volume / 150, clamped
+method	func_8004C00C	isPlaying	tentative	whether the voice is playing
+method	func_8004C050	stop	tentative	stops the source
+method	func_8004C09C	play	tentative	starts the source
+data	D_80076D30	gSfxVoiceSerial	tentative	start counter giving each voice its serial (the oldest is replaced first)
+tu	src/main/tu_4C630	src/main/sfx_voice	tentative	holds only Unk_8004C158
+class	Unk_8004C4B0	SfxSet	tentative	a named sound-effect set: a sound bank and per effect an 8-character name and a flag (.SMB)
+method	func_8004C190	findEffect	tentative	index of a named effect, or -1
+method	func_8004C20C	freeNames	tentative	frees the effect names
+method	func_8004C244	setEffectName	tentative	sets effect i's name and flag
+method	func_8004C2A0	allocateNames	tentative	allocates names and flags for count effects
+method	func_8004C2E0	unload	tentative	frees flags, deletes the bank
+method	func_8004C360	load	tentative	loads bank <name> from GAMEDATA\AUDIO\AUDION64 and its names (.SMB)
+tu	src/main/tu_4CD90	src/main/sfx_set	tentative	holds only Unk_8004C4B0
+class	Unk_8004C74C	SfxSetTable	tentative	singleton of up to three loaded sound sets; effect ids are set << 16 | index
+method	func_8004C4D0	allocateNames	tentative	sizes set slot for count effects (.SMB reader)
+method	func_8004C4FC	setEffectName	tentative	names effect i of set slot, with its flag
+method	func_8004C530	freeAllNames	tentative	frees every set's names
+method	func_8004C590	findEffect	tentative	set << 16 | index of a named effect, or -1 (.SPB reader)
+method	func_8004C618	loadSet	tentative	new Unk_8004C4B0 loaded into the next slot
+method	func_8004C67C	unloadAll	tentative	unloads and deletes every set, last first
+method	func_8004C714	activate	tentative	sets active
+data	D_80076D40	gSfxSetTable	tentative	the singleton (set by its constructor)
+tu	src/main/tu_4D0D0	src/main/sfx_set_table	tentative	holds only Unk_8004C74C
+class	Unk_8004D350	SfxPlayer	tentative	singleton sound-effect player: eight voices, the sets, registry and bank list, the driver's listener
+method	func_8004C770	shutdown	tentative	stops every voice, frees voices, banks, registry, sets
+method	func_8004C8B8	play	tentative	starts a sound on a free, finished or oldest voice unless already playing
+method	func_8004CAA4	updateListener	tentative	moves the listener to the object at D_80128FD8 (position and orientation)
+method	func_8004CC2C	resumeAll	tentative	resumes every voice
+method	func_8004CC90	pauseAll	tentative	pauses every voice
+method	func_8004CCF4	setSoundVolume	tentative	volume of the voices playing (pos, effect)
+method	func_8004CDC0	isSoundPlaying	tentative	whether a voice plays (pos, effect)
+method	func_8004CE60	stopAll	tentative	stops and releases every playing voice
+method	func_8004CED4	loadSounds	tentative	registry loadTable(name): reads <name>.SPB
+method	func_8004CEF4	setVolume	tentative	master volume, applied to playing voices
+method	func_8004CF78	update	tentative	per frame: listener, then every voice (fade while unk4)
+method	func_8004CFE8	updateVoices	tentative	every voice's update (fade while unk4), without the listener
+method	func_8004D054	stopLoopingAt	tentative	stops the first looping voice at pos
+method	func_8004D0B8	stopAt	tentative	stops the first voice at pos
+method	func_8004D11C	stopSound	tentative	stops the voices playing (pos, effect)
+method	func_8004D1C0	attachListener	tentative	frees the set names, takes the driver's listener (vfunc9/vfunc11)
+method	func_8004D22C	loadSet	tentative	loads a sound set by name
+method	func_8004D24C	startup	tentative	creates the set table, registry, bank list and eight voices
+data	D_80076D50	gSfxPlayer	tentative	the singleton (set by its constructor)
+data	D_800054D0	sDefaultListenerForward	tentative	static const Vec3f {0,0,1} of updateListener
+data	D_800054DC	sDefaultListenerUp	tentative	static const Vec3f {0,1,0} of updateListener
+tu	src/main/tu_4D370	src/main/sfx_player	tentative	holds only Unk_8004D350
+class	Unk_8004D5DC	SfxHandle	tentative	an object's handle on a sound bank: plays its sounds at the object's position through the player
+method	func_8004D380	setVolume	tentative	volume of sound id for the owner
+method	func_8004D3EC	isPlaying	tentative	whether sound id plays for the owner
+method	func_8004D44C	stopLooping	tentative	stops the looping voice at pos
+method	func_8004D478	stop	tentative	stops the voice at pos
+method	func_8004D4A4	hasSound	tentative	whether the bank has sound id
+method	func_8004D4C8	play	tentative	plays sound id at pos
+method	func_8004D524	close	tentative	stops and forgets bank and pos
+method	func_8004D560	open	tentative	opens bank <name> (loading it if needed) at pos
+class	Unk_8004D7A0	SfxBank	tentative	sound ids to named sounds, loaded from GAMEDATA\AUDIO\<name>.SRB
+method	func_8004D5F0	setEntry	tentative	sets entry i (id, sound)
+method	func_8004D614	find	tentative	the sound for an id, cycling its variants
+method	func_8004D6B8	allocate	tentative	allocates count entries
+method	func_8004D704	release	tentative	frees the entries
+method	func_8004D758	setName	tentative	marks loaded, copies the 8-character name
+data	D_80076D60	gSfxVariantCounter	tentative	counter picking sound variants in turn
+tu	src/main/tu_4DF80	src/main/sfx_handle	tentative	holds Unk_8004D5DC (handle) and Unk_8004D7A0 (bank)
+class	Unk_8004DB44	SfxBankList	tentative	singleton list of loaded SfxBanks, grown 20 at a time
+method	func_8004D7C0	get	tentative	bank by name, loading <name>.SRB when missing
+method	func_8004D908	load	tentative	loads a bank
+method	func_8004D9EC	grow	tentative	grows the array by 20
+method	func_8004DA68	releaseAll	tentative	frees all banks
+method	func_8004DB0C	activate	tentative	sets active
+data	D_80076D70	gSfxBankList	tentative	the singleton (set by its constructor)
+tu	src/main/tu_4E3C0	src/main/sfx_bank_list	tentative	holds only Unk_8004DB44
+class	Unk_8004DB70	SfxSound	tentative	a named sound of the .SPB table: effect id, volume, flag, variant chain
+tu	src/main/tu_4E770	src/main/sfx_sound	tentative	holds only Unk_8004DB70's constructor
+class	Unk_8004DDA0	SfxRegistry	tentative	singleton registry of named sounds (second sound of a name becomes a variant)
+method	func_8004DB90	loadTable	tentative	reads <name>.SPB (func_8004DDC0)
+method	func_8004DBAC	findInSet	tentative	find by name; the first argument is unused
+method	func_8004DC00	find	tentative	find by name
+method	func_8004DC54	add	tentative	adds a sound (a repeated name chains as a variant)
+method	func_8004DCF4	releaseAll	tentative	frees every sound
+method	func_8004DD68	activate	tentative	sets active
+data	D_80076D80	gSfxRegistry	tentative	the singleton (set by its constructor)
+tu	src/main/tu_4E790	src/main/sfx_registry	tentative	holds only Unk_8004DDA0
+func	func_8004DDC0	SfxRegistry_ReadSpb	tentative	parses GAMEDATA\AUDIO\<name>.SPB into the registry
+tu	src/main/tu_4E9C0	src/main/spb_reader	tentative	holds only the .SPB reader
+func	func_8004E0E0	SfxSet_ReadSmb	tentative	parses <name>.SMB (effect names and flags) into a set slot
+tu	src/main/tu_4ECE0	src/main/smb_reader	tentative	holds only the .SMB reader
+func	func_8004E250	SfxBank_ReadSrb	tentative	reads GAMEDATA\AUDIO\<name>.SRB (kind, sound name) into a bank; SCREAM/METALBIG substitutes
+tu	src/main/tu_4EE50	src/main/srb_reader	tentative	holds only the .SRB reader
+class	Unk_800B1938	GameSession	tentative	the game session (paperboy-n64 GameData): creates ~25 game subsystems, pause handling, the per-frame UI command switch
+method	func_800BE768	startLevel	tentative	starts the current level: state 6 cinema for a kind-7 level, else state 5 with a random music track
+method	func_800BE91C	getPauseMenuState	tentative	returns unk90, the pause menu state
+method	func_800BFB20	stopRoundClock	tentative	calls func_800CF644 (stop the clock) when GameSubContext::unkD4 and the level's unk54 are set (tu_CA860's round events)
+func	func_800BE928	GameSession_Get	tentative	returns the instance D_80125894
+data	D_80125880	gSelectedLevel	tentative	level index vfunc14 finds by name (func_800CD788) and starts; read as a byte
+vslot	Unk_80000680::vfunc13	handlePause	tentative	cross: Unk_800B1938's pause menu ("PARG"/"PAGA"/"PAGM"), pauses/resumes the sounds and music
+vslot	Unk_80000680::vfunc14	handleCommands	tentative	cross: Unk_800B1938's per-frame 110-case switch on the UI's commands
+vslot	Unk_80000680::vfunc16	start	tentative	cross: Unk_800B1938's creates its subsystems (called with "paperboy.udb", 1)
+vslot	Unk_80000680::vfunc17	stop	tentative	cross: Unk_800B1938's destroys its subsystems
+vslot	Unk_80000680::vfunc18	runFrame	tentative	cross: Unk_800B1938's calls vfunc13; Unk_800BFF2C's run calls it
+tu	src/seg2/tu_85BC0	src/seg2/game_session_frame	tentative	first part of Unk_800B1938: pause menu, per-frame command switch, level start
+func	func_800BE940	GameSession_IsAOrStartHeld	tentative	whether controller 0 holds button 15 (A) or 12 (START) (codes 0x3000000F/0x3000000C)
+data	D_80125894	gGameSession	tentative	the instance (constructor sets, destructor clears)
+tu	src/seg2/tu_86D20	src/seg2/game_session	tentative	Unk_800B1938's vtable, subsystem creation and destruction
+tu	src/seg2/tu_87F00	src/seg2/game_session_clock	tentative	holds only Unk_800B1938::func_800BFB20 (stops the round clock)
+class	Unk_800BFDA4	DebugText	tentative	lines of text drawn with font 0 of "game.fdb", 16 pixels apart
+method	func_800BFB80	home	tentative	first line back at y 20
+method	func_800BFB8C	printLine	tentative	draws a line, moves to the next
+method	func_800BFC0C	printAt	tentative	draws text at (x, y)
+method	func_800BFC8C	unloadFont	tentative	deletes the font table
+method	func_800BFCCC	loadFont	tentative	loads "game.fdb"
+data	D_801258B0	gDebugText	tentative	the instance (the session's unk1C)
+tu	src/seg2/tu_87F60	src/seg2/debug_text	tentative	holds only Unk_800BFDA4
+class	Unk_800BFF2C	SessionRunner	tentative	the 0xC-byte object made per state: starts the game session in "GameData", runs its frame, ends it
+method	func_800BFDC0	end	tentative	session stop (vfunc17), deletes it
+method	func_800BFE30	run	tentative	session runFrame (vfunc18)
+method	func_800BFE5C	begin	tentative	new session, its start("paperboy.udb", 1)
+data	D_801258C0	gSessionRunner	tentative	the instance (set by its constructor)
+tu	src/seg2/tu_881A0	src/seg2/session_runner	tentative	holds only Unk_800BFF2C
+func	func_800BFF50	Game_RunState	tentative	one step of the game state machine: picks the next state, creates it, runs it, destroys it
+data	D_801295E0	sSessionRunner	tentative	static: the current state's Unk_800BFF2C
+tu	src/seg2/tu_88330	src/seg2/game_state_machine	tentative	holds only func_800BFF50
+class	Unk_800B1B40	GameState	tentative	base of the six game states func_800BFF50 creates; gives seg3's memory to the overlay or a heap
+method	func_800C01F0	loadSeg3	tentative	DMAs seg3 from the ROM and starts its subsystems
+method	func_800C0444	bindSeg3Heap	tentative	binds seg3's memory as a heap (D_801258DC)
+method	func_800C04A0	freeSeg3Heap	tentative	frees that heap
+method	func_800C04DC	unloadSeg3	tentative	marks seg3 unloaded
+method	func_800C04E8	prepareSeg3	tentative	gives seg3's memory to the overlay or the heap, per usesSeg3
+vslot	Unk_800B1B40::vfunc1	usesSeg3	tentative	1 in the base; the level state returns 0
+vslot	Unk_800B1B40::vfunc3	enter	tentative	func_800BFF50 calls it after creating the state (loads the state's .LDB)
+vslot	Unk_800B1B40::vfunc4	exit	tentative	func_800BFF50 calls it before deleting the state
+vslot	Unk_800B1B40::vfunc5	draw	tentative	the cinema's draws the movie
+vslot	Unk_800B1B40::vfunc6	update	tentative	per frame (dt): the cinema's advances the movies
+vslot	Unk_800B1B40::vfunc7	loadsLevelData	tentative	0 makes tu_94AA0 load the "Empty" level instead of the level's (level state: 1)
+vslot	Unk_800B1B40::vfunc8	isInGame	tentative	nonzero while a level is on (level state: 1); tu_4C060 loads "ui" sounds otherwise
+func	func_800C02F4	GameState_IsStartHeldAtBoot	tentative	polls the controllers 3 x 0.1 s, then whether pad 0 holds button 12 (START)
+func	func_800C065C	GameState_Get	tentative	returns D_801258D0
+func	func_800C066C	GameState_IsSeg3Loaded	tentative	returns D_801258D4
+func	func_800C067C	GameState_IsSeg3LoadedCopy	tentative	identical twin of func_800C066C
+data	D_801258D0	gGameState	tentative	the current game state
+data	D_801258D4	gSeg3Loaded	tentative	seg3 overlay loaded
+data	D_801258D8	gSeg3HeapBound	tentative	seg3's memory bound as a heap
+data	D_801258DC	gSeg3HeapId	tentative	that heap's id
+tu	src/seg2/tu_885D0	src/seg2/game_state	tentative	holds only Unk_800B1B40
+class	Unk_800B1C40	CinemaState	tentative	game state 6: plays the movies of a .CDB movie set ("CINEMA.LDB", screen "ECIN")
+method	func_800C0F40	playEndingMusic	tentative	music tracks 0x20..0x23 at the end of FTONE/FTTWO/FTTHREE/GAMEEND
+func	func_800C1110	CinemaState_GetMovieIndex	tentative	returns D_801258E0
+data	D_801258E0	gCinemaMovieIndex	tentative	index of the movie playing
+data	D_801258E4	gCinemaSkip	tentative	the cinema's skip flag (initially 1)
+tu	src/seg2/tu_88A80	src/seg2/cinema_state	tentative	holds only Unk_800B1C40
+class	Unk_800B1CB0	LevelState	tentative	game state 5: the level being played ("MT.LDB"), saves the score on exit
+tu	src/seg2/tu_89500	src/seg2/level_state	tentative	holds only Unk_800B1CB0
+class	Unk_800B1D20	PreGameState	tentative	game state 4: the pre-game screen ("PREGAME.LDB", screen "NEIG")
+tu	src/seg2/tu_89A50	src/seg2/pregame_state	tentative	holds only Unk_800B1D20
+class	Unk_800B1DD0	FrontEndState	tentative	game state 1: the front end ("UI.LDB", screens TOP/SBTY/CRED/LIC0/GMWM)
+tu	src/seg2/tu_89D80	src/seg2/front_end_state	tentative	holds only Unk_800B1DD0
+class	Unk_800B1E60	MemCardState	tentative	game state 7: the start-up Controller Pak check ("MEMCARD.LDB", screens LIC0/NC00/MCB0)
+func	func_800C2194	MemCardState_Leave	tentative	leaves for state 1 (or 6, 5 as func_800BFF50 does)
+tu	src/seg2/tu_8A2A0	src/seg2/memcard_state	tentative	holds only Unk_800B1E60
+class	Unk_800B1EE8	PaperState	tentative	game state 3: the paper screen ("PAPER.LDB", LEVELS\<name>.LDB with "STBASIC", screen "SPNP")
+tu	src/seg2/tu_8A720	src/seg2/paper_state	tentative	holds only Unk_800B1EE8
+class	Unk_80000AE0	GolFile	tentative	the RomFile subclass (adding nothing) that loaders construct on the stack to read a file; its vtable is a local copy in each TU
+data	D_80004490	sEmptyCodeName	tentative	static zeroed u16[4] entry getCodeName returns for an unknown code (static local of the inline emptyEntry)

@@ -1,0 +1,298 @@
+kind	old	new	status	why
+class	Unk_8012AF28	UiScrollList	tentative	UI element showing its child chain a few rows at a time, "SCUA"/"SCDA" scroll arrows
+method	func_80139EC8	updateScrollArrows	tentative	sets the "SCUA"/"SCDA" arrows moving/still by items above/below
+method	func_8013A0D0	scrollItems	tentative	moves the items by dir rows, hides the rows outside top..bottom
+method	func_8013A284	insertItem	tentative	makes a "UI Static"/"UI BUTTON" record and links it in at index
+method	func_8013A5B8	removeItem	tentative	unlinks the item at index and re-places the rest
+method	func_8013A938	getItem	tentative	the child at index
+method	func_8013A9B0	placeItems	tentative	places the items down from height y, spacing apart
+method	func_8013AAA8	isItemShown	tentative	index within top..bottom
+method	func_8013ACBC	getRowsShown	tentative	type-3 properties' rows-shown byte
+method	func_8013ACCC	getRowSpacing	tentative	type-3 properties' spacing float
+func	func_8013ACDC	UiScrollList_Relayout	tentative	screen manager re-lays out each kind-8 element with scrollItems(0)
+method	func_8013ACF8	getItemCount	tentative	counts the items with a caption
+method	func_8013ADAC	getSelected	tentative	returns selected
+vslot	Unk_800B7570::vfunc67	pressUp	tentative	cross: agrees with S2; action 5; the scroll list moves its selection up, focus moves to links[4] (UI_LINK up)
+vslot	Unk_800B7570::vfunc69	pressDown	tentative	cross: agrees with S2; action 7; the scroll list moves its selection down, focus moves to links[5]
+tu	src/seg3/tu_102110	src/seg3/ui_scroll_list	tentative	holds the scrolling caption list element (UiScrollList)
+class	Unk_8012B5E8	UiLevelIntro	tentative	UI element drawing a level's goal text, medal targets, "%VABT:GO" and houses to hit
+method	func_8013AFD0	drawHousesToHit	tentative	"HIT %d" through "MBOX", or "LEVEL COMPLETE! PLAY FOR HIGH SCORES!"
+method	func_8013B240	drawGoalAndTargets	tentative	the level's goal text and gold/silver/bronze targets with their unit ("SECONDS", "FIREFLIES", ...)
+method	func_8013B94C	isStarted	tentative	returns started (set by the draw after action 0)
+data	D_80148210	gLevelIntroStartRequest	tentative	set by the level intro's action 0; its next draw then sets started
+data	D_80148214	gLevelGoalTexts	tentative	28 goal-text pointers indexed by level ("RACE TIME!...", "Collect fireflies!", ...)
+data	D_8012B1A0	sLevelGoalStrings	tentative	the goal texts gLevelGoalTexts points into
+tu	src/seg3/tu_103130	src/seg3/ui_level_intro	tentative	holds the level intro element (UiLevelIntro) and its goal texts
+class	Unk_8012B938	UiTitleScreen	tentative	title screen element: camera fly-in, music 0x38, "%VABT:GO" and "If Using a Rumble Pak%Cinsert it now"
+method	func_8013B980	placeCamera	tentative	sets the menu camera's eye, turned target, far clip and window
+method	func_8013C3AC	skipFlight	tentative	jumps the fly-in to its end state
+method	func_8013C4A4	drawLevelObjects	tentative	shows and draws the level's objects (D_801286E0)
+method	func_8013C524	drawElements	tentative	draws the screen's elements with the menu camera
+method	func_8013C614	isDone	tentative	returns done (the window has reached its size)
+data	D_80148290	gTitleSceneAngle	tentative	the scene's turning angle, advanced by pi/6 per facing
+data	D_8012B870	gTitleFlightDir	tentative	const Vec3f {1,0,0} the title screen's draw and update copy as the direction
+data	D_8012B87C	gTitleFlightUp	tentative	const Vec3f {0,0,1} the title screen's draw and update copy as the up axis
+tu	src/seg3/tu_103CB0	src/seg3/ui_title_screen	tentative	holds the title screen element (UiTitleScreen)
+class	Unk_8012C2B0	UiRoundResults	tentative	results screen element after a round: houses hit, rating, medals, unlocks, secret code
+method	func_8013C680	drawSubscriberHits	tentative	draws "PAPR" at each subscriber's house hit through the map camera
+method	func_8013C87C	drawRating	tentative	rating ("TRY AGAIN!".."PERFECT!"), "YOU GOT %d OF %d", the "MBOX" bonus
+method	func_8013CAC8	drawSecretCode	tentative	"SECRET CODE: %s" on hard levels
+method	func_8013CC74	drawUnlocks	tentative	"NEW LEVEL!", "New Boss Level Open", "You collected all 3 coins", "New Bonus Level Open"
+method	func_8013D074	drawTimeRemaining	tentative	"You finished with %d second(s) remaining"
+method	func_8013D1A4	drawCollected	tentative	"You got all of the %s" / "You got %d of %d" for FIREFLIES/BRAINS/FROGS
+method	func_8013D368	drawHitTally	tentative	"You hit all of the %s" / "You hit %d of %d" for ANIMALS/ZOMBIES/ALIENS
+method	func_8013D550	drawBossOutcome	tentative	"You Beat the monster!", "You Chumped the Chimp!", "Big Bad Boss!", "The aliens won."
+method	func_8013DB3C	drawMedalResult	tentative	"%s medal", "you didn't get a medal,", "You already had a gold medal"
+method	func_8013DFEC	drawLevelResults	tentative	picks the result texts by level kind (calls the draws above), "BONUS"/"FINAL"
+method	func_8013E478	tickStepTimer	tentative	after 5 s moves to the next step, sound 0x104 for a record or new bonus level
+method	func_8013E5B0	runStep	tentative	runs step 3 (counts houses), 4 (results shown) or 5 (hands back)
+method	func_8013EA88	advanceStep	tentative	leaves step 3 for 4 with a record or bonus level, else for 5
+method	func_8013EC30	animateMedal	tentative	animates the "SBBE"/"SBSR"/"SBGD" medal object of the record's medal
+method	func_8013ECE0	countMissedHouses	tentative	houses marked but not delivered to; the map blinks them
+method	func_8013ED44	countMapHits	tentative	counts the hits after the map's func_800DFCD0, then the missed houses
+method	func_8013EDEC	startHouseCount	tentative	sets unk1B0 and counts the houses delivered to
+method	func_8013EE4C	updateHouseCount	tentative	counts the houses delivered to
+method	func_8013EEA4	drawMap	tentative	draws the route map through the render device
+method	func_8013EF14	drawPoints	tentative	"You got %d points"
+method	func_8013EFBC	drawStep	tentative	draws the map and the current step's results
+method	func_8013F048	updateHitCount	tentative	counts the subscribers' houses hit
+method	func_8013F0BC	updateSubscriberCount	tentative	counts the subscribers, sound 0x101/0x102
+data	D_801482A0	gResultsStep	tentative	the results screen's step: 3 houses, 4 other results, 5 done
+data	D_801482A4	gSecretCodes	tentative	per-level pointers into the secret-code words (JUMBLE, THUNK, ...) shown by "SECRET CODE: %s"
+data	D_8012BC04	sRatingTexts	tentative	pointers to "TRY AGAIN!", "NICE!", "GOOD JOB!", "GREAT!", "PERFECT!"
+data	D_8012C0F4	sMedalNames	tentative	pointers to "No", "Bronze", "Silver", "Gold" for "%s medal"
+tu	src/seg3/tu_1049B0	src/seg3/ui_round_results	tentative	holds the round results element (UiRoundResults)
+class	Unk_8012C538	UiVerticalSlider	tentative	slider (Unk_80129F60) stepped by actions 5/7 (up/down), reports its value on 6/8 (events 0x5B/0x5C)
+tu	src/seg3/tu_107570	src/seg3/ui_vertical_slider	tentative	holds the up/down slider element (UiVerticalSlider)
+class	Unk_8012C960	MovieEvent	tentative	base of a .cdb movie's events: name, start/end time, running-list links, start/stop/update/draw virtuals
+func	func_80140630	MovieEvent_CompareEnd	tentative	qsort comparator by end time (the movie's by-end list)
+func	func_80140668	MovieEvent_CompareStart	tentative	qsort comparator by start time (the movie's by-start list)
+method	func_80140734	clear	tentative	clears name, times, active and links (ctor, dtor)
+method	func_801407D4	isActive	tentative	returns active
+method	func_801407E0	getDuration	tentative	returns end - start
+method	func_801407F0	getEnd	tentative	returns end
+method	func_801407FC	getStart	tentative	returns start
+method	func_80140808	setNext	tentative	sets next
+method	func_80140810	getNext	tentative	returns next
+method	func_8014081C	setPrev	tentative	sets prev
+method	func_80140824	getPrev	tentative	returns prev
+vslot	Unk_8012C960::vfunc2	update	tentative	per-frame update of a running event (dt); camera rebuild, light flicker, model tracks
+vslot	Unk_8012C960::vfunc3	draw	tentative	first draw pass (model events draw opaque models)
+vslot	Unk_8012C960::vfunc4	drawTranslucent	tentative	second draw pass (model events with translucent set)
+vslot	Unk_8012C960::vfunc5	start	tentative	sets active, tells the listener (slot 1); subclasses push cameras, add lights
+vslot	Unk_8012C960::vfunc6	stop	tentative	clears active, tells the listener (slot 2); subclasses pop cameras, remove lights
+class	Unk_8013F998	MovieListener	tentative	interface told of every movie event start/stop, one pair per event class (the scene of tu_F5C80 implements it)
+vslot	Unk_8013F998::vfunc1	onEventStart	tentative	the base MovieEvent::start calls it for every event
+vslot	Unk_8013F998::vfunc2	onEventStop	tentative	the base MovieEvent::stop calls it for every event
+vslot	Unk_8013F998::vfunc3	onCameraStart	tentative	MovieCameraEvent::start
+vslot	Unk_8013F998::vfunc4	onCameraStop	tentative	MovieCameraEvent::stop
+vslot	Unk_8013F998::vfunc5	onModelStart	tentative	MovieModelEvent::start
+vslot	Unk_8013F998::vfunc6	onModelStop	tentative	MovieModelEvent::stop
+vslot	Unk_8013F998::vfunc7	onPlacementStart	tentative	MoviePlacementEvent::start
+vslot	Unk_8013F998::vfunc8	onPlacementStop	tentative	MoviePlacementEvent::stop
+vslot	Unk_8013F998::vfunc9	onAmbientStart	tentative	MovieAmbientEvent::start
+vslot	Unk_8013F998::vfunc10	onAmbientStop	tentative	MovieAmbientEvent::stop
+vslot	Unk_8013F998::vfunc11	onLightStart	tentative	MovieLightEvent::start
+vslot	Unk_8013F998::vfunc12	onLightStop	tentative	MovieLightEvent::stop
+tu	src/seg3/tu_108960	src/seg3/movie_event	tentative	holds the movie event base class (MovieEvent) and its sort comparators
+class	Unk_8012C830	MovieModelEvent	tentative	.cdb token 0x2E: a model of the set's worlds placed, animated and drawn while the event runs; strings ": Unable to find model"
+method	func_8013F480	read	tentative	reads the event's tokens (0x2F..0x36) from the .cdb parser
+method	func_8013F7AC	findModel	tentative	finds the model in the set's worlds by name or index, and the tracks' .maf resources
+method	func_8013FD00	freeTracks	tentative	frees the material tracks (destructor)
+method	func_8013FD8C	clearModel	tentative	clears the fields (constructor)
+method	func_8013FE6C	getTrack	tentative	&tracks[i]
+method	func_8013FE84	getTrackCount	tentative	returns trackCount
+method	func_8013FE90	setModel	tentative	sets model
+method	func_8013FE98	getModel	tentative	returns model (first of three getters: model, jointed model, bsp model)
+method	func_8013FEA4	getJointedModel	tentative	returns model (second getter; kinds 0x2F/0x30/0x31 order)
+method	func_8013FEB0	getBspModel	tentative	returns model (third getter)
+method	func_8013FEBC	getKind	tentative	returns kind (1 model, 2 jointed, 3 bsp, 4 billboard)
+func	func_8013FEC8	MovieModelEvent_SetHeapId	tentative	sets D_80148320
+data	D_80148320	gMovieModelEventHeapId	tentative	heap id the model events allocate their tracks with
+tu	src/seg3/tu_1077B0	src/seg3/movie_model_event	tentative	holds the movie's model event (MovieModelEvent)
+class	Unk_8012C898	MovieCameraEvent	tentative	.cdb token 0x29: puts a named world camera on the movie's camera stack while it runs; ": Unable to find named camera"
+method	func_8013FEE0	read	tentative	reads `0x29 name { 0x2A camera 0x2B start 0x2C duration 0x2D animation }`
+method	func_80140224	getCamera	tentative	returns camera
+tu	src/seg3/tu_108210	src/seg3/movie_camera_event	tentative	holds the movie's camera event (MovieCameraEvent)
+class	Unk_8012C920	MovieLightEvent	tentative	.cdb token 0x3A: a directional light added to the movie while it runs, optional flicker
+method	func_80140250	read	tentative	reads colour 0x38, direction 0x39, flicker 0x3C
+tu	src/seg3/tu_108580	src/seg3/movie_light_event	tentative	holds the movie's light event (MovieLightEvent)
+class	Unk_8012C9A8	MovieAmbientEvent	tentative	.cdb token 0x35: sets the movie's ambient colour while it runs, optional flicker
+method	func_80140830	read	tentative	reads the ambient colour event
+class	Unk_801422F8	Movie	tentative	one movie of a .cdb set: events by kind sorted by start/end, plays them, camera stack, ambient, three lights
+method	func_80140BE0	read	tentative	reads the events by kind (0x29, 0x2E, 0x37, 0x35, 0x3A), rate 0x3B, length 0x2C, sorts them
+method	func_80140FF4	release	tentative	frees the events and the sorted lists
+method	func_801412B8	advance	tentative	advances the time by dt * rate, starts/stops events, loops or ends
+method	func_80141484	draw	tentative	draws through a camera of the stack with the ambient colour and lights
+method	func_80141634	startStopEvents	tentative	starts/stops the events whose times lie between from and to
+func	func_801417CC	Movie_SetHeapId	tentative	sets D_80148330
+method	func_801417D8	getTopCamera	tentative	the camera on top of the stack
+method	func_80141800	findModels	tentative	makes each model event find its model
+method	func_80141860	removeLight	tentative	removes a light from the active lights
+method	func_801418EC	addLight	tentative	adds a light, dropping the oldest of three
+method	func_80141970	removeAmbient	tentative	clears ambient if it is this colour
+method	func_80141984	setAmbient	tentative	sets ambient
+method	func_8014198C	removeCamera	tentative	removes a camera from the stack
+method	func_80141A18	pushCamera	tentative	pushes a camera unless on the stack; returns its index
+method	func_80141A6C	unlinkEvent	tentative	unlinks a running event
+method	func_80141A90	linkEvent	tentative	links a running event at the head
+method	func_80141AB4	updateEvents	tentative	updates the running events by frames
+method	func_80141B08	setViewport	tentative	copies the viewport, flag 0x10
+method	func_80141B38	stop	tentative	clears the playing flag
+method	func_80141B4C	rewind	tentative	stops the running events, time back to 0
+method	func_80141BCC	play	tentative	sets the playing flag (and looping)
+method	func_80141C18	readLights	tentative	reads the light events (0x3A)
+method	func_80141D5C	readAmbients	tentative	reads the ambient colour events (0x35)
+method	func_80141EA0	readPlacements	tentative	reads the placement events (0x37)
+method	func_80141FB4	readModels	tentative	reads the model events (0x2E)
+method	func_801420D4	readCameras	tentative	reads the camera events (0x29)
+method	func_801421F4	clear	tentative	clears the fields (constructor)
+data	D_80148330	gMovieHeapId	tentative	heap id the movies allocate their events with
+tu	src/seg3/tu_108B60	src/seg3/movie	tentative	holds the movie (Movie) and its ambient colour event
+class	Unk_8012CB00	GolMovieSet	tentative	string ".cdb": the worlds its movies play in and the movies by name (GolNameTable subclass, so Gol prefix)
+method	func_80142320	load	tentative	opens `name`.cdb (binary or text) and reads worlds and movies
+method	func_8014266C	readMovies	tentative	reads the movies (token 0x27)
+func	func_801427DC	MovieSet_SetHeapId	tentative	sets D_80148340
+method	func_801427E8	setAspect	tentative	sets every world's cameras' aspect (World::setAspect)
+method	func_80142854	getMafTrack	tentative	track `track` of .maf resource `maf` of world `world`
+method	func_801428B0	getMaf	tentative	.maf resource `maf` of world `world`
+method	func_801428EC	getBillboard	tentative	billboard i of world `world`
+method	func_80142928	findBspModel	tentative	bsp model by name in every world (0xC8 table)
+method	func_801429AC	findJointedModel	tentative	jointed model by name in every world (0xBC table)
+method	func_80142A30	findModel	tentative	model by name in every world (0xB0 table)
+method	func_80142AB4	findCamera	tentative	camera by name in every world (0xE0 table)
+method	func_80142B38	loadWorlds	tentative	makes the worlds through the platform and loads them by name
+method	func_80142C0C	readWorldNames	tentative	reads the worlds' names (token 0x28)
+method	func_80142D18	reset	tentative	clears the fields (constructor)
+method	func_80142DDC	getWorld	tentative	worlds[i]
+method	func_80142DF4	getWorldCount	tentative	returns worldCount
+method	func_80142E00	setListener	tentative	sets listener (the cinema sets its player)
+method	func_80142E08	getListener	tentative	returns listener
+method	func_80142E14	findMovie	tentative	movie by name in the set's name table
+method	func_80142E3C	getMovie	tentative	movies[i]
+method	func_80142E5C	getMovieCount	tentative	returns movieCount
+method	func_80142E68	isLoaded	tentative	whether the movies are loaded
+data	D_80148340	gMovieSetHeapId	tentative	heap id the movie sets allocate with
+class	Unk_8012CA50	GolMovieSetTextParser	tentative	leaf of GolTextParser (Unk_800400C0) the movie set reads text .cdb files with
+vslot	GolNameTable::vfunc3	clear	tentative	cross: the movie set's override frees its worlds and movies (agrees with M2)
+tu	src/seg3/tu_10A650	src/seg3/movie_set	tentative	holds the .cdb movie set (GolMovieSet)
+class	Unk_8012CB30	MoviePlacementEvent	tentative	.cdb token 0x37: a position (0x33) and two orientation vectors (0x34) the listener places a scene element with
+method	func_80142E80	read	tentative	reads the position and vectors
+method	func_801430B4	resetPlacement	tentative	zeroes the position, resets the vectors to (1,0,0)/(0,0,1) (destructor)
+method	func_801430E4	initPlacement	tentative	the same reset as resetPlacement, the constructor's copy
+method	func_80143198	getOrientation	tentative	copies out vecA and vecB
+method	func_801431D0	getPosition	tentative	copies out pos
+tu	src/seg3/tu_10B1B0	src/seg3/movie_placement_event	tentative	holds the movie's placement event (MoviePlacementEvent)
+class	Unk_8012CF40	World	tentative	string ".wdb": reads a world description (resource name lists, placed objects, billboards, cameras, lights) and builds it; base of main's scene Unk_80003AD8
+vslot	Unk_8012CF40::vfunc1	freeDescription	tentative	frees the parsed description after the build
+vslot	Unk_8012CF40::vfunc2	allocObjects	tentative	allocates the entity, billboard, camera and light arrays (heap D_80148350)
+vslot	Unk_8012CF40::vfunc3	allocResources	tentative	pure: the subclass allocates the resources
+vslot	Unk_8012CF40::vfunc4	loadResources	tentative	pure: the subclass loads them from their files
+vslot	Unk_8012CF40::vfunc6	load	tentative	loads `name`.wdb (GolBinParser or text parser) and builds the world
+vslot	Unk_8012CF40::vfunc7	release	tentative	frees everything and clears (destructor, tu_3C030)
+vslot	Unk_8012CF40::vfunc8	drawBspModels	tentative	pure: draws the bsp-model entities (unkA0; called when unk58 != 0)
+vslot	Unk_8012CF40::vfunc9	drawEntities	tentative	pure: draws the model entities
+vslot	Unk_8012CF40::vfunc10	drawAnimEntities	tentative	pure: draws the animated (jointed) entities
+vslot	Unk_8012CF40::vfunc11	drawBillboards	tentative	pure: draws the billboards
+vslot	Unk_8012CF40::vfunc12	getTextureSet	tentative	pure: texture set i
+vslot	Unk_8012CF40::vfunc13	getMaterialSet	tentative	pure: material set i
+vslot	Unk_8012CF40::vfunc14	getAnimSet	tentative	pure: animation set i
+vslot	Unk_8012CF40::vfunc15	getModel	tentative	pure: model i
+vslot	Unk_8012CF40::vfunc16	getMaterialTable	tentative	pure: material table i
+vslot	Unk_8012CF40::vfunc17	getSkeleton	tentative	pure: .sdf resource i (Unk_80003140, a skeleton)
+vslot	Unk_8012CF40::vfunc18	getBspTree	tentative	pure: .bdf resource i (Unk_800BCC90, a BSP tree)
+vslot	Unk_8012CF40::vfunc19	getBillboard	tentative	pure: billboard i
+vslot	Unk_8012CF40::vfunc20	getMaf	tentative	pure: .maf resource i (MaterialAnim)
+vslot	Unk_8012CF40::vfunc21	getCamera	tentative	pure: camera i
+vslot	Unk_8012CF40::vfunc22	setLoadTextureImages	tentative	calls func_80028CE8 (M2: TextureSet_SetLoadImages)
+method	func_801439C4	readEntities	tentative	block 0x2E: placed model entities
+method	func_80143E14	readAnimEntities	tentative	block 0x2F: animated (jointed) entities
+method	func_8014434C	readBspModels	tentative	block 0x30: Unk_800316E4 entities (the movie set's "bsp models", 0xC8 table)
+method	func_8014470C	readBoundedEntities	tentative	block 0x41: bounded entities
+method	func_801449A4	readBillboards	tentative	block 0x37: billboards
+method	func_80144BEC	readCameras	tentative	block 0x43: cameras (a look-at point becomes a direction)
+method	func_80144FA0	readAmbientLights	tentative	block 0x48: ambient lights
+method	func_80145110	readDirectionalLights	tentative	block 0x49: directional lights
+method	func_801455C8	build	tentative	builds the objects from the description (models, material tables, skeletons, positions, tracks, name tables)
+method	func_80146388	setUpCamera	tentative	sets camera i up from its description
+method	func_80146554	update	tentative	advances tracks, entities and cameras by dt
+method	func_8014669C	mirrorY	tentative	mirrors the world in y
+func	func_801468DC	World_SetHeapId	tentative	sets D_80148350 (seg3 loader tu_885D0)
+method	func_801468E8	setAspect	tentative	sets every camera's aspect ratio
+method	func_80146960	draw	tentative	draws bsp models, animated entities, entities, billboards (slots 8..11)
+method	func_80146A10	bindBillboardTrack	tentative	binds a billboard's .maf track to its frames
+method	func_80146AC4	bindEntityTracks	tentative	binds an entity's .maf tracks to its material tables
+method	func_80146B94	readBindings	tentative	reads a placed object's track bindings (token 0x3E)
+method	func_80146C50	readMafNames	tentative	name list 0x3D: .maf resources (unk74)
+method	func_80146CF0	readBoundsNames	tentative	name list 0x40: bounding volumes
+method	func_80146D90	readBspTreeNames	tentative	name list 0x2D: .bdf resources (unk3C)
+method	func_80146E30	readSkeletonNames	tentative	name list 0x2C: .sdf resources (unk34)
+method	func_80146ED0	readMaterialTableNames	tentative	name list 0x2B: material tables
+method	func_80146F70	readModelNames	tentative	name list 0x2A: models
+method	func_80147010	readAnimSetNames	tentative	name list 0x29: animation sets
+method	func_801470B0	readMaterialSetNames	tentative	name list 0x28: material sets
+method	func_80147150	readTextureNames	tentative	name list 0x27: textures
+method	func_8014727C	clear	tentative	clears the description and the object arrays (constructor, release)
+method	func_801473B4	getEntityDesc	tentative	copies entity description i
+method	func_8014740C	getMafName	tentative	copies .maf name i
+method	func_80147438	getLight	tentative	&lights[i]
+method	func_80147448	getAmbient	tentative	&ambients[i]
+method	func_80147458	findCamera	tentative	camera by name (cameraNames)
+method	func_8014748C	findBoundedEntity	tentative	bounded entity by name
+method	func_801474C0	findBspModel	tentative	bsp-model entity by name (unkA0Names)
+method	func_801474F4	findAnimEntity	tentative	animated entity by name
+method	func_80147528	findEntity	tentative	model entity by name
+method	func_8014755C	getBoundedEntity	tentative	&boundedEntities[i]
+method	func_80147574	getBspModel	tentative	&unkA0[i]
+method	func_8014758C	getAnimEntity	tentative	&animEntities[i]
+method	func_801475AC	getEntity	tentative	&entities[i]
+method	func_801475C4	getBounds	tentative	&bounds[i]
+method	func_801475E4	getLightCount	tentative	returns lightCount
+method	func_801475F0	getAmbientCount	tentative	returns ambientCount
+method	func_801475FC	getCameraCount	tentative	returns cameraCount
+method	func_80147608	getMafCount	tentative	returns unk70 (.maf resources)
+method	func_80147614	getBillboardCount	tentative	returns billboardCount
+method	func_80147620	getBoundedCount	tentative	returns boundedCount
+method	func_8014762C	getBspModelCount	tentative	returns unk58
+method	func_80147638	getAnimEntityCount	tentative	returns animEntityCount
+method	func_80147644	getEntityCount	tentative	returns entityCount
+method	func_80147650	getBspTreeCount	tentative	returns unk38 (.bdf resources)
+method	func_8014765C	getSkeletonCount	tentative	returns unk30 (.sdf resources)
+method	func_80147668	getMaterialTableCount	tentative	returns materialTableCount
+method	func_80147674	getModelCount	tentative	returns modelCount
+method	func_80147680	getAnimSetCount	tentative	returns animSetCount
+method	func_8014768C	getMaterialSetCount	tentative	returns materialSetCount
+method	func_80147698	getTextureCount	tentative	returns textureCount
+method	func_801476A4	isLoaded	tentative	device != NULL
+data	D_80148350	gWorldHeapId	tentative	heap id the world allocates its objects with (-1 default)
+class	GolTexture_Track	GolResourceName	tentative	8-byte name copied as one value: texture names, the .wdb name lists, tiled surface names (not a track)
+tu	src/seg3/tu_10B520	src/seg3/world	tentative	holds the .wdb world (World) and its description records
+class	Unk_801476D4	DirectionalLight	tentative	a colour and a unit direction ((0,0,-1) default); the movie's light events and the world's lights; same layout as GolRenderDevice's light Unk_800263C0
+method	func_801476B0	setDirection	tentative	sets the direction, normalised
+tu	src/seg3/tu_10F9E0	src/seg3/directional_light	tentative	holds the directional light (DirectionalLight)
+class	Unk_8012D0D0	MaterialAnim	tentative	string ".mab": a world's material animation resource, keys (material, start frame) and tracks
+vslot	Unk_8012D0D0::vfunc2	load	tentative	loads `name`.mab (binary, or text through the leaf parser)
+vslot	Unk_8012D0D0::vfunc3	release	tentative	frees the keys and tracks
+method	func_80147864	readKeys	tentative	reads the keys: a material by name in the render device and its start frame
+method	func_801479E4	readTracks	tentative	reads the tracks `{ 0x27 first count 0x29 length 0x2A fps }`
+func	func_80147C64	MaterialAnim_SetHeapId	tentative	sets D_80148360
+method	func_80147C70	update	tentative	advances every playing track by dt
+method	func_80147DE0	getKeyCount	tentative	returns keyCount
+method	func_80147DEC	getKeys	tentative	returns keys
+method	func_80147DF8	getTrack	tentative	&tracks[i]
+method	func_80147E10	getTrackCount	tentative	returns trackCount
+method	func_80147E1C	isLoaded	tentative	tracks != NULL
+data	D_80148360	gMaterialAnimHeapId	tentative	heap id the .mab resources allocate with
+class	Unk_8012D020	GolMaterialAnimTextParser	tentative	leaf of GolTextParser (Unk_800400C0) the .mab resources read text files with
+tu	src/seg3/tu_10FA40	src/seg3/material_anim	tentative	holds the .mab material animation resource (MaterialAnim)
+class	Unk_80148174	MaterialAnimTrack	tentative	flips a material table entry through MaterialAnim keys first..first+count-1 over length frames; flags 1 set up, 2 playing, 4 looping
+method	func_80147E30	getMaterialAt	tentative	the key's material at time t
+method	func_80147EE0	update	tentative	advances by dt and sets the material, stops at the end unless looping
+method	func_80147FE4	seekEnd	tentative	time to the last frame
+method	func_80148008	seekStart	tentative	time to 0
+method	func_80148010	stop	tentative	clears the playing and looping flags
+method	func_80148024	start	tentative	starts on entry index of a material table, looping or not
+method	func_8014805C	clear	tentative	clears every field
+method	func_80148080	copyTiming	tentative	copies range, length and rate of another track
+method	func_801480EC	setTiming	tentative	sets first, count, length and rate from fps
+tu	src/seg3/tu_110160	src/seg3/material_anim_track	tentative	holds the material animation track (MaterialAnimTrack)

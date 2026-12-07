@@ -1,0 +1,308 @@
+kind	old	new	status	why
+class	Unk_800BB250	AimingMotion	named	factory kind 0x2C = "MS_Aiming" (MS_ name table, tu_8D9F0 .data); turns toward its target
+tu	src/seg2/tu_D07B0	src/seg2/aiming_motion	named	holds AimingMotion (MS_Aiming)
+class	Unk_800BB290	AttachedMotion	named	factory kind 0x29 = "MS_Attached"; copies its leader's position, orientation and animation
+tu	src/seg2/tu_D0A00	src/seg2/attached_motion	named	holds AttachedMotion (MS_Attached)
+class	Unk_800BB328	ChaseMotion	named	factory kind 0x32 = "MS_Chase"; steers toward its target around obstacles at VAR_SPEED/VAR_ROTSPEED
+class	Unk_80109328	ChaseDumbMotion	named	factory kind 0x33 = "MS_ChaseDumb"; ChaseMotion without the obstacle avoidance
+tu	src/seg2/tu_D0BF0	src/seg2/chase_motion	named	holds ChaseMotion and ChaseDumbMotion (MS_Chase, MS_ChaseDumb)
+class	Unk_800BB4B0	DrivingMotion	named	factory kind 0x3A = "MS_Driving"; drives the player
+method	func_8010CE08	respawn	tentative	DrivingMotion: unless the player is busy, restarts the 660-frame timer and calls reset (back to the safe point, EV_LandSoft)
+method	func_8010CF3C	hasPendingSafePos	tentative	DrivingMotion: flag set when the update records a candidate safe point at 0x88, cleared when it is promoted to 0x7C
+method	func_8010CF48	getPendingSafePos	tentative	DrivingMotion: copies the candidate safe point (0x88)
+method	func_8010CF68	getSafePos	tentative	DrivingMotion: copies the safe point reset respawns at (0x7C, +5 up)
+func	func_8010CE7C	Driving_SnapToGround	tentative	casts a ray 10 units above/below a point and moves it up onto the ground hit
+func	func_8010CB68	Driving_PickGround	tentative	probes two ground probes under a point and returns the one to stand on
+data	D_80129010	sDrivingClampedLen	tentative	scratch float the driving update stores a clamped step length in
+tu	src/seg2/tu_D1840	src/seg2/driving_motion	named	holds DrivingMotion (MS_Driving)
+class	Unk_8010D22C	MotionStateFactory	tentative	makes the motion of an MS_ kind (switch 0x28..0x44 = the MS_ name table's values) and deletes it
+method	func_8010CF90	create	tentative	MotionStateFactory: new motion of a kind, then init(kind, obj)
+method	func_8010D1F4	shutdown	tentative	MotionStateFactory: clears the instance pointer; the session teardown calls it before delete
+method	func_8010D23C	destroy	tentative	MotionStateFactory: deletes a motion
+method	func_8010D274	init	tentative	MotionStateFactory: empty; the session setup calls it right after new
+data	D_80129020	gMotionStateFactory	tentative	the MotionStateFactory while it lives (set by its constructor)
+tu	src/seg2/tu_D5370	src/seg2/motion_state_factory	tentative	holds MotionStateFactory
+class	Unk_800BB598	FallingMotion	named	factory kind 0x39 = "MS_Falling"; falls under VAR_GRAVITY, reflects off surfaces it hits
+data	D_80129030	gFallingEffectFrame	tentative	frame counter: FallingMotion spits its object's own effect every other frame
+tu	src/seg2/tu_D5660	src/seg2/falling_motion	named	holds FallingMotion (MS_Falling)
+class	Unk_8010D8D4	FleeMotion	named	factory kind 0x31 = "MS_Flee"; ChaseMotion with kind 0x31, steers away from the target
+tu	src/seg2/tu_D5C90	src/seg2/flee_motion	named	holds FleeMotion (MS_Flee)
+class	Unk_800BB5E0	FlyingMotion	named	factory kind 0x38 = "MS_Flying"; its update does nothing
+tu	src/seg2/tu_D5D00	src/seg2/flying_motion	named	holds FlyingMotion (MS_Flying)
+class	Unk_800BB640	ForwardMotion	named	factory kind 0x3C = "MS_Forward"; rolls along the ground at VAR_SPEED along its direction
+tu	src/seg2/tu_D5D70	src/seg2/forward_motion	named	holds ForwardMotion (MS_Forward)
+class	Unk_800BB688	GotoMotion	named	factory kind 0x36 = "MS_Goto"; moves straight along the line from an entity at `speed`
+method	func_8010E1A0	setSpeed	tentative	GotoMotion: speed = argument
+tu	src/seg2/tu_D6330	src/seg2/goto_motion	named	holds GotoMotion (MS_Goto)
+class	Unk_800BB6C0	ReturnHomeMotion	tentative	factory kind 0x37 (no MS_ name): start puts the object back at its home position and orientation, at rest
+tu	src/seg2/tu_D6590	src/seg2/return_home_motion	tentative	holds ReturnHomeMotion
+class	Unk_800BB700	RisingMotion	named	factory kind 0x3B = "MS_Rising"; raises its target by VAR_SPEED per second
+tu	src/seg2/tu_D6680	src/seg2/rising_motion	named	holds RisingMotion (MS_Rising)
+class	Unk_800BB740	RotatingMotion	named	factory kind 0x2B = "MS_Rotating"; spins about the vertical at VAR_ROTSPEED
+method	func_8010E608	setRotSpeed	tentative	RotatingMotion: sets the turn rate (VAR_ROTSPEED's value otherwise)
+tu	src/seg2/tu_D67B0	src/seg2/rotating_motion	named	holds RotatingMotion (MS_Rotating)
+class	Unk_800BB7B8	SlideMotion	named	factory kind 0x35 = "MS_Slide"; falls, slides on the ground losing speed, sends EV_LandSoft/EV_LandHard
+tu	src/seg2/tu_D69F0	src/seg2/slide_motion	named	holds SlideMotion (MS_Slide)
+class	Unk_800BB7F0	SmashingMotion	named	factory kind 0x44 = "MS_Smashing"; two ground probes, update does nothing
+tu	src/seg2/tu_D6F50	src/seg2/smashing_motion	named	holds SmashingMotion (MS_Smashing)
+class	Unk_800BB840	StationaryMotion	named	factory kind 0x2A = "MS_Stationary"; stops its object every update
+tu	src/seg2/tu_D6FC0	src/seg2/stationary_motion	named	holds StationaryMotion (MS_Stationary)
+class	Unk_800BB8A0	StrictPathMotion	named	factory kind 0x2E = "MS_StrictPath"; moves along a Path, sends EV_PathComplete and EV_PathNode0+flag
+method	func_8010F49C	jumpToNode	tentative	StrictPathMotion: moves to node i of its path (tu_C2F00 passes the nearest node)
+method	func_8010F680	setPath	tentative	StrictPathMotion: path = argument
+tu	src/seg2/tu_D71A0	src/seg2/strict_path_motion	named	holds StrictPathMotion (MS_StrictPath)
+class	Unk_800BB930	WanderMotion	named	factory kind 0x30 = "MS_Wander"; moves about a centre (the object's first region or home) within its radius
+tu	src/seg2/tu_D7A70	src/seg2/wander_motion	named	holds WanderMotion (MS_Wander)
+class	Unk_800BB998	AnimationMotion	named	factory kind 0x28 = "MS_Animation"; start velocity from the animated model's data when it has one
+tu	src/seg2/tu_D85A0	src/seg2/animation_motion	named	holds AnimationMotion (MS_Animation)
+class	Unk_800BB9E8	HomingMotion	named	factory kind 0x34 = "MS_Homing"; sets off at VAR_SPEED and follows the ground
+method	func_8011127C	setSpeed	tentative	HomingMotion: speed = argument
+tu	src/seg2/tu_D9020	src/seg2/homing_motion	named	holds HomingMotion (MS_Homing)
+class	Unk_801113AC	CollisionGridLink	tentative	an object's link into the collision grid (Unk_800EF238): its low and high band, a node per band parity, the last contact
+class	Unk_8011141C	CollisionGridNode	tentative	prev/next object of one band list of the collision grid
+method	func_80111290	getHighBand	tentative	CollisionGridLink: the band of the object's top (tu_B4920 reads it as `hi`)
+method	func_8011129C	setHighBand	tentative	CollisionGridLink: sets the high band, flag 0x20 while it differs from the low one
+method	func_801112CC	getLowBand	tentative	CollisionGridLink: the band of the object's bottom (`lo`)
+method	func_801112D8	setLowBand	tentative	CollisionGridLink: sets the low band and the parity flags 0x8/0x10
+method	func_8011133C	reset	tentative	CollisionGridLink: clears the nodes, bands -1
+method	func_801113EC__12Unk_8011141C	clear	tentative	CollisionGridNode: prev = next = 0
+tu	src/seg2/tu_D9670	src/seg2/collision_grid_link	tentative	holds CollisionGridLink and its node
+class	Unk_80111504	CollisionManager	tentative	the session's collision singleton: the world ray/ground queries (Unk_800EFF10) and the object grid (Unk_800EF238)
+method	func_80111430	update	tentative	CollisionManager: per-frame grid step (the session frame calls it with the frame count)
+method	func_8011144C	shutdown	tentative	CollisionManager: resets both members; the session teardown calls it
+method	func_80111478	init	tentative	CollisionManager: initialises both members; the session setup calls it after new
+data	D_80129040	gCollisionManager	tentative	the CollisionManager while it lives (set by its constructor)
+tu	src/seg2/tu_D9810	src/seg2/collision_manager	tentative	holds CollisionManager
+class	Unk_80113180	Path	tentative	polyline or cardinal-spline path of flagged nodes (vocabulary EV_PathNode0..7, EV_PathComplete, SETPATHNODE)
+method	func_80111540	rotateAbout	tentative	Path: turns a relative path's nodes about the vertical through a point
+method	func_80111688	updateLengths	tentative	Path: rebuilds segment and cumulative lengths
+method	func_80111838	getPointAt	tentative	Path: point at a distance along the path, from a segment hint
+method	func_80111A50	interpolate	tentative	Path: point at t of a segment (linear or cardinal spline)
+method	func_80111DE8	addNodes	tentative	Path: appends n nodes (copies of the last)
+method	func_80111F74	insertNode	tentative	Path: inserts a midpoint node after index
+method	func_80112110	removeNodes	tentative	Path: removes n nodes from index
+method	func_80112260	project	tentative	Path: projects a position on the path with blended direction and node flag
+method	func_80112654	getNodeDirection	tentative	Path: direction at a node (mean of its two segments)
+method	func_80112818	findNearestNode	tentative	Path: node nearest to a position
+method	func_8011293C	climbToNearestNode	tentative	Path: nearest node by recursive hill climbing from a start node
+method	func_80112AE4	getSegmentDirection	tentative	Path: direction of a segment
+method	func_80112B78	setNodeFlag	tentative	Path: sets a node's flag byte
+method	func_80112B88	getNodeFlag	tentative	Path: a node's flag byte
+method	func_80112B9C	setNode	tentative	Path: sets a node's position
+method	func_80112BE0	getNode	tentative	Path: a node's position (index clamped)
+method	func_80112C74	getNodeDistance	tentative	Path: path length up to a node
+method	func_80112CA4	grow	tentative	Path: addNodes(n) when n is not 0
+method	func_80112CC4	getTension	tentative	Path: spline tension
+method	func_80112CD0	setTension	tentative	Path: sets the spline tension
+method	func_80112CEC	setRelative	tentative	Path: makes the nodes relative to an origin, or absolute again
+method	func_80112DA0	getLength	tentative	Path: total length
+method	func_80112DE8	getPointInSegment	tentative	Path: point at a distance into a segment
+method	func_80112E90	copy	tentative	Path: copies another path's nodes and flags (tu_BFF50 copies record paths)
+method	func_80112F78	assign	tentative	Path: the same body as copy, a second copy routine (no callers)
+method	func_80113068	translate	tentative	Path: moves a relative path's nodes by an offset
+tu	src/seg2/tu_D9920	src/seg2/path	tentative	holds Path
+class	Unk_801133E8	GroundTable	named	string "LEVELS\\GROUND.PGB" (tu_86D20 reads it into this table); entries by material name
+class	Unk_801131D0	GroundType	tentative	one GroundTable entry: two 8-character names and the ground's parameters
+method	func_80113210	getEntry	tentative	GroundTable: entry by index
+method	func_80113244	findByName	tentative	GroundTable: entry whose name matches (strnicmp 8); GroundModel links materials to it
+method	func_801132D0	freeEntries	tentative	GroundTable: frees the entries
+method	func_8011330C	allocEntries	tentative	GroundTable: allocates n entries
+method	func_801133A0	load	tentative	GroundTable: reads the table from a file (tu_8F360's reader)
+data	D_80129050	gGroundTable	named	the GroundTable read from "LEVELS\\GROUND.PGB" (set by its constructor)
+tu	src/seg2/tu_DB5B0	src/seg2/ground_table	named	holds GroundTable (GROUND.PGB)
+class	Unk_80113994	Region	tentative	sphere an object watches: entering/leaving sends EV_EnterRegion (0x38)/EV_LeaveRegion (0x39); vocabulary REGION
+method	func_80113400	attachTo	tentative	Region: sets the parent object, keeping the world centre
+method	func_801135A4	contains	tentative	Region: point inside the sphere
+method	func_801136E0	setWorldPos	tentative	Region: sets the centre in world space
+method	func_801137C0	getWorldPos	tentative	Region: the centre in world space
+method	func_80113894	setAttached	tentative	Region: attach/detach (flag bit 0), keeping the world centre
+method	func_801138F4	copy	tentative	Region: copies attachment, radius and centre from another
+method	func_80113940	copyAttached	tentative	Region: copies only the attached flag from another
+method	func_80113960	release	tentative	Region: empty; owners call it on each region before delete[]
+tu	src/seg2/tu_DB7E0	src/seg2/region	tentative	holds Region
+class	Unk_800BBAA0	Visual	tentative	base of the parts that drive a track object for a game object: the object models (tu_DE960 family) and the Master.EDB effects (tu_E1460 family)
+vslot	Unk_800BBAA0::vfunc1	init	tentative	Visual: empty; Effect::setup calls it after storing type, owner, record
+vslot	Unk_800BBAA0::vfunc2	release	tentative	Visual: releases what load/setup made (WorldObject unloads its track objects)
+vslot	Unk_800BBAA0::vfunc3	update	tentative	Visual: advances by `steps` (effects pass it down their list)
+vslot	Unk_800BBAA0::vfunc4	draw	tentative	Visual: draws (WorldObject subclasses through the render device)
+method	func_80113A28	getTrackObj	tentative	Visual: returns obj (no callers)
+tu	src/seg2/tu_DBDA0	src/seg2/visual	tentative	holds Visual
+class	Unk_800BC580	WorldObject	tentative	a GameObject's world object (S3: GameObject::setWorldObject): up to two track objects (one shown), loaded from its description; sphere, box and per-part collision
+vslot	Unk_800BC580::vfunc6	load	tentative	WorldObject: loads the track objects of a description and variant (binary flag)
+vslot	Unk_800BC580::vfunc7	collideSphere	tentative	WorldObject: bounding-sphere test against a world entity
+vslot	Unk_800BC580::vfunc8	collide	tentative	WorldObject: collision with another model (spheres, then oriented boxes), depth/normal/point
+vslot	Unk_800BC580::vfunc9	collideParts	tentative	WorldObject: finer test with one box per skeleton part (objects with a BBB file)
+vslot	Unk_800BC580::vfunc10	isAnimated	tentative	WorldObject: 0; AnimWorldObject 1; tu_C2F00 checks it before using the animation data and animEntity
+vslot	Unk_800BC580::vfunc11	showPart	tentative	WorldObject: shows objs[i] in place of the current one
+method	func_801178F4	setMaterialTable	tentative	WorldObject: sets every track object's material table (tu_C2F00)
+class	Unk_80117844	OrientedBox	tentative	centre, half extents and axes of a box (WorldObject's collision)
+func	func_80117844	Obb_Make	tentative	fills an OrientedBox from centre, extents and axes
+func	func_80116CD8	Obb_Intersect	tentative	separating-axis test of two OrientedBoxes: depth and normal of the smallest overlap, contact point
+tu	src/seg2/tu_DE960	src/seg2/world_object	tentative	holds WorldObject and its box test
+class	Unk_800BC330	VisWorldObject	tentative	WorldObject drawn as its GolVisModelEntity (track object unk24, render device vfunc36); made instead of StaticWorldObject when desc->unk90 is set
+tu	src/seg2/tu_DDCC0	src/seg2/vis_world_object	tentative	holds VisWorldObject
+class	Unk_800BC390	HiddenWorldObject	tentative	WorldObject that loads (mask 0x4F) but never draws; no constructor callers
+tu	src/seg2/tu_DDE30	src/seg2/hidden_world_object	tentative	holds HiddenWorldObject
+class	Unk_800BC3F0	WorldObjectFactory	tentative	GolNameTable that makes and loads the WorldObject kinds and deletes them
+method	func_80115B80	destroy	tentative	WorldObjectFactory: deletes a model
+method	func_80115C20	createCollision	tentative	WorldObjectFactory: new CollisionWorldObject, loaded
+method	func_80115C98	createPlayer	tentative	WorldObjectFactory: new PlayerWorldObject, loaded (tu_BA380 with the player)
+method	func_80115D10	createVis	tentative	WorldObjectFactory: new VisWorldObject, loaded
+method	func_80115D88	createAnim	tentative	WorldObjectFactory: new AnimWorldObject, loaded (most callers)
+method	func_80115E00	createStatic	tentative	WorldObjectFactory: new StaticWorldObject, loaded
+method	func_80115E78	detachDevice	tentative	WorldObjectFactory: clears render device and platform factory (session teardown)
+method	func_80115E84	attachDevice	tentative	WorldObjectFactory: takes the app's render device, platform factory and binary flag (session setup)
+method	func_80115EC0	getInstance	tentative	WorldObjectFactory: static, returns gWorldObjectFactory
+data	D_801294E0	gWorldObjectFactory	tentative	the WorldObjectFactory while it lives (set by its constructor)
+tu	src/seg2/tu_DDF60	src/seg2/world_object_factory	tentative	holds WorldObjectFactory
+class	Unk_800BC418	AnimWorldObject	tentative	WorldObject with an animated track object per part and each part's .ODB data; isAnimated 1
+vslot	Unk_800BC418::vfunc12	isPlayer	tentative	AnimWorldObject: 0; PlayerWorldObject (made only with the 0x554-byte player) answers 1
+method	func_8011634C	getPartData	tentative	AnimWorldObject: the shown part's .ODB table
+tu	src/seg2/tu_DE2B0	src/seg2/anim_world_object	tentative	holds AnimWorldObject ("ODB")
+class	Unk_800BC480	StaticWorldObject	tentative	WorldObject drawn as a model entity (render device vfunc35), resource mask 9/0xF
+tu	src/seg2/tu_DE740	src/seg2/static_world_object	tentative	holds StaticWorldObject
+class	Unk_800BC4E0	PlayerWorldObject	tentative	AnimWorldObject made only by tu_BA380's func_800F3B5C beside the player (Unk_800BA688, 0x554 bytes); isPlayer 1
+tu	src/seg2/tu_DE8C0	src/seg2/player_world_object	tentative	holds PlayerWorldObject
+class	Unk_800BC5E0	BillboardWorldObject	tentative	WorldObject drawn as its billboard (render device vfunc45), resource mask 0x106
+tu	src/seg2/tu_DFF10	src/seg2/billboard_world_object	tentative	holds BillboardWorldObject
+class	Unk_800BC640	CollisionWorldObject	tentative	WorldObject never drawn (mask 0x606: materials, model, bounding volume); tags each material with its GroundType by name
+tu	src/seg2/tu_E0080	src/seg2/collision_world_object	tentative	holds CollisionWorldObject
+class	GolFontBase_Bytes8	Bytes8	tentative	8 raw bytes copied as one: GolFontBase's position union and the 8-character material names CollisionWorldObject copies (not font-specific)
+class	Unk_80119048	Trail	tentative	ribbon trail behind a moving owner (track object unk3C of TrailEffect, S5's Unk_800BCA78): rows of points along straight and curved segments
+class	Unk_80119048_Params	TrailParams	tentative	the Trail's build parameters (platform, device, material, sections, width, steps, offsets); also TrailEffect::params
+method	func_80117E60	build	tentative	Trail: makes its model sized sections*steps rows of width points from TrailParams
+method	func_80118058	start	tentative	Trail: starts at a point and direction
+method	func_801181C4	writeRow	tentative	Trail: writes a row of vertices (offsets per point, jitter while flag 2)
+method	func_80118458	writeBatch	tentative	Trail: writes the command words of a batch (load, strip, start, end)
+method	func_801185F4	addCurve	tentative	Trail: adds a quadratic curved segment (control point pushed sideways and up)
+method	func_80118A94	clearJitter	tentative	Trail: clears the jitter table
+method	func_80118AAC	setJitter	tentative	Trail: sets the jitter table
+method	func_80118AC0	lerpPoint	tentative	Trail: point and colour at t between two
+method	func_80118BFC	draw	tentative	Trail: draws it once ended
+method	func_80118C3C	setColors	tentative	Trail: sets the three colours (TrailEffect passes gTrailColor0..2)
+method	func_80118C74	writeIndices	tentative	Trail: writes the strip indices
+method	func_80118D38	end	tentative	Trail: ends it (flag 1)
+method	func_80118DD8	addLine	tentative	Trail: adds a straight segment
+method	func_80118E6C	release	tentative	Trail: gives the model back to the platform (vfunc18)
+method	func_80118F60	clear	tentative	Trail: clears every field
+tu	src/seg2/tu_E0240	src/seg2/trail	tentative	holds Trail
+class	Unk_801158A8	TextRenderer	tentative	every game state's text drawer: three fonts (mfonts/tfonts/nfonts.mdf), colour tags F_BLACK..F_PURPLE, %S/%V codes; measures and draws strings
+func	func_80113A40	TextRenderer_Init	tentative	loads the three fonts' images ("GameData", "FONTS", "MAINFONT", "mfonts.mdf", "PAPER" "nfonts.mdf", "TITLE" "tfonts.mdf") and the colour tags
+func	func_80113FE0	TextRenderer_Release	tentative	releases what TextRenderer_Init made; every game state calls it before deleting the renderer
+method	func_801141E8	getGlyphIndex	tentative	TextRenderer: image index of a character in the current font (-1 when none)
+method	func_801142A0	drawShadowed	tentative	TextRenderer: draws a string twice, first black offset by 0.1 at scale+0.1, then in its colour
+method	func_8011450C	drawChar	tentative	TextRenderer: draws one character's image through the render device
+method	func_801148F4	drawCharAtObject	tentative	TextRenderer: draws one character placed by a track object's position (no callers)
+method	func_80114BB0	drawFormatted	tentative	TextRenderer: draws text with %S colour (%SBLK..%SPRP) and %V button (%VACC..%VBBT) codes
+method	func_80115248	countLines	tentative	TextRenderer: number of lines ("%C" breaks)
+method	func_801152B8	getFont	tentative	TextRenderer: current font index
+method	func_801152C4	getWidth	tentative	TextRenderer: width of a string
+method	func_801153F4	getGlyphImage	tentative	TextRenderer: image of a character in the current font
+method	func_8011549C	drawClipped	tentative	TextRenderer: draws only the characters whose position lies in [lo, hi]
+method	func_801155A8	getGlyphBearing	tentative	TextRenderer: minus the left extent of a character's image (no callers)
+method	func_8011562C	getAdvance	tentative	TextRenderer: advance of a character (width/10 * scale)
+method	func_801156B4	draw	tentative	TextRenderer: draws a string character by character
+method	func_801157BC	drawAtObject	tentative	TextRenderer: draws a string with drawCharAtObject (no callers)
+data	D_80129060	gTextRenderer	tentative	the TextRenderer while it lives
+data	D_80129064	gTextColorNames	tentative	pointers to "F_BLACK".."F_PURPLE", the colour tag names TextRenderer_Init looks up
+data	D_80129080	gMainFontGlyphs	tentative	font 0's glyph table by character (images from mfonts.mdf)
+data	D_801291F4	gTitleFontGlyphs	tentative	font 1's glyph table by character (images1, from "TITLE" tfonts.mdf)
+data	D_80129368	gPaperFontGlyphs	tentative	font 2's glyph table by character (images2, from "PAPER" nfonts.mdf)
+data	D_800BBCD4	sMainFontImageNames	tentative	64 image names "FUA".."FSYQUOT" of the main font
+data	D_800BBF24	sPaperFontImageNames	tentative	47 image names "FNUA".."FNSLASH" of the paper font (nfonts.mdf)
+data	D_800BC130	sTitleFontImageNames	tentative	47 image names "FTUA".."FTSLASH" of the title font (tfonts.mdf)
+tu	src/seg2/tu_DBE20	src/seg2/text_renderer	tentative	holds TextRenderer, its glyph tables and font image names
+class	Unk_800BC6D0	Effect	tentative	base of the seven effect classes EffectMaster::create makes from Master.EDB records (types 0x10000..0x70000); "Effect" occurs only in a libmus comment
+vslot	Unk_800BC6D0::vfunc6	setup	tentative	Effect: stores type, owner and record, then Visual::init (subclasses copy their record's fields)
+vslot	Unk_800BC6D0::vfunc7	enable	tentative	Effect: empty; ModelEffect shows, PaletteCycleEffect cycles, ParticleEffect emits while enabled
+vslot	Unk_800BC6D0::vfunc8	disable	tentative	Effect: empty; clears the subclasses' `enabled`
+vslot	Unk_800BC6D0::vfunc9	activate	tentative	Effect: on flag = 1 (tu_C2F00 activates each script effect it makes); update then asks the master for a resource
+vslot	Unk_800BC6D0::vfunc10	deactivate	tentative	Effect: on flag = 0; update then gives the resource back
+vslot	Unk_800BC6D0::vfunc11	takeResource	tentative	Effect: holds a resource handle from a resource list (released at once when not active)
+vslot	Unk_800BC6D0::vfunc12	releaseResource	tentative	Effect: tells the master and drops the handle
+method	func_80119280	getPriority	tentative	Effect: priority (orders the slots of a resource list)
+method	func_8011928C	isRunning	tentative	Effect: active and holding a resource
+method	func_801192A8	hasResource	tentative	Effect: holding a resource
+method	func_801192B4	isActive	tentative	Effect: the on flag
+method	func_801192C0	getNext	tentative	Effect: next effect of the same owner
+method	func_801192CC	setNext	tentative	Effect: sets next
+method	func_801192D4	getRecord	tentative	Effect: the Master.EDB record it was made from
+tu	src/seg2/tu_E1460	src/seg2/effect	tentative	holds Effect
+class	Unk_800BC740	EffectType4	tentative	effect of Master.EDB type 0x40000 (EffectMaster::create): every override only calls the base (S5's EffectType1 style)
+tu	src/seg2/tu_E16D0	src/seg2/effect_type4	tentative	holds EffectType4
+class	Unk_801198C8	EffectMaster	tentative	the one effect manager: reads "Master.EDB" (directory "OBF") into the EffectDatabase, keeps the resource lists, makes and destroys effects
+method	func_80119430	create	tentative	EffectMaster: makes the effect for the record of a name (switch on the record type), setup(type, owner, record)
+method	func_801195D8	onResourceReleased	tentative	EffectMaster: empty; Effect::releaseResource calls it
+method	func_801195E0	requestResource	tentative	EffectMaster: empty; an active effect without a resource calls it each update
+method	func_801195E8	destroy	tentative	EffectMaster: release, then delete an effect
+method	func_80119638	newTrailEffect	tentative	EffectMaster: new TrailEffect (unused)
+method	func_8011965C	newModelEffect	tentative	EffectMaster: new ModelEffect (unused)
+method	func_80119680	newEffectType4	tentative	EffectMaster: new EffectType4 (unused)
+method	func_801196A4	newParticleEffect	tentative	EffectMaster: new ParticleEffect (unused)
+method	func_801196C8	newPaletteCycleEffect	tentative	EffectMaster: new PaletteCycleEffect (unused)
+method	func_801196EC	newEffectType2	tentative	EffectMaster: new EffectType2 (unused)
+method	func_80119710	newEffectType1	tentative	EffectMaster: new EffectType1 (unused)
+method	func_80119734	update	tentative	EffectMaster: passes the per-frame call to the resource lists (session frame)
+method	func_80119754	shutdown	tentative	EffectMaster: clears and deletes the resource lists, releases and deletes the records
+method	func_801197B8__12Unk_801198C8	loadResources	tentative	EffectMaster: loads what the used records need (directory "FX")
+method	func_80119818__12Unk_801198C8	init	tentative	EffectMaster: makes the database and the resource lists, reads "Master.EDB" in "OBF"
+data	D_80129570	gEffectMaster	tentative	the EffectMaster while it lives (set by its constructor)
+tu	src/seg2/tu_E1810	src/seg2/effect_master	tentative	holds EffectMaster ("Master.EDB", "OBF", "FX")
+class	Unk_800BC810	ModelEffect	tentative	effect of Master.EDB type 0x50000 (record ModelEffectRecord, S5): shows a model resource from list 1 at its owner while enabled
+tu	src/seg2/tu_E1CC0	src/seg2/model_effect	tentative	holds ModelEffect
+class	Unk_800BC880	PaletteCycleEffect	tentative	effect of Master.EDB type 0x60000 (record PaletteCycleRecord, S5): rotates palette entries first..last of an owner texture every period
+method	func_8011A050	cycle	tentative	PaletteCycleEffect: moves the palette entries down one and the first to the end
+tu	src/seg2/tu_E2430	src/seg2/palette_cycle_effect	tentative	holds PaletteCycleEffect
+class	Unk_800BC8F8	ParticleEffect	tentative	effect of Master.EDB type 0x30000 (record ParticleEffectRecord, S5): steps a list-2 particle system at its owner, emits every period while enabled
+method	func_8011A580	emitText	tentative	ParticleEffect: lays a string out one character particle at a time along the owner's facing ("KAPOW", "SMACK", "OW", "CRASH" from tu_CA860)
+method	func_8011A760	emit	tentative	ParticleEffect: emits one particle (a character, or -1 for a plain one)
+method	func_8011AE30	getHeight	tentative	ParticleEffect: unk28, the particle height it passes to setShapeAndMaterial
+method	func_8011AE3C	getWidth	tentative	ParticleEffect: unk20, the particle width it passes to setShapeAndMaterial
+method	func_8011AE48	setHeight	tentative	ParticleEffect: sets unk28 (unused)
+method	func_8011AE50	setWidth	tentative	ParticleEffect: sets unk20 (unused)
+tu	src/seg2/tu_E27E0	src/seg2/particle_effect	tentative	holds ParticleEffect
+class	Unk_800BC960	EffectType2	tentative	effect of Master.EDB type 0x20000 (record EffectType2Record, S5): every override only calls the base
+tu	src/seg2/tu_E3240	src/seg2/effect_type2	tentative	holds EffectType2
+class	Unk_8011AFC4	EffectRecord	tentative	base of the Master.EDB records (and of EffectDatabase): used flag, loaded handles, 8-character name, type word
+tu	src/seg2/tu_E3380	src/seg2/effect_record	tentative	holds EffectRecord's constructor and destructor
+class	Unk_8011B00C	EffectType4Record	tentative	Master.EDB record of type 0x40000 (effect EffectType4), S5's EffectType2Record style
+class	Unk_8011B00C_Sub	EffectRecordVec3	tentative	x/y/z the records hold (offsets, ParticleEffect::offset), cleared z first; a type of its own, not EffectType4Record's
+tu	src/seg2/tu_E33D0	src/seg2/effect_type4_record	tentative	holds EffectType4Record
+class	Unk_8011C070	EffectDatabase	tentative	the Master.EDB record database (one instance): growable array of EffectRecords added by Edb_Read, found by name, loaded and released per type
+method	func_8011B070	releaseAll	tentative	EffectDatabase: releases each record by type and deletes them all
+method	func_8011B21C	loadUsed	tentative	EffectDatabase: purges the unused records, loads the rest by type
+method	func_8011B3E8	loadParticle	tentative	EffectDatabase: type 0x30000: texture set and particle handle into list 2
+method	func_8011B4B8	loadTrail	tentative	EffectDatabase: type 0x70000: count trail handles into list 5
+method	func_8011B5C4	releaseModel	tentative	EffectDatabase: type 0x50000 release
+method	func_8011B618	loadModel	tentative	EffectDatabase: type 0x50000: one model handle into list 1
+method	func_8011B6A4	releaseType4	tentative	EffectDatabase: type 0x40000 release (empty)
+method	func_8011B6AC	loadType4	tentative	EffectDatabase: type 0x40000 load (empty)
+method	func_8011B6B4	releaseTrail	tentative	EffectDatabase: type 0x70000 release
+method	func_8011B780	releaseParticle	tentative	EffectDatabase: type 0x30000 release
+method	func_8011B804	releasePaletteCycle	tentative	EffectDatabase: type 0x60000 release (empty)
+method	func_8011B80C	loadPaletteCycle	tentative	EffectDatabase: type 0x60000 load (empty)
+method	func_8011B814	releaseType2	tentative	EffectDatabase: type 0x20000 release (empty)
+method	func_8011B81C	loadType2	tentative	EffectDatabase: type 0x20000 load (empty)
+method	func_8011B824	releaseType1	tentative	EffectDatabase: type 0x10000 release (empty)
+method	func_8011B82C	loadType1	tentative	EffectDatabase: type 0x10000 load (empty)
+method	func_8011B834	purgeUnused	tentative	EffectDatabase: deletes the records no effect used (unused alone; inlined in loadUsed)
+method	func_8011B8D8	addType1	tentative	EffectDatabase: new EffectType1Record under a name (Edb_Read)
+method	func_8011B9A8	addType2	tentative	EffectDatabase: new EffectType2Record under a name
+method	func_8011BA78	addPaletteCycle	tentative	EffectDatabase: new PaletteCycleRecord under a name
+method	func_8011BB48	addTrail	tentative	EffectDatabase: new TrailEffectRecord under a name
+method	func_8011BC18	addParticle	tentative	EffectDatabase: new ParticleEffectRecord under a name
+method	func_8011BCE8	addModel	tentative	EffectDatabase: new ModelEffectRecord under a name
+method	func_8011BDB8	addType4	tentative	EffectDatabase: new EffectType4Record under a name
+method	func_8011BE88	add	tentative	EffectDatabase: adds an existing record under a name
+method	func_8011BF40	findByName	tentative	EffectDatabase: record of a name (tu_E1810, tu_8D9F0, tu_90C10)
+method	func_8011BFD4	grow	tentative	EffectDatabase: grows the array by 20 (unused alone; inlined in the adders)
+method	func_8011C048	init	tentative	EffectDatabase: empty; EffectMaster::init calls it after new
+data	D_80129580	gEffectDatabase	tentative	the EffectDatabase while it lives (set by its constructor)
+tu	src/seg2/tu_E3450	src/seg2/effect_database	tentative	holds EffectDatabase
+data	D_800BB620	sForwardMotionUp	tentative	function-static const Vec3f worldUp {0, 0, 1} of ForwardMotion::update
+data	D_800BB830	sStationaryMotionUp	tentative	function-static const Vec3f worldUp {0, 0, 1} of StationaryMotion::start
+data	D_800BB880	sStrictPathMotionUp	tentative	function-static const Vec3f worldUp {0, 0, 1} of StrictPathMotion::update
+data	D_800BB8EC	sWanderMotionUp	tentative	{0, 0, 1} of WanderMotion's asm update (same pattern as the other motions' worldUp)
+data	D_800BB970	sAnimationMotionUp	tentative	{0, 0, 1} of AnimationMotion's asm functions (same pattern)
+data	D_800BBA2C	gPathUp	tentative	const Vec3f (0, 0, 1) Path::rotateAbout turns about (declared in tu_D9920.h)
+data	D_800BC7D0	sModelEffectUp	tentative	Vec3f up vector of ModelEffect's asm update
