@@ -14,7 +14,7 @@
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `func_8010F690` | vfunc3: takes centre, speed, rate | vtable | asm | |
+| `func_8010F690` | vfunc3: takes centre, speed, rate | vtable | NON_MATCHING tier 3 (0x1E0 vs 0x1F0) | |
 | `func_8010F880` | vfunc4: circles | vtable | asm | |
 | `func_80110154` | destructor | | matching (`.set` alias) | `_._12Unk_800BB930` |
 | `func_80110178` | constructor (kind 0x30) | tu_D5370 | matching (asm label) | `__12Unk_800BB930` |
@@ -22,6 +22,6 @@
 ## Reported to the coordinator
 - Renames (auto): `D_800BB930 -> _vt.12Unk_800BB930`, `func_80110154 -> _._12Unk_800BB930`,
   `func_80110178 -> __12Unk_800BB930`.
-- Left as asm: `func_8010F690`, `func_8010F880` (no drafts).
+- Left as asm: `func_8010F880` (no draft).
 - tu_BFF50's class (R1): `func_800F9550(index)` returns `&spheres[index]` (0x78, 0x18-byte
   `Unk_80113994`), `func_800F9ECC` its byte 0x67.

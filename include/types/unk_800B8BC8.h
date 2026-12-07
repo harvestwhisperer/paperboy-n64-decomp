@@ -10,6 +10,7 @@
 
 class Unk_800B9300;
 class Unk_80113180;
+class Unk_80113994;
 
 // What 0x70 of Unk_800B8BC8 points to: a name at 0x2C, a count at 0x90 (tu_D04A0), flags at 0x98.
 struct Unk_800B8BC8_Sub {
@@ -87,6 +88,8 @@ class Unk_800B8BC8 : public Unk_800B4700 {
     void func_800FA530() asm("func_800FA530");               // clears flags bit 0
     f32 func_800FA2E8() asm("func_800FA2E8");                // the world object's radius
     s32 func_800F9820() asm("func_800F9820");
+    u8 func_800F9ECC() asm("func_800F9ECC");                       // whether it has spheres (0x67)
+    Unk_80113994* func_800F9550(s32 index) asm("func_800F9550");  // its sphere `index` (0x78)
     Unk_80113180* func_800F9568(s32 index) asm("func_800F9568"); // &paths[index]
     s32 func_800F9850() asm("func_800F9850");
     s32 func_800F7DC0(Unk_800B8BC8* other, f32* depth, Vec3f* normal, Vec3f* point) asm("func_800F7DC0");

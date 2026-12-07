@@ -167,3 +167,5 @@ func_801152C4,src/seg2/tu_DBE20,3,unverified draft (0x154 vs 0x130); its 10.0 is
 func_8011549C,src/seg2/tu_DBE20,1,this and dev in swapped saved registers
 func_801156B4,src/seg2/tu_DBE20,3,unverified draft (0x11C vs 0x108)
 func_801157BC,src/seg2/tu_DBE20,2,register allocation and the loop's length copy (0xBC vs 0xC0)
+func_8011562C,src/seg2/tu_DBE20,2,branch layout of the three tables; its 10.0 is the stub D_800BC324
+func_8010F690,src/seg2/tu_D7A70,3,unverified draft (0x1E0 vs 0x1F0)

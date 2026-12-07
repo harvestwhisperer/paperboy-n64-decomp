@@ -472,7 +472,27 @@ INCLUDE_ASM("src/seg2/tu_DBE20", func_801155A8);
 
 INCLUDE_RODATA("src/seg2/tu_DBE20", D_800BC324);
 
+#ifdef NON_MATCHING
+// The advance of character `ch`: its width in tenths of the scale.
+f32 Unk_801158A8::func_8011562C(s8 ch) {  // differs: unverified draft; its 10.0 is the stub D_800BC324
+    Unk_801158A8_Glyph* glyphs;
+    f32 w = 0.0f;
+
+    if (font == 0) {
+        glyphs = D_80129080;
+    } else if (font == 1) {
+        glyphs = D_801291F4;
+    } else if (font == 2) {
+        glyphs = D_80129368;
+    } else {
+        return w / 10.0f * scale;
+    }
+    w = glyphs[ch].width;
+    return w / 10.0f * scale;
+}
+#else
 INCLUDE_ASM("src/seg2/tu_DBE20", func_8011562C);
+#endif
 
 #ifdef NON_MATCHING
 // Draws `str` at (x, y), each character after the advance of those before it.
