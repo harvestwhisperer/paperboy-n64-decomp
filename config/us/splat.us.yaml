@@ -1474,6 +1474,7 @@ segments:
     vram: 0x80129690
     subsegments:
       - [0xF19C0, .rodata, src/seg3/tu_F5430]
+      - [0xF1A5C, rodatabin, pad/seg3_8012972C]
       - [0xF1A60, .rodata, src/seg3/tu_F5C80]
       - [0xF1D90, .rodata, src/seg3/tu_F9800]
       - [0xF1EE0, .rodata, src/seg3/tu_FA220]

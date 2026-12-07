@@ -1000,3 +1000,4 @@ pad/seg2_80129574,pad,,,split,linker padding after tu_E1810's .data
 pad/seg2_800B7DB8,pad,,,split,linker padding after tu_B1680's .rodata
 pad/seg2_800B1B88,pad,,,split,linker padding after tu_885D0's .rodata
 pad/seg2_800BC9C8,pad,,,split,linker padding after tu_E3240's .rodata
+pad/seg3_8012972C,pad,,,split,linker padding after tu_F5430's .rodata
