@@ -25,4 +25,7 @@ class Unk_80001A10 : public Unk_800400C0 {};
 // paperboy-n64's Corella: the parser GolModelBase reads text models with (tu_23450).
 class Unk_80001BF8 : public Unk_800400C0 {};
 
+// The parser the `.emb` set Unk_80129ED0 reads text files with (tu_FD0A0).
+class Unk_80129E20 : public Unk_800400C0 {};
+
 #endif

@@ -681,3 +681,9 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   the pointer from `this` after each store (no type-based aliasing); the ROM's single load came
   from a `static inline` helper taking the pointer (`setDistances(sound, min, max)`,
   `setVelocity(sound, &vel)`, tu_FAC90).
+- In a token-parsing loop, `u8field = parser->readFloat() * 256.0f;` lets loop.c hoist the 256.0f
+  literal into `$f20` (saved, frame grows); `(s32)(f * 256.0f)` keeps the load in its case, as the
+  ROM has (`func_80135800`).
+- Stack arguments the ROM loads all before storing any (five `lwc1`, then five `swc1`) come from
+  inline getters (`d->getWidth()`): a call argument is pre-evaluated into a register, a plain
+  field read is stored as it is loaded (`func_80134834`).
