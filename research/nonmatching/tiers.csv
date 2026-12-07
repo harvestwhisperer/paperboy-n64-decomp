@@ -349,3 +349,7 @@ func_800FF434,src/seg2/tu_C2F00,2,vector copies
 func_800FF5D4,src/seg2/tu_C2F00,2,vector copies
 func_801014B4,src/seg2/tu_C2F00,2,the random index
 func_800CC924,src/seg2/tu_94AA0,1,the ROM passes 0 in $a1 to func_800F6D74 (declared without arguments)
+func_801455C8,src/seg3/tu_10B520,2,register allocation (the index and the radius pointer) and stack slots; the bindings loop computes the slot's material table before the track
+func_80146388,src/seg3/tu_10B520,1,the animation set is loaded into its saved register directly; the ROM copies it from $a0
+func_8014669C,src/seg3/tu_10B520,1,&pos is set up at the top of the function; the ROM sets it up before the billboard loop
+func_80146AC4,src/seg3/tu_10B520,1,the slot's material table is computed before the track address

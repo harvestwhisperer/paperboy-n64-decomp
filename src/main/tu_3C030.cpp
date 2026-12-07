@@ -205,7 +205,7 @@ INCLUDE_RODATA("src/main/tu_3C030", D_80003ABC);
 
 // Frees the base's data, then every resource array.
 void Unk_80003AD8::vfunc7() {
-    func_801437B4();
+    Unk_8012CF40::vfunc7();
     if (cameras != NULL) {
         delete[] cameras;
         cameras = NULL;
