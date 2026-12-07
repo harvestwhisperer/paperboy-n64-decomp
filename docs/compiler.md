@@ -677,3 +677,7 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - Stores of parameters to fields come out in the scheduler's order: the ROM's stack-argument load
   ahead of an earlier store needed the stack argument's assignment written first
   (`this->movies = movies; this->sound = sound;`, `func_8012DC50`).
+- Two stores through a member pointer (`sound->minDist2 = ...; sound->maxDist2 = ...;`) reload
+  the pointer from `this` after each store (no type-based aliasing); the ROM's single load came
+  from a `static inline` helper taking the pointer (`setDistances(sound, min, max)`,
+  `setVelocity(sound, &vel)`, tu_FAC90).

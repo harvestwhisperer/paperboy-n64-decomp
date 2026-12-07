@@ -1,25 +1,124 @@
 #include "common.h"
+#include "types/unk_80129C10.h"
+#include "types/unk_801299F0.h"
+#include "types/gol_file_parser.h"
+#include "types/audio.h"
+#include "types/unk_800041F0.h"
 
 INCLUDE_RODATA("src/seg3/tu_FA860", D_80129C10);
 
-INCLUDE_ASM("src/seg3/tu_FA860", func_80132530);
+// The constructor stores the vtable by its compiler name.
+asm(".set _vt.12Unk_80129C10, D_80129C10");
 
-INCLUDE_ASM("src/seg3/tu_FA860", func_80132604);
+// Starts the effect on a voice of the bank.
+void Unk_80129C10::vfunc2() {
+    if (voice == NULL) {
+        voice = bank->vfunc6(effect);
+        voice->vfunc4(volume);
+        voice->vfunc5(pan);
+        voice->vfunc6(pitch);
+        voice->vfunc7(priority);
+        voice->vfunc1(loop);
+    }
+}
 
-INCLUDE_ASM("src/seg3/tu_FA860", func_80132660);
+// Stops the element once its voice has finished.
+void Unk_80129C10::func_80132604() {
+    if (voice != NULL && voice->vfunc3() == 0) {
+        vfunc7();
+    }
+}
 
-INCLUDE_ASM("src/seg3/tu_FA860", func_801326AC);
+// Gives the voice back to the bank.
+void Unk_80129C10::vfunc7() {
+    if (voice != NULL) {
+        bank->vfunc7(voice);
+        voice = NULL;
+    }
+}
 
-INCLUDE_ASM("src/seg3/tu_FA860", func_801326EC);
+void Unk_80129C10::func_801326AC() {
+    bank = NULL;
+    voice = NULL;
+    priority = 0;
+    pan = 0.0f;
+    loop = 0;
+    effect = 0;
+    volume = 1.0f;
+    pitch = 1.0f;
+    func_8012D5A4();
+}
 
-INCLUDE_ASM("src/seg3/tu_FA860", func_80132800);
+// Parses one of the sound tokens (0x30..0x35); FALSE for any other.
+s32 Unk_80129C10::func_801326EC(GolFileParser* parser, Unk_801299F0* player, s32 token) {
+    u32 index;
 
-INCLUDE_RODATA("src/seg3/tu_FA860", D_80129C70);
+    switch (token) {
+        case 0x30:
+            index = parser->readInt();
+            if (index >= player->soundBankCount) {
+                parser->parseError(0xF);
+            }
+            bank = player->soundBanks[index];
+            effect = parser->readInt();
+            break;
+        case 0x31:
+            priority = parser->readInt();
+            break;
+        case 0x32:
+            volume = parser->readFloat();
+            break;
+        case 0x33:
+            pitch = parser->readFloat();
+            break;
+        case 0x34:
+            pan = parser->readFloat();
+            break;
+        case 0x35:
+            loop = 1;
+            break;
+        default:
+            return FALSE;
+    }
+    return TRUE;
+}
 
-INCLUDE_ASM("src/seg3/tu_FA860", func_801328D0);
+// Parses the element's block; a sound element needs a bank.
+void Unk_80129C10::func_80132800(GolFileParser* parser, Unk_801299F0* player) {
+    s32 token;
 
-INCLUDE_ASM("src/seg3/tu_FA860", func_801328FC);
+    if (bank != NULL) {
+        func_801326AC();
+    }
+    parser->expectToken(5);
+    while ((token = parser->nextToken()) != 6) {
+        if (!func_801326EC(parser, player, token)) {
+            parser->parseError(0);
+        }
+    }
+    if (bank == NULL) {
+        parser->parseError(0x13);
+    }
+}
 
-INCLUDE_ASM("src/seg3/tu_FA860", func_80132938);
+void Unk_80129C10::func_801328D0() {
+    bank = NULL;
+    voice = NULL;
+    priority = 0;
+    pan = 0.0f;
+    loop = 0;
+    effect = 0;
+    volume = 1.0f;
+    pitch = 1.0f;
+}
 
+Unk_80129C10::Unk_80129C10() {
+    func_801328D0();
+}
+
+s32 Unk_80129C10::func_80132938() {
+    return bank != NULL;
+}
+
+// The compiler's implicit destructor (_._12Unk_80129C10), emitted with the vtable.
 INCLUDE_ASM("src/seg3/tu_FA860", func_80132944);
