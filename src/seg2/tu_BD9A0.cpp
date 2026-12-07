@@ -1,6 +1,6 @@
 #include "common.h"
-#include "types/unk_80128FD8.h"
-#include "types/unk_800F7678.h"
+#include "types/unk_800BA688.h"
+#include "types/unk_800F79A8.h"
 #include "types/unk_800B9300.h"
 #include "types/unk_800CFBA0.h"
 #include "types/unk_800B4860.h"
@@ -15,9 +15,9 @@
 
 // Adds `obj` to the slot's objects, taking it out of its previous slot's (after the first).
 #ifdef NON_MATCHING
-void Unk_800F7678_Entry::func_800F55C0(Unk_800B9300* obj) {  // differs: the search loop and the array growth are laid out differently (0x18 bytes shorter)
+void Unk_800F79A8_Entry::func_800F55C0(Unk_800B9300* obj) {  // differs: the search loop and the array growth are laid out differently (0x18 bytes shorter)
     D_80128720->dirty = 1;
-    Unk_800F7678_Entry* prev = obj->func_80100DB8();
+    Unk_800F79A8_Entry* prev = obj->func_80100DB8();
     u32 i = 1;
     if (prev != NULL) {
         D_80128720->dirty = 1;
@@ -49,9 +49,9 @@ INCLUDE_ASM("src/seg2/tu_BD9A0", func_800F55C0);
 
 // Adds `obj` to the slot's second list, taking it out of its previous slot's.
 #ifdef NON_MATCHING
-void Unk_800F7678_Entry::func_800F5708(Unk_800B9300* obj) {  // differs: the search loop and the array growth are laid out differently
+void Unk_800F79A8_Entry::func_800F5708(Unk_800B9300* obj) {  // differs: the search loop and the array growth are laid out differently
     D_80128720->dirty = 1;
-    Unk_800F7678_Entry* prev = obj->func_80100DB8();
+    Unk_800F79A8_Entry* prev = obj->func_80100DB8();
     if (prev != NULL) {
         D_80128720->dirty = 1;
         for (u32 i = 0; i < prev->objCountB; i++) {
@@ -83,7 +83,7 @@ INCLUDE_ASM("src/seg2/tu_BD9A0", func_800F5708);
 
 // A paper delivered to a subscriber's house: "NICE" / "DELIVERY", 250 points, message
 // 0x47 to the house's objects and the player, sound 0xAB.
-void Unk_800F7678_Entry::func_800F5858() {
+void Unk_800F79A8_Entry::func_800F5858() {
     if (delivered == 0 && bonus == 0 && subscriber != 0) {
         D_80128FD8->func_80105EB4("NICE");
         D_80127330->unk68 += 250;
@@ -109,7 +109,7 @@ void Unk_800F7678_Entry::func_800F5858() {
 
 // A paper thrown `dist` feet into the house: the distance's text ("PERFECT" up to 30 feet),
 // 500 points and the sound of its rank, message 0x48, sound 0xAC.
-void Unk_800F7678_Entry::func_800F59C4(f32 dist) {
+void Unk_800F79A8_Entry::func_800F59C4(f32 dist) {
     if (delivered == 0 && bonus == 0 && subscriber != 0) {
         char text[0x18];
         s32 rank;
@@ -167,7 +167,7 @@ void Unk_800F7678_Entry::func_800F59C4(f32 dist) {
 // Hides the house's objects not shown today: flags 1/2/4 (subscribers) and 0x10/0x20
 // (others) in each object's unkCC; the first object's 0x10/0x20 are ignored.
 #ifdef NON_MATCHING
-void Unk_800F7678_Entry::func_800F5CF8() {  // differs: the flag tests' branch layout
+void Unk_800F79A8_Entry::func_800F5CF8() {  // differs: the flag tests' branch layout
     s32 skip = D_8006AB10->unk20;
     for (u32 i = 0; i < objCountA; i++) {
         Unk_800B9300* obj = objsA[i];
@@ -209,14 +209,14 @@ INCLUDE_ASM("src/seg2/tu_BD9A0", func_800F5CF8);
 #endif
 
 // Plays sound `id` on the objects.
-void Unk_800F7678_Entry::func_800F5E20(s32 id) {
+void Unk_800F79A8_Entry::func_800F5E20(s32 id) {
     for (u32 i = 0; i < objCountA; i++) {
         Unk_800B9300* o = objsA[i];
         o->vfunc44(id);
     }
 }
 
-void Unk_800F7678_Entry::func_800F5E98(s32 id) {
+void Unk_800F79A8_Entry::func_800F5E98(s32 id) {
     for (u32 i = 0; i < objCountA; i++) {
         Unk_800B9300* o = objsA[i];
         o->vfunc43(id);

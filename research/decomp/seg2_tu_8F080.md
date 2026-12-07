@@ -11,7 +11,7 @@
 - Data owned: `.rodata` `D_800B4510` (`"ODB"`), `jtbl_800B4518` (both `literal`), then junk in
   us only (`pad/seg2_800B452C`, empty in pal).
 - Types: `include/types/unk_800C6CA0.h`: placeholders for tu_BA380's object
-  (`Unk_800C6CA0`), its record (`_Record`) and tu_B38C0's table (`Unk_800EB46C`), with only the
+  (`Unk_800C6CA0`), its record (`_Record`) and tu_B38C0's table (`Unk_800EB3C8`), with only the
   members this reader uses.
 - The switch has an empty `case 0x2B` (any value below 0x2C with an empty body gives the ROM's
   decision tree, which tests `< 0x2D` after `== 0x2C`).
@@ -24,5 +24,5 @@
 | `func_800C6F70` | identity | none | matching | |
 
 ## Reported to the coordinator
-- `Unk_800C6CA0` is tu_BA380's class (methods `func_800F46DC`, `func_800F4710`), `Unk_800EB46C`
+- `Unk_800C6CA0` is tu_BA380's class (methods `func_800F46DC`, `func_800F4710`), `Unk_800EB3C8`
   tu_B38C0's (`func_800EB46C`, `func_800EB484`): their owners should take these placeholders over.

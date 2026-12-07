@@ -6,7 +6,7 @@
 
 struct Unk_800F252C;
 class Unk_800B8BC8;
-class Unk_80128FD8;
+class Unk_800BA688;
 class Unk_800BC8F8;
 
 #ifdef __cplusplus

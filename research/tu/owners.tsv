@@ -2232,7 +2232,7 @@ us_vram	name	section	tu	basis	referenced_by
 800BA648	jtbl_800BA648	rodata	src/seg2/tu_CA860	ref	src/seg2/tu_CA860
 800BA67C	D_800BA67C	rodata	src/seg2/tu_CA860	ref	src/seg2/tu_CA860
 800BA680	D_800BA680	rodata	src/seg2/tu_CA860	ref	src/seg2/tu_CA860
-800BA688	_vt.12Unk_80128FD8	rodata	src/seg2/tu_CA860	ref	src/seg2/tu_CA860
+800BA688	_vt.12Unk_800BA688	rodata	src/seg2/tu_CA860	ref	src/seg2/tu_CA860
 800BA870	D_800BA870	rodata	src/seg2/tu_CA860	ref	src/seg2/tu_CA860
 800BA874	D_800BA874	rodata	src/seg2/tu_CA860	ref	src/seg2/tu_CA860
 800BA878	D_800BA878	rodata	src/seg2/tu_CA860	ref	src/seg2/tu_CA860

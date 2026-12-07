@@ -22,9 +22,9 @@
 ## Functions (ROM order)
 | Function | What | Status |
 |---|---|---|
-| `func_800DFCD0`..`func_800E30F8` (20) | house states from the level progress, the map camera and drawing, the markers' and the player's positions, the .scb/house tables, the update | asm (need `GameSubContext` 0x188..0x1AC as floats, `Unk_800CAFA0`'s 0xBC words, `Unk_800F7678`'s house records, the render device and camera classes) |
+| `func_800DFCD0`..`func_800E30F8` (20) | house states from the level progress, the map camera and drawing, the markers' and the player's positions, the .scb/house tables, the update | asm (need `GameSubContext` 0x188..0x1AC as floats, `Unk_800CAFA0`'s 0xBC words, `Unk_800F79A8`'s house records, the render device and camera classes) |
 | `func_800E3260` | counts the shown houses | matching |
-| `func_800E32B0`, `func_800E334C` | house states from `D_80128720` | asm (`Unk_800F7678::func_800F76DC`'s record) |
+| `func_800E32B0`, `func_800E334C` | house states from `D_80128720` | asm (`Unk_800F79A8::func_800F76DC`'s record) |
 | `func_800E33F8` | the 500 ms blinks, "NEIG" sound | matching |
 | `func_800E34E0`, `func_800E3824` | the "HVhers3" house | asm (`func_800F4E70`'s object) |
 | `func_800E35A4`, `func_800E3620` | count houses by unk70/unkE8 | matching |

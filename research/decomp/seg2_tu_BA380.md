@@ -27,7 +27,7 @@
 | `func_800F252C` | make a track object's game object | tu_94AA0, tu_96EA0, 6 more | asm (666 lines); takes a third argument (`unk4D4`) the declaration lacks | |
 | `func_800F2E90` | factory for kind 20 (with `"COLLIDE"`) | `func_800F252C` | asm | |
 | `func_800F2F98` | vfunc6: objects' vfunc28; holders within 128 of the player: `func_80101A30` | vtable | matching | |
-| `func_800F30DC` | object visible in this game mode | `func_800F3484` | asm: needs `Unk_801274A0::unk4`, `Unk_800F7678::unkB05` | |
+| `func_800F30DC` | object visible in this game mode | `func_800F3484` | asm: needs `Unk_801274A0::unk4`, `Unk_800F79A8::unkB05` | |
 | `func_800F31FC` | message 0x2E from objects within 50 units | tu_CA860 | asm: `Unk_800CB950` has no constructor from `Unk_800B4700*` | |
 | `func_800F3378` | `func_800F92BC(flags)` on all objects | tu_94AA0 | matching | |
 | `func_800F33E4` | sum of `func_80100FF0(0x41)` | tu_94AA0 | matching | |
@@ -61,5 +61,5 @@
 - `Unk_800F3CE8` (unk_800BC418.h) is `Unk_800C6CA0`; `Unk_800C6CA0` is 0x14 bytes.
 - `Unk_800F252C` is the game object `Unk_800B8BC8`; `func_800F252C` takes a third `s32`.
 - `Unk_800CEAC0`: 0x4 is the track object's `Unk_800C79C0*`, 0x8 its `u8` variant.
-- `Unk_801274A0`: 0x4 the game mode (0..2), 0x18 a flag; `Unk_800F7678`: 0xB05 a count.
+- `Unk_801274A0`: 0x4 the game mode (0..2), 0x18 a flag; `Unk_800F79A8`: 0xB05 a count.
 - `Unk_800CB950` needs a constructor from `Unk_800B4700*` for `func_800F31FC`.

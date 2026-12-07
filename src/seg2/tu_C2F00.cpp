@@ -1,6 +1,6 @@
 #include "common.h"
 #include "types/unk_80111504.h"
-#include "types/unk_80128FD8.h"
+#include "types/unk_800BA688.h"
 #include "types/unk_800B9300.h"
 #include "types/unk_800CFBA0.h"
 #include "types/unk_800BC418.h"
@@ -15,7 +15,7 @@
 #include "types/unk_800F1F80.h"
 #include "types/unk_800B8730.h"
 #include "types/unk_800F537C.h"
-#include "types/unk_800F7678.h"
+#include "types/unk_800F79A8.h"
 #include "types/unk_800BB200.h"
 #include "types/unk_8010D22C.h"
 #include "types/unk_80113180.h"
@@ -147,7 +147,7 @@ void Unk_800B9300::vfunc28() {
         func_801006EC();
     }
     if (slot != NULL && func_80101078(0x4C) != 0) {
-        Unk_800F7678_Entry* s = slot;
+        Unk_800F79A8_Entry* s = slot;
         u32 n = s->objCount;
         if (n < 2) {
             s->objs[n] = this;
@@ -196,7 +196,7 @@ void Unk_800B9300::func_800FAFEC() {  // differs: the timer array's construction
     }
     s32 key = script->func_800EC328(state);
     if (obj->vfunc10() != 0 && key != 0x27) {
-        anim = ((Unk_800EB46C*)((Unk_800BC418*)obj)->data)->func_800EB424(key);
+        anim = ((Unk_800EB3C8*)((Unk_800BC418*)obj)->data)->func_800EB424(key);
         if (anim != 0xFF) {
             obj->obj->animEntity->func_8001FEB8(anim);
         }
@@ -348,7 +348,7 @@ void Unk_800B9300::func_800FB67C() {  // differs: the message temporaries' layou
                         f32 dx = p.x - q.x;
                         f32 dy = p.y - q.y;
                         if (dx * dx + dy * dy <= nearDistSq) {
-                            D_80127304->func_800CB950(Unk_800CB950((Unk_80128FD8*)this, (Unk_80128FD8*)o, 0x33), 1);
+                            D_80127304->func_800CB950(Unk_800CB950((Unk_800BA688*)this, (Unk_800BA688*)o, 0x33), 1);
                         }
                     }
                 }
@@ -364,7 +364,7 @@ void Unk_800B9300::func_800FB67C() {  // differs: the message temporaries' layou
                     u8 b[0x20];
                     u8 c[0x10];
                     if (func_800F7DC0(o, (f32*)c, (Vec3f*)b, (Vec3f*)a) != 0) {
-                        D_80127304->func_800CB950(Unk_800CB950((Unk_80128FD8*)this, (Unk_80128FD8*)o, 0x33), 1);
+                        D_80127304->func_800CB950(Unk_800CB950((Unk_800BA688*)this, (Unk_800BA688*)o, 0x33), 1);
                     }
                 }
             }
@@ -387,7 +387,7 @@ void Unk_800B9300::func_800FB8D0(s32 key) {  // differs: layout of the command s
     if (!active) {
         return;
     }
-    Unk_800EAEE4* cmd = NULL;
+    Unk_800EAE7C* cmd = NULL;
     u32 n = script->countA;
     u32 i;
     for (i = 0; i < n; i++) {
@@ -451,7 +451,7 @@ INCLUDE_ASM("src/seg2/tu_C2F00", func_800FBA94);
 // func_8010185C, inlined into func_800FEFFC.
 static inline s32 hasHandler(Unk_800B9300* obj, s32 key) {
     if (obj->script != NULL) {
-        Unk_800EAEE4* end = obj->script->func_800EC3E0(key);
+        Unk_800EAE7C* end = obj->script->func_800EC3E0(key);
         if (end != NULL) {
             s32 found;
             end->func_800EADF0(obj->state, &found);
@@ -476,7 +476,7 @@ void Unk_800B9300::func_800FEFFC(u8 state) {  // differs: the u8 state's registe
         prevState = prev;
         s32 key = script->func_800EC328(state);
         if (obj->vfunc10() != 0 && key != 0x27) {
-            anim = ((Unk_800EB46C*)((Unk_800BC418*)obj)->data)->func_800EB424(key);
+            anim = ((Unk_800EB3C8*)((Unk_800BC418*)obj)->data)->func_800EB424(key);
             if (anim != 0xFF) {
                 if (hasHandler(this, 0x34)) {
                     obj->obj->func_800C85CC(anim, FALSE);
@@ -1131,11 +1131,11 @@ void Unk_800B9300::vfunc38() {
     }
 }
 
-Unk_800F7678_Entry* Unk_800B9300::func_80100DB8() {
+Unk_800F79A8_Entry* Unk_800B9300::func_80100DB8() {
     return slot;
 }
 
-void Unk_800B9300::func_80100DC4(Unk_800F7678_Entry* slot) {
+void Unk_800B9300::func_80100DC4(Unk_800F79A8_Entry* slot) {
     this->slot = slot;
     for (u32 i = 0; i < numChildren; i++) {
         Unk_800B9300* child = (Unk_800B9300*)children[i];
@@ -1388,7 +1388,7 @@ void Unk_800B9300::func_801016B0(u32 frames) {
 }
 
 // Runs a command list.
-void Unk_800B9300::func_8010176C(Unk_800EAEE4* cmd) {
+void Unk_800B9300::func_8010176C(Unk_800EAE7C* cmd) {
     s32 found;
     u8* code = cmd->func_800EAE40(&found);
     if (found) {
@@ -1417,7 +1417,7 @@ void Unk_800B9300::vfunc33(Vec3f* out, f32* speed) {
 // Whether the state handles message `key`.
 s32 Unk_800B9300::func_8010185C(s32 key, u8 st) {
     if (script != NULL) {
-        Unk_800EAEE4* end = script->func_800EC3E0(key);
+        Unk_800EAE7C* end = script->func_800EC3E0(key);
         if (end != NULL) {
             s32 found;
             end->func_800EADF0(state, &found);
@@ -1479,7 +1479,7 @@ void Unk_800B9300::func_80101A4C() {
         u32 n = script->countA;
         groupMask = 0;
         for (; i < n; i++) {
-            Unk_800EAEE4* cmd = script->func_800EC4A0(i);
+            Unk_800EAE7C* cmd = script->func_800EC4A0(i);
             if (cmd->unk0 == 0x33) {
                 groupMask |= 1 << cmd->unk4;
             }

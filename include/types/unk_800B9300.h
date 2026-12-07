@@ -14,9 +14,9 @@ class Unk_800EC440;
 class Unk_800CFC7C;
 class Unk_800BB200;
 struct Unk_800F3CE8;
-struct Unk_800F7678_Entry;
+struct Unk_800F79A8_Entry;
 class Unk_800F0CF8;
-struct Unk_800EAEE4;
+struct Unk_800EAE7C;
 
 // A round object driven by a script (tu_C2F00): the script (`script`) maps message keys to
 // command lists run by func_800FBA94, per state (`state`); it can follow a target, keeps
@@ -45,7 +45,7 @@ class Unk_800B9300 : public Unk_800B8BC8 {
     /* 0x10C */ s8 unk10C;
     /* 0x10D */ s8 unk10D;
     /* 0x10E */ u8 pad10E[2];
-    /* 0x110 */ Unk_800F7678_Entry* slot;
+    /* 0x110 */ Unk_800F79A8_Entry* slot;
     /* 0x114 */ Unk_800B4700* sender;   // the message being handled
     /* 0x118 */ Unk_800B9300* other;
     /* 0x11C */ GolWorldEntity* target;
@@ -103,8 +103,8 @@ class Unk_800B9300 : public Unk_800B8BC8 {
     void func_80100B68(Vec3f* out) asm("func_80100B68");
     void func_80100BB4(Vec3f* out) asm("func_80100BB4");
     s32 func_80100C08(Unk_80113994* sphere) asm("func_80100C08");
-    Unk_800F7678_Entry* func_80100DB8() asm("func_80100DB8");
-    void func_80100DC4(Unk_800F7678_Entry* slot) asm("func_80100DC4");
+    Unk_800F79A8_Entry* func_80100DB8() asm("func_80100DB8");
+    void func_80100DC4(Unk_800F79A8_Entry* slot) asm("func_80100DC4");
     void func_80100EB8() asm("func_80100EB8");
     void func_80100F30(u32 n) asm("func_80100F30");
     void func_80100F38(Unk_800F0CF8* groups) asm("func_80100F38");
@@ -123,7 +123,7 @@ class Unk_800B9300 : public Unk_800B8BC8 {
     char* func_801015E4(char** pc) asm("func_801015E4");
     s32 func_80101630(u8** pc, u8* index) asm("func_80101630");
     void func_801016B0(u32 frames) asm("func_801016B0");
-    void func_8010176C(Unk_800EAEE4* cmd) asm("func_8010176C");
+    void func_8010176C(Unk_800EAE7C* cmd) asm("func_8010176C");
     s32 func_8010185C(s32 key, u8 st) asm("func_8010185C"); // callers pass the state; it reads `state`
     void func_801018B4(s32 key) asm("func_801018B4");
     void func_8010199C() asm("func_8010199C");

@@ -8,7 +8,7 @@
 #include "types/unk_800F097C.h"
 #include "types/unk_80113180.h"
 #include "types/unk_80113994.h"
-#include "types/unk_800F7678.h"
+#include "types/unk_800F79A8.h"
 #include "types/gol_world_entity.h"
 #include "types/game.h"
 #include "src/main/tu_4BF90.h"
@@ -350,13 +350,13 @@ Unk_800EC514* Unk_800EC440::func_800EC3B8(s32 i) {
     return &unk8[i];
 }
 
-Unk_800EAEE4* Unk_800EC440::func_800EC3D0(s32 i) {
+Unk_800EAE7C* Unk_800EC440::func_800EC3D0(s32 i) {
     return &scriptsB[i];
 }
 
 // The script of a token, NULL if none.
-Unk_800EAEE4* Unk_800EC440::func_800EC3E0(s32 token) {
-    Unk_800EAEE4* script = scriptsA;
+Unk_800EAE7C* Unk_800EC440::func_800EC3E0(s32 token) {
+    Unk_800EAE7C* script = scriptsA;
     u32 i = 0;
     while (i < countA) {
         s32 t = script->unk0;
@@ -397,11 +397,11 @@ Unk_800EC440::Unk_800EC440() {
     unk54 = NULL;
 }
 
-Unk_800EAEE4* Unk_800EC440::func_800EC4A0(s32 i) {
+Unk_800EAE7C* Unk_800EC440::func_800EC4A0(s32 i) {
     return &scriptsA[i];
 }
 
-void Unk_800EC440::func_800EC4B0(Unk_800EAEE4* a, Unk_800EC514* b, u32 countA, u32 count8) {
+void Unk_800EC440::func_800EC4B0(Unk_800EAE7C* a, Unk_800EC514* b, u32 countA, u32 count8) {
     scriptsA = a;
     unk8 = b;
     this->countA = countA;

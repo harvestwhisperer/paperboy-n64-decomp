@@ -1,6 +1,6 @@
 #include "common.h"
 #include "src/seg2/tu_9E530.h"
-#include "types/unk_80128FD8.h"
+#include "types/unk_800BA688.h"
 #include "types/game.h"
 #include "types/app.h"
 #include "types/n64_controller_system.h"

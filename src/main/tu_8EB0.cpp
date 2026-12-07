@@ -357,7 +357,7 @@ s32 GameSubContext::func_80008D78(s8 bit, s8 idx) {
 }
 
 void GameSubContext::func_80008DB8() {
-    Unk_80128FD8* obj = D_80128FD8;
+    Unk_800BA688* obj = D_80128FD8;
     obj->vfunc44(0xCD);
     obj->vfunc54(obj);
     Unk_800CB950 p(obj, obj, 0x2E);

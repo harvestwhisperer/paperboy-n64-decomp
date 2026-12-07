@@ -367,7 +367,7 @@ Open from phase 6:
     probably `Unk_800C87D8`; `Unk_800300CC` is `Unk_800BCC90` and `Unk_8011DC28_Node` its
     `_Leaf`; rename the types `Unk_80024F30` → `Unk_800BCE78` and `Unk_800316E4` → `Unk_800BCB00`;
     `Unk_80002AC8` derives from `Unk_800BCE78`; ~~the player derives from `Unk_800B4700`~~ (pass 4:
-    `Unk_80128FD8 : Unk_800B9300 : Unk_800B8BC8 : Unk_800B4700`); `func_800CAAAC`'s colour
+    `Unk_800BA688 : Unk_800B9300 : Unk_800B8BC8 : Unk_800B4700`); `func_800CAAAC`'s colour
     has a constructor (S4; S1's `Unk_801215CC`?), declared `ColorRGBA` for now
   - [ ] Class changes: `Particle` age/lifetime/material/next at 0x34–0x40; `GolMaterial::unk14`
     an 8-byte name copied as a struct; `GolMaterial::func_80020FA4`'s context is the device;
@@ -394,10 +394,10 @@ Open from phase 6:
   destructors, inline members), after which 86 drafts that only waited for their names are C++
   (tu_B00E0's cheats whole). seg2's class tree is known: the game-object base `Unk_800B8BC8`
   (tu_BFF50, on `Unk_800B4700`), the script-driven round object `Unk_800B9300` (tu_C2F00) and its
-  subclasses (the player `Unk_80128FD8`, tu_CA860; the behaviour and effect classes tu_CFE20..
+  subclasses (the player `Unk_800BA688`, tu_CA860; the behaviour and effect classes tu_CFE20..
   tu_D9810), the UI element base `Unk_800B7570` (tu_AFA30) and the screen manager
   `Unk_800B6950`, the object manager `Unk_800B8730`, object descriptions `Unk_800C79C0`/
-  `Unk_800F537C`, the route `Unk_800F7678`, the round clock `Unk_800CFBA0`, input handlers
+  `Unk_800F537C`, the route `Unk_800F79A8`, the round clock `Unk_800CFBA0`, input handlers
   `Unk_800B55D8` and camera drivers `Unk_800B4B20`. Corrections to the plan's map: tu_9E530 is the
   player's controls, tu_D9920 the path class. Merges were done one branch at a time by a merge
   agent (`research/decomp/merge_brief.md` pattern: the owner's header wins, the other side's code
@@ -418,8 +418,8 @@ Open from phase 6:
 
   Open from pass 4:
   - [ ] Class names against the rule (rename the class, then its atlas rows): the player
-    `Unk_80128FD8` → `Unk_800BA688` (vtable), `Unk_800EB46C` → `Unk_800EB3C8`, `Unk_800EAEE4` →
-    `Unk_800EAE7C`, `Unk_800F7678` → `Unk_800F79A8` (constructors; no vtables)
+    `Unk_800BA688` → `Unk_800BA688` (vtable), `Unk_800EB3C8` → `Unk_800EB3C8`, `Unk_800EAE7C` →
+    `Unk_800EAE7C`, `Unk_800F79A8` → `Unk_800F79A8` (constructors; no vtables)
   - [ ] Types to unify (casts the merges left; `research/decomp/pass4_merge_notes.md` lists each): `Unk_800CEAC0`
     is `Unk_800F1B78`; `Unk_800F252C` is `Unk_800B9300`; `Unk_800F3CE8` is `Unk_800C6CA0`;
     `Unk_800BC6D0_Owner`, `Unk_8004C158_Owner`, `Unk_80113994_Parent` are `Unk_800B8BC8`;
@@ -429,7 +429,7 @@ Open from phase 6:
     (`Unk_800B7570_Props` for UI elements, whose `func_800E7990`/`func_800E7A18` are its methods);
     the UI element's words at 0x4B..0x55 and 0x7C (inside `link`/`blobs`, `FIELD()` in tu_AFA30);
     `func_80100FF0` returns `s8`, `func_800EC374` `u8`; `Unk_80113180::count` is read as a byte at
-    0xF; `Unk_800F7678` `thresholds` is `s8[5]`; `D_80127670->func_800D4450` takes `Vec3f*`;
+    0xF; `Unk_800F79A8` `thresholds` is `s8[5]`; `D_80127670->func_800D4450` takes `Vec3f*`;
     `Unk_80004458_Entry` (`unk0` an `InputDevice*`, button at 6) and `InputDevice::Callback` is
     `Unk_80004458_Base`
   - [ ] `#pragma interface`/`implementation` layouts: tu_BFF50 switches to the ROM's layout once

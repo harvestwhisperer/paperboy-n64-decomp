@@ -1,7 +1,7 @@
 # src/seg2/tu_BD9A0 — the houses of the route: objects, deliveries, scores
 
 ## Summary
-- Purpose: members of `Unk_800F7678_Entry` (tu_BE2F0's 0x54-byte slot, one per house:
+- Purpose: members of `Unk_800F79A8_Entry` (tu_BE2F0's 0x54-byte slot, one per house:
   `subscriber`, `delivered`, `bonus`, two lists of round objects `objsA`/`objsB` grown by
   20). Adding an object moves it from its previous house (`Unk_800B9300::slot`); a
   delivery to a subscriber gives "NICE" / "DELIVERY" and 250 points, a paper thrown into the
@@ -12,7 +12,7 @@
   1/2/4 for subscribers, 0x10/0x20 for the others, in `Unk_800B8BC8::unkCC`).
 - Strings: the texts above (all compiled now, `literal`); the floats 30..90 (`literal`); the
   junk after them is `pad/seg2_800B8B5C` (obj_fit).
-- Types: `Unk_800F7678_Entry` filled in (`include/types/unk_800F7678.h`); `Unk_800F7678`
+- Types: `Unk_800F79A8_Entry` filled in (`include/types/unk_800F79A8.h`); `Unk_800F79A8`
   gets `dirty` (0xB20, set on every change).
 - Versions: none.
 
@@ -28,7 +28,7 @@
 | `func_800F5E98` | vfunc43 on the objects | none found | matching |
 
 ## Reported to the coordinator
-- The player (`Unk_80128FD8`, R3) is a `Unk_800B9300` (cast here for `func_800FB8D0`) and has
+- The player (`Unk_800BA688`, R3) is a `Unk_800B9300` (cast here for `func_800FB8D0`) and has
   an object at 0x520 that `func_80107500` (tu_D0250, declared in a new `tu_D0250.h`) shows
   scores with.
 - `Unk_800B8BC8::unkCC` (R1) is a `u16` (the days an object is shown).

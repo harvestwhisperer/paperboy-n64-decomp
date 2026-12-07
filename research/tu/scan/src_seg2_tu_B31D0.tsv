@@ -1,8 +1,8 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800EADF0	func_800EADF0	80					0	0		start
 800EAE40	func_800EAE40	24	1	1	-	-	0	0		open
-800EAE58	_._12Unk_800EAEE4	36	0	0	-	-	0	0		no
-800EAE7C	__12Unk_800EAEE4	32	0	0	-	-	0	0		no
+800EAE58	_._12Unk_800EAE7C	36	0	0	-	-	0	0		no
+800EAE7C	__12Unk_800EAE7C	32	0	0	-	-	0	0		no
 800EAE9C	func_800EAE9C	72	0	0	-	-	0	0		no
 800EAEE4	func_800EAEE4	92	0	0	-	-	0	0		no
 800EAF40	func_800EAF40	344	1	1	-	-	0	0		open

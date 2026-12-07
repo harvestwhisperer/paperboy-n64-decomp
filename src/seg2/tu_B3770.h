@@ -5,7 +5,7 @@
 #include "types/vector.h"
 
 class Unk_800B9300;
-struct Unk_800F7678;
+struct Unk_800F79A8;
 
 #ifdef __cplusplus
 extern "C" {

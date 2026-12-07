@@ -63,7 +63,7 @@ func_80102200-func_801022FC), C (_vt.12Unk_800B9900, _._12Unk_800B9900-func_8010
 Purpose: one C2F00-derived class (vtable _vt.12Unk_800B9AE0). Candidate func_80102460 rejected (vtable slot).
 
 ## src/seg2/tu_CA860
-Purpose: the player (paperboy) class. Evidence: vtable _vt.12Unk_80128FD8 and the strings "gopapr", "SCPGIRL",
+Purpose: the player (paperboy) class. Evidence: vtable _vt.12Unk_800BA688 and the strings "gopapr", "SCPGIRL",
 trick names (SUPERMAN, TABLETOP, HANDSTAND, TAILWHIP), cheat strings (CHEAT, IMPOSSIBLE, INHUMAN...)
 and FX names (FXfont, FXquake, FXbundle, FXpowrup).
 Candidates: 22 `open` starts, all in the tail func_80107644-func_80107A24. Rejected: that run is
@@ -360,7 +360,7 @@ src/seg2/tu_C2E50	C2F00-derived world-object class (vtable _vt.12Unk_800B8DA0)
 src/seg2/tu_C2F00	world-object base class (vtable _vt.12Unk_800B9300) shared by all 59-78-slot object vtables; big update func_800FBA94
 src/seg2/tu_CA340	three C2F00-derived classes (vtables _vt.12Unk_800B9528, _vt.12Unk_800B9720, _vt.12Unk_800B9900)
 src/seg2/tu_CA7B0	C2F00-derived class (vtable _vt.12Unk_800B9AE0)
-src/seg2/tu_CA860	player (paperboy/papergirl) class: "gopapr", trick names, cheat strings, FX names (vtable _vt.12Unk_80128FD8)
+src/seg2/tu_CA860	player (paperboy/papergirl) class: "gopapr", trick names, cheat strings, FX names (vtable _vt.12Unk_800BA688)
 src/seg2/tu_CFE20	C2F00-derived class (vtable _vt.12Unk_800BA890)
 src/seg2/tu_D01A0	C2F00-derived class (vtable _vt.12Unk_800BAA70)
 src/seg2/tu_D0250	C2F00-derived class (vtable _vt.12Unk_800BAC50) plus lead function func_80107E70

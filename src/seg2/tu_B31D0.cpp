@@ -5,7 +5,7 @@
 
 // Walks the byte code's entries ([?][count][?][size][size bytes]) until `index` falls inside
 // one; returns the entry's third byte and its size in `out`.
-u8* Unk_800EAEE4::func_800EADF0(s32 index, s32* out) {
+u8* Unk_800EAE7C::func_800EADF0(s32 index, s32* out) {
     u8* p = code;
     u8 n = p[1];
     u8 len;
@@ -21,15 +21,15 @@ u8* Unk_800EAEE4::func_800EADF0(s32 index, s32* out) {
     return p;
 }
 
-u8* Unk_800EAEE4::func_800EAE40(s32* out) {
+u8* Unk_800EAE7C::func_800EAE40(s32* out) {
     *out = code[1];
     return code;
 }
 
-Unk_800EAEE4::~Unk_800EAEE4() {
+Unk_800EAE7C::~Unk_800EAE7C() {
 }
 
-Unk_800EAEE4::Unk_800EAEE4() {
+Unk_800EAE7C::Unk_800EAE7C() {
     unk0 = 0;
     unk4 = 0xFF;
     unk5 = 0xFF;
@@ -37,7 +37,7 @@ Unk_800EAEE4::Unk_800EAEE4() {
     size = 0;
 }
 
-void Unk_800EAEE4::func_800EAE9C() {
+void Unk_800EAE7C::func_800EAE9C() {
     unk0 = 0;
     if (size != 0) {
         if (code != NULL) {
@@ -48,7 +48,7 @@ void Unk_800EAEE4::func_800EAE9C() {
     }
 }
 
-void Unk_800EAEE4::func_800EAEE4(u32 size) {
+void Unk_800EAE7C::func_800EAEE4(u32 size) {
     if (code != NULL) {
         delete[] code;
         code = NULL;
@@ -61,7 +61,7 @@ void Unk_800EAEE4::func_800EAEE4(u32 size) {
 }
 
 #ifdef NON_MATCHING
-void Unk_800EB370::func_800EAF40() {  // differs: head loaded into a0 first; calls _._12Unk_800EAEE4 (_._12Unk_800EAEE4)
+void Unk_800EB370::func_800EAF40() {  // differs: head loaded into a0 first; calls _._12Unk_800EAE7C (_._12Unk_800EAE7C)
     Unk_800EB370_Node* node;
     while ((node = head) != NULL) {
         head = node->next;
@@ -101,20 +101,20 @@ static inline Unk_800EB370_Node* findOrAdd(Unk_800EB370* lib, const char* name) 
     return node;
 }
 
-Unk_800EAEE4* Unk_800EB370::func_800EB098(const char* name, u32 count) {
+Unk_800EAE7C* Unk_800EB370::func_800EB098(const char* name, u32 count) {
     Unk_800EB370_Node* node = findOrAdd(this, name);
     if (node->countB == 0) {
         node->countB = count;
-        node->scriptsB = new Unk_800EAEE4[count];
+        node->scriptsB = new Unk_800EAE7C[count];
     }
     return node->scriptsB;
 }
 
-Unk_800EAEE4* Unk_800EB370::func_800EB19C(const char* name, u32 count) {
+Unk_800EAE7C* Unk_800EB370::func_800EB19C(const char* name, u32 count) {
     Unk_800EB370_Node* node = findOrAdd(this, name);
     if (node->countA == 0) {
         node->countA = count;
-        node->scriptsA = new Unk_800EAEE4[count];
+        node->scriptsA = new Unk_800EAE7C[count];
     }
     return node->scriptsA;
 }

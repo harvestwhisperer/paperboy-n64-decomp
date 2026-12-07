@@ -4,7 +4,7 @@
 - Purpose: `func_800C5610(obj, name)` loads `<name>.OBB` into tu_B31D0's object (sections
   0x27..0x2D: variables by `VAR_*` keyword, regions, effects, timers, ...) with a
   `GolBinParser`; `func_800C6058` compiles one script block into an object's byte code
-  (`Unk_800EAEE4`). `Unk_800B4028` is the keyword parser of these scripts: an `Unk_800052E0`
+  (`Unk_800EAE7C`). `Unk_800B4028` is the keyword parser of these scripts: an `Unk_800052E0`
   over the 0x21C-entry keyword table `D_801258F4` (`.data`, with its first-letter index
   `D_80127244` and ready flag `D_801258F0`); `func_800C63B4(value, prefix)` finds a keyword's
   name by value and prefix (`"VAR_"` in `func_800C5610`). Five identity functions
@@ -14,7 +14,7 @@
 - Data owned: `.rodata` strings, jump tables, the vtable `_vt.12Unk_800B4028` (kept asm: the header's
   `#pragma interface` keeps the compiler from emitting it and the implicit destructor
   `_._12Unk_800B4028`); `.data` the keyword tables.
-- Types: `include/types/unk_800B4028.h`; `include/types/unk_800EAEE4.h` (placeholder for
+- Types: `include/types/unk_800B4028.h`; `include/types/unk_800EAE7C.h` (placeholder for
   tu_B31D0's script holder).
 - Versions: identical.
 

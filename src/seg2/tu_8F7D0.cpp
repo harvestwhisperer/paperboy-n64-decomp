@@ -3,7 +3,7 @@
 #include "types/gol_bin_parser.h"
 #include "types/gol_file_parser.h"
 #include "types/unk_800B4860.h"
-#include "types/unk_800F7678.h"
+#include "types/unk_800F79A8.h"
 #include "src/main/tu_DD50.h"
 #include "src/seg2/tu_8F7D0.h"
 #include "src/seg2/tu_94AA0.h"
@@ -23,7 +23,7 @@ void func_800C73F0(const char* path, s32 create) {  // differs: draft from the c
     GolBinParser parser;
     char name[8];
     u32 count;
-    Unk_800F7678* o;
+    Unk_800F79A8* o;
     Unk_800B4860* table;
     Unk_800CDEF0* level;
     s32 noFlags;

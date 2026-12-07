@@ -13,21 +13,21 @@
 class Unk_80001820;
 
 // One trick of the table D_80128740 (137 entries): awarded when the four turn counts of an
-// Unk_80128FD8_Tricks reach `count`; `name` ("NO WAY", "KING%CSPIN", ...) and `label` are
+// Unk_800BA688_Tricks reach `count`; `name` ("NO WAY", "KING%CSPIN", ...) and `label` are
 // shown, `points` scored and sound `sfx` played.
-struct Unk_80128FD8_Trick {
+struct Unk_800BA688_Trick {
     /* 0x0 */ const char* name;
     /* 0x4 */ const char* label;
     /* 0x8 */ s8 count[4];
     /* 0xC */ s16 points;
     /* 0xE */ s16 sfx;
 };
-SIZE_ASSERT(Unk_80128FD8_Trick, 0x10);
+SIZE_ASSERT(Unk_800BA688_Trick, 0x10);
 
 // The trick counter of a jump (the player's at 0x520; tu_D1840 uses it too): two angles that wrap at
 // pi/2, counting the quarter turns in each direction, then the best trick of D_80128740 those
 // counts make.
-class Unk_80128FD8_Tricks {
+class Unk_800BA688_Tricks {
   public:
     /* 0x00 */ s32 turns[4];
     /* 0x10 */ f32 angle[2];
@@ -43,7 +43,7 @@ class Unk_80128FD8_Tricks {
     void func_80107500(const char* label, s32 shown, s32 unk) asm("func_80107500");
 
     // Inline in the original header; emitted in tu_CA860 as func_801075D4.
-    Unk_80128FD8_Tricks() {
+    Unk_800BA688_Tricks() {
         turns[0] = 0;
         turns[1] = 0;
         turns[2] = 0;
@@ -56,7 +56,7 @@ class Unk_80128FD8_Tricks {
         points = 0;
     }
 
-    // Starts a jump: no turns, angles 0, rates 1 (inline; emitted as func_801075A4__19Unk_80128FD8_Tricks).
+    // Starts a jump: no turns, angles 0, rates 1 (inline; emitted as func_801075A4__19Unk_800BA688_Tricks).
     void func_801075A4() {
         turns[3] = 0;
         turns[2] = 0;
@@ -68,13 +68,13 @@ class Unk_80128FD8_Tricks {
         rate[0] = 1.0f;
     }
 };
-SIZE_ASSERT(Unk_80128FD8_Tricks, 0x34);
+SIZE_ASSERT(Unk_800BA688_Tricks, 0x34);
 
-// The player (paperboy-n64 `ObjDB8`): the object at D_80128FD8 (tu_CA860; vtable _vt.12Unk_80128FD8,
-// constructor __12Unk_80128FD8, destructor _._12Unk_80128FD8; 0x554 bytes, built by func_800F3B5C).
+// The player (paperboy-n64 `ObjDB8`): the object at D_80128FD8 (tu_CA860; vtable _vt.12Unk_800BA688,
+// constructor __12Unk_800BA688, destructor _._12Unk_800BA688; 0x554 bytes, built by func_800F3B5C).
 // 0x154..0x190 are the held states of the control actions (Unk_800B5918 sets them), each with a
 // bit in `actions` (0x254).
-class Unk_80128FD8 : public Unk_800B9300 {
+class Unk_800BA688 : public Unk_800B9300 {
   public:
     /* 0x14C */ s32 unk14C;
     /* 0x150 */ s32 unk150;
@@ -142,14 +142,14 @@ class Unk_80128FD8 : public Unk_800B9300 {
     /* 0x518 */ u8 unk518;
     /* 0x519 */ u8 pad519[3];
     /* 0x51C */ s32 unk51C;
-    /* 0x520 */ Unk_80128FD8_Tricks tricks;
+    /* 0x520 */ Unk_800BA688_Tricks tricks;
 
     // The vtable's own slots (func_8010747C) and the overrides, in ROM order.
     virtual void vfunc28() asm("func_80102808");
     virtual void vfunc26(s32 dt) asm("func_80102C30");
     void func_80103200() asm("func_80103200");
     void func_8010335C() asm("func_8010335C");
-    Unk_80128FD8() asm("__12Unk_80128FD8");
+    Unk_800BA688() asm("__12Unk_800BA688");
     virtual void vfunc35(Vec3f* offset, Vec3f* v, const char* name) asm("func_8010359C");
     virtual void vfunc59(u8 event) asm("func_80103B14");
     Unk_800B8BC8* func_80104568() asm("func_80104568");
@@ -232,7 +232,7 @@ class Unk_80128FD8 : public Unk_800B9300 {
     void func_801072FC() asm("func_801072FC");
     void func_8010732C() asm("func_8010732C");
     void func_8010735C() asm("func_8010735C");
-    virtual ~Unk_80128FD8();
+    virtual ~Unk_800BA688();
     virtual void vfunc24() asm("func_80107430");
     virtual void vfunc60(s32 a1, f32 x, f32 y) asm("func_8010747C");
     virtual void vfunc57() asm("func_8010749C");
@@ -310,8 +310,8 @@ class Unk_80128FD8 : public Unk_800B9300 {
     s32 func_801079FC() asm("func_801079FC");
     s32 func_80107A08() asm("func_80107A08");
     static s32 func_80107A14() asm("func_80107A14");
-    static Unk_80128FD8* func_80107A24() asm("func_80107A24");
+    static Unk_800BA688* func_80107A24() asm("func_80107A24");
 };
-SIZE_ASSERT(Unk_80128FD8, 0x554);
+SIZE_ASSERT(Unk_800BA688, 0x554);
 
 #endif

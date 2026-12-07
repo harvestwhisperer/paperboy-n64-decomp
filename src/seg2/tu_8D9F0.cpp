@@ -1,6 +1,6 @@
 #include "common.h"
 #include "src/seg2/tu_8D9F0.h"
-#include "types/unk_800EAEE4.h"
+#include "types/unk_800EAE7C.h"
 
 INCLUDE_RODATA("src/seg2/tu_8D9F0", D_800B27C0);
 
@@ -15,7 +15,7 @@ INCLUDE_ASM("src/seg2/tu_8D9F0", func_800C5610);
 // Compiles a script block `{ 0x35 size ... }` into obj's byte code: tokens 0x44/0x46 set its two
 // bytes, 0x66 its token; 0x34 an opcode and an int; 0x28 an opcode, `[n]` and n operand bytes
 // (0x41 an inline string, 0x66 a token, 0x3D..0x46 an int).
-void func_800C6058(Unk_800EAEE4* obj, GolFileParser* parser) {
+void func_800C6058(Unk_800EAE7C* obj, GolFileParser* parser) {
     u8* code = NULL;
     u32 pos = 0;
     parser->expectToken(5);

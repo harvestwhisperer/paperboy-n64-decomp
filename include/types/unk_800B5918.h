@@ -4,7 +4,7 @@
 #include "common.h"
 #include "types/unk_800B55D8.h"
 
-class Unk_80128FD8;
+class Unk_800BA688;
 
 // The state of the 18 buttons of Unk_800B5918: an event `e` is button e / 2, pressed when e is
 // even and released when it is odd.
@@ -41,7 +41,7 @@ class Unk_800B5918 : public Unk_800B55D8 {
   public:
     /* 0x068 */ Unk_800B5918_Buttons cur;
     /* 0x0FC */ Unk_800B5918_Buttons prev;
-    /* 0x190 */ Unk_80128FD8* player;
+    /* 0x190 */ Unk_800BA688* player;
 
     // vfunc5 is declared first: the vtable is emitted with it (any compiled virtual would do).
     virtual void vfunc5() asm("func_800D6F44");

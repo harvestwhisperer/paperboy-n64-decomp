@@ -12,7 +12,7 @@
 - Data owned: `.rodata` `jtbl_800B4530` (`literal`).
 - Types: placeholders for other owners' classes, with only the members used here:
   `include/types/unk_801133E8.h` (S3's tu_DB5B0 table and its `Unk_801131D0` record),
-  `include/types/unk_800F7678.h` (tu_BE2F0's object at `D_80128720` and its slot).
+  `include/types/unk_800F79A8.h` (tu_BE2F0's object at `D_80128720` and its slot).
 - The TU notes said "possible cut before func_800C7180": both are readers of the same shape and
   their .rodata is one jump table; no evidence either way, kept whole.
 - Versions: identical.
@@ -25,5 +25,5 @@
 
 ## Reported to the coordinator
 - Placeholder types to merge with their owners': `Unk_801133E8`/`Unk_801131D0` (S3, tu_DB5B0),
-  `Unk_800F7678`/`_Entry` (tu_BE2F0). Declarations added: `tu_DB5B0.h` (`D_80129050`),
+  `Unk_800F79A8`/`_Entry` (tu_BE2F0). Declarations added: `tu_DB5B0.h` (`D_80129050`),
   `tu_CA860.h` (`D_80128720`).

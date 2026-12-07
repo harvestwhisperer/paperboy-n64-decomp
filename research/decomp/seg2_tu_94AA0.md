@@ -23,14 +23,14 @@
   0..3), CCF0C (the five best scores), CD58C, CD6B0/CD6E8 (sum of best scores), CD8D0 (the
   measure `unk58`; also a `static inline` the others inline), CD970, CD9C8 (D_80128620 unlock
   flags 0x22C/0x230/0x234), CDA14 (difficulty gate). NON_MATCHING: CC924 (unload; tier 1,
-  matches but calls `_._12Unk_800F7678` as `_._12Unk_800F7678`), CD03C, CD424, CD4AC, CD74C (tier 1),
+  matches but calls `_._12Unk_800F79A8` as `_._12Unk_800F79A8`), CD03C, CD424, CD4AC, CD74C (tier 1),
   CC6C0 (load), CCAAC (level open: prerequisites in `D_80127334[28]`, -1 none), CD188, CD278
   (the settings record `Unk_800CE964::unk90`) (tier 2).
 - `func_800CD8A8` returns the grade it stores (tu_97030 uses the result).
 - `Unk_800CAFA0::unk4` is the round score (CD03C stores it; cast for now), not a pointer:
   `func_800CB040`/`func_800CB080` (tu_932C0) are methods of a stack object of tu_8BA90.
-- `Unk_800F7678` (D_80128720) is `Unk_800F79A8`: its constructor `__12Unk_800F7678` stores
-  D_80128720; 0xB28 bytes; `_._12Unk_800F7678` its deleting destructor.
+- `Unk_800F79A8` (D_80128720) is `Unk_800F79A8`: its constructor `__12Unk_800F79A8` stores
+  D_80128720; 0xB28 bytes; `_._12Unk_800F79A8` its deleting destructor.
 
 ## Reported to the coordinator
 - Renames: `_vt.12Unk_800B4860 -> _vt.12Unk_800B4860`, `__12Unk_800B4860 -> __12Unk_800B4860`,

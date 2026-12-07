@@ -33,7 +33,7 @@ Unk_800BB4B0::~Unk_800BB4B0() {
 
 #ifdef NON_MATCHING
 Unk_800BB4B0::Unk_800BB4B0() {  // differs: the player is loaded before the float literals
-    Unk_80128FD8* player;
+    Unk_800BA688* player;
 
     kind = 0x3A;
     timer = 0x294;
@@ -57,7 +57,7 @@ INCLUDE_ASM("src/seg2/tu_D1840", __12Unk_800BB4B0);
 // Restarts the timer (and vfunc6) unless it ran out or the player is busy (func_80106110);
 // TRUE if restarted.
 s32 Unk_800BB4B0::func_8010CE08() {
-    if (timer < 0x294 && !((Unk_80128FD8*)obj)->func_80106110()) {
+    if (timer < 0x294 && !((Unk_800BA688*)obj)->func_80106110()) {
         timer = 0x294;
         unk3C = 1;
         vfunc6();

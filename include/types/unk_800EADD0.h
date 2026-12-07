@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-class Unk_80128FD8;
+class Unk_800BA688;
 
 // tu_B2220: the tutorial (one instance, D_80128630; the level state makes it for the first
 // level of a game). Each step shows its text (D_80128634[step]) on the "DUMY" object under the
@@ -14,7 +14,7 @@ class Unk_800EADD0 {
   public:
     /* 0x00 */ s32 step;    // 0..18; 18 is the end
     /* 0x04 */ s32 showing; // the step's text is up
-    /* 0x08 */ Unk_80128FD8* player;
+    /* 0x08 */ Unk_800BA688* player;
     /* 0x0C */ s32 unkC;
     /* 0x10 */ s32 timer;   // ms
     /* 0x14 */ s32 hidden;  // tested by the level table (tu_94AA0) on level 0

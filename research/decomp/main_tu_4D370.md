@@ -27,7 +27,7 @@
 | `func_8004D350` | constructor | matching (label) |
 
 ## Reported to the coordinator
-- `Unk_80128FD8` (the object at `D_80128FD8`) has its position at 0 and orientation through
+- `Unk_800BA688` (the object at `D_80128FD8`) has its position at 0 and orientation through
   slot 17 (two vectors), like `GolWorldEntity`: probably a `GolWorldEntity` subclass.
 - `Unk_80000830::vfunc11` (`func_8003C7D0`, W6) takes the listener as an argument.
 - W1: `tu_4C630`'s voice (0x34, constructor `__12Unk_8004C158`) and the 0x14 class (constructor

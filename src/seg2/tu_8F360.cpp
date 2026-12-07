@@ -5,7 +5,7 @@
 #include "src/seg2/tu_DB5B0.h"
 #include "src/main/tu_DD50.h"
 #include "types/unk_801133E8.h"
-#include "types/unk_800F7678.h"
+#include "types/unk_800F79A8.h"
 
 // Reads the next token as a string (a virtual call: the parser is reached through a pointer).
 static inline u8* nextString(GolFileParser* parser) {
@@ -83,7 +83,7 @@ void func_800C7180(const char* path) {
     GolBinParser parser;
     char name[512];
     char key[8];
-    Unk_800F7678* owner = D_80128720;
+    Unk_800F79A8* owner = D_80128720;
     u32 count;
 
     parser.selectDriver(path);
@@ -105,7 +105,7 @@ void func_800C7180(const char* path) {
         parser.expectToken(8);
         strcpy(name, (char*)nextString(&parser));
         parser.expectToken(5);
-        Unk_800F7678_Entry* slot = owner->func_800F7678();
+        Unk_800F79A8_Entry* slot = owner->func_800F7678();
         slot->func_800F60D0(name);
         for (u32 j = 0; j < n; j++) {
             u8* str = nextString(&parser);

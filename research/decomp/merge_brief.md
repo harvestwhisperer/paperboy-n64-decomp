@@ -15,9 +15,9 @@ merging" or unmerged paths), or you start it with
 | Class / file | Owner (already on master unless noted) |
 |---|---|
 | `Unk_800B8BC8` (game-object base, tu_BFF50), `Unk_800B8DA0`, `Unk_800F0B74`, `Unk_800F0CF8`, `Unk_800F097C`, `Unk_800F1B78` | R1 (master) |
-| `Unk_800B9300` and its subclasses, `Unk_800C79C0` (in unk_800C87D8.h), `Unk_800C6CA0`, `Unk_800F537C`, `Unk_800F7678*`, `Unk_800F7A64`, `Unk_800B88D0` | R2 (master) |
-| `Unk_80128FD8` (player), `Unk_800B5918` | R3 (master) |
-| `Unk_800EAEE4`, `Unk_800EB370`, `Unk_800EB46C`, `Unk_800B85A8`, `Unk_800EC440`, `Unk_800EC514`, `Unk_800F1F80`, `Unk_800B8730`, `Unk_800EF238`, `Unk_800EF4EC`, `Unk_800EFF10`/`Unk_800EFEBC` | G (master) |
+| `Unk_800B9300` and its subclasses, `Unk_800C79C0` (in unk_800C87D8.h), `Unk_800C6CA0`, `Unk_800F537C`, `Unk_800F79A8*`, `Unk_800F7A64`, `Unk_800B88D0` | R2 (master) |
+| `Unk_800BA688` (player), `Unk_800B5918` | R3 (master) |
+| `Unk_800EAE7C`, `Unk_800EB370`, `Unk_800EB3C8`, `Unk_800B85A8`, `Unk_800EC440`, `Unk_800EC514`, `Unk_800F1F80`, `Unk_800B8730`, `Unk_800EF238`, `Unk_800EF4EC`, `Unk_800EFF10`/`Unk_800EFEBC` | G (master) |
 | `Unk_800DA834`, `Unk_800E84B4` (was `Unk_80128620`), `Unk_800D991C`, `Unk_800D8A54` | U2 (master) |
 | `Unk_800B7570`, `Unk_800B6950`, `Unk_800DC554`, `Unk_800E4044`, `Unk_800E69AC` | U1 (master) |
 | `Unk_800B7B50`, `Unk_800B7DD8`, `Unk_800B78B0`, `Unk_800B72C0`, `Unk_800EADD0`, `Unk_800E3F40` | U3 (master) |

@@ -10,8 +10,8 @@
   `goAwn`, ... of the TU before), kept as `INCLUDE_RODATA`.
 - Types: `Unk_800C79C0` filled in (`include/types/unk_800C87D8.h`, 0xBC bytes, from the
   constructor `func_800F4AF0`); `Unk_800C6CA0` gets `count` (0x10) and its members
-  (`include/types/unk_800C6CA0.h`); `Unk_800EB46C` (tu_B3770's) gets its constructor
-  (`__12Unk_800EB46C`, 8 bytes), `func_800EB3D8` and its destructor declared.
+  (`include/types/unk_800C6CA0.h`); `Unk_800EB3C8` (tu_B3770's) gets its constructor
+  (`__12Unk_800EB3C8`, 8 bytes), `func_800EB3D8` and its destructor declared.
 - The tail (`func_800F4AC4` empty, the deleting destructor `_._12Unk_800C79C0`, the constructor
   `func_800F4AF0`) looks like a `#pragma implementation` inline tail (reverse definition order).
 - Versions: none.
@@ -22,7 +22,7 @@
 | `func_800F46C0` | `Unk_800C6CA0`: copy the name | tu_BA380 | matching | |
 | `func_800F46DC` | make the byte table | tu_8F080 | matching | |
 | `func_800F4710` | allocate `count` records | tu_8F080 | matching | |
-| `func_800F474C` | release table and records | tu_BA380 | NON_MATCHING tier 1: needs `_._12Unk_800EB46C` | |
+| `func_800F474C` | release table and records | tu_BA380 | NON_MATCHING tier 1: needs `_._12Unk_800EB3C8` | |
 | `func_800F47B4` | `Unk_800C6CA0` constructor | tu_BA380 | matching | |
 | `func_800F47CC` | mark the description and, recursively, its parts | tu_8BA90, tu_90C10 | matching | |
 | `func_800F4854` | next object of the list, in turn | tu_C2F00, tu_CA860 | matching | |

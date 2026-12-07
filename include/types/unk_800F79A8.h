@@ -9,15 +9,15 @@ class Unk_800B9300;
 
 // A key of a house (0xC bytes): the name of an object description and the unk64 of the object
 // of it that belongs to the house.
-struct Unk_800F7678_Key {
+struct Unk_800F79A8_Key {
     /* 0x0 */ char name[8];
     /* 0x8 */ s32 value;
 };
-SIZE_ASSERT(Unk_800F7678_Key, 0xC);
+SIZE_ASSERT(Unk_800F79A8_Key, 0xC);
 
 // A 0x54-byte slot of tu_BE2F0's owner (D_80128720): a house of the route. Its round objects
 // point at it (Unk_800B9300::slot) and up to two more register in `objs`.
-struct Unk_800F7678_Entry {
+struct Unk_800F79A8_Entry {
     /* 0x00 */ s32 subscriber;
     /* 0x04 */ s32 delivered;
     /* 0x08 */ s32 bonus;        // the paper went in (tu_BD9A0's func_800F59C4)
@@ -32,13 +32,13 @@ struct Unk_800F7678_Entry {
     /* 0x34 */ Unk_800B9300** objsB;
     /* 0x38 */ u32 keyCount;
     /* 0x3C */ u32 keyCap;
-    /* 0x40 */ Unk_800F7678_Key* keys;
+    /* 0x40 */ Unk_800F79A8_Key* keys;
     /* 0x44 */ char* name;
     /* 0x48 */ Unk_800B8BC8* objs[2];
     /* 0x50 */ u32 objCount;
 
-    Unk_800F7678_Entry() asm("func_800F69CC");
-    ~Unk_800F7678_Entry();
+    Unk_800F79A8_Entry() asm("func_800F69CC");
+    ~Unk_800F79A8_Entry();
     void func_800F55C0(Unk_800B9300* obj) asm("func_800F55C0");
     void func_800F5708(Unk_800B9300* obj) asm("func_800F5708");
     void func_800F5858() asm("func_800F5858");
@@ -69,14 +69,14 @@ struct Unk_800F7678_Entry {
     void func_800F6898() asm("func_800F6898");
     void func_800F6974() asm("func_800F6974");
 };
-SIZE_ASSERT(Unk_800F7678_Entry, 0x54);
+SIZE_ASSERT(Unk_800F79A8_Entry, 0x54);
 
 // The route (tu_BE2F0; its one instance is D_80128720): 32 houses, `count` of them on the
 // route in `order`, and the counts and delivery percentages made from them.
-struct Unk_800F7678 {
+struct Unk_800F79A8 {
     /* 0x000 */ u8 count;
-    /* 0x004 */ Unk_800F7678_Entry houses[32];
-    /* 0xA84 */ Unk_800F7678_Entry* order[32];
+    /* 0x004 */ Unk_800F79A8_Entry houses[32];
+    /* 0xA84 */ Unk_800F79A8_Entry* order[32];
     /* 0xB04 */ u8 total;
     /* 0xB05 */ u8 subscribers;
     /* 0xB06 */ u8 delivered;
@@ -90,15 +90,15 @@ struct Unk_800F7678 {
     /* 0xB20 */ s32 dirty;
     /* 0xB24 */ s32 finished;
 
-    Unk_800F7678() asm("__12Unk_800F7678");
-    ~Unk_800F7678();
+    Unk_800F79A8() asm("__12Unk_800F79A8");
+    ~Unk_800F79A8();
     void func_800F6A30() asm("func_800F6A30");
     void func_800F6BA0(u8 n, s32* save) asm("func_800F6BA0");
     void func_800F6D74() asm("func_800F6D74");
     void func_800F6EC4(s32 i, s8 value) asm("func_800F6EC4");
     s8 func_800F6ED0(s32 i) asm("func_800F6ED0");
-    u32 func_800F6EE0(Unk_800F7678_Entry* house) asm("func_800F6EE0");
-    Unk_800F7678_Entry* func_800F6F38(const char* name, s32 value) asm("func_800F6F38");
+    u32 func_800F6EE0(Unk_800F79A8_Entry* house) asm("func_800F6EE0");
+    Unk_800F79A8_Entry* func_800F6F38(const char* name, s32 value) asm("func_800F6F38");
     void func_800F6FD8() asm("func_800F6FD8");
     s32 func_800F7054() asm("func_800F7054");
     void func_800F70A8() asm("func_800F70A8");
@@ -108,17 +108,17 @@ struct Unk_800F7678 {
     void func_800F7344(s32 unused, s32* save) asm("func_800F7344");
     void func_800F74A4(s32* save, s32 level) asm("func_800F74A4");
     void func_800F7508(Unk_800B9300* obj) asm("func_800F7508");
-    void func_800F75D8(Unk_800F7678_Entry* house, Unk_800B8BC8* obj) asm("func_800F75D8");
-    void func_800F7628(Unk_800F7678_Entry* house, Unk_800B9300* obj) asm("func_800F7628");
-    Unk_800F7678_Entry* func_800F7678() asm("func_800F7678");
-    Unk_800F7678_Entry* func_800F76DC(u8 i) asm("func_800F76DC");
-    void func_800F7708(Unk_800F7678_Entry* house) asm("func_800F7708");
+    void func_800F75D8(Unk_800F79A8_Entry* house, Unk_800B8BC8* obj) asm("func_800F75D8");
+    void func_800F7628(Unk_800F79A8_Entry* house, Unk_800B9300* obj) asm("func_800F7628");
+    Unk_800F79A8_Entry* func_800F7678() asm("func_800F7678");
+    Unk_800F79A8_Entry* func_800F76DC(u8 i) asm("func_800F76DC");
+    void func_800F7708(Unk_800F79A8_Entry* house) asm("func_800F7708");
     u8 func_800F77A0() asm("func_800F77A0");
     void func_800F77AC() asm("func_800F77AC");
     void func_800F7800() asm("func_800F7800");
     void func_800F785C(const char* name) asm("func_800F785C");
 };
-SIZE_ASSERT(Unk_800F7678, 0xB28);
+SIZE_ASSERT(Unk_800F79A8, 0xB28);
 
 // A set of bytes (tu_BE2F0; the `.OBB` holders' unk18, tu_B38C0).
 struct Unk_800F7A64 {

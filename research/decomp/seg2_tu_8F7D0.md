@@ -3,7 +3,7 @@
 ## Summary
 - Purpose: `func_800C73F0(path, create)` reads the level list with a `GolBinParser`: token 0x47,
   then settings for `D_80128720` (tokens 0x48/0x49 its `unkB10` flag, 0x4A..0x4E five ints
-  through `Unk_800F7678::func_800F6EC4(index, (u8)value)` into `unkB08[]`), then `D_80127490`,
+  through `Unk_800F79A8::func_800F6EC4(index, (u8)value)` into `unkB08[]`), then `D_80127490`,
   `D_80127494`, `D_80127498` (tokens 0x30, 0x2F, 0x2E; the round clock adds `D_80127490` seconds
   per `unkB05`), then `[count]` levels of `D_80127330` (`Unk_800B4860`, tu_94AA0): with `create`
   set each comes from `func_800CDA70`, else from `levels[i]`. Per level tokens 0x28..0x46 fill
@@ -17,4 +17,4 @@
 - Versions: identical.
 
 ## Reported to the coordinator
-- `Unk_800F7678` (R2's, D_80128720) fields used: `unkB05`..`unkB07`, `unkB08[8]`, `unkB10`.
+- `Unk_800F79A8` (R2's, D_80128720) fields used: `unkB05`..`unkB07`, `unkB08[8]`, `unkB10`.

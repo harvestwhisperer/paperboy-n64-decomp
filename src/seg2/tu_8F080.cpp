@@ -27,7 +27,7 @@ void func_800C6CA0(Unk_800C6CA0* obj) {
                 parser.expectToken(7);
                 u32 count = parser.readInt();
                 obj->func_800F46DC();
-                Unk_800EB46C* table = obj->unk8;
+                Unk_800EB3C8* table = obj->unk8;
                 if (table != NULL) {
                     table->func_800EB484(count);
                 }

@@ -24,6 +24,6 @@
 ## Reported to the coordinator
 - Renames (auto): `_vt.12Unk_800BA890 -> _vt.12Unk_800BA890`, `_._12Unk_800BA890 -> _._12Unk_800BA890`,
   `__12Unk_800BA890 -> __12Unk_800BA890`.
-- Player flags 0x80000 and 0x100000 are set in `Unk_80128FD8::actions` (0x254).
+- Player flags 0x80000 and 0x100000 are set in `Unk_800BA688::actions` (0x254).
 - `Unk_800CB950` gained an inline constructor from two `Unk_800B4700*`.
-- `Unk_80128FD8` (game.h): added `func_80106DA0(s32)`, `func_80106EA4(s32)` (tu_CA860).
+- `Unk_800BA688` (game.h): added `func_80106DA0(s32)`, `func_80106EA4(s32)` (tu_CA860).

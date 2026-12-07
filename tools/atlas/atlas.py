@@ -7,6 +7,9 @@
     atlas.py rename OLD NEW "why" [--tentative]
                                      rename in symbols.csv, journal it, rewrite src/include/docs
     atlas.py rename --map FILE       same for many: TSV lines `old new status why` (status named|tentative|lib)
+    atlas.py class-rename OLD NEW "why"
+                                     rename a C++ class: atlas rows carrying its mangling (and
+                                     OLD_Suffix helpers), source spelling, include/types header
     atlas.py reconcile               re-apply every journaled rename to the tree (idempotent)
     atlas.py tus [--fix]             check tus.csv .text ranges against every splat config (--fix fills blanks)
                                      and that TUs linked out of us order carry "moved in <ver>" in notes
@@ -25,6 +28,7 @@ import csv
 import datetime
 import difflib
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -46,6 +50,8 @@ CODE_TYPES = {"asm", "c", "cpp", "hasm", "textbin", "ultralib"}
 
 # Trees that rename/reconcile rewrite. asm/ and build/ are regenerated, never edited.
 REWRITE_DIRS = ["src", "lib", "boot", "include", "docs", "research"]
+# Pass plans and merge notes record names as they were: renames leave them alone.
+REWRITE_SKIP = ("research/decomp/pass*",)
 REWRITE_EXT = {".c", ".cpp", ".h", ".hpp", ".inc", ".md", ".txt", ".s", ".csv", ".tsv"}
 
 # Symbol names are linker names: C++ symbols keep their SN (cfront-style) mangling, which uses
@@ -285,7 +291,35 @@ def cmd_show(q: str) -> int:
     return 0 if hits else 1
 
 
+C_EXT = {".c", ".cpp", ".h", ".hpp", ".inc"}
+C_STRING = re.compile(r'"(?:[^"\\\n]|\\.)*"')
+C_ASM_LINE = re.compile(r"^[ \t]*INCLUDE_(?:ASM|RODATA)\(.*$", re.M)
+
+
+def linker_only(name: str) -> bool:
+    """A name C/C++ source cannot spell as an identifier: SN-mangled (`_vt.12X`, `__12X`,
+    `f__12XFl`) or holding `.`/`$`. Source refers to it only through asm labels, `.set` lines and
+    INCLUDE_ASM/INCLUDE_RODATA arguments."""
+    return bool(re.search(r"[.$]|__(?:\d|F|C|Q\d)", name))
+
+
+def word_sub(pairs: dict[str, str]):
+    """One regex for many whole-name replacements (longest first, so a name never matches inside
+    a longer one)."""
+    if not pairs:
+        return lambda t: t
+    alt = "|".join(re.escape(k) for k in sorted(pairs, key=len, reverse=True))
+    rx = re.compile(WORD.format(f"(?:{alt})"))
+    return lambda t: rx.sub(lambda m: pairs[m.group(0)], t)
+
+
 def rewrite_tree(pairs: list[tuple[str, str]]) -> int:
+    """Rewrite old names to new across the tree. In C/C++ files a rename to a linker-only name
+    (a placeholder becoming its mangled name) touches only string literals and INCLUDE_ASM lines:
+    the C++ spelling of the method or vtable stays as the compiler wants it."""
+    everywhere = word_sub(dict(pairs))
+    plain = word_sub({o: n for o, n in pairs if not linker_only(n) or linker_only(o)})
+    linker = word_sub({o: n for o, n in pairs if linker_only(n) and not linker_only(o)})
     changed = 0
     for d in REWRITE_DIRS:
         base = ROOT / d
@@ -294,10 +328,15 @@ def rewrite_tree(pairs: list[tuple[str, str]]) -> int:
         for p in base.rglob("*"):
             if not p.is_file() or p.suffix not in REWRITE_EXT:
                 continue
+            if any(p.relative_to(ROOT).match(g) for g in REWRITE_SKIP):
+                continue
             text = p.read_text(errors="replace")
-            new = text
-            for old, nw in pairs:
-                new = re.sub(WORD.format(re.escape(old)), nw, new)
+            if p.suffix in C_EXT:
+                new = plain(text)
+                new = C_STRING.sub(lambda m: linker(m.group(0)), new)
+                new = C_ASM_LINE.sub(lambda m: linker(m.group(0)), new)
+            else:
+                new = everywhere(text)
             if new != text:
                 p.write_text(new)
                 changed += 1
@@ -341,6 +380,58 @@ def cmd_rename(items: list[tuple[str, str, str, str]]) -> int:
     n = rewrite_tree([(o, nw) for o, nw, _, _ in items])
     cmd_gen()
     print(f"renamed {len(items)} symbol(s); rewrote {n} file(s)")
+    return 0
+
+
+def mangled_with_class(name: str, old: str, new: str) -> str:
+    """`name` with every SN-mangled class token `<len><old...>` (the class or an `old_Suffix`
+    helper of it) spelled for `new`, its length prefix recomputed."""
+    out, i = [], 0
+    for m in re.finditer(r"(?<!\d)(\d+)(?=" + re.escape(old) + ")", name):
+        n = int(m.group(1))
+        tok = name[m.end():m.end() + n]
+        if m.start() < i or len(tok) != n or not re.fullmatch(re.escape(old) + r"(?:_\w*)?", tok):
+            continue
+        t = new + tok[len(old):]
+        out.append(name[i:m.start()] + f"{len(t)}{t}")
+        i = m.end() + n
+    return "".join(out) + name[i:]
+
+
+def cmd_class_rename(old: str, new: str, why: str) -> int:
+    """Rename a C++ class: every atlas row whose mangled name carries it (or an `old_Suffix`
+    helper class), its spelling in source and docs, and include/types/<old lower>.h."""
+    rows = read_csv(SYMBOLS, SYM_FIELDS)
+    items = [(r["name"], mangled_with_class(r["name"], old, new), "", why) for r in rows]
+    items = [i for i in items if i[0] != i[1]]
+    if items and cmd_rename(items):
+        return 1
+    hdr_old, hdr_new = "unk_" + old[4:] if old.startswith("Unk_") else old.lower(), None
+    hdr_new = "unk_" + new[4:] if new.startswith("Unk_") else new.lower()
+    src = ROOT / "include" / "types" / f"{hdr_old}.h"
+    if src.exists():
+        dst = src.with_name(f"{hdr_new}.h")
+        if dst.exists():
+            print(f"{dst} exists; merge by hand")
+            return 1
+        subprocess.run(["git", "mv", str(src), str(dst)], cwd=ROOT, check=True)
+    rx = re.compile(r"(?<![A-Za-z0-9_.$])" + re.escape(old) + r"(?![A-Za-z0-9.$])")
+    hx = re.compile(r"\b" + re.escape(hdr_old) + r"\.h\b")
+    changed = 0
+    for d in REWRITE_DIRS:
+        for p in (ROOT / d).rglob("*") if (ROOT / d).exists() else []:
+            if not p.is_file() or p.suffix not in REWRITE_EXT:
+                continue
+            if any(p.relative_to(ROOT).match(g) for g in REWRITE_SKIP):
+                continue
+            text = p.read_text(errors="replace")
+            nw = hx.sub(f"{hdr_new}.h", rx.sub(new, text))
+            nw = re.sub(rf"\b{hdr_old.upper()}_H\b", f"{hdr_new.upper()}_H", nw)
+            if nw != text:
+                p.write_text(nw)
+                changed += 1
+    journal([(old, new, why)])
+    print(f"class {old} -> {new}: {len(items)} atlas row(s); rewrote {changed} file(s)")
     return 0
 
 
@@ -556,6 +647,8 @@ def main(argv: list[str]) -> int:
         return cmd_rename(items)
     if cmd == "rename" and len(argv) in (5, 6) and argv[5:] in ([], ["--tentative"]):
         return cmd_rename([(argv[2], argv[3], "tentative" if argv[5:] else "", argv[4])])
+    if cmd == "class-rename" and len(argv) == 5:
+        return cmd_class_rename(argv[2], argv[3], argv[4])
     if cmd == "reconcile":
         return cmd_reconcile()
     if cmd == "absorb" and len(argv) >= 4:

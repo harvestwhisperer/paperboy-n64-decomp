@@ -2,7 +2,7 @@
 #define UNK_800EC440_H
 
 #include "common.h"
-#include "types/unk_800EAEE4.h"
+#include "types/unk_800EAE7C.h"
 
 class Unk_800EC514;
 class Unk_800F097C;
@@ -12,7 +12,7 @@ struct Unk_800F7A64;
 class Unk_800CFC7C;
 
 // One 16-byte record the `.OBB` holder looks up by its first word (func_800EC3E0): its scripts.
-typedef Unk_800EAEE4 Unk_800EC440_Script;
+typedef Unk_800EAE7C Unk_800EC440_Script;
 
 // tu_B38C0: what func_800C5610 (tu_8D9F0) loads a `<name>.OBB` file into, one per object
 // definition (tu_BA380 keeps them by name; a game object holds its own at 0xD8). The loader
@@ -20,8 +20,8 @@ typedef Unk_800EAEE4 Unk_800EC440_Script;
 // (D_80128690) under the holder's name, so holders of one name share them.
 class Unk_800EC440 {
   public:
-    /* 0x00 */ Unk_800EAEE4* scriptsA;    // count 0x30; looked up by token
-    /* 0x04 */ Unk_800EAEE4* scriptsB;    // count 0x34
+    /* 0x00 */ Unk_800EAE7C* scriptsA;    // count 0x30; looked up by token
+    /* 0x04 */ Unk_800EAE7C* scriptsB;    // count 0x34
     /* 0x08 */ Unk_800EC514* unk8;        // count 0x38
     /* 0x0C */ Unk_800F097C* unkC;        // count 0x44
     /* 0x10 */ Unk_80113180* unk10;       // count 0x48
@@ -68,10 +68,10 @@ class Unk_800EC440 {
     s32 func_800EC374(s32 value) asm("func_800EC374");
     s32 func_800EC398(s32 i) asm("func_800EC398");
     Unk_800EC514* func_800EC3B8(s32 i) asm("func_800EC3B8");
-    Unk_800EAEE4* func_800EC3D0(s32 i) asm("func_800EC3D0");
-    Unk_800EAEE4* func_800EC3E0(s32 token) asm("func_800EC3E0");
-    Unk_800EAEE4* func_800EC4A0(s32 i) asm("func_800EC4A0");
-    void func_800EC4B0(Unk_800EAEE4* a, Unk_800EC514* b, u32 countA, u32 count8) asm("func_800EC4B0");
+    Unk_800EAE7C* func_800EC3D0(s32 i) asm("func_800EC3D0");
+    Unk_800EAE7C* func_800EC3E0(s32 token) asm("func_800EC3E0");
+    Unk_800EAE7C* func_800EC4A0(s32 i) asm("func_800EC4A0");
+    void func_800EC4B0(Unk_800EAE7C* a, Unk_800EC514* b, u32 countA, u32 count8) asm("func_800EC4B0");
     void func_800EC4C8(const char* name) asm("func_800EC4C8");
 };
 SIZE_ASSERT(Unk_800EC440, 0x60);

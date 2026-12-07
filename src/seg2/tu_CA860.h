@@ -3,20 +3,20 @@
 
 #include "common.h"
 #include "types/game.h"
-#include "types/unk_80128FD8.h"
+#include "types/unk_800BA688.h"
 
-struct Unk_800F7678;
+struct Unk_800F79A8;
 class Unk_800B8730;
 struct Unk_80001820;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern Unk_80128FD8* D_80128FD8;
+extern Unk_800BA688* D_80128FD8;
 extern void* D_80128710;
 extern void* D_801286E0;
-extern Unk_800F7678* D_80128720;
-extern Unk_80128FD8_Trick D_80128740[];
+extern Unk_800F79A8* D_80128720;
+extern Unk_800BA688_Trick D_80128740[];
 extern s32 D_80128FD0;
 extern s32 D_80128FD4;
 void func_80106194(Unk_80001820* model, s32 anim, s32 blend);

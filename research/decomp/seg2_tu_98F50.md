@@ -48,7 +48,7 @@
 | `func_800D3714`..`func_800D37D8` | accessors; `func_800D37D8` returns `D_8012765C` (free) | matching |
 
 ## Open questions
-- The asm functions need: `Unk_80128FD8` (the player) as an `Unk_800B9300` with fields 0x234 and
+- The asm functions need: `Unk_800BA688` (the player) as an `Unk_800B9300` with fields 0x234 and
   0x494; `Unk_800B8BC8::unk5C`/`unk70`'s classes; `D_80129040`'s class (tu_D6330) and
   `func_800EF3F4` (tu_B4920).
 - Pass 4 left the three physics functions as asm (not drafted).

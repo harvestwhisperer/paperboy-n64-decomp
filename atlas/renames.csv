@@ -1188,3 +1188,19 @@ date,old,new,reason
 2026-12-06,D_800B5BF0,_vt.12Unk_800B5BF0,"vtable of Unk_800B5BF0, compiled under this name (tu_B13E0 subclass destructor)"
 2026-12-06,func_800D7844,_._12Unk_800B5BF0,"destructor of Unk_800B5BF0, called by name from the subclass destructor in tu_B13E0"
 2026-12-06,func_800D7868,__12Unk_800B5BF0,"constructor of Unk_800B5BF0, compiled under this name"
+2026-12-06,_vt.12Unk_80128FD8,_vt.12Unk_800BA688,the player class takes its vtable's address (_vt at 0x800BA688)
+2026-12-06,__12Unk_80128FD8,__12Unk_800BA688,the player class takes its vtable's address (_vt at 0x800BA688)
+2026-12-06,_._12Unk_80128FD8,_._12Unk_800BA688,the player class takes its vtable's address (_vt at 0x800BA688)
+2026-12-06,func_801075A4__19Unk_80128FD8_Tricks,func_801075A4__19Unk_800BA688_Tricks,the player class takes its vtable's address (_vt at 0x800BA688)
+2026-12-06,__19Unk_80128FD8_Tricks,__19Unk_800BA688_Tricks,the player class takes its vtable's address (_vt at 0x800BA688)
+2026-12-06,Unk_80128FD8,Unk_800BA688,the player class takes its vtable's address (_vt at 0x800BA688)
+2026-12-06,_._12Unk_800EB46C,_._12Unk_800EB3C8,"no vtable: named by its constructor, func 0x800EB3C8"
+2026-12-06,__12Unk_800EB46C,__12Unk_800EB3C8,"no vtable: named by its constructor, func 0x800EB3C8"
+2026-12-06,Unk_800EB46C,Unk_800EB3C8,"no vtable: named by its constructor, func 0x800EB3C8"
+2026-12-06,_._12Unk_800EAEE4,_._12Unk_800EAE7C,"no vtable: named by its constructor, func 0x800EAE7C"
+2026-12-06,__12Unk_800EAEE4,__12Unk_800EAE7C,"no vtable: named by its constructor, func 0x800EAE7C"
+2026-12-06,Unk_800EAEE4,Unk_800EAE7C,"no vtable: named by its constructor, func 0x800EAE7C"
+2026-12-06,_._18Unk_800F7678_Entry,_._18Unk_800F79A8_Entry,"no vtable: named by its constructor, func 0x800F79A8"
+2026-12-06,_._12Unk_800F7678,_._12Unk_800F79A8,"no vtable: named by its constructor, func 0x800F79A8"
+2026-12-06,__12Unk_800F7678,__12Unk_800F79A8,"no vtable: named by its constructor, func 0x800F79A8"
+2026-12-06,Unk_800F7678,Unk_800F79A8,"no vtable: named by its constructor, func 0x800F79A8"

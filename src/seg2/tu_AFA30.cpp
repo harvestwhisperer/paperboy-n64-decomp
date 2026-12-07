@@ -202,7 +202,7 @@ static inline void playAnim(Unk_800B7570* e, s32 id) {
     Unk_800BC580* m = e->obj;
     s32 count = m->obj->anims->numParts;
     s32 first = 0;
-    u8 anim = ((Unk_800EB46C*)((Unk_800BC418*)m)->data)->func_800EB424(id);
+    u8 anim = ((Unk_800EB3C8*)((Unk_800BC418*)m)->data)->func_800EB424(id);
     if (anim >= first && anim < count) {
         e->obj->obj->animEntity->flags |= 0x10000;
         e->obj->obj->animEntity->func_8001FEB8(anim);

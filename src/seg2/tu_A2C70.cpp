@@ -7,7 +7,7 @@
 #include "types/unk_800D5E54.h"
 #include "types/unk_800DC554.h"
 #include "types/unk_800E4044.h"
-#include "types/unk_800F7678.h"
+#include "types/unk_800F79A8.h"
 #include "types/unk_800C87D8.h"
 #include "src/main/tu_8660.h"
 #include "src/seg2/tu_94390.h"

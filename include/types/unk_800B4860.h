@@ -7,7 +7,7 @@
 #include "types/surface/color.h"
 #include "types/unk_800B47B0.h"
 
-struct Unk_800F7678;
+struct Unk_800F79A8;
 
 // A level of the level table (constructor __12Unk_800CDEF0, destructor _._12Unk_800CDEF0), read from
 // `LEVELS\*.UDB`.
@@ -59,7 +59,7 @@ class Unk_800B4860 : public Unk_800B47B0 {
     /* 0x54 */ u32 capacity;
     /* 0x58 */ s32 unk58;
     /* 0x5C */ s32 unk5C;
-    /* 0x60 */ Unk_800F7678* unk60;
+    /* 0x60 */ Unk_800F79A8* unk60;
     /* 0x64 */ s32 unk64;
     /* 0x68 */ s32 unk68;         // score: the sum of unk6C..unk88
     /* 0x6C */ s32 unk6C;

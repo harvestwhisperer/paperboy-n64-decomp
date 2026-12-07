@@ -9,7 +9,7 @@
 #include "types/unk_800B1B40.h"
 #include "types/unk_800CFBA0.h"
 #include "types/unk_800EADD0.h"
-#include "types/unk_800F7678.h"
+#include "types/unk_800F79A8.h"
 #include "src/main/tu_8660.h"
 #include "src/seg2/tu_885D0.h"
 #include "src/seg2/tu_8BA90.h"
@@ -27,7 +27,7 @@
 static inline s32 calc58(Unk_800B4860* t) {
     switch (t->levels[D_8006AB10->unkE4]->unk24) {
         case 0: {
-            Unk_800F7678* o = D_80128720;
+            Unk_800F79A8* o = D_80128720;
             s32 n;
             o->func_800F6A30();
             n = o->subscribers;
@@ -62,7 +62,7 @@ void Unk_800B4860::func_800CC6C0(const char* path) {  // differs: the frame is 0
     sub->func_80008C74();
     unk0 = (s32)D_80128710;
     unk48 = (s32)D_801286E0;
-    unk60 = new Unk_800F7678;
+    unk60 = new Unk_800F79A8;
     func_800C73F0(path, 1);
     level = levels[sub->unkE4];
     if (sub->unk5EC != -1) {
@@ -120,7 +120,7 @@ void Unk_800B4860::func_800CC924() {  // differs: the ROM passes 0 in $a1 to fun
         if (levels[sub->unkE4]->unk24 == 0) {
             D_801282B0->func_800E334C();
             D_801282B0->func_800E32B0();
-            Unk_800F7678* o = D_80128720;
+            Unk_800F79A8* o = D_80128720;
             Unk_800E3F40* t = D_801282B0;
             o->func_800F6A30();
             s32 v = o->subPct;
@@ -350,7 +350,7 @@ void Unk_800B4860::func_800CD278() {  // differs: the record's flag tests are la
     u32 cur = sub->unkE4;
     u8 index = cur;
     Unk_800CE920* r = &D_801274A0->unk90;
-    Unk_800F7678* o;
+    Unk_800F79A8* o;
     s8 v;
 
     r->unk0 = levels[index]->unk24;

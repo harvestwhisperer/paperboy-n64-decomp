@@ -15,7 +15,7 @@ void Unk_800C6CA0::func_800F46C0(const char* name) {
 }
 
 void Unk_800C6CA0::func_800F46DC() {
-    unk8 = new Unk_800EB46C;
+    unk8 = new Unk_800EB3C8;
 }
 
 void Unk_800C6CA0::func_800F4710(u32 count) {

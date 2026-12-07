@@ -25,8 +25,8 @@
 - Types: new `Unk_800B9300`; first definitions (owners' names, for the merge) of
   `Unk_800B8BC8` (tu_BFF50), `Unk_800EC440` (tu_B38C0), `Unk_800F0B74` (tu_B8300),
   `Unk_800B49A4`/`Unk_800CFC7C` (tu_97030), `Unk_80113180` (tu_D9920), `Unk_800BB200`
-  (tu_D5370); `Unk_800F7678_Entry` gets `unk0/4/8`, `objs[2]`, `objCount`; `Unk_800F7678`
-  `func_800F7508`, `func_800F75D8`; `Unk_800EB46C` `func_800EB424`.
+  (tu_D5370); `Unk_800F79A8_Entry` gets `unk0/4/8`, `objs[2]`, `objCount`; `Unk_800F79A8`
+  `func_800F7508`, `func_800F75D8`; `Unk_800EB3C8` `func_800EB424`.
 - Versions: none seen.
 
 ## Functions (ROM order)

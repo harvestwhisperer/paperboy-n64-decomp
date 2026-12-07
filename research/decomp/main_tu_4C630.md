@@ -45,7 +45,7 @@
 | `__12Unk_8004C158` | constructor (asm label) | `new[]` | matching | `__12Unk_8004C158` |
 
 ## Open questions
-- `D_80128FD8`'s first 12 bytes are the listener position (cast here; `Unk_80128FD8` is seg2's).
+- `D_80128FD8`'s first 12 bytes are the listener position (cast here; `Unk_800BA688` is seg2's).
 - `Unk_80128620` +0x248: while set, every effect plays the index before its own (a sound
   variant switch); +0x24C/+0x250 swap sound kinds in tu_4EE50.
 
@@ -54,4 +54,4 @@
   `__12Unk_8004C158 __12Unk_8004C158` (auto).
 - tu_4D370: `func_8004D24C` matches now as `this->voices = new Unk_8004C158[NUM_VOICES];`
   (still parked: not my TU); `func_8004C770` uses `delete[] this->voices` (8 bytes short).
-- `Unk_80128FD8` +0: a `Vec3f` (the listener/player position).
+- `Unk_800BA688` +0: a `Vec3f` (the listener/player position).

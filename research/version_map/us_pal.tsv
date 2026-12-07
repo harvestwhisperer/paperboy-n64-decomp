@@ -3787,8 +3787,8 @@ seg2	800EADA4	_._12Unk_800EADD0	800EAFA4	_._12Unk_800EADD0	same	1.000	11	11	asm/
 seg2	800EADD0	func_800EADD0	800EAFD0	func_800EADD0	same	1.000	5	5	asm/us/nonmatchings/src/seg2/tu_B2220/func_800EADD0.s
 seg2	800EADF0	func_800EADF0	800EAFF0	func_800EADF0	same	1.000	20	20	asm/us/nonmatchings/src/seg2/tu_B31D0/func_800EADF0.s
 seg2	800EAE40	func_800EAE40	800EB040	func_800EAE40	same	1.000	6	6	asm/us/nonmatchings/src/seg2/tu_B31D0/func_800EAE40.s
-seg2	800EAE58	_._12Unk_800EAEE4	800EB058	_._12Unk_800EAEE4	same	1.000	9	9	asm/us/nonmatchings/src/seg2/tu_B31D0/func_800EAE58.s
-seg2	800EAE7C	__12Unk_800EAEE4	800EB07C	__12Unk_800EAEE4	same	1.000	8	8	asm/us/nonmatchings/src/seg2/tu_B31D0/func_800EAE7C.s
+seg2	800EAE58	_._12Unk_800EAE7C	800EB058	_._12Unk_800EAE7C	same	1.000	9	9	asm/us/nonmatchings/src/seg2/tu_B31D0/func_800EAE58.s
+seg2	800EAE7C	__12Unk_800EAE7C	800EB07C	__12Unk_800EAE7C	same	1.000	8	8	asm/us/nonmatchings/src/seg2/tu_B31D0/func_800EAE7C.s
 seg2	800EAE9C	func_800EAE9C	800EB09C	func_800EAE9C	same	1.000	18	18	asm/us/nonmatchings/src/seg2/tu_B31D0/func_800EAE9C.s
 seg2	800EAEE4	func_800EAEE4	800EB0E4	func_800EAEE4	same	1.000	23	23	asm/us/nonmatchings/src/seg2/tu_B31D0/func_800EAEE4.s
 seg2	800EAF40	func_800EAF40	800EB140	func_800EAF40	same	1.000	86	86	asm/us/nonmatchings/src/seg2/tu_B31D0/func_800EAF40.s
@@ -3799,8 +3799,8 @@ seg2	800EB33C	func_800EB33C	800EB53C	func_800EB33C	same	1.000	2	2	asm/us/nonmatc
 seg2	800EB344	_._12Unk_800EB370	800EB544	_._12Unk_800EB370	same	1.000	11	11	asm/us/nonmatchings/src/seg2/tu_B31D0/func_800EB344.s
 seg2	800EB370	__12Unk_800EB370	800EB570	__12Unk_800EB370	same	1.000	5	5	asm/us/nonmatchings/src/seg2/tu_B31D0/func_800EB370.s
 seg2	800EB390	func_800EB390	800EB590	func_800EB390	same	1.000	5	5	asm/us/nonmatchings/src/seg2/tu_B3770/func_800EB390.s
-seg2	800EB3A4	_._12Unk_800EB46C	800EB5A4	_._12Unk_800EB46C	same	1.000	9	9	asm/us/nonmatchings/src/seg2/tu_B3770/func_800EB3A4.s
-seg2	800EB3C8	__12Unk_800EB46C	800EB5C8	__12Unk_800EB46C	same	1.000	4	4	asm/us/nonmatchings/src/seg2/tu_B3770/func_800EB3C8.s
+seg2	800EB3A4	_._12Unk_800EB3C8	800EB5A4	_._12Unk_800EB3C8	same	1.000	9	9	asm/us/nonmatchings/src/seg2/tu_B3770/func_800EB3A4.s
+seg2	800EB3C8	__12Unk_800EB3C8	800EB5C8	__12Unk_800EB3C8	same	1.000	4	4	asm/us/nonmatchings/src/seg2/tu_B3770/func_800EB3C8.s
 seg2	800EB3D8	func_800EB3D8	800EB5D8	func_800EB3D8	same	1.000	19	19	asm/us/nonmatchings/src/seg2/tu_B3770/func_800EB3D8.s
 seg2	800EB424	func_800EB424	800EB624	func_800EB424	same	1.000	18	18	asm/us/nonmatchings/src/seg2/tu_B3770/func_800EB424.s
 seg2	800EB46C	func_800EB46C	800EB66C	func_800EB46C	same	1.000	6	6	asm/us/nonmatchings/src/seg2/tu_B3770/func_800EB46C.s
@@ -4086,7 +4086,7 @@ seg2	800F677C	func_800F677C	800F697C	func_800F677C	same	1.000	36	36	asm/us/nonma
 seg2	800F680C	func_800F680C	800F6A0C	func_800F680C	same	1.000	35	35	asm/us/nonmatchings/src/seg2/tu_BE2F0/func_800F680C.s
 seg2	800F6898	func_800F6898	800F6A98	func_800F6898	same	1.000	55	55	asm/us/nonmatchings/src/seg2/tu_BE2F0/func_800F6898.s
 seg2	800F6974	func_800F6974	800F6B74	func_800F6974	same	1.000	2	2	asm/us/nonmatchings/src/seg2/tu_BE2F0/func_800F6974.s
-seg2	800F697C	_._18Unk_800F7678_Entry	800F6B7C	_._18Unk_800F7678_Entry	same	1.000	20	20	asm/us/nonmatchings/src/seg2/tu_BE2F0/func_800F697C.s
+seg2	800F697C	_._18Unk_800F79A8_Entry	800F6B7C	_._18Unk_800F79A8_Entry	same	1.000	20	20	asm/us/nonmatchings/src/seg2/tu_BE2F0/func_800F697C.s
 seg2	800F69CC	func_800F69CC	800F6BCC	func_800F69CC	same	1.000	25	25	asm/us/nonmatchings/src/seg2/tu_BE2F0/func_800F69CC.s
 seg2	800F6A30	func_800F6A30	800F6C30	func_800F6A30	same	1.000	92	92	asm/us/nonmatchings/src/seg2/tu_BE2F0/func_800F6A30.s
 seg2	800F6BA0	func_800F6BA0	800F6DA0	func_800F6BA0	same	1.000	117	117	asm/us/nonmatchings/src/seg2/tu_BE2F0/func_800F6BA0.s
@@ -4113,8 +4113,8 @@ seg2	800F77A0	func_800F77A0	800F79A0	func_800F77A0	same	1.000	3	3	asm/us/nonmatc
 seg2	800F77AC	func_800F77AC	800F79AC	func_800F77AC	same	1.000	21	21	asm/us/nonmatchings/src/seg2/tu_BE2F0/func_800F77AC.s
 seg2	800F7800	func_800F7800	800F7A00	func_800F7800	same	1.000	23	23	asm/us/nonmatchings/src/seg2/tu_BE2F0/func_800F7800.s
 seg2	800F785C	func_800F785C	800F7A5C	func_800F785C	same	1.000	50	50	asm/us/nonmatchings/src/seg2/tu_BE2F0/func_800F785C.s
-seg2	800F7924	_._12Unk_800F7678	800F7B24	_._12Unk_800F7678	same	1.000	33	33	asm/us/nonmatchings/src/seg2/tu_BE2F0/func_800F7924.s
-seg2	800F79A8	__12Unk_800F7678	800F7BA8	__12Unk_800F7678	same	1.000	38	38	asm/us/nonmatchings/src/seg2/tu_BE2F0/func_800F79A8.s
+seg2	800F7924	_._12Unk_800F79A8	800F7B24	_._12Unk_800F79A8	same	1.000	33	33	asm/us/nonmatchings/src/seg2/tu_BE2F0/func_800F7924.s
+seg2	800F79A8	__12Unk_800F79A8	800F7BA8	__12Unk_800F79A8	same	1.000	38	38	asm/us/nonmatchings/src/seg2/tu_BE2F0/func_800F79A8.s
 seg2	800F7A40	_._12Unk_800F7A64	800F7C40	_._12Unk_800F7A64	same	1.000	9	9	asm/us/nonmatchings/src/seg2/tu_BE2F0/func_800F7A40.s
 seg2	800F7A64	func_800F7A64	800F7C64	func_800F7A64	same	1.000	4	4	asm/us/nonmatchings/src/seg2/tu_BE2F0/func_800F7A64.s
 seg2	800F7A74	func_800F7A74	800F7C74	func_800F7A74	same	1.000	14	14	asm/us/nonmatchings/src/seg2/tu_BE2F0/func_800F7A74.s
@@ -4377,7 +4377,7 @@ seg2	80102808	func_80102808	80102A08	func_80102808	same	1.000	266	266	asm/us/non
 seg2	80102C30	func_80102C30	80102E30	func_80102C30	same	1.000	372	372	asm/us/nonmatchings/src/seg2/tu_CA860/func_80102C30.s
 seg2	80103200	func_80103200	80103400	func_80103200	same	1.000	87	87	asm/us/nonmatchings/src/seg2/tu_CA860/func_80103200.s
 seg2	8010335C	func_8010335C	8010355C	func_8010335C	same	1.000	72	72	asm/us/nonmatchings/src/seg2/tu_CA860/func_8010335C.s
-seg2	8010347C	__12Unk_80128FD8	8010367C	__12Unk_80128FD8	same	1.000	72	72	asm/us/nonmatchings/src/seg2/tu_CA860/func_8010347C.s
+seg2	8010347C	__12Unk_800BA688	8010367C	__12Unk_800BA688	same	1.000	72	72	asm/us/nonmatchings/src/seg2/tu_CA860/func_8010347C.s
 seg2	8010359C	func_8010359C	8010379C	func_8010359C	same	1.000	350	350	asm/us/nonmatchings/src/seg2/tu_CA860/func_8010359C.s
 seg2	80103B14	func_80103B14	80103D14	func_80103B14	imm	1.000	661	661	asm/us/nonmatchings/src/seg2/tu_CA860/func_80103B14.s
 seg2	80104568	func_80104568	80104768	func_80104568	same	1.000	119	119	asm/us/nonmatchings/src/seg2/tu_CA860/func_80104568.s
@@ -4461,13 +4461,13 @@ seg2	801072CC	func_801072CC	801074CC	func_801072CC	same	1.000	12	12	asm/us/nonma
 seg2	801072FC	func_801072FC	801074FC	func_801072FC	same	1.000	12	12	asm/us/nonmatchings/src/seg2/tu_CA860/func_801072FC.s
 seg2	8010732C	func_8010732C	8010752C	func_8010732C	same	1.000	12	12	asm/us/nonmatchings/src/seg2/tu_CA860/func_8010732C.s
 seg2	8010735C	func_8010735C	8010755C	func_8010735C	same	1.000	42	42	asm/us/nonmatchings/src/seg2/tu_CA860/func_8010735C.s
-seg2	80107404	_._12Unk_80128FD8	80107604	_._12Unk_80128FD8	same	1.000	11	11	asm/us/nonmatchings/src/seg2/tu_CA860/func_80107404.s
+seg2	80107404	_._12Unk_800BA688	80107604	_._12Unk_800BA688	same	1.000	11	11	asm/us/nonmatchings/src/seg2/tu_CA860/func_80107404.s
 seg2	80107430	func_80107430	80107630	func_80107430	same	1.000	19	19	asm/us/nonmatchings/src/seg2/tu_CA860/func_80107430.s
 seg2	8010747C	func_8010747C	8010767C	func_8010747C	same	1.000	8	8	asm/us/nonmatchings/src/seg2/tu_CA860/func_8010747C.s
 seg2	8010749C	func_8010749C	8010769C	func_8010749C	same	1.000	25	25	asm/us/nonmatchings/src/seg2/tu_CA860/func_8010749C.s
 seg2	80107500	func_80107500	80107700	func_80107500	same	1.000	41	41	asm/us/nonmatchings/src/seg2/tu_CA860/func_80107500.s
-seg2	801075A4	func_801075A4__19Unk_80128FD8_Tricks	801077A4	func_801075A4__19Unk_80128FD8_Tricks	same	1.000	12	12	asm/us/nonmatchings/src/seg2/tu_CA860/func_801075A4.s
-seg2	801075D4	__19Unk_80128FD8_Tricks	801077D4	__19Unk_80128FD8_Tricks	same	1.000	12	12	asm/us/nonmatchings/src/seg2/tu_CA860/func_801075D4.s
+seg2	801075A4	func_801075A4__19Unk_800BA688_Tricks	801077A4	func_801075A4__19Unk_800BA688_Tricks	same	1.000	12	12	asm/us/nonmatchings/src/seg2/tu_CA860/func_801075A4.s
+seg2	801075D4	__19Unk_800BA688_Tricks	801077D4	__19Unk_800BA688_Tricks	same	1.000	12	12	asm/us/nonmatchings/src/seg2/tu_CA860/func_801075D4.s
 seg2	80107604	func_80107604	80107804	func_80107604	same	1.000	8	8	asm/us/nonmatchings/src/seg2/tu_CA860/func_80107604.s
 seg2	80107624	func_80107624	80107824	func_80107624	same	1.000	8	8	asm/us/nonmatchings/src/seg2/tu_CA860/func_80107624.s
 seg2	80107644	func_80107644	80107844	func_80107644	same	1.000	3	3	asm/us/nonmatchings/src/seg2/tu_CA860/func_80107644.s

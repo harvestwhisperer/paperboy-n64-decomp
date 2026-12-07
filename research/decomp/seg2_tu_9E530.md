@@ -7,7 +7,7 @@
   `Unk_80004458`) is a button number times two, plus one when released, and a time; while a
   recording plays (`D_8006AB10->unk168`), the events come from the recording `D_801272E0`
   instead. `func_800D6150` maps events 10..30 to the player's action setters
-  (`Unk_80128FD8::func_801070D4`...), events 32/33 start and end a pause (snapshot of the
+  (`Unk_800BA688::func_801070D4`...), events 32/33 start and end a pause (snapshot of the
   buttons, then a replay of what changed meanwhile, `func_800D7030`), and 0/2/8 end the input
   (result returned by `vfunc3`). Button 11 is a modifier: with it held, and the player's 0x1B4
   set, some presses call a second action. Two quick presses of buttons 11/13/14 (175 or 300
@@ -40,7 +40,7 @@
 |---|---|---|---|---|
 | `func_800D6150` | handle one event (see above) | `vfunc3`, `func_800D7030` | matching | `HandleEvent` |
 | `func_800D69CC` | `vfunc3`: feed the queued (or recorded) events to `func_800D6150` | vtable | matching | |
-| `func_800D6B40` | is the input mapped to `code` held (buttons, then stick past 0.25) | `Unk_80128FD8::func_80103200`, `func_8010335C` | NON_MATCHING tier 1 | |
+| `func_800D6B40` | is the input mapped to `code` held (buttons, then stick past 0.25) | `Unk_800BA688::func_80103200`, `func_8010335C` | NON_MATCHING tier 1 | |
 | `func_800D6CC0` | slot of a code in the current layout | tu_DBE20 | matching | |
 | `func_800D6D84` | select the layout `D_80127938` | tu_86D20, tu_9FDA0 | matching | |
 | `func_800D6E18`, `func_800D6E30` | controller button entry / code | tu_9FDA0 | matching | |

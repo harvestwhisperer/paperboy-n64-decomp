@@ -26,7 +26,7 @@ s32 Unk_800BC810::vfunc4() {
             }
         } else {
             s32 show = FALSE;
-            // Unk_80128FD8 0x94, bit 4
+            // Unk_800BA688 0x94, bit 4
             if (D_801282B0->unk60 != 0 && enabled != 0) {
                 s32 bit = (*(u32*)((u8*)D_80128FD8 + 0x94) >> 4) & 1;
                 show = bit == 0;

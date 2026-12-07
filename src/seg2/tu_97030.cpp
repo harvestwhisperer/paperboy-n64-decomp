@@ -5,7 +5,7 @@
 #include "types/unk_800B9300.h"
 #include "types/unk_800CFBA0.h"
 #include "types/unk_800D5E54.h"
-#include "types/unk_800F7678.h"
+#include "types/unk_800F79A8.h"
 #include "src/seg2/tu_94AA0.h"
 #include "src/seg2/tu_967F0.h"
 #include "src/seg2/tu_97030.h"
@@ -86,8 +86,8 @@ void Unk_800CFBA0::func_800CEC50() {
 void Unk_800CFBA0::func_800CED50()  {  // differs: the subtraction is scheduled before the func_800F6ED0 call
     GameSubContext* sub = D_8006AB10;
     Unk_800CAFA0* entry;
-    Unk_80128FD8* player;
-    Unk_800F7678* o;
+    Unk_800BA688* player;
+    Unk_800F79A8* o;
     s32 grade;
     s32 n;
     s32 total;
@@ -508,7 +508,7 @@ void Unk_800CFBA0::func_800CFA4C(s32 seconds) {
 // Unless GameSubContext::unk10 is set, adds D_80127490 seconds per D_80128720 subscriber.
 void Unk_800CFBA0::func_800CFA6C() {
     if (D_8006AB10->unk10 == 0) {
-        Unk_800F7678* o = D_80128720;
+        Unk_800F79A8* o = D_80128720;
         o->func_800F6A30();
         limit += D_80127490 * o->subscribers;
     }

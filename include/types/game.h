@@ -9,7 +9,7 @@
 #include "types/unk_800CE964.h"
 #include "types/unk_800DA834.h"
 #include "types/unk_800E84B4.h"
-#include "types/unk_80128FD8.h"
+#include "types/unk_800BA688.h"
 
 class Unk_80000B78;
 class Unk_80000830;

@@ -22,7 +22,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800F680C	func_800F680C	140	0	0	-	-	0	0		no
 800F6898	func_800F6898	220	0	0	-	-	0	0		no
 800F6974	func_800F6974	8	0	0	-	-	0	0		no
-800F697C	_._18Unk_800F7678_Entry	80	0	0	-	-	0	0		no
+800F697C	_._18Unk_800F79A8_Entry	80	0	0	-	-	0	0		no
 800F69CC	func_800F69CC	100	0	0	-	-	0	0		no
 800F6A30	func_800F6A30	368	1	1	-	-	0	0		open
 800F6BA0	func_800F6BA0	468	1	1	-	-	0	0		open
@@ -49,8 +49,8 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800F77AC	func_800F77AC	84	0	0	-	-	0	0		no
 800F7800	func_800F7800	92	1	1	-	-	0	0		open
 800F785C	func_800F785C	200	0	0	-	-	2	0		no
-800F7924	_._12Unk_800F7678	132	0	0	-	-	0	0		no
-800F79A8	__12Unk_800F7678	152	0	0	-	-	0	0		no
+800F7924	_._12Unk_800F79A8	132	0	0	-	-	0	0		no
+800F79A8	__12Unk_800F79A8	152	0	0	-	-	0	0		no
 800F7A40	_._12Unk_800F7A64	36	1	1	-	-	0	0		open
 800F7A64	func_800F7A64	16	0	0	-	-	0	0		no
 800F7A74	func_800F7A74	56	0	0	-	-	0	0		no

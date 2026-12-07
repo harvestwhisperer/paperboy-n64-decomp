@@ -1,6 +1,6 @@
 #include "common.h"
 #include "types/unk_800EADD0.h"
-#include "types/unk_80128FD8.h"
+#include "types/unk_800BA688.h"
 #include "types/unk_800B6950.h"
 #include "types/unk_800CFBA0.h"
 #include "types/game.h"
@@ -194,14 +194,14 @@ void Unk_800EADD0::func_800EA24C(s32 dt) {
 }
 
 void Unk_800EADD0::func_800EA2D0(s32 dt) {
-    Unk_80128FD8* p = player;
+    Unk_800BA688* p = player;
     if ((p->unk184 | p->unk188 | p->unk18C | p->unk190) != 0) {
         closeBox(this);
     }
 }
 
 void Unk_800EADD0::func_800EA33C(s32 dt) {
-    Unk_80128FD8* p = player;
+    Unk_800BA688* p = player;
     s32 done = FALSE;
     s32 still = FALSE;
     if (p->unk1A4 == 0) {

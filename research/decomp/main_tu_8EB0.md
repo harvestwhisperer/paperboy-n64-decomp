@@ -17,7 +17,7 @@
 - Types: `GameSubContext`, `GameSubContext_Sub` (three words cleared by an inline `clear()`;
   0x18C and 0x1A4), the objects it creates (`Unk_800CAFA0`, `Unk_800CE964`, `Unk_800E84B4`,
   `Unk_800E69AC`, `Unk_800CB930`, `Unk_800DA834`, `Unk_800E3F40`) and the globals it reads
-  (`Unk_801274A0`, `Unk_80127330`(+`_Entry`), `Unk_80128620`, `Unk_80128FD8`(+`_Base`),
+  (`Unk_801274A0`, `Unk_80127330`(+`_Entry`), `Unk_80128620`, `Unk_800BA688`(+`_Base`),
   `Unk_800CB950`) in `include/types/game.h` (new, from paperboy-n64's `8EB0.cpp`).
 - Versions: identical.
 

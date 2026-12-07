@@ -9,7 +9,7 @@
 // The player takes what this object holds (key 0x3A: 1, 10 or a player item); the object then
 // plays sound 0xD2 (0xAE for 10) and goes away.
 void Unk_800BA890::vfunc59(u8 event) {
-    Unk_80128FD8* player;
+    Unk_800BA688* player;
     s32 kind;
 
     if (!(flags & 1)) {

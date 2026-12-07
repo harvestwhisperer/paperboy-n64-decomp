@@ -69,7 +69,7 @@ func_800F89F8 in the original source.
 - Renames: `__12Unk_800B8BC8 __12Unk_800B8BC8`, `_._12Unk_800B8BC8 _._12Unk_800B8BC8`,
   `_vt.12Unk_800B8BC8 _vt.12Unk_800B8BC8` (auto; class name `Unk_800B8BC8`). The in-class bodies
   would get `func_800FAxxx__12Unk_800B8BC8` (the five virtuals `vfuncNN__12Unk_800B8BC8`).
-- Stand-ins for this class elsewhere: `Unk_80128FD8_Base` (game.h, 54 pure virtuals: the same
+- Stand-ins for this class elsewhere: `Unk_800BA688_Base` (game.h, 54 pure virtuals: the same
   slots), `Unk_800BC6D0_Owner`, `Unk_8004C158_Owner` (sfx.h), `Unk_80113994_Parent`,
   `Unk_800F252C`: all are Unk_800B8BC8.
 - `Unk_800C79C0` fields used here: 0x10 char[8] sound bank name, 0x70 s32 (vfunc29),
