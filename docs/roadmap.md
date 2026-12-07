@@ -462,6 +462,47 @@ Open from phase 6:
     Props3's 0x54 is an `f32`, 0x58 a `u8` (seg3 tu_102110)
   - [ ] `func_800F8064` still differs after its call's third argument was fixed (frame 0x50
     larger, the flag test, registers)
-- [ ] Later passes: seg3 (710 functions in 35 TUs: `tu_10B520`, `tu_F5C80` largest), seg2's 302
-  and the 348 drafts (phase 10)
+- [x] Pass 6: seg3 (6 workers, `research/decomp/pass6.md`; merges in `pass6_merge_notes.md`).
+  Game code is 4,822 / 5,539 functions (87.1%, was 75.3%), 58.5% of the code bytes matched (was
+  49.0%), 395 drafts; 192 game TUs fully matched (was 178). seg3: 643 of 710 functions match, 45
+  drafts, 22 asm. seg3 is two halves: a scene system (`Unk_801299F0`, tu_F5C80, loads `.ceb`
+  scenes of tu_F5430 elements, `.emb` particle sets, `.srf` string tables, fonts, images and
+  effects) with the movies the cinema (tu_88A80) plays (`.cdb` movie sets `Unk_8012CB00`, movies
+  `Unk_801422F8`, events `Unk_8012C960` and the listener interface `Unk_8013F998` the scene
+  implements), the `.wdb` world `Unk_8012CF40` and `.mab` material animation `Unk_8012D0D0`; and
+  ten UI screens on seg2's UI classes, built by `tu_A2C70`'s factories (all nine written)
+
+  | Worker | Subsystem | Matched | Drafts | Still asm |
+  |---|---|---|---|---|
+  | A | the scene loader (`tu_F5C80`) | 60 of 60 | 0 | 0 |
+  | B | scene elements (`tu_F5430`, `tu_F9800`..`tu_FDB30`) | 154 of 164 | 4 | 6 (implicit destructors, a local copy) |
+  | C | UI screens: sliders, name entry, sound menu, level signs (+5 factories) | 132 of 146 | 14 | 0 |
+  | D | UI screens: captions, level intro, title camera, results (+4 factories) | 106 of 129 | 9 | 14 (`tu_1049B0`'s text drawing) |
+  | W1 | movie events, movies, movie sets, `.mab`, tracks, lights (+`tu_88A80` 1) | 128 of 144 | 14 | 2 (local copies) |
+  | W2 | the `.wdb` world (`tu_10B520`) | 63 of 67 | 4 | 0 |
+
+  Open from pass 6:
+  - [ ] Vtables: most seg3 classes keep theirs as `INCLUDE_RODATA` stubs under `#pragma
+    interface`; compiled, `Unk_8012C960`'s and `Unk_8012D0D0`'s destructors (the key functions)
+    emit the vtable out of the ROM's `.rodata` order, so they stay parked. Implicit destructors
+    (tu_FA220, FA860, FAC90, FB9B0, FBD10; tu_108210, 108580, 108B60 drafts) wait on the same.
+    The leaf parsers' local copies (`D_80129E20`/`func_801357B0`, `D_8012CA50`/`func_80142DC0`,
+    `D_8012D020`/`func_80147DC4`) keep static placeholder rows; tu_10A650's and tu_10FA40's
+    loaders are parked until those copies can be compiled in place
+  - [ ] `tu_88A80`'s four functions on the cinema's scene (`Unk_801299F0` is on master now)
+  - [ ] Fields the workers read through casts: `GolApp::unk78` is a `GolRenderDevice*`;
+    `GolModelEntity::overrideAnim` and `GolBoundedEntity` +0x68 are `GolModelMaterialTable*`;
+    `Unk_800263C0` (the render device's light) is `Unk_801476D4`; `Unk_800F1B78_Props6::entries`
+    is `char[0x8C][0x20]` (count `unk54`, u32); `Props3::unk54` is `s32` (TIME) or `f32` (row
+    spacing); `GameSubContext` `unk188` f32, 0x198 a 12-byte value, `unkF4` signed, 0x15C u8,
+    byte 0xE7 the current level; `func_80008F50` returns `s8`; `Unk_800E3F40` 0x648 holds 8
+    bytes, `shownCount` a byte at 0x63F; `Unk_800B47B0` 0x1C/0x28/0x34 eye/target/up `Vec3f`s
+  - [ ] Signatures: `GolRenderDevice::vfunc34` takes a 6th `s32` (tu_FC110 parks on it);
+    `Unk_801299F0::func_801308A8`/`8C8`/`888` return entity types; `Unk_8012480C::func_80123340`/
+    `func_80124614` argument types
+  - [ ] Data: `D_80148214` (tu_103130) is 28 goal-text pointers stored as raw words (wrong in a
+    shifted build until the TU defines it); `D_80129690` is seg3's load address used by
+    tu_885D0/tu_8660 (a segsym); heap ids stay asm `.data` while their TUs have stubs
+  - [ ] `Unk_801422F8` (the movie) shares `unk_8012CB00.h` with the movie set
+- [ ] Later passes: seg2's 296 asm and the 387 drafts (phase 10)
 
