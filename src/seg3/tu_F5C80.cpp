@@ -24,6 +24,11 @@
 #include "src/main/tu_8260.h"
 #include "src/main/tu_E2C0.h"
 #include "types/unk_80142D84.h"
+#include "types/unk_8012C830.h"
+#include "types/unk_8012C898.h"
+#include "types/unk_8012C920.h"
+#include "types/unk_8012C9A8.h"
+#include "types/unk_8012CB30.h"
 #include "src/seg3/tu_10A650.h"
 #include "src/seg3/tu_F5C80.h"
 
@@ -1033,171 +1038,171 @@ void Unk_801299F0::func_80130A4C(GolRenderDevice* device) {
 }
 
 // The effect slots: run every effect of `name` of one kind.
-void Unk_801299F0::vfunc12(void* a1, const char* name, Unk_8012C960* event) {
+void Unk_801299F0::vfunc12(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012C920* self) {
     GolNameTable* names = &effectNames5B;
 
     if (names->entries != NULL) {
-        Unk_8012D934* e = (Unk_8012D934*)names->findByName(name);
+        Unk_8012D934* e = (Unk_8012D934*)names->findByName(ev->name);
 
         while (1) {
             if (e == NULL) {
                 break;
             }
-            e->func_8012D700(event);
+            e->func_8012D700(self);
             e = e->next;
         }
     }
 }
 
-void Unk_801299F0::vfunc11(void* a1, const char* name, Unk_8012C960* event) {
+void Unk_801299F0::vfunc11(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012C920* self) {
     GolNameTable* names = &effectNames5A;
 
     if (names->entries != NULL) {
-        Unk_8012D934* e = (Unk_8012D934*)names->findByName(name);
+        Unk_8012D934* e = (Unk_8012D934*)names->findByName(ev->name);
 
         while (1) {
             if (e == NULL) {
                 break;
             }
-            e->func_8012D700(event);
+            e->func_8012D700(self);
             e = e->next;
         }
     }
 }
 
-void Unk_801299F0::vfunc10(void* a1, const char* name, Unk_8012C960* event) {
+void Unk_801299F0::vfunc10(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012C9A8* self) {
     GolNameTable* names = &effectNames59;
 
     if (names->entries != NULL) {
-        Unk_8012D934* e = (Unk_8012D934*)names->findByName(name);
+        Unk_8012D934* e = (Unk_8012D934*)names->findByName(ev->name);
 
         while (1) {
             if (e == NULL) {
                 break;
             }
-            e->func_8012D750(event);
+            e->func_8012D750(self);
             e = e->next;
         }
     }
 }
 
-void Unk_801299F0::vfunc9(void* a1, const char* name, Unk_8012C960* event) {
+void Unk_801299F0::vfunc9(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012C9A8* self) {
     GolNameTable* names = &effectNames58;
 
     if (names->entries != NULL) {
-        Unk_8012D934* e = (Unk_8012D934*)names->findByName(name);
+        Unk_8012D934* e = (Unk_8012D934*)names->findByName(ev->name);
 
         while (1) {
             if (e == NULL) {
                 break;
             }
-            e->func_8012D750(event);
+            e->func_8012D750(self);
             e = e->next;
         }
     }
 }
 
-void Unk_801299F0::vfunc8(void* a1, const char* name, Unk_8012C960* event) {
+void Unk_801299F0::vfunc8(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012CB30* self) {
     GolNameTable* names = &effectNames57;
 
     if (names->entries != NULL) {
-        Unk_8012D934* e = (Unk_8012D934*)names->findByName(name);
+        Unk_8012D934* e = (Unk_8012D934*)names->findByName(ev->name);
 
         while (1) {
             if (e == NULL) {
                 break;
             }
-            e->func_8012D7A0(event);
+            e->func_8012D7A0(self);
             e = e->next;
         }
     }
 }
 
-void Unk_801299F0::vfunc7(void* a1, const char* name, Unk_8012C960* event) {
+void Unk_801299F0::vfunc7(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012CB30* self) {
     GolNameTable* names = &effectNames56;
 
     if (names->entries != NULL) {
-        Unk_8012D934* e = (Unk_8012D934*)names->findByName(name);
+        Unk_8012D934* e = (Unk_8012D934*)names->findByName(ev->name);
 
         while (1) {
             if (e == NULL) {
                 break;
             }
-            e->func_8012D7A0(event);
+            e->func_8012D7A0(self);
             e = e->next;
         }
     }
 }
 
-void Unk_801299F0::vfunc6(void* a1, const char* name, Unk_8012C960* event) {
+void Unk_801299F0::vfunc6(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012C830* self) {
     GolNameTable* names = &effectNames55;
 
     if (names->entries != NULL) {
-        Unk_8012D934* e = (Unk_8012D934*)names->findByName(name);
+        Unk_8012D934* e = (Unk_8012D934*)names->findByName(ev->name);
 
         while (1) {
             if (e == NULL) {
                 break;
             }
-            e->func_8012D630(event);
+            e->func_8012D630(self);
             e = e->next;
         }
     }
 }
 
-void Unk_801299F0::vfunc5(void* a1, const char* name, Unk_8012C960* event) {
+void Unk_801299F0::vfunc5(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012C830* self) {
     GolNameTable* names = &effectNames54;
 
     if (names->entries != NULL) {
-        Unk_8012D934* e = (Unk_8012D934*)names->findByName(name);
+        Unk_8012D934* e = (Unk_8012D934*)names->findByName(ev->name);
 
         while (1) {
             if (e == NULL) {
                 break;
             }
-            e->func_8012D630(event);
+            e->func_8012D630(self);
             e = e->next;
         }
     }
 }
 
-void Unk_801299F0::vfunc4(void* a1, const char* name, Unk_8012C960* event) {
+void Unk_801299F0::vfunc4(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012C898* self) {
     GolNameTable* names = &effectNames53;
 
     if (names->entries != NULL) {
-        Unk_8012D934* e = (Unk_8012D934*)names->findByName(name);
+        Unk_8012D934* e = (Unk_8012D934*)names->findByName(ev->name);
 
         while (1) {
             if (e == NULL) {
                 break;
             }
-            e->func_8012D848(event);
+            e->func_8012D848(self);
             e = e->next;
         }
     }
 }
 
-void Unk_801299F0::vfunc3(void* a1, const char* name, Unk_8012C960* event) {
+void Unk_801299F0::vfunc3(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012C898* self) {
     GolNameTable* names = &effectNames52;
 
     if (names->entries != NULL) {
-        Unk_8012D934* e = (Unk_8012D934*)names->findByName(name);
+        Unk_8012D934* e = (Unk_8012D934*)names->findByName(ev->name);
 
         while (1) {
             if (e == NULL) {
                 break;
             }
-            e->func_8012D848(event);
+            e->func_8012D848(self);
             e = e->next;
         }
     }
 }
 
-void Unk_801299F0::vfunc2(void* a1, const char* name, Unk_8012C960* event) {
+void Unk_801299F0::vfunc2(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012C960* self) {
     GolNameTable* names = &effectNames51;
 
     if (names->entries != NULL) {
-        Unk_8012D934* e = (Unk_8012D934*)names->findByName(name);
+        Unk_8012D934* e = (Unk_8012D934*)names->findByName(ev->name);
 
         while (1) {
             if (e == NULL) {
@@ -1209,11 +1214,11 @@ void Unk_801299F0::vfunc2(void* a1, const char* name, Unk_8012C960* event) {
     }
 }
 
-void Unk_801299F0::vfunc1(void* a1, const char* name, Unk_8012C960* event) {
+void Unk_801299F0::vfunc1(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012C960* self) {
     GolNameTable* names = &effectNames50;
 
     if (names->entries != NULL) {
-        Unk_8012D934* e = (Unk_8012D934*)names->findByName(name);
+        Unk_8012D934* e = (Unk_8012D934*)names->findByName(ev->name);
 
         while (1) {
             if (e == NULL) {

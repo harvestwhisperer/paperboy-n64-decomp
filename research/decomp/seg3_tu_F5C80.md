@@ -13,9 +13,10 @@
   effects of one name chained from the first, each switching an element found by name
   (": Unable to find effect" otherwise). After parsing it loads the files: `.emb` sets, string
   tables ("Unable to open: "), sound banks, fonts, image sets, then two element passes.
-- The twelve virtuals (`vfunc1`..`vfunc12`, the interface `Unk_801299F0_Base`) run every effect
-  of a name of one kind through tu_F5430's dispatchers; tu_108B60's events (`Unk_8012C960`
-  family) call slots 9 and 10 with the event as the last argument.
+- The twelve virtuals (`vfunc1`..`vfunc12`) are the movie listener interface `Unk_8013F998`
+  (tu_108960): a start/stop pair per movie event class, each given the movie, the event as the
+  base and as itself. They run every effect named like the event (its name is at offset 0)
+  through tu_F5430's dispatchers.
 - `func_8013038C` advances the elements (`dt` in ms, `* 0.001f` for the float ones),
   `func_801308E8`/`func_801309D4`/`func_80130A4C` draw (the cinema's `vfunc5`), `func_80130564`
   puts the scene's `Unk_8003C700` listener at the camera's node (position, up, negated
@@ -27,7 +28,7 @@
   `_vt.12Unk_80001910` (`D_80129940`, static), `_vt.12Unk_801299F0` (`_vt.12Unk_801299F0`); `.data`
   `D_801481A0` (heap id, -1; then linker junk, `pad/seg3_801481A4`). The object carries every
   section now.
-- Types: `include/types/unk_801299F0.h` (`Unk_801299F0`, `Unk_801299F0_Base`). Stand-ins for
+- Types: `include/types/unk_801299F0.h` (`Unk_801299F0`, on `Unk_8013F998`). Stand-ins for
   worker B's classes (only what this TU needs): `unk_801296E8.h` (tu_F5430 base),
   `unk_8012D934.h` (effect), `unk_80129AF0.h`/`unk_80129B60.h` (tu_F9800), `unk_80129BC8.h`,
   `unk_80129C10.h`, `unk_80129C98.h`, `unk_80129D10.h`, `unk_80129D60.h`, `unk_80129DA0.h`,
@@ -60,8 +61,6 @@
 | `func_8013141C`..`func_801314BC` | inline accessors (emitted after the vtable) | — | matching | |
 
 ## Open questions
-- `Unk_801299F0_Base`'s first argument (`void* a1`, unused here) and the effects' event type
-  (`Unk_8012C960`, tu_108960's base) come from tu_108B60's two callers only.
 - `GolApp::unk78` is the `GolRenderDevice*` (stored as the scene's device, `->unk8` is its
   camera): tu_88A80 casts it.
 

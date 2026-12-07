@@ -157,11 +157,6 @@ Unk_800031C0* Unk_80142D84::func_801428EC(u32 world, u32 billboard) {
     return worlds[world]->vfunc19(billboard);
 }
 
-// A world's name table at `offset` (Unk_8012CF40 0xA4..0xEB, six GolNameTables, not modelled yet).
-static inline GolNameTable* worldTable(Unk_80003AD8* w, u32 offset) {
-    return (GolNameTable*)((u8*)w + offset);
-}
-
 static inline void* findIn(GolNameTable* t, const char* name) {
     if (t->entries == NULL) {
         return NULL;
@@ -174,7 +169,7 @@ void* Unk_80142D84::func_80142928(const char* name) {
     u32 i;
 
     for (i = 0; i < worldCount; i++) {
-        void* r = findIn(worldTable(worlds[i], 0xC8), name);
+        void* r = findIn(&worlds[i]->unkA0Names, name);
         if (r != NULL) {
             return r;
         }
@@ -187,7 +182,7 @@ void* Unk_80142D84::func_801429AC(const char* name) {
     u32 i;
 
     for (i = 0; i < worldCount; i++) {
-        void* r = findIn(worldTable(worlds[i], 0xBC), name);
+        void* r = findIn(&worlds[i]->animEntityNames, name);
         if (r != NULL) {
             return r;
         }
@@ -200,7 +195,7 @@ void* Unk_80142D84::func_80142A30(const char* name) {
     u32 i;
 
     for (i = 0; i < worldCount; i++) {
-        void* r = findIn(worldTable(worlds[i], 0xB0), name);
+        void* r = findIn(&worlds[i]->entityNames, name);
         if (r != NULL) {
             return r;
         }
@@ -213,7 +208,7 @@ GolCameraBase* Unk_80142D84::func_80142AB4(const char* name) {
     u32 i;
 
     for (i = 0; i < worldCount; i++) {
-        GolCameraBase* r = (GolCameraBase*)findIn(worldTable(worlds[i], 0xE0), name);
+        GolCameraBase* r = (GolCameraBase*)findIn(&worlds[i]->cameraNames, name);
         if (r != NULL) {
             return r;
         }
