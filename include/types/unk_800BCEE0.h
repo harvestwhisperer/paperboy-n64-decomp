@@ -12,7 +12,7 @@ class Unk_800BCEE0 : public GolImgFile {
   public:
     /* 0x5B0 */ char* path;
 
-    Unk_800BCEE0() asm("__12Unk_800BCEE0");
+    Unk_800BCEE0();
     ~Unk_800BCEE0();
     void vfunc3(const char* filename) asm("func_80121360");
     void vfunc4() asm("func_801214DC");
@@ -30,7 +30,7 @@ class Unk_801215CC {
     /* 0x2 */ u8 b;
     /* 0x3 */ u8 a;
 
-    Unk_801215CC() asm("__12Unk_801215CC");
+    Unk_801215CC();
     void func_801215B0(Unk_801215CC c) asm("func_801215B0");
 };
 SIZE_ASSERT(Unk_801215CC, 0x4);

@@ -33,7 +33,7 @@ class Unk_800D5E54 {
     /* 0x14 */ Unk_800D5E54_Port ports[1];
     /* 0x20 */ s32 mode;
 
-    Unk_800D5E54() asm("__12Unk_800D5E54");
+    Unk_800D5E54();
     ~Unk_800D5E54();
     void func_800D4CD0() asm("func_800D4CD0");
     void func_800D4DA0(s32 port) asm("func_800D4DA0");

@@ -26,7 +26,7 @@ class Unk_80129D60 : public Unk_801296E8 {
     /* 0x24 */ u32 duration;        // token 0x61
     /* 0x28 */ u8 flags;            // token 0x62: 0x63 sets 1, 0x64 sets 2
 
-    Unk_80129D60() asm("func_80133980");
+    Unk_80129D60();
     virtual ~Unk_80129D60();  // func_801339BC: the compiler's implicit body (only the base destructor)
     virtual void vfunc2() asm("func_80133890");
     virtual void vfunc7() asm("func_80133854");

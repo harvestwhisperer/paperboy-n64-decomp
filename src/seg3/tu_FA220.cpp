@@ -136,10 +136,7 @@ void Unk_80129BC8::vfunc3(Vec3f* pos, Vec3f* a, Vec3f* b) {
     }
 }
 
-INCLUDE_RODATA("src/seg3/tu_FA220", D_80129BC8);
-
-// The constructor stores the vtable by its compiler name.
-asm(".set _vt.12Unk_80129BC8, D_80129BC8");
+INCLUDE_RODATA("src/seg3/tu_FA220", _vt.12Unk_80129BC8);
 
 // Starts the effect at the origin, facing x with z up (unless placed otherwise).
 void Unk_80129BC8::vfunc2() {
@@ -199,4 +196,4 @@ Unk_80129BC8::Unk_80129BC8() {
 }
 
 // The compiler's implicit destructor (_._12Unk_80129BC8), emitted with the vtable.
-INCLUDE_ASM("src/seg3/tu_FA220", func_8013250C);
+INCLUDE_ASM("src/seg3/tu_FA220", _._12Unk_80129BC8);

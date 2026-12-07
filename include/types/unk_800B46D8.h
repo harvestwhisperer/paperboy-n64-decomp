@@ -54,7 +54,7 @@ class Unk_800B46D8 : public Unk_800B48A8 {
     /* 0x2370 */ Unk_80002BC8* genericMaterials;
     /* 0x2374 */ Unk_800034F8* genericTextures;
 
-    Unk_800B46D8() asm("__12Unk_800B46D8");
+    Unk_800B46D8();
     virtual ~Unk_800B46D8();                    // _._12Unk_800B46D8
 
     inline s32 index(const char* path);

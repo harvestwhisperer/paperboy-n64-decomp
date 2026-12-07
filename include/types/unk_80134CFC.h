@@ -40,7 +40,7 @@ class Unk_80134CFC {
     void func_80134C34() asm("func_80134C34");
     void func_80134C90() asm("func_80134C90");
     ~Unk_80134CFC();  // func_80134CAC
-    Unk_80134CFC() asm("func_80134CFC");
+    Unk_80134CFC();
 };
 SIZE_ASSERT(Unk_80134CFC, 0x188);
 
@@ -51,7 +51,7 @@ struct Unk_80134D5C {
     /* 0x4 */ u8 flags;  // 1: in use
 
     ~Unk_80134D5C();  // func_80134D30
-    Unk_80134D5C() asm("func_80134D5C");
+    Unk_80134D5C();
 };
 SIZE_ASSERT(Unk_80134D5C, 0x8);
 

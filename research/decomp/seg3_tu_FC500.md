@@ -23,11 +23,11 @@
 | `func_801344F0` | stops one fade if it runs | FB9B0 | matching | |
 | `func_80134520` | starts a fade in the first free slot (NULL if none) | FB9B0 | matching | |
 | `func_801345B8` | releases the fades (`delete[]`) | destructor | matching | |
-| `func_80134678` | destructor | F5C80 | parked: matches; needs `_._12Unk_801346BC` | |
-| `func_801346BC` | constructor | F5C80 | matching (asm label) | |
+| `_._12Unk_801346BC` | destructor | F5C80 | parked: matches; needs `_._12Unk_801346BC` | |
+| `__12Unk_801346BC` | constructor | F5C80 | matching (asm label) | |
 
 Loops over the fades take the element as `(T*)(i * sizeof(T) + (u32)fades)` through a
 `static inline` accessor, which gives the ROM's unrotated loops and offset-first `addu`.
 
 ## Reported to the coordinator
-- Renames: `func_80134678 -> _._12Unk_801346BC`, `func_801346BC -> __12Unk_801346BC` (auto).
+- Renames: `_._12Unk_801346BC -> _._12Unk_801346BC`, `__12Unk_801346BC -> __12Unk_801346BC` (auto).

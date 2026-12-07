@@ -14,7 +14,7 @@ class Unk_800B1B40 {
     /* 0x08 */ s32 state;
     /* 0x0C */ // vtable
 
-    Unk_800B1B40() asm("__12Unk_800B1B40");
+    Unk_800B1B40();
     // Whether the state runs seg3's code.
     virtual s32 vfunc1() asm("func_800C068C");
     virtual ~Unk_800B1B40();

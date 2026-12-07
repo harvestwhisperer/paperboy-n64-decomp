@@ -19,7 +19,7 @@ class Unk_800B85A8 : public Unk_800B48A8 {
     /* 0x18 */ Unk_800BC3F0* unk18; // the world-object factory (D_801294E0)
     /* 0x1C */ void* unk1C;         // D_80127670
 
-    Unk_800B85A8() asm("__12Unk_800B85A8");
+    Unk_800B85A8();
     virtual ~Unk_800B85A8();
     virtual void vfunc4(s32 arg) = 0;
     virtual void vfunc5() asm("func_800EB700");

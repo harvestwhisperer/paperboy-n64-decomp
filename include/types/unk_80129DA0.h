@@ -28,7 +28,7 @@ class Unk_80129DA0 : public Unk_801296E8 {
     /* 0x30 */ Vec3f value;
     /* 0x3C */ Vec3f rate;    // token 0x2E
 
-    Unk_80129DA0() asm("func_80133D84");
+    Unk_80129DA0();
     virtual ~Unk_80129DA0();  // func_80133DC0: the compiler's implicit body (only the base destructor)
     virtual void vfunc2() asm("func_80133B78");
     virtual void vfunc5(GolWorldEntity* entity) asm("func_80133B34");

@@ -22,7 +22,7 @@ class Unk_80129C98 : public Unk_80129C10 {
     /* 0x48 */ s32 flags;    // 1: at `pos` (0x39), 2: at the object (0x3A), 4: at joint `joint` (0x3B), 8: playing
     /* 0x4C */ s32 joint;
 
-    Unk_80129C98() asm("func_80133120");
+    Unk_80129C98();
     virtual ~Unk_80129C98();  // func_8013315C: the compiler's implicit body (only the base destructor)
     virtual void vfunc2() asm("func_80132F58");
     virtual void vfunc3(Vec3f* pos, Vec3f* a, Vec3f* b) asm("func_80132AF0");

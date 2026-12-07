@@ -25,7 +25,7 @@ class Unk_800B8730 : public Unk_800B85A8 {
     /* 0x4DC */ Unk_800B8BC8* unk4DC;
     /* 0x4E0 */ Unk_800B8BC8* unk4E0; // the object of the kind-9 track object
 
-    Unk_800B8730() asm("__12Unk_800B8730");
+    Unk_800B8730();
     virtual ~Unk_800B8730();
     virtual void vfunc4(s32 steps) asm("func_800F1FA0");
     virtual void vfunc5() asm("func_800F21C0");

@@ -18,14 +18,14 @@
 | `func_801340E0` | start(duration, fadeIn, material, camera) | FC500 | matching | |
 | `func_80134114` | clears every field (the constructor's) | constructor | matching | |
 | `func_8013413C` | stop (calls `func_801340B8`) | destructor, FC500 | matching | |
-| `func_80134158` | destructor | FC500 (`delete[]`) | parked: matches; needs `_._12Unk_8013419C` | |
-| `func_8013419C` | constructor | FC500 (`new[]`) | matching (asm label) | |
+| `_._12Unk_8013419C` | destructor | FC500 (`delete[]`) | parked: matches; needs `_._12Unk_8013419C` | |
+| `__12Unk_8013419C` | constructor | FC500 (`new[]`) | matching (asm label) | |
 
 ## Open questions
 - `GolRenderDevice::vfunc34` (the textured triangle) takes a sixth argument the main
   overriders ignore: both calls here pass 0 (`sw $zero, 0x14($sp)`). No C++ calls it yet.
 
 ## Reported to the coordinator
-- Renames: `func_80134158 -> _._12Unk_8013419C`, `func_8013419C -> __12Unk_8013419C` (auto).
+- Renames: `_._12Unk_8013419C -> _._12Unk_8013419C`, `__12Unk_8013419C -> __12Unk_8013419C` (auto).
 - `GolRenderDevice::vfunc34(v0, v1, v2, material)` -> add a sixth parameter (`s32`), in the
   overriders too (N64RenderContext, Unk_80003560): evidence `func_80133DE0`'s two calls.

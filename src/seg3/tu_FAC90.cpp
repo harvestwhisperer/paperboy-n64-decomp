@@ -51,10 +51,7 @@ void Unk_80129C98::func_80132960(GolFileParser* parser, Unk_801299F0* player) {
 
 // The stub lacks the vtable's 8-byte alignment.
 __asm__(".pushsection .rodata\n    .align 3\n.popsection\n");
-INCLUDE_RODATA("src/seg3/tu_FAC90", D_80129C98);
-
-// The constructor stores the vtable by its compiler name.
-asm(".set _vt.12Unk_80129C98, D_80129C98");
+INCLUDE_RODATA("src/seg3/tu_FAC90", _vt.12Unk_80129C98);
 
 static inline void setDistances(Unk_80003CE8* source, f32 minDist, f32 maxDist) {
     source->minDist2 = minDist * minDist;
@@ -222,4 +219,4 @@ Unk_80129C98::Unk_80129C98() {
 }
 
 // The compiler's implicit destructor (_._12Unk_80129C98), emitted with the vtable.
-INCLUDE_ASM("src/seg3/tu_FAC90", func_8013315C);
+INCLUDE_ASM("src/seg3/tu_FAC90", _._12Unk_80129C98);

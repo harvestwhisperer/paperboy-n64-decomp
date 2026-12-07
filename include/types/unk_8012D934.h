@@ -35,7 +35,7 @@ class Unk_8012D934 {
     /* 0x04 */ Unk_801296E8* target;
     /* 0x08 */ Unk_8012D934* next;
 
-    Unk_8012D934() asm("func_8012D934");
+    Unk_8012D934();
     void func_8012D630(Unk_8012C960* event) asm("func_8012D630");
     void func_8012D700(Unk_8012C960* event) asm("func_8012D700");
     void func_8012D750(Unk_8012C960* event) asm("func_8012D750");

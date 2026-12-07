@@ -13,7 +13,7 @@ class Unk_800BB7F0 : public Unk_800BB200 {
     /* 0x78 */ Unk_800EFEBC probe1;
 
     ~Unk_800BB7F0();
-    Unk_800BB7F0() asm("__12Unk_800BB7F0");
+    Unk_800BB7F0();
     virtual void vfunc4(s32 dt) asm("func_8010EBD8");
 };
 SIZE_ASSERT(Unk_800BB7F0, 0xE4);

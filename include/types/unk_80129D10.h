@@ -21,7 +21,7 @@ class Unk_80129D10 : public Unk_80129AF0 {
     /* 0x68 */ GolFontBase* font;
     /* 0x6C */ s32 unk6C;         // the entry in string table unk50
 
-    Unk_80129D10() asm("func_80133628");
+    Unk_80129D10();
     ~Unk_80129D10();  // func_801335D4
     virtual void vfunc8(s32* width, s32* height) asm("func_80133418");
     virtual void vfunc9(GolRenderDevice* dev, s32 x, s32 y, s32 w, s32 h, f32 scaleX, f32 scaleY)

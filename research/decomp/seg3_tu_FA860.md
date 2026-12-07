@@ -1,7 +1,7 @@
 # src/seg3/tu_FA860 — the sound scene element
 
 ## Summary
-- Purpose: `Unk_80129C10` (vtable `D_80129C10`), a subclass of the scene-element base
+- Purpose: `Unk_80129C10` (vtable `_vt.12Unk_80129C10`), a subclass of the scene-element base
   `Unk_801296E8`: plays effect `effect` of one of the cinema player's sound banks
   (`Unk_80004100_Base`, the player's array at 0x88, count at 0x84) on a voice
   (`Unk_800041F0`) with the parsed volume, pan, pitch, priority and loop flag; the player's
@@ -26,11 +26,11 @@ Tokens: 0x30 bank index (checked: parse error 0xF) and effect, 0x31 priority, 0x
 | `func_801326EC` | parses one sound token; FALSE for others | here, FAC90 | matching | |
 | `func_80132800` | parses the `{ }` block | F5C80 | matching | |
 | `func_801328D0` | clears the fields | constructor, FAC90 | matching | |
-| `func_801328FC` | constructor | F5C80, FAC90's constructor | matching (asm label) | |
+| `__12Unk_80129C10` | constructor | F5C80, FAC90's constructor | matching (asm label) | |
 | `func_80132938` | `bank != NULL` | F5C80 | matching | |
-| `func_80132944` | the compiler's implicit destructor | vtable | asm (emitted with the vtable) | `_._12Unk_80129C10` |
+| `_._12Unk_80129C10` | the compiler's implicit destructor | vtable | asm (emitted with the vtable) | `_._12Unk_80129C10` |
 
 ## Reported to the coordinator
-- Renames: `func_801328FC -> __12Unk_80129C10`, `func_80132944 -> _._12Unk_80129C10`,
-  `D_80129C10 -> _vt.12Unk_80129C10` (auto).
+- Renames: `__12Unk_80129C10 -> __12Unk_80129C10`, `_._12Unk_80129C10 -> _._12Unk_80129C10`,
+  `_vt.12Unk_80129C10 -> _vt.12Unk_80129C10` (auto).
 - `include/types/unk_8012D950.h` is a stand-in for worker A's class (fields 0x84, 0x88).

@@ -29,7 +29,7 @@ class Unk_80129ED0 : public GolNameTable {
     /* 0x334 */ u32 descCount;
     /* 0x338 */ u32 emitterCount;
 
-    Unk_80129ED0() asm("func_80135734");
+    Unk_80129ED0();
     virtual ~Unk_80129ED0();                         // func_801356B0
     virtual void vfunc3() asm("func_801355C4");      // frees the descriptions and emitters
 

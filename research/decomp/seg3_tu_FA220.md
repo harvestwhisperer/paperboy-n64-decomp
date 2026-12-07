@@ -1,7 +1,7 @@
 # src/seg3/tu_FA220 — the particle-effect scene element
 
 ## Summary
-- Purpose: `Unk_80129BC8` (vtable `D_80129BC8`), a subclass of the scene-element base
+- Purpose: `Unk_80129BC8` (vtable `_vt.12Unk_80129BC8`), a subclass of the scene-element base
   `Unk_801296E8`: starting it starts the named effect of one of the scene's `.emb` sets
   (`Unk_80129ED0`, tu_FD0A0) on a free emitter slot, at a position and orientation given in the
   file, taken from the attached object or the event, or following a joint of the jointed model
@@ -26,12 +26,12 @@
 | `func_801323E0` | vfunc2: vfunc3 at the origin, facing x, z up | vtable | matching | |
 | `func_8013244C` | clears the fields and the base's | — | matching | |
 | `func_80132498` | clears the fields | constructor | matching | |
-| `func_801324D0` | constructor | F5C80 | matching (asm label) | |
-| `func_8013250C` | the compiler's implicit destructor | vtable | asm (emitted with the vtable) | `_._12Unk_80129BC8` |
+| `__12Unk_80129BC8` | constructor | F5C80 | matching (asm label) | |
+| `_._12Unk_80129BC8` | the compiler's implicit destructor | vtable | asm (emitted with the vtable) | `_._12Unk_80129BC8` |
 
 The emitter updates in `func_801320E4` go through two `static inline` helpers that test the
 slot's emitter: written in place, jump threading skips the second test the ROM keeps.
 
 ## Reported to the coordinator
-- Renames: `func_801324D0 -> __12Unk_80129BC8`, `func_8013250C -> _._12Unk_80129BC8`,
-  `D_80129BC8 -> _vt.12Unk_80129BC8` (auto).
+- Renames: `__12Unk_80129BC8 -> __12Unk_80129BC8`, `_._12Unk_80129BC8 -> _._12Unk_80129BC8`,
+  `_vt.12Unk_80129BC8 -> _vt.12Unk_80129BC8` (auto).

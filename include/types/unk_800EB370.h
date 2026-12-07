@@ -22,7 +22,7 @@ class Unk_800EB370 {
   public:
     /* 0x0 */ Unk_800EB370_Node* head;
 
-    Unk_800EB370() asm("__12Unk_800EB370");
+    Unk_800EB370();
     ~Unk_800EB370();
 
     void func_800EAF40() asm("func_800EAF40");

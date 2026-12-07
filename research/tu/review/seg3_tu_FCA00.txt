@@ -13,9 +13,9 @@ no | func_80134B88 | 80134B88 | 0x1C | - | - | - | - | - | 0 | - | - | -
 no | func_80134BA4 | 80134BA4 | 0x1C | - | - | tu_FA220:1 tu_FD0A0:1 | - | - | 0 | - | - | -
 ro-no ro:align da:- | func_80134BC0 | 80134BC0 | 0x4C | - | - | - | - | - | 0 | - | - | -
 no | func_80134C0C | 80134C0C | 0x28 | - | - | tu_FD0A0:1 | - | tu_EB720 | 0 | - | - | -
-no | func_80134C34 | 80134C34 | 0x5C | - | func_80134C90 func_80134CFC | - | - | - | 1 | - | - | -
-open ro:- da:- | func_80134C90 | 80134C90 | 0x1C | - | func_80134CAC | - | func_80134C34 | - | 0 | - | - | -
-no | func_80134CAC | 80134CAC | 0x50 | - | - | tu_FD0A0:1 | func_80134C90 | tu_4BF70 tu_EB720 | 0 | - | - | -
-no | func_80134CFC | 80134CFC | 0x34 | - | - | tu_FD0A0:1 | func_80134C34 | tu_EB720 | 0 | - | - | -
-open ro:- da:- | func_80134D30 | 80134D30 | 0x2C | - | - | tu_FD0A0:1 | - | tu_4BF70 | 0 | - | - | -
-no | func_80134D5C | 80134D5C | 0x10 | - | - | tu_FD0A0:1 | - | - | 0 | - | - | -
+no | func_80134C34 | 80134C34 | 0x5C | - | func_80134C90 __12Unk_80134CFC | - | - | - | 1 | - | - | -
+open ro:- da:- | func_80134C90 | 80134C90 | 0x1C | - | _._12Unk_80134CFC | - | func_80134C34 | - | 0 | - | - | -
+no | _._12Unk_80134CFC | 80134CAC | 0x50 | - | - | tu_FD0A0:1 | func_80134C90 | tu_4BF70 tu_EB720 | 0 | - | - | -
+no | __12Unk_80134CFC | 80134CFC | 0x34 | - | - | tu_FD0A0:1 | func_80134C34 | tu_EB720 | 0 | - | - | -
+open ro:- da:- | _._12Unk_80134D5C | 80134D30 | 0x2C | - | - | tu_FD0A0:1 | - | tu_4BF70 | 0 | - | - | -
+no | __12Unk_80134D5C | 80134D5C | 0x10 | - | - | tu_FD0A0:1 | - | - | 0 | - | - | -

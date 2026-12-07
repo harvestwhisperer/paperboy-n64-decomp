@@ -26,13 +26,13 @@ width/height, 0x2E frame index, 0x2F particle lifetime, 0x30 duration, 0x31/0x32
 | `func_80135B90` | copies spawn velocity `index` | FCA00 | matching | |
 | `func_80135BD0` | resets the fields (size 1, duration -1) | here | matching | |
 | `func_80135C28` | frees the points and resets | destructor | matching | |
-| `func_80135C68` | destructor | FD0A0 (`delete[]`) | parked: matches; needs `_._12Unk_80135CAC` | |
-| `func_80135CAC` | constructor | FD0A0 (`new[]`) | matching (asm label) | |
+| `_._12Unk_80135CAC` | destructor | FD0A0 (`delete[]`) | parked: matches; needs `_._12Unk_80135CAC` | |
+| `__12Unk_80135CAC` | constructor | FD0A0 (`new[]`) | matching (asm label) | |
 
 ## Open questions
 - `D_801481E0` is never set (the seg3 loader's six setters skip it), so this heap id stays -1.
 
 ## Reported to the coordinator
-- Renames: `func_80135C68 -> _._12Unk_80135CAC`, `func_80135CAC -> __12Unk_80135CAC` (auto).
+- Renames: `_._12Unk_80135CAC -> _._12Unk_80135CAC`, `__12Unk_80135CAC -> __12Unk_80135CAC` (auto).
 - `Unk_8012D0D0` (W1's): words 0x0 and 0x4 are passed to the particle system with a frame, the
   word at 0x8 is an array of 0x18-byte frames (`Unk_80135CAC_Frame`).

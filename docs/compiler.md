@@ -718,9 +718,9 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - Stack arguments the ROM loads all before storing any (five `lwc1`, then five `swc1`) come from
   inline getters (`d->getWidth()`): a call argument is pre-evaluated into a register, a plain
   field read is stored as it is loaded (`func_80134834`).
-- A constructor declared with an asm label (`Unk_80129D60() asm("func_80133980");`) compiles
+- A constructor declared with an asm label (`Unk_80129D60() asm("__12Unk_80129D60");`) compiles
   under its atlas name; with the vtable still an `INCLUDE_RODATA` stub under `#pragma interface`,
-  `asm(".set _vt.12Unk_80129D60, D_80129D60");` after the stub gives the vptr store its symbol
+  `asm(".set _vt.12Unk_80129D60, _vt.12Unk_80129D60");` after the stub gives the vptr store its symbol
   (seg3 tu_F5430..tu_FDB30). Destructors can't carry labels and stay parked.
 - An if/else-if chain on a field the ROM keeps in two registers (`addu $a2, $v1` in the first
   branch's delay slot) reads it through a `static inline` getter (`eventKind(ev)`,

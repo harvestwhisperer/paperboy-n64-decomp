@@ -22,7 +22,7 @@ class Unk_80001498 : public GolNameTable {
     /* 0x1C */ u16** chars;
     /* 0x20 */ u16* numChars;
 
-    Unk_80001498() asm("__12Unk_80001498");
+    Unk_80001498();
     virtual ~Unk_80001498();
     virtual void vfunc3() asm("func_8001734C");
     virtual void vfunc4() = 0;

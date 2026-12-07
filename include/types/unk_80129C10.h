@@ -26,7 +26,7 @@ class Unk_80129C10 : public Unk_801296E8 {
     /* 0x2C */ u16 loop;                 // token 0x35
     /* 0x2E */ u16 effect;
 
-    Unk_80129C10() asm("func_801328FC");
+    Unk_80129C10();
     virtual ~Unk_80129C10();  // func_80132944: the compiler's implicit body (only the base destructor)
     virtual void vfunc2() asm("func_80132530");
     virtual void vfunc7() asm("func_80132660");

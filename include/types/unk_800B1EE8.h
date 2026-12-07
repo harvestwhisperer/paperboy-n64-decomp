@@ -24,7 +24,7 @@ class Unk_800B1EE8 : public Unk_800B1B40 {
     /* 0x20 */ Unk_800CC5A0* names;
     /* 0x24 */ Unk_800B4960* unk24;
 
-    Unk_800B1EE8() asm("__12Unk_800B1EE8");
+    Unk_800B1EE8();
     virtual ~Unk_800B1EE8();
     virtual void vfunc3() asm("func_800C2340");
     virtual void vfunc4() asm("func_800C25D4");

@@ -76,7 +76,7 @@ class Unk_800B8BC8 : public Unk_800B4700 {
     /* 0xCE */ u8 unkCE;                 // the record's unk4A
     /* 0xD0 */ s32 unkD0;                // set by vfunc40; mutes the sounds of GAMEOBJ_SOUND_*
 
-    Unk_800B8BC8() asm("__12Unk_800B8BC8");
+    Unk_800B8BC8();
 
     // Slots 22-56, after Unk_800B4A50's vfunc20 and destructor; the inline ones are in-class,
     // the others are defined in tu_BFF50.

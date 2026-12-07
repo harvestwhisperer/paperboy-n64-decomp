@@ -2,14 +2,14 @@
 
 ## Summary
 - Purpose: two classes on the scene-element base `Unk_801296E8`:
-  - `Unk_80129AF0` (vtable `D_80129AF0`, abstract: slots 8 and 9 `__pure_virtual`): an element
+  - `Unk_80129AF0` (vtable `_vt.12Unk_80129AF0`, abstract: slots 8 and 9 `__pure_virtual`): an element
     drawn on the screen. Its rectangle (position and size in screen fractions) starts from the
     file's values, moves by `vel` and grows by `grow` per second while running (flag 0x40); the
     first draw (flag 0x80) centres it in the camera's viewport on every axis the file left
     open, measuring the content through vfunc8. The draw (`func_80131648`, called by the
     cinema player tu_F5C80) skips rectangles that leave the screen and hands the pixel
     rectangle and the content's scale to vfunc9.
-  - `Unk_80129B60` (vtable `D_80129B60`, ": Unable to find image"): draws the device's tiled
+  - `Unk_80129B60` (vtable `_vt.12Unk_80129B60`, ": Unable to find image"): draws the device's tiled
     texture named by token 0x4D (`GolRenderDevice::func_8002669C`), tinted by the element's
     colour while flag 0x100 is set.
 - Strings: ": Unable to find image", `""` (`__assert`).
@@ -31,22 +31,22 @@
 | `func_80131A54` | vfunc2: starts from the file's position and size | vtables | matching | |
 | `func_80131AA4` | clears the screen fields (destructor's copy) | destructor | matching | |
 | `func_80131AF0` | clears the screen fields | constructor, subclasses | matching | |
-| `func_80131B3C` | `Unk_80129AF0` destructor | subclasses' destructors | parked: matches; needs `_._12Unk_80129AF0` | |
-| `func_80131B84` | `Unk_80129AF0` constructor | subclasses' constructors | matching (asm label) | |
+| `_._12Unk_80129AF0` | `Unk_80129AF0` destructor | subclasses' destructors | parked: matches; needs `_._12Unk_80129AF0` | |
+| `__12Unk_80129AF0` | `Unk_80129AF0` constructor | subclasses' constructors | matching (asm label) | |
 | `func_80131BC0` | image vfunc9: draws the texture (`GolRenderDevice::vfunc30`) | vtable | matching | |
 | `func_80131C7C` | image vfunc8: the texture's size | vtable | matching | |
 | `func_80131C98` | image reset (and the bases') | destructor | matching | |
 | `func_80131CCC` | finds the image on the device; asserts if missing | F5C80 `func_80130F34` | matching | |
 | `func_80131D48` | parses the image's block | F5C80 `func_8012FE28` | matching | |
 | `func_80131E44` | image init | constructor | matching | |
-| `func_80131E64` | `Unk_80129B60` destructor | vtable | parked: matches; needs `_._12Unk_80129B60` | |
-| `func_80131EAC` | `Unk_80129B60` constructor | F5C80 | matching (asm label) | |
+| `_._12Unk_80129B60` | `Unk_80129B60` destructor | vtable | parked: matches; needs `_._12Unk_80129B60` | |
+| `__12Unk_80129B60` | `Unk_80129B60` constructor | F5C80 | matching (asm label) | |
 
 ## Open questions
 - Flags 1/2 and 4/8 (tokens 0x45/0x46 vs 0x43/0x44) select per axis between a given position
   and centring; only 4 and 8 are tested here.
 
 ## Reported to the coordinator
-- Renames (auto): `func_80131B3C -> _._12Unk_80129AF0`, `func_80131B84 -> __12Unk_80129AF0`,
-  `func_80131E64 -> _._12Unk_80129B60`, `func_80131EAC -> __12Unk_80129B60`,
-  `D_80129AF0 -> _vt.12Unk_80129AF0`, `D_80129B60 -> _vt.12Unk_80129B60`.
+- Renames (auto): `_._12Unk_80129AF0 -> _._12Unk_80129AF0`, `__12Unk_80129AF0 -> __12Unk_80129AF0`,
+  `_._12Unk_80129B60 -> _._12Unk_80129B60`, `__12Unk_80129B60 -> __12Unk_80129B60`,
+  `_vt.12Unk_80129AF0 -> _vt.12Unk_80129AF0`, `_vt.12Unk_80129B60 -> _vt.12Unk_80129B60`.

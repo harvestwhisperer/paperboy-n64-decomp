@@ -31,7 +31,7 @@ class Unk_800B72C0 : public Unk_800B7570 {
     /* 0x3A0 */ s32 state;   // -1 none, 0 "Delete file?", 1 confirm, 2 aborted, 3 deleted
     /* 0x3A4 */ s32 unk3A4;
 
-    Unk_800B72C0() asm("__12Unk_800B72C0");
+    Unk_800B72C0();
     virtual ~Unk_800B72C0();
     s32 vfunc27() asm("func_800E6A00");
     void vfunc60() asm("func_800E7140");

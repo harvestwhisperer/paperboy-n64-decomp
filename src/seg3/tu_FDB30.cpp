@@ -8,6 +8,9 @@
 #include "src/main/tu_8260.h"
 #include "src/seg3/tu_FDB30.h"
 
+// The heap of the emitter descriptions' spawn points (-1: the default).
+s32 D_801481E0 = -1;
+
 // Parses one named emitter description (token 0x27, the name, then a `{ }` block) and adds it
 // to `names`.
 void Unk_80135CAC::func_80135800(Unk_8012D0D0* maf, GolRenderDevice* dev, GolFileParser* parser,
@@ -141,13 +144,9 @@ void Unk_80135CAC::func_80135C28() {
     func_80135BD0();
 }
 
-#ifdef NON_MATCHING
-Unk_80135CAC::~Unk_80135CAC() {  // differs: matches; needs its atlas name (_._12Unk_80135CAC)
+Unk_80135CAC::~Unk_80135CAC() {
     func_80135C28();
 }
-#else
-INCLUDE_ASM("src/seg3/tu_FDB30", func_80135C68);
-#endif
 
 Unk_80135CAC::Unk_80135CAC() {
     func_80135BD0();

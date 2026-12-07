@@ -164,7 +164,7 @@ class Unk_8012CF40 {
     /* 0xE0 */ GolNameTable cameraNames;
     /* 0xEC */ // vptr
 
-    Unk_8012CF40() asm("__12Unk_8012CF40");
+    Unk_8012CF40();
     virtual void vfunc1() asm("func_80143520");                         // frees the description
     virtual void vfunc2() asm("func_801452C0");                         // allocates the objects
     virtual void vfunc3() = 0;                                          // allocates the resources

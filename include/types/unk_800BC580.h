@@ -29,7 +29,7 @@ class Unk_800BC580 : public Unk_800BBAA0 {
     /* 0x14 */ u8 variant;
     /* 0x15 */ u8 cur;
 
-    Unk_800BC580() asm("__12Unk_800BC580");
+    Unk_800BC580();
     void vfunc2() asm("func_80117A6C");
     s32 vfunc3(s32 steps) asm("func_80117A2C");
     s32 vfunc4() asm("func_80117A10");

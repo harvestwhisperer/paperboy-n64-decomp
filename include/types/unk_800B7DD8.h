@@ -19,7 +19,7 @@ class Unk_800B7DD8 : public Unk_800B7570 {
     /* 0x190 */ f32 delay;
     /* 0x194 */ s32 elapsed;
 
-    Unk_800B7DD8() asm("__12Unk_800B7DD8");
+    Unk_800B7DD8();
     virtual ~Unk_800B7DD8();
     void vfunc24() asm("func_800E9C14");
     void vfunc26(s32 dt) asm("func_800E9D00");

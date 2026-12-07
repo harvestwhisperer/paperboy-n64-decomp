@@ -8,7 +8,7 @@
 // tu_BA380's func_800F3934).
 class Unk_800BAE30 : public Unk_800B9300 {
   public:
-    Unk_800BAE30() asm("__12Unk_800BAE30");
+    Unk_800BAE30();
     virtual ~Unk_800BAE30();
     virtual void vfunc24() asm("func_80108068");
     virtual void vfunc26(s32 dt) asm("func_80108084");

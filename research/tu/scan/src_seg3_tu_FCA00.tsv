@@ -13,7 +13,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80134C0C	func_80134C0C	40	0	0	align	-	0	0		no
 80134C34	func_80134C34	92	0	0	align	-	1	0		no
 80134C90	func_80134C90	28	1	1	-	-	0	0		open
-80134CAC	func_80134CAC	80	0	0	-	-	0	0		no
-80134CFC	func_80134CFC	52	0	0	-	-	0	0		no
-80134D30	func_80134D30	44	1	1	-	-	0	0		open
-80134D5C	func_80134D5C		0	0	-	-	0	0		no
+80134CAC	_._12Unk_80134CFC	80	0	0	-	-	0	0		no
+80134CFC	__12Unk_80134CFC	52	0	0	-	-	0	0		no
+80134D30	_._12Unk_80134D5C	44	1	1	-	-	0	0		open
+80134D5C	__12Unk_80134D5C		0	0	-	-	0	0		no

@@ -7,7 +7,7 @@
 // A world object of one track object (tu_DFF10), drawn as a billboard (GolRenderDevice::vfunc45).
 class Unk_800BC5E0 : public Unk_800BC580 {
   public:
-    Unk_800BC5E0() asm("__12Unk_800BC5E0");
+    Unk_800BC5E0();
     s32 vfunc4() asm("func_80117B30");
     s32 vfunc3(s32 steps) asm("func_80117B74");
     void vfunc2() asm("func_80117B7C");

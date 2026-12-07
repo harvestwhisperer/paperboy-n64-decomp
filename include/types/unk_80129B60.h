@@ -17,7 +17,7 @@ class Unk_80129B60 : public Unk_80129AF0 {
     /* 0x58 */ TiledSurface* image;
     /* 0x5C */ char imageName[8];  // token 0x4D
 
-    Unk_80129B60() asm("func_80131EAC");
+    Unk_80129B60();
     ~Unk_80129B60();  // func_80131E64
     virtual void vfunc8(s32* width, s32* height) asm("func_80131C7C");
     virtual void vfunc9(GolRenderDevice* dev, s32 x, s32 y, s32 w, s32 h, f32 scaleX, f32 scaleY)

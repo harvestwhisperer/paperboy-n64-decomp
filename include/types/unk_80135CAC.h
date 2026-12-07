@@ -55,7 +55,7 @@ class Unk_80135CAC {
     s32 getInterval() { return interval; }
 
     ~Unk_80135CAC();  // func_80135C68
-    Unk_80135CAC() asm("func_80135CAC");
+    Unk_80135CAC();
 };
 SIZE_ASSERT(Unk_80135CAC, 0x44);
 

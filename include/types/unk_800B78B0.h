@@ -14,7 +14,7 @@
 // (Unk_800F1B78_Props2).
 class Unk_800B78B0 : public Unk_800B5BF0 {
   public:
-    Unk_800B78B0() asm("__12Unk_800B78B0");
+    Unk_800B78B0();
     virtual ~Unk_800B78B0();
     void vfunc62() asm("func_800E9000");
     void vfunc57() asm("func_800E9190");

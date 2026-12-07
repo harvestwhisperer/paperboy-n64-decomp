@@ -33,7 +33,7 @@ struct Unk_800BD150 : GolNameTable {
     /* 0x14 */ Unk_80121E50* source;
     /* 0x18 */ u32 count;
 
-    Unk_800BD150() asm("__12Unk_800BD150");
+    Unk_800BD150();
     virtual ~Unk_800BD150();                                // _._12Unk_800BD150
     void vfunc3() asm("func_80122000");                     // unregisters from the device
     virtual void vfunc4() asm("func_80121FF8");
@@ -58,7 +58,7 @@ SIZE_ASSERT(Unk_800BD150, 0x1C);
 struct Unk_80002BC8 : Unk_800BD150 {
     /* 0x1C */ Unk_80002C28* materials;
 
-    Unk_80002BC8() asm("__12Unk_80002BC8");
+    Unk_80002BC8();
     void vfunc3() asm("func_8002E880");               // releases the materials (key function)
     ~Unk_80002BC8();
     void vfunc4() asm("func_8002E928");               // unloads every material

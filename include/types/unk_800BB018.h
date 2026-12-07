@@ -15,7 +15,7 @@ class Unk_800BB018 : public Unk_800B9300 {
     virtual void vfunc32(Vec3f* pos, s32 arg) asm("func_80108124");
     void func_8010817C(Unk_800BC580* obj) asm("func_8010817C");
     virtual ~Unk_800BB018();
-    Unk_800BB018() asm("__12Unk_800BB018");
+    Unk_800BB018();
     virtual void vfunc24() asm("func_801081DC");
     virtual void vfunc26(s32 dt) asm("func_8010829C");
     virtual void vfunc57() asm("func_801082E8");

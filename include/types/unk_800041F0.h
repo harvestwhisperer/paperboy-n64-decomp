@@ -37,7 +37,7 @@ class Unk_800041F0 : public Unk_800041F0_Base {
     /* 0x20 */ s32 effect;
     /* 0x24 */ musHandle handle;
 
-    Unk_800041F0() asm("__12Unk_800041F0");
+    Unk_800041F0();
     virtual void vfunc1(s32 loop) asm("func_8003FE8C");
     virtual void vfunc2() asm("func_8003FE40");
     virtual s32 vfunc3() asm("func_8003FE34");

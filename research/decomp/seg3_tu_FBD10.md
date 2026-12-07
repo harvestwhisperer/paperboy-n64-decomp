@@ -1,7 +1,7 @@
 # src/seg3/tu_FBD10 — a scene element that ramps three values into its object
 
 ## Summary
-- Purpose: `Unk_80129DA0` (vtable `D_80129DA0`), a subclass of the scene-element base
+- Purpose: `Unk_80129DA0` (vtable `_vt.12Unk_80129DA0`), a subclass of the scene-element base
   `Unk_801296E8`. While running it steps three values from `start` by `rate` per second
   (the cinema player tu_F5C80 calls `func_80133A54` with the frame time) and hands them, with
   three constants, to its object through `GolWorldEntity::vfunc10` (`Unk_80129DA0_Arg`); stopping
@@ -22,9 +22,9 @@
 | `func_80133BD0` | clears the fields and the base's | none | matching | |
 | `func_80133C20` | parses the `{ }` block: 0x2C constants, 0x2D start, 0x2E rate, else the base's tokens | F5C80 `func_8012F320` | matching | |
 | `func_80133D48` | clears the fields | constructor | matching | |
-| `func_80133D84` | constructor | F5C80 | matching (asm label; the vtable through `.set _vt...`) | |
-| `func_80133DC0` | the compiler's implicit destructor | vtable | asm (emitted with the vtable) | `_._12Unk_80129DA0` |
+| `__12Unk_80129DA0` | constructor | F5C80 | matching (asm label; the vtable through `.set _vt...`) | |
+| `_._12Unk_80129DA0` | the compiler's implicit destructor | vtable | asm (emitted with the vtable) | `_._12Unk_80129DA0` |
 
 ## Reported to the coordinator
-- Renames: `func_80133D84 -> __12Unk_80129DA0`, `func_80133DC0 -> _._12Unk_80129DA0`,
-  `D_80129DA0 -> _vt.12Unk_80129DA0` (auto).
+- Renames: `__12Unk_80129DA0 -> __12Unk_80129DA0`, `_._12Unk_80129DA0 -> _._12Unk_80129DA0`,
+  `_vt.12Unk_80129DA0 -> _vt.12Unk_80129DA0` (auto).

@@ -13,7 +13,7 @@ class Unk_80111504 {
     /* 0x000 */ Unk_800EFF10 unk0;
     /* 0x004 */ Unk_800EF238 table;
 
-    Unk_80111504() asm("__12Unk_80111504");
+    Unk_80111504();
     ~Unk_80111504();
 
     void func_80111430(s32 n) asm("func_80111430");

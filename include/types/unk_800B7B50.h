@@ -10,7 +10,7 @@
 // animation when shown (func_800E94E8). Its caption is its properties block's `text`.
 class Unk_800B7B50 : public Unk_800B7570 {
   public:
-    Unk_800B7B50() asm("__12Unk_800B7B50");
+    Unk_800B7B50();
     virtual ~Unk_800B7B50();
     void vfunc24() asm("func_800E97D8");
     void vfunc26(s32 dt) asm("func_800E97F4");

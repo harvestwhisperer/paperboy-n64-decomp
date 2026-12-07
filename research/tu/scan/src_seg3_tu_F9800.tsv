@@ -7,13 +7,13 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80131A54	func_80131A54	80	0	0	ok	-	0	0		no
 80131AA4	func_80131AA4	76	0	0	ok	-	0	0		no
 80131AF0	func_80131AF0	76	1	1	ok	-	0	0		open+
-80131B3C	func_80131B3C	72	0	0	ok	-	1	0		no
-80131B84	func_80131B84	60	0	0	shared D_80129AF0	-	1	0		no
+80131B3C	_._12Unk_80129AF0	72	0	0	ok	-	1	0		no
+80131B84	__12Unk_80129AF0	60	0	0	shared _vt.12Unk_80129AF0	-	1	0		no
 80131BC0	func_80131BC0	188	1	1	ok	-	1	0		open+
-80131C7C	func_80131C7C	28	0	0	shared D_80129B60	-	1	0		no
-80131C98	func_80131C98	52	0	0	shared D_80129B60	-	0	0		no
-80131CCC	func_80131CCC	124	0	0	shared D_80129B60	-	2	0		no
-80131D48	func_80131D48	252	0	0	shared D_80129B60	-	0	0		no
-80131E44	func_80131E44	32	0	0	shared D_80129B60	-	0	0		no
-80131E64	func_80131E64	72	0	0	shared D_80129B60	-	1	0		no
-80131EAC	func_80131EAC		0	0	shared D_80129B60	-	1	0		no
+80131C7C	func_80131C7C	28	0	0	shared _vt.12Unk_80129B60	-	1	0		no
+80131C98	func_80131C98	52	0	0	shared _vt.12Unk_80129B60	-	0	0		no
+80131CCC	func_80131CCC	124	0	0	shared _vt.12Unk_80129B60	-	2	0		no
+80131D48	func_80131D48	252	0	0	shared _vt.12Unk_80129B60	-	0	0		no
+80131E44	func_80131E44	32	0	0	shared _vt.12Unk_80129B60	-	0	0		no
+80131E64	_._12Unk_80129B60	72	0	0	shared _vt.12Unk_80129B60	-	1	0		no
+80131EAC	__12Unk_80129B60		0	0	shared _vt.12Unk_80129B60	-	1	0		no

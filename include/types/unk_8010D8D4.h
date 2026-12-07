@@ -9,7 +9,7 @@
 class Unk_8010D8D4 : public Unk_800BB328 {
   public:
     ~Unk_8010D8D4();
-    Unk_8010D8D4() asm("__12Unk_8010D8D4");
+    Unk_8010D8D4();
 };
 
 #endif

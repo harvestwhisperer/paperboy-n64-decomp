@@ -53,10 +53,7 @@ void Unk_801296E8::func_8012D100(GolFileParser* parser, Unk_801299F0* player, u3
     }
 }
 
-INCLUDE_RODATA("src/seg3/tu_F5430", D_801296E8);
-
-// The constructor stores the vtable by its compiler name.
-asm(".set _vt.12Unk_801296E8, D_801296E8");
+INCLUDE_RODATA("src/seg3/tu_F5430", _vt.12Unk_801296E8);
 
 // The world positions of the jointed model's joint `joint` axes x and z.
 void Unk_801296E8::func_8012D2A4(s32 joint, Vec3f* outX, Vec3f* outZ) {
@@ -135,12 +132,8 @@ void Unk_801296E8::func_8012D5A4() {
     started = FALSE;
 }
 
-#ifdef NON_MATCHING
-Unk_801296E8::~Unk_801296E8() {  // differs: matches; needs its atlas name (_._12Unk_801296E8)
+Unk_801296E8::~Unk_801296E8() {
 }
-#else
-INCLUDE_ASM("src/seg3/tu_F5430", func_8012D5B8);
-#endif
 
 Unk_801296E8::Unk_801296E8() {
     func_8012D5A4();

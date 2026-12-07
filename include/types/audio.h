@@ -143,7 +143,7 @@ class Unk_8004C4B0 {
     /* 0x0C */ char (*names)[8];
     /* 0x10 */ s32* flags;
 
-    Unk_8004C4B0() asm("__12Unk_8004C4B0");
+    Unk_8004C4B0();
     ~Unk_8004C4B0();
     s32 func_8004C190(const char* name) asm("func_8004C190");
     void func_8004C20C() asm("func_8004C20C");

@@ -16,7 +16,7 @@ class Unk_800F1F80 {
     /* 0x4 */ u32 capacity;
     /* 0x8 */ Unk_800F1B78** items;
 
-    Unk_800F1F80() asm("__12Unk_800F1F80");
+    Unk_800F1F80();
     ~Unk_800F1F80();
 
     Unk_800F1B78* func_800F1C40(Unk_800C79C0* desc) asm("func_800F1C40");

@@ -83,7 +83,7 @@ class Unk_800B4F90 : public Unk_800B4B20 {
     /* 0x45C */ s32 unk45C;
     /* 0x460 */ s32 unk460;
 
-    Unk_800B4F90() asm("__12Unk_800B4F90");
+    Unk_800B4F90();
     virtual ~Unk_800B4F90();
     s32 vfunc27() asm("func_800D30E8");
     void vfunc32(Vec3f* pos, s32 b) asm("func_800D2FF0");

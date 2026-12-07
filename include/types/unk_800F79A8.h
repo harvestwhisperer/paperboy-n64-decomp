@@ -90,7 +90,7 @@ struct Unk_800F79A8 {
     /* 0xB20 */ s32 dirty;
     /* 0xB24 */ s32 finished;
 
-    Unk_800F79A8() asm("__12Unk_800F79A8");
+    Unk_800F79A8();
     ~Unk_800F79A8();
     void func_800F6A30() asm("func_800F6A30");
     void func_800F6BA0(u8 n, Unk_8004A6AC* save) asm("func_800F6BA0");

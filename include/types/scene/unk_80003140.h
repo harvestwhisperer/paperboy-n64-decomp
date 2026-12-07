@@ -19,7 +19,7 @@ class Unk_80003140 : public Unk_800BD420 {
     /* 0x18 */ GolTransform* nodes;
 
     virtual ~Unk_80003140();
-    Unk_80003140() asm("__12Unk_80003140");
+    Unk_80003140();
     void func_80037840(Mat4f* root, Mtx* out) asm("func_80037840");
     void func_800379A0(Mat4f* root, Mtx* out, f32 scale) asm("func_800379A0");
     s32 vfunc8(GolTransform* node) asm("func_80037C14");

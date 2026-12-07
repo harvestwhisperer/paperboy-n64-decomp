@@ -146,13 +146,9 @@ void Unk_8013419C::func_8013413C() {
     func_801340B8();
 }
 
-#ifdef NON_MATCHING
-Unk_8013419C::~Unk_8013419C() {  // differs: matches; needs its atlas name (_._12Unk_8013419C)
+Unk_8013419C::~Unk_8013419C() {
     func_8013413C();
 }
-#else
-INCLUDE_ASM("src/seg3/tu_FC110", func_80134158);
-#endif
 
 Unk_8013419C::Unk_8013419C() {
     func_80134114();

@@ -132,18 +132,11 @@ void Unk_80129D10::func_801335A8() {
 // The stub lacks the vtable's 8-byte alignment.
 __asm__(".pushsection .rodata\n    .align 3\n.popsection\n");
 
-INCLUDE_RODATA("src/seg3/tu_FB4B0", D_80129D10);
+INCLUDE_RODATA("src/seg3/tu_FB4B0", _vt.12Unk_80129D10);
 
-// The constructor stores the vtable by its compiler name.
-asm(".set _vt.12Unk_80129D10, D_80129D10");
-
-#ifdef NON_MATCHING
-Unk_80129D10::~Unk_80129D10() {  // differs: matches; needs its atlas name (_._12Unk_80129D10)
+Unk_80129D10::~Unk_80129D10() {
     func_80133464();
 }
-#else
-INCLUDE_ASM("src/seg3/tu_FB4B0", func_801335D4);
-#endif
 
 Unk_80129D10::Unk_80129D10() {
     func_801335A8();

@@ -92,7 +92,7 @@ class Unk_800CFBA0 {
     void func_800CFAE4(s32 on) asm("func_800CFAE4");
     s32 func_800CFB3C() asm("func_800CFB3C");
     ~Unk_800CFBA0();
-    Unk_800CFBA0() asm("__12Unk_800CFBA0");
+    Unk_800CFBA0();
 };
 SIZE_ASSERT(Unk_800CFBA0, 0x1C64);
 

@@ -1,7 +1,7 @@
 # src/seg3/tu_FAC90 — the positioned sound scene element
 
 ## Summary
-- Purpose: `Unk_80129C98` (vtable `D_80129C98`), derived from tu_FA860's sound element
+- Purpose: `Unk_80129C98` (vtable `_vt.12Unk_80129C98`), derived from tu_FA860's sound element
   `Unk_80129C10`: plays the effect as a sound source (`Unk_80004090`, from the bank's vfunc9)
   with squared min/max distances, placed at a fixed position (token 0x39), at the attached
   object (0x3A) or at a joint of the attached jointed model (0x3B), and keeps the source's
@@ -32,9 +32,9 @@ unused by this class and normally NULL), not through the source: likely a game b
 | `func_80132F58` | vfunc2: starts at the joint, `pos` or the object, with its velocity | vtable | matching | |
 | `func_80133068` | clears the fields, FA860's and the base's | `func_80132960` | matching | |
 | `func_801330C4` | the same (its own literals) | constructor | matching | |
-| `func_80133120` | constructor | F5C80 | matching (asm label) | |
-| `func_8013315C` | the compiler's implicit destructor | vtable | asm (emitted with the vtable) | `_._12Unk_80129C98` |
+| `__12Unk_80129C98` | constructor | F5C80 | matching (asm label) | |
+| `_._12Unk_80129C98` | the compiler's implicit destructor | vtable | asm (emitted with the vtable) | `_._12Unk_80129C98` |
 
 ## Reported to the coordinator
-- Renames: `func_80133120 -> __12Unk_80129C98`, `func_8013315C -> _._12Unk_80129C98`,
-  `D_80129C98 -> _vt.12Unk_80129C98` (auto).
+- Renames: `__12Unk_80129C98 -> __12Unk_80129C98`, `_._12Unk_80129C98 -> _._12Unk_80129C98`,
+  `_vt.12Unk_80129C98 -> _vt.12Unk_80129C98` (auto).

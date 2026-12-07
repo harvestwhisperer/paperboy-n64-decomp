@@ -15,7 +15,7 @@ class Unk_800BC418 : public Unk_800BC580 {
     /* 0x1C */ Unk_800EB3C8* datas[2];
     /* 0x24 */ Unk_800C6CA0* odbs[2]; // `.ODB` databases from D_801286E0->func_800F3CE8
 
-    Unk_800BC418() asm("__12Unk_800BC418");
+    Unk_800BC418();
     void vfunc2() asm("func_8011620C");
     s32 vfunc3(s32 steps) asm("func_801161AC"); // 1 when the animation has ended, 2 when ...
     s32 vfunc4() asm("func_80116168");

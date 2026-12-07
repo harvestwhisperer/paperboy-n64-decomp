@@ -5,8 +5,8 @@
 #include "src/main/tu_8260.h"
 #include "src/seg3/tu_FC500.h"
 
-// Unk_8013419C's destructor is still under its placeholder (tu_FC110).
-asm(".set _._12Unk_8013419C, func_80134158");
+// The heap the fade pool allocates from (-1: the default).
+s32 D_801481C0 = -1;
 
 static inline Unk_8013419C* fadeAt(Unk_801346BC* pool, u32 i) {
     return (Unk_8013419C*)(i * sizeof(Unk_8013419C) + (u32)pool->fades);
@@ -114,13 +114,9 @@ void Unk_801346BC::func_801345B8() {
     clear(this);
 }
 
-#ifdef NON_MATCHING
-Unk_801346BC::~Unk_801346BC() {  // differs: matches; needs its atlas name (_._12Unk_801346BC)
+Unk_801346BC::~Unk_801346BC() {
     func_801345B8();
 }
-#else
-INCLUDE_ASM("src/seg3/tu_FC500", func_80134678);
-#endif
 
 Unk_801346BC::Unk_801346BC() {
     fades = NULL;

@@ -1229,3 +1229,48 @@ date,old,new,reason
 2026-12-06,func_8013F3F4,__12Unk_8012C538,constructor of Unk_8012C538 (stores _vt.12Unk_8012C538)
 2026-12-06,D_8012C538,_vt.12Unk_8012C538,vtable of Unk_8012C538
 2026-12-06,D_8012CF40,_vt.12Unk_8012CF40,"the .wdb world vtable, compiled in tu_10B520"
+2026-12-06,func_8012D5E8,__12Unk_801296E8,constructor of Unk_801296E8
+2026-12-06,func_8012D934,__12Unk_8012D934,constructor of Unk_8012D934
+2026-12-06,func_80131B84,__12Unk_80129AF0,constructor of Unk_80129AF0
+2026-12-06,func_80131EAC,__12Unk_80129B60,constructor of Unk_80129B60
+2026-12-06,func_801324D0,__12Unk_80129BC8,constructor of Unk_80129BC8
+2026-12-06,func_801328FC,__12Unk_80129C10,constructor of Unk_80129C10
+2026-12-06,func_80133120,__12Unk_80129C98,constructor of Unk_80129C98
+2026-12-06,func_80133628,__12Unk_80129D10,constructor of Unk_80129D10
+2026-12-06,func_80133980,__12Unk_80129D60,constructor of Unk_80129D60
+2026-12-06,func_80133D84,__12Unk_80129DA0,constructor of Unk_80129DA0
+2026-12-06,func_8013419C,__12Unk_8013419C,constructor of Unk_8013419C
+2026-12-06,func_801346BC,__12Unk_801346BC,constructor of Unk_801346BC
+2026-12-06,func_80134CFC,__12Unk_80134CFC,constructor of Unk_80134CFC
+2026-12-06,func_80134D5C,__12Unk_80134D5C,constructor of Unk_80134D5C
+2026-12-06,func_80135734,__12Unk_80129ED0,constructor of Unk_80129ED0
+2026-12-06,func_80135CAC,__12Unk_80135CAC,constructor of Unk_80135CAC
+2026-12-06,func_8012D5B8,_._12Unk_801296E8,destructor of Unk_801296E8
+2026-12-06,func_80131B3C,_._12Unk_80129AF0,destructor of Unk_80129AF0
+2026-12-06,func_80131E64,_._12Unk_80129B60,destructor of Unk_80129B60
+2026-12-06,func_8013250C,_._12Unk_80129BC8,destructor of Unk_80129BC8
+2026-12-06,func_80132944,_._12Unk_80129C10,destructor of Unk_80129C10
+2026-12-06,func_8013315C,_._12Unk_80129C98,destructor of Unk_80129C98
+2026-12-06,func_801335D4,_._12Unk_80129D10,destructor of Unk_80129D10
+2026-12-06,func_801339BC,_._12Unk_80129D60,destructor of Unk_80129D60
+2026-12-06,func_80133DC0,_._12Unk_80129DA0,destructor of Unk_80129DA0
+2026-12-06,func_80134158,_._12Unk_8013419C,destructor of Unk_8013419C
+2026-12-06,func_80134678,_._12Unk_801346BC,destructor of Unk_801346BC
+2026-12-06,func_80134CAC,_._12Unk_80134CFC,destructor of Unk_80134CFC
+2026-12-06,func_80134D30,_._12Unk_80134D5C,destructor of Unk_80134D5C
+2026-12-06,func_801356B0,_._12Unk_80129ED0,destructor of Unk_80129ED0
+2026-12-06,func_80135C68,_._12Unk_80135CAC,destructor of Unk_80135CAC
+2026-12-06,func_801357B0,_._12Unk_80129E20,destructor of Unk_80129E20
+2026-12-06,D_801296E8,_vt.12Unk_801296E8,vtable of Unk_801296E8
+2026-12-06,D_80129AF0,_vt.12Unk_80129AF0,vtable of Unk_80129AF0
+2026-12-06,D_80129B60,_vt.12Unk_80129B60,vtable of Unk_80129B60
+2026-12-06,D_80129BC8,_vt.12Unk_80129BC8,vtable of Unk_80129BC8
+2026-12-06,D_80129C10,_vt.12Unk_80129C10,vtable of Unk_80129C10
+2026-12-06,D_80129C98,_vt.12Unk_80129C98,vtable of Unk_80129C98
+2026-12-06,D_80129D10,_vt.12Unk_80129D10,vtable of Unk_80129D10
+2026-12-06,D_80129D60,_vt.12Unk_80129D60,vtable of Unk_80129D60
+2026-12-06,D_80129DA0,_vt.12Unk_80129DA0,vtable of Unk_80129DA0
+2026-12-06,D_80129ED0,_vt.12Unk_80129ED0,vtable of Unk_80129ED0
+2026-12-06,D_80129E20,_vt.12Unk_80129E20,vtable of Unk_80129E20
+2026-12-06,_vt.12Unk_80129E20,D_80129E20,the compiler's local copy of the leaf parser vtable in tu_FD0A0: a static row keeps its placeholder (drafts that emit the copy would clash)
+2026-12-06,_._12Unk_80129E20,func_801357B0,local copy of the leaf parser implicit destructor in tu_FD0A0 (static; placeholder kept)

@@ -5,10 +5,7 @@
 #include "types/audio.h"
 #include "types/unk_800041F0.h"
 
-INCLUDE_RODATA("src/seg3/tu_FA860", D_80129C10);
-
-// The constructor stores the vtable by its compiler name.
-asm(".set _vt.12Unk_80129C10, D_80129C10");
+INCLUDE_RODATA("src/seg3/tu_FA860", _vt.12Unk_80129C10);
 
 // Starts the effect on a voice of the bank.
 void Unk_80129C10::vfunc2() {
@@ -121,4 +118,4 @@ s32 Unk_80129C10::func_80132938() {
 }
 
 // The compiler's implicit destructor (_._12Unk_80129C10), emitted with the vtable.
-INCLUDE_ASM("src/seg3/tu_FA860", func_80132944);
+INCLUDE_ASM("src/seg3/tu_FA860", _._12Unk_80129C10);

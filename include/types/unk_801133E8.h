@@ -17,7 +17,7 @@ struct Unk_801131D0 {
     /* 0x24 */ f32 unk24;
     /* 0x28 */ f32 unk28;
 
-    Unk_801131D0() asm("__12Unk_801131D0");
+    Unk_801131D0();
 };
 SIZE_ASSERT(Unk_801131D0, 0x2C);
 

@@ -11,7 +11,7 @@ class Unk_800B5BF0 : public Unk_800B7570 {
   public:
     /* 0x184 */ s32 unk184;
 
-    Unk_800B5BF0() asm("__12Unk_800B5BF0");
+    Unk_800B5BF0();
     virtual ~Unk_800B5BF0();
     void vfunc24() asm("func_800D78A0");
     void vfunc26(s32 dt) asm("func_800D78BC");

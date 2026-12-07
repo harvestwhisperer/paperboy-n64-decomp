@@ -20,7 +20,7 @@ class Unk_800B7570 : public Unk_800B9300 {
     /* 0x150 */ char unk150[8];
     /* 0x158 */ Unk_800B7570* links[UI_LINK_COUNT];
 
-    Unk_800B7570() asm("__12Unk_800B7570");
+    Unk_800B7570();
     virtual ~Unk_800B7570();
     virtual void vfunc24() asm("func_800E7C94");
     virtual void vfunc26(s32 steps) asm("func_800E7CB0");

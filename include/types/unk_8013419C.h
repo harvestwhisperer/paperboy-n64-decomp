@@ -21,7 +21,7 @@ class Unk_8013419C {
     /* 0x10 */ u32 duration;
     /* 0x14 */ u8 flags;
 
-    Unk_8013419C() asm("func_8013419C");
+    Unk_8013419C();
     ~Unk_8013419C();  // func_80134158
 
     void func_80133DE0(GolRenderDevice* dev) asm("func_80133DE0");

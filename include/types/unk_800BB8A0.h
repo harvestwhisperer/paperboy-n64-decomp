@@ -28,7 +28,7 @@ class Unk_800BB8A0 : public Unk_800BB200 {
     void func_8010F49C(u32 index) asm("func_8010F49C");
     virtual void vfunc5() asm("func_8010F4FC");
     ~Unk_800BB8A0();
-    Unk_800BB8A0() asm("__12Unk_800BB8A0");
+    Unk_800BB8A0();
     virtual void vfunc6() asm("func_8010F5A0");
     void func_8010F680(Unk_80113180* path) asm("func_8010F680");
 };

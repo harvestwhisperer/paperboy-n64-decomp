@@ -25,7 +25,7 @@ class Unk_801296E8 {
     /* 0x0C */ s32 started;
     /* 0x10 */ // vtable
 
-    Unk_801296E8() asm("func_8012D5E8");
+    Unk_801296E8();
     virtual ~Unk_801296E8();                                            // func_8012D5B8
     virtual void vfunc2() asm("func_8012D59C");                         // start
     virtual void vfunc3(Vec3f* pos, Vec3f* a, Vec3f* b) asm("func_8012D564");  // place

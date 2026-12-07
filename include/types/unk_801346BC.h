@@ -15,7 +15,7 @@ class Unk_801346BC {
     /* 0x00 */ Unk_8013419C* fades;  // new[]
     /* 0x04 */ u32 count;
 
-    Unk_801346BC() asm("func_801346BC");
+    Unk_801346BC();
     ~Unk_801346BC();  // func_80134678
 
     void func_801341D0(s32 count) asm("func_801341D0");

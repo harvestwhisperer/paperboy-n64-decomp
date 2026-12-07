@@ -21,7 +21,7 @@ class Unk_800BB598 : public Unk_800BB200 {
     virtual void vfunc3() asm("func_8010D7E8"); // first: the key function
     virtual void vfunc4(s32 dt) asm("func_8010D280");
     ~Unk_800BB598();
-    Unk_800BB598() asm("__12Unk_800BB598");
+    Unk_800BB598();
 };
 SIZE_ASSERT(Unk_800BB598, 0x80);
 

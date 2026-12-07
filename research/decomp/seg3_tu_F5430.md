@@ -1,7 +1,7 @@
 # src/seg3/tu_F5430 — the scene-element base class and the cinema player's bindings
 
 ## Summary
-- Purpose: `Unk_801296E8`, the base of seg3's scene elements (vtable `D_801296E8`, 7 slots):
+- Purpose: `Unk_801296E8`, the base of seg3's scene elements (vtable `_vt.12Unk_801296E8`, 7 slots):
   each element is attached to up to three world objects (any model, a model or bsp model, a
   jointed model), found by name while the cinema player (tu_F5C80) parses its `.ceb` file, or
   handed over by a movie event. Also `Unk_8012D934`, the player's named binding of an element,
@@ -9,7 +9,7 @@
 - Strings: ": unable to find jointed model" (`D_80129690`, also seg3's load address for
   tu_885D0/tu_8660, so it stays a stub), ": unable to find model", ": unable to find bsp model",
   `""` (`__assert`).
-- Data owned: `.rodata` only: the strings, the vtable `D_801296E8` (stub: `#pragma interface`
+- Data owned: `.rodata` only: the strings, the vtable `_vt.12Unk_801296E8` (stub: `#pragma interface`
   keeps the compiler from emitting it until the constructor and destructor carry their names),
   the 1.0f of `func_8012D2A4`; then 4 bytes of linker padding (`pad/seg3_8012972C`).
 - Types: `include/types/unk_801296E8.h` (`Unk_801296E8`), `include/types/unk_8012D934.h`
@@ -33,8 +33,8 @@ them to store the object first (`if (unk == NULL) unk = arg;`). vfunc7 stops the
 | `func_8012D564` | vfunc3(pos, a, b): vfunc2 unless started | vtable | matching | |
 | `func_8012D59C` | vfunc2: start (empty) | vtable | matching | |
 | `func_8012D5A4` | clears the attachments and `started` | constructor, subclasses' resets | matching | |
-| `func_8012D5B8` | destructor | subclasses' destructors | parked: matches; needs `_._12Unk_801296E8` | |
-| `func_8012D5E8` | constructor | subclasses' constructors | matching (asm label; the vtable through `.set _vt...`) | |
+| `_._12Unk_801296E8` | destructor | subclasses' destructors | parked: matches; needs `_._12Unk_801296E8` | |
+| `__12Unk_801296E8` | constructor | subclasses' constructors | matching (asm label; the vtable through `.set _vt...`) | |
 | `func_8012D61C` | `started = FALSE` | — | matching | |
 | `func_8012D624` | `started = TRUE` | — | matching | |
 | `func_8012D630` | attach event: by kind, vfunc6 (2), vfunc5 (1, 3) or vfunc4 | F5C80 | matching | |
@@ -44,7 +44,7 @@ them to store the object first (`if (unk == NULL) unk = arg;`). vfunc7 stops the
 | `func_8012D848` | event naming an attach event: vfunc6 with its object, else vfunc2 | F5C80 | matching | |
 | `func_8012D8D8` | event: vfunc2 (same body) | F5C80 | matching | |
 | `func_8012D928` | sets `active` and the element | F5C80 | matching | |
-| `func_8012D934` | binding constructor | F5C80 (`new[]`) | matching (asm label) | |
+| `__12Unk_8012D934` | binding constructor | F5C80 (`new[]`) | matching (asm label) | |
 
 Each event method stops the element (vfunc7) instead while the binding is inactive.
 
@@ -56,5 +56,5 @@ Each event method stops the element (vfunc7) instead while the binding is inacti
   literal.
 
 ## Reported to the coordinator
-- Renames: `func_8012D5B8 -> _._12Unk_801296E8`, `func_8012D5E8 -> __12Unk_801296E8`,
-  `func_8012D934 -> __12Unk_8012D934`, `D_801296E8 -> _vt.12Unk_801296E8` (auto).
+- Renames: `_._12Unk_801296E8 -> _._12Unk_801296E8`, `__12Unk_801296E8 -> __12Unk_801296E8`,
+  `__12Unk_8012D934 -> __12Unk_8012D934`, `_vt.12Unk_801296E8 -> _vt.12Unk_801296E8` (auto).

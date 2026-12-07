@@ -55,7 +55,7 @@ class Unk_8004C158 {
     void func_8004C050() asm("func_8004C050");
     void func_8004C09C() asm("func_8004C09C");
     ~Unk_8004C158();
-    Unk_8004C158() asm("__12Unk_8004C158");
+    Unk_8004C158();
 };
 SIZE_ASSERT(Unk_8004C158, 0x34);
 

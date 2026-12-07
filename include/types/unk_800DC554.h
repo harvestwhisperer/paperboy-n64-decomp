@@ -39,7 +39,7 @@ class Unk_800DC554 {
     /* 0x54 */ Unk_800B8BC8* scor;  // "SCOR"
     /* 0x58 */ Unk_800B8BC8* time;  // "TIME"
 
-    Unk_800DC554() asm("__12Unk_800DC554");
+    Unk_800DC554();
     ~Unk_800DC554();
 
     void func_800DA890() asm("func_800DA890");

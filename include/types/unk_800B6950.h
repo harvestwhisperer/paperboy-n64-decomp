@@ -80,7 +80,7 @@ class Unk_800B6950 : public Unk_800B85A8 {
     /* 0x12C */ s32 timer;
 #endif
 
-    Unk_800B6950() asm("__12Unk_800B6950");
+    Unk_800B6950();
     virtual ~Unk_800B6950();
     virtual void vfunc4(s32 dt) asm("func_800DD6BC");
     virtual void vfunc5() asm("func_800DC5C0");

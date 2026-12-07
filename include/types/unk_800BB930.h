@@ -30,7 +30,7 @@ class Unk_800BB930 : public Unk_800BB200 {
     virtual void vfunc3() asm("func_8010F690");
     virtual void vfunc4(s32 dt) asm("func_8010F880");
     ~Unk_800BB930();
-    Unk_800BB930() asm("__12Unk_800BB930");
+    Unk_800BB930();
 };
 SIZE_ASSERT(Unk_800BB930, 0x104);
 

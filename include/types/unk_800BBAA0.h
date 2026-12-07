@@ -12,7 +12,7 @@ class Unk_800BBAA0 {
     /* 0x00 */ Unk_800C87D8* obj;
     /* 0x04 */ // vtable
 
-    Unk_800BBAA0() asm("__12Unk_800BBAA0");
+    Unk_800BBAA0();
     virtual void vfunc1() asm("func_801139D8");
     virtual void vfunc2() asm("func_801139D0");         // releases what vfunc6 made
     virtual s32 vfunc3(s32 steps) asm("func_801139C8"); // advances by `steps` frames

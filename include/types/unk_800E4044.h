@@ -17,7 +17,7 @@ class Unk_800E4044 {
   public:
     /* 0x0 */ s32 count;
 
-    Unk_800E4044() asm("__12Unk_800E4044");
+    Unk_800E4044();
     ~Unk_800E4044();
 
     void func_800E3F90() asm("func_800E3F90");

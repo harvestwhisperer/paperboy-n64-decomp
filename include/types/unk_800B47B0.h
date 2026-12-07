@@ -38,7 +38,7 @@ class Unk_800B47B0 {
     void func_800CADC0(const char* s) asm("func_800CADC0");
     void func_800CAE0C(const char* s) asm("func_800CAE0C");
     ~Unk_800B47B0();
-    Unk_800B47B0() asm("__12Unk_800B47B0");
+    Unk_800B47B0();
 
     virtual void* vfunc1(Unk_800F1B78* arg, s32 a2) = 0;
     virtual void* vfunc2() = 0;

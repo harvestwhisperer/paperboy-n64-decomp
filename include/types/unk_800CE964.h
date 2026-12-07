@@ -21,7 +21,7 @@ struct Unk_800CE920 {
     /* 0x0C */ s32 unkC;
     /* 0x10 */ u8 unk10;
 
-    Unk_800CE920() asm("__12Unk_800CE920");
+    Unk_800CE920();
     void func_800CE944() asm("func_800CE944");
 };
 SIZE_ASSERT(Unk_800CE920, 0x14);

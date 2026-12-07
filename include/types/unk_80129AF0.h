@@ -30,7 +30,7 @@ class Unk_80129AF0 : public Unk_801296E8 {
     /* 0x50 */ s32 unk50;        // Unk_80129D10's string table
     /* 0x54 */ ColorRGBA color;  // token 0x66
 
-    Unk_80129AF0() asm("func_80131B84");
+    Unk_80129AF0();
     virtual ~Unk_80129AF0();                                            // func_80131B3C
     virtual void vfunc2() asm("func_80131A54");
     virtual void vfunc7() asm("func_80131A40");

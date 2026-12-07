@@ -52,7 +52,7 @@ class Unk_80113180 {
     void func_80113060() asm("func_80113060");
     void func_80113068(Vec3f* offset) asm("func_80113068");
     ~Unk_80113180();
-    Unk_80113180() asm("__12Unk_80113180");
+    Unk_80113180();
 };
 SIZE_ASSERT(Unk_80113180, 0x30);
 

@@ -72,9 +72,6 @@ inline u32 Unk_801299F0::func_8013141C() {
 // The heap the scene's arrays come from (-1: the default; func_8013084C).
 s32 D_801481A0 = -1;
 
-// tu_FC500's destructor, still under its placeholder name.
-asm(".set _._12Unk_801346BC, func_80134678\n");
-
 Unk_801299F0::Unk_801299F0() {
     func_8012DB5C();
 }

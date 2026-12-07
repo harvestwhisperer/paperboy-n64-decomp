@@ -9,7 +9,7 @@
 // position and orientation, slots 63..78 set the four rates to 0 or ±unk1BC.
 class Unk_800B5308 : public Unk_800B4B20 {
   public:
-    Unk_800B5308() asm("__12Unk_800B5308");
+    Unk_800B5308();
     virtual ~Unk_800B5308();
     void vfunc60(s32 dt, s32 selected) asm("func_800D37F0");
     void vfunc61(s32 a, f32 b, f32 c, s32 d) asm("func_800D3F48");

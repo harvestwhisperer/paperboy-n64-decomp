@@ -5,5 +5,5 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 801340E0	func_801340E0	52	1	1	-	-	0	0		open
 80134114	func_80134114	40	0	0	-	-	0	0		no
 8013413C	func_8013413C	28	0	0	-	-	0	0		no
-80134158	func_80134158	68	0	0	-	-	0	0		no
-8013419C	func_8013419C		0	0	-	-	0	0		no
+80134158	_._12Unk_8013419C	68	0	0	-	-	0	0		no
+8013419C	__12Unk_8013419C		0	0	-	-	0	0		no

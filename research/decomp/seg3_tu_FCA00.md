@@ -30,17 +30,17 @@
 | `func_80134C0C` | sets the particle system up (12, 16 particles) on the platform | FD0A0 | matching | |
 | `func_80134C34` | resets (identity basis) | constructor | matching | |
 | `func_80134C90` | resets (calls the above) | destructor | matching | |
-| `func_80134CAC` | destructor | FD0A0 (`delete[]`) | parked: matches; needs `_._12Unk_80134CFC` | |
-| `func_80134CFC` | constructor | FD0A0 (`new[]`) | matching (asm label) | |
-| `func_80134D30` | slot destructor | FD0A0 | parked: matches; needs `_._12Unk_80134D5C` | |
-| `func_80134D5C` | slot constructor | FD0A0 | matching (asm label) | |
+| `_._12Unk_80134CFC` | destructor | FD0A0 (`delete[]`) | parked: matches; needs `_._12Unk_80134CFC` | |
+| `__12Unk_80134CFC` | constructor | FD0A0 (`new[]`) | matching (asm label) | |
+| `_._12Unk_80134D5C` | slot destructor | FD0A0 | parked: matches; needs `_._12Unk_80134D5C` | |
+| `__12Unk_80134D5C` | slot constructor | FD0A0 | matching (asm label) | |
 
 TU boundary: 80134D30/80134D5C (the slot's constructor and destructor) end this TU's `.text`;
 the slot class is used only by tu_FD0A0, but nothing marks a cut before them.
 
 ## Reported to the coordinator
-- Renames: `func_80134CAC -> _._12Unk_80134CFC`, `func_80134CFC -> __12Unk_80134CFC`,
-  `func_80134D30 -> _._12Unk_80134D5C`, `func_80134D5C -> __12Unk_80134D5C` (auto).
+- Renames: `_._12Unk_80134CFC -> _._12Unk_80134CFC`, `__12Unk_80134CFC -> __12Unk_80134CFC`,
+  `_._12Unk_80134D5C -> _._12Unk_80134D5C`, `__12Unk_80134D5C -> __12Unk_80134D5C` (auto).
 - `Unk_8012480C::func_80123340(Unk_80123340* factory, s32 arg2, ...)`: the caller passes the
   platform (`Unk_80003278*`, as tu_F5C80 and tu_E3450 do) and a `GolRenderDevice*` for arg2
   (its body casts it so); `func_80124614(s32 c4, ...)`: c4 is a frame pointer

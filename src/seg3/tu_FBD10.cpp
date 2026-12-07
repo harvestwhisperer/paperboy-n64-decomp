@@ -130,14 +130,11 @@ void Unk_80129DA0::func_80133D48() {
     rate.z = 0.0f;
 }
 
-INCLUDE_RODATA("src/seg3/tu_FBD10", D_80129DA0);
-
-// The constructor stores the vtable by its compiler name.
-asm(".set _vt.12Unk_80129DA0, D_80129DA0");
+INCLUDE_RODATA("src/seg3/tu_FBD10", _vt.12Unk_80129DA0);
 
 Unk_80129DA0::Unk_80129DA0() {
     func_80133D48();
 }
 
 // The compiler's implicit destructor (_._12Unk_80129DA0), emitted with the vtable.
-INCLUDE_ASM("src/seg3/tu_FBD10", func_80133DC0);
+INCLUDE_ASM("src/seg3/tu_FBD10", _._12Unk_80129DA0);

@@ -149,7 +149,7 @@ class Unk_800BA688 : public Unk_800B9300 {
     virtual void vfunc26(s32 dt) asm("func_80102C30");
     void func_80103200() asm("func_80103200");
     void func_8010335C() asm("func_8010335C");
-    Unk_800BA688() asm("__12Unk_800BA688");
+    Unk_800BA688();
     virtual void vfunc35(Vec3f* offset, Vec3f* v, const char* name) asm("func_8010359C");
     virtual void vfunc59(u8 event) asm("func_80103B14");
     Unk_800B8BC8* func_80104568() asm("func_80104568");

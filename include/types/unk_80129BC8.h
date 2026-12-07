@@ -27,7 +27,7 @@ class Unk_80129BC8 : public Unk_801296E8 {
     /* 0x48 */ u32 flags;           // 1: pos given; 2: axes given; 4: token 0x3A; 8: on a joint
     /* 0x4C */ s32 joint;           // token 0x3B
 
-    Unk_80129BC8() asm("func_801324D0");
+    Unk_80129BC8();
     virtual ~Unk_80129BC8();  // func_8013250C: the compiler's implicit body (only the base destructor)
     virtual void vfunc2() asm("func_801323E0");
     virtual void vfunc3(Vec3f* pos, Vec3f* a, Vec3f* b) asm("func_80132294");

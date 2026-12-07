@@ -210,26 +210,18 @@ void Unk_80134CFC::func_80134C90() {
     func_80134C34();
 }
 
-#ifdef NON_MATCHING
-Unk_80134CFC::~Unk_80134CFC() {  // differs: matches; needs its atlas name (_._12Unk_80134CFC)
+Unk_80134CFC::~Unk_80134CFC() {
     func_80134C90();
 }
-#else
-INCLUDE_ASM("src/seg3/tu_FCA00", func_80134CAC);
-#endif
 
 Unk_80134CFC::Unk_80134CFC() {
     func_80134C34();
 }
 
-#ifdef NON_MATCHING
-Unk_80134D5C::~Unk_80134D5C() {  // differs: matches; needs its atlas name (_._12Unk_80134D5C)
+Unk_80134D5C::~Unk_80134D5C() {
     emitter = NULL;
     flags = 0;
 }
-#else
-INCLUDE_ASM("src/seg3/tu_FCA00", func_80134D30);
-#endif
 
 Unk_80134D5C::Unk_80134D5C() {
     emitter = NULL;

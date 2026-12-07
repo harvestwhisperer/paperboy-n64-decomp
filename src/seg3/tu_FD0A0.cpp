@@ -221,9 +221,8 @@ Unk_80134CFC* Unk_80129ED0::func_801355A4(u32 index) {
     return &emitters[index];
 }
 
-#ifdef NON_MATCHING
 // Frees the descriptions and emitters.
-void Unk_80129ED0::vfunc3() {  // differs: matches; delete[] needs _._12Unk_80135CAC and _._12Unk_80134CFC
+void Unk_80129ED0::vfunc3() {
     if (entries != NULL) {
         GolNameTable::vfunc3();
     }
@@ -238,22 +237,12 @@ void Unk_80129ED0::vfunc3() {  // differs: matches; delete[] needs _._12Unk_8013
     descCount = 0;
     emitterCount = 0;
 }
-#else
-INCLUDE_ASM("src/seg3/tu_FD0A0", func_801355C4);
-#endif
 
-INCLUDE_RODATA("src/seg3/tu_FD0A0", D_80129ED0);
+INCLUDE_RODATA("src/seg3/tu_FD0A0", _vt.12Unk_80129ED0);
 
-// The constructor stores the vtable by its compiler name.
-asm(".set _vt.12Unk_80129ED0, D_80129ED0");
-
-#ifdef NON_MATCHING
-Unk_80129ED0::~Unk_80129ED0() {  // differs: matches; needs its atlas name (_._12Unk_80129ED0)
+Unk_80129ED0::~Unk_80129ED0() {
     Unk_80129ED0::vfunc3();
 }
-#else
-INCLUDE_ASM("src/seg3/tu_FD0A0", func_801356B0);
-#endif
 
 Unk_80129ED0::Unk_80129ED0() {
     emitters = NULL;
@@ -262,7 +251,7 @@ Unk_80129ED0::Unk_80129ED0() {
     emitterCount = 0;
 }
 
-// The compiler's local destructor of the text parser (_._12Unk_80129E20), behind its vtable copy.
+// The compiler's local destructor of the text parser (func_801357B0), behind its vtable copy.
 INCLUDE_ASM("src/seg3/tu_FD0A0", func_801357B0);
 
 s32 Unk_80129ED0::func_801357CC() {

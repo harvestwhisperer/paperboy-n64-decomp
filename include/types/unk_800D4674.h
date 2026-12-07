@@ -26,7 +26,7 @@ class Unk_800D4674 {
     /* 0x30 */ Vec3f unk30;
     /* 0x3C */ s32 unk3C;
 
-    Unk_800D4674() asm("__12Unk_800D4674");
+    Unk_800D4674();
     ~Unk_800D4674();
     void func_800D4090() asm("func_800D4090");
     void func_800D4450(Vec3f* point, Vec3f* out) asm("func_800D4450");

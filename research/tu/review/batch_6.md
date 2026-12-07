@@ -58,7 +58,7 @@ Rejected: all four `open` starts fall inside the `_vt.12Unk_800BD560` span. One 
 ## seg3
 
 ### src/seg3/tu_F5430
-Purpose: the base class of scene elements. Its vtable `D_801296E8` provides the base slots of the
+Purpose: the base class of scene elements. Its vtable `_vt.12Unk_801296E8` provides the base slots of the
 F9800/FA220/FA860/FB4B0/FB9B0/FBD10 vtables. The TU also holds model lookup (": unable to find
 model", ": unable to find bsp model", ": unable to find jointed model"), plus eight small dispatchers
 (8012D630..8012D934). Each dispatcher calls a pointer-to-member on `this->4` and is called only from
@@ -77,25 +77,25 @@ of per-object inline copies (`func_80131400` behind the shared-layout table `D_8
 
 ### src/seg3/tu_F9800
 Purpose: the image scene element (": Unable to find image"), a subclass of F5430's base (vtables
-`D_80129AF0`, `D_80129B60`).
+`_vt.12Unk_80129AF0`, `_vt.12Unk_80129B60`).
 Rejected: `func_80131A40` and `func_80131BC0` (`open+`) split vtables whose slots lie on both sides.
 `func_80131AF0` (`open+`) is called by 80131B84/80131C98/80131E44, and its twin 80131AA4 is called by
 80131B3C. `func_801314D0` is called by `func_80131D48`. One object.
 
 ### src/seg3/tu_FA860
-Purpose: a scene-element subclass with two vtables, `D_80129C10` and `D_80129C98`.
-Rejected: `func_80132660` lies inside the `D_80129C10` span (80132530..80132944). `func_80132960`
+Purpose: a scene-element subclass with two vtables, `_vt.12Unk_80129C10` and `_vt.12Unk_80129C98`.
+Rejected: `func_80132660` lies inside the `_vt.12Unk_80129C10` span (80132530..80132944). `func_80132960`
 (`open+`) calls `func_801326EC`, a static-looking helper that 80132800 (left) also calls. One object.
 
 ### src/seg3/tu_FB9B0
-Purpose: a scene-element subclass (vtable `D_80129D60`) that uses FC500.
-Rejected: `func_80133830`, `func_80133890` and `func_80133980` all fall inside the `D_80129D60`
+Purpose: a scene-element subclass (vtable `_vt.12Unk_80129D60`) that uses FC500.
+Rejected: `func_80133830`, `func_80133890` and `__12Unk_80129D60` all fall inside the `_vt.12Unk_80129D60`
 span (80133854..801339BC). One object.
 
 ### src/seg3/tu_FBD10
-Purpose: a scene-element subclass (vtable `D_80129DA0`).
-Rejected: `func_80133BD0`, `func_80133C20` and `func_80133DC0` all fall inside or end the
-`D_80129DA0` span (80133AF4..80133DC0). One object.
+Purpose: a scene-element subclass (vtable `_vt.12Unk_80129DA0`).
+Rejected: `func_80133BD0`, `func_80133C20` and `_._12Unk_80129DA0` all fall inside or end the
+`_vt.12Unk_80129DA0` span (80133AF4..80133DC0). One object.
 
 ### src/seg3/tu_FC110
 Purpose: helpers called only by FC500 (no vtable, no data).
@@ -111,9 +111,9 @@ clients, and the sections are silent. One object.
 ### src/seg3/tu_FCA00
 Purpose: helpers that operate on instances of the EAD50 element-array module. They are called
 from FD0A0 (".emb") and FA220.
-Rejected: `func_80134910`, `func_80134AD0` and `func_80134D30` (`open`): one subsystem with the same
+Rejected: `func_80134910`, `func_80134AD0` and `_._12Unk_80134D5C` (`open`): one subsystem with the same
 callers and callees, and the sections are silent. `func_80134C90` calls `func_80134C34` (left) and
-is called by `func_80134CAC`. One object.
+is called by `_._12Unk_80134CFC`. One object.
 
 ### src/seg3/tu_FD0A0 — 2 objects
 - **Cut `func_80135800` (proven).** `open+`, `.rodata` ok, `.data` ok. The `.data` piece is the
@@ -123,7 +123,7 @@ is called by `func_80134CAC`. One object.
   per-object inline copies: `func_801357B0` is the copy behind `D_80129E20`, then 801357CC..801357F4
   (f). Left: the ".emb" loader. Right: a class with load 80135800, destructor pair 80135C28/80135C68,
   and 80135B74/80135B90, which FCA00 calls.
-  **Against (b):** the left calls `func_80135800`, `func_80135C68` and `func_80135CAC`, which have no
+  **Against (b):** the left calls `func_80135800`, `_._12Unk_80135CAC` and `__12Unk_80135CAC`, which have no
   other callers. They must be non-static methods of the right-hand class. The `.data` pad outweighs
   this.
 
@@ -249,12 +249,12 @@ src/seg2/tu_EA5D0	root base class of the game-object/UI-screen hierarchy (vtable
 src/seg2/tu_EAD50	class _vt.12Unk_800BD268 | element-array module with heap id D_801295D0 | ".sdb" database class (vtable _vt.12Unk_800BD420)
 src/seg2/tu_ED560	one class derived from the EA5D0 base (vtable _vt.12GolBillboard)
 src/seg2/tu_EDB10	one small class (75-slot vtable _vt.12Unk_800BD560) derived from a main class
-src/seg3/tu_F5430	scene-element base class (vtable D_801296E8), model lookup by name, member-pointer dispatchers used by F5C80
+src/seg3/tu_F5430	scene-element base class (vtable _vt.12Unk_801296E8), model lookup by name, member-pointer dispatchers used by F5C80
 src/seg3/tu_F5C80	scene/effect loader (".ceb", ".srf") creating the F5430-derived elements; heap id D_801481A0
 src/seg3/tu_F9800	image scene element (": Unable to find image"), F5430 subclass
-src/seg3/tu_FA860	scene-element subclass with two vtables (D_80129C10, D_80129C98)
-src/seg3/tu_FB9B0	scene-element subclass (vtable D_80129D60) using FC500
-src/seg3/tu_FBD10	scene-element subclass (vtable D_80129DA0)
+src/seg3/tu_FA860	scene-element subclass with two vtables (_vt.12Unk_80129C10, _vt.12Unk_80129C98)
+src/seg3/tu_FB9B0	scene-element subclass (vtable _vt.12Unk_80129D60) using FC500
+src/seg3/tu_FBD10	scene-element subclass (vtable _vt.12Unk_80129DA0)
 src/seg3/tu_FC110	helper routines used only by FC500
 src/seg3/tu_FC500	module with heap id D_801481C0, created from F5C80, uses FC110
 src/seg3/tu_FCA00	helpers on EAD50 element-array instances, used by FD0A0 and FA220

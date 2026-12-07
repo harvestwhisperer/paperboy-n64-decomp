@@ -76,7 +76,7 @@ struct Unk_80119048 {
     void func_80118E6C() asm("func_80118E6C");
     void func_80118F60() asm("func_80118F60");
     ~Unk_80119048();
-    Unk_80119048() asm("__12Unk_80119048");
+    Unk_80119048();
 };
 SIZE_ASSERT(Unk_80119048, 0x138);
 

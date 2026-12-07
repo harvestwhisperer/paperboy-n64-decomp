@@ -19,7 +19,7 @@ class Unk_800BCE78 : public GolNameTable {
     /* 0x10 */ Unk_800BCE78* next; // in the device's list
     /* 0x14 */ u32 count;
 
-    Unk_800BCE78() asm("__12Unk_800BCE78");
+    Unk_800BCE78();
     ~Unk_800BCE78();
     void vfunc3() asm("func_8012100C");                     // empties the table, leaves the list
     virtual void vfunc4() = 0;                              // allocates `count` images

@@ -213,18 +213,11 @@ void Unk_80129AF0::func_80131AF0() {
     flags = 0;
 }
 
-INCLUDE_RODATA("src/seg3/tu_F9800", D_80129AF0);
+INCLUDE_RODATA("src/seg3/tu_F9800", _vt.12Unk_80129AF0);
 
-// The constructor stores the vtable by its compiler name.
-asm(".set _vt.12Unk_80129AF0, D_80129AF0");
-
-#ifdef NON_MATCHING
-Unk_80129AF0::~Unk_80129AF0() {  // differs: matches; needs its atlas name (_._12Unk_80129AF0)
+Unk_80129AF0::~Unk_80129AF0() {
     func_80131AA4();
 }
-#else
-INCLUDE_ASM("src/seg3/tu_F9800", func_80131B3C);
-#endif
 
 Unk_80129AF0::Unk_80129AF0() {
     func_80131AF0();
@@ -306,18 +299,11 @@ void Unk_80129B60::func_80131E44() {
     func_80131AF0();
 }
 
-INCLUDE_RODATA("src/seg3/tu_F9800", D_80129B60);
+INCLUDE_RODATA("src/seg3/tu_F9800", _vt.12Unk_80129B60);
 
-// The constructor stores the vtable by its compiler name.
-asm(".set _vt.12Unk_80129B60, D_80129B60");
-
-#ifdef NON_MATCHING
-Unk_80129B60::~Unk_80129B60() {  // differs: matches; needs its atlas name (_._12Unk_80129B60)
+Unk_80129B60::~Unk_80129B60() {
     func_80131C98();
 }
-#else
-INCLUDE_ASM("src/seg3/tu_F9800", func_80131E64);
-#endif
 
 Unk_80129B60::Unk_80129B60() {
     func_80131E44();

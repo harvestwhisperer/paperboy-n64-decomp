@@ -7,7 +7,7 @@
 // A world object of one track object (tu_DDCC0), drawn as the track object's unk24 entity (GolRenderDevice::vfunc36).
 class Unk_800BC330 : public Unk_800BC580 {
   public:
-    Unk_800BC330() asm("__12Unk_800BC330");
+    Unk_800BC330();
     s32 vfunc4() asm("func_801158E0");
     s32 vfunc3(s32 steps) asm("func_80115924");
     void vfunc2() asm("func_8011592C");

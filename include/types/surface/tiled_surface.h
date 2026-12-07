@@ -86,7 +86,7 @@ struct Unk_800037A8;
 struct Unk_80002A78 : TiledSurface {
     /* 0x50 */ Unk_800037A8* tiles;
 
-    Unk_80002A78() asm("__12Unk_80002A78");
+    Unk_80002A78();
     ~Unk_80002A78();
     void vfunc1() asm("func_8002DE34");
     void vfunc2() asm("func_8002DDD0");

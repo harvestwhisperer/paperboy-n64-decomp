@@ -44,7 +44,7 @@ class Unk_800EC440 {
     /* 0x54 */ char (*unk54)[8];      // unk50 effect names
     /* 0x58 */ char name[8];
 
-    Unk_800EC440() asm("__12Unk_800EC440");
+    Unk_800EC440();
     ~Unk_800EC440();
 
     void func_800EB860() asm("func_800EB860");
