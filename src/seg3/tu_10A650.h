@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-class Unk_80142D84;
+class Unk_8012CB00;
 
 extern "C" {
 extern s32 D_80148340;  // the heap id the movie sets allocate with

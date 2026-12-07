@@ -171,13 +171,13 @@ Rejected: `func_8013F3C0`, `_._12Unk_8012C538` and `func_8013F460` are slots of 
 
 ### src/seg3/tu_108210
 Purpose: a subclass of the 108960 object base, created by 108960 (": Unable to find named camera";
-vtable `D_8012C898`). Tentatively a named camera.
-Rejected: `func_80140230` is a slot of `D_8012C898`. One object.
+vtable `_vt.12Unk_8012C898`). Tentatively a named camera.
+Rejected: `_._12Unk_8012C898` is a slot of `_vt.12Unk_8012C898`. One object.
 
 ### src/seg3/tu_108580
 Purpose: another subclass of the 108960 base, created by `func_80141C18` (108960); vtable
-`D_8012C920`.
-Rejected: `func_80140500` is a slot of `D_8012C920`. One object.
+`_vt.12Unk_8012C920`.
+Rejected: `func_80140500` is a slot of `_vt.12Unk_8012C920`. One object.
 
 ### src/seg3/tu_108960 — 2 objects
 - **Cut `func_80142320` (likely).** `open+` (`.rodata` ok, `.data` ok). The TU has two module heap
@@ -185,33 +185,33 @@ Rejected: `func_80140500` is a slot of `D_8012C920`. One object.
   (setter `func_801427DC`; users 8014266C, 80142C0C). Both are set separately by the seg3 loader
   `func_800C01F0`, and each sits in its own 0x10 slot (d). By the pattern above, they belong to two
   objects. The cut must fall between `func_801420D4` and `func_8014266C`, and 80142320 is the only
-  legal start there. Right: the ".cdb" loader (e), the class behind `D_8012CB00`, accessors for
+  legal start there. Right: the ".cdb" loader (e), the class behind `_vt.12Unk_8012CB00`, accessors for
   1077B0/108210/F5C80, and the object's tail copies (`func_80142DC0` behind `D_8012CA50`).
   **Against (b):** the right calls four functions that have no other callers: `func_80140BE0` (the
-  left's object-set builder), `func_80141800`, `func_801422B4` and `func_801422F8`. They would have to
+  left's object-set builder), `func_80141800`, `_._12Unk_801422F8` and `__12Unk_801422F8`. They would have to
   be non-static methods. The left, which tentatively manages camera/object sets, creates the 1077B0,
   108210, 108580 and 10B1B0 subclasses. The getter twins 801407F0 ≡ 80142E08 and 80140810 ≡ 80142DF4
   are trivial 3-instruction bodies, too weak to count. This rates `likely` rather than `proven` only
   because of the (b) items.
-- Rejected: `func_80140660`, `func_801406A0` and `func_80140750` (`open`). `func_80140630` and
+- Rejected: `func_80140660`, `func_801406A0` and `_._12Unk_8012C960` (`open`). `func_80140630` and
   `func_80140668` are called only by `func_80140BE0`, and `func_80140734` only by
   80140750/801407A0. `func_80142DC0` and `func_80142E00` are tail inline copies.
 
 ### src/seg3/tu_10B1B0 — 3 objects
 - **Cut `func_801431F0` (proven).** `open+`. Left: a subclass of the 108960 base. Its creator
-  `func_80142E80` is called from 108960 (`func_80141C18`/`func_80141EA0`), its vtable is `D_8012CB30`
+  `func_80142E80` is called from 108960 (`func_80141C18`/`func_80141EA0`), its vtable is `_vt.12Unk_8012CB30`
   (3 slots, all left), and it has helpers 801430B4/801430E4. It has the same shape as 108210 and
   108580, which are separate TUs (c, e). The getters `func_80143198` and `func_801431D0` read fields
   0x20..0x40, which `func_80142E80` writes, so they stay left. Right: the ".wdb" world class (vtable
   `_vt.12Unk_8012CF40`, slots 801431F0..801471F0; `_vt.12Unk_80003AD8` in tu_3C030 derives from it). No calls cross
   the cut (b). Each side's `.rodata` is in order (left 8012CB30..8012CB70, right from `D_8012CB70`).
 - **Cut `func_80147710` (proven).** `open+`. The `.rodata` piece is the decisive evidence.
-  `D_8012D000` is a 4-byte -1.0f used by `func_801476D4`; it is followed by `0, 0, 0x8012249C` (a
+  `D_8012D000` is a 4-byte -1.0f used by `__12Unk_801476D4`; it is followed by `0, 0, 0x8012249C` (a
   stale vtable slot, i.e. pad junk). Only then does `D_8012D010`/".mab" (used by 80147710..) begin. So
   an object ends between them. Further evidence: the two heap ids `D_80148350` (setter 801468DC) and
   `D_80148360` (setter 80147C64) (d), and two copies of the same inline-vtable function,
   `func_80147398` (behind `D_8012CE90`) ≡ `func_80147DC4` (behind `D_8012D020`) (f). Right: the
-  ".mab" loader (vtable `D_8012D0D0`, 80147710/80147CF8/80147D50), creators 80147864/801479E4 that
+  ".mab" loader (vtable `_vt.12Unk_8012D0D0`, 80147710/80147CF8/80147D50), creators 80147864/801479E4 that
   build 110160 keyframe tracks, and `func_80147C70` (update all tracks).
   **Against (b):** `func_80147C70` (right) is called only by `func_80146554` (left, itself
   unreferenced). It operates on the right-hand class's track set, so it must be a non-static method.
@@ -221,9 +221,9 @@ Rejected: `func_80140500` is a slot of `D_8012C920`. One object.
   copies are not always last in an object, so I do not propose it.
 - Rejected: `func_801431D0` (getter of the left class). `func_80146C50`..`_._12Unk_8012CF40` (`open+`)
   are inside the `_vt.12Unk_8012CF40` span and called by `func_801431F0`. `func_801474C0`..`func_80147680`
-  (`open+`) would put `func_801476B0`/`func_801476D4`, which `func_801455C8`/`func_801452C0` call, on
-  the far side of an empty-sectioned boundary. `func_80147C70` and `func_80147D50` split
-  `D_8012D0D0`. `func_80147DE0` and `func_80147E10` are tail inline copies.
+  (`open+`) would put `func_801476B0`/`__12Unk_801476D4`, which `func_801455C8`/`func_801452C0` call, on
+  the far side of an empty-sectioned boundary. `func_80147C70` and `_._12Unk_8012D0D0` split
+  `_vt.12Unk_8012D0D0`. `func_80147DE0` and `func_80147E10` are tail inline copies.
 
 ### src/seg3/tu_110160
 Purpose: evaluation of keyframe-animation tracks. Every function works on one 0x18-byte record (key
@@ -239,7 +239,7 @@ src/seg2/tu_EAD50	func_80124840	proven	open+; .sdb class (vtable _vt.12Unk_800BD
 src/seg3/tu_FD0A0	func_80135800	proven	open+; junk pad in .data after heap id D_801481D0; right has own heap id D_801481E0; left ends with per-object inline copies
 src/seg3/tu_102110	func_8013AE00	proven	open+; two disjoint 76-slot screen vtables _vt.12Unk_8012AF28|_vt.12Unk_8012B5E8; right-only .data; same inline virtual emitted on both sides
 src/seg3/tu_108960	func_80142320	likely	open+; two module heap ids D_80148330|D_80148340 each with own setter called by seg3 loader; .cdb loader; but right calls 4 left-only functions
-src/seg3/tu_10B1B0	func_801431F0	proven	open+; 108960-base subclass (vtable D_8012CB30, like tu_108210/108580) vs .wdb world class (vtable _vt.12Unk_8012CF40); no cross calls
+src/seg3/tu_10B1B0	func_801431F0	proven	open+; 108960-base subclass (vtable _vt.12Unk_8012CB30, like tu_108210/108580) vs .wdb world class (vtable _vt.12Unk_8012CF40); no cross calls
 src/seg3/tu_10B1B0	func_80147710	proven	open+; junk pad in .rodata after D_8012D000 before .mab; separate heap ids D_80148350|D_80148360; duplicate inline-vtable copy 80147398=80147DC4
 ```
 
@@ -269,7 +269,7 @@ src/seg3/tu_107570	UI screen derived from FE010's screen class
 src/seg3/tu_108210	108960-base subclass, tentatively a named camera ("Unable to find named camera")
 src/seg3/tu_108580	108960-base subclass created by 108960
 src/seg3/tu_108960	object-set manager creating 1077B0/108210/108580/10B1B0 subclasses (heap id D_80148330) | ".cdb" loader (heap id D_80148340)
-src/seg3/tu_10B1B0	108960-base subclass (vtable D_8012CB30) | ".wdb" world class | ".mab" loader of keyframe-animated objects
+src/seg3/tu_10B1B0	108960-base subclass (vtable _vt.12Unk_8012CB30) | ".wdb" world class | ".mab" loader of keyframe-animated objects
 src/seg3/tu_110160	keyframe-animation track evaluation (0x18-byte track records)
 ```
 

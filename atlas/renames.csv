@@ -1286,3 +1286,36 @@ date,old,new,reason
 2026-12-06,func_8013EBBC,_._12Unk_8012C2B0,destructor of Unk_8012C2B0
 2026-12-06,func_8013EBE0,__12Unk_8012C2B0,constructor of Unk_8012C2B0 (stores _vt.12Unk_8012C2B0)
 2026-12-06,D_8012C2B0,_vt.12Unk_8012C2B0,vtable of Unk_8012C2B0
+2026-12-06,D_8012C960,_vt.12Unk_8012C960,vtable of Unk_8012C960
+2026-12-06,D_8012C898,_vt.12Unk_8012C898,vtable of Unk_8012C898
+2026-12-06,D_8012C920,_vt.12Unk_8012C920,vtable of Unk_8012C920
+2026-12-06,D_8012C9A8,_vt.12Unk_8012C9A8,vtable of Unk_8012C9A8
+2026-12-06,D_8012CB30,_vt.12Unk_8012CB30,vtable of Unk_8012CB30
+2026-12-06,D_8012C830,_vt.12Unk_8012C830,vtable of Unk_8012C830
+2026-12-06,D_8012D0D0,_vt.12Unk_8012D0D0,vtable of Unk_8012D0D0
+2026-12-06,D_8012CB00,_vt.12Unk_80142D84,vtable of the .cdb movie set (class renamed to Unk_8012CB00 next)
+2026-12-06,func_80140750,_._12Unk_8012C960,destructor of Unk_8012C960
+2026-12-06,func_80140230,_._12Unk_8012C898,destructor of Unk_8012C898
+2026-12-06,func_8014060C,_._12Unk_8012C920,destructor of Unk_8012C920
+2026-12-06,func_80140BC4,_._12Unk_8012C9A8,destructor of Unk_8012C9A8
+2026-12-06,func_80143114,_._12Unk_8012CB30,destructor of Unk_8012CB30
+2026-12-06,func_8013FDE8,_._12Unk_8012C830,destructor of Unk_8012C830
+2026-12-06,func_801422B4,_._18Unk_80142D84_Movie,destructor of Unk_80142D84_Movie
+2026-12-06,func_80142D3C,_._12Unk_80142D84,destructor of Unk_80142D84
+2026-12-06,func_80147D50,_._12Unk_8012D0D0,destructor of Unk_8012D0D0
+2026-12-06,func_801407A0,__12Unk_8012C960,constructor of Unk_8012C960
+2026-12-06,func_801401DC,__12Unk_8012C898,constructor of Unk_8012C898
+2026-12-06,func_8014315C,__12Unk_8012CB30,constructor of Unk_8012CB30
+2026-12-06,func_8013FE30,__12Unk_8012C830,constructor of Unk_8012C830
+2026-12-06,func_801422F8,__18Unk_80142D84_Movie,constructor of Unk_80142D84_Movie
+2026-12-06,func_80142D84,__12Unk_80142D84,constructor of Unk_80142D84
+2026-12-06,func_80147DA0,__12Unk_8012D0D0,constructor of Unk_8012D0D0
+2026-12-06,func_801476D4,__12Unk_801476D4,constructor of Unk_801476D4
+2026-12-06,func_80148174,__12Unk_80148174,constructor of Unk_80148174
+2026-12-06,_._18Unk_80142D84_Movie,_._12Unk_801422F8,"the movie (tu_108B60) has no vtable: named by its constructor, func 0x801422F8"
+2026-12-06,__18Unk_80142D84_Movie,__12Unk_801422F8,"the movie (tu_108B60) has no vtable: named by its constructor, func 0x801422F8"
+2026-12-06,Unk_80142D84_Movie,Unk_801422F8,"the movie (tu_108B60) has no vtable: named by its constructor, func 0x801422F8"
+2026-12-06,_vt.12Unk_80142D84,_vt.12Unk_8012CB00,the .cdb movie set takes its vtable's address (_vt at 0x8012CB00)
+2026-12-06,_._12Unk_80142D84,_._12Unk_8012CB00,the .cdb movie set takes its vtable's address (_vt at 0x8012CB00)
+2026-12-06,__12Unk_80142D84,__12Unk_8012CB00,the .cdb movie set takes its vtable's address (_vt at 0x8012CB00)
+2026-12-06,Unk_80142D84,Unk_8012CB00,the .cdb movie set takes its vtable's address (_vt at 0x8012CB00)

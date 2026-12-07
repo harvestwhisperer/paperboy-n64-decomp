@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-class Unk_80142D84_Movie;
+class Unk_801422F8;
 class Unk_8013F998;
 class GolRenderDevice;
 class Unk_8012C898;
@@ -13,7 +13,7 @@ class Unk_8012C9A8;
 class Unk_8012C920;
 
 // A movie event (tu_108960): a named span of a movie's time line, read from a `.cdb` file and
-// started and stopped by the movie (Unk_80142D84_Movie) as its time passes `start` and `end`.
+// started and stopped by the movie (Unk_801422F8) as its time passes `start` and `end`.
 // While it runs it is on the movie's list of active events (`prev`/`next`). Subclasses:
 // cameras (Unk_8012C898), models (Unk_8012C830), Unk_8012CB30, ambient colours (Unk_8012C9A8)
 // and lights (Unk_8012C920).
@@ -27,13 +27,13 @@ class Unk_8012C960 {
     /* 0x18 */ Unk_8012C960* next;
     /* 0x1C */ // vptr
 
-    Unk_8012C960() asm("func_801407A0");
+    Unk_8012C960();
     virtual ~Unk_8012C960();
     virtual void vfunc2(s32 dt) asm("func_8014072C");                // update
     virtual void vfunc3(GolRenderDevice* dev) asm("func_80140724"); // draw
     virtual void vfunc4(GolRenderDevice* dev) asm("func_8014071C"); // draw (second pass)
-    virtual void vfunc5(Unk_80142D84_Movie* movie, Unk_8013F998* listener) asm("func_801406DC"); // start
-    virtual void vfunc6(Unk_80142D84_Movie* movie, Unk_8013F998* listener) asm("func_801406A0"); // stop
+    virtual void vfunc5(Unk_801422F8* movie, Unk_8013F998* listener) asm("func_801406DC"); // start
+    virtual void vfunc6(Unk_801422F8* movie, Unk_8013F998* listener) asm("func_801406A0"); // stop
 
     void func_80140734() asm("func_80140734");
     s32 func_801407D4() asm("func_801407D4");
@@ -51,18 +51,18 @@ SIZE_ASSERT(Unk_8012C960, 0x20);
 // start/stop pair per event class, each given the event twice (as the base and as itself).
 class Unk_8013F998 {
   public:
-    virtual void vfunc1(Unk_80142D84_Movie* movie, Unk_8012C960* e, Unk_8012C960* self) = 0;
-    virtual void vfunc2(Unk_80142D84_Movie* movie, Unk_8012C960* e, Unk_8012C960* self) = 0;
-    virtual void vfunc3(Unk_80142D84_Movie* movie, Unk_8012C960* e, Unk_8012C898* self) = 0;
-    virtual void vfunc4(Unk_80142D84_Movie* movie, Unk_8012C960* e, Unk_8012C898* self) = 0;
-    virtual void vfunc5(Unk_80142D84_Movie* movie, Unk_8012C960* e, Unk_8012C830* self) = 0;
-    virtual void vfunc6(Unk_80142D84_Movie* movie, Unk_8012C960* e, Unk_8012C830* self) = 0;
-    virtual void vfunc7(Unk_80142D84_Movie* movie, Unk_8012C960* e, Unk_8012CB30* self) = 0;
-    virtual void vfunc8(Unk_80142D84_Movie* movie, Unk_8012C960* e, Unk_8012CB30* self) = 0;
-    virtual void vfunc9(Unk_80142D84_Movie* movie, Unk_8012C960* e, Unk_8012C9A8* self) = 0;
-    virtual void vfunc10(Unk_80142D84_Movie* movie, Unk_8012C960* e, Unk_8012C9A8* self) = 0;
-    virtual void vfunc11(Unk_80142D84_Movie* movie, Unk_8012C960* e, Unk_8012C920* self) = 0;
-    virtual void vfunc12(Unk_80142D84_Movie* movie, Unk_8012C960* e, Unk_8012C920* self) = 0;
+    virtual void vfunc1(Unk_801422F8* movie, Unk_8012C960* e, Unk_8012C960* self) = 0;
+    virtual void vfunc2(Unk_801422F8* movie, Unk_8012C960* e, Unk_8012C960* self) = 0;
+    virtual void vfunc3(Unk_801422F8* movie, Unk_8012C960* e, Unk_8012C898* self) = 0;
+    virtual void vfunc4(Unk_801422F8* movie, Unk_8012C960* e, Unk_8012C898* self) = 0;
+    virtual void vfunc5(Unk_801422F8* movie, Unk_8012C960* e, Unk_8012C830* self) = 0;
+    virtual void vfunc6(Unk_801422F8* movie, Unk_8012C960* e, Unk_8012C830* self) = 0;
+    virtual void vfunc7(Unk_801422F8* movie, Unk_8012C960* e, Unk_8012CB30* self) = 0;
+    virtual void vfunc8(Unk_801422F8* movie, Unk_8012C960* e, Unk_8012CB30* self) = 0;
+    virtual void vfunc9(Unk_801422F8* movie, Unk_8012C960* e, Unk_8012C9A8* self) = 0;
+    virtual void vfunc10(Unk_801422F8* movie, Unk_8012C960* e, Unk_8012C9A8* self) = 0;
+    virtual void vfunc11(Unk_801422F8* movie, Unk_8012C960* e, Unk_8012C920* self) = 0;
+    virtual void vfunc12(Unk_801422F8* movie, Unk_8012C960* e, Unk_8012C920* self) = 0;
 };
 
 #endif

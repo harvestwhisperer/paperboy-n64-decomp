@@ -1,6 +1,6 @@
 #include "common.h"
 #include "types/unk_8012C920.h"
-#include "types/unk_80142D84.h"
+#include "types/unk_8012CB00.h"
 #include "types/gol_file_parser.h"
 #include "types/surface/color.h"
 
@@ -55,8 +55,7 @@ void Unk_8012C920::func_80140250(GolFileParser* p) {
 }
 
 #ifndef NON_MATCHING
-INCLUDE_RODATA("src/seg3/tu_108580", D_8012C920);
-__asm__(".globl _vt.12Unk_8012C920\n.set _vt.12Unk_8012C920, D_8012C920\n");
+INCLUDE_RODATA("src/seg3/tu_108580", _vt.12Unk_8012C920);
 #endif
 
 void Unk_8012C920::vfunc2(s32 dt) {
@@ -78,7 +77,7 @@ void Unk_8012C920::vfunc2(s32 dt) {
     Unk_8012C960::vfunc2(dt);
 }
 
-void Unk_8012C920::vfunc6(Unk_80142D84_Movie* movie, Unk_8013F998* listener) {
+void Unk_8012C920::vfunc6(Unk_801422F8* movie, Unk_8013F998* listener) {
     movie->func_80141860(&light);
     Unk_8012C960::vfunc6(movie, listener);
     if (listener != NULL) {
@@ -87,7 +86,7 @@ void Unk_8012C920::vfunc6(Unk_80142D84_Movie* movie, Unk_8013F998* listener) {
     this->movie = NULL;
 }
 
-void Unk_8012C920::vfunc5(Unk_80142D84_Movie* movie, Unk_8013F998* listener) {
+void Unk_8012C920::vfunc5(Unk_801422F8* movie, Unk_8013F998* listener) {
     countdown = onTime;
     flags |= 2;
     movie->func_801418EC(&light);
@@ -103,5 +102,5 @@ void Unk_8012C920::vfunc5(Unk_80142D84_Movie* movie, Unk_8013F998* listener) {
 Unk_8012C920::~Unk_8012C920() {
 }
 #else
-INCLUDE_ASM("src/seg3/tu_108580", func_8014060C);
+INCLUDE_ASM("src/seg3/tu_108580", _._12Unk_8012C920);
 #endif

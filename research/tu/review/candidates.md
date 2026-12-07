@@ -15,7 +15,7 @@ Tool changes behind these decisions:
   `D_800026E0`, a small-integer table).
 - `tools/tu_owner.py`: a table of function pointers goes with the TU of the functions only it holds
   (a vtable is emitted with its class's methods; a constructor elsewhere only refers to it), and a
-  TU change right after junk is preferred. This moved `D_8012C920` to `tu_108580`, `_vt.12Unk_800B57B8` to
+  TU change right after junk is preferred. This moved `_vt.12Unk_8012C920` to `tu_108580`, `_vt.12Unk_800B57B8` to
   `tu_9E2B0`, and the `.data` tables `D_80127950`…`D_80127974` to `tu_9FDA0`.
 - `tools/tu_scan.py`: a vtable counts as used by the functions only it holds, so a cut through a
   class's vtable is infeasible.
@@ -32,8 +32,8 @@ Tool changes behind these decisions:
 | `tu_B1680` | `func_800E98E0` | junk (a stale vtable slot) after the 76-slot vtable `_vt.12Unk_800B7B50`, then "NULL" and the second 76-slot vtable `_vt.12Unk_800B7DD8`; the only start that fits. |
 | `tu_EDB10` | `func_80125850` | junk after vtable `_vt.12Unk_800BD560`; vtable `_vt.12Unk_800BD7A0` after it holds exactly `func_80125850`…`func_80125870`; the only start that fits. |
 | `tu_B00E0` | `func_800E9000` | junk after "-OFF" (us " Duplicate", pal "-ON", unreferenced); the right `.rodata` starts with "NULL". Left (cheat/data class, vtable `D_801284B0`) ends with uncalled inline copies (`_._12Unk_800E8FE4`, identical in 29 TUs); right: a screen class (vtable `_vt.12Unk_800B78B0`, "Paperboy"/"Papergirl"). |
-| `tu_10B520` | `func_801476B0` | junk on both sides of `D_8012D000` (-1.0f), whose only user is `func_801476D4`, a constructor (base ctor, then fields, -1.0f); `func_801476B0` is the class's other method. The `.wdb` world class before them ends in its run of 0xC inline copies. |
-| `tu_108960` | `func_80140830` | junk after vtable `D_8012C960` (class B, `func_801406A0`…`func_80140750`); the next `.rodata` (0x8012C9A0, a float of `func_80140830`) starts the next object. `func_801407D4`…`func_80140824` are B's inline tail. (The junk after `D_8012C920` ended `tu_108580`'s `.rodata`: that vtable holds `tu_108580`'s methods.) |
+| `tu_10B520` | `func_801476B0` | junk on both sides of `D_8012D000` (-1.0f), whose only user is `__12Unk_801476D4`, a constructor (base ctor, then fields, -1.0f); `func_801476B0` is the class's other method. The `.wdb` world class before them ends in its run of 0xC inline copies. |
+| `tu_108960` | `func_80140830` | junk after vtable `_vt.12Unk_8012C960` (class B, `func_801406A0`…`_._12Unk_8012C960`); the next `.rodata` (0x8012C9A0, a float of `func_80140830`) starts the next object. `func_801407D4`…`func_80140824` are B's inline tail. (The junk after `_vt.12Unk_8012C920` ended `tu_108580`'s `.rodata`: that vtable holds `tu_108580`'s methods.) |
 | `tu_D730` | `func_8000D150` | `open+`: the display class (vtables `_vt.12Unk_80000B78`, `_vt.12Unk_80000BF8`, ending exactly at 0x80000CE0) vs the string/8.3-name utilities ("." and "" at 0x80000CE0, then junk) and the random seed; no calls across; the utilities are called from ~40 TUs. |
 | `tu_8DA0` | `_._12Unk_80000680` | `open+`: "GAMEDATA" of the free function `func_800081A0` vs the vtable `_vt.12Unk_80000680` of a small class (ctor `__12Unk_80000680`, dtor `_._12Unk_80000680`); no calls across, different callers. (The zeros after "GAMEDATA" are vtable alignment: vtables are 8-aligned.) |
 

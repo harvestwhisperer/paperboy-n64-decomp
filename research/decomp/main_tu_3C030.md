@@ -46,6 +46,6 @@
 - Pass 3: seg2 `Unk_800BD150::vfunc8` (`func_80121700`) and `Unk_800BD420::vfunc5`
   (`func_80124840`) are the loaders `(device, name, useBinaryParser)` / `(name, useBinaryParser)`;
   `Unk_800BCC90` (vtable `_vt.12Unk_800BCC90`: dtor `_._12Unk_800BCC90`, load `func_8011D6D0`) and seg3
-  `Unk_8012D0D0` (vtable `D_8012D0D0`: dtor `func_80147D50`, load `func_80147710`) are minimal
+  `Unk_8012D0D0` (vtable `_vt.12Unk_8012D0D0`: dtor `_._12Unk_8012D0D0`, load `func_80147710`) are minimal
   headers for their owners to extend; seg3 `func_80146A10` is `Unk_8012CF40`'s billboard
   setup `(Unk_800031C0*, Unk_8012CF40_Billboard*)`.

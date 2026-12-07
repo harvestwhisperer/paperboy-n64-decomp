@@ -32,7 +32,7 @@ class Unk_80148174 {
     void func_8014805C() asm("func_8014805C");
     void func_80148080(Unk_80148174* src) asm("func_80148080");
     void func_801480EC(s32 first, s32 count, s32 length, s32 fps) asm("func_801480EC");
-    Unk_80148174() asm("func_80148174");
+    Unk_80148174();
 };
 SIZE_ASSERT(Unk_80148174, 0x18);
 

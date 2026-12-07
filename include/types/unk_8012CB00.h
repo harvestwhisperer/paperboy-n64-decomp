@@ -1,5 +1,5 @@
-#ifndef UNK_80142D84_H
-#define UNK_80142D84_H
+#ifndef UNK_8012CB00_H
+#define UNK_8012CB00_H
 
 // The vtable stays asm (D_8012CB00) while the destructor keeps its placeholder.
 #pragma interface
@@ -23,15 +23,15 @@ class Unk_8012C830;
 class Unk_8012CB30;
 class Unk_8012C9A8;
 class Unk_8012C920;
-class Unk_80142D84;
+class Unk_8012CB00;
 
 // A movie of a `.cdb` movie set (tu_108B60): its events by kind, all of them sorted by start and
 // by end time, the running ones, and what they set up for drawing: a stack of cameras, the
 // ambient colour and up to three lights. `time` counts `rate` units per millisecond
 // (`.cdb` default 30, a frame rate), `length` is in the same units.
-class Unk_80142D84_Movie {
+class Unk_801422F8 {
   public:
-    /* 0x00 */ Unk_80142D84* set;
+    /* 0x00 */ Unk_8012CB00* set;
     /* 0x04 */ u32 cameraCount;
     /* 0x08 */ Unk_8012C898* cameras;
     /* 0x0C */ u32 modelCount;
@@ -62,7 +62,7 @@ class Unk_80142D84_Movie {
     /* 0x94 */ f32 frames;              // fraction of a frame not yet given to the events
     /* 0x98 */ Viewport viewport;
 
-    void func_80140BE0(Unk_80142D84* set, GolFileParser* p) asm("func_80140BE0");
+    void func_80140BE0(Unk_8012CB00* set, GolFileParser* p) asm("func_80140BE0");
     void func_80140FF4() asm("func_80140FF4");
     void func_801412B8(s32 dt) asm("func_801412B8");
     void func_80141484(GolRenderDevice* dev, u32 camera) asm("func_80141484");
@@ -88,15 +88,15 @@ class Unk_80142D84_Movie {
     void func_80141FB4(GolFileParser* p) asm("func_80141FB4");
     void func_801420D4(GolFileParser* p) asm("func_801420D4");
     void func_801421F4() asm("func_801421F4");
-    ~Unk_80142D84_Movie();
-    Unk_80142D84_Movie() asm("func_801422F8");
+    ~Unk_801422F8();
+    Unk_801422F8();
 };
-SIZE_ASSERT(Unk_80142D84_Movie, 0xA8);
+SIZE_ASSERT(Unk_801422F8, 0xA8);
 
 // A `.cdb` movie set (tu_10A650; vtable D_8012CB00): the worlds its movies play in (`.wdb`
 // worlds made by the platform) and the movies, by name. The listener hears of every event
 // starting and stopping (the cinema's player, tu_F5C80).
-class Unk_80142D84 : public GolNameTable {
+class Unk_8012CB00 : public GolNameTable {
   public:
     /* 0x0C */ Unk_8013F998* listener;
     /* 0x10 */ Unk_80003278* platform;
@@ -105,10 +105,10 @@ class Unk_80142D84 : public GolNameTable {
     /* 0x1C */ Unk_80003AD8** worlds;
     /* 0x20 */ char (*worldNames)[9];
     /* 0x24 */ u32 movieCount;
-    /* 0x28 */ Unk_80142D84_Movie* movies;
+    /* 0x28 */ Unk_801422F8* movies;
 
-    Unk_80142D84() asm("func_80142D84");
-    virtual ~Unk_80142D84();
+    Unk_8012CB00();
+    virtual ~Unk_8012CB00();
     virtual void vfunc3() asm("func_80142510");  // frees everything
 
     void func_80142320(Unk_80003278* platform, GolRenderDevice* device, const char* path, s32 binary) asm("func_80142320");
@@ -128,11 +128,11 @@ class Unk_80142D84 : public GolNameTable {
     u32 func_80142DF4() asm("func_80142DF4");
     void func_80142E00(Unk_8013F998* l) asm("func_80142E00");
     Unk_8013F998* func_80142E08() asm("func_80142E08");
-    Unk_80142D84_Movie* func_80142E14(const char* name) asm("func_80142E14");
-    Unk_80142D84_Movie* func_80142E3C(u32 i) asm("func_80142E3C");
+    Unk_801422F8* func_80142E14(const char* name) asm("func_80142E14");
+    Unk_801422F8* func_80142E3C(u32 i) asm("func_80142E3C");
     u32 func_80142E5C() asm("func_80142E5C");
     s32 func_80142E68() asm("func_80142E68");
 };
-SIZE_ASSERT(Unk_80142D84, 0x2C);
+SIZE_ASSERT(Unk_8012CB00, 0x2C);
 
 #endif

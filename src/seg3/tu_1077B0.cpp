@@ -1,6 +1,6 @@
 #include "common.h"
 #include "types/unk_8012C830.h"
-#include "types/unk_80142D84.h"
+#include "types/unk_8012CB00.h"
 #include "types/unk_8012D0D0.h"
 #include "types/unk_80148174.h"
 #include "types/gol_file_parser.h"
@@ -14,7 +14,7 @@
 // Reads the event: `0x2E name { 0x2B start 0x2C duration 0x2D animation 0x2F model
 // 0x30 jointed-model 0x31 bsp-model 0x32 world billboard 0x33 x y z 0x34 ax ay az bx by bz
 // 0x36 [world maf track material slot ...] }`.
-void Unk_8012C830::func_8013F480(Unk_80142D84* set, GolFileParser* p) {
+void Unk_8012C830::func_8013F480(Unk_8012CB00* set, GolFileParser* p) {
     u32 duration;
     u32 token;
     u32 i;
@@ -138,7 +138,7 @@ void Unk_8012C830::func_8013F7AC() {
     }
 }
 
-void Unk_8012C830::vfunc5(Unk_80142D84_Movie* movie, Unk_8013F998* listener) {
+void Unk_8012C830::vfunc5(Unk_801422F8* movie, Unk_8013F998* listener) {
     if (model != NULL) {
         translucent = model->vfunc9();
         model->vfunc3(&pos);
@@ -165,7 +165,7 @@ void Unk_8012C830::vfunc5(Unk_80142D84_Movie* movie, Unk_8013F998* listener) {
     }
 }
 
-void Unk_8012C830::vfunc6(Unk_80142D84_Movie* movie, Unk_8013F998* listener) {
+void Unk_8012C830::vfunc6(Unk_801422F8* movie, Unk_8013F998* listener) {
     if (model != NULL) {
         if (kind == 2 && anim >= 0) {
             model->flags &= ~0x10000;
@@ -202,11 +202,8 @@ void Unk_8012C830::vfunc2(s32 dt) {
 
 #ifndef NON_MATCHING
 __asm__(".pushsection .rodata\n    .align 3\n.popsection\n");
-INCLUDE_RODATA("src/seg3/tu_1077B0", D_8012C830);
-__asm__(".globl _vt.12Unk_8012C830\n.set _vt.12Unk_8012C830, D_8012C830\n");
+INCLUDE_RODATA("src/seg3/tu_1077B0", _vt.12Unk_8012C830);
 #endif
-// The base destructor keeps its placeholder name (tu_108960).
-__asm__(".set _._12Unk_8012C960, func_80140750\n");
 
 void Unk_8012C830::func_8013FD00() {
     if (tracks != NULL) {
@@ -255,14 +252,9 @@ void Unk_8012C830::func_8013FD8C() {
     vecB.z = 1.0f;
 }
 
-#ifdef NON_MATCHING
-// differs: matches; needs its atlas name (_._12Unk_8012C830)
 Unk_8012C830::~Unk_8012C830() {
     func_8013FD00();
 }
-#else
-INCLUDE_ASM("src/seg3/tu_1077B0", func_8013FDE8);
-#endif
 
 Unk_8012C830::Unk_8012C830() {
     func_8013FD8C();

@@ -1,5 +1,5 @@
 #include "common.h"
-#include "types/unk_80142D84.h"
+#include "types/unk_8012CB00.h"
 #include "types/unk_80003AD8.h"
 #include "types/unk_8012D0D0.h"
 #include "types/unk_80148174.h"
@@ -10,15 +10,12 @@
 #include "src/main/tu_8260.h"
 #include "src/seg3/tu_10A650.h"
 
-// The movie destructor keeps its placeholder name (tu_108B60).
-__asm__(".set _._18Unk_80142D84_Movie, func_801422B4\n");
-
 // Loads a movie set from `path` (`.cdb`; text when not `binary`): the worlds' names (token
 // 0x28) and the movies (token 0x27); then makes and loads the worlds and finds the movies'
 // models in them.
 #ifdef NON_MATCHING
 // differs: matches; the text parser's local vtable copy and implicit destructor need their atlas names (_vt.12Unk_8012CA50, _._12Unk_8012CA50)
-void Unk_80142D84::func_80142320(Unk_80003278* platform, GolRenderDevice* device, const char* path, s32 binary) {
+void Unk_8012CB00::func_80142320(Unk_80003278* platform, GolRenderDevice* device, const char* path, s32 binary) {
     GolFileParser* p;
     u32 token;
     u32 i;
@@ -65,12 +62,11 @@ void Unk_80142D84::func_80142320(Unk_80003278* platform, GolRenderDevice* device
 INCLUDE_RODATA("src/seg3/tu_10A650", D_8012CA40);
 INCLUDE_ASM("src/seg3/tu_10A650", func_80142320);
 INCLUDE_RODATA("src/seg3/tu_10A650", D_8012CA50);
-INCLUDE_RODATA("src/seg3/tu_10A650", D_8012CB00);
-__asm__(".globl _vt.12Unk_80142D84\n.set _vt.12Unk_80142D84, D_8012CB00\n");
+INCLUDE_RODATA("src/seg3/tu_10A650", _vt.12Unk_8012CB00);
 #endif
 
 // Frees the worlds (through the platform) and the movies.
-void Unk_80142D84::vfunc3() {
+void Unk_8012CB00::vfunc3() {
     u32 i;
 
     if (worlds != NULL) {
@@ -106,14 +102,14 @@ void Unk_80142D84::vfunc3() {
 // Reads the movies: `[ 0x27 name movie ... ]`, each named in the set's name table.
 #ifdef NON_MATCHING
 // differs: the loop is rotated here and its counter is set up earlier; its "" literal is func_80142320's (asm)
-void Unk_80142D84::func_8014266C(GolFileParser* p) {
+void Unk_8012CB00::func_8014266C(GolFileParser* p) {
     char name[8];
     u32 i;
 
     movieCount = p->beginArray();
     GolNameTable::vfunc2(movieCount);
     func_8004B3BC(D_80148340);
-    movies = new Unk_80142D84_Movie[movieCount];
+    movies = new Unk_801422F8[movieCount];
     func_8004B390();
     i = 0;
     if (movies == NULL) {
@@ -136,7 +132,7 @@ void func_801427DC(s32 heap) {
     D_80148340 = heap;
 }
 
-void Unk_80142D84::func_801427E8(f32 x) {
+void Unk_8012CB00::func_801427E8(f32 x) {
     u32 i;
 
     for (i = 0; i < worldCount; i++) {
@@ -145,15 +141,15 @@ void Unk_80142D84::func_801427E8(f32 x) {
 }
 
 // Track `track` of `.maf` resource `maf` of world `world`.
-Unk_80148174* Unk_80142D84::func_80142854(u32 world, u32 maf, u32 track) {
+Unk_80148174* Unk_8012CB00::func_80142854(u32 world, u32 maf, u32 track) {
     return &worlds[world]->vfunc20(maf)->tracks[track];
 }
 
-Unk_8012D0D0* Unk_80142D84::func_801428B0(u32 world, u32 maf) {
+Unk_8012D0D0* Unk_8012CB00::func_801428B0(u32 world, u32 maf) {
     return worlds[world]->vfunc20(maf);
 }
 
-Unk_800031C0* Unk_80142D84::func_801428EC(u32 world, u32 billboard) {
+Unk_800031C0* Unk_8012CB00::func_801428EC(u32 world, u32 billboard) {
     return worlds[world]->vfunc19(billboard);
 }
 
@@ -165,7 +161,7 @@ static inline void* findIn(GolNameTable* t, const char* name) {
 }
 
 // The bsp model named `name` in any world.
-void* Unk_80142D84::func_80142928(const char* name) {
+void* Unk_8012CB00::func_80142928(const char* name) {
     u32 i;
 
     for (i = 0; i < worldCount; i++) {
@@ -178,7 +174,7 @@ void* Unk_80142D84::func_80142928(const char* name) {
 }
 
 // The jointed model named `name` in any world.
-void* Unk_80142D84::func_801429AC(const char* name) {
+void* Unk_8012CB00::func_801429AC(const char* name) {
     u32 i;
 
     for (i = 0; i < worldCount; i++) {
@@ -191,7 +187,7 @@ void* Unk_80142D84::func_801429AC(const char* name) {
 }
 
 // The model named `name` in any world.
-void* Unk_80142D84::func_80142A30(const char* name) {
+void* Unk_8012CB00::func_80142A30(const char* name) {
     u32 i;
 
     for (i = 0; i < worldCount; i++) {
@@ -204,7 +200,7 @@ void* Unk_80142D84::func_80142A30(const char* name) {
 }
 
 // The camera named `name` in any world.
-GolCameraBase* Unk_80142D84::func_80142AB4(const char* name) {
+GolCameraBase* Unk_8012CB00::func_80142AB4(const char* name) {
     u32 i;
 
     for (i = 0; i < worldCount; i++) {
@@ -217,7 +213,7 @@ GolCameraBase* Unk_80142D84::func_80142AB4(const char* name) {
 }
 
 // Makes the worlds (through the platform) and loads them by name.
-void Unk_80142D84::func_80142B38(s32 binary) {
+void Unk_8012CB00::func_80142B38(s32 binary) {
     u32 i;
 
     if (worldNames != NULL) {
@@ -231,7 +227,7 @@ void Unk_80142D84::func_80142B38(s32 binary) {
 // Reads the worlds' names: `[ name ... ]`.
 #ifdef NON_MATCHING
 // differs: matches; its "" literal is func_80142320's (asm)
-void Unk_80142D84::func_80142C0C(GolFileParser* p) {
+void Unk_8012CB00::func_80142C0C(GolFileParser* p) {
     u32 i;
 
     worldCount = p->beginArray();
@@ -255,7 +251,7 @@ void Unk_80142D84::func_80142C0C(GolFileParser* p) {
 INCLUDE_ASM("src/seg3/tu_10A650", func_80142C0C);
 #endif
 
-void Unk_80142D84::func_80142D18() {
+void Unk_8012CB00::func_80142D18() {
     listener = NULL;
     platform = NULL;
     device = NULL;
@@ -266,16 +262,11 @@ void Unk_80142D84::func_80142D18() {
     movies = NULL;
 }
 
-#ifdef NON_MATCHING
-// differs: matches; needs its atlas name (_._12Unk_80142D84)
-Unk_80142D84::~Unk_80142D84() {
+Unk_8012CB00::~Unk_8012CB00() {
     vfunc3();
 }
-#else
-INCLUDE_ASM("src/seg3/tu_10A650", func_80142D3C);
-#endif
 
-Unk_80142D84::Unk_80142D84() {
+Unk_8012CB00::Unk_8012CB00() {
     func_80142D18();
 }
 
@@ -283,38 +274,38 @@ Unk_80142D84::Unk_80142D84() {
 INCLUDE_ASM("src/seg3/tu_10A650", func_80142DC0);
 #endif
 
-Unk_80003AD8* Unk_80142D84::func_80142DDC(u32 i) {
+Unk_80003AD8* Unk_8012CB00::func_80142DDC(u32 i) {
     return worlds[i];
 }
 
-u32 Unk_80142D84::func_80142DF4() {
+u32 Unk_8012CB00::func_80142DF4() {
     return worldCount;
 }
 
-void Unk_80142D84::func_80142E00(Unk_8013F998* l) {
+void Unk_8012CB00::func_80142E00(Unk_8013F998* l) {
     listener = l;
 }
 
-Unk_8013F998* Unk_80142D84::func_80142E08() {
+Unk_8013F998* Unk_8012CB00::func_80142E08() {
     return listener;
 }
 
 // The movie named `name`.
-Unk_80142D84_Movie* Unk_80142D84::func_80142E14(const char* name) {
+Unk_801422F8* Unk_8012CB00::func_80142E14(const char* name) {
     if (entries == NULL) {
         return NULL;
     }
-    return (Unk_80142D84_Movie*)findByName(name);
+    return (Unk_801422F8*)findByName(name);
 }
 
-Unk_80142D84_Movie* Unk_80142D84::func_80142E3C(u32 i) {
+Unk_801422F8* Unk_8012CB00::func_80142E3C(u32 i) {
     return &movies[i];
 }
 
-u32 Unk_80142D84::func_80142E5C() {
+u32 Unk_8012CB00::func_80142E5C() {
     return movieCount;
 }
 
-s32 Unk_80142D84::func_80142E68() {
+s32 Unk_8012CB00::func_80142E68() {
     return platform != NULL;
 }

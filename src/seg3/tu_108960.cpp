@@ -2,7 +2,10 @@
 #include "types/unk_8012C960.h"
 #include "src/seg3/tu_108960.h"
 
-INCLUDE_RODATA("src/seg3/tu_108960", D_8012C960);
+// The drafts' destructor is the key function and emits the vtable itself.
+#ifndef NON_MATCHING
+INCLUDE_RODATA("src/seg3/tu_108960", _vt.12Unk_8012C960);
+#endif
 
 // qsort order of event pointers by end time.
 int func_80140630(const void* a, const void* b) {
@@ -30,14 +33,14 @@ int func_80140668(const void* a, const void* b) {
     return 0;
 }
 
-void Unk_8012C960::vfunc6(Unk_80142D84_Movie* movie, Unk_8013F998* listener) {
+void Unk_8012C960::vfunc6(Unk_801422F8* movie, Unk_8013F998* listener) {
     active = FALSE;
     if (listener != NULL) {
         listener->vfunc2(movie, this, this);
     }
 }
 
-void Unk_8012C960::vfunc5(Unk_80142D84_Movie* movie, Unk_8013F998* listener) {
+void Unk_8012C960::vfunc5(Unk_801422F8* movie, Unk_8013F998* listener) {
     active = TRUE;
     if (listener != NULL) {
         listener->vfunc1(movie, this, this);
@@ -68,7 +71,7 @@ Unk_8012C960::~Unk_8012C960() {
     func_80140734();
 }
 #else
-INCLUDE_ASM("src/seg3/tu_108960", func_80140750);
+INCLUDE_ASM("src/seg3/tu_108960", _._12Unk_8012C960);
 #endif
 
 #ifdef NON_MATCHING
@@ -77,7 +80,7 @@ Unk_8012C960::Unk_8012C960() {
     func_80140734();
 }
 #else
-INCLUDE_ASM("src/seg3/tu_108960", func_801407A0);
+INCLUDE_ASM("src/seg3/tu_108960", __12Unk_8012C960);
 #endif
 
 s32 Unk_8012C960::func_801407D4() {

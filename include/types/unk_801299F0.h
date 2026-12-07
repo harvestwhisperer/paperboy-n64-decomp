@@ -25,7 +25,7 @@ class Unk_80129ED0;
 class Unk_8012C960;
 class Unk_8012D0D0;
 class Unk_8012D934;
-class Unk_80142D84;
+class Unk_8012CB00;
 class Unk_801346BC;
 
 // A scene (tu_F5C80): the elements of a ".ceb" file (binary; else a text file): `.emb` sets
@@ -39,7 +39,7 @@ class Unk_801299F0 : public Unk_8013F998 {
     /* 0x004 */ Unk_80003278* platform;    // non-NULL once loaded
     /* 0x008 */ GolRenderDevice* device;
     /* 0x00C */ Unk_80003BF8* sound;
-    /* 0x010 */ Unk_80142D84* movies;
+    /* 0x010 */ Unk_8012CB00* movies;
     /* 0x014 */ Unk_8003C700 listener;
     /* 0x064 */ Unk_801346BC* unk64;       // made for the token-0x60 elements
     /* 0x068 */ u32 embCount;              // token 0x27
@@ -123,7 +123,7 @@ class Unk_801299F0 : public Unk_8013F998 {
     virtual ~Unk_801299F0();
     void func_8012DB5C() asm("func_8012DB5C");                    // clears the pointers and counts
     void func_8012DC50(Unk_80003278* platform, GolRenderDevice* device, Unk_80003BF8* sound,
-                       Unk_80142D84* movies, const char* name, s32 binary) asm("func_8012DC50");
+                       Unk_8012CB00* movies, const char* name, s32 binary) asm("func_8012DC50");
     void func_8012E22C() asm("func_8012E22C");                    // frees everything
     void func_8012E984(GolFileParser* parser) asm("func_8012E984");
     void func_8012EBA4(GolFileParser* parser) asm("func_8012EBA4");
@@ -150,18 +150,18 @@ class Unk_801299F0 : public Unk_8013F998 {
     void func_801308E8(GolRenderDevice* device) asm("func_801308E8");
     void func_801309D4(GolRenderDevice* device) asm("func_801309D4");
     void func_80130A4C(GolRenderDevice* device) asm("func_80130A4C");
-    virtual void vfunc12(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012C920* self) asm("func_80130ACC");
-    virtual void vfunc11(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012C920* self) asm("func_80130B2C");
-    virtual void vfunc10(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012C9A8* self) asm("func_80130B8C");
-    virtual void vfunc9(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012C9A8* self) asm("func_80130BEC");
-    virtual void vfunc8(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012CB30* self) asm("func_80130C4C");
-    virtual void vfunc7(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012CB30* self) asm("func_80130CAC");
-    virtual void vfunc6(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012C830* self) asm("func_80130D0C");
-    virtual void vfunc5(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012C830* self) asm("func_80130D6C");
-    virtual void vfunc4(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012C898* self) asm("func_80130DCC");
-    virtual void vfunc3(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012C898* self) asm("func_80130E2C");
-    virtual void vfunc2(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012C960* self) asm("func_80130E8C");
-    virtual void vfunc1(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012C960* self) asm("func_80130EE0");
+    virtual void vfunc12(Unk_801422F8* movie, Unk_8012C960* ev, Unk_8012C920* self) asm("func_80130ACC");
+    virtual void vfunc11(Unk_801422F8* movie, Unk_8012C960* ev, Unk_8012C920* self) asm("func_80130B2C");
+    virtual void vfunc10(Unk_801422F8* movie, Unk_8012C960* ev, Unk_8012C9A8* self) asm("func_80130B8C");
+    virtual void vfunc9(Unk_801422F8* movie, Unk_8012C960* ev, Unk_8012C9A8* self) asm("func_80130BEC");
+    virtual void vfunc8(Unk_801422F8* movie, Unk_8012C960* ev, Unk_8012CB30* self) asm("func_80130C4C");
+    virtual void vfunc7(Unk_801422F8* movie, Unk_8012C960* ev, Unk_8012CB30* self) asm("func_80130CAC");
+    virtual void vfunc6(Unk_801422F8* movie, Unk_8012C960* ev, Unk_8012C830* self) asm("func_80130D0C");
+    virtual void vfunc5(Unk_801422F8* movie, Unk_8012C960* ev, Unk_8012C830* self) asm("func_80130D6C");
+    virtual void vfunc4(Unk_801422F8* movie, Unk_8012C960* ev, Unk_8012C898* self) asm("func_80130DCC");
+    virtual void vfunc3(Unk_801422F8* movie, Unk_8012C960* ev, Unk_8012C898* self) asm("func_80130E2C");
+    virtual void vfunc2(Unk_801422F8* movie, Unk_8012C960* ev, Unk_8012C960* self) asm("func_80130E8C");
+    virtual void vfunc1(Unk_801422F8* movie, Unk_8012C960* ev, Unk_8012C960* self) asm("func_80130EE0");
     void func_80130F34() asm("func_80130F34");
     void func_80130F98() asm("func_80130F98");
     void func_80131000(s32 binary) asm("func_80131000");

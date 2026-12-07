@@ -19,10 +19,10 @@ class Unk_8012CB30 : public Unk_8012C960 {
     /* 0x2C */ Vec3f vecA;
     /* 0x38 */ Vec3f vecB;
 
-    Unk_8012CB30() asm("func_8014315C");
+    Unk_8012CB30();
     virtual ~Unk_8012CB30();
-    void vfunc5(Unk_80142D84_Movie* movie, Unk_8013F998* listener) asm("func_80143054");
-    void vfunc6(Unk_80142D84_Movie* movie, Unk_8013F998* listener) asm("func_80142FF4");
+    void vfunc5(Unk_801422F8* movie, Unk_8013F998* listener) asm("func_80143054");
+    void vfunc6(Unk_801422F8* movie, Unk_8013F998* listener) asm("func_80142FF4");
 
     void func_80142E80(GolFileParser* p) asm("func_80142E80");
     void func_801430B4() asm("func_801430B4");

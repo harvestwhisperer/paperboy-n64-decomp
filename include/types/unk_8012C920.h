@@ -19,13 +19,13 @@ class Unk_8012C920 : public Unk_8012C960 {
     /* 0x34 */ u32 offTime;
     /* 0x38 */ u32 countdown;
     /* 0x3C */ u8 flags;                // 1 flickers, 2 on
-    /* 0x40 */ Unk_80142D84_Movie* movie;
+    /* 0x40 */ Unk_801422F8* movie;
 
     // The ROM's destructor is the implicit one; declared while its row keeps its placeholder.
     virtual ~Unk_8012C920();
     void vfunc2(s32 dt) asm("func_8014045C");
-    void vfunc5(Unk_80142D84_Movie* movie, Unk_8013F998* listener) asm("func_8014057C");
-    void vfunc6(Unk_80142D84_Movie* movie, Unk_8013F998* listener) asm("func_80140500");
+    void vfunc5(Unk_801422F8* movie, Unk_8013F998* listener) asm("func_8014057C");
+    void vfunc6(Unk_801422F8* movie, Unk_8013F998* listener) asm("func_80140500");
 
     void func_80140250(GolFileParser* p) asm("func_80140250");
 };

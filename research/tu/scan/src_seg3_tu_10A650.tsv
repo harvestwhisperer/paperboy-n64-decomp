@@ -14,8 +14,8 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80142B38	func_80142B38	212	0	0	shared D_8012CA40	shared D_80148340	1	0		no
 80142C0C	func_80142C0C	268	0	0	shared D_8012CA40	shared D_80148340	1	1		no
 80142D18	func_80142D18	36	0	0	shared D_8012CA50	-	0	0		no
-80142D3C	func_80142D3C	72	0	0	shared D_8012CA50	-	1	0		no
-80142D84	func_80142D84	60	0	0	shared D_8012CA50	-	1	0		no
+80142D3C	_._12Unk_8012CB00	72	0	0	shared D_8012CA50	-	1	0		no
+80142D84	__12Unk_8012CB00	60	0	0	shared D_8012CA50	-	1	0		no
 80142DC0	func_80142DC0	28	1	1	shared D_8012CA50	-	1	0		ro-no
 80142DDC	func_80142DDC	24	0	0	-	-	0	0		no
 80142DF4	func_80142DF4	12	0	0	-	-	0	0		no

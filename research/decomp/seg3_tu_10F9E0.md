@@ -14,10 +14,10 @@
 | Function | What | Callers | Status |
 |---|---|---|---|
 | `func_801476B0` | sets the direction | tu_108580, tu_10B520 | matching |
-| `func_801476D4` | constructor | tu_108B60, tu_10B520 | matching (`asm` label) |
+| `__12Unk_801476D4` | constructor | tu_108B60, tu_10B520 | matching (`asm` label) |
 
 ## Reported to the coordinator
 - `Unk_800263C0` (render device light: `ColorRGBA color; Vec3f dir`) is this class: its
-  constructor is `func_801476D4` (`__12Unk_801476D4`), its colour an `Unk_801215CC`. Merge
+  constructor is `__12Unk_801476D4` (`__12Unk_801476D4`), its colour an `Unk_801215CC`. Merge
   (rename `Unk_800263C0 -> Unk_801476D4`), then the casts in tu_108B60 go.
-- Renames: `func_801476D4 -> __12Unk_801476D4` (auto).
+- Renames: `__12Unk_801476D4 -> __12Unk_801476D4` (auto).

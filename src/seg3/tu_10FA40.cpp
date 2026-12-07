@@ -159,9 +159,8 @@ Unk_8012D0D0::~Unk_8012D0D0() {
     vfunc3();
 }
 #else
-INCLUDE_RODATA("src/seg3/tu_10FA40", D_8012D0D0);
-__asm__(".globl _vt.12Unk_8012D0D0\n.set _vt.12Unk_8012D0D0, D_8012D0D0\n");
-INCLUDE_ASM("src/seg3/tu_10FA40", func_80147D50);
+INCLUDE_RODATA("src/seg3/tu_10FA40", _vt.12Unk_8012D0D0);
+INCLUDE_ASM("src/seg3/tu_10FA40", _._12Unk_8012D0D0);
 #endif
 
 Unk_8012D0D0::Unk_8012D0D0() {

@@ -10,7 +10,7 @@
 
 class GolFileParser;
 struct GolModelEntity;
-class Unk_80142D84;
+class Unk_8012CB00;
 class Unk_8012D0D0;
 class Unk_80148174;
 
@@ -34,7 +34,7 @@ class Unk_8012C830 : public Unk_8012C960 {
   public:
     /* 0x20 */ s32 kind;                // 1 model, 2 jointed model, 3 bsp model, 4 billboard
     /* 0x24 */ GolModelEntity* model;
-    /* 0x28 */ Unk_80142D84* set;
+    /* 0x28 */ Unk_8012CB00* set;
     union {
         /* 0x2C */ char modelName[8];
         /* 0x2C */ u32 billboard[2];    // kind 4: world, billboard
@@ -47,15 +47,15 @@ class Unk_8012C830 : public Unk_8012C960 {
     /* 0x60 */ Unk_8012C830_Track* tracks;
     /* 0x64 */ s32 translucent;         // drawn in the second pass
 
-    Unk_8012C830() asm("func_8013FE30");
+    Unk_8012C830();
     virtual ~Unk_8012C830();
     void vfunc2(s32 dt) asm("func_8013FC60");
     void vfunc3(GolRenderDevice* dev) asm("func_8013FC18");
     void vfunc4(GolRenderDevice* dev) asm("func_8013FBD0");
-    void vfunc5(Unk_80142D84_Movie* movie, Unk_8013F998* listener) asm("func_8013F998");
-    void vfunc6(Unk_80142D84_Movie* movie, Unk_8013F998* listener) asm("func_8013FB30");
+    void vfunc5(Unk_801422F8* movie, Unk_8013F998* listener) asm("func_8013F998");
+    void vfunc6(Unk_801422F8* movie, Unk_8013F998* listener) asm("func_8013FB30");
 
-    void func_8013F480(Unk_80142D84* set, GolFileParser* p) asm("func_8013F480");
+    void func_8013F480(Unk_8012CB00* set, GolFileParser* p) asm("func_8013F480");
     void func_8013F7AC() asm("func_8013F7AC");
     void func_8013FD00() asm("func_8013FD00");
     void func_8013FD8C() asm("func_8013FD8C");

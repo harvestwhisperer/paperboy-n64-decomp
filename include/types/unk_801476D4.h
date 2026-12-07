@@ -13,7 +13,7 @@ class Unk_801476D4 {
     /* 0x4 */ Vec3f dir;
 
     void func_801476B0(Vec3f* v) asm("func_801476B0");
-    Unk_801476D4() asm("func_801476D4");
+    Unk_801476D4();
 };
 SIZE_ASSERT(Unk_801476D4, 0x10);
 

@@ -26,7 +26,7 @@
   `_._12Unk_800B1C40 -> _._12Unk_800B1C40`.
 
 ## Pass 6 (W1)
-- The movie set is `Unk_80142D84` (tu_10A650), the movie `Unk_80142D84_Movie` (tu_108B60):
+- The movie set is `Unk_8012CB00` (tu_10A650), the movie `Unk_801422F8` (tu_108B60):
   `vfunc5` calls `movie->func_80141484` now. `func_800C06A0` sets `movies->listener` to the
   player: the player class derives from `Unk_8013F998` (its vtable's first 12 slots).
 - Still asm: `func_800C06A0`, `func_800C0AAC`, the constructor and the destructor (all use the

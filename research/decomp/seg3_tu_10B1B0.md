@@ -6,7 +6,7 @@
   listener (slots 7/8); the getters `func_80143198`/`func_801431D0` are for the listener
   (tu_F5C80's player). Same shape as the model event's placement (Unk_8012C830 `pos`, `vecA`,
   `vecB`): possibly a sound or effect placement.
-- Data owned: `.rodata` `D_8012CB30` (the vtable), then two 1.0f literals.
+- Data owned: `.rodata` `_vt.12Unk_8012CB30` (the vtable), then two 1.0f literals.
 - Types: `Unk_8012CB30` (`include/types/unk_8012CB30.h`).
 - Versions: identical.
 
@@ -17,12 +17,12 @@
 | `func_80142FF4` | `vfunc6`: stop | vtable | matching | |
 | `func_80143054` | `vfunc5`: start | vtable | matching | |
 | `func_801430B4`, `func_801430E4` | reset the vectors (two copies) | dtor, ctor | matching | |
-| `func_80143114` | destructor | vtable | NON_MATCHING tier 1: matches, needs its name | `_._12Unk_8012CB30` |
-| `func_8014315C` | constructor | `func_80141EA0` | matching | `__12Unk_8012CB30` |
+| `_._12Unk_8012CB30` | destructor | vtable | NON_MATCHING tier 1: matches, needs its name | `_._12Unk_8012CB30` |
+| `__12Unk_8012CB30` | constructor | `func_80141EA0` | matching | `__12Unk_8012CB30` |
 | `func_80143198`, `func_801431D0` | the vectors, the position | — | matching | |
 
 ## Reported to the coordinator
-- Renames: `D_8012CB30 -> _vt.12Unk_8012CB30`, `func_80143114 -> _._12Unk_8012CB30`,
-  `func_8014315C -> __12Unk_8012CB30`.
+- Renames: `_vt.12Unk_8012CB30 -> _vt.12Unk_8012CB30`, `_._12Unk_8012CB30 -> _._12Unk_8012CB30`,
+  `__12Unk_8012CB30 -> __12Unk_8012CB30`.
 - TU boundary: the vtable at the head of the `.rodata` piece and the literals after it are
   the class's (ordinary bodies after a stub vtable reproduce the order).

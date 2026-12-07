@@ -5,8 +5,8 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80147C64	func_80147C64	12	0	0	shared D_8012D020	shared D_80148360	0	1		no
 80147C70	func_80147C70	136	1	1	shared D_8012D020	-	0	0		ro-no
 80147CF8	func_80147CF8	88	0	0	shared D_8012D020	-	1	0		no
-80147D50	func_80147D50	80	1	1	shared D_8012D020	-	1	0		ro-no
-80147DA0	func_80147DA0	36	1	1	shared D_8012D020	-	1	0		ro-no
+80147D50	_._12Unk_8012D0D0	80	1	1	shared D_8012D020	-	1	0		ro-no
+80147DA0	__12Unk_8012D0D0	36	1	1	shared D_8012D020	-	1	0		ro-no
 80147DC4	func_80147DC4	28	0	0	shared D_8012D020	-	1	0		no
 80147DE0	func_80147DE0	12	1	1	-	-	0	0		open
 80147DEC	func_80147DEC	12	0	0	-	-	0	0		no

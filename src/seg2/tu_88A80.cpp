@@ -18,7 +18,7 @@
 #include "src/seg2/tu_A2C70.h"
 #include "src/seg2/tu_DBE20.h"
 #include "src/seg3/tu_108B60.h"
-#include "types/unk_80142D84.h"
+#include "types/unk_8012CB00.h"
 #include "src/seg3/tu_F5C80.h"
 
 INCLUDE_ASM("src/seg2/tu_88A80", func_800C06A0);

@@ -23,7 +23,7 @@
 #include "src/main/tu_4BF90.h"
 #include "src/main/tu_8260.h"
 #include "src/main/tu_E2C0.h"
-#include "types/unk_80142D84.h"
+#include "types/unk_8012CB00.h"
 #include "types/unk_8012C830.h"
 #include "types/unk_8012C898.h"
 #include "types/unk_8012C920.h"
@@ -167,7 +167,7 @@ static inline s32 fileExists(const char* name, const char* ext) {
 // Loads the scene `name` (".ceb" when binary): frees the one loaded, reads the elements, then
 // loads their files.
 void Unk_801299F0::func_8012DC50(Unk_80003278* platform, GolRenderDevice* device,
-                                 Unk_80003BF8* sound, Unk_80142D84* movies, const char* name,
+                                 Unk_80003BF8* sound, Unk_8012CB00* movies, const char* name,
                                  s32 binary) {
     GolFileParser* parser;
     s32 token;
@@ -1038,7 +1038,7 @@ void Unk_801299F0::func_80130A4C(GolRenderDevice* device) {
 }
 
 // The effect slots: run every effect of `name` of one kind.
-void Unk_801299F0::vfunc12(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012C920* self) {
+void Unk_801299F0::vfunc12(Unk_801422F8* movie, Unk_8012C960* ev, Unk_8012C920* self) {
     GolNameTable* names = &effectNames5B;
 
     if (names->entries != NULL) {
@@ -1054,7 +1054,7 @@ void Unk_801299F0::vfunc12(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012
     }
 }
 
-void Unk_801299F0::vfunc11(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012C920* self) {
+void Unk_801299F0::vfunc11(Unk_801422F8* movie, Unk_8012C960* ev, Unk_8012C920* self) {
     GolNameTable* names = &effectNames5A;
 
     if (names->entries != NULL) {
@@ -1070,7 +1070,7 @@ void Unk_801299F0::vfunc11(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012
     }
 }
 
-void Unk_801299F0::vfunc10(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012C9A8* self) {
+void Unk_801299F0::vfunc10(Unk_801422F8* movie, Unk_8012C960* ev, Unk_8012C9A8* self) {
     GolNameTable* names = &effectNames59;
 
     if (names->entries != NULL) {
@@ -1086,7 +1086,7 @@ void Unk_801299F0::vfunc10(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012
     }
 }
 
-void Unk_801299F0::vfunc9(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012C9A8* self) {
+void Unk_801299F0::vfunc9(Unk_801422F8* movie, Unk_8012C960* ev, Unk_8012C9A8* self) {
     GolNameTable* names = &effectNames58;
 
     if (names->entries != NULL) {
@@ -1102,7 +1102,7 @@ void Unk_801299F0::vfunc9(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012C
     }
 }
 
-void Unk_801299F0::vfunc8(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012CB30* self) {
+void Unk_801299F0::vfunc8(Unk_801422F8* movie, Unk_8012C960* ev, Unk_8012CB30* self) {
     GolNameTable* names = &effectNames57;
 
     if (names->entries != NULL) {
@@ -1118,7 +1118,7 @@ void Unk_801299F0::vfunc8(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012C
     }
 }
 
-void Unk_801299F0::vfunc7(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012CB30* self) {
+void Unk_801299F0::vfunc7(Unk_801422F8* movie, Unk_8012C960* ev, Unk_8012CB30* self) {
     GolNameTable* names = &effectNames56;
 
     if (names->entries != NULL) {
@@ -1134,7 +1134,7 @@ void Unk_801299F0::vfunc7(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012C
     }
 }
 
-void Unk_801299F0::vfunc6(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012C830* self) {
+void Unk_801299F0::vfunc6(Unk_801422F8* movie, Unk_8012C960* ev, Unk_8012C830* self) {
     GolNameTable* names = &effectNames55;
 
     if (names->entries != NULL) {
@@ -1150,7 +1150,7 @@ void Unk_801299F0::vfunc6(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012C
     }
 }
 
-void Unk_801299F0::vfunc5(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012C830* self) {
+void Unk_801299F0::vfunc5(Unk_801422F8* movie, Unk_8012C960* ev, Unk_8012C830* self) {
     GolNameTable* names = &effectNames54;
 
     if (names->entries != NULL) {
@@ -1166,7 +1166,7 @@ void Unk_801299F0::vfunc5(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012C
     }
 }
 
-void Unk_801299F0::vfunc4(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012C898* self) {
+void Unk_801299F0::vfunc4(Unk_801422F8* movie, Unk_8012C960* ev, Unk_8012C898* self) {
     GolNameTable* names = &effectNames53;
 
     if (names->entries != NULL) {
@@ -1182,7 +1182,7 @@ void Unk_801299F0::vfunc4(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012C
     }
 }
 
-void Unk_801299F0::vfunc3(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012C898* self) {
+void Unk_801299F0::vfunc3(Unk_801422F8* movie, Unk_8012C960* ev, Unk_8012C898* self) {
     GolNameTable* names = &effectNames52;
 
     if (names->entries != NULL) {
@@ -1198,7 +1198,7 @@ void Unk_801299F0::vfunc3(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012C
     }
 }
 
-void Unk_801299F0::vfunc2(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012C960* self) {
+void Unk_801299F0::vfunc2(Unk_801422F8* movie, Unk_8012C960* ev, Unk_8012C960* self) {
     GolNameTable* names = &effectNames51;
 
     if (names->entries != NULL) {
@@ -1214,7 +1214,7 @@ void Unk_801299F0::vfunc2(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012C
     }
 }
 
-void Unk_801299F0::vfunc1(Unk_80142D84_Movie* movie, Unk_8012C960* ev, Unk_8012C960* self) {
+void Unk_801299F0::vfunc1(Unk_801422F8* movie, Unk_8012C960* ev, Unk_8012C960* self) {
     GolNameTable* names = &effectNames50;
 
     if (names->entries != NULL) {

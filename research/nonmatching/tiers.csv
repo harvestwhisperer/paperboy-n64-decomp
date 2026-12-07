@@ -380,21 +380,17 @@ func_8013E5B0,src/seg3/tu_1049B0,1,a0/a1/v1 permuted in the inlined hit count
 func_8013E958,src/seg3/tu_1049B0,2,the globals are loaded in another order
 func_8013EA88,src/seg3/tu_1049B0,2,registers and the D_80127958 test laid out differently
 func_8013ED44,src/seg3/tu_1049B0,1,a0/a1/v1 permuted in the hit count
-func_80140750,src/seg3/tu_108960,1,matches; needs its atlas name (_._12Unk_8012C960)
-func_801407A0,src/seg3/tu_108960,1,matches; needs its atlas name (__12Unk_8012C960) and its vtable's (_vt.12Unk_8012C960)
-func_80140230,src/seg3/tu_108210,2,the ROM's is the implicit destructor (no vptr store); needs its atlas name (_._12Unk_8012C898)
-func_8014060C,src/seg3/tu_108580,2,the ROM's is the implicit destructor (no vptr store); needs its atlas name (_._12Unk_8012C920)
-func_80143114,src/seg3/tu_10B1B0,1,matches; needs its atlas name (_._12Unk_8012CB30)
-func_8013FDE8,src/seg3/tu_1077B0,1,matches; needs its atlas name (_._12Unk_8012C830)
-func_80140BC4,src/seg3/tu_108B60,2,the ROM's is the implicit destructor (no vptr store); needs its atlas name (_._12Unk_8012C9A8)
+_._12Unk_8012C898,src/seg3/tu_108210,2,the ROM's is the implicit destructor (no vptr store); needs its atlas name (_._12Unk_8012C898)
+_._12Unk_8012C920,src/seg3/tu_108580,2,the ROM's is the implicit destructor (no vptr store); needs its atlas name (_._12Unk_8012C920)
+_._12Unk_8012C9A8,src/seg3/tu_108B60,2,the ROM's is the implicit destructor (no vptr store); needs its atlas name (_._12Unk_8012C9A8)
 func_80140830,src/seg3/tu_108B60,1,the duration and the 33.33 literal are set up one call later (scheduling)
 func_80141484,src/seg3/tu_108B60,2,the ROM tests the ambient colour with bnez and copies the light loop's guard into both paths
-func_801422B4,src/seg3/tu_108B60,1,matches; needs its atlas name (_._18Unk_80142D84_Movie)
 func_80142320,src/seg3/tu_10A650,1,matches; the text parser's local vtable copy and implicit destructor need their atlas names (_vt.12Unk_8012CA50 for D_8012CA50, _._12Unk_8012CA50 for func_80142DC0)
 func_8014266C,src/seg3/tu_10A650,2,"the loop is rotated here and its counter is set up earlier; its """" literal is func_80142320's (asm)"
 func_80142C0C,src/seg3/tu_10A650,1,"matches; its """" literal is func_80142320's (asm)"
-func_80142D3C,src/seg3/tu_10A650,1,matches; needs its atlas name (_._12Unk_80142D84)
 func_80147710,src/seg3/tu_10FA40,1,matches; the text parser's local vtable copy and implicit destructor need their atlas names (_vt.12Unk_8012D020 for D_8012D020, _._12Unk_8012D020 for func_80147DC4)
 func_80147864,src/seg3/tu_10FA40,2,"s4/s5 swapped, the assert's zero arguments; its """" literal is func_80147710's (asm)"
 func_801479E4,src/seg3/tu_10FA40,3,"draft: the token checks and the loop are laid out differently; its """" literal is func_80147710's (asm)"
-func_80147D50,src/seg3/tu_10FA40,1,matches; needs its atlas name (_._12Unk_8012D0D0)
+_._12Unk_8012D0D0,src/seg3/tu_10FA40,1,matches; compiled it is the key function and emits _vt.12Unk_8012D0D0 (stub in the same #else)
+_._12Unk_8012C960,src/seg3/tu_108960,1,matches; compiled it is the key function and emits _vt.12Unk_8012C960 out of the ROM's .rodata order
+__12Unk_8012C960,src/seg3/tu_108960,1,matches; parked with the destructor (the vtable stub stays until the vtable is placed)

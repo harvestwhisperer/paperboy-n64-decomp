@@ -9,7 +9,7 @@
   movie set (tu_10A650).
 - Strings: `""`, ".mab".
 - Data owned: `.rodata` `""`, ".mab", `D_8012D020` (local vtable copy of `Unk_8012D020`),
-  `D_8012D0D0` (the vtable); `.data` `D_80148360` (heap id, setter `func_80147C64`).
+  `_vt.12Unk_8012D0D0` (the vtable); `.data` `D_80148360` (heap id, setter `func_80147C64`).
 - Types: `Unk_8012D0D0` (`include/types/unk_8012D0D0.h`, extended), `Unk_8012D020`
   (`include/types/unk_800400C0.h`).
 - Versions: identical.
@@ -23,14 +23,14 @@
 | `func_80147C64` | heap id setter | matching | |
 | `func_80147C70` | advance the playing tracks | matching | |
 | `func_80147CF8` | `vfunc3`: free | matching | |
-| `func_80147D50` | destructor | NON_MATCHING tier 1: matches, needs its name | `_._12Unk_8012D0D0` |
-| `func_80147DA0` | constructor | matching (`asm` label) | `__12Unk_8012D0D0` |
+| `_._12Unk_8012D0D0` | destructor | NON_MATCHING tier 1: matches, needs its name | `_._12Unk_8012D0D0` |
+| `__12Unk_8012D0D0` | constructor | matching (`asm` label) | `__12Unk_8012D0D0` |
 | `func_80147DC4` | the text parser's implicit destructor (local copy) | asm (compiler-made) | `_._12Unk_8012D020` (static) |
 | `func_80147DE0`…`func_80147E1C` | accessors | matching | |
 
 ## Reported to the coordinator
-- Renames: `D_8012D0D0 -> _vt.12Unk_8012D0D0`, `func_80147D50 -> _._12Unk_8012D0D0`,
-  `func_80147DA0 -> __12Unk_8012D0D0`, `D_8012D020 -> _vt.12Unk_8012D020` (static),
+- Renames: `_vt.12Unk_8012D0D0 -> _vt.12Unk_8012D0D0`, `_._12Unk_8012D0D0 -> _._12Unk_8012D0D0`,
+  `__12Unk_8012D0D0 -> __12Unk_8012D0D0`, `D_8012D020 -> _vt.12Unk_8012D020` (static),
   `func_80147DC4 -> _._12Unk_8012D020` (static; `func_80147398` in tu_10B520 is the same copy
   for another leaf parser).
 - The three functions that share the `""` at the head of `.rodata` stay on the asm side together.

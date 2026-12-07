@@ -3,11 +3,8 @@
 #include "types/gol_file_parser.h"
 
 #ifndef NON_MATCHING
-INCLUDE_RODATA("src/seg3/tu_10B1B0", D_8012CB30);
-__asm__(".globl _vt.12Unk_8012CB30\n.set _vt.12Unk_8012CB30, D_8012CB30\n");
+INCLUDE_RODATA("src/seg3/tu_10B1B0", _vt.12Unk_8012CB30);
 #endif
-// The base destructor keeps its placeholder name (tu_108960).
-__asm__(".set _._12Unk_8012C960, func_80140750\n");
 
 // Reads the event: `0x37 name { 0x2B start 0x2C duration 0x33 x y z 0x34 ax ay az bx by bz }`.
 void Unk_8012CB30::func_80142E80(GolFileParser* p) {
@@ -45,14 +42,14 @@ void Unk_8012CB30::func_80142E80(GolFileParser* p) {
     end = start + duration;
 }
 
-void Unk_8012CB30::vfunc6(Unk_80142D84_Movie* movie, Unk_8013F998* listener) {
+void Unk_8012CB30::vfunc6(Unk_801422F8* movie, Unk_8013F998* listener) {
     Unk_8012C960::vfunc6(movie, listener);
     if (listener != NULL) {
         listener->vfunc8(movie, this, this);
     }
 }
 
-void Unk_8012CB30::vfunc5(Unk_80142D84_Movie* movie, Unk_8013F998* listener) {
+void Unk_8012CB30::vfunc5(Unk_801422F8* movie, Unk_8013F998* listener) {
     Unk_8012C960::vfunc5(movie, listener);
     if (listener != NULL) {
         listener->vfunc7(movie, this, this);
@@ -83,14 +80,9 @@ void Unk_8012CB30::func_801430E4() {
     vecB.z = 1.0f;
 }
 
-#ifdef NON_MATCHING
-// differs: matches; needs its atlas name (_._12Unk_8012CB30)
 Unk_8012CB30::~Unk_8012CB30() {
     func_801430B4();
 }
-#else
-INCLUDE_ASM("src/seg3/tu_10B1B0", func_80143114);
-#endif
 
 Unk_8012CB30::Unk_8012CB30() {
     func_801430E4();

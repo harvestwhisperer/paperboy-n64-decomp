@@ -1,13 +1,13 @@
 #include "common.h"
 #include "types/unk_8012C898.h"
-#include "types/unk_80142D84.h"
+#include "types/unk_8012CB00.h"
 #include "types/gol_file_parser.h"
 #include "types/gol_camera_base.h"
 #include "types/unk_80001820.h"
 #include "src/main/tu_8260.h"
 
 // Reads the event: `0x29 name { 0x2A camera 0x2B start 0x2C duration 0x2D animation }`.
-void Unk_8012C898::func_8013FEE0(Unk_80142D84* set, GolFileParser* p) {
+void Unk_8012C898::func_8013FEE0(Unk_8012CB00* set, GolFileParser* p) {
     u32 duration = 0;
     u32 token;
 
@@ -40,7 +40,7 @@ void Unk_8012C898::vfunc2(s32) {
     camera->func_80014BF0();
 }
 
-void Unk_8012C898::vfunc6(Unk_80142D84_Movie* movie, Unk_8013F998* listener) {
+void Unk_8012C898::vfunc6(Unk_801422F8* movie, Unk_8013F998* listener) {
     if (camera != NULL) {
         movie->func_8014198C(camera);
         Unk_8012C960::vfunc6(movie, listener);
@@ -50,7 +50,7 @@ void Unk_8012C898::vfunc6(Unk_80142D84_Movie* movie, Unk_8013F998* listener) {
     }
 }
 
-void Unk_8012C898::vfunc5(Unk_80142D84_Movie* movie, Unk_8013F998* listener) {
+void Unk_8012C898::vfunc5(Unk_801422F8* movie, Unk_8013F998* listener) {
     char msg[0x40];
 
     if (set != NULL) {
@@ -75,8 +75,7 @@ void Unk_8012C898::vfunc5(Unk_80142D84_Movie* movie, Unk_8013F998* listener) {
 
 #ifndef NON_MATCHING
 __asm__(".pushsection .rodata\n    .align 3\n.popsection\n");
-INCLUDE_RODATA("src/seg3/tu_108210", D_8012C898);
-__asm__(".globl _vt.12Unk_8012C898\n.set _vt.12Unk_8012C898, D_8012C898\n");
+INCLUDE_RODATA("src/seg3/tu_108210", _vt.12Unk_8012C898);
 #endif
 
 Unk_8012C898::Unk_8012C898() {
@@ -95,5 +94,5 @@ GolCameraBase* Unk_8012C898::func_80140224() {
 Unk_8012C898::~Unk_8012C898() {
 }
 #else
-INCLUDE_ASM("src/seg3/tu_108210", func_80140230);
+INCLUDE_ASM("src/seg3/tu_108210", _._12Unk_8012C898);
 #endif
