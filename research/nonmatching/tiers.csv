@@ -328,3 +328,33 @@ func_80118458,src/seg2/tu_E0240,2,the ROM reloads each command word between the 
 func_801185F4,src/seg2/tu_E0240,3,draft from the control flow (curve control point; stack layout)
 func_80118C74,src/seg2/tu_E0240,2,the index loop keeps fewer pointers
 func_800C73F0,src/seg2/tu_8F7D0,2,registers and scheduling differ (size 0x10 smaller); the structure follows the asm
+func_800E7730,src/seg2/tu_AFA30,1,"matches; its delimiter initialiser comes before the vtable and its floats after it, which an ordinary body cannot place"
+func_800E787C,src/seg2/tu_AFA30,1,"matches; its ""EB1"" literal comes before func_800E7730's initialiser and the vtable"
+func_800E78D8,src/seg2/tu_AFA30,1,the first call sets $a0 in its delay slot instead of the loop branch's
+func_800E7918,src/seg2/tu_AFA30,1,the first call sets $a0 in its delay slot instead of the loop branch's
+func_800E79C8,src/seg2/tu_AFA30,2,kind == 8 is li/beq instead of xori/beqz
+func_800E7A60,src/seg2/tu_AFA30,1,matches; needs its atlas name (_._12Unk_800B7570) and its base destructor's (_._12Unk_800B9300)
+func_800E4060,src/seg2/tu_AC440,2,the save-file object's construction and the branch layout
+func_800E4184,src/seg2/tu_AC440,3,draft; the switch's case blocks are laid out differently (0x498 vs 0x42C)
+func_800E45B0,src/seg2/tu_AC440,2,the pak check's branches and the result's register
+func_800E46D0,src/seg2/tu_AC440,2,loop and branch layout of the page count
+func_800E47AC,src/seg2/tu_AC440,2,the status tests' branch order
+func_800E4898,src/seg2/tu_AC440,2,cross-jumped calls and the mode tests' layout
+func_800E4A34,src/seg2/tu_AC440,2,branch layout and the file object's frame
+func_800E4BD4,src/seg2/tu_AC440,2,branch layout of the checks
+func_800E4DF8,src/seg2/tu_AC440,2,register allocation and branch layout of the checks
+func_800E5B98,src/seg2/tu_AC440,1,the return value is set before the frame is restored
+func_800E5BB8,src/seg2/tu_AC440,2,the pak check's branches
+func_800E5CE8,src/seg2/tu_AC440,2,the pak checks' branches (0x214 vs 0x234)
+func_800E5F1C,src/seg2/tu_AC440,2,the pak check's branches
+func_800E605C,src/seg2/tu_AC440,2,the timer test and the switch's layout
+func_800E6330,src/seg2/tu_AC440,2,the port loop's exit and the status test
+func_800E6520,src/seg2/tu_AC440,1,the prologue's scheduling of the first call's arguments
+func_800E65C4,src/seg2/tu_AC440,2,the save image copy is a word loop in the ROM
+func_800E6750,src/seg2/tu_AC440,2,the pak check's return paths
+func_800E68C4,src/seg2/tu_AC440,1,"matches; constructs Unk_800B7128, whose local vtable copy waits for the TU's other users"
+func_800DC340,src/seg2/tu_A2C70,1,the else value is loaded before the test instead of in its own branch
+func_800DC418,src/seg2/tu_A2C70,1,"matches; its names are the literals at the head of .rodata (a header inline's), which asm keeps there"
+func_800DE67C,src/seg2/tu_A2C70,1,"matches; its ""TIME"" is func_800DD2C0's literal, which asm keeps"
+func_800DE6AC,src/seg2/tu_A2C70,1,"matches; its ""TIME"" is func_800DD2C0's literal, which asm keeps"
+func_800DFA40,src/seg2/tu_A2C70,1,matches; needs its atlas name (_._12Unk_800B6950) and its base's (_._12Unk_800B85A8)

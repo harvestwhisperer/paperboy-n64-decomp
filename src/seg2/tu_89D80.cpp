@@ -42,7 +42,7 @@ void Unk_800B1DD0::vfunc3() {  // differs: levelName's address kept in a saved r
     D_801272D0->func_800CAAAC(black);
     names = new Unk_800CC5A0;
     ui = new Unk_800B6950;
-    func_800DED84(ui);
+    ui->func_800DED84();
     GameSubContext* sub = &D_8006AB04->unk54;
     func_8000D2FC(levelName, D_80127330->levels[sub->unkE4]->name);
     func_8000D2C0(name, levelName);
@@ -55,10 +55,10 @@ void Unk_800B1DD0::vfunc3() {  // differs: levelName's address kept in a saved r
     func_8000D270(dbName, "UI");
     func_8000D2FC(ldb->name, dbName);
     func_800D5884(D_80127700, 2.0f);
-    func_800DECF0(ui);
+    ui->func_800DECF0();
     ui->vfunc6();
     unk24 = new Unk_800E4044;
-    func_800E3F98(unk24);
+    unk24->func_800E3F98();
     unk1C = new Unk_801158A8;
     func_80113A40(unk1C, 1, 3);
     D_801274D0->func_800CFAE4(1);
@@ -67,26 +67,26 @@ void Unk_800B1DD0::vfunc3() {  // differs: levelName's address kept in a saved r
         case 3:
             D_801282B0->func_800E29B8();
             D_801282B0->func_800E207C();
-            func_800DCED4(ui, "SBTY");
+            ui->func_800DCED4("SBTY");
             break;
         case 6:
-            func_800DCED4(ui, "LIC0");
+            ui->func_800DCED4("LIC0");
             break;
         case 1:
-            func_800DCED4(ui, "TOP");
+            ui->func_800DCED4("TOP");
             func_800D9700(0);
             break;
         case 7:
-            func_800DCED4(ui, "GMWM");
+            ui->func_800DCED4("GMWM");
             func_800D9700(0);
             break;
         case 5:
-            func_800DCED4(ui, "LV1");
-            func_800DE81C(ui, D_80127310->func_800CC3B8(D_8006AB10->unk110));
+            ui->func_800DCED4("LV1");
+            ui->func_800DE81C((Unk_800B7570*)D_80127310->func_800CC3B8(D_8006AB10->unk110));
             func_800D9700(0);
             break;
         case 4:
-            func_800DCED4(ui, "CRED");
+            ui->func_800DCED4("CRED");
             break;
 #if defined(VERSION_PAL)
         case 8:
@@ -95,7 +95,7 @@ void Unk_800B1DD0::vfunc3() {  // differs: levelName's address kept in a saved r
             D_80127954->func_800E5BB8();
             break;
     }
-    func_800DF9C8(ui);
+    ui->func_800DF9C8();
     if (D_8006AB10->unk5D8 == 0) {
         func_800D8890(sub->unk130);
         sub->unk5D8 = 1;
@@ -123,11 +123,9 @@ void Unk_800B1DD0::vfunc4() {
     if (unk18 != NULL) {
         func_800D9898(unk18, 3);
     }
-    func_800E3F90(unk24);
-    if (unk24 != NULL) {
-        func_800E4018(unk24, 3);
-    }
-    func_800DE930(ui);
+    unk24->func_800E3F90();
+    delete unk24;
+    ui->func_800DE930();
     delete ui;
     func_80113FE0(unk1C);
     if (unk1C != NULL) {

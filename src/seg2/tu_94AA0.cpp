@@ -209,7 +209,7 @@ void Unk_800B4860::func_800CCC0C() {
             break;
     }
     unk58 = ((Unk_800B8730*)unk48)->func_800F33E4();
-    func_800DBFD0(D_80127AD0);
+    D_80127AD0->func_800DBFD0();
 }
 
 // Whether the level's goal is met (unk58 down to 0), or, on level 0, D_80128630's unk14.

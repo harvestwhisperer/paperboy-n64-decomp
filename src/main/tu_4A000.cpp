@@ -168,12 +168,13 @@ inline s32 Unk_800051A0::vfunc2() {
     return this->state;
 }
 
-inline void Unk_800051A0::vfunc3() {
+inline s32 Unk_800051A0::vfunc3() {
     s32 status = this->unkC->system->pfsRepairId(&this->pfs);
     this->func_80049B58(status);
     if (this->state == 0) {
-        this->vfunc2();
+        return this->vfunc2();
     }
+    return this->state;
 }
 
 inline void Unk_800051A0::func_80049B58(s32 mode) {

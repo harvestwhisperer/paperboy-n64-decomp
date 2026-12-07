@@ -195,7 +195,7 @@ void GameSubContext::func_8000884C(s32 arg1) {
                 unkFE = 0;
                 func_80008DB8();
             }
-            func_800DBE1C(D_80127AD0, unkFE, unkFF, D_8000075C);
+            D_80127AD0->func_800DBE1C(unkFE, unkFF, D_8000075C);
         }
     }
 }
@@ -396,7 +396,7 @@ void GameSubContext::func_80008EB8(s32 delta) {
     if (unkFE > unkFF) {
         unkFE = unkFF;
     }
-    func_800DBE1C(D_80127AD0, unkFE, unkFF, D_8000075C);
+    D_80127AD0->func_800DBE1C(unkFE, unkFF, D_8000075C);
 }
 
 void GameSubContext::func_80008F48(s32 val) {
@@ -418,7 +418,7 @@ void GameSubContext::func_80008FA8() {
     delete[] unk98;
     unk9C->func_800E8438();
     delete unk9C;
-    func_800E686C(unkA0);
+    unkA0->func_800E686C();
     delete unkA0;
     unkA4->func_800DA6A8();
     delete unkA4;
@@ -434,7 +434,7 @@ void GameSubContext::func_800090BC() {
     }
     if (unkA0 == NULL) {
         unkA0 = new Unk_800E69AC();
-        func_800E68C4(unkA0);
+        unkA0->func_800E68C4();
     }
     Unk_800CB930* tmp = new Unk_800CB930();
     tmp->func_800CB8D8(D_80000750);

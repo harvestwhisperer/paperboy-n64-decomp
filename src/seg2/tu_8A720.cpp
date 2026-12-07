@@ -41,8 +41,8 @@ void Unk_800B1EE8::vfunc3() {  // differs: one more saved register (the stack ad
     D_801272D0->func_800CAAAC(black);
     names = new Unk_800CC5A0;
     ui = new Unk_800B6950;
-    func_800DED84(ui);
-    func_800DF9C8(ui);
+    ui->func_800DED84();
+    ui->func_800DF9C8();
     func_8000D2FC(levelName, D_80127330->levels[D_8006AB04->unk54.unkE4]->name);
     func_8000D2C0(name, levelName);
     strcpy(D_8006AB10->unk17C, name);
@@ -53,7 +53,7 @@ void Unk_800B1EE8::vfunc3() {  // differs: one more saved register (the stack ad
     char dbName[8];
     func_8000D270(dbName, "PAPER");
     func_8000D2FC(ldb->name, dbName);
-    func_800DEA00(ui);
+    ui->func_800DEA00();
     ui->vfunc6();
     unk1C = new Unk_801158A8;
     func_80113A40(unk1C, 1, 5);
@@ -64,8 +64,8 @@ void Unk_800B1EE8::vfunc3() {  // differs: one more saved register (the stack ad
     unk24->func_800CEB44(path, "STBASIC");
     D_80129570->func_801197B8__12Unk_801198C8();
     D_801274D0->func_800CFAE4(1);
-    func_800DCED4(D_80128010, "SPNP");
-    func_800DF9C8(ui);
+    D_80128010->func_800DCED4("SPNP");
+    ui->func_800DF9C8();
 }
 #else
 INCLUDE_ASM("src/seg2/tu_8A720", func_800C2340);
@@ -88,7 +88,7 @@ void Unk_800B1EE8::vfunc4() {
     if (unk18 != NULL) {
         func_800D9898(unk18, 3);
     }
-    func_800DE930(ui);
+    ui->func_800DE930();
     delete ui;
     func_80113FE0(unk1C);
     if (unk1C != NULL) {

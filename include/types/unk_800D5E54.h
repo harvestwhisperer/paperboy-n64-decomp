@@ -10,6 +10,8 @@ class Unk_800D5E54 {
     /* 0x00 */ u8 pad0[0x24];
 
     Unk_800D5E54() asm("func_800D5E54");
+    s32 func_800D5D3C() asm("func_800D5D3C");
+    void func_800D5914(s32 a) asm("func_800D5914");
 };
 SIZE_ASSERT(Unk_800D5E54, 0x24);
 

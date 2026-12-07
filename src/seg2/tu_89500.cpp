@@ -39,7 +39,7 @@ void Unk_800B1CB0::vfunc3() {  // differs: levelName's address not kept in a sav
     Unk_800B1B40::vfunc3();
     names = new Unk_800CC5A0;
     ui = new Unk_800B6950;
-    func_800DED84(ui);
+    ui->func_800DED84();
     GameContext* game = D_8006AB04;
     Unk_800B4860* table = D_80127330;
     GameSubContext* sub = &game->unk54;
@@ -55,11 +55,11 @@ void Unk_800B1CB0::vfunc3() {  // differs: levelName's address not kept in a sav
     char dbName[8];
     func_8000D270(dbName, "MT");
     func_8000D2FC(ldb->name, dbName);
-    func_800DEC5C(ui);
+    ui->func_800DEC5C();
     ui->vfunc6();
     unk1C = new Unk_801158A8;
     func_80113A40(unk1C, 0, 1);
-    func_800DE6AC(ui, 0);
+    ui->func_800DE6AC(0);
     D_80127950->unk84 = 0;
     if (sub->unk12C != 0) {
         strcpy(sub->unk110, "LV1");
@@ -109,7 +109,7 @@ void Unk_800B1CB0::vfunc4() {
     if (unk18 != NULL) {
         func_800D9898(unk18, 3);
     }
-    func_800DE930(ui);
+    ui->func_800DE930();
     delete ui;
     func_80113FE0(unk1C);
     if (unk1C != NULL) {

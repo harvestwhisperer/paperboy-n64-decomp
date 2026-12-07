@@ -1412,19 +1412,19 @@ void Unk_80128FD8_Tricks::func_80107500(const char* lbl, s32 a2, s32 a3) {
     shown = a2;
     unk2C = a3;
     label = lbl;
-    func_800DE4F4(hud);
+    hud->func_800DE4F4(lbl);
     if (shown != 0) {
         sprintf(buf, D_800BA384, shown);
     } else {
         buf[0] = 0;
     }
-    func_800DE498(hud, buf);
+    hud->func_800DE498(buf);
     if (unk2C != 0) {
         sprintf(buf, D_800BA388, unk2C);
     } else {
         buf[0] = 0;
     }
-    func_800DE3FC(hud, buf);
+    hud->func_800DE3FC(buf);
 }
 
 INCLUDE_RODATA("src/seg2/tu_CA860", D_800BA884);

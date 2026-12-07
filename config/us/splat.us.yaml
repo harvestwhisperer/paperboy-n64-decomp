@@ -1401,7 +1401,7 @@ segments:
       - [0xEFEA0, data, src/seg2/tu_A2470]
       - [0xEFEB0, data, src/seg2/tu_A2C70]
       - [0xF0690, data, src/seg2/tu_A80B0]
-      - [0xF0860, data, src/seg2/tu_AC370]
+      - [0xF06A0, data, src/seg2/tu_AC370]
       - [0xF0870, data, src/seg2/tu_AC440]
       - [0xF0880, data, src/seg2/tu_AEDE0]
       - [0xF0890, data, src/seg2/tu_B00E0]

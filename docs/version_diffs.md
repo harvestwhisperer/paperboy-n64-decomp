@@ -25,7 +25,7 @@ seg2 +0x100 … +0x204 (vram after main's `.bss` moves +0xB0); seg3 +0x210 throu
 | `func_800DA890`, `func_800DD6BC`, `func_800DE3FC`, `func_800DE498`, `func_800DE4F4`, `func_800DFB9C`, `func_800DFBBC`, `func_80103B14` | field 0x12C → 0x130 (the same class: `pal` adds a member at 0x12C, see `func_800DFA6C` below) |
 | `func_800C19A0` | switch bound `sltiu 7` → `8`: one more case (`case 8`, with the default: `tu_89D80`) |
 | `func_800C1EC0` | `beqz` → `bnez`: `pal` shows the licence screen ("LIC0") when `D_80127954->func_800E6510()` is 0, `us` when it is not (`tu_8A2A0`) |
-| `func_800DEA00`, `func_800DEA98`, `func_800DEB30`, `func_800DEBC4`, `func_800DEC5C`, `func_800DECF0` | constant 110 → 112 |
+| `func_800DEA00`, `func_800DEA98`, `func_800DEB30`, `func_800DEBC4`, `func_800DEC5C`, `func_800DECF0` | constant 110 → 112: the result code that ends the UI's action tables (`UI_ACTIONS_END`, `unk_800B6950.h`); `pal` has two more codes |
 | `func_800E68C4` | the header game code `'NYPE'` → `'NYPP'`, an argument of a virtual call (Controller Pak access?) |
 
 The other `imm` pairs differ only in `%lo` offsets of globals splat did not symbolize (they move

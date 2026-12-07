@@ -31,7 +31,7 @@ struct Unk_800051A0 : public Unk_800048D0 {
 
     virtual s32 vfunc2() asm("func_80049C24");
 
-    virtual void vfunc3() asm("func_80049BC8");
+    virtual s32 vfunc3() asm("func_80049BC8");
 
     void func_80049B58(s32 mode) asm("func_80049B58");
 

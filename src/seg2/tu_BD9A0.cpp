@@ -89,7 +89,7 @@ void Unk_800F7678_Entry::func_800F5858() {
         D_80127330->unk68 += 250;
         D_80127330->unk88 += 250;
         D_801274D0->func_800CFA4C(D_80127498);
-        func_800DE6AC(D_80128010, 1);
+        D_80128010->func_800DE6AC(1);
         func_80107500((u8*)D_80128FD8 + 0x520, "DELIVERY", 250, D_80127498);
         for (u32 i = 0; i < objCountA; i++) {
             Unk_800B9300* o = objsA[i];
@@ -103,7 +103,7 @@ void Unk_800F7678_Entry::func_800F5858() {
             Unk_800B9300* o = objsA[j];
             o->func_801006EC();
         }
-        func_800DBFD0(D_80127AD0);
+        D_80127AD0->func_800DBFD0();
     }
 }
 
@@ -145,7 +145,7 @@ void Unk_800F7678_Entry::func_800F59C4(f32 dist) {
         D_80127330->unk68 += 500;
         D_80127330->unk88 += 500;
         D_801274D0->func_800CFA4C(D_80127494 + rank);
-        func_800DE6AC(D_80128010, 1);
+        D_80128010->func_800DE6AC(1);
         func_80107500((u8*)D_80128FD8 + 0x520, "PERFECT", 500, D_80127494 + rank);
         for (u32 i = 0; i < objCountA; i++) {
             Unk_800B9300* o = objsA[i];
@@ -160,7 +160,7 @@ void Unk_800F7678_Entry::func_800F59C4(f32 dist) {
             Unk_800B9300* o = objsA[j];
             o->func_801006EC();
         }
-        func_800DBFD0(D_80127AD0);
+        D_80127AD0->func_800DBFD0();
     }
 }
 

@@ -18,7 +18,7 @@ struct Unk_800048D0 {
     Unk_800048D0();
     virtual ~Unk_800048D0();
     virtual s32 vfunc2() = 0;
-    virtual void vfunc3() = 0;
+    virtual s32 vfunc3() = 0;
     virtual s32 vfunc4(const char* path) = 0;
     virtual s32 vfunc5(const char* name) = 0;
     virtual s32 vfunc6(FileInfo* info) asm("func_800456D0");
