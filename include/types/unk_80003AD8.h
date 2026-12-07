@@ -77,7 +77,7 @@ struct Unk_8012CF40 {
     virtual void vfunc3() = 0;                          // allocates the resources
     virtual void vfunc4() = 0;                          // loads them from their files
     virtual ~Unk_8012CF40();                            // _._12Unk_8012CF40
-    virtual void vfunc6() asm("func_801431F0");
+    virtual void vfunc6(GolRenderDevice* dev, const char* name, s32 binary, f32 scale) asm("func_801431F0");
     virtual void vfunc7() = 0;                          // frees the resources
     virtual void vfunc8(GolRenderDevice* dev) = 0;      // draws the 0x88-byte items
     virtual void vfunc9(GolRenderDevice* r) = 0;          // draws the entities
@@ -97,6 +97,7 @@ struct Unk_8012CF40 {
 
     void func_801437B4() asm("func_801437B4");
     void func_80146A10(Unk_800031C0* billboard, Unk_8012CF40_Billboard* desc) asm("func_80146A10");
+    void func_801468E8(f32 x) asm("func_801468E8");
 };
 SIZE_ASSERT(Unk_8012CF40, 0xF0);
 

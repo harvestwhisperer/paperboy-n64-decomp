@@ -4,6 +4,7 @@
 #include "common.h"
 
 extern "C" {
+extern s32 D_80148340;  // the heap id the movie sets allocate with
 void func_801427DC(s32 heap);
 }
 

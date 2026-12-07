@@ -15,6 +15,7 @@
 #include "src/seg2/tu_A2C70.h"
 #include "src/seg2/tu_DBE20.h"
 #include "src/seg3/tu_108B60.h"
+#include "types/unk_80142D84.h"
 #include "src/seg3/tu_F5C80.h"
 
 INCLUDE_ASM("src/seg2/tu_88A80", func_800C06A0);
@@ -38,7 +39,7 @@ INCLUDE_ASM("src/seg2/tu_88A80", func_800C0AAC);
 // Draws a frame of the movie.
 void Unk_800B1C40::vfunc5() {
     s32 ctx = D_8006AB04->unk48->unk78;
-    func_80141484(movie, ctx, unk230);
+    movie->func_80141484((GolRenderDevice*)ctx, unk230);
     func_80130A4C(player, ctx);
     func_801309D4(player, ctx);
     func_801308E8(player, ctx);

@@ -155,7 +155,7 @@ class GolRenderDevice {
     virtual void vfunc56() = 0;
     virtual void vfunc57() = 0;
     virtual void vfunc58(UNK arg) = 0;
-    virtual void vfunc59() asm("func_80026390");
+    virtual void vfunc59(s32 arg) asm("func_80026390");
     virtual void vfunc60() = 0;
     virtual void vfunc61() asm("func_800264EC");
     virtual u32 vfunc62(u32 bitDepth) = 0;

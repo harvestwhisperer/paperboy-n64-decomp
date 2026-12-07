@@ -1,6 +1,9 @@
 #ifndef UNK_80142D84_H
 #define UNK_80142D84_H
 
+// The vtable stays asm (D_8012CB00) while the destructor keeps its placeholder.
+#pragma interface
+
 #include "common.h"
 #include "types/gol_name_table.h"
 #include "types/gol_camera_base.h"
@@ -110,7 +113,7 @@ class Unk_80142D84 : public GolNameTable {
 
     void func_80142320(Unk_80003278* platform, GolRenderDevice* device, const char* path, s32 binary) asm("func_80142320");
     void func_8014266C(GolFileParser* p) asm("func_8014266C");
-    void func_801427E8(s32 arg) asm("func_801427E8");
+    void func_801427E8(f32 x) asm("func_801427E8");
     Unk_80148174* func_80142854(u32 world, u32 maf, u32 track) asm("func_80142854");
     Unk_8012D0D0* func_801428B0(u32 world, u32 maf) asm("func_801428B0");
     Unk_800031C0* func_801428EC(u32 world, u32 billboard) asm("func_801428EC");

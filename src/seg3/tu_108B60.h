@@ -3,11 +3,9 @@
 
 #include "common.h"
 
-struct Unk_80142D84_Movie;
-
 extern "C" {
+extern s32 D_80148330;  // the heap id the movies allocate their events with
 void func_801417CC(s32 heap);
-void func_80141484(Unk_80142D84_Movie*, s32, s32);
 }
 
 #endif

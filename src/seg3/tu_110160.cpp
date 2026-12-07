@@ -3,15 +3,15 @@
 #include "types/gol_model_material_table.h"
 
 // The material of the key at time `t`.
-GolMaterial* Unk_80148174::func_80147E30(s32 t, Unk_80148174_Key* keys) {
+GolMaterial* Unk_80148174::func_80147E30(s32 t, Unk_801216E4* keys) {
     s32 last = first + count - 1;
     s32 i = last;
     s32 lo = first;
-    Unk_80148174_Key* k = (Unk_80148174_Key*)(last * sizeof(Unk_80148174_Key) + (u32)keys);
+    Unk_801216E4* k = (Unk_801216E4*)(last * sizeof(Unk_801216E4) + (u32)keys);
     s32 frame = (s32)(rate * (f32)t) % length;
 
     while (i >= lo) {
-        u32 time = k->time;
+        u32 time = k->value;
         if (frame >= time) {
             break;
         }
@@ -25,12 +25,12 @@ GolMaterial* Unk_80148174::func_80147E30(s32 t, Unk_80148174_Key* keys) {
 }
 
 // Advances the track by `dt` and sets the current key's material.
-void Unk_80148174::func_80147EE0(s32 dt, Unk_80148174_Key* keys, s32) {
+void Unk_80148174::func_80147EE0(s32 dt, Unk_801216E4* keys, s32) {
     if (flags & 2) {
         s32 last = first + count - 1;
         u32 frame;
         s32 i;
-        Unk_80148174_Key* k;
+        Unk_801216E4* k;
         s32 lo;
 
         time += rate * (f32)dt;
@@ -43,11 +43,11 @@ void Unk_80148174::func_80147EE0(s32 dt, Unk_80148174_Key* keys, s32) {
             }
         }
         i = last;
-        k = (Unk_80148174_Key*)(last * sizeof(Unk_80148174_Key) + (u32)keys);
+        k = (Unk_801216E4*)(last * sizeof(Unk_801216E4) + (u32)keys);
         frame %= length;
         lo = first;
         while (i >= lo) {
-            u32 t = k->time;
+            u32 t = k->value;
             if (frame >= t) {
                 break;
             }
