@@ -32,8 +32,9 @@
 #include "src/seg2/tu_B3770.h"
 #include "src/seg2/tu_B38C0.h"
 #include "src/seg2/tu_B4920.h"
-#include "src/seg2/tu_D6330.h"
+#include "src/seg2/tu_D9810.h"
 #include "types/unk_80111504.h"
+#include "types/unk_80113180.h"
 #include "src/seg2/tu_B00E0.h"
 #include "src/seg2/tu_BA380.h"
 #include "src/seg2/tu_BCAA0.h"
@@ -177,7 +178,7 @@ void Unk_80128FD8::vfunc28() {  // differs: unverified draft (register use and o
             case 9: {
                 f32 out;
                 unk518 = 0;
-                func_80112260(items, &unk518, p, &unk500, &unk50C, &out);
+                items->func_80112260(&unk518, p, &unk500, &unk50C, &out);
                 FIELD(f32, D_8012765C, 0x454) = out;
                 FIELD(Vec3f, D_8012765C, 0x448) = unk500;
                 break;
@@ -397,7 +398,7 @@ Unk_800B8BC8* Unk_80128FD8::func_80104568() {  // differs: unverified draft (bra
         }
     }
     if (t == NULL) {
-        t = (Unk_800B9300*)D_80129040->grid.func_800EE994(this, func_80106AAC, 30.0f);
+        t = (Unk_800B9300*)D_80129040->table.func_800EE994(this, func_80106AAC, 30.0f);
     }
     vfunc32(&saved, 0);
     return t;
@@ -1054,7 +1055,7 @@ void Unk_80128FD8::func_8010691C() {
 
 // The nearest object within 45 units that func_80106A4C accepts.
 Unk_800B9300* Unk_80128FD8::func_80106A18() {
-    return (Unk_800B9300*)D_80129040->grid.func_800EE994(this, func_80106A4C, 45.0f);
+    return (Unk_800B9300*)D_80129040->table.func_800EE994(this, func_80106A4C, 45.0f);
 }
 
 // Whether `obj` (flag 0x20) is linked to itself through its link's slot 1.

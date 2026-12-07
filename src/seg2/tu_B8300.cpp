@@ -93,6 +93,12 @@ Unk_800F0CF8* func_800EFF20(Unk_800F097C* blobs, u32 count, u32* outCount) {  //
 INCLUDE_ASM("src/seg2/tu_B8300", func_800EFF20);
 #endif
 
+inline Unk_800F0B74::Unk_800F0B74() {
+}
+
+inline Unk_800F0B74::~Unk_800F0B74() {
+}
+
 // Starts walking `g`: its objects, then the instances of its descriptions from the first one
 // that has any; `total` counts them all.
 static inline void iterStart(Unk_800F0B74* it, Unk_800F0CF8* g) {

@@ -15,7 +15,7 @@
 #include "src/seg2/tu_C2F00.h"
 #include "src/seg2/tu_CA860.h"
 #include "src/seg2/tu_D1840.h"
-#include "src/seg2/tu_D6330.h"
+#include "src/seg2/tu_D9810.h"
 #include "src/seg2/tu_B4920.h"
 
 INCLUDE_RODATA("src/seg2/tu_B4920", D_800B85E0);
@@ -445,7 +445,7 @@ void func_800ED448(Unk_800B8BC8* a, Unk_800B8BC8* b, f32 depth, Vec3f normal, Ve
         if (a->func_800F9850()) {
             func_800D33CC(&pos, &triA);
         } else {
-            D_80129040->func_800EFCE4(&pos);
+            D_80129040->unk0.func_800EFCE4(&pos);
         }
         a->vfunc32(&pos, 0);
     }
@@ -454,7 +454,7 @@ void func_800ED448(Unk_800B8BC8* a, Unk_800B8BC8* b, f32 depth, Vec3f normal, Ve
         if (b->func_800F9850()) {
             func_800D33CC(&pos, &triB);
         } else {
-            D_80129040->func_800EFCE4(&pos);
+            D_80129040->unk0.func_800EFCE4(&pos);
         }
         b->vfunc32(&pos, 0);
     }
@@ -529,11 +529,11 @@ void func_800ED604(Unk_800B8BC8* a, Unk_800B8BC8* b, f32 t) {  // differs: draft
         func_8010CE7C(&posA, &tri);
         func_8010CE7C(&posB, &tri);
         if ((a->flags >> 6) & 1) {
-            D_80129040->func_800EFCE4(&posA);
+            D_80129040->unk0.func_800EFCE4(&posA);
             a->vfunc32(&posA, 0);
         }
         if ((b->flags >> 6) & 1) {
-            D_80129040->func_800EFCE4(&posB);
+            D_80129040->unk0.func_800EFCE4(&posB);
             b->vfunc32(&posB, 0);
         }
         return;
@@ -696,7 +696,7 @@ void Unk_800EF238::func_800ED9B8(Unk_800B8BC8* a, Unk_800B8BC8* b, f32* depth, V
             dist = (dist + dn) * 0.5f;
         }
         {
-            Unk_800CB950 msg(NULL, NULL, 0x27);
+            Unk_800CB950 msg((Unk_800B4700*)NULL, NULL, 0x27);
             s32 kind = 0;
             if (((a->flags >> 9) & 1) && descField(b, 0x78) * 3 <= dist) {
                 kind = bounced ? 0x2C : 0x2F;
@@ -1074,7 +1074,7 @@ s32 Unk_800EF4EC::func_800EF360(Unk_800B8BC8* a, Unk_800B8BC8* b, f32* d, Vec3f*
 }
 
 void Unk_800EF4EC::func_800EF3C0(Unk_800B8BC8* a, Unk_800B8BC8* b, f32* d, Vec3f* normal, Vec3f* point) {
-    D_80129040->grid.func_800ED9B8(a, b, d, normal, point);
+    D_80129040->table.func_800ED9B8(a, b, d, normal, point);
 }
 
 // Handles a contact between a and b if they touch.

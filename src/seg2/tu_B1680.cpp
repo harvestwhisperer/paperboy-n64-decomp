@@ -57,16 +57,16 @@ s32 Unk_800B7B50::vfunc27() {
         func_8000D2C0(shape, this->desc);
         if (strcmp(shape, "EOVAL") == 0) {
             text->unk14 = 5;
-            text->unk8 = 1.6f;
+            text->scale = 1.6f;
             func_800E7730(desc->text, 1.6f);
-            text->unk10 = 0;
+            text->font = 0;
         } else {
             char* caption = desc->text;
             if (caption != NULL) {
                 text->unk14 = 1;
                 text->func_801156B4(caption, this, 0.0f, 0.0f, 1.5f);
             }
-            text->unk10 = 0;
+            text->font = 0;
         }
     }
     return 0;

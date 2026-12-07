@@ -2,17 +2,13 @@
 #define SRC_SEG2_TU_D9920_H
 
 #include "common.h"
-
-class Unk_80113180;
 #include "types/vector.h"
-
-class Unk_800B9300;
-struct Unk_800F7678;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void func_80112260(Unk_80113180* items, u8* out, Vec3f pos, Vec3f* a, Vec3f* b, f32* c);
+extern const f32 D_800BBA20[3];  // -1.5, 1, -0.25 (no user found)
+extern const Vec3f D_800BBA2C;   // the vertical, (0, 0, 1)
 #ifdef __cplusplus
 }
 #endif

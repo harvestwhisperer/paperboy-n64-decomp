@@ -1,4 +1,6 @@
 #include "common.h"
+#include "types/unk_801158A8.h"
+#include "src/seg2/tu_DBE20.h"
 
 INCLUDE_RODATA("src/seg2/tu_DBE20", D_800BBAD0);
 
@@ -340,7 +342,37 @@ INCLUDE_RODATA("src/seg2/tu_DBE20", D_800BC240);
 
 INCLUDE_ASM("src/seg2/tu_DBE20", func_80113FE0);
 
+#ifdef NON_MATCHING
+// The index of character `ch` in the current font's images; -1 if it has none.
+s8 Unk_801158A8::func_801141E8(s8 ch) {  // differs: unverified draft
+    s8 i;
+
+    switch (font) {
+        case 0:
+            i = D_80129080[ch].index;
+            if (i >= 0x40 || i == -1) {
+                return -1;
+            }
+            return i;
+        case 1:
+            i = D_801291F4[ch].index;
+            if (i < 0x2F && i != -1) {
+                return i;
+            }
+            return -1;
+        case 2:
+            i = D_80129368[ch].index;
+            if (i < 0x2F && i != -1) {
+                return i;
+            }
+            return -1;
+        default:
+            return 0;
+    }
+}
+#else
 INCLUDE_ASM("src/seg2/tu_DBE20", func_801141E8);
+#endif
 
 INCLUDE_ASM("src/seg2/tu_DBE20", func_801142A0);
 
@@ -350,26 +382,179 @@ INCLUDE_ASM("src/seg2/tu_DBE20", func_801148F4);
 
 INCLUDE_ASM("src/seg2/tu_DBE20", func_80114BB0);
 
-INCLUDE_ASM("src/seg2/tu_DBE20", func_80115248);
+// The number of lines of `str` ("%C" starts one).
+s32 Unk_801158A8::func_80115248(const char* str) {
+    u32 len = strlen(str);
+    s32 lines = 1;
+    u32 i;
 
-INCLUDE_ASM("src/seg2/tu_DBE20", func_801152B8);
+    for (i = 0; i < len; i++) {
+        if (str[i] == '%' && str[i + 1] == 'C') {
+            lines++;
+        }
+    }
+    return lines;
+}
 
+s32 Unk_801158A8::func_801152B8() {
+    return font;
+}
+
+#ifdef NON_MATCHING
+// The width of `str`: its glyphs' widths, in tenths of the scale.
+f32 Unk_801158A8::func_801152C4(const char* str) {  // differs: unverified draft; its 10.0 is the stub's literal
+    u32 i = 0;
+    f32 width = 0.0f;
+    const char* p = str;
+
+    while (i < strlen(str)) {
+        u8 ch = *p;
+        f32 w = 0.0f;
+
+        p++;
+        switch (font) {
+            case 0:
+                w = D_80129080[(s8)ch].width;
+                break;
+            case 1:
+                w = D_801291F4[(s8)ch].width;
+                break;
+            case 2:
+                w = D_80129368[(s8)ch].width;
+                break;
+        }
+        i++;
+        width += (w / 10.0f) * scale;
+    }
+    return width;
+}
+#else
 INCLUDE_ASM("src/seg2/tu_DBE20", func_801152C4);
+#endif
 
-INCLUDE_ASM("src/seg2/tu_DBE20", func_801153F4);
+// The image of character `ch` in the current font.
+void* Unk_801158A8::func_801153F4(s8 ch) {
+    if (font == 0) {
+        return images0[func_801141E8(ch)];
+    }
+    if (font == 1) {
+        return images1[func_801141E8(ch)];
+    }
+    if (font == 2) {
+        return images2[func_801141E8(ch)];
+    }
+    return NULL;
+}
 
+#ifdef NON_MATCHING
+// Draws the characters of `str` whose place (x + index) lies in [lo, hi].
+void Unk_801158A8::func_8011549C(const char* str, void* dev, f32 x, f32 y, f32 lo, f32 hi) {  // differs: unverified draft
+    s16 len = strlen(str);
+    s16 i = 0;
+
+    if (len > 0) {
+        do {
+            f32 at = i + x;
+
+            if (lo <= at && at <= hi) {
+                func_8011450C(*str, dev, i, len, x, y, 0.0f, 0.0f);
+            }
+            i++;
+            str++;
+        } while (i < len);
+    }
+}
+#else
 INCLUDE_ASM("src/seg2/tu_DBE20", func_8011549C);
+#endif
 
 INCLUDE_ASM("src/seg2/tu_DBE20", func_801155A8);
 
 INCLUDE_RODATA("src/seg2/tu_DBE20", D_800BC324);
 
+#ifdef NON_MATCHING
+// The advance of character `ch`: its width in tenths of the scale.
+f32 Unk_801158A8::func_8011562C(s8 ch) {  // differs: unverified draft; its 10.0 is the stub D_800BC324
+    Unk_801158A8_Glyph* glyphs;
+    f32 w = 0.0f;
+
+    if (font == 0) {
+        glyphs = D_80129080;
+    } else if (font == 1) {
+        glyphs = D_801291F4;
+    } else if (font == 2) {
+        glyphs = D_80129368;
+    } else {
+        return w / 10.0f * scale;
+    }
+    w = glyphs[ch].width;
+    return w / 10.0f * scale;
+}
+#else
 INCLUDE_ASM("src/seg2/tu_DBE20", func_8011562C);
+#endif
 
+#ifdef NON_MATCHING
+// Draws `str` at (x, y), each character after the advance of those before it.
+void Unk_801158A8::func_801156B4(const char* str, void* dev, f32 x, f32 y, f32 extra) {  // differs: unverified draft
+    if (str != NULL) {
+        f32 offset = 0.0f;
+        s16 len = strlen(str);
+        f32 width = func_801152C4(str);
+        s16 i = 0;
+
+        if (len > 0) {
+            do {
+                u8 ch;
+
+                func_8011450C(*str, dev, i, width, x, y, offset, extra);
+                ch = *str;
+                str++;
+                i++;
+                offset += func_8011562C(ch);
+            } while (i < len);
+        }
+    }
+}
+#else
 INCLUDE_ASM("src/seg2/tu_DBE20", func_801156B4);
+#endif
 
+#ifdef NON_MATCHING
+void Unk_801158A8::func_801157BC(const char* str, void* dev, s32 arg) {  // differs: unverified draft
+    s16 len = strlen(str);
+    s16 i = 0;
+
+    if (len > 0) {
+        f32 n = len;
+
+        do {
+            func_801148F4(*str, dev, i, n, arg);
+            str++;
+            i++;
+        } while (i < len);
+    }
+}
+#else
 INCLUDE_ASM("src/seg2/tu_DBE20", func_801157BC);
+#endif
 
-INCLUDE_ASM("src/seg2/tu_DBE20", func_8011587C);
+Unk_801158A8::~Unk_801158A8() {
+    D_80129060 = NULL;
+}
 
-INCLUDE_ASM("src/seg2/tu_DBE20", func_801158A8);
+Unk_801158A8::Unk_801158A8() {
+    D_80129060 = this;
+    unk0 = NULL;
+    unk20 = 0;
+    unk1C = 0;
+    unk28 = 0;
+    unk24 = 0;
+    unk30 = 0;
+    unk2C = 0;
+    unk14 = 1;
+    unk18 = 0;
+}
+
+// The destructor's atlas name.
+asm(".globl func_8011587C\n.set func_8011587C, _._12Unk_801158A8\n");

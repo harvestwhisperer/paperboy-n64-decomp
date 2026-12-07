@@ -12,7 +12,7 @@ class GolWorldEntity;
 class Unk_80113994;
 class Unk_800EC440;
 class Unk_800CFC7C;
-class Unk_8010CF90;
+class Unk_800BB200;
 struct Unk_800F3CE8;
 struct Unk_800F7678_Entry;
 class Unk_800F0CF8;
@@ -30,7 +30,7 @@ class Unk_800B9300 : public Unk_800B8BC8 {
     /* 0x0D6 */ u8 anim;      // 0xFF: none
     /* 0x0D7 */ u8 prevState;
     /* 0x0D8 */ Unk_800EC440* script;
-    /* 0x0DC */ Unk_8010CF90** actions;  // one per entry of the script
+    /* 0x0DC */ Unk_800BB200** actions;  // one per entry of the script
     /* 0x0E0 */ u32 actionCount;
     /* 0x0E4 */ u32 groupCount;
     /* 0x0E8 */ Unk_800F0CF8* groups;

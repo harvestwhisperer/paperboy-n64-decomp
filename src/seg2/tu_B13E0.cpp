@@ -70,7 +70,7 @@ s32 Unk_800B78B0::vfunc27() {
     Unk_800B7570::vfunc27();
     Unk_801158A8* text = D_80129060;
     Unk_800B78B0_Desc* desc = (Unk_800B78B0_Desc*)props;
-    text->unk8 = 1.0f;
+    text->scale = 1.0f;
     if (desc != NULL) {
         char* option = desc->options[desc->index];
         text->unk14 = this == D_80128010->focus ? 5 : 1;

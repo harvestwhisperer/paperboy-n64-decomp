@@ -16,7 +16,8 @@
 #include "types/unk_800B8730.h"
 #include "types/unk_800F537C.h"
 #include "types/unk_800F7678.h"
-#include "types/unk_8010CF90.h"
+#include "types/unk_800BB200.h"
+#include "types/unk_8010D22C.h"
 #include "types/unk_80113180.h"
 #include "types/unk_80113994.h"
 #include "types/unk_801198C8.h"
@@ -42,7 +43,7 @@
 #include "src/seg2/tu_BA380.h"
 #include "src/seg2/tu_CA860.h"
 #include "src/seg2/tu_D5370.h"
-#include "src/seg2/tu_D6330.h"
+#include "src/seg2/tu_D9810.h"
 #include "src/seg2/tu_E1810.h"
 
 static inline f32 absf(f32 x) {
@@ -221,7 +222,7 @@ void Unk_800B9300::vfunc24() {  // differs: needs the atlas name of func_800CFC5
     func_80100F40();
     if (actions != NULL) {
         for (u32 i = 0; i < actionCount; i++) {
-            func_8010D23C(D_80129020, actions[i]);
+            D_80129020->func_8010D23C(actions[i]);
         }
         if (actions != NULL) {
             delete[] actions;
@@ -272,7 +273,7 @@ void Unk_800B9300::vfunc26(s32 frames) {  // differs: branch layout of the slow-
         return;
     }
     if (actions != NULL) {
-        Unk_8010CF90* a = actions[action];
+        Unk_800BB200* a = actions[action];
         if (a != NULL) {
             a->vfunc4(steps);
         }
@@ -491,10 +492,12 @@ void Unk_800B9300::func_800FEFFC(u8 state) {  // differs: the u8 state's registe
             }
         }
         u8 a = script->func_800EC398(this->state);
-        actions[a]->vfunc2(target);
+        Unk_800BB200_Arg arg;
+        arg.p = target;
+        actions[a]->vfunc2(arg);
         actions[a]->vfunc3();
         action = a;
-        D_80129040->grid.func_800EE6E8(this, 0);
+        D_80129040->table.func_800EE6E8(this, 0);
         func_800FB8D0(0x4A);
     }
 }
@@ -627,7 +630,7 @@ Vec3f* Unk_800B9300::func_800FF76C(u32 i) {  // differs: loop shape and the fart
     if (i < func_800F9ED8()) {
         f32 best = 0.0f;
         Vec3f p = pos;
-        u32 n = items[i].count;
+        u32 n = (u8)items[i].count;
         for (; (u8)j < n; j++) {
             Vec3f q;
             items[i].func_80112BE0(j, &q);
@@ -857,7 +860,7 @@ void Unk_800B9300::vfunc36() {  // differs: the animation count and index swap r
             e->func_8001FD7C(next, 0);
             e->vfunc24(0);
             e->flags &= ~0x10000;
-            D_80129040->grid.func_800EE6E8(this, 1);
+            D_80129040->table.func_800EE6E8(this, 1);
         }
     }
 }
@@ -880,7 +883,7 @@ void Unk_800B9300::vfunc37() {  // differs: the animation index's register
             e->func_8001FD7C(prev, 0);
             e->vfunc24(0);
             e->flags &= ~0x10000;
-            D_80129040->grid.func_800EE6E8(this, 1);
+            D_80129040->table.func_800EE6E8(this, 1);
         }
     }
 }
@@ -1251,7 +1254,7 @@ u8 Unk_800B9300::func_8010112C(u32 i, Vec3f* pos) {  // differs: the loop's shap
     if (i < func_800F9ED8()) {
         f32 best = 10000000.0f;
         Vec3f p = *pos;
-        u32 n = items[i].count;
+        u32 n = (u8)items[i].count;
         for (u32 j = 0; (u8)j < n; j++) {
             Vec3f q;
             items[i].func_80112BE0(j, &q);
@@ -1288,8 +1291,8 @@ INCLUDE_ASM("src/seg2/tu_C2F00", func_80101260);
 
 // A random point of set `i`.
 Vec3f* Unk_800B9300::func_80101328(u32 i) {
-    if (i < func_800F9ED8() && items[i].count != 0) {
-        u8 n = items[i].count;
+    if (i < func_800F9ED8() && (u8)items[i].count != 0) {
+        u8 n = (u8)items[i].count;
         D_8006B5E0 = (D_8006B5E0 + 1) & 0x3FF;
         items[i].func_80112BE0((s32)D_8006ADE0[D_8006B5E0] % n, &D_80129610);
     } else {
@@ -1495,9 +1498,9 @@ void Unk_800B9300::func_80101AE8(u32 count, u8* ids) {
         actions = NULL;
         return;
     }
-    actions = new Unk_8010CF90*[count];
+    actions = new Unk_800BB200*[count];
     for (u32 i = 0; i < count; i++) {
-        Unk_8010CF90* a = func_8010CF90(D_80129020, ids[i], this);
+        Unk_800BB200* a = D_80129020->func_8010CF90(ids[i], this);
         actions[i] = a;
     }
     if (desc->unk80 != 0) {

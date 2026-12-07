@@ -408,3 +408,30 @@ func_800D37F0,src/seg2/tu_9BBD0,2,"float register allocation through the steerin
 func_800D0B70,src/seg2/tu_98F50,1,the table row address is computed into $v1 instead of $v0
 func_800D0C48,src/seg2/tu_98F50,2,register allocation and store order of the zeroed vectors (same length)
 func_800D3314,src/seg2/tu_98F50,1,float register allocation (the ROM computes a*b first)
+func_80108620,src/seg2/tu_D0A00,1,the last copy's two pointer chains load in the other order; the state bytes are read as u8 (R2's type) and cast
+func_80108810,src/seg2/tu_D0BF0,3,unverified draft (0xAB8 vs 0xAF4)
+func_8010CD58,src/seg2/tu_D1840,1,the player is loaded before the float literals
+func_8010E610,src/seg2/tu_D69F0,2,an extra saved float register and one instruction (0x498 vs 0x494)
+func_8010D990,src/seg2/tu_D5D70,3,unverified draft (0x470 vs 0x494)
+func_8010D280,src/seg2/tu_D5660,3,unverified draft (0x4E8 vs 0x4FC)
+func_80111688,src/seg2/tu_D9920,3,unverified draft (0x1C0 vs 0x1B0)
+func_80111838,src/seg2/tu_D9920,3,unverified draft (0x200 vs 0x218)
+func_80111A50,src/seg2/tu_D9920,3,unverified draft (0x390 vs 0x398)
+func_80111DE8,src/seg2/tu_D9920,3,unverified draft (0x184 vs 0x18C)
+func_80111F74,src/seg2/tu_D9920,2,memcpy argument order and scheduling (0x198 vs 0x19C)
+func_80112110,src/seg2/tu_D9920,2,memcpy argument order and scheduling (0x154 vs 0x150)
+func_80112260,src/seg2/tu_D9920,3,unverified draft (0x3DC vs 0x3F4)
+func_80112654,src/seg2/tu_D9920,3,unverified draft (0x1D0 vs 0x1C4)
+func_80112818,src/seg2/tu_D9920,3,unverified draft (0x110 vs 0x124)
+func_8011293C,src/seg2/tu_D9920,3,unverified draft
+func_80112AE4,src/seg2/tu_D9920,2,this kept in another register; a branch-likely missing (0x9C vs 0x94)
+func_80112BE0,src/seg2/tu_D9920,2,branch layout of the zero-count cases (0x8C vs 0x94)
+func_80112C74,src/seg2/tu_D9920,2,the in-range store is laid out before the shared return
+func_8010EDC0,src/seg2/tu_D71A0,3,unverified draft (0x698 vs 0x6DC)
+func_801141E8,src/seg2/tu_DBE20,3,unverified draft (0xCC vs 0xB8: the two shared return paths)
+func_801152C4,src/seg2/tu_DBE20,3,unverified draft (0x154 vs 0x130); its 10.0 is in the TU's literal stub
+func_8011549C,src/seg2/tu_DBE20,1,this and dev in swapped saved registers
+func_801156B4,src/seg2/tu_DBE20,3,unverified draft (0x11C vs 0x108)
+func_801157BC,src/seg2/tu_DBE20,2,register allocation and the loop's length copy (0xBC vs 0xC0)
+func_8011562C,src/seg2/tu_DBE20,2,branch layout of the three tables; its 10.0 is the stub D_800BC324
+func_8010F690,src/seg2/tu_D7A70,3,unverified draft (0x1E0 vs 0x1F0)

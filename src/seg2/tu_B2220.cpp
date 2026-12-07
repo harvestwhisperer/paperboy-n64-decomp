@@ -163,7 +163,7 @@ void Unk_800EADD0::func_800EA0DC() {
     if (!off && hidden == 0) {
         Unk_801158A8* text = D_80129060;
         Vec3f pos = { 0.0f, 2.5f, 0.0f };
-        text->unk8 = 1.0f;
+        text->scale = 1.0f;
         if (showing != 0 && step != 0) {
             Unk_800B8BC8* box = (Unk_800B8BC8*)D_80127310->func_800CC3B8("TBOX");
             box->vfunc32(&pos, 1);

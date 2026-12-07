@@ -29,7 +29,7 @@
 #include "src/seg2/tu_BA380.h"
 #include "src/seg2/tu_BA020.h"
 #include "src/seg2/tu_C2F00.h"
-#include "src/seg2/tu_D6330.h"
+#include "src/seg2/tu_D9810.h"
 #include "src/main/tu_DD50.h"
 #include "src/main/tu_4BF90.h"
 
@@ -891,7 +891,7 @@ void Unk_800B8BC8::vfunc32(Vec3f* pos, s32 arg) {
     for (i = 0; i < numChildren; i++) {
         children[i]->func_800F7F70(this);
     }
-    D_80129040->grid.func_800EE6E8(this, arg);
+    D_80129040->table.func_800EE6E8(this, arg);
 }
 
 void Unk_800B8BC8::vfunc31(Vec3f* dir, Vec3f* up) {
@@ -954,13 +954,13 @@ s32 Unk_800B8BC8::func_800FA330(Unk_800B8BC8* other, f32* depth, Vec3f* normal, 
 
 void Unk_800B8BC8::func_800FA37C() {
     if (func_800FA86C() && *(s32*)((u8*)desc + 0x84) == 0) {
-        D_80129040->grid.func_800EF01C(this);
+        D_80129040->table.func_800EF01C(this);
         flags &= ~GAMEOBJ_LISTED;
     }
 }
 
 void Unk_800B8BC8::func_800FA3DC() {
-    D_80129040->grid.func_800EEF4C(this);
+    D_80129040->table.func_800EEF4C(this);
     flags |= GAMEOBJ_LISTED;
 }
 

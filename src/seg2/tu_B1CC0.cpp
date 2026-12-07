@@ -11,7 +11,7 @@ INCLUDE_RODATA("src/seg2/tu_B1CC0", D_800B7DC0);
 // Draws the caption: blinking, scrolling, or still.
 s32 Unk_800B7DD8::vfunc27() {
     Unk_801158A8* text = D_80129060;
-    text->unk8 = 1.0f;
+    text->scale = 1.0f;
     Unk_800B7DD8_Desc* desc = (Unk_800B7DD8_Desc*)props;
     if (desc != NULL) {
         Unk_800B7DD8_Style* style = &desc->style;
@@ -19,7 +19,7 @@ s32 Unk_800B7DD8::vfunc27() {
         if (colour >= 7) {
             colour = 0;
         }
-        text->unk8 = style->scale == 0xFF ? 1.0f : style->scale / 100.0f;
+        text->scale = style->scale == 0xFF ? 1.0f : style->scale / 100.0f;
         if (shown && desc->blinks && delay <= 0.0f) {
             text->unk14 = colour;
             text->unkC = 1;

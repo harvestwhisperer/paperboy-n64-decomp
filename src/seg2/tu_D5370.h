@@ -3,12 +3,14 @@
 
 #include "common.h"
 
-class Unk_8010CF90;
+class Unk_8010D22C;
 
+#ifdef __cplusplus
 extern "C" {
-extern void* D_80129020;
-Unk_8010CF90* func_8010CF90(void* mgr, s32 id, void* owner);
-void func_8010D23C(void* mgr, Unk_8010CF90* effect);
+#endif
+extern Unk_8010D22C* D_80129020; // the behaviour factory, while it lives
+#ifdef __cplusplus
 }
+#endif
 
 #endif

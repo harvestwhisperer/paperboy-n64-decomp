@@ -21,11 +21,9 @@ class Unk_800F0B74 {
     Unk_800B8BC8* func_800F0708() asm("func_800F0708");
     Unk_800B8BC8* func_800F0994() asm("func_800F0994");
     void func_800F0A64(Unk_800F0CF8* group) asm("func_800F0A64");
-    // In-class: nothing to do; the ROM's out-of-line copies are func_800F0B74 and func_800F0B50.
-    Unk_800F0B74() {
-    }
-    ~Unk_800F0B74() {
-    }
+    // Empty; other TUs call them (func_800F0B74, func_800F0B50), tu_B8300 inlines them.
+    Unk_800F0B74() asm("func_800F0B74");
+    ~Unk_800F0B74();
 };
 SIZE_ASSERT(Unk_800F0B74, 0x1C);
 

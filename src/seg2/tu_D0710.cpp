@@ -1,23 +1,40 @@
 #include "common.h"
+#include "types/unk_800BB200.h"
 
-INCLUDE_RODATA("src/seg2/tu_D0710", D_800BB200);
+Unk_800BB200::~Unk_800BB200() {
+}
 
-INCLUDE_ASM("src/seg2/tu_D0710", func_80108330);
+Unk_800BB200::Unk_800BB200() {
+    kind = 0x27;
+    obj = NULL;
+}
 
-INCLUDE_ASM("src/seg2/tu_D0710", func_80108360);
+void Unk_800BB200::vfunc4(s32 dt) {
+}
 
-INCLUDE_ASM("src/seg2/tu_D0710", func_80108380);
+void Unk_800BB200::vfunc3() {
+}
 
-INCLUDE_ASM("src/seg2/tu_D0710", func_80108388);
+void Unk_800BB200::vfunc2(Unk_800BB200_Arg arg) {
+}
 
-INCLUDE_ASM("src/seg2/tu_D0710", func_80108390);
+void Unk_800BB200::func_80108398() {
+}
 
-INCLUDE_ASM("src/seg2/tu_D0710", func_80108398);
+void Unk_800BB200::vfunc1(s32 kind, Unk_800B9300* obj) {
+    this->kind = kind;
+    this->obj = obj;
+}
 
-INCLUDE_ASM("src/seg2/tu_D0710", func_801083A0);
+s32 Unk_800BB200::func_801083AC() {
+    return kind;
+}
 
-INCLUDE_ASM("src/seg2/tu_D0710", func_801083AC);
+void Unk_800BB200::vfunc6() {
+}
 
-INCLUDE_ASM("src/seg2/tu_D0710", func_801083B8);
+void Unk_800BB200::vfunc5() {
+}
 
-INCLUDE_ASM("src/seg2/tu_D0710", func_801083C0);
+// The destructor's atlas name.
+asm(".globl func_80108330\n.set func_80108330, _._12Unk_800BB200\n");

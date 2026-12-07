@@ -34,7 +34,7 @@ s32 Unk_800B72C0::vfunc27() {
     f32 y = 7.0f;
     u8 i = 0;
     Unk_801158A8* text = D_80129060;
-    text->unk8 = 0.8f;
+    text->scale = 0.8f;
     text->unk14 = 1;
     while (i < 16) {
         char buf[0x200];
@@ -56,9 +56,9 @@ s32 Unk_800B72C0::vfunc27() {
     func_800E6BBC();
     text->unk14 = 3;
     text->unkC = 1;
-    text->unk8 = 1.2f;
+    text->scale = 1.2f;
     text->func_801156B4("CONTROLLER PAK MENU", this, 5.0f, 9.0f, 1.5f);
-    text->unk8 = 1.0f;
+    text->scale = 1.0f;
     return 0;
 }
 #else
@@ -68,7 +68,7 @@ INCLUDE_ASM("src/seg2/tu_AEDE0", func_800E6A00);
 // Draws the free pages.
 static inline void drawFreePages(Unk_800B72C0* menu, Unk_801158A8* text) {
     char buf[0x20];
-    text->unk8 = 0.8f;
+    text->scale = 0.8f;
     sprintf(buf, "Free Pages %d", menu->freePages);
     text->unkC = 1;
     text->unk14 = 1;
@@ -81,7 +81,7 @@ void Unk_800B72C0::func_800E6BBC() {
     Unk_801158A8* text = D_80129060;
     text->unkC = 1;
     text->unk14 = 3;
-    text->unk8 = 0.8f;
+    text->scale = 0.8f;
     switch (state) {
         case 0:
             sprintf(buf, "Delete file?");
@@ -107,7 +107,7 @@ void Unk_800B72C0::func_800E6BBC() {
             sprintf(buf, "Paperboy save uses 1 note, 12 pages");
             text->func_801156B4(buf, this, 5.0f, -7.0f, 1.5f);
             text->unk14 = 3;
-            text->unk8 = 1.2f;
+            text->scale = 1.2f;
             text->func_801156B4("\x02:exit", this, 13.5f, -8.0f, 1.5f);
             text->unk14 = 2;
             text->func_801156B4("\x01:delete note", this, 0.0f, -8.0f, 1.5f);

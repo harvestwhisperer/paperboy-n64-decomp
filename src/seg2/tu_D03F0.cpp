@@ -1,13 +1,24 @@
 #include "common.h"
+#include "types/unk_800BAE30.h"
 
-INCLUDE_RODATA("src/seg2/tu_D03F0", D_800BAE30);
+Unk_800BAE30::~Unk_800BAE30() {
+}
 
-INCLUDE_ASM("src/seg2/tu_D03F0", func_80108010);
+Unk_800BAE30::Unk_800BAE30() {
+}
 
-INCLUDE_ASM("src/seg2/tu_D03F0", func_80108034);
+void Unk_800BAE30::vfunc24() {
+    Unk_800B9300::vfunc24();
+}
 
-INCLUDE_ASM("src/seg2/tu_D03F0", func_80108068);
+void Unk_800BAE30::vfunc26(s32 dt) {
+    Unk_800B9300::vfunc26(dt);
+}
 
-INCLUDE_ASM("src/seg2/tu_D03F0", func_80108084);
+void Unk_800BAE30::vfunc57() {
+    Unk_800B9300::vfunc57();
+}
 
-INCLUDE_ASM("src/seg2/tu_D03F0", func_801080A0);
+// The destructor's atlas name; the base destructor's asm name.
+asm(".globl func_80108010\n.set func_80108010, _._12Unk_800BAE30\n"
+    ".set _._12Unk_800B9300, func_80101DDC\n");
