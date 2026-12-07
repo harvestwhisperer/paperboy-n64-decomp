@@ -506,3 +506,23 @@ Open from phase 6:
   - [ ] `Unk_801422F8` (the movie) shares `unk_8012CB00.h` with the movie set
 - [ ] Later passes: the 322 asm functions (most in seg2) and the 395 drafts (phase 10)
 
+## 8. Identification
+- [x] Pass 7: naming (9 workers, `research/decomp/pass7.md`; proposals in
+  `research/naming/pass7_*.tsv`, decisions in `pass7_overrides.tsv`, merge in
+  `research/decomp/pass7_merge_notes.md`). Best educated guesses, `tentative` unless a string or
+  the SDK names it. Applied: 735 free functions and data, 3868 method/slot rows (with the
+  compiler's mangled names, `tools/atlas/method_rename.py`), 323 classes
+  (`atlas.py class-rename --map`), 321 of 327 game TUs (`atlas.py tu-rename --map`).
+  Left: 487 `func_` (local copies, unknown flag accessors, empty stubs), 14 `Unk_` classes,
+  6 TUs, 86 `.data`/`.bss` labels; `.rodata` labels of asm-only functions become literals.
+  - [ ] Type unifications: GolTiledSurfaceSet into GolImageDatabase, `Unk_80003018` into
+    N64Material, `Unk_800CAA20` into TrackObj, `Unk_80129DA0_Arg` into VertexColorAdjust,
+    `Unk_801476D4` into DirectionalLight, ParrotDriver (GolStream), PeacockContext
+    (GolRenderDevice), PossumInfo (unused); `func_8002EB00`/`EB08` declared in two classes
+  - [ ] Field names the workers proposed (pass7_merge_notes.md): phase 9
+  - [ ] Notes the workers found wrong (chase camera, poses, LOD models, pause/resume, ...)
+  - [ ] Data owners: `D_80129040`, `D_80127680`, `D_80127710`, `D_801282C0`; the tutorial texts'
+    `.rodata` cut (0x800B8040); `D_80129690` as a segsym
+  - [ ] Methods that are also `extern "C"` functions (`func_80107500`, `func_8012110C`,
+    `func_800BD7E0`, `func_8012100C`): one declaration each
+

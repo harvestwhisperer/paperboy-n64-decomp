@@ -1,0 +1,73 @@
+kind	old	new	status	why
+vslot	Unk_80003BF8::vfunc1	init	tentative	Unk_80003E38's loads genmidi banks and calls MusInitialize(channels)
+vslot	Unk_80003BF8::vfunc2	shutdown	tentative	stops all music, frees lists and banks
+vslot	Unk_80003BF8::vfunc3	pauseAll	tentative	Unk_80003E38's sets paused and pauses every music bank and sound bank
+vslot	Unk_80003BF8::vfunc4	resumeAll	tentative	clears paused and resumes every music bank and sound bank
+vslot	Unk_80003BF8::vfunc5	createMusicBank	tentative	new Unk_80003EC0 pushed on unk68
+vslot	Unk_80003BF8::vfunc6	destroyMusicBank	tentative	unlinks and deletes a music bank
+vslot	Unk_80003BF8::vfunc7	createSoundBank	tentative	new Unk_80004100 pushed on unk6C
+vslot	Unk_80003BF8::vfunc8	destroySoundBank	tentative	unlinks and deletes a sound bank
+vslot	Unk_80003BF8::vfunc9	createListener	tentative	new Unk_8003C700 listener
+vslot	Unk_80003BF8::vfunc10	destroyListener	tentative	deactivates, unlinks and deletes a listener
+vslot	Unk_80003BF8::vfunc13	update	tentative	per frame, each sound bank updates for the active listeners
+class	Unk_80003BF8	AudioDriver	tentative	the audio driver interface MusAudioDriver implements (listeners, music banks, sound banks)
+class	Unk_80003BA0	Song	tentative	the song interface Unk_80004028 implements (play, stop, pause, resume, volume, pan, tempo)
+vslot	Unk_80003BA0::vfunc1	play	tentative	Unk_80004028's MusStartSong (arg: loop)
+vslot	Unk_80003BA0::vfunc2	stop	tentative	Unk_80004028's stops the song
+vslot	Unk_80003BA0::vfunc3	pause	tentative	fades out and MusHandlePause
+vslot	Unk_80003BA0::vfunc4	resume	tentative	MusHandleUnPause and restores the volume
+vslot	Unk_80003BA0::vfunc5	isPlaying	tentative	flags & 2
+vslot	Unk_80003BA0::vfunc6	setVolume	tentative	volume 0..1 scaled to 0..0x100
+vslot	Unk_80003BA0::vfunc7	setPan	tentative	pan scaled to 0..0x100
+vslot	Unk_80003BA0::vfunc9	setTempo	tentative	MusHandleSetTempo
+vslot	GolNameTable::vfunc3	clear	tentative	frees the entries (GolMovieSet's override frees everything)
+class	Unk_800316E4	GolBspModelEntity	tentative	GolModelEntity with a bsp tree per model slot (movie strings: "Unable to find bsp model")
+class	Unk_800BCC90	BspTree	tentative	BSP visibility tree of the scene (.bdb): split nodes, leaf boxes, visible-leaf list
+class	Unk_800BC330	BspWorldObject	tentative	WorldObject drawn as its GolBspModelEntity
+method	func_80115D10	createBsp	tentative	WorldObjectFactory: new BspWorldObject, loaded
+func	func_8011EC68	BspTree_SetHeapId	tentative	sets the heap id the tree arrays allocate from
+data	D_801295A0	gBspTreeHeapId	tentative	heap id of the bsp tree arrays (-1: default)
+tu	src/seg2/tu_DDCC0	src/seg2/bsp_world_object	tentative	holds BspWorldObject
+tu	src/seg2/tu_E5930	src/seg2/gol_bsp_model_entity	tentative	holds GolBspModelEntity
+tu	src/seg2/tu_E5AB0	src/seg2/bsp_tree	tentative	holds BspTree
+class	Unk_801476D4	-		same layout as DirectionalLight (Unk_800263C0): fold
+method	func_8002EB00	-		declared in two unrelated classes
+method	func_8002EB08	-		declared in two unrelated classes
+method	func_80009350	open	tentative	initialises the music player with N channels, loads GAMEMSC
+method	func_800092F8	close	tentative	stops, frees the group, shuts the player down
+method	func_800DED84	setup	tentative	resets the state and makes the HUD; every game state calls it after new
+method	func_800F0C80	setup	tentative	allocates numObjects/numDescs entries
+method	func_800F45E8	setup	tentative	clears the list and makes the 200-entry name table
+method	func_800225CC	getRotationRows	tentative	the three rotation rows
+method	func_8002BDA0	fillBuffers	tentative	fills both buffers with a colour (endScene spins on it after reset)
+method	func_800383C0	drawQuad	tentative	matrix, material, TLUT, then per frame a tile load and two triangles
+method	func_80135E84	getSliderValue	tentative	the value
+method	func_80135E90	setSliderValue	tentative	sets the value and changed
+vslot	Unk_800B8BC8::vfunc28	startObject	tentative	starts the object (the object table's startObjects runs it)
+vslot	Unk_800BB200::vfunc3	begin	tentative	starts the motion
+vslot	Unk_801296E8::vfunc2	begin	tentative	starts the element
+vslot	Unk_8012C960::vfunc5	begin	tentative	starts the event
+func	func_8002BECC	N64FrameBuffer_SetHeapId	tentative	static setter of the buffer heap id
+func	func_8002C2CC	N64FontSet_SetHeapId	tentative	static setter of the arrays' heap id
+func	func_8002DFF0	N64TiledSurfaceSet_SetHeapId	tentative	static setter of the surface array heap id (tu_7FE0 calls it)
+func	func_80039A94	N64TextureSet_SetHeapId	tentative	static setter of the texture array heap id (tu_7FE0 calls it)
+func	func_8002E874	N64MaterialSet_SetHeapId	tentative	static setter of the material array heap id (tu_7FE0 calls it)
+func	func_800FA860	GameObject_IsActive	tentative	GAMEOBJ_ACTIVE
+func	func_800FAA38	GameObject_GetNext	tentative	next instance of its description
+func	func_800FAA44	GameObject_SetNext	tentative	sets next
+vslot	Unk_80000BF8::vfunc2	createScene	tentative	M1; new N64Scene
+vslot	Unk_80000BF8::vfunc3	createTextureSet	tentative	M1; new N64TextureSet
+vslot	Unk_80000BF8::vfunc5	createModel	tentative	M1; new N64Model
+vslot	Unk_80000BF8::vfunc6	createSkeleton	tentative	M1; new N64Skeleton
+vslot	Unk_80000BF8::vfunc9	createOffscreenDevice	tentative	M1; new N64OffscreenDevice
+vslot	Unk_80000BF8::vfunc10	createTiledSurface	tentative	M1; new N64TiledSurface
+vslot	Unk_80000BF8::vfunc13	createTiledSurfaceSet	tentative	M1; new N64TiledSurfaceSet
+vslot	Unk_80000BF8::vfunc14	createFontSet	tentative	M1; new N64FontSet
+vslot	Unk_80000BF8::vfunc15	destroyScene	tentative	M1; deletes what createScene made
+vslot	Unk_80000BF8::vfunc16	destroyTextureSet	tentative	M1; mirror of createTextureSet
+vslot	Unk_80000BF8::vfunc18	destroyModel	tentative	M1; mirror of createModel
+vslot	Unk_80000BF8::vfunc19	destroySkeleton	tentative	M1; mirror of createSkeleton
+vslot	Unk_80000BF8::vfunc22	destroyOffscreenDevice	tentative	M1; mirror of createOffscreenDevice
+vslot	Unk_80000BF8::vfunc23	destroyTiledSurface	tentative	M1; mirror of createTiledSurface
+vslot	Unk_80000BF8::vfunc26	destroyTiledSurfaceSet	tentative	M1; mirror of createTiledSurfaceSet
+vslot	Unk_80000BF8::vfunc27	destroyFontSet	tentative	M1; mirror of createFontSet
