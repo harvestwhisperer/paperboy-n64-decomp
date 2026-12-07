@@ -664,3 +664,19 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   its callers mask or sign-extend the result themselves (`func_800EC374` keeps
   `return (u8)...`; `func_80100FF0` returns `s8` straight from an `s32` array, and its callers'
   `sll`/`sra` need no cast).
+- A float constant the ROM loads once into `$f20` before a loop (two stores of `1.0f` per
+  iteration) is a local set before the loop (`f32 one = 1.0f;`); the literal written at each
+  store is reloaded every iteration (`func_80144BEC`).
+- A compiler-made local copy of a class's implicit destructor (`_._12Unk_80001910`, a leaf parser
+  constructed with `new`) sits in the `#pragma implementation` inline tail by where the class's
+  header is included: including it between two inline definitions puts the destructor between
+  their bodies; its vtable copy still comes before the TU's own vtable (`tu_10B520`).
+- A lookup `if (table.entries) return find(name); return NULL;` lays the `NULL` out first; the
+  ROM's call, `j` over a zero, came from `GolNameTable* names = &table; T* r; if
+  (names->entries != NULL) r = find(name); else r = NULL; return r;` (`func_80147458`).
+- `for (i = 0; i < n; i++) { next(); char* name = (char*)&names[i]; strncpy(name, ...); }` keeps
+  the loop top-tested, as the ROM's name-list readers are; `strncpy(&names[i++], ...)` without
+  the body-local rotates it (`func_80146C50`).
+- Switch cases that end in the same code are separate in the ROM when each repeats it (only the
+  last statements are cross-jumped); falling through from one case into the next shares more and
+  makes the function shorter (`func_80143E14`, cases 0x33/0x2C).

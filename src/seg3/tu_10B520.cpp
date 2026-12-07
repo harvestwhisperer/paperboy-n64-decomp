@@ -1403,11 +1403,6 @@ static inline void setOrientation(GolCameraBase* camera, f32* dir, f32* up) {
     camera->flags |= 1;
 }
 
-// The animation set of an animated entity's model slot 0.
-static inline Unk_80000FA0* animSetOf(Unk_80001820* entity) {
-    return entity->animSet[0];
-}
-
 // Sets camera i up from its description: clip planes, field of view, placement, the animated
 // entity it follows (and that entity's first animation); a named camera goes into the name table.
 #ifdef NON_MATCHING
