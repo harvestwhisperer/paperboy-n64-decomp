@@ -435,7 +435,7 @@ void Unk_800B4F90::func_800D3754(Vec3f* v) {
     unk448 = *v;
 }
 
-void Unk_800B4F90::func_800D3774(s32 value) {
+void Unk_800B4F90::func_800D3774(f32 value) {
     unk454 = value;
 }
 

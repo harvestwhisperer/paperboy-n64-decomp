@@ -78,7 +78,7 @@ class Unk_800B4F90 : public Unk_800B4B20 {
     /* 0x438 */ f32 unk438;
     /* 0x43C */ Vec3f unk43C;
     /* 0x448 */ Vec3f unk448;
-    /* 0x454 */ s32 unk454;
+    /* 0x454 */ f32 unk454;
     /* 0x458 */ Unk_800B9300* unk458;
     /* 0x45C */ s32 unk45C;
     /* 0x460 */ s32 unk460;
@@ -125,7 +125,7 @@ class Unk_800B4F90 : public Unk_800B4B20 {
     void func_800D3714(Vec3f* out) asm("func_800D3714");
     void func_800D3734(Vec3f* v) asm("func_800D3734");
     void func_800D3754(Vec3f* v) asm("func_800D3754");
-    void func_800D3774(s32 value) asm("func_800D3774");
+    void func_800D3774(f32 value) asm("func_800D3774");
     void func_800D377C(Vec3f* v) asm("func_800D377C");
     void func_800D379C(f32 value) asm("func_800D379C");
     s32 func_800D37B0() asm("func_800D37B0");

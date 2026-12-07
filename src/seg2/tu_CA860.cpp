@@ -179,8 +179,8 @@ void Unk_800BA688::vfunc28() {  // differs: unverified draft (register use and o
                 f32 out;
                 unk518 = 0;
                 items->func_80112260(&unk518, p, &unk500, &unk50C, &out);
-                FIELD(f32, D_8012765C, 0x454) = out;
-                FIELD(Vec3f, D_8012765C, 0x448) = unk500;
+                D_8012765C->unk454 = out;
+                D_8012765C->unk448 = unk500;
                 break;
             }
         }
@@ -282,7 +282,7 @@ void Unk_800BA688::func_80103200() {
     s32 r = 0;
     s32 ok = 0;
 
-    if (FIELD(s32, D_801282B0, 0x60) != 0 && D_801274D0->running != 0) {
+    if (D_801282B0->unk60 != 0 && D_801274D0->running != 0) {
         ok = (u32)vars[3] > 0;
     }
     if (left) {
@@ -541,7 +541,7 @@ void Unk_800BA688::vfunc54(Unk_800B8BC8* other) {  // differs: unverified draft 
             tricks.func_801075A4();
             fx = (Unk_800BC8F8*)func_800F97B8(name);
             if (fx != NULL) {
-                switch (FIELD(s32, D_8012765C, 0x2B4)) {
+                switch (D_8012765C->gear) {
                     case 0:
                         fx->unk20 = 1.5f;
                         fx->unk28 = 2.0f;
@@ -747,7 +747,7 @@ void Unk_800BA688::func_80105D84() {
             r->func_800CFAE4(0);
         }
     }
-    FIELD(Unk_800B55D8*, D_80127700, 0x8)->vfunc2();
+    D_80127700->handlers[1]->vfunc2();
     func_8010335C();
     func_800FB8D0(0x37);
 }
