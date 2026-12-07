@@ -358,27 +358,25 @@ Open from phase 6:
   | S5 | seg2 `tu_E1460` effects, `Master.EDB` | 145 (+28) | 11 | 22: `tu_E0240` (17), five float-heavy |
 
   Open from pass 3:
-  - [ ] Cut `tu_E5AB0` at 0xE7450 (`GolBoundedEntity`: the parser's local destructor and inline
-    accessors come before its ordinary functions); `tu_E4630` (two record classes) has no section
+  - [x] Cut `tu_E5AB0` at 0xE7450 (`GolBoundedEntity`, now `tu_E7450`; pass 4); `tu_E4630` (two record classes) has no section
     evidence
   - [ ] Static constructor/destructor pairs: cc1pln64 `-O2` emits `_GLOBAL_.D` before
     `_GLOBAL_.I`, the ROM has the constructor first (four pairs in main); only `-O3`/
     `-finline-functions` flips it, and that reverses the whole TU
-  - [ ] Types to unify: `Unk_801274A0` is `Unk_800CE964`; `Unk_800CAA20` (S5's view) is
+  - [ ] Types to unify: ~~`Unk_801274A0` is `Unk_800CE964`~~ (pass 4); `Unk_800CAA20` (S5's view) is
     probably `Unk_800C87D8`; `Unk_800300CC` is `Unk_800BCC90` and `Unk_8011DC28_Node` its
     `_Leaf`; rename the types `Unk_80024F30` → `Unk_800BCE78` and `Unk_800316E4` → `Unk_800BCB00`;
-    `Unk_80002AC8` derives from `Unk_800BCE78`; `Unk_80128FD8` (the player) derives from
-    `Unk_800B4700` (vptr 0x30; +0 the listener position, flags at 0x94); `func_800CAAAC`'s colour
+    `Unk_80002AC8` derives from `Unk_800BCE78`; ~~the player derives from `Unk_800B4700`~~ (pass 4:
+    `Unk_80128FD8 : Unk_800B9300 : Unk_800B8BC8 : Unk_800B4700`); `func_800CAAAC`'s colour
     has a constructor (S4; S1's `Unk_801215CC`?), declared `ColorRGBA` for now
   - [ ] Class changes: `Particle` age/lifetime/material/next at 0x34–0x40; `GolMaterial::unk14`
     an 8-byte name copied as a struct; `GolMaterial::func_80020FA4`'s context is the device;
     `GolApp::unk78` is a `GolRenderDevice*`; `GolModelEntity::overrideAnim[0]` a
     `GolModelMaterialTable*`; `Unk_8011AFC4` `char name[8]` at 0x14; `GameSubContext` 0x12C a
-    flag; `Unk_800023D0::vfunc11`'s return; `Unk_800CDEF0`'s fields for `tu_8F7D0`; globals
-    `D_80127950` (`Unk_800DA834*`), `D_801274D0` (`Unk_800B49A4*`), `func_800081A0`
-    (`Unk_800B1938*`)
-  - [ ] Data owners: `D_80129580` is `tu_E3450`'s, `D_80129590` `tu_E4DB0`'s, `D_801294E0`
-    probably `tu_DDF60`'s; `D_800B1930` is the tail of `tu_85BC0`'s jump table;
+    flag (pass 4); `Unk_800023D0::vfunc11`'s return; ~~`Unk_800CDEF0`'s fields, `D_80127950`
+    (`Unk_800DA834*`), `D_801274D0` (`Unk_800CFBA0*`, not `Unk_800B49A4`)~~ (pass 4);
+    `func_800081A0` (`Unk_800B1938*`)
+  - [ ] Data owners: ~~`D_80129580`, `D_80129590`, `D_801294E0`, `D_800B1930`~~ (pass 4);
     `D_8006F5F8` (boot stack end) as `D_8006D5F8 + 0x2000` in `boot/entry.s`
   - [ ] Vtable homes: `_vt.12Unk_800031C0` moves to `tu_38BD0` (its key function), then
     `tu_39890`'s `vfunc1` and `.data`; `tu_318E0`'s pal 1.0f literal between its vtables
@@ -389,6 +387,71 @@ Open from phase 6:
     literal that ends mid-word (needs `RODATA_JUNK` first); `gen_c --check` should count an
     implicit destructor as defined with its class's vtable; modern-asn64 flushes `li.s` floats
     per function (ASN64 may pool them later)
-- [ ] Later passes: the rest of seg2 (1,880 functions: the player and round `tu_BFF50`/`tu_C2F00`/
-  `tu_CA860`, the UI hub `tu_A2C70`, menus, game objects, physics/camera) and seg3 (710)
+- [x] Pass 4: the rest of seg2 (10 workers, `research/decomp/pass4.md`). Game code is 4,169 / 5,539
+  functions matched (75.3%, was 51.4%), 49.0% of code bytes (was 36.0%), 348 `NON_MATCHING`
+  drafts; 178 game TUs fully matched (was 145). Asm left: main 10, seg2 302, seg3 710. One cut:
+  `tu_E5AB0` → `+tu_E7450` (`GolBoundedEntity`). Merged with 243 renames (vtables, constructors,
+  destructors, inline members), after which 86 drafts that only waited for their names are C++
+  (tu_B00E0's cheats whole). seg2's class tree is known: the game-object base `Unk_800B8BC8`
+  (tu_BFF50, on `Unk_800B4700`), the script-driven round object `Unk_800B9300` (tu_C2F00) and its
+  subclasses (the player `Unk_80128FD8`, tu_CA860; the behaviour and effect classes tu_CFE20..
+  tu_D9810), the UI element base `Unk_800B7570` (tu_AFA30) and the screen manager
+  `Unk_800B6950`, the object manager `Unk_800B8730`, object descriptions `Unk_800C79C0`/
+  `Unk_800F537C`, the route `Unk_800F7678`, the round clock `Unk_800CFBA0`, input handlers
+  `Unk_800B55D8` and camera drivers `Unk_800B4B20`. Corrections to the plan's map: tu_9E530 is the
+  player's controls, tu_D9920 the path class. Merges were done one branch at a time by a merge
+  agent (`research/decomp/merge_brief.md` pattern: the owner's header wins, the other side's code
+  takes its names, casts where types still differ)
+
+  | Worker | Subsystem | Matched | Drafts | Still asm |
+  |---|---|---|---|---|
+  | L | pass 3 leftovers, services, cut, seg2 open items | 237 of 308 in its TUs | 35 | 36 not started (`tu_8BA90` 14, `tu_88A80` 5 on seg3 classes, ...) |
+  | P | physics, camera, input | 154 | 22 | 7 (three physics steps of 500–800 lines) |
+  | U1 | the UI hub, Controller Pak menus | 123 | 28 | 44 (HUD drawing, screen manager, 15 factories) |
+  | U2 | menus, headlines, cheats, UI commands | 92 | 8 | 79 (`tu_9F5C0`/`tu_9F7C0` 42, `tu_9FDA0` handlers 31) |
+  | U3 | menu items, Controller Pak menu, tutorial, route map | 113 | 19 | 32 (`tu_A80B0`) |
+  | G | game objects, collision grid, ground queries | 116 | 20 | 31 (`tu_BA380` factories) |
+  | R1 | game-object base, object lists | 132 | 10 | 51 (47 in-class accessors, 4 in-class ctors/dtors) |
+  | R2 | round object, descriptions, route | 174 | 51 | 1 (the 0x3568-byte script interpreter) |
+  | R3 | the player, its controls | 176 | 7 | 6 (update, throw, events, physics step) |
+  | E | behaviour/effect classes, path, text drawer | 163 | 27 | 15 |
+
+  Open from pass 4:
+  - [ ] Class names against the rule (rename the class, then its atlas rows): the player
+    `Unk_80128FD8` → `Unk_800BA688` (vtable), `Unk_800EB46C` → `Unk_800EB3C8`, `Unk_800EAEE4` →
+    `Unk_800EAE7C`, `Unk_800F7678` → `Unk_800F79A8` (constructors; no vtables)
+  - [ ] Types to unify (casts the merges left; `research/decomp/pass4_merge_notes.md` lists each): `Unk_800CEAC0`
+    is `Unk_800F1B78`; `Unk_800F252C` is `Unk_800B9300`; `Unk_800F3CE8` is `Unk_800C6CA0`;
+    `Unk_800BC6D0_Owner`, `Unk_8004C158_Owner`, `Unk_80113994_Parent` are `Unk_800B8BC8`;
+    `D_80128710` (`Unk_800F537C*`), `D_801286E0` (`Unk_800B8730*`) still `void*`;
+    `Unk_800CFC7C::arg` is its owning `Unk_800B9300*`; `Unk_800B9300::target` is an
+    `Unk_800B9300*`; `Unk_800B8BC8::props` is the record's properties block
+    (`Unk_800B7570_Props` for UI elements, whose `func_800E7990`/`func_800E7A18` are its methods);
+    the UI element's words at 0x4B..0x55 and 0x7C (inside `link`/`blobs`, `FIELD()` in tu_AFA30);
+    `func_80100FF0` returns `s8`, `func_800EC374` `u8`; `Unk_80113180::count` is read as a byte at
+    0xF; `Unk_800F7678` `thresholds` is `s8[5]`; `D_80127670->func_800D4450` takes `Vec3f*`;
+    `Unk_80004458_Entry` (`unk0` an `InputDevice*`, button at 6) and `InputDevice::Callback` is
+    `Unk_80004458_Base`
+  - [ ] `#pragma interface`/`implementation` layouts: tu_BFF50 switches to the ROM's layout once
+    `func_800F9BF8`/`func_800F9EEC` match (frees 51 accessors; `vfuncNN__12Unk_800B8BC8` aliases
+    go); tu_B4920 needs `Unk_800EF238_Entry` out of the interface header; `Unk_800B72C0`,
+    `Unk_800B78B0`, `Unk_800B7DD8`, `Unk_800B1938`, `Unk_800BC810` vtables land in the wrong place
+    when compiled; tu_8FDA0's inline setters `func_800C867C`..`func_800C87AC` (pass 3)
+  - [ ] TU sections: tu_CA860's `.rodata` starts at 0x800B9CC0 (a `D_800B9CC0` row), tu_B2220's at
+    0x800B8040 (its step texts); `D_80127680` (in tu_9C470's piece, used only by tu_9D0B0's data);
+    the owner of `pad/seg2_801294E4` (0x8C zero bytes); tu_86D20's `.rodata` starts 8-aligned
+  - [ ] Asm left in seg2 (302) by blocker: `tu_A80B0` (`GameSubContext` 0x188 a float, 0x18C/0x1A4
+    `Vec3f`s; `Unk_800CAFA0` 0xBC; the render device behind `GolApp::unk78`); `tu_9F5C0`/`tu_9F7C0`
+    (subclasses of `Unk_800B7570`, now merged); `tu_A2C70`'s and `tu_BA380`'s factories (seg3
+    classes); the big state machines (`func_800FBA94`, `func_80109894`, tu_CA860's four, tu_98F50's
+    three); L's ten unstarted TUs
+  - [ ] Tools: `atlas.py rename` rewrites a method's C++ name to its mangled name (fix the tool);
+    `reconcile` takes ~10 minutes (1,182 regexes per file); `merge_resolve.py header` re-adds free
+    declarations of functions that became methods (`tools/drop_free_decls.py` removes them after);
+    `obj_fit --apply` skips junk tails of 0x10 bytes or more; `compare_func` compares at linked
+    addresses, so one grown function shifts every later comparison (a per-function compare
+    against the ROM bytes); m2c: labels in delay slots, `this` dropped on methods, calls through
+    vtables at non-zero vptr offsets
+- [ ] Later passes: seg3 (710 functions in 35 TUs: `tu_10B520`, `tu_F5C80` largest), seg2's 302
+  and the 348 drafts (phase 10)
 
