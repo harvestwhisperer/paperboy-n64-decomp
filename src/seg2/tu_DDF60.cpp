@@ -10,6 +10,8 @@
 #include "src/main/tu_7FE0.h"
 #include "src/seg2/tu_DDF60.h"
 
+Unk_800BC3F0* D_801294E0 = NULL;
+
 void Unk_800BC3F0::func_80115B80(Unk_800BC580* obj) {
     delete obj;
 }

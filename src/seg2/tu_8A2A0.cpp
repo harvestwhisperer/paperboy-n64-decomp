@@ -1,4 +1,5 @@
 #include "common.h"
+#include "types/unk_800CFBA0.h"
 #include "types/app.h"
 #include "types/game.h"
 #include "types/unk_8004b74c.h"
@@ -50,7 +51,7 @@ void Unk_800B1E60::vfunc3() {  // differs: levelName's address kept in a saved r
     ui->vfunc6();
     unk1C = new Unk_801158A8;
     func_80113A40(unk1C, 1, 1);
-    func_800CFAE4(D_801274D0, 1);
+    D_801274D0->func_800CFAE4(1);
     N64ControllerSystem* controllers = D_8006AB04->unk48->vfunc13();
 #if defined(VERSION_PAL)
     if (!D_80127954->func_800E6510()) {

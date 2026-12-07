@@ -2,7 +2,7 @@
 #include "types/unk_80111504.h"
 #include "types/unk_80128FD8.h"
 #include "types/unk_800B9300.h"
-#include "types/unk_800B49A4.h"
+#include "types/unk_800CFBA0.h"
 #include "types/unk_800BC418.h"
 #include "types/unk_800BC6D0.h"
 #include "types/unk_800BC8F8.h"
@@ -173,9 +173,9 @@ void Unk_800B9300::func_800FAFEC() {  // differs: the timer array's construction
         timers = new Unk_800CFC7C[timerCount];
         u8* src = (u8*)script->unk28;
         for (u32 i = 0; i < timerCount; i++) {
-            timers[i].func_800CFC24(src);
+            timers[i].func_800CFC24((Unk_800CFC7C*)src);
             src += 0x1C;
-            timers[i].owner = this;
+            timers[i].arg = (s32)this;
         }
     }
     varCount = script->count1C;
@@ -1100,7 +1100,7 @@ void Unk_800B9300::vfunc42() {
     u32 i = 0;
     if ((flags >> 4) & 1) {
         for (; i < timerCount; i++) {
-            Unk_800B49A4* clock = (Unk_800B49A4*)D_801274D0;
+            Unk_800CFBA0* clock = D_801274D0;
             clock->func_800CF2D0(&timers[i], -slowFrames);
         }
     }
@@ -1115,7 +1115,7 @@ void Unk_800B9300::vfunc41(s32 frames, f32 rate) {
     slowRate = rate;
     slowFrames += frames;
     for (; i < timerCount; i++) {
-        Unk_800B49A4* clock = (Unk_800B49A4*)D_801274D0;
+        Unk_800CFBA0* clock = D_801274D0;
         clock->func_800CF2D0(&timers[i], frames);
     }
     flags |= 0x10;
@@ -1146,7 +1146,7 @@ void Unk_800B9300::func_80100DC4(Unk_800F7678_Entry* slot) {
 void Unk_800B9300::vfunc59(u8 kind) {
     switch (kind) {
         case 9:
-            if (((Unk_800B49A4*)D_801274D0)->unk34 != 0) {
+            if (D_801274D0->running != 0) {
                 *(s32*)&D_80128630->pad0[0x14] = 1;
             }
             break;
@@ -1443,7 +1443,7 @@ void Unk_800B9300::func_801018B4(s32 key) {
 
 // A message from the dispatcher: runs the handler of its key with its sender and object.
 void Unk_800B9300::vfunc20(Unk_800CB950 msg) {
-    if (((Unk_800B49A4*)D_801274D0)->func_800CFB3C() == 0) {
+    if (D_801274D0->func_800CFB3C() == 0) {
         sender = msg.a;
         other = (Unk_800B9300*)msg.b;
         func_800FB8D0(msg.c);

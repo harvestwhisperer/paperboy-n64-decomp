@@ -221,7 +221,7 @@ void Unk_800D8A54::func_800D8C78(const char* name) {
 // Handler 0x6B.
 #ifdef NON_MATCHING
 void func_800D8C94(u32 arg) {  // differs: v0/v1 swapped in the modulo
-    func_800CE81C(D_801274A0, arg % 3);
+    D_801274A0->func_800CE81C(arg % 3);
     D_8006AB10->func_80008938();
 }
 #else
@@ -307,7 +307,7 @@ INCLUDE_ASM("src/seg2/tu_9FDA0", func_800D93D4);
 
 // Handler 0x69: the music volume.
 void func_800D945C(u8 volume) {
-    func_800CE780(D_801274A0, volume);
+    D_801274A0->func_800CE780(volume);
     D_80076D20->func_8004B898(volume);
 }
 

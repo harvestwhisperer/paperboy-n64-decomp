@@ -21,6 +21,7 @@
 #include "src/main/tu_8660.h"
 #include "src/seg2/tu_94390.h"
 #include "src/seg2/tu_967F0.h"
+#include "types/unk_800CFBA0.h"
 #include "src/seg2/tu_97030.h"
 #include "src/seg2/tu_98F50.h"
 #include "src/seg2/tu_9C470.h"
@@ -128,7 +129,7 @@ s32 Unk_80128FD8_Tricks::func_8010269C() {  // differs: the award block and the 
                 continue;
             }
             pts = t->points;
-            func_800CF558(D_801274D0, t->sfx);
+            D_801274D0->func_800CF558(t->sfx);
             func_80107500(t->label, pts, t->sfx);
             name = t->name;
             break;
@@ -167,7 +168,7 @@ void Unk_80128FD8::vfunc28() {  // differs: unverified draft (register use and o
     s8 a;
     s8 b;
 
-    if (FIELD(s32, D_801274A0, 0x4) == 0) {
+    if (D_801274A0->difficulty == 0) {
         switch (D_8006AB10->unkE4) {
             case 1:
             case 3:
@@ -185,19 +186,19 @@ void Unk_80128FD8::vfunc28() {  // differs: unverified draft (register use and o
     }
     Unk_800B9300::vfunc28();
     speed = 1.5f;
-    if (FIELD(s32, D_801274A0, 0x4) == 0) {
+    if (D_801274A0->difficulty == 0) {
         speed = 2.0f;
     }
     func_8000D270(unk1E0, "gopapr");
     list = ((Unk_800F537C*)D_80128710)->func_800F5120(unk1E0);
     first = (Unk_800B9300*)list->func_800F4854();
-    if (FIELD(s32, D_80128620, 0x280) != 0) {
+    if (D_80128620->sunday != 0) {
         first->vfunc56(4.0f);
     } else {
         first->vfunc56(speed);
     }
     for (o = first; o != NULL;) {
-        if (FIELD(s32, D_80128620, 0x280) != 0) {
+        if (D_80128620->sunday != 0) {
             o->func_800F9FCC(o->func_800F9FEC() * 4.0f);
         }
         o->flags |= 0x10000;
@@ -246,10 +247,10 @@ void Unk_80128FD8::vfunc28() {  // differs: unverified draft (register use and o
         D_8006AB10->func_80008EA0();
     }
     func_800FEFFC(1);
-    if (FIELD(s32, D_801274A0, 0x18) == 0) {
+    if (D_801274A0->unk18 == 0) {
         func_800F92BC(0x200);
     }
-    if (FIELD(s32, D_80128620, 0x278) != 0) {
+    if (D_80128620->little != 0) {
         func_800F9FCC(func_800F9FEC() * 0.5f);
     }
 }
@@ -280,7 +281,7 @@ void Unk_80128FD8::func_80103200() {
     s32 r = 0;
     s32 ok = 0;
 
-    if (FIELD(s32, D_801282B0, 0x60) != 0 && FIELD(s32, D_801274D0, 0x34) != 0) {
+    if (FIELD(s32, D_801282B0, 0x60) != 0 && D_801274D0->running != 0) {
         ok = (u32)vars[3] > 0;
     }
     if (left) {
@@ -421,7 +422,7 @@ void Unk_80128FD8::func_80104744(s32 a1) {  // differs: unverified draft (vector
     Unk_800B8BC8* shadow;
 
     vfunc30(&dir, &up);
-    if (func_800CFB3C(D_801274D0) == 0 && func_80106140() != 0) {
+    if (D_801274D0->func_800CFB3C() == 0 && func_80106140() != 0) {
         shadow = (Unk_800B8BC8*)D_80127310->func_800CC3B8("SHAD");
         if (!(shadow->flags & 1)) {
             shadow->func_800FA544();
@@ -713,7 +714,7 @@ void Unk_80128FD8::vfunc44(s32 id) {
 // vfunc22: the base's, with the model name "SCPGIRL" (the girl) in game mode 1.
 void Unk_80128FD8::vfunc22() {
     desc->unk10[0] = 0;
-    if (FIELD(s32, D_801274A0, 0x18) == 1) {
+    if (D_801274A0->unk18 == 1) {
         func_8000D270(desc->unk10, "SCPGIRL");
     }
     Unk_800B8BC8::vfunc22();
@@ -737,12 +738,12 @@ s32 Unk_80128FD8::func_80105D48() {
 void Unk_80128FD8::func_80105D84() {
     actions = 0;
     if (unk1C0 != 0) {
-        s32 r;
+        Unk_800CFBA0* r;
         D_80076B50->func_8004B5C0();
         r = D_801274D0;
         unk1C0 = 0;
-        if (func_800CFB3C(r) != 0) {
-            func_800CFAE4(r, 0);
+        if (r->func_800CFB3C() != 0) {
+            r->func_800CFAE4(0);
         }
     }
     FIELD(Unk_800B55D8*, D_80127700, 0x8)->vfunc2();
@@ -814,21 +815,21 @@ void Unk_80128FD8::func_80105FE4() {
 
 // Ends the pause: resumes the music and the round.
 void Unk_80128FD8::func_80106040() {
-    s32 r;
+    Unk_800CFBA0* r;
 
     D_80076B50->func_8004B5C0();
     r = D_801274D0;
     unk1C0 = 0;
-    if (func_800CFB3C(r) != 0) {
-        func_800CFAE4(r, 0);
+    if (r->func_800CFB3C() != 0) {
+        r->func_800CFAE4(0);
     }
 }
 
 // Starts a pause when the round allows one: pauses the music and the round.
 void Unk_80128FD8::func_80106098() {
-    if (FIELD(s32, D_801274D0, 0x34) != 0) {
+    if (D_801274D0->running != 0) {
         D_80076B50->func_8004B5FC();
-        func_800CFAE4(D_801274D0, unk1C0 = 1);
+        D_801274D0->func_800CFAE4(unk1C0 = 1);
     }
 }
 
@@ -888,7 +889,7 @@ static inline s32 Player_canThrow(Unk_80128FD8* p) {
 void Unk_80128FD8::func_80106268() {
     if (unk190 != 0) {
         unk190 = 0;
-        if (func_800CFB3C(D_801274D0) == 0) {
+        if (D_801274D0->func_800CFB3C() == 0) {
             func_800FB8D0(0x85);
         }
         actions &= ~0x40000;
@@ -898,7 +899,7 @@ void Unk_80128FD8::func_80106268() {
 void Unk_80128FD8::func_801062C8() {
     if (Player_canThrow(this)) {
         unk190 = 1;
-        if (func_800CFB3C(D_801274D0) == 0) {
+        if (D_801274D0->func_800CFB3C() == 0) {
             func_800FB8D0(0x84);
         }
         actions |= 0x40000;
@@ -908,7 +909,7 @@ void Unk_80128FD8::func_801062C8() {
 void Unk_80128FD8::func_80106364() {
     if (unk18C != 0) {
         unk18C = 0;
-        if (func_800CFB3C(D_801274D0) == 0) {
+        if (D_801274D0->func_800CFB3C() == 0) {
             func_800FB8D0(0x83);
         }
         actions &= ~0x20000;
@@ -918,7 +919,7 @@ void Unk_80128FD8::func_80106364() {
 void Unk_80128FD8::func_801063C4() {
     if (Player_canThrow(this)) {
         unk18C = 1;
-        if (func_800CFB3C(D_801274D0) == 0) {
+        if (D_801274D0->func_800CFB3C() == 0) {
             func_800FB8D0(0x82);
         }
         actions |= 0x20000;
@@ -928,7 +929,7 @@ void Unk_80128FD8::func_801063C4() {
 void Unk_80128FD8::func_80106460() {
     if (unk188 != 0) {
         unk188 = 0;
-        if (func_800CFB3C(D_801274D0) == 0) {
+        if (D_801274D0->func_800CFB3C() == 0) {
             func_800FB8D0(0x81);
         }
         actions &= ~0x10000;
@@ -938,7 +939,7 @@ void Unk_80128FD8::func_80106460() {
 void Unk_80128FD8::func_801064C0() {
     if (Player_canThrow(this)) {
         unk188 = 1;
-        if (func_800CFB3C(D_801274D0) == 0) {
+        if (D_801274D0->func_800CFB3C() == 0) {
             func_800FB8D0(0x80);
         }
         actions |= 0x10000;
@@ -948,7 +949,7 @@ void Unk_80128FD8::func_801064C0() {
 void Unk_80128FD8::func_8010655C() {
     if (unk184 != 0) {
         unk184 = 0;
-        if (func_800CFB3C(D_801274D0) == 0) {
+        if (D_801274D0->func_800CFB3C() == 0) {
             func_800FB8D0(0x7F);
         }
         actions &= ~0x8000;
@@ -958,7 +959,7 @@ void Unk_80128FD8::func_8010655C() {
 void Unk_80128FD8::func_801065BC() {
     if (Player_canThrow(this)) {
         unk184 = 1;
-        if (func_800CFB3C(D_801274D0) == 0) {
+        if (D_801274D0->func_800CFB3C() == 0) {
             func_800FB8D0(0x7E);
         }
         actions |= 0x8000;
@@ -969,10 +970,10 @@ void Unk_80128FD8::func_801065BC() {
 // ground); a counted use in game mode 0x238 of D_80128620.
 void Unk_80128FD8::func_80106654() {
     unk180 = 0;
-    if (func_800CFB3C(D_801274D0) == 0) {
+    if (D_801274D0->func_800CFB3C() == 0) {
         func_800FB8D0(0x7D);
     }
-    if (FIELD(s32, D_80128620, 0x238) != 0) {
+    if (D_80128620->noBundle != 0) {
         vars[3]++;
     }
     actions |= 0x1000;
@@ -981,10 +982,10 @@ void Unk_80128FD8::func_80106654() {
 void Unk_80128FD8::func_801066C8() {
     unk180 = 0;
     if (!((flags >> 4) & 1)) {
-        if (func_800CFB3C(D_801274D0) == 0) {
+        if (D_801274D0->func_800CFB3C() == 0) {
             func_800FB8D0(0x7C);
         }
-        if (FIELD(s32, D_80128620, 0x238) != 0) {
+        if (D_80128620->noBundle != 0) {
             vars[3]++;
         }
         actions |= 0x4000;
@@ -993,17 +994,17 @@ void Unk_80128FD8::func_801066C8() {
 
 void Unk_80128FD8::func_80106750() {
     unk180 = 1;
-    if (func_800CFB3C(D_801274D0) == 0) {
+    if (D_801274D0->func_800CFB3C() == 0) {
         func_800FB8D0(0x7B);
     }
 }
 
 void Unk_80128FD8::func_80106794() {
     unk17C = 0;
-    if (func_800CFB3C(D_801274D0) == 0) {
+    if (D_801274D0->func_800CFB3C() == 0) {
         func_800FB8D0(0x7A);
     }
-    if (FIELD(s32, D_80128620, 0x238) != 0) {
+    if (D_80128620->noBundle != 0) {
         vars[3]++;
     }
     actions |= 0x800;
@@ -1012,10 +1013,10 @@ void Unk_80128FD8::func_80106794() {
 void Unk_80128FD8::func_80106808() {
     unk17C = 0;
     if (!((flags >> 4) & 1)) {
-        if (func_800CFB3C(D_801274D0) == 0) {
+        if (D_801274D0->func_800CFB3C() == 0) {
             func_800FB8D0(0x79);
         }
-        if (FIELD(s32, D_80128620, 0x238) != 0) {
+        if (D_80128620->noBundle != 0) {
             vars[3]++;
         }
         actions |= 0x2000;
@@ -1024,14 +1025,14 @@ void Unk_80128FD8::func_80106808() {
 
 void Unk_80128FD8::func_80106890() {
     unk17C = 1;
-    if (func_800CFB3C(D_801274D0) == 0) {
+    if (D_801274D0->func_800CFB3C() == 0) {
         func_800FB8D0(0x78);
     }
 }
 
 // Sends message `msg` to the player unless the round is paused.
 void Unk_80128FD8::func_801068D4(s32 msg) {
-    if (func_800CFB3C(D_801274D0) == 0) {
+    if (D_801274D0->func_800CFB3C() == 0) {
         func_800FB8D0(msg);
     }
 }
@@ -1107,7 +1108,7 @@ void Unk_80128FD8::func_80106B94(s32 a1) {
     Unk_800B9300* o;
 
     vfunc33(&p, &angle);
-    func_800CFA14(D_801274D0, a1);
+    D_801274D0->func_800CFA14(a1);
     vfunc42();
     vfunc34(&p, angle);
     list = ((Unk_800F537C*)D_80128710)->func_800F5120(unk1E0);

@@ -122,7 +122,6 @@ func_80123654,src/seg2/tu_EB720,2,register allocation and scheduling in the part
 func_80123864,src/seg2/tu_EB720,1,register allocation in the free-list branch
 func_801238E8,src/seg2/tu_EB720,2,register allocation (this s3/s4); the draw-index setup copies the base three times
 func_80123C08,src/seg2/tu_EB720,1,scheduling of the triangle-index increments
-func_8011D6D0,src/seg2/tu_E5AB0,1,matches alone; compiled here its parser's local vtable and destructor would precede GolBoundedEntity (needs the TU cut at 0xE7450)
 func_8011DC28,src/seg2/tu_E5AB0,3,draft from the control flow; unverified
 func_8011E138,src/seg2/tu_E5AB0,3,draft from the control flow; unverified
 func_8011E3E0,src/seg2/tu_E5AB0,3,draft from the control flow; unverified
@@ -308,3 +307,24 @@ func_800F79A8,src/seg2/tu_BE2F0,1,the houses' construction loop and the stores a
 func_800F7AAC,src/seg2/tu_BE2F0,2,the search loop's layout
 func_800F7AE8,src/seg2/tu_BE2F0,2,the search loop's layout
 func_800F7B38,src/seg2/tu_BE2F0,1,the count's store and the size's mask
+func_800CED50,src/seg2/tu_97030,1,the subtraction is scheduled before the func_800F6ED0 call
+func_800CF190,src/seg2/tu_97030,1,the table address is loaded earlier
+func_800CF4C0,src/seg2/tu_97030,1,two adds in the other order
+func_800CF778,src/seg2/tu_97030,1,registers differ in the requeue loop
+func_800CFAE4,src/seg2/tu_97030,1,D_8006AB10 is loaded before D_80127700
+func_800CC6C0,src/seg2/tu_94AA0,2,the frame is 0x18 bytes larger and saved registers differ
+func_800CC924,src/seg2/tu_94AA0,1,matches; needs the atlas name of func_800F7924 (_._12Unk_800F7678)
+func_800CCAAC,src/seg2/tu_94AA0,2,the kind tests are laid out differently
+func_800CD03C,src/seg2/tu_94AA0,1,D_8006AB10 is reloaded earlier
+func_800CD188,src/seg2/tu_94AA0,2,the record's stores are ordered differently
+func_800CD278,src/seg2/tu_94AA0,2,the record's flag tests are laid out differently
+func_800CD424,src/seg2/tu_94AA0,1,the two table addresses are summed in the other order
+func_800CD4AC,src/seg2/tu_94AA0,1,D_8006AB10 is loaded into s0 directly
+func_800CD74C,src/seg2/tu_94AA0,1,base and offset are added in the other order
+func_80117E60,src/seg2/tu_E0240,1,the batch size and the counts are in other registers
+func_80118058,src/seg2/tu_E0240,2,the command list's stores are ordered differently
+func_801181C4,src/seg2/tu_E0240,2,the row loops differ (jitter read through a temporary)
+func_80118458,src/seg2/tu_E0240,2,the ROM reloads each command word between the ORs
+func_801185F4,src/seg2/tu_E0240,3,draft from the control flow (curve control point; stack layout)
+func_80118C74,src/seg2/tu_E0240,2,the index loop keeps fewer pointers
+func_800C73F0,src/seg2/tu_8F7D0,2,registers and scheduling differ (size 0x10 smaller); the structure follows the asm

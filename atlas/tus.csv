@@ -706,7 +706,8 @@ src/seg2/tu_E50C0,game,E50C0-E5924,E52C0-E5B24,split,pad
 pad/seg2_8011D544,pad,E5924-E5930,E5B24-E5B30,split,linker padding: junk bytes
 src/seg2/tu_E5930,game,E5930-E5AA8,E5B30-E5CA8,split,pad
 pad/seg2_8011D6C8,pad,E5AA8-E5AB0,E5CA8-E5CB0,split,linker padding: junk bytes
-src/seg2/tu_E5AB0,game,E5AB0-E7548,E5CB0-E7748,split,pad
+src/seg2/tu_E5AB0,game,E5AB0-E7450,E5CB0-E7650,split,"pad; Unk_800BCC90 (.bdb BSP tree), ends with its local destructor and inline accessors"
+src/seg2/tu_E7450,game,E7450-E7548,E7650-E7748,split,cut after tu_E5AB0's deferred inline bodies; GolBoundedEntity
 pad/seg2_8011F168,pad,E7548-E7550,E7748-E7750,split,linker padding: junk bytes
 src/seg2/tu_E7550,game,E7550-E8FC8,E7750-E91C8,split,pad
 pad/seg2_80120BE8,pad,E8FC8-E8FD0,E91C8-E91D0,split,linker padding: junk bytes
@@ -965,3 +966,6 @@ pad/seg2_800B5948,pad,,,split,linker padding after tu_9E530's .rodata
 pad/seg2_800B8698,pad,,,split,linker padding after tu_B8300's .rodata
 pad/seg2_800B9714,pad,,,split,linker padding after tu_CA340's .rodata
 pad/seg2_800B8B5C,pad,,,split,linker padding after tu_BD9A0's .rodata
+pad/seg2_80129594,pad,,,split,linker padding after tu_E4DB0's .data
+pad/seg2_801294E4,pad,,,split,after tu_DDF60's .data: 0x8C zero bytes (padding or unreferenced data of a later TU)
+pad/seg2_800B49A8,pad,,,split,linker padding after tu_97030's .rodata

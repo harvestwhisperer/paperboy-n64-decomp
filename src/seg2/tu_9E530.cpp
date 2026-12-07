@@ -7,6 +7,7 @@
 #include "types/unk_800CB588.h"
 #include "src/main/tu_8660.h"
 #include "src/seg2/tu_93480.h"
+#include "types/unk_800CFBA0.h"
 #include "src/seg2/tu_97030.h"
 #include "src/seg2/tu_98F50.h"
 
@@ -229,7 +230,7 @@ s32 Unk_800B5918::func_800D6150(s32 event, u32 time) {
                 }
                 break;
             case 30:
-                if (func_800CFB3C(D_801274D0) == 0) {
+                if (D_801274D0->func_800CFB3C() == 0) {
                     D_8012765C->func_800D3638();
                 }
                 break;
@@ -240,7 +241,7 @@ s32 Unk_800B5918::func_800D6150(s32 event, u32 time) {
 
     switch (event) {
         case 32:
-            if (func_800CFB3C(D_801274D0) == 0) {
+            if (D_801274D0->func_800CFB3C() == 0) {
                 handled = TRUE;
                 player->func_80106098();
                 Controls_snapshot(this, time);

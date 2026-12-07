@@ -9,7 +9,7 @@
   handles into list 5; others nothing); `func_8011B070` releases them and deletes every record.
   The loaders use tu_90C10's resource manager `D_801272D0` (`func_800C8D94`, `func_800C8FF8`,
   `func_800CAA20`, ...).
-- Data: `D_80129580` (its `.data`; the atlas puts it in tu_E1810).
+- Data: `D_80129580` (its `.data`, `NULL`; `extern` while stubs remain).
 - The purge and grow loops are inlined into their callers and also emitted alone
   (`func_8011B834`, `func_8011BFD4`): `static inline` helpers here.
 - Versions: identical.

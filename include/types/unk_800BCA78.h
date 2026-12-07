@@ -5,6 +5,7 @@
 #pragma interface
 
 #include "common.h"
+#include "types/unk_80119048.h"
 #include "types/unk_800BC6D0.h"
 
 // tu_E50C0: the effect for Master.EDB records of type 0x70000 (Unk_8011C34C): a resource from
@@ -12,7 +13,7 @@
 class Unk_800BCA78 : public Unk_800BC6D0 {
   public:
     /* 0x20 */ u8 pad20[0xC];
-    /* 0x2C */ u8 params[0x54];   // passed to func_80117E60
+    /* 0x2C */ Unk_80119048_Params params;  // the trail it builds
     /* 0x80 */ f32* jitter;       // jitterCount random offsets, refilled one at a time
     /* 0x84 */ void* unk84;       // an array deleted by slot 2
     /* 0x88 */ u8 pad88[0x24];

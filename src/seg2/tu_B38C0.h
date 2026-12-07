@@ -12,6 +12,8 @@ extern "C" {
 #endif
 void func_800EB57C(void* obj);
 void func_800EB5F0(void* obj);
+void func_800EB708(void*);
+void func_800EB710(void*, u32);
 #ifdef __cplusplus
 }
 #endif

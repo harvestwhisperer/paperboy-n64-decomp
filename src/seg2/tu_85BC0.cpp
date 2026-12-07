@@ -1,4 +1,5 @@
 #include "common.h"
+#include "types/unk_800CFBA0.h"
 #include "types/game.h"
 #include "types/unk_8004b74c.h"
 #include "types/unk_800B1938.h"
@@ -24,6 +25,10 @@ INCLUDE_ASM("src/seg2/tu_85BC0", func_800BD7E0);
 
 INCLUDE_ASM("src/seg2/tu_85BC0", func_800BDC7C);
 
+#if defined(VERSION_US)
+INCLUDE_RODATA("src/seg2/tu_85BC0", D_800B1930);
+#endif
+
 // Starts the current level: its name into GameSubContext::unk17C, then state 6 (with the
 // level's name as the cinema to play) for a kind-7 level before GameSubContext::unk5B4 is set,
 // else state 5 with a random track (0x26..0x30) of music.
@@ -35,7 +40,7 @@ void Unk_800B1938::func_800BE768() {  // differs: unverified
     GameSubContext* sub = D_8006AB10;
 
     sub->unk100 = 1;
-    func_800CFAE4(D_801274D0, 1);
+    D_801274D0->func_800CFAE4(1);
     Unk_800CDEF0* level = D_80127330->levels[sub->unkE4];
     func_8000D2FC(levelName, level->name);
     func_8000D2C0(name, levelName);

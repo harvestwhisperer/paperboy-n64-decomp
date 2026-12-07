@@ -1,8 +1,8 @@
 # src/seg2/tu_E4DB0 — Unk_8011CB30, the effects' six resource lists
 
 ## Summary
-- Purpose: `Unk_8011C9A4 lists[6]`, the one instance `D_80129590` (its `.data`; the atlas puts
-  it in tu_E1CC0). List i's kind is i (`func_8011CA70`).
+- Purpose: `Unk_8011C9A4 lists[6]`, the one instance `D_80129590` (its `.data`, defined here;
+  `pad/seg2_80129594` after it). List i's kind is i (`func_8011CA70`).
 - Versions: identical.
 
 ## Functions (ROM order)

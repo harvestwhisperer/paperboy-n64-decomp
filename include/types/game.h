@@ -6,6 +6,7 @@
 #include "types/unk_80000680.h"
 #include "types/unk_8004a6ac.h"
 #include "types/unk_800CB950.h"
+#include "types/unk_800CE964.h"
 #include "types/unk_800DA834.h"
 #include "types/unk_800E84B4.h"
 #include "types/unk_80128FD8.h"
@@ -37,7 +38,9 @@ class Unk_800CAFA0 {
     /* 0x01C */ s32 unk1C;
     /* 0x020 */ s32 unk20;
     /* 0x024 */ s32 unk24;
-    /* 0x028 */ u8 pad28[0xC];
+    /* 0x028 */ s32 unk28;
+    /* 0x02C */ s32 unk2C;
+    /* 0x030 */ s32 unk30;
     /* 0x034 */ Unk_800CAFA0_Entry entries[5];
     /* 0x0AC */ s32 unkAC;
     /* 0x0B0 */ s32 unkB0;
@@ -57,16 +60,6 @@ class Unk_800CAFA0 {
 };
 SIZE_ASSERT(Unk_800CAFA0, 0x144);
 
-class Unk_800CE964 {
-  public:
-    /* 0x00 */ u8 pad0[0x20];
-    /* 0x20 */ u32 unk20[0x1C];
-    /* 0x90 */ u8 unk90[0x30];
-
-    Unk_800CE964();
-    ~Unk_800CE964();
-};
-SIZE_ASSERT(Unk_800CE964, 0xC0);
 
 class Unk_800E69AC {
   public:
@@ -113,15 +106,8 @@ class Unk_800E3F40 {
     void func_800E2AC0() asm("func_800E2AC0");
     void func_800E3824(s32) asm("func_800E3824");
     void func_800E3BCC(s32) asm("func_800E3BCC");
-};
-
-// The object at D_801274A0 (paperboy-n64 `ObjF`); full size unknown.
-struct Unk_801274A0 {
-    /* 0x00 */ u8 pad0[0x1];
-    /* 0x01 */ u8 musicVolume; // 0..150
-    /* 0x02 */ u8 pad2[0x1B];
-    /* 0x1D */ u8 unk1D;
-    /* 0x1E */ u8 unk1E;
+    void func_800E32B0() asm("func_800E32B0");
+    void func_800E334C() asm("func_800E334C");
 };
 
 // Three words GameSubContext clears together (twice: 0x18C, 0x1A4).
@@ -222,7 +208,7 @@ class GameSubContext {
     /* 0x120 */ u32 unk120;
     /* 0x124 */ u32 unk124;
     /* 0x128 */ u32 unk128;
-    /* 0x12C */ u32 pad12C;
+    /* 0x12C */ u32 unk12C; // set: the next level start renames unk110 to "LV1" and clears it
     /* 0x130 */ u32 unk130;
     /* 0x134 */ u32 unk134;
     /* 0x138 */ u32 unk138;

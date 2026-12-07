@@ -2,7 +2,7 @@
 #include "types/unk_80128FD8.h"
 #include "types/unk_800F7678.h"
 #include "types/unk_800B9300.h"
-#include "types/unk_800B49A4.h"
+#include "types/unk_800CFBA0.h"
 #include "types/unk_800B4860.h"
 #include "types/game.h"
 #include "src/seg2/tu_94AA0.h"
@@ -88,7 +88,7 @@ void Unk_800F7678_Entry::func_800F5858() {
         D_80128FD8->func_80105EB4("NICE");
         D_80127330->unk68 += 250;
         D_80127330->unk88 += 250;
-        ((Unk_800B49A4*)D_801274D0)->func_800CFA4C(D_80127498, D_80127330);
+        D_801274D0->func_800CFA4C(D_80127498);
         func_800DE6AC(D_80128010, 1);
         func_80107500((u8*)D_80128FD8 + 0x520, "DELIVERY", 250, D_80127498);
         for (u32 i = 0; i < objCountA; i++) {
@@ -144,7 +144,7 @@ void Unk_800F7678_Entry::func_800F59C4(f32 dist) {
         D_80128FD8->func_80105EB4(text);
         D_80127330->unk68 += 500;
         D_80127330->unk88 += 500;
-        ((Unk_800B49A4*)D_801274D0)->func_800CFA4C(D_80127494 + rank, D_80127330);
+        D_801274D0->func_800CFA4C(D_80127494 + rank);
         func_800DE6AC(D_80128010, 1);
         func_80107500((u8*)D_80128FD8 + 0x520, "PERFECT", 500, D_80127494 + rank);
         for (u32 i = 0; i < objCountA; i++) {

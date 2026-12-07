@@ -3782,6 +3782,7 @@ D_800B1768,rodata,,800B1768,800B1818,,src/seg2/tu_85BC0,,auto,
 D_800B1770,rodata,,800B1770,800B1820,,src/seg2/tu_85BC0,,auto,
 D_800B1778,rodata,,800B1778,800B1828,,src/seg2/tu_85BC0,,auto,
 jtbl_800B1780,rodata,,800B1780,800B1830,,src/seg2/tu_85BC0,,auto,
+D_800B1930,rodata,,800B1930,,,src/seg2/tu_85BC0,,auto,us: the last two words of jtbl_800B1780 (a label at tu_86D20's 16-aligned start)
 _vt.12Unk_800B1938,rodata,,800B1938,800B19F0,,src/seg2/tu_86D20,,auto,
 D_800B19D8,rodata,,800B19D8,800B1A98,,src/seg2/tu_86D20,,auto,
 D_800B19E4,rodata,,800B19E4,800B1AA4,,src/seg2/tu_86D20,,auto,
@@ -3992,6 +3993,7 @@ D_800B4998,rodata,,800B4998,800B4A58,,src/seg2/tu_97030,,auto,
 D_800B499C,rodata,,800B499C,800B4A5C,,src/seg2/tu_97030,,auto,
 D_800B49A0,rodata,,800B49A0,800B4A60,,src/seg2/tu_97030,,auto,
 D_800B49A4,rodata,,800B49A4,800B4A64,,src/seg2/tu_97030,,auto,
+D_800B49A8,rodata,,800B49A8,800B4A68,,pad/seg2_800B49A8,,auto,linker padding after tu_97030's .rodata
 D_800B49B0,rodata,,800B49B0,800B4A70,,src/seg2/tu_98090,literal,auto,"""ALIEN"""
 D_800B49B8,rodata,,800B49B8,800B4A78,,src/seg2/tu_98090,literal,auto,"""BRAIN"""
 D_800B49C0,rodata,,800B49C0,800B4A80,,src/seg2/tu_98090,literal,auto,"""DYNAMITE"""
@@ -5467,7 +5469,7 @@ D_800BCAF0,rodata,,800BCAF0,800BCBF0,,src/seg2/tu_E50C0,,auto,
 D_800BCAF4,rodata,,800BCAF4,800BCBF4,,src/seg2/tu_E50C0,,auto,
 D_800BCAF8,rodata,,800BCAF8,800BCBF8,,src/seg2/tu_E50C0,,auto,
 _vt.12Unk_800316E4,rodata,,800BCB00,800BCC00,,src/seg2/tu_E5930,,auto,
-D_800BCBD0,rodata,,800BCBD0,800BCCD0,,src/seg2/tu_E5AB0,,auto,
+D_800BCBD0,rodata,,800BCBD0,800BCCD0,,src/seg2/tu_E5AB0,literal,auto,empty string (assert)
 D_800BCBD4,rodata,,800BCBD4,800BCCD4,,src/seg2/tu_E5AB0,,auto,.bdb (binary BSP database extension)
 D_800BCBE0,rodata,,800BCBE0,800BCCE0,,src/seg2/tu_E5AB0,static,auto,local copy of _vt.12Unk_80001910 (the compiler emits it in each TU that constructs one)
 _vt.12Unk_800BCC90,rodata,,800BCC90,800BCD90,,src/seg2/tu_E5AB0,,auto,
@@ -5905,7 +5907,7 @@ func_800CE81C,func,,800CE81C,800CE94C,,src/seg2/tu_967F0,,auto,
 func_800CE8AC,func,,800CE8AC,800CE9DC,,src/seg2/tu_967F0,,auto,
 _._12Unk_800CE964,func,,800CE8B4,800CE9E4,,src/seg2/tu_967F0,,auto,
 func_800CE8E0,func,,800CE8E0,800CEA10,,src/seg2/tu_967F0,,auto,
-func_800CE8FC,func,,800CE8FC,800CEA2C,,src/seg2/tu_967F0,,auto,
+func_800CE8FC,func,,800CE8FC,800CEA2C,,src/seg2/tu_967F0,,auto,_._12Unk_800CE8FC (rename pending): an empty destructor; no callers
 func_800CE920,func,,800CE920,800CEA50,,src/seg2/tu_967F0,,auto,
 func_800CE944,func,,800CE944,800CEA74,,src/seg2/tu_967F0,,auto,
 __12Unk_800CE964,func,,800CE964,800CEA94,,src/seg2/tu_967F0,,auto,
@@ -5953,11 +5955,11 @@ func_800CFA4C,func,,800CFA4C,800CFB7C,,src/seg2/tu_97030,,auto,
 func_800CFA6C,func,,800CFA6C,800CFB9C,,src/seg2/tu_97030,,auto,
 func_800CFAE4,func,,800CFAE4,800CFC14,,src/seg2/tu_97030,,auto,
 func_800CFB3C,func,,800CFB3C,800CFC6C,,src/seg2/tu_97030,,auto,
-func_800CFB50,func,,800CFB50,800CFC80,,src/seg2/tu_97030,,auto,
-func_800CFBA0,func,,800CFBA0,800CFCD0,,src/seg2/tu_97030,,auto,
-func_800CFC24,func,,800CFC24,800CFD54,,src/seg2/tu_97030,,auto,
-func_800CFC58,func,,800CFC58,800CFD88,,src/seg2/tu_97030,,auto,
-func_800CFC7C,func,,800CFC7C,800CFDAC,,src/seg2/tu_97030,,auto,
+func_800CFB50,func,,800CFB50,800CFC80,,src/seg2/tu_97030,,auto,_._12Unk_800CFBA0 (rename pending)
+func_800CFBA0,func,,800CFBA0,800CFCD0,,src/seg2/tu_97030,,auto,__12Unk_800CFBA0 (rename pending)
+func_800CFC24,func,,800CFC24,800CFD54,,src/seg2/tu_97030,,auto,func_800CFC24__12Unk_800CFC7CP12Unk_800CFC7C (rename pending)
+func_800CFC58,func,,800CFC58,800CFD88,,src/seg2/tu_97030,,auto,_._12Unk_800CFC7C (rename pending)
+func_800CFC7C,func,,800CFC7C,800CFDAC,,src/seg2/tu_97030,,auto,__12Unk_800CFC7C (rename pending)
 func_800CFCB0,func,,800CFCB0,800CFDE0,,src/seg2/tu_98090,,auto,
 func_800CFE7C,func,,800CFE7C,800CFFAC,,src/seg2/tu_98090,,auto,
 func_800CFE9C,func,,800CFE9C,800CFFCC,,src/seg2/tu_98090,,auto,
@@ -7785,8 +7787,8 @@ func_80118D38,func,,80118D38,80118F38,,src/seg2/tu_E0240,,auto,
 func_80118DD8,func,,80118DD8,80118FD8,,src/seg2/tu_E0240,,auto,
 func_80118E6C,func,,80118E6C,8011906C,,src/seg2/tu_E0240,,auto,
 func_80118F60,func,,80118F60,80119160,,src/seg2/tu_E0240,,auto,
-func_80119004,func,,80119004,80119204,,src/seg2/tu_E0240,,auto,
-func_80119048,func,,80119048,80119248,,src/seg2/tu_E0240,,auto,
+func_80119004,func,,80119004,80119204,,src/seg2/tu_E0240,,auto,_._12Unk_80119048 (rename pending)
+func_80119048,func,,80119048,80119248,,src/seg2/tu_E0240,,auto,__12Unk_80119048 (rename pending)
 func_80119080,func,,80119080,80119280,,src/seg2/tu_E1460,,auto,
 func_801190B4,func,,801190B4,801192B4,,src/seg2/tu_E1460,,auto,
 func_801190EC,func,,801190EC,801192EC,,src/seg2/tu_E1460,,auto,
@@ -8003,10 +8005,10 @@ func_8011F03C,func,,8011F03C,8011F23C,,src/seg2/tu_E5AB0,,auto,
 func_8011F048,func,,8011F048,8011F248,,src/seg2/tu_E5AB0,,auto,
 func_8011F058,func,,8011F058,8011F258,,src/seg2/tu_E5AB0,,auto,
 func_8011F064,func,,8011F064,8011F264,,src/seg2/tu_E5AB0,,auto,
-func_8011F070,func,,8011F070,8011F270,,src/seg2/tu_E5AB0,,auto,
-func_8011F118,func,,8011F118,8011F318,,src/seg2/tu_E5AB0,,auto,
-func_8011F124,func,,8011F124,8011F324,,src/seg2/tu_E5AB0,,auto,
-__16GolBoundedEntity,func,,8011F12C,8011F32C,,src/seg2/tu_E5AB0,,tentative,
+func_8011F070,func,,8011F070,8011F270,,src/seg2/tu_E7450,,auto,
+func_8011F118,func,,8011F118,8011F318,,src/seg2/tu_E7450,,auto,
+func_8011F124,func,,8011F124,8011F324,,src/seg2/tu_E7450,,auto,
+__16GolBoundedEntity,func,,8011F12C,8011F32C,,src/seg2/tu_E7450,,tentative,
 func_8011F170,func,,8011F170,8011F370,,src/seg2/tu_E7550,,auto,
 func_8011F404,func,,8011F404,8011F604,,src/seg2/tu_E7550,,auto,
 func_8011F5F4,func,,8011F5F4,8011F7F4,,src/seg2/tu_E7550,,auto,
@@ -8367,10 +8369,12 @@ D_80129064,data,,80129064,80129274,,src/seg2/tu_DBE20,,auto,
 D_80129080,data,,80129080,80129290,,src/seg2/tu_DBE20,,auto,
 D_801291F4,data,,801291F4,80129404,,src/seg2/tu_DBE20,,auto,
 D_80129368,data,,80129368,80129578,,src/seg2/tu_DBE20,,auto,
-D_801294E0,data,,801294E0,801296F0,,src/seg2/tu_DBE20,,auto,
+D_801294E0,data,,801294E0,801296F0,,src/seg2/tu_DDF60,global,auto,Unk_800BC3F0* the world-object name table (set by its constructor)
+D_801294E4,data,,801294E4,801296F4,,pad/seg2_801294E4,,auto,0x8C zero bytes after tu_DDF60's .data; no references
 D_80129570,data,,80129570,80129780,,src/seg2/tu_E1810,,auto,
-D_80129580,data,,80129580,80129790,,src/seg2/tu_E1810,,auto,
-D_80129590,data,,80129590,801297A0,,src/seg2/tu_E1CC0,,auto,
+D_80129580,data,,80129580,80129790,,src/seg2/tu_E3450,global,auto,Unk_8011C070* the instance (set by its constructor)
+D_80129590,data,,80129590,801297A0,,src/seg2/tu_E4DB0,global,auto,Unk_8011CB30* the instance (set by its constructor)
+D_80129594,data,,80129594,801297A4,,pad/seg2_80129594,,auto,linker padding after tu_E4DB0's .data
 D_801295A0,data,,801295A0,801297B0,,src/seg2/tu_E5AB0,,auto,heap id for the tree arrays (-1: default)
 D_801295B0,data,,801295B0,801297C0,0x4,src/seg2/tu_E7550,global,auto,heap the volumes allocate from (set by func_8012016C)
 D_801295B4,data,,801295B4,801297C4,,pad/seg2_801295B4,,auto,linker padding after tu_E7550's .data

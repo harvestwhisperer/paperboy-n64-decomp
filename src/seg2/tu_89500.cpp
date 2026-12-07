@@ -60,10 +60,10 @@ void Unk_800B1CB0::vfunc3() {  // differs: levelName's address not kept in a sav
     unk1C = new Unk_801158A8;
     func_80113A40(unk1C, 0, 1);
     func_800DE6AC(ui, 0);
-    ((Unk_800DA834*)D_80127950)->unk84 = 0;
-    if (sub->pad12C != 0) {
+    D_80127950->unk84 = 0;
+    if (sub->unk12C != 0) {
         strcpy(sub->unk110, "LV1");
-        sub->pad12C = 0;
+        sub->unk12C = 0;
     }
     s32 kind = level->unk24;
     s32 index = sub->unkE4;

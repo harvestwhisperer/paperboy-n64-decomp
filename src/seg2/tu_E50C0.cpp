@@ -49,8 +49,8 @@ INCLUDE_RODATA("src/seg2/tu_E50C0", D_800BCAF8);
 
 void Unk_800BCA78::vfunc11(Unk_800CAA20* handle) {
     Unk_800BC6D0::vfunc11(handle);
-    func_80117E60(handle->unk3C, params);
-    func_80118C3C(handle->unk3C, &D_800BCAF0, &D_800BCAF4, &D_800BCAF8);
+    ((Unk_80119048*)handle->unk3C)->func_80117E60(&params);
+    ((Unk_80119048*)handle->unk3C)->func_80118C3C(&D_800BCAF0, &D_800BCAF4, &D_800BCAF8);
 }
 
 void Unk_800BCA78::vfunc10() {

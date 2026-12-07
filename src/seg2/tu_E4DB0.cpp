@@ -2,6 +2,8 @@
 #include "types/unk_8011CB30.h"
 #include "src/seg2/tu_E4DB0.h"
 
+Unk_8011CB30* D_80129590 = NULL;
+
 void Unk_8011CB30::func_8011C9D0(void* arg) {
     u32 i;
 

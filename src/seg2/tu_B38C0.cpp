@@ -4,7 +4,7 @@
 #include "types/unk_800EC440.h"
 #include "types/unk_800EC514.h"
 #include "types/unk_800EB370.h"
-#include "types/unk_800CFC7C.h"
+#include "types/unk_800CFBA0.h"
 #include "types/unk_800F097C.h"
 #include "types/unk_80113180.h"
 #include "types/unk_80113994.h"

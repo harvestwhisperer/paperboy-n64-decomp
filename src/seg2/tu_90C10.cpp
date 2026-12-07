@@ -1,6 +1,9 @@
 #include "common.h"
 #include "types/unk_800B46D8.h"
 #include "types/unk_800C87D8.h"
+#include "types/unk_80119048.h"
+#include "types/unk_8012480C.h"
+#include "types/gol_model_entity.h"
 #include "types/unk_800034F8.h"
 #include "types/unk_80002BC8.h"
 #include "types/unk_80002C58.h"
@@ -434,13 +437,22 @@ GolBoundingVolume* Unk_800B46D8::func_800C9F54(const char* name) {
 
 INCLUDE_ASM("src/seg2/tu_90C10", func_800CA08C);
 
-INCLUDE_ASM("src/seg2/tu_90C10", func_800CA1B4);
+// Deletes the current object's trail (the argument is not used).
+void Unk_800B46D8::func_800CA1B4(void* p) {
+    delete (Unk_80119048*)cur->unk3C;
+}
 
-INCLUDE_ASM("src/seg2/tu_90C10", func_800CA1E0);
+Unk_80119048* Unk_800B46D8::func_800CA1E0() {
+    return new Unk_80119048;
+}
 
-INCLUDE_ASM("src/seg2/tu_90C10", func_800CA204);
+void Unk_800B46D8::func_800CA204(void* p) {
+    delete (Unk_8012480C*)cur->unk3C;
+}
 
-INCLUDE_ASM("src/seg2/tu_90C10", func_800CA230);
+Unk_8012480C* Unk_800B46D8::func_800CA230() {
+    return new Unk_8012480C;
+}
 
 void Unk_800B46D8::func_800CA254(GolBillboard* b) {
     delete cur->billboard;
@@ -519,7 +531,12 @@ void Unk_800B46D8::func_800CA560(Unk_800316E4* e) {
     delete e;
 }
 
-INCLUDE_ASM("src/seg2/tu_90C10", func_800CA59C);
+// An entity of the current object's model with its BSP tree (BDB).
+Unk_800316E4* Unk_800B46D8::func_800CA59C() {
+    Unk_800316E4* e = new Unk_800316E4;
+    e->vfunc25(cur->model, cur->unk30, 1e37f);
+    return e;
+}
 
 void Unk_800B46D8::func_800CA604(Unk_80001820* e) {
     e->vfunc22();

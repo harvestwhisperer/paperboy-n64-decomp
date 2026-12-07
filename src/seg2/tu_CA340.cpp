@@ -1,6 +1,6 @@
 #include "common.h"
 #include "types/unk_800B9528.h"
-#include "types/unk_800B49A4.h"
+#include "types/unk_800CFBA0.h"
 #include "types/unk_800BC580.h"
 #include "types/unk_800C87D8.h"
 #include "types/gol_model_entity.h"
@@ -22,7 +22,7 @@ void Unk_800B9528::vfunc26(s32 steps) {
         return;
     }
     GolModelEntity* entity = obj->obj->entity;
-    pulse = ((Unk_800B49A4*)D_801274D0)->frame * 0.003f;
+    pulse = D_801274D0->clock * 0.003f;
     f32 scale = __cosf(pulse) * __cosf(pulse * 3.0f) * 0.5f + 1.5f;
     pulse = scale;
     entity->halfExtent = -1.0f;

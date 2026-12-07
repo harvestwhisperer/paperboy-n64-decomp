@@ -1,4 +1,5 @@
 #include "common.h"
+#include "types/unk_800CFBA0.h"
 #include "types/game.h"
 #include "types/unk_800B1D20.h"
 #include "types/unk_800B4860.h"
@@ -50,7 +51,7 @@ void Unk_800B1D20::vfunc3() {  // differs: keeps levelName's address in $s0 (the
         obj->func_800E2AC0();
         obj->func_800E207C();
     }
-    func_800CFAE4(D_801274D0, 1);
+    D_801274D0->func_800CFAE4(1);
     func_800DCED4(ui, "NEIG");
     ui->unk70 = 1;
     func_800DF9C8(ui);
