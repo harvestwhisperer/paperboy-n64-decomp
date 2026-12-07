@@ -361,3 +361,17 @@ func_801374B0,src/seg3/tu_FF430,1,matches; needs its and the base's atlas names 
 func_801374D4,src/seg3/tu_FF430,1,matches; needs the vtable's atlas name (_vt.12Unk_8012A7B8)
 func_8013F3D0,src/seg3/tu_107570,1,matches; needs its and the base's atlas names (_._12Unk_8012C538; _._12Unk_80129F60)
 func_8013F3F4,src/seg3/tu_107570,1,matches; needs the vtable's atlas name (_vt.12Unk_8012C538)
+func_801375E0,src/seg3/tu_FF910,2,registers and scheduling: the link 7 element kept in s1; 1 instruction short
+func_80137AD0,src/seg3/tu_FF910,2,registers and scheduling of the prologue; 4 instructions short
+func_80137DD4,src/seg3/tu_FF910,1,"matches; shares its literals (""%d"", ""TOTAL"", ""DUMY"", ""MBOX"") with parked functions"
+func_80138170,src/seg3/tu_FF910,1,"matches; shares its literals (""%d"", ""TOTAL"", ""DUMY"") with parked functions"
+func_80138320,src/seg3/tu_FF910,2,registers and scheduling; 2 instructions short
+func_801386F4,src/seg3/tu_FF910,2,registers and scheduling; 4 instructions short
+func_80138C08,src/seg3/tu_FF910,1,the byte at 0x15C loads into s0 instead of v1
+func_80138F98,src/seg3/tu_FF910,1,the byte at 0x15C loads into s0 instead of v1
+func_801390CC,src/seg3/tu_FF910,2,the level index is masked once instead of at each call; registers
+func_8013937C,src/seg3/tu_FF910,2,registers and scheduling; 2 instructions short
+func_801395CC,src/seg3/tu_FF910,2,registers (the found element's copy); delay-slot use; 2 instructions short
+func_80139800,src/seg3/tu_FF910,2,registers and scheduling; 1 instruction short
+func_801399F0,src/seg3/tu_FF910,1,matches; needs its atlas name (_._12Unk_8012AC58)
+func_80139A14,src/seg3/tu_FF910,1,matches; needs the vtable's atlas name (_vt.12Unk_8012AC58)

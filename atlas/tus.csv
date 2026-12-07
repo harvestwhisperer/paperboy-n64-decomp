@@ -1002,3 +1002,4 @@ pad/seg2_800B1B88,pad,,,split,linker padding after tu_885D0's .rodata
 pad/seg2_800BC9C8,pad,,,split,linker padding after tu_E3240's .rodata
 pad/seg3_8012A1D4,pad,,,split,linker padding after tu_FE010's .rodata
 pad/seg3_8012A48C,pad,,,split,linker padding after tu_FE470's .rodata
+pad/seg3_8012AED8,pad,,,split,linker padding after tu_FF910's .rodata

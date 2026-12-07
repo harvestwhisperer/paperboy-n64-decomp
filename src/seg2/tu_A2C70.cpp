@@ -26,6 +26,7 @@
 #include "types/unk_800F1B78.h"
 #include "types/unk_8012A7B8.h"
 #include "types/unk_8012C538.h"
+#include "types/unk_8012AC58.h"
 
 INCLUDE_RODATA("src/seg2/tu_A2C70", D_800B6190);
 
@@ -811,7 +812,14 @@ Unk_800B7570* Unk_800B6950::func_800DF36C(Unk_800F1B78* desc) {
 
 INCLUDE_ASM("src/seg2/tu_A2C70", func_800DF3F4);
 
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DF47C);
+// Makes a level sign (Unk_8012AC58) for `desc`.
+Unk_800B7570* Unk_800B6950::func_800DF47C(Unk_800F1B78* desc) {
+    Unk_800BC580* model = unk18->func_80115D88(desc->desc, desc->variant);
+    Unk_8012AC58* e = new Unk_8012AC58;
+    e->Unk_800B8BC8::vfunc23(model);
+    func_800DF21C(desc, e);
+    return e;
+}
 
 INCLUDE_ASM("src/seg2/tu_A2C70", func_800DF504);
 

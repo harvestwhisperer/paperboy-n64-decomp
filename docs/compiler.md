@@ -664,3 +664,18 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   its callers mask or sign-extend the result themselves (`func_800EC374` keeps
   `return (u8)...`; `func_80100FF0` returns `s8` straight from an `s32` array, and its callers'
   `sll`/`sra` need no cast).
+- A test against 0 that the ROM makes with `slti $v0, $x, 0` + `bnel` (not `bltz`) compares with a
+  local that is 0 (`s32 first = 0; if (anim >= first && ...)`): the comparison is expanded against
+  a register and folded later (`func_80135CE0`).
+- `li $s2, 1` both in the delay slot of the `e != NULL` branch and after the fallback call is one
+  assignment after the join (`if (e == NULL) e = f(4); s32 searching = TRUE;`); assigning it in
+  both arms keeps only one (`func_80139264`).
+- A `switch` whose four cases end alike is cross-jumped into one tail; the ROM's case 0 with its own
+  copy and cases 1-3 sharing one came from an `if`/`else if` chain (`func_80138C08`).
+- One pointer local reused for each element looked up (`e = find("LGAR"); e->vfunc26(dt); e =
+  ...`) gives the ROM's `addu $v1, $v0` copy before each virtual call; chained
+  `find("LGAR")->vfunc26(dt)` does not (`func_80139A84`). Reusing an earlier local for the last
+  element (`box = find("MBOX")`) fixed the whole register allocation of `func_80137DD4`.
+- `u8 anim = data->func_800EB424(0x4D); blendTo(obj->obj->animEntity, anim);` reloads the entity
+  after the call as the ROM does; passing the call as the argument loads it first
+  (`func_80138C08`, `func_80136910`).

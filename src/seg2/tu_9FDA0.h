@@ -25,6 +25,11 @@ void func_800D9680(s32);
 void func_800D96C0(s32);
 void func_800D9870(u8 value);
 void func_800D9880(u8 value);
+extern s8 D_80127958;      // the first level not yet open (tu_FF910), -1: none
+extern s32 D_8012795C;
+extern s32 D_80127960;     // ms left of tu_FF910's "points needed" prompt
+extern s32 D_80127964;     // ms left of tu_FF910's "coins needed" prompt
+extern char D_80127968[8]; // that level's name
 }
 
 #endif
