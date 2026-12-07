@@ -21,7 +21,7 @@ class Unk_8012AF28 : public Unk_800B7570 {
     /* 0x187 */ u8 bottom;  // the last item shown
     /* 0x188 */ f32 spacing;
 
-    Unk_8012AF28() asm("func_8013AC24");
+    Unk_8012AF28();
     virtual ~Unk_8012AF28();
     void vfunc24() asm("func_8013AC70");
     void vfunc26(s32 steps) asm("func_8013AC8C");

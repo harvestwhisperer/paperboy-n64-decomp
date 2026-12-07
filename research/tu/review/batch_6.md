@@ -152,18 +152,18 @@ Rejected: `func_80139D50` lies inside the `_vt.12Unk_8012AC58` span. One object.
 
 ### src/seg3/tu_102110 — 2 objects
 - **Cut `func_8013AE00` (proven).** `open+`. The TU holds two 76-slot UI-screen vtables that do not
-  overlap: every `D_8012AF28` slot in this TU lies in 80139DE0..8013ADF8, and every `D_8012B5E8` slot
+  overlap: every `_vt.12Unk_8012AF28` slot in this TU lies in 80139DE0..8013ADF8, and every `_vt.12Unk_8012B5E8` slot
   lies in 8013AE00..8013B970 (c). No calls cross the cut (b). `.data` `D_80148210`/`D_80148214` is
   used only by the right; the left has no `.data` (d). The same inline virtual is emitted on each
   side, `func_8013AC70` ≡ `func_8013B8D0` (the 12-TU copy; f). The strings change from "UI Static" /
   "UI BUTTON" to "LEVEL", "COMPLETE!", "FIREFLIES", "POINTS", "BRAINS", "FROGS", "ALIENS", "GOLD:" (e).
 - Rejected: `func_8013AC70` and `func_8013ADC0`..`func_8013ADF0` (`open+`) lie inside the
-  `D_8012AF28` span. `func_8013B960` and `func_8013B970` lie inside the `D_8012B5E8` span.
+  `_vt.12Unk_8012AF28` span. `func_8013B960` and `func_8013B970` lie inside the `_vt.12Unk_8012B5E8` span.
 
 ### src/seg3/tu_103CB0
 Purpose: a UI screen with a Rumble Pak prompt ("If Using a Rumble Pak%Cinsert it now", "%VABT:GO";
-vtable `D_8012B938`).
-Rejected: all `open` starts (8013C620..8013C670) are slots of `D_8012B938`. One object.
+vtable `_vt.12Unk_8012B938`).
+Rejected: all `open` starts (8013C620..8013C670) are slots of `_vt.12Unk_8012B938`. One object.
 
 ### src/seg3/tu_107570
 Purpose: a UI screen derived from FE010's screen class (vtable `_vt.12Unk_8012C538`).
@@ -237,7 +237,7 @@ record type throughout. `func_80148080` calls `func_8014805C`. One object.
 src/seg2/tu_EAD50	func_80123340	proven	open+; class _vt.12Unk_800BD268 entirely left; separate heap ids D_801295C0|D_801295D0 in own .data slots; no cross calls
 src/seg2/tu_EAD50	func_80124840	proven	open+; .sdb class (vtable _vt.12Unk_800BD420) entirely right with its own tail copies; no cross calls with left element-array module
 src/seg3/tu_FD0A0	func_80135800	proven	open+; junk pad in .data after heap id D_801481D0; right has own heap id D_801481E0; left ends with per-object inline copies
-src/seg3/tu_102110	func_8013AE00	proven	open+; two disjoint 76-slot screen vtables D_8012AF28|D_8012B5E8; right-only .data; same inline virtual emitted on both sides
+src/seg3/tu_102110	func_8013AE00	proven	open+; two disjoint 76-slot screen vtables _vt.12Unk_8012AF28|_vt.12Unk_8012B5E8; right-only .data; same inline virtual emitted on both sides
 src/seg3/tu_108960	func_80142320	likely	open+; two module heap ids D_80148330|D_80148340 each with own setter called by seg3 loader; .cdb loader; but right calls 4 left-only functions
 src/seg3/tu_10B1B0	func_801431F0	proven	open+; 108960-base subclass (vtable D_8012CB30, like tu_108210/108580) vs .wdb world class (vtable _vt.12Unk_8012CF40); no cross calls
 src/seg3/tu_10B1B0	func_80147710	proven	open+; junk pad in .rodata after D_8012D000 before .mab; separate heap ids D_80148350|D_80148360; duplicate inline-vtable copy 80147398=80147DC4

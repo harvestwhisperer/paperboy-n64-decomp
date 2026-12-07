@@ -38,7 +38,7 @@ class Unk_8012B938 : public Unk_800B7570 {
     /* 0x208 */ s32 rumble;      // a Rumble Pak is in
     /* 0x20C */ s32 musicStarted;
 
-    Unk_8012B938() asm("func_8013C454");
+    Unk_8012B938();
     virtual ~Unk_8012B938();
     void vfunc24() asm("func_8013C488");
     void vfunc26(s32 steps) asm("func_8013BF28");

@@ -3183,7 +3183,7 @@ us_vram	name	section	tu	basis	referenced_by
 8012AF04	D_8012AF04	rodata	src/seg3/tu_102110	ref	src/seg3/tu_102110
 8012AF10	D_8012AF10	rodata	src/seg3/tu_102110	ref	src/seg3/tu_102110
 8012AF1C	D_8012AF1C	rodata	src/seg3/tu_102110	ref	src/seg3/tu_102110
-8012AF28	D_8012AF28	rodata	src/seg3/tu_102110	ref	src/seg3/tu_102110
+8012AF28	_vt.12Unk_8012AF28	rodata	src/seg3/tu_102110	ref	src/seg3/tu_102110
 8012B190	D_8012B190	rodata	src/seg3/tu_102110	ref	src/seg3/tu_102110
 8012B194	D_8012B194	rodata	src/seg3/tu_102110	ref	src/seg3/tu_102110
 8012B1A0	D_8012B1A0	rodata	src/seg3/tu_103130	edge	
@@ -3239,7 +3239,7 @@ us_vram	name	section	tu	basis	referenced_by
 8012B5DC	D_8012B5DC	rodata	src/seg3/tu_103130	ref	src/seg3/tu_103130
 8012B5E0	D_8012B5E0	rodata	src/seg3/tu_103130	ref	src/seg3/tu_103130
 8012B5E4	D_8012B5E4	rodata	src/seg3/tu_103130	ref	src/seg3/tu_103130
-8012B5E8	D_8012B5E8	rodata	src/seg3/tu_103130	ref	src/seg3/tu_103130
+8012B5E8	_vt.12Unk_8012B5E8	rodata	src/seg3/tu_103130	ref	src/seg3/tu_103130
 8012B850	D_8012B850	rodata	src/seg3/tu_103CB0	edge	
 8012B858	D_8012B858	rodata	src/seg3/tu_103CB0	ref	src/seg3/tu_103CB0
 8012B85C	D_8012B85C	rodata	src/seg3/tu_103CB0	ref	src/seg3/tu_103CB0
@@ -3282,7 +3282,7 @@ us_vram	name	section	tu	basis	referenced_by
 8012B92C	D_8012B92C	rodata	src/seg3/tu_103CB0	ref	src/seg3/tu_103CB0
 8012B930	D_8012B930	rodata	src/seg3/tu_103CB0	ref	src/seg3/tu_103CB0
 8012B934	D_8012B934	rodata	src/seg3/tu_103CB0	ref	src/seg3/tu_103CB0
-8012B938	D_8012B938	rodata	src/seg3/tu_103CB0	ref	src/seg3/tu_103CB0
+8012B938	_vt.12Unk_8012B938	rodata	src/seg3/tu_103CB0	ref	src/seg3/tu_103CB0
 8012BBA0	D_8012BBA0	rodata	src/seg3/tu_103CB0	ref	src/seg3/tu_103CB0
 8012BBA4	D_8012BBA4	rodata	src/seg3/tu_103CB0	ref	src/seg3/tu_103CB0
 8012BBA8	D_8012BBA8	rodata	src/seg3/tu_103CB0	ref	src/seg3/tu_103CB0
@@ -3475,7 +3475,7 @@ us_vram	name	section	tu	basis	referenced_by
 8012C2A4	D_8012C2A4	rodata	src/seg3/tu_1049B0	ref	src/seg3/tu_1049B0
 8012C2A8	D_8012C2A8	rodata	src/seg3/tu_1049B0	ref	src/seg3/tu_1049B0
 8012C2AC	D_8012C2AC	rodata	src/seg3/tu_1049B0	ref	src/seg3/tu_1049B0
-8012C2B0	D_8012C2B0	rodata	src/seg3/tu_1049B0	ref	src/seg3/tu_1049B0
+8012C2B0	_vt.12Unk_8012C2B0	rodata	src/seg3/tu_1049B0	ref	src/seg3/tu_1049B0
 8012C518	D_8012C518	rodata	src/seg3/tu_1049B0	ref	src/seg3/tu_1049B0
 8012C51C	D_8012C51C	rodata	src/seg3/tu_1049B0	ref	src/seg3/tu_1049B0
 8012C520	D_8012C520	rodata	src/seg3/tu_1049B0	ref	src/seg3/tu_1049B0

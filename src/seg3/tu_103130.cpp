@@ -19,9 +19,6 @@
 #include "src/seg2/tu_DBE20.h"
 #include "src/seg3/tu_103130.h"
 
-// The compiled constructor stores the vtable, which stays asm under its placeholder name.
-asm(".set _vt.12Unk_8012B5E8, D_8012B5E8\n");
-
 // The goal texts of D_80148214 (its words point into this block).
 INCLUDE_RODATA("src/seg3/tu_103130", D_8012B1A0);
 
@@ -311,14 +308,10 @@ void Unk_8012B5E8::vfunc60() {
     map->func_800E3260();
 }
 
-INCLUDE_RODATA("src/seg3/tu_103130", D_8012B5E8);
+INCLUDE_RODATA("src/seg3/tu_103130", _vt.12Unk_8012B5E8);
 
-#ifdef NON_MATCHING
-Unk_8012B5E8::~Unk_8012B5E8() {  // differs: matches; needs its atlas name (_._12Unk_8012B5E8)
+Unk_8012B5E8::~Unk_8012B5E8() {
 }
-#else
-INCLUDE_ASM("src/seg3/tu_103130", func_8013B86C);
-#endif
 
 Unk_8012B5E8::Unk_8012B5E8() {
     unk188 = 0;

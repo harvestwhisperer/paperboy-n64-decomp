@@ -27,9 +27,6 @@
 #include "src/seg2/tu_DBE20.h"
 #include "src/seg3/tu_103CB0.h"
 
-// The compiled constructor stores the vtable, which stays asm under its placeholder name.
-asm(".set _vt.12Unk_8012B938, D_8012B938\n");
-
 INCLUDE_RODATA("src/seg3/tu_103CB0", D_8012B850);
 
 // The render device, read anew at each use.
@@ -262,7 +259,7 @@ void Unk_8012B938::vfunc60() {
     vfunc44(0xFE);
 }
 
-INCLUDE_RODATA("src/seg3/tu_103CB0", D_8012B938);
+INCLUDE_RODATA("src/seg3/tu_103CB0", _vt.12Unk_8012B938);
 
 // Ends the flight: the title and the window at their final places.
 void Unk_8012B938::func_8013C3AC() {
@@ -289,12 +286,8 @@ void Unk_8012B938::vfunc61() {
     D_80128010->func_800DC944();
 }
 
-#ifdef NON_MATCHING
-Unk_8012B938::~Unk_8012B938() {  // differs: matches; needs its atlas name (_._12Unk_8012B938)
+Unk_8012B938::~Unk_8012B938() {
 }
-#else
-INCLUDE_ASM("src/seg3/tu_103CB0", func_8013C430);
-#endif
 
 Unk_8012B938::Unk_8012B938() {
 }

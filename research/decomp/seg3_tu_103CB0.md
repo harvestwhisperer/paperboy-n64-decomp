@@ -16,7 +16,7 @@
 - Strings: "NULL" (head of `.rodata`, unreferenced), "%VABT:GO", "If Using a Rumble
   Pak%Cinsert it now".
 - Data owned: `.rodata` "NULL", the literals, the shared direction vectors `D_8012B870`
-  {1,0,0} and `D_8012B87C` {0,0,1} (stubs, used by slots 26 and 27), the vtable `D_8012B938`
+  {1,0,0} and `D_8012B87C` {0,0,1} (stubs, used by slots 26 and 27), the vtable `_vt.12Unk_8012B938`
   (stub) and `func_8013C3AC`'s literals after it. `.data` `D_80148290` (f32, the turning
   angle) and 12 bytes of linker junk.
 - Types: `include/types/unk_8012B938.h`.
@@ -32,8 +32,8 @@
 | `func_8013C3AC` | skips to the end of the flight | none | matching | |
 | `func_8013C3FC`, `func_8013C404` | slots 65, 63: return 1 | vtable | matching | |
 | `func_8013C40C` | slot 61: redraws the screen's elements (`func_800DC944`) | vtable | matching | |
-| `func_8013C430` | destructor | vtable | NON_MATCHING tier 1: matches, needs its atlas name | `_._12Unk_8012B938` |
-| `func_8013C454` | constructor (asm label) | `func_800DF614` | matching | `__12Unk_8012B938` |
+| `_._12Unk_8012B938` | destructor | vtable | NON_MATCHING tier 1: matches, needs its atlas name | `_._12Unk_8012B938` |
+| `__12Unk_8012B938` | constructor (asm label) | `func_800DF614` | matching | `__12Unk_8012B938` |
 | `func_8013C488` | slot 24: base's | vtable | matching | |
 | `func_8013C4A4` | shows and draws the level's objects (inlined in slot 27) | none | matching | |
 | `func_8013C524` | draws the elements with the menu camera (inlined in slot 27) | none | matching | |
@@ -46,7 +46,7 @@
   `static inline` getters where the ROM reloads them at each use.
 
 ## Reported to the coordinator
-- Renames: `D_8012B938 -> _vt.12Unk_8012B938`, `func_8013C430 -> _._12Unk_8012B938`,
-  `func_8013C454 -> __12Unk_8012B938` (auto).
+- Renames: `_vt.12Unk_8012B938 -> _vt.12Unk_8012B938`, `_._12Unk_8012B938 -> _._12Unk_8012B938`,
+  `__12Unk_8012B938 -> __12Unk_8012B938` (auto).
 - `Unk_800B47B0::unk1C..unk3C` (D_801274C0's start view) are three Vec3f (eye 0x1C, target
   0x28, up 0x34), read here through casts.

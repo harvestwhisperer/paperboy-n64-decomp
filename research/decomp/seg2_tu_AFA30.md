@@ -8,7 +8,7 @@
   name its record gives, on first use) and seventeen virtuals: fifteen pure ones the screen
   manager (tu_A2C70) calls for focus changes and pad actions, and two that play an animation
   by id (0x4D, 0xB8). Subclasses: tu_9F5C0 (`D_800B5968`), tu_9F7C0 (`_vt.12Unk_800B5BF0`), tu_AEDE0
-  (`_vt.12Unk_800B72C0`), tu_B1680 (`_vt.12Unk_800B7B50`), tu_B1CC0 (`_vt.12Unk_800B7DD8`), seg3 (`D_8012B938`, ...).
+  (`_vt.12Unk_800B72C0`), tu_B1680 (`_vt.12Unk_800B7B50`), tu_B1CC0 (`_vt.12Unk_800B7DD8`), seg3 (`_vt.12Unk_8012B938`, ...).
 - Strings: `D_800B7540` ("NULL", "OPMM", "SCD", "CCD", "SND", "END": no reference; literals of
   inline members of headers this TU includes, like the "NULL" at the head of tu_A2C70's
   `.rodata`), " END" (end-of-list marker in a record's text), "EB1", the delimiters " \n".

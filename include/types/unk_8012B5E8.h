@@ -36,7 +36,7 @@ class Unk_8012B5E8 : public Unk_800B7570 {
     /* 0x1AC */ GameSubContext_Sub unk1AC; // GameSubContext::unk1A4
     /* 0x1B8 */ GameSubContext_Sub unk1B8; // GameSubContext 0x198
 
-    Unk_8012B5E8() asm("func_8013B890");
+    Unk_8012B5E8();
     virtual ~Unk_8012B5E8();
     void vfunc24() asm("func_8013B8D0");
     void vfunc26(s32 steps) asm("func_8013B6A4");

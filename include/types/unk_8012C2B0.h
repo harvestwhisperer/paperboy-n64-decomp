@@ -45,7 +45,7 @@ class Unk_8012C2B0 : public Unk_800B7570 {
     /* 0x1D0 */ Unk_800CC5A0* names;   // D_80127310
     /* 0x1D4 */ Unk_800CAFA0* stats;   // the level's progress record
 
-    Unk_8012C2B0() asm("func_8013EBE0");
+    Unk_8012C2B0();
     virtual ~Unk_8012C2B0();
     void vfunc24() asm("func_8013EC14");
     void vfunc26(s32 steps) asm("func_8013E7DC");

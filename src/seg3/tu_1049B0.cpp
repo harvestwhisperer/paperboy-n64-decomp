@@ -12,9 +12,6 @@
 #include "src/seg2/tu_A80B0.h"
 #include "src/seg3/tu_1049B0.h"
 
-// The compiled constructor stores the vtable, which stays asm under its placeholder name.
-asm(".set _vt.12Unk_8012C2B0, D_8012C2B0\n");
-
 // Counts the houses delivered to; the map's blinking stops.
 static inline void countHouses(Unk_8012C2B0* r) {
     r->houses = 0;
@@ -64,7 +61,6 @@ static inline void countSubscribers(Unk_8012C2B0* r) {
         r->vfunc44(0x102);
     }
 }
-
 
 INCLUDE_RODATA("src/seg3/tu_1049B0", D_8012BBB0);
 
@@ -486,14 +482,10 @@ void Unk_8012C2B0::vfunc61() {
     focused = 0;
 }
 
-INCLUDE_RODATA("src/seg3/tu_1049B0", D_8012C2B0);
+INCLUDE_RODATA("src/seg3/tu_1049B0", _vt.12Unk_8012C2B0);
 
-#ifdef NON_MATCHING
-Unk_8012C2B0::~Unk_8012C2B0() {  // differs: matches; needs its atlas name (_._12Unk_8012C2B0)
+Unk_8012C2B0::~Unk_8012C2B0() {
 }
-#else
-INCLUDE_ASM("src/seg3/tu_1049B0", func_8013EBBC);
-#endif
 
 Unk_8012C2B0::Unk_8012C2B0() {
 }

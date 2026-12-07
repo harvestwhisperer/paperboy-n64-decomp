@@ -18,9 +18,6 @@
 #include "src/seg2/tu_DBE20.h"
 #include "src/seg3/tu_102110.h"
 
-// The compiled constructor stores the vtable, which stays asm under its placeholder name.
-asm(".set _vt.12Unk_8012AF28, D_8012AF28\n");
-
 // Clears a link name. Defined first: its "NULL" heads the TU's .rodata.
 static inline void clearName(char* name) {
     strcpy(name, "NULL");
@@ -327,7 +324,7 @@ void Unk_8012AF28::vfunc60() {
     }
 }
 
-INCLUDE_RODATA("src/seg3/tu_102110", D_8012AF28);
+INCLUDE_RODATA("src/seg3/tu_102110", _vt.12Unk_8012AF28);
 
 // Draws the caption.
 s32 Unk_8012AF28::vfunc27() {
@@ -344,12 +341,8 @@ s32 Unk_8012AF28::vfunc27() {
     return 0;
 }
 
-#ifdef NON_MATCHING
-Unk_8012AF28::~Unk_8012AF28() {  // differs: matches; needs its atlas name (_._12Unk_8012AF28)
+Unk_8012AF28::~Unk_8012AF28() {
 }
-#else
-INCLUDE_ASM("src/seg3/tu_102110", func_8013AC00);
-#endif
 
 Unk_8012AF28::Unk_8012AF28() {
     selected = 0;
