@@ -16,6 +16,80 @@
 #include "src/seg2/tu_CA860.h"
 #include "src/main/tu_DD50.h"
 
+// The properties blocks' constructors: defined here, the one user, so that only this TU
+// emits their "NULL".
+inline Unk_800F1B78_Props::Unk_800F1B78_Props() {
+    for (s32 i = 0; i < UI_LINK_COUNT; i++) {
+        strcpy(names[i], "NULL");
+    }
+    text[0] = '\0';
+    color[0] = 0xFF;
+    color[1] = 0xFF;
+    color[2] = 0xFF;
+    color[3] = 0xFF;
+    hidden = 0;
+}
+
+inline Unk_800F1B78_Props5::Unk_800F1B78_Props5() {
+    blinks = 0;
+    scrolls = 0;
+    onTime = 0;
+    offTime = 0;
+    duration = 0;
+    scrollStep = 0;
+    direction = 0;
+    top = 0;
+    bottom = 0;
+    start = 0;
+    caption[0] = '\0';
+    delay = 0;
+}
+
+inline Unk_800F1B78_Props3::Unk_800F1B78_Props3() {
+    unk54 = 0;
+    unk58 = 0;
+}
+
+inline Unk_800F1B78_Props4::Unk_800F1B78_Props4() {
+    unkA0 = -1;
+    unk64 = 0;
+    unk68 = 0;
+    unkA4 = 0;
+    unkA8 = 0;
+    unkAC = 0;
+    unk7C.x = 0;
+    unk7C.y = 0;
+    unk7C.z = 0;
+    unk88.x = 0;
+    unk88.y = 0;
+    unk88.z = 0;
+    unk94.x = 0;
+    unk94.y = 0;
+    unk94.z = 0;
+}
+
+inline Unk_800F1B78_Props2::Unk_800F1B78_Props2() {
+    count = 0;
+    index = 0;
+    for (s32 i = 0; i < 5; i++) {
+        strcpy(options[i], "NULL");
+    }
+}
+
+inline Unk_800F1B78_Props6::Unk_800F1B78_Props6() {
+    unk54 = 0;
+    for (u32 i = 0; i < 0x8C; i++) {
+        entries[i].unk0 = 0;
+    }
+}
+
+inline Unk_800F1B78_Props7::Unk_800F1B78_Props7() {
+    color2[0] = 0xFF;
+    color2[1] = 0xFF;
+    color2[2] = 0xFF;
+    color2[3] = 0xFF;
+}
+
 // Fields of the object descriptions (Unk_800C79C0) the groups read; reported, not in its
 // header yet.
 static inline u8 descInstanceCount(Unk_800C79C0* desc) {
@@ -432,31 +506,31 @@ void Unk_800F1B78::func_800F0EBC(s32 type) {  // differs: draft: the properties 
     }
     switch (type) {
         case 1:
-            props = (u8*)new Unk_800F1B78_Props1;
+            props = new Unk_800F1B78_Props1;
             propsSize = sizeof(Unk_800F1B78_Props1);
             break;
         case 2:
-            props = (u8*)new Unk_800F1B78_Props2;
+            props = new Unk_800F1B78_Props2;
             propsSize = sizeof(Unk_800F1B78_Props2);
             break;
         case 3:
-            props = (u8*)new Unk_800F1B78_Props3;
+            props = new Unk_800F1B78_Props3;
             propsSize = sizeof(Unk_800F1B78_Props3);
             break;
         case 4:
-            props = (u8*)new Unk_800F1B78_Props4;
+            props = new Unk_800F1B78_Props4;
             propsSize = sizeof(Unk_800F1B78_Props4);
             break;
         case 5:
-            props = (u8*)new Unk_800F1B78_Props5;
+            props = new Unk_800F1B78_Props5;
             propsSize = sizeof(Unk_800F1B78_Props5);
             break;
         case 6:
-            props = (u8*)new Unk_800F1B78_Props6;
+            props = new Unk_800F1B78_Props6;
             propsSize = sizeof(Unk_800F1B78_Props6);
             break;
         case 7:
-            props = (u8*)new Unk_800F1B78_Props7;
+            props = new Unk_800F1B78_Props7;
             propsSize = sizeof(Unk_800F1B78_Props7);
             break;
     }

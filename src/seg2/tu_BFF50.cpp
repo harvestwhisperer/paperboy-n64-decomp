@@ -10,6 +10,7 @@
 #include "types/unk_80113994.h"
 #include "types/unk_800F097C.h"
 #include "types/unk_800F1B78.h"
+#include "types/unk_800F1B78_props.h"
 #include "types/unk_800F1F80.h"
 #include "types/unk_8011AFC4.h"
 #include "types/unk_80111504.h"
@@ -251,7 +252,7 @@ void Unk_800B8BC8::func_800F8484(Unk_800F1B78* rec) {
     unk65 = type;
     u32 size = rec->propsSize;
     if (size != 0) {
-        props = new u8[size];
+        props = (Unk_800F1B78_Props*)new u8[size]; // the block of the record's type
         memcpy(props, rec->props, rec->propsSize);
     } else {
         props = NULL;

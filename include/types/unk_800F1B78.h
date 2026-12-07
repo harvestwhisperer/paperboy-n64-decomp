@@ -9,6 +9,7 @@ class Unk_80113180;
 class Unk_80113994;
 class Unk_800F097C;
 struct Unk_800C79C0;
+struct Unk_800F1B78_Props;
 
 // tu_B8300: a record of the object list, what a game object (Unk_800B8BC8) is made from
 // (Unk_800B8BC8::func_800F8484): its description and variant, its place, flags, the arrays it
@@ -46,7 +47,7 @@ class Unk_800F1B78 {
     /* 0x6C */ s32* values;
     /* 0x70 */ s32 unk70[4];
     /* 0x80 */ s32 type;           // the properties block's type (1-7)
-    /* 0x84 */ u8* props;
+    /* 0x84 */ Unk_800F1B78_Props* props;
     /* 0x88 */ u16 propsSize;
     /* 0x8A */ u16 index;          // its slot in Unk_800F1F80 (D_801286D0)
     /* 0x8C */ s32 instanced;      // obj exists

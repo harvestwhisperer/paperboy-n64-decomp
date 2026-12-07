@@ -7,27 +7,11 @@
 
 #include "common.h"
 #include "types/unk_800B9300.h"
-
-// Slots of Unk_800B7570::links: the elements a menu item leads to, found by name on first use.
-#define UI_LINK_NEXT 1  // the next element of the same screen
-#define UI_LINK_BACK 2  // the screen the "back" action opens
-#define UI_LINK_CHILD 3 // the element group shown with this one
-#define UI_LINK_COUNT 11
-
-// A UI element's properties block (Unk_800B8BC8::props): the names of up to eleven linked
-// elements, then the element's text.
-struct Unk_800B7570_Props {
-    /* 0x00 */ char links[UI_LINK_COUNT][5];
-    /* 0x37 */ char text[0x50 - 0x37];
-    /* 0x50 */ s32 hidden;
-    /* 0x54 */ s32 unk54;
-    /* 0x58 */ u8 pad58[0x6C - 0x58];
-    /* 0x6C */ char unk6C[1];
-};
+#include "types/unk_800F1B78_props.h"
 
 // tu_AFA30: a menu screen's element (constructor __12Unk_800B7570, vtable _vt.12Unk_800B7570): the base
 // of the menu items of tu_9F5C0, tu_9F7C0, tu_9FDA0, tu_AEDE0, tu_B1680, tu_B1CC0 and seg3.
-// Its properties block (props, Unk_800B7570_Props) names up to eleven linked elements;
+// Its properties block (props) names up to eleven linked elements (UI_LINK_*);
 // tu_A2C70's screen manager walks a screen's elements through links[UI_LINK_NEXT] and routes
 // the pad's actions to the focused one through the virtuals from vfunc60 on.
 class Unk_800B7570 : public Unk_800B9300 {
@@ -65,14 +49,9 @@ class Unk_800B7570 : public Unk_800B9300 {
     void func_800E787C(const char* name) asm("func_800E787C");
     void func_800E78D8() asm("func_800E78D8");
     void func_800E7918() asm("func_800E7918");
-    void func_800E7958(Vec3f* v) asm("func_800E7958");
-    void func_800E7974(Vec3f* out) asm("func_800E7974");
-    void func_800E7990(s32 value) asm("func_800E7990");
-    void func_800E7998(u8* rgba) asm("func_800E7998");
-    Unk_800B7570_Props* func_800E79BC() asm("func_800E79BC");
+    Unk_800F1B78_Props* func_800E79BC() asm("func_800E79BC");
     s32 func_800E79C8() asm("func_800E79C8");
     s32 func_800E7A04() asm("func_800E7A04");
-    void func_800E7A18() asm("func_800E7A18");
     void func_800E7A40() asm("func_800E7A40");
     void func_800E7AFC(s32 id) asm("func_800E7AFC");
 };

@@ -255,7 +255,7 @@ s32 Unk_800B72C0::vfunc67() {
 
 void Unk_800B72C0::vfunc62() {
     Unk_800D991C* events = D_80127970;
-    events->func_800D8A64((const char*)func_800E79BC(), 0x58, 0);
+    events->func_800D8A64(func_800E79BC()->names[0], 0x58, 0);
 }
 
 INCLUDE_RODATA("src/seg2/tu_AEDE0", _vt.12Unk_800B72C0);

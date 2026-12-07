@@ -21,10 +21,10 @@ static inline void setCharacter(Unk_800CE964* game, s32 girl) {
 // Steps to the next option; "Paperboy" and "Papergirl" also pick the player's character.
 void Unk_800B78B0::vfunc62() {
     Unk_800B5BF0::vfunc62();
-    Unk_800B78B0_Desc* desc = (Unk_800B78B0_Desc*)props;
-    ((Unk_800B7570*)desc)->func_800E7A18();
+    Unk_800F1B78_Props2* desc = (Unk_800F1B78_Props2*)props;
+    desc->func_800E7A18();
     Unk_800D991C* events = D_80127970;
-    events->func_800D8A64((const char*)func_800E79BC(), 0x58, desc->index);
+    events->func_800D8A64(func_800E79BC()->names[0], 0x58, desc->index);
     Unk_800CE964* game = D_801274A0;
     char* option = desc->options[desc->index];
     if (strstr(option, "Paperboy") != NULL) {
@@ -59,7 +59,7 @@ void Unk_800B78B0::vfunc57() {
 s32 Unk_800B78B0::vfunc27() {
     Unk_800B7570::vfunc27();
     Unk_801158A8* text = D_80129060;
-    Unk_800B78B0_Desc* desc = (Unk_800B78B0_Desc*)props;
+    Unk_800F1B78_Props2* desc = (Unk_800F1B78_Props2*)props;
     text->scale = 1.0f;
     if (desc != NULL) {
         char* option = desc->options[desc->index];

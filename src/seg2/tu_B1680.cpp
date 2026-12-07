@@ -48,9 +48,9 @@ s32 Unk_800B7B50::vfunc27() {
         obj->obj->entity->vfunc19(&rot);
     }
     Unk_800B7570::vfunc27();
-    Unk_800B7B50_Desc* desc;
+    Unk_800F1B78_Props* desc;
     Unk_801158A8* text = D_80129060;
-    desc = (Unk_800B7B50_Desc*)props;
+    desc = props;
     text->unkC = 1;
     if (desc != NULL) {
         char shape[8];
@@ -88,11 +88,11 @@ static inline void blendTo(Unk_80001820* e, u16 anim) {
 // The boy's or the girl's animation for the "BY", "SBBY" and "BYWV" items.
 void Unk_800B7B50::func_800E94E8() {
     s32 character = FALSE;
-    if (strcmp("BY", (const char*)func_800E79BC()) == 0) {
+    if (strcmp("BY", func_800E79BC()->names[0]) == 0) {
         character = TRUE;
-    } else if (strcmp("SBBY", (const char*)func_800E79BC()) == 0) {
+    } else if (strcmp("SBBY", func_800E79BC()->names[0]) == 0) {
         character = TRUE;
-    } else if (strcmp("BYWV", (const char*)func_800E79BC()) == 0) {
+    } else if (strcmp("BYWV", func_800E79BC()->names[0]) == 0) {
         character = TRUE;
     }
     if (character) {
@@ -122,17 +122,17 @@ void Unk_800B7B50::vfunc62() {
         blendTo(obj->obj->animEntity, anim);
     }
     Unk_800D991C* events = D_80127970;
-    events->func_800D8A64((const char*)func_800E79BC(), 0x58, 0);
+    events->func_800D8A64(func_800E79BC()->names[0], 0x58, 0);
 }
 
 void Unk_800B7B50::vfunc61() {
     Unk_800D991C* events = D_80127970;
-    events->func_800D8A64((const char*)func_800E79BC(), 0x7B, 0);
+    events->func_800D8A64(func_800E79BC()->names[0], 0x7B, 0);
 }
 
 void Unk_800B7B50::vfunc60() {
     Unk_800D991C* events = D_80127970;
-    events->func_800D8A64((const char*)func_800E79BC(), 0x7A, 0);
+    events->func_800D8A64(func_800E79BC()->names[0], 0x7A, 0);
 }
 
 Unk_800B7B50::~Unk_800B7B50() {

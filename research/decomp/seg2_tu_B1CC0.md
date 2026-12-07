@@ -2,17 +2,18 @@
 
 ## Summary
 - Purpose: a menu item (tu_AFA30's `Unk_800B7570` plus 0x14 bytes; 0x198, made by the UI hub's
-  `func_800DF724`) that draws its description's caption (`Unk_800B7DD8_Desc::text` at 0x7C) in
+  `func_800DF724`) that draws its description's caption (`Unk_800F1B78_Props5::caption` at 0x7C) in
   the description's colour (0..6) and scale (percent, 0xFF = 1.0). With `blinks` it shows for
   `onTime` and hides for `offTime`; with `scrolls` it moves up or down by `scrollStep` between
   `top` and `bottom`, wrapping to `start`; with neither it stands still. After `duration` it
-  stops, marks the description (`func_800E7990(desc, 1)`) and hides the item; slot 60 starts it
+  stops, marks the description hidden (`desc->func_800E7990(1)`) and hides the item; slot 60 starts it
   after `delay`.
 - Strings: "NULL" (unreferenced, stays a stub).
 - Data owned: `.rodata` "NULL", the literals of `func_800E98E0` (still asm), the vtable
   `_vt.12Unk_800B7DD8` (76 slots). The tutorial texts after the vtable belong to tu_B2220 (its
   `D_80128634` points at them); the `.rodata` cut is wrong there (see seg2_tu_B2220.md).
-- Types: `include/types/unk_800B7DD8.h` (with `Unk_800B7DD8_Desc`, `Unk_800B7DD8_Style`).
+- Types: `include/types/unk_800B7DD8.h`; its properties block is type 5 (`Unk_800F1B78_Props5`,
+  `Unk_800B7DD8_Style` in `unk_800F1B78_props.h`).
 - Versions: identical.
 
 ## Functions (ROM order)

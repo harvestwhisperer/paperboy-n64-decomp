@@ -6579,14 +6579,14 @@ func_800E7730,func,,800E7730,800E7930,,src/seg2/tu_AFA30,,auto,
 func_800E787C,func,,800E787C,800E7A7C,,src/seg2/tu_AFA30,,auto,
 func_800E78D8,func,,800E78D8,800E7AD8,,src/seg2/tu_AFA30,,auto,
 func_800E7918,func,,800E7918,800E7B18,,src/seg2/tu_AFA30,,auto,
-func_800E7958,func,,800E7958,800E7B58,,src/seg2/tu_AFA30,,auto,
-func_800E7974,func,,800E7974,800E7B74,,src/seg2/tu_AFA30,,auto,
-func_800E7990,func,,800E7990,800E7B90,,src/seg2/tu_AFA30,,auto,
-func_800E7998,func,,800E7998,800E7B98,,src/seg2/tu_AFA30,,auto,
+func_800E7958,func,,800E7958,800E7B58,,src/seg2/tu_AFA30,,auto,Unk_800F1B78_Props4: sets the Vec3f at 0x7C
+func_800E7974,func,,800E7974,800E7B74,,src/seg2/tu_AFA30,,auto,Unk_800F1B78_Props4: gets the Vec3f at 0x7C
+func_800E7990,func,,800E7990,800E7B90,,src/seg2/tu_AFA30,,auto,Unk_800F1B78_Props: sets hidden
+func_800E7998,func,,800E7998,800E7B98,,src/seg2/tu_AFA30,,auto,Unk_800F1B78_Props: sets the colour
 func_800E79BC,func,,800E79BC,800E7BBC,,src/seg2/tu_AFA30,,auto,
 func_800E79C8,func,,800E79C8,800E7BC8,,src/seg2/tu_AFA30,,auto,
 func_800E7A04,func,,800E7A04,800E7C04,,src/seg2/tu_AFA30,,auto,
-func_800E7A18,func,,800E7A18,800E7C18,,src/seg2/tu_AFA30,,auto,
+func_800E7A18,func,,800E7A18,800E7C18,,src/seg2/tu_AFA30,,auto,Unk_800F1B78_Props2: steps index (wraps at count)
 func_800E7A40,func,,800E7A40,800E7C40,,src/seg2/tu_AFA30,,auto,
 _._12Unk_800B7570,func,,800E7A60,800E7C60,,src/seg2/tu_AFA30,,auto,
 __12Unk_800B7570,func,,800E7A84,800E7C84,,src/seg2/tu_AFA30,,auto,
