@@ -664,3 +664,16 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   its callers mask or sign-extend the result themselves (`func_800EC374` keeps
   `return (u8)...`; `func_80100FF0` returns `s8` straight from an `s32` array, and its callers'
   `sll`/`sra` need no cast).
+- A member's address the ROM computes in the delay slot of the test of its first field
+  (`lw v0, 0x218(a0); beqz v0; addiu a0, a0, 0x218`) is a local pointer to it:
+  `GolNameTable* names = &effectNames5B; if (names->entries != NULL) names->findByName(name);`
+  (the twelve effect slots of `Unk_801299F0`).
+- A count loop after an assert that the ROM zeroes the counter in both paths (`bnez` delay slot
+  and after the `__assert` call) and keeps top-tested is `i = 0; while (1) { if (i >= n) break;
+  ...; i++; }` after the `if`; `for` (or `i = 0` before the `if`) rotates it (`func_8012E984`).
+- The array a loop walks, stored before the loop and its register reused for the end pointer, is
+  `arr = new T[n]; ...; *out = arr; e = arr; for (end = e + n; e < end; e++)`; `e = arr` first
+  stores the copy (`func_8012FFFC`).
+- Stores of parameters to fields come out in the scheduler's order: the ROM's stack-argument load
+  ahead of an earlier store needed the stack argument's assignment written first
+  (`this->movies = movies; this->sound = sound;`, `func_8012DC50`).

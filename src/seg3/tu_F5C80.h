@@ -3,13 +3,9 @@
 
 #include "common.h"
 
-class Unk_8012D950;
-
 extern "C" {
+extern s32 D_801481A0;
 void func_8013084C(s32 heap);
-void func_801308E8(Unk_8012D950*, s32);
-void func_801309D4(Unk_8012D950*, s32);
-void func_80130A4C(Unk_8012D950*, s32);
 }
 
 #endif

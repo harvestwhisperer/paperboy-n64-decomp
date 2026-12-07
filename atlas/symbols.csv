@@ -8426,16 +8426,16 @@ D_801296B4,rodata,,801296B4,801298C4,,src/seg3/tu_F5430,,auto,
 D_801296CC,rodata,,801296CC,801298DC,,src/seg3/tu_F5430,,auto,
 D_801296E8,rodata,,801296E8,801298F8,,src/seg3/tu_F5430,,auto,
 D_80129728,rodata,,80129728,80129938,,src/seg3/tu_F5430,,auto,
-D_80129730,rodata,,80129730,80129940,,src/seg3/tu_F5C80,,auto,
-D_80129734,rodata,,80129734,80129944,,src/seg3/tu_F5C80,,auto,
-jtbl_80129740,rodata,,80129740,80129950,,src/seg3/tu_F5C80,,auto,
-D_80129828,rodata,,80129828,80129A38,,src/seg3/tu_F5C80,,auto,
-D_80129830,rodata,,80129830,80129A40,,src/seg3/tu_F5C80,,auto,
-D_80129844,rodata,,80129844,80129A54,,src/seg3/tu_F5C80,,auto,
-jtbl_80129860,rodata,,80129860,80129A70,,src/seg3/tu_F5C80,,auto,
-D_80129938,rodata,,80129938,80129B48,,src/seg3/tu_F5C80,,auto,
-D_80129940,rodata,,80129940,80129B50,,src/seg3/tu_F5C80,,auto,
-D_801299F0,rodata,,801299F0,80129C00,,src/seg3/tu_F5C80,,auto,
+D_80129730,rodata,,80129730,80129940,,src/seg3/tu_F5C80,literal,auto,empty string (assert)
+D_80129734,rodata,,80129734,80129944,,src/seg3/tu_F5C80,literal,auto,.ceb (binary scene extension)
+jtbl_80129740,rodata,,80129740,80129950,,src/seg3/tu_F5C80,literal,auto,func_8012DC50 token switch
+D_80129828,rodata,,80129828,80129A38,,src/seg3/tu_F5C80,literal,auto,.srf (string table extension)
+D_80129830,rodata,,80129830,80129A40,,src/seg3/tu_F5C80,literal,auto,Unable to open: (string table load error)
+D_80129844,rodata,,80129844,80129A54,,src/seg3/tu_F5C80,literal,auto,: Unable to find effect (effect target error)
+jtbl_80129860,rodata,,80129860,80129A70,,src/seg3/tu_F5C80,literal,auto,func_8012FFFC element-kind switch
+D_80129938,rodata,,80129938,80129B48,,src/seg3/tu_F5C80,literal,auto,0.001f (ms to s)
+D_80129940,rodata,,80129940,80129B50,,src/seg3/tu_F5C80,static,auto,local copy of _vt.12Unk_80001910 (the compiler emits it in each TU that constructs one)
+D_801299F0,rodata,,801299F0,80129C00,,src/seg3/tu_F5C80,global,auto,_vt.12Unk_801299F0 (the scene; rename pending)
 jtbl_80129A60,rodata,,80129A60,80129C70,,src/seg3/tu_F9800,,auto,
 D_80129AF0,rodata,,80129AF0,80129D00,,src/seg3/tu_F9800,,auto,
 D_80129B40,rodata,,80129B40,80129D50,,src/seg3/tu_F9800,,auto,
@@ -9072,7 +9072,7 @@ func_801310D8,func,,801310D8,801312E8,,src/seg3/tu_F5C80,,auto,
 func_801311B0,func,,801311B0,801313C0,,src/seg3/tu_F5C80,,auto,
 func_80131254,func,,80131254,80131464,,src/seg3/tu_F5C80,,auto,
 func_80131354,func,,80131354,80131564,,src/seg3/tu_F5C80,,auto,
-func_80131400,func,,80131400,80131610,,src/seg3/tu_F5C80,,auto,
+func_80131400,func,,80131400,80131610,,src/seg3/tu_F5C80,static,auto,local copy of Unk_80001910's implicit destructor (_._12Unk_80001910)
 func_8013141C,func,,8013141C,8013162C,,src/seg3/tu_F5C80,,auto,
 func_80131428,func,,80131428,80131638,,src/seg3/tu_F5C80,,auto,
 func_80131430,func,,80131430,80131640,,src/seg3/tu_F5C80,,auto,
@@ -9711,7 +9711,8 @@ func_8014805C,func,,8014805C,8014826C,,src/seg3/tu_110160,,auto,
 func_80148080,func,,80148080,80148290,,src/seg3/tu_110160,,auto,
 func_801480EC,func,,801480EC,801482FC,,src/seg3/tu_110160,,auto,
 func_80148174,func,,80148174,80148384,,src/seg3/tu_110160,,auto,
-D_801481A0,data,,801481A0,801483B0,,src/seg3/tu_F5C80,,auto,
+D_801481A0,data,,801481A0,801483B0,,src/seg3/tu_F5C80,global,auto,heap id for the scene arrays (-1: default; setter func_8013084C)
+D_801481A4,data,,801481A4,801483B4,,pad/seg3_801481A4,,auto,linker padding after tu_F5C80's .data
 D_801481B0,data,,801481B0,801483C0,,src/seg3/tu_FB4B0,,auto,
 D_801481C0,data,,801481C0,801483D0,,src/seg3/tu_FC500,,auto,
 D_801481D0,data,,801481D0,801483E0,,src/seg3/tu_FD0A0,,auto,
