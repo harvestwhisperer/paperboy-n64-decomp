@@ -354,7 +354,7 @@ static inline f32 boxExtent(f32 v) {
 void Unk_800B8BC8::func_800F89F8(Vec3f pos, Vec3f extent, Vec3f dir, Vec3f up) {  // differs: draft: clamp loop and literal order differ
     Vec3f v;
     GdbVertexArray* verts;
-    Unk_800B8BC8* box = (Unk_800B8BC8*)D_80127310->func_800CC3B8("GBOX");
+    Unk_800B8BC8* box = D_80127310->func_800CC3B8("GBOX");
     GolModelBase* model = box->obj->obj->entity->anim[0];
     u16 count;
     f32 zero;
@@ -491,7 +491,7 @@ void Unk_800B8BC8::func_800F91A0() {
 
     obj->obj->getPos(p);
     vfunc30(&dir, &up);
-    sphere = (Unk_800B8BC8*)D_80127310->func_800CC3B8("GSPH");
+    sphere = D_80127310->func_800CC3B8("GSPH");
     setSphereScale(sphere, radius * 0.1f);
     sphere->vfunc32(p, 1);
     sphere->vfunc31(&dir, &up);
@@ -626,7 +626,7 @@ void Unk_800B8BC8::func_800F96A4(Vec3f* pos, f32 radius) {
 
     obj->obj->getPos(&center);
     vfunc30(&dir, &up);
-    sphere = (Unk_800B8BC8*)D_80127310->func_800CC3B8("GSPH");
+    sphere = D_80127310->func_800CC3B8("GSPH");
     setSphereScale(sphere, radius * 0.1f);
     sphere->vfunc32(pos, 1);
     sphere->vfunc31(&dir, &up);

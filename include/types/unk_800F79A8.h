@@ -6,6 +6,7 @@
 
 class Unk_800B8BC8;
 class Unk_800B9300;
+class Unk_8004A6AC;
 
 // A key of a house (0xC bytes): the name of an object description and the unk64 of the object
 // of it that belongs to the house.
@@ -92,7 +93,7 @@ struct Unk_800F79A8 {
     Unk_800F79A8() asm("__12Unk_800F79A8");
     ~Unk_800F79A8();
     void func_800F6A30() asm("func_800F6A30");
-    void func_800F6BA0(u8 n, s32* save) asm("func_800F6BA0");
+    void func_800F6BA0(u8 n, Unk_8004A6AC* save) asm("func_800F6BA0");
     void func_800F6D74() asm("func_800F6D74");
     void func_800F6EC4(s32 i, s8 value) asm("func_800F6EC4");
     s8 func_800F6ED0(s32 i) asm("func_800F6ED0");
@@ -102,10 +103,10 @@ struct Unk_800F79A8 {
     s32 func_800F7054() asm("func_800F7054");
     void func_800F70A8() asm("func_800F70A8");
     void func_800F7114(u8 n) asm("func_800F7114");
-    void func_800F71BC(s32* save) asm("func_800F71BC");
-    void func_800F727C(s32* save) asm("func_800F727C");
-    void func_800F7344(s32 unused, s32* save) asm("func_800F7344");
-    void func_800F74A4(s32* save, s32 level) asm("func_800F74A4");
+    void func_800F71BC(Unk_8004A6AC* save) asm("func_800F71BC");
+    void func_800F727C(Unk_8004A6AC* save) asm("func_800F727C");
+    void func_800F7344(s32 unused, Unk_8004A6AC* save) asm("func_800F7344");
+    void func_800F74A4(Unk_8004A6AC* save, s32 level) asm("func_800F74A4");
     void func_800F7508(Unk_800B9300* obj) asm("func_800F7508");
     void func_800F75D8(Unk_800F79A8_Entry* house, Unk_800B8BC8* obj) asm("func_800F75D8");
     void func_800F7628(Unk_800F79A8_Entry* house, Unk_800B9300* obj) asm("func_800F7628");

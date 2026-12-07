@@ -638,9 +638,8 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   the loop body (`f32 depth;`) gets its stack slot after that block's message temporaries.
 - Zeroing a float vector one statement per component gives `sw $zero`; the chained
   `a.x = a.y = a.z = 0.0f` goes through `mtc1` (`func_80107C74`).
-- A test of bit 16 of a `u32` flag word compiled as `lhu 0x94; andi 1` comes from a `u16` view
-  of the word's high half (a union member); a bitfield of `u32` or `u16` in that union still
-  reads the word (`func_8010EBE0`).
+- A test of bit 16 of a `u32` flag word compiled as `lhu 0x94; andi 1` is `(flags >> 16) & 1`
+  (the accessor `func_800FA9E0`); no `u16` view is needed (`func_8010EBE0`).
 - A ROM vtable placed before the literals of the functions after it: either those functions are
   an out-of-class `inline` tail emitted by `#pragma implementation` in reverse order (tu_D6680,
   tu_D67B0, tu_D0BF0; a subclass constructor defined after the base's inline one inlines it), or,

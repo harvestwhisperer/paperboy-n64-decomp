@@ -142,13 +142,13 @@ INCLUDE_ASM("src/seg2/tu_A2C70", func_800DC3BC);
 // differs: matches; its names are the literals at the head of .rodata (a header inline's), which asm keeps there
 void Unk_800DC554::func_800DC418() {
     Unk_800CC5A0* names = D_80127310;
-    dumy = (Unk_800B8BC8*)names->func_800CC3B8("DUMY");
-    puf = (Unk_800B8BC8*)names->func_800CC3B8("PUF");
-    ihlt = (Unk_800B8BC8*)names->func_800CC3B8("IHLT");
-    ibos = (Unk_800B8BC8*)names->func_800CC3B8("IBOS");
-    sub = (Unk_800B8BC8*)names->func_800CC3B8("SUB");
-    scor = (Unk_800B8BC8*)names->func_800CC3B8("SCOR");
-    time = (Unk_800B8BC8*)names->func_800CC3B8("TIME");
+    dumy = names->func_800CC3B8("DUMY");
+    puf = names->func_800CC3B8("PUF");
+    ihlt = names->func_800CC3B8("IHLT");
+    ibos = names->func_800CC3B8("IBOS");
+    sub = names->func_800CC3B8("SUB");
+    scor = names->func_800CC3B8("SCOR");
+    time = names->func_800CC3B8("TIME");
 }
 #else
 INCLUDE_ASM("src/seg2/tu_A2C70", func_800DC418);
@@ -431,7 +431,7 @@ void Unk_800B6950::func_800DE5AC() {
 // differs: matches; its "TIME" is func_800DD2C0's literal, which asm keeps
 // TIME's block type is not known: a word at 0x54 (types 3, 5 and 6 have one; read as 3).
 s32 Unk_800B6950::func_800DE67C() {
-    return ((Unk_800F1B78_Props3*)((Unk_800B8BC8*)D_80127310->func_800CC3B8("TIME"))->props)->unk54;
+    return ((Unk_800F1B78_Props3*)D_80127310->func_800CC3B8("TIME")->props)->unk54;
 }
 #else
 INCLUDE_ASM("src/seg2/tu_A2C70", func_800DE67C);
@@ -441,7 +441,7 @@ INCLUDE_ASM("src/seg2/tu_A2C70", func_800DE67C);
 // differs: matches; its "TIME" is func_800DD2C0's literal, which asm keeps
 // TIME's block type is not known: a word at 0x54 (types 3, 5 and 6 have one; read as 3).
 void Unk_800B6950::func_800DE6AC(s32 value) {
-    ((Unk_800F1B78_Props3*)((Unk_800B8BC8*)D_80127310->func_800CC3B8("TIME"))->props)->unk54 = value;
+    ((Unk_800F1B78_Props3*)D_80127310->func_800CC3B8("TIME")->props)->unk54 = value;
 }
 #else
 INCLUDE_ASM("src/seg2/tu_A2C70", func_800DE6AC);
@@ -686,7 +686,7 @@ void Unk_800B6950::func_800DED84() {
     hud->func_800DC4D4();
 }
 
-s32 Unk_800B6950::func_800DEE3C(const char* name) {
+Unk_800B8BC8* Unk_800B6950::func_800DEE3C(const char* name) {
     return names->func_800CC3B8(name);
 }
 

@@ -1,7 +1,7 @@
 #include "common.h"
 #include "types/unk_800C6CA0.h"
 
-u8 Unk_800EB3C8::func_800EB390(s32 i) {
+s32 Unk_800EB3C8::func_800EB390(s32 i) {
     return data[i];
 }
 

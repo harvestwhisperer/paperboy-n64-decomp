@@ -10,7 +10,6 @@
 #include "src/main/tu_DD50.h"
 #include "src/seg2/tu_967F0.h"
 #include "src/seg2/tu_9FDA0.h"
-#include "src/seg2/tu_B3770.h"
 #include "src/seg2/tu_DBE20.h"
 
 INCLUDE_RODATA("src/seg2/tu_B1680", D_800B7B20);
@@ -98,12 +97,12 @@ void Unk_800B7B50::func_800E94E8() {
     if (character) {
         Unk_800BC418* model = (Unk_800BC418*)obj;
         if (D_801274A0->unk18 == 0) {
-            obj->obj->animEntity->func_8001FEB8((u8)((Unk_800EB3C8*)model->data)->func_800EB424(0xBD));
-            u8 anim = ((Unk_800EB3C8*)((Unk_800BC418*)obj)->data)->func_800EB424(0xBD);
+            obj->obj->animEntity->func_8001FEB8((u8)model->data->func_800EB424(0xBD));
+            u8 anim = ((Unk_800BC418*)obj)->data->func_800EB424(0xBD);
             blendTo(obj->obj->animEntity, anim);
         } else {
-            obj->obj->animEntity->func_8001FEB8((u8)((Unk_800EB3C8*)model->data)->func_800EB424(0xBF));
-            u8 anim = ((Unk_800EB3C8*)((Unk_800BC418*)obj)->data)->func_800EB424(0xBF);
+            obj->obj->animEntity->func_8001FEB8((u8)model->data->func_800EB424(0xBF));
+            u8 anim = ((Unk_800BC418*)obj)->data->func_800EB424(0xBF);
             blendTo(obj->obj->animEntity, anim);
         }
     }
@@ -113,11 +112,11 @@ INCLUDE_ASM("src/seg2/tu_B1680", func_800E94E8);
 #endif
 
 void Unk_800B7B50::vfunc62() {
-    s32 anim = (u8)((Unk_800EB3C8*)((Unk_800BC418*)obj)->data)->func_800EB424(0xB7);
+    s32 anim = (u8)((Unk_800BC418*)obj)->data->func_800EB424(0xB7);
     if (anim != 0xFF) {
         obj->obj->animEntity->func_8001FEB8(anim);
     }
-    anim = (u8)((Unk_800EB3C8*)((Unk_800BC418*)obj)->data)->func_800EB424(0x4D);
+    anim = (u8)((Unk_800BC418*)obj)->data->func_800EB424(0x4D);
     if (anim != 0xFF) {
         blendTo(obj->obj->animEntity, anim);
     }

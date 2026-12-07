@@ -218,8 +218,7 @@ inline void Unk_800E84B4::func_800E893C(s32 on) {
     sub->func_80008938();
     setName(sub, "TT1");
     Unk_800B6950* ui = D_80128010;
-    // Unk_800B6950::unk5C (tu_A2C70's class; the field is reported, not added here).
-    *(s32*)((u8*)ui + 0x5C) = D_80127310->func_800CC3B8("LV1");
+    ui->unk5C = (Unk_800B7570*)D_80127310->func_800CC3B8("LV1");
 }
 
 // HEADLINE: a run of general headlines (GameSubContext::unk18) and the HEADLINE entry's flag.

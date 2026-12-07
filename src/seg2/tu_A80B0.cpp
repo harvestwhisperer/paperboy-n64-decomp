@@ -223,13 +223,13 @@ void Unk_800E3F40::func_800E33F8(s32 dt) {
         if (unk44 != 0) {
             unk4C = unk4C == 0;
             if (unk4C != 0) {
-                ((Unk_800B8BC8*)D_80127310->func_800CC3B8("NEIG"))->vfunc44(0xEA);
+                D_80127310->func_800CC3B8("NEIG")->vfunc44(0xEA);
             }
         }
         if (unk48 != 0) {
             unk50 = unk50 == 0;
             if (unk50 != 0) {
-                ((Unk_800B8BC8*)D_80127310->func_800CC3B8("NEIG"))->vfunc44(0xEA);
+                D_80127310->func_800CC3B8("NEIG")->vfunc44(0xEA);
             }
         }
         if (unk54 != 0) {

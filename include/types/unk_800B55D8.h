@@ -29,7 +29,10 @@ SIZE_ASSERT(Unk_800B55D8_Maps, 0x8);
 class Unk_800B55D8 {
   public:
     /* 0x00 */ Unk_80004458 queue;
-    /* 0x1C */ Unk_800B55D8_Maps maps[3];
+    /* 0x1C */ union {
+        Unk_800B55D8_Maps maps[3];
+        u16* mapList[6]; // the same pointers, as the subclasses' vfunc1 clears them
+    };
     /* 0x34 */ Unk_800B55D8_Sub unk34[2];
     /* 0x44 */ Unk_800B55D8_Sub unk44[2];
     /* 0x54 */ f32 axes[2]; // the two analog values tu_9D0B0 computes each frame

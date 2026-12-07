@@ -180,8 +180,8 @@ void Unk_800B72C0::func_800E6FF8() {
     Unk_800CC5A0* names2 = D_80127310;
     unk3A4 = 1;
     state = 3;
-    ((Unk_800B8BC8*)names2->func_800CC3B8("MCB7"))->func_800FA530();
-    ((Unk_800B8BC8*)names2->func_800CC3B8("MCB6"))->func_800FA530();
+    names2->func_800CC3B8("MCB7")->func_800FA530();
+    names2->func_800CC3B8("MCB6")->func_800FA530();
     hub->func_800DE81C((Unk_800B7570*)names->func_800CC3B8("MCB0"));
     func_800E6E74(pak);
 }
@@ -202,8 +202,8 @@ void Unk_800B72C0::func_800E716C() {
     Unk_800051A0* pak = D_80127954->func_800E641C();
     FileInfo info;
     if (pak->vfunc9(cursor, &info) == 0) {
-        ((Unk_800B8BC8*)names->func_800CC3B8("MCB7"))->func_800FA544();
-        Unk_800B8BC8* no = (Unk_800B8BC8*)names->func_800CC3B8("MCB6");
+        names->func_800CC3B8("MCB7")->func_800FA544();
+        Unk_800B8BC8* no = names->func_800CC3B8("MCB6");
         no->func_800FA544();
         D_80128010->func_800DE81C((Unk_800B7570*)no);
         state = 0;
@@ -218,8 +218,8 @@ INCLUDE_ASM("src/seg2/tu_AEDE0", func_800E716C);
 void Unk_800B72C0::func_800E7214() {
     Unk_800CC5A0* names = D_80127310;
     state = 2;
-    ((Unk_800B8BC8*)names->func_800CC3B8("MCB7"))->func_800FA530();
-    ((Unk_800B8BC8*)names->func_800CC3B8("MCB6"))->func_800FA530();
+    names->func_800CC3B8("MCB7")->func_800FA530();
+    names->func_800CC3B8("MCB6")->func_800FA530();
     Unk_800B6950* hub = D_80128010;
     hub->func_800DE81C((Unk_800B7570*)names->func_800CC3B8("MCB0"));
     unk3A4 = 1;
@@ -232,8 +232,8 @@ INCLUDE_ASM("src/seg2/tu_AEDE0", func_800E7214);
 // differs: matches; kept asm: shares MCB7/MCB6 with func_800E6FF8
 void Unk_800B72C0::func_800E72A8() {
     Unk_800CC5A0* names = D_80127310;
-    ((Unk_800B8BC8*)names->func_800CC3B8("MCB7"))->func_800FA530();
-    ((Unk_800B8BC8*)names->func_800CC3B8("MCB6"))->func_800FA530();
+    names->func_800CC3B8("MCB7")->func_800FA530();
+    names->func_800CC3B8("MCB6")->func_800FA530();
 }
 #else
 INCLUDE_ASM("src/seg2/tu_AEDE0", func_800E72A8);

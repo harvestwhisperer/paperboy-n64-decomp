@@ -149,7 +149,7 @@ static inline void pauseForStep() {
 // Closes the box: the "DUMY" object plays its closing animation (0xFA).
 static inline void closeBox(Unk_800EADD0* t) {
     t->showing = 0;
-    ((Unk_800B8BC8*)D_80127310->func_800CC3B8("DUMY"))->vfunc44(0xFA);
+    D_80127310->func_800CC3B8("DUMY")->vfunc44(0xFA);
 }
 
 // Draws the step's text in its box.
@@ -165,12 +165,12 @@ void Unk_800EADD0::func_800EA0DC() {
         Vec3f pos = { 0.0f, 2.5f, 0.0f };
         text->scale = 1.0f;
         if (showing != 0 && step != 0) {
-            Unk_800B8BC8* box = (Unk_800B8BC8*)D_80127310->func_800CC3B8("TBOX");
+            Unk_800B8BC8* box = D_80127310->func_800CC3B8("TBOX");
             box->vfunc32(&pos, 1);
             box->func_800FA544();
             box->vfunc27();
             box->func_800FA530();
-            Unk_800B8BC8* dumy = (Unk_800B8BC8*)D_80127310->func_800CC3B8("DUMY");
+            Unk_800B8BC8* dumy = D_80127310->func_800CC3B8("DUMY");
             text->unk14 = 1;
             text->func_80114BB0(D_80128634[step], dumy, 0.0f, 6.0f, 1.0f, 0);
         }

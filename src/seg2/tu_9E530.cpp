@@ -499,7 +499,7 @@ void Unk_800B5918::vfunc1() {
     s32 i;
     player = NULL;
     for (i = 5; i >= 0; i--) {
-        ((s32*)maps)[i] = 0;
+        mapList[i] = NULL;
     }
     for (i = 1; i >= 0; i--) {
         axes[i] = 0.0f;

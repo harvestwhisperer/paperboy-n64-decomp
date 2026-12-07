@@ -27,7 +27,7 @@ void Unk_800BB598::vfunc4(s32 dt) {  // differs: unverified draft
     Vec3f next;
     Vec3f step;
     Vec3f accel;
-    u8 info[0x38];
+    TriData info;
     Vec3f hit;
     Vec3f n;
     f32 speed;
@@ -65,7 +65,7 @@ void Unk_800BB598::vfunc4(s32 dt) {  // differs: unverified draft
     hit.z = 0.0f;
     hit.y = 0.0f;
     hit.x = 0.0f;
-    if (D_801286B0->func_800EFAE0(&pos, &next, (TriData*)info, &hit, &normal, 0)) {
+    if (D_801286B0->func_800EFAE0(&pos, &next, &info, &hit, &normal, 0)) {
         if (normal.z > 0.75f) {
             landed = TRUE;
         }

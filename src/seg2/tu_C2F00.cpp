@@ -136,7 +136,7 @@ void Unk_800B9300::vfunc28() {
     u32 i = 0;
     if (script != NULL) {
         for (; i < script->unk50; i++) {
-            Unk_800BC6D0* fx = D_80129570->func_80119430(((char(*)[8])script->unk54)[i], (Unk_800BC6D0_Owner*)this);
+            Unk_800BC6D0* fx = D_80129570->func_80119430(script->unk54[i], (Unk_800BC6D0_Owner*)this);
             fx->vfunc9();
             func_800F9810(fx);
         }
@@ -196,7 +196,7 @@ void Unk_800B9300::func_800FAFEC() {  // differs: the timer array's construction
     }
     s32 key = script->func_800EC328(state);
     if (obj->vfunc10() != 0 && key != 0x27) {
-        anim = ((Unk_800EB3C8*)((Unk_800BC418*)obj)->data)->func_800EB424(key);
+        anim = ((Unk_800BC418*)obj)->data->func_800EB424(key);
         if (anim != 0xFF) {
             obj->obj->animEntity->func_8001FEB8(anim);
         }
@@ -360,10 +360,10 @@ void Unk_800B9300::func_800FB67C() {  // differs: the message temporaries' layou
                 it.func_800F0A64(&groups[g]);
                 Unk_800B8BC8* o;
                 while ((o = it.func_800F0994()) != NULL) {
-                    u8 a[0x10];
-                    u8 b[0x20];
-                    u8 c[0x10];
-                    if (func_800F7DC0(o, (f32*)c, (Vec3f*)b, (Vec3f*)a) != 0) {
+                    Vec3f point;
+                    Vec3f normal;
+                    f32 depth;
+                    if (func_800F7DC0(o, &depth, &normal, &point) != 0) {
                         D_80127304->func_800CB950(Unk_800CB950((Unk_800BA688*)this, (Unk_800BA688*)o, 0x33), 1);
                     }
                 }
@@ -476,7 +476,7 @@ void Unk_800B9300::func_800FEFFC(u8 state) {  // differs: the u8 state's registe
         prevState = prev;
         s32 key = script->func_800EC328(state);
         if (obj->vfunc10() != 0 && key != 0x27) {
-            anim = ((Unk_800EB3C8*)((Unk_800BC418*)obj)->data)->func_800EB424(key);
+            anim = ((Unk_800BC418*)obj)->data->func_800EB424(key);
             if (anim != 0xFF) {
                 if (hasHandler(this, 0x34)) {
                     obj->obj->func_800C85CC(anim, FALSE);
@@ -1201,7 +1201,7 @@ Unk_800BC6D0* Unk_800B9300::func_80100F78(s8 i) {  // differs: the search loop's
     if (script == NULL) {
         return NULL;
     }
-    char* name = ((char(*)[8])script->unk54)[i];
+    char* name = script->unk54[i];
     if (name == NULL) {
         return NULL;
     }
