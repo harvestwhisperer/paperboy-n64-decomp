@@ -2,7 +2,7 @@
 #include "types/game.h"
 #include "types/sfx.h"
 #include "types/unk_8004b74c.h"
-#include "types/unk_800b1b40.h"
+#include "types/unk_800B1B40.h"
 #include "src/main/tu_4BF70.h"
 #include "src/main/tu_4C060.h"
 #include "src/main/tu_4C370.h"
