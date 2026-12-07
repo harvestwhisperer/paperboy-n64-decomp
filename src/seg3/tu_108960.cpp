@@ -1,39 +1,113 @@
 #include "common.h"
-
-INCLUDE_ASM("src/seg3/tu_108960", func_80140630);
-
-INCLUDE_ASM("src/seg3/tu_108960", func_80140668);
-
-INCLUDE_ASM("src/seg3/tu_108960", func_801406A0);
-
-INCLUDE_ASM("src/seg3/tu_108960", func_801406DC);
-
-INCLUDE_ASM("src/seg3/tu_108960", func_8014071C);
-
-INCLUDE_ASM("src/seg3/tu_108960", func_80140724);
-
-INCLUDE_ASM("src/seg3/tu_108960", func_8014072C);
-
-INCLUDE_ASM("src/seg3/tu_108960", func_80140734);
+#include "types/unk_8012C960.h"
+#include "src/seg3/tu_108960.h"
 
 INCLUDE_RODATA("src/seg3/tu_108960", D_8012C960);
 
+// qsort order of event pointers by end time.
+int func_80140630(const void* a, const void* b) {
+    u32 ea = (*(Unk_8012C960**)a)->end;
+    u32 eb = (*(Unk_8012C960**)b)->end;
+    if (ea > eb) {
+        return 1;
+    }
+    if (ea < eb) {
+        return -1;
+    }
+    return 0;
+}
+
+// qsort order of event pointers by start time.
+int func_80140668(const void* a, const void* b) {
+    u32 sa = (*(Unk_8012C960**)a)->start;
+    u32 sb = (*(Unk_8012C960**)b)->start;
+    if (sa > sb) {
+        return 1;
+    }
+    if (sa < sb) {
+        return -1;
+    }
+    return 0;
+}
+
+void Unk_8012C960::vfunc6(Unk_80142D84_Movie* movie, Unk_8013F998* listener) {
+    active = FALSE;
+    if (listener != NULL) {
+        listener->vfunc2(movie, this, this);
+    }
+}
+
+void Unk_8012C960::vfunc5(Unk_80142D84_Movie* movie, Unk_8013F998* listener) {
+    active = TRUE;
+    if (listener != NULL) {
+        listener->vfunc1(movie, this, this);
+    }
+}
+
+void Unk_8012C960::vfunc4(GolRenderDevice*) {
+}
+
+void Unk_8012C960::vfunc3(GolRenderDevice*) {
+}
+
+void Unk_8012C960::vfunc2(s32) {
+}
+
+void Unk_8012C960::func_80140734() {
+    name[0] = '\0';
+    start = 0;
+    end = 0;
+    prev = NULL;
+    next = NULL;
+    active = FALSE;
+}
+
+#ifdef NON_MATCHING
+// differs: matches; needs its atlas name (_._12Unk_8012C960)
+Unk_8012C960::~Unk_8012C960() {
+    func_80140734();
+}
+#else
 INCLUDE_ASM("src/seg3/tu_108960", func_80140750);
+#endif
 
+#ifdef NON_MATCHING
+// differs: matches; needs its atlas name (__12Unk_8012C960; its vtable _vt.12Unk_8012C960)
+Unk_8012C960::Unk_8012C960() {
+    func_80140734();
+}
+#else
 INCLUDE_ASM("src/seg3/tu_108960", func_801407A0);
+#endif
 
-INCLUDE_ASM("src/seg3/tu_108960", func_801407D4);
+s32 Unk_8012C960::func_801407D4() {
+    return active;
+}
 
-INCLUDE_ASM("src/seg3/tu_108960", func_801407E0);
+u32 Unk_8012C960::func_801407E0() {
+    return end - start;
+}
 
-INCLUDE_ASM("src/seg3/tu_108960", func_801407F0);
+u32 Unk_8012C960::func_801407F0() {
+    return end;
+}
 
-INCLUDE_ASM("src/seg3/tu_108960", func_801407FC);
+u32 Unk_8012C960::func_801407FC() {
+    return start;
+}
 
-INCLUDE_ASM("src/seg3/tu_108960", func_80140808);
+void Unk_8012C960::func_80140808(Unk_8012C960* e) {
+    next = e;
+}
 
-INCLUDE_ASM("src/seg3/tu_108960", func_80140810);
+Unk_8012C960* Unk_8012C960::func_80140810() {
+    return next;
+}
 
-INCLUDE_ASM("src/seg3/tu_108960", func_8014081C);
+void Unk_8012C960::func_8014081C(Unk_8012C960* e) {
+    prev = e;
+}
 
-INCLUDE_ASM("src/seg3/tu_108960", func_80140824);
+Unk_8012C960* Unk_8012C960::func_80140824() {
+    return prev;
+}

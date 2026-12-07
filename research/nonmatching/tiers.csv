@@ -349,3 +349,6 @@ func_800FF434,src/seg2/tu_C2F00,2,vector copies
 func_800FF5D4,src/seg2/tu_C2F00,2,vector copies
 func_801014B4,src/seg2/tu_C2F00,2,the random index
 func_800CC924,src/seg2/tu_94AA0,1,the ROM passes 0 in $a1 to func_800F6D74 (declared without arguments)
+func_80140750,src/seg3/tu_108960,1,matches; needs its atlas name (_._12Unk_8012C960)
+func_801407A0,src/seg3/tu_108960,1,matches; needs its atlas name (__12Unk_8012C960) and its vtable's (_vt.12Unk_8012C960)
+func_80140230,src/seg3/tu_108210,2,the ROM's is the implicit destructor (no vptr store); needs its atlas name (_._12Unk_8012C898)
