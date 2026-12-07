@@ -5,7 +5,9 @@
 #include "types/game.h"
 #include "types/unk_800D991C.h"
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 extern Unk_800DA834* D_80127950;
 void func_800D8890(u32);
 void func_800D956C(s32);
@@ -30,6 +32,9 @@ extern s32 D_8012795C;
 extern s32 D_80127960;     // ms left of tu_FF910's "points needed" prompt
 extern s32 D_80127964;     // ms left of tu_FF910's "coins needed" prompt
 extern char D_80127968[8]; // that level's name
+extern s8 D_80127958; // the bonus level the round opened, -1 if none
+#ifdef __cplusplus
 }
+#endif
 
 #endif
