@@ -664,3 +664,23 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   its callers mask or sign-extend the result themselves (`func_800EC374` keeps
   `return (u8)...`; `func_80100FF0` returns `s8` straight from an `s32` array, and its callers'
   `sll`/`sra` need no cast).
+- A list walk whose ROM loop has the `link(next)` call at its top, the null test right after it
+  and a redundant `bnez e` back at the bottom is `while (1) { if (e == NULL) break; ...; if (e !=
+  NULL) e = e->next(); }`; the first element handled before the loop with `i = 0` and a loop
+  `while (1) { if (e == NULL) break; e = e->next(); if (e == NULL) break; ... }` (tu_102110).
+- A `switch` whose case bodies come out in the order of each body's last case label while its
+  string literals come out in the order of their first: one body per case label in label order,
+  the duplicates cross-jumped (`func_8013B240`, the units "SECONDS".."ALIENS").
+- Register copies of a global the ROM loads once (`addu $a1, $v1`, `addu $s2, $s0`) come from a
+  `static inline` getter read at each use (`D_8006AB10`, `D_801274C0`, `D_80127330`:
+  `func_8013B790`, `func_8013C210`, `func_8013AE00`).
+- Argument setup the ROM schedules before stores that precede the call in the source comes from
+  an inline helper taking the arguments (`drawCaption(text, e, str)`, `func_8013AE00`).
+- `if (n == 1) .. else if (n == 2) .. else if (n == 3)` keeps the ROM's compare chain; a switch
+  makes a range test (`func_8013BB28`).
+- Two operands the ROM loads before a float compare (`atanf` quadrant code) are locals read first
+  (`f32 x = dir.x; f32 y = dir.y;`, `func_8013BF28`).
+- `if (c) f(a); else f(b);` keeps the ROM's two vtable loads joined at one `jalr`; a local
+  argument chosen by the `if` loads it once (`func_8013F0BC`).
+- A count loop that reloads its bound global every turn and indexes the field (`sll`, `addu`) is
+  top-tested with a body-local (`s32 v = map->unk70[i]; if (v) ...`) (`func_8013EE4C`).

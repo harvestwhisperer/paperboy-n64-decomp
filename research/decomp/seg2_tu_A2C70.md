@@ -71,6 +71,7 @@
 | `func_800DF190`..`func_800DF944` | element factories (`new` of other TUs' classes) | asm |
 | `func_800DF21C` | register an element (needs `Unk_800CEAC0` 0x84) | asm |
 | `func_800DF9C8` | camera vectors | asm |
+| `func_800DF614`, `func_800DF7AC`, `func_800DF834`, `func_800DF8BC` | factories of seg3's title flight (`Unk_8012B938`), results (`Unk_8012C2B0`), level intro (`Unk_8012B5E8`), caption list (`Unk_8012AF28`) | matching (pass 6 D) |
 | `_._12Unk_800B6950` | destructor | NON_MATCHING tier 1 (needs names) |
 | `__12Unk_800B6950` | constructor | matching |
 | `func_800DFADC`..`func_800DFCB4`, pal `func_pal_800DFCAC`/`DFCB8` | accessors | matching |

@@ -10,6 +10,7 @@
 #include "types/unk_800F79A8.h"
 #include "types/unk_800BC3F0.h"
 #include "types/unk_800C87D8.h"
+#include "types/unk_8012C2B0.h"
 #include "types/unk_8012AF28.h"
 #include "types/unk_8012B5E8.h"
 #include "types/unk_8012B938.h"
@@ -808,7 +809,14 @@ INCLUDE_ASM("src/seg2/tu_A2C70", func_800DF69C);
 
 INCLUDE_ASM("src/seg2/tu_A2C70", func_800DF724);
 
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DF7AC);
+// Makes the results screen (tu_1049B0) for record `desc`.
+Unk_800B7570* Unk_800B6950::func_800DF7AC(Unk_800F1B78* desc) {
+    Unk_800BC580* obj = unk18->func_80115D88(desc->desc, desc->variant);
+    Unk_8012C2B0* e = new Unk_8012C2B0;
+    e->Unk_800B8BC8::vfunc23(obj);
+    func_800DF21C(desc, e);
+    return e;
+}
 
 // Makes the level intro (tu_103130) for record `desc`.
 Unk_800B7570* Unk_800B6950::func_800DF834(Unk_800F1B78* desc) {

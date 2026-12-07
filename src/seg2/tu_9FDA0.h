@@ -25,6 +25,7 @@ void func_800D9680(s32);
 void func_800D96C0(s32);
 void func_800D9870(u8 value);
 void func_800D9880(u8 value);
+extern s8 D_80127958; // the bonus level the round opened, -1 if none
 }
 
 #endif

@@ -356,3 +356,9 @@ func_8013AFD0,src/seg3/tu_103130,2,the ROM keeps a second copy of the text drawe
 func_8013B240,src/seg3/tu_103130,1,"matches; shares ""%d"" with func_8013AFD0 (asm)"
 func_8013B86C,src/seg3/tu_103130,1,matches; needs its atlas name (_._12Unk_8012B5E8)
 func_8013C430,src/seg3/tu_103CB0,1,matches; needs its atlas name (_._12Unk_8012B938)
+func_8013E478,src/seg3/tu_1049B0,1,registers permuted; D_80127958 read twice
+func_8013E5B0,src/seg3/tu_1049B0,1,a0/a1/v1 permuted in the inlined hit count
+func_8013E958,src/seg3/tu_1049B0,2,the globals are loaded in another order
+func_8013EA88,src/seg3/tu_1049B0,2,registers and the D_80127958 test laid out differently
+func_8013ED44,src/seg3/tu_1049B0,1,a0/a1/v1 permuted in the hit count
+func_8013EBBC,src/seg3/tu_1049B0,1,matches; needs its atlas name (_._12Unk_8012C2B0)
