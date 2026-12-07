@@ -438,8 +438,3 @@ Unk_800D5E54::~Unk_800D5E54() {
 Unk_800D5E54::Unk_800D5E54() {
     D_80127700 = this;
 }
-
-// The atlas's names for the destructors and the port's constructor until it has the compiler's.
-asm(".globl func_800D5E04\n.set func_800D5E04, _._12Unk_800D5E54\n"
-    ".globl func_800D5E90\n.set func_800D5E90, _._17Unk_800D5E54_Port\n"
-    ".globl func_800D5EB4\n.set func_800D5EB4, __17Unk_800D5E54_Port\n");

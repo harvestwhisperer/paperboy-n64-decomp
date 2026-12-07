@@ -1,5 +1,5 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 801101C0	func_801101C0	1960					8	0		start
-80110968	func_80110968	612	0	0	shared D_800BB998	-	2	0		no
-80110BCC	func_80110BCC	36	0	0	shared D_800BB998	-	1	0		no
-80110BF0	func_80110BF0		1	1	shared D_800BB998	-	1	0		ro-no
+80110968	func_80110968	612	0	0	shared _vt.12Unk_800BB998	-	2	0		no
+80110BCC	_._12Unk_800BB998	36	0	0	shared _vt.12Unk_800BB998	-	1	0		no
+80110BF0	__12Unk_800BB998		1	1	shared _vt.12Unk_800BB998	-	1	0		ro-no

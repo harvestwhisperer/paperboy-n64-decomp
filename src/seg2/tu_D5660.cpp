@@ -143,6 +143,3 @@ inline void Unk_800BB598::vfunc3() {
     }
     probe.func_800EFE30();
 }
-
-// The destructor's atlas name.
-asm(".globl func_8010D77C\n.set func_8010D77C, _._12Unk_800BB598\n");

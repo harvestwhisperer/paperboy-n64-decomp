@@ -13,7 +13,7 @@
   `func_800F6898`), a name. `func_800F5FD0` is the "shown today" test tu_BD9A0's
   `func_800F5CF8` has inlined.
 - Also `Unk_800F7A64`, a set of bytes (count + array; used by tu_B38C0), at the end
-  (`func_800F7A40`..`func_800F7B38`): the review's possible cut before `func_800F7A40` has no
+  (`_._12Unk_800F7A64`..`func_800F7B38`): the review's possible cut before `_._12Unk_800F7A64` has no
   new evidence here (no data of its own, no pad).
 - Strings: "levels\\" (in `func_800F785C`'s asm), ".scb" (`D_800B8B68`, `INCLUDE_RODATA`,
   named from C as `extern`; the junk after it stays in the stub).
@@ -22,7 +22,7 @@
 
 ## Functions (ROM order)
 41 matching, 18 `NON_MATCHING` (tiers in `research/nonmatching/tiers.csv`). The destructors
-`func_800F697C`, `func_800F7924`, `func_800F7A40` build under their mangled names with
+`_._18Unk_800F7678_Entry`, `_._12Unk_800F7678`, `_._12Unk_800F7A64` build under their mangled names with
 aliases (renames pending in the atlas notes).
 
 | Function | What |
@@ -31,15 +31,15 @@ aliases (renames pending in the atlas notes).
 | `func_800F5F3C` | house has key |
 | `func_800F5FD0`, `func_800F6040` | shown-today tests |
 | `func_800F60BC`..`func_800F6974` | house: first object, name, subscriber, messages 0x4C/0x4D/0x49 (damaged, player vfunc43 0x29), player sound 0xF0, rank, variables, materials, empty, remove, keys, release, join |
-| `func_800F697C`, `func_800F69CC` | house destructor, constructor |
+| `_._18Unk_800F7678_Entry`, `func_800F69CC` | house destructor, constructor |
 | `func_800F6A30`..`func_800F7344` | route statistics, end of route, thresholds, searches, subscriptions save/load |
 | `func_800F7508`..`func_800F785C` | object leaves/joins a house, new house, house by index, remove, count, release, join all, read `.scb` |
-| `func_800F7924`, `func_800F79A8` | route destructor, constructor |
-| `func_800F7A40`..`func_800F7B38` | byte set |
+| `_._12Unk_800F7678`, `__12Unk_800F7678` | route destructor, constructor |
+| `_._12Unk_800F7A64`..`func_800F7B38` | byte set |
 
 ## Reported to the coordinator
-- Renames: `func_800F697C -> _._18Unk_800F7678_Entry`, `func_800F7924 -> _._12Unk_800F7678`,
-  `func_800F7A40 -> _._12Unk_800F7A64` (auto), then drop the aliases.
+- Renames: `_._18Unk_800F7678_Entry -> _._18Unk_800F7678_Entry`, `_._12Unk_800F7678 -> _._12Unk_800F7678`,
+  `_._12Unk_800F7A64 -> _._12Unk_800F7A64` (auto), then drop the aliases.
 - `Unk_800E3F40` (`D_801282B0`, tu_A80B0) has a `u8` at 0x2C (saved houses) and a word at
   0x63C (written through `pad0`/`pad64` here).
 - The player's vfunc43/vfunc44 take an `s32` (sound/effect id): called through a cast to

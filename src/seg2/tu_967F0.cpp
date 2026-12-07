@@ -91,7 +91,6 @@ void Unk_800CE964::func_800CE8E0(const char* s) {
 // An empty destructor of a class the ROM shows nothing else of (no constructor, no callers).
 Unk_800CE8FC::~Unk_800CE8FC() {
 }
-asm(".globl func_800CE8FC\n.set func_800CE8FC, _._12Unk_800CE8FC\n");
 
 Unk_800CE920::Unk_800CE920() {
     unk0 = 0;

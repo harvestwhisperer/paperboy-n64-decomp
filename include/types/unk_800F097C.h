@@ -18,7 +18,7 @@ class Unk_800F097C {
     void func_800F0914(Unk_800F097C* src) asm("func_800F0914");
     void func_800F0920() asm("func_800F0920");
     ~Unk_800F097C();
-    Unk_800F097C() asm("func_800F097C");
+    Unk_800F097C() asm("__12Unk_800F097C");
 };
 SIZE_ASSERT(Unk_800F097C, 0x14);
 

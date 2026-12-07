@@ -22,7 +22,7 @@ class Unk_800BB200 {
     /* 0x8 */ // vtable
 
     ~Unk_800BB200();
-    Unk_800BB200() asm("func_80108360");
+    Unk_800BB200() asm("__12Unk_800BB200");
     virtual void vfunc1(s32 kind, Unk_800B9300* obj) asm("func_801083A0"); // sets both
     virtual void vfunc2(Unk_800BB200_Arg arg) asm("func_80108390");
     virtual void vfunc3() asm("func_80108388");                // starts

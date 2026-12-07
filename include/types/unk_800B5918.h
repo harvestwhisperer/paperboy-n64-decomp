@@ -34,7 +34,7 @@ struct Unk_800B5918_Button {
 };
 SIZE_ASSERT(Unk_800B5918_Button, 0x8);
 
-// The player's controls (tu_9E530; vtable D_800B5918, built by tu_86D20's func_800BE9EC): turns
+// The player's controls (tu_9E530; vtable _vt.12Unk_800B5918, built by tu_86D20's func_800BE9EC): turns
 // the queued controller events into calls on the player (`player`, D_80128FD8), through the
 // button layout the game context selects (D_80127938), or replays a recording (D_801272E0).
 class Unk_800B5918 : public Unk_800B55D8 {

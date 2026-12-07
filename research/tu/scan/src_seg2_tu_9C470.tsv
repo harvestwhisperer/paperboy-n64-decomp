@@ -8,5 +8,5 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800D452C	func_800D452C	56	0	0	-	-	0	0		no
 800D4564	func_800D4564	100	0	0	-	-	0	0		no
 800D45C8	func_800D45C8	128	0	0	-	-	0	0		no
-800D4648	func_800D4648	44	0	0	-	-	0	0		no
-800D4674	func_800D4674		0	0	-	-	0	0		no
+800D4648	_._12Unk_800D4674	44	0	0	-	-	0	0		no
+800D4674	__12Unk_800D4674		0	0	-	-	0	0		no

@@ -15,7 +15,7 @@
   ahead of the entity at the camera's far distance; `func_800D0594` builds the 3x3 orientation
   (up x forward, -up, forward).
 - Strings: none. Data owned: `.rodata` the literals (100, 0.001, 1.0 double, 1/64 ...), the
-  vtable `D_800B4B20` (`_vt.12Unk_800B4B20`, 78 slots), then linker junk
+  vtable `_vt.12Unk_800B4B20` (`_vt.12Unk_800B4B20`, 78 slots), then linker junk
   (`pad/seg2_800B4DD8`).
 - Types: `Unk_800B4B20` (`include/types/unk_800B4B20.h`, `#pragma interface`). The base classes
   `Unk_800B8BC8`/`Unk_800B9300` are defined here too (`include/types/unk_800B8BC8.h`,
@@ -46,8 +46,8 @@
 | `func_800D0848` | `vfunc24`: the base's | vtable | matching | |
 | `func_800D0864`, `func_800D086C` | `vfunc61`, `vfunc60`: empty | vtable | matching | |
 | `func_800D0874` | `vfunc57`: reset at the rig camera's position | vtable | matching | |
-| `func_800D0920` | destructor | vtable, tu_98F50, tu_9BBD0 | matching (alias) | `_._12Unk_800B4B20` |
-| `func_800D0944` | constructor | tu_98F50, tu_9BBD0 | matching (alias) | `__12Unk_800B4B20` |
+| `_._12Unk_800B4B20` | destructor | vtable, tu_98F50, tu_9BBD0 | matching (alias) | `_._12Unk_800B4B20` |
+| `__12Unk_800B4B20` | constructor | tu_98F50, tu_9BBD0 | matching (alias) | `__12Unk_800B4B20` |
 | `func_800D0A24`..`func_800D0A50` | get `unk1D8`, set forward, set position | | matching | |
 | `func_800D0A70`..`func_800D0AE8` | `vfunc78`..`vfunc63`: empty | vtable | matching | |
 | `func_800D0AF0`, `func_800D0AF8` | empty (unreferenced) | | matching | |
@@ -55,8 +55,8 @@
 | `func_800D0B60` | get the camera | | matching | |
 
 ## Reported to the coordinator
-- Renames: `func_800D0920 -> _._12Unk_800B4B20`, `func_800D0944 -> __12Unk_800B4B20`,
-  `D_800B4B20 -> _vt.12Unk_800B4B20` (auto); then drop the aliases at the end of the file.
-  The base's destructor `func_80101DDC` is `_._12Unk_800B9300` (aliased here too).
+- Renames: `_._12Unk_800B4B20 -> _._12Unk_800B4B20`, `__12Unk_800B4B20 -> __12Unk_800B4B20`,
+  `_vt.12Unk_800B4B20 -> _vt.12Unk_800B4B20` (auto); then drop the aliases at the end of the file.
+  The base's destructor `_._12Unk_800B9300` is `_._12Unk_800B9300` (aliased here too).
 - Classes owned by others, defined here: `Unk_800B8BC8` (tu_BFF50), `Unk_800B9300` (tu_C2F00);
   `Unk_800D4674` (tu_9C470, mine). See the report for the slot signatures used.

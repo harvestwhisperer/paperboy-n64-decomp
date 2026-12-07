@@ -5,12 +5,8 @@ u8 Unk_800EB46C::func_800EB390(s32 i) {
     return data[i];
 }
 
-#ifdef NON_MATCHING
-Unk_800EB46C::~Unk_800EB46C() {  // differs: matches; needs its atlas name (_._12Unk_800EB46C)
+Unk_800EB46C::~Unk_800EB46C() {
 }
-#else
-INCLUDE_ASM("src/seg2/tu_B3770", func_800EB3A4);
-#endif
 
 Unk_800EB46C::Unk_800EB46C() {
     count = 0;

@@ -8,7 +8,7 @@
   pass) and vfunc3/vfunc6 are still asm. `func_8010CE7C` puts a point on the ground within 10
   units (the effect system's ray, `func_800EFC40`); `func_8010CB68` probes two grounds (the
   player's alternative ground `0x234`) and picks one; tu_B4920 calls `func_8010CE7C`.
-- Data owned: `.rodata` the literals of the asm functions, `D_800BB4B0` (vtable: an
+- Data owned: `.rodata` the literals of the asm functions, `_vt.12Unk_800BB4B0` (vtable: an
   `INCLUDE_RODATA` stub, the header's `#pragma interface` keeping the compiler from emitting
   it, because the ROM has it before the constructor's literals), 10.0 of `func_8010CE7C`;
   `.data` `D_80129010` (stub).
@@ -23,15 +23,15 @@
 | `func_80109894` | vfunc4: drives the player (0x3270 bytes) | vtable | asm | |
 | `func_8010CB04` | vfunc1: base, then the start positions | vtable | matching | |
 | `func_8010CB68` | picks the ground of two probes | `func_80109894` | asm (needs the player's field 0x234) | |
-| `func_8010CD34` | destructor | | matching (`.set` alias) | `_._12Unk_800BB4B0` |
-| `func_8010CD58` | constructor (kind 0x3A) | tu_D5370 | NON_MATCHING tier 1 | `__12Unk_800BB4B0` |
+| `_._12Unk_800BB4B0` | destructor | | matching (`.set` alias) | `_._12Unk_800BB4B0` |
+| `__12Unk_800BB4B0` | constructor (kind 0x3A) | tu_D5370 | NON_MATCHING tier 1 | `__12Unk_800BB4B0` |
 | `func_8010CE08` | restarts the timer | | matching | |
 | `func_8010CE7C` | puts a point on the ground | tu_B4920, this TU | matching | |
 | `func_8010CF3C`, `func_8010CF48`, `func_8010CF68` | getters (0x94, 0x88, 0x7C) | | matching | |
 
 ## Reported to the coordinator
-- Renames (auto): `D_800BB4B0 -> _vt.12Unk_800BB4B0`, `func_8010CD34 -> _._12Unk_800BB4B0`,
-  `func_8010CD58 -> __12Unk_800BB4B0`.
+- Renames (auto): `_vt.12Unk_800BB4B0 -> _vt.12Unk_800BB4B0`, `_._12Unk_800BB4B0 -> _._12Unk_800BB4B0`,
+  `__12Unk_800BB4B0 -> __12Unk_800BB4B0`.
 - Fields of the player (R3): six `Unk_800EFEBC` probes at 0x260 + 0x6C * i, a word at 0x234
   (`func_8010CB68`). The constructor uses a file-local `playerProbe` accessor until then.
 - Borrowed `Unk_800EFF10` (G): `func_800EFC40` (ray), `func_800EFCCC`.

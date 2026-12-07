@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-/* One entry of an Unk_800DA074 list (constructor func_800D9EF4), read by func_8004A0E0 from
+/* One entry of an Unk_800DA074 list (constructor __12Unk_800D9EF4), read by func_8004A0E0 from
  * headline.hdb: a kind token (0x101..0x107), a value (the headline's number), the condition
  * key func_800D9990 tests (0..11) and its operand. */
 class Unk_800D9EF4 {
@@ -19,7 +19,7 @@ class Unk_800D9EF4 {
 };
 SIZE_ASSERT(Unk_800D9EF4, 0x14);
 
-/* A named list of Unk_800D9EF4 entries (constructor func_800DA074), kept in Unk_800DA834's
+/* A named list of Unk_800D9EF4 entries (constructor __12Unk_800DA074), kept in Unk_800DA834's
  * table: the headlines of one level. */
 class Unk_800DA074 {
   public:

@@ -85,13 +85,9 @@ INCLUDE_ASM("src/seg2/tu_BA020", func_800F1EA0);
 void Unk_800F1F80::func_800F1F4C() {
 }
 
-#ifdef NON_MATCHING
-Unk_800F1F80::~Unk_800F1F80() {  // differs: matches; needs its atlas name (_._12Unk_800F1F80)
+Unk_800F1F80::~Unk_800F1F80() {
     D_801286D0 = NULL;
 }
-#else
-INCLUDE_ASM("src/seg2/tu_BA020", func_800F1F54);
-#endif
 
 Unk_800F1F80::Unk_800F1F80() {
     count = 0;

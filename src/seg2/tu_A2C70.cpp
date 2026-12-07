@@ -22,9 +22,6 @@
 #include "src/seg3/tu_102110.h"
 #include "src/seg3/tu_FE880.h"
 
-// Keeps the vtable's atlas name for asm users until the rename.
-__asm__(".globl _vt.12Unk_800B6950\n.set _vt.12Unk_800B6950, D_800B6950\n");
-
 INCLUDE_RODATA("src/seg2/tu_A2C70", D_800B6190);
 
 INCLUDE_RODATA("src/seg2/tu_A2C70", D_800B6198);
@@ -808,16 +805,11 @@ INCLUDE_ASM("src/seg2/tu_A2C70", func_800DF944);
 
 INCLUDE_ASM("src/seg2/tu_A2C70", func_800DF9C8);
 
-INCLUDE_RODATA("src/seg2/tu_A2C70", D_800B6950);
+INCLUDE_RODATA("src/seg2/tu_A2C70", _vt.12Unk_800B6950);
 
-#ifdef NON_MATCHING
-// differs: matches; needs its atlas name (_._12Unk_800B6950) and its base's (_._12Unk_800B85A8)
 Unk_800B6950::~Unk_800B6950() {
     D_80128010 = NULL;
 }
-#else
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DFA40);
-#endif
 
 Unk_800B6950::Unk_800B6950() {
     D_80128010 = this;

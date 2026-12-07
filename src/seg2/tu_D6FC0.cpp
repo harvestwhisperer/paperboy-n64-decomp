@@ -36,6 +36,3 @@ void Unk_800BB840::vfunc4(s32 dt) {
     memset(&vel, 0, sizeof(vel));
     obj->vfunc34(&vel, 0.0f);
 }
-
-// The destructor's atlas name.
-asm(".globl func_8010ED08\n.set func_8010ED08, _._12Unk_800BB840\n");

@@ -36,7 +36,7 @@ struct Unk_800B7DD8_Desc {
     /* 0xB8 */ f32 delay;       // before the caption shows
 };
 
-// tu_B1CC0's menu item (vtable D_800B7DD8, constructor func_800E9BE0, destructor func_800E9BBC):
+// tu_B1CC0's menu item (vtable _vt.12Unk_800B7DD8, constructor __12Unk_800B7DD8, destructor _._12Unk_800B7DD8):
 // a caption that blinks (on/off times) or scrolls between two heights, for a time, after a
 // delay.
 class Unk_800B7DD8 : public Unk_800B7570 {
@@ -47,7 +47,7 @@ class Unk_800B7DD8 : public Unk_800B7570 {
     /* 0x190 */ f32 delay;
     /* 0x194 */ s32 elapsed;
 
-    Unk_800B7DD8() asm("func_800E9BE0");
+    Unk_800B7DD8() asm("__12Unk_800B7DD8");
     virtual ~Unk_800B7DD8();
     void vfunc24() asm("func_800E9C14");
     void vfunc26(s32 dt) asm("func_800E9D00");

@@ -135,24 +135,14 @@ void Unk_800B7B50::vfunc60() {
     events->func_800D8A64((const char*)func_800E79BC(), 0x7A, 0);
 }
 
-INCLUDE_RODATA("src/seg2/tu_B1680", D_800B7B50);
+INCLUDE_RODATA("src/seg2/tu_B1680", _vt.12Unk_800B7B50);
 
-#ifdef NON_MATCHING
-// differs: matches; needs its atlas name (_._12Unk_800B7B50)
 Unk_800B7B50::~Unk_800B7B50() {
 }
-#else
-INCLUDE_ASM("src/seg2/tu_B1680", func_800E9778);
-#endif
 
-#ifdef NON_MATCHING
-// differs: matches; needs its atlas name (__12Unk_800B7B50, _vt.12Unk_800B7B50)
 Unk_800B7B50::Unk_800B7B50() {
     func_800FA544();
 }
-#else
-INCLUDE_ASM("src/seg2/tu_B1680", func_800E979C);
-#endif
 
 void Unk_800B7B50::vfunc24() {
     Unk_800B7570::vfunc24();

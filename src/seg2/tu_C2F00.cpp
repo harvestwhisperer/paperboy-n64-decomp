@@ -208,7 +208,7 @@ INCLUDE_ASM("src/seg2/tu_C2F00", func_800FAFEC);
 
 // Releases the timers, variables, groups, actions, script and object database.
 #ifdef NON_MATCHING
-void Unk_800B9300::vfunc24() {  // differs: needs the atlas name of func_800CFC58 (_._12Unk_800CFC7C) for delete[]; the actions loop shape
+void Unk_800B9300::vfunc24() {  // differs: the actions loop shape
     if (timers != NULL) {
         delete[] timers;
     }
@@ -332,7 +332,7 @@ void Unk_800B9300::func_800FB564() {
 // Sends 0x33 to the objects of the groups in groupMask that are near (within nearDistSq on
 // the ground plane) or, without a distance, that touch this one.
 #ifdef NON_MATCHING
-void Unk_800B9300::func_800FB67C() {  // differs: needs the atlas name of func_800F0B50 (_._12Unk_800F0B74); the message temporaries' layout
+void Unk_800B9300::func_800FB67C() {  // differs: the message temporaries' layout
     Unk_800F0B74 it;
     s32 mask = groupMask;
     s32 g = 0;
@@ -507,7 +507,7 @@ INCLUDE_ASM("src/seg2/tu_C2F00", func_800FEFFC);
 
 // The object of group `group` nearest to `point`.
 #ifdef NON_MATCHING
-Unk_800B8BC8* Unk_800B9300::func_800FF28C(u32 group, Vec3f point) {  // differs: needs the atlas name of func_800F0B50 (_._12Unk_800F0B74); vector copies
+Unk_800B8BC8* Unk_800B9300::func_800FF28C(u32 group, Vec3f point) {  // differs: vector copies
     if (group >= func_800F9EC0()) {
         return NULL;
     }
@@ -547,7 +547,7 @@ INCLUDE_ASM("src/seg2/tu_C2F00", func_800FF28C);
 
 // The object of group `group` nearest to this one.
 #ifdef NON_MATCHING
-Unk_800B8BC8* Unk_800B9300::func_800FF434(u32 group) {  // differs: needs the atlas name of func_800F0B50 (_._12Unk_800F0B74); vector copies
+Unk_800B8BC8* Unk_800B9300::func_800FF434(u32 group) {  // differs: vector copies
     if (group >= func_800F9EC0()) {
         return NULL;
     }
@@ -587,7 +587,7 @@ INCLUDE_ASM("src/seg2/tu_C2F00", func_800FF434);
 
 // The object of group `group` farthest from this one.
 #ifdef NON_MATCHING
-Unk_800B8BC8* Unk_800B9300::func_800FF5D4(u32 group) {  // differs: needs the atlas name of func_800F0B50 (_._12Unk_800F0B74); vector copies
+Unk_800B8BC8* Unk_800B9300::func_800FF5D4(u32 group) {  // differs: vector copies
     if (group >= func_800F9EC0()) {
         return NULL;
     }
@@ -1053,7 +1053,7 @@ void Unk_800B9300::vfunc55(s32 kind) {
     }
 }
 
-INCLUDE_RODATA("src/seg2/tu_C2F00", D_800B9300);
+INCLUDE_RODATA("src/seg2/tu_C2F00", _vt.12Unk_800B9300);
 
 GolWorldEntity* Unk_800B9300::func_80100AEC() {
     return target;
@@ -1313,7 +1313,7 @@ Vec3f* Unk_800B9300::func_80101418(u32 i, u32 j) {
 
 // A random object of group `group`.
 #ifdef NON_MATCHING
-Unk_800B8BC8* Unk_800B9300::func_801014B4(u32 group) {  // differs: needs the atlas name of func_800F0B50 (_._12Unk_800F0B74); the random index
+Unk_800B8BC8* Unk_800B9300::func_801014B4(u32 group) {  // differs: the random index
     if (group < func_800F9EC0()) {
         Unk_800F0B74 it;
         it.func_800F0A64(&groups[group]);
@@ -1327,15 +1327,11 @@ INCLUDE_ASM("src/seg2/tu_C2F00", func_801014B4);
 #endif
 
 // Object `i` of group `group`.
-#ifdef NON_MATCHING
-Unk_800B8BC8* Unk_800B9300::func_80101570(u32 group, u32 i) {  // differs: matches; needs the atlas name of func_800F0B50 (_._12Unk_800F0B74)
+Unk_800B8BC8* Unk_800B9300::func_80101570(u32 group, u32 i) {
     Unk_800F0B74 it;
     it.func_800F0A64(&groups[group]);
     return it.func_800F05E4(i);
 }
-#else
-INCLUDE_ASM("src/seg2/tu_C2F00", func_80101570);
-#endif
 
 // Reads a string argument of a script command.
 char* Unk_800B9300::func_801015E4(char** pc) {
@@ -1517,15 +1513,11 @@ void Unk_800B9300::vfunc25() {
     }
 }
 
-#ifdef NON_MATCHING
-void Unk_800B9300::func_80101C1C() {  // differs: matches; needs the atlas name of func_800EC41C (_._12Unk_800EC440)
+void Unk_800B9300::func_80101C1C() {
     if (script != NULL) {
         delete script;
     }
 }
-#else
-INCLUDE_ASM("src/seg2/tu_C2F00", func_80101C1C);
-#endif
 
 void Unk_800B9300::func_80101C44() {
     script = new Unk_800EC440;
@@ -1570,15 +1562,10 @@ s32 func_80101D58(Vec3f dir, Vec3f up, Vec3f from, Vec3f to) {
     return r;
 }
 
-#ifdef NON_MATCHING
-Unk_800B9300::~Unk_800B9300() {  // differs: matches; needs its atlas name (_._12Unk_800B9300), the base's (func_800FA684, _._12Unk_800B8BC8) and the vtable's (_vt.12Unk_800B9300)
+Unk_800B9300::~Unk_800B9300() {
 }
-#else
-INCLUDE_ASM("src/seg2/tu_C2F00", func_80101DDC);
-#endif
 
-#ifdef NON_MATCHING
-Unk_800B9300::Unk_800B9300() {  // differs: matches; needs the vtable's atlas name (_vt.12Unk_800B9300)
+Unk_800B9300::Unk_800B9300() {
     sphere = 0xFF;
     script = NULL;
     actions = NULL;
@@ -1612,9 +1599,6 @@ Unk_800B9300::Unk_800B9300() {  // differs: matches; needs the vtable's atlas na
     nearDistSq = 225.0f;
     slowRate = 1.0f / 6.0f;
 }
-#else
-INCLUDE_ASM("src/seg2/tu_C2F00", func_80101E00);
-#endif
 
 void Unk_800B9300::func_80101ECC(f32 speed) {
     animSpeed = speed;

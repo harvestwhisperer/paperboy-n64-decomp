@@ -44,13 +44,13 @@
 | `func_80112E90`, `func_80112F78` | copy from another path | matching |
 | `func_80113060` | nothing | matching |
 | `func_80113068` | moves a relative path | matching |
-| `func_801130E8` | destructor | matching (`.set` alias) |
-| `func_80113180` | constructor | matching (asm label) |
+| `_._12Unk_80113180` | destructor | matching (`.set` alias) |
+| `__12Unk_80113180` | constructor | matching (asm label) |
 
 ## Open questions
 - `func_80111DE8` reads `points[count - 1]` after `count` has grown past the old array.
 - tu_D71A0's flag loop passes the current segment, not the passed one (game bug).
 
 ## Reported to the coordinator
-- Renames (auto): `func_801130E8 -> _._12Unk_80113180`, `func_80113180 -> __12Unk_80113180`.
+- Renames (auto): `_._12Unk_80113180 -> _._12Unk_80113180`, `__12Unk_80113180 -> __12Unk_80113180`.
 - Pass map: tu_D9920 is the path class, not the world-object base.

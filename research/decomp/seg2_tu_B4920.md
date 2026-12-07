@@ -50,14 +50,14 @@
 | `func_800EF01C` | put an object into the grid | tu_BFF50 | matching | |
 | `func_800EF134`, `func_800EF14C` | per-band empty calls; the latter advances the clock | tu_D9810 | matching | |
 | `func_800EF170` | reset the bands | tu_D9810 | matching | |
-| `func_800EF1CC` | destructor | tu_D9810 | matches; parked for its name | `_._12Unk_800EF238` |
+| `_._12Unk_800EF238` | destructor | tu_D9810 | matches; parked for its name | `_._12Unk_800EF238` |
 | `func_800EF238` | constructor | tu_D9810 | matching | |
 | `func_800EF29C` | distance from a point to an object's sphere | none | matching | |
 | `func_800EF344` | band: re-sort (wrapper) | none | matching | |
 | `func_800EF360` | band: contact test (a pair that last hit each other both ways is skipped when nested) | `func_800EC540` | matching | |
 | `func_800EF3C0` | band: hand a contact to the grid | `func_800EC540` | matching | |
 | `func_800EF3F4` | `Unk_800EFF10`: test and separate a pair (this unused) | tu_98F50 | matching | |
-| `func_800EF490`..`func_800EF4EC` | the band's inline members, out of line (two empty, set, destructor, constructor) | none | asm (need their mangled names) | `func_800EF490__12Unk_800EF4EC`, `func_800EF498__12Unk_800EF4EC`, `set__12Unk_800EF4ECl`, `_._12Unk_800EF4EC`, `__12Unk_800EF4EC` |
+| `func_800EF490__12Unk_800EF4EC`..`__12Unk_800EF4EC` | the band's inline members, out of line (two empty, set, destructor, constructor) | none | asm (need their mangled names) | `func_800EF490__12Unk_800EF4EC`, `func_800EF498__12Unk_800EF4EC`, `set__12Unk_800EF4ECl`, `_._12Unk_800EF4EC`, `__12Unk_800EF4EC` |
 
 ## Open questions
 - `Unk_800B8BC8::flags` (0x94) is a bitfield in the ROM (bit 16 read with `lhu`, bit 7 with
@@ -70,5 +70,5 @@
   its own method.
 
 ## Reported to the coordinator
-- Renames: `func_800EF1CC _._12Unk_800EF238`; the inline tail above (then
+- Renames: `_._12Unk_800EF238 _._12Unk_800EF238`; the inline tail above (then
   `#pragma interface`/`implementation` for `unk_800EF238.h`).

@@ -32,6 +32,3 @@ void Unk_800BB9E8::vfunc2(Unk_800BB200_Arg arg) {
 void Unk_800BB9E8::func_8011127C(f32 speed) {
     this->speed = speed;
 }
-
-// The destructor's atlas name.
-asm(".globl func_8011115C\n.set func_8011115C, _._12Unk_800BB9E8\n");

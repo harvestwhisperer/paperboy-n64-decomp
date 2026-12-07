@@ -9,5 +9,5 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800D4808	func_800D4808	52	0	0	-	-	0	0		no
 800D483C	func_800D483C	44	0	0	-	-	0	0		no
 800D4868	func_800D4868	48	0	0	-	-	0	0		no
-800D4898	func_800D4898	92	0	0	-	-	1	0		no
-800D48F4	func_800D48F4		0	0	shared D_800B55D8	-	1	0		no
+800D4898	_._12Unk_800B55D8	92	0	0	-	-	1	0		no
+800D48F4	__12Unk_800B55D8		0	0	shared D_800B55D8	-	1	0		no

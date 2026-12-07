@@ -13,11 +13,11 @@ some "tables" in the sheets have one extra pointer that is really padding (see O
 junk appears between the rodata of two classes, the boundary is proven by the bytes themselves.
 
 Class families in this range (the evidence for (c)):
-- **C2F00 family (59/60-slot vtables)**: tu_C2F00 is the base class (own vtable D_800B9300). Each
-  derived class has a ctor (0x24, stores the vtable, calls func_80101DDC) and a create function (0x34,
+- **C2F00 family (59/60-slot vtables)**: tu_C2F00 is the base class (own vtable _vt.12Unk_800B9300). Each
+  derived class has a ctor (0x24, stores the vtable, calls _._12Unk_800B9300) and a create function (0x34,
   called from tu_BA380). Single-class padded TUs: C2E50, CA7B0, CFE20, D01A0, D03F0, D04A0.
 - **D0710 family (6-slot vtables)**: tu_D0710 is the base. Each derived class has a ctor (0x24,
-  calls func_80108330) and a create function (0x40-0x70, called from the tu_D5370 factory switch).
+  calls _._12Unk_800BB200) and a create function (0x40-0x70, called from the tu_D5370 factory switch).
   Single-class padded TUs: D07B0, D0A00, D0BF0, D1840, D5660, D5D00, D6590, D6680, D71A0, D9020.
 - **DE960 family (11/12-slot vtables, deeper base tu_DBDA0)**: each derived class has a ctor
   (0x34, calls __12Unk_800BC580) and a dtor-like function (0x24, calls _._12Unk_800BC580). The factories are
@@ -35,11 +35,11 @@ E4630, which have nothing to pad).
 ---
 
 ## src/seg2/tu_C2E50
-Purpose: one C2F00-derived class, vtable D_800B8DA0 (all 5 functions are its methods/ctor).
+Purpose: one C2F00-derived class, vtable _vt.12Unk_800B8DA0 (all 5 functions are its methods/ctor).
 Candidates: func_800FAB00 (`open`): rejected, it is a vtable slot of the same class.
 
 ## src/seg2/tu_C2F00
-Purpose: the C2F00 world-object base class: own vtable D_800B9300, whose methods fill the 59-78-slot
+Purpose: the C2F00 world-object base class: own vtable _vt.12Unk_800B9300, whose methods fill the 59-78-slot
 vtables of every object class in seg2/seg3. It also holds the big update func_800FBA94 (0x3568) and its
 helpers.
 Candidates: func_80101EE0, func_80101F10, func_80101F40 (`open`): rejected. They sit in the tail run
@@ -47,23 +47,23 @@ of unreferenced one-instruction getters/setters (offsets 0xD4-0x148 of the same 
 out-of-line inline accessors of this class.
 
 ## src/seg2/tu_CA340
-Purpose: three C2F00-derived classes: A (vtable D_800B9528, func_80101F60-func_801021D0), B (D_800B9720,
-func_80102200-func_801022FC), C (D_800B9900, func_80102320-func_801023B0).
+Purpose: three C2F00-derived classes: A (vtable _vt.12Unk_800B9528, func_80101F60-func_801021D0), B (_vt.12Unk_800B9720,
+func_80102200-func_801022FC), C (_vt.12Unk_800B9900, _._12Unk_800B9900-func_801023B0).
 - **Cut before func_80102200: proven.** `open+`. .rodata of A (floats D_800B9500-D_800B9520, vtable,
   floats D_800B9708-D_800B9710, used by func_80101F60/func_801020A4/func_801021D0) ends with junk
   `0x53474532` ("SGE2") at 0x800B9718, before B's vtable at 0x800B9720. The vtables are disjoint, there are no
   cross calls, and each class has its own ctor/create pair.
-- **Cut before func_80102320: proven.** `open+`. Vtable D_800B9900 holds only C's methods. No cross
+- **Cut before _._12Unk_800B9900: proven.** `open+`. Vtable _vt.12Unk_800B9900 holds only C's methods. No cross
   calls. Same ctor/create layout as the single-class TUs of the family. No junk is expected: B's vtable
   ends at 0x800B9900, which is already aligned.
 - Rejected: func_801021D0 and func_801022E0 (`open+`), and func_801023B0 (`open`). Each is a slot of
   its own class's vtable.
 
 ## src/seg2/tu_CA7B0
-Purpose: one C2F00-derived class (vtable D_800B9AE0). Candidate func_80102460 rejected (vtable slot).
+Purpose: one C2F00-derived class (vtable _vt.12Unk_800B9AE0). Candidate func_80102460 rejected (vtable slot).
 
 ## src/seg2/tu_CA860
-Purpose: the player (paperboy) class. Evidence: vtable D_800BA688 and the strings "gopapr", "SCPGIRL",
+Purpose: the player (paperboy) class. Evidence: vtable _vt.12Unk_80128FD8 and the strings "gopapr", "SCPGIRL",
 trick names (SUPERMAN, TABLETOP, HANDSTAND, TAILWHIP), cheat strings (CHEAT, IMPOSSIBLE, INHUMAN...)
 and FX names (FXfont, FXquake, FXbundle, FXpowrup).
 Candidates: 22 `open` starts, all in the tail func_80107644-func_80107A24. Rejected: that run is
@@ -71,49 +71,49 @@ unreferenced getters/setters of fields 0x154-0x4FC of this class (out-of-line in
 Nothing separates them.
 
 ## src/seg2/tu_CFE20
-Purpose: one C2F00-derived class (vtable D_800BA890). Candidate func_80107C00 rejected (the class ctor;
+Purpose: one C2F00-derived class (vtable _vt.12Unk_800BA890). Candidate _._12Unk_800BA890 rejected (the class ctor;
 its vtable is the same table).
 
 ## src/seg2/tu_D01A0
-Purpose: one C2F00-derived class (vtable D_800BAA70). Candidate func_80107E50 rejected (vtable slot).
+Purpose: one C2F00-derived class (vtable _vt.12Unk_800BAA70). Candidate func_80107E50 rejected (vtable slot).
 
 ## src/seg2/tu_D0250
-Purpose: one C2F00-derived class (vtable D_800BAC50). It also has a lead function func_80107E70
+Purpose: one C2F00-derived class (vtable _vt.12Unk_800BAC50). It also has a lead function func_80107E70
 (called from tu_C2F00) and two unreferenced vec3 getters/setters at the end (fields 0x14C-0x154).
 Candidate func_80107F80 rejected (vtable slot).
 
 ## src/seg2/tu_D03F0
-Purpose: one C2F00-derived class (vtable D_800BAE30). Candidate func_801080A0 rejected (vtable slot).
+Purpose: one C2F00-derived class (vtable _vt.12Unk_800BAE30). Candidate func_801080A0 rejected (vtable slot).
 
 ## src/seg2/tu_D0710
-Purpose: the D0710 base class. It has vtable D_800BB200, a ctor/dtor (func_80108330/func_80108360,
+Purpose: the D0710 base class. It has vtable _vt.12Unk_800BB200, a ctor/dtor (_._12Unk_800BB200/__12Unk_800BB200,
 called by every derived class), and default virtuals that every derived vtable shares.
 Candidates: func_80108380, func_80108390, func_801083A0, func_801083C0 (`open`). Rejected: all are
-slots of D_800BB200, the base's own vtable.
+slots of _vt.12Unk_800BB200, the base's own vtable.
 
 ## src/seg2/tu_D07B0
-Purpose: one D0710-derived class (vtable D_800BB250).
-Candidate: func_80108550 (`open+`, the ctor). Rejected: vtable D_800BB250 holds func_801083D0 on the
+Purpose: one D0710-derived class (vtable _vt.12Unk_800BB250).
+Candidate: _._12Unk_800BB250 (`open+`, the ctor). Rejected: vtable _vt.12Unk_800BB250 holds func_801083D0 on the
 left and func_801085B4/func_80108614 on the right (one class).
 
 ## src/seg2/tu_D0A00
-Purpose: one D0710-derived class (vtable D_800BB290). Candidates func_801087A0 and func_80108800
+Purpose: one D0710-derived class (vtable _vt.12Unk_800BB290). Candidates func_801087A0 and func_80108800
 rejected (vtable slots).
 
 ## src/seg2/tu_D0BF0
-Purpose: one D0710-derived class (vtable D_800BB328; big update func_80108810).
+Purpose: one D0710-derived class (vtable _vt.12Unk_800BB328; big update func_80108810).
 Candidate func_80109450 rejected (vtable slot).
 
 ## src/seg2/tu_D5370
 Purpose: the D0710-family factory. func_8010CF90 is a switch (jtbl_800BB500) that calls the create
 function of every D0710-derived class. It also has a small singleton (.data D_80129020;
-func_8010D1F4/func_8010D200/func_8010D22C are called from tu_86D20).
-Candidate: func_8010D200 (`open`). Rejected: functions on both sides use the private D_80129020
-(func_8010D1F4 on the left, func_8010D200/func_8010D22C on the right).
+func_8010D1F4/_._12Unk_8010D22C/__12Unk_8010D22C are called from tu_86D20).
+Candidate: _._12Unk_8010D22C (`open`). Rejected: functions on both sides use the private D_80129020
+(func_8010D1F4 on the left, _._12Unk_8010D22C/__12Unk_8010D22C on the right).
 
 ## src/seg2/tu_D5D70
-Purpose: two D0710-derived classes: A (vtable D_800BB640: func_8010D990, ctor func_8010DE24, create
-func_8010DE48, func_8010DE90) and B (D_800BB688: func_8010DF50 .. func_8010E198).
+Purpose: two D0710-derived classes: A (vtable _vt.12Unk_800BB640: func_8010D990, ctor _._12Unk_800BB640, create
+__12Unk_800BB640, func_8010DE90) and B (_vt.12Unk_800BB688: func_8010DF50 .. func_8010E198).
 - **Cut before func_8010DF50: proven.** `open+`. A's vtable ends with junk `0x42800000 0x42800000` at
   0x800BB678 (those slots would be outside a 6-slot vtable). B's rodata starts at D_800BB680. Each class
   has its own ctor/create pair. No cross calls.
@@ -121,29 +121,29 @@ func_8010DE48, func_8010DE90) and B (D_800BB688: func_8010DF50 .. func_8010E198)
   0x8 stub at the end).
 
 ## src/seg2/tu_D67B0
-Purpose: two D0710-derived classes: A (vtable D_800BB740: ctor func_8010E3D0, create func_8010E3F4,
-func_8010E440, func_8010E55C, stub func_8010E608) and B (D_800BB7B8: func_8010E610, func_8010EAA4, ctor
-func_8010EAF8, create func_8010EB1C).
+Purpose: two D0710-derived classes: A (vtable _vt.12Unk_800BB740: ctor _._12Unk_800BB740, create __12Unk_800BB740,
+func_8010E440, func_8010E55C, stub func_8010E608) and B (_vt.12Unk_800BB7B8: func_8010E610, func_8010EAA4, ctor
+_._12Unk_800BB7B8, create __12Unk_800BB7B8).
 - **Cut before func_8010E610: proven.** `open+`. Junk `0x800F27C4 0x800F26D8 0x800F27C4` at
-  0x800BB794-0x800BB79C ends A's rodata (D_800BB740-D_800BB790). B's floats start at D_800BB7A0.
+  0x800BB794-0x800BB79C ends A's rodata (_vt.12Unk_800BB740-D_800BB790). B's floats start at D_800BB7A0.
   Separate vtables and ctor pairs.
 
 ## src/seg2/tu_D6F50
-Purpose: two D0710-derived classes: A (vtable D_800BB7F0: ctor func_8010EB70, create func_8010EB94,
-func_8010EBD8) and B (D_800BB840: func_8010EBE0, ctor func_8010ED08, create func_8010ED2C,
+Purpose: two D0710-derived classes: A (vtable _vt.12Unk_800BB7F0: ctor _._12Unk_800BB7F0, create __12Unk_800BB7F0,
+func_8010EBD8) and B (_vt.12Unk_800BB840: func_8010EBE0, ctor _._12Unk_800BB840, create __12Unk_800BB840,
 func_8010ED6C).
 - **Cut before func_8010EBE0: proven.** `open+`. ASCII junk `"r\0\0\0" "goDo"` at
   0x800BB828 ends A's vtable. B's rodata is D_800BB830/D_800BB840. Separate classes, no cross calls.
 
 ## src/seg2/tu_D71A0
-Purpose: one D0710-derived class (vtable D_800BB8A0; big update func_8010EDC0).
+Purpose: one D0710-derived class (vtable _vt.12Unk_800BB8A0; big update func_8010EDC0).
 Candidates: func_8010F5A0 (`open`) rejected (vtable slot). func_8010F680 (`open`) rejected (an
 unreferenced 0x8 stub at the end).
 
 ## src/seg2/tu_D7A70
-Purpose: two D0710-derived classes: A (vtable D_800BB930: func_8010F690, func_8010F880, ctor/create
-func_80110154/func_80110178) and B (D_800BB998: func_801101C0, func_80110968, ctor/create
-func_80110BCC/func_80110BF0).
+Purpose: two D0710-derived classes: A (vtable _vt.12Unk_800BB930: func_8010F690, func_8010F880, ctor/create
+_._12Unk_800BB930/__12Unk_800BB930) and B (_vt.12Unk_800BB998: func_801101C0, func_80110968, ctor/create
+_._12Unk_800BB998/__12Unk_800BB998).
 - **Cut before func_801101C0: proven.** `open+`. A's 6-slot vtable is followed by a 7th slot pair
   `0, func_8012249C`. That pair is a stale copy of the last slot of the 59-slot vtables (padding),
   ending at 0x800BB970. B's rodata starts at D_800BB970. Separate classes, no cross calls.
@@ -175,7 +175,7 @@ in every family vtable. __12Unk_800BBAA0 is the base ctor (called from tu_DE960/
 Candidates: func_801139D0 and _._12Unk_800BBAA0 (`open`). Rejected: vtable slots of D_800BBAA0.
 
 ## src/seg2/tu_DBE20
-Purpose: (1) func_80113A40-func_801158A8: the game data / front-end text module. Strings "GameData",
+Purpose: (1) func_80113A40-__12Unk_801158A8: the game data / front-end text module. Strings "GameData",
 "FONTS", "MAINFONT", "PAPER", "TITLE", "Paperboy", "Papergirl", colour codes "%SBLK"/"%SWHT"/...;
 large .data tables D_80129080/D_801291F4/D_80129368; singleton D_80129060; called from tu_88A80/89A50/
 89D80/8A2A0/8A720 and many object TUs.
@@ -225,7 +225,7 @@ Purpose: unidentified graphics/2D routines. Floats 1/32, 32 and 0.5; calls into 
 entry points are called from tu_E50C0 and tu_90C10.
 Candidates: func_80118AC0 (`open`). Rejected: it is a static-looking helper called only from
 func_801185F4 on the left. func_80118F60 (`open`): rejected, because func_80118E6C (left, no
-outside callers) is called from func_80119004 on the right. One object.
+outside callers) is called from _._12Unk_80119048 on the right. One object.
 
 ## src/seg2/tu_E1460
 Purpose: (1) func_80119080-func_801192EC: the E1460 base class. It has a 12-slot vtable _vt.12Unk_800BC6D0,
@@ -341,12 +341,12 @@ D_800BD150. func_801221A0 and func_801221E0 (`open`): rejected, they are in the 
 ---
 
 ## cuts
-src/seg2/tu_CA340	func_80102200	proven	junk "SGE2" at 800B9718 ends class A rodata; vtables D_800B9528/D_800B9720 disjoint, no cross calls
-src/seg2/tu_CA340	func_80102320	proven	open+; vtable D_800B9900 holds only this side; own ctor/create pair like the single-class C2F00-family TUs
-src/seg2/tu_D5D70	func_8010DF50	proven	junk 42800000x2 after vtable D_800BB640 ends class A rodata; class B vtable D_800BB688, own ctor/create
-src/seg2/tu_D67B0	func_8010E610	proven	junk 800F27C4.. at 800BB794 ends class A rodata; class B vtable D_800BB7B8, own ctor/create
-src/seg2/tu_D6F50	func_8010EBE0	proven	ASCII junk at 800BB828 after vtable D_800BB7F0; class B vtable D_800BB840, own ctor/create
-src/seg2/tu_D7A70	func_801101C0	proven	stale slot pair (0,func_8012249C) pads vtable D_800BB930; class B rodata from D_800BB970, vtable D_800BB998
+src/seg2/tu_CA340	func_80102200	proven	junk "SGE2" at 800B9718 ends class A rodata; vtables _vt.12Unk_800B9528/_vt.12Unk_800B9720 disjoint, no cross calls
+src/seg2/tu_CA340	_._12Unk_800B9900	proven	open+; vtable _vt.12Unk_800B9900 holds only this side; own ctor/create pair like the single-class C2F00-family TUs
+src/seg2/tu_D5D70	func_8010DF50	proven	junk 42800000x2 after vtable _vt.12Unk_800BB640 ends class A rodata; class B vtable _vt.12Unk_800BB688, own ctor/create
+src/seg2/tu_D67B0	func_8010E610	proven	junk 800F27C4.. at 800BB794 ends class A rodata; class B vtable _vt.12Unk_800BB7B8, own ctor/create
+src/seg2/tu_D6F50	func_8010EBE0	proven	ASCII junk at 800BB828 after vtable _vt.12Unk_800BB7F0; class B vtable _vt.12Unk_800BB840, own ctor/create
+src/seg2/tu_D7A70	func_801101C0	proven	stale slot pair (0,func_8012249C) pads vtable _vt.12Unk_800BB930; class B rodata from D_800BB970, vtable _vt.12Unk_800BB998
 src/seg2/tu_DB5B0	func_80113400	proven	junk 801004B0 at 800BBA8C ends GROUND.PGB table rodata; private D_80129050 left only; attachable-position class right
 src/seg2/tu_DBE20	func_801158E0	proven	junk at 800BC328 ends game-data rodata; DE960-derived class with vtable _vt.12Unk_800BC330 follows
 src/seg2/tu_DDF60	func_80115ED0	proven	open+; singleton manager (D_801294E0, vtable _vt.12Unk_800BC3F0) left, DE960-derived "ODB" class (vtable _vt.12Unk_800BC418) right
@@ -356,25 +356,25 @@ src/seg2/tu_E4630	_._12Unk_8011C2DC	likely	second E3380-derived dtor/ctor pair; 
 src/seg2/tu_E8FD0	func_80121360	proven	ASCII junk at 800BCEC8 ends .idb class rodata after inline-copy tail; "\nFile:" class (vtable _vt.12Unk_800BCEE0) right
 
 ## purpose
-src/seg2/tu_C2E50	C2F00-derived world-object class (vtable D_800B8DA0)
-src/seg2/tu_C2F00	world-object base class (vtable D_800B9300) shared by all 59-78-slot object vtables; big update func_800FBA94
-src/seg2/tu_CA340	three C2F00-derived classes (vtables D_800B9528, D_800B9720, D_800B9900)
-src/seg2/tu_CA7B0	C2F00-derived class (vtable D_800B9AE0)
-src/seg2/tu_CA860	player (paperboy/papergirl) class: "gopapr", trick names, cheat strings, FX names (vtable D_800BA688)
-src/seg2/tu_CFE20	C2F00-derived class (vtable D_800BA890)
-src/seg2/tu_D01A0	C2F00-derived class (vtable D_800BAA70)
-src/seg2/tu_D0250	C2F00-derived class (vtable D_800BAC50) plus lead function func_80107E70
-src/seg2/tu_D03F0	C2F00-derived class (vtable D_800BAE30)
-src/seg2/tu_D0710	D0710 base class (vtable D_800BB200, ctor/dtor, default virtuals) of the 6-slot object family
-src/seg2/tu_D07B0	D0710-derived class (vtable D_800BB250)
-src/seg2/tu_D0A00	D0710-derived class (vtable D_800BB290)
-src/seg2/tu_D0BF0	D0710-derived class (vtable D_800BB328)
+src/seg2/tu_C2E50	C2F00-derived world-object class (vtable _vt.12Unk_800B8DA0)
+src/seg2/tu_C2F00	world-object base class (vtable _vt.12Unk_800B9300) shared by all 59-78-slot object vtables; big update func_800FBA94
+src/seg2/tu_CA340	three C2F00-derived classes (vtables _vt.12Unk_800B9528, _vt.12Unk_800B9720, _vt.12Unk_800B9900)
+src/seg2/tu_CA7B0	C2F00-derived class (vtable _vt.12Unk_800B9AE0)
+src/seg2/tu_CA860	player (paperboy/papergirl) class: "gopapr", trick names, cheat strings, FX names (vtable _vt.12Unk_80128FD8)
+src/seg2/tu_CFE20	C2F00-derived class (vtable _vt.12Unk_800BA890)
+src/seg2/tu_D01A0	C2F00-derived class (vtable _vt.12Unk_800BAA70)
+src/seg2/tu_D0250	C2F00-derived class (vtable _vt.12Unk_800BAC50) plus lead function func_80107E70
+src/seg2/tu_D03F0	C2F00-derived class (vtable _vt.12Unk_800BAE30)
+src/seg2/tu_D0710	D0710 base class (vtable _vt.12Unk_800BB200, ctor/dtor, default virtuals) of the 6-slot object family
+src/seg2/tu_D07B0	D0710-derived class (vtable _vt.12Unk_800BB250)
+src/seg2/tu_D0A00	D0710-derived class (vtable _vt.12Unk_800BB290)
+src/seg2/tu_D0BF0	D0710-derived class (vtable _vt.12Unk_800BB328)
 src/seg2/tu_D5370	D0710-family factory (switch jtbl_800BB500 over all create functions) and singleton D_80129020
-src/seg2/tu_D5D70	two D0710-derived classes (vtables D_800BB640, D_800BB688)
-src/seg2/tu_D67B0	two D0710-derived classes (vtables D_800BB740, D_800BB7B8)
-src/seg2/tu_D6F50	two D0710-derived classes (vtables D_800BB7F0, D_800BB840)
-src/seg2/tu_D71A0	D0710-derived class (vtable D_800BB8A0)
-src/seg2/tu_D7A70	two D0710-derived classes (vtables D_800BB930, D_800BB998)
+src/seg2/tu_D5D70	two D0710-derived classes (vtables _vt.12Unk_800BB640, _vt.12Unk_800BB688)
+src/seg2/tu_D67B0	two D0710-derived classes (vtables _vt.12Unk_800BB740, _vt.12Unk_800BB7B8)
+src/seg2/tu_D6F50	two D0710-derived classes (vtables _vt.12Unk_800BB7F0, _vt.12Unk_800BB840)
+src/seg2/tu_D71A0	D0710-derived class (vtable _vt.12Unk_800BB8A0)
+src/seg2/tu_D7A70	two D0710-derived classes (vtables _vt.12Unk_800BB930, _vt.12Unk_800BB998)
 src/seg2/tu_DB5B0	GROUND.PGB record table singleton (D_80129050) and a parent-attachable position class
 src/seg2/tu_DBDA0	deepest base class (vtable _vt.12Unk_800BBAA0) of the DE960 family
 src/seg2/tu_DBE20	game data/front-end text module (GameData, FONTS, Paperboy/Papergirl, colour codes) and a DE960-derived class (vtable _vt.12Unk_800BC330)
@@ -409,11 +409,11 @@ src/seg2/tu_E9AE0	".mdb" file class (vtable _vt.12Unk_800BD150)
 - **Junk counted as table slots.** spimdisasm's rodata labels include the junk padding at the end of
   an object's .rodata, so `tools/tu_evidence.py` counts junk words that look like function pointers as
   table slots:
-  - D_800BB930 (tu_D7A70) has 6 real slots. Its 7th pair `0, func_8012249C` is padding (hence the
+  - _vt.12Unk_800BB930 (tu_D7A70) has 6 real slots. Its 7th pair `0, func_8012249C` is padding (hence the
     spurious "elsewhere tu_EA5D0:1").
   - _vt.12Unk_800BC740 (tu_E1460) has 12 real slots. Its 13th pair `0, func_80122240` is padding.
   - _vt.12Unk_800BC6D0 ends in junk `0x800F9B64`.
-  - Other vtable labels with trailing junk: D_800BB640, D_800BB7F0, _vt.12Unk_800BCE78 and D_800BCEE0.
+  - Other vtable labels with trailing junk: _vt.12Unk_800BB640, _vt.12Unk_800BB7F0, _vt.12Unk_800BCE78 and D_800BCEE0.
   - Float labels with trailing junk: D_800BBA88, D_800BB790, D_800B9710, D_800BC324 and D_800BC7C0.
 
   These junk words are pad bytes. The coordinator may want `sect_split`/`tu_owner` and the sheet tool

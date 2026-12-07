@@ -32,7 +32,7 @@ void Unk_800B9528::vfunc26(s32 steps) {
 
 // The stub lacks the vtable's 8-byte alignment.
 __asm__(".pushsection .rodata\n    .align 3\n.popsection\n");
-INCLUDE_RODATA("src/seg2/tu_CA340", D_800B9528);
+INCLUDE_RODATA("src/seg2/tu_CA340", _vt.12Unk_800B9528);
 
 // Draws with the render device's vfunc46 set from the pulse.
 s32 Unk_800B9528::vfunc27() {
@@ -46,19 +46,11 @@ s32 Unk_800B9528::vfunc27() {
     return drawn;
 }
 
-#ifdef NON_MATCHING
-Unk_800B9528::~Unk_800B9528() {  // differs: matches; needs its atlas name (_._12Unk_800B9528; the vtable _vt.12Unk_800B9528)
+Unk_800B9528::~Unk_800B9528() {
 }
-#else
-INCLUDE_ASM("src/seg2/tu_CA340", func_8010215C);
-#endif
 
-#ifdef NON_MATCHING
-Unk_800B9528::Unk_800B9528() {  // differs: matches; needs the vtable's atlas name (_vt.12Unk_800B9528)
+Unk_800B9528::Unk_800B9528() {
 }
-#else
-INCLUDE_ASM("src/seg2/tu_CA340", func_80102180);
-#endif
 
 void Unk_800B9528::vfunc24() {
     Unk_800B9300::vfunc24();

@@ -21,15 +21,15 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800EF134	func_800EF134	24	0	0	align	-	0	0		no
 800EF14C	func_800EF14C	36	0	0	align	-	0	0		no
 800EF170	func_800EF170	92	1	1	align	-	0	0		ro-no
-800EF1CC	func_800EF1CC	108	0	0	align	-	0	0		no
+800EF1CC	_._12Unk_800EF238	108	0	0	align	-	0	0		no
 800EF238	func_800EF238	100	0	0	align	-	0	0		no
 800EF29C	func_800EF29C	168	0	0	align	-	0	0		no
 800EF344	func_800EF344	28	0	0	align	-	0	0		no
 800EF360	func_800EF360	96	1	1	align	-	0	0		ro-no
 800EF3C0	func_800EF3C0	52	1	1	align	-	0	0		ro-no
 800EF3F4	func_800EF3F4	156	0	0	align	-	1	0		no
-800EF490	func_800EF490	8	1	1	-	-	0	0		open
-800EF498	func_800EF498	8	0	0	-	-	0	0		no
-800EF4A0	func_800EF4A0	40	1	1	-	-	0	0		open
-800EF4C8	func_800EF4C8	36	0	0	-	-	0	0		no
-800EF4EC	func_800EF4EC		0	0	-	-	0	0		no
+800EF490	func_800EF490__12Unk_800EF4EC	8	1	1	-	-	0	0		open
+800EF498	func_800EF498__12Unk_800EF4EC	8	0	0	-	-	0	0		no
+800EF4A0	set__12Unk_800EF4ECl	40	1	1	-	-	0	0		open
+800EF4C8	_._12Unk_800EF4EC	36	0	0	-	-	0	0		no
+800EF4EC	__12Unk_800EF4EC		0	0	-	-	0	0		no

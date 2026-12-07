@@ -1,5 +1,5 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8010E1B0	func_8010E1B0	36					1	0		start
-8010E1D4	func_8010E1D4	64	0	0	shared D_800BB6C0	-	1	0		no
-8010E214	func_8010E214	8	0	0	shared D_800BB6C0	-	1	0		no
-8010E21C	func_8010E21C		0	0	shared D_800BB6C0	-	1	0		no
+8010E1B0	_._12Unk_800BB6C0	36					1	0		start
+8010E1D4	__12Unk_800BB6C0	64	0	0	shared _vt.12Unk_800BB6C0	-	1	0		no
+8010E214	func_8010E214	8	0	0	shared _vt.12Unk_800BB6C0	-	1	0		no
+8010E21C	func_8010E21C		0	0	shared _vt.12Unk_800BB6C0	-	1	0		no

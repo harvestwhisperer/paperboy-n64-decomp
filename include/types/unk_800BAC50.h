@@ -11,7 +11,7 @@ class Unk_800BAC50 : public Unk_800B9300 {
     /* 0x14C */ Vec3f start;
 
     f32 func_80107E70() asm("func_80107E70");
-    Unk_800BAC50() asm("func_80107F30");
+    Unk_800BAC50() asm("__12Unk_800BAC50");
     virtual ~Unk_800BAC50();
     virtual void vfunc24() asm("func_80107F64");
     virtual void vfunc26(s32 dt) asm("func_80107F80");

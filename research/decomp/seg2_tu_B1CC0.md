@@ -10,7 +10,7 @@
   after `delay`.
 - Strings: "NULL" (unreferenced, stays a stub).
 - Data owned: `.rodata` "NULL", the literals of `func_800E98E0` (still asm), the vtable
-  `D_800B7DD8` (76 slots). The tutorial texts after the vtable belong to tu_B2220 (its
+  `_vt.12Unk_800B7DD8` (76 slots). The tutorial texts after the vtable belong to tu_B2220 (its
   `D_80128634` points at them); the `.rodata` cut is wrong there (see seg2_tu_B2220.md).
 - Types: `include/types/unk_800B7DD8.h` (with `Unk_800B7DD8_Desc`, `Unk_800B7DD8_Style`).
 - Versions: identical.
@@ -21,7 +21,7 @@
 | `func_800E98E0` | slot 27: draws the caption (blinking, scrolling or still) | vtable | NON_MATCHING tier 2 | |
 | `func_800E9A60` | blinks (dt, desc) | slot 26 | matching | |
 | `func_800E9B74` | slot 60: delay from the description, event 0x7A | vtable | matching | |
-| `func_800E9BBC`, `func_800E9BE0` | destructor, constructor | hub | NON_MATCHING tier 1: needs atlas names | `_._12Unk_800B7DD8`, `__12Unk_800B7DD8` |
+| `_._12Unk_800B7DD8`, `__12Unk_800B7DD8` | destructor, constructor | hub | NON_MATCHING tier 1: needs atlas names | `_._12Unk_800B7DD8`, `__12Unk_800B7DD8` |
 | `func_800E9C14` | slot 24: base's | vtable | matching | |
 | `func_800E9C30` | scrolls (dt, desc), using the text width (`func_801152C4`) | slot 26 | matching | |
 | `func_800E9D00` | slot 26 (dt): model, blink, scroll | vtable | matching | |
@@ -30,5 +30,5 @@
 | `func_800E9DC4`..`func_800E9E2C` | slots 74..61: empty or `return 1` | vtable | matching | |
 
 ## Reported to the coordinator
-- Renames: `func_800E9BBC -> _._12Unk_800B7DD8`, `func_800E9BE0 -> __12Unk_800B7DD8`,
-  `D_800B7DD8 -> _vt.12Unk_800B7DD8` (auto).
+- Renames: `_._12Unk_800B7DD8 -> _._12Unk_800B7DD8`, `__12Unk_800B7DD8 -> __12Unk_800B7DD8`,
+  `_vt.12Unk_800B7DD8 -> _vt.12Unk_800B7DD8` (auto).

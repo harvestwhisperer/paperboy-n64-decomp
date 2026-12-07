@@ -40,6 +40,6 @@
 ## Reported to the coordinator
 - `_vt.12Unk_800BD370` and `_._12Unk_800BD370` are not a class (paperboy-n64's Cockatiel): they
   are the compiler's local `_vt.12Unk_80001910` / `_._12Unk_80001910` (scope `static` now).
-  Rename back to placeholders (`D_800BD370`, `func_801250E8`) or leave as is.
+  Rename back to placeholders (`_vt.12Unk_800BD370`, `_._12Unk_800BD370`) or leave as is.
 - `Unk_800BD420::vfunc5()` → `vfunc5(const char* path, s32 binary)`, `vfunc6()` →
   `vfunc6(Unk_800BD420* src)` (their bodies); no other callers.

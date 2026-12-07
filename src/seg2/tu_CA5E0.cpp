@@ -15,21 +15,13 @@ s32 Unk_800B9720::vfunc27() {
     return drawn;
 }
 
-INCLUDE_RODATA("src/seg2/tu_CA5E0", D_800B9720);
+INCLUDE_RODATA("src/seg2/tu_CA5E0", _vt.12Unk_800B9720);
 
-#ifdef NON_MATCHING
-Unk_800B9720::~Unk_800B9720() {  // differs: matches; needs its atlas name (_._12Unk_800B9720; the vtable _vt.12Unk_800B9720)
+Unk_800B9720::~Unk_800B9720() {
 }
-#else
-INCLUDE_ASM("src/seg2/tu_CA5E0", func_8010226C);
-#endif
 
-#ifdef NON_MATCHING
-Unk_800B9720::Unk_800B9720() {  // differs: matches; needs the vtable's atlas name (_vt.12Unk_800B9720)
+Unk_800B9720::Unk_800B9720() {
 }
-#else
-INCLUDE_ASM("src/seg2/tu_CA5E0", func_80102290);
-#endif
 
 void Unk_800B9720::vfunc24() {
     Unk_800B9300::vfunc24();

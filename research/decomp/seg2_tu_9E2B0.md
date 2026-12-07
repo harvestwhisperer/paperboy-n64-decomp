@@ -12,7 +12,7 @@
   in a header this TU includes (the same orphan `"NULL"` heads most UI TUs, `tu_9F5C0`...
   `tu_B13E0`: probably the UI hub's header). Kept as an `INCLUDE_RODATA` stub.
 - Data owned: `.rodata` `"NULL"`, the switch's jump table `D_800B5738` (literal), the vtable
-  `D_800B57B8` (`_vt.12Unk_800B57B8`, emitted here; `tu_86D20`'s asm reaches it through a
+  `_vt.12Unk_800B57B8` (`_vt.12Unk_800B57B8`, emitted here; `tu_86D20`'s asm reaches it through a
   `.set` alias), then linker junk (`pad/seg2_800B57E8`).
 - Types: `Unk_800B57B8` (`include/types/unk_800B57B8.h`).
 - Versions: identical.
@@ -31,5 +31,5 @@
 | `func_800D6148` | set `unk6C` | | matching | |
 
 ## Reported to the coordinator
-- Renames: `D_800B57B8 -> _vt.12Unk_800B57B8` (auto), then drop the alias in `tu_9E2B0.cpp`.
+- Renames: `_vt.12Unk_800B57B8 -> _vt.12Unk_800B57B8` (auto), then drop the alias in `tu_9E2B0.cpp`.
 - Added `func_800DD8D8(Unk_800B6950*, s32)` to `tu_A2C70.h`.

@@ -17,12 +17,12 @@
 |---|---|---|---|---|
 | `func_800D9990` | whether entry i's condition holds: key 0 always; 1..11 test the save/progress object `D_801274A0` (+4 mode 1/2, +0x18, +0x20[] per-item flags, a block at +0x90) and the headlines' unk84 (kind 0x102); key 9 asks `D_80128720` (`func_800F6A30`, then its +0xB14 < 50) | `func_800D9B94` | asm: needs fields of `D_801274A0`'s class (L's `Unk_800CE964`), see below | |
 | `func_800D9B94` | picks the first unused entry of a kind whose condition holds, marks it used, returns its value; kinds 0x105/0x106 only one time in four (random table); 0x102 only the one whose value is the headlines' unk84; 0x107: a random general headline (`func_800DA5C0`) | `Unk_800DA834::func_800DA090` | NON_MATCHING tier 2: the constant 1 of the stores is not kept in a saved register | |
-| `func_800D9ED0`, `func_800D9EF4` | entry destructor (empty), constructor (kind 0x100, value2 -1) | `new[]`/`delete[]` below | NON_MATCHING tier 1: match, need their atlas names | `_._12Unk_800D9EF4`, `__12Unk_800D9EF4` |
+| `_._12Unk_800D9EF4`, `__12Unk_800D9EF4` | entry destructor (empty), constructor (kind 0x100, value2 -1) | `new[]`/`delete[]` below | NON_MATCHING tier 1: match, need their atlas names | `_._12Unk_800D9EF4`, `__12Unk_800D9EF4` |
 | `func_800D9F18` | entry i | tu_4ACE0, tu_A2470 | matching | |
 | `func_800D9F34` | frees the entries | `Unk_800DA834::func_800DA6A8` | matching | |
 | `func_800D9FAC` | empty | none | matching | |
 | `func_800D9FB4` | allocates count entries | `Unk_800DA834::func_800DA770` | matching | |
-| `func_800DA050`, `func_800DA074` | list destructor (empty), constructor | tu_A2470 | NON_MATCHING tier 1: match, need their atlas names | `_._12Unk_800DA074`, `__12Unk_800DA074` |
+| `_._12Unk_800DA074`, `__12Unk_800DA074` | list destructor (empty), constructor | tu_A2470 | NON_MATCHING tier 1: match, need their atlas names | `_._12Unk_800DA074`, `__12Unk_800DA074` |
 
 ## Open questions
 - The fields of `D_801274A0` that `func_800D9990` reads: +0x04 (s32, 1 or 2), +0x18 (s32, 0/1),
@@ -31,7 +31,7 @@
   The class is L's (`Unk_801274A0`, merged into `Unk_800CE964` this pass).
 
 ## Reported to the coordinator
-- Renames: `func_800D9ED0 -> _._12Unk_800D9EF4`, `func_800D9EF4 -> __12Unk_800D9EF4`,
-  `func_800DA050 -> _._12Unk_800DA074`, `func_800DA074 -> __12Unk_800DA074` (auto; the
+- Renames: `_._12Unk_800D9EF4 -> _._12Unk_800D9EF4`, `__12Unk_800D9EF4 -> __12Unk_800D9EF4`,
+  `_._12Unk_800DA074 -> _._12Unk_800DA074`, `__12Unk_800DA074 -> __12Unk_800DA074` (auto; the
   compiler's names). Then the four drafts become plain C++ and the `.set` aliases go.
 - Fields of `D_801274A0`'s class needed by `func_800D9990` (above).

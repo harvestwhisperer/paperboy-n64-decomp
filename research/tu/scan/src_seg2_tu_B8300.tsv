@@ -10,18 +10,18 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800F089C	func_800F089C	120	0	0	-	-	0	0		no
 800F0914	func_800F0914	12	0	0	-	-	0	0		no
 800F0920	func_800F0920	56	1	1	-	-	0	0		open
-800F0958	func_800F0958	36	0	0	-	-	0	0		no
-800F097C	func_800F097C	24	0	0	-	-	0	0		no
+800F0958	_._12Unk_800F097C	36	0	0	-	-	0	0		no
+800F097C	__12Unk_800F097C	24	0	0	-	-	0	0		no
 800F0994	func_800F0994	76	0	0	-	-	0	0		no
 800F09E0	func_800F09E0	132	1	1	-	-	0	0		open
 800F0A64	func_800F0A64	236	0	0	-	-	0	0		no
-800F0B50	func_800F0B50	36	1	1	-	-	0	0		open
-800F0B74	func_800F0B74	8	0	0	-	-	0	0		no
+800F0B50	_._12Unk_800F0B74	36	1	1	-	-	0	0		open
+800F0B74	__12Unk_800F0B74	8	0	0	-	-	0	0		no
 800F0B7C	func_800F0B7C	184	0	0	-	-	0	0		no
 800F0C34	func_800F0C34	76	0	0	-	-	0	0		no
 800F0C80	func_800F0C80	84	1	1	-	-	0	0		open
-800F0CD4	func_800F0CD4	36	0	0	-	-	0	0		no
-800F0CF8	func_800F0CF8	24	0	0	-	-	0	0		no
+800F0CD4	_._12Unk_800F0CF8	36	0	0	-	-	0	0		no
+800F0CF8	__12Unk_800F0CF8	24	0	0	-	-	0	0		no
 800F0D10	func_800F0D10	428	1	1	-	-	0	0		open
 800F0EBC	func_800F0EBC	1076	0	0	-	-	2	0		no
 800F12F0	func_800F12F0	40	1	1	align	-	0	0		ro-no
@@ -55,5 +55,5 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800F1B0C	func_800F1B0C	28	0	0	align	-	0	0		no
 800F1B28	func_800F1B28	24	0	0	align	-	0	0		no
 800F1B40	func_800F1B40	20	1	1	align	-	0	0		ro-no
-800F1B54	func_800F1B54	36	0	0	align	-	0	0		no
-800F1B78	func_800F1B78		0	0	align	-	1	0		no
+800F1B54	_._12Unk_800F1B78	36	0	0	align	-	0	0		no
+800F1B78	__12Unk_800F1B78		0	0	align	-	1	0		no

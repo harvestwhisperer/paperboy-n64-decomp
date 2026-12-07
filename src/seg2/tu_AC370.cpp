@@ -32,9 +32,6 @@ const char* Unk_800E4044::func_800E3FD4(s32 id) {
     return NULL;
 }
 
-// Keeps the destructor's atlas name for asm callers until the rename.
-__asm__(".globl func_800E4018\n.set func_800E4018, _._12Unk_800E4044\n");
-
 Unk_800E4044::~Unk_800E4044() {
     D_80128480 = NULL;
 }

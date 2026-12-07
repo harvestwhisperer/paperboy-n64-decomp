@@ -26,5 +26,5 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80112F78	func_80112F78	232	0	0	align	-	0	0		no
 80113060	func_80113060	8	1	1	align	-	0	0		ro-no
 80113068	func_80113068	128	0	0	align	-	0	0		no
-801130E8	func_801130E8	152	0	0	align	-	0	0		no
-80113180	func_80113180		1	1	align	-	2	0		ro-no
+801130E8	_._12Unk_80113180	152	0	0	align	-	0	0		no
+80113180	__12Unk_80113180		1	1	align	-	2	0		ro-no

@@ -11,7 +11,7 @@ struct Unk_800EB46C {
     /* 0x1 */ u8 inl[3];
     /* 0x4 */ u8* data;
 
-    Unk_800EB46C() asm("func_800EB3C8");
+    Unk_800EB46C() asm("__12Unk_800EB46C");
     ~Unk_800EB46C();
 
     u8 func_800EB390(s32 i) asm("func_800EB390");

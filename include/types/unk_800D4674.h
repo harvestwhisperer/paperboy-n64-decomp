@@ -9,7 +9,7 @@ class GolRenderDevice;
 class N64Camera;
 class Unk_800B4B20;
 
-// tu_9C470's camera rig (constructor func_800D4674, 0x40 bytes, one instance D_80127670, built
+// tu_9C470's camera rig (constructor __12Unk_800D4674, 0x40 bytes, one instance D_80127670, built
 // by tu_86D20): two cameras made by the platform's factory and registered with the render
 // device (unk8 the game view, set up from the game's view angle and clip distances; unkC a
 // fixed one), the start position and orientation of unk8, and the round objects
@@ -26,7 +26,7 @@ class Unk_800D4674 {
     /* 0x30 */ Vec3f unk30;
     /* 0x3C */ s32 unk3C;
 
-    Unk_800D4674() asm("func_800D4674");
+    Unk_800D4674() asm("__12Unk_800D4674");
     ~Unk_800D4674();
     void func_800D4090() asm("func_800D4090");
     void func_800D4450(f32* point, f32* out) asm("func_800D4450");

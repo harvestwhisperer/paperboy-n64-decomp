@@ -16,9 +16,6 @@ INCLUDE_RODATA("src/seg2/tu_AFA30", D_800B7540);
 // The element's own use of Unk_800B8BC8 words the base names otherwise (0x4B..0x55, 0x7C).
 #define FIELD(type, obj, off) (*(type*)((u8*)(obj) + (off)))
 
-// Keeps the vtable's atlas name for asm users until the rename.
-__asm__(".globl _vt.12Unk_800B7570\n.set _vt.12Unk_800B7570, D_800B7570\n");
-
 // Link `slot`, looked up by its record's name on first use; the "back" link of a kind-3 element
 // that ends a list (or whose links[8] is a kind-8 element) is the current screen's.
 Unk_800B7570* Unk_800B7570::func_800E7650(s32 slot) {
@@ -50,7 +47,7 @@ INCLUDE_RODATA("src/seg2/tu_AFA30", D_800B7568);
 
 INCLUDE_RODATA("src/seg2/tu_AFA30", D_800B756C);
 
-INCLUDE_RODATA("src/seg2/tu_AFA30", D_800B7570);
+INCLUDE_RODATA("src/seg2/tu_AFA30", _vt.12Unk_800B7570);
 
 // Writes `text` line by line (lines split at ' ' and '\n'), centred on the element.
 #ifdef NON_MATCHING
@@ -184,13 +181,8 @@ void Unk_800B7570::func_800E7A40() {
     }
 }
 
-#ifdef NON_MATCHING
-// differs: matches; needs its atlas name (_._12Unk_800B7570) and its base's (_._12Unk_800B9300)
 Unk_800B7570::~Unk_800B7570() {
 }
-#else
-INCLUDE_ASM("src/seg2/tu_AFA30", func_800E7A60);
-#endif
 
 Unk_800B7570::Unk_800B7570() {
     s32 i;

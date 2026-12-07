@@ -10,7 +10,7 @@ class Unk_800BB840 : public Unk_800BB200 {
   public:
     virtual void vfunc3() asm("func_8010EBE0");
     ~Unk_800BB840();
-    Unk_800BB840() asm("func_8010ED2C");
+    Unk_800BB840() asm("__12Unk_800BB840");
     virtual void vfunc4(s32 dt) asm("func_8010ED6C");
 };
 

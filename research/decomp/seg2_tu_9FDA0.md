@@ -22,7 +22,7 @@
 | Function | What | Status |
 |---|---|---|
 | `func_800D79C0` .. `func_800D8890` | menu handlers on the hub's items (virtual calls through the common class's vtable; item +0x6C text block) and the high-score screens | asm: need R1's common class (`Unk_800B8DA0`), U1's `Unk_800B7570`/`Unk_800B6950` fields |
-| `func_800D8A30` | command destructor (empty) | NON_MATCHING tier 1: matches, needs `_._12Unk_800D8A54` |
+| `_._12Unk_800D8A54` | command destructor (empty) | NON_MATCHING tier 1: matches, needs `_._12Unk_800D8A54` |
 | `func_800D8A54` | command constructor | matching |
 | `func_800D8A64` | runs a command (name, kind, arg) | matching |
 | `func_800D8B50` | finds a command | matching |
@@ -39,12 +39,12 @@
 | `func_800D9770`, `func_800D97E4` | hub `unk3C` (0x2F/0x4E), GameSubContext state | asm: `Unk_800B6950::unk3C` |
 | `func_800D9870`, `func_800D9880` | `D_801274A0` bytes 0x1E/0x1D | matching |
 | `func_800D9890` | clears `unk8C4` | matching |
-| `func_800D9898` | destructor (clears `D_80127970`) | NON_MATCHING tier 1: matches, needs `_._12Unk_800D991C` |
+| `_._12Unk_800D991C` | destructor (clears `D_80127970`) | NON_MATCHING tier 1: matches, needs `_._12Unk_800D991C` |
 | `func_800D991C` | constructor (sets `D_80127970`) | matching |
 
 ## Reported to the coordinator
-- Renames: `func_800D8A30 -> _._12Unk_800D8A54`, `func_800D9898 -> _._12Unk_800D991C`
-  (then the game states' `func_800D9898(unk18, 3)` become `delete unk18`).
+- Renames: `_._12Unk_800D8A54 -> _._12Unk_800D8A54`, `_._12Unk_800D991C -> _._12Unk_800D991C`
+  (then the game states' `_._12Unk_800D991C(unk18, 3)` become `delete unk18`).
 - `func_800D9890` is a method now; the calls in tu_89500, tu_89A50, tu_89D80, tu_8A2A0,
   tu_8A720 follow. Added `Unk_800E69AC::func_800E4A34` (game.h) and `func_800CE780` (tu_967F0.h).
 - Needed from other owners: `Unk_800B6950::unk3C`, `unk4C`, `unk54`, `unk5C`; the common

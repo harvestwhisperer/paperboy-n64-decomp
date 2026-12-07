@@ -1,9 +1,9 @@
 # src/seg2/tu_9CD20  us rom 9CD20-9D0A4  vram 800D4940-800D4CC4  5 functions
 # rodata: 6 labels 800B5610-800B5700
-# table D_800B56C8 (tu_9CD20, 5 ptrs): func_800D4C68 func_800D4C58 func_800D4940 func_800D4C18 func_800D4C60
+# table _vt.12Unk_800B56C8 (tu_9CD20, 5 ptrs): func_800D4C68 func_800D4C58 func_800D4940 func_800D4C18 func_800D4C60
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_800D4940 | 800D4940 | 0x2D8 | - | - | tbl:D_800B56C8 | - | tu_41770 tu_984C0 tu_98F50 tu_9CA70 | 5 | -; shared 2 | - | -
-no | func_800D4C18 | 800D4C18 | 0x40 | - | - | tbl:D_800B56C8 | - | - | 0 | - | - | -
-no | func_800D4C58 | 800D4C58 | 0x8 | - | - | tbl:D_800B56C8 | - | - | 0 | - | - | -
-ro-no ro:shared D_800B56C8 da:- | func_800D4C60 | 800D4C60 | 0x8 | - | - | tbl:D_800B56C8 | - | - | 0 | - | - | -
-no | func_800D4C68 | 800D4C68 | 0x5C | - | - | tbl:D_800B56C8 | - | - | 0 | - | - | -
+START | func_800D4940 | 800D4940 | 0x2D8 | - | - | tbl:_vt.12Unk_800B56C8 | - | tu_41770 tu_984C0 tu_98F50 tu_9CA70 | 5 | -; shared 2 | - | -
+no | func_800D4C18 | 800D4C18 | 0x40 | - | - | tbl:_vt.12Unk_800B56C8 | - | - | 0 | - | - | -
+no | func_800D4C58 | 800D4C58 | 0x8 | - | - | tbl:_vt.12Unk_800B56C8 | - | - | 0 | - | - | -
+ro-no ro:shared _vt.12Unk_800B56C8 da:- | func_800D4C60 | 800D4C60 | 0x8 | - | - | tbl:_vt.12Unk_800B56C8 | - | - | 0 | - | - | -
+no | func_800D4C68 | 800D4C68 | 0x5C | - | - | tbl:_vt.12Unk_800B56C8 | - | - | 0 | - | - | -

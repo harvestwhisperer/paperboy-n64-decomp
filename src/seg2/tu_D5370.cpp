@@ -116,6 +116,3 @@ void Unk_8010D22C::func_8010D23C(Unk_800BB200* behaviour) {
 
 void Unk_8010D22C::func_8010D274() {
 }
-
-// The destructor's atlas name.
-asm(".globl func_8010D200\n.set func_8010D200, _._12Unk_8010D22C\n");

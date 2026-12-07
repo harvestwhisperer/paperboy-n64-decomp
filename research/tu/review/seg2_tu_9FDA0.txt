@@ -15,7 +15,7 @@ no | func_800D85AC | 800D85AC | 0x100 | - | - | tbl:D_80127974 | func_800D7F3C f
 no | func_800D86AC | 800D86AC | 0xF4 | - | - | tbl:D_80127974 | func_800D7F3C func_800D839C | libc tu_94390 | 2: NHAL | -; shared 3 | - | -
 ro-no ro:shared D_800B5EB4 da:shared D_80127974 | func_800D87A0 | 800D87A0 | 0xF0 | - | - | tbl:D_80127974 | - | tu_94390 tu_AFA30 tu_FE010 | 4: SDSE || SDM | -; shared 2 | - | -
 ro-no ro:shared D_800B5EA4 da:shared D_80127974 | func_800D8890 | 800D8890 | 0x1A0 | - | - | tbl:D_80127974 tu_89D80:1 | - | libc tu_94390 tu_9CA70 tu_9E530 | 0 | -; shared 9 | - | -
-ro-no ro:shared D_800B5EA4 da:shared D_80127974 | func_800D8A30 | 800D8A30 | 0x24 | - | func_800D9898 | - | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
+ro-no ro:shared D_800B5EA4 da:shared D_80127974 | _._12Unk_800D8A54 | 800D8A30 | 0x24 | - | _._12Unk_800D991C | - | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
 no | func_800D8A54 | 800D8A54 | 0x10 | - | func_800D991C | - | - | - | 0 | - | - | -
 no | func_800D8A64 | 800D8A64 | 0xEC | - | - | tu_103130:3 tu_1049B0:1 tu_107570:4 tu_9F7C0:5 tu_A2C70:1 tu_AEDE0:1 tu_B13E0:1 tu_B1680:3 tu_B1CC0:1 tu_FE470:1 tu_FF430:3 tu_FF910:1 | - | libc | 0 | - | - | -
 ro-no ro:shared D_800B5EA4 da:shared D_80127974 | func_800D8B50 | 800D8B50 | 0xB8 | - | - | - | - | libc | 0 | - | - | -
@@ -60,5 +60,5 @@ no | func_800D97E4 | 800D97E4 | 0x8C | - | - | tbl:D_80127974 | - | tu_8EB0 | 0 
 ro-no ro:- da:shared D_80127974 | func_800D9870 | 800D9870 | 0x10 | - | - | tbl:D_80127974 | - | - | 0 | -; shared 1 | - | -
 ro-no ro:- da:shared D_80127974 | func_800D9880 | 800D9880 | 0x10 | - | - | tbl:D_80127974 | - | - | 0 | -; shared 1 | - | -
 open ro:- da:- | func_800D9890 | 800D9890 | 0x8 | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | - | - | 0 | - | - | -
-no | func_800D9898 | 800D9898 | 0x84 | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | func_800D8A30 | tu_4BF70 | 0 | -; shared 1 | - | -
+no | _._12Unk_800D991C | 800D9898 | 0x84 | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | _._12Unk_800D8A54 | tu_4BF70 | 0 | -; shared 1 | - | -
 no | func_800D991C | 800D991C | 0x68 | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | func_800D8A54 | - | 0 | -; shared 1 | - | -

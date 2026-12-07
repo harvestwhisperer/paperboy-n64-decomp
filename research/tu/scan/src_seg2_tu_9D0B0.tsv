@@ -19,7 +19,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800D5C74	func_800D5C74	200	0	0	-	-	0	0		no
 800D5D3C	func_800D5D3C	124	0	0	-	-	0	0		no
 800D5DB8	func_800D5DB8	76	0	0	-	-	0	0		no
-800D5E04	func_800D5E04	80	0	0	-	-	0	0		no
-800D5E54	func_800D5E54	60	0	0	-	-	0	0		no
-800D5E90	func_800D5E90	36	1	1	-	-	0	0		open
-800D5EB4	func_800D5EB4		0	0	-	-	0	0		no
+800D5E04	_._12Unk_800D5E54	80	0	0	-	-	0	0		no
+800D5E54	__12Unk_800D5E54	60	0	0	-	-	0	0		no
+800D5E90	_._17Unk_800D5E54_Port	36	1	1	-	-	0	0		open
+800D5EB4	__17Unk_800D5E54_Port		0	0	-	-	0	0		no

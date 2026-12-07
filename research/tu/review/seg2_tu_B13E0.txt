@@ -1,11 +1,11 @@
 # src/seg2/tu_B13E0  us rom B13E0-B1674  vram 800E9000-800E9294  7 functions
 # rodata: 6 labels 800B7890-800B7B20
-# table D_800B78B0 (tu_B13E0, 76 ptrs): func_800E9138 func_800E9278 func_800E9248 func_800E91AC func_800E9190 func_800E9000  + elsewhere tu_9F7C0:14 tu_AFA30:2 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
+# table _vt.12Unk_800B78B0 (tu_B13E0, 76 ptrs): _._12Unk_800B78B0 func_800E9278 func_800E9248 func_800E91AC func_800E9190 func_800E9000  + elsewhere tu_9F7C0:14 tu_AFA30:2 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_800E9000 | 800E9000 | 0x138 | - | - | tbl:D_800B78B0 | - | libc tu_967F0 tu_9F7C0 tu_9FDA0 tu_AFA30 | 2: Paperboy || Papergirl | -; shared 2 | - | -
-no | func_800E9138 | 800E9138 | 0x24 | - | - | tbl:D_800B78B0 | - | tu_9F7C0 | 1 | - | - | -
-no | func_800E915C | 800E915C | 0x34 | - | - | tu_A2C70:1 | - | tu_9F7C0 | 1 | - | - | -
-ro-no ro:shared D_800B78B0 da:- | func_800E9190 | 800E9190 | 0x1C | - | - | tbl:D_800B78B0 | - | tu_AFA30 | 0 | - | - | 1: tu_FE470
-no | func_800E91AC | 800E91AC | 0x9C | - | - | tbl:D_800B78B0 | - | tu_AFA30 tu_DBE20 | 2 | -; shared 2 | - | -
-no | func_800E9248 | 800E9248 | 0x30 | - | - | tbl:D_800B78B0 | - | - | 0 | - | - | 4: tu_102110 tu_9F5C0 tu_B1680 tu_FE880
-no | func_800E9278 | 800E9278 | 0x1C | - | - | tbl:D_800B78B0 | - | tu_9F7C0 | 0 | - | - | -
+START | func_800E9000 | 800E9000 | 0x138 | - | - | tbl:_vt.12Unk_800B78B0 | - | libc tu_967F0 tu_9F7C0 tu_9FDA0 tu_AFA30 | 2: Paperboy || Papergirl | -; shared 2 | - | -
+no | _._12Unk_800B78B0 | 800E9138 | 0x24 | - | - | tbl:_vt.12Unk_800B78B0 | - | tu_9F7C0 | 1 | - | - | -
+no | __12Unk_800B78B0 | 800E915C | 0x34 | - | - | tu_A2C70:1 | - | tu_9F7C0 | 1 | - | - | -
+ro-no ro:shared _vt.12Unk_800B78B0 da:- | func_800E9190 | 800E9190 | 0x1C | - | - | tbl:_vt.12Unk_800B78B0 | - | tu_AFA30 | 0 | - | - | 1: tu_FE470
+no | func_800E91AC | 800E91AC | 0x9C | - | - | tbl:_vt.12Unk_800B78B0 | - | tu_AFA30 tu_DBE20 | 2 | -; shared 2 | - | -
+no | func_800E9248 | 800E9248 | 0x30 | - | - | tbl:_vt.12Unk_800B78B0 | - | - | 0 | - | - | 4: tu_102110 tu_9F5C0 tu_B1680 tu_FE880
+no | func_800E9278 | 800E9278 | 0x1C | - | - | tbl:_vt.12Unk_800B78B0 | - | tu_9F7C0 | 0 | - | - | -

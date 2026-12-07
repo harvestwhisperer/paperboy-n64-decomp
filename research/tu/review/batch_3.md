@@ -315,7 +315,7 @@ Purpose: a named-object registry (": Duplicate name encountered") and the base c
 ### src/seg2/tu_96EA0
 Purpose: left, `func_800CEAC0`..`func_800CEC40`, is a subclass of tu_92F70's string record (vtable
 `_vt.12Unk_800B4960`; `_._12Unk_800B4960`/`func_800CEBB4` wrap `_._12Unk_800B47B0`/`__12Unk_800B47B0`) with singleton
-`D_801274C0`, used by tu_8A720. Right, `func_800CEC50`..`func_800CFC7C`, is level runtime: an
+`D_801274C0`, used by tu_8A720. Right, `func_800CEC50`..`__12Unk_800CFC7C`, is level runtime: an
 osGetTime timer, and object passes over tu_94AA0's level data `D_80127330`.
 - **Cut before `func_800CEC50`, proven.** Verdict `open+` (`_vt.12Unk_800B4960` and the `D_801274C0` `.data`
   block left; `D_800B4980`.. and `D_801274D0`.. right). Private `.data` is disjoint. The left ends
@@ -324,8 +324,8 @@ osGetTime timer, and object passes over tu_94AA0's level data `D_80127330`.
 - Rejected `func_800CEC40` (`open+`): it is the left singleton's getter on `D_801274C0`.
 
 ### src/seg2/tu_984C0
-Purpose: the game-object base class. Its 78-slot vtable `D_800B4B20` (mostly trivial default
-virtuals) is inherited by tu_98F50 and tu_9BBD0. Ctor/dtor are `func_800D0944`/`func_800D0920`.
+Purpose: the game-object base class. Its 78-slot vtable `_vt.12Unk_800B4B20` (mostly trivial default
+virtuals) is inherited by tu_98F50 and tu_9BBD0. Ctor/dtor are `__12Unk_800B4B20`/`_._12Unk_800B4B20`.
 There are also cos/sin orientation helpers.
 - Rejected `func_800D0340` (`open+`): sections agree with a cut, but the semantics are silent.
   `func_800D00E0` and `func_800D0430` are both used by tu_98F50, next to the base vtable. Weak
@@ -334,7 +334,7 @@ There are also cos/sin orientation helpers.
   run. One object.
 
 ### src/seg2/tu_98F50
-Purpose: a large derived game-object class (vtable `D_800B4F90`) with update and physics
+Purpose: a large derived game-object class (vtable `_vt.12Unk_800B4F90`) with update and physics
 (`func_800D11D0` is 0xC18 bytes; sqrtf, cosf).
 - Rejected `func_800D37B0` (`open`): inside the trailing class-body run. One object.
 
@@ -398,8 +398,8 @@ src/seg2/tu_94390	string class + string-table singleton, and a second singleton 
 src/seg2/tu_94AA0	level loader (levels\*.LDB/.LDF) and level state; seg2 static ctor
 src/seg2/tu_96380	named-object registry (duplicate-name check) and base class _vt.12Unk_800B48A8
 src/seg2/tu_96EA0	string-record subclass singleton (_vt.12Unk_800B4960) and level runtime (timer, object passes)
-src/seg2/tu_984C0	game-object base class (78-slot vtable D_800B4B20) and trig helpers
-src/seg2/tu_98F50	derived game-object class (vtable D_800B4F90), update/physics
+src/seg2/tu_984C0	game-object base class (78-slot vtable _vt.12Unk_800B4B20) and trig helpers
+src/seg2/tu_98F50	derived game-object class (vtable _vt.12Unk_800B4F90), update/physics
 src/seg2/tu_9C470	sin-driven update and singleton wrapper (D_80127670) over tu_984C0 methods
 ```
 

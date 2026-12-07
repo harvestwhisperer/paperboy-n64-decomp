@@ -2,27 +2,27 @@
 # rodata: 110 labels 800B9CD0-800BA890
 # data: 11 labels 801286E0-80129010
 # bss: 1 labels 80129620-80129650
-# table D_800BA688 (tu_CA860, 60 ptrs): func_80107404 func_80105CF0 func_80107430 func_80102C30 func_80104BA8 func_80102808 func_8010359C func_80106244 func_80106220 func_80106B20 func_80105C24 func_801060F4 func_8010564C func_8010749C func_8010499C func_80103B14 func_8010747C  + elsewhere tu_BFF50:15 tu_C2F00:9 tu_EA5D0:19
+# table _vt.12Unk_80128FD8 (tu_CA860, 60 ptrs): _._12Unk_80128FD8 func_80105CF0 func_80107430 func_80102C30 func_80104BA8 func_80102808 func_8010359C func_80106244 func_80106220 func_80106B20 func_80105C24 func_801060F4 func_8010564C func_8010749C func_8010499C func_80103B14 func_8010747C  + elsewhere tu_BFF50:15 tu_C2F00:9 tu_EA5D0:19
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | func_80102480 | 80102480 | 0x21C | - | - | tu_D1840:1 | - | - | 6 | -; shared 1 | - | -
 no | func_8010269C | 8010269C | 0x16C | - | - | tu_D1840:1 | func_80107500 | tu_97030 | 2 | D_80128740 D_80128FD0; shared 1 | - | -
-no | func_80102808 | 80102808 | 0x428 | - | - | tbl:D_800BA688 | - | tu_8EB0 tu_BCAA0 tu_BCFA0 tu_BFF50 tu_C2F00 tu_D9920 tu_DD50 | 6: gopapr ||  | -; shared 5 | - | -
-ro-no ro:shared D_800BA688 da:align | func_80102C30 | 80102C30 | 0x5D0 | - | - | tbl:D_800BA688 | func_80104568 func_80105878 func_80105EB4 func_80106110 func_80106D44 func_80106EA4 | tu_4C370 tu_94390 tu_97030 tu_B3770 tu_BFF50 tu_C2F00 tu_D9920 tu_DD50 tu_E27E0 | 14: CHEAT || IMPOSSIBLE || CMON || INHUMAN || CHEAP || UNLIKELY | -; shared 8 | - | -
+no | func_80102808 | 80102808 | 0x428 | - | - | tbl:_vt.12Unk_80128FD8 | - | tu_8EB0 tu_BCAA0 tu_BCFA0 tu_BFF50 tu_C2F00 tu_D9920 tu_DD50 | 6: gopapr ||  | -; shared 5 | - | -
+ro-no ro:shared _vt.12Unk_80128FD8 da:align | func_80102C30 | 80102C30 | 0x5D0 | - | - | tbl:_vt.12Unk_80128FD8 | func_80104568 func_80105878 func_80105EB4 func_80106110 func_80106D44 func_80106EA4 | tu_4C370 tu_94390 tu_97030 tu_B3770 tu_BFF50 tu_C2F00 tu_D9920 tu_DD50 tu_E27E0 | 14: CHEAT || IMPOSSIBLE || CMON || INHUMAN || CHEAP || UNLIKELY | -; shared 8 | - | -
 ro-no ro:shared D_800BA418 da:align | func_80103200 | 80103200 | 0x15C | - | func_8010747C | - | func_80105F30 func_80105F88 func_80105FE4 | tu_9E530 tu_C2F00 | 0 | -; shared 2 | - | -
 no | func_8010335C | 8010335C | 0x120 | - | func_80105D84 | - | - | tu_9E530 | 0 | - | - | -
-no | func_8010347C | 8010347C | 0x120 | - | - | tu_BA380:1 | - | tu_B78F0 tu_C2F00 | 1 | -; shared 1 | - | -
-no | func_8010359C | 8010359C | 0x578 | - | - | tbl:D_800BA688 | - | sqrtf tu_22520 tu_967F0 tu_98F50 tu_BA020 tu_BA380 tu_BCAA0 tu_BCFA0 tu_BFF50 tu_C2F00 tu_DD50 tu_E2C0 | 6 | -; shared 4 | - | -
-no | func_80103B14 | 80103B14 | 0xA54 | - | - | tbl:D_800BA688 | func_80105E74 func_80106110 func_80106AEC func_80106B94 func_80106C74 func_80106D44 func_80106D84 | tu_87F00 tu_8EB0 tu_A80B0 tu_B78F0 tu_C2F00 tu_E2C0 | 6 | D_80128FDC D_80128FE8 D_80128FF4 D_80129000; shared 6 | - | -
+no | __12Unk_80128FD8 | 8010347C | 0x120 | - | - | tu_BA380:1 | - | tu_B78F0 tu_C2F00 | 1 | -; shared 1 | - | -
+no | func_8010359C | 8010359C | 0x578 | - | - | tbl:_vt.12Unk_80128FD8 | - | sqrtf tu_22520 tu_967F0 tu_98F50 tu_BA020 tu_BA380 tu_BCAA0 tu_BCFA0 tu_BFF50 tu_C2F00 tu_DD50 tu_E2C0 | 6 | -; shared 4 | - | -
+no | func_80103B14 | 80103B14 | 0xA54 | - | - | tbl:_vt.12Unk_80128FD8 | func_80105E74 func_80106110 func_80106AEC func_80106B94 func_80106C74 func_80106D44 func_80106D84 | tu_87F00 tu_8EB0 tu_A80B0 tu_B78F0 tu_C2F00 tu_E2C0 | 6 | D_80128FDC D_80128FE8 D_80128FF4 D_80129000; shared 6 | - | -
 no | func_80104568 | 80104568 | 0x1DC | - | func_80102C30 | - | func_80106AAC | tu_B4920 tu_BFF50 tu_C2F00 | 3 | -; shared 1 | - | -
 no | func_80104744 | 80104744 | 0x258 | - | func_80104BA8 | - | func_80106140 | tu_94390 tu_97030 tu_BFF50 tu_E2C0 | 6: SHAD | -; shared 2 | - | -
-no | func_8010499C | 8010499C | 0x20C | - | - | tbl:D_800BA688 | - | tu_C2F00 tu_E2C0 | 2 | - | - | -
-no | func_80104BA8 | 80104BA8 | 0xAA4 | - | - | tbl:D_800BA688 | func_80104744 | cosf sprintf sqrtf tu_8EB0 tu_94390 tu_94AA0 tu_984C0 tu_9C470 tu_A2C70 tu_A80B0 tu_BE2F0 tu_BFF50 tu_E2C0 | 27: SUPERMAN || TABLETOP || HANDSTAND || TAILWHIP | D_80129620; shared 12 | - | -
-no | func_8010564C | 8010564C | 0x22C | - | - | tbl:D_800BA688 | func_80105E24 | tu_BFF50 tu_DD50 tu_E27E0 | 17: FXfont2 || OW || CRASH || KAPOW || SMACK | -; shared 3 | - | -
+no | func_8010499C | 8010499C | 0x20C | - | - | tbl:_vt.12Unk_80128FD8 | - | tu_C2F00 tu_E2C0 | 2 | - | - | -
+no | func_80104BA8 | 80104BA8 | 0xAA4 | - | - | tbl:_vt.12Unk_80128FD8 | func_80104744 | cosf sprintf sqrtf tu_8EB0 tu_94390 tu_94AA0 tu_984C0 tu_9C470 tu_A2C70 tu_A80B0 tu_BE2F0 tu_BFF50 tu_E2C0 | 27: SUPERMAN || TABLETOP || HANDSTAND || TAILWHIP | D_80129620; shared 12 | - | -
+no | func_8010564C | 8010564C | 0x22C | - | - | tbl:_vt.12Unk_80128FD8 | func_80105E24 | tu_BFF50 tu_DD50 tu_E27E0 | 17: FXfont2 || OW || CRASH || KAPOW || SMACK | -; shared 3 | - | -
 no | func_80105878 | 80105878 | 0x1AC | - | func_80102C30 | - | func_80105A24 | tu_B38C0 | 1 | D_80128FD4 | - | -
 no | func_80105A24 | 80105A24 | 0xCC | - | func_80105878 | - | - | - | 1 | - | - | -
 ro-no ro:shared D_800BA384 da:- | func_80105AF0 | 80105AF0 | 0x134 | - | - | tu_B4920:1 | - | tu_C2F00 | 1 | -; shared 1 | - | -
-no | func_80105C24 | 80105C24 | 0xCC | - | - | tbl:D_800BA688 | - | tu_4C370 tu_BFF50 | 0 | -; shared 3 | - | -
-ro-no ro:shared D_800BA384 da:- | func_80105CF0 | 80105CF0 | 0x58 | - | - | tbl:D_800BA688 | - | tu_BFF50 tu_DD50 | 1: SCPGIRL | -; shared 1 | - | -
+no | func_80105C24 | 80105C24 | 0xCC | - | - | tbl:_vt.12Unk_80128FD8 | - | tu_4C370 tu_BFF50 | 0 | -; shared 3 | - | -
+ro-no ro:shared D_800BA384 da:- | func_80105CF0 | 80105CF0 | 0x58 | - | - | tbl:_vt.12Unk_80128FD8 | - | tu_BFF50 tu_DD50 | 1: SCPGIRL | -; shared 1 | - | -
 no | func_80105D48 | 80105D48 | 0x3C | - | - | tu_98F50:1 | - | - | 0 | - | - | -
 no | func_80105D84 | 80105D84 | 0xA0 | - | - | tu_85BC0:2 tu_B2220:2 | func_8010335C | tu_4C060 tu_97030 tu_C2F00 | 0 | -; shared 3 | - | -
 no | func_80105E24 | 80105E24 | 0x50 | - | func_8010564C | tu_D1840:1 | - | tu_B3770 | 0 | - | - | -
@@ -34,12 +34,12 @@ no | func_80105F88 | 80105F88 | 0x5C | - | func_80103200 | tu_B2220:3 | - | tu_B
 no | func_80105FE4 | 80105FE4 | 0x5C | - | func_80103200 | tu_B2220:2 | - | tu_BFF50 tu_DD50 | 1 | - | - | -
 ro-no ro:shared D_800BA384 da:- | func_80106040 | 80106040 | 0x58 | - | - | tu_9E530:1 | - | tu_4C060 tu_97030 | 0 | -; shared 2 | - | -
 no | func_80106098 | 80106098 | 0x5C | - | - | tu_9E530:1 | - | tu_4C060 tu_97030 | 0 | -; shared 2 | - | -
-no | func_801060F4 | 801060F4 | 0x1C | - | - | tbl:D_800BA688 | - | tu_BFF50 | 0 | - | - | -
+no | func_801060F4 | 801060F4 | 0x1C | - | - | tbl:_vt.12Unk_80128FD8 | - | tu_BFF50 | 0 | - | - | -
 ro-no ro:shared D_800BA384 da:- | func_80106110 | 80106110 | 0x30 | - | func_80102C30 func_80103B14 | tu_8EB0:1 tu_C2F00:1 tu_D1840:2 | - | - | 0 | - | - | -
 ro-no ro:shared D_800BA384 da:- | func_80106140 | 80106140 | 0x54 | - | func_80104744 func_80106B20 | tu_B2220:1 tu_C2F00:1 | - | - | 0 | - | - | -
 no | func_80106194 | 80106194 | 0x8C | - | - | - | - | tu_1F7F0 | 0 | - | - | -
-ro-no ro:shared D_800BA384 da:- | func_80106220 | 80106220 | 0x24 | - | - | tbl:D_800BA688 | - | tu_B38C0 | 0 | -; shared 1 | - | -
-no | func_80106244 | 80106244 | 0x24 | - | - | tbl:D_800BA688 | - | tu_B38C0 | 0 | -; shared 1 | - | -
+ro-no ro:shared D_800BA384 da:- | func_80106220 | 80106220 | 0x24 | - | - | tbl:_vt.12Unk_80128FD8 | - | tu_B38C0 | 0 | -; shared 1 | - | -
+no | func_80106244 | 80106244 | 0x24 | - | - | tbl:_vt.12Unk_80128FD8 | - | tu_B38C0 | 0 | -; shared 1 | - | -
 no | func_80106268 | 80106268 | 0x60 | - | - | tu_9E530:1 | - | tu_97030 tu_C2F00 | 0 | -; shared 1 | - | -
 no | func_801062C8 | 801062C8 | 0x9C | - | - | tu_9E530:1 | - | tu_97030 tu_C2F00 | 0 | -; shared 1 | - | -
 no | func_80106364 | 80106364 | 0x60 | - | - | tu_9E530:1 | - | tu_97030 tu_C2F00 | 0 | -; shared 1 | - | -
@@ -60,7 +60,7 @@ no | func_80106A18 | 80106A18 | 0x34 | - | - | - | func_80106A4C | tu_B4920 | 1 
 no | func_80106A4C | 80106A4C | 0x60 | - | func_80106A18 | - | - | tu_BE2F0 tu_C2F00 | 0 | - | - | -
 no | func_80106AAC | 80106AAC | 0x40 | - | func_80104568 | - | - | - | 0 | - | - | -
 no | func_80106AEC | 80106AEC | 0x34 | - | func_80103B14 | - | - | tu_94390 tu_BFF50 | 1 | -; shared 1 | - | -
-ro-no ro:shared D_800BA384 da:- | func_80106B20 | 80106B20 | 0x74 | - | - | tbl:D_800BA688 | func_80106140 | libc tu_C2F00 | 0 | - | - | -
+ro-no ro:shared D_800BA384 da:- | func_80106B20 | 80106B20 | 0x74 | - | - | tbl:_vt.12Unk_80128FD8 | func_80106140 | libc tu_C2F00 | 0 | - | - | -
 no | func_80106B94 | 80106B94 | 0xE0 | - | func_80103B14 | - | - | tu_97030 tu_BCAA0 tu_BCFA0 | 0 | -; shared 2 | - | -
 no | func_80106C74 | 80106C74 | 0x94 | - | func_80103B14 | - | - | tu_BA380 tu_BFF50 tu_DD50 | 2: FXQUAKE | -; shared 2 | - | -
 no | func_80106D08 | 80106D08 | 0x3C | - | - | tu_D1840:1 | - | tu_BFF50 tu_E27E0 | 0 | - | - | -
@@ -94,13 +94,13 @@ no | func_801072CC | 801072CC | 0x30 | - | - | tu_9E530:1 | func_801068D4 | - | 
 no | func_801072FC | 801072FC | 0x30 | - | - | tu_9E530:1 | func_801068D4 | - | 0 | - | - | -
 no | func_8010732C | 8010732C | 0x30 | - | - | tu_9E530:1 | func_801068D4 | - | 0 | - | - | -
 no | func_8010735C | 8010735C | 0xA8 | - | - | tu_9E530:1 | func_80105E74 | tu_C2F00 | 0 | - | - | -
-no | func_80107404 | 80107404 | 0x2C | - | - | tbl:D_800BA688 | - | tu_C2F00 | 1 | -; shared 1 | - | -
-ro-no ro:shared D_800BA384 da:- | func_80107430 | 80107430 | 0x4C | - | - | tbl:D_800BA688 | - | tu_C2F00 | 0 | -; shared 1 | - | -
-no | func_8010747C | 8010747C | 0x20 | - | - | tbl:D_800BA688 | func_80103200 | - | 0 | - | - | -
-no | func_8010749C | 8010749C | 0x64 | - | - | tbl:D_800BA688 | - | tu_C2F00 | 0 | - | - | -
+no | _._12Unk_80128FD8 | 80107404 | 0x2C | - | - | tbl:_vt.12Unk_80128FD8 | - | tu_C2F00 | 1 | -; shared 1 | - | -
+ro-no ro:shared D_800BA384 da:- | func_80107430 | 80107430 | 0x4C | - | - | tbl:_vt.12Unk_80128FD8 | - | tu_C2F00 | 0 | -; shared 1 | - | -
+no | func_8010747C | 8010747C | 0x20 | - | - | tbl:_vt.12Unk_80128FD8 | func_80103200 | - | 0 | - | - | -
+no | func_8010749C | 8010749C | 0x64 | - | - | tbl:_vt.12Unk_80128FD8 | - | tu_C2F00 | 0 | - | - | -
 ro-no ro:shared D_800BA384 da:- | func_80107500 | 80107500 | 0xA4 | - | func_8010269C | tu_A2C70:1 tu_BD9A0:2 | - | sprintf tu_A2C70 | 2 | -; shared 1 | - | -
-no | func_801075A4 | 801075A4 | 0x30 | - | - | tu_D1840:2 | - | - | 1 | - | - | -
-no | func_801075D4 | 801075D4 | 0x30 | - | - | - | - | - | 0 | - | - | -
+no | func_801075A4__19Unk_80128FD8_Tricks | 801075A4 | 0x30 | - | - | tu_D1840:2 | - | - | 1 | - | - | -
+no | __19Unk_80128FD8_Tricks | 801075D4 | 0x30 | - | - | - | - | - | 0 | - | - | -
 no | func_80107604 | 80107604 | 0x20 | - | - | - | - | - | 0 | - | - | -
 no | func_80107624 | 80107624 | 0x20 | - | - | - | - | - | 0 | - | - | -
 no | func_80107644 | 80107644 | 0xC | - | - | - | - | - | 0 | - | - | -

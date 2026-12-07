@@ -36,6 +36,6 @@
 ## Reported to the coordinator
 - Renames: `_._12Unk_800CBF94 _._12Unk_800CBF94` (then drop the `.set` alias).
 - `Unk_80128FD8` (the player, `D_80128FD8` in tu_CA860) derives from `Unk_800B4700` (through
-  tu_BFF50's class, vtable `D_800B8BC8`): vptr at 0x30, slot 20 is `Unk_800B4A50::vfunc20`
+  tu_BFF50's class, vtable `_vt.12Unk_800B8BC8`): vptr at 0x30, slot 20 is `Unk_800B4A50::vfunc20`
   (it takes `Unk_800CB950`), 0x34 is the dispatcher slot. `Unk_800CB950`'s constructor converts
   `Unk_80128FD8*` until the class says so.

@@ -24,8 +24,8 @@ no | func_800F677C | 800F677C | 0x90 | - | func_800F7508 func_800F7628 | - | - |
 no | func_800F680C | 800F680C | 0x8C | - | func_800F77AC | - | - | _op_vdel | 0 | - | - | -
 no | func_800F6898 | 800F6898 | 0xDC | - | func_800F7800 | - | func_800F615C func_800F63E8 func_800F7628 | tu_BCFA0 | 0 | -; shared 2 | - | -
 no | func_800F6974 | 800F6974 | 0x8 | - | func_800F785C | - | - | - | 0 | - | - | -
-no | func_800F697C | 800F697C | 0x50 | - | func_800F7924 | - | - | _op_vdel tu_4BF70 | 0 | - | - | -
-no | func_800F69CC | 800F69CC | 0x64 | - | func_800F79A8 | - | - | - | 0 | - | - | -
+no | _._18Unk_800F7678_Entry | 800F697C | 0x50 | - | _._12Unk_800F7678 | - | - | _op_vdel tu_4BF70 | 0 | - | - | -
+no | func_800F69CC | 800F69CC | 0x64 | - | __12Unk_800F7678 | - | - | - | 0 | - | - | -
 open ro:- da:- | func_800F6A30 | 800F6A30 | 0x170 | - | func_800F6D74 func_800F7114 func_800F71BC func_800F727C | tu_94AA0:5 tu_97030:2 tu_A1D70:1 tu_A80B0:1 tu_BA380:2 tu_C2F00:1 | - | - | 0 | - | - | -
 open ro:- da:- | func_800F6BA0 | 800F6BA0 | 0x1D4 | - | func_800F74A4 | - | - | - | 0 | -; shared 1 | - | -
 no | func_800F6D74 | 800F6D74 | 0x150 | - | - | tu_94AA0:1 | func_800F6A30 func_800F6FD8 func_800F7054 | - | 0 | -; shared 1 | - | -
@@ -51,9 +51,9 @@ open ro:- da:- | func_800F77A0 | 800F77A0 | 0xC | - | - | tu_97030:1 tu_A2C70:1 
 no | func_800F77AC | 800F77AC | 0x54 | - | - | tu_94AA0:1 | func_800F680C | - | 0 | - | - | -
 open ro:- da:- | func_800F7800 | 800F7800 | 0x5C | - | - | tu_94AA0:1 | func_800F6898 func_800F70A8 func_800F76DC | - | 0 | - | - | -
 no | func_800F785C | 800F785C | 0xC8 | - | - | tu_94AA0:1 | func_800F6974 | libc tu_8F360 tu_DD50 | 2: levels\\ | - | - | -
-no | func_800F7924 | 800F7924 | 0x84 | - | - | tu_94AA0:1 | func_800F697C | tu_4BF70 | 0 | -; shared 1 | - | -
-no | func_800F79A8 | 800F79A8 | 0x98 | - | - | tu_94AA0:1 | func_800F69CC | - | 0 | -; shared 1 | - | -
-open ro:- da:- | func_800F7A40 | 800F7A40 | 0x24 | - | - | tu_B38C0:1 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
+no | _._12Unk_800F7678 | 800F7924 | 0x84 | - | - | tu_94AA0:1 | _._18Unk_800F7678_Entry | tu_4BF70 | 0 | -; shared 1 | - | -
+no | __12Unk_800F7678 | 800F79A8 | 0x98 | - | - | tu_94AA0:1 | func_800F69CC | - | 0 | -; shared 1 | - | -
+open ro:- da:- | _._12Unk_800F7A64 | 800F7A40 | 0x24 | - | - | tu_B38C0:1 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
 no | func_800F7A64 | 800F7A64 | 0x10 | - | - | tu_B38C0:1 | - | - | 0 | - | - | 1: tu_B3770
 no | func_800F7A74 | 800F7A74 | 0x38 | - | - | tu_B38C0:1 | - | _op_vdel | 0 | - | - | -
 no | func_800F7AAC | 800F7AAC | 0x3C | - | - | tu_B38C0:1 | - | - | 0 | - | - | -

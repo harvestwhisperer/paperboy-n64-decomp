@@ -11,6 +11,3 @@ Unk_800BB5E0::Unk_800BB5E0() {
 
 void Unk_800BB5E0::vfunc4(s32 dt) {
 }
-
-// The destructor's atlas name.
-asm(".globl func_8010D920\n.set func_8010D920, _._12Unk_800BB5E0\n");

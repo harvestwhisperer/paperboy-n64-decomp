@@ -721,7 +721,7 @@ void Unk_80128FD8::vfunc22() {
     Unk_800B8BC8::vfunc22();
 }
 
-INCLUDE_RODATA("src/seg2/tu_CA860", D_800BA688);
+INCLUDE_RODATA("src/seg2/tu_CA860", _vt.12Unk_80128FD8);
 
 // Whether either wheel touches something with a nonzero 0x20.
 s32 Unk_80128FD8::func_80105D48() {
@@ -1364,13 +1364,9 @@ void Unk_80128FD8::func_8010735C() {
     }
 }
 
-#ifdef NON_MATCHING
-Unk_80128FD8::~Unk_80128FD8() {  // differs: matches; needs its atlas name (_._12Unk_80128FD8) and the base's (_._12Unk_800B9300)
+Unk_80128FD8::~Unk_80128FD8() {
     D_80128FD8 = NULL;
 }
-#else
-INCLUDE_ASM("src/seg2/tu_CA860", func_80107404);
-#endif
 
 // vfunc24: keeps the power-up (property 0x3A) in the game context, then the base's.
 void Unk_80128FD8::vfunc24() {
@@ -1430,9 +1426,9 @@ void Unk_80128FD8_Tricks::func_80107500(const char* lbl, s32 a2, s32 a3) {
 
 INCLUDE_RODATA("src/seg2/tu_CA860", D_800BA884);
 
-INCLUDE_ASM("src/seg2/tu_CA860", func_801075A4);
+INCLUDE_ASM("src/seg2/tu_CA860", func_801075A4__19Unk_80128FD8_Tricks);
 
-INCLUDE_ASM("src/seg2/tu_CA860", func_801075D4);
+INCLUDE_ASM("src/seg2/tu_CA860", __19Unk_80128FD8_Tricks);
 
 // Accessors (inline in the original header, emitted here in reverse order of definition).
 
@@ -1736,5 +1732,3 @@ Unk_80128FD8* Unk_80128FD8::func_80107A24() {
 
 
 // The vtable's atlas name for the constructor's store until the rename to _vt.12Unk_80128FD8.
-
-asm(".globl _vt.12Unk_80128FD8\n.set _vt.12Unk_80128FD8, D_800BA688\n");

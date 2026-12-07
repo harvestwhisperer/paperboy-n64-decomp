@@ -56,7 +56,7 @@ class Unk_80128FD8_Tricks {
         points = 0;
     }
 
-    // Starts a jump: no turns, angles 0, rates 1 (inline; emitted as func_801075A4).
+    // Starts a jump: no turns, angles 0, rates 1 (inline; emitted as func_801075A4__19Unk_80128FD8_Tricks).
     void func_801075A4() {
         turns[3] = 0;
         turns[2] = 0;
@@ -70,8 +70,8 @@ class Unk_80128FD8_Tricks {
 };
 SIZE_ASSERT(Unk_80128FD8_Tricks, 0x34);
 
-// The player (paperboy-n64 `ObjDB8`): the object at D_80128FD8 (tu_CA860; vtable D_800BA688,
-// constructor func_8010347C, destructor func_80107404; 0x554 bytes, built by func_800F3B5C).
+// The player (paperboy-n64 `ObjDB8`): the object at D_80128FD8 (tu_CA860; vtable _vt.12Unk_80128FD8,
+// constructor __12Unk_80128FD8, destructor _._12Unk_80128FD8; 0x554 bytes, built by func_800F3B5C).
 // 0x154..0x190 are the held states of the control actions (Unk_800B5918 sets them), each with a
 // bit in `actions` (0x254).
 class Unk_80128FD8 : public Unk_800B9300 {
@@ -149,7 +149,7 @@ class Unk_80128FD8 : public Unk_800B9300 {
     virtual void vfunc26(s32 dt) asm("func_80102C30");
     void func_80103200() asm("func_80103200");
     void func_8010335C() asm("func_8010335C");
-    Unk_80128FD8() asm("func_8010347C");
+    Unk_80128FD8() asm("__12Unk_80128FD8");
     virtual void vfunc35(Vec3f* offset, Vec3f* v, const char* name) asm("func_8010359C");
     virtual void vfunc59(u8 event) asm("func_80103B14");
     Unk_800B8BC8* func_80104568() asm("func_80104568");

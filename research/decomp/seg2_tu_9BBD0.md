@@ -12,7 +12,7 @@
   (with a ±2.2 x ±1.7 window) and position. Slots 63..78 set a target rate to 0 or ±`unk1BC`
   (the rider input handler's codes 22..37).
 - Strings: none. Data owned: `.rodata` the up vector (0,0,1) of slot 60 and its literals, the
-  vtable `D_800B5308` (`_vt.12Unk_800B5308`, compiled; an alias keeps the atlas name);
+  vtable `_vt.12Unk_800B5308` (`_vt.12Unk_800B5308`, compiled; an alias keeps the atlas name);
   `.data` `D_80127660`.
 - Types: `Unk_800B5308` (`include/types/unk_800B5308.h`); `Unk_800B4B20`'s 0x18C..0x198 are
   floats (rates).
@@ -24,11 +24,11 @@
 |---|---|---|---|---|
 | `func_800D37F0` | `vfunc60`: fly | vtable, `tu_9C470` | NON_MATCHING tier 2 | |
 | `func_800D3F48` | `vfunc61`: new turn inputs (keeps the previous) | vtable, `tu_9CD20` | matching | |
-| `func_800D3F64` | destructor | vtable | matching (alias) | `_._12Unk_800B5308` |
-| `func_800D3F90` | constructor (asm label) | `tu_86D20` | matching | `__12Unk_800B5308` |
+| `_._12Unk_800B5308` | destructor | vtable | matching (alias) | `_._12Unk_800B5308` |
+| `__12Unk_800B5308` | constructor (asm label) | `tu_86D20` | matching | `__12Unk_800B5308` |
 | `func_800D3FCC`..`func_800D4070` | `vfunc78`..`vfunc63`: set a target rate | vtable | matching | |
 | `func_800D407C` | returns `D_80127660` (free function) | | matching | |
 
 ## Reported to the coordinator
-- Renames: `func_800D3F64 -> _._12Unk_800B5308`, `D_800B5308 -> _vt.12Unk_800B5308` (auto),
-  optionally `func_800D3F90 -> __12Unk_800B5308`.
+- Renames: `_._12Unk_800B5308 -> _._12Unk_800B5308`, `_vt.12Unk_800B5308 -> _vt.12Unk_800B5308` (auto),
+  optionally `__12Unk_800B5308 -> __12Unk_800B5308`.

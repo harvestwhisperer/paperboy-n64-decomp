@@ -33,19 +33,12 @@ void Unk_800B88D0::vfunc30(Vec3f* dir, Vec3f* up) {
     *up = this->up;
 }
 
-INCLUDE_RODATA("src/seg2/tu_BD780", D_800B88D0);
+INCLUDE_RODATA("src/seg2/tu_BD780", _vt.12Unk_800B88D0);
 
-#ifdef NON_MATCHING
-Unk_800B88D0::~Unk_800B88D0() {  // differs: matches; needs its atlas name (_._12Unk_800B88D0; the vtable _vt.12Unk_800B88D0)
+Unk_800B88D0::~Unk_800B88D0() {
 }
-#else
-INCLUDE_ASM("src/seg2/tu_BD780", func_800F54F0);
-#endif
 
-INCLUDE_RODATA("src/seg2/tu_BD780", D_800B8AB8);
-
-#ifdef NON_MATCHING
-Unk_800B88D0::Unk_800B88D0() {  // differs: matches; needs the vtable's atlas name (_vt.12Unk_800B88D0)
+Unk_800B88D0::Unk_800B88D0() {
     dir.y = 0.0f;
     dir.z = 0.0f;
     up.x = 0.0f;
@@ -53,9 +46,6 @@ Unk_800B88D0::Unk_800B88D0() {  // differs: matches; needs the vtable's atlas na
     dir.x = 1.0f;
     up.z = 1.0f;
 }
-#else
-INCLUDE_ASM("src/seg2/tu_BD780", func_800F5514);
-#endif
 
 void Unk_800B88D0::vfunc24() {
     Unk_800B9300::vfunc24();

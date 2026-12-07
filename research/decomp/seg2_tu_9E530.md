@@ -21,7 +21,7 @@
 - Strings: none in `.rodata`; the names above are `.data`.
 - Data owned: `.rodata` `D_800B57F0` (two words, 300 and 175: the double-press windows; the code
   uses them as immediates), the jump tables of `func_800D6150`, the floats of `func_800D6B40`,
-  `_vt.12Unk_800B5918` (compiled; atlas name `D_800B5918` until the rename), then 0x18 bytes of
+  `_vt.12Unk_800B5918` (compiled; atlas name `_vt.12Unk_800B5918` until the rename), then 0x18 bytes of
   linker junk (`pad/seg2_800B5948`). `.data` `D_80127730`...`D_8012793C` (asm while
   `func_800D6B40` is a draft).
 - Types: `Unk_800B5918`, `Unk_800B5918_Buttons` (time, 18 down flags, 18 change times),
@@ -60,7 +60,7 @@
 - `D_80127860` (16 bytes: 6, 5, 4, 3, 0..., 2, 1) is read by tu_DBE20 only.
 
 ## Reported to the coordinator
-- Renames: `D_800B5918 -> _vt.12Unk_800B5918` (auto; the vtable, compiled here; the alias at the
+- Renames: `_vt.12Unk_800B5918 -> _vt.12Unk_800B5918` (auto; the vtable, compiled here; the alias at the
   end of the `.cpp` goes with the rename).
 - New stand-in classes for other owners: `Unk_800B55D8` (tu_9CA70), `Unk_800B4F90` (tu_98F50,
   with `func_800D0338` of tu_984C0), `src/seg2/tu_98F50.h` (`D_8012765C`).

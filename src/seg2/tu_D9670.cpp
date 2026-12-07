@@ -56,9 +56,3 @@ Unk_801113AC::Unk_801113AC() {
     last = 0;
     lastTime = 0;
 }
-
-// The atlas names of the compiler's destructors, which the asm of tu_BFF50 calls.
-asm(".globl func_80111368\n.set func_80111368, _._12Unk_801113AC\n"
-    ".globl func_801113F8\n.set func_801113F8, _._12Unk_8011141C\n"
-    ".globl func_8011141C\n.set func_8011141C, __12Unk_8011141C\n"
-    ".globl func_801113EC\n.set func_801113EC, func_801113EC__12Unk_8011141C\n");

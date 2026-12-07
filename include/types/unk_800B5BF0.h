@@ -4,14 +4,14 @@
 #include "common.h"
 #include "types/unk_800B7570.h"
 
-// tu_9F7C0's menu item (vtable D_800B5BF0, constructor func_800D7868, destructor func_800D7844),
+// tu_9F7C0's menu item (vtable _vt.12Unk_800B5BF0, constructor __12Unk_800B5BF0, destructor _._12Unk_800B5BF0),
 // the base of tu_B13E0's. Stand-in: the slots from the ROM's vtables and what tu_B13E0 uses;
 // tu_9F7C0's owner holds the rest.
 class Unk_800B5BF0 : public Unk_800B7570 {
   public:
     /* 0x184 */ s32 unk184;
 
-    Unk_800B5BF0() asm("func_800D7868");
+    Unk_800B5BF0() asm("__12Unk_800B5BF0");
     virtual ~Unk_800B5BF0();
     void vfunc24() asm("func_800D78A0");
     void vfunc26(s32 dt) asm("func_800D78BC");

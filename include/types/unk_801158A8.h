@@ -49,7 +49,7 @@ class Unk_801158A8 {
     void func_801156B4(const char* str, void* dev, f32 x, f32 y, f32 extra) asm("func_801156B4");
     void func_801157BC(const char* str, void* dev, s32 arg) asm("func_801157BC");
     ~Unk_801158A8();
-    Unk_801158A8() asm("func_801158A8");
+    Unk_801158A8() asm("__12Unk_801158A8");
 };
 SIZE_ASSERT(Unk_801158A8, 0x334);
 

@@ -1,11 +1,11 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800D9990	func_800D9990	516					2	0		start
 800D9B94	func_800D9B94	828	0	0	ok	-	1	0		no
-800D9ED0	func_800D9ED0	36	1	1	-	-	0	0		open
-800D9EF4	func_800D9EF4	36	0	0	-	-	0	0		no
+800D9ED0	_._12Unk_800D9EF4	36	1	1	-	-	0	0		open
+800D9EF4	__12Unk_800D9EF4	36	0	0	-	-	0	0		no
 800D9F18	func_800D9F18	28	0	0	-	-	0	0		no
 800D9F34	func_800D9F34	120	0	0	-	-	0	0		no
 800D9FAC	func_800D9FAC	8	0	0	-	-	0	0		no
 800D9FB4	func_800D9FB4	156	0	0	-	-	0	0		no
-800DA050	func_800DA050	36	1	1	-	-	0	0		open
-800DA074	func_800DA074		0	0	-	-	0	0		no
+800DA050	_._12Unk_800DA074	36	1	1	-	-	0	0		open
+800DA074	__12Unk_800DA074		0	0	-	-	0	0		no

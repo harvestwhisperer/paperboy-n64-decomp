@@ -85,7 +85,7 @@ class Unk_800F1B78 {
     void func_800F0D10() asm("func_800F0D10");
     void func_800F0EBC(s32 type) asm("func_800F0EBC");
     ~Unk_800F1B78();
-    Unk_800F1B78() asm("func_800F1B78");
+    Unk_800F1B78() asm("__12Unk_800F1B78");
 };
 SIZE_ASSERT(Unk_800F1B78, 0x90);
 

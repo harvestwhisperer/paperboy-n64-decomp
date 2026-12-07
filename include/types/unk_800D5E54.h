@@ -21,7 +21,7 @@ struct Unk_800D5E54_Port {
 };
 SIZE_ASSERT(Unk_800D5E54_Port, 0xC);
 
-// tu_9D0B0's input router (constructor func_800D5E54, one instance D_80127700, the game session's
+// tu_9D0B0's input router (constructor __12Unk_800D5E54, one instance D_80127700, the game session's
 // unk4C, built by tu_86D20): binds the controller system's devices to up to four input
 // handlers (Unk_800B55D8; `mode` picks which handler gets which device), runs the handlers each
 // frame (their analog values, then vfunc3/vfunc4), turns the stick into press/release events,
@@ -33,7 +33,7 @@ class Unk_800D5E54 {
     /* 0x14 */ Unk_800D5E54_Port ports[1];
     /* 0x20 */ s32 mode;
 
-    Unk_800D5E54() asm("func_800D5E54");
+    Unk_800D5E54() asm("__12Unk_800D5E54");
     ~Unk_800D5E54();
     void func_800D4CD0() asm("func_800D4CD0");
     void func_800D4DA0(s32 port) asm("func_800D4DA0");

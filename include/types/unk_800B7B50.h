@@ -14,13 +14,13 @@ struct Unk_800B7B50_Desc {
     /* 0x37 */ char text[1];
 };
 
-// tu_B1680's menu item (vtable D_800B7B50, constructor func_800E979C, destructor func_800E9778):
+// tu_B1680's menu item (vtable _vt.12Unk_800B7B50, constructor __12Unk_800B7B50, destructor _._12Unk_800B7B50):
 // a model placed on the skeleton root of its object 9 with a caption; "EOVAL" items write the
 // caption one word per line. Its "BY"/"SBBY"/"BYWV" objects play the boy's or the girl's
 // animation when shown (func_800E94E8).
 class Unk_800B7B50 : public Unk_800B7570 {
   public:
-    Unk_800B7B50() asm("func_800E979C");
+    Unk_800B7B50() asm("__12Unk_800B7B50");
     virtual ~Unk_800B7B50();
     void vfunc24() asm("func_800E97D8");
     void vfunc26(s32 dt) asm("func_800E97F4");

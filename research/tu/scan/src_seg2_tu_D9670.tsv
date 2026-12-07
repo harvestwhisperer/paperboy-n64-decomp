@@ -4,8 +4,8 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 801112CC	func_801112CC	12	0	0	-	-	0	0		no
 801112D8	func_801112D8	100	0	0	-	-	0	0		no
 8011133C	func_8011133C	44	0	0	-	-	0	0		no
-80111368	func_80111368	68	0	0	-	-	0	0		no
-801113AC	func_801113AC	64	0	0	-	-	0	0		no
-801113EC	func_801113EC	12	0	0	-	-	0	0		no
-801113F8	func_801113F8	36	0	0	-	-	0	0		no
-8011141C	func_8011141C		0	0	-	-	0	0		no
+80111368	_._12Unk_801113AC	68	0	0	-	-	0	0		no
+801113AC	__12Unk_801113AC	64	0	0	-	-	0	0		no
+801113EC	func_801113EC__12Unk_8011141C	12	0	0	-	-	0	0		no
+801113F8	_._12Unk_8011141C	36	0	0	-	-	0	0		no
+8011141C	__12Unk_8011141C		0	0	-	-	0	0		no

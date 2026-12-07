@@ -1,8 +1,8 @@
 # src/seg2/tu_D69F0  us rom D69F0-D6F44  vram 8010E610-8010EB64  4 functions
 # rodata: 6 labels 800BB7A0-800BB7F0
-# table D_800BB7B8 (tu_D69F0, 6 ptrs): func_8010EAA4 func_8010E610  + elsewhere tu_D0710:4
+# table _vt.12Unk_800BB7B8 (tu_D69F0, 6 ptrs): func_8010EAA4 func_8010E610  + elsewhere tu_D0710:4
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_8010E610 | 8010E610 | 0x494 | - | - | tbl:D_800BB7B8 | - | tu_B78F0 tu_BFF50 tu_C2F00 tu_E27E0 tu_E2C0 | 5 | -; shared 2 | - | -
-no | func_8010EAA4 | 8010EAA4 | 0x54 | - | - | tbl:D_800BB7B8 | - | tu_B78F0 tu_C2F00 | 0 | - | - | -
-no | func_8010EAF8 | 8010EAF8 | 0x24 | - | - | - | - | tu_D0710 | 1 | - | - | -
-no | func_8010EB1C | 8010EB1C | 0x48 | - | - | tu_D5370:1 | - | tu_B78F0 tu_D0710 | 1 | - | - | -
+START | func_8010E610 | 8010E610 | 0x494 | - | - | tbl:_vt.12Unk_800BB7B8 | - | tu_B78F0 tu_BFF50 tu_C2F00 tu_E27E0 tu_E2C0 | 5 | -; shared 2 | - | -
+no | func_8010EAA4 | 8010EAA4 | 0x54 | - | - | tbl:_vt.12Unk_800BB7B8 | - | tu_B78F0 tu_C2F00 | 0 | - | - | -
+no | _._12Unk_800BB7B8 | 8010EAF8 | 0x24 | - | - | - | - | tu_D0710 | 1 | - | - | -
+no | __12Unk_800BB7B8 | 8010EB1C | 0x48 | - | - | tu_D5370:1 | - | tu_B78F0 tu_D0710 | 1 | - | - | -

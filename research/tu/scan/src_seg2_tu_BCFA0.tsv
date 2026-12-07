@@ -15,5 +15,5 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800F5254	func_800F5254	132	0	0	-	-	0	0		no
 800F52D8	func_800F52D8	32	0	0	-	-	0	0		no
 800F52F8	func_800F52F8	88	0	0	-	-	0	0		no
-800F5350	func_800F5350	44	1	1	-	-	0	0		open
+800F5350	_._12Unk_800F537C	44	1	1	-	-	0	0		open
 800F537C	func_800F537C		0	0	-	-	0	0		no

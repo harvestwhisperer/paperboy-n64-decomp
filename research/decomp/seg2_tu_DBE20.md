@@ -34,11 +34,11 @@
 | `func_8011562C` | advance of a character | NON_MATCHING tier 2 |
 | `func_801156B4` | draws a string | NON_MATCHING tier 3 |
 | `func_801157BC` | draws a string (other layout) | NON_MATCHING tier 2 |
-| `func_8011587C` | destructor | matching (`.set` alias; tu_88A80/89D80/8A2A0 call it by its atlas name) |
-| `func_801158A8` | constructor | matching (asm label) |
+| `_._12Unk_801158A8` | destructor | matching (`.set` alias; tu_88A80/89D80/8A2A0 call it by its atlas name) |
+| `__12Unk_801158A8` | constructor | matching (asm label) |
 
 ## Reported to the coordinator
-- Renames (auto): `func_8011587C -> _._12Unk_801158A8`, `func_801158A8 -> __12Unk_801158A8`;
-  then tu_88A80/tu_89D80/tu_8A2A0 can `delete` it instead of calling `func_8011587C(p, 3)`.
+- Renames (auto): `_._12Unk_801158A8 -> _._12Unk_801158A8`, `__12Unk_801158A8 -> __12Unk_801158A8`;
+  then tu_88A80/tu_89D80/tu_8A2A0 can `delete` it instead of calling `_._12Unk_801158A8(p, 3)`.
 - Left as asm: `func_80113A40`, `func_80113FE0`, `func_801142A0`, `func_8011450C`,
   `func_801148F4`, `func_80114BB0`, `func_801155A8` (no drafts).

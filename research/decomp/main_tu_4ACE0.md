@@ -9,8 +9,8 @@
   (`func_800DA770`) and filled through `func_800D9F18`.
 - Strings: none. `.rodata`: three jump tables (`jtbl_80005390`, `jtbl_800053B0`,
   `jtbl_800053E0`), still asm.
-- Types: new `Unk_800DA074` (the list, constructor `func_800DA074`) and `Unk_800D9EF4` (its
-  0x14-byte entry, constructor `func_800D9EF4`), `include/types/unk_800da074.h`.
+- Types: new `Unk_800DA074` (the list, constructor `__12Unk_800DA074`) and `Unk_800D9EF4` (its
+  0x14-byte entry, constructor `__12Unk_800D9EF4`), `include/types/unk_800da074.h`.
 - Versions: identical.
 
 ## Functions (ROM order)

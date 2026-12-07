@@ -71,6 +71,3 @@ void Unk_800BB250::vfunc3() {
 void Unk_800BB250::vfunc2(Unk_800BB200_Arg target) {
     this->target = (GolWorldEntity*)target.p;
 }
-
-// The destructor's atlas name; the base destructor's asm name.
-asm(".globl func_80108550\n.set func_80108550, _._12Unk_800BB250\n");

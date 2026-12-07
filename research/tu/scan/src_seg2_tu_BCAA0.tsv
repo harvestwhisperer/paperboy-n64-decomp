@@ -16,5 +16,5 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800F4A10	func_800F4A10	124	1	1	-	-	0	0		open
 800F4A8C	func_800F4A8C	56	0	0	-	-	0	0		no
 800F4AC4	func_800F4AC4	8	0	0	-	-	0	0		no
-800F4ACC	func_800F4ACC	36	0	0	-	-	0	0		no
+800F4ACC	_._12Unk_800C79C0	36	0	0	-	-	0	0		no
 800F4AF0	func_800F4AF0		1	1	-	-	0	0		open

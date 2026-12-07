@@ -12,19 +12,19 @@ open ro:- da:- | func_800F0880 | 800F0880 | 0x1C | - | func_800F089C | tu_8BA90:
 no | func_800F089C | 800F089C | 0x78 | - | - | tu_BA380:2 tu_BFF50:1 | func_800F0880 | _op_vdel _op_vnew string | 0 | - | - | -
 no | func_800F0914 | 800F0914 | 0xC | - | - | tu_BA380:2 | - | - | 0 | - | - | -
 open ro:- da:- | func_800F0920 | 800F0920 | 0x38 | - | func_800F0D10 | tu_B38C0:1 tu_BFF50:1 | - | _op_vdel | 0 | - | - | 3: tu_2EEA0 tu_3A0B0 tu_3B130
-no | func_800F0958 | 800F0958 | 0x24 | - | func_800F0D10 func_800F1744 | tu_B38C0:1 tu_BFF50:2 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
-no | func_800F097C | 800F097C | 0x18 | - | func_800F1744 | tu_B38C0:1 tu_BFF50:2 | - | - | 0 | - | - | -
+no | _._12Unk_800F097C | 800F0958 | 0x24 | - | func_800F0D10 func_800F1744 | tu_B38C0:1 tu_BFF50:2 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
+no | __12Unk_800F097C | 800F097C | 0x18 | - | func_800F1744 | tu_B38C0:1 tu_BFF50:2 | - | - | 0 | - | - | -
 no | func_800F0994 | 800F0994 | 0x4C | - | func_800F01B0 func_800F02FC func_800F0458 | tu_C2F00:4 tu_CFE20:1 | func_800F0708 | - | 0 | - | - | -
 open ro:- da:- | func_800F09E0 | 800F09E0 | 0x84 | - | - | tu_C2F00:2 | - | - | 0 | - | - | -
 no | func_800F0A64 | 800F0A64 | 0xEC | - | - | tu_C2F00:6 tu_CFE20:1 | - | tu_BCFA0 | 0 | -; shared 1 | - | -
-open ro:- da:- | func_800F0B50 | 800F0B50 | 0x24 | - | - | tu_C2F00:6 tu_CFE20:1 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
-no | func_800F0B74 | 800F0B74 | 0x8 | - | - | tu_C2F00:6 tu_CFE20:1 | - | - | 0 | - | - | -
+open ro:- da:- | _._12Unk_800F0B74 | 800F0B50 | 0x24 | - | - | tu_C2F00:6 tu_CFE20:1 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
+no | __12Unk_800F0B74 | 800F0B74 | 0x8 | - | - | tu_C2F00:6 tu_CFE20:1 | - | - | 0 | - | - | -
 no | func_800F0B7C | 800F0B7C | 0xB8 | - | - | tu_C2F00:2 | - | _op_vdel | 0 | - | - | -
 no | func_800F0C34 | 800F0C34 | 0x4C | - | - | - | - | _op_vdel | 0 | - | - | -
 open ro:- da:- | func_800F0C80 | 800F0C80 | 0x54 | - | - | - | - | _op_vnew | 0 | - | - | -
-no | func_800F0CD4 | 800F0CD4 | 0x24 | - | - | - | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
-no | func_800F0CF8 | 800F0CF8 | 0x18 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_800F0D10 | 800F0D10 | 0x1AC | - | - | tu_BA020:2 | func_800F0920 func_800F0958 | _op_vdel tu_4BF70 tu_D9920 tu_DB7E0 | 0 | - | - | -
+no | _._12Unk_800F0CF8 | 800F0CD4 | 0x24 | - | - | - | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
+no | __12Unk_800F0CF8 | 800F0CF8 | 0x18 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | func_800F0D10 | 800F0D10 | 0x1AC | - | - | tu_BA020:2 | func_800F0920 _._12Unk_800F097C | _op_vdel tu_4BF70 tu_D9920 tu_DB7E0 | 0 | - | - | -
 no | func_800F0EBC | 800F0EBC | 0x434 | - | - | tu_102110:1 tu_8BA90:1 | - | tu_4BF70 | 2 | - | - | -
 ro-no ro:align da:- | func_800F12F0 | 800F12F0 | 0x28 | - | - | tu_8BA90:2 tu_BFF50:1 | - | - | 0 | - | - | -
 no | func_800F1318 | 800F1318 | 0x28 | - | - | tu_8BA90:1 tu_BFF50:1 | - | - | 0 | - | - | -
@@ -45,7 +45,7 @@ no | func_800F15E4 | 800F15E4 | 0x5C | - | - | tu_8BA90:1 | - | - | 0 | - | - | 
 ro-no ro:align da:- | func_800F1640 | 800F1640 | 0x54 | - | - | tu_BFF50:1 | - | tu_BFF50 | 0 | - | - | -
 no | func_800F1694 | 800F1694 | 0x5C | - | - | tu_8BA90:2 | - | _op_vdel _op_vnew | 0 | - | - | -
 ro-no ro:align da:- | func_800F16F0 | 800F16F0 | 0x54 | - | - | tu_BFF50:1 | - | tu_BFF50 | 0 | - | - | -
-no | func_800F1744 | 800F1744 | 0xE8 | - | - | tu_8BA90:1 | func_800F0958 func_800F097C | _op_vdel _op_vnew | 0 | - | - | -
+no | func_800F1744 | 800F1744 | 0xE8 | - | - | tu_8BA90:1 | _._12Unk_800F097C __12Unk_800F097C | _op_vdel _op_vnew | 0 | - | - | -
 no | func_800F182C | 800F182C | 0x54 | - | - | tu_BFF50:1 | - | tu_BFF50 | 0 | - | - | -
 ro-no ro:align da:- | func_800F1880 | 800F1880 | 0xE8 | - | - | tu_8BA90:1 | - | _op_vdel _op_vnew tu_DB7E0 | 0 | - | - | -
 no | func_800F1968 | 800F1968 | 0x54 | - | - | tu_BFF50:1 | - | tu_BFF50 | 0 | - | - | -
@@ -57,5 +57,5 @@ ro-no ro:align da:- | func_800F1AF0 | 800F1AF0 | 0x1C | - | - | tu_102110:1 tu_8
 no | func_800F1B0C | 800F1B0C | 0x1C | - | - | - | - | - | 0 | - | - | -
 no | func_800F1B28 | 800F1B28 | 0x18 | - | - | - | - | - | 0 | - | - | -
 ro-no ro:align da:- | func_800F1B40 | 800F1B40 | 0x14 | - | - | - | - | - | 0 | - | - | -
-no | func_800F1B54 | 800F1B54 | 0x24 | - | - | tu_BA020:2 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
-no | func_800F1B78 | 800F1B78 | 0xC4 | - | - | tu_BA020:1 | - | - | 1 | - | - | -
+no | _._12Unk_800F1B78 | 800F1B54 | 0x24 | - | - | tu_BA020:2 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
+no | __12Unk_800F1B78 | 800F1B78 | 0xC4 | - | - | tu_BA020:1 | - | - | 1 | - | - | -

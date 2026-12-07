@@ -22,7 +22,7 @@ no | func_800D5BD4 | 800D5BD4 | 0xA0 | - | - | tu_97030:1 | - | - | 0 | - | - | 
 no | func_800D5C74 | 800D5C74 | 0xC8 | - | - | tu_C2F00:1 | - | - | 0 | -; shared 1 | - | -
 no | func_800D5D3C | 800D5D3C | 0x7C | - | - | tu_103CB0:1 tu_AC440:4 | - | - | 0 | -; shared 1 | - | -
 no | func_800D5DB8 | 800D5DB8 | 0x4C | - | - | tu_85BC0:2 | - | tu_41770 | 0 | - | - | -
-no | func_800D5E04 | 800D5E04 | 0x50 | - | - | tu_86D20:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
-no | func_800D5E54 | 800D5E54 | 0x3C | - | - | tu_86D20:1 | - | - | 0 | -; shared 1 | - | -
-open ro:- da:- | func_800D5E90 | 800D5E90 | 0x24 | - | - | - | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
-no | func_800D5EB4 | 800D5EB4 | 0x14 | - | - | - | - | - | 0 | - | - | 3: tu_21F80 tu_4DF80 tu_F5430
+no | _._12Unk_800D5E54 | 800D5E04 | 0x50 | - | - | tu_86D20:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
+no | __12Unk_800D5E54 | 800D5E54 | 0x3C | - | - | tu_86D20:1 | - | - | 0 | -; shared 1 | - | -
+open ro:- da:- | _._17Unk_800D5E54_Port | 800D5E90 | 0x24 | - | - | - | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
+no | __17Unk_800D5E54_Port | 800D5EB4 | 0x14 | - | - | - | - | - | 0 | - | - | 3: tu_21F80 tu_4DF80 tu_F5430

@@ -50,6 +50,3 @@ void Unk_800BB290::vfunc3() {
 void Unk_800BB290::vfunc2(Unk_800BB200_Arg arg) {
     unkC = arg.p;
 }
-
-// The destructor's atlas name.
-asm(".globl func_8010873C\n.set func_8010873C, _._12Unk_800BB290\n");

@@ -87,9 +87,6 @@ func_80039164,src/main/tu_39890,1,code matches; the TU emits the vtable only onc
 func_80039420,src/main/tu_39890,1,"code matches; the key function: defining it emits the vtable and implicit destructors, which wait for _vt.12Unk_800031C0 to leave the TU (gen_c --check)"
 _._12Unk_80003140,src/main/tu_38440,1,"code matches; compiled, it becomes the key function and the vtable (INCLUDE_RODATA) is emitted twice: needs the TU's emission order"
 __12Unk_80003140,src/main/tu_38440,1,code matches; parked with the destructor
-func_801197B8__12Unk_801198C8,src/seg2/tu_E1810,1,"matches; literal order needs the inline tail, which needs mangled names"
-func_80119818__12Unk_801198C8,src/seg2/tu_E1810,1,"matches; literal order needs the inline tail, which needs mangled names"
-_._12Unk_801198C8,src/seg2/tu_E1810,1,matches; rename pending (_._12Unk_801198C8)
 func_8011B3E8,src/seg2/tu_E3450,1,D_8006AB04 loads and the two 20s scheduled differently
 func_8011B4B8,src/seg2/tu_E3450,1,saved-register order; D_8006AB04 loads scheduled differently
 func_8011B618,src/seg2/tu_E3450,1,D_8006AB04->unk10 loaded after the 15
@@ -128,7 +125,6 @@ func_8011E3E0,src/seg2/tu_E5AB0,3,draft from the control flow; unverified
 func_8011E684,src/seg2/tu_E5AB0,3,draft from the control flow; unverified
 func_8011E974,src/seg2/tu_E5AB0,3,draft from the control flow; unverified
 func_8011ED0C,src/seg2/tu_E5AB0,1,one extra register copy of the list pointer before the loop
-_._12Unk_800B47B0,src/seg2/tu_92FD0,1,matches; needs its atlas name _._12Unk_800B47B0
 func_800C79C0,src/seg2/tu_8FDA0,1,saved registers assigned in another order (s0-s4 permuted)
 func_800C8270,src/seg2/tu_8FDA0,2,the two scaling tails are cross-jumped into one (ROM keeps both; factor in f2 vs f4)
 func_801136E0,src/seg2/tu_DB7E0,1,world pointer and &rel kept in a0/a1 (register copies)
@@ -140,25 +136,13 @@ func_800CA40C,src/seg2/tu_90C10,1,device and its vtable in swapped registers
 func_80116838,src/seg2/tu_DE960,3,unverified draft (0x454 vs 0x4A0)
 func_80116CD8,src/seg2/tu_DE960,3,unverified draft of the OBB separating-axis test (0xAC4 vs 0xB6C)
 func_8004B63C,src/main/tu_4C060,1,this and arg in s0/s1 swapped
-func_800EAE58,src/seg2/tu_B31D0,1,matches; needs its atlas name (_._12Unk_800EAEE4)
-func_800EAF40,src/seg2/tu_B31D0,1,head loaded into a0 then copied; calls _._12Unk_800EAEE4 (func_800EAE58)
-func_800EB344,src/seg2/tu_B31D0,1,matches; needs its atlas name (_._12Unk_800EB370)
-func_800EB3A4,src/seg2/tu_B3770,1,matches; needs its atlas name (_._12Unk_800EB46C)
-func_800EC4F0,src/seg2/tu_B48D0,1,matches; needs its atlas name (_._12Unk_800EC514)
-func_800EB664,src/seg2/tu_B38C0,1,matches; needs its atlas name (_._12Unk_800B85A8)
-func_800EB688,src/seg2/tu_B38C0,1,matches; stores the vtable by its mangled name (_vt.12Unk_800B85A8 = D_800B85A8)
-func_800EB860,src/seg2/tu_B38C0,1,matches; delete[] calls the element destructors by mangled names (func_800EC4F0 func_800CFC58 func_800F0958 func_801130E8)
-func_800EC41C,src/seg2/tu_B38C0,1,matches; needs its atlas name (_._12Unk_800EC440)
-func_800F1E1C,src/seg2/tu_BA020,1,matches; delete calls _._12Unk_800F1B78 (still func_800F1B54)
-func_800F1EA0,src/seg2/tu_BA020,1,matches; delete calls _._12Unk_800F1B78 (still func_800F1B54)
-func_800F1F54,src/seg2/tu_BA020,1,matches; needs its atlas name (_._12Unk_800F1F80)
-func_800F3DFC,src/seg2/tu_BA380,1,path arguments set in the other order; delete calls _._12Unk_800EC440 (still func_800EC41C)
-func_800F461C,src/seg2/tu_BA380,1,matches; needs its atlas name (_._12Unk_800B8730)
-func_800F4648,src/seg2/tu_BA380,1,matches; stores the vtable by its mangled name (_vt.12Unk_800B8730 = D_800B8730)
+func_800EAF40,src/seg2/tu_B31D0,1,head loaded into a0 then copied; calls _._12Unk_800EAEE4 (_._12Unk_800EAEE4)
+func_800F1E1C,src/seg2/tu_BA020,1,matches; delete calls _._12Unk_800F1B78 (still _._12Unk_800F1B78)
+func_800F1EA0,src/seg2/tu_BA020,1,matches; delete calls _._12Unk_800F1B78 (still _._12Unk_800F1B78)
+func_800F3DFC,src/seg2/tu_BA380,1,path arguments set in the other order; delete calls _._12Unk_800EC440 (still _._12Unk_800EC440)
 func_800EF510,src/seg2/tu_B78F0,2,saved registers shifted by one; frame 8 bytes larger
 func_800EFC40,src/seg2/tu_B78F0,1,the copy of tri is scheduled after the call setup
 func_800EFCE4,src/seg2/tu_B78F0,2,z + 4 / z - 96 computed before the memset of the temporaries
-_._12Unk_800EFF10,src/seg2/tu_B78F0,1,matches; needs its atlas name _._12Unk_800EFF10
 func_800EC540,src/seg2/tu_B4920,2,saved registers and loop layout differ
 func_800EC77C,src/seg2/tu_B4920,2,loop layout and register allocation differ
 func_800EC9D4,src/seg2/tu_B4920,2,the link pointers are kept in other registers; loop layout differs
@@ -170,54 +154,14 @@ func_800ED604,src/seg2/tu_B4920,3,draft: control flow of the kind swap and the p
 func_800ED9B8,src/seg2/tu_B4920,3,draft: branch layout of the hit messages; flag bit 16 tested with lhu; player and description fields read raw
 func_800EE6E8,src/seg2/tu_B4920,1,band addresses computed as this + (i * 24 + 8) instead of (i * 24 + this) + 8
 func_800EE994,src/seg2/tu_B4920,2,register allocation; the distance helper
-_._12Unk_800EF238,src/seg2/tu_B4920,1,matches; needs its atlas name _._12Unk_800EF238
 func_800D9B94,src/seg2/tu_A1D70,2,the ROM keeps the 1 of the used-flag stores in a saved register ($s6/$s7); one saved register more
-func_800D9ED0,src/seg2/tu_A1D70,1,matches; needs its atlas name _._12Unk_800D9EF4
-func_800D9EF4,src/seg2/tu_A1D70,1,matches; needs its atlas name __12Unk_800D9EF4
-func_800DA050,src/seg2/tu_A1D70,1,matches; needs its atlas name _._12Unk_800DA074
-func_800DA074,src/seg2/tu_A1D70,1,matches; needs its atlas name __12Unk_800DA074
 func_800DA090,src/seg2/tu_A2470,2,the ROM reloads list->kind (dead) after each failed pick of the fall-through switch
 func_800E7E90,src/seg2/tu_B00E0,2,the entered-check loop adds 4 to its offset giv instead of using it as the displacement
 func_800E82E4,src/seg2/tu_B00E0,2,entries[i] is strength-reduced to a pointer; the ROM keeps an offset and adds this
 func_800E83A4,src/seg2/tu_B00E0,2,the loop adds 4 to its offset giv instead of using it as the displacement
 func_800E85D0,src/seg2/tu_B00E0,2,entries[i] is strength-reduced to a pointer; the ROM keeps an offset and adds this
 func_800E8790,src/seg2/tu_B00E0,2,the loop adds 4 to its offset giv instead of using it as the displacement
-func_800E7D00,src/seg2/tu_B00E0,1,matches; its literals need the inline cheat functions (renamed) before it
-func_800E7DC8,src/seg2/tu_B00E0,1,matches; its literals need the inline cheat functions (renamed) before it
-func_800E8FC0,src/seg2/tu_B00E0,1,matches; needs its atlas name _._12Unk_800E8FE4
-func_800E8FE4,src/seg2/tu_B00E0,1,matches; needs its atlas name __12Unk_800E8FE4
-func_800E88F4,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E88F4__12Unk_800E84B4l
-func_800E893C,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E893C__12Unk_800E84B4l
-func_800E89A4,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E89A4__12Unk_800E84B4l
-func_800E89B4,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E89B4__12Unk_800E84B4l
-func_800E89C4,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E89C4__12Unk_800E84B4l
-func_800E89D4,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E89D4__12Unk_800E84B4l
-func_800E89E4,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E89E4__12Unk_800E84B4l
-func_800E89F4,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E89F4__12Unk_800E84B4l
-func_800E8A04,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8A04__12Unk_800E84B4l
-func_800E8A14,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8A14__12Unk_800E84B4l
-func_800E8A28,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8A28__12Unk_800E84B4l
-func_800E8A38,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8A38__12Unk_800E84B4l
-func_800E8A60,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8A60__12Unk_800E84B4l
-func_800E8A70,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8A70__12Unk_800E84B4l
-func_800E8A80,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8A80__12Unk_800E84B4l
-func_800E8A90,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8A90__12Unk_800E84B4l
-func_800E8AA0,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8AA0__12Unk_800E84B4l
-func_800E8AB0,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8AB0__12Unk_800E84B4l
-func_800E8AC0,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8AC0__12Unk_800E84B4l
-func_800E8B80,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8B80__12Unk_800E84B4l
-func_800E8C40,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8C40__12Unk_800E84B4l
-func_800E8CA8,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8CA8__12Unk_800E84B4l
-func_800E8D10,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8D10__12Unk_800E84B4l
-func_800E8D78,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8D78__12Unk_800E84B4l
-func_800E8DE0,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8DE0__12Unk_800E84B4l
-func_800E8DF0,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8DF0__12Unk_800E84B4l
-func_800E8E84,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8E84__12Unk_800E84B4l
-func_800E8F18,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8F18__12Unk_800E84B4l
-func_800E8FAC,src/seg2/tu_B00E0,1,matches; needs its atlas name func_800E8FAC__12Unk_800E84B4l
-func_800D8A30,src/seg2/tu_9FDA0,1,matches; needs its atlas name _._12Unk_800D8A54
 func_800D8C94,src/seg2/tu_9FDA0,1,v0/v1 swapped in the modulo by 3
-func_800D9898,src/seg2/tu_9FDA0,1,matches; needs its atlas name _._12Unk_800D991C
 func_800D6B40,src/seg2/tu_9E530,1,the 0x30000000 constant and the table pointer copy swap
 func_8010269C,src/seg2/tu_CA860,2,the award block and the loop are laid out differently (an extra frame slot)
 func_80102808,src/seg2/tu_CA860,3,unverified draft (register use and order widely)
@@ -225,7 +169,6 @@ func_80104568,src/seg2/tu_CA860,3,unverified draft (branch layout of the busy/di
 func_80104744,src/seg2/tu_CA860,3,unverified draft (vector temporaries and order)
 func_8010564C,src/seg2/tu_CA860,3,unverified draft (switches and the font sizes)
 func_80106DA0,src/seg2/tu_CA860,1,the slot goes to $a2 (the ROM keeps it there across the call)
-func_80107404,src/seg2/tu_CA860,1,matches; needs its atlas name (_._12Unk_80128FD8) and the base's (_._12Unk_800B9300)
 func_800F4400,src/seg2/tu_BA380,1,register swap: the ROM keeps flags in a1 (vfunc27 takes no argument)
 func_800F7DC0,src/seg2/tu_BFF50,2,"the parents are compared through a0/a1 copies in the ROM; branch layout"
 func_800F8064,src/seg2/tu_BFF50,3,"draft; func_800F252C takes a third argument (1), not in its declaration yet"
@@ -233,41 +176,21 @@ func_800F89F8,src/seg2/tu_BFF50,3,"draft: clamp loop and literal order differ (0
 func_800F8CD4,src/seg2/tu_BFF50,3,"draft: per-node matrix maths unverified"
 func_800F9BF8,src/seg2/tu_BFF50,1,"second name copy's arguments set in the other order (delay slots)"
 func_800F9EEC,src/seg2/tu_BFF50,1,"given = FALSE scheduled one instruction early"
-func_800FA684,src/seg2/tu_BFF50,1,"matches; needs its atlas name (_._12Unk_800B8BC8)"
-func_800FAA70,src/seg2/tu_C2E50,1,"matches; needs its atlas name (_._12Unk_800B8DA0)"
 func_800EFF20,src/seg2/tu_B8300,3,"draft: the group arrays' loops differ (0x28C vs 0x290)"
 func_800F05E4,src/seg2/tu_B8300,3,"draft: the description walk is shaped differently"
 func_800F0708,src/seg2/tu_B8300,2,"first branch and the description search laid out differently; count is reloaded in the ROM"
-func_800F0958,src/seg2/tu_B8300,1,"matches; needs its atlas name (_._12Unk_800F097C)"
 func_800F0EBC,src/seg2/tu_B8300,3,"draft: the properties constructors' stores scheduled differently (0x410 vs 0x434)"
-func_800F1B54,src/seg2/tu_B8300,1,"matches; needs its atlas name (_._12Unk_800F1B78)"
-func_800F474C,src/seg2/tu_BCAA0,1,matches; needs the atlas name of func_800EB3A4 (_._12Unk_800EB46C)
 func_800F4A10,src/seg2/tu_BCAA0,2,loop rotated and index strength-reduced; the ROM tests at the top
 func_800F4AF0,src/seg2/tu_BCAA0,2,names[] clearing loop shape (member array construction)
 func_800F4D48,src/seg2/tu_BCFA0,2,the ROM allocates a 0x18-byte frame
 func_800F4E70,src/seg2/tu_BCFA0,2,inner loop rotated; the ROM tests a copy of n at the top
 func_800F5218,src/seg2/tu_BCFA0,2,the ROM turns the tail call into a jump to the top
-func_8010226C,src/seg2/tu_CA5E0,1,matches; needs its atlas name (_._12Unk_800B9720; vtable _vt.12Unk_800B9720)
-func_80102290,src/seg2/tu_CA5E0,1,matches; needs the vtable's atlas name (_vt.12Unk_800B9720)
-func_80102320,src/seg2/tu_CA700,1,matches; needs its atlas name (_._12Unk_800B9900; vtable _vt.12Unk_800B9900)
-func_80102344,src/seg2/tu_CA700,1,matches; needs the vtable's atlas name (_vt.12Unk_800B9900)
-func_801023D0,src/seg2/tu_CA7B0,1,matches; needs its atlas name (_._12Unk_800B9AE0; vtable _vt.12Unk_800B9AE0)
-func_801023F4,src/seg2/tu_CA7B0,1,matches; needs the vtable's atlas name (_vt.12Unk_800B9AE0)
-func_800F54F0,src/seg2/tu_BD780,1,matches; needs its atlas name (_._12Unk_800B88D0; vtable _vt.12Unk_800B88D0)
-func_800F5514,src/seg2/tu_BD780,1,matches; needs the vtable's atlas name (_vt.12Unk_800B88D0)
-func_8010215C,src/seg2/tu_CA340,1,matches; needs its atlas name (_._12Unk_800B9528; vtable _vt.12Unk_800B9528)
-func_80102180,src/seg2/tu_CA340,1,matches; needs the vtable's atlas name (_vt.12Unk_800B9528)
 func_800FAB20,src/seg2/tu_C2F00,1,float registers of the three tests
 func_800FAC64,src/seg2/tu_C2F00,2,the ROM reads the offset through a pointer copy and schedules the bisection differently
 func_800FAFEC,src/seg2/tu_C2F00,2,the timer array's construction loop and the copy loops' shape
-func_800FB21C,src/seg2/tu_C2F00,2,needs the atlas name of func_800CFC58 (_._12Unk_800CFC7C) for delete[]; the actions loop shape
 func_800FB360,src/seg2/tu_C2F00,2,branch layout of the slow-motion and update tests
-func_800FB67C,src/seg2/tu_C2F00,3,needs the atlas name of func_800F0B50 (_._12Unk_800F0B74); the message temporaries' layout
 func_800FB8D0,src/seg2/tu_C2F00,2,layout of the command search loops
 func_800FEFFC,src/seg2/tu_C2F00,2,the u8 state's register and the velocity copy
-func_800FF28C,src/seg2/tu_C2F00,2,needs the atlas name of func_800F0B50 (_._12Unk_800F0B74); vector copies
-func_800FF434,src/seg2/tu_C2F00,2,needs the atlas name of func_800F0B50 (_._12Unk_800F0B74); vector copies
-func_800FF5D4,src/seg2/tu_C2F00,2,needs the atlas name of func_800F0B50 (_._12Unk_800F0B74); vector copies
 func_800FF76C,src/seg2/tu_C2F00,2,loop shape and the farthest point's copy
 func_800FFCF4,src/seg2/tu_C2F00,2,case layout and the vector temporaries
 func_800FFF64,src/seg2/tu_C2F00,3,stack layout of the vector temporaries and the order of the sums
@@ -280,12 +203,7 @@ func_80100EB8,src/seg2/tu_C2F00,1,the null group's store is scheduled earlier
 func_80100F78,src/seg2/tu_C2F00,2,the search loop's layout
 func_8010112C,src/seg2/tu_C2F00,2,the loop's shape (the ROM tests the masked index at the top)
 func_80101260,src/seg2/tu_C2F00,2,the position copy
-func_801014B4,src/seg2/tu_C2F00,2,needs the atlas name of func_800F0B50 (_._12Unk_800F0B74); the random index
-func_80101570,src/seg2/tu_C2F00,1,matches; needs the atlas name of func_800F0B50 (_._12Unk_800F0B74)
 func_80101630,src/seg2/tu_C2F00,2,the switch's layout
-func_80101C1C,src/seg2/tu_C2F00,1,matches; needs the atlas name of func_800EC41C (_._12Unk_800EC440)
-func_80101DDC,src/seg2/tu_C2F00,1,matches; needs its atlas name (_._12Unk_800B9300) and the base destructor and vtable names
-func_80101E00,src/seg2/tu_C2F00,1,matches; needs the vtable's atlas name (_vt.12Unk_800B9300)
 func_800F55C0,src/seg2/tu_BD9A0,2,search loop and array growth laid out differently
 func_800F5708,src/seg2/tu_BD9A0,2,search loop and array growth laid out differently
 func_800F5CF8,src/seg2/tu_BD9A0,2,the flag tests' branch layout
@@ -303,7 +221,7 @@ func_800F71BC,src/seg2/tu_BE2F0,2,the save words' bit packing
 func_800F727C,src/seg2/tu_BE2F0,2,the load loop's pointers
 func_800F7344,src/seg2/tu_BE2F0,1,the order of the counters' stores
 func_800F785C,src/seg2/tu_BE2F0,2,the path buffer's initialisation
-func_800F79A8,src/seg2/tu_BE2F0,1,the houses' construction loop and the stores around it
+__12Unk_800F7678,src/seg2/tu_BE2F0,1,the houses' construction loop and the stores around it
 func_800F7AAC,src/seg2/tu_BE2F0,2,the search loop's layout
 func_800F7AE8,src/seg2/tu_BE2F0,2,the search loop's layout
 func_800F7B38,src/seg2/tu_BE2F0,1,the count's store and the size's mask
@@ -313,7 +231,6 @@ func_800CF4C0,src/seg2/tu_97030,1,two adds in the other order
 func_800CF778,src/seg2/tu_97030,1,registers differ in the requeue loop
 func_800CFAE4,src/seg2/tu_97030,1,D_8006AB10 is loaded before D_80127700
 func_800CC6C0,src/seg2/tu_94AA0,2,the frame is 0x18 bytes larger and saved registers differ
-func_800CC924,src/seg2/tu_94AA0,1,matches; needs the atlas name of func_800F7924 (_._12Unk_800F7678)
 func_800CCAAC,src/seg2/tu_94AA0,2,the kind tests are laid out differently
 func_800CD03C,src/seg2/tu_94AA0,1,D_8006AB10 is reloaded earlier
 func_800CD188,src/seg2/tu_94AA0,2,the record's stores are ordered differently
@@ -333,7 +250,6 @@ func_800E787C,src/seg2/tu_AFA30,1,"matches; its ""EB1"" literal comes before fun
 func_800E78D8,src/seg2/tu_AFA30,1,the first call sets $a0 in its delay slot instead of the loop branch's
 func_800E7918,src/seg2/tu_AFA30,1,the first call sets $a0 in its delay slot instead of the loop branch's
 func_800E79C8,src/seg2/tu_AFA30,2,kind == 8 is li/beq instead of xori/beqz
-func_800E7A60,src/seg2/tu_AFA30,1,matches; needs its atlas name (_._12Unk_800B7570) and its base destructor's (_._12Unk_800B9300)
 func_800E4060,src/seg2/tu_AC440,2,the save-file object's construction and the branch layout
 func_800E4184,src/seg2/tu_AC440,3,draft; the switch's case blocks are laid out differently (0x498 vs 0x42C)
 func_800E45B0,src/seg2/tu_AC440,2,the pak check's branches and the result's register
@@ -354,20 +270,12 @@ func_800E65C4,src/seg2/tu_AC440,2,the save image copy is a word loop in the ROM
 func_800E6750,src/seg2/tu_AC440,2,the pak check's return paths
 func_800E68C4,src/seg2/tu_AC440,1,"matches; constructs Unk_800B7128, whose local vtable copy waits for the TU's other users"
 func_800DC340,src/seg2/tu_A2C70,1,the else value is loaded before the test instead of in its own branch
-func_800DC418,src/seg2/tu_A2C70,1,"matches; its names are the literals at the head of .rodata (a header inline's), which asm keeps there"
 func_800DE67C,src/seg2/tu_A2C70,1,"matches; its ""TIME"" is func_800DD2C0's literal, which asm keeps"
 func_800DE6AC,src/seg2/tu_A2C70,1,"matches; its ""TIME"" is func_800DD2C0's literal, which asm keeps"
-func_800DFA40,src/seg2/tu_A2C70,1,matches; needs its atlas name (_._12Unk_800B6950) and its base's (_._12Unk_800B85A8)
 func_800E92A0,src/seg2/tu_B1680,1,s0/s1 swapped (the text drawer and the description)
 func_800E94E8,src/seg2/tu_B1680,1,s0/s1 swapped (this and the flag)
-func_800E9778,src/seg2/tu_B1680,1,matches; needs its atlas name _._12Unk_800B7B50
-func_800E979C,src/seg2/tu_B1680,1,"matches; needs its atlas name __12Unk_800B7B50 (and _vt.12Unk_800B7B50)"
 func_800E98E0,src/seg2/tu_B1CC0,2,the ROM reads the scale byte twice through two copies of the style pointer
-func_800E9BBC,src/seg2/tu_B1CC0,1,matches; needs its atlas name _._12Unk_800B7DD8
-func_800E9BE0,src/seg2/tu_B1CC0,1,"matches; needs its atlas name __12Unk_800B7DD8 (and _vt.12Unk_800B7DD8)"
 func_800E9000,src/seg2/tu_B13E0,2,"D_801274A0 kept in two registers in the ROM, so the two arms' calls are not cross-jumped"
-func_800E9138,src/seg2/tu_B13E0,1,matches; needs its atlas name _._12Unk_800B78B0
-func_800E915C,src/seg2/tu_B13E0,1,"matches; needs its atlas name __12Unk_800B78B0 (and _vt.12Unk_800B78B0)"
 func_800E91AC,src/seg2/tu_B13E0,2,colour chosen by branch and jump in the ROM; ours sets 1 before the branch
 func_800E6A00,src/seg2/tu_AEDE0,2,the ROM keeps the colour 5 in a register (bnel); frame 8 bytes larger
 func_800E6E74,src/seg2/tu_AEDE0,2,one saved register more; the PBOY.1 test builds a flag
@@ -375,16 +283,13 @@ func_800E6FF8,src/seg2/tu_AEDE0,2,the ROM keeps D_80128010 and D_80127310 in two
 func_800E716C,src/seg2/tu_AEDE0,1,matches; kept asm while func_800E6FF8 (shared MCB literals) is
 func_800E7214,src/seg2/tu_AEDE0,1,matches; kept asm while func_800E6FF8 (shared MCB literals) is
 func_800E72A8,src/seg2/tu_AEDE0,1,matches; kept asm while func_800E6FF8 (shared MCB literals) is
-func_800E7370,src/seg2/tu_AEDE0,1,"matches; needs its atlas name __12Unk_800B72C0 (and _vt.12Unk_800B72C0)"
 func_800E7548,src/seg2/tu_AEDE0,1,matches; kept asm while func_800E6E74 (shared EMPTY literal) is
-func_800E7620,src/seg2/tu_AEDE0,1,matches; needs its atlas name _._12Unk_800B72C0
 func_800E9E40,src/seg2/tu_B2220,2,"the step-6 test folds 0x10|0x20 into one mask; the clock not in a0 for func_800CFB3C"
 func_800EA7F4,src/seg2/tu_B2220,2,the ROM allocates an empty 16-byte frame
 func_800EA80C,src/seg2/tu_B2220,1,the ROM copies this to a0 again before func_800EA7E4
 func_800EA8C8,src/seg2/tu_B2220,1,s0/s1 swapped (the clock and the camera)
 func_800EAACC,src/seg2/tu_B2220,2,0x10|0x20 folded into one mask test
 func_800EACD4,src/seg2/tu_B2220,2,4|8 folded into one mask test
-func_800EADA4,src/seg2/tu_B2220,1,matches; needs its atlas name _._12Unk_800EADD0
 func_800E3AD0,src/seg2/tu_A80B0,1,registers: the loop's index offset and pointer in other saved registers
 func_800D4760,src/seg2/tu_9CA70,2,"one pointer for both fields; ROM keeps two offsets (0x1C+8i, 0x20+8i) added to this"
 func_800D47B0,src/seg2/tu_9CA70,2,ROM computes i*8+this and copies it to a second register for the second store
@@ -406,11 +311,11 @@ func_800D5BD4,src/seg2/tu_9D0B0,2,the ROM reloads the port's flags for each test
 func_800D5C74,src/seg2/tu_9D0B0,2,the port's address is offset + this
 func_800D37F0,src/seg2/tu_9BBD0,2,"float register allocation through the steering updates and the integration (same length)"
 func_800D0B70,src/seg2/tu_98F50,1,the table row address is computed into $v1 instead of $v0
-func_800D0C48,src/seg2/tu_98F50,2,register allocation and store order of the zeroed vectors (same length)
+__12Unk_800B4F90,src/seg2/tu_98F50,2,register allocation and store order of the zeroed vectors (same length)
 func_800D3314,src/seg2/tu_98F50,1,float register allocation (the ROM computes a*b first)
 func_80108620,src/seg2/tu_D0A00,1,the last copy's two pointer chains load in the other order; the state bytes are read as u8 (R2's type) and cast
 func_80108810,src/seg2/tu_D0BF0,3,unverified draft (0xAB8 vs 0xAF4)
-func_8010CD58,src/seg2/tu_D1840,1,the player is loaded before the float literals
+__12Unk_800BB4B0,src/seg2/tu_D1840,1,the player is loaded before the float literals
 func_8010E610,src/seg2/tu_D69F0,2,an extra saved float register and one instruction (0x498 vs 0x494)
 func_8010D990,src/seg2/tu_D5D70,3,unverified draft (0x470 vs 0x494)
 func_8010D280,src/seg2/tu_D5660,3,unverified draft (0x4E8 vs 0x4FC)
@@ -435,3 +340,12 @@ func_801156B4,src/seg2/tu_DBE20,3,unverified draft (0x11C vs 0x108)
 func_801157BC,src/seg2/tu_DBE20,2,register allocation and the loop's length copy (0xBC vs 0xC0)
 func_8011562C,src/seg2/tu_DBE20,2,branch layout of the three tables; its 10.0 is the stub D_800BC324
 func_8010F690,src/seg2/tu_D7A70,3,unverified draft (0x1E0 vs 0x1F0)
+func_800DC418,src/seg2/tu_A2C70,1,"matches; its names are the literals at the head of .rodata (a header inline's), which asm keeps there"
+_._12Unk_800B8730,src/seg2/tu_BA380,1,"matches, but as the key function it makes the compiler emit the vtable and an out-of-line index() the ROM lacks"
+func_800FB21C,src/seg2/tu_C2F00,2,the actions loop shape
+func_800FB67C,src/seg2/tu_C2F00,3,the message temporaries' layout
+func_800FF28C,src/seg2/tu_C2F00,2,vector copies
+func_800FF434,src/seg2/tu_C2F00,2,vector copies
+func_800FF5D4,src/seg2/tu_C2F00,2,vector copies
+func_801014B4,src/seg2/tu_C2F00,2,the random index
+func_800CC924,src/seg2/tu_94AA0,1,the ROM passes 0 in $a1 to func_800F6D74 (declared without arguments)

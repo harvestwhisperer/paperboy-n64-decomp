@@ -23,7 +23,7 @@
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `func_800CE410` | in game mode 1: sets the animation 0xBD (`unk18` 0) or 0xBF (1) on the "BY" and "BYWV" UI objects' models | tu_8EB0, tu_AC440 | asm: needs the UI object class (value of `D_80127310`, built by `func_800E979C`; `unk5C` an `Unk_800BC418*` at 0x5C of a base from tu_BFF50/tu_AFA30) | |
+| `func_800CE410` | in game mode 1: sets the animation 0xBD (`unk18` 0) or 0xBF (1) on the "BY" and "BYWV" UI objects' models | tu_8EB0, tu_AC440 | asm: needs the UI object class (value of `D_80127310`, built by `__12Unk_800B7B50`; `unk5C` an `Unk_800BC418*` at 0x5C of a base from tu_BFF50/tu_AFA30) | |
 | `func_800CE538` | the same with 0xC0/0xBD (0xBE/0xBF), also setting the blend animation and flags of the model | tu_B13E0 | asm: same | |
 | `func_800CE758` | sets the sound effects' volume | tu_9FDA0, tu_AC440 | matching | |
 | `func_800CE780` | sets the music's volume | tu_9FDA0, tu_AC440 | matching | |
@@ -32,20 +32,20 @@
 | `func_800CE8AC` | sets `unk18` | tu_86D20, tu_88A80, tu_8EB0, ... | matching | |
 | `_._12Unk_800CE964` | destructor (clears `D_801274A0`) | tu_8EB0 | matching | |
 | `func_800CE8E0` | copies the player's name | tu_8EB0, tu_AC440, tu_FE880 | matching | |
-| `func_800CE8FC` | an empty destructor of a class nothing else shows | none | matching (alias of `_._12Unk_800CE8FC`) | `_._12Unk_800CE8FC` |
-| `func_800CE920` | `Unk_800CE920`'s constructor | the constructor | matching | `__12Unk_800CE920` |
+| `_._12Unk_800CE8FC` | an empty destructor of a class nothing else shows | none | matching (alias of `_._12Unk_800CE8FC`) | `_._12Unk_800CE8FC` |
+| `__12Unk_800CE920` | `Unk_800CE920`'s constructor | the constructor | matching | `__12Unk_800CE920` |
 | `func_800CE944` | clears an `Unk_800CE920` | constructor, tu_8EB0 | matching | |
 | `__12Unk_800CE964` | constructor | tu_8EB0 | matching | |
 | `func_800CEA3C` | sets the per-level byte (level `index`'s override, else the default) | tu_8EB0, tu_98F50, tu_AC440 | matching | |
 | `func_800CEA74` | gets it | tu_98F50, tu_A2C70, tu_AC440 | matching | |
 
 ## Open questions
-- `func_800CE8FC` can't be `Unk_800CE920`'s destructor: the constructor builds that member, and
+- `_._12Unk_800CE8FC` can't be `Unk_800CE920`'s destructor: the constructor builds that member, and
   `~Unk_800CE964` would then call it.
 - `D_80128620` is an `Unk_800E84B4` (its constructor in tu_B00E0 stores `this` there), so
   `Unk_80128620` (game.h) is that class.
 
 ## Reported to the coordinator
-- Renames: `func_800CE8FC -> _._12Unk_800CE8FC`, `func_800CE920 -> __12Unk_800CE920` (auto).
+- Renames: `_._12Unk_800CE8FC -> _._12Unk_800CE8FC`, `__12Unk_800CE920 -> __12Unk_800CE920` (auto).
 - `Unk_80128620` (game.h, unowned) gained `unk268`..`unk274` after its last field; it is
   `Unk_800E84B4` (U2's tu_B00E0).

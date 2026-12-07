@@ -54,7 +54,3 @@ void Unk_800BAC50::func_80107FCC(Vec3f* out) {
 void Unk_800BAC50::func_80107FEC(Vec3f* v) {
     start = *v;
 }
-
-// The destructor's atlas name; the base destructor's asm name.
-asm(".globl func_80107F0C\n.set func_80107F0C, _._12Unk_800BAC50\n"
-    ".set _._12Unk_800B9300, func_80101DDC\n");

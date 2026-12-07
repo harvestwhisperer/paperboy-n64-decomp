@@ -122,6 +122,3 @@ void Unk_800B56C8::vfunc1() {
     }
     vfunc2();
 }
-
-// The atlas's name for the vtable until it has the compiler's.
-asm(".globl D_800B56C8\n.set D_800B56C8, _vt.12Unk_800B56C8\n");

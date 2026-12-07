@@ -194,6 +194,26 @@ def asm_labels() -> dict[str, str]:
     return out
 
 
+def implemented(text: str) -> str:
+    """Definitions in the headers a TU names in `#pragma implementation "x.h"` (the TU emits their
+    inline members), as `Class::name() {` lines that defined_names reads."""
+    out = []
+    for h in re.findall(r'#pragma implementation "([^"]+)"', text):
+        path = ROOT / "include/types" / h
+        if not path.exists():
+            continue
+        body = COMMENT.sub(lambda c: re.sub(r"[^\n]", " ", c[0]), path.read_text(errors="replace"))
+        body = re.sub(r"(?m)^[ \t]+", "", body)  # in-class definitions are indented
+        out += [f"{d}() {{" for d in DEF.findall(body) if "::" in d]
+        for m in CLASS_HEAD.finditer(body):
+            depth, i = 1, m.end()
+            while depth and i < len(body):
+                depth += {"{": 1, "}": -1}.get(body[i], 0)
+                i += 1
+            out += [f"{m[1]}::{d}() {{" for d in DEF.findall(body, m.end(), i) if "::" not in d]
+    return "\n".join(out)
+
+
 _LABELS: dict[str, str] | None = None
 
 
@@ -304,7 +324,7 @@ def main() -> int:
                     problems += 1
             else:
                 stubs = set(re.findall(r'INCLUDE_(?:ASM|RODATA)\("[^"]+", ([\w.$]+)\)', old))
-                defined = defined_names(old, {name for _, name in items})
+                defined = defined_names(old + "\n" + implemented(old), {name for _, name in items})
                 # compiler-made local copies (atlas scope static: a vtable or an implicit
                 # destructor of a class the TU constructs) have no definition in the source
                 defined |= {r["name"] for r in rows if r["tu"] == tu and r["scope"] == "static"

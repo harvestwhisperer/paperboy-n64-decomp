@@ -18,12 +18,12 @@ struct Unk_800B78B0_Desc {
     /* 0x56 */ char options[1][0x14];
 };
 
-// tu_B13E0's menu item (vtable D_800B78B0, constructor func_800E915C, destructor func_800E9138):
+// tu_B13E0's menu item (vtable _vt.12Unk_800B78B0, constructor __12Unk_800B78B0, destructor _._12Unk_800B78B0):
 // an option that steps through its list when chosen; "Paperboy" and "Papergirl" select the
 // player's character (func_800CE8AC).
 class Unk_800B78B0 : public Unk_800B5BF0 {
   public:
-    Unk_800B78B0() asm("func_800E915C");
+    Unk_800B78B0() asm("__12Unk_800B78B0");
     virtual ~Unk_800B78B0();
     void vfunc62() asm("func_800E9000");
     void vfunc57() asm("func_800E9190");

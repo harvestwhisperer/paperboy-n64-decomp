@@ -119,7 +119,7 @@ Unk_800B4F90::Unk_800B4F90() {  // differs: register allocation and store order 
     unk45C = 0;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_98F50", func_800D0C48);
+INCLUDE_ASM("src/seg2/tu_98F50", __12Unk_800B4F90);
 #endif
 
 INCLUDE_ASM("src/seg2/tu_98F50", func_800D0F74);
@@ -168,7 +168,7 @@ void Unk_800B4F90::func_800D2DF4(Unk_800B8BC8* other) {
 
 INCLUDE_RODATA("src/seg2/tu_98F50", D_800B4F84);
 
-INCLUDE_RODATA("src/seg2/tu_98F50", D_800B4F90);
+INCLUDE_RODATA("src/seg2/tu_98F50", _vt.12Unk_800B4F90);
 
 void Unk_800B4F90::vfunc78() {
     unk42C = 0.0f;
@@ -466,7 +466,3 @@ void Unk_800B4F90::func_800D37CC() {
 Unk_800B4F90* func_800D37D8() {
     return D_8012765C;
 }
-
-// The atlas's names for the destructor and the vtable until it has the compiler's.
-asm(".globl func_800D358C\n.set func_800D358C, _._12Unk_800B4F90\n"
-    ".set _vt.12Unk_800B4F90, D_800B4F90\n");

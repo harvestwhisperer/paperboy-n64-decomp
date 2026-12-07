@@ -2,7 +2,7 @@
 
 ## Summary
 - Purpose: two classes.
-  - `Unk_800B6950` (0x130 bytes, pal 0x134; constructor `func_800DFA6C`, vtable `D_800B6950`,
+  - `Unk_800B6950` (0x130 bytes, pal 0x134; constructor `__12Unk_800B6950`, vtable `_vt.12Unk_800B6950`,
     one instance `D_80128010`): the screen manager every game state makes. It derives from
     tu_B38C0's `Unk_800B85A8` (a name table with a growing array of the objects it made), builds
     the UI elements (`Unk_800B7570` subclasses) from the level data (`func_800DCA68`, a switch on
@@ -13,7 +13,7 @@
     six action tables `D_80128014`..`D_80128028` of {result code, element name, element}
     (`func_800DEA00`.. choose one; `func_800DD7BC` maps an element to its result code), and has
     some forty accessors at the end of the TU.
-  - `Unk_800DC554` (0x5C bytes, constructor `func_800DC554`, one instance `D_80127AD0`, owned
+  - `Unk_800DC554` (0x5C bytes, constructor `__12Unk_800DC554`, one instance `D_80127AD0`, owned
     by the manager at 0x58): the round's HUD: score ("SCOR"), time ("TIME", "%d:%02d"/"%2d"),
     papers, power-ups ("PU3".."PU9"), the medal ("BRONZE!", "SILVER!", "GOLD!"),
     "READY"/"SET"/"GO", drawn with the text writer `D_80129060` on the elements it finds by
@@ -24,7 +24,7 @@
   `func_800DC518`'s float and `func_800DC5C0`'s strings) are unreferenced literals of header
   inlines; "CAMERA CONTROL MODE", "A NEW CONTROLLER PAK%CHAS BEEN DETECTED", "DEMO", the level
   screens "LV1".."LV12", "FI1".."FI3", "BN1".."BN12", "OPSC" (`D_800B6590`), "NEIG", "SPNP".
-- Data owned: `.rodata` above, jump tables, the vtable `D_800B6950` (kept asm:
+- Data owned: `.rodata` above, jump tables, the vtable `_vt.12Unk_800B6950` (kept asm:
   `#pragma interface` in `unk_800B6950.h`); `.data` `D_80127AD0`, `D_80127AD4`, `D_80127AD8`
   (hint strings), `D_80128010`..`D_80128030` (instance, action-table pointers, last screen name),
   `D_80128230`/`D_80128234` (demo screens); `.bss` `D_801295F0`.
@@ -52,7 +52,7 @@
 | `func_800DC324`, `func_800DC3A0`, `func_800DC508`, `func_800DC518` | text offsets/pulses | matching |
 | `func_800DC340` | "SUB" offset by level kind | NON_MATCHING tier 1 |
 | `func_800DC418` | find the HUD's elements | NON_MATCHING tier 1 (matches; literals) |
-| `func_800DC528`, `func_800DC554` | HUD destructor, constructor | matching (rename pending `_._12Unk_800DC554`) |
+| `_._12Unk_800DC554`, `__12Unk_800DC554` | HUD destructor, constructor | matching (rename pending `_._12Unk_800DC554`) |
 | `func_800DC5C0` | vfunc5: draw | asm |
 | `func_800DC944` | camera for the HUD | asm |
 | `func_800DCA68` | build an element tree from a description | asm |
@@ -71,8 +71,8 @@
 | `func_800DF190`..`func_800DF944` | element factories (`new` of other TUs' classes) | asm |
 | `func_800DF21C` | register an element (needs `Unk_800CEAC0` 0x84) | asm |
 | `func_800DF9C8` | camera vectors | asm |
-| `func_800DFA40` | destructor | NON_MATCHING tier 1 (needs names) |
-| `func_800DFA6C` | constructor | matching |
+| `_._12Unk_800B6950` | destructor | NON_MATCHING tier 1 (needs names) |
+| `__12Unk_800B6950` | constructor | matching |
 | `func_800DFADC`..`func_800DFCB4`, pal `func_pal_800DFCAC`/`DFCB8` | accessors | matching |
 
 ## Open questions
@@ -82,7 +82,7 @@
   header and the order of the inline tail (the accessors).
 
 ## Reported to the coordinator
-- Renames: `D_800B6950 _vt.12Unk_800B6950`, `func_800DFA40 _._12Unk_800B6950`,
-  `func_800DFA6C __12Unk_800B6950`, `func_800DC528 _._12Unk_800DC554`,
-  `func_800DC554 __12Unk_800DC554` (auto).
+- Renames: `_vt.12Unk_800B6950 _vt.12Unk_800B6950`, `_._12Unk_800B6950 _._12Unk_800B6950`,
+  `__12Unk_800B6950 __12Unk_800B6950`, `_._12Unk_800DC554 _._12Unk_800DC554`,
+  `__12Unk_800DC554 __12Unk_800DC554` (auto).
 - Free functions that became methods (call sites updated): see the final report.

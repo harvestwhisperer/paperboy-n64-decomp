@@ -26,12 +26,8 @@ u8* Unk_800EAEE4::func_800EAE40(s32* out) {
     return code;
 }
 
-#ifdef NON_MATCHING
-Unk_800EAEE4::~Unk_800EAEE4() {  // differs: matches; needs its atlas name (_._12Unk_800EAEE4)
+Unk_800EAEE4::~Unk_800EAEE4() {
 }
-#else
-INCLUDE_ASM("src/seg2/tu_B31D0", func_800EAE58);
-#endif
 
 Unk_800EAEE4::Unk_800EAEE4() {
     unk0 = 0;
@@ -65,7 +61,7 @@ void Unk_800EAEE4::func_800EAEE4(u32 size) {
 }
 
 #ifdef NON_MATCHING
-void Unk_800EB370::func_800EAF40() {  // differs: head loaded into a0 first; calls _._12Unk_800EAEE4 (func_800EAE58)
+void Unk_800EB370::func_800EAF40() {  // differs: head loaded into a0 first; calls _._12Unk_800EAEE4 (_._12Unk_800EAEE4)
     Unk_800EB370_Node* node;
     while ((node = head) != NULL) {
         head = node->next;
@@ -130,13 +126,9 @@ Unk_800EB370_Node* Unk_800EB370::func_800EB2A0(const char* name) {
 void Unk_800EB370::func_800EB33C() {
 }
 
-#ifdef NON_MATCHING
-Unk_800EB370::~Unk_800EB370() {  // differs: matches; needs its atlas name (_._12Unk_800EB370)
+Unk_800EB370::~Unk_800EB370() {
     D_80128690 = NULL;
 }
-#else
-INCLUDE_ASM("src/seg2/tu_B31D0", func_800EB344);
-#endif
 
 Unk_800EB370::Unk_800EB370() {
     head = NULL;

@@ -37,5 +37,5 @@ no | func_800EAD1C | 800EAD1C | 0x30 | - | - | - | func_800EA884 | - | 0 | - | -
 no | func_800EAD4C | 800EAD4C | 0x30 | - | - | - | func_800EA884 | - | 0 | - | - | -
 no | func_800EAD7C | 800EAD7C | 0x8 | - | - | tu_89500:1 | - | - | 0 | - | - | -
 no | func_800EAD84 | 800EAD84 | 0x20 | - | - | tu_89500:1 | - | - | 0 | -; shared 1 | - | -
-no | func_800EADA4 | 800EADA4 | 0x2C | - | - | tu_89500:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
+no | _._12Unk_800EADD0 | 800EADA4 | 0x2C | - | - | tu_89500:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
 open ro:- da:- | func_800EADD0 | 800EADD0 | 0x14 | - | - | tu_89500:1 | - | - | 0 | -; shared 1 | - | -

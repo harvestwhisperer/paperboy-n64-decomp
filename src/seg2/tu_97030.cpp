@@ -540,14 +540,9 @@ s32 Unk_800CFBA0::func_800CFB3C() {
 Unk_800CFBA0::~Unk_800CFBA0() {
     D_801274D0 = NULL;
 }
-asm(".globl func_800CFB50\n.set func_800CFB50, _._12Unk_800CFBA0\n");
 
 Unk_800CFBA0::Unk_800CFBA0()
     : unk4(0x96), slow(0), slowLeft(0), dt(0), dtSeconds(0), clock(0), unk40(0), frames(0), fps(0),
       rate(1.0f) {
     D_801274D0 = this;
 }
-
-asm(".globl func_800CFC24\n.set func_800CFC24, func_800CFC24__12Unk_800CFC7CP12Unk_800CFC7C\n"
-    ".globl func_800CFC58\n.set func_800CFC58, _._12Unk_800CFC7C\n"
-    ".globl func_800CFC7C\n.set func_800CFC7C, __12Unk_800CFC7C\n");

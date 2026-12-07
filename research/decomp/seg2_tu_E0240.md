@@ -1,7 +1,7 @@
 # src/seg2/tu_E0240 — a trail (Unk_80119048)
 
 ## Summary
-- Purpose: `Unk_80119048` (0x134 bytes, no vtable; constructor `func_80119048`, built by
+- Purpose: `Unk_80119048` (0x134 bytes, no vtable; constructor `__12Unk_80119048`, built by
   tu_90C10's `func_800CA1E0`, deleted by `func_800CA1B4`): a ribbon trail behind a moving
   owner, kept as the object at `Unk_800CAA20::unk3C` of the type-0x70000 effects
   (`Unk_800BCA78`, tu_E50C0). `func_80117E60` builds an `Unk_80002C58` model from the
@@ -35,8 +35,8 @@
 | `func_80118D38` | end | matching |
 | `func_80118DD8` | straight segment | matching |
 | `func_80118E6C`, `func_80118F60` | release / clear | matching |
-| `func_80119004` | destructor | matching (alias) |
-| `func_80119048` | constructor | matching |
+| `_._12Unk_80119048` | destructor | matching (alias) |
+| `__12Unk_80119048` | constructor | matching |
 
 ## Reported to the coordinator
-- Renames: `func_80119004 -> _._12Unk_80119048`, `func_80119048 -> __12Unk_80119048` (auto).
+- Renames: `_._12Unk_80119048 -> _._12Unk_80119048`, `__12Unk_80119048 -> __12Unk_80119048` (auto).

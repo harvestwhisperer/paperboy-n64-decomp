@@ -6,15 +6,15 @@
   drives (`obj`, an `Unk_800B9300`), then the vtable. vfunc1 sets both; vfunc2 takes a parameter
   (a target, a leader...), vfunc3 starts, vfunc4 updates; all do nothing here. The destructor is
   not virtual: the factory (`func_8010D23C`) deletes through this class.
-- Data owned: `.rodata` `D_800BB200` (vtable, compiled; the junk after it is `pad/seg2_800BB238`).
+- Data owned: `.rodata` `_vt.12Unk_800BB200` (vtable, compiled; the junk after it is `pad/seg2_800BB238`).
 - Types: `Unk_800BB200` (`include/types/unk_800BB200.h`).
 - Versions: identical.
 
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `func_80108330` | destructor | subclasses, tu_D5370 | matching (`.set` alias) | `_._12Unk_800BB200` |
-| `func_80108360` | constructor | subclasses | matching (asm label) | `__12Unk_800BB200` |
+| `_._12Unk_800BB200` | destructor | subclasses, tu_D5370 | matching (`.set` alias) | `_._12Unk_800BB200` |
+| `__12Unk_800BB200` | constructor | subclasses | matching (asm label) | `__12Unk_800BB200` |
 | `func_80108380` | vfunc4 (update): nothing | vtables | matching | |
 | `func_80108388` | vfunc3 (start): nothing | vtables | matching | |
 | `func_80108390` | vfunc2(arg): nothing | vtables | matching | |
@@ -25,5 +25,5 @@
 | `func_801083C0` | vfunc5: nothing | vtables | matching | |
 
 ## Reported to the coordinator
-- Renames (auto): `D_800BB200 -> _vt.12Unk_800BB200`, `func_80108330 -> _._12Unk_800BB200`,
-  `func_80108360 -> __12Unk_800BB200`.
+- Renames (auto): `_vt.12Unk_800BB200 -> _vt.12Unk_800BB200`, `_._12Unk_800BB200 -> _._12Unk_800BB200`,
+  `__12Unk_800BB200 -> __12Unk_800BB200`.

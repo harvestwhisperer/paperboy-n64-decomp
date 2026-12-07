@@ -65,7 +65,7 @@ void Unk_800B4B20::func_800D00E0(s32 dt) {  // differs: register allocation in t
 INCLUDE_ASM("src/seg2/tu_984C0", func_800D00E0);
 #endif
 
-INCLUDE_RODATA("src/seg2/tu_984C0", D_800B4B20);
+INCLUDE_RODATA("src/seg2/tu_984C0", _vt.12Unk_800B4B20);
 
 void Unk_800B4B20::func_800D0338(f32 value) {
     unk1D8 = value;
@@ -388,9 +388,3 @@ GolCameraBase* Unk_800B4B20::func_800D0B60() {
     return camera;
 }
 
-// The atlas's names for the constructor, the destructor and the vtable, and the compiler's for the
-// base class's destructor, until the atlas has the compiler's.
-asm(".globl func_800D0920\n.set func_800D0920, _._12Unk_800B4B20\n"
-    ".globl func_800D0944\n.set func_800D0944, __12Unk_800B4B20\n"
-    ".set _vt.12Unk_800B4B20, D_800B4B20\n"
-    ".set _._12Unk_800B9300, func_80101DDC\n");

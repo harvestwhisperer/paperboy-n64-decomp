@@ -12,7 +12,7 @@
 class Unk_800B8DA0 : public Unk_800B9300 {
   public:
     virtual ~Unk_800B8DA0();
-    Unk_800B8DA0() asm("func_800FAA94");
+    Unk_800B8DA0() asm("__12Unk_800B8DA0");
     void vfunc24() asm("func_800FAAC8");
     void vfunc26(s32 steps) asm("func_800FAAE4");
     void vfunc57() asm("func_800FAB00");

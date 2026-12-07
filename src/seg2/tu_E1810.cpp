@@ -15,14 +15,8 @@
 #include "src/seg2/tu_93B60.h"
 #include "src/seg2/tu_8AF90.h"
 
-#ifndef NON_MATCHING
-#if defined(VERSION_PAL)
-INCLUDE_RODATA("src/seg2/tu_E1810", D_800BC7B0);
-
-INCLUDE_RODATA("src/seg2/tu_E1810", D_800BC7B4);
-
-#endif
-#endif
+// The effect master (made in tu_86D20).
+Unk_801198C8* D_80129570 = NULL;
 
 static inline Unk_8011AFC4* useRecord(const char* name) {
     Unk_8011AFC4* r = D_80129580->func_8011BF40(name);
@@ -117,20 +111,20 @@ void Unk_801198C8::func_80119754() {
     records = NULL;
 }
 
-#ifdef NON_MATCHING
-// differs: rename pending (_._12Unk_801198C8); "FX" comes before "OBF". In the ROM these
-// four are out-of-class inline definitions in the order ctor, dtor, func_80119818__12Unk_801198C8,
-// func_801197B8__12Unk_801198C8 (emitted last, reversed; literals in definition order), which needs mangled
-// names: an inline body with an asm label is never emitted.
-void Unk_801198C8::func_801197B8__12Unk_801198C8() {
-    Unk_800CB930* dirs = D_801272F0;
-    dirs->func_800CB804("FX");
-    lists->func_8011CA24();
-    records->func_8011B21C();
-    dirs->func_800CB780();
+// The out-of-class inline members, emitted after the ordinary functions in reverse order
+// (#pragma implementation); their literals follow the definition order.
+inline Unk_801198C8::Unk_801198C8() {
+    lists = NULL;
+    records = NULL;
+    D_80129570 = this;
 }
 
-void Unk_801198C8::func_80119818__12Unk_801198C8() {
+inline Unk_801198C8::~Unk_801198C8() {
+    D_80129570 = NULL;
+}
+
+// Makes the record database and the resource lists and reads Master.EDB (directory "OBF").
+inline void Unk_801198C8::func_80119818() {
     records = new Unk_8011C070;
     records->func_8011C048();
     lists = new Unk_8011CB30;
@@ -141,23 +135,14 @@ void Unk_801198C8::func_80119818__12Unk_801198C8() {
     dirs->func_800CB780();
 }
 
-Unk_801198C8::~Unk_801198C8() {
-    D_80129570 = NULL;
+// Loads what the used records need (directory "FX").
+inline void Unk_801198C8::func_801197B8() {
+    Unk_800CB930* dirs = D_801272F0;
+    dirs->func_800CB804("FX");
+    lists->func_8011CA24();
+    records->func_8011B21C();
+    dirs->func_800CB780();
 }
-#else
-INCLUDE_ASM("src/seg2/tu_E1810", func_801197B8__12Unk_801198C8);
 
-INCLUDE_ASM("src/seg2/tu_E1810", func_80119818__12Unk_801198C8);
-
-#if defined(VERSION_US)
-INCLUDE_RODATA("src/seg2/tu_E1810", D_800BC7C0);
-
-#endif
-INCLUDE_ASM("src/seg2/tu_E1810", _._12Unk_801198C8);
-#endif
-
-Unk_801198C8::Unk_801198C8() {
-    lists = NULL;
-    records = NULL;
-    D_80129570 = this;
-}
+// The linker filled the rest of the word after the last literal ("FX") with junk.
+RODATA_JUNK("0x00");

@@ -311,7 +311,6 @@ INCLUDE_ASM("src/seg2/tu_BE2F0", func_800F6898);
 void Unk_800F7678_Entry::func_800F6974() {
 }
 
-asm(".globl func_800F697C\n.set func_800F697C, _._18Unk_800F7678_Entry\n");
 Unk_800F7678_Entry::~Unk_800F7678_Entry() {
     if (name != NULL) {
         delete[] name;
@@ -764,7 +763,6 @@ INCLUDE_ASM("src/seg2/tu_BE2F0", func_800F785C);
 
 INCLUDE_RODATA("src/seg2/tu_BE2F0", D_800B8B68);
 
-asm(".globl func_800F7924\n.set func_800F7924, _._12Unk_800F7678\n");
 Unk_800F7678::~Unk_800F7678() {
     D_80128720 = NULL;
 }
@@ -784,10 +782,9 @@ Unk_800F7678::Unk_800F7678() {  // differs: the houses' construction loop and th
     unkB0C = 1;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_BE2F0", func_800F79A8);
+INCLUDE_ASM("src/seg2/tu_BE2F0", __12Unk_800F7678);
 #endif
 
-asm(".globl func_800F7A40\n.set func_800F7A40, _._12Unk_800F7A64\n");
 Unk_800F7A64::~Unk_800F7A64() {
 }
 

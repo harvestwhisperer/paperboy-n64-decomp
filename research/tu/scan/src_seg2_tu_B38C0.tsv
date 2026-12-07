@@ -2,18 +2,18 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800EB4E0	func_800EB4E0	156					0	0		start
 800EB57C	func_800EB57C	116	0	0	-	-	0	0		no
 800EB5F0	func_800EB5F0	116	1	1	-	-	0	0		open
-800EB664	func_800EB664	36	0	0	-	-	1	0		no
-800EB688	func_800EB688	68	0	0	shared D_800B85A8	-	1	0		no
-800EB6CC	func_800EB6CC	24	0	0	shared D_800B85A8	-	0	0		no
-800EB6E4	func_800EB6E4	12	0	0	shared D_800B85A8	-	0	0		no
-800EB6F0	func_800EB6F0	16	1	1	shared D_800B85A8	-	0	0		ro-no
-800EB700	func_800EB700	8	1	1	shared D_800B85A8	-	1	0		ro-no
-800EB708	func_800EB708	8	0	0	shared D_800B85A8	-	0	0		no
-800EB710	func_800EB710	132	1	1	shared D_800B85A8	-	0	0		ro-no
-800EB794	func_800EB794	160	0	0	shared D_800B85A8	-	0	0		no
-800EB834	func_800EB834	8	0	0	shared D_800B85A8	-	0	0		no
-800EB83C	func_800EB83C	28	0	0	shared D_800B85A8	-	0	0		no
-800EB858	func_800EB858	8	0	0	shared D_800B85A8	-	1	0		no
+800EB664	_._12Unk_800B85A8	36	0	0	-	-	1	0		no
+800EB688	__12Unk_800B85A8	68	0	0	shared _vt.12Unk_800B85A8	-	1	0		no
+800EB6CC	func_800EB6CC	24	0	0	shared _vt.12Unk_800B85A8	-	0	0		no
+800EB6E4	func_800EB6E4	12	0	0	shared _vt.12Unk_800B85A8	-	0	0		no
+800EB6F0	func_800EB6F0	16	1	1	shared _vt.12Unk_800B85A8	-	0	0		ro-no
+800EB700	func_800EB700	8	1	1	shared _vt.12Unk_800B85A8	-	1	0		ro-no
+800EB708	func_800EB708	8	0	0	shared _vt.12Unk_800B85A8	-	0	0		no
+800EB710	func_800EB710	132	1	1	shared _vt.12Unk_800B85A8	-	0	0		ro-no
+800EB794	func_800EB794	160	0	0	shared _vt.12Unk_800B85A8	-	0	0		no
+800EB834	func_800EB834	8	0	0	shared _vt.12Unk_800B85A8	-	0	0		no
+800EB83C	func_800EB83C	28	0	0	shared _vt.12Unk_800B85A8	-	0	0		no
+800EB858	func_800EB858	8	0	0	shared _vt.12Unk_800B85A8	-	1	0		no
 800EB860	func_800EB860	784	1	1	-	-	0	0		open
 800EBB70	func_800EBB70	264	1	1	-	-	0	0		open
 800EBC78	func_800EBC78	108	0	0	-	-	0	0		no
@@ -37,8 +37,8 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800EC3B8	func_800EC3B8	24	0	0	-	-	0	0		no
 800EC3D0	func_800EC3D0	16	1	1	-	-	0	0		open
 800EC3E0	func_800EC3E0	60	1	1	-	-	0	0		open
-800EC41C	func_800EC41C	36	0	0	-	-	0	0		no
-800EC440	func_800EC440	96	1	1	-	-	0	0		open
+800EC41C	_._12Unk_800EC440	36	0	0	-	-	0	0		no
+800EC440	__12Unk_800EC440	96	1	1	-	-	0	0		open
 800EC4A0	func_800EC4A0	16	1	1	-	-	0	0		open
 800EC4B0	func_800EC4B0	24	1	1	-	-	0	0		open
 800EC4C8	func_800EC4C8		0	0	-	-	0	0		no

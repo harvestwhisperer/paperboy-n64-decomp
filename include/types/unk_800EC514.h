@@ -11,7 +11,7 @@ class Unk_800EC514 {
     /* 0x4 */ s32 unk4;
     /* 0x8 */ s32 unk8;
 
-    Unk_800EC514() asm("func_800EC514");
+    Unk_800EC514() asm("__12Unk_800EC514");
     ~Unk_800EC514();
 
     void func_800EC528() asm("func_800EC528");

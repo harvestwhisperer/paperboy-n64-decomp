@@ -30,11 +30,11 @@
 | `func_800F5254` | remove all | tu_86D20 | matching | |
 | `func_800F52D8` | read an `.OCB` | tu_86D20 | matching | |
 | `func_800F52F8` | read an `.OCB` from a directory | tu_86D20 | matching | |
-| `func_800F5350` | destructor (clears `D_80128710`) | tu_86D20 | matching (as `_._12Unk_800F537C`, aliased) | `_._12Unk_800F537C` |
+| `_._12Unk_800F537C` | destructor (clears `D_80128710`) | tu_86D20 | matching (as `_._12Unk_800F537C`, aliased) | `_._12Unk_800F537C` |
 | `func_800F537C` | constructor (sets `D_80128710`) | tu_86D20 | matching | |
 
 ## Reported to the coordinator
-- Renames: `func_800F5350 -> _._12Unk_800F537C` (auto; the destructor), then drop the alias.
+- Renames: `_._12Unk_800F537C -> _._12Unk_800F537C` (auto; the destructor), then drop the alias.
 - `D_80128710` (`src/seg2/tu_CA860.h`, `void*`) is an `Unk_800F537C*`; callers cast meanwhile
   (tu_BCAA0, tu_E3450, tu_C2F00).
 - `func_800F5120` is now a method (`Unk_800F537C::func_800F5120`); the free declaration in

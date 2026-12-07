@@ -253,9 +253,3 @@ inline Unk_80109328::Unk_80109328() {
 
 inline Unk_80109328::~Unk_80109328() {
 }
-
-// The atlas names of the constructors and destructors.
-asm(".globl func_80109304\n.set func_80109304, _._12Unk_80109328\n"
-    ".globl func_80109328\n.set func_80109328, __12Unk_80109328\n"
-    ".globl func_80109388\n.set func_80109388, _._12Unk_800BB328\n"
-    ".globl func_801093AC\n.set func_801093AC, __12Unk_800BB328\n");

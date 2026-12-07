@@ -285,18 +285,18 @@ void Unk_800B8730::func_800F45E8() {
     used = 0;
 }
 
-INCLUDE_RODATA("src/seg2/tu_BA380", D_800B8730);
-
 #ifdef NON_MATCHING
-Unk_800B8730::~Unk_800B8730() {  // differs: matches; needs its atlas name (_._12Unk_800B8730)
+Unk_800B8730::~Unk_800B8730() {  // differs: matches, but compiled here the key function makes the
+    // compiler emit the vtable and an out-of-line copy of the inline index() the ROM lacks
     D_801286E0 = NULL;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_BA380", func_800F461C);
+INCLUDE_RODATA("src/seg2/tu_BA380", _vt.12Unk_800B8730);
+
+INCLUDE_ASM("src/seg2/tu_BA380", _._12Unk_800B8730);
 #endif
 
-#ifdef NON_MATCHING
-Unk_800B8730::Unk_800B8730() {  // differs: matches; needs _vt.12Unk_800B8730 (D_800B8730)
+Unk_800B8730::Unk_800B8730() {
     D_801286E0 = this;
     used = 0;
     unk4D4 = 0;
@@ -304,9 +304,6 @@ Unk_800B8730::Unk_800B8730() {  // differs: matches; needs _vt.12Unk_800B8730 (D
     unk4DC = NULL;
     unk4E0 = NULL;
 }
-#else
-INCLUDE_ASM("src/seg2/tu_BA380", func_800F4648);
-#endif
 
 Unk_800B8BC8* Unk_800B8730::func_800F469C() {
     return unk4DC;

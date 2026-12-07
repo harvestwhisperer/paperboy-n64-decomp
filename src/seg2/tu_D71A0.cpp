@@ -216,6 +216,3 @@ void Unk_800BB8A0::vfunc3() {
 void Unk_800BB8A0::func_8010F680(Unk_80113180* path) {
     this->path = path;
 }
-
-// The destructor's atlas name.
-asm(".globl func_8010F50C\n.set func_8010F50C, _._12Unk_800BB8A0\n");

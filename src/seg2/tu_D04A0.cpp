@@ -62,7 +62,3 @@ void Unk_800BB018::vfunc57() {
 Unk_800BC580* Unk_800BB018::func_80108318() {
     return carried;
 }
-
-// The destructor's atlas name; the base destructor's asm name.
-asm(".globl func_80108184\n.set func_80108184, _._12Unk_800BB018\n"
-    ".set _._12Unk_800B9300, func_80101DDC\n");

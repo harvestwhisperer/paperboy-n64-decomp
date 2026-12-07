@@ -18,10 +18,10 @@
 |---|---|---|---|---|
 | `func_8010CF90` | makes a behaviour of a kind | tu_C2F00? | matching | |
 | `func_8010D1F4` | clears `D_80129020` | | matching | |
-| `func_8010D200` | destructor (clears `D_80129020`) | | matching (`.set` alias) | `_._12Unk_8010D22C` |
-| `func_8010D22C` | constructor (sets `D_80129020`) | | matching (asm label) | `__12Unk_8010D22C` |
+| `_._12Unk_8010D22C` | destructor (clears `D_80129020`) | | matching (`.set` alias) | `_._12Unk_8010D22C` |
+| `__12Unk_8010D22C` | constructor (sets `D_80129020`) | | matching (asm label) | `__12Unk_8010D22C` |
 | `func_8010D23C` | deletes a behaviour | | matching | |
 | `func_8010D274` | nothing | | matching | |
 
 ## Reported to the coordinator
-- Renames (auto): `func_8010D200 -> _._12Unk_8010D22C`, `func_8010D22C -> __12Unk_8010D22C`.
+- Renames (auto): `_._12Unk_8010D22C -> _._12Unk_8010D22C`, `__12Unk_8010D22C -> __12Unk_8010D22C`.

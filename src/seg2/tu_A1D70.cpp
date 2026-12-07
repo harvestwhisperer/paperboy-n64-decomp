@@ -97,25 +97,16 @@ INCLUDE_ASM("src/seg2/tu_A1D70", func_800D9B94);
 INCLUDE_RODATA("src/seg2/tu_A1D70", D_800B612C);
 
 #endif
-#ifdef NON_MATCHING
-Unk_800D9EF4::~Unk_800D9EF4() {  // differs: matches; needs its atlas name (_._12Unk_800D9EF4)
+Unk_800D9EF4::~Unk_800D9EF4() {
 }
 
-Unk_800D9EF4::Unk_800D9EF4() {  // differs: matches; needs its atlas name (__12Unk_800D9EF4)
+Unk_800D9EF4::Unk_800D9EF4() {
     kind = 0x100;
     value = 0;
     used = 0;
     key = 0;
     value2 = -1;
 }
-#else
-INCLUDE_ASM("src/seg2/tu_A1D70", func_800D9ED0);
-
-INCLUDE_ASM("src/seg2/tu_A1D70", func_800D9EF4);
-// The compiler's names for the constructor and destructor until the atlas has them.
-asm(".globl _._12Unk_800D9EF4\n.set _._12Unk_800D9EF4, func_800D9ED0\n"
-    ".globl __12Unk_800D9EF4\n.set __12Unk_800D9EF4, func_800D9EF4\n");
-#endif
 
 Unk_800D9EF4* Unk_800DA074::func_800D9F18(u8 index) {
     return &entries[index];
@@ -134,19 +125,11 @@ void Unk_800DA074::func_800D9FB4(u8 count) {
     this->count = count;
 }
 
-#ifdef NON_MATCHING
-Unk_800DA074::~Unk_800DA074() {  // differs: matches; needs its atlas name (_._12Unk_800DA074)
+Unk_800DA074::~Unk_800DA074() {
 }
 
-Unk_800DA074::Unk_800DA074() {  // differs: matches; needs its atlas name (__12Unk_800DA074)
+Unk_800DA074::Unk_800DA074() {
     entries = NULL;
     count = 0;
     kind = 0x101;
 }
-#else
-INCLUDE_ASM("src/seg2/tu_A1D70", func_800DA050);
-
-INCLUDE_ASM("src/seg2/tu_A1D70", func_800DA074);
-asm(".globl _._12Unk_800DA074\n.set _._12Unk_800DA074, func_800DA050\n"
-    ".globl __12Unk_800DA074\n.set __12Unk_800DA074, func_800DA074\n");
-#endif

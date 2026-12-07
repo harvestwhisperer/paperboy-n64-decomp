@@ -1035,12 +1035,8 @@ void Unk_800EF238::func_800EF170() {
     }
 }
 
-#ifdef NON_MATCHING
-Unk_800EF238::~Unk_800EF238() {  // differs: matches; needs its atlas name (_._12Unk_800EF238)
+Unk_800EF238::~Unk_800EF238() {
 }
-#else
-INCLUDE_ASM("src/seg2/tu_B4920", func_800EF1CC);
-#endif
 
 Unk_800EF238::Unk_800EF238() : unk0(0), unk4(0) {
 }
@@ -1096,12 +1092,12 @@ s32 Unk_800EFF10::func_800EF3F4(Unk_800B8BC8* a, Unk_800B8BC8* b) {
 // The out-of-line copies of Unk_800EF4EC's inline members (header), which keep their atlas
 // names until they are renamed (func_800EF490__12Unk_800EF4EC, func_800EF498__12Unk_800EF4EC,
 // set__12Unk_800EF4ECl, _._12Unk_800EF4EC, __12Unk_800EF4EC; then #pragma implementation).
-INCLUDE_ASM("src/seg2/tu_B4920", func_800EF490);
+INCLUDE_ASM("src/seg2/tu_B4920", func_800EF490__12Unk_800EF4EC);
 
-INCLUDE_ASM("src/seg2/tu_B4920", func_800EF498);
+INCLUDE_ASM("src/seg2/tu_B4920", func_800EF498__12Unk_800EF4EC);
 
-INCLUDE_ASM("src/seg2/tu_B4920", func_800EF4A0);
+INCLUDE_ASM("src/seg2/tu_B4920", set__12Unk_800EF4ECl);
 
-INCLUDE_ASM("src/seg2/tu_B4920", func_800EF4C8);
+INCLUDE_ASM("src/seg2/tu_B4920", _._12Unk_800EF4EC);
 
-INCLUDE_ASM("src/seg2/tu_B4920", func_800EF4EC);
+INCLUDE_ASM("src/seg2/tu_B4920", __12Unk_800EF4EC);

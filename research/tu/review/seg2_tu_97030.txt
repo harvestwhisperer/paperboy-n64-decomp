@@ -35,8 +35,8 @@ no | func_800CFA4C | 800CFA4C | 0x20 | - | - | tu_BD9A0:2 | - | - | 0 | - | - | 
 no | func_800CFA6C | 800CFA6C | 0x78 | - | - | tu_86D20:1 | - | tu_BE2F0 | 0 | -; shared 3 | - | -
 no | func_800CFAE4 | 800CFAE4 | 0x58 | - | - | tu_85BC0:3 tu_88A80:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 tu_A2C70:1 tu_B2220:4 tu_CA860:3 | - | tu_9D0B0 | 0 | -; shared 2 | - | -
 no | func_800CFB3C | 800CFB3C | 0x14 | - | - | tu_85BC0:1 tu_98F50:2 tu_9E530:1 tu_B2220:1 tu_C2F00:1 tu_CA860:18 | - | - | 0 | -; shared 1 | - | -
-ro-no ro:align da:- | func_800CFB50 | 800CFB50 | 0x50 | - | - | tu_86D20:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
-ro-no ro:align da:- | func_800CFBA0 | 800CFBA0 | 0x84 | - | - | tu_86D20:1 | - | - | 1 | -; shared 1 | - | -
-no | func_800CFC24 | 800CFC24 | 0x34 | - | - | tu_C2F00:1 | - | - | 0 | - | - | -
-no | func_800CFC58 | 800CFC58 | 0x24 | - | - | tu_B38C0:1 tu_C2F00:1 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
-no | func_800CFC7C | 800CFC7C | 0x28 | - | - | tu_B38C0:1 tu_C2F00:1 | - | - | 0 | - | - | -
+ro-no ro:align da:- | _._12Unk_800CFBA0 | 800CFB50 | 0x50 | - | - | tu_86D20:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
+ro-no ro:align da:- | __12Unk_800CFBA0 | 800CFBA0 | 0x84 | - | - | tu_86D20:1 | - | - | 1 | -; shared 1 | - | -
+no | func_800CFC24__12Unk_800CFC7CP12Unk_800CFC7C | 800CFC24 | 0x34 | - | - | tu_C2F00:1 | - | - | 0 | - | - | -
+no | _._12Unk_800CFC7C | 800CFC58 | 0x24 | - | - | tu_B38C0:1 tu_C2F00:1 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
+no | __12Unk_800CFC7C | 800CFC7C | 0x28 | - | - | tu_B38C0:1 tu_C2F00:1 | - | - | 0 | - | - | -

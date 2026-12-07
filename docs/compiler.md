@@ -512,9 +512,9 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   not: a widely included header with such a body explains the unused "NULL" at the head of many
   TUs' `.rodata`; bodies with literals belong where only their TU sees them (tu_B00E0).
 - `strcpy(field, "TT1")` is expanded inline; the ROM's `jal strcpy` with a constant source came
-  from a `static inline` setter taking the string as a parameter (`func_800E893C`).
+  from a `static inline` setter taking the string as a parameter (`func_800E893C__12Unk_800E84B4l`).
 - `p->field = f()` with `p` a global loads `p` after the call; the ROM's load into a saved
-  register before the call came from `T* p = global; p->field = f();` (`func_800E893C`).
+  register before the call came from `T* p = global; p->field = f();` (`func_800E893C__12Unk_800E84B4l`).
 - A search loop whose found pointer the ROM copies to another saved register (`addu $s3, $s0`)
   before the compare is written with a `static inline` accessor returning `&entries[i]`
   (`func_800D8A64`, `func_800D8B50`).
@@ -630,7 +630,7 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   as members; a base's destructor is passed the caller's flags instead, a second base gets 0
   (`Unk_80111504`, tu_D9810).
 - `.set alias, undefined_symbol` (a compiler name for another TU's asm function, e.g.
-  `_._12Unk_800B9300 = func_80101DDC`) resolves inside the one object only and is not exported:
+  `_._12Unk_800B9300 = _._12Unk_800B9300`) resolves inside the one object only and is not exported:
   repeat it in every TU that needs it (tu_D01A0 .. tu_D04A0).
 - A message object built in a named local and passed by value to a global's method loads the
   global after the argument copy only when it is read through a `static inline` getter
@@ -657,6 +657,6 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - `p->x *= s` written through an inline helper taking the vector's address (`vec3_scale(&v, s)`,
   `vec2_scale`) gives the ROM's `addiu $a1, $sp, N` and `lwc1 4($a1)` loads, and loads the
   scale literal first (`func_8010DE90`, `func_801083D0`); likewise `vec3_add`, `vec3_sub`,
-  `vec3_clear` (stores z, y, x through the pointer) (`func_8010DF50`, `func_8010F530`).
+  `vec3_clear` (stores z, y, x through the pointer) (`func_8010DF50`, `__12Unk_800BB8A0`).
 - A distance written through `static inline f32 vec3_dist(Vec3f* a, Vec3f* b)` with the squared
   terms in their own locals gives the ROM's `sqrt.s`/`sqrtf` sequence (`func_80107E70`).

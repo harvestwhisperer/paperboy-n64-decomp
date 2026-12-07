@@ -1,9 +1,9 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80107E70	func_80107E70	156					0	0		start
-80107F0C	func_80107F0C	36	0	0	-	-	1	0		no
-80107F30	func_80107F30	52	1	1	shared D_800BAC50	-	1	0		ro-no
-80107F64	func_80107F64	28	0	0	shared D_800BAC50	-	1	0		no
-80107F80	func_80107F80	28	1	1	shared D_800BAC50	-	1	0		ro-no
-80107F9C	func_80107F9C	48	0	0	shared D_800BAC50	-	1	0		no
+80107F0C	_._12Unk_800BAC50	36	0	0	-	-	1	0		no
+80107F30	__12Unk_800BAC50	52	1	1	shared _vt.12Unk_800BAC50	-	1	0		ro-no
+80107F64	func_80107F64	28	0	0	shared _vt.12Unk_800BAC50	-	1	0		no
+80107F80	func_80107F80	28	1	1	shared _vt.12Unk_800BAC50	-	1	0		ro-no
+80107F9C	func_80107F9C	48	0	0	shared _vt.12Unk_800BAC50	-	1	0		no
 80107FCC	func_80107FCC	32	0	0	-	-	0	0		no
 80107FEC	func_80107FEC		0	0	-	-	0	0		no

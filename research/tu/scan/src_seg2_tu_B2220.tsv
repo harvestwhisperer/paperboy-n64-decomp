@@ -34,5 +34,5 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800EAD4C	func_800EAD4C	48	0	0	-	-	0	0		no
 800EAD7C	func_800EAD7C	8	0	0	-	-	0	0		no
 800EAD84	func_800EAD84	32	0	0	-	-	0	0		no
-800EADA4	func_800EADA4	44	0	0	-	-	0	0		no
+800EADA4	_._12Unk_800EADD0	44	0	0	-	-	0	0		no
 800EADD0	func_800EADD0		1	1	-	-	0	0		open

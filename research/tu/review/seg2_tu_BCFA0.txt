@@ -16,5 +16,5 @@ no | func_800F5218 | 800F5218 | 0x3C | - | - | - | - | - | 0 | - | - | -
 no | func_800F5254 | 800F5254 | 0x84 | - | - | tu_86D20:1 | func_800F4D54 | _op_vdel | 0 | - | - | -
 no | func_800F52D8 | 800F52D8 | 0x20 | - | - | tu_86D20:1 | - | tu_8E850 | 0 | - | - | -
 no | func_800F52F8 | 800F52F8 | 0x58 | - | - | tu_86D20:1 | - | tu_8E850 tu_93B60 | 0 | -; shared 1 | - | -
-open ro:- da:- | func_800F5350 | 800F5350 | 0x2C | - | - | tu_86D20:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
+open ro:- da:- | _._12Unk_800F537C | 800F5350 | 0x2C | - | - | tu_86D20:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
 no | func_800F537C | 800F537C | 0x1C | - | - | tu_86D20:1 | - | - | 0 | -; shared 1 | - | -

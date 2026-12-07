@@ -100,21 +100,15 @@ void Unk_800B1CB0::vfunc4() {
     }
     if (unk24 != NULL) {
         unk24->func_800EAD7C();
-        if (unk24 != NULL) {
-            func_800EADA4(unk24, 3);
-        }
+        delete unk24;
     }
     ldb->func_800CFE9C();
     delete ldb;
-    if (unk18 != NULL) {
-        func_800D9898(unk18, 3);
-    }
+    delete unk18;
     ui->func_800DE930();
     delete ui;
     func_80113FE0(unk1C);
-    if (unk1C != NULL) {
-        func_8011587C(unk1C, 3);
-    }
+    delete unk1C;
     delete names;
     Unk_800B1B40::vfunc4();
 }

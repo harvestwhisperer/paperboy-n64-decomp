@@ -29,6 +29,3 @@ inline void Unk_800BB700::vfunc4(s32 dt) {
     pos.z += t * speed;
     e->vfunc32(&pos, 1);
 }
-
-// The destructor's atlas name.
-asm(".globl func_8010E2A0\n.set func_8010E2A0, _._12Unk_800BB700\n");

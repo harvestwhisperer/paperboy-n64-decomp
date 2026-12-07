@@ -204,13 +204,9 @@ Unk_800EFEBC::Unk_800EFEBC() {
     func_800EFE30();
 }
 
-#ifdef NON_MATCHING
-Unk_800EFF10::~Unk_800EFF10() {  // differs: matches; needs its atlas name (_._12Unk_800EFF10)
+Unk_800EFF10::~Unk_800EFF10() {
     D_801286B0 = NULL;
 }
-#else
-INCLUDE_ASM("src/seg2/tu_B78F0", func_800EFEE4);
-#endif
 
 Unk_800EFF10::Unk_800EFF10() {
     D_801286B0 = this;

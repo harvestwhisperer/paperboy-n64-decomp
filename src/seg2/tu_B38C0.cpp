@@ -50,25 +50,15 @@ void Unk_800B85A8::func_800EB5F0() {
     }
 }
 
-INCLUDE_RODATA("src/seg2/tu_B38C0", D_800B85A8);
-
-#ifdef NON_MATCHING
-Unk_800B85A8::~Unk_800B85A8() {  // differs: matches; needs its atlas name (_._12Unk_800B85A8)
+Unk_800B85A8::~Unk_800B85A8() {
 }
-#else
-INCLUDE_ASM("src/seg2/tu_B38C0", func_800EB664);
-#endif
 
-#ifdef NON_MATCHING
-Unk_800B85A8::Unk_800B85A8() {  // differs: matches; needs _vt.12Unk_800B85A8 (D_800B85A8)
+Unk_800B85A8::Unk_800B85A8() {
     items = NULL;
     capacity = 0;
     count = 0;
     unk18 = NULL;
 }
-#else
-INCLUDE_ASM("src/seg2/tu_B38C0", func_800EB688);
-#endif
 
 Unk_800B8BC8* Unk_800B85A8::func_800EB6CC(u32 i) {
     return items[i];
@@ -122,9 +112,8 @@ void Unk_800B85A8::func_800EB83C() {
 void Unk_800B85A8::vfunc6() {
 }
 
-#ifdef NON_MATCHING
 // Frees every array (the script arrays belong to the cache) and zeroes the counts.
-void Unk_800EC440::func_800EB860() {  // differs: matches; element destructors need atlas names
+void Unk_800EC440::func_800EB860() {
     if (unk18 != NULL) {
         unk18->func_800F7A74();
         delete unk18;
@@ -184,9 +173,6 @@ void Unk_800EC440::func_800EB860() {  // differs: matches; element destructors n
         delete[] unk14;
     }
 }
-#else
-INCLUDE_ASM("src/seg2/tu_B38C0", func_800EB860);
-#endif
 
 // The array setters below allocate from seg3's heap while it is free (D_801258DC), else from
 // the current heap.
@@ -383,12 +369,8 @@ Unk_800EAEE4* Unk_800EC440::func_800EC3E0(s32 token) {
     return NULL;
 }
 
-#ifdef NON_MATCHING
-Unk_800EC440::~Unk_800EC440() {  // differs: matches; needs its atlas name (_._12Unk_800EC440)
+Unk_800EC440::~Unk_800EC440() {
 }
-#else
-INCLUDE_ASM("src/seg2/tu_B38C0", func_800EC41C);
-#endif
 
 Unk_800EC440::Unk_800EC440() {
     scriptsA = NULL;

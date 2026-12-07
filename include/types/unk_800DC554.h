@@ -9,7 +9,7 @@ class Unk_800CC5A0;
 class Unk_801158A8;
 struct Unk_800C3A18;
 
-// tu_A2C70: the round's HUD (constructor func_800DC554, one instance D_80127AD0), owned by the
+// tu_A2C70: the round's HUD (constructor __12Unk_800DC554, one instance D_80127AD0), owned by the
 // screen manager (Unk_800B6950::hud): score, time, papers, power-ups, the medal and the
 // "READY/SET/GO" count, drawn on the UI elements it finds by name (func_800DC418).
 class Unk_800DC554 {
@@ -39,7 +39,7 @@ class Unk_800DC554 {
     /* 0x54 */ Unk_800B8BC8* scor;  // "SCOR"
     /* 0x58 */ Unk_800B8BC8* time;  // "TIME"
 
-    Unk_800DC554() asm("func_800DC554");
+    Unk_800DC554() asm("__12Unk_800DC554");
     ~Unk_800DC554();
 
     void func_800DA890() asm("func_800DA890");

@@ -9,5 +9,5 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800EFCE4	func_800EFCE4	332	0	0	align	-	2	0		no
 800EFE30	func_800EFE30	140	1	1	align	-	1	0		ro-no
 800EFEBC	func_800EFEBC	40	0	0	-	-	0	0		no
-800EFEE4	func_800EFEE4	44	0	0	-	-	0	0		no
+800EFEE4	_._12Unk_800EFF10	44	0	0	-	-	0	0		no
 800EFF10	func_800EFF10		1	1	-	-	0	0		open

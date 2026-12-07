@@ -1,8 +1,8 @@
 # src/seg2/tu_B3770  us rom B3770-B38B8  vram 800EB390-800EB4D8  7 functions
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | func_800EB390 | 800EB390 | 0x14 | - | - | tu_CA860:2 | - | - | 0 | - | - | -
-no | func_800EB3A4 | 800EB3A4 | 0x24 | - | - | tu_BCAA0:1 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
-no | func_800EB3C8 | 800EB3C8 | 0x10 | - | - | tu_BCAA0:1 | - | - | 0 | - | - | 1: tu_BE2F0
+no | _._12Unk_800EB46C | 800EB3A4 | 0x24 | - | - | tu_BCAA0:1 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
+no | __12Unk_800EB46C | 800EB3C8 | 0x10 | - | - | tu_BCAA0:1 | - | - | 0 | - | - | 1: tu_BE2F0
 no | func_800EB3D8 | 800EB3D8 | 0x4C | - | - | tu_BCAA0:1 | - | _op_vdel | 0 | - | - | -
 no | func_800EB424 | 800EB424 | 0x48 | - | - | tu_102110:1 tu_103CB0:1 tu_967F0:2 tu_9F7C0:3 tu_AFA30:3 tu_B1680:2 tu_C2F00:2 tu_FE010:1 tu_FE880:5 tu_FF910:7 | - | - | 0 | - | - | -
 no | func_800EB46C | 800EB46C | 0x18 | - | - | tu_8F080:1 | - | - | 0 | - | - | 1: tu_BE2F0

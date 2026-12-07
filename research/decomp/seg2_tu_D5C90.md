@@ -9,8 +9,8 @@
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `func_8010D8B0` | destructor | | matching (`.set` alias) | `_._12Unk_8010D8D4` |
-| `func_8010D8D4` | constructor (kind 0x31) | tu_D5370 | matching (asm label) | `__12Unk_8010D8D4` |
+| `_._12Unk_8010D8D4` | destructor | | matching (`.set` alias) | `_._12Unk_8010D8D4` |
+| `__12Unk_8010D8D4` | constructor (kind 0x31) | tu_D5370 | matching (asm label) | `__12Unk_8010D8D4` |
 
 ## Reported to the coordinator
-- Renames (auto): `func_8010D8B0 -> _._12Unk_8010D8D4`, `func_8010D8D4 -> __12Unk_8010D8D4`.
+- Renames (auto): `_._12Unk_8010D8D4 -> _._12Unk_8010D8D4`, `__12Unk_8010D8D4 -> __12Unk_8010D8D4`.

@@ -17,13 +17,13 @@
 |---|---|---|---|---|
 | `func_800F1C40` | add an object, give it `arg` (its 0x4) | 10 TUs (tu_BA380, tu_C2F00, tu_CA860, UI) | matching | |
 | `func_800F1D78` | an object's rank among those with flag 0x800 (0xFF if absent) | none | matching | |
-| `func_800F1E1C` | free one object | tu_A2C70, tu_BA380 | NON_MATCHING tier 1: matches; `delete` calls `_._12Unk_800F1B78` (still `func_800F1B54`) | |
+| `func_800F1E1C` | free one object | tu_A2C70, tu_BA380 | NON_MATCHING tier 1: matches; `delete` calls `_._12Unk_800F1B78` (still `_._12Unk_800F1B78`) | |
 | `func_800F1EA0` | free all | tu_86D20 | NON_MATCHING tier 1: likewise | |
 | `func_800F1F4C` | empty | tu_86D20 | matching | |
-| `func_800F1F54` | destructor (clears `D_801286D0`) | tu_86D20 | NON_MATCHING tier 1: matches; needs its atlas name | `_._12Unk_800F1F80` |
-| `func_800F1F80` | constructor (sets `D_801286D0`) | tu_86D20 | matching | `__12Unk_800F1F80` |
+| `_._12Unk_800F1F80` | destructor (clears `D_801286D0`) | tu_86D20 | NON_MATCHING tier 1: matches; needs its atlas name | `_._12Unk_800F1F80` |
+| `__12Unk_800F1F80` | constructor (sets `D_801286D0`) | tu_86D20 | matching | `__12Unk_800F1F80` |
 
 ## Reported to the coordinator
-- Renames: `func_800F1F54 _._12Unk_800F1F80 auto`, `func_800F1F80 __12Unk_800F1F80 auto`;
-  for tu_B8300 (R1): `func_800F1B54 _._12Unk_800F1B78`, `func_800F1B78 __12Unk_800F1B78`.
+- Renames: `_._12Unk_800F1F80 _._12Unk_800F1F80 auto`, `__12Unk_800F1F80 __12Unk_800F1F80 auto`;
+  for tu_B8300 (R1): `_._12Unk_800F1B78 _._12Unk_800F1B78`, `__12Unk_800F1B78 __12Unk_800F1B78`.
 - `unk_800F1B78.h` is a stand-in for R1's class.

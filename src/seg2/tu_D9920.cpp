@@ -777,6 +777,3 @@ Unk_80113180::Unk_80113180() {
     unk4 = 1.0f;
     tension = -0.25f;
 }
-
-// The destructor's atlas name.
-asm(".globl func_801130E8\n.set func_801130E8, _._12Unk_80113180\n");

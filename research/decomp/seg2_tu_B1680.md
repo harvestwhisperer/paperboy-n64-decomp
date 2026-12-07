@@ -10,7 +10,7 @@
   Slots 60-62 send events 0x7A, 0x7B, 0x58 to `D_80127970` (`func_800D8A64`).
 - Strings: "NULL" (unreferenced, stays a stub), "EOVAL", "BY", "SBBY", "BYWV".
 - Data owned: `.rodata` "NULL", the literals of `func_800E92A0`/`func_800E94E8` (still asm),
-  the vtable `D_800B7B50` (77 words: the slot after 76 is junk).
+  the vtable `_vt.12Unk_800B7B50` (77 words: the slot after 76 is junk).
 - Types: `include/types/unk_800B7B50.h` (`#pragma interface` keeps the vtable asm until the
   renames); stand-ins `unk_800B7570.h` (U1's), changes to R3's `unk_800B8BC8.h`/`unk_800B9300.h`.
 - Emission: the overrides in ROM order, the vtable, destructor and constructor, slots 24/26/57,
@@ -25,12 +25,12 @@
 | `func_800E94E8` | the character animation of "BY"/"SBBY"/"BYWV" items | slot 57 | NON_MATCHING tier 1 (s0/s1) | |
 | `func_800E9628` | slot 62: animations 0xB7 (play) and 0x4D (blend), event 0x58 | vtable | matching | |
 | `func_800E96F8`, `func_800E9738` | slots 61/60: events 0x7B/0x7A | vtable | matching | |
-| `func_800E9778`, `func_800E979C` | destructor, constructor (sets flags bit 0) | hub | NON_MATCHING tier 1: needs atlas names | `_._12Unk_800B7B50`, `__12Unk_800B7B50` |
+| `_._12Unk_800B7B50`, `__12Unk_800B7B50` | destructor, constructor (sets flags bit 0) | hub | NON_MATCHING tier 1: needs atlas names | `_._12Unk_800B7B50`, `__12Unk_800B7B50` |
 | `func_800E97D8` | slot 24: base's | vtable | matching | |
 | `func_800E97F4` | slot 26 (dt): the model's vfunc3(dt) | vtable | matching | |
 | `func_800E9824` | slot 57: base's, then the model's animation 0 (flag 0x10000) and the character animation | vtable | matching | |
 | `func_800E9880`..`func_800E98D8` | slots 74..63: empty or `return 1` | vtable | matching | |
 
 ## Reported to the coordinator
-- Renames: `func_800E9778 -> _._12Unk_800B7B50`, `func_800E979C -> __12Unk_800B7B50`,
-  `D_800B7B50 -> _vt.12Unk_800B7B50` (auto).
+- Renames: `_._12Unk_800B7B50 -> _._12Unk_800B7B50`, `__12Unk_800B7B50 -> __12Unk_800B7B50`,
+  `_vt.12Unk_800B7B50 -> _vt.12Unk_800B7B50` (auto).

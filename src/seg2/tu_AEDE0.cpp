@@ -258,12 +258,8 @@ void Unk_800B72C0::vfunc62() {
     events->func_800D8A64((const char*)func_800E79BC(), 0x58, 0);
 }
 
-INCLUDE_RODATA("src/seg2/tu_AEDE0", D_800B72C0);
+INCLUDE_RODATA("src/seg2/tu_AEDE0", _vt.12Unk_800B72C0);
 
-INCLUDE_RODATA("src/seg2/tu_AEDE0", D_800B731C);
-
-#ifdef NON_MATCHING
-// differs: matches; needs its atlas name (__12Unk_800B72C0, _vt.12Unk_800B72C0)
 Unk_800B72C0::Unk_800B72C0() {
     cursor = 0;
     freePages = 0;
@@ -272,9 +268,6 @@ Unk_800B72C0::Unk_800B72C0() {
     state = -1;
     unk3A4 = 1;
 }
-#else
-INCLUDE_ASM("src/seg2/tu_AEDE0", func_800E7370);
-#endif
 
 void Unk_800B72C0::vfunc24() {
     Unk_800B7570::vfunc24();
@@ -356,10 +349,5 @@ void Unk_800B72C0::vfunc61() {
     unk398 = 0;
 }
 
-#ifdef NON_MATCHING
-// differs: matches; needs its atlas name (_._12Unk_800B72C0)
 Unk_800B72C0::~Unk_800B72C0() {
 }
-#else
-INCLUDE_ASM("src/seg2/tu_AEDE0", func_800E7620);
-#endif

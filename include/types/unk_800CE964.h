@@ -3,13 +3,13 @@
 
 #include "common.h"
 
-// A class tu_967F0 defines only an empty destructor of (func_800CE8FC); nothing in the ROM
+// A class tu_967F0 defines only an empty destructor of (_._12Unk_800CE8FC); nothing in the ROM
 // constructs or deletes one.
 struct Unk_800CE8FC {
     ~Unk_800CE8FC();
 };
 
-// The 0x14-byte member at Unk_800CE964::unk90 (built by func_800CE920, cleared by
+// The 0x14-byte member at Unk_800CE964::unk90 (built by __12Unk_800CE920, cleared by
 // func_800CE944).
 struct Unk_800CE920 {
     /* 0x00 */ u8 unk0;
@@ -21,7 +21,7 @@ struct Unk_800CE920 {
     /* 0x0C */ s32 unkC;
     /* 0x10 */ u8 unk10;
 
-    Unk_800CE920() asm("func_800CE920");
+    Unk_800CE920() asm("__12Unk_800CE920");
     void func_800CE944() asm("func_800CE944");
 };
 SIZE_ASSERT(Unk_800CE920, 0x14);

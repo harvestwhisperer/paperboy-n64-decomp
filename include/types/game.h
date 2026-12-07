@@ -73,7 +73,7 @@ SIZE_ASSERT(Unk_800E69AC_Save, 0xB0C);
 class Unk_800050C0;
 class Unk_800051A0;
 
-// tu_AC440: the Controller Pak menus' saving and loading (constructor func_800E69AC, one
+// tu_AC440: the Controller Pak menus' saving and loading (constructor __12Unk_800E69AC, one
 // instance D_80127954, GameSubContext::unkA0): finds the first controller with a pak, saves the
 // game to "PBOY.1" or loads it, and picks the screen (Unk_800B6950::func_800DE8F4) that tells
 // the player how it went.

@@ -47,9 +47,9 @@
 | `func_800D5C74` | start rumble | | NON_MATCHING tier 2 | |
 | `func_800D5D3C` | whether port 0 has a rumble pak | | matching | |
 | `func_800D5DB8` | clear every handler's queue | | matching | |
-| `func_800D5E04` | destructor | | matching (alias) | `_._12Unk_800D5E54` |
-| `func_800D5E54` | constructor (asm label) | `tu_86D20` | matching | `__12Unk_800D5E54` |
-| `func_800D5E90`, `func_800D5EB4` | the port's destructor / constructor | | matching (alias) | `_._17Unk_800D5E54_Port`, `__17Unk_800D5E54_Port` |
+| `_._12Unk_800D5E54` | destructor | | matching (alias) | `_._12Unk_800D5E54` |
+| `__12Unk_800D5E54` | constructor (asm label) | `tu_86D20` | matching | `__12Unk_800D5E54` |
+| `_._17Unk_800D5E54_Port`, `__17Unk_800D5E54_Port` | the port's destructor / constructor | | matching (alias) | `_._17Unk_800D5E54_Port`, `__17Unk_800D5E54_Port` |
 
 ## Open questions
 - The flags reloads with `offset + this` addresses in the port functions suggest an accessor

@@ -52,7 +52,3 @@ inline Unk_800BB740::Unk_800BB740() {
     obj = NULL;
     rate = 1.0f;
 }
-
-// The atlas names of the constructor and destructor.
-asm(".globl func_8010E3D0\n.set func_8010E3D0, _._12Unk_800BB740\n"
-    ".globl func_8010E3F4\n.set func_8010E3F4, __12Unk_800BB740\n");

@@ -483,14 +483,9 @@ void Unk_800EADD0::func_800EAD84(s32 arg) {
     player = D_80128FD8;
 }
 
-#ifdef NON_MATCHING
-// differs: matches; needs its atlas name (_._12Unk_800EADD0)
 Unk_800EADD0::~Unk_800EADD0() {
     D_80128630 = NULL;
 }
-#else
-INCLUDE_ASM("src/seg2/tu_B2220", func_800EADA4);
-#endif
 
 Unk_800EADD0::Unk_800EADD0() {
     D_80128630 = this;

@@ -110,7 +110,7 @@ INCLUDE_ASM("src/seg2/tu_94AA0", func_800CC6C0);
 // Unloads: in game mode 5 (unless unk168/unk164/unk5F0) keeps the level's slots, then frees the
 // level objects and the table.
 #ifdef NON_MATCHING
-void Unk_800B4860::func_800CC924() {  // differs: matches; needs the atlas name of func_800F7924 (_._12Unk_800F7678)
+void Unk_800B4860::func_800CC924() {  // differs: the ROM passes 0 in $a1 to func_800F6D74 (declared without arguments)
     GameSubContext* sub = D_8006AB10;
     u32 i;
 

@@ -33,11 +33,6 @@
 #include "src/main/tu_DD50.h"
 #include "src/main/tu_4BF90.h"
 
-// The other TUs' destructors under their atlas names until the atlas has the compiler's.
-asm(".set _._12Unk_80113180, func_801130E8\n"
-    ".set _._12Unk_801113AC, func_80111368\n"
-    ".set _._12Unk_800F097C, func_800F0958\n");
-
 // Releases everything the object holds: effects, children, world object, arrays, sounds.
 void Unk_800B8BC8::vfunc24() {
     Unk_800BC3F0* factory;
@@ -619,9 +614,7 @@ void Unk_800B8BC8::func_800F95D4(ColorRGBA* colors, u32 count) {
     }
 }
 
-INCLUDE_RODATA("src/seg2/tu_BFF50", D_800B8BC8);
-// The compiler's name for the vtable the constructor stores.
-asm(".set _vt.12Unk_800B8BC8, D_800B8BC8");
+INCLUDE_RODATA("src/seg2/tu_BFF50", _vt.12Unk_800B8BC8);
 
 // Shows the debug sphere ("GSPH") of radius `radius` at `pos`.
 void Unk_800B8BC8::func_800F96A4(Vec3f* pos, f32 radius) {
@@ -768,7 +761,6 @@ void Unk_800B8BC8::vfunc22() {  // differs: the second copy's arguments set in t
 #else
 INCLUDE_ASM("src/seg2/tu_BFF50", func_800F9BF8);
 #endif
-
 
 void Unk_800B8BC8::func_800F9C88(u8 count) {
     numValues = count;
@@ -1054,12 +1046,8 @@ void Unk_800B8BC8::vfunc23(Unk_800BC580* obj) {
     }
 }
 
-#ifdef NON_MATCHING
-Unk_800B8BC8::~Unk_800B8BC8() {  // differs: matches; needs its atlas name (_._12Unk_800B8BC8)
+Unk_800B8BC8::~Unk_800B8BC8() {
 }
-#else
-INCLUDE_ASM("src/seg2/tu_BFF50", func_800FA684);
-#endif
 
 Unk_800B8BC8::Unk_800B8BC8() : obj(NULL), effects(NULL), props(NULL), desc(NULL), items(NULL), spheres(NULL), blobs(NULL), values(NULL), children(NULL), next(NULL), parent(NULL), numChildren(0), flags(GAMEOBJ_ACTIVE | GAMEOBJ_SOUND_4 | GAMEOBJ_LISTED) {
     unkC8 = 0xA0;

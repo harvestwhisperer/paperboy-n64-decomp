@@ -120,17 +120,13 @@ void Unk_800B1DD0::vfunc4() {
     D_80127700->func_800D5884(1.0f);
     ldb->func_800CFE9C();
     delete ldb;
-    if (unk18 != NULL) {
-        func_800D9898(unk18, 3);
-    }
+    delete unk18;
     unk24->func_800E3F90();
     delete unk24;
     ui->func_800DE930();
     delete ui;
     func_80113FE0(unk1C);
-    if (unk1C != NULL) {
-        func_8011587C(unk1C, 3);
-    }
+    delete unk1C;
     delete names;
     Unk_800B1B40::vfunc4();
 }

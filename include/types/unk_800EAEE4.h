@@ -13,7 +13,7 @@ struct Unk_800EAEE4 {
     /* 0x8 */ u8* code;
     /* 0xC */ u32 size;
 
-    Unk_800EAEE4() asm("func_800EAE7C");
+    Unk_800EAEE4() asm("__12Unk_800EAEE4");
     ~Unk_800EAEE4();
 
     u8* func_800EADF0(s32 index, s32* out) asm("func_800EADF0");

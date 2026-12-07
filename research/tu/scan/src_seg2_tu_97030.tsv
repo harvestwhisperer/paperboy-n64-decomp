@@ -32,8 +32,8 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800CFA6C	func_800CFA6C	120	0	0	align	-	0	0		no
 800CFAE4	func_800CFAE4	88	0	0	align	-	0	0		no
 800CFB3C	func_800CFB3C	20	0	0	align	-	0	0		no
-800CFB50	func_800CFB50	80	1	1	align	-	0	0		ro-no
-800CFBA0	func_800CFBA0	132	1	1	align	-	1	0		ro-no
-800CFC24	func_800CFC24	52	0	0	-	-	0	0		no
-800CFC58	func_800CFC58	36	0	0	-	-	0	0		no
-800CFC7C	func_800CFC7C		0	0	-	-	0	0		no
+800CFB50	_._12Unk_800CFBA0	80	1	1	align	-	0	0		ro-no
+800CFBA0	__12Unk_800CFBA0	132	1	1	align	-	1	0		ro-no
+800CFC24	func_800CFC24__12Unk_800CFC7CP12Unk_800CFC7C	52	0	0	-	-	0	0		no
+800CFC58	_._12Unk_800CFC7C	36	0	0	-	-	0	0		no
+800CFC7C	__12Unk_800CFC7C		0	0	-	-	0	0		no

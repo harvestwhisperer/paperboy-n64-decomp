@@ -1,12 +1,12 @@
 # src/seg2/tu_AFA30  us rom AFA30-B00D4  vram 800E7650-800E7CF4  23 functions
 # rodata: 7 labels 800B7540-800B77E0
 # table D_800B5968 (tu_9F5C0, 76 ptrs): func_800E7C0C func_800E7B84  + elsewhere tu_9F5C0:20 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
-# table D_800B5BF0 (tu_9F7C0, 76 ptrs): func_800E7C0C func_800E7B84  + elsewhere tu_9F7C0:20 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
+# table _vt.12Unk_800B5BF0 (tu_9F7C0, 76 ptrs): func_800E7C0C func_800E7B84  + elsewhere tu_9F7C0:20 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
 # table D_800B731C (tu_AEDE0, 66 ptrs): func_800E7C0C func_800E7B84  + elsewhere tu_AEDE0:20 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:9
-# table D_800B7570 (tu_AFA30, 76 ptrs): func_800E7A60 func_800E7C94 func_800E7CB0 func_800E7AE0 func_800E7CCC func_800E7C0C func_800E7B84  + elsewhere tu_109C0:15 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
-# table D_800B78B0 (tu_B13E0, 76 ptrs): func_800E7C0C func_800E7B84  + elsewhere tu_9F7C0:14 tu_B13E0:6 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
-# table D_800B7B50 (tu_B1680, 76 ptrs): func_800E7C0C func_800E7B84  + elsewhere tu_B1680:20 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
-# table D_800B7DD8 (tu_B1CC0, 76 ptrs): func_800E7C0C func_800E7B84  + elsewhere tu_B1CC0:20 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
+# table _vt.12Unk_800B7570 (tu_AFA30, 76 ptrs): _._12Unk_800B7570 func_800E7C94 func_800E7CB0 func_800E7AE0 func_800E7CCC func_800E7C0C func_800E7B84  + elsewhere tu_109C0:15 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
+# table _vt.12Unk_800B78B0 (tu_B13E0, 76 ptrs): func_800E7C0C func_800E7B84  + elsewhere tu_9F7C0:14 tu_B13E0:6 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
+# table _vt.12Unk_800B7B50 (tu_B1680, 76 ptrs): func_800E7C0C func_800E7B84  + elsewhere tu_B1680:20 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
+# table _vt.12Unk_800B7DD8 (tu_B1CC0, 76 ptrs): func_800E7C0C func_800E7B84  + elsewhere tu_B1CC0:20 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
 # table D_80129F60 (tu_FE010, 76 ptrs): func_800E7C0C func_800E7B84  + elsewhere tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19 tu_FE010:20
 # table D_8012A208 (tu_FE470, 76 ptrs): func_800E7C0C func_800E7B84  + elsewhere tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19 tu_FE470:20
 # table D_8012A510 (tu_FE880, 76 ptrs): func_800E7C0C func_800E7B84  + elsewhere tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19 tu_FE880:20
@@ -32,12 +32,12 @@ no | func_800E79C8 | 800E79C8 | 0x3C | - | func_800E7650 | tu_A2C70:1 | func_800
 no | func_800E7A04 | 800E7A04 | 0x14 | - | - | tu_A2C70:4 | - | - | 0 | - | - | -
 no | func_800E7A18 | 800E7A18 | 0x28 | - | - | tu_B13E0:1 tu_FE880:1 | - | - | 0 | - | - | -
 ro-no ro:order da:- | func_800E7A40 | 800E7A40 | 0x20 | - | - | tu_102110:2 | - | - | 0 | - | - | -
-ro-no ro:order da:- | func_800E7A60 | 800E7A60 | 0x24 | - | - | tbl:D_800B7570 tu_102110:1 tu_103130:1 tu_103CB0:1 tu_1049B0:1 tu_9F5C0:1 tu_9F7C0:1 tu_AEDE0:1 tu_B1680:1 tu_B1CC0:1 tu_FE010:1 tu_FE470:1 tu_FE880:1 tu_FF910:1 | - | tu_C2F00 | 1 | - | - | -
-no | func_800E7A84 | 800E7A84 | 0x5C | - | - | tu_102110:1 tu_103130:1 tu_103CB0:1 tu_1049B0:1 tu_9F5C0:1 tu_9F7C0:1 tu_AEDE0:1 tu_B1680:1 tu_B1CC0:1 tu_FE010:1 tu_FE470:1 tu_FE880:1 tu_FF910:1 | - | tu_C2F00 | 1 | - | - | -
-ro-no ro:shared D_800B7570 da:- | func_800E7AE0 | 800E7AE0 | 0x1C | - | - | tbl:D_800B7570 tu_102110:1 tu_103CB0:1 tu_9F5C0:1 tu_9F7C0:1 tu_B13E0:1 tu_B1680:1 tu_FE010:1 tu_FE880:1 tu_FF910:1 | - | tu_BFF50 | 0 | - | - | -
+ro-no ro:order da:- | _._12Unk_800B7570 | 800E7A60 | 0x24 | - | - | tbl:_vt.12Unk_800B7570 tu_102110:1 tu_103130:1 tu_103CB0:1 tu_1049B0:1 tu_9F5C0:1 tu_9F7C0:1 tu_AEDE0:1 tu_B1680:1 tu_B1CC0:1 tu_FE010:1 tu_FE470:1 tu_FE880:1 tu_FF910:1 | - | tu_C2F00 | 1 | - | - | -
+no | __12Unk_800B7570 | 800E7A84 | 0x5C | - | - | tu_102110:1 tu_103130:1 tu_103CB0:1 tu_1049B0:1 tu_9F5C0:1 tu_9F7C0:1 tu_AEDE0:1 tu_B1680:1 tu_B1CC0:1 tu_FE010:1 tu_FE470:1 tu_FE880:1 tu_FF910:1 | - | tu_C2F00 | 1 | - | - | -
+ro-no ro:shared _vt.12Unk_800B7570 da:- | func_800E7AE0 | 800E7AE0 | 0x1C | - | - | tbl:_vt.12Unk_800B7570 tu_102110:1 tu_103CB0:1 tu_9F5C0:1 tu_9F7C0:1 tu_B13E0:1 tu_B1680:1 tu_FE010:1 tu_FE880:1 tu_FF910:1 | - | tu_BFF50 | 0 | - | - | -
 no | func_800E7AFC | 800E7AFC | 0x88 | - | - | tu_9FDA0:3 | - | tu_1F7F0 tu_B3770 | 0 | - | - | -
-no | func_800E7B84 | 800E7B84 | 0x88 | - | - | tbl:D_800B5968 tbl:D_800B5BF0 tbl:D_800B731C tbl:D_800B7570 tbl:D_800B78B0 tbl:D_800B7B50 tbl:D_800B7DD8 tbl:D_80129F60 tbl:D_8012A208 tbl:D_8012A510 tbl:D_8012A7B8 tbl:D_8012AC58 tbl:D_8012AF28 tbl:D_8012B5E8 tbl:D_8012B938 tbl:D_8012C2B0 tbl:D_8012C538 | - | tu_1F7F0 tu_B3770 | 0 | - | - | -
-no | func_800E7C0C | 800E7C0C | 0x88 | - | - | tbl:D_800B5968 tbl:D_800B5BF0 tbl:D_800B731C tbl:D_800B7570 tbl:D_800B78B0 tbl:D_800B7B50 tbl:D_800B7DD8 tbl:D_80129F60 tbl:D_8012A208 tbl:D_8012A510 tbl:D_8012A7B8 tbl:D_8012AC58 tbl:D_8012AF28 tbl:D_8012B5E8 tbl:D_8012B938 tbl:D_8012C2B0 tbl:D_8012C538 | - | tu_1F7F0 tu_B3770 | 0 | - | - | -
-no | func_800E7C94 | 800E7C94 | 0x1C | - | - | tbl:D_800B7570 tu_102110:1 tu_103130:1 tu_103CB0:1 tu_1049B0:1 tu_9F5C0:1 tu_9F7C0:1 tu_AEDE0:1 tu_B1680:1 tu_B1CC0:1 tu_FE010:1 tu_FE470:1 tu_FE880:1 tu_FF910:1 | - | tu_C2F00 | 0 | - | - | 11: tu_984C0 tu_BD780 tu_C2E50 tu_CA340 tu_CA5E0 tu_CA700
-ro-no ro:shared D_800B7570 da:- | func_800E7CB0 | 800E7CB0 | 0x1C | - | - | tbl:D_800B7570 | - | tu_C2F00 | 0 | - | - | 8: tu_BD780 tu_C2E50 tu_CA5E0 tu_CA700 tu_CA7B0 tu_D01A0
-no | func_800E7CCC | 800E7CCC | 0x28 | - | - | tbl:D_800B7570 tu_102110:1 tu_103130:1 tu_103CB0:1 tu_1049B0:1 tu_9F5C0:1 tu_9F7C0:1 tu_AEDE0:1 tu_B13E0:1 tu_B1680:1 tu_B1CC0:1 tu_FE010:1 tu_FE470:1 tu_FE880:1 tu_FF910:1 | - | tu_C2F00 | 0 | - | - | -
+no | func_800E7B84 | 800E7B84 | 0x88 | - | - | tbl:D_800B5968 tbl:_vt.12Unk_800B5BF0 tbl:D_800B731C tbl:_vt.12Unk_800B7570 tbl:_vt.12Unk_800B78B0 tbl:_vt.12Unk_800B7B50 tbl:_vt.12Unk_800B7DD8 tbl:D_80129F60 tbl:D_8012A208 tbl:D_8012A510 tbl:D_8012A7B8 tbl:D_8012AC58 tbl:D_8012AF28 tbl:D_8012B5E8 tbl:D_8012B938 tbl:D_8012C2B0 tbl:D_8012C538 | - | tu_1F7F0 tu_B3770 | 0 | - | - | -
+no | func_800E7C0C | 800E7C0C | 0x88 | - | - | tbl:D_800B5968 tbl:_vt.12Unk_800B5BF0 tbl:D_800B731C tbl:_vt.12Unk_800B7570 tbl:_vt.12Unk_800B78B0 tbl:_vt.12Unk_800B7B50 tbl:_vt.12Unk_800B7DD8 tbl:D_80129F60 tbl:D_8012A208 tbl:D_8012A510 tbl:D_8012A7B8 tbl:D_8012AC58 tbl:D_8012AF28 tbl:D_8012B5E8 tbl:D_8012B938 tbl:D_8012C2B0 tbl:D_8012C538 | - | tu_1F7F0 tu_B3770 | 0 | - | - | -
+no | func_800E7C94 | 800E7C94 | 0x1C | - | - | tbl:_vt.12Unk_800B7570 tu_102110:1 tu_103130:1 tu_103CB0:1 tu_1049B0:1 tu_9F5C0:1 tu_9F7C0:1 tu_AEDE0:1 tu_B1680:1 tu_B1CC0:1 tu_FE010:1 tu_FE470:1 tu_FE880:1 tu_FF910:1 | - | tu_C2F00 | 0 | - | - | 11: tu_984C0 tu_BD780 tu_C2E50 tu_CA340 tu_CA5E0 tu_CA700
+ro-no ro:shared _vt.12Unk_800B7570 da:- | func_800E7CB0 | 800E7CB0 | 0x1C | - | - | tbl:_vt.12Unk_800B7570 | - | tu_C2F00 | 0 | - | - | 8: tu_BD780 tu_C2E50 tu_CA5E0 tu_CA700 tu_CA7B0 tu_D01A0
+no | func_800E7CCC | 800E7CCC | 0x28 | - | - | tbl:_vt.12Unk_800B7570 tu_102110:1 tu_103130:1 tu_103CB0:1 tu_1049B0:1 tu_9F5C0:1 tu_9F7C0:1 tu_AEDE0:1 tu_B13E0:1 tu_B1680:1 tu_B1CC0:1 tu_FE010:1 tu_FE470:1 tu_FE880:1 tu_FF910:1 | - | tu_C2F00 | 0 | - | - | -

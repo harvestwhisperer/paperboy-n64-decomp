@@ -9,7 +9,7 @@
   `func_800D3638` (`D_8012765C`), 40 the player's slot 37; 0 and 2 clear the queue and return 0
   / 2. `vfunc4(a)` passes `a` and the pair `unk54` to `unk68`'s slot 61.
 - Strings: none. Data owned: `.rodata` the jump table (literal), four literals (±0.01), the
-  vtable `D_800B56C8` (`_vt.12Unk_800B56C8`, emitted here; `tu_86D20`'s asm reaches it through
+  vtable `_vt.12Unk_800B56C8` (`_vt.12Unk_800B56C8`, emitted here; `tu_86D20`'s asm reaches it through
   an alias), then linker junk (`pad/seg2_800B56F8`).
 - Types: `Unk_800B56C8` (`include/types/unk_800B56C8.h`).
 - Versions: identical.
@@ -25,4 +25,4 @@
 | `func_800D4C68` | `vfunc1`: reset, then `vfunc2` | vtable, `tu_86D20` | matching | |
 
 ## Reported to the coordinator
-- Renames: `D_800B56C8 -> _vt.12Unk_800B56C8` (auto); then drop the alias.
+- Renames: `_vt.12Unk_800B56C8 -> _vt.12Unk_800B56C8` (auto); then drop the alias.

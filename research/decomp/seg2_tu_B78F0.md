@@ -30,7 +30,7 @@
 | `func_800EFCE4` | lift a point onto the ground if the ground is above it | tu_B4920 | NON_MATCHING tier 2 | |
 | `func_800EFE30` | reset a ground point (normal +z) | tu_D0BF0..tu_D9020 | matching | |
 | `func_800EFEBC` | `Unk_800EFEBC` constructor | tu_98F50, tu_CA860, tu_D0BF0.. | matching | |
-| `func_800EFEE4` | destructor: clears `D_801286B0` | tu_D9810 | matches; parked for its name | `_._12Unk_800EFF10` |
+| `_._12Unk_800EFF10` | destructor: clears `D_801286B0` | tu_D9810 | matches; parked for its name | `_._12Unk_800EFF10` |
 | `func_800EFF10` | constructor: `D_801286B0 = this` | tu_D9810 | matching | |
 
 ## Open questions
@@ -41,7 +41,7 @@
   (flags at 0x94 like `Unk_800B8BC8`).
 
 ## Reported to the coordinator
-- Renames: `func_800EFEE4 _._12Unk_800EFF10` (auto: destructor of the class whose constructor
+- Renames: `_._12Unk_800EFF10 _._12Unk_800EFF10` (auto: destructor of the class whose constructor
   stores `D_801286B0`).
 - `GolBoundedEntity::func_8011F070 void -> s32` (header and tu_E5AB0's definition, which still
   matches): callers in tu_B78F0, tu_98F50, tu_D1840 use its result.

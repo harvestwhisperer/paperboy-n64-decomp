@@ -38,7 +38,7 @@ class Unk_800BB4B0 : public Unk_800BB200 {
     virtual void vfunc6() asm("func_801096A4");
     virtual void vfunc4(s32 dt) asm("func_80109894");
     ~Unk_800BB4B0();
-    Unk_800BB4B0() asm("func_8010CD58");
+    Unk_800BB4B0() asm("__12Unk_800BB4B0");
     s32 func_8010CE08() asm("func_8010CE08");
     s32 func_8010CF3C() asm("func_8010CF3C");
     void func_8010CF48(Vec3f* out) asm("func_8010CF48");

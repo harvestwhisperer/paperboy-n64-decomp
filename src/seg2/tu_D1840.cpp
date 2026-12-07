@@ -26,8 +26,7 @@ INCLUDE_ASM("src/seg2/tu_D1840", func_8010CB68);
 
 // The vtable stays asm (the header's #pragma interface keeps the compiler from emitting it), so
 // it precedes the constructor's literals as in the ROM.
-INCLUDE_RODATA("src/seg2/tu_D1840", D_800BB4B0);
-asm(".set _vt.12Unk_800BB4B0, D_800BB4B0\n");
+INCLUDE_RODATA("src/seg2/tu_D1840", _vt.12Unk_800BB4B0);
 
 Unk_800BB4B0::~Unk_800BB4B0() {
 }
@@ -52,7 +51,7 @@ Unk_800BB4B0::Unk_800BB4B0() {  // differs: the player is loaded before the floa
     probes2[2] = probes[5] = &player->unk47C;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_D1840", func_8010CD58);
+INCLUDE_ASM("src/seg2/tu_D1840", __12Unk_800BB4B0);
 #endif
 
 // Restarts the timer (and vfunc6) unless it ran out or the player is busy (func_80106110);
@@ -102,6 +101,3 @@ void Unk_800BB4B0::func_8010CF48(Vec3f* out) {
 void Unk_800BB4B0::func_8010CF68(Vec3f* out) {
     *out = unk7C;
 }
-
-// The destructor's atlas name.
-asm(".globl func_8010CD34\n.set func_8010CD34, _._12Unk_800BB4B0\n");

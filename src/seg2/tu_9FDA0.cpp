@@ -134,12 +134,8 @@ INCLUDE_RODATA("src/seg2/tu_9FDA0", D_800B60A4);
 
 INCLUDE_ASM("src/seg2/tu_9FDA0", func_800D8890);
 
-#ifdef NON_MATCHING
-Unk_800D8A54::~Unk_800D8A54() {  // differs: matches; needs its atlas name (_._12Unk_800D8A54)
+Unk_800D8A54::~Unk_800D8A54() {
 }
-#else
-INCLUDE_ASM("src/seg2/tu_9FDA0", func_800D8A30);
-#endif
 
 Unk_800D8A54::Unk_800D8A54() {
     name[0] = '\0';
@@ -384,13 +380,9 @@ void Unk_800D991C::func_800D9890() {
     unk8C4 = 0;
 }
 
-#ifdef NON_MATCHING
-Unk_800D991C::~Unk_800D991C() {  // differs: matches; needs its atlas name (_._12Unk_800D991C)
+Unk_800D991C::~Unk_800D991C() {
     D_80127970 = NULL;
 }
-#else
-INCLUDE_ASM("src/seg2/tu_9FDA0", func_800D9898);
-#endif
 
 Unk_800D991C::Unk_800D991C() : count(0) {
     D_80127970 = this;

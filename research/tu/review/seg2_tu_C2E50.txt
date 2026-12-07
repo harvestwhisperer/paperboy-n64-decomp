@@ -1,9 +1,9 @@
 # src/seg2/tu_C2E50  us rom C2E50-C2EFC  vram 800FAA70-800FAB1C  5 functions
 # rodata: 1 labels 800B8DA0-800B8F80
-# table D_800B8DA0 (tu_C2E50, 59 ptrs): func_800FAA70 func_800FAAC8 func_800FAAE4 func_800FAB00  + elsewhere tu_BFF50:19 tu_C2F00:17 tu_EA5D0:19
+# table _vt.12Unk_800B8DA0 (tu_C2E50, 59 ptrs): _._12Unk_800B8DA0 func_800FAAC8 func_800FAAE4 func_800FAB00  + elsewhere tu_BFF50:19 tu_C2F00:17 tu_EA5D0:19
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_800FAA70 | 800FAA70 | 0x24 | - | - | tbl:D_800B8DA0 | - | tu_C2F00 | 1 | - | - | -
-no | func_800FAA94 | 800FAA94 | 0x34 | - | - | - | - | tu_C2F00 | 1 | - | - | -
-no | func_800FAAC8 | 800FAAC8 | 0x1C | - | - | tbl:D_800B8DA0 | - | tu_C2F00 | 0 | - | - | 11: tu_984C0 tu_AFA30 tu_BD780 tu_CA340 tu_CA5E0 tu_CA700
-no | func_800FAAE4 | 800FAAE4 | 0x1C | - | - | tbl:D_800B8DA0 | - | tu_C2F00 | 0 | - | - | 8: tu_AFA30 tu_BD780 tu_CA5E0 tu_CA700 tu_CA7B0 tu_D01A0
-ro-no ro:shared D_800B8DA0 da:- | func_800FAB00 | 800FAB00 | 0x1C | - | - | tbl:D_800B8DA0 | - | tu_C2F00 | 0 | - | - | 6: tu_BD780 tu_CA700 tu_CA7B0 tu_CFE20 tu_D01A0 tu_D03F0
+START | _._12Unk_800B8DA0 | 800FAA70 | 0x24 | - | - | tbl:_vt.12Unk_800B8DA0 | - | tu_C2F00 | 1 | - | - | -
+no | __12Unk_800B8DA0 | 800FAA94 | 0x34 | - | - | - | - | tu_C2F00 | 1 | - | - | -
+no | func_800FAAC8 | 800FAAC8 | 0x1C | - | - | tbl:_vt.12Unk_800B8DA0 | - | tu_C2F00 | 0 | - | - | 11: tu_984C0 tu_AFA30 tu_BD780 tu_CA340 tu_CA5E0 tu_CA700
+no | func_800FAAE4 | 800FAAE4 | 0x1C | - | - | tbl:_vt.12Unk_800B8DA0 | - | tu_C2F00 | 0 | - | - | 8: tu_AFA30 tu_BD780 tu_CA5E0 tu_CA700 tu_CA7B0 tu_D01A0
+ro-no ro:shared _vt.12Unk_800B8DA0 da:- | func_800FAB00 | 800FAB00 | 0x1C | - | - | tbl:_vt.12Unk_800B8DA0 | - | tu_C2F00 | 0 | - | - | 6: tu_BD780 tu_CA700 tu_CA7B0 tu_CFE20 tu_D01A0 tu_D03F0

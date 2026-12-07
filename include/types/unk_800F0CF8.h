@@ -25,7 +25,7 @@ class Unk_800F0CF8 {
     void func_800F0C34() asm("func_800F0C34");
     void func_800F0C80(u32 numObjects, u32 numDescs) asm("func_800F0C80");
     // In-class: inlined where groups are made and freed (func_800EFF20, func_800F0B7C); the
-    // ROM's out-of-line copies are func_800F0CF8 and func_800F0CD4.
+    // ROM's out-of-line copies are __12Unk_800F0CF8 and func_800F0CD4.
     Unk_800F0CF8() : descs(NULL), objects(NULL), numDescs(0), numObjects(0) {
     }
     ~Unk_800F0CF8() {

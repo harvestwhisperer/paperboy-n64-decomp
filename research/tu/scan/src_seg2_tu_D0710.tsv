@@ -1,7 +1,7 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80108330	func_80108330	48					1	0		start
-80108360	func_80108360	32	1	1	shared D_800BB200	-	1	0		ro-no
-80108380	func_80108380	8	1	1	shared D_800BB200	-	1	0		ro-no
+80108330	_._12Unk_800BB200	48					1	0		start
+80108360	__12Unk_800BB200	32	1	1	shared _vt.12Unk_800BB200	-	1	0		ro-no
+80108380	func_80108380	8	1	1	shared _vt.12Unk_800BB200	-	1	0		ro-no
 80108388	func_80108388	8	0	0	-	-	0	0		no
 80108390	func_80108390	8	1	1	-	-	0	0		open
 80108398	func_80108398	8	0	0	-	-	0	0		no

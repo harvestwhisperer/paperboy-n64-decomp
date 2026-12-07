@@ -21,7 +21,7 @@
 - Strings: "FXfont" (compiled, `literal`), "%d" (`D_800B8FA0`) and "CHECKPOINT" (`D_800B92EC`)
   stay `INCLUDE_RODATA` and are named from C until `func_800FBA94` is C (it shares "%d").
 - Data owned: `.rodata` the literals, `jtbl_800B8FA8` (the interpreter's), the vtable
-  `D_800B9300`; `.bss` `D_80129600`, `D_80129610`.
+  `_vt.12Unk_800B9300`; `.bss` `D_80129600`, `D_80129610`.
 - Types: new `Unk_800B9300`; first definitions (owners' names, for the merge) of
   `Unk_800B8BC8` (tu_BFF50), `Unk_800EC440` (tu_B38C0), `Unk_800F0B74` (tu_B8300),
   `Unk_800B49A4`/`Unk_800CFC7C` (tu_97030), `Unk_80113180` (tu_D9920), `Unk_800BB200`
@@ -56,7 +56,7 @@ Status: 62 matching, 29 `NON_MATCHING` (tiers in `research/nonmatching/tiers.csv
 | `func_801006EC` | house materials by slot | tier 2 |
 | `func_801007E0`..`func_80101F4C` | accessors, groups, points, arguments, messages | matching but those listed in tiers.csv |
 | `func_80101C1C` | delete the script | tier 1 (needs `_._12Unk_800EC440`) |
-| `func_80101DDC` | destructor | tier 1 (needs `_._12Unk_800B9300`, `_._12Unk_800B8BC8`) |
+| `_._12Unk_800B9300` | destructor | tier 1 (needs `_._12Unk_800B9300`, `_._12Unk_800B8BC8`) |
 | `func_80101E00` | constructor | tier 1 (needs `_vt.12Unk_800B9300`) |
 
 ## Open questions
@@ -64,10 +64,10 @@ Status: 62 matching, 29 `NON_MATCHING` (tiers in `research/nonmatching/tiers.csv
 - `unk10C`/`unk10D` (getters only here).
 
 ## Reported to the coordinator
-- Renames: `func_80101DDC -> _._12Unk_800B9300`, `D_800B9300 -> _vt.12Unk_800B9300` (auto);
-  owners' destructors this TU needs: `func_800FA684 -> _._12Unk_800B8BC8`,
-  `func_800F0B50 -> _._12Unk_800F0B74`, `func_800CFC58 -> _._12Unk_800CFC7C`,
-  `func_800EC41C -> _._12Unk_800EC440`.
+- Renames: `_._12Unk_800B9300 -> _._12Unk_800B9300`, `_vt.12Unk_800B9300 -> _vt.12Unk_800B9300` (auto);
+  owners' destructors this TU needs: `_._12Unk_800B8BC8 -> _._12Unk_800B8BC8`,
+  `_._12Unk_800F0B74 -> _._12Unk_800F0B74`, `_._12Unk_800CFC7C -> _._12Unk_800CFC7C`,
+  `_._12Unk_800EC440 -> _._12Unk_800EC440`.
 - `Unk_800F252C` (tu_96EA0's placeholder for what `func_800F252C` returns) is `Unk_800B9300`;
   `func_80100878` is its method and tu_96EA0's call follows (cast).
 - `D_801286E0` is an `Unk_800B8730*`, `D_80128710` an `Unk_800F537C*`, `D_801274D0` an

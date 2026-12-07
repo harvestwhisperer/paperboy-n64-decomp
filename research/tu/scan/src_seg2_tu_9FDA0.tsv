@@ -11,7 +11,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800D86AC	func_800D86AC	244	0	0	shared D_800B5EB4	shared D_80127974	2	1		no
 800D87A0	func_800D87A0	240	1	1	shared D_800B5EB4	shared D_80127974	4	1		ro-no
 800D8890	func_800D8890	416	1	1	shared D_800B5EA4	shared D_80127974	0	1		ro-no
-800D8A30	func_800D8A30	36	1	1	shared D_800B5EA4	shared D_80127974	0	0		ro-no
+800D8A30	_._12Unk_800D8A54	36	1	1	shared D_800B5EA4	shared D_80127974	0	0		ro-no
 800D8A54	func_800D8A54	16	0	0	shared D_800B5EA4	shared D_80127974	0	0		no
 800D8A64	func_800D8A64	236	0	0	shared D_800B5EA4	shared D_80127974	0	0		no
 800D8B50	func_800D8B50	184	1	1	shared D_800B5EA4	shared D_80127974	0	0		ro-no
@@ -56,5 +56,5 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800D9870	func_800D9870	16	1	1	-	shared D_80127974	0	1		ro-no
 800D9880	func_800D9880	16	1	1	-	shared D_80127974	0	1		ro-no
 800D9890	func_800D9890	8	1	1	-	-	0	0		open
-800D9898	func_800D9898	132	0	0	-	-	0	0		no
+800D9898	_._12Unk_800D991C	132	0	0	-	-	0	0		no
 800D991C	func_800D991C		0	0	-	-	0	0		no

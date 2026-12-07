@@ -11,7 +11,6 @@ void func_800D8890(u32);
 void func_800D956C(s32);
 void func_800D962C(s32);
 void func_800D9700(s32);
-void func_800D9898(Unk_800D991C*, s32);
 extern Unk_800E69AC* D_80127954;
 extern Unk_800D991C* D_80127970;
 extern Unk_800D8A54_Handler D_80127974[41];

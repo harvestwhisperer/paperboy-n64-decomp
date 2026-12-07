@@ -28,5 +28,5 @@ ro-no ro:align da:- | func_80112E90 | 80112E90 | 0xE8 | - | - | tu_BA380:2 tu_BF
 no | func_80112F78 | 80112F78 | 0xE8 | - | - | - | func_80111688 | _op_vdel _op_vnew string | 0 | - | - | 1: tu_D9920
 ro-no ro:align da:- | func_80113060 | 80113060 | 0x8 | - | - | tu_BA380:2 | - | - | 0 | - | - | -
 no | func_80113068 | 80113068 | 0x80 | - | - | - | - | - | 0 | - | - | -
-no | func_801130E8 | 801130E8 | 0x98 | - | - | tu_B38C0:1 tu_B8300:2 tu_BFF50:2 | - | _op_vdel tu_4BF70 | 0 | - | - | -
-ro-no ro:align da:- | func_80113180 | 80113180 | 0x48 | - | - | tu_B38C0:1 tu_B8300:1 tu_BFF50:2 | - | - | 2 | - | - | -
+no | _._12Unk_80113180 | 801130E8 | 0x98 | - | - | tu_B38C0:1 tu_B8300:2 tu_BFF50:2 | - | _op_vdel tu_4BF70 | 0 | - | - | -
+ro-no ro:align da:- | __12Unk_80113180 | 80113180 | 0x48 | - | - | tu_B38C0:1 tu_B8300:1 tu_BFF50:2 | - | - | 2 | - | - | -

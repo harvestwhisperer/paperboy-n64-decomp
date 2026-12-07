@@ -208,7 +208,6 @@ void Unk_800F537C::func_800F52F8(const char* dir, const char* name, s32 arg) {
     cwd->func_800CB780();
 }
 
-asm(".globl func_800F5350\n.set func_800F5350, _._12Unk_800F537C\n");
 Unk_800F537C::~Unk_800F537C() {
     D_80128710 = NULL;
 }

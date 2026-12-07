@@ -48,8 +48,8 @@
 | `func_800E8674`, `func_800E8688`, `func_800E86F0`, `func_800E8758`, `func_800E8774` | table record by index / name (two copies each) | tu_AC440, tu_9FDA0, tu_FE880 | matching | |
 | `func_800E8790` | whether entered (copy of `func_800E83A4`) | none | NON_MATCHING tier 2 | |
 | `func_800E8824`, `func_800E888C` | whether a name is a cheat | tu_FE880 | matching | |
-| `func_800E88F4` .. `func_800E8FAC` | the inline cheat functions (HEADLINE, OBVIOUS, 89A4..8A04 unused setters of GameSubContext fields and three unused flags, UNTIMED, NOBUNDLE, MAXSUBS, INVINC, PWRBST, 8A80, SUNDAY, MAGOO, LITTLE, FRONTS, SIDES, GOFAST, ALLJUMP, RUSH, WAKING, MOON, THUNK, SCREAM, JUMBLE, NOFPS) | table, tu_86D20 (HEADLINE) | NON_MATCHING tier 1: match, need mangled names | `cheat<Name>` |
-| `func_800E8FC0`, `func_800E8FE4` | entry destructor, constructor (inline) | (inlined) | NON_MATCHING tier 1: match, need names | `_._12Unk_800E8FE4`, `__12Unk_800E8FE4` |
+| `func_800E88F4__12Unk_800E84B4l` .. `func_800E8FAC__12Unk_800E84B4l` | the inline cheat functions (HEADLINE, OBVIOUS, 89A4..8A04 unused setters of GameSubContext fields and three unused flags, UNTIMED, NOBUNDLE, MAXSUBS, INVINC, PWRBST, 8A80, SUNDAY, MAGOO, LITTLE, FRONTS, SIDES, GOFAST, ALLJUMP, RUSH, WAKING, MOON, THUNK, SCREAM, JUMBLE, NOFPS) | table, tu_86D20 (HEADLINE) | NON_MATCHING tier 1: match, need mangled names | `cheat<Name>` |
+| `_._12Unk_800E8FE4`, `__12Unk_800E8FE4` | entry destructor, constructor (inline) | (inlined) | NON_MATCHING tier 1: match, need names | `_._12Unk_800E8FE4`, `__12Unk_800E8FE4` |
 
 ## Open questions
 - `Unk_800E8FE4::unk4` (set to 1 when entered and on reset; 0 when built): maybe "hidden".
@@ -61,8 +61,8 @@
 - Renames (auto, compiler names): the 29 inline cheat functions `func_800E8XXX ->
   func_800E8XXX__12Unk_800E84B4l` (88F4, 893C, 89A4, 89B4, 89C4, 89D4, 89E4, 89F4, 8A04,
   8A14, 8A28, 8A38, 8A60, 8A70, 8A80, 8A90, 8AA0, 8AB0, 8AC0, 8B80, 8C40, 8CA8, 8D10, 8D78,
-  8DE0, 8DF0, 8E84, 8F18, 8FAC); `func_800E8FC0 -> _._12Unk_800E8FE4`,
-  `func_800E8FE4 -> __12Unk_800E8FE4`. Then the `NON_MATCHING` structure is the TU (drop the
+  8DE0, 8DF0, 8E84, 8F18, 8FAC); `_._12Unk_800E8FE4 -> _._12Unk_800E8FE4`,
+  `__12Unk_800E8FE4 -> __12Unk_800E8FE4`. Then the `NON_MATCHING` structure is the TU (drop the
   `#ifdef`s, the literal stubs and the asm; set the cheat-name rows' scope to `literal`).
   Descriptive names (the table pairs each name with its function): `cheat<Name>` (named).
 - `Unk_800B6950::unk5C` (s32, tu_A2C70's class): OBVIOUS stores the "LV1" item there; written

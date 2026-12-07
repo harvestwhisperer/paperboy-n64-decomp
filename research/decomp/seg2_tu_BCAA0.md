@@ -11,8 +11,8 @@
 - Types: `Unk_800C79C0` filled in (`include/types/unk_800C87D8.h`, 0xBC bytes, from the
   constructor `func_800F4AF0`); `Unk_800C6CA0` gets `count` (0x10) and its members
   (`include/types/unk_800C6CA0.h`); `Unk_800EB46C` (tu_B3770's) gets its constructor
-  (`func_800EB3C8`, 8 bytes), `func_800EB3D8` and its destructor declared.
-- The tail (`func_800F4AC4` empty, the deleting destructor `func_800F4ACC`, the constructor
+  (`__12Unk_800EB46C`, 8 bytes), `func_800EB3D8` and its destructor declared.
+- The tail (`func_800F4AC4` empty, the deleting destructor `_._12Unk_800C79C0`, the constructor
   `func_800F4AF0`) looks like a `#pragma implementation` inline tail (reverse definition order).
 - Versions: none.
 
@@ -34,13 +34,13 @@
 | `func_800F4A10` | set the name; empty resource names take it | tu_8E850 | NON_MATCHING tier 2: loop shape | |
 | `func_800F4A8C` | free `unk18` | tu_BCFA0 | matching | |
 | `func_800F4AC4` | empty | tu_BCFA0 | matching | |
-| `func_800F4ACC` | `Unk_800C79C0` deleting destructor | tu_BCFA0 | matching (as `_._12Unk_800C79C0`, aliased) | `_._12Unk_800C79C0` |
+| `_._12Unk_800C79C0` | `Unk_800C79C0` deleting destructor | tu_BCFA0 | matching (as `_._12Unk_800C79C0`, aliased) | `_._12Unk_800C79C0` |
 | `func_800F4AF0` | `Unk_800C79C0` constructor | tu_BCFA0 | NON_MATCHING tier 2: the names[] loop | |
 
 ## Open questions
 - `Unk_800C79C0`'s fields between 0x5C and 0x94 (only the constructor writes most of them here).
 
 ## Reported to the coordinator
-- Renames: `func_800F4ACC -> _._12Unk_800C79C0` (auto; the destructor), then drop the alias.
+- Renames: `_._12Unk_800C79C0 -> _._12Unk_800C79C0` (auto; the destructor), then drop the alias.
 - `Unk_800C6CA0` and `Unk_800C79C0` are this TU's classes (`Unk_800C6CA0`'s constructor is
   `func_800F47B4`, so its anchor name would be `Unk_800F47B4`; kept for now).

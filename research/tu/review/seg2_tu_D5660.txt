@@ -1,9 +1,9 @@
 # src/seg2/tu_D5660  us rom D5660-D5C88  vram 8010D280-8010D8A8  4 functions
 # rodata: 9 labels 800BB580-800BB5E0
 # data: 1 labels 80129030-80129040
-# table D_800BB598 (tu_D5660, 6 ptrs): func_8010D7E8 func_8010D280  + elsewhere tu_D0710:4
+# table _vt.12Unk_800BB598 (tu_D5660, 6 ptrs): func_8010D7E8 func_8010D280  + elsewhere tu_D0710:4
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_8010D280 | 8010D280 | 0x4FC | - | - | tbl:D_800BB598 | - | sqrtf tu_B78F0 tu_C2F00 tu_E27E0 tu_E2C0 | 6 | D_80129030; shared 2 | - | -
-no | func_8010D77C | 8010D77C | 0x24 | - | - | - | - | tu_D0710 | 1 | - | - | -
-ro-no ro:shared D_800BB598 da:- | func_8010D7A0 | 8010D7A0 | 0x48 | - | - | tu_D5370:1 | - | tu_B78F0 tu_D0710 | 1 | - | - | -
-no | func_8010D7E8 | 8010D7E8 | 0xC0 | - | - | tbl:D_800BB598 | - | tu_B78F0 tu_C2F00 | 2 | -; shared 1 | - | -
+START | func_8010D280 | 8010D280 | 0x4FC | - | - | tbl:_vt.12Unk_800BB598 | - | sqrtf tu_B78F0 tu_C2F00 tu_E27E0 tu_E2C0 | 6 | D_80129030; shared 2 | - | -
+no | _._12Unk_800BB598 | 8010D77C | 0x24 | - | - | - | - | tu_D0710 | 1 | - | - | -
+ro-no ro:shared _vt.12Unk_800BB598 da:- | __12Unk_800BB598 | 8010D7A0 | 0x48 | - | - | tu_D5370:1 | - | tu_B78F0 tu_D0710 | 1 | - | - | -
+no | func_8010D7E8 | 8010D7E8 | 0xC0 | - | - | tbl:_vt.12Unk_800BB598 | - | tu_B78F0 tu_C2F00 | 2 | -; shared 1 | - | -

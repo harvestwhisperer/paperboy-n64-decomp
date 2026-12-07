@@ -24,15 +24,15 @@ no | func_800EF01C | 800EF01C | 0x118 | - | - | tu_BFF50:1 | func_800ECC60 | tu_
 no | func_800EF134 | 800EF134 | 0x18 | - | - | tu_D9810:1 | - | - | 0 | - | - | -
 no | func_800EF14C | 800EF14C | 0x24 | - | - | tu_D9810:1 | - | - | 0 | - | - | -
 ro-no ro:align da:- | func_800EF170 | 800EF170 | 0x5C | - | - | tu_D9810:1 | - | - | 0 | - | - | -
-no | func_800EF1CC | 800EF1CC | 0x6C | - | - | tu_D9810:1 | - | tu_4BF70 | 0 | - | - | -
+no | _._12Unk_800EF238 | 800EF1CC | 0x6C | - | - | tu_D9810:1 | - | tu_4BF70 | 0 | - | - | -
 no | func_800EF238 | 800EF238 | 0x64 | - | - | tu_D9810:1 | - | - | 0 | - | - | -
 no | func_800EF29C | 800EF29C | 0xA8 | - | - | - | - | sqrtf tu_BFF50 | 0 | - | - | -
 no | func_800EF344 | 800EF344 | 0x1C | - | - | - | func_800EC9D4 | - | 0 | - | - | -
 ro-no ro:align da:- | func_800EF360 | 800EF360 | 0x60 | - | func_800EC540 | - | - | tu_BFF50 | 0 | - | - | -
 ro-no ro:align da:- | func_800EF3C0 | 800EF3C0 | 0x34 | - | func_800EC540 | - | func_800ED9B8 | - | 0 | -; shared 1 | - | -
 no | func_800EF3F4 | 800EF3F4 | 0x9C | - | - | tu_98F50:2 | func_800ED448 | tu_BFF50 | 1 | - | - | -
-open ro:- da:- | func_800EF490 | 800EF490 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | func_800EF498 | 800EF498 | 0x8 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_800EF4A0 | 800EF4A0 | 0x28 | - | - | - | - | - | 0 | - | - | -
-no | func_800EF4C8 | 800EF4C8 | 0x24 | - | - | - | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
-no | func_800EF4EC | 800EF4EC | 0x1C | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | func_800EF490__12Unk_800EF4EC | 800EF490 | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | func_800EF498__12Unk_800EF4EC | 800EF498 | 0x8 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | set__12Unk_800EF4ECl | 800EF4A0 | 0x28 | - | - | - | - | - | 0 | - | - | -
+no | _._12Unk_800EF4EC | 800EF4C8 | 0x24 | - | - | - | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
+no | __12Unk_800EF4EC | 800EF4EC | 0x1C | - | - | - | - | - | 0 | - | - | -

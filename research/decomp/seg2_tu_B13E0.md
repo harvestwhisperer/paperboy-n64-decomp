@@ -9,7 +9,7 @@
   `func_800CE538`). Slot 27 draws the current option in colour 5 when the item is the hub's
   selected one (`D_80128010->unk4C`), else 1.
 - Strings: "NULL" (unreferenced), "Paperboy", "Papergirl".
-- Data owned: `.rodata` "NULL", the strings, the vtable `D_800B78B0`, then `func_800E91AC`'s
+- Data owned: `.rodata` "NULL", the strings, the vtable `_vt.12Unk_800B78B0`, then `func_800E91AC`'s
   literals (1.0, 0.5): that function comes after the vtable in the `.s`.
 - Types: `include/types/unk_800B78B0.h`; stand-in `unk_800B5BF0.h` (U2's).
 - Versions: identical.
@@ -18,12 +18,12 @@
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
 | `func_800E9000` | slot 62: next option, character choice | vtable | NON_MATCHING tier 2 | |
-| `func_800E9138`, `func_800E915C` | destructor, constructor | hub | NON_MATCHING tier 1: needs atlas names | `_._12Unk_800B78B0`, `__12Unk_800B78B0` |
+| `_._12Unk_800B78B0`, `__12Unk_800B78B0` | destructor, constructor | hub | NON_MATCHING tier 1: needs atlas names | `_._12Unk_800B78B0`, `__12Unk_800B78B0` |
 | `func_800E9190` | slot 57: `Unk_800B7570`'s (skips tu_9F7C0's) | vtable | matching | |
 | `func_800E91AC` | slot 27: `Unk_800B7570`'s draw, then the option | vtable | NON_MATCHING tier 2 | |
 | `func_800E9248` | slot 26 (dt): the model's vfunc3 | vtable | matching | |
 | `func_800E9278` | slot 24: tu_9F7C0's | vtable | matching | |
 
 ## Reported to the coordinator
-- Renames: `func_800E9138 -> _._12Unk_800B78B0`, `func_800E915C -> __12Unk_800B78B0`,
-  `D_800B78B0 -> _vt.12Unk_800B78B0` (auto).
+- Renames: `_._12Unk_800B78B0 -> _._12Unk_800B78B0`, `__12Unk_800B78B0 -> __12Unk_800B78B0`,
+  `_vt.12Unk_800B78B0 -> _vt.12Unk_800B78B0` (auto).

@@ -39,7 +39,7 @@ class Unk_801113AC {
     /* 0x1C */ Unk_800B8BC8* last; // the object of its last contact
     /* 0x20 */ u32 lastTime;      // the grid's clock (Unk_800EF238::unk4) then
 
-    Unk_801113AC() asm("func_801113AC");
+    Unk_801113AC() asm("__12Unk_801113AC");
     ~Unk_801113AC();
 
     s32 func_80111290() asm("func_80111290");

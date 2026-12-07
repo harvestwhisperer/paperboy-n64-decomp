@@ -25,7 +25,7 @@ struct Unk_800B7570_Props {
     /* 0x6C */ char unk6C[1];
 };
 
-// tu_AFA30: a menu screen's element (constructor func_800E7A84, vtable D_800B7570): the base
+// tu_AFA30: a menu screen's element (constructor __12Unk_800B7570, vtable _vt.12Unk_800B7570): the base
 // of the menu items of tu_9F5C0, tu_9F7C0, tu_9FDA0, tu_AEDE0, tu_B1680, tu_B1CC0 and seg3.
 // Its properties block (props, Unk_800B7570_Props) names up to eleven linked elements;
 // tu_A2C70's screen manager walks a screen's elements through links[UI_LINK_NEXT] and routes
@@ -36,7 +36,7 @@ class Unk_800B7570 : public Unk_800B9300 {
     /* 0x150 */ char unk150[8];
     /* 0x158 */ Unk_800B7570* links[UI_LINK_COUNT];
 
-    Unk_800B7570() asm("func_800E7A84");
+    Unk_800B7570() asm("__12Unk_800B7570");
     virtual ~Unk_800B7570();
     virtual void vfunc24() asm("func_800E7C94");
     virtual void vfunc26(s32 steps) asm("func_800E7CB0");

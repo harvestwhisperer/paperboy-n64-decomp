@@ -3,11 +3,11 @@
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | func_800D9990 | 800D9990 | 0x204 | - | func_800D9B94 | - | - | tu_BE2F0 | 2 | -; shared 3 | - | -
 no | func_800D9B94 | 800D9B94 | 0x33C | - | - | tu_A2470:1 | func_800D9990 | tu_A2470 | 1 | -; shared 3 | - | -
-open ro:- da:- | func_800D9ED0 | 800D9ED0 | 0x24 | - | func_800D9F34 | - | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
-no | func_800D9EF4 | 800D9EF4 | 0x24 | - | func_800D9FB4 | - | - | - | 0 | - | - | -
+open ro:- da:- | _._12Unk_800D9EF4 | 800D9ED0 | 0x24 | - | func_800D9F34 | - | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
+no | __12Unk_800D9EF4 | 800D9EF4 | 0x24 | - | func_800D9FB4 | - | - | - | 0 | - | - | -
 no | func_800D9F18 | 800D9F18 | 0x1C | - | - | tu_4ACE0:1 tu_A2470:2 | - | - | 0 | - | - | -
-no | func_800D9F34 | 800D9F34 | 0x78 | - | - | tu_A2470:1 | func_800D9ED0 | _op_vdel | 0 | - | - | -
+no | func_800D9F34 | 800D9F34 | 0x78 | - | - | tu_A2470:1 | _._12Unk_800D9EF4 | _op_vdel | 0 | - | - | -
 no | func_800D9FAC | 800D9FAC | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | func_800D9FB4 | 800D9FB4 | 0x9C | - | - | tu_A2470:1 | func_800D9EF4 | _op_vnew | 0 | - | - | -
-open ro:- da:- | func_800DA050 | 800DA050 | 0x24 | - | - | tu_A2470:1 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
-no | func_800DA074 | 800DA074 | 0x18 | - | - | tu_A2470:1 | - | - | 0 | - | - | -
+no | func_800D9FB4 | 800D9FB4 | 0x9C | - | - | tu_A2470:1 | __12Unk_800D9EF4 | _op_vnew | 0 | - | - | -
+open ro:- da:- | _._12Unk_800DA074 | 800DA050 | 0x24 | - | - | tu_A2470:1 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
+no | __12Unk_800DA074 | 800DA074 | 0x18 | - | - | tu_A2470:1 | - | - | 0 | - | - | -

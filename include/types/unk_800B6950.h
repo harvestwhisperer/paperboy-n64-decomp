@@ -31,7 +31,7 @@ struct Unk_800B6950_Action {
 };
 SIZE_ASSERT(Unk_800B6950_Action, 0xC);
 
-// tu_A2C70: the menu/HUD screen manager (constructor func_800DFA6C, one instance D_80128010):
+// tu_A2C70: the menu/HUD screen manager (constructor __12Unk_800B6950, one instance D_80128010):
 // each game state makes one; it builds the UI's elements from the level data (func_800DCA68),
 // shows a screen's elements (a chain through links[UI_LINK_NEXT]) by its four-letter name
 // (func_800DCED4), routes the pad's actions to the focused element and draws the round's HUD
@@ -80,7 +80,7 @@ class Unk_800B6950 : public Unk_800B85A8 {
     /* 0x12C */ s32 timer;
 #endif
 
-    Unk_800B6950() asm("func_800DFA6C");
+    Unk_800B6950() asm("__12Unk_800B6950");
     virtual ~Unk_800B6950();
     virtual void vfunc4(s32 dt) asm("func_800DD6BC");
     virtual void vfunc5() asm("func_800DC5C0");

@@ -99,7 +99,6 @@ static inline void straightSegment(Unk_80119048* o, Vec3f* p) {
     o->last = q;
 }
 
-
 #ifdef NON_MATCHING
 // Builds the trail's model from `params`: `sections` segments of `steps` points `width` wide.
 void Unk_80119048::func_80117E60(Unk_80119048_Params* params) {  // differs: the batch size and the counts are in other registers
@@ -429,8 +428,6 @@ void Unk_80119048::func_80118F60() {
 Unk_80119048::~Unk_80119048() {
     func_80118E6C();
 }
-
-asm(".globl func_80119004\n.set func_80119004, _._12Unk_80119048\n");
 
 Unk_80119048::Unk_80119048() {
     func_80118F60();

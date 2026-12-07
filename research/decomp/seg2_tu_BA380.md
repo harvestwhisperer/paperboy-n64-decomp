@@ -1,7 +1,7 @@
 # src/seg2/tu_BA380 — the round's object manager
 
 ## Summary
-- Purpose: `Unk_800B8730` (vtable `D_800B8730`, 0x4E4 bytes; one instance `D_801286E0`, the
+- Purpose: `Unk_800B8730` (vtable `_vt.12Unk_800B8730`, 0x4E4 bytes; one instance `D_801286E0`, the
   game session's `unk34`) derives from tu_B38C0's object list (`Unk_800B85A8`). It makes the
   game object of each track object (`func_800F252C`: a switch on the description's kind at
   0x64 over twelve small factories, each building one subclass of tu_BFF50's
@@ -11,7 +11,7 @@
   `Unk_800B46D8::index` in tu_90C10), with reference counts at 0x24 and the objects at 0x1B4.
 - Strings: `"TrackObj"`, `""`, `"OBB"`/`"OBF"` (holder file extensions), `"ODB"`, `"COLLIDE"`
   (a track object's collision part, `func_800F2E90`).
-- Data owned: `.rodata` literals, `jtbl_800B86C8` (`func_800F252C`), the vtable `D_800B8730`.
+- Data owned: `.rodata` literals, `jtbl_800B86C8` (`func_800F252C`), the vtable `_vt.12Unk_800B8730`.
   `"OBB"` (`D_800B86C0`) and `"ODB"` (`D_800B871C`) stay stubs and are named by the compiled
   code (the ROM places them where `func_800F252C`'s inline helpers put them).
 - Types: `include/types/unk_800B8730.h` (new); `unk_800B8BC8.h` (stand-in, flags at 0x94,
@@ -48,14 +48,14 @@
 | `func_800F4524` | kind-9 object's vfunc26(steps) | tu_85BC0 | matching | |
 | `func_800F4558` | free all objects | tu_86D20 | matching | |
 | `func_800F45E8` | init: factory, 200-name table | tu_86D20 | matching | |
-| `func_800F461C` | destructor | vtable | NON_MATCHING tier 1: matches; needs its atlas name | `_._12Unk_800B8730` |
-| `func_800F4648` | constructor | tu_86D20 | NON_MATCHING tier 1: matches; stores the vtable by its mangled name | `__12Unk_800B8730` |
+| `_._12Unk_800B8730` | destructor | vtable | NON_MATCHING tier 1: matches; needs its atlas name | `_._12Unk_800B8730` |
+| `__12Unk_800B8730` | constructor | tu_86D20 | NON_MATCHING tier 1: matches; stores the vtable by its mangled name | `__12Unk_800B8730` |
 | `func_800F469C` | `unk4DC` | none | matching | |
 | `func_800F46A8` | `D_801286E0` | none | matching | |
 
 ## Reported to the coordinator
-- Renames: `func_800F461C _._12Unk_800B8730 auto`, `func_800F4648 __12Unk_800B8730 auto`,
-  `D_800B8730 _vt.12Unk_800B8730 auto`.
+- Renames: `_._12Unk_800B8730 _._12Unk_800B8730 auto`, `__12Unk_800B8730 __12Unk_800B8730 auto`,
+  `_vt.12Unk_800B8730 _vt.12Unk_800B8730 auto`.
 - `D_801286E0` (tu_CA860.h, `void*`) is `Unk_800B8730*`; so is `Unk_800B4860::unk48` /
   `Unk_800B4960::unk48`.
 - `Unk_800F3CE8` (unk_800BC418.h) is `Unk_800C6CA0`; `Unk_800C6CA0` is 0x14 bytes.

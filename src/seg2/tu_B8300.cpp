@@ -16,10 +16,6 @@
 #include "src/seg2/tu_CA860.h"
 #include "src/main/tu_DD50.h"
 
-// The destructors under their atlas names until the atlas has the compiler's.
-asm(".set _._12Unk_80113180, func_801130E8\n"
-    ".set _._12Unk_800F097C, func_800F0958\n");
-
 // Fields of the object descriptions (Unk_800C79C0) the groups read; reported, not in its
 // header yet.
 static inline u8 descInstanceCount(Unk_800C79C0* desc) {
@@ -299,12 +295,8 @@ void Unk_800F097C::func_800F0920() {
     }
 }
 
-#ifdef NON_MATCHING
-Unk_800F097C::~Unk_800F097C() {  // differs: matches; needs its atlas name (_._12Unk_800F097C)
+Unk_800F097C::~Unk_800F097C() {
 }
-#else
-INCLUDE_ASM("src/seg2/tu_B8300", func_800F0958);
-#endif
 
 Unk_800F097C::Unk_800F097C() {
     name[0] = '\0';
@@ -354,9 +346,9 @@ void Unk_800F0B74::func_800F0A64(Unk_800F0CF8* group) {
 }
 
 // The iterator's in-class destructor and constructor, out of line.
-INCLUDE_ASM("src/seg2/tu_B8300", func_800F0B50);
+INCLUDE_ASM("src/seg2/tu_B8300", _._12Unk_800F0B74);
 
-INCLUDE_ASM("src/seg2/tu_B8300", func_800F0B74);
+INCLUDE_ASM("src/seg2/tu_B8300", __12Unk_800F0B74);
 
 // The group's arrays go (func_800F0C34, inlined here).
 static inline void groupRelease(Unk_800F0CF8* g) {
@@ -398,9 +390,9 @@ void Unk_800F0CF8::func_800F0C80(u32 numObjects, u32 numDescs) {
 }
 
 // The group's in-class destructor and constructor, out of line.
-INCLUDE_ASM("src/seg2/tu_B8300", func_800F0CD4);
+INCLUDE_ASM("src/seg2/tu_B8300", _._12Unk_800F0CF8);
 
-INCLUDE_ASM("src/seg2/tu_B8300", func_800F0CF8);
+INCLUDE_ASM("src/seg2/tu_B8300", __12Unk_800F0CF8);
 
 // Frees what the record holds.
 void Unk_800F1B78::func_800F0D10() {
@@ -700,12 +692,8 @@ s32 Unk_800F1B78::func_800F1B40() {
     return *(s32*)((u8*)desc + 0x64) == 2;
 }
 
-#ifdef NON_MATCHING
-Unk_800F1B78::~Unk_800F1B78() {  // differs: matches; needs its atlas name (_._12Unk_800F1B78)
+Unk_800F1B78::~Unk_800F1B78() {
 }
-#else
-INCLUDE_ASM("src/seg2/tu_B8300", func_800F1B54);
-#endif
 
 Unk_800F1B78::Unk_800F1B78() {
     unk9 = 0xFF;

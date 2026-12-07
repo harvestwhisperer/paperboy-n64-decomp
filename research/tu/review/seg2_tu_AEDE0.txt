@@ -1,7 +1,7 @@
 # src/seg2/tu_AEDE0  us rom AEDE0-AFA24  vram 800E6A00-800E7644  29 functions
 # rodata: 48 labels 800B7150-800B7540
 # data: 1 labels 801284A0-801284B0
-# table D_800B731C (tu_AEDE0, 66 ptrs): func_800E7620 func_800E73C4 func_800E73E0 func_800E6A00 func_800E7548 func_800E7140 func_800E7618 func_800E7330 func_800E7610 func_800E7600 func_800E7608 func_800E75F8 func_800E7318 func_800E75E8 func_800E72FC func_800E75F0 func_800E75E0 func_800E75D8 func_800E75D0 func_800E75C8  + elsewhere tu_AFA30:2 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:9
+# table D_800B731C (tu_AEDE0, 66 ptrs): _._12Unk_800B72C0 func_800E73C4 func_800E73E0 func_800E6A00 func_800E7548 func_800E7140 func_800E7618 func_800E7330 func_800E7610 func_800E7600 func_800E7608 func_800E75F8 func_800E7318 func_800E75E8 func_800E72FC func_800E75F0 func_800E75E0 func_800E75D8 func_800E75D0 func_800E75C8  + elsewhere tu_AFA30:2 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:9
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | func_800E6A00 | 800E6A00 | 0x1BC | - | - | tbl:D_800B731C | func_800E6BBC | sprintf tu_DBE20 | 11: %d. || %d || CONTROLLER PAK MENU | -; shared 1 | - | -
 no | func_800E6BBC | 800E6BBC | 0x2B8 | - | func_800E6A00 | - | - | sprintf tu_DBE20 | 26: Delete file? || File will be lost forever! || Do you really want to delete it? || Delete Aborted || File deleted || Paperboy save uses 1 note, 12 pages | -; shared 1 | - | -
@@ -14,21 +14,21 @@ no | func_800E72A8 | 800E72A8 | 0x54 | - | - | - | - | tu_94390 tu_BFF50 | 2 | -
 no | func_800E72FC | 800E72FC | 0x1C | - | - | tbl:D_800B731C | - | - | 0 | - | - | -
 no | func_800E7318 | 800E7318 | 0x18 | - | - | tbl:D_800B731C | - | - | 0 | - | - | -
 ro-no ro:shared D_800B7158 da:- | func_800E7330 | 800E7330 | 0x40 | - | - | tbl:D_800B731C | - | tu_9FDA0 tu_AFA30 | 0 | -; shared 1 | - | -
-ro-no ro:shared D_800B7158 da:- | func_800E7370 | 800E7370 | 0x54 | - | - | tu_A2C70:1 | - | tu_AFA30 | 1 | - | - | -
+ro-no ro:shared D_800B7158 da:- | __12Unk_800B72C0 | 800E7370 | 0x54 | - | - | tu_A2C70:1 | - | tu_AFA30 | 1 | - | - | -
 no | func_800E73C4 | 800E73C4 | 0x1C | - | - | tbl:D_800B731C | - | tu_AFA30 | 0 | - | - | 12: tu_102110 tu_103130 tu_103CB0 tu_1049B0 tu_9F5C0 tu_9F7C0
 ro-no ro:shared D_800B7158 da:- | func_800E73E0 | 800E73E0 | 0xE4 | - | - | tbl:D_800B731C | func_800E6E74 | tu_AC440 | 0 | D_801284A0; shared 1 | - | -
 no | func_800E74C4 | 800E74C4 | 0x84 | - | - | - | - | sprintf tu_DBE20 | 4 | - | - | -
 no | func_800E7548 | 800E7548 | 0x78 | - | - | tbl:D_800B731C | - | tu_AFA30 | 1 | - | - | -
-ro-no ro:shared D_800B72C0 da:- | func_800E75C0 | 800E75C0 | 0x8 | - | - | - | - | - | 0 | - | - | -
+ro-no ro:shared _vt.12Unk_800B72C0 da:- | func_800E75C0 | 800E75C0 | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | func_800E75C8 | 800E75C8 | 0x8 | - | - | tbl:D_800B731C | - | - | 0 | - | - | -
-ro-no ro:shared D_800B72C0 da:- | func_800E75D0 | 800E75D0 | 0x8 | - | - | tbl:D_800B731C | - | - | 0 | - | - | -
+ro-no ro:shared _vt.12Unk_800B72C0 da:- | func_800E75D0 | 800E75D0 | 0x8 | - | - | tbl:D_800B731C | - | - | 0 | - | - | -
 no | func_800E75D8 | 800E75D8 | 0x8 | - | - | tbl:D_800B731C | - | - | 0 | - | - | -
-ro-no ro:shared D_800B72C0 da:- | func_800E75E0 | 800E75E0 | 0x8 | - | - | tbl:D_800B731C | - | - | 0 | - | - | -
+ro-no ro:shared _vt.12Unk_800B72C0 da:- | func_800E75E0 | 800E75E0 | 0x8 | - | - | tbl:D_800B731C | - | - | 0 | - | - | -
 no | func_800E75E8 | 800E75E8 | 0x8 | - | - | tbl:D_800B731C | - | - | 0 | - | - | -
-ro-no ro:shared D_800B72C0 da:- | func_800E75F0 | 800E75F0 | 0x8 | - | - | tbl:D_800B731C | - | - | 0 | - | - | -
+ro-no ro:shared _vt.12Unk_800B72C0 da:- | func_800E75F0 | 800E75F0 | 0x8 | - | - | tbl:D_800B731C | - | - | 0 | - | - | -
 no | func_800E75F8 | 800E75F8 | 0x8 | - | - | tbl:D_800B731C | - | - | 0 | - | - | -
-ro-no ro:shared D_800B72C0 da:- | func_800E7600 | 800E7600 | 0x8 | - | - | tbl:D_800B731C | - | - | 0 | - | - | -
+ro-no ro:shared _vt.12Unk_800B72C0 da:- | func_800E7600 | 800E7600 | 0x8 | - | - | tbl:D_800B731C | - | - | 0 | - | - | -
 no | func_800E7608 | 800E7608 | 0x8 | - | - | tbl:D_800B731C | - | - | 0 | - | - | -
-ro-no ro:shared D_800B72C0 da:- | func_800E7610 | 800E7610 | 0x8 | - | - | tbl:D_800B731C | - | - | 0 | - | - | -
+ro-no ro:shared _vt.12Unk_800B72C0 da:- | func_800E7610 | 800E7610 | 0x8 | - | - | tbl:D_800B731C | - | - | 0 | - | - | -
 no | func_800E7618 | 800E7618 | 0x8 | - | - | tbl:D_800B731C | - | - | 0 | - | - | -
-ro-no ro:shared D_800B72C0 da:- | func_800E7620 | 800E7620 | 0x24 | - | - | tbl:D_800B731C | - | tu_AFA30 | 1 | - | - | -
+ro-no ro:shared _vt.12Unk_800B72C0 da:- | _._12Unk_800B72C0 | 800E7620 | 0x24 | - | - | tbl:D_800B731C | - | tu_AFA30 | 1 | - | - | -

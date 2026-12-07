@@ -17,8 +17,8 @@ struct Unk_800B72C0_Entry {
     /* 0x20 */ u8 pages;
 };
 
-// tu_AEDE0's menu item, the CONTROLLER PAK MENU (vtable D_800B72C0, constructor func_800E7370,
-// destructor func_800E7620; 0x3A8 bytes, made by the UI hub's func_800DF69C): the pak's 16
+// tu_AEDE0's menu item, the CONTROLLER PAK MENU (vtable _vt.12Unk_800B72C0, constructor __12Unk_800B72C0,
+// destructor _._12Unk_800B72C0; 0x3A8 bytes, made by the UI hub's func_800DF69C): the pak's 16
 // notes and free pages, a cursor, and the delete dialogue ("MCB7"/"MCB6" are its buttons,
 // "MCB0" the menu's).
 class Unk_800B72C0 : public Unk_800B7570 {
@@ -31,7 +31,7 @@ class Unk_800B72C0 : public Unk_800B7570 {
     /* 0x3A0 */ s32 state;   // -1 none, 0 "Delete file?", 1 confirm, 2 aborted, 3 deleted
     /* 0x3A4 */ s32 unk3A4;
 
-    Unk_800B72C0() asm("func_800E7370");
+    Unk_800B72C0() asm("__12Unk_800B72C0");
     virtual ~Unk_800B72C0();
     s32 vfunc27() asm("func_800E6A00");
     void vfunc60() asm("func_800E7140");

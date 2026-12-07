@@ -533,6 +533,3 @@ void Unk_800B5918_Buttons::set(s32 event, s32 isDown, u32 t) {
 void Unk_800B5918_Buttons::clear() {
     Buttons_clear(this);
 }
-
-// The vtable's atlas name until the rename to _vt.12Unk_800B5918.
-asm(".globl D_800B5918\n.set D_800B5918, _vt.12Unk_800B5918\n");

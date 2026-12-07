@@ -19,6 +19,3 @@ void Unk_800BB6C0::vfunc3() {
     obj->vfunc32(&obj->offset, 0);
     obj->vfunc31(&obj->Unk_800B8BC8::dir, &obj->up);
 }
-
-// The destructor's atlas name.
-asm(".globl func_8010E1B0\n.set func_8010E1B0, _._12Unk_800BB6C0\n");

@@ -1,6 +1,4 @@
-#ifdef NON_MATCHING
 #pragma implementation "unk_800E84B4.h"
-#endif
 #include "common.h"
 #include "types/game.h"
 #include "types/unk_800B6950.h"
@@ -11,7 +9,6 @@
 
 INCLUDE_RODATA("src/seg2/tu_B00E0", D_800B77E0);
 
-#ifdef NON_MATCHING
 // The cheat functions: inline members in this order (their literals come here), emitted by
 // #pragma implementation after the ordinary functions in reverse order, as the ROM has them.
 // Turns a cheat of the same group off (its entry and its flag) when this one is turned on.
@@ -29,12 +26,12 @@ static inline void setName(GameSubContext* sub, const char* name) {
 }
 
 // NOFPS.
-inline void Unk_800E84B4::func_800E8FAC(s32 on) {  // differs: matches; needs its atlas name (func_800E8FAC__12Unk_800E84B4l)
+inline void Unk_800E84B4::func_800E8FAC(s32 on) {
     D_8006AB10->unk138 = !on;
 }
 
 // JUMBLE: off SCREAM, THUNK.
-inline void Unk_800E84B4::func_800E8F18(s32 on) {  // differs: matches; needs its atlas name (func_800E8F18__12Unk_800E84B4l)
+inline void Unk_800E84B4::func_800E8F18(s32 on) {
     Unk_800E84B4* cheats = D_80128620;
     cheats->jumble = on;
     exclude(cheats, "SCREAM", &cheats->scream, on);
@@ -43,7 +40,7 @@ inline void Unk_800E84B4::func_800E8F18(s32 on) {  // differs: matches; needs it
 }
 
 // SCREAM: off JUMBLE, THUNK.
-inline void Unk_800E84B4::func_800E8E84(s32 on) {  // differs: matches; needs its atlas name (func_800E8E84__12Unk_800E84B4l)
+inline void Unk_800E84B4::func_800E8E84(s32 on) {
     Unk_800E84B4* cheats = D_80128620;
     cheats->scream = on;
     exclude(cheats, "JUMBLE", &cheats->jumble, on);
@@ -52,7 +49,7 @@ inline void Unk_800E84B4::func_800E8E84(s32 on) {  // differs: matches; needs it
 }
 
 // THUNK: off JUMBLE, SCREAM.
-inline void Unk_800E84B4::func_800E8DF0(s32 on) {  // differs: matches; needs its atlas name (func_800E8DF0__12Unk_800E84B4l)
+inline void Unk_800E84B4::func_800E8DF0(s32 on) {
     Unk_800E84B4* cheats = D_80128620;
     cheats->thunk = on;
     exclude(cheats, "JUMBLE", &cheats->jumble, on);
@@ -61,12 +58,12 @@ inline void Unk_800E84B4::func_800E8DF0(s32 on) {  // differs: matches; needs it
 }
 
 // MOON.
-inline void Unk_800E84B4::func_800E8DE0(s32 on) {  // differs: matches; needs its atlas name (func_800E8DE0__12Unk_800E84B4l)
+inline void Unk_800E84B4::func_800E8DE0(s32 on) {
     D_80128620->moon = on;
 }
 
 // WAKING: off RUSH.
-inline void Unk_800E84B4::func_800E8D78(s32 on) {  // differs: matches; needs its atlas name (func_800E8D78__12Unk_800E84B4l)
+inline void Unk_800E84B4::func_800E8D78(s32 on) {
     Unk_800E84B4* cheats = D_80128620;
     cheats->waking = on;
     exclude(cheats, "RUSH", &cheats->rush, on);
@@ -74,7 +71,7 @@ inline void Unk_800E84B4::func_800E8D78(s32 on) {  // differs: matches; needs it
 }
 
 // RUSH: off WAKING.
-inline void Unk_800E84B4::func_800E8D10(s32 on) {  // differs: matches; needs its atlas name (func_800E8D10__12Unk_800E84B4l)
+inline void Unk_800E84B4::func_800E8D10(s32 on) {
     Unk_800E84B4* cheats = D_80128620;
     cheats->rush = on;
     exclude(cheats, "WAKING", &cheats->waking, on);
@@ -82,7 +79,7 @@ inline void Unk_800E84B4::func_800E8D10(s32 on) {  // differs: matches; needs it
 }
 
 // ALLJUMP: off GOFAST.
-inline void Unk_800E84B4::func_800E8CA8(s32 on) {  // differs: matches; needs its atlas name (func_800E8CA8__12Unk_800E84B4l)
+inline void Unk_800E84B4::func_800E8CA8(s32 on) {
     Unk_800E84B4* cheats = D_80128620;
     cheats->allJump = on;
     exclude(cheats, "GOFAST", &cheats->goFast, on);
@@ -90,7 +87,7 @@ inline void Unk_800E84B4::func_800E8CA8(s32 on) {  // differs: matches; needs it
 }
 
 // GOFAST: off ALLJUMP.
-inline void Unk_800E84B4::func_800E8C40(s32 on) {  // differs: matches; needs its atlas name (func_800E8C40__12Unk_800E84B4l)
+inline void Unk_800E84B4::func_800E8C40(s32 on) {
     Unk_800E84B4* cheats = D_80128620;
     cheats->goFast = on;
     exclude(cheats, "ALLJUMP", &cheats->allJump, on);
@@ -98,7 +95,7 @@ inline void Unk_800E84B4::func_800E8C40(s32 on) {  // differs: matches; needs it
 }
 
 // SIDES: off FRONTS, BACKWARD, RANDOM.
-inline void Unk_800E84B4::func_800E8B80(s32 on) {  // differs: matches; needs its atlas name (func_800E8B80__12Unk_800E84B4l)
+inline void Unk_800E84B4::func_800E8B80(s32 on) {
     Unk_800E84B4* cheats = D_80128620;
     cheats->sides = on;
     exclude(cheats, "FRONTS", &cheats->fronts, on);
@@ -108,7 +105,7 @@ inline void Unk_800E84B4::func_800E8B80(s32 on) {  // differs: matches; needs it
 }
 
 // FRONTS: off SIDES, BACKWARD, RANDOM.
-inline void Unk_800E84B4::func_800E8AC0(s32 on) {  // differs: matches; needs its atlas name (func_800E8AC0__12Unk_800E84B4l)
+inline void Unk_800E84B4::func_800E8AC0(s32 on) {
     Unk_800E84B4* cheats = D_80128620;
     cheats->fronts = on;
     exclude(cheats, "SIDES", &cheats->sides, on);
@@ -118,7 +115,7 @@ inline void Unk_800E84B4::func_800E8AC0(s32 on) {  // differs: matches; needs it
 }
 
 // BACKWARD: off SIDES, FRONTS, RANDOM.
-void Unk_800E84B4::func_800E7D00(s32 on) {  // differs: matches; its literals need the inline cheat functions before it
+void Unk_800E84B4::func_800E7D00(s32 on) {
     Unk_800E84B4* cheats = D_80128620;
     cheats->backward = on;
     exclude(cheats, "SIDES", &cheats->sides, on);
@@ -128,7 +125,7 @@ void Unk_800E84B4::func_800E7D00(s32 on) {  // differs: matches; its literals ne
 }
 
 // RANDOM: off FRONTS, SIDES, BACKWARD.
-void Unk_800E84B4::func_800E7DC8(s32 on) {  // differs: matches; its literals need the inline cheat functions before it
+void Unk_800E84B4::func_800E7DC8(s32 on) {
     Unk_800E84B4* cheats = D_80128620;
     cheats->random = on;
     exclude(cheats, "FRONTS", &cheats->fronts, on);
@@ -138,36 +135,36 @@ void Unk_800E84B4::func_800E7DC8(s32 on) {  // differs: matches; its literals ne
 }
 
 // LITTLE.
-inline void Unk_800E84B4::func_800E8AB0(s32 on) {  // differs: matches; needs its atlas name (func_800E8AB0__12Unk_800E84B4l)
+inline void Unk_800E84B4::func_800E8AB0(s32 on) {
     D_80128620->little = on;
 }
 
 // MAGOO.
-inline void Unk_800E84B4::func_800E8AA0(s32 on) {  // differs: matches; needs its atlas name (func_800E8AA0__12Unk_800E84B4l)
+inline void Unk_800E84B4::func_800E8AA0(s32 on) {
     D_80128620->magoo = on;
 }
 
 // SUNDAY.
-inline void Unk_800E84B4::func_800E8A90(s32 on) {  // differs: matches; needs its atlas name (func_800E8A90__12Unk_800E84B4l)
+inline void Unk_800E84B4::func_800E8A90(s32 on) {
     D_80128620->sunday = on;
 }
 
-inline void Unk_800E84B4::func_800E8A80(s32 on) {  // differs: matches; needs its atlas name (func_800E8A80__12Unk_800E84B4l)
+inline void Unk_800E84B4::func_800E8A80(s32 on) {
     D_80128620->unk23C = on;
 }
 
 // PWRBST.
-inline void Unk_800E84B4::func_800E8A70(s32 on) {  // differs: matches; needs its atlas name (func_800E8A70__12Unk_800E84B4l)
+inline void Unk_800E84B4::func_800E8A70(s32 on) {
     D_80128620->pwrBst = on;
 }
 
 // INVINC.
-inline void Unk_800E84B4::func_800E8A60(s32 on) {  // differs: matches; needs its atlas name (func_800E8A60__12Unk_800E84B4l)
+inline void Unk_800E84B4::func_800E8A60(s32 on) {
     D_80128620->invinc = on;
 }
 
 // MAXSUBS: GameSubContext::unk5EC 30, or -1 when off.
-inline void Unk_800E84B4::func_800E8A38(s32 on) {  // differs: matches; needs its atlas name (func_800E8A38__12Unk_800E84B4l)
+inline void Unk_800E84B4::func_800E8A38(s32 on) {
     if (on) {
         D_8006AB10->unk5EC = 30;
     } else {
@@ -176,45 +173,45 @@ inline void Unk_800E84B4::func_800E8A38(s32 on) {  // differs: matches; needs it
 }
 
 // NOBUNDLE.
-inline void Unk_800E84B4::func_800E8A28(s32 on) {  // differs: matches; needs its atlas name (func_800E8A28__12Unk_800E84B4l)
+inline void Unk_800E84B4::func_800E8A28(s32 on) {
     D_80128620->noBundle = on;
 }
 
 // UNTIMED.
-inline void Unk_800E84B4::func_800E8A14(s32 on) {  // differs: matches; needs its atlas name (func_800E8A14__12Unk_800E84B4l)
+inline void Unk_800E84B4::func_800E8A14(s32 on) {
     D_8006AB10->unkC8 = !on;
 }
 
-inline void Unk_800E84B4::func_800E8A04(s32 on) {  // differs: matches; needs its atlas name (func_800E8A04__12Unk_800E84B4l)
+inline void Unk_800E84B4::func_800E8A04(s32 on) {
     D_8006AB10->unk120 = on;
 }
 
-inline void Unk_800E84B4::func_800E89F4(s32 value) {  // differs: matches; needs its atlas name (func_800E89F4__12Unk_800E84B4l)
+inline void Unk_800E84B4::func_800E89F4(s32 value) {
     D_8006AB10->unkCC = value;
 }
 
-inline void Unk_800E84B4::func_800E89E4(s32 value) {  // differs: matches; needs its atlas name (func_800E89E4__12Unk_800E84B4l)
+inline void Unk_800E84B4::func_800E89E4(s32 value) {
     D_8006AB10->unkD0 = value;
 }
 
-inline void Unk_800E84B4::func_800E89D4(s32 on) {  // differs: matches; needs its atlas name (func_800E89D4__12Unk_800E84B4l)
+inline void Unk_800E84B4::func_800E89D4(s32 on) {
     D_80128620->unk22C = on;
 }
 
-inline void Unk_800E84B4::func_800E89C4(s32 on) {  // differs: matches; needs its atlas name (func_800E89C4__12Unk_800E84B4l)
+inline void Unk_800E84B4::func_800E89C4(s32 on) {
     D_80128620->unk230 = on;
 }
 
-inline void Unk_800E84B4::func_800E89B4(s32 on) {  // differs: matches; needs its atlas name (func_800E89B4__12Unk_800E84B4l)
+inline void Unk_800E84B4::func_800E89B4(s32 on) {
     D_80128620->unk234 = on;
 }
 
-inline void Unk_800E84B4::func_800E89A4(s32 value) {  // differs: matches; needs its atlas name (func_800E89A4__12Unk_800E84B4l)
+inline void Unk_800E84B4::func_800E89A4(s32 value) {
     D_8006AB10->unk160 = value;
 }
 
 // OBVIOUS: GameSubContext::unk120, the level "TT1" and its UI item "LV1".
-inline void Unk_800E84B4::func_800E893C(s32 on) {  // differs: matches; needs its atlas name (func_800E893C__12Unk_800E84B4l)
+inline void Unk_800E84B4::func_800E893C(s32 on) {
     GameSubContext* sub = D_8006AB10;
     sub->unk120 = on;
     sub->func_80008B88();
@@ -226,7 +223,7 @@ inline void Unk_800E84B4::func_800E893C(s32 on) {  // differs: matches; needs it
 }
 
 // HEADLINE: a run of general headlines (GameSubContext::unk18) and the HEADLINE entry's flag.
-inline void Unk_800E84B4::func_800E88F4(s32 on) {  // differs: matches; needs its atlas name (func_800E88F4__12Unk_800E84B4l)
+inline void Unk_800E84B4::func_800E88F4(s32 on) {
     Unk_800E8FE4* e;
     D_8006AB10->unk18 = on;
     e = D_80128620->func_800E85D0("HEADLINE");
@@ -234,39 +231,6 @@ inline void Unk_800E84B4::func_800E88F4(s32 on) {  // differs: matches; needs it
         e->enabled = on;
     }
 }
-#else
-INCLUDE_RODATA("src/seg2/tu_B00E0", D_800B77E8);
-
-INCLUDE_RODATA("src/seg2/tu_B00E0", D_800B77F0);
-
-INCLUDE_RODATA("src/seg2/tu_B00E0", D_800B77F8);
-
-INCLUDE_RODATA("src/seg2/tu_B00E0", D_800B7800);
-
-INCLUDE_RODATA("src/seg2/tu_B00E0", D_800B7808);
-
-INCLUDE_RODATA("src/seg2/tu_B00E0", D_800B7810);
-
-INCLUDE_RODATA("src/seg2/tu_B00E0", D_800B7818);
-
-INCLUDE_RODATA("src/seg2/tu_B00E0", D_800B7820);
-
-INCLUDE_ASM("src/seg2/tu_B00E0", func_800E7D00);
-
-INCLUDE_RODATA("src/seg2/tu_B00E0", D_800B7828);
-
-INCLUDE_RODATA("src/seg2/tu_B00E0", D_800B7834);
-
-INCLUDE_RODATA("src/seg2/tu_B00E0", D_800B783C);
-
-INCLUDE_RODATA("src/seg2/tu_B00E0", D_800B7844);
-
-INCLUDE_RODATA("src/seg2/tu_B00E0", D_800B7848);
-
-INCLUDE_RODATA("src/seg2/tu_B00E0", D_800B784C);
-
-INCLUDE_ASM("src/seg2/tu_B00E0", func_800E7DC8);
-#endif
 
 // Whether the name is one of the table's cheats.
 static inline s32 isCheat(const char* name) {
@@ -494,69 +458,3 @@ s32 Unk_800E84B4::func_800E888C(const char* name) {
     }
     return FALSE;
 }
-
-#ifndef NON_MATCHING
-INCLUDE_ASM("src/seg2/tu_B00E0", func_800E88F4);
-
-INCLUDE_ASM("src/seg2/tu_B00E0", func_800E893C);
-
-INCLUDE_ASM("src/seg2/tu_B00E0", func_800E89A4);
-
-INCLUDE_ASM("src/seg2/tu_B00E0", func_800E89B4);
-
-INCLUDE_ASM("src/seg2/tu_B00E0", func_800E89C4);
-
-INCLUDE_ASM("src/seg2/tu_B00E0", func_800E89D4);
-
-INCLUDE_ASM("src/seg2/tu_B00E0", func_800E89E4);
-
-INCLUDE_ASM("src/seg2/tu_B00E0", func_800E89F4);
-
-INCLUDE_ASM("src/seg2/tu_B00E0", func_800E8A04);
-
-INCLUDE_ASM("src/seg2/tu_B00E0", func_800E8A14);
-
-INCLUDE_ASM("src/seg2/tu_B00E0", func_800E8A28);
-
-INCLUDE_ASM("src/seg2/tu_B00E0", func_800E8A38);
-
-INCLUDE_ASM("src/seg2/tu_B00E0", func_800E8A60);
-
-INCLUDE_ASM("src/seg2/tu_B00E0", func_800E8A70);
-
-INCLUDE_ASM("src/seg2/tu_B00E0", func_800E8A80);
-
-INCLUDE_ASM("src/seg2/tu_B00E0", func_800E8A90);
-
-INCLUDE_ASM("src/seg2/tu_B00E0", func_800E8AA0);
-
-INCLUDE_ASM("src/seg2/tu_B00E0", func_800E8AB0);
-
-INCLUDE_ASM("src/seg2/tu_B00E0", func_800E8AC0);
-
-INCLUDE_ASM("src/seg2/tu_B00E0", func_800E8B80);
-
-INCLUDE_ASM("src/seg2/tu_B00E0", func_800E8C40);
-
-INCLUDE_ASM("src/seg2/tu_B00E0", func_800E8CA8);
-
-INCLUDE_ASM("src/seg2/tu_B00E0", func_800E8D10);
-
-INCLUDE_ASM("src/seg2/tu_B00E0", func_800E8D78);
-
-INCLUDE_ASM("src/seg2/tu_B00E0", func_800E8DE0);
-
-INCLUDE_ASM("src/seg2/tu_B00E0", func_800E8DF0);
-
-INCLUDE_ASM("src/seg2/tu_B00E0", func_800E8E84);
-
-INCLUDE_ASM("src/seg2/tu_B00E0", func_800E8F18);
-
-INCLUDE_ASM("src/seg2/tu_B00E0", func_800E8FAC);
-
-// The entry's destructor and constructor (inline in unk_800E84B4.h): matches; need their atlas
-// names (_._12Unk_800E8FE4, __12Unk_800E8FE4), emitted here by #pragma implementation.
-INCLUDE_ASM("src/seg2/tu_B00E0", func_800E8FC0);
-
-INCLUDE_ASM("src/seg2/tu_B00E0", func_800E8FE4);
-#endif

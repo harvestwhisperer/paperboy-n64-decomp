@@ -62,7 +62,7 @@ void Unk_800B1EE8::vfunc3() {  // differs: one more saved register (the stack ad
     strcat(path, D_80127950->unkC4);
     strcat(path, ".LDB");
     unk24->func_800CEB44(path, "STBASIC");
-    D_80129570->func_801197B8__12Unk_801198C8();
+    D_80129570->func_801197B8();
     D_801274D0->func_800CFAE4(1);
     D_80128010->func_800DCED4("SPNP");
     ui->func_800DF9C8();
@@ -85,15 +85,11 @@ void Unk_800B1EE8::vfunc6(s32 dt) {
 void Unk_800B1EE8::vfunc4() {
     ldb->func_800CFE9C();
     delete ldb;
-    if (unk18 != NULL) {
-        func_800D9898(unk18, 3);
-    }
+    delete unk18;
     ui->func_800DE930();
     delete ui;
     func_80113FE0(unk1C);
-    if (unk1C != NULL) {
-        func_8011587C(unk1C, 3);
-    }
+    delete unk1C;
     delete names;
     unk24->func_800CEB28();
     delete unk24;

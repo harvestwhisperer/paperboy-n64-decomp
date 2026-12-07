@@ -4,12 +4,12 @@
 #include "common.h"
 #include "types/unk_800B4B20.h"
 
-// tu_9BBD0's Unk_800B4B20 (one instance D_80127660, constructor func_800D3F90): a free-flying
+// tu_9BBD0's Unk_800B4B20 (one instance D_80127660, constructor __12Unk_800B5308): a free-flying
 // camera driver: slot 60 integrates the steering values (0x19C..0x1BC) into the camera's
 // position and orientation, slots 63..78 set the four rates to 0 or ±unk1BC.
 class Unk_800B5308 : public Unk_800B4B20 {
   public:
-    Unk_800B5308() asm("func_800D3F90");
+    Unk_800B5308() asm("__12Unk_800B5308");
     virtual ~Unk_800B5308();
     void vfunc60(s32 dt, s32 selected) asm("func_800D37F0");
     void vfunc61(s32 a, f32 b, f32 c, s32 d) asm("func_800D3F48");

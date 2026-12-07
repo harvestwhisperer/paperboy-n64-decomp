@@ -104,7 +104,3 @@ Unk_800B55D8::Unk_800B55D8() {
     unk60 = 0;
     queue.Unk_80004458::vfunc5(8);
 }
-
-// The atlas's names for the destructor and constructor until it has the compiler's.
-asm(".globl func_800D4898\n.set func_800D4898, _._12Unk_800B55D8\n"
-    ".globl func_800D48F4\n.set func_800D48F4, __12Unk_800B55D8\n");

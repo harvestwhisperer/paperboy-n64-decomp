@@ -25,8 +25,7 @@ void Unk_800C6CA0::func_800F4710(u32 count) {
     }
 }
 
-#ifdef NON_MATCHING
-void Unk_800C6CA0::func_800F474C() {  // differs: matches; needs the atlas name of func_800EB3A4 (_._12Unk_800EB46C)
+void Unk_800C6CA0::func_800F474C() {
     if (unk8 != NULL) {
         unk8->func_800EB3D8();
         delete unk8;
@@ -38,9 +37,6 @@ void Unk_800C6CA0::func_800F474C() {  // differs: matches; needs the atlas name 
     }
     count = 0;
 }
-#else
-INCLUDE_ASM("src/seg2/tu_BCAA0", func_800F474C);
-#endif
 
 Unk_800C6CA0::Unk_800C6CA0() {
     unk8 = NULL;
@@ -166,7 +162,6 @@ void Unk_800C79C0::func_800F4A8C() {
 void Unk_800C79C0::func_800F4AC4() {
 }
 
-asm(".globl func_800F4ACC\n.set func_800F4ACC, _._12Unk_800C79C0\n");
 Unk_800C79C0::~Unk_800C79C0() {
 }
 

@@ -41,23 +41,13 @@ void Unk_800B78B0::vfunc62() {
 INCLUDE_ASM("src/seg2/tu_B13E0", func_800E9000);
 #endif
 
-INCLUDE_RODATA("src/seg2/tu_B13E0", D_800B78B0);
+INCLUDE_RODATA("src/seg2/tu_B13E0", _vt.12Unk_800B78B0);
 
-#ifdef NON_MATCHING
-// differs: matches; needs its atlas name (_._12Unk_800B78B0)
 Unk_800B78B0::~Unk_800B78B0() {
 }
-#else
-INCLUDE_ASM("src/seg2/tu_B13E0", func_800E9138);
-#endif
 
-#ifdef NON_MATCHING
-// differs: matches; needs its atlas name (__12Unk_800B78B0, _vt.12Unk_800B78B0)
 Unk_800B78B0::Unk_800B78B0() {
 }
-#else
-INCLUDE_ASM("src/seg2/tu_B13E0", func_800E915C);
-#endif
 
 void Unk_800B78B0::vfunc57() {
     Unk_800B7570::vfunc57();

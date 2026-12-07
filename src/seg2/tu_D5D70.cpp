@@ -118,6 +118,3 @@ void Unk_800BB640::vfunc3() {
     obj->vfunc34(&vel, speed);
     probe.func_800EFE30();
 }
-
-// The destructor's atlas name.
-asm(".globl func_8010DE24\n.set func_8010DE24, _._12Unk_800BB640\n");

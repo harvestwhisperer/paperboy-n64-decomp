@@ -46,14 +46,8 @@ void Unk_800B47B0::func_800CAE0C(const char* s) {
     strcpy(unk4, s);
 }
 
-#ifdef NON_MATCHING
-Unk_800B47B0::~Unk_800B47B0() {  // differs: matches; needs its atlas name (_._12Unk_800B47B0)
+Unk_800B47B0::~Unk_800B47B0() {
 }
-#else
-INCLUDE_ASM("src/seg2/tu_92FD0", _._12Unk_800B47B0);
-// The compiler's names for the destructor and its local vtable copy until the atlas has them.
-asm(".set D_800B47B0, _vt.12Unk_800B47B0");
-#endif
 
 Unk_800B47B0::Unk_800B47B0() {
     unk0 = 0;

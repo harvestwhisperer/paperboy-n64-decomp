@@ -17,8 +17,8 @@
 |---|---|---|---|---|
 | `func_800EADF0` | walks the byte code's entries to the one holding `index`; returns it and its size | tu_C2F00 | matching | |
 | `func_800EAE40` | the code and its second byte | tu_C2F00 | matching | |
-| `func_800EAE58` | `Unk_800EAEE4` destructor (empty) | delete[] in `func_800EAF40` | NON_MATCHING tier 1: matches; needs its atlas name | `_._12Unk_800EAEE4` |
-| `func_800EAE7C` | `Unk_800EAEE4` constructor (token 0, bytes 0xFF) | `new[]` in `func_800EB098`/`func_800EB19C` | matching | `__12Unk_800EAEE4` |
+| `_._12Unk_800EAEE4` | `Unk_800EAEE4` destructor (empty) | delete[] in `func_800EAF40` | NON_MATCHING tier 1: matches; needs its atlas name | `_._12Unk_800EAEE4` |
+| `__12Unk_800EAEE4` | `Unk_800EAEE4` constructor (token 0, bytes 0xFF) | `new[]` in `func_800EB098`/`func_800EB19C` | matching | `__12Unk_800EAEE4` |
 | `func_800EAE9C` | frees the code, token 0 | `func_800EAF40` | matching | |
 | `func_800EAEE4` | allocates `size` bytes of code, token 0x27 | tu_8D9F0 (compiler) | matching | |
 | `func_800EAF40` | frees every node and its scripts | tu_86D20 `func_800BF568` | NON_MATCHING tier 1: head loaded into `a0` first; calls the destructor by its mangled name | |
@@ -26,8 +26,8 @@
 | `func_800EB19C` | node's first array, likewise | tu_B38C0 `func_800EC1B8` | matching | |
 | `func_800EB2A0` | find or add the node of a name | none | matching | |
 | `func_800EB33C` | empty | tu_86D20 vfunc16 | matching | |
-| `func_800EB344` | `Unk_800EB370` destructor (clears `D_80128690`) | tu_86D20 | NON_MATCHING tier 1: matches; needs its atlas name | `_._12Unk_800EB370` |
-| `func_800EB370` | `Unk_800EB370` constructor (sets `D_80128690`) | tu_86D20 vfunc16 | matching | `__12Unk_800EB370` |
+| `_._12Unk_800EB370` | `Unk_800EB370` destructor (clears `D_80128690`) | tu_86D20 | NON_MATCHING tier 1: matches; needs its atlas name | `_._12Unk_800EB370` |
+| `__12Unk_800EB370` | `Unk_800EB370` constructor (sets `D_80128690`) | tu_86D20 vfunc16 | matching | `__12Unk_800EB370` |
 
 ## Open questions
 - The entries' first and third bytes (`func_800EADF0` returns a pointer to the third).
@@ -35,6 +35,6 @@
   keyword token of tu_8D9F0's table.
 
 ## Reported to the coordinator
-- Renames: `func_800EAE58 _._12Unk_800EAEE4 auto`, `func_800EAE7C __12Unk_800EAEE4 auto`,
-  `func_800EB344 _._12Unk_800EB370 auto`, `func_800EB370 __12Unk_800EB370 auto` (constructor
+- Renames: `_._12Unk_800EAEE4 _._12Unk_800EAEE4 auto`, `__12Unk_800EAEE4 __12Unk_800EAEE4 auto`,
+  `_._12Unk_800EB370 _._12Unk_800EB370 auto`, `__12Unk_800EB370 __12Unk_800EB370 auto` (constructor
   stores, `flags & 1` delete).

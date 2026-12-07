@@ -555,6 +555,3 @@ Unk_801158A8::Unk_801158A8() {
     unk14 = 1;
     unk18 = 0;
 }
-
-// The destructor's atlas name.
-asm(".globl func_8011587C\n.set func_8011587C, _._12Unk_801158A8\n");

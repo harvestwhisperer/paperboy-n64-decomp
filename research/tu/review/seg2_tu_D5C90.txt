@@ -1,4 +1,4 @@
 # src/seg2/tu_D5C90  us rom D5C90-D5CF4  vram 8010D8B0-8010D914  2 functions
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_8010D8B0 | 8010D8B0 | 0x24 | - | - | - | - | tu_D0BF0 | 1 | - | - | -
-no | func_8010D8D4 | 8010D8D4 | 0x40 | - | - | tu_D5370:1 | - | tu_D0BF0 | 1 | - | - | -
+START | _._12Unk_8010D8D4 | 8010D8B0 | 0x24 | - | - | - | - | tu_D0BF0 | 1 | - | - | -
+no | __12Unk_8010D8D4 | 8010D8D4 | 0x40 | - | - | tu_D5370:1 | - | tu_D0BF0 | 1 | - | - | -

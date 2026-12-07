@@ -18,7 +18,3 @@ void Unk_800BAE30::vfunc26(s32 dt) {
 void Unk_800BAE30::vfunc57() {
     Unk_800B9300::vfunc57();
 }
-
-// The destructor's atlas name; the base destructor's asm name.
-asm(".globl func_80108010\n.set func_80108010, _._12Unk_800BAE30\n"
-    ".set _._12Unk_800B9300, func_80101DDC\n");

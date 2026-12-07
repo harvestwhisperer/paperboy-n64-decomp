@@ -123,6 +123,3 @@ Unk_800BB7B8::Unk_800BB7B8() {
     kind = 0x35;
     obj = NULL;
 }
-
-// The destructor's atlas name.
-asm(".globl func_8010EAF8\n.set func_8010EAF8, _._12Unk_800BB7B8\n");

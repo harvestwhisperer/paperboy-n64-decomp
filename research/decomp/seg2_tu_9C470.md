@@ -1,7 +1,7 @@
 # src/seg2/tu_9C470 — Unk_800D4674, the round's camera rig
 
 ## Summary
-- Purpose: `Unk_800D4674` (0x40 bytes, no vtable; constructor `func_800D4674` stores `this` in
+- Purpose: `Unk_800D4674` (0x40 bytes, no vtable; constructor `__12Unk_800D4674` stores `this` in
   `D_80127670`, destructor clears it; built by `tu_86D20`). `func_800D4090` sets it up: the
   platform factory (`GameContext::unk48->unk6C`, `Unk_80003278`) makes two `N64Camera`s, both
   registered with the track-object manager's render device (`D_801272D0->device`, slot 9):
@@ -29,13 +29,13 @@
 | `func_800D452C` | select object `i` and reset it | `tu_86D20` | matching | |
 | `func_800D4564` | release the cameras | | matching | |
 | `func_800D45C8` | update the objects (slot 60) | | matching | |
-| `func_800D4648` | destructor | | matching (alias) | `_._12Unk_800D4674` |
-| `func_800D4674` | constructor (asm label) | `tu_86D20` | matching | `__12Unk_800D4674` |
+| `_._12Unk_800D4674` | destructor | | matching (alias) | `_._12Unk_800D4674` |
+| `__12Unk_800D4674` | constructor (asm label) | `tu_86D20` | matching | `__12Unk_800D4674` |
 
 ## Open questions
 - The viewport `func_800D4090` builds from the device surface's size is never passed on (a
   dead local the original kept).
 
 ## Reported to the coordinator
-- Renames: `func_800D4648 -> _._12Unk_800D4674` (auto), optionally `func_800D4674 ->
+- Renames: `_._12Unk_800D4674 -> _._12Unk_800D4674` (auto), optionally `__12Unk_800D4674 ->
   __12Unk_800D4674`.

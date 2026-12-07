@@ -23,13 +23,13 @@
 | `func_800E3F98` | empty | `Unk_800B1DD0::vfunc3` | matching | |
 | `func_800E3FA0` | count the screen table | none in C yet | matching | |
 | `func_800E3FD4` | screen name by id | `func_800DE8F4` (tu_A2C70) | matching | |
-| `func_800E4018` | deleting destructor: clears `D_80128480` | `Unk_800B1DD0::vfunc4` | matching (alias keeps the atlas name) | `_._12Unk_800E4044` |
-| `func_800E4044` | constructor | `Unk_800B1DD0::vfunc3` | matching (asm label) | `__12Unk_800E4044` |
+| `_._12Unk_800E4044` | deleting destructor: clears `D_80128480` | `Unk_800B1DD0::vfunc4` | matching (alias keeps the atlas name) | `_._12Unk_800E4044` |
+| `__12Unk_800E4044` | constructor | `Unk_800B1DD0::vfunc3` | matching (asm label) | `__12Unk_800E4044` |
 
 ## Reported to the coordinator
-- Renames: `func_800E4018 _._12Unk_800E4044` (auto; the deleting destructor, then delete the
-  `.set` alias in `tu_AC370.cpp`), `func_800E4044 __12Unk_800E4044` (auto; constructor).
+- Renames: `_._12Unk_800E4044 _._12Unk_800E4044` (auto; the deleting destructor, then delete the
+  `.set` alias in `tu_AC370.cpp`), `__12Unk_800E4044 __12Unk_800E4044` (auto; constructor).
 - `D_801282C0`: atlas `tu` -> `src/seg2/tu_AC370` (then `tools/sect_split.py`).
 - `tu_89D80.cpp`: the calls `func_800E3F98(unk24)`, `func_800E3F90(unk24)` and
-  `func_800E4018(unk24, 3)` became `unk24->func_800E3F98()`, `unk24->func_800E3F90()` and
+  `_._12Unk_800E4044(unk24, 3)` became `unk24->func_800E3F98()`, `unk24->func_800E3F90()` and
   `delete unk24` (same code).

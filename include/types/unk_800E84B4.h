@@ -16,7 +16,7 @@ struct Unk_800E84B4_Cheat {
 };
 SIZE_ASSERT(Unk_800E84B4_Cheat, 0x10);
 
-// A cheat the player has entered (constructor func_800E8FE4): its index in the table.
+// A cheat the player has entered (constructor __12Unk_800E8FE4): its index in the table.
 class Unk_800E8FE4 {
   public:
     /* 0x00 */ s32 index; // -1: none

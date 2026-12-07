@@ -11,9 +11,9 @@ no | func_800CE81C | 800CE81C | 0x90 | - | - | tu_85BC0:1 tu_86D20:1 tu_8EB0:1 t
 no | func_800CE8AC | 800CE8AC | 0x8 | - | - | tu_86D20:1 tu_88A80:1 tu_8EB0:1 tu_AC440:1 tu_B13E0:1 tu_FE880:1 | - | - | 0 | - | - | -
 no | _._12Unk_800CE964 | 800CE8B4 | 0x2C | - | - | tu_8EB0:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
 ro-no ro:order da:- | func_800CE8E0 | 800CE8E0 | 0x1C | - | - | tu_8EB0:1 tu_AC440:1 tu_FE880:1 | - | libc | 0 | - | - | 1: tu_B00E0
-no | func_800CE8FC | 800CE8FC | 0x24 | - | - | - | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
-ro-no ro:order da:- | func_800CE920 | 800CE920 | 0x24 | - | __12Unk_800CE964 | - | - | - | 0 | - | - | -
+no | _._12Unk_800CE8FC | 800CE8FC | 0x24 | - | - | - | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
+ro-no ro:order da:- | __12Unk_800CE920 | 800CE920 | 0x24 | - | __12Unk_800CE964 | - | - | - | 0 | - | - | -
 no | func_800CE944 | 800CE944 | 0x20 | - | __12Unk_800CE964 | tu_8EB0:1 | - | - | 0 | - | - | -
-no | __12Unk_800CE964 | 800CE964 | 0xD8 | - | - | tu_8EB0:1 | func_800CE920 func_800CE944 | - | 1: PLAYER | -; shared 1 | - | -
+no | __12Unk_800CE964 | 800CE964 | 0xD8 | - | - | tu_8EB0:1 | __12Unk_800CE920 func_800CE944 | - | 1: PLAYER | -; shared 1 | - | -
 no | func_800CEA3C | 800CEA3C | 0x38 | - | - | tu_8EB0:1 tu_98F50:1 tu_AC440:1 | - | - | 0 | D_801274A4 | - | -
 no | func_800CEA74 | 800CEA74 | 0x40 | - | - | tu_98F50:1 tu_A2C70:1 tu_AC440:1 | - | - | 0 | D_801274A4 | - | -

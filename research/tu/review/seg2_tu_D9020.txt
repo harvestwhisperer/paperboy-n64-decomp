@@ -1,10 +1,10 @@
 # src/seg2/tu_D9020  us rom D9020-D9664  vram 80110C40-80111284  6 functions
 # rodata: 6 labels 800BB9D0-800BBA20
-# table D_800BB9E8 (tu_D9020, 6 ptrs): func_80111274 func_801111C8 func_80110C40  + elsewhere tu_D0710:3
+# table _vt.12Unk_800BB9E8 (tu_D9020, 6 ptrs): func_80111274 func_801111C8 func_80110C40  + elsewhere tu_D0710:3
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_80110C40 | 80110C40 | 0x51C | - | - | tbl:D_800BB9E8 | - | sqrtf tu_B78F0 tu_BFF50 tu_C2F00 tu_DD50 tu_E27E0 tu_E2C0 | 5: FXturbo | -; shared 2 | - | -
-no | func_8011115C | 8011115C | 0x24 | - | - | - | - | tu_D0710 | 1 | - | - | -
-ro-no ro:shared D_800BB9E8 da:- | func_80111180 | 80111180 | 0x48 | - | - | tu_D5370:1 | - | tu_B78F0 tu_D0710 | 1 | - | - | -
-no | func_801111C8 | 801111C8 | 0xAC | - | - | tbl:D_800BB9E8 | - | tu_B78F0 tu_C2F00 | 0 | - | - | -
-no | func_80111274 | 80111274 | 0x8 | - | - | tbl:D_800BB9E8 | - | - | 0 | - | - | -
+START | func_80110C40 | 80110C40 | 0x51C | - | - | tbl:_vt.12Unk_800BB9E8 | - | sqrtf tu_B78F0 tu_BFF50 tu_C2F00 tu_DD50 tu_E27E0 tu_E2C0 | 5: FXturbo | -; shared 2 | - | -
+no | _._12Unk_800BB9E8 | 8011115C | 0x24 | - | - | - | - | tu_D0710 | 1 | - | - | -
+ro-no ro:shared _vt.12Unk_800BB9E8 da:- | __12Unk_800BB9E8 | 80111180 | 0x48 | - | - | tu_D5370:1 | - | tu_B78F0 tu_D0710 | 1 | - | - | -
+no | func_801111C8 | 801111C8 | 0xAC | - | - | tbl:_vt.12Unk_800BB9E8 | - | tu_B78F0 tu_C2F00 | 0 | - | - | -
+no | func_80111274 | 80111274 | 0x8 | - | - | tbl:_vt.12Unk_800BB9E8 | - | - | 0 | - | - | -
 no | func_8011127C | 8011127C | 0x8 | - | - | - | - | - | 0 | - | - | -

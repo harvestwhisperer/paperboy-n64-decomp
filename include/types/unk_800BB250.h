@@ -14,7 +14,7 @@ class Unk_800BB250 : public Unk_800BB200 {
 
     virtual void vfunc4(s32 dt) asm("func_801083D0");
     ~Unk_800BB250();
-    Unk_800BB250() asm("func_80108574");
+    Unk_800BB250() asm("__12Unk_800BB250");
     virtual void vfunc3() asm("func_801085B4");
     virtual void vfunc2(Unk_800BB200_Arg target) asm("func_80108614"); // sets `target`
 };

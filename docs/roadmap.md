@@ -122,7 +122,7 @@ Open from phase 4:
   → 320 game TUs (main 122, seg2 163, seg3 35), all `split`; 5 cuts only semantics support are
   not made and stay in the TUs' notes (`tu_7FE0`, `tu_8F360`, `tu_B38C0`, `tu_E4630`, `tu_BE2F0`)
 - [x] Splat labels that ran into the junk after them split (`sect_junk.py --apply`, 13 rows); a
-  vtable's owner is the TU of the methods only it holds (`D_8012C920` → `tu_108580`, `D_800B57B8`
+  vtable's owner is the TU of the methods only it holds (`D_8012C920` → `tu_108580`, `_vt.12Unk_800B57B8`
   → `tu_9E2B0`); a TU change right after junk is preferred; `tu_scan.py` counts a vtable as used
   by its own methods. No vtable's own methods span two TUs but `_vt.12Unk_800B1938` (`tu_85BC0` and
   `tu_86D20`, a pad apart)

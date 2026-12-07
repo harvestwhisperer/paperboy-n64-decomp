@@ -15,7 +15,7 @@ Two patterns recur in this batch:
   tu_BD9A0 (D_80128720), tu_9FDA0 (D_80127970). Only per-object copies of small inline helpers
   come after the pair (e.g. tu_9D0B0 0x800D5E90/0x800D5EB4).
 - **Vtables close each object's `.rodata`** and are followed by junk padding up to the next
-  0x10 boundary (tu_9CA70 D_800B55D8, tu_9E2B0 both vtables, tu_B38C0 D_800B85A8).
+  0x10 boundary (tu_9CA70 D_800B55D8, tu_9E2B0 both vtables, tu_B38C0 _vt.12Unk_800B85A8).
 
 ## src/seg2/tu_9CA70
 Purpose: a small class with a vtable (D_800B55D8; dtor 0x800D4898, ctor 0x800D48F4, base class
@@ -45,15 +45,15 @@ Purpose:
 - Object A, 0x800D5ED0–0x800D6148: a class with vtable D_800B57B8. 0x800D5ED0 is a state
   update that switches on 0x800D483C's result and posts codes through func_800DD8D8.
   0x800D60E8 resets the object.
-- Object B, 0x800D6150–0x800D71D0: a class with vtable D_800B5918 (0x800D69CC, 0x800D6EAC,
+- Object B, 0x800D6150–0x800D71D0: a class with vtable _vt.12Unk_800B5918 (0x800D69CC, 0x800D6EAC,
   0x800D6F44, 0x800D6F4C, 0x800D6F9C). It holds two 0x94-byte sub-records of 18+18 words at
   +0x68 and +0xFC. Their methods are 0x800D7140–0x800D71AC at the end of B.
 
 Evidence for the cut at 0x800D6150 (`open+`):
-- **Sections:** A's .rodata is NULL, A's jump table, then vtable D_800B57B8, which ends at
+- **Sections:** A's .rodata is NULL, A's jump table, then vtable _vt.12Unk_800B57B8, which ends at
   0x800B57E8. Junk follows: us `64000000 53706C69` ("d...Spli"), pal `00000000 800D6210`
   (a stale vtable slot). B's .rodata starts at the 0x10 boundary 0x800B57F0, with the same 8
-  bytes `0x12C, 0xAF` in both versions, then B's jump tables, floats and vtable D_800B5918,
+  bytes `0x12C, 0xAF` in both versions, then B's jump tables, floats and vtable _vt.12Unk_800B5918,
   which is itself followed by junk ("FACEPATHNULL...").
 - **Call graph:** no call crosses the cut. 0x800D6150 is called only by B
   (0x800D69CC, 0x800D7030).
@@ -72,7 +72,7 @@ Purpose: one class with vtable D_800B5968 (76 slots). It is derived from tu_AFA3
 No cut. Rejected: 0x800D71F0 is a vtable method like its neighbours.
 
 ## src/seg2/tu_9F7C0
-Purpose: one class (vtable D_800B5BF0; tu_B00E0's D_800B78B0 derives from it). Strings
+Purpose: one class (vtable _vt.12Unk_800B5BF0; tu_B00E0's _vt.12Unk_800B78B0 derives from it). Strings
 "Name: " and "NGN" with sprintf: a name entry or display element.
 No cut. Rejected: 0x800D7750 (`open+`) and 0x800D78A0 are both in the vtable, which has entries
 on both sides of them.
@@ -116,14 +116,14 @@ Purpose: a small singleton (D_80128480) with a lookup table pointer D_80128484 (
 No cut. Rejected: 0x800E3FA0 reads the same private D_80128484 as 0x800E3FD4.
 
 ## src/seg2/tu_AFA30
-Purpose: the base class of the UI/menu element hierarchy (vtable D_800B7570). 0x800E7B84 and
+Purpose: the base class of the UI/menu element hierarchy (vtable _vt.12Unk_800B7570). 0x800E7B84 and
 0x800E7C0C are inherited by 16 derived vtables in seg2 and seg3. Strings " END", "EB1".
-No cut. Rejected: 0x800E7AE0 and 0x800E7CB0 are inside vtable D_800B7570
+No cut. Rejected: 0x800E7AE0 and 0x800E7CB0 are inside vtable _vt.12Unk_800B7570
 (0x800E7A60..0x800E7CCC).
 
 ## src/seg2/tu_B1680
-Purpose: two derived UI element classes, vtables D_800B7B50 (0x800E92A0–0x800E98D8) and
-D_800B7DD8 (0x800E98E0–0x800E9E2C). Strings "EOVAL", "BY", "SBBY", "BYWV".
+Purpose: two derived UI element classes, vtables _vt.12Unk_800B7B50 (0x800E92A0–0x800E98D8) and
+_vt.12Unk_800B7DD8 (0x800E98E0–0x800E9E2C). Strings "EOVAL", "BY", "SBBY", "BYWV".
 No cut. The class boundary 0x800E98E0 is `ro-no` (rodata alignment), so the sections forbid
 it. Rejected: 0x800E9C30, 0x800E9D00 and 0x800E9D80 are inside vtable D_800B7DD8.
 
@@ -149,7 +149,7 @@ No cut. Rejected:
 ## src/seg2/tu_B38C0 — cut at 0x800EB860 (likely)
 Purpose:
 - Part 1, 0x800EB4E0–0x800EB858: a polymorphic object list, class Unk_800B85A8. Vtable
-  D_800B85A8, ctor 0x800EB688, dtor 0x800EB664; the base class comes from tu_96380. It keeps a
+  _vt.12Unk_800B85A8, ctor 0x800EB688, dtor 0x800EB664; the base class comes from tu_96380. It keeps a
   growable pointer array (+0xC array, +0x10 capacity, +0x14 count). 0x800EB57C, 0x800EB5F0 and
   0x800EB710 call a virtual on every element. tu_BA380's class derives from it.
 - Part 2, 0x800EB860–0x800EC4E0: a model/scene data holder filled by tu_8D9F0 (the loader).
@@ -163,7 +163,7 @@ Purpose:
 Evidence for the cut at 0x800EB860 (`open`; the sections say nothing because part 2 has no
 .rodata or .data):
 - (b) No call crosses the cut, and no function in this TU calls another in it.
-- (c) Vtable D_800B85A8 is wholly in part 1; part 2 has none.
+- (c) Vtable _vt.12Unk_800B85A8 is wholly in part 1; part 2 has none.
 - (e) Different classes, field layouts and users. Part 1 is called by tu_A2C70, tu_CA860,
   tu_96EA0, tu_103CB0, tu_A80B0 and tu_BA380 (base-class use). Part 2 is called by tu_8D9F0,
   tu_C2F00, tu_BA380 and tu_CA860, and calls tu_B48D0, tu_B31D0 and tu_BD9A0's byte-set class.
@@ -235,9 +235,9 @@ No cut. Rejected:
 
 ## src/seg2/tu_BA380
 Purpose: the track-object manager ("TrackObj", "OBF", "COLLIDE"). It is a class derived from
-tu_B38C0 part 1: vtable D_800B8730, dtor 0x800F461C, ctor 0x800F4648. 0x800F252C is the big
+tu_B38C0 part 1: vtable _vt.12Unk_800B8730, dtor 0x800F461C, ctor 0x800F4648. 0x800F252C is the big
 object-type switch with per-type spawn helpers 0x800F3710–0x800F3EE4.
-No cut. Rejected: 0x800F21C0, 0x800F3FF0, 0x800F42F0 and 0x800F4400. Vtable D_800B8730 has
+No cut. Rejected: 0x800F21C0, 0x800F3FF0, 0x800F42F0 and 0x800F4400. Vtable _vt.12Unk_800B8730 has
 entries at 0x800F1FA0 and at 0x800F461C, so every candidate splits it. 0x800F4078 is called
 only by 0x800F4558, which comes after all of them.
 
@@ -259,7 +259,7 @@ array), with name lookup 0x800F5120 used everywhere. Ctor/dtor 0x800F537C/0x800F
 No cut. Rejected: 0x800F4E70, 0x800F5120 and 0x800F5350 all use the same +0/+4/+8 layout.
 
 ## src/seg2/tu_BD780
-Purpose: one derived game-object class. All functions but 0x800F5514 are in vtable D_800B88D0
+Purpose: one derived game-object class. All functions but 0x800F5514 are in vtable _vt.12Unk_800B88D0
 (base: tu_BFF50).
 No cut. Rejected: 0x800F54F0 and 0x800F55A0 are vtable methods.
 
@@ -290,7 +290,7 @@ Rejected:
 - 0x800F7B20: inside the byte-set class.
 
 ## src/seg2/tu_BFF50
-Purpose: the base game-object class (vtable D_800B8BC8, 56 slots). Its methods
+Purpose: the base game-object class (vtable _vt.12Unk_800B8BC8, 56 slots). Its methods
 0x800F88F8–0x800FA644 fill about 30 derived vtables in seg2 and seg3. It has collision and
 collectible code ("GIcoin", "GBOX", "BOSS", "SCRYU") and a long tail of trivial
 getters/setters (0x800FA768–0x800FAA5C), many with identical copies elsewhere.
@@ -307,40 +307,40 @@ were settled by their vtables or callback tables alone, with only spot reads of 
 
 ## cuts
 ```
-src/seg2/tu_9E2B0	func_800D6150	proven	open+; rodata junk pad 0x800B57E8 (us "d..Spli", pal stale word) right after vtable D_800B57B8 and the next object's rodata at 0x800B57F0; no cross calls; vtables D_800B57B8/D_800B5918 on separate sides
-src/seg2/tu_B38C0	func_800EB860	likely	sections silent; vtable D_800B85A8 class (object list) wholly before, the model-data holder used by tu_8D9F0 after; no calls inside the TU at all; different field layouts and callers
+src/seg2/tu_9E2B0	func_800D6150	proven	open+; rodata junk pad 0x800B57E8 (us "d..Spli", pal stale word) right after vtable _vt.12Unk_800B57B8 and the next object's rodata at 0x800B57F0; no cross calls; vtables _vt.12Unk_800B57B8/_vt.12Unk_800B5918 on separate sides
+src/seg2/tu_B38C0	func_800EB860	likely	sections silent; vtable _vt.12Unk_800B85A8 class (object list) wholly before, the model-data holder used by tu_8D9F0 after; no calls inside the TU at all; different field layouts and callers
 src/seg2/tu_B78F0	func_800EFF20	proven	open+; side 1 floats end at 0x800B8670 and own D_801286B0, whose external users (tu_98F50, tu_D1840..tu_D7A70, tu_CA860) are exactly side 1's callers; singleton dtor/ctor closes side 1; no cross calls
-src/seg2/tu_BD9A0	func_800F7A40	likely	sections silent; byte-set class never called from the TU (only tu_B38C0, tu_8D9F0); follows the singleton dtor/ctor that closes the main class; sibling class in its own tiny TU tu_B3770
+src/seg2/tu_BD9A0	_._12Unk_800F7A64	likely	sections silent; byte-set class never called from the TU (only tu_B38C0, tu_8D9F0); follows the singleton dtor/ctor that closes the main class; sibling class in its own tiny TU tu_B3770
 ```
 
 ## purpose
 ```
 src/seg2/tu_9CA70	small vtable class (D_800B55D8) with field-array setters and handle accessors, used by tu_86D20
-src/seg2/tu_9CD20	one class, vtable D_800B56C8 (uses tu_9CA70)
+src/seg2/tu_9CD20	one class, vtable _vt.12Unk_800B56C8 (uses tu_9CA70)
 src/seg2/tu_9D0B0	singleton manager D_80127700 of 4 slots with per-slot flag records
-src/seg2/tu_9E2B0	two classes: state updater (vtable D_800B57B8) | 2x18-entry tracker (vtable D_800B5918); cut at 0x800D6150
+src/seg2/tu_9E2B0	two classes: state updater (vtable _vt.12Unk_800B57B8) | 2x18-entry tracker (vtable _vt.12Unk_800B5918); cut at 0x800D6150
 src/seg2/tu_9F5C0	UI element class, vtable D_800B5968 (derived from tu_AFA30)
-src/seg2/tu_9F7C0	UI name-display element class ("Name: "), vtable D_800B5BF0
+src/seg2/tu_9F7C0	UI name-display element class ("Name: "), vtable _vt.12Unk_800B5BF0
 src/seg2/tu_9FDA0	script/event-command dispatcher: singleton D_80127970, 4-char command handlers table D_80127974
 src/seg2/tu_A1D70	headline entry class with 0x14-byte record vector (used by tu_A2470)
 src/seg2/tu_A2470	headline manager singleton D_80127950 ("headline.hdb", "GENERAL.HLB")
 src/seg2/tu_A80B0	track/delivery session manager singleton D_801282B0 (GAMEDATA\TRACKS, subscriber states)
 src/seg2/tu_AC370	small singleton D_80128480 with key/value lookup table
-src/seg2/tu_AFA30	base class of the UI element hierarchy, vtable D_800B7570
-src/seg2/tu_B1680	two derived UI element classes, vtables D_800B7B50 and D_800B7DD8
+src/seg2/tu_AFA30	base class of the UI element hierarchy, vtable _vt.12Unk_800B7570
+src/seg2/tu_B1680	two derived UI element classes, vtables _vt.12Unk_800B7B50 and _vt.12Unk_800B7DD8
 src/seg2/tu_B2220	text box / message manager singleton D_80128630 ("TBOX")
 src/seg2/tu_B31D0	named-resource list manager singleton D_80128690 with 0x10-byte record vectors
-src/seg2/tu_B38C0	polymorphic object list class (vtable D_800B85A8) | model/scene data holder; cut at 0x800EB860
+src/seg2/tu_B38C0	polymorphic object list class (vtable _vt.12Unk_800B85A8) | model/scene data holder; cut at 0x800EB860
 src/seg2/tu_B48D0	tiny 0xC-byte record class, element type of tu_B38C0 part 2
 src/seg2/tu_B4920	movement/collision vector maths for game objects
 src/seg2/tu_B78F0	object physics/contact singleton D_801286B0 | scene-node data records and node class; cut at 0x800EFF20
 src/seg2/tu_BA020	singleton D_801286D0 owning a vector of tu_B78F0 nodes
-src/seg2/tu_BA380	track-object manager ("TrackObj"), vtable D_800B8730, derived from tu_B38C0 part 1
+src/seg2/tu_BA380	track-object manager ("TrackObj"), vtable _vt.12Unk_800B8730, derived from tu_B38C0 part 1
 src/seg2/tu_BCAA0	scene-node records: small named record and 0xBC-byte linked node record
 src/seg2/tu_BCFA0	singleton manager of tu_BCAA0 nodes with name lookup
-src/seg2/tu_BD780	derived game-object class, vtable D_800B88D0
+src/seg2/tu_BD780	derived game-object class, vtable _vt.12Unk_800B88D0
 src/seg2/tu_BD9A0	delivery/score message system singleton D_80128720 ("PSYCHO! %d FT.") | byte-set helper class; cut at 0x800F7A40
-src/seg2/tu_BFF50	base game-object class, vtable D_800B8BC8 (inherited by ~30 vtables)
+src/seg2/tu_BFF50	base game-object class, vtable _vt.12Unk_800B8BC8 (inherited by ~30 vtables)
 ```
 
 ## Outside scope
@@ -373,6 +373,6 @@ src/seg2/tu_BFF50	base game-object class, vtable D_800B8BC8 (inherited by ~30 vt
   but it is not used as evidence.
 - tu_9E2B0: the 8 bytes `0x12C, 0xAF` at 0x800B57F0 (pal 0x800B58B0) are unlabeled,
   unreferenced data at the start of object B's .rodata. Splat currently folds them into
-  vtable D_800B57B8, as it does the junk before them. After the cut they belong to the new TU's
+  vtable _vt.12Unk_800B57B8, as it does the junk before them. After the cut they belong to the new TU's
   .rodata piece, and the vtable label should end at 0x800B57E8.
 - tu_9CA70: vtable D_800B55D8 likewise absorbs 8 junk bytes (`0x800C51E8` ×2) at 0x800B5608.
