@@ -210,6 +210,7 @@ class Unk_800E3F40 {
     void func_800E3C90() asm("func_800E3C90");
     void func_800E35A4() asm("func_800E35A4");
     void func_800E3620() asm("func_800E3620");
+    void func_800E39A4() asm("func_800E39A4");
 };
 SIZE_ASSERT(Unk_800E3F40, 0x658);
 
