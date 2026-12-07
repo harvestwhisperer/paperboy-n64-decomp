@@ -50,7 +50,7 @@ struct Unk_80024F30 : GolNameTable {
     virtual UNK vfunc5() = 0;
     virtual UNK vfunc6() = 0;
     virtual UNK vfunc7() = 0;
-    virtual UNK vfunc8() = 0;
+    virtual void vfunc8(GolRenderDevice* device, const char* path, s32 binary) = 0;
 };
 
 // What GolModelEntity::vfunc6 fills in for GolRenderDevice::vfunc41/vfunc42: the frustum result

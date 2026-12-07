@@ -7,6 +7,7 @@
 #include "types/unk_800CC5A0.h"
 #include "types/unk_800D991C.h"
 #include "types/unk_801158A8.h"
+#include "types/unk_801299F0.h"
 #include "src/main/tu_7FE0.h"
 #include "src/seg2/tu_88A80.h"
 #include "src/seg2/tu_94390.h"
@@ -39,9 +40,9 @@ INCLUDE_ASM("src/seg2/tu_88A80", func_800C0AAC);
 void Unk_800B1C40::vfunc5() {
     s32 ctx = D_8006AB04->unk48->unk78;
     func_80141484(movie, ctx, unk230);
-    func_80130A4C(player, ctx);
-    func_801309D4(player, ctx);
-    func_801308E8(player, ctx);
+    player->func_80130A4C((GolRenderDevice*)ctx);
+    player->func_801309D4((GolRenderDevice*)ctx);
+    player->func_801308E8((GolRenderDevice*)ctx);
 }
 
 void Unk_800B1C40::vfunc4() {
