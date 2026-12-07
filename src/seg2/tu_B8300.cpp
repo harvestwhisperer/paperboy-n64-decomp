@@ -1,14 +1,14 @@
 #include "common.h"
-#include "types/unk_800B9300.h"
-#include "types/unk_800F537C.h"
-#include "types/unk_800F1B78.h"
-#include "types/unk_800F097C.h"
-#include "types/unk_800F0CF8.h"
-#include "types/unk_800F0B74.h"
-#include "types/unk_800B8BC8.h"
-#include "types/unk_80113180.h"
-#include "types/unk_80113994.h"
-#include "types/unk_800CB950.h"
+#include "types/scripted_object.h"
+#include "types/object_desc_db.h"
+#include "types/object_record.h"
+#include "types/group_def.h"
+#include "types/object_group.h"
+#include "types/object_group_iter.h"
+#include "types/game_object.h"
+#include "types/path.h"
+#include "types/region.h"
+#include "types/dispatch_message.h"
 #include "types/unk_800F1B78_props.h"
 #include "src/seg2/tu_B8300.h"
 #include "src/seg2/tu_BCFA0.h"
@@ -18,7 +18,7 @@
 
 // The properties blocks' constructors: defined here, the one user, so that only this TU
 // emits their "NULL".
-inline Unk_800F1B78_Props::Unk_800F1B78_Props() {
+inline ObjectRecord_Props::ObjectRecord_Props() {
     for (s32 i = 0; i < UI_LINK_COUNT; i++) {
         strcpy(names[i], "NULL");
     }
@@ -30,7 +30,7 @@ inline Unk_800F1B78_Props::Unk_800F1B78_Props() {
     hidden = 0;
 }
 
-inline Unk_800F1B78_Props5::Unk_800F1B78_Props5() {
+inline ObjectRecord_Props5::ObjectRecord_Props5() {
     blinks = 0;
     scrolls = 0;
     onTime = 0;
@@ -45,12 +45,12 @@ inline Unk_800F1B78_Props5::Unk_800F1B78_Props5() {
     delay = 0;
 }
 
-inline Unk_800F1B78_Props3::Unk_800F1B78_Props3() {
+inline ObjectRecord_Props3::ObjectRecord_Props3() {
     unk54 = 0;
     unk58 = 0;
 }
 
-inline Unk_800F1B78_Props4::Unk_800F1B78_Props4() {
+inline ObjectRecord_Props4::ObjectRecord_Props4() {
     unkA0 = -1;
     unk64 = 0;
     unk68 = 0;
@@ -68,7 +68,7 @@ inline Unk_800F1B78_Props4::Unk_800F1B78_Props4() {
     unk94.z = 0;
 }
 
-inline Unk_800F1B78_Props2::Unk_800F1B78_Props2() {
+inline ObjectRecord_Props2::ObjectRecord_Props2() {
     count = 0;
     index = 0;
     for (s32 i = 0; i < 5; i++) {
@@ -76,31 +76,31 @@ inline Unk_800F1B78_Props2::Unk_800F1B78_Props2() {
     }
 }
 
-inline Unk_800F1B78_Props6::Unk_800F1B78_Props6() {
+inline ObjectRecord_Props6::ObjectRecord_Props6() {
     unk54 = 0;
     for (u32 i = 0; i < 0x8C; i++) {
         entries[i].unk0 = 0;
     }
 }
 
-inline Unk_800F1B78_Props7::Unk_800F1B78_Props7() {
+inline ObjectRecord_Props7::ObjectRecord_Props7() {
     color2[0] = 0xFF;
     color2[1] = 0xFF;
     color2[2] = 0xFF;
     color2[3] = 0xFF;
 }
 
-// Fields of the object descriptions (Unk_800C79C0) the groups read; reported, not in its
+// Fields of the object descriptions (ObjectDesc) the groups read; reported, not in its
 // header yet.
-static inline u8 descInstanceCount(Unk_800C79C0* desc) {
+static inline u8 descInstanceCount(ObjectDesc* desc) {
     return *((u8*)desc + 0x95);
 }
 
-static inline Unk_800B8BC8* descFirstInstance(Unk_800C79C0* desc) {
-    return *(Unk_800B8BC8**)((u8*)desc + 0xA8);
+static inline GameObject* descFirstInstance(ObjectDesc* desc) {
+    return *(GameObject**)((u8*)desc + 0xA8);
 }
 
-static inline s32 descIndex(Unk_800C79C0* desc) {
+static inline s32 descIndex(ObjectDesc* desc) {
     return *(s32*)((u8*)desc + 0xB4);
 }
 
@@ -108,9 +108,9 @@ static inline s32 descIndex(Unk_800C79C0* desc) {
 // description (all its instances), one with data lists instance numbers of the description it
 // names; unk10 is the group. `*outCount` gets the number of groups.
 #ifdef NON_MATCHING
-Unk_800F0CF8* func_800EFF20(Unk_800F097C* blobs, u32 count, u32* outCount) {  // differs: draft
-    Unk_800F537C* db = D_80128710;
-    Unk_800F0CF8* groups = NULL;
+ObjectGroup* ObjectGroup_BuildAll(GroupDef* blobs, u32 count, u32* outCount) {  // differs: draft
+    ObjectDescDb* db = gObjectDescDb;
+    ObjectGroup* groups = NULL;
     u32 maxGroup;
     u32 i;
     u32 j;
@@ -126,9 +126,9 @@ Unk_800F0CF8* func_800EFF20(Unk_800F097C* blobs, u32 count, u32* outCount) {  //
         }
     }
     *outCount = maxGroup + 1;
-    groups = new Unk_800F0CF8[maxGroup + 1];
+    groups = new ObjectGroup[maxGroup + 1];
     for (i = 0; i < count; i++) {
-        Unk_800F0CF8* g = &groups[blobs[i].unk10];
+        ObjectGroup* g = &groups[blobs[i].unk10];
         if (blobs[i].size != 0) {
             g->numObjects += blobs[i].size;
         } else {
@@ -141,38 +141,38 @@ Unk_800F0CF8* func_800EFF20(Unk_800F097C* blobs, u32 count, u32* outCount) {  //
             groups[i].numDescs = 0;
         }
         if (groups[i].numObjects != 0) {
-            groups[i].objects = new Unk_800B8BC8*[groups[i].numObjects];
+            groups[i].objects = new GameObject*[groups[i].numObjects];
             groups[i].numObjects = 0;
         }
     }
     for (i = 0; i < count; i++, blobs++) {
         u8 g = blobs->unk10;
         if (blobs->size == 0) {
-            if (db->func_800F4FB4(blobs->name)) {
-                groups[g].descs[groups[g].numDescs++] = db->func_800F5034(blobs->name);
+            if (db->contains(blobs->name)) {
+                groups[g].descs[groups[g].numDescs++] = db->indexOf(blobs->name);
             }
         } else {
             for (j = 0; j < blobs->size; j++) {
-                groups[g].objects[groups[g].numObjects++] = db->func_800F4DB8(blobs->name, blobs->data[j]);
+                groups[g].objects[groups[g].numObjects++] = db->findObject(blobs->name, blobs->data[j]);
             }
         }
     }
     return groups;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_B8300", func_800EFF20);
+INCLUDE_ASM("src/seg2/tu_B8300", ObjectGroup_BuildAll);
 #endif
 
-inline Unk_800F0B74::Unk_800F0B74() {
+inline ObjectGroupIter::ObjectGroupIter() {
 }
 
-inline Unk_800F0B74::~Unk_800F0B74() {
+inline ObjectGroupIter::~ObjectGroupIter() {
 }
 
 // Starts walking `g`: its objects, then the instances of its descriptions from the first one
 // that has any; `total` counts them all.
-static inline void iterStart(Unk_800F0B74* it, Unk_800F0CF8* g) {
-    Unk_800F537C* db = D_80128710;
+static inline void iterStart(ObjectGroupIter* it, ObjectGroup* g) {
+    ObjectDescDb* db = gObjectDescDb;
     u32 i;
 
     it->group = g;
@@ -182,7 +182,7 @@ static inline void iterStart(Unk_800F0B74* it, Unk_800F0CF8* g) {
     it->cur = NULL;
     it->descIndex = 0;
     while (it->descIndex < it->group->numDescs) {
-        Unk_800C79C0* desc = db->func_800F5108(it->group->descs[it->descIndex]);
+        ObjectDesc* desc = db->getAt(it->group->descs[it->descIndex]);
         it->count = descInstanceCount(desc);
         if (it->count != 0) {
             it->cur = descFirstInstance(desc);
@@ -191,14 +191,14 @@ static inline void iterStart(Unk_800F0B74* it, Unk_800F0CF8* g) {
         it->descIndex++;
     }
     for (i = it->descIndex; i < it->group->numDescs; i++) {
-        it->total += descInstanceCount(db->func_800F5108(it->group->descs[i]));
+        it->total += descInstanceCount(db->getAt(it->group->descs[i]));
     }
 }
 
 // Whether an object of the group (not removed from the world) stands inside `sphere`.
-s32 Unk_800F0CF8::func_800F01B0(Unk_80113994* sphere) {
-    Unk_800F0B74 it;
-    Unk_800B8BC8* obj;
+s32 ObjectGroup::anyInSphere(Region* sphere) {
+    ObjectGroupIter it;
+    GameObject* obj;
 
     if (sphere == NULL) {
         return 0;
@@ -207,59 +207,59 @@ s32 Unk_800F0CF8::func_800F01B0(Unk_80113994* sphere) {
     if (it.total == 0) {
         return 0;
     }
-    while ((obj = it.func_800F0994()) != NULL) {
+    while ((obj = it.nextInWorld()) != NULL) {
         Vec3f pos = obj->pos;
-        if (sphere->func_801135A4(&pos)) {
+        if (sphere->contains(&pos)) {
             return 1;
         }
     }
     return 0;
 }
 
-// Calls func_800FB8D0 (tu_C2F00) with `arg` on the group's objects made from records (those
+// Calls handleEvent (tu_C2F00) with `arg` on the group's objects made from records (those
 // of `parent` only, when given).
-void Unk_800F0CF8::func_800F02FC(s32 arg, Unk_800B8BC8* parent) {
-    Unk_800F0B74 it;
-    Unk_800B8BC8* obj;
+void ObjectGroup::runScriptKey(s32 arg, GameObject* parent) {
+    ObjectGroupIter it;
+    GameObject* obj;
 
     iterStart(&it, this);
     if (it.total == 0) {
         return;
     }
-    while ((obj = it.func_800F0994()) != NULL) {
+    while ((obj = it.nextInWorld()) != NULL) {
         if (parent != NULL && parent != obj->parent) {
             continue;
         }
-        if (obj->func_800FAA1C()) {
-            ((Unk_800B9300*)obj)->func_800FB8D0(arg);
+        if (obj->isInstanced()) {
+            ((ScriptedObject*)obj)->handleEvent(arg);
         }
     }
 }
 
 // Sends `msg` to the group's objects made from records (those of `parent` only, when given).
-void Unk_800F0CF8::func_800F0458(Unk_800CB950 msg, Unk_800B8BC8* parent) {
-    Unk_800F0B74 it;
-    Unk_800B8BC8* obj;
+void ObjectGroup::sendMessage(DispatchMessage msg, GameObject* parent) {
+    ObjectGroupIter it;
+    GameObject* obj;
 
     iterStart(&it, this);
     if (it.total == 0) {
         return;
     }
-    while ((obj = it.func_800F0994()) != NULL) {
+    while ((obj = it.nextInWorld()) != NULL) {
         if (parent != NULL && parent != obj->parent) {
             continue;
         }
-        if (obj->func_800FAA1C()) {
-            obj->vfunc20(msg);
+        if (obj->isInstanced()) {
+            obj->onMessage(msg);
         }
     }
 }
 
 // The group's object number `index`.
 #ifdef NON_MATCHING
-Unk_800B8BC8* Unk_800F0B74::func_800F05E4(u32 index) {  // differs: draft: the description walk is shaped differently
-    Unk_800F537C* db;
-    Unk_800C79C0* desc;
+GameObject* ObjectGroupIter::getAt(u32 index) {  // differs: draft: the description walk is shaped differently
+    ObjectDescDb* db;
+    ObjectDesc* desc;
     u32 i;
 
     if (index < group->numObjects) {
@@ -268,12 +268,12 @@ Unk_800B8BC8* Unk_800F0B74::func_800F05E4(u32 index) {  // differs: draft: the d
     if (cur == NULL) {
         return NULL;
     }
-    db = D_80128710;
-    desc = db->func_800F5108(group->descs[descIndex]);
+    db = gObjectDescDb;
+    desc = db->getAt(group->descs[descIndex]);
     while (base + count < index) {
         base += count;
         descIndex++;
-        desc = db->func_800F5108(group->descs[descIndex]);
+        desc = db->getAt(group->descs[descIndex]);
         count = descInstanceCount(desc);
     }
     index -= base;
@@ -284,13 +284,13 @@ Unk_800B8BC8* Unk_800F0B74::func_800F05E4(u32 index) {  // differs: draft: the d
     return cur;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_B8300", func_800F05E4);
+INCLUDE_ASM("src/seg2/tu_B8300", getAt__15ObjectGroupIterUl);
 #endif
 
 // The next object of the group, NULL after the last.
 #ifdef NON_MATCHING
-Unk_800B8BC8* Unk_800F0B74::func_800F0708() {  // differs: first branch and the description search laid out differently; count is reloaded in the ROM
-    Unk_800B8BC8* obj;
+GameObject* ObjectGroupIter::next() {  // differs: first branch and the description search laid out differently; count is reloaded in the ROM
+    GameObject* obj;
     u32 i = objectIndex;
 
     if (i < group->numObjects) {
@@ -310,11 +310,11 @@ Unk_800B8BC8* Unk_800F0B74::func_800F0708() {  // differs: first branch and the 
         if (descIndex >= group->numDescs) {
             cur = NULL;
         } else {
-            Unk_800F537C* db = D_80128710;
-            Unk_800C79C0* desc;
+            ObjectDescDb* db = gObjectDescDb;
+            ObjectDesc* desc;
 
             while (1) {
-                desc = db->func_800F5108(group->descs[descIndex]);
+                desc = db->getAt(group->descs[descIndex]);
                 count = descInstanceCount(desc);
                 if (count != 0) {
                     cur = descFirstInstance(desc);
@@ -331,22 +331,22 @@ Unk_800B8BC8* Unk_800F0B74::func_800F0708() {  // differs: first branch and the 
     return obj;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_B8300", func_800F0708);
+INCLUDE_ASM("src/seg2/tu_B8300", next__15ObjectGroupIter);
 #endif
 
-void Unk_800F097C::func_800F0850(u32 size) {
+void GroupDef::alloc(u32 size) {
     this->size = size;
     data = new u8[size];
 }
 
-void Unk_800F097C::func_800F0880(const char* name) {
-    func_8000D2FC(this->name, name);
+void GroupDef::setName(const char* name) {
+    Name8_ToBaseName(this->name, name);
 }
 
 // Copies `src` (its own copy of the data).
-void Unk_800F097C::func_800F089C(Unk_800F097C* src) {
+void GroupDef::copyFrom(GroupDef* src) {
     unk10 = src->unk10;
-    func_800F0880(src->name);
+    setName(src->name);
     size = src->size;
     if (data != NULL) {
         delete[] data;
@@ -358,21 +358,21 @@ void Unk_800F097C::func_800F089C(Unk_800F097C* src) {
     }
 }
 
-void Unk_800F097C::func_800F0914(Unk_800F097C* src) {
+void GroupDef::copyNumber(GroupDef* src) {
     unk10 = src->unk10;
 }
 
-void Unk_800F097C::func_800F0920() {
+void GroupDef::freeData() {
     if (data != NULL) {
         delete[] data;
         data = NULL;
     }
 }
 
-Unk_800F097C::~Unk_800F097C() {
+GroupDef::~GroupDef() {
 }
 
-Unk_800F097C::Unk_800F097C() {
+GroupDef::GroupDef() {
     name[0] = '\0';
     size = 0;
     data = NULL;
@@ -380,17 +380,17 @@ Unk_800F097C::Unk_800F097C() {
 }
 
 // The next object still in the world.
-Unk_800B8BC8* Unk_800F0B74::func_800F0994() {
-    Unk_800B8BC8* obj;
+GameObject* ObjectGroupIter::nextInWorld() {
+    GameObject* obj;
 
     do {
-        obj = func_800F0708();
-    } while (obj != NULL && obj->func_800FA850());
+        obj = next();
+    } while (obj != NULL && obj->isRemoved());
     return obj;
 }
 
 // Whether `obj` is in the group (named, or an instance of one of its descriptions).
-s32 Unk_800F0CF8::func_800F09E0(Unk_800B8BC8* obj) {
+s32 ObjectGroup::contains(GameObject* obj) {
     u32 i;
     s32 index;
 
@@ -399,7 +399,7 @@ s32 Unk_800F0CF8::func_800F09E0(Unk_800B8BC8* obj) {
     }
     i = 0;
     for (; i < numObjects; i++) {
-        Unk_800B8BC8* o = objects[i];
+        GameObject* o = objects[i];
         if (o == obj) {
             return 1;
         }
@@ -415,17 +415,17 @@ s32 Unk_800F0CF8::func_800F09E0(Unk_800B8BC8* obj) {
     return 0;
 }
 
-void Unk_800F0B74::func_800F0A64(Unk_800F0CF8* group) {
+void ObjectGroupIter::start(ObjectGroup* group) {
     iterStart(this, group);
 }
 
 // The iterator's in-class destructor and constructor, out of line.
-INCLUDE_ASM("src/seg2/tu_B8300", _._12Unk_800F0B74);
+INCLUDE_ASM("src/seg2/tu_B8300", _._15ObjectGroupIter);
 
-INCLUDE_ASM("src/seg2/tu_B8300", __12Unk_800F0B74);
+INCLUDE_ASM("src/seg2/tu_B8300", __15ObjectGroupIter);
 
-// The group's arrays go (func_800F0C34, inlined here).
-static inline void groupRelease(Unk_800F0CF8* g) {
+// The group's arrays go (release, inlined here).
+static inline void groupRelease(ObjectGroup* g) {
     if (g->descs != NULL) {
         delete[] g->descs;
     }
@@ -436,8 +436,8 @@ static inline void groupRelease(Unk_800F0CF8* g) {
     g->numObjects = 0;
 }
 
-// Frees the `count` groups func_800EFF20 made.
-void func_800F0B7C(Unk_800F0CF8* groups, u32 count) {
+// Frees the `count` groups ObjectGroup_BuildAll made.
+void ObjectGroup_FreeAll(ObjectGroup* groups, u32 count) {
     u32 i;
 
     if (groups != NULL) {
@@ -448,28 +448,28 @@ void func_800F0B7C(Unk_800F0CF8* groups, u32 count) {
     }
 }
 
-void Unk_800F0CF8::func_800F0C34() {
+void ObjectGroup::release() {
     groupRelease(this);
 }
 
-void Unk_800F0CF8::func_800F0C80(u32 numObjects, u32 numDescs) {
+void ObjectGroup::setup(u32 numObjects, u32 numDescs) {
     this->numDescs = numDescs;
     this->numObjects = numObjects;
     if (this->numDescs != 0) {
         descs = new s32[this->numDescs];
     }
     if (this->numObjects != 0) {
-        objects = new Unk_800B8BC8*[this->numObjects];
+        objects = new GameObject*[this->numObjects];
     }
 }
 
 // The group's in-class destructor and constructor, out of line.
-INCLUDE_ASM("src/seg2/tu_B8300", _._12Unk_800F0CF8);
+INCLUDE_ASM("src/seg2/tu_B8300", _._11ObjectGroup);
 
-INCLUDE_ASM("src/seg2/tu_B8300", __12Unk_800F0CF8);
+INCLUDE_ASM("src/seg2/tu_B8300", __11ObjectGroup);
 
 // Frees what the record holds.
-void Unk_800F1B78::func_800F0D10() {
+void ObjectRecord::freeArrays() {
     u32 i;
 
     if (props != NULL) {
@@ -480,14 +480,14 @@ void Unk_800F1B78::func_800F0D10() {
     }
     if (spheres != NULL) {
         for (i = 0; i < numSpheres; i++) {
-            spheres[i].func_80113960();
+            spheres[i].release();
         }
         if (spheres != NULL) {
             delete[] spheres;
         }
     }
     for (i = 0; i < numBlobs; i++) {
-        blobs[i].func_800F0920();
+        blobs[i].freeData();
     }
     if (blobs != NULL) {
         delete[] blobs;
@@ -499,106 +499,106 @@ void Unk_800F1B78::func_800F0D10() {
 
 // Makes a fresh properties block of type `type` (1-7).
 #ifdef NON_MATCHING
-void Unk_800F1B78::func_800F0EBC(s32 type) {  // differs: draft: the properties constructors' stores scheduled differently (0x410 vs 0x434)
+void ObjectRecord::makeProps(s32 type) {  // differs: draft: the properties constructors' stores scheduled differently (0x410 vs 0x434)
     this->type = type;
     if (props != NULL) {
         delete props;
     }
     switch (type) {
         case 1:
-            props = new Unk_800F1B78_Props1;
-            propsSize = sizeof(Unk_800F1B78_Props1);
+            props = new ObjectRecord_Props1;
+            propsSize = sizeof(ObjectRecord_Props1);
             break;
         case 2:
-            props = new Unk_800F1B78_Props2;
-            propsSize = sizeof(Unk_800F1B78_Props2);
+            props = new ObjectRecord_Props2;
+            propsSize = sizeof(ObjectRecord_Props2);
             break;
         case 3:
-            props = new Unk_800F1B78_Props3;
-            propsSize = sizeof(Unk_800F1B78_Props3);
+            props = new ObjectRecord_Props3;
+            propsSize = sizeof(ObjectRecord_Props3);
             break;
         case 4:
-            props = new Unk_800F1B78_Props4;
-            propsSize = sizeof(Unk_800F1B78_Props4);
+            props = new ObjectRecord_Props4;
+            propsSize = sizeof(ObjectRecord_Props4);
             break;
         case 5:
-            props = new Unk_800F1B78_Props5;
-            propsSize = sizeof(Unk_800F1B78_Props5);
+            props = new ObjectRecord_Props5;
+            propsSize = sizeof(ObjectRecord_Props5);
             break;
         case 6:
-            props = new Unk_800F1B78_Props6;
-            propsSize = sizeof(Unk_800F1B78_Props6);
+            props = new ObjectRecord_Props6;
+            propsSize = sizeof(ObjectRecord_Props6);
             break;
         case 7:
-            props = new Unk_800F1B78_Props7;
-            propsSize = sizeof(Unk_800F1B78_Props7);
+            props = new ObjectRecord_Props7;
+            propsSize = sizeof(ObjectRecord_Props7);
             break;
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_B8300", func_800F0EBC);
+INCLUDE_ASM("src/seg2/tu_B8300", makeProps__12ObjectRecordl);
 #endif
 
 // The arrays and the place are the object's once it exists.
-s32* Unk_800F1B78::func_800F12F0() {
+s32* ObjectRecord::getValues() {
     if (!instanced) {
         return values;
     }
     return obj->values;
 }
 
-Unk_800F097C* Unk_800F1B78::func_800F1318() {
+GroupDef* ObjectRecord::getGroupDefs() {
     if (!instanced) {
         return blobs;
     }
     return obj->blobs;
 }
 
-Unk_80113994* Unk_800F1B78::func_800F1340() {
+Region* ObjectRecord::getSpheres() {
     if (!instanced) {
         return spheres;
     }
     return obj->spheres;
 }
 
-Unk_80113180* Unk_800F1B78::func_800F1368() {
+Path* ObjectRecord::getItems() {
     if (!instanced) {
         return items;
     }
     return obj->items;
 }
 
-void Unk_800F1B78::func_800F1390(Vec3f* out) {
+void ObjectRecord::getPos(Vec3f* out) {
     *out = pos;
 }
 
-void Unk_800F1B78::func_800F13B0(Vec3f* v) {
+void ObjectRecord::setPos(Vec3f* v) {
     pos = *v;
     if (instanced) {
         obj->offset = *v;
     }
 }
 
-void Unk_800F1B78::func_800F13F8(Vec3f* v) {
+void ObjectRecord::setDir(Vec3f* v) {
     dir = *v;
     if (instanced) {
         obj->dir = *v;
     }
 }
 
-void Unk_800F1B78::func_800F1440(Vec3f* v) {
+void ObjectRecord::setUp(Vec3f* v) {
     up = *v;
     if (instanced) {
         obj->up = *v;
     }
 }
 
-void Unk_800F1B78::func_800F1488(Vec3f* dir, Vec3f* up) {
+void ObjectRecord::getOrientation(Vec3f* dir, Vec3f* up) {
     *dir = this->dir;
     *up = this->up;
 }
 
-void Unk_800F1B78::func_800F14C0(Vec3f* dir, Vec3f* up) {
+void ObjectRecord::setOrientation(Vec3f* dir, Vec3f* up) {
     this->dir = *dir;
     this->up = *up;
     if (instanced) {
@@ -607,11 +607,11 @@ void Unk_800F1B78::func_800F14C0(Vec3f* dir, Vec3f* up) {
     }
 }
 
-u32 Unk_800F1B78::func_800F153C() {
+u32 ObjectRecord::func_800F153C() {
     return flags & GAMEOBJ_2000;
 }
 
-void Unk_800F1B78::func_800F1548(s32 on) {
+void ObjectRecord::func_800F1548(s32 on) {
     if (on) {
         flags |= GAMEOBJ_2000;
     } else {
@@ -622,11 +622,11 @@ void Unk_800F1B78::func_800F1548(s32 on) {
     }
 }
 
-u32 Unk_800F1B78::func_800F15A4() {
+u32 ObjectRecord::isCoinDropped() {
     return flags & GAMEOBJ_COIN_DROPPED;
 }
 
-void Unk_800F1B78::func_800F15B0(s32 on) {
+void ObjectRecord::setCoinDropped(s32 on) {
     if (on) {
         flags |= GAMEOBJ_COIN_DROPPED;
     } else {
@@ -634,33 +634,33 @@ void Unk_800F1B78::func_800F15B0(s32 on) {
     }
 }
 
-u32 Unk_800F1B78::func_800F15D8() {
+u32 ObjectRecord::hasCoin() {
     return flags & GAMEOBJ_COIN;
 }
 
-void Unk_800F1B78::func_800F15E4(s32 on) {
+void ObjectRecord::setCoin(s32 on) {
     if (on) {
         flags |= GAMEOBJ_COIN;
     } else {
         flags &= ~GAMEOBJ_COIN;
     }
     if (instanced) {
-        obj->func_800FA980(on);
+        obj->setCoin(on);
     }
 }
 
 // The counts are the object's when it was made from this record.
-u8 Unk_800F1B78::func_800F1640() {
+u8 ObjectRecord::getValueCount() {
     if (instanced) {
-        if (!obj->func_800FAA1C()) {
+        if (!obj->isInstanced()) {
             return 0;
         }
-        return obj->func_800F9EB4();
+        return obj->getValueCount();
     }
     return numValues;
 }
 
-void Unk_800F1B78::func_800F1694(u8 count) {
+void ObjectRecord::allocValues(u8 count) {
     numValues = count;
     if (values != NULL) {
         delete[] values;
@@ -671,105 +671,105 @@ void Unk_800F1B78::func_800F1694(u8 count) {
     }
 }
 
-u8 Unk_800F1B78::func_800F16F0() {
+u8 ObjectRecord::getGroupDefCount() {
     if (instanced) {
-        if (!obj->func_800FAA1C()) {
+        if (!obj->isInstanced()) {
             return 0;
         }
-        return obj->func_800F9EC0();
+        return obj->getGroupDefCount();
     }
     return numBlobs;
 }
 
-void Unk_800F1B78::func_800F1744(u8 count) {
+void ObjectRecord::allocGroupDefs(u8 count) {
     numBlobs = count;
     if (blobs != NULL) {
         delete[] blobs;
         blobs = NULL;
     }
     if (count != 0) {
-        blobs = new Unk_800F097C[count];
+        blobs = new GroupDef[count];
     }
 }
 
-u8 Unk_800F1B78::func_800F182C() {
+u8 ObjectRecord::getSphereCount() {
     if (instanced) {
-        if (!obj->func_800FAA1C()) {
+        if (!obj->isInstanced()) {
             return 0;
         }
-        return obj->func_800F9ECC();
+        return obj->getRegionCount();
     }
     return numSpheres;
 }
 
-void Unk_800F1B78::func_800F1880(u8 count) {
+void ObjectRecord::allocSpheres(u8 count) {
     numSpheres = count;
     if (spheres != NULL) {
         delete[] spheres;
         spheres = NULL;
     }
     if (count != 0) {
-        spheres = new Unk_80113994[count];
+        spheres = new Region[count];
     }
 }
 
-u8 Unk_800F1B78::func_800F1968() {
+u8 ObjectRecord::getItemCount() {
     if (instanced) {
-        if (!obj->func_800FAA1C()) {
+        if (!obj->isInstanced()) {
             return 0;
         }
-        return obj->func_800F9ED8();
+        return obj->getPathCount();
     }
     return numItems;
 }
 
-void Unk_800F1B78::func_800F19BC(u8 count) {
+void ObjectRecord::allocItems(u8 count) {
     numItems = count;
     if (items != NULL) {
         delete[] items;
         items = NULL;
     }
     if (count != 0) {
-        items = new Unk_80113180[count];
+        items = new Path[count];
     }
 }
 
-void Unk_800F1B78::func_800F1AA4(const char* s) {
-    func_8000D2FC(unk4E, s);
+void ObjectRecord::func_800F1AA4(const char* s) {
+    Name8_ToBaseName(unk4E, s);
 }
 
-void Unk_800F1B78::func_800F1AC0(u8 v) {
+void ObjectRecord::func_800F1AC0(u8 v) {
     unk9 = v;
 }
 
 // Sets the variant once.
-void Unk_800F1B78::func_800F1AC8(u8 v) {
+void ObjectRecord::setVariantOnce(u8 v) {
     if (!(flags & 0x4000)) {
         variant = v;
         flags |= 0x4000;
     }
 }
 
-void Unk_800F1B78::func_800F1AF0(const char* s) {
+void ObjectRecord::setName(const char* s) {
     strcpy(name, s);
 }
 
-void Unk_800F1B78::func_800F1B0C(s32 i, s8 v) {
+void ObjectRecord::setValue(s32 i, s8 v) {
     values[i] = v;
 }
 
-s32 Unk_800F1B78::func_800F1B28(s32 i) {
+s32 ObjectRecord::getValue(s32 i) {
     return values[i];
 }
 
-s32 Unk_800F1B78::func_800F1B40() {
+s32 ObjectRecord::func_800F1B40() {
     return *(s32*)((u8*)desc + 0x64) == 2;
 }
 
-Unk_800F1B78::~Unk_800F1B78() {
+ObjectRecord::~ObjectRecord() {
 }
 
-Unk_800F1B78::Unk_800F1B78() {
+ObjectRecord::ObjectRecord() {
     unk9 = 0xFF;
     unk48 = 0x777;
     obj = NULL;

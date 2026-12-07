@@ -17,7 +17,7 @@ static inline u32 roundUpPow2(u32 n) {
 
 // A tile size for `left` pixels: `left` rounded up to a power of two within [min, max], or
 // the power of two below when rounding up overshoots by `min` or more.
-u32 TiledSurface::func_8001ADA0(u32 min, u32 max, u32 left) {
+u32 TiledSurface::pickTileSize(u32 min, u32 max, u32 left) {
     if (min < 4) {
         min = 4;
     }
@@ -27,7 +27,7 @@ u32 TiledSurface::func_8001ADA0(u32 min, u32 max, u32 left) {
     if (max < left) {
         return max;
     }
-    u32 n = roundUpPow2(left);
+    u32 n = ::roundUpPow2(left);
     if (left < n - min) {
         n >>= 1;
         if (n < min) {
@@ -37,11 +37,11 @@ u32 TiledSurface::func_8001ADA0(u32 min, u32 max, u32 left) {
     return n;
 }
 
-u32 TiledSurface::func_8001AE20(u32 n) {
-    return roundUpPow2(n);
+u32 TiledSurface::roundUpPow2(u32 n) {
+    return ::roundUpPow2(n);
 }
 
-void TiledSurface::func_8001AE54() {
+void TiledSurface::clear() {
     flags = 0x22;
     device = NULL;
     rowCount = 0;
@@ -61,27 +61,27 @@ void TiledSurface::func_8001AE54() {
     tileHeights = NULL;
 }
 
-void TiledSurface::vfunc7() {
-    func_8001AE54();
+void TiledSurface::reset() {
+    clear();
 }
 
 TiledSurface::~TiledSurface() {
-    TiledSurface::vfunc7();
+    TiledSurface::reset();
 }
 
 TiledSurface::TiledSurface() {
-    func_8001AE54();
+    clear();
 }
 
-void TiledSurface::func_8001AF64(ColorRGBA* dst) {
+void TiledSurface::getColor(ColorRGBA* dst) {
     *dst = unk46;
 }
 
-void TiledSurface::func_8001AF7C(ColorRGBA* src) {
+void TiledSurface::setColor(ColorRGBA* src) {
     unk46 = *src;
 }
 
-void TiledSurface::func_8001AF94(u32 row, u32 col, s32* w, s32* h) {
+void TiledSurface::getTileSize(u32 row, u32 col, s32* w, s32* h) {
     *w = tileWidths[row];
     *h = tileHeights[col];
 }
@@ -137,45 +137,45 @@ s32 TiledSurface::func_8001B0A0() {
     return (flags & 6) == 0;
 }
 
-s32 TiledSurface::func_8001B0B0() {
+s32 TiledSurface::isLoaded() {
     return flags & 1;
 }
 
-void TiledSurface::func_8001B0BC(char* dst) {
+void TiledSurface::getName(char* dst) {
     strncpy(dst, (char*)&name, 8);
 }
 
-s32 TiledSurface::func_8001B0E4() {
+s32 TiledSurface::getFlags() {
     return flags;
 }
 
-GolSurfaceFormat* TiledSurface::func_8001B0F0() {
+GolSurfaceFormat* TiledSurface::getFormat() {
     return &format;
 }
 
-u32 TiledSurface::func_8001B0F8() {
+u32 TiledSurface::getAvgTileHeight() {
     u32 n = colCount;
     return totalHeight / n;
 }
 
-u32 TiledSurface::func_8001B11C() {
+u32 TiledSurface::getAvgTileWidth() {
     u32 n = rowCount;
     return totalWidth / n;
 }
 
-u32 TiledSurface::func_8001B140() {
+u32 TiledSurface::getTotalHeight() {
     return totalHeight;
 }
 
-u32 TiledSurface::func_8001B14C() {
+u32 TiledSurface::getTotalWidth() {
     return totalWidth;
 }
 
-u32 TiledSurface::func_8001B158() {
+u32 TiledSurface::getColCount() {
     return colCount;
 }
 
-u32 TiledSurface::func_8001B164() {
+u32 TiledSurface::getRowCount() {
     return rowCount;
 }
 
@@ -183,36 +183,36 @@ void TiledSurface::func_8001B170() {
     texFlags |= 4;
 }
 
-void TiledSurface::func_8001B180() {
+void TiledSurface::useTga() {
     texFlags = (texFlags & ~8) | 0x10;
 }
 
-void TiledSurface::func_8001B194() {
+void TiledSurface::useBmp() {
     texFlags = (texFlags & ~0x10) | 8;
 }
 
-void TiledSurface::func_8001B1A8(ColorRGBA* dst) {
+void TiledSurface::getColorKey(ColorRGBA* dst) {
     *dst = colorKey;
 }
 
-s32 TiledSurface::func_8001B1C0() {
+s32 TiledSurface::isColorKeyed() {
     s32 keyed = texFlags & 0x20;
     return keyed != 0;
 }
 
-void TiledSurface::func_8001B1D0(GolRenderDevice* dev) {
+void TiledSurface::setDevice(GolRenderDevice* dev) {
     device = dev;
 }
 
-void TiledSurface::func_8001B1D8(GolTexture_Track* src) {
+void TiledSurface::setName(GolResourceName* src) {
     name = *src;
 }
 
-void TiledSurface::func_8001B200(ColorRGBA* src) {
+void TiledSurface::setColorKey(ColorRGBA* src) {
     colorKey = *src;
     texFlags |= 0x800;
 }
 
-void TiledSurface::func_8001B220(u16 v) {
+void TiledSurface::setTexFlags(u16 v) {
     texFlags = v;
 }

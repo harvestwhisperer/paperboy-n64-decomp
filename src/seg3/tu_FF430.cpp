@@ -1,11 +1,11 @@
 #include "common.h"
-#include "types/unk_8012A7B8.h"
-#include "types/unk_800BC580.h"
-#include "types/unk_800C87D8.h"
-#include "types/unk_800CC5A0.h"
-#include "types/unk_800D991C.h"
-#include "types/unk_801158A8.h"
-#include "types/unk_80002C58.h"
+#include "types/sound_menu_slider.h"
+#include "types/world_object.h"
+#include "types/track_obj.h"
+#include "types/object_name_table.h"
+#include "types/ui_command_registry.h"
+#include "types/text_renderer.h"
+#include "types/n64_model.h"
 #include "types/gol_model_entity.h"
 #include "types/sfx.h"
 #include "src/main/tu_4D370.h"
@@ -19,7 +19,7 @@ INCLUDE_RODATA("src/seg3/tu_FF430", D_8012A780);
 // there); then the slider's own drawing.
 #ifdef NON_MATCHING
 // differs: s0/s1 swapped (the properties pointer, the flag)
-s32 Unk_8012A7B8::vfunc27() {
+s32 SoundMenuSlider::render() {
     Vec3f pos;
     Mat3f rot;
     Vec3f offset;
@@ -28,19 +28,19 @@ s32 Unk_8012A7B8::vfunc27() {
     memset(&pos, 0, sizeof(pos));
     memset(&offset, 0, sizeof(offset));
     s32 sound = FALSE;
-    Unk_800F1B78_Props* desc = props;
+    ObjectRecord_Props* desc = props;
     if (strcmp(desc->names[0], "SDSE") == 0) {
         sound = TRUE;
     } else if (strcmp(desc->names[0], "SDM") == 0) {
         sound = TRUE;
     }
     if (sound) {
-        Unk_800B8BC8* anchor = D_80127310->func_800CC3B8("SDRD");
+        GameObject* anchor = gObjectNameTable->find("SDRD");
         if (strcmp(desc->names[0], "SDM") == 0) {
-            Unk_801158A8* text = D_80129060;
+            TextRenderer* text = gTextRenderer;
             text->scale = 1.2f;
             text->unk14 = 1;
-            text->func_801156B4("BACK", anchor, -1.0f, -5.3f, 4.0f);
+            text->draw("BACK", anchor, -1.0f, -5.3f, 4.0f);
         }
         anchor->obj->obj->getSkeletonPos(&root);
         anchor->obj->obj->getRotation(&rot);
@@ -57,14 +57,14 @@ s32 Unk_8012A7B8::vfunc27() {
         pos.x += root.x * scale;
         pos.y += root.y * scale;
         pos.z = pos.z + root.z * scale + 0.1f;
-        vfunc32(&pos, 0);
-        obj->obj->entity->vfunc19(&rot);
+        moveTo(&pos, 0);
+        obj->obj->entity->setRotation(&rot);
     }
-    Unk_80129F60::vfunc27();
+    MenuSlider::render();
     return 0;
 }
 #else
-INCLUDE_ASM("src/seg3/tu_FF430", func_80137100);
+INCLUDE_ASM("src/seg3/tu_FF430", render__15SoundMenuSlider);
 INCLUDE_RODATA("src/seg3/tu_FF430", D_8012A790);
 INCLUDE_RODATA("src/seg3/tu_FF430", D_8012A794);
 INCLUDE_RODATA("src/seg3/tu_FF430", D_8012A79C);
@@ -74,75 +74,75 @@ INCLUDE_RODATA("src/seg3/tu_FF430", D_8012A7AC);
 INCLUDE_RODATA("src/seg3/tu_FF430", D_8012A7B0);
 #endif
 
-void Unk_8012A7B8::vfunc61() {
-    Unk_800D991C* events = D_80127970;
+void SoundMenuSlider::focusOut() {
+    UiCommandRegistry* events = gUiCommandRegistry;
     focused = 0;
-    events->func_800D8A64(func_800E79BC()->names[0], 0x7B, 0);
+    events->run(getProps()->names[0], 0x7B, 0);
     step = 0;
 }
 
-void Unk_8012A7B8::vfunc60() {
-    Unk_80129F60::vfunc60();
-    Unk_800D991C* events = D_80127970;
-    events->func_800D8A64(func_800E79BC()->names[0], 0x7A, 0);
+void SoundMenuSlider::focusIn() {
+    MenuSlider::focusIn();
+    UiCommandRegistry* events = gUiCommandRegistry;
+    events->run(getProps()->names[0], 0x7A, 0);
 }
 
-void Unk_8012A7B8::vfunc64() {
+void SoundMenuSlider::releaseRight() {
     step = 0;
-    D_80076D50->func_8004CE60();
+    gSfxPlayer->stopAll();
 }
 
-s32 Unk_8012A7B8::vfunc63() {
+s32 SoundMenuSlider::pressRight() {
     step = 1;
     return 1;
 }
 
-void Unk_8012A7B8::vfunc66() {
+void SoundMenuSlider::releaseLeft() {
     step = 0;
-    D_80076D50->func_8004CE60();
+    gSfxPlayer->stopAll();
 }
 
-s32 Unk_8012A7B8::vfunc69() {
+s32 SoundMenuSlider::pressDown() {
     step = 0;
-    D_80076D50->func_8004CE60();
+    gSfxPlayer->stopAll();
     return 1;
 }
 
-s32 Unk_8012A7B8::vfunc67() {
+s32 SoundMenuSlider::pressUp() {
     step = 0;
-    D_80076D50->func_8004CE60();
+    gSfxPlayer->stopAll();
     return 1;
 }
 
-s32 Unk_8012A7B8::vfunc65() {
+s32 SoundMenuSlider::pressLeft() {
     step = -1;
     return 1;
 }
 
-INCLUDE_RODATA("src/seg3/tu_FF430", _vt.12Unk_8012A7B8);
+INCLUDE_RODATA("src/seg3/tu_FF430", _vt.15SoundMenuSlider);
 
-Unk_8012A7B8::~Unk_8012A7B8() {
+SoundMenuSlider::~SoundMenuSlider() {
 }
 
-Unk_8012A7B8::Unk_8012A7B8() {
+SoundMenuSlider::SoundMenuSlider() {
 }
 
-void Unk_8012A7B8::vfunc24() {
-    Unk_80129F60::vfunc24();
+void SoundMenuSlider::release() {
+    MenuSlider::release();
 }
 
 // Reports the value while it moves (event 0x5E down, 0x5D up).
-void Unk_8012A7B8::vfunc26(s32 dt) {
-    Unk_80129F60::vfunc26(dt);
+void SoundMenuSlider::advance(s32 dt) {
+    MenuSlider::advance(dt);
     if (step == -1) {
-        Unk_800D991C* events = D_80127970;
-        events->func_800D8A64(func_800E79BC()->names[0], 0x5E, func_80135E84());
+        UiCommandRegistry* events = gUiCommandRegistry;
+        events->run(getProps()->names[0], 0x5E, getSliderValue());
     } else if (step == 1) {
-        Unk_800D991C* events = D_80127970;
-        events->func_800D8A64(func_800E79BC()->names[0], 0x5D, func_80135E84());
+        UiCommandRegistry* events = gUiCommandRegistry;
+        events->run(getProps()->names[0], 0x5D, getSliderValue());
     }
 }
 
-void Unk_8012A7B8::vfunc57() {
-    Unk_80129F60::vfunc57();
+void SoundMenuSlider::reset() {
+    MenuSlider::reset();
 }

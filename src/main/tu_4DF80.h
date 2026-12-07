@@ -8,7 +8,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern u32 D_80076D60;
+extern u32 gSfxVariantCounter;
 #ifdef __cplusplus
 }
 #endif

@@ -1,14 +1,14 @@
 #include "common.h"
 #include "ultra_gu.h"
-#include "types/unk_800BB8A0.h"
-#include "types/unk_800B9300.h"
-#include "types/unk_80113180.h"
-#include "types/unk_800C87D8.h"
+#include "types/strict_path_motion.h"
+#include "types/scripted_object.h"
+#include "types/path.h"
+#include "types/track_obj.h"
 #include "src/main/tu_E2C0.h"
 
 #ifdef NON_MATCHING
 // Moves along the path (see the class), facing 5 units ahead.
-void Unk_800BB8A0::vfunc4(s32 dt) {  // differs: unverified draft
+void StrictPathMotion::update(s32 dt) {  // differs: unverified draft
     static const Vec3f worldUp = { 0.0f, 0.0f, 1.0f };
     Vec3f dir;
     Vec3f up;
@@ -31,16 +31,16 @@ void Unk_800BB8A0::vfunc4(s32 dt) {  // differs: unverified draft
     if (path == NULL || path->count == 0) {
         return;
     }
-    speed = obj->func_80100FF0(0x32);
-    obj->vfunc30(&dir, &up);
+    speed = obj->getVar(0x32);
+    obj->getOrientation(&dir, &up);
     if (forward == 1) {
         dist += speed * t;
-        if (path->func_80112DA0() < dist) {
+        if (path->getLength() < dist) {
             turned = TRUE;
             if (path->closed) {
-                dist -= path->func_80112DA0();
+                dist -= path->getLength();
             } else {
-                dist = path->func_80112DA0() - (dist - path->func_80112DA0());
+                dist = path->getLength() - (dist - path->getLength());
             }
         }
     } else {
@@ -48,7 +48,7 @@ void Unk_800BB8A0::vfunc4(s32 dt) {  // differs: unverified draft
         if (dist < 0.0f) {
             turned = TRUE;
             if (path->closed) {
-                dist += path->func_80112DA0();
+                dist += path->getLength();
             } else {
                 dist = -dist;
                 forward = 1;
@@ -57,11 +57,11 @@ void Unk_800BB8A0::vfunc4(s32 dt) {  // differs: unverified draft
     }
     if (forward || !unk1C) {
         aheadDist = dist + 5.0f;
-        if (path->func_80112DA0() < aheadDist) {
+        if (path->getLength() < aheadDist) {
             if (path->closed) {
-                aheadDist -= path->func_80112DA0();
+                aheadDist -= path->getLength();
             } else {
-                aheadDist = path->func_80112DA0();
+                aheadDist = path->getLength();
                 forward = 0;
             }
         }
@@ -71,13 +71,13 @@ void Unk_800BB8A0::vfunc4(s32 dt) {  // differs: unverified draft
             if (!path->closed) {
                 aheadDist = 0.0f;
             } else {
-                aheadDist += path->func_80112DA0();
+                aheadDist += path->getLength();
             }
         }
     }
     lastSeg = seg;
-    seg = path->func_80111838(dist, &here, lastSeg);
-    path->func_80111838(aheadDist, &ahead, seg);
+    seg = path->getPointAt(dist, &here, lastSeg);
+    path->getPointAt(aheadDist, &ahead, seg);
     toAhead.x = ahead.x - here.x;
     toAhead.y = ahead.y - here.y;
     toAhead.z = ahead.z - here.z;
@@ -97,7 +97,7 @@ void Unk_800BB8A0::vfunc4(s32 dt) {  // differs: unverified draft
     a.x = (pos.x - lastPos.x) * inv;
     a.y = (pos.y - lastPos.y) * inv;
     a.z = (pos.z - lastPos.z) * inv;
-    obj->vfunc34(&a, sqrtf(a.x * a.x + a.y * a.y + a.z * a.z));
+    obj->setMotion(&a, sqrtf(a.x * a.x + a.y * a.y + a.z * a.z));
     zero = FALSE;
     if (toAhead.x == 0.0f && toAhead.y == 0.0f && toAhead.z == 0.0f) {
         zero = TRUE;
@@ -118,55 +118,55 @@ void Unk_800BB8A0::vfunc4(s32 dt) {  // differs: unverified draft
         dir.z = up.x * side.y - up.y * side.x;
         vec3_normalize(&dir, &dir);
         vec3_normalize(&up, &up);
-        obj->vfunc31(&dir, &up);
+        obj->turnTo(&dir, &up);
     }
-    obj->vfunc32(&pos, (obj->flags >> 2) & 1);
+    obj->moveTo(&pos, (obj->flags >> 2) & 1);
     lastPos = pos;
     i = 0;
     if (lastSeg < seg) {
         while (lastSeg + i < seg) {
-            u8 flag = path->func_80112B88(seg);
+            u8 flag = path->getNodeFlag(seg);
 
             if (flag != 0) {
-                obj->func_800FB8D0(flag + 0x3F);
+                obj->handleEvent(flag + 0x3F);
             }
             i++;
         }
     } else if (seg < lastSeg) {
         while (seg < lastSeg - i) {
-            u8 flag = path->func_80112B88(lastSeg - i);
+            u8 flag = path->getNodeFlag(lastSeg - i);
 
             if (flag != 0) {
-                obj->func_800FB8D0(flag + 0x3F);
+                obj->handleEvent(flag + 0x3F);
             }
             i++;
         }
     }
     if (turned) {
-        obj->func_800FB8D0(0x3D);
+        obj->handleEvent(0x3D);
     }
 }
 #else
-INCLUDE_RODATA("src/seg2/tu_D71A0", D_800BB880);
+INCLUDE_RODATA("src/seg2/tu_D71A0", sStrictPathMotionUp);
 
-INCLUDE_ASM("src/seg2/tu_D71A0", func_8010EDC0);
+INCLUDE_ASM("src/seg2/tu_D71A0", update__16StrictPathMotionl);
 #endif
 
 // Jumps to point `index`.
-void Unk_800BB8A0::func_8010F49C(u32 index) {
+void StrictPathMotion::jumpToNode(u32 index) {
     if (index < path->count) {
-        path->func_80112C74(index, &dist);
-        path->func_80112BE0(index, &lastPos);
+        path->getNodeDistance(index, &dist);
+        path->getNode(index, &lastPos);
         seg = index;
         lastSeg = index;
     }
 }
 
-void Unk_800BB8A0::vfunc5() {
+void StrictPathMotion::reverse() {
     forward = !forward;
 }
 
-Unk_800BB8A0::~Unk_800BB8A0() {
+StrictPathMotion::~StrictPathMotion() {
 }
 
 static inline void vec3_clear(Vec3f* v) {
@@ -175,7 +175,7 @@ static inline void vec3_clear(Vec3f* v) {
     v->x = 0.0f;
 }
 
-Unk_800BB8A0::Unk_800BB8A0() {
+StrictPathMotion::StrictPathMotion() {
     kind = 0x2E;
     forward = 1;
     obj = NULL;
@@ -188,7 +188,7 @@ Unk_800BB8A0::Unk_800BB8A0() {
     vec3_clear(&lastPos);
 }
 
-void Unk_800BB8A0::vfunc6() {
+void StrictPathMotion::reset() {
     forward = 1;
     dist = 0.0f;
     seg = 0;
@@ -196,15 +196,15 @@ void Unk_800BB8A0::vfunc6() {
 }
 
 // Takes the object's path and speed.
-void Unk_800BB8A0::vfunc3() {
-    speed = obj->func_80100FF0(0x32);
-    path = obj->func_800F9568(obj->unk10D);
+void StrictPathMotion::begin() {
+    speed = obj->getVar(0x32);
+    path = obj->getPath(obj->unk10D);
     if (path != NULL) {
-        path->func_80111688();
+        path->updateLengths();
     }
     unk1C = 1;
-    if (obj->func_80101078(0x3C)) {
-        if (obj->func_80100FF0(0x3C) == 0) {
+    if (obj->hasVar(0x3C)) {
+        if (obj->getVar(0x3C) == 0) {
             unk1C = 0;
         }
     } else {
@@ -213,6 +213,6 @@ void Unk_800BB8A0::vfunc3() {
     lastPos = obj->pos;
 }
 
-void Unk_800BB8A0::func_8010F680(Unk_80113180* path) {
+void StrictPathMotion::setPath(Path* path) {
     this->path = path;
 }

@@ -1,7 +1,7 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80121360	func_80121360	380					3	0		start
-801214DC	func_801214DC	84	0	0	shared _vt.12Unk_800BCEE0	-	1	0		no
-80121530	_._12Unk_800BCEE0	72	1	1	shared _vt.12Unk_800BCEE0	-	1	0		ro-no
-80121578	__12Unk_800BCEE0	56	0	0	shared _vt.12Unk_800BCEE0	-	1	0		no
-801215B0	func_801215B0	28	1	1	-	-	0	0		open
-801215CC	__12Unk_801215CC		0	0	-	-	0	0		no
+80121360	open__16GolImgFileWriterPCc	380					3	0		start
+801214DC	close__16GolImgFileWriter	84	0	0	shared _vt.16GolImgFileWriter	-	1	0		no
+80121530	_._16GolImgFileWriter	72	1	1	shared _vt.16GolImgFileWriter	-	1	0		ro-no
+80121578	__16GolImgFileWriter	56	0	0	shared _vt.16GolImgFileWriter	-	1	0		no
+801215B0	set__11PackedColorT0	28	1	1	-	-	0	0		open
+801215CC	__11PackedColor		0	0	-	-	0	0		no

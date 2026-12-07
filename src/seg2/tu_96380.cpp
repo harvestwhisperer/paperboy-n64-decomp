@@ -1,18 +1,18 @@
 #include "common.h"
-#pragma implementation "unk_800B48A8.h"
+#pragma implementation "long_name_table.h"
 #include "src/main/tu_7FE0.h"
 #include "src/seg2/tu_96380.h"
 
 INCLUDE_RODATA("src/seg2/tu_96380", D_800B4880);
 
 // The capacities a table rounds its size up to.
-static const u32 D_800B48C8[16] = {
+static const u32 sPrimeCapacities[16] = {
     11, 23, 47, 89, 127, 167, 251, 331, 467, 659, 1289, 2579, 5393, 10939, 50159, 100237,
 };
 
 // The class's inline members, inlined below and emitted after the vtable in reverse order.
 
-inline u32 Unk_800B48A8::func_800CE3B0(const char* name) {
+inline u32 LongNameTable::hash(const char* name) {
     u32 i;
     u32 shift;
     u32 value = 0;
@@ -24,21 +24,21 @@ inline u32 Unk_800B48A8::func_800CE3B0(const char* name) {
     return value % capacity;
 }
 
-inline s32 Unk_800B48A8::func_800CE3A4() {
+inline s32 LongNameTable::hasEntries() {
     return entries != NULL;
 }
 
-inline Unk_800B48A8::Unk_800B48A8() {
+inline LongNameTable::LongNameTable() {
     entries = NULL;
     capacity = 0;
 }
 
-inline Unk_800B48A8::~Unk_800B48A8() {
-    vfunc3();
+inline LongNameTable::~LongNameTable() {
+    clear();
 }
 
 // The name of the entry holding value, "" if none.
-void Unk_800B48A8::func_800CDFA0(void* value, char* out) {
+void LongNameTable::findByValue(void* value, char* out) {
     for (u32 i = 0; i < capacity; i++) {
         if (entries[i].value == value) {
             strncpy(out, entries[i].name, 12);
@@ -48,8 +48,8 @@ void Unk_800B48A8::func_800CDFA0(void* value, char* out) {
     *out = 0;
 }
 
-void* Unk_800B48A8::func_800CE004(const char* name) {
-    u32 slot = func_800CE3B0(name);
+void* LongNameTable::findByName(const char* name) {
+    u32 slot = hash(name);
     u32 start = slot;
 
     while (entries[slot].value != NULL) {
@@ -68,8 +68,8 @@ void* Unk_800B48A8::func_800CE004(const char* name) {
     return NULL;
 }
 
-void Unk_800B48A8::func_800CE10C(const char* name, void* value) {
-    u32 slot = func_800CE3B0(name);
+void LongNameTable::addName(const char* name, void* value) {
+    u32 slot = hash(name);
     u32 start = slot;
 
     char buf[48];
@@ -96,25 +96,25 @@ void Unk_800B48A8::func_800CE10C(const char* name, void* value) {
     entries[slot].value = value;
 }
 
-void Unk_800B48A8::vfunc3() {
+void LongNameTable::clear() {
     if (entries != NULL) {
         delete[] entries;
         entries = NULL;
     }
 }
 
-void Unk_800B48A8::vfunc2(u32 size) {
+void LongNameTable::init(u32 size) {
     capacity = size;
     for (u32 i = 0; i < 16; i++) {
-        if (size < D_800B48C8[i]) {
-            capacity = D_800B48C8[i];
+        if (size < sPrimeCapacities[i]) {
+            capacity = sPrimeCapacities[i];
             break;
         }
     }
-    entries = new Unk_800B48A8_Entry[capacity];
+    entries = new LongNameTable_Entry[capacity];
     if (entries == NULL) {
         __assert(D_800B4880, 0, 0, 0);
     }
-    memset(entries, 0, capacity * sizeof(Unk_800B48A8_Entry));
+    memset(entries, 0, capacity * sizeof(LongNameTable_Entry));
 }
 

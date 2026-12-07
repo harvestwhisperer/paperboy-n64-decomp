@@ -1,14 +1,14 @@
 # src/seg2/tu_DB7E0  us rom DB7E0-DBD9C  vram 80113400-801139BC  11 functions
 # rodata: 1 labels 800BBA90-800BBAA0
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_80113400 | 80113400 | 0x1A4 | - | - | tu_BFF50:1 | - | - | 0 | - | - | -
-no | func_801135A4 | 801135A4 | 0x13C | - | - | tu_B8300:1 tu_C2F00:2 | - | - | 0 | - | - | -
-open ro:- da:- | func_801136E0 | 801136E0 | 0xE0 | - | func_80113894 func_801138F4 | tu_8BA90:1 tu_8D9F0:1 | - | - | 0 | - | - | -
-open ro:- da:- | func_801137C0 | 801137C0 | 0xD4 | - | func_80113894 | tu_C2F00:4 tu_D7A70:1 | - | - | 0 | - | - | -
-no | func_80113894 | 80113894 | 0x60 | - | func_801138F4 func_80113940 | tu_8BA90:1 tu_8D9F0:1 | func_801136E0 func_801137C0 | - | 0 | - | - | -
-no | func_801138F4 | 801138F4 | 0x4C | - | - | tu_BA380:1 tu_BFF50:1 | func_801136E0 func_80113894 | - | 0 | - | - | -
-open ro:- da:- | func_80113940 | 80113940 | 0x20 | - | - | tu_BA380:1 | func_80113894 | - | 0 | - | - | -
-open ro:- da:- | func_80113960 | 80113960 | 0x8 | - | - | tu_B38C0:1 tu_B8300:1 tu_BFF50:1 | - | - | 0 | - | - | -
+START | attachTo__6RegionP10GameObject | 80113400 | 0x1A4 | - | - | tu_BFF50:1 | - | - | 0 | - | - | -
+no | contains__6RegionP5Vec3f | 801135A4 | 0x13C | - | - | tu_B8300:1 tu_C2F00:2 | - | - | 0 | - | - | -
+open ro:- da:- | setWorldPos__6RegionP5Vec3f | 801136E0 | 0xE0 | - | setAttached__6Regionl copy__6RegionP6Region | tu_8BA90:1 tu_8D9F0:1 | - | - | 0 | - | - | -
+open ro:- da:- | getWorldPos__6RegionP5Vec3f | 801137C0 | 0xD4 | - | setAttached__6Regionl | tu_C2F00:4 tu_D7A70:1 | - | - | 0 | - | - | -
+no | setAttached__6Regionl | 80113894 | 0x60 | - | copy__6RegionP6Region copyAttached__6RegionP6Region | tu_8BA90:1 tu_8D9F0:1 | setWorldPos__6RegionP5Vec3f getWorldPos__6RegionP5Vec3f | - | 0 | - | - | -
+no | copy__6RegionP6Region | 801138F4 | 0x4C | - | - | tu_BA380:1 tu_BFF50:1 | setWorldPos__6RegionP5Vec3f setAttached__6Regionl | - | 0 | - | - | -
+open ro:- da:- | copyAttached__6RegionP6Region | 80113940 | 0x20 | - | - | tu_BA380:1 | setAttached__6Regionl | - | 0 | - | - | -
+open ro:- da:- | release__6Region | 80113960 | 0x8 | - | - | tu_B38C0:1 tu_B8300:1 tu_BFF50:1 | - | - | 0 | - | - | -
 no | func_80113968 | 80113968 | 0x8 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | _._12Unk_80113994 | 80113970 | 0x24 | - | - | tu_B38C0:1 tu_B8300:2 tu_BFF50:2 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
-no | __12Unk_80113994 | 80113994 | 0x28 | - | - | tu_B38C0:1 tu_B8300:1 tu_BFF50:2 | - | - | 1 | - | - | -
+open ro:- da:- | _._6Region | 80113970 | 0x24 | - | - | tu_B38C0:1 tu_B8300:2 tu_BFF50:2 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
+no | __6Region | 80113994 | 0x28 | - | - | tu_B38C0:1 tu_B8300:1 tu_BFF50:2 | - | - | 1 | - | - | -

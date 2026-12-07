@@ -5,70 +5,70 @@
 #include "src/main/tu_4E3C0.h"
 #include "src/main/tu_DD50.h"
 
-u32 D_80076D60 = 0;
+u32 gSfxVariantCounter = 0;
 
-void Unk_8004D5DC::func_8004D380(Unk_800B8BC8* owner, s32 id, f32 volume) {
-    Unk_8004DB70* sound = this->bank->func_8004D614(id);
+void SfxHandle::setVolume(GameObject* owner, s32 id, f32 volume) {
+    SfxSound* sound = this->bank->find(id);
 
     if (sound != NULL) {
-        Unk_8004D350* player;
+        SfxPlayer* player;
         s32 data = sound->effect;
-        player = D_80076D50;
-        player->func_8004CCF4(owner, this->pos, data, sound, volume);
+        player = gSfxPlayer;
+        player->setSoundVolume(owner, this->pos, data, sound, volume);
     }
 }
 
-s32 Unk_8004D5DC::func_8004D3EC(Unk_800B8BC8* owner, s32 id) {
-    Unk_8004DB70* sound = this->bank->func_8004D614(id);
+s32 SfxHandle::isPlaying(GameObject* owner, s32 id) {
+    SfxSound* sound = this->bank->find(id);
 
     if (sound != NULL) {
-        Unk_8004D350* player;
+        SfxPlayer* player;
         s32 data = sound->effect;
-        player = D_80076D50;
-        return player->func_8004CDC0(owner, this->pos, data, sound);
+        player = gSfxPlayer;
+        return player->isSoundPlaying(owner, this->pos, data, sound);
     }
     return 0;
 }
 
-void Unk_8004D5DC::func_8004D44C() {
-    D_80076D50->func_8004D054(this->pos);
+void SfxHandle::stopLooping() {
+    gSfxPlayer->stopLoopingAt(this->pos);
 }
 
-void Unk_8004D5DC::func_8004D478() {
-    D_80076D50->func_8004D0B8(this->pos);
+void SfxHandle::stop() {
+    gSfxPlayer->stopAt(this->pos);
 }
 
-s32 Unk_8004D5DC::func_8004D4A4(s32 id) {
-    return this->bank->func_8004D614(id) != NULL;
+s32 SfxHandle::hasSound(s32 id) {
+    return this->bank->find(id) != NULL;
 }
 
-void Unk_8004D5DC::func_8004D4C8(Unk_800B8BC8* owner, s32 id) {
-    Unk_8004DB70* sound = this->bank->func_8004D614(id);
+void SfxHandle::play(GameObject* owner, s32 id) {
+    SfxSound* sound = this->bank->find(id);
 
     if (sound != NULL) {
-        Unk_8004D350* player;
+        SfxPlayer* player;
         s32 data = sound->effect;
-        player = D_80076D50;
-        player->func_8004C8B8(owner, this->pos, data, sound);
+        player = gSfxPlayer;
+        player->play(owner, this->pos, data, sound);
     }
 }
 
-void Unk_8004D5DC::func_8004D524() {
+void SfxHandle::close() {
     this->active = 0;
     if (this->bank != NULL) {
-        this->func_8004D478();
+        this->stop();
     }
     this->bank = NULL;
     this->pos = NULL;
 }
 
 // Opens the bank `bankName` (loading it if needed) at `pos`.
-void Unk_8004D5DC::func_8004D560(const char* bankName, Vec3f* pos) {
-    Unk_8004DB44* banks = D_80076D70;
+void SfxHandle::open(const char* bankName, Vec3f* pos) {
+    SfxBankList* banks = gSfxBankList;
 
     this->active = 1;
     if (*bankName != '\0') {
-        this->bank = banks->func_8004D7C0(bankName);
+        this->bank = banks->get(bankName);
         if (this->bank != NULL) {
             this->pos = pos;
         }
@@ -76,30 +76,30 @@ void Unk_8004D5DC::func_8004D560(const char* bankName, Vec3f* pos) {
 }
 
 
-Unk_8004D5DC::~Unk_8004D5DC() {
+SfxHandle::~SfxHandle() {
 }
 
-Unk_8004D5DC::Unk_8004D5DC() {
+SfxHandle::SfxHandle() {
     this->active = 0;
     this->pos = NULL;
     this->bank = NULL;
 }
 
-void Unk_8004D7A0::func_8004D5F0(s32 index, u16 id, Unk_8004DB70* sound) {
+void SfxBank::setEntry(s32 index, u16 id, SfxSound* sound) {
     this->ids[index] = id;
     this->sounds[index] = sound;
 }
 
 // The sound for `id`; a sound with variants yields one of them in turn.
-Unk_8004DB70* Unk_8004D7A0::func_8004D614(u16 id) {
+SfxSound* SfxBank::find(u16 id) {
     u32 i;
 
     for (i = 0; i < this->count; i++) {
         if (this->ids[i] == id) {
-            Unk_8004DB70* sound = this->sounds[i];
+            SfxSound* sound = this->sounds[i];
 
             if (sound != NULL && sound->variantCount != 0) {
-                s32 n = D_80076D60++ % (u32)(sound->variantCount + 1) - 1;
+                s32 n = gSfxVariantCounter++ % (u32)(sound->variantCount + 1) - 1;
 
                 while (n != -1) {
                     sound = sound->variant;
@@ -112,15 +112,15 @@ Unk_8004DB70* Unk_8004D7A0::func_8004D614(u16 id) {
     return NULL;
 }
 
-void Unk_8004D7A0::func_8004D6B8(s32 count) {
+void SfxBank::allocate(s32 count) {
     if (count != 0) {
         this->count = count;
-        this->sounds = new Unk_8004DB70*[count];
+        this->sounds = new SfxSound*[count];
         this->ids = new u16[count];
     }
 }
 
-void Unk_8004D7A0::func_8004D704() {
+void SfxBank::release() {
     this->loaded = 0;
     if (this->count != 0) {
         if (this->sounds != NULL) {
@@ -132,16 +132,16 @@ void Unk_8004D7A0::func_8004D704() {
     }
 }
 
-void Unk_8004D7A0::func_8004D758(const char* name) {
+void SfxBank::setName(const char* name) {
     this->loaded = 1;
-    func_8000D2FC(this->name, name);
+    Name8_ToBaseName(this->name, name);
 }
 
 
-Unk_8004D7A0::~Unk_8004D7A0() {
+SfxBank::~SfxBank() {
 }
 
-Unk_8004D7A0::Unk_8004D7A0() {
+SfxBank::SfxBank() {
     this->loaded = 0;
     this->count = 0;
     this->unk6 = 0;

@@ -1,48 +1,48 @@
 #include "common.h"
-#include "types/unk_800BA890.h"
-#include "types/unk_800F0B74.h"
-#include "types/unk_800CBF94.h"
+#include "types/collectable.h"
+#include "types/object_group_iter.h"
+#include "types/message_dispatcher.h"
 #include "types/game.h"
 #include "src/seg2/tu_93D30.h"
 #include "src/seg2/tu_CA860.h"
 
 // The player takes what this object holds (key 0x3A: 1, 10 or a player item); the object then
 // plays sound 0xD2 (0xAE for 10) and goes away.
-void Unk_800BA890::vfunc59(u8 event) {
-    Unk_800BA688* player;
+void Collectable::custom(u8 event) {
+    Player* player;
     s32 kind;
 
     if (!(flags & 1)) {
         return;
     }
-    player = D_80128FD8;
-    kind = func_80100FF0(0x3A);
+    player = gPlayer;
+    kind = getVar(0x3A);
     if (kind == 1) {
-        if (!func_80101078(0x37)) {
+        if (!hasVar(0x37)) {
             return;
         }
-        if (!player->func_80106DA0(func_80100FF0(0x37))) {
+        if (!player->pickUpBundle(getVar(0x37))) {
             return;
         }
-        vfunc44(0xD2);
+        playSound(0xD2);
         if (event == 0) {
-            vfunc38();
+            remove();
         } else {
-            func_800FA530();
+            disappear();
         }
         player->actions |= 0x80000;
     } else if (kind == 10) {
-        if (D_8006AB10->unkFE < D_8006AB10->unkFF) {
-            D_8006AB10->func_80008EB8(event);
-            vfunc44(0xAE);
-            vfunc38();
+        if (gGameSubContext->unkFE < gGameSubContext->unkFF) {
+            gGameSubContext->addHealth(event);
+            playSound(0xAE);
+            remove();
         }
-    } else if (player->func_80106EA4(kind)) {
-        vfunc44(0xD2);
+    } else if (player->takePowerup(kind)) {
+        playSound(0xD2);
         if (event == 0) {
-            vfunc38();
+            remove();
         } else {
-            func_800FA530();
+            disappear();
         }
         if (kind == 9) {
             player->actions |= 0x100000;
@@ -50,28 +50,28 @@ void Unk_800BA890::vfunc59(u8 event) {
     }
 }
 
-Unk_800BA890::~Unk_800BA890() {
+Collectable::~Collectable() {
 }
 
-Unk_800BA890::Unk_800BA890() {
+Collectable::Collectable() {
 }
 
-void Unk_800BA890::vfunc24() {
-    Unk_800B9300::vfunc24();
+void Collectable::release() {
+    ScriptedObject::release();
 }
 
-static inline Unk_800CBF94* dispatcher() {
-    return D_80127304;
+static inline MessageDispatcher* dispatcher() {
+    return gMessageDispatcher;
 }
 
 // Tells every object of its list it touches (message 0x3B).
-void Unk_800BA890::vfunc26(s32 dt) {
-    Unk_800B9300::vfunc26(dt);
+void Collectable::advance(s32 dt) {
+    ScriptedObject::advance(dt);
     if (flags & 1) {
-        Unk_800F0B74 it;
+        ObjectGroupIter it;
         Vec3f a;
         Vec3f b;
-        Unk_800B8BC8* obj;
+        GameObject* obj;
 
         a.z = 0.0f;
         a.y = 0.0f;
@@ -79,19 +79,19 @@ void Unk_800BA890::vfunc26(s32 dt) {
         b.z = 0.0f;
         b.y = 0.0f;
         b.x = 0.0f;
-        it.func_800F0A64(groups);
-        while ((obj = it.func_800F0994()) != NULL) {
+        it.start(groups);
+        while ((obj = it.nextInWorld()) != NULL) {
             f32 depth;
 
-            if (func_800F7DC0(obj, &depth, &a, &b)) {
-                Unk_800CB950 msg(this, obj, 0x3B);
+            if (testCollision(obj, &depth, &a, &b)) {
+                DispatchMessage msg(this, obj, 0x3B);
 
-                dispatcher()->func_800CB950(msg, 1);
+                dispatcher()->send(msg, 1);
             }
         }
     }
 }
 
-void Unk_800BA890::vfunc57() {
-    Unk_800B9300::vfunc57();
+void Collectable::reset() {
+    ScriptedObject::reset();
 }

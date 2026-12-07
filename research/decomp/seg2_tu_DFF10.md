@@ -1,19 +1,19 @@
-# src/seg2/src/seg2/tu_DFF10 — Unk_800BC5E0, drawn as a billboard
+# src/seg2/src/seg2/tu_DFF10 — BillboardWorldObject, drawn as a billboard
 
 ## Summary
-- Purpose: an `Unk_800BC580` (tu_DE960) of one track object, loaded with resource mask
-  0x106. Made by the factory `Unk_800BC3F0` (tu_DDF60).
-- Data owned: `.rodata` the vtable `_vt.12Unk_800BC5E0` (compiled).
-- Types: `Unk_800BC5E0` (`include/types/unk_800BC5E0.h`).
+- Purpose: an `WorldObject` (tu_DE960) of one track object, loaded with resource mask
+  0x106. Made by the factory `WorldObjectFactory` (tu_DDF60).
+- Data owned: `.rodata` the vtable `_vt.20BillboardWorldObject` (compiled).
+- Types: `BillboardWorldObject` (`include/types/billboard_world_object.h`).
 
 ## Functions (ROM order)
 | Function | What | Status |
 |---|---|---|
-| `func_80117B30` | vfunc4: `GolRenderDevice::vfunc45(obj->billboard)` | matching |
-| `func_80117B74` | vfunc3: 0 | matching |
-| `func_80117B7C` | vfunc2: unloads the track object | matching |
-| `func_80117BC4` | vfunc6: loads it | matching |
-| `_._12Unk_800BC5E0`, `__12Unk_800BC5E0` | destructor, constructor | matching |
+| `draw__20BillboardWorldObject` | vfunc4: `GolRenderDevice::vfunc45(obj->billboard)` | matching |
+| `update__20BillboardWorldObjectl` | vfunc3: 0 | matching |
+| `release__20BillboardWorldObject` | vfunc2: unloads the track object | matching |
+| `load__20BillboardWorldObjectP10ObjectDescUcl` | vfunc6: loads it | matching |
+| `_._20BillboardWorldObject`, `__20BillboardWorldObject` | destructor, constructor | matching |
 
 ## Reported to the coordinator
-- Renames: `_vt.12Unk_800BC5E0 -> _vt.12Unk_800BC5E0`, `_._12Unk_800BC5E0 -> _._12Unk_800BC5E0`, `__12Unk_800BC5E0 -> __12Unk_800BC5E0`.
+- Renames: `_vt.20BillboardWorldObject -> _vt.20BillboardWorldObject`, `_._20BillboardWorldObject -> _._20BillboardWorldObject`, `__20BillboardWorldObject -> __20BillboardWorldObject`.

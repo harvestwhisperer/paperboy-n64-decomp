@@ -1,28 +1,28 @@
 #include "common.h"
-#include "types/unk_800BBAA0.h"
+#include "types/visual.h"
 
-s32 Unk_800BBAA0::vfunc4() {
+s32 Visual::draw() {
     return 0;
 }
 
-s32 Unk_800BBAA0::vfunc3(s32 steps) {
+s32 Visual::update(s32 steps) {
     return 0;
 }
 
-void Unk_800BBAA0::vfunc2() {
+void Visual::release() {
 }
 
-void Unk_800BBAA0::vfunc1() {
+void Visual::init() {
 }
 
-Unk_800BBAA0::~Unk_800BBAA0() {
+Visual::~Visual() {
 }
 
-Unk_800BBAA0::Unk_800BBAA0() {
+Visual::Visual() {
     obj = NULL;
 }
 
-Unk_800C87D8* Unk_800BBAA0::func_80113A28() {
+TrackObj* Visual::getTrackObj() {
     return obj;
 }
 

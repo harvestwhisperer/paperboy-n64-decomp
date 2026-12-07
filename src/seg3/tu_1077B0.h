@@ -4,8 +4,8 @@
 #include "common.h"
 
 extern "C" {
-extern s32 D_80148320;  // the heap id the model events allocate their tracks with
-void func_8013FEC8(s32 heap);
+extern s32 gMovieModelEventHeapId;  // the heap id the model events allocate their tracks with
+void MovieModelEvent_SetHeapId(s32 heap);
 }
 
 #endif

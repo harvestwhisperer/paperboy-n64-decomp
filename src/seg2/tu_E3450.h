@@ -2,10 +2,10 @@
 #define SRC_SEG2_TU_E3450_H
 
 #include "common.h"
-#include "types/unk_8011C070.h"
+#include "types/effect_database.h"
 
 extern "C" {
-extern Unk_8011C070* D_80129580;
+extern EffectDatabase* gEffectDatabase;
 }
 
 #endif

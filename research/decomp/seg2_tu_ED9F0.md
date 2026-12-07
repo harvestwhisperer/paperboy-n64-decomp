@@ -11,5 +11,5 @@
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `func_80125610` | `pos += vel*dt + dt/2 * accel*dt; vel += accel*dt` | | matching | |
+| `step__8ParticlefP5Vec3f` | `pos += vel*dt + dt/2 * accel*dt; vel += accel*dt` | | matching | |
 | `__8Particle` | constructor | | matching | |

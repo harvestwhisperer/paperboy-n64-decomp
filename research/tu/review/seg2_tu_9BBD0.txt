@@ -1,26 +1,26 @@
 # src/seg2/tu_9BBD0  us rom 9BBD0-9C46C  vram 800D37F0-800D408C  21 functions
 # rodata: 28 labels 800B5290-800B5580
 # data: 1 labels 80127660-80127670
-# table _vt.12Unk_800B5308 (tu_9BBD0, 78 ptrs): _._12Unk_800B5308 func_800D37F0 func_800D3F48 func_800D4070 func_800D4068 func_800D4058 func_800D4050 func_800D4044 func_800D403C func_800D402C func_800D4024 func_800D4018 func_800D4010 func_800D4000 func_800D3FF8 func_800D3FEC func_800D3FE4 func_800D3FD4 func_800D3FCC  + elsewhere tu_984C0:3 tu_BFF50:19 tu_C2F00:18 tu_EA5D0:19
+# table _vt.10FreeCamera (tu_9BBD0, 78 ptrs): _._10FreeCamera updateCamera__10FreeCamerall setTurnInput__10FreeCameralffl strafePlus__10FreeCamera strafePlusOff__10FreeCamera strafeMinus__10FreeCamera strafeMinusOff__10FreeCamera liftPlus__10FreeCamera liftPlusOff__10FreeCamera liftMinus__10FreeCamera liftMinusOff__10FreeCamera advancePlus__10FreeCamera advancePlusOff__10FreeCamera advanceMinus__10FreeCamera advanceMinusOff__10FreeCamera glidePlus__10FreeCamera glidePlusOff__10FreeCamera glideMinus__10FreeCamera glideMinusOff__10FreeCamera  + elsewhere tu_984C0:3 tu_BFF50:19 tu_C2F00:18 tu_EA5D0:19
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_800D37F0 | 800D37F0 | 0x758 | - | - | tbl:_vt.12Unk_800B5308 | - | tu_E2C0 | 27 | - | - | -
-no | func_800D3F48 | 800D3F48 | 0x1C | - | - | tbl:_vt.12Unk_800B5308 | - | - | 0 | - | - | 1: tu_98F50
-no | _._12Unk_800B5308 | 800D3F64 | 0x2C | - | - | tbl:_vt.12Unk_800B5308 | - | tu_984C0 | 1 | D_80127660 | - | -
-ro-no ro:shared _vt.12Unk_800B5308 da:shared D_80127660 | __12Unk_800B5308 | 800D3F90 | 0x3C | - | - | tu_86D20:1 | - | tu_984C0 | 1 | D_80127660 | - | -
-no | func_800D3FCC | 800D3FCC | 0x8 | - | - | tbl:_vt.12Unk_800B5308 | - | - | 0 | - | - | -
-no | func_800D3FD4 | 800D3FD4 | 0x10 | - | - | tbl:_vt.12Unk_800B5308 | - | - | 0 | - | - | -
-no | func_800D3FE4 | 800D3FE4 | 0x8 | - | - | tbl:_vt.12Unk_800B5308 | - | - | 0 | - | - | -
-no | func_800D3FEC | 800D3FEC | 0xC | - | - | tbl:_vt.12Unk_800B5308 | - | - | 0 | - | - | -
-no | func_800D3FF8 | 800D3FF8 | 0x8 | - | - | tbl:_vt.12Unk_800B5308 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_800B5308 da:shared D_80127660 | func_800D4000 | 800D4000 | 0x10 | - | - | tbl:_vt.12Unk_800B5308 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_800B5308 da:shared D_80127660 | func_800D4010 | 800D4010 | 0x8 | - | - | tbl:_vt.12Unk_800B5308 | - | - | 0 | - | - | -
-no | func_800D4018 | 800D4018 | 0xC | - | - | tbl:_vt.12Unk_800B5308 | - | - | 0 | - | - | -
-no | func_800D4024 | 800D4024 | 0x8 | - | - | tbl:_vt.12Unk_800B5308 | - | - | 0 | - | - | -
-no | func_800D402C | 800D402C | 0x10 | - | - | tbl:_vt.12Unk_800B5308 | - | - | 0 | - | - | -
-no | func_800D403C | 800D403C | 0x8 | - | - | tbl:_vt.12Unk_800B5308 | - | - | 0 | - | - | -
-no | func_800D4044 | 800D4044 | 0xC | - | - | tbl:_vt.12Unk_800B5308 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_800B5308 da:shared D_80127660 | func_800D4050 | 800D4050 | 0x8 | - | - | tbl:_vt.12Unk_800B5308 | - | - | 0 | - | - | -
-no | func_800D4058 | 800D4058 | 0x10 | - | - | tbl:_vt.12Unk_800B5308 | - | - | 0 | - | - | -
-no | func_800D4068 | 800D4068 | 0x8 | - | - | tbl:_vt.12Unk_800B5308 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_800B5308 da:shared D_80127660 | func_800D4070 | 800D4070 | 0xC | - | - | tbl:_vt.12Unk_800B5308 | - | - | 0 | - | - | -
-no | func_800D407C | 800D407C | 0x10 | - | - | - | - | - | 0 | D_80127660 | - | -
+START | updateCamera__10FreeCamerall | 800D37F0 | 0x758 | - | - | tbl:_vt.10FreeCamera | - | tu_E2C0 | 27 | - | - | -
+no | setTurnInput__10FreeCameralffl | 800D3F48 | 0x1C | - | - | tbl:_vt.10FreeCamera | - | - | 0 | - | - | 1: tu_98F50
+no | _._10FreeCamera | 800D3F64 | 0x2C | - | - | tbl:_vt.10FreeCamera | - | tu_984C0 | 1 | gFreeCamera | - | -
+ro-no ro:shared _vt.10FreeCamera da:shared gFreeCamera | __10FreeCamera | 800D3F90 | 0x3C | - | - | tu_86D20:1 | - | tu_984C0 | 1 | gFreeCamera | - | -
+no | glideMinusOff__10FreeCamera | 800D3FCC | 0x8 | - | - | tbl:_vt.10FreeCamera | - | - | 0 | - | - | -
+no | glideMinus__10FreeCamera | 800D3FD4 | 0x10 | - | - | tbl:_vt.10FreeCamera | - | - | 0 | - | - | -
+no | glidePlusOff__10FreeCamera | 800D3FE4 | 0x8 | - | - | tbl:_vt.10FreeCamera | - | - | 0 | - | - | -
+no | glidePlus__10FreeCamera | 800D3FEC | 0xC | - | - | tbl:_vt.10FreeCamera | - | - | 0 | - | - | -
+no | advanceMinusOff__10FreeCamera | 800D3FF8 | 0x8 | - | - | tbl:_vt.10FreeCamera | - | - | 0 | - | - | -
+ro-no ro:shared _vt.10FreeCamera da:shared gFreeCamera | advanceMinus__10FreeCamera | 800D4000 | 0x10 | - | - | tbl:_vt.10FreeCamera | - | - | 0 | - | - | -
+ro-no ro:shared _vt.10FreeCamera da:shared gFreeCamera | advancePlusOff__10FreeCamera | 800D4010 | 0x8 | - | - | tbl:_vt.10FreeCamera | - | - | 0 | - | - | -
+no | advancePlus__10FreeCamera | 800D4018 | 0xC | - | - | tbl:_vt.10FreeCamera | - | - | 0 | - | - | -
+no | liftMinusOff__10FreeCamera | 800D4024 | 0x8 | - | - | tbl:_vt.10FreeCamera | - | - | 0 | - | - | -
+no | liftMinus__10FreeCamera | 800D402C | 0x10 | - | - | tbl:_vt.10FreeCamera | - | - | 0 | - | - | -
+no | liftPlusOff__10FreeCamera | 800D403C | 0x8 | - | - | tbl:_vt.10FreeCamera | - | - | 0 | - | - | -
+no | liftPlus__10FreeCamera | 800D4044 | 0xC | - | - | tbl:_vt.10FreeCamera | - | - | 0 | - | - | -
+ro-no ro:shared _vt.10FreeCamera da:shared gFreeCamera | strafeMinusOff__10FreeCamera | 800D4050 | 0x8 | - | - | tbl:_vt.10FreeCamera | - | - | 0 | - | - | -
+no | strafeMinus__10FreeCamera | 800D4058 | 0x10 | - | - | tbl:_vt.10FreeCamera | - | - | 0 | - | - | -
+no | strafePlusOff__10FreeCamera | 800D4068 | 0x8 | - | - | tbl:_vt.10FreeCamera | - | - | 0 | - | - | -
+ro-no ro:shared _vt.10FreeCamera da:shared gFreeCamera | strafePlus__10FreeCamera | 800D4070 | 0xC | - | - | tbl:_vt.10FreeCamera | - | - | 0 | - | - | -
+no | FreeCamera_GetInstance | 800D407C | 0x10 | - | - | - | - | - | 0 | gFreeCamera | - | -

@@ -1,46 +1,46 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800DFCD0	func_800DFCD0	304					0	0		start
-800DFE00	func_800DFE00	292	1	1	-	-	1	0		open
-800DFF24	func_800DFF24	260	0	0	align	-	2	0		no
-800E0028	func_800E0028	428	0	0	shared D_800B699C	-	1	0		no
-800E01D4	func_800E01D4	940	0	0	shared D_800B699C	-	11	0		no
-800E0580	func_800E0580	1604	1	1	shared D_800B699C	-	13	0		ro-no
-800E0BC4	func_800E0BC4	640	0	0	shared D_800B699C	-	8	0		no
-800E0E44	func_800E0E44	1128	0	0	shared D_800B699C	-	8	0		no
-800E12AC	func_800E12AC	648	0	0	shared D_800B699C	-	15	0		no
-800E1534	func_800E1534	820	0	0	shared D_800B699C	-	6	0		no
-800E1868	func_800E1868	416	0	0	shared D_800B699C	-	4	0		no
-800E1A08	func_800E1A08	468	0	0	shared D_800B699C	-	4	0		no
-800E1BDC	func_800E1BDC	1184	0	0	shared D_800B699C	-	29	0		no
-800E207C	func_800E207C	1740	0	0	shared D_800B699C	-	40	0		no
-800E2748	func_800E2748	624	0	0	shared D_800B699C	-	2	0		no
-800E29B8	func_800E29B8	264	0	0	shared D_800B699C	-	0	0		no
-800E2AC0	func_800E2AC0	776	1	1	shared D_800B699C	-	3	0		ro-no
-800E2DC8	func_800E2DC8	396	0	0	shared D_800B699C	-	1	0		no
-800E2F54	func_800E2F54	420	0	0	shared D_800B699C	-	1	0		no
-800E30F8	func_800E30F8	360	0	0	shared D_800B699C	-	1	1		no
-800E3260	func_800E3260	80	1	1	shared D_800B699C	align	0	0		ro-no
-800E32B0	func_800E32B0	156	1	1	shared D_800B699C	align	0	0		ro-no
-800E334C	func_800E334C	172	0	0	shared D_800B699C	align	0	0		no
-800E33F8	func_800E33F8	232	0	0	shared D_800B699C	align	1	1		no
-800E34E0	func_800E34E0	196	1	1	shared D_800B699C	-	1	0		ro-no
-800E35A4	func_800E35A4	124	0	0	shared D_800B699C	-	0	0		no
-800E3620	func_800E3620	124	1	1	shared D_800B699C	-	0	0		ro-no
-800E369C	func_800E369C	216	0	0	shared D_800B699C	-	2	0		no
-800E3774	func_800E3774	176	0	0	shared D_800B699C	-	0	0		no
-800E3824	func_800E3824	124	0	0	shared D_800B699C	-	1	0		no
-800E38A0	func_800E38A0	8	1	1	shared D_800B699C	-	0	0		ro-no
-800E38A8	func_800E38A8	8	0	0	shared D_800B699C	-	0	0		no
-800E38B0	func_800E38B0	244	1	1	shared D_800B699C	-	8	0		ro-no
-800E39A4	func_800E39A4	136	0	0	shared D_800B699C	-	0	0		no
-800E3A2C	func_800E3A2C	44	0	0	shared D_800B699C	-	0	0		no
-800E3A58	func_800E3A58	120	0	0	shared D_800B699C	-	0	0		no
-800E3AD0	func_800E3AD0	252	1	1	shared D_800B699C	-	1	0		ro-no
-800E3BCC	func_800E3BCC	196	0	0	shared D_800B699C	-	0	0		no
-800E3C90	func_800E3C90	44	1	1	shared D_800B699C	-	0	0		ro-no
-800E3CBC	func_800E3CBC	96	0	0	shared D_800B699C	-	0	0		no
-800E3D1C	func_800E3D1C	248	0	0	shared D_800B699C	-	4	0		no
-800E3E14	func_800E3E14	88	0	0	-	-	0	0		no
-800E3E6C	func_800E3E6C	168	0	0	-	-	0	0		no
-800E3F14	_._12Unk_800E3F40	44	0	0	-	-	0	0		no
-800E3F40	__12Unk_800E3F40		1	1	-	-	0	0		open
+800DFCD0	loadHouseStates__8RouteMapl	304					0	0		start
+800DFE00	drawMap__8RouteMap	292	1	1	-	-	1	0		open
+800DFF24	setMapCamera	260	0	0	align	-	2	0		no
+800E0028	updateNearest	428	0	0	shared sMapCameraUp	-	1	0		no
+800E01D4	drawArrow	940	0	0	shared sMapCameraUp	-	11	0		no
+800E0580	drawMarkers	1604	1	1	shared sMapCameraUp	-	13	0		ro-no
+800E0BC4	drawMarkerText	640	0	0	shared sMapCameraUp	-	8	0		no
+800E0E44	drawMiniMap	1128	0	0	shared sMapCameraUp	-	8	0		no
+800E12AC	drawLegend	648	0	0	shared sMapCameraUp	-	15	0		no
+800E1534	drawHouses	820	0	0	shared sMapCameraUp	-	6	0		no
+800E1868	drawPlayerIcon	416	0	0	shared sMapCameraUp	-	4	0		no
+800E1A08	RouteMap_Init	468	0	0	shared sMapCameraUp	-	4	0		no
+800E1BDC	loadLevelMap__8RouteMap	1184	0	0	shared sMapCameraUp	-	29	0		no
+800E207C	loadNeighborhoodMap__8RouteMap	1740	0	0	shared sMapCameraUp	-	40	0		no
+800E2748	readScb	624	0	0	shared sMapCameraUp	-	2	0		no
+800E29B8	applyLevelPlacement__8RouteMap	264	0	0	shared sMapCameraUp	-	0	0		no
+800E2AC0	loadHouses__8RouteMap	776	1	1	shared sMapCameraUp	-	3	0		ro-no
+800E2DC8	updateMarkerKeys	396	0	0	shared sMapCameraUp	-	1	0		no
+800E2F54	update__8RouteMapUl	420	0	0	shared sMapCameraUp	-	1	0		no
+800E30F8	checkNearHouse	360	0	0	shared sMapCameraUp	-	1	1		no
+800E3260	countShownHouses__8RouteMap	80	1	1	shared sMapCameraUp	align	0	0		ro-no
+800E32B0	func_800E32B0	156	1	1	shared sMapCameraUp	align	0	0		ro-no
+800E334C	func_800E334C	172	0	0	shared sMapCameraUp	align	0	0		no
+800E33F8	updateBlinks__8RouteMapl	232	0	0	shared sMapCameraUp	align	1	1		no
+800E34E0	findHersHouse	196	1	1	shared sMapCameraUp	-	1	0		ro-no
+800E35A4	countNewSubscribers__8RouteMap	124	0	0	shared sMapCameraUp	-	0	0		no
+800E3620	countLostSubscribers__8RouteMap	124	1	1	shared sMapCameraUp	-	0	0		ro-no
+800E369C	readScbFloats	216	0	0	shared sMapCameraUp	-	2	0		no
+800E3774	updateMarkers__8RouteMap	176	0	0	shared sMapCameraUp	-	0	0		no
+800E3824	placeHersHouse__8RouteMapl	124	0	0	shared sMapCameraUp	-	1	0		no
+800E38A0	RouteMap_Release	8	1	1	shared sMapCameraUp	-	0	0		ro-no
+800E38A8	func_800E38A8	8	0	0	shared sMapCameraUp	-	0	0		no
+800E38B0	toMapFrame__8RouteMapP5Vec3fT1	244	1	1	shared sMapCameraUp	-	8	0		ro-no
+800E39A4	drawScreen__8RouteMap	136	0	0	shared sMapCameraUp	-	0	0		no
+800E3A2C	drawPointer	44	0	0	shared sMapCameraUp	-	0	0		no
+800E3A58	getNearestHouse__8RouteMapP5Vec3f	120	0	0	shared sMapCameraUp	-	0	0		no
+800E3AD0	findNearestShown__8RouteMapP5Vec3f	252	1	1	shared sMapCameraUp	-	1	0		ro-no
+800E3BCC	collectMarkers__8RouteMapl	196	0	0	shared sMapCameraUp	-	0	0		no
+800E3C90	drawModel__8RouteMap	44	1	1	shared sMapCameraUp	-	0	0		ro-no
+800E3CBC	resetCamera	96	0	0	shared sMapCameraUp	-	0	0		no
+800E3D1C	setScreenCamera	248	0	0	shared sMapCameraUp	-	4	0		no
+800E3E14	drawMapModel	88	0	0	-	-	0	0		no
+800E3E6C	loadSubscriberStates__8RouteMap	168	0	0	-	-	0	0		no
+800E3F14	_._8RouteMap	44	0	0	-	-	0	0		no
+800E3F40	__8RouteMap		1	1	-	-	0	0		open

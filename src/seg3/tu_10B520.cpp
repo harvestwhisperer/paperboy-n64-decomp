@@ -1,119 +1,119 @@
 #include "common.h"
-#pragma implementation "unk_8012CF40.h"
-#include "types/unk_8012CF40.h"
+#pragma implementation "world.h"
+#include "types/world.h"
 #include "types/gol_file_parser.h"
 #include "types/gol_bin_parser.h"
 #include "types/gol_bounding_volume.h"
 #include "types/gol_bounded_entity.h"
 #include "types/gol_camera_base.h"
 #include "types/camera/n64_camera.h"
-#include "types/unk_80001820.h"
-#include "types/unk_80000FA0.h"
-#include "types/unk_800BCEE0.h"
-#include "types/unk_800BD420.h"
-#include "types/unk_8012D0D0.h"
+#include "types/gol_animated_entity.h"
+#include "types/gol_animation_table.h"
+#include "types/gol_img_file_writer.h"
+#include "types/gol_skeleton_base.h"
+#include "types/material_anim.h"
 #include "types/unk_801476D4.h"
-#include "types/unk_80148174.h"
-#include "types/scene/unk_80003140.h"
-#include "types/scene/unk_800031C0.h"
+#include "types/material_anim_track.h"
+#include "types/scene/n64_skeleton.h"
+#include "types/scene/n64_billboard.h"
 #include "src/main/tu_4BF70.h"
 #include "src/main/tu_7FE0.h"
-#include "types/unk_80002C58.h"
+#include "types/n64_model.h"
 #include "src/main/tu_23450.h"
 #include "src/main/tu_29290.h"
 #include "src/seg3/tu_10B520.h"
 
 // Getters and the constructor, emitted (in reverse order) after the vtables.
 
-inline s32 Unk_8012CF40::func_801476A4() {
+inline s32 World::isLoaded() {
     return this->device != NULL;
 }
 
-inline u32 Unk_8012CF40::func_80147698() {
+inline u32 World::getTextureCount() {
     return this->textureCount;
 }
 
-inline u32 Unk_8012CF40::func_8014768C() {
+inline u32 World::getMaterialSetCount() {
     return this->materialSetCount;
 }
 
-inline u32 Unk_8012CF40::func_80147680() {
+inline u32 World::getAnimSetCount() {
     return this->animSetCount;
 }
 
-inline u32 Unk_8012CF40::func_80147674() {
+inline u32 World::getModelCount() {
     return this->modelCount;
 }
 
-inline u32 Unk_8012CF40::func_80147668() {
+inline u32 World::getMaterialTableCount() {
     return this->materialTableCount;
 }
 
-inline u32 Unk_8012CF40::func_8014765C() {
+inline u32 World::getSkeletonCount() {
     return this->unk30;
 }
 
-inline u32 Unk_8012CF40::func_80147650() {
+inline u32 World::getBspTreeCount() {
     return this->unk38;
 }
 
-inline u32 Unk_8012CF40::func_80147644() {
+inline u32 World::getEntityCount() {
     return this->entityCount;
 }
 
-inline u32 Unk_8012CF40::func_80147638() {
+inline u32 World::getAnimEntityCount() {
     return this->animEntityCount;
 }
 
-inline u32 Unk_8012CF40::func_8014762C() {
+inline u32 World::getBspModelCount() {
     return this->unk58;
 }
 
-inline u32 Unk_8012CF40::func_80147620() {
+inline u32 World::getBoundedCount() {
     return this->boundedCount;
 }
 
-inline u32 Unk_8012CF40::func_80147614() {
+inline u32 World::getBillboardCount() {
     return this->billboardCount;
 }
 
-inline u32 Unk_8012CF40::func_80147608() {
+inline u32 World::getMafCount() {
     return this->unk70;
 }
 
-inline u32 Unk_8012CF40::func_801475FC() {
+inline u32 World::getCameraCount() {
     return this->cameraCount;
 }
 
-inline u32 Unk_8012CF40::func_801475F0() {
+inline u32 World::getAmbientCount() {
     return this->ambientCount;
 }
 
-inline u32 Unk_8012CF40::func_801475E4() {
+inline u32 World::getLightCount() {
     return this->lightCount;
 }
 
-inline GolBoundingVolume* Unk_8012CF40::func_801475C4(u32 i) {
+inline GolBoundingVolume* World::getBounds(u32 i) {
     return &this->bounds[i];
 }
 
-inline GolModelEntity* Unk_8012CF40::func_801475AC(u32 i) {
+inline GolModelEntity* World::getEntity(u32 i) {
     return &this->entities[i];
 }
 
-inline Unk_80001820* Unk_8012CF40::func_8014758C(u32 i) {
+inline GolAnimatedEntity* World::getAnimEntity(u32 i) {
     return &this->animEntities[i];
 }
 
-inline Unk_800316E4* Unk_8012CF40::func_80147574(u32 i) {
+inline GolBspModelEntity* World::getBspModel(u32 i) {
     return &this->unkA0[i];
 }
 
-inline GolBoundedEntity* Unk_8012CF40::func_8014755C(u32 i) {
+inline GolBoundedEntity* World::getBoundedEntity(u32 i) {
     return &this->boundedEntities[i];
 }
 
-inline GolModelEntity* Unk_8012CF40::func_80147528(const char* name) {
+inline GolModelEntity* World::findEntity(const char* name) {
     GolNameTable* names = &this->entityNames;
     GolModelEntity* r;
     if (names->entries != NULL) {
@@ -124,29 +124,29 @@ inline GolModelEntity* Unk_8012CF40::func_80147528(const char* name) {
     return r;
 }
 
-inline Unk_80001820* Unk_8012CF40::func_801474F4(const char* name) {
+inline GolAnimatedEntity* World::findAnimEntity(const char* name) {
     GolNameTable* names = &this->animEntityNames;
-    Unk_80001820* r;
+    GolAnimatedEntity* r;
     if (names->entries != NULL) {
-        r = (Unk_80001820*)names->findByName(name);
+        r = (GolAnimatedEntity*)names->findByName(name);
     } else {
         r = NULL;
     }
     return r;
 }
 
-inline Unk_800316E4* Unk_8012CF40::func_801474C0(const char* name) {
+inline GolBspModelEntity* World::findBspModel(const char* name) {
     GolNameTable* names = &this->unkA0Names;
-    Unk_800316E4* r;
+    GolBspModelEntity* r;
     if (names->entries != NULL) {
-        r = (Unk_800316E4*)names->findByName(name);
+        r = (GolBspModelEntity*)names->findByName(name);
     } else {
         r = NULL;
     }
     return r;
 }
 
-inline GolBoundedEntity* Unk_8012CF40::func_8014748C(const char* name) {
+inline GolBoundedEntity* World::findBoundedEntity(const char* name) {
     GolNameTable* names = &this->boundedNames;
     GolBoundedEntity* r;
     if (names->entries != NULL) {
@@ -157,7 +157,7 @@ inline GolBoundedEntity* Unk_8012CF40::func_8014748C(const char* name) {
     return r;
 }
 
-inline GolCameraBase* Unk_8012CF40::func_80147458(const char* name) {
+inline GolCameraBase* World::findCamera(const char* name) {
     GolNameTable* names = &this->cameraNames;
     GolCameraBase* r;
     if (names->entries != NULL) {
@@ -168,32 +168,32 @@ inline GolCameraBase* Unk_8012CF40::func_80147458(const char* name) {
     return r;
 }
 
-inline Unk_801215CC* Unk_8012CF40::func_80147448(u32 i) {
+inline PackedColor* World::getAmbient(u32 i) {
     return &this->ambients[i];
 }
 
-inline Unk_801476D4* Unk_8012CF40::func_80147438(u32 i) {
+inline Unk_801476D4* World::getLight(u32 i) {
     return &this->lights[i];
 }
 
-inline void Unk_8012CF40::func_8014740C(u32 i, char* out) {
+inline void World::getMafName(u32 i, char* out) {
     strncpy(out, (const char*)&this->unk74[i], 8);
 }
 
-inline void Unk_8012CF40::func_801473B4(u32 i, Unk_8012CF40_Object* out) {
+inline void World::getEntityDesc(u32 i, World_Object* out) {
     *out = this->entityDescs[i];
 }
 
 // Included here: the text parser's implicit destructor is emitted between these getters and the
 // constructor.
-#include "types/unk_800400C0.h"
+#include "types/gol_text_parser.h"
 
-inline Unk_8012CF40::Unk_8012CF40() {
-    this->func_8014727C();
+inline World::World() {
+    this->clear();
 }
 
 // Clears the description and the object arrays.
-inline void Unk_8012CF40::func_8014727C() {
+inline void World::clear() {
     this->device = NULL;
     this->textureCount = 0;
     this->textureNames = NULL;
@@ -242,9 +242,9 @@ inline void Unk_8012CF40::func_8014727C() {
 
 // Loads the world description `name`.wdb (a binary file, else text): every block, then the
 // resources (vfunc3/vfunc4) and the objects built from the description.
-void Unk_8012CF40::vfunc6(GolRenderDevice* dev, const char* name, s32 useBinaryParser, f32 arg) {
+void World::load(GolRenderDevice* dev, const char* name, s32 useBinaryParser, f32 arg) {
     if (this->device != NULL) {
-        this->vfunc7();
+        this->release();
     }
     this->device = dev;
     this->unk90 = arg;
@@ -256,7 +256,7 @@ void Unk_8012CF40::vfunc6(GolRenderDevice* dev, const char* name, s32 useBinaryP
             __assert("", NULL, 0, NULL);
         file->setExtension(".wdb");
     } else {
-        file = new Unk_80001910();
+        file = new GolTrackTextParser();
         if (!file)
             __assert("", NULL, 0, NULL);
     }
@@ -268,70 +268,70 @@ void Unk_8012CF40::vfunc6(GolRenderDevice* dev, const char* name, s32 useBinaryP
     while ((token = file->nextToken()) != 0) {
         switch (token) {
             case 0x27:
-                this->func_80147150(file);
+                this->readTextureNames(file);
                 break;
             case 0x28:
-                this->func_801470B0(file);
+                this->readMaterialSetNames(file);
                 break;
             case 0x29:
-                this->func_80147010(file);
+                this->readAnimSetNames(file);
                 break;
             case 0x2A:
-                this->func_80146F70(file);
+                this->readModelNames(file);
                 break;
             case 0x2B:
-                this->func_80146ED0(file);
+                this->readMaterialTableNames(file);
                 break;
             case 0x2C:
-                this->func_80146E30(file);
+                this->readSkeletonNames(file);
                 break;
             case 0x2D:
-                this->func_80146D90(file);
+                this->readBspTreeNames(file);
                 break;
             case 0x40:
-                this->func_80146CF0(file);
+                this->readBoundsNames(file);
                 break;
             case 0x2E:
-                this->func_801439C4(file);
+                this->readEntities(file);
                 break;
             case 0x2F:
-                this->func_80143E14(file);
+                this->readAnimEntities(file);
                 break;
             case 0x30:
-                this->func_8014434C(file);
+                this->readBspModels(file);
                 break;
             case 0x41:
-                this->func_8014470C(file);
+                this->readBoundedEntities(file);
                 break;
             case 0x37:
-                this->func_801449A4(file);
+                this->readBillboards(file);
                 break;
             case 0x3D:
-                this->func_80146C50(file);
+                this->readMafNames(file);
                 break;
             case 0x43:
-                this->func_80144BEC(file);
+                this->readCameras(file);
                 break;
             case 0x48:
-                this->func_80144FA0(file);
+                this->readAmbientLights(file);
                 break;
             case 0x49:
-                this->func_80145110(file);
+                this->readDirectionalLights(file);
                 break;
         }
     }
 
     file->close();
-    this->vfunc3();
-    this->vfunc2();
-    this->vfunc4();
-    this->func_801455C8();
-    this->vfunc1();
+    this->allocResources();
+    this->allocObjects();
+    this->loadResources();
+    this->build();
+    this->freeDescription();
     delete file;
 }
 
 // Frees the description: name tables and placed-object blocks.
-void Unk_8012CF40::vfunc1() {
+void World::freeDescription() {
     if (this->lightDescs != NULL) {
         delete[] this->lightDescs;
         this->lightDescs = NULL;
@@ -408,17 +408,17 @@ void Unk_8012CF40::vfunc1() {
 }
 
 // Frees everything: the description, the .maf names, the name tables and the objects.
-void Unk_8012CF40::vfunc7() {
-    this->vfunc1();
+void World::release() {
+    this->freeDescription();
     if (this->unk74 != NULL) {
         delete[] this->unk74;
         this->unk74 = NULL;
     }
-    this->cameraNames.vfunc3();
-    this->entityNames.vfunc3();
-    this->animEntityNames.vfunc3();
-    this->unkA0Names.vfunc3();
-    this->boundedNames.vfunc3();
+    this->cameraNames.clear();
+    this->entityNames.clear();
+    this->animEntityNames.clear();
+    this->unkA0Names.clear();
+    this->boundedNames.clear();
     if (this->boundedEntities != NULL) {
         delete[] this->boundedEntities;
     }
@@ -440,7 +440,7 @@ void Unk_8012CF40::vfunc7() {
     if (this->lights != NULL) {
         delete[] this->lights;
     }
-    this->func_8014727C();
+    this->clear();
 }
 
 // Stores a placed object's distance for model slot 0, squared (unlimited stays unlimited).
@@ -453,12 +453,12 @@ static inline void setLodDist(f32* out, f32 dist) {
 }
 
 // Reads the placed objects of block 0x2E: the entities.
-void Unk_8012CF40::func_801439C4(GolFileParser* file) {
+void World::readEntities(GolFileParser* file) {
     this->entityCount = file->beginArray();
-    this->entityDescs = new Unk_8012CF40_Object[this->entityCount];
-    memset(this->entityDescs, 0, this->entityCount * sizeof(Unk_8012CF40_Object));
+    this->entityDescs = new World_Object[this->entityCount];
+    memset(this->entityDescs, 0, this->entityCount * sizeof(World_Object));
 
-    Unk_8012CF40_Object* desc = this->entityDescs;
+    World_Object* desc = this->entityDescs;
     for (u32 i = 0; i < this->entityCount; desc++, i++) {
         file->expectToken(0x2E);
         if (file->nextToken() != TOKEN_STRING) {
@@ -536,7 +536,7 @@ void Unk_8012CF40::func_801439C4(GolFileParser* file) {
                     desc->scale = file->readFloat();
                     break;
                 case 0x3E:
-                    this->func_80146B94(file, &desc->bindings, &desc->bindingCount);
+                    this->readBindings(file, &desc->bindings, &desc->bindingCount);
                     break;
                 case 0x3F:
                     desc->flags |= 8;
@@ -559,12 +559,12 @@ void Unk_8012CF40::func_801439C4(GolFileParser* file) {
 }
 
 // Reads the placed objects of block 0x2F: the animated entities.
-void Unk_8012CF40::func_80143E14(GolFileParser* file) {
+void World::readAnimEntities(GolFileParser* file) {
     this->animEntityCount = file->beginArray();
-    this->animEntityDescs = new Unk_8012CF40_Object[this->animEntityCount];
-    memset(this->animEntityDescs, 0, this->animEntityCount * sizeof(Unk_8012CF40_Object));
+    this->animEntityDescs = new World_Object[this->animEntityCount];
+    memset(this->animEntityDescs, 0, this->animEntityCount * sizeof(World_Object));
 
-    Unk_8012CF40_Object* desc = this->animEntityDescs;
+    World_Object* desc = this->animEntityDescs;
     for (u32 i = 0; i < this->animEntityCount; desc++, i++) {
         file->expectToken(0x2F);
         if (file->nextToken() != TOKEN_STRING) {
@@ -672,7 +672,7 @@ void Unk_8012CF40::func_80143E14(GolFileParser* file) {
                     desc->scale = file->readFloat();
                     break;
                 case 0x3E:
-                    this->func_80146B94(file, &desc->bindings, &desc->bindingCount);
+                    this->readBindings(file, &desc->bindings, &desc->bindingCount);
                     break;
                 case 0x3F:
                     desc->flags |= 8;
@@ -695,12 +695,12 @@ void Unk_8012CF40::func_80143E14(GolFileParser* file) {
 }
 
 // Reads the placed objects of block 0x30: the unk58 entities (a model and a .bdf tree).
-void Unk_8012CF40::func_8014434C(GolFileParser* file) {
+void World::readBspModels(GolFileParser* file) {
     this->unk58 = file->beginArray();
-    this->unk5C = new Unk_8012CF40_Object[this->unk58];
-    memset(this->unk5C, 0, this->unk58 * sizeof(Unk_8012CF40_Object));
+    this->unk5C = new World_Object[this->unk58];
+    memset(this->unk5C, 0, this->unk58 * sizeof(World_Object));
 
-    Unk_8012CF40_Object* desc = this->unk5C;
+    World_Object* desc = this->unk5C;
     for (u32 i = 0; i < this->unk58; desc++, i++) {
         file->expectToken(0x30);
         if (file->nextToken() != TOKEN_STRING) {
@@ -767,7 +767,7 @@ void Unk_8012CF40::func_8014434C(GolFileParser* file) {
                     break;
                 }
                 case 0x3E:
-                    this->func_80146B94(file, &desc->bindings, &desc->bindingCount);
+                    this->readBindings(file, &desc->bindings, &desc->bindingCount);
                     break;
                 case 0x3F:
                     desc->flags |= 8;
@@ -787,12 +787,12 @@ void Unk_8012CF40::func_8014434C(GolFileParser* file) {
 }
 
 // Reads the placed objects of block 0x41: the bounded entities (a bounding volume each).
-void Unk_8012CF40::func_8014470C(GolFileParser* file) {
+void World::readBoundedEntities(GolFileParser* file) {
     this->boundedCount = file->beginArray();
-    this->boundedDescs = new Unk_8012CF40_Object[this->boundedCount];
-    memset(this->boundedDescs, 0, this->boundedCount * sizeof(Unk_8012CF40_Object));
+    this->boundedDescs = new World_Object[this->boundedCount];
+    memset(this->boundedDescs, 0, this->boundedCount * sizeof(World_Object));
 
-    Unk_8012CF40_Object* desc = this->boundedDescs;
+    World_Object* desc = this->boundedDescs;
     for (u32 i = 0; i < this->boundedCount; desc++, i++) {
         file->expectToken(0x41);
         if (file->nextToken() != TOKEN_STRING) {
@@ -849,12 +849,12 @@ void Unk_8012CF40::func_8014470C(GolFileParser* file) {
 }
 
 // Reads the billboards of block 0x37.
-void Unk_8012CF40::func_801449A4(GolFileParser* file) {
+void World::readBillboards(GolFileParser* file) {
     this->billboardCount = file->beginArray();
-    this->billboardDescs = new Unk_8012CF40_Billboard[this->billboardCount];
-    memset(this->billboardDescs, 0, this->billboardCount * sizeof(Unk_8012CF40_Billboard));
+    this->billboardDescs = new World_Billboard[this->billboardCount];
+    memset(this->billboardDescs, 0, this->billboardCount * sizeof(World_Billboard));
 
-    Unk_8012CF40_Billboard* desc = this->billboardDescs;
+    World_Billboard* desc = this->billboardDescs;
     for (u32 i = 0; i < this->billboardCount; desc++, i++) {
         file->expectToken(0x37);
         file->expectToken(TOKEN_OPEN_BRACE);
@@ -910,12 +910,12 @@ void Unk_8012CF40::func_801449A4(GolFileParser* file) {
 }
 
 // Reads the cameras of block 0x43.
-void Unk_8012CF40::func_80144BEC(GolFileParser* file) {
+void World::readCameras(GolFileParser* file) {
     this->cameraCount = file->beginArray();
-    this->cameraDescs = new Unk_8012CF40_Camera[this->cameraCount];
-    memset(this->cameraDescs, 0, this->cameraCount * sizeof(Unk_8012CF40_Camera));
+    this->cameraDescs = new World_Camera[this->cameraCount];
+    memset(this->cameraDescs, 0, this->cameraCount * sizeof(World_Camera));
 
-    Unk_8012CF40_Camera* desc = this->cameraDescs;
+    World_Camera* desc = this->cameraDescs;
     Vec3f lookAt;
     lookAt.x = 0.0f;
     lookAt.y = 0.0f;
@@ -1010,10 +1010,10 @@ void Unk_8012CF40::func_80144BEC(GolFileParser* file) {
 }
 
 // Reads the ambient lights of block 0x48.
-void Unk_8012CF40::func_80144FA0(GolFileParser* file) {
+void World::readAmbientLights(GolFileParser* file) {
     this->ambientCount = file->beginArray();
-    this->ambientDescs = new Unk_8012CF40_Light[this->ambientCount];
-    memset(this->ambientDescs, 0, this->ambientCount * sizeof(Unk_8012CF40_Light));
+    this->ambientDescs = new World_Light[this->ambientCount];
+    memset(this->ambientDescs, 0, this->ambientCount * sizeof(World_Light));
 
     for (u32 i = 0; i < this->ambientCount; i++) {
         file->expectToken(0x48);
@@ -1044,10 +1044,10 @@ void Unk_8012CF40::func_80144FA0(GolFileParser* file) {
 }
 
 // Reads the directional lights of block 0x49.
-void Unk_8012CF40::func_80145110(GolFileParser* file) {
+void World::readDirectionalLights(GolFileParser* file) {
     this->lightCount = file->beginArray();
-    this->lightDescs = new Unk_8012CF40_Light[this->lightCount];
-    memset(this->lightDescs, 0, this->lightCount * sizeof(Unk_8012CF40_Light));
+    this->lightDescs = new World_Light[this->lightCount];
+    memset(this->lightDescs, 0, this->lightCount * sizeof(World_Light));
 
     for (u32 i = 0; i < this->lightCount; i++) {
         file->expectToken(0x49);
@@ -1082,9 +1082,9 @@ void Unk_8012CF40::func_80145110(GolFileParser* file) {
     file->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-// Allocates the objects the description places (heap D_80148350).
-void Unk_8012CF40::vfunc2() {
-    func_8004B3BC(D_80148350);
+// Allocates the objects the description places (heap gWorldHeapId).
+void World::allocObjects() {
+    Heap_PushId(gWorldHeapId);
     if (this->boundsCount != 0) {
         this->bounds = new GolBoundingVolume[this->boundsCount];
         if (this->bounds == NULL) {
@@ -1098,13 +1098,13 @@ void Unk_8012CF40::vfunc2() {
         }
     }
     if (this->animEntityCount != 0) {
-        this->animEntities = new Unk_80001820[this->animEntityCount];
+        this->animEntities = new GolAnimatedEntity[this->animEntityCount];
         if (this->animEntities == NULL) {
             __assert("", NULL, 0, NULL);
         }
     }
     if (this->unk58 != 0) {
-        this->unkA0 = new Unk_800316E4[this->unk58];
+        this->unkA0 = new GolBspModelEntity[this->unk58];
         if (this->unkA0 == NULL) {
             __assert("", NULL, 0, NULL);
         }
@@ -1116,7 +1116,7 @@ void Unk_8012CF40::vfunc2() {
         }
     }
     if (this->ambientCount != 0) {
-        this->ambients = new Unk_801215CC[this->ambientCount];
+        this->ambients = new PackedColor[this->ambientCount];
         if (this->ambients == NULL) {
             __assert("", NULL, 0, NULL);
         }
@@ -1127,15 +1127,15 @@ void Unk_8012CF40::vfunc2() {
             __assert("", NULL, 0, NULL);
         }
     }
-    func_8004B390();
+    Heap_PopId();
 }
 
 // Track `track` of a .maf resource.
-static inline Unk_80148174* mafTrack(Unk_8012D0D0* maf, s32 track) {
+static inline MaterialAnimTrack* mafTrack(MaterialAnim* maf, s32 track) {
     return &maf->tracks[track];
 }
 
-// The material table model slot `slot` of an entity draws with (GolModelEntity::func_80024A50).
+// The material table model slot `slot` of an entity draws with (GolModelEntity::getDrawModel).
 static inline GolModelMaterialTable* slotTable(GolModelEntity* entity, s32 slot) {
     GolModelBase* model = entity->overrideAnim[slot];
     if (model == NULL) {
@@ -1144,7 +1144,7 @@ static inline GolModelMaterialTable* slotTable(GolModelEntity* entity, s32 slot)
     return &model->materialTable;
 }
 
-// Replaces model slot `slot`'s material table (GolModelEntity::func_80024A2C).
+// Replaces model slot `slot`'s material table (GolModelEntity::setOverrideModel).
 static inline void setSlotTable(GolModelEntity* entity, GolModelMaterialTable* table, u32 slot) {
     if (slot == 0) {
         entity->overrideAnim[0] = (GolModelBase*)table;
@@ -1152,13 +1152,13 @@ static inline void setSlotTable(GolModelEntity* entity, GolModelMaterialTable* t
 }
 
 // Binds the .maf tracks a placed object names to the entity's material tables.
-static inline void bindTracks(Unk_8012CF40* world, GolModelEntity* entity, Unk_8012CF40_Object* desc) {
+static inline void bindTracks(World* world, GolModelEntity* entity, World_Object* desc) {
     for (u32 i = 0; i < desc->bindingCount; i++) {
-        Unk_8012CF40_Binding* b = &desc->bindings[i];
+        World_Binding* b = &desc->bindings[i];
         if (b->maf < world->unk70) {
-            Unk_80148174* track = mafTrack(world->vfunc20(b->maf), b->track);
+            MaterialAnimTrack* track = mafTrack(world->getMaf(b->maf), b->track);
             GolModelMaterialTable* table = slotTable(entity, b->slot);
-            track->func_80148024(table, b->frame, 1);
+            track->start(table, b->frame, 1);
         }
     }
 }
@@ -1172,11 +1172,11 @@ static inline GolModelMaterialTable*& boundedTable(GolBoundedEntity* entity) {
 // entities, unk58 entities, bounding volumes, bounded entities, cameras and lights; named objects
 // go into the name tables.
 #ifdef NON_MATCHING
-void Unk_8012CF40::func_801455C8() {  // differs: register allocation (i and the radius pointer) and stack slots
+void World::build() {  // differs: register allocation (i and the radius pointer) and stack slots
     if (this->entityCount != 0) {
         f32 radius[N_ANIM_SLOTS];
         GolModelEntity* entity = this->entities;
-        Unk_8012CF40_Object* desc = this->entityDescs;
+        World_Object* desc = this->entityDescs;
         for (u32 i = 0; i < this->entityCount; i++, entity++, desc++) {
             if ((u32)desc->model[0] >= this->modelCount) {
                 __assert("", NULL, 0, NULL);
@@ -1187,19 +1187,19 @@ void Unk_8012CF40::func_801455C8() {  // differs: register allocation (i and the
                     if (desc->materialTable[lod] >= (s32)this->materialTableCount) {
                         __assert("", NULL, 0, NULL);
                     }
-                    setSlotTable(entity, this->vfunc16(desc->materialTable[lod]), lod);
+                    setSlotTable(entity, this->getMaterialTable(desc->materialTable[lod]), lod);
                 } else {
                     setSlotTable(entity, NULL, lod);
                 }
             }
-            entity->vfunc21((GolModelBase*)this->vfunc15(desc->model[0]), radius[0]);
-            entity->vfunc3(&desc->pos);
-            entity->vfunc16(&desc->dir, &desc->up);
+            entity->setModel((GolModelBase*)this->getModel(desc->model[0]), radius[0]);
+            entity->setPosition(&desc->pos);
+            entity->setOrientation(&desc->dir, &desc->up);
             entity->halfExtent = -1.0f;
             entity->scale = desc->scale;
             if (desc->flags & 8) {
-                entity->func_80023ED4(desc->unk58);
-                entity->func_80023EA8(desc->unk5C);
+                entity->setYawSpeed(desc->unk58);
+                entity->setPitchSpeed(desc->unk5C);
             }
             if (desc->flags & 2) {
                 entity->flags |= 2;
@@ -1210,7 +1210,7 @@ void Unk_8012CF40::func_801455C8() {  // differs: register allocation (i and the
             bindTracks(this, entity, desc);
             if (desc->name[0] != '\0') {
                 if (this->entityNames.entries == NULL) {
-                    this->entityNames.GolNameTable::vfunc2(this->entityCount);
+                    this->entityNames.GolNameTable::init(this->entityCount);
                 }
                 this->entityNames.addName(desc->name, &this->entities[i]);
             }
@@ -1219,8 +1219,8 @@ void Unk_8012CF40::func_801455C8() {  // differs: register allocation (i and the
 
     if (this->animEntityCount != 0) {
         f32 radius[N_ANIM_SLOTS];
-        Unk_80001820* entity = this->animEntities;
-        Unk_8012CF40_Object* desc = this->animEntityDescs;
+        GolAnimatedEntity* entity = this->animEntities;
+        World_Object* desc = this->animEntityDescs;
         for (u32 i = 0; i < this->animEntityCount; i++, entity++, desc++) {
             if ((u32)desc->model[0] >= this->modelCount && desc->model[0] >= 0) {
                 __assert("", NULL, 0, NULL);
@@ -1234,31 +1234,31 @@ void Unk_8012CF40::func_801455C8() {  // differs: register allocation (i and the
                     if (desc->materialTable[lod] >= (s32)this->materialTableCount) {
                         __assert("", NULL, 0, NULL);
                     }
-                    setSlotTable(entity, this->vfunc16(desc->materialTable[lod]), lod);
+                    setSlotTable(entity, this->getMaterialTable(desc->materialTable[lod]), lod);
                 } else {
                     setSlotTable(entity, NULL, lod);
                 }
             }
-            Unk_80003140* skeleton = this->vfunc17(desc->resource[0]);
-            Unk_80000FA0* animSet = this->vfunc14(desc->animSet[0]);
+            N64Skeleton* skeleton = this->getSkeleton(desc->resource[0]);
+            GolAnimationTable* animSet = this->getAnimSet(desc->animSet[0]);
             if (desc->model[0] < 0) {
-                entity->func_8001FFC8(skeleton, animSet, radius[0]);
+                entity->setup(skeleton, animSet, radius[0]);
             } else {
-                entity->func_80020004((GolModelBase*)this->vfunc15(desc->model[0]), skeleton, animSet, radius[0]);
+                entity->setupWithModel((GolModelBase*)this->getModel(desc->model[0]), skeleton, animSet, radius[0]);
             }
-            entity->vfunc3(&desc->pos);
-            entity->vfunc16(&desc->dir, &desc->up);
+            entity->setPosition(&desc->pos);
+            entity->setOrientation(&desc->dir, &desc->up);
             entity->halfExtent = -1.0f;
             entity->scale = desc->scale;
             if (desc->flags & 8) {
-                entity->func_80023ED4(desc->unk58);
-                entity->func_80023EA8(desc->unk5C);
+                entity->setYawSpeed(desc->unk58);
+                entity->setPitchSpeed(desc->unk5C);
             }
             if (desc->animName[0] != '\0') {
-                desc->anim = animSet->func_800117D8(desc->animName);
+                desc->anim = animSet->findAnimIndex(desc->animName);
             }
             if (desc->anim >= 0) {
-                entity->func_8001FEB8(desc->anim);
+                entity->setAnim(desc->anim);
                 entity->flags |= 0x10000;
             } else {
                 entity->flags &= ~0x10000;
@@ -1272,7 +1272,7 @@ void Unk_8012CF40::func_801455C8() {  // differs: register allocation (i and the
             bindTracks(this, entity, desc);
             if (desc->name[0] != '\0') {
                 if (this->animEntityNames.entries == NULL) {
-                    this->animEntityNames.GolNameTable::vfunc2(this->animEntityCount);
+                    this->animEntityNames.GolNameTable::init(this->animEntityCount);
                 }
                 this->animEntityNames.addName(desc->name, &this->animEntities[i]);
             }
@@ -1281,8 +1281,8 @@ void Unk_8012CF40::func_801455C8() {  // differs: register allocation (i and the
 
     if (this->unk58 != 0) {
         f32 radius[N_ANIM_SLOTS];
-        Unk_800316E4* entity = this->unkA0;
-        Unk_8012CF40_Object* desc = this->unk5C;
+        GolBspModelEntity* entity = this->unkA0;
+        World_Object* desc = this->unk5C;
         for (u32 i = 0; i < this->unk58; i++, entity++, desc++) {
             if ((u32)desc->model[0] >= this->modelCount) {
                 __assert("", NULL, 0, NULL);
@@ -1296,17 +1296,17 @@ void Unk_8012CF40::func_801455C8() {  // differs: register allocation (i and the
                     if (desc->materialTable[lod] >= (s32)this->materialTableCount) {
                         __assert("", NULL, 0, NULL);
                     }
-                    setSlotTable(entity, this->vfunc16(desc->materialTable[lod]), lod);
+                    setSlotTable(entity, this->getMaterialTable(desc->materialTable[lod]), lod);
                 } else {
                     setSlotTable(entity, NULL, lod);
                 }
             }
-            entity->vfunc25((GolModelBase*)this->vfunc15(desc->model[0]), this->vfunc18(desc->resource[0]), radius[0]);
-            entity->vfunc3(&desc->pos);
-            entity->vfunc16(&desc->dir, &desc->up);
+            entity->setModelTree((GolModelBase*)this->getModel(desc->model[0]), this->getBspTree(desc->resource[0]), radius[0]);
+            entity->setPosition(&desc->pos);
+            entity->setOrientation(&desc->dir, &desc->up);
             if (desc->flags & 8) {
-                entity->func_80023ED4(desc->unk58);
-                entity->func_80023EA8(desc->unk5C);
+                entity->setYawSpeed(desc->unk58);
+                entity->setPitchSpeed(desc->unk5C);
             }
             if (desc->flags & 2) {
                 entity->flags |= 2;
@@ -1314,7 +1314,7 @@ void Unk_8012CF40::func_801455C8() {  // differs: register allocation (i and the
             bindTracks(this, entity, desc);
             if (desc->name[0] != '\0') {
                 if (this->unkA0Names.entries == NULL) {
-                    this->unkA0Names.GolNameTable::vfunc2(this->unk58);
+                    this->unkA0Names.GolNameTable::init(this->unk58);
                 }
                 this->unkA0Names.addName(desc->name, &this->unkA0[i]);
             }
@@ -1324,9 +1324,9 @@ void Unk_8012CF40::func_801455C8() {  // differs: register allocation (i and the
     if (this->boundsCount != 0) {
         for (u32 i = 0; i < this->boundsCount; i++) {
             char name[9];
-            *(GolTexture_Track*)name = this->boundsNames[i];
+            *(GolResourceName*)name = this->boundsNames[i];
             name[8] = '\0';
-            this->bounds[i].vfunc2(this->device, name, this->useBinaryParser);
+            this->bounds[i].load(this->device, name, this->useBinaryParser);
         }
     }
 
@@ -1339,16 +1339,16 @@ void Unk_8012CF40::func_801455C8() {  // differs: register allocation (i and the
             if (this->boundedDescs[i].materialTable[0] >= (s32)this->materialTableCount) {
                 __assert("", NULL, 0, NULL);
             }
-            boundedTable(&this->boundedEntities[i]) = this->vfunc16(this->boundedDescs[i].materialTable[0]);
+            boundedTable(&this->boundedEntities[i]) = this->getMaterialTable(this->boundedDescs[i].materialTable[0]);
         } else {
             boundedTable(&this->boundedEntities[i]) = NULL;
         }
-        this->boundedEntities[i].func_8011F124(&this->bounds[this->boundedDescs[i].resource[0]]);
-        this->boundedEntities[i].vfunc3(&this->boundedDescs[i].pos);
-        this->boundedEntities[i].vfunc16(&this->boundedDescs[i].dir, &this->boundedDescs[i].up);
+        this->boundedEntities[i].setVolume(&this->bounds[this->boundedDescs[i].resource[0]]);
+        this->boundedEntities[i].setPosition(&this->boundedDescs[i].pos);
+        this->boundedEntities[i].setOrientation(&this->boundedDescs[i].dir, &this->boundedDescs[i].up);
         if (this->boundedDescs[i].name[0] != '\0') {
             if (this->boundedNames.entries == NULL) {
-                this->boundedNames.GolNameTable::vfunc2(this->boundedCount);
+                this->boundedNames.GolNameTable::init(this->boundedCount);
             }
             this->boundedNames.addName(this->boundedDescs[i].name, &this->boundedEntities[i]);
         }
@@ -1357,25 +1357,25 @@ void Unk_8012CF40::func_801455C8() {  // differs: register allocation (i and the
 
     if (this->cameraCount != 0) {
         for (u32 i = 0; i < this->cameraCount; i++) {
-            this->func_80146388(i, this->vfunc21(i));
+            this->setUpCamera(i, this->getCamera(i));
         }
     }
 
     if (this->ambientCount != 0) {
         for (u32 i = 0; i < this->ambientCount; i++) {
-            this->ambients[i].func_801215B0(*(Unk_801215CC*)&this->ambientDescs[i]);
+            this->ambients[i].set(*(PackedColor*)&this->ambientDescs[i]);
         }
     }
 
     if (this->lightCount != 0) {
         for (u32 i = 0; i < this->lightCount; i++) {
-            this->lights[i].color.func_801215B0(*(Unk_801215CC*)&this->lightDescs[i]);
-            this->lights[i].func_801476B0(&this->lightDescs[i].dir);
+            this->lights[i].color.set(*(PackedColor*)&this->lightDescs[i]);
+            this->lights[i].setDirection(&this->lightDescs[i].dir);
         }
     }
 }
 #else
-INCLUDE_ASM("src/seg3/tu_10B520", func_801455C8);
+INCLUDE_ASM("src/seg3/tu_10B520", build__5World);
 #endif
 
 static inline void setNearClip(GolCameraBase* camera, f32 value) {
@@ -1394,33 +1394,33 @@ static inline void setFov(GolCameraBase* camera, f32 value) {
 }
 
 static inline void setPos(GolCameraBase* camera, f32* pos) {
-    camera->node->vfunc18(pos);
+    camera->node->setPosition(pos);
     camera->flags |= 1;
 }
 
 static inline void setOrientation(GolCameraBase* camera, f32* dir, f32* up) {
-    camera->node->vfunc10(dir, up);
+    camera->node->setForwardUp(dir, up);
     camera->flags |= 1;
 }
 
 // Sets camera i up from its description: clip planes, field of view, placement, the animated
 // entity it follows (and that entity's first animation); a named camera goes into the name table.
 #ifdef NON_MATCHING
-void Unk_8012CF40::func_80146388(u32 i, GolCameraBase* camera) {  // differs: the animation set is loaded into its saved register directly, not copied from $a0
-    Unk_8012CF40_Camera* desc = &this->cameraDescs[i];
+void World::setUpCamera(u32 i, GolCameraBase* camera) {  // differs: the animation set is loaded into its saved register directly, not copied from $a0
+    World_Camera* desc = &this->cameraDescs[i];
     setNearClip(camera, desc->nearClip);
     setFarClip(camera, desc->farClip);
     setFov(camera, desc->fov);
-    setPos(camera, &desc->pos.x);
-    setOrientation(camera, &desc->dir.x, &desc->up.x);
+    ::setPos(camera, &desc->pos.x);
+    ::setOrientation(camera, &desc->dir.x, &desc->up.x);
     if (desc->target >= 0) {
-        Unk_80001820* target = &this->animEntities[desc->target];
-        camera->func_80014E4C(target, desc->targetNode);
+        GolAnimatedEntity* target = &this->animEntities[desc->target];
+        camera->setTarget(target, desc->targetNode);
         if (desc->animName[0] != '\0') {
-            desc->anim = target->animSet[0]->func_800117D8(desc->animName);
+            desc->anim = target->animSet[0]->findAnimIndex(desc->animName);
         }
         if (desc->anim >= 0) {
-            target->func_8001FEB8(desc->anim);
+            target->setAnim(desc->anim);
             target->flags |= 0x10000;
         } else {
             target->flags &= ~0x10000;
@@ -1429,127 +1429,127 @@ void Unk_8012CF40::func_80146388(u32 i, GolCameraBase* camera) {  // differs: th
     if (desc->name[0] != '\0') {
         GolNameTable* names = &this->cameraNames;
         if (this->cameraNames.entries == NULL) {
-            names->GolNameTable::vfunc2(this->cameraCount);
+            names->GolNameTable::init(this->cameraCount);
         }
         names->addName(desc->name, camera);
     }
 }
 #else
-INCLUDE_ASM("src/seg3/tu_10B520", func_80146388);
+INCLUDE_ASM("src/seg3/tu_10B520", setUpCamera__5WorldUlP13GolCameraBase);
 #endif
 
 // Advances the animations by `dt`: the .maf tracks, the entities, the animated entities and the
 // cameras.
-void Unk_8012CF40::func_80146554(s32 dt) {
+void World::update(s32 dt) {
     for (u32 i = 0; i < this->unk70; i++) {
-        this->vfunc20(i)->func_80147C70(dt);
+        this->getMaf(i)->update(dt);
     }
     for (u32 i = 0; i < this->entityCount; i++) {
-        this->entities[i].vfunc4(dt);
+        this->entities[i].update(dt);
     }
     for (u32 i = 0; i < this->animEntityCount; i++) {
-        this->animEntities[i].vfunc4(dt);
+        this->animEntities[i].update(dt);
     }
     for (u32 i = 0; i < this->cameraCount; i++) {
-        this->vfunc21(i)->func_80014BF0();
+        this->getCamera(i)->snapToTarget();
     }
 }
 
 // Mirrors the world in y: the objects, the models, the billboards, the animation sets and the
 // .sdf skeletons.
 #ifdef NON_MATCHING
-void Unk_8012CF40::func_8014669C() {  // differs: &pos is set up at the top, not before the billboard loop
+void World::mirrorY() {  // differs: &pos is set up at the top, not before the billboard loop
     Vec3f pos;
     Vec3f* p = &pos;
     u32 i;
 
     for (i = 0; i < this->entityCount; i++) {
-        this->entities[i].func_8002205C();
+        this->entities[i].mirrorY();
     }
     for (i = 0; i < this->animEntityCount; i++) {
-        this->animEntities[i].func_8002205C();
+        this->animEntities[i].mirrorY();
     }
     for (i = 0; i < this->unk58; i++) {
-        this->unkA0[i].func_8011D550();
+        this->unkA0[i].mirrorWithTrees();
     }
     for (i = 0; i < this->boundedCount; i++) {
-        this->boundedEntities[i].func_8002205C();
+        this->boundedEntities[i].mirrorY();
     }
     for (i = 0; i < this->modelCount; i++) {
-        func_80023638(this->vfunc15(i));
+        GolModelBase_MirrorY(this->getModel(i));
     }
     for (i = 0; i < this->billboardCount; i++) {
-        Unk_800031C0* billboard = this->vfunc19(i);
-        billboard->func_80122414(p);
+        N64Billboard* billboard = this->getBillboard(i);
+        billboard->getCenter(p);
         p->y = -p->y;
-        billboard->vfunc3(p);
+        billboard->setPosition(p);
     }
     for (i = 0; i < this->animSetCount; i++) {
-        this->vfunc14(i)->func_800113CC();
+        this->getAnimSet(i)->mirrorY();
     }
     for (i = 0; i < this->unk30; i++) {
-        this->vfunc17(i)->func_80124D58();
+        this->getSkeleton(i)->mirrorY();
     }
 }
 #else
-INCLUDE_ASM("src/seg3/tu_10B520", func_8014669C);
+INCLUDE_ASM("src/seg3/tu_10B520", mirrorY__5World);
 #endif
-void Unk_8012CF40::vfunc22(s32 heap) {
-    func_80028CE8(heap);
+void World::setLoadTextureImages(s32 heap) {
+    TextureSet_SetLoadImages(heap);
 }
 
-void func_801468DC(s32 heap) {
-    D_80148350 = heap;
+void World_SetHeapId(s32 heap) {
+    gWorldHeapId = heap;
 }
 
 // Sets every camera's aspect ratio.
-void Unk_8012CF40::func_801468E8(f32 aspect) {
+void World::setAspect(f32 aspect) {
     for (u32 i = 0; i < this->cameraCount; i++) {
-        this->vfunc21(i)->func_80014E60(aspect);
+        this->getCamera(i)->setAspect(aspect);
     }
 }
 
 // Draws the world: the unk58 entities, the animated entities, the entities and the billboards.
-void Unk_8012CF40::func_80146960() {
+void World::draw() {
     if (this->unk58 != 0) {
-        this->vfunc8(this->device);
+        this->drawBspModels(this->device);
     }
     if (this->animEntityCount != 0) {
-        this->vfunc10(this->device);
+        this->drawAnimEntities(this->device);
     }
     if (this->entityCount != 0) {
-        this->vfunc9(this->device);
+        this->drawEntities(this->device);
     }
     if (this->billboardCount != 0) {
-        this->vfunc11(this->device);
+        this->drawBillboards(this->device);
     }
 }
 
 // Binds a billboard's .maf track to its frames.
-void Unk_8012CF40::func_80146A10(Unk_800031C0* billboard, Unk_8012CF40_Billboard* desc) {
+void World::bindBillboardTrack(N64Billboard* billboard, World_Billboard* desc) {
     if (desc->hasTrack) {
         if (!(billboard->unk54 & 4)) {
             __assert("", NULL, 0, NULL);
         }
         if (desc->maf < this->unk70) {
-            mafTrack(this->vfunc20(desc->maf), desc->track)->func_80148024(billboard->GolBillboard::frames, desc->frame, 1);
+            mafTrack(this->getMaf(desc->maf), desc->track)->start(billboard->GolBillboard::frames, desc->frame, 1);
         }
     }
 }
 
 #ifdef NON_MATCHING
-void Unk_8012CF40::func_80146AC4(GolModelEntity* entity, Unk_8012CF40_Object* desc) {  // differs: the slot's material table is computed before the track address
+void World::bindEntityTracks(GolModelEntity* entity, World_Object* desc) {  // differs: the slot's material table is computed before the track address
     bindTracks(this, entity, desc);
 }
 #else
-INCLUDE_ASM("src/seg3/tu_10B520", func_80146AC4);
+INCLUDE_ASM("src/seg3/tu_10B520", bindEntityTracks__5WorldP14GolModelEntityP12World_Object);
 #endif
 
 // Reads a placed object's track bindings (token 0x3E).
-void Unk_8012CF40::func_80146B94(GolFileParser* file, Unk_8012CF40_Binding** bindings, u32* count) {
+void World::readBindings(GolFileParser* file, World_Binding** bindings, u32* count) {
     u32 n = file->beginArray();
     *count = n;
-    Unk_8012CF40_Binding* b = new Unk_8012CF40_Binding[n];
+    World_Binding* b = new World_Binding[n];
     *bindings = b;
     for (u32 i = 0; i < n; i++) {
         b[i].maf = file->readInt();
@@ -1563,9 +1563,9 @@ void Unk_8012CF40::func_80146B94(GolFileParser* file, Unk_8012CF40_Binding** bin
 // The name lists: .maf resources (0x3D), bounding volumes (0x40), .bdf (0x2D), .sdf (0x2C),
 // material tables (0x2B), models (0x2A), animation sets (0x29), material sets (0x28), textures
 // (0x27).
-void Unk_8012CF40::func_80146C50(GolFileParser* file) {
+void World::readMafNames(GolFileParser* file) {
     this->unk70 = file->beginArray();
-    this->unk74 = new GolTexture_Track[this->unk70];
+    this->unk74 = new GolResourceName[this->unk70];
     for (u32 i = 0; i < this->unk70; i++) {
         file->nextToken();
         char* name = (char*)&this->unk74[i];
@@ -1574,9 +1574,9 @@ void Unk_8012CF40::func_80146C50(GolFileParser* file) {
     file->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-void Unk_8012CF40::func_80146CF0(GolFileParser* file) {
+void World::readBoundsNames(GolFileParser* file) {
     this->boundsCount = file->beginArray();
-    this->boundsNames = new GolTexture_Track[this->boundsCount];
+    this->boundsNames = new GolResourceName[this->boundsCount];
     for (u32 i = 0; i < this->boundsCount; i++) {
         file->nextToken();
         char* name = (char*)&this->boundsNames[i];
@@ -1585,9 +1585,9 @@ void Unk_8012CF40::func_80146CF0(GolFileParser* file) {
     file->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-void Unk_8012CF40::func_80146D90(GolFileParser* file) {
+void World::readBspTreeNames(GolFileParser* file) {
     this->unk38 = file->beginArray();
-    this->unk3C = new GolTexture_Track[this->unk38];
+    this->unk3C = new GolResourceName[this->unk38];
     for (u32 i = 0; i < this->unk38; i++) {
         file->nextToken();
         char* name = (char*)&this->unk3C[i];
@@ -1596,9 +1596,9 @@ void Unk_8012CF40::func_80146D90(GolFileParser* file) {
     file->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-void Unk_8012CF40::func_80146E30(GolFileParser* file) {
+void World::readSkeletonNames(GolFileParser* file) {
     this->unk30 = file->beginArray();
-    this->unk34 = new GolTexture_Track[this->unk30];
+    this->unk34 = new GolResourceName[this->unk30];
     for (u32 i = 0; i < this->unk30; i++) {
         file->nextToken();
         char* name = (char*)&this->unk34[i];
@@ -1607,9 +1607,9 @@ void Unk_8012CF40::func_80146E30(GolFileParser* file) {
     file->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-void Unk_8012CF40::func_80146ED0(GolFileParser* file) {
+void World::readMaterialTableNames(GolFileParser* file) {
     this->materialTableCount = file->beginArray();
-    this->materialTableNames = new GolTexture_Track[this->materialTableCount];
+    this->materialTableNames = new GolResourceName[this->materialTableCount];
     for (u32 i = 0; i < this->materialTableCount; i++) {
         file->nextToken();
         char* name = (char*)&this->materialTableNames[i];
@@ -1618,9 +1618,9 @@ void Unk_8012CF40::func_80146ED0(GolFileParser* file) {
     file->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-void Unk_8012CF40::func_80146F70(GolFileParser* file) {
+void World::readModelNames(GolFileParser* file) {
     this->modelCount = file->beginArray();
-    this->modelNames = new GolTexture_Track[this->modelCount];
+    this->modelNames = new GolResourceName[this->modelCount];
     for (u32 i = 0; i < this->modelCount; i++) {
         file->nextToken();
         char* name = (char*)&this->modelNames[i];
@@ -1629,9 +1629,9 @@ void Unk_8012CF40::func_80146F70(GolFileParser* file) {
     file->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-void Unk_8012CF40::func_80147010(GolFileParser* file) {
+void World::readAnimSetNames(GolFileParser* file) {
     this->animSetCount = file->beginArray();
-    this->animSetNames = new GolTexture_Track[this->animSetCount];
+    this->animSetNames = new GolResourceName[this->animSetCount];
     for (u32 i = 0; i < this->animSetCount; i++) {
         file->nextToken();
         char* name = (char*)&this->animSetNames[i];
@@ -1640,9 +1640,9 @@ void Unk_8012CF40::func_80147010(GolFileParser* file) {
     file->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-void Unk_8012CF40::func_801470B0(GolFileParser* file) {
+void World::readMaterialSetNames(GolFileParser* file) {
     this->materialSetCount = file->beginArray();
-    this->materialSetNames = new GolTexture_Track[this->materialSetCount];
+    this->materialSetNames = new GolResourceName[this->materialSetCount];
     for (u32 i = 0; i < this->materialSetCount; i++) {
         file->nextToken();
         char* name = (char*)&this->materialSetNames[i];
@@ -1651,9 +1651,9 @@ void Unk_8012CF40::func_801470B0(GolFileParser* file) {
     file->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-void Unk_8012CF40::func_80147150(GolFileParser* file) {
+void World::readTextureNames(GolFileParser* file) {
     this->textureCount = file->beginArray();
-    this->textureNames = new GolTexture_Track[this->textureCount];
+    this->textureNames = new GolResourceName[this->textureCount];
     for (u32 i = 0; i < this->textureCount; i++) {
         file->nextToken();
         char* name = (char*)&this->textureNames[i];
@@ -1662,7 +1662,7 @@ void Unk_8012CF40::func_80147150(GolFileParser* file) {
     file->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-Unk_8012CF40::~Unk_8012CF40() {
-    this->Unk_8012CF40::vfunc7();
+World::~World() {
+    this->World::release();
 }
 

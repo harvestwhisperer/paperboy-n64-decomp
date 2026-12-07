@@ -1,9 +1,9 @@
 # src/seg2/tu_D07B0  us rom D07B0-D09FC  vram 801083D0-8010861C  5 functions
 # rodata: 5 labels 800BB240-800BB290
-# table _vt.12Unk_800BB250 (tu_D07B0, 6 ptrs): func_80108614 func_801085B4 func_801083D0  + elsewhere tu_D0710:3
+# table _vt.12AimingMotion (tu_D07B0, 6 ptrs): setParam__12AimingMotionG15MotionState_Arg begin__12AimingMotion update__12AimingMotionl  + elsewhere tu_D0710:3
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_801083D0 | 801083D0 | 0x180 | - | - | tbl:_vt.12Unk_800BB250 | - | tu_E2C0 tu_EA5D0 | 4 | - | - | -
-ro-no ro:shared _vt.12Unk_800BB250 da:- | _._12Unk_800BB250 | 80108550 | 0x24 | - | - | - | - | tu_D0710 | 1 | - | - | -
-no | __12Unk_800BB250 | 80108574 | 0x40 | - | - | tu_D5370:1 | - | tu_D0710 | 1 | - | - | -
-no | func_801085B4 | 801085B4 | 0x60 | - | - | tbl:_vt.12Unk_800BB250 | - | - | 0 | - | - | 1: tu_D0A00
-no | func_80108614 | 80108614 | 0x8 | - | - | tbl:_vt.12Unk_800BB250 | - | - | 0 | - | - | -
+START | update__12AimingMotionl | 801083D0 | 0x180 | - | - | tbl:_vt.12AimingMotion | - | tu_E2C0 tu_EA5D0 | 4 | - | - | -
+ro-no ro:shared _vt.12AimingMotion da:- | _._12AimingMotion | 80108550 | 0x24 | - | - | - | - | tu_D0710 | 1 | - | - | -
+no | __12AimingMotion | 80108574 | 0x40 | - | - | tu_D5370:1 | - | tu_D0710 | 1 | - | - | -
+no | begin__12AimingMotion | 801085B4 | 0x60 | - | - | tbl:_vt.12AimingMotion | - | - | 0 | - | - | 1: tu_D0A00
+no | setParam__12AimingMotionG15MotionState_Arg | 80108614 | 0x8 | - | - | tbl:_vt.12AimingMotion | - | - | 0 | - | - | -

@@ -21,12 +21,12 @@ seg2 +0x100 … +0x204 (vram after main's `.bss` moves +0xB0); seg3 +0x210 throu
 
 | Functions (`us` placeholders) | Change |
 |---|---|
-| `func_800C06A0`, `func_800C1120`, `func_800C1670`, `func_800C19A0`, `func_800C2340` | `operator new(0x130)` → `0x134`: a class grows by 4 bytes |
-| `func_800DA890`, `func_800DD6BC`, `func_800DE3FC`, `func_800DE498`, `func_800DE4F4`, `func_800DFB9C`, `func_800DFBBC`, `func_80103B14` | field 0x12C → 0x130 (the same class: `pal` adds a member at 0x12C, see `__12Unk_800B6950` below) |
-| `func_800C19A0` | switch bound `sltiu 7` → `8`: one more case (`case 8`, with the default: `tu_89D80`) |
-| `func_800C1EC0` | `beqz` → `bnez`: `pal` shows the licence screen ("LIC0") when `D_80127954->func_800E6510()` is 0, `us` when it is not (`tu_8A2A0`) |
-| `func_800DEA00`, `func_800DEA98`, `func_800DEB30`, `func_800DEBC4`, `func_800DEC5C`, `func_800DECF0` | constant 110 → 112: the result code that ends the UI's action tables (`UI_ACTIONS_END`, `unk_800B6950.h`); `pal` has two more codes |
-| `func_800E68C4` | the header game code `'NYPE'` → `'NYPP'`, an argument of a virtual call (Controller Pak access?) |
+| `enter__11CinemaState`, `enter__10LevelState`, `enter__12PreGameState`, `enter__13FrontEndState`, `enter__10PaperState` | `operator new(0x130)` → `0x134`: a class grows by 4 bytes |
+| `draw__8RoundHud`, `update__9UiManagerl`, `setTrickScore__9UiManagerPCc`, `setTrickPoints__9UiManagerPCc`, `setTrickName__9UiManagerPCc`, `isTrickShown__9UiManager`, `clearTrick__9UiManager`, `custom__6PlayerUc` | field 0x12C → 0x130 (the same class: `pal` adds a member at 0x12C, see `__9UiManager` below) |
+| `enter__13FrontEndState` | switch bound `sltiu 7` → `8`: one more case (`case 8`, with the default: `tu_89D80`) |
+| `enter__12MemCardState` | `beqz` → `bnez`: `pal` shows the licence screen ("LIC0") when `gPakSaveMenu->isPal__11PakSaveMenu()` is 0, `us` when it is not (`tu_8A2A0`) |
+| `usePaperActions__9UiManager`, `usePreGameActions__9UiManager`, `usePakCheckActions__9UiManager`, `useCinemaActions__9UiManager`, `useLevelActions__9UiManager`, `useFrontEndActions__9UiManager` | constant 110 → 112: the result code that ends the UI's action tables (`UI_ACTIONS_END`, `ui_manager.h`); `pal` has two more codes |
+| `init__11PakSaveMenu` | the header game code `'NYPE'` → `'NYPP'`, an argument of a virtual call (Controller Pak access?) |
 
 The other `imm` pairs differ only in `%lo` offsets of globals splat did not symbolize (they move
 with `.data`/`.bss`).
@@ -35,19 +35,19 @@ with `.data`/`.bss`).
 
 | seg | `us` | `pal` | insns `us`/`pal` | similarity |
 |---|---|---|---|---|
-| main | `func_80007DE0` | 0x80007DE0 | 57 / 59 | 0.98 |
-| main | `func_80029900` | 0x80029910 | 123 / 119 | 0.98 |
-| main | `func_80036108` | 0x80036108 | 20 / 30 | 0.80 |
-| seg2 | `func_800BDC7C` | 0x800BDD7C | 699 / 700 | 1.00 |
-| seg2 | `func_800BFF50` | 0x800C0050 | 167 / 179 | 0.96 |
-| seg2 | `func_800C1EC0` | 0x800C1FF0 | 174 / 174 | 0.99 |
-| seg2 | `func_800DC5C0` | 0x800DC6F0 | 225 / 255 | 0.94 |
-| seg2 | `func_800DD8D8` | 0x800DDA80 | 243 / 252 | 0.97 |
-| seg2 | `__12Unk_800B6950` | 0x800DFC38 | 28 / 29 | 0.98 |
-| seg2 | `func_800E4184` | 0x800E4364 | 267 / 276 | 0.98 |
+| main | `startup__11GameContext` | 0x80007DE0 | 57 / 59 | 0.98 |
+| main | `applyVideoMode__12N64DrawState` | 0x80029910 | 123 / 119 | 0.98 |
+| main | `N64RenderContext_PreNmiThread` | 0x80036108 | 20 / 30 | 0.80 |
+| seg2 | `update__11GameSession` | 0x800BDD7C | 699 / 700 | 1.00 |
+| seg2 | `Game_RunState` | 0x800C0050 | 167 / 179 | 0.96 |
+| seg2 | `enter__12MemCardState` | 0x800C1FF0 | 174 / 174 | 0.99 |
+| seg2 | `draw__9UiManager` | 0x800DC6F0 | 225 / 255 | 0.94 |
+| seg2 | `handleAction__9UiManagerUl` | 0x800DDA80 | 243 / 252 | 0.97 |
+| seg2 | `__9UiManager` | 0x800DFC38 | 28 / 29 | 0.98 |
+| seg2 | `handleResult__11PakSaveMenul` | 0x800E4364 | 267 / 276 | 0.98 |
 
 What they do:
-- `func_80036108` (`tu_318E0`, the render context's pre-NMI thread): on the scheduler's pre-NMI
+- `N64RenderContext_PreNmiThread` (`tu_318E0`, the render context's pre-NMI thread): on the scheduler's pre-NMI
   message `pal` also blanks the screen (`osViBlack(TRUE)`), resets the vertical scale
   (`osViSetYScale(1.0f)`) and waits for `osAfterPreNMI()`.
 
@@ -59,7 +59,7 @@ What they do:
 | `pal` | `osAfterPreNMI` | 7 | libultra (`lib/libultra/src/os/afterprenmi`) |
 | `pal` | `func_pal_80048A54`, `func_pal_80048A5C` | 2, 2 | small accessors |
 | `pal` | `func_pal_800C1794` | 2 | `return 1` |
-| `pal` | `func_pal_800DFCAC`, `func_pal_800DFCB8` | 3, 2 | getter and setter of the member `pal` adds at 0x12C (the constructor `__12Unk_800B6950` zeroes it: its one extra instruction) |
+| `pal` | `func_pal_800DFCAC`, `func_pal_800DFCB8` | 3, 2 | getter and setter of the member `pal` adds at 0x12C (the constructor `__9UiManager` zeroes it: its one extra instruction) |
 
 Data labels only in `pal`: ten `.rodata` (floats, `": Duplicate name encountered"`, `"NULL"`,
 `'DUMY'`, ...), three `.data` (`D_pal_8012786C`, `D_pal_80128850`, `D_pal_80128900`). Seven `us`
@@ -71,6 +71,6 @@ row); `D_800B67C0` and `D_800B67F0` are used only by changed code, and their `pa
 
 | Class | Change |
 |---|---|
-| `Unk_80004630` (`tu_42D90`) | `pal`'s vtable has no slot 5 (`us`: `func_80039D68`, an empty method); linker junk follows it (`pad/main_80004658`, `pal` only) |
-| `Unk_800B6950` (`tu_A2C70`, the UI hub screen) | 0x130 → 0x134 bytes (the member at 0x12C); the game states `new` it (`include/types/unk_800B6950.h`) |
-| `Unk_800B1B40` and its six subclasses (`tu_885D0`...`tu_8A720`) | `pal`'s vtable stubs end with one more `{0, f}` entry; it is linker junk (the base's points into `func_800C065C`), and `func_pal_800C1794` (`tu_89500`, `return 1`), which only such an entry names, is probably stale code too |
+| `DirectionPad` (`tu_42D90`) | `pal`'s vtable has no slot 5 (`us`: `drawImageRegion__18N64OffscreenDevicePvfllllllll`, an empty method); linker junk follows it (`pad/main_80004658`, `pal` only) |
+| `UiManager` (`tu_A2C70`, the UI hub screen) | 0x130 → 0x134 bytes (the member at 0x12C); the game states `new` it (`include/types/ui_manager.h`) |
+| `GameState` and its six subclasses (`tu_885D0`...`tu_8A720`) | `pal`'s vtable stubs end with one more `{0, f}` entry; it is linker junk (the base's points into `GameState_Get`), and `func_pal_800C1794` (`tu_89500`, `return 1`), which only such an entry names, is probably stale code too |

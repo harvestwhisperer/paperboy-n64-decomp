@@ -6,21 +6,21 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern u16 D_8006ADE0[0x400];
-extern u32 D_8006B5E0;
-extern const char D_80000CE4[1];
-f32 func_8000D150(u8* str);
-void func_8000D270(char* dst, const char* src);
-void func_8000D2C0(char* dst, const void* src);
-void func_8000D2FC(char* dst, const void* src);
-s32 func_8000D374(const char* a, const char* b);
-char* func_8000D438(char* dst, const char* src);
-void func_8000D454(char* dst, const void* src);
-void func_8000D490(char* dst, const void* src);
-s32 func_8000D508(const char* a, const char* b);
-char* func_8000D5CC(char* dst, const char* a, const char* b);
-void func_8000D620(char* dst, const char* src, u32 maxLen);
-void func_8000D690(void);
+extern u16 gRandTable[0x400];
+extern u32 gRandIndex;
+extern const char gEmptyName[1];
+f32 Str_ParseFixed(u8* str);
+void Name8_Copy(char* dst, const char* src);
+void Name8_ToString(char* dst, const void* src);
+void Name8_ToBaseName(char* dst, const void* src);
+s32 Name8_ICompare(const char* a, const char* b);
+char* Name12_Copy(char* dst, const char* src);
+void Name12_ToString(char* dst, const void* src);
+void Name12_ToBaseName(char* dst, const void* src);
+s32 Name12_ICompare(const char* a, const char* b);
+char* Name8_MakeFileName(char* dst, const char* a, const char* b);
+void Str_AppendBounded(char* dst, const char* src, u32 maxLen);
+void Rand_Seed(void);
 #ifdef __cplusplus
 }
 #endif

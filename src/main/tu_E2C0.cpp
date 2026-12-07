@@ -22,7 +22,7 @@ void mat4_mul(f32 (*a)[4], f32 (*b)[4], f32 (*out)[4]) {
     out[3][3] = (a[3][0] * b[0][3]) + (a[3][1] * b[1][3]) + (a[3][2] * b[2][3]) + (a[3][3] * b[3][3]);
 }
 
-void func_8000DAC4(f32 (*a)[4], f32 (*b)[4], f32 (*out)[4]) {
+void mat4_mul_affine(f32 (*a)[4], f32 (*b)[4], f32 (*out)[4]) {
     out[0][0] = (a[0][0] * b[0][0]) + (a[0][1] * b[1][0]) + (a[0][2] * b[2][0]);
     out[0][1] = (a[0][0] * b[0][1]) + (a[0][1] * b[1][1]) + (a[0][2] * b[2][1]);
     out[0][2] = (a[0][0] * b[0][2]) + (a[0][1] * b[1][2]) + (a[0][2] * b[2][2]);
@@ -40,7 +40,7 @@ void func_8000DAC4(f32 (*a)[4], f32 (*b)[4], f32 (*out)[4]) {
     out[3][2] = (a[3][0] * b[0][2]) + (a[3][1] * b[1][2]) + (a[3][2] * b[2][2]) + b[3][2];
 }
 
-void func_8000DD20(f32 (*a)[3], f32 (*b)[3], f32 (*out)[3]) {
+void mat43_mul(f32 (*a)[3], f32 (*b)[3], f32 (*out)[3]) {
     out[0][0] = (a[0][0] * b[0][0]) + (a[0][1] * b[1][0]) + (a[0][2] * b[2][0]);
     out[0][1] = (a[0][0] * b[0][1]) + (a[0][1] * b[1][1]) + (a[0][2] * b[2][1]);
     out[0][2] = (a[0][0] * b[0][2]) + (a[0][1] * b[1][2]) + (a[0][2] * b[2][2]);
@@ -131,7 +131,7 @@ void mat3_to_quat(f32 (*matrix)[3], f32* quaternion) {
     }
 }
 
-void func_8000E3E4(f32 (*matrix)[4], f32* quaternion) {
+void mat4_to_quat(f32 (*matrix)[4], f32* quaternion) {
     f32 root;
     f32 trace;
     f32 m22;
@@ -190,7 +190,7 @@ void func_8000E3E4(f32 (*matrix)[4], f32* quaternion) {
     }
 }
 
-void func_8000E6A0(f32* arg0, f32* arg1, f32 arg2, f32* arg3) {
+void quat_slerp(f32* arg0, f32* arg1, f32 arg2, f32* arg3) {
     f32 temp_f20;
     f32 temp_f22;
     f32 var_f12;
@@ -211,7 +211,7 @@ void func_8000E6A0(f32* arg0, f32* arg1, f32 arg2, f32* arg3) {
     }
     if ((1.0f - var_f4) > 0.004f) {
         temp_f14 = (s32)((var_f4 + 1.0f) * 511.5f);
-        temp_f20 = D_8006C5F0[temp_f14 & 0x3FF];
+        temp_f20 = gAcosTable[temp_f14 & 0x3FF];
         temp_f22 = 1.0f / __sinf(temp_f20);
         var_f20 = __sinf((1.0f - arg2) * temp_f20) * temp_f22;
         var_f12 = __sinf(arg2 * temp_f20) * temp_f22;
@@ -225,7 +225,7 @@ void func_8000E6A0(f32* arg0, f32* arg1, f32 arg2, f32* arg3) {
     arg3[3] = (var_f20 * arg0[3]) + (var_f12 * arg1[3]);
 }
 
-void func_8000E884(Vec3f* in, Vec3f* out, Vec3f* axis, f32 angle) {
+void vec3_rotate_axis_angle(Vec3f* in, Vec3f* out, Vec3f* axis, f32 angle) {
     Vec3f v = *in;
     f32 m[9];
     f32 s = __sinf(angle);
@@ -379,7 +379,7 @@ static inline f32 dot(Vec3f* a, Vec3f* b) {
     return a->x * b->x + a->y * b->y + a->z * b->z;
 }
 
-s32 func_8000ED38(Vec3f* target, Vec3f* pos, f32 nearSq, f32 speed, f32 dt) {
+s32 vec3_move_toward(Vec3f* target, Vec3f* pos, f32 nearSq, f32 speed, f32 dt) {
     Vec3f dir;
     Vec3f rest;
     Vec3f step;
@@ -400,7 +400,7 @@ s32 func_8000ED38(Vec3f* target, Vec3f* pos, f32 nearSq, f32 speed, f32 dt) {
     return dot(&rest, &dir) <= 0.0f;
 }
 
-void func_8000EF44(f32* arg0, f32* arg1, f32* arg2) {
+void mat3_mul_transpose(f32* arg0, f32* arg1, f32* arg2) {
     arg2[0] = (arg0[0] * arg1[0]) + (arg0[1] * arg1[1]) + (arg0[2] * arg1[2]);
     arg2[1] = (arg0[0] * arg1[3]) + (arg0[1] * arg1[4]) + (arg0[2] * arg1[5]);
     arg2[2] = (arg0[0] * arg1[6]) + (arg0[1] * arg1[7]) + (arg0[2] * arg1[8]);
@@ -412,7 +412,7 @@ void func_8000EF44(f32* arg0, f32* arg1, f32* arg2) {
     arg2[8] = (arg0[6] * arg1[6]) + (arg0[7] * arg1[7]) + (arg0[8] * arg1[8]);
 }
 
-void func_8000F0F8(f32* arg0, f32* arg1, f32* arg2) {
+void vec4_reflect(f32* arg0, f32* arg1, f32* arg2) {
     f32 sp[3];
     f32 temp_fv1 = 2.0f * ((arg0[0] * arg1[0]) + (arg0[1] * arg1[1]) + (arg0[2] * arg1[2]));
     sp[0] = arg0[0] * temp_fv1;
@@ -424,7 +424,7 @@ void func_8000F0F8(f32* arg0, f32* arg1, f32* arg2) {
     arg2[3] = -arg1[3];
 }
 
-void func_8000F18C(f32* arg0, f32* arg1, f32* arg2) {
+void vec3_reflect(f32* arg0, f32* arg1, f32* arg2) {
     f32 sp[3];
     f32 temp_fv1 = 2.0f * ((arg0[0] * arg1[0]) + (arg0[1] * arg1[1]) + (arg0[2] * arg1[2]));
     sp[0] = arg0[0] * temp_fv1;
@@ -435,7 +435,7 @@ void func_8000F18C(f32* arg0, f32* arg1, f32* arg2) {
     arg2[2] = arg1[2] - sp[2];
 }
 
-void func_8000F214(Vec3f* arg0, Vec3f* arg1, Vec3f* arg2) {
+void vec4_reflect_swapyz(Vec3f* arg0, Vec3f* arg1, Vec3f* arg2) {
     f32 temp_f2 = 2.0f * ((arg1->x * arg0->x) + (arg1->y * arg0->z) + (arg1->z * arg0->y));
     arg2->x = arg1->x - (arg0->x * temp_f2);
     arg2->y = arg1->y - (arg0->z * temp_f2);
@@ -443,14 +443,14 @@ void func_8000F214(Vec3f* arg0, Vec3f* arg1, Vec3f* arg2) {
     ((f32*)arg2)[3] = -((f32*)arg1)[3];
 }
 
-void func_8000F288(Vec3f* arg0, Vec3f* arg1, Vec3f* arg2) {
+void vec3_reflect_swapyz(Vec3f* arg0, Vec3f* arg1, Vec3f* arg2) {
     f32 temp_f2 = 2.0f * ((arg1->x * arg0->x) + (arg1->y * arg0->z) + (arg1->z * arg0->y));
     arg2->x = arg1->x - (arg0->x * temp_f2);
     arg2->y = arg1->y - (arg0->z * temp_f2);
     arg2->z = arg1->z - (arg0->y * temp_f2);
 }
 
-void func_8000F2F0(f32* arg0, f32* arg1, f32* arg2) {
+void vec3_reflect_plane(f32* arg0, f32* arg1, f32* arg2) {
     f32 sp[3];
     f32 temp_fv1 = 2.0f * ((arg0[0] * arg1[0]) + (arg0[1] * arg1[1]) + (arg0[2] * arg1[2]) + arg0[3]);
     sp[0] = arg0[0] * temp_fv1;
@@ -461,7 +461,7 @@ void func_8000F2F0(f32* arg0, f32* arg1, f32* arg2) {
     arg2[2] = arg1[2] - sp[2];
 }
 
-void func_8000F380(Vec3f v, f32* m, f32* out) {
+void vec3_mul_mat3(Vec3f v, f32* m, f32* out) {
     out[0] = (v.x * m[0]) + (v.y * m[1]) + (v.z * m[2]);
     out[1] = (v.x * m[3]) + (v.y * m[4]) + (v.z * m[5]);
     out[2] = (v.x * m[6]) + (v.y * m[7]) + (v.z * m[8]);
@@ -518,7 +518,7 @@ void quat_nlerp(f32* arg0, f32* arg1, f32 arg2, f32* arg3) {
     }
 }
 
-void func_8000F620(f32* quaternion, f32* matrix) {
+void quat_to_mat4(f32* quaternion, f32* matrix) {
     f32 q1 = quaternion[0];
     f32 q2 = quaternion[1];
     f32 q3 = quaternion[2];
@@ -585,7 +585,7 @@ void quat_to_mat3(f32* arg0, f32* arg1) {
     arg1[8] = 1.0f - (temp_f2_2 + temp_f14_2);
 }
 
-void func_8000F858(f32* arg0, f32* arg1, f32* arg2) {
+void quat_to_axis_angle(f32* arg0, f32* arg1, f32* arg2) {
     f32 temp_f20;
     f32 temp_f22_2;
     f32 temp_f2 = arg0[3];
@@ -595,7 +595,7 @@ void func_8000F858(f32* arg0, f32* arg1, f32* arg2) {
     }
     if (var_f4 < 0.99999f) {
         s32 new_var = (s32)((temp_f2 + 1.0f) * 511.5f);
-        temp_f20 = D_8006C5F0[new_var & 0x3FF];
+        temp_f20 = gAcosTable[new_var & 0x3FF];
         temp_f22_2 = 1.0f / __sinf(temp_f20);
         arg1[0] = arg0[0] * temp_f22_2;
         arg1[1] = arg0[1] * temp_f22_2;
@@ -609,7 +609,7 @@ void func_8000F858(f32* arg0, f32* arg1, f32* arg2) {
     arg1[2] = 0.0f;
 }
 
-void func_8000F95C(f32* arg0, f32 arg1, f32* arg2) {
+void quat_from_axis_angle(f32* arg0, f32 arg1, f32* arg2) {
     arg1 = arg1 * 0.5f;
     f32 temp_f0 = __sinf(arg1);
     arg2[0] = arg0[0] * temp_f0;
@@ -618,7 +618,7 @@ void func_8000F95C(f32* arg0, f32 arg1, f32* arg2) {
     arg2[3] = __cosf(arg1);
 }
 
-void func_8000F9D8(Vec3f* axis, f32 angle, f32 (*m)[4]) {
+void mat4_from_axis_angle(Vec3f* axis, f32 angle, f32 (*m)[4]) {
     f32 s = __sinf(angle);
     f32 c = __cosf(angle);
     f32 xx = axis->x * axis->x;
@@ -645,7 +645,7 @@ void func_8000F9D8(Vec3f* axis, f32 angle, f32 (*m)[4]) {
     m[3][2] = 0.0f;
 }
 
-void func_8000FB10(Vec3f* axis, f32 angle, f32 (*m)[3]) {
+void mat43_from_axis_angle(Vec3f* axis, f32 angle, f32 (*m)[3]) {
     f32 s = __sinf(angle);
     f32 c = __cosf(angle);
     f32 xx = axis->x * axis->x;

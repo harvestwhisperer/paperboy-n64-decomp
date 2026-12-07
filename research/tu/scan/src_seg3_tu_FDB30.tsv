@@ -1,8 +1,8 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80135800	func_80135800	884					4	1		start
-80135B74	func_80135B74	28	0	0	align	-	0	0		no
-80135B90	func_80135B90	64	1	1	align	-	0	0		ro-no
-80135BD0	func_80135BD0	88	1	1	align	-	1	0		ro-no
-80135C28	func_80135C28	64	0	0	-	-	0	0		no
-80135C68	_._12Unk_80135CAC	68	0	0	-	-	0	0		no
-80135CAC	__12Unk_80135CAC		0	0	-	-	0	0		no
+80135800	parse__11EmitterDescP12MaterialAnimP15GolRenderDeviceP13GolFileParserP12GolNameTable	884					4	1		start
+80135B74	getAccel__11EmitterDescP5Vec3f	28	0	0	align	-	0	0		no
+80135B90	getSpawnVelocity__11EmitterDescP5Vec3fUl	64	1	1	align	-	0	0		ro-no
+80135BD0	reset__11EmitterDesc	88	1	1	align	-	1	0		ro-no
+80135C28	release__11EmitterDesc	64	0	0	-	-	0	0		no
+80135C68	_._11EmitterDesc	68	0	0	-	-	0	0		no
+80135CAC	__11EmitterDesc		0	0	-	-	0	0		no

@@ -2,7 +2,7 @@
 #define SRC_SEG2_TU_89A50_H
 
 #include "common.h"
-#include "types/unk_800B1B40.h"
+#include "types/game_state.h"
 
 extern "C" {
 }

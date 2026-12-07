@@ -52,65 +52,65 @@ struct GolCameraBase {
 
     GolCameraBase();
     // slot 1: rebuild the view matrix from the node
-    virtual void vfunc1() = 0;
+    virtual void updateView() = 0;
     // slot 2: rebuild the projection matrix
-    virtual void vfunc2() = 0;
+    virtual void updateProjection() = 0;
     virtual ~GolCameraBase();
     // slot 4: set the viewport rectangle
-    virtual void vfunc4(Viewport* vp) = 0;
+    virtual void setViewport(Viewport* vp) = 0;
     // slot 5: set an explicit near-plane window
-    virtual void vfunc5(CameraWindow* window) = 0;
+    virtual void setWindow(CameraWindow* window) = 0;
     // slots 6/7: copy the view / projection matrix out
-    virtual void vfunc6(Mat4f* out) = 0;
-    virtual void vfunc7(Mat4f* out) = 0;
+    virtual void getViewMatrix(Mat4f* out) = 0;
+    virtual void getProjectionMatrix(Mat4f* out) = 0;
     // slot 8: world point -> view space
-    virtual void vfunc8(f32* point, f32* out) = 0;
-    virtual void vfunc9(f32* point, f32* out) asm("func_80014E58");
-    virtual s32 vfunc10(f32* pos, f32 dist, f32* outHit) asm("func_800148C4");
+    virtual void worldToView(f32* point, f32* out) = 0;
+    virtual void worldToScreen(f32* point, f32* out);
+    virtual s32 testSphere(f32* pos, f32 dist, f32* outHit);
     // slot 11: rebuild whichever matrices are stale
-    virtual void vfunc11() = 0;
+    virtual void update() = 0;
 
-    void func_80013AD0(f32* out) asm("func_80013AD0");
-    void func_800141D8(f32* out) asm("func_800141D8");
-    void func_80014BF0() asm("func_80014BF0");
-    void func_80014E40() asm("func_80014E40");
-    void func_80014E4C(GolModelEntity* a, s32 b) asm("func_80014E4C");
-    void func_80014E60(f32 value) asm("func_80014E60");
-    void func_80014EA4(f32 fov, f32 nearClip, f32 farClip, f32 aspect) asm("func_80014EA4");
-    void func_80014ED0(f32* eye, f32* target, f32* up) asm("func_80014ED0");
-    s32 func_80015038() asm("func_80015038");
-    GolModelEntity* func_80015044() asm("func_80015044");
-    s32 func_80015050() asm("func_80015050");
-    void func_8001505C(Viewport* out) asm("func_8001505C");
-    s32 func_80015084() asm("func_80015084");
-    s32 func_80015090() asm("func_80015090");
-    s32 func_800150A4() asm("func_800150A4");
-    f32 func_800150B4() asm("func_800150B4");
-    f32 func_800150C0() asm("func_800150C0");
-    f32 func_800150CC() asm("func_800150CC");
-    f32 func_800150D8() asm("func_800150D8");
-    void func_800150E4(f32* out) asm("func_800150E4");
-    void func_80015114(f32 value) asm("func_80015114");
-    f32 func_80015128() asm("func_80015128");
-    void func_80015134(f32 value) asm("func_80015134");
-    f32 func_80015148() asm("func_80015148");
-    f32 func_80015154() asm("func_80015154");
-    f32 func_80015160() asm("func_80015160");
-    void func_8001516C(f32 value) asm("func_8001516C");
-    void func_80015180(f32* pos) asm("func_80015180");
-    void func_800151C8(GolTransformBase** arg) asm("func_800151C8");
-    void func_80015210(f32* dir, f32* up) asm("func_80015210");
-    void func_80015258(f32* a, f32* b) asm("func_80015258");
-    void func_80015288(f32* vec) asm("func_80015288");
-    void func_800152B8(f32* out) asm("func_800152B8");
-    void func_80015314(f32* vec) asm("func_80015314");
-    void func_80015344(f32* out) asm("func_80015344");
-    void func_800153A0(f32* vec) asm("func_800153A0");
-    void func_800153D0(f32* out) asm("func_800153D0");
-    void func_8001542C(FrustumNearData* out) asm("func_8001542C");
-    FrustumData* func_8001547C() asm("func_8001547C");
-    void func_80015484(FrustumData* out) asm("func_80015484");
-    void func_800154D4(f32* src, f32* dst) asm("func_800154D4");
+    void buildFrustum(f32* out);
+    void buildWindowFrustum(f32* out);
+    void snapToTarget();
+    void clearTarget();
+    void setTarget(GolModelEntity* a, s32 b);
+    void setAspect(f32 value);
+    void setProjection(f32 fov, f32 nearClip, f32 farClip, f32 aspect);
+    void lookAt(f32* eye, f32* target, f32* up);
+    s32 getTargetNode();
+    GolModelEntity* getTarget();
+    s32 hasTarget();
+    void getViewport(Viewport* out);
+    s32 hasWindow();
+    s32 isProjectionValid();
+    s32 isViewValid();
+    f32 getFarHalfHeight();
+    f32 getFarHalfWidth();
+    f32 getNearHalfHeight();
+    f32 getNearHalfWidth();
+    void getPosition(f32* out);
+    void setFar(f32 value);
+    f32 getFar();
+    void setNear(f32 value);
+    f32 getNear();
+    f32 getAspect();
+    f32 getFov();
+    void setFov(f32 value);
+    void setPosition(f32* pos);
+    void copyTransform(GolTransformBase** arg);
+    void setOrientation(f32* dir, f32* up);
+    void getOrientation(f32* a, f32* b);
+    void getRight(f32* vec);
+    void getLeft(f32* out);
+    void getForward(f32* vec);
+    void getBackward(f32* out);
+    void getUp(f32* vec);
+    void getDown(f32* out);
+    void getFrustumNear(FrustumNearData* out);
+    FrustumData* getFrustum();
+    void copyFrustum(FrustumData* out);
+    void transformPoint(f32* src, f32* dst);
 };
 
 #endif

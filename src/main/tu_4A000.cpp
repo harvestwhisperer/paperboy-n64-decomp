@@ -1,19 +1,19 @@
 #include "common.h"
-#include "types/unk_800050C0.h"
-#include "types/unk_800051A0.h"
+#include "types/pak_manager.h"
+#include "types/pak_file_system.h"
 #include "src/main/tu_7FE0.h"
 
-inline Unk_800051A0::Unk_800051A0() {
+inline PakFileSystem::PakFileSystem() {
     unkC = NULL;
     port = 0;
     memset(&pfs, 0, sizeof(pfs));
 }
 
-inline Unk_800051A0::~Unk_800051A0() {
-    this->func_80049B50();
+inline PakFileSystem::~PakFileSystem() {
+    this->detach();
 }
 
-s32 Unk_800051A0::vfunc5(const char* name) {
+s32 PakFileSystem::deleteFile(const char* name) {
     u8 pad[24];
     FileInfo info;
     OSPfsState entry;
@@ -21,7 +21,7 @@ s32 Unk_800051A0::vfunc5(const char* name) {
     u32 i = 0;
 
     for (i = 0; i < 0x10; i++) {
-        this->vfunc9(i, &info);
+        this->getFileInfo(i, &info);
         if (stricmp(name, info.name) == 0) {
             found = 1;
             break;
@@ -33,7 +33,7 @@ s32 Unk_800051A0::vfunc5(const char* name) {
     }
 
     this->unkC->system->pfsFileState(&this->pfs, i, &entry);
-    Unk_800050C0* s = this->unkC;
+    PakManager* s = this->unkC;
     N64ControllerSystem* unk4 = s->system;
     OSPfs* pfs = &this->pfs;
     s32 status = unk4->pfsDeleteFile(pfs, entry.company_code, entry.game_code, (u8*)entry.game_name, (u8*)entry.ext_name);
@@ -70,7 +70,7 @@ s32 Unk_800051A0::vfunc5(const char* name) {
     return this->state;
 }
 
-s32 Unk_800051A0::vfunc6(FileInfo* arg1) {
+s32 PakFileSystem::deleteFileInfo(FileInfo* arg1) {
     char extBuf[4];
     char nameBuf[0x10];
     char* extPtr = extBuf;
@@ -94,7 +94,7 @@ s32 Unk_800051A0::vfunc6(FileInfo* arg1) {
     if (dotPos != 0) {
         len = dotPos;
     }
-    func_8000752C(arg1->name, nameBuf, len);
+    Pak_AsciiToNoteName(arg1->name, nameBuf, len);
     if (arg1->name[len] == '.') {
         len++;
         s32 extLen = 0;
@@ -103,10 +103,10 @@ s32 Unk_800051A0::vfunc6(FileInfo* arg1) {
                 extLen++;
             } while (arg1->name[len + extLen]);
         }
-        func_8000752C(arg1->name + len, extPtr, extLen);
+        Pak_AsciiToNoteName(arg1->name + len, extPtr, extLen);
     }
 
-    Unk_800050C0* s = this->unkC;
+    PakManager* s = this->unkC;
     N64ControllerSystem* unk4 = s->system;
     OSPfs* pfs = &this->pfs;
     s32 status = unk4->pfsDeleteFile(pfs, (u16)arg1->companyCode, arg1->gameCode, (u8*)nameBuf, (u8*)extBuf);
@@ -143,17 +143,17 @@ s32 Unk_800051A0::vfunc6(FileInfo* arg1) {
     return this->state;
 }
 
-inline void Unk_800051A0::func_80049CC4(Unk_800050C0* arg0, s32 mode, s32 hasInit) {
+inline void PakFileSystem::attach(PakManager* arg0, s32 mode, s32 hasInit) {
     this->unkC = arg0;
     this->port = mode;
     if (hasInit) {
-        this->vfunc2();
+        this->mount();
     } else {
         this->state = 0x12;
     }
 }
 
-inline s32 Unk_800051A0::vfunc2() {
+inline s32 PakFileSystem::mount() {
     s32 success = 0;
     N64ControllerSystem* x = this->unkC->system;
     N64ControllerSystem* y = x;
@@ -161,23 +161,23 @@ inline s32 Unk_800051A0::vfunc2() {
         success = x->isAbsolute(this->port) != 0;
     }
     if (success) {
-        this->func_80049B58(y->pfsInitPak(&this->pfs, this->port));
+        this->setStateFromPfsError(y->pfsInitPak(&this->pfs, this->port));
     } else {
         this->state = 0x12;
     }
     return this->state;
 }
 
-inline s32 Unk_800051A0::vfunc3() {
+inline s32 PakFileSystem::repair() {
     s32 status = this->unkC->system->pfsRepairId(&this->pfs);
-    this->func_80049B58(status);
+    this->setStateFromPfsError(status);
     if (this->state == 0) {
-        return this->vfunc2();
+        return this->mount();
     }
     return this->state;
 }
 
-inline void Unk_800051A0::func_80049B58(s32 mode) {
+inline void PakFileSystem::setStateFromPfsError(s32 mode) {
     switch (mode) {
         case 0:
             this->state = 0;
@@ -207,16 +207,16 @@ inline void Unk_800051A0::func_80049B58(s32 mode) {
     }
 }
 
-inline void Unk_800051A0::func_80049B50() {
+inline void PakFileSystem::detach() {
     this->unkC = NULL;
 }
 
-inline s32 Unk_800051A0::vfunc4(const char* path) {
+inline s32 PakFileSystem::findFile(const char* path) {
     char ext[4];
     char name[0x10];
     s32 header[2];
-    func_80049980(path, name, ext);
-    Unk_800050C0* s = this->unkC;
+    splitPath(path, name, ext);
+    PakManager* s = this->unkC;
     OSPfs* pfs = &this->pfs;
     N64ControllerSystem* unk4 = s->system;
     u16 unkA = s->companyCode;
@@ -255,7 +255,7 @@ inline s32 Unk_800051A0::vfunc4(const char* path) {
     return this->state;
 }
 
-inline void Unk_800051A0::func_80049980(const char* path, char* name, char* ext) {
+inline void PakFileSystem::splitPath(const char* path, char* name, char* ext) {
     memset(name, 0, 0x10);
     memset(ext, 0, 4);
 
@@ -277,7 +277,7 @@ inline void Unk_800051A0::func_80049980(const char* path, char* name, char* ext)
         len = dotPos;
     }
 
-    func_8000752C(path, name, len);
+    Pak_AsciiToNoteName(path, name, len);
 
     if (path[len] == '.') {
         len++;
@@ -287,11 +287,11 @@ inline void Unk_800051A0::func_80049980(const char* path, char* name, char* ext)
                 extLen++;
             } while (path[len + extLen]);
         }
-        func_8000752C(path + len, ext, extLen);
+        Pak_AsciiToNoteName(path + len, ext, extLen);
     }
 }
 
-inline s32 Unk_800051A0::vfunc7(s32* out1, s32* out2) {
+inline s32 PakFileSystem::getFileCounts(s32* out1, s32* out2) {
     s32 outSecond;
     s32 outFirst;
     s32 status = this->unkC->system->pfsNumFiles(&this->pfs, &outFirst, &outSecond);
@@ -329,7 +329,7 @@ inline s32 Unk_800051A0::vfunc7(s32* out1, s32* out2) {
     return this->state;
 }
 
-inline s32 Unk_800051A0::vfunc9(s32 arg1, FileInfo* info) {
+inline s32 PakFileSystem::getFileInfo(s32 arg1, FileInfo* info) {
     OSPfsState entry;
     s32 status = this->unkC->system->pfsFileState(&this->pfs, arg1, &entry);
     if (status == 0) {
@@ -337,11 +337,11 @@ inline s32 Unk_800051A0::vfunc9(s32 arg1, FileInfo* info) {
         info->companyCode = entry.company_code;
         info->gameCode = entry.game_code;
         memset(info, 0, 0x20);
-        func_800073E0(entry.game_name, info->name, 0x10);
+        Pak_NoteNameToAscii(entry.game_name, info->name, 0x10);
         s32 sz = strlen(info->name);
         if (entry.ext_name[0]) {
             info->name[sz++] = '.';
-            func_800073E0(entry.ext_name, &info->name[sz], 4);
+            Pak_NoteNameToAscii(entry.ext_name, &info->name[sz], 4);
         }
     }
     switch (status) {
@@ -374,7 +374,7 @@ inline s32 Unk_800051A0::vfunc9(s32 arg1, FileInfo* info) {
     return this->state;
 }
 
-inline s32 Unk_800051A0::vfunc8(s32* out) {
+inline s32 PakFileSystem::getFreeBlocks(s32* out) {
     s32 outVal;
     s32 status = this->unkC->system->pfsFreeBlocks(&this->pfs, &outVal);
     if (status == 0) {

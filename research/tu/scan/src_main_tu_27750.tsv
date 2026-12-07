@@ -1,16 +1,16 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80026B50	func_80026B50	12					0	1		start
-80026B5C	func_80026B5C	12	0	0	-	shared D_80070B40	1	0		no
-80026B68	func_80026B68	12	0	0	shared _vt.17GolTexturePalette	shared D_80070B40	1	0		no
-80026B74	func_80026B74	8	0	0	shared _vt.17GolTexturePalette	shared D_80070B40	0	0		no
-80026B7C	func_80026B7C	112	0	0	shared _vt.17GolTexturePalette	shared D_80070B40	1	0		no
-80026BEC	func_80026BEC	96	0	0	shared _vt.17GolTexturePalette	shared D_80070B40	1	0		no
-80026C4C	func_80026C4C	72	0	0	shared _vt.17GolTexturePalette	shared D_80070B40	1	0		no
-80026C94	func_80026C94	108	0	0	shared _vt.17GolTexturePalette	shared D_80070B40	1	0		no
-80026D00	func_80026D00	104	1	1	shared _vt.17GolTexturePalette	shared D_80070B40	1	0		ro-no
-80026D68	func_80026D68	56	0	0	shared _vt.17GolTexturePalette	shared D_80070B40	0	0		no
-80026DA0	func_80026DA0	224	1	1	shared _vt.17GolTexturePalette	shared D_80070B40	1	1		ro-no
+80026B50	setHeapId__17GolTexturePalettel	12					0	1		start
+80026B5C	getCount__17GolTexturePalette	12	0	0	-	shared gTexturePaletteHeapId	1	0		no
+80026B68	getFreeCount__17GolTexturePalette	12	0	0	shared _vt.17GolTexturePalette	shared gTexturePaletteHeapId	1	0		no
+80026B74	getFirstFree__17GolTexturePalette	8	0	0	shared _vt.17GolTexturePalette	shared gTexturePaletteHeapId	0	0		no
+80026B7C	findColor__17GolTexturePalettePUc	112	0	0	shared _vt.17GolTexturePalette	shared gTexturePaletteHeapId	1	0		no
+80026BEC	copyFrom__17GolTexturePaletteP14GolPaletteBase	96	0	0	shared _vt.17GolTexturePalette	shared gTexturePaletteHeapId	1	0		no
+80026C4C	getEntry__17GolTexturePalettePUcl	72	0	0	shared _vt.17GolTexturePalette	shared gTexturePaletteHeapId	1	0		no
+80026C94	setEntries__17GolTexturePaletteP9ColorRGBAlUl	108	0	0	shared _vt.17GolTexturePalette	shared gTexturePaletteHeapId	1	0		no
+80026D00	getEntries__17GolTexturePalettePUclUl	104	1	1	shared _vt.17GolTexturePalette	shared gTexturePaletteHeapId	1	0		ro-no
+80026D68	free__17GolTexturePalette	56	0	0	shared _vt.17GolTexturePalette	shared gTexturePaletteHeapId	0	0		no
+80026DA0	allocate__17GolTexturePaletteP16GolSurfaceFormat	224	1	1	shared _vt.17GolTexturePalette	shared gTexturePaletteHeapId	1	1		ro-no
 80026E80	_._17GolTexturePalette	80	1	1	shared _vt.17GolTexturePalette	-	1	0		ro-no
 80026ED0	__17GolTexturePalette	28	1	1	shared _vt.17GolTexturePalette	-	1	0		ro-no
-80026EEC	func_80026EEC	12	0	0	-	-	0	0		no
-80026EF8	func_80026EF8		0	0	-	-	0	0		no
+80026EEC	getData__17GolTexturePalette	12	0	0	-	-	0	0		no
+80026EF8	hasData__17GolTexturePalette		0	0	-	-	0	0		no

@@ -1,16 +1,16 @@
 # src/main/tu_21F80  us rom 21F80-22520  vram 80021380-80021920  11 functions
 # rodata: 4 labels 800019E0-80001AC0
 # data: 1 labels 80070B10-80070B20
-# table _vt.12Unk_80001A10 (tu_21F80, 21 ptrs): _._12Unk_80001A10  + elsewhere tu_40CC0:5 tu_43DD0:8 tu_46B40:1 tu_49630:6
+# table _vt.21GolMaterialTextParser (tu_21F80, 21 ptrs): _._21GolMaterialTextParser  + elsewhere tu_40CC0:5 tu_43DD0:8 tu_46B40:1 tu_49630:6
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_80021380 | 80021380 | 0x19C | - | func_800216C0 | tu_23450:1 tu_E7550:1 | func_80021680 | _op_vnew libc tu_25B30 tu_46B40 tu_4BF70 | 2 | D_80070B10 | - | -
-no | func_8002151C | 8002151C | 0xC | - | - | tu_7FE0:1 | - | - | 0 | D_80070B10 | - | -
-no | func_80021528 | 80021528 | 0x14 | - | - | tu_110160:1 tu_90C10:1 tu_DBE20:1 tu_E0240:1 tu_EB720:1 | - | - | 0 | - | - | -
-no | func_8002153C | 8002153C | 0xA0 | - | - | - | - | libc tu_25B30 | 2 | - | - | -
-no | func_800215DC | 800215DC | 0xA4 | - | - | - | - | libc | 0 | - | - | -
-ro-no ro:shared D_800019E0 da:shared D_80070B10 | func_80021680 | 80021680 | 0x40 | - | func_80021380 func_800216C0 func_80021808 _._21GolModelMaterialTable | tu_23450:1 tu_90C10:2 tu_DBE20:1 | - | _op_vdel | 0 | - | - | -
-ro-no ro:shared D_800019E0 da:shared D_80070B10 | func_800216C0 | 800216C0 | 0x148 | - | - | tu_3C030:1 | func_80021380 func_80021680 | tu_40D10 tu_46B40 tu_4BF70 | 3: .gdb | - | - | -
-no | func_80021808 | 80021808 | 0xA4 | - | - | tu_2F750:1 tu_90C10:2 tu_DBE20:1 | func_80021680 | _op_vnew libc tu_4BF70 | 1 | D_80070B10 | - | -
-no | _._21GolModelMaterialTable | 800218AC | 0x44 | - | - | tu_23450:1 tu_3C030:1 tu_90C10:2 tu_DBE20:1 tu_E7550:1 | func_80021680 | tu_4BF70 | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_80001A10 da:- | __21GolModelMaterialTable | 800218F0 | 0x14 | - | - | tu_23450:1 tu_3C030:1 tu_90C10:2 tu_DBE20:1 tu_E7550:1 | - | - | 0 | - | - | 3: tu_4DF80 tu_9D0B0 tu_F5430
-no | _._12Unk_80001A10 | 80021904 | 0x1C | - | - | tbl:_vt.12Unk_80001A10 | - | tu_46B40 | 0 | - | - | 19: tu_10A650 tu_10B520 tu_10FA40 tu_11B40 tu_17910 tu_21010
+START | read__21GolModelMaterialTableP15GolRenderDeviceP13GolFileParser | 80021380 | 0x19C | - | load__21GolModelMaterialTableP15GolRenderDevicePCcl | tu_23450:1 tu_E7550:1 | free__21GolModelMaterialTable | _op_vnew libc tu_25B30 tu_46B40 tu_4BF70 | 2 | gMaterialTableHeap | - | -
+no | setHeap__21GolModelMaterialTablel | 8002151C | 0xC | - | - | tu_7FE0:1 | - | - | 0 | gMaterialTableHeap | - | -
+no | setMaterial__21GolModelMaterialTablelP11GolMaterial | 80021528 | 0x14 | - | - | tu_110160:1 tu_90C10:1 tu_DBE20:1 tu_E0240:1 tu_EB720:1 | - | - | 0 | - | - | -
+no | setMaterialByName__21GolModelMaterialTablelPCc | 8002153C | 0xA0 | - | - | - | - | libc tu_25B30 | 2 | - | - | -
+no | findMaterial__21GolModelMaterialTablePCc | 800215DC | 0xA4 | - | - | - | - | libc | 0 | - | - | -
+ro-no ro:shared D_800019E0 da:shared gMaterialTableHeap | free__21GolModelMaterialTable | 80021680 | 0x40 | - | read__21GolModelMaterialTableP15GolRenderDeviceP13GolFileParser load__21GolModelMaterialTableP15GolRenderDevicePCcl alloc__21GolModelMaterialTableP15GolRenderDeviceUl _._21GolModelMaterialTable | tu_23450:1 tu_90C10:2 tu_DBE20:1 | - | _op_vdel | 0 | - | - | -
+ro-no ro:shared D_800019E0 da:shared gMaterialTableHeap | load__21GolModelMaterialTableP15GolRenderDevicePCcl | 800216C0 | 0x148 | - | - | tu_3C030:1 | read__21GolModelMaterialTableP15GolRenderDeviceP13GolFileParser free__21GolModelMaterialTable | tu_40D10 tu_46B40 tu_4BF70 | 3: .gdb | - | - | -
+no | alloc__21GolModelMaterialTableP15GolRenderDeviceUl | 80021808 | 0xA4 | - | - | tu_2F750:1 tu_90C10:2 tu_DBE20:1 | free__21GolModelMaterialTable | _op_vnew libc tu_4BF70 | 1 | gMaterialTableHeap | - | -
+no | _._21GolModelMaterialTable | 800218AC | 0x44 | - | - | tu_23450:1 tu_3C030:1 tu_90C10:2 tu_DBE20:1 tu_E7550:1 | free__21GolModelMaterialTable | tu_4BF70 | 0 | - | - | -
+ro-no ro:shared _vt.21GolMaterialTextParser da:- | __21GolModelMaterialTable | 800218F0 | 0x14 | - | - | tu_23450:1 tu_3C030:1 tu_90C10:2 tu_DBE20:1 tu_E7550:1 | - | - | 0 | - | - | 3: tu_4DF80 tu_9D0B0 tu_F5430
+no | _._21GolMaterialTextParser | 80021904 | 0x1C | - | - | tbl:_vt.21GolMaterialTextParser | - | tu_46B40 | 0 | - | - | 19: tu_10A650 tu_10B520 tu_10FA40 tu_11B40 tu_17910 tu_21010

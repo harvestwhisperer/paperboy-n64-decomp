@@ -2,23 +2,23 @@
 
 ## Summary
 - Purpose: `GolNameTable` (Lego Racers name, tentative): open-addressing hash table of
-  `{char name[8]; void* value}` entries (`BandicootEntry`); `addName` asserts on a duplicate
+  `{char name[8]; void* value}` entries (`GolNameTable_Entry`); `addName` asserts on a duplicate
   (": Duplicate name encountered") or a full table, `findByName`, `findByValue`.
 - Data owned: `.rodata` `D_80001E50` ("", kept as `INCLUDE_RODATA`: see below), the literal
   ": Duplicate name encountered" (`D_80001E54`), `_vt.12GolNameTable` (3 virtuals: destructor,
-  `init__12GolNameTableUl` alloc, `func_80024D9C` free); then junk (`pad/main_80001E98`, a stale vtable
-  entry that the headers had taken for a fourth virtual). `.data` `D_80070B30`: the heap id for
-  the allocation (`-1`), set by `func_80024C10`.
-- Types: `GolNameTable`, `BandicootEntry` in `include/types/gol_name_table.h`.
+  `init__12GolNameTableUl` alloc, `clear__12GolNameTable` free); then junk (`pad/main_80001E98`, a stale vtable
+  entry that the headers had taken for a fourth virtual). `.data` `gNameTableHeapId`: the heap id for
+  the allocation (`-1`), set by `setHeapId__12GolNameTablel`.
+- Types: `GolNameTable`, `GolNameTable_Entry` in `include/types/gol_name_table.h`.
 - Ported from paperboy-n64 `src/gol_name_table.cpp`. Versions: identical.
 
 ## Functions (ROM order)
 | Function | What | Status | Proposed name |
 |---|---|---|---|
 | `addName__12GolNameTablePCcPv` | insert | matching | |
-| `func_80024C10` | static: set the heap id | matching | |
+| `setHeapId__12GolNameTablel` | static: set the heap id | matching | |
 | `findByValue__12GolNameTablePvPc` / `findByName__12GolNameTablePCc` | lookups | matching | |
-| `func_80024D9C` | `vfunc3`: free the entries | matching | |
+| `clear__12GolNameTable` | `vfunc3`: free the entries | matching | |
 | `init__12GolNameTableUl` | `vfunc2(size)`: allocate and clear `size` entries | NON_MATCHING tier 1 (same code; see below) | `init__12GolNameTableUl` (tentative, behaviour) |
 | `_._12GolNameTable`, `__12GolNameTable`, `hasEntries`, `hash` | inline bodies emitted after the vtable | matching | |
 

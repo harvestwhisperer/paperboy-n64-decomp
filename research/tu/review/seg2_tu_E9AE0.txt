@@ -1,21 +1,21 @@
 # src/seg2/tu_E9AE0  us rom E9AE0-EA5C8  vram 80121700-801221E8  15 functions
 # rodata: 8 labels 800BCF70-800BD1B0
-# table _vt.12Unk_80002BC8 (tu_2F430, 11 ptrs): func_80121700 func_8012204C func_80121F68  + elsewhere tu_25690:1 tu_2F430:7
+# table _vt.14N64MaterialSet (tu_2F430, 11 ptrs): load__19GolMaterialDatabaseP15GolRenderDevicePCcl createFromSource__19GolMaterialDatabaseP15GolRenderDeviceP14MaterialSourceUl createDefault__19GolMaterialDatabaseP15GolRenderDeviceUl  + elsewhere tu_25690:1 tu_2F430:7
 # table D_800BD0A0 (tu_E9AE0, 21 ptrs): func_80122178  + elsewhere tu_40CC0:5 tu_43DD0:8 tu_46B40:1 tu_49630:6
-# table _vt.12Unk_800BD150 (tu_E9AE0, 11 ptrs): _._12Unk_800BD150 func_80122000 func_80121FF8 func_80121FF0 func_80121700 func_8012204C func_80121F68  + elsewhere tu_109C0:3 tu_25690:1
+# table _vt.19GolMaterialDatabase (tu_E9AE0, 11 ptrs): _._19GolMaterialDatabase clear__19GolMaterialDatabase unloadMaterials__19GolMaterialDatabase reloadMaterials__19GolMaterialDatabase load__19GolMaterialDatabaseP15GolRenderDevicePCcl createFromSource__19GolMaterialDatabaseP15GolRenderDeviceP14MaterialSourceUl createDefault__19GolMaterialDatabaseP15GolRenderDeviceUl  + elsewhere tu_109C0:3 tu_25690:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_80121700 | 80121700 | 0x750 | - | - | tbl:_vt.12Unk_80002BC8 tbl:_vt.12Unk_800BD150 | func_80121E50 | libc tu_21B40 tu_25690 tu_25B30 tu_40D10 tu_46B40 tu_4BF70 | 7: .mdb | - | - | -
-ro-no ro:shared D_800BD0A0 da:- | func_80121E50 | 80121E50 | 0x118 | - | func_80121700 func_8012204C | tu_2F430:1 | - | tu_21B40 | 0 | - | - | -
-no | func_80121F68 | 80121F68 | 0x88 | - | - | tbl:_vt.12Unk_80002BC8 tbl:_vt.12Unk_800BD150 | - | tu_25690 tu_25B30 | 0 | - | - | -
-ro-no ro:shared D_800BD0A0 da:- | func_80121FF0 | 80121FF0 | 0x8 | - | - | tbl:_vt.12Unk_800BD150 | - | - | 0 | - | - | -
-no | func_80121FF8 | 80121FF8 | 0x8 | - | - | tbl:_vt.12Unk_800BD150 | - | - | 0 | - | - | -
-ro-no ro:shared D_800BD0A0 da:- | func_80122000 | 80122000 | 0x4C | - | _._12Unk_800BD150 | tbl:_vt.12Unk_800BD150 tu_2F430:1 | - | tu_25690 tu_25B30 | 0 | - | - | -
-no | func_8012204C | 8012204C | 0xA0 | - | - | tbl:_vt.12Unk_80002BC8 tbl:_vt.12Unk_800BD150 | func_80121E50 | tu_25690 tu_25B30 | 0 | - | - | -
-no | _._12Unk_800BD150 | 801220EC | 0x48 | - | - | tbl:_vt.12Unk_800BD150 tu_2F430:1 | func_80122000 | tu_25690 | 1 | - | - | -
-no | __12Unk_800BD150 | 80122134 | 0x44 | - | - | tu_2F430:1 | - | tu_25690 | 1 | - | - | -
+START | load__19GolMaterialDatabaseP15GolRenderDevicePCcl | 80121700 | 0x750 | - | - | tbl:_vt.14N64MaterialSet tbl:_vt.19GolMaterialDatabase | loadMaterials__19GolMaterialDatabase | libc tu_21B40 tu_25690 tu_25B30 tu_40D10 tu_46B40 tu_4BF70 | 7: .mdb | - | - | -
+ro-no ro:shared D_800BD0A0 da:- | loadMaterials__19GolMaterialDatabase | 80121E50 | 0x118 | - | load__19GolMaterialDatabaseP15GolRenderDevicePCcl createFromSource__19GolMaterialDatabaseP15GolRenderDeviceP14MaterialSourceUl | tu_2F430:1 | - | tu_21B40 | 0 | - | - | -
+no | createDefault__19GolMaterialDatabaseP15GolRenderDeviceUl | 80121F68 | 0x88 | - | - | tbl:_vt.14N64MaterialSet tbl:_vt.19GolMaterialDatabase | - | tu_25690 tu_25B30 | 0 | - | - | -
+ro-no ro:shared D_800BD0A0 da:- | reloadMaterials__19GolMaterialDatabase | 80121FF0 | 0x8 | - | - | tbl:_vt.19GolMaterialDatabase | - | - | 0 | - | - | -
+no | unloadMaterials__19GolMaterialDatabase | 80121FF8 | 0x8 | - | - | tbl:_vt.19GolMaterialDatabase | - | - | 0 | - | - | -
+ro-no ro:shared D_800BD0A0 da:- | clear__19GolMaterialDatabase | 80122000 | 0x4C | - | _._19GolMaterialDatabase | tbl:_vt.19GolMaterialDatabase tu_2F430:1 | - | tu_25690 tu_25B30 | 0 | - | - | -
+no | createFromSource__19GolMaterialDatabaseP15GolRenderDeviceP14MaterialSourceUl | 8012204C | 0xA0 | - | - | tbl:_vt.14N64MaterialSet tbl:_vt.19GolMaterialDatabase | loadMaterials__19GolMaterialDatabase | tu_25690 tu_25B30 | 0 | - | - | -
+no | _._19GolMaterialDatabase | 801220EC | 0x48 | - | - | tbl:_vt.19GolMaterialDatabase tu_2F430:1 | clear__19GolMaterialDatabase | tu_25690 | 1 | - | - | -
+no | __19GolMaterialDatabase | 80122134 | 0x44 | - | - | tu_2F430:1 | - | tu_25690 | 1 | - | - | -
 no | func_80122178 | 80122178 | 0x1C | - | - | tbl:D_800BD0A0 | - | tu_46B40 | 0 | - | - | 19: tu_10A650 tu_10B520 tu_10FA40 tu_11B40 tu_17910 tu_21010
-no | func_80122194 | 80122194 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_16970 tu_29290 tu_4A000
-open ro:- da:- | func_801221A0 | 801221A0 | 0x28 | - | - | - | - | tu_25690 | 0 | - | - | 4: tu_10A650 tu_17910 tu_29290 tu_E8FD0
-no | func_801221C8 | 801221C8 | 0xC | - | - | - | - | - | 0 | - | - | 11: tu_108960 tu_10A650 tu_10B520 tu_18120 tu_29290 tu_38440
-no | func_801221D4 | 801221D4 | 0xC | - | - | - | - | - | 0 | - | - | 17: player tu_108960 tu_10B520 tu_16970 tu_17440 tu_17910
-open ro:- da:- | func_801221E0 | 801221E0 | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | hasDevice__19GolMaterialDatabase | 80122194 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_16970 tu_29290 tu_4A000
+open ro:- da:- | findMaterial__19GolMaterialDatabasePCc | 801221A0 | 0x28 | - | - | - | - | tu_25690 | 0 | - | - | 4: tu_10A650 tu_17910 tu_29290 tu_E8FD0
+no | getCount__19GolMaterialDatabase | 801221C8 | 0xC | - | - | - | - | - | 0 | - | - | 11: tu_108960 tu_10A650 tu_10B520 tu_18120 tu_29290 tu_38440
+no | getNext__19GolMaterialDatabase | 801221D4 | 0xC | - | - | - | - | - | 0 | - | - | 17: player tu_108960 tu_10B520 tu_16970 tu_17440 tu_17910
+open ro:- da:- | setNext__19GolMaterialDatabaseP19GolMaterialDatabase | 801221E0 | 0x8 | - | - | - | - | - | 0 | - | - | -

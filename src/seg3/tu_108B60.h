@@ -4,8 +4,8 @@
 #include "common.h"
 
 extern "C" {
-extern s32 D_80148330;  // the heap id the movies allocate their events with
-void func_801417CC(s32 heap);
+extern s32 gMovieHeapId;  // the heap id the movies allocate their events with
+void Movie_SetHeapId(s32 heap);
 }
 
 #endif

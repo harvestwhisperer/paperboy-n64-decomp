@@ -2,53 +2,53 @@
 #include "types/gol_model_entity.h"
 #include "types/render/gol_render_device.h"
 #include "src/seg2/tu_E5AB0.h"
-#include "types/unk_800BCC90.h"
+#include "types/bsp_tree.h"
 
-void Unk_800316E4::func_8011D550() {
+void GolBspModelEntity::mirrorWithTrees() {
     u32 i;
 
     for (i = 0; i < N_ANIM_SLOTS; i++) {
         if (unk84[i] != NULL) {
-            ((Unk_800BCC90*)unk84[i])->func_8011EC74();
+            ((BspTree*)unk84[i])->mirrorY();
         }
     }
-    func_8002205C();
+    mirrorY();
 }
 
-void Unk_800316E4::vfunc8(GolRenderDevice* dev) {
-    dev->vfunc36(this);
+void GolBspModelEntity::draw(GolRenderDevice* dev) {
+    dev->drawSortedModel(this);
 }
 
 #ifdef NON_MATCHING
 // differs: the ROM computes slot 0's offset at run time (li 0; sll 2; addu)
-void Unk_800316E4::func_8011D5DC(GolModelBase* model, void* node, f32 radius) {
+void GolBspModelEntity::setFirstSlot(GolModelBase* model, void* node, f32 radius) {
     s32 i = 0;
     anim[i] = model;
     unk84[i] = node;
     animRadius[i] = radius;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_E5930", func_8011D5DC);
+INCLUDE_ASM("src/seg2/tu_E5930", setFirstSlot__17GolBspModelEntityP12GolModelBasePvf);
 #endif
 
-void Unk_800316E4::vfunc22() {
+void GolBspModelEntity::reset() {
     u32 i;
 
     for (i = 0; i < N_ANIM_SLOTS; i++) {
         unk84[i] = NULL;
     }
-    GolModelEntity::vfunc22();
+    GolModelEntity::reset();
 }
 
-void Unk_800316E4::vfunc25(GolModelBase* model, void* node, f32 radius) {
-    GolModelEntity::vfunc21(model, radius);
+void GolBspModelEntity::setModelTree(GolModelBase* model, void* node, f32 radius) {
+    GolModelEntity::setModel(model, radius);
     unk84[0] = node;
 }
 
-INCLUDE_RODATA("src/seg2/tu_E5930", _vt.12Unk_800316E4);
+INCLUDE_RODATA("src/seg2/tu_E5930", _vt.17GolBspModelEntity);
 
 
-Unk_800316E4::Unk_800316E4() {
+GolBspModelEntity::GolBspModelEntity() {
     u32 i;
 
     for (i = 0; i < N_ANIM_SLOTS; i++) {
@@ -56,6 +56,6 @@ Unk_800316E4::Unk_800316E4() {
     }
 }
 
-void* Unk_800316E4::func_8011D6B4(s32 index) {
+void* GolBspModelEntity::getTree(s32 index) {
     return unk84[index];
 }

@@ -1,13 +1,13 @@
 #include "common.h"
-#include "types/unk_80148174.h"
+#include "types/material_anim_track.h"
 #include "types/gol_model_material_table.h"
 
 // The material of the key at time `t`.
-GolMaterial* Unk_80148174::func_80147E30(s32 t, Unk_801216E4* keys) {
+GolMaterial* MaterialAnimTrack::getMaterialAt(s32 t, MaterialKey* keys) {
     s32 last = first + count - 1;
     s32 i = last;
     s32 lo = first;
-    Unk_801216E4* k = (Unk_801216E4*)(last * sizeof(Unk_801216E4) + (u32)keys);
+    MaterialKey* k = (MaterialKey*)(last * sizeof(MaterialKey) + (u32)keys);
     s32 frame = (s32)(rate * (f32)t) % length;
 
     while (i >= lo) {
@@ -25,12 +25,12 @@ GolMaterial* Unk_80148174::func_80147E30(s32 t, Unk_801216E4* keys) {
 }
 
 // Advances the track by `dt` and sets the current key's material.
-void Unk_80148174::func_80147EE0(s32 dt, Unk_801216E4* keys, s32) {
+void MaterialAnimTrack::update(s32 dt, MaterialKey* keys, s32) {
     if (flags & 2) {
         s32 last = first + count - 1;
         u32 frame;
         s32 i;
-        Unk_801216E4* k;
+        MaterialKey* k;
         s32 lo;
 
         time += rate * (f32)dt;
@@ -43,7 +43,7 @@ void Unk_80148174::func_80147EE0(s32 dt, Unk_801216E4* keys, s32) {
             }
         }
         i = last;
-        k = (Unk_801216E4*)(last * sizeof(Unk_801216E4) + (u32)keys);
+        k = (MaterialKey*)(last * sizeof(MaterialKey) + (u32)keys);
         frame %= length;
         lo = first;
         while (i >= lo) {
@@ -57,12 +57,12 @@ void Unk_80148174::func_80147EE0(s32 dt, Unk_801216E4* keys, s32) {
         if (i < lo) {
             i = last;
         }
-        target->func_80021528(index, keys[i].material);
+        target->setMaterial(index, keys[i].material);
     }
 }
 
 // Seeks to the last frame.
-void Unk_80148174::func_80147FE4() {
+void MaterialAnimTrack::seekEnd() {
     if (length != 0) {
         time = length - 1;
     } else {
@@ -71,17 +71,17 @@ void Unk_80148174::func_80147FE4() {
 }
 
 // Seeks to the first frame.
-void Unk_80148174::func_80148008() {
+void MaterialAnimTrack::seekStart() {
     time = 0;
 }
 
 // Stops.
-void Unk_80148174::func_80148010() {
+void MaterialAnimTrack::stop() {
     flags &= ~6;
 }
 
 // Starts playing onto entry `index` of `target`.
-void Unk_80148174::func_80148024(GolModelMaterialTable* target, s32 index, s32 loop) {
+void MaterialAnimTrack::start(GolModelMaterialTable* target, s32 index, s32 loop) {
     this->target = target;
     this->index = index;
     if (loop) {
@@ -92,7 +92,7 @@ void Unk_80148174::func_80148024(GolModelMaterialTable* target, s32 index, s32 l
     flags |= 2;
 }
 
-void Unk_80148174::func_8014805C() {
+void MaterialAnimTrack::clear() {
     target = NULL;
     index = 0;
     first = 0;
@@ -104,9 +104,9 @@ void Unk_80148174::func_8014805C() {
 }
 
 // Copies the key range and rate of `src`.
-void Unk_80148174::func_80148080(Unk_80148174* src) {
+void MaterialAnimTrack::copyTiming(MaterialAnimTrack* src) {
     if (flags & 1) {
-        func_8014805C();
+        clear();
     }
     first = src->first;
     count = src->count;
@@ -117,9 +117,9 @@ void Unk_80148174::func_80148080(Unk_80148174* src) {
 }
 
 // Sets the key range, the length and the rate (frames per second).
-void Unk_80148174::func_801480EC(s32 first, s32 count, s32 length, s32 fps) {
+void MaterialAnimTrack::setTiming(s32 first, s32 count, s32 length, s32 fps) {
     if (flags & 1) {
-        func_8014805C();
+        clear();
     }
     this->first = first;
     this->count = count;
@@ -129,7 +129,7 @@ void Unk_80148174::func_801480EC(s32 first, s32 count, s32 length, s32 fps) {
     rate = (f32)fps / 1000.0f;
 }
 
-Unk_80148174::Unk_80148174() {
+MaterialAnimTrack::MaterialAnimTrack() {
     target = NULL;
     index = 0;
     first = 0;

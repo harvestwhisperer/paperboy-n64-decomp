@@ -1,55 +1,55 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800E7D00	func_800E7D00	200					3	1		start
-800E7DC8	func_800E7DC8	200	0	0	shared D_800B7820	shared D_801284B0	3	1		no
-800E7E90	func_800E7E90	396	1	1	shared D_800B7820	shared D_801284B0	0	1		ro-no
-800E801C	func_800E801C	692	0	0	shared D_800B7820	shared D_801284B0	7	1		no
-800E82D0	func_800E82D0	20	1	1	shared D_800B7820	shared D_801284B0	0	1		ro-no
-800E82E4	func_800E82E4	192	0	0	shared D_800B7820	shared D_801284B0	0	1		no
-800E83A4	func_800E83A4	148	0	0	shared D_800B7820	shared D_801284B0	0	1		no
-800E8438	func_800E8438	8	0	0	shared D_800B7820	shared D_801284B0	0	0		no
-800E8440	func_800E8440	8	1	1	shared D_800B7820	shared D_801284B0	0	0		ro-no
-800E8448	func_800E8448	28	0	0	shared D_800B7820	shared D_801284B0	0	0		no
-800E8464	_._12Unk_800E84B4	80	0	0	shared D_800B7820	shared D_801284B0	0	0		no
-800E84B4	__12Unk_800E84B4	156	0	0	shared D_800B7820	shared D_801284B0	0	0		no
-800E8550	func_800E8550	104	1	1	shared D_800B7820	shared D_801284B0	0	1		ro-no
-800E85B8	func_800E85B8	24	0	0	shared D_800B7820	shared D_801284B0	0	0		no
-800E85D0	func_800E85D0	164	1	1	shared D_800B7820	shared D_801284B0	0	1		ro-no
-800E8674	func_800E8674	20	0	0	shared D_800B7820	shared D_801284B0	0	1		no
-800E8688	func_800E8688	104	0	0	shared D_800B7820	shared D_801284B0	0	1		no
-800E86F0	func_800E86F0	104	1	1	shared D_800B7820	shared D_801284B0	0	1		ro-no
-800E8758	func_800E8758	28	0	0	shared D_800B7820	shared D_801284B0	0	0		no
-800E8774	func_800E8774	28	0	0	shared D_800B7820	shared D_801284B0	0	0		no
-800E8790	func_800E8790	148	1	1	shared D_800B7820	shared D_801284B0	0	1		ro-no
-800E8824	func_800E8824	104	0	0	shared D_800B7820	shared D_801284B0	0	1		no
-800E888C	func_800E888C	104	0	0	shared D_800B7820	shared D_801284B0	0	1		no
-800E88F4	func_800E88F4__12Unk_800E84B4l	72	0	0	shared D_800B7820	shared D_801284B0	1	1		no
-800E893C	func_800E893C__12Unk_800E84B4l	104	0	0	shared D_800B7820	shared D_801284B0	2	1		no
-800E89A4	func_800E89A4__12Unk_800E84B4l	16	0	0	shared D_800B7820	shared D_801284B0	0	0		no
-800E89B4	func_800E89B4__12Unk_800E84B4l	16	0	0	shared D_800B7820	shared D_801284B0	0	0		no
-800E89C4	func_800E89C4__12Unk_800E84B4l	16	0	0	shared D_800B7820	shared D_801284B0	0	0		no
-800E89D4	func_800E89D4__12Unk_800E84B4l	16	0	0	shared D_800B7820	shared D_801284B0	0	0		no
-800E89E4	func_800E89E4__12Unk_800E84B4l	16	0	0	shared D_800B7820	shared D_801284B0	0	0		no
-800E89F4	func_800E89F4__12Unk_800E84B4l	16	0	0	shared D_800B7820	shared D_801284B0	0	0		no
-800E8A04	func_800E8A04__12Unk_800E84B4l	16	0	0	shared D_800B7820	shared D_801284B0	0	0		no
-800E8A14	func_800E8A14__12Unk_800E84B4l	20	0	0	shared D_800B7820	shared D_801284B0	0	1		no
-800E8A28	func_800E8A28__12Unk_800E84B4l	16	0	0	shared D_800B7820	shared D_801284B0	0	1		no
-800E8A38	func_800E8A38__12Unk_800E84B4l	40	0	0	shared D_800B7820	shared D_801284B0	0	1		no
-800E8A60	func_800E8A60__12Unk_800E84B4l	16	1	1	shared D_800B7820	shared D_801284B0	0	1		ro-no
-800E8A70	func_800E8A70__12Unk_800E84B4l	16	1	1	shared D_800B7820	shared D_801284B0	0	1		ro-no
-800E8A80	func_800E8A80__12Unk_800E84B4l	16	1	1	shared D_800B7820	shared D_801284B0	0	0		ro-no
-800E8A90	func_800E8A90__12Unk_800E84B4l	16	1	1	shared D_800B7820	shared D_801284B0	0	1		ro-no
-800E8AA0	func_800E8AA0__12Unk_800E84B4l	16	1	1	shared D_800B7820	shared D_801284B0	0	1		ro-no
-800E8AB0	func_800E8AB0__12Unk_800E84B4l	16	1	1	shared D_800B7820	shared D_801284B0	0	1		ro-no
-800E8AC0	func_800E8AC0__12Unk_800E84B4l	192	1	1	shared D_800B7820	shared D_801284B0	3	1		ro-no
-800E8B80	func_800E8B80__12Unk_800E84B4l	192	1	1	shared D_800B7820	shared D_801284B0	3	1		ro-no
-800E8C40	func_800E8C40__12Unk_800E84B4l	104	1	1	order	shared D_801284B0	1	1		ro-no
-800E8CA8	func_800E8CA8__12Unk_800E84B4l	104	0	0	order	shared D_801284B0	1	1		no
-800E8D10	func_800E8D10__12Unk_800E84B4l	104	1	1	order	shared D_801284B0	1	1		ro-no
-800E8D78	func_800E8D78__12Unk_800E84B4l	104	0	0	order	shared D_801284B0	1	1		no
-800E8DE0	func_800E8DE0__12Unk_800E84B4l	16	1	1	order	shared D_801284B0	0	1		ro-no
-800E8DF0	func_800E8DF0__12Unk_800E84B4l	148	1	1	order	shared D_801284B0	2	1		ro-no
-800E8E84	func_800E8E84__12Unk_800E84B4l	148	0	0	shared D_800B77E8	shared D_801284B0	2	1		no
-800E8F18	func_800E8F18__12Unk_800E84B4l	148	0	0	shared D_800B77E8	shared D_801284B0	2	1		no
-800E8FAC	func_800E8FAC__12Unk_800E84B4l	20	0	0	-	shared D_801284B0	0	1		no
-800E8FC0	_._12Unk_800E8FE4	36	1	1	-	-	0	0		open
-800E8FE4	__12Unk_800E8FE4		0	0	-	-	0	0		no
+800E7D00	cheatBackward__10CheatCodesl	200					3	1		start
+800E7DC8	cheatRandom__10CheatCodesl	200	0	0	shared D_800B7820	shared gCheatTable	3	1		no
+800E7E90	enterCheat__10CheatCodesPCcT1	396	1	1	shared D_800B7820	shared gCheatTable	0	1		ro-no
+800E801C	showCodes__10CheatCodes	692	0	0	shared D_800B7820	shared gCheatTable	7	1		no
+800E82D0	getCheat__10CheatCodesl	20	1	1	shared D_800B7820	shared gCheatTable	0	1		ro-no
+800E82E4	resetCheats__10CheatCodes	192	0	0	shared D_800B7820	shared gCheatTable	0	1		no
+800E83A4	isEntered__10CheatCodesPCc	148	0	0	shared D_800B7820	shared gCheatTable	0	1		no
+800E8438	release__10CheatCodes	8	0	0	shared D_800B7820	shared gCheatTable	0	0		no
+800E8440	init__10CheatCodes	8	1	1	shared D_800B7820	shared gCheatTable	0	0		ro-no
+800E8448	setName__10CheatEntryPCc	28	0	0	shared D_800B7820	shared gCheatTable	0	0		no
+800E8464	_._10CheatCodes	80	0	0	shared D_800B7820	shared gCheatTable	0	0		no
+800E84B4	__10CheatCodes	156	0	0	shared D_800B7820	shared gCheatTable	0	0		no
+800E8550	findIndex__10CheatCodesPCc	104	1	1	shared D_800B7820	shared gCheatTable	0	1		ro-no
+800E85B8	getEntry__10CheatCodesl	24	0	0	shared D_800B7820	shared gCheatTable	0	0		no
+800E85D0	findEntry__10CheatCodesPCc	164	1	1	shared D_800B7820	shared gCheatTable	0	1		ro-no
+800E8674	cheatAt__10CheatCodesl	20	0	0	shared D_800B7820	shared gCheatTable	0	1		no
+800E8688	findCheat__10CheatCodesPCc	104	0	0	shared D_800B7820	shared gCheatTable	0	1		no
+800E86F0	findCheatByName__10CheatCodesPCc	104	1	1	shared D_800B7820	shared gCheatTable	0	1		ro-no
+800E8758	getCheatByName__10CheatCodesPCc	28	0	0	shared D_800B7820	shared gCheatTable	0	0		no
+800E8774	lookupCheat__10CheatCodesPCc	28	0	0	shared D_800B7820	shared gCheatTable	0	0		no
+800E8790	hasEntered__10CheatCodesPCc	148	1	1	shared D_800B7820	shared gCheatTable	0	1		ro-no
+800E8824	isCheat__10CheatCodesPCc	104	0	0	shared D_800B7820	shared gCheatTable	0	1		no
+800E888C	isCheatName__10CheatCodesPCc	104	0	0	shared D_800B7820	shared gCheatTable	0	1		no
+800E88F4	cheatHeadline__10CheatCodesl	72	0	0	shared D_800B7820	shared gCheatTable	1	1		no
+800E893C	cheatObvious__10CheatCodesl	104	0	0	shared D_800B7820	shared gCheatTable	2	1		no
+800E89A4	func_800E89A4__10CheatCodesl	16	0	0	shared D_800B7820	shared gCheatTable	0	0		no
+800E89B4	func_800E89B4__10CheatCodesl	16	0	0	shared D_800B7820	shared gCheatTable	0	0		no
+800E89C4	func_800E89C4__10CheatCodesl	16	0	0	shared D_800B7820	shared gCheatTable	0	0		no
+800E89D4	func_800E89D4__10CheatCodesl	16	0	0	shared D_800B7820	shared gCheatTable	0	0		no
+800E89E4	func_800E89E4__10CheatCodesl	16	0	0	shared D_800B7820	shared gCheatTable	0	0		no
+800E89F4	func_800E89F4__10CheatCodesl	16	0	0	shared D_800B7820	shared gCheatTable	0	0		no
+800E8A04	func_800E8A04__10CheatCodesl	16	0	0	shared D_800B7820	shared gCheatTable	0	0		no
+800E8A14	cheatUntimed__10CheatCodesl	20	0	0	shared D_800B7820	shared gCheatTable	0	1		no
+800E8A28	cheatNoBundle__10CheatCodesl	16	0	0	shared D_800B7820	shared gCheatTable	0	1		no
+800E8A38	cheatMaxSubs__10CheatCodesl	40	0	0	shared D_800B7820	shared gCheatTable	0	1		no
+800E8A60	cheatInvinc__10CheatCodesl	16	1	1	shared D_800B7820	shared gCheatTable	0	1		ro-no
+800E8A70	cheatPwrBst__10CheatCodesl	16	1	1	shared D_800B7820	shared gCheatTable	0	1		ro-no
+800E8A80	func_800E8A80__10CheatCodesl	16	1	1	shared D_800B7820	shared gCheatTable	0	0		ro-no
+800E8A90	cheatSunday__10CheatCodesl	16	1	1	shared D_800B7820	shared gCheatTable	0	1		ro-no
+800E8AA0	cheatMagoo__10CheatCodesl	16	1	1	shared D_800B7820	shared gCheatTable	0	1		ro-no
+800E8AB0	cheatLittle__10CheatCodesl	16	1	1	shared D_800B7820	shared gCheatTable	0	1		ro-no
+800E8AC0	cheatFronts__10CheatCodesl	192	1	1	shared D_800B7820	shared gCheatTable	3	1		ro-no
+800E8B80	cheatSides__10CheatCodesl	192	1	1	shared D_800B7820	shared gCheatTable	3	1		ro-no
+800E8C40	cheatGoFast__10CheatCodesl	104	1	1	order	shared gCheatTable	1	1		ro-no
+800E8CA8	cheatAllJump__10CheatCodesl	104	0	0	order	shared gCheatTable	1	1		no
+800E8D10	cheatRush__10CheatCodesl	104	1	1	order	shared gCheatTable	1	1		ro-no
+800E8D78	cheatWaking__10CheatCodesl	104	0	0	order	shared gCheatTable	1	1		no
+800E8DE0	cheatMoon__10CheatCodesl	16	1	1	order	shared gCheatTable	0	1		ro-no
+800E8DF0	cheatThunk__10CheatCodesl	148	1	1	order	shared gCheatTable	2	1		ro-no
+800E8E84	cheatScream__10CheatCodesl	148	0	0	shared D_800B77E8	shared gCheatTable	2	1		no
+800E8F18	cheatJumble__10CheatCodesl	148	0	0	shared D_800B77E8	shared gCheatTable	2	1		no
+800E8FAC	cheatNoFps__10CheatCodesl	20	0	0	-	shared gCheatTable	0	1		no
+800E8FC0	_._10CheatEntry	36	1	1	-	-	0	0		open
+800E8FE4	__10CheatEntry		0	0	-	-	0	0		no

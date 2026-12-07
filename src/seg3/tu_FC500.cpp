@@ -1,21 +1,21 @@
 #include "common.h"
-#include "types/unk_801346BC.h"
-#include "types/unk_8013419C.h"
+#include "types/screen_fade_pool.h"
+#include "types/screen_fade.h"
 #include "src/main/tu_4BF90.h"
 #include "src/main/tu_8260.h"
 #include "src/seg3/tu_FC500.h"
 
 // The heap the fade pool allocates from (-1: the default).
-s32 D_801481C0 = -1;
+s32 gScreenFadePoolHeapId = -1;
 
-static inline Unk_8013419C* fadeAt(Unk_801346BC* pool, u32 i) {
-    return (Unk_8013419C*)(i * sizeof(Unk_8013419C) + (u32)pool->fades);
+static inline ScreenFade* fadeAt(ScreenFadePool* pool, u32 i) {
+    return (ScreenFade*)(i * sizeof(ScreenFade) + (u32)pool->fades);
 }
 
-static inline void clear(Unk_801346BC* pool) {
+static inline void clear(ScreenFadePool* pool) {
     if (pool->fades != NULL) {
         for (u32 i = 0; i < pool->count; i++) {
-            pool->fades[i].func_8013413C();
+            pool->fades[i].release();
         }
         delete[] pool->fades;
         pool->fades = NULL;
@@ -24,14 +24,14 @@ static inline void clear(Unk_801346BC* pool) {
 }
 
 // Makes room for `count` fades (on the module's heap), dropping the old ones.
-void Unk_801346BC::func_801341D0(s32 count) {
+void ScreenFadePool::init(s32 count) {
     if (fades != NULL) {
         clear(this);
     }
     if (count != 0) {
-        func_8004B3BC(D_801481C0);
-        fades = new Unk_8013419C[count];
-        func_8004B390();
+        Heap_PushId(gScreenFadePoolHeapId);
+        fades = new ScreenFade[count];
+        Heap_PopId();
         if (fades == NULL) {
             __assert("", 0, 0, 0);
         }
@@ -46,40 +46,40 @@ RODATA_JUNK("0x80, 0x00, 0x00");
 RODATA_JUNK("0x0B, 0x38, 0xE8");
 #endif
 
-void func_8013432C(s32 heap) {
-    D_801481C0 = heap;
+void ScreenFadePool_SetHeapId(s32 heap) {
+    gScreenFadePoolHeapId = heap;
 }
 
-void Unk_801346BC::func_80134338() {
+void ScreenFadePool::stopAll() {
     for (u32 i = 0; i < count; i++) {
-        Unk_8013419C* fade = fadeAt(this, i);
+        ScreenFade* fade = fadeAt(this, i);
         if (fade->flags & 1) {
-            fade->func_801340B8();
+            fade->stop();
         }
     }
 }
 
-void Unk_801346BC::func_801343A8(GolRenderDevice* dev) {
+void ScreenFadePool::draw(GolRenderDevice* dev) {
     for (u32 i = 0; i < count; i++) {
-        Unk_8013419C* fade = fadeAt(this, i);
+        ScreenFade* fade = fadeAt(this, i);
         if (fade->flags & 1) {
-            fade->func_80133DE0(dev);
+            fade->draw(dev);
         }
     }
 }
 
-void Unk_801346BC::func_80134428(s32 dt) {
+void ScreenFadePool::update(s32 dt) {
     for (u32 i = 0; i < count; i++) {
-        Unk_8013419C* fade = fadeAt(this, i);
+        ScreenFade* fade = fadeAt(this, i);
         if (fade->flags & 1) {
-            fade->func_80134044(dt);
+            fade->update(dt);
         }
     }
 }
 
-s32 Unk_801346BC::func_801344A8() {
+s32 ScreenFadePool::isRunning() {
     for (u32 i = 0; i < count; i++) {
-        Unk_8013419C* fade = fadeAt(this, i);
+        ScreenFade* fade = fadeAt(this, i);
         if (fade->flags & 1) {
             return TRUE;
         }
@@ -87,18 +87,18 @@ s32 Unk_801346BC::func_801344A8() {
     return FALSE;
 }
 
-void Unk_801346BC::func_801344F0(Unk_8013419C* fade) {
+void ScreenFadePool::stopFade(ScreenFade* fade) {
     if (fade->flags & 1) {
-        fade->func_801340B8();
+        fade->stop();
     }
 }
 
 // Starts a fade in the first free slot; NULL when all are running.
-Unk_8013419C* Unk_801346BC::func_80134520(u32 duration, s32 fadeIn, GolMaterial* material, GolCameraBase* camera) {
+ScreenFade* ScreenFadePool::startFade(u32 duration, s32 fadeIn, GolMaterial* material, GolCameraBase* camera) {
     u32 i;
 
     for (i = 0; i < count; i++) {
-        Unk_8013419C* fade = fadeAt(this, i);
+        ScreenFade* fade = fadeAt(this, i);
         if (!(fade->flags & 1)) {
             break;
         }
@@ -106,19 +106,19 @@ Unk_8013419C* Unk_801346BC::func_80134520(u32 duration, s32 fadeIn, GolMaterial*
     if (i == count) {
         return NULL;
     }
-    fades[i].func_801340E0(duration, fadeIn, material, camera);
+    fades[i].start(duration, fadeIn, material, camera);
     return &fades[i];
 }
 
-void Unk_801346BC::func_801345B8() {
+void ScreenFadePool::release() {
     clear(this);
 }
 
-Unk_801346BC::~Unk_801346BC() {
-    func_801345B8();
+ScreenFadePool::~ScreenFadePool() {
+    release();
 }
 
-Unk_801346BC::Unk_801346BC() {
+ScreenFadePool::ScreenFadePool() {
     fades = NULL;
     count = 0;
 }

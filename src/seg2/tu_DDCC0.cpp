@@ -1,7 +1,7 @@
 #include "common.h"
-#include "types/unk_800BC330.h"
-#include "types/unk_800C87D8.h"
-#include "types/unk_800B46D8.h"
+#include "types/bsp_world_object.h"
+#include "types/track_obj.h"
+#include "types/track_obj_manager.h"
 #include "types/render/gol_render_device.h"
 #include "types/gol_model_entity.h"
 #include "types/game.h"
@@ -10,31 +10,31 @@
 #include "src/seg2/tu_90C10.h"
 
 // The render device (GolApp::unk78, typed s32 in app.h).
-#define GAME_DEVICE() ((GolRenderDevice*)D_8006AB04->unk48->unk78)
+#define GAME_DEVICE() ((GolRenderDevice*)gGameContextPtr->unk48->unk78)
 
-s32 Unk_800BC330::vfunc4() {
-    GAME_DEVICE()->vfunc36(obj->unk24);
+s32 BspWorldObject::draw() {
+    GAME_DEVICE()->drawSortedModel(obj->unk24);
     return 0;
 }
 
-s32 Unk_800BC330::vfunc3(s32 steps) {
+s32 BspWorldObject::update(s32 steps) {
     return 0;
 }
 
-void Unk_800BC330::vfunc2() {
-    D_801272D0->func_800CA9D4(obj, desc, variant, 0);
-    Unk_800BC580::vfunc2();
+void BspWorldObject::release() {
+    gTrackObjManager->deleteTrackObj(obj, desc, variant, 0);
+    WorldObject::release();
 }
 
-s32 Unk_800BC330::vfunc6(Unk_800C79C0* desc, u8 variant, s32 binary) {
-    Unk_800BC580::vfunc6(desc, variant, binary);
-    obj = D_801272D0->func_800CAA20(desc, variant, 0, 0x4F, binary);
+s32 BspWorldObject::load(ObjectDesc* desc, u8 variant, s32 binary) {
+    WorldObject::load(desc, variant, binary);
+    obj = gTrackObjManager->makeTrackObj(desc, variant, 0, 0x4F, binary);
     return 0;
 }
 
-Unk_800BC330::~Unk_800BC330() {
+BspWorldObject::~BspWorldObject() {
 }
 
-Unk_800BC330::Unk_800BC330() {
+BspWorldObject::BspWorldObject() {
 }
 

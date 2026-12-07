@@ -2,14 +2,14 @@
 # rodata: 1 labels 800B47F0-800B4800
 # data: 2 labels 80127310-80127320
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_800CBFB0 | 800CBFB0 | 0x154 | - | func_800CC5A0 | tu_A2C70:2 | - | _op_vdel _op_vnew string tu_4BF70 | 0 | - | - | -
-no | func_800CC104 | 800CC104 | 0x120 | - | - | - | - | _op_vdel _op_vnew string tu_4BF70 | 0 | - | - | -
-no | func_800CC224 | 800CC224 | 0x78 | - | - | - | - | - | 0 | - | - | -
-no | func_800CC29C | 800CC29C | 0xBC | - | - | - | - | string | 0 | - | - | -
-no | func_800CC358 | 800CC358 | 0x60 | - | func_800CC3B8 func_800CC420 | - | - | - | 0 | - | - | -
-no | func_800CC3B8 | 800CC3B8 | 0x68 | - | - | tu_102110:1 tu_103130:2 tu_1049B0:12 tu_85BC0:2 tu_89500:1 tu_89D80:1 tu_90C10:1 tu_967F0:2 tu_9FDA0:25 tu_A2C70:21 tu_A80B0:8 tu_AC440:1 tu_AEDE0:4 tu_AFA30:1 tu_B00E0:2 tu_B2220:15 tu_BFF50:3 tu_CA860:5 tu_FE880:1 tu_FF430:1 tu_FF910:12 | func_800CC358 | string | 0 | - | - | -
-open ro:- da:- | func_800CC420 | 800CC420 | 0x20 | - | - | - | func_800CC358 | - | 0 | - | - | -
-open ro:- da:- | func_800CC440 | 800CC440 | 0x6C | - | - | - | - | _op_vdel _op_vnew string | 0 | - | - | -
-no | func_800CC4AC | 800CC4AC | 0x54 | - | - | - | - | string | 0 | - | - | -
-open ro:- da:- | _._12Unk_800CC5A0 | 800CC500 | 0xA0 | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | - | _op_vdel tu_4BF70 | 0 | D_80127314; shared 1 | - | -
-ro-no ro:- da:shared D_80127314 | func_800CC5A0 | 800CC5A0 | 0x60 | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | func_800CBFB0 | _op_vnew | 1 | D_80127314; shared 1 | - | -
+START | add__15ObjectNameTablePCcP10GameObject | 800CBFB0 | 0x154 | - | __15ObjectNameTable | tu_A2C70:2 | - | _op_vdel _op_vnew string tu_4BF70 | 0 | - | - | -
+no | addHash__15ObjectNameTablelP10GameObject | 800CC104 | 0x120 | - | - | - | - | _op_vdel _op_vnew string tu_4BF70 | 0 | - | - | -
+no | insertSorted__15ObjectNameTablePP20ObjectNameTable_PairP20ObjectNameTable_Pairl | 800CC224 | 0x78 | - | - | - | - | - | 0 | - | - | -
+no | findPair__15ObjectNameTablePCc | 800CC29C | 0xBC | - | - | - | - | string | 0 | - | - | -
+no | findPairByHash__15ObjectNameTablel | 800CC358 | 0x60 | - | find__15ObjectNameTablePCc findByHash__15ObjectNameTablel | - | - | - | 0 | - | - | -
+no | find__15ObjectNameTablePCc | 800CC3B8 | 0x68 | - | - | tu_102110:1 tu_103130:2 tu_1049B0:12 tu_85BC0:2 tu_89500:1 tu_89D80:1 tu_90C10:1 tu_967F0:2 tu_9FDA0:25 tu_A2C70:21 tu_A80B0:8 tu_AC440:1 tu_AEDE0:4 tu_AFA30:1 tu_B00E0:2 tu_B2220:15 tu_BFF50:3 tu_CA860:5 tu_FE880:1 tu_FF430:1 tu_FF910:12 | findPairByHash__15ObjectNameTablel | string | 0 | - | - | -
+open ro:- da:- | findByHash__15ObjectNameTablel | 800CC420 | 0x20 | - | - | - | findPairByHash__15ObjectNameTablel | - | 0 | - | - | -
+open ro:- da:- | grow__15ObjectNameTable | 800CC440 | 0x6C | - | - | - | - | _op_vdel _op_vnew string | 0 | - | - | -
+no | hash__15ObjectNameTablePCc | 800CC4AC | 0x54 | - | - | - | - | string | 0 | - | - | -
+open ro:- da:- | _._15ObjectNameTable | 800CC500 | 0xA0 | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | - | _op_vdel tu_4BF70 | 0 | gObjectNameTableAlt; shared 1 | - | -
+ro-no ro:- da:shared gObjectNameTableAlt | __15ObjectNameTable | 800CC5A0 | 0x60 | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | add__15ObjectNameTablePCcP10GameObject | _op_vnew | 1 | gObjectNameTableAlt; shared 1 | - | -

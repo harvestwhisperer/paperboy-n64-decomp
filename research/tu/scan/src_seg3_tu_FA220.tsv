@@ -1,13 +1,13 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80131EF0	func_80131EF0	500					1	0		start
-801320E4	func_801320E4	172	0	0	align	-	0	0		no
-80132190	func_80132190	60	1	1	align	-	1	0		ro-no
-801321CC	func_801321CC	64	0	0	shared _vt.12Unk_80129BC8	-	0	0		no
-8013220C	func_8013220C	68	0	0	shared _vt.12Unk_80129BC8	-	1	0		no
-80132250	func_80132250	68	1	1	shared _vt.12Unk_80129BC8	-	1	0		ro-no
-80132294	func_80132294	332	0	0	shared _vt.12Unk_80129BC8	-	1	0		no
-801323E0	func_801323E0	108	1	1	shared _vt.12Unk_80129BC8	-	2	0		ro-no
-8013244C	func_8013244C	76	0	0	shared _vt.12Unk_80129BC8	-	0	0		no
-80132498	func_80132498	56	0	0	shared _vt.12Unk_80129BC8	-	0	0		no
-801324D0	__12Unk_80129BC8	60	1	1	shared _vt.12Unk_80129BC8	-	1	0		ro-no
-8013250C	_._12Unk_80129BC8		0	0	shared _vt.12Unk_80129BC8	-	1	0		no
+80131EF0	parseParticles__15CinemaParticlesP13GolFileParserP11CinemaScene	500					1	0		start
+801320E4	update__15CinemaParticlesl	172	0	0	align	-	0	0		no
+80132190	stop__15CinemaParticles	60	1	1	align	-	1	0		ro-no
+801321CC	startEffect__15CinemaParticles	64	0	0	shared _vt.15CinemaParticles	-	0	0		no
+8013220C	attachJointed__15CinemaParticlesP14GolModelEntity	68	0	0	shared _vt.15CinemaParticles	-	1	0		no
+80132250	attachEntity__15CinemaParticlesP14GolWorldEntity	68	1	1	shared _vt.15CinemaParticles	-	1	0		ro-no
+80132294	startAt__15CinemaParticlesP5Vec3fN21	332	0	0	shared _vt.15CinemaParticles	-	1	0		no
+801323E0	begin__15CinemaParticles	108	1	1	shared _vt.15CinemaParticles	-	2	0		ro-no
+8013244C	resetParticles__15CinemaParticles	76	0	0	shared _vt.15CinemaParticles	-	0	0		no
+80132498	initParticles__15CinemaParticles	56	0	0	shared _vt.15CinemaParticles	-	0	0		no
+801324D0	__15CinemaParticles	60	1	1	shared _vt.15CinemaParticles	-	1	0		ro-no
+8013250C	_._15CinemaParticles		0	0	shared _vt.15CinemaParticles	-	1	0		no

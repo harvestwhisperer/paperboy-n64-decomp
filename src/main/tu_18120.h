@@ -12,13 +12,13 @@
 extern "C" {
 #endif
 extern const char D_80001530[];
-extern s32 D_8006F620;
-extern GolTexture* D_8006F624;
-extern u8* D_8006F628;
-extern GolImgFile D_8006F630;
-extern GolImgFile D_80070508;
-extern GolPalettedTexture D_8008CA40;
-extern u8 D_8008CA90[];
+extern s32 gFontHeap;
+extern GolTexture* gFontTexturePtr;
+extern u8* gDefaultCharSet;
+extern GolImgFile gBmpReader;
+extern GolImgFile gTgaReader;
+extern GolPalettedTexture gFontTexture;
+extern u8 gGlyphIndexBuf[];
 #ifdef __cplusplus
 }
 #endif

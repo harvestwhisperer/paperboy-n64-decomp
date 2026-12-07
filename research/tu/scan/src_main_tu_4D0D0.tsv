@@ -1,10 +1,10 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8004C4D0	func_8004C4D0	44					0	0		start
-8004C4FC	func_8004C4FC	52	0	0	-	-	0	0		no
-8004C530	func_8004C530	96	1	1	-	-	0	0		open
-8004C590	func_8004C590	136	1	1	-	-	0	0		open
-8004C618	func_8004C618	100	0	0	-	-	0	0		no
-8004C67C	func_8004C67C	152	0	0	-	-	0	0		no
-8004C714	func_8004C714	12	0	0	-	-	0	0		no
-8004C720	_._12Unk_8004C74C	44	1	1	-	-	0	0		open
-8004C74C	__12Unk_8004C74C		0	0	-	-	0	0		no
+8004C4D0	allocateNames__11SfxSetTableUcUl	44					0	0		start
+8004C4FC	setEffectName__11SfxSetTablePCcUcUsl	52	0	0	-	-	0	0		no
+8004C530	freeAllNames__11SfxSetTable	96	1	1	-	-	0	0		open
+8004C590	findEffect__11SfxSetTablePCc	136	1	1	-	-	0	0		open
+8004C618	loadSet__11SfxSetTablePCc	100	0	0	-	-	0	0		no
+8004C67C	unloadAll__11SfxSetTable	152	0	0	-	-	0	0		no
+8004C714	activate__11SfxSetTable	12	0	0	-	-	0	0		no
+8004C720	_._11SfxSetTable	44	1	1	-	-	0	0		open
+8004C74C	__11SfxSetTable		0	0	-	-	0	0		no

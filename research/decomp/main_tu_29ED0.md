@@ -10,34 +10,34 @@
   `src/gdb_vertex_array.cpp` (one TU here).
 - Data owned: `.rodata` the assert's empty string (`D_800024C0`, literal) and
   `_vt.14GdbVertexArray`, then junk (`pad/main_80002548`, stale text `e: %s\nmi`); `.data`
-  `D_80070B90` (heap id for the arrays, initially -1), then `pad/main_80070B94`: 0x200C zero bytes
+  `gVertexArrayHeapId` (heap id for the arrays, initially -1), then `pad/main_80070B94`: 0x200C zero bytes
   nothing references by address (12 bytes of padding, then a 0x2000-byte object whose owner is
   unknown).
-- Types: `GdbVertexArray`, `PotorooTruffle` (`include/types/gdb_vertex_array.h`); the frustum
+- Types: `GdbVertexArray`, `VertexColorAdjust` (`include/types/gdb_vertex_array.h`); the frustum
   tests take `FrustumData` (`include/types/gol_camera_base.h`) and plain float arrays.
 - Versions: identical.
 
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `func_800292D0` | box (min, max) vs frustum planes | | matching | |
-| `func_80029480` | sphere vs frustum planes | camera, world entity, billboard, model entity | matching | |
-| `func_80029520` | `vfunc2`: parse float triples | vtable | matching | |
-| `func_80029654` | static: sets `D_80070B90` | | matching | |
-| `func_80029660`…`func_80029688` | empty virtuals (`vfunc5`, `vfunc15`..`vfunc11`) | vtable | matching | |
-| `func_80029690` | `vfunc10`: set vertex i | vtable | matching | |
-| `func_800296D0`…`func_800296F4` | `vfunc9`..`vfunc7`: zero colour/normal/uv | vtable | matching | |
-| `func_80029700` | `vfunc6`: get vertex i | vtable | matching | |
-| `func_80029740` | `vfunc4`: free the array | vtable | matching | |
-| `func_80029778` | `vfunc3`: allocate `n` vertices | vtable | matching | |
+| `Frustum_TestBox` | box (min, max) vs frustum planes | | matching | |
+| `Frustum_TestSphere` | sphere vs frustum planes | camera, world entity, billboard, model entity | matching | |
+| `read__14GdbVertexArrayP13GolFileParser` | `vfunc2`: parse float triples | vtable | matching | |
+| `setHeapId__14GdbVertexArrayl` | static: sets `gVertexArrayHeapId` | | matching | |
+| `freeNormals__14GdbVertexArray`…`setTexCoord__14GdbVertexArraylP5Vec3f` | empty virtuals (`vfunc5`, `vfunc15`..`vfunc11`) | vtable | matching | |
+| `setPosition__14GdbVertexArraylP5Vec3f` | `vfunc10`: set vertex i | vtable | matching | |
+| `getColor__14GdbVertexArraylPUc`…`getTexCoord__14GdbVertexArraylP5Vec3f` | `vfunc9`..`vfunc7`: zero colour/normal/uv | vtable | matching | |
+| `getPosition__14GdbVertexArraylP5Vec3f` | `vfunc6`: get vertex i | vtable | matching | |
+| `free__14GdbVertexArray` | `vfunc4`: free the array | vtable | matching | |
+| `allocate__14GdbVertexArrayl` | `vfunc3`: allocate `n` vertices | vtable | matching | |
 | `_._14GdbVertexArray`, `__14GdbVertexArray` | destructor, constructor | | matching | |
-| `func_8002986C`…`func_80029890` | accessors | | matching | |
+| `getType__14GdbVertexArray`…`getPositions__14GdbVertexArray` | accessors | | matching | |
 
 ## Open questions
 - The 0x2000-byte zero block at 0x80070BA0 (us): unreferenced by any `%hi/%lo` or pointer word;
-  it may belong to this TU (after `D_80070B90`) or to `tu_2A4A0`/`tu_2A500`. Kept as bytes in
+  it may belong to this TU (after `gVertexArrayHeapId`) or to `tu_2A4A0`/`tu_2A500`. Kept as bytes in
   `pad/main_80070B94` until an owner is found.
 
 ## Reported to the coordinator
-- The TU is complete, so `sect_split.py` takes its `.data` from the object: `D_80070B90` is
+- The TU is complete, so `sect_split.py` takes its `.data` from the object: `gVertexArrayHeapId` is
   defined in the C; the zero block after it is a hand-made pad piece (above).

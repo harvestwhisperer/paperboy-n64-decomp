@@ -3,11 +3,11 @@
 
 #include "common.h"
 #include "types/game.h"
-#include "types/unk_800E84B4.h"
+#include "types/cheat_codes.h"
 
 extern "C" {
-extern Unk_800E84B4* D_80128620;
-extern Unk_800E84B4_Cheat D_801284B0[UNK_800E84B4_CHEATS];
+extern CheatCodes* gCheatCodes;
+extern CheatCodes_Cheat gCheatTable[UNK_800E84B4_CHEATS];
 }
 
 #endif

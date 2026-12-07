@@ -1,8 +1,8 @@
 #include "common.h"
-#include "types/unk_80113994.h"
-#include "types/unk_800B8BC8.h"
-#include "types/unk_800BC580.h"
-#include "types/unk_800C87D8.h"
+#include "types/region.h"
+#include "types/game_object.h"
+#include "types/world_object.h"
+#include "types/track_obj.h"
 #include "types/gol_model_entity.h"
 
 static inline void vec3_add(Vec3f* out, Vec3f* a, Vec3f* b) {
@@ -17,11 +17,11 @@ static inline void vec3_sub(Vec3f* out, Vec3f* a, Vec3f* b) {
     out->z = a->z - b->z;
 }
 
-inline void Unk_80113994::toWorld(Vec3f* out) {
+inline void Region::toWorld(Vec3f* out) {
     if (parent != NULL && (flags & 1)) {
         Vec3f rel;
         Vec3f origin;
-        parent->obj->obj->entity->vfunc14(&pos, &rel);
+        parent->obj->obj->entity->localToWorldDir(&pos, &rel);
         origin = parent->pos;
         vec3_add(out, &origin, &rel);
     } else {
@@ -29,18 +29,18 @@ inline void Unk_80113994::toWorld(Vec3f* out) {
     }
 }
 
-inline void Unk_80113994::fromWorld(Vec3f* world) {
+inline void Region::fromWorld(Vec3f* world) {
     if (parent != NULL && (flags & 1)) {
         Vec3f rel;
         Vec3f origin = parent->pos;
         vec3_sub(&rel, world, &origin);
-        parent->obj->obj->entity->vfunc15(&rel, &pos);
+        parent->obj->obj->entity->worldToLocalDir(&rel, &pos);
     } else {
         pos = *world;
     }
 }
 
-void Unk_80113994::func_80113400(Unk_800B8BC8* newParent) {
+void Region::attachTo(GameObject* newParent) {
     Vec3f world;
 
     toWorld(&world);
@@ -49,7 +49,7 @@ void Unk_80113994::func_80113400(Unk_800B8BC8* newParent) {
     fromWorld(&world);
 }
 
-s32 Unk_80113994::func_801135A4(Vec3f* point) {
+s32 Region::contains(Vec3f* point) {
     Vec3f d;
     Vec3f world;
 
@@ -59,54 +59,54 @@ s32 Unk_80113994::func_801135A4(Vec3f* point) {
 }
 
 #ifdef NON_MATCHING
-void Unk_80113994::func_801136E0(Vec3f* world) {  // differs: the ROM keeps world in a0 and &rel in a1
+void Region::setWorldPos(Vec3f* world) {  // differs: the ROM keeps world in a0 and &rel in a1
     pos = *world;
     fromWorld(world);
 }
 #else
-INCLUDE_ASM("src/seg2/tu_DB7E0", func_801136E0);
+INCLUDE_ASM("src/seg2/tu_DB7E0", setWorldPos__6RegionP5Vec3f);
 #endif
 
 #ifdef NON_MATCHING
-void Unk_80113994::func_801137C0(Vec3f* out) {  // differs: the ROM reads rel.y, rel.z through a register copy of &rel
+void Region::getWorldPos(Vec3f* out) {  // differs: the ROM reads rel.y, rel.z through a register copy of &rel
     toWorld(out);
 }
 #else
-INCLUDE_ASM("src/seg2/tu_DB7E0", func_801137C0);
+INCLUDE_ASM("src/seg2/tu_DB7E0", getWorldPos__6RegionP5Vec3f);
 #endif
 
-void Unk_80113994::func_80113894(s32 attached) {
+void Region::setAttached(s32 attached) {
     Vec3f world;
 
-    func_801137C0(&world);
+    getWorldPos(&world);
     if (attached) {
         flags |= 1;
     } else {
         flags &= ~1;
     }
-    func_801136E0(&world);
+    setWorldPos(&world);
 }
 
-void Unk_80113994::func_801138F4(Unk_80113994* other) {
-    func_80113894(other->flags & 1);
+void Region::copy(Region* other) {
+    setAttached(other->flags & 1);
     radius = other->radius;
-    func_801136E0(&other->pos);
+    setWorldPos(&other->pos);
 }
 
-void Unk_80113994::func_80113940(Unk_80113994* other) {
-    func_80113894(other->flags & 1);
+void Region::copyAttached(Region* other) {
+    setAttached(other->flags & 1);
 }
 
-void Unk_80113994::func_80113960() {
+void Region::release() {
 }
 
-void Unk_80113994::func_80113968() {
+void Region::func_80113968() {
 }
 
-Unk_80113994::~Unk_80113994() {
+Region::~Region() {
 }
 
-Unk_80113994::Unk_80113994() {
+Region::Region() {
     pos.x = 0;
     pos.y = 0;
     pos.z = 0;

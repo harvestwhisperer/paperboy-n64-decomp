@@ -4,8 +4,8 @@
 #include "src/seg2/tu_CA860.h"
 #include "src/seg2/tu_DB5B0.h"
 #include "src/main/tu_DD50.h"
-#include "types/unk_801133E8.h"
-#include "types/unk_800F79A8.h"
+#include "types/ground_table.h"
+#include "types/route.h"
 
 // Reads the next token as a string (a virtual call: the parser is reached through a pointer).
 static inline u8* nextString(GolFileParser* parser) {
@@ -23,9 +23,9 @@ static inline void expectCloseBrace(GolFileParser* parser) {
     parser->expectToken(6);
 }
 
-// Reads the records of the table D_80129050 (tu_DB5B0) from path: per record tokens 0x28 name
+// Reads the records of the table gGroundTable (tu_DB5B0) from path: per record tokens 0x28 name
 // and word, 0x29 a second name, 0x2A..0x2F floats and a flag.
-void func_800C6F80(const char* path) {
+void Pgb_Read(const char* path) {
     GolBinParser parser;
     parser.selectDriver(path);
     GolFileParser* p = &parser;
@@ -35,12 +35,12 @@ void func_800C6F80(const char* path) {
     u32 count = intValue(p);
     p->expectToken(8);
     p->expectToken(5);
-    Unk_801133E8* table = D_80129050;
+    GroundTable* table = gGroundTable;
     u32 i = 0;
-    table->func_8011330C(count);
+    table->allocEntries(count);
     for (; i < count; i++) {
         parser.expectToken(5);
-        Unk_801131D0* rec = table->func_80113210(i);
+        GroundType* rec = table->getEntry(i);
         u32 token;
         while ((token = parser.nextToken()) != 6) {
             switch (token) {
@@ -76,14 +76,14 @@ void func_800C6F80(const char* path) {
     parser.close();
 }
 
-// Reads path into D_80128720's slots (tu_BE2F0): an optional vector (token 0x2F), then per slot
+// Reads path into gRoute's slots (tu_BE2F0): an optional vector (token 0x2F), then per slot
 // a name, `[n]` (key, value) pairs and an optional vector (token 0x2E) for its unk14.
-void func_800C7180(const char* path) {
+void Scb_Read(const char* path) {
     Vec3f v;
     GolBinParser parser;
     char name[512];
     char key[8];
-    Unk_800F79A8* owner = D_80128720;
+    Route* owner = gRoute;
     u32 count;
 
     parser.selectDriver(path);
@@ -105,13 +105,13 @@ void func_800C7180(const char* path) {
         parser.expectToken(8);
         strcpy(name, (char*)nextString(&parser));
         parser.expectToken(5);
-        Unk_800F79A8_Entry* slot = owner->func_800F7678();
-        slot->func_800F60D0(name);
+        House* slot = owner->addHouse();
+        slot->setName(name);
         for (u32 j = 0; j < n; j++) {
             u8* str = nextString(&parser);
             s32 value = parser.readInt();
-            func_8000D270(key, (char*)str);
-            slot->func_800F6698(key, value);
+            Name8_Copy(key, (char*)str);
+            slot->addKey(key, value);
         }
         if (parser.nextToken() == 0x2E) {
             v.x = parser.readFloat();

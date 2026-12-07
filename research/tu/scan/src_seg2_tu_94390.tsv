@@ -1,12 +1,12 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800CBFB0	func_800CBFB0	340					0	0		start
-800CC104	func_800CC104	288	0	0	-	-	0	0		no
-800CC224	func_800CC224	120	0	0	-	-	0	0		no
-800CC29C	func_800CC29C	188	0	0	-	-	0	0		no
-800CC358	func_800CC358	96	0	0	-	-	0	0		no
-800CC3B8	func_800CC3B8	104	0	0	-	-	0	0		no
-800CC420	func_800CC420	32	1	1	-	-	0	0		open
-800CC440	func_800CC440	108	1	1	-	-	0	0		open
-800CC4AC	func_800CC4AC	84	0	0	-	-	0	0		no
-800CC500	_._12Unk_800CC5A0	160	1	1	-	-	0	1		open
-800CC5A0	func_800CC5A0		1	1	-	shared D_80127314	1	1		ro-no
+800CBFB0	add__15ObjectNameTablePCcP10GameObject	340					0	0		start
+800CC104	addHash__15ObjectNameTablelP10GameObject	288	0	0	-	-	0	0		no
+800CC224	insertSorted__15ObjectNameTablePP20ObjectNameTable_PairP20ObjectNameTable_Pairl	120	0	0	-	-	0	0		no
+800CC29C	findPair__15ObjectNameTablePCc	188	0	0	-	-	0	0		no
+800CC358	findPairByHash__15ObjectNameTablel	96	0	0	-	-	0	0		no
+800CC3B8	find__15ObjectNameTablePCc	104	0	0	-	-	0	0		no
+800CC420	findByHash__15ObjectNameTablel	32	1	1	-	-	0	0		open
+800CC440	grow__15ObjectNameTable	108	1	1	-	-	0	0		open
+800CC4AC	hash__15ObjectNameTablePCc	84	0	0	-	-	0	0		no
+800CC500	_._15ObjectNameTable	160	1	1	-	-	0	1		open
+800CC5A0	__15ObjectNameTable		1	1	-	shared gObjectNameTableAlt	1	1		ro-no

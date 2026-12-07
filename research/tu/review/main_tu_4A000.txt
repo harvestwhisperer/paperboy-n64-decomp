@@ -1,22 +1,22 @@
 # src/main/tu_4A000  us rom 4A000-4A9C0  vram 80049400-80049DC0  17 functions
 # rodata: 8 labels 80005140-800052E0
-# table _vt.12Unk_800050E8 (tu_49D50, 10 ptrs): func_80049C24 func_80049BC8 func_80049A74 func_80049400 func_8004954C func_800498B8 func_800496DC func_80049790  + elsewhere tu_3F820:1 tu_49D50:1
-# table _vt.12Unk_800051A0 (tu_4A000, 9 ptrs): _._12Unk_800051A0 func_80049C24 func_80049BC8 func_80049A74 func_80049400 func_8004954C func_800498B8 func_800496DC func_80049790
+# table _vt.7PakSlot (tu_49D50, 10 ptrs): mount__13PakFileSystem repair__13PakFileSystem findFile__13PakFileSystemPCc deleteFile__13PakFileSystemPCc deleteFileInfo__13PakFileSystemP8FileInfo getFileCounts__13PakFileSystemPlT1 getFreeBlocks__13PakFileSystemPl getFileInfo__13PakFileSystemlP8FileInfo  + elsewhere tu_3F820:1 tu_49D50:1
+# table _vt.13PakFileSystem (tu_4A000, 9 ptrs): _._13PakFileSystem mount__13PakFileSystem repair__13PakFileSystem findFile__13PakFileSystemPCc deleteFile__13PakFileSystemPCc deleteFileInfo__13PakFileSystemP8FileInfo getFileCounts__13PakFileSystemPlT1 getFreeBlocks__13PakFileSystemPl getFileInfo__13PakFileSystemlP8FileInfo
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_80049400 | 80049400 | 0x14C | - | - | tbl:_vt.12Unk_800050E8 tbl:_vt.12Unk_800051A0 | - | libc tu_477C0 | 1 | - | - | -
-no | func_8004954C | 8004954C | 0x190 | - | - | tbl:_vt.12Unk_800050E8 tbl:_vt.12Unk_800051A0 | - | libc tu_477C0 tu_7FE0 | 1 | - | - | -
-no | func_800496DC | 800496DC | 0xB4 | - | - | tbl:_vt.12Unk_800050E8 tbl:_vt.12Unk_800051A0 | - | tu_477C0 | 1 | - | - | -
-ro-no ro:order da:- | func_80049790 | 80049790 | 0x128 | - | - | tbl:_vt.12Unk_800050E8 tbl:_vt.12Unk_800051A0 | - | libc string tu_477C0 tu_7FE0 | 1 | - | - | -
-no | func_800498B8 | 800498B8 | 0xC8 | - | - | tbl:_vt.12Unk_800050E8 tbl:_vt.12Unk_800051A0 | - | tu_477C0 | 1 | - | - | -
-ro-no ro:order da:- | func_80049980 | 80049980 | 0xF4 | - | func_80049A74 | tu_49A80:1 | - | libc tu_7FE0 | 0 | - | - | -
-no | func_80049A74 | 80049A74 | 0xDC | - | - | tbl:_vt.12Unk_800050E8 tbl:_vt.12Unk_800051A0 | func_80049980 | tu_477C0 | 1 | - | - | -
-ro-no ro:order da:- | func_80049B50 | 80049B50 | 0x8 | - | _._12Unk_800051A0 | tu_49D50:1 | - | - | 0 | - | - | -
-no | func_80049B58 | 80049B58 | 0x70 | - | func_80049BC8 func_80049C24 | tu_49A80:3 tu_AC440:1 tu_AEDE0:1 | - | - | 1 | - | - | -
-no | func_80049BC8 | 80049BC8 | 0x5C | - | - | tbl:_vt.12Unk_800050E8 tbl:_vt.12Unk_800051A0 | func_80049B58 | tu_477C0 | 0 | - | - | -
-no | func_80049C24 | 80049C24 | 0xA0 | - | - | tbl:_vt.12Unk_800050E8 tbl:_vt.12Unk_800051A0 | func_80049B58 | tu_477C0 | 0 | - | - | -
-no | func_80049CC4 | 80049CC4 | 0x48 | - | - | tu_49D50:1 | - | - | 0 | - | - | -
-no | _._12Unk_800051A0 | 80049D0C | 0x48 | - | - | tbl:_vt.12Unk_800051A0 tu_49D50:1 | func_80049B50 | tu_462D0 | 1 | - | - | -
-no | __12Unk_800051A0 | 80049D54 | 0x4C | - | - | tu_49D50:1 | - | libc tu_462D0 | 1 | - | - | -
-open ro:- da:- | func_80049DA0 | 80049DA0 | 0xC | - | - | - | - | - | 0 | - | - | 8: tu_108960 tu_10A650 tu_10FA40 tu_16970 tu_3E8E0 tu_3F820
-no | func_80049DAC | 80049DAC | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | func_80049DB4 | 80049DB4 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_16970 tu_29290 tu_E9AE0
+START | deleteFile__13PakFileSystemPCc | 80049400 | 0x14C | - | - | tbl:_vt.7PakSlot tbl:_vt.13PakFileSystem | - | libc tu_477C0 | 1 | - | - | -
+no | deleteFileInfo__13PakFileSystemP8FileInfo | 8004954C | 0x190 | - | - | tbl:_vt.7PakSlot tbl:_vt.13PakFileSystem | - | libc tu_477C0 tu_7FE0 | 1 | - | - | -
+no | getFreeBlocks__13PakFileSystemPl | 800496DC | 0xB4 | - | - | tbl:_vt.7PakSlot tbl:_vt.13PakFileSystem | - | tu_477C0 | 1 | - | - | -
+ro-no ro:order da:- | getFileInfo__13PakFileSystemlP8FileInfo | 80049790 | 0x128 | - | - | tbl:_vt.7PakSlot tbl:_vt.13PakFileSystem | - | libc string tu_477C0 tu_7FE0 | 1 | - | - | -
+no | getFileCounts__13PakFileSystemPlT1 | 800498B8 | 0xC8 | - | - | tbl:_vt.7PakSlot tbl:_vt.13PakFileSystem | - | tu_477C0 | 1 | - | - | -
+ro-no ro:order da:- | splitPath__13PakFileSystemPCcPcT2 | 80049980 | 0xF4 | - | findFile__13PakFileSystemPCc | tu_49A80:1 | - | libc tu_7FE0 | 0 | - | - | -
+no | findFile__13PakFileSystemPCc | 80049A74 | 0xDC | - | - | tbl:_vt.7PakSlot tbl:_vt.13PakFileSystem | splitPath__13PakFileSystemPCcPcT2 | tu_477C0 | 1 | - | - | -
+ro-no ro:order da:- | detach__13PakFileSystem | 80049B50 | 0x8 | - | _._13PakFileSystem | tu_49D50:1 | - | - | 0 | - | - | -
+no | setStateFromPfsError__13PakFileSysteml | 80049B58 | 0x70 | - | repair__13PakFileSystem mount__13PakFileSystem | tu_49A80:3 tu_AC440:1 tu_AEDE0:1 | - | - | 1 | - | - | -
+no | repair__13PakFileSystem | 80049BC8 | 0x5C | - | - | tbl:_vt.7PakSlot tbl:_vt.13PakFileSystem | setStateFromPfsError__13PakFileSysteml | tu_477C0 | 0 | - | - | -
+no | mount__13PakFileSystem | 80049C24 | 0xA0 | - | - | tbl:_vt.7PakSlot tbl:_vt.13PakFileSystem | setStateFromPfsError__13PakFileSysteml | tu_477C0 | 0 | - | - | -
+no | attach__13PakFileSystemP10PakManagerll | 80049CC4 | 0x48 | - | - | tu_49D50:1 | - | - | 0 | - | - | -
+no | _._13PakFileSystem | 80049D0C | 0x48 | - | - | tbl:_vt.13PakFileSystem tu_49D50:1 | detach__13PakFileSystem | tu_462D0 | 1 | - | - | -
+no | __13PakFileSystem | 80049D54 | 0x4C | - | - | tu_49D50:1 | - | libc tu_462D0 | 1 | - | - | -
+open ro:- da:- | getManager | 80049DA0 | 0xC | - | - | - | - | - | 0 | - | - | 8: tu_108960 tu_10A650 tu_10FA40 tu_16970 tu_3E8E0 tu_3F820
+no | getPfs | 80049DAC | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | hasManager | 80049DB4 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_16970 tu_29290 tu_E9AE0

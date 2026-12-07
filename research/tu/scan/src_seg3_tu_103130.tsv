@@ -1,26 +1,26 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8013AE00	func_8013AE00	464					9	1		start
-8013AFD0	func_8013AFD0	624	1	1	shared _vt.12Unk_8012B5E8	shared D_80148210	21	0		ro-no
-8013B240	func_8013B240	1124	1	1	shared D_8012B47C	shared D_80148210	24	1		ro-no
-8013B6A4	func_8013B6A4	8	0	0	shared _vt.12Unk_8012B5E8	shared D_80148210	1	0		no
-8013B6AC	func_8013B6AC	8	0	0	shared _vt.12Unk_8012B5E8	shared D_80148210	0	0		no
-8013B6B4	func_8013B6B4	8	0	0	shared _vt.12Unk_8012B5E8	shared D_80148210	1	0		no
-8013B6BC	func_8013B6BC	8	0	0	shared _vt.12Unk_8012B5E8	shared D_80148210	1	0		no
-8013B6C4	func_8013B6C4	8	0	0	shared _vt.12Unk_8012B5E8	shared D_80148210	1	0		no
-8013B6CC	func_8013B6CC	8	0	0	shared _vt.12Unk_8012B5E8	shared D_80148210	1	0		no
-8013B6D4	func_8013B6D4	8	0	0	shared _vt.12Unk_8012B5E8	shared D_80148210	1	0		no
-8013B6DC	func_8013B6DC	8	0	0	shared _vt.12Unk_8012B5E8	shared D_80148210	1	0		no
-8013B6E4	func_8013B6E4	8	0	0	shared _vt.12Unk_8012B5E8	shared D_80148210	1	0		no
-8013B6EC	func_8013B6EC	8	0	0	shared _vt.12Unk_8012B5E8	shared D_80148210	1	0		no
-8013B6F4	func_8013B6F4	92	0	0	shared _vt.12Unk_8012B5E8	shared D_80148210	1	1		no
-8013B750	func_8013B750	64	1	1	shared _vt.12Unk_8012B5E8	shared D_80148210	1	0		ro-no
-8013B790	func_8013B790	220	1	1	shared _vt.12Unk_8012B5E8	shared D_80148210	1	0		ro-no
-8013B86C	_._12Unk_8012B5E8	36	0	0	shared _vt.12Unk_8012B5E8	shared D_80148210	1	0		no
-8013B890	__12Unk_8012B5E8	64	1	1	shared _vt.12Unk_8012B5E8	shared D_80148210	1	0		ro-no
-8013B8D0	func_8013B8D0	28	1	1	shared _vt.12Unk_8012B5E8	shared D_80148210	1	0		ro-no
-8013B8EC	func_8013B8EC	96	0	0	shared _vt.12Unk_8012B5E8	shared D_80148210	1	1		no
-8013B94C	func_8013B94C	12	0	0	shared _vt.12Unk_8012B5E8	-	0	0		no
-8013B958	func_8013B958	8	0	0	shared _vt.12Unk_8012B5E8	-	1	0		no
-8013B960	func_8013B960	8	1	1	shared _vt.12Unk_8012B5E8	-	1	0		ro-no
-8013B968	func_8013B968	8	0	0	shared _vt.12Unk_8012B5E8	-	1	0		no
-8013B970	func_8013B970		1	1	shared _vt.12Unk_8012B5E8	-	1	0		ro-no
+8013AE00	render__12UiLevelIntro	464					9	1		start
+8013AFD0	drawHousesToHit__12UiLevelIntroP9LevelInfo	624	1	1	shared _vt.12UiLevelIntro	shared gLevelIntroStartRequest	21	0		ro-no
+8013B240	drawGoalAndTargets__12UiLevelIntro	1124	1	1	shared D_8012B47C	shared gLevelIntroStartRequest	24	1		ro-no
+8013B6A4	advance__12UiLevelIntrol	8	0	0	shared _vt.12UiLevelIntro	shared gLevelIntroStartRequest	1	0		no
+8013B6AC	func_8013B6AC	8	0	0	shared _vt.12UiLevelIntro	shared gLevelIntroStartRequest	0	0		no
+8013B6B4	pressLeft__12UiLevelIntro	8	0	0	shared _vt.12UiLevelIntro	shared gLevelIntroStartRequest	1	0		no
+8013B6BC	pressRight__12UiLevelIntro	8	0	0	shared _vt.12UiLevelIntro	shared gLevelIntroStartRequest	1	0		no
+8013B6C4	func_8013B6C4	8	0	0	shared _vt.12UiLevelIntro	shared gLevelIntroStartRequest	1	0		no
+8013B6CC	func_8013B6CC	8	0	0	shared _vt.12UiLevelIntro	shared gLevelIntroStartRequest	1	0		no
+8013B6D4	func_8013B6D4	8	0	0	shared _vt.12UiLevelIntro	shared gLevelIntroStartRequest	1	0		no
+8013B6DC	func_8013B6DC	8	0	0	shared _vt.12UiLevelIntro	shared gLevelIntroStartRequest	1	0		no
+8013B6E4	pressDown__12UiLevelIntro	8	0	0	shared _vt.12UiLevelIntro	shared gLevelIntroStartRequest	1	0		no
+8013B6EC	pressUp__12UiLevelIntro	8	0	0	shared _vt.12UiLevelIntro	shared gLevelIntroStartRequest	1	0		no
+8013B6F4	select__12UiLevelIntro	92	0	0	shared _vt.12UiLevelIntro	shared gLevelIntroStartRequest	1	1		no
+8013B750	focusOut__12UiLevelIntro	64	1	1	shared _vt.12UiLevelIntro	shared gLevelIntroStartRequest	1	0		ro-no
+8013B790	focusIn__12UiLevelIntro	220	1	1	shared _vt.12UiLevelIntro	shared gLevelIntroStartRequest	1	0		ro-no
+8013B86C	_._12UiLevelIntro	36	0	0	shared _vt.12UiLevelIntro	shared gLevelIntroStartRequest	1	0		no
+8013B890	__12UiLevelIntro	64	1	1	shared _vt.12UiLevelIntro	shared gLevelIntroStartRequest	1	0		ro-no
+8013B8D0	release__12UiLevelIntro	28	1	1	shared _vt.12UiLevelIntro	shared gLevelIntroStartRequest	1	0		ro-no
+8013B8EC	reset__12UiLevelIntro	96	0	0	shared _vt.12UiLevelIntro	shared gLevelIntroStartRequest	1	1		no
+8013B94C	isStarted__12UiLevelIntro	12	0	0	shared _vt.12UiLevelIntro	-	0	0		no
+8013B958	releaseUp__12UiLevelIntro	8	0	0	shared _vt.12UiLevelIntro	-	1	0		no
+8013B960	releaseDown__12UiLevelIntro	8	1	1	shared _vt.12UiLevelIntro	-	1	0		ro-no
+8013B968	releaseLeft__12UiLevelIntro	8	0	0	shared _vt.12UiLevelIntro	-	1	0		no
+8013B970	releaseRight__12UiLevelIntro		1	1	shared _vt.12UiLevelIntro	-	1	0		ro-no

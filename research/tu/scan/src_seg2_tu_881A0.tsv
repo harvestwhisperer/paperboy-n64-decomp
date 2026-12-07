@@ -1,6 +1,6 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800BFDC0	func_800BFDC0	112					0	0		start
-800BFE30	func_800BFE30	44	1	1	-	-	0	0		open
-800BFE5C	func_800BFE5C	164	0	0	-	-	2	0		no
-800BFF00	_._12Unk_800BFF2C	44	1	1	-	-	0	0		open
-800BFF2C	__12Unk_800BFF2C		0	0	-	-	0	0		no
+800BFDC0	end__13SessionRunner	112					0	0		start
+800BFE30	run__13SessionRunner	44	1	1	-	-	0	0		open
+800BFE5C	begin__13SessionRunnerP14GameSubContext	164	0	0	-	-	2	0		no
+800BFF00	_._13SessionRunner	44	1	1	-	-	0	0		open
+800BFF2C	__13SessionRunner		0	0	-	-	0	0		no

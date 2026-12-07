@@ -1,13 +1,13 @@
 #include "common.h"
-#include "types/unk_8012480C.h"
-#include "types/unk_8011C070.h"
-#include "types/unk_8011B00C.h"
-#include "types/unk_8011C0CC.h"
-#include "types/unk_8011C13C.h"
-#include "types/unk_8011C19C.h"
-#include "types/unk_8011C26C.h"
-#include "types/unk_8011C34C.h"
-#include "types/unk_8011CB30.h"
+#include "types/particle_system.h"
+#include "types/effect_database.h"
+#include "types/effect_type4_record.h"
+#include "types/model_effect_record.h"
+#include "types/palette_cycle_record.h"
+#include "types/particle_effect_record.h"
+#include "types/effect_type2_record.h"
+#include "types/trail_effect_record.h"
+#include "types/effect_resources.h"
 #include "types/game.h"
 #include "types/app.h"
 #include "src/main/tu_7FE0.h"
@@ -17,41 +17,41 @@
 #include "src/seg2/tu_90C10.h"
 #include "types/unk_800CAA20.h"
 #include "src/seg2/tu_BCFA0.h"
-#include "types/unk_800F537C.h"
+#include "types/object_desc_db.h"
 #include "src/seg2/tu_CA860.h"
 #include "src/seg2/tu_EB720.h"
 
-// The record's 8-character name (Unk_8011AFC4 0x14).
-static inline char* recordName(Unk_8011AFC4* rec) {
+// The record's 8-character name (EffectRecord 0x14).
+static inline char* recordName(EffectRecord* rec) {
     return (char*)&rec->unk14;
 }
 
-void Unk_8011C070::func_8011B070() {
+void EffectDatabase::releaseAll() {
     u32 i;
 
     for (i = 0; i < count; i++) {
-        Unk_8011AFC4* rec = records[i];
+        EffectRecord* rec = records[i];
         switch (rec->unk1C) {
             case 0x10000:
-                func_8011B824((Unk_8011C2DC*)rec);
+                releaseType1((EffectType1Record*)rec);
                 break;
             case 0x20000:
-                func_8011B814((Unk_8011C26C*)rec);
+                releaseType2((EffectType2Record*)rec);
                 break;
             case 0x30000:
-                func_8011B780((Unk_8011C19C*)rec);
+                releaseParticle((ParticleEffectRecord*)rec);
                 break;
             case 0x70000:
-                func_8011B6B4((Unk_8011C34C*)rec);
+                releaseTrail((TrailEffectRecord*)rec);
                 break;
             case 0x40000:
-                func_8011B6A4((Unk_8011B00C*)rec);
+                releaseType4((EffectType4Record*)rec);
                 break;
             case 0x50000:
-                func_8011B5C4((Unk_8011C0CC*)rec);
+                releaseModel((ModelEffectRecord*)rec);
                 break;
             case 0x60000:
-                func_8011B804((Unk_8011C13C*)rec);
+                releasePaletteCycle((PaletteCycleRecord*)rec);
                 break;
         }
     }
@@ -67,7 +67,7 @@ void Unk_8011C070::func_8011B070() {
 }
 
 // Deletes the records no effect was made from (unk4 clear), filling each gap from the end.
-static inline void purgeUnused(Unk_8011C070* db) {
+static inline void purgeUnused(EffectDatabase* db) {
     u32 i = 0;
 
     while (TRUE) {
@@ -84,109 +84,109 @@ static inline void purgeUnused(Unk_8011C070* db) {
     }
 }
 
-void Unk_8011C070::func_8011B21C() {
+void EffectDatabase::loadUsed() {
     u32 i;
 
-    purgeUnused(this);
+    ::purgeUnused(this);
     for (i = 0; i < count; i++) {
-        Unk_8011AFC4* rec = records[i];
+        EffectRecord* rec = records[i];
         switch (rec->unk1C) {
             case 0x10000:
-                func_8011B82C((Unk_8011C2DC*)rec);
+                loadType1((EffectType1Record*)rec);
                 break;
             case 0x20000:
-                func_8011B81C((Unk_8011C26C*)rec);
+                loadType2((EffectType2Record*)rec);
                 break;
             case 0x30000:
-                func_8011B3E8((Unk_8011C19C*)rec);
+                loadParticle((ParticleEffectRecord*)rec);
                 break;
             case 0x70000:
-                func_8011B4B8((Unk_8011C34C*)rec);
+                loadTrail((TrailEffectRecord*)rec);
                 break;
             case 0x40000:
-                func_8011B6AC((Unk_8011B00C*)rec);
+                loadType4((EffectType4Record*)rec);
                 break;
             case 0x50000:
-                func_8011B618((Unk_8011C0CC*)rec);
+                loadModel((ModelEffectRecord*)rec);
                 break;
             case 0x60000:
-                func_8011B80C((Unk_8011C13C*)rec);
+                loadPaletteCycle((PaletteCycleRecord*)rec);
                 break;
         }
     }
 }
 
 #ifdef NON_MATCHING
-// differs: D_8006AB04 loads and the 20s scheduled differently
-void Unk_8011C070::func_8011B3E8(Unk_8011C19C* rec) {
-    Unk_800B46D8* res = D_801272D0;
+// differs: gGameContextPtr loads and the 20s scheduled differently
+void EffectDatabase::loadParticle(ParticleEffectRecord* rec) {
+    TrackObjManager* res = gTrackObjManager;
     Unk_800CAA20* handle;
 
-    rec->unk10 = (s32)res->func_800C8D94(rec->unk6C);
-    rec->unkC = (s32)D_801272D0->func_800C8FF8(rec->unk6C);
-    handle = (Unk_800CAA20*)res->func_800CAA20(NULL, 0, 0, 0x800, D_8006AB04->unk10);
-    ((Unk_8012480C*)handle->unk3C)->func_80123340((Unk_80123340*)D_8006AB04->unk48->unk6C, D_8006AB04->unk48->unk78, 20, 20);
-    D_80129590->lists[2].func_8011C8D8(handle);
+    rec->unk10 = (s32)res->acquireTextures(rec->unk6C);
+    rec->unkC = (s32)gTrackObjManager->acquireMaterials(rec->unk6C);
+    handle = (Unk_800CAA20*)res->makeTrackObj(NULL, 0, 0, 0x800, gGameContextPtr->unk10);
+    ((ParticleSystem*)handle->unk3C)->init((Unk_80123340*)gGameContextPtr->unk48->unk6C, gGameContextPtr->unk48->unk78, 20, 20);
+    gEffectResources->lists[2].add(handle);
     rec->unk8 = (s32)handle;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_E3450", func_8011B3E8);
+INCLUDE_ASM("src/seg2/tu_E3450", loadParticle__14EffectDatabaseP20ParticleEffectRecord);
 #endif
 
 #ifdef NON_MATCHING
-// differs: saved-register order; D_8006AB04 loads scheduled differently
-void Unk_8011C070::func_8011B4B8(Unk_8011C34C* rec) {
-    Unk_800B46D8* res = D_801272D0;
+// differs: saved-register order; gGameContextPtr loads scheduled differently
+void EffectDatabase::loadTrail(TrailEffectRecord* rec) {
+    TrackObjManager* res = gTrackObjManager;
     u32 i;
 
-    rec->unk10 = (s32)res->func_800C8D94(rec->unk20);
-    rec->unkC = (s32)D_801272D0->func_800C8FF8(rec->unk20);
+    rec->unk10 = (s32)res->acquireTextures(rec->unk20);
+    rec->unkC = (s32)gTrackObjManager->acquireMaterials(rec->unk20);
     rec->handles = new Unk_800CAA20*[rec->count];
     for (i = 0; i < rec->count; i++) {
-        Unk_800CAA20* handle = (Unk_800CAA20*)res->func_800CAA20(NULL, 0, 0, 0x1000, D_8006AB04->unk10);
-        *handle->unk3C = D_8006AB04->unk48->unk6C;
-        D_80129590->lists[5].func_8011C8D8(handle);
+        Unk_800CAA20* handle = (Unk_800CAA20*)res->makeTrackObj(NULL, 0, 0, 0x1000, gGameContextPtr->unk10);
+        *handle->unk3C = gGameContextPtr->unk48->unk6C;
+        gEffectResources->lists[5].add(handle);
         rec->handles[i] = handle;
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_E3450", func_8011B4B8);
+INCLUDE_ASM("src/seg2/tu_E3450", loadTrail__14EffectDatabaseP17TrailEffectRecord);
 #endif
 
-void Unk_8011C070::func_8011B5C4(Unk_8011C0CC* rec) {
+void EffectDatabase::releaseModel(ModelEffectRecord* rec) {
     Unk_800CAA20* handle = (Unk_800CAA20*)rec->unk8;
     rec->unk8 = 0;
-    D_801272D0->func_800CA9D4((Unk_800C87D8*)handle, D_80128710->func_800F5120(rec->unk20), 0, 0);
+    gTrackObjManager->deleteTrackObj((TrackObj*)handle, gObjectDescDb->find(rec->unk20), 0, 0);
 }
 
 #ifdef NON_MATCHING
-// differs: D_8006AB04->unk10 loaded after the 15
-void Unk_8011C070::func_8011B618(Unk_8011C0CC* rec) {
-    Unk_800B46D8* res = D_801272D0;
+// differs: gGameContextPtr->unk10 loaded after the 15
+void EffectDatabase::loadModel(ModelEffectRecord* rec) {
+    TrackObjManager* res = gTrackObjManager;
     Unk_800CAA20* handle;
 
-    handle = (Unk_800CAA20*)res->func_800CAA20(D_80128710->func_800F5120(rec->unk20), 0, 0, 15, D_8006AB04->unk10);
-    D_80129590->lists[1].func_8011C7F4(recordName(rec), handle);
+    handle = (Unk_800CAA20*)res->makeTrackObj(gObjectDescDb->find(rec->unk20), 0, 0, 15, gGameContextPtr->unk10);
+    gEffectResources->lists[1].addNamed(recordName(rec), handle);
     rec->unk8 = (s32)handle;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_E3450", func_8011B618);
+INCLUDE_ASM("src/seg2/tu_E3450", loadModel__14EffectDatabaseP17ModelEffectRecord);
 #endif
 
-void Unk_8011C070::func_8011B6A4(Unk_8011B00C* rec) {
+void EffectDatabase::releaseType4(EffectType4Record* rec) {
 }
 
-void Unk_8011C070::func_8011B6AC(Unk_8011B00C* rec) {
+void EffectDatabase::loadType4(EffectType4Record* rec) {
 }
 
-void Unk_8011C070::func_8011B6B4(Unk_8011C34C* rec) {
-    Unk_800B46D8* res = D_801272D0;
+void EffectDatabase::releaseTrail(TrailEffectRecord* rec) {
+    TrackObjManager* res = gTrackObjManager;
     u32 i;
 
-    res->func_800C8EE8(rec->unk20, (Unk_800034F8*)rec->unk10);
-    res->func_800CA83C(rec->unk20, (Unk_80002BC8*)rec->unkC);
+    res->releaseTextures(rec->unk20, (N64TextureSet*)rec->unk10);
+    res->releaseMaterials(rec->unk20, (N64MaterialSet*)rec->unkC);
     for (i = 0; i < rec->count; i++) {
-        res->func_800CA9D4((Unk_800C87D8*)rec->handles[i], NULL, 0, 0);
+        res->deleteTrackObj((TrackObj*)rec->handles[i], NULL, 0, 0);
         rec->handles[i] = NULL;
     }
     if (rec->handles != NULL) {
@@ -195,45 +195,45 @@ void Unk_8011C070::func_8011B6B4(Unk_8011C34C* rec) {
     rec->handles = NULL;
 }
 
-void Unk_8011C070::func_8011B780(Unk_8011C19C* rec) {
+void EffectDatabase::releaseParticle(ParticleEffectRecord* rec) {
     Unk_800CAA20* handle = (Unk_800CAA20*)rec->unk8;
-    Unk_800B46D8* res = D_801272D0;
+    TrackObjManager* res = gTrackObjManager;
 
     rec->unk8 = 0;
-    res->func_800C8EE8(rec->unk6C, (Unk_800034F8*)rec->unk10);
-    res->func_800CA83C(rec->unk6C, (Unk_80002BC8*)rec->unkC);
-    res->func_800CA9D4((Unk_800C87D8*)handle, NULL, 0, 0);
+    res->releaseTextures(rec->unk6C, (N64TextureSet*)rec->unk10);
+    res->releaseMaterials(rec->unk6C, (N64MaterialSet*)rec->unkC);
+    res->deleteTrackObj((TrackObj*)handle, NULL, 0, 0);
 }
 
-void Unk_8011C070::func_8011B804(Unk_8011C13C* rec) {
+void EffectDatabase::releasePaletteCycle(PaletteCycleRecord* rec) {
 }
 
-void Unk_8011C070::func_8011B80C(Unk_8011C13C* rec) {
+void EffectDatabase::loadPaletteCycle(PaletteCycleRecord* rec) {
 }
 
-void Unk_8011C070::func_8011B814(Unk_8011C26C* rec) {
+void EffectDatabase::releaseType2(EffectType2Record* rec) {
 }
 
-void Unk_8011C070::func_8011B81C(Unk_8011C26C* rec) {
+void EffectDatabase::loadType2(EffectType2Record* rec) {
 }
 
-void Unk_8011C070::func_8011B824(Unk_8011C2DC* rec) {
+void EffectDatabase::releaseType1(EffectType1Record* rec) {
 }
 
-void Unk_8011C070::func_8011B82C(Unk_8011C2DC* rec) {
+void EffectDatabase::loadType1(EffectType1Record* rec) {
 }
 
-void Unk_8011C070::func_8011B834() {
-    purgeUnused(this);
+void EffectDatabase::purgeUnused() {
+    ::purgeUnused(this);
 }
 
 // Grows the record array by 20.
-static inline void growRecords(Unk_8011C070* db) {
-    Unk_8011AFC4** old = db->records;
+static inline void growRecords(EffectDatabase* db) {
+    EffectRecord** old = db->records;
 
-    db->records = new Unk_8011AFC4*[db->capacity + 20];
+    db->records = new EffectRecord*[db->capacity + 20];
     if (db->capacity != 0) {
-        memcpy(db->records, old, db->capacity * sizeof(Unk_8011AFC4*));
+        memcpy(db->records, old, db->capacity * sizeof(EffectRecord*));
         if (old != NULL) {
             delete[] old;
         }
@@ -242,8 +242,8 @@ static inline void growRecords(Unk_8011C070* db) {
 }
 
 // Names a new record and appends it.
-static inline void addRecord(Unk_8011C070* db, Unk_8011AFC4* rec, const char* name) {
-    func_8000D2FC(recordName(rec), name);
+static inline void addRecord(EffectDatabase* db, EffectRecord* rec, const char* name) {
+    Name8_ToBaseName(recordName(rec), name);
     if (db->count == db->capacity) {
         growRecords(db);
     }
@@ -251,78 +251,78 @@ static inline void addRecord(Unk_8011C070* db, Unk_8011AFC4* rec, const char* na
     db->count++;
 }
 
-Unk_8011C2DC* Unk_8011C070::func_8011B8D8(const char* name) {
-    Unk_8011C2DC* rec = new Unk_8011C2DC;
+EffectType1Record* EffectDatabase::addType1(const char* name) {
+    EffectType1Record* rec = new EffectType1Record;
     addRecord(this, rec, name);
     return rec;
 }
 
-Unk_8011C26C* Unk_8011C070::func_8011B9A8(const char* name) {
-    Unk_8011C26C* rec = new Unk_8011C26C;
+EffectType2Record* EffectDatabase::addType2(const char* name) {
+    EffectType2Record* rec = new EffectType2Record;
     addRecord(this, rec, name);
     return rec;
 }
 
-Unk_8011C13C* Unk_8011C070::func_8011BA78(const char* name) {
-    Unk_8011C13C* rec = new Unk_8011C13C;
+PaletteCycleRecord* EffectDatabase::addPaletteCycle(const char* name) {
+    PaletteCycleRecord* rec = new PaletteCycleRecord;
     addRecord(this, rec, name);
     return rec;
 }
 
-Unk_8011C34C* Unk_8011C070::func_8011BB48(const char* name) {
-    Unk_8011C34C* rec = new Unk_8011C34C;
+TrailEffectRecord* EffectDatabase::addTrail(const char* name) {
+    TrailEffectRecord* rec = new TrailEffectRecord;
     addRecord(this, rec, name);
     return rec;
 }
 
-Unk_8011C19C* Unk_8011C070::func_8011BC18(const char* name) {
-    Unk_8011C19C* rec = new Unk_8011C19C;
+ParticleEffectRecord* EffectDatabase::addParticle(const char* name) {
+    ParticleEffectRecord* rec = new ParticleEffectRecord;
     addRecord(this, rec, name);
     return rec;
 }
 
-Unk_8011C0CC* Unk_8011C070::func_8011BCE8(const char* name) {
-    Unk_8011C0CC* rec = new Unk_8011C0CC;
+ModelEffectRecord* EffectDatabase::addModel(const char* name) {
+    ModelEffectRecord* rec = new ModelEffectRecord;
     addRecord(this, rec, name);
     return rec;
 }
 
-Unk_8011B00C* Unk_8011C070::func_8011BDB8(const char* name) {
-    Unk_8011B00C* rec = new Unk_8011B00C;
+EffectType4Record* EffectDatabase::addType4(const char* name) {
+    EffectType4Record* rec = new EffectType4Record;
     addRecord(this, rec, name);
     return rec;
 }
 
-void Unk_8011C070::func_8011BE88(Unk_8011AFC4* rec, const char* name) {
+void EffectDatabase::add(EffectRecord* rec, const char* name) {
     addRecord(this, rec, name);
 }
 
-Unk_8011AFC4* Unk_8011C070::func_8011BF40(const char* name) {
+EffectRecord* EffectDatabase::findByName(const char* name) {
     u32 i;
 
     for (i = 0; i < count; i++) {
-        if (func_8000D374(name, (char*)&records[i]->unk14) == 0) {
+        if (Name8_ICompare(name, (char*)&records[i]->unk14) == 0) {
             return records[i];
         }
     }
     return NULL;
 }
 
-void Unk_8011C070::func_8011BFD4() {
+void EffectDatabase::grow() {
     growRecords(this);
 }
 
-void Unk_8011C070::func_8011C048() {
+void EffectDatabase::init() {
 }
 
 
-Unk_8011C070::~Unk_8011C070() {
-    D_80129580 = NULL;
+EffectDatabase::~EffectDatabase() {
+    gEffectDatabase = NULL;
 }
 
-Unk_8011C070::Unk_8011C070() {
+EffectDatabase::EffectDatabase() {
     records = NULL;
     count = 0;
     capacity = 0;
-    D_80129580 = this;
+    gEffectDatabase = this;
 }

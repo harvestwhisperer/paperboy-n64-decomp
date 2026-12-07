@@ -1,25 +1,25 @@
 # src/seg2/tu_DE960  us rom DE960-DFF08  vram 80116580-80117B28  14 functions
 # rodata: 7 labels 800BC550-800BC5E0
-# table _vt.12Unk_800BC330 (tu_DDCC0, 11 ptrs): func_801178C0 func_80116580 func_80116838 func_80117B20 func_80117948  + elsewhere tu_DBDA0:1 tu_DDCC0:5
-# table _vt.12Unk_800BC390 (tu_DDE30, 11 ptrs): func_801178C0 func_80116580 func_80116838 func_80117B20 func_80117948  + elsewhere tu_DBDA0:1 tu_DDE30:5
-# table _vt.12Unk_800BC418 (tu_DE2B0, 12 ptrs): func_801178C0 func_80116580 func_80116838  + elsewhere tu_DBDA0:1 tu_DE2B0:8
-# table _vt.12Unk_800BC480 (tu_DE740, 11 ptrs): func_801178C0 func_80116580 func_80116838 func_80117B20 func_80117948  + elsewhere tu_DBDA0:1 tu_DE740:5
-# table _vt.12Unk_800BC4E0 (tu_DE8C0, 12 ptrs): func_801178C0 func_80116580 func_80116838  + elsewhere tu_DBDA0:1 tu_DE2B0:4 tu_DE8C0:4
-# table _vt.12Unk_800BC580 (tu_DE960, 11 ptrs): func_80117A6C func_80117A2C func_80117A10 _._12Unk_800BC580 func_80117A88 func_801178C0 func_80116580 func_80116838 func_80117B20 func_80117948  + elsewhere tu_DBDA0:1
-# table _vt.12Unk_800BC5E0 (tu_DFF10, 11 ptrs): func_801178C0 func_80116580 func_80116838 func_80117B20 func_80117948  + elsewhere tu_DBDA0:1 tu_DFF10:5
-# table _vt.12Unk_800BC640 (tu_E0080, 11 ptrs): func_801178C0 func_80116580 func_80116838 func_80117B20 func_80117948  + elsewhere tu_DBDA0:1 tu_E0080:5
+# table _vt.14BspWorldObject (tu_DDCC0, 11 ptrs): collideSphere__11WorldObjectP14GolWorldEntityPfP5Vec3fT3 collide__11WorldObjectP11WorldObjectPfP5Vec3fT3l collideParts__11WorldObjectP11WorldObjectPfP5Vec3fG5Vec3fl isAnimated__11WorldObject showPart__11WorldObjectl  + elsewhere tu_DBDA0:1 tu_DDCC0:5
+# table _vt.17HiddenWorldObject (tu_DDE30, 11 ptrs): collideSphere__11WorldObjectP14GolWorldEntityPfP5Vec3fT3 collide__11WorldObjectP11WorldObjectPfP5Vec3fT3l collideParts__11WorldObjectP11WorldObjectPfP5Vec3fG5Vec3fl isAnimated__11WorldObject showPart__11WorldObjectl  + elsewhere tu_DBDA0:1 tu_DDE30:5
+# table _vt.15AnimWorldObject (tu_DE2B0, 12 ptrs): collideSphere__11WorldObjectP14GolWorldEntityPfP5Vec3fT3 collide__11WorldObjectP11WorldObjectPfP5Vec3fT3l collideParts__11WorldObjectP11WorldObjectPfP5Vec3fG5Vec3fl  + elsewhere tu_DBDA0:1 tu_DE2B0:8
+# table _vt.17StaticWorldObject (tu_DE740, 11 ptrs): collideSphere__11WorldObjectP14GolWorldEntityPfP5Vec3fT3 collide__11WorldObjectP11WorldObjectPfP5Vec3fT3l collideParts__11WorldObjectP11WorldObjectPfP5Vec3fG5Vec3fl isAnimated__11WorldObject showPart__11WorldObjectl  + elsewhere tu_DBDA0:1 tu_DE740:5
+# table _vt.17PlayerWorldObject (tu_DE8C0, 12 ptrs): collideSphere__11WorldObjectP14GolWorldEntityPfP5Vec3fT3 collide__11WorldObjectP11WorldObjectPfP5Vec3fT3l collideParts__11WorldObjectP11WorldObjectPfP5Vec3fG5Vec3fl  + elsewhere tu_DBDA0:1 tu_DE2B0:4 tu_DE8C0:4
+# table _vt.11WorldObject (tu_DE960, 11 ptrs): release__11WorldObject update__11WorldObjectl draw__11WorldObject _._11WorldObject load__11WorldObjectP10ObjectDescUcl collideSphere__11WorldObjectP14GolWorldEntityPfP5Vec3fT3 collide__11WorldObjectP11WorldObjectPfP5Vec3fT3l collideParts__11WorldObjectP11WorldObjectPfP5Vec3fG5Vec3fl isAnimated__11WorldObject showPart__11WorldObjectl  + elsewhere tu_DBDA0:1
+# table _vt.20BillboardWorldObject (tu_DFF10, 11 ptrs): collideSphere__11WorldObjectP14GolWorldEntityPfP5Vec3fT3 collide__11WorldObjectP11WorldObjectPfP5Vec3fT3l collideParts__11WorldObjectP11WorldObjectPfP5Vec3fG5Vec3fl isAnimated__11WorldObject showPart__11WorldObjectl  + elsewhere tu_DBDA0:1 tu_DFF10:5
+# table _vt.20CollisionWorldObject (tu_E0080, 11 ptrs): collideSphere__11WorldObjectP14GolWorldEntityPfP5Vec3fT3 collide__11WorldObjectP11WorldObjectPfP5Vec3fT3l collideParts__11WorldObjectP11WorldObjectPfP5Vec3fG5Vec3fl isAnimated__11WorldObject showPart__11WorldObjectl  + elsewhere tu_DBDA0:1 tu_E0080:5
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_80116580 | 80116580 | 0x2B8 | - | - | tbl:_vt.12Unk_800BC330 tbl:_vt.12Unk_800BC390 tbl:_vt.12Unk_800BC418 tbl:_vt.12Unk_800BC480 tbl:_vt.12Unk_800BC4E0 tbl:_vt.12Unk_800BC580 tbl:_vt.12Unk_800BC5E0 tbl:_vt.12Unk_800BC640 | func_80116CD8 func_80117844 | tu_8FDA0 | 0 | - | - | -
-no | func_80116838 | 80116838 | 0x4A0 | - | - | tbl:_vt.12Unk_800BC330 tbl:_vt.12Unk_800BC390 tbl:_vt.12Unk_800BC418 tbl:_vt.12Unk_800BC480 tbl:_vt.12Unk_800BC4E0 tbl:_vt.12Unk_800BC580 tbl:_vt.12Unk_800BC5E0 tbl:_vt.12Unk_800BC640 | func_80116CD8 func_80117844 | tu_8FDA0 | 2 | - | - | -
-no | func_80116CD8 | 80116CD8 | 0xB6C | - | func_80116580 func_80116838 | - | - | tu_E2C0 | 4 | - | - | -
-no | func_80117844 | 80117844 | 0x7C | - | func_80116580 func_80116838 | - | - | - | 0 | - | - | -
-open+ ro:ok da:- | func_801178C0 | 801178C0 | 0x34 | - | - | tbl:_vt.12Unk_800BC330 tbl:_vt.12Unk_800BC390 tbl:_vt.12Unk_800BC418 tbl:_vt.12Unk_800BC480 tbl:_vt.12Unk_800BC4E0 tbl:_vt.12Unk_800BC580 tbl:_vt.12Unk_800BC5E0 tbl:_vt.12Unk_800BC640 | - | - | 0 | - | - | -
-no | func_801178F4 | 801178F4 | 0x54 | - | - | tu_C2F00:1 | - | - | 0 | - | - | -
-no | func_80117948 | 80117948 | 0xC8 | - | - | tbl:_vt.12Unk_800BC330 tbl:_vt.12Unk_800BC390 tbl:_vt.12Unk_800BC480 tbl:_vt.12Unk_800BC580 tbl:_vt.12Unk_800BC5E0 tbl:_vt.12Unk_800BC640 tu_DE2B0:1 | - | - | 0 | - | - | -
-open+ ro:ok da:- | func_80117A10 | 80117A10 | 0x1C | - | - | tbl:_vt.12Unk_800BC580 | - | tu_DBDA0 | 0 | - | - | -
-no | func_80117A2C | 80117A2C | 0x40 | - | - | tbl:_vt.12Unk_800BC580 | - | tu_8FDA0 tu_DBDA0 | 0 | - | - | -
-no | func_80117A6C | 80117A6C | 0x1C | - | - | tbl:_vt.12Unk_800BC580 tu_DDCC0:1 tu_DDE30:1 tu_DE2B0:1 tu_DE740:1 tu_DFF10:1 tu_E0080:1 | - | tu_DBDA0 | 0 | - | - | 1: tu_E1460
-no | func_80117A88 | 80117A88 | 0x28 | - | - | tbl:_vt.12Unk_800BC580 tu_DDCC0:1 tu_DDE30:1 tu_DE2B0:1 tu_DE740:1 tu_DFF10:1 tu_E0080:1 | - | tu_DBDA0 | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_800BC580 da:- | _._12Unk_800BC580 | 80117AB0 | 0x24 | - | - | tbl:_vt.12Unk_800BC580 tu_DDCC0:1 tu_DDE30:1 tu_DE2B0:1 tu_DE740:1 tu_DFF10:1 tu_E0080:1 | - | tu_DBDA0 | 1 | - | - | -
-no | __12Unk_800BC580 | 80117AD4 | 0x4C | - | - | tu_DDCC0:1 tu_DDE30:1 tu_DE2B0:1 tu_DE740:1 tu_DFF10:1 tu_E0080:1 | - | tu_DBDA0 | 1 | - | - | -
-open ro:- da:- | func_80117B20 | 80117B20 | 0x8 | - | - | tbl:_vt.12Unk_800BC330 tbl:_vt.12Unk_800BC390 tbl:_vt.12Unk_800BC480 tbl:_vt.12Unk_800BC580 tbl:_vt.12Unk_800BC5E0 tbl:_vt.12Unk_800BC640 | - | - | 0 | - | - | -
+START | collide__11WorldObjectP11WorldObjectPfP5Vec3fT3l | 80116580 | 0x2B8 | - | - | tbl:_vt.14BspWorldObject tbl:_vt.17HiddenWorldObject tbl:_vt.15AnimWorldObject tbl:_vt.17StaticWorldObject tbl:_vt.17PlayerWorldObject tbl:_vt.11WorldObject tbl:_vt.20BillboardWorldObject tbl:_vt.20CollisionWorldObject | Obb_Intersect Obb_Make | tu_8FDA0 | 0 | - | - | -
+no | collideParts__11WorldObjectP11WorldObjectPfP5Vec3fG5Vec3fl | 80116838 | 0x4A0 | - | - | tbl:_vt.14BspWorldObject tbl:_vt.17HiddenWorldObject tbl:_vt.15AnimWorldObject tbl:_vt.17StaticWorldObject tbl:_vt.17PlayerWorldObject tbl:_vt.11WorldObject tbl:_vt.20BillboardWorldObject tbl:_vt.20CollisionWorldObject | Obb_Intersect Obb_Make | tu_8FDA0 | 2 | - | - | -
+no | Obb_Intersect | 80116CD8 | 0xB6C | - | collide__11WorldObjectP11WorldObjectPfP5Vec3fT3l collideParts__11WorldObjectP11WorldObjectPfP5Vec3fG5Vec3fl | - | - | tu_E2C0 | 4 | - | - | -
+no | Obb_Make | 80117844 | 0x7C | - | collide__11WorldObjectP11WorldObjectPfP5Vec3fT3l collideParts__11WorldObjectP11WorldObjectPfP5Vec3fG5Vec3fl | - | - | - | 0 | - | - | -
+open+ ro:ok da:- | collideSphere__11WorldObjectP14GolWorldEntityPfP5Vec3fT3 | 801178C0 | 0x34 | - | - | tbl:_vt.14BspWorldObject tbl:_vt.17HiddenWorldObject tbl:_vt.15AnimWorldObject tbl:_vt.17StaticWorldObject tbl:_vt.17PlayerWorldObject tbl:_vt.11WorldObject tbl:_vt.20BillboardWorldObject tbl:_vt.20CollisionWorldObject | - | - | 0 | - | - | -
+no | setMaterialTable__11WorldObjectPv | 801178F4 | 0x54 | - | - | tu_C2F00:1 | - | - | 0 | - | - | -
+no | showPart__11WorldObjectl | 80117948 | 0xC8 | - | - | tbl:_vt.14BspWorldObject tbl:_vt.17HiddenWorldObject tbl:_vt.17StaticWorldObject tbl:_vt.11WorldObject tbl:_vt.20BillboardWorldObject tbl:_vt.20CollisionWorldObject tu_DE2B0:1 | - | - | 0 | - | - | -
+open+ ro:ok da:- | draw__11WorldObject | 80117A10 | 0x1C | - | - | tbl:_vt.11WorldObject | - | tu_DBDA0 | 0 | - | - | -
+no | update__11WorldObjectl | 80117A2C | 0x40 | - | - | tbl:_vt.11WorldObject | - | tu_8FDA0 tu_DBDA0 | 0 | - | - | -
+no | release__11WorldObject | 80117A6C | 0x1C | - | - | tbl:_vt.11WorldObject tu_DDCC0:1 tu_DDE30:1 tu_DE2B0:1 tu_DE740:1 tu_DFF10:1 tu_E0080:1 | - | tu_DBDA0 | 0 | - | - | 1: tu_E1460
+no | load__11WorldObjectP10ObjectDescUcl | 80117A88 | 0x28 | - | - | tbl:_vt.11WorldObject tu_DDCC0:1 tu_DDE30:1 tu_DE2B0:1 tu_DE740:1 tu_DFF10:1 tu_E0080:1 | - | tu_DBDA0 | 0 | - | - | -
+ro-no ro:shared _vt.11WorldObject da:- | _._11WorldObject | 80117AB0 | 0x24 | - | - | tbl:_vt.11WorldObject tu_DDCC0:1 tu_DDE30:1 tu_DE2B0:1 tu_DE740:1 tu_DFF10:1 tu_E0080:1 | - | tu_DBDA0 | 1 | - | - | -
+no | __11WorldObject | 80117AD4 | 0x4C | - | - | tu_DDCC0:1 tu_DDE30:1 tu_DE2B0:1 tu_DE740:1 tu_DFF10:1 tu_E0080:1 | - | tu_DBDA0 | 1 | - | - | -
+open ro:- da:- | isAnimated__11WorldObject | 80117B20 | 0x8 | - | - | tbl:_vt.14BspWorldObject tbl:_vt.17HiddenWorldObject tbl:_vt.17StaticWorldObject tbl:_vt.11WorldObject tbl:_vt.20BillboardWorldObject tbl:_vt.20CollisionWorldObject | - | - | 0 | - | - | -

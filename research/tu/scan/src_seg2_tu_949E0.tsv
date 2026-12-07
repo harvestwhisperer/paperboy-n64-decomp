@@ -1,6 +1,6 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800CC600	func_800CC600	44					0	0		start
-800CC62C	func_800CC62C	32	0	0	-	-	0	0		no
-800CC64C	func_800CC64C	52	0	0	-	-	0	0		no
-800CC680	_._12Unk_800CC6AC	44	1	1	-	-	0	1		open
-800CC6AC	func_800CC6AC		0	0	-	shared D_80127320	0	1		no
+800CC600	indexOf__6IdListl	44					0	0		start
+800CC62C	add__6IdListl	32	0	0	-	-	0	0		no
+800CC64C	reset__6IdList	52	0	0	-	-	0	0		no
+800CC680	_._6IdList	44	1	1	-	-	0	1		open
+800CC6AC	__6IdList		0	0	-	shared gIdList	0	1		no

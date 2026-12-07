@@ -1,5 +1,5 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8010D280	func_8010D280	1276					7	1		start
-8010D77C	_._12Unk_800BB598	36	0	0	shared _vt.12Unk_800BB598	-	1	0		no
-8010D7A0	__12Unk_800BB598	72	1	1	shared _vt.12Unk_800BB598	-	1	0		ro-no
-8010D7E8	func_8010D7E8		0	0	shared _vt.12Unk_800BB598	-	3	0		no
+8010D280	update__13FallingMotionl	1276					7	1		start
+8010D77C	_._13FallingMotion	36	0	0	shared _vt.13FallingMotion	-	1	0		no
+8010D7A0	__13FallingMotion	72	1	1	shared _vt.13FallingMotion	-	1	0		ro-no
+8010D7E8	begin__13FallingMotion		0	0	shared _vt.13FallingMotion	-	3	0		no

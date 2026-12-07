@@ -5,10 +5,10 @@
 #include "types/surface/color.h"
 
 extern "C" {
-// The three colours slot 11 hands to func_80118C3C.
-extern const ColorRGBA D_800BCAF0;
-extern const ColorRGBA D_800BCAF4;
-extern const ColorRGBA D_800BCAF8;
+// The three colours slot 11 hands to setColors.
+extern const ColorRGBA gTrailColor0;
+extern const ColorRGBA gTrailColor1;
+extern const ColorRGBA gTrailColor2;
 }
 
 #endif

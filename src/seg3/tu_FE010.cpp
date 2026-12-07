@@ -1,44 +1,44 @@
 #include "common.h"
-#include "types/unk_80129F60.h"
-#include "types/unk_800BC418.h"
-#include "types/unk_800C6CA0.h"
-#include "types/unk_800C87D8.h"
-#include "types/unk_80001820.h"
-#include "types/unk_801158A8.h"
+#include "types/menu_slider.h"
+#include "types/anim_world_object.h"
+#include "types/odb_file.h"
+#include "types/track_obj.h"
+#include "types/gol_animated_entity.h"
+#include "types/text_renderer.h"
 #include "src/seg2/tu_DBE20.h"
 
 INCLUDE_RODATA("src/seg3/tu_FE010", D_80129F40);
 
 // Steps the value; when it moved (or `changed` is set) poses the model at that share of its
 // animation 0x4D.
-void Unk_80129F60::func_80135CE0() {
+void MenuSlider::stepAndPose() {
     if (step != 0 || changed) {
-        func_80135EA0();
-        Unk_80000FA0* anims = obj->obj->anims;
-        s32 anim = ((Unk_800BC418*)obj)->data->func_800EB424(0x4D);
+        applyStep();
+        GolAnimationTable* anims = obj->obj->anims;
+        s32 anim = ((AnimWorldObject*)obj)->data->indexOf(0x4D);
         s32 first = 0;
-        if (anim >= first && anim < anims->func_80011864()) {
-            u32 frames = anims->func_8001175C(anim);
-            u32 frame = func_80135E84() / 100.0f * (frames - 1) * 33.0f;
+        if (anim >= first && anim < anims->getAnimCount()) {
+            u32 frames = anims->getFrameCount(anim);
+            u32 frame = getSliderValue() / 100.0f * (frames - 1) * 33.0f;
             obj->obj->animEntity->flags |= 0x10000;
-            obj->obj->animEntity->func_8001FD7C(anim, frame);
-            obj->obj->animEntity->vfunc24(0);
+            obj->obj->animEntity->setAnimAt(anim, frame);
+            obj->obj->animEntity->poseSkeleton(0);
             obj->obj->animEntity->flags &= ~0x10000;
         }
         changed = 0;
     }
 }
 
-u8 Unk_80129F60::func_80135E84() {
+u8 MenuSlider::getSliderValue() {
     return value;
 }
 
-void Unk_80129F60::func_80135E90(s8 v) {
+void MenuSlider::setSliderValue(s8 v) {
     value = v;
     changed = 1;
 }
 
-void Unk_80129F60::func_80135EA0() {
+void MenuSlider::applyStep() {
     value += step;
     if (value < 0) {
         value = 0;
@@ -48,49 +48,49 @@ void Unk_80129F60::func_80135EA0() {
     }
 }
 
-void Unk_80129F60::vfunc62() {
+void MenuSlider::select() {
 }
 
-void Unk_80129F60::vfunc61() {
+void MenuSlider::focusOut() {
     focused = 0;
 }
 
-void Unk_80129F60::vfunc60() {
+void MenuSlider::focusIn() {
     focused = 1;
     changed = 0;
-    vfunc44(0xEC);
+    playSound(0xEC);
 }
 
-INCLUDE_RODATA("src/seg3/tu_FE010", _vt.12Unk_80129F60);
+INCLUDE_RODATA("src/seg3/tu_FE010", _vt.10MenuSlider);
 
-Unk_80129F60::~Unk_80129F60() {
+MenuSlider::~MenuSlider() {
 }
 
-Unk_80129F60::Unk_80129F60() {
+MenuSlider::MenuSlider() {
     value = 50;
     step = 0;
     focused = 0;
 }
 
-void Unk_80129F60::vfunc24() {
-    Unk_800B7570::vfunc24();
+void MenuSlider::release() {
+    UiElement::release();
 }
 
-void Unk_80129F60::vfunc26(s32 dt) {
-    func_80135CE0();
-    obj->vfunc3(dt);
+void MenuSlider::advance(s32 dt) {
+    stepAndPose();
+    obj->update(dt);
 }
 
-void Unk_80129F60::vfunc57() {
-    Unk_800B7570::vfunc57();
+void MenuSlider::reset() {
+    UiElement::reset();
     obj->obj->animEntity->flags &= ~0x10000;
 }
 
 // Draws the item, then its caption: colour 5 and larger while focused.
-s32 Unk_80129F60::vfunc27() {
-    Unk_800B7570::vfunc27();
-    Unk_800F1B78_Props* desc = props;
-    Unk_801158A8* text = D_80129060;
+s32 MenuSlider::render() {
+    UiElement::render();
+    ObjectRecord_Props* desc = props;
+    TextRenderer* text = gTextRenderer;
     if (desc != NULL) {
         if (focused) {
             text->unkC = 1;
@@ -101,55 +101,55 @@ s32 Unk_80129F60::vfunc27() {
             text->unk14 = 1;
             text->scale = 1.0f;
         }
-        text->func_801156B4(desc->text, this, 3.0f, 1.5f, 1.5f);
+        text->draw(desc->text, this, 3.0f, 1.5f, 1.5f);
     }
     return 0;
 }
 
-s8 Unk_80129F60::func_801360C4() {
+s8 MenuSlider::getStep() {
     return step;
 }
 
-void Unk_80129F60::vfunc74() {
+void MenuSlider::vfunc74() {
 }
 
-void Unk_80129F60::vfunc73() {
+void MenuSlider::vfunc73() {
 }
 
-void Unk_80129F60::vfunc72() {
+void MenuSlider::vfunc72() {
 }
 
-void Unk_80129F60::vfunc71() {
+void MenuSlider::vfunc71() {
 }
 
-void Unk_80129F60::vfunc68() {
+void MenuSlider::releaseUp() {
 }
 
-s32 Unk_80129F60::vfunc67() {
+s32 MenuSlider::pressUp() {
     return 1;
 }
 
-void Unk_80129F60::vfunc70() {
+void MenuSlider::releaseDown() {
 }
 
-s32 Unk_80129F60::vfunc69() {
+s32 MenuSlider::pressDown() {
     return 1;
 }
 
-void Unk_80129F60::vfunc66() {
+void MenuSlider::releaseLeft() {
 }
 
-void Unk_80129F60::vfunc64() {
+void MenuSlider::releaseRight() {
 }
 
-s32 Unk_80129F60::vfunc65() {
+s32 MenuSlider::pressLeft() {
     return 1;
 }
 
-s32 Unk_80129F60::vfunc63() {
+s32 MenuSlider::pressRight() {
     return 1;
 }
 
-void Unk_80129F60::func_80136130(s8 s) {
+void MenuSlider::setStep(s8 s) {
     step = s;
 }

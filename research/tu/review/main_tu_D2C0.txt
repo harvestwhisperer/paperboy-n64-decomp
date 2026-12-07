@@ -1,36 +1,36 @@
 # src/main/tu_D2C0  us rom D2C0-D730  vram 8000C6C0-8000CB30  30 functions
 # rodata: 2 labels 80000A60-80000B70
-# table _vt.6GolApp (tu_D2C0, 15 ptrs): _._6GolApp func_8000C780 func_8000C71C  + elsewhere tu_109C0:12
+# table _vt.6GolApp (tu_D2C0, 15 ptrs): _._6GolApp swapBuffers__6GolApp setDisplayMode__6GolAppllll  + elsewhere tu_109C0:12
 # table D_80000AE0 (tu_D2C0, 16 ptrs): func_8000CB14  + elsewhere tu_43DD0:9 tu_49630:6
-# table _vt.12Unk_80000B78 (tu_D730, 15 ptrs): func_8000C780 func_8000C71C  + elsewhere tu_D730:13
+# table _vt.6N64App (tu_D730, 15 ptrs): swapBuffers__6GolApp setDisplayMode__6GolAppllll  + elsewhere tu_D730:13
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_8000C6C0 | 8000C6C0 | 0x5C | - | - | - | - | tu_455F0 | 0 | - | - | -
-no | func_8000C71C | 8000C71C | 0x30 | - | - | tbl:_vt.6GolApp tbl:_vt.12Unk_80000B78 | - | - | 0 | - | - | -
+START | closeArchives__6GolApp | 8000C6C0 | 0x5C | - | - | - | - | tu_455F0 | 0 | - | - | -
+no | setDisplayMode__6GolAppllll | 8000C71C | 0x30 | - | - | tbl:_vt.6GolApp tbl:_vt.6N64App | - | - | 0 | - | - | -
 no | func_8000C74C | 8000C74C | 0x34 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_8000C780 | 8000C780 | 0x2C | - | - | tbl:_vt.6GolApp tbl:_vt.12Unk_80000B78 | - | - | 0 | - | - | -
-no | func_8000C7AC | 8000C7AC | 0x28 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | swapBuffers__6GolApp | 8000C780 | 0x2C | - | - | tbl:_vt.6GolApp tbl:_vt.6N64App | - | - | 0 | - | - | -
+no | releaseDisplay__6GolApp | 8000C7AC | 0x28 | - | - | - | - | - | 0 | - | - | -
 no | _._6GolApp | 8000C7D4 | 0x10C | - | - | tbl:_vt.6GolApp tu_D730:1 | - | tu_4BF70 | 1 | - | - | -
 ro-no ro:shared _vt.6GolApp da:- | __6GolApp | 8000C8E0 | 0xD8 | - | - | tu_D730:1 | - | tu_455F0 tu_49630 | 2 | - | - | -
-no | func_8000C9B8 | 8000C9B8 | 0x40 | - | - | - | - | - | 0 | - | - | -
-no | func_8000C9F8 | 8000C9F8 | 0xC | - | - | - | - | - | 0 | - | - | 12: tu_10FA40 tu_16970 tu_17440 tu_17880 tu_21B40 tu_3D5E0
-no | func_8000CA04 | 8000CA04 | 0x20 | - | - | - | - | - | 0 | - | - | -
+no | reset__6GolApp | 8000C9B8 | 0x40 | - | - | - | - | - | 0 | - | - | -
+no | getFlags__6GolApp | 8000C9F8 | 0xC | - | - | - | - | - | 0 | - | - | 12: tu_10FA40 tu_16970 tu_17440 tu_17880 tu_21B40 tu_3D5E0
+no | getArchive__6GolAppl | 8000CA04 | 0x20 | - | - | - | - | - | 0 | - | - | -
 no | func_8000CA24 | 8000CA24 | 0x14 | - | - | - | - | - | 0 | - | - | 1: tu_25B30
 no | func_8000CA38 | 8000CA38 | 0x10 | - | - | - | - | - | 0 | - | - | -
 no | func_8000CA48 | 8000CA48 | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_25B30
-no | func_8000CA54 | 8000CA54 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_10B520 tu_94AA0 tu_F5C80
+no | getArchiveCount__6GolApp | 8000CA54 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_10B520 tu_94AA0 tu_F5C80
 ro-no ro:shared D_80000AE0 da:- | func_8000CA60 | 8000CA60 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | func_8000CA6C | 8000CA6C | 0xC | - | - | - | - | - | 0 | - | - | -
 no | func_8000CA78 | 8000CA78 | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_25B30
-no | func_8000CA84 | 8000CA84 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | func_8000CA8C | 8000CA8C | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_D1840
-no | func_8000CA98 | 8000CA98 | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_85BC0
-no | func_8000CAA4 | 8000CAA4 | 0xC | - | - | - | - | - | 0 | - | - | 2: tu_41CE0 tu_BFF50
-ro-no ro:shared D_80000AE0 da:- | func_8000CAB0 | 8000CAB0 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_10B520 tu_94AA0 tu_A2C70 tu_BFF50 tu_F5C80
-no | func_8000CABC | 8000CABC | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_94AA0 tu_A2C70 tu_BFF50
-no | func_8000CAC8 | 8000CAC8 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_10B520 tu_3DE40 tu_94AA0 tu_A2C70 tu_BFF50
-no | func_8000CAD4 | 8000CAD4 | 0xC | - | - | - | - | - | 0 | - | - | 4: tu_94AA0 tu_A2C70 tu_AFA30 tu_BFF50
+no | setMaxFrameTicks__6GolAppl | 8000CA84 | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | getMaxFrameTicks__6GolApp | 8000CA8C | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_D1840
+no | getFrameTicks__6GolApp | 8000CA98 | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_85BC0
+no | getTimeStamp__6GolApp | 8000CAA4 | 0xC | - | - | - | - | - | 0 | - | - | 2: tu_41CE0 tu_BFF50
+ro-no ro:shared D_80000AE0 da:- | getRenderDevice__6GolApp | 8000CAB0 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_10B520 tu_94AA0 tu_A2C70 tu_BFF50 tu_F5C80
+no | getRenderSurface__6GolApp | 8000CABC | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_94AA0 tu_A2C70 tu_BFF50
+no | getDrawState__6GolApp | 8000CAC8 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_10B520 tu_3DE40 tu_94AA0 tu_A2C70 tu_BFF50
+no | getPlatform__6GolApp | 8000CAD4 | 0xC | - | - | - | - | - | 0 | - | - | 4: tu_94AA0 tu_A2C70 tu_AFA30 tu_BFF50
 ro-no ro:shared D_80000AE0 da:- | func_8000CAE0 | 8000CAE0 | 0x10 | - | - | - | - | - | 0 | - | - | -
 ro-no ro:shared D_80000AE0 da:- | func_8000CAF0 | 8000CAF0 | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_43DD0
-no | func_8000CAFC | 8000CAFC | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_25B30 tu_3D370 tu_43DD0
-no | func_8000CB08 | 8000CB08 | 0xC | - | - | - | - | - | 0 | - | - | 2: tu_25B30 tu_3D370
+no | isDisplayOpen__6GolApp | 8000CAFC | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_25B30 tu_3D370 tu_43DD0
+no | isOpen__6GolApp | 8000CB08 | 0xC | - | - | - | - | - | 0 | - | - | 2: tu_25B30 tu_3D370
 no | func_8000CB14 | 8000CB14 | 0x1C | - | - | tbl:D_80000AE0 | - | tu_49630 | 0 | - | - | 7: tu_1BE30 tu_3DE40 tu_3E8E0 tu_3EE50 tu_3F820 tu_465A0

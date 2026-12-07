@@ -1,19 +1,19 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80019E60	func_80019E60	424					0	0		start
-8001A008	func_8001A008	1128	0	0	-	-	0	0		no
-8001A470	func_8001A470	1956	1	1	-	-	0	0		open
-8001AC14	func_8001AC14	300	0	0	-	-	0	0		no
-8001AD40	func_8001AD40	44	1	1	-	-	0	0		open
-8001AD6C	func_8001AD6C	52	0	0	-	-	0	0		no
-8001ADA0	func_8001ADA0	128	1	1	-	-	0	0		open
-8001AE20	func_8001AE20	52	1	1	-	-	0	0		open
-8001AE54	func_8001AE54	80	0	0	-	-	0	0		no
-8001AEA4	func_8001AEA4	28	0	0	-	-	1	0		no
+80019E60	load__12TiledSurface	424					0	0		start
+8001A008	computeGrid__12TiledSurface	1128	0	0	-	-	0	0		no
+8001A470	computeGridPow2__12TiledSurface	1956	1	1	-	-	0	0		open
+8001AC14	setupTiles__12TiledSurface	300	0	0	-	-	0	0		no
+8001AD40	_GLOBAL_.I.gBmpReader	44	1	1	-	-	0	0		open
+8001AD6C	_GLOBAL_.D.gBmpReader	52	0	0	-	-	0	0		no
+8001ADA0	pickTileSize__12TiledSurfaceUlUlUl	128	1	1	-	-	0	0		open
+8001AE20	roundUpPow2__12TiledSurfaceUl	52	1	1	-	-	0	0		open
+8001AE54	clear__12TiledSurface	80	0	0	-	-	0	0		no
+8001AEA4	reset__12TiledSurface	28	0	0	-	-	1	0		no
 8001AEC0	_._12TiledSurface	80	1	1	shared _vt.12TiledSurface	-	1	0		ro-no
 8001AF10	__12TiledSurface	84	1	1	shared _vt.12TiledSurface	-	1	0		ro-no
-8001AF64	func_8001AF64	24	0	0	-	-	0	0		no
-8001AF7C	func_8001AF7C	24	0	0	-	-	0	0		no
-8001AF94	func_8001AF94	48	0	0	-	-	0	0		no
+8001AF64	getColor__12TiledSurfaceP9ColorRGBA	24	0	0	-	-	0	0		no
+8001AF7C	setColor__12TiledSurfaceP9ColorRGBA	24	0	0	-	-	0	0		no
+8001AF94	getTileSize__12TiledSurfaceUlUlPlT3	48	0	0	-	-	0	0		no
 8001AFC4	func_8001AFC4	44	0	0	-	-	0	0		no
 8001AFF0	func_8001AFF0	24	1	1	-	-	0	0		open
 8001B008	func_8001B008	24	0	0	-	-	0	0		no
@@ -26,22 +26,22 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8001B088	func_8001B088	12	0	0	-	-	0	0		no
 8001B094	func_8001B094	12	0	0	-	-	0	0		no
 8001B0A0	func_8001B0A0	16	1	1	-	-	0	0		open
-8001B0B0	func_8001B0B0	12	1	1	-	-	0	0		open
-8001B0BC	func_8001B0BC	40	0	0	-	-	0	0		no
-8001B0E4	func_8001B0E4	12	0	0	-	-	0	0		no
-8001B0F0	func_8001B0F0	8	1	1	-	-	0	0		open
-8001B0F8	func_8001B0F8	36	0	0	-	-	0	0		no
-8001B11C	func_8001B11C	36	0	0	-	-	0	0		no
-8001B140	func_8001B140	12	1	1	-	-	0	0		open
-8001B14C	func_8001B14C	12	0	0	-	-	0	0		no
-8001B158	func_8001B158	12	0	0	-	-	0	0		no
-8001B164	func_8001B164	12	0	0	-	-	0	0		no
+8001B0B0	isLoaded__12TiledSurface	12	1	1	-	-	0	0		open
+8001B0BC	getName__12TiledSurfacePc	40	0	0	-	-	0	0		no
+8001B0E4	getFlags__12TiledSurface	12	0	0	-	-	0	0		no
+8001B0F0	getFormat__12TiledSurface	8	1	1	-	-	0	0		open
+8001B0F8	getAvgTileHeight__12TiledSurface	36	0	0	-	-	0	0		no
+8001B11C	getAvgTileWidth__12TiledSurface	36	0	0	-	-	0	0		no
+8001B140	getTotalHeight__12TiledSurface	12	1	1	-	-	0	0		open
+8001B14C	getTotalWidth__12TiledSurface	12	0	0	-	-	0	0		no
+8001B158	getColCount__12TiledSurface	12	0	0	-	-	0	0		no
+8001B164	getRowCount__12TiledSurface	12	0	0	-	-	0	0		no
 8001B170	func_8001B170	16	1	1	-	-	0	0		open
-8001B180	func_8001B180	20	1	1	-	-	0	0		open
-8001B194	func_8001B194	20	0	0	-	-	0	0		no
-8001B1A8	func_8001B1A8	24	0	0	-	-	0	0		no
-8001B1C0	func_8001B1C0	16	1	1	-	-	0	0		open
-8001B1D0	func_8001B1D0	8	1	1	-	-	0	0		open
-8001B1D8	func_8001B1D8	40	0	0	-	-	0	0		no
-8001B200	func_8001B200	32	1	1	-	-	0	0		open
-8001B220	func_8001B220		1	1	-	-	0	0		open
+8001B180	useTga__12TiledSurface	20	1	1	-	-	0	0		open
+8001B194	useBmp__12TiledSurface	20	0	0	-	-	0	0		no
+8001B1A8	getColorKey__12TiledSurfaceP9ColorRGBA	24	0	0	-	-	0	0		no
+8001B1C0	isColorKeyed__12TiledSurface	16	1	1	-	-	0	0		open
+8001B1D0	setDevice__12TiledSurfaceP15GolRenderDevice	8	1	1	-	-	0	0		open
+8001B1D8	setName__12TiledSurfaceP15GolResourceName	40	0	0	-	-	0	0		no
+8001B200	setColorKey__12TiledSurfaceP9ColorRGBA	32	1	1	-	-	0	0		open
+8001B220	setTexFlags__12TiledSurfaceUs		1	1	-	-	0	0		open

@@ -1,7 +1,7 @@
 #include "common.h"
-#include "types/unk_80134CFC.h"
-#include "types/unk_80135CAC.h"
-#include "types/unk_8012D0D0.h"
+#include "types/particle_emitter.h"
+#include "types/emitter_desc.h"
+#include "types/material_anim.h"
 #include "src/main/tu_DD50.h"
 
 static inline void vec3_cross(Vec3f* a, Vec3f* b, Vec3f* out) {
@@ -11,7 +11,7 @@ static inline void vec3_cross(Vec3f* a, Vec3f* b, Vec3f* out) {
 }
 
 // Orients the emitter: forward along `forward`, up along the part of `up` normal to it.
-void Unk_80134CFC::func_801346D0(Vec3f* forward, Vec3f* up) {
+void ParticleEmitter::orient(Vec3f* forward, Vec3f* up) {
     Vec3f f;
     Vec3f side;
     Vec3f u;
@@ -41,27 +41,27 @@ void Unk_80134CFC::func_801346D0(Vec3f* forward, Vec3f* up) {
     basis.m[2][2] = u.z;
 }
 
-static inline s32 mafKeys(Unk_8012D0D0* maf) {
+static inline s32 mafKeys(MaterialAnim* maf) {
     return (s32)maf->keys;
 }
 
-static inline s32 mafKeyCount(Unk_8012D0D0* maf) {
+static inline s32 mafKeyCount(MaterialAnim* maf) {
     return maf->keyCount;
 }
 
 // Starts running `desc`: sets the particle system up with its look and acceleration.
-void Unk_80134CFC::func_80134834(Unk_80135CAC* desc) {
+void ParticleEmitter::start(EmitterDesc* desc) {
     Vec3f accel;
 
     this->desc = desc;
-    desc->func_80135B74(&accel);
-    Unk_80135CAC* d = this->desc;
+    desc->getAccel(&accel);
+    EmitterDesc* d = this->desc;
     if (d->getFrame() != NULL) {
-        particles.func_80124614((s32)d->getFrame(), mafKeys(d->getMaf()), mafKeyCount(d->getMaf()), d->getWidth(),
+        particles.setShapeAndColors((s32)d->getFrame(), mafKeys(d->getMaf()), mafKeyCount(d->getMaf()), d->getWidth(),
                                 d->getHeight(), d->getWidthGrowth(), d->getHeightGrowth(), d->getRadius(),
                                 &accel);
     } else {
-        particles.func_801245C4(d->getMaterial(), d->getWidth(), d->getHeight(), d->getWidthGrowth(),
+        particles.setShapeAndMaterial(d->getMaterial(), d->getWidth(), d->getHeight(), d->getWidthGrowth(),
                                 d->getHeightGrowth(), d->getRadius(), &accel);
     }
     vel.x = 0.0f;
@@ -71,7 +71,7 @@ void Unk_80134CFC::func_80134834(Unk_80135CAC* desc) {
     age = 0;
 }
 
-static inline s32 descExpired(Unk_80135CAC* d, u32 age) {
+static inline s32 descExpired(EmitterDesc* d, u32 age) {
     s32 expired = FALSE;
     if (d->duration >= 0) {
         expired = age >= d->duration;
@@ -80,21 +80,21 @@ static inline s32 descExpired(Unk_80135CAC* d, u32 age) {
 }
 
 static inline u16 nextRandom() {
-    D_8006B5E0 = (D_8006B5E0 + 1) & 0x3FF;
-    return D_8006ADE0[D_8006B5E0];
+    gRandIndex = (gRandIndex + 1) & 0x3FF;
+    return gRandTable[gRandIndex];
 }
 
-static inline s32 rollChance(Unk_80135CAC* d) {
+static inline s32 rollChance(EmitterDesc* d) {
     return (u8)nextRandom() >= d->chance;
 }
 
 #ifdef NON_MATCHING
 // Advances the emitter by `dt` ms: ends it after the description's duration, else spawns a
 // particle every interval (by chance) and moves the particles.
-void Unk_80134CFC::func_80134910(s32 dt) {  // differs: the random table's address is in $a0, not $a2
+void ParticleEmitter::update(s32 dt) {  // differs: the random table's address is in $a0, not $a2
     Vec3f v;
     Vec3f w;
-    Unk_80135CAC* d;
+    EmitterDesc* d;
 
     timer += dt;
     age += dt;
@@ -102,7 +102,7 @@ void Unk_80134CFC::func_80134910(s32 dt) {  // differs: the random table's addre
     if (d != NULL) {
         if (descExpired(d, age)) {
             desc = NULL;
-            particles.func_80124348();
+            particles.stop();
             slot = NULL;
             return;
         }
@@ -110,40 +110,40 @@ void Unk_80134CFC::func_80134910(s32 dt) {  // differs: the random table's addre
             goto update;
         }
         if (rollChance(d)) {
-            desc->func_80135B90(&v, nextRandom() % desc->pointCount);
+            desc->getSpawnVelocity(&v, nextRandom() % desc->pointCount);
             w.x = basis.m[0][0] * v.x + basis.m[1][0] * v.y + basis.m[2][0] * v.z;
             w.y = basis.m[0][1] * v.x + basis.m[1][1] * v.y + basis.m[2][1] * v.z;
             w.z = basis.m[0][2] * v.x + basis.m[1][2] * v.y + basis.m[2][2] * v.z;
             w.x += vel.x;
             w.y += vel.y;
             w.z += vel.z;
-            particles.func_80124384(&pos, &w, desc->lifetime);
+            particles.spawn(&pos, &w, desc->lifetime);
         }
         timer = 0;
     }
 update:
-    particles.func_801234F4(dt);
+    particles.update(dt);
 }
 #else
-INCLUDE_ASM("src/seg3/tu_FCA00", func_80134910);
+INCLUDE_ASM("src/seg3/tu_FCA00", update__15ParticleEmitterl);
 #endif
 
-void Unk_80134CFC::func_80134AD0(GolRenderDevice* dev) {
-    particles.func_801238E8(dev);
+void ParticleEmitter::draw(GolRenderDevice* dev) {
+    particles.draw(dev);
 }
 
-void Unk_80134CFC::func_80134AEC(GolRenderDevice* dev) {
+void ParticleEmitter::drawLate(GolRenderDevice* dev) {
 }
 
-void Unk_80134CFC::func_80134AF4() {
+void ParticleEmitter::finish() {
     desc = NULL;
-    particles.func_80124348();
+    particles.stop();
     slot = NULL;
 }
 
-void Unk_80134CFC::func_80134B24() {
+void ParticleEmitter::kill() {
     desc = NULL;
-    particles.func_801242E8();
+    particles.reset();
     slot = NULL;
 }
 
@@ -154,23 +154,23 @@ static inline void vec3_scale(Vec3f* out, Vec3f* v, f32 s) {
 }
 
 // The velocity added to every spawned particle, per ms (`v` is per second).
-void Unk_80134CFC::func_80134B54(Vec3f* v) {
+void ParticleEmitter::setVelocity(Vec3f* v) {
     vec3_scale(&vel, v, 1000.0f);
 }
 
-void Unk_80134CFC::func_80134B88(Vec3f* out) {
+void ParticleEmitter::getPosition(Vec3f* out) {
     out->x = pos.x;
     out->y = pos.y;
     out->z = pos.z;
 }
 
-void Unk_80134CFC::func_80134BA4(Vec3f* p) {
+void ParticleEmitter::setPosition(Vec3f* p) {
     pos.x = p->x;
     pos.y = p->y;
     pos.z = p->z;
 }
 
-void Unk_80134CFC::func_80134BC0(Mat3f* out) {
+void ParticleEmitter::getBasis(Mat3f* out) {
     out->m[0][0] = basis.m[0][0];
     out->m[0][1] = basis.m[0][1];
     out->m[0][2] = basis.m[0][2];
@@ -182,11 +182,11 @@ void Unk_80134CFC::func_80134BC0(Mat3f* out) {
     out->m[2][2] = basis.m[2][2];
 }
 
-void Unk_80134CFC::func_80134C0C(Unk_80003278* platform, GolRenderDevice* dev) {
-    particles.func_80123340((Unk_80123340*)platform, (s32)dev, 12, 16);
+void ParticleEmitter::setup(N64Platform* platform, GolRenderDevice* dev) {
+    particles.init((Unk_80123340*)platform, (s32)dev, 12, 16);
 }
 
-void Unk_80134CFC::func_80134C34() {
+void ParticleEmitter::reset() {
     pos.z = 0.0f;
     desc = NULL;
     slot = NULL;
@@ -206,24 +206,24 @@ void Unk_80134CFC::func_80134C34() {
     vel.x = vel.y = vel.z = pos.z;
 }
 
-void Unk_80134CFC::func_80134C90() {
-    func_80134C34();
+void ParticleEmitter::release() {
+    reset();
 }
 
-Unk_80134CFC::~Unk_80134CFC() {
-    func_80134C90();
+ParticleEmitter::~ParticleEmitter() {
+    release();
 }
 
-Unk_80134CFC::Unk_80134CFC() {
-    func_80134C34();
+ParticleEmitter::ParticleEmitter() {
+    reset();
 }
 
-Unk_80134D5C::~Unk_80134D5C() {
+EmitterSlot::~EmitterSlot() {
     emitter = NULL;
     flags = 0;
 }
 
-Unk_80134D5C::Unk_80134D5C() {
+EmitterSlot::EmitterSlot() {
     emitter = NULL;
     flags = 0;
 }

@@ -4,14 +4,14 @@
 #include "common.h"
 
 extern "C" {
-void func_80124198(s32);
-class Unk_80003278;
+void ParticleSystem_SetHeapId(s32);
+class N64Platform;
 struct Vec3f;
 class GolTexture;
-struct Unk_8011B00C_Sub;
+struct EffectRecordVec3;
 }
 
 // The heap id the particle arrays come from (-1: the default).
-extern s32 D_801295D0;
+extern s32 gParticleSystemHeapId;
 
 #endif

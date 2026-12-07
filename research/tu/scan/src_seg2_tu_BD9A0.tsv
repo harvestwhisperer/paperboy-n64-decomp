@@ -1,8 +1,8 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800F55C0	func_800F55C0	328					0	0		start
-800F5708	func_800F5708	336	0	0	-	-	0	0		no
-800F5858	func_800F5858	364	0	0	-	-	2	0		no
-800F59C4	func_800F59C4	820	0	0	ok	-	15	0		no
-800F5CF8	func_800F5CF8	296	0	0	-	-	0	0		no
-800F5E20	func_800F5E20	120	1	1	-	-	0	0		open
-800F5E98	func_800F5E98		0	0	-	-	0	0		no
+800F55C0	addObject__5HouseP14ScriptedObject	328					0	0		start
+800F5708	addChild__5HouseP14ScriptedObject	336	0	0	-	-	0	0		no
+800F5858	deliver__5House	364	0	0	-	-	2	0		no
+800F59C4	perfect__5Housef	820	0	0	ok	-	15	0		no
+800F5CF8	hideNotToday__5House	296	0	0	-	-	0	0		no
+800F5E20	playSound__5Housel	120	1	1	-	-	0	0		open
+800F5E98	playBankSound__5Housel		0	0	-	-	0	0		no

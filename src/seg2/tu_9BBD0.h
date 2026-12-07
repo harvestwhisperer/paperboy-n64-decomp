@@ -2,11 +2,11 @@
 #define SRC_SEG2_TU_9BBD0_H
 
 #include "common.h"
-#include "types/unk_800B5308.h"
+#include "types/free_camera.h"
 
 extern "C" {
-extern Unk_800B5308* D_80127660;
-Unk_800B5308* func_800D407C(void);
+extern FreeCamera* gFreeCamera;
+FreeCamera* FreeCamera_GetInstance(void);
 }
 
 #endif

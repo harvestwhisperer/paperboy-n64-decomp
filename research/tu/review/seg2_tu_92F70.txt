@@ -1,6 +1,6 @@
 # src/seg2/tu_92F70  us rom 92F70-92FD0  vram 800CAB90-800CABF0  2 functions
 # rodata: 1 labels 800B4700-800B47B0
-# table _vt.12Unk_800B4700 (tu_92F70, 21 ptrs): _._12Unk_800B4700  + elsewhere tu_98440:1 tu_EA5D0:19
+# table _vt.14DispatchEntity (tu_92F70, 21 ptrs): _._14DispatchEntity  + elsewhere tu_98440:1 tu_EA5D0:19
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | _._12Unk_800B4700 | 800CAB90 | 0x24 | - | - | tbl:_vt.12Unk_800B4700 tu_BFF50:1 | - | tu_98440 | 1 | - | - | -
-no | func_800CABB4 | 800CABB4 | 0x3C | - | - | tu_BFF50:1 | - | tu_98440 | 1 | - | - | -
+START | _._14DispatchEntity | 800CAB90 | 0x24 | - | - | tbl:_vt.14DispatchEntity tu_BFF50:1 | - | tu_98440 | 1 | - | - | -
+no | __14DispatchEntity | 800CABB4 | 0x3C | - | - | tu_BFF50:1 | - | tu_98440 | 1 | - | - | -

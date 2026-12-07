@@ -1,7 +1,7 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80110C40	func_80110C40	1308					6	0		start
-8011115C	_._12Unk_800BB9E8	36	0	0	shared _vt.12Unk_800BB9E8	-	1	0		no
-80111180	__12Unk_800BB9E8	72	1	1	shared _vt.12Unk_800BB9E8	-	1	0		ro-no
-801111C8	func_801111C8	172	0	0	shared _vt.12Unk_800BB9E8	-	1	0		no
-80111274	func_80111274	8	0	0	shared _vt.12Unk_800BB9E8	-	1	0		no
-8011127C	func_8011127C		0	0	-	-	0	0		no
+80110C40	update__12HomingMotionl	1308					6	0		start
+8011115C	_._12HomingMotion	36	0	0	shared _vt.12HomingMotion	-	1	0		no
+80111180	__12HomingMotion	72	1	1	shared _vt.12HomingMotion	-	1	0		ro-no
+801111C8	begin__12HomingMotion	172	0	0	shared _vt.12HomingMotion	-	1	0		no
+80111274	setParam__12HomingMotionG15MotionState_Arg	8	0	0	shared _vt.12HomingMotion	-	1	0		no
+8011127C	setSpeed__12HomingMotionf		0	0	-	-	0	0		no

@@ -1,7 +1,7 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800E3F90	func_800E3F90	8					0	0		start
-800E3F98	func_800E3F98	8	0	0	-	-	0	0		no
-800E3FA0	func_800E3FA0	52	1	1	-	-	0	1		open
-800E3FD4	func_800E3FD4	68	0	0	-	shared D_80128484	0	1		no
-800E4018	_._12Unk_800E4044	44	0	0	-	-	0	0		no
-800E4044	__12Unk_800E4044		0	0	-	-	0	0		no
+800E3F90	release__11ScreenTable	8					0	0		start
+800E3F98	init__11ScreenTable	8	0	0	-	-	0	0		no
+800E3FA0	countScreens__11ScreenTable	52	1	1	-	-	0	1		open
+800E3FD4	getScreenName__11ScreenTablel	68	0	0	-	shared gScreenEntries	0	1		no
+800E4018	_._11ScreenTable	44	0	0	-	-	0	0		no
+800E4044	__11ScreenTable		0	0	-	-	0	0		no

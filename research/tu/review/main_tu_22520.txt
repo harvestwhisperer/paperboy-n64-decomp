@@ -1,38 +1,38 @@
 # src/main/tu_22520  us rom 22520-23444  vram 80021920-80022844  31 functions
 # rodata: 5 labels 80001AC0-80001B70
-# table _vt.12Unk_80001820 (tu_1F7F0, 24 ptrs): func_800221CC func_800221A4 func_800221E8 func_80021D1C func_800223A0 func_800222DC func_80021920 func_80022618 func_800224B0 func_80022464  + elsewhere tu_1F7F0:6 tu_24A30:6 tu_EA5D0:2
-# table _vt.17GolOrientedEntity (tu_22520, 19 ptrs): func_800221CC func_800221A4 func_800221E8 func_80021D1C func_800223A0 func_800222DC func_80021920 func_80022618 func_800224B0 func_80022464  + elsewhere tu_EA5D0:9
-# table _vt.14GolModelEntity (tu_24A30, 24 ptrs): func_800221CC func_800221A4 func_800221E8 func_80021D1C func_800223A0 func_800222DC func_80021920 func_80022618 func_800224B0 func_80022464  + elsewhere tu_24A30:12 tu_EA5D0:2
-# table _vt.12Unk_800316E4 (tu_E5930, 25 ptrs): func_800221CC func_800221A4 func_800221E8 func_80021D1C func_800223A0 func_800222DC func_80021920 func_80022618 func_800224B0 func_80022464  + elsewhere tu_24A30:10 tu_E5930:3 tu_EA5D0:2
+# table _vt.17GolAnimatedEntity (tu_1F7F0, 24 ptrs): getPosition__17GolOrientedEntityP5Vec3f setPosition__17GolOrientedEntityP5Vec3f localToWorld__17GolOrientedEntityP5Vec3fT1 worldToLocal__17GolOrientedEntityP5Vec3fT1 localToWorldDir__17GolOrientedEntityP5Vec3fT1 worldToLocalDir__17GolOrientedEntityP5Vec3fT1 setOrientation__17GolOrientedEntityP5Vec3fT1 getAxes__17GolOrientedEntityP5Vec3fT1 getRotation__17GolOrientedEntityP5Mat3f setRotation__17GolOrientedEntityP5Mat3f  + elsewhere tu_1F7F0:6 tu_24A30:6 tu_EA5D0:2
+# table _vt.17GolOrientedEntity (tu_22520, 19 ptrs): getPosition__17GolOrientedEntityP5Vec3f setPosition__17GolOrientedEntityP5Vec3f localToWorld__17GolOrientedEntityP5Vec3fT1 worldToLocal__17GolOrientedEntityP5Vec3fT1 localToWorldDir__17GolOrientedEntityP5Vec3fT1 worldToLocalDir__17GolOrientedEntityP5Vec3fT1 setOrientation__17GolOrientedEntityP5Vec3fT1 getAxes__17GolOrientedEntityP5Vec3fT1 getRotation__17GolOrientedEntityP5Mat3f setRotation__17GolOrientedEntityP5Mat3f  + elsewhere tu_EA5D0:9
+# table _vt.14GolModelEntity (tu_24A30, 24 ptrs): getPosition__17GolOrientedEntityP5Vec3f setPosition__17GolOrientedEntityP5Vec3f localToWorld__17GolOrientedEntityP5Vec3fT1 worldToLocal__17GolOrientedEntityP5Vec3fT1 localToWorldDir__17GolOrientedEntityP5Vec3fT1 worldToLocalDir__17GolOrientedEntityP5Vec3fT1 setOrientation__17GolOrientedEntityP5Vec3fT1 getAxes__17GolOrientedEntityP5Vec3fT1 getRotation__17GolOrientedEntityP5Mat3f setRotation__17GolOrientedEntityP5Mat3f  + elsewhere tu_24A30:12 tu_EA5D0:2
+# table _vt.17GolBspModelEntity (tu_E5930, 25 ptrs): getPosition__17GolOrientedEntityP5Vec3f setPosition__17GolOrientedEntityP5Vec3f localToWorld__17GolOrientedEntityP5Vec3fT1 worldToLocal__17GolOrientedEntityP5Vec3fT1 localToWorldDir__17GolOrientedEntityP5Vec3fT1 worldToLocalDir__17GolOrientedEntityP5Vec3fT1 setOrientation__17GolOrientedEntityP5Vec3fT1 getAxes__17GolOrientedEntityP5Vec3fT1 getRotation__17GolOrientedEntityP5Mat3f setRotation__17GolOrientedEntityP5Mat3f  + elsewhere tu_24A30:10 tu_E5930:3 tu_EA5D0:2
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_80021920 | 80021920 | 0x154 | - | - | tbl:_vt.12Unk_80001820 tbl:_vt.17GolOrientedEntity tbl:_vt.14GolModelEntity tbl:_vt.12Unk_800316E4 tu_E0240:1 | - | tu_E2C0 | 0 | - | - | -
-no | func_80021A74 | 80021A74 | 0x154 | - | - | - | - | tu_E2C0 | 0 | - | - | -
-no | func_80021BC8 | 80021BC8 | 0x154 | - | - | tu_CA860:1 | - | tu_E2C0 | 0 | - | - | -
-no | func_80021D1C | 80021D1C | 0x16C | - | - | tbl:_vt.12Unk_80001820 tbl:_vt.17GolOrientedEntity tbl:_vt.14GolModelEntity tbl:_vt.12Unk_800316E4 | - | - | 0 | - | - | -
-no | func_80021E88 | 80021E88 | 0x1D4 | - | - | - | - | tu_E2C0 | 0 | - | - | -
-no | func_8002205C | 8002205C | 0x74 | - | - | tu_10B520:1 tu_E5930:1 | - | - | 0 | - | - | -
-open ro:- da:- | func_800220D0 | 800220D0 | 0x74 | - | - | tu_24A30:1 | - | - | 0 | - | - | -
-no | func_80022144 | 80022144 | 0x24 | - | - | tu_1F7F0:1 tu_24A30:1 | - | - | 0 | - | - | 1: tu_EA5D0
-no | func_80022168 | 80022168 | 0x3C | - | - | tu_1F7F0:1 tu_24A30:1 | - | - | 0 | - | - | -
-no | func_800221A4 | 800221A4 | 0x28 | - | - | tbl:_vt.12Unk_80001820 tbl:_vt.17GolOrientedEntity tbl:_vt.14GolModelEntity tbl:_vt.12Unk_800316E4 tu_E0240:1 tu_EB720:1 | - | - | 1 | - | - | -
-no | func_800221CC | 800221CC | 0x1C | - | - | tbl:_vt.12Unk_80001820 tbl:_vt.17GolOrientedEntity tbl:_vt.14GolModelEntity tbl:_vt.12Unk_800316E4 tu_EB720:3 | - | - | 0 | - | - | -
-no | func_800221E8 | 800221E8 | 0xF4 | - | - | tbl:_vt.12Unk_80001820 tbl:_vt.17GolOrientedEntity tbl:_vt.14GolModelEntity tbl:_vt.12Unk_800316E4 | - | - | 0 | - | - | -
-no | func_800222DC | 800222DC | 0xC4 | - | - | tbl:_vt.12Unk_80001820 tbl:_vt.17GolOrientedEntity tbl:_vt.14GolModelEntity tbl:_vt.12Unk_800316E4 tu_E0240:2 | - | - | 0 | - | - | -
-ro-no ro:order da:- | func_800223A0 | 800223A0 | 0xC4 | - | - | tbl:_vt.12Unk_80001820 tbl:_vt.17GolOrientedEntity tbl:_vt.14GolModelEntity tbl:_vt.12Unk_800316E4 tu_CA860:1 | - | - | 0 | - | - | -
-no | func_80022464 | 80022464 | 0x4C | - | - | tbl:_vt.12Unk_80001820 tbl:_vt.17GolOrientedEntity tbl:_vt.14GolModelEntity tbl:_vt.12Unk_800316E4 | - | - | 0 | - | - | -
-ro-no ro:order da:- | func_800224B0 | 800224B0 | 0x4C | - | - | tbl:_vt.12Unk_80001820 tbl:_vt.17GolOrientedEntity tbl:_vt.14GolModelEntity tbl:_vt.12Unk_800316E4 | - | - | 0 | - | - | -
-no | func_800224FC | 800224FC | 0x4C | - | - | tu_318E0:2 | - | - | 0 | - | - | -
-no | func_80022548 | 80022548 | 0x48 | - | __17GolOrientedEntity | tu_24A30:1 | - | - | 1 | - | - | -
-ro-no ro:order da:- | __17GolOrientedEntity | 80022590 | 0x3C | - | - | tu_24A30:1 tu_CA860:1 tu_E5AB0:1 | func_80022548 | tu_EA5D0 | 1 | - | - | -
-no | func_800225CC | 800225CC | 0x4C | - | - | - | - | - | 0 | - | - | -
-no | func_80022618 | 80022618 | 0x34 | - | - | tbl:_vt.12Unk_80001820 tbl:_vt.17GolOrientedEntity tbl:_vt.14GolModelEntity tbl:_vt.12Unk_800316E4 | - | - | 0 | - | - | -
-no | func_8002264C | 8002264C | 0x24 | - | - | - | - | tu_E2C0 | 0 | - | - | -
-ro-no ro:align da:- | func_80022670 | 80022670 | 0x64 | - | - | - | - | - | 0 | - | - | -
-no | func_800226D4 | 800226D4 | 0x1C | - | - | - | - | tu_E2C0 | 0 | - | - | -
-ro-no ro:align da:- | func_800226F0 | 800226F0 | 0x1C | - | - | - | - | - | 0 | - | - | -
-no | func_8002270C | 8002270C | 0x1C | - | - | - | - | - | 0 | - | - | 1: tu_2B9C0
-no | func_80022728 | 80022728 | 0x1C | - | - | - | - | - | 0 | - | - | -
-no | func_80022744 | 80022744 | 0x1C | - | - | - | - | - | 0 | - | - | -
-ro-no ro:align da:- | func_80022760 | 80022760 | 0x70 | - | - | - | - | - | 1 | - | - | -
-ro-no ro:align da:- | func_800227D0 | 800227D0 | 0x4C | - | - | - | - | - | 0 | - | - | -
-no | func_8002281C | 8002281C | 0x28 | - | - | - | - | - | 1 | - | - | -
+START | setOrientation__17GolOrientedEntityP5Vec3fT1 | 80021920 | 0x154 | - | - | tbl:_vt.17GolAnimatedEntity tbl:_vt.17GolOrientedEntity tbl:_vt.14GolModelEntity tbl:_vt.17GolBspModelEntity tu_E0240:1 | - | tu_E2C0 | 0 | - | - | -
+no | setOrientationYUp__17GolOrientedEntityP5Vec3fT1 | 80021A74 | 0x154 | - | - | - | - | tu_E2C0 | 0 | - | - | -
+no | setOrientationFixedUp__17GolOrientedEntityP5Vec3fT1 | 80021BC8 | 0x154 | - | - | tu_CA860:1 | - | tu_E2C0 | 0 | - | - | -
+no | worldToLocal__17GolOrientedEntityP5Vec3fT1 | 80021D1C | 0x16C | - | - | tbl:_vt.17GolAnimatedEntity tbl:_vt.17GolOrientedEntity tbl:_vt.14GolModelEntity tbl:_vt.17GolBspModelEntity | - | - | 0 | - | - | -
+no | toLocalMatrix__17GolOrientedEntityP5Mat3fPA3_f | 80021E88 | 0x1D4 | - | - | - | - | tu_E2C0 | 0 | - | - | -
+no | mirrorY__17GolOrientedEntity | 8002205C | 0x74 | - | - | tu_10B520:1 tu_E5930:1 | - | - | 0 | - | - | -
+open ro:- da:- | getScaledMatrix__17GolOrientedEntityP5Mat4ff | 800220D0 | 0x74 | - | - | tu_24A30:1 | - | - | 0 | - | - | -
+no | setHalfExtent__17GolOrientedEntityf | 80022144 | 0x24 | - | - | tu_1F7F0:1 tu_24A30:1 | - | - | 0 | - | - | 1: tu_EA5D0
+no | setPos__17GolOrientedEntityP5Vec3f | 80022168 | 0x3C | - | - | tu_1F7F0:1 tu_24A30:1 | - | - | 0 | - | - | -
+no | setPosition__17GolOrientedEntityP5Vec3f | 800221A4 | 0x28 | - | - | tbl:_vt.17GolAnimatedEntity tbl:_vt.17GolOrientedEntity tbl:_vt.14GolModelEntity tbl:_vt.17GolBspModelEntity tu_E0240:1 tu_EB720:1 | - | - | 1 | - | - | -
+no | getPosition__17GolOrientedEntityP5Vec3f | 800221CC | 0x1C | - | - | tbl:_vt.17GolAnimatedEntity tbl:_vt.17GolOrientedEntity tbl:_vt.14GolModelEntity tbl:_vt.17GolBspModelEntity tu_EB720:3 | - | - | 0 | - | - | -
+no | localToWorld__17GolOrientedEntityP5Vec3fT1 | 800221E8 | 0xF4 | - | - | tbl:_vt.17GolAnimatedEntity tbl:_vt.17GolOrientedEntity tbl:_vt.14GolModelEntity tbl:_vt.17GolBspModelEntity | - | - | 0 | - | - | -
+no | worldToLocalDir__17GolOrientedEntityP5Vec3fT1 | 800222DC | 0xC4 | - | - | tbl:_vt.17GolAnimatedEntity tbl:_vt.17GolOrientedEntity tbl:_vt.14GolModelEntity tbl:_vt.17GolBspModelEntity tu_E0240:2 | - | - | 0 | - | - | -
+ro-no ro:order da:- | localToWorldDir__17GolOrientedEntityP5Vec3fT1 | 800223A0 | 0xC4 | - | - | tbl:_vt.17GolAnimatedEntity tbl:_vt.17GolOrientedEntity tbl:_vt.14GolModelEntity tbl:_vt.17GolBspModelEntity tu_CA860:1 | - | - | 0 | - | - | -
+no | setRotation__17GolOrientedEntityP5Mat3f | 80022464 | 0x4C | - | - | tbl:_vt.17GolAnimatedEntity tbl:_vt.17GolOrientedEntity tbl:_vt.14GolModelEntity tbl:_vt.17GolBspModelEntity | - | - | 0 | - | - | -
+ro-no ro:order da:- | getRotation__17GolOrientedEntityP5Mat3f | 800224B0 | 0x4C | - | - | tbl:_vt.17GolAnimatedEntity tbl:_vt.17GolOrientedEntity tbl:_vt.14GolModelEntity tbl:_vt.17GolBspModelEntity | - | - | 0 | - | - | -
+no | getMatrix4__17GolOrientedEntityP5Mat4f | 800224FC | 0x4C | - | - | tu_318E0:2 | - | - | 0 | - | - | -
+no | resetTransform__17GolOrientedEntity | 80022548 | 0x48 | - | __17GolOrientedEntity | tu_24A30:1 | - | - | 1 | - | - | -
+ro-no ro:order da:- | __17GolOrientedEntity | 80022590 | 0x3C | - | - | tu_24A30:1 tu_CA860:1 tu_E5AB0:1 | resetTransform__17GolOrientedEntity | tu_EA5D0 | 1 | - | - | -
+no | getRotationRows__17GolOrientedEntityP5Vec3fN21 | 800225CC | 0x4C | - | - | - | - | - | 0 | - | - | -
+no | getAxes__17GolOrientedEntityP5Vec3fT1 | 80022618 | 0x34 | - | - | tbl:_vt.17GolAnimatedEntity tbl:_vt.17GolOrientedEntity tbl:_vt.14GolModelEntity tbl:_vt.17GolBspModelEntity | - | - | 0 | - | - | -
+no | setRotationQuat__17GolOrientedEntityPf | 8002264C | 0x24 | - | - | - | - | tu_E2C0 | 0 | - | - | -
+ro-no ro:align da:- | getMatrix34__17GolOrientedEntityPf | 80022670 | 0x64 | - | - | - | - | - | 0 | - | - | -
+no | getRotationQuat__17GolOrientedEntityPf | 800226D4 | 0x1C | - | - | - | - | tu_E2C0 | 0 | - | - | -
+ro-no ro:align da:- | getUp__17GolOrientedEntityP5Vec3f | 800226F0 | 0x1C | - | - | - | - | - | 0 | - | - | -
+no | getSide__17GolOrientedEntityP5Vec3f | 8002270C | 0x1C | - | - | - | - | - | 0 | - | - | 1: tu_2B9C0
+no | getForward__17GolOrientedEntityP5Vec3f | 80022728 | 0x1C | - | - | - | - | - | 0 | - | - | -
+no | writeTranslation__17GolOrientedEntityP5Mat4f | 80022744 | 0x1C | - | - | - | - | - | 0 | - | - | -
+ro-no ro:align da:- | copyTransform__17GolOrientedEntityP17GolOrientedEntity | 80022760 | 0x70 | - | - | - | - | - | 1 | - | - | -
+ro-no ro:align da:- | copyRotation__17GolOrientedEntityP17GolOrientedEntity | 800227D0 | 0x4C | - | - | - | - | - | 0 | - | - | -
+no | copyTranslation__17GolOrientedEntityP17GolOrientedEntity | 8002281C | 0x28 | - | - | - | - | - | 1 | - | - | -

@@ -1,19 +1,19 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-801346D0	func_801346D0	356					0	0		start
-80134834	func_80134834	220	0	0	-	-	0	0		no
-80134910	func_80134910	448	1	1	-	-	0	0		open
-80134AD0	func_80134AD0	28	1	1	-	-	0	0		open
-80134AEC	func_80134AEC	8	0	0	-	-	0	0		no
-80134AF4	func_80134AF4	48	0	0	-	-	0	0		no
-80134B24	func_80134B24	48	0	0	-	-	0	0		no
-80134B54	func_80134B54	52	0	0	-	-	1	0		no
-80134B88	func_80134B88	28	0	0	align	-	0	0		no
-80134BA4	func_80134BA4	28	0	0	align	-	0	0		no
-80134BC0	func_80134BC0	76	1	1	align	-	0	0		ro-no
-80134C0C	func_80134C0C	40	0	0	align	-	0	0		no
-80134C34	func_80134C34	92	0	0	align	-	1	0		no
-80134C90	func_80134C90	28	1	1	-	-	0	0		open
-80134CAC	_._12Unk_80134CFC	80	0	0	-	-	0	0		no
-80134CFC	__12Unk_80134CFC	52	0	0	-	-	0	0		no
-80134D30	_._12Unk_80134D5C	44	1	1	-	-	0	0		open
-80134D5C	__12Unk_80134D5C		0	0	-	-	0	0		no
+801346D0	orient__15ParticleEmitterP5Vec3fT1	356					0	0		start
+80134834	start__15ParticleEmitterP11EmitterDesc	220	0	0	-	-	0	0		no
+80134910	update__15ParticleEmitterl	448	1	1	-	-	0	0		open
+80134AD0	draw__15ParticleEmitterP15GolRenderDevice	28	1	1	-	-	0	0		open
+80134AEC	drawLate__15ParticleEmitterP15GolRenderDevice	8	0	0	-	-	0	0		no
+80134AF4	finish__15ParticleEmitter	48	0	0	-	-	0	0		no
+80134B24	kill__15ParticleEmitter	48	0	0	-	-	0	0		no
+80134B54	setVelocity__15ParticleEmitterP5Vec3f	52	0	0	-	-	1	0		no
+80134B88	getPosition__15ParticleEmitterP5Vec3f	28	0	0	align	-	0	0		no
+80134BA4	setPosition__15ParticleEmitterP5Vec3f	28	0	0	align	-	0	0		no
+80134BC0	getBasis__15ParticleEmitterP5Mat3f	76	1	1	align	-	0	0		ro-no
+80134C0C	setup__15ParticleEmitterP11N64PlatformP15GolRenderDevice	40	0	0	align	-	0	0		no
+80134C34	reset__15ParticleEmitter	92	0	0	align	-	1	0		no
+80134C90	release__15ParticleEmitter	28	1	1	-	-	0	0		open
+80134CAC	_._15ParticleEmitter	80	0	0	-	-	0	0		no
+80134CFC	__15ParticleEmitter	52	0	0	-	-	0	0		no
+80134D30	_._11EmitterSlot	44	1	1	-	-	0	0		open
+80134D5C	__11EmitterSlot		0	0	-	-	0	0		no

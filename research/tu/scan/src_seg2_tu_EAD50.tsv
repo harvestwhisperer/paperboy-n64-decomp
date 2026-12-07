@@ -1,26 +1,26 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80122970	func_80122970	572					1	0		start
-80122BAC	func_80122BAC	316	0	0	shared _vt.12Unk_800BD268	-	2	0		no
-80122CE8	func_80122CE8	12	0	0	shared _vt.12Unk_800BD268	-	0	1		no
-80122CF4	func_80122CF4	108	0	0	shared _vt.12Unk_800BD268	shared D_801295C0	1	0		no
-80122D60	func_80122D60	124	1	1	shared _vt.12Unk_800BD268	shared D_801295C0	1	0		ro-no
-80122DDC	func_80122DDC	52	0	0	shared _vt.12Unk_800BD268	shared D_801295C0	1	0		no
-80122E10	func_80122E10	124	1	1	shared _vt.12Unk_800BD268	shared D_801295C0	1	0		ro-no
-80122E8C	func_80122E8C	52	0	0	shared _vt.12Unk_800BD268	shared D_801295C0	1	0		no
-80122EC0	func_80122EC0	140	1	1	shared _vt.12Unk_800BD268	shared D_801295C0	1	0		ro-no
-80122F4C	func_80122F4C	52	0	0	shared _vt.12Unk_800BD268	shared D_801295C0	1	0		no
-80122F80	func_80122F80	136	1	1	shared _vt.12Unk_800BD268	shared D_801295C0	2	0		ro-no
-80123008	func_80123008	52	0	0	shared _vt.12Unk_800BD268	shared D_801295C0	1	0		no
-8012303C	func_8012303C	52	0	0	shared _vt.12Unk_800BD268	shared D_801295C0	1	0		no
-80123070	func_80123070	52	1	1	shared _vt.12Unk_800BD268	shared D_801295C0	1	0		ro-no
-801230A4	func_801230A4	52	0	0	shared _vt.12Unk_800BD268	shared D_801295C0	1	0		no
-801230D8	func_801230D8	124	0	0	shared _vt.12Unk_800BD268	shared D_801295C0	1	0		no
-80123154	func_80123154	56	0	0	shared _vt.12Unk_800BD268	shared D_801295C0	1	0		no
-8012318C	func_8012318C	68	0	0	shared _vt.12Unk_800BD268	shared D_801295C0	0	0		no
-801231D0	func_801231D0	148	1	1	shared _vt.12Unk_800BD268	shared D_801295C0	2	1		ro-no
-80123264	_._12Unk_800BD268	80	0	0	shared _vt.12Unk_800BD268	-	1	0		no
-801232B4	__12Unk_800BD268	80	0	0	shared _vt.12Unk_800BD268	-	2	0		no
-80123304	func_80123304	24	0	0	-	-	0	0		no
-8012331C	func_8012331C	12	0	0	-	-	0	0		no
-80123328	func_80123328	12	0	0	-	-	0	0		no
-80123334	func_80123334		0	0	-	-	0	0		no
+80122970	computeBounds__14GolEntityGroup	572					1	0		start
+80122BAC	update__14GolEntityGroupl	316	0	0	shared _vt.14GolEntityGroup	-	2	0		no
+80122CE8	EntityGroup_SetHeapId	12	0	0	shared _vt.14GolEntityGroup	-	0	1		no
+80122CF4	restoreColors__14GolEntityGroup	108	0	0	shared _vt.14GolEntityGroup	shared gEntityGroupHeapId	1	0		no
+80122D60	adjustColors__14GolEntityGroupPv	124	1	1	shared _vt.14GolEntityGroup	shared gEntityGroupHeapId	1	0		ro-no
+80122DDC	getRotation__14GolEntityGroupP5Mat3f	52	0	0	shared _vt.14GolEntityGroup	shared gEntityGroupHeapId	1	0		no
+80122E10	setRotation__14GolEntityGroupP5Mat3f	124	1	1	shared _vt.14GolEntityGroup	shared gEntityGroupHeapId	1	0		ro-no
+80122E8C	getAxes__14GolEntityGroupP5Vec3fT1	52	0	0	shared _vt.14GolEntityGroup	shared gEntityGroupHeapId	1	0		no
+80122EC0	setOrientation__14GolEntityGroupP5Vec3fT1	140	1	1	shared _vt.14GolEntityGroup	shared gEntityGroupHeapId	1	0		ro-no
+80122F4C	getPosition__14GolEntityGroupP5Vec3f	52	0	0	shared _vt.14GolEntityGroup	shared gEntityGroupHeapId	1	0		no
+80122F80	setPosition__14GolEntityGroupP5Vec3f	136	1	1	shared _vt.14GolEntityGroup	shared gEntityGroupHeapId	2	0		ro-no
+80123008	worldToLocalDir__14GolEntityGroupP5Vec3fT1	52	0	0	shared _vt.14GolEntityGroup	shared gEntityGroupHeapId	1	0		no
+8012303C	localToWorldDir__14GolEntityGroupP5Vec3fT1	52	0	0	shared _vt.14GolEntityGroup	shared gEntityGroupHeapId	1	0		no
+80123070	worldToLocal__14GolEntityGroupP5Vec3fT1	52	1	1	shared _vt.14GolEntityGroup	shared gEntityGroupHeapId	1	0		ro-no
+801230A4	localToWorld__14GolEntityGroupP5Vec3fT1	52	0	0	shared _vt.14GolEntityGroup	shared gEntityGroupHeapId	1	0		no
+801230D8	draw__14GolEntityGroupP15GolRenderDevice	124	0	0	shared _vt.14GolEntityGroup	shared gEntityGroupHeapId	1	0		no
+80123154	addChild__14GolEntityGroupP14GolWorldEntity	56	0	0	shared _vt.14GolEntityGroup	shared gEntityGroupHeapId	1	0		no
+8012318C	freeChildren__14GolEntityGroup	68	0	0	shared _vt.14GolEntityGroup	shared gEntityGroupHeapId	0	0		no
+801231D0	allocChildren__14GolEntityGroupUl	148	1	1	shared _vt.14GolEntityGroup	shared gEntityGroupHeapId	2	1		ro-no
+80123264	_._14GolEntityGroup	80	0	0	shared _vt.14GolEntityGroup	-	1	0		no
+801232B4	__14GolEntityGroup	80	0	0	shared _vt.14GolEntityGroup	-	2	0		no
+80123304	getChild__14GolEntityGroupUl	24	0	0	-	-	0	0		no
+8012331C	getCount__14GolEntityGroup	12	0	0	-	-	0	0		no
+80123328	getCapacity__14GolEntityGroup	12	0	0	-	-	0	0		no
+80123334	hasChildren__14GolEntityGroup		0	0	-	-	0	0		no

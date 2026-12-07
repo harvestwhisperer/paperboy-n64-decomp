@@ -1,9 +1,9 @@
 # src/seg2/tu_D67B0  us rom D67B0-D69F0  vram 8010E3D0-8010E610  5 functions
 # rodata: 8 labels 800BB740-800BB7A0
-# table _vt.12Unk_800BB740 (tu_D67B0, 6 ptrs): func_8010E55C func_8010E440  + elsewhere tu_D0710:4
+# table _vt.14RotatingMotion (tu_D67B0, 6 ptrs): begin__14RotatingMotion update__14RotatingMotionl  + elsewhere tu_D0710:4
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | _._12Unk_800BB740 | 8010E3D0 | 0x24 | - | - | - | - | tu_D0710 | 1 | - | - | -
-no | __12Unk_800BB740 | 8010E3F4 | 0x4C | - | - | tu_D5370:1 | - | tu_D0710 | 2 | - | - | -
-ro-no ro:shared _vt.12Unk_800BB740 da:- | func_8010E440 | 8010E440 | 0x11C | - | - | tbl:_vt.12Unk_800BB740 | - | tu_E2C0 | 4 | - | - | -
-no | func_8010E55C | 8010E55C | 0xAC | - | - | tbl:_vt.12Unk_800BB740 | - | tu_C2F00 | 2 | - | - | -
-no | func_8010E608 | 8010E608 | 0x8 | - | - | - | - | - | 0 | - | - | -
+START | _._14RotatingMotion | 8010E3D0 | 0x24 | - | - | - | - | tu_D0710 | 1 | - | - | -
+no | __14RotatingMotion | 8010E3F4 | 0x4C | - | - | tu_D5370:1 | - | tu_D0710 | 2 | - | - | -
+ro-no ro:shared _vt.14RotatingMotion da:- | update__14RotatingMotionl | 8010E440 | 0x11C | - | - | tbl:_vt.14RotatingMotion | - | tu_E2C0 | 4 | - | - | -
+no | begin__14RotatingMotion | 8010E55C | 0xAC | - | - | tbl:_vt.14RotatingMotion | - | tu_C2F00 | 2 | - | - | -
+no | setRotSpeed__14RotatingMotionf | 8010E608 | 0x8 | - | - | - | - | - | 0 | - | - | -

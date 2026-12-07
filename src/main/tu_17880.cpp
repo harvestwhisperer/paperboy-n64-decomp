@@ -1,22 +1,22 @@
 #include "common.h"
 #include "types/gdb_model_index_array_base.h"
 
-void GdbModelIndexArrayBase::func_80016C80() {
+void GdbModelIndexArrayBase::free() {
     this->unk0 = 0;
 }
 
 GdbModelIndexArrayBase::~GdbModelIndexArrayBase() {
-    this->func_80016C80();
+    this->free();
 }
 
 GdbModelIndexArrayBase::GdbModelIndexArrayBase() {
     this->unk0 = 0;
 }
 
-u32 GdbModelIndexArrayBase::func_80016CF0() {
+u32 GdbModelIndexArrayBase::getCount() {
     return this->unk0;
 }
 
-s32 GdbModelIndexArrayBase::func_80016CFC() {
+s32 GdbModelIndexArrayBase::isLoaded() {
     return this->unk0 != 0;
 }

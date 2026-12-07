@@ -1,21 +1,21 @@
 # src/seg3/tu_FCA00  us rom FCA00-FD09C  vram 801346D0-80134D6C  18 functions
 # rodata: 2 labels 80129E00-80129E10
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_801346D0 | 801346D0 | 0x164 | - | - | tu_FA220:1 tu_FD0A0:1 | - | tu_E2C0 | 0 | - | - | -
-no | func_80134834 | 80134834 | 0xDC | - | - | tu_FD0A0:1 | - | tu_EB720 tu_FDB30 | 0 | - | - | -
-open ro:- da:- | func_80134910 | 80134910 | 0x1C0 | - | - | tu_FD0A0:1 | - | tu_EB720 tu_FDB30 | 0 | -; shared 2 | - | -
-open ro:- da:- | func_80134AD0 | 80134AD0 | 0x1C | - | - | tu_FD0A0:1 | - | tu_EB720 | 0 | - | - | -
-no | func_80134AEC | 80134AEC | 0x8 | - | - | tu_FD0A0:1 | - | - | 0 | - | - | -
-no | func_80134AF4 | 80134AF4 | 0x30 | - | - | tu_FD0A0:1 | - | tu_EB720 | 0 | - | - | -
-no | func_80134B24 | 80134B24 | 0x30 | - | - | tu_FD0A0:3 | - | tu_EB720 | 0 | - | - | -
-no | func_80134B54 | 80134B54 | 0x34 | - | - | - | - | - | 1 | - | - | -
-no | func_80134B88 | 80134B88 | 0x1C | - | - | - | - | - | 0 | - | - | -
-no | func_80134BA4 | 80134BA4 | 0x1C | - | - | tu_FA220:1 tu_FD0A0:1 | - | - | 0 | - | - | -
-ro-no ro:align da:- | func_80134BC0 | 80134BC0 | 0x4C | - | - | - | - | - | 0 | - | - | -
-no | func_80134C0C | 80134C0C | 0x28 | - | - | tu_FD0A0:1 | - | tu_EB720 | 0 | - | - | -
-no | func_80134C34 | 80134C34 | 0x5C | - | func_80134C90 __12Unk_80134CFC | - | - | - | 1 | - | - | -
-open ro:- da:- | func_80134C90 | 80134C90 | 0x1C | - | _._12Unk_80134CFC | - | func_80134C34 | - | 0 | - | - | -
-no | _._12Unk_80134CFC | 80134CAC | 0x50 | - | - | tu_FD0A0:1 | func_80134C90 | tu_4BF70 tu_EB720 | 0 | - | - | -
-no | __12Unk_80134CFC | 80134CFC | 0x34 | - | - | tu_FD0A0:1 | func_80134C34 | tu_EB720 | 0 | - | - | -
-open ro:- da:- | _._12Unk_80134D5C | 80134D30 | 0x2C | - | - | tu_FD0A0:1 | - | tu_4BF70 | 0 | - | - | -
-no | __12Unk_80134D5C | 80134D5C | 0x10 | - | - | tu_FD0A0:1 | - | - | 0 | - | - | -
+START | orient__15ParticleEmitterP5Vec3fT1 | 801346D0 | 0x164 | - | - | tu_FA220:1 tu_FD0A0:1 | - | tu_E2C0 | 0 | - | - | -
+no | start__15ParticleEmitterP11EmitterDesc | 80134834 | 0xDC | - | - | tu_FD0A0:1 | - | tu_EB720 tu_FDB30 | 0 | - | - | -
+open ro:- da:- | update__15ParticleEmitterl | 80134910 | 0x1C0 | - | - | tu_FD0A0:1 | - | tu_EB720 tu_FDB30 | 0 | -; shared 2 | - | -
+open ro:- da:- | draw__15ParticleEmitterP15GolRenderDevice | 80134AD0 | 0x1C | - | - | tu_FD0A0:1 | - | tu_EB720 | 0 | - | - | -
+no | drawLate__15ParticleEmitterP15GolRenderDevice | 80134AEC | 0x8 | - | - | tu_FD0A0:1 | - | - | 0 | - | - | -
+no | finish__15ParticleEmitter | 80134AF4 | 0x30 | - | - | tu_FD0A0:1 | - | tu_EB720 | 0 | - | - | -
+no | kill__15ParticleEmitter | 80134B24 | 0x30 | - | - | tu_FD0A0:3 | - | tu_EB720 | 0 | - | - | -
+no | setVelocity__15ParticleEmitterP5Vec3f | 80134B54 | 0x34 | - | - | - | - | - | 1 | - | - | -
+no | getPosition__15ParticleEmitterP5Vec3f | 80134B88 | 0x1C | - | - | - | - | - | 0 | - | - | -
+no | setPosition__15ParticleEmitterP5Vec3f | 80134BA4 | 0x1C | - | - | tu_FA220:1 tu_FD0A0:1 | - | - | 0 | - | - | -
+ro-no ro:align da:- | getBasis__15ParticleEmitterP5Mat3f | 80134BC0 | 0x4C | - | - | - | - | - | 0 | - | - | -
+no | setup__15ParticleEmitterP11N64PlatformP15GolRenderDevice | 80134C0C | 0x28 | - | - | tu_FD0A0:1 | - | tu_EB720 | 0 | - | - | -
+no | reset__15ParticleEmitter | 80134C34 | 0x5C | - | release__15ParticleEmitter __15ParticleEmitter | - | - | - | 1 | - | - | -
+open ro:- da:- | release__15ParticleEmitter | 80134C90 | 0x1C | - | _._15ParticleEmitter | - | reset__15ParticleEmitter | - | 0 | - | - | -
+no | _._15ParticleEmitter | 80134CAC | 0x50 | - | - | tu_FD0A0:1 | release__15ParticleEmitter | tu_4BF70 tu_EB720 | 0 | - | - | -
+no | __15ParticleEmitter | 80134CFC | 0x34 | - | - | tu_FD0A0:1 | reset__15ParticleEmitter | tu_EB720 | 0 | - | - | -
+open ro:- da:- | _._11EmitterSlot | 80134D30 | 0x2C | - | - | tu_FD0A0:1 | - | tu_4BF70 | 0 | - | - | -
+no | __11EmitterSlot | 80134D5C | 0x10 | - | - | tu_FD0A0:1 | - | - | 0 | - | - | -

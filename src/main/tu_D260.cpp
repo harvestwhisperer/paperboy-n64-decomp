@@ -1,38 +1,38 @@
 #include "common.h"
-#include "types/unk_80000680.h"
+#include "types/game_session_base.h"
 
-void Unk_800009F0::vfunc12() {
+void GameComponent::vfunc12() {
 }
 
-void Unk_800009F0::vfunc11() {
+void GameComponent::vfunc11() {
 }
 
-void Unk_800009F0::vfunc10() {
+void GameComponent::vfunc10() {
 }
 
-void Unk_800009F0::vfunc9() {
+void GameComponent::vfunc9() {
 }
 
-void Unk_800009F0::vfunc8() {
+void GameComponent::vfunc8() {
 }
 
-void Unk_800009F0::vfunc7() {
+void GameComponent::vfunc7() {
 }
 
-void Unk_800009F0::vfunc6() {
+void GameComponent::vfunc6() {
 }
 
-void Unk_800009F0::vfunc5() {
+void GameComponent::vfunc5() {
 }
 
-void Unk_800009F0::vfunc4() {
+void GameComponent::vfunc4() {
 }
 
-void Unk_800009F0::vfunc3() {
+void GameComponent::vfunc3() {
 }
 
-void Unk_800009F0::vfunc2() {
+void GameComponent::vfunc2() {
 }
 
-void Unk_800009F0::vfunc1() {
+void GameComponent::vfunc1() {
 }

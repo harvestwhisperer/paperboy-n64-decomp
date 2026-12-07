@@ -2,21 +2,21 @@
 # rodata: 203 labels 800BBB24-800BC330
 # data: 6 labels 80129060-80129570
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_80113A40 | 80113A40 | 0x5A0 | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | - | _op_vnew libc sprintf tu_21F80 tu_25690 tu_4BF70 tu_90C10 tu_93B60 tu_BCFA0 tu_DD50 tu_DDF60 | 13: GameData || FONTS || MAINFONT || PAPER || TITLE | D_80129064; shared 6 | - | -
-ro-no ro:shared D_800BC20C da:ok | func_80113FE0 | 80113FE0 | 0x208 | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | - | _op_vdel tu_21F80 tu_90C10 tu_DD50 tu_DDF60 | 3 | -; shared 2 | - | -
-no | func_801141E8 | 801141E8 | 0xB8 | - | func_8011450C func_801148F4 func_801153F4 func_801155A8 | - | - | - | 0 | D_80129080 D_801291F4 D_80129368 | - | -
-ro-no ro:align da:shared D_80129080 | func_801142A0 | 801142A0 | 0x26C | - | func_80114BB0 | tu_103130:1 tu_1049B0:11 tu_9F7C0:1 tu_9FDA0:1 tu_A80B0:1 tu_AFA30:1 tu_B13E0:1 tu_FE880:1 tu_FF910:3 | func_8011450C func_801152C4 func_8011562C | string | 3 | -; shared 1 | - | -
-no | func_8011450C | 8011450C | 0x3E8 | - | func_801142A0 func_80114BB0 func_8011549C func_801156B4 | - | func_801141E8 | tu_8FDA0 | 2 | - | - | -
-no | func_801148F4 | 801148F4 | 0x2BC | - | func_801157BC | - | func_801141E8 func_801152B8 | tu_8FDA0 tu_EA5D0 | 4 | - | - | -
-ro-no ro:align da:shared D_80129080 | func_80114BB0 | 80114BB0 | 0x698 | - | - | tu_103130:2 tu_103CB0:1 tu_A2C70:2 tu_B1CC0:1 tu_B2220:1 tu_FE470:1 | func_801142A0 func_8011450C func_801152C4 func_8011562C | libc string tu_9E530 | 24: Paperboy || Papergirl || %SBLK || %SWHT || %SBLU || %SGRN | -; shared 4 | - | -
-no | func_80115248 | 80115248 | 0x70 | - | - | tu_103CB0:1 | - | string | 0 | - | - | -
-no | func_801152B8 | 801152B8 | 0xC | - | func_801148F4 | - | - | - | 0 | - | - | 17: player tu_108960 tu_10B520 tu_16970 tu_17440 tu_17910
-no | func_801152C4 | 801152C4 | 0x130 | - | func_801142A0 func_80114BB0 func_801156B4 | tu_B1CC0:1 | - | string | 1 | D_80129080 D_801291F4 D_80129368 | - | -
-no | func_801153F4 | 801153F4 | 0xA8 | - | - | tu_E27E0:1 | func_801141E8 | - | 0 | - | - | -
-no | func_8011549C | 8011549C | 0x10C | - | - | tu_B1CC0:1 | func_8011450C | string | 0 | - | - | -
-no | func_801155A8 | 801155A8 | 0x84 | - | - | - | func_801141E8 | - | 0 | - | - | -
-no | func_8011562C | 8011562C | 0x88 | - | func_801142A0 func_80114BB0 func_801156B4 | tu_E27E0:1 | - | - | 1 | D_80129080 D_801291F4 D_80129368 | - | -
-no | func_801156B4 | 801156B4 | 0x108 | - | - | tu_102110:1 tu_103130:1 tu_A2C70:8 tu_A80B0:2 tu_AEDE0:3 tu_B1680:1 tu_FE010:1 tu_FF430:1 tu_FF910:3 | func_8011450C func_801152C4 func_8011562C | string | 0 | - | - | -
-no | func_801157BC | 801157BC | 0xC0 | - | - | - | func_801148F4 | string | 0 | - | - | -
-no | _._12Unk_801158A8 | 8011587C | 0x2C | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
-no | __12Unk_801158A8 | 801158A8 | 0x38 | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | - | - | 0 | -; shared 1 | - | -
+START | TextRenderer_Init | 80113A40 | 0x5A0 | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | - | _op_vnew libc sprintf tu_21F80 tu_25690 tu_4BF70 tu_90C10 tu_93B60 tu_BCFA0 tu_DD50 tu_DDF60 | 13: GameData || FONTS || MAINFONT || PAPER || TITLE | gTextColorNames; shared 6 | - | -
+ro-no ro:shared D_800BC20C da:ok | TextRenderer_Release | 80113FE0 | 0x208 | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | - | _op_vdel tu_21F80 tu_90C10 tu_DD50 tu_DDF60 | 3 | -; shared 2 | - | -
+no | getGlyphIndex__12TextRendererSc | 801141E8 | 0xB8 | - | drawChar__12TextRendererUcPvsfffff drawCharAtObject__12TextRendererUcPvsfl getGlyphImage__12TextRendererSc getGlyphBearing__12TextRendererSc | - | - | - | 0 | gMainFontGlyphs gTitleFontGlyphs gPaperFontGlyphs | - | -
+ro-no ro:align da:shared gMainFontGlyphs | drawShadowed__12TextRendererPCcPvfff | 801142A0 | 0x26C | - | drawFormatted__12TextRendererPCcPvfffl | tu_103130:1 tu_1049B0:11 tu_9F7C0:1 tu_9FDA0:1 tu_A80B0:1 tu_AFA30:1 tu_B13E0:1 tu_FE880:1 tu_FF910:3 | drawChar__12TextRendererUcPvsfffff getWidth__12TextRendererPCc getAdvance__12TextRendererSc | string | 3 | -; shared 1 | - | -
+no | drawChar__12TextRendererUcPvsfffff | 8011450C | 0x3E8 | - | drawShadowed__12TextRendererPCcPvfff drawFormatted__12TextRendererPCcPvfffl drawClipped__12TextRendererPCcPvffff draw__12TextRendererPCcPvfff | - | getGlyphIndex__12TextRendererSc | tu_8FDA0 | 2 | - | - | -
+no | drawCharAtObject__12TextRendererUcPvsfl | 801148F4 | 0x2BC | - | drawAtObject__12TextRendererPCcPvl | - | getGlyphIndex__12TextRendererSc getFont__12TextRenderer | tu_8FDA0 tu_EA5D0 | 4 | - | - | -
+ro-no ro:align da:shared gMainFontGlyphs | drawFormatted__12TextRendererPCcPvfffl | 80114BB0 | 0x698 | - | - | tu_103130:2 tu_103CB0:1 tu_A2C70:2 tu_B1CC0:1 tu_B2220:1 tu_FE470:1 | drawShadowed__12TextRendererPCcPvfff drawChar__12TextRendererUcPvsfffff getWidth__12TextRendererPCc getAdvance__12TextRendererSc | libc string tu_9E530 | 24: Paperboy || Papergirl || %SBLK || %SWHT || %SBLU || %SGRN | -; shared 4 | - | -
+no | countLines__12TextRendererPCc | 80115248 | 0x70 | - | - | tu_103CB0:1 | - | string | 0 | - | - | -
+no | getFont__12TextRenderer | 801152B8 | 0xC | - | drawCharAtObject__12TextRendererUcPvsfl | - | - | - | 0 | - | - | 17: player tu_108960 tu_10B520 tu_16970 tu_17440 tu_17910
+no | getWidth__12TextRendererPCc | 801152C4 | 0x130 | - | drawShadowed__12TextRendererPCcPvfff drawFormatted__12TextRendererPCcPvfffl draw__12TextRendererPCcPvfff | tu_B1CC0:1 | - | string | 1 | gMainFontGlyphs gTitleFontGlyphs gPaperFontGlyphs | - | -
+no | getGlyphImage__12TextRendererSc | 801153F4 | 0xA8 | - | - | tu_E27E0:1 | getGlyphIndex__12TextRendererSc | - | 0 | - | - | -
+no | drawClipped__12TextRendererPCcPvffff | 8011549C | 0x10C | - | - | tu_B1CC0:1 | drawChar__12TextRendererUcPvsfffff | string | 0 | - | - | -
+no | getGlyphBearing__12TextRendererSc | 801155A8 | 0x84 | - | - | - | getGlyphIndex__12TextRendererSc | - | 0 | - | - | -
+no | getAdvance__12TextRendererSc | 8011562C | 0x88 | - | drawShadowed__12TextRendererPCcPvfff drawFormatted__12TextRendererPCcPvfffl draw__12TextRendererPCcPvfff | tu_E27E0:1 | - | - | 1 | gMainFontGlyphs gTitleFontGlyphs gPaperFontGlyphs | - | -
+no | draw__12TextRendererPCcPvfff | 801156B4 | 0x108 | - | - | tu_102110:1 tu_103130:1 tu_A2C70:8 tu_A80B0:2 tu_AEDE0:3 tu_B1680:1 tu_FE010:1 tu_FF430:1 tu_FF910:3 | drawChar__12TextRendererUcPvsfffff getWidth__12TextRendererPCc getAdvance__12TextRendererSc | string | 0 | - | - | -
+no | drawAtObject__12TextRendererPCcPvl | 801157BC | 0xC0 | - | - | - | drawCharAtObject__12TextRendererUcPvsfl | string | 0 | - | - | -
+no | _._12TextRenderer | 8011587C | 0x2C | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
+no | __12TextRenderer | 801158A8 | 0x38 | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | - | - | 0 | -; shared 1 | - | -

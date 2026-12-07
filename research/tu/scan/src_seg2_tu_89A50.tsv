@@ -1,7 +1,7 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800C1670	func_800C1670	464					5	0		start
-800C1840	func_800C1840	8	1	1	shared _vt.12Unk_800B1D20	-	1	0		ro-no
-800C1848	func_800C1848	28	0	0	shared _vt.12Unk_800B1D20	-	1	0		no
-800C1864	func_800C1864	188	0	0	shared _vt.12Unk_800B1D20	-	1	0		no
-800C1920	_._12Unk_800B1D20	36	1	1	shared _vt.12Unk_800B1D20	-	1	0		ro-no
-800C1944	__12Unk_800B1D20		0	0	shared _vt.12Unk_800B1D20	-	1	0		no
+800C1670	enter__12PreGameState	464					5	0		start
+800C1840	draw__12PreGameState	8	1	1	shared _vt.12PreGameState	-	1	0		ro-no
+800C1848	update__12PreGameStatel	28	0	0	shared _vt.12PreGameState	-	1	0		no
+800C1864	exit__12PreGameState	188	0	0	shared _vt.12PreGameState	-	1	0		no
+800C1920	_._12PreGameState	36	1	1	shared _vt.12PreGameState	-	1	0		ro-no
+800C1944	__12PreGameState		0	0	shared _vt.12PreGameState	-	1	0		no

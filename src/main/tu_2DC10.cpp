@@ -1,32 +1,32 @@
 #include "common.h"
 #include "types/surface/tiled_surface.h"
-#include "types/unk_800037A8.h"
+#include "types/n64_texture.h"
 #include "src/main/tu_2DC10.h"
 #include "src/main/tu_4BF70.h"
 #include "src/main/tu_7FE0.h"
 
 INCLUDE_RODATA("src/main/tu_2DC10", D_80002A60);
 
-INCLUDE_ASM("src/main/tu_2DC10", func_8002D010);
+INCLUDE_ASM("src/main/tu_2DC10", N64TiledSurface_DrawRegion);
 
 // Sets the heap the tiles and size arrays are allocated from.
-void func_8002DBBC(s32 heapId) {
-    D_80072BE0 = heapId;
+void N64TiledSurface_SetHeapId(s32 heapId) {
+    gTiledSurfaceHeapId = heapId;
 }
 
-GolTexture* Unk_80002A78::vfunc8(u32 row, u32 col) {
+GolTexture* N64TiledSurface::getTile(u32 row, u32 col) {
     return &this->tiles[row * this->colCount + col];
 }
 
-// Draws the whole image (func_8002D010 with the image's own rectangle as the source).
-void func_8002DBF8(void* src, N64RenderContext* ctx, Unk_8002BD80* dl, f32 a3, Rect16970* a4, Rect16970* a5) {
-    Rect16970 whole;
+// Draws the whole image (N64TiledSurface_DrawRegion with the image's own rectangle as the source).
+void N64TiledSurface_Draw(void* src, N64RenderContext* ctx, N64DisplayList* dl, f32 a3, GolRect* a4, GolRect* a5) {
+    GolRect whole;
 
     whole.unk0 = 0;
     whole.unk4 = 0;
     whole.unk8 = ((TiledSurface*)src)->totalWidth;
     whole.unkC = ((TiledSurface*)src)->totalHeight;
-    func_8002D010(src, ctx, dl, a3, a4, &whole, a5);
+    N64TiledSurface_DrawRegion(src, ctx, dl, a3, a4, &whole, a5);
 }
 
 static inline void tileDims(TiledSurface* ts, u32 row, u32 col, s32* w, s32* h) {
@@ -35,46 +35,46 @@ static inline void tileDims(TiledSurface* ts, u32 row, u32 col, s32* w, s32* h) 
 }
 
 // Sets up tile (row, col) in the device's format, at its size.
-void Unk_80002A78::vfunc4(u32 row, u32 col, GolSurfaceFormat* format) {
+void N64TiledSurface::setupTile(u32 row, u32 col, GolSurfaceFormat* format) {
     s32 w;
     s32 h;
 
     tileDims(this, row, col, &w, &h);
-    this->tiles[row * this->colCount + col].vfunc14(this->device, format, w, h);
+    this->tiles[row * this->colCount + col].create(this->device, format, w, h);
 }
 
 // Allocates the tiles, one per row and column.
-void Unk_80002A78::vfunc3() {
-    func_8004B3BC(D_80072BE0);
-    this->tiles = new Unk_800037A8[this->rowCount * this->colCount];
-    func_8004B390();
+void N64TiledSurface::allocTiles() {
+    Heap_PushId(gTiledSurfaceHeapId);
+    this->tiles = new N64Texture[this->rowCount * this->colCount];
+    Heap_PopId();
     if (this->tiles == NULL) {
         __assert(D_80002A60, NULL, 0, NULL);
     }
 }
 
 // Allocates the tile heights, one per column.
-void Unk_80002A78::vfunc2() {
-    func_8004B3BC(D_80072BE0);
+void N64TiledSurface::allocTileHeights() {
+    Heap_PushId(gTiledSurfaceHeapId);
     this->tileHeights = new s32[this->colCount];
-    func_8004B390();
+    Heap_PopId();
     if (this->tileHeights == NULL) {
         __assert(D_80002A60, NULL, 0, NULL);
     }
 }
 
 // Allocates the tile widths, one per row.
-void Unk_80002A78::vfunc1() {
-    func_8004B3BC(D_80072BE0);
+void N64TiledSurface::allocTileWidths() {
+    Heap_PushId(gTiledSurfaceHeapId);
     this->tileWidths = new s32[this->rowCount];
-    func_8004B390();
+    Heap_PopId();
     if (this->tileWidths == NULL) {
         __assert(D_80002A60, NULL, 0, NULL);
     }
 }
 
 // Frees the tiles and the size arrays, then resets the base.
-void Unk_80002A78::vfunc7() {
+void N64TiledSurface::reset() {
     if (this->tiles != NULL) {
         delete[] this->tiles;
         this->tiles = NULL;
@@ -87,14 +87,14 @@ void Unk_80002A78::vfunc7() {
         delete[] this->tileWidths;
         this->tileWidths = NULL;
     }
-    this->TiledSurface::vfunc7();
+    this->TiledSurface::reset();
 }
 
-Unk_80002A78::~Unk_80002A78() {
-    this->vfunc7();
+N64TiledSurface::~N64TiledSurface() {
+    this->reset();
 }
 
-Unk_80002A78::Unk_80002A78() {
+N64TiledSurface::N64TiledSurface() {
     this->tileWidths = NULL;
     this->tileHeights = NULL;
     this->tiles = NULL;

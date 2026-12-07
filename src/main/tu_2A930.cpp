@@ -25,17 +25,17 @@ static inline void N64Camera_setVp(N64Camera* cam) {
     cam->vp.vp.vtrans[1] = ((u16)cam->viewport.top + h) * 4;
 }
 
-void N64Camera::vfunc11() {
+void N64Camera::update() {
     u32 flags = this->flags;
     if (flags & (CAMERA_VIEW_DIRTY | CAMERA_PROJ_DIRTY)) {
         if (flags & CAMERA_PROJ_DIRTY) {
             N64Camera_setVp(this);
         }
         if (this->flags & CAMERA_VIEW_DIRTY) {
-            this->vfunc1();
+            this->updateView();
         }
         if (this->flags & CAMERA_PROJ_DIRTY) {
-            this->vfunc2();
+            this->updateProjection();
         }
         mat4_mul(this->view, this->proj, this->viewProj);
     }
@@ -45,7 +45,7 @@ static inline f32 dot3(Vec3f* a, Vec3f* b) {
     return a->x * b->x + a->y * b->y + a->z * b->z;
 }
 
-void N64Camera::vfunc1() {
+void N64Camera::updateView() {
     Vec3f right;
     Vec3f up;
     Vec3f fwd;
@@ -54,8 +54,8 @@ void N64Camera::vfunc1() {
     GolTransform* t = &this->transform;
     Vec3f* r = &right;
 
-    t->vfunc7(&fwd.x, &up.x, &r->x);
-    t->GolTransform::vfunc17(&pos.x);
+    t->getAxes(&fwd.x, &up.x, &r->x);
+    t->GolTransform::getPosition(&pos.x);
     this->view[0][0] = right.x;
     this->view[0][1] = up.x;
     this->view[0][2] = fwd.x;
@@ -75,14 +75,14 @@ void N64Camera::vfunc1() {
     flags = this->flags;
     this->flags = flags & ~CAMERA_VIEW_DIRTY;
     if (flags & CAMERA_WINDOW) {
-        this->func_800141D8((f32*)&this->frustum);
+        this->buildWindowFrustum((f32*)&this->frustum);
     } else {
-        this->func_80013AD0((f32*)&this->frustum);
+        this->buildFrustum((f32*)&this->frustum);
     }
 }
 
 #ifdef NON_MATCHING
-void N64Camera::vfunc2() {  // differs: f0/f2 swapped for the window width term
+void N64Camera::updateProjection() {  // differs: f0/f2 swapped for the window width term
     f32 invDepth = 1.0f / (this->farClip - this->nearClip);
     f32 near2 = 2.0f * this->nearClip;
 
@@ -117,13 +117,13 @@ void N64Camera::vfunc2() {  // differs: f0/f2 swapped for the window width term
     this->flags &= ~CAMERA_PROJ_DIRTY;
 }
 #else
-INCLUDE_ASM("src/main/tu_2A930", func_80029FD4);
+INCLUDE_ASM("src/main/tu_2A930", updateProjection__9N64Camera);
 #endif
 
-void N64Camera::vfunc9(f32* point, f32* out) {
+void N64Camera::worldToScreen(f32* point, f32* out) {
     f32 w;
 
-    this->vfunc11();
+    this->update();
     out[0] = point[0] * this->viewProj[0][0];
     out[1] = -(point[0] * this->viewProj[0][1]);
     out[2] = point[0] * this->viewProj[0][2];
@@ -150,7 +150,7 @@ void N64Camera::vfunc9(f32* point, f32* out) {
 }
 
 // viewProj, scaled by `scale` about the world point `pivot`, as an RSP matrix (guMtxF2L).
-void N64Camera::func_8002A3F8(Mtx* out, f32 scale, f32* pivot) {
+void N64Camera::getScaledViewProjMtx(Mtx* out, f32 scale, f32* pivot) {
     f32 offset[3];
     f32 m[4][4];
     s32 i, j;
@@ -196,12 +196,12 @@ void N64Camera::func_8002A3F8(Mtx* out, f32 scale, f32* pivot) {
     }
 }
 
-inline void N64Camera::func_8002ADAC(u16 norm) {
+inline void N64Camera::setPerspNorm(u16 norm) {
     this->perspNorm = norm;
 }
 
 // viewProj -> RSP fixed-point matrix (guMtxF2L).
-inline void N64Camera::func_8002ACFC(Mtx* out) {
+inline void N64Camera::getViewProjMtx(Mtx* out) {
     s32 i, j;
     s32 e1, e2;
     s32* ai = (s32*)&out->m[0][0];
@@ -217,11 +217,11 @@ inline void N64Camera::func_8002ACFC(Mtx* out) {
     }
 }
 
-inline u16 N64Camera::func_8002ACF0() {
+inline u16 N64Camera::getPerspNorm() {
     return this->perspNorm;
 }
 
-inline Vp* N64Camera::func_8002ACE8() {
+inline Vp* N64Camera::getVp() {
     return &this->vp;
 }
 
@@ -237,50 +237,50 @@ inline N64Camera::N64Camera() {
 
 inline N64Camera::~N64Camera() {
     if (this->device != NULL) {
-        this->device->vfunc10();
+        this->device->detachCamera();
     }
 }
 
 // Binds the camera to a render device; an empty viewport takes the device surface's size.
-inline void N64Camera::func_8002AB80(GolRenderDevice* device) {
+inline void N64Camera::bindDevice(GolRenderDevice* device) {
     this->device = device;
     if (device != NULL) {
-        GolSurface* surface = device->vfunc6();
+        GolSurface* surface = device->getSurface();
         if (this->viewport.bottom == 0 || this->viewport.right == 0) {
             this->viewport.left = 0;
             this->viewport.top = 0;
             this->viewport.right = surface->unk26;
             this->viewport.bottom = surface->unk28;
         }
-        this->func_8002AAF8();
+        this->updateVp();
         this->flags |= CAMERA_VIEW_DIRTY | CAMERA_PROJ_DIRTY;
     }
 }
 
-inline void N64Camera::func_8002AAF8() {
+inline void N64Camera::updateVp() {
     N64Camera_setVp(this);
 }
 
-inline void N64Camera::vfunc4(Viewport* rect) {
+inline void N64Camera::setViewport(Viewport* rect) {
     this->viewport.left = rect->left;
     this->viewport.right = rect->right;
     this->viewport.top = rect->top;
     this->viewport.bottom = rect->bottom;
-    this->func_8002AAF8();
+    this->updateVp();
     if (this->flags & CAMERA_WINDOW) {
-        this->func_800141D8((f32*)&this->frustum);
+        this->buildWindowFrustum((f32*)&this->frustum);
     } else {
-        this->func_80013AD0((f32*)&this->frustum);
+        this->buildFrustum((f32*)&this->frustum);
     }
-    this->vfunc2();
+    this->updateProjection();
     mat4_mul(this->view, this->proj, this->viewProj);
 }
 
-inline void N64Camera::func_8002A9C8(s32) {
-    this->vfunc11();
+inline void N64Camera::prepare(s32) {
+    this->update();
 }
 
-inline void N64Camera::vfunc6(Mat4f* out) {
+inline void N64Camera::getViewMatrix(Mat4f* out) {
     out->m[0][0] = this->view[0][0];
     out->m[0][1] = this->view[0][1];
     out->m[0][2] = this->view[0][2];
@@ -299,7 +299,7 @@ inline void N64Camera::vfunc6(Mat4f* out) {
     out->m[3][3] = this->view[3][3];
 }
 
-inline void N64Camera::vfunc7(Mat4f* out) {
+inline void N64Camera::getProjectionMatrix(Mat4f* out) {
     out->m[0][0] = this->proj[0][0];
     out->m[0][1] = this->proj[0][1];
     out->m[0][2] = this->proj[0][2];
@@ -318,9 +318,9 @@ inline void N64Camera::vfunc7(Mat4f* out) {
     out->m[3][3] = this->proj[3][3];
 }
 
-inline void N64Camera::vfunc8(f32* point, f32* out) {
+inline void N64Camera::worldToView(f32* point, f32* out) {
     if (this->flags & CAMERA_VIEW_DIRTY) {
-        this->vfunc1();
+        this->updateView();
     }
     out[0] = point[0] * this->view[0][0];
     out[1] = point[0] * this->view[0][1];
@@ -337,7 +337,7 @@ inline void N64Camera::vfunc8(f32* point, f32* out) {
 }
 
 // Sets an explicit near-plane window, widened about its centre to a minimum size.
-inline void N64Camera::vfunc5(CameraWindow* window) {
+inline void N64Camera::setWindow(CameraWindow* window) {
     f32 centre[2];
     f32 h;
     f32 w;
@@ -351,10 +351,10 @@ inline void N64Camera::vfunc5(CameraWindow* window) {
     f32 rw = w * inv;
     f32 rh = h * inv;
 
-    if (rw < *(f32*)D_80072BA0 || rh < D_80072BA4) {
+    if (rw < *(f32*)gCameraMinWindowWidth || rh < gCameraMinWindowHeight) {
         centre[0] = window->left + w * 0.5f;
         centre[1] = window->top + h * 0.5f;
-        f32 half = extent * *(f32*)D_80072BA0 * 0.5f;
+        f32 half = extent * *(f32*)gCameraMinWindowWidth * 0.5f;
         this->window.left = centre[0] - half;
         this->window.right = centre[0] + half;
         this->window.top = centre[1] - half;

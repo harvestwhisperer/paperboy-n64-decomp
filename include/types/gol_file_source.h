@@ -4,26 +4,26 @@
 #include "common.h"
 #include "types/gol_stream.h"
 
-class Unk_800009F0;
-class Unk_80000680;
+class GameComponent;
+class GameSessionBase;
 class GolDirEntry;
 class GolFileSource;
 class Unk_8000C74C;
 class GolApp;
-class Unk_80000BF8;
-class Unk_80003278;
-class Unk_80000B78;
+class GolPlatform;
+class N64Platform;
+class N64App;
 class GolDrawState;
 class GolCommonDrawState;
-class Unk_80002918;
-class Unk_800025D0;
-class Unk_80004028_Base;
-class Unk_80004028;
-class MusicGroupState;
-class Unk_80003EC0;
-class Unk_80003BF8;
-class Unk_80003E38;
-class Unk_80000830;
+class N64FrameBuffer;
+class N64DrawState;
+class MusSong_Base;
+class MusSong;
+class MusicBank;
+class MusMusicBank;
+class AudioDriver;
+class MusAudioDriver;
+class GameMusic;
 
 struct GolDirEntry {
     struct FileEntry {
@@ -63,7 +63,7 @@ class GolFileSource {
     virtual ~GolFileSource();
     virtual s32 findFile(const char* path);
 
-    void func_80045288() asm("func_80045288");
+    void resetRoot();
     void reset();
     void open(GolStream* io);
     GolDirEntry::FileEntry* getCurFile();

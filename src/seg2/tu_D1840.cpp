@@ -1,46 +1,46 @@
 #include "common.h"
-#include "types/unk_800BB4B0.h"
-#include "types/unk_800B9300.h"
-#include "types/unk_800EFF10.h"
+#include "types/driving_motion.h"
+#include "types/scripted_object.h"
+#include "types/world_collision.h"
 #include "types/game.h"
 #include "src/seg2/tu_B78F0.h"
 #include "src/seg2/tu_CA860.h"
 #include "src/seg2/tu_D1840.h"
 
-INCLUDE_ASM("src/seg2/tu_D1840", func_80109460);
+INCLUDE_ASM("src/seg2/tu_D1840", begin__13DrivingMotion);
 
-INCLUDE_ASM("src/seg2/tu_D1840", func_801096A4);
+INCLUDE_ASM("src/seg2/tu_D1840", reset__13DrivingMotion);
 
-INCLUDE_ASM("src/seg2/tu_D1840", func_80109894);
+INCLUDE_ASM("src/seg2/tu_D1840", update__13DrivingMotionl);
 
 // Sets the kind and object; the start (and 0x7C) is where the object is.
-void Unk_800BB4B0::vfunc1(s32 kind, Unk_800B9300* obj) {
-    Unk_800BB200::vfunc1(kind, obj);
+void DrivingMotion::init(s32 kind, ScriptedObject* obj) {
+    MotionState::init(kind, obj);
     unk6C = 0;
     start = this->obj->pos;
     unk7C = this->obj->pos;
     unk94 = 0;
 }
 
-INCLUDE_ASM("src/seg2/tu_D1840", func_8010CB68);
+INCLUDE_ASM("src/seg2/tu_D1840", Driving_PickGround);
 
 // The vtable stays asm (the header's #pragma interface keeps the compiler from emitting it), so
 // it precedes the constructor's literals as in the ROM.
-INCLUDE_RODATA("src/seg2/tu_D1840", _vt.12Unk_800BB4B0);
+INCLUDE_RODATA("src/seg2/tu_D1840", _vt.13DrivingMotion);
 
-Unk_800BB4B0::~Unk_800BB4B0() {
+DrivingMotion::~DrivingMotion() {
 }
 
 #ifdef NON_MATCHING
-Unk_800BB4B0::Unk_800BB4B0() {  // differs: the player is loaded before the float literals
-    Unk_800BA688* player;
+DrivingMotion::DrivingMotion() {  // differs: the player is loaded before the float literals
+    Player* player;
 
     kind = 0x3A;
     timer = 0x294;
     obj = NULL;
     unk1C = 0;
     unkA0 = 1000;
-    player = D_80128FD8;
+    player = gPlayer;
     probes[0] = &player->unk260;
     probes[1] = &player->unk2CC;
     probes[2] = &player->unk338;
@@ -51,23 +51,23 @@ Unk_800BB4B0::Unk_800BB4B0() {  // differs: the player is loaded before the floa
     probes2[2] = probes[5] = &player->unk47C;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_D1840", __12Unk_800BB4B0);
+INCLUDE_ASM("src/seg2/tu_D1840", __13DrivingMotion);
 #endif
 
-// Restarts the timer (and vfunc6) unless it ran out or the player is busy (func_80106110);
+// Restarts the timer (and vfunc6) unless it ran out or the player is busy (isFast);
 // TRUE if restarted.
-s32 Unk_800BB4B0::func_8010CE08() {
-    if (timer < 0x294 && !((Unk_800BA688*)obj)->func_80106110()) {
+s32 DrivingMotion::respawn() {
+    if (timer < 0x294 && !((Player*)obj)->isFast()) {
         timer = 0x294;
         unk3C = 1;
-        vfunc6();
+        reset();
         return 1;
     }
     timer = 0;
     return 0;
 }
 
-s32 func_8010CE7C(Vec3f* pos, TriData* tri) {
+s32 Driving_SnapToGround(Vec3f* pos, GolTriangle* tri) {
     Vec3f to;
     Vec3f from;
     Vec3f hit;
@@ -78,7 +78,7 @@ s32 func_8010CE7C(Vec3f* pos, TriData* tri) {
     to.x = pos->x;
     to.y = pos->y;
     to.z = pos->z - 10.0f;
-    if (D_801286B0->func_800EFC40(&from, &to, tri, &hit)) {
+    if (gWorldCollision->rayCastLocal(&from, &to, tri, &hit)) {
         if (pos->z < hit.z) {
             pos->x = hit.x;
             pos->y = hit.y;
@@ -90,14 +90,14 @@ s32 func_8010CE7C(Vec3f* pos, TriData* tri) {
     return 0;
 }
 
-s32 Unk_800BB4B0::func_8010CF3C() {
+s32 DrivingMotion::hasPendingSafePos() {
     return unk94;
 }
 
-void Unk_800BB4B0::func_8010CF48(Vec3f* out) {
+void DrivingMotion::getPendingSafePos(Vec3f* out) {
     *out = unk88;
 }
 
-void Unk_800BB4B0::func_8010CF68(Vec3f* out) {
+void DrivingMotion::getSafePos(Vec3f* out) {
     *out = unk7C;
 }

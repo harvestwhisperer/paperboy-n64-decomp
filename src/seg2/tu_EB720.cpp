@@ -1,5 +1,5 @@
 #include "common.h"
-#include "types/unk_8012480C.h"
+#include "types/particle_system.h"
 #include "types/render/gol_render_device.h"
 #include "src/main/tu_4BF70.h"
 #include "src/main/tu_7FE0.h"
@@ -30,37 +30,37 @@ static inline f32 vec3_distSq(Vec3f* a, Vec3f* b) {
 }
 
 #ifdef NON_MATCHING
-void Unk_8012480C::func_80123340(Unk_80123340* f, s32 arg2, s32 arg3, u32 count) {  // differs: register allocation (factory/count swap s0/s1) and scheduling of the vfunc9 arguments
+void ParticleSystem::init(Unk_80123340* f, s32 arg2, s32 arg3, u32 count) {  // differs: register allocation (factory/count swap s0/s1) and scheduling of the vfunc9 arguments
     if (flags & 1) {
-        func_80124660();
+        release();
     }
     factory = f;
     maxVerts = count * 2;
     unk98 = arg3;
     particleCount = count;
     model = f->vfunc6();
-    model->vfunc9((GolRenderDevice*)arg2, 1, maxVerts * 4, maxVerts, (maxVerts / 10 + unk98) * 2 + unk98 + 1, unk98);
-    entity.GolModelEntity::vfunc21(model, 9.999999934e+36f);
+    model->create((GolRenderDevice*)arg2, 1, maxVerts * 4, maxVerts, (maxVerts / 10 + unk98) * 2 + unk98 + 1, unk98);
+    entity.GolModelEntity::setModel(model, 9.999999934e+36f);
     model->unk40 = 0.03125f;
     entity.halfExtent = -1.0f;
     entity.scale = 1.0f;
-    func_8004B3BC(D_801295D0);
+    Heap_PushId(gParticleSystemHeapId);
     particles = new Particle[particleCount];
-    func_8004B390();
+    Heap_PopId();
     if (particles == NULL) {
         __assert("", 0, 0, 0);
     }
     flags = 1;
-    func_80124260();
+    freeAll();
 }
 #else
 INCLUDE_RODATA("src/seg2/tu_EB720", D_800BD320);
 
-INCLUDE_ASM("src/seg2/tu_EB720", func_80123340);
+INCLUDE_ASM("src/seg2/tu_EB720", init__14ParticleSystemP12Unk_80123340llUl);
 #endif
 
 #ifdef NON_MATCHING
-void Unk_8012480C::func_801234F4(s32 dt) {  // differs: register allocation (this s1/s2; the next pointer kept in a0 and s2)
+void ParticleSystem::update(s32 dt) {  // differs: register allocation (this s1/s2; the next pointer kept in a0 and s2)
     s32 off = FALSE;
     Particle* prev;
     Particle* p;
@@ -77,7 +77,7 @@ void Unk_8012480C::func_801234F4(s32 dt) {  // differs: register allocation (thi
     if (active == NULL) {
         if (flags & 0x10) {
             if (flags & 2) {
-                func_80124260();
+                freeAll();
                 unkC4 = 0;
                 material = NULL;
                 width = 0.0f;
@@ -107,18 +107,18 @@ void Unk_8012480C::func_801234F4(s32 dt) {  // differs: register allocation (thi
             if (MATERIAL(p) == NULL) {
                 MATERIAL(p) = material;
             }
-            p->func_80125610(dt * 0.001f, &accel);
+            p->step(dt * 0.001f, &accel);
             prev = p;
         }
         p = next;
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_EB720", func_801234F4);
+INCLUDE_ASM("src/seg2/tu_EB720", update__14ParticleSysteml);
 #endif
 
 #ifdef NON_MATCHING
-void Unk_8012480C::func_80123654(s32 dt, f32 maxSpeed, f32 strength, Vec3f* target) {  // differs: register allocation and scheduling in the particle loop
+void ParticleSystem::steerTowards(s32 dt, f32 maxSpeed, f32 strength, Vec3f* target) {  // differs: register allocation and scheduling in the particle loop
     s32 off = FALSE;
     Vec3f d;
     Vec3f v;
@@ -135,18 +135,18 @@ void Unk_8012480C::func_80123654(s32 dt, f32 maxSpeed, f32 strength, Vec3f* targ
     if (off) {
         return;
     }
-    entity.GolOrientedEntity::vfunc2(&origin);
+    entity.GolOrientedEntity::getPosition(&origin);
     toTarget.x = target->x - origin.x;
     toTarget.y = target->y - origin.y;
     toTarget.z = target->z - origin.z;
     p = active;
     while (p != NULL) {
         Particle* next = NEXT(p);
-        p->vfunc2(&pos);
+        p->getPosition(&pos);
         vec3_sub(&d, &toTarget, &pos);
         vec3_normalize(&d, &d);
         vec3_scale(&d, strength, &d);
-        p->func_80125610(dt * 0.001f, &d);
+        p->step(dt * 0.001f, &d);
         v = p->vel;
         if (maxSpeed < sqrtf(v.x * v.x + v.y * v.y + v.z * v.z)) {
             vec3_normalize(&v, &v);
@@ -161,11 +161,11 @@ void Unk_8012480C::func_80123654(s32 dt, f32 maxSpeed, f32 strength, Vec3f* targ
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_EB720", func_80123654);
+INCLUDE_ASM("src/seg2/tu_EB720", steerTowards__14ParticleSystemlffP5Vec3f);
 #endif
 
 #ifdef NON_MATCHING
-Particle* Unk_8012480C::func_80123864() {  // differs: register allocation in the free-list branch
+Particle* ParticleSystem::takeParticle() {  // differs: register allocation in the free-list branch
     Particle* q;
     Particle* n;
     Particle* p = freeList;
@@ -203,11 +203,11 @@ Particle* Unk_8012480C::func_80123864() {  // differs: register allocation in th
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_EB720", func_80123864);
+INCLUDE_ASM("src/seg2/tu_EB720", takeParticle__14ParticleSystem);
 #endif
 
 #ifdef NON_MATCHING
-void Unk_8012480C::func_801238E8(GolRenderDevice* dev) {  // differs: register allocation (this s3/s4); the draw-index setup copies the base three times
+void ParticleSystem::draw(GolRenderDevice* dev) {  // differs: register allocation (this s3/s4); the draw-index setup copies the base three times
     s32 off = FALSE;
     GolCameraBase* camera;
     Vec3f camPos;
@@ -227,17 +227,17 @@ void Unk_8012480C::func_801238E8(GolRenderDevice* dev) {  // differs: register a
         return;
     }
     if (flags & 8) {
-        func_801234F4(0);
+        update(0);
     }
     flags |= 8;
     camera = dev->unk8;
-    entity.GolOrientedEntity::vfunc2(&origin);
-    camera->node->vfunc17(&camPos.x);
+    entity.GolOrientedEntity::getPosition(&origin);
+    camera->node->getPosition(&camPos.x);
     if (entity.animRadius[0] < vec3_distSq(&camPos, &origin)) {
         return;
     }
-    camera->node->vfunc13(&right.x);
-    camera->node->vfunc14(&up.x);
+    camera->node->getRight(&right.x);
+    camera->node->getUp(&up.x);
     vec3_scale(&right, width, &quadRight);
     vec3_scale(&up, height, &quadUp);
     {
@@ -257,8 +257,8 @@ void Unk_8012480C::func_801238E8(GolRenderDevice* dev) {  // differs: register a
     batchIndex = 0;
     batchVerts = 0;
     batchTris = 0;
-    model->vfunc11(&verts);
-    model->vfunc13(&indexArray);
+    model->getVertexArray(&verts);
+    model->getIndexArray(&indexArray);
     cur = NULL;
     indices = indexArray->unk8;
     p = active;
@@ -267,27 +267,27 @@ void Unk_8012480C::func_801238E8(GolRenderDevice* dev) {  // differs: register a
         Particle* next = NEXT(p);
         if (m != NULL) {
             if (m != cur) {
-                func_801241A4(m);
+                emitMaterial(m);
                 cur = m;
             }
-            func_80123C08(p);
+            buildQuad(p);
         }
         p = next;
     }
     if (batchTris != 0) {
-        func_8012409C();
+        flushBatch();
     }
-    model->func_80023C0C(cmdIndex);
-    model->vfunc14(0);
-    model->vfunc12(0, 0);
-    dev->vfunc35(&entity);
+    model->writeEndCmd(cmdIndex);
+    model->markDirty(0);
+    model->markDirtyAndBound(0, 0);
+    dev->drawModel(&entity);
 }
 #else
-INCLUDE_ASM("src/seg2/tu_EB720", func_801238E8);
+INCLUDE_ASM("src/seg2/tu_EB720", draw__14ParticleSystemP15GolRenderDevice);
 #endif
 
 #ifdef NON_MATCHING
-void Unk_8012480C::func_80123C08(Particle* p) {  // differs: scheduling of the triangle-index increments
+void ParticleSystem::buildQuad(Particle* p) {  // differs: scheduling of the triangle-index increments
     Vec3f pos;
     f32 uv[2];
 
@@ -295,7 +295,7 @@ void Unk_8012480C::func_80123C08(Particle* p) {  // differs: scheduling of the t
         if ((u32)(triIndex + 1) >= maxVerts) {
             return;
         }
-        func_8012409C();
+        flushBatch();
     }
     if (flags & 4) {
         f32 t = (f32)p->unk34 / (f32)p->unk38;
@@ -307,36 +307,36 @@ void Unk_8012480C::func_80123C08(Particle* p) {  // differs: scheduling of the t
         vec3_scale(&right, w, &quadRight);
         vec3_scale(&up, h, &quadUp);
     }
-    p->func_80122414(&pos);
+    p->getCenter(&pos);
     pos.x -= quadUp.x * 0.5f + quadRight.x * 0.5f;
     pos.y -= quadUp.y * 0.5f + quadRight.y * 0.5f;
     pos.z -= quadUp.z * 0.5f + quadRight.z * 0.5f;
     uv[0] = 0.01f;
     uv[1] = 0.01f;
-    verts->vfunc10(vertIndex, &pos);
-    verts->vfunc13(vertIndex, (u8*)&color);
-    verts->vfunc11(vertIndex++, (Vec3f*)uv);
+    verts->setPosition(vertIndex, &pos);
+    verts->setColor(vertIndex, (u8*)&color);
+    verts->setTexCoord(vertIndex++, (Vec3f*)uv);
     pos.x += quadRight.x;
     pos.y += quadRight.y;
     pos.z += quadRight.z;
     uv[0] = 0.98f;
-    verts->vfunc10(vertIndex, &pos);
-    verts->vfunc13(vertIndex, (u8*)&color);
-    verts->vfunc11(vertIndex++, (Vec3f*)uv);
+    verts->setPosition(vertIndex, &pos);
+    verts->setColor(vertIndex, (u8*)&color);
+    verts->setTexCoord(vertIndex++, (Vec3f*)uv);
     pos.x += quadUp.x;
     pos.y += quadUp.y;
     pos.z += quadUp.z;
     uv[1] = 0.98f;
-    verts->vfunc10(vertIndex, &pos);
-    verts->vfunc13(vertIndex, (u8*)&color);
-    verts->vfunc11(vertIndex++, (Vec3f*)uv);
+    verts->setPosition(vertIndex, &pos);
+    verts->setColor(vertIndex, (u8*)&color);
+    verts->setTexCoord(vertIndex++, (Vec3f*)uv);
     pos.x -= quadRight.x;
     pos.y -= quadRight.y;
     pos.z -= quadRight.z;
     uv[0] = 0.01f;
-    verts->vfunc10(vertIndex, &pos);
-    verts->vfunc13(vertIndex, (u8*)&color);
-    verts->vfunc11(vertIndex++, (Vec3f*)uv);
+    verts->setPosition(vertIndex, &pos);
+    verts->setColor(vertIndex, (u8*)&color);
+    verts->setTexCoord(vertIndex++, (Vec3f*)uv);
     {
         GdbModelIndexArray::Indices* tri = &indices[triIndex];
         triIndex++;
@@ -355,32 +355,32 @@ void Unk_8012480C::func_80123C08(Particle* p) {  // differs: scheduling of the t
     batchTris += 2;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_EB720", func_80123C08);
+INCLUDE_ASM("src/seg2/tu_EB720", buildQuad__14ParticleSystemP8Particle);
 #endif
 
-void Unk_8012480C::func_8012409C() {
-    model->func_80023D00(cmdIndex++, 0, batchVert, batchVerts);
-    model->func_80023CAC(cmdIndex++, batchIndex, batchTris);
+void ParticleSystem::flushBatch() {
+    model->writeTriangleCmd(cmdIndex++, 0, batchVert, batchVerts);
+    model->writeStripCmd(cmdIndex++, batchIndex, batchTris);
     batchVerts = 0;
     batchTris = 0;
     batchVert = vertIndex;
     batchIndex = triIndex;
 }
 
-void func_80124198(s32 heapId) {
-    D_801295D0 = heapId;
+void ParticleSystem_SetHeapId(s32 heapId) {
+    gParticleSystemHeapId = heapId;
 }
 
-void Unk_8012480C::func_801241A4(GolMaterial* m) {
+void ParticleSystem::emitMaterial(GolMaterial* m) {
     if (batchTris != 0) {
-        func_8012409C();
+        flushBatch();
     }
-    model->materialTable.func_80021528(materialIndex, m);
+    model->materialTable.setMaterial(materialIndex, m);
     color = m->color1;
-    model->func_80023C2C(cmdIndex++, materialIndex++);
+    model->writeMaterialCmd(cmdIndex++, materialIndex++);
 }
 
-void Unk_8012480C::func_80124260() {
+void ParticleSystem::freeAll() {
     u32 i;
 
     i = 0;
@@ -398,9 +398,9 @@ void Unk_8012480C::func_80124260() {
     MATERIAL(&particles[particleCount - 1]) = NULL;
 }
 
-void Unk_8012480C::func_801242E8() {
+void ParticleSystem::reset() {
     if (flags & 2) {
-        func_80124260();
+        freeAll();
         unkC4 = 0;
         material = NULL;
         width = 0.0f;
@@ -411,32 +411,32 @@ void Unk_8012480C::func_801242E8() {
     }
 }
 
-void Unk_8012480C::func_80124348() {
+void ParticleSystem::stop() {
     if (active == NULL) {
-        func_801242E8();
+        reset();
     } else {
         flags |= 0x10;
     }
 }
 
-Particle* Unk_8012480C::func_80124384(Vec3f* pos, Vec3f* vel, u32 lifetime) {
-    Particle* p = func_80123864();
+Particle* ParticleSystem::spawn(Vec3f* pos, Vec3f* vel, u32 lifetime) {
+    Particle* p = takeParticle();
     Vec3f rel;
     Vec3f origin;
     Vec3f v;
 
     if (spawnCount == 0) {
-        entity.GolOrientedEntity::vfunc3(pos);
+        entity.GolOrientedEntity::setPosition(pos);
         rel.x = 0.0f;
         rel.y = 0.0f;
         rel.z = 0.0f;
     } else {
-        entity.GolOrientedEntity::vfunc2(&origin);
+        entity.GolOrientedEntity::getPosition(&origin);
         rel.x = (pos->x - origin.x) * 32.0f;
         rel.y = (pos->y - origin.y) * 32.0f;
         rel.z = (pos->z - origin.z) * 32.0f;
     }
-    p->func_80122354(&rel);
+    p->placeAt(&rel);
     v.x = vel->x * 32.0f;
     v.y = vel->y * 32.0f;
     v.z = vel->z * 32.0f;
@@ -450,7 +450,7 @@ Particle* Unk_8012480C::func_80124384(Vec3f* pos, Vec3f* vel, u32 lifetime) {
     return p;
 }
 
-void Unk_8012480C::func_801244B4(f32 w, f32 h, f32 wGrowth, f32 hGrowth, f32 radius, Vec3f* a) {
+void ParticleSystem::setShape(f32 w, f32 h, f32 wGrowth, f32 hGrowth, f32 radius, Vec3f* a) {
     width = w * 32.0f;
     height = h * 32.0f;
     widthGrowth = wGrowth * 32.0f;
@@ -475,27 +475,27 @@ void Unk_8012480C::func_801244B4(f32 w, f32 h, f32 wGrowth, f32 hGrowth, f32 rad
     flags |= 0xA;
 }
 
-void Unk_8012480C::func_801245C4(GolMaterial* m, f32 w, f32 h, f32 wGrowth, f32 hGrowth, f32 radius, Vec3f* a) {
+void ParticleSystem::setShapeAndMaterial(GolMaterial* m, f32 w, f32 h, f32 wGrowth, f32 hGrowth, f32 radius, Vec3f* a) {
     material = m;
     unkC4 = 0;
     unkBC = 0;
     unkC0 = 0;
-    func_801244B4(w, h, wGrowth, hGrowth, radius, a);
+    setShape(w, h, wGrowth, hGrowth, radius, a);
 }
 
-void Unk_8012480C::func_80124614(s32 c4, s32 c0, s32 bc, f32 w, f32 h, f32 wGrowth, f32 hGrowth, f32 radius, Vec3f* a) {
+void ParticleSystem::setShapeAndColors(s32 c4, s32 c0, s32 bc, f32 w, f32 h, f32 wGrowth, f32 hGrowth, f32 radius, Vec3f* a) {
     unkC4 = c4;
     unkBC = bc;
     unkC0 = c0;
-    func_801244B4(w, h, wGrowth, hGrowth, radius, a);
+    setShape(w, h, wGrowth, hGrowth, radius, a);
 }
 
-void Unk_8012480C::func_80124660() {
+void ParticleSystem::release() {
     if (particles != NULL) {
         delete[] particles;
         particles = NULL;
     }
-    entity.GolModelEntity::vfunc22();
+    entity.GolModelEntity::reset();
     if (factory != NULL) {
         if (model != NULL) {
             factory->vfunc19(model);
@@ -535,7 +535,7 @@ void Unk_8012480C::func_80124660() {
     unk138 = 0;
 }
 
-void Unk_8012480C::func_8012474C() {
+void ParticleSystem::clearFields() {
     factory = NULL;
     model = NULL;
     verts = NULL;
@@ -568,10 +568,10 @@ void Unk_8012480C::func_8012474C() {
     unk138 = 0;
 }
 
-Unk_8012480C::~Unk_8012480C() {
-    func_80124660();
+ParticleSystem::~ParticleSystem() {
+    release();
 }
 
-Unk_8012480C::Unk_8012480C() {
-    func_8012474C();
+ParticleSystem::ParticleSystem() {
+    clearFields();
 }

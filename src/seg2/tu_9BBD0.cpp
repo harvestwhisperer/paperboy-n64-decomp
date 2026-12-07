@@ -1,22 +1,22 @@
 #include "common.h"
-#include "types/unk_800B5308.h"
+#include "types/free_camera.h"
 #include "types/camera/n64_camera.h"
 #include "src/main/tu_E2C0.h"
 #include "src/seg2/tu_9BBD0.h"
 
 // GolCameraBase's setters, inlined from its header.
 static inline void Camera_setPos(GolCameraBase* cam, f32* pos) {
-    cam->node->vfunc18(pos);
+    cam->node->setPosition(pos);
     cam->flags |= 1;
 }
 
 static inline void Camera_setDir(GolCameraBase* cam, f32* dir, f32* up) {
-    cam->node->vfunc10(dir, up);
+    cam->node->setForwardUp(dir, up);
     cam->flags |= 1;
 }
 
 #ifdef NON_MATCHING
-void Unk_800B5308::vfunc60(s32 dt, s32 selected) {  // differs: float register allocation through the steering updates and the integration
+void FreeCamera::updateCamera(s32 dt, s32 selected) {  // differs: float register allocation through the steering updates and the integration
     Vec3f flat;
     Vec3f fwd;
     Vec3f side;
@@ -31,14 +31,14 @@ void Unk_800B5308::vfunc60(s32 dt, s32 selected) {  // differs: float register a
     turn = (unk1CC + unk1C4) * 0.5f;
     fdt = dt;
     unk1CC = turn;
-    func_8000E884(&unk15C, &fwd, &up, turn * fdt * 0.00390625f * unk1C0);
+    vec3_rotate_axis_angle(&unk15C, &fwd, &up, turn * fdt * 0.00390625f * unk1C0);
     side.x = fwd.y * up.z - fwd.z * up.y;
     side.y = fwd.z * up.x - fwd.x * up.z;
     side.z = fwd.x * up.y - fwd.y * up.x;
     vec3_normalize(&side, &side);
     turn = (unk1D0 + unk1C8) * 0.5f;
     unk1D0 = turn;
-    func_8000E884(&fwd, &unk15C, &side, turn * fdt * 0.00390625f * 0.25f);
+    vec3_rotate_axis_angle(&fwd, &unk15C, &side, turn * fdt * 0.00390625f * 0.25f);
     up.z = -1.0f;
     if (selected) {
         Camera_setDir(camera, (f32*)&unk15C, (f32*)&up);
@@ -46,7 +46,7 @@ void Unk_800B5308::vfunc60(s32 dt, s32 selected) {  // differs: float register a
         w.left = -2.2f;
         w.right = 2.2f;
         w.bottom = 1.7f;
-        camera->vfunc5(&w);
+        camera->setWindow(&w);
     }
 
     if (unk19C > unk1BC) {
@@ -190,10 +190,10 @@ void Unk_800B5308::vfunc60(s32 dt, s32 selected) {  // differs: float register a
 #else
 INCLUDE_RODATA("src/seg2/tu_9BBD0", D_800B5290);
 
-INCLUDE_ASM("src/seg2/tu_9BBD0", func_800D37F0);
+INCLUDE_ASM("src/seg2/tu_9BBD0", updateCamera__10FreeCamerall);
 #endif
 
-void Unk_800B5308::vfunc61(s32 a, f32 b, f32 c, s32 d) {
+void FreeCamera::setTurnInput(s32 a, f32 b, f32 c, s32 d) {
     f32 prevB = unk1C4;
     f32 prevC = unk1C8;
     unk1C4 = b;
@@ -202,78 +202,78 @@ void Unk_800B5308::vfunc61(s32 a, f32 b, f32 c, s32 d) {
     unk1D0 = prevC;
 }
 
-Unk_800B5308::~Unk_800B5308() {
-    D_80127660 = NULL;
+FreeCamera::~FreeCamera() {
+    gFreeCamera = NULL;
 }
 
-Unk_800B5308::Unk_800B5308() {
-    D_80127660 = this;
+FreeCamera::FreeCamera() {
+    gFreeCamera = this;
 }
 
-void Unk_800B5308::vfunc78() {
+void FreeCamera::glideMinusOff() {
     unk1A8 = 0.0f;
 }
 
-void Unk_800B5308::vfunc77() {
+void FreeCamera::glideMinus() {
     unk1A8 = -unk1BC;
 }
 
-void Unk_800B5308::vfunc76() {
+void FreeCamera::glidePlusOff() {
     unk1A8 = 0.0f;
 }
 
-void Unk_800B5308::vfunc75() {
+void FreeCamera::glidePlus() {
     unk1A8 = unk1BC;
 }
 
-void Unk_800B5308::vfunc74() {
+void FreeCamera::advanceMinusOff() {
     unk19C = 0.0f;
 }
 
-void Unk_800B5308::vfunc73() {
+void FreeCamera::advanceMinus() {
     unk19C = -unk1BC;
 }
 
-void Unk_800B5308::vfunc72() {
+void FreeCamera::advancePlusOff() {
     unk19C = 0.0f;
 }
 
-void Unk_800B5308::vfunc71() {
+void FreeCamera::advancePlus() {
     unk19C = unk1BC;
 }
 
-void Unk_800B5308::vfunc70() {
+void FreeCamera::liftMinusOff() {
     unk1A0 = 0.0f;
 }
 
-void Unk_800B5308::vfunc69() {
+void FreeCamera::liftMinus() {
     unk1A0 = -unk1BC;
 }
 
-void Unk_800B5308::vfunc68() {
+void FreeCamera::liftPlusOff() {
     unk1A0 = 0.0f;
 }
 
-void Unk_800B5308::vfunc67() {
+void FreeCamera::liftPlus() {
     unk1A0 = unk1BC;
 }
 
-void Unk_800B5308::vfunc66() {
+void FreeCamera::strafeMinusOff() {
     unk1A4 = 0.0f;
 }
 
-void Unk_800B5308::vfunc65() {
+void FreeCamera::strafeMinus() {
     unk1A4 = -unk1BC;
 }
 
-void Unk_800B5308::vfunc64() {
+void FreeCamera::strafePlusOff() {
     unk1A4 = 0.0f;
 }
 
-void Unk_800B5308::vfunc63() {
+void FreeCamera::strafePlus() {
     unk1A4 = unk1BC;
 }
 
-Unk_800B5308* func_800D407C() {
-    return D_80127660;
+FreeCamera* FreeCamera_GetInstance() {
+    return gFreeCamera;
 }

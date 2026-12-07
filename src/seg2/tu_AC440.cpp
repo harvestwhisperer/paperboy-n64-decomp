@@ -1,12 +1,12 @@
 #include "common.h"
 #include "types/game.h"
 #include "types/app.h"
-#include "types/unk_800050C0.h"
-#include "types/unk_800B7128.h"
-#include "types/unk_800B7090.h"
-#include "types/unk_800B6950.h"
-#include "types/unk_800CC5A0.h"
-#include "types/unk_800D5E54.h"
+#include "types/pak_manager.h"
+#include "types/game_pak_manager.h"
+#include "types/game_save_file.h"
+#include "types/ui_manager.h"
+#include "types/object_name_table.h"
+#include "types/input_router.h"
 #include "src/main/tu_7FE0.h"
 #include "src/main/tu_8660.h"
 #include "src/seg2/tu_94390.h"
@@ -24,7 +24,7 @@ INCLUDE_RODATA("src/seg2/tu_AC440", D_800B6F50);
 INCLUDE_RODATA("src/seg2/tu_AC440", D_800B6F58);
 
 // The first controller port with a controller, or 0.
-static inline u8 firstPort(Unk_800E69AC* self) {
+static inline u8 firstPort(PakSaveMenu* self) {
     N64ControllerSystem* sys = self->paks->system;
     s32 i = 0;
     do {
@@ -38,10 +38,10 @@ static inline u8 firstPort(Unk_800E69AC* self) {
 }
 
 // Whether the first controller's pak is present and its file system is usable.
-static inline s32 pakReady(Unk_800E69AC* self) {
-    Unk_800051A0* pak = self->func_800E641C();
-    N64ControllerSystem* sys = D_8006AB04->unk48->vfunc13();
-    self->func_800E623C();
+static inline s32 pakReady(PakSaveMenu* self) {
+    PakFileSystem* pak = self->getPak();
+    N64ControllerSystem* sys = gGameContextPtr->unk48->getControllerSystem();
+    self->rereadPak();
     ControllerDevice* dev = sys->entries[0];
     s32 ready;
     if (dev == NULL || !dev->pakInit()) {
@@ -55,53 +55,53 @@ static inline s32 pakReady(Unk_800E69AC* self) {
 // Asks to delete the save file (modes 4 and 5) when it is there.
 #ifdef NON_MATCHING
 // differs: the save-file object's construction and the branch layout
-void Unk_800E69AC::func_800E4060() {
-    Unk_800B7090 file;
-    Unk_800B6950* ui = D_80128010;
-    Unk_800051A0* pak = func_800E641C();
+void PakSaveMenu::askDeleteSave() {
+    GameSaveFile file;
+    UiManager* ui = gUiManager;
+    PakFileSystem* pak = getPak();
     switch (mode) {
         case 4:
-            if (pak->vfunc5(SAVE_FILE)) {
-                ui->func_800DE878();
-                ui->func_800DE8F4(0x37);
+            if (pak->deleteFile(SAVE_FILE)) {
+                ui->hideScreen();
+                ui->showScreenById(0x37);
             } else {
-                func_800E4DF8();
+                startSave();
             }
             break;
         case 5:
-            if (pak->vfunc5(SAVE_FILE)) {
-                ui->func_800DE878();
-                ui->func_800DE8F4(0x2B);
+            if (pak->deleteFile(SAVE_FILE)) {
+                ui->hideScreen();
+                ui->showScreenById(0x2B);
             } else {
-                func_800E4BD4();
+                saveGame();
             }
             break;
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_AC440", func_800E4060);
+INCLUDE_ASM("src/seg2/tu_AC440", askDeleteSave__11PakSaveMenu);
 #endif
 
 // Handles a screen's result code; nonzero leaves the menu.
 #ifdef NON_MATCHING
 // differs: draft; the switch's case blocks are laid out differently (0x498 vs 0x42C)
-s32 Unk_800E69AC::func_800E4184(s32 result) {
-    Unk_800B6950* ui = D_80128010;
-    GameSubContext* sub = D_8006AB10;
-    Unk_800051A0* pak = func_800E641C();
+s32 PakSaveMenu::handleResult(s32 result) {
+    UiManager* ui = gUiManager;
+    GameSubContext* sub = gGameSubContext;
+    PakFileSystem* pak = getPak();
     switch (result) {
         case 0x56: {
             s32 ok = FALSE;
-            if (!func_800E47AC() && !func_800E46D0()) {
-                ok = func_800E6750() != 0;
+            if (!wasPakSwapped() && !isPakFull()) {
+                ok = isPakReady() != 0;
             }
             if (!ok) {
-                ui->func_800DE878();
-                ui->func_800DE8F4(9);
+                ui->hideScreen();
+                ui->showScreenById(9);
                 return 0;
             }
-            ui->func_800DE878();
-            ui->func_800DE8F4(0xB);
+            ui->hideScreen();
+            ui->showScreenById(0xB);
             return 0;
         }
         case 0x6D:
@@ -109,9 +109,9 @@ s32 Unk_800E69AC::func_800E4184(s32 result) {
             break;
         case 0x6B:
             busy = 0;
-            sub->func_8000843C();
-            ui->func_800DE878();
-            ui->func_800DE8F4(0xB);
+            sub->resetProgress();
+            ui->hideScreen();
+            ui->showScreenById(0xB);
             return 0;
         case 0x5C:
         case 0x66:
@@ -121,180 +121,180 @@ s32 Unk_800E69AC::func_800E4184(s32 result) {
         case 0x6A:
             busy = 0;
         case 0x3D:
-            ui->func_800DE878();
-            ui->func_800DE8F4(0xD);
+            ui->hideScreen();
+            ui->showScreenById(0xD);
             return 0;
         case 0x63:
             mode = 4;
-            func_800E4898();
+            startMode();
             return 0;
         case 0x64:
-            func_800E4DF8();
+            startSave();
             return 0;
         case 0x5E:
-            if (D_8006AB10->unk8 == 0) {
-                func_800E5CE8();
+            if (gGameSubContext->unk8 == 0) {
+                checkPakForLoad();
                 return 0;
             }
             mode = 1;
-            ui->func_800DE878();
-            ui->func_800DE8F4(6);
+            ui->hideScreen();
+            ui->showScreenById(6);
             return 0;
         case 0x61:
             mode = 5;
-            func_800E4898();
+            startMode();
             return 0;
         case 0x5D:
             mode = 3;
-            func_800E4898();
+            startMode();
             return 0;
         case 0x59:
-            if (D_8006AB10->unk8 == 0) {
-                func_800E5CE8();
+            if (gGameSubContext->unk8 == 0) {
+                checkPakForLoad();
                 return 0;
             }
             mode = 1;
-            ui->func_800DE878();
-            ui->func_800DE8F4(6);
+            ui->hideScreen();
+            ui->showScreenById(6);
             return 0;
         case 0x58:
             mode = 2;
-            func_800E4898();
+            startMode();
             return 0;
         case 0x4E:
             switch (mode) {
                 case 4:
-                    func_800E4DF8();
+                    startSave();
                     unkC1C = pak->flag;
                     pak->flag = 0;
                     break;
                 case 5:
-                    func_800E4BD4();
+                    saveGame();
                     return 0;
                 default:
                     busy = 0;
-                    D_80128010->result = 0x4D;
+                    gUiManager->result = 0x4D;
                     break;
                 case 1:
-                    ui->func_800DE878();
-                    func_800E5BB8();
+                    ui->hideScreen();
+                    checkPakForMenu();
                     return 0;
             }
             break;
         case 0x62:
-            func_800E4BD4();
+            saveGame();
             return 0;
         case 0x53:
         case 0x57:
             busy = 0;
-            ui->func_800DE878();
-            ui->func_800DE8F4(0xB);
+            ui->hideScreen();
+            ui->showScreenById(0xB);
             return 0;
         case 0x54:
-            if (D_8006AB10->unk8 == 0) {
-                ui->func_800DE878();
-                func_800E5BB8();
+            if (gGameSubContext->unk8 == 0) {
+                ui->hideScreen();
+                checkPakForMenu();
                 return 0;
             }
         case 0x55:
             mode = 1;
-            ui->func_800DE878();
-            ui->func_800DE8F4(6);
+            ui->hideScreen();
+            ui->showScreenById(6);
             return 0;
         case 0x52:
             mode = 1;
-            func_800E4898();
+            startMode();
             return 0;
         case 0x4A:
-            ui->func_800DE878();
-            ui->func_800DE8F4(0x25);
+            ui->hideScreen();
+            ui->showScreenById(0x25);
             return 0;
         case 0x43:
             mode = 5;
-            func_800E4060();
+            askDeleteSave();
             return 0;
         case 0x65:
             mode = 4;
-            func_800E4060();
+            askDeleteSave();
             return 0;
         case 0x36:
             unkC1C = pak->flag;
             pak->flag = 0;
             mode = 2;
             strcpy(screen, "MCLG");
-            func_800E5CE8();
+            checkPakForLoad();
             return 0;
         case 0x37:
             unkC1C = pak->flag;
             pak->flag = 0;
             mode = 3;
             strcpy(screen, "M2LG");
-            func_800E5CE8();
+            checkPakForLoad();
             return 0;
         case 0x5A:
             mode = 2;
-            D_80128010->func_800DE878();
-            D_80128010->func_800DE8F4(0x16);
+            gUiManager->hideScreen();
+            gUiManager->showScreenById(0x16);
             return 0;
         case 0x5B:
             busy = 0;
             mode = 2;
-            D_80128010->func_800DE878();
-            D_80128010->func_800DCED4(screen);
+            gUiManager->hideScreen();
+            gUiManager->showScreen(screen);
             break;
         case 0x5F:
             mode = 3;
-            D_80128010->func_800DE878();
-            D_80128010->func_800DE8F4(0x16);
+            gUiManager->hideScreen();
+            gUiManager->showScreenById(0x16);
             return 0;
         case 0x60:
             busy = 0;
             mode = 3;
-            D_80128010->func_800DE878();
-            D_80128010->func_800DCED4(screen);
+            gUiManager->hideScreen();
+            gUiManager->showScreen(screen);
             break;
         case 0x3A:
             busy = 0;
-            D_80128010->result = 0x35;
+            gUiManager->result = 0x35;
             break;
         case 0x3B:
-            func_800E5B98();
+            touchPak();
             return 0;
         case 0x3E:
             return 1;
         case 0x45:
-            ui->func_800DE878();
+            ui->hideScreen();
             busy = 0;
             if (unkC0C != 0) {
-                sub->func_8000843C();
-                ui->func_800DE8F4(0xB);
+                sub->resetProgress();
+                ui->showScreenById(0xB);
                 unkC0C = 0;
                 break;
             }
-            ui->func_800DE8F4(0xD);
+            ui->showScreenById(0xD);
             return 0;
         case 0x44:
             unkC0C = 1;
             mode = 5;
-            ui->func_800DE878();
-            ui->func_800DCED4("SGF0");
+            ui->hideScreen();
+            ui->showScreen("SGF0");
             break;
         case 0x3C:
             strcpy(screen, "M2LG");
-            ui->func_800DE878();
+            ui->hideScreen();
             mode = 4;
-            ui->func_800DCED4("SGF0");
+            ui->showScreen("SGF0");
             break;
         case 0x4B:
         case 0x4C:
-            D_80128010->func_800DE878();
-            D_80128010->func_800DCED4(screen);
+            gUiManager->hideScreen();
+            gUiManager->showScreen(screen);
             break;
     }
     return 0;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_AC440", func_800E4184);
+INCLUDE_ASM("src/seg2/tu_AC440", handleResult__11PakSaveMenul);
 #endif
 
 INCLUDE_RODATA("src/seg2/tu_AC440", D_800B6F68);
@@ -306,41 +306,41 @@ INCLUDE_RODATA("src/seg2/tu_AC440", jtbl_800B6F78);
 // Whether the pak holds no save file but has files: nonzero when it can't be read.
 #ifdef NON_MATCHING
 // differs: the pak check's branches and the result's register
-s32 Unk_800E69AC::func_800E45B0() {
+s32 PakSaveMenu::isPakUnreadable() {
     s32 files = 0;
     if (pakReady(this)) {
-        Unk_800051A0* pak = func_800E641C();
-        s32 err = pak->vfunc7(&files, NULL);
+        PakFileSystem* pak = getPak();
+        s32 err = pak->getFileCounts(&files, NULL);
         if (files == 0) {
             return err == 0;
         }
         if (err != 0) {
             return FALSE;
         }
-        return pak->vfunc4(SAVE_FILE) != 0;
+        return pak->findFile(SAVE_FILE) != 0;
     }
     return FALSE;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_AC440", func_800E45B0);
+INCLUDE_ASM("src/seg2/tu_AC440", isPakUnreadable__11PakSaveMenu);
 #endif
 
 // Whether the pak is too full for the save file (fewer than 12 free pages, or 16 files).
 #ifdef NON_MATCHING
 // differs: loop and branch layout of the page count
-s32 Unk_800E69AC::func_800E46D0() {
+s32 PakSaveMenu::isPakFull() {
     FileInfo info;
     s32 files = 0;
-    Unk_800051A0* pak = func_800E641C();
-    if (!pak->vfunc4(SAVE_FILE)) {
+    PakFileSystem* pak = getPak();
+    if (!pak->findFile(SAVE_FILE)) {
         return FALSE;
     }
     u32 pages = 123;
-    if (pak->vfunc7(&files, NULL) != 0) {
+    if (pak->getFileCounts(&files, NULL) != 0) {
         return pages < 12;
     }
     for (u32 i = 0; i < 16; i++) {
-        if (pak->vfunc9(i, &info) == 0) {
+        if (pak->getFileInfo(i, &info) == 0) {
             pages -= (u32)info.fileSize >> 8;
         }
     }
@@ -350,17 +350,17 @@ s32 Unk_800E69AC::func_800E46D0() {
     return pages < 12;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_AC440", func_800E46D0);
+INCLUDE_ASM("src/seg2/tu_AC440", isPakFull__11PakSaveMenu);
 #endif
 
 // Whether the pak was swapped (status 10 after a change): remembers it in unkC20.
 #ifdef NON_MATCHING
 // differs: the status tests' branch order
-s32 Unk_800E69AC::func_800E47AC() {
+s32 PakSaveMenu::wasPakSwapped() {
     s32 buf[2];
-    Unk_800051A0* pak = func_800E641C();
-    u8 port = func_800E64A8();
-    pak->vfunc8(buf);
+    PakFileSystem* pak = getPak();
+    u8 port = getPort();
+    pak->getFreeBlocks(buf);
     s32 state = pak->state;
     s32 status = paks->system->tryInitAccessory(&pak->pfs, port);
     if (state != 0x13 || unkC20 != 0) {
@@ -376,7 +376,7 @@ s32 Unk_800E69AC::func_800E47AC() {
         }
     }
     unkC20 = 0;
-    if (D_80127700->func_800D5D3C()) {
+    if (gInputRouter->hasRumblePak()) {
         unkC1C = 0;
     } else {
         unkC1C = 1;
@@ -392,213 +392,213 @@ check:
     return 0;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_AC440", func_800E47AC);
+INCLUDE_ASM("src/seg2/tu_AC440", wasPakSwapped__11PakSaveMenu);
 #endif
 
 // Opens the screen that starts mode `mode` (whether the pak is present picks which).
 #ifdef NON_MATCHING
 // differs: cross-jumped calls and the mode tests' layout
-void Unk_800E69AC::func_800E4898() {
-    Unk_800B6950* ui = D_80128010;
-    s32 ok = func_800E641C()->vfunc3();
+void PakSaveMenu::startMode() {
+    UiManager* ui = gUiManager;
+    s32 ok = getPak()->repair();
     if (ok == 0) {
         busy = 0;
         unkC20 = 0;
     }
     if (mode == 1) {
-        if (D_8006AB10->unk8 != 0) {
-            D_8006AB10->unkC = mode;
+        if (gGameSubContext->unk8 != 0) {
+            gGameSubContext->unkC = mode;
         }
         if (ok == 0) {
-            ui->func_800DE878();
-            ui->func_800DE8F4(8);
+            ui->hideScreen();
+            ui->showScreenById(8);
         } else {
-            ui->func_800DE878();
-            ui->func_800DE8F4(5);
+            ui->hideScreen();
+            ui->showScreenById(5);
         }
     } else if (mode == 2) {
         if (ok == 0) {
-            ui->func_800DE878();
-            ui->func_800DE8F4(0x17);
+            ui->hideScreen();
+            ui->showScreenById(0x17);
         } else {
-            ui->func_800DE878();
-            ui->func_800DE8F4(0x14);
+            ui->hideScreen();
+            ui->showScreenById(0x14);
         }
     } else if (mode == 3) {
         if (ok == 0) {
-            ui->func_800DE878();
-            ui->func_800DE8F4(0x21);
+            ui->hideScreen();
+            ui->showScreenById(0x21);
         } else {
-            ui->func_800DE878();
-            ui->func_800DE8F4(0x1E);
+            ui->hideScreen();
+            ui->showScreenById(0x1E);
         }
     } else if (mode == 5) {
         if (ok == 0) {
-            ui->func_800DE878();
-            ui->func_800DE8F4(0x26);
+            ui->hideScreen();
+            ui->showScreenById(0x26);
         } else {
-            ui->func_800DE878();
-            ui->func_800DE8F4(0x27);
+            ui->hideScreen();
+            ui->showScreenById(0x27);
         }
     } else if (mode == 4) {
         if (ok == 0) {
-            ui->func_800DE878();
-            ui->func_800DE8F4(0x34);
+            ui->hideScreen();
+            ui->showScreenById(0x34);
         } else {
-            ui->func_800DE878();
-            ui->func_800DE8F4(0x35);
+            ui->hideScreen();
+            ui->showScreenById(0x35);
         }
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_AC440", func_800E4898);
+INCLUDE_ASM("src/seg2/tu_AC440", startMode__11PakSaveMenu);
 #endif
 
 // Loads the game from the pak and goes to the level select ("LV1").
 #ifdef NON_MATCHING
 // differs: branch layout and the file object's frame
-void Unk_800E69AC::func_800E4A34() {
-    Unk_800B7090 file;
-    Unk_800B6950* ui = D_80128010;
-    s32 err = file.vfunc18(func_800E641C(), SAVE_FILE, 2, 0, SAVE_SIZE);
-    if (!func_800E65C4(&err)) {
+void PakSaveMenu::loadGame() {
+    GameSaveFile file;
+    UiManager* ui = gUiManager;
+    s32 err = file.openOnPak(getPak(), SAVE_FILE, 2, 0, SAVE_SIZE);
+    if (!readSave(&err)) {
         err = 1;
     }
     if (err == 0) {
-        GameSubContext* sub = D_8006AB10;
-        sub->func_8000843C();
-        func_800E5684();
+        GameSubContext* sub = gGameSubContext;
+        sub->resetProgress();
+        applySaveImage();
         busy = 0;
-        ui->func_800DE878();
-        D_801274A0->unkA8 = 0;
-        D_801274A0->unkA4 = 1;
-        D_801274A0->func_800CE410();
-        ui->func_800DCED4("LV1");
-        ui->func_800DE81C((Unk_800B7570*)D_80127310->func_800CC3B8(sub->unk110));
+        ui->hideScreen();
+        gGameSettings->unkA8 = 0;
+        gGameSettings->unkA4 = 1;
+        gGameSettings->applyCharacterAnims();
+        ui->showScreen("LV1");
+        ui->moveFocus((UiElement*)gObjectNameTable->find(sub->unk110));
         err = file.close();
     } else if (mode == 2) {
-        ui->func_800DE878();
-        ui->func_800DE8F4(0x15);
+        ui->hideScreen();
+        ui->showScreenById(0x15);
     } else if (mode == 3) {
-        ui->func_800DE878();
-        ui->func_800DE8F4(0x1F);
+        ui->hideScreen();
+        ui->showScreenById(0x1F);
     } else {
-        ui->func_800DE878();
-        ui->func_800DCED4("LGF1");
+        ui->hideScreen();
+        ui->showScreen("LGF1");
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_AC440", func_800E4A34);
+INCLUDE_ASM("src/seg2/tu_AC440", loadGame__11PakSaveMenu);
 #endif
 
 // Saves the game to the pak (mode 5).
 #ifdef NON_MATCHING
 // differs: branch layout of the checks
-void Unk_800E69AC::func_800E4BD4() {
-    Unk_800B7090 file;
-    Unk_800B6950* ui = D_80128010;
-    Unk_800051A0* pak = func_800E641C();
-    if (func_800E47AC()) {
-        ui->func_800DE878();
-        ui->func_800DE8F4(0x2D);
-    } else if (func_800E46D0()) {
-        ui->func_800DE878();
-        ui->func_800DE8F4(0x2C);
+void PakSaveMenu::saveGame() {
+    GameSaveFile file;
+    UiManager* ui = gUiManager;
+    PakFileSystem* pak = getPak();
+    if (wasPakSwapped()) {
+        ui->hideScreen();
+        ui->showScreenById(0x2D);
+    } else if (isPakFull()) {
+        ui->hideScreen();
+        ui->showScreenById(0x2C);
     } else if (!pakReady(this)) {
         busy = 0;
         unkC1C = 0;
-        ui->func_800DE878();
-        ui->func_800DE8F4(0x29);
-    } else if (!pak->vfunc4(SAVE_FILE)) {
-        ui->func_800DE878();
-        ui->func_800DE8F4(0x2A);
+        ui->hideScreen();
+        ui->showScreenById(0x29);
+    } else if (!pak->findFile(SAVE_FILE)) {
+        ui->hideScreen();
+        ui->showScreenById(0x2A);
     } else {
-        if (file.vfunc18(pak, SAVE_FILE, 1, 0, SAVE_SIZE) == 0
-            && (func_800E5044(), file.writeAt(0, save, SAVE_SIZE) == 0)) {
+        if (file.openOnPak(pak, SAVE_FILE, 1, 0, SAVE_SIZE) == 0
+            && (buildSaveImage(), file.writeAt(0, save, SAVE_SIZE) == 0)) {
             busy = 0;
-            ui->func_800DE878();
-            ui->func_800DE8F4(0x28);
+            ui->hideScreen();
+            ui->showScreenById(0x28);
         } else {
-            ui->func_800DE878();
-            ui->func_800DE8F4(0x2B);
+            ui->hideScreen();
+            ui->showScreenById(0x2B);
         }
         file.close();
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_AC440", func_800E4BD4);
+INCLUDE_ASM("src/seg2/tu_AC440", saveGame__11PakSaveMenu);
 #endif
 
 // Saves the game to the pak (mode 4).
 #ifdef NON_MATCHING
 // differs: register allocation and branch layout of the checks
-void Unk_800E69AC::func_800E4DF8() {
-    Unk_800B7090 file;
+void PakSaveMenu::startSave() {
+    GameSaveFile file;
     mode = 4;
-    Unk_800B6950* ui = D_80128010;
-    Unk_800051A0* pak = func_800E641C();
+    UiManager* ui = gUiManager;
+    PakFileSystem* pak = getPak();
     busy = 1;
-    if (func_800E47AC()) {
-        ui->func_800DE878();
-        ui->func_800DE8F4(0x30);
-        func_800E6330();
-    } else if (func_800E46D0()) {
-        ui->func_800DE878();
-        ui->func_800DE8F4(0x33);
+    if (wasPakSwapped()) {
+        ui->hideScreen();
+        ui->showScreenById(0x30);
+        rereadPakStatus();
+    } else if (isPakFull()) {
+        ui->hideScreen();
+        ui->showScreenById(0x33);
     } else if (!pakReady(this)) {
         busy = 0;
         unkC1C = 0;
-        ui->func_800DE878();
-        ui->func_800DE8F4(0x32);
-    } else if (!pak->vfunc4(SAVE_FILE)) {
-        ui->func_800DE878();
-        ui->func_800DE8F4(0x2E);
+        ui->hideScreen();
+        ui->showScreenById(0x32);
+    } else if (!pak->findFile(SAVE_FILE)) {
+        ui->hideScreen();
+        ui->showScreenById(0x2E);
     } else {
-        if (file.vfunc18(pak, SAVE_FILE, 1, 0, SAVE_SIZE) == 0
-            && (func_800E5044(), file.writeAt(0, save, SAVE_SIZE) == 0)) {
+        if (file.openOnPak(pak, SAVE_FILE, 1, 0, SAVE_SIZE) == 0
+            && (buildSaveImage(), file.writeAt(0, save, SAVE_SIZE) == 0)) {
             busy = 0;
-            ui->func_800DE878();
-            ui->func_800DE8F4(0x38);
+            ui->hideScreen();
+            ui->showScreenById(0x38);
         } else {
-            ui->func_800DE878();
-            ui->func_800DE8F4(0x37);
+            ui->hideScreen();
+            ui->showScreenById(0x37);
         }
         file.close();
     }
-    func_800E6330();
+    rereadPakStatus();
 }
 #else
-INCLUDE_ASM("src/seg2/tu_AC440", func_800E4DF8);
+INCLUDE_ASM("src/seg2/tu_AC440", startSave__11PakSaveMenu);
 #endif
 
-INCLUDE_ASM("src/seg2/tu_AC440", func_800E5044);
+INCLUDE_ASM("src/seg2/tu_AC440", buildSaveImage__11PakSaveMenu);
 
-INCLUDE_ASM("src/seg2/tu_AC440", func_800E5684);
+INCLUDE_ASM("src/seg2/tu_AC440", applySaveImage__11PakSaveMenu);
 
 #ifdef NON_MATCHING
 // differs: the return value is set before the frame is restored
-s32 Unk_800E69AC::func_800E5B98() {
+s32 PakSaveMenu::touchPak() {
     FileInfo info;
     s32 r = 1;
-    func_800E641C();
+    getPak();
     return r;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_AC440", func_800E5B98);
+INCLUDE_ASM("src/seg2/tu_AC440", touchPak__11PakSaveMenu);
 #endif
 
 // Checks the pak before the save/load menu (mode 1).
 #ifdef NON_MATCHING
 // differs: the pak check's branches
-void Unk_800E69AC::func_800E5BB8() {
+void PakSaveMenu::checkPakForMenu() {
     s32 next;
     mode = 1;
-    D_8006AB04->unk48->vfunc13();
-    Unk_800B6950* ui = D_80128010;
+    gGameContextPtr->unk48->getControllerSystem();
+    UiManager* ui = gUiManager;
     busy = 1;
-    if (func_800E47AC()) {
+    if (wasPakSwapped()) {
         next = 1;
-    } else if (func_800E46D0()) {
+    } else if (isPakFull()) {
         next = 4;
     } else {
         next = 0xB;
@@ -609,153 +609,153 @@ void Unk_800E69AC::func_800E5BB8() {
             next = 3;
         }
     }
-    ui->func_800DE8F4(next);
-    func_800E6330();
+    ui->showScreenById(next);
+    rereadPakStatus();
 }
 #else
-INCLUDE_ASM("src/seg2/tu_AC440", func_800E5BB8);
+INCLUDE_ASM("src/seg2/tu_AC440", checkPakForMenu__11PakSaveMenu);
 #endif
 
 // Checks the pak before loading (modes 2 and 3).
 #ifdef NON_MATCHING
 // differs: the pak checks' branches (0x214 vs 0x234)
-void Unk_800E69AC::func_800E5CE8() {
+void PakSaveMenu::checkPakForLoad() {
     s32 next;
     busy = 1;
-    Unk_800B6950* ui = D_80128010;
+    UiManager* ui = gUiManager;
     if (mode == 2) {
-        if (func_800E47AC()) {
-            ui->func_800DE878();
+        if (wasPakSwapped()) {
+            ui->hideScreen();
             next = 0x10;
-        } else if (func_800E45B0()) {
-            ui->func_800DE878();
+        } else if (isPakUnreadable()) {
+            ui->hideScreen();
             next = 0x12;
         } else if (!pakReady(this)) {
             busy = 0;
             unkC1C = 0;
-            ui->func_800DE878();
+            ui->hideScreen();
             next = 0x13;
         } else {
-            ui->func_800DE878();
+            ui->hideScreen();
             next = 0x19;
         }
-        ui->func_800DE8F4(next);
+        ui->showScreenById(next);
     } else if (mode == 3) {
-        if (func_800E47AC()) {
-            ui->func_800DE878();
+        if (wasPakSwapped()) {
+            ui->hideScreen();
             next = 0x1A;
-        } else if (func_800E45B0()) {
-            ui->func_800DE878();
+        } else if (isPakUnreadable()) {
+            ui->hideScreen();
             next = 0x1C;
         } else if (!pakReady(this)) {
             busy = 0;
             unkC1C = 0;
-            ui->func_800DE878();
+            ui->hideScreen();
             next = 0x1D;
         } else {
-            ui->func_800DE878();
+            ui->hideScreen();
             next = 0x23;
         }
-        ui->func_800DE8F4(next);
+        ui->showScreenById(next);
     }
-    func_800E6330();
+    rereadPakStatus();
 }
 #else
-INCLUDE_ASM("src/seg2/tu_AC440", func_800E5CE8);
+INCLUDE_ASM("src/seg2/tu_AC440", checkPakForLoad__11PakSaveMenu);
 #endif
 
 // Checks the pak before saving (mode 5).
 #ifdef NON_MATCHING
 // differs: the pak check's branches
-void Unk_800E69AC::func_800E5F1C() {
+void PakSaveMenu::checkPakForSave() {
     s32 next;
     busy = 1;
     mode = 5;
-    Unk_800B6950* ui = D_80128010;
-    if (func_800E47AC()) {
-        ui->func_800DE878();
+    UiManager* ui = gUiManager;
+    if (wasPakSwapped()) {
+        ui->hideScreen();
         next = 0x2D;
-    } else if (func_800E46D0()) {
-        ui->func_800DE878();
+    } else if (isPakFull()) {
+        ui->hideScreen();
         next = 0x2C;
     } else if (!pakReady(this)) {
         busy = 0;
         unkC1C = 0;
-        ui->func_800DE878();
+        ui->hideScreen();
         next = 0x29;
     } else {
-        ui->func_800DE878();
+        ui->hideScreen();
         next = 0x24;
     }
-    ui->func_800DE8F4(next);
-    func_800E6330();
+    ui->showScreenById(next);
+    rereadPakStatus();
 }
 #else
-INCLUDE_ASM("src/seg2/tu_AC440", func_800E5F1C);
+INCLUDE_ASM("src/seg2/tu_AC440", checkPakForSave__11PakSaveMenu);
 #endif
 
 // While busy, polls the pak every half second and restarts the menu when its status changes.
 #ifdef NON_MATCHING
 // differs: the timer test and the switch's layout
-void Unk_800E69AC::func_800E605C(s32 dt) {
+void PakSaveMenu::pollPak(s32 dt) {
     if (busy == 0) {
         return;
     }
-    Unk_800051A0* pak = func_800E641C();
-    if (D_80128490 <= 500) {
-        D_80128490 += dt;
+    PakFileSystem* pak = getPak();
+    if (sPakPollTime <= 500) {
+        sPakPollTime += dt;
         return;
     }
-    func_800E623C();
+    rereadPak();
     s32 changed = FALSE;
     if (pak->state == 0x13 || pak->state == 1) {
         changed = TRUE;
     }
     if (changed) {
         if (pakReady(this) && pak->state == 0) {
-            if (D_80127700->func_800D5D3C()) {
+            if (gInputRouter->hasRumblePak()) {
                 unkC1C = 0;
             } else {
                 unkC1C = 1;
             }
         }
     }
-    if (pak->state != lastStatus && D_8006AB10->unkC == 0) {
-        func_800E6330();
+    if (pak->state != lastStatus && gGameSubContext->unkC == 0) {
+        rereadPakStatus();
         switch (mode) {
             case 1:
-                D_80128010->func_800DE878();
-                func_800E5BB8();
+                gUiManager->hideScreen();
+                checkPakForMenu();
                 break;
             case 2:
             case 3:
-                func_800E5CE8();
+                checkPakForLoad();
                 break;
             case 4:
-                func_800E4DF8();
+                startSave();
                 break;
             case 5:
-                func_800E5F1C();
+                checkPakForSave();
                 break;
         }
     }
-    D_80128490 = 0;
+    sPakPollTime = 0;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_AC440", func_800E605C);
+INCLUDE_ASM("src/seg2/tu_AC440", pollPak__11PakSaveMenul);
 #endif
 
 // Re-reads the first controller's pak.
-void Unk_800E69AC::func_800E623C() {
+void PakSaveMenu::rereadPak() {
     u8 port = firstPort(this);
-    Unk_800051A0* pak = paks->func_80049150(firstPort(this));
-    pak->func_80049B58(paks->system->tryInitAccessory(&pak->pfs, port));
+    PakFileSystem* pak = paks->getPak(firstPort(this));
+    pak->setStateFromPfsError(paks->system->tryInitAccessory(&pak->pfs, port));
 }
 
 // Re-reads the pak and remembers its status.
 #ifdef NON_MATCHING
 // differs: the port loop's exit and the status test
-void Unk_800E69AC::func_800E6330() {
+void PakSaveMenu::rereadPakStatus() {
     N64ControllerSystem* sys = paks->system;
     s32 i = 0;
     u8 port;
@@ -768,14 +768,14 @@ void Unk_800E69AC::func_800E6330() {
     } while ((u8)i < 4);
     port = 0;
 found:
-    Unk_800051A0* pak = paks->func_80049150(port);
-    func_800E623C();
+    PakFileSystem* pak = paks->getPak(port);
+    rereadPak();
     s32 changed = FALSE;
     if (pak->state == 0x13 || pak->state == 1) {
         changed = TRUE;
     }
     if (changed) {
-        if (D_80127700->func_800D5D3C()) {
+        if (gInputRouter->hasRumblePak()) {
             unkC1C = 0;
         } else {
             unkC1C = 1;
@@ -784,33 +784,33 @@ found:
     lastStatus = pak->state;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_AC440", func_800E6330);
+INCLUDE_ASM("src/seg2/tu_AC440", rereadPakStatus__11PakSaveMenu);
 #endif
 
 // The first controller's pak file system.
-Unk_800051A0* Unk_800E69AC::func_800E641C() {
-    return paks->func_80049150(firstPort(this));
+PakFileSystem* PakSaveMenu::getPak() {
+    return paks->getPak(firstPort(this));
 }
 
-u8 Unk_800E69AC::func_800E64A8() {
+u8 PakSaveMenu::getPort() {
     return firstPort(this);
 }
 
-s32 Unk_800E69AC::func_800E6510() {
+s32 PakSaveMenu::isPal() {
     return osTvType == OS_TV_PAL;
 }
 
 // Whether `pak` has room for the save file (13 free pages).
 #ifdef NON_MATCHING
 // differs: the prologue's scheduling of the first call's arguments
-s32 Unk_800E69AC::func_800E6520(Unk_800051A0* pak) {
+s32 PakSaveMenu::hasRoomForSave(PakFileSystem* pak) {
     FileInfo info;
     s32 files;
     u32 pages = 123;
     files = 0;
-    if (pak->vfunc7(&files, NULL) == 0) {
+    if (pak->getFileCounts(&files, NULL) == 0) {
         for (u32 i = 0; i < 16; i++) {
-            if (pak->vfunc9(i, &info) == 0) {
+            if (pak->getFileInfo(i, &info) == 0) {
                 pages -= (u32)info.fileSize >> 8;
             }
         }
@@ -818,7 +818,7 @@ s32 Unk_800E69AC::func_800E6520(Unk_800051A0* pak) {
     return !(pages < 13);
 }
 #else
-INCLUDE_ASM("src/seg2/tu_AC440", func_800E6520);
+INCLUDE_ASM("src/seg2/tu_AC440", hasRoomForSave__11PakSaveMenuP13PakFileSystem);
 #endif
 
 INCLUDE_RODATA("src/seg2/tu_AC440", D_800B7090);
@@ -826,61 +826,61 @@ INCLUDE_RODATA("src/seg2/tu_AC440", D_800B7090);
 // Reads the save file into `save`; whether it holds a valid save.
 #ifdef NON_MATCHING
 // differs: the save image copy is a word loop in the ROM
-s32 Unk_800E69AC::func_800E65C4(s32* status) {
-    Unk_800B7090 file;
-    file.vfunc18(func_800E641C(), SAVE_FILE, 2, 0, SAVE_SIZE);
+s32 PakSaveMenu::readSave(s32* status) {
+    GameSaveFile file;
+    file.openOnPak(getPak(), SAVE_FILE, 2, 0, SAVE_SIZE);
     s32 read;
     *status = file.readAt(0, save, SAVE_SIZE, &read);
-    Unk_800E69AC_Save image = *(Unk_800E69AC_Save*)save;
+    PakSaveMenu_Save image = *(PakSaveMenu_Save*)save;
     if (image.magic != 12345) {
         return 0;
     }
     return 1;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_AC440", func_800E65C4);
+INCLUDE_ASM("src/seg2/tu_AC440", readSave__11PakSaveMenuPl);
 #endif
 
 #ifdef NON_MATCHING
 // differs: the pak check's return paths
-s32 Unk_800E69AC::func_800E6750() {
+s32 PakSaveMenu::isPakReady() {
     return pakReady(this);
 }
 #else
-INCLUDE_ASM("src/seg2/tu_AC440", func_800E6750);
+INCLUDE_ASM("src/seg2/tu_AC440", isPakReady__11PakSaveMenu);
 #endif
 
-void Unk_800E69AC::func_800E67E4(s32 a) {
-    if (a != 0 && !D_80127700->func_800D5D3C()) {
+void PakSaveMenu::notePakChange(s32 a) {
+    if (a != 0 && !gInputRouter->hasRumblePak()) {
         unkC1C = 1;
         return;
     }
     unkC1C = 0;
 }
 
-void Unk_800E69AC::func_800E6830() {
+void PakSaveMenu::ackPakChange() {
     if (unkC1C != 0) {
-        func_800E641C()->flag = 0;
+        getPak()->flag = 0;
         unkC1C = 0;
     }
 }
 
-void Unk_800E69AC::func_800E686C() {
-    paks->func_80049170();
+void PakSaveMenu::shutdown() {
+    paks->detachAll();
     delete paks;
 }
 
 INCLUDE_RODATA("src/seg2/tu_AC440", D_800B7128);
 
 #ifdef NON_MATCHING
-// differs: matches; constructs Unk_800B7128, whose local vtable copy waits for the TU's others
-void Unk_800E69AC::func_800E68C4() {
-    paks = new Unk_800B7128;
+// differs: matches; constructs GamePakManager, whose local vtable copy waits for the TU's others
+void PakSaveMenu::init() {
+    paks = new GamePakManager;
     screen[0] = '\0';
 #if defined(VERSION_PAL)
-    paks->func_80049208(D_8006AB04->unk48->vfunc13(), 0x3544, 0x4E595050); // "NYPP"
+    paks->attach(gGameContextPtr->unk48->getControllerSystem(), 0x3544, 0x4E595050); // "NYPP"
 #else
-    paks->func_80049208(D_8006AB04->unk48->vfunc13(), 0x3544, 0x4E595045); // "NYPE"
+    paks->attach(gGameContextPtr->unk48->getControllerSystem(), 0x3544, 0x4E595045); // "NYPE"
 #endif
     unkC0C = 0;
     mode = 0;
@@ -890,19 +890,19 @@ void Unk_800E69AC::func_800E68C4() {
     unkC20 = 0;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_AC440", func_800E68C4);
+INCLUDE_ASM("src/seg2/tu_AC440", init__11PakSaveMenu);
 #endif
 
-void Unk_800E69AC::func_800E6964(const char* name) {
+void PakSaveMenu::setReturnScreen(const char* name) {
     strcpy(screen, name);
 }
 
-Unk_800E69AC::~Unk_800E69AC() {
-    D_80127954 = NULL;
+PakSaveMenu::~PakSaveMenu() {
+    gPakSaveMenu = NULL;
 }
 
-Unk_800E69AC::Unk_800E69AC() {
-    D_80127954 = this;
+PakSaveMenu::PakSaveMenu() {
+    gPakSaveMenu = this;
 }
 
 INCLUDE_ASM("src/seg2/tu_AC440", func_800E69BC);

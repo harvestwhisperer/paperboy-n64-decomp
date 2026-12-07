@@ -1,6 +1,6 @@
 #include "common.h"
-#include "types/unk_80129D10.h"
-#include "types/unk_801299F0.h"
+#include "types/cinema_text.h"
+#include "types/cinema_scene.h"
 #include "types/gol_file_parser.h"
 #include "types/gol_font_base.h"
 #include "types/gol_string_table.h"
@@ -11,7 +11,7 @@
 
 // Parses the text's block: string-table entry (0x40), text (0x41), font name (0x42) and the
 // screen element's tokens.
-void Unk_80129D10::func_80133180(GolFileParser* parser, Unk_801299F0* player, GolRenderDevice* dev) {
+void CinemaText::parseText(GolFileParser* parser, CinemaScene* player, GolRenderDevice* dev) {
     u32 token;
 
     parser->expectToken(5);
@@ -27,9 +27,9 @@ void Unk_80129D10::func_80133180(GolFileParser* parser, Unk_801299F0* player, Go
 
                 parser->nextToken();
                 str = (char*)parser->stringValue;
-                func_8004B3BC(D_801481B0);
+                Heap_PushId(gCinemaTextHeapId);
                 text = new char[strlen(str) + 1];
-                func_8004B390();
+                Heap_PopId();
                 if (text == NULL) {
                     __assert("", 0, 0, 0);
                 }
@@ -41,7 +41,7 @@ void Unk_80129D10::func_80133180(GolFileParser* parser, Unk_801299F0* player, Go
                 strncpy(name, (char*)parser->stringValue, 8);
                 break;
             default:
-                func_801314D0(parser, token, player, dev);
+                parseScreenToken(parser, token, player, dev);
                 break;
         }
     }
@@ -51,7 +51,7 @@ void Unk_80129D10::func_80133180(GolFileParser* parser, Unk_801299F0* player, Go
 }
 
 // Draws the text into the rectangle, tinted while the element has a colour.
-void Unk_80129D10::vfunc9(GolRenderDevice* dev, s32 x, s32 y, s32 w, s32 h, f32 scaleX,
+void CinemaText::drawContent(GolRenderDevice* dev, s32 x, s32 y, s32 w, s32 h, f32 scaleX,
                           f32 scaleY) {
     ColorRGBA white;
 
@@ -59,9 +59,9 @@ void Unk_80129D10::vfunc9(GolRenderDevice* dev, s32 x, s32 y, s32 w, s32 h, f32 
         font->unk38 = color;
     }
     if (text != NULL) {
-        dev->vfunc26(text, font, x, y, scaleX, scaleY, 0, 0);
+        dev->drawCString(text, font, x, y, scaleX, scaleY, 0, 0);
     } else {
-        dev->vfunc27(&string, font, x, y, scaleX, scaleY, 0, 0);
+        dev->drawString(&string, font, x, y, scaleX, scaleY, 0, 0);
     }
     if (flags & 0x100) {
         white.r = 0xFF;
@@ -72,11 +72,11 @@ void Unk_80129D10::vfunc9(GolRenderDevice* dev, s32 x, s32 y, s32 w, s32 h, f32 
     }
 }
 
-void Unk_80129D10::vfunc8(s32* width, s32* height) {
+void CinemaText::measure(s32* width, s32* height) {
     if (text != NULL) {
-        font->func_80019408((u8*)text, width, height);
+        font->measureCString((u8*)text, width, height);
     } else {
-        font->func_80019520(&string, width, height);
+        font->measureString(&string, width, height);
     }
 }
 
@@ -87,7 +87,7 @@ static inline void clearString(GolString* s) {
     s->capacity = 0;
 }
 
-void Unk_80129D10::func_80133464() {
+void CinemaText::resetText() {
     clearString(&string);
     if (text != NULL) {
         delete[] text;
@@ -97,21 +97,21 @@ void Unk_80129D10::func_80133464() {
     name[0] = '\0';
     unk50 = 0;
     unk6C = 0;
-    func_80131AF0();
-    func_8012D5A4();
+    initScreen();
+    reset();
 }
 
 // Fetches the string-table entry (unless the element has its own text) and finds the font.
-void Unk_80129D10::func_801334D0(Unk_801299F0* player, GolRenderDevice* dev) {
+void CinemaText::bindText(CinemaScene* player, GolRenderDevice* dev) {
     char msg[0x40];
 
     if (text == NULL) {
         if (player->stringTableCount <= (u32)unk50) {
             __assert("", 0, 0, 0);
         }
-        player->func_80130858((u16)unk50)->copyTo(&string, unk6C);
+        player->getStringTable((u16)unk50)->copyTo(&string, unk6C);
     }
-    font = dev->func_8002676C(name);
+    font = dev->findFont(name);
     if (font == NULL) {
         strncpy(msg, name, 8);
         msg[8] = '\0';
@@ -120,28 +120,28 @@ void Unk_80129D10::func_801334D0(Unk_801299F0* player, GolRenderDevice* dev) {
     }
 }
 
-void Unk_80129D10::func_801335A8() {
+void CinemaText::initText() {
     text = NULL;
     font = NULL;
     name[0] = '\0';
     unk50 = 0;
     unk6C = 0;
-    func_80131AF0();
+    initScreen();
 }
 
 // The stub lacks the vtable's 8-byte alignment.
 __asm__(".pushsection .rodata\n    .align 3\n.popsection\n");
 
-INCLUDE_RODATA("src/seg3/tu_FB4B0", _vt.12Unk_80129D10);
+INCLUDE_RODATA("src/seg3/tu_FB4B0", _vt.10CinemaText);
 
-Unk_80129D10::~Unk_80129D10() {
-    func_80133464();
+CinemaText::~CinemaText() {
+    resetText();
 }
 
-Unk_80129D10::Unk_80129D10() {
-    func_801335A8();
+CinemaText::CinemaText() {
+    initText();
 }
 
-void func_8013366C(s32 heap) {
-    D_801481B0 = heap;
+void CinemaText_SetHeapId(s32 heap) {
+    gCinemaTextHeapId = heap;
 }

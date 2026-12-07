@@ -1,14 +1,14 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8003A530	func_8003A530	628					4	0		start
-8003A7A4	func_8003A7A4	8	0	0	shared D_80003830	-	1	0		no
-8003A7AC	func_8003A7AC	116	0	0	shared D_80003830	-	2	0		no
-8003A820	func_8003A820	92	1	1	shared D_80003830	-	3	0		ro-no
-8003A87C	func_8003A87C	80	0	0	shared D_80003830	-	1	0		no
-8003A8CC	func_8003A8CC	8	0	0	shared D_80003830	-	1	0		no
-8003A8D4	func_8003A8D4	100	0	0	shared D_80003830	-	2	0		no
-8003A938	func_8003A938	88	0	0	shared D_80003830	-	3	0		no
-8003A990	func_8003A990	80	1	1	shared D_80003830	-	1	0		ro-no
-8003A9E0	func_8003A9E0	56	1	1	shared D_80003830	-	1	0		ro-no
-8003AA18	func_8003AA18	160	0	0	shared D_80003830	-	2	0		no
-8003AAB8	__12Unk_80003840	64	0	0	shared _vt.12Unk_80003840	-	1	0		no
-8003AAF8	_._12Unk_80003840		0	0	shared _vt.12Unk_80003840	-	1	0		no
+8003A530	read__17N64LitVertexArrayP13GolFileParser	628					4	0		start
+8003A7A4	setColor__17N64LitVertexArraylPUc	8	0	0	shared D_80003830	-	1	0		no
+8003A7AC	setNormal__17N64LitVertexArraylP5Vec3f	116	0	0	shared D_80003830	-	2	0		no
+8003A820	setTexCoord__17N64LitVertexArraylP5Vec3f	92	1	1	shared D_80003830	-	3	0		ro-no
+8003A87C	setPosition__17N64LitVertexArraylP5Vec3f	80	0	0	shared D_80003830	-	1	0		no
+8003A8CC	getColor__17N64LitVertexArraylPUc	8	0	0	shared D_80003830	-	1	0		no
+8003A8D4	getNormal__17N64LitVertexArraylP5Vec3f	100	0	0	shared D_80003830	-	2	0		no
+8003A938	getTexCoord__17N64LitVertexArraylP5Vec3f	88	0	0	shared D_80003830	-	3	0		no
+8003A990	getPosition__17N64LitVertexArraylP5Vec3f	80	1	1	shared D_80003830	-	1	0		ro-no
+8003A9E0	free__17N64LitVertexArray	56	1	1	shared D_80003830	-	1	0		ro-no
+8003AA18	allocate__17N64LitVertexArrayl	160	0	0	shared D_80003830	-	2	0		no
+8003AAB8	__17N64LitVertexArray	64	0	0	shared _vt.17N64LitVertexArray	-	1	0		no
+8003AAF8	_._17N64LitVertexArray		0	0	shared _vt.17N64LitVertexArray	-	1	0		no

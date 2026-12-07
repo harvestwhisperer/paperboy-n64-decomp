@@ -2,15 +2,15 @@
 # rodata: 2 labels 80000CE0-80000CF0
 # data: 2 labels 8006ADE0-8006C5F0
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_8000D150 | 8000D150 | 0x120 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_8000D270 | 8000D270 | 0x50 | - | - | tu_102110:1 tu_103130:1 tu_4ACE0:1 tu_4C060:1 tu_4E9C0:1 tu_4ECE0:1 tu_4EE50:1 tu_85BC0:1 tu_86D20:1 tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 tu_8AF90:1 tu_8BA90:2 tu_8D9F0:1 tu_8E850:1 tu_8F080:1 tu_8F360:1 tu_8F7D0:1 tu_90C10:2 tu_94AA0:1 tu_9FDA0:1 tu_A2C70:1 tu_A80B0:9 tu_BA380:1 tu_BCAA0:4 tu_BFF50:2 tu_C2F00:2 tu_CA860:12 tu_D04A0:1 tu_D1840:1 tu_D9020:1 tu_DBE20:2 tu_FF910:8 | - | libc | 0 | - | - | -
-open ro:- da:- | func_8000D2C0 | 8000D2C0 | 0x3C | - | - | tu_4CD90:1 tu_85BC0:1 tu_86D20:1 tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 tu_90C10:1 tu_94AA0:1 tu_9FDA0:1 tu_A2470:4 tu_A80B0:2 tu_B1680:1 tu_BE2F0:1 tu_BFF50:1 | - | string | 1 | - | - | -
-no | func_8000D2FC | 8000D2FC | 0x78 | - | - | tu_4CD90:1 tu_4DF80:1 tu_4E790:1 tu_4E9C0:1 tu_85BC0:1 tu_86D20:1 tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 tu_8F7D0:1 tu_8FDA0:2 tu_90C10:1 tu_94AA0:1 tu_96EA0:2 tu_98090:2 tu_9FDA0:1 tu_A2470:1 tu_A2C70:1 tu_A80B0:2 tu_B31D0:3 tu_B38C0:1 tu_B8300:2 tu_BA380:2 tu_BCAA0:2 tu_BE2F0:1 tu_BFF50:1 tu_D04A0:1 tu_D1840:1 tu_DBE20:1 tu_E3450:8 tu_E47D0:1 | - | string | 0 | - | - | -
-no | func_8000D374 | 8000D374 | 0xC4 | - | - | tu_4CD90:1 tu_4E3C0:1 tu_4E790:2 tu_94AA0:2 tu_B31D0:3 tu_BCFA0:6 tu_BE2F0:1 tu_BFF50:2 tu_C2F00:1 tu_CA860:1 tu_DE2B0:1 tu_E3450:1 tu_E47D0:1 | - | libc | 1 | - | - | -
-no | func_8000D438 | 8000D438 | 0x1C | - | - | - | - | libc | 0 | - | - | -
-no | func_8000D454 | 8000D454 | 0x3C | - | - | - | - | string | 1 | - | - | -
-ro-no ro:shared D_80000CE4 da:- | func_8000D490 | 8000D490 | 0x78 | - | - | - | - | string | 0 | - | - | -
-no | func_8000D508 | 8000D508 | 0xC4 | - | - | - | - | libc | 1 | - | - | -
-no | func_8000D5CC | 8000D5CC | 0x54 | - | - | tu_4E9C0:1 tu_4ECE0:1 tu_4EE50:1 tu_8AB10:1 tu_8D9F0:1 tu_8F080:1 tu_90C10:14 tu_A2C70:1 tu_BA380:5 tu_DE2B0:1 | - | libc | 1: . | - | - | -
-open ro:- da:- | func_8000D620 | 8000D620 | 0x70 | - | - | tu_90C10:15 tu_BA380:5 | - | string | 0 | - | - | -
-open ro:- da:- | func_8000D690 | 8000D690 | 0x28 | - | - | - | - | gettime | 0 | -; shared 1 | - | -
+START | Str_ParseFixed | 8000D150 | 0x120 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | Name8_Copy | 8000D270 | 0x50 | - | - | tu_102110:1 tu_103130:1 tu_4ACE0:1 tu_4C060:1 tu_4E9C0:1 tu_4ECE0:1 tu_4EE50:1 tu_85BC0:1 tu_86D20:1 tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 tu_8AF90:1 tu_8BA90:2 tu_8D9F0:1 tu_8E850:1 tu_8F080:1 tu_8F360:1 tu_8F7D0:1 tu_90C10:2 tu_94AA0:1 tu_9FDA0:1 tu_A2C70:1 tu_A80B0:9 tu_BA380:1 tu_BCAA0:4 tu_BFF50:2 tu_C2F00:2 tu_CA860:12 tu_D04A0:1 tu_D1840:1 tu_D9020:1 tu_DBE20:2 tu_FF910:8 | - | libc | 0 | - | - | -
+open ro:- da:- | Name8_ToString | 8000D2C0 | 0x3C | - | - | tu_4CD90:1 tu_85BC0:1 tu_86D20:1 tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 tu_90C10:1 tu_94AA0:1 tu_9FDA0:1 tu_A2470:4 tu_A80B0:2 tu_B1680:1 tu_BE2F0:1 tu_BFF50:1 | - | string | 1 | - | - | -
+no | Name8_ToBaseName | 8000D2FC | 0x78 | - | - | tu_4CD90:1 tu_4DF80:1 tu_4E790:1 tu_4E9C0:1 tu_85BC0:1 tu_86D20:1 tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 tu_8F7D0:1 tu_8FDA0:2 tu_90C10:1 tu_94AA0:1 tu_96EA0:2 tu_98090:2 tu_9FDA0:1 tu_A2470:1 tu_A2C70:1 tu_A80B0:2 tu_B31D0:3 tu_B38C0:1 tu_B8300:2 tu_BA380:2 tu_BCAA0:2 tu_BE2F0:1 tu_BFF50:1 tu_D04A0:1 tu_D1840:1 tu_DBE20:1 tu_E3450:8 tu_E47D0:1 | - | string | 0 | - | - | -
+no | Name8_ICompare | 8000D374 | 0xC4 | - | - | tu_4CD90:1 tu_4E3C0:1 tu_4E790:2 tu_94AA0:2 tu_B31D0:3 tu_BCFA0:6 tu_BE2F0:1 tu_BFF50:2 tu_C2F00:1 tu_CA860:1 tu_DE2B0:1 tu_E3450:1 tu_E47D0:1 | - | libc | 1 | - | - | -
+no | Name12_Copy | 8000D438 | 0x1C | - | - | - | - | libc | 0 | - | - | -
+no | Name12_ToString | 8000D454 | 0x3C | - | - | - | - | string | 1 | - | - | -
+ro-no ro:shared gEmptyName da:- | Name12_ToBaseName | 8000D490 | 0x78 | - | - | - | - | string | 0 | - | - | -
+no | Name12_ICompare | 8000D508 | 0xC4 | - | - | - | - | libc | 1 | - | - | -
+no | Name8_MakeFileName | 8000D5CC | 0x54 | - | - | tu_4E9C0:1 tu_4ECE0:1 tu_4EE50:1 tu_8AB10:1 tu_8D9F0:1 tu_8F080:1 tu_90C10:14 tu_A2C70:1 tu_BA380:5 tu_DE2B0:1 | - | libc | 1: . | - | - | -
+open ro:- da:- | Str_AppendBounded | 8000D620 | 0x70 | - | - | tu_90C10:15 tu_BA380:5 | - | string | 0 | - | - | -
+open ro:- da:- | Rand_Seed | 8000D690 | 0x28 | - | - | - | - | gettime | 0 | -; shared 1 | - | -

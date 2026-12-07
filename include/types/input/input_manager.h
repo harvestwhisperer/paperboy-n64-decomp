@@ -28,19 +28,19 @@ class InputManager {
     virtual s32 poll(s32 arg1) = 0;
     virtual s32 getChangeCount() = 0;
 
-    void func_80041D40() asm("func_80041D40");
-    void func_80041E1C() asm("func_80041E1C");
-    void func_80041FD4() asm("func_80041FD4");
-    void func_80042004() asm("func_80042004");
+    void resumeDevices();
+    void suspendDevices();
+    void disableAllAnalogHooks();
+    void enableAllAnalogHooks();
     void func_8004210C(s32 i, s32 val) asm("func_8004210C");
-    ControllerDevice* func_8004211C(s32 i) asm("func_8004211C");
-    ControllerDevice* func_80042130() asm("func_80042130");
-    ControllerDevice* func_8004213C() asm("func_8004213C");
+    ControllerDevice* getEntry(s32 i);
+    ControllerDevice* getExtraDeviceB();
+    ControllerDevice* getExtraDeviceA();
     s32 func_80042148(s32 i) asm("func_80042148");
-    s32 func_8004215C() asm("func_8004215C");
+    s32 getCount();
     s32 func_80042168() asm("func_80042168");
     s32 func_80042174() asm("func_80042174");
-    s32 func_80042180() asm("func_80042180");
+    s32 isStarted();
 };
 
 #endif

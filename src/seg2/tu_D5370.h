@@ -3,12 +3,12 @@
 
 #include "common.h"
 
-class Unk_8010D22C;
+class MotionStateFactory;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern Unk_8010D22C* D_80129020; // the behaviour factory, while it lives
+extern MotionStateFactory* gMotionStateFactory; // the behaviour factory, while it lives
 #ifdef __cplusplus
 }
 #endif

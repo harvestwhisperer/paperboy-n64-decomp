@@ -4,7 +4,7 @@
 #include "common.h"
 
 extern "C" {
-extern s32 D_80072BB0;
+extern s32 gDisplayListHeapId;
 }
 
 #endif

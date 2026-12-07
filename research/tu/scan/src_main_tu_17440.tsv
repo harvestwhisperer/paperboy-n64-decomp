@@ -1,11 +1,11 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80016840	func_80016840	80					1	0		start
-80016890	func_80016890	48	1	1	shared _vt.12GolDrawState	-	0	0		ro-no
-800168C0	func_800168C0	8	1	1	shared _vt.12GolDrawState	-	0	0		ro-no
-800168C8	func_800168C8	8	0	0	shared _vt.12GolDrawState	-	0	0		no
-800168D0	func_800168D0	172	1	1	shared _vt.12GolDrawState	-	1	0		ro-no
-8001697C	func_8001697C	76	0	0	shared _vt.12GolDrawState	-	1	0		no
-800169C8	func_800169C8	152	0	0	shared _vt.12GolDrawState	-	1	0		no
+80016840	close__12GolDrawState	80					1	0		start
+80016890	swapBuffers__12GolDrawState	48	1	1	shared _vt.12GolDrawState	-	0	0		ro-no
+800168C0	disableDitherFilter__12GolDrawState	8	1	1	shared _vt.12GolDrawState	-	0	0		ro-no
+800168C8	enableDitherFilter__12GolDrawState	8	0	0	shared _vt.12GolDrawState	-	0	0		no
+800168D0	setMode__12GolDrawStatellll	172	1	1	shared _vt.12GolDrawState	-	1	0		ro-no
+8001697C	suspend__12GolDrawState	76	0	0	shared _vt.12GolDrawState	-	1	0		no
+800169C8	resetMode__12GolDrawStatellll	152	0	0	shared _vt.12GolDrawState	-	1	0		no
 80016A60	_._12GolDrawState	48	1	1	shared _vt.12GolDrawState	-	1	0		ro-no
 80016A90	__12GolDrawState	40	1	1	shared _vt.12GolDrawState	-	1	0		ro-no
 80016AB8	func_80016AB8	16	0	0	-	-	0	0		no
@@ -14,16 +14,16 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80016AE8	func_80016AE8	12	0	0	-	-	0	0		no
 80016AF4	func_80016AF4	12	0	0	-	-	0	0		no
 80016B00	func_80016B00	12	1	1	-	-	0	0		open
-80016B0C	func_80016B0C	12	0	0	-	-	0	0		no
-80016B18	func_80016B18	12	0	0	-	-	0	0		no
-80016B24	func_80016B24	12	0	0	-	-	0	0		no
-80016B30	func_80016B30	12	1	1	-	-	0	0		open
-80016B3C	func_80016B3C	12	0	0	-	-	0	0		no
-80016B48	func_80016B48	12	0	0	-	-	0	0		no
-80016B54	func_80016B54	12	0	0	-	-	0	0		no
-80016B60	func_80016B60	12	1	1	-	-	0	0		open
-80016B6C	func_80016B6C	12	0	0	-	-	0	0		no
-80016B78	func_80016B78	12	0	0	-	-	0	0		no
-80016B84	func_80016B84	12	0	0	-	-	0	0		no
-80016B90	func_80016B90	12	1	1	-	-	0	0		open
-80016B9C	func_80016B9C		0	0	-	-	0	0		no
+80016B0C	isDivotOn__12GolDrawState	12	0	0	-	-	0	0		no
+80016B18	isDitherFilter__12GolDrawState	12	0	0	-	-	0	0		no
+80016B24	isGammaDither__12GolDrawState	12	0	0	-	-	0	0		no
+80016B30	isGammaOn__12GolDrawState	12	1	1	-	-	0	0		open
+80016B3C	isPal__12GolDrawState	12	0	0	-	-	0	0		no
+80016B48	isAntiAliased__12GolDrawState	12	0	0	-	-	0	0		no
+80016B54	isInterlaced__12GolDrawState	12	0	0	-	-	0	0		no
+80016B60	isSuspended__12GolDrawState	12	1	1	-	-	0	0		open
+80016B6C	isOpen__12GolDrawState	12	0	0	-	-	0	0		no
+80016B78	getDepth__12GolDrawState	12	0	0	-	-	0	0		no
+80016B84	getHeight__12GolDrawState	12	0	0	-	-	0	0		no
+80016B90	getWidth__12GolDrawState	12	1	1	-	-	0	0		open
+80016B9C	getSurface__12GolDrawState		0	0	-	-	0	0		no

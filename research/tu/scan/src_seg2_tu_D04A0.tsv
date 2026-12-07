@@ -1,10 +1,10 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-801080C0	func_801080C0	100					1	0		start
-80108124	func_80108124	88	0	0	shared _vt.12Unk_800BB018	-	1	0		no
-8010817C	func_8010817C	8	0	0	shared _vt.12Unk_800BB018	-	0	0		no
-80108184	_._12Unk_800BB018	36	0	0	shared _vt.12Unk_800BB018	-	1	0		no
-801081A8	__12Unk_800BB018	52	0	0	shared _vt.12Unk_800BB018	-	1	0		no
-801081DC	func_801081DC	192	0	0	shared _vt.12Unk_800BB018	-	2	0		no
-8010829C	func_8010829C	76	0	0	shared _vt.12Unk_800BB018	-	1	0		no
-801082E8	func_801082E8	48	0	0	shared _vt.12Unk_800BB018	-	1	0		no
-80108318	func_80108318		0	0	-	-	0	0		no
+801080C0	turnTo__13CollideObjectP5Vec3fT1	100					1	0		start
+80108124	moveTo__13CollideObjectP5Vec3fl	88	0	0	shared _vt.13CollideObject	-	1	0		no
+8010817C	setCollider__13CollideObjectP11WorldObject	8	0	0	shared _vt.13CollideObject	-	0	0		no
+80108184	_._13CollideObject	36	0	0	shared _vt.13CollideObject	-	1	0		no
+801081A8	__13CollideObject	52	0	0	shared _vt.13CollideObject	-	1	0		no
+801081DC	release__13CollideObject	192	0	0	shared _vt.13CollideObject	-	2	0		no
+8010829C	advance__13CollideObjectl	76	0	0	shared _vt.13CollideObject	-	1	0		no
+801082E8	reset__13CollideObject	48	0	0	shared _vt.13CollideObject	-	1	0		no
+80108318	getCollider__13CollideObject		0	0	-	-	0	0		no

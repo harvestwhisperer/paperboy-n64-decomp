@@ -1,6 +1,6 @@
 #include "common.h"
 #include "ultra_gu.h"
-#include "types/scene/unk_800031C0.h"
+#include "types/scene/n64_billboard.h"
 #include "types/render/gol_render_device.h"
 #include "types/gol_texture_palette.h"
 #include "src/main/tu_38BD0.h"
@@ -17,42 +17,42 @@ static inline u32 Surface_depth(GolSurface* s) {
 }
 
 // A frame's width as an unsigned word.
-static inline u32 Billboard_frameSize(Unk_800031C0* b) {
+static inline u32 Billboard_frameSize(N64Billboard* b) {
     return b->frameSize;
 }
 
 // Sets the frame layout from the texture's width: frames per row of the strip (1 to 4, the
 // texture is 32, 64, 96, 128, 192 or 256 texels wide) and the vertex table for them.
-void Unk_800031C0::vfunc20(GolMaterial* obj, f32 width, f32 height, f32 radius) {
+void N64Billboard::setImage(GolMaterial* obj, f32 width, f32 height, f32 radius) {
     s32 perRow;
-    GolBillboard::vfunc20(obj, width, height, radius);
+    GolBillboard::setImage(obj, width, height, radius);
     GolSurface* tex = obj->texture;
     u32 w = Surface_width(tex);
     switch (w) {
         case 0x20:
         case 0x40:
             perRow = 1;
-            this->verts = D_80072C80;
+            this->verts = gBillboardQuads1;
             this->frameSize = w;
             break;
         case 0x60:
             perRow = 3;
-            this->verts = D_80073280;
+            this->verts = gBillboardQuads3;
             this->frameSize = 0x20;
             break;
         case 0x80:
             perRow = 2;
-            this->verts = D_80072E80;
+            this->verts = gBillboardQuads2;
             this->frameSize = 0x40;
             break;
         case 0xC0:
             perRow = 3;
-            this->verts = D_80073280;
+            this->verts = gBillboardQuads3;
             this->frameSize = 0x40;
             break;
         case 0x100:
             perRow = 4;
-            this->verts = D_80073880;
+            this->verts = gBillboardQuads4;
             this->frameSize = 0x40;
             break;
         default:
@@ -80,12 +80,12 @@ static inline void Vec3_cross(Vec3f* a, Vec3f* b, Vec3f* out) {
 
 // The billboard's matrix: facing back along `look` (kept perpendicular to its own axis unk3C
 // when flag 2 is set, else using `up`), scaled to one frame, centred on the entity.
-s32 Unk_800031C0::func_8003816C(Vec3f* look, Vec3f* up, Mat4f* out) {
+s32 N64Billboard::buildMatrix(Vec3f* look, Vec3f* up, Mat4f* out) {
     Vec3f n;
     Vec3f right;
     Vec3f pos;
     Vec3f* axis;
-    this->func_80122414(&pos);
+    this->getCenter(&pos);
     n.x = -look->x;
     n.y = -look->y;
     n.z = -look->z;
@@ -126,7 +126,7 @@ s32 Unk_800031C0::func_8003816C(Vec3f* look, Vec3f* up, Mat4f* out) {
 // each 32-texel-high frame of the strip into texture memory first when the texture changed or
 // has several frames. Vertices come in batches of 32 (eight quads).
 #ifdef NON_MATCHING
-void Unk_800031C0::func_800383C0(N64RenderContext* ctx, Unk_8002BD80* dl, Vec3f* look, Vec3f* up, Mtx* m) {  // differs: `verts` stays in $s7 where the ROM spills it (frame 0x98 vs 0xA0); a beq for a beql; one instruction shorter
+void N64Billboard::drawQuad(N64RenderContext* ctx, N64DisplayList* dl, Vec3f* look, Vec3f* up, Mtx* m) {  // differs: `verts` stays in $s7 where the ROM spills it (frame 0x98 vs 0xA0); a beq for a beql; one instruction shorter
     Mat4f mf;
     Gfx* gfx;
     Gfx* start;
@@ -134,7 +134,7 @@ void Unk_800031C0::func_800383C0(N64RenderContext* ctx, Unk_8002BD80* dl, Vec3f*
     s32 pitch;
     s32 i;
     s32 j;
-    if (!this->func_8003816C(look, up, &mf)) {
+    if (!this->buildMatrix(look, up, &mf)) {
         return;
     }
     if (!dl->reserve(&gfx, this->frames * 9 + (this->frames >> 3) + 17)) {
@@ -158,24 +158,24 @@ void Unk_800031C0::func_800383C0(N64RenderContext* ctx, Unk_8002BD80* dl, Vec3f*
     gSPMatrix(gfx++, OS_K0_TO_PHYSICAL(m), G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
     u32 v = 0;
     u32 s = 0;
-    GolMaterial* material = this->func_801251EC();
+    GolMaterial* material = this->getCurrentMaterial();
     GolSurface* tex = material->texture;
     s32 multi = this->frames >= 2;
     GolSurface* prev = ctx->unk14C;
     ctx->unk14C = tex;
     s32 changed = tex != prev;
     s32 load = changed | multi;
-    ctx->func_80034F64(material, &gfx);
+    ctx->emitMaterial(material, &gfx);
     u32 n = this->frames * 4;
     s32 row = tex->unk28 - 32;
     Vtx* verts = this->verts;
     if (changed) {
         if (load) {
             gSPTexture(gfx++, this->frameSize << 9, 32 << 9, 0, G_TX_RENDERTILE, G_ON);
-            tex->vfunc2(&addr, &pitch, 3);
+            tex->lock(&addr, &pitch, 3);
         }
         if (tex->hdr.paletteMask != 0) {
-            GolTexturePalette* pal = (GolTexturePalette*)tex->vfunc8();
+            GolTexturePalette* pal = (GolTexturePalette*)tex->getPalette();
             if (tex->hdr.bitDepth == 4) {
                 gDPLoadTLUT_pal16(gfx++, 0, pal->data);
             } else if (tex->hdr.bitDepth == 8) {
@@ -268,15 +268,15 @@ void Unk_800031C0::func_800383C0(N64RenderContext* ctx, Unk_8002BD80* dl, Vec3f*
         }
     } while (n != 0);
     if (load) {
-        tex->vfunc3();
+        tex->unlock();
     }
-    dl->func_8002BC14(gfx - start);
+    dl->commit(gfx - start);
     ctx->unk14C = NULL;
 }
 #else
-INCLUDE_ASM("src/main/tu_38BD0", func_800383C0);
+INCLUDE_ASM("src/main/tu_38BD0", drawQuad__12N64BillboardP16N64RenderContextP14N64DisplayListP5Vec3fT3P3Mtx);
 #endif
 
-void Unk_800031C0::func_80038C5C(GolModelMaterialTable* data, s32 index, f32 width, f32 height, f32 radius) {
-    this->func_801253CC(data, index, width, height, radius);
+void N64Billboard::setAnimEntry(GolModelMaterialTable* data, s32 index, f32 width, f32 height, f32 radius) {
+    this->setAnimatedImage(data, index, width, height, radius);
 }

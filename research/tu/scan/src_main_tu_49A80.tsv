@@ -1,9 +1,9 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80048E80	func_80048E80	324					0	0		start
-80048FC4	seek__12Unk_80005020Ul	12	0	0	-	-	0	0		no
-80048FD0	sync__12Unk_80005020	8	1	1	-	-	0	0		open
-80048FD8	rawWrite__12Unk_80005020Pvl	112	0	0	-	-	0	0		no
-80049048	rawRead__12Unk_80005020PvlPl	152	0	0	-	-	0	0		no
-800490E0	rawClose__12Unk_80005020	20	1	1	-	-	0	0		open
-800490F4	__12Unk_80005020	64	0	0	-	-	1	0		no
-80049134	_._12Unk_80005020		0	0	shared _vt.12Unk_80005020	-	1	0		no
+80048E80	openPakFile__11PakSaveFileP13PakFileSystemPCcl	324					0	0		start
+80048FC4	seek__11PakSaveFileUl	12	0	0	-	-	0	0		no
+80048FD0	sync__11PakSaveFile	8	1	1	-	-	0	0		open
+80048FD8	rawWrite__11PakSaveFilePvl	112	0	0	-	-	0	0		no
+80049048	rawRead__11PakSaveFilePvlPl	152	0	0	-	-	0	0		no
+800490E0	rawClose__11PakSaveFile	20	1	1	-	-	0	0		open
+800490F4	__11PakSaveFile	64	0	0	-	-	1	0		no
+80049134	_._11PakSaveFile		0	0	shared _vt.11PakSaveFile	-	1	0		no

@@ -17,30 +17,30 @@ struct GolBillboard : GolWorldEntity {
 
     GolBillboard();
 
-    s32 vfunc9() asm("func_80125180");
-    void vfunc8(GolRenderDevice* dev) asm("func_801251BC");
-    void vfunc6(FrustumData* frustum, GolWorldEntity_FrustumResult* out) asm("func_801252D8");
-    void vfunc3(Vec3f* v) asm("func_80125580");
-    virtual void vfunc20(GolMaterial* material, f32 width, f32 height, f32 radius) asm("func_80125434");
-    virtual void vfunc21() asm("func_801253B8");
+    s32 isTranslucent();
+    void draw(GolRenderDevice* dev);
+    void testFrustum(FrustumData* frustum, GolWorldEntity_FrustumResult* out);
+    void setPosition(Vec3f* v);
+    virtual void setImage(GolMaterial* material, f32 width, f32 height, f32 radius);
+    virtual void clearImage();
 
-    GolMaterial* func_801251EC() asm("func_801251EC");
-    void func_80125224(Vec3f* point, GolWorldEntity_FrustumResult* out) asm("func_80125224");
-    void func_801253CC(GolModelMaterialTable* data, s32 index, f32 width, f32 height, f32 radius) asm("func_801253CC");
-    void* func_80125524() asm("func_80125524");
-    void func_80125530(f32 val) asm("func_80125530");
-    f32 func_80125538() asm("func_80125538");
-    void func_80125544() asm("func_80125544");
-    void func_80125554(Vec3f* v) asm("func_80125554");
-    void func_8012559C(f32 val) asm("func_8012559C");
-    void func_801255A4(f32 val) asm("func_801255A4");
-    void func_801255AC(Vec3f* out) asm("func_801255AC");
-    f32 func_801255C8() asm("func_801255C8");
-    f32 func_801255D4() asm("func_801255D4");
-    void func_801255E0(GolMaterial* val) asm("func_801255E0");
-    s32 func_801255E8() asm("func_801255E8");
-    s32 func_801255F4() asm("func_801255F4");
-    s32 func_80125600() asm("func_80125600");
+    GolMaterial* getCurrentMaterial();
+    void testRange(Vec3f* point, GolWorldEntity_FrustumResult* out);
+    void setAnimatedImage(GolModelMaterialTable* data, s32 index, f32 width, f32 height, f32 radius);
+    void* getFrames();
+    void setViewDistance(f32 val);
+    f32 getViewDistance();
+    void clearFacing();
+    void setFacing(Vec3f* v);
+    void setHeight(f32 val);
+    void setWidth(f32 val);
+    void getOrigin(Vec3f* out);
+    f32 getHeight();
+    f32 getWidth();
+    void setMaterial(GolMaterial* val);
+    s32 isAnimated();
+    s32 hasFacing();
+    s32 hasImage();
 };
 
 #endif

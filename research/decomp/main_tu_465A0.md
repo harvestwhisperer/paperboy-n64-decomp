@@ -2,14 +2,14 @@
 
 ## Summary
 - Purpose: `GolStringTable` (Lego Racers name, tentative): `load` reads a little-endian file
-  (count, data size, index table, u16 data) through a local `Unk_80000AE0` file object into
-  buffers from heap `D_80076630`; lookups by index, by string (`func_8001091C`, `tu_10CC0`) and
+  (count, data size, index table, u16 data) through a local `GolFile` file object into
+  buffers from heap `gGolStringTableHeapId`; lookups by index, by string (`WStr_Equals`, `tu_10CC0`) and
   copying into a `GolString`.
 - Strings: `""` (`D_800049C0`, the assert message).
 - Data owned: `.rodata` `D_800049C0` (literal), `_vt.14GolStringTable`, the compiler's local
   copy of `_vt.12Unk_80000AE0` (atlas `D_800049F0`), junk (`pad/main_80004A78`);
-  `.data` `D_80076630` (heap id, -1), then padding (`pad/main_80076634`). The TU is all C, so
-  its `.data` comes from the object: `D_80076630` is defined in the C.
+  `.data` `gGolStringTableHeapId` (heap id, -1), then padding (`pad/main_80076634`). The TU is all C, so
+  its `.data` comes from the object: `gGolStringTableHeapId` is defined in the C.
 - Types: `GolStringTable` in `include/types/gol_string_table.h` (asm labels added for the
   methods paperboy-n64 named but the atlas keeps as placeholders).
 - Versions: identical.
@@ -29,9 +29,9 @@
 | `getCount__14GolStringTable` | `getCount` | | matching | `getCount__14GolStringTable` |
 | `findIndirect__14GolStringTablePPUs` | `findIndirect(key*)` | | matching | `findIndirect__14GolStringTablePPUs` |
 | `isLoaded__14GolStringTable` | `isLoaded` | | matching | `isLoaded__14GolStringTable` |
-| `func_80045F18` | the compiler's local copy of `Unk_80000AE0`'s destructor | local vtable | matching | `func_80045F18` (placeholder) |
+| `func_80045F18` | the compiler's local copy of `GolFile`'s destructor | local vtable | matching | `func_80045F18` (placeholder) |
 
 ## Reported to the coordinator
 - `D_800049F0` → `D_800049F0`, `func_80045F18` → `func_80045F18`: paperboy-n64's
-  `Frogmouth` is not a class; these are the compiler's local copies of `Unk_80000AE0`'s
+  `Frogmouth` is not a class; these are the compiler's local copies of `GolFile`'s
   vtable and destructor (as `D_80000AE0`/`func_8000CB14` in `tu_D2C0`). Scope set `static`.

@@ -7,9 +7,9 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern s32 D_801295B0;  // heap the volumes allocate from
-void func_801200B0(GolBoundingVolume* self);
-void func_8012016C(s32 heapId);
+extern s32 gBoundingVolumeHeapId;  // heap the volumes allocate from
+void BoundingVolume_MirrorY(GolBoundingVolume* self);
+void BoundingVolume_SetHeapId(s32 heapId);
 #ifdef __cplusplus
 }
 #endif

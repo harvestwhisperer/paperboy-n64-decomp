@@ -1,9 +1,9 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800C06A0	func_800C06A0	1036					13	2		start
-800C0AAC	func_800C0AAC	876	0	0	shared D_800B1BC4	shared D_801258E0	3	1		no
-800C0E18	func_800C0E18	108	0	0	shared _vt.12Unk_800B1C40	shared D_801258E0	1	0		no
-800C0E84	func_800C0E84	188	0	0	shared _vt.12Unk_800B1C40	shared D_801258E0	1	0		no
-800C0F40	func_800C0F40	208	1	1	shared _vt.12Unk_800B1C40	shared D_801258E0	4	0		ro-no
-800C1010	_._12Unk_800B1C40	132	1	1	shared _vt.12Unk_800B1C40	shared D_801258E0	1	0		ro-no
-800C1094	__12Unk_800B1C40	124	0	0	shared _vt.12Unk_800B1C40	shared D_801258E0	1	0		no
-800C1110	func_800C1110		1	1	-	shared D_801258E0	0	1		ro-no
+800C06A0	enter__11CinemaState	1036					13	2		start
+800C0AAC	update__11CinemaStatel	876	0	0	shared D_800B1BC4	shared gCinemaMovieIndex	3	1		no
+800C0E18	draw__11CinemaState	108	0	0	shared _vt.11CinemaState	shared gCinemaMovieIndex	1	0		no
+800C0E84	exit__11CinemaState	188	0	0	shared _vt.11CinemaState	shared gCinemaMovieIndex	1	0		no
+800C0F40	playEndingMusic__11CinemaState	208	1	1	shared _vt.11CinemaState	shared gCinemaMovieIndex	4	0		ro-no
+800C1010	_._11CinemaState	132	1	1	shared _vt.11CinemaState	shared gCinemaMovieIndex	1	0		ro-no
+800C1094	__11CinemaState	124	0	0	shared _vt.11CinemaState	shared gCinemaMovieIndex	1	0		no
+800C1110	CinemaState_GetMovieIndex		1	1	-	shared gCinemaMovieIndex	0	1		ro-no

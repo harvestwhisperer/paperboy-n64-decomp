@@ -1,4 +1,4 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800D0060	_._12Unk_800B4A50	48					1	0		start
-800D0090	func_800D0090	52	1	1	shared _vt.12Unk_800B4A50	-	1	0		ro-no
-800D00C4	func_800D00C4		0	0	-	-	0	0		no
+800D0060	_._13MessageEntity	48					1	0		start
+800D0090	__13MessageEntity	52	1	1	shared _vt.13MessageEntity	-	1	0		ro-no
+800D00C4	onMessage__13MessageEntityG15DispatchMessage		0	0	-	-	0	0		no

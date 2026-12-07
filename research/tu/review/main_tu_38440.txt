@@ -1,19 +1,19 @@
 # src/main/tu_38440  us rom 38440-38BD0  vram 80037840-80037FD0  14 functions
 # rodata: 6 labels 80003130-800031B0
 # data: 1 labels 80072C70-80072C80
-# table _vt.12Unk_80003140 (tu_38440, 12 ptrs): _._12Unk_80003140 func_80037F04 func_80037E54 func_80037E3C func_80037C14 func_80037D54 func_80037CCC func_80037C54 func_80037C4C  + elsewhere tu_ECC20:3
+# table _vt.11N64Skeleton (tu_38440, 12 ptrs): _._11N64Skeleton clear__11N64Skeleton allocTransforms__11N64Skeleton getTransform__11N64Skeletonl indexOf__11N64SkeletonP12GolTransform poseAffine__11N64SkeletonPf pose__11N64SkeletonP5Mat4f getNodeMatrix__11N64SkeletonlPf func_80037C4C  + elsewhere tu_ECC20:3
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_80037840 | 80037840 | 0x160 | - | - | tu_318E0:2 | - | tu_E2C0 | 1 | - | - | -
-ro-no ro:order da:- | func_800379A0 | 800379A0 | 0x268 | - | - | tu_318E0:1 | - | tu_E2C0 | 1 | - | - | -
-no | func_80037C08 | 80037C08 | 0xC | - | - | tu_7FE0:1 | - | - | 0 | D_80072C70 | - | -
-no | func_80037C14 | 80037C14 | 0x38 | - | - | tbl:_vt.12Unk_80003140 | - | - | 0 | - | - | -
-no | func_80037C4C | 80037C4C | 0x8 | - | - | tbl:_vt.12Unk_80003140 | - | - | 0 | - | - | -
-no | func_80037C54 | 80037C54 | 0x78 | - | - | tbl:_vt.12Unk_80003140 | - | - | 0 | - | - | -
-no | func_80037CCC | 80037CCC | 0x88 | - | - | tbl:_vt.12Unk_80003140 | - | tu_E2C0 | 0 | - | - | -
-no | func_80037D54 | 80037D54 | 0xE8 | - | - | tbl:_vt.12Unk_80003140 | - | - | 2 | - | - | -
-no | func_80037E3C | 80037E3C | 0x18 | - | - | tbl:_vt.12Unk_80003140 | - | - | 0 | - | - | -
-no | func_80037E54 | 80037E54 | 0xB0 | - | - | tbl:_vt.12Unk_80003140 | - | _op_vnew tu_2B9C0 tu_4BF70 | 1 | D_80072C70 | - | -
-no | func_80037F04 | 80037F04 | 0x40 | - | _._12Unk_80003140 | tbl:_vt.12Unk_80003140 | - | _op_vdel tu_ECC20 | 0 | - | - | -
-no | _._12Unk_80003140 | 80037F44 | 0x48 | - | - | tbl:_vt.12Unk_80003140 | func_80037F04 | tu_ECC20 | 1 | - | - | -
-no | __12Unk_80003140 | 80037F8C | 0x38 | - | - | tu_39890:1 tu_3C030:1 | - | tu_ECC20 | 1 | - | - | -
-no | func_80037FC4 | 80037FC4 | 0xC | - | - | - | - | - | 0 | - | - | 11: tu_108960 tu_10A650 tu_10B520 tu_18120 tu_29290 tu_41CE0
+START | buildBoneMatrices__11N64SkeletonP5Mat4fP3Mtx | 80037840 | 0x160 | - | - | tu_318E0:2 | - | tu_E2C0 | 1 | - | - | -
+ro-no ro:order da:- | buildScaledBoneMatrices__11N64SkeletonP5Mat4fP3Mtxf | 800379A0 | 0x268 | - | - | tu_318E0:1 | - | tu_E2C0 | 1 | - | - | -
+no | N64Skeleton_SetHeapId | 80037C08 | 0xC | - | - | tu_7FE0:1 | - | - | 0 | gSkeletonHeapId | - | -
+no | indexOf__11N64SkeletonP12GolTransform | 80037C14 | 0x38 | - | - | tbl:_vt.11N64Skeleton | - | - | 0 | - | - | -
+no | func_80037C4C | 80037C4C | 0x8 | - | - | tbl:_vt.11N64Skeleton | - | - | 0 | - | - | -
+no | getNodeMatrix__11N64SkeletonlPf | 80037C54 | 0x78 | - | - | tbl:_vt.11N64Skeleton | - | - | 0 | - | - | -
+no | pose__11N64SkeletonP5Mat4f | 80037CCC | 0x88 | - | - | tbl:_vt.11N64Skeleton | - | tu_E2C0 | 0 | - | - | -
+no | poseAffine__11N64SkeletonPf | 80037D54 | 0xE8 | - | - | tbl:_vt.11N64Skeleton | - | - | 2 | - | - | -
+no | getTransform__11N64Skeletonl | 80037E3C | 0x18 | - | - | tbl:_vt.11N64Skeleton | - | - | 0 | - | - | -
+no | allocTransforms__11N64Skeleton | 80037E54 | 0xB0 | - | - | tbl:_vt.11N64Skeleton | - | _op_vnew tu_2B9C0 tu_4BF70 | 1 | gSkeletonHeapId | - | -
+no | clear__11N64Skeleton | 80037F04 | 0x40 | - | _._11N64Skeleton | tbl:_vt.11N64Skeleton | - | _op_vdel tu_ECC20 | 0 | - | - | -
+no | _._11N64Skeleton | 80037F44 | 0x48 | - | - | tbl:_vt.11N64Skeleton | clear__11N64Skeleton | tu_ECC20 | 1 | - | - | -
+no | __11N64Skeleton | 80037F8C | 0x38 | - | - | tu_39890:1 tu_3C030:1 | - | tu_ECC20 | 1 | - | - | -
+no | getNodes__11N64Skeleton | 80037FC4 | 0xC | - | - | - | - | - | 0 | - | - | 11: tu_108960 tu_10A650 tu_10B520 tu_18120 tu_29290 tu_41CE0

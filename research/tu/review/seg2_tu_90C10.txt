@@ -1,52 +1,52 @@
 # src/seg2/tu_90C10  us rom 90C10-92F6C  vram 800C8830-800CAB8C  47 functions
 # rodata: 34 labels 800B4620-800B4700
 # data: 5 labels 801272B0-801272E0
-# table _vt.12Unk_800B46D8 (tu_90C10, 3 ptrs): _._12Unk_800B46D8  + elsewhere tu_96380:2
+# table _vt.15TrackObjManager (tu_90C10, 3 ptrs): _._15TrackObjManager  + elsewhere tu_96380:2
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_800C8830 | 800C8830 | 0x2BC | - | - | tu_86D20:1 | func_800C8D94 func_800C8FF8 func_800CAAAC | tu_21F80 tu_4BF70 tu_93B60 tu_DD50 | 6: TrackObj || S | -; shared 2 | - | -
-no | func_800C8AEC | 800C8AEC | 0x110 | - | - | tu_86D20:1 | - | libc tu_DD50 | 3: GAMEDATA\\TRACKS\\ || .WDF || GAMEDATA | -; shared 3 | - | -
-no | func_800C8BFC | 800C8BFC | 0x198 | - | - | tu_86D20:1 | func_800C8EE8 func_800CA83C | tu_21F80 tu_DD50 | 4 | - | - | -
-no | func_800C8D94 | 800C8D94 | 0x154 | - | func_800C8830 | tu_8FDA0:1 tu_DBE20:1 tu_E3450:2 | - | tu_43DD0 tu_96380 tu_DD50 | 2 | - | - | -
-no | func_800C8EE8 | 800C8EE8 | 0x110 | - | func_800C8BFC | tu_8FDA0:1 tu_DBE20:1 tu_E3450:2 | - | tu_96380 tu_DD50 | 2 | - | - | -
-no | func_800C8FF8 | 800C8FF8 | 0x138 | - | func_800C8830 | tu_8FDA0:1 tu_DBE20:1 tu_E3450:2 | - | tu_96380 tu_DD50 | 2 | - | - | -
-ro-no ro:shared D_800B4688 da:- | func_800C9130 | 800C9130 | 0x228 | - | - | tu_8FDA0:1 | - | tu_8AB10 tu_96380 tu_DD50 | 4 | - | - | -
-no | func_800C9358 | 800C9358 | 0x20C | - | - | tu_8FDA0:1 | - | _op_vdel tu_96380 tu_DD50 | 4 | - | - | -
-no | func_800C9564 | 800C9564 | 0x224 | - | - | tu_8FDA0:1 | - | _op_vnew tu_11890 tu_11B40 tu_96380 tu_DD50 | 3 | - | - | -
-no | func_800C9788 | 800C9788 | 0x11C | - | - | tu_8FDA0:1 | - | _op_vdel tu_96380 tu_DD50 | 2 | - | - | -
-no | func_800C98A4 | 800C98A4 | 0x134 | - | - | tu_8FDA0:1 | - | tu_96380 tu_DD50 | 2 | - | - | -
-no | func_800C99D8 | 800C99D8 | 0x18C | - | - | tu_8FDA0:1 | - | tu_96380 tu_DD50 | 2 | - | - | -
-no | func_800C9B64 | 800C9B64 | 0x118 | - | - | tu_8FDA0:1 | - | tu_96380 tu_DD50 | 2 | - | - | -
-no | func_800C9C7C | 800C9C7C | 0x2D8 | - | - | tu_85BC0:1 | - | tu_8EB0 tu_94390 tu_A2C70 tu_BA380 tu_BFF50 | 1: BG | D_801272B0 D_801272B4 D_801272C0 D_801272C4; shared 9 | - | -
-no | func_800C9F54 | 800C9F54 | 0x138 | - | - | tu_8FDA0:1 | - | tu_4BF70 tu_96380 tu_DD50 tu_E7550 | 2 | - | - | -
-no | func_800CA08C | 800CA08C | 0x128 | - | - | tu_8FDA0:1 | - | tu_4BF70 tu_E3450 tu_ED560 | 3 | -; shared 1 | - | -
-no | func_800CA1B4 | 800CA1B4 | 0x2C | - | - | tu_8FDA0:1 | - | tu_E0240 | 0 | - | - | -
-ro-no ro:shared D_800B4688 da:- | func_800CA1E0 | 800CA1E0 | 0x24 | - | - | tu_8FDA0:1 | - | tu_4BF70 tu_E0240 | 0 | - | - | -
-no | func_800CA204 | 800CA204 | 0x2C | - | - | tu_8FDA0:1 | - | tu_EB720 | 0 | - | - | -
-ro-no ro:shared D_800B4688 da:- | func_800CA230 | 800CA230 | 0x24 | - | - | tu_8FDA0:1 | - | tu_4BF70 tu_EB720 | 0 | - | - | -
-no | func_800CA254 | 800CA254 | 0x24 | - | - | tu_8FDA0:1 | - | tu_4BF70 | 0 | - | - | -
-no | func_800CA278 | 800CA278 | 0x1C | - | - | tu_8FDA0:1 | - | tu_4BF70 | 0 | - | - | -
-no | func_800CA294 | 800CA294 | 0x48 | - | - | tu_8FDA0:1 | - | tu_4BF70 tu_E5AB0 | 0 | - | - | -
-no | func_800CA2DC | 800CA2DC | 0xFC | - | - | tu_8FDA0:1 | - | tu_96380 tu_DD50 | 2 | - | - | -
+START | loadHouseSets__15TrackObjManager | 800C8830 | 0x2BC | - | - | tu_86D20:1 | acquireTextures__15TrackObjManagerPCc acquireMaterials__15TrackObjManagerPCc setClearColor__15TrackObjManagerG9ColorRGBA | tu_21F80 tu_4BF70 tu_93B60 tu_DD50 | 6: TrackObj || S | -; shared 2 | - | -
+no | enterTrackDir__15TrackObjManager | 800C8AEC | 0x110 | - | - | tu_86D20:1 | - | libc tu_DD50 | 3: GAMEDATA\\TRACKS\\ || .WDF || GAMEDATA | -; shared 3 | - | -
+no | releaseHouseSets__15TrackObjManager | 800C8BFC | 0x198 | - | - | tu_86D20:1 | releaseTextures__15TrackObjManagerPCcP13N64TextureSet releaseMaterials__15TrackObjManagerPCcP14N64MaterialSet | tu_21F80 tu_DD50 | 4 | - | - | -
+no | acquireTextures__15TrackObjManagerPCc | 800C8D94 | 0x154 | - | loadHouseSets__15TrackObjManager | tu_8FDA0:1 tu_DBE20:1 tu_E3450:2 | - | tu_43DD0 tu_96380 tu_DD50 | 2 | - | - | -
+no | releaseTextures__15TrackObjManagerPCcP13N64TextureSet | 800C8EE8 | 0x110 | - | releaseHouseSets__15TrackObjManager | tu_8FDA0:1 tu_DBE20:1 tu_E3450:2 | - | tu_96380 tu_DD50 | 2 | - | - | -
+no | acquireMaterials__15TrackObjManagerPCc | 800C8FF8 | 0x138 | - | loadHouseSets__15TrackObjManager | tu_8FDA0:1 tu_DBE20:1 tu_E3450:2 | - | tu_96380 tu_DD50 | 2 | - | - | -
+ro-no ro:shared D_800B4688 da:- | acquireSkeleton__15TrackObjManagerPCcPPv | 800C9130 | 0x228 | - | - | tu_8FDA0:1 | - | tu_8AB10 tu_96380 tu_DD50 | 4 | - | - | -
+no | releaseSkeleton__15TrackObjManagerPCcP15GolSkeletonBasePPv | 800C9358 | 0x20C | - | - | tu_8FDA0:1 | - | _op_vdel tu_96380 tu_DD50 | 4 | - | - | -
+no | acquireAnims__15TrackObjManagerPCcl | 800C9564 | 0x224 | - | - | tu_8FDA0:1 | - | _op_vnew tu_11890 tu_11B40 tu_96380 tu_DD50 | 3 | - | - | -
+no | releaseAnims__15TrackObjManagerPCcP17GolAnimationTable | 800C9788 | 0x11C | - | - | tu_8FDA0:1 | - | _op_vdel tu_96380 tu_DD50 | 2 | - | - | -
+no | acquireBdb__15TrackObjManagerPCc | 800C98A4 | 0x134 | - | - | tu_8FDA0:1 | - | tu_96380 tu_DD50 | 2 | - | - | -
+no | acquireModel__15TrackObjManagerPCcl | 800C99D8 | 0x18C | - | - | tu_8FDA0:1 | - | tu_96380 tu_DD50 | 2 | - | - | -
+no | releaseModel__15TrackObjManagerPCclP8N64Model | 800C9B64 | 0x118 | - | - | tu_8FDA0:1 | - | tu_96380 tu_DD50 | 2 | - | - | -
+no | drawWorld__15TrackObjManager | 800C9C7C | 0x2D8 | - | - | tu_85BC0:1 | - | tu_8EB0 tu_94390 tu_A2C70 tu_BA380 tu_BFF50 | 1: BG | D_801272B0 D_801272B4 D_801272C0 D_801272C4; shared 9 | - | -
+no | acquireBoundingVolume__15TrackObjManagerPCc | 800C9F54 | 0x138 | - | - | tu_8FDA0:1 | - | tu_4BF70 tu_96380 tu_DD50 tu_E7550 | 2 | - | - | -
+no | makeBillboard__15TrackObjManagerPCc | 800CA08C | 0x128 | - | - | tu_8FDA0:1 | - | tu_4BF70 tu_E3450 tu_ED560 | 3 | -; shared 1 | - | -
+no | deleteTrail__15TrackObjManagerPv | 800CA1B4 | 0x2C | - | - | tu_8FDA0:1 | - | tu_E0240 | 0 | - | - | -
+ro-no ro:shared D_800B4688 da:- | makeTrail__15TrackObjManager | 800CA1E0 | 0x24 | - | - | tu_8FDA0:1 | - | tu_4BF70 tu_E0240 | 0 | - | - | -
+no | deleteParticles__15TrackObjManagerPv | 800CA204 | 0x2C | - | - | tu_8FDA0:1 | - | tu_EB720 | 0 | - | - | -
+ro-no ro:shared D_800B4688 da:- | makeParticles__15TrackObjManager | 800CA230 | 0x24 | - | - | tu_8FDA0:1 | - | tu_4BF70 tu_EB720 | 0 | - | - | -
+no | deleteBillboard__15TrackObjManagerP12GolBillboard | 800CA254 | 0x24 | - | - | tu_8FDA0:1 | - | tu_4BF70 | 0 | - | - | -
+no | deleteBounded__15TrackObjManagerP16GolBoundedEntity | 800CA278 | 0x1C | - | - | tu_8FDA0:1 | - | tu_4BF70 | 0 | - | - | -
+no | makeBounded__15TrackObjManager | 800CA294 | 0x48 | - | - | tu_8FDA0:1 | - | tu_4BF70 tu_E5AB0 | 0 | - | - | -
+no | releaseBoundingVolume__15TrackObjManagerPCcP17GolBoundingVolume | 800CA2DC | 0xFC | - | - | tu_8FDA0:1 | - | tu_96380 tu_DD50 | 2 | - | - | -
 no | func_800CA3D8 | 800CA3D8 | 0x8 | - | - | tu_85BC0:1 | - | - | 0 | - | - | -
 ro-no ro:shared D_800B4688 da:- | func_800CA3E0 | 800CA3E0 | 0x2C | - | - | - | - | - | 0 | - | - | -
 no | func_800CA40C | 800CA40C | 0x4C | - | - | - | - | tu_8EB0 | 0 | -; shared 1 | - | -
-no | func_800CA458 | 800CA458 | 0x3C | - | - | tu_8FDA0:1 | - | tu_4BF70 | 0 | - | - | 2: tu_90C10
-no | func_800CA494 | 800CA494 | 0xCC | - | - | tu_8FDA0:1 | - | tu_24A30 tu_4BF70 tu_EA5D0 | 1 | - | - | -
-ro-no ro:shared D_800B4688 da:- | func_800CA560 | 800CA560 | 0x3C | - | - | tu_8FDA0:1 | - | tu_4BF70 | 0 | - | - | 2: tu_90C10
-no | func_800CA59C | 800CA59C | 0x68 | - | - | tu_8FDA0:1 | - | tu_4BF70 tu_E5930 | 0 | - | - | -
-no | func_800CA604 | 800CA604 | 0x3C | - | - | tu_8FDA0:1 | - | tu_4BF70 | 0 | - | - | 2: tu_90C10
-ro-no ro:shared D_800B4688 da:- | func_800CA640 | 800CA640 | 0x5C | - | - | tu_8FDA0:1 | - | tu_1F7F0 tu_4BF70 | 1 | - | - | -
-no | func_800CA69C | 800CA69C | 0x38 | - | - | tu_8FDA0:1 | - | tu_21F80 | 0 | - | - | -
-no | func_800CA6D4 | 800CA6D4 | 0x58 | - | - | tu_8FDA0:1 | - | tu_21F80 tu_4BF70 | 0 | - | - | -
-no | func_800CA72C | 800CA72C | 0x110 | - | - | tu_8FDA0:1 | - | tu_96380 tu_DD50 | 2 | - | - | -
-no | func_800CA83C | 800CA83C | 0x110 | - | func_800C8BFC | tu_8FDA0:1 tu_DBE20:1 tu_E3450:2 | - | tu_96380 tu_DD50 | 2 | - | - | -
-no | func_800CA94C | 800CA94C | 0x88 | - | - | - | - | tu_96380 tu_DD50 | 0 | - | - | -
-no | func_800CA9D4 | 800CA9D4 | 0x4C | - | - | tu_DDCC0:1 tu_DDE30:1 tu_DE2B0:1 tu_DE740:1 tu_DFF10:1 tu_E0080:1 tu_E3450:3 tu_E47D0:1 | - | tu_8FDA0 | 0 | - | - | -
-ro-no ro:order da:- | func_800CAA20 | 800CAA20 | 0x8C | - | - | tu_DDCC0:1 tu_DDE30:1 tu_DE2B0:1 tu_DE740:1 tu_DFF10:1 tu_E0080:1 tu_E3450:3 | - | tu_4BF70 tu_8FDA0 tu_BCAA0 | 0 | - | - | -
-no | func_800CAAAC | 800CAAAC | 0x34 | - | func_800C8830 | tu_88A80:1 tu_89500:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 tu_9F5C0:1 | - | - | 0 | - | - | -
-ro-no ro:order da:- | _._12Unk_800B46D8 | 800CAAE0 | 0x2C | - | - | tbl:_vt.12Unk_800B46D8 | - | tu_96380 | 1 | -; shared 1 | - | -
-no | __12Unk_800B46D8 | 800CAB0C | 0x44 | - | - | tu_86D20:1 | - | tu_96380 | 1 | -; shared 1 | - | -
-open ro:- da:- | func_800CAB50 | 800CAB50 | 0x14 | - | - | - | - | - | 0 | - | - | -
-no | func_800CAB64 | 800CAB64 | 0xC | - | - | - | - | - | 0 | - | - | 17: player tu_108960 tu_10B520 tu_16970 tu_17440 tu_17910
+no | deleteEntity__15TrackObjManagerP14GolModelEntity | 800CA458 | 0x3C | - | - | tu_8FDA0:1 | - | tu_4BF70 | 0 | - | - | 2: tu_90C10
+no | makeEntity__15TrackObjManagerl | 800CA494 | 0xCC | - | - | tu_8FDA0:1 | - | tu_24A30 tu_4BF70 tu_EA5D0 | 1 | - | - | -
+ro-no ro:shared D_800B4688 da:- | deleteCulledEntity__15TrackObjManagerP17GolBspModelEntity | 800CA560 | 0x3C | - | - | tu_8FDA0:1 | - | tu_4BF70 | 0 | - | - | 2: tu_90C10
+no | makeCulledEntity__15TrackObjManager | 800CA59C | 0x68 | - | - | tu_8FDA0:1 | - | tu_4BF70 tu_E5930 | 0 | - | - | -
+no | deleteAnimEntity__15TrackObjManagerP17GolAnimatedEntity | 800CA604 | 0x3C | - | - | tu_8FDA0:1 | - | tu_4BF70 | 0 | - | - | 2: tu_90C10
+ro-no ro:shared D_800B4688 da:- | makeAnimEntity__15TrackObjManager | 800CA640 | 0x5C | - | - | tu_8FDA0:1 | - | tu_1F7F0 tu_4BF70 | 1 | - | - | -
+no | deleteMaterialTable__15TrackObjManagerP21GolModelMaterialTable | 800CA69C | 0x38 | - | - | tu_8FDA0:1 | - | tu_21F80 | 0 | - | - | -
+no | makeMaterialTable__15TrackObjManager | 800CA6D4 | 0x58 | - | - | tu_8FDA0:1 | - | tu_21F80 tu_4BF70 | 0 | - | - | -
+no | releaseBdb__15TrackObjManagerPCcP7BspTree | 800CA72C | 0x110 | - | - | tu_8FDA0:1 | - | tu_96380 tu_DD50 | 2 | - | - | -
+no | releaseMaterials__15TrackObjManagerPCcP14N64MaterialSet | 800CA83C | 0x110 | - | releaseHouseSets__15TrackObjManager | tu_8FDA0:1 tu_DBE20:1 tu_E3450:2 | - | tu_96380 tu_DD50 | 2 | - | - | -
+no | findResource__15TrackObjManagerPCc | 800CA94C | 0x88 | - | - | - | - | tu_96380 tu_DD50 | 0 | - | - | -
+no | deleteTrackObj__15TrackObjManagerP8TrackObjP10ObjectDescUcUc | 800CA9D4 | 0x4C | - | - | tu_DDCC0:1 tu_DDE30:1 tu_DE2B0:1 tu_DE740:1 tu_DFF10:1 tu_E0080:1 tu_E3450:3 tu_E47D0:1 | - | tu_8FDA0 | 0 | - | - | -
+ro-no ro:order da:- | makeTrackObj__15TrackObjManagerP10ObjectDescUcUcll | 800CAA20 | 0x8C | - | - | tu_DDCC0:1 tu_DDE30:1 tu_DE2B0:1 tu_DE740:1 tu_DFF10:1 tu_E0080:1 tu_E3450:3 | - | tu_4BF70 tu_8FDA0 tu_BCAA0 | 0 | - | - | -
+no | setClearColor__15TrackObjManagerG9ColorRGBA | 800CAAAC | 0x34 | - | loadHouseSets__15TrackObjManager | tu_88A80:1 tu_89500:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 tu_9F5C0:1 | - | - | 0 | - | - | -
+ro-no ro:order da:- | _._15TrackObjManager | 800CAAE0 | 0x2C | - | - | tbl:_vt.15TrackObjManager | - | tu_96380 | 1 | -; shared 1 | - | -
+no | __15TrackObjManager | 800CAB0C | 0x44 | - | - | tu_86D20:1 | - | tu_96380 | 1 | -; shared 1 | - | -
+open ro:- da:- | getHouseTable__15TrackObjManagerl | 800CAB50 | 0x14 | - | - | - | - | - | 0 | - | - | -
+no | getDevice__15TrackObjManager | 800CAB64 | 0xC | - | - | - | - | - | 0 | - | - | 17: player tu_108960 tu_10B520 tu_16970 tu_17440 tu_17910
 open ro:- da:- | func_800CAB70 | 800CAB70 | 0xC | - | - | - | - | - | 0 | - | - | 9: tu_108960 tu_17910 tu_23450 tu_41CE0 tu_43650 tu_B38C0
-no | func_800CAB7C | 800CAB7C | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
+no | getInstance__15TrackObjManager | 800CAB7C | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -

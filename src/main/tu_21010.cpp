@@ -2,17 +2,17 @@
 #include "types/gol_bin_parser.h"
 #pragma implementation "cmb_model_part_track_data.h"
 #include "types/cmb_model_part_track_data.h"
-#include "types/unk_800400C0.h"
+#include "types/gol_text_parser.h"
 #include "src/main/tu_21010.h"
 #include "src/main/tu_4BF70.h"
 #include "src/main/tu_7FE0.h"
 #include "src/main/tu_E2C0.h"
 
-s32 D_80070B00 = -1;
+s32 gTrackDataHeap = -1;
 
-void CmbModelPartTrackData::func_80020410(const char* name, s32 useBinaryParser) {
+void CmbModelPartTrackData::load(const char* name, s32 useBinaryParser) {
     if (this->rotations) {
-        this->func_80020E40();
+        this->free();
     }
 
     GolFileParser* file;
@@ -22,19 +22,19 @@ void CmbModelPartTrackData::func_80020410(const char* name, s32 useBinaryParser)
             __assert("", NULL, 0, NULL);
         file->setExtension(".adb");
     } else {
-        file = new Unk_80001910();
+        file = new GolTrackTextParser();
         if (!file)
             __assert("", NULL, 0, NULL);
     }
 
     file->selectDriver(name);
     file->expectToken(0x27);
-    this->func_80020548(file);
+    this->read(file);
     file->close();
     delete file;
 }
 
-void CmbModelPartTrackData::func_80020548(GolFileParser* file) {
+void CmbModelPartTrackData::read(GolFileParser* file) {
     u32 i;
     s32 count;
 
@@ -51,9 +51,9 @@ void CmbModelPartTrackData::func_80020548(GolFileParser* file) {
             case 0x28: {
                 // offsets (OFFSET)
                 count = file->beginArray();
-                func_8004B3BC(D_80070B00);
+                Heap_PushId(gTrackDataHeap);
                 this->offsets = new Vec3f[count];
-                func_8004B390();
+                Heap_PopId();
                 if (!this->offsets)
                     __assert("", NULL, 0, NULL);
                 this->numOffsets = count;
@@ -69,9 +69,9 @@ void CmbModelPartTrackData::func_80020548(GolFileParser* file) {
             case 0x29: {
                 // rotations (ROTATION)
                 count = file->beginArray();
-                func_8004B3BC(D_80070B00);
+                Heap_PushId(gTrackDataHeap);
                 this->rotations = new Quat4b[count];
-                func_8004B390();
+                Heap_PopId();
                 if (!this->rotations)
                     __assert("", NULL, 0, NULL);
                 this->numRotations = count;
@@ -88,9 +88,9 @@ void CmbModelPartTrackData::func_80020548(GolFileParser* file) {
             case 0x2A: {
                 // times (TIME)
                 count = file->beginArray();
-                func_8004B3BC(D_80070B00);
+                Heap_PushId(gTrackDataHeap);
                 this->times = new u16[count];
-                func_8004B390();
+                Heap_PopId();
                 if (!this->times)
                     __assert("", NULL, 0, NULL);
                 this->numTimes = count;
@@ -108,7 +108,7 @@ void CmbModelPartTrackData::func_80020548(GolFileParser* file) {
     }
 }
 
-s32 CmbModelPartTrackData::func_80020860(Vec3f* out, CmbModelPartTrack* track, f32 time, s32 totalFrames) {
+s32 CmbModelPartTrackData::sampleOffset(Vec3f* out, CmbModelPartTrack* track, f32 time, s32 totalFrames) {
     if (track->offsetCount == 0) {
         return 0;
     }
@@ -182,7 +182,7 @@ s32 CmbModelPartTrackData::func_80020860(Vec3f* out, CmbModelPartTrack* track, f
     return 1;
 }
 
-s32 CmbModelPartTrackData::func_80020B00(f32* out, CmbModelPartTrack* track, f32 time, s32 totalFrames) {
+s32 CmbModelPartTrackData::sampleRotation(f32* out, CmbModelPartTrack* track, f32 time, s32 totalFrames) {
     u32 count = track->rotCount;
 
     if (count == 0) {
@@ -190,7 +190,7 @@ s32 CmbModelPartTrackData::func_80020B00(f32* out, CmbModelPartTrack* track, f32
     }
 
     if (count == 1) {
-        this->func_80020D24(track->rotStart, out);
+        this->getRotation(track->rotStart, out);
         return 1;
     }
 
@@ -223,8 +223,8 @@ s32 CmbModelPartTrackData::func_80020B00(f32* out, CmbModelPartTrack* track, f32
         u16 firstKeyTime = this->times[timeBase];
         gap = totalFrames - (lastKeyTime - firstKeyTime);
         fracNum = (f32)(gap - firstKeyTime) + time;
-        this->func_80020D24(start + cnt - 1, q0);
-        this->func_80020D24(track->rotStart, q1);
+        this->getRotation(start + cnt - 1, q0);
+        this->getRotation(track->rotStart, q1);
     } else if (j == track->rotCount) {
         s32 timeBase = track->rotTimeBase;
         s32 start = track->rotStart;
@@ -233,8 +233,8 @@ s32 CmbModelPartTrackData::func_80020B00(f32* out, CmbModelPartTrack* track, f32
         u16 firstKeyTime = this->times[timeBase];
         gap = totalFrames - (lastKeyTime - firstKeyTime);
         fracNum = time - (f32)lastKeyTime;
-        this->func_80020D24(start + j - 1, q0);
-        this->func_80020D24(track->rotStart, q1);
+        this->getRotation(start + j - 1, q0);
+        this->getRotation(track->rotStart, q1);
     } else {
         idx = track->rotTimeBase + j;
         u16 nextKeyTime = this->times[idx];
@@ -242,8 +242,8 @@ s32 CmbModelPartTrackData::func_80020B00(f32* out, CmbModelPartTrack* track, f32
         gap = nextKeyTime - prevKeyTime;
         fracNum = time - (f32)prevKeyTime;
         idx = track->rotStart + j;
-        this->func_80020D24(idx - 1, q0);
-        this->func_80020D24(idx, q1);
+        this->getRotation(idx - 1, q0);
+        this->getRotation(idx, q1);
     }
 
     if (gap == 0) {
@@ -266,10 +266,10 @@ inline CmbModelPartTrackData::CmbModelPartTrackData() {
 }
 
 inline CmbModelPartTrackData::~CmbModelPartTrackData() {
-    this->func_80020E40();
+    this->free();
 }
 
-inline void CmbModelPartTrackData::func_80020E40() {
+inline void CmbModelPartTrackData::free() {
     if (this->offsets) {
         delete[] this->offsets;
         this->offsets = NULL;
@@ -287,7 +287,7 @@ inline void CmbModelPartTrackData::func_80020E40() {
     this->numTimes = 0;
 }
 
-inline void CmbModelPartTrackData::func_80020DB0() {
+inline void CmbModelPartTrackData::mirrorY() {
     u32 i;
 
     for (i = 0; i < this->numOffsets; i++) {
@@ -300,11 +300,11 @@ inline void CmbModelPartTrackData::func_80020DB0() {
     }
 }
 
-inline void CmbModelPartTrackData::func_80020DA4(s32 value) {
-    D_80070B00 = value;
+inline void CmbModelPartTrackData::setHeap(s32 value) {
+    gTrackDataHeap = value;
 }
 
-inline void CmbModelPartTrackData::func_80020D24(s32 index, f32* out) {
+inline void CmbModelPartTrackData::getRotation(s32 index, f32* out) {
     f32 scale = 1.0f / 127.0f;
     out[0] = this->rotations[index].x * scale;
     out[1] = this->rotations[index].y * scale;

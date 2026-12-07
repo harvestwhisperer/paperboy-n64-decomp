@@ -1,7 +1,7 @@
 #include "common.h"
-#include "types/unk_800B78B0.h"
-#include "types/unk_800B6950.h"
-#include "types/unk_800BC580.h"
+#include "types/ui_option_item.h"
+#include "types/ui_manager.h"
+#include "types/world_object.h"
 #include "types/game.h"
 #include "src/seg2/tu_967F0.h"
 #include "src/seg2/tu_9FDA0.h"
@@ -11,71 +11,71 @@
 INCLUDE_RODATA("src/seg2/tu_B13E0", D_800B7890);
 
 // Selects the player's character (0 Paperboy, 1 Papergirl).
-static inline void setCharacter(Unk_800CE964* game, s32 girl) {
-    game->func_800CE8AC(girl);
-    game->func_800CE538();
+static inline void setCharacter(GameSettings* game, s32 girl) {
+    game->setGirl(girl);
+    game->blendCharacterAnims();
 }
 
 #ifdef NON_MATCHING
-// differs: the ROM keeps D_801274A0 in two registers (s0, s3), so the arms' calls are not shared
+// differs: the ROM keeps gGameSettings in two registers (s0, s3), so the arms' calls are not shared
 // Steps to the next option; "Paperboy" and "Papergirl" also pick the player's character.
-void Unk_800B78B0::vfunc62() {
-    Unk_800B5BF0::vfunc62();
-    Unk_800F1B78_Props2* desc = (Unk_800F1B78_Props2*)props;
-    desc->func_800E7A18();
-    Unk_800D991C* events = D_80127970;
-    events->func_800D8A64(func_800E79BC()->names[0], 0x58, desc->index);
-    Unk_800CE964* game = D_801274A0;
+void UiOptionItem::select() {
+    UiCommandItem::select();
+    ObjectRecord_Props2* desc = (ObjectRecord_Props2*)props;
+    desc->nextOption();
+    UiCommandRegistry* events = gUiCommandRegistry;
+    events->run(getProps()->names[0], 0x58, desc->index);
+    GameSettings* game = gGameSettings;
     char* option = desc->options[desc->index];
     if (strstr(option, "Paperboy") != NULL) {
-        vfunc44(0xEB);
+        playSound(0xEB);
         setCharacter(game, 0);
     } else if (strstr(option, "Papergirl") != NULL) {
-        vfunc44(0xEB);
+        playSound(0xEB);
         setCharacter(game, 1);
     } else {
-        vfunc44(0xED);
+        playSound(0xED);
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_B13E0", func_800E9000);
+INCLUDE_ASM("src/seg2/tu_B13E0", select__12UiOptionItem);
 #endif
 
-INCLUDE_RODATA("src/seg2/tu_B13E0", _vt.12Unk_800B78B0);
+INCLUDE_RODATA("src/seg2/tu_B13E0", _vt.12UiOptionItem);
 
-Unk_800B78B0::~Unk_800B78B0() {
+UiOptionItem::~UiOptionItem() {
 }
 
-Unk_800B78B0::Unk_800B78B0() {
+UiOptionItem::UiOptionItem() {
 }
 
-void Unk_800B78B0::vfunc57() {
-    Unk_800B7570::vfunc57();
+void UiOptionItem::reset() {
+    UiElement::reset();
 }
 
 #ifdef NON_MATCHING
 // differs: the colour (5 or 1) is chosen by a branch and a jump, not set before the branch
 // Draws the item, then its current option (in colour 5 when selected).
-s32 Unk_800B78B0::vfunc27() {
-    Unk_800B7570::vfunc27();
-    Unk_801158A8* text = D_80129060;
-    Unk_800F1B78_Props2* desc = (Unk_800F1B78_Props2*)props;
+s32 UiOptionItem::render() {
+    UiElement::render();
+    TextRenderer* text = gTextRenderer;
+    ObjectRecord_Props2* desc = (ObjectRecord_Props2*)props;
     text->scale = 1.0f;
     if (desc != NULL) {
         char* option = desc->options[desc->index];
-        text->unk14 = this == D_80128010->focus ? 5 : 1;
-        text->func_801142A0(option, this, 0.0f, 0.0f, 0.5f);
+        text->unk14 = this == gUiManager->focus ? 5 : 1;
+        text->drawShadowed(option, this, 0.0f, 0.0f, 0.5f);
     }
     return 0;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_B13E0", func_800E91AC);
+INCLUDE_ASM("src/seg2/tu_B13E0", render__12UiOptionItem);
 #endif
 
-void Unk_800B78B0::vfunc26(s32 dt) {
-    obj->vfunc3(dt);
+void UiOptionItem::advance(s32 dt) {
+    obj->update(dt);
 }
 
-void Unk_800B78B0::vfunc24() {
-    Unk_800B5BF0::vfunc24();
+void UiOptionItem::release() {
+    UiCommandItem::release();
 }

@@ -1,44 +1,44 @@
-# src/main/tu_2DC10 — Unk_80002A78, a tiled image drawn with texture rectangles
+# src/main/tu_2DC10 — N64TiledSurface, a tiled image drawn with texture rectangles
 
 ## Summary
-- Purpose: `Unk_80002A78` (`include/types/surface/tiled_surface.h`), the `TiledSurface`
-  (tu_1AA60) whose tiles are `Unk_800037A8` paletted textures (`tiles` at 0x50,
-  `rowCount * colCount` of them, `new Unk_800037A8[n]` with the class's implicit inline
-  constructor; heap `D_80072BE0`). The big `func_8002D010` draws the image (or a source
-  rectangle of it; `func_8002DBF8` passes the whole image) into the device's display list as
-  texture rectangles, like `Unk_80002A08::vfunc4`-`vfunc7` (`tu_2D1C0`): reserve, TLUT load,
-  `func_80033528`, `Unk_8002BD80::func_8002BC14`; float literals 1.0, 1024, 4, 32.
-- Vtable `_vt.12Unk_80002A78` (slots): 1 `func_8002DE34` allocate the tile widths (`tileWidths`, one
-  per row), 2 `func_8002DDD0` the heights (one per column), 3 `func_8002DCD0` the tiles, 4
-  `func_8002DC40(row, col, format)` set up tile (row, col) at its size (`vfunc14` with the
-  device), 5 base `func_80019E60`, 6 destructor `_._12Unk_80002A78`, 7 `func_8002DE98` free all
-  then the base's slot 7, 8 `func_8002DBC8(row, col)` tile (row, col).
-- Data: `.rodata` `""` (`D_80002A60`, stub), `func_8002D010`'s floats, the vtable (stub);
-  `.data` `D_80072BE0` (-1; `func_8002DBBC` sets it).
-- Callers: `tu_318E0` (`func_8002DBF8`, `func_8002D010`); the constructor from `tu_2EBF0`'s
-  `new Unk_80002A78[count]` and `tu_39890`.
+- Purpose: `N64TiledSurface` (`include/types/surface/tiled_surface.h`), the `TiledSurface`
+  (tu_1AA60) whose tiles are `N64Texture` paletted textures (`tiles` at 0x50,
+  `rowCount * colCount` of them, `new N64Texture[n]` with the class's implicit inline
+  constructor; heap `gTiledSurfaceHeapId`). The big `N64TiledSurface_DrawRegion` draws the image (or a source
+  rectangle of it; `N64TiledSurface_Draw` passes the whole image) into the device's display list as
+  texture rectangles, like `N64Font::vfunc4`-`vfunc7` (`tu_2D1C0`): reserve, TLUT load,
+  `emitTextureLoad__16N64RenderContextPP3GfxP10GolSurface`, `N64DisplayList::commit__14N64DisplayListl`; float literals 1.0, 1024, 4, 32.
+- Vtable `_vt.15N64TiledSurface` (slots): 1 `allocTileWidths__15N64TiledSurface` allocate the tile widths (`tileWidths`, one
+  per row), 2 `allocTileHeights__15N64TiledSurface` the heights (one per column), 3 `allocTiles__15N64TiledSurface` the tiles, 4
+  `setupTile__15N64TiledSurfaceUlUlP16GolSurfaceFormat(row, col, format)` set up tile (row, col) at its size (`vfunc14` with the
+  device), 5 base `load__12TiledSurface`, 6 destructor `_._15N64TiledSurface`, 7 `reset__15N64TiledSurface` free all
+  then the base's slot 7, 8 `getTile__15N64TiledSurfaceUlUl(row, col)` tile (row, col).
+- Data: `.rodata` `""` (`D_80002A60`, stub), `N64TiledSurface_DrawRegion`'s floats, the vtable (stub);
+  `.data` `gTiledSurfaceHeapId` (-1; `N64TiledSurface_SetHeapId` sets it).
+- Callers: `tu_318E0` (`N64TiledSurface_Draw`, `N64TiledSurface_DrawRegion`); the constructor from `tu_2EBF0`'s
+  `new N64TiledSurface[count]` and `tu_39890`.
 - Versions: identical.
 
 ## Functions (ROM order)
 | Function | What | Status | Proposed name |
 |---|---|---|---|
-| `func_8002D010` | draw a source rectangle into a destination | asm (0xBAC bytes, not drafted) | |
-| `func_8002DBBC` | set the heap id | matching | |
-| `func_8002DBC8` | `vfunc8`: tile (row, col) | matching | |
-| `func_8002DBF8` | draw the whole image | matching | |
-| `func_8002DC40` | `vfunc4`: set up a tile | matching | |
-| `func_8002DCD0` | `vfunc3`: allocate the tiles | matching | |
-| `func_8002DDD0` | `vfunc2`: allocate the heights | matching | |
-| `func_8002DE34` | `vfunc1`: allocate the widths | NON_MATCHING tier 1 (matches; as the key function it emits the vtable) | |
-| `func_8002DE98` | `vfunc7`: free all, reset the base | matching | |
-| `_._12Unk_80002A78` | destructor | NON_MATCHING tier 1 (matches as `_._12Unk_80002A78`) | `_._12Unk_80002A78` |
-| `__12Unk_80002A78` | constructor (asm label) | NON_MATCHING tier 1 (needs the vtable's name) | `__12Unk_80002A78` |
+| `N64TiledSurface_DrawRegion` | draw a source rectangle into a destination | asm (0xBAC bytes, not drafted) | |
+| `N64TiledSurface_SetHeapId` | set the heap id | matching | |
+| `getTile__15N64TiledSurfaceUlUl` | `vfunc8`: tile (row, col) | matching | |
+| `N64TiledSurface_Draw` | draw the whole image | matching | |
+| `setupTile__15N64TiledSurfaceUlUlP16GolSurfaceFormat` | `vfunc4`: set up a tile | matching | |
+| `allocTiles__15N64TiledSurface` | `vfunc3`: allocate the tiles | matching | |
+| `allocTileHeights__15N64TiledSurface` | `vfunc2`: allocate the heights | matching | |
+| `allocTileWidths__15N64TiledSurface` | `vfunc1`: allocate the widths | NON_MATCHING tier 1 (matches; as the key function it emits the vtable) | |
+| `reset__15N64TiledSurface` | `vfunc7`: free all, reset the base | matching | |
+| `_._15N64TiledSurface` | destructor | NON_MATCHING tier 1 (matches as `_._15N64TiledSurface`) | `_._15N64TiledSurface` |
+| `__15N64TiledSurface` | constructor (asm label) | NON_MATCHING tier 1 (needs the vtable's name) | `__15N64TiledSurface` |
 
 ## Open questions
 - The `vfunc4` call passes the tile size through `tileDims` (an inline copy of
-  `TiledSurface::func_8001AF94`, as tu_12480/tu_27D10 have): the ROM keeps `w`/`h` in the frame.
+  `TiledSurface::getTileSize__12TiledSurfaceUlUlPlT3`, as tu_12480/tu_27D10 have): the ROM keeps `w`/`h` in the frame.
 
 ## Reported to the coordinator
-- Renames: `_vt.12Unk_80002A78 _vt.12Unk_80002A78`, `_._12Unk_80002A78 _._12Unk_80002A78`,
-  `__12Unk_80002A78 __12Unk_80002A78` (auto). Then `vfunc1`, the destructor and the constructor
+- Renames: `_vt.15N64TiledSurface _vt.15N64TiledSurface`, `_._15N64TiledSurface _._15N64TiledSurface`,
+  `__15N64TiledSurface __15N64TiledSurface` (auto). Then `vfunc1`, the destructor and the constructor
   compile and the vtable stub goes.

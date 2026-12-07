@@ -1,39 +1,39 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800CEC50	func_800CEC50	256					1	0		start
-800CED50	func_800CED50	428	1	1	align	-	0	0		ro-no
-800CEEFC	func_800CEEFC	660	0	0	align	-	2	0		no
-800CF190	func_800CF190	320	1	1	align	-	4	3		ro-no
-800CF2D0	func_800CF2D0	404	1	1	align	order	0	0		ro-no
-800CF464	func_800CF464	32	0	0	align	order	0	0		no
-800CF484	func_800CF484	16	0	0	align	order	0	1		no
-800CF494	func_800CF494	44	0	0	align	shared D_801274E8	0	2		no
-800CF4C0	func_800CF4C0	80	1	1	align	shared D_801274E0	0	3		ro-no
-800CF510	func_800CF510	44	1	1	align	shared D_801274E0	0	1		ro-no
-800CF53C	func_800CF53C	28	0	0	align	shared D_801274E0	0	3		no
-800CF558	func_800CF558	96	0	0	align	-	0	0		no
-800CF5B8	func_800CF5B8	8	0	0	align	-	0	0		no
+800CEC50	reset__10RoundClock	256					1	0		start
+800CED50	endRound__10RoundClock	428	1	1	align	-	0	0		ro-no
+800CEEFC	update__10RoundClockUl	660	0	0	align	-	2	0		no
+800CF190	updateFrameRate__10RoundClock	320	1	1	align	-	4	3		ro-no
+800CF2D0	reschedule__10RoundClockP10TimedEventl	404	1	1	align	order	0	0		ro-no
+800CF464	SpanTimer_Now	32	0	0	align	order	0	0		no
+800CF484	SpanTimer_Invalidate	16	0	0	align	order	0	1		no
+800CF494	SpanTimer_GetMean	44	0	0	align	shared gSpanTimerCount	0	2		no
+800CF4C0	SpanTimer_End	80	1	1	align	shared gSpanTimerTotal	0	3		ro-no
+800CF510	SpanTimer_Start	44	1	1	align	shared gSpanTimerTotal	0	1		ro-no
+800CF53C	SpanTimer_Reset	28	0	0	align	shared gSpanTimerTotal	0	3		no
+800CF558	addSecondsWhileRunning__10RoundClockl	96	0	0	align	-	0	0		no
+800CF5B8	onRoundEnd__10RoundClock	8	0	0	align	-	0	0		no
 800CF5C0	func_800CF5C0	8	1	1	align	-	0	0		ro-no
-800CF5C8	func_800CF5C8	52	0	0	align	-	0	0		no
+800CF5C8	warnLastSeconds__10RoundClock	52	0	0	align	-	0	0		no
 800CF5FC	func_800CF5FC	8	0	0	align	-	0	0		no
-800CF604	func_800CF604	52	0	0	align	-	0	0		no
-800CF638	func_800CF638	12	0	0	align	-	0	0		no
+800CF604	warnThirtySeconds__10RoundClock	52	0	0	align	-	0	0		no
+800CF638	stop__10RoundClock	12	0	0	align	-	0	0		no
 800CF644	func_800CF644	196	0	0	align	-	0	0		no
-800CF708	func_800CF708	8	0	0	align	-	0	0		no
-800CF710	func_800CF710	104	1	1	align	-	0	0		ro-no
-800CF778	func_800CF778	216	0	0	align	-	0	0		no
-800CF850	func_800CF850	88	1	1	align	-	0	0		ro-no
-800CF8A8	func_800CF8A8	52	0	0	align	-	0	0		no
-800CF8DC	func_800CF8DC	212	0	0	align	-	0	0		no
-800CF9B0	func_800CF9B0	28	1	1	align	-	0	0		ro-no
-800CF9CC	func_800CF9CC	28	0	0	align	-	0	0		no
-800CF9E8	func_800CF9E8	44	0	0	align	-	0	0		no
-800CFA14	func_800CFA14	56	0	0	align	-	0	0		no
-800CFA4C	func_800CFA4C	32	0	0	align	-	0	0		no
-800CFA6C	func_800CFA6C	120	0	0	align	-	0	0		no
-800CFAE4	func_800CFAE4	88	0	0	align	-	0	0		no
-800CFB3C	func_800CFB3C	20	0	0	align	-	0	0		no
-800CFB50	_._12Unk_800CFBA0	80	1	1	align	-	0	0		ro-no
-800CFBA0	__12Unk_800CFBA0	132	1	1	align	-	1	0		ro-no
-800CFC24	func_800CFC24__12Unk_800CFC7CP12Unk_800CFC7C	52	0	0	-	-	0	0		no
-800CFC58	_._12Unk_800CFC7C	36	0	0	-	-	0	0		no
-800CFC7C	__12Unk_800CFC7C		0	0	-	-	0	0		no
+800CF708	release__10RoundClock	8	0	0	align	-	0	0		no
+800CF710	unqueue__10RoundClockP10TimedEvent	104	1	1	align	-	0	0		ro-no
+800CF778	fireDueEvents__10RoundClockUl	216	0	0	align	-	0	0		no
+800CF850	cancel__10RoundClockP10TimedEvent	88	1	1	align	-	0	0		ro-no
+800CF8A8	findEvent__10RoundClockl	52	0	0	align	-	0	0		no
+800CF8DC	queue__10RoundClockP10TimedEvent	212	0	0	align	-	0	0		no
+800CF9B0	allocEvent__10RoundClock	28	1	1	align	-	0	0		ro-no
+800CF9CC	freeEvent__10RoundClockP10TimedEvent	28	0	0	align	-	0	0		no
+800CF9E8	endSlowTime__10RoundClock	44	0	0	align	-	0	0		no
+800CFA14	startSlowTime__10RoundClockUl	56	0	0	align	-	0	0		no
+800CFA4C	addSeconds__10RoundClockl	32	0	0	align	-	0	0		no
+800CFA6C	addSubscriberTime__10RoundClock	120	0	0	align	-	0	0		no
+800CFAE4	setPaused__10RoundClockl	88	0	0	align	-	0	0		no
+800CFB3C	isPaused__10RoundClock	20	0	0	align	-	0	0		no
+800CFB50	_._10RoundClock	80	1	1	align	-	0	0		ro-no
+800CFBA0	__10RoundClock	132	1	1	align	-	1	0		ro-no
+800CFC24	copy__10TimedEventP10TimedEvent	52	0	0	-	-	0	0		no
+800CFC58	_._10TimedEvent	36	0	0	-	-	0	0		no
+800CFC7C	__10TimedEvent		0	0	-	-	0	0		no

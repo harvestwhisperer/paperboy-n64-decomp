@@ -1,7 +1,7 @@
 #include "common.h"
 #include "types/audio.h"
 #include "types/sfx.h"
-#include "types/unk_8004b74c.h"
+#include "types/sound_front_end.h"
 #include "types/gol_bin_parser.h"
 #include "src/main/tu_43DD0.h"
 #include "src/main/tu_4C630.h"
@@ -25,9 +25,9 @@ static inline void expectCloseBrace(GolFileParser* parser) {
 // Reads `<name>.SPB`: groups of named sounds, each sound naming an effect of a loaded sound set
 // (token 0x29), a flag (0x2A) and a volume in percent (0x2F, last); adds every sound whose effect
 // is found to the table D_80076D80.
-void func_8004DDC0(const char* name) {  // differs: one switch case constant in $a3 instead of $v0
-    Unk_8004C74C* sets = D_80076D40;
-    void* table = D_80076D80;
+void SfxRegistry_ReadSpb(const char* name) {  // differs: one switch case constant in $a3 instead of $v0
+    SfxSetTable* sets = gSfxSetTable;
+    void* table = gSfxRegistry;
     char path[16];
     GolStream::setCurrentDir("GAMEDATA\\AUDIO");
     {
@@ -37,7 +37,7 @@ void func_8004DDC0(const char* name) {  // differs: one switch case constant in 
         char effect[8];
         s32 groups;
 
-        func_8000D5CC(path, name, "SPB");
+        Name8_MakeFileName(path, name, "SPB");
         parser.selectDriver(path);
         parser.nextToken();
         parser.expectToken(7);
@@ -48,9 +48,9 @@ void func_8004DDC0(const char* name) {  // differs: one switch case constant in 
         while (groups-- != 0) {
             s32 sounds;
             parser.nextToken();
-            func_8000D270(sound, (char*)nextString(&parser));
+            Name8_Copy(sound, (char*)nextString(&parser));
             if (sound[0] != '\0') {
-                func_8000D2FC(group, sound);
+                Name8_ToBaseName(group, sound);
             }
             parser.expectToken(7);
             sounds = parser.readInt();
@@ -68,7 +68,7 @@ void func_8004DDC0(const char* name) {  // differs: one switch case constant in 
                 while (!done) {
                     switch ((u32)parser.nextToken()) {
                         case 0x29:
-                            func_8000D270(effect, (char*)nextString(&parser));
+                            Name8_Copy(effect, (char*)nextString(&parser));
                             break;
                         case 0x2A:
                             flag = 1;
@@ -83,9 +83,9 @@ void func_8004DDC0(const char* name) {  // differs: one switch case constant in 
                     }
                 }
                 parser.expectToken(6);
-                id = sets->func_8004C590(effect);
+                id = sets->findEffect(effect);
                 if (id >= 0) {
-                    Unk_8004DB70* entry = ((Unk_8004DDA0*)table)->func_8004DC54(group);
+                    SfxSound* entry = ((SfxRegistry*)table)->add(group);
                     entry->effect = id;
                     entry->flag = flag;
                     entry->volume = (f32)(u8)volume / 100.0;
@@ -99,7 +99,7 @@ void func_8004DDC0(const char* name) {  // differs: one switch case constant in 
     }
 }
 #else
-INCLUDE_ASM("src/main/tu_4E9C0", func_8004DDC0);
+INCLUDE_ASM("src/main/tu_4E9C0", SfxRegistry_ReadSpb);
 #endif
 
 #if defined(VERSION_US)

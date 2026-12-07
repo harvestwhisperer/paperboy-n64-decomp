@@ -18,20 +18,20 @@
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `func_80021920` | `vfunc16`: rotation from direction and up (rows: fwd, up×…, side) | vtable | matching | |
-| `func_80021A74`, `func_80021BC8` | the same with other axis orders | | matching | |
-| `func_80021D1C` | `vfunc13`: world point → local | vtable | matching | |
-| `func_80021E88` | `Rᵀ·M·R` into `out` | | matching | |
-| `func_8002205C` | mirrors the orientation and translation in y | | matching | |
-| `func_800220D0` | scaled rotation into a 4×4 | | matching | |
-| `func_80022144`, `func_80022168` | set radius / set `pos` with the x bounds | | matching | |
-| `func_800221A4`, `func_800221CC` | `vfunc3`/`vfunc2`: set/get translation | vtable | matching | |
-| `func_800221E8`…`func_800223A0` | `vfunc12`/`vfunc15`/`vfunc14`: local→world point, world→local and local→world vectors | vtable | matching | |
-| `func_80022464`, `func_800224B0` | `vfunc19`/`vfunc18`: set/get rotation | vtable | matching | |
-| `func_800224FC` | rotation into a 4×4 | | matching | |
-| `func_80022548` | resets velocity, rotation, translation | constructor | matching | |
+| `setOrientation__17GolOrientedEntityP5Vec3fT1` | `vfunc16`: rotation from direction and up (rows: fwd, up×…, side) | vtable | matching | |
+| `setOrientationYUp__17GolOrientedEntityP5Vec3fT1`, `setOrientationFixedUp__17GolOrientedEntityP5Vec3fT1` | the same with other axis orders | | matching | |
+| `worldToLocal__17GolOrientedEntityP5Vec3fT1` | `vfunc13`: world point → local | vtable | matching | |
+| `toLocalMatrix__17GolOrientedEntityP5Mat3fPA3_f` | `Rᵀ·M·R` into `out` | | matching | |
+| `mirrorY__17GolOrientedEntity` | mirrors the orientation and translation in y | | matching | |
+| `getScaledMatrix__17GolOrientedEntityP5Mat4ff` | scaled rotation into a 4×4 | | matching | |
+| `setHalfExtent__17GolOrientedEntityf`, `setPos__17GolOrientedEntityP5Vec3f` | set radius / set `pos` with the x bounds | | matching | |
+| `setPosition__17GolOrientedEntityP5Vec3f`, `getPosition__17GolOrientedEntityP5Vec3f` | `vfunc3`/`vfunc2`: set/get translation | vtable | matching | |
+| `localToWorld__17GolOrientedEntityP5Vec3fT1`…`localToWorldDir__17GolOrientedEntityP5Vec3fT1` | `vfunc12`/`vfunc15`/`vfunc14`: local→world point, world→local and local→world vectors | vtable | matching | |
+| `setRotation__17GolOrientedEntityP5Mat3f`, `getRotation__17GolOrientedEntityP5Mat3f` | `vfunc19`/`vfunc18`: set/get rotation | vtable | matching | |
+| `getMatrix4__17GolOrientedEntityP5Mat4f` | rotation into a 4×4 | | matching | |
+| `resetTransform__17GolOrientedEntity` | resets velocity, rotation, translation | constructor | matching | |
 | `__17GolOrientedEntity` | constructor | subclasses | matching | |
-| `func_800225CC`…`func_8002281C` | accessors and copies (rows, quaternion, 3×4, copy rotation/translation) | | matching | |
+| `getRotationRows__17GolOrientedEntityP5Vec3fN21`…`copyTranslation__17GolOrientedEntityP17GolOrientedEntity` | accessors and copies (rows, quaternion, 3×4, copy rotation/translation) | | matching | |
 
 ## Reported to the coordinator
 - `include/types/vector.h` declares paperboy-n64 names that are not atlas names

@@ -1,12 +1,12 @@
 #include "common.h"
-#include "types/unk_8012C920.h"
-#include "types/unk_8012CB00.h"
+#include "types/movie_light_event.h"
+#include "types/gol_movie_set.h"
 #include "types/gol_file_parser.h"
 #include "types/surface/color.h"
 
 // Reads the event: `0x3A name { 0x2B start 0x2C duration 0x38 r g b 0x39 x y z 0x3C on off }`
 // (the flicker times in frames of 1/30 s).
-void Unk_8012C920::func_80140250(GolFileParser* p) {
+void MovieLightEvent::read(GolFileParser* p) {
     Vec3f dir;
     ColorRGBA c;
     u32 duration = 0;
@@ -36,13 +36,13 @@ void Unk_8012C920::func_80140250(GolFileParser* p) {
                 c.g = p->readInt();
                 c.b = p->readInt();
                 c.a = 0xFF;
-                light.color.func_801215B0(*(Unk_801215CC*)&c);
+                light.color.set(*(PackedColor*)&c);
                 break;
             case 0x39:
                 dir.x = p->readFloat();
                 dir.y = p->readFloat();
                 dir.z = p->readFloat();
-                light.func_801476B0(&dir);
+                light.setDirection(&dir);
                 break;
             case 0x3C:
                 onTime = (s32)(p->readInt() * frameMs);
@@ -55,52 +55,52 @@ void Unk_8012C920::func_80140250(GolFileParser* p) {
 }
 
 #ifndef NON_MATCHING
-INCLUDE_RODATA("src/seg3/tu_108580", _vt.12Unk_8012C920);
+INCLUDE_RODATA("src/seg3/tu_108580", _vt.15MovieLightEvent);
 #endif
 
-void Unk_8012C920::vfunc2(s32 dt) {
+void MovieLightEvent::update(s32 dt) {
     if (flags & 1) {
         if (countdown < (u32)dt) {
             if (flags & 2) {
                 flags &= ~2;
                 countdown = offTime;
-                movie->func_80141860(&light);
+                movie->removeLight(&light);
             } else {
                 flags |= 2;
                 countdown = onTime;
-                movie->func_801418EC(&light);
+                movie->addLight(&light);
             }
         } else {
             countdown -= dt;
         }
     }
-    Unk_8012C960::vfunc2(dt);
+    MovieEvent::update(dt);
 }
 
-void Unk_8012C920::vfunc6(Unk_801422F8* movie, Unk_8013F998* listener) {
-    movie->func_80141860(&light);
-    Unk_8012C960::vfunc6(movie, listener);
+void MovieLightEvent::stop(Movie* movie, MovieListener* listener) {
+    movie->removeLight(&light);
+    MovieEvent::stop(movie, listener);
     if (listener != NULL) {
-        listener->vfunc12(movie, this, this);
+        listener->onLightStop(movie, this, this);
     }
     this->movie = NULL;
 }
 
-void Unk_8012C920::vfunc5(Unk_801422F8* movie, Unk_8013F998* listener) {
+void MovieLightEvent::begin(Movie* movie, MovieListener* listener) {
     countdown = onTime;
     flags |= 2;
-    movie->func_801418EC(&light);
-    Unk_8012C960::vfunc5(movie, listener);
+    movie->addLight(&light);
+    MovieEvent::begin(movie, listener);
     if (listener != NULL) {
-        listener->vfunc11(movie, this, this);
+        listener->onLightStart(movie, this, this);
     }
     this->movie = movie;
 }
 
 #ifdef NON_MATCHING
-// differs: the ROM's is the implicit destructor (no vptr store); needs its atlas name (_._12Unk_8012C920)
-Unk_8012C920::~Unk_8012C920() {
+// differs: the ROM's is the implicit destructor (no vptr store); needs its atlas name (_._15MovieLightEvent)
+MovieLightEvent::~MovieLightEvent() {
 }
 #else
-INCLUDE_ASM("src/seg3/tu_108580", _._12Unk_8012C920);
+INCLUDE_ASM("src/seg3/tu_108580", _._15MovieLightEvent);
 #endif

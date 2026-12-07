@@ -4,8 +4,8 @@
 #include "common.h"
 
 extern "C" {
-void func_80028CE8(s32 value);
-extern s32 D_80070B80;
+void TextureSet_SetLoadImages(s32 value);
+extern s32 gTextureSetLoadImages;
 }
 
 #endif

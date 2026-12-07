@@ -7,8 +7,8 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void func_80037C08(s32);
-extern s32 D_80072C70;
+void N64Skeleton_SetHeapId(s32);
+extern s32 gSkeletonHeapId;
 #ifdef __cplusplus
 }
 #endif

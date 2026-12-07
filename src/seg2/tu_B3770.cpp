@@ -1,19 +1,19 @@
 #include "common.h"
-#include "types/unk_800C6CA0.h"
+#include "types/odb_file.h"
 
-s32 Unk_800EB3C8::func_800EB390(s32 i) {
+s32 TokenList::getAt(s32 i) {
     return data[i];
 }
 
-Unk_800EB3C8::~Unk_800EB3C8() {
+TokenList::~TokenList() {
 }
 
-Unk_800EB3C8::Unk_800EB3C8() {
+TokenList::TokenList() {
     count = 0;
     data = NULL;
 }
 
-void Unk_800EB3C8::func_800EB3D8() {
+void TokenList::clear() {
     if (data != NULL && count >= 4) {
         delete[] data;
     }
@@ -22,7 +22,7 @@ void Unk_800EB3C8::func_800EB3D8() {
 }
 
 // The index of the first byte equal to `value`, 0xFF if none.
-u8 Unk_800EB3C8::func_800EB424(s32 value) {
+u8 TokenList::indexOf(s32 value) {
     for (u8 i = 0; i < count; i++) {
         if (data[i] == value) {
             return i;
@@ -31,11 +31,11 @@ u8 Unk_800EB3C8::func_800EB424(s32 value) {
     return 0xFF;
 }
 
-void Unk_800EB3C8::func_800EB46C(s32 token, s8 index) {
+void TokenList::setAt(s32 token, s8 index) {
     data[index] = token;
 }
 
-void Unk_800EB3C8::func_800EB484(u8 count) {
+void TokenList::resize(u8 count) {
     if (count >= 4) {
         data = new u8[count];
     } else {

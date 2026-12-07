@@ -1,8 +1,8 @@
 #include "common.h"
-#include "types/unk_800F79A8.h"
-#include "types/unk_800F537C.h"
-#include "types/unk_800B9300.h"
-#include "types/unk_800B4860.h"
+#include "types/route.h"
+#include "types/object_desc_db.h"
+#include "types/scripted_object.h"
+#include "types/level_table.h"
 #include "types/game.h"
 #include "src/main/tu_DD50.h"
 #include "src/seg2/tu_8F360.h"
@@ -13,15 +13,15 @@
 #include "PR/os_libc.h"
 
 // The index of `house` on the route.
-u8 func_800F5F10(Unk_800F79A8_Entry* house) {
-    return D_80128720->func_800F6EE0(house) & 0xFF;
+u8 Route_HouseIndex(House* house) {
+    return gRoute->indexOf(house) & 0xFF;
 }
 
 // Whether the house has the key `name` with value `value`.
-s32 Unk_800F79A8_Entry::func_800F5F3C(const char* name, s32 value) {
+s32 House::hasKey(const char* name, s32 value) {
     for (u32 i = 0; i < keyCount; i++) {
-        Unk_800F79A8_Key* key = &keys[i];
-        if (key->value == value && func_8000D374(name, key->name) == 0) {
+        HouseKey* key = &keys[i];
+        if (key->value == value && Name8_ICompare(name, key->name) == 0) {
             return TRUE;
         }
     }
@@ -31,7 +31,7 @@ s32 Unk_800F79A8_Entry::func_800F5F3C(const char* name, s32 value) {
 // Whether an object with the day flags `f` is shown at this house: 1/2/4 at a subscriber's,
 // 0x10/0x20 at the others.
 #ifdef NON_MATCHING
-s32 Unk_800F79A8_Entry::func_800F5FD0(s32 f) {  // differs: the subscriber word's register
+s32 House::isShownToday(s32 f) {  // differs: the subscriber word's register
     s32 sub = subscriber;
     s32 other = sub == 0;
     s32 shown;
@@ -54,10 +54,10 @@ s32 Unk_800F79A8_Entry::func_800F5FD0(s32 f) {  // differs: the subscriber word'
     return shown;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_BE2F0", func_800F5FD0);
+INCLUDE_ASM("src/seg2/tu_BE2F0", isShownToday__5Housel);
 #endif
 
-s32 Unk_800F79A8_Entry::func_800F6040(s32 f) {
+s32 House::isShownOnDay(s32 f) {
     s32 sub = subscriber;
     s32 other = sub == 0;
     if (sub && (f & 1)) {
@@ -82,11 +82,11 @@ s32 Unk_800F79A8_Entry::func_800F6040(s32 f) {
 }
 
 // Whether `obj` is the house's first object (the house itself).
-s32 Unk_800F79A8_Entry::func_800F60BC(Unk_800B9300* obj) {
+s32 House::isHouseObject(ScriptedObject* obj) {
     return objsA[0] == obj;
 }
 
-void Unk_800F79A8_Entry::func_800F60D0(const char* name) {
+void House::setName(const char* name) {
     if (this->name != NULL) {
         delete[] this->name;
         this->name = NULL;
@@ -97,64 +97,64 @@ void Unk_800F79A8_Entry::func_800F60D0(const char* name) {
     }
 }
 
-Unk_800B9300* Unk_800F79A8_Entry::func_800F6144(s32 i) {
+ScriptedObject* House::getObject(s32 i) {
     return objsA[i];
 }
 
 // Makes the house a subscriber's or not; its objects' variable 0x31 follows.
 #ifdef NON_MATCHING
-void Unk_800F79A8_Entry::func_800F615C(u32 sub) {  // differs: the variable's value: the ROM keeps the s8 of sub != 0 differently
+void House::setSubscriber(u32 sub) {  // differs: the variable's value: the ROM keeps the s8 of sub != 0 differently
     subscriber = sub;
     for (u32 i = 0; i < objCountA; i++) {
-        Unk_800B9300* o = objsA[i];
-        if (o->script != NULL && o->func_80101078(0x31) != 0) {
-            o->func_80101030(0x31, (s8)(sub != 0));
+        ScriptedObject* o = objsA[i];
+        if (o->script != NULL && o->hasVar(0x31) != 0) {
+            o->setVar(0x31, (s8)(sub != 0));
         }
     }
-    D_80128720->dirty = 1;
+    gRoute->dirty = 1;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_BE2F0", func_800F615C);
+INCLUDE_ASM("src/seg2/tu_BE2F0", setSubscriber__5HouseUl);
 #endif
 
 // Message 0x4D to the house's objects.
-void Unk_800F79A8_Entry::func_800F6200() {
+void House::bigStunt() {
     for (u32 i = 0; i < objCountA; i++) {
-        Unk_800B9300* o = objsA[i];
-        o->func_801018B4(0x4D);
+        ScriptedObject* o = objsA[i];
+        o->signal(0x4D);
     }
 }
 
 // Message 0x4C to the house's objects.
-void Unk_800F79A8_Entry::func_800F625C() {
+void House::stunt() {
     for (u32 i = 0; i < objCountA; i++) {
-        Unk_800B9300* o = objsA[i];
-        o->func_801018B4(0x4C);
+        ScriptedObject* o = objsA[i];
+        o->signal(0x4C);
     }
 }
 
 // A subscriber's house damaged (once): the player's vfunc43 0x29, message 0x49.
-void Unk_800F79A8_Entry::func_800F62B8() {
-    Unk_800F79A8* route = D_80128720;
+void House::damage() {
+    Route* route = gRoute;
     if (subscriber != 0 && damaged == 0) {
-        D_80128FD8->vfunc43(0x29);
+        gPlayer->playBankSound(0x29);
         route->dirty = 1;
         for (u32 i = 0; i < objCountA; i++) {
-            Unk_800B9300* o = objsA[i];
-            o->func_801018B4(0x49);
+            ScriptedObject* o = objsA[i];
+            o->signal(0x49);
         }
         damaged = 1;
     }
 }
 
 // The player's sound 0xF0.
-void Unk_800F79A8_Entry::func_800F6368() {
-    D_80128FD8->vfunc44(0xF0);
+void House::playPlayerSound() {
+    gPlayer->playSound(0xF0);
 }
 
 // The house's rank for a score of `pct` percent: 0..2 for a subscriber, 0..1 otherwise.
 #ifdef NON_MATCHING
-s32 Unk_800F79A8_Entry::func_800F639C(s32 pct) {  // differs: branch layout of the two ranks
+s32 House::getRank(s32 pct) {  // differs: branch layout of the two ranks
     if (subscriber != 0) {
         s32 r = pct / 33;
         if (r >= 3) {
@@ -165,44 +165,44 @@ s32 Unk_800F79A8_Entry::func_800F639C(s32 pct) {  // differs: branch layout of t
     return pct >= 51;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_BE2F0", func_800F639C);
+INCLUDE_ASM("src/seg2/tu_BE2F0", getRank__5Housel);
 #endif
 
 // Sets variable `key` of the house's objects to `value`.
-void Unk_800F79A8_Entry::func_800F63E8(s32 key, s8 value) {
+void House::setObjectsVar(s32 key, s8 value) {
     for (u32 i = 0; i < objCountA; i++) {
-        Unk_800B9300* o = objsA[i];
-        if (o->script != NULL && o->func_80101078(key) != 0) {
-            o->func_80101030(key, value);
+        ScriptedObject* o = objsA[i];
+        if (o->script != NULL && o->hasVar(key) != 0) {
+            o->setVar(key, value);
         }
     }
 }
 
 // Message `key` to the house's objects.
-void Unk_800F79A8_Entry::func_800F6480(s32 key) {
+void House::sendEvent(s32 key) {
     for (u32 i = 0; i < objCountA; i++) {
-        Unk_800B9300* o = objsA[i];
-        o->func_801018B4(key);
+        ScriptedObject* o = objsA[i];
+        o->signal(key);
     }
 }
 
-void Unk_800F79A8_Entry::func_800F64E8() {
+void House::applyMaterials() {
     for (u32 i = 0; i < objCountA; i++) {
-        Unk_800B9300* o = objsA[i];
-        o->func_801006EC();
+        ScriptedObject* o = objsA[i];
+        o->applyHouseMaterials();
     }
 }
 
 // Empties the house: its objects leave it, its keys go.
-void Unk_800F79A8_Entry::func_800F6540() {
+void House::clear() {
     inUse = 0;
-    D_80128720->dirty = 1;
+    gRoute->dirty = 1;
     for (u32 i = 0; i < objCountA; i++) {
-        objsA[i]->func_80100DC4(NULL);
+        objsA[i]->setHouse(NULL);
     }
     objCountA = 0;
     for (u32 j = 0; j < objCountB; j++) {
-        objsB[j]->func_80100DC4(NULL);
+        objsB[j]->setHouse(NULL);
     }
     objCountB = 0;
     keyCount = 0;
@@ -210,26 +210,26 @@ void Unk_800F79A8_Entry::func_800F6540() {
 
 // Takes `obj` out of the second list.
 #ifdef NON_MATCHING
-void Unk_800F79A8_Entry::func_800F65F8(Unk_800B9300* obj) {  // differs: the search loop's layout (0x10 bytes shorter)
-    D_80128720->dirty = 1;
+void House::removeChild(ScriptedObject* obj) {  // differs: the search loop's layout (0x10 bytes shorter)
+    gRoute->dirty = 1;
     for (u32 i = 0; i < objCountB; i++) {
-        Unk_800B9300** p = &objsB[i];
+        ScriptedObject** p = &objsB[i];
         if (*p == obj) {
-            memcpy(p, p + 1, (objCountB - i - 1) * sizeof(Unk_800B9300*));
-            obj->func_80100DC4(NULL);
+            memcpy(p, p + 1, (objCountB - i - 1) * sizeof(ScriptedObject*));
+            obj->setHouse(NULL);
             objCountB--;
             return;
         }
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_BE2F0", func_800F65F8);
+INCLUDE_ASM("src/seg2/tu_BE2F0", removeChild__5HouseP14ScriptedObject);
 #endif
 
 // Adds the key `name` = `value` (grown by 20).
-void Unk_800F79A8_Entry::func_800F6698(const char* name, s32 value) {
+void House::addKey(const char* name, s32 value) {
     if (keyCount == keyCap) {
-        Unk_800F79A8_Key* grown = new Unk_800F79A8_Key[keyCount + 20];
+        HouseKey* grown = new HouseKey[keyCount + 20];
         if (keyCap != 0) {
             memcpy(grown, keys, keyCap);
             if (keys != NULL) {
@@ -239,31 +239,31 @@ void Unk_800F79A8_Entry::func_800F6698(const char* name, s32 value) {
         keys = grown;
         keyCap += 20;
     }
-    func_8000D2FC(keys[keyCount].name, name);
+    Name8_ToBaseName(keys[keyCount].name, name);
     keys[keyCount].value = value;
     keyCount++;
 }
 
 // Takes `obj` out of the first list (after the house itself).
 #ifdef NON_MATCHING
-void Unk_800F79A8_Entry::func_800F677C(Unk_800B9300* obj) {  // differs: the search loop's layout (0x18 bytes shorter)
-    D_80128720->dirty = 1;
+void House::removeObject(ScriptedObject* obj) {  // differs: the search loop's layout (0x18 bytes shorter)
+    gRoute->dirty = 1;
     for (u32 i = 1; i < objCountA; i++) {
-        Unk_800B9300** p = &objsA[i];
+        ScriptedObject** p = &objsA[i];
         if (*p == obj) {
-            memcpy(p, p + 1, (objCountA - i - 1) * sizeof(Unk_800B9300*));
+            memcpy(p, p + 1, (objCountA - i - 1) * sizeof(ScriptedObject*));
             objCountA--;
             return;
         }
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_BE2F0", func_800F677C);
+INCLUDE_ASM("src/seg2/tu_BE2F0", removeObject__5HouseP14ScriptedObject);
 #endif
 
-void Unk_800F79A8_Entry::func_800F680C() {
+void House::freeLists() {
     if (objCapA != 0) {
-        Unk_800B9300** p = objsA;
+        ScriptedObject** p = objsA;
         objCountA = 0;
         objCapA = 0;
         if (p != NULL) {
@@ -271,7 +271,7 @@ void Unk_800F79A8_Entry::func_800F680C() {
         }
     }
     if (objCapB != 0) {
-        Unk_800B9300** p = objsB;
+        ScriptedObject** p = objsB;
         objCountB = 0;
         objCapB = 0;
         if (p != NULL) {
@@ -279,7 +279,7 @@ void Unk_800F79A8_Entry::func_800F680C() {
         }
     }
     if (keyCap != 0) {
-        Unk_800F79A8_Key* p = keys;
+        HouseKey* p = keys;
         keyCount = 0;
         keyCap = 0;
         if (p != NULL) {
@@ -290,34 +290,34 @@ void Unk_800F79A8_Entry::func_800F680C() {
 
 // Joins the objects its keys name (child objects, flag 0x20) and sets its objects up.
 #ifdef NON_MATCHING
-void Unk_800F79A8_Entry::func_800F6898() {  // differs: one instruction scheduled differently
-    Unk_800F79A8* route = D_80128720;
-    Unk_800F537C* db = D_80128710;
+void House::joinObjects() {  // differs: one instruction scheduled differently
+    Route* route = gRoute;
+    ObjectDescDb* db = gObjectDescDb;
     for (u32 i = 0; i < keyCount; i++) {
-        Unk_800F79A8_Key* key = &keys[i];
-        Unk_800B8BC8* o = db->func_800F4DB8(key->name, key->value);
+        HouseKey* key = &keys[i];
+        GameObject* o = db->findObject(key->name, key->value);
         if (o != NULL && ((o->flags >> 5) & 1)) {
-            route->func_800F7628(this, (Unk_800B9300*)o);
+            route->attachObject(this, (ScriptedObject*)o);
         }
     }
-    func_800F615C(subscriber);
-    func_800F63E8(0x2C, 0x4B);
-    func_800F63E8(0x4B, 1);
+    setSubscriber(subscriber);
+    setObjectsVar(0x2C, 0x4B);
+    setObjectsVar(0x4B, 1);
 }
 #else
-INCLUDE_ASM("src/seg2/tu_BE2F0", func_800F6898);
+INCLUDE_ASM("src/seg2/tu_BE2F0", joinObjects__5House);
 #endif
 
-void Unk_800F79A8_Entry::func_800F6974() {
+void House::func_800F6974() {
 }
 
-Unk_800F79A8_Entry::~Unk_800F79A8_Entry() {
+House::~House() {
     if (name != NULL) {
         delete[] name;
     }
 }
 
-Unk_800F79A8_Entry::Unk_800F79A8_Entry() {
+House::House() {
     subscriber = 0;
     delivered = 0;
     bonus = 0;
@@ -339,8 +339,8 @@ Unk_800F79A8_Entry::Unk_800F79A8_Entry() {
     }
 }
 
-// func_800F76DC, inlined into the route's loops.
-static inline Unk_800F79A8_Entry* houseAt(Unk_800F79A8* route, u32 i) {
+// getHouse, inlined into the route's loops.
+static inline House* houseAt(Route* route, u32 i) {
     u8 k = i;
     if (k >= route->count) {
         k = 0;
@@ -351,7 +351,7 @@ static inline Unk_800F79A8_Entry* houseAt(Unk_800F79A8* route, u32 i) {
 // Counts the houses (subscribers, delivered, damaged) and the delivery percentages when
 // anything changed, until the route is finished.
 #ifdef NON_MATCHING
-void Unk_800F79A8::func_800F6A30() {  // differs: the order of the counters' stores
+void Route::updateStats() {  // differs: the order of the counters' stores
     if (dirty != 0 && finished == 0) {
         u32 n = count;
         damagedCount = 0;
@@ -360,7 +360,7 @@ void Unk_800F79A8::func_800F6A30() {  // differs: the order of the counters' sto
         delivered = 0;
         deliveredSubs = 0;
         for (u32 i = 0; i < n; i++) {
-            Unk_800F79A8_Entry* h = order[i];
+            House* h = order[i];
             if (h->damaged != 0) {
                 damagedCount++;
             }
@@ -386,13 +386,13 @@ void Unk_800F79A8::func_800F6A30() {  // differs: the order of the counters' sto
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_BE2F0", func_800F6A30);
+INCLUDE_ASM("src/seg2/tu_BE2F0", updateStats__5Route);
 #endif
 
-// Counts like func_800F6A30 from saved data (`save[0]` set), then marks `n` saved houses
-// subscribed in D_801282B0's table.
+// Counts like updateStats from saved data (`save[0]` set), then marks `n` saved houses
+// subscribed in gRouteMap's table.
 #ifdef NON_MATCHING
-void Unk_800F79A8::func_800F6BA0(u8 n, Unk_8004A6AC* save) {  // differs: the save-table loop and the empty count loop
+void Route::restoreSaved(u8 n, LevelSlotFlags* save) {  // differs: the save-table loop and the empty count loop
     damagedCount = 0;
     total = 0;
     subscribers = 0;
@@ -401,7 +401,7 @@ void Unk_800F79A8::func_800F6BA0(u8 n, Unk_8004A6AC* save) {  // differs: the sa
     if (save->unk0 != 0) {
         u32 c = count;
         for (u32 i = 0; i < c; i++) {
-            Unk_800F79A8_Entry* h = order[i];
+            House* h = order[i];
             if (h->damaged != 0) {
                 damagedCount++;
             }
@@ -424,74 +424,74 @@ void Unk_800F79A8::func_800F6BA0(u8 n, Unk_8004A6AC* save) {  // differs: the sa
             pct = 0;
         }
     }
-    u32 m = D_801282B0->pad0[0x2C];
+    u32 m = gRouteMap->pad0[0x2C];
     for (u32 j = 0; j < n && j < m; j++) {
         save->slots[j].unkBit30 = 1;
     }
-    *(s32*)&D_801282B0->pad64[0x63C - 0x64] = n;
+    *(s32*)&gRouteMap->pad64[0x63C - 0x64] = n;
     for (u32 k = 1; k < m; k++) {
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_BE2F0", func_800F6BA0);
+INCLUDE_ASM("src/seg2/tu_BE2F0", restoreSaved__5RouteUcP14LevelSlotFlags);
 #endif
 
 // The end of the route: subscribers are added for good percentages (by the thresholds), and
 // at least one house stays a subscriber's.
-void Unk_800F79A8::func_800F6D74() {
-    func_800F6A30();
+void Route::finish() {
+    updateStats();
     finished = 1;
-    D_8006AB10->unkF4 = 0;
+    gGameSubContext->unkF4 = 0;
     if ((u32)pct < 100) {
         if (mode != 0) {
             s8 p = pct;
             if (p >= thresholds[0]) {
-                func_800F6FD8();
+                addSubscriber();
                 if (p >= thresholds[1]) {
-                    func_800F6FD8();
+                    addSubscriber();
                     if (p >= thresholds[2]) {
-                        func_800F6FD8();
+                        addSubscriber();
                         if (p >= thresholds[3]) {
-                            func_800F6FD8();
+                            addSubscriber();
                         }
                     }
                 }
             }
         } else {
-            func_800F6A30();
+            updateStats();
             s32 subs = subscribers;
-            func_800F6A30();
+            updateStats();
             s8 lost = subs - deliveredSubs;
             if (thresholds[0] >= lost) {
-                func_800F6FD8();
+                addSubscriber();
                 if (thresholds[1] >= lost) {
-                    func_800F6FD8();
+                    addSubscriber();
                     if (thresholds[2] >= lost) {
-                        func_800F6FD8();
+                        addSubscriber();
                         if (thresholds[3] >= lost) {
-                            func_800F6FD8();
+                            addSubscriber();
                         }
                     }
                 }
             }
         }
     }
-    if (func_800F7054() == 0) {
-        func_800F6FD8();
+    if (hasSubscriber() == 0) {
+        addSubscriber();
     }
 }
 
-void Unk_800F79A8::func_800F6EC4(s32 i, s8 value) {
+void Route::setThreshold(s32 i, s8 value) {
     thresholds[i] = value;
 }
 
-s8 Unk_800F79A8::func_800F6ED0(s32 i) {
+s8 Route::getThreshold(s32 i) {
     return thresholds[i];
 }
 
 // The index of `house` on the route (-1 for none).
 #ifdef NON_MATCHING
-u32 Unk_800F79A8::func_800F6EE0(Unk_800F79A8_Entry* house) {  // differs: the index register at the return
+u32 Route::indexOf(House* house) {  // differs: the index register at the return
     u32 i = -1;
     if (house != NULL) {
         for (i = 0; i < count; i++) {
@@ -503,14 +503,14 @@ u32 Unk_800F79A8::func_800F6EE0(Unk_800F79A8_Entry* house) {  // differs: the in
     return i;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_BE2F0", func_800F6EE0);
+INCLUDE_ASM("src/seg2/tu_BE2F0", indexOf__5RouteP5House);
 #endif
 
 // The house with the key `name` = `value`.
-Unk_800F79A8_Entry* Unk_800F79A8::func_800F6F38(const char* name, s32 value) {
+House* Route::findHouse(const char* name, s32 value) {
     for (u32 i = 0; i < count; i++) {
-        Unk_800F79A8_Entry* h = houseAt(this, i);
-        if (h->func_800F5F3C(name, value) != 0) {
+        House* h = houseAt(this, i);
+        if (h->hasKey(name, value) != 0) {
             return h;
         }
     }
@@ -518,12 +518,12 @@ Unk_800F79A8_Entry* Unk_800F79A8::func_800F6F38(const char* name, s32 value) {
 }
 
 // Makes the first house that is not a subscriber's one.
-void Unk_800F79A8::func_800F6FD8() {
-    GameSubContext* sub = D_8006AB10;
+void Route::addSubscriber() {
+    GameSubContext* sub = gGameSubContext;
     for (u32 i = 0; i < count; i++) {
-        Unk_800F79A8_Entry* h = houseAt(this, i);
+        House* h = houseAt(this, i);
         if (h->subscriber == 0) {
-            h->func_800F615C(1);
+            h->setSubscriber(1);
             sub->unkF4++;
             return;
         }
@@ -531,7 +531,7 @@ void Unk_800F79A8::func_800F6FD8() {
 }
 
 // Whether any house is a subscriber's.
-s32 Unk_800F79A8::func_800F7054() {
+s32 Route::hasSubscriber() {
     for (u32 i = 0; i < count; i++) {
         if (houseAt(this, i)->subscriber != 0) {
             return TRUE;
@@ -541,64 +541,64 @@ s32 Unk_800F79A8::func_800F7054() {
 }
 
 // Hides the objects not shown today, house by house.
-void Unk_800F79A8::func_800F70A8() {
+void Route::hideNotToday() {
     for (u32 i = 0; i < count; i++) {
-        houseAt(this, i)->func_800F5CF8();
+        houseAt(this, i)->hideNotToday();
     }
 }
 
 // Makes the first `n` houses subscribers'.
 #ifdef NON_MATCHING
-void Unk_800F79A8::func_800F7114(u8 n) {  // differs: the empty loop after the subscriptions
-    func_800F6A30();
+void Route::subscribeFirst(u8 n) {  // differs: the empty loop after the subscriptions
+    updateStats();
     for (u32 i = 0; i < n && i < count; i++) {
-        houseAt(this, i)->func_800F615C(1);
+        houseAt(this, i)->setSubscriber(1);
     }
     for (u32 j = 0; j < count; j++) {
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_BE2F0", func_800F7114);
+INCLUDE_ASM("src/seg2/tu_BE2F0", subscribeFirst__5RouteUc);
 #endif
 
 // Saves the houses' subscriptions (save slot i's unkBit30; unkBit31 marks the slot).
 #ifdef NON_MATCHING
-void Unk_800F79A8::func_800F71BC(Unk_8004A6AC* save) {  // differs: the save words' bit packing
-    func_800F6A30();
+void Route::saveSubscriptions(LevelSlotFlags* save) {  // differs: the save words' bit packing
+    updateStats();
     for (u32 i = 0; i < count; i++) {
-        save->slots[i].unkBit30 = func_800F76DC(i)->subscriber;
+        save->slots[i].unkBit30 = getHouse(i)->subscriber;
         save->slots[i].unkBit31 = 1;
     }
-    s32 r = D_8006AB10->func_80008C68();
+    s32 r = gGameSubContext->getNextState();
     if (r == 1) {
         save->unk0 = r;
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_BE2F0", func_800F71BC);
+INCLUDE_ASM("src/seg2/tu_BE2F0", saveSubscriptions__5RouteP14LevelSlotFlags);
 #endif
 
 // Loads the houses' subscriptions (none saved: the level's first ones).
 #ifdef NON_MATCHING
-void Unk_800F79A8::func_800F727C(Unk_8004A6AC* save) {  // differs: the load loop's pointers
-    func_800F6A30();
+void Route::loadSubscriptions(LevelSlotFlags* save) {  // differs: the load loop's pointers
+    updateStats();
     if (save->unk0 == 0) {
-        func_800F7114(D_80127330->levels[D_8006AB10->unkE4]->func_800CDE18());
+        subscribeFirst(gLevelTable->levels[gGameSubContext->unkE4]->getStartSubscribers());
         return;
     }
-    Unk_8004A6AC_Slot* p = save->slots;
-    Unk_800F79A8_Entry** h = order;
+    LevelSlotFlags_Slot* p = save->slots;
+    House** h = order;
     for (u32 i = 0; i < count; i++) {
-        h[i]->func_800F615C(p++->unkBit30);
+        h[i]->setSubscriber(p++->unkBit30);
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_BE2F0", func_800F727C);
+INCLUDE_ASM("src/seg2/tu_BE2F0", loadSubscriptions__5RouteP14LevelSlotFlags);
 #endif
 
-// Counts like func_800F6A30 from saved data.
+// Counts like updateStats from saved data.
 #ifdef NON_MATCHING
-void Unk_800F79A8::func_800F7344(s32 unused, Unk_8004A6AC* save) {  // differs: the order of the counters' stores
+void Route::statsFromSave(s32 unused, LevelSlotFlags* save) {  // differs: the order of the counters' stores
     damagedCount = 0;
     total = 0;
     subscribers = 0;
@@ -607,7 +607,7 @@ void Unk_800F79A8::func_800F7344(s32 unused, Unk_8004A6AC* save) {  // differs: 
     if (save->unk0 != 0) {
         u32 n = count;
         for (u32 i = 0; i < n; i++) {
-            Unk_800F79A8_Entry* h = order[i];
+            House* h = order[i];
             if (h->damaged != 0) {
                 damagedCount++;
             }
@@ -632,26 +632,26 @@ void Unk_800F79A8::func_800F7344(s32 unused, Unk_8004A6AC* save) {  // differs: 
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_BE2F0", func_800F7344);
+INCLUDE_ASM("src/seg2/tu_BE2F0", statsFromSave__5RoutelP14LevelSlotFlags);
 #endif
 
-void Unk_800F79A8::func_800F74A4(Unk_8004A6AC* save, s32 level) {
+void Route::initFromSave(LevelSlotFlags* save, s32 level) {
     if (save->unk0 == 0) {
-        func_800F6BA0(D_80127330->levels[level]->func_800CDE18(), save);
+        restoreSaved(gLevelTable->levels[level]->getStartSubscribers(), save);
     }
 }
 
 // `obj` leaves its house; the house's own object takes the house off the route.
-void Unk_800F79A8::func_800F7508(Unk_800B9300* obj) {
-    Unk_800F79A8_Entry* h = obj->func_80100DB8();
+void Route::leaveHouse(ScriptedObject* obj) {
+    House* h = obj->getHouse();
     if (h != NULL) {
-        if (h->func_800F60BC(obj) != 0) {
-            h->func_800F6540();
+        if (h->isHouseObject(obj) != 0) {
+            h->clear();
             h->inUse = 0;
             s32 n = count;
             for (s32 i = 0; i < n; i++) {
                 if (order[i] == h) {
-                    memcpy(&order[i], &order[i + 1], (n - i - 1) * sizeof(Unk_800F79A8_Entry*));
+                    memcpy(&order[i], &order[i + 1], (n - i - 1) * sizeof(House*));
                     break;
                 }
             }
@@ -659,36 +659,36 @@ void Unk_800F79A8::func_800F7508(Unk_800B9300* obj) {
             count--;
             return;
         }
-        h->func_800F677C(obj);
+        h->removeObject(obj);
     }
 }
 
 // Puts `obj` in `house`'s second list, or takes it out of its house's.
-void Unk_800F79A8::func_800F75D8(Unk_800F79A8_Entry* house, Unk_800B8BC8* obj) {
+void Route::attachChild(House* house, GameObject* obj) {
     if (house != NULL) {
-        house->func_800F5708((Unk_800B9300*)obj);
+        house->addChild((ScriptedObject*)obj);
         return;
     }
-    Unk_800F79A8_Entry* h = ((Unk_800B9300*)obj)->func_80100DB8();
+    House* h = ((ScriptedObject*)obj)->getHouse();
     if (h != NULL) {
-        h->func_800F65F8((Unk_800B9300*)obj);
+        h->removeChild((ScriptedObject*)obj);
     }
 }
 
 // Puts `obj` in `house`'s first list, or takes it out of its house's.
-void Unk_800F79A8::func_800F7628(Unk_800F79A8_Entry* house, Unk_800B9300* obj) {
+void Route::attachObject(House* house, ScriptedObject* obj) {
     if (house != NULL) {
-        house->func_800F55C0(obj);
+        house->addObject(obj);
         return;
     }
-    Unk_800F79A8_Entry* h = obj->func_80100DB8();
+    House* h = obj->getHouse();
     if (h != NULL) {
-        h->func_800F677C(obj);
+        h->removeObject(obj);
     }
 }
 
 // A free house, added to the route.
-Unk_800F79A8_Entry* Unk_800F79A8::func_800F7678() {
+House* Route::addHouse() {
     dirty = 1;
     for (u32 i = 0; i < 32; i++) {
         if (houses[i].inUse == 0) {
@@ -702,7 +702,7 @@ Unk_800F79A8_Entry* Unk_800F79A8::func_800F7678() {
 }
 
 // House `i` of the route (the first if out of range).
-Unk_800F79A8_Entry* Unk_800F79A8::func_800F76DC(u8 i) {
+House* Route::getHouse(u8 i) {
     if (i >= count) {
         i = 0;
     }
@@ -710,12 +710,12 @@ Unk_800F79A8_Entry* Unk_800F79A8::func_800F76DC(u8 i) {
 }
 
 // Takes `house` off the route.
-void Unk_800F79A8::func_800F7708(Unk_800F79A8_Entry* house) {
-    house->func_800F6540();
+void Route::removeHouse(House* house) {
+    house->clear();
     house->inUse = 0;
     for (s32 i = 0; i < count; i++) {
         if (order[i] == house) {
-            memcpy(&order[i], &order[i + 1], (count - i - 1) * sizeof(Unk_800F79A8_Entry*));
+            memcpy(&order[i], &order[i + 1], (count - i - 1) * sizeof(House*));
             break;
         }
     }
@@ -723,53 +723,53 @@ void Unk_800F79A8::func_800F7708(Unk_800F79A8_Entry* house) {
     count--;
 }
 
-u8 Unk_800F79A8::func_800F77A0() {
+u8 Route::getCount() {
     return count;
 }
 
-void Unk_800F79A8::func_800F77AC() {
+void Route::clear() {
     for (u32 i = 0; i < 32; i++) {
-        houses[i].func_800F680C();
+        houses[i].freeLists();
     }
     count = 0;
 }
 
 // Joins the houses' objects, then hides those not shown today.
-void Unk_800F79A8::func_800F7800() {
+void Route::joinAll() {
     for (u32 i = 0; i < count; i++) {
-        Unk_800F79A8_Entry* h = func_800F76DC(i);
-        h->func_800F6898();
+        House* h = getHouse(i);
+        h->joinObjects();
     }
-    func_800F70A8();
+    hideNotToday();
 }
 
 // Reads the houses of the level `name` (`levels\<name>.scb`).
 #ifdef NON_MATCHING
-void Unk_800F79A8::func_800F785C(const char* name) {  // differs: the path buffer's initialisation
+void Route::load(const char* name) {  // differs: the path buffer's initialisation
     char base[0x10];
     char path[0x20] = "levels\\";
     for (u32 i = 0; i < 32; i++) {
         houses[i].func_800F6974();
     }
-    func_8000D2C0(base, name);
+    Name8_ToString(base, name);
     strcat(path, base);
     strcat(path, D_800B8B68);
-    func_800C7180(path);
+    Scb_Read(path);
 }
 #else
-INCLUDE_ASM("src/seg2/tu_BE2F0", func_800F785C);
+INCLUDE_ASM("src/seg2/tu_BE2F0", load__5RoutePCc);
 #endif
 
 INCLUDE_RODATA("src/seg2/tu_BE2F0", D_800B8B68);
 
-Unk_800F79A8::~Unk_800F79A8() {
-    D_80128720 = NULL;
+Route::~Route() {
+    gRoute = NULL;
 }
 
 #ifdef NON_MATCHING
-Unk_800F79A8::Unk_800F79A8() {  // differs: the houses' construction loop and the stores around it
+Route::Route() {  // differs: the houses' construction loop and the stores around it
     count = 0;
-    D_80128720 = this;
+    gRoute = this;
     thresholds[0] = 3;
     mode = 0;
     damagedCount = 0;
@@ -781,18 +781,18 @@ Unk_800F79A8::Unk_800F79A8() {  // differs: the houses' construction loop and th
     thresholds[4] = 1;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_BE2F0", __12Unk_800F79A8);
+INCLUDE_ASM("src/seg2/tu_BE2F0", __5Route);
 #endif
 
-Unk_800F7A64::~Unk_800F7A64() {
+ByteSet::~ByteSet() {
 }
 
-Unk_800F7A64::Unk_800F7A64() {
+ByteSet::ByteSet() {
     count = 0;
     items = NULL;
 }
 
-void Unk_800F7A64::func_800F7A74() {
+void ByteSet::clear() {
     count = 0;
     if (items != NULL) {
         delete[] items;
@@ -802,7 +802,7 @@ void Unk_800F7A64::func_800F7A74() {
 
 // Whether `v` is in the set.
 #ifdef NON_MATCHING
-s32 Unk_800F7A64::func_800F7AAC(s32 v) {  // differs: the search loop's layout
+s32 ByteSet::contains(s32 v) {  // differs: the search loop's layout
     for (s32 i = 0; i < count; i++) {
         if (items[i] == v) {
             return TRUE;
@@ -811,12 +811,12 @@ s32 Unk_800F7A64::func_800F7AAC(s32 v) {  // differs: the search loop's layout
     return FALSE;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_BE2F0", func_800F7AAC);
+INCLUDE_ASM("src/seg2/tu_BE2F0", contains__7ByteSetl);
 #endif
 
 // The index of `v` (count if absent).
 #ifdef NON_MATCHING
-s32 Unk_800F7A64::func_800F7AE8(s32 v) {  // differs: the search loop's layout
+s32 ByteSet::indexOf(s32 v) {  // differs: the search loop's layout
     s32 i;
     for (i = 0; i < count; i++) {
         if (items[i] == v) {
@@ -826,18 +826,18 @@ s32 Unk_800F7A64::func_800F7AE8(s32 v) {  // differs: the search loop's layout
     return i;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_BE2F0", func_800F7AE8);
+INCLUDE_ASM("src/seg2/tu_BE2F0", indexOf__7ByteSetl);
 #endif
 
-void Unk_800F7A64::func_800F7B20(s8 v, s8 i) {
+void ByteSet::setAt(s8 v, s8 i) {
     items[i] = v;
 }
 
 #ifdef NON_MATCHING
-void Unk_800F7A64::func_800F7B38(s32 n) {  // differs: the count's store and the size's mask
+void ByteSet::alloc(s32 n) {  // differs: the count's store and the size's mask
     count = n;
     items = new s8[(u8)n];
 }
 #else
-INCLUDE_ASM("src/seg2/tu_BE2F0", func_800F7B38);
+INCLUDE_ASM("src/seg2/tu_BE2F0", alloc__7ByteSetl);
 #endif

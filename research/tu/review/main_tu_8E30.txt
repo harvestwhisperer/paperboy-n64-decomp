@@ -1,10 +1,10 @@
 # src/main/tu_8E30  us rom 8E30-8EA8  vram 80008230-800082A8  6 functions
 # rodata: 1 labels 80000680-80000720
-# table _vt.12Unk_80000680 (tu_8E30, 18 ptrs): _._12Unk_80000680  + elsewhere tu_109C0:5 tu_D260:12
+# table _vt.15GameSessionBase (tu_8E30, 18 ptrs): _._15GameSessionBase  + elsewhere tu_109C0:5 tu_D260:12
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | _._12Unk_80000680 | 80008230 | 0x30 | - | - | tbl:_vt.12Unk_80000680 tu_86D20:1 | - | tu_4BF70 | 1 | - | - | -
-ro-no ro:shared _vt.12Unk_80000680 da:- | func_80008260 | 80008260 | 0xC | - | - | tu_881A0:1 | - | - | 0 | - | - | -
-no | func_8000826C | 8000826C | 0x10 | - | - | tu_881A0:1 | - | - | 0 | - | - | -
-no | __12Unk_80000680 | 8000827C | 0x18 | - | - | tu_86D20:1 | - | - | 1 | - | - | -
+START | _._15GameSessionBase | 80008230 | 0x30 | - | - | tbl:_vt.15GameSessionBase tu_86D20:1 | - | tu_4BF70 | 1 | - | - | -
+ro-no ro:shared _vt.15GameSessionBase da:- | deactivate__15GameSessionBase | 80008260 | 0xC | - | - | tu_881A0:1 | - | - | 0 | - | - | -
+no | activate__15GameSessionBase | 8000826C | 0x10 | - | - | tu_881A0:1 | - | - | 0 | - | - | -
+no | __15GameSessionBase | 8000827C | 0x18 | - | - | tu_86D20:1 | - | - | 1 | - | - | -
 no | func_80008294 | 80008294 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | func_8000829C | 8000829C | 0xC | - | - | - | - | - | 0 | - | - | 19: tu_108960 tu_10B520 tu_16970 tu_17440 tu_25B30 tu_27750
+no | isActive__15GameSessionBase | 8000829C | 0xC | - | - | - | - | - | 0 | - | - | 19: tu_108960 tu_10B520 tu_16970 tu_17440 tu_25B30 tu_27750

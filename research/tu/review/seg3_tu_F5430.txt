@@ -1,34 +1,34 @@
 # src/seg3/tu_F5430  us rom F5430-F5C78  vram 8012D100-8012D948  22 functions
 # rodata: 6 labels 80129690-80129730
-# table _vt.12Unk_801296E8 (tu_F5430, 7 ptrs): _._12Unk_801296E8 func_8012D59C func_8012D564 func_8012D52C func_8012D4F4 func_8012D4BC func_8012D4B4
-# table _vt.12Unk_80129AF0 (tu_F9800, 9 ptrs): func_8012D564 func_8012D52C func_8012D4F4 func_8012D4BC  + elsewhere tu_109C0:2 tu_F9800:3
-# table _vt.12Unk_80129B60 (tu_F9800, 9 ptrs): func_8012D564 func_8012D52C func_8012D4F4 func_8012D4BC  + elsewhere tu_F9800:5
-# table _vt.12Unk_80129BC8 (tu_FA220, 7 ptrs): func_8012D4F4  + elsewhere tu_FA220:6
-# table _vt.12Unk_80129C10 (tu_FA860, 7 ptrs): func_8012D564 func_8012D52C func_8012D4F4 func_8012D4BC  + elsewhere tu_FA860:3
-# table _vt.12Unk_80129C98 (tu_FAC90, 7 ptrs): func_8012D4F4  + elsewhere tu_FAC90:6
-# table _vt.12Unk_80129D10 (tu_FB4B0, 9 ptrs): func_8012D564 func_8012D52C func_8012D4F4 func_8012D4BC  + elsewhere tu_F9800:2 tu_FB4B0:3
-# table _vt.12Unk_80129D60 (tu_FB9B0, 7 ptrs): func_8012D564 func_8012D52C func_8012D4F4 func_8012D4BC  + elsewhere tu_FB9B0:3
-# table _vt.12Unk_80129DA0 (tu_FBD10, 7 ptrs): func_8012D564 func_8012D52C func_8012D4BC  + elsewhere tu_FBD10:4
+# table _vt.13CinemaElement (tu_F5430, 7 ptrs): _._13CinemaElement begin__13CinemaElement startAt__13CinemaElementP5Vec3fN21 attachEntity__13CinemaElementP14GolWorldEntity attachModel__13CinemaElementP14GolWorldEntity attachJointed__13CinemaElementP14GolModelEntity stop__13CinemaElement
+# table _vt.19CinemaScreenElement (tu_F9800, 9 ptrs): startAt__13CinemaElementP5Vec3fN21 attachEntity__13CinemaElementP14GolWorldEntity attachModel__13CinemaElementP14GolWorldEntity attachJointed__13CinemaElementP14GolModelEntity  + elsewhere tu_109C0:2 tu_F9800:3
+# table _vt.11CinemaImage (tu_F9800, 9 ptrs): startAt__13CinemaElementP5Vec3fN21 attachEntity__13CinemaElementP14GolWorldEntity attachModel__13CinemaElementP14GolWorldEntity attachJointed__13CinemaElementP14GolModelEntity  + elsewhere tu_F9800:5
+# table _vt.15CinemaParticles (tu_FA220, 7 ptrs): attachModel__13CinemaElementP14GolWorldEntity  + elsewhere tu_FA220:6
+# table _vt.11CinemaSound (tu_FA860, 7 ptrs): startAt__13CinemaElementP5Vec3fN21 attachEntity__13CinemaElementP14GolWorldEntity attachModel__13CinemaElementP14GolWorldEntity attachJointed__13CinemaElementP14GolModelEntity  + elsewhere tu_FA860:3
+# table _vt.21CinemaPositionalSound (tu_FAC90, 7 ptrs): attachModel__13CinemaElementP14GolWorldEntity  + elsewhere tu_FAC90:6
+# table _vt.10CinemaText (tu_FB4B0, 9 ptrs): startAt__13CinemaElementP5Vec3fN21 attachEntity__13CinemaElementP14GolWorldEntity attachModel__13CinemaElementP14GolWorldEntity attachJointed__13CinemaElementP14GolModelEntity  + elsewhere tu_F9800:2 tu_FB4B0:3
+# table _vt.10CinemaFade (tu_FB9B0, 7 ptrs): startAt__13CinemaElementP5Vec3fN21 attachEntity__13CinemaElementP14GolWorldEntity attachModel__13CinemaElementP14GolWorldEntity attachJointed__13CinemaElementP14GolModelEntity  + elsewhere tu_FB9B0:3
+# table _vt.15CinemaColorRamp (tu_FBD10, 7 ptrs): startAt__13CinemaElementP5Vec3fN21 attachEntity__13CinemaElementP14GolWorldEntity attachJointed__13CinemaElementP14GolModelEntity  + elsewhere tu_FBD10:4
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_8012D100 | 8012D100 | 0x1A4 | - | - | tu_FA220:1 tu_FAC90:1 tu_FB9B0:1 tu_FBD10:1 | - | libc tu_F5C80 | 4: : unable to find model || : unable to find bsp model | - | - | -
-no | func_8012D2A4 | 8012D2A4 | 0x124 | - | - | tu_FA220:2 | - | tu_ECC20 | 1 | - | - | -
-no | func_8012D3C8 | 8012D3C8 | 0xEC | - | - | tu_FA220:2 tu_FAC90:2 | - | tu_ECC20 | 0 | - | - | -
-no | func_8012D4B4 | 8012D4B4 | 0x8 | - | - | tbl:_vt.12Unk_801296E8 | - | - | 0 | - | - | -
-no | func_8012D4BC | 8012D4BC | 0x38 | - | - | tbl:_vt.12Unk_801296E8 tbl:_vt.12Unk_80129AF0 tbl:_vt.12Unk_80129B60 tbl:_vt.12Unk_80129C10 tbl:_vt.12Unk_80129D10 tbl:_vt.12Unk_80129D60 tbl:_vt.12Unk_80129DA0 | - | - | 0 | - | - | -
-no | func_8012D4F4 | 8012D4F4 | 0x38 | - | - | tbl:_vt.12Unk_801296E8 tbl:_vt.12Unk_80129AF0 tbl:_vt.12Unk_80129B60 tbl:_vt.12Unk_80129BC8 tbl:_vt.12Unk_80129C10 tbl:_vt.12Unk_80129C98 tbl:_vt.12Unk_80129D10 tbl:_vt.12Unk_80129D60 | - | - | 0 | - | - | -
-no | func_8012D52C | 8012D52C | 0x38 | - | - | tbl:_vt.12Unk_801296E8 tbl:_vt.12Unk_80129AF0 tbl:_vt.12Unk_80129B60 tbl:_vt.12Unk_80129C10 tbl:_vt.12Unk_80129D10 tbl:_vt.12Unk_80129D60 tbl:_vt.12Unk_80129DA0 | - | - | 0 | - | - | 1: tu_F5430
-no | func_8012D564 | 8012D564 | 0x38 | - | - | tbl:_vt.12Unk_801296E8 tbl:_vt.12Unk_80129AF0 tbl:_vt.12Unk_80129B60 tbl:_vt.12Unk_80129C10 tbl:_vt.12Unk_80129D10 tbl:_vt.12Unk_80129D60 tbl:_vt.12Unk_80129DA0 | - | - | 0 | - | - | 1: tu_F5430
-no | func_8012D59C | 8012D59C | 0x8 | - | - | tbl:_vt.12Unk_801296E8 | - | - | 0 | - | - | -
-no | func_8012D5A4 | 8012D5A4 | 0x14 | - | __12Unk_801296E8 | tu_F9800:1 tu_FA220:1 tu_FA860:1 tu_FAC90:2 tu_FB4B0:1 tu_FB9B0:1 tu_FBD10:1 | - | - | 0 | - | - | -
-no | _._12Unk_801296E8 | 8012D5B8 | 0x30 | - | - | tbl:_vt.12Unk_801296E8 tu_F9800:1 tu_FA220:1 tu_FA860:1 tu_FAC90:1 tu_FB9B0:1 tu_FBD10:1 | - | tu_4BF70 | 1 | - | - | -
-no | __12Unk_801296E8 | 8012D5E8 | 0x34 | - | - | tu_F9800:1 tu_FA220:1 tu_FA860:1 tu_FB9B0:1 tu_FBD10:1 | func_8012D5A4 | - | 1 | - | - | -
-no | func_8012D61C | 8012D61C | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | func_8012D624 | 8012D624 | 0xC | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_8012D630 | 8012D630 | 0xD0 | - | - | tu_F5C80:2 | - | - | 0 | - | - | -
-open ro:- da:- | func_8012D700 | 8012D700 | 0x50 | - | - | tu_F5C80:2 | - | - | 0 | - | - | 2: tu_F5430
-open ro:- da:- | func_8012D750 | 8012D750 | 0x50 | - | - | tu_F5C80:2 | - | - | 0 | - | - | 2: tu_F5430
-open ro:- da:- | func_8012D7A0 | 8012D7A0 | 0xA8 | - | - | tu_F5C80:2 | - | - | 0 | - | - | -
-no | func_8012D848 | 8012D848 | 0x90 | - | - | tu_F5C80:2 | - | - | 0 | - | - | -
-no | func_8012D8D8 | 8012D8D8 | 0x50 | - | - | tu_F5C80:2 | - | - | 0 | - | - | 2: tu_F5430
-no | func_8012D928 | 8012D928 | 0xC | - | - | tu_F5C80:1 | - | - | 0 | - | - | 1: tu_D0710
-no | __12Unk_8012D934 | 8012D934 | 0x14 | - | - | tu_F5C80:1 | - | - | 0 | - | - | 3: tu_21F80 tu_4DF80 tu_9D0B0
+START | parseModel__13CinemaElementP13GolFileParserP11CinemaSceneUl | 8012D100 | 0x1A4 | - | - | tu_FA220:1 tu_FAC90:1 tu_FB9B0:1 tu_FBD10:1 | - | libc tu_F5C80 | 4: : unable to find model || : unable to find bsp model | - | - | -
+no | getJointAxes__13CinemaElementlP5Vec3fT2 | 8012D2A4 | 0x124 | - | - | tu_FA220:2 | - | tu_ECC20 | 1 | - | - | -
+no | getJointPosition__13CinemaElementlP5Vec3f | 8012D3C8 | 0xEC | - | - | tu_FA220:2 tu_FAC90:2 | - | tu_ECC20 | 0 | - | - | -
+no | stop__13CinemaElement | 8012D4B4 | 0x8 | - | - | tbl:_vt.13CinemaElement | - | - | 0 | - | - | -
+no | attachJointed__13CinemaElementP14GolModelEntity | 8012D4BC | 0x38 | - | - | tbl:_vt.13CinemaElement tbl:_vt.19CinemaScreenElement tbl:_vt.11CinemaImage tbl:_vt.11CinemaSound tbl:_vt.10CinemaText tbl:_vt.10CinemaFade tbl:_vt.15CinemaColorRamp | - | - | 0 | - | - | -
+no | attachModel__13CinemaElementP14GolWorldEntity | 8012D4F4 | 0x38 | - | - | tbl:_vt.13CinemaElement tbl:_vt.19CinemaScreenElement tbl:_vt.11CinemaImage tbl:_vt.15CinemaParticles tbl:_vt.11CinemaSound tbl:_vt.21CinemaPositionalSound tbl:_vt.10CinemaText tbl:_vt.10CinemaFade | - | - | 0 | - | - | -
+no | attachEntity__13CinemaElementP14GolWorldEntity | 8012D52C | 0x38 | - | - | tbl:_vt.13CinemaElement tbl:_vt.19CinemaScreenElement tbl:_vt.11CinemaImage tbl:_vt.11CinemaSound tbl:_vt.10CinemaText tbl:_vt.10CinemaFade tbl:_vt.15CinemaColorRamp | - | - | 0 | - | - | 1: tu_F5430
+no | startAt__13CinemaElementP5Vec3fN21 | 8012D564 | 0x38 | - | - | tbl:_vt.13CinemaElement tbl:_vt.19CinemaScreenElement tbl:_vt.11CinemaImage tbl:_vt.11CinemaSound tbl:_vt.10CinemaText tbl:_vt.10CinemaFade tbl:_vt.15CinemaColorRamp | - | - | 0 | - | - | 1: tu_F5430
+no | begin__13CinemaElement | 8012D59C | 0x8 | - | - | tbl:_vt.13CinemaElement | - | - | 0 | - | - | -
+no | reset__13CinemaElement | 8012D5A4 | 0x14 | - | __13CinemaElement | tu_F9800:1 tu_FA220:1 tu_FA860:1 tu_FAC90:2 tu_FB4B0:1 tu_FB9B0:1 tu_FBD10:1 | - | - | 0 | - | - | -
+no | _._13CinemaElement | 8012D5B8 | 0x30 | - | - | tbl:_vt.13CinemaElement tu_F9800:1 tu_FA220:1 tu_FA860:1 tu_FAC90:1 tu_FB9B0:1 tu_FBD10:1 | - | tu_4BF70 | 1 | - | - | -
+no | __13CinemaElement | 8012D5E8 | 0x34 | - | - | tu_F9800:1 tu_FA220:1 tu_FA860:1 tu_FB9B0:1 tu_FBD10:1 | reset__13CinemaElement | - | 1 | - | - | -
+no | clearStarted__13CinemaElement | 8012D61C | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | setStarted__13CinemaElement | 8012D624 | 0xC | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | onModelEvent__12CinemaEffectP10MovieEvent | 8012D630 | 0xD0 | - | - | tu_F5C80:2 | - | - | 0 | - | - | -
+open ro:- da:- | onLightEvent__12CinemaEffectP10MovieEvent | 8012D700 | 0x50 | - | - | tu_F5C80:2 | - | - | 0 | - | - | 2: tu_F5430
+open ro:- da:- | onAmbientEvent__12CinemaEffectP10MovieEvent | 8012D750 | 0x50 | - | - | tu_F5C80:2 | - | - | 0 | - | - | 2: tu_F5430
+open ro:- da:- | onPlaceEvent__12CinemaEffectP10MovieEvent | 8012D7A0 | 0xA8 | - | - | tu_F5C80:2 | - | - | 0 | - | - | -
+no | onCameraEvent__12CinemaEffectP10MovieEvent | 8012D848 | 0x90 | - | - | tu_F5C80:2 | - | - | 0 | - | - | -
+no | onEvent__12CinemaEffect | 8012D8D8 | 0x50 | - | - | tu_F5C80:2 | - | - | 0 | - | - | 2: tu_F5430
+no | bind__12CinemaEffectlP13CinemaElement | 8012D928 | 0xC | - | - | tu_F5C80:1 | - | - | 0 | - | - | 1: tu_D0710
+no | __12CinemaEffect | 8012D934 | 0x14 | - | - | tu_F5C80:1 | - | - | 0 | - | - | 3: tu_21F80 tu_4DF80 tu_9D0B0

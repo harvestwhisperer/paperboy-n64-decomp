@@ -4,7 +4,7 @@
 #include "common.h"
 
 extern "C" {
-extern s32 D_80076380;
+extern s32 gStringHashTableHeapId;
 }
 
 #endif

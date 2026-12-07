@@ -1,8 +1,8 @@
 #include "common.h"
-#include "types/unk_800B9528.h"
-#include "types/unk_800CFBA0.h"
-#include "types/unk_800BC580.h"
-#include "types/unk_800C87D8.h"
+#include "types/pulsing_object.h"
+#include "types/round_clock.h"
+#include "types/world_object.h"
+#include "types/track_obj.h"
 #include "types/gol_model_entity.h"
 #include "types/game.h"
 #include "types/app.h"
@@ -13,50 +13,50 @@
 #include "src/seg2/tu_98F50.h"
 
 // Pulses the model's scale with the frame count; with a description of kind 9, stays just
-// above D_8012765C instead.
-void Unk_800B9528::vfunc26(s32 steps) {
+// above gChaseCamera instead.
+void PulsingObject::advance(s32 steps) {
     if (desc->kind == 9) {
-        Vec3f pos = D_8012765C->pos;
+        Vec3f pos = gChaseCamera->pos;
         pos.z += 1.0f;
-        vfunc32(&pos, 1);
+        moveTo(&pos, 1);
         return;
     }
     GolModelEntity* entity = obj->obj->entity;
-    pulse = D_801274D0->clock * 0.003f;
+    pulse = gRoundClock->clock * 0.003f;
     f32 scale = __cosf(pulse) * __cosf(pulse * 3.0f) * 0.5f + 1.5f;
     pulse = scale;
     entity->halfExtent = -1.0f;
     entity->scale = scale;
-    Unk_800B9300::vfunc26(steps);
+    ScriptedObject::advance(steps);
 }
 
 // The stub lacks the vtable's 8-byte alignment.
 __asm__(".pushsection .rodata\n    .align 3\n.popsection\n");
-INCLUDE_RODATA("src/seg2/tu_CA340", _vt.12Unk_800B9528);
+INCLUDE_RODATA("src/seg2/tu_CA340", _vt.13PulsingObject);
 
 // Draws with the render device's vfunc46 set from the pulse.
-s32 Unk_800B9528::vfunc27() {
+s32 PulsingObject::render() {
     if (desc->kind == 9) {
         return 0;
     }
-    GameContext* game = D_8006AB04;
-    ((GolRenderDevice*)game->unk48->unk78)->vfunc46((pulse - 1.0f) * 200.0f, 1);
-    s32 drawn = Unk_800B8BC8::vfunc27();
-    ((GolRenderDevice*)game->unk48->unk78)->vfunc47();
+    GameContext* game = gGameContextPtr;
+    ((GolRenderDevice*)game->unk48->unk78)->setAlphaOverride((pulse - 1.0f) * 200.0f, 1);
+    s32 drawn = GameObject::render();
+    ((GolRenderDevice*)game->unk48->unk78)->clearAlphaOverride();
     return drawn;
 }
 
-Unk_800B9528::~Unk_800B9528() {
+PulsingObject::~PulsingObject() {
 }
 
-Unk_800B9528::Unk_800B9528() {
+PulsingObject::PulsingObject() {
 }
 
-void Unk_800B9528::vfunc24() {
-    Unk_800B9300::vfunc24();
+void PulsingObject::release() {
+    ScriptedObject::release();
 }
 
-void Unk_800B9528::vfunc57() {
-    Unk_800B9300::vfunc57();
+void PulsingObject::reset() {
+    ScriptedObject::reset();
     pulse = 2.0f;
 }

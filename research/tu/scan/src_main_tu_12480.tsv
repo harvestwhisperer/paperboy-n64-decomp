@@ -1,10 +1,10 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80011880	func_80011880	2820					3	0		start
-80012384	func_80012384	1488	0	0	shared D_80000FE8	-	2	0		no
-80012954	func_80012954	916	0	0	shared D_80000FE8	-	2	0		no
-80012CE8	func_80012CE8	676	0	0	shared D_80000FE8	-	2	0		no
-80012F8C	func_80012F8C	2480	0	0	shared D_80000FE8	-	2	0		no
-8001393C	func_8001393C	292	0	0	shared D_80000FE8	-	2	1		no
-80013A60	func_80013A60	16	1	1	shared _vt.10GolBmpFile	shared D_8006F610	1	1		ro-no
+80011880	readHeader__10GolBmpFile	2820					3	0		start
+80012384	readToSurface__10GolBmpFileP10GolSurfacelPUc	1488	0	0	shared D_80000FE8	-	2	0		no
+80012954	decodeToSurface__10GolBmpFilePUcP10GolSurfacelT1	916	0	0	shared D_80000FE8	-	2	0		no
+80012CE8	readToBuffer__10GolBmpFilePUc	676	0	0	shared D_80000FE8	-	2	0		no
+80012F8C	readToTiledSurface__10GolBmpFileP12TiledSurfacelPUc	2480	0	0	shared D_80000FE8	-	2	0		no
+8001393C	open__10GolBmpFilePCc	292	0	0	shared D_80000FE8	-	2	1		no
+80013A60	getExtension__10GolBmpFile	16	1	1	shared _vt.10GolBmpFile	shared gBmpExtension	1	1		ro-no
 80013A70	__10GolBmpFile	64	1	1	shared _vt.10GolBmpFile	-	1	0		ro-no
 80013AB0	_._10GolBmpFile		1	1	shared _vt.10GolBmpFile	-	1	0		ro-no

@@ -2,10 +2,10 @@
 #define SRC_SEG2_TU_8AB10_H
 
 #include "common.h"
-#include "types/unk_800C2730.h"
+#include "types/bbb_record.h"
 
 extern "C" {
-Unk_800C2730* func_800C2730(const char* name);
+BbbRecord* Bbb_Read(const char* name);
 }
 
 #endif

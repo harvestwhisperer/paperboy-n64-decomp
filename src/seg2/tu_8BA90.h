@@ -4,8 +4,8 @@
 #include "common.h"
 
 extern "C" {
-class Unk_800B47B0;
-void func_800C4D2C(const char* path, Unk_800B47B0* section, s32 a2, s32 a3);
+class LevelDb;
+void Ldb_Read(const char* path, LevelDb* section, s32 a2, s32 a3);
 }
 
 #endif

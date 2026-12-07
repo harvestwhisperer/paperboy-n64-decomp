@@ -7,11 +7,11 @@
 #include "src/main/tu_10CC0.h"
 #include "src/main/tu_7FE0.h"
 
-s32 D_80076630 = -1;
+s32 gGolStringTableHeapId = -1;
 
 s32 GolStringTable::load(const char* filename) {
     u8 buf[2];
-    Unk_80000AE0 file;
+    GolFile file;
     s32 bytesRead;
     s32 offset;
     u16 dataCount;
@@ -41,10 +41,10 @@ s32 GolStringTable::load(const char* filename) {
 
     dataCount = buf[0] | (buf[1] << 8);
 
-    func_8004B3BC(D_80076630);
+    Heap_PushId(gGolStringTableHeapId);
     indices = new u16[count];
     data = new u16[dataCount];
-    func_8004B390();
+    Heap_PopId();
 
     offset = 4;
 
@@ -83,7 +83,7 @@ s32 GolStringTable::load(const char* filename) {
 
 u16 GolStringTable::find(u16* key) {
     for (s32 i = 0; i < count; i++) {
-        if (func_8001091C(key, data + indices[i])) {
+        if (WStr_Equals(key, data + indices[i])) {
             return i;
         }
     }
@@ -107,7 +107,7 @@ s32 GolStringTable::copyTo(GolString* dst, u16 index) {
     if (count < index) {
         return 0;
     }
-    return dst->func_800106BC(data + indices[index], 0);
+    return dst->attachBuffer(data + indices[index], 0);
 }
 
 void GolStringTable::freeBuffers() {
@@ -139,7 +139,7 @@ s32 GolStringTable::init() {
     if (loaded) {
         cleanup();
     }
-    if (D_80076630 == -1) {
+    if (gGolStringTableHeapId == -1) {
         return 0;
     }
     loaded = 1;
@@ -160,7 +160,7 @@ GolStringTable::GolStringTable() {
 }
 
 void GolStringTable::setHeapId(s32 value) {
-    D_80076630 = value;
+    gGolStringTableHeapId = value;
 }
 
 u16 GolStringTable::getCount() {

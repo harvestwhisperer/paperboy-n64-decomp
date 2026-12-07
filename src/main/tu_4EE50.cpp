@@ -23,9 +23,9 @@ static inline void expectCloseBrace(GolFileParser* parser) {
 }
 
 // Reads `<name>.SRB` if it exists: per entry a kind (token 0x29 + kind) and a sound name, looked
-// up in the table D_80076D80 and stored in `sounds`. The SCREAM and THUNK cheats replace the
+// up in the table gSfxRegistry and stored in `sounds`. The SCREAM and THUNK cheats replace the
 // sounds of kinds 0 and 1 with "SCREAM" or "METALBIG".
-void func_8004E250(const char* name, void* sounds) {  // differs: the count is copied to $s1 two instructions later
+void SfxBank_ReadSrb(const char* name, void* sounds) {  // differs: the count is copied to $s1 two instructions later
     char path[16];
     GolBinParser parser;
     char effect[8];
@@ -33,7 +33,7 @@ void func_8004E250(const char* name, void* sounds) {  // differs: the count is c
     u16 i;
     void* table;
 
-    func_8000D5CC(path, name, "SRB");
+    Name8_MakeFileName(path, name, "SRB");
     GolStream::setCurrentDir("GAMEDATA\\AUDIO");
     if (GolStream::findFile(path) == 8) {
         GolStream::setCurrentDir("GAMEDATA");
@@ -45,26 +45,26 @@ void func_8004E250(const char* name, void* sounds) {  // differs: the count is c
     count = parser.readInt();
     parser.expectToken(8);
     parser.expectToken(5);
-    ((Unk_8004D7A0*)sounds)->func_8004D6B8(count);
-    table = D_80076D80;
+    ((SfxBank*)sounds)->allocate(count);
+    table = gSfxRegistry;
     i = count;
     while (--i != 0xFFFF) {
         s32 token = parser.nextToken();
-        func_8000D270(effect, (char*)nextString(&parser));
-        if (D_80128620->scream != 0 && (u32)(token - 0x29) < 2) {
-            func_8000D270(effect, "SCREAM");
+        Name8_Copy(effect, (char*)nextString(&parser));
+        if (gCheatCodes->scream != 0 && (u32)(token - 0x29) < 2) {
+            Name8_Copy(effect, "SCREAM");
         }
-        if (D_80128620->thunk != 0 && (u32)(token - 0x29) < 2) {
-            func_8000D270(effect, "METALBIG");
+        if (gCheatCodes->thunk != 0 && (u32)(token - 0x29) < 2) {
+            Name8_Copy(effect, "METALBIG");
         }
-        ((Unk_8004D7A0*)sounds)->func_8004D5F0(i, token - 0x29, ((Unk_8004DDA0*)table)->func_8004DBAC(name, effect));
+        ((SfxBank*)sounds)->setEntry(i, token - 0x29, ((SfxRegistry*)table)->findInSet(name, effect));
     }
     expectCloseBrace(&parser);
     parser.close();
     GolStream::setCurrentDir("GAMEDATA");
 }
 #else
-INCLUDE_ASM("src/main/tu_4EE50", func_8004E250);
+INCLUDE_ASM("src/main/tu_4EE50", SfxBank_ReadSrb);
 #endif
 
 INCLUDE_RODATA("src/main/tu_4EE50", D_80005544);

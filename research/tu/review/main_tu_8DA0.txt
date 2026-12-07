@@ -1,4 +1,4 @@
 # src/main/tu_8DA0  us rom 8DA0-8E30  vram 800081A0-80008230  1 functions
 # rodata: 1 labels 80000670-8000067D
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_800081A0 | 800081A0 | 0x90 | - | - | tu_88330:1 | - | libc tu_455F0 | 1: GAMEDATA ||  | -; shared 2 | - | -
+START | Game_CloseArchives | 800081A0 | 0x90 | - | - | tu_88330:1 | - | libc tu_455F0 | 1: GAMEDATA ||  | -; shared 2 | - | -

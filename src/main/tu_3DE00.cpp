@@ -1,28 +1,28 @@
 #include "common.h"
 #include "types/audio.h"
 
-s32 Unk_80003D40::vfunc8() {
+s32 NullSoundVoice::getBank() {
     return 0;
 }
 
-void Unk_80003D40::vfunc7() {
+void NullSoundVoice::setPriority() {
 }
 
-void Unk_80003D40::vfunc6() {
+void NullSoundVoice::setPitch() {
 }
 
-void Unk_80003D40::vfunc5() {
+void NullSoundVoice::setPan() {
 }
 
-void Unk_80003D40::vfunc4() {
+void NullSoundVoice::setVolume() {
 }
 
-s32 Unk_80003D40::vfunc3() {
+s32 NullSoundVoice::isPlaying() {
     return 0;
 }
 
-void Unk_80003D40::vfunc2() {
+void NullSoundVoice::stop() {
 }
 
-void Unk_80003D40::vfunc1() {
+void NullSoundVoice::start() {
 }

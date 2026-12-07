@@ -8,14 +8,14 @@ class GolFileSource;
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern GolFileSource* D_800763F8;
-extern char* D_80076390[26];
-extern u32 D_800763FC;
-extern u32 D_80076400;
-extern char D_80076404[256];
-extern s32 D_80076504;
-extern char D_80076508[256];
-extern char* D_80076608[4];
+extern GolFileSource* gGolStreamArchives;
+extern char* gGolStreamErrorMessages[26];
+extern u32 gGolStreamArchiveCount;
+extern u32 gGolStreamSearchPathCount;
+extern char gGolStreamCurrentDir[256];
+extern s32 gGolStreamHeapId;
+extern char gGolStreamPath[256];
+extern char* gGolStreamSearchPaths[4];
 #ifdef __cplusplus
 }
 #endif

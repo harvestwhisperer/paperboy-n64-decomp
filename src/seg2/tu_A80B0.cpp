@@ -6,21 +6,21 @@
 
 INCLUDE_RODATA("src/seg2/tu_A80B0", D_800B6990);
 
-INCLUDE_ASM("src/seg2/tu_A80B0", func_800DFCD0);
+INCLUDE_ASM("src/seg2/tu_A80B0", loadHouseStates__8RouteMapl);
 
-INCLUDE_ASM("src/seg2/tu_A80B0", func_800DFE00);
+INCLUDE_ASM("src/seg2/tu_A80B0", drawMap__8RouteMap);
 
-INCLUDE_RODATA("src/seg2/tu_A80B0", D_800B699C);
+INCLUDE_RODATA("src/seg2/tu_A80B0", sMapCameraUp);
 
-INCLUDE_ASM("src/seg2/tu_A80B0", func_800DFF24);
+INCLUDE_ASM("src/seg2/tu_A80B0", setMapCamera);
 
-INCLUDE_RODATA("src/seg2/tu_A80B0", D_800B69AC);
+INCLUDE_RODATA("src/seg2/tu_A80B0", sMapCameraEye);
 
-INCLUDE_RODATA("src/seg2/tu_A80B0", D_800B69B8);
+INCLUDE_RODATA("src/seg2/tu_A80B0", sMapCameraTarget);
 
-INCLUDE_ASM("src/seg2/tu_A80B0", func_800E0028);
+INCLUDE_ASM("src/seg2/tu_A80B0", updateNearest);
 
-INCLUDE_ASM("src/seg2/tu_A80B0", func_800E01D4);
+INCLUDE_ASM("src/seg2/tu_A80B0", drawArrow);
 
 INCLUDE_RODATA("src/seg2/tu_A80B0", D_800B69D0);
 
@@ -50,19 +50,19 @@ INCLUDE_RODATA("src/seg2/tu_A80B0", D_800B6A08);
 
 INCLUDE_RODATA("src/seg2/tu_A80B0", D_800B6A0C);
 
-INCLUDE_ASM("src/seg2/tu_A80B0", func_800E0580);
+INCLUDE_ASM("src/seg2/tu_A80B0", drawMarkers);
 
 INCLUDE_RODATA("src/seg2/tu_A80B0", D_800B6A30);
 
-INCLUDE_ASM("src/seg2/tu_A80B0", func_800E0BC4);
+INCLUDE_ASM("src/seg2/tu_A80B0", drawMarkerText);
 
 INCLUDE_RODATA("src/seg2/tu_A80B0", D_800B6A44);
 
-INCLUDE_ASM("src/seg2/tu_A80B0", func_800E0E44);
+INCLUDE_ASM("src/seg2/tu_A80B0", drawMiniMap);
 
 INCLUDE_RODATA("src/seg2/tu_A80B0", D_800B6A60);
 
-INCLUDE_ASM("src/seg2/tu_A80B0", func_800E12AC);
+INCLUDE_ASM("src/seg2/tu_A80B0", drawLegend);
 
 INCLUDE_RODATA("src/seg2/tu_A80B0", D_800B6A78);
 
@@ -90,15 +90,15 @@ INCLUDE_RODATA("src/seg2/tu_A80B0", D_800B6AC0);
 
 INCLUDE_RODATA("src/seg2/tu_A80B0", D_800B6AC4);
 
-INCLUDE_ASM("src/seg2/tu_A80B0", func_800E1534);
+INCLUDE_ASM("src/seg2/tu_A80B0", drawHouses);
 
 INCLUDE_RODATA("src/seg2/tu_A80B0", D_800B6AD8);
 
-INCLUDE_ASM("src/seg2/tu_A80B0", func_800E1868);
+INCLUDE_ASM("src/seg2/tu_A80B0", drawPlayerIcon);
 
-INCLUDE_ASM("src/seg2/tu_A80B0", func_800E1A08);
+INCLUDE_ASM("src/seg2/tu_A80B0", RouteMap_Init);
 
-INCLUDE_ASM("src/seg2/tu_A80B0", func_800E1BDC);
+INCLUDE_ASM("src/seg2/tu_A80B0", loadLevelMap__8RouteMap);
 
 INCLUDE_RODATA("src/seg2/tu_A80B0", D_800B6B10);
 
@@ -160,7 +160,7 @@ INCLUDE_RODATA("src/seg2/tu_A80B0", D_800B6C0C);
 
 INCLUDE_RODATA("src/seg2/tu_A80B0", D_800B6C14);
 
-INCLUDE_ASM("src/seg2/tu_A80B0", func_800E207C);
+INCLUDE_ASM("src/seg2/tu_A80B0", loadNeighborhoodMap__8RouteMap);
 
 INCLUDE_RODATA("src/seg2/tu_A80B0", D_800B6C48);
 
@@ -182,9 +182,9 @@ INCLUDE_RODATA("src/seg2/tu_A80B0", D_800B6D0C);
 
 INCLUDE_RODATA("src/seg2/tu_A80B0", D_800B6D24);
 
-INCLUDE_ASM("src/seg2/tu_A80B0", func_800E2748);
+INCLUDE_ASM("src/seg2/tu_A80B0", readScb);
 
-INCLUDE_ASM("src/seg2/tu_A80B0", func_800E29B8);
+INCLUDE_ASM("src/seg2/tu_A80B0", applyLevelPlacement__8RouteMap);
 
 INCLUDE_RODATA("src/seg2/tu_A80B0", D_800B6D28);
 
@@ -192,16 +192,16 @@ INCLUDE_RODATA("src/seg2/tu_A80B0", D_800B6D30);
 
 INCLUDE_RODATA("src/seg2/tu_A80B0", D_800B6D3C);
 
-INCLUDE_ASM("src/seg2/tu_A80B0", func_800E2AC0);
+INCLUDE_ASM("src/seg2/tu_A80B0", loadHouses__8RouteMap);
 
-INCLUDE_ASM("src/seg2/tu_A80B0", func_800E2DC8);
+INCLUDE_ASM("src/seg2/tu_A80B0", updateMarkerKeys);
 
-INCLUDE_ASM("src/seg2/tu_A80B0", func_800E2F54);
+INCLUDE_ASM("src/seg2/tu_A80B0", update__8RouteMapUl);
 
-INCLUDE_ASM("src/seg2/tu_A80B0", func_800E30F8);
+INCLUDE_ASM("src/seg2/tu_A80B0", checkNearHouse);
 
 // Counts the houses shown.
-void Unk_800E3F40::func_800E3260() {
+void RouteMap::countShownHouses() {
     u8 i;
     shownCount = 0;
     for (i = 0; i < count; i++) {
@@ -217,33 +217,33 @@ INCLUDE_ASM("src/seg2/tu_A80B0", func_800E334C);
 
 
 // Every 500 ms: the blinking markers; each blink on plays the "NEIG" object's sound 0xEA.
-void Unk_800E3F40::func_800E33F8(s32 dt) {
-    D_801282B8 += dt;
-    if (D_801282B8 >= 500) {
+void RouteMap::updateBlinks(s32 dt) {
+    sSlowBlinkTime += dt;
+    if (sSlowBlinkTime >= 500) {
         if (unk44 != 0) {
             unk4C = unk4C == 0;
             if (unk4C != 0) {
-                D_80127310->func_800CC3B8("NEIG")->vfunc44(0xEA);
+                gObjectNameTable->find("NEIG")->playSound(0xEA);
             }
         }
         if (unk48 != 0) {
             unk50 = unk50 == 0;
             if (unk50 != 0) {
-                D_80127310->func_800CC3B8("NEIG")->vfunc44(0xEA);
+                gObjectNameTable->find("NEIG")->playSound(0xEA);
             }
         }
         if (unk54 != 0) {
             unk58 = unk58 == 0;
         }
-        D_801282B8 = 0;
+        sSlowBlinkTime = 0;
     }
 }
 
-INCLUDE_ASM("src/seg2/tu_A80B0", func_800E34E0);
+INCLUDE_ASM("src/seg2/tu_A80B0", findHersHouse);
 
 // Counts the houses with unk70 0 and unkE8 1 (in unk6C).
-void Unk_800E3F40::func_800E35A4() {
-    u32 n = D_80128010->func_800DE778(D_8006AB10->unk17C);
+void RouteMap::countNewSubscribers() {
+    u32 n = gUiManager->getHouseCount(gGameSubContext->unk17C);
     u32 i;
     for (i = 0; i < n; i++) {
         if (unk70[i] == 0 && unkE8[i] == 1) {
@@ -253,8 +253,8 @@ void Unk_800E3F40::func_800E35A4() {
 }
 
 // Counts the houses with unk70 1 and unkE8 0 (in unk68).
-void Unk_800E3F40::func_800E3620() {
-    u32 n = D_80128010->func_800DE778(D_8006AB10->unk17C);
+void RouteMap::countLostSubscribers() {
+    u32 n = gUiManager->getHouseCount(gGameSubContext->unk17C);
     u32 i;
     for (i = 0; i < n; i++) {
         if (unk70[i] == 1 && unkE8[i] == 0) {
@@ -263,15 +263,15 @@ void Unk_800E3F40::func_800E3620() {
     }
 }
 
-INCLUDE_ASM("src/seg2/tu_A80B0", func_800E369C);
+INCLUDE_ASM("src/seg2/tu_A80B0", readScbFloats);
 
 // Takes the markers' positions and shows the houses whose marker has key 0x41 set to 1.
-void Unk_800E3F40::func_800E3774() {
+void RouteMap::updateMarkers() {
     s32 i;
     for (i = 0; i < markerCount; i++) {
-        Unk_800B9300* marker = markers[i];
-        marker->vfunc2(&houses[i]);
-        s8 on = marker->func_80100FF0(0x41);
+        ScriptedObject* marker = markers[i];
+        marker->getPosition(&houses[i]);
+        s8 on = marker->getVar(0x41);
         if (on == 1) {
             shown[i] = on;
         } else {
@@ -280,16 +280,16 @@ void Unk_800E3F40::func_800E3774() {
     }
 }
 
-INCLUDE_ASM("src/seg2/tu_A80B0", func_800E3824);
+INCLUDE_ASM("src/seg2/tu_A80B0", placeHersHouse__8RouteMapl);
 
-void func_800E38A0(Unk_800E3F40* map) {
+void RouteMap_Release(RouteMap* map) {
 }
 
-void Unk_800E3F40::func_800E38A8() {
+void RouteMap::func_800E38A8() {
 }
 
 // A point of the map screen (relative to the origin) in the map's frame.
-void Unk_800E3F40::func_800E38B0(Vec3f* in, Vec3f* out) {
+void RouteMap::toMapFrame(Vec3f* in, Vec3f* out) {
     out->x = (in->x - (f32)originX) / (f32)originX;
     out->y = -((in->y - (f32)originY) / (f32)originY);
     out->x *= 16.0f;
@@ -299,12 +299,12 @@ void Unk_800E3F40::func_800E38B0(Vec3f* in, Vec3f* out) {
     out->y *= 0.66f;
 }
 
-INCLUDE_ASM("src/seg2/tu_A80B0", func_800E39A4);
+INCLUDE_ASM("src/seg2/tu_A80B0", drawScreen__8RouteMap);
 
-INCLUDE_ASM("src/seg2/tu_A80B0", func_800E3A2C);
+INCLUDE_ASM("src/seg2/tu_A80B0", drawPointer);
 
 // The nearest house's position (zero if none) and index.
-s32 Unk_800E3F40::func_800E3A58(Vec3f* out) {
+s32 RouteMap::getNearestHouse(Vec3f* out) {
     if (nearest != -1) {
         out->x = houses[nearest].x;
         out->y = houses[nearest].y;
@@ -320,14 +320,14 @@ s32 Unk_800E3F40::func_800E3A58(Vec3f* out) {
 #ifdef NON_MATCHING
 // differs: registers: the loop's index, offset and pointer in other saved registers
 // The shown house nearest `pos`.
-void Unk_800E3F40::func_800E3AD0(Vec3f* pos) {
+void RouteMap::findNearestShown(Vec3f* pos) {
     s32 i;
     f32 best;
     nearest = -1;
     if (markerCount != 0) {
         best = 1000000.0f;
         for (i = 0; i < markerCount; i++) {
-            if (markers[i]->func_80100FF0(0x41) != 0) {
+            if (markers[i]->getVar(0x41) != 0) {
                 f32 dx = pos->x - houses[i].x;
                 f32 dy = pos->y - houses[i].y;
                 f32 dz = pos->z - houses[i].z;
@@ -341,35 +341,35 @@ void Unk_800E3F40::func_800E3AD0(Vec3f* pos) {
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_A80B0", func_800E3AD0);
+INCLUDE_ASM("src/seg2/tu_A80B0", findNearestShown__8RouteMapP5Vec3f);
 #endif
 
-INCLUDE_ASM("src/seg2/tu_A80B0", func_800E3BCC);
+INCLUDE_ASM("src/seg2/tu_A80B0", collectMarkers__8RouteMapl);
 
-void Unk_800E3F40::func_800E3C90() {
-    unk8->vfunc27();
+void RouteMap::drawModel() {
+    unk8->render();
 }
 
-INCLUDE_ASM("src/seg2/tu_A80B0", func_800E3CBC);
+INCLUDE_ASM("src/seg2/tu_A80B0", resetCamera);
 
 INCLUDE_RODATA("src/seg2/tu_A80B0", D_800B6D94);
 
-INCLUDE_ASM("src/seg2/tu_A80B0", func_800E3D1C);
+INCLUDE_ASM("src/seg2/tu_A80B0", setScreenCamera);
 
-INCLUDE_ASM("src/seg2/tu_A80B0", func_800E3E14);
+INCLUDE_ASM("src/seg2/tu_A80B0", drawMapModel);
 
-INCLUDE_ASM("src/seg2/tu_A80B0", func_800E3E6C);
+INCLUDE_ASM("src/seg2/tu_A80B0", loadSubscriberStates__8RouteMap);
 
 #ifdef NON_MATCHING
-Unk_800E3F40::~Unk_800E3F40() {
-    D_801282B0 = NULL;
+RouteMap::~RouteMap() {
+    gRouteMap = NULL;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_A80B0", _._12Unk_800E3F40);
+INCLUDE_ASM("src/seg2/tu_A80B0", _._8RouteMap);
 #endif
 
-Unk_800E3F40::Unk_800E3F40() {
-    D_801282B0 = this;
+RouteMap::RouteMap() {
+    gRouteMap = this;
     unk54 = 1;
     unk58 = 1;
     unk4C = 1;

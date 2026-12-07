@@ -1,13 +1,13 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-801198E0	func_801198E0	1316					12	0		start
-80119E04	func_80119E04	208	0	0	shared _vt.12Unk_800BC810	-	1	0		no
-80119ED4	func_80119ED4	8	0	0	shared _vt.12Unk_800BC810	-	1	0		no
-80119EDC	func_80119EDC	96	0	0	shared _vt.12Unk_800BC810	-	3	0		no
-80119F3C	func_80119F3C	28	0	0	shared _vt.12Unk_800BC810	-	1	0		no
-80119F58	func_80119F58	28	0	0	shared _vt.12Unk_800BC810	-	1	0		no
-80119F74	func_80119F74	28	0	0	shared _vt.12Unk_800BC810	-	1	0		no
-80119F90	func_80119F90	28	1	1	shared _vt.12Unk_800BC810	-	1	0		ro-no
-80119FAC	func_80119FAC	28	0	0	shared _vt.12Unk_800BC810	-	1	0		no
-80119FC8	func_80119FC8	40	0	0	shared _vt.12Unk_800BC810	-	1	0		no
-80119FF0	_._12Unk_800BC810	36	1	1	shared _vt.12Unk_800BC810	-	1	0		ro-no
-8011A014	func_8011A014		0	0	shared _vt.12Unk_800BC810	-	1	0		no
+801198E0	update__11ModelEffectl	1316					12	0		start
+80119E04	draw__11ModelEffect	208	0	0	shared _vt.11ModelEffect	-	1	0		no
+80119ED4	disable__11ModelEffect	8	0	0	shared _vt.11ModelEffect	-	1	0		no
+80119EDC	enable__11ModelEffect	96	0	0	shared _vt.11ModelEffect	-	3	0		no
+80119F3C	releaseResource__11ModelEffect	28	0	0	shared _vt.11ModelEffect	-	1	0		no
+80119F58	takeResource__11ModelEffectP12Unk_800CAA20	28	0	0	shared _vt.11ModelEffect	-	1	0		no
+80119F74	deactivate__11ModelEffect	28	0	0	shared _vt.11ModelEffect	-	1	0		no
+80119F90	activate__11ModelEffect	28	1	1	shared _vt.11ModelEffect	-	1	0		ro-no
+80119FAC	release__11ModelEffect	28	0	0	shared _vt.11ModelEffect	-	1	0		no
+80119FC8	setup__11ModelEffectlP10GameObjectP12EffectRecord	40	0	0	shared _vt.11ModelEffect	-	1	0		no
+80119FF0	_._11ModelEffect	36	1	1	shared _vt.11ModelEffect	-	1	0		ro-no
+8011A014	__11ModelEffect		0	0	shared _vt.11ModelEffect	-	1	0		no

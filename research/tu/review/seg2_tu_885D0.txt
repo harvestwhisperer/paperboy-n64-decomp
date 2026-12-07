@@ -1,28 +1,28 @@
 # src/seg2/tu_885D0  us rom 885D0-88A74  vram 800C01F0-800C0694  18 functions
 # rodata: 1 labels 800B1B40-800B1B90
 # data: 4 labels 801258D0-801258E0
-# table _vt.12Unk_800B1B40 (tu_885D0, 8 ptrs): func_800C068C _._12Unk_800B1B40 func_800C05E4 func_800C05D8 func_800C043C func_800C0434 func_800C0654 func_800C064C
-# table _vt.12Unk_800B1C40 (tu_88A80, 8 ptrs): func_800C068C func_800C0654 func_800C064C  + elsewhere tu_88A80:5
-# table _vt.12Unk_800B1D20 (tu_89A50, 8 ptrs): func_800C068C func_800C0654 func_800C064C  + elsewhere tu_89A50:5
-# table _vt.12Unk_800B1DD0 (tu_89D80, 8 ptrs): func_800C068C func_800C0654 func_800C064C  + elsewhere tu_89D80:5
-# table _vt.12Unk_800B1E60 (tu_8A2A0, 8 ptrs): func_800C068C func_800C0654 func_800C064C  + elsewhere tu_8A2A0:5
-# table _vt.12Unk_800B1EE8 (tu_8A720, 8 ptrs): func_800C068C func_800C0654 func_800C064C  + elsewhere tu_8A720:5
+# table _vt.9GameState (tu_885D0, 8 ptrs): usesSeg3__9GameState _._9GameState enter__9GameState exit__9GameState draw__9GameState update__9GameStatel loadsLevelData__9GameState isInGame__9GameState
+# table _vt.11CinemaState (tu_88A80, 8 ptrs): usesSeg3__9GameState loadsLevelData__9GameState isInGame__9GameState  + elsewhere tu_88A80:5
+# table _vt.12PreGameState (tu_89A50, 8 ptrs): usesSeg3__9GameState loadsLevelData__9GameState isInGame__9GameState  + elsewhere tu_89A50:5
+# table _vt.13FrontEndState (tu_89D80, 8 ptrs): usesSeg3__9GameState loadsLevelData__9GameState isInGame__9GameState  + elsewhere tu_89D80:5
+# table _vt.12MemCardState (tu_8A2A0, 8 ptrs): usesSeg3__9GameState loadsLevelData__9GameState isInGame__9GameState  + elsewhere tu_8A2A0:5
+# table _vt.10PaperState (tu_8A720, 8 ptrs): usesSeg3__9GameState loadsLevelData__9GameState isInGame__9GameState  + elsewhere tu_8A720:5
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_800C01F0 | 800C01F0 | 0x104 | - | func_800C04E8 | - | - | invaldcache invalicache libc pidma recvmesg tu_108B60 tu_10A650 tu_10B520 tu_10FA40 tu_F5C80 tu_FC500 | 1 | D_801258D4; shared 2 | - | -
-no | func_800C02F4 | 800C02F4 | 0x140 | - | - | tu_88330:1 | - | _udivdi3 gettime | 0 | -; shared 1 | - | -
-no | func_800C0434 | 800C0434 | 0x8 | - | - | tbl:_vt.12Unk_800B1B40 tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | - | - | 0 | - | - | -
-no | func_800C043C | 800C043C | 0x8 | - | - | tbl:_vt.12Unk_800B1B40 | - | - | 0 | - | - | -
-no | func_800C0444 | 800C0444 | 0x5C | - | func_800C04E8 | - | - | tu_4B7D0 | 1 | D_801258D8; shared 2 | - | -
-ro-no ro:shared _vt.12Unk_800B1B40 da:shared D_801258D4 | func_800C04A0 | 800C04A0 | 0x3C | - | func_800C04E8 | - | - | tu_4B7D0 | 0 | D_801258D8; shared 2 | - | -
-no | func_800C04DC | 800C04DC | 0xC | - | func_800C04E8 | - | - | - | 0 | D_801258D4 | - | -
-no | func_800C04E8 | 800C04E8 | 0xF0 | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | func_800C01F0 func_800C0444 func_800C04A0 func_800C04DC | - | 0 | D_801258D4 D_801258D8 | - | -
-no | func_800C05D8 | 800C05D8 | 0xC | - | - | tbl:_vt.12Unk_800B1B40 tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | - | - | 0 | - | - | -
-no | func_800C05E4 | 800C05E4 | 0xC | - | - | tbl:_vt.12Unk_800B1B40 tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | - | - | 0 | - | - | 5: tu_462D0 tu_4C370 tu_4D0D0 tu_4E3C0 tu_4E790
-ro-no ro:shared _vt.12Unk_800B1B40 da:shared D_801258D4 | _._12Unk_800B1B40 | 800C05F0 | 0x38 | - | - | tbl:_vt.12Unk_800B1B40 tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | - | tu_4BF70 | 1 | -; shared 1 | - | -
-no | __12Unk_800B1B40 | 800C0628 | 0x24 | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | - | - | 1 | -; shared 1 | - | -
-no | func_800C064C | 800C064C | 0x8 | - | - | tbl:_vt.12Unk_800B1B40 tbl:_vt.12Unk_800B1C40 tbl:_vt.12Unk_800B1D20 tbl:_vt.12Unk_800B1DD0 tbl:_vt.12Unk_800B1E60 tbl:_vt.12Unk_800B1EE8 | - | - | 0 | - | - | -
-no | func_800C0654 | 800C0654 | 0x8 | - | - | tbl:_vt.12Unk_800B1B40 tbl:_vt.12Unk_800B1C40 tbl:_vt.12Unk_800B1D20 tbl:_vt.12Unk_800B1DD0 tbl:_vt.12Unk_800B1E60 tbl:_vt.12Unk_800B1EE8 | - | - | 0 | - | - | -
-no | func_800C065C | 800C065C | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
-no | func_800C066C | 800C066C | 0x10 | - | - | - | - | - | 0 | D_801258D4 | - | 1: tu_885D0
-no | func_800C067C | 800C067C | 0x10 | - | - | - | - | - | 0 | D_801258D4 | - | 1: tu_885D0
-no | func_800C068C | 800C068C | 0x8 | - | - | tbl:_vt.12Unk_800B1B40 tbl:_vt.12Unk_800B1C40 tbl:_vt.12Unk_800B1D20 tbl:_vt.12Unk_800B1DD0 tbl:_vt.12Unk_800B1E60 tbl:_vt.12Unk_800B1EE8 | - | - | 0 | - | - | -
+START | loadSeg3__9GameState | 800C01F0 | 0x104 | - | prepareSeg3__9GameState | - | - | invaldcache invalicache libc pidma recvmesg tu_108B60 tu_10A650 tu_10B520 tu_10FA40 tu_F5C80 tu_FC500 | 1 | gSeg3Loaded; shared 2 | - | -
+no | GameState_IsStartHeldAtBoot | 800C02F4 | 0x140 | - | - | tu_88330:1 | - | _udivdi3 gettime | 0 | -; shared 1 | - | -
+no | update__9GameStatel | 800C0434 | 0x8 | - | - | tbl:_vt.9GameState tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | - | - | 0 | - | - | -
+no | draw__9GameState | 800C043C | 0x8 | - | - | tbl:_vt.9GameState | - | - | 0 | - | - | -
+no | bindSeg3Heap__9GameState | 800C0444 | 0x5C | - | prepareSeg3__9GameState | - | - | tu_4B7D0 | 1 | gSeg3HeapBound; shared 2 | - | -
+ro-no ro:shared _vt.9GameState da:shared gSeg3Loaded | freeSeg3Heap__9GameState | 800C04A0 | 0x3C | - | prepareSeg3__9GameState | - | - | tu_4B7D0 | 0 | gSeg3HeapBound; shared 2 | - | -
+no | unloadSeg3__9GameState | 800C04DC | 0xC | - | prepareSeg3__9GameState | - | - | - | 0 | gSeg3Loaded | - | -
+no | prepareSeg3__9GameState | 800C04E8 | 0xF0 | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | loadSeg3__9GameState bindSeg3Heap__9GameState freeSeg3Heap__9GameState unloadSeg3__9GameState | - | 0 | gSeg3Loaded gSeg3HeapBound | - | -
+no | exit__9GameState | 800C05D8 | 0xC | - | - | tbl:_vt.9GameState tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | - | - | 0 | - | - | -
+no | enter__9GameState | 800C05E4 | 0xC | - | - | tbl:_vt.9GameState tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | - | - | 0 | - | - | 5: tu_462D0 tu_4C370 tu_4D0D0 tu_4E3C0 tu_4E790
+ro-no ro:shared _vt.9GameState da:shared gSeg3Loaded | _._9GameState | 800C05F0 | 0x38 | - | - | tbl:_vt.9GameState tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | - | tu_4BF70 | 1 | -; shared 1 | - | -
+no | __9GameState | 800C0628 | 0x24 | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | - | - | 1 | -; shared 1 | - | -
+no | isInGame__9GameState | 800C064C | 0x8 | - | - | tbl:_vt.9GameState tbl:_vt.11CinemaState tbl:_vt.12PreGameState tbl:_vt.13FrontEndState tbl:_vt.12MemCardState tbl:_vt.10PaperState | - | - | 0 | - | - | -
+no | loadsLevelData__9GameState | 800C0654 | 0x8 | - | - | tbl:_vt.9GameState tbl:_vt.11CinemaState tbl:_vt.12PreGameState tbl:_vt.13FrontEndState tbl:_vt.12MemCardState tbl:_vt.10PaperState | - | - | 0 | - | - | -
+no | GameState_Get | 800C065C | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
+no | GameState_IsSeg3Loaded | 800C066C | 0x10 | - | - | - | - | - | 0 | gSeg3Loaded | - | 1: tu_885D0
+no | GameState_IsSeg3LoadedCopy | 800C067C | 0x10 | - | - | - | - | - | 0 | gSeg3Loaded | - | 1: tu_885D0
+no | usesSeg3__9GameState | 800C068C | 0x8 | - | - | tbl:_vt.9GameState tbl:_vt.11CinemaState tbl:_vt.12PreGameState tbl:_vt.13FrontEndState tbl:_vt.12MemCardState tbl:_vt.10PaperState | - | - | 0 | - | - | -

@@ -1,9 +1,9 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8010EDC0	func_8010EDC0	1756					7	0		start
-8010F49C	func_8010F49C	96	0	0	shared _vt.12Unk_800BB8A0	-	0	0		no
-8010F4FC	func_8010F4FC	16	0	0	shared _vt.12Unk_800BB8A0	-	1	0		no
-8010F50C	_._12Unk_800BB8A0	36	0	0	shared _vt.12Unk_800BB8A0	-	1	0		no
-8010F530	__12Unk_800BB8A0	112	1	1	shared _vt.12Unk_800BB8A0	-	1	0		ro-no
-8010F5A0	func_8010F5A0	24	1	1	shared _vt.12Unk_800BB8A0	-	1	0		ro-no
-8010F5B8	func_8010F5B8	200	0	0	shared _vt.12Unk_800BB8A0	-	1	0		no
-8010F680	func_8010F680		1	1	-	-	0	0		open
+8010EDC0	update__16StrictPathMotionl	1756					7	0		start
+8010F49C	jumpToNode__16StrictPathMotionUl	96	0	0	shared _vt.16StrictPathMotion	-	0	0		no
+8010F4FC	reverse__16StrictPathMotion	16	0	0	shared _vt.16StrictPathMotion	-	1	0		no
+8010F50C	_._16StrictPathMotion	36	0	0	shared _vt.16StrictPathMotion	-	1	0		no
+8010F530	__16StrictPathMotion	112	1	1	shared _vt.16StrictPathMotion	-	1	0		ro-no
+8010F5A0	reset__16StrictPathMotion	24	1	1	shared _vt.16StrictPathMotion	-	1	0		ro-no
+8010F5B8	begin__16StrictPathMotion	200	0	0	shared _vt.16StrictPathMotion	-	1	0		no
+8010F680	setPath__16StrictPathMotionP4Path		1	1	-	-	0	0		open

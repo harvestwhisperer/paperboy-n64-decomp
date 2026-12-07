@@ -5,19 +5,19 @@
 # table _vt.13GolFileSource (tu_455F0, 6 ptrs): locate__13GolFileSourcePCcPUlT2 close__13GolFileSource readLine__13GolFileSourcelPUcUlUlPUl read__13GolFileSourcelPvlPl _._13GolFileSource findFile__13GolFileSourcePCc
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | readLine__13GolFileSourcelPUcUlUlPUl | 800449F0 | 0x1D8 | - | - | tbl:_vt.13GolFileSource | - | - | 0 | - | - | -
-no | load__11GolDirEntryP9GolStream | 80044BC8 | 0x4B0 | - | findFile__11GolDirEntryPCcP9GolStream findFolder__11GolDirEntryPCcP9GolStream | - | - | _op_vnew tu_4BF70 | 1 | D_80076624 D_800AE780 | - | -
+no | load__11GolDirEntryP9GolStream | 80044BC8 | 0x4B0 | - | findFile__11GolDirEntryPCcP9GolStream findFolder__11GolDirEntryPCcP9GolStream | - | - | _op_vnew tu_4BF70 | 1 | gGolDirEntryHeapId gJamLineBuffer | - | -
 no | findFile__11GolDirEntryPCcP9GolStream | 80045078 | 0x9C | - | findFile__13GolFileSourcePCc locate__13GolFileSourcePCcPUlT2 | - | load__11GolDirEntryP9GolStream | libc | 0 | - | - | -
 no | findFolder__11GolDirEntryPCcP9GolStream | 80045114 | 0x9C | - | findFile__13GolFileSourcePCc locate__13GolFileSourcePCcPUlT2 | - | load__11GolDirEntryP9GolStream | libc | 0 | - | - | -
-ro-no ro:shared D_80004888 da:shared D_80076624 | reset__11GolDirEntry | 800451B0 | 0xA4 | - | func_80045288 reset__13GolFileSource | - | - | _op_vdel | 0 | - | - | -
+ro-no ro:shared D_80004888 da:shared gGolDirEntryHeapId | reset__11GolDirEntry | 800451B0 | 0xA4 | - | resetRoot__13GolFileSource reset__13GolFileSource | - | - | _op_vdel | 0 | - | - | -
 no | init__11GolDirEntry | 80045254 | 0x28 | - | __13GolFileSource | - | - | - | 0 | - | - | -
-no | func_8004527C | 8004527C | 0xC | - | - | tu_7FE0:1 | - | - | 0 | D_80076624 | - | -
-no | func_80045288 | 80045288 | 0x1C | - | - | tu_8DA0:1 tu_D260:1 | reset__11GolDirEntry | - | 0 | - | - | -
+no | GolDirEntry_SetHeapId | 8004527C | 0xC | - | - | tu_7FE0:1 | - | - | 0 | gGolDirEntryHeapId | - | -
+no | resetRoot__13GolFileSource | 80045288 | 0x1C | - | - | tu_8DA0:1 tu_D260:1 | reset__11GolDirEntry | - | 0 | - | - | -
 no | read__13GolFileSourcelPvlPl | 800452A4 | 0x34 | - | - | tbl:_vt.13GolFileSource | - | - | 0 | - | - | -
 no | close__13GolFileSource | 800452D8 | 0xC | - | - | tbl:_vt.13GolFileSource | - | - | 0 | - | - | -
-no | findFile__13GolFileSourcePCc | 800452E4 | 0x114 | - | - | tbl:_vt.13GolFileSource | findFile__11GolDirEntryPCcP9GolStream findFolder__11GolDirEntryPCcP9GolStream | - | 0 | D_800AE770 | - | -
-no | locate__13GolFileSourcePCcPUlT2 | 800453F8 | 0x144 | - | - | tbl:_vt.13GolFileSource | findFile__11GolDirEntryPCcP9GolStream findFolder__11GolDirEntryPCcP9GolStream | - | 0 | D_800AE770 | - | -
+no | findFile__13GolFileSourcePCc | 800452E4 | 0x114 | - | - | tbl:_vt.13GolFileSource | findFile__11GolDirEntryPCcP9GolStream findFolder__11GolDirEntryPCcP9GolStream | - | 0 | gJamNameBuffer | - | -
+no | locate__13GolFileSourcePCcPUlT2 | 800453F8 | 0x144 | - | - | tbl:_vt.13GolFileSource | findFile__11GolDirEntryPCcP9GolStream findFolder__11GolDirEntryPCcP9GolStream | - | 0 | gJamNameBuffer | - | -
 no | reset__13GolFileSource | 8004553C | 0x30 | - | _._13GolFileSource | - | reset__11GolDirEntry | - | 0 | - | - | -
-no | open__13GolFileSourceP9GolStream | 8004556C | 0xA8 | - | - | tu_D730:1 | - | libc | 2: LJAM ||  | D_800AE780 | - | -
+no | open__13GolFileSourceP9GolStream | 8004556C | 0xA8 | - | - | tu_D730:1 | - | libc | 2: LJAM ||  | gJamLineBuffer | - | -
 no | _._13GolFileSource | 80045614 | 0x50 | - | - | tbl:_vt.13GolFileSource | reset__13GolFileSource | tu_4BF70 | 1 | - | - | -
 no | __13GolFileSource | 80045664 | 0x44 | - | - | tu_D260:1 | init__11GolDirEntry | - | 1 | - | - | -
 no | getCurFile__13GolFileSource | 800456A8 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_11B40 tu_1AA60 tu_42940

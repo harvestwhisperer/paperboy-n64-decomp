@@ -10,9 +10,9 @@ static inline void tileDims(TiledSurface* ts, u32 row, u32 col, s32* w, s32* h) 
     *h = ts->tileHeights[col];
 }
 
-char* D_80070B60 = ".tga";
+char* gTgaExtension = ".tga";
 
-void GolTgaFile::vfunc1() {
+void GolTgaFile::readHeader() {
     s32 dummy;
     u8 hdr[0x12];
 
@@ -181,7 +181,7 @@ void GolTgaFile::vfunc1() {
     }
 }
 
-void GolTgaFile::vfunc6(GolSurface* dstSurface, s32 flipFlag, u8* transColor) {
+void GolTgaFile::readToSurface(GolSurface* dstSurface, s32 flipFlag, u8* transColor) {
     s32 dummy;
     GolSurfaceFormat localPf;
     u8* dstPtr;
@@ -208,12 +208,12 @@ void GolTgaFile::vfunc6(GolSurface* dstSurface, s32 flipFlag, u8* transColor) {
     localPf = dstSurface->hdr;
 
     GolSurfaceFormat* pfPtr = &localPf;
-    this->func_8001B794(pfPtr, transColor);
+    this->setupConversion(pfPtr, transColor);
     if (pfPtr->paletteMask != 0) {
-        this->func_8001B230(dstSurface->vfunc8(), transColor);
+        this->mapPalette(dstSurface->getPalette(), transColor);
     }
 
-    dstSurface->vfunc2(&dstPtr, &stride, 3);
+    dstSurface->lock(&dstPtr, &stride, 3);
     step = stride;
     fileOff = this->dataOffset;
 
@@ -240,7 +240,7 @@ void GolTgaFile::vfunc6(GolSurface* dstSurface, s32 flipFlag, u8* transColor) {
 
     while ((u32)flipFlag < this->unk44) {
         if (this->file.readAt(fileOff, readBuf, this->unk48, &dummy) != 0) {
-            dstSurface->vfunc3();
+            dstSurface->unlock();
             __assert("", NULL, 0, NULL);
         }
 
@@ -248,10 +248,10 @@ void GolTgaFile::vfunc6(GolSurface* dstSurface, s32 flipFlag, u8* transColor) {
             this->decompressTgaRle(readBuf, decodeBuf);
         }
 
-        this->func_8001BAE0(decodeBuf, dstPtr, &localPf);
+        this->convertRow(decodeBuf, dstPtr, &localPf);
 
         if (scaleX >= 2) {
-            this->func_8001D500(dstPtr, scaleX, dstSurface->unk26, pf->bitDepth);
+            this->scaleRow(dstPtr, scaleX, dstSurface->unk26, pf->bitDepth);
         }
         if (scaleY >= 2) {
             for (s32 i = 1; i < scaleY; i++) {
@@ -272,7 +272,7 @@ void GolTgaFile::vfunc6(GolSurface* dstSurface, s32 flipFlag, u8* transColor) {
         delete[] decodeBuf;
     }
 
-    dstSurface->vfunc3();
+    dstSurface->unlock();
 }
 
 void GolTgaFile::decompressTgaRle(u8* src, u8* dst) {
@@ -334,7 +334,7 @@ void GolTgaFile::decompressTgaRle(u8* src, u8* dst) {
     }
 }
 
-void GolTgaFile::vfunc7(TiledSurface* dstSurface, s32 flipFlag, u8* transColor) {
+void GolTgaFile::readToTiledSurface(TiledSurface* dstSurface, s32 flipFlag, u8* transColor) {
     GolSurfaceFormat localPf;
     s32 lockPitch;
     s32 tileW;
@@ -367,16 +367,16 @@ void GolTgaFile::vfunc7(TiledSurface* dstSurface, s32 flipFlag, u8* transColor) 
     }
 
     GolSurfaceFormat* pfPtr = &localPf;
-    localPf = dstSurface->vfunc8(0, 0)->hdr;
+    localPf = dstSurface->getTile(0, 0)->hdr;
 
-    this->func_8001B794(pfPtr, transColor);
+    this->setupConversion(pfPtr, transColor);
 
     if (pfPtr->paletteMask != 0) {
         if (this->unk68 != 0) {
             for (r = 0; r < dstSurface->rowCount; r++) {
                 for (c = 0; c < dstSurface->colCount; c++) {
-                    GolSurface* tile = dstSurface->vfunc8(r, c);
-                    this->func_8001B230(tile->vfunc8(), transColor);
+                    GolSurface* tile = dstSurface->getTile(r, c);
+                    this->mapPalette(tile->getPalette(), transColor);
                 }
             }
         }
@@ -395,8 +395,8 @@ void GolTgaFile::vfunc7(TiledSurface* dstSurface, s32 flipFlag, u8* transColor) 
     while (r < dstSurface->rowCount) {
         c = 0;
         while (c < dstSurface->colCount) {
-            GolSurface* tile = dstSurface->vfunc8(r, c);
-            tile->vfunc2(&ptrArr[r * dstSurface->colCount + c], &lockPitch, 3);
+            GolSurface* tile = dstSurface->getTile(r, c);
+            tile->lock(&ptrArr[r * dstSurface->colCount + c], &lockPitch, 3);
             pitchArr[r * dstSurface->colCount + c] = lockPitch;
             c++;
         }
@@ -450,8 +450,8 @@ void GolTgaFile::vfunc7(TiledSurface* dstSurface, s32 flipFlag, u8* transColor) 
         if (this->file.readAt(fileOff, readBuf, this->unk48, &dummy) != 0) {
             for (r = 0; r < dstSurface->rowCount; r++) {
                 for (c = 0; c < dstSurface->colCount; c++) {
-                    GolSurface* tile = dstSurface->vfunc8(r, c);
-                    tile->vfunc3();
+                    GolSurface* tile = dstSurface->getTile(r, c);
+                    tile->unlock();
                 }
             }
             __assert("", NULL, 0, NULL);
@@ -461,7 +461,7 @@ void GolTgaFile::vfunc7(TiledSurface* dstSurface, s32 flipFlag, u8* transColor) 
             this->decompressTgaRle(readBuf, decodeBuf);
         }
 
-        this->func_8001BAE0(decodeBuf, lineBuf, &localPf);
+        this->convertRow(decodeBuf, lineBuf, &localPf);
 
         u32 xAccum = 0;
         u32 tileRow = 0;
@@ -520,8 +520,8 @@ void GolTgaFile::vfunc7(TiledSurface* dstSurface, s32 flipFlag, u8* transColor) 
 
     for (r = 0; r < dstSurface->rowCount; r++) {
         for (c = 0; c < dstSurface->colCount; c++) {
-            GolSurface* tile = dstSurface->vfunc8(r, c);
-            tile->vfunc3();
+            GolSurface* tile = dstSurface->getTile(r, c);
+            tile->unlock();
         }
     }
 
@@ -532,28 +532,28 @@ void GolTgaFile::vfunc7(TiledSurface* dstSurface, s32 flipFlag, u8* transColor) 
     }
 }
 
-void GolTgaFile::vfunc3(const char* filename) {
+void GolTgaFile::open(const char* filename) {
     u32 nameLen = strlen(filename);
-    u32 extLen = strlen(D_80070B60);
-    if ((extLen >= nameLen) || (memcmp(filename + (nameLen - extLen), D_80070B60, extLen) != 0)) {
+    u32 extLen = strlen(gTgaExtension);
+    if ((extLen >= nameLen) || (memcmp(filename + (nameLen - extLen), gTgaExtension, extLen) != 0)) {
         u32 totalLen = nameLen + extLen + 1;
         char* buf = new char[totalLen];
         if (buf == NULL) {
             __assert("", NULL, 0, NULL);
         }
         strcpy(buf, filename);
-        strcat(buf, D_80070B60);
-        this->GolImgFile::vfunc3(buf);
+        strcat(buf, gTgaExtension);
+        this->GolImgFile::open(buf);
         if (buf != NULL) {
             delete[] buf;
         }
     } else {
-        this->GolImgFile::vfunc3(filename);
+        this->GolImgFile::open(filename);
     }
 }
 
-const char* GolTgaFile::vfunc5() {
-    return D_80070B60;
+const char* GolTgaFile::getExtension() {
+    return gTgaExtension;
 }
 
 GolTgaFile::GolTgaFile() {
@@ -561,8 +561,8 @@ GolTgaFile::GolTgaFile() {
     dataOffset = 0;
 }
 
-void GolTgaFile::vfunc9(u8* srcBuffer, GolSurface* dstSurface, s32 flipFlag, u8* transColor) {
+void GolTgaFile::decodeToSurface(u8* srcBuffer, GolSurface* dstSurface, s32 flipFlag, u8* transColor) {
 }
 
-void GolTgaFile::vfunc8(u8* dst) {
+void GolTgaFile::readToBuffer(u8* dst) {
 }

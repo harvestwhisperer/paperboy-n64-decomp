@@ -1,14 +1,14 @@
 # src/seg3/tu_FBD10  us rom FBD10-FC10C  vram 801339E0-80133DDC  10 functions
 # rodata: 1 labels 80129DA0-80129DE0
-# table _vt.12Unk_80129DA0 (tu_FBD10, 7 ptrs): _._12Unk_80129DA0 func_80133B78 func_80133B34 func_80133AF4  + elsewhere tu_F5430:3
+# table _vt.15CinemaColorRamp (tu_FBD10, 7 ptrs): _._15CinemaColorRamp begin__15CinemaColorRamp attachModel__15CinemaColorRampP14GolWorldEntity stop__15CinemaColorRamp  + elsewhere tu_F5430:3
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_801339E0 | 801339E0 | 0x74 | - | func_80133A54 func_80133B78 | - | - | - | 0 | - | - | -
-no | func_80133A54 | 80133A54 | 0xA0 | - | - | tu_F5C80:1 | func_801339E0 | - | 0 | - | - | -
-no | func_80133AF4 | 80133AF4 | 0x40 | - | - | tbl:_vt.12Unk_80129DA0 | - | - | 0 | - | - | -
-no | func_80133B34 | 80133B34 | 0x44 | - | - | tbl:_vt.12Unk_80129DA0 | - | - | 0 | - | - | -
-no | func_80133B78 | 80133B78 | 0x58 | - | - | tbl:_vt.12Unk_80129DA0 | func_801339E0 | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_80129DA0 da:- | func_80133BD0 | 80133BD0 | 0x50 | - | - | - | - | tu_F5430 | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_80129DA0 da:- | func_80133C20 | 80133C20 | 0x128 | - | - | tu_F5C80:1 | - | tu_46B40 tu_F5430 | 0 | - | - | -
-no | func_80133D48 | 80133D48 | 0x3C | - | __12Unk_80129DA0 | - | - | - | 0 | - | - | -
-no | __12Unk_80129DA0 | 80133D84 | 0x3C | - | - | tu_F5C80:1 | func_80133D48 | tu_F5430 | 1 | - | - | -
-ro-no ro:shared _vt.12Unk_80129DA0 da:- | _._12Unk_80129DA0 | 80133DC0 | 0x1C | - | - | tbl:_vt.12Unk_80129DA0 | - | tu_F5430 | 0 | - | - | 4: tu_FA220 tu_FA860 tu_FAC90 tu_FB9B0
+START | apply__15CinemaColorRamp | 801339E0 | 0x74 | - | update__15CinemaColorRampf begin__15CinemaColorRamp | - | - | - | 0 | - | - | -
+no | update__15CinemaColorRampf | 80133A54 | 0xA0 | - | - | tu_F5C80:1 | apply__15CinemaColorRamp | - | 0 | - | - | -
+no | stop__15CinemaColorRamp | 80133AF4 | 0x40 | - | - | tbl:_vt.15CinemaColorRamp | - | - | 0 | - | - | -
+no | attachModel__15CinemaColorRampP14GolWorldEntity | 80133B34 | 0x44 | - | - | tbl:_vt.15CinemaColorRamp | - | - | 0 | - | - | -
+no | begin__15CinemaColorRamp | 80133B78 | 0x58 | - | - | tbl:_vt.15CinemaColorRamp | apply__15CinemaColorRamp | - | 0 | - | - | -
+ro-no ro:shared _vt.15CinemaColorRamp da:- | resetRamp__15CinemaColorRamp | 80133BD0 | 0x50 | - | - | - | - | tu_F5430 | 0 | - | - | -
+ro-no ro:shared _vt.15CinemaColorRamp da:- | parseRamp__15CinemaColorRampP13GolFileParserP11CinemaScene | 80133C20 | 0x128 | - | - | tu_F5C80:1 | - | tu_46B40 tu_F5430 | 0 | - | - | -
+no | initRamp__15CinemaColorRamp | 80133D48 | 0x3C | - | __15CinemaColorRamp | - | - | - | 0 | - | - | -
+no | __15CinemaColorRamp | 80133D84 | 0x3C | - | - | tu_F5C80:1 | initRamp__15CinemaColorRamp | tu_F5430 | 1 | - | - | -
+ro-no ro:shared _vt.15CinemaColorRamp da:- | _._15CinemaColorRamp | 80133DC0 | 0x1C | - | - | tbl:_vt.15CinemaColorRamp | - | tu_F5430 | 0 | - | - | 4: tu_FA220 tu_FA860 tu_FAC90 tu_FB9B0

@@ -4,28 +4,28 @@
 #include "src/main/tu_4E9C0.h"
 #include "src/main/tu_DD50.h"
 
-Unk_8004DDA0* D_80076D80 = NULL;
+SfxRegistry* gSfxRegistry = NULL;
 
-void Unk_8004DDA0::func_8004DB90(const char* name) {
-    func_8004DDC0(name);
+void SfxRegistry::loadTable(const char* name) {
+    SfxRegistry_ReadSpb(name);
 }
 
-Unk_8004DB70* Unk_8004DDA0::func_8004DBAC(const char*, const char* name) {
-    Unk_8004DB70* s;
+SfxSound* SfxRegistry::findInSet(const char*, const char* name) {
+    SfxSound* s;
 
     for (s = this->head; s != NULL; s = s->next) {
-        if (func_8000D374(name, s->name) == 0) {
+        if (Name8_ICompare(name, s->name) == 0) {
             return s;
         }
     }
     return NULL;
 }
 
-Unk_8004DB70* Unk_8004DDA0::func_8004DC00(const char* name) {
-    Unk_8004DB70* s;
+SfxSound* SfxRegistry::find(const char* name) {
+    SfxSound* s;
 
     for (s = this->head; s != NULL; s = s->next) {
-        if (func_8000D374(name, s->name) == 0) {
+        if (Name8_ICompare(name, s->name) == 0) {
             return s;
         }
     }
@@ -33,12 +33,12 @@ Unk_8004DB70* Unk_8004DDA0::func_8004DC00(const char* name) {
 }
 
 // Adds a sound named `name`; a second sound of a name becomes a variant of the first.
-Unk_8004DB70* Unk_8004DDA0::func_8004DC54(const char* name) {
-    Unk_8004DB70* s = new Unk_8004DB70;
-    Unk_8004DB70* first;
+SfxSound* SfxRegistry::add(const char* name) {
+    SfxSound* s = new SfxSound;
+    SfxSound* first;
 
-    func_8000D2FC(s->name, name);
-    first = this->func_8004DC00(name);
+    Name8_ToBaseName(s->name, name);
+    first = this->find(name);
     if (first != NULL) {
         s->variantCount = first->variantCount;
         first->variantCount++;
@@ -51,13 +51,13 @@ Unk_8004DB70* Unk_8004DDA0::func_8004DC54(const char* name) {
     return s;
 }
 
-void Unk_8004DDA0::func_8004DCF4() {
+void SfxRegistry::releaseAll() {
     this->active = 0;
     while (this->head != NULL) {
-        Unk_8004DB70* next;
+        SfxSound* next;
 
         while (this->head->variant != NULL) {
-            Unk_8004DB70* v = this->head->variant;
+            SfxSound* v = this->head->variant;
             this->head->variant = v->variant;
             delete v;
         }
@@ -67,17 +67,17 @@ void Unk_8004DDA0::func_8004DCF4() {
     }
 }
 
-void Unk_8004DDA0::func_8004DD68() {
+void SfxRegistry::activate() {
     this->active = 1;
 }
 
 
-Unk_8004DDA0::~Unk_8004DDA0() {
-    D_80076D80 = NULL;
+SfxRegistry::~SfxRegistry() {
+    gSfxRegistry = NULL;
 }
 
-Unk_8004DDA0::Unk_8004DDA0() {
+SfxRegistry::SfxRegistry() {
     this->active = 0;
     this->head = NULL;
-    D_80076D80 = this;
+    gSfxRegistry = this;
 }

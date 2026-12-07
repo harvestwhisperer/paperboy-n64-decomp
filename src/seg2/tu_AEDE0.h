@@ -4,7 +4,7 @@
 #include "common.h"
 
 extern "C" {
-extern s32 D_801284A0; // how long the delete result stays shown (2000)
+extern s32 sPakMessageTime; // how long the delete result stays shown (2000)
 }
 
 #endif

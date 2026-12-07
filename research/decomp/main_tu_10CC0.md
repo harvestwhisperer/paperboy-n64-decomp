@@ -3,7 +3,7 @@
 ## Summary
 - Purpose: `GolString` (Lego Racers name, tentative): a view on a u16 string buffer with a
   capacity and a current line (`unk6`..`length`): copy, compare, append, line stepping
-  (`func_80010564`/`func_800105E0`), counting lines. Free helpers convert between u8 and u16
+  (`nextLine__9GolString`/`firstLine__9GolString`), counting lines. Free helpers convert between u8 and u16
   strings, print a number, compare and measure u16 strings.
 - Data owned: none. No vtable.
 - Ported from paperboy-n64 `src/gol_string.cpp`; paperboy-n64's `func_80010964` (`return 1`) is
@@ -13,20 +13,20 @@
 ## Functions (ROM order)
 | Function | What | Status |
 |---|---|---|
-| `func_800100C0` | number of lines | matching |
-| `func_80010118` / `func_800101A4` | current line to an 8-byte / NUL-terminated u8 string | matching |
+| `countLines__9GolString` | number of lines | matching |
+| `copyLineToName8__9GolStringPUc` / `copyLineToAscii__9GolStringPUc` | current line to an 8-byte / NUL-terminated u8 string | matching |
 | `func_800101F0` | empty | matching |
-| `func_800101F8` / `func_80010280` | copy from u16 string / GolString | matching |
-| `func_800102FC` / `func_80010374` | equals u16 string / GolString | matching |
-| `func_800103F0` / `func_800104B8` | append u16 string / GolString | matching |
-| `func_80010564` / `func_800105E0` / `func_80010640` | next line / first line / whole string | matching |
-| `func_80010680` / `func_800106BC` | attach to another GolString's buffer / to a buffer with a capacity | matching |
-| `func_8001075C` | pointer to character i of the current line | matching |
+| `copyFrom__9GolStringPUs` / `copyFromString__9GolStringP9GolString` | copy from u16 string / GolString | matching |
+| `equals__9GolStringPUs` / `equalsString__9GolStringP9GolString` | equals u16 string / GolString | matching |
+| `append__9GolStringPUs` / `appendString__9GolStringP9GolString` | append u16 string / GolString | matching |
+| `nextLine__9GolString` / `firstLine__9GolString` / `selectAll__9GolString` | next line / first line / whole string | matching |
+| `attach__9GolStringP9GolString` / `attachBuffer__9GolStringPUsUs` | attach to another GolString's buffer / to a buffer with a capacity | matching |
+| `charAt__9GolStringl` | pointer to character i of the current line | matching |
 | `_._9GolString`, `__9GolString` | clear the fields | matching |
-| `func_800107C4` | u16 to u8 copy (reads through volatile pointers, as written in the ROM) | matching |
-| `func_800107E8` | u8 to u16 string | matching |
-| `func_80010814` | decimal number to u16 string | matching |
-| `func_8001091C` / `func_80010944` | u16 string equality / length | matching |
+| `WStr_ToAscii` | u16 to u8 copy (reads through volatile pointers, as written in the ROM) | matching |
+| `WStr_FromAscii` | u8 to u16 string | matching |
+| `WStr_FromInt` | decimal number to u16 string | matching |
+| `WStr_Equals` / `WStr_Length` | u16 string equality / length | matching |
 
 ## Open questions
-- `func_800107C4` never advances `a` and only reads `b`: a bug or a stripped debug copy.
+- `WStr_ToAscii` never advances `a` and only reads `b`: a bug or a stripped debug copy.

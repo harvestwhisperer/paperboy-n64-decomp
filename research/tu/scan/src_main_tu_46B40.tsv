@@ -1,9 +1,9 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80045F40	readFloat__13GolFileParser	688					5	0		start
-800461F0	readInt__13GolFileParser	608	1	1	shared D_80004D50	-	2	0		ro-no
-80046450	expectToken__13GolFileParserl	288	1	1	shared D_80004D50	-	0	0		ro-no
-80046570	beginArray__13GolFileParser	76	1	1	shared D_80004D50	-	0	0		ro-no
-800465BC	func_800465BC	8	0	0	shared D_80004D50	-	1	0		no
+800461F0	readInt__13GolFileParser	608	1	1	shared sArrayTokenSequence	-	2	0		ro-no
+80046450	expectToken__13GolFileParserl	288	1	1	shared sArrayTokenSequence	-	0	0		ro-no
+80046570	beginArray__13GolFileParser	76	1	1	shared sArrayTokenSequence	-	0	0		ro-no
+800465BC	lookupKeyword__13GolFileParserPcl	8	0	0	shared sArrayTokenSequence	-	1	0		no
 800465C4	nextRepeatedToken__13GolFileParser	184	0	0	shared _vt.13GolFileParser	-	1	0		no
 8004667C	nextToken__13GolFileParser	8	0	0	shared _vt.13GolFileParser	-	1	0		no
 80046684	setExtension__13GolFileParserPCc	48	0	0	shared _vt.13GolFileParser	-	0	0		no
@@ -15,15 +15,15 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80046868	init__13GolFileParser	128	0	0	shared _vt.13GolFileParser	-	0	0		no
 800468E8	_._13GolFileParser	104	0	0	shared _vt.13GolFileParser	-	1	0		no
 80046950	__13GolFileParser	60	1	1	shared _vt.13GolFileParser	-	1	0		ro-no
-8004698C	func_8004698C	8	0	0	-	-	0	0		no
+8004698C	getString__13GolFileParser	8	0	0	-	-	0	0		no
 80046994	getInt__13GolFileParser	12	0	0	-	-	0	0		no
 800469A0	getFloat__13GolFileParser	12	1	1	-	-	0	0		open
 800469AC	func_800469AC	12	0	0	-	-	0	0		no
 800469B8	pushBack__13GolFileParser	12	0	0	-	-	0	0		no
 800469C4	getCurrentType__13GolFileParser	12	0	0	-	-	0	0		no
 800469D0	getPath__13GolFileParser	12	1	1	-	-	0	0		open
-800469DC	func_800469DC	56	0	0	-	-	0	0		no
-80046A14	func_80046A14	56	0	0	-	-	0	0		no
+800469DC	readString__13GolFileParser	56	0	0	-	-	0	0		no
+80046A14	readName__13GolFileParser	56	0	0	-	-	0	0		no
 80046A4C	expectCloseBrace__13GolFileParser	28	0	0	-	-	0	0		no
 80046A68	expectOpenBrace__13GolFileParser	28	0	0	-	-	0	0		no
 80046A84	expectCloseBracket__13GolFileParser	28	0	0	-	-	0	0		no

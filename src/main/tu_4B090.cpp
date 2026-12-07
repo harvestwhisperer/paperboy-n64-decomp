@@ -12,9 +12,9 @@ static inline void readString(GolFileParser* file, char* out) {
     strcpy(out, (char*)file->stringValue);
 }
 
-// Reads a counted block of (id, name, name) triples (token 0x27) and gives D_80127950's table
-// the two names of the entry whose id is D_8006AB10->unk158.
-void func_8004A490(const char* path) {  // differs: register allocation (the ROM keeps the buffer addresses in s-registers)
+// Reads a counted block of (id, name, name) triples (token 0x27) and gives gHeadlineDb's table
+// the two names of the entry whose id is gGameSubContext->unk158.
+void Headline_LoadPage(const char* path) {  // differs: register allocation (the ROM keeps the buffer addresses in s-registers)
     GolBinParser file;
     char second[0x100];
     char first[0x100];
@@ -33,9 +33,9 @@ void func_8004A490(const char* path) {  // differs: register allocation (the ROM
                 u8 id = file.readInt();
                 readString(&file, first);
                 readString(&file, second);
-                if (id == D_8006AB10->unk158) {
-                    D_80127950->func_800DA5A4(first);
-                    D_80127950->func_800DA588(second);
+                if (id == gGameSubContext->unk158) {
+                    gHeadlineDb->setTitle(first);
+                    gHeadlineDb->setPageName(second);
                 }
             }
             file.expectToken(TOKEN_CLOSE_BRACE);
@@ -44,5 +44,5 @@ void func_8004A490(const char* path) {  // differs: register allocation (the ROM
     file.close();
 }
 #else
-INCLUDE_ASM("src/main/tu_4B090", func_8004A490);
+INCLUDE_ASM("src/main/tu_4B090", Headline_LoadPage);
 #endif

@@ -1,6 +1,6 @@
 #include "common.h"
-#include "types/unk_800B7DD8.h"
-#include "types/unk_800BC580.h"
+#include "types/ui_caption.h"
+#include "types/world_object.h"
 #include "src/seg2/tu_9FDA0.h"
 #include "src/seg2/tu_DBE20.h"
 
@@ -9,12 +9,12 @@ INCLUDE_RODATA("src/seg2/tu_B1CC0", D_800B7DC0);
 #ifdef NON_MATCHING
 // differs: the ROM reads style->scale twice, through two copies of the pointer
 // Draws the caption: blinking, scrolling, or still.
-s32 Unk_800B7DD8::vfunc27() {
-    Unk_801158A8* text = D_80129060;
+s32 UiCaption::render() {
+    TextRenderer* text = gTextRenderer;
     text->scale = 1.0f;
-    Unk_800F1B78_Props5* desc = (Unk_800F1B78_Props5*)props;
+    ObjectRecord_Props5* desc = (ObjectRecord_Props5*)props;
     if (desc != NULL) {
-        Unk_800B7DD8_Style* style = &desc->style;
+        UiCaption_Style* style = &desc->style;
         u8 colour = style->colour;
         if (colour >= 7) {
             colour = 0;
@@ -23,11 +23,11 @@ s32 Unk_800B7DD8::vfunc27() {
         if (shown && desc->blinks && delay <= 0.0f) {
             text->unk14 = colour;
             text->unkC = 1;
-            text->func_80114BB0(desc->caption, this, pos, 0.0f, 1.0f, 1);
+            text->drawFormatted(desc->caption, this, pos, 0.0f, 1.0f, 1);
         } else if (shown && desc->scrolls) {
             text->unk14 = colour;
             text->unkC = 0;
-            text->func_8011549C(desc->caption, this, pos, 0.0f, desc->bottom, desc->top);
+            text->drawClipped(desc->caption, this, pos, 0.0f, desc->bottom, desc->top);
         } else {
             s32 still = FALSE;
             if (!desc->scrolls) {
@@ -36,7 +36,7 @@ s32 Unk_800B7DD8::vfunc27() {
             if (still) {
                 text->unk14 = colour;
                 text->unkC = 1;
-                text->func_80114BB0(desc->caption, this, 0.0f, 0.0f, 1.2f, 1);
+                text->drawFormatted(desc->caption, this, 0.0f, 0.0f, 1.2f, 1);
             }
         }
         text->unkC = 1;
@@ -44,11 +44,11 @@ s32 Unk_800B7DD8::vfunc27() {
     return 0;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_B1CC0", func_800E98E0);
+INCLUDE_ASM("src/seg2/tu_B1CC0", render__9UiCaption);
 #endif
 
 // Blinks the caption: shown for onTime, hidden for offTime, until duration is up.
-void Unk_800B7DD8::func_800E9A60(s32 dt, Unk_800F1B78_Props5* desc) {
+void UiCaption::updateBlink(s32 dt, ObjectRecord_Props5* desc) {
     if (delay <= 0.0f) {
         s32 running = FALSE;
         if (desc->duration == 0 || elapsed < desc->duration) {
@@ -78,36 +78,36 @@ void Unk_800B7DD8::func_800E9A60(s32 dt, Unk_800F1B78_Props5* desc) {
         if (elapsed >= desc->duration) {
             elapsed = 0;
             shown = FALSE;
-            desc->func_800E7990(1);
-            func_800FA530();
+            desc->setHidden(1);
+            disappear();
         }
     }
 }
 
-void Unk_800B7DD8::vfunc60() {
-    delay = ((Unk_800F1B78_Props5*)props)->delay;
-    Unk_800D991C* events = D_80127970;
-    events->func_800D8A64(func_800E79BC()->names[0], 0x7A, 0);
+void UiCaption::focusIn() {
+    delay = ((ObjectRecord_Props5*)props)->delay;
+    UiCommandRegistry* events = gUiCommandRegistry;
+    events->run(getProps()->names[0], 0x7A, 0);
 }
 
-INCLUDE_RODATA("src/seg2/tu_B1CC0", _vt.12Unk_800B7DD8);
+INCLUDE_RODATA("src/seg2/tu_B1CC0", _vt.9UiCaption);
 
-Unk_800B7DD8::~Unk_800B7DD8() {
+UiCaption::~UiCaption() {
 }
 
-Unk_800B7DD8::Unk_800B7DD8() {
+UiCaption::UiCaption() {
 }
 
-void Unk_800B7DD8::vfunc24() {
-    Unk_800B7570::vfunc24();
+void UiCaption::release() {
+    UiElement::release();
 }
 
 // Scrolls the caption up or down by scrollStep, wrapping back to its start.
-void Unk_800B7DD8::func_800E9C30(s32 dt, Unk_800F1B78_Props5* desc) {
-    Unk_801158A8* text = D_80129060;
+void UiCaption::updateScroll(s32 dt, ObjectRecord_Props5* desc) {
+    TextRenderer* text = gTextRenderer;
     if (desc->direction == 0) {
         f32 limit = desc->top;
-        if (pos < limit + text->func_801152C4(desc->caption)) {
+        if (pos < limit + text->getWidth(desc->caption)) {
             pos = pos + desc->scrollStep;
         } else {
             pos = desc->start;
@@ -115,7 +115,7 @@ void Unk_800B7DD8::func_800E9C30(s32 dt, Unk_800F1B78_Props5* desc) {
     }
     if (desc->direction == 1) {
         f32 limit = desc->bottom;
-        if (limit - text->func_801152C4(desc->caption) < pos) {
+        if (limit - text->getWidth(desc->caption) < pos) {
             pos = pos - desc->scrollStep;
         } else {
             pos = desc->start;
@@ -123,19 +123,19 @@ void Unk_800B7DD8::func_800E9C30(s32 dt, Unk_800F1B78_Props5* desc) {
     }
 }
 
-void Unk_800B7DD8::vfunc26(s32 dt) {
-    obj->vfunc3(dt);
-    Unk_800F1B78_Props5* desc = (Unk_800F1B78_Props5*)props;
+void UiCaption::advance(s32 dt) {
+    obj->update(dt);
+    ObjectRecord_Props5* desc = (ObjectRecord_Props5*)props;
     if (desc->blinks) {
-        func_800E9A60(dt, desc);
+        updateBlink(dt, desc);
     }
     if (desc->scrolls) {
-        func_800E9C30(dt, desc);
+        updateScroll(dt, desc);
     }
 }
 
-void Unk_800B7DD8::vfunc57() {
-    Unk_800B7570::vfunc57();
+void UiCaption::reset() {
+    UiElement::reset();
     shown = TRUE;
     timer = 0;
     pos = 0;
@@ -143,52 +143,52 @@ void Unk_800B7DD8::vfunc57() {
     elapsed = 0;
 }
 
-void Unk_800B7DD8::func_800E9DBC(s32 elapsed) {
+void UiCaption::setElapsed(s32 elapsed) {
     this->elapsed = elapsed;
 }
 
-void Unk_800B7DD8::vfunc74() {
+void UiCaption::vfunc74() {
 }
 
-void Unk_800B7DD8::vfunc73() {
+void UiCaption::vfunc73() {
 }
 
-void Unk_800B7DD8::vfunc72() {
+void UiCaption::vfunc72() {
 }
 
-void Unk_800B7DD8::vfunc71() {
+void UiCaption::vfunc71() {
 }
 
-void Unk_800B7DD8::vfunc68() {
+void UiCaption::releaseUp() {
 }
 
-s32 Unk_800B7DD8::vfunc67() {
+s32 UiCaption::pressUp() {
     return 1;
 }
 
-void Unk_800B7DD8::vfunc70() {
+void UiCaption::releaseDown() {
 }
 
-s32 Unk_800B7DD8::vfunc69() {
+s32 UiCaption::pressDown() {
     return 1;
 }
 
-void Unk_800B7DD8::vfunc66() {
+void UiCaption::releaseLeft() {
 }
 
-void Unk_800B7DD8::vfunc64() {
+void UiCaption::releaseRight() {
 }
 
-s32 Unk_800B7DD8::vfunc65() {
+s32 UiCaption::pressLeft() {
     return 1;
 }
 
-s32 Unk_800B7DD8::vfunc63() {
+s32 UiCaption::pressRight() {
     return 1;
 }
 
-void Unk_800B7DD8::vfunc62() {
+void UiCaption::select() {
 }
 
-void Unk_800B7DD8::vfunc61() {
+void UiCaption::focusOut() {
 }

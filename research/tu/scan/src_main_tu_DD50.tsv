@@ -1,13 +1,13 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8000D150	func_8000D150	288					0	0		start
-8000D270	func_8000D270	80	1	1	-	-	0	0		open
-8000D2C0	func_8000D2C0	60	1	1	-	-	1	0		open
-8000D2FC	func_8000D2FC	120	0	0	shared D_80000CE4	-	0	0		no
-8000D374	func_8000D374	196	0	0	shared D_80000CE4	-	1	0		no
-8000D438	func_8000D438	28	0	0	shared D_80000CE4	-	0	0		no
-8000D454	func_8000D454	60	0	0	shared D_80000CE4	-	1	0		no
-8000D490	func_8000D490	120	1	1	shared D_80000CE4	-	0	0		ro-no
-8000D508	func_8000D508	196	0	0	shared D_80000CE4	-	1	0		no
-8000D5CC	func_8000D5CC	84	0	0	order	-	1	0		no
-8000D620	func_8000D620	112	1	1	-	-	0	0		open
-8000D690	func_8000D690		1	1	-	-	0	0		open
+8000D150	Str_ParseFixed	288					0	0		start
+8000D270	Name8_Copy	80	1	1	-	-	0	0		open
+8000D2C0	Name8_ToString	60	1	1	-	-	1	0		open
+8000D2FC	Name8_ToBaseName	120	0	0	shared gEmptyName	-	0	0		no
+8000D374	Name8_ICompare	196	0	0	shared gEmptyName	-	1	0		no
+8000D438	Name12_Copy	28	0	0	shared gEmptyName	-	0	0		no
+8000D454	Name12_ToString	60	0	0	shared gEmptyName	-	1	0		no
+8000D490	Name12_ToBaseName	120	1	1	shared gEmptyName	-	0	0		ro-no
+8000D508	Name12_ICompare	196	0	0	shared gEmptyName	-	1	0		no
+8000D5CC	Name8_MakeFileName	84	0	0	order	-	1	0		no
+8000D620	Str_AppendBounded	112	1	1	-	-	0	0		open
+8000D690	Rand_Seed		1	1	-	-	0	0		open

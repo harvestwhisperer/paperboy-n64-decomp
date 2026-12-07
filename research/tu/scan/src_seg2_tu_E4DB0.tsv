@@ -1,7 +1,7 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8011C9D0	func_8011C9D0	84					0	0		start
-8011CA24	func_8011CA24	8	0	0	-	-	0	0		no
-8011CA2C	func_8011CA2C	68	0	0	-	-	0	0		no
-8011CA70	func_8011CA70	72	1	1	-	-	0	0		open
-8011CAB8	_._12Unk_8011CB30	120	0	0	-	-	0	0		no
-8011CB30	func_8011CB30		1	1	-	-	0	0		open
+8011C9D0	update__15EffectResourcesPv	84					0	0		start
+8011CA24	beginLoad__15EffectResources	8	0	0	-	-	0	0		no
+8011CA2C	clear__15EffectResources	68	0	0	-	-	0	0		no
+8011CA70	initKinds__15EffectResources	72	1	1	-	-	0	0		open
+8011CAB8	_._15EffectResources	120	0	0	-	-	0	0		no
+8011CB30	__15EffectResources		1	1	-	-	0	0		open

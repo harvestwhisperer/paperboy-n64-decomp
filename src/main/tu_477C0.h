@@ -10,46 +10,46 @@ extern "C" {
 #include <PR/sched.h>
 
 /* Request messages, 0x20 bytes each, starting with the request code (a short): 7 query the
- * controllers, 10-23 the Controller Pak / Rumble Pak calls. D_800766C0 (code 0) is the reply. */
-extern char D_800766A0[];
-extern char D_800766C0[];
-extern char D_800766E0[];
-extern char D_80076700[];
-extern char D_80076720[];
-extern char D_80076740[];
-extern char D_80076760[];
-extern char D_80076780[];
-extern char D_800767A0[];
-extern char D_800767C0[];
-extern char D_800767E0[];
-extern char D_80076800[];
-extern char D_80076820[];
-extern char D_80076840[];
-extern char D_80076860[];
-extern char D_80076880[];
+ * controllers, 10-23 the Controller Pak / Rumble Pak calls. gContReplyMsg (code 0) is the reply. */
+extern char gContQueryMsg[];
+extern char gContReplyMsg[];
+extern char gPfsIsPlugMsg[];
+extern char gPfsInitPakMsg[];
+extern char gPfsAllocateFileMsg[];
+extern char gPfsFindFileMsg[];
+extern char gPfsDeleteFileMsg[];
+extern char gPfsReadWriteFileMsg[];
+extern char gPfsRepairIdMsg[];
+extern char gMotorInitMsg[];
+extern char gMotorStartMsg[];
+extern char gMotorStopMsg[];
+extern char gMotorForceStopMsg[];
+extern char gPfsNumFilesMsg[];
+extern char gPfsFileStateMsg[];
+extern char gPfsFreeBlocksMsg[];
 /* Set once the controller thread runs. */
-extern s32 D_800768A0;
+extern s32 gContThreadStarted;
 /* Called after each controller read. */
-extern void (*D_800768A4)(void);
+extern void (*gContReadCallback)(void);
 
 /* Request queue (the scheduler's retrace messages arrive here too) and its buffer. */
-extern OSMesgQueue D_800AE7C0;
-extern OSMesg D_800AE7E0[];
+extern OSMesgQueue gContRequestMQ;
+extern OSMesg gContRequestMsgBuf[];
 /* Reply queue and its buffer. */
-extern OSMesgQueue D_800AE820;
-extern OSMesg D_800AE838[];
+extern OSMesgQueue gContReplyMQ;
+extern OSMesg gContReplyMsgBuf[];
 /* SI event queue and its buffer. */
-extern OSMesgQueue D_800AE840;
-extern OSMesg D_800AE858[];
-extern OSMesgQueue D_800AE860;
-extern OSMesg D_800AE878[];
+extern OSMesgQueue gContSiMQ;
+extern OSMesg gContSiMsgBuf[];
+extern OSMesgQueue gContSpareMQ;
+extern OSMesg gContSpareMsgBuf[];
 /* The controller thread's scheduler client. */
-extern OSScClient D_800AE880;
+extern OSScClient gContScClient;
 
 /* Controller thread: serves the requests posted to D_800AE7C0. */
-void func_80046E40(void* arg);
+void ControllerSystem_ThreadMain(void* arg);
 /* Sets the callback run after each controller read. */
-void func_800473B8(void (*fn)(void));
+void ControllerSystem_SetReadCallback(void (*fn)(void));
 
 #ifdef __cplusplus
 }

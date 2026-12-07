@@ -7,41 +7,41 @@
 #include "src/main/tu_7FE0.h"
 
 // The heap's size, set by the main thread.
-s32 D_8006D5F0 = 0;
+s32 gHeapSize = 0;
 // The boot stack: entrypoint starts with $sp at its end (D_8006F5F8, the padding after it).
-u64 D_8006D5F8[0x2000 / sizeof(u64)] = { 0 };
+u64 gBootStack[0x2000 / sizeof(u64)] = { 0 };
 
-static u8 D_800864B0[0x100];
-static s32 D_800865B0;
-static u8* D_800865C0[32];
-static OSThread D_80086640;
-static u8 D_800867F0[0x2000];
-static OSThread D_800887F0;
-static u8 D_800889A0[0x4000];
-static OSMesg D_8008C9A0[32];
-static OSMesgQueue D_8008CA20;
+static u8 sArgBuffer[0x100];
+static s32 sArgc;
+static u8* sArgv[32];
+static OSThread sIdleThread;
+static u8 sIdleStack[0x2000];
+static OSThread sMainThread;
+static u8 sMainStack[0x4000];
+static OSMesg sPiMesgBuf[32];
+static OSMesgQueue sPiMesgQueue;
 
-void func_8000FDC0(void) {
+void Boot_ParseArgs(void) {
     s32 i = 0;
     s32 len;
     u8* tok;
 
-    D_800865B0 = 0;
-    if (D_800864B0[0] == 0) {
+    sArgc = 0;
+    if (sArgBuffer[0] == 0) {
         return;
     }
-    for (; D_800865B0 < 0x20; i += len + 1) {
+    for (; sArgc < 0x20; i += len + 1) {
         len = 0;
-        while (D_800864B0[i + len] && D_800864B0[i + len] != ' ') {
+        while (sArgBuffer[i + len] && sArgBuffer[i + len] != ' ') {
             len++;
         }
-        D_800865C0[D_800865B0] = tok = &D_800864B0[i];
-        if (D_800864B0[i + len] == 0) {
-            D_800865B0++;
+        sArgv[sArgc] = tok = &sArgBuffer[i];
+        if (sArgBuffer[i + len] == 0) {
+            sArgc++;
             return;
         }
         tok[len] = 0;
-        D_800865B0++;
+        sArgc++;
     }
 }
 
@@ -51,37 +51,37 @@ void __pure_virtual(void) {
 void boot(void) {
     osUnmapTLBAll();
     osInitialize();
-    D_800864B0[0] = 0;
-    osCreateThread(&D_80086640, 1, func_8000FEEC, 0, &D_800867F0[0x2000], 10);
-    osStartThread(&D_80086640);
+    sArgBuffer[0] = 0;
+    osCreateThread(&sIdleThread, 1, idle, 0, &sIdleStack[0x2000], 10);
+    osStartThread(&sIdleThread);
 }
 
 // Idle thread: starts the VI and PI managers and the main thread, then idles.
-void func_8000FEEC(void*) {
+void idle(void*) {
     osCreateViManager(OS_PRIORITY_VIMGR);
     osViSetMode(&osViModeTable[OS_VI_NTSC_LAN1]);
     osViBlack(TRUE);
     osViSetSpecialFeatures(OS_VI_GAMMA_ON | OS_VI_GAMMA_DITHER_ON | OS_VI_DIVOT_ON | OS_VI_DITHER_FILTER_ON);
-    osCreatePiManager(OS_PRIORITY_PIMGR, &D_8008CA20, D_8008C9A0, 32);
-    osCreateThread(&D_800887F0, 3, func_8000FF88, NULL, &D_800889A0[0x4000], 10);
-    osStartThread(&D_800887F0);
+    osCreatePiManager(OS_PRIORITY_PIMGR, &sPiMesgQueue, sPiMesgBuf, 32);
+    osCreateThread(&sMainThread, 3, mainproc, NULL, &sMainStack[0x4000], 10);
+    osStartThread(&sMainThread);
     osSetThreadPri(NULL, OS_PRIORITY_IDLE);
     while (1) {
     }
 }
 
 // Main thread: static constructors, the heap over the rest of RAM, argv, main, static destructors.
-void func_8000FF88(void*) {
-    func_8001005C();
-    D_8006D5F0 = 0x400000 - ((u32)seg3_VRAM_END - 0x80000000);
-    D_800768F0.init((u8*)seg3_VRAM_END, D_8006D5F0, 0x40);
-    func_80048DD4();
-    func_8000FDC0();
-    func_800079F4(D_800865B0, D_800865C0);
-    func_80010000();
+void mainproc(void*) {
+    Boot_RunConstructors();
+    gHeapSize = 0x400000 - ((u32)seg3_VRAM_END - 0x80000000);
+    gHeapPool.init((u8*)seg3_VRAM_END, gHeapSize, 0x40);
+    RomFile_InitDma();
+    Boot_ParseArgs();
+    Game_Main(sArgc, sArgv);
+    Boot_RunDestructors();
 }
 
-void func_80010000(void) {
+void Boot_RunDestructors(void) {
     InitFunc* p = D_80005F90;
     InitFunc* end = addr_80005FD0;
 
@@ -92,7 +92,7 @@ void func_80010000(void) {
     }
 }
 
-void func_8001005C(void) {
+void Boot_RunConstructors(void) {
     InitFunc* p = D_80005F40;
     InitFunc* end = D_80005F90;
 

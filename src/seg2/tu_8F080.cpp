@@ -11,11 +11,11 @@ static inline u8* nextString(GolFileParser* parser) {
 
 // Reads `<obj->name>.ODB`: section 0x2C, a byte table (one token per index) for obj->unk8;
 // section 0x2D, the records (name, a word and three vectors each).
-void func_800C6CA0(Unk_800C6CA0* obj) {
+void Odb_Read(OdbFile* obj) {
     char path[16];
     GolBinParser parser;
 
-    func_8000D5CC(path, obj->name, "ODB");
+    Name8_MakeFileName(path, obj->name, "ODB");
     if (GolStream::findFile(path) == 8) {
         return;
     }
@@ -26,10 +26,10 @@ void func_800C6CA0(Unk_800C6CA0* obj) {
             case 0x2C: {
                 parser.expectToken(7);
                 u32 count = parser.readInt();
-                obj->func_800F46DC();
-                Unk_800EB3C8* table = obj->unk8;
+                obj->allocTable();
+                TokenList* table = obj->unk8;
                 if (table != NULL) {
-                    table->func_800EB484(count);
+                    table->resize(count);
                 }
                 parser.expectToken(8);
                 parser.expectToken(5);
@@ -37,7 +37,7 @@ void func_800C6CA0(Unk_800C6CA0* obj) {
                     s8 index = i;
                     token = parser.nextToken();
                     if (table != NULL) {
-                        table->func_800EB46C(token, index);
+                        table->setAt(token, index);
                     }
                 }
                 parser.expectToken(6);
@@ -48,14 +48,14 @@ void func_800C6CA0(Unk_800C6CA0* obj) {
                 u32 count = parser.readInt();
                 parser.expectToken(8);
                 parser.expectToken(5);
-                obj->func_800F4710(count);
-                Unk_800C6CA0_Record* rec = obj->records;
+                obj->allocRecords(count);
+                OdbRecord* rec = obj->records;
                 for (u32 i = 0; i < count; i++) {
                     parser.expectToken(5);
                     while ((token = parser.nextToken()) != 6) {
                         switch (token) {
                             case 0x2E:
-                                func_8000D270(rec->name, (char*)nextString(&parser));
+                                Name8_Copy(rec->name, (char*)nextString(&parser));
                                 break;
                             case 0x2F:
                                 rec->unk8 = parser.readInt();

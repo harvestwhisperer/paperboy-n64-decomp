@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-extern const ColorRGBA D_80002430;
+extern const ColorRGBA gZeroColorKey;
 
 #ifdef __cplusplus
 }

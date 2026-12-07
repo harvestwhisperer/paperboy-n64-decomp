@@ -1,6 +1,6 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800410E0	func_800410E0	400					0	0		start
-80041270	func_80041270	520	1	1	-	-	0	0		open
+800410E0	sendAxisChange__11InputDeviceffUl	400					0	0		start
+80041270	updateRepeat__11InputDevicel	520	1	1	-	-	0	0		open
 80041478	pakCheck__11InputDevice	40	0	0	-	-	1	0		no
 800414A0	disable__11InputDevice	12	1	1	shared _vt.11InputDevice	-	0	0		ro-no
 800414AC	enable__11InputDevice	12	0	0	shared _vt.11InputDevice	-	0	0		no
@@ -9,47 +9,47 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800414CC	func_800414CC	8	0	0	shared _vt.11InputDevice	-	0	0		no
 800414D4	getAxisCount__11InputDevice	8	0	0	shared _vt.11InputDevice	-	1	0		no
 800414DC	getButtonCount__11InputDevice	8	0	0	shared _vt.11InputDevice	-	1	0		no
-800414E4	func_800414E4	128	0	0	shared _vt.11InputDevice	-	0	0		no
-80041564	func_80041564	28	0	0	shared _vt.11InputDevice	-	0	0		no
-80041580	func_80041580	348	1	1	shared _vt.11InputDevice	-	4	0		ro-no
+800414E4	removeListener__11InputDevicePv	128	0	0	shared _vt.11InputDevice	-	0	0		no
+80041564	addListener__11InputDevicePv	28	0	0	shared _vt.11InputDevice	-	0	0		no
+80041580	getDirection__11InputDevicell	348	1	1	shared _vt.11InputDevice	-	4	0		ro-no
 800416DC	onInput__11InputDevicelll	28	0	0	shared _vt.11InputDevice	-	1	0		no
-800416F8	func_800416F8	120	0	0	shared _vt.11InputDevice	-	0	0		no
-80041770	func_80041770	164	1	1	shared _vt.11InputDevice	-	1	0		ro-no
-80041814	func_80041814	32	0	0	shared _vt.11InputDevice	-	0	1		no
-80041834	func_80041834	32	0	0	shared _vt.11InputDevice	shared D_80076180	0	1		no
-80041854	func_80041854	48	0	0	shared _vt.11InputDevice	shared D_80076180	0	1		no
-80041884	func_80041884	48	0	0	shared _vt.11InputDevice	shared D_80076180	0	0		no
-800418B4	func_800418B4	40	0	0	shared _vt.11InputDevice	shared D_80076180	0	0		no
-800418DC	func_800418DC	28	0	0	shared _vt.11InputDevice	shared D_80076180	0	0		no
-800418F8	func_800418F8	144	0	0	shared _vt.11InputDevice	shared D_80076180	0	0		no
-80041988	func_80041988	236	0	0	shared _vt.11InputDevice	shared D_80076180	0	0		no
-80041A74	disconnect__11InputDevice	72	0	0	shared _vt.11InputDevice	shared D_80076180	0	0		no
-80041ABC	init__11InputDevice	140	0	0	shared _vt.11InputDevice	shared D_80076180	1	1		no
-80041B48	_._11InputDevice	80	0	0	shared _vt.11InputDevice	shared D_80076180	1	0		no
-80041B98	__11InputDevice	104	0	0	shared _vt.11InputDevice	shared D_80076180	1	1		no
-80041C00	func_80041C00	12	1	1	-	-	0	0		open
-80041C0C	func_80041C0C	12	0	0	-	-	0	0		no
-80041C18	func_80041C18	28	0	0	-	-	0	0		no
-80041C34	func_80041C34	8	0	0	-	-	0	0		no
-80041C3C	func_80041C3C	12	0	0	-	-	0	0		no
-80041C48	func_80041C48	8	0	0	-	-	0	0		no
-80041C50	func_80041C50	8	1	1	-	-	0	0		open
-80041C58	func_80041C58	8	0	0	-	-	0	0		no
-80041C60	func_80041C60	32	1	1	-	-	0	0		open
+800416F8	resetRepeatAxes__11InputDevice	120	0	0	shared _vt.11InputDevice	-	0	0		no
+80041770	getCodeName__11InputDevicel	164	1	1	shared _vt.11InputDevice	-	1	0		ro-no
+80041814	getAnalogMap__11InputDevice	32	0	0	shared _vt.11InputDevice	-	0	1		no
+80041834	getButtonMap__11InputDevice	32	0	0	shared _vt.11InputDevice	shared gIdentityCodeMap	0	1		no
+80041854	setCodeMaps__11InputDevicePUsT1	48	0	0	shared _vt.11InputDevice	shared gIdentityCodeMap	0	1		no
+80041884	setName__11InputDevicePCc	48	0	0	shared _vt.11InputDevice	shared gIdentityCodeMap	0	0		no
+800418B4	setRepeat__11InputDevicell	40	0	0	shared _vt.11InputDevice	shared gIdentityCodeMap	0	0		no
+800418DC	enableRepeat__11InputDevicell	28	0	0	shared _vt.11InputDevice	shared gIdentityCodeMap	0	0		no
+800418F8	update__11InputDevicel	144	0	0	shared _vt.11InputDevice	shared gIdentityCodeMap	0	0		no
+80041988	releaseAllButtons__11InputDevice	236	0	0	shared _vt.11InputDevice	shared gIdentityCodeMap	0	0		no
+80041A74	disconnect__11InputDevice	72	0	0	shared _vt.11InputDevice	shared gIdentityCodeMap	0	0		no
+80041ABC	init__11InputDevice	140	0	0	shared _vt.11InputDevice	shared gIdentityCodeMap	1	1		no
+80041B48	_._11InputDevice	80	0	0	shared _vt.11InputDevice	shared gIdentityCodeMap	1	0		no
+80041B98	__11InputDevice	104	0	0	shared _vt.11InputDevice	shared gIdentityCodeMap	1	1		no
+80041C00	isDirty__11InputDevice	12	1	1	-	-	0	0		open
+80041C0C	setDirty__11InputDevice	12	0	0	-	-	0	0		no
+80041C18	setRepeatInterval__11InputDevicel	28	0	0	-	-	0	0		no
+80041C34	disableRepeat__11InputDevice	8	0	0	-	-	0	0		no
+80041C3C	enableAnalogHooks__11InputDevice	12	0	0	-	-	0	0		no
+80041C48	disableAnalogHooks__11InputDevice	8	0	0	-	-	0	0		no
+80041C50	setAnalogNames__11InputDeviceP14GolStringTable	8	1	1	-	-	0	0		open
+80041C58	setButtonNames__11InputDeviceP14GolStringTable	8	0	0	-	-	0	0		no
+80041C60	setRepeatRate__11InputDevicel	32	1	1	-	-	0	0		open
 80041C80	func_80041C80	8	1	1	-	-	0	0		open
-80041C88	func_80041C88	8	0	0	-	-	0	0		no
-80041C90	func_80041C90	8	1	1	-	-	0	0		open
+80041C88	setDeviceType__11InputDevicel	8	0	0	-	-	0	0		no
+80041C90	setHandler__11InputDevicePQ211InputDevice8Callback	8	1	1	-	-	0	0		open
 80041C98	func_80041C98	12	0	0	-	-	0	0		no
-80041CA4	func_80041CA4	12	0	0	-	-	0	0		no
+80041CA4	getPort__11InputDevice	12	0	0	-	-	0	0		no
 80041CB0	func_80041CB0	12	1	1	-	-	0	0		open
-80041CBC	func_80041CBC	12	0	0	-	-	0	0		no
-80041CC8	func_80041CC8	12	0	0	-	-	0	0		no
-80041CD4	func_80041CD4	8	0	0	-	-	0	0		no
+80041CBC	getDeviceType__11InputDevice	12	0	0	-	-	0	0		no
+80041CC8	getRepeatMask__11InputDevice	12	0	0	-	-	0	0		no
+80041CD4	getName__11InputDevice	8	0	0	-	-	0	0		no
 80041CDC	func_80041CDC	12	0	0	-	-	0	0		no
 80041CE8	func_80041CE8	12	0	0	-	-	0	0		no
-80041CF4	func_80041CF4	12	0	0	-	-	0	0		no
-80041D00	func_80041D00	12	1	1	-	-	0	0		open
+80041CF4	getRepeatRate__11InputDevice	12	0	0	-	-	0	0		no
+80041D00	getHandler__11InputDevice	12	1	1	-	-	0	0		open
 80041D0C	func_80041D0C	16	0	0	-	-	0	0		no
-80041D1C	func_80041D1C	12	0	0	-	-	0	0		no
-80041D28	func_80041D28	12	0	0	-	-	0	0		no
-80041D34	func_80041D34		0	0	-	-	0	0		no
+80041D1C	Input_GetCodeType	12	0	0	-	-	0	0		no
+80041D28	getAnalogHooks__11InputDevice	12	0	0	-	-	0	0		no
+80041D34	isEnabled__11InputDevice		0	0	-	-	0	0		no

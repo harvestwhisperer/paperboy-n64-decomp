@@ -5,16 +5,16 @@
 #pragma interface
 
 #include "common.h"
-#include "types/unk_800B9300.h"
+#include "types/scripted_object.h"
 
-// A script-driven round object (Unk_800B9300) with nothing of its own (tu_CA7B0).
-class Unk_800B9AE0 : public Unk_800B9300 {
+// A script-driven round object (ScriptedObject) with nothing of its own (tu_CA7B0).
+class Unk_800B9AE0 : public ScriptedObject {
   public:
-    Unk_800B9AE0() asm("func_801023F4");
+    Unk_800B9AE0();
     virtual ~Unk_800B9AE0();
-    virtual void vfunc24() asm("func_80102428");
-    virtual void vfunc26(s32 steps) asm("func_80102444");
-    virtual void vfunc57() asm("func_80102460");
+    virtual void release();
+    virtual void advance(s32 steps);
+    virtual void reset();
 };
 SIZE_ASSERT(Unk_800B9AE0, 0x14C);
 

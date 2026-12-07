@@ -1,7 +1,7 @@
 #include "common.h"
-#include "types/unk_800C6CA0.h"
-#include "types/unk_800C87D8.h"
-#include "types/unk_800B8BC8.h"
+#include "types/odb_file.h"
+#include "types/track_obj.h"
+#include "types/game_object.h"
 #include "src/seg2/tu_BCAA0.h"
 #include "src/seg2/tu_BCFA0.h"
 #include "src/seg2/tu_CA860.h"
@@ -10,24 +10,24 @@
 
 INCLUDE_RODATA("src/seg2/tu_BCAA0", D_800B8770);
 
-void Unk_800C6CA0::func_800F46C0(const char* name) {
-    func_8000D2FC(this->name, name);
+void OdbFile::setName(const char* name) {
+    Name8_ToBaseName(this->name, name);
 }
 
-void Unk_800C6CA0::func_800F46DC() {
-    unk8 = new Unk_800EB3C8;
+void OdbFile::allocTable() {
+    unk8 = new TokenList;
 }
 
-void Unk_800C6CA0::func_800F4710(u32 count) {
+void OdbFile::allocRecords(u32 count) {
     this->count = count;
     if (count != 0) {
-        records = new Unk_800C6CA0_Record[count];
+        records = new OdbRecord[count];
     }
 }
 
-void Unk_800C6CA0::func_800F474C() {
+void OdbFile::release() {
     if (unk8 != NULL) {
-        unk8->func_800EB3D8();
+        unk8->clear();
         delete unk8;
         unk8 = NULL;
     }
@@ -38,7 +38,7 @@ void Unk_800C6CA0::func_800F474C() {
     count = 0;
 }
 
-Unk_800C6CA0::Unk_800C6CA0() {
+OdbFile::OdbFile() {
     unk8 = NULL;
     records = NULL;
     count = 0;
@@ -46,21 +46,21 @@ Unk_800C6CA0::Unk_800C6CA0() {
 }
 
 // Marks this description and, recursively, the ones it uses.
-void Unk_800C79C0::func_800F47CC() {
+void ObjectDesc::mark() {
     u32 i = 0;
     if (marked == 0) {
-        Unk_800F537C* db = D_80128710;
+        ObjectDescDb* db = gObjectDescDb;
         marked = 1;
         for (; i < partCount; i++) {
-            Unk_800C79C0* d = db->func_800F5120(parts[i]);
-            d->func_800F47CC();
+            ObjectDesc* d = db->find(parts[i]);
+            d->mark();
         }
     }
 }
 
 // The next object of the list, in turn.
-Unk_800B8BC8* Unk_800C79C0::func_800F4854() {
-    Unk_800B8BC8* obj = NULL;
+GameObject* ObjectDesc::nextObject() {
+    GameObject* obj = NULL;
     if (cur != NULL) {
         obj = cur;
         if (obj->next != NULL) {
@@ -72,10 +72,10 @@ Unk_800B8BC8* Unk_800C79C0::func_800F4854() {
     return obj;
 }
 
-void Unk_800C79C0::func_800F4880(Unk_800B8BC8* obj) {
-    Unk_800B8BC8* prev = NULL;
+void ObjectDesc::removeObject(GameObject* obj) {
+    GameObject* prev = NULL;
     if (head != obj) {
-        Unk_800B8BC8* p = head;
+        GameObject* p = head;
         do {
             prev = p;
             p = prev->next;
@@ -90,7 +90,7 @@ void Unk_800C79C0::func_800F4880(Unk_800B8BC8* obj) {
     count--;
 }
 
-void Unk_800C79C0::func_800F48CC(Unk_800B8BC8* obj) {
+void ObjectDesc::addObject(GameObject* obj) {
     if (head == NULL) {
         head = obj;
         tail = obj;
@@ -106,14 +106,14 @@ void Unk_800C79C0::func_800F48CC(Unk_800B8BC8* obj) {
     made++;
 }
 
-void Unk_800C79C0::func_800F491C(u8 count) {
+void ObjectDesc::func_800F491C(u8 count) {
     if (count != 0) {
         unk1C = count;
         unk18 = new s32[count];
     }
 }
 
-void Unk_800C79C0::func_800F4954(s32 count) {
+void ObjectDesc::allocParts(s32 count) {
     if (partCount != 0) {
         delete[] parts;
         parts = NULL;
@@ -124,49 +124,49 @@ void Unk_800C79C0::func_800F4954(s32 count) {
     }
 }
 
-void Unk_800C79C0::func_800F49BC(const char* s) {
-    func_8000D270(unk9E, s);
+void ObjectDesc::setSpawnName(const char* s) {
+    Name8_Copy(unk9E, s);
 }
 
-void Unk_800C79C0::func_800F49D8(const char* s) {
-    func_8000D270(unk10, s);
+void ObjectDesc::setSoundBank(const char* s) {
+    Name8_Copy(unk10, s);
 }
 
-void Unk_800C79C0::func_800F49F4(const char* s) {
-    func_8000D270(unk8, s);
+void ObjectDesc::func_800F49F4(const char* s) {
+    Name8_Copy(unk8, s);
 }
 
 // Names the description; resource names not given yet take the name.
 #ifdef NON_MATCHING
-void Unk_800C79C0::func_800F4A10(const char* name) {  // differs: the loop is rotated and its index strength-reduced; the ROM keeps the test at the top
+void ObjectDesc::setName(const char* name) {  // differs: the loop is rotated and its index strength-reduced; the ROM keeps the test at the top
     if (this->name[0] == '\0') {
-        func_8000D270(this->name, name);
+        Name8_Copy(this->name, name);
         for (s32 i = 0; i < 3; i++) {
             if (names[i][0][0] == '\0') {
-                func_8000D2FC(names[i][0], this->name);
+                Name8_ToBaseName(names[i][0], this->name);
             }
         }
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_BCAA0", func_800F4A10);
+INCLUDE_ASM("src/seg2/tu_BCAA0", setName__10ObjectDescPCc);
 #endif
 
-void Unk_800C79C0::func_800F4A8C() {
+void ObjectDesc::func_800F4A8C() {
     if (unk18 != NULL) {
         delete[] unk18;
         unk1C = 0;
     }
 }
 
-void Unk_800C79C0::func_800F4AC4() {
+void ObjectDesc::func_800F4AC4() {
 }
 
-Unk_800C79C0::~Unk_800C79C0() {
+ObjectDesc::~ObjectDesc() {
 }
 
 #ifdef NON_MATCHING
-Unk_800C79C0::Unk_800C79C0() {  // differs: the names[] clearing loop: the ROM walks the rows up with a down-counter and each row down
+ObjectDesc::ObjectDesc() {  // differs: the names[] clearing loop: the ROM walks the rows up with a down-counter and each row down
     unk18 = NULL;
     unk1C = 0;
     unk20 = 0;
@@ -209,5 +209,5 @@ Unk_800C79C0::Unk_800C79C0() {  // differs: the names[] clearing loop: the ROM w
     unk9E[0] = '\0';
 }
 #else
-INCLUDE_ASM("src/seg2/tu_BCAA0", func_800F4AF0);
+INCLUDE_ASM("src/seg2/tu_BCAA0", __10ObjectDesc);
 #endif

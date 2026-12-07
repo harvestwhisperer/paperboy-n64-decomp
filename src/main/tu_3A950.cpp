@@ -1,162 +1,162 @@
 #include "common.h"
 #include "types/camera/n64_camera.h"
-#include "types/render/unk_80003560.h"
+#include "types/render/n64_offscreen_device.h"
 #include "types/render/draw_state.h"
 #include "src/main/tu_2A930.h"
 
-void Unk_80003560::vfunc34(Unk_80033098*, Unk_80033098*, Unk_80033098*, GolMaterial*) {
+void N64OffscreenDevice::drawScreenTriangle(ScreenVertex*, ScreenVertex*, ScreenVertex*, GolMaterial*) {
 }
 
-void Unk_80003560::vfunc33() {
+void N64OffscreenDevice::vfunc33() {
 }
 
-void Unk_80003560::vfunc32(void*, f32, s32, s32, s32, s32) {
+void N64OffscreenDevice::drawImage(void*, f32, s32, s32, s32, s32) {
 }
 
-void Unk_80003560::vfunc31(void*, f32, s32, s32, s32, s32, s32, s32, s32, s32) {
+void N64OffscreenDevice::drawImageRegion(void*, f32, s32, s32, s32, s32, s32, s32, s32, s32) {
 }
 
-void Unk_80003560::vfunc30(void*, f32, Rect16970*, Rect16970*) {
+void N64OffscreenDevice::drawImageClipped(void*, f32, GolRect*, GolRect*) {
 }
 
-void Unk_80003560::vfunc29(void*, f32, Rect16970*, Rect16970*, Rect16970*) {
+void N64OffscreenDevice::drawImageRegionClipped(void*, f32, GolRect*, GolRect*, GolRect*) {
 }
 
-void Unk_80003560::vfunc28(void*, GolFontBase*, UNK, UNK, f32, f32, UNK, UNK) {
+void N64OffscreenDevice::drawStringFitted(void*, GolFontBase*, UNK, UNK, f32, f32, UNK, UNK) {
 }
 
-void Unk_80003560::vfunc27(void*, GolFontBase*, UNK, UNK, f32, f32, UNK, UNK) {
+void N64OffscreenDevice::drawString(void*, GolFontBase*, UNK, UNK, f32, f32, UNK, UNK) {
 }
 
-void Unk_80003560::vfunc26(void*, GolFontBase*, UNK, UNK, f32, f32, UNK, UNK) {
+void N64OffscreenDevice::drawCString(void*, GolFontBase*, UNK, UNK, f32, f32, UNK, UNK) {
 }
 
-GolCommonDrawState* Unk_80003560::vfunc5() {
-    return this->ctx->vfunc5();
+GolCommonDrawState* N64OffscreenDevice::getDrawState() {
+    return this->ctx->getDrawState();
 }
 
-void Unk_80003560::vfunc4(GolSurfaceFormat* req, GolSurfaceFormat* out, s32 flag) {
-    this->ctx->vfunc4(req, out, flag);
+void N64OffscreenDevice::findFormat(GolSurfaceFormat* req, GolSurfaceFormat* out, s32 flag) {
+    this->ctx->findFormat(req, out, flag);
 }
 
-s32 Unk_80003560::vfunc67() {
+s32 N64OffscreenDevice::needsSquareTextures() {
     return 1;
 }
 
-s32 Unk_80003560::vfunc66() {
+s32 N64OffscreenDevice::needsPow2Textures() {
     return 1;
 }
 
-u32 Unk_80003560::vfunc65(u32 bitDepth) {
+u32 N64OffscreenDevice::getMaxTextureHeight(u32 bitDepth) {
     return bitDepth < 8 ? 0x40 : 0x20;
 }
 
-u32 Unk_80003560::vfunc64(u32) {
+u32 N64OffscreenDevice::getMinTextureHeight(u32) {
     return 4;
 }
 
-u32 Unk_80003560::vfunc63(u32) {
+u32 N64OffscreenDevice::getMaxTextureWidth(u32) {
     return 0x40;
 }
 
-u32 Unk_80003560::vfunc62(u32) {
+u32 N64OffscreenDevice::getMinTextureWidth(u32) {
     return 4;
 }
 
-void Unk_80003560::vfunc58(UNK arg) {
-    this->ctx->vfunc58(arg);
+void N64OffscreenDevice::disableZBuffer(UNK arg) {
+    this->ctx->disableZBuffer(arg);
 }
 
-void Unk_80003560::vfunc57() {
-    this->ctx->vfunc57();
+void N64OffscreenDevice::enableZBuffer() {
+    this->ctx->enableZBuffer();
 }
 
-void Unk_80003560::vfunc56() {
-    this->ctx->vfunc56();
+void N64OffscreenDevice::disableDither() {
+    this->ctx->disableDither();
 }
 
-void Unk_80003560::vfunc55() {
-    this->ctx->vfunc55();
+void N64OffscreenDevice::enableDither() {
+    this->ctx->enableDither();
 }
 
-void Unk_80003560::vfunc54() {
+void N64OffscreenDevice::vfunc54() {
     this->ctx->vfunc54();
 }
 
-void Unk_80003560::vfunc53() {
+void N64OffscreenDevice::vfunc53() {
     this->ctx->vfunc53();
 }
 
-void Unk_80003560::vfunc52() {
+void N64OffscreenDevice::vfunc52() {
     this->ctx->vfunc52();
 }
 
-void Unk_80003560::vfunc45(GolBillboard* billboard) {
-    this->ctx->vfunc45(billboard);
+void N64OffscreenDevice::drawBillboard(GolBillboard* billboard) {
+    this->ctx->drawBillboard(billboard);
 }
 
-void Unk_80003560::vfunc36(Unk_800316E4* entity) {
-    this->ctx->vfunc36(entity);
+void N64OffscreenDevice::drawSortedModel(GolBspModelEntity* entity) {
+    this->ctx->drawSortedModel(entity);
 }
 
-void Unk_80003560::vfunc44(GolModelEntity* entity, GolWorldEntity_FrustumResult*) {
-    Unk_8002BD80* dl = &this->ctx->dl[this->ctx->frame];
+void N64OffscreenDevice::drawModelCulled(GolModelEntity* entity, GolWorldEntity_FrustumResult*) {
+    N64DisplayList* dl = &this->ctx->dl[this->ctx->frame];
     dl->disableClipping();
-    this->ctx->func_80031170(entity, dl, 0);
+    this->ctx->emitModel(entity, dl, 0);
 }
 
-void Unk_80003560::vfunc35(GolModelEntity* entity) {
-    Unk_8002BD80* dl = &this->ctx->dl[this->ctx->frame];
+void N64OffscreenDevice::drawModel(GolModelEntity* entity) {
+    N64DisplayList* dl = &this->ctx->dl[this->ctx->frame];
     dl->disableClipping();
-    this->ctx->func_80031170(entity, dl, 0);
+    this->ctx->emitModel(entity, dl, 0);
 }
 
-void Unk_80003560::vfunc60() {
+void N64OffscreenDevice::endScene() {
 }
 
-void Unk_80003560::vfunc24() {
-    this->ctx->func_80037000(this->unk8);
+void N64OffscreenDevice::applyCamera() {
+    this->ctx->applyCameraFor(this->unk8);
 }
 
 #ifdef NON_MATCHING
 // Starts a frame on its own surface with its own camera through the render context.
-void Unk_80003560::vfunc70(Unk_8003A0D4 arg) {  // differs: arg.flags is loaded before the surface and camera
-    this->ctx->func_80036E64();
-    ((N64Camera*)this->unk8)->func_8002A9C8(this->ctx->frame);
+void N64OffscreenDevice::beginFrame(N64OffscreenDevice_BeginArgs arg) {  // differs: arg.flags is loaded before the surface and camera
+    this->ctx->waitForFreeTask();
+    ((N64Camera*)this->unk8)->prepare(this->ctx->frame);
     FrustumData frustum = this->unk8->frustum;
     this->ctx->unk48 = frustum;
-    this->ctx->func_80036D84(arg.flags, this->surface, this->unk8, &this->clearColor);
+    this->ctx->beginSceneOnTarget(arg.flags, this->surface, this->unk8, &this->clearColor);
 }
 #else
-INCLUDE_ASM("src/main/tu_3A950", func_8003A0D4);
+INCLUDE_ASM("src/main/tu_3A950", beginFrame__18N64OffscreenDeviceG28N64OffscreenDevice_BeginArgs);
 #endif
 
-void Unk_80003560::vfunc9(GolCameraBase* camera) {
+void N64OffscreenDevice::setCamera(GolCameraBase* camera) {
     this->unk8 = camera;
-    ((N64Camera*)camera)->func_8002AB80(this);
+    ((N64Camera*)camera)->bindDevice(this);
 }
 
-void Unk_80003560::vfunc8(ColorRGBA* color) {
+void N64OffscreenDevice::setClearColor(ColorRGBA* color) {
     this->clearColor = *color;
 }
 
-void Unk_80003560::vfunc7() {
-    this->Unk_800BD560::vfunc7();
+void N64OffscreenDevice::close() {
+    this->GolSurfaceDevice::close();
     if (this->unk8 != NULL) {
-        ((N64Camera*)this->unk8)->func_8002AB80(NULL);
+        ((N64Camera*)this->unk8)->bindDevice(NULL);
         this->unk8 = NULL;
     }
     this->ctx = NULL;
     this->flags = 0;
 }
 
-void Unk_80003560::vfunc69(GolCommonDrawState* drawState, GolSurface* surface) {
-    this->Unk_800BD560::vfunc69(drawState, surface);
+void N64OffscreenDevice::attach(GolCommonDrawState* drawState, GolSurface* surface) {
+    this->GolSurfaceDevice::attach(drawState, surface);
     this->ctx = (N64RenderContext*)drawState->unk1C;
     this->flags |= 0x100;
 }
 
-inline Unk_80003560::Unk_80003560() {
+inline N64OffscreenDevice::N64OffscreenDevice() {
     this->ctx = NULL;
     this->clearColor.r = 0;
     this->clearColor.g = 0;
@@ -164,6 +164,6 @@ inline Unk_80003560::Unk_80003560() {
     this->clearColor.a = 0;
 }
 
-inline Unk_80003560::~Unk_80003560() {
-    this->vfunc7();
+inline N64OffscreenDevice::~N64OffscreenDevice() {
+    this->close();
 }

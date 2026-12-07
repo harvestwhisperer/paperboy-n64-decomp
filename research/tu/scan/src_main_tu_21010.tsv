@@ -1,12 +1,12 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80020410	func_80020410	312					3	0		start
-80020548	func_80020548	792	0	0	shared D_80001900	-	2	1		no
-80020860	func_80020860	672	1	1	shared _vt.12Unk_80001910	shared D_80070B00	0	0		ro-no
-80020B00	func_80020B00	548	1	1	shared _vt.12Unk_80001910	shared D_80070B00	0	0		ro-no
-80020D24	func_80020D24	128	0	0	shared _vt.12Unk_80001910	shared D_80070B00	1	0		no
-80020DA4	func_80020DA4	12	0	0	shared _vt.12Unk_80001910	shared D_80070B00	0	1		no
-80020DB0	func_80020DB0	144	1	1	shared _vt.12Unk_80001910	-	0	0		ro-no
-80020E40	func_80020E40	116	1	1	shared _vt.12Unk_80001910	-	0	0		ro-no
-80020EB4	_._21CmbModelPartTrackData	68	0	0	shared _vt.12Unk_80001910	-	0	0		no
-80020EF8	__21CmbModelPartTrackData	32	0	0	shared _vt.12Unk_80001910	-	0	0		no
-80020F18	_._12Unk_80001910		0	0	shared _vt.12Unk_80001910	-	1	0		no
+80020410	load__21CmbModelPartTrackDataPCcl	312					3	0		start
+80020548	read__21CmbModelPartTrackDataP13GolFileParser	792	0	0	shared D_80001900	-	2	1		no
+80020860	sampleOffset__21CmbModelPartTrackDataP5Vec3fP17CmbModelPartTrackfl	672	1	1	shared _vt.18GolTrackTextParser	shared gTrackDataHeap	0	0		ro-no
+80020B00	sampleRotation__21CmbModelPartTrackDataPfP17CmbModelPartTrackfl	548	1	1	shared _vt.18GolTrackTextParser	shared gTrackDataHeap	0	0		ro-no
+80020D24	getRotation__21CmbModelPartTrackDatalPf	128	0	0	shared _vt.18GolTrackTextParser	shared gTrackDataHeap	1	0		no
+80020DA4	setHeap__21CmbModelPartTrackDatal	12	0	0	shared _vt.18GolTrackTextParser	shared gTrackDataHeap	0	1		no
+80020DB0	mirrorY__21CmbModelPartTrackData	144	1	1	shared _vt.18GolTrackTextParser	-	0	0		ro-no
+80020E40	free__21CmbModelPartTrackData	116	1	1	shared _vt.18GolTrackTextParser	-	0	0		ro-no
+80020EB4	_._21CmbModelPartTrackData	68	0	0	shared _vt.18GolTrackTextParser	-	0	0		no
+80020EF8	__21CmbModelPartTrackData	32	0	0	shared _vt.18GolTrackTextParser	-	0	0		no
+80020F18	_._18GolTrackTextParser		0	0	shared _vt.18GolTrackTextParser	-	1	0		no

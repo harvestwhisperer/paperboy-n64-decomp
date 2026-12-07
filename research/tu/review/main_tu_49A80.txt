@@ -1,13 +1,13 @@
 # src/main/tu_49A80  us rom 49A80-49D50  vram 80048E80-80049150  8 functions
 # rodata: 1 labels 80005020-800050C0
-# table _vt.12Unk_80005020 (tu_49A80, 19 ptrs): rawClose__12Unk_80005020 seek__12Unk_80005020Ul rawRead__12Unk_80005020PvlPl rawWrite__12Unk_80005020Pvl sync__12Unk_80005020 _._12Unk_80005020 func_80048E80  + elsewhere tu_3F580:1 tu_43DD0:5 tu_463C0:3 tu_49630:3
-# table D_800B7090 (tu_AC440, 18 ptrs): rawClose__12Unk_80005020 seek__12Unk_80005020Ul rawRead__12Unk_80005020PvlPl rawWrite__12Unk_80005020Pvl sync__12Unk_80005020 func_80048E80  + elsewhere tu_43DD0:5 tu_463C0:3 tu_49630:3 tu_AC440:1
+# table _vt.11PakSaveFile (tu_49A80, 19 ptrs): rawClose__11PakSaveFile seek__11PakSaveFileUl rawRead__11PakSaveFilePvlPl rawWrite__11PakSaveFilePvl sync__11PakSaveFile _._11PakSaveFile openPakFile__11PakSaveFileP13PakFileSystemPCcl  + elsewhere tu_3F580:1 tu_43DD0:5 tu_463C0:3 tu_49630:3
+# table D_800B7090 (tu_AC440, 18 ptrs): rawClose__11PakSaveFile seek__11PakSaveFileUl rawRead__11PakSaveFilePvlPl rawWrite__11PakSaveFilePvl sync__11PakSaveFile openPakFile__11PakSaveFileP13PakFileSystemPCcl  + elsewhere tu_43DD0:5 tu_463C0:3 tu_49630:3 tu_AC440:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_80048E80 | 80048E80 | 0x144 | - | - | tbl:_vt.12Unk_80005020 tbl:D_800B7090 | - | tu_477C0 tu_4A000 | 0 | - | - | -
-no | seek__12Unk_80005020Ul | 80048FC4 | 0xC | - | - | tbl:_vt.12Unk_80005020 tbl:D_800B7090 | - | - | 0 | - | - | -
-open ro:- da:- | sync__12Unk_80005020 | 80048FD0 | 0x8 | - | - | tbl:_vt.12Unk_80005020 tbl:D_800B7090 | - | - | 0 | - | - | -
-no | rawWrite__12Unk_80005020Pvl | 80048FD8 | 0x70 | - | - | tbl:_vt.12Unk_80005020 tbl:D_800B7090 | - | tu_477C0 tu_4A000 | 0 | - | - | -
-no | rawRead__12Unk_80005020PvlPl | 80049048 | 0x98 | - | - | tbl:_vt.12Unk_80005020 tbl:D_800B7090 | - | tu_477C0 tu_4A000 | 0 | - | - | -
-open ro:- da:- | rawClose__12Unk_80005020 | 800490E0 | 0x14 | - | - | tbl:_vt.12Unk_80005020 tbl:D_800B7090 | - | - | 0 | - | - | -
-no | __12Unk_80005020 | 800490F4 | 0x40 | - | - | tu_AC440:5 | - | tu_49630 | 1 | - | - | -
-no | _._12Unk_80005020 | 80049134 | 0x1C | - | - | tbl:_vt.12Unk_80005020 | - | tu_463C0 | 0 | - | - | 1: tu_AC440
+START | openPakFile__11PakSaveFileP13PakFileSystemPCcl | 80048E80 | 0x144 | - | - | tbl:_vt.11PakSaveFile tbl:D_800B7090 | - | tu_477C0 tu_4A000 | 0 | - | - | -
+no | seek__11PakSaveFileUl | 80048FC4 | 0xC | - | - | tbl:_vt.11PakSaveFile tbl:D_800B7090 | - | - | 0 | - | - | -
+open ro:- da:- | sync__11PakSaveFile | 80048FD0 | 0x8 | - | - | tbl:_vt.11PakSaveFile tbl:D_800B7090 | - | - | 0 | - | - | -
+no | rawWrite__11PakSaveFilePvl | 80048FD8 | 0x70 | - | - | tbl:_vt.11PakSaveFile tbl:D_800B7090 | - | tu_477C0 tu_4A000 | 0 | - | - | -
+no | rawRead__11PakSaveFilePvlPl | 80049048 | 0x98 | - | - | tbl:_vt.11PakSaveFile tbl:D_800B7090 | - | tu_477C0 tu_4A000 | 0 | - | - | -
+open ro:- da:- | rawClose__11PakSaveFile | 800490E0 | 0x14 | - | - | tbl:_vt.11PakSaveFile tbl:D_800B7090 | - | - | 0 | - | - | -
+no | __11PakSaveFile | 800490F4 | 0x40 | - | - | tu_AC440:5 | - | tu_49630 | 1 | - | - | -
+no | _._11PakSaveFile | 80049134 | 0x1C | - | - | tbl:_vt.11PakSaveFile | - | tu_463C0 | 0 | - | - | 1: tu_AC440

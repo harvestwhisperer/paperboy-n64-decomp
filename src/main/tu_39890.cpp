@@ -1,104 +1,104 @@
 #include "common.h"
 #include "types/app.h"
 #include "types/camera/n64_camera.h"
-#include "types/scene/unk_80003140.h"
-#include "types/scene/unk_800031C0.h"
-#include "types/render/unk_80003560.h"
+#include "types/scene/n64_skeleton.h"
+#include "types/scene/n64_billboard.h"
+#include "types/render/n64_offscreen_device.h"
 #include "types/surface/tiled_surface.h"
-#include "types/unk_80003AD8.h"
-#include "types/unk_800034F8.h"
-#include "types/unk_80002BC8.h"
-#include "types/unk_80002C58.h"
-#include "types/unk_800BCC90.h"
-#include "types/unk_80002A08.h"
-#include "types/unk_80002AC8.h"
-#include "types/unk_800029A8.h"
+#include "types/n64_scene.h"
+#include "types/n64_texture_set.h"
+#include "types/n64_material_set.h"
+#include "types/n64_model.h"
+#include "types/bsp_tree.h"
+#include "types/n64_font.h"
+#include "types/n64_tiled_surface_set.h"
+#include "types/n64_font_set.h"
 #include "src/main/tu_39890.h"
 #include "src/main/tu_4BF70.h"
 #include "src/main/tu_7FE0.h"
 
-// Unk_800031C0's vtable: tu_38BD0 emits it (its key function), at the end of its .rodata.
-INCLUDE_RODATA("src/main/tu_39890", _vt.12Unk_800031C0);
+// N64Billboard's vtable: tu_38BD0 emits it (its key function), at the end of its .rodata.
+INCLUDE_RODATA("src/main/tu_39890", _vt.12N64Billboard);
 
-void func_80038C90(s32 heapId) {
-    D_80074080 = heapId;
+void N64Platform_SetHeapId(s32 heapId) {
+    gPlatformHeapId = heapId;
 }
 
 // Slots 15-27 delete what slots 2-14 create, in the same order.
 
-void Unk_80003278::vfunc27(Unk_800029A8* obj) {
+void N64Platform::destroyFontSet(N64FontSet* obj) {
     if (obj != NULL) {
         delete obj;
     }
 }
 
-void Unk_80003278::vfunc26(Unk_80002AC8* obj) {
+void N64Platform::destroyTiledSurfaceSet(N64TiledSurfaceSet* obj) {
     if (obj != NULL) {
         delete obj;
     }
 }
 
-void Unk_80003278::vfunc25(Unk_800031C0* obj) {
+void N64Platform::destroyBillboard(N64Billboard* obj) {
     if (obj != NULL) {
         delete obj;
     }
 }
 
-void Unk_80003278::vfunc24(Unk_80002A08* obj) {
+void N64Platform::destroyFont(N64Font* obj) {
     if (obj != NULL) {
         delete obj;
     }
 }
 
-void Unk_80003278::vfunc23(Unk_80002A78* obj) {
+void N64Platform::destroyTiledSurface(N64TiledSurface* obj) {
     if (obj != NULL) {
         delete obj;
     }
 }
 
-void Unk_80003278::vfunc22(Unk_80003560* obj) {
+void N64Platform::destroyOffscreenDevice(N64OffscreenDevice* obj) {
     if (obj != NULL) {
         delete obj;
     }
 }
 
-void Unk_80003278::vfunc21(N64Camera* camera) {
+void N64Platform::destroyCamera(N64Camera* camera) {
     if (camera != NULL) {
         delete camera;
     }
 }
 
-void Unk_80003278::vfunc20(Unk_800BCC90* obj) {
+void N64Platform::destroyBspTree(BspTree* obj) {
     if (obj != NULL) {
         delete obj;
     }
 }
 
-void Unk_80003278::vfunc19(Unk_80003140* obj) {
+void N64Platform::destroySkeleton(N64Skeleton* obj) {
     if (obj != NULL) {
         delete obj;
     }
 }
 
-void Unk_80003278::vfunc18(Unk_80002C58* obj) {
+void N64Platform::destroyModel(N64Model* obj) {
     if (obj != NULL) {
         delete obj;
     }
 }
 
-void Unk_80003278::vfunc17(Unk_80002BC8* obj) {
+void N64Platform::destroyMaterialSet(N64MaterialSet* obj) {
     if (obj != NULL) {
         delete obj;
     }
 }
 
-void Unk_80003278::vfunc16(Unk_800034F8* obj) {
+void N64Platform::destroyTextureSet(N64TextureSet* obj) {
     if (obj != NULL) {
         delete obj;
     }
 }
 
-void Unk_80003278::vfunc15(Unk_80003AD8* obj) {
+void N64Platform::destroyScene(N64Scene* obj) {
     if (obj != NULL) {
         delete obj;
     }
@@ -106,156 +106,156 @@ void Unk_80003278::vfunc15(Unk_80003AD8* obj) {
 
 // Slots 2-14 create the platform's objects with the platform heap; a failed allocation asserts.
 
-Unk_800029A8* Unk_80003278::vfunc14() {
-    Unk_800029A8* obj;
+N64FontSet* N64Platform::createFontSet() {
+    N64FontSet* obj;
 
-    func_8004B3BC(D_80074080);
-    obj = new Unk_800029A8;
-    func_8004B390();
+    Heap_PushId(gPlatformHeapId);
+    obj = new N64FontSet;
+    Heap_PopId();
     if (obj == NULL) {
         __assert("", 0, 0, 0);
     }
     return obj;
 }
 
-Unk_80002AC8* Unk_80003278::vfunc13() {
-    Unk_80002AC8* obj;
+N64TiledSurfaceSet* N64Platform::createTiledSurfaceSet() {
+    N64TiledSurfaceSet* obj;
 
-    func_8004B3BC(D_80074080);
-    obj = new Unk_80002AC8;
-    func_8004B390();
+    Heap_PushId(gPlatformHeapId);
+    obj = new N64TiledSurfaceSet;
+    Heap_PopId();
     if (obj == NULL) {
         __assert("", 0, 0, 0);
     }
     return obj;
 }
 
-Unk_800031C0* Unk_80003278::vfunc12() {
-    Unk_800031C0* obj;
+N64Billboard* N64Platform::createBillboard() {
+    N64Billboard* obj;
 
-    func_8004B3BC(D_80074080);
-    obj = new Unk_800031C0;
-    func_8004B390();
+    Heap_PushId(gPlatformHeapId);
+    obj = new N64Billboard;
+    Heap_PopId();
     if (obj == NULL) {
         __assert("", 0, 0, 0);
     }
     return obj;
 }
 
-Unk_80002A08* Unk_80003278::vfunc11() {
-    Unk_80002A08* obj;
+N64Font* N64Platform::createFont() {
+    N64Font* obj;
 
-    func_8004B3BC(D_80074080);
-    obj = new Unk_80002A08;
-    func_8004B390();
+    Heap_PushId(gPlatformHeapId);
+    obj = new N64Font;
+    Heap_PopId();
     if (obj == NULL) {
         __assert("", 0, 0, 0);
     }
     return obj;
 }
 
-Unk_80002A78* Unk_80003278::vfunc10() {
-    Unk_80002A78* obj;
+N64TiledSurface* N64Platform::createTiledSurface() {
+    N64TiledSurface* obj;
 
-    func_8004B3BC(D_80074080);
-    obj = new Unk_80002A78;
-    func_8004B390();
+    Heap_PushId(gPlatformHeapId);
+    obj = new N64TiledSurface;
+    Heap_PopId();
     if (obj == NULL) {
         __assert("", 0, 0, 0);
     }
     return obj;
 }
 
-Unk_80003560* Unk_80003278::vfunc9() {
-    Unk_80003560* obj;
+N64OffscreenDevice* N64Platform::createOffscreenDevice() {
+    N64OffscreenDevice* obj;
 
-    func_8004B3BC(D_80074080);
-    obj = new Unk_80003560;
-    func_8004B390();
+    Heap_PushId(gPlatformHeapId);
+    obj = new N64OffscreenDevice;
+    Heap_PopId();
     if (obj == NULL) {
         __assert("", 0, 0, 0);
     }
     return obj;
 }
 
-N64Camera* Unk_80003278::vfunc8() {
+N64Camera* N64Platform::createCamera() {
     N64Camera* camera;
 
-    func_8004B3BC(D_80074080);
+    Heap_PushId(gPlatformHeapId);
     camera = new N64Camera;
-    func_8004B390();
+    Heap_PopId();
     if (camera == NULL) {
         __assert("", 0, 0, 0);
     }
     return camera;
 }
 
-Unk_800BCC90* Unk_80003278::vfunc7() {
-    Unk_800BCC90* obj;
+BspTree* N64Platform::createBspTree() {
+    BspTree* obj;
 
-    func_8004B3BC(D_80074080);
-    obj = new Unk_800BCC90;
-    func_8004B390();
+    Heap_PushId(gPlatformHeapId);
+    obj = new BspTree;
+    Heap_PopId();
     if (obj == NULL) {
         __assert("", 0, 0, 0);
     }
     return obj;
 }
 
-Unk_80003140* Unk_80003278::vfunc6() {
-    Unk_80003140* obj;
+N64Skeleton* N64Platform::createSkeleton() {
+    N64Skeleton* obj;
 
-    func_8004B3BC(D_80074080);
-    obj = new Unk_80003140;
-    func_8004B390();
+    Heap_PushId(gPlatformHeapId);
+    obj = new N64Skeleton;
+    Heap_PopId();
     if (obj == NULL) {
         __assert("", 0, 0, 0);
     }
     return obj;
 }
 
-Unk_80002C58* Unk_80003278::vfunc5() {
-    Unk_80002C58* obj;
+N64Model* N64Platform::createModel() {
+    N64Model* obj;
 
-    func_8004B3BC(D_80074080);
-    obj = new Unk_80002C58;
-    func_8004B390();
+    Heap_PushId(gPlatformHeapId);
+    obj = new N64Model;
+    Heap_PopId();
     if (obj == NULL) {
         __assert("", 0, 0, 0);
     }
     return obj;
 }
 
-Unk_80002BC8* Unk_80003278::vfunc4() {
-    Unk_80002BC8* obj;
+N64MaterialSet* N64Platform::createMaterialSet() {
+    N64MaterialSet* obj;
 
-    func_8004B3BC(D_80074080);
-    obj = new Unk_80002BC8;
-    func_8004B390();
+    Heap_PushId(gPlatformHeapId);
+    obj = new N64MaterialSet;
+    Heap_PopId();
     if (obj == NULL) {
         __assert("", 0, 0, 0);
     }
     return obj;
 }
 
-Unk_800034F8* Unk_80003278::vfunc3() {
-    Unk_800034F8* obj;
+N64TextureSet* N64Platform::createTextureSet() {
+    N64TextureSet* obj;
 
-    func_8004B3BC(D_80074080);
-    obj = new Unk_800034F8;
-    func_8004B390();
+    Heap_PushId(gPlatformHeapId);
+    obj = new N64TextureSet;
+    Heap_PopId();
     if (obj == NULL) {
         __assert("", 0, 0, 0);
     }
     return obj;
 }
 
-Unk_80003AD8* Unk_80003278::vfunc2() {
-    Unk_80003AD8* obj;
+N64Scene* N64Platform::createScene() {
+    N64Scene* obj;
 
-    func_8004B3BC(D_80074080);
-    obj = new Unk_80003AD8;
-    func_8004B390();
+    Heap_PushId(gPlatformHeapId);
+    obj = new N64Scene;
+    Heap_PopId();
     if (obj == NULL) {
         __assert("", 0, 0, 0);
     }
@@ -264,18 +264,18 @@ Unk_80003AD8* Unk_80003278::vfunc2() {
 
 #ifndef NON_MATCHING
 __asm__(".pushsection .rodata\n    .balign 8\n.popsection\n"); // the vtable's alignment (the compiler's .align 3)
-INCLUDE_RODATA("src/main/tu_39890", _vt.12Unk_80003278);
+INCLUDE_RODATA("src/main/tu_39890", _vt.11N64Platform);
 #endif
 
 #ifdef NON_MATCHING
 // The draw state the platform embeds.
 // differs: none; it is the key function, so it emits the vtable and the implicit destructors,
-// which gen_c --check cannot see as defined while _vt.12Unk_800031C0 (tu_38BD0's) is a stub here
-Unk_800025D0* Unk_80003278::vfunc1() {
+// which gen_c --check cannot see as defined while _vt.12N64Billboard (tu_38BD0's) is a stub here
+N64DrawState* N64Platform::getDrawState() {
     return &this->drawState;
 }
 #else
-INCLUDE_ASM("src/main/tu_39890", func_80039420);
+INCLUDE_ASM("src/main/tu_39890", getDrawState__11N64Platform);
 #endif
 
 #ifndef NON_MATCHING
@@ -283,7 +283,7 @@ INCLUDE_RODATA("src/main/tu_39890", D_80003360);
 #endif
 
 #ifndef NON_MATCHING
-INCLUDE_ASM("src/main/tu_39890", _._12Unk_80003278);
+INCLUDE_ASM("src/main/tu_39890", _._11N64Platform);
 #endif
 
 #ifndef NON_MATCHING

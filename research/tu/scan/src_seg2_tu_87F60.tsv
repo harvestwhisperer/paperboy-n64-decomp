@@ -1,8 +1,8 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800BFB80	func_800BFB80	12					0	0		start
-800BFB8C	func_800BFB8C	128	0	0	-	-	1	0		no
-800BFC0C	func_800BFC0C	128	0	0	order	-	1	0		no
-800BFC8C	func_800BFC8C	64	0	0	order	-	0	0		no
-800BFCCC	func_800BFCCC	172	0	0	order	-	1	0		no
-800BFD78	_._12Unk_800BFDA4	44	0	0	-	-	0	1		no
-800BFDA4	__12Unk_800BFDA4		0	0	-	shared D_801258B0	0	1		no
+800BFB80	home__9DebugText	12					0	0		start
+800BFB8C	printLine__9DebugTextPCc	128	0	0	-	-	1	0		no
+800BFC0C	printAt__9DebugTextPCcll	128	0	0	order	-	1	0		no
+800BFC8C	unloadFont__9DebugText	64	0	0	order	-	0	0		no
+800BFCCC	loadFont__9DebugText	172	0	0	order	-	1	0		no
+800BFD78	_._9DebugText	44	0	0	-	-	0	1		no
+800BFDA4	__9DebugText		0	0	-	shared gDebugText	0	1		no

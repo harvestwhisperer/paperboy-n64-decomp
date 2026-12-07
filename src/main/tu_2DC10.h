@@ -6,10 +6,10 @@
 
 extern "C" {
 extern char D_80002A60[];
-extern s32 D_80072BE0;
-void func_8002DBBC(s32);
-void func_8002D010(void* src, N64RenderContext* ctx, Unk_8002BD80* dl, f32 a3, Rect16970* a4, Rect16970* a5, Rect16970* a6);
-void func_8002DBF8(void* src, N64RenderContext* ctx, Unk_8002BD80* dl, f32 a3, Rect16970* a4, Rect16970* a5);
+extern s32 gTiledSurfaceHeapId;
+void N64TiledSurface_SetHeapId(s32);
+void N64TiledSurface_DrawRegion(void* src, N64RenderContext* ctx, N64DisplayList* dl, f32 a3, GolRect* a4, GolRect* a5, GolRect* a6);
+void N64TiledSurface_Draw(void* src, N64RenderContext* ctx, N64DisplayList* dl, f32 a3, GolRect* a4, GolRect* a5);
 }
 
 #endif

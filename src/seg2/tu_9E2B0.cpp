@@ -1,92 +1,92 @@
 #include "common.h"
 #include "types/game.h"
-#include "types/unk_800B57B8.h"
-#include "types/unk_800B6950.h"
+#include "types/menu_input.h"
+#include "types/ui_manager.h"
 #include "src/seg2/tu_A2C70.h"
 
 INCLUDE_RODATA("src/seg2/tu_9E2B0", D_800B5730);
 
-s32 Unk_800B57B8::vfunc3() {
+s32 MenuInput::processEvents() {
     while (queue.count != 0) {
-        unk68 = D_80128010;
-        Unk_80004458_Entry* e = queue.func_80040E20();
-        switch (func_800D483C(e)) {
+        unk68 = gUiManager;
+        InputEvent* e = queue.pop();
+        switch (getEventCode(e)) {
             case -1:
                 break;
             case 10:
-                unk68->func_800DD8D8(3);
+                unk68->handleAction(3);
                 break;
             case 12:
-                unk68->func_800DD8D8(1);
+                unk68->handleAction(1);
                 break;
             case 14:
-                unk68->func_800DD8D8(7);
+                unk68->handleAction(7);
                 break;
             case 16:
-                unk68->func_800DD8D8(5);
+                unk68->handleAction(5);
                 break;
             case 18:
-                queue.func_80040B70();
-                unk68->func_800DD8D8(0);
+                queue.clear();
+                unk68->handleAction(0);
                 break;
             case 20:
-                unk68->func_800DD8D8(9);
+                unk68->handleAction(9);
                 break;
             case 21:
-                unk68->func_800DD8D8(10);
+                unk68->handleAction(10);
                 break;
             case 11:
-                unk68->func_800DD8D8(4);
+                unk68->handleAction(4);
                 break;
             case 13:
-                unk68->func_800DD8D8(2);
+                unk68->handleAction(2);
                 break;
             case 15:
-                unk68->func_800DD8D8(8);
+                unk68->handleAction(8);
                 break;
             case 17:
-                unk68->func_800DD8D8(6);
+                unk68->handleAction(6);
                 break;
             case 24:
-                unk68->func_800DD8D8(11);
+                unk68->handleAction(11);
                 break;
             case 28:
-                unk68->func_800DD8D8(13);
+                unk68->handleAction(13);
                 break;
             case 26:
-                unk68->func_800DD8D8(15);
+                unk68->handleAction(15);
                 break;
             case 22:
-                unk68->func_800DD8D8(17);
+                unk68->handleAction(17);
                 break;
             case 30:
-                unk68->func_800DD8D8(19);
+                unk68->handleAction(19);
                 break;
             case 2:
-                queue.func_80040B70();
-                if (D_8006AB10->func_80008C74() == 5) {
+                queue.clear();
+                if (gGameSubContext->getState() == 5) {
                     return 2;
                 }
-                unk68->func_800DD8D8(0);
+                unk68->handleAction(0);
                 break;
             case 0:
-                queue.func_80040B70();
+                queue.clear();
                 return 0;
         }
     }
     return -1;
 }
 
-void Unk_800B57B8::vfunc4(s32 a) {
+void MenuInput::updateAnalog(s32 a) {
 }
 
-void Unk_800B57B8::vfunc5() {
+void MenuInput::vfunc5() {
 }
 
-void Unk_800B57B8::vfunc2() {
+void MenuInput::clearState() {
 }
 
-void Unk_800B57B8::vfunc1() {
+void MenuInput::reset() {
     s32 i;
     for (i = 0; i < 6; i++) {
         mapList[i] = NULL;
@@ -95,9 +95,9 @@ void Unk_800B57B8::vfunc1() {
         axes[i] = 0;
     }
     unk68 = NULL;
-    vfunc2();
+    clearState();
 }
 
-void Unk_800B57B8::func_800D6148(s32 value) {
+void MenuInput::func_800D6148(s32 value) {
     unk6C = value;
 }

@@ -1,37 +1,37 @@
 #include "common.h"
-#include "types/unk_800BB200.h"
+#include "types/motion_state.h"
 
-Unk_800BB200::~Unk_800BB200() {
+MotionState::~MotionState() {
 }
 
-Unk_800BB200::Unk_800BB200() {
+MotionState::MotionState() {
     kind = 0x27;
     obj = NULL;
 }
 
-void Unk_800BB200::vfunc4(s32 dt) {
+void MotionState::update(s32 dt) {
 }
 
-void Unk_800BB200::vfunc3() {
+void MotionState::begin() {
 }
 
-void Unk_800BB200::vfunc2(Unk_800BB200_Arg arg) {
+void MotionState::setParam(MotionState_Arg arg) {
 }
 
-void Unk_800BB200::func_80108398() {
+void MotionState::stop() {
 }
 
-void Unk_800BB200::vfunc1(s32 kind, Unk_800B9300* obj) {
+void MotionState::init(s32 kind, ScriptedObject* obj) {
     this->kind = kind;
     this->obj = obj;
 }
 
-s32 Unk_800BB200::func_801083AC() {
+s32 MotionState::getKind() {
     return kind;
 }
 
-void Unk_800BB200::vfunc6() {
+void MotionState::reset() {
 }
 
-void Unk_800BB200::vfunc5() {
+void MotionState::reverse() {
 }

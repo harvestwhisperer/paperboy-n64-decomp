@@ -1,59 +1,59 @@
 # src/seg2/tu_B00E0  us rom B00E0-B13E0  vram 800E7D00-800E9000  54 functions
 # rodata: 22 labels 800B77E0-800B7890
 # data: 2 labels 801284B0-80128630
-# table D_801284B0 (tu_B00E0, 23 ptrs): func_800E8A38__12Unk_800E84B4l func_800E8FAC__12Unk_800E84B4l func_800E8A14__12Unk_800E84B4l func_800E893C__12Unk_800E84B4l func_800E88F4__12Unk_800E84B4l func_800E8A28__12Unk_800E84B4l func_800E8A70__12Unk_800E84B4l func_800E8A60__12Unk_800E84B4l func_800E8F18__12Unk_800E84B4l func_800E8E84__12Unk_800E84B4l func_800E8DF0__12Unk_800E84B4l func_800E8DE0__12Unk_800E84B4l func_800E8D78__12Unk_800E84B4l func_800E8D10__12Unk_800E84B4l func_800E8CA8__12Unk_800E84B4l func_800E8C40__12Unk_800E84B4l func_800E8B80__12Unk_800E84B4l func_800E8AC0__12Unk_800E84B4l func_800E7D00 func_800E7DC8 func_800E8AB0__12Unk_800E84B4l func_800E8AA0__12Unk_800E84B4l func_800E8A90__12Unk_800E84B4l
+# table gCheatTable (tu_B00E0, 23 ptrs): cheatMaxSubs__10CheatCodesl cheatNoFps__10CheatCodesl cheatUntimed__10CheatCodesl cheatObvious__10CheatCodesl cheatHeadline__10CheatCodesl cheatNoBundle__10CheatCodesl cheatPwrBst__10CheatCodesl cheatInvinc__10CheatCodesl cheatJumble__10CheatCodesl cheatScream__10CheatCodesl cheatThunk__10CheatCodesl cheatMoon__10CheatCodesl cheatWaking__10CheatCodesl cheatRush__10CheatCodesl cheatAllJump__10CheatCodesl cheatGoFast__10CheatCodesl cheatSides__10CheatCodesl cheatFronts__10CheatCodesl cheatBackward__10CheatCodesl cheatRandom__10CheatCodesl cheatLittle__10CheatCodesl cheatMagoo__10CheatCodesl cheatSunday__10CheatCodesl
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_800E7D00 | 800E7D00 | 0xC8 | - | - | tbl:D_801284B0 | func_800E801C func_800E85D0 | - | 3 | -; shared 1 | - | -
-no | func_800E7DC8 | 800E7DC8 | 0xC8 | - | - | tbl:D_801284B0 | func_800E801C func_800E85D0 | - | 3 | -; shared 1 | - | -
-ro-no ro:shared D_800B7820 da:shared D_801284B0 | func_800E7E90 | 800E7E90 | 0x18C | - | - | tu_AC440:1 tu_FE880:1 | func_800E8448 func_800E8550 | libc | 0 | D_801284B0 | - | -
-no | func_800E801C | 800E801C | 0x2B4 | - | func_800E7D00 func_800E7DC8 func_800E8AC0__12Unk_800E84B4l func_800E8B80__12Unk_800E84B4l func_800E8C40__12Unk_800E84B4l func_800E8CA8__12Unk_800E84B4l func_800E8D10__12Unk_800E84B4l func_800E8D78__12Unk_800E84B4l func_800E8DF0__12Unk_800E84B4l func_800E8E84__12Unk_800E84B4l func_800E8F18__12Unk_800E84B4l | tu_85BC0:1 tu_AC440:1 tu_FE880:1 | - | libc tu_94390 tu_AFA30 | 7: SCNO || SCOK || LBX1 || Codes | D_801284B0; shared 1 | - | -
-ro-no ro:shared D_800B7820 da:shared D_801284B0 | func_800E82D0 | 800E82D0 | 0x14 | - | - | tu_AC440:1 | - | - | 0 | D_801284B0 | - | 1: tu_B00E0
-no | func_800E82E4 | 800E82E4 | 0xC0 | - | - | tu_AC440:1 | - | - | 0 | D_801284B0 | - | -
-no | func_800E83A4 | 800E83A4 | 0x94 | - | - | - | - | libc | 0 | D_801284B0 | - | 1: tu_B00E0
-no | func_800E8438 | 800E8438 | 0x8 | - | - | tu_8EB0:1 | - | - | 0 | - | - | -
-ro-no ro:shared D_800B7820 da:shared D_801284B0 | func_800E8440 | 800E8440 | 0x8 | - | - | tu_8EB0:1 | - | - | 0 | - | - | -
-no | func_800E8448 | 800E8448 | 0x1C | - | func_800E7E90 | - | - | libc | 0 | - | - | 1: tu_967F0
-no | _._12Unk_800E84B4 | 800E8464 | 0x50 | - | - | tu_8EB0:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
-no | __12Unk_800E84B4 | 800E84B4 | 0x9C | - | - | tu_8EB0:1 | - | - | 0 | -; shared 1 | - | -
-ro-no ro:shared D_800B7820 da:shared D_801284B0 | func_800E8550 | 800E8550 | 0x68 | - | func_800E7E90 | - | - | libc | 0 | D_801284B0 | - | -
-no | func_800E85B8 | 800E85B8 | 0x18 | - | - | tu_AC440:2 | - | - | 0 | - | - | -
-ro-no ro:shared D_800B7820 da:shared D_801284B0 | func_800E85D0 | 800E85D0 | 0xA4 | - | func_800E7D00 func_800E7DC8 func_800E88F4__12Unk_800E84B4l func_800E8AC0__12Unk_800E84B4l func_800E8B80__12Unk_800E84B4l func_800E8C40__12Unk_800E84B4l func_800E8CA8__12Unk_800E84B4l func_800E8D10__12Unk_800E84B4l func_800E8D78__12Unk_800E84B4l func_800E8DF0__12Unk_800E84B4l func_800E8E84__12Unk_800E84B4l func_800E8F18__12Unk_800E84B4l | tu_9FDA0:1 | - | libc | 0 | D_801284B0 | - | -
-no | func_800E8674 | 800E8674 | 0x14 | - | - | tu_AC440:1 | - | - | 0 | D_801284B0 | - | 1: tu_B00E0
-no | func_800E8688 | 800E8688 | 0x68 | - | func_800E8774 | - | - | libc | 0 | D_801284B0 | - | 1: tu_B00E0
-ro-no ro:shared D_800B7820 da:shared D_801284B0 | func_800E86F0 | 800E86F0 | 0x68 | - | func_800E8758 | tu_9FDA0:1 tu_FE880:1 | - | libc | 0 | D_801284B0 | - | 1: tu_B00E0
-no | func_800E8758 | 800E8758 | 0x1C | - | - | tu_FE880:1 | func_800E86F0 | - | 0 | - | - | -
-no | func_800E8774 | 800E8774 | 0x1C | - | - | - | func_800E8688 | - | 0 | - | - | -
-ro-no ro:shared D_800B7820 da:shared D_801284B0 | func_800E8790 | 800E8790 | 0x94 | - | - | - | - | libc | 0 | D_801284B0 | - | 1: tu_B00E0
-no | func_800E8824 | 800E8824 | 0x68 | - | - | - | - | libc | 0 | D_801284B0 | - | 1: tu_B00E0
-no | func_800E888C | 800E888C | 0x68 | - | - | tu_FE880:1 | - | libc | 0 | D_801284B0 | - | 1: tu_B00E0
-no | func_800E88F4__12Unk_800E84B4l | 800E88F4 | 0x48 | - | - | tbl:D_801284B0 tu_86D20:1 | func_800E85D0 | - | 1: HEADLINE | -; shared 2 | - | -
-no | func_800E893C__12Unk_800E84B4l | 800E893C | 0x68 | - | - | tbl:D_801284B0 | - | libc tu_8EB0 tu_94390 | 2: TT1 || LV1 | -; shared 3 | - | -
-no | func_800E89A4__12Unk_800E84B4l | 800E89A4 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
-no | func_800E89B4__12Unk_800E84B4l | 800E89B4 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
-no | func_800E89C4__12Unk_800E84B4l | 800E89C4 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
-no | func_800E89D4__12Unk_800E84B4l | 800E89D4 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
-no | func_800E89E4__12Unk_800E84B4l | 800E89E4 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
-no | func_800E89F4__12Unk_800E84B4l | 800E89F4 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
-no | func_800E8A04__12Unk_800E84B4l | 800E8A04 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
-no | func_800E8A14__12Unk_800E84B4l | 800E8A14 | 0x14 | - | - | tbl:D_801284B0 | - | - | 0 | -; shared 1 | - | -
-no | func_800E8A28__12Unk_800E84B4l | 800E8A28 | 0x10 | - | - | tbl:D_801284B0 | - | - | 0 | -; shared 1 | - | -
-no | func_800E8A38__12Unk_800E84B4l | 800E8A38 | 0x28 | - | - | tbl:D_801284B0 | - | - | 0 | -; shared 1 | - | -
-ro-no ro:shared D_800B7820 da:shared D_801284B0 | func_800E8A60__12Unk_800E84B4l | 800E8A60 | 0x10 | - | - | tbl:D_801284B0 | - | - | 0 | -; shared 1 | - | -
-ro-no ro:shared D_800B7820 da:shared D_801284B0 | func_800E8A70__12Unk_800E84B4l | 800E8A70 | 0x10 | - | - | tbl:D_801284B0 | - | - | 0 | -; shared 1 | - | -
-ro-no ro:shared D_800B7820 da:shared D_801284B0 | func_800E8A80__12Unk_800E84B4l | 800E8A80 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
-ro-no ro:shared D_800B7820 da:shared D_801284B0 | func_800E8A90__12Unk_800E84B4l | 800E8A90 | 0x10 | - | - | tbl:D_801284B0 | - | - | 0 | -; shared 1 | - | -
-ro-no ro:shared D_800B7820 da:shared D_801284B0 | func_800E8AA0__12Unk_800E84B4l | 800E8AA0 | 0x10 | - | - | tbl:D_801284B0 | - | - | 0 | -; shared 1 | - | -
-ro-no ro:shared D_800B7820 da:shared D_801284B0 | func_800E8AB0__12Unk_800E84B4l | 800E8AB0 | 0x10 | - | - | tbl:D_801284B0 | - | - | 0 | -; shared 1 | - | -
-ro-no ro:shared D_800B7820 da:shared D_801284B0 | func_800E8AC0__12Unk_800E84B4l | 800E8AC0 | 0xC0 | - | - | tbl:D_801284B0 | func_800E801C func_800E85D0 | - | 3 | -; shared 1 | - | -
-ro-no ro:shared D_800B7820 da:shared D_801284B0 | func_800E8B80__12Unk_800E84B4l | 800E8B80 | 0xC0 | - | - | tbl:D_801284B0 | func_800E801C func_800E85D0 | - | 3 | -; shared 1 | - | -
-ro-no ro:order da:shared D_801284B0 | func_800E8C40__12Unk_800E84B4l | 800E8C40 | 0x68 | - | - | tbl:D_801284B0 | func_800E801C func_800E85D0 | - | 1: ALLJUMP | -; shared 1 | - | -
-no | func_800E8CA8__12Unk_800E84B4l | 800E8CA8 | 0x68 | - | - | tbl:D_801284B0 | func_800E801C func_800E85D0 | - | 1: GOFAST | -; shared 1 | - | -
-ro-no ro:order da:shared D_801284B0 | func_800E8D10__12Unk_800E84B4l | 800E8D10 | 0x68 | - | - | tbl:D_801284B0 | func_800E801C func_800E85D0 | - | 1: WAKING | -; shared 1 | - | -
-no | func_800E8D78__12Unk_800E84B4l | 800E8D78 | 0x68 | - | - | tbl:D_801284B0 | func_800E801C func_800E85D0 | - | 1: RUSH | -; shared 1 | - | -
-ro-no ro:order da:shared D_801284B0 | func_800E8DE0__12Unk_800E84B4l | 800E8DE0 | 0x10 | - | - | tbl:D_801284B0 | - | - | 0 | -; shared 1 | - | -
-ro-no ro:order da:shared D_801284B0 | func_800E8DF0__12Unk_800E84B4l | 800E8DF0 | 0x94 | - | - | tbl:D_801284B0 | func_800E801C func_800E85D0 | - | 2 | -; shared 1 | - | -
-no | func_800E8E84__12Unk_800E84B4l | 800E8E84 | 0x94 | - | - | tbl:D_801284B0 | func_800E801C func_800E85D0 | - | 2 | -; shared 1 | - | -
-no | func_800E8F18__12Unk_800E84B4l | 800E8F18 | 0x94 | - | - | tbl:D_801284B0 | func_800E801C func_800E85D0 | - | 2 | -; shared 1 | - | -
-no | func_800E8FAC__12Unk_800E84B4l | 800E8FAC | 0x14 | - | - | tbl:D_801284B0 | - | - | 0 | -; shared 1 | - | -
-open ro:- da:- | _._12Unk_800E8FE4 | 800E8FC0 | 0x24 | - | - | - | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
-no | __12Unk_800E8FE4 | 800E8FE4 | 0x1C | - | - | - | - | - | 0 | - | - | -
+START | cheatBackward__10CheatCodesl | 800E7D00 | 0xC8 | - | - | tbl:gCheatTable | showCodes__10CheatCodes findEntry__10CheatCodesPCc | - | 3 | -; shared 1 | - | -
+no | cheatRandom__10CheatCodesl | 800E7DC8 | 0xC8 | - | - | tbl:gCheatTable | showCodes__10CheatCodes findEntry__10CheatCodesPCc | - | 3 | -; shared 1 | - | -
+ro-no ro:shared D_800B7820 da:shared gCheatTable | enterCheat__10CheatCodesPCcT1 | 800E7E90 | 0x18C | - | - | tu_AC440:1 tu_FE880:1 | setName__10CheatEntryPCc findIndex__10CheatCodesPCc | libc | 0 | gCheatTable | - | -
+no | showCodes__10CheatCodes | 800E801C | 0x2B4 | - | cheatBackward__10CheatCodesl cheatRandom__10CheatCodesl cheatFronts__10CheatCodesl cheatSides__10CheatCodesl cheatGoFast__10CheatCodesl cheatAllJump__10CheatCodesl cheatRush__10CheatCodesl cheatWaking__10CheatCodesl cheatThunk__10CheatCodesl cheatScream__10CheatCodesl cheatJumble__10CheatCodesl | tu_85BC0:1 tu_AC440:1 tu_FE880:1 | - | libc tu_94390 tu_AFA30 | 7: SCNO || SCOK || LBX1 || Codes | gCheatTable; shared 1 | - | -
+ro-no ro:shared D_800B7820 da:shared gCheatTable | getCheat__10CheatCodesl | 800E82D0 | 0x14 | - | - | tu_AC440:1 | - | - | 0 | gCheatTable | - | 1: tu_B00E0
+no | resetCheats__10CheatCodes | 800E82E4 | 0xC0 | - | - | tu_AC440:1 | - | - | 0 | gCheatTable | - | -
+no | isEntered__10CheatCodesPCc | 800E83A4 | 0x94 | - | - | - | - | libc | 0 | gCheatTable | - | 1: tu_B00E0
+no | release__10CheatCodes | 800E8438 | 0x8 | - | - | tu_8EB0:1 | - | - | 0 | - | - | -
+ro-no ro:shared D_800B7820 da:shared gCheatTable | init__10CheatCodes | 800E8440 | 0x8 | - | - | tu_8EB0:1 | - | - | 0 | - | - | -
+no | setName__10CheatEntryPCc | 800E8448 | 0x1C | - | enterCheat__10CheatCodesPCcT1 | - | - | libc | 0 | - | - | 1: tu_967F0
+no | _._10CheatCodes | 800E8464 | 0x50 | - | - | tu_8EB0:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
+no | __10CheatCodes | 800E84B4 | 0x9C | - | - | tu_8EB0:1 | - | - | 0 | -; shared 1 | - | -
+ro-no ro:shared D_800B7820 da:shared gCheatTable | findIndex__10CheatCodesPCc | 800E8550 | 0x68 | - | enterCheat__10CheatCodesPCcT1 | - | - | libc | 0 | gCheatTable | - | -
+no | getEntry__10CheatCodesl | 800E85B8 | 0x18 | - | - | tu_AC440:2 | - | - | 0 | - | - | -
+ro-no ro:shared D_800B7820 da:shared gCheatTable | findEntry__10CheatCodesPCc | 800E85D0 | 0xA4 | - | cheatBackward__10CheatCodesl cheatRandom__10CheatCodesl cheatHeadline__10CheatCodesl cheatFronts__10CheatCodesl cheatSides__10CheatCodesl cheatGoFast__10CheatCodesl cheatAllJump__10CheatCodesl cheatRush__10CheatCodesl cheatWaking__10CheatCodesl cheatThunk__10CheatCodesl cheatScream__10CheatCodesl cheatJumble__10CheatCodesl | tu_9FDA0:1 | - | libc | 0 | gCheatTable | - | -
+no | cheatAt__10CheatCodesl | 800E8674 | 0x14 | - | - | tu_AC440:1 | - | - | 0 | gCheatTable | - | 1: tu_B00E0
+no | findCheat__10CheatCodesPCc | 800E8688 | 0x68 | - | lookupCheat__10CheatCodesPCc | - | - | libc | 0 | gCheatTable | - | 1: tu_B00E0
+ro-no ro:shared D_800B7820 da:shared gCheatTable | findCheatByName__10CheatCodesPCc | 800E86F0 | 0x68 | - | getCheatByName__10CheatCodesPCc | tu_9FDA0:1 tu_FE880:1 | - | libc | 0 | gCheatTable | - | 1: tu_B00E0
+no | getCheatByName__10CheatCodesPCc | 800E8758 | 0x1C | - | - | tu_FE880:1 | findCheatByName__10CheatCodesPCc | - | 0 | - | - | -
+no | lookupCheat__10CheatCodesPCc | 800E8774 | 0x1C | - | - | - | findCheat__10CheatCodesPCc | - | 0 | - | - | -
+ro-no ro:shared D_800B7820 da:shared gCheatTable | hasEntered__10CheatCodesPCc | 800E8790 | 0x94 | - | - | - | - | libc | 0 | gCheatTable | - | 1: tu_B00E0
+no | isCheat__10CheatCodesPCc | 800E8824 | 0x68 | - | - | - | - | libc | 0 | gCheatTable | - | 1: tu_B00E0
+no | isCheatName__10CheatCodesPCc | 800E888C | 0x68 | - | - | tu_FE880:1 | - | libc | 0 | gCheatTable | - | 1: tu_B00E0
+no | cheatHeadline__10CheatCodesl | 800E88F4 | 0x48 | - | - | tbl:gCheatTable tu_86D20:1 | findEntry__10CheatCodesPCc | - | 1: HEADLINE | -; shared 2 | - | -
+no | cheatObvious__10CheatCodesl | 800E893C | 0x68 | - | - | tbl:gCheatTable | - | libc tu_8EB0 tu_94390 | 2: TT1 || LV1 | -; shared 3 | - | -
+no | func_800E89A4__10CheatCodesl | 800E89A4 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
+no | func_800E89B4__10CheatCodesl | 800E89B4 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
+no | func_800E89C4__10CheatCodesl | 800E89C4 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
+no | func_800E89D4__10CheatCodesl | 800E89D4 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
+no | func_800E89E4__10CheatCodesl | 800E89E4 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
+no | func_800E89F4__10CheatCodesl | 800E89F4 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
+no | func_800E8A04__10CheatCodesl | 800E8A04 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
+no | cheatUntimed__10CheatCodesl | 800E8A14 | 0x14 | - | - | tbl:gCheatTable | - | - | 0 | -; shared 1 | - | -
+no | cheatNoBundle__10CheatCodesl | 800E8A28 | 0x10 | - | - | tbl:gCheatTable | - | - | 0 | -; shared 1 | - | -
+no | cheatMaxSubs__10CheatCodesl | 800E8A38 | 0x28 | - | - | tbl:gCheatTable | - | - | 0 | -; shared 1 | - | -
+ro-no ro:shared D_800B7820 da:shared gCheatTable | cheatInvinc__10CheatCodesl | 800E8A60 | 0x10 | - | - | tbl:gCheatTable | - | - | 0 | -; shared 1 | - | -
+ro-no ro:shared D_800B7820 da:shared gCheatTable | cheatPwrBst__10CheatCodesl | 800E8A70 | 0x10 | - | - | tbl:gCheatTable | - | - | 0 | -; shared 1 | - | -
+ro-no ro:shared D_800B7820 da:shared gCheatTable | func_800E8A80__10CheatCodesl | 800E8A80 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
+ro-no ro:shared D_800B7820 da:shared gCheatTable | cheatSunday__10CheatCodesl | 800E8A90 | 0x10 | - | - | tbl:gCheatTable | - | - | 0 | -; shared 1 | - | -
+ro-no ro:shared D_800B7820 da:shared gCheatTable | cheatMagoo__10CheatCodesl | 800E8AA0 | 0x10 | - | - | tbl:gCheatTable | - | - | 0 | -; shared 1 | - | -
+ro-no ro:shared D_800B7820 da:shared gCheatTable | cheatLittle__10CheatCodesl | 800E8AB0 | 0x10 | - | - | tbl:gCheatTable | - | - | 0 | -; shared 1 | - | -
+ro-no ro:shared D_800B7820 da:shared gCheatTable | cheatFronts__10CheatCodesl | 800E8AC0 | 0xC0 | - | - | tbl:gCheatTable | showCodes__10CheatCodes findEntry__10CheatCodesPCc | - | 3 | -; shared 1 | - | -
+ro-no ro:shared D_800B7820 da:shared gCheatTable | cheatSides__10CheatCodesl | 800E8B80 | 0xC0 | - | - | tbl:gCheatTable | showCodes__10CheatCodes findEntry__10CheatCodesPCc | - | 3 | -; shared 1 | - | -
+ro-no ro:order da:shared gCheatTable | cheatGoFast__10CheatCodesl | 800E8C40 | 0x68 | - | - | tbl:gCheatTable | showCodes__10CheatCodes findEntry__10CheatCodesPCc | - | 1: ALLJUMP | -; shared 1 | - | -
+no | cheatAllJump__10CheatCodesl | 800E8CA8 | 0x68 | - | - | tbl:gCheatTable | showCodes__10CheatCodes findEntry__10CheatCodesPCc | - | 1: GOFAST | -; shared 1 | - | -
+ro-no ro:order da:shared gCheatTable | cheatRush__10CheatCodesl | 800E8D10 | 0x68 | - | - | tbl:gCheatTable | showCodes__10CheatCodes findEntry__10CheatCodesPCc | - | 1: WAKING | -; shared 1 | - | -
+no | cheatWaking__10CheatCodesl | 800E8D78 | 0x68 | - | - | tbl:gCheatTable | showCodes__10CheatCodes findEntry__10CheatCodesPCc | - | 1: RUSH | -; shared 1 | - | -
+ro-no ro:order da:shared gCheatTable | cheatMoon__10CheatCodesl | 800E8DE0 | 0x10 | - | - | tbl:gCheatTable | - | - | 0 | -; shared 1 | - | -
+ro-no ro:order da:shared gCheatTable | cheatThunk__10CheatCodesl | 800E8DF0 | 0x94 | - | - | tbl:gCheatTable | showCodes__10CheatCodes findEntry__10CheatCodesPCc | - | 2 | -; shared 1 | - | -
+no | cheatScream__10CheatCodesl | 800E8E84 | 0x94 | - | - | tbl:gCheatTable | showCodes__10CheatCodes findEntry__10CheatCodesPCc | - | 2 | -; shared 1 | - | -
+no | cheatJumble__10CheatCodesl | 800E8F18 | 0x94 | - | - | tbl:gCheatTable | showCodes__10CheatCodes findEntry__10CheatCodesPCc | - | 2 | -; shared 1 | - | -
+no | cheatNoFps__10CheatCodesl | 800E8FAC | 0x14 | - | - | tbl:gCheatTable | - | - | 0 | -; shared 1 | - | -
+open ro:- da:- | _._10CheatEntry | 800E8FC0 | 0x24 | - | - | - | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
+no | __10CheatEntry | 800E8FE4 | 0x1C | - | - | - | - | - | 0 | - | - | -

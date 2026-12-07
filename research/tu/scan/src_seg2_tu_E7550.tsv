@@ -1,25 +1,25 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8011F170	func_8011F170	660					4	1		start
-8011F404	func_8011F404	496	0	0	shared D_800BCCB0	shared D_801295B0	1	1		no
-8011F5F4	func_8011F5F4	448	0	0	shared D_800BCCB0	shared D_801295B0	1	1		no
-8011F7B4	func_8011F7B4	2004	0	0	shared D_800BCCB0	shared D_801295B0	0	0		no
-8011FF88	func_8011FF88	296	0	0	shared D_800BCCB0	shared D_801295B0	1	1		no
-801200B0	func_801200B0	188	1	1	shared D_800BCCB0	shared D_801295B0	0	0		ro-no
-8012016C	func_8012016C	12	0	0	shared D_800BCCB0	shared D_801295B0	0	1		no
-80120178	func_80120178	48	0	0	shared D_800BCCB0	shared D_801295B0	0	0		no
-801201A8	func_801201A8	28	0	0	shared D_800BCCB0	shared D_801295B0	0	0		no
-801201C4	func_801201C4	60	0	0	shared D_800BCCB0	shared D_801295B0	1	0		no
-80120200	func_80120200	28	1	1	shared D_800BCCB0	shared D_801295B0	0	0		ro-no
-8012021C	func_8012021C	296	0	0	shared D_800BCCB0	shared D_801295B0	0	0		no
-80120344	func_80120344	1288	0	0	shared D_800BCCB0	shared D_801295B0	0	0		no
-8012084C	func_8012084C	264	0	0	shared D_800BCCB0	shared D_801295B0	1	1		no
-80120954	func_80120954	176	0	0	shared D_800BCCB0	shared D_801295B0	1	1		no
-80120A04	func_80120A04	204	0	0	shared D_800BCCC0	-	1	0		no
-80120AD0	func_80120AD0	40	1	1	shared D_800BCCC0	-	0	0		ro-no
+8011F170	load__17GolBoundingVolumeP15GolRenderDevicePCcl	660					4	1		start
+8011F404	readNodes__17GolBoundingVolumeP13GolFileParser	496	0	0	shared D_800BCCB0	shared gBoundingVolumeHeapId	1	1		no
+8011F5F4	readNodesFixed__17GolBoundingVolumeP13GolFileParser	448	0	0	shared D_800BCCB0	shared gBoundingVolumeHeapId	1	1		no
+8011F7B4	rayTest__17GolBoundingVolumeP5Vec3fT1P11GolTriangleT1PlPf	2004	0	0	shared D_800BCCB0	shared gBoundingVolumeHeapId	0	0		no
+8011FF88	computeDepth__17GolBoundingVolume	296	0	0	shared D_800BCCB0	shared gBoundingVolumeHeapId	1	1		no
+801200B0	BoundingVolume_MirrorY	188	1	1	shared D_800BCCB0	shared gBoundingVolumeHeapId	0	0		ro-no
+8012016C	BoundingVolume_SetHeapId	12	0	0	shared D_800BCCB0	shared gBoundingVolumeHeapId	0	1		no
+80120178	dot__7BspNodeP5Vec3f	48	0	0	shared D_800BCCB0	shared gBoundingVolumeHeapId	0	0		no
+801201A8	getNormal__7BspNodeP5Vec3f	28	0	0	shared D_800BCCB0	shared gBoundingVolumeHeapId	0	0		no
+801201C4	setNormalFromInt__7BspNodelll	60	0	0	shared D_800BCCB0	shared gBoundingVolumeHeapId	1	0		no
+80120200	setNormal__7BspNodeP5Vec3f	28	1	1	shared D_800BCCB0	shared gBoundingVolumeHeapId	0	0		ro-no
+8012021C	containsPoint__17GolBoundingVolumeP5Vec3f	296	0	0	shared D_800BCCB0	shared gBoundingVolumeHeapId	0	0		no
+80120344	resolveHit__17GolBoundingVolume	1288	0	0	shared D_800BCCB0	shared gBoundingVolumeHeapId	0	0		no
+8012084C	readFaces__17GolBoundingVolumeP13GolFileParser	264	0	0	shared D_800BCCB0	shared gBoundingVolumeHeapId	1	1		no
+80120954	readVertices__17GolBoundingVolumeP13GolFileParser	176	0	0	shared D_800BCCB0	shared gBoundingVolumeHeapId	1	1		no
+80120A04	release__17GolBoundingVolume	204	0	0	shared D_800BCCC0	-	1	0		no
+80120AD0	reset__17GolBoundingVolume	40	1	1	shared D_800BCCC0	-	0	0		ro-no
 80120AF8	_._17GolBoundingVolume	92	0	0	shared D_800BCCC0	-	1	0		no
 80120B54	__17GolBoundingVolume	64	0	0	shared D_800BCCC0	-	1	0		no
 80120B94	func_80120B94	28	0	0	shared D_800BCCC0	-	1	0		no
-80120BB0	func_80120BB0	12	1	1	-	-	0	0		open
-80120BBC	func_80120BBC	8	0	0	-	-	0	0		no
-80120BC4	func_80120BC4	24	0	0	-	-	0	0		no
-80120BDC	func_80120BDC		0	0	-	-	0	0		no
+80120BB0	getVertices__17GolBoundingVolume	12	1	1	-	-	0	0		open
+80120BBC	getOwnMaterials__17GolBoundingVolume	8	0	0	-	-	0	0		no
+80120BC4	setMaterials__17GolBoundingVolumeP21GolModelMaterialTable	24	0	0	-	-	0	0		no
+80120BDC	isLoaded__17GolBoundingVolume		0	0	-	-	0	0		no

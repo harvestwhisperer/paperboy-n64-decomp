@@ -1,8 +1,8 @@
 #include "common.h"
 #include "types/game.h"
 #include "types/sfx.h"
-#include "types/unk_8004b74c.h"
-#include "types/unk_800B1B40.h"
+#include "types/sound_front_end.h"
+#include "types/game_state.h"
 #include "src/main/tu_4BF70.h"
 #include "src/main/tu_4C060.h"
 #include "src/main/tu_4C370.h"
@@ -12,99 +12,99 @@
 
 // Starts the sound front end: the sound player with the sets "General", the level's two (or
 // "ui" outside a level) and "game", then the music player.
-void Unk_8004B74C::func_8004B460() {
+void SoundFrontEnd::start() {
     char name[8];
     GameSubContext* game;
 
     this->active = 1;
-    game = D_8006AB10;
-    this->sounds = new Unk_8004D350();
-    this->sounds->func_8004D24C();
-    func_8000D270(name, "General");
-    this->sounds->func_8004D22C(name);
-    if (D_801258D0->vfunc8() == 0) {
-        func_8000D270(name, "ui");
-        this->sounds->func_8004D22C(name);
+    game = gGameSubContext;
+    this->sounds = new SfxPlayer();
+    this->sounds->startup();
+    Name8_Copy(name, "General");
+    this->sounds->loadSet(name);
+    if (gGameState->isInGame() == 0) {
+        Name8_Copy(name, "ui");
+        this->sounds->loadSet(name);
     } else {
-        s32 offset = game->unkE4 * sizeof(D_80076B54[0]);
-        if (*((char*)D_80076B54 + offset) != '\0') {
-            this->sounds->func_8004D22C((char*)D_80076B54 + offset);
+        s32 offset = game->unkE4 * sizeof(gLevelSoundSetsA[0]);
+        if (*((char*)gLevelSoundSetsA + offset) != '\0') {
+            this->sounds->loadSet((char*)gLevelSoundSetsA + offset);
         }
-        if (*((char*)D_80076C34 + offset) != '\0') {
-            this->sounds->func_8004D22C((char*)D_80076C34 + offset);
+        if (*((char*)gLevelSoundSetsB + offset) != '\0') {
+            this->sounds->loadSet((char*)gLevelSoundSetsB + offset);
         }
     }
-    func_8000D270(name, "game");
-    this->sounds->func_8004CED4(name);
-    this->music = new Unk_8004BA10();
-    this->music->func_8004B9D8();
+    Name8_Copy(name, "game");
+    this->sounds->loadSounds(name);
+    this->music = new MusicPlayer();
+    this->music->activate();
 }
 
-void Unk_8004B74C::func_8004B594() {
-    this->sounds->func_8004CE60();
+void SoundFrontEnd::stopAllSounds() {
+    this->sounds->stopAll();
 }
 
-s32 Unk_8004B74C::func_8004B5B4() {
+s32 SoundFrontEnd::isPaused() {
     return this->unk4;
 }
 
 // Resumes the sound effects.
-void Unk_8004B74C::func_8004B5C0() {
+void SoundFrontEnd::resume() {
     if (this->unk4 != 0) {
-        this->sounds->func_8004CC2C();
+        this->sounds->resumeAll();
         this->unk4 = 0;
     }
 }
 
 // Pauses the sound effects.
-void Unk_8004B74C::func_8004B5FC() {
+void SoundFrontEnd::pause() {
     if (this->unk4 == 0) {
-        this->sounds->func_8004CC90();
+        this->sounds->pauseAll();
         this->unk4 = 1;
     }
 }
 
 #ifdef NON_MATCHING
 // Per frame: the audio manager, the sound player, the music tempo.
-void Unk_8004B74C::func_8004B63C(s32 arg) {  // differs: this/arg in s0/s1 swapped
-    D_8006AB20->vfunc13();
-    this->sounds->func_8004CF78(arg);
-    this->music->func_8004B770();
+void SoundFrontEnd::update(s32 arg) {  // differs: this/arg in s0/s1 swapped
+    gGameMusic->update();
+    this->sounds->update(arg);
+    this->music->applyTempo();
 }
 #else
-INCLUDE_ASM("src/main/tu_4C060", func_8004B63C);
+INCLUDE_ASM("src/main/tu_4C060", update__13SoundFrontEndl);
 #endif
 
 // Stops and deletes the music player and the sound player.
-void Unk_8004B74C::func_8004B69C() {
+void SoundFrontEnd::shutdown() {
     this->active = 0;
-    this->music->func_8004B9CC();
+    this->music->reset();
     if (this->music != NULL) {
         delete this->music;
     }
     this->music = NULL;
-    this->sounds->func_8004C770();
+    this->sounds->shutdown();
     if (this->sounds != NULL) {
         delete this->sounds;
     }
     this->sounds = NULL;
 }
 
-void Unk_8004B74C::func_8004B700() {
-    this->sounds->func_8004D1C0();
+void SoundFrontEnd::attachListener() {
+    this->sounds->attachListener();
 }
 
-Unk_8004B74C::~Unk_8004B74C() {
-    D_80076B50 = NULL;
+SoundFrontEnd::~SoundFrontEnd() {
+    gSoundFrontEnd = NULL;
 }
 
-Unk_8004B74C::Unk_8004B74C() {
+SoundFrontEnd::SoundFrontEnd() {
     this->active = 0;
     this->unk4 = 0;
     this->sounds = NULL;
     this->music = NULL;
     this->unk10 = 0;
-    D_80076B50 = this;
+    gSoundFrontEnd = this;
 }
 
 // The linker filled the rest of the word after the TU's last literal ("game").

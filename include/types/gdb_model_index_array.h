@@ -17,13 +17,13 @@ class GdbModelIndexArray : public GdbModelIndexArrayBase {
 
     GdbModelIndexArray();
     virtual ~GdbModelIndexArray();
-    virtual void vfunc2(GolFileParser* parser) asm("func_80028380");
-    virtual void func_80016C80() asm("func_800284E4");
-    virtual void func_8002851C(s32 count) asm("func_8002851C");
+    virtual void read(GolFileParser* parser);
+    virtual void free();
+    virtual void allocate(s32 count);
 
-    GdbModelIndexArray::Indices* func_8002863C() asm("func_8002863C");
-    void func_80028648(s32 idx, const GdbModelIndexArray::Indices* src) asm("func_80028648");
-    GdbModelIndexArray::Indices* func_80028680(s32 idx) asm("func_80028680");
+    GdbModelIndexArray::Indices* getTriangles();
+    void setTriangle(s32 idx, const GdbModelIndexArray::Indices* src);
+    GdbModelIndexArray::Indices* getTriangle(s32 idx);
 };
 
 #endif

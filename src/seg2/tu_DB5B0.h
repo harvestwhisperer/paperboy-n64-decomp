@@ -3,13 +3,13 @@
 
 #include "common.h"
 
-class Unk_801133E8;
-struct Unk_801133E8;
+class GroundTable;
+struct GroundTable;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern Unk_801133E8* D_80129050;
+extern GroundTable* gGroundTable;
 #ifdef __cplusplus
 }
 #endif

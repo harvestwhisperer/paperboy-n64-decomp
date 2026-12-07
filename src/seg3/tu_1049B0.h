@@ -5,7 +5,7 @@
 
 extern "C" {
 // The results screen's step: 3 the houses, 4 the other results, 5 done.
-extern s32 D_801482A0;
+extern s32 gResultsStep;
 }
 
 #endif

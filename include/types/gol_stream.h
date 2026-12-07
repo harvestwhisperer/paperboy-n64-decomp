@@ -83,12 +83,12 @@ class RomFile : public GolStream {
     virtual s32 rawReadAsync(void*, s32, s32*);
     virtual s32 rawReadWait();
 
-    static s32 func_80048A30() asm("func_80048A30");
-    s32 func_80048A40(s32, s32, s32, s32) asm("func_80048A40");
-    static s32 func_80048D58(char* path) asm("func_80048D58");
+    static s32 haltReads();
+    s32 openRom(s32, s32, s32, s32);
+    static s32 rawFindFile(char* path);
 };
 
-class Unk_80000AE0 : public RomFile {};
+class GolFile : public RomFile {};
 
 inline void GolStream::resetBufferRange() {
     this->bufferEnd = 0;
@@ -128,36 +128,36 @@ inline u32 GolStream::getFileSize() {
 }
 
 inline void GolStream::setArchives(GolFileSource* arg0, u32 arg1) {
-    D_800763F8 = arg0;
-    D_800763FC = arg1;
+    gGolStreamArchives = arg0;
+    gGolStreamArchiveCount = arg1;
 }
 
 inline GolFileSource* GolStream::getArchives() {
-    return D_800763F8;
+    return gGolStreamArchives;
 }
 
 inline u32 GolStream::getArchiveCount() {
-    return D_800763FC;
+    return gGolStreamArchiveCount;
 }
 
 inline char* GolStream::getSearchPath(s32 index) {
-    return D_80076608[index];
+    return gGolStreamSearchPaths[index];
 }
 
 inline u32 GolStream::getSearchPathCount() {
-    return D_80076400;
+    return gGolStreamSearchPathCount;
 }
 
 inline char* GolStream::getCurrentDir() {
-    return D_80076404;
+    return gGolStreamCurrentDir;
 }
 
 inline void GolStream::setCurrentDir(const char* src) {
     if (src) {
-        strncpy(D_80076404, src, 256);
-        D_80076404[255] = '\0';
+        strncpy(gGolStreamCurrentDir, src, 256);
+        gGolStreamCurrentDir[255] = '\0';
     } else {
-        D_80076404[0] = '\0';
+        gGolStreamCurrentDir[0] = '\0';
     }
 }
 

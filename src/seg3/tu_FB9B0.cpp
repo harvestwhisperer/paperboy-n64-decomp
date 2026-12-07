@@ -1,13 +1,13 @@
 #include "common.h"
-#include "types/unk_80129D60.h"
-#include "types/unk_801346BC.h"
-#include "types/unk_8013419C.h"
+#include "types/cinema_fade.h"
+#include "types/screen_fade_pool.h"
+#include "types/screen_fade.h"
 #include "types/gol_file_parser.h"
 #include "types/render/gol_render_device.h"
 
 // Parses the element's block: duration (0x61), direction (0x62), material name (0x65), colour
 // (0x66) and the common tokens; then looks the material up.
-void Unk_80129D60::func_80133680(GolFileParser* parser, Unk_801299F0* player, Unk_801346BC* pool, GolRenderDevice* dev) {
+void CinemaFade::parseFade(GolFileParser* parser, CinemaScene* player, ScreenFadePool* pool, GolRenderDevice* dev) {
     char name[8];
     u32 token;
 
@@ -42,41 +42,41 @@ void Unk_80129D60::func_80133680(GolFileParser* parser, Unk_801299F0* player, Un
                 color.b = parser->readInt();
                 break;
             default:
-                func_8012D100(parser, player, token);
+                parseModel(parser, player, token);
                 break;
         }
     }
     if (name[0] != '\0') {
-        material = dev->func_800264FC(name);
+        material = dev->findMaterial(name);
     }
 }
 
 // Forgets the fade once it has finished.
-void Unk_80129D60::func_80133830() {
+void CinemaFade::pollFade() {
     if (fade != NULL && !(fade->flags & 1)) {
         fade = NULL;
     }
 }
 
-void Unk_80129D60::vfunc7() {
+void CinemaFade::stop() {
     if (fade != NULL) {
-        pool->func_801344F0(fade);
+        pool->stopFade(fade);
         fade = NULL;
     }
 }
 
-void Unk_80129D60::vfunc2() {
+void CinemaFade::begin() {
     if (flags & 1) {
-        fade = pool->func_80134520(duration, TRUE, material, NULL);
+        fade = pool->startFade(duration, TRUE, material, NULL);
     } else if (flags & 2) {
-        fade = pool->func_80134520(duration, FALSE, material, NULL);
+        fade = pool->startFade(duration, FALSE, material, NULL);
     }
     if (fade != NULL) {
         fade->color = color;
     }
 }
 
-void Unk_80129D60::func_8013391C() {
+void CinemaFade::resetFade() {
     pool = NULL;
     material = NULL;
     fade = NULL;
@@ -86,10 +86,10 @@ void Unk_80129D60::func_8013391C() {
     color.g = 0;
     color.b = 0;
     color.a = 0;
-    func_8012D5A4();
+    reset();
 }
 
-void Unk_80129D60::func_80133958() {
+void CinemaFade::initFade() {
     pool = NULL;
     material = NULL;
     fade = NULL;
@@ -101,11 +101,11 @@ void Unk_80129D60::func_80133958() {
     color.a = 0;
 }
 
-INCLUDE_RODATA("src/seg3/tu_FB9B0", _vt.12Unk_80129D60);
+INCLUDE_RODATA("src/seg3/tu_FB9B0", _vt.10CinemaFade);
 
-Unk_80129D60::Unk_80129D60() {
-    func_80133958();
+CinemaFade::CinemaFade() {
+    initFade();
 }
 
-// The compiler's implicit destructor (_._12Unk_80129D60), emitted with the vtable.
-INCLUDE_ASM("src/seg3/tu_FB9B0", _._12Unk_80129D60);
+// The compiler's implicit destructor (_._10CinemaFade), emitted with the vtable.
+INCLUDE_ASM("src/seg3/tu_FB9B0", _._10CinemaFade);

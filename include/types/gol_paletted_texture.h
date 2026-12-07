@@ -10,15 +10,15 @@ class GolPalettedTexture : public GolTexture {
     /* 0x40 */ GolTexturePalette palette;
 
     virtual ~GolPalettedTexture();
-    GolPaletteBase* vfunc8() asm("func_80026F1C");
-    void vfunc14(GolRenderDevice* ctx, GolSurfaceFormat* pf, s32 w, s32 h) asm("func_80026F68");
-    void vfunc15() asm("func_80026F24");
-    void vfunc16(GolRenderDevice* ctx, GolImgFile* scene) asm("func_800270F0");
+    GolPaletteBase* getPalette();
+    void create(GolRenderDevice* ctx, GolSurfaceFormat* pf, s32 w, s32 h);
+    void destroy();
+    void loadImage(GolRenderDevice* ctx, GolImgFile* scene);
 
-    GolTexturePalette* func_800270E8() asm("func_800270E8");
+    GolTexturePalette* getTexturePalette();
 
-    static void func_80026F10(s32 val) asm("func_80026F10");
-    static s32 func_800270D8() asm("func_800270D8");
+    static void setHeapId(s32 val);
+    static s32 getHeapId();
 };
 
 #endif // GOL_PALETTED_TEXTURE_H

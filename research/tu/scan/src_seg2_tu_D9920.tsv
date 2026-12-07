@@ -1,30 +1,30 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80111540	func_80111540	328					1	0		start
-80111688	func_80111688	432	0	0	align	-	0	0		no
-80111838	func_80111838	536	0	0	align	-	0	0		no
-80111A50	func_80111A50	920	1	1	align	-	7	0		ro-no
-80111DE8	func_80111DE8	396	0	0	align	-	0	0		no
-80111F74	func_80111F74	412	0	0	align	-	1	0		no
-80112110	func_80112110	336	1	1	align	-	0	0		ro-no
-80112260	func_80112260	1012	1	1	align	-	2	0		ro-no
-80112654	func_80112654	452	0	0	ok	-	1	0		no
-80112818	func_80112818	292	0	0	align	-	1	0		no
-8011293C	func_8011293C	424	0	0	align	-	0	0		no
-80112AE4	func_80112AE4	148	0	0	align	-	0	0		no
-80112B78	func_80112B78	16	0	0	align	-	0	0		no
-80112B88	func_80112B88	20	0	0	align	-	0	0		no
-80112B9C	func_80112B9C	68	0	0	align	-	0	0		no
-80112BE0	func_80112BE0	148	1	1	align	-	0	0		ro-no
-80112C74	func_80112C74	48	0	0	align	-	0	0		no
-80112CA4	func_80112CA4	32	0	0	align	-	0	0		no
-80112CC4	func_80112CC4	12	0	0	align	-	0	0		no
-80112CD0	func_80112CD0	28	1	1	align	-	0	0		ro-no
-80112CEC	func_80112CEC	180	0	0	align	-	0	0		no
-80112DA0	func_80112DA0	72	1	1	align	-	0	0		ro-no
-80112DE8	func_80112DE8	168	0	0	align	-	1	0		no
-80112E90	func_80112E90	232	1	1	align	-	0	0		ro-no
-80112F78	func_80112F78	232	0	0	align	-	0	0		no
+80111540	rotateAbout__4PathP5Vec3ff	328					1	0		start
+80111688	updateLengths__4Path	432	0	0	align	-	0	0		no
+80111838	getPointAt__4PathfP5Vec3fUl	536	0	0	align	-	0	0		no
+80111A50	interpolate__4PathUlfP5Vec3f	920	1	1	align	-	7	0		ro-no
+80111DE8	addNodes__4PathUl	396	0	0	align	-	0	0		no
+80111F74	insertNode__4PathUl	412	0	0	align	-	1	0		no
+80112110	removeNodes__4PathUlUl	336	1	1	align	-	0	0		ro-no
+80112260	project__4PathPUcG5Vec3fP5Vec3fT3Pf	1012	1	1	align	-	2	0		ro-no
+80112654	getNodeDirection__4PathUcP5Vec3f	452	0	0	ok	-	1	0		no
+80112818	findNearestNode__4PathP5Vec3f	292	0	0	align	-	1	0		no
+8011293C	climbToNearestNode__4PathUcP5Vec3f	424	0	0	align	-	0	0		no
+80112AE4	getSegmentDirection__4PathUcP5Vec3f	148	0	0	align	-	0	0		no
+80112B78	setNodeFlag__4PathUlUc	16	0	0	align	-	0	0		no
+80112B88	getNodeFlag__4PathUl	20	0	0	align	-	0	0		no
+80112B9C	setNode__4PathUlP5Vec3f	68	0	0	align	-	0	0		no
+80112BE0	getNode__4PathUlP5Vec3f	148	1	1	align	-	0	0		ro-no
+80112C74	getNodeDistance__4PathUlPf	48	0	0	align	-	0	0		no
+80112CA4	grow__4PathUl	32	0	0	align	-	0	0		no
+80112CC4	getTension__4Path	12	0	0	align	-	0	0		no
+80112CD0	setTension__4Pathf	28	1	1	align	-	0	0		ro-no
+80112CEC	setRelative__4PathP5Vec3fl	180	0	0	align	-	0	0		no
+80112DA0	getLength__4Path	72	1	1	align	-	0	0		ro-no
+80112DE8	getPointInSegment__4PathUlfP5Vec3f	168	0	0	align	-	1	0		no
+80112E90	copy__4PathP4Path	232	1	1	align	-	0	0		ro-no
+80112F78	assign__4PathP4Path	232	0	0	align	-	0	0		no
 80113060	func_80113060	8	1	1	align	-	0	0		ro-no
-80113068	func_80113068	128	0	0	align	-	0	0		no
-801130E8	_._12Unk_80113180	152	0	0	align	-	0	0		no
-80113180	__12Unk_80113180		1	1	align	-	2	0		ro-no
+80113068	translate__4PathP5Vec3f	128	0	0	align	-	0	0		no
+801130E8	_._4Path	152	0	0	align	-	0	0		no
+80113180	__4Path		1	1	align	-	2	0		ro-no

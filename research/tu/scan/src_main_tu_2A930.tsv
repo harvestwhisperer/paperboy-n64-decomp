@@ -1,20 +1,20 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80029D30	func_80029D30	268					1	0		start
-80029E3C	func_80029E3C	408	0	0	shared _vt.9N64Camera	-	2	0		no
-80029FD4	func_80029FD4	504	0	0	shared _vt.9N64Camera	-	9	0		no
-8002A1CC	func_8002A1CC	556	0	0	shared _vt.9N64Camera	-	3	0		no
-8002A3F8	func_8002A3F8	552	0	0	shared _vt.9N64Camera	-	2	0		no
-8002A620	func_8002A620	344	1	1	shared _vt.9N64Camera	-	4	1		ro-no
-8002A778	func_8002A778	328	0	0	shared _vt.9N64Camera	-	1	0		no
-8002A8C0	func_8002A8C0	132	1	1	shared _vt.9N64Camera	-	1	0		ro-no
-8002A944	func_8002A944	132	0	0	shared _vt.9N64Camera	-	1	0		no
-8002A9C8	func_8002A9C8	40	0	0	shared _vt.9N64Camera	-	0	0		no
-8002A9F0	func_8002A9F0	264	1	1	shared _vt.9N64Camera	-	1	0		ro-no
-8002AAF8	func_8002AAF8	136	0	0	shared _vt.9N64Camera	-	0	0		no
-8002AB80	func_8002AB80	128	1	1	shared _vt.9N64Camera	-	0	0		ro-no
+80029D30	update__9N64Camera	268					1	0		start
+80029E3C	updateView__9N64Camera	408	0	0	shared _vt.9N64Camera	-	2	0		no
+80029FD4	updateProjection__9N64Camera	504	0	0	shared _vt.9N64Camera	-	9	0		no
+8002A1CC	worldToScreen__9N64CameraPfT1	556	0	0	shared _vt.9N64Camera	-	3	0		no
+8002A3F8	getScaledViewProjMtx__9N64CameraP3MtxfPf	552	0	0	shared _vt.9N64Camera	-	2	0		no
+8002A620	setWindow__9N64CameraP12CameraWindow	344	1	1	shared _vt.9N64Camera	-	4	1		ro-no
+8002A778	worldToView__9N64CameraPfT1	328	0	0	shared _vt.9N64Camera	-	1	0		no
+8002A8C0	getProjectionMatrix__9N64CameraP5Mat4f	132	1	1	shared _vt.9N64Camera	-	1	0		ro-no
+8002A944	getViewMatrix__9N64CameraP5Mat4f	132	0	0	shared _vt.9N64Camera	-	1	0		no
+8002A9C8	prepare__9N64Cameral	40	0	0	shared _vt.9N64Camera	-	0	0		no
+8002A9F0	setViewport__9N64CameraP8Viewport	264	1	1	shared _vt.9N64Camera	-	1	0		ro-no
+8002AAF8	updateVp__9N64Camera	136	0	0	shared _vt.9N64Camera	-	0	0		no
+8002AB80	bindDevice__9N64CameraP15GolRenderDevice	128	1	1	shared _vt.9N64Camera	-	0	0		ro-no
 8002AC00	_._9N64Camera	96	1	1	shared _vt.9N64Camera	-	1	0		ro-no
 8002AC60	__9N64Camera	136	1	1	shared _vt.9N64Camera	-	1	0		ro-no
-8002ACE8	func_8002ACE8	8	0	0	align	-	0	0		no
-8002ACF0	func_8002ACF0	12	1	1	align	-	0	0		ro-no
-8002ACFC	func_8002ACFC	176	0	0	align	-	1	0		no
-8002ADAC	func_8002ADAC		0	0	-	-	0	0		no
+8002ACE8	getVp__9N64Camera	8	0	0	align	-	0	0		no
+8002ACF0	getPerspNorm__9N64Camera	12	1	1	align	-	0	0		ro-no
+8002ACFC	getViewProjMtx__9N64CameraP3Mtx	176	0	0	align	-	1	0		no
+8002ADAC	setPerspNorm__9N64CameraUs		0	0	-	-	0	0		no

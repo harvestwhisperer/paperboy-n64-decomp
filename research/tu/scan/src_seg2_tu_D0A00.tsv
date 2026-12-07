@@ -1,6 +1,6 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80108620	func_80108620	284					1	0		start
-8010873C	_._12Unk_800BB290	36	0	0	shared _vt.12Unk_800BB290	-	1	0		no
-80108760	__12Unk_800BB290	64	1	1	shared _vt.12Unk_800BB290	-	1	0		ro-no
-801087A0	func_801087A0	96	1	1	shared _vt.12Unk_800BB290	-	1	0		ro-no
-80108800	func_80108800		1	1	shared _vt.12Unk_800BB290	-	1	0		ro-no
+80108620	update__14AttachedMotionl	284					1	0		start
+8010873C	_._14AttachedMotion	36	0	0	shared _vt.14AttachedMotion	-	1	0		no
+80108760	__14AttachedMotion	64	1	1	shared _vt.14AttachedMotion	-	1	0		ro-no
+801087A0	begin__14AttachedMotion	96	1	1	shared _vt.14AttachedMotion	-	1	0		ro-no
+80108800	setParam__14AttachedMotionG15MotionState_Arg		1	1	shared _vt.14AttachedMotion	-	1	0		ro-no

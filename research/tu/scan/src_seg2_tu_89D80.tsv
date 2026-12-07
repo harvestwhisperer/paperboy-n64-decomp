@@ -1,7 +1,7 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800C19A0	func_800C19A0	904					11	0		start
-800C1D28	func_800C1D28	8	0	0	shared _vt.12Unk_800B1DD0	-	1	0		no
-800C1D30	func_800C1D30	28	1	1	shared _vt.12Unk_800B1DD0	-	1	0		ro-no
-800C1D4C	func_800C1D4C	240	0	0	shared _vt.12Unk_800B1DD0	-	1	0		no
-800C1E3C	_._12Unk_800B1DD0	36	0	0	shared _vt.12Unk_800B1DD0	-	1	0		no
-800C1E60	__12Unk_800B1DD0		1	1	shared _vt.12Unk_800B1DD0	-	1	0		ro-no
+800C19A0	enter__13FrontEndState	904					11	0		start
+800C1D28	draw__13FrontEndState	8	0	0	shared _vt.13FrontEndState	-	1	0		no
+800C1D30	update__13FrontEndStatel	28	1	1	shared _vt.13FrontEndState	-	1	0		ro-no
+800C1D4C	exit__13FrontEndState	240	0	0	shared _vt.13FrontEndState	-	1	0		no
+800C1E3C	_._13FrontEndState	36	0	0	shared _vt.13FrontEndState	-	1	0		no
+800C1E60	__13FrontEndState		1	1	shared _vt.13FrontEndState	-	1	0		ro-no

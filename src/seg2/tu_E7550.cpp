@@ -2,17 +2,17 @@
 #include "types/gol_bounding_volume.h"
 #include "types/gol_bin_parser.h"
 #include "types/gol_file_parser.h"
-#include "types/unk_800400C0.h"
+#include "types/gol_text_parser.h"
 #include "src/main/tu_7FE0.h"
 #include "src/main/tu_4BF70.h"
 #include "src/main/tu_E2C0.h"
 #include "src/seg2/tu_E7550.h"
 
-s32 D_801295B0 = -1;
-static Vec3f D_80129650;
-static Vec3f D_80129660;
-static Vec3f D_80129670;
-static Vec3f D_80129680;
+s32 gBoundingVolumeHeapId = -1;
+static Vec3f sRayDelta;
+static Vec3f sEdge0;
+static Vec3f sEdge1;
+static Vec3f sHitNormal;
 
 static inline void vec3_sub(Vec3f* out, Vec3f* a, Vec3f* b) {
     out->x = a->x - b->x;
@@ -43,14 +43,14 @@ static inline void vec3_add(Vec3f* a, Vec3f* b, Vec3f* out) {
 }
 
 inline GolBoundingVolume::GolBoundingVolume() {
-    func_80120AD0();
+    reset();
 }
 
 inline GolBoundingVolume::~GolBoundingVolume() {
-    vfunc3();
+    release();
 }
 
-inline void GolBoundingVolume::func_80120AD0() {
+inline void GolBoundingVolume::reset() {
     this->numNodes = 0;
     this->nodes = NULL;
     this->mesh = NULL;
@@ -61,9 +61,9 @@ inline void GolBoundingVolume::func_80120AD0() {
     this->stack = NULL;
 }
 
-void GolBoundingVolume::vfunc2(GolRenderDevice* ctx, const char* path, s32 useBinaryParser) {
+void GolBoundingVolume::load(GolRenderDevice* ctx, const char* path, s32 useBinaryParser) {
     if (this->nodes != NULL) {
-        this->vfunc3();
+        this->release();
     }
     GolFileParser* file;
     if (useBinaryParser) {
@@ -73,7 +73,7 @@ void GolBoundingVolume::vfunc2(GolRenderDevice* ctx, const char* path, s32 useBi
         }
         file->setExtension(".bvb");
     } else {
-        file = new Unk_80001910();
+        file = new GolTrackTextParser();
         if (file == NULL) {
             __assert("", 0, 0, 0);
         }
@@ -90,20 +90,20 @@ void GolBoundingVolume::vfunc2(GolRenderDevice* ctx, const char* path, s32 useBi
                 if (sk->context != NULL) {
                     file->parseError(0x12);
                 }
-                sk->func_80021380(ctx, file);
+                sk->read(ctx, file);
                 break;
             }
             case 0x34:
-                this->func_80120954(file);
+                this->readVertices(file);
                 break;
             case 0x2D:
-                this->func_8012084C(file);
+                this->readFaces(file);
                 break;
             case 0x8B:
-                this->func_8011F404(file);
+                this->readNodes(file);
                 break;
             case 0x8E:
-                this->func_8011F5F4(file);
+                this->readNodesFixed(file);
                 break;
             default:
                 file->parseError(0);
@@ -111,10 +111,10 @@ void GolBoundingVolume::vfunc2(GolRenderDevice* ctx, const char* path, s32 useBi
         }
     }
     if (this->numNodes != 0) {
-        this->depth = this->func_8011FF88();
-        func_8004B3BC(D_801295B0);
+        this->depth = this->computeDepth();
+        Heap_PushId(gBoundingVolumeHeapId);
         this->stack = new BspStackEntry[this->depth];
-        func_8004B390();
+        Heap_PopId();
         if (this->stack == NULL) {
             __assert("", 0, 0, 0);
         }
@@ -123,11 +123,11 @@ void GolBoundingVolume::vfunc2(GolRenderDevice* ctx, const char* path, s32 useBi
     delete file;
 }
 
-inline void GolBoundingVolume::vfunc3() {
+inline void GolBoundingVolume::release() {
     if (this->nodes != NULL) {
         GdbVertexArray* m = this->mesh;
         if (m != NULL) {
-            m->vfunc4();
+            m->free();
             delete this->mesh;
         }
         delete[] this->faces;
@@ -144,25 +144,25 @@ inline void GolBoundingVolume::vfunc3() {
     }
 }
 
-inline void GolBoundingVolume::func_80120954(GolFileParser* file) {
+inline void GolBoundingVolume::readVertices(GolFileParser* file) {
     if (this->mesh != NULL) {
         file->parseError(0x12);
     }
-    func_8004B3BC(D_801295B0);
+    Heap_PushId(gBoundingVolumeHeapId);
     this->mesh = new GdbVertexArray();
-    func_8004B390();
+    Heap_PopId();
     if (this->mesh == NULL) {
         __assert("", 0, 0, 0);
     }
     GdbVertexArray* m = this->mesh;
-    m->vfunc2(file);
+    m->read(file);
 }
 
-inline void GolBoundingVolume::func_8012084C(GolFileParser* file) {
+inline void GolBoundingVolume::readFaces(GolFileParser* file) {
     this->numFaces = file->beginArray();
-    func_8004B3BC(D_801295B0);
+    Heap_PushId(gBoundingVolumeHeapId);
     this->faces = new BspFace[this->numFaces];
-    func_8004B390();
+    Heap_PopId();
     if (this->faces == NULL) {
         __assert("", 0, 0, 0);
     }
@@ -179,13 +179,13 @@ inline void GolBoundingVolume::func_8012084C(GolFileParser* file) {
     file->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-void GolBoundingVolume::func_8011F404(GolFileParser* file) {
+void GolBoundingVolume::readNodes(GolFileParser* file) {
     u32 i;
 
     this->numNodes = file->beginArray();
-    func_8004B3BC(D_801295B0);
+    Heap_PushId(gBoundingVolumeHeapId);
     this->nodes = new BspNode[this->numNodes];
-    func_8004B390();
+    Heap_PopId();
     if (this->nodes == NULL) {
         __assert("", 0, 0, 0);
         i = 0;
@@ -224,7 +224,7 @@ void GolBoundingVolume::func_8011F404(GolFileParser* file) {
     file->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-void GolBoundingVolume::func_8011F5F4(GolFileParser* file) {
+void GolBoundingVolume::readNodesFixed(GolFileParser* file) {
     u32 i;
     u32 j;
     s32 val;
@@ -232,9 +232,9 @@ void GolBoundingVolume::func_8011F5F4(GolFileParser* file) {
     s32 ny;
 
     this->numNodes = file->beginArray();
-    func_8004B3BC(D_801295B0);
+    Heap_PushId(gBoundingVolumeHeapId);
     this->nodes = new BspNode[this->numNodes];
-    func_8004B390();
+    Heap_PopId();
     if (this->nodes == NULL) {
         __assert("", 0, 0, 0);
     }
@@ -262,45 +262,45 @@ void GolBoundingVolume::func_8011F5F4(GolFileParser* file) {
     file->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-inline s32 GolBoundingVolume::func_80120344() {
+inline s32 GolBoundingVolume::resolveHit() {
     Vec3f* endp = &this->end;
     Vec3f* startp = &this->start;
-    D_80129650.x = endp->x - startp->x;
-    D_80129650.y = endp->y - startp->y;
-    D_80129650.z = endp->z - startp->z;
+    sRayDelta.x = endp->x - startp->x;
+    sRayDelta.y = endp->y - startp->y;
+    sRayDelta.z = endp->z - startp->z;
     f32 t = this->distA / (this->distA + this->distB);
     Vec3f* hp = this->hitPoint;
     Vec3f delta;
-    delta.x = D_80129650.x * t;
-    delta.y = D_80129650.y * t;
-    delta.z = D_80129650.z * t;
+    delta.x = sRayDelta.x * t;
+    delta.y = sRayDelta.y * t;
+    delta.z = sRayDelta.z * t;
     hp->x = startp->x + delta.x;
     hp->y = startp->y + delta.y;
     hp->z = startp->z + delta.z;
     BspFace* face = &this->faces[this->hitNode->faceStart];
     BspFace* faceEnd = &face[this->hitNode->faceCount];
     Vec3f* verts = this->mesh->unk4;
-    this->hitNode->getNormal(&D_80129680);
+    this->hitNode->getNormal(&sHitNormal);
     BspFace* bestFace = NULL;
-    this->triData->normal.x = D_80129680.x;
-    this->triData->normal.y = D_80129680.y;
-    this->triData->normal.z = D_80129680.z;
+    this->triData->normal.x = sHitNormal.x;
+    this->triData->normal.y = sHitNormal.y;
+    this->triData->normal.z = sHitNormal.z;
     for (; face < faceEnd; face++) {
         this->triData->v0 = verts[face->v0];
         this->triData->v1 = verts[face->v1];
         this->triData->v2 = verts[face->v2];
         if (tri_contains_point(this->hitPoint, &this->triData->v0)) {
-            vec3_sub(&D_80129660, &this->triData->v0, &this->triData->v1);
-            vec3_sub(&D_80129670, &this->triData->v2, &this->triData->v1);
-            vec3_cross(&D_80129670, &D_80129660, &D_80129680);
-            if (vec3_dot(&D_80129680, &D_80129650) > 0.0f) {
+            vec3_sub(&sEdge0, &this->triData->v0, &this->triData->v1);
+            vec3_sub(&sEdge1, &this->triData->v2, &this->triData->v1);
+            vec3_cross(&sEdge1, &sEdge0, &sHitNormal);
+            if (vec3_dot(&sHitNormal, &sRayDelta) > 0.0f) {
                 bestFace = face;
             } else {
-                vec3_normalize(&D_80129680, &D_80129680);
-                this->triData->normal.x = D_80129680.x;
-                this->triData->normal.y = D_80129680.y;
-                this->triData->normal.z = D_80129680.z;
-                this->triData->d = -vec3_dot(&D_80129680, &this->triData->v0);
+                vec3_normalize(&sHitNormal, &sHitNormal);
+                this->triData->normal.x = sHitNormal.x;
+                this->triData->normal.y = sHitNormal.y;
+                this->triData->normal.z = sHitNormal.z;
+                this->triData->d = -vec3_dot(&sHitNormal, &this->triData->v0);
                 if (this->hitIndex != NULL) {
                     *this->hitIndex = (s32)this->materialTablePtr->entries[face->material];
                 }
@@ -315,11 +315,11 @@ inline s32 GolBoundingVolume::func_80120344() {
         this->triData->v0 = verts[bestFace->v0];
         this->triData->v1 = verts[bestFace->v1];
         this->triData->v2 = verts[bestFace->v2];
-        vec3_normalize(&D_80129680, &D_80129680);
-        this->triData->normal.x = D_80129680.x;
-        this->triData->normal.y = D_80129680.y;
-        this->triData->normal.z = D_80129680.z;
-        this->triData->d = -vec3_dot(&D_80129680, &this->triData->v0);
+        vec3_normalize(&sHitNormal, &sHitNormal);
+        this->triData->normal.x = sHitNormal.x;
+        this->triData->normal.y = sHitNormal.y;
+        this->triData->normal.z = sHitNormal.z;
+        this->triData->d = -vec3_dot(&sHitNormal, &this->triData->v0);
         if (this->hitIndex != NULL) {
             *this->hitIndex = (s32)this->materialTablePtr->entries[bestFace->material];
         }
@@ -331,7 +331,7 @@ inline s32 GolBoundingVolume::func_80120344() {
     return 0;
 }
 
-s32 GolBoundingVolume::func_8011F7B4(Vec3f* start, Vec3f* end, TriData* triData, Vec3f* hitPoint, s32* hitIndex, f32* hitT) {
+s32 GolBoundingVolume::rayTest(Vec3f* start, Vec3f* end, GolTriangle* triData, Vec3f* hitPoint, s32* hitIndex, f32* hitT) {
     this->start = *start;
     this->end = *end;
     this->triData = triData;
@@ -385,7 +385,7 @@ s32 GolBoundingVolume::func_8011F7B4(Vec3f* start, Vec3f* end, TriData* triData,
                 childIndex = node->children[0];
             }
             this->hitNode = node;
-            if (this->func_80120344()) {
+            if (this->resolveHit()) {
                 return 1;
             }
             if (childIndex < 0xFFFE) {
@@ -403,7 +403,7 @@ s32 GolBoundingVolume::func_8011F7B4(Vec3f* start, Vec3f* end, TriData* triData,
     }
 }
 
-inline s32 GolBoundingVolume::func_8012021C(Vec3f* point) {
+inline s32 GolBoundingVolume::containsPoint(Vec3f* point) {
     Vec3f offset;
     BspNode* node;
     Vec3f* verts;
@@ -440,7 +440,7 @@ inline s32 GolBoundingVolume::func_8012021C(Vec3f* point) {
     }
 }
 
-s32 GolBoundingVolume::func_8011FF88() {
+s32 GolBoundingVolume::computeDepth() {
     u16* stack;
     u32 maxDepth;
     u32 depth;
@@ -449,9 +449,9 @@ s32 GolBoundingVolume::func_8011FF88() {
     u32 next;
     BspNode* node;
 
-    func_8004B3BC(D_801295B0);
+    Heap_PushId(gBoundingVolumeHeapId);
     stack = new u16[this->numNodes];
-    func_8004B390();
+    Heap_PopId();
     if (stack == NULL) {
         __assert("", 0, 0, 0);
         maxDepth = 0;
@@ -497,7 +497,7 @@ s32 GolBoundingVolume::func_8011FF88() {
     return maxDepth + 1;
 }
 
-void func_801200B0(GolBoundingVolume* self) {
+void BoundingVolume_MirrorY(GolBoundingVolume* self) {
     u32 i;
     Vec3f* verts;
     u16 a;
@@ -523,8 +523,8 @@ void func_801200B0(GolBoundingVolume* self) {
     }
 }
 
-void func_8012016C(s32 heapId) {
-    D_801295B0 = heapId;
+void BoundingVolume_SetHeapId(s32 heapId) {
+    gBoundingVolumeHeapId = heapId;
 }
 
 inline void BspNode::setNormal(Vec3f* in) {

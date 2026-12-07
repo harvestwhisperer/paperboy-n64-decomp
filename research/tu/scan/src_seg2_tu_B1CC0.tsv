@@ -1,25 +1,25 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800E98E0	func_800E98E0	384					5	0		start
-800E9A60	func_800E9A60	276	1	1	shared _vt.12Unk_800B7DD8	-	0	0		ro-no
-800E9B74	func_800E9B74	72	0	0	shared _vt.12Unk_800B7DD8	-	1	0		no
-800E9BBC	_._12Unk_800B7DD8	36	0	0	shared _vt.12Unk_800B7DD8	-	1	0		no
-800E9BE0	__12Unk_800B7DD8	52	1	1	shared _vt.12Unk_800B7DD8	-	1	0		ro-no
-800E9C14	func_800E9C14	28	0	0	shared _vt.12Unk_800B7DD8	-	1	0		no
-800E9C30	func_800E9C30	208	1	1	shared _vt.12Unk_800B7DD8	-	0	0		ro-no
-800E9D00	func_800E9D00	128	1	1	shared _vt.12Unk_800B7DD8	-	1	0		ro-no
-800E9D80	func_800E9D80	60	1	1	shared _vt.12Unk_800B7DD8	-	1	0		ro-no
-800E9DBC	func_800E9DBC	8	0	0	shared _vt.12Unk_800B7DD8	-	0	0		no
-800E9DC4	func_800E9DC4	8	0	0	shared _vt.12Unk_800B7DD8	-	1	0		no
-800E9DCC	func_800E9DCC	8	0	0	shared _vt.12Unk_800B7DD8	-	1	0		no
-800E9DD4	func_800E9DD4	8	0	0	shared _vt.12Unk_800B7DD8	-	1	0		no
-800E9DDC	func_800E9DDC	8	0	0	shared _vt.12Unk_800B7DD8	-	1	0		no
-800E9DE4	func_800E9DE4	8	0	0	shared _vt.12Unk_800B7DD8	-	1	0		no
-800E9DEC	func_800E9DEC	8	0	0	shared _vt.12Unk_800B7DD8	-	1	0		no
-800E9DF4	func_800E9DF4	8	0	0	shared _vt.12Unk_800B7DD8	-	1	0		no
-800E9DFC	func_800E9DFC	8	0	0	shared _vt.12Unk_800B7DD8	-	1	0		no
-800E9E04	func_800E9E04	8	0	0	shared _vt.12Unk_800B7DD8	-	1	0		no
-800E9E0C	func_800E9E0C	8	0	0	shared _vt.12Unk_800B7DD8	-	1	0		no
-800E9E14	func_800E9E14	8	0	0	shared _vt.12Unk_800B7DD8	-	1	0		no
-800E9E1C	func_800E9E1C	8	0	0	shared _vt.12Unk_800B7DD8	-	1	0		no
-800E9E24	func_800E9E24	8	0	0	shared _vt.12Unk_800B7DD8	-	1	0		no
-800E9E2C	func_800E9E2C		0	0	shared _vt.12Unk_800B7DD8	-	1	0		no
+800E98E0	render__9UiCaption	384					5	0		start
+800E9A60	updateBlink__9UiCaptionlP19ObjectRecord_Props5	276	1	1	shared _vt.9UiCaption	-	0	0		ro-no
+800E9B74	focusIn__9UiCaption	72	0	0	shared _vt.9UiCaption	-	1	0		no
+800E9BBC	_._9UiCaption	36	0	0	shared _vt.9UiCaption	-	1	0		no
+800E9BE0	__9UiCaption	52	1	1	shared _vt.9UiCaption	-	1	0		ro-no
+800E9C14	release__9UiCaption	28	0	0	shared _vt.9UiCaption	-	1	0		no
+800E9C30	updateScroll__9UiCaptionlP19ObjectRecord_Props5	208	1	1	shared _vt.9UiCaption	-	0	0		ro-no
+800E9D00	advance__9UiCaptionl	128	1	1	shared _vt.9UiCaption	-	1	0		ro-no
+800E9D80	reset__9UiCaption	60	1	1	shared _vt.9UiCaption	-	1	0		ro-no
+800E9DBC	setElapsed__9UiCaptionl	8	0	0	shared _vt.9UiCaption	-	0	0		no
+800E9DC4	func_800E9DC4	8	0	0	shared _vt.9UiCaption	-	1	0		no
+800E9DCC	func_800E9DCC	8	0	0	shared _vt.9UiCaption	-	1	0		no
+800E9DD4	func_800E9DD4	8	0	0	shared _vt.9UiCaption	-	1	0		no
+800E9DDC	func_800E9DDC	8	0	0	shared _vt.9UiCaption	-	1	0		no
+800E9DE4	releaseUp__9UiCaption	8	0	0	shared _vt.9UiCaption	-	1	0		no
+800E9DEC	pressUp__9UiCaption	8	0	0	shared _vt.9UiCaption	-	1	0		no
+800E9DF4	releaseDown__9UiCaption	8	0	0	shared _vt.9UiCaption	-	1	0		no
+800E9DFC	pressDown__9UiCaption	8	0	0	shared _vt.9UiCaption	-	1	0		no
+800E9E04	releaseLeft__9UiCaption	8	0	0	shared _vt.9UiCaption	-	1	0		no
+800E9E0C	releaseRight__9UiCaption	8	0	0	shared _vt.9UiCaption	-	1	0		no
+800E9E14	pressLeft__9UiCaption	8	0	0	shared _vt.9UiCaption	-	1	0		no
+800E9E1C	pressRight__9UiCaption	8	0	0	shared _vt.9UiCaption	-	1	0		no
+800E9E24	select__9UiCaption	8	0	0	shared _vt.9UiCaption	-	1	0		no
+800E9E2C	focusOut__9UiCaption		0	0	shared _vt.9UiCaption	-	1	0		no

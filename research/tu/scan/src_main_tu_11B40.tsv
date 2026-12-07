@@ -1,26 +1,26 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80010F40	func_80010F40	472					4	0		start
-80011118	func_80011118	308	0	0	shared D_80000EE0	-	2	1		no
-8001124C	func_8001124C	384	0	0	shared D_80000EE0	shared D_8006F600	2	1		no
-800113CC	func_800113CC	308	0	0	shared _vt.12Unk_80000EF0	shared D_8006F600	0	0		no
-80011500	func_80011500	12	1	1	shared _vt.12Unk_80000EF0	shared D_8006F600	0	1		ro-no
-8001150C	func_8001150C	104	0	0	shared _vt.12Unk_80000EF0	-	1	0		no
-80011574	_._12Unk_80000FA0	84	0	0	shared _vt.12Unk_80000EF0	-	1	0		no
-800115C8	__12Unk_80000FA0	76	0	0	shared _vt.12Unk_80000EF0	-	1	0		no
-80011614	_._12Unk_80000EF0	28	0	0	shared _vt.12Unk_80000EF0	-	1	0		no
-80011630	func_80011630	56	1	1	-	-	0	0		open
-80011668	func_80011668	64	0	0	-	-	0	0		no
-800116A8	func_800116A8	40	0	0	-	-	0	0		no
-800116D0	func_800116D0	60	1	1	-	-	0	0		open
-8001170C	func_8001170C	40	0	0	-	-	0	0		no
-80011734	func_80011734	40	0	0	-	-	0	0		no
-8001175C	func_8001175C	40	0	0	-	-	0	0		no
-80011784	func_80011784	40	0	0	-	-	0	0		no
-800117AC	func_800117AC	8	0	0	-	-	0	0		no
-800117B4	func_800117B4	12	0	0	-	-	0	0		no
-800117C0	func_800117C0	24	1	1	-	-	0	0		open
-800117D8	func_800117D8	80	0	0	-	-	0	0		no
-80011828	func_80011828	28	0	0	-	-	0	0		no
-80011844	func_80011844	32	0	0	-	-	0	0		no
-80011864	func_80011864	12	0	0	-	-	0	0		no
-80011870	func_80011870		1	1	-	-	0	0		open
+80010F40	load__17GolAnimationTablePCcl	472					4	0		start
+80011118	readTracks__17GolAnimationTableP13GolFileParser	308	0	0	shared D_80000EE0	-	2	1		no
+8001124C	readAnims__17GolAnimationTableP13GolFileParser	384	0	0	shared D_80000EE0	shared gAnimationTableHeap	2	1		no
+800113CC	mirrorY__17GolAnimationTable	308	0	0	shared _vt.22GolAnimationTextParser	shared gAnimationTableHeap	0	0		no
+80011500	AnimationTable_SetHeap	12	1	1	shared _vt.22GolAnimationTextParser	shared gAnimationTableHeap	0	1		ro-no
+8001150C	clear__17GolAnimationTable	104	0	0	shared _vt.22GolAnimationTextParser	-	1	0		no
+80011574	_._17GolAnimationTable	84	0	0	shared _vt.22GolAnimationTextParser	-	1	0		no
+800115C8	__17GolAnimationTable	76	0	0	shared _vt.22GolAnimationTextParser	-	1	0		no
+80011614	_._22GolAnimationTextParser	28	0	0	shared _vt.22GolAnimationTextParser	-	1	0		no
+80011630	getAnimPos__17GolAnimationTablelPf	56	1	1	-	-	0	0		open
+80011668	getBounds__17GolAnimationTablelP5Vec3fPf	64	0	0	-	-	0	0		no
+800116A8	getSpeed__17GolAnimationTablel	40	0	0	-	-	0	0		no
+800116D0	getVelocity__17GolAnimationTablelP5Vec3f	60	1	1	-	-	0	0		open
+8001170C	getWrapFrames__17GolAnimationTablel	40	0	0	-	-	0	0		no
+80011734	getNumFrames__17GolAnimationTablel	40	0	0	-	-	0	0		no
+8001175C	getFrameCount__17GolAnimationTablel	40	0	0	-	-	0	0		no
+80011784	getLastFrame__17GolAnimationTablel	40	0	0	-	-	0	0		no
+800117AC	getTrackData__17GolAnimationTable	8	0	0	-	-	0	0		no
+800117B4	getTrackCount__17GolAnimationTable	12	0	0	-	-	0	0		no
+800117C0	getTrack__17GolAnimationTablel	24	1	1	-	-	0	0		open
+800117D8	findAnimIndex__17GolAnimationTablePCc	80	0	0	-	-	0	0		no
+80011828	findAnim__17GolAnimationTablePCc	28	0	0	-	-	0	0		no
+80011844	getAnim__17GolAnimationTablel	32	0	0	-	-	0	0		no
+80011864	getAnimCount__17GolAnimationTable	12	0	0	-	-	0	0		no
+80011870	isLoaded__17GolAnimationTable		1	1	-	-	0	0		open

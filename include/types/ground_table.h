@@ -1,0 +1,41 @@
+#ifndef GROUND_TABLE_H
+#define GROUND_TABLE_H
+
+#include "common.h"
+
+// One entry of the gGroundTable table, read by Pgb_Read (tu_8F360): two names and
+// parameters the file's tags 40-47 set; materials are linked to the entry of their name
+// (tu_E0080).
+struct GroundType {
+    /* 0x00 */ s32 unk0;
+    /* 0x04 */ f32 unk4;
+    /* 0x08 */ f32 unk8;
+    /* 0x0C */ f32 unkC;
+    /* 0x10 */ char name[8];
+    /* 0x18 */ char name2[8];
+    /* 0x20 */ s32 unk20;
+    /* 0x24 */ f32 unk24;
+    /* 0x28 */ f32 unk28;
+
+    GroundType();
+};
+SIZE_ASSERT(GroundType, 0x2C);
+
+// A table of `count` GroundType entries, found by index or by name; one instance
+// (gGroundTable).
+class GroundTable {
+  public:
+    /* 0x00 */ u32 count;
+    /* 0x04 */ GroundType* entries;
+
+    GroundTable();
+    ~GroundTable();
+    GroundType* getEntry(u32 index);
+    GroundType* findByName(const char* name);
+    void freeEntries();
+    void allocEntries(u32 count);
+    void load(const char* path);
+};
+SIZE_ASSERT(GroundTable, 0x8);
+
+#endif

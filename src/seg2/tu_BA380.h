@@ -3,14 +3,14 @@
 
 #include "common.h"
 
-class Unk_800B8730;
+class GameObjectManager;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 extern const char D_800B86C0[];
 extern const char D_800B871C[];
-Unk_800B8730* func_800F46A8();
+GameObjectManager* GameObjectManager_Get();
 #ifdef __cplusplus
 }
 #endif

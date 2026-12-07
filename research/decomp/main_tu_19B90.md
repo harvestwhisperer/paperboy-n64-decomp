@@ -2,29 +2,29 @@
 
 ## Summary
 - Purpose: the second half of `GolFontBase` (`tu_18120` builds, measures and draws): clip a
-  glyph (`func_80018F90`), the heap-id setter (`func_80019080`, `D_8006F620`), the glyph
-  comparator for `qsort` (`func_8001908C`), draw a `GolString` / C string in runs of 0x80
-  glyphs (`func_800190B8`, `func_80019250`), binary-search a character (`func_80019398`),
-  measure a C string / `GolString` (`func_80019408`, `func_80019520`), the column readers
-  (`func_80019648`, `func_80019724`, `func_80019800`), `vfunc9`, the font setup
-  (`func_80019924`…`func_80019CDC`: name, colours, character set), destructor, constructor and
+  glyph (`Font_ClipGlyph`), the heap-id setter (`Font_SetHeap`, `gFontHeap`), the glyph
+  comparator for `qsort` (`Font_CompareGlyphs`), draw a `GolString` / C string in runs of 0x80
+  glyphs (`drawString__11GolFontBaseP9GolStringP15GolRenderDevicellffP7GolRectl`, `drawCString__11GolFontBasePUcP15GolRenderDevicellffP7GolRectl`), binary-search a character (`findGlyph__11GolFontBaseUs`),
+  measure a C string / `GolString` (`measureCString__11GolFontBasePUcPlT2`, `measureString__11GolFontBaseP9GolStringPlT2`), the column readers
+  (`countSeparatorColumns__11GolFontBasePlPUcll`, `countGlyphColumns__11GolFontBasePlPUcll`, `readReferenceColumn__11GolFontBasePlPUcl`), `vfunc9`, the font setup
+  (`allocGlyphs__11GolFontBasel`…`reset__11GolFontBase`: name, colours, character set), destructor, constructor and
   accessors. `tu_18120` has inlined copies of several of them (see its notes), so they are
   most likely inline methods of the class's header with this TU as its
   `#pragma implementation`.
-- Strings, data: none of its own (`D_8006F620`..`D_8006F628`, `D_8008CA90` are `tu_18120`'s).
+- Strings, data: none of its own (`gFontHeap`..`gDefaultCharSet`, `gGlyphIndexBuf` are `tu_18120`'s).
 - Types: `GolFontBase` (`include/types/gol_font_base.h`).
 - Versions: identical.
 
 ## Functions (ROM order)
 | Function | What | Status |
 |---|---|---|
-| `func_80018F90` | clip a glyph's rectangles (scaled) | matching |
-| `func_80019080`, `func_8001908C` | set the heap id; glyph comparator | matching |
-| `func_800190B8`, `func_80019250` | draw a `GolString` / C string | matching |
-| `func_80019398` | binary search for a character | matching |
-| `func_80019408`, `func_80019520` | measure a C string / `GolString` | NON_MATCHING tier 1 |
-| `func_80019648`, `func_80019724` | count separator / glyph columns | NON_MATCHING tier 1 |
-| `func_80019800`…`func_80019E48` | column reader, reset, setup, ctor/dtor, accessors | matching |
+| `Font_ClipGlyph` | clip a glyph's rectangles (scaled) | matching |
+| `Font_SetHeap`, `Font_CompareGlyphs` | set the heap id; glyph comparator | matching |
+| `drawString__11GolFontBaseP9GolStringP15GolRenderDevicellffP7GolRectl`, `drawCString__11GolFontBasePUcP15GolRenderDevicellffP7GolRectl` | draw a `GolString` / C string | matching |
+| `findGlyph__11GolFontBaseUs` | binary search for a character | matching |
+| `measureCString__11GolFontBasePUcPlT2`, `measureString__11GolFontBaseP9GolStringPlT2` | measure a C string / `GolString` | NON_MATCHING tier 1 |
+| `countSeparatorColumns__11GolFontBasePlPUcll`, `countGlyphColumns__11GolFontBasePlPUcll` | count separator / glyph columns | NON_MATCHING tier 1 |
+| `readReferenceColumn__11GolFontBasePlPUcl`…`setFlags__11GolFontBaseUs` | column reader, reset, setup, ctor/dtor, accessors | matching |
 
 ## Open questions
 - Header-inline form: once `findGlyph`/`clipGlyph`/`drawString`/`glyphWidth` are inline

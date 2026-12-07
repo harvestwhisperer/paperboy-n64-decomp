@@ -1,7 +1,7 @@
 #include "common.h"
 #include "types/audio.h"
 
-Unk_8003C700::Unk_8003C700() {
+SoundListener::SoundListener() {
     this->pos.x = 0.0f;
     this->pos.y = 0.0f;
     this->pos.z = 0.0f;

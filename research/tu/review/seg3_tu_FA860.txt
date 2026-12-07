@@ -1,14 +1,14 @@
 # src/seg3/tu_FA860  us rom FA860-FAC90  vram 80132530-80132960  10 functions
 # rodata: 4 labels 80129C10-80129C80
-# table _vt.12Unk_80129C10 (tu_FA860, 7 ptrs): _._12Unk_80129C10 func_80132530 func_80132660  + elsewhere tu_F5430:4
+# table _vt.11CinemaSound (tu_FA860, 7 ptrs): _._11CinemaSound begin__11CinemaSound stop__11CinemaSound  + elsewhere tu_F5430:4
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_80132530 | 80132530 | 0xD4 | - | - | tbl:_vt.12Unk_80129C10 | - | - | 0 | - | - | -
-no | func_80132604 | 80132604 | 0x5C | - | - | tu_F5C80:1 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_80129C10 da:- | func_80132660 | 80132660 | 0x4C | - | - | tbl:_vt.12Unk_80129C10 | - | - | 0 | - | - | -
-no | func_801326AC | 801326AC | 0x40 | - | func_80132800 | - | - | tu_F5430 | 1 | - | - | -
-no | func_801326EC | 801326EC | 0x114 | - | func_80132800 | tu_FAC90:1 | - | tu_46B40 | 1 | - | - | -
-ro-no ro:shared _vt.12Unk_80129C10 da:- | func_80132800 | 80132800 | 0xD0 | - | - | tu_F5C80:1 | func_801326AC func_801326EC | tu_46B40 | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_80129C10 da:- | func_801328D0 | 801328D0 | 0x2C | - | __12Unk_80129C10 | tu_FAC90:2 | - | - | 1 | - | - | -
-no | __12Unk_80129C10 | 801328FC | 0x3C | - | - | tu_F5C80:1 tu_FAC90:1 | func_801328D0 | tu_F5430 | 1 | - | - | -
-no | func_80132938 | 80132938 | 0xC | - | - | - | - | - | 0 | - | - | 2: tu_17910 tu_E8FD0
-no | _._12Unk_80129C10 | 80132944 | 0x1C | - | - | tbl:_vt.12Unk_80129C10 | - | tu_F5430 | 0 | - | - | 4: tu_FA220 tu_FAC90 tu_FB9B0 tu_FBD10
+START | begin__11CinemaSound | 80132530 | 0xD4 | - | - | tbl:_vt.11CinemaSound | - | - | 0 | - | - | -
+no | update__11CinemaSound | 80132604 | 0x5C | - | - | tu_F5C80:1 | - | - | 0 | - | - | -
+ro-no ro:shared _vt.11CinemaSound da:- | stop__11CinemaSound | 80132660 | 0x4C | - | - | tbl:_vt.11CinemaSound | - | - | 0 | - | - | -
+no | resetSound__11CinemaSound | 801326AC | 0x40 | - | parseSound__11CinemaSoundP13GolFileParserP11CinemaScene | - | - | tu_F5430 | 1 | - | - | -
+no | parseSoundToken__11CinemaSoundP13GolFileParserP11CinemaScenel | 801326EC | 0x114 | - | parseSound__11CinemaSoundP13GolFileParserP11CinemaScene | tu_FAC90:1 | - | tu_46B40 | 1 | - | - | -
+ro-no ro:shared _vt.11CinemaSound da:- | parseSound__11CinemaSoundP13GolFileParserP11CinemaScene | 80132800 | 0xD0 | - | - | tu_F5C80:1 | resetSound__11CinemaSound parseSoundToken__11CinemaSoundP13GolFileParserP11CinemaScenel | tu_46B40 | 0 | - | - | -
+ro-no ro:shared _vt.11CinemaSound da:- | initSound__11CinemaSound | 801328D0 | 0x2C | - | __11CinemaSound | tu_FAC90:2 | - | - | 1 | - | - | -
+no | __11CinemaSound | 801328FC | 0x3C | - | - | tu_F5C80:1 tu_FAC90:1 | initSound__11CinemaSound | tu_F5430 | 1 | - | - | -
+no | hasBank__11CinemaSound | 80132938 | 0xC | - | - | - | - | - | 0 | - | - | 2: tu_17910 tu_E8FD0
+no | _._11CinemaSound | 80132944 | 0x1C | - | - | tbl:_vt.11CinemaSound | - | tu_F5430 | 0 | - | - | 4: tu_FA220 tu_FAC90 tu_FB9B0 tu_FBD10

@@ -6,19 +6,19 @@ extern "C" {
 #include "types/gol_model_base.h"
 #include "types/gol_bin_parser.h"
 #include "types/gol_file_parser.h"
-#include "types/unk_800400C0.h"
+#include "types/gol_text_parser.h"
 #include "src/main/tu_23450.h"
 #include "src/main/tu_4BF70.h"
 #include "src/main/tu_7FE0.h"
 #include "src/main/tu_E2C0.h"
 
-s32 D_80070B20 = -1;
+s32 gModelHeap = -1;
 
-void GolModelBase::vfunc8(GolRenderDevice* ctx, const char* path, s32 useBinaryParser) {
+void GolModelBase::load(GolRenderDevice* ctx, const char* path, s32 useBinaryParser) {
     GolFileParser* file;
 
     if (this->unk20 != NULL) {
-        this->vfunc10();
+        this->free();
     }
 
     if (useBinaryParser) {
@@ -28,7 +28,7 @@ void GolModelBase::vfunc8(GolRenderDevice* ctx, const char* path, s32 useBinaryP
         }
         file->setExtension(".gdb");
     } else {
-        file = new Unk_80001BF8();
+        file = new GolModelTextParser();
         if (file == NULL) {
             __assert("", NULL, 0, NULL);
         }
@@ -46,31 +46,31 @@ void GolModelBase::vfunc8(GolRenderDevice* ctx, const char* path, s32 useBinaryP
                 if (this->materialTable.context != NULL) {
                     file->parseError(0x12);
                 }
-                this->materialTable.func_80021380(ctx, file);
+                this->materialTable.read(ctx, file);
                 break;
             case 0x28:
-                this->vfunc4(file);
+                this->readUvVertices(file);
                 break;
             case 0x2A:
-                this->vfunc5(file);
+                this->readColorVertices(file);
                 break;
             case 0x29:
-                this->vfunc6(file);
+                this->readNormalVertices(file);
                 break;
             case 0x2D:
-                this->vfunc2(file);
+                this->readIndices(file);
                 break;
             case 0x2E:
                 if (this->unk20 != NULL) {
                     file->parseError(0x12);
                 }
-                this->vfunc1(file);
+                this->readCommands(file);
                 break;
             case 0x33:
                 this->unk40 = file->readFloat();
                 break;
             case 0x34:
-                this->vfunc3(file);
+                this->readVertices(file);
                 break;
             default:
                 file->parseError(0);
@@ -79,7 +79,7 @@ void GolModelBase::vfunc8(GolRenderDevice* ctx, const char* path, s32 useBinaryP
     }
 
     if (this->unkC != NULL) {
-        this->vfunc15(&this->unk24, &this->unk30, this->unk40);
+        this->computeBounds(&this->unk24, &this->unk30, this->unk40);
     }
 
     file->close();
@@ -88,9 +88,9 @@ void GolModelBase::vfunc8(GolRenderDevice* ctx, const char* path, s32 useBinaryP
     }
 }
 
-void GolModelBase::vfunc10() {
+void GolModelBase::free() {
     if (this->unk10 != NULL) {
-        this->unk10->vfunc4();
+        this->unk10->free();
         if (this->unk10 != NULL) {
             delete this->unk10;
         }
@@ -102,7 +102,7 @@ void GolModelBase::vfunc10() {
         this->unk18 = NULL;
     }
     if (this->unk14 != NULL) {
-        this->unk14->func_80016C80();
+        this->unk14->free();
         if (this->unk14 != NULL) {
             delete this->unk14;
         }
@@ -112,11 +112,11 @@ void GolModelBase::vfunc10() {
         delete[] this->unk20;
         this->unk20 = NULL;
     }
-    this->materialTable.func_80021680();
+    this->materialTable.free();
     this->unk1C = 0;
 }
 
-void GolModelBase::vfunc1(GolFileParser* file) {
+void GolModelBase::readCommands(GolFileParser* file) {
     s32 refStack[10];
     u32 loopIdx;
     s32 cmdIdx;
@@ -129,9 +129,9 @@ void GolModelBase::vfunc1(GolFileParser* file) {
     s32 arrayCount = file->beginArray();
     this->unk1C = arrayCount;
 
-    func_8004B3BC(D_80070B20);
+    Heap_PushId(gModelHeap);
     this->unk20 = new u32[this->unk1C];
-    func_8004B390();
+    Heap_PopId();
 
     if (this->unk20 == NULL) {
         __assert("", NULL, 0, NULL);
@@ -233,7 +233,7 @@ void GolModelBase::vfunc1(GolFileParser* file) {
     }
 }
 
-void func_80023000(GolModelBase* self) {
+void GolModelBase_ComputePlanes(GolModelBase* self) {
     Vec3f edge1;
     Vec3f edge2;
     Vec3f normal;
@@ -246,9 +246,9 @@ void func_80023000(GolModelBase* self) {
         delete[] self->unk18;
     }
 
-    func_8004B3BC(D_80070B20);
-    self->unk18 = new PlatypusPlane[self->unk14->unk0];
-    func_8004B390();
+    Heap_PushId(gModelHeap);
+    self->unk18 = new GolFacePlane[self->unk14->unk0];
+    Heap_PopId();
 
     if (self->unk18 == NULL) {
         __assert("", NULL, 0, NULL);
@@ -306,7 +306,7 @@ void func_80023000(GolModelBase* self) {
 
                     vec3_normalize(&normal, &normal);
 
-                    PlatypusPlane* plane = &self->unk18[faceIdx];
+                    GolFacePlane* plane = &self->unk18[faceIdx];
                     plane->normal.x = normal.x;
                     plane->normal.y = normal.y;
                     plane->normal.z = normal.z;
@@ -324,7 +324,7 @@ void func_80023000(GolModelBase* self) {
     }
 }
 
-void GolModelBase::vfunc15(Vec3f* center, f32* radius, f32 scale) {
+void GolModelBase::computeBounds(Vec3f* center, f32* radius, f32 scale) {
     Vec3f bmin;
     Vec3f bmax;
     Vec3f tmpVec;
@@ -355,7 +355,7 @@ void GolModelBase::vfunc15(Vec3f* center, f32* radius, f32 scale) {
             startIdx = cmd & 0xFFFF;
             endIdx = startIdx + n;
             for (; startIdx < endIdx; startIdx++) {
-                this->unkC->vfunc6(startIdx, &tmpVec);
+                this->unkC->getPosition(startIdx, &tmpVec);
                 if (tmpVec.x < bmin.x)
                     bmin.x = tmpVec.x;
                 if (tmpVec.x > bmax.x)
@@ -396,7 +396,7 @@ void GolModelBase::vfunc15(Vec3f* center, f32* radius, f32 scale) {
                 endIdx = startIdx + n;
                 for (; startIdx < endIdx; startIdx++) {
                     f32 dx, dy, dz, distSq;
-                    this->unkC->vfunc6(startIdx, &tmpVec);
+                    this->unkC->getPosition(startIdx, &tmpVec);
                     dx = tmpVec.x - center->x;
                     dy = tmpVec.y - center->y;
                     dz = tmpVec.z - center->z;
@@ -421,25 +421,25 @@ void GolModelBase::vfunc15(Vec3f* center, f32* radius, f32 scale) {
     }
 }
 
-void func_80023638(GolModelBase* self) {
+void GolModelBase_MirrorY(GolModelBase* self) {
     GdbModelIndexArray* faces = NULL;
     GdbVertexArray* verts = NULL;
     u32 count;
     u32 i;
-    self->vfunc11(&verts);
+    self->getVertexArray(&verts);
     count = verts->unk0;
     i = 0;
     if (count != 0) {
         do {
             Vec3f tmp;
-            verts->vfunc6(i, &tmp);
+            verts->getPosition(i, &tmp);
             tmp.y = -tmp.y;
-            verts->vfunc10(i, &tmp);
+            verts->setPosition(i, &tmp);
             i++;
         } while (i < count);
     }
-    self->vfunc12(1, 1);
-    self->vfunc13(&faces);
+    self->markDirtyAndBound(1, 1);
+    self->getIndexArray(&faces);
     count = faces->unk0;
     i = 0;
     while (1) {
@@ -453,81 +453,81 @@ void func_80023638(GolModelBase* self) {
         entry->unk3 = a;
         i++;
     }
-    self->vfunc14(1);
+    self->markDirty(1);
 }
 
-void func_8002377C(s32 arg0) {
-    D_80070B20 = arg0;
+void GolModelBase_SetHeap(s32 arg0) {
+    gModelHeap = arg0;
 }
 
 void GolModelBase::vfunc17() {
-    this->unkC->vfunc15();
+    this->unkC->restoreColors();
 }
 
-void GolModelBase::vfunc16(PotorooTruffle* op) {
-    this->unkC->vfunc14(op);
+void GolModelBase::vfunc16(VertexColorAdjust* op) {
+    this->unkC->adjustColors(op);
 }
 
-void GolModelBase::vfunc3(GolFileParser* file) {
+void GolModelBase::readVertices(GolFileParser* file) {
     if (this->unk10 != NULL) {
         file->parseError(0x12);
     }
-    func_8004B3BC(D_80070B20);
+    Heap_PushId(gModelHeap);
     GdbVertexArray* p = new GdbVertexArray();
     this->unk10 = p;
     this->unkC = p;
-    func_8004B390();
+    Heap_PopId();
     if (this->unk10 == NULL) {
         __assert("", NULL, 0, NULL);
     }
-    this->unk10->vfunc2(file);
+    this->unk10->read(file);
 }
 
-void GolModelBase::vfunc14(s32 flags) {
+void GolModelBase::markDirty(s32 flags) {
     this->unk44 |= flags;
 }
 
-void GolModelBase::vfunc13(GdbModelIndexArray** out) {
+void GolModelBase::getIndexArray(GdbModelIndexArray** out) {
     *out = this->unk14;
 }
 
-void GolModelBase::vfunc12(s32 flags, s32 update) {
+void GolModelBase::markDirtyAndBound(s32 flags, s32 update) {
     this->unk44 |= flags;
     if (update != 0) {
-        this->vfunc15(&this->unk24, &this->unk30, this->unk40);
+        this->computeBounds(&this->unk24, &this->unk30, this->unk40);
     }
 }
 
-void GolModelBase::vfunc11(GdbVertexArray** out) {
+void GolModelBase::getVertexArray(GdbVertexArray** out) {
     *out = this->unkC;
 }
 
-void GolModelBase::vfunc6(GolFileParser*) {
+void GolModelBase::readNormalVertices(GolFileParser*) {
 }
 
-void GolModelBase::vfunc2(GolFileParser* file) {
+void GolModelBase::readIndices(GolFileParser* file) {
     if (this->unk14 != NULL) {
         file->parseError(0x12);
     }
-    func_8004B3BC(D_80070B20);
+    Heap_PushId(gModelHeap);
     this->unk14 = new GdbModelIndexArray();
-    func_8004B390();
+    Heap_PopId();
     if (this->unk14 == NULL) {
         __assert("", NULL, 0, NULL);
     }
-    this->unk14->vfunc2(file);
+    this->unk14->read(file);
 }
 
-void func_800239C0(GolModelBase* self, s32 faceCount, u32 commandCount) {
+void GolModelBase_AllocFacesAndCommands(GolModelBase* self, s32 faceCount, u32 commandCount) {
     self->unk1C = commandCount;
-    func_8004B3BC(D_80070B20);
+    Heap_PushId(gModelHeap);
     self->unk14 = new GdbModelIndexArray();
     self->unk20 = new u32[self->unk1C];
-    func_8004B390();
+    Heap_PopId();
     if (self->unk14 == NULL) {
         __assert("", NULL, 0, NULL);
     }
-    self->unk14->func_8002851C(faceCount);
+    self->unk14->allocate(faceCount);
     if (self->unk20 == NULL) {
         __assert("", NULL, 0, NULL);
     }
@@ -535,7 +535,7 @@ void func_800239C0(GolModelBase* self, s32 faceCount, u32 commandCount) {
 }
 
 GolModelBase::~GolModelBase() {
-    this->vfunc10();
+    this->free();
 }
 
 inline GolModelBase::GolModelBase() {

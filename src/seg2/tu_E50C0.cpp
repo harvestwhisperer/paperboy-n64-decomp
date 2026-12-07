@@ -1,25 +1,25 @@
 #include "common.h"
-#include "types/unk_800BCA78.h"
+#include "types/trail_effect.h"
 #include "types/unk_800CAA20.h"
-#include "types/unk_8011CB30.h"
+#include "types/effect_resources.h"
 #include "src/main/tu_DD50.h"
 #include "src/seg2/tu_E0240.h"
 #include "src/seg2/tu_E4DB0.h"
 #include "src/seg2/tu_E50C0.h"
 
-INCLUDE_ASM("src/seg2/tu_E50C0", func_8011CCE0);
+INCLUDE_ASM("src/seg2/tu_E50C0", setup__11TrailEffectlP10GameObjectP12EffectRecord);
 
-INCLUDE_ASM("src/seg2/tu_E50C0", func_8011CE3C);
+INCLUDE_ASM("src/seg2/tu_E50C0", draw__11TrailEffect);
 
-INCLUDE_RODATA("src/seg2/tu_E50C0", _vt.12Unk_800BCA78);
+INCLUDE_RODATA("src/seg2/tu_E50C0", _vt.11TrailEffect);
 
 // The next entry of the shared random table (tu_DD50), as -0.5..0.5.
 static inline f32 randomSigned() {
-    D_8006B5E0 = (D_8006B5E0 + 1) & 0x3FF;
-    return D_8006ADE0[D_8006B5E0] / 1023.0f - 0.5f;
+    gRandIndex = (gRandIndex + 1) & 0x3FF;
+    return gRandTable[gRandIndex] / 1023.0f - 0.5f;
 }
 
-void Unk_800BCA78::func_8011D234() {
+void TrailEffect::refillJitter() {
     u32 i;
 
     for (i = 0; i < jitterCount; i++) {
@@ -30,68 +30,68 @@ void Unk_800BCA78::func_8011D234() {
     }
 }
 
-void Unk_800BCA78::func_8011D2D8() {
+void TrailEffect::nextJitter() {
     jitter[jitterIndex++] = randomSigned() * jitterScale;
     if (jitterIndex >= jitterCount) {
         jitterIndex = 0;
     }
 }
 
-void Unk_800BCA78::vfunc12() {
-    Unk_800BC6D0::vfunc12();
+void TrailEffect::releaseResource() {
+    Effect::releaseResource();
 }
 
-INCLUDE_RODATA("src/seg2/tu_E50C0", D_800BCAF0);
+INCLUDE_RODATA("src/seg2/tu_E50C0", gTrailColor0);
 
-INCLUDE_RODATA("src/seg2/tu_E50C0", D_800BCAF4);
+INCLUDE_RODATA("src/seg2/tu_E50C0", gTrailColor1);
 
-INCLUDE_RODATA("src/seg2/tu_E50C0", D_800BCAF8);
+INCLUDE_RODATA("src/seg2/tu_E50C0", gTrailColor2);
 
-void Unk_800BCA78::vfunc11(Unk_800CAA20* handle) {
-    Unk_800BC6D0::vfunc11(handle);
-    ((Unk_80119048*)handle->unk3C)->func_80117E60(&params);
-    ((Unk_80119048*)handle->unk3C)->func_80118C3C(&D_800BCAF0, &D_800BCAF4, &D_800BCAF8);
+void TrailEffect::takeResource(Unk_800CAA20* handle) {
+    Effect::takeResource(handle);
+    ((Trail*)handle->unk3C)->build(&params);
+    ((Trail*)handle->unk3C)->setColors(&gTrailColor0, &gTrailColor1, &gTrailColor2);
 }
 
-void Unk_800BCA78::vfunc10() {
-    Unk_800BC6D0::vfunc10();
+void TrailEffect::deactivate() {
+    Effect::deactivate();
 }
 
-void Unk_800BCA78::vfunc9() {
-    Unk_800BC6D0::vfunc9();
+void TrailEffect::activate() {
+    Effect::activate();
 }
 
-void Unk_800BCA78::func_8011D410() {
+void TrailEffect::func_8011D410() {
 }
 
-s32 Unk_800BCA78::vfunc3(s32 dt) {
+s32 TrailEffect::update(s32 dt) {
     if (next != NULL) {
-        next->vfunc3(dt);
+        next->update(dt);
     }
     if (unk1C != 0 && obj == 0) {
-        vfunc11(D_80129590->lists[5].func_8011C770(this));
+        takeResource(gEffectResources->lists[5].claimAny(this));
     }
     return 0;
 }
 
-void Unk_800BCA78::vfunc2() {
+void TrailEffect::release() {
     if (unk84 != NULL) {
         delete[] (u8*)unk84;
     }
     unk84 = NULL;
-    Unk_800BC6D0::vfunc2();
+    Effect::release();
 }
 
 
-Unk_800BCA78::~Unk_800BCA78() {
+TrailEffect::~TrailEffect() {
 }
 
 
-Unk_800BCA78::Unk_800BCA78() {
+TrailEffect::TrailEffect() {
 }
 
-void Unk_800BCA78::vfunc8() {
+void TrailEffect::disable() {
 }
 
-void Unk_800BCA78::vfunc7() {
+void TrailEffect::enable() {
 }

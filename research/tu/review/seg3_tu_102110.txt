@@ -1,37 +1,37 @@
 # src/seg3/tu_102110  us rom 102110-103130  vram 80139DE0-8013AE00  33 functions
 # rodata: 10 labels 8012AEE0-8012B1A0
-# table _vt.12Unk_8012AF28 (tu_102110, 76 ptrs): _._12Unk_8012AF28 func_8013AC70 func_8013AC8C func_8013AB80 func_8013AD64 func_8013AB38 func_8013AB30 func_8013ADF8 func_8013AB00 func_8013ADF0 func_8013AAD0 func_8013ADE8 func_80139DE0 func_8013ADD8 func_80139FD4 func_8013ADE0 func_8013ADD0 func_8013ADC8 func_8013ADC0 func_8013ADB8  + elsewhere tu_AFA30:2 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
+# table _vt.12UiScrollList (tu_102110, 76 ptrs): _._12UiScrollList release__12UiScrollList advance__12UiScrollListl render__12UiScrollList reset__12UiScrollList focusIn__12UiScrollList focusOut__12UiScrollList select__12UiScrollList pressRight__12UiScrollList releaseRight__12UiScrollList pressLeft__12UiScrollList releaseLeft__12UiScrollList pressUp__12UiScrollList releaseUp__12UiScrollList pressDown__12UiScrollList releaseDown__12UiScrollList func_8013ADD0 func_8013ADC8 func_8013ADC0 func_8013ADB8  + elsewhere tu_AFA30:2 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_80139DE0 | 80139DE0 | 0xE8 | - | - | tbl:_vt.12Unk_8012AF28 | func_8013A0D0 | tu_AFA30 | 0 | - | - | -
-no | func_80139EC8 | 80139EC8 | 0x10C | - | func_8013A0D0 func_8013AB38 | - | - | tu_1F7F0 tu_94390 tu_B3770 | 2 | -; shared 1 | - | -
-no | func_80139FD4 | 80139FD4 | 0xFC | - | - | tbl:_vt.12Unk_8012AF28 | func_8013A0D0 | tu_AFA30 | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_8012AF28 da:- | func_8013A0D0 | 8013A0D0 | 0x1B4 | - | func_80139DE0 func_80139FD4 func_8013ACDC | - | func_80139EC8 func_8013AAA8 | tu_AFA30 tu_BFF50 | 0 | - | - | -
-no | func_8013A284 | 8013A284 | 0x334 | - | - | - | func_8013A938 func_8013A9B0 | libc tu_A2C70 tu_AFA30 tu_B8300 tu_BA020 tu_BCFA0 tu_DD50 | 5: UI Static || UI BUTTON | -; shared 3 | - | -
-no | func_8013A5B8 | 8013A5B8 | 0x380 | - | - | - | - | libc tu_AFA30 tu_BFF50 | 1 | - | - | -
-no | func_8013A938 | 8013A938 | 0x78 | - | func_8013A284 | - | - | tu_AFA30 | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_8012AF28 da:- | func_8013A9B0 | 8013A9B0 | 0xF8 | - | func_8013A284 | - | - | tu_AFA30 | 0 | - | - | -
-no | func_8013AAA8 | 8013AAA8 | 0x28 | - | func_8013A0D0 | - | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_8012AF28 da:- | func_8013AAD0 | 8013AAD0 | 0x30 | - | - | tbl:_vt.12Unk_8012AF28 | - | - | 0 | - | - | 3: tu_102110 tu_9F7C0
-ro-no ro:shared _vt.12Unk_8012AF28 da:- | func_8013AB00 | 8013AB00 | 0x30 | - | - | tbl:_vt.12Unk_8012AF28 | - | - | 0 | - | - | 3: tu_102110 tu_9F7C0
-ro-no ro:shared _vt.12Unk_8012AF28 da:- | func_8013AB30 | 8013AB30 | 0x8 | - | - | tbl:_vt.12Unk_8012AF28 | - | - | 0 | - | - | -
-no | func_8013AB38 | 8013AB38 | 0x48 | - | - | tbl:_vt.12Unk_8012AF28 | func_80139EC8 | tu_A2C70 tu_AFA30 | 0 | -; shared 1 | - | -
-ro-no ro:shared _vt.12Unk_8012AF28 da:- | func_8013AB80 | 8013AB80 | 0x80 | - | - | tbl:_vt.12Unk_8012AF28 | - | tu_AFA30 tu_DBE20 | 2 | -; shared 1 | - | -
-ro-no ro:shared _vt.12Unk_8012AF28 da:- | _._12Unk_8012AF28 | 8013AC00 | 0x24 | - | - | tbl:_vt.12Unk_8012AF28 | - | tu_AFA30 | 1 | - | - | -
-no | __12Unk_8012AF28 | 8013AC24 | 0x4C | - | - | tu_A2C70:1 | - | tu_AFA30 | 1 | - | - | -
-ro-no ro:shared _vt.12Unk_8012AF28 da:- | func_8013AC70 | 8013AC70 | 0x1C | - | - | tbl:_vt.12Unk_8012AF28 | - | tu_AFA30 | 0 | - | - | 12: tu_103130 tu_103CB0 tu_1049B0 tu_9F5C0 tu_9F7C0 tu_AEDE0
-no | func_8013AC8C | 8013AC8C | 0x30 | - | - | tbl:_vt.12Unk_8012AF28 | - | - | 0 | - | - | 4: tu_9F5C0 tu_B13E0 tu_B1680 tu_FE880
-no | func_8013ACBC | 8013ACBC | 0x10 | - | func_8013AD64 | - | - | - | 0 | - | - | -
-no | func_8013ACCC | 8013ACCC | 0x10 | - | func_8013AD64 | - | - | - | 0 | - | - | -
-no | func_8013ACDC | 8013ACDC | 0x1C | - | - | tu_A2C70:4 | func_8013A0D0 | - | 0 | - | - | -
-no | func_8013ACF8 | 8013ACF8 | 0x6C | - | - | - | - | tu_AFA30 | 0 | - | - | -
-no | func_8013AD64 | 8013AD64 | 0x48 | - | - | tbl:_vt.12Unk_8012AF28 | func_8013ACBC func_8013ACCC | tu_AFA30 | 0 | - | - | -
-no | func_8013ADAC | 8013ADAC | 0xC | - | - | - | - | - | 0 | - | - | -
-no | func_8013ADB8 | 8013ADB8 | 0x8 | - | - | tbl:_vt.12Unk_8012AF28 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_8012AF28 da:- | func_8013ADC0 | 8013ADC0 | 0x8 | - | - | tbl:_vt.12Unk_8012AF28 | - | - | 0 | - | - | -
-no | func_8013ADC8 | 8013ADC8 | 0x8 | - | - | tbl:_vt.12Unk_8012AF28 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_8012AF28 da:- | func_8013ADD0 | 8013ADD0 | 0x8 | - | - | tbl:_vt.12Unk_8012AF28 | - | - | 0 | - | - | -
-no | func_8013ADD8 | 8013ADD8 | 0x8 | - | - | tbl:_vt.12Unk_8012AF28 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_8012AF28 da:- | func_8013ADE0 | 8013ADE0 | 0x8 | - | - | tbl:_vt.12Unk_8012AF28 | - | - | 0 | - | - | -
-no | func_8013ADE8 | 8013ADE8 | 0x8 | - | - | tbl:_vt.12Unk_8012AF28 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_8012AF28 da:- | func_8013ADF0 | 8013ADF0 | 0x8 | - | - | tbl:_vt.12Unk_8012AF28 | - | - | 0 | - | - | -
-no | func_8013ADF8 | 8013ADF8 | 0x8 | - | - | tbl:_vt.12Unk_8012AF28 | - | - | 0 | - | - | -
+START | pressUp__12UiScrollList | 80139DE0 | 0xE8 | - | - | tbl:_vt.12UiScrollList | scrollItems__12UiScrollListSc | tu_AFA30 | 0 | - | - | -
+no | updateScrollArrows__12UiScrollList | 80139EC8 | 0x10C | - | scrollItems__12UiScrollListSc focusIn__12UiScrollList | - | - | tu_1F7F0 tu_94390 tu_B3770 | 2 | -; shared 1 | - | -
+no | pressDown__12UiScrollList | 80139FD4 | 0xFC | - | - | tbl:_vt.12UiScrollList | scrollItems__12UiScrollListSc | tu_AFA30 | 0 | - | - | -
+ro-no ro:shared _vt.12UiScrollList da:- | scrollItems__12UiScrollListSc | 8013A0D0 | 0x1B4 | - | pressUp__12UiScrollList pressDown__12UiScrollList UiScrollList_Relayout | - | updateScrollArrows__12UiScrollList isItemShown__12UiScrollListUc | tu_AFA30 tu_BFF50 | 0 | - | - | -
+no | insertItem__12UiScrollListUclPCcN23 | 8013A284 | 0x334 | - | - | - | getItem__12UiScrollListSc placeItems__12UiScrollListf | libc tu_A2C70 tu_AFA30 tu_B8300 tu_BA020 tu_BCFA0 tu_DD50 | 5: UI Static || UI BUTTON | -; shared 3 | - | -
+no | removeItem__12UiScrollListSc | 8013A5B8 | 0x380 | - | - | - | - | libc tu_AFA30 tu_BFF50 | 1 | - | - | -
+no | getItem__12UiScrollListSc | 8013A938 | 0x78 | - | insertItem__12UiScrollListUclPCcN23 | - | - | tu_AFA30 | 0 | - | - | -
+ro-no ro:shared _vt.12UiScrollList da:- | placeItems__12UiScrollListf | 8013A9B0 | 0xF8 | - | insertItem__12UiScrollListUclPCcN23 | - | - | tu_AFA30 | 0 | - | - | -
+no | isItemShown__12UiScrollListUc | 8013AAA8 | 0x28 | - | scrollItems__12UiScrollListSc | - | - | - | 0 | - | - | -
+ro-no ro:shared _vt.12UiScrollList da:- | pressLeft__12UiScrollList | 8013AAD0 | 0x30 | - | - | tbl:_vt.12UiScrollList | - | - | 0 | - | - | 3: tu_102110 tu_9F7C0
+ro-no ro:shared _vt.12UiScrollList da:- | pressRight__12UiScrollList | 8013AB00 | 0x30 | - | - | tbl:_vt.12UiScrollList | - | - | 0 | - | - | 3: tu_102110 tu_9F7C0
+ro-no ro:shared _vt.12UiScrollList da:- | focusOut__12UiScrollList | 8013AB30 | 0x8 | - | - | tbl:_vt.12UiScrollList | - | - | 0 | - | - | -
+no | focusIn__12UiScrollList | 8013AB38 | 0x48 | - | - | tbl:_vt.12UiScrollList | updateScrollArrows__12UiScrollList | tu_A2C70 tu_AFA30 | 0 | -; shared 1 | - | -
+ro-no ro:shared _vt.12UiScrollList da:- | render__12UiScrollList | 8013AB80 | 0x80 | - | - | tbl:_vt.12UiScrollList | - | tu_AFA30 tu_DBE20 | 2 | -; shared 1 | - | -
+ro-no ro:shared _vt.12UiScrollList da:- | _._12UiScrollList | 8013AC00 | 0x24 | - | - | tbl:_vt.12UiScrollList | - | tu_AFA30 | 1 | - | - | -
+no | __12UiScrollList | 8013AC24 | 0x4C | - | - | tu_A2C70:1 | - | tu_AFA30 | 1 | - | - | -
+ro-no ro:shared _vt.12UiScrollList da:- | release__12UiScrollList | 8013AC70 | 0x1C | - | - | tbl:_vt.12UiScrollList | - | tu_AFA30 | 0 | - | - | 12: tu_103130 tu_103CB0 tu_1049B0 tu_9F5C0 tu_9F7C0 tu_AEDE0
+no | advance__12UiScrollListl | 8013AC8C | 0x30 | - | - | tbl:_vt.12UiScrollList | - | - | 0 | - | - | 4: tu_9F5C0 tu_B13E0 tu_B1680 tu_FE880
+no | getRowsShown__12UiScrollList | 8013ACBC | 0x10 | - | reset__12UiScrollList | - | - | - | 0 | - | - | -
+no | getRowSpacing__12UiScrollList | 8013ACCC | 0x10 | - | reset__12UiScrollList | - | - | - | 0 | - | - | -
+no | UiScrollList_Relayout | 8013ACDC | 0x1C | - | - | tu_A2C70:4 | scrollItems__12UiScrollListSc | - | 0 | - | - | -
+no | getItemCount__12UiScrollList | 8013ACF8 | 0x6C | - | - | - | - | tu_AFA30 | 0 | - | - | -
+no | reset__12UiScrollList | 8013AD64 | 0x48 | - | - | tbl:_vt.12UiScrollList | getRowsShown__12UiScrollList getRowSpacing__12UiScrollList | tu_AFA30 | 0 | - | - | -
+no | getSelected__12UiScrollList | 8013ADAC | 0xC | - | - | - | - | - | 0 | - | - | -
+no | func_8013ADB8 | 8013ADB8 | 0x8 | - | - | tbl:_vt.12UiScrollList | - | - | 0 | - | - | -
+ro-no ro:shared _vt.12UiScrollList da:- | func_8013ADC0 | 8013ADC0 | 0x8 | - | - | tbl:_vt.12UiScrollList | - | - | 0 | - | - | -
+no | func_8013ADC8 | 8013ADC8 | 0x8 | - | - | tbl:_vt.12UiScrollList | - | - | 0 | - | - | -
+ro-no ro:shared _vt.12UiScrollList da:- | func_8013ADD0 | 8013ADD0 | 0x8 | - | - | tbl:_vt.12UiScrollList | - | - | 0 | - | - | -
+no | releaseUp__12UiScrollList | 8013ADD8 | 0x8 | - | - | tbl:_vt.12UiScrollList | - | - | 0 | - | - | -
+ro-no ro:shared _vt.12UiScrollList da:- | releaseDown__12UiScrollList | 8013ADE0 | 0x8 | - | - | tbl:_vt.12UiScrollList | - | - | 0 | - | - | -
+no | releaseLeft__12UiScrollList | 8013ADE8 | 0x8 | - | - | tbl:_vt.12UiScrollList | - | - | 0 | - | - | -
+ro-no ro:shared _vt.12UiScrollList da:- | releaseRight__12UiScrollList | 8013ADF0 | 0x8 | - | - | tbl:_vt.12UiScrollList | - | - | 0 | - | - | -
+no | select__12UiScrollList | 8013ADF8 | 0x8 | - | - | tbl:_vt.12UiScrollList | - | - | 0 | - | - | -

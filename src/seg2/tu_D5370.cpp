@@ -1,118 +1,118 @@
 #include "common.h"
-#include "types/unk_8010D22C.h"
-#include "types/unk_800BB250.h"
-#include "types/unk_800BB290.h"
-#include "types/unk_800BB328.h"
-#include "types/unk_8010D8D4.h"
-#include "types/unk_800BB4B0.h"
-#include "types/unk_800BB598.h"
-#include "types/unk_800BB5E0.h"
-#include "types/unk_800BB640.h"
-#include "types/unk_800BB688.h"
-#include "types/unk_800BB6C0.h"
-#include "types/unk_800BB700.h"
-#include "types/unk_800BB740.h"
-#include "types/unk_800BB7B8.h"
-#include "types/unk_800BB7F0.h"
-#include "types/unk_800BB840.h"
-#include "types/unk_800BB8A0.h"
-#include "types/unk_800BB930.h"
-#include "types/unk_800BB998.h"
-#include "types/unk_800BB9E8.h"
+#include "types/motion_state_factory.h"
+#include "types/aiming_motion.h"
+#include "types/attached_motion.h"
+#include "types/chase_motion.h"
+#include "types/flee_motion.h"
+#include "types/driving_motion.h"
+#include "types/falling_motion.h"
+#include "types/flying_motion.h"
+#include "types/forward_motion.h"
+#include "types/goto_motion.h"
+#include "types/return_home_motion.h"
+#include "types/rising_motion.h"
+#include "types/rotating_motion.h"
+#include "types/slide_motion.h"
+#include "types/smashing_motion.h"
+#include "types/stationary_motion.h"
+#include "types/strict_path_motion.h"
+#include "types/wander_motion.h"
+#include "types/animation_motion.h"
+#include "types/homing_motion.h"
 #include "src/seg2/tu_D5370.h"
 
-Unk_8010D22C* D_80129020 = NULL;
+MotionStateFactory* gMotionStateFactory = NULL;
 
 // Makes the behaviour of `kind` for `obj` (NULL for an unknown kind).
-Unk_800BB200* Unk_8010D22C::func_8010CF90(s32 kind, Unk_800B9300* obj) {
-    Unk_800BB200* b;
+MotionState* MotionStateFactory::create(s32 kind, ScriptedObject* obj) {
+    MotionState* b;
 
     switch (kind) {
         case 0x2C:
-            b = new Unk_800BB250;
+            b = new AimingMotion;
             break;
         case 0x28:
-            b = new Unk_800BB998;
+            b = new AnimationMotion;
             break;
         case 0x29:
-            b = new Unk_800BB290;
+            b = new AttachedMotion;
             break;
         case 0x32:
-            b = new Unk_800BB328;
+            b = new ChaseMotion;
             break;
         case 0x33:
-            b = new Unk_80109328;
+            b = new ChaseDumbMotion;
             break;
         case 0x34:
-            b = new Unk_800BB9E8;
+            b = new HomingMotion;
             break;
         case 0x3A:
-            b = new Unk_800BB4B0;
+            b = new DrivingMotion;
             break;
         case 0x39:
-            b = new Unk_800BB598;
+            b = new FallingMotion;
             break;
         case 0x31:
-            b = new Unk_8010D8D4;
+            b = new FleeMotion;
             break;
         case 0x38:
-            b = new Unk_800BB5E0;
+            b = new FlyingMotion;
             break;
         case 0x3C:
-            b = new Unk_800BB640;
+            b = new ForwardMotion;
             break;
         case 0x36:
-            b = new Unk_800BB688;
+            b = new GotoMotion;
             break;
         case 0x2E:
-            b = new Unk_800BB8A0;
+            b = new StrictPathMotion;
             break;
         case 0x37:
-            b = new Unk_800BB6C0;
+            b = new ReturnHomeMotion;
             break;
         case 0x3B:
-            b = new Unk_800BB700;
+            b = new RisingMotion;
             break;
         case 0x2B:
-            b = new Unk_800BB740;
+            b = new RotatingMotion;
             break;
         case 0x35:
-            b = new Unk_800BB7B8;
+            b = new SlideMotion;
             break;
         case 0x44:
-            b = new Unk_800BB7F0;
+            b = new SmashingMotion;
             break;
         case 0x2A:
-            b = new Unk_800BB840;
+            b = new StationaryMotion;
             break;
         case 0x30:
-            b = new Unk_800BB930;
+            b = new WanderMotion;
             break;
         case 0x27:
         default:
             return NULL;
     }
-    b->vfunc1(kind, obj);
+    b->init(kind, obj);
     return b;
 }
 
-void Unk_8010D22C::func_8010D1F4() {
-    D_80129020 = NULL;
+void MotionStateFactory::shutdown() {
+    gMotionStateFactory = NULL;
 }
 
-Unk_8010D22C::~Unk_8010D22C() {
-    D_80129020 = NULL;
+MotionStateFactory::~MotionStateFactory() {
+    gMotionStateFactory = NULL;
 }
 
-Unk_8010D22C::Unk_8010D22C() {
-    D_80129020 = this;
+MotionStateFactory::MotionStateFactory() {
+    gMotionStateFactory = this;
 }
 
 // Deletes a behaviour.
-void Unk_8010D22C::func_8010D23C(Unk_800BB200* behaviour) {
-    behaviour->func_80108398();
+void MotionStateFactory::destroy(MotionState* behaviour) {
+    behaviour->stop();
     delete behaviour;
 }
 
-void Unk_8010D22C::func_8010D274() {
+void MotionStateFactory::init() {
 }

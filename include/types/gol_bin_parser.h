@@ -12,7 +12,7 @@ struct GolBinParser : public GolFileParser {
     virtual char* getExtension();
     virtual void parseError(s32 code);
     virtual s32 nextToken();
-    virtual s32 vfunc21(char* name, s32 len) asm("func_80040908");
+    virtual s32 lookupKeyword(char* name, s32 len);
 
     void resetStream();
     s32 readBytes(s32 nbytes);

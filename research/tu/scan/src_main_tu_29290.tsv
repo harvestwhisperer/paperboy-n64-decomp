@@ -1,17 +1,17 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80028690	func_80028690	936					4	1		start
-80028A38	func_80028A38	688	0	0	shared _vt.12Unk_80002320	shared D_80070B80	0	0		no
-80028CE8	func_80028CE8	12	0	0	shared _vt.12Unk_80002320	shared D_80070B80	0	1		no
-80028CF4	func_80028CF4	8	0	0	shared _vt.12Unk_80002320	shared D_80070B80	1	0		no
-80028CFC	func_80028CFC	8	0	0	shared _vt.12Unk_80002320	shared D_80070B80	1	0		no
-80028D04	func_80028D04	76	0	0	shared _vt.12Unk_80002320	shared D_80070B80	1	0		no
-80028D50	func_80028D50	136	1	1	shared _vt.12Unk_80002320	shared D_80070B80	0	0		ro-no
-80028DD8	func_80028DD8	164	0	0	shared _vt.12Unk_80002320	shared D_80070B80	0	1		no
-80028E7C	_._12Unk_800023D0	72	0	0	shared _vt.12Unk_80002320	-	1	0		no
-80028EC4	__12Unk_800023D0	68	0	0	shared _vt.12Unk_80002320	-	1	0		no
-80028F08	_._12Unk_80002320	28	0	0	shared _vt.12Unk_80002320	-	1	0		no
-80028F24	func_80028F24	12	0	0	-	-	0	0		no
-80028F30	func_80028F30	40	1	1	-	-	0	0		open
-80028F58	func_80028F58	12	0	0	-	-	0	0		no
-80028F64	func_80028F64	12	0	0	-	-	0	0		no
-80028F70	func_80028F70		1	1	-	-	0	0		open
+80028690	load__13GolTextureSetP15GolRenderDevicePCcl	936					4	1		start
+80028A38	loadImages__13GolTextureSet	688	0	0	shared _vt.19GolTextureSetParser	shared gTextureSetLoadImages	0	0		no
+80028CE8	TextureSet_SetLoadImages	12	0	0	shared _vt.19GolTextureSetParser	shared gTextureSetLoadImages	0	1		no
+80028CF4	restore__13GolTextureSet	8	0	0	shared _vt.19GolTextureSetParser	shared gTextureSetLoadImages	1	0		no
+80028CFC	release__13GolTextureSet	8	0	0	shared _vt.19GolTextureSetParser	shared gTextureSetLoadImages	1	0		no
+80028D04	clear__13GolTextureSet	76	0	0	shared _vt.19GolTextureSetParser	shared gTextureSetLoadImages	1	0		no
+80028D50	setup__13GolTextureSetP15GolRenderDeviceUl	136	1	1	shared _vt.19GolTextureSetParser	shared gTextureSetLoadImages	0	0		ro-no
+80028DD8	loadFromSource__13GolTextureSetP15GolRenderDeviceP16GolTextureSourceUl	164	0	0	shared _vt.19GolTextureSetParser	shared gTextureSetLoadImages	0	1		no
+80028E7C	_._13GolTextureSet	72	0	0	shared _vt.19GolTextureSetParser	-	1	0		no
+80028EC4	__13GolTextureSet	68	0	0	shared _vt.19GolTextureSetParser	-	1	0		no
+80028F08	_._19GolTextureSetParser	28	0	0	shared _vt.19GolTextureSetParser	-	1	0		no
+80028F24	hasDevice__13GolTextureSet	12	0	0	-	-	0	0		no
+80028F30	findTexture__13GolTextureSetPCc	40	1	1	-	-	0	0		open
+80028F58	getCount__13GolTextureSet	12	0	0	-	-	0	0		no
+80028F64	getNext__13GolTextureSet	12	0	0	-	-	0	0		no
+80028F70	setNext__13GolTextureSetP13GolTextureSet		1	1	-	-	0	0		open

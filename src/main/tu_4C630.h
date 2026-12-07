@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 
-/* The next voice serial (Unk_8004C158::serial). */
-extern u32 D_80076D30;
+/* The next voice serial (SfxVoice::serial). */
+extern u32 gSfxVoiceSerial;
 /* Does nothing. */
 void func_8004BF54(void);
 

@@ -1,10 +1,10 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8002C5C0	func_8002C5C0	440					2	0		start
-8002C778	func_8002C778	836	0	0	shared _vt.12Unk_80002A08	-	1	0		no
-8002CABC	func_8002CABC	540	0	0	shared _vt.12Unk_80002A08	-	1	0		no
-8002CCD8	func_8002CCD8	160	0	0	shared _vt.12Unk_80002A08	-	1	0		no
-8002CD78	func_8002CD78	328	0	0	shared _vt.12Unk_80002A08	-	1	0		no
-8002CEC0	func_8002CEC0	32	1	1	shared _vt.12Unk_80002A08	-	1	0		ro-no
-8002CEE0	func_8002CEE0	160	1	1	shared _vt.12Unk_80002A08	-	1	0		ro-no
-8002CF80	_._12Unk_80002A08	72	1	1	shared _vt.12Unk_80002A08	-	1	0		ro-no
-8002CFC8	__12Unk_80002A08		0	0	shared _vt.12Unk_80002A08	-	1	0		no
+8002C5C0	createStrips__7N64FontP15GolRenderDeviceP16GolSurfaceFormat	440					2	0		start
+8002C778	beginDraw__7N64FontP15GolRenderDeviceUl	836	0	0	shared _vt.7N64Font	-	1	0		no
+8002CABC	selectStrip__7N64Fontl	540	0	0	shared _vt.7N64Font	-	1	0		no
+8002CCD8	endDraw__7N64Font	160	0	0	shared _vt.7N64Font	-	1	0		no
+8002CD78	drawGlyph__7N64FontP7GolRectT1	328	0	0	shared _vt.7N64Font	-	1	0		no
+8002CEC0	getStrip__7N64Fontl	32	1	1	shared _vt.7N64Font	-	1	0		ro-no
+8002CEE0	free__7N64Font	160	1	1	shared _vt.7N64Font	-	1	0		ro-no
+8002CF80	_._7N64Font	72	1	1	shared _vt.7N64Font	-	1	0		ro-no
+8002CFC8	__7N64Font		0	0	shared _vt.7N64Font	-	1	0		no

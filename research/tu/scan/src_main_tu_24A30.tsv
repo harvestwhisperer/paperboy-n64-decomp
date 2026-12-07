@@ -1,48 +1,48 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80023E30	func_80023E30	120					0	0		start
-80023EA8	func_80023EA8	44	0	0	-	-	1	0		no
-80023ED4	func_80023ED4	44	0	0	order	-	1	0		no
-80023F00	func_80023F00	28	1	1	order	-	1	0		ro-no
-80023F1C	func_80023F1C	28	0	0	order	-	1	0		no
-80023F38	func_80023F38	44	0	0	order	-	1	0		no
-80023F64	func_80023F64	44	0	0	order	-	1	0		no
-80023F90	func_80023F90	32	1	1	order	-	1	0		ro-no
-80023FB0	func_80023FB0	32	1	1	order	-	1	0		ro-no
-80023FD0	func_80023FD0	88	1	1	order	-	0	0		ro-no
-80024028	func_80024028	104	0	0	order	-	0	0		no
-80024090	func_80024090	188	1	1	order	-	0	0		ro-no
-8002414C	func_8002414C	136	0	0	order	-	0	0		no
-800241D4	func_800241D4	256	0	0	order	-	1	0		no
-800242D4	func_800242D4	208	0	0	order	-	0	0		no
-800243A4	func_800243A4	44	0	0	order	-	0	0		no
-800243D0	func_800243D0	56	1	1	order	-	0	0		ro-no
-80024408	func_80024408	8	0	0	order	-	0	0		no
-80024410	func_80024410	8	1	1	order	-	0	0		ro-no
-80024418	func_80024418	292	0	0	order	-	1	0		no
-8002453C	func_8002453C	268	0	0	order	-	1	0		no
-80024648	func_80024648	28	0	0	order	-	0	0		no
-80024664	func_80024664	100	0	0	order	-	3	0		no
-800246C8	func_800246C8	148	0	0	shared _vt.14GolModelEntity	-	2	0		no
+80023E30	isTranslucent__14GolModelEntity	120					0	0		start
+80023EA8	setPitchSpeed__14GolModelEntityf	44	0	0	-	-	1	0		no
+80023ED4	setYawSpeed__14GolModelEntityf	44	0	0	order	-	1	0		no
+80023F00	getPitchSpeed__14GolModelEntity	28	1	1	order	-	1	0		ro-no
+80023F1C	getYawSpeed__14GolModelEntity	28	0	0	order	-	1	0		no
+80023F38	setPitch__14GolModelEntityf	44	0	0	order	-	1	0		no
+80023F64	setYaw__14GolModelEntityf	44	0	0	order	-	1	0		no
+80023F90	getPitch__14GolModelEntity	32	1	1	order	-	1	0		ro-no
+80023FB0	getYaw__14GolModelEntity	32	1	1	order	-	1	0		ro-no
+80023FD0	restoreColors__14GolModelEntity	88	1	1	order	-	0	0		ro-no
+80024028	adjustColors__14GolModelEntityPv	104	0	0	order	-	0	0		no
+80024090	draw__14GolModelEntityP15GolRenderDevice	188	1	1	order	-	0	0		ro-no
+8002414C	getLodBounds__14GolModelEntitylP5Vec3fPf	136	0	0	order	-	0	0		no
+800241D4	update__14GolModelEntityl	256	0	0	order	-	1	0		no
+800242D4	updateBounds__14GolModelEntityl	208	0	0	order	-	0	0		no
+800243A4	computeBounds__14GolModelEntity	44	0	0	order	-	0	0		no
+800243D0	getLodMatrix__14GolModelEntityP5Mat4fl	56	1	1	order	-	0	0		ro-no
+80024408	poseSkeleton__14GolModelEntityl	8	0	0	order	-	0	0		no
+80024410	getSkeleton__14GolModelEntityl	8	1	1	order	-	0	0		ro-no
+80024418	testFrustum__14GolModelEntityP11FrustumDataP28GolWorldEntity_FrustumResult	292	0	0	order	-	1	0		no
+8002453C	selectLod__14GolModelEntityP5Vec3fP28GolWorldEntity_FrustumResult	268	0	0	order	-	1	0		no
+80024648	addLodModel__14GolModelEntityP12GolModelBasef	28	0	0	order	-	0	0		no
+80024664	reset__14GolModelEntity	100	0	0	order	-	3	0		no
+800246C8	setModel__14GolModelEntityP12GolModelBasef	148	0	0	shared _vt.14GolModelEntity	-	2	0		no
 8002475C	__14GolModelEntity	128	0	0	shared _vt.14GolModelEntity	-	3	0		no
-800247DC	func_800247DC	224	0	0	align	-	0	0		no
+800247DC	getMatrix34Scaled__14GolModelEntityPf	224	0	0	align	-	0	0		no
 800248BC	func_800248BC	16	0	0	align	-	0	0		no
 800248CC	func_800248CC	12	0	0	align	-	0	0		no
-800248D8	func_800248D8	20	0	0	align	-	0	0		no
-800248EC	func_800248EC	16	0	0	align	-	0	0		no
-800248FC	func_800248FC	12	0	0	align	-	0	0		no
+800248D8	clearRotated__14GolModelEntity	20	0	0	align	-	0	0		no
+800248EC	setRotated__14GolModelEntity	16	0	0	align	-	0	0		no
+800248FC	isRotated__14GolModelEntity	12	0	0	align	-	0	0		no
 80024908	func_80024908	20	0	0	align	-	0	0		no
 8002491C	func_8002491C	16	0	0	align	-	0	0		no
 8002492C	func_8002492C	12	0	0	align	-	0	0		no
-80024938	func_80024938	36	0	0	align	-	0	0		no
-8002495C	func_8002495C	36	0	0	align	-	0	0		no
-80024980	func_80024980	52	1	1	align	-	0	0		ro-no
-800249B4	func_800249B4	20	0	0	align	-	1	0		no
-800249C8	func_800249C8	32	0	0	-	-	0	0		no
-800249E8	func_800249E8	12	0	0	-	-	0	0		no
-800249F4	func_800249F4	16	0	0	-	-	0	0		no
-80024A04	func_80024A04	20	0	0	-	-	0	0		no
-80024A18	func_80024A18	20	0	0	-	-	0	0		no
-80024A2C	func_80024A2C	16	0	0	-	-	0	0		no
-80024A3C	func_80024A3C	20	0	0	-	-	0	0		no
-80024A50	func_80024A50	40	1	1	-	-	0	0		open
-80024A78	func_80024A78		0	0	-	-	0	0		no
+80024938	isSpinning__14GolModelEntity	36	0	0	align	-	0	0		no
+8002495C	hasSpin__14GolModelEntity	36	0	0	align	-	0	0		no
+80024980	getLodForDistance__14GolModelEntityf	52	1	1	align	-	0	0		ro-no
+800249B4	setScale__14GolModelEntityf	20	0	0	align	-	1	0		no
+800249C8	getModelScale__14GolModelEntityl	32	0	0	-	-	0	0		no
+800249E8	getScale__14GolModelEntity	12	0	0	-	-	0	0		no
+800249F4	setLodDistance__14GolModelEntitylf	16	0	0	-	-	0	0		no
+80024A04	getLodDistance__14GolModelEntityl	20	0	0	-	-	0	0		no
+80024A18	getModel__14GolModelEntityl	20	0	0	-	-	0	0		no
+80024A2C	setOverrideModel__14GolModelEntityP12GolModelBasel	16	0	0	-	-	0	0		no
+80024A3C	getOverrideModel__14GolModelEntityl	20	0	0	-	-	0	0		no
+80024A50	getDrawModel__14GolModelEntityl	40	1	1	-	-	0	0		open
+80024A78	hasModel__14GolModelEntity		0	0	-	-	0	0		no

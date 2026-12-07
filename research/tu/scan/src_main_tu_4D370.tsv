@@ -1,21 +1,21 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8004C770	func_8004C770	328					0	0		start
-8004C8B8	func_8004C8B8	492	0	0	-	-	0	0		no
-8004CAA4	func_8004CAA4	392	0	0	-	-	2	0		no
-8004CC2C	func_8004CC2C	100	0	0	-	-	0	0		no
-8004CC90	func_8004CC90	100	1	1	-	-	0	0		open
-8004CCF4	func_8004CCF4	204	0	0	-	-	0	0		no
-8004CDC0	func_8004CDC0	160	1	1	-	-	0	0		open
-8004CE60	func_8004CE60	116	1	1	-	-	0	0		open
-8004CED4	func_8004CED4	32	0	0	-	-	0	0		no
-8004CEF4	func_8004CEF4	132	0	0	-	-	0	0		no
-8004CF78	func_8004CF78	112	0	0	-	-	0	0		no
-8004CFE8	func_8004CFE8	108	0	0	-	-	0	0		no
-8004D054	func_8004D054	100	0	0	-	-	0	0		no
-8004D0B8	func_8004D0B8	100	0	0	-	-	0	0		no
-8004D11C	func_8004D11C	164	0	0	-	-	0	0		no
-8004D1C0	func_8004D1C0	108	1	1	-	-	0	0		open
-8004D22C	func_8004D22C	32	0	0	-	-	0	0		no
-8004D24C	func_8004D24C	216	0	0	-	-	0	0		no
-8004D324	_._12Unk_8004D350	44	0	0	-	-	0	0		no
-8004D350	func_8004D350		1	1	-	-	0	0		open
+8004C770	shutdown__9SfxPlayer	328					0	0		start
+8004C8B8	play__9SfxPlayerP10GameObjectP5Vec3flP8SfxSound	492	0	0	-	-	0	0		no
+8004CAA4	updateListener__9SfxPlayer	392	0	0	-	-	2	0		no
+8004CC2C	resumeAll__9SfxPlayer	100	0	0	-	-	0	0		no
+8004CC90	pauseAll__9SfxPlayer	100	1	1	-	-	0	0		open
+8004CCF4	setSoundVolume__9SfxPlayerP10GameObjectP5Vec3flP8SfxSoundf	204	0	0	-	-	0	0		no
+8004CDC0	isSoundPlaying__9SfxPlayerP10GameObjectP5Vec3flP8SfxSound	160	1	1	-	-	0	0		open
+8004CE60	stopAll__9SfxPlayer	116	1	1	-	-	0	0		open
+8004CED4	loadSounds__9SfxPlayerPCc	32	0	0	-	-	0	0		no
+8004CEF4	setVolume__9SfxPlayerUc	132	0	0	-	-	0	0		no
+8004CF78	update__9SfxPlayerl	112	0	0	-	-	0	0		no
+8004CFE8	updateVoices__9SfxPlayer	108	0	0	-	-	0	0		no
+8004D054	stopLoopingAt__9SfxPlayerP5Vec3f	100	0	0	-	-	0	0		no
+8004D0B8	stopAt__9SfxPlayerP5Vec3f	100	0	0	-	-	0	0		no
+8004D11C	stopSound__9SfxPlayerP5Vec3fl	164	0	0	-	-	0	0		no
+8004D1C0	attachListener__9SfxPlayer	108	1	1	-	-	0	0		open
+8004D22C	loadSet__9SfxPlayerPCc	32	0	0	-	-	0	0		no
+8004D24C	startup__9SfxPlayer	216	0	0	-	-	0	0		no
+8004D324	_._9SfxPlayer	44	0	0	-	-	0	0		no
+8004D350	__9SfxPlayer		1	1	-	-	0	0		open

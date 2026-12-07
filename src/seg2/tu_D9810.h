@@ -3,10 +3,10 @@
 
 #include "common.h"
 
-class Unk_80111504;
+class CollisionManager;
 
 extern "C" {
-extern Unk_80111504* D_80129040; // the collision manager, while it lives
+extern CollisionManager* gCollisionManager; // the collision manager, while it lives
 }
 
 #endif

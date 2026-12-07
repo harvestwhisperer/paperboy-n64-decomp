@@ -4,8 +4,8 @@
 #include "common.h"
 
 extern "C" {
-void func_8002E874(s32);
-extern s32 D_80072C00;
+void N64MaterialSet_SetHeapId(s32);
+extern s32 gMaterialSetHeapId;
 }
 
 #endif

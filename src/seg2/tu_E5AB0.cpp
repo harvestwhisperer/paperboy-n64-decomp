@@ -1,31 +1,31 @@
 #include "common.h"
-#include "types/unk_800BCC90.h"
+#include "types/bsp_tree.h"
 
 // Emitted after the vtables and the parser's local destructor, in reverse order of definition.
-inline s32 Unk_800BCC90::func_8011F064() {
+inline s32 BspTree::isLoaded() {
     return nodes != NULL;
 }
 
-inline u32 Unk_800BCC90::func_8011F058() {
+inline u32 BspTree::getNodeCount() {
     return nodeCount;
 }
 
-inline Unk_800BCC90_Node* Unk_800BCC90::func_8011F048(u32 index) {
+inline BspTree_Node* BspTree::getNode(u32 index) {
     return &nodes[index];
 }
 
-inline Unk_800BCC90_Leaf* Unk_800BCC90::func_8011F03C() {
+inline BspTree_Leaf* BspTree::getFirst() {
     return first;
 }
 
-inline Unk_800BCC90_Leaf* Unk_800BCC90::func_8011F030() {
+inline BspTree_Leaf* BspTree::getLast() {
     return last;
 }
 
 #include "types/gol_camera_base.h"
 #include "types/gol_bin_parser.h"
 #include "types/gol_file_parser.h"
-#include "types/unk_800400C0.h"
+#include "types/gol_text_parser.h"
 #include "src/main/tu_4BF70.h"
 #include "src/main/tu_7FE0.h"
 #include "src/main/tu_29ED0.h"
@@ -33,16 +33,16 @@ inline Unk_800BCC90_Leaf* Unk_800BCC90::func_8011F030() {
 
 #define NONE 0xFFFF
 
-static inline f32 plane_dot(Unk_800BCC90_Node* n, f32* p) {
+static inline f32 plane_dot(BspTree_Node* n, f32* p) {
     return n->split.nx * p[0] + n->split.ny * p[1] + n->split.nz * p[2];
 }
 
-void Unk_800BCC90::vfunc2(const char* path, s32 binary) {
+void BspTree::load(const char* path, s32 binary) {
     GolFileParser* file;
     u32 token;
 
     if (nodes != NULL) {
-        vfunc3();
+        release();
     }
     if (binary) {
         file = new GolBinParser();
@@ -51,7 +51,7 @@ void Unk_800BCC90::vfunc2(const char* path, s32 binary) {
         }
         file->setExtension(".bdb");
     } else {
-        file = new Unk_80001910();
+        file = new GolTrackTextParser();
         if (file == NULL) {
             __assert("", 0, 0, 0);
         }
@@ -60,13 +60,13 @@ void Unk_800BCC90::vfunc2(const char* path, s32 binary) {
     while ((token = file->nextToken()) != 0) {
         switch (token) {
             case 0x27:
-                func_8011D8B0(file);
+                readNodes(file);
                 break;
             case 0x2A:
-                func_8011DAF0(file);
+                readBounds(file);
                 break;
             case 0x2B:
-                func_8011EEC4(file);
+                readVisList(file);
                 break;
             default:
                 file->parseError(0);
@@ -77,20 +77,20 @@ void Unk_800BCC90::vfunc2(const char* path, s32 binary) {
     delete file;
 }
 
-void Unk_800BCC90::func_8011D8B0(GolFileParser* file) {
+void BspTree::readNodes(GolFileParser* file) {
     u32 i;
 
     nodeCount = file->beginArray();
-    func_8004B3BC(D_801295A0);
-    nodes = new Unk_800BCC90_Node[nodeCount];
+    Heap_PushId(gBspTreeHeapId);
+    nodes = new BspTree_Node[nodeCount];
     root = nodes;
-    func_8004B390();
+    Heap_PopId();
     if (nodes == NULL) {
         __assert("", 0, 0, 0);
     }
     for (i = 0; i < nodeCount; i++) {
         s32 token = file->nextToken();
-        Unk_800BCC90_Node* n = &nodes[i];
+        BspTree_Node* n = &nodes[i];
         if (token == 0x28) {
             n->type = 0;
             n->split.frontMark = 0;
@@ -150,13 +150,13 @@ void Unk_800BCC90::func_8011D8B0(GolFileParser* file) {
     file->expectToken(6);
 }
 
-void Unk_800BCC90::func_8011DAF0(GolFileParser* file) {
+void BspTree::readBounds(GolFileParser* file) {
     s32 i;
 
     boundCount = file->beginArray();
-    func_8004B3BC(D_801295A0);
-    bounds = new Unk_800BCC90_Bound[boundCount];
-    func_8004B390();
+    Heap_PushId(gBspTreeHeapId);
+    bounds = new BspTree_Bound[boundCount];
+    Heap_PopId();
     if (bounds == NULL) {
         __assert("", 0, 0, 0);
     }
@@ -173,7 +173,7 @@ void Unk_800BCC90::func_8011DAF0(GolFileParser* file) {
 
 #ifdef NON_MATCHING
 // Whether any of the four near-plane corners lies in front of (back of) a split plane.
-static inline s32 corners_in_front(Unk_800BCC90_Node* n, FrustumData* frustum) {
+static inline s32 corners_in_front(BspTree_Node* n, FrustumData* frustum) {
     f32 neg = -n->split.d;
     if (!(plane_dot(n, frustum->near.nearCorners[0]) < neg)) {
         return TRUE;
@@ -187,7 +187,7 @@ static inline s32 corners_in_front(Unk_800BCC90_Node* n, FrustumData* frustum) {
     return !(plane_dot(n, frustum->near.nearCorners[2]) < neg);
 }
 
-static inline s32 corners_behind(Unk_800BCC90_Node* n, FrustumData* frustum) {
+static inline s32 corners_behind(BspTree_Node* n, FrustumData* frustum) {
     f32 neg = -n->split.d;
     if (!(neg < plane_dot(n, frustum->near.nearCorners[0]))) {
         return TRUE;
@@ -201,11 +201,11 @@ static inline s32 corners_behind(Unk_800BCC90_Node* n, FrustumData* frustum) {
     return !(neg < plane_dot(n, frustum->near.nearCorners[2]));
 }
 
-void Unk_800BCC90::func_8011DC28(FrustumData* frustum, Unk_800BCC90_Leaf** firstOut, Unk_800BCC90_Leaf** lastOut) {  // differs: draft from the control flow, unverified
+void BspTree::cullFrustum(FrustumData* frustum, BspTree_Leaf** firstOut, BspTree_Leaf** lastOut) {  // differs: draft from the control flow, unverified
     s32 cur;
-    Unk_800BCC90_Node* n;
-    Unk_800BCC90_Node* head;
-    Unk_800BCC90_Node* tail;
+    BspTree_Node* n;
+    BspTree_Node* head;
+    BspTree_Node* tail;
     u16 child;
 
     cur = ++pass;
@@ -232,7 +232,7 @@ void Unk_800BCC90::func_8011DC28(FrustumData* frustum, Unk_800BCC90_Leaf** first
         return;
     }
     if (visList != NULL) {
-        func_8011ED0C(frustum, n, firstOut, lastOut);
+        cullFrustumVis(frustum, n, firstOut, lastOut);
         first = *firstOut;
         last = *lastOut;
         return;
@@ -274,10 +274,10 @@ void Unk_800BCC90::func_8011DC28(FrustumData* frustum, Unk_800BCC90_Leaf** first
         }
         n = &nodes[child];
         if (n->type != 0) {
-            Unk_800BCC90_Leaf* leaf = &n->leaf;
+            BspTree_Leaf* leaf = &n->leaf;
             leaf->clip = 1;
             if (leaf->bound >= 0) {
-                s32 result = func_800292D0(frustum, bounds[leaf->bound].v);
+                s32 result = Frustum_TestBox(frustum, bounds[leaf->bound].v);
                 if (result == 0) {
                     n = &nodes[n->parent];
                     continue;
@@ -299,11 +299,11 @@ void Unk_800BCC90::func_8011DC28(FrustumData* frustum, Unk_800BCC90_Leaf** first
     *lastOut = last;
 }
 
-void Unk_800BCC90::func_8011E138(Vec3f* eye, Vec3f* point, Unk_800BCC90_Leaf** firstOut, Unk_800BCC90_Leaf** lastOut) {  // differs: draft from the control flow, unverified
+void BspTree::cullToPoint(Vec3f* eye, Vec3f* point, BspTree_Leaf** firstOut, BspTree_Leaf** lastOut) {  // differs: draft from the control flow, unverified
     s32 cur;
-    Unk_800BCC90_Node* n;
-    Unk_800BCC90_Node* head;
-    Unk_800BCC90_Node* tail;
+    BspTree_Node* n;
+    BspTree_Node* head;
+    BspTree_Node* tail;
     u16 child;
 
     cur = ++pass;
@@ -375,11 +375,11 @@ void Unk_800BCC90::func_8011E138(Vec3f* eye, Vec3f* point, Unk_800BCC90_Leaf** f
     *lastOut = &tail->leaf;
 }
 
-void Unk_800BCC90::func_8011E3E0(Vec3f* eye, f32 radius, Unk_800BCC90_Leaf** firstOut, Unk_800BCC90_Leaf** lastOut) {  // differs: draft from the control flow, unverified
+void BspTree::cullSphere(Vec3f* eye, f32 radius, BspTree_Leaf** firstOut, BspTree_Leaf** lastOut) {  // differs: draft from the control flow, unverified
     s32 cur;
-    Unk_800BCC90_Node* n;
-    Unk_800BCC90_Node* head;
-    Unk_800BCC90_Node* tail;
+    BspTree_Node* n;
+    BspTree_Node* head;
+    BspTree_Node* tail;
     u16 child;
     f32 dist;
 
@@ -466,7 +466,7 @@ void Unk_800BCC90::func_8011E3E0(Vec3f* eye, f32 radius, Unk_800BCC90_Leaf** fir
 }
 
 // Whether any of points[1..count-1] lies in front of (behind) a split plane.
-static inline s32 points_in_front(Unk_800BCC90_Node* n, Vec3f* points, u32 count) {
+static inline s32 points_in_front(BspTree_Node* n, Vec3f* points, u32 count) {
     u32 i;
     for (i = 1; i < count; i++) {
         if (-n->split.d < plane_dot(n, &points[i].x)) {
@@ -476,7 +476,7 @@ static inline s32 points_in_front(Unk_800BCC90_Node* n, Vec3f* points, u32 count
     return FALSE;
 }
 
-static inline s32 points_behind(Unk_800BCC90_Node* n, Vec3f* points, u32 count) {
+static inline s32 points_behind(BspTree_Node* n, Vec3f* points, u32 count) {
     u32 i;
     for (i = 1; i < count; i++) {
         if (plane_dot(n, &points[i].x) < -n->split.d) {
@@ -486,11 +486,11 @@ static inline s32 points_behind(Unk_800BCC90_Node* n, Vec3f* points, u32 count) 
     return FALSE;
 }
 
-void Unk_800BCC90::func_8011E684(Vec3f* points, u32 count) {  // differs: draft from the control flow, unverified
+void BspTree::cullPoints(Vec3f* points, u32 count) {  // differs: draft from the control flow, unverified
     s32 cur;
-    Unk_800BCC90_Node* n;
-    Unk_800BCC90_Node* head;
-    Unk_800BCC90_Node* tail;
+    BspTree_Node* n;
+    BspTree_Node* head;
+    BspTree_Node* tail;
     u16 child;
 
     cur = ++pass;
@@ -562,11 +562,11 @@ void Unk_800BCC90::func_8011E684(Vec3f* points, u32 count) {  // differs: draft 
     last = &tail->leaf;
 }
 
-void Unk_800BCC90::func_8011E974(Vec3f* points, u32 count, Unk_800BCC90_Leaf** firstOut, Unk_800BCC90_Leaf** lastOut) {  // differs: draft from the control flow, unverified
+void BspTree::cullPointsTo(Vec3f* points, u32 count, BspTree_Leaf** firstOut, BspTree_Leaf** lastOut) {  // differs: draft from the control flow, unverified
     s32 cur;
-    Unk_800BCC90_Node* n;
-    Unk_800BCC90_Node* head;
-    Unk_800BCC90_Node* tail;
+    BspTree_Node* n;
+    BspTree_Node* head;
+    BspTree_Node* tail;
     u16 child;
 
     cur = ++pass;
@@ -638,22 +638,22 @@ void Unk_800BCC90::func_8011E974(Vec3f* points, u32 count, Unk_800BCC90_Leaf** f
     *lastOut = &tail->leaf;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_E5AB0", func_8011DC28);
+INCLUDE_ASM("src/seg2/tu_E5AB0", cullFrustum__7BspTreeP11FrustumDataPP12BspTree_LeafT2);
 
-INCLUDE_ASM("src/seg2/tu_E5AB0", func_8011E138);
+INCLUDE_ASM("src/seg2/tu_E5AB0", cullToPoint__7BspTreeP5Vec3fT1PP12BspTree_LeafT3);
 
-INCLUDE_ASM("src/seg2/tu_E5AB0", func_8011E3E0);
+INCLUDE_ASM("src/seg2/tu_E5AB0", cullSphere__7BspTreeP5Vec3ffPP12BspTree_LeafT3);
 
-INCLUDE_ASM("src/seg2/tu_E5AB0", func_8011E684);
+INCLUDE_ASM("src/seg2/tu_E5AB0", cullPoints__7BspTreeP5Vec3fUl);
 
-INCLUDE_ASM("src/seg2/tu_E5AB0", func_8011E974);
+INCLUDE_ASM("src/seg2/tu_E5AB0", cullPointsTo__7BspTreeP5Vec3fUlPP12BspTree_LeafT3);
 #endif
 
-void func_8011EC68(s32 heapId) {
-    D_801295A0 = heapId;
+void BspTree_SetHeapId(s32 heapId) {
+    gBspTreeHeapId = heapId;
 }
 
-void Unk_800BCC90::func_8011EC74() {
+void BspTree::mirrorY() {
     u32 i;
     s32 j;
 
@@ -669,11 +669,11 @@ void Unk_800BCC90::func_8011EC74() {
 }
 
 #ifdef NON_MATCHING
-void Unk_800BCC90::func_8011ED0C(FrustumData* frustum, Unk_800BCC90_Node* node, Unk_800BCC90_Leaf** firstOut, Unk_800BCC90_Leaf** lastOut) {  // differs: the ROM copies the list pointer once more before the loop
-    Unk_800BCC90_Leaf* cam = &node->leaf;
-    Unk_800BCC90_Node* tail;
-    Unk_800BCC90_Node* n;
-    Unk_800BCC90_Leaf* leaf;
+void BspTree::cullFrustumVis(FrustumData* frustum, BspTree_Node* node, BspTree_Leaf** firstOut, BspTree_Leaf** lastOut) {  // differs: the ROM copies the list pointer once more before the loop
+    BspTree_Leaf* cam = &node->leaf;
+    BspTree_Node* tail;
+    BspTree_Node* n;
+    BspTree_Leaf* leaf;
     u16* vis;
     s32 i;
     s32 result;
@@ -692,7 +692,7 @@ void Unk_800BCC90::func_8011ED0C(FrustumData* frustum, Unk_800BCC90_Node* node, 
         leaf = &n->leaf;
         leaf->clip = 1;
         if (leaf->bound >= 0) {
-            result = func_800292D0(frustum, bounds[leaf->bound].v);
+            result = Frustum_TestBox(frustum, bounds[leaf->bound].v);
             if (result == 0) {
                 continue;
             }
@@ -709,10 +709,10 @@ void Unk_800BCC90::func_8011ED0C(FrustumData* frustum, Unk_800BCC90_Node* node, 
     *lastOut = &tail->leaf;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_E5AB0", func_8011ED0C);
+INCLUDE_ASM("src/seg2/tu_E5AB0", cullFrustumVis__7BspTreeP11FrustumDataP12BspTree_NodePP12BspTree_LeafT3);
 #endif
 
-void Unk_800BCC90::vfunc3() {
+void BspTree::release() {
     nodeCount = 0;
     pass = 0;
     if (nodes != NULL) {
@@ -733,13 +733,13 @@ void Unk_800BCC90::vfunc3() {
     last = NULL;
 }
 
-void Unk_800BCC90::func_8011EEC4(GolFileParser* file) {
+void BspTree::readVisList(GolFileParser* file) {
     s32 i;
 
     visCount = file->beginArray();
-    func_8004B3BC(D_801295A0);
+    Heap_PushId(gBspTreeHeapId);
     visList = new u16[visCount];
-    func_8004B390();
+    Heap_PopId();
     if (visList == NULL) {
         __assert("", 0, 0, 0);
     }
@@ -749,11 +749,11 @@ void Unk_800BCC90::func_8011EEC4(GolFileParser* file) {
     file->expectToken(6);
 }
 
-Unk_800BCC90::~Unk_800BCC90() {
-    vfunc3();
+BspTree::~BspTree() {
+    release();
 }
 
-Unk_800BCC90::Unk_800BCC90() {
+BspTree::BspTree() {
     nodeCount = 0;
     nodes = NULL;
     root = NULL;

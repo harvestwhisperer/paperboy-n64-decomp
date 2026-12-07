@@ -1,5 +1,5 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8010EBE0	func_8010EBE0	296					2	0		start
-8010ED08	_._12Unk_800BB840	36	0	0	shared _vt.12Unk_800BB840	-	1	0		no
-8010ED2C	__12Unk_800BB840	64	0	0	shared _vt.12Unk_800BB840	-	1	0		no
-8010ED6C	func_8010ED6C		0	0	shared _vt.12Unk_800BB840	-	1	0		no
+8010EBE0	begin__16StationaryMotion	296					2	0		start
+8010ED08	_._16StationaryMotion	36	0	0	shared _vt.16StationaryMotion	-	1	0		no
+8010ED2C	__16StationaryMotion	64	0	0	shared _vt.16StationaryMotion	-	1	0		no
+8010ED6C	update__16StationaryMotionl		0	0	shared _vt.16StationaryMotion	-	1	0		no

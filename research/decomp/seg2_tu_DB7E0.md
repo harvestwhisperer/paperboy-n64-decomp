@@ -1,4 +1,4 @@
-# src/seg2/tu_DB7E0 — Unk_80113994, an attachable sphere
+# src/seg2/tu_DB7E0 — Region, an attachable sphere
 
 ## Summary
 - Purpose: a sphere (centre, radius) that can be attached (flags bit 0) to a parent object:
@@ -6,19 +6,19 @@
   turn it to and from world space). No vtable.
 - Data owned: `.rodata` the 1.0 literal (`D_800BBA90`, scope literal), junk after it
   (`pad/seg2_800BBA94`).
-- Types: `Unk_80113994`, `Unk_80113994_Parent` (`include/types/unk_80113994.h`).
+- Types: `Region`, `Region_Parent` (`include/types/region.h`).
 
 ## Functions (ROM order)
 | Function | What | Status |
 |---|---|---|
-| `func_80113400` | sets the parent, keeping the world centre | matching |
-| `func_801135A4` | point inside | matching |
-| `func_801136E0` | sets the world centre | NON_MATCHING tier 1 |
-| `func_801137C0` | world centre | NON_MATCHING tier 1 |
-| `func_80113894` | attach/detach, keeping the world centre | matching |
-| `func_801138F4`, `func_80113940` | copy from another | matching |
-| `func_80113960`, `func_80113968` | empty | matching |
-| `_._12Unk_80113994`, `__12Unk_80113994` | destructor, constructor | matching (aliases) |
+| `attachTo__6RegionP10GameObject` | sets the parent, keeping the world centre | matching |
+| `contains__6RegionP5Vec3f` | point inside | matching |
+| `setWorldPos__6RegionP5Vec3f` | sets the world centre | NON_MATCHING tier 1 |
+| `getWorldPos__6RegionP5Vec3f` | world centre | NON_MATCHING tier 1 |
+| `setAttached__6Regionl` | attach/detach, keeping the world centre | matching |
+| `copy__6RegionP6Region`, `copyAttached__6RegionP6Region` | copy from another | matching |
+| `release__6Region`, `func_80113968` | empty | matching |
+| `_._6Region`, `__6Region` | destructor, constructor | matching (aliases) |
 
 ## Open questions
 - The parent's class (position at 0, a world object at 0x5C) is unknown.

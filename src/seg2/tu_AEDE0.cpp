@@ -1,8 +1,8 @@
 #include "common.h"
-#include "types/unk_800B72C0.h"
-#include "types/unk_800051A0.h"
-#include "types/unk_800BC580.h"
-#include "types/unk_800B6950.h"
+#include "types/controller_pak_menu.h"
+#include "types/pak_file_system.h"
+#include "types/world_object.h"
+#include "types/ui_manager.h"
 #include "types/game.h"
 #include "src/seg2/tu_94390.h"
 #include "src/seg2/tu_9FDA0.h"
@@ -16,7 +16,7 @@ INCLUDE_RODATA("src/seg2/tu_AEDE0", D_800B7158);
 
 #ifdef NON_MATCHING
 // Marks every note "EMPTY".
-static inline void clearEntries(Unk_800B72C0* menu) {
+static inline void clearEntries(ControllerPakMenu* menu) {
     u8 i = 0;
     do {
         strcpy(menu->entries[i].name, "EMPTY");
@@ -30,10 +30,10 @@ static inline void clearEntries(Unk_800B72C0* menu) {
 // differs: the ROM keeps the colour 5 in a register (bnel); frame 8 bytes larger
 // Lists the notes (number, name, pages) with the cursor's in colour 5, then the dialogue and
 // the title.
-s32 Unk_800B72C0::vfunc27() {
+s32 ControllerPakMenu::render() {
     f32 y = 7.0f;
     u8 i = 0;
-    Unk_801158A8* text = D_80129060;
+    TextRenderer* text = gTextRenderer;
     text->scale = 0.8f;
     text->unk14 = 1;
     while (i < 16) {
@@ -45,72 +45,72 @@ s32 Unk_800B72C0::vfunc27() {
         } else {
             text->unk14 = 5;
         }
-        text->func_801156B4(buf, this, -5.0f, y, 1.5f);
-        text->func_801156B4(entries[i].name, this, -3.5f, y, 1.5f);
+        text->draw(buf, this, -5.0f, y, 1.5f);
+        text->draw(entries[i].name, this, -3.5f, y, 1.5f);
         sprintf(buf, "%d", entries[i].pages);
         text->unkC = 1;
-        text->func_801156B4(buf, this, 15.0f, y, 1.5f);
+        text->draw(buf, this, 15.0f, y, 1.5f);
         i++;
         y -= 0.8f;
     }
-    func_800E6BBC();
+    drawDialogue();
     text->unk14 = 3;
     text->unkC = 1;
     text->scale = 1.2f;
-    text->func_801156B4("CONTROLLER PAK MENU", this, 5.0f, 9.0f, 1.5f);
+    text->draw("CONTROLLER PAK MENU", this, 5.0f, 9.0f, 1.5f);
     text->scale = 1.0f;
     return 0;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_AEDE0", func_800E6A00);
+INCLUDE_ASM("src/seg2/tu_AEDE0", render__17ControllerPakMenu);
 #endif
 
 // Draws the free pages.
-static inline void drawFreePages(Unk_800B72C0* menu, Unk_801158A8* text) {
+static inline void drawFreePages(ControllerPakMenu* menu, TextRenderer* text) {
     char buf[0x20];
     text->scale = 0.8f;
     sprintf(buf, "Free Pages %d", menu->freePages);
     text->unkC = 1;
     text->unk14 = 1;
-    text->func_801156B4(buf, menu, 5.0f, -6.0f, 1.5f);
+    text->draw(buf, menu, 5.0f, -6.0f, 1.5f);
 }
 
 // The delete dialogue, or the free pages and the buttons' help.
-void Unk_800B72C0::func_800E6BBC() {
+void ControllerPakMenu::drawDialogue() {
     char buf[0x68];
-    Unk_801158A8* text = D_80129060;
+    TextRenderer* text = gTextRenderer;
     text->unkC = 1;
     text->unk14 = 3;
     text->scale = 0.8f;
     switch (state) {
         case 0:
             sprintf(buf, "Delete file?");
-            text->func_801156B4(buf, this, 5.0f, -6.0f, 1.5f);
+            text->draw(buf, this, 5.0f, -6.0f, 1.5f);
             break;
         case 1:
             sprintf(buf, "File will be lost forever!");
-            text->func_801156B4(buf, this, 5.0f, -6.0f, 1.5f);
+            text->draw(buf, this, 5.0f, -6.0f, 1.5f);
             sprintf(buf, "Do you really want to delete it?");
-            text->func_801156B4(buf, this, 5.0f, -7.0f, 1.5f);
+            text->draw(buf, this, 5.0f, -7.0f, 1.5f);
             break;
         case 2:
             sprintf(buf, "Delete Aborted");
-            text->func_801156B4(buf, this, 5.0f, -6.0f, 1.5f);
+            text->draw(buf, this, 5.0f, -6.0f, 1.5f);
             break;
         case 3:
             sprintf(buf, "File deleted");
-            text->func_801156B4(buf, this, 5.0f, -6.0f, 1.5f);
+            text->draw(buf, this, 5.0f, -6.0f, 1.5f);
             break;
         default:
-            drawFreePages(this, text);
+            ::drawFreePages(this, text);
             text->unk14 = 1;
             sprintf(buf, "Paperboy save uses 1 note, 12 pages");
-            text->func_801156B4(buf, this, 5.0f, -7.0f, 1.5f);
+            text->draw(buf, this, 5.0f, -7.0f, 1.5f);
             text->unk14 = 3;
             text->scale = 1.2f;
-            text->func_801156B4("\x02:exit", this, 13.5f, -8.0f, 1.5f);
+            text->draw("\x02:exit", this, 13.5f, -8.0f, 1.5f);
             text->unk14 = 2;
-            text->func_801156B4("\x01:delete note", this, 0.0f, -8.0f, 1.5f);
+            text->draw("\x01:delete note", this, 0.0f, -8.0f, 1.5f);
             break;
     }
 }
@@ -118,21 +118,21 @@ void Unk_800B72C0::func_800E6BBC() {
 #ifdef NON_MATCHING
 // differs: one saved register more (s7); the PBOY.1 test builds a flag
 // Reads the pak's notes and free pages; a "PBOY.1" note shows only when it is a good save.
-void Unk_800B72C0::func_800E6E74(Unk_800051A0* pak) {
+void ControllerPakMenu::readNotes(PakFileSystem* pak) {
     FileInfo info;
     s32 freeBlocks = 0;
     s32 err;
     u32 i;
     clearEntries(this);
-    err = pak->vfunc7(&freeBlocks, NULL);
+    err = pak->getFileCounts(&freeBlocks, NULL);
     freePages = 123;
-    Unk_800E69AC* paks = D_80127954;
+    PakSaveMenu* paks = gPakSaveMenu;
     if (err == 0) {
         i = 0;
         do {
-            err = pak->vfunc9(i, &info);
+            err = pak->getFileInfo(i, &info);
             if (err == 0) {
-                if (strcmp(info.name, "PBOY.1") == 0 && paks->func_800E65C4(&err) == 0) {
+                if (strcmp(info.name, "PBOY.1") == 0 && paks->readSave(&err) == 0) {
                 } else {
                     strcpy(entries[i].name, info.name);
                     u32 pages = (u32)info.fileSize >> 8;
@@ -143,10 +143,10 @@ void Unk_800B72C0::func_800E6E74(Unk_800051A0* pak) {
             i++;
         } while (i < 16);
     }
-    pak->func_80049B58(0);
+    pak->setStateFromPfsError(0);
 }
 #else
-INCLUDE_ASM("src/seg2/tu_AEDE0", func_800E6E74);
+INCLUDE_ASM("src/seg2/tu_AEDE0", readNotes__17ControllerPakMenuP13PakFileSystem);
 #endif
 
 INCLUDE_RODATA("src/seg2/tu_AEDE0", D_800B72A4);
@@ -156,111 +156,111 @@ INCLUDE_RODATA("src/seg2/tu_AEDE0", D_800B72AC);
 INCLUDE_RODATA("src/seg2/tu_AEDE0", D_800B72B4);
 
 #ifdef NON_MATCHING
-// differs: the ROM keeps D_80128010/D_80127310 in two registers each
+// differs: the ROM keeps gUiManager/gObjectNameTable in two registers each
 // The first time: asks to confirm. The second: deletes the note under the cursor.
 // Asks to confirm the delete: the "MCB6" button gets the focus.
-static inline void askConfirm(Unk_800B72C0* menu, Unk_800B6950* hub, Unk_800CC5A0* names) {
+static inline void askConfirm(ControllerPakMenu* menu, UiManager* hub, ObjectNameTable* names) {
     menu->state = 1;
     menu->unk3A4 = 0;
-    hub->func_800DE81C((Unk_800B7570*)names->func_800CC3B8("MCB6"));
+    hub->moveFocus((UiElement*)names->find("MCB6"));
 }
 
-void Unk_800B72C0::func_800E6FF8() {
-    Unk_800B6950* hub = D_80128010;
-    Unk_800CC5A0* names = D_80127310;
+void ControllerPakMenu::deleteNote() {
+    UiManager* hub = gUiManager;
+    ObjectNameTable* names = gObjectNameTable;
     if (unk3A4) {
         askConfirm(this, hub, names);
         return;
     }
-    Unk_800E69AC* paks = D_80127954;
+    PakSaveMenu* paks = gPakSaveMenu;
     char name[0x18];
     sprintf(name, entries[cursor].name);
-    Unk_800051A0* pak = paks->func_800E641C();
-    pak->vfunc5(name);
-    Unk_800CC5A0* names2 = D_80127310;
+    PakFileSystem* pak = paks->getPak();
+    pak->deleteFile(name);
+    ObjectNameTable* names2 = gObjectNameTable;
     unk3A4 = 1;
     state = 3;
-    names2->func_800CC3B8("MCB7")->func_800FA530();
-    names2->func_800CC3B8("MCB6")->func_800FA530();
-    hub->func_800DE81C((Unk_800B7570*)names->func_800CC3B8("MCB0"));
-    func_800E6E74(pak);
+    names2->find("MCB7")->disappear();
+    names2->find("MCB6")->disappear();
+    hub->moveFocus((UiElement*)names->find("MCB0"));
+    readNotes(pak);
 }
 #else
-INCLUDE_ASM("src/seg2/tu_AEDE0", func_800E6FF8);
+INCLUDE_ASM("src/seg2/tu_AEDE0", deleteNote__17ControllerPakMenu);
 #endif
 
-void Unk_800B72C0::vfunc60() {
+void ControllerPakMenu::focusIn() {
     unk398 = 1;
-    D_80127954->func_800E6830();
+    gPakSaveMenu->ackPakChange();
 }
 
 #ifdef NON_MATCHING
-// differs: matches; kept asm: shares MCB7/MCB6 with func_800E6FF8
+// differs: matches; kept asm: shares MCB7/MCB6 with deleteNote
 // Shows the delete buttons when the note under the cursor exists.
-void Unk_800B72C0::func_800E716C() {
-    Unk_800CC5A0* names = D_80127310;
-    Unk_800051A0* pak = D_80127954->func_800E641C();
+void ControllerPakMenu::showDeleteButtons() {
+    ObjectNameTable* names = gObjectNameTable;
+    PakFileSystem* pak = gPakSaveMenu->getPak();
     FileInfo info;
-    if (pak->vfunc9(cursor, &info) == 0) {
-        names->func_800CC3B8("MCB7")->func_800FA544();
-        Unk_800B8BC8* no = names->func_800CC3B8("MCB6");
-        no->func_800FA544();
-        D_80128010->func_800DE81C((Unk_800B7570*)no);
+    if (pak->getFileInfo(cursor, &info) == 0) {
+        names->find("MCB7")->appear();
+        GameObject* no = names->find("MCB6");
+        no->appear();
+        gUiManager->moveFocus((UiElement*)no);
         state = 0;
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_AEDE0", func_800E716C);
+INCLUDE_ASM("src/seg2/tu_AEDE0", showDeleteButtons__17ControllerPakMenu);
 #endif
 
 #ifdef NON_MATCHING
-// differs: matches; kept asm: shares MCB7/MCB6/MCB0 with func_800E6FF8
-void Unk_800B72C0::func_800E7214() {
-    Unk_800CC5A0* names = D_80127310;
+// differs: matches; kept asm: shares MCB7/MCB6/MCB0 with deleteNote
+void ControllerPakMenu::abortDelete() {
+    ObjectNameTable* names = gObjectNameTable;
     state = 2;
-    names->func_800CC3B8("MCB7")->func_800FA530();
-    names->func_800CC3B8("MCB6")->func_800FA530();
-    Unk_800B6950* hub = D_80128010;
-    hub->func_800DE81C((Unk_800B7570*)names->func_800CC3B8("MCB0"));
+    names->find("MCB7")->disappear();
+    names->find("MCB6")->disappear();
+    UiManager* hub = gUiManager;
+    hub->moveFocus((UiElement*)names->find("MCB0"));
     unk3A4 = 1;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_AEDE0", func_800E7214);
+INCLUDE_ASM("src/seg2/tu_AEDE0", abortDelete__17ControllerPakMenu);
 #endif
 
 #ifdef NON_MATCHING
-// differs: matches; kept asm: shares MCB7/MCB6 with func_800E6FF8
-void Unk_800B72C0::func_800E72A8() {
-    Unk_800CC5A0* names = D_80127310;
-    names->func_800CC3B8("MCB7")->func_800FA530();
-    names->func_800CC3B8("MCB6")->func_800FA530();
+// differs: matches; kept asm: shares MCB7/MCB6 with deleteNote
+void ControllerPakMenu::hideDeleteButtons() {
+    ObjectNameTable* names = gObjectNameTable;
+    names->find("MCB7")->disappear();
+    names->find("MCB6")->disappear();
 }
 #else
-INCLUDE_ASM("src/seg2/tu_AEDE0", func_800E72A8);
+INCLUDE_ASM("src/seg2/tu_AEDE0", hideDeleteButtons__17ControllerPakMenu);
 #endif
 
-s32 Unk_800B72C0::vfunc69() {
+s32 ControllerPakMenu::pressDown() {
     if (cursor < 15) {
         cursor++;
     }
     return 1;
 }
 
-s32 Unk_800B72C0::vfunc67() {
+s32 ControllerPakMenu::pressUp() {
     if (cursor != 0) {
         cursor--;
     }
     return 1;
 }
 
-void Unk_800B72C0::vfunc62() {
-    Unk_800D991C* events = D_80127970;
-    events->func_800D8A64(func_800E79BC()->names[0], 0x58, 0);
+void ControllerPakMenu::select() {
+    UiCommandRegistry* events = gUiCommandRegistry;
+    events->run(getProps()->names[0], 0x58, 0);
 }
 
-INCLUDE_RODATA("src/seg2/tu_AEDE0", _vt.12Unk_800B72C0);
+INCLUDE_RODATA("src/seg2/tu_AEDE0", _vt.17ControllerPakMenu);
 
-Unk_800B72C0::Unk_800B72C0() {
+ControllerPakMenu::ControllerPakMenu() {
     cursor = 0;
     freePages = 0;
     unk398 = 0;
@@ -269,85 +269,85 @@ Unk_800B72C0::Unk_800B72C0() {
     unk3A4 = 1;
 }
 
-void Unk_800B72C0::vfunc24() {
-    Unk_800B7570::vfunc24();
+void ControllerPakMenu::release() {
+    UiElement::release();
 }
 
 // Re-reads the notes when asked to or when a pak is put in; times the delete result out.
-void Unk_800B72C0::vfunc26(s32 dt) {
-    obj->vfunc3(dt);
-    Unk_800E69AC* paks = D_80127954;
-    Unk_800051A0* pak = paks->func_800E641C();
+void ControllerPakMenu::advance(s32 dt) {
+    obj->update(dt);
+    PakSaveMenu* paks = gPakSaveMenu;
+    PakFileSystem* pak = paks->getPak();
     if (pak->state == 0 && refresh) {
-        func_800E6E74(pak);
+        readNotes(pak);
         refresh = 0;
     }
     if (pak->state == 0x13) {
-        paks->func_800E67E4(1);
-        func_800E6E74(pak);
+        paks->notePakChange(1);
+        readNotes(pak);
     }
     if (state == 2 || state == 3) {
-        D_801284A0 -= dt;
-        if (D_801284A0 <= 0) {
-            D_801284A0 = 2000;
+        sPakMessageTime -= dt;
+        if (sPakMessageTime <= 0) {
+            sPakMessageTime = 2000;
             state = -1;
         }
     }
 }
 
-void Unk_800B72C0::func_800E74C4(Unk_801158A8* text) {
-    drawFreePages(this, text);
+void ControllerPakMenu::drawFreePages(TextRenderer* text) {
+    ::drawFreePages(this, text);
 }
 
 #ifdef NON_MATCHING
-// differs: matches; kept asm: shares EMPTY with func_800E6E74
-void Unk_800B72C0::vfunc57() {
-    Unk_800B7570::vfunc57();
+// differs: matches; kept asm: shares EMPTY with readNotes
+void ControllerPakMenu::reset() {
+    UiElement::reset();
     clearEntries(this);
 }
 #else
-INCLUDE_ASM("src/seg2/tu_AEDE0", func_800E7548);
+INCLUDE_ASM("src/seg2/tu_AEDE0", reset__17ControllerPakMenu);
 #endif
 
-void Unk_800B72C0::func_800E75C0(s32 state) {
+void ControllerPakMenu::setState(s32 state) {
     this->state = state;
 }
 
-void Unk_800B72C0::vfunc74() {
+void ControllerPakMenu::vfunc74() {
 }
 
-void Unk_800B72C0::vfunc73() {
+void ControllerPakMenu::vfunc73() {
 }
 
-void Unk_800B72C0::vfunc72() {
+void ControllerPakMenu::vfunc72() {
 }
 
-void Unk_800B72C0::vfunc71() {
+void ControllerPakMenu::vfunc71() {
 }
 
-void Unk_800B72C0::vfunc68() {
+void ControllerPakMenu::releaseUp() {
 }
 
-void Unk_800B72C0::vfunc70() {
+void ControllerPakMenu::releaseDown() {
 }
 
-void Unk_800B72C0::vfunc66() {
+void ControllerPakMenu::releaseLeft() {
 }
 
-void Unk_800B72C0::vfunc64() {
+void ControllerPakMenu::releaseRight() {
 }
 
-s32 Unk_800B72C0::vfunc65() {
+s32 ControllerPakMenu::pressLeft() {
     return 1;
 }
 
-s32 Unk_800B72C0::vfunc63() {
+s32 ControllerPakMenu::pressRight() {
     return 1;
 }
 
-void Unk_800B72C0::vfunc61() {
+void ControllerPakMenu::focusOut() {
     unk398 = 0;
 }
 
-Unk_800B72C0::~Unk_800B72C0() {
+ControllerPakMenu::~ControllerPakMenu() {
 }

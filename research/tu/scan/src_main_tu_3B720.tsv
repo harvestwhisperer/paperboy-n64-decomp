@@ -1,9 +1,9 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8003AB20	func_8003AB20	588					3	0		start
-8003AD6C	func_8003AD6C	64	0	0	shared _vt.12Unk_800038F0	-	1	0		no
-8003ADAC	func_8003ADAC	48	0	0	shared _vt.12Unk_800038F0	-	1	0		no
-8003ADDC	func_8003ADDC	48	0	0	shared _vt.12Unk_800038F0	-	1	0		no
-8003AE0C	func_8003AE0C	88	0	0	shared _vt.12Unk_800038F0	-	1	0		no
-8003AE64	func_8003AE64	220	0	0	shared _vt.12Unk_800038F0	-	2	0		no
-8003AF40	__12Unk_800038F0	68	1	1	shared _vt.12Unk_800038F0	-	1	0		ro-no
-8003AF84	_._12Unk_800038F0		0	0	shared _vt.12Unk_800038F0	-	1	0		no
+8003AB20	read__25N64ColorNormalVertexArrayP13GolFileParser	588					3	0		start
+8003AD6C	freeNormals__25N64ColorNormalVertexArray	64	0	0	shared _vt.25N64ColorNormalVertexArray	-	1	0		no
+8003ADAC	setNormal__25N64ColorNormalVertexArraylP5Vec3f	48	0	0	shared _vt.25N64ColorNormalVertexArray	-	1	0		no
+8003ADDC	getNormal__25N64ColorNormalVertexArraylP5Vec3f	48	0	0	shared _vt.25N64ColorNormalVertexArray	-	1	0		no
+8003AE0C	free__25N64ColorNormalVertexArray	88	0	0	shared _vt.25N64ColorNormalVertexArray	-	1	0		no
+8003AE64	allocate__25N64ColorNormalVertexArrayl	220	0	0	shared _vt.25N64ColorNormalVertexArray	-	2	0		no
+8003AF40	__25N64ColorNormalVertexArray	68	1	1	shared _vt.25N64ColorNormalVertexArray	-	1	0		ro-no
+8003AF84	_._25N64ColorNormalVertexArray		0	0	shared _vt.25N64ColorNormalVertexArray	-	1	0		no

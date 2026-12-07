@@ -4,7 +4,7 @@
 #include "common.h"
 
 extern "C" {
-extern s32 D_80072C10;
+extern s32 gN64PaletteHeapId;
 }
 
 #endif

@@ -6,18 +6,18 @@
 #include "src/main/tu_8DA0.h"
 
 #ifdef NON_MATCHING
-// GolApp::func_8000C6C0, inlined here.
+// GolApp::closeArchives, inlined here.
 static inline void closeArchives(GolApp* app) {
     for (u32 i = 0; i < app->unk68; i++) {
-        app->archives[i].func_80045288();
+        app->archives[i].resetRoot();
     }
 }
 
 // Closes the app's archives and returns to the GAMEDATA directory (the argument is unused).
-void func_800081A0(s32) {  // differs: the inlined loop is rotated (the ROM tests at the top)
-    closeArchives(D_8006AB04->unk48);
+void Game_CloseArchives(s32) {  // differs: the inlined loop is rotated (the ROM tests at the top)
+    ::closeArchives(gGameContextPtr->unk48);
     GolStream::setCurrentDir("GAMEDATA");
 }
 #else
-INCLUDE_ASM("src/main/tu_8DA0", func_800081A0);
+INCLUDE_ASM("src/main/tu_8DA0", Game_CloseArchives);
 #endif

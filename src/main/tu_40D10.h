@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-extern char* D_80076160;
+extern char* gBinParserErrorFormat;
 
 #ifdef __cplusplus
 }

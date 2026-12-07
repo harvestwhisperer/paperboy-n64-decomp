@@ -1,17 +1,17 @@
 #include "common.h"
-#include "types/unk_80129C98.h"
+#include "types/cinema_positional_sound.h"
 #include "types/gol_file_parser.h"
 #include "types/gol_model_entity.h"
 #include "types/audio.h"
-#include "types/unk_80004090.h"
+#include "types/mus_sound_source.h"
 
 // Parses the element's block: distances (0x37, 0x38), where it plays (0x39..0x3B), the sound
 // element's tokens and the common ones; it needs a bank.
-void Unk_80129C98::func_80132960(GolFileParser* parser, Unk_801299F0* player) {
+void CinemaPositionalSound::parsePositional(GolFileParser* parser, CinemaScene* player) {
     s32 token;
 
     if (bank != NULL) {
-        func_80133068();
+        resetPositional();
     }
     parser->expectToken(5);
     while ((token = parser->nextToken()) != 6) {
@@ -38,8 +38,8 @@ void Unk_80129C98::func_80132960(GolFileParser* parser, Unk_801299F0* player) {
                 flags &= ~2;
                 break;
             default:
-                if (!func_801326EC(parser, player, token)) {
-                    func_8012D100(parser, player, token);
+                if (!parseSoundToken(parser, player, token)) {
+                    parseModel(parser, player, token);
                 }
                 break;
         }
@@ -51,24 +51,24 @@ void Unk_80129C98::func_80132960(GolFileParser* parser, Unk_801299F0* player) {
 
 // The stub lacks the vtable's 8-byte alignment.
 __asm__(".pushsection .rodata\n    .align 3\n.popsection\n");
-INCLUDE_RODATA("src/seg3/tu_FAC90", _vt.12Unk_80129C98);
+INCLUDE_RODATA("src/seg3/tu_FAC90", _vt.21CinemaPositionalSound);
 
-static inline void setDistances(Unk_80003CE8* source, f32 minDist, f32 maxDist) {
+static inline void setDistances(SoundSource* source, f32 minDist, f32 maxDist) {
     source->minDist2 = minDist * minDist;
     source->maxDist2 = maxDist * maxDist;
 }
 
-static inline void setVelocity(Unk_80003CE8* source, Vec3f* vel) {
+static inline void setVelocity(SoundSource* source, Vec3f* vel) {
     source->vel.x = vel->x;
     source->vel.y = vel->y;
     source->vel.z = vel->z;
 }
 
 // Starts the sound source at `at` (or at `pos`).
-static inline void startSound(Unk_80129C98* e, Vec3f* at) {
-    e->sound = e->bank->vfunc9(e->effect);
-    e->sound->vfunc1(e->loop);
-    e->voice->vfunc4(e->volume);
+static inline void startSound(CinemaPositionalSound* e, Vec3f* at) {
+    e->sound = e->bank->createSource(e->effect);
+    e->sound->start(e->loop);
+    e->voice->setVolume(e->volume);
     e->sound->pitch = e->pitch;
     setDistances(e->sound, e->minDist, e->maxDist);
     e->flags &= ~8;
@@ -80,10 +80,10 @@ static inline void startSound(Unk_80129C98* e, Vec3f* at) {
 }
 
 // Place: starts at the event's position unless the element follows an object or `pos`.
-void Unk_80129C98::vfunc3(Vec3f* at, Vec3f* a, Vec3f* b) {
+void CinemaPositionalSound::startAt(Vec3f* at, Vec3f* a, Vec3f* b) {
     if (sound == NULL) {
         if (entity != NULL || (flags & 1)) {
-            vfunc2();
+            begin();
         } else {
             startSound(this, at);
         }
@@ -91,24 +91,24 @@ void Unk_80129C98::vfunc3(Vec3f* at, Vec3f* a, Vec3f* b) {
 }
 
 // Follows the object or joint while the sound plays; stops when it has finished.
-void Unk_80129C98::func_80132C30() {
+void CinemaPositionalSound::updatePositional() {
     Vec3f at;
     Vec3f vel;
     GolWorldEntity* src;
 
     if (sound != NULL) {
-        if (sound->vfunc3() != 0) {
+        if (sound->isPlaying() != 0) {
             flags |= 8;
         } else if (flags & 8) {
-            vfunc7();
+            stop();
             return;
         }
         if (flags & 4) {
-            func_8012D3C8(joint, &at);
+            getJointPosition(joint, &at);
             sound->pos = at;
             src = jointed;
         } else if (flags & 2) {
-            entity->vfunc2(&at);
+            entity->getPosition(&at);
             sound->pos = at;
             src = entity;
         } else {
@@ -122,41 +122,41 @@ void Unk_80129C98::func_80132C30() {
 }
 
 // Gives the sound source back to the bank.
-void Unk_80129C98::vfunc7() {
+void CinemaPositionalSound::stop() {
     if (sound != NULL) {
         flags &= ~8;
-        bank->vfunc10(sound);
+        bank->destroySource(sound);
         sound = NULL;
     }
 }
 
-void Unk_80129C98::vfunc6(GolModelEntity* jointed) {
+void CinemaPositionalSound::attachJointed(GolModelEntity* jointed) {
     if (sound == NULL) {
         if (this->jointed == NULL) {
             this->jointed = jointed;
             this->entity = jointed;
         }
-        vfunc2();
+        begin();
     }
 }
 
-void Unk_80129C98::vfunc4(GolWorldEntity* entity) {
+void CinemaPositionalSound::attachEntity(GolWorldEntity* entity) {
     if (sound == NULL) {
         if (this->entity == NULL) {
             this->entity = entity;
         }
-        vfunc2();
+        begin();
     }
 }
 
-void Unk_80129C98::func_80132E50(Vec3f* at) {
+void CinemaPositionalSound::startSourceAt(Vec3f* at) {
     if (sound == NULL) {
         startSound(this, at);
     }
 }
 
 // Starts at the joint, at `pos` or at the object (with its velocity).
-void Unk_80129C98::vfunc2() {
+void CinemaPositionalSound::begin() {
     Vec3f at;
     Vec3f vel;
     GolWorldEntity* src;
@@ -166,13 +166,13 @@ void Unk_80129C98::vfunc2() {
         vel.y = 0.0f;
         vel.z = 0.0f;
         if ((flags & 4) && jointed != NULL) {
-            func_8012D3C8(joint, &at);
+            getJointPosition(joint, &at);
             src = jointed;
             goto copyVel;
         } else if (flags & 1) {
             at = pos;
         } else if (entity != NULL) {
-            entity->vfunc2(&at);
+            entity->getPosition(&at);
             src = entity;
         copyVel:
             vel.x = src->vel.x;
@@ -183,12 +183,12 @@ void Unk_80129C98::vfunc2() {
             at.y = 0.0f;
             at.z = 0.0f;
         }
-        func_80132E50(&at);
+        startSourceAt(&at);
         setVelocity(sound, &vel);
     }
 }
 
-void Unk_80129C98::func_80133068() {
+void CinemaPositionalSound::resetPositional() {
     sound = NULL;
     pos.x = 0.0f;
     pos.y = 0.0f;
@@ -197,11 +197,11 @@ void Unk_80129C98::func_80133068() {
     joint = 0;
     minDist = 100.0f;
     maxDist = 500.0f;
-    func_801328D0();
-    func_8012D5A4();
+    initSound();
+    reset();
 }
 
-void Unk_80129C98::func_801330C4() {
+void CinemaPositionalSound::initPositional() {
     sound = NULL;
     pos.x = 0.0f;
     pos.y = 0.0f;
@@ -210,13 +210,13 @@ void Unk_80129C98::func_801330C4() {
     joint = 0;
     minDist = 100.0f;
     maxDist = 500.0f;
-    func_801328D0();
-    func_8012D5A4();
+    initSound();
+    reset();
 }
 
-Unk_80129C98::Unk_80129C98() {
-    func_801330C4();
+CinemaPositionalSound::CinemaPositionalSound() {
+    initPositional();
 }
 
-// The compiler's implicit destructor (_._12Unk_80129C98), emitted with the vtable.
-INCLUDE_ASM("src/seg3/tu_FAC90", _._12Unk_80129C98);
+// The compiler's implicit destructor (_._21CinemaPositionalSound), emitted with the vtable.
+INCLUDE_ASM("src/seg3/tu_FAC90", _._21CinemaPositionalSound);

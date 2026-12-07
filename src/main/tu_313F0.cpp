@@ -1,12 +1,12 @@
 #include "common.h"
-#include "types/unk_80002CF8.h"
+#include "types/n64_palette.h"
 #include "src/main/tu_313F0.h"
 #include "src/main/tu_4BF70.h"
 #include "src/main/tu_7FE0.h"
 
-s32 D_80072C10 = -1;
+s32 gN64PaletteHeapId = -1;
 
-void Unk_80002CF8::vfunc1(u8* dst, s32 start, u32 num) {
+void N64Palette::getEntries(u8* dst, s32 start, u32 num) {
     ColorRGBA* colors = (ColorRGBA*)dst;
     u32 i = 0;
     if (num != 0) {
@@ -31,23 +31,23 @@ void Unk_80002CF8::vfunc1(u8* dst, s32 start, u32 num) {
     }
 }
 
-u32 Unk_80002CF8::vfunc8() {
+u32 N64Palette::getCount() {
     return count;
 }
 
-u32 Unk_80002CF8::vfunc7() {
+u32 N64Palette::getFreeCount() {
     return count;
 }
 
-s32 Unk_80002CF8::vfunc6() {
+s32 N64Palette::getFirstFree() {
     return 0;
 }
 
-void Unk_80002CF8::func_800308D8(s32 val) {
-    D_80072C10 = val;
+void N64Palette::setHeapId(s32 val) {
+    gN64PaletteHeapId = val;
 }
 
-s32 Unk_80002CF8::vfunc5(u8* rgba) {
+s32 N64Palette::findColor(u8* rgba) {
     u16 pixel = ((rgba[0] & 0xF8) << 8) | ((rgba[1] & 0xF8) << 3) | ((rgba[2] & 0xF8) >> 2) | (rgba[3] >> 7);
     for (u32 i = 0; i < count; i++) {
         if (data[i] == pixel) {
@@ -57,19 +57,19 @@ s32 Unk_80002CF8::vfunc5(u8* rgba) {
     return -1;
 }
 
-void Unk_80002CF8::vfunc4(GolPaletteBase* arg) {
-    Unk_80002CF8* src = (Unk_80002CF8*)arg;
+void N64Palette::copyFrom(GolPaletteBase* arg) {
+    N64Palette* src = (N64Palette*)arg;
     u8 rgba[4];
 
-    count = src->vfunc7();
+    count = src->getFreeCount();
     for (u32 i = 0; i < count; i++) {
-        src->vfunc3(rgba, i);
+        src->getEntry(rgba, i);
         data[i] = ((rgba[0] & 0xF8) << 8) | ((rgba[1] & 0xF8) << 3) |
                   ((rgba[2] & 0xF8) >> 2) | (rgba[3] >> 7);
     }
 }
 
-void Unk_80002CF8::vfunc3(u8* dst, s32 index) {
+void N64Palette::getEntry(u8* dst, s32 index) {
     dst[0] = (data[index] & 0xF800) >> 8;
 
     u16 px = data[index];
@@ -87,7 +87,7 @@ void Unk_80002CF8::vfunc3(u8* dst, s32 index) {
     }
 }
 
-void Unk_80002CF8::vfunc2(ColorRGBA* colors, s32 start, u32 num) {
+void N64Palette::setEntries(ColorRGBA* colors, s32 start, u32 num) {
     u32 i = 0;
     if (num != 0) {
         do {
@@ -99,7 +99,7 @@ void Unk_80002CF8::vfunc2(ColorRGBA* colors, s32 start, u32 num) {
     }
 }
 
-void Unk_80002CF8::func_80030B50() {
+void N64Palette::free() {
     count = 0;
     if (data != NULL) {
         delete[] data;
@@ -107,16 +107,16 @@ void Unk_80002CF8::func_80030B50() {
     }
 }
 
-void Unk_80002CF8::func_80030B88(GolSurfaceFormat* pf) {
+void N64Palette::allocate(GolSurfaceFormat* pf) {
     if (data != NULL) {
-        func_80030B50();
+        free();
     }
 
     u32 n = 1 << pf->bitDepth;
     count = n;
-    func_8004B3BC(D_80072C10);
+    Heap_PushId(gN64PaletteHeapId);
     data = new u16[count];
-    func_8004B390();
+    Heap_PopId();
 
     if (data == NULL) {
         __assert("", 0, 0, 0);
@@ -127,23 +127,23 @@ void Unk_80002CF8::func_80030B88(GolSurfaceFormat* pf) {
     }
 }
 
-Unk_80002CF8::~Unk_80002CF8() {
-    func_80030B50();
+N64Palette::~N64Palette() {
+    free();
 }
 
-Unk_80002CF8::Unk_80002CF8() {
+N64Palette::N64Palette() {
     data = NULL;
     count = 0;
 }
 
-s32 Unk_80002CF8::func_80030CB0() {
-    return D_80072C10;
+s32 N64Palette::getHeapId() {
+    return gN64PaletteHeapId;
 }
 
-u16* Unk_80002CF8::func_80030CC0() {
+u16* N64Palette::getData() {
     return data;
 }
 
-s32 Unk_80002CF8::func_80030CCC() {
+s32 N64Palette::hasData() {
     return data != 0;
 }

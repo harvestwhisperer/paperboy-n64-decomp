@@ -1,40 +1,40 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-801375E0	func_801375E0	1264					23	1		start
-80137AD0	func_80137AD0	772	1	1	shared D_8012AA38	shared D_80127960	19	0		ro-no
-80137DD4	func_80137DD4	924	0	0	shared D_8012AA38	shared D_80127960	18	4		no
-80138170	func_80138170	432	1	1	shared D_8012AA38	shared D_80127960	10	0		ro-no
-80138320	func_80138320	980	1	1	shared D_8012AA38	shared D_80127960	17	1		ro-no
-801386F4	func_801386F4	1300	0	0	shared D_8012AA28	shared D_80127960	20	1		no
-80138C08	func_80138C08	912	0	0	shared D_8012AA28	shared D_80127960	5	8		no
-80138F98	func_80138F98	308	0	0	shared D_8012AA28	shared D_80127960	1	5		no
-801390CC	func_801390CC	408	0	0	shared D_8012AA28	shared D_80127960	2	0		no
-80139264	func_80139264	280	0	0	shared D_8012AA28	shared D_80127960	0	0		no
-8013937C	func_8013937C	592	0	0	shared D_8012AA28	shared D_80127960	3	5		no
-801395CC	func_801395CC	332	0	0	shared D_8012AA28	shared D_80127960	3	5		no
-80139718	func_80139718	232	0	0	shared D_8012AA28	shared D_80127960	1	3		no
-80139800	func_80139800	488	1	1	shared D_8012AA28	shared D_80127960	1	5		ro-no
-801399E8	func_801399E8	8	0	0	shared D_8012AA28	shared D_80127960	1	0		no
-801399F0	_._12Unk_8012AC58	36	1	1	shared D_8012AA28	shared D_80127960	1	0		ro-no
-80139A14	__12Unk_8012AC58	52	0	0	shared D_8012AA28	shared D_80127960	1	0		no
-80139A48	func_80139A48	28	0	0	shared D_8012AA28	shared D_80127960	1	0		no
-80139A64	func_80139A64	24	0	0	shared D_8012AA28	shared D_80127960	1	0		no
-80139A7C	func_80139A7C	8	0	0	shared D_8012AA28	shared D_80127960	0	0		no
-80139A84	func_80139A84	224	0	0	shared D_8012AA28	shared D_80127960	4	0		no
-80139B64	func_80139B64	144	0	0	shared D_8012AA28	shared D_80127960	3	0		no
-80139BF4	func_80139BF4	8	0	0	shared D_8012AA28	shared D_80127960	0	0		no
-80139BFC	func_80139BFC	148	0	0	shared D_8012AA28	shared D_80127960	2	0		no
-80139C90	func_80139C90	8	1	1	shared _vt.12Unk_8012AC58	shared D_80127960	0	0		ro-no
-80139C98	func_80139C98	152	0	0	shared _vt.12Unk_8012AC58	shared D_80127960	1	5		no
-80139D30	func_80139D30	20	1	1	shared _vt.12Unk_8012AC58	shared D_80127960	0	2		ro-no
-80139D44	func_80139D44	12	0	0	shared _vt.12Unk_8012AC58	-	0	0		no
-80139D50	func_80139D50	36	1	1	shared _vt.12Unk_8012AC58	-	0	0		ro-no
-80139D74	func_80139D74	16	0	0	shared _vt.12Unk_8012AC58	-	0	0		no
-80139D84	func_80139D84	16	0	0	shared _vt.12Unk_8012AC58	-	0	0		no
-80139D94	func_80139D94	8	0	0	shared _vt.12Unk_8012AC58	-	1	0		no
-80139D9C	func_80139D9C	8	0	0	shared _vt.12Unk_8012AC58	-	1	0		no
-80139DA4	func_80139DA4	8	0	0	shared _vt.12Unk_8012AC58	-	1	0		no
-80139DAC	func_80139DAC	8	0	0	shared _vt.12Unk_8012AC58	-	1	0		no
-80139DB4	func_80139DB4	8	0	0	shared _vt.12Unk_8012AC58	-	1	0		no
-80139DBC	func_80139DBC	8	0	0	shared _vt.12Unk_8012AC58	-	1	0		no
-80139DC4	func_80139DC4	8	0	0	shared _vt.12Unk_8012AC58	-	1	0		no
-80139DCC	func_80139DCC		0	0	shared _vt.12Unk_8012AC58	-	1	0		no
+801375E0	drawArrows__9LevelSign	1264					23	1		start
+80137AD0	drawMedal__9LevelSign	772	1	1	shared D_8012AA38	shared gLockedLevelTimer	19	0		ro-no
+80137DD4	drawCounts__9LevelSignP14LevelSlotFlagsP11LevelRecordP9LevelInfol	924	0	0	shared D_8012AA38	shared gLockedLevelTimer	18	4		no
+80138170	drawScore__9LevelSignP11LevelRecord	432	1	1	shared D_8012AA38	shared gLockedLevelTimer	10	0		ro-no
+80138320	render__9LevelSign	980	1	1	shared D_8012AA38	shared gLockedLevelTimer	17	1		ro-no
+801386F4	drawInfoPanel__9LevelSignP9UiElementSc	1300	0	0	shared D_8012AA28	shared gLockedLevelTimer	20	1		no
+80138C08	advance__9LevelSignl	912	0	0	shared D_8012AA28	shared gLockedLevelTimer	5	8		no
+80138F98	focusIn__9LevelSign	308	0	0	shared D_8012AA28	shared gLockedLevelTimer	1	5		no
+801390CC	select__9LevelSign	408	0	0	shared D_8012AA28	shared gLockedLevelTimer	2	0		no
+80139264	findNextLocked__9LevelSign	280	0	0	shared D_8012AA28	shared gLockedLevelTimer	0	0		no
+8013937C	pressRight__9LevelSign	592	0	0	shared D_8012AA28	shared gLockedLevelTimer	3	5		no
+801395CC	pressLeft__9LevelSign	332	0	0	shared D_8012AA28	shared gLockedLevelTimer	3	5		no
+80139718	pressUp__9LevelSign	232	0	0	shared D_8012AA28	shared gLockedLevelTimer	1	3		no
+80139800	pressDown__9LevelSign	488	1	1	shared D_8012AA28	shared gLockedLevelTimer	1	5		ro-no
+801399E8	focusOut__9LevelSign	8	0	0	shared D_8012AA28	shared gLockedLevelTimer	1	0		no
+801399F0	_._9LevelSign	36	1	1	shared D_8012AA28	shared gLockedLevelTimer	1	0		ro-no
+80139A14	__9LevelSign	52	0	0	shared D_8012AA28	shared gLockedLevelTimer	1	0		no
+80139A48	release__9LevelSign	28	0	0	shared D_8012AA28	shared gLockedLevelTimer	1	0		no
+80139A64	setTextScale__9LevelSign	24	0	0	shared D_8012AA28	shared gLockedLevelTimer	1	0		no
+80139A7C	func_80139A7C	8	0	0	shared D_8012AA28	shared gLockedLevelTimer	0	0		no
+80139A84	updateArrows__9LevelSignl	224	0	0	shared D_8012AA28	shared gLockedLevelTimer	4	0		no
+80139B64	placeSbhp__9LevelSignP5Vec3f	144	0	0	shared D_8012AA28	shared gLockedLevelTimer	3	0		no
+80139BF4	func_80139BF4	8	0	0	shared D_8012AA28	shared gLockedLevelTimer	0	0		no
+80139BFC	drawName__9LevelSignPCc	148	0	0	shared D_8012AA28	shared gLockedLevelTimer	2	0		no
+80139C90	func_80139C90	8	1	1	shared _vt.9LevelSign	shared gLockedLevelTimer	0	0		ro-no
+80139C98	reset__9LevelSign	152	0	0	shared _vt.9LevelSign	shared gLockedLevelTimer	1	5		no
+80139D30	clearPromptTimers__9LevelSign	20	1	1	shared _vt.9LevelSign	shared gLockedLevelTimer	0	2		ro-no
+80139D44	getNextLevelName__9LevelSign	12	0	0	shared _vt.9LevelSign	-	0	0		no
+80139D50	setNextLevelName__9LevelSignPCc	36	1	1	shared _vt.9LevelSign	-	0	0		ro-no
+80139D74	func_80139D74	16	0	0	shared _vt.9LevelSign	-	0	0		no
+80139D84	getNextLevel__9LevelSign	16	0	0	shared _vt.9LevelSign	-	0	0		no
+80139D94	func_80139D94	8	0	0	shared _vt.9LevelSign	-	1	0		no
+80139D9C	func_80139D9C	8	0	0	shared _vt.9LevelSign	-	1	0		no
+80139DA4	func_80139DA4	8	0	0	shared _vt.9LevelSign	-	1	0		no
+80139DAC	func_80139DAC	8	0	0	shared _vt.9LevelSign	-	1	0		no
+80139DB4	releaseUp__9LevelSign	8	0	0	shared _vt.9LevelSign	-	1	0		no
+80139DBC	releaseDown__9LevelSign	8	0	0	shared _vt.9LevelSign	-	1	0		no
+80139DC4	releaseLeft__9LevelSign	8	0	0	shared _vt.9LevelSign	-	1	0		no
+80139DCC	releaseRight__9LevelSign		0	0	shared _vt.9LevelSign	-	1	0		no

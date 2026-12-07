@@ -1,32 +1,32 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-801221F0	func_801221F0	8					0	0		start
-801221F8	func_801221F8	8	0	0	-	-	0	0		no
-80122200	func_80122200	8	1	1	-	-	0	0		open
-80122208	func_80122208	8	0	0	-	-	0	0		no
-80122210	func_80122210	48	1	1	-	-	1	0		open
-80122240	func_80122240	36	1	1	order	-	1	0		ro-no
-80122264	func_80122264	8	0	0	order	-	0	0		no
-8012226C	func_8012226C	28	0	0	order	-	0	0		no
-80122288	func_80122288	28	0	0	order	-	0	0		no
-801222A4	func_801222A4	52	0	0	order	-	0	0		no
-801222D8	func_801222D8	52	0	0	order	-	0	0		no
-8012230C	func_8012230C	8	0	0	order	-	0	0		no
-80122314	func_80122314	28	0	0	order	-	0	0		no
-80122330	func_80122330	36	1	1	order	-	0	0		ro-no
-80122354	func_80122354	60	0	0	order	-	0	0		no
-80122390	func_80122390	28	1	1	order	-	0	0		ro-no
-801223AC	func_801223AC	80	0	0	order	-	0	0		no
-801223FC	func_801223FC	24	0	0	order	-	0	0		no
-80122414	func_80122414	108	0	0	order	-	0	0		no
-80122480	func_80122480	28	1	1	order	-	0	0		ro-no
-8012249C	func_8012249C	28	0	0	order	-	0	0		no
-801224B8	func_801224B8	248	0	0	order	-	1	0		no
-801225B0	func_801225B0	140	1	1	order	-	0	0		ro-no
-8012263C	func_8012263C	120	0	0	order	-	0	0		no
-801226B4	func_801226B4	200	0	0	order	-	0	0		no
-8012277C	func_8012277C	204	0	0	order	-	0	0		no
+801221F0	isTranslucent__14GolWorldEntity	8					0	0		start
+801221F8	restoreColors__14GolWorldEntity	8	0	0	-	-	0	0		no
+80122200	adjustColors__14GolWorldEntityPv	8	1	1	-	-	0	0		open
+80122208	setRotation__14GolWorldEntityP5Mat3f	8	0	0	-	-	0	0		no
+80122210	getRotation__14GolWorldEntityP5Mat3f	48	1	1	-	-	1	0		open
+80122240	getAxes__14GolWorldEntityP5Vec3fT1	36	1	1	order	-	1	0		ro-no
+80122264	setOrientation__14GolWorldEntityP5Vec3fT1	8	0	0	order	-	0	0		no
+8012226C	worldToLocalDir__14GolWorldEntityP5Vec3fT1	28	0	0	order	-	0	0		no
+80122288	localToWorldDir__14GolWorldEntityP5Vec3fT1	28	0	0	order	-	0	0		no
+801222A4	worldToLocal__14GolWorldEntityP5Vec3fT1	52	0	0	order	-	0	0		no
+801222D8	localToWorld__14GolWorldEntityP5Vec3fT1	52	0	0	order	-	0	0		no
+8012230C	draw__14GolWorldEntityP15GolRenderDevice	8	0	0	order	-	0	0		no
+80122314	setTarget__14GolWorldEntityP5Vec3f	28	0	0	order	-	0	0		no
+80122330	setRadius__14GolWorldEntityf	36	1	1	order	-	0	0		ro-no
+80122354	placeAt__14GolWorldEntityP5Vec3f	60	0	0	order	-	0	0		no
+80122390	getTarget__14GolWorldEntityP5Vec3f	28	1	1	order	-	0	0		ro-no
+801223AC	getRadius__14GolWorldEntity	80	0	0	order	-	0	0		no
+801223FC	computeBounds__14GolWorldEntity	24	0	0	order	-	0	0		no
+80122414	getCenter__14GolWorldEntityP5Vec3f	108	0	0	order	-	0	0		no
+80122480	setPosition__14GolWorldEntityP5Vec3f	28	1	1	order	-	0	0		ro-no
+8012249C	getPosition__14GolWorldEntityP5Vec3f	28	0	0	order	-	0	0		no
+801224B8	overlaps__14GolWorldEntityP14GolWorldEntity	248	0	0	order	-	1	0		no
+801225B0	distanceSq__14GolWorldEntityP5Vec3f	140	1	1	order	-	0	0		ro-no
+8012263C	testFrustum__14GolWorldEntityP11FrustumDataP28GolWorldEntity_FrustumResult	120	0	0	order	-	0	0		no
+801226B4	integrate__14GolWorldEntityf	200	0	0	order	-	0	0		no
+8012277C	update__14GolWorldEntityl	204	0	0	order	-	0	0		no
 80122848	__14GolWorldEntity	68	0	0	order	-	1	0		no
-8012288C	func_8012288C	80	0	0	-	-	0	0		no
-801228DC	func_801228DC	80	0	0	-	-	0	0		no
-8012292C	func_8012292C	28	0	0	-	-	0	0		no
-80122948	func_80122948		0	0	-	-	0	0		no
+8012288C	getMaxX__14GolWorldEntity	80	0	0	-	-	0	0		no
+801228DC	getMinX__14GolWorldEntity	80	0	0	-	-	0	0		no
+8012292C	setVelocity__14GolWorldEntityP5Vec3f	28	0	0	-	-	0	0		no
+80122948	getVelocity__14GolWorldEntityP5Vec3f		0	0	-	-	0	0		no

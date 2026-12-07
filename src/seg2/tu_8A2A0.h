@@ -2,12 +2,12 @@
 #define SRC_SEG2_TU_8A2A0_H
 
 #include "common.h"
-#include "types/unk_800B1B40.h"
+#include "types/game_state.h"
 
-class Unk_800B1E60;
+class MemCardState;
 
 extern "C" {
-void func_800C2194(Unk_800B1E60*);
+void MemCardState_Leave(MemCardState*);
 }
 
 #endif

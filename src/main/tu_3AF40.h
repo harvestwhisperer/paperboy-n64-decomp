@@ -4,7 +4,7 @@
 #include "common.h"
 
 extern "C" {
-extern s32 D_800740A0;
+extern s32 gN64TextureHeapId;
 }
 
 #endif

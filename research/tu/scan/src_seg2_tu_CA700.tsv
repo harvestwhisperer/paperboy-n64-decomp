@@ -1,6 +1,6 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80102320	_._12Unk_800B9900	36					1	0		start
-80102344	func_80102344	52	0	0	shared _vt.12Unk_800B9900	-	1	0		no
-80102378	func_80102378	28	0	0	shared _vt.12Unk_800B9900	-	1	0		no
-80102394	func_80102394	28	0	0	shared _vt.12Unk_800B9900	-	1	0		no
-801023B0	func_801023B0		1	1	shared _vt.12Unk_800B9900	-	1	0		ro-no
+80102344	__12Unk_800B9900	52	0	0	shared _vt.12Unk_800B9900	-	1	0		no
+80102378	release__12Unk_800B9900	28	0	0	shared _vt.12Unk_800B9900	-	1	0		no
+80102394	advance__12Unk_800B9900l	28	0	0	shared _vt.12Unk_800B9900	-	1	0		no
+801023B0	reset__12Unk_800B9900		1	1	shared _vt.12Unk_800B9900	-	1	0		ro-no

@@ -13,7 +13,7 @@ extern "C" {
 class ControllerDevice;
 class InputManager;
 class GolStringTable;
-struct Unk_80004458_Entry;
+struct InputEvent;
 
 class InputDevice {
   public:
@@ -51,11 +51,11 @@ class InputDevice {
     virtual void onRepeat(s32 axis, f32 val) = 0;
     virtual ~InputDevice();
     virtual s32 disconnect();
-    virtual s32 vfunc6(s32 deliver) asm("func_800418F8");
+    virtual s32 update(s32 deliver);
     virtual s32 isActive();
     virtual s32 getButtonCount();
     virtual s32 getAxisCount();
-    virtual const u16* vfunc10(s32 code) asm("func_80041770");
+    virtual const u16* getCodeName(s32 code);
     virtual f32 getAxisRaw(s32 axis) = 0;
     virtual f32 getAxisValue(s32 mask) = 0;
     virtual s32 getButtonState(s32 code) = 0;
@@ -81,48 +81,48 @@ class InputDevice {
     virtual s32 enable();
     virtual s32 disable();
     virtual s32 pakInit() = 0;
-    virtual s32 vfunc36() = 0;
-    virtual s32 vfunc37() = 0;
+    virtual s32 motorStart() = 0;
+    virtual s32 motorStop() = 0;
     virtual s32 pakCheck();
 
-    void func_800410E0(f32 val, f32 prev, u32 id) asm("func_800410E0");
-    void func_80041270(s32 delta) asm("func_80041270");
-    s32 func_800414E4(void* listener) asm("func_800414E4");
-    s32 func_80041564(void* listener) asm("func_80041564");
-    s32 func_80041580(s32 axis1, s32 axis2) asm("func_80041580");
-    void func_800416F8() asm("func_800416F8");
-    u16* func_80041814() asm("func_80041814");
-    u16* func_80041834() asm("func_80041834");
-    void func_80041854(u16* a1, u16* a2) asm("func_80041854");
-    void func_80041884(const char* name) asm("func_80041884");
-    void func_800418B4(s32 rate, s32 delay) asm("func_800418B4");
-    void func_800418DC(s32 rate, s32 delay) asm("func_800418DC");
-    void func_80041988() asm("func_80041988");
-    s32 func_80041C00() asm("func_80041C00");
-    s32 func_80041C0C() asm("func_80041C0C");
-    void func_80041C18(s32 a1) asm("func_80041C18");
-    void func_80041C34() asm("func_80041C34");
-    void func_80041C3C() asm("func_80041C3C");
-    void func_80041C48() asm("func_80041C48");
-    void func_80041C50(GolStringTable* val) asm("func_80041C50");
-    void func_80041C58(GolStringTable* val) asm("func_80041C58");
-    void func_80041C60(s32 a1) asm("func_80041C60");
+    void sendAxisChange(f32 val, f32 prev, u32 id);
+    void updateRepeat(s32 delta);
+    s32 removeListener(void* listener);
+    s32 addListener(void* listener);
+    s32 getDirection(s32 axis1, s32 axis2);
+    void resetRepeatAxes();
+    u16* getAnalogMap();
+    u16* getButtonMap();
+    void setCodeMaps(u16* a1, u16* a2);
+    void setName(const char* name);
+    void setRepeat(s32 rate, s32 delay);
+    void enableRepeat(s32 rate, s32 delay);
+    void releaseAllButtons();
+    s32 isDirty();
+    s32 setDirty();
+    void setRepeatInterval(s32 a1);
+    void disableRepeat();
+    void enableAnalogHooks();
+    void disableAnalogHooks();
+    void setAnalogNames(GolStringTable* val);
+    void setButtonNames(GolStringTable* val);
+    void setRepeatRate(s32 a1);
     void func_80041C80(s32 val) asm("func_80041C80");
-    void func_80041C88(s32 val) asm("func_80041C88");
-    void func_80041C90(InputDevice::Callback* val) asm("func_80041C90");
+    void setDeviceType(s32 val);
+    void setHandler(InputDevice::Callback* val);
     s32 func_80041C98() asm("func_80041C98");
-    s32 func_80041CA4() asm("func_80041CA4");
+    s32 getPort();
     s32 func_80041CB0() asm("func_80041CB0");
-    s32 func_80041CBC() asm("func_80041CBC");
-    s32 func_80041CC8() asm("func_80041CC8");
-    char* func_80041CD4() asm("func_80041CD4");
+    s32 getDeviceType();
+    s32 getRepeatMask();
+    char* getName();
     s32 func_80041CDC() asm("func_80041CDC");
     s32 func_80041CE8() asm("func_80041CE8");
-    s32 func_80041CF4() asm("func_80041CF4");
-    InputDevice::Callback* func_80041D00() asm("func_80041D00");
+    s32 getRepeatRate();
+    InputDevice::Callback* getHandler();
     u32 func_80041D0C() asm("func_80041D0C");
-    s32 func_80041D28() asm("func_80041D28");
-    u32 func_80041D34() asm("func_80041D34");
+    s32 getAnalogHooks();
+    u32 isEnabled();
 };
 
 class ControllerDevice : public InputDevice {
@@ -147,7 +147,7 @@ class ControllerDevice : public InputDevice {
     virtual void onRepeat(s32 axis, f32 val);
     virtual ~ControllerDevice();
     virtual s32 disconnect();
-    virtual s32 vfunc6(s32 deliver) asm("func_80048024");
+    virtual s32 update(s32 deliver);
     virtual s32 getButtonCount();
     virtual s32 getAxisCount();
     virtual f32 getAxisRaw(s32 axis);
@@ -171,26 +171,26 @@ class ControllerDevice : public InputDevice {
     virtual s32 vfunc31() asm("func_800489D0");
     virtual s32 vfunc32() asm("func_800489C4");
     virtual s32 pakInit();
-    virtual s32 vfunc36() asm("func_80048414");
-    virtual s32 vfunc37() asm("func_800483C4");
+    virtual s32 motorStart();
+    virtual s32 motorStop();
     virtual s32 pakCheck();
 
-    void func_80047ED0() asm("func_80047ED0");
-    s32 func_8004836C(s32 rc) asm("func_8004836C");
-    void func_8004869C() asm("func_8004869C");
-    f32 func_80048758(s8 raw) asm("func_80048758");
-    s32 func_8004880C(InputManager* system, s32 port) asm("func_8004880C");
-    s32 func_800489A8() asm("func_800489A8");
-    OSPfs* func_800489B4() asm("func_800489B4");
-    void func_800489BC(OSContPad* p) asm("func_800489BC");
+    void sendStickChanges();
+    s32 mapPakResult(s32 rc);
+    void sendButtonChanges();
+    f32 scaleStick(s8 raw);
+    s32 bind(InputManager* system, s32 port);
+    s32 isPakPresent();
+    OSPfs* getPfs();
+    void setPad(OSContPad* p);
 };
 
-// Receives a device's button events; Unk_80004458 (an input handler's event queue) queues them.
+// Receives a device's button events; InputEventQueue (an input handler's event queue) queues them.
 class InputDevice::Callback {
   public:
-    virtual Unk_80004458_Entry* onPressed(InputDevice* dev, s32 code, s32 time) = 0;
-    virtual Unk_80004458_Entry* onReleased(InputDevice* dev, s32 code, s32 time) = 0;
-    virtual Unk_80004458_Entry* onRepeat(InputDevice* dev, s32 code, s32 time) = 0;
+    virtual InputEvent* onPressed(InputDevice* dev, s32 code, s32 time) = 0;
+    virtual InputEvent* onReleased(InputDevice* dev, s32 code, s32 time) = 0;
+    virtual InputEvent* onRepeat(InputDevice* dev, s32 code, s32 time) = 0;
 };
 
 #endif

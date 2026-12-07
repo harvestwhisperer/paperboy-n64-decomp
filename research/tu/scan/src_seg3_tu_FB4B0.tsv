@@ -1,10 +1,10 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80133180	func_80133180	424					1	1		start
-80133328	func_80133328	240	0	0	shared D_80129CF0	shared D_801481B0	1	0		no
-80133418	func_80133418	76	0	0	shared D_80129CF0	shared D_801481B0	1	0		no
-80133464	func_80133464	108	0	0	shared D_80129CF0	shared D_801481B0	0	0		no
-801334D0	func_801334D0	216	1	1	shared D_80129CF0	shared D_801481B0	2	0		ro-no
-801335A8	func_801335A8	44	0	0	shared _vt.12Unk_80129D10	shared D_801481B0	0	0		no
-801335D4	_._12Unk_80129D10	84	0	0	shared _vt.12Unk_80129D10	shared D_801481B0	1	0		no
-80133628	__12Unk_80129D10	68	0	0	shared _vt.12Unk_80129D10	shared D_801481B0	1	0		no
-8013366C	func_8013366C		0	0	-	shared D_801481B0	0	1		no
+80133180	parseText__10CinemaTextP13GolFileParserP11CinemaSceneP15GolRenderDevice	424					1	1		start
+80133328	drawContent__10CinemaTextP15GolRenderDevicellllff	240	0	0	shared D_80129CF0	shared gCinemaTextHeapId	1	0		no
+80133418	measure__10CinemaTextPlT1	76	0	0	shared D_80129CF0	shared gCinemaTextHeapId	1	0		no
+80133464	resetText__10CinemaText	108	0	0	shared D_80129CF0	shared gCinemaTextHeapId	0	0		no
+801334D0	bindText__10CinemaTextP11CinemaSceneP15GolRenderDevice	216	1	1	shared D_80129CF0	shared gCinemaTextHeapId	2	0		ro-no
+801335A8	initText__10CinemaText	44	0	0	shared _vt.10CinemaText	shared gCinemaTextHeapId	0	0		no
+801335D4	_._10CinemaText	84	0	0	shared _vt.10CinemaText	shared gCinemaTextHeapId	1	0		no
+80133628	__10CinemaText	68	0	0	shared _vt.10CinemaText	shared gCinemaTextHeapId	1	0		no
+8013366C	CinemaText_SetHeapId		0	0	-	shared gCinemaTextHeapId	0	1		no

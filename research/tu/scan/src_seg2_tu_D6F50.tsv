@@ -1,4 +1,4 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8010EB70	_._12Unk_800BB7F0	36					1	0		start
-8010EB94	__12Unk_800BB7F0	68	0	0	shared _vt.12Unk_800BB7F0	-	1	0		no
-8010EBD8	func_8010EBD8		0	0	shared _vt.12Unk_800BB7F0	-	1	0		no
+8010EB70	_._14SmashingMotion	36					1	0		start
+8010EB94	__14SmashingMotion	68	0	0	shared _vt.14SmashingMotion	-	1	0		no
+8010EBD8	update__14SmashingMotionl		0	0	shared _vt.14SmashingMotion	-	1	0		no

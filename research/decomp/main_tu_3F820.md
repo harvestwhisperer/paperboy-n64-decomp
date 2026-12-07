@@ -1,52 +1,52 @@
-# src/main/tu_3F820 — Unk_80004100, a sound bank
+# src/main/tu_3F820 — MusSoundBank, a sound bank
 
 ## Summary
 - Purpose: a libmus sound-effect bank (0x1B24 bytes, paperboy-n64 `Node2`): `vfunc1(name)` loads
   `<name>.ptr` (pointer bank), `<name>.bfx` (effect bank) and `<name>.wbk` (wave bank, left in
-  ROM: `func_80048D60` returns its address) and initialises them in libmus
+  ROM: `RomFile_GetRomAddress` returns its address) and initialises them in libmus
   (`MusPtrBankInitialize`, `MusFxBankInitialize`, `MusFxBankSetPtrBank`,
-  `MusFxBankNumberOfEffects`). It owns 48 pooled voices (`Unk_800041F0`, fire-and-forget:
-  `vfunc5`), 48 pooled positioned sounds (`Unk_80004090`: `vfunc8(effect, pos, min, max,
+  `MusFxBankNumberOfEffects`). It owns 48 pooled voices (`MusSoundVoice`, fire-and-forget:
+  `vfunc5`), 48 pooled positioned sounds (`MusSoundSource`: `vfunc8(effect, pos, min, max,
   volume, pitch)`), and lists of allocated ones (`vfunc6`/`vfunc7`, `vfunc9`/`vfunc10`).
-  `func_8003F388(listeners)` (called each frame by the player, `Unk_80003E38::vfunc13`) polls
-  everything (`func_8003F1EC`, releasing finished pooled sounds) and updates the positioned
-  ones for the listeners; `func_8003F4AC`/`func_8003F5E0` pause/resume.
+  `update__12MusSoundBankP13SoundListener(listeners)` (called each frame by the player, `MusAudioDriver::vfunc13`) polls
+  everything (`poll__12MusSoundBank`, releasing finished pooled sounds) and updates the positioned
+  ones for the listeners; `pause__12MusSoundBank`/`resume__12MusSoundBank` pause/resume.
 - Strings: `".ptr"`, `".bfx"`, `".wbk"` (the bank file suffixes), `""` (assert).
-- Data owned: `.rodata` the strings, `_vt.12Unk_80004100`, the local copy of
-  `_vt.12Unk_80000AE0` (`D_80004168`, static); `.data` `D_80074140` (heap id, -1; set by
-  `func_8003F97C`), then zeros (`pad/main_80074144`). The TU carries every section now.
-- Types: `Unk_80004100`, `Unk_80004100_Base` in `include/types/audio.h`.
+- Data owned: `.rodata` the strings, `_vt.12MusSoundBank`, the local copy of
+  `_vt.12Unk_80000AE0` (`D_80004168`, static); `.data` `gSoundBankHeapId` (heap id, -1; set by
+  `MusSoundBank_SetHeapId`), then zeros (`pad/main_80074144`). The TU carries every section now.
+- Types: `MusSoundBank`, `SoundBank` in `include/types/audio.h`.
 - Versions: identical.
 - Matching notes: the loops only come out unrotated (test at the top, `j` back) when their body
   calls an inline function; the ROM inlines accessors of the other classes here (`setBank`,
-  `inUse`, `resume`/`pause`/`poll` of `Unk_80004090`, `setPos`/`setDistances`/`setPitch` of
-  `Unk_80003CE8`), which the TU has as file-local inline copies (their out-of-line bodies are in
+  `inUse`, `resume`/`pause`/`poll` of `MusSoundSource`, `setPos`/`setDistances`/`setPitch` of
+  `SoundSource`), which the TU has as file-local inline copies (their out-of-line bodies are in
   `tu_40790`, `tu_3F580`, `tu_3D640`; the original headers probably defined them inline under
   `#pragma interface`). The extension copy is `memcpy(ext, ".ptr", 4); ext[4] = '\0';`.
 
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `func_8003EC20` | `vfunc1(name)`: load the banks | vtable | matching | |
-| `func_8003EF28` | `vfunc2`: stop and free everything | vtable, destructor | matching | |
-| `func_8003F094` | `vfunc8`: play a positioned effect once | vtable | matching | |
-| `func_8003F1EC` | poll, release finished pooled sounds | `func_8003F388` | matching | |
-| `func_8003F388` | update for the listeners | `Unk_80003E38::vfunc13` | matching | |
-| `func_8003F4AC` | pause | `Unk_80003E38::vfunc3` | matching | |
-| `func_8003F5D4` | `vfunc11`: owner (the player) | voices, sources | matching | |
-| `func_8003F5E0` | resume | `Unk_80003E38::vfunc4` | matching | |
-| `func_8003F648` | `vfunc10`: delete a positioned sound | vtable | matching | |
-| `func_8003F6D0` | `vfunc9(effect)`: new positioned sound | vtable | matching | |
-| `func_8003F78C` | `vfunc7`: delete a voice | vtable | matching | |
-| `func_8003F814` | `vfunc6(effect)`: new voice | vtable | matching | |
-| `func_8003F8D8` | `vfunc5(effect)`: play an effect once | vtable | matching | |
-| `func_8003F97C` | set heap id `D_80074140` | `tu_7FE0` | matching | |
-| `func_8003F988`, `func_8003F994` | `vfunc4` effect count, `vfunc3` loaded? | vtable | matching | |
-| `func_8003F9A0` | clear fields | constructor | matching | |
-| `_._12Unk_80004100`, `__12Unk_80004100` | destructor (`vfunc2`, pools), constructor | | matching | |
-| `func_8003FB2C`…`func_8003FB60` | fx bank, ptr bank, owner, set owner, set/get next | | matching | |
-| `func_8003FB6C` | local copy of `Unk_80000AE0`'s destructor | `vfunc1` | matching (compiler-made) | |
+| `load__12MusSoundBankPCc` | `vfunc1(name)`: load the banks | vtable | matching | |
+| `unload__12MusSoundBank` | `vfunc2`: stop and free everything | vtable, destructor | matching | |
+| `playEffectAt__12MusSoundBanklP5Vec3fffff` | `vfunc8`: play a positioned effect once | vtable | matching | |
+| `poll__12MusSoundBank` | poll, release finished pooled sounds | `update__12MusSoundBankP13SoundListener` | matching | |
+| `update__12MusSoundBankP13SoundListener` | update for the listeners | `MusAudioDriver::vfunc13` | matching | |
+| `pause__12MusSoundBank` | pause | `MusAudioDriver::vfunc3` | matching | |
+| `getDriver__12MusSoundBank` | `vfunc11`: owner (the player) | voices, sources | matching | |
+| `resume__12MusSoundBank` | resume | `MusAudioDriver::vfunc4` | matching | |
+| `destroySource__12MusSoundBankP14MusSoundSource` | `vfunc10`: delete a positioned sound | vtable | matching | |
+| `createSource__12MusSoundBankl` | `vfunc9(effect)`: new positioned sound | vtable | matching | |
+| `destroyVoice__12MusSoundBankP13MusSoundVoice` | `vfunc7`: delete a voice | vtable | matching | |
+| `createVoice__12MusSoundBankl` | `vfunc6(effect)`: new voice | vtable | matching | |
+| `playEffect__12MusSoundBankl` | `vfunc5(effect)`: play an effect once | vtable | matching | |
+| `MusSoundBank_SetHeapId` | set heap id `gSoundBankHeapId` | `tu_7FE0` | matching | |
+| `getEffectCount__12MusSoundBank`, `isLoaded__12MusSoundBank` | `vfunc4` effect count, `vfunc3` loaded? | vtable | matching | |
+| `clear__12MusSoundBank` | clear fields | constructor | matching | |
+| `_._12MusSoundBank`, `__12MusSoundBank` | destructor (`vfunc2`, pools), constructor | | matching | |
+| `getFxBank__12MusSoundBank`…`getNext__12MusSoundBank` | fx bank, ptr bank, owner, set owner, set/get next | | matching | |
+| `func_8003FB6C` | local copy of `GolFile`'s destructor | `vfunc1` | matching (compiler-made) | |
 
 ## Open questions
-- Who sets `owner`/`next` (`func_8003FB50`/`func_8003FB58`): the player's `vfunc7` writes the
+- Who sets `owner`/`next` (`setOwner__12MusSoundBankP14MusAudioDriver`/`setNext__12MusSoundBankP12MusSoundBank`): the player's `vfunc7` writes the
   fields directly.

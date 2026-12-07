@@ -1,10 +1,10 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800CDFA0	func_800CDFA0	100					0	0		start
-800CE004	func_800CE004	264	0	0	-	-	0	0		no
-800CE10C	func_800CE10C	352	0	0	-	-	2	0		no
-800CE26C	func_800CE26C	56	0	0	shared D_800B4880	-	0	0		no
-800CE2A4	func_800CE2A4	148	0	0	shared D_800B4880	-	2	0		no
-800CE338	_._12Unk_800B48A8	80	0	0	order	-	1	0		no
-800CE388	func_800CE388	28	0	0	shared _vt.12Unk_800B48A8	-	1	0		no
-800CE3A4	func_800CE3A4	12	0	0	-	-	0	0		no
-800CE3B0	func_800CE3B0		1	1	-	-	0	0		open
+800CDFA0	findByValue__13LongNameTablePvPc	100					0	0		start
+800CE004	findByName__13LongNameTablePCc	264	0	0	-	-	0	0		no
+800CE10C	addName__13LongNameTablePCcPv	352	0	0	-	-	2	0		no
+800CE26C	clear__13LongNameTable	56	0	0	shared D_800B4880	-	0	0		no
+800CE2A4	init__13LongNameTableUl	148	0	0	shared D_800B4880	-	2	0		no
+800CE338	_._13LongNameTable	80	0	0	order	-	1	0		no
+800CE388	__13LongNameTable	28	0	0	shared _vt.13LongNameTable	-	1	0		no
+800CE3A4	hasEntries__13LongNameTable	12	0	0	-	-	0	0		no
+800CE3B0	hash__13LongNameTablePCc		1	1	-	-	0	0		open

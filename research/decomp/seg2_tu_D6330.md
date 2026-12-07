@@ -1,26 +1,26 @@
-# src/seg2/tu_D6330 — Unk_800BB688, the run-away behaviour
+# src/seg2/tu_D6330 — GotoMotion, the run-away behaviour
 
 ## Summary
-- Purpose: an `Unk_800BB200` (kind 0x36) that moves its object straight away from `from` (a
-  `GolWorldEntity`, set by vfunc2) at `speed` (set by `func_8010E1A0`), facing away from it; a
+- Purpose: an `MotionState` (kind 0x36) that moves its object straight away from `from` (a
+  `GolWorldEntity`, set by vfunc2) at `speed` (set by `setSpeed__10GotoMotionf`), facing away from it; a
   ground probe (0x14) follows the object (its result is not used here).
-- Data owned: `.rodata` the literal 0.001, `_vt.12Unk_800BB688` (vtable, compiled). The `.data` word
-  `D_80129040` the atlas gave this TU is tu_D9810's (moved there: the effect system's pointer,
+- Data owned: `.rodata` the literal 0.001, `_vt.10GotoMotion` (vtable, compiled). The `.data` word
+  `gCollisionManager` the atlas gave this TU is tu_D9810's (moved there: the effect system's pointer,
   defined in tu_D9810.cpp).
-- Types: `Unk_800BB688` (`include/types/unk_800BB688.h`).
+- Types: `GotoMotion` (`include/types/goto_motion.h`).
 - Versions: identical.
 
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `func_8010DF50` | vfunc4: runs away | vtable | matching (static inline `vec3_sub`, `vec3_add`) | |
-| `_._12Unk_800BB688` | destructor | | matching (`.set` alias) | `_._12Unk_800BB688` |
-| `__12Unk_800BB688` | constructor (kind 0x36) | tu_D5370 | matching (asm label) | `__12Unk_800BB688` |
-| `func_8010E17C` | vfunc3: clears the probe | vtable | matching | |
-| `func_8010E198` | vfunc2: sets `from` | vtable | matching | |
-| `func_8010E1A0` | sets `speed` | tu_D5370? | matching | |
+| `update__10GotoMotionl` | vfunc4: runs away | vtable | matching (static inline `vec3_sub`, `vec3_add`) | |
+| `_._10GotoMotion` | destructor | | matching (`.set` alias) | `_._10GotoMotion` |
+| `__10GotoMotion` | constructor (kind 0x36) | tu_D5370 | matching (asm label) | `__10GotoMotion` |
+| `begin__10GotoMotion` | vfunc3: clears the probe | vtable | matching | |
+| `setParam__10GotoMotionG15MotionState_Arg` | vfunc2: sets `from` | vtable | matching | |
+| `setSpeed__10GotoMotionf` | sets `speed` | tu_D5370? | matching | |
 
 ## Reported to the coordinator
-- Renames (auto): `_vt.12Unk_800BB688 -> _vt.12Unk_800BB688`, `_._12Unk_800BB688 -> _._12Unk_800BB688`,
-  `__12Unk_800BB688 -> __12Unk_800BB688`.
-- `D_80129040`: `tu` column moved from tu_D6330 to tu_D9810 (its writer; defined there now).
+- Renames (auto): `_vt.10GotoMotion -> _vt.10GotoMotion`, `_._10GotoMotion -> _._10GotoMotion`,
+  `__10GotoMotion -> __10GotoMotion`.
+- `gCollisionManager`: `tu` column moved from tu_D6330 to tu_D9810 (its writer; defined there now).

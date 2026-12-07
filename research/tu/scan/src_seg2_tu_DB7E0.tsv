@@ -1,12 +1,12 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80113400	func_80113400	420					0	0		start
-801135A4	func_801135A4	316	0	0	-	-	0	0		no
-801136E0	func_801136E0	224	1	1	-	-	0	0		open
-801137C0	func_801137C0	212	1	1	-	-	0	0		open
-80113894	func_80113894	96	0	0	-	-	0	0		no
-801138F4	func_801138F4	76	0	0	-	-	0	0		no
-80113940	func_80113940	32	1	1	-	-	0	0		open
-80113960	func_80113960	8	1	1	-	-	0	0		open
+80113400	attachTo__6RegionP10GameObject	420					0	0		start
+801135A4	contains__6RegionP5Vec3f	316	0	0	-	-	0	0		no
+801136E0	setWorldPos__6RegionP5Vec3f	224	1	1	-	-	0	0		open
+801137C0	getWorldPos__6RegionP5Vec3f	212	1	1	-	-	0	0		open
+80113894	setAttached__6Regionl	96	0	0	-	-	0	0		no
+801138F4	copy__6RegionP6Region	76	0	0	-	-	0	0		no
+80113940	copyAttached__6RegionP6Region	32	1	1	-	-	0	0		open
+80113960	release__6Region	8	1	1	-	-	0	0		open
 80113968	func_80113968	8	0	0	-	-	0	0		no
-80113970	_._12Unk_80113994	36	1	1	-	-	0	0		open
-80113994	__12Unk_80113994		0	0	-	-	1	0		no
+80113970	_._6Region	36	1	1	-	-	0	0		open
+80113994	__6Region		0	0	-	-	1	0		no

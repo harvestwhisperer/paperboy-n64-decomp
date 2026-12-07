@@ -1,29 +1,29 @@
 # src/main/tu_2B9C0  us rom 2B9C0-2C698  vram 8002ADC0-8002BA98  25 functions
 # rodata: 4 labels 80002850-80002900
-# table _vt.12GolTransform (tu_2B9C0, 19 ptrs): func_8002B2CC func_8002B590 func_8002ADC0 func_8002B4CC func_8002B408 func_8002AF90 func_8002B964 func_8002B930 func_8002B8FC func_8002B7C8 func_8002B684 func_8002B0BC func_8002B0A0 func_8002B084 func_8002B068 func_8002B02C func_8002B010 func_8002AFF4 func_8002AF2C
+# table _vt.12GolTransform (tu_2B9C0, 19 ptrs): updateWorld__12GolTransform transformPoint__12GolTransformPfT1 inverseTransformPoint__12GolTransformPfT1 transformVector__12GolTransformPfT1 inverseTransformVector__12GolTransformPfT1 getRotation__12GolTransformPf getAxes__12GolTransformPfN21 getForwardUp__12GolTransformPfT1 getRightForward__12GolTransformPfT1 setForwardUp__12GolTransformPfT1 setRightForward__12GolTransformPfT1 setRotation__12GolTransformPf getRight__12GolTransformPf getUp__12GolTransformPf getForward__12GolTransformPf distanceSqTo__12GolTransformPf getPosition__12GolTransformPf setPosition__12GolTransformPf copyFrom__12GolTransformP16GolTransformBase
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_8002ADC0 | 8002ADC0 | 0x16C | - | - | tbl:_vt.12GolTransform | - | - | 0 | - | - | -
-no | func_8002AF2C | 8002AF2C | 0x64 | - | - | tbl:_vt.12GolTransform | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12GolTransform da:- | func_8002AF90 | 8002AF90 | 0x64 | - | - | tbl:_vt.12GolTransform | - | tu_E2C0 | 0 | - | - | -
-no | func_8002AFF4 | 8002AFF4 | 0x1C | - | - | tbl:_vt.12GolTransform | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12GolTransform da:- | func_8002B010 | 8002B010 | 0x1C | - | - | tbl:_vt.12GolTransform tu_2A930:1 | - | - | 0 | - | - | 1: tu_22520
-no | func_8002B02C | 8002B02C | 0x3C | - | - | tbl:_vt.12GolTransform | - | - | 0 | - | - | -
-no | func_8002B068 | 8002B068 | 0x1C | - | - | tbl:_vt.12GolTransform | - | - | 0 | - | - | -
-no | func_8002B084 | 8002B084 | 0x1C | - | - | tbl:_vt.12GolTransform | - | - | 0 | - | - | 1: tu_3D640
-ro-no ro:shared _vt.12GolTransform da:- | func_8002B0A0 | 8002B0A0 | 0x1C | - | - | tbl:_vt.12GolTransform | - | - | 0 | - | - | -
-no | func_8002B0BC | 8002B0BC | 0x114 | - | - | tbl:_vt.12GolTransform | - | - | 2 | - | - | -
-ro-no ro:shared _vt.12GolTransform da:- | func_8002B1D0 | 8002B1D0 | 0xFC | - | - | - | func_8002B3B0 | tu_E2C0 | 0 | - | - | -
-no | func_8002B2CC | 8002B2CC | 0xE4 | - | - | tbl:_vt.12GolTransform | func_8002B3B0 | tu_E2C0 | 0 | - | - | -
-ro-no ro:shared _vt.12GolTransform da:- | func_8002B3B0 | 8002B3B0 | 0x58 | - | func_8002B1D0 func_8002B2CC | - | - | tu_E2C0 | 0 | - | - | -
-no | func_8002B408 | 8002B408 | 0xC4 | - | - | tbl:_vt.12GolTransform | - | - | 0 | - | - | -
-no | func_8002B4CC | 8002B4CC | 0xC4 | - | - | tbl:_vt.12GolTransform | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12GolTransform da:- | func_8002B590 | 8002B590 | 0xF4 | - | - | tbl:_vt.12GolTransform | - | - | 0 | - | - | -
-no | func_8002B684 | 8002B684 | 0x144 | - | - | tbl:_vt.12GolTransform | - | tu_E2C0 | 0 | - | - | -
-no | func_8002B7C8 | 8002B7C8 | 0x134 | - | - | tbl:_vt.12GolTransform | - | tu_E2C0 | 0 | - | - | -
-no | func_8002B8FC | 8002B8FC | 0x34 | - | - | tbl:_vt.12GolTransform | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12GolTransform da:- | func_8002B930 | 8002B930 | 0x34 | - | - | tbl:_vt.12GolTransform | - | - | 0 | - | - | -
-no | func_8002B964 | 8002B964 | 0x4C | - | - | tbl:_vt.12GolTransform | - | - | 0 | - | - | -
+START | inverseTransformPoint__12GolTransformPfT1 | 8002ADC0 | 0x16C | - | - | tbl:_vt.12GolTransform | - | - | 0 | - | - | -
+no | copyFrom__12GolTransformP16GolTransformBase | 8002AF2C | 0x64 | - | - | tbl:_vt.12GolTransform | - | - | 0 | - | - | -
+ro-no ro:shared _vt.12GolTransform da:- | getRotation__12GolTransformPf | 8002AF90 | 0x64 | - | - | tbl:_vt.12GolTransform | - | tu_E2C0 | 0 | - | - | -
+no | setPosition__12GolTransformPf | 8002AFF4 | 0x1C | - | - | tbl:_vt.12GolTransform | - | - | 0 | - | - | -
+ro-no ro:shared _vt.12GolTransform da:- | getPosition__12GolTransformPf | 8002B010 | 0x1C | - | - | tbl:_vt.12GolTransform tu_2A930:1 | - | - | 0 | - | - | 1: tu_22520
+no | distanceSqTo__12GolTransformPf | 8002B02C | 0x3C | - | - | tbl:_vt.12GolTransform | - | - | 0 | - | - | -
+no | getForward__12GolTransformPf | 8002B068 | 0x1C | - | - | tbl:_vt.12GolTransform | - | - | 0 | - | - | -
+no | getUp__12GolTransformPf | 8002B084 | 0x1C | - | - | tbl:_vt.12GolTransform | - | - | 0 | - | - | 1: tu_3D640
+ro-no ro:shared _vt.12GolTransform da:- | getRight__12GolTransformPf | 8002B0A0 | 0x1C | - | - | tbl:_vt.12GolTransform | - | - | 0 | - | - | -
+no | setRotation__12GolTransformPf | 8002B0BC | 0x114 | - | - | tbl:_vt.12GolTransform | - | - | 2 | - | - | -
+ro-no ro:shared _vt.12GolTransform da:- | updateWorldScaled__12GolTransformf | 8002B1D0 | 0xFC | - | - | - | updateFromParent__12GolTransformP12GolTransform | tu_E2C0 | 0 | - | - | -
+no | updateWorld__12GolTransform | 8002B2CC | 0xE4 | - | - | tbl:_vt.12GolTransform | updateFromParent__12GolTransformP12GolTransform | tu_E2C0 | 0 | - | - | -
+ro-no ro:shared _vt.12GolTransform da:- | updateFromParent__12GolTransformP12GolTransform | 8002B3B0 | 0x58 | - | updateWorldScaled__12GolTransformf updateWorld__12GolTransform | - | - | tu_E2C0 | 0 | - | - | -
+no | inverseTransformVector__12GolTransformPfT1 | 8002B408 | 0xC4 | - | - | tbl:_vt.12GolTransform | - | - | 0 | - | - | -
+no | transformVector__12GolTransformPfT1 | 8002B4CC | 0xC4 | - | - | tbl:_vt.12GolTransform | - | - | 0 | - | - | -
+ro-no ro:shared _vt.12GolTransform da:- | transformPoint__12GolTransformPfT1 | 8002B590 | 0xF4 | - | - | tbl:_vt.12GolTransform | - | - | 0 | - | - | -
+no | setRightForward__12GolTransformPfT1 | 8002B684 | 0x144 | - | - | tbl:_vt.12GolTransform | - | tu_E2C0 | 0 | - | - | -
+no | setForwardUp__12GolTransformPfT1 | 8002B7C8 | 0x134 | - | - | tbl:_vt.12GolTransform | - | tu_E2C0 | 0 | - | - | -
+no | getRightForward__12GolTransformPfT1 | 8002B8FC | 0x34 | - | - | tbl:_vt.12GolTransform | - | - | 0 | - | - | -
+ro-no ro:shared _vt.12GolTransform da:- | getForwardUp__12GolTransformPfT1 | 8002B930 | 0x34 | - | - | tbl:_vt.12GolTransform | - | - | 0 | - | - | -
+no | getAxes__12GolTransformPfN21 | 8002B964 | 0x4C | - | - | tbl:_vt.12GolTransform | - | - | 0 | - | - | -
 ro-no ro:shared _vt.12GolTransform da:- | __12GolTransform | 8002B9B0 | 0xBC | - | - | tu_2A930:1 tu_38440:1 | - | tu_168C0 | 2 | - | - | -
-no | func_8002BA6C | 8002BA6C | 0x1C | - | - | - | - | - | 0 | - | - | -
-no | func_8002BA88 | 8002BA88 | 0x8 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_8002BA90 | 8002BA90 | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | getWorldPosition__12GolTransformPf | 8002BA6C | 0x1C | - | - | - | - | - | 0 | - | - | -
+no | getWorldMatrix__12GolTransform | 8002BA88 | 0x8 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | getLocalMatrix__12GolTransform | 8002BA90 | 0x8 | - | - | - | - | - | 0 | - | - | -

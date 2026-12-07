@@ -1,7 +1,7 @@
 #include "common.h"
 #include "ultra_gu.h"
-#include "types/unk_800BAC50.h"
-#include "types/unk_80111504.h"
+#include "types/newspaper.h"
+#include "types/collision_manager.h"
 #include "src/seg2/tu_D9810.h"
 
 static inline f32 vec3_dist(Vec3f* a, Vec3f* b) {
@@ -18,39 +18,39 @@ static inline f32 vec3_dist(Vec3f* a, Vec3f* b) {
 }
 
 // How far the object is from its start point (its position as the effect system holds it).
-f32 Unk_800BAC50::func_80107E70() {
+f32 Newspaper::getThrowDistance() {
     Vec3f pos;
 
-    func_800FA30C(&pos);
-    D_80129040->table.func_800EEEC4(this, &pos);
+    getObjectCenter(&pos);
+    gCollisionManager->table.getPosition(this, &pos);
     return vec3_dist(&pos, &start);
 }
 
-Unk_800BAC50::~Unk_800BAC50() {
+Newspaper::~Newspaper() {
 }
 
-Unk_800BAC50::Unk_800BAC50() {
+Newspaper::Newspaper() {
 }
 
-void Unk_800BAC50::vfunc24() {
-    Unk_800B9300::vfunc24();
+void Newspaper::release() {
+    ScriptedObject::release();
 }
 
-void Unk_800BAC50::vfunc26(s32 dt) {
-    Unk_800B9300::vfunc26(dt);
+void Newspaper::advance(s32 dt) {
+    ScriptedObject::advance(dt);
 }
 
-void Unk_800BAC50::vfunc57() {
-    Unk_800B9300::vfunc57();
+void Newspaper::reset() {
+    ScriptedObject::reset();
     start.x = 0.0f;
     start.y = 0.0f;
     start.z = 0.0f;
 }
 
-void Unk_800BAC50::func_80107FCC(Vec3f* out) {
+void Newspaper::getThrowPos(Vec3f* out) {
     *out = start;
 }
 
-void Unk_800BAC50::func_80107FEC(Vec3f* v) {
+void Newspaper::setThrowPos(Vec3f* v) {
     start = *v;
 }

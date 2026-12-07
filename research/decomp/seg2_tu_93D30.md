@@ -1,41 +1,41 @@
-# src/seg2/tu_93D30 — Unk_800CBF94, the message dispatcher
+# src/seg2/tu_93D30 — MessageDispatcher, the message dispatcher
 
 ## Summary
-- Purpose: `Unk_800CBF94` (its one instance is `D_80127304`, built and sized by tu_86D20's
-  `func_800BE9EC`, torn down in `func_800BF568`). Objects (`Unk_800B4700`, the base of the
-  player's class) register in a slot with a type (`func_800CBD7C`; the slot index goes to the
+- Purpose: `MessageDispatcher` (its one instance is `gMessageDispatcher`, built and sized by tu_86D20's
+  `create__11GameSessionPCcl`, torn down in `destroy__11GameSession`). Objects (`DispatchEntity`, the base of the
+  player's class) register in a slot with a type (`registerObject__17MessageDispatcherP14DispatchEntityl`; the slot index goes to the
   object's `unk34`, -1 meaning none). Listeners subscribe to one object's slot
-  (`func_800CBD00`) or to every object of a type (`func_800CBC8C`) for one message key.
-  `func_800CB950` sends a 12-byte message (`Unk_800CB950`: two objects and a key) by value: to
+  (`subscribeSlot__17MessageDispatcherP14DispatchEntityll`) or to every object of a type (`subscribeType__17MessageDispatcherP14DispatchEntityll`) for one message key.
+  `send__17MessageDispatcherG15DispatchMessagel` sends a 12-byte message (`DispatchMessage`: two objects and a key) by value: to
   `a` and the listeners of `a` (flags bit 0), then, `a` and `b` swapped, to `b` and its
-  listeners (bit 1); each receives it through `Unk_800B4A50::vfunc20` (vtable slot 20).
+  listeners (bit 1); each receives it through `MessageEntity::vfunc20` (vtable slot 20).
   Senders: tu_8EB0, tu_B4920, tu_BA380, tu_C2F00 (twice), tu_CFE20.
-- Data owned: `.data` `D_80127300` (the next free slot), `D_80127304` (then
+- Data owned: `.data` `gMessageDispatcherNextSlot` (the next free slot), `gMessageDispatcher` (then
   `pad/seg2_80127308`).
-- Types: `include/types/unk_800CBF94.h` (`Unk_800CBF94`, `_Node`, `_Slot`);
-  `Unk_800CB950` moved from `game.h` to `include/types/unk_800CB950.h`, its objects typed
-  `Unk_800B4700*`. `Unk_800B4A50::vfunc20` takes it (it was `Vec3f`, typed from size only).
+- Types: `include/types/message_dispatcher.h` (`MessageDispatcher`, `_Node`, `_Slot`);
+  `DispatchMessage` moved from `game.h` to `include/types/dispatch_message.h`, its objects typed
+  `DispatchEntity*`. `MessageEntity::vfunc20` takes it (it was `Vec3f`, typed from size only).
 - Versions: identical.
 
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `func_800CB950` | send a message (see above); one inlined helper, used twice | 6 TUs | matching | |
-| `func_800CBC8C` | subscribe `obj` to key `key` of every object of type `type` | none in asm | matching | |
-| `func_800CBD00` | subscribe `obj` to key `key` of the object in slot `slot` | none in asm | matching | |
-| `func_800CBD7C` | register `obj` with type `type` in the next slot | none in asm | matching | |
-| `func_800CBDB8` | frees every listener and both arrays | tu_86D20 | matching | |
-| `func_800CBEB0` | allocates `typeCount` type lists and `slotCount` slots | tu_86D20 | matching | |
-| `_._12Unk_800CBF94` | destructor (clears `D_80127304`) | tu_86D20 | matching (alias) | `_._12Unk_800CBF94` |
-| `func_800CBF94` | constructor (asm label), sets `D_80127304` | tu_86D20 | matching | `__12Unk_800CBF94` |
+| `send__17MessageDispatcherG15DispatchMessagel` | send a message (see above); one inlined helper, used twice | 6 TUs | matching | |
+| `subscribeType__17MessageDispatcherP14DispatchEntityll` | subscribe `obj` to key `key` of every object of type `type` | none in asm | matching | |
+| `subscribeSlot__17MessageDispatcherP14DispatchEntityll` | subscribe `obj` to key `key` of the object in slot `slot` | none in asm | matching | |
+| `registerObject__17MessageDispatcherP14DispatchEntityl` | register `obj` with type `type` in the next slot | none in asm | matching | |
+| `release__17MessageDispatcher` | frees every listener and both arrays | tu_86D20 | matching | |
+| `allocate__17MessageDispatcherll` | allocates `typeCount` type lists and `slotCount` slots | tu_86D20 | matching | |
+| `_._17MessageDispatcher` | destructor (clears `gMessageDispatcher`) | tu_86D20 | matching (alias) | `_._17MessageDispatcher` |
+| `__17MessageDispatcher` | constructor (asm label), sets `gMessageDispatcher` | tu_86D20 | matching | `__17MessageDispatcher` |
 
 ## Open questions
 - The three registration functions have no `jal` callers: called through function pointers or
   dead.
 
 ## Reported to the coordinator
-- Renames: `_._12Unk_800CBF94 _._12Unk_800CBF94` (then drop the `.set` alias).
-- `Unk_800BA688` (the player, `D_80128FD8` in tu_CA860) derives from `Unk_800B4700` (through
-  tu_BFF50's class, vtable `_vt.12Unk_800B8BC8`): vptr at 0x30, slot 20 is `Unk_800B4A50::vfunc20`
-  (it takes `Unk_800CB950`), 0x34 is the dispatcher slot. `Unk_800CB950`'s constructor converts
-  `Unk_800BA688*` until the class says so.
+- Renames: `_._17MessageDispatcher _._17MessageDispatcher` (then drop the `.set` alias).
+- `Player` (the player, `gPlayer` in tu_CA860) derives from `DispatchEntity` (through
+  tu_BFF50's class, vtable `_vt.10GameObject`): vptr at 0x30, slot 20 is `MessageEntity::vfunc20`
+  (it takes `DispatchMessage`), 0x34 is the dispatcher slot. `DispatchMessage`'s constructor converts
+  `Player*` until the class says so.

@@ -12,11 +12,11 @@ class GdbModelIndexArrayBase {
 
     GdbModelIndexArrayBase();
     virtual ~GdbModelIndexArrayBase();
-    virtual void vfunc2(GolFileParser* parser) = 0;
-    virtual void func_80016C80() asm("func_80016C80");
+    virtual void read(GolFileParser* parser) = 0;
+    virtual void free();
 
-    u32 func_80016CF0() asm("func_80016CF0");
-    s32 func_80016CFC() asm("func_80016CFC");
+    u32 getCount();
+    s32 isLoaded();
 };
 
 #endif

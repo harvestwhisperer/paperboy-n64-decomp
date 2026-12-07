@@ -1,7 +1,7 @@
 #include "common.h"
 #include "types/input/input_manager.h"
 
-void InputManager::func_80041D40() {
+void InputManager::resumeDevices() {
     for (u32 i = 0; i < 4; i++) {
         if (this->active[i]) {
             this->active[i] = (this->entries[i]->enable() == 0);
@@ -15,7 +15,7 @@ void InputManager::func_80041D40() {
     }
 }
 
-void InputManager::func_80041E1C() {
+void InputManager::suspendDevices() {
     for (u32 i = 0; i < 4; i++) {
         if (this->entries[i] && this->entries[i]->isActive()) {
             this->active[i] = 1;
@@ -52,7 +52,7 @@ ControllerDevice* InputManager::findByPort(s32 port) {
     return NULL;
 }
 
-void InputManager::func_80041FD4() {
+void InputManager::disableAllAnalogHooks() {
     s32 i = 0;
     while (1) {
         if (i >= this->count)
@@ -62,7 +62,7 @@ void InputManager::func_80041FD4() {
     }
 }
 
-void InputManager::func_80042004() {
+void InputManager::enableAllAnalogHooks() {
     s32 i = 0;
     while (1) {
         if (i >= this->count)
@@ -97,15 +97,15 @@ void InputManager::func_8004210C(s32 i, s32 val) {
     this->unk18[i] = val;
 }
 
-ControllerDevice* InputManager::func_8004211C(s32 i) {
+ControllerDevice* InputManager::getEntry(s32 i) {
     return this->entries[i];
 }
 
-ControllerDevice* InputManager::func_80042130() {
+ControllerDevice* InputManager::getExtraDeviceB() {
     return this->unk3C;
 }
 
-ControllerDevice* InputManager::func_8004213C() {
+ControllerDevice* InputManager::getExtraDeviceA() {
     return this->unk38;
 }
 
@@ -113,7 +113,7 @@ s32 InputManager::func_80042148(s32 i) {
     return this->unk18[i];
 }
 
-s32 InputManager::func_8004215C() {
+s32 InputManager::getCount() {
     return this->count;
 }
 
@@ -125,6 +125,6 @@ s32 InputManager::func_80042174() {
     return this->unk2C;
 }
 
-s32 InputManager::func_80042180() {
+s32 InputManager::isStarted() {
     return this->unk28;
 }

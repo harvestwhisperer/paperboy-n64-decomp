@@ -6,57 +6,57 @@
 #include "src/main/tu_4BF70.h"
 #include "src/main/tu_7FE0.h"
 
-s32 D_80074140 = -1;
+s32 gSoundBankHeapId = -1;
 
 // Inline copies of accessors whose out-of-line bodies are in tu_40790 and tu_3F580
-// (func_8004008C, func_80040098, func_8003EBE8, func_8003EBF4, func_8003EB78, func_8003EB94,
-// func_8003EBB0; tu_3D640: func_8003D1A8, func_8003D12C, func_8003D1EC).
-static inline s32 inUse(Unk_800041F0* v) {
+// (isInUse, setOwner, isInUse, setBank, resume, pause,
+// poll; tu_3D640: setPosition, setDistances, setPitch).
+static inline s32 inUse(MusSoundVoice* v) {
     return v->flags & 1;
 }
 
-static inline s32 inUse(Unk_80004090* s) {
+static inline s32 inUse(MusSoundSource* s) {
     return s->voice.flags & 1;
 }
 
-static inline void resume(Unk_80004090* s) {
-    s->voice.func_8003FB9C();
+static inline void resume(MusSoundSource* s) {
+    s->voice.resume();
 }
 
-static inline void pause(Unk_80004090* s) {
-    s->voice.func_8003FBD8();
+static inline void pause(MusSoundSource* s) {
+    s->voice.pause();
 }
 
-static inline void setBank(Unk_800041F0* v, Unk_80004100* bank) {
+static inline void setBank(MusSoundVoice* v, MusSoundBank* bank) {
     v->bank = bank;
 }
 
-static inline void setBank(Unk_80004090* s, Unk_80004100* bank) {
+static inline void setBank(MusSoundSource* s, MusSoundBank* bank) {
     s->bank = bank;
     s->voice.bank = bank;
 }
 
-static inline void setPos(Unk_80003CE8* s, Vec3f* pos) {
+static inline void setPos(SoundSource* s, Vec3f* pos) {
     s->pos = *pos;
 }
 
-static inline void setDistances(Unk_80003CE8* s, f32 minDist, f32 maxDist) {
+static inline void setDistances(SoundSource* s, f32 minDist, f32 maxDist) {
     s->minDist2 = minDist * minDist;
     s->maxDist2 = maxDist * maxDist;
 }
 
-static inline void setPitch(Unk_80003CE8* s, f32 pitch) {
+static inline void setPitch(SoundSource* s, f32 pitch) {
     s->pitch = pitch;
 }
 
-static inline void poll(Unk_80004090* s) {
-    s->voice.func_8003FC3C();
+static inline void poll(MusSoundSource* s) {
+    s->voice.poll();
 }
 
 // Loads `<name>.ptr`, `<name>.bfx` and `<name>.wbk` (pointer, effect and wave banks) and sets
 // them up in libmus.
-void Unk_80004100::vfunc1(const char* name) {
-    Unk_80000AE0 file;
+void MusSoundBank::load(const char* name) {
+    GolFile file;
     s32 nread;
     u32 len = strlen(name);
     char* path = new char[len + 5];
@@ -72,9 +72,9 @@ void Unk_80004100::vfunc1(const char* name) {
     if (file.open(path, 2, 0)) {
         __assert("", 0, 0, 0);
     }
-    func_8004B3BC(D_80074140);
+    Heap_PushId(gSoundBankHeapId);
     this->ptrBank = new u8[file.getFileSize()];
-    func_8004B390();
+    Heap_PopId();
     if (this->ptrBank == NULL) {
         __assert("", 0, 0, 0);
     }
@@ -87,9 +87,9 @@ void Unk_80004100::vfunc1(const char* name) {
     if (file.open(path, 2, 0)) {
         __assert("", 0, 0, 0);
     }
-    func_8004B3BC(D_80074140);
+    Heap_PushId(gSoundBankHeapId);
     this->fxBank = new u8[file.getFileSize()];
-    func_8004B390();
+    Heap_PopId();
     if (this->fxBank == NULL) {
         __assert("", 0, 0, 0);
     }
@@ -101,7 +101,7 @@ void Unk_80004100::vfunc1(const char* name) {
     if (file.open(path, 2, 0)) {
         __assert("", 0, 0, 0);
     }
-    this->waveBank = (u8*)func_80048D60(&file);
+    this->waveBank = (u8*)RomFile_GetRomAddress(&file);
     file.close();
     if (path != NULL) {
         delete[] path;
@@ -113,34 +113,34 @@ void Unk_80004100::vfunc1(const char* name) {
 }
 
 // Stops and frees every voice and positioned sound, then the banks.
-void Unk_80004100::vfunc2() {
+void MusSoundBank::unload() {
     u32 i;
     {
-        Unk_80004090* src = this->sources;
+        MusSoundSource* src = this->sources;
         while (src != NULL) {
-            Unk_80004090* next = src->next;
-            src->func_8003EA5C();
+            MusSoundSource* next = src->next;
+            src->releaseVoice();
             delete src;
             src = next;
         }
     }
     {
-        Unk_800041F0* v = this->voices;
+        MusSoundVoice* v = this->voices;
         while (v != NULL) {
-            Unk_800041F0* next = v->next;
-            v->func_8003FF80();
+            MusSoundVoice* next = v->next;
+            v->release();
             delete v;
             v = next;
         }
     }
     for (i = 0; i < 48; i++) {
         if (inUse(&this->voicePool[i])) {
-            this->voicePool[i].func_8003FF80();
+            this->voicePool[i].release();
         }
     }
     for (i = 0; i < 48; i++) {
         if (inUse(&this->sourcePool[i])) {
-            this->sourcePool[i].func_8003EA5C();
+            this->sourcePool[i].releaseVoice();
         }
     }
     if (this->fxBank != NULL) {
@@ -160,19 +160,19 @@ void Unk_80004100::vfunc2() {
 }
 
 // Plays an effect at a position from a free pooled positioned sound.
-void Unk_80004100::vfunc8(s32 effect, Vec3f* pos, f32 minDist, f32 maxDist, f32 volume, f32 pitch) {
+void MusSoundBank::playEffectAt(s32 effect, Vec3f* pos, f32 minDist, f32 maxDist, f32 volume, f32 pitch) {
     u32 i;
     if ((u32)effect < (u32)this->numEffects) {
         for (i = 0; i < 48; i++) {
             if (!(inUse(&this->sourcePool[i]))) {
                 setBank(&this->sourcePool[i], this);
-                this->sourcePool[i].func_8003EA78(effect);
+                this->sourcePool[i].init(effect);
                 setPos(&this->sourcePool[i], pos);
                 setDistances(&this->sourcePool[i], minDist, maxDist);
-                this->sourcePool[i].vfunc5(0);
+                this->sourcePool[i].setPriority(0);
                 setPitch(&this->sourcePool[i], pitch);
-                this->sourcePool[i].func_8003CEE8(volume);
-                this->sourcePool[i].vfunc1(0);
+                this->sourcePool[i].setVolume(volume);
+                this->sourcePool[i].start(0);
                 return;
             }
         }
@@ -180,118 +180,118 @@ void Unk_80004100::vfunc8(s32 effect, Vec3f* pos, f32 minDist, f32 maxDist, f32 
 }
 
 // Polls every voice and releases the finished pooled ones.
-void Unk_80004100::func_8003F1EC() {
+void MusSoundBank::poll() {
     u32 i;
     for (i = 0; i < 48; i++) {
         if (inUse(&this->voicePool[i])) {
-            this->voicePool[i].func_8003FC3C();
-            if (!this->voicePool[i].vfunc3()) {
-                this->voicePool[i].func_8003FF80();
+            this->voicePool[i].poll();
+            if (!this->voicePool[i].isPlaying()) {
+                this->voicePool[i].release();
             }
         }
     }
     for (i = 0; i < 48; i++) {
         if (inUse(&this->sourcePool[i])) {
-            poll(&this->sourcePool[i]);
-            if (!this->sourcePool[i].vfunc3()) {
-                this->sourcePool[i].func_8003EA5C();
+            ::poll(&this->sourcePool[i]);
+            if (!this->sourcePool[i].isPlaying()) {
+                this->sourcePool[i].releaseVoice();
             }
         }
     }
     {
-        Unk_800041F0* v;
+        MusSoundVoice* v;
         for (v = this->voices; v != NULL; v = v->next) {
-            if (v->vfunc3()) {
-                v->func_8003FC3C();
+            if (v->isPlaying()) {
+                v->poll();
             }
         }
     }
     {
-        Unk_80004090* src;
+        MusSoundSource* src;
         for (src = this->sources; src != NULL; src = src->next) {
-            if (src->vfunc3()) {
-                poll(src);
+            if (src->isPlaying()) {
+                ::poll(src);
             }
         }
     }
 }
 
 // Polls, then updates every playing positioned sound for the listeners.
-void Unk_80004100::func_8003F388(Unk_8003C700* listeners) {
+void MusSoundBank::update(SoundListener* listeners) {
     u32 i;
-    Unk_80004090* src;
+    MusSoundSource* src;
 
-    this->func_8003F1EC();
+    this->poll();
     for (src = this->sources; src != NULL; src = src->next) {
         s32 active = 0;
         if (inUse(src)) {
-            active = src->vfunc3() != 0;
+            active = src->isPlaying() != 0;
         }
         if (active) {
-            src->vfunc6(listeners);
+            src->update(listeners);
         }
     }
     for (i = 0; i < 48; i++) {
         s32 active = 0;
         if (inUse(&this->sourcePool[i])) {
-            active = this->sourcePool[i].vfunc3() != 0;
+            active = this->sourcePool[i].isPlaying() != 0;
         }
         if (active) {
-            this->sourcePool[i].vfunc6(listeners);
+            this->sourcePool[i].update(listeners);
         }
     }
 }
 
 // Pauses: stops the pooled sounds, pauses the allocated ones.
-void Unk_80004100::func_8003F4AC() {
+void MusSoundBank::pause() {
     u32 i;
     for (i = 0; i < 48; i++) {
         if (inUse(&this->voicePool[i])) {
-            this->voicePool[i].vfunc2();
+            this->voicePool[i].stop();
         }
     }
     for (i = 0; i < 48; i++) {
         if (inUse(&this->sourcePool[i])) {
-            this->sourcePool[i].vfunc2();
+            this->sourcePool[i].stop();
         }
     }
     {
-        Unk_800041F0* v;
+        MusSoundVoice* v;
         for (v = this->voices; v != NULL; v = v->next) {
-            v->func_8003FBD8();
+            v->pause();
         }
     }
     {
-        Unk_80004090* src;
+        MusSoundSource* src;
         for (src = this->sources; src != NULL; src = src->next) {
-            pause(src);
+            ::pause(src);
         }
     }
 }
 
-Unk_80003E38* Unk_80004100::vfunc11() {
+MusAudioDriver* MusSoundBank::getDriver() {
     return this->owner;
 }
 
 // Resumes the allocated looping sounds.
-void Unk_80004100::func_8003F5E0() {
+void MusSoundBank::resume() {
     {
-        Unk_800041F0* v;
+        MusSoundVoice* v;
         for (v = this->voices; v != NULL; v = v->next) {
-            v->func_8003FB9C();
+            v->resume();
         }
     }
     {
-        Unk_80004090* src;
+        MusSoundSource* src;
         for (src = this->sources; src != NULL; src = src->next) {
-            resume(src);
+            ::resume(src);
         }
     }
 }
 
-void Unk_80004100::vfunc10(Unk_80004090* src) {
-    Unk_80004090* prev = NULL;
-    Unk_80004090* cur;
+void MusSoundBank::destroySource(MusSoundSource* src) {
+    MusSoundSource* prev = NULL;
+    MusSoundSource* cur;
     cur = this->sources;
     while (1) {
         if (cur == NULL) {
@@ -303,7 +303,7 @@ void Unk_80004100::vfunc10(Unk_80004090* src) {
             } else {
                 prev->next = cur->next;
             }
-            cur->func_8003EA5C();
+            cur->releaseVoice();
             delete cur;
             return;
         }
@@ -312,28 +312,28 @@ void Unk_80004100::vfunc10(Unk_80004090* src) {
     }
 }
 
-Unk_80004090* Unk_80004100::vfunc9(s32 effect) {
-    Unk_80004090* src;
+MusSoundSource* MusSoundBank::createSource(s32 effect) {
+    MusSoundSource* src;
     if ((u32)effect >= (u32)this->numEffects) {
         effect = 0;
     }
-    func_8004B3BC(D_80074140);
-    src = new Unk_80004090();
-    func_8004B390();
+    Heap_PushId(gSoundBankHeapId);
+    src = new MusSoundSource();
+    Heap_PopId();
     if (src == NULL) {
         __assert("", 0, 0, 0);
     }
     setBank(src, this);
     src->next = this->sources;
     this->sources = src;
-    src->func_8003EA78(effect);
-    src->func_8003CEE8(1.0f);
+    src->init(effect);
+    src->setVolume(1.0f);
     return src;
 }
 
-void Unk_80004100::vfunc7(Unk_800041F0* v) {
-    Unk_800041F0* prev = NULL;
-    Unk_800041F0* cur;
+void MusSoundBank::destroyVoice(MusSoundVoice* v) {
+    MusSoundVoice* prev = NULL;
+    MusSoundVoice* cur;
     cur = this->voices;
     while (1) {
         if (cur == NULL) {
@@ -345,7 +345,7 @@ void Unk_80004100::vfunc7(Unk_800041F0* v) {
             } else {
                 prev->next = cur->next;
             }
-            cur->func_8003FF80();
+            cur->release();
             delete cur;
             return;
         }
@@ -354,53 +354,53 @@ void Unk_80004100::vfunc7(Unk_800041F0* v) {
     }
 }
 
-Unk_800041F0* Unk_80004100::vfunc6(s32 effect) {
-    Unk_800041F0* v;
+MusSoundVoice* MusSoundBank::createVoice(s32 effect) {
+    MusSoundVoice* v;
     if ((u32)effect >= (u32)this->numEffects) {
         effect = 0;
     }
-    func_8004B3BC(D_80074140);
-    v = new Unk_800041F0();
-    func_8004B390();
+    Heap_PushId(gSoundBankHeapId);
+    v = new MusSoundVoice();
+    Heap_PopId();
     if (v == NULL) {
         __assert("", 0, 0, 0);
     }
     setBank(v, this);
     v->next = this->voices;
     this->voices = v;
-    v->func_8003FFC8(effect);
-    v->vfunc4(1.0f);
+    v->init(effect);
+    v->setVolume(1.0f);
     return v;
 }
 
 // Plays an effect once from a free pooled voice.
-void Unk_80004100::vfunc5(s32 effect) {
+void MusSoundBank::playEffect(s32 effect) {
     u32 i;
     if ((u32)effect < (u32)this->numEffects) {
         for (i = 0; i < 48; i++) {
             if (!(inUse(&this->voicePool[i]))) {
                 setBank(&this->voicePool[i], this);
-                this->voicePool[i].func_8003FFC8(effect);
-                this->voicePool[i].vfunc1(0);
+                this->voicePool[i].init(effect);
+                this->voicePool[i].start(0);
                 return;
             }
         }
     }
 }
 
-void func_8003F97C(s32 heapId) {
-    D_80074140 = heapId;
+void MusSoundBank_SetHeapId(s32 heapId) {
+    gSoundBankHeapId = heapId;
 }
 
-s32 Unk_80004100::vfunc4() {
+s32 MusSoundBank::getEffectCount() {
     return this->numEffects;
 }
 
-s32 Unk_80004100::vfunc3() {
+s32 MusSoundBank::isLoaded() {
     return this->ptrBank != NULL;
 }
 
-void Unk_80004100::func_8003F9A0() {
+void MusSoundBank::clear() {
     this->numEffects = 0;
     this->owner = NULL;
     this->next = NULL;
@@ -409,36 +409,36 @@ void Unk_80004100::func_8003F9A0() {
     this->waveBank = NULL;
 }
 
-Unk_80004100::~Unk_80004100() {
-    this->vfunc2();
+MusSoundBank::~MusSoundBank() {
+    this->unload();
 }
 
-Unk_80004100::Unk_80004100() {
+MusSoundBank::MusSoundBank() {
     this->fxBank = NULL;
     this->ptrBank = NULL;
-    this->func_8003F9A0();
+    this->clear();
 }
 
-u8* Unk_80004100::func_8003FB2C() {
+u8* MusSoundBank::getFxBank() {
     return this->fxBank;
 }
 
-u8* Unk_80004100::func_8003FB38() {
+u8* MusSoundBank::getPtrBank() {
     return this->ptrBank;
 }
 
-Unk_80003E38* Unk_80004100::func_8003FB44() {
+MusAudioDriver* MusSoundBank::getOwner() {
     return this->owner;
 }
 
-void Unk_80004100::func_8003FB50(Unk_80003E38* owner) {
+void MusSoundBank::setOwner(MusAudioDriver* owner) {
     this->owner = owner;
 }
 
-void Unk_80004100::func_8003FB58(Unk_80004100* next) {
+void MusSoundBank::setNext(MusSoundBank* next) {
     this->next = next;
 }
 
-Unk_80004100* Unk_80004100::func_8003FB60() {
+MusSoundBank* MusSoundBank::getNext() {
     return this->next;
 }

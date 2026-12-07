@@ -1,5 +1,5 @@
 #include "common.h"
-#include "types/unk_8004b74c.h"
+#include "types/sound_front_end.h"
 #include "types/sfx.h"
 #include "types/gol_world_entity.h"
 #include "src/main/tu_4D370.h"
@@ -14,48 +14,48 @@
 
 #ifdef NON_MATCHING
 // Stops every voice and frees the voices, the bank list, the registry and the sound sets.
-void Unk_8004D350::func_8004C770() {  // differs: unverified draft
+void SfxPlayer::shutdown() {  // differs: unverified draft
     u32 i;
 
     this->active = 0;
-    D_8006AB20->vfunc10(this->listener);
+    gGameMusic->destroyListener(this->listener);
     for (i = 0; i < NUM_VOICES; i++) {
         if (this->voices[i].active != 0) {
-            this->voices[i].func_8004BDF8();
+            this->voices[i].release();
         }
     }
     if (this->voices != NULL) {
         delete[] this->voices;
     }
-    this->banks->func_8004DA68();
+    this->banks->releaseAll();
     if (this->banks != NULL) {
         delete this->banks;
     }
     this->banks = NULL;
-    this->sounds->func_8004DCF4();
+    this->sounds->releaseAll();
     if (this->sounds != NULL) {
         delete this->sounds;
     }
     this->sounds = NULL;
-    this->sets->func_8004C67C();
+    this->sets->unloadAll();
     if (this->sets != NULL) {
         delete this->sets;
     }
     this->sets = NULL;
 }
 #else
-INCLUDE_ASM("src/main/tu_4D370", func_8004C770);
+INCLUDE_ASM("src/main/tu_4D370", shutdown__9SfxPlayer);
 #endif
 
 #ifdef NON_MATCHING
 // Starts `sound` on a voice unless it is already playing: a free voice, else one that has
 // finished, else the oldest one that may be cut, else voice 0.
-void Unk_8004D350::func_8004C8B8(Unk_800B8BC8* owner, Vec3f* pos, s32 effect, Unk_8004DB70* sound) {  // differs: voice search loops shaped differently
+void SfxPlayer::play(GameObject* owner, Vec3f* pos, s32 effect, SfxSound* sound) {  // differs: voice search loops shaped differently
     u32 i;
     u32 j;
     u32 oldest;
 
-    if (this->func_8004CDC0(owner, pos, effect, sound) != 0) {
+    if (this->isSoundPlaying(owner, pos, effect, sound) != 0) {
         return;
     }
     for (i = 0; i < NUM_VOICES; i++) {
@@ -65,57 +65,57 @@ void Unk_8004D350::func_8004C8B8(Unk_800B8BC8* owner, Vec3f* pos, s32 effect, Un
     }
     if (i == NUM_VOICES) {
         for (i = 0; i < NUM_VOICES; i++) {
-            if (this->voices[i].func_8004C00C() == 0) {
-                this->voices[i].func_8004BDF8();
+            if (this->voices[i].isPlaying() == 0) {
+                this->voices[i].release();
                 break;
             }
         }
         if (i == NUM_VOICES) {
             oldest = (u32)-1;
             for (j = 0; j < NUM_VOICES; j++) {
-                if (this->voices[j].func_8004BDEC() == 0 && this->voices[j].serial < oldest) {
+                if (this->voices[j].isLooping() == 0 && this->voices[j].serial < oldest) {
                     i = j;
                     oldest = this->voices[j].serial;
                 }
             }
             if (i < NUM_VOICES) {
-                this->voices[i].func_8004BDF8();
+                this->voices[i].release();
             }
             if (i == NUM_VOICES) {
                 i = 0;
-                this->voices[0].func_8004BDF8();
+                this->voices[0].release();
             }
         }
     }
-    this->voices[i].func_8004BE54(owner, pos, effect, sound);
-    this->voices[i].func_8004C09C();
-    this->voices[i].func_8004BF88(this->volume);
+    this->voices[i].assign(owner, pos, effect, sound);
+    this->voices[i].play();
+    this->voices[i].setVolume(this->volume);
 }
 #else
-INCLUDE_ASM("src/main/tu_4D370", func_8004C8B8);
+INCLUDE_ASM("src/main/tu_4D370", play__9SfxPlayerP10GameObjectP5Vec3flP8SfxSound);
 #endif
 
-INCLUDE_RODATA("src/main/tu_4D370", D_800054D0);
+INCLUDE_RODATA("src/main/tu_4D370", sDefaultListenerForward);
 
-INCLUDE_RODATA("src/main/tu_4D370", D_800054DC);
+INCLUDE_RODATA("src/main/tu_4D370", sDefaultListenerUp);
 
 #ifdef NON_MATCHING
-// Moves the audio listener to the object at D_80128FD8 (its position and orientation).
-void Unk_8004D350::func_8004CAA4() {  // differs: unverified draft (D_80128FD8 used as a GolWorldEntity)
-    static const Vec3f D_800054D0 = { 0.0f, 0.0f, 1.0f };
-    static const Vec3f D_800054DC = { 0.0f, 1.0f, 0.0f };
+// Moves the audio listener to the object at gPlayer (its position and orientation).
+void SfxPlayer::updateListener() {  // differs: unverified draft (gPlayer used as a GolWorldEntity)
+    static const Vec3f sDefaultListenerForward = { 0.0f, 0.0f, 1.0f };
+    static const Vec3f sDefaultListenerUp = { 0.0f, 1.0f, 0.0f };
     Vec3f pos;
     Vec3f forward;
     Vec3f up;
-    Unk_8003C700* l;
+    SoundListener* l;
 
     memset(&pos, 0, sizeof(pos));
-    forward = D_800054D0;
-    up = D_800054DC;
-    if (D_80128FD8 != NULL) {
-        GolWorldEntity* e = (GolWorldEntity*)D_80128FD8;
+    forward = sDefaultListenerForward;
+    up = sDefaultListenerUp;
+    if (gPlayer != NULL) {
+        GolWorldEntity* e = (GolWorldEntity*)gPlayer;
         pos = e->pos;
-        e->vfunc17(&forward, &up);
+        e->getAxes(&forward, &up);
     }
     this->listener->pos = pos;
     this->listener->unk44 = 1;
@@ -129,111 +129,111 @@ void Unk_8004D350::func_8004CAA4() {  // differs: unverified draft (D_80128FD8 u
     l->unk44 = 1;
 }
 #else
-INCLUDE_ASM("src/main/tu_4D370", func_8004CAA4);
+INCLUDE_ASM("src/main/tu_4D370", updateListener__9SfxPlayer);
 #endif
 
-void Unk_8004D350::func_8004CC2C() {
+void SfxPlayer::resumeAll() {
     u8 i = 0;
 
     do {
-        this->voices[i].func_8004BCE0();
+        this->voices[i].resume();
         i++;
     } while (i < NUM_VOICES);
 }
 
-void Unk_8004D350::func_8004CC90() {
+void SfxPlayer::pauseAll() {
     u8 i = 0;
 
     do {
-        this->voices[i].func_8004BD90();
+        this->voices[i].pause();
         i++;
     } while (i < NUM_VOICES);
 }
 
 #ifdef NON_MATCHING
 // Sets the volume of the voices playing `data` for `group`.
-void Unk_8004D350::func_8004CCF4(Unk_800B8BC8* owner, Vec3f* pos, s32 effect, Unk_8004DB70* sound, f32 volume) {  // differs: the data/group test is a flag variable in the ROM
+void SfxPlayer::setSoundVolume(GameObject* owner, Vec3f* pos, s32 effect, SfxSound* sound, f32 volume) {  // differs: the data/group test is a flag variable in the ROM
     u32 i;
 
     for (i = 0; i < NUM_VOICES; i++) {
-        Unk_8004C158* v = &this->voices[i];
+        SfxVoice* v = &this->voices[i];
 
-        if (v->effect == effect && v->pos == pos && v->func_8004C00C() != 0) {
-            this->voices[i].func_8004BF88(this->volume * volume);
+        if (v->effect == effect && v->pos == pos && v->isPlaying() != 0) {
+            this->voices[i].setVolume(this->volume * volume);
         }
     }
 }
 #else
-INCLUDE_ASM("src/main/tu_4D370", func_8004CCF4);
+INCLUDE_ASM("src/main/tu_4D370", setSoundVolume__9SfxPlayerP10GameObjectP5Vec3flP8SfxSoundf);
 #endif
 
 #ifdef NON_MATCHING
 // Whether a voice is playing `data` for `group`.
-s32 Unk_8004D350::func_8004CDC0(Unk_800B8BC8* owner, Vec3f* pos, s32 effect, Unk_8004DB70* sound) {  // differs: the data/group test is a flag variable in the ROM
+s32 SfxPlayer::isSoundPlaying(GameObject* owner, Vec3f* pos, s32 effect, SfxSound* sound) {  // differs: the data/group test is a flag variable in the ROM
     u32 i;
 
     for (i = 0; i < NUM_VOICES; i++) {
-        Unk_8004C158* v = &this->voices[i];
+        SfxVoice* v = &this->voices[i];
 
-        if (v->effect == effect && v->pos == pos && v->func_8004C00C() != 0) {
+        if (v->effect == effect && v->pos == pos && v->isPlaying() != 0) {
             return 1;
         }
     }
     return 0;
 }
 #else
-INCLUDE_ASM("src/main/tu_4D370", func_8004CDC0);
+INCLUDE_ASM("src/main/tu_4D370", isSoundPlaying__9SfxPlayerP10GameObjectP5Vec3flP8SfxSound);
 #endif
 
-void Unk_8004D350::func_8004CE60() {
+void SfxPlayer::stopAll() {
     u32 i = 0;
 
     do {
-        if (this->voices[i].func_8004C00C() != 0) {
-            this->voices[i].func_8004C050();
-            this->voices[i].func_8004BDF8();
+        if (this->voices[i].isPlaying() != 0) {
+            this->voices[i].stop();
+            this->voices[i].release();
         }
         i++;
     } while (i < NUM_VOICES);
 }
 
-void Unk_8004D350::func_8004CED4(const char* name) {
-    this->sounds->func_8004DB90(name);
+void SfxPlayer::loadSounds(const char* name) {
+    this->sounds->loadTable(name);
 }
 
-void Unk_8004D350::func_8004CEF4(u8 volume) {
+void SfxPlayer::setVolume(u8 volume) {
     u32 i = 0;
 
     this->volume = volume;
     do {
-        if (this->voices[i].func_8004C00C() != 0) {
-            this->voices[i].func_8004BF88(volume);
+        if (this->voices[i].isPlaying() != 0) {
+            this->voices[i].setVolume(volume);
         }
         i++;
     } while (i < NUM_VOICES);
 }
 
-void Unk_8004D350::func_8004CF78(s32) {
+void SfxPlayer::update(s32) {
     u32 i;
 
-    this->func_8004CAA4();
+    this->updateListener();
     i = 0;
     do {
-        this->voices[i].func_8004BA30();
+        this->voices[i].update();
         if (this->unk4 != 0) {
-            this->voices[i].func_8004BBE4();
+            this->voices[i].fadeOut();
         }
         i++;
     } while (i < NUM_VOICES);
 }
 
-void Unk_8004D350::func_8004CFE8() {
+void SfxPlayer::updateVoices() {
     u32 i = 0;
 
     do {
-        this->voices[i].func_8004BA30();
+        this->voices[i].update();
         if (this->unk4 != 0) {
-            this->voices[i].func_8004BBE4();
+            this->voices[i].fadeOut();
         }
         i++;
     } while (i < NUM_VOICES);
@@ -241,100 +241,100 @@ void Unk_8004D350::func_8004CFE8() {
 
 #ifdef NON_MATCHING
 // Stops the first playing voice of `group`.
-void Unk_8004D350::func_8004D054(Vec3f* pos) {  // differs: voice address operands swapped
+void SfxPlayer::stopLoopingAt(Vec3f* pos) {  // differs: voice address operands swapped
     u32 i;
 
     for (i = 0; i < NUM_VOICES; i++) {
-        Unk_8004C158* v = &this->voices[i];
+        SfxVoice* v = &this->voices[i];
 
         if (v->pos == pos && v->loop != 0) {
-            v->func_8004BDF8();
+            v->release();
             return;
         }
     }
 }
 #else
-INCLUDE_ASM("src/main/tu_4D370", func_8004D054);
+INCLUDE_ASM("src/main/tu_4D370", stopLoopingAt__9SfxPlayerP5Vec3f);
 #endif
 
 #ifdef NON_MATCHING
 // Stops the first voice of `group`.
-void Unk_8004D350::func_8004D0B8(Vec3f* pos) {  // differs: loop shape (index and offset counters)
+void SfxPlayer::stopAt(Vec3f* pos) {  // differs: loop shape (index and offset counters)
     u32 i;
 
     for (i = 0; i < NUM_VOICES; i++) {
         if (this->voices[i].pos == pos) {
-            this->voices[i].func_8004BDF8();
+            this->voices[i].release();
             return;
         }
     }
 }
 #else
-INCLUDE_ASM("src/main/tu_4D370", func_8004D0B8);
+INCLUDE_ASM("src/main/tu_4D370", stopAt__9SfxPlayerP5Vec3f);
 #endif
 
 #ifdef NON_MATCHING
 // Stops the voices playing `data` for `group`.
-void Unk_8004D350::func_8004D11C(Vec3f* pos, s32 effect) {  // differs: the data/group test is a flag variable in the ROM
+void SfxPlayer::stopSound(Vec3f* pos, s32 effect) {  // differs: the data/group test is a flag variable in the ROM
     u32 i;
 
     for (i = 0; i < NUM_VOICES; i++) {
-        Unk_8004C158* v = &this->voices[i];
+        SfxVoice* v = &this->voices[i];
 
         if (v->effect == effect && v->pos == pos) {
-            v->func_8004C050();
-            this->voices[i].func_8004BDF8();
+            v->stop();
+            this->voices[i].release();
         }
     }
 }
 #else
-INCLUDE_ASM("src/main/tu_4D370", func_8004D11C);
+INCLUDE_ASM("src/main/tu_4D370", stopSound__9SfxPlayerP5Vec3fl);
 #endif
 
 #ifdef NON_MATCHING
 // Takes the audio driver's listener.
-void Unk_8004D350::func_8004D1C0() {  // differs: unverified now that vfunc11 takes the listener
-    Unk_80000830* driver = D_8006AB20;
+void SfxPlayer::attachListener() {  // differs: unverified now that vfunc11 takes the listener
+    GameMusic* driver = gGameMusic;
 
-    this->sets->func_8004C530();
-    this->listener = driver->vfunc9();
-    driver->vfunc11(this->listener);
+    this->sets->freeAllNames();
+    this->listener = driver->createListener();
+    driver->activateListener(this->listener);
 }
 #else
-INCLUDE_ASM("src/main/tu_4D370", func_8004D1C0);
+INCLUDE_ASM("src/main/tu_4D370", attachListener__9SfxPlayer);
 #endif
 
-void Unk_8004D350::func_8004D22C(const char* name) {
-    this->sets->func_8004C618(name);
+void SfxPlayer::loadSet(const char* name) {
+    this->sets->loadSet(name);
 }
 
 #ifdef NON_MATCHING
 // Creates the sound sets, the registry, the bank list and the eight voices.
-void Unk_8004D350::func_8004D24C() {  // differs: unverified draft
+void SfxPlayer::startup() {  // differs: unverified draft
     this->active = 1;
-    this->sets = new Unk_8004C74C;
-    this->sets->func_8004C714();
-    this->sounds = new Unk_8004DDA0;
-    this->sounds->func_8004DD68();
-    this->banks = new Unk_8004DB44;
-    this->banks->func_8004DB0C();
-    this->voices = new Unk_8004C158[NUM_VOICES];
+    this->sets = new SfxSetTable;
+    this->sets->activate();
+    this->sounds = new SfxRegistry;
+    this->sounds->activate();
+    this->banks = new SfxBankList;
+    this->banks->activate();
+    this->voices = new SfxVoice[NUM_VOICES];
 }
 #else
-INCLUDE_ASM("src/main/tu_4D370", func_8004D24C);
+INCLUDE_ASM("src/main/tu_4D370", startup__9SfxPlayer);
 #endif
 
 
-Unk_8004D350::~Unk_8004D350() {
-    D_80076D50 = NULL;
+SfxPlayer::~SfxPlayer() {
+    gSfxPlayer = NULL;
 }
 
-Unk_8004D350::Unk_8004D350() {
+SfxPlayer::SfxPlayer() {
     this->volume = 100;
     this->active = 0;
     this->unk4 = 0;
     this->sets = NULL;
     this->sounds = NULL;
     this->banks = NULL;
-    D_80076D50 = this;
+    gSfxPlayer = this;
 }

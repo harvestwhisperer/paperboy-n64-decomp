@@ -1,13 +1,13 @@
 #include "common.h"
-#include "types/unk_8012CB30.h"
+#include "types/movie_placement_event.h"
 #include "types/gol_file_parser.h"
 
 #ifndef NON_MATCHING
-INCLUDE_RODATA("src/seg3/tu_10B1B0", _vt.12Unk_8012CB30);
+INCLUDE_RODATA("src/seg3/tu_10B1B0", _vt.19MoviePlacementEvent);
 #endif
 
 // Reads the event: `0x37 name { 0x2B start 0x2C duration 0x33 x y z 0x34 ax ay az bx by bz }`.
-void Unk_8012CB30::func_80142E80(GolFileParser* p) {
+void MoviePlacementEvent::read(GolFileParser* p) {
     u32 duration;
     u32 token;
 
@@ -42,21 +42,21 @@ void Unk_8012CB30::func_80142E80(GolFileParser* p) {
     end = start + duration;
 }
 
-void Unk_8012CB30::vfunc6(Unk_801422F8* movie, Unk_8013F998* listener) {
-    Unk_8012C960::vfunc6(movie, listener);
+void MoviePlacementEvent::stop(Movie* movie, MovieListener* listener) {
+    MovieEvent::stop(movie, listener);
     if (listener != NULL) {
-        listener->vfunc8(movie, this, this);
+        listener->onPlacementStop(movie, this, this);
     }
 }
 
-void Unk_8012CB30::vfunc5(Unk_801422F8* movie, Unk_8013F998* listener) {
-    Unk_8012C960::vfunc5(movie, listener);
+void MoviePlacementEvent::begin(Movie* movie, MovieListener* listener) {
+    MovieEvent::begin(movie, listener);
     if (listener != NULL) {
-        listener->vfunc7(movie, this, this);
+        listener->onPlacementStart(movie, this, this);
     }
 }
 
-void Unk_8012CB30::func_801430B4() {
+void MoviePlacementEvent::resetPlacement() {
     pos.x = 0;
     pos.y = 0;
     pos.z = 0;
@@ -68,7 +68,7 @@ void Unk_8012CB30::func_801430B4() {
     vecB.z = 1.0f;
 }
 
-void Unk_8012CB30::func_801430E4() {
+void MoviePlacementEvent::initPlacement() {
     pos.x = 0;
     pos.y = 0;
     pos.z = 0;
@@ -80,19 +80,19 @@ void Unk_8012CB30::func_801430E4() {
     vecB.z = 1.0f;
 }
 
-Unk_8012CB30::~Unk_8012CB30() {
-    func_801430B4();
+MoviePlacementEvent::~MoviePlacementEvent() {
+    resetPlacement();
 }
 
-Unk_8012CB30::Unk_8012CB30() {
-    func_801430E4();
+MoviePlacementEvent::MoviePlacementEvent() {
+    initPlacement();
 }
 
-void Unk_8012CB30::func_80143198(Vec3f* a, Vec3f* b) {
+void MoviePlacementEvent::getOrientation(Vec3f* a, Vec3f* b) {
     *a = vecA;
     *b = vecB;
 }
 
-void Unk_8012CB30::func_801431D0(Vec3f* out) {
+void MoviePlacementEvent::getPosition(Vec3f* out) {
     *out = pos;
 }

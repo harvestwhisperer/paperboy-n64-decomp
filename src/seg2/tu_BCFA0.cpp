@@ -1,7 +1,7 @@
 #include "common.h"
-#include "types/unk_800F537C.h"
-#include "types/unk_800C87D8.h"
-#include "types/unk_800B8BC8.h"
+#include "types/object_desc_db.h"
+#include "types/track_obj.h"
+#include "types/game_object.h"
 #include "types/game.h"
 #include "src/seg2/tu_BCFA0.h"
 #include "src/seg2/tu_8E850.h"
@@ -11,17 +11,17 @@
 #include "src/main/tu_DD50.h"
 #include "src/main/tu_4BF90.h"
 
-// Adds an empty description (in the heap D_801258DC when there is one) and returns it.
-Unk_800C79C0* Unk_800F537C::func_800F4BC0() {
+// Adds an empty description (in the heap gSeg3HeapId when there is one) and returns it.
+ObjectDesc* ObjectDescDb::add() {
     if (count + 1 >= capacity) {
-        Unk_800C79C0** grown = new Unk_800C79C0*[capacity + 20];
+        ObjectDesc** grown = new ObjectDesc*[capacity + 20];
         if (capacity != 0) {
-            memcpy(grown, descs, capacity * sizeof(Unk_800C79C0*));
+            memcpy(grown, descs, capacity * sizeof(ObjectDesc*));
             if (descs != NULL) {
                 delete[] descs;
             }
         }
-        memset(&grown[capacity], 0, 20 * sizeof(Unk_800C79C0*));
+        memset(&grown[capacity], 0, 20 * sizeof(ObjectDesc*));
         descs = grown;
         capacity += 20;
     }
@@ -32,13 +32,13 @@ Unk_800C79C0* Unk_800F537C::func_800F4BC0() {
         }
     }
     descs[i] = NULL;
-    if (D_801258DC != 0) {
-        func_8004B3BC(D_801258DC);
-        descs[i] = new Unk_800C79C0;
-        func_8004B390();
+    if (gSeg3HeapId != 0) {
+        Heap_PushId(gSeg3HeapId);
+        descs[i] = new ObjectDesc;
+        Heap_PopId();
     }
     if (descs[i] == NULL) {
-        descs[i] = new Unk_800C79C0;
+        descs[i] = new ObjectDesc;
     }
     descs[i]->index = i;
     count++;
@@ -47,13 +47,13 @@ Unk_800C79C0* Unk_800F537C::func_800F4BC0() {
 }
 
 #ifdef NON_MATCHING
-void Unk_800F537C::func_800F4D48() {  // differs: the ROM allocates a 0x18-byte frame
+void ObjectDescDb::func_800F4D48() {  // differs: the ROM allocates a 0x18-byte frame
 }
 #else
 INCLUDE_ASM("src/seg2/tu_BCFA0", func_800F4D48);
 #endif
 
-void Unk_800F537C::func_800F4D54(Unk_800C79C0* desc) {
+void ObjectDescDb::remove(ObjectDesc* desc) {
     desc->func_800F4A8C();
     descs[desc->index] = NULL;
     delete desc;
@@ -61,10 +61,10 @@ void Unk_800F537C::func_800F4D54(Unk_800C79C0* desc) {
 }
 
 // The object of the description `name` whose unk64 is `key`.
-Unk_800B8BC8* Unk_800F537C::func_800F4DB8(const char* name, s8 key) {
+GameObject* ObjectDescDb::findObject(const char* name, s8 key) {
     for (u32 i = 0; i < capacity; i++) {
-        if (descs[i] != NULL && func_8000D374(descs[i]->name, name) == 0) {
-            Unk_800B8BC8* obj = descs[i]->head;
+        if (descs[i] != NULL && Name8_ICompare(descs[i]->name, name) == 0) {
+            GameObject* obj = descs[i]->head;
             while (1) {
                 if (obj == NULL) {
                     break;
@@ -81,10 +81,10 @@ Unk_800B8BC8* Unk_800F537C::func_800F4DB8(const char* name, s8 key) {
 
 // The `n`th object of the description `name`.
 #ifdef NON_MATCHING
-Unk_800B8BC8* Unk_800F537C::func_800F4E70(const char* name, s32 n) {  // differs: the inner loop is rotated; the ROM tests a copy of n at the top
+GameObject* ObjectDescDb::getObject(const char* name, s32 n) {  // differs: the inner loop is rotated; the ROM tests a copy of n at the top
     for (u32 i = 0; i < capacity; i++) {
-        if (descs[i] != NULL && func_8000D374(descs[i]->name, name) == 0) {
-            Unk_800B8BC8* obj = descs[i]->head;
+        if (descs[i] != NULL && Name8_ICompare(descs[i]->name, name) == 0) {
+            GameObject* obj = descs[i]->head;
             while (n-- != 0) {
                 obj = obj->next;
             }
@@ -94,32 +94,32 @@ Unk_800B8BC8* Unk_800F537C::func_800F4E70(const char* name, s32 n) {  // differs
     return NULL;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_BCFA0", func_800F4E70);
+INCLUDE_ASM("src/seg2/tu_BCFA0", getObject__12ObjectDescDbPCcl);
 #endif
 
-s32 Unk_800F537C::func_800F4F24(const char* name) {
+s32 ObjectDescDb::getKind(const char* name) {
     u32 i;
     for (i = 0; i < capacity; i++) {
-        if (descs[i] != NULL && func_8000D374(descs[i]->name, name) == 0) {
+        if (descs[i] != NULL && Name8_ICompare(descs[i]->name, name) == 0) {
             break;
         }
     }
     return descs[i]->kind;
 }
 
-s32 Unk_800F537C::func_800F4FB4(const char* name) {
+s32 ObjectDescDb::contains(const char* name) {
     for (u32 i = 0; i < capacity; i++) {
-        if (descs[i] != NULL && func_8000D374(descs[i]->name, name) == 0) {
+        if (descs[i] != NULL && Name8_ICompare(descs[i]->name, name) == 0) {
             return 1;
         }
     }
     return 0;
 }
 
-u32 Unk_800F537C::func_800F5034(const char* name) {
+u32 ObjectDescDb::indexOf(const char* name) {
     u32 i;
     for (i = 0; i < capacity; i++) {
-        if (descs[i] != NULL && func_8000D374(descs[i]->name, name) == 0) {
+        if (descs[i] != NULL && Name8_ICompare(descs[i]->name, name) == 0) {
             break;
         }
     }
@@ -127,7 +127,7 @@ u32 Unk_800F537C::func_800F5034(const char* name) {
 }
 
 // The `n`th description (from 0).
-Unk_800C79C0* Unk_800F537C::func_800F50B4(s32 n) {
+ObjectDesc* ObjectDescDb::getNth(s32 n) {
     s32 k = 0;
     u32 i;
     for (i = 0; i < capacity; i++) {
@@ -141,15 +141,15 @@ Unk_800C79C0* Unk_800F537C::func_800F50B4(s32 n) {
     return descs[i];
 }
 
-Unk_800C79C0* Unk_800F537C::func_800F5108(s32 i) {
+ObjectDesc* ObjectDescDb::getAt(s32 i) {
     return descs[i];
 }
 
 // The description `name`; the last one if there is none.
-Unk_800C79C0* Unk_800F537C::func_800F5120(const char* name) {
+ObjectDesc* ObjectDescDb::find(const char* name) {
     u32 i;
     for (i = 0; i < capacity; i++) {
-        if (descs[i] != NULL && func_8000D374(descs[i]->name, name) == 0) {
+        if (descs[i] != NULL && Name8_ICompare(descs[i]->name, name) == 0) {
             break;
         }
     }
@@ -159,7 +159,7 @@ Unk_800C79C0* Unk_800F537C::func_800F5120(const char* name) {
     return descs[i];
 }
 
-Unk_800C79C0* Unk_800F537C::func_800F51C4(s32 unk64) {
+ObjectDesc* ObjectDescDb::findByClass(s32 unk64) {
     u32 i;
     for (i = 0; i < capacity; i++) {
         if (descs[i] != NULL && descs[i]->unk64 == unk64) {
@@ -171,22 +171,22 @@ Unk_800C79C0* Unk_800F537C::func_800F51C4(s32 unk64) {
 
 // Copies `src` to `dst` in lower case.
 #ifdef NON_MATCHING
-void func_800F5218(char* dst, const char* src) {  // differs: the ROM turns the tail call into a jump to the top (no frame)
+void Str_CopyLower(char* dst, const char* src) {  // differs: the ROM turns the tail call into a jump to the top (no frame)
     if (*src != '\0') {
         *dst = (u8)*src - 'A' < 26u ? *src + ('a' - 'A') : *src;
-        return func_800F5218(dst + 1, src + 1);
+        return Str_CopyLower(dst + 1, src + 1);
         return;
     }
     *dst = '\0';
 }
 #else
-INCLUDE_ASM("src/seg2/tu_BCFA0", func_800F5218);
+INCLUDE_ASM("src/seg2/tu_BCFA0", Str_CopyLower);
 #endif
 
-void Unk_800F537C::func_800F5254() {
+void ObjectDescDb::removeAll() {
     for (u32 i = 0; i < capacity; i++) {
         if (descs[i] != NULL) {
-            func_800F4D54(descs[i]);
+            remove(descs[i]);
         }
     }
     if (descs != NULL) {
@@ -196,24 +196,24 @@ void Unk_800F537C::func_800F5254() {
     capacity = 0;
 }
 
-void Unk_800F537C::func_800F52D8(const char* name, s32 arg) {
-    func_800C6470(name, arg);
+void ObjectDescDb::load(const char* name, s32 arg) {
+    Ocb_Read(name, arg);
 }
 
 // Reads the descriptions `name` from the directory `dir`.
-void Unk_800F537C::func_800F52F8(const char* dir, const char* name, s32 arg) {
-    Unk_800CB930* cwd = D_801272F0;
-    cwd->func_800CB804(dir);
-    func_800C6470(name, arg);
-    cwd->func_800CB780();
+void ObjectDescDb::loadFromDir(const char* dir, const char* name, s32 arg) {
+    DirectoryStack* cwd = gDirectoryStack;
+    cwd->push(dir);
+    Ocb_Read(name, arg);
+    cwd->pop();
 }
 
-Unk_800F537C::~Unk_800F537C() {
-    D_80128710 = NULL;
+ObjectDescDb::~ObjectDescDb() {
+    gObjectDescDb = NULL;
 }
 
-Unk_800F537C::Unk_800F537C() {
-    D_80128710 = this;
+ObjectDescDb::ObjectDescDb() {
+    gObjectDescDb = this;
     count = 0;
     capacity = 0;
     descs = NULL;

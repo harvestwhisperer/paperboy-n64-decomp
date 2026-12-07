@@ -1,12 +1,12 @@
 # src/main/tu_3DE00  us rom 3DE00-3DE40  vram 8003D200-8003D240  8 functions
 # rodata: 1 labels 80003D40-80003D90
-# table _vt.12Unk_80003D40 (tu_3DE00, 8 ptrs): func_8003D238 func_8003D230 func_8003D228 func_8003D220 func_8003D218 func_8003D210 func_8003D208 func_8003D200
+# table _vt.14NullSoundVoice (tu_3DE00, 8 ptrs): start__14NullSoundVoice stop__14NullSoundVoice isPlaying__14NullSoundVoice setVolume__14NullSoundVoice setPan__14NullSoundVoice setPitch__14NullSoundVoice setPriority__14NullSoundVoice getBank__14NullSoundVoice
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_8003D200 | 8003D200 | 0x8 | - | - | tbl:_vt.12Unk_80003D40 | - | - | 0 | - | - | -
-no | func_8003D208 | 8003D208 | 0x8 | - | - | tbl:_vt.12Unk_80003D40 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_80003D40 da:- | func_8003D210 | 8003D210 | 0x8 | - | - | tbl:_vt.12Unk_80003D40 | - | - | 0 | - | - | -
-no | func_8003D218 | 8003D218 | 0x8 | - | - | tbl:_vt.12Unk_80003D40 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_80003D40 da:- | func_8003D220 | 8003D220 | 0x8 | - | - | tbl:_vt.12Unk_80003D40 | - | - | 0 | - | - | -
-no | func_8003D228 | 8003D228 | 0x8 | - | - | tbl:_vt.12Unk_80003D40 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_80003D40 da:- | func_8003D230 | 8003D230 | 0x8 | - | - | tbl:_vt.12Unk_80003D40 | - | - | 0 | - | - | -
-no | func_8003D238 | 8003D238 | 0x8 | - | - | tbl:_vt.12Unk_80003D40 | - | - | 0 | - | - | -
+START | getBank__14NullSoundVoice | 8003D200 | 0x8 | - | - | tbl:_vt.14NullSoundVoice | - | - | 0 | - | - | -
+no | setPriority__14NullSoundVoice | 8003D208 | 0x8 | - | - | tbl:_vt.14NullSoundVoice | - | - | 0 | - | - | -
+ro-no ro:shared _vt.14NullSoundVoice da:- | setPitch__14NullSoundVoice | 8003D210 | 0x8 | - | - | tbl:_vt.14NullSoundVoice | - | - | 0 | - | - | -
+no | setPan__14NullSoundVoice | 8003D218 | 0x8 | - | - | tbl:_vt.14NullSoundVoice | - | - | 0 | - | - | -
+ro-no ro:shared _vt.14NullSoundVoice da:- | setVolume__14NullSoundVoice | 8003D220 | 0x8 | - | - | tbl:_vt.14NullSoundVoice | - | - | 0 | - | - | -
+no | isPlaying__14NullSoundVoice | 8003D228 | 0x8 | - | - | tbl:_vt.14NullSoundVoice | - | - | 0 | - | - | -
+ro-no ro:shared _vt.14NullSoundVoice da:- | stop__14NullSoundVoice | 8003D230 | 0x8 | - | - | tbl:_vt.14NullSoundVoice | - | - | 0 | - | - | -
+no | start__14NullSoundVoice | 8003D238 | 0x8 | - | - | tbl:_vt.14NullSoundVoice | - | - | 0 | - | - | -

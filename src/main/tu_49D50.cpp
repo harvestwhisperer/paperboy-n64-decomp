@@ -1,18 +1,18 @@
 #include "common.h"
-#include "types/unk_800050C0.h"
+#include "types/pak_manager.h"
 
-Unk_800050E8* Unk_800050C0::func_80049150(s32 port) {
+PakSlot* PakManager::getPak(s32 port) {
     return &this->paks[port];
 }
 
-s32 Unk_800050C0::func_80049168() {
+s32 PakManager::getPortCount() {
     return 4;
 }
 
 // Detaches every port's file system and forgets the controller system.
-void Unk_800050C0::func_80049170() {
+void PakManager::detachAll() {
     for (u32 i = 0; i < 4; i++) {
-        this->paks[i].func_80049B50();
+        this->paks[i].detach();
     }
     this->system = NULL;
     this->plugged = 0;
@@ -21,50 +21,50 @@ void Unk_800050C0::func_80049170() {
 }
 
 // Whether a pak is plugged into the port.
-s32 Unk_800050C0::func_800491D0(s32 port) {
+s32 PakManager::isPlugged(s32 port) {
     return this->plugged & (1 << port);
 }
 
-void Unk_800050C0::func_800491E4() {
+void PakManager::refreshPlugged() {
     this->system->pfsIsPlug(&this->plugged);
 }
 
 // Attaches to a controller system with the game's codes; each port's file system starts with
 // its pak's presence.
-void Unk_800050C0::func_80049208(N64ControllerSystem* system, u32 companyCode, s32 gameCode) {
+void PakManager::attach(N64ControllerSystem* system, u32 companyCode, s32 gameCode) {
     this->system = system;
     this->companyCode = companyCode;
     this->gameCode = gameCode;
-    this->func_800491E4();
+    this->refreshPlugged();
     for (u32 i = 0; i < 4; i++) {
-        this->paks[i].func_80049CC4(this, i, this->plugged & (1 << i));
+        this->paks[i].attach(this, i, this->plugged & (1 << i));
     }
 }
 
-Unk_800050C0::~Unk_800050C0() {
-    this->func_80049170();
+PakManager::~PakManager() {
+    this->detachAll();
 }
 
-Unk_800050C0::Unk_800050C0() {
+PakManager::PakManager() {
     this->system = NULL;
     this->plugged = 0;
     this->companyCode = 0;
     this->gameCode = 0;
 }
 
-s32 Unk_800050C0::func_800493B0() {
+s32 PakManager::getGameCode() {
     return this->gameCode;
 }
 
-u32 Unk_800050C0::func_800493BC() {
+u32 PakManager::getCompanyCode() {
     return this->companyCode;
 }
 
-N64ControllerSystem* Unk_800050C0::func_800493C8() {
+N64ControllerSystem* PakManager::getSystem() {
     return this->system;
 }
 
-s32 Unk_800050C0::func_800493D4() {
+s32 PakManager::hasSystem() {
     return this->system != NULL;
 }
 

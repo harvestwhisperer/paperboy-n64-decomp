@@ -1,11 +1,11 @@
 #include "common.h"
-#include "types/unk_8011C19C.h"
+#include "types/particle_effect_record.h"
 
 
-Unk_8011C19C::~Unk_8011C19C() {
+ParticleEffectRecord::~ParticleEffectRecord() {
 }
 
-Unk_8011C19C::Unk_8011C19C() {
+ParticleEffectRecord::ParticleEffectRecord() {
     unk40 = 30;
     unk44 = 1;
     unk28 = 0;

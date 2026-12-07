@@ -1,3 +1,3 @@
 # src/main/tu_4E770  us rom 4E770-4E78C  vram 8004DB70-8004DB8C  1 functions
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_8004DB70 | 8004DB70 | 0x1C | - | - | tu_4E790:1 | - | - | 0 | - | - | -
+START | __8SfxSound | 8004DB70 | 0x1C | - | - | tu_4E790:1 | - | - | 0 | - | - | -

@@ -9,14 +9,14 @@ Unk_800B9AE0::~Unk_800B9AE0() {
 Unk_800B9AE0::Unk_800B9AE0() {
 }
 
-void Unk_800B9AE0::vfunc24() {
-    Unk_800B9300::vfunc24();
+void Unk_800B9AE0::release() {
+    ScriptedObject::release();
 }
 
-void Unk_800B9AE0::vfunc26(s32 steps) {
-    Unk_800B9300::vfunc26(steps);
+void Unk_800B9AE0::advance(s32 steps) {
+    ScriptedObject::advance(steps);
 }
 
-void Unk_800B9AE0::vfunc57() {
-    Unk_800B9300::vfunc57();
+void Unk_800B9AE0::reset() {
+    ScriptedObject::reset();
 }

@@ -4,8 +4,8 @@
 #include "common.h"
 
 extern "C" {
-int func_80140630(const void* a, const void* b);
-int func_80140668(const void* a, const void* b);
+int MovieEvent_CompareEnd(const void* a, const void* b);
+int MovieEvent_CompareStart(const void* a, const void* b);
 }
 
 #endif

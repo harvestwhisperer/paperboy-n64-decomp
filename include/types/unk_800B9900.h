@@ -2,16 +2,16 @@
 #define UNK_800B9900_H
 
 #include "common.h"
-#include "types/unk_800B9300.h"
+#include "types/scripted_object.h"
 
-// A script-driven round object (Unk_800B9300) with nothing of its own (tu_CA700).
-class Unk_800B9900 : public Unk_800B9300 {
+// A script-driven round object (ScriptedObject) with nothing of its own (tu_CA700).
+class Unk_800B9900 : public ScriptedObject {
   public:
-    Unk_800B9900() asm("func_80102344");
+    Unk_800B9900();
     virtual ~Unk_800B9900();
-    virtual void vfunc24() asm("func_80102378");
-    virtual void vfunc26(s32 steps) asm("func_80102394");
-    virtual void vfunc57() asm("func_801023B0");
+    virtual void release();
+    virtual void advance(s32 steps);
+    virtual void reset();
 };
 SIZE_ASSERT(Unk_800B9900, 0x14C);
 

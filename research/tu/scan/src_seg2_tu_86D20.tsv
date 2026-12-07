@@ -1,10 +1,10 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800BE940	func_800BE940	172					0	0		start
-800BE9EC	func_800BE9EC	2940	0	0	-	-	23	8		no
-800BF568	func_800BF568	1292	0	0	shared _vt.12Unk_800B1938	-	1	0		no
-800BFA74	func_800BFA74	8	0	0	shared _vt.12Unk_800B1938	-	0	0		no
-800BFA7C	func_800BFA7C	8	0	0	shared _vt.12Unk_800B1938	-	0	0		no
-800BFA84	func_800BFA84	8	0	0	shared _vt.12Unk_800B1938	-	0	0		no
-800BFA8C	func_800BFA8C	8	0	0	shared _vt.12Unk_800B1938	-	0	0		no
-800BFA94	_._12Unk_800B1938	44	0	0	shared _vt.12Unk_800B1938	-	1	0		no
-800BFAC0	__12Unk_800B1938		1	1	shared _vt.12Unk_800B1938	-	1	0		ro-no
+800BE940	GameSession_IsAOrStartHeld	172					0	0		start
+800BE9EC	create__11GameSessionPCcl	2940	0	0	-	-	23	8		no
+800BF568	destroy__11GameSession	1292	0	0	shared _vt.11GameSession	-	1	0		no
+800BFA74	func_800BFA74	8	0	0	shared _vt.11GameSession	-	0	0		no
+800BFA7C	func_800BFA7C	8	0	0	shared _vt.11GameSession	-	0	0		no
+800BFA84	func_800BFA84	8	0	0	shared _vt.11GameSession	-	0	0		no
+800BFA8C	func_800BFA8C	8	0	0	shared _vt.11GameSession	-	0	0		no
+800BFA94	_._11GameSession	44	0	0	shared _vt.11GameSession	-	1	0		no
+800BFAC0	__11GameSession		1	1	shared _vt.11GameSession	-	1	0		ro-no

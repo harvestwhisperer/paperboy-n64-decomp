@@ -1,9 +1,9 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80133680	func_80133680	432					0	0		start
-80133830	func_80133830	36	1	1	-	-	0	0		open
-80133854	func_80133854	60	0	0	-	-	1	0		no
-80133890	func_80133890	140	1	1	shared _vt.12Unk_80129D60	-	1	0		ro-no
-8013391C	func_8013391C	60	0	0	shared _vt.12Unk_80129D60	-	0	0		no
-80133958	func_80133958	40	0	0	shared _vt.12Unk_80129D60	-	0	0		no
-80133980	__12Unk_80129D60	60	1	1	shared _vt.12Unk_80129D60	-	1	0		ro-no
-801339BC	_._12Unk_80129D60		0	0	shared _vt.12Unk_80129D60	-	1	0		no
+80133680	parseFade__10CinemaFadeP13GolFileParserP11CinemaSceneP14ScreenFadePoolP15GolRenderDevice	432					0	0		start
+80133830	pollFade__10CinemaFade	36	1	1	-	-	0	0		open
+80133854	stop__10CinemaFade	60	0	0	-	-	1	0		no
+80133890	begin__10CinemaFade	140	1	1	shared _vt.10CinemaFade	-	1	0		ro-no
+8013391C	resetFade__10CinemaFade	60	0	0	shared _vt.10CinemaFade	-	0	0		no
+80133958	initFade__10CinemaFade	40	0	0	shared _vt.10CinemaFade	-	0	0		no
+80133980	__10CinemaFade	60	1	1	shared _vt.10CinemaFade	-	1	0		ro-no
+801339BC	_._10CinemaFade		0	0	shared _vt.10CinemaFade	-	1	0		no

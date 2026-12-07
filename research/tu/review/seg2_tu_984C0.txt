@@ -1,51 +1,51 @@
 # src/seg2/tu_984C0  us rom 984C0-98F4C  vram 800D00E0-800D0B6C  53 functions
 # rodata: 23 labels 800B4B00-800B4DE0
-# table _vt.12Unk_800B4B20 (tu_984C0, 78 ptrs): _._12Unk_800B4B20 func_800D0848 func_800D0874 func_800D086C func_800D0864 func_800D0840 func_800D0AE8 func_800D0AE0 func_800D0AD8 func_800D0AD0 func_800D0AC8 func_800D0AC0 func_800D0AB8 func_800D0AB0 func_800D0AA8 func_800D0AA0 func_800D0A98 func_800D0A90 func_800D0A88 func_800D0A80 func_800D0A78 func_800D0A70  + elsewhere tu_BFF50:19 tu_C2F00:18 tu_EA5D0:19
-# table _vt.12Unk_800B4F90 (tu_98F50, 78 ptrs): func_800D0848 func_800D0874  + elsewhere tu_98F50:22 tu_BFF50:18 tu_C2F00:17 tu_EA5D0:19
-# table _vt.12Unk_800B5308 (tu_9BBD0, 78 ptrs): func_800D0848 func_800D0874 func_800D0840  + elsewhere tu_9BBD0:19 tu_BFF50:19 tu_C2F00:18 tu_EA5D0:19
+# table _vt.12CameraDriver (tu_984C0, 78 ptrs): _._12CameraDriver release__12CameraDriver reset__12CameraDriver updateCamera__12CameraDriverll setTurnInput__12CameraDriverlffl setCamera__12CameraDriverP13GolCameraBase strafePlus__12CameraDriver strafePlusOff__12CameraDriver strafeMinus__12CameraDriver strafeMinusOff__12CameraDriver liftPlus__12CameraDriver liftPlusOff__12CameraDriver liftMinus__12CameraDriver liftMinusOff__12CameraDriver advancePlus__12CameraDriver advancePlusOff__12CameraDriver advanceMinus__12CameraDriver advanceMinusOff__12CameraDriver glidePlus__12CameraDriver glidePlusOff__12CameraDriver glideMinus__12CameraDriver glideMinusOff__12CameraDriver  + elsewhere tu_BFF50:19 tu_C2F00:18 tu_EA5D0:19
+# table _vt.11ChaseCamera (tu_98F50, 78 ptrs): release__12CameraDriver reset__12CameraDriver  + elsewhere tu_98F50:22 tu_BFF50:18 tu_C2F00:17 tu_EA5D0:19
+# table _vt.10FreeCamera (tu_9BBD0, 78 ptrs): release__12CameraDriver reset__12CameraDriver setCamera__12CameraDriverP13GolCameraBase  + elsewhere tu_9BBD0:19 tu_BFF50:19 tu_C2F00:18 tu_EA5D0:19
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_800D00E0 | 800D00E0 | 0x258 | - | - | tu_98F50:1 | - | tu_BFF50 | 6 | - | - | -
-no | func_800D0338 | 800D0338 | 0x8 | - | - | tu_97030:1 tu_98F50:1 tu_A2C70:1 tu_CA860:2 tu_D1840:1 | - | - | 0 | - | - | -
-open+ ro:ok da:- | func_800D0340 | 800D0340 | 0xF0 | - | - | tu_BA380:1 | - | cosf | 2 | - | - | -
-ro-no ro:order da:- | func_800D0430 | 800D0430 | 0xA0 | - | - | tu_98F50:3 | - | sinf | 3 | -; shared 1 | - | -
-ro-no ro:order da:- | func_800D04D0 | 800D04D0 | 0x30 | - | - | tu_9C470:1 | - | - | 0 | - | - | -
-ro-no ro:order da:- | func_800D0500 | 800D0500 | 0x14 | - | - | - | - | - | 0 | - | - | -
-no | func_800D0514 | 800D0514 | 0x20 | - | - | tu_86D20:1 tu_98F50:1 | - | - | 0 | - | - | -
-no | func_800D0534 | 800D0534 | 0x20 | - | - | - | - | - | 0 | - | - | -
-no | func_800D0554 | 800D0554 | 0x20 | - | - | tu_86D20:1 tu_98F50:1 | - | - | 0 | - | - | -
-no | func_800D0574 | 800D0574 | 0x20 | - | - | - | - | - | 0 | - | - | -
-no | func_800D0594 | 800D0594 | 0xC4 | - | - | tu_9C470:1 | - | - | 0 | - | - | -
-no | func_800D0658 | 800D0658 | 0x20 | - | - | tu_9C470:1 | - | - | 0 | - | - | -
-no | func_800D0678 | 800D0678 | 0x20 | - | - | tu_9C470:1 | - | - | 0 | - | - | -
-no | func_800D0698 | 800D0698 | 0x2C | - | - | tu_9CD20:1 | - | - | 1 | - | - | -
-no | func_800D06C4 | 800D06C4 | 0x108 | - | - | tu_9CD20:1 | - | - | 1 | - | - | -
-no | func_800D07CC | 800D07CC | 0x74 | - | func_800D0874 | tu_9C470:1 | - | - | 2 | - | - | -
-ro-no ro:order da:- | func_800D0840 | 800D0840 | 0x8 | - | - | tbl:_vt.12Unk_800B4B20 tbl:_vt.12Unk_800B5308 | - | - | 0 | - | - | -
-no | func_800D0848 | 800D0848 | 0x1C | - | - | tbl:_vt.12Unk_800B4B20 tbl:_vt.12Unk_800B4F90 tbl:_vt.12Unk_800B5308 | - | tu_C2F00 | 0 | - | - | 11: tu_AFA30 tu_BD780 tu_C2E50 tu_CA340 tu_CA5E0 tu_CA700
-no | func_800D0864 | 800D0864 | 0x8 | - | - | tbl:_vt.12Unk_800B4B20 | - | - | 0 | - | - | -
-no | func_800D086C | 800D086C | 0x8 | - | - | tbl:_vt.12Unk_800B4B20 | - | - | 0 | - | - | -
-no | func_800D0874 | 800D0874 | 0xAC | - | - | tbl:_vt.12Unk_800B4B20 tbl:_vt.12Unk_800B4F90 tbl:_vt.12Unk_800B5308 | func_800D07CC | tu_C2F00 | 1 | -; shared 1 | - | -
-ro-no ro:shared _vt.12Unk_800B4B20 da:- | _._12Unk_800B4B20 | 800D0920 | 0x24 | - | - | tbl:_vt.12Unk_800B4B20 tu_98F50:1 tu_9BBD0:1 | - | tu_C2F00 | 1 | - | - | -
-no | __12Unk_800B4B20 | 800D0944 | 0xE0 | - | - | tu_98F50:1 tu_9BBD0:1 tu_BA380:1 | - | tu_C2F00 | 3 | - | - | -
-no | func_800D0A24 | 800D0A24 | 0xC | - | - | - | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_800B4B20 da:- | func_800D0A30 | 800D0A30 | 0x20 | - | - | - | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_800B4B20 da:- | func_800D0A50 | 800D0A50 | 0x20 | - | - | - | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_800B4B20 da:- | func_800D0A70 | 800D0A70 | 0x8 | - | - | tbl:_vt.12Unk_800B4B20 | - | - | 0 | - | - | -
-no | func_800D0A78 | 800D0A78 | 0x8 | - | - | tbl:_vt.12Unk_800B4B20 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_800B4B20 da:- | func_800D0A80 | 800D0A80 | 0x8 | - | - | tbl:_vt.12Unk_800B4B20 | - | - | 0 | - | - | -
-no | func_800D0A88 | 800D0A88 | 0x8 | - | - | tbl:_vt.12Unk_800B4B20 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_800B4B20 da:- | func_800D0A90 | 800D0A90 | 0x8 | - | - | tbl:_vt.12Unk_800B4B20 | - | - | 0 | - | - | -
-no | func_800D0A98 | 800D0A98 | 0x8 | - | - | tbl:_vt.12Unk_800B4B20 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_800B4B20 da:- | func_800D0AA0 | 800D0AA0 | 0x8 | - | - | tbl:_vt.12Unk_800B4B20 | - | - | 0 | - | - | -
-no | func_800D0AA8 | 800D0AA8 | 0x8 | - | - | tbl:_vt.12Unk_800B4B20 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_800B4B20 da:- | func_800D0AB0 | 800D0AB0 | 0x8 | - | - | tbl:_vt.12Unk_800B4B20 | - | - | 0 | - | - | -
-no | func_800D0AB8 | 800D0AB8 | 0x8 | - | - | tbl:_vt.12Unk_800B4B20 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_800B4B20 da:- | func_800D0AC0 | 800D0AC0 | 0x8 | - | - | tbl:_vt.12Unk_800B4B20 | - | - | 0 | - | - | -
-no | func_800D0AC8 | 800D0AC8 | 0x8 | - | - | tbl:_vt.12Unk_800B4B20 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_800B4B20 da:- | func_800D0AD0 | 800D0AD0 | 0x8 | - | - | tbl:_vt.12Unk_800B4B20 | - | - | 0 | - | - | -
-no | func_800D0AD8 | 800D0AD8 | 0x8 | - | - | tbl:_vt.12Unk_800B4B20 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_800B4B20 da:- | func_800D0AE0 | 800D0AE0 | 0x8 | - | - | tbl:_vt.12Unk_800B4B20 | - | - | 0 | - | - | -
-no | func_800D0AE8 | 800D0AE8 | 0x8 | - | - | tbl:_vt.12Unk_800B4B20 | - | - | 0 | - | - | -
+START | followTarget__12CameraDriverl | 800D00E0 | 0x258 | - | - | tu_98F50:1 | - | tu_BFF50 | 6 | - | - | -
+no | setBlendRate__12CameraDriverf | 800D0338 | 0x8 | - | - | tu_97030:1 tu_98F50:1 tu_A2C70:1 tu_CA860:2 tu_D1840:1 | - | - | 0 | - | - | -
+open+ ro:ok da:- | getFarPoint__12CameraDriverP5Vec3f | 800D0340 | 0xF0 | - | - | tu_BA380:1 | - | cosf | 2 | - | - | -
+ro-no ro:order da:- | setViewAngle__12CameraDriverf | 800D0430 | 0xA0 | - | - | tu_98F50:3 | - | sinf | 3 | -; shared 1 | - | -
+ro-no ro:order da:- | project__12CameraDriverP5Vec3fT1 | 800D04D0 | 0x30 | - | - | tu_9C470:1 | - | - | 0 | - | - | -
+ro-no ro:order da:- | Math_Product3 | 800D0500 | 0x14 | - | - | - | - | - | 0 | - | - | -
+no | setGoalDir__12CameraDriverP5Vec3f | 800D0514 | 0x20 | - | - | tu_86D20:1 tu_98F50:1 | - | - | 0 | - | - | -
+no | getGoalDir__12CameraDriverP5Vec3f | 800D0534 | 0x20 | - | - | - | - | - | 0 | - | - | -
+no | setGoalPos__12CameraDriverP5Vec3f | 800D0554 | 0x20 | - | - | tu_86D20:1 tu_98F50:1 | - | - | 0 | - | - | -
+no | getGoalPos__12CameraDriverP5Vec3f | 800D0574 | 0x20 | - | - | - | - | - | 0 | - | - | -
+no | getViewMatrix__12CameraDriverP5Mat3f | 800D0594 | 0xC4 | - | - | tu_9C470:1 | - | - | 0 | - | - | -
+no | getUp__12CameraDriverP5Vec3f | 800D0658 | 0x20 | - | - | tu_9C470:1 | - | - | 0 | - | - | -
+no | getForward__12CameraDriverP5Vec3f | 800D0678 | 0x20 | - | - | tu_9C470:1 | - | - | 0 | - | - | -
+no | decreaseSpeed__12CameraDriver | 800D0698 | 0x2C | - | - | tu_9CD20:1 | - | - | 1 | - | - | -
+no | increaseSpeed__12CameraDriver | 800D06C4 | 0x108 | - | - | tu_9CD20:1 | - | - | 1 | - | - | -
+no | resetSteering__12CameraDriver | 800D07CC | 0x74 | - | reset__12CameraDriver | tu_9C470:1 | - | - | 2 | - | - | -
+ro-no ro:order da:- | setCamera__12CameraDriverP13GolCameraBase | 800D0840 | 0x8 | - | - | tbl:_vt.12CameraDriver tbl:_vt.10FreeCamera | - | - | 0 | - | - | -
+no | release__12CameraDriver | 800D0848 | 0x1C | - | - | tbl:_vt.12CameraDriver tbl:_vt.11ChaseCamera tbl:_vt.10FreeCamera | - | tu_C2F00 | 0 | - | - | 11: tu_AFA30 tu_BD780 tu_C2E50 tu_CA340 tu_CA5E0 tu_CA700
+no | setTurnInput__12CameraDriverlffl | 800D0864 | 0x8 | - | - | tbl:_vt.12CameraDriver | - | - | 0 | - | - | -
+no | updateCamera__12CameraDriverll | 800D086C | 0x8 | - | - | tbl:_vt.12CameraDriver | - | - | 0 | - | - | -
+no | reset__12CameraDriver | 800D0874 | 0xAC | - | - | tbl:_vt.12CameraDriver tbl:_vt.11ChaseCamera tbl:_vt.10FreeCamera | resetSteering__12CameraDriver | tu_C2F00 | 1 | -; shared 1 | - | -
+ro-no ro:shared _vt.12CameraDriver da:- | _._12CameraDriver | 800D0920 | 0x24 | - | - | tbl:_vt.12CameraDriver tu_98F50:1 tu_9BBD0:1 | - | tu_C2F00 | 1 | - | - | -
+no | __12CameraDriver | 800D0944 | 0xE0 | - | - | tu_98F50:1 tu_9BBD0:1 tu_BA380:1 | - | tu_C2F00 | 3 | - | - | -
+no | getBlendRate__12CameraDriver | 800D0A24 | 0xC | - | - | - | - | - | 0 | - | - | -
+ro-no ro:shared _vt.12CameraDriver da:- | setForward__12CameraDriverP5Vec3f | 800D0A30 | 0x20 | - | - | - | - | - | 0 | - | - | -
+ro-no ro:shared _vt.12CameraDriver da:- | setSmoothedPos__12CameraDriverP5Vec3f | 800D0A50 | 0x20 | - | - | - | - | - | 0 | - | - | -
+ro-no ro:shared _vt.12CameraDriver da:- | glideMinusOff__12CameraDriver | 800D0A70 | 0x8 | - | - | tbl:_vt.12CameraDriver | - | - | 0 | - | - | -
+no | glideMinus__12CameraDriver | 800D0A78 | 0x8 | - | - | tbl:_vt.12CameraDriver | - | - | 0 | - | - | -
+ro-no ro:shared _vt.12CameraDriver da:- | glidePlusOff__12CameraDriver | 800D0A80 | 0x8 | - | - | tbl:_vt.12CameraDriver | - | - | 0 | - | - | -
+no | glidePlus__12CameraDriver | 800D0A88 | 0x8 | - | - | tbl:_vt.12CameraDriver | - | - | 0 | - | - | -
+ro-no ro:shared _vt.12CameraDriver da:- | advanceMinusOff__12CameraDriver | 800D0A90 | 0x8 | - | - | tbl:_vt.12CameraDriver | - | - | 0 | - | - | -
+no | advanceMinus__12CameraDriver | 800D0A98 | 0x8 | - | - | tbl:_vt.12CameraDriver | - | - | 0 | - | - | -
+ro-no ro:shared _vt.12CameraDriver da:- | advancePlusOff__12CameraDriver | 800D0AA0 | 0x8 | - | - | tbl:_vt.12CameraDriver | - | - | 0 | - | - | -
+no | advancePlus__12CameraDriver | 800D0AA8 | 0x8 | - | - | tbl:_vt.12CameraDriver | - | - | 0 | - | - | -
+ro-no ro:shared _vt.12CameraDriver da:- | liftMinusOff__12CameraDriver | 800D0AB0 | 0x8 | - | - | tbl:_vt.12CameraDriver | - | - | 0 | - | - | -
+no | liftMinus__12CameraDriver | 800D0AB8 | 0x8 | - | - | tbl:_vt.12CameraDriver | - | - | 0 | - | - | -
+ro-no ro:shared _vt.12CameraDriver da:- | liftPlusOff__12CameraDriver | 800D0AC0 | 0x8 | - | - | tbl:_vt.12CameraDriver | - | - | 0 | - | - | -
+no | liftPlus__12CameraDriver | 800D0AC8 | 0x8 | - | - | tbl:_vt.12CameraDriver | - | - | 0 | - | - | -
+ro-no ro:shared _vt.12CameraDriver da:- | strafeMinusOff__12CameraDriver | 800D0AD0 | 0x8 | - | - | tbl:_vt.12CameraDriver | - | - | 0 | - | - | -
+no | strafeMinus__12CameraDriver | 800D0AD8 | 0x8 | - | - | tbl:_vt.12CameraDriver | - | - | 0 | - | - | -
+ro-no ro:shared _vt.12CameraDriver da:- | strafePlusOff__12CameraDriver | 800D0AE0 | 0x8 | - | - | tbl:_vt.12CameraDriver | - | - | 0 | - | - | -
+no | strafePlus__12CameraDriver | 800D0AE8 | 0x8 | - | - | tbl:_vt.12CameraDriver | - | - | 0 | - | - | -
 ro-no ro:align da:- | func_800D0AF0 | 800D0AF0 | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | func_800D0AF8 | 800D0AF8 | 0x8 | - | - | - | - | - | 0 | - | - | -
 ro-no ro:align da:- | func_800D0B00 | 800D0B00 | 0x8 | - | - | - | - | - | 0 | - | - | -
@@ -56,4 +56,4 @@ open+ ro:ok da:- | func_800D0B30 | 800D0B30 | 0x8 | - | - | - | - | - | 0 | - | 
 no | func_800D0B38 | 800D0B38 | 0x10 | - | - | - | - | - | 1 | - | - | -
 no | func_800D0B48 | 800D0B48 | 0x8 | - | - | - | - | - | 0 | - | - | -
 ro-no ro:align da:- | func_800D0B50 | 800D0B50 | 0x10 | - | - | - | - | - | 1 | - | - | -
-open ro:- da:- | func_800D0B60 | 800D0B60 | 0xC | - | - | - | - | - | 0 | - | - | 2: tu_318E0 tu_D04A0
+open ro:- da:- | getCamera__12CameraDriver | 800D0B60 | 0xC | - | - | - | - | - | 0 | - | - | 2: tu_318E0 tu_D04A0

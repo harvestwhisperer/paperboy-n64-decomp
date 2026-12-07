@@ -1,28 +1,28 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80135CE0	func_80135CE0	420					4	0		start
-80135E84	func_80135E84	12	0	0	ok	-	0	0		no
-80135E90	func_80135E90	16	1	1	ok	-	0	0		open+
-80135EA0	func_80135EA0	56	1	1	ok	-	0	0		open+
-80135ED8	func_80135ED8	8	0	0	ok	-	0	0		no
-80135EE0	func_80135EE0	8	1	1	ok	-	1	0		open+
-80135EE8	func_80135EE8	56	0	0	shared _vt.12Unk_80129F60	-	1	0		no
-80135F20	_._12Unk_80129F60	36	1	1	shared _vt.12Unk_80129F60	-	1	0		ro-no
-80135F44	__12Unk_80129F60	68	0	0	shared _vt.12Unk_80129F60	-	1	0		no
-80135F88	func_80135F88	28	0	0	shared _vt.12Unk_80129F60	-	1	0		no
-80135FA4	func_80135FA4	76	0	0	shared _vt.12Unk_80129F60	-	1	0		no
-80135FF0	func_80135FF0	68	1	1	shared _vt.12Unk_80129F60	-	1	0		ro-no
-80136034	func_80136034	144	0	0	shared _vt.12Unk_80129F60	-	4	0		no
-801360C4	func_801360C4	12	0	0	shared _vt.12Unk_80129F60	-	0	0		no
-801360D0	func_801360D0	8	1	1	shared _vt.12Unk_80129F60	-	0	0		ro-no
-801360D8	func_801360D8	8	0	0	shared _vt.12Unk_80129F60	-	0	0		no
-801360E0	func_801360E0	8	1	1	shared _vt.12Unk_80129F60	-	0	0		ro-no
-801360E8	func_801360E8	8	0	0	shared _vt.12Unk_80129F60	-	0	0		no
-801360F0	func_801360F0	8	1	1	shared _vt.12Unk_80129F60	-	0	0		ro-no
-801360F8	func_801360F8	8	0	0	shared _vt.12Unk_80129F60	-	1	0		no
-80136100	func_80136100	8	1	1	shared _vt.12Unk_80129F60	-	0	0		ro-no
-80136108	func_80136108	8	0	0	shared _vt.12Unk_80129F60	-	1	0		no
-80136110	func_80136110	8	1	1	-	-	0	0		open
-80136118	func_80136118	8	0	0	-	-	0	0		no
-80136120	func_80136120	8	1	1	-	-	0	0		open
-80136128	func_80136128	8	0	0	-	-	0	0		no
-80136130	func_80136130		1	1	-	-	0	0		open
+80135CE0	stepAndPose__10MenuSlider	420					4	0		start
+80135E84	getSliderValue__10MenuSlider	12	0	0	ok	-	0	0		no
+80135E90	setSliderValue__10MenuSliderSc	16	1	1	ok	-	0	0		open+
+80135EA0	applyStep__10MenuSlider	56	1	1	ok	-	0	0		open+
+80135ED8	select__10MenuSlider	8	0	0	ok	-	0	0		no
+80135EE0	focusOut__10MenuSlider	8	1	1	ok	-	1	0		open+
+80135EE8	focusIn__10MenuSlider	56	0	0	shared _vt.10MenuSlider	-	1	0		no
+80135F20	_._10MenuSlider	36	1	1	shared _vt.10MenuSlider	-	1	0		ro-no
+80135F44	__10MenuSlider	68	0	0	shared _vt.10MenuSlider	-	1	0		no
+80135F88	release__10MenuSlider	28	0	0	shared _vt.10MenuSlider	-	1	0		no
+80135FA4	advance__10MenuSliderl	76	0	0	shared _vt.10MenuSlider	-	1	0		no
+80135FF0	reset__10MenuSlider	68	1	1	shared _vt.10MenuSlider	-	1	0		ro-no
+80136034	render__10MenuSlider	144	0	0	shared _vt.10MenuSlider	-	4	0		no
+801360C4	getStep__10MenuSlider	12	0	0	shared _vt.10MenuSlider	-	0	0		no
+801360D0	func_801360D0	8	1	1	shared _vt.10MenuSlider	-	0	0		ro-no
+801360D8	func_801360D8	8	0	0	shared _vt.10MenuSlider	-	0	0		no
+801360E0	func_801360E0	8	1	1	shared _vt.10MenuSlider	-	0	0		ro-no
+801360E8	func_801360E8	8	0	0	shared _vt.10MenuSlider	-	0	0		no
+801360F0	releaseUp__10MenuSlider	8	1	1	shared _vt.10MenuSlider	-	0	0		ro-no
+801360F8	pressUp__10MenuSlider	8	0	0	shared _vt.10MenuSlider	-	1	0		no
+80136100	releaseDown__10MenuSlider	8	1	1	shared _vt.10MenuSlider	-	0	0		ro-no
+80136108	pressDown__10MenuSlider	8	0	0	shared _vt.10MenuSlider	-	1	0		no
+80136110	releaseLeft__10MenuSlider	8	1	1	-	-	0	0		open
+80136118	releaseRight__10MenuSlider	8	0	0	-	-	0	0		no
+80136120	pressLeft__10MenuSlider	8	1	1	-	-	0	0		open
+80136128	pressRight__10MenuSlider	8	0	0	-	-	0	0		no
+80136130	setStep__10MenuSliderSc		1	1	-	-	0	0		open

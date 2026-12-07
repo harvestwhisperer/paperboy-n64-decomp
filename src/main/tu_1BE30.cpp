@@ -8,7 +8,7 @@ INCLUDE_RODATA("src/main/tu_1BE30", D_80001620);
 
 INCLUDE_RODATA("src/main/tu_1BE30", D_80001628);
 
-void GolImgFile::func_8001B230(GolPaletteBase* dstPalette, u8* transColor) {
+void GolImgFile::mapPalette(GolPaletteBase* dstPalette, u8* transColor) {
     s32 transparent = -1;
     u32 count = 1 << this->pixelFormat.bitDepth;
     u32 i;
@@ -26,8 +26,8 @@ void GolImgFile::func_8001B230(GolPaletteBase* dstPalette, u8* transColor) {
             }
         }
     }
-    u32 available = dstPalette->vfunc7();
-    this->unk8 = dstPalette->vfunc8();
+    u32 available = dstPalette->getFreeCount();
+    this->unk8 = dstPalette->getCount();
     if (this->unk8 < count) {
         count = this->unk8;
     }
@@ -35,7 +35,7 @@ void GolImgFile::func_8001B230(GolPaletteBase* dstPalette, u8* transColor) {
         for (i = 0; i < count; i++) {
             this->unk4A4[i] = i;
         }
-        dstPalette->vfunc2(this->palette, 0, count);
+        dstPalette->setEntries(this->palette, 0, count);
     } else {
         if (this->unkC == NULL) {
             this->unkC = new ColorRGBA[this->unk8];
@@ -43,43 +43,43 @@ void GolImgFile::func_8001B230(GolPaletteBase* dstPalette, u8* transColor) {
                 __assert(D_80001628, NULL, 0, NULL);
             }
         }
-        u32 first = dstPalette->vfunc6();
+        u32 first = dstPalette->getFirstFree();
         this->unk0 = first;
         if (first != 0) {
-            dstPalette->vfunc1((u8*)this->unkC, 0, first);
+            dstPalette->getEntries((u8*)this->unkC, 0, first);
         }
         this->unk4 = this->unk8 - available - first;
         if (this->unk4 != 0 && available < this->unk8) {
-            dstPalette->vfunc1((u8*)(this->unkC + (first + available)), first + available, this->unk4);
+            dstPalette->getEntries((u8*)(this->unkC + (first + available)), first + available, this->unk4);
         }
         if (transparent >= 0) {
-            this->unk4A4[transparent] = func_8001B5C8(&this->palette[transparent]);
+            this->unk4A4[transparent] = findOrAddColor(&this->palette[transparent]);
             for (i = 0; i < count; i++) {
                 if (i != transparent) {
-                    this->unk4A4[i] = func_8001B5C8(&this->palette[i]);
+                    this->unk4A4[i] = findOrAddColor(&this->palette[i]);
                 }
             }
         } else if (this->unk5A8 != 0) {
             for (i = 0; i < count; i++) {
                 if (this->palette[i].r == 0 && this->palette[i].g == 0 && this->palette[i].b == 0) {
-                    D_80070AF0.a = this->palette[i].a;
-                    this->unk4A4[i] = func_8001B5C8(&D_80070AF0);
+                    gImgBlackColor.a = this->palette[i].a;
+                    this->unk4A4[i] = findOrAddColor(&gImgBlackColor);
                 } else {
-                    this->unk4A4[i] = func_8001B5C8(&this->palette[i]);
+                    this->unk4A4[i] = findOrAddColor(&this->palette[i]);
                 }
             }
         } else {
             for (i = 0; i < count; i++) {
-                this->unk4A4[i] = func_8001B5C8(&this->palette[i]);
+                this->unk4A4[i] = findOrAddColor(&this->palette[i]);
             }
         }
-        dstPalette->vfunc2(this->unkC + first, first, this->unk0 - first);
+        dstPalette->setEntries(this->unkC + first, first, this->unk0 - first);
         delete[] this->unkC;
         this->unkC = NULL;
     }
 }
 
-s32 GolImgFile::func_8001B5C8(ColorRGBA* color) {
+s32 GolImgFile::findOrAddColor(ColorRGBA* color) {
     u32 i = 0;
     for (; i < this->unk0; i++) {
         if (color->r == this->unkC[i].r && color->g == this->unkC[i].g && color->b == this->unkC[i].b) {
@@ -115,7 +115,7 @@ s32 GolImgFile::func_8001B5C8(ColorRGBA* color) {
     return idx;
 }
 
-void GolImgFile::func_8001B794(GolSurfaceFormat* dstPf, u8* transColor) {
+void GolImgFile::setupConversion(GolSurfaceFormat* dstPf, u8* transColor) {
     this->unk94 = 0;
     if (dstPf->paletteMask != 0) {
         if (transColor != NULL) {
@@ -218,18 +218,18 @@ void GolImgFile::func_8001B794(GolSurfaceFormat* dstPf, u8* transColor) {
     }
 }
 
-void GolImgFile::func_8001BAE0(u8* src, u8* dst, GolSurfaceFormat* dstPf) {
+void GolImgFile::convertRow(u8* src, u8* dst, GolSurfaceFormat* dstPf) {
     GolSurfaceFormat* srcPf = &this->pixelFormat;
     if (srcPf->paletteMask != 0 && dstPf->paletteMask != 0) {
         if (srcPf->bitDepth == 4) {
             if (dstPf->bitDepth == srcPf->bitDepth) {
                 if (this->unk5A4 != 0) {
-                    func_8001E6C0(src, dst);
+                    remapRowIdx4Alt(src, dst);
                 } else {
-                    func_8001E65C(src, dst);
+                    remapRowIdx4(src, dst);
                 }
             } else if (dstPf->bitDepth == 8) {
-                func_8001E5E0(src, dst);
+                expandRowIdx4To8(src, dst);
             }
         } else {
             s32 match = 0;
@@ -237,38 +237,38 @@ void GolImgFile::func_8001BAE0(u8* src, u8* dst, GolSurfaceFormat* dstPf) {
                 match = dstPf->bitDepth == 8;
             }
             if (match) {
-                func_8001E5A4(src, dst);
+                remapRowIdx8(src, dst);
             }
         }
     } else if (srcPf->paletteMask != 0) {
         if (srcPf->bitDepth == 4) {
             switch ((u32)dstPf->bitDepth) {
                 case 8:
-                    func_8001C5B0(src, dst);
+                    convertRowIdx4To8(src, dst);
                     break;
                 case 16:
-                    func_8001C8E4(src, (u16*)dst);
+                    convertRowIdx4To16(src, (u16*)dst);
                     break;
                 case 24:
-                    func_8001CC1C(src, dst);
+                    convertRowIdx4To24(src, dst);
                     break;
                 case 32:
-                    func_8001D040(src, (u32*)dst);
+                    convertRowIdx4To32(src, (u32*)dst);
                     break;
             }
         } else {
             switch ((u32)dstPf->bitDepth) {
                 case 8:
-                    func_8001E464(src, dst);
+                    convertRowIdx8To8(src, dst);
                     break;
                 case 16:
-                    func_8001E320(src, (u16*)dst);
+                    convertRowIdx8To16(src, (u16*)dst);
                     break;
                 case 24:
-                    func_8001D378(src, dst);
+                    convertRowIdx8To24(src, dst);
                     break;
                 case 32:
-                    func_8001E1DC(src, (u32*)dst);
+                    convertRowIdx8To32(src, (u32*)dst);
                     break;
             }
         }
@@ -278,23 +278,23 @@ void GolImgFile::func_8001BAE0(u8* src, u8* dst, GolSurfaceFormat* dstPf) {
         } else {
             switch ((u32)dstPf->bitDepth) {
                 case 8:
-                    func_8001BD54(src, dst);
+                    convertRowRgbTo8(src, dst);
                     break;
                 case 16:
-                    func_8001BF54(src, (u16*)dst);
+                    convertRowRgbTo16(src, (u16*)dst);
                     break;
                 case 24:
-                    func_8001C158(src, dst);
+                    convertRowRgbTo24(src, dst);
                     break;
                 case 32:
-                    func_8001C3AC(src, (u32*)dst);
+                    convertRowRgbTo32(src, (u32*)dst);
                     break;
             }
         }
     }
 }
 
-void GolImgFile::func_8001BD54(u8* src, u8* dst) {
+void GolImgFile::convertRowRgbTo8(u8* src, u8* dst) {
     u32 pixel, red, green, blue;
     u8* end = dst + this->unk40;
     if (this->unk94 != 0) {
@@ -356,7 +356,7 @@ void GolImgFile::func_8001BD54(u8* src, u8* dst) {
     }
 }
 
-void GolImgFile::func_8001BF54(u8* src, u16* dst) {
+void GolImgFile::convertRowRgbTo16(u8* src, u16* dst) {
     u32 pixel, red, green, blue;
     u16* end = dst + this->unk40;
     if (this->unk94 != 0) {
@@ -421,7 +421,7 @@ void GolImgFile::func_8001BF54(u8* src, u16* dst) {
     }
 }
 
-void GolImgFile::func_8001C158(u8* src, u8* dst) {
+void GolImgFile::convertRowRgbTo24(u8* src, u8* dst) {
     u32 pixel, red, green, blue;
     u32 i;
     if (this->unk94 != 0) {
@@ -489,7 +489,7 @@ void GolImgFile::func_8001C158(u8* src, u8* dst) {
     }
 }
 
-void GolImgFile::func_8001C3AC(u8* src, u32* dst) {
+void GolImgFile::convertRowRgbTo32(u8* src, u32* dst) {
     u32 pixel, red, green, blue;
     u32* end = dst + this->unk40;
     if (this->unk94 != 0) {
@@ -554,7 +554,7 @@ void GolImgFile::func_8001C3AC(u8* src, u32* dst) {
     }
 }
 
-void GolImgFile::func_8001C5B0(u8* src, u8* dst) {
+void GolImgFile::convertRowIdx4To8(u8* src, u8* dst) {
     ColorRGBA* e;
     s32 red, green, blue;
     u32 color;
@@ -635,7 +635,7 @@ void GolImgFile::func_8001C5B0(u8* src, u8* dst) {
     }
 }
 
-void GolImgFile::func_8001C8E4(u8* src, u16* dst) {
+void GolImgFile::convertRowIdx4To16(u8* src, u16* dst) {
     ColorRGBA* e;
     s32 red, green, blue;
     u32 color;
@@ -716,7 +716,7 @@ void GolImgFile::func_8001C8E4(u8* src, u16* dst) {
     }
 }
 
-void GolImgFile::func_8001CC1C(u8* src, u8* dst) {
+void GolImgFile::convertRowIdx4To24(u8* src, u8* dst) {
     ColorRGBA* e;
     s32 red, green, blue;
     u32 color;
@@ -815,7 +815,7 @@ void GolImgFile::func_8001CC1C(u8* src, u8* dst) {
     }
 }
 
-void GolImgFile::func_8001D040(u8* src, u32* dst) {
+void GolImgFile::convertRowIdx4To32(u8* src, u32* dst) {
     ColorRGBA* e;
     s32 red, green, blue;
     u32 color;
@@ -896,7 +896,7 @@ void GolImgFile::func_8001D040(u8* src, u32* dst) {
     }
 }
 
-void GolImgFile::func_8001D378(u8* src, u8* dst) {
+void GolImgFile::convertRowIdx8To24(u8* src, u8* dst) {
     ColorRGBA* e;
     s32 red, green, blue;
     u32 color;
@@ -941,7 +941,7 @@ INCLUDE_RODATA("src/main/tu_1BE30", D_800016A4);
 
 #ifdef NON_MATCHING
 // differs: jump-table load sequence and the scaling loops (paperboy-n64 draft)
-void GolImgFile::func_8001D500(u8* buf, s32 scaleX, s32 dstWidth, s32 bitDepth) {
+void GolImgFile::scaleRow(u8* buf, s32 scaleX, s32 dstWidth, s32 bitDepth) {
     s32 srcWidth, count;
     u8 *src, *out;
     switch (bitDepth) {
@@ -1076,10 +1076,10 @@ void GolImgFile::func_8001D500(u8* buf, s32 scaleX, s32 dstWidth, s32 bitDepth) 
     }
 }
 #else
-INCLUDE_ASM("src/main/tu_1BE30", func_8001D500);
+INCLUDE_ASM("src/main/tu_1BE30", scaleRow__10GolImgFilePUclll);
 #endif
 
-void GolImgFile::func_8001D738(u8* src1, u8* src2, u16* dst) {
+void GolImgFile::downsampleRows16(u8* src1, u8* src2, u16* dst) {
     u32 pixels[4];
     u32 red, green, blue;
     u32 sumRed, sumGreen, sumBlue, sumAlpha;
@@ -1240,7 +1240,7 @@ void GolImgFile::func_8001D738(u8* src1, u8* src2, u16* dst) {
 
 #ifdef NON_MATCHING
 // differs: branch layout and register use in the pixel-pair loop (paperboy-n64 draft)
-void GolImgFile::func_8001DCFC(u8* src1, u8* src2, u8* dst) {
+void GolImgFile::downsampleRows8(u8* src1, u8* src2, u8* dst) {
     s32 pixels[4];
     u32 halfWidth = this->unk40 >> 1;
     u8* end = dst + halfWidth;
@@ -1270,32 +1270,32 @@ void GolImgFile::func_8001DCFC(u8* src1, u8* src2, u8* dst) {
     }
 }
 #else
-INCLUDE_ASM("src/main/tu_1BE30", func_8001DCFC);
+INCLUDE_ASM("src/main/tu_1BE30", downsampleRows8__10GolImgFilePUcN21);
 #endif
 
-void GolImgFile::func_8001DD90(u8* src, u8* dst, u32 dstWidth, u32 dstHeight, s32 dstStride, GolSurfaceFormat* dstPf, s32 unused, u8* transColor) {
+void GolImgFile::convertImageHalf(u8* src, u8* dst, u32 dstWidth, u32 dstHeight, s32 dstStride, GolSurfaceFormat* dstPf, s32 unused, u8* transColor) {
     if ((this->unk44 >> 1) != dstHeight || (this->unk40 >> 1) != dstWidth) {
         __assert(D_80001628, NULL, 0, NULL);
     }
-    func_8001B794(dstPf, transColor);
+    setupConversion(dstPf, transColor);
     u32 halfHeight = this->unk44 >> 1;
     s32 srcStride2 = this->unk48 << 1;
     if (dstPf->paletteMask != 0) {
         for (u32 i = 0; i < halfHeight; i++) {
-            func_8001DCFC(src, src + this->unk48, dst);
+            downsampleRows8(src, src + this->unk48, dst);
             src += srcStride2;
             dst += dstStride;
         }
     } else {
         for (u32 i = 0; i < halfHeight; i++) {
-            func_8001D738(src, src + this->unk48, (u16*)dst);
+            downsampleRows16(src, src + this->unk48, (u16*)dst);
             src += srcStride2;
             dst += dstStride;
         }
     }
 }
 
-void GolImgFile::func_8001DEC0(u8* src, u8* dst, u32 dstWidth, u32 dstHeight, s32 dstStride, GolSurfaceFormat* dstPf, GolPaletteBase* palette, s32 flipVertical, u8* transColor) {
+void GolImgFile::convertImage(u8* src, u8* dst, u32 dstWidth, u32 dstHeight, s32 dstStride, GolSurfaceFormat* dstPf, GolPaletteBase* palette, s32 flipVertical, u8* transColor) {
     u32 scaleX = 1;
     u32 scaleY = 1;
     if (this->unk44 != dstHeight || this->unk40 != dstWidth) {
@@ -1305,9 +1305,9 @@ void GolImgFile::func_8001DEC0(u8* src, u8* dst, u32 dstWidth, u32 dstHeight, s3
     if (dstHeight < this->unk44 || dstWidth < this->unk40) {
         __assert(D_80001628, NULL, 0, NULL);
     }
-    func_8001B794(dstPf, transColor);
+    setupConversion(dstPf, transColor);
     if (dstPf->paletteMask != 0 && palette != NULL) {
-        func_8001B230(palette, transColor);
+        mapPalette(palette, transColor);
     }
     s32 stride;
     if (flipVertical != 0) {
@@ -1320,10 +1320,10 @@ void GolImgFile::func_8001DEC0(u8* src, u8* dst, u32 dstWidth, u32 dstHeight, s3
     u32 row = 0;
     s32 skipScale = scaleX < 2;
     while (row < this->unk44) {
-        func_8001BAE0(srcPtr, dst, dstPf);
+        convertRow(srcPtr, dst, dstPf);
         u32 copy;
         if (skipScale == 0) {
-            func_8001D500(dst, scaleX, dstWidth, dstPf->bitDepth);
+            scaleRow(dst, scaleX, dstWidth, dstPf->bitDepth);
         }
         copy = 1;
         if (copy < scaleY) {
@@ -1340,9 +1340,9 @@ void GolImgFile::func_8001DEC0(u8* src, u8* dst, u32 dstWidth, u32 dstHeight, s3
     }
 }
 
-void GolImgFile::func_8001E0BC(GolSurfaceFormat* pf, u32 width, u32 height, u32 arg4, u8* palette, s32 paletteCount) {
+void GolImgFile::setImage(GolSurfaceFormat* pf, u32 width, u32 height, u32 arg4, u8* palette, s32 paletteCount) {
     if (this->file.state & 1) {
-        this->vfunc4();
+        this->close();
     }
     this->pixelFormat = *pf;
     this->unk40 = width;
@@ -1356,26 +1356,26 @@ void GolImgFile::func_8001E0BC(GolSurfaceFormat* pf, u32 width, u32 height, u32 
     }
 }
 
-void GolImgFile::vfunc9(u8*, GolSurface*, s32, u8*) {
+void GolImgFile::decodeToSurface(u8*, GolSurface*, s32, u8*) {
 }
 
-void GolImgFile::vfunc8(u8* dst) {
+void GolImgFile::readToBuffer(u8* dst) {
 }
 
-void GolImgFile::vfunc1() {
+void GolImgFile::readHeader() {
 }
 
-void GolImgFile::vfunc7(TiledSurface*, s32, u8*) {
+void GolImgFile::readToTiledSurface(TiledSurface*, s32, u8*) {
 }
 
-void GolImgFile::vfunc6(GolSurface*, s32, u8*) {
+void GolImgFile::readToSurface(GolSurface*, s32, u8*) {
 }
 
-const char* GolImgFile::vfunc5() {
+const char* GolImgFile::getExtension() {
     return D_800016A4;
 }
 
-void GolImgFile::func_8001E1DC(u8* src, u32* dst) {
+void GolImgFile::convertRowIdx8To32(u8* src, u32* dst) {
     ColorRGBA* e;
     s32 red, green, blue;
     u32 color;
@@ -1410,7 +1410,7 @@ void GolImgFile::func_8001E1DC(u8* src, u32* dst) {
     }
 }
 
-void GolImgFile::func_8001E320(u8* src, u16* dst) {
+void GolImgFile::convertRowIdx8To16(u8* src, u16* dst) {
     ColorRGBA* e;
     s32 red, green, blue;
     u32 color;
@@ -1445,7 +1445,7 @@ void GolImgFile::func_8001E320(u8* src, u16* dst) {
     }
 }
 
-void GolImgFile::func_8001E464(u8* src, u8* dst) {
+void GolImgFile::convertRowIdx8To8(u8* src, u8* dst) {
     ColorRGBA* e;
     s32 red, green, blue;
     u32 color;
@@ -1480,7 +1480,7 @@ void GolImgFile::func_8001E464(u8* src, u8* dst) {
     }
 }
 
-void GolImgFile::func_8001E5A4(u8* src, u8* dst) {
+void GolImgFile::remapRowIdx8(u8* src, u8* dst) {
     u8* end = dst + this->unk40;
     while (dst < end) {
         *dst = this->unk4A4[*src];
@@ -1489,7 +1489,7 @@ void GolImgFile::func_8001E5A4(u8* src, u8* dst) {
     }
 }
 
-void GolImgFile::func_8001E5E0(u8* src, u8* dst) {
+void GolImgFile::expandRowIdx4To8(u8* src, u8* dst) {
     u8* end = dst + this->unk40;
     u8* dst2 = dst + 1;
     while (dst2 < end) {
@@ -1504,7 +1504,7 @@ void GolImgFile::func_8001E5E0(u8* src, u8* dst) {
     }
 }
 
-void GolImgFile::func_8001E65C(u8* src, u8* dst) {
+void GolImgFile::remapRowIdx4(u8* src, u8* dst) {
     u8* end = dst + ((u32)(this->unk40 + 1) >> 1);
     if (dst < end) {
         do {
@@ -1518,7 +1518,7 @@ void GolImgFile::func_8001E65C(u8* src, u8* dst) {
     }
 }
 
-void GolImgFile::func_8001E6C0(u8* src, u8* dst) {
+void GolImgFile::remapRowIdx4Alt(u8* src, u8* dst) {
     u8* end = dst + ((u32)(this->unk40 + 1) >> 1);
     if (dst < end) {
         do {
@@ -1532,7 +1532,7 @@ void GolImgFile::func_8001E6C0(u8* src, u8* dst) {
     }
 }
 
-void GolImgFile::vfunc4() {
+void GolImgFile::close() {
     file.close();
     if (unkC != NULL) {
         delete[] unkC;
@@ -1540,7 +1540,7 @@ void GolImgFile::vfunc4() {
     }
 }
 
-void GolImgFile::vfunc3(const char* filename) {
+void GolImgFile::open(const char* filename) {
     char buf[0x100];
     s32 err = file.open(filename, 2, 0x2000);
     if (err != 0) {
@@ -1558,11 +1558,11 @@ void GolImgFile::vfunc3(const char* filename) {
     pf->paletteMask = 0;
     unk5A4 = 0;
     unk5A8 = 0;
-    vfunc1();
+    readHeader();
 }
 
 GolImgFile::~GolImgFile() {
-    vfunc4();
+    close();
 }
 
 GolImgFile::GolImgFile() {
@@ -1590,11 +1590,11 @@ GolImgFile::GolImgFile() {
     unkC = NULL;
 }
 
-void GolImgFile::func_8001E94C() {
+void GolImgFile::disableBlackRemap() {
     this->unk5A8 = 0;
 }
 
-void GolImgFile::func_8001E954() {
+void GolImgFile::enableBlackRemap() {
     this->unk5A8 = 1;
 }
 
@@ -1606,102 +1606,102 @@ void GolImgFile::func_8001E968() {
     this->unk5A4 = 1;
 }
 
-s32 GolImgFile::func_8001E974() {
+s32 GolImgFile::getImageSize() {
     return this->unk48 * this->unk44;
 }
 
-void GolImgFile::func_8001E98C(u8* src) {
+void GolImgFile::setColorKey(u8* src) {
     memcpy(&this->unk9C, src, 4);
 }
 
-void GolImgFile::func_8001E9A4(u8* src) {
+void GolImgFile::setPalette(u8* src) {
     memcpy(this->palette, src, 0x400);
 }
 
-u8* GolImgFile::func_8001EA40() {
+u8* GolImgFile::getPalette() {
     return (u8*)this->palette;
 }
 
-u16 GolImgFile::func_8001EA48() {
+u16 GolImgFile::getPaletteMask() {
     return this->pixelFormat.paletteMask;
 }
 
-u32 GolImgFile::func_8001EA54() {
+u32 GolImgFile::getIntensityMask() {
     return this->pixelFormat.unk10;
 }
 
-u32 GolImgFile::func_8001EA60() {
+u32 GolImgFile::getAlphaMask() {
     return this->pixelFormat.maskAlpha;
 }
 
-u32 GolImgFile::func_8001EA6C() {
+u32 GolImgFile::getBlueMask() {
     return this->pixelFormat.maskBlue;
 }
 
-u32 GolImgFile::func_8001EA78() {
+u32 GolImgFile::getGreenMask() {
     return this->pixelFormat.maskGreen;
 }
 
-u32 GolImgFile::func_8001EA84() {
+u32 GolImgFile::getRedMask() {
     return this->pixelFormat.maskRed;
 }
 
-s32 GolImgFile::func_8001EA90() {
+s32 GolImgFile::getPaletteBits() {
     return this->pixelFormat.bitWidthPaletteMask();
 }
 
-s32 GolImgFile::func_8001EAAC() {
+s32 GolImgFile::getIntensityBits() {
     return this->pixelFormat.bitWidthUnk10();
 }
 
-s32 GolImgFile::func_8001EAC8() {
+s32 GolImgFile::getAlphaBits() {
     return this->pixelFormat.bitWidthMaskAlpha();
 }
 
-s32 GolImgFile::func_8001EAE4() {
+s32 GolImgFile::getBlueBits() {
     return this->pixelFormat.bitWidthMaskBlue();
 }
 
-s32 GolImgFile::func_8001EB00() {
+s32 GolImgFile::getGreenBits() {
     return this->pixelFormat.bitWidthMaskGreen();
 }
 
-s32 GolImgFile::func_8001EB1C() {
+s32 GolImgFile::getRedBits() {
     return this->pixelFormat.bitWidthMaskRed();
 }
 
-s32 GolImgFile::func_8001EB38() {
+s32 GolImgFile::hasIntensity() {
     return this->pixelFormat.unk10 != 0;
 }
 
-s32 GolImgFile::func_8001EB44() {
+s32 GolImgFile::hasAlpha() {
     return this->pixelFormat.maskAlpha != 0;
 }
 
-s32 GolImgFile::func_8001EB50() {
+s32 GolImgFile::isPaletted() {
     return this->pixelFormat.paletteMask != 0;
 }
 
-u16 GolImgFile::func_8001EB5C() {
+u16 GolImgFile::getBitDepth() {
     return this->pixelFormat.bitDepth;
 }
 
-void GolImgFile::func_8001EB68(GolSurfaceFormat* out) {
+void GolImgFile::getFormat(GolSurfaceFormat* out) {
     *out = this->pixelFormat;
 }
 
-s32 GolImgFile::func_8001EBA0() {
+s32 GolImgFile::getHeight() {
     return this->unk44;
 }
 
-s32 GolImgFile::func_8001EBAC() {
+s32 GolImgFile::getStride() {
     return this->unk48;
 }
 
-s32 GolImgFile::func_8001EBB8() {
+s32 GolImgFile::getWidth() {
     return this->unk40;
 }
 
-s32 GolImgFile::func_8001EBC4() {
+s32 GolImgFile::isOpen() {
     return this->file.state & 1;
 }

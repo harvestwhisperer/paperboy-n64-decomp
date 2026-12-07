@@ -3,35 +3,35 @@
 ## Summary
 - Purpose: base class of the controller devices. Holds up to four listeners, a callback
   (`InputDevice::Callback`), button/axis code maps, key-repeat timing and the device name;
-  turns axis movement into press/release codes (`func_800410E0`), drives key repeat
-  (`func_80041270`), and maps two axes to one of eight directions (`func_80041580`, with atan).
+  turns axis movement into press/release codes (`sendAxisChange__11InputDeviceffUl`), drives key repeat
+  (`updateRepeat__11InputDevicel`), and maps two axes to one of eight directions (`getDirection__11InputDevicell`, with atan).
   Input codes carry the device type in the top nibble (0x1/0x2/0x3 buttons, 0x4 analog).
 - Strings: none.
-- Data owned: `D_80004490` (.rodata: the zeroed `u16[4]` entry returned for an unknown code, a
+- Data owned: `sEmptyCodeName` (.rodata: the zeroed `u16[4]` entry returned for an unknown code, a
   static local of the inline helper `emptyEntry`; scope `static`), `_vt.11InputDevice` (still
   `INCLUDE_RODATA`: `#pragma interface` keeps the compiler from emitting it), four float
-  literals `D_800045D0`-`D_800045DC` (pi, 2pi, pi/8, pi/4; scope `literal`), `D_80076180`
+  literals `D_800045D0`-`D_800045DC` (pi, 2pi, pi/8, pi/4; scope `literal`), `gIdentityCodeMap`
   (.data: the identity code map the constructor fills).
 - Types: `InputDevice`, `InputDevice::Callback` (`include/types/input/input_device.h`), unchanged.
 - Versions: same code in us and pal.
 - Source: paperboy-n64 `src/input/input_device.cpp`, unchanged but for this project's names.
 
 ## Functions (ROM order)
-All 54 match (us and pal); `func_80041D1C` is a free function (`extern "C"`, `tu_41CE0.h`).
+All 54 match (us and pal); `Input_GetCodeType` is a free function (`extern "C"`, `tu_41CE0.h`).
 
 | Function | What | Status |
 |---|---|---|
-| `func_800410E0` | axis value change → press/release of the axis's +/- codes | matching |
-| `func_80041270` | key repeat: re-sends held buttons/axes to the callback | matching |
+| `sendAxisChange__11InputDeviceffUl` | axis value change → press/release of the axis's +/- codes | matching |
+| `updateRepeat__11InputDevicel` | key repeat: re-sends held buttons/axes to the callback | matching |
 | `pakCheck`, `disable`, `enable`, `isActive`, `poll`, `func_800414CC`, `getAxisCount`, `getButtonCount` | small virtuals | matching |
-| `func_800414E4` / `func_80041564` | remove / add a listener | matching |
-| `func_80041580` | direction 0-8 of two axes | matching |
+| `removeListener__11InputDevicePv` / `addListener__11InputDevicePv` | remove / add a listener | matching |
+| `getDirection__11InputDevicell` | direction 0-8 of two axes | matching |
 | `onInput__11InputDevicelll` | restarts the repeat delay on a press | matching |
-| `func_800416F8`, `func_80041770` .. `func_80041988` | repeat mask, code names, maps, name, repeat rates, update | matching |
+| `resetRepeatAxes__11InputDevice`, `getCodeName__11InputDevicel` .. `releaseAllButtons__11InputDevice` | repeat mask, code names, maps, name, repeat rates, update | matching |
 | `disconnect`, `init`, `_._11InputDevice`, `__11InputDevice` | lifecycle | matching |
-| `func_80041C00` .. `func_80041D34` | accessors | matching |
+| `isDirty__11InputDevice` .. `isEnabled__11InputDevice` | accessors | matching |
 
 ## Proposed names
 - `atanf` (tu_E2C0) → `atanf` (tentative: paperboy-n64; called on y/x for an angle).
-- `func_80042804` / `func_8004278C` (tu_42D90): the listener update calls; paperboy-n64 has no
+- `DirectionPad_Tick` / `DirectionPad_OnKeyRepeat` (tu_42D90): the listener update calls; paperboy-n64 has no
   names.

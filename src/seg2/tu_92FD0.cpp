@@ -1,7 +1,7 @@
 #include "common.h"
-#include "types/unk_800B47B0.h"
+#include "types/level_db.h"
 
-void Unk_800B47B0::func_800CABF0() {
+void LevelDb::clearStrings() {
     delete[] unk4;
     delete[] unk8;
     delete[] unkC;
@@ -16,40 +16,40 @@ void Unk_800B47B0::func_800CABF0() {
     unk18 = NULL;
 }
 
-void Unk_800B47B0::func_800CAC90(const char* s) {
+void LevelDb::func_800CAC90(const char* s) {
     unk18 = new char[strlen(s) + 1];
     strcpy(unk18, s);
 }
 
-void Unk_800B47B0::func_800CACDC(const char* s) {
+void LevelDb::func_800CACDC(const char* s) {
     unk14 = new char[strlen(s) + 1];
     strcpy(unk14, s);
 }
 
-void Unk_800B47B0::func_800CAD28(const char* s) {
+void LevelDb::func_800CAD28(const char* s) {
     unk10 = new char[strlen(s) + 1];
     strcpy(unk10, s);
 }
 
-void Unk_800B47B0::func_800CAD74(const char* s) {
+void LevelDb::func_800CAD74(const char* s) {
     unkC = new char[strlen(s) + 1];
     strcpy(unkC, s);
 }
 
-void Unk_800B47B0::func_800CADC0(const char* s) {
+void LevelDb::func_800CADC0(const char* s) {
     unk8 = new char[strlen(s) + 1];
     strcpy(unk8, s);
 }
 
-void Unk_800B47B0::func_800CAE0C(const char* s) {
+void LevelDb::func_800CAE0C(const char* s) {
     unk4 = new char[strlen(s) + 1];
     strcpy(unk4, s);
 }
 
-Unk_800B47B0::~Unk_800B47B0() {
+LevelDb::~LevelDb() {
 }
 
-Unk_800B47B0::Unk_800B47B0() {
+LevelDb::LevelDb() {
     unk0 = 0;
     unk4 = NULL;
     unk8 = NULL;

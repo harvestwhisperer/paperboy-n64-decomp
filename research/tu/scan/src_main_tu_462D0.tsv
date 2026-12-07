@@ -1,18 +1,18 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800456D0	func_800456D0	8					1	0		start
-800456D8	func_800456D8	8	0	0	shared _vt.12Unk_800048D0	-	1	0		no
-800456E0	func_800456E0	8	1	1	shared _vt.12Unk_800048D0	-	1	0		ro-no
-800456E8	func_800456E8	8	0	0	shared _vt.12Unk_800048D0	-	1	0		no
-800456F0	_._12Unk_800048D0	48	1	1	shared _vt.12Unk_800048D0	-	1	0		ro-no
-80045720	__12Unk_800048D0	28	1	1	shared _vt.12Unk_800048D0	-	1	0		ro-no
-8004573C	clearFlag__12Unk_800048D0	8	0	0	-	-	0	0		no
-80045744	getFlag__12Unk_800048D0	12	0	0	-	-	0	0		no
-80045750	getState__12Unk_800048D0	12	1	1	-	-	0	0		open
-8004575C	isInactive__12Unk_800048D0	12	0	0	-	-	0	0		no
-80045768	activate__12Unk_800048D0	12	0	0	-	-	0	0		no
-80045774	setMode15__12Unk_800048D0	12	0	0	-	-	0	0		no
-80045780	setMode19__12Unk_800048D0	12	1	1	-	-	0	0		open
-8004578C	setMode14__12Unk_800048D0	12	0	0	-	-	0	0		no
-80045798	setMode13__12Unk_800048D0	20	0	0	-	-	0	0		no
-800457AC	setMode12__12Unk_800048D0	12	0	0	-	-	0	0		no
-800457B8	reset__12Unk_800048D0		0	0	-	-	0	0		no
+800456D0	deleteFileInfo__14SaveFileSystemP8FileInfo	8					1	0		start
+800456D8	getFileInfo__14SaveFileSystemlP8FileInfo	8	0	0	shared _vt.14SaveFileSystem	-	1	0		no
+800456E0	getFreeBlocks__14SaveFileSystemPl	8	1	1	shared _vt.14SaveFileSystem	-	1	0		ro-no
+800456E8	getFileCounts__14SaveFileSystemPlT1	8	0	0	shared _vt.14SaveFileSystem	-	1	0		no
+800456F0	_._14SaveFileSystem	48	1	1	shared _vt.14SaveFileSystem	-	1	0		ro-no
+80045720	__14SaveFileSystem	28	1	1	shared _vt.14SaveFileSystem	-	1	0		ro-no
+8004573C	clearFlag__14SaveFileSystem	8	0	0	-	-	0	0		no
+80045744	getFlag__14SaveFileSystem	12	0	0	-	-	0	0		no
+80045750	getState__14SaveFileSystem	12	1	1	-	-	0	0		open
+8004575C	isInactive__14SaveFileSystem	12	0	0	-	-	0	0		no
+80045768	activate__14SaveFileSystem	12	0	0	-	-	0	0		no
+80045774	setMode15__14SaveFileSystem	12	0	0	-	-	0	0		no
+80045780	setMode19__14SaveFileSystem	12	1	1	-	-	0	0		open
+8004578C	setMode14__14SaveFileSystem	12	0	0	-	-	0	0		no
+80045798	setMode13__14SaveFileSystem	20	0	0	-	-	0	0		no
+800457AC	setMode12__14SaveFileSystem	12	0	0	-	-	0	0		no
+800457B8	reset__14SaveFileSystem		0	0	-	-	0	0		no

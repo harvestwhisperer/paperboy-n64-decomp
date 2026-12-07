@@ -1,11 +1,11 @@
 #include "common.h"
-#include "types/unk_8011C13C.h"
+#include "types/palette_cycle_record.h"
 
 
-Unk_8011C13C::~Unk_8011C13C() {
+PaletteCycleRecord::~PaletteCycleRecord() {
 }
 
-Unk_8011C13C::Unk_8011C13C() {
+PaletteCycleRecord::PaletteCycleRecord() {
     unk20 = 0;
     unk24 = 0;
     unk28 = 0;

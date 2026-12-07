@@ -2,21 +2,21 @@
 #define SRC_SEG2_TU_9E530_H
 
 #include "common.h"
-#include "types/unk_800B5918.h"
+#include "types/player_input.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 func_800D6B40(s32 code);
-extern Unk_800B5918_Action D_80127790[9];
-extern Unk_800B5918_Button D_80127810[];
-extern u8 D_80127860[16];
-extern u16 D_80127870[16];
-extern u16 D_80127890[16];
-extern u16 D_801278B0[16];
-extern u16 D_801278D0[16];
-extern u16* D_80127938;
-extern u16* D_8012793C;
+s32 PlayerInput_IsHeld(s32 code);
+extern ControlAction gControlActions[9];
+extern ControllerButton gControllerButtons[];
+extern u8 gLayoutSlotGlyphs[16];
+extern u16 gButtonLayoutA[16];
+extern u16 gButtonLayoutB[16];
+extern u16 gButtonLayoutC[16];
+extern u16 gButtonLayoutD[16];
+extern u16* gButtonLayout;
+extern u16* gStickLayout;
 #ifdef __cplusplus
 }
 #endif

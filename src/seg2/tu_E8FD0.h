@@ -5,8 +5,8 @@
 #include "types/render/gol_render_device.h"
 
 extern "C" {
-void func_8012100C(Unk_80024F30* self);
-void func_8012110C(Unk_80024F30* self);
+void func_8012100C(GolTiledSurfaceSet* self);
+void func_8012110C(GolTiledSurfaceSet* self);
 }
 
 #endif

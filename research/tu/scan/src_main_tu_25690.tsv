@@ -1,10 +1,10 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80024A90	addName__12GolNameTablePCcPv	384					2	0		start
-80024C10	func_80024C10	12	1	1	shared D_80001E50	-	0	1		ro-no
-80024C1C	findByValue__12GolNameTablePvPc	100	0	0	shared D_80001E50	shared D_80070B30	0	0		no
-80024C80	findByName__12GolNameTablePCc	284	1	1	shared D_80001E50	shared D_80070B30	0	0		ro-no
-80024D9C	func_80024D9C	56	0	0	shared D_80001E50	shared D_80070B30	0	0		no
-80024DD4	init__12GolNameTableUl	136	0	0	shared D_80001E50	shared D_80070B30	1	1		no
+80024C10	setHeapId__12GolNameTablel	12	1	1	shared D_80001E50	-	0	1		ro-no
+80024C1C	findByValue__12GolNameTablePvPc	100	0	0	shared D_80001E50	shared gNameTableHeapId	0	0		no
+80024C80	findByName__12GolNameTablePCc	284	1	1	shared D_80001E50	shared gNameTableHeapId	0	0		ro-no
+80024D9C	clear__12GolNameTable	56	0	0	shared D_80001E50	shared gNameTableHeapId	0	0		no
+80024DD4	init__12GolNameTableUl	136	0	0	shared D_80001E50	shared gNameTableHeapId	1	1		no
 80024E5C	_._12GolNameTable	80	0	0	align	-	1	0		no
 80024EAC	__12GolNameTable	28	0	0	shared _vt.12GolNameTable	-	1	0		no
 80024EC8	hasEntries__12GolNameTable	12	0	0	-	-	0	0		no

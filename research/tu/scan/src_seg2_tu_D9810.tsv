@@ -1,6 +1,6 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80111430	func_80111430	28					0	0		start
-8011144C	func_8011144C	44	0	0	-	-	0	0		no
-80111478	func_80111478	44	0	0	-	-	0	0		no
-801114A4	_._12Unk_80111504	96	0	0	-	-	0	0		no
-80111504	__12Unk_80111504		0	0	-	-	0	0		no
+80111430	update__16CollisionManagerl	28					0	0		start
+8011144C	shutdown__16CollisionManager	44	0	0	-	-	0	0		no
+80111478	init__16CollisionManager	44	0	0	-	-	0	0		no
+801114A4	_._16CollisionManager	96	0	0	-	-	0	0		no
+80111504	__16CollisionManager		0	0	-	-	0	0		no

@@ -3,15 +3,15 @@
 
 #include "common.h"
 
-class Unk_800F1F80;
-class Unk_800F1B78;
-struct Unk_800C79C0;
+class ObjectRecordList;
+class ObjectRecord;
+struct ObjectDesc;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern Unk_800F1F80* D_801286D0;
-extern s32 D_801286D4;
+extern ObjectRecordList* gObjectRecordList;
+extern s32 gObjectRecordHeap;
 #ifdef __cplusplus
 }
 #endif

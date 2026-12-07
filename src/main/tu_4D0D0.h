@@ -3,12 +3,12 @@
 
 #include "common.h"
 
-class Unk_8004C74C;
+class SfxSetTable;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern Unk_8004C74C* D_80076D40;
+extern SfxSetTable* gSfxSetTable;
 #ifdef __cplusplus
 }
 #endif

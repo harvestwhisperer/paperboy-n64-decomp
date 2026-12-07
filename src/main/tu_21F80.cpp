@@ -3,41 +3,41 @@
 #include "types/gol_bin_parser.h"
 #include "types/gol_model_material_table.h"
 #include "types/gol_material.h"
-#include "types/unk_800400C0.h"
+#include "types/gol_text_parser.h"
 #include "src/main/tu_21F80.h"
 #include "src/main/tu_4BF70.h"
 #include "src/main/tu_7FE0.h"
 
-s32 D_80070B10 = -1;
+s32 gMaterialTableHeap = -1;
 
-void GolModelMaterialTable::func_80021380(GolRenderDevice* ctx, GolFileParser* file) {
+void GolModelMaterialTable::read(GolRenderDevice* ctx, GolFileParser* file) {
     u32 i;
     char nameBuf[8];
     char msgBuf[0x40];
 
     if (this->context) {
-        this->func_80021680();
+        this->free();
     }
     this->context = ctx;
     this->count = file->beginArray();
-    func_8004B3BC(D_80070B10);
+    Heap_PushId(gMaterialTableHeap);
     this->entries = new GolMaterial*[this->count];
     if (this->entries == NULL) {
         __assert("", 0, 0, 0);
     }
-    func_8004B390();
+    Heap_PopId();
     for (i = 0; i < this->count; i++) {
         GolMaterial* entry;
         file->nextToken();
         strncpy(nameBuf, (char*)file->stringValue, 8);
-        entry = this->context->func_800264FC(nameBuf);
+        entry = this->context->findMaterial(nameBuf);
         this->entries[i] = entry;
         if (this->entries[i] != NULL) {
             continue;
         }
         memset(msgBuf, 0, 9);
         strncpy(msgBuf, nameBuf, 8);
-        strcat(msgBuf, D_800019EC);
+        strcat(msgBuf, sMaterialAssignFailed);
         __assert("", 0, 0, 0);
     }
 
@@ -46,27 +46,27 @@ void GolModelMaterialTable::func_80021380(GolRenderDevice* ctx, GolFileParser* f
     }
 }
 
-void GolModelMaterialTable::func_8002151C(s32 value) {
-    D_80070B10 = value;
+void GolModelMaterialTable::setHeap(s32 value) {
+    gMaterialTableHeap = value;
 }
 
-void GolModelMaterialTable::func_80021528(s32 index, GolMaterial* value) {
+void GolModelMaterialTable::setMaterial(s32 index, GolMaterial* value) {
     this->entries[index] = value;
 }
 
-void GolModelMaterialTable::func_8002153C(s32 index, const char* name) {
+void GolModelMaterialTable::setMaterialByName(s32 index, const char* name) {
     char buf[0x40];
 
-    this->entries[index] = this->context->func_800264FC(name);
+    this->entries[index] = this->context->findMaterial(name);
     if (this->entries[index] == NULL) {
         strncpy(buf, name, 8);
         buf[7] = '\0';
-        strcat(buf, D_800019EC);
+        strcat(buf, sMaterialAssignFailed);
         __assert("", 0, 0, 0);
     }
 }
 
-s32 GolModelMaterialTable::func_800215DC(const char* name) {
+s32 GolModelMaterialTable::findMaterial(const char* name) {
     char buf[8];
 
     for (u32 i = 0; i < this->count; i++) {
@@ -83,7 +83,7 @@ s32 GolModelMaterialTable::func_800215DC(const char* name) {
     return -1;
 }
 
-void GolModelMaterialTable::func_80021680() {
+void GolModelMaterialTable::free() {
     if (this->entries) {
         delete[] this->entries;
         this->entries = NULL;
@@ -92,11 +92,11 @@ void GolModelMaterialTable::func_80021680() {
     this->count = 0;
 }
 
-void GolModelMaterialTable::func_800216C0(GolRenderDevice* ctx, const char* path, s32 useBinaryParser) {
+void GolModelMaterialTable::load(GolRenderDevice* ctx, const char* path, s32 useBinaryParser) {
     GolFileParser* file;
 
     if (this->context) {
-        this->func_80021680();
+        this->free();
     }
 
     if (useBinaryParser) {
@@ -106,7 +106,7 @@ void GolModelMaterialTable::func_800216C0(GolRenderDevice* ctx, const char* path
         }
         file->setExtension(".gdb");
     } else {
-        file = new Unk_80001A10();
+        file = new GolMaterialTextParser();
         if (file == NULL) {
             __assert("", 0, 0, 0);
         }
@@ -114,7 +114,7 @@ void GolModelMaterialTable::func_800216C0(GolRenderDevice* ctx, const char* path
 
     file->selectDriver(path);
     file->expectToken(0x27);
-    this->func_80021380(ctx, file);
+    this->read(ctx, file);
     file->close();
 
     if (file != NULL) {
@@ -122,25 +122,25 @@ void GolModelMaterialTable::func_800216C0(GolRenderDevice* ctx, const char* path
     }
 }
 
-INCLUDE_RODATA("src/main/tu_21F80", D_800019EC);
+INCLUDE_RODATA("src/main/tu_21F80", sMaterialAssignFailed);
 
-void GolModelMaterialTable::func_80021808(GolRenderDevice* ctx, u32 count) {
+void GolModelMaterialTable::alloc(GolRenderDevice* ctx, u32 count) {
     if (this->context) {
-        this->func_80021680();
+        this->free();
     }
     this->context = ctx;
     this->count = count;
-    func_8004B3BC(D_80070B10);
+    Heap_PushId(gMaterialTableHeap);
     this->entries = new GolMaterial*[this->count];
     if (this->entries == NULL) {
         __assert("", 0, 0, 0);
     }
-    func_8004B390();
+    Heap_PopId();
     memset(this->entries, 0, this->count * 4);
 }
 
 GolModelMaterialTable::~GolModelMaterialTable() {
-    this->func_80021680();
+    this->free();
 }
 
 GolModelMaterialTable::GolModelMaterialTable() {

@@ -18,14 +18,14 @@ s32 SaveGameFile::close() {
     return r;
 }
 
-s32 SaveGameFile::vfunc18(Unk_800051A0* pakFile, const char* path, s32 openFlags, s32 capacity, s32 length) {
+s32 SaveGameFile::openOnPak(PakFileSystem* pakFile, const char* path, s32 openFlags, s32 capacity, s32 length) {
     this->openFlags = openFlags;
     this->state = 0;
     this->readCursor = 0;
     this->bufferStart = 0;
     this->bufferEnd = 0;
     this->fileOffset = 0;
-    s32 r = this->vfunc17(pakFile, path, length);
+    s32 r = this->openPakFile(pakFile, path, length);
     if (r != 0)
         return r;
     this->state = 1;
@@ -37,9 +37,9 @@ s32 SaveGameFile::vfunc18(Unk_800051A0* pakFile, const char* path, s32 openFlags
         }
         if (capacity != 0) {
             capacity += (capacity & 1);
-            func_8004B3BC(D_80076504);
+            Heap_PushId(gGolStreamHeapId);
             this->buffer = new u8[capacity];
-            func_8004B390();
+            Heap_PopId();
             if (this->buffer == NULL) {
                 this->close();
                 return 4;

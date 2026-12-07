@@ -1,18 +1,18 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8003E980	func_8003E980	12					0	0		start
-8003E98C	func_8003E98C	84	0	0	shared _vt.12Unk_80004090	-	1	0		no
-8003E9E0	func_8003E9E0	28	1	1	shared _vt.12Unk_80004090	-	1	0		ro-no
-8003E9FC	func_8003E9FC	28	0	0	shared _vt.12Unk_80004090	-	1	0		no
-8003EA18	func_8003EA18	68	0	0	shared _vt.12Unk_80004090	-	1	0		no
-8003EA5C	func_8003EA5C	28	0	0	shared _vt.12Unk_80004090	-	0	0		no
-8003EA78	func_8003EA78	104	0	0	shared _vt.12Unk_80004090	-	3	0		no
-8003EAE0	_._12Unk_80004090	84	1	1	shared _vt.12Unk_80004090	-	1	0		ro-no
-8003EB34	__12Unk_80004090	68	0	0	shared _vt.12Unk_80004090	-	1	0		no
-8003EB78	func_8003EB78	28	0	0	shared _vt.12Unk_80004090	-	0	0		no
-8003EB94	func_8003EB94	28	0	0	shared _vt.12Unk_80004090	-	0	0		no
-8003EBB0	func_8003EBB0	28	1	1	shared _vt.12Unk_80004090	-	0	0		ro-no
-8003EBCC	func_8003EBCC	28	0	0	shared _vt.12Unk_80004090	-	1	0		no
-8003EBE8	func_8003EBE8	12	0	0	-	-	0	0		no
-8003EBF4	func_8003EBF4	12	0	0	-	-	0	0		no
-8003EC00	func_8003EC00	8	1	1	-	-	0	0		open
-8003EC08	func_8003EC08		0	0	-	-	0	0		no
+8003E980	getBank__14MusSoundSource	12					0	0		start
+8003E98C	update__14MusSoundSourceP13SoundListener	84	0	0	shared _vt.14MusSoundSource	-	1	0		no
+8003E9E0	isPlaying__14MusSoundSource	28	1	1	shared _vt.14MusSoundSource	-	1	0		ro-no
+8003E9FC	stop__14MusSoundSource	28	0	0	shared _vt.14MusSoundSource	-	1	0		no
+8003EA18	start__14MusSoundSourcel	68	0	0	shared _vt.14MusSoundSource	-	1	0		no
+8003EA5C	releaseVoice__14MusSoundSource	28	0	0	shared _vt.14MusSoundSource	-	0	0		no
+8003EA78	init__14MusSoundSourcel	104	0	0	shared _vt.14MusSoundSource	-	3	0		no
+8003EAE0	_._14MusSoundSource	84	1	1	shared _vt.14MusSoundSource	-	1	0		ro-no
+8003EB34	__14MusSoundSource	68	0	0	shared _vt.14MusSoundSource	-	1	0		no
+8003EB78	resume__14MusSoundSource	28	0	0	shared _vt.14MusSoundSource	-	0	0		no
+8003EB94	pause__14MusSoundSource	28	0	0	shared _vt.14MusSoundSource	-	0	0		no
+8003EBB0	poll__14MusSoundSource	28	1	1	shared _vt.14MusSoundSource	-	0	0		ro-no
+8003EBCC	setPriority__14MusSoundSourcel	28	0	0	shared _vt.14MusSoundSource	-	1	0		no
+8003EBE8	isInUse__14MusSoundSource	12	0	0	-	-	0	0		no
+8003EBF4	setBank__14MusSoundSourceP12MusSoundBank	12	0	0	-	-	0	0		no
+8003EC00	setNext__14MusSoundSourceP14MusSoundSource	8	1	1	-	-	0	0		open
+8003EC08	getNext__14MusSoundSource		0	0	-	-	0	0		no

@@ -1,9 +1,9 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8004C190	func_8004C190	124					0	0		start
-8004C20C	func_8004C20C	56	0	0	-	-	0	0		no
-8004C244	func_8004C244	92	0	0	-	-	0	0		no
-8004C2A0	func_8004C2A0	64	1	1	-	-	0	0		open
-8004C2E0	func_8004C2E0	128	1	1	-	-	0	0		open
-8004C360	func_8004C360	300	1	1	-	-	3	0		open
-8004C48C	_._12Unk_8004C4B0	36	0	0	-	-	0	0		no
-8004C4B0	__12Unk_8004C4B0		1	1	-	-	0	0		open
+8004C190	findEffect__6SfxSetPCc	124					0	0		start
+8004C20C	freeNames__6SfxSet	56	0	0	-	-	0	0		no
+8004C244	setEffectName__6SfxSetPCcUsl	92	0	0	-	-	0	0		no
+8004C2A0	allocateNames__6SfxSetUl	64	1	1	-	-	0	0		open
+8004C2E0	unload__6SfxSet	128	1	1	-	-	0	0		open
+8004C360	load__6SfxSetPCcUc	300	1	1	-	-	3	0		open
+8004C48C	_._6SfxSet	36	0	0	-	-	0	0		no
+8004C4B0	__6SfxSet		1	1	-	-	0	0		open

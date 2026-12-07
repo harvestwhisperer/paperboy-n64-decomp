@@ -1,8 +1,8 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8004D7C0	func_8004D7C0	328					0	0		start
-8004D908	func_8004D908	228	0	0	-	-	0	0		no
-8004D9EC	func_8004D9EC	124	0	0	-	-	0	0		no
-8004DA68	func_8004DA68	164	0	0	-	-	0	0		no
-8004DB0C	func_8004DB0C	12	0	0	-	-	0	0		no
-8004DB18	_._12Unk_8004DB44	44	0	0	-	-	0	0		no
-8004DB44	func_8004DB44		0	0	-	-	0	0		no
+8004D7C0	get__11SfxBankListPCc	328					0	0		start
+8004D908	load__11SfxBankListPCc	228	0	0	-	-	0	0		no
+8004D9EC	grow__11SfxBankList	124	0	0	-	-	0	0		no
+8004DA68	releaseAll__11SfxBankList	164	0	0	-	-	0	0		no
+8004DB0C	activate__11SfxBankList	12	0	0	-	-	0	0		no
+8004DB18	_._11SfxBankList	44	0	0	-	-	0	0		no
+8004DB44	__11SfxBankList		0	0	-	-	0	0		no

@@ -2,65 +2,65 @@
 # rodata: 10 labels 80129730-80129A60
 # data: 1 labels 801481A0-801481B0
 # table D_80129940 (tu_F5C80, 21 ptrs): func_80131400  + elsewhere tu_40CC0:5 tu_43DD0:8 tu_46B40:1 tu_49630:6
-# table _vt.12Unk_801299F0 (tu_F5C80, 13 ptrs): func_80130EE0 func_80130E8C func_80130E2C func_80130DCC func_80130D6C func_80130D0C func_80130CAC func_80130C4C func_80130BEC func_80130B8C func_80130B2C func_80130ACC _._12Unk_801299F0
+# table _vt.11CinemaScene (tu_F5C80, 13 ptrs): onEventStart__11CinemaSceneP5MovieP10MovieEventT2 onEventStop__11CinemaSceneP5MovieP10MovieEventT2 onCameraStart__11CinemaSceneP5MovieP10MovieEventP16MovieCameraEvent onCameraStop__11CinemaSceneP5MovieP10MovieEventP16MovieCameraEvent onModelStart__11CinemaSceneP5MovieP10MovieEventP15MovieModelEvent onModelStop__11CinemaSceneP5MovieP10MovieEventP15MovieModelEvent onPlacementStart__11CinemaSceneP5MovieP10MovieEventP19MoviePlacementEvent onPlacementStop__11CinemaSceneP5MovieP10MovieEventP19MoviePlacementEvent onAmbientStart__11CinemaSceneP5MovieP10MovieEventP17MovieAmbientEvent onAmbientStop__11CinemaSceneP5MovieP10MovieEventP17MovieAmbientEvent onLightStart__11CinemaSceneP5MovieP10MovieEventP15MovieLightEvent onLightStop__11CinemaSceneP5MovieP10MovieEventP15MovieLightEvent _._11CinemaScene
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | __12Unk_801299F0 | 8012D950 | 0xD8 | - | - | tu_88A80:1 | func_8012DB5C | tu_25690 tu_3D300 | 1 | - | - | -
-no | _._12Unk_801299F0 | 8012DA28 | 0x134 | - | - | tbl:_vt.12Unk_801299F0 | func_8012E22C | tu_25690 tu_4BF70 | 1 | - | - | -
-no | func_8012DB5C | 8012DB5C | 0xF4 | - | __12Unk_801299F0 func_8012E22C | - | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_801299F0 da:- | func_8012DC50 | 8012DC50 | 0x5DC | - | - | tu_88A80:1 | func_8012E22C func_8012E984 func_8012EBA4 func_8012ED88 func_8012EEAC func_8012F050 func_8012F1B8 func_8012F320 func_8012F4E8 func_8012F6B0 func_8012F878 func_8012FA40 func_8012FC5C func_8012FE28 func_8012FFFC func_80130F34 func_80130F98 func_80131000 func_801310D8 func_801311B0 func_80131254 | _op_vdel _op_vnew libc string tu_40D10 tu_43DD0 tu_46B40 tu_4BF70 | 4: .ceb ||  | - | - | -
-no | func_8012E22C | 8012E22C | 0x758 | - | _._12Unk_801299F0 func_8012DC50 | - | func_8012DB5C | _op_vdel tu_25690 tu_FC500 | 0 | - | - | -
-no | func_8012E984 | 8012E984 | 0x220 | - | func_8012DC50 | - | - | _op_vnew libc tu_10FA40 tu_46B40 tu_4BF70 tu_FD0A0 | 1 | D_801481A0 | - | -
-no | func_8012EBA4 | 8012EBA4 | 0x1E4 | - | func_8012DC50 | - | - | _op_vnew libc tu_465A0 tu_46B40 tu_4BF70 | 2: .srf | D_801481A0 | - | -
-no | func_8012ED88 | 8012ED88 | 0x124 | - | func_8012DC50 | - | - | _op_vdel libc tu_465A0 | 2: Unable to open:  | - | - | -
-no | func_8012EEAC | 8012EEAC | 0x1A4 | - | func_8012DC50 | - | - | _op_vnew libc tu_46B40 tu_4BF70 | 1 | D_801481A0 | - | -
-ro-no ro:shared D_80129730 da:shared D_801481A0 | func_8012F050 | 8012F050 | 0x168 | - | func_8012DC50 | - | - | _op_vnew libc tu_46B40 tu_4BF70 | 1 | D_801481A0 | - | -
-no | func_8012F1B8 | 8012F1B8 | 0x168 | - | func_8012DC50 | - | - | _op_vnew libc tu_46B40 tu_4BF70 | 1 | D_801481A0 | - | -
-ro-no ro:shared D_80129730 da:shared D_801481A0 | func_8012F320 | 8012F320 | 0x1C8 | - | func_8012DC50 | - | - | _op_vnew libc tu_25690 tu_46B40 tu_4BF70 tu_FBD10 | 1 | D_801481A0 | - | -
-no | func_8012F4E8 | 8012F4E8 | 0x1C8 | - | func_8012DC50 | - | - | _op_vnew libc tu_25690 tu_46B40 tu_4BF70 tu_FA860 | 1 | D_801481A0 | - | -
-ro-no ro:shared D_80129730 da:shared D_801481A0 | func_8012F6B0 | 8012F6B0 | 0x1C8 | - | func_8012DC50 | - | - | _op_vnew libc tu_25690 tu_46B40 tu_4BF70 tu_FAC90 | 1 | D_801481A0 | - | -
-no | func_8012F878 | 8012F878 | 0x1C8 | - | func_8012DC50 | - | - | _op_vnew libc tu_25690 tu_46B40 tu_4BF70 tu_FA220 | 1 | D_801481A0 | - | -
-ro-no ro:shared D_80129730 da:shared D_801481A0 | func_8012FA40 | 8012FA40 | 0x21C | - | func_8012DC50 | - | - | _op_vnew libc tu_25690 tu_46B40 tu_4BF70 tu_FB9B0 tu_FC500 | 1 | D_801481A0 | - | -
-no | func_8012FC5C | 8012FC5C | 0x1CC | - | func_8012DC50 | - | - | _op_vnew libc tu_25690 tu_46B40 tu_4BF70 tu_FB4B0 | 1 | D_801481A0 | - | -
-no | func_8012FE28 | 8012FE28 | 0x1D4 | - | func_8012DC50 | - | - | _op_vnew libc tu_25690 tu_46B40 tu_4BF70 tu_F9800 | 1 | D_801481A0 | - | -
-no | func_8012FFFC | 8012FFFC | 0x390 | - | func_8012DC50 | - | - | _op_vnew libc tu_25690 tu_46B40 tu_4BF70 tu_F5430 | 3: : Unable to find effect ||  | D_801481A0 | - | -
-no | func_8013038C | 8013038C | 0x1D8 | - | - | tu_88A80:1 | - | tu_F9800 tu_FA220 tu_FA860 tu_FAC90 tu_FBD10 tu_FC500 tu_FD0A0 | 1 | - | - | -
-no | func_80130564 | 80130564 | 0x178 | - | func_80130A4C | - | - | tu_E2C0 | 0 | - | - | -
-no | func_801306DC | 801306DC | 0x170 | - | - | - | - | - | 0 | - | - | -
-no | func_8013084C | 8013084C | 0xC | - | - | tu_885D0:1 | - | - | 0 | D_801481A0 | - | -
-no | func_80130858 | 80130858 | 0x30 | - | - | tu_FB4B0:1 | - | - | 0 | - | - | -
-no | func_80130888 | 80130888 | 0x20 | - | - | tu_F5430:1 | - | tu_10A650 | 0 | - | - | -
-no | func_801308A8 | 801308A8 | 0x20 | - | - | tu_F5430:1 | - | tu_10A650 | 0 | - | - | -
-no | func_801308C8 | 801308C8 | 0x20 | - | - | tu_F5430:1 | - | tu_10A650 | 0 | - | - | -
-no | func_801308E8 | 801308E8 | 0xEC | - | - | tu_88A80:1 | - | tu_F9800 tu_FC500 | 0 | - | - | -
-no | func_801309D4 | 801309D4 | 0x78 | - | - | tu_88A80:1 | - | tu_FD0A0 | 0 | - | - | -
-no | func_80130A4C | 80130A4C | 0x80 | - | - | tu_88A80:1 | func_80130564 | tu_FD0A0 | 0 | - | - | -
-no | func_80130ACC | 80130ACC | 0x60 | - | - | tbl:_vt.12Unk_801299F0 | - | tu_25690 tu_F5430 | 0 | - | - | -
-no | func_80130B2C | 80130B2C | 0x60 | - | - | tbl:_vt.12Unk_801299F0 | - | tu_25690 tu_F5430 | 0 | - | - | -
-no | func_80130B8C | 80130B8C | 0x60 | - | - | tbl:_vt.12Unk_801299F0 | - | tu_25690 tu_F5430 | 0 | - | - | -
-no | func_80130BEC | 80130BEC | 0x60 | - | - | tbl:_vt.12Unk_801299F0 | - | tu_25690 tu_F5430 | 0 | - | - | -
-no | func_80130C4C | 80130C4C | 0x60 | - | - | tbl:_vt.12Unk_801299F0 | - | tu_25690 tu_F5430 | 0 | - | - | -
-no | func_80130CAC | 80130CAC | 0x60 | - | - | tbl:_vt.12Unk_801299F0 | - | tu_25690 tu_F5430 | 0 | - | - | -
-no | func_80130D0C | 80130D0C | 0x60 | - | - | tbl:_vt.12Unk_801299F0 | - | tu_25690 tu_F5430 | 0 | - | - | -
-no | func_80130D6C | 80130D6C | 0x60 | - | - | tbl:_vt.12Unk_801299F0 | - | tu_25690 tu_F5430 | 0 | - | - | -
-no | func_80130DCC | 80130DCC | 0x60 | - | - | tbl:_vt.12Unk_801299F0 | - | tu_25690 tu_F5430 | 0 | - | - | -
-no | func_80130E2C | 80130E2C | 0x60 | - | - | tbl:_vt.12Unk_801299F0 | - | tu_25690 tu_F5430 | 0 | - | - | -
-no | func_80130E8C | 80130E8C | 0x54 | - | - | tbl:_vt.12Unk_801299F0 | - | tu_25690 tu_F5430 | 0 | - | - | -
-ro-no ro:shared D_80129730 da:- | func_80130EE0 | 80130EE0 | 0x54 | - | - | tbl:_vt.12Unk_801299F0 | - | tu_25690 tu_F5430 | 0 | - | - | -
-no | func_80130F34 | 80130F34 | 0x64 | - | func_8012DC50 | - | - | tu_F9800 | 0 | - | - | -
-no | func_80130F98 | 80130F98 | 0x68 | - | func_8012DC50 | - | - | tu_FB4B0 | 0 | - | - | -
-ro-no ro:shared D_80129730 da:- | func_80131000 | 80131000 | 0xD8 | - | func_8012DC50 | - | - | _op_vdel | 0 | - | - | -
-no | func_801310D8 | 801310D8 | 0xD8 | - | func_8012DC50 | - | - | _op_vdel | 0 | - | - | -
-ro-no ro:shared D_80129730 da:- | func_801311B0 | 801311B0 | 0xA4 | - | func_8012DC50 | - | - | _op_vdel | 0 | - | - | -
-no | func_80131254 | 80131254 | 0x100 | - | func_8012DC50 | - | - | _op_vdel tu_FD0A0 | 0 | - | - | -
-no | func_80131354 | 80131354 | 0xAC | - | - | - | - | _op_vdel _op_vnew libc string tu_43DD0 | 1 | - | - | -
+START | __11CinemaScene | 8012D950 | 0xD8 | - | - | tu_88A80:1 | clearFields__11CinemaScene | tu_25690 tu_3D300 | 1 | - | - | -
+no | _._11CinemaScene | 8012DA28 | 0x134 | - | - | tbl:_vt.11CinemaScene | release__11CinemaScene | tu_25690 tu_4BF70 | 1 | - | - | -
+no | clearFields__11CinemaScene | 8012DB5C | 0xF4 | - | __11CinemaScene release__11CinemaScene | - | - | - | 0 | - | - | -
+ro-no ro:shared _vt.11CinemaScene da:- | load__11CinemaSceneP11N64PlatformP15GolRenderDeviceP11AudioDriverP11GolMovieSetPCcl | 8012DC50 | 0x5DC | - | - | tu_88A80:1 | release__11CinemaScene readEmbSets__11CinemaSceneP13GolFileParser readStringTables__11CinemaSceneP13GolFileParser loadStringTables__11CinemaScene readSoundBanks__11CinemaSceneP13GolFileParser readFonts__11CinemaSceneP13GolFileParser readImageSets__11CinemaSceneP13GolFileParser readColorRamps__11CinemaSceneP13GolFileParser readSounds__11CinemaSceneP13GolFileParser readPositionalSounds__11CinemaSceneP13GolFileParser readParticles__11CinemaSceneP13GolFileParser readFades__11CinemaSceneP13GolFileParser readTexts__11CinemaSceneP13GolFileParser readImages__11CinemaSceneP13GolFileParser readEffects__11CinemaSceneP13GolFileParserlPUlPP12CinemaEffectP12GolNameTable bindImages__11CinemaScene bindTexts__11CinemaScene loadImageSets__11CinemaScenel loadFonts__11CinemaScenel loadSoundBanks__11CinemaScene loadEmbSets__11CinemaScenel | _op_vdel _op_vnew libc string tu_40D10 tu_43DD0 tu_46B40 tu_4BF70 | 4: .ceb ||  | - | - | -
+no | release__11CinemaScene | 8012E22C | 0x758 | - | _._11CinemaScene load__11CinemaSceneP11N64PlatformP15GolRenderDeviceP11AudioDriverP11GolMovieSetPCcl | - | clearFields__11CinemaScene | _op_vdel tu_25690 tu_FC500 | 0 | - | - | -
+no | readEmbSets__11CinemaSceneP13GolFileParser | 8012E984 | 0x220 | - | load__11CinemaSceneP11N64PlatformP15GolRenderDeviceP11AudioDriverP11GolMovieSetPCcl | - | - | _op_vnew libc tu_10FA40 tu_46B40 tu_4BF70 tu_FD0A0 | 1 | gCinemaSceneHeapId | - | -
+no | readStringTables__11CinemaSceneP13GolFileParser | 8012EBA4 | 0x1E4 | - | load__11CinemaSceneP11N64PlatformP15GolRenderDeviceP11AudioDriverP11GolMovieSetPCcl | - | - | _op_vnew libc tu_465A0 tu_46B40 tu_4BF70 | 2: .srf | gCinemaSceneHeapId | - | -
+no | loadStringTables__11CinemaScene | 8012ED88 | 0x124 | - | load__11CinemaSceneP11N64PlatformP15GolRenderDeviceP11AudioDriverP11GolMovieSetPCcl | - | - | _op_vdel libc tu_465A0 | 2: Unable to open:  | - | - | -
+no | readSoundBanks__11CinemaSceneP13GolFileParser | 8012EEAC | 0x1A4 | - | load__11CinemaSceneP11N64PlatformP15GolRenderDeviceP11AudioDriverP11GolMovieSetPCcl | - | - | _op_vnew libc tu_46B40 tu_4BF70 | 1 | gCinemaSceneHeapId | - | -
+ro-no ro:shared D_80129730 da:shared gCinemaSceneHeapId | readFonts__11CinemaSceneP13GolFileParser | 8012F050 | 0x168 | - | load__11CinemaSceneP11N64PlatformP15GolRenderDeviceP11AudioDriverP11GolMovieSetPCcl | - | - | _op_vnew libc tu_46B40 tu_4BF70 | 1 | gCinemaSceneHeapId | - | -
+no | readImageSets__11CinemaSceneP13GolFileParser | 8012F1B8 | 0x168 | - | load__11CinemaSceneP11N64PlatformP15GolRenderDeviceP11AudioDriverP11GolMovieSetPCcl | - | - | _op_vnew libc tu_46B40 tu_4BF70 | 1 | gCinemaSceneHeapId | - | -
+ro-no ro:shared D_80129730 da:shared gCinemaSceneHeapId | readColorRamps__11CinemaSceneP13GolFileParser | 8012F320 | 0x1C8 | - | load__11CinemaSceneP11N64PlatformP15GolRenderDeviceP11AudioDriverP11GolMovieSetPCcl | - | - | _op_vnew libc tu_25690 tu_46B40 tu_4BF70 tu_FBD10 | 1 | gCinemaSceneHeapId | - | -
+no | readSounds__11CinemaSceneP13GolFileParser | 8012F4E8 | 0x1C8 | - | load__11CinemaSceneP11N64PlatformP15GolRenderDeviceP11AudioDriverP11GolMovieSetPCcl | - | - | _op_vnew libc tu_25690 tu_46B40 tu_4BF70 tu_FA860 | 1 | gCinemaSceneHeapId | - | -
+ro-no ro:shared D_80129730 da:shared gCinemaSceneHeapId | readPositionalSounds__11CinemaSceneP13GolFileParser | 8012F6B0 | 0x1C8 | - | load__11CinemaSceneP11N64PlatformP15GolRenderDeviceP11AudioDriverP11GolMovieSetPCcl | - | - | _op_vnew libc tu_25690 tu_46B40 tu_4BF70 tu_FAC90 | 1 | gCinemaSceneHeapId | - | -
+no | readParticles__11CinemaSceneP13GolFileParser | 8012F878 | 0x1C8 | - | load__11CinemaSceneP11N64PlatformP15GolRenderDeviceP11AudioDriverP11GolMovieSetPCcl | - | - | _op_vnew libc tu_25690 tu_46B40 tu_4BF70 tu_FA220 | 1 | gCinemaSceneHeapId | - | -
+ro-no ro:shared D_80129730 da:shared gCinemaSceneHeapId | readFades__11CinemaSceneP13GolFileParser | 8012FA40 | 0x21C | - | load__11CinemaSceneP11N64PlatformP15GolRenderDeviceP11AudioDriverP11GolMovieSetPCcl | - | - | _op_vnew libc tu_25690 tu_46B40 tu_4BF70 tu_FB9B0 tu_FC500 | 1 | gCinemaSceneHeapId | - | -
+no | readTexts__11CinemaSceneP13GolFileParser | 8012FC5C | 0x1CC | - | load__11CinemaSceneP11N64PlatformP15GolRenderDeviceP11AudioDriverP11GolMovieSetPCcl | - | - | _op_vnew libc tu_25690 tu_46B40 tu_4BF70 tu_FB4B0 | 1 | gCinemaSceneHeapId | - | -
+no | readImages__11CinemaSceneP13GolFileParser | 8012FE28 | 0x1D4 | - | load__11CinemaSceneP11N64PlatformP15GolRenderDeviceP11AudioDriverP11GolMovieSetPCcl | - | - | _op_vnew libc tu_25690 tu_46B40 tu_4BF70 tu_F9800 | 1 | gCinemaSceneHeapId | - | -
+no | readEffects__11CinemaSceneP13GolFileParserlPUlPP12CinemaEffectP12GolNameTable | 8012FFFC | 0x390 | - | load__11CinemaSceneP11N64PlatformP15GolRenderDeviceP11AudioDriverP11GolMovieSetPCcl | - | - | _op_vnew libc tu_25690 tu_46B40 tu_4BF70 tu_F5430 | 3: : Unable to find effect ||  | gCinemaSceneHeapId | - | -
+no | update__11CinemaScenel | 8013038C | 0x1D8 | - | - | tu_88A80:1 | - | tu_F9800 tu_FA220 tu_FA860 tu_FAC90 tu_FBD10 tu_FC500 tu_FD0A0 | 1 | - | - | -
+no | placeListener__11CinemaSceneP13GolCameraBase | 80130564 | 0x178 | - | drawEffectsLate__11CinemaSceneP15GolRenderDevice | - | - | tu_E2C0 | 0 | - | - | -
+no | stopElements__11CinemaScene | 801306DC | 0x170 | - | - | - | - | - | 0 | - | - | -
+no | CinemaScene_SetHeapId | 8013084C | 0xC | - | - | tu_885D0:1 | - | - | 0 | gCinemaSceneHeapId | - | -
+no | getStringTable__11CinemaSceneUl | 80130858 | 0x30 | - | - | tu_FB4B0:1 | - | - | 0 | - | - | -
+no | findBspModel__11CinemaScenePCc | 80130888 | 0x20 | - | - | tu_F5430:1 | - | tu_10A650 | 0 | - | - | -
+no | findJointedModel__11CinemaScenePCc | 801308A8 | 0x20 | - | - | tu_F5430:1 | - | tu_10A650 | 0 | - | - | -
+no | findModel__11CinemaScenePCc | 801308C8 | 0x20 | - | - | tu_F5430:1 | - | tu_10A650 | 0 | - | - | -
+no | drawScreen__11CinemaSceneP15GolRenderDevice | 801308E8 | 0xEC | - | - | tu_88A80:1 | - | tu_F9800 tu_FC500 | 0 | - | - | -
+no | drawEffects__11CinemaSceneP15GolRenderDevice | 801309D4 | 0x78 | - | - | tu_88A80:1 | - | tu_FD0A0 | 0 | - | - | -
+no | drawEffectsLate__11CinemaSceneP15GolRenderDevice | 80130A4C | 0x80 | - | - | tu_88A80:1 | placeListener__11CinemaSceneP13GolCameraBase | tu_FD0A0 | 0 | - | - | -
+no | onLightStop__11CinemaSceneP5MovieP10MovieEventP15MovieLightEvent | 80130ACC | 0x60 | - | - | tbl:_vt.11CinemaScene | - | tu_25690 tu_F5430 | 0 | - | - | -
+no | onLightStart__11CinemaSceneP5MovieP10MovieEventP15MovieLightEvent | 80130B2C | 0x60 | - | - | tbl:_vt.11CinemaScene | - | tu_25690 tu_F5430 | 0 | - | - | -
+no | onAmbientStop__11CinemaSceneP5MovieP10MovieEventP17MovieAmbientEvent | 80130B8C | 0x60 | - | - | tbl:_vt.11CinemaScene | - | tu_25690 tu_F5430 | 0 | - | - | -
+no | onAmbientStart__11CinemaSceneP5MovieP10MovieEventP17MovieAmbientEvent | 80130BEC | 0x60 | - | - | tbl:_vt.11CinemaScene | - | tu_25690 tu_F5430 | 0 | - | - | -
+no | onPlacementStop__11CinemaSceneP5MovieP10MovieEventP19MoviePlacementEvent | 80130C4C | 0x60 | - | - | tbl:_vt.11CinemaScene | - | tu_25690 tu_F5430 | 0 | - | - | -
+no | onPlacementStart__11CinemaSceneP5MovieP10MovieEventP19MoviePlacementEvent | 80130CAC | 0x60 | - | - | tbl:_vt.11CinemaScene | - | tu_25690 tu_F5430 | 0 | - | - | -
+no | onModelStop__11CinemaSceneP5MovieP10MovieEventP15MovieModelEvent | 80130D0C | 0x60 | - | - | tbl:_vt.11CinemaScene | - | tu_25690 tu_F5430 | 0 | - | - | -
+no | onModelStart__11CinemaSceneP5MovieP10MovieEventP15MovieModelEvent | 80130D6C | 0x60 | - | - | tbl:_vt.11CinemaScene | - | tu_25690 tu_F5430 | 0 | - | - | -
+no | onCameraStop__11CinemaSceneP5MovieP10MovieEventP16MovieCameraEvent | 80130DCC | 0x60 | - | - | tbl:_vt.11CinemaScene | - | tu_25690 tu_F5430 | 0 | - | - | -
+no | onCameraStart__11CinemaSceneP5MovieP10MovieEventP16MovieCameraEvent | 80130E2C | 0x60 | - | - | tbl:_vt.11CinemaScene | - | tu_25690 tu_F5430 | 0 | - | - | -
+no | onEventStop__11CinemaSceneP5MovieP10MovieEventT2 | 80130E8C | 0x54 | - | - | tbl:_vt.11CinemaScene | - | tu_25690 tu_F5430 | 0 | - | - | -
+ro-no ro:shared D_80129730 da:- | onEventStart__11CinemaSceneP5MovieP10MovieEventT2 | 80130EE0 | 0x54 | - | - | tbl:_vt.11CinemaScene | - | tu_25690 tu_F5430 | 0 | - | - | -
+no | bindImages__11CinemaScene | 80130F34 | 0x64 | - | load__11CinemaSceneP11N64PlatformP15GolRenderDeviceP11AudioDriverP11GolMovieSetPCcl | - | - | tu_F9800 | 0 | - | - | -
+no | bindTexts__11CinemaScene | 80130F98 | 0x68 | - | load__11CinemaSceneP11N64PlatformP15GolRenderDeviceP11AudioDriverP11GolMovieSetPCcl | - | - | tu_FB4B0 | 0 | - | - | -
+ro-no ro:shared D_80129730 da:- | loadImageSets__11CinemaScenel | 80131000 | 0xD8 | - | load__11CinemaSceneP11N64PlatformP15GolRenderDeviceP11AudioDriverP11GolMovieSetPCcl | - | - | _op_vdel | 0 | - | - | -
+no | loadFonts__11CinemaScenel | 801310D8 | 0xD8 | - | load__11CinemaSceneP11N64PlatformP15GolRenderDeviceP11AudioDriverP11GolMovieSetPCcl | - | - | _op_vdel | 0 | - | - | -
+ro-no ro:shared D_80129730 da:- | loadSoundBanks__11CinemaScene | 801311B0 | 0xA4 | - | load__11CinemaSceneP11N64PlatformP15GolRenderDeviceP11AudioDriverP11GolMovieSetPCcl | - | - | _op_vdel | 0 | - | - | -
+no | loadEmbSets__11CinemaScenel | 80131254 | 0x100 | - | load__11CinemaSceneP11N64PlatformP15GolRenderDeviceP11AudioDriverP11GolMovieSetPCcl | - | - | _op_vdel tu_FD0A0 | 0 | - | - | -
+no | fileExists__11CinemaScenePCcT1 | 80131354 | 0xAC | - | - | - | - | _op_vdel _op_vnew libc string tu_43DD0 | 1 | - | - | -
 ro-no ro:shared D_80129940 da:- | func_80131400 | 80131400 | 0x1C | - | - | tbl:D_80129940 | - | tu_46B40 | 0 | - | - | 19: tu_10A650 tu_10B520 tu_10FA40 tu_11B40 tu_17910 tu_21010
-no | func_8013141C | 8013141C | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_25B30
-no | func_80131428 | 80131428 | 0x8 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_80131430 | 80131430 | 0xC | - | - | - | - | - | 0 | - | - | -
-no | func_8013143C | 8013143C | 0x1C | - | - | - | - | tu_25690 | 0 | - | - | -
-no | func_80131458 | 80131458 | 0x28 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_80131480 | 80131480 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_10B520 tu_94AA0 tu_D260
-no | func_8013148C | 8013148C | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_10B520 tu_94AA0 tu_A2C70 tu_BFF50 tu_D260
-no | func_80131498 | 80131498 | 0x18 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_801314B0 | 801314B0 | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_94AA0
-no | func_801314BC | 801314BC | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_27750 tu_313F0 tu_49D50 tu_E5AB0 tu_E7550
+no | getTextCount__11CinemaScene | 8013141C | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_25B30
+no | setStringTable0__11CinemaSceneP14GolStringTable | 80131428 | 0x8 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | getStringTable0__11CinemaScene | 80131430 | 0xC | - | - | - | - | - | 0 | - | - | -
+no | findText__11CinemaScenePCc | 8013143C | 0x1C | - | - | - | - | tu_25690 | 0 | - | - | -
+no | getEmbSet__11CinemaSceneUl | 80131458 | 0x28 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | getEmbSetCount__11CinemaScene | 80131480 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_10B520 tu_94AA0 tu_D260
+no | getStringTableCount__11CinemaScene | 8013148C | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_10B520 tu_94AA0 tu_A2C70 tu_BFF50 tu_D260
+no | getSoundBank__11CinemaSceneUl | 80131498 | 0x18 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | getSoundBankCount__11CinemaScene | 801314B0 | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_94AA0
+no | isLoaded__11CinemaScene | 801314BC | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_27750 tu_313F0 tu_49D50 tu_E5AB0 tu_E7550

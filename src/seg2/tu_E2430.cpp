@@ -1,15 +1,15 @@
 #include "common.h"
-#include "types/unk_800BC880.h"
-#include "types/unk_800B8BC8.h"
-#include "types/unk_800BC580.h"
-#include "types/unk_800C87D8.h"
-#include "types/unk_80002BC8.h"
-#include "types/unk_8011C13C.h"
-#include "types/unk_800023D0.h"
+#include "types/palette_cycle_effect.h"
+#include "types/game_object.h"
+#include "types/world_object.h"
+#include "types/track_obj.h"
+#include "types/n64_material_set.h"
+#include "types/palette_cycle_record.h"
+#include "types/gol_texture_set.h"
 #include "types/gol_surface.h"
 
 // Moves palette entries first+1..last down one place and the first to the end.
-void Unk_800BC880::func_8011A050() {
+void PaletteCycleEffect::cycle() {
     ColorRGBA colors[256];
     ColorRGBA tmp;
     GolPaletteBase* palette;
@@ -18,48 +18,48 @@ void Unk_800BC880::func_8011A050() {
     if (unk1C == 0 || enabled == 0 || surface == NULL) {
         return;
     }
-    palette = surface->vfunc8();
+    palette = surface->getPalette();
     if (palette == NULL) {
         return;
     }
-    palette->vfunc1((u8*)colors, 0, last + 1);
+    palette->getEntries((u8*)colors, 0, last + 1);
     tmp = colors[first];
     for (i = first; i < (u32)last; i++) {
         colors[i] = colors[i + 1];
     }
     colors[last] = tmp;
-    palette->vfunc2(colors, 0, last + 1);
+    palette->setEntries(colors, 0, last + 1);
 }
 
-void Unk_800BC880::vfunc12() {
-    Unk_800BC6D0::vfunc12();
+void PaletteCycleEffect::releaseResource() {
+    Effect::releaseResource();
 }
 
-void Unk_800BC880::vfunc11(Unk_800CAA20* handle) {
-    Unk_800BC6D0::vfunc11(handle);
+void PaletteCycleEffect::takeResource(Unk_800CAA20* handle) {
+    Effect::takeResource(handle);
 }
 
-void Unk_800BC880::vfunc10() {
-    Unk_800BC6D0::vfunc10();
+void PaletteCycleEffect::deactivate() {
+    Effect::deactivate();
 }
 
-void Unk_800BC880::vfunc9() {
-    Unk_800BC6D0::vfunc9();
+void PaletteCycleEffect::activate() {
+    Effect::activate();
 }
 
-s32 Unk_800BC880::vfunc4() {
-    Unk_800BC6D0::vfunc4();
+s32 PaletteCycleEffect::draw() {
+    Effect::draw();
     return 0;
 }
 
-s32 Unk_800BC880::vfunc3(s32 dt) {
+s32 PaletteCycleEffect::update(s32 dt) {
     if (next != NULL) {
-        next->vfunc3(dt);
+        next->update(dt);
     }
     if (unk1C != 0 && enabled != 0) {
         if (period != 0) {
             for (elapsed += dt; period < elapsed; elapsed -= period) {
-                func_8011A050();
+                cycle();
             }
         } else {
             elapsed = 0;
@@ -68,12 +68,12 @@ s32 Unk_800BC880::vfunc3(s32 dt) {
     return 0;
 }
 
-void Unk_800BC880::vfunc2() {
-    Unk_800BC6D0::vfunc2();
+void PaletteCycleEffect::release() {
+    Effect::release();
 }
 
-void Unk_800BC880::vfunc6(s32 type, Unk_800B8BC8* owner, Unk_8011AFC4* record) {
-    Unk_8011C13C* rec = (Unk_8011C13C*)record;
+void PaletteCycleEffect::setup(s32 type, GameObject* owner, EffectRecord* record) {
+    PaletteCycleRecord* rec = (PaletteCycleRecord*)record;
     GolMaterial* mat;
 
     first = rec->unk20;
@@ -81,8 +81,8 @@ void Unk_800BC880::vfunc6(s32 type, Unk_800B8BC8* owner, Unk_8011AFC4* record) {
     last = rec->unk24;
     rate = rec->unk28;
     period = 1000 / rate;
-    Unk_800BC6D0::vfunc6(type, owner, record);
-    mat = owner->obj->obj->materials->vfunc11(texture);
+    Effect::setup(type, owner, record);
+    mat = owner->obj->obj->materials->getMaterial(texture);
     if (mat != NULL) {
         surface = mat->texture;
     } else {
@@ -90,22 +90,22 @@ void Unk_800BC880::vfunc6(s32 type, Unk_800B8BC8* owner, Unk_8011AFC4* record) {
     }
 }
 
-INCLUDE_RODATA("src/seg2/tu_E2430", _vt.12Unk_800BC880);
+INCLUDE_RODATA("src/seg2/tu_E2430", _vt.18PaletteCycleEffect);
 
 
-Unk_800BC880::~Unk_800BC880() {
+PaletteCycleEffect::~PaletteCycleEffect() {
 }
 
 
-Unk_800BC880::Unk_800BC880() {
+PaletteCycleEffect::PaletteCycleEffect() {
     elapsed = 0;
     enabled = 1;
 }
 
-void Unk_800BC880::vfunc8() {
+void PaletteCycleEffect::disable() {
     enabled = 0;
 }
 
-void Unk_800BC880::vfunc7() {
+void PaletteCycleEffect::enable() {
     enabled = 1;
 }

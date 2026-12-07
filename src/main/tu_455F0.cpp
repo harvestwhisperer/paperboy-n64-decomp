@@ -87,48 +87,48 @@ void GolDirEntry::load(GolStream* io) {  // differs: `this` in $s2, not $s3; 15 
     }
     s32 offset = this->offset;
 
-    if (io->readAt(offset, D_800AE780, 4, &bytesRead) != 0) {
+    if (io->readAt(offset, gJamLineBuffer, 4, &bytesRead) != 0) {
         __assert(D_80004888, 0, 0, 0);
     }
     offset += 4;
-    this->fileCount = D_800AE780[0] + (D_800AE780[1] << 8)
-                    + (D_800AE780[2] << 16) + (D_800AE780[3] << 24);
+    this->fileCount = gJamLineBuffer[0] + (gJamLineBuffer[1] << 8)
+                    + (gJamLineBuffer[2] << 16) + (gJamLineBuffer[3] << 24);
     if (this->fileCount > 0x186A0) {
         __assert(D_80004888, 0, 0, 0);
     }
 
     if (this->fileCount != 0) {
-        func_8004B3BC(D_80076624);
+        Heap_PushId(gGolDirEntryHeapId);
         this->files = (GolDirEntry::FileEntry*)new u8[this->fileCount * sizeof(GolDirEntry::FileEntry)];
-        func_8004B390();
+        Heap_PopId();
         if (this->files == NULL) {
             __assert(D_80004888, 0, 0, 0);
         }
         for (u32 i = 0; i < this->fileCount; i++) {
-            if (io->readAt(offset, D_800AE780, 0x14, &bytesRead) != 0) {
+            if (io->readAt(offset, gJamLineBuffer, 0x14, &bytesRead) != 0) {
                 __assert(D_80004888, 0, 0, 0);
             }
             offset += bytesRead;
-            memcpy(this->files[i].name, D_800AE780, 12);
-            this->files[i].offset = D_800AE780[0xC] + (D_800AE780[0xD] << 8)
-                                  + (D_800AE780[0xE] << 16) + (D_800AE780[0xF] << 24);
-            this->files[i].size   = D_800AE780[0x10] + (D_800AE780[0x11] << 8)
-                                  + (D_800AE780[0x12] << 16) + (D_800AE780[0x13] << 24);
+            memcpy(this->files[i].name, gJamLineBuffer, 12);
+            this->files[i].offset = gJamLineBuffer[0xC] + (gJamLineBuffer[0xD] << 8)
+                                  + (gJamLineBuffer[0xE] << 16) + (gJamLineBuffer[0xF] << 24);
+            this->files[i].size   = gJamLineBuffer[0x10] + (gJamLineBuffer[0x11] << 8)
+                                  + (gJamLineBuffer[0x12] << 16) + (gJamLineBuffer[0x13] << 24);
         }
     }
 
-    if (io->readAt(offset, D_800AE780, 4, &bytesRead) != 0) {
+    if (io->readAt(offset, gJamLineBuffer, 4, &bytesRead) != 0) {
         __assert(D_80004888, 0, 0, 0);
     }
     offset += 4;
-    this->folderCount = D_800AE780[0] + (D_800AE780[1] << 8)
-                      + (D_800AE780[2] << 16) + (D_800AE780[3] << 24);
+    this->folderCount = gJamLineBuffer[0] + (gJamLineBuffer[1] << 8)
+                      + (gJamLineBuffer[2] << 16) + (gJamLineBuffer[3] << 24);
     if (this->folderCount > 0x186A0) {
         __assert(D_80004888, 0, 0, 0);
     }
 
     if (this->folderCount != 0) {
-        func_8004B3BC(D_80076624);
+        Heap_PushId(gGolDirEntryHeapId);
         this->folders = new GolDirEntry[this->folderCount];
         for (s32 j = (s32)this->folderCount - 1; j >= 0; j--) {
             this->folders[j].name[0] = 0;
@@ -139,19 +139,19 @@ void GolDirEntry::load(GolStream* io) {  // differs: `this` in $s2, not $s3; 15 
             this->folders[j].folderCount = 0;
             this->folders[j].folders = NULL;
         }
-        func_8004B390();
+        Heap_PopId();
         if (this->folders == NULL) {
             __assert(D_80004888, 0, 0, 0);
         }
         for (u32 i = 0; i < this->folderCount; i++) {
-            if (io->readAt(offset, D_800AE780, 0x10, &bytesRead) != 0) {
+            if (io->readAt(offset, gJamLineBuffer, 0x10, &bytesRead) != 0) {
                 __assert(D_80004888, 0, 0, 0);
             }
             offset += bytesRead;
-            memcpy(this->folders[i].name, D_800AE780, 12);
+            memcpy(this->folders[i].name, gJamLineBuffer, 12);
             this->folders[i].initialized = 0;
-            this->folders[i].offset = D_800AE780[0xC] + (D_800AE780[0xD] << 8)
-                                    + (D_800AE780[0xE] << 16) + (D_800AE780[0xF] << 24);
+            this->folders[i].offset = gJamLineBuffer[0xC] + (gJamLineBuffer[0xD] << 8)
+                                    + (gJamLineBuffer[0xE] << 16) + (gJamLineBuffer[0xF] << 24);
         }
     }
     this->initialized = 1;
@@ -214,11 +214,11 @@ GolDirEntry* GolDirEntry::init() {
     return this;
 }
 
-void func_8004527C(s32 h) {
-    D_80076624 = h;
+void GolDirEntry_SetHeapId(s32 h) {
+    gGolDirEntryHeapId = h;
 }
 
-void GolFileSource::func_80045288() {
+void GolFileSource::resetRoot() {
     this->root.reset();
 }
 
@@ -241,13 +241,13 @@ s32 GolFileSource::findFile(const char* path) {
             if (bufferPos >= 12) {
                 return 6;
             }
-            D_800AE770[bufferPos++] = path[i];
+            gJamNameBuffer[bufferPos++] = path[i];
         }
         if (bufferPos < 12) {
-            D_800AE770[bufferPos] = 0;
+            gJamNameBuffer[bufferPos] = 0;
         }
         if (path[i] == '\\') {
-            node = node->findFolder(D_800AE770, this->io);
+            node = node->findFolder(gJamNameBuffer, this->io);
             if (node == NULL) {
                 return 8;
             }
@@ -255,7 +255,7 @@ s32 GolFileSource::findFile(const char* path) {
             break;
         }
     }
-    GolDirEntry::FileEntry* res = node->findFile(D_800AE770, this->io);
+    GolDirEntry::FileEntry* res = node->findFile(gJamNameBuffer, this->io);
     if (res == NULL) {
         return 8;
     }
@@ -273,13 +273,13 @@ s32 GolFileSource::locate(const char* path, u32* outOffset, u32* outSize) {
             if (bufferPos >= 12) {
                 return 6;
             }
-            D_800AE770[bufferPos++] = path[i];
+            gJamNameBuffer[bufferPos++] = path[i];
         }
         if (bufferPos < 12) {
-            D_800AE770[bufferPos] = 0;
+            gJamNameBuffer[bufferPos] = 0;
         }
         if (path[i] == '\\') {
-            node = node->findFolder(D_800AE770, this->io);
+            node = node->findFolder(gJamNameBuffer, this->io);
             if (node == NULL) {
                 return 8;
             }
@@ -287,7 +287,7 @@ s32 GolFileSource::locate(const char* path, u32* outOffset, u32* outSize) {
             break;
         }
     }
-    GolDirEntry::FileEntry* res = node->findFile(D_800AE770, this->io);
+    GolDirEntry::FileEntry* res = node->findFile(gJamNameBuffer, this->io);
     if (res == NULL) {
         return 8;
     }
@@ -307,10 +307,10 @@ void GolFileSource::open(GolStream* io) {
     s32 bytesRead;
     this->io = io;
     this->unk4 = 0;
-    if (io->readAt(0, D_800AE780, 4, &bytesRead) != 0) {
+    if (io->readAt(0, gJamLineBuffer, 4, &bytesRead) != 0) {
         __assert(D_80004888, 0, 0, 0);
     }
-    if (memcmp(D_800AE780, "LJAM", 4) != 0) {
+    if (memcmp(gJamLineBuffer, "LJAM", 4) != 0) {
         __assert(D_80004888, 0, 0, 0);
     }
 }

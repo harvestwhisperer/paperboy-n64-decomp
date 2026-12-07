@@ -14,7 +14,7 @@ static inline u16* wideAt(GolString* str, s32 index) {
     return str->data + str->unk6 + index;
 }
 
-s32 GolString::func_800100C0() {
+s32 GolString::countLines() {
     s32 i = wideLength(this->data);
     s32 lines = 1;
     for (i--; i >= 0; i--) {
@@ -25,7 +25,7 @@ s32 GolString::func_800100C0() {
     return lines;
 }
 
-void GolString::func_80010118(u8* dst) {
+void GolString::copyLineToName8(u8* dst) {
     s32 strlen;
     u8* s = dst;
 
@@ -41,7 +41,7 @@ void GolString::func_80010118(u8* dst) {
     }
 }
 
-void GolString::func_800101A4(u8* dst) {
+void GolString::copyLineToAscii(u8* dst) {
     s32 n = size();
     dst[n] = 0;
     for (n--; n >= 0; n--) {
@@ -52,7 +52,7 @@ void GolString::func_800101A4(u8* dst) {
 void GolString::func_800101F0() {
 }
 
-s32 GolString::func_800101F8(u16* src) {
+s32 GolString::copyFrom(u16* src) {
     s32 srcLen = wideLength(src);
     if (srcLen >= this->capacity) {
         return 0;
@@ -63,7 +63,7 @@ s32 GolString::func_800101F8(u16* src) {
     return 1;
 }
 
-s32 GolString::func_80010280(GolString* src) {
+s32 GolString::copyFromString(GolString* src) {
     s32 srcLen = wideLength(src->data);
     if (srcLen >= this->capacity) {
         return 0;
@@ -74,7 +74,7 @@ s32 GolString::func_80010280(GolString* src) {
     return 1;
 }
 
-s32 GolString::func_800102FC(u16* src) {
+s32 GolString::equals(u16* src) {
     s32 i = size();
     if (i != wideLength(src)) {
         return 0;
@@ -87,7 +87,7 @@ s32 GolString::func_800102FC(u16* src) {
     return 1;
 }
 
-s32 GolString::func_80010374(GolString* src) {
+s32 GolString::equalsString(GolString* src) {
     s32 i = size();
     if (i != src->size()) {
         return 0;
@@ -100,7 +100,7 @@ s32 GolString::func_80010374(GolString* src) {
     return 1;
 }
 
-s32 GolString::func_800103F0(u16* src) {
+s32 GolString::append(u16* src) {
     s32 newSize = size() + wideLength(src);
     if (newSize >= this->capacity) {
         return 0;
@@ -111,7 +111,7 @@ s32 GolString::func_800103F0(u16* src) {
     return 1;
 }
 
-s32 GolString::func_800104B8(GolString* src) {
+s32 GolString::appendString(GolString* src) {
     s32 newSize = size() + src->size();
     if (newSize >= this->capacity) {
         return 0;
@@ -122,7 +122,7 @@ s32 GolString::func_800104B8(GolString* src) {
     return 1;
 }
 
-void GolString::func_80010564() {
+void GolString::nextLine() {
     if (this->data[this->length] == 0) {
         return;
     }
@@ -133,7 +133,7 @@ void GolString::func_80010564() {
     }
 }
 
-void GolString::func_800105E0() {
+void GolString::firstLine() {
     this->length = 0;
     this->unk6 = 0;
     while (this->data[this->length] != 0 && this->data[this->length] != 0xA) {
@@ -141,7 +141,7 @@ void GolString::func_800105E0() {
     }
 }
 
-void GolString::func_80010640() {
+void GolString::selectAll() {
     this->length = 0;
     this->unk6 = 0;
     while (this->data[this->length] != 0) {
@@ -149,24 +149,24 @@ void GolString::func_80010640() {
     }
 }
 
-s32 GolString::func_80010680(GolString* src) {
+s32 GolString::attach(GolString* src) {
     this->data = NULL;
     this->length = 0;
     this->unk6 = 0;
     this->capacity = 0;
     this->data = src->data;
     this->capacity = src->capacity;
-    this->func_80010640();
+    this->selectAll();
     return 1;
 }
 
-s32 GolString::func_800106BC(u16* d, u16 cap) {
+s32 GolString::attachBuffer(u16* d, u16 cap) {
     this->data = NULL;
     this->length = 0;
     this->unk6 = 0;
     this->capacity = 0;
     this->data = d;
-    this->func_80010640();
+    this->selectAll();
     if (cap != 0) {
         if (size() >= cap) {
             this->data = NULL;
@@ -183,7 +183,7 @@ s32 GolString::func_800106BC(u16* d, u16 cap) {
     return 1;
 }
 
-u16* GolString::func_8001075C(s32 index) {
+u16* GolString::charAt(s32 index) {
     return wideAt(this, index);
 }
 
@@ -201,7 +201,7 @@ GolString::GolString() {
     this->capacity = 0;
 }
 
-void func_800107C4(u16* a, u8* b) {
+void WStr_ToAscii(u16* a, u8* b) {
     while (*(volatile u16*)a != 0) {
         (void)*(volatile u8*)b;
         b += 2;
@@ -209,14 +209,14 @@ void func_800107C4(u16* a, u8* b) {
     *b = 0;
 }
 
-void func_800107E8(u8* src, u16* dst) {
+void WStr_FromAscii(u8* src, u16* dst) {
     while (*src != 0) {
         *dst++ = *src++;
     }
     *dst = 0;
 }
 
-void func_80010814(s32 n, u16* dst) {
+void WStr_FromInt(s32 n, u16* dst) {
     s32 place = 10;
     while (n / place != 0) {
         place *= 10;
@@ -232,7 +232,7 @@ void func_80010814(s32 n, u16* dst) {
     *dst = 0;
 }
 
-s32 func_8001091C(u16* a0, u16* a1) {
+s32 WStr_Equals(u16* a0, u16* a1) {
     do {
         if (*a0 != *a1) {
             return 0;
@@ -244,6 +244,6 @@ s32 func_8001091C(u16* a0, u16* a1) {
     return 1;
 }
 
-s32 func_80010944(u16* s) {
+s32 WStr_Length(u16* s) {
     return wideLength(s);
 }

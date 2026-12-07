@@ -1,8 +1,8 @@
 # src/seg2/tu_D7A70  us rom D7A70-D85A0  vram 8010F690-801101C0  4 functions
 # rodata: 19 labels 800BB8E0-800BB970
-# table _vt.12Unk_800BB930 (tu_D7A70, 7 ptrs): func_8010F690 func_8010F880  + elsewhere tu_D0710:4 tu_EA5D0:1
+# table _vt.12WanderMotion (tu_D7A70, 7 ptrs): begin__12WanderMotion update__12WanderMotionl  + elsewhere tu_D0710:4 tu_EA5D0:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_8010F690 | 8010F690 | 0x1F0 | - | - | tbl:_vt.12Unk_800BB930 | - | tu_B78F0 tu_BFF50 tu_C2F00 tu_DB7E0 | 3 | - | - | -
-ro-no ro:shared _vt.12Unk_800BB930 da:- | func_8010F880 | 8010F880 | 0x8D4 | - | - | tbl:_vt.12Unk_800BB930 | - | libc sqrtf tu_B78F0 tu_BFF50 tu_C2F00 tu_E2C0 | 15 | -; shared 2 | - | -
-no | _._12Unk_800BB930 | 80110154 | 0x24 | - | - | - | - | tu_D0710 | 1 | - | - | -
-no | __12Unk_800BB930 | 80110178 | 0x48 | - | - | tu_D5370:1 | - | tu_B78F0 tu_D0710 | 1 | - | - | -
+START | begin__12WanderMotion | 8010F690 | 0x1F0 | - | - | tbl:_vt.12WanderMotion | - | tu_B78F0 tu_BFF50 tu_C2F00 tu_DB7E0 | 3 | - | - | -
+ro-no ro:shared _vt.12WanderMotion da:- | update__12WanderMotionl | 8010F880 | 0x8D4 | - | - | tbl:_vt.12WanderMotion | - | libc sqrtf tu_B78F0 tu_BFF50 tu_C2F00 tu_E2C0 | 15 | -; shared 2 | - | -
+no | _._12WanderMotion | 80110154 | 0x24 | - | - | - | - | tu_D0710 | 1 | - | - | -
+no | __12WanderMotion | 80110178 | 0x48 | - | - | tu_D5370:1 | - | tu_B78F0 tu_D0710 | 1 | - | - | -

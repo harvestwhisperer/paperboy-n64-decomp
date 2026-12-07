@@ -10,9 +10,9 @@
   typo is the game's), "" (assert), "\\".
 - Data owned: `.rodata` the error strings (0x80004690–0x800047EF: their only users are this TU's
   error table, so the TU's `.rodata` starts there, not at `D_800047F0`), "", "\\",
-  `_vt.9GolStream`; `.data` `D_80076390` (error table, 18 strings and 8 NULLs), archive array
-  and count, search path count, `D_80076404` (current directory, 0x100), `D_80076504` (heap
-  id, -1), `D_80076508` (path buffer, 0x100), `D_80076608` (search paths), padding
+  `_vt.9GolStream`; `.data` `gGolStreamErrorMessages` (error table, 18 strings and 8 NULLs), archive array
+  and count, search path count, `gGolStreamCurrentDir` (current directory, 0x100), `gGolStreamHeapId` (heap
+  id, -1), `gGolStreamPath` (path buffer, 0x100), `gGolStreamSearchPaths` (search paths), padding
   (`pad/main_80076618`). The TU is all C, so the C defines them.
 - Types: `GolStream`, `RomFile` in `include/types/gol_stream.h`.
 - Versions: identical.
@@ -27,4 +27,4 @@ the inline bodies emitted after the vtable in reverse order: `locateInArchives`,
 ## Notes
 - The cut between `tu_43650` and this TU's `.rodata` moved from 0x800047F0 to 0x80004690
   (atlas row `D_80004690`), and the string at 0x80004870 went to `tu_455F0` (see there).
-- `D_80076494` (a label inside the current-directory buffer) was absorbed into `D_80076404`.
+- `D_80076494` (a label inside the current-directory buffer) was absorbed into `gGolStreamCurrentDir`.

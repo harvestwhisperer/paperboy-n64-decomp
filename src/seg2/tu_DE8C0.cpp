@@ -1,21 +1,21 @@
 #include "common.h"
-#include "types/unk_800BC4E0.h"
+#include "types/player_world_object.h"
 
-void Unk_800BC4E0::vfunc2() {
-    Unk_800BC418::vfunc2();
+void PlayerWorldObject::release() {
+    AnimWorldObject::release();
 }
 
-s32 Unk_800BC4E0::vfunc6(Unk_800C79C0* desc, u8 variant, s32 binary) {
-    return Unk_800BC418::vfunc6(desc, variant, binary);
+s32 PlayerWorldObject::load(ObjectDesc* desc, u8 variant, s32 binary) {
+    return AnimWorldObject::load(desc, variant, binary);
 }
 
-Unk_800BC4E0::~Unk_800BC4E0() {
+PlayerWorldObject::~PlayerWorldObject() {
 }
 
-Unk_800BC4E0::Unk_800BC4E0() {
+PlayerWorldObject::PlayerWorldObject() {
 }
 
-s32 Unk_800BC4E0::vfunc12() {
+s32 PlayerWorldObject::isPlayer() {
     return 1;
 }
 

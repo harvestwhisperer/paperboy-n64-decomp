@@ -2,11 +2,11 @@
 #define SRC_SEG2_TU_8F080_H
 
 #include "common.h"
-#include "types/unk_800C6CA0.h"
+#include "types/odb_file.h"
 
 extern "C" {
-struct Unk_800C6CA0;
-void func_800C6CA0(Unk_800C6CA0* obj);
+struct OdbFile;
+void Odb_Read(OdbFile* obj);
 void* func_800C6F70(void* p);
 }
 

@@ -1,10 +1,10 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80142E80	func_80142E80	372					0	0		start
-80142FF4	func_80142FF4	96	0	0	-	-	1	0		no
-80143054	func_80143054	96	0	0	shared _vt.12Unk_8012CB30	-	1	0		no
-801430B4	func_801430B4	48	0	0	shared _vt.12Unk_8012CB30	-	1	0		no
-801430E4	func_801430E4	48	0	0	shared _vt.12Unk_8012CB30	-	1	0		no
-80143114	_._12Unk_8012CB30	72	0	0	shared _vt.12Unk_8012CB30	-	1	0		no
-8014315C	__12Unk_8012CB30	60	0	0	shared _vt.12Unk_8012CB30	-	1	0		no
-80143198	func_80143198	56	0	0	-	-	0	0		no
-801431D0	func_801431D0		1	1	-	-	0	0		open
+80142E80	read__19MoviePlacementEventP13GolFileParser	372					0	0		start
+80142FF4	stop__19MoviePlacementEventP5MovieP13MovieListener	96	0	0	-	-	1	0		no
+80143054	begin__19MoviePlacementEventP5MovieP13MovieListener	96	0	0	shared _vt.19MoviePlacementEvent	-	1	0		no
+801430B4	resetPlacement__19MoviePlacementEvent	48	0	0	shared _vt.19MoviePlacementEvent	-	1	0		no
+801430E4	initPlacement__19MoviePlacementEvent	48	0	0	shared _vt.19MoviePlacementEvent	-	1	0		no
+80143114	_._19MoviePlacementEvent	72	0	0	shared _vt.19MoviePlacementEvent	-	1	0		no
+8014315C	__19MoviePlacementEvent	60	0	0	shared _vt.19MoviePlacementEvent	-	1	0		no
+80143198	getOrientation__19MoviePlacementEventP5Vec3fT1	56	0	0	-	-	0	0		no
+801431D0	getPosition__19MoviePlacementEventP5Vec3f		1	1	-	-	0	0		open

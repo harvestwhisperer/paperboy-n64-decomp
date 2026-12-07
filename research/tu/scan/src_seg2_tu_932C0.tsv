@@ -1,8 +1,8 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800CAEE0	func_800CAEE0	52					0	0		start
-800CAF14	func_800CAF14	52	0	0	-	-	0	0		no
-800CAF48	func_800CAF48	52	0	0	-	-	0	0		no
-800CAF7C	_._12Unk_800CAFA0	36	0	0	-	-	0	0		no
-800CAFA0	__12Unk_800CAFA0	160	1	1	-	-	1	0		open
-800CB040	func_800CB040	64	1	1	-	-	0	0		open
-800CB080	func_800CB080		1	1	-	-	0	0		open
+800CAEE0	countSubscribers__11LevelRecord	52					0	0		start
+800CAF14	getSubscriberCount__11LevelRecord	52	0	0	-	-	0	0		no
+800CAF48	countMarked__11LevelRecord	52	0	0	-	-	0	0		no
+800CAF7C	_._11LevelRecord	36	0	0	-	-	0	0		no
+800CAFA0	__11LevelRecord	160	1	1	-	-	1	0		open
+800CB040	setFlag__11LevelRecordll	64	1	1	-	-	0	0		open
+800CB080	testFlag__11LevelRecordl		1	1	-	-	0	0		open

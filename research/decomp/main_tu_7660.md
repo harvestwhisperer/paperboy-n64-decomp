@@ -4,7 +4,7 @@
 - Purpose: the "kantan" demos' `nnsched.c` built with `NN_SC_PERF`: a retrace thread that
   broadcasts retrace/pre-NMI messages to a client list, an audio and a graphics thread that run
   `OSScTask`s from request queues (audio yields a running graphics task), per-frame timings.
-  Nothing in the ROM calls it (the game runs libultra's `OSSched`, `Unk_800025D0::scheduler`);
+  Nothing in the ROM calls it (the game runs libultra's `OSSched`, `N64DrawState::scheduler`);
   it is linked in unused.
 - Strings: none.
 - Data owned: `.data` the retrace counter, perf index/flag/pointer (`framecont`…`nnsc_perf_ptr`),

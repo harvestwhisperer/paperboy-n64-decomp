@@ -1,11 +1,11 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8004B460	func_8004B460	308					3	2		start
-8004B594	func_8004B594	32	0	0	-	-	0	0		no
-8004B5B4	func_8004B5B4	12	0	0	-	-	0	0		no
-8004B5C0	func_8004B5C0	60	1	1	-	-	0	0		open
-8004B5FC	func_8004B5FC	64	0	0	-	-	0	0		no
-8004B63C	func_8004B63C	96	0	0	-	-	0	0		no
-8004B69C	func_8004B69C	100	0	0	-	-	0	0		no
-8004B700	func_8004B700	32	1	1	-	-	0	0		open
-8004B720	_._12Unk_8004B74C	44	1	1	-	-	0	0		open
-8004B74C	__12Unk_8004B74C		0	0	-	-	0	0		no
+8004B460	start__13SoundFrontEnd	308					3	2		start
+8004B594	stopAllSounds__13SoundFrontEnd	32	0	0	-	-	0	0		no
+8004B5B4	isPaused__13SoundFrontEnd	12	0	0	-	-	0	0		no
+8004B5C0	resume__13SoundFrontEnd	60	1	1	-	-	0	0		open
+8004B5FC	pause__13SoundFrontEnd	64	0	0	-	-	0	0		no
+8004B63C	update__13SoundFrontEndl	96	0	0	-	-	0	0		no
+8004B69C	shutdown__13SoundFrontEnd	100	0	0	-	-	0	0		no
+8004B700	attachListener__13SoundFrontEnd	32	1	1	-	-	0	0		open
+8004B720	_._13SoundFrontEnd	44	1	1	-	-	0	0		open
+8004B74C	__13SoundFrontEnd		0	0	-	-	0	0		no

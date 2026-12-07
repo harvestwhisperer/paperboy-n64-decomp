@@ -1,13 +1,13 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80109460	func_80109460	580					9	0		start
-801096A4	func_801096A4	496	0	0	shared _vt.12Unk_800BB4B0	-	4	0		no
-80109894	func_80109894	12912	0	0	shared _vt.12Unk_800BB4B0	-	71	1		no
-8010CB04	func_8010CB04	100	0	0	shared _vt.12Unk_800BB4B0	-	1	0		no
-8010CB68	func_8010CB68	460	0	0	shared _vt.12Unk_800BB4B0	-	0	0		no
-8010CD34	_._12Unk_800BB4B0	36	0	0	shared _vt.12Unk_800BB4B0	-	1	0		no
-8010CD58	__12Unk_800BB4B0	176	0	0	shared _vt.12Unk_800BB4B0	-	3	0		no
-8010CE08	func_8010CE08	116	0	0	ok	-	0	0		no
-8010CE7C	func_8010CE7C	192	0	0	ok	-	1	0		no
-8010CF3C	func_8010CF3C	12	0	0	-	-	0	0		no
-8010CF48	func_8010CF48	32	0	0	-	-	0	0		no
-8010CF68	func_8010CF68		0	0	-	-	0	0		no
+80109460	begin__13DrivingMotion	580					9	0		start
+801096A4	reset__13DrivingMotion	496	0	0	shared _vt.13DrivingMotion	-	4	0		no
+80109894	update__13DrivingMotionl	12912	0	0	shared _vt.13DrivingMotion	-	71	1		no
+8010CB04	init__13DrivingMotionlP14ScriptedObject	100	0	0	shared _vt.13DrivingMotion	-	1	0		no
+8010CB68	Driving_PickGround	460	0	0	shared _vt.13DrivingMotion	-	0	0		no
+8010CD34	_._13DrivingMotion	36	0	0	shared _vt.13DrivingMotion	-	1	0		no
+8010CD58	__13DrivingMotion	176	0	0	shared _vt.13DrivingMotion	-	3	0		no
+8010CE08	respawn__13DrivingMotion	116	0	0	ok	-	0	0		no
+8010CE7C	Driving_SnapToGround	192	0	0	ok	-	1	0		no
+8010CF3C	hasPendingSafePos__13DrivingMotion	12	0	0	-	-	0	0		no
+8010CF48	getPendingSafePos__13DrivingMotionP5Vec3f	32	0	0	-	-	0	0		no
+8010CF68	getSafePos__13DrivingMotionP5Vec3f		0	0	-	-	0	0		no

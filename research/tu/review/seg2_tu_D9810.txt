@@ -1,7 +1,7 @@
 # src/seg2/tu_D9810  us rom D9810-D991C  vram 80111430-8011153C  5 functions
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_80111430 | 80111430 | 0x1C | - | - | tu_85BC0:1 | - | tu_B4920 | 0 | - | - | -
-no | func_8011144C | 8011144C | 0x2C | - | - | tu_86D20:1 | - | tu_B4920 tu_B78F0 | 0 | - | - | -
-no | func_80111478 | 80111478 | 0x2C | - | - | tu_86D20:1 | - | tu_B4920 tu_B78F0 | 0 | - | - | -
-no | _._12Unk_80111504 | 801114A4 | 0x60 | - | - | tu_86D20:1 | - | tu_4BF70 tu_B4920 tu_B78F0 | 0 | -; shared 1 | - | -
-no | __12Unk_80111504 | 80111504 | 0x38 | - | - | tu_86D20:1 | - | tu_B4920 tu_B78F0 | 0 | -; shared 1 | - | -
+START | update__16CollisionManagerl | 80111430 | 0x1C | - | - | tu_85BC0:1 | - | tu_B4920 | 0 | - | - | -
+no | shutdown__16CollisionManager | 8011144C | 0x2C | - | - | tu_86D20:1 | - | tu_B4920 tu_B78F0 | 0 | - | - | -
+no | init__16CollisionManager | 80111478 | 0x2C | - | - | tu_86D20:1 | - | tu_B4920 tu_B78F0 | 0 | - | - | -
+no | _._16CollisionManager | 801114A4 | 0x60 | - | - | tu_86D20:1 | - | tu_4BF70 tu_B4920 tu_B78F0 | 0 | -; shared 1 | - | -
+no | __16CollisionManager | 80111504 | 0x38 | - | - | tu_86D20:1 | - | tu_B4920 tu_B78F0 | 0 | -; shared 1 | - | -

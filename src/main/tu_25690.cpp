@@ -6,7 +6,7 @@
 
 INCLUDE_RODATA("src/main/tu_25690", D_80001E50);
 
-s32 D_80070B30 = -1;
+s32 gNameTableHeapId = -1;
 
 inline u32 GolNameTable::hash(const char* name) {
     u32 i;
@@ -30,7 +30,7 @@ inline GolNameTable::GolNameTable() {
 }
 
 inline GolNameTable::~GolNameTable() {
-    vfunc3();
+    clear();
 }
 
 void GolNameTable::addName(const char* name, void* value) {
@@ -61,8 +61,8 @@ void GolNameTable::addName(const char* name, void* value) {
     entries[slot].value = value;
 }
 
-void GolNameTable::func_80024C10(s32 val) {
-    D_80070B30 = val;
+void GolNameTable::setHeapId(s32 val) {
+    gNameTableHeapId = val;
 }
 
 void GolNameTable::findByValue(void* value, char* out) {
@@ -95,7 +95,7 @@ void* GolNameTable::findByName(const char* name) {
     return NULL;
 }
 
-void GolNameTable::vfunc3() {
+void GolNameTable::clear() {
     if (entries != NULL) {
         delete[] entries;
         entries = NULL;
@@ -104,17 +104,17 @@ void GolNameTable::vfunc3() {
 
 #ifdef NON_MATCHING
 // differs: same code, but cc1pln64 never emits an inline method that carries an asm label
-void GolNameTable::vfunc2(u32 size) {
+void GolNameTable::init(u32 size) {
     capacity = size;
-    func_8004B3BC(D_80070B30);
-    entries = new BandicootEntry[capacity];
-    func_8004B390();
+    Heap_PushId(gNameTableHeapId);
+    entries = new GolNameTable_Entry[capacity];
+    Heap_PopId();
 
     if (entries == NULL) {
         __assert(D_80001E50, 0, 0, 0);
     }
 
-    memset(entries, 0, capacity * sizeof(BandicootEntry));
+    memset(entries, 0, capacity * sizeof(GolNameTable_Entry));
 }
 #else
 INCLUDE_ASM("src/main/tu_25690", init__12GolNameTableUl);

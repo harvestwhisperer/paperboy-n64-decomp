@@ -5,7 +5,7 @@
 #include "src/main/tu_4BF70.h"
 #include "src/main/tu_7FE0.h"
 
-char* D_80076390[26] = {
+char* gGolStreamErrorMessages[26] = {
     "Not a error",
     "General I/O error",
     "Invalid parameter",
@@ -25,13 +25,13 @@ char* D_80076390[26] = {
     "Attempt to read past file end",
     "Invalid character encoutered",
 };
-GolFileSource* D_800763F8 = NULL;
-u32 D_800763FC = 0;
-u32 D_80076400 = 0;
-char D_80076404[256] = "";
-s32 D_80076504 = -1;
-char D_80076508[256] = "";
-char* D_80076608[4] = { NULL };
+GolFileSource* gGolStreamArchives = NULL;
+u32 gGolStreamArchiveCount = 0;
+u32 gGolStreamSearchPathCount = 0;
+char gGolStreamCurrentDir[256] = "";
+s32 gGolStreamHeapId = -1;
+char gGolStreamPath[256] = "";
+char* gGolStreamSearchPaths[4] = { NULL };
 
 inline GolStream::GolStream() {
     this->init();
@@ -75,14 +75,14 @@ inline void GolStream::reset() {
 inline s32 GolStream::locateInArchives() {
     s32 result = 8;
     u32 i = 0;
-    if (D_800763F8 == NULL) {
+    if (gGolStreamArchives == NULL) {
         return result;
     }
     if (this->openFlags & 0x45) {
         return 8;
     }
-    for (i = 0; i < D_800763FC; i++) {
-        result = D_800763F8[i].locate(D_80076508, &this->fileOffset, &this->fileSize);
+    for (i = 0; i < gGolStreamArchiveCount; i++) {
+        result = gGolStreamArchives[i].locate(gGolStreamPath, &this->fileOffset, &this->fileSize);
         if (result == 0) {
             this->archiveIndex = i;
             this->state = 3;
@@ -99,24 +99,24 @@ s32 GolStream::findFile(const char* filename) {
         buildPath(NULL, filename);
         u32 i = 0;
         for (i = 0; result == 8; i++) {
-            if (i >= D_800763FC) {
+            if (i >= gGolStreamArchiveCount) {
                 break;
             }
-            result = D_800763F8[i].findFile(D_80076508);
+            result = gGolStreamArchives[i].findFile(gGolStreamPath);
         }
         if (result != 8) {
             return result;
         }
     }
-    if (D_80076400 != 0 && isAbsolute == 0) {
+    if (gGolStreamSearchPathCount != 0 && isAbsolute == 0) {
         result = 8;
         u32 i = 0;
         while (1) {
-            if (i >= D_80076400) {
+            if (i >= gGolStreamSearchPathCount) {
                 break;
             }
-            buildPath(D_80076608[i], filename);
-            s32 err = RomFile::func_80048D58(D_80076508);
+            buildPath(gGolStreamSearchPaths[i], filename);
+            s32 err = RomFile::rawFindFile(gGolStreamPath);
             i++;
             if (err != 8) {
                 result = err;
@@ -126,7 +126,7 @@ s32 GolStream::findFile(const char* filename) {
         }
     } else {
         buildPath(NULL, filename);
-        result = RomFile::func_80048D58(D_80076508);
+        result = RomFile::rawFindFile(gGolStreamPath);
     }
     return result;
 }
@@ -153,15 +153,15 @@ s32 GolStream::open(const char* filename, s32 flags, s32 bufferSize) {
         }
     }
 
-    if (D_80076400 != 0 && isAbsolute == 0) {
+    if (gGolStreamSearchPathCount != 0 && isAbsolute == 0) {
         result = 8;
         u32 j = 0;
         while (1) {
-            if (j >= D_80076400) {
+            if (j >= gGolStreamSearchPathCount) {
                 break;
             }
-            buildPath(D_80076608[j], filename);
-            s32 err = this->rawOpen(D_80076508);
+            buildPath(gGolStreamSearchPaths[j], filename);
+            s32 err = this->rawOpen(gGolStreamPath);
             j++;
             if (err != 8) {
                 result = err;
@@ -171,7 +171,7 @@ s32 GolStream::open(const char* filename, s32 flags, s32 bufferSize) {
         }
     } else {
         buildPath(NULL, filename);
-        result = this->rawOpen(D_80076508);
+        result = this->rawOpen(gGolStreamPath);
     }
 
     if (result != 0) {
@@ -187,9 +187,9 @@ s32 GolStream::open(const char* filename, s32 flags, s32 bufferSize) {
 
         if (bufferSize != 0) {
             bufferSize += bufferSize & 1;
-            func_8004B3BC(D_80076504);
+            Heap_PushId(gGolStreamHeapId);
             this->buffer = new u8[bufferSize];
-            func_8004B390();
+            Heap_PopId();
             if (this->buffer == NULL) {
                 this->close();
                 return 4;
@@ -202,7 +202,7 @@ s32 GolStream::open(const char* filename, s32 flags, s32 bufferSize) {
 
 s32 GolStream::close() {
     if (this->state & 2) {
-        s32 result = D_800763F8[this->archiveIndex].close();
+        s32 result = gGolStreamArchives[this->archiveIndex].close();
         this->archiveIndex = -1;
         this->openFlags = 0;
         this->state = 0;
@@ -256,7 +256,7 @@ s32 GolStream::readAt(u32 pos, void* buf, u32 len, s32* actual) {
             len = this->fileSize - pos;
         }
         chunkActual = *actual;
-        result = D_800763F8[this->archiveIndex].read(pos + this->fileOffset, buf, len, actual);
+        result = gGolStreamArchives[this->archiveIndex].read(pos + this->fileOffset, buf, len, actual);
         *actual += chunkActual;
         return result;
     }
@@ -347,7 +347,7 @@ s32 GolStream::read(u8* buf, s32 len) {
             len = this->fileSize - this->readCursor;
         }
         u32 actual;
-        result = D_800763F8[this->archiveIndex].readLine(this->readCursor + this->fileOffset, buf, len, origLen, &actual);
+        result = gGolStreamArchives[this->archiveIndex].readLine(this->readCursor + this->fileOffset, buf, len, origLen, &actual);
         if (result != 0) {
             return result;
         }
@@ -402,7 +402,7 @@ s32 GolStream::read(u8* buf, s32 len) {
 }
 
 void GolStream::buildPath(const char* dir, const char* filename) {
-    D_80076508[0] = '\0';
+    gGolStreamPath[0] = '\0';
     u32 nameLen = strlen(filename);
     if (nameLen >= 256) {
         __assert("", 0, 0, 0);
@@ -419,17 +419,17 @@ void GolStream::buildPath(const char* dir, const char* filename) {
         if (dirLen + nameLen + 1 >= 256) {
             __assert("", 0, 0, 0);
         }
-        strcpy(D_80076508, dir);
-        if (D_80076508[dirLen - 1] != '\\') {
-            D_80076508[dirLen] = '\\';
-            D_80076508[dirLen + 1] = '\0';
+        strcpy(gGolStreamPath, dir);
+        if (gGolStreamPath[dirLen - 1] != '\\') {
+            gGolStreamPath[dirLen] = '\\';
+            gGolStreamPath[dirLen + 1] = '\0';
             dirLen++;
         }
     }
     char* hasBackslash = strrchr(filename, '\\');
     if (isAbsolute) {
-        strcpy(D_80076508, filename);
-        toUpperCase(D_80076508);
+        strcpy(gGolStreamPath, filename);
+        toUpperCase(gGolStreamPath);
         return;
     }
     char* cwd = getCurrentDir();
@@ -440,7 +440,7 @@ void GolStream::buildPath(const char* dir, const char* filename) {
             if (filename[0] == '\\') {
                 filename++;
             }
-            strcat(D_80076508, filename);
+            strcat(gGolStreamPath, filename);
         } else {
             if (strlen(cwd) + dirLen + nameLen + 1 >= 256) {
                 __assert("", 0, 0, 0);
@@ -448,26 +448,26 @@ void GolStream::buildPath(const char* dir, const char* filename) {
             if (cwd[0] == '\\') {
                 cwd++;
             }
-            strcat(D_80076508, cwd);
-            len = strlen(D_80076508);
-            if (D_80076508[len - 1] != '\\') {
-                D_80076508[len] = '\\';
-                D_80076508[len + 1] = '\0';
+            strcat(gGolStreamPath, cwd);
+            len = strlen(gGolStreamPath);
+            if (gGolStreamPath[len - 1] != '\\') {
+                gGolStreamPath[len] = '\\';
+                gGolStreamPath[len + 1] = '\0';
             }
-            strcat(D_80076508, filename);
+            strcat(gGolStreamPath, filename);
         }
     } else {
         if (cwd) {
             if (cwd[0]) {
-                strcat(D_80076508, cwd);
-                strcat(D_80076508, "\\");
+                strcat(gGolStreamPath, cwd);
+                strcat(gGolStreamPath, "\\");
             }
         }
-        strcat(D_80076508, filename);
-        toUpperCase(D_80076508);
+        strcat(gGolStreamPath, filename);
+        toUpperCase(gGolStreamPath);
         return;
     }
-    toUpperCase(D_80076508);
+    toUpperCase(gGolStreamPath);
 }
 
 s32 GolStream::writeAt(s32 pos, void* buf, s32 len) {
@@ -576,7 +576,7 @@ s32 GolStream::flush() {
 }
 
 void GolStream::setBuffer(s32 size, s32 allocate, u8* buffer) {
-    func_8004B3BC(D_80076504);
+    Heap_PushId(gGolStreamHeapId);
     if (this->state & 1) {
         if (allocate) {
             this->buffer = new u8[size];
@@ -589,11 +589,11 @@ void GolStream::setBuffer(s32 size, s32 allocate, u8* buffer) {
         this->bufferCapacity = size;
         this->state &= ~8;
     }
-    func_8004B390();
+    Heap_PopId();
 }
 
 void GolStream::setSectorSize(s32 val) {
-    D_80076504 = val;
+    gGolStreamHeapId = val;
 }
 
 s32 GolStream::sync() {
@@ -605,8 +605,8 @@ s32 GolStream::rawWrite(void* buf, s32 len) {
 }
 
 void GolStream::resetAllBuffers() {
-    s32 count = D_800763FC;
-    GolFileSource* archives = D_800763F8;
+    s32 count = gGolStreamArchiveCount;
+    GolFileSource* archives = gGolStreamArchives;
     while (count > 0) {
         count--;
         GolStream* io = archives->io;
@@ -617,24 +617,24 @@ void GolStream::resetAllBuffers() {
 }
 
 void GolStream::addSearchPath(const char* path) {
-    if (D_80076400 >= 4) {
+    if (gGolStreamSearchPathCount >= 4) {
         return;
     }
-    func_8004B3BC(D_80076504);
-    D_80076608[D_80076400] = new char[strlen(path) + 1];
-    func_8004B390();
-    if (D_80076608[D_80076400] == NULL) {
+    Heap_PushId(gGolStreamHeapId);
+    gGolStreamSearchPaths[gGolStreamSearchPathCount] = new char[strlen(path) + 1];
+    Heap_PopId();
+    if (gGolStreamSearchPaths[gGolStreamSearchPathCount] == NULL) {
         __assert("", 0, 0, 0);
     }
-    strcpy(D_80076608[D_80076400], path);
-    D_80076400++;
+    strcpy(gGolStreamSearchPaths[gGolStreamSearchPathCount], path);
+    gGolStreamSearchPathCount++;
 }
 
 void GolStream::clearSearchPaths() {
-    for (u32 i = 0; i < D_80076400; i++) {
-        if (D_80076608[i]) {
-            delete[] D_80076608[i];
-            D_80076608[i] = NULL;
+    for (u32 i = 0; i < gGolStreamSearchPathCount; i++) {
+        if (gGolStreamSearchPaths[i]) {
+            delete[] gGolStreamSearchPaths[i];
+            gGolStreamSearchPaths[i] = NULL;
         }
     }
 }
@@ -659,5 +659,5 @@ void GolStream::toUpperCase(char* str) {
 }
 
 char* GolStream::errorMessage(s32 index) {
-    return D_80076390[index];
+    return gGolStreamErrorMessages[index];
 }

@@ -4,9 +4,9 @@
 #include "types/audio.h"
 
 extern "C" {
-extern s32 D_80074140;
+extern s32 gSoundBankHeapId;
 
-void func_8003F97C(s32);
+void MusSoundBank_SetHeapId(s32);
 }
 
 #endif

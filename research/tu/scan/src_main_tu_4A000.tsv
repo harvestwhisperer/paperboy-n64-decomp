@@ -1,18 +1,18 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80049400	func_80049400	332					1	0		start
-8004954C	func_8004954C	400	0	0	ok	-	1	0		no
-800496DC	func_800496DC	180	0	0	ok	-	1	0		no
-80049790	func_80049790	296	1	1	order	-	1	0		ro-no
-800498B8	func_800498B8	200	0	0	order	-	1	0		no
-80049980	func_80049980	244	1	1	order	-	0	0		ro-no
-80049A74	func_80049A74	220	0	0	order	-	1	0		no
-80049B50	func_80049B50	8	1	1	order	-	0	0		ro-no
-80049B58	func_80049B58	112	0	0	order	-	1	0		no
-80049BC8	func_80049BC8	92	0	0	order	-	0	0		no
-80049C24	func_80049C24	160	0	0	order	-	0	0		no
-80049CC4	func_80049CC4	72	0	0	order	-	0	0		no
-80049D0C	_._12Unk_800051A0	72	0	0	order	-	1	0		no
-80049D54	__12Unk_800051A0	76	0	0	shared _vt.12Unk_800051A0	-	1	0		no
-80049DA0	func_80049DA0	12	1	1	-	-	0	0		open
-80049DAC	func_80049DAC	8	0	0	-	-	0	0		no
-80049DB4	func_80049DB4		0	0	-	-	0	0		no
+80049400	deleteFile__13PakFileSystemPCc	332					1	0		start
+8004954C	deleteFileInfo__13PakFileSystemP8FileInfo	400	0	0	ok	-	1	0		no
+800496DC	getFreeBlocks__13PakFileSystemPl	180	0	0	ok	-	1	0		no
+80049790	getFileInfo__13PakFileSystemlP8FileInfo	296	1	1	order	-	1	0		ro-no
+800498B8	getFileCounts__13PakFileSystemPlT1	200	0	0	order	-	1	0		no
+80049980	splitPath__13PakFileSystemPCcPcT2	244	1	1	order	-	0	0		ro-no
+80049A74	findFile__13PakFileSystemPCc	220	0	0	order	-	1	0		no
+80049B50	detach__13PakFileSystem	8	1	1	order	-	0	0		ro-no
+80049B58	setStateFromPfsError__13PakFileSysteml	112	0	0	order	-	1	0		no
+80049BC8	repair__13PakFileSystem	92	0	0	order	-	0	0		no
+80049C24	mount__13PakFileSystem	160	0	0	order	-	0	0		no
+80049CC4	attach__13PakFileSystemP10PakManagerll	72	0	0	order	-	0	0		no
+80049D0C	_._13PakFileSystem	72	0	0	order	-	1	0		no
+80049D54	__13PakFileSystem	76	0	0	shared _vt.13PakFileSystem	-	1	0		no
+80049DA0	getManager	12	1	1	-	-	0	0		open
+80049DAC	getPfs	8	0	0	-	-	0	0		no
+80049DB4	hasManager		0	0	-	-	0	0		no

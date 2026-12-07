@@ -1,42 +1,42 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80017520	func_80017520	460					0	1		start
-800176EC	func_800176EC	484	0	0	-	shared D_8006F624	2	1		no
-800178D0	func_800178D0	252	1	1	shared D_80001530	shared D_8006F624	0	1		ro-no
-800179CC	func_800179CC	988	0	0	shared D_80001530	shared D_8006F624	1	0		no
-80017DA8	func_80017DA8	472	0	0	shared D_80001530	shared D_8006F624	0	1		no
-80017F80	func_80017F80	1068	1	1	shared D_80001530	shared D_8006F624	4	0		ro-no
-800183AC	func_800183AC	1028	0	0	shared D_80001530	shared D_8006F624	2	0		no
-800187B0	func_800187B0	620	1	1	shared D_80001530	shared D_8006F624	0	0		ro-no
-80018A1C	func_80018A1C	376	0	0	shared D_80001530	shared D_8006F624	0	0		no
-80018B94	func_80018B94	920	0	0	shared D_80001530	shared D_8006F624	1	0		no
-80018F2C	func_80018F2C	64	0	0	shared D_80001530	shared D_8006F624	0	0		no
-80018F6C	func_80018F6C	36	0	0	shared D_80001530	shared D_8006F624	0	0		no
-80018F90	func_80018F90	240	1	1	shared D_80001530	shared D_8006F624	0	0		ro-no
-80019080	func_80019080	12	1	1	shared D_80001530	shared D_8006F624	0	0		ro-no
-8001908C	func_8001908C	44	0	0	shared D_80001530	shared D_8006F624	0	0		no
-800190B8	func_800190B8	408	0	0	shared D_80001530	shared D_8006F624	0	0		no
-80019250	func_80019250	328	1	1	shared D_80001530	shared D_8006F624	0	0		ro-no
-80019398	func_80019398	112	0	0	shared D_80001530	shared D_8006F624	0	0		no
-80019408	func_80019408	280	0	0	shared D_80001530	shared D_8006F624	0	0		no
-80019520	func_80019520	296	1	1	shared D_80001530	shared D_8006F624	0	0		ro-no
-80019648	func_80019648	220	0	0	shared D_80001530	shared D_8006F624	0	1		no
-80019724	func_80019724	220	0	0	shared D_80001530	shared D_8006F624	0	1		no
-80019800	func_80019800	196	1	1	shared D_80001530	shared D_8006F624	0	1		ro-no
-800198C4	func_800198C4	96	0	0	shared D_80001530	align	1	0		no
-80019924	func_80019924	108	0	0	shared D_80001530	align	1	0		no
-80019990	func_80019990	300	1	1	shared _vt.11GolFontBase	align	0	0		ro-no
-80019ABC	func_80019ABC	300	0	0	shared _vt.11GolFontBase	align	0	1		no
-80019BE8	func_80019BE8	244	0	0	shared _vt.11GolFontBase	-	0	0		no
-80019CDC	func_80019CDC	44	0	0	shared _vt.11GolFontBase	-	0	0		no
+80017520	build__11GolFontBasePCcP15GolRenderDevice	460					0	1		start
+800176EC	measureGlyphs__11GolFontBasePCc	484	0	0	-	shared gFontTexturePtr	2	1		no
+800178D0	isSeparatorColumn__11GolFontBasePlPUcll	252	1	1	shared D_80001530	shared gFontTexturePtr	0	1		ro-no
+800179CC	packStrips__11GolFontBaseP15GolRenderDeviceP16GolSurfaceFormat	988	0	0	shared D_80001530	shared gFontTexturePtr	1	0		no
+80017DA8	blitGlyphs__11GolFontBase	472	0	0	shared D_80001530	shared gFontTexturePtr	0	1		no
+80017F80	measureWrapped__11GolFontBaseP9GolStringllffPUlPl	1068	1	1	shared D_80001530	shared gFontTexturePtr	4	0		ro-no
+800183AC	drawWrapped__11GolFontBaseP9GolStringP15GolRenderDevicellllffP7GolRectll	1028	0	0	shared D_80001530	shared gFontTexturePtr	2	0		no
+800187B0	drawInBox__11GolFontBaseP9GolStringP15GolRenderDevicellffP7GolRectl	620	1	1	shared D_80001530	shared gFontTexturePtr	0	0		ro-no
+80018A1C	getClipRect__11GolFontBaseP15GolRenderDeviceP7GolRectT2	376	0	0	shared D_80001530	shared gFontTexturePtr	0	0		no
+80018B94	drawGlyphs__11GolFontBaseUlP15GolRenderDevicellffP7GolRectl	920	0	0	shared D_80001530	shared gFontTexturePtr	1	0		no
+80018F2C	_GLOBAL_.I.gFontTexture	64	0	0	shared D_80001530	shared gFontTexturePtr	0	0		no
+80018F6C	_GLOBAL_.D.gFontTexture	36	0	0	shared D_80001530	shared gFontTexturePtr	0	0		no
+80018F90	Font_ClipGlyph	240	1	1	shared D_80001530	shared gFontTexturePtr	0	0		ro-no
+80019080	Font_SetHeap	12	1	1	shared D_80001530	shared gFontTexturePtr	0	0		ro-no
+8001908C	Font_CompareGlyphs	44	0	0	shared D_80001530	shared gFontTexturePtr	0	0		no
+800190B8	drawString__11GolFontBaseP9GolStringP15GolRenderDevicellffP7GolRectl	408	0	0	shared D_80001530	shared gFontTexturePtr	0	0		no
+80019250	drawCString__11GolFontBasePUcP15GolRenderDevicellffP7GolRectl	328	1	1	shared D_80001530	shared gFontTexturePtr	0	0		ro-no
+80019398	findGlyph__11GolFontBaseUs	112	0	0	shared D_80001530	shared gFontTexturePtr	0	0		no
+80019408	measureCString__11GolFontBasePUcPlT2	280	0	0	shared D_80001530	shared gFontTexturePtr	0	0		no
+80019520	measureString__11GolFontBaseP9GolStringPlT2	296	1	1	shared D_80001530	shared gFontTexturePtr	0	0		ro-no
+80019648	countSeparatorColumns__11GolFontBasePlPUcll	220	0	0	shared D_80001530	shared gFontTexturePtr	0	1		no
+80019724	countGlyphColumns__11GolFontBasePlPUcll	220	0	0	shared D_80001530	shared gFontTexturePtr	0	1		no
+80019800	readReferenceColumn__11GolFontBasePlPUcl	196	1	1	shared D_80001530	shared gFontTexturePtr	0	1		ro-no
+800198C4	free__11GolFontBase	96	0	0	shared D_80001530	align	1	0		no
+80019924	allocGlyphs__11GolFontBasel	108	0	0	shared D_80001530	align	1	0		no
+80019990	createFromString__11GolFontBasePCcP15GolRenderDevicePUcP9GolStringl	300	1	1	shared _vt.11GolFontBase	align	0	0		ro-no
+80019ABC	createFromCString__11GolFontBasePCcP15GolRenderDevicePUcT3l	300	0	0	shared _vt.11GolFontBase	align	0	1		no
+80019BE8	createFromTable__11GolFontBaseP15GolRenderDeviceP9GolStringl	244	0	0	shared _vt.11GolFontBase	-	0	0		no
+80019CDC	reset__11GolFontBase	44	0	0	shared _vt.11GolFontBase	-	0	0		no
 80019D08	_._11GolFontBase	80	0	0	shared _vt.11GolFontBase	-	1	0		no
 80019D58	__11GolFontBase	64	0	0	shared _vt.11GolFontBase	-	1	0		no
-80019D98	func_80019D98	24	0	0	-	-	0	0		no
-80019DB0	func_80019DB0	24	1	1	-	-	0	0		open
-80019DC8	func_80019DC8	12	0	0	-	-	0	0		no
-80019DD4	func_80019DD4	8	0	0	-	-	0	0		no
-80019DDC	func_80019DDC	12	0	0	-	-	0	0		no
-80019DE8	func_80019DE8	12	0	0	-	-	0	0		no
-80019DF4	func_80019DF4	12	0	0	-	-	0	0		no
-80019E00	func_80019E00	40	1	1	-	-	0	0		open
-80019E28	func_80019E28	32	0	0	-	-	0	0		no
-80019E48	func_80019E48		0	0	-	-	0	0		no
+80019D98	getColor__11GolFontBaseP9ColorRGBA	24	0	0	-	-	0	0		no
+80019DB0	setColor__11GolFontBaseP9ColorRGBA	24	1	1	-	-	0	0		open
+80019DC8	isColorKeyed__11GolFontBase	12	0	0	-	-	0	0		no
+80019DD4	setSpacing__11GolFontBasel	8	0	0	-	-	0	0		no
+80019DDC	getSpacing__11GolFontBase	12	0	0	-	-	0	0		no
+80019DE8	isBuilt__11GolFontBase	12	0	0	-	-	0	0		no
+80019DF4	getHeight__11GolFontBase	12	0	0	-	-	0	0		no
+80019E00	setImageName__11GolFontBaseP6Bytes8	40	1	1	-	-	0	0		open
+80019E28	setColorKey__11GolFontBaseP9ColorRGBA	32	0	0	-	-	0	0		no
+80019E48	setFlags__11GolFontBaseUs		0	0	-	-	0	0		no

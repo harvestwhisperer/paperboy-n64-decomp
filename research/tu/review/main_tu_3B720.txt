@@ -1,12 +1,12 @@
 # src/main/tu_3B720  us rom 3B720-3BBA0  vram 8003AB20-8003AFA0  8 functions
 # rodata: 4 labels 800038E0-80003970
-# table _vt.12Unk_800038F0 (tu_3B720, 15 ptrs): _._12Unk_800038F0 func_8003AB20 func_8003AE64 func_8003AE0C func_8003AD6C func_8003ADDC func_8003ADAC  + elsewhere tu_2EEA0:6 tu_3BBA0:2
+# table _vt.25N64ColorNormalVertexArray (tu_3B720, 15 ptrs): _._25N64ColorNormalVertexArray read__25N64ColorNormalVertexArrayP13GolFileParser allocate__25N64ColorNormalVertexArrayl free__25N64ColorNormalVertexArray freeNormals__25N64ColorNormalVertexArray getNormal__25N64ColorNormalVertexArraylP5Vec3f setNormal__25N64ColorNormalVertexArraylP5Vec3f  + elsewhere tu_2EEA0:6 tu_3BBA0:2
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_8003AB20 | 8003AB20 | 0x24C | - | - | tbl:_vt.12Unk_800038F0 | - | tu_46B40 | 2 | - | - | -
-no | func_8003AD6C | 8003AD6C | 0x40 | - | - | tbl:_vt.12Unk_800038F0 | - | _op_vdel | 0 | - | - | -
-no | func_8003ADAC | 8003ADAC | 0x30 | - | - | tbl:_vt.12Unk_800038F0 | - | - | 0 | - | - | -
-no | func_8003ADDC | 8003ADDC | 0x30 | - | - | tbl:_vt.12Unk_800038F0 | - | - | 0 | - | - | -
-no | func_8003AE0C | 8003AE0C | 0x58 | - | - | tbl:_vt.12Unk_800038F0 | - | _op_vdel | 0 | - | - | -
-no | func_8003AE64 | 8003AE64 | 0xDC | - | - | tbl:_vt.12Unk_800038F0 | - | _op_vnew libc tu_4BF70 | 1 | -; shared 1 | - | -
-ro-no ro:shared _vt.12Unk_800038F0 da:- | __12Unk_800038F0 | 8003AF40 | 0x44 | - | - | tu_2F750:1 | - | tu_2EEA0 | 1 | - | - | -
-no | _._12Unk_800038F0 | 8003AF84 | 0x1C | - | - | tbl:_vt.12Unk_800038F0 | - | tu_3BBA0 | 0 | - | - | 3: tu_2EEA0 tu_3A0B0 tu_3B130
+START | read__25N64ColorNormalVertexArrayP13GolFileParser | 8003AB20 | 0x24C | - | - | tbl:_vt.25N64ColorNormalVertexArray | - | tu_46B40 | 2 | - | - | -
+no | freeNormals__25N64ColorNormalVertexArray | 8003AD6C | 0x40 | - | - | tbl:_vt.25N64ColorNormalVertexArray | - | _op_vdel | 0 | - | - | -
+no | setNormal__25N64ColorNormalVertexArraylP5Vec3f | 8003ADAC | 0x30 | - | - | tbl:_vt.25N64ColorNormalVertexArray | - | - | 0 | - | - | -
+no | getNormal__25N64ColorNormalVertexArraylP5Vec3f | 8003ADDC | 0x30 | - | - | tbl:_vt.25N64ColorNormalVertexArray | - | - | 0 | - | - | -
+no | free__25N64ColorNormalVertexArray | 8003AE0C | 0x58 | - | - | tbl:_vt.25N64ColorNormalVertexArray | - | _op_vdel | 0 | - | - | -
+no | allocate__25N64ColorNormalVertexArrayl | 8003AE64 | 0xDC | - | - | tbl:_vt.25N64ColorNormalVertexArray | - | _op_vnew libc tu_4BF70 | 1 | -; shared 1 | - | -
+ro-no ro:shared _vt.25N64ColorNormalVertexArray da:- | __25N64ColorNormalVertexArray | 8003AF40 | 0x44 | - | - | tu_2F750:1 | - | tu_2EEA0 | 1 | - | - | -
+no | _._25N64ColorNormalVertexArray | 8003AF84 | 0x1C | - | - | tbl:_vt.25N64ColorNormalVertexArray | - | tu_3BBA0 | 0 | - | - | 3: tu_2EEA0 tu_3A0B0 tu_3B130

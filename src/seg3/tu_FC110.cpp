@@ -1,13 +1,13 @@
 #include "common.h"
-#include "types/unk_8013419C.h"
+#include "types/screen_fade.h"
 #include "types/render/gol_render_device.h"
 #include "types/gol_camera_base.h"
 #include "types/gol_surface.h"
 
 #ifdef NON_MATCHING
 // Draws the fade: two triangles over the viewport, alpha by the time left.
-void Unk_8013419C::func_80133DE0(GolRenderDevice* dev) {  // differs: the ROM passes vfunc34 a sixth argument, 0
-    Unk_80033098 v[4];
+void ScreenFade::draw(GolRenderDevice* dev) {  // differs: the ROM passes vfunc34 a sixth argument, 0
+    ScreenVertex v[4];
     Viewport vp;
     f32 t;
     f32 x0;
@@ -22,8 +22,8 @@ void Unk_8013419C::func_80133DE0(GolRenderDevice* dev) {  // differs: the ROM pa
         } else {
             vp.top = 0;
             vp.left = 0;
-            vp.bottom = dev->vfunc6()->unk28;
-            vp.right = dev->vfunc6()->unk26;
+            vp.bottom = dev->getSurface()->unk28;
+            vp.right = dev->getSurface()->unk26;
         }
         t = (f32)(s32)remaining / (f32)(s32)duration;
         if (!(flags & 2)) {
@@ -65,19 +65,19 @@ void Unk_8013419C::func_80133DE0(GolRenderDevice* dev) {  // differs: the ROM pa
         v[3].color.g = color.g;
         v[3].color.b = color.b;
         v[3].color.a = alpha;
-        dev->vfunc46(alpha, 1);
-        dev->vfunc34(&v[1], &v[0], &v[3], material);
-        dev->vfunc34(&v[3], &v[0], &v[2], material);
-        dev->vfunc47();
+        dev->setAlphaOverride(alpha, 1);
+        dev->drawScreenTriangle(&v[1], &v[0], &v[3], material);
+        dev->drawScreenTriangle(&v[3], &v[0], &v[2], material);
+        dev->clearAlphaOverride();
     }
 }
 #else
-INCLUDE_ASM("src/seg3/tu_FC110", func_80133DE0);
+INCLUDE_ASM("src/seg3/tu_FC110", draw__10ScreenFadeP15GolRenderDevice);
 #endif
 
 INCLUDE_RODATA("src/seg3/tu_FC110", D_80129DE8);
 
-static inline void stop(Unk_8013419C* fade) {
+static inline void stop(ScreenFade* fade) {
     fade->material = NULL;
     fade->camera = NULL;
     fade->remaining = 0;
@@ -90,11 +90,11 @@ static inline void stop(Unk_8013419C* fade) {
 }
 
 // Counts the fade down; it stops on the update after it reaches zero.
-void Unk_8013419C::func_80134044(u32 dt) {
+void ScreenFade::update(u32 dt) {
     if (flags & 1) {
         if (remaining == 0) {
             if (flags & 4) {
-                stop(this);
+                ::stop(this);
             } else {
                 flags |= 4;
             }
@@ -107,7 +107,7 @@ void Unk_8013419C::func_80134044(u32 dt) {
     }
 }
 
-void Unk_8013419C::func_801340B8() {
+void ScreenFade::stop() {
     material = NULL;
     camera = NULL;
     remaining = 0;
@@ -119,7 +119,7 @@ void Unk_8013419C::func_801340B8() {
     color.a = 0;
 }
 
-void Unk_8013419C::func_801340E0(u32 duration, s32 fadeIn, GolMaterial* material, GolCameraBase* camera) {
+void ScreenFade::start(u32 duration, s32 fadeIn, GolMaterial* material, GolCameraBase* camera) {
     this->material = material;
     remaining = duration;
     this->duration = duration;
@@ -130,7 +130,7 @@ void Unk_8013419C::func_801340E0(u32 duration, s32 fadeIn, GolMaterial* material
     }
 }
 
-void Unk_8013419C::func_80134114() {
+void ScreenFade::init() {
     material = NULL;
     camera = NULL;
     remaining = 0;
@@ -142,14 +142,14 @@ void Unk_8013419C::func_80134114() {
     color.a = 0;
 }
 
-void Unk_8013419C::func_8013413C() {
-    func_801340B8();
+void ScreenFade::release() {
+    stop();
 }
 
-Unk_8013419C::~Unk_8013419C() {
-    func_8013413C();
+ScreenFade::~ScreenFade() {
+    release();
 }
 
-Unk_8013419C::Unk_8013419C() {
-    func_80134114();
+ScreenFade::ScreenFade() {
+    init();
 }

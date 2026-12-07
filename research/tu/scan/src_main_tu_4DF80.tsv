@@ -1,18 +1,18 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8004D380	func_8004D380	108					0	0		start
-8004D3EC	func_8004D3EC	96	0	0	-	-	0	0		no
-8004D44C	func_8004D44C	44	0	0	-	-	0	0		no
-8004D478	func_8004D478	44	0	0	-	-	0	0		no
-8004D4A4	func_8004D4A4	36	0	0	-	-	0	0		no
-8004D4C8	func_8004D4C8	92	0	0	-	-	0	0		no
-8004D524	func_8004D524	60	0	0	-	-	0	0		no
-8004D560	func_8004D560	88	1	1	-	-	0	0		open
-8004D5B8	_._12Unk_8004D5DC	36	0	0	-	-	0	0		no
-8004D5DC	func_8004D5DC	20	0	0	-	-	0	0		no
-8004D5F0	func_8004D5F0	36	1	1	-	-	0	0		open
-8004D614	func_8004D614	164	0	0	-	-	0	1		no
-8004D6B8	func_8004D6B8	76	0	0	-	-	0	0		no
-8004D704	func_8004D704	84	0	0	-	-	0	0		no
-8004D758	func_8004D758	36	0	0	-	-	0	0		no
-8004D77C	_._12Unk_8004D7A0	36	0	0	-	-	0	0		no
-8004D7A0	func_8004D7A0		1	1	-	-	0	0		open
+8004D380	setVolume__9SfxHandleP10GameObjectlf	108					0	0		start
+8004D3EC	isPlaying__9SfxHandleP10GameObjectl	96	0	0	-	-	0	0		no
+8004D44C	stopLooping__9SfxHandle	44	0	0	-	-	0	0		no
+8004D478	stop__9SfxHandle	44	0	0	-	-	0	0		no
+8004D4A4	hasSound__9SfxHandlel	36	0	0	-	-	0	0		no
+8004D4C8	play__9SfxHandleP10GameObjectl	92	0	0	-	-	0	0		no
+8004D524	close__9SfxHandle	60	0	0	-	-	0	0		no
+8004D560	open__9SfxHandlePCcP5Vec3f	88	1	1	-	-	0	0		open
+8004D5B8	_._9SfxHandle	36	0	0	-	-	0	0		no
+8004D5DC	__9SfxHandle	20	0	0	-	-	0	0		no
+8004D5F0	setEntry__7SfxBanklUsP8SfxSound	36	1	1	-	-	0	0		open
+8004D614	find__7SfxBankUs	164	0	0	-	-	0	1		no
+8004D6B8	allocate__7SfxBankl	76	0	0	-	-	0	0		no
+8004D704	release__7SfxBank	84	0	0	-	-	0	0		no
+8004D758	setName__7SfxBankPCc	36	0	0	-	-	0	0		no
+8004D77C	_._7SfxBank	36	0	0	-	-	0	0		no
+8004D7A0	__7SfxBank		1	1	-	-	0	0		open

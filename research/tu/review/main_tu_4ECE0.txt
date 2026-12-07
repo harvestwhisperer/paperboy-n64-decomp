@@ -1,4 +1,4 @@
 # src/main/tu_4ECE0  us rom 4ECE0-4EE50  vram 8004E0E0-8004E250  1 functions
 # rodata: 1 labels 80005520-80005530
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_8004E0E0 | 8004E0E0 | 0x170 | - | - | tu_4CD90:1 | - | tu_40D10 tu_46B40 tu_4D0D0 tu_DD50 | 1: SMB | -; shared 1 | - | -
+START | SfxSet_ReadSmb | 8004E0E0 | 0x170 | - | - | tu_4CD90:1 | - | tu_40D10 tu_46B40 tu_4D0D0 tu_DD50 | 1: SMB | -; shared 1 | - | -

@@ -30,24 +30,24 @@ class N64Camera : public GolCameraBase {
     /* 0x288 */ u16 perspNorm;
 
     N64Camera();
-    void vfunc11() asm("func_80029D30");
-    void vfunc1() asm("func_80029E3C");
-    void vfunc2() asm("func_80029FD4");
-    void vfunc9(f32* point, f32* out) asm("func_8002A1CC");
-    void func_8002A3F8(Mtx* out, f32 scale, f32* pivot) asm("func_8002A3F8");
-    void vfunc5(CameraWindow* window) asm("func_8002A620");
-    void vfunc8(f32* point, f32* out) asm("func_8002A778");
-    void vfunc7(Mat4f* out) asm("func_8002A8C0");
-    void vfunc6(Mat4f* out) asm("func_8002A944");
-    void func_8002A9C8(s32 unused) asm("func_8002A9C8");  // callers pass the frame
-    void vfunc4(Viewport* rect) asm("func_8002A9F0");
-    void func_8002AAF8() asm("func_8002AAF8");
-    void func_8002AB80(GolRenderDevice* device) asm("func_8002AB80");
+    void update();
+    void updateView();
+    void updateProjection();
+    void worldToScreen(f32* point, f32* out);
+    void getScaledViewProjMtx(Mtx* out, f32 scale, f32* pivot);
+    void setWindow(CameraWindow* window);
+    void worldToView(f32* point, f32* out);
+    void getProjectionMatrix(Mat4f* out);
+    void getViewMatrix(Mat4f* out);
+    void prepare(s32 unused);  // callers pass the frame
+    void setViewport(Viewport* rect);
+    void updateVp();
+    void bindDevice(GolRenderDevice* device);
     ~N64Camera();
-    Vp* func_8002ACE8() asm("func_8002ACE8");
-    u16 func_8002ACF0() asm("func_8002ACF0");
-    void func_8002ACFC(Mtx* out) asm("func_8002ACFC");
-    void func_8002ADAC(u16 norm) asm("func_8002ADAC");
+    Vp* getVp();
+    u16 getPerspNorm();
+    void getViewProjMtx(Mtx* out);
+    void setPerspNorm(u16 norm);
 };
 SIZE_ASSERT(N64Camera, 0x290);
 

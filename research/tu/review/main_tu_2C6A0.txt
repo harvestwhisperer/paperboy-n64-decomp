@@ -2,14 +2,14 @@
 # rodata: 1 labels 80002900-80002910
 # data: 1 labels 80072BB0-80072BC0
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | disableClipping__12Unk_8002BD80 | 8002BAA0 | 0x54 | - | - | tu_318E0:5 tu_3A950:2 | - | - | 0 | - | - | -
-no | enableClipping__12Unk_8002BD80 | 8002BAF4 | 0x5C | - | - | tu_318E0:5 | - | - | 0 | - | - | -
-open ro:- da:- | close__12Unk_8002BD80l | 8002BB50 | 0x8C | - | - | tu_318E0:1 | - | writebackdcache | 0 | - | - | -
-no | branch__12Unk_8002BD80P12Unk_8002BD80 | 8002BBDC | 0x38 | - | - | - | - | - | 0 | - | - | -
-no | func_8002BC14 | 8002BC14 | 0x14 | - | - | tu_2D1C0:1 tu_2DC10:1 tu_2F750:6 tu_318E0:14 tu_38BD0:1 | - | - | 0 | - | - | -
-no | reserve__12Unk_8002BD80PP3GfxUl | 8002BC28 | 0x44 | - | - | tu_2D1C0:1 tu_2DC10:1 tu_2F750:6 tu_318E0:14 tu_38BD0:1 | - | - | 0 | - | - | -
-no | clear__12Unk_8002BD80 | 8002BC6C | 0x40 | - | _._12Unk_8002BD80 | tu_318E0:1 | - | _op_vdel | 0 | - | - | -
-no | open__12Unk_8002BD80lUl | 8002BCAC | 0x84 | - | - | tu_318E0:1 | - | _op_vnew tu_4BF70 | 1 | D_80072BB0 | - | -
-ro-no ro:- da:shared D_80072BB0 | func_8002BD30 | 8002BD30 | 0xC | - | - | tu_7FE0:1 | - | - | 0 | D_80072BB0 | - | -
-no | _._12Unk_8002BD80 | 8002BD3C | 0x44 | - | - | tu_318E0:1 | clear__12Unk_8002BD80 | tu_4BF70 | 0 | - | - | -
-open ro:- da:- | __12Unk_8002BD80 | 8002BD80 | 0x1C | - | - | tu_318E0:1 | - | - | 0 | - | - | -
+START | disableClipping__14N64DisplayList | 8002BAA0 | 0x54 | - | - | tu_318E0:5 tu_3A950:2 | - | - | 0 | - | - | -
+no | enableClipping__14N64DisplayList | 8002BAF4 | 0x5C | - | - | tu_318E0:5 | - | - | 0 | - | - | -
+open ro:- da:- | close__14N64DisplayListl | 8002BB50 | 0x8C | - | - | tu_318E0:1 | - | writebackdcache | 0 | - | - | -
+no | branch__14N64DisplayListP14N64DisplayList | 8002BBDC | 0x38 | - | - | - | - | - | 0 | - | - | -
+no | commit__14N64DisplayListl | 8002BC14 | 0x14 | - | - | tu_2D1C0:1 tu_2DC10:1 tu_2F750:6 tu_318E0:14 tu_38BD0:1 | - | - | 0 | - | - | -
+no | reserve__14N64DisplayListPP3GfxUl | 8002BC28 | 0x44 | - | - | tu_2D1C0:1 tu_2DC10:1 tu_2F750:6 tu_318E0:14 tu_38BD0:1 | - | - | 0 | - | - | -
+no | clear__14N64DisplayList | 8002BC6C | 0x40 | - | _._14N64DisplayList | tu_318E0:1 | - | _op_vdel | 0 | - | - | -
+no | open__14N64DisplayListlUl | 8002BCAC | 0x84 | - | - | tu_318E0:1 | - | _op_vnew tu_4BF70 | 1 | gDisplayListHeapId | - | -
+ro-no ro:- da:shared gDisplayListHeapId | setHeapId__14N64DisplayListl | 8002BD30 | 0xC | - | - | tu_7FE0:1 | - | - | 0 | gDisplayListHeapId | - | -
+no | _._14N64DisplayList | 8002BD3C | 0x44 | - | - | tu_318E0:1 | clear__14N64DisplayList | tu_4BF70 | 0 | - | - | -
+open ro:- da:- | __14N64DisplayList | 8002BD80 | 0x1C | - | - | tu_318E0:1 | - | - | 0 | - | - | -

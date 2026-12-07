@@ -1,13 +1,13 @@
 #include "common.h"
-#include "types/unk_800038F0.h"
+#include "types/n64_color_normal_vertex_array.h"
 #include "types/gol_file_parser.h"
 #include "src/main/tu_3B130.h"
 #include "src/main/tu_4BF70.h"
 #include "src/main/tu_7FE0.h"
 
-void Unk_800038F0::vfunc2(GolFileParser* parser) {
+void N64ColorNormalVertexArray::read(GolFileParser* parser) {
     if (unk0 != 0) {
-        vfunc4();
+        free();
     }
     unk2 = 3;
     parser->expectToken(TOKEN_OPEN_BRACKET);
@@ -17,7 +17,7 @@ void Unk_800038F0::vfunc2(GolFileParser* parser) {
     }
     parser->expectToken(TOKEN_CLOSE_BRACKET);
     parser->expectToken(TOKEN_OPEN_BRACE);
-    vfunc3(count);
+    allocate(count);
     for (u32 i = 0; i < unk0; i++) {
         unkC[i].unk0 = (s16)parser->readFloat();
         unkC[i].unk2 = (s16)parser->readFloat();
@@ -36,7 +36,7 @@ void Unk_800038F0::vfunc2(GolFileParser* parser) {
     parser->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-void Unk_800038F0::vfunc5(void) {
+void N64ColorNormalVertexArray::freeNormals(void) {
     if (unk18 != NULL) {
         delete[] unk18;
         unk18 = NULL;
@@ -44,15 +44,15 @@ void Unk_800038F0::vfunc5(void) {
     unk2 = 1;
 }
 
-void Unk_800038F0::vfunc12(s32 index, Vec3f* src) {
+void N64ColorNormalVertexArray::setNormal(s32 index, Vec3f* src) {
     unk18[index] = *src;
 }
 
-void Unk_800038F0::vfunc8(s32 index, Vec3f* out) {
+void N64ColorNormalVertexArray::getNormal(s32 index, Vec3f* out) {
     *out = unk18[index];
 }
 
-void Unk_800038F0::vfunc4(void) {
+void N64ColorNormalVertexArray::free(void) {
     if (unkC != NULL) {
         delete[] unkC;
         unkC = NULL;
@@ -64,16 +64,16 @@ void Unk_800038F0::vfunc4(void) {
     unk2 = 1;
 }
 
-void Unk_800038F0::vfunc3(s32 newCount) {
+void N64ColorNormalVertexArray::allocate(s32 newCount) {
     if (unk0 != 0) {
-        vfunc4();
+        free();
     }
     unk2 = 3;
     unk0 = newCount;
-    func_8004B3BC(D_800740B0);
-    unkC = new Unk_80003978_Vertex[unk0];
+    Heap_PushId(gN64VertexArrayHeapId);
+    unkC = new N64VertexArray_Vertex[unk0];
     unk18 = new Vec3f[unk0];
-    func_8004B390();
+    Heap_PopId();
     if (!unkC || !unk18) {
         __assert("", NULL, 0, NULL);
     }
@@ -81,7 +81,7 @@ void Unk_800038F0::vfunc3(s32 newCount) {
     memset(unk18, 0, 4);
 }
 
-Unk_800038F0::Unk_800038F0() {
+N64ColorNormalVertexArray::N64ColorNormalVertexArray() {
     unkC = NULL;
     unk18 = NULL;
     unk2 = 1;

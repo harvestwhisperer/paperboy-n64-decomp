@@ -1,0 +1,28 @@
+#ifndef UI_LEVEL_DB_H
+#define UI_LEVEL_DB_H
+
+#include "common.h"
+#include "types/level_db.h"
+
+// tu_98090: a level section (LevelDb) the six game states build (constructor) and load
+// (load) from a script in a named directory, then from the hazard's own `<TYPE>.LDB`;
+// its one instance is D_80127530. unk48 is gUiManager (tu_A2C70) when loaded.
+class UiLevelDb : public LevelDb {
+  public:
+    /* 0x48 */ void* unk48;
+    /* 0x4C */ char name[0x20];
+    /* 0x6C */ char unk6C[9];
+
+    void loadHazard();
+    virtual void* createObject(ObjectRecord* arg, s32 a2);
+    void clear();
+    void load(const char* dir, const char* path);
+    ~UiLevelDb();
+    UiLevelDb();
+    void getName(char* out);
+    void setName(const char* name);
+    virtual void* getWorld();
+    static UiLevelDb* getInstance();
+};
+
+#endif

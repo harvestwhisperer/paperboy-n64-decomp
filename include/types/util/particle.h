@@ -10,7 +10,7 @@ struct Particle : GolWorldEntity {
     /* 0x40 */ s32 unk40;
 
     Particle();
-    void func_80125610(f32 dt, Vec3f* accel) asm("func_80125610");
+    void step(f32 dt, Vec3f* accel);
 };
 
 #endif

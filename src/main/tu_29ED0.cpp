@@ -5,11 +5,11 @@
 #include "src/main/tu_4BF70.h"
 #include "src/main/tu_7FE0.h"
 
-s32 D_80070B90 = -1;
+s32 gVertexArrayHeapId = -1;
 
 // Classifies a box (min xyz, max xyz) against the six frustum planes: 0 outside, 1 crossing,
 // 2 inside.
-s32 func_800292D0(FrustumData* frustum, f32* box) {
+s32 Frustum_TestBox(FrustumData* frustum, f32* box) {
     f32(*plane)[4] = frustum->planes;
     f32(*end)[4] = frustum->planes + 6;
     s32 bits = 0;
@@ -91,7 +91,7 @@ s32 func_800292D0(FrustumData* frustum, f32* box) {
 }
 
 // Classifies a sphere against the six frustum planes: 0 outside, 1 crossing, 2 inside.
-s32 func_80029480(FrustumData* frustum, Vec3f* point, f32 radius) {
+s32 Frustum_TestSphere(FrustumData* frustum, Vec3f* point, f32 radius) {
     s32 inside = 0;
     f32(*plane)[4] = frustum->planes;
     f32(*end)[4] = frustum->planes + 6;
@@ -114,14 +114,14 @@ s32 func_80029480(FrustumData* frustum, Vec3f* point, f32 radius) {
     return 1;
 }
 
-void GdbVertexArray::vfunc2(GolFileParser* parser) {
+void GdbVertexArray::read(GolFileParser* parser) {
     if (unk0 != 0) {
-        vfunc4();
+        free();
     }
     unk0 = parser->beginArray();
-    func_8004B3BC(D_80070B90);
+    Heap_PushId(gVertexArrayHeapId);
     unk4 = new Vec3f[unk0];
-    func_8004B390();
+    Heap_PopId();
     if (unk4 == NULL) {
         __assert("", NULL, 0, NULL);
     }
@@ -134,68 +134,68 @@ void GdbVertexArray::vfunc2(GolFileParser* parser) {
     parser->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-void GdbVertexArray::func_80029654(s32 arg0) {
-    D_80070B90 = arg0;
+void GdbVertexArray::setHeapId(s32 arg0) {
+    gVertexArrayHeapId = arg0;
 }
 
-void GdbVertexArray::vfunc5(void) {
+void GdbVertexArray::freeNormals(void) {
 }
 
-void GdbVertexArray::vfunc15(void) {
+void GdbVertexArray::restoreColors(void) {
 }
 
-void GdbVertexArray::vfunc14(PotorooTruffle* op) {
+void GdbVertexArray::adjustColors(VertexColorAdjust* op) {
 }
 
-void GdbVertexArray::vfunc13(s32, u8*) {
+void GdbVertexArray::setColor(s32, u8*) {
 }
 
-void GdbVertexArray::vfunc12(s32, Vec3f*) {
+void GdbVertexArray::setNormal(s32, Vec3f*) {
 }
 
-void GdbVertexArray::vfunc11(s32, Vec3f*) {
+void GdbVertexArray::setTexCoord(s32, Vec3f*) {
 }
 
-void GdbVertexArray::vfunc10(s32 index, Vec3f* src) {
+void GdbVertexArray::setPosition(s32 index, Vec3f* src) {
     unk4[index].x = src->x;
     unk4[index].y = src->y;
     unk4[index].z = src->z;
 }
 
-void GdbVertexArray::vfunc9(s32, u8* out) {
+void GdbVertexArray::getColor(s32, u8* out) {
     out[0] = 0;
     out[1] = 0;
     out[2] = 0;
     out[3] = 0;
 }
 
-void GdbVertexArray::vfunc8(s32, Vec3f* out) {
+void GdbVertexArray::getNormal(s32, Vec3f* out) {
     out->x = 0;
     out->y = 0;
     out->z = 0;
 }
 
-void GdbVertexArray::vfunc7(s32, Vec3f* out) {
+void GdbVertexArray::getTexCoord(s32, Vec3f* out) {
     out->x = 0;
     out->y = 0;
 }
 
-void GdbVertexArray::vfunc6(s32 index, Vec3f* out) {
+void GdbVertexArray::getPosition(s32 index, Vec3f* out) {
     out->x = unk4[index].x;
     out->y = unk4[index].y;
     out->z = unk4[index].z;
 }
 
-void GdbVertexArray::vfunc4(void) {
+void GdbVertexArray::free(void) {
     if (unk4 != NULL) {
         delete[] unk4;
         unk4 = NULL;
     }
 }
 
-void GdbVertexArray::vfunc3(s32 newCount) {
+void GdbVertexArray::allocate(s32 newCount) {
     if (unk0 != 0) {
-        vfunc4();
+        free();
     }
     unk0 = newCount;
     unk4 = new Vec3f[unk0];
@@ -205,7 +205,7 @@ void GdbVertexArray::vfunc3(s32 newCount) {
 }
 
 GdbVertexArray::~GdbVertexArray() {
-    vfunc4();
+    free();
 }
 
 GdbVertexArray::GdbVertexArray() {
@@ -214,18 +214,18 @@ GdbVertexArray::GdbVertexArray() {
     unk4 = NULL;
 }
 
-u16 GdbVertexArray::func_8002986C() {
+u16 GdbVertexArray::getType() {
     return unk2;
 }
 
-u16 GdbVertexArray::func_80029878() {
+u16 GdbVertexArray::getCount() {
     return unk0;
 }
 
-s32 GdbVertexArray::func_80029884() {
+s32 GdbVertexArray::hasVertices() {
     return unk0 != 0;
 }
 
-Vec3f* GdbVertexArray::func_80029890() {
+Vec3f* GdbVertexArray::getPositions() {
     return unk4;
 }

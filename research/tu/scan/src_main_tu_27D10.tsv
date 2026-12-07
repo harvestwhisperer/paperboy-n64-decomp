@@ -1,11 +1,11 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80027110	func_80027110	1260					3	0		start
-800275FC	func_800275FC	988	0	0	shared D_800021E8	-	2	0		no
+80027110	readHeader__10GolTgaFile	1260					3	0		start
+800275FC	readToSurface__10GolTgaFileP10GolSurfacelPUc	988	0	0	shared D_800021E8	-	2	0		no
 800279D8	decompressTgaRle__10GolTgaFilePUcT1	288	0	0	shared D_800021E8	-	0	0		no
-80027AF8	func_80027AF8	1812	0	0	shared D_800021E8	-	2	0		no
-8002820C	func_8002820C	252	0	0	shared D_800021E8	-	2	1		no
-80028308	func_80028308	16	0	0	shared _vt.10GolTgaFile	shared D_80070B60	1	1		no
+80027AF8	readToTiledSurface__10GolTgaFileP12TiledSurfacelPUc	1812	0	0	shared D_800021E8	-	2	0		no
+8002820C	open__10GolTgaFilePCc	252	0	0	shared D_800021E8	-	2	1		no
+80028308	getExtension__10GolTgaFile	16	0	0	shared _vt.10GolTgaFile	shared gTgaExtension	1	1		no
 80028318	__10GolTgaFile	60	0	0	shared _vt.10GolTgaFile	-	1	0		no
-80028354	func_80028354	8	0	0	shared _vt.10GolTgaFile	-	1	0		no
-8002835C	func_8002835C	8	0	0	shared _vt.10GolTgaFile	-	1	0		no
+80028354	decodeToSurface__10GolTgaFilePUcP10GolSurfacelT1	8	0	0	shared _vt.10GolTgaFile	-	1	0		no
+8002835C	readToBuffer__10GolTgaFilePUc	8	0	0	shared _vt.10GolTgaFile	-	1	0		no
 80028364	_._10GolTgaFile		0	0	shared _vt.10GolTgaFile	-	1	0		no

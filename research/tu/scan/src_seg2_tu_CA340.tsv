@@ -1,7 +1,7 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80101F60	func_80101F60	324					8	0		start
-801020A4	func_801020A4	184	0	0	shared _vt.12Unk_800B9528	-	3	0		no
-8010215C	_._12Unk_800B9528	36	0	0	shared _vt.12Unk_800B9528	-	1	0		no
-80102180	func_80102180	52	1	1	shared _vt.12Unk_800B9528	-	1	0		ro-no
-801021B4	func_801021B4	28	0	0	shared _vt.12Unk_800B9528	-	1	0		no
-801021D0	func_801021D0		1	1	shared _vt.12Unk_800B9528	-	2	0		ro-no
+80101F60	advance__13PulsingObjectl	324					8	0		start
+801020A4	render__13PulsingObject	184	0	0	shared _vt.13PulsingObject	-	3	0		no
+8010215C	_._13PulsingObject	36	0	0	shared _vt.13PulsingObject	-	1	0		no
+80102180	__13PulsingObject	52	1	1	shared _vt.13PulsingObject	-	1	0		ro-no
+801021B4	release__13PulsingObject	28	0	0	shared _vt.13PulsingObject	-	1	0		no
+801021D0	reset__13PulsingObject		1	1	shared _vt.13PulsingObject	-	2	0		ro-no

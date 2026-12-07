@@ -32,11 +32,11 @@ struct N64ControllerSystem : public InputManager {
     virtual s32 poll(s32 arg1);
     virtual s32 getChangeCount();
 
-    void func_80046BC0() asm("func_80046BC0");
+    void start();
     s32 pfsFreeBlocks(OSPfs* pfs, s32* bytes_not_used);
     s32 pfsFileState(OSPfs* pfs, s32 file_no, OSPfsState* state);
     s32 pfsNumFiles(OSPfs* pfs, s32* max_files, s32* files_used);
-    s32 func_800474F8(OSPfs* pfs) asm("func_800474F8");
+    s32 motorForceStop(OSPfs* pfs);
     s32 motorStop(OSPfs* pfs);
     s32 motorStart(OSPfs* pfs);
     s32 motorInit(OSPfs* pfs, s32 channel);

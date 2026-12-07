@@ -12,7 +12,7 @@ static inline const u16* emptyEntry() {
 
 INCLUDE_RODATA("src/main/tu_41CE0", _vt.11InputDevice);
 
-void InputDevice::func_800410E0(f32 val, f32 prev, u32 id) {
+void InputDevice::sendAxisChange(f32 val, f32 prev, u32 id) {
     s32 pressed = -1;
     s32 released = pressed;
     u32 code = id;
@@ -44,7 +44,7 @@ void InputDevice::func_800410E0(f32 val, f32 prev, u32 id) {
     }
 }
 
-void InputDevice::func_80041270(s32 delta) {
+void InputDevice::updateRepeat(s32 delta) {
     u32 prefix = 0;
     this->repeatTimer -= delta;
     if (!this->repeatEnabled)
@@ -94,12 +94,12 @@ void InputDevice::func_80041270(s32 delta) {
         this->repeatTimer = this->repeatDelay;
     }
     for (s32 k = 0; k < this->listenerCount; k++) {
-        func_8004278C(this->listeners[k], this->timestamp, this);
+        DirectionPad_OnKeyRepeat(this->listeners[k], this->timestamp, this);
     }
 }
 
 s32 InputDevice::pakCheck() {
-    return this->vfunc37();
+    return this->motorStop();
 }
 
 s32 InputDevice::disable() {
@@ -131,7 +131,7 @@ s32 InputDevice::getButtonCount() {
     return 0x100;
 }
 
-s32 InputDevice::func_800414E4(void* listener) {
+s32 InputDevice::removeListener(void* listener) {
     s32 i = 0;
     while (i < this->listenerCount) {
         if (this->listeners[i] == listener) {
@@ -147,12 +147,12 @@ s32 InputDevice::func_800414E4(void* listener) {
     return 0;
 }
 
-s32 InputDevice::func_80041564(void* listener) {
+s32 InputDevice::addListener(void* listener) {
     this->listeners[this->listenerCount++] = listener;
     return this->listenerCount;
 }
 
-s32 InputDevice::func_80041580(s32 axis1, s32 axis2) {
+s32 InputDevice::getDirection(s32 axis1, s32 axis2) {
     f32 x = this->getAxisValue(axis1);
     f32 y = this->getAxisValue(axis2);
     if (axis1 == 2) {
@@ -191,7 +191,7 @@ void InputDevice::onInput(s32 a1, s32 value, s32 deliver) {
     }
 }
 
-void InputDevice::func_800416F8() {
+void InputDevice::resetRepeatAxes() {
     s32 mask = 1;
     s32 buttons = this->repeatMask;
     s32 i = 0;
@@ -204,7 +204,7 @@ void InputDevice::func_800416F8() {
     }
 }
 
-const u16* InputDevice::vfunc10(s32 code) {
+const u16* InputDevice::getCodeName(s32 code) {
     u16 index = code;
     GolStringTable* device;
     code &= 0xF0000000;
@@ -227,35 +227,35 @@ const u16* InputDevice::vfunc10(s32 code) {
     return emptyEntry();
 }
 
-u16* InputDevice::func_80041814() {
-    if (this->analogMap == D_80076180)
+u16* InputDevice::getAnalogMap() {
+    if (this->analogMap == gIdentityCodeMap)
         return 0;
     return this->analogMap;
 }
 
-u16* InputDevice::func_80041834() {
-    if (this->buttonMap == D_80076180)
+u16* InputDevice::getButtonMap() {
+    if (this->buttonMap == gIdentityCodeMap)
         return 0;
     return this->buttonMap;
 }
 
-void InputDevice::func_80041854(u16* a1, u16* a2) {
+void InputDevice::setCodeMaps(u16* a1, u16* a2) {
     this->buttonMap = a1;
     if (!a1) {
-        this->buttonMap = D_80076180;
+        this->buttonMap = gIdentityCodeMap;
     }
     this->analogMap = a2;
     if (!a2) {
-        this->analogMap = D_80076180;
+        this->analogMap = gIdentityCodeMap;
     }
 }
 
-void InputDevice::func_80041884(const char* n) {
+void InputDevice::setName(const char* n) {
     strncpy(this->name, n, 0x1F);
     this->name[0x1F] = 0;
 }
 
-void InputDevice::func_800418B4(s32 rate, s32 delay) {
+void InputDevice::setRepeat(s32 rate, s32 delay) {
     if (rate) {
         this->repeatDelay = delay;
         this->repeatRate = rate;
@@ -266,25 +266,25 @@ void InputDevice::func_800418B4(s32 rate, s32 delay) {
     }
 }
 
-void InputDevice::func_800418DC(s32 rate, s32 delay) {
+void InputDevice::enableRepeat(s32 rate, s32 delay) {
     this->repeatDelay = delay;
     this->repeatRate = rate;
     this->repeatEnabled = 1;
     this->repeatTimer = this->repeatDelay;
 }
 
-s32 InputDevice::vfunc6(s32 delta) {
+s32 InputDevice::update(s32 delta) {
     s32 i = 0;
     this->timestamp += delta;
     while (i < this->listenerCount) {
-        func_80042804(this->listeners[i], this->timestamp, this);
+        DirectionPad_Tick(this->listeners[i], this->timestamp, this);
         i++;
     }
-    this->func_80041270(delta);
+    this->updateRepeat(delta);
     return 0;
 }
 
-void InputDevice::func_80041988() {
+void InputDevice::releaseAllButtons() {
     u32 prefix = 0;
     switch (this->deviceType) {
         case 4:
@@ -322,8 +322,8 @@ void InputDevice::init() {
     this->repeatEnabled = 0;
     this->active = 0;
     this->enabled = 0;
-    this->analogMap = D_80076180;
-    this->buttonMap = D_80076180;
+    this->analogMap = gIdentityCodeMap;
+    this->buttonMap = gIdentityCodeMap;
     memset(this, 0, 0x10);
     this->unk10 = 0;
     this->buttonDevice = 0;
@@ -349,58 +349,58 @@ InputDevice::~InputDevice() {
 InputDevice::InputDevice() {
     u16 i = 0;
     do {
-        D_80076180[i] = i;
+        gIdentityCodeMap[i] = i;
         i++;
     } while (i < 256);
     init();
 }
 
-s32 InputDevice::func_80041C00() {
+s32 InputDevice::isDirty() {
     return this->dirty;
 }
 
-s32 InputDevice::func_80041C0C() {
+s32 InputDevice::setDirty() {
     this->dirty = 1;
     return 1;
 }
 
-void InputDevice::func_80041C18(s32 a1) {
-    func_800418DC(a1, a1);
+void InputDevice::setRepeatInterval(s32 a1) {
+    enableRepeat(a1, a1);
 }
 
-void InputDevice::func_80041C34() {
+void InputDevice::disableRepeat() {
     this->repeatEnabled = 0;
 }
 
-void InputDevice::func_80041C3C() {
+void InputDevice::enableAnalogHooks() {
     this->hasAnalogHooks = 1;
 }
 
-void InputDevice::func_80041C48() {
+void InputDevice::disableAnalogHooks() {
     this->hasAnalogHooks = 0;
 }
 
-void InputDevice::func_80041C50(GolStringTable* val) {
+void InputDevice::setAnalogNames(GolStringTable* val) {
     this->analogDevice = val;
 }
 
-void InputDevice::func_80041C58(GolStringTable* val) {
+void InputDevice::setButtonNames(GolStringTable* val) {
     this->buttonDevice = val;
 }
 
-void InputDevice::func_80041C60(s32 a1) {
-    func_800418B4(a1, this->repeatDelay);
+void InputDevice::setRepeatRate(s32 a1) {
+    setRepeat(a1, this->repeatDelay);
 }
 
 void InputDevice::func_80041C80(s32 val) {
     this->unk50 = val;
 }
 
-void InputDevice::func_80041C88(s32 val) {
+void InputDevice::setDeviceType(s32 val) {
     this->deviceType = val;
 }
 
-void InputDevice::func_80041C90(InputDevice::Callback* val) {
+void InputDevice::setHandler(InputDevice::Callback* val) {
     this->handler = val;
 }
 
@@ -408,7 +408,7 @@ s32 InputDevice::func_80041C98() {
     return this->unk10;
 }
 
-s32 InputDevice::func_80041CA4() {
+s32 InputDevice::getPort() {
     return this->port;
 }
 
@@ -416,15 +416,15 @@ s32 InputDevice::func_80041CB0() {
     return this->unk50;
 }
 
-s32 InputDevice::func_80041CBC() {
+s32 InputDevice::getDeviceType() {
     return this->deviceType;
 }
 
-s32 InputDevice::func_80041CC8() {
+s32 InputDevice::getRepeatMask() {
     return this->repeatMask;
 }
 
-char* InputDevice::func_80041CD4() {
+char* InputDevice::getName() {
     return this->name;
 }
 
@@ -436,11 +436,11 @@ s32 InputDevice::func_80041CE8() {
     return this->unk44;
 }
 
-s32 InputDevice::func_80041CF4() {
+s32 InputDevice::getRepeatRate() {
     return this->repeatRate;
 }
 
-InputDevice::Callback* InputDevice::func_80041D00() {
+InputDevice::Callback* InputDevice::getHandler() {
     return this->handler;
 }
 
@@ -448,14 +448,14 @@ u32 InputDevice::func_80041D0C() {
     return (u32)this->listeners[1] & 0xF0000000;
 }
 
-u32 func_80041D1C(u32 id) {
+u32 Input_GetCodeType(u32 id) {
     return id & 0xF0000000;
 }
 
-s32 InputDevice::func_80041D28() {
+s32 InputDevice::getAnalogHooks() {
     return this->hasAnalogHooks;
 }
 
-u32 InputDevice::func_80041D34() {
+u32 InputDevice::isEnabled() {
     return this->enabled;
 }

@@ -2,17 +2,17 @@
 #define UNK_800BAE30_H
 
 #include "common.h"
-#include "types/unk_800B9300.h"
+#include "types/scripted_object.h"
 
-// tu_D03F0's subclass of Unk_800B9300 that only forwards three virtuals to it (made by
-// tu_BA380's func_800F3934).
-class Unk_800BAE30 : public Unk_800B9300 {
+// tu_D03F0's subclass of ScriptedObject that only forwards three virtuals to it (made by
+// tu_BA380's makeClass15Object).
+class Unk_800BAE30 : public ScriptedObject {
   public:
     Unk_800BAE30();
     virtual ~Unk_800BAE30();
-    virtual void vfunc24() asm("func_80108068");
-    virtual void vfunc26(s32 dt) asm("func_80108084");
-    virtual void vfunc57() asm("func_801080A0");
+    virtual void release();
+    virtual void advance(s32 dt);
+    virtual void reset();
 };
 
 #endif

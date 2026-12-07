@@ -1,58 +1,58 @@
 # src/main/tu_1F7F0  us rom 1F7F0-21010  vram 8001EBF0-80020410  54 functions
 # rodata: 12 labels 80001800-80001900
-# table _vt.12Unk_80001820 (tu_1F7F0, 24 ptrs): func_8001F3A8 func_8001FC50 func_8001F790 func_8001FF9C func_8002009C func_8001EBF0  + elsewhere tu_22520:10 tu_24A30:6 tu_EA5D0:2
+# table _vt.17GolAnimatedEntity (tu_1F7F0, 24 ptrs): update__17GolAnimatedEntityl testFrustum__17GolAnimatedEntityP5Vec3fP28GolWorldEntity_FrustumResult updateBounds__17GolAnimatedEntityl reset__17GolAnimatedEntity getSkeleton__17GolAnimatedEntityl poseSkeleton__17GolAnimatedEntityl  + elsewhere tu_22520:10 tu_24A30:6 tu_EA5D0:2
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_8001EBF0 | 8001EBF0 | 0x448 | - | - | tbl:_vt.12Unk_80001820 | - | tu_11890 tu_21010 tu_E2C0 | 1 | - | - | -
-no | func_8001F038 | 8001F038 | 0x370 | - | - | tu_8FDA0:1 tu_A2C70:1 tu_CA860:1 | - | tu_11890 | 3 | - | - | -
-no | func_8001F3A8 | 8001F3A8 | 0x3E8 | - | - | tbl:_vt.12Unk_80001820 | func_8001FD7C | tu_11890 tu_24A30 | 2 | - | - | -
-ro-no ro:shared _vt.12Unk_80001820 da:- | func_8001F790 | 8001F790 | 0x24C | - | - | tbl:_vt.12Unk_80001820 | - | sqrtf tu_22520 | 1 | - | - | -
-no | func_8001F9DC | 8001F9DC | 0x7C | - | - | - | - | tu_21010 | 0 | - | - | -
-no | func_8001FA58 | 8001FA58 | 0x7C | - | - | - | - | tu_21010 | 0 | - | - | -
-no | func_8001FAD4 | 8001FAD4 | 0x80 | - | - | - | - | tu_21010 | 0 | - | - | -
-no | func_8001FB54 | 8001FB54 | 0x80 | - | - | - | - | tu_21010 | 0 | - | - | -
-no | func_8001FBD4 | 8001FBD4 | 0x7C | - | - | tu_8FDA0:1 tu_DE2B0:1 tu_FF910:1 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_80001820 da:- | func_8001FC50 | 8001FC50 | 0x12C | - | - | tbl:_vt.12Unk_80001820 | - | tu_29ED0 tu_EA5D0 | 1 | - | - | -
-no | func_8001FD7C | 8001FD7C | 0x13C | - | func_8001F3A8 func_8001FEB8 | tu_8FDA0:1 tu_C2F00:3 tu_FE010:1 | - | tu_11890 | 1 | - | - | -
-no | func_8001FEB8 | 8001FEB8 | 0x1C | - | - | tu_102110:1 tu_1077B0:1 tu_108210:1 tu_10B520:2 tu_8FDA0:2 tu_967F0:2 tu_9F5C0:1 tu_9F7C0:4 tu_AFA30:3 tu_B1680:3 tu_C2F00:2 tu_DE2B0:2 tu_FE880:5 tu_FF910:7 | func_8001FD7C | - | 0 | - | - | -
-no | func_8001FED4 | 8001FED4 | 0x28 | - | - | - | - | - | 0 | - | - | -
-no | func_8001FEFC | 8001FEFC | 0x2C | - | - | - | - | - | 0 | - | - | -
-no | func_8001FF28 | 8001FF28 | 0x20 | - | func_80020330 func_8002036C func_800203A0 func_800203DC | - | - | - | 0 | - | - | -
-no | func_8001FF48 | 8001FF48 | 0x54 | - | func_8001FF9C __12Unk_80001820 | - | - | - | 1 | - | - | -
-no | func_8001FF9C | 8001FF9C | 0x2C | - | - | tbl:_vt.12Unk_80001820 | func_8001FF48 | tu_24A30 | 0 | - | - | -
-no | func_8001FFC8 | 8001FFC8 | 0x3C | - | - | tu_10B520:1 | - | - | 1 | - | - | -
-no | func_80020004 | 80020004 | 0x48 | - | - | tu_10B520:1 tu_90C10:1 | - | tu_24A30 | 0 | - | - | -
-no | __12Unk_80001820 | 8002004C | 0x3C | - | - | tu_10B520:1 tu_90C10:1 | func_8001FF48 | tu_24A30 | 1 | - | - | -
-no | func_80020088 | 80020088 | 0x14 | - | - | - | - | - | 0 | - | - | -
-no | func_8002009C | 8002009C | 0x14 | - | - | tbl:_vt.12Unk_80001820 | - | - | 0 | - | - | 1: tu_E5930
-open ro:- da:- | func_800200B0 | 800200B0 | 0x10 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_800200C0 | 800200C0 | 0x34 | - | - | - | - | - | 0 | - | - | -
-no | func_800200F4 | 800200F4 | 0x10 | - | - | - | - | - | 0 | - | - | -
-no | func_80020104 | 80020104 | 0x2C | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_80020130 | 80020130 | 0xC | - | - | - | - | - | 0 | - | - | -
-no | func_8002013C | 8002013C | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | func_80020144 | 80020144 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | func_8002014C | 8002014C | 0x2C | - | - | - | - | - | 0 | - | - | -
-no | func_80020178 | 80020178 | 0xC | - | - | - | - | - | 0 | - | - | -
-no | func_80020184 | 80020184 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | func_8002018C | 8002018C | 0xC | - | - | - | - | - | 0 | - | - | -
-no | func_80020198 | 80020198 | 0xC | - | - | - | - | - | 0 | - | - | -
-no | func_800201A4 | 800201A4 | 0x20 | - | - | - | - | - | 0 | - | - | -
-no | func_800201C4 | 800201C4 | 0x2C | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_800201F0 | 800201F0 | 0xC | - | - | - | - | - | 0 | - | - | -
-no | func_800201FC | 800201FC | 0x38 | - | - | - | - | - | 0 | - | - | -
+START | poseSkeleton__17GolAnimatedEntityl | 8001EBF0 | 0x448 | - | - | tbl:_vt.17GolAnimatedEntity | - | tu_11890 tu_21010 tu_E2C0 | 1 | - | - | -
+no | playAnim__17GolAnimatedEntityllflll | 8001F038 | 0x370 | - | - | tu_8FDA0:1 tu_A2C70:1 tu_CA860:1 | - | tu_11890 | 3 | - | - | -
+no | update__17GolAnimatedEntityl | 8001F3A8 | 0x3E8 | - | - | tbl:_vt.17GolAnimatedEntity | setAnimAt__17GolAnimatedEntityll | tu_11890 tu_24A30 | 2 | - | - | -
+ro-no ro:shared _vt.17GolAnimatedEntity da:- | updateBounds__17GolAnimatedEntityl | 8001F790 | 0x24C | - | - | tbl:_vt.17GolAnimatedEntity | - | sqrtf tu_22520 | 1 | - | - | -
+no | getEndRotation__17GolAnimatedEntitylllPf | 8001F9DC | 0x7C | - | - | - | - | tu_21010 | 0 | - | - | -
+no | getEndOffset__17GolAnimatedEntitylllP5Vec3f | 8001FA58 | 0x7C | - | - | - | - | tu_21010 | 0 | - | - | -
+no | getRotationAt__17GolAnimatedEntityllllPf | 8001FAD4 | 0x80 | - | - | - | - | tu_21010 | 0 | - | - | -
+no | getOffsetAt__17GolAnimatedEntityllllP5Vec3f | 8001FB54 | 0x80 | - | - | - | - | tu_21010 | 0 | - | - | -
+no | isFinished__17GolAnimatedEntity | 8001FBD4 | 0x7C | - | - | tu_8FDA0:1 tu_DE2B0:1 tu_FF910:1 | - | - | 0 | - | - | -
+ro-no ro:shared _vt.17GolAnimatedEntity da:- | testFrustum__17GolAnimatedEntityP5Vec3fP28GolWorldEntity_FrustumResult | 8001FC50 | 0x12C | - | - | tbl:_vt.17GolAnimatedEntity | - | tu_29ED0 tu_EA5D0 | 1 | - | - | -
+no | setAnimAt__17GolAnimatedEntityll | 8001FD7C | 0x13C | - | update__17GolAnimatedEntityl setAnim__17GolAnimatedEntityl | tu_8FDA0:1 tu_C2F00:3 tu_FE010:1 | - | tu_11890 | 1 | - | - | -
+no | setAnim__17GolAnimatedEntityl | 8001FEB8 | 0x1C | - | - | tu_102110:1 tu_1077B0:1 tu_108210:1 tu_10B520:2 tu_8FDA0:2 tu_967F0:2 tu_9F5C0:1 tu_9F7C0:4 tu_AFA30:3 tu_B1680:3 tu_C2F00:2 tu_DE2B0:2 tu_FE880:5 tu_FF910:7 | setAnimAt__17GolAnimatedEntityll | - | 0 | - | - | -
+no | attachSkeleton__17GolAnimatedEntityP11N64SkeletonP17GolAnimationTablef | 8001FED4 | 0x28 | - | - | - | - | - | 0 | - | - | -
+no | attachModelSkeleton__17GolAnimatedEntityP12GolModelBaseP11N64SkeletonP17GolAnimationTablef | 8001FEFC | 0x2C | - | - | - | - | - | 0 | - | - | -
+no | clearPosedFrames__17GolAnimatedEntity | 8001FF28 | 0x20 | - | setBlendFrame__17GolAnimatedEntityf setBlendTime__17GolAnimatedEntityf setFrameIndex__17GolAnimatedEntityf setTime__17GolAnimatedEntityf | - | - | - | 0 | - | - | -
+no | resetAnim__17GolAnimatedEntity | 8001FF48 | 0x54 | - | reset__17GolAnimatedEntity __17GolAnimatedEntity | - | - | - | 1 | - | - | -
+no | reset__17GolAnimatedEntity | 8001FF9C | 0x2C | - | - | tbl:_vt.17GolAnimatedEntity | resetAnim__17GolAnimatedEntity | tu_24A30 | 0 | - | - | -
+no | setup__17GolAnimatedEntityP11N64SkeletonP17GolAnimationTablef | 8001FFC8 | 0x3C | - | - | tu_10B520:1 | - | - | 1 | - | - | -
+no | setupWithModel__17GolAnimatedEntityP12GolModelBaseP11N64SkeletonP17GolAnimationTablef | 80020004 | 0x48 | - | - | tu_10B520:1 tu_90C10:1 | - | tu_24A30 | 0 | - | - | -
+no | __17GolAnimatedEntity | 8002004C | 0x3C | - | - | tu_10B520:1 tu_90C10:1 | resetAnim__17GolAnimatedEntity | tu_24A30 | 1 | - | - | -
+no | getAnimTable__17GolAnimatedEntityl | 80020088 | 0x14 | - | - | - | - | - | 0 | - | - | -
+no | getSkeleton__17GolAnimatedEntityl | 8002009C | 0x14 | - | - | tbl:_vt.17GolAnimatedEntity | - | - | 0 | - | - | 1: tu_E5930
+open ro:- da:- | hasWrapped__17GolAnimatedEntity | 800200B0 | 0x10 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | getCurrentFrame__17GolAnimatedEntity | 800200C0 | 0x34 | - | - | - | - | - | 0 | - | - | -
+no | getFrame__17GolAnimatedEntity | 800200F4 | 0x10 | - | - | - | - | - | 0 | - | - | -
+no | getCurrentTime__17GolAnimatedEntity | 80020104 | 0x2C | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | getTime__17GolAnimatedEntity | 80020130 | 0xC | - | - | - | - | - | 0 | - | - | -
+no | setBlendSpeed__17GolAnimatedEntityf | 8002013C | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | setSpeed__17GolAnimatedEntityf | 80020144 | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | getCurrentSpeed__17GolAnimatedEntity | 8002014C | 0x2C | - | - | - | - | - | 0 | - | - | -
+no | getSpeed__17GolAnimatedEntity | 80020178 | 0xC | - | - | - | - | - | 0 | - | - | -
+no | setBlendRate__17GolAnimatedEntityf | 80020184 | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | getBlendRate__17GolAnimatedEntity | 8002018C | 0xC | - | - | - | - | - | 0 | - | - | -
+no | getBlend__17GolAnimatedEntity | 80020198 | 0xC | - | - | - | - | - | 0 | - | - | -
+no | getNextAnim__17GolAnimatedEntity | 800201A4 | 0x20 | - | - | - | - | - | 0 | - | - | -
+no | getCurrentAnim__17GolAnimatedEntity | 800201C4 | 0x2C | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | getAnim__17GolAnimatedEntity | 800201F0 | 0xC | - | - | - | - | - | 0 | - | - | -
+no | queueAnim__17GolAnimatedEntityUsl | 800201FC | 0x38 | - | - | - | - | - | 0 | - | - | -
 no | func_80020234 | 80020234 | 0x18 | - | - | - | - | - | 0 | - | - | -
 no | func_8002024C | 8002024C | 0x14 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_80020260 | 80020260 | 0x18 | - | - | - | - | - | 0 | - | - | -
-no | func_80020278 | 80020278 | 0x14 | - | - | - | - | - | 0 | - | - | -
-no | func_8002028C | 8002028C | 0x18 | - | - | - | - | - | 0 | - | - | -
-no | func_800202A4 | 800202A4 | 0x14 | - | - | - | - | - | 0 | - | - | -
-no | func_800202B8 | 800202B8 | 0x28 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_800202E0 | 800202E0 | 0x10 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_800202F0 | 800202F0 | 0x10 | - | - | - | - | - | 0 | - | - | 1: tu_1F7F0
-open ro:- da:- | func_80020300 | 80020300 | 0x10 | - | - | - | - | - | 0 | - | - | 1: tu_1F7F0
-open ro:- da:- | func_80020310 | 80020310 | 0x10 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_80020320 | 80020320 | 0x10 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_80020330 | 80020330 | 0x3C | - | - | - | func_8001FF28 | - | 0 | - | - | -
-no | func_8002036C | 8002036C | 0x34 | - | - | - | func_8001FF28 | - | 0 | - | - | -
-open ro:- da:- | func_800203A0 | 800203A0 | 0x3C | - | - | - | func_8001FF28 | - | 0 | - | - | -
-no | func_800203DC | 800203DC | 0x34 | - | - | - | func_8001FF28 | - | 0 | - | - | -
+open ro:- da:- | clearLoop__17GolAnimatedEntity | 80020260 | 0x18 | - | - | - | - | - | 0 | - | - | -
+no | setLoop__17GolAnimatedEntity | 80020278 | 0x14 | - | - | - | - | - | 0 | - | - | -
+no | stopPlaying__17GolAnimatedEntity | 8002028C | 0x18 | - | - | - | - | - | 0 | - | - | -
+no | startPlaying__17GolAnimatedEntity | 800202A4 | 0x14 | - | - | - | - | - | 0 | - | - | -
+no | isCurrentLooping__17GolAnimatedEntity | 800202B8 | 0x28 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | isNextLooping__17GolAnimatedEntity | 800202E0 | 0x10 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | isLooping__17GolAnimatedEntity | 800202F0 | 0x10 | - | - | - | - | - | 0 | - | - | 1: tu_1F7F0
+open ro:- da:- | isLoopSet__17GolAnimatedEntity | 80020300 | 0x10 | - | - | - | - | - | 0 | - | - | 1: tu_1F7F0
+open ro:- da:- | isBlending__17GolAnimatedEntity | 80020310 | 0x10 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | isPlaying__17GolAnimatedEntity | 80020320 | 0x10 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | setBlendFrame__17GolAnimatedEntityf | 80020330 | 0x3C | - | - | - | clearPosedFrames__17GolAnimatedEntity | - | 0 | - | - | -
+no | setBlendTime__17GolAnimatedEntityf | 8002036C | 0x34 | - | - | - | clearPosedFrames__17GolAnimatedEntity | - | 0 | - | - | -
+open ro:- da:- | setFrameIndex__17GolAnimatedEntityf | 800203A0 | 0x3C | - | - | - | clearPosedFrames__17GolAnimatedEntity | - | 0 | - | - | -
+no | setTime__17GolAnimatedEntityf | 800203DC | 0x34 | - | - | - | clearPosedFrames__17GolAnimatedEntity | - | 0 | - | - | -

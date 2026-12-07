@@ -1,21 +1,21 @@
 #include "common.h"
-#include "types/unk_800BB6C0.h"
-#include "types/unk_800B9300.h"
+#include "types/return_home_motion.h"
+#include "types/scripted_object.h"
 
-Unk_800BB6C0::~Unk_800BB6C0() {
+ReturnHomeMotion::~ReturnHomeMotion() {
 }
 
-Unk_800BB6C0::Unk_800BB6C0() {
+ReturnHomeMotion::ReturnHomeMotion() {
     kind = 0x37;
     obj = NULL;
 }
 
-void Unk_800BB6C0::vfunc4(s32 dt) {
+void ReturnHomeMotion::update(s32 dt) {
 }
 
 // Back home, at rest.
-void Unk_800BB6C0::vfunc3() {
-    obj->vfunc34(&obj->Unk_800B8BC8::dir, 0.0f);
-    obj->vfunc32(&obj->offset, 0);
-    obj->vfunc31(&obj->Unk_800B8BC8::dir, &obj->up);
+void ReturnHomeMotion::begin() {
+    obj->setMotion(&obj->GameObject::dir, 0.0f);
+    obj->moveTo(&obj->offset, 0);
+    obj->turnTo(&obj->GameObject::dir, &obj->up);
 }

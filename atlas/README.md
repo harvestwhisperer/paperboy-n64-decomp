@@ -106,10 +106,15 @@ Columns: `name,kind,seg,us,pal,size,tu,scope,status,notes`
 
 - Library code, and game code taken from a library or SDK sample: the library's own spelling
   (`osCreateThread`, libgte `SetRotMatrix`, the SDK sample's `boot`/`idle`/`mainproc`).
-- Game code (C++): classes in PascalCase (`Heap`, `FileParser`), methods in PascalCase verbs
-  (`Heap::Alloc`); the atlas row holds the mangled name the compiler gives that declaration. A
-  free function is `Subsystem_Verb[Object]` (`Sfx_Play`). Class names from Lego Racers (same
-  engine) are `tentative` until this game's code confirms them.
+- Game code (C++): classes in PascalCase nouns (`GolFileParser`, `InputRouter`); engine classes
+  in the `Gol*` family (bases and subclasses of the Lego Racers engine classes) keep the `Gol`
+  prefix, the N64 back end's take `N64`, game classes take none. Methods and virtual slots in
+  camelCase verbs (`GolFileParser::getFloat`, `setMode`); the atlas row holds the mangled name
+  the compiler gives that declaration. A free function is `Subsystem_Verb[Object]`
+  (`BspTree_SetHeapId`; the math helpers keep `vec3_normalize`). Globals are `gCamelCase`,
+  file-local statics `sCamelCase`. A TU named from its contents is `<seg>/<snake_case>` (the
+  class it holds: `src/seg2/input_router`). Class names from Lego Racers (same engine) are
+  `tentative` until this game's code confirms them; so are names inferred from behaviour.
 - Unknown classes: `Unk_<us vram of the vtable>` (or of the constructor when there is no vtable).
   No other invented names. Where neither is known: a class known only from local vtable copies
   takes the first copy's vram (`Unk_80000AE0`); an interface seen only through pointers, the

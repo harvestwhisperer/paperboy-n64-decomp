@@ -1,75 +1,75 @@
 # src/main/tu_1BE30  us rom 1BE30-1F7EC  vram 8001B230-8001EBEC  66 functions
 # rodata: 7 labels 80001620-80001800
 # data: 1 labels 80070AF0-80070B00
-# table _vt.10GolBmpFile (tu_12480, 9 ptrs): func_8001E724  + elsewhere tu_12480:8
-# table _vt.10GolImgFile (tu_1BE30, 9 ptrs): func_8001E1B8 _._10GolImgFile func_8001E764 func_8001E724 func_8001E1D0 func_8001E1C8 func_8001E1C0 func_8001E1B0 func_8001E1A8
+# table _vt.10GolBmpFile (tu_12480, 9 ptrs): close__10GolImgFile  + elsewhere tu_12480:8
+# table _vt.10GolImgFile (tu_1BE30, 9 ptrs): readHeader__10GolImgFile _._10GolImgFile open__10GolImgFilePCc close__10GolImgFile getExtension__10GolImgFile readToSurface__10GolImgFileP10GolSurfacelPUc readToTiledSurface__10GolImgFileP12TiledSurfacelPUc readToBuffer__10GolImgFilePUc decodeToSurface__10GolImgFilePUcP10GolSurfacelT1
 # table D_80001778 (tu_1BE30, 16 ptrs): func_8001EBD0  + elsewhere tu_43DD0:9 tu_49630:6
-# table _vt.10GolTgaFile (tu_27D10, 10 ptrs): func_8001E724  + elsewhere tu_16970:1 tu_27D10:8
-# table _vt.12Unk_800BCEE0 (tu_E9740, 10 ptrs): func_8001E1B8 func_8001E1C8 func_8001E1C0 func_8001E1B0 func_8001E1A8  + elsewhere tu_109C0:2 tu_E9740:3
+# table _vt.10GolTgaFile (tu_27D10, 10 ptrs): close__10GolImgFile  + elsewhere tu_16970:1 tu_27D10:8
+# table _vt.16GolImgFileWriter (tu_E9740, 10 ptrs): readHeader__10GolImgFile readToSurface__10GolImgFileP10GolSurfacelPUc readToTiledSurface__10GolImgFileP12TiledSurfacelPUc readToBuffer__10GolImgFilePUc decodeToSurface__10GolImgFilePUcP10GolSurfacelT1  + elsewhere tu_109C0:2 tu_E9740:3
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_8001B230 | 8001B230 | 0x398 | - | func_8001DEC0 | tu_12480:3 tu_27D10:2 | func_8001B5C8 | _op_vdel _op_vnew | 1 | D_80070AF0 | - | -
-no | func_8001B5C8 | 8001B5C8 | 0x1CC | - | func_8001B230 | - | - | - | 0 | - | - | -
-no | func_8001B794 | 8001B794 | 0x34C | - | func_8001DD90 func_8001DEC0 | tu_12480:3 tu_27D10:2 | - | tu_16110 | 2 | - | - | -
-ro-no ro:shared D_80001628 da:- | func_8001BAE0 | 8001BAE0 | 0x274 | - | func_8001DEC0 | tu_12480:3 tu_27D10:2 | func_8001BD54 func_8001BF54 func_8001C158 func_8001C3AC func_8001C5B0 func_8001C8E4 func_8001CC1C func_8001D040 func_8001D378 func_8001E1DC func_8001E320 func_8001E464 func_8001E5A4 func_8001E5E0 func_8001E65C func_8001E6C0 | - | 1 | - | - | -
-no | func_8001BD54 | 8001BD54 | 0x200 | - | func_8001BAE0 | - | - | - | 0 | - | - | -
-no | func_8001BF54 | 8001BF54 | 0x204 | - | func_8001BAE0 | - | - | - | 0 | - | - | -
-no | func_8001C158 | 8001C158 | 0x254 | - | func_8001BAE0 | - | - | - | 0 | - | - | -
-no | func_8001C3AC | 8001C3AC | 0x204 | - | func_8001BAE0 | - | - | - | 0 | - | - | -
-ro-no ro:shared D_80001628 da:- | func_8001C5B0 | 8001C5B0 | 0x334 | - | func_8001BAE0 | - | - | - | 0 | - | - | -
-no | func_8001C8E4 | 8001C8E4 | 0x338 | - | func_8001BAE0 | - | - | - | 0 | - | - | -
-no | func_8001CC1C | 8001CC1C | 0x424 | - | func_8001BAE0 | - | - | - | 0 | - | - | -
-ro-no ro:shared D_80001628 da:- | func_8001D040 | 8001D040 | 0x338 | - | func_8001BAE0 | - | - | - | 0 | - | - | -
-no | func_8001D378 | 8001D378 | 0x188 | - | func_8001BAE0 | - | - | - | 0 | - | - | -
-ro-no ro:shared D_80001628 da:- | func_8001D500 | 8001D500 | 0x238 | - | func_8001DEC0 | tu_12480:1 tu_27D10:1 | - | - | 1 | - | - | -
-no | func_8001D738 | 8001D738 | 0x5C4 | - | func_8001DD90 | - | - | - | 0 | - | - | -
-no | func_8001DCFC | 8001DCFC | 0x94 | - | func_8001DD90 | - | - | - | 0 | - | - | -
-ro-no ro:shared D_80001628 da:- | func_8001DD90 | 8001DD90 | 0x130 | - | - | - | func_8001B794 func_8001D738 func_8001DCFC | - | 1 | - | - | -
-ro-no ro:shared D_80001628 da:- | func_8001DEC0 | 8001DEC0 | 0x1FC | - | - | - | func_8001B230 func_8001B794 func_8001BAE0 func_8001D500 | string | 1 | - | - | -
-no | func_8001E0BC | 8001E0BC | 0xEC | - | - | - | - | string | 0 | - | - | -
-no | func_8001E1A8 | 8001E1A8 | 0x8 | - | - | tbl:_vt.10GolImgFile tbl:_vt.12Unk_800BCEE0 | - | - | 0 | - | - | -
-ro-no ro:shared D_80001628 da:- | func_8001E1B0 | 8001E1B0 | 0x8 | - | - | tbl:_vt.10GolImgFile tbl:_vt.12Unk_800BCEE0 | - | - | 0 | - | - | -
-no | func_8001E1B8 | 8001E1B8 | 0x8 | - | - | tbl:_vt.10GolImgFile tbl:_vt.12Unk_800BCEE0 | - | - | 0 | - | - | -
-ro-no ro:shared D_80001628 da:- | func_8001E1C0 | 8001E1C0 | 0x8 | - | - | tbl:_vt.10GolImgFile tbl:_vt.12Unk_800BCEE0 | - | - | 0 | - | - | -
-no | func_8001E1C8 | 8001E1C8 | 0x8 | - | - | tbl:_vt.10GolImgFile tbl:_vt.12Unk_800BCEE0 | - | - | 0 | - | - | -
-ro-no ro:shared D_80001628 da:- | func_8001E1D0 | 8001E1D0 | 0xC | - | - | tbl:_vt.10GolImgFile | - | - | 1: .img ||  | - | - | -
-no | func_8001E1DC | 8001E1DC | 0x144 | - | func_8001BAE0 | - | - | - | 0 | - | - | -
-ro-no ro:shared D_80001628 da:- | func_8001E320 | 8001E320 | 0x144 | - | func_8001BAE0 | - | - | - | 0 | - | - | -
-no | func_8001E464 | 8001E464 | 0x140 | - | func_8001BAE0 | - | - | - | 0 | - | - | -
-no | func_8001E5A4 | 8001E5A4 | 0x3C | - | func_8001BAE0 | - | - | - | 0 | - | - | -
-ro-no ro:shared D_80001628 da:- | func_8001E5E0 | 8001E5E0 | 0x7C | - | func_8001BAE0 | - | - | - | 0 | - | - | -
-no | func_8001E65C | 8001E65C | 0x64 | - | func_8001BAE0 | - | - | - | 0 | - | - | 1: tu_1BE30
-ro-no ro:shared D_80001628 da:- | func_8001E6C0 | 8001E6C0 | 0x64 | - | func_8001BAE0 | - | - | - | 0 | - | - | 1: tu_1BE30
-no | func_8001E724 | 8001E724 | 0x40 | - | _._10GolImgFile | tbl:_vt.10GolBmpFile tbl:_vt.10GolImgFile tbl:_vt.10GolTgaFile | - | _op_vdel tu_43DD0 | 0 | - | - | -
-no | func_8001E764 | 8001E764 | 0xC4 | - | - | tbl:_vt.10GolImgFile tu_12480:1 tu_27D10:1 | - | libc tu_43DD0 | 2: \nFile:  | - | - | -
-no | _._10GolImgFile | 8001E828 | 0x5C | - | - | tbl:_vt.10GolImgFile tu_12480:1 tu_1AA60:1 tu_27D10:1 tu_E9740:1 | func_8001E724 | tu_49630 tu_4BF70 | 1 | - | - | -
+START | mapPalette__10GolImgFileP14GolPaletteBasePUc | 8001B230 | 0x398 | - | convertImage__10GolImgFilePUcT1UlUllP16GolSurfaceFormatP14GolPaletteBaselT1 | tu_12480:3 tu_27D10:2 | findOrAddColor__10GolImgFileP9ColorRGBA | _op_vdel _op_vnew | 1 | gImgBlackColor | - | -
+no | findOrAddColor__10GolImgFileP9ColorRGBA | 8001B5C8 | 0x1CC | - | mapPalette__10GolImgFileP14GolPaletteBasePUc | - | - | - | 0 | - | - | -
+no | setupConversion__10GolImgFileP16GolSurfaceFormatPUc | 8001B794 | 0x34C | - | convertImageHalf__10GolImgFilePUcT1UlUllP16GolSurfaceFormatlT1 convertImage__10GolImgFilePUcT1UlUllP16GolSurfaceFormatP14GolPaletteBaselT1 | tu_12480:3 tu_27D10:2 | - | tu_16110 | 2 | - | - | -
+ro-no ro:shared D_80001628 da:- | convertRow__10GolImgFilePUcT1P16GolSurfaceFormat | 8001BAE0 | 0x274 | - | convertImage__10GolImgFilePUcT1UlUllP16GolSurfaceFormatP14GolPaletteBaselT1 | tu_12480:3 tu_27D10:2 | convertRowRgbTo8__10GolImgFilePUcT1 convertRowRgbTo16__10GolImgFilePUcPUs convertRowRgbTo24__10GolImgFilePUcT1 convertRowRgbTo32__10GolImgFilePUcPUl convertRowIdx4To8__10GolImgFilePUcT1 convertRowIdx4To16__10GolImgFilePUcPUs convertRowIdx4To24__10GolImgFilePUcT1 convertRowIdx4To32__10GolImgFilePUcPUl convertRowIdx8To24__10GolImgFilePUcT1 convertRowIdx8To32__10GolImgFilePUcPUl convertRowIdx8To16__10GolImgFilePUcPUs convertRowIdx8To8__10GolImgFilePUcT1 remapRowIdx8__10GolImgFilePUcT1 expandRowIdx4To8__10GolImgFilePUcT1 remapRowIdx4__10GolImgFilePUcT1 remapRowIdx4Alt__10GolImgFilePUcT1 | - | 1 | - | - | -
+no | convertRowRgbTo8__10GolImgFilePUcT1 | 8001BD54 | 0x200 | - | convertRow__10GolImgFilePUcT1P16GolSurfaceFormat | - | - | - | 0 | - | - | -
+no | convertRowRgbTo16__10GolImgFilePUcPUs | 8001BF54 | 0x204 | - | convertRow__10GolImgFilePUcT1P16GolSurfaceFormat | - | - | - | 0 | - | - | -
+no | convertRowRgbTo24__10GolImgFilePUcT1 | 8001C158 | 0x254 | - | convertRow__10GolImgFilePUcT1P16GolSurfaceFormat | - | - | - | 0 | - | - | -
+no | convertRowRgbTo32__10GolImgFilePUcPUl | 8001C3AC | 0x204 | - | convertRow__10GolImgFilePUcT1P16GolSurfaceFormat | - | - | - | 0 | - | - | -
+ro-no ro:shared D_80001628 da:- | convertRowIdx4To8__10GolImgFilePUcT1 | 8001C5B0 | 0x334 | - | convertRow__10GolImgFilePUcT1P16GolSurfaceFormat | - | - | - | 0 | - | - | -
+no | convertRowIdx4To16__10GolImgFilePUcPUs | 8001C8E4 | 0x338 | - | convertRow__10GolImgFilePUcT1P16GolSurfaceFormat | - | - | - | 0 | - | - | -
+no | convertRowIdx4To24__10GolImgFilePUcT1 | 8001CC1C | 0x424 | - | convertRow__10GolImgFilePUcT1P16GolSurfaceFormat | - | - | - | 0 | - | - | -
+ro-no ro:shared D_80001628 da:- | convertRowIdx4To32__10GolImgFilePUcPUl | 8001D040 | 0x338 | - | convertRow__10GolImgFilePUcT1P16GolSurfaceFormat | - | - | - | 0 | - | - | -
+no | convertRowIdx8To24__10GolImgFilePUcT1 | 8001D378 | 0x188 | - | convertRow__10GolImgFilePUcT1P16GolSurfaceFormat | - | - | - | 0 | - | - | -
+ro-no ro:shared D_80001628 da:- | scaleRow__10GolImgFilePUclll | 8001D500 | 0x238 | - | convertImage__10GolImgFilePUcT1UlUllP16GolSurfaceFormatP14GolPaletteBaselT1 | tu_12480:1 tu_27D10:1 | - | - | 1 | - | - | -
+no | downsampleRows16__10GolImgFilePUcT1PUs | 8001D738 | 0x5C4 | - | convertImageHalf__10GolImgFilePUcT1UlUllP16GolSurfaceFormatlT1 | - | - | - | 0 | - | - | -
+no | downsampleRows8__10GolImgFilePUcN21 | 8001DCFC | 0x94 | - | convertImageHalf__10GolImgFilePUcT1UlUllP16GolSurfaceFormatlT1 | - | - | - | 0 | - | - | -
+ro-no ro:shared D_80001628 da:- | convertImageHalf__10GolImgFilePUcT1UlUllP16GolSurfaceFormatlT1 | 8001DD90 | 0x130 | - | - | - | setupConversion__10GolImgFileP16GolSurfaceFormatPUc downsampleRows16__10GolImgFilePUcT1PUs downsampleRows8__10GolImgFilePUcN21 | - | 1 | - | - | -
+ro-no ro:shared D_80001628 da:- | convertImage__10GolImgFilePUcT1UlUllP16GolSurfaceFormatP14GolPaletteBaselT1 | 8001DEC0 | 0x1FC | - | - | - | mapPalette__10GolImgFileP14GolPaletteBasePUc setupConversion__10GolImgFileP16GolSurfaceFormatPUc convertRow__10GolImgFilePUcT1P16GolSurfaceFormat scaleRow__10GolImgFilePUclll | string | 1 | - | - | -
+no | setImage__10GolImgFileP16GolSurfaceFormatUlUlUlPUcl | 8001E0BC | 0xEC | - | - | - | - | string | 0 | - | - | -
+no | decodeToSurface__10GolImgFilePUcP10GolSurfacelT1 | 8001E1A8 | 0x8 | - | - | tbl:_vt.10GolImgFile tbl:_vt.16GolImgFileWriter | - | - | 0 | - | - | -
+ro-no ro:shared D_80001628 da:- | readToBuffer__10GolImgFilePUc | 8001E1B0 | 0x8 | - | - | tbl:_vt.10GolImgFile tbl:_vt.16GolImgFileWriter | - | - | 0 | - | - | -
+no | readHeader__10GolImgFile | 8001E1B8 | 0x8 | - | - | tbl:_vt.10GolImgFile tbl:_vt.16GolImgFileWriter | - | - | 0 | - | - | -
+ro-no ro:shared D_80001628 da:- | readToTiledSurface__10GolImgFileP12TiledSurfacelPUc | 8001E1C0 | 0x8 | - | - | tbl:_vt.10GolImgFile tbl:_vt.16GolImgFileWriter | - | - | 0 | - | - | -
+no | readToSurface__10GolImgFileP10GolSurfacelPUc | 8001E1C8 | 0x8 | - | - | tbl:_vt.10GolImgFile tbl:_vt.16GolImgFileWriter | - | - | 0 | - | - | -
+ro-no ro:shared D_80001628 da:- | getExtension__10GolImgFile | 8001E1D0 | 0xC | - | - | tbl:_vt.10GolImgFile | - | - | 1: .img ||  | - | - | -
+no | convertRowIdx8To32__10GolImgFilePUcPUl | 8001E1DC | 0x144 | - | convertRow__10GolImgFilePUcT1P16GolSurfaceFormat | - | - | - | 0 | - | - | -
+ro-no ro:shared D_80001628 da:- | convertRowIdx8To16__10GolImgFilePUcPUs | 8001E320 | 0x144 | - | convertRow__10GolImgFilePUcT1P16GolSurfaceFormat | - | - | - | 0 | - | - | -
+no | convertRowIdx8To8__10GolImgFilePUcT1 | 8001E464 | 0x140 | - | convertRow__10GolImgFilePUcT1P16GolSurfaceFormat | - | - | - | 0 | - | - | -
+no | remapRowIdx8__10GolImgFilePUcT1 | 8001E5A4 | 0x3C | - | convertRow__10GolImgFilePUcT1P16GolSurfaceFormat | - | - | - | 0 | - | - | -
+ro-no ro:shared D_80001628 da:- | expandRowIdx4To8__10GolImgFilePUcT1 | 8001E5E0 | 0x7C | - | convertRow__10GolImgFilePUcT1P16GolSurfaceFormat | - | - | - | 0 | - | - | -
+no | remapRowIdx4__10GolImgFilePUcT1 | 8001E65C | 0x64 | - | convertRow__10GolImgFilePUcT1P16GolSurfaceFormat | - | - | - | 0 | - | - | 1: tu_1BE30
+ro-no ro:shared D_80001628 da:- | remapRowIdx4Alt__10GolImgFilePUcT1 | 8001E6C0 | 0x64 | - | convertRow__10GolImgFilePUcT1P16GolSurfaceFormat | - | - | - | 0 | - | - | 1: tu_1BE30
+no | close__10GolImgFile | 8001E724 | 0x40 | - | _._10GolImgFile | tbl:_vt.10GolBmpFile tbl:_vt.10GolImgFile tbl:_vt.10GolTgaFile | - | _op_vdel tu_43DD0 | 0 | - | - | -
+no | open__10GolImgFilePCc | 8001E764 | 0xC4 | - | - | tbl:_vt.10GolImgFile tu_12480:1 tu_27D10:1 | - | libc tu_43DD0 | 2: \nFile:  | - | - | -
+no | _._10GolImgFile | 8001E828 | 0x5C | - | - | tbl:_vt.10GolImgFile tu_12480:1 tu_1AA60:1 tu_27D10:1 tu_E9740:1 | close__10GolImgFile | tu_49630 tu_4BF70 | 1 | - | - | -
 no | __10GolImgFile | 8001E884 | 0xC8 | - | - | tu_12480:1 tu_27D10:1 tu_E9740:1 | - | tu_49630 | 2 | - | - | -
-no | func_8001E94C | 8001E94C | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | func_8001E954 | 8001E954 | 0xC | - | - | - | - | - | 0 | - | - | -
+no | disableBlackRemap__10GolImgFile | 8001E94C | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | enableBlackRemap__10GolImgFile | 8001E954 | 0xC | - | - | - | - | - | 0 | - | - | -
 ro-no ro:shared D_80001778 da:- | func_8001E960 | 8001E960 | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | func_8001E968 | 8001E968 | 0xC | - | - | - | - | - | 0 | - | - | -
-no | func_8001E974 | 8001E974 | 0x18 | - | - | - | - | - | 0 | - | - | -
-no | func_8001E98C | 8001E98C | 0x18 | - | - | - | - | - | 0 | - | - | -
-no | func_8001E9A4 | 8001E9A4 | 0x9C | - | - | - | - | - | 0 | - | - | -
-ro-no ro:shared D_80001778 da:- | func_8001EA40 | 8001EA40 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | func_8001EA48 | 8001EA48 | 0xC | - | - | - | - | - | 0 | - | - | -
-no | func_8001EA54 | 8001EA54 | 0xC | - | - | - | - | - | 0 | - | - | 4: tu_1077B0 tu_94AA0 tu_A2C70 tu_BFF50
-ro-no ro:shared D_80001778 da:- | func_8001EA60 | 8001EA60 | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_10B520
-no | func_8001EA6C | 8001EA6C | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_2F750 tu_41CE0 tu_A2C70
-no | func_8001EA78 | 8001EA78 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_10B520 tu_2F750 tu_41CE0 tu_94AA0 tu_A2C70
-no | func_8001EA84 | 8001EA84 | 0xC | - | - | - | - | - | 0 | - | - | 2: tu_2F750 tu_A2C70
-ro-no ro:shared D_80001778 da:- | func_8001EA90 | 8001EA90 | 0x1C | - | - | - | - | tu_16110 | 0 | - | - | -
-no | func_8001EAAC | 8001EAAC | 0x1C | - | - | - | - | tu_16110 | 0 | - | - | -
-no | func_8001EAC8 | 8001EAC8 | 0x1C | - | - | - | - | tu_16110 | 0 | - | - | -
-no | func_8001EAE4 | 8001EAE4 | 0x1C | - | - | - | - | tu_16110 | 0 | - | - | -
-ro-no ro:shared D_80001778 da:- | func_8001EB00 | 8001EB00 | 0x1C | - | - | - | - | tu_16110 | 0 | - | - | -
-no | func_8001EB1C | 8001EB1C | 0x1C | - | - | - | - | tu_16110 | 0 | - | - | -
-no | func_8001EB38 | 8001EB38 | 0xC | - | - | - | - | - | 0 | - | - | -
-no | func_8001EB44 | 8001EB44 | 0xC | - | - | - | - | - | 0 | - | - | -
-ro-no ro:shared D_80001778 da:- | func_8001EB50 | 8001EB50 | 0xC | - | - | - | - | - | 0 | - | - | -
-no | func_8001EB5C | 8001EB5C | 0xC | - | - | - | - | - | 0 | - | - | -
-no | func_8001EB68 | 8001EB68 | 0x38 | - | - | - | - | - | 0 | - | - | -
-ro-no ro:shared D_80001778 da:- | func_8001EBA0 | 8001EBA0 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_23450 tu_25B30 tu_41CE0
-no | func_8001EBAC | 8001EBAC | 0xC | - | - | - | - | - | 0 | - | - | 9: tu_10B520 tu_41CE0 tu_7FE0 tu_94AA0 tu_96EA0 tu_98090
-no | func_8001EBB8 | 8001EBB8 | 0xC | - | - | - | - | - | 0 | - | - | -
-no | func_8001EBC4 | 8001EBC4 | 0xC | - | - | - | - | - | 0 | - | - | -
+no | getImageSize__10GolImgFile | 8001E974 | 0x18 | - | - | - | - | - | 0 | - | - | -
+no | setColorKey__10GolImgFilePUc | 8001E98C | 0x18 | - | - | - | - | - | 0 | - | - | -
+no | setPalette__10GolImgFilePUc | 8001E9A4 | 0x9C | - | - | - | - | - | 0 | - | - | -
+ro-no ro:shared D_80001778 da:- | getPalette__10GolImgFile | 8001EA40 | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | getPaletteMask__10GolImgFile | 8001EA48 | 0xC | - | - | - | - | - | 0 | - | - | -
+no | getIntensityMask__10GolImgFile | 8001EA54 | 0xC | - | - | - | - | - | 0 | - | - | 4: tu_1077B0 tu_94AA0 tu_A2C70 tu_BFF50
+ro-no ro:shared D_80001778 da:- | getAlphaMask__10GolImgFile | 8001EA60 | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_10B520
+no | getBlueMask__10GolImgFile | 8001EA6C | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_2F750 tu_41CE0 tu_A2C70
+no | getGreenMask__10GolImgFile | 8001EA78 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_10B520 tu_2F750 tu_41CE0 tu_94AA0 tu_A2C70
+no | getRedMask__10GolImgFile | 8001EA84 | 0xC | - | - | - | - | - | 0 | - | - | 2: tu_2F750 tu_A2C70
+ro-no ro:shared D_80001778 da:- | getPaletteBits__10GolImgFile | 8001EA90 | 0x1C | - | - | - | - | tu_16110 | 0 | - | - | -
+no | getIntensityBits__10GolImgFile | 8001EAAC | 0x1C | - | - | - | - | tu_16110 | 0 | - | - | -
+no | getAlphaBits__10GolImgFile | 8001EAC8 | 0x1C | - | - | - | - | tu_16110 | 0 | - | - | -
+no | getBlueBits__10GolImgFile | 8001EAE4 | 0x1C | - | - | - | - | tu_16110 | 0 | - | - | -
+ro-no ro:shared D_80001778 da:- | getGreenBits__10GolImgFile | 8001EB00 | 0x1C | - | - | - | - | tu_16110 | 0 | - | - | -
+no | getRedBits__10GolImgFile | 8001EB1C | 0x1C | - | - | - | - | tu_16110 | 0 | - | - | -
+no | hasIntensity__10GolImgFile | 8001EB38 | 0xC | - | - | - | - | - | 0 | - | - | -
+no | hasAlpha__10GolImgFile | 8001EB44 | 0xC | - | - | - | - | - | 0 | - | - | -
+ro-no ro:shared D_80001778 da:- | isPaletted__10GolImgFile | 8001EB50 | 0xC | - | - | - | - | - | 0 | - | - | -
+no | getBitDepth__10GolImgFile | 8001EB5C | 0xC | - | - | - | - | - | 0 | - | - | -
+no | getFormat__10GolImgFileP16GolSurfaceFormat | 8001EB68 | 0x38 | - | - | - | - | - | 0 | - | - | -
+ro-no ro:shared D_80001778 da:- | getHeight__10GolImgFile | 8001EBA0 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_23450 tu_25B30 tu_41CE0
+no | getStride__10GolImgFile | 8001EBAC | 0xC | - | - | - | - | - | 0 | - | - | 9: tu_10B520 tu_41CE0 tu_7FE0 tu_94AA0 tu_96EA0 tu_98090
+no | getWidth__10GolImgFile | 8001EBB8 | 0xC | - | - | - | - | - | 0 | - | - | -
+no | isOpen__10GolImgFile | 8001EBC4 | 0xC | - | - | - | - | - | 0 | - | - | -
 ro-no ro:shared D_80001778 da:- | func_8001EBD0 | 8001EBD0 | 0x1C | - | - | tbl:D_80001778 | - | tu_49630 | 0 | - | - | 7: tu_3DE40 tu_3E8E0 tu_3EE50 tu_3F820 tu_465A0 tu_8EB0

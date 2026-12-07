@@ -1,29 +1,29 @@
 # src/seg2/tu_93480  us rom 93480-93B5C  vram 800CB0A0-800CB77C  26 functions
 # data: 1 labels 801272E0-801272F0
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_800CB0A0 | 800CB0A0 | 0x10C | - | - | tu_86D20:1 | func_800CB434 | _op_vdel | 0 | -; shared 1 | - | -
-no | func_800CB1AC | 800CB1AC | 0xAC | - | - | tu_9E530:1 | func_800CB43C | - | 0 | -; shared 1 | - | -
-no | func_800CB258 | 800CB258 | 0x48 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_800CB2A0 | 800CB2A0 | 0x8 | - | - | tu_85BC0:1 | - | - | 0 | - | - | -
-no | func_800CB2A8 | 800CB2A8 | 0xC | - | - | tu_8AC80:1 | - | - | 0 | - | - | -
-no | func_800CB2B4 | 800CB2B4 | 0x90 | - | - | tu_85BC0:1 | - | - | 0 | - | - | -
-no | func_800CB344 | 800CB344 | 0x30 | - | - | tu_9E530:2 | - | - | 0 | - | - | -
-no | func_800CB374 | 800CB374 | 0xC | - | - | tu_9E530:1 | - | - | 0 | - | - | 1: tu_41CE0
-open ro:- da:- | func_800CB380 | 800CB380 | 0xC | - | - | tu_85BC0:1 | - | - | 0 | - | - | 11: tu_108960 tu_10A650 tu_10B520 tu_18120 tu_29290 tu_38440
-no | func_800CB38C | 800CB38C | 0x74 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_800CB400 | 800CB400 | 0x34 | - | - | tu_8AC80:1 | - | - | 0 | - | - | -
-no | func_800CB434 | 800CB434 | 0x8 | - | func_800CB0A0 func_800CB6A0 | - | - | - | 0 | - | - | -
-no | func_800CB43C | 800CB43C | 0x20 | - | func_800CB1AC func_800CB5CC | - | - | - | 0 | - | - | -
-no | func_800CB45C | 800CB45C | 0xF8 | - | - | tu_8AC80:1 | - | _op_vnew | 0 | - | - | -
-no | func_800CB554 | 800CB554 | 0x8 | - | - | tu_86D20:1 | - | - | 0 | - | - | -
-no | _._12Unk_800CB588 | 800CB55C | 0x2C | - | - | tu_86D20:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
-no | func_800CB588 | 800CB588 | 0x44 | - | - | tu_86D20:1 | - | - | 0 | -; shared 1 | - | -
-no | func_800CB5CC | 800CB5CC | 0x98 | - | - | tu_8AC80:1 | func_800CB43C | - | 0 | -; shared 1 | - | -
-no | func_800CB664 | 800CB664 | 0x34 | - | - | tu_9E530:1 | - | - | 0 | - | - | -
-no | func_800CB698 | 800CB698 | 0x8 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_800CB6A0 | 800CB6A0 | 0x44 | - | - | - | func_800CB434 | - | 0 | -; shared 1 | - | -
+START | release__13DemoRecording | 800CB0A0 | 0x10C | - | - | tu_86D20:1 | freeEvents__13DemoRecordingP9DemoEventl | _op_vdel | 0 | -; shared 1 | - | -
+no | addEvent__13DemoRecordingll | 800CB1AC | 0xAC | - | - | tu_9E530:1 | allocEvents__13DemoRecordingl | - | 0 | -; shared 1 | - | -
+no | setStick__13DemoRecordingPf | 800CB258 | 0x48 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | recordFrame__13DemoRecording | 800CB2A0 | 0x8 | - | - | tu_85BC0:1 | - | - | 0 | - | - | -
+no | setHeader__13DemoRecordingll | 800CB2A8 | 0xC | - | - | tu_8AC80:1 | - | - | 0 | - | - | -
+no | advance__13DemoRecording | 800CB2B4 | 0x90 | - | - | tu_85BC0:1 | - | - | 0 | - | - | -
+no | getFrame__13DemoRecording | 800CB344 | 0x30 | - | - | tu_9E530:2 | - | - | 0 | - | - | -
+no | finish__13DemoRecording | 800CB374 | 0xC | - | - | tu_9E530:1 | - | - | 0 | - | - | 1: tu_41CE0
+open ro:- da:- | isFinished__13DemoRecording | 800CB380 | 0xC | - | - | tu_85BC0:1 | - | - | 0 | - | - | 11: tu_108960 tu_10A650 tu_10B520 tu_18120 tu_29290 tu_38440
+no | framesDiffer__13DemoRecordingll | 800CB38C | 0x74 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | rewind__13DemoRecording | 800CB400 | 0x34 | - | - | tu_8AC80:1 | - | - | 0 | - | - | -
+no | freeEvents__13DemoRecordingP9DemoEventl | 800CB434 | 0x8 | - | release__13DemoRecording release__9DemoFrame | - | - | - | 0 | - | - | -
+no | allocEvents__13DemoRecordingl | 800CB43C | 0x20 | - | addEvent__13DemoRecordingll addEvent__9DemoFramell | - | - | - | 0 | - | - | -
+no | allocate__13DemoRecordingll | 800CB45C | 0xF8 | - | - | tu_8AC80:1 | - | _op_vnew | 0 | - | - | -
+no | clearFinished__13DemoRecording | 800CB554 | 0x8 | - | - | tu_86D20:1 | - | - | 0 | - | - | -
+no | _._13DemoRecording | 800CB55C | 0x2C | - | - | tu_86D20:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
+no | __13DemoRecording | 800CB588 | 0x44 | - | - | tu_86D20:1 | - | - | 0 | -; shared 1 | - | -
+no | addEvent__9DemoFramell | 800CB5CC | 0x98 | - | - | tu_8AC80:1 | allocEvents__13DemoRecordingl | - | 0 | -; shared 1 | - | -
+no | nextEvent__9DemoFrame | 800CB664 | 0x34 | - | - | tu_9E530:1 | - | - | 0 | - | - | -
+no | rewind__9DemoFrame | 800CB698 | 0x8 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | release__9DemoFrame | 800CB6A0 | 0x44 | - | - | - | freeEvents__13DemoRecordingP9DemoEventl | - | 0 | -; shared 1 | - | -
 no | func_800CB6E4 | 800CB6E4 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | _._12Unk_800CB710 | 800CB6EC | 0x24 | - | - | - | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
-open ro:- da:- | func_800CB710 | 800CB710 | 0x34 | - | - | - | - | - | 0 | - | - | -
-no | _._12Unk_800CB768 | 800CB744 | 0x24 | - | - | - | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
-no | func_800CB768 | 800CB768 | 0x14 | - | - | - | - | - | 0 | - | - | -
+no | _._9DemoFrame | 800CB6EC | 0x24 | - | - | - | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
+open ro:- da:- | __9DemoFrame | 800CB710 | 0x34 | - | - | - | - | - | 0 | - | - | -
+no | _._9DemoEvent | 800CB744 | 0x24 | - | - | - | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
+no | __9DemoEvent | 800CB768 | 0x14 | - | - | - | - | - | 0 | - | - | -

@@ -1,14 +1,14 @@
 # src/seg2/tu_E4F80  us rom E4F80-E50BC  vram 8011CBA0-8011CCDC  10 functions
 # rodata: 1 labels 800BC9F0-800BCA60
-# table _vt.12Unk_800BC9F0 (tu_E4F80, 12 ptrs): func_8011CC4C func_8011CC30 func_8011CC10 _._12Unk_800BC9F0 func_8011CC68 func_8011CBF4 func_8011CBD8 func_8011CBBC func_8011CBA0  + elsewhere tu_DBDA0:1 tu_E1460:2
+# table _vt.11EffectType1 (tu_E4F80, 12 ptrs): release__11EffectType1 update__11EffectType1l draw__11EffectType1 _._11EffectType1 setup__11EffectType1lP10GameObjectP12EffectRecord activate__11EffectType1 deactivate__11EffectType1 takeResource__11EffectType1P12Unk_800CAA20 releaseResource__11EffectType1  + elsewhere tu_DBDA0:1 tu_E1460:2
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_8011CBA0 | 8011CBA0 | 0x1C | - | - | tbl:_vt.12Unk_800BC9F0 | - | tu_E1460 | 0 | - | - | 6: tu_E16D0 tu_E1CC0 tu_E2430 tu_E27E0 tu_E3240 tu_E50C0
-no | func_8011CBBC | 8011CBBC | 0x1C | - | - | tbl:_vt.12Unk_800BC9F0 | - | tu_E1460 | 0 | - | - | 4: tu_E16D0 tu_E1CC0 tu_E2430 tu_E3240
-no | func_8011CBD8 | 8011CBD8 | 0x1C | - | - | tbl:_vt.12Unk_800BC9F0 | - | tu_E1460 | 0 | - | - | 6: tu_E16D0 tu_E1CC0 tu_E2430 tu_E27E0 tu_E3240 tu_E50C0
-no | func_8011CBF4 | 8011CBF4 | 0x1C | - | - | tbl:_vt.12Unk_800BC9F0 | - | tu_E1460 | 0 | - | - | 6: tu_E16D0 tu_E1CC0 tu_E2430 tu_E27E0 tu_E3240 tu_E50C0
-ro-no ro:shared _vt.12Unk_800BC9F0 da:- | func_8011CC10 | 8011CC10 | 0x20 | - | - | tbl:_vt.12Unk_800BC9F0 | - | tu_E1460 | 0 | - | - | 3: tu_E16D0 tu_E2430 tu_E3240
-ro-no ro:shared _vt.12Unk_800BC9F0 da:- | func_8011CC30 | 8011CC30 | 0x1C | - | - | tbl:_vt.12Unk_800BC9F0 | - | tu_E1460 | 0 | - | - | 2: tu_E16D0 tu_E3240
-no | func_8011CC4C | 8011CC4C | 0x1C | - | - | tbl:_vt.12Unk_800BC9F0 | - | tu_E1460 | 0 | - | - | 5: tu_E16D0 tu_E1CC0 tu_E2430 tu_E27E0 tu_E3240
-no | func_8011CC68 | 8011CC68 | 0x1C | - | - | tbl:_vt.12Unk_800BC9F0 | - | tu_E1460 | 0 | - | - | 2: tu_E16D0 tu_E3240
-no | _._12Unk_800BC9F0 | 8011CC84 | 0x24 | - | - | tbl:_vt.12Unk_800BC9F0 | - | tu_E1460 | 1 | - | - | -
-no | func_8011CCA8 | 8011CCA8 | 0x34 | - | - | tu_E1810:2 | - | tu_E1460 | 1 | - | - | -
+START | releaseResource__11EffectType1 | 8011CBA0 | 0x1C | - | - | tbl:_vt.11EffectType1 | - | tu_E1460 | 0 | - | - | 6: tu_E16D0 tu_E1CC0 tu_E2430 tu_E27E0 tu_E3240 tu_E50C0
+no | takeResource__11EffectType1P12Unk_800CAA20 | 8011CBBC | 0x1C | - | - | tbl:_vt.11EffectType1 | - | tu_E1460 | 0 | - | - | 4: tu_E16D0 tu_E1CC0 tu_E2430 tu_E3240
+no | deactivate__11EffectType1 | 8011CBD8 | 0x1C | - | - | tbl:_vt.11EffectType1 | - | tu_E1460 | 0 | - | - | 6: tu_E16D0 tu_E1CC0 tu_E2430 tu_E27E0 tu_E3240 tu_E50C0
+no | activate__11EffectType1 | 8011CBF4 | 0x1C | - | - | tbl:_vt.11EffectType1 | - | tu_E1460 | 0 | - | - | 6: tu_E16D0 tu_E1CC0 tu_E2430 tu_E27E0 tu_E3240 tu_E50C0
+ro-no ro:shared _vt.11EffectType1 da:- | draw__11EffectType1 | 8011CC10 | 0x20 | - | - | tbl:_vt.11EffectType1 | - | tu_E1460 | 0 | - | - | 3: tu_E16D0 tu_E2430 tu_E3240
+ro-no ro:shared _vt.11EffectType1 da:- | update__11EffectType1l | 8011CC30 | 0x1C | - | - | tbl:_vt.11EffectType1 | - | tu_E1460 | 0 | - | - | 2: tu_E16D0 tu_E3240
+no | release__11EffectType1 | 8011CC4C | 0x1C | - | - | tbl:_vt.11EffectType1 | - | tu_E1460 | 0 | - | - | 5: tu_E16D0 tu_E1CC0 tu_E2430 tu_E27E0 tu_E3240
+no | setup__11EffectType1lP10GameObjectP12EffectRecord | 8011CC68 | 0x1C | - | - | tbl:_vt.11EffectType1 | - | tu_E1460 | 0 | - | - | 2: tu_E16D0 tu_E3240
+no | _._11EffectType1 | 8011CC84 | 0x24 | - | - | tbl:_vt.11EffectType1 | - | tu_E1460 | 1 | - | - | -
+no | __11EffectType1 | 8011CCA8 | 0x34 | - | - | tu_E1810:2 | - | tu_E1460 | 1 | - | - | -

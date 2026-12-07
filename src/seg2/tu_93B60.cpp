@@ -2,10 +2,10 @@
 #include "types/gol_stream.h"
 #include "src/seg2/tu_93B60.h"
 
-Unk_800CB930* D_801272F0 = NULL;
+DirectoryStack* gDirectoryStack = NULL;
 
 // Drops the last `\name` of the path.
-void Unk_800CB930::func_800CB780() {
+void DirectoryStack::pop() {
     char* p = path + strlen(path);
     while (*p != '\\') {
         p--;
@@ -15,7 +15,7 @@ void Unk_800CB930::func_800CB780() {
 }
 
 // Appends `\name` to the path.
-void Unk_800CB930::func_800CB804(const char* name) {
+void DirectoryStack::push(const char* name) {
     strcat(path, "\\");
     strcat(path, name);
     GolStream::setCurrentDir(path);
@@ -28,25 +28,25 @@ RODATA_JUNK("0x4E, 0x45");
 RODATA_JUNK("0x72, 0x6F");
 #endif
 
-void Unk_800CB930::func_800CB874() {
+void DirectoryStack::apply() {
     GolStream::setCurrentDir(path);
 }
 
-void Unk_800CB930::func_800CB8BC() {
+void DirectoryStack::clear() {
     path[0] = '\0';
-    func_800CB874();
+    apply();
 }
 
-void Unk_800CB930::func_800CB8D8(const char* s) {
+void DirectoryStack::set(const char* s) {
     strcpy(path, s);
-    func_800CB874();
+    apply();
 }
 
-Unk_800CB930::~Unk_800CB930() {
-    D_801272F0 = NULL;
+DirectoryStack::~DirectoryStack() {
+    gDirectoryStack = NULL;
 }
 
-Unk_800CB930::Unk_800CB930() {
-    D_801272F0 = this;
+DirectoryStack::DirectoryStack() {
+    gDirectoryStack = this;
     path[0] = '\0';
 }

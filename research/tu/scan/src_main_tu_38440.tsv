@@ -1,15 +1,15 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80037840	func_80037840	352					1	0		start
-800379A0	func_800379A0	616	1	1	order	-	1	0		ro-no
-80037C08	func_80037C08	12	0	0	order	-	0	1		no
-80037C14	func_80037C14	56	0	0	order	shared D_80072C70	1	0		no
-80037C4C	func_80037C4C	8	0	0	shared _vt.12Unk_80003140	shared D_80072C70	1	0		no
-80037C54	func_80037C54	120	0	0	shared _vt.12Unk_80003140	shared D_80072C70	1	0		no
-80037CCC	func_80037CCC	136	0	0	shared _vt.12Unk_80003140	shared D_80072C70	1	0		no
-80037D54	func_80037D54	232	0	0	shared _vt.12Unk_80003140	shared D_80072C70	3	0		no
-80037E3C	func_80037E3C	24	0	0	shared _vt.12Unk_80003140	shared D_80072C70	1	0		no
-80037E54	func_80037E54	176	0	0	shared _vt.12Unk_80003140	shared D_80072C70	2	1		no
-80037F04	func_80037F04	64	0	0	shared _vt.12Unk_80003140	-	1	0		no
-80037F44	_._12Unk_80003140	72	0	0	shared _vt.12Unk_80003140	-	1	0		no
-80037F8C	__12Unk_80003140	56	0	0	shared _vt.12Unk_80003140	-	1	0		no
-80037FC4	func_80037FC4		0	0	-	-	0	0		no
+80037840	buildBoneMatrices__11N64SkeletonP5Mat4fP3Mtx	352					1	0		start
+800379A0	buildScaledBoneMatrices__11N64SkeletonP5Mat4fP3Mtxf	616	1	1	order	-	1	0		ro-no
+80037C08	N64Skeleton_SetHeapId	12	0	0	order	-	0	1		no
+80037C14	indexOf__11N64SkeletonP12GolTransform	56	0	0	order	shared gSkeletonHeapId	1	0		no
+80037C4C	func_80037C4C	8	0	0	shared _vt.11N64Skeleton	shared gSkeletonHeapId	1	0		no
+80037C54	getNodeMatrix__11N64SkeletonlPf	120	0	0	shared _vt.11N64Skeleton	shared gSkeletonHeapId	1	0		no
+80037CCC	pose__11N64SkeletonP5Mat4f	136	0	0	shared _vt.11N64Skeleton	shared gSkeletonHeapId	1	0		no
+80037D54	poseAffine__11N64SkeletonPf	232	0	0	shared _vt.11N64Skeleton	shared gSkeletonHeapId	3	0		no
+80037E3C	getTransform__11N64Skeletonl	24	0	0	shared _vt.11N64Skeleton	shared gSkeletonHeapId	1	0		no
+80037E54	allocTransforms__11N64Skeleton	176	0	0	shared _vt.11N64Skeleton	shared gSkeletonHeapId	2	1		no
+80037F04	clear__11N64Skeleton	64	0	0	shared _vt.11N64Skeleton	-	1	0		no
+80037F44	_._11N64Skeleton	72	0	0	shared _vt.11N64Skeleton	-	1	0		no
+80037F8C	__11N64Skeleton	56	0	0	shared _vt.11N64Skeleton	-	1	0		no
+80037FC4	getNodes__11N64Skeleton		0	0	-	-	0	0		no

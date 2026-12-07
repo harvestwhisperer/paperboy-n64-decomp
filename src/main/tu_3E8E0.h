@@ -4,7 +4,7 @@
 #include "common.h"
 
 extern "C" {
-void func_8003DE3C(s32);
+void MusMusicBank_SetHeapId(s32);
 }
 
 #endif

@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-extern s32 D_80070B40;
+extern s32 gTexturePaletteHeapId;
 
 #ifdef __cplusplus
 }

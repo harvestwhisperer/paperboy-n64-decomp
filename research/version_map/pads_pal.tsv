@@ -1,6 +1,6 @@
 seg	vram	rom	size	end	after
-main	800491A0	49DA0	0x0	800491A0	merged func_pal_800491A0 into func_80049150
-main	800491A0	49DA0	0x0	800491A0	split func_80049150 at a data pointer
+main	800491A0	49DA0	0x0	800491A0	merged func_pal_800491A0 into getPak__10PakManagerl
+main	800491A0	49DA0	0x0	800491A0	split getPak__10PakManagerl at a data pointer
 main	80054FCC	55BCC	0x0	80054FCC	split __osRestoreInt after a return
 main	80054FCC	55BCC	0x4	80054FD0	
 main	8005528C	55E8C	0x0	8005528C	split __osEPiRawStartDma after a return
@@ -204,9 +204,9 @@ main	800632E8	63EE8	0x0	800632E8	split __osSiRawWriteIo after a return
 main	800632E8	63EE8	0x8	800632F0	
 main	80063348	63F48	0x0	80063348	split osMapTLBRdb after a return
 main	80063348	63F48	0x8	80063350	
-seg2	800CEC00	96FE0	0x0	800CEC00	merged func_pal_800CEC00 into func_800CEAC0
-seg2	800CEC00	96FE0	0x0	800CEC00	split func_800CEAC0 at a data pointer
-seg2	800F23D0	BA7B0	0x0	800F23D0	merged func_pal_800F23D0 into func_800F21C0
-seg2	800F23D0	BA7B0	0x0	800F23D0	split func_800F21C0 at a data pointer
-seg2	80120E00	E91E0	0x0	80120E00	merged func_pal_80120E00 into func_80120BF0
-seg2	80120E00	E91E0	0x0	80120E00	split func_80120BF0 at a data pointer
+seg2	800CEC00	96FE0	0x0	800CEC00	merged func_pal_800CEC00 into createObject__12WorldLevelDbP12ObjectRecordl
+seg2	800CEC00	96FE0	0x0	800CEC00	split createObject__12WorldLevelDbP12ObjectRecordl at a data pointer
+seg2	800F23D0	BA7B0	0x0	800F23D0	merged func_pal_800F23D0 into draw__17GameObjectManager
+seg2	800F23D0	BA7B0	0x0	800F23D0	split draw__17GameObjectManager at a data pointer
+seg2	80120E00	E91E0	0x0	80120E00	merged func_pal_80120E00 into load__16GolImageDatabaseP15GolRenderDevicePCcl
+seg2	80120E00	E91E0	0x0	80120E00	split load__16GolImageDatabaseP15GolRenderDevicePCcl at a data pointer

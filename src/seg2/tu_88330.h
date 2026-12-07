@@ -5,7 +5,7 @@
 #include "types/game.h"
 
 extern "C" {
-void func_800BFF50(GameSubContext*);
+void Game_RunState(GameSubContext*);
 }
 
 #endif

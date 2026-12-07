@@ -10,14 +10,14 @@ extern "C" {
 #endif
 extern char D_800005C0[];
 extern char D_800005CC[];
-extern u32 D_8006AAF0;
-extern u32 D_8006AAF4;
-extern u32 D_8006AAF8;
-extern s32 D_8006AAFC;
-extern f32 D_8006AB00;
-extern GameContext* D_8006AB04;
-void func_80007CB8(void);
-void func_80007D14(void);
+extern u32 gScreenWidth;
+extern u32 gScreenHeight;
+extern u32 gScreenDepth;
+extern s32 gArchiveName;
+extern f32 gCameraFar;
+extern GameContext* gGameContextPtr;
+void Seg2_RunDestructors(void);
+void Seg2_RunConstructors(void);
 #ifdef __cplusplus
 }
 #endif

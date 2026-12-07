@@ -1,65 +1,65 @@
 #include "common.h"
-#include "types/unk_800BC6D0.h"
+#include "types/effect.h"
 #include "src/seg2/tu_E1810.h"
 
-void Unk_800BC6D0::vfunc12() {
-    D_80129570->func_801195D8(this);
+void Effect::releaseResource() {
+    gEffectMaster->onResourceReleased(this);
     obj = 0;
 }
 
-void Unk_800BC6D0::vfunc11(Unk_800CAA20* handle) {
-    obj = (Unk_800C87D8*)handle;
+void Effect::takeResource(Unk_800CAA20* handle) {
+    obj = (TrackObj*)handle;
     if (unk1C == 0) {
-        vfunc12();
+        releaseResource();
     }
 }
 
-void Unk_800BC6D0::vfunc10() {
+void Effect::deactivate() {
     unk1C = 0;
 }
 
-void Unk_800BC6D0::vfunc9() {
+void Effect::activate() {
     unk1C = 1;
 }
 
-s32 Unk_800BC6D0::vfunc4() {
+s32 Effect::draw() {
     if (next != NULL) {
-        next->vfunc4();
+        next->draw();
     }
     return 0;
 }
 
-s32 Unk_800BC6D0::vfunc3(s32 dt) {
+s32 Effect::update(s32 dt) {
     if (next != NULL) {
-        next->vfunc3(dt);
+        next->update(dt);
     }
     if (obj != 0 && unk1C == 0) {
-        vfunc12();
+        releaseResource();
     } else if (unk1C != 0 && obj == 0) {
-        D_80129570->func_801195E0(this);
+        gEffectMaster->requestResource(this);
     }
     return 0;
 }
 
-void Unk_800BC6D0::vfunc2() {
-    Unk_800BBAA0::vfunc2();
+void Effect::release() {
+    Visual::release();
 }
 
-void Unk_800BC6D0::vfunc6(s32 type, Unk_800B8BC8* owner, Unk_8011AFC4* record) {
+void Effect::setup(s32 type, GameObject* owner, EffectRecord* record) {
     this->type = type;
     this->owner = owner;
     this->record = record;
-    Unk_800BBAA0::vfunc1();
+    Visual::init();
 }
 
-INCLUDE_RODATA("src/seg2/tu_E1460", _vt.12Unk_800BC6D0);
+INCLUDE_RODATA("src/seg2/tu_E1460", _vt.6Effect);
 
 
-Unk_800BC6D0::~Unk_800BC6D0() {
+Effect::~Effect() {
 }
 
 
-Unk_800BC6D0::Unk_800BC6D0() {
+Effect::Effect() {
     next = NULL;
     record = NULL;
     type = 0;
@@ -67,36 +67,36 @@ Unk_800BC6D0::Unk_800BC6D0() {
     unk1C = 0;
 }
 
-s8 Unk_800BC6D0::func_80119280() {
+s8 Effect::getPriority() {
     return priority;
 }
 
-s32 Unk_800BC6D0::func_8011928C() {
+s32 Effect::isRunning() {
     return unk1C != 0 && obj != 0;
 }
 
-s32 Unk_800BC6D0::func_801192A8() {
+s32 Effect::hasResource() {
     return obj != 0;
 }
 
-s32 Unk_800BC6D0::func_801192B4() {
+s32 Effect::isActive() {
     return unk1C;
 }
 
-Unk_800BC6D0* Unk_800BC6D0::func_801192C0() {
+Effect* Effect::getNext() {
     return next;
 }
 
-void Unk_800BC6D0::func_801192CC(Unk_800BC6D0* next) {
+void Effect::setNext(Effect* next) {
     this->next = next;
 }
 
-Unk_8011AFC4* Unk_800BC6D0::func_801192D4() {
+EffectRecord* Effect::getRecord() {
     return record;
 }
 
-void Unk_800BC6D0::vfunc8() {
+void Effect::disable() {
 }
 
-void Unk_800BC6D0::vfunc7() {
+void Effect::enable() {
 }

@@ -1,6 +1,6 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8010E3D0	_._12Unk_800BB740	36					1	0		start
-8010E3F4	__12Unk_800BB740	76	0	0	shared _vt.12Unk_800BB740	-	2	0		no
-8010E440	func_8010E440	284	1	1	shared _vt.12Unk_800BB740	-	5	0		ro-no
-8010E55C	func_8010E55C	172	0	0	shared _vt.12Unk_800BB740	-	3	0		no
-8010E608	func_8010E608		0	0	-	-	0	0		no
+8010E3D0	_._14RotatingMotion	36					1	0		start
+8010E3F4	__14RotatingMotion	76	0	0	shared _vt.14RotatingMotion	-	2	0		no
+8010E440	update__14RotatingMotionl	284	1	1	shared _vt.14RotatingMotion	-	5	0		ro-no
+8010E55C	begin__14RotatingMotion	172	0	0	shared _vt.14RotatingMotion	-	3	0		no
+8010E608	setRotSpeed__14RotatingMotionf		0	0	-	-	0	0		no

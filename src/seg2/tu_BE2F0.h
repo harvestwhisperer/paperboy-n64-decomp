@@ -4,14 +4,14 @@
 #include "common.h"
 #include "types/vector.h"
 
-class Unk_800B9300;
-struct Unk_800F79A8;
-struct Unk_800F79A8_Entry;
+class ScriptedObject;
+struct Route;
+struct House;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-u8 func_800F5F10(Unk_800F79A8_Entry* house);
+u8 Route_HouseIndex(House* house);
 extern const char D_800B8B68[]; // ".scb"
 #ifdef __cplusplus
 }

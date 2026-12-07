@@ -1,7 +1,7 @@
 #include "common.h"
-#include "types/unk_80135CAC.h"
-#include "types/unk_8012D0D0.h"
-#include "types/unk_80148174.h"
+#include "types/emitter_desc.h"
+#include "types/material_anim.h"
+#include "types/material_anim_track.h"
 #include "types/gol_file_parser.h"
 #include "types/gol_name_table.h"
 #include "types/render/gol_render_device.h"
@@ -10,11 +10,11 @@
 #include "src/seg3/tu_FDB30.h"
 
 // The heap of the emitter descriptions' spawn points (-1: the default).
-s32 D_801481E0 = -1;
+s32 gEmitterDescHeapId = -1;
 
 // Parses one named emitter description (token 0x27, the name, then a `{ }` block) and adds it
 // to `names`.
-void Unk_80135CAC::func_80135800(Unk_8012D0D0* maf, GolRenderDevice* dev, GolFileParser* parser,
+void EmitterDesc::parse(MaterialAnim* maf, GolRenderDevice* dev, GolFileParser* parser,
                                  GolNameTable* names) {
     char materialName[8];
     char name[8];
@@ -24,7 +24,7 @@ void Unk_80135CAC::func_80135800(Unk_8012D0D0* maf, GolRenderDevice* dev, GolFil
     if (points != NULL) {
         delete[] points;
         points = NULL;
-        func_80135BD0();
+        reset();
     }
     this->maf = maf;
     frame = NULL;
@@ -77,18 +77,18 @@ void Unk_80135CAC::func_80135800(Unk_8012D0D0* maf, GolRenderDevice* dev, GolFil
             case 0x34:
                 parser->nextToken();
                 strncpy(materialName, (char*)parser->stringValue, 8);
-                material = dev->func_800264FC(materialName);
+                material = dev->findMaterial(materialName);
                 break;
             case 0x2B:
                 parser->expectToken(7);
                 pointCount = parser->readInt();
                 parser->expectToken(8);
-                func_8004B3BC(D_801481E0);
+                Heap_PushId(gEmitterDescHeapId);
                 points = new Vec3f[pointCount];
                 if (points == NULL) {
                     __assert("", 0, 0, 0);
                 }
-                func_8004B390();
+                Heap_PopId();
                 parser->expectToken(5);
                 for (i = 0; i < pointCount; i++) {
                     points[i].x = parser->readFloat();
@@ -104,19 +104,19 @@ void Unk_80135CAC::func_80135800(Unk_8012D0D0* maf, GolRenderDevice* dev, GolFil
     }
 }
 
-void Unk_80135CAC::func_80135B74(Vec3f* out) {
+void EmitterDesc::getAccel(Vec3f* out) {
     out->x = accel.x;
     out->y = accel.y;
     out->z = accel.z;
 }
 
-void Unk_80135CAC::func_80135B90(Vec3f* out, u32 index) {
+void EmitterDesc::getSpawnVelocity(Vec3f* out, u32 index) {
     out->x = points[index].x;
     out->y = points[index].y;
     out->z = points[index].z;
 }
 
-void Unk_80135CAC::func_80135BD0() {
+void EmitterDesc::reset() {
     points = NULL;
     pointCount = 0;
     frame = NULL;
@@ -137,18 +137,18 @@ void Unk_80135CAC::func_80135BD0() {
     height = 1.0f;
 }
 
-void Unk_80135CAC::func_80135C28() {
+void EmitterDesc::release() {
     if (points != NULL) {
         delete[] points;
         points = NULL;
     }
-    func_80135BD0();
+    reset();
 }
 
-Unk_80135CAC::~Unk_80135CAC() {
-    func_80135C28();
+EmitterDesc::~EmitterDesc() {
+    release();
 }
 
-Unk_80135CAC::Unk_80135CAC() {
-    func_80135BD0();
+EmitterDesc::EmitterDesc() {
+    reset();
 }

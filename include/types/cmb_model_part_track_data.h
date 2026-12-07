@@ -24,14 +24,14 @@ struct CmbModelPartTrackData {
     CmbModelPartTrackData();
     ~CmbModelPartTrackData();
 
-    void func_80020410(const char* name, s32 useBinaryParser) asm("func_80020410");
-    void func_80020548(GolFileParser* file) asm("func_80020548");
-    s32 func_80020860(Vec3f* out, CmbModelPartTrack* track, f32 time, s32 totalFrames) asm("func_80020860");
-    s32 func_80020B00(f32* out, CmbModelPartTrack* track, f32 time, s32 totalFrames) asm("func_80020B00");
-    void func_80020D24(s32 index, f32* out) asm("func_80020D24");
-    static void func_80020DA4(s32 value) asm("func_80020DA4");
-    void func_80020DB0() asm("func_80020DB0");
-    void func_80020E40() asm("func_80020E40");
+    void load(const char* name, s32 useBinaryParser);
+    void read(GolFileParser* file);
+    s32 sampleOffset(Vec3f* out, CmbModelPartTrack* track, f32 time, s32 totalFrames);
+    s32 sampleRotation(f32* out, CmbModelPartTrack* track, f32 time, s32 totalFrames);
+    void getRotation(s32 index, f32* out);
+    static void setHeap(s32 value);
+    void mirrorY();
+    void free();
 };
 
 struct CmbModelPartTrack {

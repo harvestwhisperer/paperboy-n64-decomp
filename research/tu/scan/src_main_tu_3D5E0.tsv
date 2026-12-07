@@ -1,4 +1,4 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8003C9E0	_._15MusicGroupState	48					1	0		start
-8003CA10	__15MusicGroupState	24	1	1	shared _vt.15MusicGroupState	-	1	0		ro-no
-8003CA28	func_8003CA28		0	0	-	-	0	0		no
+8003C9E0	_._9MusicBank	48					1	0		start
+8003CA10	__9MusicBank	24	1	1	shared _vt.9MusicBank	-	1	0		ro-no
+8003CA28	getSongCount__9MusicBank		0	0	-	-	0	0		no

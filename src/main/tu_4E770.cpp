@@ -1,7 +1,7 @@
 #include "common.h"
 #include "types/sfx.h"
 
-Unk_8004DB70::Unk_8004DB70() {
+SfxSound::SfxSound() {
     this->next = NULL;
     this->variant = NULL;
     this->flag = 0;

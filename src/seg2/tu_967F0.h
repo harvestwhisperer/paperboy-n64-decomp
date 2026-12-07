@@ -2,14 +2,14 @@
 #define SRC_SEG2_TU_967F0_H
 
 #include "common.h"
-#include "types/unk_800CE964.h"
+#include "types/game_settings.h"
 
 extern "C" {
-extern s32 D_80127490;
-extern s32 D_80127494;
-extern s32 D_80127498;
-extern Unk_800CE964* D_801274A0;
-extern s8 D_801274A4[0x1C];
+extern s32 gSecondsPerSubscriber;
+extern s32 gPerfectTimeBonus;
+extern s32 gDeliveryTimeBonus;
+extern GameSettings* gGameSettings;
+extern s8 gLevelZoomOverrides[0x1C];
 }
 
 #endif

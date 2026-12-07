@@ -4,8 +4,8 @@
 #include "common.h"
 
 extern "C" {
-extern s32 D_801481C0;  // the heap id
-void func_8013432C(s32 heap);
+extern s32 gScreenFadePoolHeapId;  // the heap id
+void ScreenFadePool_SetHeapId(s32 heap);
 }
 
 #endif

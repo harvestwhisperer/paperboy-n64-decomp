@@ -1,41 +1,41 @@
 #include "common.h"
-#include "types/unk_8011CB30.h"
+#include "types/effect_resources.h"
 #include "src/seg2/tu_E4DB0.h"
 
-Unk_8011CB30* D_80129590 = NULL;
+EffectResources* gEffectResources = NULL;
 
-void Unk_8011CB30::func_8011C9D0(void* arg) {
+void EffectResources::update(void* arg) {
     u32 i;
 
     for (i = 0; i < 6; i++) {
-        lists[i].func_8011C930(arg);
+        lists[i].update(arg);
     }
 }
 
-void Unk_8011CB30::func_8011CA24() {
+void EffectResources::beginLoad() {
 }
 
-void Unk_8011CB30::func_8011CA2C() {
+void EffectResources::clear() {
     u32 i;
 
     for (i = 0; i < 6; i++) {
-        lists[i].func_8011C938();
+        lists[i].clear();
     }
 }
 
-void Unk_8011CB30::func_8011CA70() {
+void EffectResources::initKinds() {
     u32 i;
 
     for (i = 0; i < 6; i++) {
-        lists[i].func_8011C978(i);
+        lists[i].setKind(i);
     }
 }
 
 
-Unk_8011CB30::~Unk_8011CB30() {
-    D_80129590 = NULL;
+EffectResources::~EffectResources() {
+    gEffectResources = NULL;
 }
 
-Unk_8011CB30::Unk_8011CB30() {
-    D_80129590 = this;
+EffectResources::EffectResources() {
+    gEffectResources = this;
 }

@@ -1,15 +1,15 @@
 # src/seg2/tu_9CA70  us rom 9CA70-9CD1C  vram 800D4690-800D493C  12 functions
 # rodata: 3 labels 800B55C0-800B5610
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_800D4690 | 800D4690 | 0x48 | - | - | tu_86D20:1 | - | - | 0 | - | - | -
-no | func_800D46D8 | 800D46D8 | 0x20 | - | - | - | - | - | 0 | - | - | -
-no | func_800D46F8 | 800D46F8 | 0x48 | - | - | tu_86D20:1 | - | - | 0 | - | - | -
-open ro:- da:- | func_800D4740 | 800D4740 | 0x20 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_800D4760 | 800D4760 | 0x50 | - | - | tu_86D20:1 tu_9FDA0:1 | - | - | 0 | - | - | -
-open ro:- da:- | func_800D47B0 | 800D47B0 | 0x18 | - | - | - | - | - | 0 | - | - | -
-no | func_800D47C8 | 800D47C8 | 0x40 | - | - | - | - | tu_41CE0 | 0 | - | - | -
-no | func_800D4808 | 800D4808 | 0x34 | - | - | - | - | tu_41CE0 | 0 | - | - | -
-no | func_800D483C | 800D483C | 0x2C | - | - | tu_9CD20:1 tu_9E2B0:1 tu_9E530:1 | - | - | 0 | - | - | -
-no | func_800D4868 | 800D4868 | 0x30 | - | - | - | - | tu_41CE0 | 0 | - | - | -
-no | _._12Unk_800B55D8 | 800D4898 | 0x5C | - | - | tu_86D20:1 | - | tu_41770 tu_4BF70 | 1 | - | - | -
-no | __12Unk_800B55D8 | 800D48F4 | 0x48 | - | - | tu_86D20:1 | - | tu_41770 | 1 | - | - | -
+START | setPadAxisButtons__12InputHandlerP14AxisButtonPair | 800D4690 | 0x48 | - | - | tu_86D20:1 | - | - | 0 | - | - | -
+no | setPadAxisButton__12InputHandlerlG14AxisButtonPair | 800D46D8 | 0x20 | - | - | - | - | - | 0 | - | - | -
+no | setAuxAxisButtons__12InputHandlerP14AxisButtonPair | 800D46F8 | 0x48 | - | - | tu_86D20:1 | - | - | 0 | - | - | -
+open ro:- da:- | setAuxAxisButton__12InputHandlerlG14AxisButtonPair | 800D4740 | 0x20 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | setMaps__12InputHandlerP17InputHandler_Maps | 800D4760 | 0x50 | - | - | tu_86D20:1 tu_9FDA0:1 | - | - | 0 | - | - | -
+open ro:- da:- | setMap__12InputHandlerlPUsT2 | 800D47B0 | 0x18 | - | - | - | - | - | 0 | - | - | -
+no | writeButtonMap__12InputHandlerP10InputEventUs | 800D47C8 | 0x40 | - | - | - | - | tu_41CE0 | 0 | - | - | -
+no | readButtonMap__12InputHandlerP10InputEvent | 800D4808 | 0x34 | - | - | - | - | tu_41CE0 | 0 | - | - | -
+no | getEventCode__12InputHandlerP10InputEvent | 800D483C | 0x2C | - | - | tu_9CD20:1 tu_9E2B0:1 tu_9E530:1 | - | - | 0 | - | - | -
+no | getButtonMapSlot__12InputHandlerP10InputEvent | 800D4868 | 0x30 | - | - | - | - | tu_41CE0 | 0 | - | - | -
+no | _._12InputHandler | 800D4898 | 0x5C | - | - | tu_86D20:1 | - | tu_41770 tu_4BF70 | 1 | - | - | -
+no | __12InputHandler | 800D48F4 | 0x48 | - | - | tu_86D20:1 | - | tu_41770 | 1 | - | - | -

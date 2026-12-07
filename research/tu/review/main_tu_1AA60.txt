@@ -1,25 +1,25 @@
 # src/main/tu_1AA60  us rom 1AA60-1BE28  vram 80019E60-8001B228  46 functions
 # rodata: 1 labels 800015D0-80001620
-# ctor list: func_8001AD40
-# dtor list: func_8001AD6C
-# table _vt.12TiledSurface (tu_1AA60, 9 ptrs): func_80019E60 _._12TiledSurface func_8001AEA4  + elsewhere tu_109C0:5 tu_D260:1
-# table _vt.12Unk_80002A78 (tu_2DC10, 8 ptrs): func_80019E60  + elsewhere tu_2DC10:7
+# ctor list: _GLOBAL_.I.gBmpReader
+# dtor list: _GLOBAL_.D.gBmpReader
+# table _vt.12TiledSurface (tu_1AA60, 9 ptrs): load__12TiledSurface _._12TiledSurface reset__12TiledSurface  + elsewhere tu_109C0:5 tu_D260:1
+# table _vt.15N64TiledSurface (tu_2DC10, 8 ptrs): load__12TiledSurface  + elsewhere tu_2DC10:7
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_80019E60 | 80019E60 | 0x1A8 | - | - | tbl:_vt.12TiledSurface tbl:_vt.12Unk_80002A78 | func_8001A008 | - | 1 | -; shared 2 | - | -
-no | func_8001A008 | 8001A008 | 0x468 | - | func_80019E60 | - | func_8001A470 func_8001AC14 func_8001ADA0 func_8001AE20 | - | 0 | - | - | -
-open ro:- da:- | func_8001A470 | 8001A470 | 0x7A4 | - | func_8001A008 | - | func_8001AC14 func_8001ADA0 | - | 0 | - | - | -
-no | func_8001AC14 | 8001AC14 | 0x12C | - | func_8001A008 func_8001A470 | - | - | - | 0 | - | - | -
-open ro:- da:- | func_8001AD40 | 8001AD40 | 0x2C | - | - | - | - | tu_12480 tu_27D10 | 0 | -; shared 2 | ctor | -
-no | func_8001AD6C | 8001AD6C | 0x34 | - | - | - | - | tu_1BE30 | 0 | -; shared 2 | dtor | -
-open ro:- da:- | func_8001ADA0 | 8001ADA0 | 0x80 | - | func_8001A008 func_8001A470 | - | - | - | 0 | - | - | -
-open ro:- da:- | func_8001AE20 | 8001AE20 | 0x34 | - | func_8001A008 | - | - | - | 0 | - | - | -
-no | func_8001AE54 | 8001AE54 | 0x50 | - | func_8001AEA4 __12TiledSurface | - | - | - | 0 | - | - | -
-no | func_8001AEA4 | 8001AEA4 | 0x1C | - | _._12TiledSurface | tbl:_vt.12TiledSurface tu_2DC10:1 | func_8001AE54 | - | 0 | - | - | -
-ro-no ro:shared _vt.12TiledSurface da:- | _._12TiledSurface | 8001AEC0 | 0x50 | - | - | tbl:_vt.12TiledSurface tu_2DC10:1 | func_8001AEA4 | tu_4BF70 | 1 | - | - | -
-ro-no ro:shared _vt.12TiledSurface da:- | __12TiledSurface | 8001AF10 | 0x54 | - | - | tu_2DC10:1 | func_8001AE54 | - | 1 | - | - | -
-no | func_8001AF64 | 8001AF64 | 0x18 | - | - | - | - | - | 0 | - | - | -
-no | func_8001AF7C | 8001AF7C | 0x18 | - | - | - | - | - | 0 | - | - | -
-no | func_8001AF94 | 8001AF94 | 0x30 | - | - | - | - | - | 0 | - | - | -
+START | load__12TiledSurface | 80019E60 | 0x1A8 | - | - | tbl:_vt.12TiledSurface tbl:_vt.15N64TiledSurface | computeGrid__12TiledSurface | - | 1 | -; shared 2 | - | -
+no | computeGrid__12TiledSurface | 8001A008 | 0x468 | - | load__12TiledSurface | - | computeGridPow2__12TiledSurface setupTiles__12TiledSurface pickTileSize__12TiledSurfaceUlUlUl roundUpPow2__12TiledSurfaceUl | - | 0 | - | - | -
+open ro:- da:- | computeGridPow2__12TiledSurface | 8001A470 | 0x7A4 | - | computeGrid__12TiledSurface | - | setupTiles__12TiledSurface pickTileSize__12TiledSurfaceUlUlUl | - | 0 | - | - | -
+no | setupTiles__12TiledSurface | 8001AC14 | 0x12C | - | computeGrid__12TiledSurface computeGridPow2__12TiledSurface | - | - | - | 0 | - | - | -
+open ro:- da:- | _GLOBAL_.I.gBmpReader | 8001AD40 | 0x2C | - | - | - | - | tu_12480 tu_27D10 | 0 | -; shared 2 | ctor | -
+no | _GLOBAL_.D.gBmpReader | 8001AD6C | 0x34 | - | - | - | - | tu_1BE30 | 0 | -; shared 2 | dtor | -
+open ro:- da:- | pickTileSize__12TiledSurfaceUlUlUl | 8001ADA0 | 0x80 | - | computeGrid__12TiledSurface computeGridPow2__12TiledSurface | - | - | - | 0 | - | - | -
+open ro:- da:- | roundUpPow2__12TiledSurfaceUl | 8001AE20 | 0x34 | - | computeGrid__12TiledSurface | - | - | - | 0 | - | - | -
+no | clear__12TiledSurface | 8001AE54 | 0x50 | - | reset__12TiledSurface __12TiledSurface | - | - | - | 0 | - | - | -
+no | reset__12TiledSurface | 8001AEA4 | 0x1C | - | _._12TiledSurface | tbl:_vt.12TiledSurface tu_2DC10:1 | clear__12TiledSurface | - | 0 | - | - | -
+ro-no ro:shared _vt.12TiledSurface da:- | _._12TiledSurface | 8001AEC0 | 0x50 | - | - | tbl:_vt.12TiledSurface tu_2DC10:1 | reset__12TiledSurface | tu_4BF70 | 1 | - | - | -
+ro-no ro:shared _vt.12TiledSurface da:- | __12TiledSurface | 8001AF10 | 0x54 | - | - | tu_2DC10:1 | clear__12TiledSurface | - | 1 | - | - | -
+no | getColor__12TiledSurfaceP9ColorRGBA | 8001AF64 | 0x18 | - | - | - | - | - | 0 | - | - | -
+no | setColor__12TiledSurfaceP9ColorRGBA | 8001AF7C | 0x18 | - | - | - | - | - | 0 | - | - | -
+no | getTileSize__12TiledSurfaceUlUlPlT3 | 8001AF94 | 0x30 | - | - | - | - | - | 0 | - | - | -
 no | func_8001AFC4 | 8001AFC4 | 0x2C | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | func_8001AFF0 | 8001AFF0 | 0x18 | - | - | - | - | - | 0 | - | - | -
 no | func_8001B008 | 8001B008 | 0x18 | - | - | - | - | - | 0 | - | - | -
@@ -32,22 +32,22 @@ no | func_8001B07C | 8001B07C | 0xC | - | - | - | - | - | 0 | - | - | -
 no | func_8001B088 | 8001B088 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | func_8001B094 | 8001B094 | 0xC | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | func_8001B0A0 | 8001B0A0 | 0x10 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_8001B0B0 | 8001B0B0 | 0xC | - | - | - | - | - | 0 | - | - | -
-no | func_8001B0BC | 8001B0BC | 0x28 | - | - | - | - | libc | 0 | - | - | -
-no | func_8001B0E4 | 8001B0E4 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_10B520 tu_3F580 tu_42940 tu_46B40 tu_ED560
-open ro:- da:- | func_8001B0F0 | 8001B0F0 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | func_8001B0F8 | 8001B0F8 | 0x24 | - | - | - | - | - | 0 | - | - | -
-no | func_8001B11C | 8001B11C | 0x24 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_8001B140 | 8001B140 | 0xC | - | - | - | - | - | 0 | - | - | 4: tu_41CE0 tu_42940 tu_46B40 tu_EAD50
-no | func_8001B14C | 8001B14C | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_10B520 tu_177B0 tu_42940
-no | func_8001B158 | 8001B158 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_11B40 tu_42940 tu_455F0
-no | func_8001B164 | 8001B164 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_10B520 tu_146D0 tu_42940
+open ro:- da:- | isLoaded__12TiledSurface | 8001B0B0 | 0xC | - | - | - | - | - | 0 | - | - | -
+no | getName__12TiledSurfacePc | 8001B0BC | 0x28 | - | - | - | - | libc | 0 | - | - | -
+no | getFlags__12TiledSurface | 8001B0E4 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_10B520 tu_3F580 tu_42940 tu_46B40 tu_ED560
+open ro:- da:- | getFormat__12TiledSurface | 8001B0F0 | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | getAvgTileHeight__12TiledSurface | 8001B0F8 | 0x24 | - | - | - | - | - | 0 | - | - | -
+no | getAvgTileWidth__12TiledSurface | 8001B11C | 0x24 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | getTotalHeight__12TiledSurface | 8001B140 | 0xC | - | - | - | - | - | 0 | - | - | 4: tu_41CE0 tu_42940 tu_46B40 tu_EAD50
+no | getTotalWidth__12TiledSurface | 8001B14C | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_10B520 tu_177B0 tu_42940
+no | getColCount__12TiledSurface | 8001B158 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_11B40 tu_42940 tu_455F0
+no | getRowCount__12TiledSurface | 8001B164 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_10B520 tu_146D0 tu_42940
 open ro:- da:- | func_8001B170 | 8001B170 | 0x10 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_8001B180 | 8001B180 | 0x14 | - | - | - | - | - | 0 | - | - | -
-no | func_8001B194 | 8001B194 | 0x14 | - | - | - | - | - | 0 | - | - | -
-no | func_8001B1A8 | 8001B1A8 | 0x18 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_8001B1C0 | 8001B1C0 | 0x10 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_8001B1D0 | 8001B1D0 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | func_8001B1D8 | 8001B1D8 | 0x28 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_8001B200 | 8001B200 | 0x20 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_8001B220 | 8001B220 | 0x8 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | useTga__12TiledSurface | 8001B180 | 0x14 | - | - | - | - | - | 0 | - | - | -
+no | useBmp__12TiledSurface | 8001B194 | 0x14 | - | - | - | - | - | 0 | - | - | -
+no | getColorKey__12TiledSurfaceP9ColorRGBA | 8001B1A8 | 0x18 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | isColorKeyed__12TiledSurface | 8001B1C0 | 0x10 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | setDevice__12TiledSurfaceP15GolRenderDevice | 8001B1D0 | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | setName__12TiledSurfaceP15GolResourceName | 8001B1D8 | 0x28 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | setColorKey__12TiledSurfaceP9ColorRGBA | 8001B200 | 0x20 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | setTexFlags__12TiledSurfaceUs | 8001B220 | 0x8 | - | - | - | - | - | 0 | - | - | -

@@ -5,17 +5,17 @@
 #pragma interface
 
 #include "common.h"
-#include "types/unk_800B9300.h"
+#include "types/scripted_object.h"
 
-// A script-driven round object (Unk_800B9300) that sets flag 0x400 when reset (tu_CA5E0).
-class Unk_800B9720 : public Unk_800B9300 {
+// A script-driven round object (ScriptedObject) that sets flag 0x400 when reset (tu_CA5E0).
+class Unk_800B9720 : public ScriptedObject {
   public:
-    Unk_800B9720() asm("func_80102290");
+    Unk_800B9720();
     virtual ~Unk_800B9720();
-    virtual void vfunc24() asm("func_801022C4");
-    virtual void vfunc26(s32 steps) asm("func_801022E0");
-    virtual s32 vfunc27() asm("func_80102200");
-    virtual void vfunc57() asm("func_801022FC");
+    virtual void release();
+    virtual void advance(s32 steps);
+    virtual s32 render();
+    virtual void reset();
 };
 SIZE_ASSERT(Unk_800B9720, 0x14C);
 

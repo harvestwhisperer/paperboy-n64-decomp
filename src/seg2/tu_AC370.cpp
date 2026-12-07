@@ -3,15 +3,15 @@
 
 INCLUDE_RODATA("src/seg2/tu_AC370", D_800B6DA0);
 
-void Unk_800E4044::func_800E3F90() {
+void ScreenTable::release() {
 }
 
-void Unk_800E4044::func_800E3F98() {
+void ScreenTable::init() {
 }
 
 // Counts the screen table's entries.
-void Unk_800E4044::func_800E3FA0() {
-    Unk_800E4044_Entry* e = D_80128484;
+void ScreenTable::countScreens() {
+    ScreenTable_Entry* e = gScreenEntries;
     s32 n = 0;
     while (e->id != 0x39) {
         e++;
@@ -21,8 +21,8 @@ void Unk_800E4044::func_800E3FA0() {
 }
 
 // The name of screen `id`, or NULL.
-const char* Unk_800E4044::func_800E3FD4(s32 id) {
-    Unk_800E4044_Entry* e = D_80128484;
+const char* ScreenTable::getScreenName(s32 id) {
+    ScreenTable_Entry* e = gScreenEntries;
     while (e->id != 0x39) {
         if (e->id == id) {
             return e->name;
@@ -32,11 +32,11 @@ const char* Unk_800E4044::func_800E3FD4(s32 id) {
     return NULL;
 }
 
-Unk_800E4044::~Unk_800E4044() {
-    D_80128480 = NULL;
+ScreenTable::~ScreenTable() {
+    gScreenTable = NULL;
 }
 
-Unk_800E4044::Unk_800E4044() {
+ScreenTable::ScreenTable() {
     count = 0;
-    D_80128480 = this;
+    gScreenTable = this;
 }

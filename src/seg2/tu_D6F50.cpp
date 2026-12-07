@@ -1,11 +1,11 @@
 #include "common.h"
-#include "types/unk_800BB7F0.h"
+#include "types/smashing_motion.h"
 
-Unk_800BB7F0::~Unk_800BB7F0() {
+SmashingMotion::~SmashingMotion() {
 }
 
-Unk_800BB7F0::Unk_800BB7F0() {
+SmashingMotion::SmashingMotion() {
 }
 
-void Unk_800BB7F0::vfunc4(s32 dt) {
+void SmashingMotion::update(s32 dt) {
 }

@@ -1,8 +1,8 @@
 #include "common.h"
-#include "types/unk_800BCEE0.h"
+#include "types/gol_img_file_writer.h"
 #include "src/main/tu_7FE0.h"
 
-void Unk_800BCEE0::vfunc3(const char* filename) {
+void GolImgFileWriter::open(const char* filename) {
     char msg[0x100];
     s32 dot = -1;
     s32 len;
@@ -15,7 +15,7 @@ void Unk_800BCEE0::vfunc3(const char* filename) {
         }
     }
     if (dot < 0) {
-        ext = vfunc5();
+        ext = getExtension();
         len += strlen(ext);
         path = new char[len + 1];
         if (path == NULL) {
@@ -39,7 +39,7 @@ void Unk_800BCEE0::vfunc3(const char* filename) {
     }
 }
 
-void Unk_800BCEE0::vfunc4() {
+void GolImgFileWriter::close() {
     if (path != NULL) {
         delete[] path;
         path = NULL;
@@ -49,19 +49,19 @@ void Unk_800BCEE0::vfunc4() {
     }
 }
 
-Unk_800BCEE0::~Unk_800BCEE0() {
-    vfunc4();
+GolImgFileWriter::~GolImgFileWriter() {
+    close();
 }
 
-Unk_800BCEE0::Unk_800BCEE0() {
+GolImgFileWriter::GolImgFileWriter() {
     path = NULL;
 }
 
-void Unk_801215CC::func_801215B0(Unk_801215CC c) {
+void PackedColor::set(PackedColor c) {
     *this = c;
 }
 
-Unk_801215CC::Unk_801215CC() {
+PackedColor::PackedColor() {
     r = 0xFF;
     g = 0xFF;
     b = 0xFF;

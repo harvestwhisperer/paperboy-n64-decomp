@@ -1,12 +1,12 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80021380	func_80021380	412					2	1		start
-8002151C	func_8002151C	12	0	0	shared D_800019E0	shared D_80070B10	0	1		no
-80021528	func_80021528	20	0	0	shared D_800019E0	shared D_80070B10	0	0		no
-8002153C	func_8002153C	160	0	0	shared D_800019E0	shared D_80070B10	2	0		no
-800215DC	func_800215DC	164	0	0	shared D_800019E0	shared D_80070B10	0	0		no
-80021680	func_80021680	64	1	1	shared D_800019E0	shared D_80070B10	0	0		ro-no
-800216C0	func_800216C0	328	1	1	shared D_800019E0	shared D_80070B10	3	0		ro-no
-80021808	func_80021808	164	0	0	shared D_800019E0	shared D_80070B10	1	1		no
-800218AC	_._21GolModelMaterialTable	68	0	0	shared _vt.12Unk_80001A10	-	0	0		no
-800218F0	__21GolModelMaterialTable	20	1	1	shared _vt.12Unk_80001A10	-	0	0		ro-no
-80021904	_._12Unk_80001A10		0	0	shared _vt.12Unk_80001A10	-	1	0		no
+80021380	read__21GolModelMaterialTableP15GolRenderDeviceP13GolFileParser	412					2	1		start
+8002151C	setHeap__21GolModelMaterialTablel	12	0	0	shared D_800019E0	shared gMaterialTableHeap	0	1		no
+80021528	setMaterial__21GolModelMaterialTablelP11GolMaterial	20	0	0	shared D_800019E0	shared gMaterialTableHeap	0	0		no
+8002153C	setMaterialByName__21GolModelMaterialTablelPCc	160	0	0	shared D_800019E0	shared gMaterialTableHeap	2	0		no
+800215DC	findMaterial__21GolModelMaterialTablePCc	164	0	0	shared D_800019E0	shared gMaterialTableHeap	0	0		no
+80021680	free__21GolModelMaterialTable	64	1	1	shared D_800019E0	shared gMaterialTableHeap	0	0		ro-no
+800216C0	load__21GolModelMaterialTableP15GolRenderDevicePCcl	328	1	1	shared D_800019E0	shared gMaterialTableHeap	3	0		ro-no
+80021808	alloc__21GolModelMaterialTableP15GolRenderDeviceUl	164	0	0	shared D_800019E0	shared gMaterialTableHeap	1	1		no
+800218AC	_._21GolModelMaterialTable	68	0	0	shared _vt.21GolMaterialTextParser	-	0	0		no
+800218F0	__21GolModelMaterialTable	20	1	1	shared _vt.21GolMaterialTextParser	-	0	0		ro-no
+80021904	_._21GolMaterialTextParser		0	0	shared _vt.21GolMaterialTextParser	-	1	0		no

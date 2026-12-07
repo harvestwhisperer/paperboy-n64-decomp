@@ -1,13 +1,13 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8013F240	func_8013F240	76					1	0		start
-8013F28C	func_8013F28C	76	0	0	shared _vt.12Unk_8012C538	-	1	0		no
-8013F2D8	func_8013F2D8	92	0	0	shared _vt.12Unk_8012C538	-	1	0		no
-8013F334	func_8013F334	16	0	0	shared _vt.12Unk_8012C538	-	1	0		no
-8013F344	func_8013F344	32	0	0	shared _vt.12Unk_8012C538	-	1	0		no
-8013F364	func_8013F364	92	0	0	shared _vt.12Unk_8012C538	-	1	0		no
-8013F3C0	func_8013F3C0	16	1	1	shared _vt.12Unk_8012C538	-	1	0		ro-no
-8013F3D0	_._12Unk_8012C538	36	1	1	shared _vt.12Unk_8012C538	-	1	0		ro-no
-8013F3F4	__12Unk_8012C538	52	0	0	shared _vt.12Unk_8012C538	-	1	0		no
-8013F428	func_8013F428	28	0	0	shared _vt.12Unk_8012C538	-	1	0		no
-8013F444	func_8013F444	28	0	0	shared _vt.12Unk_8012C538	-	1	0		no
-8013F460	func_8013F460		1	1	shared _vt.12Unk_8012C538	-	1	0		ro-no
+8013F240	focusOut__16UiVerticalSlider	76					1	0		start
+8013F28C	focusIn__16UiVerticalSlider	76	0	0	shared _vt.16UiVerticalSlider	-	1	0		no
+8013F2D8	releaseUp__16UiVerticalSlider	92	0	0	shared _vt.16UiVerticalSlider	-	1	0		no
+8013F334	pressUp__16UiVerticalSlider	16	0	0	shared _vt.16UiVerticalSlider	-	1	0		no
+8013F344	render__16UiVerticalSlider	32	0	0	shared _vt.16UiVerticalSlider	-	1	0		no
+8013F364	releaseDown__16UiVerticalSlider	92	0	0	shared _vt.16UiVerticalSlider	-	1	0		no
+8013F3C0	pressDown__16UiVerticalSlider	16	1	1	shared _vt.16UiVerticalSlider	-	1	0		ro-no
+8013F3D0	_._16UiVerticalSlider	36	1	1	shared _vt.16UiVerticalSlider	-	1	0		ro-no
+8013F3F4	__16UiVerticalSlider	52	0	0	shared _vt.16UiVerticalSlider	-	1	0		no
+8013F428	release__16UiVerticalSlider	28	0	0	shared _vt.16UiVerticalSlider	-	1	0		no
+8013F444	advance__16UiVerticalSliderl	28	0	0	shared _vt.16UiVerticalSlider	-	1	0		no
+8013F460	reset__16UiVerticalSlider		1	1	shared _vt.16UiVerticalSlider	-	1	0		ro-no

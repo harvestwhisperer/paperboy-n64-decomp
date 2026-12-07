@@ -3,12 +3,12 @@
 
 #include "common.h"
 
-class Unk_800EFF10;
+class WorldCollision;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern Unk_800EFF10* D_801286B0;
+extern WorldCollision* gWorldCollision;
 #ifdef __cplusplus
 }
 #endif

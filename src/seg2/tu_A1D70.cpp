@@ -1,27 +1,27 @@
 #include "common.h"
-#include "types/unk_800da074.h"
-#include "types/unk_800DA834.h"
+#include "types/headline_list.h"
+#include "types/headline_db.h"
 #include "src/main/tu_DD50.h"
 #include "src/seg2/tu_9FDA0.h"
 #include "src/seg2/tu_A1D70.h"
 
-INCLUDE_ASM("src/seg2/tu_A1D70", func_800D9990);
+INCLUDE_ASM("src/seg2/tu_A1D70", testCondition__12HeadlineListUc);
 
 // The next entry of the shared random table (tu_DD50).
 static inline u16 random() {
-    D_8006B5E0 = (D_8006B5E0 + 1) & 0x3FF;
-    return D_8006ADE0[D_8006B5E0];
+    gRandIndex = (gRandIndex + 1) & 0x3FF;
+    return gRandTable[gRandIndex];
 }
 
-static inline Unk_800D9EF4* entryAt(Unk_800DA074* list, u8 i) {
+static inline HeadlineEntry* entryAt(HeadlineList* list, u8 i) {
     return &list->entries[i];
 }
 
 // Whether entry i is of the given kind, unused, and its condition holds.
-static inline s32 isAvailable(Unk_800DA074* list, u8 i, s32 kind) {
+static inline s32 isAvailable(HeadlineList* list, u8 i, s32 kind) {
     s32 ok = FALSE;
     if (list->entries[i].kind == kind && list->entries[i].used == 0) {
-        ok = list->func_800D9990(i) != 0;
+        ok = list->testCondition(i) != 0;
     }
     return ok;
 }
@@ -30,8 +30,8 @@ static inline s32 isAvailable(Unk_800DA074* list, u8 i, s32 kind) {
 // Kinds 0x105 and 0x106 are taken only one time in four; kind 0x102 only the entry whose value
 // is the headlines' unk84; kind 0x107 is a random general headline (0..80).
 #ifdef NON_MATCHING
-s32 Unk_800DA074::func_800D9B94(s32 kind) {  // differs: the 1 of the used-flag stores is not kept in a saved register
-    Unk_800DA834* h = D_80127950;
+s32 HeadlineList::pick(s32 kind) {  // differs: the 1 of the used-flag stores is not kept in a saved register
+    HeadlineDb* h = gHeadlineDb;
     u8 i;
     s32 chance;
 
@@ -82,7 +82,7 @@ s32 Unk_800DA074::func_800D9B94(s32 kind) {  // differs: the 1 of the used-flag 
         case 0x107:
             for (i = 0; i < count; i++) {
                 if (entryAt(this, i)->kind == kind) {
-                    return h->func_800DA5C0();
+                    return h->randomGeneral();
                 }
             }
             break;
@@ -90,17 +90,17 @@ s32 Unk_800DA074::func_800D9B94(s32 kind) {  // differs: the 1 of the used-flag 
     return 0;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_A1D70", func_800D9B94);
+INCLUDE_ASM("src/seg2/tu_A1D70", pick__12HeadlineListl);
 #endif
 
 #if defined(VERSION_US)
 INCLUDE_RODATA("src/seg2/tu_A1D70", D_800B612C);
 
 #endif
-Unk_800D9EF4::~Unk_800D9EF4() {
+HeadlineEntry::~HeadlineEntry() {
 }
 
-Unk_800D9EF4::Unk_800D9EF4() {
+HeadlineEntry::HeadlineEntry() {
     kind = 0x100;
     value = 0;
     used = 0;
@@ -108,27 +108,27 @@ Unk_800D9EF4::Unk_800D9EF4() {
     value2 = -1;
 }
 
-Unk_800D9EF4* Unk_800DA074::func_800D9F18(u8 index) {
+HeadlineEntry* HeadlineList::getEntry(u8 index) {
     return &entries[index];
 }
 
-void Unk_800DA074::func_800D9F34() {
+void HeadlineList::freeEntries() {
     delete[] entries;
     entries = NULL;
 }
 
-void Unk_800DA074::func_800D9FAC() {
+void HeadlineList::func_800D9FAC() {
 }
 
-void Unk_800DA074::func_800D9FB4(u8 count) {
-    entries = new Unk_800D9EF4[count];
+void HeadlineList::allocEntries(u8 count) {
+    entries = new HeadlineEntry[count];
     this->count = count;
 }
 
-Unk_800DA074::~Unk_800DA074() {
+HeadlineList::~HeadlineList() {
 }
 
-Unk_800DA074::Unk_800DA074() {
+HeadlineList::HeadlineList() {
     entries = NULL;
     count = 0;
     kind = 0x101;

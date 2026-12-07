@@ -3,12 +3,12 @@
 
 #include "common.h"
 
-class Unk_800EB370;
+class ScriptCache;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern Unk_800EB370* D_80128690;
+extern ScriptCache* gScriptCache;
 #ifdef __cplusplus
 }
 #endif

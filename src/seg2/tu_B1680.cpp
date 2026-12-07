@@ -1,10 +1,10 @@
 #include "common.h"
-#include "types/unk_800B7B50.h"
-#include "types/unk_800BC418.h"
-#include "types/unk_800C6CA0.h"
-#include "types/unk_800C87D8.h"
-#include "types/unk_80001820.h"
-#include "types/unk_80002C58.h"
+#include "types/ui_model_item.h"
+#include "types/anim_world_object.h"
+#include "types/odb_file.h"
+#include "types/track_obj.h"
+#include "types/gol_animated_entity.h"
+#include "types/n64_model.h"
 #include "types/gol_model_entity.h"
 #include "types/game.h"
 #include "src/main/tu_DD50.h"
@@ -17,8 +17,8 @@ INCLUDE_RODATA("src/seg2/tu_B1680", D_800B7B20);
 #ifdef NON_MATCHING
 // differs: s0/s1 swapped (the text drawer, the description)
 // Places the item on the skeleton root of its object 9, draws it, then its caption.
-s32 Unk_800B7B50::vfunc27() {
-    Unk_800B7570* anchor = func_800E7650(9);
+s32 UiModelItem::render() {
+    UiElement* anchor = getLink(9);
     if (anchor != NULL) {
         Vec3f pos;
         Mat3f rot;
@@ -43,27 +43,27 @@ s32 Unk_800B7B50::vfunc27() {
         pos.x += root.x * scale;
         pos.y += root.y * scale;
         pos.z = pos.z + root.z * scale + 0.1f;
-        vfunc32(&pos, 0);
-        obj->obj->entity->vfunc19(&rot);
+        moveTo(&pos, 0);
+        obj->obj->entity->setRotation(&rot);
     }
-    Unk_800B7570::vfunc27();
-    Unk_800F1B78_Props* desc;
-    Unk_801158A8* text = D_80129060;
+    UiElement::render();
+    ObjectRecord_Props* desc;
+    TextRenderer* text = gTextRenderer;
     desc = props;
     text->unkC = 1;
     if (desc != NULL) {
         char shape[8];
-        func_8000D2C0(shape, this->desc);
+        Name8_ToString(shape, this->desc);
         if (strcmp(shape, "EOVAL") == 0) {
             text->unk14 = 5;
             text->scale = 1.6f;
-            func_800E7730(desc->text, 1.6f);
+            drawTextLines(desc->text, 1.6f);
             text->font = 0;
         } else {
             char* caption = desc->text;
             if (caption != NULL) {
                 text->unk14 = 1;
-                text->func_801156B4(caption, this, 0.0f, 0.0f, 1.5f);
+                text->draw(caption, this, 0.0f, 0.0f, 1.5f);
             }
             text->font = 0;
         }
@@ -71,11 +71,11 @@ s32 Unk_800B7B50::vfunc27() {
     return 0;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_B1680", func_800E92A0);
+INCLUDE_ASM("src/seg2/tu_B1680", render__11UiModelItem);
 #endif
 
 // Blends the animated entity into animation `anim`.
-static inline void blendTo(Unk_80001820* e, u16 anim) {
+static inline void blendTo(GolAnimatedEntity* e, u16 anim) {
     e->blendAnim = anim;
     e->flags &= ~0x4E0000;
     e->flags |= 0x100000;
@@ -85,114 +85,114 @@ static inline void blendTo(Unk_80001820* e, u16 anim) {
 #ifdef NON_MATCHING
 // differs: s0/s1 swapped (this, the flag)
 // The boy's or the girl's animation for the "BY", "SBBY" and "BYWV" items.
-void Unk_800B7B50::func_800E94E8() {
+void UiModelItem::playCharacterAnim() {
     s32 character = FALSE;
-    if (strcmp("BY", func_800E79BC()->names[0]) == 0) {
+    if (strcmp("BY", getProps()->names[0]) == 0) {
         character = TRUE;
-    } else if (strcmp("SBBY", func_800E79BC()->names[0]) == 0) {
+    } else if (strcmp("SBBY", getProps()->names[0]) == 0) {
         character = TRUE;
-    } else if (strcmp("BYWV", func_800E79BC()->names[0]) == 0) {
+    } else if (strcmp("BYWV", getProps()->names[0]) == 0) {
         character = TRUE;
     }
     if (character) {
-        Unk_800BC418* model = (Unk_800BC418*)obj;
-        if (D_801274A0->unk18 == 0) {
-            obj->obj->animEntity->func_8001FEB8((u8)model->data->func_800EB424(0xBD));
-            u8 anim = ((Unk_800BC418*)obj)->data->func_800EB424(0xBD);
+        AnimWorldObject* model = (AnimWorldObject*)obj;
+        if (gGameSettings->unk18 == 0) {
+            obj->obj->animEntity->setAnim((u8)model->data->indexOf(0xBD));
+            u8 anim = ((AnimWorldObject*)obj)->data->indexOf(0xBD);
             blendTo(obj->obj->animEntity, anim);
         } else {
-            obj->obj->animEntity->func_8001FEB8((u8)model->data->func_800EB424(0xBF));
-            u8 anim = ((Unk_800BC418*)obj)->data->func_800EB424(0xBF);
+            obj->obj->animEntity->setAnim((u8)model->data->indexOf(0xBF));
+            u8 anim = ((AnimWorldObject*)obj)->data->indexOf(0xBF);
             blendTo(obj->obj->animEntity, anim);
         }
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_B1680", func_800E94E8);
+INCLUDE_ASM("src/seg2/tu_B1680", playCharacterAnim__11UiModelItem);
 #endif
 
-void Unk_800B7B50::vfunc62() {
-    s32 anim = (u8)((Unk_800BC418*)obj)->data->func_800EB424(0xB7);
+void UiModelItem::select() {
+    s32 anim = (u8)((AnimWorldObject*)obj)->data->indexOf(0xB7);
     if (anim != 0xFF) {
-        obj->obj->animEntity->func_8001FEB8(anim);
+        obj->obj->animEntity->setAnim(anim);
     }
-    anim = (u8)((Unk_800BC418*)obj)->data->func_800EB424(0x4D);
+    anim = (u8)((AnimWorldObject*)obj)->data->indexOf(0x4D);
     if (anim != 0xFF) {
         blendTo(obj->obj->animEntity, anim);
     }
-    Unk_800D991C* events = D_80127970;
-    events->func_800D8A64(func_800E79BC()->names[0], 0x58, 0);
+    UiCommandRegistry* events = gUiCommandRegistry;
+    events->run(getProps()->names[0], 0x58, 0);
 }
 
-void Unk_800B7B50::vfunc61() {
-    Unk_800D991C* events = D_80127970;
-    events->func_800D8A64(func_800E79BC()->names[0], 0x7B, 0);
+void UiModelItem::focusOut() {
+    UiCommandRegistry* events = gUiCommandRegistry;
+    events->run(getProps()->names[0], 0x7B, 0);
 }
 
-void Unk_800B7B50::vfunc60() {
-    Unk_800D991C* events = D_80127970;
-    events->func_800D8A64(func_800E79BC()->names[0], 0x7A, 0);
+void UiModelItem::focusIn() {
+    UiCommandRegistry* events = gUiCommandRegistry;
+    events->run(getProps()->names[0], 0x7A, 0);
 }
 
-Unk_800B7B50::~Unk_800B7B50() {
+UiModelItem::~UiModelItem() {
 }
 
-Unk_800B7B50::Unk_800B7B50() {
-    func_800FA544();
+UiModelItem::UiModelItem() {
+    appear();
 }
 
-void Unk_800B7B50::vfunc24() {
-    Unk_800B7570::vfunc24();
+void UiModelItem::release() {
+    UiElement::release();
 }
 
-void Unk_800B7B50::vfunc26(s32 dt) {
-    obj->vfunc3(dt);
+void UiModelItem::advance(s32 dt) {
+    obj->update(dt);
 }
 
-void Unk_800B7B50::vfunc57() {
-    Unk_800B7570::vfunc57();
-    Unk_80001820* e = obj->obj->animEntity;
+void UiModelItem::reset() {
+    UiElement::reset();
+    GolAnimatedEntity* e = obj->obj->animEntity;
     e->flags |= 0x10000;
-    obj->obj->animEntity->func_8001FEB8(0);
-    func_800E94E8();
+    obj->obj->animEntity->setAnim(0);
+    playCharacterAnim();
 }
 
-void Unk_800B7B50::vfunc74() {
+void UiModelItem::vfunc74() {
 }
 
-void Unk_800B7B50::vfunc73() {
+void UiModelItem::vfunc73() {
 }
 
-void Unk_800B7B50::vfunc72() {
+void UiModelItem::vfunc72() {
 }
 
-void Unk_800B7B50::vfunc71() {
+void UiModelItem::vfunc71() {
 }
 
-void Unk_800B7B50::vfunc68() {
+void UiModelItem::releaseUp() {
 }
 
-s32 Unk_800B7B50::vfunc67() {
+s32 UiModelItem::pressUp() {
     return 1;
 }
 
-void Unk_800B7B50::vfunc70() {
+void UiModelItem::releaseDown() {
 }
 
-s32 Unk_800B7B50::vfunc69() {
+s32 UiModelItem::pressDown() {
     return 1;
 }
 
-void Unk_800B7B50::vfunc66() {
+void UiModelItem::releaseLeft() {
 }
 
-void Unk_800B7B50::vfunc64() {
+void UiModelItem::releaseRight() {
 }
 
-s32 Unk_800B7B50::vfunc65() {
+s32 UiModelItem::pressLeft() {
     return 1;
 }
 
-s32 Unk_800B7B50::vfunc63() {
+s32 UiModelItem::pressRight() {
     return 1;
 }

@@ -81,7 +81,7 @@ s32 GolCommonDrawState::vfunc12() {
     return 1;
 }
 
-void GolCommonDrawState::func_80010A10(GolRenderDevice* node) {
+void GolCommonDrawState::removeDevice(GolRenderDevice* node) {
     GolRenderDevice* head = this->unk18;
     if (head == NULL) {
         return;
@@ -104,15 +104,15 @@ void GolCommonDrawState::func_80010A10(GolRenderDevice* node) {
     }
 }
 
-void GolCommonDrawState::func_80010A6C(GolRenderDevice* node) {
+void GolCommonDrawState::addDevice(GolRenderDevice* node) {
     node->next = this->unk18;
     this->unk18 = node;
 }
 
-s32 GolCommonDrawState::vfunc9(s32 a, s32 b, s32 c, s32 d) {
-    GolDrawState::vfunc9(a, b, c, d);
+s32 GolCommonDrawState::setMode(s32 a, s32 b, s32 c, s32 d) {
+    GolDrawState::setMode(a, b, c, d);
 
-    s32 ret = this->vfunc10();
+    s32 ret = this->startRenderContext();
     if (ret) {
         return ret;
     }
@@ -120,7 +120,7 @@ s32 GolCommonDrawState::vfunc9(s32 a, s32 b, s32 c, s32 d) {
     GolRenderDevice* node = this->unk18;
     while (node != NULL) {
         if (node != this->unk1C) {
-            node->vfunc1();
+            node->restore();
         }
         node = node->next;
     }
@@ -128,32 +128,32 @@ s32 GolCommonDrawState::vfunc9(s32 a, s32 b, s32 c, s32 d) {
     return 0;
 }
 
-void GolCommonDrawState::vfunc8() {
+void GolCommonDrawState::suspend() {
     GolRenderDevice* node = this->unk18;
     while (node != NULL) {
-        node->vfunc2();
+        node->release();
         node = node->next;
     }
-    GolDrawState::vfunc8();
+    GolDrawState::suspend();
 }
 
-void GolCommonDrawState::vfunc6() {
+void GolCommonDrawState::close() {
     GolRenderDevice* node = this->unk18;
     while (node != NULL) {
         GolRenderDevice* nx = node->next;
-        node->vfunc7();
+        node->close();
         node = nx;
     }
-    GolDrawState::vfunc6();
+    GolDrawState::close();
 }
 
-s32 GolCommonDrawState::vfunc5(s32 a, s32 b, s32 c, s32 d) {
-    s32 ret = GolDrawState::vfunc5(a, b, c, d);
+s32 GolCommonDrawState::resetMode(s32 a, s32 b, s32 c, s32 d) {
+    s32 ret = GolDrawState::resetMode(a, b, c, d);
     if (ret) {
         return ret;
     }
 
-    s32 tmp = this->vfunc10();
+    s32 tmp = this->startRenderContext();
     if (tmp) {
         return tmp;
     }
@@ -166,7 +166,7 @@ GolCommonDrawState::GolCommonDrawState() {
     this->unk1C = NULL;
 }
 
-GolRenderDevice* GolCommonDrawState::func_80010C50() {
+GolRenderDevice* GolCommonDrawState::getCurrentDevice() {
     return this->unk1C;
 }
 

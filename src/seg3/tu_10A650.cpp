@@ -1,11 +1,11 @@
 #include "common.h"
-#include "types/unk_8012CB00.h"
-#include "types/unk_80003AD8.h"
-#include "types/unk_8012D0D0.h"
-#include "types/unk_80148174.h"
+#include "types/gol_movie_set.h"
+#include "types/n64_scene.h"
+#include "types/material_anim.h"
+#include "types/material_anim_track.h"
 #include "types/app.h"
 #include "types/gol_bin_parser.h"
-#include "types/unk_800400C0.h"
+#include "types/gol_text_parser.h"
 #include "src/main/tu_4BF90.h"
 #include "src/main/tu_8260.h"
 #include "src/seg3/tu_10A650.h"
@@ -15,13 +15,13 @@
 // models in them.
 #ifdef NON_MATCHING
 // differs: matches; the text parser's local vtable copy and implicit destructor need their atlas names (_vt.12Unk_8012CA50, _._12Unk_8012CA50)
-void Unk_8012CB00::func_80142320(Unk_80003278* platform, GolRenderDevice* device, const char* path, s32 binary) {
+void GolMovieSet::load(N64Platform* platform, GolRenderDevice* device, const char* path, s32 binary) {
     GolFileParser* p;
     u32 token;
     u32 i;
 
     if (this->platform != NULL) {
-        vfunc3();
+        clear();
     }
     this->platform = platform;
     this->device = device;
@@ -32,7 +32,7 @@ void Unk_8012CB00::func_80142320(Unk_80003278* platform, GolRenderDevice* device
         }
         p->setExtension(".cdb");
     } else {
-        p = new Unk_8012CA50;
+        p = new GolMovieSetTextParser;
         if (p == NULL) {
             __assert("", 0, 0, 0);
         }
@@ -41,10 +41,10 @@ void Unk_8012CB00::func_80142320(Unk_80003278* platform, GolRenderDevice* device
     while ((token = p->nextToken()) != 0) {
         switch (token) {
             case 0x28:
-                func_80142C0C(p);
+                readWorldNames(p);
                 break;
             case 0x27:
-                func_8014266C(p);
+                readMovies(p);
                 break;
             default:
                 p->parseError(0);
@@ -53,28 +53,28 @@ void Unk_8012CB00::func_80142320(Unk_80003278* platform, GolRenderDevice* device
     }
     p->close();
     delete p;
-    func_80142B38(binary);
+    loadWorlds(binary);
     for (i = 0; i < movieCount; i++) {
-        movies[i].func_80141800();
+        movies[i].findModels();
     }
 }
 #else
 INCLUDE_RODATA("src/seg3/tu_10A650", D_8012CA40);
-INCLUDE_ASM("src/seg3/tu_10A650", func_80142320);
+INCLUDE_ASM("src/seg3/tu_10A650", load__11GolMovieSetP11N64PlatformP15GolRenderDevicePCcl);
 INCLUDE_RODATA("src/seg3/tu_10A650", D_8012CA50);
-INCLUDE_RODATA("src/seg3/tu_10A650", _vt.12Unk_8012CB00);
+INCLUDE_RODATA("src/seg3/tu_10A650", _vt.11GolMovieSet);
 #endif
 
 // Frees the worlds (through the platform) and the movies.
-void Unk_8012CB00::vfunc3() {
+void GolMovieSet::clear() {
     u32 i;
 
     if (worlds != NULL) {
         if (platform != NULL) {
             for (i = 0; i < worldCount; i++) {
                 if (worlds[i] != NULL) {
-                    worlds[i]->vfunc7();
-                    platform->vfunc15(worlds[i]);
+                    worlds[i]->release();
+                    platform->destroyScene(worlds[i]);
                 }
             }
         }
@@ -88,7 +88,7 @@ void Unk_8012CB00::vfunc3() {
     if (movies != NULL) {
         delete[] movies;
     }
-    GolNameTable::vfunc3();
+    GolNameTable::clear();
     listener = NULL;
     platform = NULL;
     device = NULL;
@@ -101,16 +101,16 @@ void Unk_8012CB00::vfunc3() {
 
 // Reads the movies: `[ 0x27 name movie ... ]`, each named in the set's name table.
 #ifdef NON_MATCHING
-// differs: the loop is rotated here and its counter is set up earlier; its "" literal is func_80142320's (asm)
-void Unk_8012CB00::func_8014266C(GolFileParser* p) {
+// differs: the loop is rotated here and its counter is set up earlier; its "" literal is load's (asm)
+void GolMovieSet::readMovies(GolFileParser* p) {
     char name[8];
     u32 i;
 
     movieCount = p->beginArray();
-    GolNameTable::vfunc2(movieCount);
-    func_8004B3BC(D_80148340);
-    movies = new Unk_801422F8[movieCount];
-    func_8004B390();
+    GolNameTable::init(movieCount);
+    Heap_PushId(gMovieSetHeapId);
+    movies = new Movie[movieCount];
+    Heap_PopId();
     i = 0;
     if (movies == NULL) {
         __assert("", 0, 0, 0);
@@ -120,37 +120,37 @@ void Unk_8012CB00::func_8014266C(GolFileParser* p) {
         p->nextToken();
         strncpy(name, (char*)p->stringValue, 8);
         addName(name, &movies[i]);
-        movies[i].func_80140BE0(this, p);
+        movies[i].read(this, p);
     }
     p->expectToken(6);
 }
 #else
-INCLUDE_ASM("src/seg3/tu_10A650", func_8014266C);
+INCLUDE_ASM("src/seg3/tu_10A650", readMovies__11GolMovieSetP13GolFileParser);
 #endif
 
-void func_801427DC(s32 heap) {
-    D_80148340 = heap;
+void MovieSet_SetHeapId(s32 heap) {
+    gMovieSetHeapId = heap;
 }
 
-void Unk_8012CB00::func_801427E8(f32 x) {
+void GolMovieSet::setAspect(f32 x) {
     u32 i;
 
     for (i = 0; i < worldCount; i++) {
-        worlds[i]->func_801468E8(x);
+        worlds[i]->setAspect(x);
     }
 }
 
 // Track `track` of `.maf` resource `maf` of world `world`.
-Unk_80148174* Unk_8012CB00::func_80142854(u32 world, u32 maf, u32 track) {
-    return &worlds[world]->vfunc20(maf)->tracks[track];
+MaterialAnimTrack* GolMovieSet::getMafTrack(u32 world, u32 maf, u32 track) {
+    return &worlds[world]->getMaf(maf)->tracks[track];
 }
 
-Unk_8012D0D0* Unk_8012CB00::func_801428B0(u32 world, u32 maf) {
-    return worlds[world]->vfunc20(maf);
+MaterialAnim* GolMovieSet::getMaf(u32 world, u32 maf) {
+    return worlds[world]->getMaf(maf);
 }
 
-Unk_800031C0* Unk_8012CB00::func_801428EC(u32 world, u32 billboard) {
-    return worlds[world]->vfunc19(billboard);
+N64Billboard* GolMovieSet::getBillboard(u32 world, u32 billboard) {
+    return worlds[world]->getBillboard(billboard);
 }
 
 static inline void* findIn(GolNameTable* t, const char* name) {
@@ -161,7 +161,7 @@ static inline void* findIn(GolNameTable* t, const char* name) {
 }
 
 // The bsp model named `name` in any world.
-void* Unk_8012CB00::func_80142928(const char* name) {
+void* GolMovieSet::findBspModel(const char* name) {
     u32 i;
 
     for (i = 0; i < worldCount; i++) {
@@ -174,7 +174,7 @@ void* Unk_8012CB00::func_80142928(const char* name) {
 }
 
 // The jointed model named `name` in any world.
-void* Unk_8012CB00::func_801429AC(const char* name) {
+void* GolMovieSet::findJointedModel(const char* name) {
     u32 i;
 
     for (i = 0; i < worldCount; i++) {
@@ -187,7 +187,7 @@ void* Unk_8012CB00::func_801429AC(const char* name) {
 }
 
 // The model named `name` in any world.
-void* Unk_8012CB00::func_80142A30(const char* name) {
+void* GolMovieSet::findModel(const char* name) {
     u32 i;
 
     for (i = 0; i < worldCount; i++) {
@@ -200,7 +200,7 @@ void* Unk_8012CB00::func_80142A30(const char* name) {
 }
 
 // The camera named `name` in any world.
-GolCameraBase* Unk_8012CB00::func_80142AB4(const char* name) {
+GolCameraBase* GolMovieSet::findCamera(const char* name) {
     u32 i;
 
     for (i = 0; i < worldCount; i++) {
@@ -213,28 +213,28 @@ GolCameraBase* Unk_8012CB00::func_80142AB4(const char* name) {
 }
 
 // Makes the worlds (through the platform) and loads them by name.
-void Unk_8012CB00::func_80142B38(s32 binary) {
+void GolMovieSet::loadWorlds(s32 binary) {
     u32 i;
 
     if (worldNames != NULL) {
         for (i = 0; i < worldCount; i++) {
-            worlds[i] = platform->vfunc2();
-            worlds[i]->vfunc6(device, worldNames[i], binary, 1.0f);
+            worlds[i] = platform->createScene();
+            worlds[i]->load(device, worldNames[i], binary, 1.0f);
         }
     }
 }
 
 // Reads the worlds' names: `[ name ... ]`.
 #ifdef NON_MATCHING
-// differs: matches; its "" literal is func_80142320's (asm)
-void Unk_8012CB00::func_80142C0C(GolFileParser* p) {
+// differs: matches; its "" literal is load's (asm)
+void GolMovieSet::readWorldNames(GolFileParser* p) {
     u32 i;
 
     worldCount = p->beginArray();
-    func_8004B3BC(D_80148340);
-    worlds = new Unk_80003AD8*[worldCount];
+    Heap_PushId(gMovieSetHeapId);
+    worlds = new N64Scene*[worldCount];
     worldNames = new char[worldCount][9];
-    func_8004B390();
+    Heap_PopId();
     if (worlds == NULL || worldNames == NULL) {
         __assert("", 0, 0, 0);
     }
@@ -248,10 +248,10 @@ void Unk_8012CB00::func_80142C0C(GolFileParser* p) {
     p->expectToken(6);
 }
 #else
-INCLUDE_ASM("src/seg3/tu_10A650", func_80142C0C);
+INCLUDE_ASM("src/seg3/tu_10A650", readWorldNames__11GolMovieSetP13GolFileParser);
 #endif
 
-void Unk_8012CB00::func_80142D18() {
+void GolMovieSet::reset() {
     listener = NULL;
     platform = NULL;
     device = NULL;
@@ -262,50 +262,50 @@ void Unk_8012CB00::func_80142D18() {
     movies = NULL;
 }
 
-Unk_8012CB00::~Unk_8012CB00() {
-    vfunc3();
+GolMovieSet::~GolMovieSet() {
+    clear();
 }
 
-Unk_8012CB00::Unk_8012CB00() {
-    func_80142D18();
+GolMovieSet::GolMovieSet() {
+    reset();
 }
 
 #ifndef NON_MATCHING
 INCLUDE_ASM("src/seg3/tu_10A650", func_80142DC0);
 #endif
 
-Unk_80003AD8* Unk_8012CB00::func_80142DDC(u32 i) {
+N64Scene* GolMovieSet::getWorld(u32 i) {
     return worlds[i];
 }
 
-u32 Unk_8012CB00::func_80142DF4() {
+u32 GolMovieSet::getWorldCount() {
     return worldCount;
 }
 
-void Unk_8012CB00::func_80142E00(Unk_8013F998* l) {
+void GolMovieSet::setListener(MovieListener* l) {
     listener = l;
 }
 
-Unk_8013F998* Unk_8012CB00::func_80142E08() {
+MovieListener* GolMovieSet::getListener() {
     return listener;
 }
 
 // The movie named `name`.
-Unk_801422F8* Unk_8012CB00::func_80142E14(const char* name) {
+Movie* GolMovieSet::findMovie(const char* name) {
     if (entries == NULL) {
         return NULL;
     }
-    return (Unk_801422F8*)findByName(name);
+    return (Movie*)findByName(name);
 }
 
-Unk_801422F8* Unk_8012CB00::func_80142E3C(u32 i) {
+Movie* GolMovieSet::getMovie(u32 i) {
     return &movies[i];
 }
 
-u32 Unk_8012CB00::func_80142E5C() {
+u32 GolMovieSet::getMovieCount() {
     return movieCount;
 }
 
-s32 Unk_8012CB00::func_80142E68() {
+s32 GolMovieSet::isLoaded() {
     return platform != NULL;
 }

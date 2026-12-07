@@ -2,19 +2,19 @@
 # rodata: 15 labels 80005450-80005490
 # data: 2 labels 80076D30-80076D50
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_8004BA30 | 8004BA30 | 0x1B4 | - | - | tu_4D370:2 | - | libc | 3 | D_80076D30; shared 1 | - | -
-no | func_8004BBE4 | 8004BBE4 | 0xFC | - | - | tu_4D370:2 | - | tu_3D640 tu_BFF50 | 3 | - | - | -
-ro-no ro:align da:shared D_80076D30 | func_8004BCE0 | 8004BCE0 | 0xB0 | - | - | tu_4D370:1 | - | - | 3 | D_80076D30 | - | -
-ro-no ro:align da:shared D_80076D30 | func_8004BD90 | 8004BD90 | 0x5C | - | - | tu_4D370:1 | - | - | 0 | - | - | -
-no | func_8004BDEC | 8004BDEC | 0xC | - | - | tu_4D370:1 | - | - | 0 | - | - | 17: player tu_10FA40 tu_16970 tu_17440 tu_21B40 tu_27750
-no | func_8004BDF8 | 8004BDF8 | 0x5C | - | - | tu_4D370:6 | - | - | 0 | - | - | -
-no | func_8004BE54 | 8004BE54 | 0xE8 | - | - | tu_4D370:1 | - | - | 0 | -; shared 2 | - | -
-no | func_8004BF3C | 8004BF3C | 0x18 | - | - | - | - | - | 0 | - | - | -
+START | update__8SfxVoice | 8004BA30 | 0x1B4 | - | - | tu_4D370:2 | - | libc | 3 | gSfxVoiceSerial; shared 1 | - | -
+no | fadeOut__8SfxVoice | 8004BBE4 | 0xFC | - | - | tu_4D370:2 | - | tu_3D640 tu_BFF50 | 3 | - | - | -
+ro-no ro:align da:shared gSfxVoiceSerial | resume__8SfxVoice | 8004BCE0 | 0xB0 | - | - | tu_4D370:1 | - | - | 3 | gSfxVoiceSerial | - | -
+ro-no ro:align da:shared gSfxVoiceSerial | pause__8SfxVoice | 8004BD90 | 0x5C | - | - | tu_4D370:1 | - | - | 0 | - | - | -
+no | isLooping__8SfxVoice | 8004BDEC | 0xC | - | - | tu_4D370:1 | - | - | 0 | - | - | 17: player tu_10FA40 tu_16970 tu_17440 tu_21B40 tu_27750
+no | release__8SfxVoice | 8004BDF8 | 0x5C | - | - | tu_4D370:6 | - | - | 0 | - | - | -
+no | assign__8SfxVoiceP10GameObjectP5Vec3flP8SfxSound | 8004BE54 | 0xE8 | - | - | tu_4D370:1 | - | - | 0 | -; shared 2 | - | -
+no | setPitch__8SfxVoicef | 8004BF3C | 0x18 | - | - | - | - | - | 0 | - | - | -
 no | func_8004BF54 | 8004BF54 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | func_8004BF5C | 8004BF5C | 0x2C | - | - | - | - | tu_3D640 | 0 | - | - | -
-no | func_8004BF88 | 8004BF88 | 0x84 | - | - | tu_4D370:3 | - | tu_3D640 | 2 | - | - | -
-no | func_8004C00C | 8004C00C | 0x44 | - | - | tu_4D370:5 | - | - | 0 | - | - | -
-ro-no ro:align da:shared D_80076D30 | func_8004C050 | 8004C050 | 0x4C | - | - | tu_4D370:2 | - | - | 0 | - | - | -
-no | func_8004C09C | 8004C09C | 0x98 | - | - | tu_4D370:1 | - | - | 3 | D_80076D30 | - | -
-no | _._12Unk_8004C158 | 8004C134 | 0x24 | - | - | tu_4D370:1 | - | tu_4BF70 | 0 | - | - | 29: tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480 tu_967F0
-no | __12Unk_8004C158 | 8004C158 | 0x34 | - | - | tu_4D370:1 | - | - | 1 | - | - | -
+no | setSourceVolume__8SfxVoicef | 8004BF5C | 0x2C | - | - | - | - | tu_3D640 | 0 | - | - | -
+no | setVolume__8SfxVoicef | 8004BF88 | 0x84 | - | - | tu_4D370:3 | - | tu_3D640 | 2 | - | - | -
+no | isPlaying__8SfxVoice | 8004C00C | 0x44 | - | - | tu_4D370:5 | - | - | 0 | - | - | -
+ro-no ro:align da:shared gSfxVoiceSerial | stop__8SfxVoice | 8004C050 | 0x4C | - | - | tu_4D370:2 | - | - | 0 | - | - | -
+no | play__8SfxVoice | 8004C09C | 0x98 | - | - | tu_4D370:1 | - | - | 3 | gSfxVoiceSerial | - | -
+no | _._8SfxVoice | 8004C134 | 0x24 | - | - | tu_4D370:1 | - | tu_4BF70 | 0 | - | - | 29: tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480 tu_967F0
+no | __8SfxVoice | 8004C158 | 0x34 | - | - | tu_4D370:1 | - | - | 1 | - | - | -

@@ -1,16 +1,16 @@
 #include "common.h"
 #include "types/app.h"
 #include "types/game.h"
-#include "types/unk_800B1C40.h"
-#include "types/unk_800B4A38.h"
-#include "types/unk_800B6950.h"
-#include "types/unk_800CC5A0.h"
-#include "types/unk_800D991C.h"
-#include "types/unk_801158A8.h"
-#include "types/unk_801299F0.h"
+#include "types/cinema_state.h"
+#include "types/ui_level_db.h"
+#include "types/ui_manager.h"
+#include "types/object_name_table.h"
+#include "types/ui_command_registry.h"
+#include "types/text_renderer.h"
+#include "types/cinema_scene.h"
 #include "src/main/tu_7FE0.h"
 #include "src/main/tu_4C370.h"
-#include "types/unk_8004b74c.h"
+#include "types/sound_front_end.h"
 #include "src/seg2/tu_88A80.h"
 #include "src/seg2/tu_94390.h"
 #include "src/seg2/tu_98090.h"
@@ -18,10 +18,10 @@
 #include "src/seg2/tu_A2C70.h"
 #include "src/seg2/tu_DBE20.h"
 #include "src/seg3/tu_108B60.h"
-#include "types/unk_8012CB00.h"
+#include "types/gol_movie_set.h"
 #include "src/seg3/tu_F5C80.h"
 
-INCLUDE_ASM("src/seg2/tu_88A80", func_800C06A0);
+INCLUDE_ASM("src/seg2/tu_88A80", enter__11CinemaState);
 
 INCLUDE_RODATA("src/seg2/tu_88A80", D_800B1BC0);
 
@@ -37,32 +37,32 @@ INCLUDE_RODATA("src/seg2/tu_88A80", D_800B1BE8);
 
 INCLUDE_RODATA("src/seg2/tu_88A80", D_800B1BF0);
 
-INCLUDE_ASM("src/seg2/tu_88A80", func_800C0AAC);
+INCLUDE_ASM("src/seg2/tu_88A80", update__11CinemaStatel);
 
 // Draws a frame of the movie.
-void Unk_800B1C40::vfunc5() {
-    s32 ctx = D_8006AB04->unk48->unk78;
-    movie->func_80141484((GolRenderDevice*)ctx, unk230);
-    player->func_80130A4C((GolRenderDevice*)ctx);
-    player->func_801309D4((GolRenderDevice*)ctx);
-    player->func_801308E8((GolRenderDevice*)ctx);
+void CinemaState::draw() {
+    s32 ctx = gGameContextPtr->unk48->unk78;
+    movie->draw((GolRenderDevice*)ctx, unk230);
+    player->drawEffectsLate((GolRenderDevice*)ctx);
+    player->drawEffects((GolRenderDevice*)ctx);
+    player->drawScreen((GolRenderDevice*)ctx);
 }
 
-void Unk_800B1C40::vfunc4() {
-    ldb->func_800CFE9C();
+void CinemaState::exit() {
+    ldb->clear();
     delete ldb;
     delete unk18;
-    ui->func_800DE930();
+    ui->destroyElements();
     delete ui;
-    func_80113FE0(unk1C);
+    TextRenderer_Release(unk1C);
     delete unk1C;
     delete names;
-    Unk_800B1B40::vfunc4();
+    GameState::exit();
 }
 
 // Starts the music of the ending cinemas ("FTONE".."GAMEEND": tracks 0x20..0x23).
-void Unk_800B1C40::func_800C0F40() {
-    GameSubContext* sub = D_8006AB10;
+void CinemaState::playEndingMusic() {
+    GameSubContext* sub = gGameSubContext;
     s32 found = FALSE;
     char* name = strupr(sub->unk1B0);
 
@@ -80,18 +80,18 @@ void Unk_800B1C40::func_800C0F40() {
         found = TRUE;
     }
     if (found) {
-        D_80076D20->func_8004B928(sub->unkF0, 0);
+        gMusicPlayer->play(sub->unkF0, 0);
     }
 }
 
 INCLUDE_RODATA("src/seg2/tu_88A80", D_800B1C18);
 
-INCLUDE_RODATA("src/seg2/tu_88A80", _vt.12Unk_800B1C40);
+INCLUDE_RODATA("src/seg2/tu_88A80", _vt.11CinemaState);
 
-INCLUDE_ASM("src/seg2/tu_88A80", _._12Unk_800B1C40);
+INCLUDE_ASM("src/seg2/tu_88A80", _._11CinemaState);
 
-INCLUDE_ASM("src/seg2/tu_88A80", __12Unk_800B1C40);
+INCLUDE_ASM("src/seg2/tu_88A80", __11CinemaState);
 
-s32 func_800C1110(void) {
-    return D_801258E0;
+s32 CinemaState_GetMovieIndex(void) {
+    return gCinemaMovieIndex;
 }

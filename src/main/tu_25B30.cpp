@@ -1,14 +1,14 @@
 #include "common.h"
-#include "types/scene/unk_80003140.h"
+#include "types/scene/n64_skeleton.h"
 #include "types/render/gol_render_device.h"
 #include "types/surface/tiled_surface.h"
-#include "types/unk_80002BC8.h"
-#include "types/unk_80001498.h"
-#include "types/unk_800023D0.h"
+#include "types/n64_material_set.h"
+#include "types/gol_font_table.h"
+#include "types/gol_texture_set.h"
 #include "types/gol_model_entity.h"
 #include "src/main/tu_E2C0.h"
 
-void GolRenderDevice::func_80024F30() {
+void GolRenderDevice::destroyResources() {
     GolRenderDevice* self = this;
     if (self->unk30 != NULL) {
         delete[] self->unk30;
@@ -23,40 +23,40 @@ void GolRenderDevice::func_80024F30() {
     self->unk20 = 0;
     self->unk24 = 0;
     {
-        Unk_800BD150* n = self->materialSets;
+        GolMaterialDatabase* n = self->materialSets;
         while (n != NULL) {
-            Unk_800BD150* next = n->next;
-            n->vfunc3();
+            GolMaterialDatabase* next = n->next;
+            n->clear();
             n = next;
         }
     }
     {
-        Unk_800023D0* n = self->textureSets;
+        GolTextureSet* n = self->textureSets;
         while (n != NULL) {
-            Unk_800023D0* next = n->next;
-            n->vfunc3();
+            GolTextureSet* next = n->next;
+            n->clear();
             n = next;
         }
     }
     {
-        Unk_80024F30* n = self->tiledSets;
+        GolTiledSurfaceSet* n = self->tiledSets;
         while (n != NULL) {
-            Unk_80024F30* next = n->next;
-            n->vfunc3();
+            GolTiledSurfaceSet* next = n->next;
+            n->clear();
             n = next;
         }
     }
     {
-        Unk_80001498* n = self->fontSets;
+        GolFontTable* n = self->fontSets;
         while (n != NULL) {
-            Unk_80001498* next = n->next;
-            n->vfunc3();
+            GolFontTable* next = n->next;
+            n->clear();
             n = next;
         }
     }
 }
 
-void GolRenderDevice::vfunc2() {
+void GolRenderDevice::release() {
     GolRenderDevice* self = this;
     if (self->unk30 != NULL) {
         delete[] self->unk30;
@@ -64,30 +64,30 @@ void GolRenderDevice::vfunc2() {
     }
     self->unk2C = 0;
     {
-        Unk_800BD150* n = self->materialSets;
+        GolMaterialDatabase* n = self->materialSets;
         while (n != NULL) {
-            n->vfunc4();
+            n->unloadMaterials();
             n = n->next;
         }
     }
     {
-        Unk_800023D0* n = self->textureSets;
+        GolTextureSet* n = self->textureSets;
         while (n != NULL) {
-            n->vfunc4();
+            n->release();
             n = n->next;
         }
     }
     {
-        Unk_80024F30* n = self->tiledSets;
+        GolTiledSurfaceSet* n = self->tiledSets;
         while (n != NULL) {
-            n->vfunc5();
+            n->release();
             n = n->next;
         }
     }
     {
-        Unk_80001498* n = self->fontSets;
+        GolFontTable* n = self->fontSets;
         while (n != NULL) {
-            n->vfunc7();
+            n->invalidate();
             n = n->next;
         }
     }
@@ -100,40 +100,40 @@ void GolRenderDevice::vfunc2() {
     self->unk24 = 0;
 }
 
-s32 GolRenderDevice::vfunc1() {
+s32 GolRenderDevice::restore() {
     GolRenderDevice* self = this;
     {
-        Unk_80024F30* n = self->tiledSets;
+        GolTiledSurfaceSet* n = self->tiledSets;
         while (n != NULL) {
-            n->vfunc6();
+            n->restore();
             n = n->next;
         }
     }
     {
-        Unk_800023D0* n = self->textureSets;
+        GolTextureSet* n = self->textureSets;
         while (n != NULL) {
-            n->vfunc5();
+            n->restore();
             n = n->next;
         }
     }
     {
-        Unk_800BD150* n = self->materialSets;
+        GolMaterialDatabase* n = self->materialSets;
         while (n != NULL) {
-            n->vfunc5();
+            n->reloadMaterials();
             n = n->next;
         }
     }
     {
-        Unk_80001498* n = self->fontSets;
+        GolFontTable* n = self->fontSets;
         while (n != NULL) {
-            n->vfunc8();
+            n->restore();
             n = n->next;
         }
     }
     return 0;
 }
 
-void GolRenderDevice::vfunc4(GolSurfaceFormat* req, GolSurfaceFormat* out, s32 flag) {
+void GolRenderDevice::findFormat(GolSurfaceFormat* req, GolSurfaceFormat* out, s32 flag) {
     u32 r = req->bitWidthMaskRed();
     u32 g = req->bitWidthMaskGreen();
     u32 b = req->bitWidthMaskBlue();
@@ -430,23 +430,23 @@ void GolRenderDevice::vfunc4(GolSurfaceFormat* req, GolSurfaceFormat* out, s32 f
     this->unk24 = 0;
 }
 
-void GolRenderDevice::vfunc41(GolModelEntity* arg1) {
+void GolRenderDevice::drawModelEnvMapped(GolModelEntity* arg1) {
     f32 fv1, fv0;
-    Unk_80025E7C_Geom geom;
+    GolWorldEntity_FrustumDirs geom;
     Vec3f sp38;
     Vec3f sp48;
 
-    arg1->vfunc6(&this->unk48, &geom);
+    arg1->testFrustum(&this->unk48, &geom);
     if (geom.result != 0) {
-        Unk_800BD420* item = arg1->vfunc23(geom.pad);
+        GolSkeletonBase* item = arg1->getSkeleton(geom.pad);
         if (item == NULL) {
-            arg1->vfunc17(&geom.vec_a, &geom.vec_b);
+            arg1->getAxes(&geom.vec_a, &geom.vec_b);
         } else {
-            arg1->vfunc24(geom.pad);
-            GolTransformBase* xf = item->vfunc7(0);
-            xf->vfunc9(&sp38.x, &sp48.x);
-            arg1->vfunc14(&sp38, &geom.vec_a);
-            arg1->vfunc14(&sp48, &geom.vec_b);
+            arg1->poseSkeleton(geom.pad);
+            GolTransformBase* xf = item->getTransform(0);
+            xf->getRightForward(&sp38.x, &sp48.x);
+            arg1->localToWorldDir(&sp38, &geom.vec_a);
+            arg1->localToWorldDir(&sp48, &geom.vec_b);
         }
         if (geom.vec_a.x != 0.0f || geom.vec_a.y != 0.0f) {
             f32 buf[2];
@@ -454,28 +454,28 @@ void GolRenderDevice::vfunc41(GolModelEntity* arg1) {
             buf[1] = geom.vec_a.y;
             vec2_normalize(buf, buf);
             s32 idx_x = ((s32)((buf[0] + 1.0f) * 511.5f)) & 0x3FF;
-            fv1 = D_8006C5F0[idx_x] * 0.31830987f * 0.5f;
+            fv1 = gAcosTable[idx_x] * 0.31830987f * 0.5f;
             if (buf[1] < 0.0f) {
                 fv1 = 1.0f - fv1;
             }
             s32 idx_z = ((s32)((geom.vec_b.z + 1.0f) * 511.5f)) & 0x3FF;
-            fv0 = D_8006C5F0[idx_z] * 0.31830987f;
+            fv0 = gAcosTable[idx_z] * 0.31830987f;
         } else {
             fv1 = 0.0f;
             fv0 = 0.5f;
         }
-        this->vfunc43(arg1, fv1, fv0);
+        this->drawModelScrolled(arg1, fv1, fv0);
     }
 }
 
-void GolRenderDevice::vfunc42(GolModelEntity* arg1, Vec3f* arg2, Vec3f* arg3, Vec3f* arg4) {
-    Unk_80025E7C_Geom geom;
+void GolRenderDevice::drawModelEnvMappedAxes(GolModelEntity* arg1, Vec3f* arg2, Vec3f* arg3, Vec3f* arg4) {
+    GolWorldEntity_FrustumDirs geom;
     Vec3f sp38, sp48;
     f32 fv1, fv0;
 
-    arg1->vfunc6(&this->unk48, &geom);
+    arg1->testFrustum(&this->unk48, &geom);
     if (geom.result != 0) {
-        arg1->vfunc17(&geom.vec_a, &geom.vec_b);
+        arg1->getAxes(&geom.vec_a, &geom.vec_b);
         f32 dot = geom.vec_a.x * arg4->x + geom.vec_a.y * arg4->y + geom.vec_a.z * arg4->z;
         sp48.x = arg4->x * dot;
         sp48.y = arg4->y * dot;
@@ -487,27 +487,27 @@ void GolRenderDevice::vfunc42(GolModelEntity* arg1, Vec3f* arg2, Vec3f* arg3, Ve
             vec3_normalize(&sp38, &sp38);
             dot = sp38.x * arg2->x + sp38.y * arg2->y + sp38.z * arg2->z;
             s32 idx_a = ((s32)((dot + 1.0f) * 511.5f)) & 0x3FF;
-            f32 lut_a = D_8006C5F0[idx_a] * 0.31830987f;
+            f32 lut_a = gAcosTable[idx_a] * 0.31830987f;
             dot = sp38.x * arg3->x + sp38.y * arg3->y + sp38.z * arg3->z;
             fv1 = lut_a * 0.5f;
             if (dot < 0.0f) {
                 fv1 = 1.0f - fv1;
             }
-            fv0 = D_8006C5F0[(((s32)(((geom.vec_b.x * arg4->x + geom.vec_b.y * arg4->y + geom.vec_b.z * arg4->z) + 1.0f) * 511.5f)) & 0x3FF)] * 0.31830987f;
+            fv0 = gAcosTable[(((s32)(((geom.vec_b.x * arg4->x + geom.vec_b.y * arg4->y + geom.vec_b.z * arg4->z) + 1.0f) * 511.5f)) & 0x3FF)] * 0.31830987f;
         } else {
             fv1 = 0.0f;
             fv0 = 0.5f;
         }
-        this->vfunc43(arg1, fv1, fv0);
+        this->drawModelScrolled(arg1, fv1, fv0);
     }
 }
 
-void GolRenderDevice::vfunc10() {
+void GolRenderDevice::detachCamera() {
     this->unk8 = 0;
 }
 
-void GolRenderDevice::vfunc22(UNK, s32 flags) {
-    this->vfunc23(flags);
+void GolRenderDevice::beginSceneOn(UNK, s32 flags) {
+    this->beginScene(flags);
 }
 
 void GolRenderDevice::vfunc21() {
@@ -549,19 +549,19 @@ void GolRenderDevice::vfunc50() {
 void GolRenderDevice::vfunc25() {
 }
 
-void GolRenderDevice::vfunc13(Unk_800263C0* light) {
+void GolRenderDevice::addLight(DirectionalLight* light) {
     if (this->unk118 < 3) {
         this->flags |= 0x8000;
         this->unk120[this->unk118++] = light;
     }
 }
 
-void GolRenderDevice::vfunc12(ColorRGBA* color) {
+void GolRenderDevice::setAmbientLight(ColorRGBA* color) {
     this->unk11C = color;
     this->flags |= 0x8000;
 }
 
-void GolRenderDevice::vfunc11() {
+void GolRenderDevice::clearLights() {
     this->unk118 = 0;
     this->unk11C = 0;
     this->unk120[0] = 0;
@@ -577,42 +577,42 @@ void GolRenderDevice::vfunc48(const char* src) {
     this->flags |= 0x80000;
 }
 
-void GolRenderDevice::vfunc47() {
+void GolRenderDevice::clearAlphaOverride() {
     this->flags &= ~0x4000;
 }
 
-void GolRenderDevice::vfunc46(s32 a, s32 b) {
+void GolRenderDevice::setAlphaOverride(s32 a, s32 b) {
     this->unk6 = a;
     this->unk4 = b;
     this->flags |= 0x4000;
 }
 
-void GolRenderDevice::vfunc43(GolModelEntity* entity, f32 f1, f32 f2) {
-    this->vfunc35(entity);
+void GolRenderDevice::drawModelScrolled(GolModelEntity* entity, f32 f1, f32 f2) {
+    this->drawModel(entity);
 }
 
 void GolRenderDevice::vfunc40() {
 }
 
-void GolRenderDevice::vfunc39(GolModelEntity*, Unk_80033FD8*, s32) {
+void GolRenderDevice::drawModelWithCallback(GolModelEntity*, DrawCallback*, s32) {
 }
 
 void GolRenderDevice::vfunc38() {
 }
 
-void GolRenderDevice::vfunc37(GolModelEntity*, Unk_80033FD8*, s32) {
+void GolRenderDevice::drawModelTransformed(GolModelEntity*, DrawCallback*, s32) {
 }
 
-void GolRenderDevice::vfunc61() {
+void GolRenderDevice::waitIdle() {
 }
 
 s32 GolRenderDevice::vfunc68() {
     return 0;
 }
 
-GolMaterial* GolRenderDevice::func_800264FC(const char* arg) {
+GolMaterial* GolRenderDevice::findMaterial(const char* arg) {
     GolRenderDevice* self = this;
-    Unk_800BD150* n = self->materialSets;
+    GolMaterialDatabase* n = self->materialSets;
     GolMaterial* result;
     while (1) {
         if (n == NULL) {
@@ -630,37 +630,37 @@ GolMaterial* GolRenderDevice::func_800264FC(const char* arg) {
     return result;
 }
 
-void GolRenderDevice::func_80026560(Unk_800BD150* node) {
+void GolRenderDevice::removeMaterialSet(GolMaterialDatabase* node) {
     GolRenderDevice* self = this;
-    Unk_800BD150* head = self->materialSets;
+    GolMaterialDatabase* head = self->materialSets;
     if (head == NULL)
         return;
     if (node == head) {
         self->materialSets = node->next;
         return;
     }
-    Unk_800BD150* prev = head;
-    Unk_800BD150* curr = head->next;
+    GolMaterialDatabase* prev = head;
+    GolMaterialDatabase* curr = head->next;
     while (curr != NULL) {
         if (curr == node) {
             prev->next = curr->next;
             curr->next = NULL;
             return;
         }
-        Unk_800BD150* next = curr->next;
+        GolMaterialDatabase* next = curr->next;
         prev = curr;
         curr = next;
     }
 }
 
-void GolRenderDevice::func_800265BC(Unk_800BD150* node) {
+void GolRenderDevice::addMaterialSet(GolMaterialDatabase* node) {
     node->next = this->materialSets;
     this->materialSets = node;
 }
 
-GolTexture* GolRenderDevice::func_800265CC(const char* arg) {
+GolTexture* GolRenderDevice::findTexture(const char* arg) {
     GolRenderDevice* self = this;
-    Unk_800023D0* n = self->textureSets;
+    GolTextureSet* n = self->textureSets;
     GolTexture* result;
     while (1) {
         if (n == NULL) {
@@ -678,37 +678,37 @@ GolTexture* GolRenderDevice::func_800265CC(const char* arg) {
     return result;
 }
 
-void GolRenderDevice::func_80026630(Unk_800023D0* node) {
+void GolRenderDevice::removeTextureSet(GolTextureSet* node) {
     GolRenderDevice* self = this;
-    Unk_800023D0* head = self->textureSets;
+    GolTextureSet* head = self->textureSets;
     if (head == NULL)
         return;
     if (node == head) {
         self->textureSets = node->next;
         return;
     }
-    Unk_800023D0* prev = head;
-    Unk_800023D0* curr = head->next;
+    GolTextureSet* prev = head;
+    GolTextureSet* curr = head->next;
     while (curr != NULL) {
         if (curr == node) {
             prev->next = curr->next;
             curr->next = NULL;
             return;
         }
-        Unk_800023D0* next = curr->next;
+        GolTextureSet* next = curr->next;
         prev = curr;
         curr = next;
     }
 }
 
-void GolRenderDevice::func_8002668C(Unk_800023D0* node) {
+void GolRenderDevice::addTextureSet(GolTextureSet* node) {
     node->next = this->textureSets;
     this->textureSets = node;
 }
 
-TiledSurface* GolRenderDevice::func_8002669C(const char* arg) {
+TiledSurface* GolRenderDevice::findTiledSurface(const char* arg) {
     GolRenderDevice* self = this;
-    Unk_80024F30* n = self->tiledSets;
+    GolTiledSurfaceSet* n = self->tiledSets;
     TiledSurface* result;
     while (1) {
         if (n == NULL) {
@@ -726,37 +726,37 @@ TiledSurface* GolRenderDevice::func_8002669C(const char* arg) {
     return result;
 }
 
-void GolRenderDevice::func_80026700(Unk_80024F30* node) {
+void GolRenderDevice::removeTiledSet(GolTiledSurfaceSet* node) {
     GolRenderDevice* self = this;
-    Unk_80024F30* head = self->tiledSets;
+    GolTiledSurfaceSet* head = self->tiledSets;
     if (head == NULL)
         return;
     if (node == head) {
         self->tiledSets = node->next;
         return;
     }
-    Unk_80024F30* prev = head;
-    Unk_80024F30* curr = head->next;
+    GolTiledSurfaceSet* prev = head;
+    GolTiledSurfaceSet* curr = head->next;
     while (curr != NULL) {
         if (curr == node) {
             prev->next = curr->next;
             curr->next = NULL;
             return;
         }
-        Unk_80024F30* next = curr->next;
+        GolTiledSurfaceSet* next = curr->next;
         prev = curr;
         curr = next;
     }
 }
 
-void GolRenderDevice::func_8002675C(Unk_80024F30* node) {
+void GolRenderDevice::addTiledSet(GolTiledSurfaceSet* node) {
     node->next = this->tiledSets;
     this->tiledSets = node;
 }
 
-GolFontBase* GolRenderDevice::func_8002676C(const char* arg) {
+GolFontBase* GolRenderDevice::findFont(const char* arg) {
     GolRenderDevice* self = this;
-    Unk_80001498* n = self->fontSets;
+    GolFontTable* n = self->fontSets;
     GolFontBase* result;
     while (1) {
         if (n == NULL) {
@@ -774,36 +774,36 @@ GolFontBase* GolRenderDevice::func_8002676C(const char* arg) {
     return result;
 }
 
-void GolRenderDevice::func_800267D0(Unk_80001498* node) {
+void GolRenderDevice::removeFontSet(GolFontTable* node) {
     GolRenderDevice* self = this;
-    Unk_80001498* head = self->fontSets;
+    GolFontTable* head = self->fontSets;
     if (head == NULL)
         return;
     if (node == head) {
         self->fontSets = node->next;
         return;
     }
-    Unk_80001498* prev = head;
-    Unk_80001498* curr = head->next;
+    GolFontTable* prev = head;
+    GolFontTable* curr = head->next;
     while (curr != NULL) {
         if (curr == node) {
             prev->next = curr->next;
             curr->next = NULL;
             return;
         }
-        Unk_80001498* next = curr->next;
+        GolFontTable* next = curr->next;
         prev = curr;
         curr = next;
     }
 }
 
-void GolRenderDevice::func_8002682C(Unk_80001498* node) {
+void GolRenderDevice::addFontSet(GolFontTable* node) {
     node->next = this->fontSets;
     this->fontSets = node;
 }
 
 GolRenderDevice::~GolRenderDevice() {
-    this->func_80024F30();
+    this->destroyResources();
 }
 
 GolRenderDevice::GolRenderDevice() {
@@ -847,51 +847,51 @@ s32 GolRenderDevice::func_8002695C() {
     return this->flags & 0x10000;
 }
 
-s32 GolRenderDevice::func_8002696C() {
+s32 GolRenderDevice::hasLights() {
     return this->flags & 0x8000;
 }
 
-u16 GolRenderDevice::func_80026978() {
+u16 GolRenderDevice::getAlphaOverride() {
     return this->unk6;
 }
 
-u16 GolRenderDevice::func_80026984() {
+u16 GolRenderDevice::getAlphaOverrideMode() {
     return this->unk4;
 }
 
-s32 GolRenderDevice::func_80026990() {
+s32 GolRenderDevice::hasAlphaOverride() {
     return this->flags & 0x4000;
 }
 
-void GolRenderDevice::func_8002699C(f32* vec) {
-    this->unk8->node->vfunc17(vec);
+void GolRenderDevice::getCameraPosition(f32* vec) {
+    this->unk8->node->getPosition(vec);
 }
 
-void GolRenderDevice::func_800269D0(FrustumNearData* dst) {
+void GolRenderDevice::getCameraNearFrustum(FrustumNearData* dst) {
     memcpy(dst, &this->unk8->frustum, sizeof(FrustumNearData));
 }
 
-FrustumData* GolRenderDevice::func_80026A24() {
+FrustumData* GolRenderDevice::getFrustum() {
     return &this->unk48;
 }
 
-Unk_800263C0* GolRenderDevice::func_80026A2C(s32 i) {
+DirectionalLight* GolRenderDevice::getLight(s32 i) {
     return this->unk120[i];
 }
 
-s32 GolRenderDevice::func_80026A40() {
+s32 GolRenderDevice::getLightCount() {
     return this->unk118;
 }
 
-ColorRGBA* GolRenderDevice::func_80026A4C() {
+ColorRGBA* GolRenderDevice::getAmbientLight() {
     return this->unk11C;
 }
 
-GolCameraBase* GolRenderDevice::func_80026A58() {
+GolCameraBase* GolRenderDevice::getCamera() {
     return this->unk8;
 }
 
-void GolRenderDevice::func_80026A64(FrustumData* dst) {
+void GolRenderDevice::getCameraFrustum(FrustumData* dst) {
     memcpy(dst, &this->unk8->frustum, sizeof(FrustumData));
 }
 
@@ -903,7 +903,7 @@ s32 GolRenderDevice::func_80026AC4() {
     return this->flags & 0x800;
 }
 
-s32 GolRenderDevice::func_80026AD0() {
+s32 GolRenderDevice::usesAlphaColorKey() {
     return this->flags & 0x200;
 }
 
@@ -919,26 +919,26 @@ s32 GolRenderDevice::func_80026AF4() {
     return this->flags & 0x180;
 }
 
-s32 GolRenderDevice::func_80026B00() {
+s32 GolRenderDevice::isAntiAliased() {
     return this->flags & 0x40;
 }
 
-s32 GolRenderDevice::func_80026B0C() {
+s32 GolRenderDevice::isZBufferEnabled() {
     return this->flags & 0x20;
 }
 
-s32 GolRenderDevice::func_80026B18() {
+s32 GolRenderDevice::hasZBuffer() {
     return this->flags & 0x2;
 }
 
-s32 GolRenderDevice::func_80026B24() {
+s32 GolRenderDevice::isOpen() {
     return this->flags & 0x1;
 }
 
-GolRenderDevice* GolRenderDevice::func_80026B30() {
+GolRenderDevice* GolRenderDevice::getNext() {
     return this->next;
 }
 
-void GolRenderDevice::func_80026B3C(GolRenderDevice* v) {
+void GolRenderDevice::setNext(GolRenderDevice* v) {
     this->next = v;
 }

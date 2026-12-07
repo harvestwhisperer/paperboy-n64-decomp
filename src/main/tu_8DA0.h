@@ -4,7 +4,7 @@
 #include "common.h"
 
 extern "C" {
-void func_800081A0(s32);
+void Game_CloseArchives(s32);
 }
 
 #endif

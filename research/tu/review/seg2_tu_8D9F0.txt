@@ -1,16 +1,16 @@
 # src/seg2/tu_8D9F0  us rom 8D9F0-8E844  vram 800C5610-800C6464  11 functions
 # rodata: 11 labels 800B27C0-800B40E0
 # data: 3 labels 801258F0-801272B0
-# table _vt.12Unk_800B4028 (tu_8D9F0, 21 ptrs): _._12Unk_800B4028 func_800C63A8  + elsewhere tu_40CC0:3 tu_43DD0:8 tu_46B40:1 tu_49630:6 tu_4A9C0:1
+# table _vt.9ObbParser (tu_8D9F0, 21 ptrs): _._9ObbParser func_800C63A8  + elsewhere tu_40CC0:3 tu_43DD0:8 tu_46B40:1 tu_49630:6 tu_4A9C0:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_800C5610 | 800C5610 | 0xA48 | - | - | tu_A2C70:1 tu_BA380:1 | func_800C6058 | _op_vnew libc string tu_40D10 tu_46B40 tu_B38C0 tu_B48D0 tu_B8300 tu_BE2F0 tu_DB7E0 tu_DD50 tu_E3450 | 7: VAR_ATTITUDE || VAR_NEAR || VAR_PBDIST || VAR_PBOK || VAR_PBKO || VAR_SUBSCRIBING | D_801258F4; shared 1 | - | -
-no | func_800C6058 | 800C6058 | 0x2C0 | - | func_800C5610 | - | - | string tu_46B40 tu_B31D0 | 1 | - | - | -
+START | Obb_Load | 800C5610 | 0xA48 | - | - | tu_A2C70:1 tu_BA380:1 | Obb_CompileScript | _op_vnew libc string tu_40D10 tu_46B40 tu_B38C0 tu_B48D0 tu_B8300 tu_BE2F0 tu_DB7E0 tu_DD50 tu_E3450 | 7: VAR_ATTITUDE || VAR_NEAR || VAR_PBDIST || VAR_PBOK || VAR_PBKO || VAR_SUBSCRIBING | gObbKeywords; shared 1 | - | -
+no | Obb_CompileScript | 800C6058 | 0x2C0 | - | Obb_Load | - | - | string tu_46B40 tu_B31D0 | 1 | - | - | -
 no | func_800C6318 | 800C6318 | 0x8 | - | - | - | - | - | 0 | - | - | -
-ro-no ro:order da:shared D_801258F4 | func_800C6320 | 800C6320 | 0x8 | - | - | - | - | - | 0 | - | - | -
+ro-no ro:order da:shared gObbKeywords | func_800C6320 | 800C6320 | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | func_800C6328 | 800C6328 | 0x8 | - | - | - | - | - | 0 | - | - | -
-ro-no ro:order da:shared D_801258F4 | func_800C6330 | 800C6330 | 0x8 | - | - | - | - | - | 0 | - | - | -
+ro-no ro:order da:shared gObbKeywords | func_800C6330 | 800C6330 | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | func_800C6338 | 800C6338 | 0x8 | - | - | - | - | - | 0 | - | - | -
-ro-no ro:order da:shared D_801258F4 | func_800C6340 | 800C6340 | 0x68 | - | - | - | - | tu_4A9C0 | 1 | D_801258F0 D_801258F4 D_80127244 | - | -
-no | func_800C63A8 | 800C63A8 | 0xC | - | - | tbl:_vt.12Unk_800B4028 | - | - | 1: .OBB | - | - | -
-no | func_800C63B4 | 800C63B4 | 0x94 | - | - | - | - | libc string | 0 | D_801258F4 | - | -
-no | _._12Unk_800B4028 | 800C6448 | 0x1C | - | - | tbl:_vt.12Unk_800B4028 | - | tu_46B40 | 0 | - | - | 19: tu_10A650 tu_10B520 tu_10FA40 tu_11B40 tu_17910 tu_21010
+ro-no ro:order da:shared gObbKeywords | __9ObbParser | 800C6340 | 0x68 | - | - | - | - | tu_4A9C0 | 1 | gObbKeywordsReady gObbKeywords gObbKeywordIndex | - | -
+no | func_800C63A8 | 800C63A8 | 0xC | - | - | tbl:_vt.9ObbParser | - | - | 1: .OBB | - | - | -
+no | Obb_FindKeywordName | 800C63B4 | 0x94 | - | - | - | - | libc string | 0 | gObbKeywords | - | -
+no | _._9ObbParser | 800C6448 | 0x1C | - | - | tbl:_vt.9ObbParser | - | tu_46B40 | 0 | - | - | 19: tu_10A650 tu_10B520 tu_10FA40 tu_11B40 tu_17910 tu_21010

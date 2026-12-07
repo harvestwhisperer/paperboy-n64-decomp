@@ -1,7 +1,7 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-801158E0	func_801158E0	68					1	0		start
-80115924	func_80115924	8	0	0	shared _vt.12Unk_800BC330	-	1	0		no
-8011592C	func_8011592C	72	0	0	shared _vt.12Unk_800BC330	-	1	0		no
-80115974	func_80115974	120	0	0	shared _vt.12Unk_800BC330	-	1	0		no
-801159EC	_._12Unk_800BC330	36	0	0	shared _vt.12Unk_800BC330	-	1	0		no
-80115A10	__12Unk_800BC330		1	1	shared _vt.12Unk_800BC330	-	1	0		ro-no
+801158E0	draw__14BspWorldObject	68					1	0		start
+80115924	update__14BspWorldObjectl	8	0	0	shared _vt.14BspWorldObject	-	1	0		no
+8011592C	release__14BspWorldObject	72	0	0	shared _vt.14BspWorldObject	-	1	0		no
+80115974	load__14BspWorldObjectP10ObjectDescUcl	120	0	0	shared _vt.14BspWorldObject	-	1	0		no
+801159EC	_._14BspWorldObject	36	0	0	shared _vt.14BspWorldObject	-	1	0		no
+80115A10	__14BspWorldObject		1	1	shared _vt.14BspWorldObject	-	1	0		ro-no

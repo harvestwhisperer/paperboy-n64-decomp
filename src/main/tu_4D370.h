@@ -5,7 +5,7 @@
 #include "types/sfx.h"
 
 extern "C" {
-extern Unk_8004D350* D_80076D50;
+extern SfxPlayer* gSfxPlayer;
 }
 
 #endif

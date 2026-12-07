@@ -1,23 +1,23 @@
 # src/main/tu_41770  us rom 41770-41CDC  vram 80040B70-800410DC  18 functions
 # rodata: 2 labels 80004450-80004490
 # data: 1 labels 80076170-80076180
-# table _vt.12Unk_80004458 (tu_41770, 6 ptrs): onPressed__12Unk_80004458P11InputDevicell onReleased__12Unk_80004458P11InputDevicell onRepeat__12Unk_80004458P11InputDevicell _._12Unk_80004458 func_80040EE8 func_80040E90
+# table _vt.15InputEventQueue (tu_41770, 6 ptrs): onPressed__15InputEventQueueP11InputDevicell onReleased__15InputEventQueueP11InputDevicell onRepeat__15InputEventQueueP11InputDevicell _._15InputEventQueue allocate__15InputEventQueuel release__15InputEventQueue
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_80040B70 | 80040B70 | 0x10 | - | func_80040E90 func_80040F9C | tu_9CD20:1 tu_9D0B0:1 tu_9E2B0:1 tu_9E530:1 | - | - | 0 | - | - | -
-open ro:- da:- | onRepeat__12Unk_80004458P11InputDevicell | 80040B80 | 0xA0 | - | - | tbl:_vt.12Unk_80004458 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_80004458 da:- | onReleased__12Unk_80004458P11InputDevicell | 80040C20 | 0x90 | - | - | tbl:_vt.12Unk_80004458 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_80004458 da:- | onPressed__12Unk_80004458P11InputDevicell | 80040CB0 | 0x9C | - | - | tbl:_vt.12Unk_80004458 | - | - | 0 | - | - | -
-no | func_80040D4C | 80040D4C | 0x90 | - | - | - | - | - | 0 | - | - | -
-no | func_80040DDC | 80040DDC | 0x44 | - | - | - | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_80004458 da:- | func_80040E20 | 80040E20 | 0x70 | - | - | tu_9CD20:1 tu_9E2B0:1 tu_9E530:1 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_80004458 da:- | func_80040E90 | 80040E90 | 0x58 | - | _._12Unk_80004458 | tbl:_vt.12Unk_80004458 tu_9CA70:1 | func_80040B70 | _op_vdel | 0 | - | - | -
-no | func_80040EE8 | 80040EE8 | 0xB4 | - | - | tbl:_vt.12Unk_80004458 tu_9CA70:1 | - | _op_vnew libc tu_4BF70 | 1 | -; shared 1 | - | -
-no | func_80040F9C | 80040F9C | 0x30 | - | __12Unk_80004458 | - | func_80040B70 | - | 0 | - | - | -
-no | _._12Unk_80004458 | 80040FCC | 0x50 | - | - | tbl:_vt.12Unk_80004458 tu_9CA70:1 | func_80040E90 | tu_4BF70 | 1 | - | - | -
-no | __12Unk_80004458 | 8004101C | 0x34 | - | - | tu_9CA70:1 | func_80040F9C | - | 1 | - | - | -
-open ro:- da:- | func_80041050 | 80041050 | 0x18 | - | - | - | - | - | 0 | - | - | -
-no | func_80041068 | 80041068 | 0xC | - | - | - | - | - | 0 | -; shared 1 | - | -
-no | func_80041074 | 80041074 | 0x14 | - | - | - | - | - | 0 | - | - | -
-no | func_80041088 | 80041088 | 0xC | - | - | - | - | - | 0 | - | - | -
-no | func_80041094 | 80041094 | 0xC | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_800410A0 | 800410A0 | 0x3C | - | - | - | - | - | 0 | - | - | -
+START | clear__15InputEventQueue | 80040B70 | 0x10 | - | release__15InputEventQueue init__15InputEventQueue | tu_9CD20:1 tu_9D0B0:1 tu_9E2B0:1 tu_9E530:1 | - | - | 0 | - | - | -
+open ro:- da:- | onRepeat__15InputEventQueueP11InputDevicell | 80040B80 | 0xA0 | - | - | tbl:_vt.15InputEventQueue | - | - | 0 | - | - | -
+ro-no ro:shared _vt.15InputEventQueue da:- | onReleased__15InputEventQueueP11InputDevicell | 80040C20 | 0x90 | - | - | tbl:_vt.15InputEventQueue | - | - | 0 | - | - | -
+ro-no ro:shared _vt.15InputEventQueue da:- | onPressed__15InputEventQueueP11InputDevicell | 80040CB0 | 0x9C | - | - | tbl:_vt.15InputEventQueue | - | - | 0 | - | - | -
+no | push__15InputEventQueueP11InputDevicell | 80040D4C | 0x90 | - | - | - | - | - | 0 | - | - | -
+no | popNewest__15InputEventQueue | 80040DDC | 0x44 | - | - | - | - | - | 0 | - | - | -
+ro-no ro:shared _vt.15InputEventQueue da:- | pop__15InputEventQueue | 80040E20 | 0x70 | - | - | tu_9CD20:1 tu_9E2B0:1 tu_9E530:1 | - | - | 0 | - | - | -
+ro-no ro:shared _vt.15InputEventQueue da:- | release__15InputEventQueue | 80040E90 | 0x58 | - | _._15InputEventQueue | tbl:_vt.15InputEventQueue tu_9CA70:1 | clear__15InputEventQueue | _op_vdel | 0 | - | - | -
+no | allocate__15InputEventQueuel | 80040EE8 | 0xB4 | - | - | tbl:_vt.15InputEventQueue tu_9CA70:1 | - | _op_vnew libc tu_4BF70 | 1 | -; shared 1 | - | -
+no | init__15InputEventQueue | 80040F9C | 0x30 | - | __15InputEventQueue | - | clear__15InputEventQueue | - | 0 | - | - | -
+no | _._15InputEventQueue | 80040FCC | 0x50 | - | - | tbl:_vt.15InputEventQueue tu_9CA70:1 | release__15InputEventQueue | tu_4BF70 | 1 | - | - | -
+no | __15InputEventQueue | 8004101C | 0x34 | - | - | tu_9CA70:1 | init__15InputEventQueue | - | 1 | - | - | -
+open ro:- da:- | prevIndex__15InputEventQueuel | 80041050 | 0x18 | - | - | - | - | - | 0 | - | - | -
+no | setHeapId__15InputEventQueuel | 80041068 | 0xC | - | - | - | - | - | 0 | -; shared 1 | - | -
+no | isFull__15InputEventQueue | 80041074 | 0x14 | - | - | - | - | - | 0 | - | - | -
+no | isEmpty__15InputEventQueue | 80041088 | 0xC | - | - | - | - | - | 0 | - | - | -
+no | isAllocated__15InputEventQueue | 80041094 | 0xC | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | nextIndex__15InputEventQueuel | 800410A0 | 0x3C | - | - | - | - | - | 0 | - | - | -

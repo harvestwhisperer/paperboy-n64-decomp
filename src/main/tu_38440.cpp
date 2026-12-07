@@ -1,6 +1,6 @@
 #include "common.h"
 #include "src/main/tu_7FE0.h"
-#include "types/scene/unk_80003140.h"
+#include "types/scene/n64_skeleton.h"
 #include "src/main/tu_38440.h"
 #include "src/main/tu_4BF70.h"
 #include "src/main/tu_E2C0.h"
@@ -10,7 +10,7 @@ INCLUDE_RODATA("src/main/tu_38440", D_80003130);
 #ifdef NON_MATCHING
 // Recomputes every node's world matrix (parentless nodes hang off `root`) and writes it out as
 // an RSP matrix, one per node.
-void Unk_80003140::func_80037840(Mat4f* root, Mtx* out) {  // differs: the ROM keeps &node->local/&node->world as induction pointers and tests the parent the other way
+void N64Skeleton::buildBoneMatrices(Mat4f* root, Mtx* out) {  // differs: the ROM keeps &node->local/&node->world as induction pointers and tests the parent the other way
     GolTransform* node;
     GolTransform* end = this->nodes + this->count;
 
@@ -20,7 +20,7 @@ void Unk_80003140::func_80037840(Mat4f* root, Mtx* out) {  // differs: the ROM k
         s32* ai;
         s32* af;
 
-        func_8000DAC4(node->local.m,
+        mat4_mul_affine(node->local.m,
                       node->parent == NULL ? root->m : ((GolTransform*)node->parent)->world.m,
                       node->world.m);
 
@@ -37,13 +37,13 @@ void Unk_80003140::func_80037840(Mat4f* root, Mtx* out) {  // differs: the ROM k
     }
 }
 #else
-INCLUDE_ASM("src/main/tu_38440", func_80037840);
+INCLUDE_ASM("src/main/tu_38440", buildBoneMatrices__11N64SkeletonP5Mat4fP3Mtx);
 #endif
 
 #ifdef NON_MATCHING
-// Like func_80037840, but the hierarchy is built without the root, each node's translation is
+// Like buildBoneMatrices, but the hierarchy is built without the root, each node's translation is
 // scaled by `scale`, and only then is the root applied.
-void Unk_80003140::func_800379A0(Mat4f* root, Mtx* out, f32 scale) {  // differs: unverified draft
+void N64Skeleton::buildScaledBoneMatrices(Mat4f* root, Mtx* out, f32 scale) {  // differs: unverified draft
     GolTransform* node;
     GolTransform* end = this->nodes + this->count;
 
@@ -62,7 +62,7 @@ void Unk_80003140::func_800379A0(Mat4f* root, Mtx* out, f32 scale) {  // differs
             node->world.m[3][1] = node->local.m[3][1];
             node->world.m[3][2] = node->local.m[3][2];
         } else {
-            func_8000DAC4(node->local.m, ((GolTransform*)node->parent)->world.m,
+            mat4_mul_affine(node->local.m, ((GolTransform*)node->parent)->world.m,
                           node->world.m);
         }
     }
@@ -86,7 +86,7 @@ void Unk_80003140::func_800379A0(Mat4f* root, Mtx* out, f32 scale) {  // differs
         m.m[3][0] = node->world.m[3][0] * scale;
         m.m[3][1] = node->world.m[3][1] * scale;
         m.m[3][2] = node->world.m[3][2] * scale;
-        func_8000DAC4(m.m, root->m, node->world.m);
+        mat4_mul_affine(m.m, root->m, node->world.m);
 
         ai = (s32*)&out->m[0][0];
         af = (s32*)&out->m[2][0];
@@ -101,21 +101,21 @@ void Unk_80003140::func_800379A0(Mat4f* root, Mtx* out, f32 scale) {  // differs
     }
 }
 #else
-INCLUDE_ASM("src/main/tu_38440", func_800379A0);
+INCLUDE_ASM("src/main/tu_38440", buildScaledBoneMatrices__11N64SkeletonP5Mat4fP3Mtxf);
 #endif
 
-void func_80037C08(s32 heapId) {
-    D_80072C70 = heapId;
+void N64Skeleton_SetHeapId(s32 heapId) {
+    gSkeletonHeapId = heapId;
 }
 
-s32 Unk_80003140::vfunc8(GolTransform* node) {
+s32 N64Skeleton::indexOf(GolTransform* node) {
     return node - this->nodes;
 }
 
-void Unk_80003140::vfunc12() {
+void N64Skeleton::vfunc12() {
 }
 
-void Unk_80003140::vfunc11(s32 index, f32* out) {
+void N64Skeleton::getNodeMatrix(s32 index, f32* out) {
     GolTransform* node = &this->nodes[index];
     out[0] = node->world.m[0][0];
     out[1] = node->world.m[0][1];
@@ -133,27 +133,27 @@ void Unk_80003140::vfunc11(s32 index, f32* out) {
 
 #ifdef NON_MATCHING
 // Recomputes every node's world matrix; parentless nodes hang off `root`.
-void Unk_80003140::vfunc10(Mat4f* root) {  // differs: the parentless arm is laid out last
+void N64Skeleton::pose(Mat4f* root) {  // differs: the parentless arm is laid out last
     u32 i;
 
     for (i = 0; i < this->count; i++) {
         GolTransform* node = &this->nodes[i];
 
-        func_8000DAC4(node->local.m,
+        mat4_mul_affine(node->local.m,
                       node->parent == NULL ? root->m : ((GolTransform*)node->parent)->world.m,
                       node->world.m);
     }
 }
 #else
-INCLUDE_ASM("src/main/tu_38440", func_80037CCC);
+INCLUDE_ASM("src/main/tu_38440", pose__11N64SkeletonP5Mat4f);
 #endif
 
 #ifndef NON_MATCHING  // the drafts of the constructor/destructor below emit the vtable
-INCLUDE_RODATA("src/main/tu_38440", _vt.12Unk_80003140);
+INCLUDE_RODATA("src/main/tu_38440", _vt.11N64Skeleton);
 #endif
 
 // Sets the root from a 4x3 matrix (identity when NULL) and updates every node.
-void Unk_80003140::vfunc9(f32* root) {
+void N64Skeleton::poseAffine(f32* root) {
     Mat4f m;
 
     if (root != NULL) {
@@ -187,42 +187,42 @@ void Unk_80003140::vfunc9(f32* root) {
     m.m[1][3] = 0;
     m.m[2][3] = 0;
     m.m[3][3] = 1.0f;
-    this->vfunc10(&m);
+    this->pose(&m);
 }
 
-GolTransform* Unk_80003140::vfunc7(s32 index) {
+GolTransform* N64Skeleton::getTransform(s32 index) {
     return &this->nodes[index];
 }
 
 #ifdef NON_MATCHING
-void Unk_80003140::vfunc4() {  // differs: reads D_80003130 ("") as a literal emitted at its place
-    func_8004B3BC(D_80072C70);
+void N64Skeleton::allocTransforms() {  // differs: reads D_80003130 ("") as a literal emitted at its place
+    Heap_PushId(gSkeletonHeapId);
     this->nodes = new GolTransform[this->count];
-    func_8004B390();
+    Heap_PopId();
     if (this->nodes == NULL) {
         __assert("", 0, 0, 0);
     }
 }
 #else
-INCLUDE_ASM("src/main/tu_38440", func_80037E54);
+INCLUDE_ASM("src/main/tu_38440", allocTransforms__11N64Skeleton);
 #endif
 
-void Unk_80003140::vfunc3() {
+void N64Skeleton::clear() {
     if (this->nodes != NULL) {
         delete[] this->nodes;
         this->nodes = NULL;
     }
-    this->Unk_800BD420::vfunc3();
+    this->GolSkeletonBase::clear();
 }
 
-Unk_80003140::~Unk_80003140() {
-    this->vfunc3();
+N64Skeleton::~N64Skeleton() {
+    this->clear();
 }
 
-Unk_80003140::Unk_80003140() {
+N64Skeleton::N64Skeleton() {
     this->nodes = NULL;
 }
 
-GolTransform* Unk_80003140::func_80037FC4() {
+GolTransform* N64Skeleton::getNodes() {
     return this->nodes;
 }

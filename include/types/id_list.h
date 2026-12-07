@@ -1,0 +1,31 @@
+#ifndef ID_LIST_H
+#define ID_LIST_H
+
+#include "common.h"
+
+// tu_949E0: ten words (cleared by reset) and a short list of ids (at least three);
+// its instance is D_80127320. Nothing calls its functions.
+class IdList {
+  public:
+    /* 0x00 */ s32 unk0;
+    /* 0x04 */ s32 unk4;
+    /* 0x08 */ s32 unk8;
+    /* 0x0C */ s32 unkC;
+    /* 0x10 */ s32 unk10;
+    /* 0x14 */ s32 unk14;
+    /* 0x18 */ s32 unk18;
+    /* 0x1C */ s32 unk1C;
+    /* 0x20 */ s32 unk20;
+    /* 0x24 */ s32 unk24;
+    /* 0x28 */ u8 pad28[0x10];
+    /* 0x38 */ s32 idCount;
+    /* 0x3C */ s32 ids[3];
+
+    s32 indexOf(s32 id);
+    void add(s32 id);
+    void reset();
+    ~IdList();
+    IdList();
+};
+
+#endif

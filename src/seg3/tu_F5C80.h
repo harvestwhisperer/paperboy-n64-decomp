@@ -4,8 +4,8 @@
 #include "common.h"
 
 extern "C" {
-extern s32 D_801481A0;
-void func_8013084C(s32 heap);
+extern s32 gCinemaSceneHeapId;
+void CinemaScene_SetHeapId(s32 heap);
 }
 
 #endif

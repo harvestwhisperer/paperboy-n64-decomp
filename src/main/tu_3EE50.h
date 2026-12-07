@@ -4,7 +4,7 @@
 #include "types/audio.h"
 
 extern "C" {
-void func_8003E42C(s32);
+void MusSong_SetHeapId(s32);
 }
 
 #endif

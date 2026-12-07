@@ -6,7 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern s32 D_80076630;
+extern s32 gGolStringTableHeapId;
 #ifdef __cplusplus
 }
 #endif

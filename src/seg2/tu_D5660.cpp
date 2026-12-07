@@ -1,10 +1,10 @@
 #include "common.h"
 #include "ultra_gu.h"
-#pragma implementation "unk_800BB598.h"
-#include "types/unk_800BB598.h"
-#include "types/unk_800B9300.h"
-#include "types/unk_800BC8F8.h"
-#include "types/unk_800EFF10.h"
+#pragma implementation "falling_motion.h"
+#include "types/falling_motion.h"
+#include "types/scripted_object.h"
+#include "types/particle_effect.h"
+#include "types/world_collision.h"
 #include "types/game.h"
 #include "src/seg2/tu_B00E0.h"
 #include "src/seg2/tu_B78F0.h"
@@ -16,7 +16,7 @@
 // Flies: gravity, a ray from the old to the new position (a hit puts the object there and
 // reflects the velocity off the surface at a quarter), a turn about its direction by half the
 // distance flown (0.3 of that for flags bit 9), then the effect.
-void Unk_800BB598::vfunc4(s32 dt) {  // differs: unverified draft
+void FallingMotion::update(s32 dt) {  // differs: unverified draft
     Vec3f pos;
     Vec3f vel;
     Vec3f dir;
@@ -27,7 +27,7 @@ void Unk_800BB598::vfunc4(s32 dt) {  // differs: unverified draft
     Vec3f next;
     Vec3f step;
     Vec3f accel;
-    TriData info;
+    GolTriangle info;
     Vec3f hit;
     Vec3f n;
     f32 speed;
@@ -41,9 +41,9 @@ void Unk_800BB598::vfunc4(s32 dt) {  // differs: unverified draft
     accel.y = 0.0f;
     accel.z = gravity;
     t = dt * 0.001f;
-    obj->vfunc30(&dir, &up);
+    obj->getOrientation(&dir, &up);
     pos = obj->pos;
-    obj->vfunc33(&vel, &speed);
+    obj->getMotion(&vel, &speed);
     accel.x *= t;
     accel.y *= t;
     accel.z *= t;
@@ -65,7 +65,7 @@ void Unk_800BB598::vfunc4(s32 dt) {  // differs: unverified draft
     hit.z = 0.0f;
     hit.y = 0.0f;
     hit.x = 0.0f;
-    if (D_801286B0->func_800EFAE0(&pos, &next, &info, &hit, &normal, 0)) {
+    if (gWorldCollision->rayCast(&pos, &next, &info, &hit, &normal, 0)) {
         if (normal.z > 0.75f) {
             landed = TRUE;
         }
@@ -92,54 +92,54 @@ void Unk_800BB598::vfunc4(s32 dt) {  // differs: unverified draft
     if ((obj->flags >> 9) & 1) {
         angle *= 0.3f;
     }
-    func_8000E884(&up, &up, &dir, angle);
+    vec3_rotate_axis_angle(&up, &up, &dir, angle);
     speed = sqrtf(vel.x * vel.x + vel.y * vel.y + vel.z * vel.z);
-    obj->vfunc34(&vel, speed);
-    obj->vfunc31(&dir, &up);
-    obj->vfunc32(&next, 1);
+    obj->setMotion(&vel, speed);
+    obj->turnTo(&dir, &up);
+    obj->moveTo(&next, 1);
     e = effect;
     if (e != -0x7F) {
         if (e >= 0) {
-            // The player as the Unk_800B9300 it derives from (worker R3's class).
-            ((Unk_800BC8F8*)D_80128FD8->func_80100F78(e))->func_8011A760((s32)obj, NULL, -1);
+            // The player as the ScriptedObject it derives from (worker R3's class).
+            ((ParticleEffect*)gPlayer->findScriptEffect(e))->emit((s32)obj, NULL, -1);
         } else {
-            D_80129030++;
-            if (D_80129030 & 1) {
-                ((Unk_800BC8F8*)obj->func_80100F78(-effect))->func_8011A760((s32)obj, NULL, -1);
+            gFallingEffectFrame++;
+            if (gFallingEffectFrame & 1) {
+                ((ParticleEffect*)obj->findScriptEffect(-effect))->emit((s32)obj, NULL, -1);
             }
         }
     }
     if (landed) {
-        obj->func_800FB8D0(0x88);
+        obj->handleEvent(0x88);
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_D5660", func_8010D280);
+INCLUDE_ASM("src/seg2/tu_D5660", update__13FallingMotionl);
 #endif
 
-Unk_800BB598::~Unk_800BB598() {
+FallingMotion::~FallingMotion() {
 }
 
-Unk_800BB598::Unk_800BB598() {
+FallingMotion::FallingMotion() {
     kind = 0x39;
     obj = NULL;
 }
 
 // The inline tail, emitted after the vtable (its literals after it).
 // Reads gravity (key 0x34, else -16; a third of it with the flag) and the effect (key 0x42).
-inline void Unk_800BB598::vfunc3() {
-    if (obj->func_80101078(0x34)) {
-        gravity = obj->func_80100FF0(0x34);
+inline void FallingMotion::begin() {
+    if (obj->hasVar(0x34)) {
+        gravity = obj->getVar(0x34);
     } else {
         gravity = -16.0f;
     }
-    if (D_80128620->moon) {
+    if (gCheatCodes->moon) {
         gravity /= 3.0f;
     }
-    if (obj->func_80101078(0x42)) {
-        effect = obj->func_80100FF0(0x42);
+    if (obj->hasVar(0x42)) {
+        effect = obj->getVar(0x42);
     } else {
         effect = -0x7F;
     }
-    probe.func_800EFE30();
+    probe.reset();
 }

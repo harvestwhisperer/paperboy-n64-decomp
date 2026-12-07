@@ -1,11 +1,11 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80147E30	func_80147E30	176					0	0		start
-80147EE0	func_80147EE0	260	1	1	-	-	0	0		open
-80147FE4	func_80147FE4	36	0	0	-	-	0	0		no
-80148008	func_80148008	8	0	0	-	-	0	0		no
-80148010	func_80148010	20	1	1	-	-	0	0		open
-80148024	func_80148024	56	0	0	-	-	0	0		no
-8014805C	func_8014805C	36	0	0	-	-	0	0		no
-80148080	func_80148080	108	1	1	-	-	0	0		open
-801480EC	func_801480EC	136	0	0	-	-	1	0		no
-80148174	__12Unk_80148174		0	0	-	-	0	0		no
+80147E30	getMaterialAt__17MaterialAnimTracklP11MaterialKey	176					0	0		start
+80147EE0	update__17MaterialAnimTracklP11MaterialKeyl	260	1	1	-	-	0	0		open
+80147FE4	seekEnd__17MaterialAnimTrack	36	0	0	-	-	0	0		no
+80148008	seekStart__17MaterialAnimTrack	8	0	0	-	-	0	0		no
+80148010	stop__17MaterialAnimTrack	20	1	1	-	-	0	0		open
+80148024	start__17MaterialAnimTrackP21GolModelMaterialTablell	56	0	0	-	-	0	0		no
+8014805C	clear__17MaterialAnimTrack	36	0	0	-	-	0	0		no
+80148080	copyTiming__17MaterialAnimTrackP17MaterialAnimTrack	108	1	1	-	-	0	0		open
+801480EC	setTiming__17MaterialAnimTrackllll	136	0	0	-	-	1	0		no
+80148174	__17MaterialAnimTrack		0	0	-	-	0	0		no

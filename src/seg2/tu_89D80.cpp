@@ -1,14 +1,14 @@
 #include "common.h"
-#include "types/unk_800CFBA0.h"
+#include "types/round_clock.h"
 #include "types/game.h"
-#include "types/unk_800B1DD0.h"
-#include "types/unk_800B4860.h"
-#include "types/unk_800B4A38.h"
-#include "types/unk_800B6950.h"
-#include "types/unk_800CC5A0.h"
-#include "types/unk_800D991C.h"
-#include "types/unk_800E4044.h"
-#include "types/unk_801158A8.h"
+#include "types/front_end_state.h"
+#include "types/level_table.h"
+#include "types/ui_level_db.h"
+#include "types/ui_manager.h"
+#include "types/object_name_table.h"
+#include "types/ui_command_registry.h"
+#include "types/screen_table.h"
+#include "types/text_renderer.h"
 #include "src/main/tu_7FE0.h"
 #include "src/main/tu_DD50.h"
 #include "src/seg2/tu_89D80.h"
@@ -29,121 +29,121 @@ INCLUDE_RODATA("src/seg2/tu_89D80", D_800B1D70);
 // Starts the front end: black background, the UI, "UI.LDB" (".LDF" from the development
 // build's files), then the screen GameSubContext::unk178 names.
 #ifdef NON_MATCHING
-void Unk_800B1DD0::vfunc3() {  // differs: levelName's address kept in a saved register; ldb reloaded
+void FrontEndState::enter() {  // differs: levelName's address kept in a saved register; ldb reloaded
     char name[16];
     char levelName[8];
     ColorRGBA black;
 
-    Unk_800B1B40::vfunc3();
+    GameState::enter();
     black.r = 0;
     black.g = 0;
     black.b = 0;
     black.a = 0xFF;
-    D_801272D0->func_800CAAAC(black);
-    names = new Unk_800CC5A0;
-    ui = new Unk_800B6950;
-    ui->func_800DED84();
-    GameSubContext* sub = &D_8006AB04->unk54;
-    func_8000D2FC(levelName, D_80127330->levels[sub->unkE4]->name);
-    func_8000D2C0(name, levelName);
-    D_80128010->unkB4 = 0;
-    unk18 = new Unk_800D991C;
-    unk18->func_800D9890();
-    ldb = new Unk_800B4A38;
-    ldb->func_800CFEC4("UI", D_8006AB04->unk10 ? "UI.LDB" : "UI.LDF");
+    gTrackObjManager->setClearColor(black);
+    names = new ObjectNameTable;
+    ui = new UiManager;
+    ui->setup();
+    GameSubContext* sub = &gGameContextPtr->unk54;
+    Name8_ToBaseName(levelName, gLevelTable->levels[sub->unkE4]->name);
+    Name8_ToString(name, levelName);
+    gUiManager->unkB4 = 0;
+    unk18 = new UiCommandRegistry;
+    unk18->clearFlag();
+    ldb = new UiLevelDb;
+    ldb->load("UI", gGameContextPtr->unk10 ? "UI.LDB" : "UI.LDF");
     char dbName[8];
-    func_8000D270(dbName, "UI");
-    func_8000D2FC(ldb->name, dbName);
-    D_80127700->func_800D5884(2.0f);
-    ui->func_800DECF0();
-    ui->vfunc6();
-    unk24 = new Unk_800E4044;
-    unk24->func_800E3F98();
-    unk1C = new Unk_801158A8;
-    func_80113A40(unk1C, 1, 3);
-    D_801274D0->func_800CFAE4(1);
+    Name8_Copy(dbName, "UI");
+    Name8_ToBaseName(ldb->name, dbName);
+    gInputRouter->setDeadZone(2.0f);
+    ui->useFrontEndActions();
+    ui->startObjects();
+    unk24 = new ScreenTable;
+    unk24->init();
+    unk1C = new TextRenderer;
+    TextRenderer_Init(unk1C, 1, 3);
+    gRoundClock->setPaused(1);
     switch (sub->unk178) {
         case 2:
         case 3:
-            D_801282B0->func_800E29B8();
-            D_801282B0->func_800E207C();
-            ui->func_800DCED4("SBTY");
+            gRouteMap->applyLevelPlacement();
+            gRouteMap->loadNeighborhoodMap();
+            ui->showScreen("SBTY");
             break;
         case 6:
-            ui->func_800DCED4("LIC0");
+            ui->showScreen("LIC0");
             break;
         case 1:
-            ui->func_800DCED4("TOP");
-            func_800D9700(0);
+            ui->showScreen("TOP");
+            UiCmd_PlayMusic1C(0);
             break;
         case 7:
-            ui->func_800DCED4("GMWM");
-            func_800D9700(0);
+            ui->showScreen("GMWM");
+            UiCmd_PlayMusic1C(0);
             break;
         case 5:
-            ui->func_800DCED4("LV1");
-            ui->func_800DE81C((Unk_800B7570*)D_80127310->func_800CC3B8(D_8006AB10->unk110));
-            func_800D9700(0);
+            ui->showScreen("LV1");
+            ui->moveFocus((UiElement*)gObjectNameTable->find(gGameSubContext->unk110));
+            UiCmd_PlayMusic1C(0);
             break;
         case 4:
-            ui->func_800DCED4("CRED");
+            ui->showScreen("CRED");
             break;
 #if defined(VERSION_PAL)
         case 8:
 #endif
         default:
-            D_80127954->func_800E5BB8();
+            gPakSaveMenu->checkPakForMenu();
             break;
     }
-    ui->func_800DF9C8();
-    if (D_8006AB10->unk5D8 == 0) {
-        func_800D8890(sub->unk130);
+    ui->saveCamera();
+    if (gGameSubContext->unk5D8 == 0) {
+        UiCmd_ShowControls(sub->unk130);
         sub->unk5D8 = 1;
     } else {
-        func_800D8890(sub->unk130);
+        UiCmd_ShowControls(sub->unk130);
     }
-    func_800D962C(0);
-    sub->func_80008938();
+    UiCmd_ResetAttract(0);
+    sub->updateUnlockedLevels();
 }
 #else
-INCLUDE_ASM("src/seg2/tu_89D80", func_800C19A0);
+INCLUDE_ASM("src/seg2/tu_89D80", enter__13FrontEndState);
 #endif
 
-void Unk_800B1DD0::vfunc5() {
+void FrontEndState::draw() {
 }
 
-void Unk_800B1DD0::vfunc6(s32 dt) {
-    Unk_800B1B40::vfunc6(dt);
+void FrontEndState::update(s32 dt) {
+    GameState::update(dt);
 }
 
-void Unk_800B1DD0::vfunc4() {
-    D_80127700->func_800D5884(1.0f);
-    ldb->func_800CFE9C();
+void FrontEndState::exit() {
+    gInputRouter->setDeadZone(1.0f);
+    ldb->clear();
     delete ldb;
     delete unk18;
-    unk24->func_800E3F90();
+    unk24->release();
     delete unk24;
-    ui->func_800DE930();
+    ui->destroyElements();
     delete ui;
-    func_80113FE0(unk1C);
+    TextRenderer_Release(unk1C);
     delete unk1C;
     delete names;
-    Unk_800B1B40::vfunc4();
+    GameState::exit();
 }
 
 // The stub lacks the vtable's 8-byte alignment.
 __asm__(".pushsection .rodata\n    .align 3\n.popsection\n");
-INCLUDE_RODATA("src/seg2/tu_89D80", _vt.12Unk_800B1DD0);
+INCLUDE_RODATA("src/seg2/tu_89D80", _vt.13FrontEndState);
 
-Unk_800B1DD0::~Unk_800B1DD0() {
+FrontEndState::~FrontEndState() {
 }
 
-Unk_800B1DD0::Unk_800B1DD0() {
+FrontEndState::FrontEndState() {
     ui = NULL;
     ldb = NULL;
     unk18 = NULL;
     unk1C = NULL;
     names = NULL;
     unk24 = NULL;
-    func_800C04E8();
+    prepareSeg3();
 }

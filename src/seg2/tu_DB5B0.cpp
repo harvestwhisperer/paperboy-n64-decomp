@@ -1,11 +1,11 @@
 #include "common.h"
-#include "types/unk_801133E8.h"
+#include "types/ground_table.h"
 #include "src/seg2/tu_DB5B0.h"
 #include "src/seg2/tu_8F360.h"
 
-Unk_801133E8* D_80129050 = NULL;
+GroundTable* gGroundTable = NULL;
 
-Unk_801131D0::Unk_801131D0() {
+GroundType::GroundType() {
     unk4 = 0;
     unk8 = 0;
     unk20 = 0;
@@ -16,7 +16,7 @@ Unk_801131D0::Unk_801131D0() {
     unk28 = 30.0f;
 }
 
-Unk_801131D0* Unk_801133E8::func_80113210(u32 index) {
+GroundType* GroundTable::getEntry(u32 index) {
     if (index < count) {
         return &entries[index];
     }
@@ -24,7 +24,7 @@ Unk_801131D0* Unk_801133E8::func_80113210(u32 index) {
 }
 
 // The entry named `name` (8 characters, case ignored), or NULL.
-Unk_801131D0* Unk_801133E8::func_80113244(const char* name) {
+GroundType* GroundTable::findByName(const char* name) {
     u32 i;
 
     for (i = 0; i < count; i++) {
@@ -35,7 +35,7 @@ Unk_801131D0* Unk_801133E8::func_80113244(const char* name) {
     return NULL;
 }
 
-void Unk_801133E8::func_801132D0() {
+void GroundTable::freeEntries() {
     if (entries != NULL) {
         delete[] entries;
     }
@@ -43,23 +43,23 @@ void Unk_801133E8::func_801132D0() {
     count = 0;
 }
 
-void Unk_801133E8::func_8011330C(u32 n) {
-    entries = new Unk_801131D0[n];
+void GroundTable::allocEntries(u32 n) {
+    entries = new GroundType[n];
     count = n;
 }
 
 // Reads the table from the file `path`.
-void Unk_801133E8::func_801133A0(const char* path) {
-    func_800C6F80(path);
+void GroundTable::load(const char* path) {
+    Pgb_Read(path);
 }
 
-Unk_801133E8::~Unk_801133E8() {
-    D_80129050 = NULL;
+GroundTable::~GroundTable() {
+    gGroundTable = NULL;
 }
 
-Unk_801133E8::Unk_801133E8() {
+GroundTable::GroundTable() {
     count = 0;
     entries = NULL;
-    D_80129050 = this;
+    gGroundTable = this;
 }
 

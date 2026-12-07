@@ -23,13 +23,13 @@ format family of the `Gdb*` classes.
   with neither are anchored by hand (`ANCHOR`).
 - `import_names.py` → `renames.tsv`, applied with `atlas.py rename --map`: vtables,
   constructors, destructors and methods with real names, as GCC 2.x mangled names with this
-  project's class names (`_vt.6GolApp`, `__12Unk_80002B30`, `readAt__9GolStreamUlPvUlPl`), and
+  project's class names (`_vt.6GolApp`, `__19N64ColorVertexArray`, `readAt__9GolStreamUlPvUlPl`), and
   `__pure_virtual`. Slot and address placeholders (`vfuncN`, `virtN`, `func_<vram>`) keep the
   atlas placeholder; the C++ declares them with asm labels (`atlas/README.md`).
 - `port_headers.py [--write]` → `include/types/`: paperboy-n64's headers with these names, one per
   paperboy-n64 header (a nickname class's header is `unk_<vram>.h`), `structs.h` split into
   topic headers (`app.h`, `audio.h`, `render/draw_state.h`, `gol_file_source.h`,
-  `unk_80000680.h`). Placeholder methods get asm labels from the ROM: a class's vtable slots,
+  `game_session_base.h`). Placeholder methods get asm labels from the ROM: a class's vtable slots,
   counted through the hierarchy (overrides keep their base's slot), else paperboy-n64's
   addresses. It checks every class's declared slots against its vtable and lists the slot that
   overrides a base destructor (`dtor_renames.tsv`, applied). `FIXUPS` corrects paperboy-n64

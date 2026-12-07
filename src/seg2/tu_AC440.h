@@ -5,7 +5,7 @@
 #include "types/game.h"
 
 extern "C" {
-extern s32 D_80128490;
+extern s32 sPakPollTime;
 }
 
 #endif

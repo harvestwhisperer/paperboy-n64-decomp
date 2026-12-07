@@ -4,7 +4,7 @@
 #include "common.h"
 
 extern "C" {
-void func_80122CE8(s32 heapId);
+void EntityGroup_SetHeapId(s32 heapId);
 }
 
 #endif

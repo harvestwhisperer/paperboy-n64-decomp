@@ -4,7 +4,7 @@
 #include "common.h"
 
 extern "C" {
-extern s32 D_800740B0;
+extern s32 gN64VertexArrayHeapId;
 }
 
 #endif

@@ -1,5 +1,5 @@
 #include "common.h"
-#include "types/unk_800B4F90.h"
+#include "types/chase_camera.h"
 #include "types/camera/n64_camera.h"
 #include "types/game.h"
 #include "src/main/tu_E2C0.h"
@@ -11,16 +11,16 @@
 #include "ultra_gu.h"
 
 #ifdef NON_MATCHING
-void Unk_800B4F90::func_800D0B70(s32 g) {  // differs: the table row address is computed into $v1, not $v0
+void ChaseCamera::applyZoomPreset(s32 g) {  // differs: the table row address is computed into $v1, not $v0
     s32 special = FALSE;
-    if (D_8006AB10->unkE4 == 18 || D_8006AB10->unkE4 == 27) {
+    if (gGameSubContext->unkE4 == 18 || gGameSubContext->unkE4 == 27) {
         special = TRUE;
     }
-    Unk_800B4F90_Params* p;
+    ChaseCamera_Params* p;
     if (special) {
         g = 4;
     }
-    p = D_80127540;
+    p = gChaseCameraZoomPresets;
     p += g;
     gear = g;
     unk264 = p->unk0;
@@ -31,10 +31,10 @@ void Unk_800B4F90::func_800D0B70(s32 g) {  // differs: the table row address is 
     unk294 = p->unk18 * 0.017453292519944444;
     unk298 = p->unk1C * 0.017453292519944444;
     unk2A0 = p->unk20 * 0.017453292519944444;
-    func_800D0430(p->viewAngle);
+    setViewAngle(p->viewAngle);
 }
 #else
-INCLUDE_ASM("src/seg2/tu_98F50", func_800D0B70);
+INCLUDE_ASM("src/seg2/tu_98F50", applyZoomPreset__11ChaseCameral);
 #endif
 
 static inline void Vec3f_scale(Vec3f* out, Vec3f* v, f32 s) {
@@ -60,10 +60,10 @@ static inline void Vec3f_zero(Vec3f* v) {
 }
 
 #ifdef NON_MATCHING
-Unk_800B4F90::Unk_800B4F90() {  // differs: register allocation and store order of the zeroed vectors
+ChaseCamera::ChaseCamera() {  // differs: register allocation and store order of the zeroed vectors
     Vec3f t;
     Vec3f dummy;
-    D_8012765C = this;
+    gChaseCamera = this;
     unk430 = 0;
     unk434 = 0;
     unk420 = 0;
@@ -87,48 +87,48 @@ Unk_800B4F90::Unk_800B4F90() {  // differs: register allocation and store order 
     camera = NULL;
     unk2D8 = 1;
     Vec3f_zero(&t);
-    vfunc32(&t, 1);
+    moveTo(&t, 1);
     Vec3f_zero(&unk150);
     Vec3f_zero(&unk448);
     unk448.x = 1.0f;
     unk454 = 0;
     unk2B0 = 0;
-    D_8006B5E0 = (D_8006B5E0 + 1) & 0x3FF;
-    unk2C0 = D_8006ADE0[D_8006B5E0] & 3;
+    gRandIndex = (gRandIndex + 1) & 0x3FF;
+    unk2C0 = gRandTable[gRandIndex] & 3;
     unk26C = 10.0f;
     unk294 = 0.7853982f;
     unk298 = 0.13962634f;
     unk290 = 4.0f;
     unk29C = 10.0f;
     gear = 5;
-    unk2B8 = D_801274A0->func_800CEA74(-1);
+    unk2B8 = gGameSettings->getCameraZoom(-1);
     unk2BC = 7;
-    func_800D0B70(gear);
+    applyZoomPreset(gear);
     unk238 = 0;
     springPos = 0;
     springVel = 0;
     springMass = 1.0f;
     springDamping = 8.0f;
     springStiffness = 200.0f;
-    unk23C = D_80128FD8->pos;
-    D_80128FD8->vfunc30(&unk248, &dummy);
-    D_80128FD8->vfunc30(&unk27C, &dummy);
+    unk23C = gPlayer->pos;
+    gPlayer->getOrientation(&unk248, &dummy);
+    gPlayer->getOrientation(&unk27C, &dummy);
     Vec3f_sub(&unk270, &unk23C, &unk27C);
-    func_800D33BC();
+    requestSnap();
     unk460 = 0;
     unk45C = 0;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_98F50", __12Unk_800B4F90);
+INCLUDE_ASM("src/seg2/tu_98F50", __11ChaseCamera);
 #endif
 
-INCLUDE_ASM("src/seg2/tu_98F50", func_800D0F74);
+INCLUDE_ASM("src/seg2/tu_98F50", trackTarget__11ChaseCamera);
 
-INCLUDE_RODATA("src/seg2/tu_98F50", D_800B4E0C);
+INCLUDE_RODATA("src/seg2/tu_98F50", sChaseCameraUp);
 
-INCLUDE_ASM("src/seg2/tu_98F50", func_800D11D0);
+INCLUDE_ASM("src/seg2/tu_98F50", updateView__11ChaseCameral);
 
-void Unk_800B4F90::func_800D1DE8() {
+void ChaseCamera::calcHeading() {
     Vec3f t;
     Vec3f_scale(&t, &unk27C, unk28C);
     Vec3f_add(&t, &unk1E4, &t);
@@ -137,7 +137,7 @@ void Unk_800B4F90::func_800D1DE8() {
     unk248 = unk23C;
     Vec3f_sub(&unk248, &unk248, &unk1E4);
     vec3_normalize(&unk248, &unk248);
-    Vec3f up = D_800B4E0C;
+    Vec3f up = sChaseCameraUp;
     Vec3f* f = &unk248;
     Vec3f* c = &unk254;
     unk254.x = f->y * up.z - f->z * up.y;
@@ -146,16 +146,16 @@ void Unk_800B4F90::func_800D1DE8() {
     vec3_normalize(c, c);
 }
 
-INCLUDE_ASM("src/seg2/tu_98F50", func_800D1F6C);
+INCLUDE_ASM("src/seg2/tu_98F50", updateTargets__11ChaseCameral);
 
-INCLUDE_ASM("src/seg2/tu_98F50", func_800D268C);
+INCLUDE_ASM("src/seg2/tu_98F50", updateCamera__11ChaseCamerall);
 
-void Unk_800B4F90::func_800D2DF4(Unk_800B8BC8* other) {
+void ChaseCamera::pushOutOf(GameObject* other) {
     Vec3f op;
     Vec3f d;
     Vec3f m;
-    other->func_800FA30C(&op);
-    f32 r = other->func_800FA2E8();
+    other->getObjectCenter(&op);
+    f32 r = other->getBoundRadius();
     Vec3f_sub(&d, &unk150, &op);
     f32 dist = sqrtf(d.x * d.x + d.y * d.y + d.z * d.z);
     vec3_normalize(&d, &d);
@@ -168,91 +168,91 @@ void Unk_800B4F90::func_800D2DF4(Unk_800B8BC8* other) {
 
 INCLUDE_RODATA("src/seg2/tu_98F50", D_800B4F84);
 
-INCLUDE_RODATA("src/seg2/tu_98F50", _vt.12Unk_800B4F90);
+INCLUDE_RODATA("src/seg2/tu_98F50", _vt.11ChaseCamera);
 
-void Unk_800B4F90::vfunc78() {
+void ChaseCamera::glideMinusOff() {
     unk42C = 0.0f;
 }
 
-void Unk_800B4F90::vfunc77() {
+void ChaseCamera::glideMinus() {
     unk42C = -1.0f;
 }
 
-void Unk_800B4F90::vfunc76() {
+void ChaseCamera::glidePlusOff() {
     unk42C = 0.0f;
 }
 
-void Unk_800B4F90::vfunc75() {
+void ChaseCamera::glidePlus() {
     unk42C = 1.0f;
 }
 
-void Unk_800B4F90::vfunc74() {
+void ChaseCamera::advanceMinusOff() {
     unk428 = 0.0f;
 }
 
-void Unk_800B4F90::vfunc73() {
+void ChaseCamera::advanceMinus() {
     unk428 = -1.0f;
 }
 
-void Unk_800B4F90::vfunc72() {
+void ChaseCamera::advancePlusOff() {
     unk428 = 0.0f;
 }
 
-void Unk_800B4F90::vfunc71() {
+void ChaseCamera::advancePlus() {
     unk428 = 1.0f;
 }
 
-void Unk_800B4F90::vfunc70() {
+void ChaseCamera::liftMinusOff() {
     unk424 = 0.0f;
 }
 
-void Unk_800B4F90::vfunc69() {
+void ChaseCamera::liftMinus() {
     unk424 = 1.0f;
 }
 
-void Unk_800B4F90::vfunc68() {
+void ChaseCamera::liftPlusOff() {
     unk424 = 0.0f;
 }
 
-void Unk_800B4F90::vfunc67() {
+void ChaseCamera::liftPlus() {
     unk424 = -1.0f;
 }
 
-void Unk_800B4F90::vfunc66() {
+void ChaseCamera::strafeMinusOff() {
     unk420 = 0.0f;
 }
 
-void Unk_800B4F90::vfunc65() {
+void ChaseCamera::strafeMinus() {
     unk420 = -1.0f;
 }
 
-void Unk_800B4F90::vfunc64() {
+void ChaseCamera::strafePlusOff() {
     unk420 = 0.0f;
 }
 
-void Unk_800B4F90::vfunc63() {
+void ChaseCamera::strafePlus() {
     unk420 = 1.0f;
 }
 
-void Unk_800B4F90::vfunc32(Vec3f* p, s32 b) {
+void ChaseCamera::moveTo(Vec3f* p, s32 b) {
     Vec3f down = D_800B4F84;
-    Unk_800B8BC8::vfunc32(p, b);
+    GameObject::moveTo(p, b);
     if (camera != NULL) {
-        vfunc31(&unk15C, &down);
+        turnTo(&unk15C, &down);
         if (unk1D4 != 0) {
             GolCameraBase* cam = camera;
-            cam->node->vfunc10((f32*)&unk15C, (f32*)&down);
+            cam->node->setForwardUp((f32*)&unk15C, (f32*)&down);
             cam->flags |= 1;
             cam = camera;
-            cam->node->vfunc18((f32*)p);
+            cam->node->setPosition((f32*)p);
             cam->flags |= 1;
         }
     }
 }
 
-INCLUDE_ASM("src/seg2/tu_98F50", func_800D30E8);
+INCLUDE_ASM("src/seg2/tu_98F50", render__11ChaseCamera);
 
-void Unk_800B4F90::func_800D3138(s32 ticks) {
+void ChaseCamera::stepSpring(s32 ticks) {
     f32 dt = ticks * 0.001f;
 
     f32 spring = -(springPos * springStiffness);
@@ -266,7 +266,7 @@ static inline f32 Vec3f_dot(Vec3f* a, Vec3f* b) {
     return a->x * b->x + a->y * b->y + a->z * b->z;
 }
 
-void Unk_800B4F90::func_800D3198() {
+void ChaseCamera::updateSlope() {
     f32 d = -(Vec3f_dot(&unk254, &unk208) * 0.2f);
     if (unk45C != 0) {
         unk2B0 -= d;
@@ -278,12 +278,12 @@ void Unk_800B4F90::func_800D3198() {
     }
 }
 
-INCLUDE_ASM("src/seg2/tu_98F50", func_800D3224);
+INCLUDE_ASM("src/seg2/tu_98F50", attachToPlayer__11ChaseCamera);
 
 INCLUDE_ASM("src/seg2/tu_98F50", func_800D32F0);
 
 #ifdef NON_MATCHING
-f32 func_800D3314(f32 a, f32 b, f32 c) {  // differs: float register allocation (a*b first in the ROM)
+f32 Math_TriangleAngle(f32 a, f32 b, f32 c) {  // differs: float register allocation (a*b first in the ROM)
     f32 ab = a * b;
     f32 cosv = (c * c - a * a - b * b) / (ab * -2.0f);
     if (cosv > 1.0f) {
@@ -291,17 +291,17 @@ f32 func_800D3314(f32 a, f32 b, f32 c) {  // differs: float register allocation 
     } else if (cosv < -1.0f) {
         cosv = -1.0f;
     }
-    return D_8006C5F0[(s32)((cosv + 1.0f) * 511.5f) & 0x3FF];
+    return gAcosTable[(s32)((cosv + 1.0f) * 511.5f) & 0x3FF];
 }
 #else
-INCLUDE_ASM("src/seg2/tu_98F50", func_800D3314);
+INCLUDE_ASM("src/seg2/tu_98F50", Math_TriangleAngle);
 #endif
 
-void Unk_800B4F90::func_800D33BC() {
-    D_8012763C = 1;
+void ChaseCamera::requestSnap() {
+    gChaseCameraSnap = 1;
 }
 
-s32 func_800D33CC(Vec3f* pos, TriData* result) {
+s32 Ground_DropPoint(Vec3f* pos, GolTriangle* result) {
     Vec3f below;
     Vec3f above;
     Vec3f hit;
@@ -311,7 +311,7 @@ s32 func_800D33CC(Vec3f* pos, TriData* result) {
     below.x = pos->x;
     below.y = pos->y;
     below.z = pos->z - 100.0f;
-    if (D_801286B0->func_800EFC40(&above, &below, result, &hit)) {
+    if (gWorldCollision->rayCastLocal(&above, &below, result, &hit)) {
         pos->x = hit.x;
         pos->y = hit.y;
         pos->z = hit.z;
@@ -320,7 +320,7 @@ s32 func_800D33CC(Vec3f* pos, TriData* result) {
     return 0;
 }
 
-void Unk_800B4F90::vfunc61(s32 a, f32 b, f32 c, s32 d) {
+void ChaseCamera::setTurnInput(s32 a, f32 b, f32 c, s32 d) {
     f32 prevB = unk1C4;
     f32 prevC = unk1C8;
     unk1C4 = b;
@@ -329,33 +329,33 @@ void Unk_800B4F90::vfunc61(s32 a, f32 b, f32 c, s32 d) {
     unk1D0 = prevC;
 }
 
-void Unk_800B4F90::func_800D3490() {
+void ChaseCamera::calcFollowOffset() {
     Vec3f p = pos;
     unk1FC.x = p.x - unk1E4.x;
     unk1FC.y = p.y - unk1E4.y;
     unk1FC.z = p.z - unk1E4.z;
 }
 
-void Unk_800B4F90::func_800D34E4(Unk_800B9300* target) {
+void ChaseCamera::follow(ScriptedObject* target) {
     unk1E0 = target;
     unk1E4 = target->pos;
-    func_800D3490();
+    calcFollowOffset();
 }
 
-void Unk_800B4F90::vfunc62(GolCameraBase* cam) {
+void ChaseCamera::setCamera(GolCameraBase* cam) {
     Vec3f p;
     Vec3f* pp = &p;
     camera = cam;
-    cam->node->vfunc17((f32*)pp);
-    vfunc32(pp, 1);
-    func_800D3490();
+    cam->node->getPosition((f32*)pp);
+    moveTo(pp, 1);
+    calcFollowOffset();
 }
 
-Unk_800B4F90::~Unk_800B4F90() {
-    D_8012765C = NULL;
+ChaseCamera::~ChaseCamera() {
+    gChaseCamera = NULL;
 }
 
-void Unk_800B4F90::func_800D35B8(s32 g) {
+void ChaseCamera::setZoomStep(s32 g) {
     unk2B8 = g;
     switch (g) {
         case 0:
@@ -381,11 +381,11 @@ void Unk_800B4F90::func_800D35B8(s32 g) {
             gear = 1;
             break;
     }
-    func_800D0B70(gear);
+    applyZoomPreset(gear);
 }
 
-void Unk_800B4F90::func_800D3638() {
-    s32 mode = D_8006AB10->unkE4;
+void ChaseCamera::cycleZoom() {
+    s32 mode = gGameSubContext->unkE4;
     if (mode == 18 || mode == 27) {
         return;
     }
@@ -393,7 +393,7 @@ void Unk_800B4F90::func_800D3638() {
     if (unk2B8 >= 8) {
         unk2B8 = 0;
     }
-    D_801274A0->func_800CEA3C((u8)unk2B8, (s8)mode);
+    gGameSettings->setCameraZoom((u8)unk2B8, (s8)mode);
     switch (unk2B8) {
         case 0:
             gear = 0;
@@ -418,51 +418,51 @@ void Unk_800B4F90::func_800D3638() {
             gear = 1;
             break;
     }
-    func_800D0B70(gear);
+    applyZoomPreset(gear);
 }
 
 INCLUDE_RODATA("src/seg2/tu_98F50", D_800B5288);
 
-void Unk_800B4F90::func_800D3714(Vec3f* out) {
+void ChaseCamera::func_800D3714(Vec3f* out) {
     *out = unk270;
 }
 
-void Unk_800B4F90::func_800D3734(Vec3f* v) {
+void ChaseCamera::func_800D3734(Vec3f* v) {
     unk270 = *v;
 }
 
-void Unk_800B4F90::func_800D3754(Vec3f* v) {
+void ChaseCamera::func_800D3754(Vec3f* v) {
     unk448 = *v;
 }
 
-void Unk_800B4F90::func_800D3774(f32 value) {
+void ChaseCamera::func_800D3774(f32 value) {
     unk454 = value;
 }
 
-void Unk_800B4F90::func_800D377C(Vec3f* v) {
+void ChaseCamera::func_800D377C(Vec3f* v) {
     unk43C = *v;
 }
 
-void Unk_800B4F90::func_800D379C(f32 value) {
+void ChaseCamera::addSpringVelocity(f32 value) {
     springVel += value;
 }
 
-s32 Unk_800B4F90::func_800D37B0() {
+s32 ChaseCamera::getZoomPreset() {
     return gear;
 }
 
-void Unk_800B4F90::func_800D37BC(f32 value) {
+void ChaseCamera::func_800D37BC(f32 value) {
     unk2A0 = value;
 }
 
-void Unk_800B4F90::func_800D37C4() {
+void ChaseCamera::func_800D37C4() {
     unk2D8 = 0;
 }
 
-void Unk_800B4F90::func_800D37CC() {
+void ChaseCamera::func_800D37CC() {
     unk2D8 = 1;
 }
 
-Unk_800B4F90* func_800D37D8() {
-    return D_8012765C;
+ChaseCamera* ChaseCamera_GetInstance() {
+    return gChaseCamera;
 }

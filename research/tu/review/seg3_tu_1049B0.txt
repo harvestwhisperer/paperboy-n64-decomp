@@ -1,50 +1,50 @@
 # src/seg3/tu_1049B0  us rom 1049B0-107564  vram 8013C680-8013F234  45 functions
 # rodata: 192 labels 8012BBB0-8012C530
 # data: 2 labels 801482A0-80148320
-# table _vt.12Unk_8012C2B0 (tu_1049B0, 76 ptrs): _._12Unk_8012C2B0 func_8013EC14 func_8013E7DC func_8013E298 func_8013F15C func_8013E958 func_8013EBB4 func_8013F22C func_8013F224 func_8013F214 func_8013F21C func_8013F20C func_8013F1F4 func_8013F1EC func_8013F204 func_8013F1FC func_8013F1E4 func_8013F1DC func_8013F1D4 func_8013F1CC  + elsewhere tu_AFA30:2 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
+# table _vt.14UiRoundResults (tu_1049B0, 76 ptrs): _._14UiRoundResults release__14UiRoundResults advance__14UiRoundResultsl render__14UiRoundResults reset__14UiRoundResults focusIn__14UiRoundResults focusOut__14UiRoundResults select__14UiRoundResults pressRight__14UiRoundResults releaseRight__14UiRoundResults pressLeft__14UiRoundResults releaseLeft__14UiRoundResults pressUp__14UiRoundResults releaseUp__14UiRoundResults pressDown__14UiRoundResults releaseDown__14UiRoundResults func_8013F1E4 func_8013F1DC func_8013F1D4 func_8013F1CC  + elsewhere tu_AFA30:2 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_8013C680 | 8013C680 | 0x1FC | - | func_8013E298 func_8013EFBC | - | - | tu_94390 tu_A80B0 tu_BFF50 tu_E2C0 | 3: PAPR | -; shared 3 | - | -
-no | func_8013C87C | 8013C87C | 0x24C | - | func_8013E298 func_8013EFBC | - | func_8013CAC8 | sprintf tu_94390 tu_BFF50 tu_DBE20 | 12: YOU GOT %d OF %d | -; shared 2 | - | -
-no | func_8013CAC8 | 8013CAC8 | 0x1AC | - | func_8013C87C func_8013E298 | - | - | sprintf tu_DBE20 | 5: SECRET CODE: %s | D_801482A4; shared 4 | - | -
-no | func_8013CC74 | 8013CC74 | 0x400 | - | func_8013E298 func_8013EFBC | - | - | sprintf tu_8EB0 tu_94390 tu_BFF50 tu_DBE20 | 28: NEW LEVEL! || You've earned  || %d || New || neighborhood open || New Boss | -; shared 4 | - | -
-no | func_8013D074 | 8013D074 | 0x130 | - | func_8013DFEC | - | - | sprintf tu_94390 tu_DBE20 | 9: You finished with %d || second remaining || seconds remaining | -; shared 3 | - | -
-no | func_8013D1A4 | 8013D1A4 | 0x1C4 | - | func_8013DFEC | - | - | sprintf tu_94390 tu_DBE20 | 12: FIREFLIES || BRAINS || FROGS || You got all of || the %s || You got %d of %d | -; shared 2 | - | -
-no | func_8013D368 | 8013D368 | 0x1E8 | - | func_8013DFEC | - | - | sprintf tu_94390 tu_DBE20 | 12: ANIMALS || ZOMBIES || ALIENS || You hit all || of the %s || You hit %d of %d | -; shared 2 | - | -
-ro-no ro:shared D_8012BC2C da:order | func_8013D550 | 8013D550 | 0x5EC | - | func_8013DFEC | - | - | cosf tu_DBE20 | 59: Congratulations! || You Beat the monster! || You Win! Now Play || Medium or Hard For || more exciting levels! || You have not yet | -; shared 3 | - | -
-no | func_8013DB3C | 8013DB3C | 0x4B0 | - | func_8013DFEC | - | - | sprintf tu_94390 tu_BFF50 tu_DBE20 | 29: Almost there, || Not bad! || Good Job! || Congratulations || you didn't get a medal, || Better luck next time | -; shared 2 | - | -
-no | func_8013DFEC | 8013DFEC | 0x2AC | - | func_8013E298 | - | func_8013D074 func_8013D1A4 func_8013D368 func_8013D550 func_8013DB3C | sprintf tu_94390 tu_BFF50 tu_DBE20 | 14: BONUS || FINAL ||  | -; shared 2 | - | -
-no | func_8013E298 | 8013E298 | 0x1E0 | - | - | tbl:_vt.12Unk_8012C2B0 | func_8013C680 func_8013C87C func_8013CAC8 func_8013CC74 func_8013DFEC func_8013EEA4 | libc tu_94390 tu_DBE20 | 5: A:GO | D_801482A0; shared 5 | - | -
-no | func_8013E478 | 8013E478 | 0x138 | - | func_8013E5B0 | - | - | tu_8EB0 | 0 | D_801482A0; shared 2 | - | -
-ro-no ro:shared D_8012BD04 da:shared D_801482A0 | func_8013E5B0 | 8013E5B0 | 0x22C | - | func_8013E7DC | - | func_8013E478 func_8013ECE0 | tu_A2C70 tu_A80B0 | 0 | D_801482A0; shared 2 | - | -
-no | func_8013E7DC | 8013E7DC | 0x17C | - | - | tbl:_vt.12Unk_8012C2B0 | func_8013E5B0 | tu_94390 tu_A2C70 tu_A80B0 | 3 | D_801482A0; shared 4 | - | -
-no | func_8013E958 | 8013E958 | 0x130 | - | - | tbl:_vt.12Unk_8012C2B0 | - | tu_9FDA0 tu_A80B0 tu_AFA30 | 0 | D_801482A0; shared 4 | - | -
-no | func_8013EA88 | 8013EA88 | 0x12C | - | - | tu_85BC0:1 | - | tu_8EB0 | 0 | D_801482A0; shared 2 | - | -
-no | func_8013EBB4 | 8013EBB4 | 0x8 | - | - | tbl:_vt.12Unk_8012C2B0 | - | - | 0 | - | - | -
-no | _._12Unk_8012C2B0 | 8013EBBC | 0x24 | - | - | tbl:_vt.12Unk_8012C2B0 | - | tu_AFA30 | 1 | - | - | -
-ro-no ro:shared D_8012BD04 da:shared D_801482A0 | __12Unk_8012C2B0 | 8013EBE0 | 0x34 | - | - | tu_A2C70:1 | - | tu_AFA30 | 1 | - | - | -
-no | func_8013EC14 | 8013EC14 | 0x1C | - | - | tbl:_vt.12Unk_8012C2B0 | - | tu_AFA30 | 0 | - | - | 12: tu_102110 tu_103130 tu_103CB0 tu_9F5C0 tu_9F7C0 tu_AEDE0
-ro-no ro:shared D_8012BD04 da:shared D_801482A0 | func_8013EC30 | 8013EC30 | 0xB0 | - | - | - | - | tu_94390 | 3 | - | - | -
-ro-no ro:shared D_8012BD04 da:shared D_801482A0 | func_8013ECE0 | 8013ECE0 | 0x64 | - | func_8013E5B0 func_8013ED44 | - | - | - | 0 | - | - | -
-no | func_8013ED44 | 8013ED44 | 0xA8 | - | - | - | func_8013ECE0 | tu_A80B0 | 0 | -; shared 1 | - | -
-no | func_8013EDEC | 8013EDEC | 0x60 | - | - | - | - | - | 0 | -; shared 1 | - | -
-no | func_8013EE4C | 8013EE4C | 0x58 | - | - | - | - | - | 0 | -; shared 1 | - | -
-no | func_8013EEA4 | 8013EEA4 | 0x70 | - | func_8013E298 func_8013EFBC | - | - | tu_A80B0 | 0 | -; shared 1 | - | -
-no | func_8013EF14 | 8013EF14 | 0xA0 | - | - | - | - | sprintf tu_94390 tu_DBE20 | 5 | -; shared 1 | - | -
+START | drawSubscriberHits__14UiRoundResultsl | 8013C680 | 0x1FC | - | render__14UiRoundResults drawStep__14UiRoundResults | - | - | tu_94390 tu_A80B0 tu_BFF50 tu_E2C0 | 3: PAPR | -; shared 3 | - | -
+no | drawRating__14UiRoundResults | 8013C87C | 0x24C | - | render__14UiRoundResults drawStep__14UiRoundResults | - | drawSecretCode__14UiRoundResults | sprintf tu_94390 tu_BFF50 tu_DBE20 | 12: YOU GOT %d OF %d | -; shared 2 | - | -
+no | drawSecretCode__14UiRoundResults | 8013CAC8 | 0x1AC | - | drawRating__14UiRoundResults render__14UiRoundResults | - | - | sprintf tu_DBE20 | 5: SECRET CODE: %s | gSecretCodes; shared 4 | - | -
+no | drawUnlocks__14UiRoundResults | 8013CC74 | 0x400 | - | render__14UiRoundResults drawStep__14UiRoundResults | - | - | sprintf tu_8EB0 tu_94390 tu_BFF50 tu_DBE20 | 28: NEW LEVEL! || You've earned  || %d || New || neighborhood open || New Boss | -; shared 4 | - | -
+no | drawTimeRemaining__14UiRoundResults | 8013D074 | 0x130 | - | drawLevelResults__14UiRoundResults | - | - | sprintf tu_94390 tu_DBE20 | 9: You finished with %d || second remaining || seconds remaining | -; shared 3 | - | -
+no | drawCollected__14UiRoundResults | 8013D1A4 | 0x1C4 | - | drawLevelResults__14UiRoundResults | - | - | sprintf tu_94390 tu_DBE20 | 12: FIREFLIES || BRAINS || FROGS || You got all of || the %s || You got %d of %d | -; shared 2 | - | -
+no | drawHitTally__14UiRoundResults | 8013D368 | 0x1E8 | - | drawLevelResults__14UiRoundResults | - | - | sprintf tu_94390 tu_DBE20 | 12: ANIMALS || ZOMBIES || ALIENS || You hit all || of the %s || You hit %d of %d | -; shared 2 | - | -
+ro-no ro:shared D_8012BC2C da:order | drawBossOutcome__14UiRoundResults | 8013D550 | 0x5EC | - | drawLevelResults__14UiRoundResults | - | - | cosf tu_DBE20 | 59: Congratulations! || You Beat the monster! || You Win! Now Play || Medium or Hard For || more exciting levels! || You have not yet | -; shared 3 | - | -
+no | drawMedalResult__14UiRoundResults | 8013DB3C | 0x4B0 | - | drawLevelResults__14UiRoundResults | - | - | sprintf tu_94390 tu_BFF50 tu_DBE20 | 29: Almost there, || Not bad! || Good Job! || Congratulations || you didn't get a medal, || Better luck next time | -; shared 2 | - | -
+no | drawLevelResults__14UiRoundResults | 8013DFEC | 0x2AC | - | render__14UiRoundResults | - | drawTimeRemaining__14UiRoundResults drawCollected__14UiRoundResults drawHitTally__14UiRoundResults drawBossOutcome__14UiRoundResults drawMedalResult__14UiRoundResults | sprintf tu_94390 tu_BFF50 tu_DBE20 | 14: BONUS || FINAL ||  | -; shared 2 | - | -
+no | render__14UiRoundResults | 8013E298 | 0x1E0 | - | - | tbl:_vt.14UiRoundResults | drawSubscriberHits__14UiRoundResultsl drawRating__14UiRoundResults drawSecretCode__14UiRoundResults drawUnlocks__14UiRoundResults drawLevelResults__14UiRoundResults drawMap__14UiRoundResults | libc tu_94390 tu_DBE20 | 5: A:GO | gResultsStep; shared 5 | - | -
+no | tickStepTimer__14UiRoundResultsl | 8013E478 | 0x138 | - | runStep__14UiRoundResultsl | - | - | tu_8EB0 | 0 | gResultsStep; shared 2 | - | -
+ro-no ro:shared D_8012BD04 da:shared gResultsStep | runStep__14UiRoundResultsl | 8013E5B0 | 0x22C | - | advance__14UiRoundResultsl | - | tickStepTimer__14UiRoundResultsl countMissedHouses__14UiRoundResults | tu_A2C70 tu_A80B0 | 0 | gResultsStep; shared 2 | - | -
+no | advance__14UiRoundResultsl | 8013E7DC | 0x17C | - | - | tbl:_vt.14UiRoundResults | runStep__14UiRoundResultsl | tu_94390 tu_A2C70 tu_A80B0 | 3 | gResultsStep; shared 4 | - | -
+no | focusIn__14UiRoundResults | 8013E958 | 0x130 | - | - | tbl:_vt.14UiRoundResults | - | tu_9FDA0 tu_A80B0 tu_AFA30 | 0 | gResultsStep; shared 4 | - | -
+no | advanceStep__14UiRoundResults | 8013EA88 | 0x12C | - | - | tu_85BC0:1 | - | tu_8EB0 | 0 | gResultsStep; shared 2 | - | -
+no | focusOut__14UiRoundResults | 8013EBB4 | 0x8 | - | - | tbl:_vt.14UiRoundResults | - | - | 0 | - | - | -
+no | _._14UiRoundResults | 8013EBBC | 0x24 | - | - | tbl:_vt.14UiRoundResults | - | tu_AFA30 | 1 | - | - | -
+ro-no ro:shared D_8012BD04 da:shared gResultsStep | __14UiRoundResults | 8013EBE0 | 0x34 | - | - | tu_A2C70:1 | - | tu_AFA30 | 1 | - | - | -
+no | release__14UiRoundResults | 8013EC14 | 0x1C | - | - | tbl:_vt.14UiRoundResults | - | tu_AFA30 | 0 | - | - | 12: tu_102110 tu_103130 tu_103CB0 tu_9F5C0 tu_9F7C0 tu_AEDE0
+ro-no ro:shared D_8012BD04 da:shared gResultsStep | animateMedal__14UiRoundResultsl | 8013EC30 | 0xB0 | - | - | - | - | tu_94390 | 3 | - | - | -
+ro-no ro:shared D_8012BD04 da:shared gResultsStep | countMissedHouses__14UiRoundResults | 8013ECE0 | 0x64 | - | runStep__14UiRoundResultsl countMapHits__14UiRoundResults | - | - | - | 0 | - | - | -
+no | countMapHits__14UiRoundResults | 8013ED44 | 0xA8 | - | - | - | countMissedHouses__14UiRoundResults | tu_A80B0 | 0 | -; shared 1 | - | -
+no | startHouseCount__14UiRoundResults | 8013EDEC | 0x60 | - | - | - | - | - | 0 | -; shared 1 | - | -
+no | updateHouseCount__14UiRoundResults | 8013EE4C | 0x58 | - | - | - | - | - | 0 | -; shared 1 | - | -
+no | drawMap__14UiRoundResults | 8013EEA4 | 0x70 | - | render__14UiRoundResults drawStep__14UiRoundResults | - | - | tu_A80B0 | 0 | -; shared 1 | - | -
+no | drawPoints__14UiRoundResults | 8013EF14 | 0xA0 | - | - | - | - | sprintf tu_94390 tu_DBE20 | 5 | -; shared 1 | - | -
 no | func_8013EFB4 | 8013EFB4 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | func_8013EFBC | 8013EFBC | 0x8C | - | - | - | func_8013C680 func_8013C87C func_8013CC74 func_8013EEA4 | - | 0 | D_801482A0 | - | -
-no | func_8013F048 | 8013F048 | 0x74 | - | - | - | - | - | 0 | -; shared 1 | - | -
-no | func_8013F0BC | 8013F0BC | 0xA0 | - | - | - | - | - | 0 | -; shared 1 | - | -
-no | func_8013F15C | 8013F15C | 0x70 | - | - | tbl:_vt.12Unk_8012C2B0 | - | tu_AFA30 | 0 | D_801482A0 | - | -
-no | func_8013F1CC | 8013F1CC | 0x8 | - | - | tbl:_vt.12Unk_8012C2B0 | - | - | 0 | - | - | -
-no | func_8013F1D4 | 8013F1D4 | 0x8 | - | - | tbl:_vt.12Unk_8012C2B0 | - | - | 0 | - | - | -
-no | func_8013F1DC | 8013F1DC | 0x8 | - | - | tbl:_vt.12Unk_8012C2B0 | - | - | 0 | - | - | -
-no | func_8013F1E4 | 8013F1E4 | 0x8 | - | - | tbl:_vt.12Unk_8012C2B0 | - | - | 0 | - | - | -
-no | func_8013F1EC | 8013F1EC | 0x8 | - | - | tbl:_vt.12Unk_8012C2B0 | - | - | 0 | - | - | -
-no | func_8013F1F4 | 8013F1F4 | 0x8 | - | - | tbl:_vt.12Unk_8012C2B0 | - | - | 0 | - | - | -
-no | func_8013F1FC | 8013F1FC | 0x8 | - | - | tbl:_vt.12Unk_8012C2B0 | - | - | 0 | - | - | -
-no | func_8013F204 | 8013F204 | 0x8 | - | - | tbl:_vt.12Unk_8012C2B0 | - | - | 0 | - | - | -
-no | func_8013F20C | 8013F20C | 0x8 | - | - | tbl:_vt.12Unk_8012C2B0 | - | - | 0 | - | - | -
-no | func_8013F214 | 8013F214 | 0x8 | - | - | tbl:_vt.12Unk_8012C2B0 | - | - | 0 | - | - | -
-no | func_8013F21C | 8013F21C | 0x8 | - | - | tbl:_vt.12Unk_8012C2B0 | - | - | 0 | - | - | -
-no | func_8013F224 | 8013F224 | 0x8 | - | - | tbl:_vt.12Unk_8012C2B0 | - | - | 0 | - | - | -
-no | func_8013F22C | 8013F22C | 0x8 | - | - | tbl:_vt.12Unk_8012C2B0 | - | - | 0 | - | - | -
+no | drawStep__14UiRoundResults | 8013EFBC | 0x8C | - | - | - | drawSubscriberHits__14UiRoundResultsl drawRating__14UiRoundResults drawUnlocks__14UiRoundResults drawMap__14UiRoundResults | - | 0 | gResultsStep | - | -
+no | updateHitCount__14UiRoundResults | 8013F048 | 0x74 | - | - | - | - | - | 0 | -; shared 1 | - | -
+no | updateSubscriberCount__14UiRoundResults | 8013F0BC | 0xA0 | - | - | - | - | - | 0 | -; shared 1 | - | -
+no | reset__14UiRoundResults | 8013F15C | 0x70 | - | - | tbl:_vt.14UiRoundResults | - | tu_AFA30 | 0 | gResultsStep | - | -
+no | func_8013F1CC | 8013F1CC | 0x8 | - | - | tbl:_vt.14UiRoundResults | - | - | 0 | - | - | -
+no | func_8013F1D4 | 8013F1D4 | 0x8 | - | - | tbl:_vt.14UiRoundResults | - | - | 0 | - | - | -
+no | func_8013F1DC | 8013F1DC | 0x8 | - | - | tbl:_vt.14UiRoundResults | - | - | 0 | - | - | -
+no | func_8013F1E4 | 8013F1E4 | 0x8 | - | - | tbl:_vt.14UiRoundResults | - | - | 0 | - | - | -
+no | releaseUp__14UiRoundResults | 8013F1EC | 0x8 | - | - | tbl:_vt.14UiRoundResults | - | - | 0 | - | - | -
+no | pressUp__14UiRoundResults | 8013F1F4 | 0x8 | - | - | tbl:_vt.14UiRoundResults | - | - | 0 | - | - | -
+no | releaseDown__14UiRoundResults | 8013F1FC | 0x8 | - | - | tbl:_vt.14UiRoundResults | - | - | 0 | - | - | -
+no | pressDown__14UiRoundResults | 8013F204 | 0x8 | - | - | tbl:_vt.14UiRoundResults | - | - | 0 | - | - | -
+no | releaseLeft__14UiRoundResults | 8013F20C | 0x8 | - | - | tbl:_vt.14UiRoundResults | - | - | 0 | - | - | -
+no | releaseRight__14UiRoundResults | 8013F214 | 0x8 | - | - | tbl:_vt.14UiRoundResults | - | - | 0 | - | - | -
+no | pressLeft__14UiRoundResults | 8013F21C | 0x8 | - | - | tbl:_vt.14UiRoundResults | - | - | 0 | - | - | -
+no | pressRight__14UiRoundResults | 8013F224 | 0x8 | - | - | tbl:_vt.14UiRoundResults | - | - | 0 | - | - | -
+no | select__14UiRoundResults | 8013F22C | 0x8 | - | - | tbl:_vt.14UiRoundResults | - | - | 0 | - | - | -

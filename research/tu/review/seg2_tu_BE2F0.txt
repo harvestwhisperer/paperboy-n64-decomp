@@ -1,62 +1,62 @@
 # src/seg2/tu_BE2F0  us rom BE2F0-BFF48  vram 800F5F10-800F7B68  59 functions
 # rodata: 2 labels 800B8B60-800B8B70
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_800F5F10 | 800F5F10 | 0x2C | - | - | - | func_800F6EE0 | - | 0 | -; shared 1 | - | -
-no | func_800F5F3C | 800F5F3C | 0x94 | - | func_800F6F38 | - | - | tu_DD50 | 0 | - | - | -
-open ro:- da:- | func_800F5FD0 | 800F5FD0 | 0x70 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_800F6040 | 800F6040 | 0x7C | - | - | - | - | - | 0 | - | - | -
-no | func_800F60BC | 800F60BC | 0x14 | - | func_800F7508 | - | - | - | 0 | - | - | -
-open ro:- da:- | func_800F60D0 | 800F60D0 | 0x74 | - | - | tu_8F360:1 | - | _op_vdel _op_vnew libc string | 0 | - | - | -
-no | func_800F6144 | 800F6144 | 0x18 | - | - | tu_CA860:1 | - | - | 0 | - | - | -
-no | func_800F615C | 800F615C | 0xA4 | - | func_800F6898 func_800F6FD8 func_800F7114 func_800F727C | - | - | tu_C2F00 | 0 | -; shared 1 | - | -
-open ro:- da:- | func_800F6200 | 800F6200 | 0x5C | - | - | tu_C2F00:1 | - | tu_C2F00 | 0 | - | - | -
-no | func_800F625C | 800F625C | 0x5C | - | - | tu_C2F00:1 | - | tu_C2F00 | 0 | - | - | -
-no | func_800F62B8 | 800F62B8 | 0xB0 | - | - | tu_C2F00:1 | - | tu_C2F00 | 0 | -; shared 2 | - | -
-no | func_800F6368 | 800F6368 | 0x34 | - | - | - | - | - | 0 | -; shared 1 | - | -
-no | func_800F639C | 800F639C | 0x4C | - | - | - | - | - | 0 | - | - | -
-no | func_800F63E8 | 800F63E8 | 0x98 | - | func_800F6898 | - | - | tu_C2F00 | 0 | - | - | -
-open ro:- da:- | func_800F6480 | 800F6480 | 0x68 | - | - | - | - | tu_C2F00 | 0 | - | - | -
-no | func_800F64E8 | 800F64E8 | 0x58 | - | - | - | - | tu_C2F00 | 0 | - | - | -
-open ro:- da:- | func_800F6540 | 800F6540 | 0xB8 | - | func_800F7508 func_800F7708 | - | - | tu_C2F00 | 0 | -; shared 1 | - | -
-no | func_800F65F8 | 800F65F8 | 0xA0 | - | func_800F75D8 | - | - | string tu_C2F00 | 0 | -; shared 1 | - | -
-no | func_800F6698 | 800F6698 | 0xE4 | - | - | tu_8F360:1 | - | _op_vdel _op_vnew string tu_DD50 | 0 | - | - | -
-no | func_800F677C | 800F677C | 0x90 | - | func_800F7508 func_800F7628 | - | - | string | 0 | -; shared 1 | - | -
-no | func_800F680C | 800F680C | 0x8C | - | func_800F77AC | - | - | _op_vdel | 0 | - | - | -
-no | func_800F6898 | 800F6898 | 0xDC | - | func_800F7800 | - | func_800F615C func_800F63E8 func_800F7628 | tu_BCFA0 | 0 | -; shared 2 | - | -
-no | func_800F6974 | 800F6974 | 0x8 | - | func_800F785C | - | - | - | 0 | - | - | -
-no | _._18Unk_800F79A8_Entry | 800F697C | 0x50 | - | _._12Unk_800F79A8 | - | - | _op_vdel tu_4BF70 | 0 | - | - | -
-no | func_800F69CC | 800F69CC | 0x64 | - | __12Unk_800F79A8 | - | - | - | 0 | - | - | -
-open ro:- da:- | func_800F6A30 | 800F6A30 | 0x170 | - | func_800F6D74 func_800F7114 func_800F71BC func_800F727C | tu_94AA0:5 tu_97030:2 tu_A1D70:1 tu_A80B0:1 tu_BA380:2 tu_C2F00:1 | - | - | 0 | - | - | -
-open ro:- da:- | func_800F6BA0 | 800F6BA0 | 0x1D4 | - | func_800F74A4 | - | - | - | 0 | -; shared 1 | - | -
-no | func_800F6D74 | 800F6D74 | 0x150 | - | - | tu_94AA0:1 | func_800F6A30 func_800F6FD8 func_800F7054 | - | 0 | -; shared 1 | - | -
-no | func_800F6EC4 | 800F6EC4 | 0xC | - | - | tu_8F7D0:1 | - | - | 0 | - | - | -
-open ro:- da:- | func_800F6ED0 | 800F6ED0 | 0x10 | - | - | tu_97030:1 | - | - | 0 | - | - | -
-open ro:- da:- | func_800F6EE0 | 800F6EE0 | 0x58 | - | func_800F5F10 | - | - | - | 0 | - | - | -
-no | func_800F6F38 | 800F6F38 | 0xA0 | - | - | tu_BA380:1 | func_800F5F3C | - | 0 | - | - | -
-no | func_800F6FD8 | 800F6FD8 | 0x7C | - | func_800F6D74 | - | func_800F615C | - | 0 | -; shared 1 | - | -
-no | func_800F7054 | 800F7054 | 0x54 | - | func_800F6D74 | - | - | - | 0 | - | - | -
-no | func_800F70A8 | 800F70A8 | 0x6C | - | func_800F7800 | - | - | tu_BD9A0 | 0 | - | - | -
-no | func_800F7114 | 800F7114 | 0xA8 | - | func_800F727C | - | func_800F615C func_800F6A30 | - | 0 | - | - | -
-no | func_800F71BC | 800F71BC | 0xC0 | - | - | tu_94AA0:1 | func_800F6A30 | tu_8EB0 | 0 | -; shared 1 | - | -
-no | func_800F727C | 800F727C | 0xC8 | - | - | tu_94AA0:1 | func_800F615C func_800F6A30 func_800F7114 | tu_94AA0 | 0 | -; shared 2 | - | -
-no | func_800F7344 | 800F7344 | 0x160 | - | - | - | - | - | 0 | - | - | -
-no | func_800F74A4 | 800F74A4 | 0x64 | - | - | tu_A80B0:1 tu_FF910:1 | func_800F6BA0 | tu_94AA0 | 0 | -; shared 1 | - | -
-no | func_800F7508 | 800F7508 | 0xD0 | - | - | tu_C2F00:1 | func_800F60BC func_800F6540 func_800F677C | string tu_C2F00 | 0 | - | - | -
-no | func_800F75D8 | 800F75D8 | 0x50 | - | - | tu_C2F00:1 | func_800F65F8 | tu_BD9A0 tu_C2F00 | 0 | - | - | -
-no | func_800F7628 | 800F7628 | 0x50 | - | func_800F6898 | - | func_800F677C | tu_BD9A0 tu_C2F00 | 0 | - | - | -
-no | func_800F7678 | 800F7678 | 0x64 | - | - | tu_8F360:1 | - | - | 0 | - | - | -
-no | func_800F76DC | 800F76DC | 0x2C | - | func_800F7800 | tu_A80B0:5 tu_CA860:1 | - | - | 0 | - | - | -
-no | func_800F7708 | 800F7708 | 0x98 | - | - | - | func_800F6540 | string | 0 | - | - | -
-open ro:- da:- | func_800F77A0 | 800F77A0 | 0xC | - | - | tu_97030:1 tu_A2C70:1 | - | - | 0 | - | - | 1: tu_465A0
-no | func_800F77AC | 800F77AC | 0x54 | - | - | tu_94AA0:1 | func_800F680C | - | 0 | - | - | -
-open ro:- da:- | func_800F7800 | 800F7800 | 0x5C | - | - | tu_94AA0:1 | func_800F6898 func_800F70A8 func_800F76DC | - | 0 | - | - | -
-no | func_800F785C | 800F785C | 0xC8 | - | - | tu_94AA0:1 | func_800F6974 | libc tu_8F360 tu_DD50 | 2: levels\\ | - | - | -
-no | _._12Unk_800F79A8 | 800F7924 | 0x84 | - | - | tu_94AA0:1 | _._18Unk_800F79A8_Entry | tu_4BF70 | 0 | -; shared 1 | - | -
-no | __12Unk_800F79A8 | 800F79A8 | 0x98 | - | - | tu_94AA0:1 | func_800F69CC | - | 0 | -; shared 1 | - | -
-open ro:- da:- | _._12Unk_800F7A64 | 800F7A40 | 0x24 | - | - | tu_B38C0:1 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
-no | func_800F7A64 | 800F7A64 | 0x10 | - | - | tu_B38C0:1 | - | - | 0 | - | - | 1: tu_B3770
-no | func_800F7A74 | 800F7A74 | 0x38 | - | - | tu_B38C0:1 | - | _op_vdel | 0 | - | - | -
-no | func_800F7AAC | 800F7AAC | 0x3C | - | - | tu_B38C0:1 | - | - | 0 | - | - | -
-no | func_800F7AE8 | 800F7AE8 | 0x38 | - | - | tu_B38C0:1 | - | - | 0 | - | - | -
-open ro:- da:- | func_800F7B20 | 800F7B20 | 0x18 | - | - | tu_8D9F0:1 | - | - | 0 | - | - | 1: tu_B3770
-no | func_800F7B38 | 800F7B38 | 0x30 | - | - | tu_8D9F0:1 | - | _op_vnew | 0 | - | - | -
+START | Route_HouseIndex | 800F5F10 | 0x2C | - | - | - | indexOf__5RouteP5House | - | 0 | -; shared 1 | - | -
+no | hasKey__5HousePCcl | 800F5F3C | 0x94 | - | findHouse__5RoutePCcl | - | - | tu_DD50 | 0 | - | - | -
+open ro:- da:- | isShownToday__5Housel | 800F5FD0 | 0x70 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | isShownOnDay__5Housel | 800F6040 | 0x7C | - | - | - | - | - | 0 | - | - | -
+no | isHouseObject__5HouseP14ScriptedObject | 800F60BC | 0x14 | - | leaveHouse__5RouteP14ScriptedObject | - | - | - | 0 | - | - | -
+open ro:- da:- | setName__5HousePCc | 800F60D0 | 0x74 | - | - | tu_8F360:1 | - | _op_vdel _op_vnew libc string | 0 | - | - | -
+no | getObject__5Housel | 800F6144 | 0x18 | - | - | tu_CA860:1 | - | - | 0 | - | - | -
+no | setSubscriber__5HouseUl | 800F615C | 0xA4 | - | joinObjects__5House addSubscriber__5Route subscribeFirst__5RouteUc loadSubscriptions__5RouteP14LevelSlotFlags | - | - | tu_C2F00 | 0 | -; shared 1 | - | -
+open ro:- da:- | bigStunt__5House | 800F6200 | 0x5C | - | - | tu_C2F00:1 | - | tu_C2F00 | 0 | - | - | -
+no | stunt__5House | 800F625C | 0x5C | - | - | tu_C2F00:1 | - | tu_C2F00 | 0 | - | - | -
+no | damage__5House | 800F62B8 | 0xB0 | - | - | tu_C2F00:1 | - | tu_C2F00 | 0 | -; shared 2 | - | -
+no | playPlayerSound__5House | 800F6368 | 0x34 | - | - | - | - | - | 0 | -; shared 1 | - | -
+no | getRank__5Housel | 800F639C | 0x4C | - | - | - | - | - | 0 | - | - | -
+no | setObjectsVar__5HouselSc | 800F63E8 | 0x98 | - | joinObjects__5House | - | - | tu_C2F00 | 0 | - | - | -
+open ro:- da:- | sendEvent__5Housel | 800F6480 | 0x68 | - | - | - | - | tu_C2F00 | 0 | - | - | -
+no | applyMaterials__5House | 800F64E8 | 0x58 | - | - | - | - | tu_C2F00 | 0 | - | - | -
+open ro:- da:- | clear__5House | 800F6540 | 0xB8 | - | leaveHouse__5RouteP14ScriptedObject removeHouse__5RouteP5House | - | - | tu_C2F00 | 0 | -; shared 1 | - | -
+no | removeChild__5HouseP14ScriptedObject | 800F65F8 | 0xA0 | - | attachChild__5RouteP5HouseP10GameObject | - | - | string tu_C2F00 | 0 | -; shared 1 | - | -
+no | addKey__5HousePCcl | 800F6698 | 0xE4 | - | - | tu_8F360:1 | - | _op_vdel _op_vnew string tu_DD50 | 0 | - | - | -
+no | removeObject__5HouseP14ScriptedObject | 800F677C | 0x90 | - | leaveHouse__5RouteP14ScriptedObject attachObject__5RouteP5HouseP14ScriptedObject | - | - | string | 0 | -; shared 1 | - | -
+no | freeLists__5House | 800F680C | 0x8C | - | clear__5Route | - | - | _op_vdel | 0 | - | - | -
+no | joinObjects__5House | 800F6898 | 0xDC | - | joinAll__5Route | - | setSubscriber__5HouseUl setObjectsVar__5HouselSc attachObject__5RouteP5HouseP14ScriptedObject | tu_BCFA0 | 0 | -; shared 2 | - | -
+no | func_800F6974 | 800F6974 | 0x8 | - | load__5RoutePCc | - | - | - | 0 | - | - | -
+no | _._5House | 800F697C | 0x50 | - | _._5Route | - | - | _op_vdel tu_4BF70 | 0 | - | - | -
+no | __5House | 800F69CC | 0x64 | - | __5Route | - | - | - | 0 | - | - | -
+open ro:- da:- | updateStats__5Route | 800F6A30 | 0x170 | - | finish__5Route subscribeFirst__5RouteUc saveSubscriptions__5RouteP14LevelSlotFlags loadSubscriptions__5RouteP14LevelSlotFlags | tu_94AA0:5 tu_97030:2 tu_A1D70:1 tu_A80B0:1 tu_BA380:2 tu_C2F00:1 | - | - | 0 | - | - | -
+open ro:- da:- | restoreSaved__5RouteUcP14LevelSlotFlags | 800F6BA0 | 0x1D4 | - | initFromSave__5RouteP14LevelSlotFlagsl | - | - | - | 0 | -; shared 1 | - | -
+no | finish__5Route | 800F6D74 | 0x150 | - | - | tu_94AA0:1 | updateStats__5Route addSubscriber__5Route hasSubscriber__5Route | - | 0 | -; shared 1 | - | -
+no | setThreshold__5RoutelSc | 800F6EC4 | 0xC | - | - | tu_8F7D0:1 | - | - | 0 | - | - | -
+open ro:- da:- | getThreshold__5Routel | 800F6ED0 | 0x10 | - | - | tu_97030:1 | - | - | 0 | - | - | -
+open ro:- da:- | indexOf__5RouteP5House | 800F6EE0 | 0x58 | - | Route_HouseIndex | - | - | - | 0 | - | - | -
+no | findHouse__5RoutePCcl | 800F6F38 | 0xA0 | - | - | tu_BA380:1 | hasKey__5HousePCcl | - | 0 | - | - | -
+no | addSubscriber__5Route | 800F6FD8 | 0x7C | - | finish__5Route | - | setSubscriber__5HouseUl | - | 0 | -; shared 1 | - | -
+no | hasSubscriber__5Route | 800F7054 | 0x54 | - | finish__5Route | - | - | - | 0 | - | - | -
+no | hideNotToday__5Route | 800F70A8 | 0x6C | - | joinAll__5Route | - | - | tu_BD9A0 | 0 | - | - | -
+no | subscribeFirst__5RouteUc | 800F7114 | 0xA8 | - | loadSubscriptions__5RouteP14LevelSlotFlags | - | setSubscriber__5HouseUl updateStats__5Route | - | 0 | - | - | -
+no | saveSubscriptions__5RouteP14LevelSlotFlags | 800F71BC | 0xC0 | - | - | tu_94AA0:1 | updateStats__5Route | tu_8EB0 | 0 | -; shared 1 | - | -
+no | loadSubscriptions__5RouteP14LevelSlotFlags | 800F727C | 0xC8 | - | - | tu_94AA0:1 | setSubscriber__5HouseUl updateStats__5Route subscribeFirst__5RouteUc | tu_94AA0 | 0 | -; shared 2 | - | -
+no | statsFromSave__5RoutelP14LevelSlotFlags | 800F7344 | 0x160 | - | - | - | - | - | 0 | - | - | -
+no | initFromSave__5RouteP14LevelSlotFlagsl | 800F74A4 | 0x64 | - | - | tu_A80B0:1 tu_FF910:1 | restoreSaved__5RouteUcP14LevelSlotFlags | tu_94AA0 | 0 | -; shared 1 | - | -
+no | leaveHouse__5RouteP14ScriptedObject | 800F7508 | 0xD0 | - | - | tu_C2F00:1 | isHouseObject__5HouseP14ScriptedObject clear__5House removeObject__5HouseP14ScriptedObject | string tu_C2F00 | 0 | - | - | -
+no | attachChild__5RouteP5HouseP10GameObject | 800F75D8 | 0x50 | - | - | tu_C2F00:1 | removeChild__5HouseP14ScriptedObject | tu_BD9A0 tu_C2F00 | 0 | - | - | -
+no | attachObject__5RouteP5HouseP14ScriptedObject | 800F7628 | 0x50 | - | joinObjects__5House | - | removeObject__5HouseP14ScriptedObject | tu_BD9A0 tu_C2F00 | 0 | - | - | -
+no | addHouse__5Route | 800F7678 | 0x64 | - | - | tu_8F360:1 | - | - | 0 | - | - | -
+no | getHouse__5RouteUc | 800F76DC | 0x2C | - | joinAll__5Route | tu_A80B0:5 tu_CA860:1 | - | - | 0 | - | - | -
+no | removeHouse__5RouteP5House | 800F7708 | 0x98 | - | - | - | clear__5House | string | 0 | - | - | -
+open ro:- da:- | getCount__5Route | 800F77A0 | 0xC | - | - | tu_97030:1 tu_A2C70:1 | - | - | 0 | - | - | 1: tu_465A0
+no | clear__5Route | 800F77AC | 0x54 | - | - | tu_94AA0:1 | freeLists__5House | - | 0 | - | - | -
+open ro:- da:- | joinAll__5Route | 800F7800 | 0x5C | - | - | tu_94AA0:1 | joinObjects__5House hideNotToday__5Route getHouse__5RouteUc | - | 0 | - | - | -
+no | load__5RoutePCc | 800F785C | 0xC8 | - | - | tu_94AA0:1 | func_800F6974 | libc tu_8F360 tu_DD50 | 2: levels\\ | - | - | -
+no | _._5Route | 800F7924 | 0x84 | - | - | tu_94AA0:1 | _._5House | tu_4BF70 | 0 | -; shared 1 | - | -
+no | __5Route | 800F79A8 | 0x98 | - | - | tu_94AA0:1 | __5House | - | 0 | -; shared 1 | - | -
+open ro:- da:- | _._7ByteSet | 800F7A40 | 0x24 | - | - | tu_B38C0:1 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
+no | __7ByteSet | 800F7A64 | 0x10 | - | - | tu_B38C0:1 | - | - | 0 | - | - | 1: tu_B3770
+no | clear__7ByteSet | 800F7A74 | 0x38 | - | - | tu_B38C0:1 | - | _op_vdel | 0 | - | - | -
+no | contains__7ByteSetl | 800F7AAC | 0x3C | - | - | tu_B38C0:1 | - | - | 0 | - | - | -
+no | indexOf__7ByteSetl | 800F7AE8 | 0x38 | - | - | tu_B38C0:1 | - | - | 0 | - | - | -
+open ro:- da:- | setAt__7ByteSetScSc | 800F7B20 | 0x18 | - | - | tu_8D9F0:1 | - | - | 0 | - | - | 1: tu_B3770
+no | alloc__7ByteSetl | 800F7B38 | 0x30 | - | - | tu_8D9F0:1 | - | _op_vnew | 0 | - | - | -

@@ -1,56 +1,56 @@
 # src/seg2/tu_98F50  us rom 98F50-9BBC8  vram 800D0B70-800D37E8  51 functions
 # rodata: 107 labels 800B4DE0-800B5290
 # data: 7 labels 80127540-80127660
-# table _vt.12Unk_800B4F90 (tu_98F50, 78 ptrs): _._12Unk_800B4F90 func_800D30E8 func_800D2FF0 func_800D268C func_800D3474 func_800D351C func_800D2FE0 func_800D2FD8 func_800D2FC8 func_800D2FC0 func_800D2FB0 func_800D2FA8 func_800D2F98 func_800D2F90 func_800D2F80 func_800D2F78 func_800D2F68 func_800D2F60 func_800D2F50 func_800D2F48 func_800D2F38 func_800D2F30  + elsewhere tu_984C0:2 tu_BFF50:18 tu_C2F00:17 tu_EA5D0:19
+# table _vt.11ChaseCamera (tu_98F50, 78 ptrs): _._11ChaseCamera render__11ChaseCamera moveTo__11ChaseCameraP5Vec3fl updateCamera__11ChaseCamerall setTurnInput__11ChaseCameralffl setCamera__11ChaseCameraP13GolCameraBase strafePlus__11ChaseCamera strafePlusOff__11ChaseCamera strafeMinus__11ChaseCamera strafeMinusOff__11ChaseCamera liftPlus__11ChaseCamera liftPlusOff__11ChaseCamera liftMinus__11ChaseCamera liftMinusOff__11ChaseCamera advancePlus__11ChaseCamera advancePlusOff__11ChaseCamera advanceMinus__11ChaseCamera advanceMinusOff__11ChaseCamera glidePlus__11ChaseCamera glidePlusOff__11ChaseCamera glideMinus__11ChaseCamera glideMinusOff__11ChaseCamera  + elsewhere tu_984C0:2 tu_BFF50:18 tu_C2F00:17 tu_EA5D0:19
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_800D0B70 | 800D0B70 | 0xD8 | - | __12Unk_800B4F90 func_800D11D0 func_800D268C func_800D35B8 func_800D3638 | tu_97030:1 | - | tu_984C0 | 1 | D_80127540; shared 1 | - | -
-no | __12Unk_800B4F90 | 800D0C48 | 0x32C | - | - | tu_BA380:1 | func_800D0B70 func_800D2FF0 func_800D33BC | tu_967F0 tu_984C0 tu_B78F0 | 8 | -; shared 5 | - | -
-no | func_800D0F74 | 800D0F74 | 0x25C | - | func_800D268C | - | - | tu_CA860 | 2 | -; shared 1 | - | -
-ro-no ro:shared _vt.12Unk_800B4F90 da:shared D_80127540 | func_800D11D0 | 800D11D0 | 0xC18 | - | func_800D268C | - | func_800D0B70 | sqrtf tu_94AA0 tu_97030 tu_984C0 tu_BFF50 tu_E2C0 | 31 | D_80127640 D_80127644; shared 7 | - | -
-no | func_800D1DE8 | 800D1DE8 | 0x184 | - | func_800D268C | - | - | tu_E2C0 | 1 | - | - | -
-no | func_800D1F6C | 800D1F6C | 0x720 | - | func_800D268C | - | - | tu_94AA0 tu_984C0 tu_E2C0 | 18 | D_8012763C D_80127654 D_80127658; shared 3 | - | -
-no | func_800D268C | 800D268C | 0x768 | - | - | tbl:_vt.12Unk_800B4F90 | func_800D0B70 func_800D0F74 func_800D11D0 func_800D1DE8 func_800D1F6C | cosf tu_97030 tu_984C0 tu_B4920 tu_C2F00 tu_E2C0 | 28 | D_80127540 D_8012763C; shared 5 | - | -
-no | func_800D2DF4 | 800D2DF4 | 0x13C | - | - | - | - | sqrtf tu_BFF50 tu_E2C0 | 1 | - | - | -
-ro-no ro:shared _vt.12Unk_800B4F90 da:shared D_8012763C | func_800D2F30 | 800D2F30 | 0x8 | - | - | tbl:_vt.12Unk_800B4F90 | - | - | 0 | - | - | -
-no | func_800D2F38 | 800D2F38 | 0x10 | - | - | tbl:_vt.12Unk_800B4F90 | - | - | 1 | - | - | -
-no | func_800D2F48 | 800D2F48 | 0x8 | - | - | tbl:_vt.12Unk_800B4F90 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_800B4F90 da:shared D_8012763C | func_800D2F50 | 800D2F50 | 0x10 | - | - | tbl:_vt.12Unk_800B4F90 | - | - | 1 | - | - | -
-ro-no ro:shared _vt.12Unk_800B4F90 da:shared D_8012763C | func_800D2F60 | 800D2F60 | 0x8 | - | - | tbl:_vt.12Unk_800B4F90 | - | - | 0 | - | - | -
-no | func_800D2F68 | 800D2F68 | 0x10 | - | - | tbl:_vt.12Unk_800B4F90 | - | - | 1 | - | - | -
-no | func_800D2F78 | 800D2F78 | 0x8 | - | - | tbl:_vt.12Unk_800B4F90 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_800B4F90 da:shared D_8012763C | func_800D2F80 | 800D2F80 | 0x10 | - | - | tbl:_vt.12Unk_800B4F90 | - | - | 1 | - | - | -
-ro-no ro:shared _vt.12Unk_800B4F90 da:shared D_8012763C | func_800D2F90 | 800D2F90 | 0x8 | - | - | tbl:_vt.12Unk_800B4F90 | - | - | 0 | - | - | -
-no | func_800D2F98 | 800D2F98 | 0x10 | - | - | tbl:_vt.12Unk_800B4F90 | - | - | 1 | - | - | -
-no | func_800D2FA8 | 800D2FA8 | 0x8 | - | - | tbl:_vt.12Unk_800B4F90 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_800B4F90 da:shared D_8012763C | func_800D2FB0 | 800D2FB0 | 0x10 | - | - | tbl:_vt.12Unk_800B4F90 | - | - | 1 | - | - | -
-ro-no ro:shared _vt.12Unk_800B4F90 da:shared D_8012763C | func_800D2FC0 | 800D2FC0 | 0x8 | - | - | tbl:_vt.12Unk_800B4F90 | - | - | 0 | - | - | -
-no | func_800D2FC8 | 800D2FC8 | 0x10 | - | - | tbl:_vt.12Unk_800B4F90 | - | - | 1 | - | - | -
-no | func_800D2FD8 | 800D2FD8 | 0x8 | - | - | tbl:_vt.12Unk_800B4F90 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_800B4F90 da:shared D_8012763C | func_800D2FE0 | 800D2FE0 | 0x10 | - | - | tbl:_vt.12Unk_800B4F90 | - | - | 1 | - | - | -
-ro-no ro:shared _vt.12Unk_800B4F90 da:shared D_8012763C | func_800D2FF0 | 800D2FF0 | 0xF8 | - | __12Unk_800B4F90 | tbl:_vt.12Unk_800B4F90 | - | tu_BFF50 | 1 | - | - | -
-no | func_800D30E8 | 800D30E8 | 0x50 | - | - | tbl:_vt.12Unk_800B4F90 | - | - | 0 | - | - | -
-no | func_800D3138 | 800D3138 | 0x60 | - | - | - | - | - | 1 | - | - | -
-no | func_800D3198 | 800D3198 | 0x8C | - | - | - | - | - | 1 | - | - | -
-no | func_800D3224 | 800D3224 | 0xCC | - | - | - | - | tu_B4920 tu_C2F00 | 0 | -; shared 2 | - | -
-ro-no ro:shared _vt.12Unk_800B4F90 da:shared D_8012763C | func_800D32F0 | 800D32F0 | 0x24 | - | - | - | - | - | 0 | - | - | -
-no | func_800D3314 | 800D3314 | 0xA8 | - | - | - | - | - | 5 | -; shared 1 | - | -
-no | func_800D33BC | 800D33BC | 0x10 | - | __12Unk_800B4F90 | tu_A2C70:1 | - | - | 0 | D_8012763C | - | -
-no | func_800D33CC | 800D33CC | 0xA8 | - | - | tu_B4920:1 tu_CA860:1 | - | tu_B78F0 | 1 | -; shared 1 | - | -
-no | func_800D3474 | 800D3474 | 0x1C | - | - | tbl:_vt.12Unk_800B4F90 | - | - | 0 | - | - | 1: tu_9BBD0
-ro-no ro:shared _vt.12Unk_800B4F90 da:- | func_800D3490 | 800D3490 | 0x54 | - | func_800D34E4 func_800D351C | - | - | - | 0 | - | - | -
-no | func_800D34E4 | 800D34E4 | 0x38 | - | - | tu_86D20:1 | func_800D3490 | - | 0 | - | - | -
-no | func_800D351C | 800D351C | 0x70 | - | - | tbl:_vt.12Unk_800B4F90 | func_800D3490 | - | 0 | - | - | -
-no | _._12Unk_800B4F90 | 800D358C | 0x2C | - | - | tbl:_vt.12Unk_800B4F90 | - | tu_984C0 | 1 | -; shared 1 | - | -
-no | func_800D35B8 | 800D35B8 | 0x80 | - | - | tu_A2C70:1 | func_800D0B70 | - | 1 | - | - | -
-no | func_800D3638 | 800D3638 | 0xDC | - | - | tu_9CD20:1 tu_9E530:1 | func_800D0B70 | tu_967F0 | 1 | -; shared 2 | - | -
+START | applyZoomPreset__11ChaseCameral | 800D0B70 | 0xD8 | - | __11ChaseCamera updateView__11ChaseCameral updateCamera__11ChaseCamerall setZoomStep__11ChaseCameral cycleZoom__11ChaseCamera | tu_97030:1 | - | tu_984C0 | 1 | gChaseCameraZoomPresets; shared 1 | - | -
+no | __11ChaseCamera | 800D0C48 | 0x32C | - | - | tu_BA380:1 | applyZoomPreset__11ChaseCameral moveTo__11ChaseCameraP5Vec3fl requestSnap__11ChaseCamera | tu_967F0 tu_984C0 tu_B78F0 | 8 | -; shared 5 | - | -
+no | trackTarget__11ChaseCamera | 800D0F74 | 0x25C | - | updateCamera__11ChaseCamerall | - | - | tu_CA860 | 2 | -; shared 1 | - | -
+ro-no ro:shared _vt.11ChaseCamera da:shared gChaseCameraZoomPresets | updateView__11ChaseCameral | 800D11D0 | 0xC18 | - | updateCamera__11ChaseCamerall | - | applyZoomPreset__11ChaseCameral | sqrtf tu_94AA0 tu_97030 tu_984C0 tu_BFF50 tu_E2C0 | 31 | D_80127640 D_80127644; shared 7 | - | -
+no | calcHeading__11ChaseCamera | 800D1DE8 | 0x184 | - | updateCamera__11ChaseCamerall | - | - | tu_E2C0 | 1 | - | - | -
+no | updateTargets__11ChaseCameral | 800D1F6C | 0x720 | - | updateCamera__11ChaseCamerall | - | - | tu_94AA0 tu_984C0 tu_E2C0 | 18 | gChaseCameraSnap D_80127654 D_80127658; shared 3 | - | -
+no | updateCamera__11ChaseCamerall | 800D268C | 0x768 | - | - | tbl:_vt.11ChaseCamera | applyZoomPreset__11ChaseCameral trackTarget__11ChaseCamera updateView__11ChaseCameral calcHeading__11ChaseCamera updateTargets__11ChaseCameral | cosf tu_97030 tu_984C0 tu_B4920 tu_C2F00 tu_E2C0 | 28 | gChaseCameraZoomPresets gChaseCameraSnap; shared 5 | - | -
+no | pushOutOf__11ChaseCameraP10GameObject | 800D2DF4 | 0x13C | - | - | - | - | sqrtf tu_BFF50 tu_E2C0 | 1 | - | - | -
+ro-no ro:shared _vt.11ChaseCamera da:shared gChaseCameraSnap | glideMinusOff__11ChaseCamera | 800D2F30 | 0x8 | - | - | tbl:_vt.11ChaseCamera | - | - | 0 | - | - | -
+no | glideMinus__11ChaseCamera | 800D2F38 | 0x10 | - | - | tbl:_vt.11ChaseCamera | - | - | 1 | - | - | -
+no | glidePlusOff__11ChaseCamera | 800D2F48 | 0x8 | - | - | tbl:_vt.11ChaseCamera | - | - | 0 | - | - | -
+ro-no ro:shared _vt.11ChaseCamera da:shared gChaseCameraSnap | glidePlus__11ChaseCamera | 800D2F50 | 0x10 | - | - | tbl:_vt.11ChaseCamera | - | - | 1 | - | - | -
+ro-no ro:shared _vt.11ChaseCamera da:shared gChaseCameraSnap | advanceMinusOff__11ChaseCamera | 800D2F60 | 0x8 | - | - | tbl:_vt.11ChaseCamera | - | - | 0 | - | - | -
+no | advanceMinus__11ChaseCamera | 800D2F68 | 0x10 | - | - | tbl:_vt.11ChaseCamera | - | - | 1 | - | - | -
+no | advancePlusOff__11ChaseCamera | 800D2F78 | 0x8 | - | - | tbl:_vt.11ChaseCamera | - | - | 0 | - | - | -
+ro-no ro:shared _vt.11ChaseCamera da:shared gChaseCameraSnap | advancePlus__11ChaseCamera | 800D2F80 | 0x10 | - | - | tbl:_vt.11ChaseCamera | - | - | 1 | - | - | -
+ro-no ro:shared _vt.11ChaseCamera da:shared gChaseCameraSnap | liftMinusOff__11ChaseCamera | 800D2F90 | 0x8 | - | - | tbl:_vt.11ChaseCamera | - | - | 0 | - | - | -
+no | liftMinus__11ChaseCamera | 800D2F98 | 0x10 | - | - | tbl:_vt.11ChaseCamera | - | - | 1 | - | - | -
+no | liftPlusOff__11ChaseCamera | 800D2FA8 | 0x8 | - | - | tbl:_vt.11ChaseCamera | - | - | 0 | - | - | -
+ro-no ro:shared _vt.11ChaseCamera da:shared gChaseCameraSnap | liftPlus__11ChaseCamera | 800D2FB0 | 0x10 | - | - | tbl:_vt.11ChaseCamera | - | - | 1 | - | - | -
+ro-no ro:shared _vt.11ChaseCamera da:shared gChaseCameraSnap | strafeMinusOff__11ChaseCamera | 800D2FC0 | 0x8 | - | - | tbl:_vt.11ChaseCamera | - | - | 0 | - | - | -
+no | strafeMinus__11ChaseCamera | 800D2FC8 | 0x10 | - | - | tbl:_vt.11ChaseCamera | - | - | 1 | - | - | -
+no | strafePlusOff__11ChaseCamera | 800D2FD8 | 0x8 | - | - | tbl:_vt.11ChaseCamera | - | - | 0 | - | - | -
+ro-no ro:shared _vt.11ChaseCamera da:shared gChaseCameraSnap | strafePlus__11ChaseCamera | 800D2FE0 | 0x10 | - | - | tbl:_vt.11ChaseCamera | - | - | 1 | - | - | -
+ro-no ro:shared _vt.11ChaseCamera da:shared gChaseCameraSnap | moveTo__11ChaseCameraP5Vec3fl | 800D2FF0 | 0xF8 | - | __11ChaseCamera | tbl:_vt.11ChaseCamera | - | tu_BFF50 | 1 | - | - | -
+no | render__11ChaseCamera | 800D30E8 | 0x50 | - | - | tbl:_vt.11ChaseCamera | - | - | 0 | - | - | -
+no | stepSpring__11ChaseCameral | 800D3138 | 0x60 | - | - | - | - | - | 1 | - | - | -
+no | updateSlope__11ChaseCamera | 800D3198 | 0x8C | - | - | - | - | - | 1 | - | - | -
+no | attachToPlayer__11ChaseCamera | 800D3224 | 0xCC | - | - | - | - | tu_B4920 tu_C2F00 | 0 | -; shared 2 | - | -
+ro-no ro:shared _vt.11ChaseCamera da:shared gChaseCameraSnap | func_800D32F0 | 800D32F0 | 0x24 | - | - | - | - | - | 0 | - | - | -
+no | Math_TriangleAngle | 800D3314 | 0xA8 | - | - | - | - | - | 5 | -; shared 1 | - | -
+no | requestSnap__11ChaseCamera | 800D33BC | 0x10 | - | __11ChaseCamera | tu_A2C70:1 | - | - | 0 | gChaseCameraSnap | - | -
+no | Ground_DropPoint | 800D33CC | 0xA8 | - | - | tu_B4920:1 tu_CA860:1 | - | tu_B78F0 | 1 | -; shared 1 | - | -
+no | setTurnInput__11ChaseCameralffl | 800D3474 | 0x1C | - | - | tbl:_vt.11ChaseCamera | - | - | 0 | - | - | 1: tu_9BBD0
+ro-no ro:shared _vt.11ChaseCamera da:- | calcFollowOffset__11ChaseCamera | 800D3490 | 0x54 | - | follow__11ChaseCameraP14ScriptedObject setCamera__11ChaseCameraP13GolCameraBase | - | - | - | 0 | - | - | -
+no | follow__11ChaseCameraP14ScriptedObject | 800D34E4 | 0x38 | - | - | tu_86D20:1 | calcFollowOffset__11ChaseCamera | - | 0 | - | - | -
+no | setCamera__11ChaseCameraP13GolCameraBase | 800D351C | 0x70 | - | - | tbl:_vt.11ChaseCamera | calcFollowOffset__11ChaseCamera | - | 0 | - | - | -
+no | _._11ChaseCamera | 800D358C | 0x2C | - | - | tbl:_vt.11ChaseCamera | - | tu_984C0 | 1 | -; shared 1 | - | -
+no | setZoomStep__11ChaseCameral | 800D35B8 | 0x80 | - | - | tu_A2C70:1 | applyZoomPreset__11ChaseCameral | - | 1 | - | - | -
+no | cycleZoom__11ChaseCamera | 800D3638 | 0xDC | - | - | tu_9CD20:1 tu_9E530:1 | applyZoomPreset__11ChaseCameral | tu_967F0 | 1 | -; shared 2 | - | -
 no | func_800D3714 | 800D3714 | 0x20 | - | - | - | - | - | 0 | - | - | -
 no | func_800D3734 | 800D3734 | 0x20 | - | - | - | - | - | 0 | - | - | -
 no | func_800D3754 | 800D3754 | 0x20 | - | - | - | - | - | 0 | - | - | -
 no | func_800D3774 | 800D3774 | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | func_800D377C | 800D377C | 0x20 | - | - | - | - | - | 0 | - | - | -
-no | func_800D379C | 800D379C | 0x14 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_800D37B0 | 800D37B0 | 0xC | - | - | - | - | - | 0 | - | - | -
+no | addSpringVelocity__11ChaseCameraf | 800D379C | 0x14 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | getZoomPreset__11ChaseCamera | 800D37B0 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | func_800D37BC | 800D37BC | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | func_800D37C4 | 800D37C4 | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | func_800D37CC | 800D37CC | 0xC | - | - | - | - | - | 0 | - | - | -
-no | func_800D37D8 | 800D37D8 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
+no | ChaseCamera_GetInstance | 800D37D8 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -

@@ -4,8 +4,8 @@
 #include "common.h"
 
 extern "C" {
-void func_800C6F80(const char* path);
-void func_800C7180(const char* path);
+void Pgb_Read(const char* path);
+void Scb_Read(const char* path);
 }
 
 #endif

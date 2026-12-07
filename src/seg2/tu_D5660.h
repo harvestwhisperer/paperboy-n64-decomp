@@ -4,7 +4,7 @@
 #include "common.h"
 
 extern "C" {
-extern s32 D_80129030; // frame counter of the flying behaviours' own effects
+extern s32 gFallingEffectFrame; // frame counter of the flying behaviours' own effects
 }
 
 #endif

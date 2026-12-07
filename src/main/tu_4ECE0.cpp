@@ -1,6 +1,6 @@
 #include "common.h"
 #include "types/gol_bin_parser.h"
-#include "types/unk_8004b74c.h"
+#include "types/sound_front_end.h"
 #include "src/main/tu_4C630.h"
 #include "src/main/tu_4D0D0.h"
 #include "src/main/tu_4ECE0.h"
@@ -19,33 +19,33 @@ static inline void expectCloseBrace(GolFileParser* parser) {
 
 // Reads `<name>.SMB`: the effect names of sound set `slot`, each followed by token 0x29 or 0x2A
 // (the effect's flag).
-void func_8004E0E0(const char* name, u8 slot) {
-    Unk_8004C74C* sets = D_80076D40;
+void SfxSet_ReadSmb(const char* name, u8 slot) {
+    SfxSetTable* sets = gSfxSetTable;
     char path[16];
     GolBinParser parser;
     char effect[8];
     u32 count;
     u32 i;
 
-    func_8000D5CC(path, name, "SMB");
+    Name8_MakeFileName(path, name, "SMB");
     parser.selectDriver(path);
     parser.nextToken();
     parser.expectToken(7);
     count = parser.readInt();
     parser.expectToken(8);
     parser.expectToken(5);
-    sets->func_8004C4D0(slot, count);
+    sets->allocateNames(slot, count);
     for (i = 0; i < count; i++) {
         s32 flag;
         s32 token;
         parser.nextToken();
         flag = 0;
-        func_8000D270(effect, (char*)nextString(&parser));
+        Name8_Copy(effect, (char*)nextString(&parser));
         token = parser.nextToken();
         if (token != 0x29) {
             flag = token == 0x2A;
         }
-        sets->func_8004C4FC(effect, slot, i, flag);
+        sets->setEffectName(effect, slot, i, flag);
     }
     expectCloseBrace(&parser);
     parser.close();

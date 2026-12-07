@@ -2,6 +2,6 @@
 #define SRC_SEG2_TU_A1D70_H
 
 #include "common.h"
-#include "types/unk_800da074.h"
+#include "types/headline_list.h"
 
 #endif

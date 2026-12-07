@@ -1,8 +1,8 @@
 #include "common.h"
-#include "types/unk_800BB7B8.h"
-#include "types/unk_800B9300.h"
-#include "types/unk_800BC8F8.h"
-#include "types/unk_800EFF10.h"
+#include "types/slide_motion.h"
+#include "types/scripted_object.h"
+#include "types/particle_effect.h"
+#include "types/world_collision.h"
 #include "types/game.h"
 #include "src/seg2/tu_B78F0.h"
 #include "src/seg2/tu_CA860.h"
@@ -11,7 +11,7 @@
 #ifdef NON_MATCHING
 // Falls and bounces: gravity, then on the ground the velocity loses its part into the ground
 // (and the direction its part along the normal, for objects with flags bit 9) and 5%.
-void Unk_800BB7B8::vfunc4(s32 dt) {  // differs: unverified draft
+void SlideMotion::update(s32 dt) {  // differs: unverified draft
     Vec3f pos;
     Vec3f vel;
     Vec3f dir;
@@ -36,9 +36,9 @@ void Unk_800BB7B8::vfunc4(s32 dt) {  // differs: unverified draft
     gravity.y = 0.0f;
     gravity.z = -16.0f;
     t = dt * 0.001f;
-    obj->vfunc30(&dir, &up);
+    obj->getOrientation(&dir, &up);
     pos = obj->pos;
-    obj->vfunc33(&vel, &speed);
+    obj->getMotion(&vel, &speed);
     gravity.x *= t;
     gravity.y *= t;
     gravity.z *= t;
@@ -55,9 +55,9 @@ void Unk_800BB7B8::vfunc4(s32 dt) {  // differs: unverified draft
     next.y = pos.y + step.y;
     next.z = pos.z + step.z;
     probe.pos = next;
-    D_801286B0->func_800EF510(&probe);
+    gWorldCollision->followGround(&probe);
     landed = FALSE;
-    if (next.z < probe.ground.z || obj->func_800F9850()) {
+    if (next.z < probe.ground.z || obj->followsGround()) {
         next.z = probe.ground.z;
         normal = probe.normal;
         if ((obj->flags >> 9) & 1) {
@@ -88,38 +88,38 @@ void Unk_800BB7B8::vfunc4(s32 dt) {  // differs: unverified draft
             landed = TRUE;
         }
     }
-    obj->vfunc34(&vel, speed);
-    obj->vfunc31(&dir, &up);
-    obj->vfunc32(&next, 1);
+    obj->setMotion(&vel, speed);
+    obj->turnTo(&dir, &up);
+    obj->moveTo(&next, 1);
     if (landed) {
-        obj->func_800FB8D0(0x88);
+        obj->handleEvent(0x88);
         if (vel.z < -0.5f) {
-            obj->func_800FB8D0(0x87);
+            obj->handleEvent(0x87);
         }
     }
     if (effect != -1) {
-        // The player as the Unk_800B9300 it derives from (worker R3's class).
-        ((Unk_800BC8F8*)D_80128FD8->func_80100F78(effect))->func_8011A760((s32)obj, NULL, -1);
+        // The player as the ScriptedObject it derives from (worker R3's class).
+        ((ParticleEffect*)gPlayer->findScriptEffect(effect))->emit((s32)obj, NULL, -1);
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_D69F0", func_8010E610);
+INCLUDE_ASM("src/seg2/tu_D69F0", update__11SlideMotionl);
 #endif
 
 // Clears the probe; the effect is key 0x42, if the object has it.
-void Unk_800BB7B8::vfunc3() {
-    probe.func_800EFE30();
-    if (obj->func_80101078(0x42)) {
-        effect = obj->func_80100FF0(0x42);
+void SlideMotion::begin() {
+    probe.reset();
+    if (obj->hasVar(0x42)) {
+        effect = obj->getVar(0x42);
     } else {
         effect = -1;
     }
 }
 
-Unk_800BB7B8::~Unk_800BB7B8() {
+SlideMotion::~SlideMotion() {
 }
 
-Unk_800BB7B8::Unk_800BB7B8() {
+SlideMotion::SlideMotion() {
     kind = 0x35;
     obj = NULL;
 }

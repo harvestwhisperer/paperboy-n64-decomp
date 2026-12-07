@@ -1,17 +1,17 @@
 #include "common.h"
 #include "types/gol_bin_parser.h"
-#pragma implementation "unk_80000FA0.h"
-#include "types/unk_80000FA0.h"
-#include "types/unk_800400C0.h"
+#pragma implementation "gol_animation_table.h"
+#include "types/gol_animation_table.h"
+#include "types/gol_text_parser.h"
 #include "src/main/tu_11B40.h"
 #include "src/main/tu_4BF70.h"
 #include "src/main/tu_7FE0.h"
 
-s32 D_8006F600 = -1;
+s32 gAnimationTableHeap = -1;
 
-void Unk_80000FA0::vfunc6(const char* name, s32 useBinaryParser) {
+void GolAnimationTable::load(const char* name, s32 useBinaryParser) {
     if (this->parts) {
-        this->vfunc3();
+        this->clear();
     }
 
     GolFileParser* file;
@@ -21,7 +21,7 @@ void Unk_80000FA0::vfunc6(const char* name, s32 useBinaryParser) {
             __assert("", NULL, 0, NULL);
         file->setExtension(".adb");
     } else {
-        file = new Unk_80000EF0();
+        file = new GolAnimationTextParser();
         if (!file)
             __assert("", NULL, 0, NULL);
     }
@@ -32,13 +32,13 @@ void Unk_80000FA0::vfunc6(const char* name, s32 useBinaryParser) {
     while ((token = file->nextToken()) != 0) {
         switch (token) {
             case 0x27:
-                this->trackData.func_80020548(file);
+                this->trackData.read(file);
                 break;
             case 0x2B:
-                this->vfunc4(file);
+                this->readTracks(file);
                 break;
             case 0x2C:
-                this->vfunc5(file);
+                this->readAnims(file);
                 break;
             default:
                 file->parseError(0);
@@ -50,13 +50,13 @@ void Unk_80000FA0::vfunc6(const char* name, s32 useBinaryParser) {
     delete file;
 }
 
-void Unk_80000FA0::vfunc4(GolFileParser* file) {
+void GolAnimationTable::readTracks(GolFileParser* file) {
     this->numTracks = file->beginArray();
-    func_8004B3BC(D_8006F600);
+    Heap_PushId(gAnimationTableHeap);
     this->tracks = new CmbModelPartTrack[this->numTracks];
     if (!this->tracks)
         __assert("", NULL, 0, NULL);
-    func_8004B390();
+    Heap_PopId();
 
     for (u32 i = 0; i < this->numTracks; i++) {
         this->tracks[i].rotStart = file->readInt();
@@ -69,15 +69,15 @@ void Unk_80000FA0::vfunc4(GolFileParser* file) {
     file->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-void Unk_80000FA0::vfunc5(GolFileParser* file) {
+void GolAnimationTable::readAnims(GolFileParser* file) {
     this->numParts = file->beginArray();
-    func_8004B3BC(D_8006F600);
+    Heap_PushId(gAnimationTableHeap);
     this->parts = new CmbModelPartData[this->numParts];
     if (!this->parts)
         __assert("", NULL, 0, NULL);
-    func_8004B390();
+    Heap_PopId();
 
-    this->GolNameTable::vfunc2(this->numParts);
+    this->GolNameTable::init(this->numParts);
     for (u32 i = 0; i < this->numParts; i++) {
         char name[8];
 
@@ -98,17 +98,17 @@ static inline void setPartBounds(CmbModelPartData* part, Vec3f* v, f32 w) {
     part->bounds.radius = w;
 }
 
-void Unk_80000FA0::func_800113CC() {
+void GolAnimationTable::mirrorY() {
     for (u32 i = 0; i < this->numParts; i++) {
         Vec3f u;
         Vec3f v;
         f32 w;
 
-        this->func_80011668(i, &v, &w);
+        this->getBounds(i, &v, &w);
         v.y = -v.y;
         setPartBounds(&this->parts[i], &v, w);
 
-        this->func_800116D0(i, &u);
+        this->getVelocity(i, &u);
         u.y = -u.y;
         this->parts[i].vel = u;
 
@@ -116,15 +116,15 @@ void Unk_80000FA0::func_800113CC() {
         v.y = -v.y;
         this->parts[i].setPos(&v.x);
     }
-    this->trackData.func_80020DB0();
+    this->trackData.mirrorY();
 }
 
-void func_80011500(s32 heap) {
-    D_8006F600 = heap;
+void AnimationTable_SetHeap(s32 heap) {
+    gAnimationTableHeap = heap;
 }
 
-void Unk_80000FA0::vfunc3() {
-    this->trackData.func_80020E40();
+void GolAnimationTable::clear() {
+    this->trackData.free();
     if (this->tracks) {
         delete[] this->tracks;
         this->tracks = NULL;
@@ -133,16 +133,16 @@ void Unk_80000FA0::vfunc3() {
         delete[] this->parts;
         this->parts = NULL;
     }
-    this->GolNameTable::vfunc3();
+    this->GolNameTable::clear();
     this->numTracks = 0;
     this->numParts = 0;
 }
 
-Unk_80000FA0::~Unk_80000FA0() {
-    this->vfunc3();
+GolAnimationTable::~GolAnimationTable() {
+    this->clear();
 }
 
-Unk_80000FA0::Unk_80000FA0() {
+GolAnimationTable::GolAnimationTable() {
     this->tracks = NULL;
     this->numTracks = 0;
     this->parts = NULL;

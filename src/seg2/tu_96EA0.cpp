@@ -5,53 +5,53 @@
 #include "src/seg2/tu_C2F00.h"
 #include "src/seg2/tu_CA860.h"
 #include "src/main/tu_DD50.h"
-#include "types/unk_800B8730.h"
-#include "types/unk_800B9300.h"
+#include "types/game_object_manager.h"
+#include "types/scripted_object.h"
 
-Unk_800B4960* D_801274C0 = NULL;
+WorldLevelDb* gWorldLevelDb = NULL;
 
-void* Unk_800B4960::vfunc1(Unk_800F1B78* arg, s32 a2) {
+void* WorldLevelDb::createObject(ObjectRecord* arg, s32 a2) {
     u8 a = arg->unk4C;
     u8 b = arg->unk4D;
-    Unk_800B9300* obj = unk48->func_800F252C(arg, a2);
+    ScriptedObject* obj = unk48->makeObject(arg, a2);
     if ((obj->flags >> 5) & 1) {
-        obj->func_80100878(a, b);
+        obj->setPose(a, b);
     }
     return obj;
 }
 
-void Unk_800B4960::func_800CEB28() {
-    Unk_800B47B0::func_800CABF0();
+void WorldLevelDb::clear() {
+    LevelDb::clearStrings();
 }
 
-void Unk_800B4960::func_800CEB44(const char* path, const char* name) {
-    unk0 = D_80128710;
-    unk48 = D_801286E0;
-    func_800C4D2C(path, this, 0, 1);
+void WorldLevelDb::load(const char* path, const char* name) {
+    unk0 = gObjectDescDb;
+    unk48 = gGameObjectManager;
+    Ldb_Read(path, this, 0, 1);
 }
 
-Unk_800B4960::~Unk_800B4960() {
-    D_801274C0 = NULL;
+WorldLevelDb::~WorldLevelDb() {
+    gWorldLevelDb = NULL;
 }
 
-Unk_800B4960::Unk_800B4960() {
+WorldLevelDb::WorldLevelDb() {
     unk48 = NULL;
-    D_801274C0 = this;
+    gWorldLevelDb = this;
 }
 
-void Unk_800B4960::func_800CEBF4(char* out) {
-    func_8000D2FC(out, unk6C);
+void WorldLevelDb::getName(char* out) {
+    Name8_ToBaseName(out, unk6C);
 }
 
-void Unk_800B4960::func_800CEC18(const char* name) {
-    func_8000D2FC(unk6C, name);
+void WorldLevelDb::setName(const char* name) {
+    Name8_ToBaseName(unk6C, name);
 }
 
-void* Unk_800B4960::vfunc2() {
+void* WorldLevelDb::getWorld() {
     return unk48;
 }
 
-Unk_800B4960* Unk_800B4960::func_800CEC40() {
-    return D_801274C0;
+WorldLevelDb* WorldLevelDb::getInstance() {
+    return gWorldLevelDb;
 }
 

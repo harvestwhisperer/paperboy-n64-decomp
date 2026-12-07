@@ -1,64 +1,64 @@
 # src/seg2/tu_9FDA0  us rom 9FDA0-A1D64  vram 800D79C0-800D9984  59 functions
 # rodata: 70 labels 800B5E60-800B60C0
 # data: 9 labels 80127950-80127AC0
-# table D_80127974 (tu_9FDA0, 41 ptrs): func_800D9508 func_800D945C func_800D949C func_800D8C94 func_800D8CE8 func_800D8890 func_800D93D4 func_800D9070 func_800D8FE8 func_800D8FAC func_800D87A0 func_800D8EFC func_800D8F5C func_800D8F38 func_800D9370 func_800D7AD8 func_800D9190 func_800D7BE0 func_800D9110 func_800D8284 func_800D8454 func_800D85AC func_800D86AC func_800D962C func_800D956C func_800D966C func_800D9700 func_800D96C0 func_800D9680 func_800D97E4 func_800D9740 func_800D97B4 func_800D9784 func_800D79C0 func_800D9770 func_800D9880 func_800D9870 func_800D8E6C func_800D8E30 func_800D8D7C func_800D8DE8
+# table gUiCommandHandlers (tu_9FDA0, 41 ptrs): UiCmd_SetSfxVolume UiCmd_SetMusicVolume UiCmd_LeaveSoundMenu UiCmd_SetDifficulty UiCmd_ToggleCheatList UiCmd_ShowControls UiCmd_ShowSdls UiCmd_SelectSdls UiCmd_ShowSdlm UiCmd_SelectSdlm UiCmd_OpenSoundMenu UiCmd_SelectSnd UiCmd_SaveGame UiCmd_LoadGame UiCmd_FillTotalScore UiCmd_FillScoreScreen UiCmd_RefreshN UiCmd_FillHighScoresO UiCmd_RefreshB UiCmd_NextLevelB UiCmd_PrevLevelB UiCmd_NextLevelN UiCmd_PrevLevelN UiCmd_ResetAttract UiCmd_CountdownToDemo func_800D966C UiCmd_PlayMusic1C UiCmd_PlayMusic1D UiCmd_PlayMusic1E func_800D97E4 UiCmd_ShowPakDelete UiCmd_PakAbortDelete UiCmd_PakDelete UiCmd_GoNextScreen func_800D9770 UiCmd_SetThrowAngle func_800D9870 UiCmd_FillAngleSliders UiCmd_FillLayoutChoice UiCmd_OpenLevelEntry UiCmd_ShowPakScreen
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_800D79C0 | 800D79C0 | 0x118 | - | - | tbl:D_80127974 | - | libc tu_94390 tu_A2C70 tu_AFA30 | 5: DID1 || DID2 || DID3 || NGGO || GMWM | -; shared 2 | - | -
-no | func_800D7AD8 | 800D7AD8 | 0x108 | - | - | tbl:D_80127974 | - | libc sprintf tu_94390 tu_94AA0 tu_DD50 | 4: YSC1 || YSC3 || YSC4 | -; shared 4 | - | -
-ro-no ro:shared D_800B5EB4 da:shared D_80127974 | func_800D7BE0 | 800D7BE0 | 0x35C | - | - | tbl:D_80127974 | func_800D92D4 | libc sprintf tu_94390 | 5 | -; shared 2 | - | -
-no | func_800D7F3C | 800D7F3C | 0x1B0 | - | func_800D85AC func_800D86AC func_800D9190 | - | - | libc sprintf tu_94390 | 4 | -; shared 2 | - | -
-no | func_800D80EC | 800D80EC | 0x198 | - | func_800D8284 func_800D8454 func_800D9110 | - | - | libc sprintf tu_94390 | 3 | -; shared 2 | - | -
-no | func_800D8284 | 800D8284 | 0x118 | - | - | tbl:D_80127974 | func_800D80EC func_800D90AC | libc tu_94390 | 2: BHAR | -; shared 3 | - | -
-no | func_800D839C | 800D839C | 0xB8 | - | func_800D85AC func_800D86AC func_800D9190 | - | - | libc tu_94390 tu_DBE20 | 3: DUMY | -; shared 4 | - | -
-no | func_800D8454 | 800D8454 | 0x158 | - | - | tbl:D_80127974 | func_800D80EC | libc tu_94390 | 2: BHAL | -; shared 3 | - | -
-no | func_800D85AC | 800D85AC | 0x100 | - | - | tbl:D_80127974 | func_800D7F3C func_800D839C | libc tu_94390 | 2: NHAR | -; shared 3 | - | -
-no | func_800D86AC | 800D86AC | 0xF4 | - | - | tbl:D_80127974 | func_800D7F3C func_800D839C | libc tu_94390 | 2: NHAL | -; shared 3 | - | -
-ro-no ro:shared D_800B5EB4 da:shared D_80127974 | func_800D87A0 | 800D87A0 | 0xF0 | - | - | tbl:D_80127974 | - | tu_94390 tu_AFA30 tu_FE010 | 4: SDSE || SDM | -; shared 2 | - | -
-ro-no ro:shared D_800B5EA4 da:shared D_80127974 | func_800D8890 | 800D8890 | 0x1A0 | - | - | tbl:D_80127974 tu_89D80:1 | - | libc tu_94390 tu_9CA70 tu_9E530 | 0 | -; shared 9 | - | -
-ro-no ro:shared D_800B5EA4 da:shared D_80127974 | _._12Unk_800D8A54 | 800D8A30 | 0x24 | - | _._12Unk_800D991C | - | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
-no | func_800D8A54 | 800D8A54 | 0x10 | - | func_800D991C | - | - | - | 0 | - | - | -
-no | func_800D8A64 | 800D8A64 | 0xEC | - | - | tu_103130:3 tu_1049B0:1 tu_107570:4 tu_9F7C0:5 tu_A2C70:1 tu_AEDE0:1 tu_B13E0:1 tu_B1680:3 tu_B1CC0:1 tu_FE470:1 tu_FF430:3 tu_FF910:1 | - | libc | 0 | - | - | -
-ro-no ro:shared D_800B5EA4 da:shared D_80127974 | func_800D8B50 | 800D8B50 | 0xB8 | - | - | - | - | libc | 0 | - | - | -
-no | func_800D8C08 | 800D8C08 | 0x20 | - | - | - | - | - | 0 | - | - | -
-no | func_800D8C28 | 800D8C28 | 0x48 | - | - | tu_8BA90:1 | - | - | 0 | D_80127974 | - | -
-ro-no ro:shared D_800B5EA4 da:shared D_80127974 | func_800D8C70 | 800D8C70 | 0x8 | - | - | tu_8BA90:1 | - | - | 0 | - | - | -
-no | func_800D8C78 | 800D8C78 | 0x1C | - | - | tu_8BA90:1 | - | libc | 0 | - | - | -
-no | func_800D8C94 | 800D8C94 | 0x54 | - | - | tbl:D_80127974 | - | tu_8EB0 tu_967F0 | 0 | -; shared 2 | - | -
-no | func_800D8CE8 | 800D8CE8 | 0x94 | - | - | tbl:D_80127974 | - | tu_B00E0 | 0 | -; shared 2 | - | -
-no | func_800D8D7C | 800D8D7C | 0x6C | - | - | tbl:D_80127974 | - | sprintf tu_94390 tu_A2C70 | 2: LBX1 | -; shared 2 | - | -
-no | func_800D8DE8 | 800D8DE8 | 0x48 | - | - | tbl:D_80127974 | - | tu_A2C70 | 0 | -; shared 2 | - | -
-ro-no ro:shared D_800B5EA4 da:shared D_80127974 | func_800D8E30 | 800D8E30 | 0x3C | - | - | tbl:D_80127974 | - | tu_94390 | 1: CCPT | -; shared 2 | - | -
-no | func_800D8E6C | 800D8E6C | 0x90 | - | - | tbl:D_80127974 | - | tu_94390 tu_967F0 tu_FE010 | 2: SE3 || SE4 | -; shared 2 | - | -
-no | func_800D8EFC | 800D8EFC | 0x3C | - | - | tbl:D_80127974 | - | tu_94390 | 1 | -; shared 1 | - | -
-no | func_800D8F38 | 800D8F38 | 0x24 | - | - | tbl:D_80127974 | - | tu_AC440 | 0 | -; shared 1 | - | -
-no | func_800D8F5C | 800D8F5C | 0x50 | - | - | tbl:D_80127974 | - | tu_AC440 | 0 | -; shared 1 | - | -
-no | func_800D8FAC | 800D8FAC | 0x3C | - | - | tbl:D_80127974 | - | tu_94390 | 1 | -; shared 1 | - | -
-no | func_800D8FE8 | 800D8FE8 | 0x88 | - | - | tbl:D_80127974 | - | tu_94390 tu_AFA30 | 2 | -; shared 1 | - | -
-ro-no ro:shared D_800B5EA4 da:shared D_80127974 | func_800D9070 | 800D9070 | 0x3C | - | - | tbl:D_80127974 | - | tu_94390 | 1 | -; shared 1 | - | -
-no | func_800D90AC | 800D90AC | 0x64 | - | func_800D8284 func_800D9110 | - | - | libc tu_94390 | 1 | -; shared 3 | - | -
-ro-no ro:shared D_800B5E9C da:shared D_80127974 | func_800D9110 | 800D9110 | 0x80 | - | - | tbl:D_80127974 | func_800D80EC func_800D90AC | - | 0 | -; shared 2 | - | -
-ro-no ro:shared D_800B5E9C da:shared D_80127974 | func_800D9190 | 800D9190 | 0x84 | - | - | tbl:D_80127974 | func_800D7F3C func_800D839C | - | 0 | -; shared 2 | - | -
-no | func_800D9214 | 800D9214 | 0xC0 | - | - | - | - | libc | 0 | - | - | -
-no | func_800D92D4 | 800D92D4 | 0x9C | - | func_800D7BE0 | - | - | - | 0 | - | - | -
-ro-no ro:shared D_800B5E9C da:shared D_80127974 | func_800D9370 | 800D9370 | 0x64 | - | - | tbl:D_80127974 | - | libc sprintf tu_94390 tu_94AA0 | 2: GWC4 | -; shared 2 | - | -
-no | func_800D93D4 | 800D93D4 | 0x88 | - | - | tbl:D_80127974 | - | tu_94390 tu_AFA30 | 2 | -; shared 1 | - | -
-no | func_800D945C | 800D945C | 0x40 | - | - | tbl:D_80127974 | - | tu_4C370 tu_967F0 | 0 | -; shared 2 | - | -
-no | func_800D949C | 800D949C | 0x6C | - | - | tbl:D_80127974 | - | tu_4D370 tu_A2C70 | 0 | -; shared 2 | - | -
-no | func_800D9508 | 800D9508 | 0x64 | - | - | tbl:D_80127974 | - | tu_4D370 tu_967F0 | 0 | -; shared 3 | - | -
-no | func_800D956C | 800D956C | 0xC0 | - | - | tbl:D_80127974 tu_88A80:1 | - | libc tu_A80B0 tu_DD50 | 1: LV1 | -; shared 3 | - | -
-no | func_800D962C | 800D962C | 0x2C | - | - | tbl:D_80127974 tu_88A80:1 tu_89D80:1 | - | - | 0 | -; shared 1 | - | -
-no | func_800D9658 | 800D9658 | 0x14 | - | - | tu_A2C70:1 | - | - | 0 | -; shared 1 | - | -
-no | func_800D966C | 800D966C | 0x14 | - | - | tbl:D_80127974 | - | - | 0 | -; shared 1 | - | -
-ro-no ro:order da:shared D_80127974 | func_800D9680 | 800D9680 | 0x40 | - | - | tbl:D_80127974 | - | tu_4C370 | 0 | -; shared 2 | - | -
-ro-no ro:order da:shared D_80127974 | func_800D96C0 | 800D96C0 | 0x40 | - | - | tbl:D_80127974 | - | tu_4C370 | 0 | -; shared 2 | - | -
-ro-no ro:order da:shared D_80127974 | func_800D9700 | 800D9700 | 0x40 | - | - | tbl:D_80127974 tu_89D80:1 | - | tu_4C370 | 0 | -; shared 2 | - | -
-ro-no ro:order da:shared D_80127974 | func_800D9740 | 800D9740 | 0x30 | - | - | tbl:D_80127974 | - | tu_94390 tu_AEDE0 | 1 | -; shared 1 | - | -
-ro-no ro:shared D_800B5E68 da:shared D_80127974 | func_800D9770 | 800D9770 | 0x14 | - | - | tbl:D_80127974 | - | - | 0 | -; shared 1 | - | -
-no | func_800D9784 | 800D9784 | 0x30 | - | - | tbl:D_80127974 | - | tu_94390 tu_AEDE0 | 1 | -; shared 1 | - | -
-no | func_800D97B4 | 800D97B4 | 0x30 | - | - | tbl:D_80127974 | - | tu_94390 tu_AEDE0 | 1 | -; shared 1 | - | -
-no | func_800D97E4 | 800D97E4 | 0x8C | - | - | tbl:D_80127974 | - | tu_8EB0 | 0 | -; shared 2 | - | -
-ro-no ro:- da:shared D_80127974 | func_800D9870 | 800D9870 | 0x10 | - | - | tbl:D_80127974 | - | - | 0 | -; shared 1 | - | -
-ro-no ro:- da:shared D_80127974 | func_800D9880 | 800D9880 | 0x10 | - | - | tbl:D_80127974 | - | - | 0 | -; shared 1 | - | -
-open ro:- da:- | func_800D9890 | 800D9890 | 0x8 | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | - | - | 0 | - | - | -
-no | _._12Unk_800D991C | 800D9898 | 0x84 | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | _._12Unk_800D8A54 | tu_4BF70 | 0 | -; shared 1 | - | -
-no | func_800D991C | 800D991C | 0x68 | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | func_800D8A54 | - | 0 | -; shared 1 | - | -
+START | UiCmd_GoNextScreen | 800D79C0 | 0x118 | - | - | tbl:gUiCommandHandlers | - | libc tu_94390 tu_A2C70 tu_AFA30 | 5: DID1 || DID2 || DID3 || NGGO || GMWM | -; shared 2 | - | -
+no | UiCmd_FillScoreScreen | 800D7AD8 | 0x108 | - | - | tbl:gUiCommandHandlers | - | libc sprintf tu_94390 tu_94AA0 tu_DD50 | 4: YSC1 || YSC3 || YSC4 | -; shared 4 | - | -
+ro-no ro:shared D_800B5EB4 da:shared gUiCommandHandlers | UiCmd_FillHighScoresO | 800D7BE0 | 0x35C | - | - | tbl:gUiCommandHandlers | HighScore_Compare | libc sprintf tu_94390 | 5 | -; shared 2 | - | -
+no | UiCmd_FillHighScoresN | 800D7F3C | 0x1B0 | - | UiCmd_NextLevelN UiCmd_PrevLevelN UiCmd_RefreshN | - | - | libc sprintf tu_94390 | 4 | -; shared 2 | - | -
+no | UiCmd_FillHighScoresB | 800D80EC | 0x198 | - | UiCmd_NextLevelB UiCmd_PrevLevelB UiCmd_RefreshB | - | - | libc sprintf tu_94390 | 3 | -; shared 2 | - | -
+no | UiCmd_NextLevelB | 800D8284 | 0x118 | - | - | tbl:gUiCommandHandlers | UiCmd_FillHighScoresB UiCmd_FillLevelNameB | libc tu_94390 | 2: BHAR | -; shared 3 | - | -
+no | UiCmd_FillLevelNameN | 800D839C | 0xB8 | - | UiCmd_NextLevelN UiCmd_PrevLevelN UiCmd_RefreshN | - | - | libc tu_94390 tu_DBE20 | 3: DUMY | -; shared 4 | - | -
+no | UiCmd_PrevLevelB | 800D8454 | 0x158 | - | - | tbl:gUiCommandHandlers | UiCmd_FillHighScoresB | libc tu_94390 | 2: BHAL | -; shared 3 | - | -
+no | UiCmd_NextLevelN | 800D85AC | 0x100 | - | - | tbl:gUiCommandHandlers | UiCmd_FillHighScoresN UiCmd_FillLevelNameN | libc tu_94390 | 2: NHAR | -; shared 3 | - | -
+no | UiCmd_PrevLevelN | 800D86AC | 0xF4 | - | - | tbl:gUiCommandHandlers | UiCmd_FillHighScoresN UiCmd_FillLevelNameN | libc tu_94390 | 2: NHAL | -; shared 3 | - | -
+ro-no ro:shared D_800B5EB4 da:shared gUiCommandHandlers | UiCmd_OpenSoundMenu | 800D87A0 | 0xF0 | - | - | tbl:gUiCommandHandlers | - | tu_94390 tu_AFA30 tu_FE010 | 4: SDSE || SDM | -; shared 2 | - | -
+ro-no ro:shared D_800B5EA4 da:shared gUiCommandHandlers | UiCmd_ShowControls | 800D8890 | 0x1A0 | - | - | tbl:gUiCommandHandlers tu_89D80:1 | - | libc tu_94390 tu_9CA70 tu_9E530 | 0 | -; shared 9 | - | -
+ro-no ro:shared D_800B5EA4 da:shared gUiCommandHandlers | _._9UiCommand | 800D8A30 | 0x24 | - | _._17UiCommandRegistry | - | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
+no | __9UiCommand | 800D8A54 | 0x10 | - | __17UiCommandRegistry | - | - | - | 0 | - | - | -
+no | run__17UiCommandRegistryPCcll | 800D8A64 | 0xEC | - | - | tu_103130:3 tu_1049B0:1 tu_107570:4 tu_9F7C0:5 tu_A2C70:1 tu_AEDE0:1 tu_B13E0:1 tu_B1680:3 tu_B1CC0:1 tu_FE470:1 tu_FF430:3 tu_FF910:1 | - | libc | 0 | - | - | -
+ro-no ro:shared D_800B5EA4 da:shared gUiCommandHandlers | find__17UiCommandRegistryPCcl | 800D8B50 | 0xB8 | - | - | - | - | libc | 0 | - | - | -
+no | nextSlot__17UiCommandRegistry | 800D8C08 | 0x20 | - | - | - | - | - | 0 | - | - | -
+no | setKey__9UiCommandl | 800D8C28 | 0x48 | - | - | tu_8BA90:1 | - | - | 0 | gUiCommandHandlers | - | -
+ro-no ro:shared D_800B5EA4 da:shared gUiCommandHandlers | setKind__9UiCommandl | 800D8C70 | 0x8 | - | - | tu_8BA90:1 | - | - | 0 | - | - | -
+no | setName__9UiCommandPCc | 800D8C78 | 0x1C | - | - | tu_8BA90:1 | - | libc | 0 | - | - | -
+no | UiCmd_SetDifficulty | 800D8C94 | 0x54 | - | - | tbl:gUiCommandHandlers | - | tu_8EB0 tu_967F0 | 0 | -; shared 2 | - | -
+no | UiCmd_ToggleCheatList | 800D8CE8 | 0x94 | - | - | tbl:gUiCommandHandlers | - | tu_B00E0 | 0 | -; shared 2 | - | -
+no | UiCmd_OpenLevelEntry | 800D8D7C | 0x6C | - | - | tbl:gUiCommandHandlers | - | sprintf tu_94390 tu_A2C70 | 2: LBX1 | -; shared 2 | - | -
+no | UiCmd_ShowPakScreen | 800D8DE8 | 0x48 | - | - | tbl:gUiCommandHandlers | - | tu_A2C70 | 0 | -; shared 2 | - | -
+ro-no ro:shared D_800B5EA4 da:shared gUiCommandHandlers | UiCmd_FillLayoutChoice | 800D8E30 | 0x3C | - | - | tbl:gUiCommandHandlers | - | tu_94390 | 1: CCPT | -; shared 2 | - | -
+no | UiCmd_FillAngleSliders | 800D8E6C | 0x90 | - | - | tbl:gUiCommandHandlers | - | tu_94390 tu_967F0 tu_FE010 | 2: SE3 || SE4 | -; shared 2 | - | -
+no | UiCmd_SelectSnd | 800D8EFC | 0x3C | - | - | tbl:gUiCommandHandlers | - | tu_94390 | 1 | -; shared 1 | - | -
+no | UiCmd_LoadGame | 800D8F38 | 0x24 | - | - | tbl:gUiCommandHandlers | - | tu_AC440 | 0 | -; shared 1 | - | -
+no | UiCmd_SaveGame | 800D8F5C | 0x50 | - | - | tbl:gUiCommandHandlers | - | tu_AC440 | 0 | -; shared 1 | - | -
+no | UiCmd_SelectSdlm | 800D8FAC | 0x3C | - | - | tbl:gUiCommandHandlers | - | tu_94390 | 1 | -; shared 1 | - | -
+no | UiCmd_ShowSdlm | 800D8FE8 | 0x88 | - | - | tbl:gUiCommandHandlers | - | tu_94390 tu_AFA30 | 2 | -; shared 1 | - | -
+ro-no ro:shared D_800B5EA4 da:shared gUiCommandHandlers | UiCmd_SelectSdls | 800D9070 | 0x3C | - | - | tbl:gUiCommandHandlers | - | tu_94390 | 1 | -; shared 1 | - | -
+no | UiCmd_FillLevelNameB | 800D90AC | 0x64 | - | UiCmd_NextLevelB UiCmd_RefreshB | - | - | libc tu_94390 | 1 | -; shared 3 | - | -
+ro-no ro:shared D_800B5E9C da:shared gUiCommandHandlers | UiCmd_RefreshB | 800D9110 | 0x80 | - | - | tbl:gUiCommandHandlers | UiCmd_FillHighScoresB UiCmd_FillLevelNameB | - | 0 | -; shared 2 | - | -
+ro-no ro:shared D_800B5E9C da:shared gUiCommandHandlers | UiCmd_RefreshN | 800D9190 | 0x84 | - | - | tbl:gUiCommandHandlers | UiCmd_FillHighScoresN UiCmd_FillLevelNameN | - | 0 | -; shared 2 | - | -
+no | HighScore_AddName | 800D9214 | 0xC0 | - | - | - | - | libc | 0 | - | - | -
+no | HighScore_Compare | 800D92D4 | 0x9C | - | UiCmd_FillHighScoresO | - | - | - | 0 | - | - | -
+ro-no ro:shared D_800B5E9C da:shared gUiCommandHandlers | UiCmd_FillTotalScore | 800D9370 | 0x64 | - | - | tbl:gUiCommandHandlers | - | libc sprintf tu_94390 tu_94AA0 | 2: GWC4 | -; shared 2 | - | -
+no | UiCmd_ShowSdls | 800D93D4 | 0x88 | - | - | tbl:gUiCommandHandlers | - | tu_94390 tu_AFA30 | 2 | -; shared 1 | - | -
+no | UiCmd_SetMusicVolume | 800D945C | 0x40 | - | - | tbl:gUiCommandHandlers | - | tu_4C370 tu_967F0 | 0 | -; shared 2 | - | -
+no | UiCmd_LeaveSoundMenu | 800D949C | 0x6C | - | - | tbl:gUiCommandHandlers | - | tu_4D370 tu_A2C70 | 0 | -; shared 2 | - | -
+no | UiCmd_SetSfxVolume | 800D9508 | 0x64 | - | - | tbl:gUiCommandHandlers | - | tu_4D370 tu_967F0 | 0 | -; shared 3 | - | -
+no | UiCmd_CountdownToDemo | 800D956C | 0xC0 | - | - | tbl:gUiCommandHandlers tu_88A80:1 | - | libc tu_A80B0 tu_DD50 | 1: LV1 | -; shared 3 | - | -
+no | UiCmd_ResetAttract | 800D962C | 0x2C | - | - | tbl:gUiCommandHandlers tu_88A80:1 tu_89D80:1 | - | - | 0 | -; shared 1 | - | -
+no | UiCmd_ResetIdleTimer | 800D9658 | 0x14 | - | - | tu_A2C70:1 | - | - | 0 | -; shared 1 | - | -
+no | func_800D966C | 800D966C | 0x14 | - | - | tbl:gUiCommandHandlers | - | - | 0 | -; shared 1 | - | -
+ro-no ro:order da:shared gUiCommandHandlers | UiCmd_PlayMusic1E | 800D9680 | 0x40 | - | - | tbl:gUiCommandHandlers | - | tu_4C370 | 0 | -; shared 2 | - | -
+ro-no ro:order da:shared gUiCommandHandlers | UiCmd_PlayMusic1D | 800D96C0 | 0x40 | - | - | tbl:gUiCommandHandlers | - | tu_4C370 | 0 | -; shared 2 | - | -
+ro-no ro:order da:shared gUiCommandHandlers | UiCmd_PlayMusic1C | 800D9700 | 0x40 | - | - | tbl:gUiCommandHandlers tu_89D80:1 | - | tu_4C370 | 0 | -; shared 2 | - | -
+ro-no ro:order da:shared gUiCommandHandlers | UiCmd_ShowPakDelete | 800D9740 | 0x30 | - | - | tbl:gUiCommandHandlers | - | tu_94390 tu_AEDE0 | 1 | -; shared 1 | - | -
+ro-no ro:shared D_800B5E68 da:shared gUiCommandHandlers | func_800D9770 | 800D9770 | 0x14 | - | - | tbl:gUiCommandHandlers | - | - | 0 | -; shared 1 | - | -
+no | UiCmd_PakDelete | 800D9784 | 0x30 | - | - | tbl:gUiCommandHandlers | - | tu_94390 tu_AEDE0 | 1 | -; shared 1 | - | -
+no | UiCmd_PakAbortDelete | 800D97B4 | 0x30 | - | - | tbl:gUiCommandHandlers | - | tu_94390 tu_AEDE0 | 1 | -; shared 1 | - | -
+no | func_800D97E4 | 800D97E4 | 0x8C | - | - | tbl:gUiCommandHandlers | - | tu_8EB0 | 0 | -; shared 2 | - | -
+ro-no ro:- da:shared gUiCommandHandlers | func_800D9870 | 800D9870 | 0x10 | - | - | tbl:gUiCommandHandlers | - | - | 0 | -; shared 1 | - | -
+ro-no ro:- da:shared gUiCommandHandlers | UiCmd_SetThrowAngle | 800D9880 | 0x10 | - | - | tbl:gUiCommandHandlers | - | - | 0 | -; shared 1 | - | -
+open ro:- da:- | clearFlag__17UiCommandRegistry | 800D9890 | 0x8 | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | - | - | 0 | - | - | -
+no | _._17UiCommandRegistry | 800D9898 | 0x84 | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | _._9UiCommand | tu_4BF70 | 0 | -; shared 1 | - | -
+no | __17UiCommandRegistry | 800D991C | 0x68 | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | __9UiCommand | - | 0 | -; shared 1 | - | -

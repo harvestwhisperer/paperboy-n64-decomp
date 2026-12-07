@@ -4,7 +4,7 @@
 #include "common.h"
 
 extern "C" {
-void func_800C28A0(const char* name);
+void Dmb_Read(const char* name);
 }
 
 #endif

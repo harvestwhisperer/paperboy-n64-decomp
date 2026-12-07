@@ -1,7 +1,7 @@
 #include "common.h"
-#pragma implementation "unk_800D5E54.h"
-#include "types/unk_800D5E54.h"
-#include "types/unk_800B55D8.h"
+#pragma implementation "input_router.h"
+#include "types/input_router.h"
+#include "types/input_handler.h"
 #include "types/n64_controller_system.h"
 #include "types/input/input_device.h"
 #include "types/app.h"
@@ -12,18 +12,18 @@
 
 // Inlined into the router's constructor and destructor; #pragma implementation also emits
 // them at the end of the TU, in reverse order.
-inline Unk_800D5E54_Port::Unk_800D5E54_Port() {
+inline InputRouter_Port::InputRouter_Port() {
     flags = 0;
     timer = 0;
     strength = 0;
 }
 
-inline Unk_800D5E54_Port::~Unk_800D5E54_Port() {
+inline InputRouter_Port::~InputRouter_Port() {
 }
 
 #ifdef NON_MATCHING
-void Unk_800D5E54::func_800D4CD0() {  // differs: the port loop keeps its counter and offset in other registers; flags set through a computed address
-    input = D_8006AB04->unk48->vfunc13();
+void InputRouter::init() {  // differs: the port loop keeps its counter and offset in other registers; flags set through a computed address
+    input = gGameContextPtr->unk48->getControllerSystem();
     mode = 0;
     for (s32 i = 0; i < 4; i++) {
         handlers[i] = NULL;
@@ -36,15 +36,15 @@ void Unk_800D5E54::func_800D4CD0() {  // differs: the port loop keeps its counte
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_9D0B0", func_800D4CD0);
+INCLUDE_ASM("src/seg2/tu_9D0B0", init__11InputRouter);
 #endif
 
 #ifdef NON_MATCHING
-void Unk_800D5E54::func_800D4DA0(s32 port) {  // differs: the ROM reloads the port's flags for each test (offset + this)
-    if (port < 1 && D_8006AB10->unk168 == 0 && (ports[port].flags & 1) && (ports[port].flags & 2)) {
+void InputRouter::stopRumble(s32 port) {  // differs: the ROM reloads the port's flags for each test (offset + this)
+    if (port < 1 && gGameSubContext->unk168 == 0 && (ports[port].flags & 1) && (ports[port].flags & 2)) {
         ControllerDevice* dev = input->entries[port];
-        if (dev != NULL && dev->vfunc37() == 0) {
-            Unk_800D5E54_Port* p = &ports[port];
+        if (dev != NULL && dev->motorStop() == 0) {
+            InputRouter_Port* p = &ports[port];
             p->timer = 0;
             p->strength = 0;
             p->flags &= ~2;
@@ -52,11 +52,11 @@ void Unk_800D5E54::func_800D4DA0(s32 port) {  // differs: the ROM reloads the po
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_9D0B0", func_800D4DA0);
+INCLUDE_ASM("src/seg2/tu_9D0B0", stopRumble__11InputRouterl);
 #endif
 
 #ifdef NON_MATCHING
-void Unk_800D5E54::func_800D4E54(Unk_800B55D8* handler, ControllerDevice* dev) {  // differs: the handler and device swap registers; float zero kept in another register
+void InputRouter::stickToEvents(InputHandler* handler, ControllerDevice* dev) {  // differs: the handler and device swap registers; float zero kept in another register
     InputDevice::Callback* q = &handler->queue;
     f32 x = dev->getAxisValue(1);
     f32 y = dev->getAxisValue(2);
@@ -79,89 +79,89 @@ void Unk_800D5E54::func_800D4E54(Unk_800B55D8* handler, ControllerDevice* dev) {
 
     if (x != 0.0f) {
         if (x > 0.0f) {
-            if (D_80127704 < 0.0f) {
-                q->onReleased(dev, dev->func_80041814()[1], 0);
+            if (gLastStickX < 0.0f) {
+                q->onReleased(dev, dev->getAnalogMap()[1], 0);
             }
-            if (D_80127704 <= 0.0f) {
-                q->onPressed(dev, dev->func_80041814()[0], 0);
+            if (gLastStickX <= 0.0f) {
+                q->onPressed(dev, dev->getAnalogMap()[0], 0);
             }
         } else {
-            if (D_80127704 > 0.0f) {
-                q->onReleased(dev, dev->func_80041814()[0], 0);
+            if (gLastStickX > 0.0f) {
+                q->onReleased(dev, dev->getAnalogMap()[0], 0);
             }
-            if (D_80127704 >= 0.0f) {
-                q->onPressed(dev, dev->func_80041814()[1], 0);
+            if (gLastStickX >= 0.0f) {
+                q->onPressed(dev, dev->getAnalogMap()[1], 0);
             }
         }
-    } else if (D_80127704 < 0.0f) {
-        q->onReleased(dev, dev->func_80041814()[1], 0);
-    } else if (D_80127704 > 0.0f) {
-        q->onReleased(dev, dev->func_80041814()[0], 0);
+    } else if (gLastStickX < 0.0f) {
+        q->onReleased(dev, dev->getAnalogMap()[1], 0);
+    } else if (gLastStickX > 0.0f) {
+        q->onReleased(dev, dev->getAnalogMap()[0], 0);
     }
 
     if (y != 0.0f) {
         if (y > 0.0f) {
-            if (D_80127708 < 0.0f) {
-                q->onReleased(dev, dev->func_80041814()[2], 0);
+            if (gLastStickY < 0.0f) {
+                q->onReleased(dev, dev->getAnalogMap()[2], 0);
             }
-            if (D_80127708 <= 0.0f) {
-                q->onPressed(dev, dev->func_80041814()[3], 0);
+            if (gLastStickY <= 0.0f) {
+                q->onPressed(dev, dev->getAnalogMap()[3], 0);
             }
         } else {
-            if (D_80127708 > 0.0f) {
-                q->onReleased(dev, dev->func_80041814()[3], 0);
+            if (gLastStickY > 0.0f) {
+                q->onReleased(dev, dev->getAnalogMap()[3], 0);
             }
-            if (D_80127708 >= 0.0f) {
-                q->onPressed(dev, dev->func_80041814()[2], 0);
+            if (gLastStickY >= 0.0f) {
+                q->onPressed(dev, dev->getAnalogMap()[2], 0);
             }
         }
-    } else if (D_80127708 < 0.0f) {
-        q->onReleased(dev, dev->func_80041814()[2], 0);
-    } else if (D_80127708 > 0.0f) {
-        q->onReleased(dev, dev->func_80041814()[3], 0);
+    } else if (gLastStickY < 0.0f) {
+        q->onReleased(dev, dev->getAnalogMap()[2], 0);
+    } else if (gLastStickY > 0.0f) {
+        q->onReleased(dev, dev->getAnalogMap()[3], 0);
     }
 
-    D_80127704 = x;
-    D_80127708 = y;
+    gLastStickX = x;
+    gLastStickY = y;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_9D0B0", func_800D4E54);
+INCLUDE_ASM("src/seg2/tu_9D0B0", stickToEvents__11InputRouterP12InputHandlerP16ControllerDevice);
 #endif
 
 #ifdef NON_MATCHING
-s32 Unk_800D5E54::func_800D5224() {  // differs: this and the bound handler swap saved registers
+s32 InputRouter::processEvents() {  // differs: this and the bound handler swap saved registers
     ControllerDevice* dev = (ControllerDevice*)input->unk3C;
-    Unk_800B55D8* bound = NULL;
+    InputHandler* bound = NULL;
     if (dev != NULL) {
-        bound = (Unk_800B55D8*)dev->handler;
+        bound = (InputHandler*)dev->handler;
     }
     for (s32 i = 0; i < 4; i++) {
         if (handlers[i] == NULL) {
             continue;
         }
         if (handlers[i] == bound) {
-            func_800D4E54(bound, dev);
+            stickToEvents(bound, dev);
         }
-        switch (handlers[i]->vfunc3()) {
+        switch (handlers[i]->processEvents()) {
             case 0:
                 return 0;
             case 8:
                 return 8;
             case 2:
                 mode = (mode + 1) % 4;
-                func_800D5914(mode);
+                setMode(mode);
                 return 2;
         }
     }
     return -1;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_9D0B0", func_800D5224);
+INCLUDE_ASM("src/seg2/tu_9D0B0", processEvents__11InputRouter);
 #endif
 
 #ifdef NON_MATCHING
-void Unk_800D5E54::func_800D5358(s32 i) {  // differs: loop and pointer registers differ
-    Unk_800B55D8* h = handlers[i];
+void InputRouter::calcAxes(s32 i) {  // differs: loop and pointer registers differ
+    InputHandler* h = handlers[i];
     ControllerDevice* dev;
     s32 a;
 
@@ -213,16 +213,16 @@ void Unk_800D5E54::func_800D5358(s32 i) {  // differs: loop and pointer register
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_9D0B0", func_800D5358);
+INCLUDE_ASM("src/seg2/tu_9D0B0", calcAxes__11InputRouterl);
 #endif
 
 #ifdef NON_MATCHING
-void Unk_800D5E54::func_800D5668(s32 dt) {  // differs: the port loop's address computation (offset + this, flags reloaded)
+void InputRouter::update(s32 dt) {  // differs: the port loop's address computation (offset + this, flags reloaded)
     s32 i;
     for (i = 0; i < 4; i++) {
         if (handlers[i] != NULL) {
-            func_800D5358(i);
-            handlers[i]->vfunc4(dt);
+            calcAxes(i);
+            handlers[i]->updateAnalog(dt);
         }
     }
     for (i = 0; i < 1; i++) {
@@ -233,21 +233,21 @@ void Unk_800D5E54::func_800D5668(s32 dt) {  // differs: the port loop's address 
         if (running) {
             ports[i].timer -= dt;
             if (ports[i].timer <= 0) {
-                func_800D4DA0(i);
+                stopRumble(i);
             }
         }
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_9D0B0", func_800D5668);
+INCLUDE_ASM("src/seg2/tu_9D0B0", update__11InputRouterl);
 #endif
 
-static inline Unk_800B55D8_Maps* Handler_maps(Unk_800B55D8* h, s32 i) {
+static inline InputHandler_Maps* Handler_maps(InputHandler* h, s32 i) {
     return &h->maps[i];
 }
 
 #ifdef NON_MATCHING
-void Unk_800D5E54::func_800D5760(s32 handler, s32 device) {  // differs: the maps element address is copied to a second register
+void InputRouter::bind(s32 handler, s32 device) {  // differs: the maps element address is copied to a second register
     ControllerDevice* dev = NULL;
     switch (device) {
         case -1:
@@ -267,28 +267,28 @@ void Unk_800D5E54::func_800D5760(s32 handler, s32 device) {  // differs: the map
     }
     if (handler == -1) {
         dev->handler = NULL;
-        dev->func_80041854(NULL, NULL);
+        dev->setCodeMaps(NULL, NULL);
         dev->disable();
     } else if (handlers[handler] != NULL) {
         dev->handler = &handlers[handler]->queue;
         dev->hasAnalogHooks = 1;
         dev->enable();
-        dev->func_80041854(Handler_maps(handlers[handler], device)->buttons,
+        dev->setCodeMaps(Handler_maps(handlers[handler], device)->buttons,
                            Handler_maps(handlers[handler], device)->axes);
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_9D0B0", func_800D5760);
+INCLUDE_ASM("src/seg2/tu_9D0B0", bind__11InputRouterll);
 #endif
 
-void Unk_800D5E54::func_800D5884(f32 deadzone) {
+void InputRouter::setDeadZone(f32 deadzone) {
     ControllerDevice* dev = input->entries[0];
     if (dev != NULL) {
         dev->setDeadzone(deadzone * 11.0f);
     }
 }
 
-u16 func_800D58D4(u16* map, s32 code) {
+u16 Input_FindCode(u16* map, s32 code) {
     for (u16 i = 0; i < 16; i++) {
         if (map[i] == code * 2) {
             return i;
@@ -297,54 +297,54 @@ u16 func_800D58D4(u16* map, s32 code) {
     return 0xFFFF;
 }
 
-void Unk_800D5E54::func_800D5914(s32 m) {
+void InputRouter::setMode(s32 m) {
     mode = m;
     switch (m) {
         case 1:
-            func_800D5760(1, 0);
-            func_800D5760(2, 2);
-            func_800D5760(2, 1);
+            bind(1, 0);
+            bind(2, 2);
+            bind(2, 1);
             break;
         case 2:
-            func_800D5760(2, 0);
-            func_800D5760(2, 2);
-            func_800D5760(2, 1);
+            bind(2, 0);
+            bind(2, 2);
+            bind(2, 1);
             break;
         case 3:
-            func_800D5760(3, 0);
-            func_800D5760(3, 2);
-            func_800D5760(3, 1);
+            bind(3, 0);
+            bind(3, 2);
+            bind(3, 1);
             break;
         case 0:
-            func_800D5760(0, 0);
-            func_800D5760(0, 2);
-            func_800D5760(0, 1);
+            bind(0, 0);
+            bind(0, 2);
+            bind(0, 1);
             break;
     }
 }
 
-void Unk_800D5E54::func_800D5A20(s32 i, Unk_800B55D8* handler) {
+void InputRouter::setHandler(s32 i, InputHandler* handler) {
     handlers[i] = handler;
 }
 
-void Unk_800D5E54::func_800D5A30() {
+void InputRouter::unbindAll() {
     s32 i;
     for (i = 0; i < 3; i++) {
-        func_800D5760(-1, i);
+        bind(-1, i);
     }
     for (i = 0; i < 1; i++) {
-        func_800D4DA0(i);
+        stopRumble(i);
     }
 }
 
-void Unk_800D5E54::func_800D5A94() {
+void InputRouter::func_800D5A94() {
 }
 
-void Unk_800D5E54::func_800D5A9C() {
-    ((Unk_800B5918*)handlers[1])->func_800D7030(1);
+void InputRouter::replayPlayerInput() {
+    ((PlayerInput*)handlers[1])->replayChanges(1);
 }
 
-void Unk_800D5E54::func_800D5ABC() {
+void InputRouter::checkRumblePaks() {
     for (s32 port = 0; port < 1; port++) {
         ControllerDevice* dev = input->entries[port];
         if (dev != NULL) {
@@ -354,7 +354,7 @@ void Unk_800D5E54::func_800D5ABC() {
 }
 
 #ifdef NON_MATCHING
-void Unk_800D5E54::func_800D5B20(s32 port) {  // differs: the ROM reloads the port's flags for each test (offset + this)
+void InputRouter::resumeRumble(s32 port) {  // differs: the ROM reloads the port's flags for each test (offset + this)
     if (port < 1) {
         s32 on = FALSE;
         if (ports[port].flags & 1) {
@@ -363,18 +363,18 @@ void Unk_800D5E54::func_800D5B20(s32 port) {  // differs: the ROM reloads the po
         if (on) {
             ControllerDevice* dev = input->entries[port];
             if (dev != NULL) {
-                dev->vfunc36();
+                dev->motorStart();
             }
         }
         ports[port].flags &= ~4;
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_9D0B0", func_800D5B20);
+INCLUDE_ASM("src/seg2/tu_9D0B0", resumeRumble__11InputRouterl);
 #endif
 
 #ifdef NON_MATCHING
-void Unk_800D5E54::func_800D5BD4(s32 port) {  // differs: the ROM reloads the port's flags for each test (offset + this)
+void InputRouter::pauseRumble(s32 port) {  // differs: the ROM reloads the port's flags for each test (offset + this)
     if (port < 1) {
         s32 on = FALSE;
         if (ports[port].flags & 1) {
@@ -385,21 +385,21 @@ void Unk_800D5E54::func_800D5BD4(s32 port) {  // differs: the ROM reloads the po
             if (dev == NULL) {
                 return;
             }
-            dev->vfunc37();
+            dev->motorStop();
         }
         ports[port].flags |= 4;
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_9D0B0", func_800D5BD4);
+INCLUDE_ASM("src/seg2/tu_9D0B0", pauseRumble__11InputRouterl);
 #endif
 
 #ifdef NON_MATCHING
-void Unk_800D5E54::func_800D5C74(s32 port, s32 time, f32 strength) {  // differs: the port's address is offset + this
-    if (port < 1 && D_8006AB10->unk168 == 0 && (ports[port].flags & 1)) {
+void InputRouter::startRumble(s32 port, s32 time, f32 strength) {  // differs: the port's address is offset + this
+    if (port < 1 && gGameSubContext->unk168 == 0 && (ports[port].flags & 1)) {
         ControllerDevice* dev = input->entries[port];
-        if (dev != NULL && dev->vfunc36() == 0) {
-            Unk_800D5E54_Port* p = &ports[port];
+        if (dev != NULL && dev->motorStart() == 0) {
+            InputRouter_Port* p = &ports[port];
             if (p->timer < time) {
                 p->timer = time;
                 p->strength = strength;
@@ -409,11 +409,11 @@ void Unk_800D5E54::func_800D5C74(s32 port, s32 time, f32 strength) {  // differs
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_9D0B0", func_800D5C74);
+INCLUDE_ASM("src/seg2/tu_9D0B0", startRumble__11InputRouterllf);
 #endif
 
-s32 Unk_800D5E54::func_800D5D3C() {
-    input = D_8006AB04->unk48->vfunc13();
+s32 InputRouter::hasRumblePak() {
+    input = gGameContextPtr->unk48->getControllerSystem();
     for (u8 i = 0; i < 1; i++) {
         ControllerDevice* dev = input->entries[0];
         if (dev != NULL) {
@@ -423,18 +423,18 @@ s32 Unk_800D5E54::func_800D5D3C() {
     return 0;
 }
 
-void Unk_800D5E54::func_800D5DB8() {
+void InputRouter::clearQueues() {
     for (s32 i = 0; i < 4; i++) {
         if (handlers[i] != NULL) {
-            handlers[i]->queue.func_80040B70();
+            handlers[i]->queue.clear();
         }
     }
 }
 
-Unk_800D5E54::~Unk_800D5E54() {
-    D_80127700 = NULL;
+InputRouter::~InputRouter() {
+    gInputRouter = NULL;
 }
 
-Unk_800D5E54::Unk_800D5E54() {
-    D_80127700 = this;
+InputRouter::InputRouter() {
+    gInputRouter = this;
 }

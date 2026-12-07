@@ -1,10 +1,10 @@
 #include "common.h"
-#include "types/unk_8012CB00.h"
-#include "types/unk_8012C9A8.h"
-#include "types/unk_8012C898.h"
-#include "types/unk_8012C830.h"
-#include "types/unk_8012CB30.h"
-#include "types/unk_8012C920.h"
+#include "types/gol_movie_set.h"
+#include "types/movie_ambient_event.h"
+#include "types/movie_camera_event.h"
+#include "types/movie_model_event.h"
+#include "types/movie_placement_event.h"
+#include "types/movie_light_event.h"
 #include "types/gol_file_parser.h"
 #include "types/render/gol_render_device.h"
 #include "types/surface/color.h"
@@ -17,7 +17,7 @@
 // flicker times in frames of 1/30 s).
 #ifdef NON_MATCHING
 // differs: the duration and the 33.33 literal are set up one call later (scheduling)
-void Unk_8012C9A8::func_80140830(GolFileParser* p) {
+void MovieAmbientEvent::read(GolFileParser* p) {
     ColorRGBA c;
     u32 duration = 0;
     f32 frameMs;
@@ -46,7 +46,7 @@ void Unk_8012C9A8::func_80140830(GolFileParser* p) {
                 c.g = p->readInt();
                 c.b = p->readInt();
                 c.a = 0xFF;
-                color.func_801215B0(*(Unk_801215CC*)&c);
+                color.set(*(PackedColor*)&c);
                 break;
             case 0x3C:
                 onTime = (s32)(p->readInt() * frameMs);
@@ -58,89 +58,89 @@ void Unk_8012C9A8::func_80140830(GolFileParser* p) {
     end = start + duration;
 }
 #else
-INCLUDE_ASM("src/seg3/tu_108B60", func_80140830);
+INCLUDE_ASM("src/seg3/tu_108B60", read__17MovieAmbientEventP13GolFileParser);
 #endif
 
 #ifndef NON_MATCHING
 __asm__(".pushsection .rodata\n    .align 3\n.popsection\n");
-INCLUDE_RODATA("src/seg3/tu_108B60", _vt.12Unk_8012C9A8);
+INCLUDE_RODATA("src/seg3/tu_108B60", _vt.17MovieAmbientEvent);
 #endif
 
-void Unk_8012C9A8::vfunc2(s32 dt) {
+void MovieAmbientEvent::update(s32 dt) {
     if (flags & 1) {
         if (countdown < (u32)dt) {
             if (flags & 2) {
                 flags &= ~2;
                 countdown = offTime;
-                movie->func_80141970(&color);
+                movie->removeAmbient(&color);
             } else {
                 flags |= 2;
                 countdown = onTime;
-                movie->func_80141984(&color);
+                movie->setAmbient(&color);
             }
         } else {
             countdown -= dt;
         }
     }
-    Unk_8012C960::vfunc2(dt);
+    MovieEvent::update(dt);
 }
 
-void Unk_8012C9A8::vfunc6(Unk_801422F8* movie, Unk_8013F998* listener) {
-    movie->func_80141970(&color);
-    Unk_8012C960::vfunc6(movie, listener);
+void MovieAmbientEvent::stop(Movie* movie, MovieListener* listener) {
+    movie->removeAmbient(&color);
+    MovieEvent::stop(movie, listener);
     if (listener != NULL) {
-        listener->vfunc10(movie, this, this);
+        listener->onAmbientStop(movie, this, this);
     }
     this->movie = NULL;
 }
 
-void Unk_8012C9A8::vfunc5(Unk_801422F8* movie, Unk_8013F998* listener) {
+void MovieAmbientEvent::begin(Movie* movie, MovieListener* listener) {
     countdown = onTime;
     flags |= 2;
-    movie->func_80141984(&color);
-    Unk_8012C960::vfunc5(movie, listener);
+    movie->setAmbient(&color);
+    MovieEvent::begin(movie, listener);
     if (listener != NULL) {
-        listener->vfunc9(movie, this, this);
+        listener->onAmbientStart(movie, this, this);
     }
     this->movie = movie;
 }
 
 #ifdef NON_MATCHING
-// differs: the ROM's is the implicit destructor (no vptr store); needs its atlas name (_._12Unk_8012C9A8)
-Unk_8012C9A8::~Unk_8012C9A8() {
+// differs: the ROM's is the implicit destructor (no vptr store); needs its atlas name (_._17MovieAmbientEvent)
+MovieAmbientEvent::~MovieAmbientEvent() {
 }
 #else
-INCLUDE_ASM("src/seg3/tu_108B60", _._12Unk_8012C9A8);
+INCLUDE_ASM("src/seg3/tu_108B60", _._17MovieAmbientEvent);
 #endif
 
 // Reads a movie: `{ 0x29 cameras 0x2E models 0x37 ... 0x35 ambients 0x3A lights 0x3B rate
 // 0x2C length }`, then sorts its events by start and by end time.
-void Unk_801422F8::func_80140BE0(Unk_8012CB00* set, GolFileParser* p) {
+void Movie::read(GolMovieSet* set, GolFileParser* p) {
     u32 i;
     u32 n;
     u32 token;
 
     if (this->set != NULL) {
-        func_80140FF4();
+        release();
     }
     this->set = set;
     p->expectToken(5);
     while ((token = p->nextToken()) != 6) {
         switch (token) {
             case 0x29:
-                func_801420D4(p);
+                readCameras(p);
                 break;
             case 0x2E:
-                func_80141FB4(p);
+                readModels(p);
                 break;
             case 0x37:
-                func_80141EA0(p);
+                readPlacements(p);
                 break;
             case 0x35:
-                func_80141D5C(p);
+                readAmbients(p);
                 break;
             case 0x3A:
-                func_80141C18(p);
+                readLights(p);
                 break;
             case 0x3B:
                 rate = baseRate = p->readInt();
@@ -157,22 +157,22 @@ void Unk_801422F8::func_80140BE0(Unk_8012CB00* set, GolFileParser* p) {
         i = 0;
         u32 count = cameraCount;
         for (; i < count; i++) {
-            u32 end = ((Unk_8012C898*)(i * sizeof(Unk_8012C898) + (u32)cameras))->end;
+            u32 end = ((MovieCameraEvent*)(i * sizeof(MovieCameraEvent) + (u32)cameras))->end;
             if (length < end) {
                 length = end;
             }
         }
     }
     eventCount = cameraCount + modelCount + unk14 + ambientCount + lightCount;
-    func_8004B3BC(D_80148330);
-    byStart = new Unk_8012C960*[eventCount];
-    func_8004B390();
+    Heap_PushId(gMovieHeapId);
+    byStart = new MovieEvent*[eventCount];
+    Heap_PopId();
     if (byStart == NULL) {
         __assert("", 0, 0, 0);
     }
-    func_8004B3BC(D_80148330);
-    byEnd = new Unk_8012C960*[eventCount];
-    func_8004B390();
+    Heap_PushId(gMovieHeapId);
+    byEnd = new MovieEvent*[eventCount];
+    Heap_PopId();
     if (byEnd == NULL) {
         __assert("", 0, 0, 0);
     }
@@ -202,11 +202,11 @@ void Unk_801422F8::func_80140BE0(Unk_8012CB00* set, GolFileParser* p) {
         byEnd[n] = &lights[i];
         n++;
     }
-    qsort(byStart, eventCount, sizeof(Unk_8012C960*), func_80140668);
-    qsort(byEnd, eventCount, sizeof(Unk_8012C960*), func_80140630);
+    qsort(byStart, eventCount, sizeof(MovieEvent*), MovieEvent_CompareStart);
+    qsort(byEnd, eventCount, sizeof(MovieEvent*), MovieEvent_CompareEnd);
 }
 
-static inline void Movie_init(Unk_801422F8* m) {
+static inline void Movie_init(Movie* m) {
     m->set = NULL;
     m->cameraCount = 0;
     m->cameras = NULL;
@@ -243,7 +243,7 @@ static inline void Movie_init(Unk_801422F8* m) {
 }
 
 // Frees the events.
-void Unk_801422F8::func_80140FF4() {
+void Movie::release() {
     if (byStart != NULL) {
         delete[] byStart;
     }
@@ -270,14 +270,14 @@ void Unk_801422F8::func_80140FF4() {
 
 // Advances the movie by `dt` milliseconds: starts and stops the events in between and updates
 // the running ones once per frame. At the end it stops, or rewinds when looping.
-void Unk_801422F8::func_801412B8(s32 dt) {
+void Movie::advance(s32 dt) {
     if (flags & 1) {
         s32 step = dt * rate;
         u32 t = ticks + step;
         u32 now = t / 1000;
 
         if (now >= length) {
-            func_80141634(time, now);
+            startStopEvents(time, now);
             if (flags & 2) {
                 time = 0;
                 ticks = 0;
@@ -285,12 +285,12 @@ void Unk_801422F8::func_801412B8(s32 dt) {
                 nextEnd = 0;
                 frames = 0;
                 while (1) {
-                    Unk_8012C960* e = running;
+                    MovieEvent* e = running;
                     if (e == NULL) {
                         break;
                     }
-                    e->vfunc6(this, set->listener);
-                    func_80141A6C(running);
+                    e->stop(this, set->listener);
+                    unlinkEvent(running);
                 }
                 t = 0;
                 now = 0;
@@ -303,7 +303,7 @@ void Unk_801422F8::func_801412B8(s32 dt) {
         } else {
             flags &= ~0xC;
         }
-        func_80141634(time, now);
+        startStopEvents(time, now);
         if (rate == baseRate) {
             frames += (f32)dt;
         } else {
@@ -311,7 +311,7 @@ void Unk_801422F8::func_801412B8(s32 dt) {
         }
         if (frames >= 1.0f) {
             s32 n = (s32)frames;
-            func_80141AB4(n);
+            updateEvents(n);
             frames -= (f32)n;
         }
         ticks = t;
@@ -323,8 +323,8 @@ void Unk_801422F8::func_801412B8(s32 dt) {
 // colour and the lights.
 #ifdef NON_MATCHING
 // differs: the ROM tests the ambient colour with bnez and copies the light loop's guard into both paths
-void Unk_801422F8::func_80141484(GolRenderDevice* dev, u32 camera) {
-    Unk_8012C960* e;
+void Movie::draw(GolRenderDevice* dev, u32 camera) {
+    MovieEvent* e;
     u32 i;
 
     if (cameraDepth != 0) {
@@ -332,25 +332,25 @@ void Unk_801422F8::func_80141484(GolRenderDevice* dev, u32 camera) {
             camera = cameraDepth - 1;
         }
         if (flags & 0x10) {
-            cameraStack[camera]->vfunc4(&viewport);
+            cameraStack[camera]->setViewport(&viewport);
         }
-        dev->vfunc9(cameraStack[camera]);
-        dev->vfunc24();
+        dev->setCamera(cameraStack[camera]);
+        dev->applyCamera();
         dev->vfunc59(4);
     }
-    dev->vfunc11();
+    dev->clearLights();
     if (ambient != NULL) {
-        dev->vfunc12((ColorRGBA*)ambient);
+        dev->setAmbientLight((ColorRGBA*)ambient);
     }
     for (i = 0; i < activeLightCount; i++) {
-        dev->vfunc13((Unk_800263C0*)activeLights[i]);
+        dev->addLight((DirectionalLight*)activeLights[i]);
     }
     e = running;
     while (1) {
         if (e == NULL) {
             break;
         }
-        e->vfunc3(dev);
+        e->draw(dev);
         e = e->next;
     }
     e = running;
@@ -358,23 +358,23 @@ void Unk_801422F8::func_80141484(GolRenderDevice* dev, u32 camera) {
         if (e == NULL) {
             break;
         }
-        e->vfunc4(dev);
+        e->drawTranslucent(dev);
         e = e->next;
     }
 }
 #else
-INCLUDE_ASM("src/seg3/tu_108B60", func_80141484);
+INCLUDE_ASM("src/seg3/tu_108B60", draw__5MovieP15GolRenderDeviceUl);
 #endif
 
-static inline s32 Movie_startsFirst(Unk_801422F8* m) {
+static inline s32 Movie_startsFirst(Movie* m) {
     return m->byStart[m->nextStart]->start <= m->byEnd[m->nextEnd]->end;
 }
 
 // Starts the events whose start and stops those whose end lies in `from`..`to`, in time order.
-void Unk_801422F8::func_80141634(u32 from, u32 to) {
+void Movie::startStopEvents(u32 from, u32 to) {
     while (1) {
         if (nextStart < eventCount && Movie_startsFirst(this)) {
-            Unk_8012C960* e = byStart[nextStart];
+            MovieEvent* e = byStart[nextStart];
             u32 t = e->start;
             s32 in = FALSE;
             if (t >= from) {
@@ -384,8 +384,8 @@ void Unk_801422F8::func_80141634(u32 from, u32 to) {
                 return;
             }
             if (!e->active) {
-                e->vfunc5(this, set->listener);
-                func_80141A90(byStart[nextStart]);
+                e->begin(this, set->listener);
+                linkEvent(byStart[nextStart]);
             }
             nextStart++;
         } else {
@@ -399,22 +399,22 @@ void Unk_801422F8::func_80141634(u32 from, u32 to) {
             if (!in) {
                 return;
             }
-            Unk_8012C960* e = byEnd[nextEnd];
+            MovieEvent* e = byEnd[nextEnd];
             if (e->active) {
-                e->vfunc6(this, set->listener);
-                func_80141A6C(byEnd[nextEnd]);
+                e->stop(this, set->listener);
+                unlinkEvent(byEnd[nextEnd]);
             }
             nextEnd++;
         }
     }
 }
 
-void func_801417CC(s32 heap) {
-    D_80148330 = heap;
+void Movie_SetHeapId(s32 heap) {
+    gMovieHeapId = heap;
 }
 
 // The camera on top of the stack.
-GolCameraBase* Unk_801422F8::func_801417D8() {
+GolCameraBase* Movie::getTopCamera() {
     if (cameraDepth != 0) {
         return cameraStack[cameraDepth - 1];
     }
@@ -422,16 +422,16 @@ GolCameraBase* Unk_801422F8::func_801417D8() {
 }
 
 // Finds the models of the model events in the set's worlds.
-void Unk_801422F8::func_80141800() {
+void Movie::findModels() {
     u32 i;
 
     for (i = 0; i < modelCount; i++) {
-        models[i].func_8013F7AC();
+        models[i].findModel();
     }
 }
 
 // Removes a light.
-void Unk_801422F8::func_80141860(Unk_801476D4* light) {
+void Movie::removeLight(Unk_801476D4* light) {
     if (activeLightCount != 0) {
         u32 i;
         for (i = 0; i < activeLightCount; i++) {
@@ -448,7 +448,7 @@ void Unk_801422F8::func_80141860(Unk_801476D4* light) {
 }
 
 // Adds a light (dropping the oldest of three).
-void Unk_801422F8::func_801418EC(Unk_801476D4* light) {
+void Movie::addLight(Unk_801476D4* light) {
     u32 i;
 
     for (i = 0; i < activeLightCount; i++) {
@@ -457,23 +457,23 @@ void Unk_801422F8::func_801418EC(Unk_801476D4* light) {
         }
     }
     if (activeLightCount >= 3) {
-        func_80141860(activeLights[0]);
+        removeLight(activeLights[0]);
     }
     activeLights[activeLightCount++] = light;
 }
 
-void Unk_801422F8::func_80141970(Unk_801215CC* color) {
+void Movie::removeAmbient(PackedColor* color) {
     if (ambient == color) {
         ambient = NULL;
     }
 }
 
-void Unk_801422F8::func_80141984(Unk_801215CC* color) {
+void Movie::setAmbient(PackedColor* color) {
     ambient = color;
 }
 
 // Removes a camera from the stack.
-void Unk_801422F8::func_8014198C(GolCameraBase* camera) {
+void Movie::removeCamera(GolCameraBase* camera) {
     if (cameraDepth != 0) {
         u32 i;
         for (i = 0; i < cameraDepth; i++) {
@@ -490,7 +490,7 @@ void Unk_801422F8::func_8014198C(GolCameraBase* camera) {
 }
 
 // Pushes a camera (unless it is on the stack); returns its index.
-u32 Unk_801422F8::func_80141A18(GolCameraBase* camera) {
+u32 Movie::pushCamera(GolCameraBase* camera) {
     u32 i;
 
     for (i = 0; i < cameraDepth; i++) {
@@ -504,9 +504,9 @@ u32 Unk_801422F8::func_80141A18(GolCameraBase* camera) {
 }
 
 // Unlinks a running event.
-void Unk_801422F8::func_80141A6C(Unk_8012C960* e) {
-    Unk_8012C960* prev = e->prev;
-    Unk_8012C960* next = e->next;
+void Movie::unlinkEvent(MovieEvent* e) {
+    MovieEvent* prev = e->prev;
+    MovieEvent* next = e->next;
 
     if (prev != NULL) {
         prev->next = next;
@@ -519,7 +519,7 @@ void Unk_801422F8::func_80141A6C(Unk_8012C960* e) {
 }
 
 // Links a running event at the head.
-void Unk_801422F8::func_80141A90(Unk_8012C960* e) {
+void Movie::linkEvent(MovieEvent* e) {
     e->prev = NULL;
     if (running != NULL) {
         running->prev = e;
@@ -531,144 +531,144 @@ void Unk_801422F8::func_80141A90(Unk_8012C960* e) {
 }
 
 // Updates the running events by `frames` frames.
-void Unk_801422F8::func_80141AB4(s32 frames) {
-    Unk_8012C960* e;
+void Movie::updateEvents(s32 frames) {
+    MovieEvent* e;
 
     e = running;
     while (1) {
         if (e == NULL) {
             break;
         }
-        e->vfunc2(frames);
+        e->update(frames);
         e = e->next;
     }
 }
 
-void Unk_801422F8::func_80141B08(Viewport* vp) {
+void Movie::setViewport(Viewport* vp) {
     viewport = *vp;
     flags |= 0x10;
 }
 
 // Stops playing.
-void Unk_801422F8::func_80141B38() {
+void Movie::stop() {
     flags &= ~0xD;
 }
 
 // Rewinds: stops the running events.
-void Unk_801422F8::func_80141B4C() {
+void Movie::rewind() {
     time = 0;
     ticks = 0;
     nextStart = 0;
     nextEnd = 0;
     frames = 0;
     while (1) {
-        Unk_8012C960* e = running;
+        MovieEvent* e = running;
         if (e == NULL) {
             break;
         }
-        Unk_8013F998* l = set->listener;
-        e->vfunc6(this, l);
-        func_80141A6C(running);
+        MovieListener* l = set->listener;
+        e->stop(this, l);
+        unlinkEvent(running);
     }
     flags &= ~0xC;
 }
 
 // Plays (from the start when it has ended).
-void Unk_801422F8::func_80141BCC() {
+void Movie::play() {
     if (flags & 4) {
-        func_80141B4C();
+        rewind();
     }
     flags = (flags | 1) & ~4;
 }
 
-void Unk_801422F8::func_80141C18(GolFileParser* p) {
+void Movie::readLights(GolFileParser* p) {
     u32 i;
 
     lightCount = p->beginArray();
-    func_8004B3BC(D_80148330);
-    lights = new Unk_8012C920[lightCount];
-    func_8004B390();
+    Heap_PushId(gMovieHeapId);
+    lights = new MovieLightEvent[lightCount];
+    Heap_PopId();
     if (lights == NULL) {
         __assert("", 0, 0, 0);
     }
     for (i = 0; i < lightCount; i++) {
-        lights[i].func_80140250(p);
+        lights[i].read(p);
     }
     p->expectToken(6);
 }
 
-void Unk_801422F8::func_80141D5C(GolFileParser* p) {
+void Movie::readAmbients(GolFileParser* p) {
     u32 i;
 
     ambientCount = p->beginArray();
-    func_8004B3BC(D_80148330);
-    ambients = new Unk_8012C9A8[ambientCount];
-    func_8004B390();
+    Heap_PushId(gMovieHeapId);
+    ambients = new MovieAmbientEvent[ambientCount];
+    Heap_PopId();
     if (ambients == NULL) {
         __assert("", 0, 0, 0);
     }
     for (i = 0; i < ambientCount; i++) {
-        ambients[i].func_80140830(p);
+        ambients[i].read(p);
     }
     p->expectToken(6);
 }
 
-void Unk_801422F8::func_80141EA0(GolFileParser* p) {
+void Movie::readPlacements(GolFileParser* p) {
     u32 i;
 
     unk14 = p->beginArray();
-    func_8004B3BC(D_80148330);
-    unk18 = new Unk_8012CB30[unk14];
-    func_8004B390();
+    Heap_PushId(gMovieHeapId);
+    unk18 = new MoviePlacementEvent[unk14];
+    Heap_PopId();
     if (unk18 == NULL) {
         __assert("", 0, 0, 0);
     }
     for (i = 0; i < unk14; i++) {
-        unk18[i].func_80142E80(p);
+        unk18[i].read(p);
     }
     p->expectToken(6);
 }
 
-void Unk_801422F8::func_80141FB4(GolFileParser* p) {
+void Movie::readModels(GolFileParser* p) {
     u32 i;
 
     modelCount = p->beginArray();
-    func_8004B3BC(D_80148330);
-    models = new Unk_8012C830[modelCount];
-    func_8004B390();
+    Heap_PushId(gMovieHeapId);
+    models = new MovieModelEvent[modelCount];
+    Heap_PopId();
     if (models == NULL) {
         __assert("", 0, 0, 0);
     }
     for (i = 0; i < modelCount; i++) {
-        models[i].func_8013F480(set, p);
+        models[i].read(set, p);
     }
     p->expectToken(6);
 }
 
-void Unk_801422F8::func_801420D4(GolFileParser* p) {
+void Movie::readCameras(GolFileParser* p) {
     u32 i;
 
     cameraCount = p->beginArray();
-    func_8004B3BC(D_80148330);
-    cameras = new Unk_8012C898[cameraCount];
-    func_8004B390();
+    Heap_PushId(gMovieHeapId);
+    cameras = new MovieCameraEvent[cameraCount];
+    Heap_PopId();
     if (cameras == NULL) {
         __assert("", 0, 0, 0);
     }
     for (i = 0; i < cameraCount; i++) {
-        cameras[i].func_8013FEE0(set, p);
+        cameras[i].read(set, p);
     }
     p->expectToken(6);
 }
 
-void Unk_801422F8::func_801421F4() {
+void Movie::clear() {
     Movie_init(this);
 }
 
-Unk_801422F8::~Unk_801422F8() {
-    func_80140FF4();
+Movie::~Movie() {
+    release();
 }
 
-Unk_801422F8::Unk_801422F8() {
-    func_801421F4();
+Movie::Movie() {
+    clear();
 }

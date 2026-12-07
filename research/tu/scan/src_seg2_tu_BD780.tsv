@@ -1,10 +1,10 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800F53A0	func_800F53A0	148					1	0		start
-800F5434	func_800F5434	64	0	0	shared _vt.12Unk_800B88D0	-	1	0		no
-800F5474	func_800F5474	68	0	0	shared _vt.12Unk_800B88D0	-	1	0		no
-800F54B8	func_800F54B8	56	0	0	shared _vt.12Unk_800B88D0	-	1	0		no
-800F54F0	_._12Unk_800B88D0	36	1	1	shared _vt.12Unk_800B88D0	-	1	0		ro-no
-800F5514	func_800F5514	84	0	0	shared _vt.12Unk_800B88D0	-	2	0		no
-800F5568	func_800F5568	28	0	0	shared _vt.12Unk_800B88D0	-	1	0		no
-800F5584	func_800F5584	28	0	0	shared _vt.12Unk_800B88D0	-	1	0		no
-800F55A0	func_800F55A0		1	1	shared _vt.12Unk_800B88D0	-	1	0		ro-no
+800F53A0	moveTo__15BillboardObjectP5Vec3fl	148					1	0		start
+800F5434	getBillboardPos__15BillboardObjectP5Vec3f	64	0	0	shared _vt.15BillboardObject	-	1	0		no
+800F5474	turnTo__15BillboardObjectP5Vec3fT1	68	0	0	shared _vt.15BillboardObject	-	1	0		no
+800F54B8	getOrientation__15BillboardObjectP5Vec3fT1	56	0	0	shared _vt.15BillboardObject	-	1	0		no
+800F54F0	_._15BillboardObject	36	1	1	shared _vt.15BillboardObject	-	1	0		ro-no
+800F5514	__15BillboardObject	84	0	0	shared _vt.15BillboardObject	-	2	0		no
+800F5568	release__15BillboardObject	28	0	0	shared _vt.15BillboardObject	-	1	0		no
+800F5584	advance__15BillboardObjectl	28	0	0	shared _vt.15BillboardObject	-	1	0		no
+800F55A0	reset__15BillboardObject		1	1	shared _vt.15BillboardObject	-	1	0		ro-no

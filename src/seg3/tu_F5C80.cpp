@@ -1,5 +1,5 @@
 #include "common.h"
-#include "types/unk_801299F0.h"
+#include "types/cinema_scene.h"
 #include "types/app.h"
 #include "types/audio.h"
 #include "types/gol_bin_parser.h"
@@ -8,85 +8,85 @@
 #include "types/gol_string_table.h"
 #include "types/gol_transform_base.h"
 #include "types/render/gol_render_device.h"
-#include "types/unk_800029A8.h"
-#include "types/unk_80002AC8.h"
-#include "types/unk_80129B60.h"
-#include "types/unk_80129BC8.h"
-#include "types/unk_80129C98.h"
-#include "types/unk_80129D10.h"
-#include "types/unk_80129D60.h"
-#include "types/unk_80129DA0.h"
-#include "types/unk_80129ED0.h"
-#include "types/unk_8012D0D0.h"
-#include "types/unk_8012D934.h"
-#include "types/unk_801346BC.h"
+#include "types/n64_font_set.h"
+#include "types/n64_tiled_surface_set.h"
+#include "types/cinema_image.h"
+#include "types/cinema_particles.h"
+#include "types/cinema_positional_sound.h"
+#include "types/cinema_text.h"
+#include "types/cinema_fade.h"
+#include "types/cinema_color_ramp.h"
+#include "types/particle_effect_set.h"
+#include "types/material_anim.h"
+#include "types/cinema_effect.h"
+#include "types/screen_fade_pool.h"
 #include "src/main/tu_4BF90.h"
 #include "src/main/tu_8260.h"
 #include "src/main/tu_E2C0.h"
-#include "types/unk_8012CB00.h"
-#include "types/unk_8012C830.h"
-#include "types/unk_8012C898.h"
-#include "types/unk_8012C920.h"
-#include "types/unk_8012C9A8.h"
-#include "types/unk_8012CB30.h"
+#include "types/gol_movie_set.h"
+#include "types/movie_model_event.h"
+#include "types/movie_camera_event.h"
+#include "types/movie_light_event.h"
+#include "types/movie_ambient_event.h"
+#include "types/movie_placement_event.h"
 #include "src/seg3/tu_10A650.h"
 #include "src/seg3/tu_F5C80.h"
 
 // Emitted after the text parser's local destructor, in reverse order of definition.
-inline s32 Unk_801299F0::func_801314BC() {
+inline s32 CinemaScene::isLoaded() {
     return platform != NULL;
 }
 
-inline u32 Unk_801299F0::func_801314B0() {
+inline u32 CinemaScene::getSoundBankCount() {
     return soundBankCount;
 }
 
-inline Unk_80004100* Unk_801299F0::func_80131498(u32 i) {
+inline MusSoundBank* CinemaScene::getSoundBank(u32 i) {
     return soundBanks[i];
 }
 
-inline u32 Unk_801299F0::func_8013148C() {
+inline u32 CinemaScene::getStringTableCount() {
     return stringTableCount;
 }
 
-inline u32 Unk_801299F0::func_80131480() {
+inline u32 CinemaScene::getEmbSetCount() {
     return embCount;
 }
 
-inline Unk_80129ED0* Unk_801299F0::func_80131458(u32 i) {
+inline ParticleEffectSet* CinemaScene::getEmbSet(u32 i) {
     return &embs[i];
 }
 
-inline Unk_80129D10* Unk_801299F0::func_8013143C(const char* name) {
-    return (Unk_80129D10*)names3F.findByName(name);
+inline CinemaText* CinemaScene::findText(const char* name) {
+    return (CinemaText*)names3F.findByName(name);
 }
 
-inline GolStringTable* Unk_801299F0::func_80131430() {
+inline GolStringTable* CinemaScene::getStringTable0() {
     return stringTable0;
 }
 
-inline void Unk_801299F0::func_80131428(GolStringTable* table) {
+inline void CinemaScene::setStringTable0(GolStringTable* table) {
     stringTable0 = table;
 }
 
-inline u32 Unk_801299F0::func_8013141C() {
+inline u32 CinemaScene::getTextCount() {
     return count3F;
 }
 
-#include "types/unk_800400C0.h"
+#include "types/gol_text_parser.h"
 
-// The heap the scene's arrays come from (-1: the default; func_8013084C).
-s32 D_801481A0 = -1;
+// The heap the scene's arrays come from (-1: the default; CinemaScene_SetHeapId).
+s32 gCinemaSceneHeapId = -1;
 
-Unk_801299F0::Unk_801299F0() {
-    func_8012DB5C();
+CinemaScene::CinemaScene() {
+    clearFields();
 }
 
-Unk_801299F0::~Unk_801299F0() {
-    func_8012E22C();
+CinemaScene::~CinemaScene() {
+    release();
 }
 
-void Unk_801299F0::func_8012DB5C() {
+void CinemaScene::clearFields() {
     platform = NULL;
     device = NULL;
     sound = NULL;
@@ -149,7 +149,7 @@ void Unk_801299F0::func_8012DB5C() {
     stringTable0 = NULL;
 }
 
-// Whether `name` + `ext` is a file (func_80131354).
+// Whether `name` + `ext` is a file (fileExists).
 static inline s32 fileExists(const char* name, const char* ext) {
     char* path = new char[strlen(name) + strlen(ext) + 1];
     s32 err;
@@ -166,17 +166,17 @@ static inline s32 fileExists(const char* name, const char* ext) {
 
 // Loads the scene `name` (".ceb" when binary): frees the one loaded, reads the elements, then
 // loads their files.
-void Unk_801299F0::func_8012DC50(Unk_80003278* platform, GolRenderDevice* device,
-                                 Unk_80003BF8* sound, Unk_8012CB00* movies, const char* name,
+void CinemaScene::load(N64Platform* platform, GolRenderDevice* device,
+                                 AudioDriver* sound, GolMovieSet* movies, const char* name,
                                  s32 binary) {
     GolFileParser* parser;
     s32 token;
 
     if (this->platform != NULL) {
-        func_8012E22C();
+        release();
     }
     if (binary) {
-        if (!fileExists(name, ".ceb")) {
+        if (!::fileExists(name, ".ceb")) {
             return;
         }
         parser = new GolBinParser();
@@ -185,11 +185,11 @@ void Unk_801299F0::func_8012DC50(Unk_80003278* platform, GolRenderDevice* device
         }
         parser->setExtension(".ceb");
     } else {
-        parser = new Unk_80001910();
+        parser = new GolTrackTextParser();
         if (parser == NULL) {
             __assert("", 0, 0, 0);
         }
-        if (!fileExists(name, parser->getExtension())) {
+        if (!::fileExists(name, parser->getExtension())) {
             delete parser;
             return;
         }
@@ -198,81 +198,81 @@ void Unk_801299F0::func_8012DC50(Unk_80003278* platform, GolRenderDevice* device
     this->device = device;
     this->movies = movies;
     this->sound = sound;
-    sound->vfunc11(&listener);
+    sound->activateListener(&listener);
     parser->selectDriver(name);
     while ((token = parser->nextToken()) != 0) {
         switch (token) {
             case 0x27:
-                func_8012E984(parser);
+                readEmbSets(parser);
                 break;
             case 0x28:
-                func_8012EBA4(parser);
+                readStringTables(parser);
                 break;
             case 0x5C:
-                func_8012EEAC(parser);
+                readSoundBanks(parser);
                 break;
             case 0x29:
-                func_8012F050(parser);
+                readFonts(parser);
                 break;
             case 0x2A:
-                func_8012F1B8(parser);
+                readImageSets(parser);
                 break;
             case 0x2B:
-                func_8012F320(parser);
+                readColorRamps(parser);
                 break;
             case 0x2F:
-                func_8012F4E8(parser);
+                readSounds(parser);
                 break;
             case 0x36:
-                func_8012F6B0(parser);
+                readPositionalSounds(parser);
                 break;
             case 0x3C:
-                func_8012F878(parser);
+                readParticles(parser);
                 break;
             case 0x60:
-                func_8012FA40(parser);
+                readFades(parser);
                 break;
             case 0x3F:
-                func_8012FC5C(parser);
+                readTexts(parser);
                 break;
             case 0x4D:
-                func_8012FE28(parser);
+                readImages(parser);
                 break;
             case 0x50:
-                func_8012FFFC(parser, 0x50, &effectCount50, &effects50, &effectNames50);
+                readEffects(parser, 0x50, &effectCount50, &effects50, &effectNames50);
                 break;
             case 0x51:
-                func_8012FFFC(parser, 0x51, &effectCount51, &effects51, &effectNames51);
+                readEffects(parser, 0x51, &effectCount51, &effects51, &effectNames51);
                 break;
             case 0x52:
-                func_8012FFFC(parser, 0x52, &effectCount52, &effects52, &effectNames52);
+                readEffects(parser, 0x52, &effectCount52, &effects52, &effectNames52);
                 break;
             case 0x53:
-                func_8012FFFC(parser, 0x53, &effectCount53, &effects53, &effectNames53);
+                readEffects(parser, 0x53, &effectCount53, &effects53, &effectNames53);
                 break;
             case 0x54:
-                func_8012FFFC(parser, 0x54, &effectCount54, &effects54, &effectNames54);
+                readEffects(parser, 0x54, &effectCount54, &effects54, &effectNames54);
                 break;
             case 0x55:
-                func_8012FFFC(parser, 0x55, &effectCount55, &effects55, &effectNames55);
+                readEffects(parser, 0x55, &effectCount55, &effects55, &effectNames55);
                 break;
             case 0x56:
-                func_8012FFFC(parser, 0x56, &effectCount56, &effects56, &effectNames56);
+                readEffects(parser, 0x56, &effectCount56, &effects56, &effectNames56);
                 break;
             case 0x57:
-                func_8012FFFC(parser, 0x57, &effectCount57, &effects57, &effectNames57);
+                readEffects(parser, 0x57, &effectCount57, &effects57, &effectNames57);
                 break;
             case 0x58:
-                func_8012FFFC(parser, 0x58, &effectCount58, &effects58, &effectNames58);
+                readEffects(parser, 0x58, &effectCount58, &effects58, &effectNames58);
                 break;
             case 0x59:
-                func_8012FFFC(parser, 0x59, &effectCount59, &effects59, &effectNames59);
+                readEffects(parser, 0x59, &effectCount59, &effects59, &effectNames59);
                 break;
             case 0x5A:
-                func_8012FFFC(parser, 0x5A, &effectCount5A, &effects5A, &effectNames5A);
+                readEffects(parser, 0x5A, &effectCount5A, &effects5A, &effectNames5A);
                 break;
             case 0x5B:
-                func_8012FFFC(parser, 0x5B, &effectCount5B, &effects5B, &effectNames5B);
+                readEffects(parser, 0x5B, &effectCount5B, &effects5B, &effectNames5B);
                 break;
             default:
                 parser->parseError(0);
@@ -281,25 +281,25 @@ void Unk_801299F0::func_8012DC50(Unk_80003278* platform, GolRenderDevice* device
     }
     parser->close();
     delete parser;
-    func_80131254(binary);
-    func_8012ED88();
-    func_801311B0();
-    func_801310D8(binary);
-    func_80131000(binary);
-    func_80130F98();
-    func_80130F34();
+    loadEmbSets(binary);
+    loadStringTables();
+    loadSoundBanks();
+    loadFonts(binary);
+    loadImageSets(binary);
+    bindTexts();
+    bindImages();
 }
 
-void Unk_801299F0::func_8012E22C() {
+void CinemaScene::release() {
     u32 i;
 
     if (sound != NULL) {
-        sound->vfunc12(&listener);
+        sound->deactivateListener(&listener);
     }
     if (soundBanks != NULL) {
         for (i = 0; i < soundBankCount; i++) {
             if (soundBanks[i] != NULL) {
-                sound->vfunc8(soundBanks[i]);
+                sound->destroySoundBank(soundBanks[i]);
             }
         }
         delete[] soundBanks;
@@ -308,7 +308,7 @@ void Unk_801299F0::func_8012E22C() {
     if (fonts != NULL) {
         for (i = 0; i < fontCount; i++) {
             if (fonts[i] != NULL) {
-                platform->vfunc27(fonts[i]);
+                platform->destroyFontSet(fonts[i]);
             }
         }
         delete[] fonts;
@@ -317,7 +317,7 @@ void Unk_801299F0::func_8012E22C() {
     if (images != NULL) {
         for (i = 0; i < imageCount; i++) {
             if (images[i] != NULL) {
-                platform->vfunc26(images[i]);
+                platform->destroyTiledSurfaceSet(images[i]);
             }
         }
         delete[] images;
@@ -348,30 +348,30 @@ void Unk_801299F0::func_8012E22C() {
     delete[] effects59;
     delete[] effects5A;
     delete[] effects5B;
-    names2B.GolNameTable::vfunc3();
-    names2F.GolNameTable::vfunc3();
-    names36.GolNameTable::vfunc3();
-    names3C.GolNameTable::vfunc3();
-    names60.GolNameTable::vfunc3();
-    names3F.GolNameTable::vfunc3();
-    names4D.GolNameTable::vfunc3();
-    effectNames50.GolNameTable::vfunc3();
-    effectNames51.GolNameTable::vfunc3();
-    effectNames52.GolNameTable::vfunc3();
-    effectNames53.GolNameTable::vfunc3();
-    effectNames54.GolNameTable::vfunc3();
-    effectNames55.GolNameTable::vfunc3();
-    effectNames56.GolNameTable::vfunc3();
-    effectNames57.GolNameTable::vfunc3();
-    effectNames58.GolNameTable::vfunc3();
-    effectNames59.GolNameTable::vfunc3();
-    effectNames5A.GolNameTable::vfunc3();
-    effectNames5B.GolNameTable::vfunc3();
-    func_8012DB5C();
+    names2B.GolNameTable::clear();
+    names2F.GolNameTable::clear();
+    names36.GolNameTable::clear();
+    names3C.GolNameTable::clear();
+    names60.GolNameTable::clear();
+    names3F.GolNameTable::clear();
+    names4D.GolNameTable::clear();
+    effectNames50.GolNameTable::clear();
+    effectNames51.GolNameTable::clear();
+    effectNames52.GolNameTable::clear();
+    effectNames53.GolNameTable::clear();
+    effectNames54.GolNameTable::clear();
+    effectNames55.GolNameTable::clear();
+    effectNames56.GolNameTable::clear();
+    effectNames57.GolNameTable::clear();
+    effectNames58.GolNameTable::clear();
+    effectNames59.GolNameTable::clear();
+    effectNames5A.GolNameTable::clear();
+    effectNames5B.GolNameTable::clear();
+    clearFields();
 }
 
 // Token 0x27: the `.emb` sets.
-void Unk_801299F0::func_8012E984(GolFileParser* parser) {
+void CinemaScene::readEmbSets(GolFileParser* parser) {
     u32 i;
 
     if (embs != NULL) {
@@ -383,10 +383,10 @@ void Unk_801299F0::func_8012E984(GolFileParser* parser) {
     }
     parser->expectToken(8);
     parser->expectToken(5);
-    func_8004B3BC(D_801481A0);
-    embs = new Unk_80129ED0[embCount];
-    mafs = new Unk_8012D0D0[embCount];
-    func_8004B390();
+    Heap_PushId(gCinemaSceneHeapId);
+    embs = new ParticleEffectSet[embCount];
+    mafs = new MaterialAnim[embCount];
+    Heap_PopId();
     embNames = new char[embCount][9];
     if (embs == NULL || mafs == NULL || embNames == NULL) {
         __assert("", 0, 0, 0);
@@ -405,7 +405,7 @@ void Unk_801299F0::func_8012E984(GolFileParser* parser) {
 }
 
 // Token 0x28: the string tables (".srf").
-void Unk_801299F0::func_8012EBA4(GolFileParser* parser) {
+void CinemaScene::readStringTables(GolFileParser* parser) {
     u32 i;
 
     if (stringTables != NULL) {
@@ -417,9 +417,9 @@ void Unk_801299F0::func_8012EBA4(GolFileParser* parser) {
     }
     parser->expectToken(8);
     parser->expectToken(5);
-    func_8004B3BC(D_801481A0);
+    Heap_PushId(gCinemaSceneHeapId);
     stringTables = new GolStringTable[stringTableCount];
-    func_8004B390();
+    Heap_PopId();
     stringTableNames = new char[stringTableCount][13];
     if (stringTables == NULL || stringTableNames == NULL) {
         __assert("", 0, 0, 0);
@@ -440,7 +440,7 @@ void Unk_801299F0::func_8012EBA4(GolFileParser* parser) {
 }
 
 // Loads the string tables.
-void Unk_801299F0::func_8012ED88() {
+void CinemaScene::loadStringTables() {
     u32 i;
 
     if (stringTableNames != NULL) {
@@ -460,7 +460,7 @@ void Unk_801299F0::func_8012ED88() {
 }
 
 // Token 0x5C: the sound banks.
-void Unk_801299F0::func_8012EEAC(GolFileParser* parser) {
+void CinemaScene::readSoundBanks(GolFileParser* parser) {
     u32 i;
 
     if (soundBanks != NULL) {
@@ -472,9 +472,9 @@ void Unk_801299F0::func_8012EEAC(GolFileParser* parser) {
     }
     parser->expectToken(8);
     parser->expectToken(5);
-    func_8004B3BC(D_801481A0);
-    soundBanks = new Unk_80004100*[soundBankCount];
-    func_8004B390();
+    Heap_PushId(gCinemaSceneHeapId);
+    soundBanks = new MusSoundBank*[soundBankCount];
+    Heap_PopId();
     if (soundBanks == NULL) {
         __assert("", 0, 0, 0);
     }
@@ -490,14 +490,14 @@ void Unk_801299F0::func_8012EEAC(GolFileParser* parser) {
         parser->nextToken();
         strncpy(soundBankNames[i], (char*)parser->stringValue, 8);
         soundBankNames[i][8] = '\0';
-        soundBanks[i] = sound->vfunc7();
+        soundBanks[i] = sound->createSoundBank();
         i++;
     }
     parser->expectToken(6);
 }
 
 // Token 0x29: the fonts.
-void Unk_801299F0::func_8012F050(GolFileParser* parser) {
+void CinemaScene::readFonts(GolFileParser* parser) {
     u32 i;
 
     if (fonts != NULL) {
@@ -509,9 +509,9 @@ void Unk_801299F0::func_8012F050(GolFileParser* parser) {
     }
     parser->expectToken(8);
     parser->expectToken(5);
-    func_8004B3BC(D_801481A0);
-    fonts = new Unk_800029A8*[fontCount];
-    func_8004B390();
+    Heap_PushId(gCinemaSceneHeapId);
+    fonts = new N64FontSet*[fontCount];
+    Heap_PopId();
     fontNames = new char[fontCount][9];
     if (fonts == NULL || fontNames == NULL) {
         __assert("", 0, 0, 0);
@@ -530,7 +530,7 @@ void Unk_801299F0::func_8012F050(GolFileParser* parser) {
 }
 
 // Token 0x2A: the image sets.
-void Unk_801299F0::func_8012F1B8(GolFileParser* parser) {
+void CinemaScene::readImageSets(GolFileParser* parser) {
     u32 i;
 
     if (images != NULL) {
@@ -542,9 +542,9 @@ void Unk_801299F0::func_8012F1B8(GolFileParser* parser) {
     }
     parser->expectToken(8);
     parser->expectToken(5);
-    func_8004B3BC(D_801481A0);
-    images = new Unk_80002AC8*[imageCount];
-    func_8004B390();
+    Heap_PushId(gCinemaSceneHeapId);
+    images = new N64TiledSurfaceSet*[imageCount];
+    Heap_PopId();
     imageNames = new char[imageCount][9];
     if (images == NULL || imageNames == NULL) {
         __assert("", 0, 0, 0);
@@ -563,7 +563,7 @@ void Unk_801299F0::func_8012F1B8(GolFileParser* parser) {
 }
 
 // Token 0x2B: tu_FBD10's elements.
-void Unk_801299F0::func_8012F320(GolFileParser* parser) {
+void CinemaScene::readColorRamps(GolFileParser* parser) {
     u32 i;
 
     if (elems2B != NULL) {
@@ -575,10 +575,10 @@ void Unk_801299F0::func_8012F320(GolFileParser* parser) {
     }
     parser->expectToken(8);
     parser->expectToken(5);
-    names2B.GolNameTable::vfunc2(count2B);
-    func_8004B3BC(D_801481A0);
-    elems2B = new Unk_80129DA0[count2B];
-    func_8004B390();
+    names2B.GolNameTable::init(count2B);
+    Heap_PushId(gCinemaSceneHeapId);
+    elems2B = new CinemaColorRamp[count2B];
+    Heap_PopId();
     if (elems2B == NULL) {
         __assert("", 0, 0, 0);
     }
@@ -589,13 +589,13 @@ void Unk_801299F0::func_8012F320(GolFileParser* parser) {
         parser->nextToken();
         strncpy(name, (char*)parser->stringValue, 8);
         names2B.addName(name, &elems2B[i]);
-        elems2B[i].func_80133C20(parser, this);
+        elems2B[i].parseRamp(parser, this);
     }
     parser->expectToken(6);
 }
 
 // Token 0x2F: tu_FA860's elements.
-void Unk_801299F0::func_8012F4E8(GolFileParser* parser) {
+void CinemaScene::readSounds(GolFileParser* parser) {
     u32 i;
 
     if (elems2F != NULL) {
@@ -607,10 +607,10 @@ void Unk_801299F0::func_8012F4E8(GolFileParser* parser) {
     }
     parser->expectToken(8);
     parser->expectToken(5);
-    names2F.GolNameTable::vfunc2(count2F);
-    func_8004B3BC(D_801481A0);
-    elems2F = new Unk_80129C10[count2F];
-    func_8004B390();
+    names2F.GolNameTable::init(count2F);
+    Heap_PushId(gCinemaSceneHeapId);
+    elems2F = new CinemaSound[count2F];
+    Heap_PopId();
     if (elems2F == NULL) {
         __assert("", 0, 0, 0);
     }
@@ -621,13 +621,13 @@ void Unk_801299F0::func_8012F4E8(GolFileParser* parser) {
         parser->nextToken();
         strncpy(name, (char*)parser->stringValue, 8);
         names2F.addName(name, &elems2F[i]);
-        elems2F[i].func_80132800(parser, this);
+        elems2F[i].parseSound(parser, this);
     }
     parser->expectToken(6);
 }
 
 // Token 0x36: tu_FAC90's elements.
-void Unk_801299F0::func_8012F6B0(GolFileParser* parser) {
+void CinemaScene::readPositionalSounds(GolFileParser* parser) {
     u32 i;
 
     if (elems36 != NULL) {
@@ -639,10 +639,10 @@ void Unk_801299F0::func_8012F6B0(GolFileParser* parser) {
     }
     parser->expectToken(8);
     parser->expectToken(5);
-    names36.GolNameTable::vfunc2(count36);
-    func_8004B3BC(D_801481A0);
-    elems36 = new Unk_80129C98[count36];
-    func_8004B390();
+    names36.GolNameTable::init(count36);
+    Heap_PushId(gCinemaSceneHeapId);
+    elems36 = new CinemaPositionalSound[count36];
+    Heap_PopId();
     if (elems36 == NULL) {
         __assert("", 0, 0, 0);
     }
@@ -653,13 +653,13 @@ void Unk_801299F0::func_8012F6B0(GolFileParser* parser) {
         parser->nextToken();
         strncpy(name, (char*)parser->stringValue, 8);
         names36.addName(name, &elems36[i]);
-        elems36[i].func_80132960(parser, this);
+        elems36[i].parsePositional(parser, this);
     }
     parser->expectToken(6);
 }
 
 // Token 0x3C: tu_FA220's elements.
-void Unk_801299F0::func_8012F878(GolFileParser* parser) {
+void CinemaScene::readParticles(GolFileParser* parser) {
     u32 i;
 
     if (elems3C != NULL) {
@@ -671,10 +671,10 @@ void Unk_801299F0::func_8012F878(GolFileParser* parser) {
     }
     parser->expectToken(8);
     parser->expectToken(5);
-    names3C.GolNameTable::vfunc2(count3C);
-    func_8004B3BC(D_801481A0);
-    elems3C = new Unk_80129BC8[count3C];
-    func_8004B390();
+    names3C.GolNameTable::init(count3C);
+    Heap_PushId(gCinemaSceneHeapId);
+    elems3C = new CinemaParticles[count3C];
+    Heap_PopId();
     if (elems3C == NULL) {
         __assert("", 0, 0, 0);
     }
@@ -685,13 +685,13 @@ void Unk_801299F0::func_8012F878(GolFileParser* parser) {
         parser->nextToken();
         strncpy(name, (char*)parser->stringValue, 8);
         names3C.addName(name, &elems3C[i]);
-        elems3C[i].func_80131EF0(parser, this);
+        elems3C[i].parseParticles(parser, this);
     }
     parser->expectToken(6);
 }
 
 // Token 0x60: tu_FB9B0's elements, with tu_FC500's object for them.
-void Unk_801299F0::func_8012FA40(GolFileParser* parser) {
+void CinemaScene::readFades(GolFileParser* parser) {
     u32 i;
 
     if (elems60 != NULL) {
@@ -703,18 +703,18 @@ void Unk_801299F0::func_8012FA40(GolFileParser* parser) {
     }
     parser->expectToken(8);
     parser->expectToken(5);
-    names60.GolNameTable::vfunc2(count60);
-    func_8004B3BC(D_801481A0);
-    elems60 = new Unk_80129D60[count60];
-    unk64 = new Unk_801346BC();
-    func_8004B390();
+    names60.GolNameTable::init(count60);
+    Heap_PushId(gCinemaSceneHeapId);
+    elems60 = new CinemaFade[count60];
+    unk64 = new ScreenFadePool();
+    Heap_PopId();
     if (elems60 == NULL) {
         __assert("", 0, 0, 0);
     }
     if (unk64 == NULL) {
         __assert("", 0, 0, 0);
     }
-    unk64->func_801341D0(2);
+    unk64->init(2);
     for (i = 0; i < count60; i++) {
         char name[8];
 
@@ -722,13 +722,13 @@ void Unk_801299F0::func_8012FA40(GolFileParser* parser) {
         parser->nextToken();
         strncpy(name, (char*)parser->stringValue, 8);
         names60.addName(name, &elems60[i]);
-        elems60[i].func_80133680(parser, this, unk64, device);
+        elems60[i].parseFade(parser, this, unk64, device);
     }
     parser->expectToken(6);
 }
 
 // Token 0x3F: tu_FB4B0's elements.
-void Unk_801299F0::func_8012FC5C(GolFileParser* parser) {
+void CinemaScene::readTexts(GolFileParser* parser) {
     u32 i;
 
     if (elems3F != NULL) {
@@ -740,10 +740,10 @@ void Unk_801299F0::func_8012FC5C(GolFileParser* parser) {
     }
     parser->expectToken(8);
     parser->expectToken(5);
-    names3F.GolNameTable::vfunc2(count3F);
-    func_8004B3BC(D_801481A0);
-    elems3F = new Unk_80129D10[count3F];
-    func_8004B390();
+    names3F.GolNameTable::init(count3F);
+    Heap_PushId(gCinemaSceneHeapId);
+    elems3F = new CinemaText[count3F];
+    Heap_PopId();
     if (elems3F == NULL) {
         __assert("", 0, 0, 0);
     }
@@ -754,13 +754,13 @@ void Unk_801299F0::func_8012FC5C(GolFileParser* parser) {
         parser->nextToken();
         strncpy(name, (char*)parser->stringValue, 8);
         names3F.addName(name, &elems3F[i]);
-        elems3F[i].func_80133180(parser, this, device);
+        elems3F[i].parseText(parser, this, device);
     }
     parser->expectToken(6);
 }
 
 // Token 0x4D: tu_F9800's elements.
-void Unk_801299F0::func_8012FE28(GolFileParser* parser) {
+void CinemaScene::readImages(GolFileParser* parser) {
     u32 i;
 
     if (elems4D != NULL) {
@@ -772,10 +772,10 @@ void Unk_801299F0::func_8012FE28(GolFileParser* parser) {
     }
     parser->expectToken(8);
     parser->expectToken(5);
-    names4D.GolNameTable::vfunc2(count4D);
-    func_8004B3BC(D_801481A0);
-    elems4D = new Unk_80129B60[count4D];
-    func_8004B390();
+    names4D.GolNameTable::init(count4D);
+    Heap_PushId(gCinemaSceneHeapId);
+    elems4D = new CinemaImage[count4D];
+    Heap_PopId();
     if (elems4D == NULL) {
         __assert("", 0, 0, 0);
     }
@@ -786,21 +786,21 @@ void Unk_801299F0::func_8012FE28(GolFileParser* parser) {
         parser->nextToken();
         strncpy(name, (char*)parser->stringValue, 8);
         names4D.addName(name, &elems4D[i]);
-        elems4D[i].func_80131D48(parser, this, device);
+        elems4D[i].parseImage(parser, this, device);
     }
     parser->expectToken(6);
 }
 
 // Tokens 0x50..0x5B: effects, each `token { name { kind on|off element } }`: effects of one
 // name are linked from the first; each switches an element of `kind` found by name.
-void Unk_801299F0::func_8012FFFC(GolFileParser* parser, s32 token, u32* count,
-                                 Unk_8012D934** effects, GolNameTable* names) {
+void CinemaScene::readEffects(GolFileParser* parser, s32 token, u32* count,
+                                 CinemaEffect** effects, GolNameTable* names) {
     s32 on = 0;
-    Unk_801296E8* target = NULL;
+    CinemaElement* target = NULL;
     u32 n;
-    Unk_8012D934* arr;
-    Unk_8012D934* e;
-    Unk_8012D934* end;
+    CinemaEffect* arr;
+    CinemaEffect* e;
+    CinemaEffect* end;
 
     if (*effects != NULL) {
         parser->parseError(0x12);
@@ -812,10 +812,10 @@ void Unk_801299F0::func_8012FFFC(GolFileParser* parser, s32 token, u32* count,
     parser->expectToken(8);
     parser->expectToken(5);
     *count = n;
-    names->vfunc2(n);
-    func_8004B3BC(D_801481A0);
-    arr = new Unk_8012D934[n];
-    func_8004B390();
+    names->init(n);
+    Heap_PushId(gCinemaSceneHeapId);
+    arr = new CinemaEffect[n];
+    Heap_PopId();
     if (arr == NULL) {
         __assert("", 0, 0, 0);
     }
@@ -825,14 +825,14 @@ void Unk_801299F0::func_8012FFFC(GolFileParser* parser, s32 token, u32* count,
         char name[8];
         char targetName[8];
         char msg[0x40];
-        Unk_8012D934* first;
+        CinemaEffect* first;
         s32 kind;
         s32 state;
 
         parser->expectToken(token);
         parser->nextToken();
         strncpy(name, (char*)parser->stringValue, 8);
-        first = (Unk_8012D934*)names->findByName(name);
+        first = (CinemaEffect*)names->findByName(name);
         if (first != NULL) {
             e->next = first->next;
             first->next = e;
@@ -853,25 +853,25 @@ void Unk_801299F0::func_8012FFFC(GolFileParser* parser, s32 token, u32* count,
         strncpy(targetName, (char*)parser->stringValue, 8);
         switch (kind) {
             case 0x2B:
-                target = (Unk_801296E8*)names2B.findByName(targetName);
+                target = (CinemaElement*)names2B.findByName(targetName);
                 break;
             case 0x2F:
-                target = (Unk_801296E8*)names2F.findByName(targetName);
+                target = (CinemaElement*)names2F.findByName(targetName);
                 break;
             case 0x36:
-                target = (Unk_801296E8*)names36.findByName(targetName);
+                target = (CinemaElement*)names36.findByName(targetName);
                 break;
             case 0x3C:
-                target = (Unk_801296E8*)names3C.findByName(targetName);
+                target = (CinemaElement*)names3C.findByName(targetName);
                 break;
             case 0x60:
-                target = (Unk_801296E8*)names60.findByName(targetName);
+                target = (CinemaElement*)names60.findByName(targetName);
                 break;
             case 0x3F:
-                target = (Unk_801296E8*)names3F.findByName(targetName);
+                target = (CinemaElement*)names3F.findByName(targetName);
                 break;
             case 0x4D:
-                target = (Unk_801296E8*)names4D.findByName(targetName);
+                target = (CinemaElement*)names4D.findByName(targetName);
                 break;
             default:
                 parser->parseError(0);
@@ -883,42 +883,42 @@ void Unk_801299F0::func_8012FFFC(GolFileParser* parser, s32 token, u32* count,
             strcat(msg, ": Unable to find effect");
             __assert("", 0, 0, 0);
         }
-        e->func_8012D928(on, target);
+        e->bind(on, target);
         parser->expectToken(6);
     }
     parser->expectToken(6);
 }
 
 // Advances the elements by `dt` milliseconds.
-void Unk_801299F0::func_8013038C(s32 dt) {
+void CinemaScene::update(s32 dt) {
     u32 i;
 
     if (platform != NULL) {
         f32 t = dt * 0.001f;
 
         for (i = 0; i < count2B; i++) {
-            elems2B[i].func_80133A54(t);
+            elems2B[i].update(t);
         }
         for (i = 0; i < count2F; i++) {
-            elems2F[i].func_80132604();
+            elems2F[i].update();
         }
         for (i = 0; i < count36; i++) {
-            elems36[i].func_80132C30();
+            elems36[i].updatePositional();
         }
         for (i = 0; i < embCount; i++) {
-            embs[i].func_8013540C(dt);
+            embs[i].update(dt);
         }
         for (i = 0; i < count3F; i++) {
-            elems3F[i].func_801319CC(t);
+            elems3F[i].update(t);
         }
         for (i = 0; i < count4D; i++) {
-            elems4D[i].func_801319CC(t);
+            elems4D[i].update(t);
         }
         for (i = 0; i < count3C; i++) {
-            elems3C[i].func_801320E4(dt);
+            elems3C[i].update(dt);
         }
         if (unk64 != NULL) {
-            unk64->func_80134428(dt);
+            unk64->update(dt);
         }
     }
 }
@@ -930,15 +930,15 @@ static inline void vec3_cross(Vec3f* a, Vec3f* b, Vec3f* out) {
 }
 
 // Puts the listener at the camera, facing along it.
-void Unk_801299F0::func_80130564(GolCameraBase* camera) {
+void CinemaScene::placeListener(GolCameraBase* camera) {
     Vec3f pos;
     Vec3f up;
     Vec3f dir;
-    Unk_8003C700* l;
+    SoundListener* l;
 
-    camera->node->vfunc17(&pos.x);
-    camera->node->vfunc15(&up.x);
-    camera->node->vfunc14(&dir.x);
+    camera->node->getPosition(&pos.x);
+    camera->node->getForward(&up.x);
+    camera->node->getUp(&dir.x);
     l = &listener;
     dir.x = -dir.x;
     dir.y = -dir.y;
@@ -953,307 +953,307 @@ void Unk_801299F0::func_80130564(GolCameraBase* camera) {
 }
 
 // Puts every element back in its start state.
-void Unk_801299F0::func_801306DC() {
+void CinemaScene::stopElements() {
     u32 i;
 
     for (i = 0; i < count2B; i++) {
-        elems2B[i].vfunc7();
+        elems2B[i].stop();
     }
     for (i = 0; i < count2F; i++) {
-        elems2F[i].vfunc7();
+        elems2F[i].stop();
     }
     for (i = 0; i < count36; i++) {
-        elems36[i].vfunc7();
+        elems36[i].stop();
     }
     for (i = 0; i < count3F; i++) {
-        elems3F[i].vfunc7();
+        elems3F[i].stop();
     }
     for (i = 0; i < count4D; i++) {
-        elems4D[i].vfunc7();
+        elems4D[i].stop();
     }
 }
 
-void func_8013084C(s32 heap) {
-    D_801481A0 = heap;
+void CinemaScene_SetHeapId(s32 heap) {
+    gCinemaSceneHeapId = heap;
 }
 
-// String table `i`; table 0 can be replaced (func_80131428).
-GolStringTable* Unk_801299F0::func_80130858(u32 i) {
+// String table `i`; table 0 can be replaced (setStringTable0).
+GolStringTable* CinemaScene::getStringTable(u32 i) {
     if (i == 0 && stringTable0 != NULL) {
         return stringTable0;
     }
     return &stringTables[i];
 }
 
-void* Unk_801299F0::func_80130888(const char* name) {
-    return movies->func_80142928(name);
+void* CinemaScene::findBspModel(const char* name) {
+    return movies->findBspModel(name);
 }
 
-void* Unk_801299F0::func_801308A8(const char* name) {
-    return movies->func_801429AC(name);
+void* CinemaScene::findJointedModel(const char* name) {
+    return movies->findJointedModel(name);
 }
 
-void* Unk_801299F0::func_801308C8(const char* name) {
-    return movies->func_80142A30(name);
+void* CinemaScene::findModel(const char* name) {
+    return movies->findModel(name);
 }
 
 // Draws the image and text elements.
-void Unk_801299F0::func_801308E8(GolRenderDevice* device) {
+void CinemaScene::drawScreen(GolRenderDevice* device) {
     u32 i;
 
     if (platform != NULL) {
-        device->vfunc58(0);
+        device->disableZBuffer(0);
         for (i = 0; i < count4D; i++) {
-            elems4D[i].func_80131648(device);
+            elems4D[i].draw(device);
         }
         for (i = 0; i < count3F; i++) {
-            elems3F[i].func_80131648(device);
+            elems3F[i].draw(device);
         }
         if (unk64 != NULL) {
-            unk64->func_801343A8(device);
+            unk64->draw(device);
         }
-        device->vfunc57();
+        device->enableZBuffer();
     }
 }
 
-void Unk_801299F0::func_801309D4(GolRenderDevice* device) {
+void CinemaScene::drawEffects(GolRenderDevice* device) {
     u32 i;
 
     if (platform != NULL) {
         for (i = 0; i < embCount; i++) {
-            embs[i].func_8013530C(device);
+            embs[i].draw(device);
         }
     }
 }
 
-void Unk_801299F0::func_80130A4C(GolRenderDevice* device) {
+void CinemaScene::drawEffectsLate(GolRenderDevice* device) {
     u32 i;
 
     if (platform != NULL) {
-        func_80130564(device->unk8);
+        placeListener(device->unk8);
         for (i = 0; i < embCount; i++) {
-            embs[i].func_8013538C(device);
+            embs[i].drawLate(device);
         }
     }
 }
 
 // The effect slots: run every effect of `name` of one kind.
-void Unk_801299F0::vfunc12(Unk_801422F8* movie, Unk_8012C960* ev, Unk_8012C920* self) {
+void CinemaScene::onLightStop(Movie* movie, MovieEvent* ev, MovieLightEvent* self) {
     GolNameTable* names = &effectNames5B;
 
     if (names->entries != NULL) {
-        Unk_8012D934* e = (Unk_8012D934*)names->findByName(ev->name);
+        CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
 
         while (1) {
             if (e == NULL) {
                 break;
             }
-            e->func_8012D700(self);
+            e->onLightEvent(self);
             e = e->next;
         }
     }
 }
 
-void Unk_801299F0::vfunc11(Unk_801422F8* movie, Unk_8012C960* ev, Unk_8012C920* self) {
+void CinemaScene::onLightStart(Movie* movie, MovieEvent* ev, MovieLightEvent* self) {
     GolNameTable* names = &effectNames5A;
 
     if (names->entries != NULL) {
-        Unk_8012D934* e = (Unk_8012D934*)names->findByName(ev->name);
+        CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
 
         while (1) {
             if (e == NULL) {
                 break;
             }
-            e->func_8012D700(self);
+            e->onLightEvent(self);
             e = e->next;
         }
     }
 }
 
-void Unk_801299F0::vfunc10(Unk_801422F8* movie, Unk_8012C960* ev, Unk_8012C9A8* self) {
+void CinemaScene::onAmbientStop(Movie* movie, MovieEvent* ev, MovieAmbientEvent* self) {
     GolNameTable* names = &effectNames59;
 
     if (names->entries != NULL) {
-        Unk_8012D934* e = (Unk_8012D934*)names->findByName(ev->name);
+        CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
 
         while (1) {
             if (e == NULL) {
                 break;
             }
-            e->func_8012D750(self);
+            e->onAmbientEvent(self);
             e = e->next;
         }
     }
 }
 
-void Unk_801299F0::vfunc9(Unk_801422F8* movie, Unk_8012C960* ev, Unk_8012C9A8* self) {
+void CinemaScene::onAmbientStart(Movie* movie, MovieEvent* ev, MovieAmbientEvent* self) {
     GolNameTable* names = &effectNames58;
 
     if (names->entries != NULL) {
-        Unk_8012D934* e = (Unk_8012D934*)names->findByName(ev->name);
+        CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
 
         while (1) {
             if (e == NULL) {
                 break;
             }
-            e->func_8012D750(self);
+            e->onAmbientEvent(self);
             e = e->next;
         }
     }
 }
 
-void Unk_801299F0::vfunc8(Unk_801422F8* movie, Unk_8012C960* ev, Unk_8012CB30* self) {
+void CinemaScene::onPlacementStop(Movie* movie, MovieEvent* ev, MoviePlacementEvent* self) {
     GolNameTable* names = &effectNames57;
 
     if (names->entries != NULL) {
-        Unk_8012D934* e = (Unk_8012D934*)names->findByName(ev->name);
+        CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
 
         while (1) {
             if (e == NULL) {
                 break;
             }
-            e->func_8012D7A0(self);
+            e->onPlaceEvent(self);
             e = e->next;
         }
     }
 }
 
-void Unk_801299F0::vfunc7(Unk_801422F8* movie, Unk_8012C960* ev, Unk_8012CB30* self) {
+void CinemaScene::onPlacementStart(Movie* movie, MovieEvent* ev, MoviePlacementEvent* self) {
     GolNameTable* names = &effectNames56;
 
     if (names->entries != NULL) {
-        Unk_8012D934* e = (Unk_8012D934*)names->findByName(ev->name);
+        CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
 
         while (1) {
             if (e == NULL) {
                 break;
             }
-            e->func_8012D7A0(self);
+            e->onPlaceEvent(self);
             e = e->next;
         }
     }
 }
 
-void Unk_801299F0::vfunc6(Unk_801422F8* movie, Unk_8012C960* ev, Unk_8012C830* self) {
+void CinemaScene::onModelStop(Movie* movie, MovieEvent* ev, MovieModelEvent* self) {
     GolNameTable* names = &effectNames55;
 
     if (names->entries != NULL) {
-        Unk_8012D934* e = (Unk_8012D934*)names->findByName(ev->name);
+        CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
 
         while (1) {
             if (e == NULL) {
                 break;
             }
-            e->func_8012D630(self);
+            e->onModelEvent(self);
             e = e->next;
         }
     }
 }
 
-void Unk_801299F0::vfunc5(Unk_801422F8* movie, Unk_8012C960* ev, Unk_8012C830* self) {
+void CinemaScene::onModelStart(Movie* movie, MovieEvent* ev, MovieModelEvent* self) {
     GolNameTable* names = &effectNames54;
 
     if (names->entries != NULL) {
-        Unk_8012D934* e = (Unk_8012D934*)names->findByName(ev->name);
+        CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
 
         while (1) {
             if (e == NULL) {
                 break;
             }
-            e->func_8012D630(self);
+            e->onModelEvent(self);
             e = e->next;
         }
     }
 }
 
-void Unk_801299F0::vfunc4(Unk_801422F8* movie, Unk_8012C960* ev, Unk_8012C898* self) {
+void CinemaScene::onCameraStop(Movie* movie, MovieEvent* ev, MovieCameraEvent* self) {
     GolNameTable* names = &effectNames53;
 
     if (names->entries != NULL) {
-        Unk_8012D934* e = (Unk_8012D934*)names->findByName(ev->name);
+        CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
 
         while (1) {
             if (e == NULL) {
                 break;
             }
-            e->func_8012D848(self);
+            e->onCameraEvent(self);
             e = e->next;
         }
     }
 }
 
-void Unk_801299F0::vfunc3(Unk_801422F8* movie, Unk_8012C960* ev, Unk_8012C898* self) {
+void CinemaScene::onCameraStart(Movie* movie, MovieEvent* ev, MovieCameraEvent* self) {
     GolNameTable* names = &effectNames52;
 
     if (names->entries != NULL) {
-        Unk_8012D934* e = (Unk_8012D934*)names->findByName(ev->name);
+        CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
 
         while (1) {
             if (e == NULL) {
                 break;
             }
-            e->func_8012D848(self);
+            e->onCameraEvent(self);
             e = e->next;
         }
     }
 }
 
-void Unk_801299F0::vfunc2(Unk_801422F8* movie, Unk_8012C960* ev, Unk_8012C960* self) {
+void CinemaScene::onEventStop(Movie* movie, MovieEvent* ev, MovieEvent* self) {
     GolNameTable* names = &effectNames51;
 
     if (names->entries != NULL) {
-        Unk_8012D934* e = (Unk_8012D934*)names->findByName(ev->name);
+        CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
 
         while (1) {
             if (e == NULL) {
                 break;
             }
-            e->func_8012D8D8();
+            e->onEvent();
             e = e->next;
         }
     }
 }
 
-void Unk_801299F0::vfunc1(Unk_801422F8* movie, Unk_8012C960* ev, Unk_8012C960* self) {
+void CinemaScene::onEventStart(Movie* movie, MovieEvent* ev, MovieEvent* self) {
     GolNameTable* names = &effectNames50;
 
     if (names->entries != NULL) {
-        Unk_8012D934* e = (Unk_8012D934*)names->findByName(ev->name);
+        CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
 
         while (1) {
             if (e == NULL) {
                 break;
             }
-            e->func_8012D8D8();
+            e->onEvent();
             e = e->next;
         }
     }
 }
 
-void Unk_801299F0::func_80130F34() {
+void CinemaScene::bindImages() {
     u32 i;
 
     for (i = 0; i < count4D; i++) {
-        elems4D[i].func_80131CCC(device);
+        elems4D[i].bindImage(device);
     }
 }
 
-void Unk_801299F0::func_80130F98() {
+void CinemaScene::bindTexts() {
     u32 i;
 
     for (i = 0; i < count3F; i++) {
-        elems3F[i].func_801334D0(this, device);
+        elems3F[i].bindText(this, device);
     }
 }
 
 // Makes and loads the image sets.
-void Unk_801299F0::func_80131000(s32 binary) {
+void CinemaScene::loadImageSets(s32 binary) {
     u32 i;
 
     if (imageNames != NULL) {
         for (i = 0; i < imageCount; i++) {
-            images[i] = platform->vfunc13();
-            images[i]->vfunc8(device, imageNames[i], binary);
+            images[i] = platform->createTiledSurfaceSet();
+            images[i]->load(device, imageNames[i], binary);
         }
         delete[] imageNames;
         imageNames = NULL;
@@ -1261,13 +1261,13 @@ void Unk_801299F0::func_80131000(s32 binary) {
 }
 
 // Makes and loads the fonts.
-void Unk_801299F0::func_801310D8(s32 binary) {
+void CinemaScene::loadFonts(s32 binary) {
     u32 i;
 
     if (fontNames != NULL) {
         for (i = 0; i < fontCount; i++) {
-            fonts[i] = platform->vfunc14();
-            fonts[i]->vfunc9(device, fontNames[i], binary);
+            fonts[i] = platform->createFontSet();
+            fonts[i]->load(device, fontNames[i], binary);
         }
         delete[] fontNames;
         fontNames = NULL;
@@ -1275,12 +1275,12 @@ void Unk_801299F0::func_801310D8(s32 binary) {
 }
 
 // Loads the sound banks.
-void Unk_801299F0::func_801311B0() {
+void CinemaScene::loadSoundBanks() {
     u32 i;
 
     if (soundBankNames != NULL) {
         for (i = 0; i < soundBankCount; i++) {
-            soundBanks[i]->vfunc1(soundBankNames[i]);
+            soundBanks[i]->load(soundBankNames[i]);
         }
         delete[] soundBankNames;
         soundBankNames = NULL;
@@ -1288,19 +1288,19 @@ void Unk_801299F0::func_801311B0() {
 }
 
 // Loads the `.emb` sets and their resources.
-void Unk_801299F0::func_80131254(s32 binary) {
+void CinemaScene::loadEmbSets(s32 binary) {
     u32 i;
 
     if (embNames != NULL) {
         for (i = 0; i < embCount; i++) {
-            mafs[i].vfunc2(device, embNames[i], binary);
-            embs[i].func_80134D70(3, platform, device, &mafs[i], embNames[i], binary);
+            mafs[i].load(device, embNames[i], binary);
+            embs[i].load(3, platform, device, &mafs[i], embNames[i], binary);
         }
         delete[] embNames;
         embNames = NULL;
     }
 }
 
-s32 Unk_801299F0::func_80131354(const char* name, const char* ext) {
-    return fileExists(name, ext);
+s32 CinemaScene::fileExists(const char* name, const char* ext) {
+    return ::fileExists(name, ext);
 }

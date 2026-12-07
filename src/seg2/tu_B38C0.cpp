@@ -1,14 +1,14 @@
 #include "common.h"
-#include "types/unk_800B85A8.h"
-#include "types/unk_800B8BC8.h"
-#include "types/unk_800EC440.h"
-#include "types/unk_800EC514.h"
-#include "types/unk_800EB370.h"
-#include "types/unk_800CFBA0.h"
-#include "types/unk_800F097C.h"
-#include "types/unk_80113180.h"
-#include "types/unk_80113994.h"
-#include "types/unk_800F79A8.h"
+#include "types/object_table.h"
+#include "types/game_object.h"
+#include "types/object_behavior.h"
+#include "types/behavior_state.h"
+#include "types/script_cache.h"
+#include "types/round_clock.h"
+#include "types/group_def.h"
+#include "types/path.h"
+#include "types/region.h"
+#include "types/route.h"
 #include "types/gol_world_entity.h"
 #include "types/game.h"
 #include "src/main/tu_4BF90.h"
@@ -22,8 +22,8 @@
 INCLUDE_RODATA("src/seg2/tu_B38C0", D_800B85A0);
 
 // Grows the object array by 20 slots.
-void Unk_800B85A8::func_800EB4E0() {
-    Unk_800B8BC8** grown = new Unk_800B8BC8*[capacity + 20];
+void ObjectTable::growItems() {
+    GameObject** grown = new GameObject*[capacity + 20];
     if (capacity != 0) {
         for (u32 i = 0; i < capacity; i++) {
             grown[i] = items[i];
@@ -37,92 +37,92 @@ void Unk_800B85A8::func_800EB4E0() {
 }
 
 // Every object but the first: vfunc37.
-void Unk_800B85A8::func_800EB57C() {
+void ObjectTable::func_800EB57C() {
     for (u32 i = 1; i < count; i++) {
-        items[i]->vfunc37();
+        items[i]->prevAnim();
     }
 }
 
 // Every object but the first: vfunc36.
-void Unk_800B85A8::func_800EB5F0() {
+void ObjectTable::func_800EB5F0() {
     for (u32 i = 1; i < count; i++) {
-        items[i]->vfunc36();
+        items[i]->nextAnim();
     }
 }
 
-Unk_800B85A8::~Unk_800B85A8() {
+ObjectTable::~ObjectTable() {
 }
 
-Unk_800B85A8::Unk_800B85A8() {
+ObjectTable::ObjectTable() {
     items = NULL;
     capacity = 0;
     count = 0;
     unk18 = NULL;
 }
 
-Unk_800B8BC8* Unk_800B85A8::func_800EB6CC(u32 i) {
+GameObject* ObjectTable::getItem(u32 i) {
     return items[i];
 }
 
-u32 Unk_800B85A8::func_800EB6E4() {
+u32 ObjectTable::getCount() {
     return count;
 }
 
-void Unk_800B85A8::func_800EB6F0() {
+void ObjectTable::clearItems() {
     unk18 = NULL;
     count = 0;
     capacity = 0;
 }
 
-void Unk_800B85A8::vfunc5() {
+void ObjectTable::draw() {
 }
 
-void Unk_800B85A8::func_800EB708() {
+void ObjectTable::endSlowMotion() {
 }
 
 // Every object: vfunc41(arg, 1/6).
-void Unk_800B85A8::func_800EB710(s32 arg) {
+void ObjectTable::slowAll(s32 arg) {
     for (u32 i = 0; i < count; i++) {
-        items[i]->vfunc41(arg, 1.0f / 6.0f);
+        items[i]->freeze(arg, 1.0f / 6.0f);
     }
 }
 
 // Whether a sphere at `pos` touches one of radius 75 around the player.
-s32 Unk_800B85A8::func_800EB794(Vec3f* pos, f32 radius) {
+s32 ObjectTable::touchesPlayer(Vec3f* pos, f32 radius) {
     Vec3f playerPos;
     GolWorldEntity player;
-    // The player (D_80128FD8) is a GolWorldEntity at offset 0; game.h does not say so yet.
-    ((GolWorldEntity*)D_80128FD8)->func_80122414(&playerPos);
-    player.func_80122354(&playerPos);
-    player.func_80122330(75.0f);
+    // The player (gPlayer) is a GolWorldEntity at offset 0; game.h does not say so yet.
+    ((GolWorldEntity*)gPlayer)->getCenter(&playerPos);
+    player.placeAt(&playerPos);
+    player.setRadius(75.0f);
     GolWorldEntity sphere;
-    sphere.func_80122354(pos);
-    sphere.func_80122330(radius);
-    return player.vfunc7(&sphere);
+    sphere.placeAt(pos);
+    sphere.setRadius(radius);
+    return player.overlaps(&sphere);
 }
 
-void Unk_800B85A8::func_800EB834() {
+void ObjectTable::func_800EB834() {
 }
 
-void Unk_800B85A8::func_800EB83C() {
-    unk18 = D_801294E0;
-    unk1C = D_80127670;
+void ObjectTable::bindWorld() {
+    unk18 = gWorldObjectFactory;
+    unk1C = gCameraRig;
 }
 
-void Unk_800B85A8::vfunc6() {
+void ObjectTable::startObjects() {
 }
 
 // Frees every array (the script arrays belong to the cache) and zeroes the counts.
-void Unk_800EC440::func_800EB860() {
+void ObjectBehavior::freeAll() {
     if (unk18 != NULL) {
-        unk18->func_800F7A74();
+        unk18->clear();
         delete unk18;
     }
     scriptsA = NULL;
     countA = 0;
     if (unk8 != NULL) {
         for (u32 i = 0; i < count8; i++) {
-            unk8[i].func_800EC528();
+            unk8[i].release();
         }
         delete[] unk8;
     }
@@ -154,7 +154,7 @@ void Unk_800EC440::func_800EB860() {
     unk28 = NULL;
     count28 = 0;
     for (u32 i = 0; i < countC; i++) {
-        unkC[i].func_800F0920();
+        unkC[i].freeData();
     }
     if (unkC != NULL) {
         delete[] unkC;
@@ -168,95 +168,95 @@ void Unk_800EC440::func_800EB860() {
     count10 = 0;
     if (unk14 != NULL) {
         for (u32 i = 0; i < count14; i++) {
-            unk14[i].func_80113960();
+            unk14[i].release();
         }
         delete[] unk14;
     }
 }
 
-// The array setters below allocate from seg3's heap while it is free (D_801258DC), else from
+// The array setters below allocate from seg3's heap while it is free (gSeg3HeapId), else from
 // the current heap.
-void Unk_800EC440::func_800EBB70(u32 count) {
+void ObjectBehavior::allocRegions(u32 count) {
     count14 = count;
     if (count != 0) {
-        if (D_801258DC != 0) {
-            func_8004B3BC(D_801258DC);
-            unk14 = new Unk_80113994[count];
-            func_8004B390();
+        if (gSeg3HeapId != 0) {
+            Heap_PushId(gSeg3HeapId);
+            unk14 = new Region[count];
+            Heap_PopId();
         }
         if (unk14 == NULL) {
-            unk14 = new Unk_80113994[count];
+            unk14 = new Region[count];
         }
     }
 }
 
-void Unk_800EC440::func_800EBC78() {
-    if (D_801258DC != 0) {
-        func_8004B3BC(D_801258DC);
-        unk18 = new Unk_800F7A64;
-        func_8004B390();
+void ObjectBehavior::makeVariableSet() {
+    if (gSeg3HeapId != 0) {
+        Heap_PushId(gSeg3HeapId);
+        unk18 = new ByteSet;
+        Heap_PopId();
     }
     if (unk18 == NULL) {
-        unk18 = new Unk_800F7A64;
+        unk18 = new ByteSet;
     }
 }
 
-void Unk_800EC440::func_800EBCE4(u32 count) {
+void ObjectBehavior::allocTimers(u32 count) {
     count28 = count;
     if (count != 0) {
-        if (D_801258DC != 0) {
-            func_8004B3BC(D_801258DC);
-            unk28 = new Unk_800CFC7C[count];
-            func_8004B390();
+        if (gSeg3HeapId != 0) {
+            Heap_PushId(gSeg3HeapId);
+            unk28 = new TimedEvent[count];
+            Heap_PopId();
         }
         if (unk28 == NULL) {
-            unk28 = new Unk_800CFC7C[count];
+            unk28 = new TimedEvent[count];
         }
     }
 }
 
-void Unk_800EC440::func_800EBDEC(u32 count) {
+void ObjectBehavior::allocExpressions(u32 count) {
     countB = count;
     if (count != 0) {
-        scriptsB = D_80128690->func_800EB098(name, count);
+        scriptsB = gScriptCache->getExpressions(name, count);
     }
 }
 
-void Unk_800EC440::func_800EBE2C(u32 count) {
+void ObjectBehavior::allocPaths(u32 count) {
     count10 = count;
     if (count != 0) {
-        if (D_801258DC != 0) {
-            func_8004B3BC(D_801258DC);
-            unk10 = new Unk_80113180[count];
-            func_8004B390();
+        if (gSeg3HeapId != 0) {
+            Heap_PushId(gSeg3HeapId);
+            unk10 = new Path[count];
+            Heap_PopId();
         }
         if (unk10 == NULL) {
-            unk10 = new Unk_80113180[count];
+            unk10 = new Path[count];
         }
     }
 }
 
-void Unk_800EC440::func_800EBF34(u32 count) {
+void ObjectBehavior::allocGroups(u32 count) {
     countC = count;
     if (count != 0) {
-        if (D_801258DC != 0) {
-            func_8004B3BC(D_801258DC);
-            unkC = new Unk_800F097C[count];
-            func_8004B390();
+        if (gSeg3HeapId != 0) {
+            Heap_PushId(gSeg3HeapId);
+            unkC = new GroupDef[count];
+            Heap_PopId();
         }
         if (unkC == NULL) {
-            unkC = new Unk_800F097C[count];
+            unkC = new GroupDef[count];
         }
     }
 }
 
-void Unk_800EC440::func_800EC03C(u32 count) {
+void ObjectBehavior::allocMotionStates(u32 count) {
     count2C = count;
     if (count != 0) {
-        if (D_801258DC != 0) {
-            func_8004B3BC(D_801258DC);
+        if (gSeg3HeapId != 0) {
+            Heap_PushId(gSeg3HeapId);
             unk2C = new u8[count];
-            func_8004B390();
+            Heap_PopId();
         }
         if (unk2C == NULL) {
             unk2C = new u8[count];
@@ -264,42 +264,42 @@ void Unk_800EC440::func_800EC03C(u32 count) {
     }
 }
 
-void Unk_800EC440::func_800EC0B0(u32 count) {
+void ObjectBehavior::allocBehaviorStates(u32 count) {
     count8 = count;
     if (count != 0) {
-        if (D_801258DC != 0) {
-            func_8004B3BC(D_801258DC);
-            unk8 = new Unk_800EC514[count];
-            func_8004B390();
+        if (gSeg3HeapId != 0) {
+            Heap_PushId(gSeg3HeapId);
+            unk8 = new BehaviorState[count];
+            Heap_PopId();
         }
         if (unk8 == NULL) {
-            unk8 = new Unk_800EC514[count];
+            unk8 = new BehaviorState[count];
         }
     }
 }
 
-void Unk_800EC440::func_800EC1B8(u32 count) {
+void ObjectBehavior::allocTriggerScripts(u32 count) {
     countA = count;
     if (count != 0) {
-        scriptsA = D_80128690->func_800EB19C(name, count);
+        scriptsA = gScriptCache->getTriggerScripts(name, count);
     }
 }
 
-void Unk_800EC440::func_800EC1F8(u32 count) {
+void ObjectBehavior::allocVariables(u32 count) {
     count1C = count;
     if (count != 0) {
-        if (D_801258DC != 0) {
-            func_8004B3BC(D_801258DC);
+        if (gSeg3HeapId != 0) {
+            Heap_PushId(gSeg3HeapId);
             unk20 = new s32[count];
-            func_8004B390();
+            Heap_PopId();
         }
         if (unk20 == NULL) {
             unk20 = new s32[count];
         }
-        if (D_801258DC != 0) {
-            func_8004B3BC(D_801258DC);
+        if (gSeg3HeapId != 0) {
+            Heap_PushId(gSeg3HeapId);
             unk1C = new s32[count];
-            func_8004B390();
+            Heap_PopId();
         }
         if (unk1C == NULL) {
             unk1C = new s32[count];
@@ -307,56 +307,56 @@ void Unk_800EC440::func_800EC1F8(u32 count) {
     }
 }
 
-Unk_800F097C* Unk_800EC440::func_800EC2B0(s32 i) {
+GroupDef* ObjectBehavior::getGroup(s32 i) {
     return &unkC[i];
 }
 
-s32 Unk_800EC440::func_800EC2C8(s32 i) {
+s32 ObjectBehavior::getVariableKey(s32 i) {
     return unk1C[i];
 }
 
-s32 Unk_800EC440::func_800EC2E0(s32 i) {
+s32 ObjectBehavior::getVariableValue(s32 i) {
     return unk20[i];
 }
 
-Unk_80113994* Unk_800EC440::func_800EC2F8(s32 i) {
+Region* ObjectBehavior::getRegion(s32 i) {
     return &unk14[i];
 }
 
-Unk_80113180* Unk_800EC440::func_800EC310(s32 i) {
+Path* ObjectBehavior::getPath(s32 i) {
     return &unk10[i];
 }
 
-s32 Unk_800EC440::func_800EC328(s32 i) {
+s32 ObjectBehavior::getBehaviorToken(s32 i) {
     if (unk8 != NULL) {
         return unk8[i].unk8;
     }
     return 0x27;
 }
 
-s32 Unk_800EC440::func_800EC354(s32 value) {
-    return unk18->func_800F7AAC(value);
+s32 ObjectBehavior::findVariable(s32 value) {
+    return unk18->contains(value);
 }
 
-u8 Unk_800EC440::func_800EC374(s32 value) {
-    return (u8)unk18->func_800F7AE8(value); // the cast masks; a u8 return type alone does not
+u8 ObjectBehavior::findVariableIndex(s32 value) {
+    return (u8)unk18->indexOf(value); // the cast masks; a u8 return type alone does not
 }
 
-s32 Unk_800EC440::func_800EC398(s32 i) {
+s32 ObjectBehavior::getBehaviorId(s32 i) {
     return unk8[i].unk0;
 }
 
-Unk_800EC514* Unk_800EC440::func_800EC3B8(s32 i) {
+BehaviorState* ObjectBehavior::getBehaviorState(s32 i) {
     return &unk8[i];
 }
 
-Unk_800EAE7C* Unk_800EC440::func_800EC3D0(s32 i) {
+CompiledScript* ObjectBehavior::getExpression(s32 i) {
     return &scriptsB[i];
 }
 
 // The script of a token, NULL if none.
-Unk_800EAE7C* Unk_800EC440::func_800EC3E0(s32 token) {
-    Unk_800EAE7C* script = scriptsA;
+CompiledScript* ObjectBehavior::findTriggerScript(s32 token) {
+    CompiledScript* script = scriptsA;
     u32 i = 0;
     while (i < countA) {
         s32 t = script->unk0;
@@ -369,10 +369,10 @@ Unk_800EAE7C* Unk_800EC440::func_800EC3E0(s32 token) {
     return NULL;
 }
 
-Unk_800EC440::~Unk_800EC440() {
+ObjectBehavior::~ObjectBehavior() {
 }
 
-Unk_800EC440::Unk_800EC440() {
+ObjectBehavior::ObjectBehavior() {
     scriptsA = NULL;
     scriptsB = NULL;
     unk8 = NULL;
@@ -397,17 +397,17 @@ Unk_800EC440::Unk_800EC440() {
     unk54 = NULL;
 }
 
-Unk_800EAE7C* Unk_800EC440::func_800EC4A0(s32 i) {
+CompiledScript* ObjectBehavior::getTriggerScript(s32 i) {
     return &scriptsA[i];
 }
 
-void Unk_800EC440::func_800EC4B0(Unk_800EAE7C* a, Unk_800EC514* b, u32 countA, u32 count8) {
+void ObjectBehavior::setScripts(CompiledScript* a, BehaviorState* b, u32 countA, u32 count8) {
     scriptsA = a;
     unk8 = b;
     this->countA = countA;
     this->count8 = count8;
 }
 
-void Unk_800EC440::func_800EC4C8(const char* name) {
-    func_8000D2FC(this->name, name);
+void ObjectBehavior::setName(const char* name) {
+    Name8_ToBaseName(this->name, name);
 }

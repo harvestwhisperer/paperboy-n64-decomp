@@ -1,8 +1,8 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800C1EC0	func_800C1EC0	696					8	0		start
-800C2178	func_800C2178	28	0	0	shared _vt.12Unk_800B1E60	-	1	0		no
-800C2194	func_800C2194	112	0	0	shared _vt.12Unk_800B1E60	-	0	0		no
-800C2204	func_800C2204	8	0	0	shared _vt.12Unk_800B1E60	-	1	0		no
-800C220C	func_800C220C	188	0	0	shared _vt.12Unk_800B1E60	-	1	0		no
-800C22C8	_._12Unk_800B1E60	36	0	0	shared _vt.12Unk_800B1E60	-	1	0		no
-800C22EC	__12Unk_800B1E60		0	0	shared _vt.12Unk_800B1E60	-	1	0		no
+800C1EC0	enter__12MemCardState	696					8	0		start
+800C2178	update__12MemCardStatel	28	0	0	shared _vt.12MemCardState	-	1	0		no
+800C2194	MemCardState_Leave	112	0	0	shared _vt.12MemCardState	-	0	0		no
+800C2204	draw__12MemCardState	8	0	0	shared _vt.12MemCardState	-	1	0		no
+800C220C	exit__12MemCardState	188	0	0	shared _vt.12MemCardState	-	1	0		no
+800C22C8	_._12MemCardState	36	0	0	shared _vt.12MemCardState	-	1	0		no
+800C22EC	__12MemCardState		0	0	shared _vt.12MemCardState	-	1	0		no

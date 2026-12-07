@@ -1,10 +1,10 @@
 # src/seg2/tu_BA020  us rom BA020-BA37C  vram 800F1C40-800F1F9C  7 functions
 # data: 2 labels 801286D0-801286E0
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_800F1C40 | 800F1C40 | 0x138 | - | - | tu_102110:1 tu_86D20:1 tu_8BA90:1 tu_A2C70:1 tu_A80B0:2 tu_BA380:1 tu_BFF50:1 tu_C2F00:1 tu_CA860:1 | - | _op_vdel _op_vnew string tu_4BF70 tu_B8300 | 0 | -; shared 2 | - | -
-no | func_800F1D78 | 800F1D78 | 0xA4 | - | - | - | - | tu_B8300 | 0 | - | - | -
-no | func_800F1E1C | 800F1E1C | 0x84 | - | - | tu_A2C70:1 tu_BA380:1 | - | tu_B8300 | 0 | - | - | -
-open ro:- da:- | func_800F1EA0 | 800F1EA0 | 0xAC | - | - | tu_86D20:1 | - | _op_vdel tu_B8300 | 0 | - | - | -
+START | add__16ObjectRecordListP10ObjectDesc | 800F1C40 | 0x138 | - | - | tu_102110:1 tu_86D20:1 tu_8BA90:1 tu_A2C70:1 tu_A80B0:2 tu_BA380:1 tu_BFF50:1 tu_C2F00:1 tu_CA860:1 | - | _op_vdel _op_vnew string tu_4BF70 tu_B8300 | 0 | -; shared 2 | - | -
+no | coinRank__16ObjectRecordListP12ObjectRecord | 800F1D78 | 0xA4 | - | - | - | - | tu_B8300 | 0 | - | - | -
+no | remove__16ObjectRecordListP12ObjectRecord | 800F1E1C | 0x84 | - | - | tu_A2C70:1 tu_BA380:1 | - | tu_B8300 | 0 | - | - | -
+open ro:- da:- | removeAll__16ObjectRecordList | 800F1EA0 | 0xAC | - | - | tu_86D20:1 | - | _op_vdel tu_B8300 | 0 | - | - | -
 no | func_800F1F4C | 800F1F4C | 0x8 | - | - | tu_86D20:1 | - | - | 0 | - | - | -
-no | _._12Unk_800F1F80 | 800F1F54 | 0x2C | - | - | tu_86D20:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
-open ro:- da:- | __12Unk_800F1F80 | 800F1F80 | 0x1C | - | - | tu_86D20:1 | - | - | 0 | -; shared 1 | - | -
+no | _._16ObjectRecordList | 800F1F54 | 0x2C | - | - | tu_86D20:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
+open ro:- da:- | __16ObjectRecordList | 800F1F80 | 0x1C | - | - | tu_86D20:1 | - | - | 0 | -; shared 1 | - | -

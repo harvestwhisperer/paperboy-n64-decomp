@@ -1,15 +1,15 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80116580	func_80116580	696					0	0		start
-80116838	func_80116838	1184	0	0	-	-	2	0		no
-80116CD8	func_80116CD8	2924	0	0	align	-	4	0		no
-80117844	func_80117844	124	0	0	ok	-	0	0		no
-801178C0	func_801178C0	52	1	1	ok	-	0	0		open+
-801178F4	func_801178F4	84	0	0	ok	-	0	0		no
-80117948	func_80117948	200	0	0	ok	-	0	0		no
-80117A10	func_80117A10	28	1	1	ok	-	1	0		open+
-80117A2C	func_80117A2C	64	0	0	shared _vt.12Unk_800BC580	-	1	0		no
-80117A6C	func_80117A6C	28	0	0	shared _vt.12Unk_800BC580	-	1	0		no
-80117A88	func_80117A88	40	0	0	shared _vt.12Unk_800BC580	-	1	0		no
-80117AB0	_._12Unk_800BC580	36	1	1	shared _vt.12Unk_800BC580	-	1	0		ro-no
-80117AD4	__12Unk_800BC580	76	0	0	shared _vt.12Unk_800BC580	-	1	0		no
-80117B20	func_80117B20		1	1	-	-	0	0		open
+80116580	collide__11WorldObjectP11WorldObjectPfP5Vec3fT3l	696					0	0		start
+80116838	collideParts__11WorldObjectP11WorldObjectPfP5Vec3fG5Vec3fl	1184	0	0	-	-	2	0		no
+80116CD8	Obb_Intersect	2924	0	0	align	-	4	0		no
+80117844	Obb_Make	124	0	0	ok	-	0	0		no
+801178C0	collideSphere__11WorldObjectP14GolWorldEntityPfP5Vec3fT3	52	1	1	ok	-	0	0		open+
+801178F4	setMaterialTable__11WorldObjectPv	84	0	0	ok	-	0	0		no
+80117948	showPart__11WorldObjectl	200	0	0	ok	-	0	0		no
+80117A10	draw__11WorldObject	28	1	1	ok	-	1	0		open+
+80117A2C	update__11WorldObjectl	64	0	0	shared _vt.11WorldObject	-	1	0		no
+80117A6C	release__11WorldObject	28	0	0	shared _vt.11WorldObject	-	1	0		no
+80117A88	load__11WorldObjectP10ObjectDescUcl	40	0	0	shared _vt.11WorldObject	-	1	0		no
+80117AB0	_._11WorldObject	36	1	1	shared _vt.11WorldObject	-	1	0		ro-no
+80117AD4	__11WorldObject	76	0	0	shared _vt.11WorldObject	-	1	0		no
+80117B20	isAnimated__11WorldObject		1	1	-	-	0	0		open

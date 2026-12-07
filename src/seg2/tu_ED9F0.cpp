@@ -1,7 +1,7 @@
 #include "common.h"
 #include "types/util/particle.h"
 
-void Particle::func_80125610(f32 dt, Vec3f* accel) {
+void Particle::step(f32 dt, Vec3f* accel) {
     Vec3f dv;
     dv.x = accel->x * dt;
     dv.y = accel->y * dt;

@@ -1,23 +1,23 @@
 #include "common.h"
-#include "types/unk_800B8BC8.h"
-#include "types/unk_800B9300.h"
-#include "types/unk_800F537C.h"
-#include "types/unk_800BC580.h"
-#include "types/unk_800BC6D0.h"
-#include "types/unk_800BC3F0.h"
-#include "types/unk_800C87D8.h"
-#include "types/unk_80113180.h"
-#include "types/unk_80113994.h"
-#include "types/unk_800F097C.h"
-#include "types/unk_800F1B78.h"
+#include "types/game_object.h"
+#include "types/scripted_object.h"
+#include "types/object_desc_db.h"
+#include "types/world_object.h"
+#include "types/effect.h"
+#include "types/world_object_factory.h"
+#include "types/track_obj.h"
+#include "types/path.h"
+#include "types/region.h"
+#include "types/group_def.h"
+#include "types/object_record.h"
 #include "types/unk_800F1B78_props.h"
-#include "types/unk_800F1F80.h"
-#include "types/unk_8011AFC4.h"
-#include "types/unk_80111504.h"
-#include "types/unk_800B4860.h"
-#include "types/unk_800B8730.h"
-#include "types/unk_80002C58.h"
-#include "types/unk_800BD420.h"
+#include "types/object_record_list.h"
+#include "types/effect_record.h"
+#include "types/collision_manager.h"
+#include "types/level_table.h"
+#include "types/game_object_manager.h"
+#include "types/n64_model.h"
+#include "types/gol_skeleton_base.h"
 #include "types/gol_model_entity.h"
 #include "types/game.h"
 #include "src/seg2/tu_BFF50.h"
@@ -36,22 +36,22 @@
 #include "src/main/tu_4BF90.h"
 
 // Releases everything the object holds: effects, children, world object, arrays, sounds.
-void Unk_800B8BC8::vfunc24() {
-    Unk_800BC3F0* factory;
+void GameObject::release() {
+    WorldObjectFactory* factory;
 
     while (effects != NULL) {
-        Unk_800BC6D0* next = effects->next;
-        D_80129570->func_801195E8(effects);
+        Effect* next = effects->next;
+        gEffectMaster->destroy(effects);
         effects = next;
     }
-    factory = D_801294E0;
+    factory = gWorldObjectFactory;
     if (children != NULL) {
         delete[] children;
         children = NULL;
     }
     if (obj != NULL) {
-        obj->vfunc2();
-        factory->func_80115B80(obj);
+        obj->release();
+        factory->destroy(obj);
         obj = NULL;
     }
     if (items != NULL) {
@@ -60,14 +60,14 @@ void Unk_800B8BC8::vfunc24() {
     }
     if (spheres != NULL) {
         for (u32 i = 0; i < numSpheres; i++) {
-            spheres[i].func_80113960();
+            spheres[i].release();
         }
         delete[] spheres;
         spheres = NULL;
     }
     if (blobs != NULL) {
         for (u32 i = 0; i < numBlobs; i++) {
-            blobs[i].func_800F0920();
+            blobs[i].freeData();
         }
         delete[] blobs;
         blobs = NULL;
@@ -80,18 +80,18 @@ void Unk_800B8BC8::vfunc24() {
         delete[] props;
         props = NULL;
     }
-    func_800F9BDC();
+    closeSounds();
 }
 
 // Whether this object touches `other`: never its parent or child or a sibling; through their
 // world objects when they have them (with the depth test unless either is GAMEOBJ_NO_Z and
 // collides in 2D), else as plain world entities.
 #ifdef NON_MATCHING
-s32 Unk_800B8BC8::func_800F7DC0(Unk_800B8BC8* other, f32* depth, Vec3f* normal, Vec3f* point) {  // differs: the parents are compared through a0/a1 copies in the ROM; branch layout
+s32 GameObject::testCollision(GameObject* other, f32* depth, Vec3f* normal, Vec3f* point) {  // differs: the parents are compared through a0/a1 copies in the ROM; branch layout
     s32 useZ;
     s32 flat;
-    Unk_800B8BC8* myParent = parent;
-    Unk_800B8BC8* otherParent = other->parent;
+    GameObject* myParent = parent;
+    GameObject* otherParent = other->parent;
 
     if (myParent != NULL || otherParent != NULL) {
         if (other == myParent || this == otherParent || myParent == otherParent) {
@@ -101,14 +101,14 @@ s32 Unk_800B8BC8::func_800F7DC0(Unk_800B8BC8* other, f32* depth, Vec3f* normal, 
     useZ = 1;
     flat = 0;
     if (!func_800F9838()) {
-        flat = !other->func_800FA798();
+        flat = !other->isOnGround();
     }
     if (flat) {
         useZ = 0;
     }
     flat = 0;
     if (!other->func_800F9838()) {
-        flat = !func_800FA798();
+        flat = !isOnGround();
     }
     if (flat) {
         useZ = 0;
@@ -122,41 +122,41 @@ s32 Unk_800B8BC8::func_800F7DC0(Unk_800B8BC8* other, f32* depth, Vec3f* normal, 
     }
     if (obj != NULL) {
         if (other->obj != NULL) {
-            return obj->vfunc8(other->obj, depth, normal, point, useZ);
+            return obj->collide(other->obj, depth, normal, point, useZ);
         }
-        return obj->vfunc7(other, depth, normal, point);
+        return obj->collideSphere(other, depth, normal, point);
     }
     if (other->obj != NULL) {
-        return other->obj->vfunc7(this, depth, normal, point);
+        return other->obj->collideSphere(this, depth, normal, point);
     }
     *depth = 0.0f;
     normal->x = 0.0f;
     normal->y = 0.0f;
     normal->z = 0.0f;
-    return vfunc7(other);
+    return overlaps(other);
 }
 #else
-INCLUDE_ASM("src/seg2/tu_BFF50", func_800F7DC0);
+INCLUDE_ASM("src/seg2/tu_BFF50", testCollision__10GameObjectP10GameObjectPfP5Vec3fT3);
 #endif
 
 // Places this child where its offset and orientation put it in the parent's frame.
-void Unk_800B8BC8::func_800F7F70(Unk_800B8BC8* parent) {
+void GameObject::followParent(GameObject* parent) {
     Vec3f pos;
     Vec3f up;
     Vec3f dir;
 
-    parent->obj->obj->entity->vfunc14(&this->dir, &dir);
-    parent->obj->obj->entity->vfunc14(&this->up, &up);
-    parent->obj->obj->entity->vfunc12(&offset, &pos);
-    vfunc31(&dir, &up);
-    vfunc32(&pos, 0);
+    parent->obj->obj->entity->localToWorldDir(&this->dir, &dir);
+    parent->obj->obj->entity->localToWorldDir(&this->up, &up);
+    parent->obj->obj->entity->localToWorld(&offset, &pos);
+    turnTo(&dir, &up);
+    moveTo(&pos, 0);
 }
 
 #ifdef NON_MATCHING
 // Makes the object `name` of the object list and attaches it to this one: placed at `local`
 // (in this object's frame), turned like this object, with this object's vfunc33 vector plus
 // its forward/side/up axes scaled by `axes`.
-void Unk_800B8BC8::vfunc35(Vec3f* axes, Vec3f* local, const char* name) {  // differs: draft
+void GameObject::shoot(Vec3f* axes, Vec3f* local, const char* name) {  // differs: draft
     char buf[0x58];
     Vec3f pos;
     Vec3f vec;
@@ -168,21 +168,21 @@ void Unk_800B8BC8::vfunc35(Vec3f* axes, Vec3f* local, const char* name) {  // di
     Vec3f side;
     Vec3f moved;
     f32 f;
-    Unk_800B9300* child;
+    ScriptedObject* child;
 
-    func_8000D270(buf, name);
-    child = D_801286E0->func_800F252C(D_801286D0->func_800F1C40(D_80128710->func_800F5120(buf)), 1);
+    Name8_Copy(buf, name);
+    child = gGameObjectManager->makeObject(gObjectRecordList->add(gObjectDescDb->find(buf)), 1);
     if (child->flags & GAMEOBJ_INSTANCED) {
-        child->func_80100EB8();
-        child->vfunc28();
+        child->makeGroups();
+        child->startObject();
     }
-    vfunc30(&fwd, &up);
+    getOrientation(&fwd, &up);
     pos = this->pos;
-    vfunc33(&vec, &f);
+    getMotion(&vec, &f);
     side.x = fwd.y * up.z - fwd.z * up.y;
     side.y = fwd.z * up.x - fwd.x * up.z;
     side.z = fwd.x * up.y - fwd.y * up.x;
-    vfunc14(local, &moved);
+    localToWorldDir(local, &moved);
     pos.x += moved.x;
     pos.y += moved.y;
     pos.z += moved.z;
@@ -208,29 +208,29 @@ void Unk_800B8BC8::vfunc35(Vec3f* axes, Vec3f* local, const char* name) {  // di
     vec.y += sidePart.y;
     vec.z += sidePart.z;
     child->parent = this;
-    child->vfunc31(&fwd, &up);
-    child->vfunc32(&pos, 1);
-    child->vfunc34(&vec, f);
+    child->turnTo(&fwd, &up);
+    child->moveTo(&pos, 1);
+    child->setMotion(&vec, f);
 }
 #else
-INCLUDE_ASM("src/seg2/tu_BFF50", func_800F8064);
+INCLUDE_ASM("src/seg2/tu_BFF50", shoot__10GameObjectP5Vec3fT1PCc);
 #endif
 
 // Drops a coin ("GIcoin") 20 units above the object, once per level (the level's list of
 // objects that gave theirs) and once per object.
-void Unk_800B8BC8::func_800F839C() {
-    if (!func_800FA970()) {
+void GameObject::dropCoin() {
+    if (!hasCoin()) {
         return;
     }
-    if (!func_800FA938()) {
-        s8 index = D_80127330->func_800CD658((s32)this);
-        if (!D_8006AB10->func_80008D3C(index)) {
+    if (!isCoinDropped()) {
+        s8 index = gLevelTable->findId((s32)this);
+        if (!gGameSubContext->testLevelFlag(index)) {
             Vec3f dir;
-            D_8006AB10->func_80008CE4(index);
+            gGameSubContext->setLevelFlag(index);
             flags |= GAMEOBJ_COIN_DROPPED;
             memset(&dir, 0, sizeof(dir));
             Vec3f offset = { 0.0f, 20.0f, 0.0f };
-            vfunc35(&offset, &dir, "GIcoin");
+            shoot(&offset, &dir, "GIcoin");
         }
     }
 }
@@ -243,7 +243,7 @@ INCLUDE_RODATA("src/seg2/tu_BFF50", D_800B8B84);
 INCLUDE_RODATA("src/seg2/tu_BFF50", D_800B8B88);
 
 // Takes its description, place, flags, arrays and properties from a record of the object list.
-void Unk_800B8BC8::func_800F8484(Unk_800F1B78* rec) {
+void GameObject::initFromRecord(ObjectRecord* rec) {
     u32 i;
 
     unk64 = rec->unk9;
@@ -253,51 +253,51 @@ void Unk_800B8BC8::func_800F8484(Unk_800F1B78* rec) {
     unk65 = type;
     u32 size = rec->propsSize;
     if (size != 0) {
-        props = (Unk_800F1B78_Props*)new u8[size]; // the block of the record's type
+        props = (ObjectRecord_Props*)new u8[size]; // the block of the record's type
         memcpy(props, rec->props, rec->propsSize);
     } else {
         props = NULL;
     }
     desc = rec->desc;
-    rec->func_800F1390(&offset);
-    rec->func_800F1488(&dir, &up);
+    rec->getPos(&offset);
+    rec->getOrientation(&dir, &up);
     u32 recFlags = rec->flags;
     flags |= recFlags;
-    numItems = rec->func_800F1968();
+    numItems = rec->getItemCount();
     if (numItems != 0) {
-        items = new Unk_80113180[numItems];
+        items = new Path[numItems];
         for (i = 0; i < numItems; i++) {
-            items[i].func_80112E90(&rec->func_800F1368()[i]);
+            items[i].copy(&rec->getItems()[i]);
         }
     }
-    numSpheres = rec->func_800F182C();
+    numSpheres = rec->getSphereCount();
     if (numSpheres != 0) {
-        spheres = new Unk_80113994[numSpheres];
+        spheres = new Region[numSpheres];
         for (i = 0; i < numSpheres; i++) {
-            spheres[i].func_801138F4(&rec->func_800F1340()[i]);
-            Unk_80113994* sphere = (Unk_80113994*)(i * sizeof(Unk_80113994) + (u32)spheres);
+            spheres[i].copy(&rec->getSpheres()[i]);
+            Region* sphere = (Region*)(i * sizeof(Region) + (u32)spheres);
             if (sphere->flags & 1) {
-                sphere->func_80113400(this);
+                sphere->attachTo(this);
             }
         }
     }
-    numBlobs = rec->func_800F16F0();
+    numBlobs = rec->getGroupDefCount();
     if (numBlobs != 0) {
-        blobs = new Unk_800F097C[numBlobs];
+        blobs = new GroupDef[numBlobs];
         for (i = 0; i < numBlobs; i++) {
-            blobs[i].func_800F089C(&rec->func_800F1318()[i]);
+            blobs[i].copyFrom(&rec->getGroupDefs()[i]);
         }
     }
-    numValues = rec->func_800F1640();
+    numValues = rec->getValueCount();
     if (numValues != 0) {
         s32* v = new s32[numValues];
         values = v;
-        memcpy(v, rec->func_800F12F0(), numValues * sizeof(s32));
+        memcpy(v, rec->getValues(), numValues * sizeof(s32));
     }
 }
 
-// Makes `count` new items, from the current heap (D_801258DC) when one is set.
-void Unk_800B8BC8::func_800F879C(u8 count) {
+// Makes `count` new items, from the current heap (gSeg3HeapId) when one is set.
+void GameObject::allocPaths(u8 count) {
     numItems = count;
     if (items != NULL) {
         delete[] items;
@@ -305,38 +305,38 @@ void Unk_800B8BC8::func_800F879C(u8 count) {
     }
     if (count != 0) {
         items = NULL;
-        if (D_801258DC != 0) {
-            func_8004B3BC(D_801258DC);
-            items = new Unk_80113180[count];
-            func_8004B390();
+        if (gSeg3HeapId != 0) {
+            Heap_PushId(gSeg3HeapId);
+            items = new Path[count];
+            Heap_PopId();
         }
         if (items == NULL) {
-            items = new Unk_80113180[count];
+            items = new Path[count];
         }
     }
 }
 
 // The sounds of a hit by `other`: its 0xD0/0xD1 for descriptions named "?a"/"?c", then this
 // object's 0xDC.
-static inline void playHitSounds(Unk_800B8BC8* self, Unk_800B8BC8* other) {
+static inline void playHitSounds(GameObject* self, GameObject* other) {
     if (other != NULL && other->func_800FA9E0() && self->desc->name[0] != '\0') {
         char c = self->desc->name[1];
         if (c != '\0') {
             if (c == 'a' || c == 'A') {
-                other->vfunc44(0xD0);
+                other->playSound(0xD0);
             } else if (c == 'c' || c == 'C') {
-                other->vfunc44(0xD1);
+                other->playSound(0xD1);
             }
-            self->vfunc44(0xDC);
+            self->playSound(0xDC);
         }
     }
 }
 
-void Unk_800B8BC8::vfunc54(Unk_800B8BC8* other) {
-    if (vfunc50(0xA2)) {
-        vfunc44(0xA2);
+void GameObject::crash(GameObject* other) {
+    if (hasSound(0xA2)) {
+        playSound(0xA2);
     } else {
-        vfunc44(0xA1);
+        playSound(0xA1);
     }
     playHitSounds(this, other);
 }
@@ -352,16 +352,16 @@ static inline f32 boxExtent(f32 v) {
 // Shows the debug box ("GBOX") at `pos` with half extents `extent`, turned by dir/up: its model's
 // vertices are moved out to the extents (in model units) before it is drawn.
 #ifdef NON_MATCHING
-void Unk_800B8BC8::func_800F89F8(Vec3f pos, Vec3f extent, Vec3f dir, Vec3f up) {  // differs: draft: clamp loop and literal order differ
+void GameObject::showDebugBox(Vec3f pos, Vec3f extent, Vec3f dir, Vec3f up) {  // differs: draft: clamp loop and literal order differ
     Vec3f v;
     GdbVertexArray* verts;
-    Unk_800B8BC8* box = D_80127310->func_800CC3B8("GBOX");
+    GameObject* box = gObjectNameTable->find("GBOX");
     GolModelBase* model = box->obj->obj->entity->anim[0];
     u16 count;
     f32 zero;
     u32 i;
 
-    model->vfunc11(&verts);
+    model->getVertexArray(&verts);
     count = verts->unk0;
     if (model->unk40 > 0.0f) {
         extent.x /= model->unk40;
@@ -372,7 +372,7 @@ void Unk_800B8BC8::func_800F89F8(Vec3f pos, Vec3f extent, Vec3f dir, Vec3f up) {
         extent.z = boxExtent(extent.z);
         zero = 0.0f;
         for (i = 0; i < count; i++) {
-            verts->vfunc6(i, &v);
+            verts->getPosition(i, &v);
             if (v.x > zero && extent.x > zero) {
                 v.x = extent.x;
             }
@@ -391,23 +391,23 @@ void Unk_800B8BC8::func_800F89F8(Vec3f pos, Vec3f extent, Vec3f dir, Vec3f up) {
             if (v.z < zero && extent.z > zero) {
                 v.z = -extent.z;
             }
-            verts->vfunc10(i, &v);
+            verts->setPosition(i, &v);
         }
-        model->vfunc12(1, 0);
-        box->vfunc32(&pos, 1);
-        box->vfunc31(&dir, &up);
-        box->obj->vfunc4();
+        model->markDirtyAndBound(1, 0);
+        box->moveTo(&pos, 1);
+        box->turnTo(&dir, &up);
+        box->obj->draw();
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_BFF50", func_800F89F8);
+INCLUDE_ASM("src/seg2/tu_BFF50", showDebugBox__10GameObjectG5Vec3fN31);
 #endif
 
 #ifdef NON_MATCHING
 // Shows the object's bounding boxes: its world object's box, or with a BBB file one box per
 // skeleton node (the file's min/max pairs, moved by the node's matrix).
-void Unk_800B8BC8::func_800F8CD4() {  // differs: draft
-    Unk_800C87D8* o = obj->obj;
+void GameObject::showDebugBoxes() {  // differs: draft
+    TrackObj* o = obj->obj;
     Vec3f extent;
     Vec3f dir;
     Vec3f up;
@@ -416,20 +416,20 @@ void Unk_800B8BC8::func_800F8CD4() {  // differs: draft
     f32 root[4][3];
     f32 node[4][3];
     GolModelEntity* e;
-    Unk_800BD420* skeleton;
+    GolSkeletonBase* skeleton;
     f32 scale;
     f32 inv;
     u32 i;
 
     if (o->bbb == NULL) {
         o->getPos(&pos);
-        vfunc30(&dir, &up);
+        getOrientation(&dir, &up);
         obj->obj->getExtents(&extent);
-        func_800F89F8(pos, extent, dir, up);
+        showDebugBox(pos, extent, dir, up);
         return;
     }
     e = o->entity;
-    e->vfunc24(0);
+    e->poseSkeleton(0);
     scale = e->scale * e->anim[0]->unk40;
     for (i = 0; i < 3; i++) {
         root[i][0] = e->rotation.m[i][0] * scale;
@@ -440,13 +440,13 @@ void Unk_800B8BC8::func_800F8CD4() {  // differs: draft
     root[3][1] = e->translation.y;
     root[3][2] = e->translation.z;
     skeleton = o->skeleton;
-    skeleton->vfunc9(&root[0][0]);
+    skeleton->poseAffine(&root[0][0]);
     scale = e->scale * e->anim[0]->unk40;
     for (i = 0; i < (u32)skeleton->count; i++) {
         Vec3f* box = (Vec3f*)((u8*)o->bbb + i * 0x18);
         f32 s;
 
-        skeleton->vfunc11(i, &node[0][0]);
+        skeleton->getNodeMatrix(i, &node[0][0]);
         extent.x = (box[1].x - box[0].x) * 0.5f;
         extent.y = (box[1].y - box[0].y) * 0.5f;
         extent.z = (box[1].z - box[0].z) * 0.5f;
@@ -467,43 +467,43 @@ void Unk_800B8BC8::func_800F8CD4() {  // differs: draft
         up.x = node[2][0] * inv;
         up.y = node[2][1] * inv;
         up.z = node[2][2] * inv;
-        func_800F89F8(pos, extent, dir, up);
+        showDebugBox(pos, extent, dir, up);
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_BFF50", func_800F8CD4);
+INCLUDE_ASM("src/seg2/tu_BFF50", showDebugBoxes__10GameObject);
 #endif
 
 // Sets the debug sphere's size: its entity shows `scale` times its model.
-static inline void setSphereScale(Unk_800B8BC8* sphere, f32 scale) {
+static inline void setSphereScale(GameObject* sphere, f32 scale) {
     GolModelEntity* e = sphere->obj->obj->entity;
     e->halfExtent = -1.0f;
     e->scale = scale;
 }
 
 // Shows the debug sphere ("GSPH") around the object's world object.
-void Unk_800B8BC8::func_800F91A0() {
+void GameObject::showDebugSphere() {
     f32 radius = obj->obj->getRadius();
     Vec3f pos;
     Vec3f dir;
     Vec3f up;
-    Unk_800B8BC8* sphere;
+    GameObject* sphere;
     Vec3f* p = &pos;
 
     obj->obj->getPos(p);
-    vfunc30(&dir, &up);
-    sphere = D_80127310->func_800CC3B8("GSPH");
+    getOrientation(&dir, &up);
+    sphere = gObjectNameTable->find("GSPH");
     setSphereScale(sphere, radius * 0.1f);
-    sphere->vfunc32(p, 1);
-    sphere->vfunc31(&dir, &up);
-    sphere->obj->vfunc4();
+    sphere->moveTo(p, 1);
+    sphere->turnTo(&dir, &up);
+    sphere->obj->draw();
 }
 
 // Scales the colours of the model's vertices by brightness/256 (blue +16), up to 255.
-void Unk_800B8BC8::func_800F92BC(s32 brightness) {
+void GameObject::setBrightness(s32 brightness) {
     u8 color[4] = { 0xFF, 0xFF, 0xFF, 0xFF };
     GdbVertexArray* verts = NULL;
-    Unk_80002C58* model;
+    N64Model* model;
 
     if (obj != NULL && obj->obj != NULL && (model = obj->obj->model) != NULL && model->unk44 == 0) {
         s32 count;
@@ -512,10 +512,10 @@ void Unk_800B8BC8::func_800F92BC(s32 brightness) {
         s16 g;
         s16 b;
 
-        model->vfunc11(&verts);
+        model->getVertexArray(&verts);
         count = verts->unk0;
         for (i = 0; i < count; i++) {
-            verts->vfunc9(i, color);
+            verts->getColor(i, color);
             r = (u32)(color[0] * brightness) >> 8;
             g = (u32)(color[1] * brightness) >> 8;
             b = ((u32)(color[2] * brightness) >> 8) + 16;
@@ -531,119 +531,119 @@ void Unk_800B8BC8::func_800F92BC(s32 brightness) {
             color[0] = r;
             color[1] = g;
             color[2] = b;
-            verts->vfunc13(i, color);
+            verts->setColor(i, color);
         }
-        model->vfunc12(1, 0);
+        model->markDirtyAndBound(1, 0);
     }
 }
 
 // Whether the description's name contains "BOSS".
-s32 Unk_800B8BC8::func_800F9458() {
+s32 GameObject::isBoss() {
     char name[16];
     char* p;
 
-    func_8000D2C0(name, desc);
+    Name8_ToString(name, desc);
     for (p = name; *p != '\0'; p++) {
         *p += (u8)('A' - 'a');
     }
     return strstr(name, "BOSS") != NULL;
 }
 
-s32 Unk_800B8BC8::vfunc50(s32 id) {
-    return vfunc49(id - 0xA1);
+s32 GameObject::hasSound(s32 id) {
+    return hasBankSound(id - 0xA1);
 }
 
-s32 Unk_800B8BC8::vfunc49(s32 id) {
-    Unk_8004D5DC* s = &sounds;
+s32 GameObject::hasBankSound(s32 id) {
+    SfxHandle* s = &sounds;
 
     if (s->bank == NULL) {
         return 0;
     }
-    return s->func_8004D4A4(id);
+    return s->hasSound(id);
 }
 
-void Unk_800B8BC8::func_800F950C(s32 i, s32 v) {
+void GameObject::setValue(s32 i, s32 v) {
     values[i] = v;
 }
 
-s32 Unk_800B8BC8::func_800F9520(s32 i) {
+s32 GameObject::getValue(s32 i) {
     return values[i];
 }
 
-Unk_800F097C* Unk_800B8BC8::func_800F9538(s32 i) {
+GroupDef* GameObject::getGroupDef(s32 i) {
     return &blobs[i];
 }
 
-Unk_80113994* Unk_800B8BC8::func_800F9550(s32 i) {
+Region* GameObject::getRegion(s32 i) {
     return &spheres[i];
 }
 
-Unk_80113180* Unk_800B8BC8::func_800F9568(s32 i) {
+Path* GameObject::getPath(s32 i) {
     return &items[i];
 }
 
-void Unk_800B8BC8::vfunc40() {
+void GameObject::retire() {
     unkD0 = 1;
 }
 
-void Unk_800B8BC8::vfunc56(f32 speed) {
+void GameObject::scaleParts(f32 speed) {
 }
 
 // Adds the description's points to the level's score, half as much again for kind 0x2E.
-void Unk_800B8BC8::vfunc55(s32 kind) {
+void GameObject::addScore(s32 kind) {
     s32 points = *(u16*)((u8*)desc + 0x9C);
 
     if (kind == 0x2E) {
         points += points >> 1;
     }
-    D_80127330->unk68 += points;
-    D_80127330->unk6C += points;
+    gLevelTable->unk68 += points;
+    gLevelTable->unk6C += points;
 }
 
 // Sets the vertex colours of the world object's model.
-void Unk_800B8BC8::func_800F95D4(ColorRGBA* colors, u32 count) {
+void GameObject::setVertexColors(ColorRGBA* colors, u32 count) {
     GdbVertexArray* verts = NULL;
-    Unk_80002C58* model;
+    N64Model* model;
 
     if (obj != NULL && obj->obj != NULL && (model = obj->obj->model) != NULL) {
         u32 i;
 
-        model->vfunc11(&verts);
+        model->getVertexArray(&verts);
         for (i = 0; i < count; i++) {
-            verts->vfunc13(i, (u8*)&colors[i]);
+            verts->setColor(i, (u8*)&colors[i]);
         }
-        model->vfunc12(1, 0);
+        model->markDirtyAndBound(1, 0);
     }
 }
 
-INCLUDE_RODATA("src/seg2/tu_BFF50", _vt.12Unk_800B8BC8);
+INCLUDE_RODATA("src/seg2/tu_BFF50", _vt.10GameObject);
 
 // Shows the debug sphere ("GSPH") of radius `radius` at `pos`.
-void Unk_800B8BC8::func_800F96A4(Vec3f* pos, f32 radius) {
+void GameObject::showDebugSphereAt(Vec3f* pos, f32 radius) {
     Vec3f center;
     Vec3f dir;
     Vec3f up;
-    Unk_800B8BC8* sphere;
+    GameObject* sphere;
 
     obj->obj->getPos(&center);
-    vfunc30(&dir, &up);
-    sphere = D_80127310->func_800CC3B8("GSPH");
+    getOrientation(&dir, &up);
+    sphere = gObjectNameTable->find("GSPH");
     setSphereScale(sphere, radius * 0.1f);
-    sphere->vfunc32(pos, 1);
-    sphere->vfunc31(&dir, &up);
-    sphere->obj->vfunc4();
+    sphere->moveTo(pos, 1);
+    sphere->turnTo(&dir, &up);
+    sphere->obj->draw();
 }
 
-s32 Unk_800B8BC8::func_800F97B0() {
+s32 GameObject::func_800F97B0() {
     return 0;
 }
 
 // The effect made from the Master.EDB record `name`.
-Unk_800BC6D0* Unk_800B8BC8::func_800F97B8(const char* name) {
-    Unk_800BC6D0* effect = effects;
+Effect* GameObject::findEffect(const char* name) {
+    Effect* effect = effects;
 
     while (effect != NULL) {
-        s32 differs = func_8000D374(name, (const char*)&effect->record->unk14);
+        s32 differs = Name8_ICompare(name, (const char*)&effect->record->unk14);
         if (differs == 0) {
             return effect;
         }
@@ -652,119 +652,119 @@ Unk_800BC6D0* Unk_800B8BC8::func_800F97B8(const char* name) {
     return NULL;
 }
 
-void Unk_800B8BC8::func_800F9810(Unk_800BC6D0* effect) {
+void GameObject::addEffect(Effect* effect) {
     effect->next = effects;
     effects = effect;
 }
 
-u32 Unk_800B8BC8::func_800F9820() {
+u32 GameObject::staysUpright() {
     return !((desc->flags >> 1) & 1);
 }
 
-u32 Unk_800B8BC8::func_800F9838() {
+u32 GameObject::func_800F9838() {
     return !((desc->flags >> 13) & 1);
 }
 
-u32 Unk_800B8BC8::func_800F9850() {
+u32 GameObject::followsGround() {
     return desc->flags & 1;
 }
 
-void Unk_800B8BC8::vfunc53(Unk_800B8BC8* other) {
-    vfunc44(0xA1);
+void GameObject::bump(GameObject* other) {
+    playSound(0xA1);
     playHitSounds(this, other);
 }
 
-void Unk_800B8BC8::func_800F9934(Unk_800B8BC8* other) {
+void GameObject::playClassSounds(GameObject* other) {
     playHitSounds(this, other);
 }
 
-void Unk_800B8BC8::vfunc46() {
-    Unk_8004D5DC* s = &sounds;
+void GameObject::stopLoops() {
+    SfxHandle* s = &sounds;
 
     if (s->bank != NULL) {
-        s->func_8004D44C();
+        s->stopLooping();
     }
 }
 
-void Unk_800B8BC8::vfunc45() {
-    Unk_8004D5DC* s = &sounds;
+void GameObject::stopSound() {
+    SfxHandle* s = &sounds;
 
     if (s->bank != NULL) {
-        s->func_8004D478();
+        s->stop();
     }
 }
 
-void Unk_800B8BC8::vfunc52(s32 id, f32 volume) {
-    vfunc51(id - 0xA1, volume);
+void GameObject::setSoundVolume(s32 id, f32 volume) {
+    setBankSoundVolume(id - 0xA1, volume);
 }
 
-void Unk_800B8BC8::vfunc51(s32 id, f32 volume) {
-    if (func_800FA810()) {
-        Unk_8004D5DC* s = &sounds;
+void GameObject::setBankSoundVolume(s32 id, f32 volume) {
+    if (canPlaySounds()) {
+        SfxHandle* s = &sounds;
 
         if (s->bank != NULL) {
-            s->func_8004D380(this, id, volume);
+            s->setVolume(this, id, volume);
         }
     }
 }
 
-s32 Unk_800B8BC8::vfunc48(s32 id) {
-    return vfunc47(id - 0xA1);
+s32 GameObject::isSoundPlaying(s32 id) {
+    return isBankSoundPlaying(id - 0xA1);
 }
 
-s32 Unk_800B8BC8::vfunc47(s32 id) {
-    if (func_800FA810()) {
-        Unk_8004D5DC* s = &sounds;
+s32 GameObject::isBankSoundPlaying(s32 id) {
+    if (canPlaySounds()) {
+        SfxHandle* s = &sounds;
 
         if (s->bank == NULL) {
             return 0;
         }
-        return s->func_8004D3EC(this, id);
+        return s->isPlaying(this, id);
     }
     return 0;
 }
 
-void Unk_800B8BC8::vfunc44(s32 id) {
-    vfunc43(id - 0xA1);
+void GameObject::playSound(s32 id) {
+    playBankSound(id - 0xA1);
 }
 
-void Unk_800B8BC8::vfunc43(s32 id) {
+void GameObject::playBankSound(s32 id) {
     char name[8];
 
-    func_8000D270(name, D_800B8B88); // "SCRYU"
-    func_8000D374((const char*)desc, name);
-    Unk_8004D5DC* s = &sounds;
+    Name8_Copy(name, D_800B8B88); // "SCRYU"
+    Name8_ICompare((const char*)desc, name);
+    SfxHandle* s = &sounds;
     if (s->bank != NULL) {
-        s->func_8004D4C8(this, id);
+        s->play(this, id);
     }
 }
 
-void Unk_800B8BC8::func_800F9BDC() {
-    sounds.func_8004D524();
+void GameObject::closeSounds() {
+    sounds.close();
 }
 
 // Opens the sound bank its description names (else the one named like the description).
 #ifdef NON_MATCHING
-void Unk_800B8BC8::vfunc22() {  // differs: the second copy's arguments set in the other order (delay slots)
-    Unk_8004D5DC* s = &sounds;
+void GameObject::openSounds() {  // differs: the second copy's arguments set in the other order (delay slots)
+    SfxHandle* s = &sounds;
 
     if (s->bank != NULL) {
-        s->func_8004D524();
+        s->close();
     }
     char name[8] = "";
     if (desc != NULL) {
-        func_8000D2FC(name, (u8*)desc + 0x10);
+        Name8_ToBaseName(name, (u8*)desc + 0x10);
         if (name[0] == '\0') {
-            func_8000D2FC(name, desc->name);
+            Name8_ToBaseName(name, desc->name);
         }
     }
-    sounds.func_8004D560(name, &pos);
+    sounds.open(name, &pos);
 }
 #else
-INCLUDE_ASM("src/seg2/tu_BFF50", func_800F9BF8);
+INCLUDE_ASM("src/seg2/tu_BFF50", openSounds__10GameObject);
 #endif
 
-void Unk_800B8BC8::func_800F9C88(u8 count) {
+void GameObject::allocValues(u8 count) {
     numValues = count;
     if (values != NULL) {
         delete[] values;
@@ -775,60 +775,60 @@ void Unk_800B8BC8::func_800F9C88(u8 count) {
     }
 }
 
-void Unk_800B8BC8::func_800F9CE4(u8 count) {
+void GameObject::allocGroupDefs(u8 count) {
     numBlobs = count;
     if (blobs != NULL) {
         delete[] blobs;
         blobs = NULL;
     }
     if (count != 0) {
-        blobs = new Unk_800F097C[count];
+        blobs = new GroupDef[count];
     }
 }
 
-void Unk_800B8BC8::func_800F9DCC(u8 count) {
+void GameObject::allocRegions(u8 count) {
     numSpheres = count;
     if (spheres != NULL) {
         delete[] spheres;
         spheres = NULL;
     }
     if (count != 0) {
-        spheres = new Unk_80113994[count];
+        spheres = new Region[count];
     }
 }
 
-u8 Unk_800B8BC8::func_800F9EB4() {
+u8 GameObject::getValueCount() {
     return numValues;
 }
 
-u8 Unk_800B8BC8::func_800F9EC0() {
+u8 GameObject::getGroupDefCount() {
     return numBlobs;
 }
 
-u8 Unk_800B8BC8::func_800F9ECC() {
+u8 GameObject::getRegionCount() {
     return numSpheres;
 }
 
-u8 Unk_800B8BC8::func_800F9ED8() {
+u8 GameObject::getPathCount() {
     return numItems;
 }
 
-void Unk_800B8BC8::func_800F9EE4() {
+void GameObject::func_800F9EE4() {
 }
 
 // A coin object already given in this level (or with the level's coins off) drops none.
 #ifdef NON_MATCHING
-void Unk_800B8BC8::func_800F9EEC() {  // differs: given = FALSE scheduled one instruction early
-    if (func_800FA970() && D_80127330 != NULL) {
+void GameObject::checkCoin() {  // differs: given = FALSE scheduled one instruction early
+    if (hasCoin() && gLevelTable != NULL) {
         s32 given;
         GameSubContext* sub;
 
-        D_80127330->func_800CD690((s32)this);
-        Unk_800B4860* levels = D_80127330;
+        gLevelTable->addId((s32)this);
+        LevelTable* levels = gLevelTable;
         given = FALSE;
-        s8 index = levels->func_800CD658((s32)this);
-        sub = D_8006AB10;
-        if (sub->func_80008D3C(index)) {
+        s8 index = levels->findId((s32)this);
+        sub = gGameSubContext;
+        if (sub->testLevelFlag(index)) {
             given = TRUE;
         } else if (sub->unk20 != 0) {
             given = TRUE;
@@ -839,19 +839,19 @@ void Unk_800B8BC8::func_800F9EEC() {  // differs: given = FALSE scheduled one in
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_BFF50", func_800F9EEC);
+INCLUDE_ASM("src/seg2/tu_BFF50", checkCoin__10GameObject);
 #endif
 
-void Unk_800B8BC8::vfunc28() {
-    func_800F9EEC();
-    vfunc22();
+void GameObject::startObject() {
+    checkCoin();
+    openSounds();
 }
 
-void Unk_800B8BC8::func_800F9FCC(f32 scale) {
+void GameObject::setScale(f32 scale) {
     setSphereScale(this, scale);
 }
 
-f32 Unk_800B8BC8::func_800F9FEC() {
+f32 GameObject::getScale() {
     GolModelEntity* e = obj->obj->entity;
     f32 scale = 1.0f;
 
@@ -861,43 +861,43 @@ f32 Unk_800B8BC8::func_800F9FEC() {
     return scale;
 }
 
-s32 Unk_800B8BC8::vfunc29() {
+s32 GameObject::getMass() {
     return *(s32*)((u8*)desc + 0x70);
 }
 
-void Unk_800B8BC8::vfunc34(Vec3f* v, f32 f) {
+void GameObject::setMotion(Vec3f* v, f32 f) {
 }
 
-void Unk_800B8BC8::vfunc33(Vec3f* v, f32* f) {
+void GameObject::getMotion(Vec3f* v, f32* f) {
     v->z = 0.0f;
     v->y = 0.0f;
     v->x = 0.0f;
     *f = 0.0f;
 }
 
-void Unk_800B8BC8::vfunc32(Vec3f* pos, s32 arg) {
+void GameObject::moveTo(Vec3f* pos, s32 arg) {
     u32 i;
 
     if (obj != NULL) {
-        obj->obj->world->vfunc3(pos);
+        obj->obj->world->setPosition(pos);
     }
     this->pos = *pos;
     for (i = 0; i < numChildren; i++) {
-        children[i]->func_800F7F70(this);
+        children[i]->followParent(this);
     }
-    D_80129040->table.func_800EE6E8(this, arg);
+    gCollisionManager->table.updateObject(this, arg);
 }
 
-void Unk_800B8BC8::vfunc31(Vec3f* dir, Vec3f* up) {
+void GameObject::turnTo(Vec3f* dir, Vec3f* up) {
     u32 i;
 
-    obj->obj->world->vfunc16(dir, up);
+    obj->obj->world->setOrientation(dir, up);
     for (i = 0; i < numChildren; i++) {
-        children[i]->func_800F7F70(this);
+        children[i]->followParent(this);
     }
 }
 
-void Unk_800B8BC8::vfunc30(Vec3f* dir, Vec3f* up) {
+void GameObject::getOrientation(Vec3f* dir, Vec3f* up) {
     GolOrientedEntity* world = (GolOrientedEntity*)obj->obj->world;
     dir->x = world->rotation.m[0][0];
     dir->y = world->rotation.m[0][1];
@@ -907,222 +907,222 @@ void Unk_800B8BC8::vfunc30(Vec3f* dir, Vec3f* up) {
     up->z = world->rotation.m[2][2];
 }
 
-f32 Unk_800B8BC8::func_800FA1C8() {
+f32 GameObject::getTop() {
     Vec3f pos;
     obj->obj->getPos(&pos);
     return pos.y + obj->obj->getRadius();
 }
 
-f32 Unk_800B8BC8::func_800FA210() {
+f32 GameObject::getBottom() {
     Vec3f pos;
     obj->obj->getPos(&pos);
     return pos.y - obj->obj->getRadius();
 }
 
-f32 Unk_800B8BC8::func_800FA258() {
+f32 GameObject::getRight() {
     Vec3f pos;
     obj->obj->getPos(&pos);
     return pos.x + obj->obj->getRadius();
 }
 
-f32 Unk_800B8BC8::func_800FA2A0() {
+f32 GameObject::getLeft() {
     Vec3f pos;
     obj->obj->getPos(&pos);
     return pos.x - obj->obj->getRadius();
 }
 
-f32 Unk_800B8BC8::func_800FA2E8() {
+f32 GameObject::getBoundRadius() {
     return obj->obj->getRadius();
 }
 
-void Unk_800B8BC8::func_800FA30C(Vec3f* out) {
+void GameObject::getObjectCenter(Vec3f* out) {
     obj->obj->getPos(out);
 }
 
-s32 Unk_800B8BC8::func_800FA330(Unk_800B8BC8* other, f32* depth, Vec3f* normal, Vec3f* point) {
-    if (func_800FA86C() || other->func_800FA86C()) {
+s32 GameObject::collidesWith(GameObject* other, f32* depth, Vec3f* normal, Vec3f* point) {
+    if (isPassThrough() || other->isPassThrough()) {
         return 0;
     }
-    return func_800F7DC0(other, depth, normal, point);
+    return testCollision(other, depth, normal, point);
 }
 
-void Unk_800B8BC8::func_800FA37C() {
-    if (func_800FA86C() && *(s32*)((u8*)desc + 0x84) == 0) {
-        D_80129040->table.func_800EF01C(this);
+void GameObject::clearPassThrough() {
+    if (isPassThrough() && *(s32*)((u8*)desc + 0x84) == 0) {
+        gCollisionManager->table.insert(this);
         flags &= ~GAMEOBJ_LISTED;
     }
 }
 
-void Unk_800B8BC8::func_800FA3DC() {
-    D_80129040->table.func_800EEF4C(this);
+void GameObject::setPassThrough() {
+    gCollisionManager->table.remove(this);
     flags |= GAMEOBJ_LISTED;
 }
 
-// func_800FA544, func_800FA530 and func_800FA4B8 as the functions before them inline them.
-static inline void activate(Unk_800B8BC8* self) {
+// appear, disappear and restore as the functions before them inline them.
+static inline void activate(GameObject* self) {
     self->flags |= GAMEOBJ_ACTIVE;
 }
 
-static inline void deactivate(Unk_800B8BC8* self) {
+static inline void deactivate(GameObject* self) {
     self->flags &= ~GAMEOBJ_ACTIVE;
 }
 
 // Puts the object back into the world.
-static inline void putBack(Unk_800B8BC8* self) {
+static inline void putBack(GameObject* self) {
     self->flags &= ~GAMEOBJ_REMOVED;
-    if (!self->func_800FA860()) {
-        activate(self);
+    if (!self->GameObject_IsActive()) {
+        ::activate(self);
     }
-    if (self->func_800FA86C()) {
-        self->func_800FA37C();
+    if (self->isPassThrough()) {
+        self->clearPassThrough();
     }
 }
 
 // Shows the object again (after vfunc39), back in the world if it was removed.
-void Unk_800B8BC8::func_800FA41C() {
+void GameObject::unhide() {
     flags &= ~GAMEOBJ_HIDDEN;
-    if (func_800FA850()) {
+    if (isRemoved()) {
         putBack(this);
     }
 }
 
-void Unk_800B8BC8::vfunc39() {
+void GameObject::hide() {
     flags |= GAMEOBJ_HIDDEN;
-    vfunc38();
+    remove();
 }
 
-void Unk_800B8BC8::func_800FA4B8() {
+void GameObject::restore() {
     putBack(this);
 }
 
-void Unk_800B8BC8::vfunc38() {
+void GameObject::remove() {
     flags |= GAMEOBJ_REMOVED;
-    deactivate(this);
-    func_800FA3DC();
+    ::deactivate(this);
+    setPassThrough();
 }
 
-void Unk_800B8BC8::func_800FA530() {
-    deactivate(this);
+void GameObject::disappear() {
+    ::deactivate(this);
 }
 
-void Unk_800B8BC8::func_800FA544() {
-    activate(this);
+void GameObject::appear() {
+    ::activate(this);
 }
 
-s32 Unk_800B8BC8::vfunc27() {
+s32 GameObject::render() {
     s32 r;
 
     if (!(flags & GAMEOBJ_ACTIVE)) {
         return 0;
     }
-    r = obj->vfunc4();
+    r = obj->draw();
     if (effects != NULL) {
-        effects->vfunc4();
+        effects->draw();
     }
     return r;
 }
 
-void Unk_800B8BC8::vfunc26(s32 steps) {
+void GameObject::advance(s32 steps) {
     if (effects != NULL) {
-        effects->vfunc3(steps);
+        effects->update(steps);
     }
 }
 
-void Unk_800B8BC8::func_800FA5F4(s32 i, Unk_800B8BC8* child) {
+void GameObject::setChild(s32 i, GameObject* child) {
     children[i] = child;
 }
 
-void Unk_800B8BC8::func_800FA608(u32 count) {
+void GameObject::allocChildren(u32 count) {
     numChildren = count;
     if (count != 0) {
-        children = new Unk_800B8BC8*[count];
+        children = new GameObject*[count];
     } else {
         children = NULL;
     }
 }
 
-void Unk_800B8BC8::vfunc23(Unk_800BC580* obj) {
+void GameObject::setWorldObject(WorldObject* obj) {
     this->obj = obj;
     if (obj != NULL) {
-        func_80122330(obj->obj->getRadius());
+        setRadius(obj->obj->getRadius());
     }
 }
 
-Unk_800B8BC8::~Unk_800B8BC8() {
+GameObject::~GameObject() {
 }
 
-Unk_800B8BC8::Unk_800B8BC8() : obj(NULL), effects(NULL), props(NULL), desc(NULL), items(NULL), spheres(NULL), blobs(NULL), values(NULL), children(NULL), next(NULL), parent(NULL), numChildren(0), flags(GAMEOBJ_ACTIVE | GAMEOBJ_SOUND_4 | GAMEOBJ_LISTED) {
+GameObject::GameObject() : obj(NULL), effects(NULL), props(NULL), desc(NULL), items(NULL), spheres(NULL), blobs(NULL), values(NULL), children(NULL), next(NULL), parent(NULL), numChildren(0), flags(GAMEOBJ_ACTIVE | GAMEOBJ_SOUND_4 | GAMEOBJ_LISTED) {
     unkC8 = 0xA0;
     unkD0 = 0;
 }
 
-// The in-class members of unk_800B8BC8.h (in reverse order of declaration: they come out after
+// The in-class members of game_object.h (in reverse order of declaration: they come out after
 // the vtable once tu_BFF50 holds `#pragma implementation`; see research/decomp/seg2_tu_BFF50.md).
-INCLUDE_ASM("src/seg2/tu_BFF50", func_800FA768);
+INCLUDE_ASM("src/seg2/tu_BFF50", getRecordId);
 
-INCLUDE_ASM("src/seg2/tu_BFF50", func_800FA774);
+INCLUDE_ASM("src/seg2/tu_BFF50", clearOnGround);
 
-INCLUDE_ASM("src/seg2/tu_BFF50", func_800FA788);
+INCLUDE_ASM("src/seg2/tu_BFF50", setOnGround);
 
-INCLUDE_ASM("src/seg2/tu_BFF50", func_800FA798);
+INCLUDE_ASM("src/seg2/tu_BFF50", isOnGround);
 
 INCLUDE_ASM("src/seg2/tu_BFF50", func_800FA7A8);
 
 INCLUDE_ASM("src/seg2/tu_BFF50", func_800FA7BC);
 
-INCLUDE_ASM("src/seg2/tu_BFF50", func_800FA7CC);
+INCLUDE_ASM("src/seg2/tu_BFF50", isFrozen);
 
-INCLUDE_ASM("src/seg2/tu_BFF50", func_800FA7DC);
+INCLUDE_ASM("src/seg2/tu_BFF50", disableSounds);
 
-INCLUDE_ASM("src/seg2/tu_BFF50", func_800FA7F0);
+INCLUDE_ASM("src/seg2/tu_BFF50", enableSounds);
 
-INCLUDE_ASM("src/seg2/tu_BFF50", func_800FA800);
+INCLUDE_ASM("src/seg2/tu_BFF50", soundsEnabled);
 
-INCLUDE_ASM("src/seg2/tu_BFF50", func_800FA810);
+INCLUDE_ASM("src/seg2/tu_BFF50", canPlaySounds);
 
-INCLUDE_ASM("src/seg2/tu_BFF50", func_800FA834);
+INCLUDE_ASM("src/seg2/tu_BFF50", isRetired);
 
-INCLUDE_ASM("src/seg2/tu_BFF50", func_800FA840);
+INCLUDE_ASM("src/seg2/tu_BFF50", isHidden);
 
-INCLUDE_ASM("src/seg2/tu_BFF50", func_800FA850);
+INCLUDE_ASM("src/seg2/tu_BFF50", isRemoved);
 
-INCLUDE_ASM("src/seg2/tu_BFF50", func_800FA860);
+INCLUDE_ASM("src/seg2/tu_BFF50", GameObject_IsActive);
 
-INCLUDE_ASM("src/seg2/tu_BFF50", func_800FA86C);
+INCLUDE_ASM("src/seg2/tu_BFF50", isPassThrough);
 
 INCLUDE_ASM("src/seg2/tu_BFF50", func_800FA878);
 
 INCLUDE_ASM("src/seg2/tu_BFF50", func_800FA880);
 
-INCLUDE_ASM("src/seg2/tu_BFF50", func_800FA888);
+INCLUDE_ASM("src/seg2/tu_BFF50", copyPosition);
 
-INCLUDE_ASM("src/seg2/tu_BFF50", func_800FA8A4);
+INCLUDE_ASM("src/seg2/tu_BFF50", getLink);
 
-INCLUDE_ASM("src/seg2/tu_BFF50", func_800FA8AC);
+INCLUDE_ASM("src/seg2/tu_BFF50", getDesc);
 
-INCLUDE_ASM("src/seg2/tu_BFF50", func_800FA8B8);
+INCLUDE_ASM("src/seg2/tu_BFF50", hasProps);
 
-INCLUDE_ASM("src/seg2/tu_BFF50", func_800FA8C4);
+INCLUDE_ASM("src/seg2/tu_BFF50", getProps);
 
-INCLUDE_ASM("src/seg2/tu_BFF50", func_800FA8D0);
+INCLUDE_ASM("src/seg2/tu_BFF50", getValues);
 
-INCLUDE_ASM("src/seg2/tu_BFF50", func_800FA8DC);
+INCLUDE_ASM("src/seg2/tu_BFF50", getGroupDefs);
 
-INCLUDE_ASM("src/seg2/tu_BFF50", func_800FA8E8);
+INCLUDE_ASM("src/seg2/tu_BFF50", getRegions);
 
-INCLUDE_ASM("src/seg2/tu_BFF50", func_800FA8F4);
+INCLUDE_ASM("src/seg2/tu_BFF50", getPaths);
 
 INCLUDE_ASM("src/seg2/tu_BFF50", func_800FA900);
 
 INCLUDE_ASM("src/seg2/tu_BFF50", func_800FA910);
 
-INCLUDE_ASM("src/seg2/tu_BFF50", func_800FA938);
+INCLUDE_ASM("src/seg2/tu_BFF50", isCoinDropped);
 
-INCLUDE_ASM("src/seg2/tu_BFF50", func_800FA948);
+INCLUDE_ASM("src/seg2/tu_BFF50", setCoinDropped);
 
-INCLUDE_ASM("src/seg2/tu_BFF50", func_800FA970);
+INCLUDE_ASM("src/seg2/tu_BFF50", hasCoin);
 
-INCLUDE_ASM("src/seg2/tu_BFF50", func_800FA980);
+INCLUDE_ASM("src/seg2/tu_BFF50", setCoin);
 
 INCLUDE_ASM("src/seg2/tu_BFF50", func_800FA9A8);
 
@@ -1136,19 +1136,19 @@ INCLUDE_ASM("src/seg2/tu_BFF50", func_800FA9EC);
 
 INCLUDE_ASM("src/seg2/tu_BFF50", func_800FA9FC);
 
-INCLUDE_ASM("src/seg2/tu_BFF50", func_800FAA0C);
+INCLUDE_ASM("src/seg2/tu_BFF50", keepsSoundVolume);
 
-INCLUDE_ASM("src/seg2/tu_BFF50", func_800FAA1C);
+INCLUDE_ASM("src/seg2/tu_BFF50", isInstanced);
 
-INCLUDE_ASM("src/seg2/tu_BFF50", func_800FAA2C);
+INCLUDE_ASM("src/seg2/tu_BFF50", getWorldObject);
 
-INCLUDE_ASM("src/seg2/tu_BFF50", func_800FAA38);
+INCLUDE_ASM("src/seg2/tu_BFF50", GameObject_GetNext);
 
-INCLUDE_ASM("src/seg2/tu_BFF50", func_800FAA44);
+INCLUDE_ASM("src/seg2/tu_BFF50", GameObject_SetNext);
 
-INCLUDE_ASM("src/seg2/tu_BFF50", func_800FAA4C);
+INCLUDE_ASM("src/seg2/tu_BFF50", setParent);
 
-INCLUDE_ASM("src/seg2/tu_BFF50", func_800FAA54);
+INCLUDE_ASM("src/seg2/tu_BFF50", getParent);
 
 INCLUDE_ASM("src/seg2/tu_BFF50", func_800FAA60);
 

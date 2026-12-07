@@ -1,5 +1,5 @@
 #include "common.h"
-#include "types/input/unk_80004630.h"
+#include "types/input/direction_pad.h"
 #include "src/main/tu_42D90.h"
 
 // Handler codes: 0x5 in bits 28-31, the listener's id from bit 24, the direction in the low
@@ -24,7 +24,7 @@ static inline s32 wrap4(s32 i) {
 }
 
 // The direction the held buttons make, 0 for none.
-s32 Unk_80004630::func_80042190(InputDevice* dev) {
+s32 DirectionPad::getHeldDirection(InputDevice* dev) {
     s32 dir = 0;
     s32 i;
 
@@ -42,7 +42,7 @@ s32 Unk_80004630::func_80042190(InputDevice* dev) {
     return dir;
 }
 
-s32 Unk_80004630::vfunc1(InputDevice* dev, s32 code, s32 userData) {
+s32 DirectionPad::onPressed(InputDevice* dev, s32 code, s32 userData) {
     s32 dir = 0;
     s32 i;
 
@@ -67,7 +67,7 @@ s32 Unk_80004630::vfunc1(InputDevice* dev, s32 code, s32 userData) {
     return 1;
 }
 
-s32 Unk_80004630::vfunc3(InputDevice* dev, s32 code, s32 userData) {
+s32 DirectionPad::onRepeat(InputDevice* dev, s32 code, s32 userData) {
     s32 dir = 0;
     s32 i;
 
@@ -91,8 +91,8 @@ s32 Unk_80004630::vfunc3(InputDevice* dev, s32 code, s32 userData) {
     return 1;
 }
 
-s32 Unk_80004630::vfunc2(InputDevice* dev, s32 code, s32 userData) {
-    s32 dir = this->func_80042190(dev);
+s32 DirectionPad::onReleased(InputDevice* dev, s32 code, s32 userData) {
+    s32 dir = this->getHeldDirection(dev);
     s32 old = this->direction;
 
     if (dir != old && dev->handler != NULL) {
@@ -108,7 +108,7 @@ s32 Unk_80004630::vfunc2(InputDevice* dev, s32 code, s32 userData) {
 }
 
 // The direction `code` makes together with the held neighbouring buttons.
-s32 Unk_80004630::func_8004267C(InputDevice* dev, s32 code) {
+s32 DirectionPad::getCodeDirection(InputDevice* dev, s32 code) {
     s32 dir = 0;
     s32 i;
 
@@ -127,8 +127,8 @@ s32 Unk_80004630::func_8004267C(InputDevice* dev, s32 code) {
 }
 
 // Key repeat: re-sends the current direction.
-s32 func_8004278C(void* listener, s32 timestamp, void* device) {
-    Unk_80004630* l = (Unk_80004630*)listener;
+s32 DirectionPad_OnKeyRepeat(void* listener, s32 timestamp, void* device) {
+    DirectionPad* l = (DirectionPad*)listener;
     InputDevice* dev = (InputDevice*)device;
 
     if (l->direction != 0) {
@@ -137,20 +137,20 @@ s32 func_8004278C(void* listener, s32 timestamp, void* device) {
     return 1;
 }
 
-s32 Unk_80004630::func_800427E4(s32 index) {
+s32 DirectionPad::wrapIndex(s32 index) {
     return wrap4(index);
 }
 
 // Per tick: a changed direction is reported once it has held for 50 time units.
-s32 func_80042804(void* listener, s32 timestamp, void* device) {
-    Unk_80004630* l = (Unk_80004630*)listener;
+s32 DirectionPad_Tick(void* listener, s32 timestamp, void* device) {
+    DirectionPad* l = (DirectionPad*)listener;
     InputDevice* dev = (InputDevice*)device;
 
     if (l->settleTime != 0) {
         if ((u32)timestamp >= l->settleTime) {
             s32 old = l->direction;
             l->settleTime = 0;
-            l->direction = l->func_80042190(dev);
+            l->direction = l->getHeldDirection(dev);
             if (dev->handler != NULL) {
                 if (old != 0) {
                     dev->handler->onReleased((ControllerDevice*)dev, DIRECTION_CODE(l, old), timestamp);
@@ -160,13 +160,13 @@ s32 func_80042804(void* listener, s32 timestamp, void* device) {
                 }
             }
         }
-    } else if (l->direction != l->func_80042190(dev)) {
+    } else if (l->direction != l->getHeldDirection(dev)) {
         l->settleTime = timestamp + 50;
     }
     return 1;
 }
 
-s32 Unk_80004630::func_80042910() {
+s32 DirectionPad::shutdown() {
     if (this->active) {
         this->active = 0;
         this->direction = 0;
@@ -176,7 +176,7 @@ s32 Unk_80004630::func_80042910() {
     return this->active == 0;
 }
 
-void Unk_80004630::func_8004295C(s32 id, s32 code0, s32 code1, s32 code2, s32 code3) {
+void DirectionPad::bind(s32 id, s32 code0, s32 code1, s32 code2, s32 code3) {
     this->id = id;
     this->codes[0] = code0;
     this->codes[1] = code1;
@@ -185,25 +185,25 @@ void Unk_80004630::func_8004295C(s32 id, s32 code0, s32 code1, s32 code2, s32 co
     this->codes[3] = code3;
 }
 
-void Unk_80004630::func_80042984() {
+void DirectionPad::init() {
     this->active = 0;
     this->direction = 0;
     this->settleTime = 0;
     memset(this->codes, 0, sizeof(this->codes));
 }
 
-Unk_80004630::~Unk_80004630() {
-    this->func_80042910();
+DirectionPad::~DirectionPad() {
+    this->shutdown();
 }
 
-Unk_80004630::Unk_80004630() {
-    this->func_80042984();
+DirectionPad::DirectionPad() {
+    this->init();
 }
 
-s32 Unk_80004630::func_80042A38() {
+s32 DirectionPad::getDirection() {
     return this->direction;
 }
 
-s32 Unk_80004630::func_80042A44() {
+s32 DirectionPad::isActive() {
     return this->active;
 }

@@ -1,11 +1,11 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8004B770	func_8004B770	216					0	0		start
-8004B848	func_8004B848	48	0	0	-	-	0	0		no
-8004B878	func_8004B878	32	0	0	-	-	0	0		no
-8004B898	func_8004B898	76	0	0	-	-	1	0		no
-8004B8E4	func_8004B8E4	68	0	0	order	-	0	0		no
-8004B928	func_8004B928	164	0	0	order	-	1	0		no
-8004B9CC	func_8004B9CC	12	0	0	-	-	0	0		no
-8004B9D8	func_8004B9D8	12	0	0	-	-	0	0		no
-8004B9E4	_._12Unk_8004BA10	44	0	0	-	-	0	0		no
-8004BA10	__12Unk_8004BA10		1	1	-	-	0	0		open
+8004B770	applyTempo__11MusicPlayer	216					0	0		start
+8004B848	MusicPlayer_ClearTempoFlag	48	0	0	-	-	0	0		no
+8004B878	MusicPlayer_SetTempoFlag	32	0	0	-	-	0	0		no
+8004B898	setVolume__11MusicPlayerUc	76	0	0	-	-	1	0		no
+8004B8E4	stop__11MusicPlayer	68	0	0	order	-	0	0		no
+8004B928	play__11MusicPlayerll	164	0	0	order	-	1	0		no
+8004B9CC	reset__11MusicPlayer	12	0	0	-	-	0	0		no
+8004B9D8	activate__11MusicPlayer	12	0	0	-	-	0	0		no
+8004B9E4	_._11MusicPlayer	44	0	0	-	-	0	0		no
+8004BA10	__11MusicPlayer		1	1	-	-	0	0		open

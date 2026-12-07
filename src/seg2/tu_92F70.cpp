@@ -1,9 +1,9 @@
 #include "common.h"
-#include "types/unk_800B4700.h"
+#include "types/dispatch_entity.h"
 
-Unk_800B4700::~Unk_800B4700() {
+DispatchEntity::~DispatchEntity() {
 }
 
-Unk_800B4700::Unk_800B4700() {
+DispatchEntity::DispatchEntity() {
     unk34 = -1;
 }

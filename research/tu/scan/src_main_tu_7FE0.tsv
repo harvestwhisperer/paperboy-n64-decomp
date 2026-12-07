@@ -1,27 +1,27 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800073E0	func_800073E0	332					0	0		start
-8000752C	func_8000752C	308	0	0	-	-	0	0		no
-80007660	func_80007660	568	1	1	-	-	0	7		open
-80007898	func_80007898	32	0	0	-	shared D_8006AAF8	0	0		no
-800078B8	func_800078B8	36	0	0	-	shared D_8006AAF8	0	0		no
-800078DC	func_800078DC	388	0	0	-	shared D_8006AAF8	11	0		no
-80007A60	func_80007A60	600	1	1	ok	shared D_8006AAF8	0	0		ro-no
-80007CB8	func_80007CB8	92	0	0	ok	shared D_8006AAF8	0	0		no
-80007D14	func_80007D14	92	0	0	ok	shared D_8006AAF8	0	0		no
-80007D70	func_80007D70	112	1	1	ok	shared D_8006AAF8	0	0		ro-no
-80007DE0	func_80007DE0	228	1	1	ok	shared D_8006AAF8	2	0		ro-no
-80007EC4	func_80007EC4	76	0	0	order	shared D_8006AAF8	0	0		no
-80007F10	func_80007F10	68	1	0	order	shared D_8006AAF8	0	0		no
-80007F54	func_80007F54	140	0	0	order	shared D_8006AAF8	1	1		no
-80007FE0	_._11GameContext	96	1	0	align	shared D_8006AAF8	1	0		no
-80008040	__11GameContext	184	1	0	shared _vt.11GameContext	shared D_8006AAF8	3	1		no
-800080F8	func_800080F8	8	0	1	-	-	0	0		no
-80008100	func_80008100	44	1	0	-	-	0	0		no
-8000812C	func_8000812C	12	0	0	-	-	0	0		no
-80008138	func_80008138	16	0	1	-	-	0	0		no
-80008148	func_80008148	16	0	1	-	-	0	0		no
-80008158	func_80008158	12	0	1	-	-	0	0		no
-80008164	func_80008164	16	0	0	-	-	0	0		no
-80008174	func_80008174	16	0	0	-	-	0	0		no
-80008184	func_80008184	16	0	0	-	-	0	0		no
+800073E0	Pak_NoteNameToAscii	332					0	0		start
+8000752C	Pak_AsciiToNoteName	308	0	0	-	-	0	0		no
+80007660	Game_InitHeaps	568	1	1	-	-	0	7		open
+80007898	_GLOBAL_.I.gGameContext	32	0	0	-	shared gScreenDepth	0	0		no
+800078B8	_GLOBAL_.D.gGameContext	36	0	0	-	shared gScreenDepth	0	0		no
+800078DC	Error_Halt	388	0	0	-	shared gScreenDepth	11	0		no
+80007A60	mainLoop__11GameContext	600	1	1	ok	shared gScreenDepth	0	0		ro-no
+80007CB8	Seg2_RunDestructors	92	0	0	ok	shared gScreenDepth	0	0		no
+80007D14	Seg2_RunConstructors	92	0	0	ok	shared gScreenDepth	0	0		no
+80007D70	shutdown__11GameContext	112	1	1	ok	shared gScreenDepth	0	0		ro-no
+80007DE0	startup__11GameContext	228	1	1	ok	shared gScreenDepth	2	0		ro-no
+80007EC4	run__11GameContext	76	0	0	order	shared gScreenDepth	0	0		no
+80007F10	destroyApp__11GameContext	68	1	0	order	shared gScreenDepth	0	0		no
+80007F54	createApp__11GameContextlPPUc	140	0	0	order	shared gScreenDepth	1	1		no
+80007FE0	_._11GameContext	96	1	0	align	shared gScreenDepth	1	0		no
+80008040	__11GameContext	184	1	0	shared _vt.11GameContext	shared gScreenDepth	3	1		no
+800080F8	getSubContext__11GameContext	8	0	1	-	-	0	0		no
+80008100	getControllerSystem__11GameContext	44	1	0	-	-	0	0		no
+8000812C	getApp__11GameContext	12	0	0	-	-	0	0		no
+80008138	getRenderDevice__11GameContext	16	0	1	-	-	0	0		no
+80008148	getPlatform__11GameContext	16	0	1	-	-	0	0		no
+80008158	getGameApp__11GameContext	12	0	1	-	-	0	0		no
+80008164	isAppOpen__11GameContext	16	0	0	-	-	0	0		no
+80008174	exists__11GameContext	16	0	0	-	-	0	0		no
+80008184	instance__11GameContext	16	0	0	-	-	0	0		no
 80008194	func_80008194		0	0	-	-	0	0		no

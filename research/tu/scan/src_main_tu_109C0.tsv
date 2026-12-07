@@ -1,7 +1,7 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8000FDC0	func_8000FDC0	188					0	0		start
+8000FDC0	Boot_ParseArgs	188					0	0		start
 8000FE7C	__pure_virtual	8	0	0	-	-	0	0		no
 8000FE84	boot	104	0	0	-	-	0	0		no
-8000FEEC	func_8000FEEC	276	0	0	-	-	0	1		no
-80010000	func_80010000	92	1	1	-	-	0	0		open
-8001005C	func_8001005C		0	0	-	-	0	0		no
+8000FEEC	idle	276	0	0	-	-	0	1		no
+80010000	Boot_RunDestructors	92	1	1	-	-	0	0		open
+8001005C	Boot_RunConstructors		0	0	-	-	0	0		no

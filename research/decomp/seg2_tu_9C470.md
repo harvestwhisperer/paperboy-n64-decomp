@@ -1,41 +1,41 @@
-# src/seg2/tu_9C470 — Unk_800D4674, the round's camera rig
+# src/seg2/tu_9C470 — CameraRig, the round's camera rig
 
 ## Summary
-- Purpose: `Unk_800D4674` (0x40 bytes, no vtable; constructor `__12Unk_800D4674` stores `this` in
-  `D_80127670`, destructor clears it; built by `tu_86D20`). `func_800D4090` sets it up: the
-  platform factory (`GameContext::unk48->unk6C`, `Unk_80003278`) makes two `N64Camera`s, both
-  registered with the track-object manager's render device (`D_801272D0->device`, slot 9):
+- Purpose: `CameraRig` (0x40 bytes, no vtable; constructor `__9CameraRig` stores `this` in
+  `gCameraRig`, destructor clears it; built by `tu_86D20`). `setup__9CameraRig` sets it up: the
+  platform factory (`GameContext::unk48->unk6C`, `N64Platform`) makes two `N64Camera`s, both
+  registered with the track-object manager's render device (`gTrackObjManager->device`, slot 9):
   `unkC` a fixed camera (eye (0,0,32), fov 60, clip 5..900, window ±2 x ±1.5) and `unk8` the
   game view (eye `unk18` (30,30,30), clip distances and view angle from `GameSubContext`
-  0xB8..0xC0, a 4:3 window). Then up to two round objects (`Unk_800B4B20`, `unk10`) drive the
+  0xB8..0xC0, a 4:3 window). Then up to two round objects (`CameraDriver`, `unk10`) drive the
   cameras; `unk3C` selects one, whose orientation/projection getters the rest forward to;
-  `func_800D45C8(dt)` runs each one's slot 60 (with "selected" as the second argument);
-  `func_800D4564` gives the cameras back to the factory.
+  `update__9CameraRigl(dt)` runs each one's slot 60 (with "selected" as the second argument);
+  `releaseCameras__9CameraRig` gives the cameras back to the factory.
 - The camera setters (`node->vfunc18` + dirty flag, etc.) are inlined copies of
   `GolCameraBase`'s (`tu_146D0` emits them): file-local `static inline` helpers here.
-- Strings: none. Data owned: `.rodata` `func_800D4090`'s literals (the last, `D_800B55B4`, a
-  stub with the linker junk after it); `.data` `D_80127670` (the instance; the 16-byte piece
-  also holds `D_80127680`, a button map that only `tu_9D0B0`'s data points to: its owner is
+- Strings: none. Data owned: `.rodata` `setup__9CameraRig`'s literals (the last, `D_800B55B4`, a
+  stub with the linker junk after it); `.data` `gCameraRig` (the instance; the 16-byte piece
+  also holds `gCameraInputButtonMap`, a button map that only `tu_9D0B0`'s data points to: its owner is
   open).
-- Types: `Unk_800D4674` (`include/types/unk_800D4674.h`).
+- Types: `CameraRig` (`include/types/camera_rig.h`).
 - Versions: identical.
 
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `func_800D4090` | set up the two cameras | `tu_86D20` | NON_MATCHING tier 1 | |
-| `func_800D4450`..`func_800D44D4` | selected object's project / orientation / up / forward | | matching | |
-| `func_800D4500` | set object `i`; select it if none selected | `tu_86D20` | matching | |
-| `func_800D452C` | select object `i` and reset it | `tu_86D20` | matching | |
-| `func_800D4564` | release the cameras | | matching | |
-| `func_800D45C8` | update the objects (slot 60) | | matching | |
-| `_._12Unk_800D4674` | destructor | | matching (alias) | `_._12Unk_800D4674` |
-| `__12Unk_800D4674` | constructor (asm label) | `tu_86D20` | matching | `__12Unk_800D4674` |
+| `setup__9CameraRig` | set up the two cameras | `tu_86D20` | NON_MATCHING tier 1 | |
+| `project__9CameraRigP5Vec3fT1`..`getForward__9CameraRigP5Vec3f` | selected object's project / orientation / up / forward | | matching | |
+| `setDriver__9CameraRiglP12CameraDriver` | set object `i`; select it if none selected | `tu_86D20` | matching | |
+| `selectDriver__9CameraRigl` | select object `i` and reset it | `tu_86D20` | matching | |
+| `releaseCameras__9CameraRig` | release the cameras | | matching | |
+| `update__9CameraRigl` | update the objects (slot 60) | | matching | |
+| `_._9CameraRig` | destructor | | matching (alias) | `_._9CameraRig` |
+| `__9CameraRig` | constructor (asm label) | `tu_86D20` | matching | `__9CameraRig` |
 
 ## Open questions
-- The viewport `func_800D4090` builds from the device surface's size is never passed on (a
+- The viewport `setup__9CameraRig` builds from the device surface's size is never passed on (a
   dead local the original kept).
 
 ## Reported to the coordinator
-- Renames: `_._12Unk_800D4674 -> _._12Unk_800D4674` (auto), optionally `__12Unk_800D4674 ->
-  __12Unk_800D4674`.
+- Renames: `_._9CameraRig -> _._9CameraRig` (auto), optionally `__9CameraRig ->
+  __9CameraRig`.

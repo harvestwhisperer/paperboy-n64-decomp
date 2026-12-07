@@ -1,13 +1,13 @@
 # src/seg2/tu_85BC0  us rom 85BC0-86D18  vram 800BD7E0-800BE938  8 functions
 # rodata: 16 labels 800B1700-800B1930
 # data: 1 labels 80125880-80125890
-# table _vt.12Unk_800B1938 (tu_86D20, 18 ptrs): func_800BD7E0 func_800BDC7C func_800BE8EC  + elsewhere tu_86D20:3 tu_D260:12
+# table _vt.11GameSession (tu_86D20, 18 ptrs): func_800BD7E0 update__11GameSession run__11GameSession  + elsewhere tu_86D20:3 tu_D260:12
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_800BD7E0 | 800BD7E0 | 0x49C | - | - | tbl:_vt.12Unk_800B1938 tu_7FE0:2 | - | tu_4C060 tu_4C370 tu_86D20 tu_8EB0 tu_90C10 tu_94390 tu_97030 tu_9C470 tu_9D0B0 tu_A2C70 tu_BA380 tu_CA860 | 4: TUDY | -; shared 11 | - | -
-no | func_800BDC7C | 800BDC7C | 0xAEC | - | - | tbl:_vt.12Unk_800B1938 | func_800BE768 | libc tu_103CB0 tu_1049B0 tu_4C060 tu_4C370 tu_86D20 tu_8EB0 tu_90C10 tu_93480 tu_94390 tu_94AA0 tu_967F0 tu_97030 tu_9C470 tu_9D0B0 tu_A2C70 tu_AC440 tu_B00E0 tu_BA380 tu_CA860 tu_D9810 tu_DD50 tu_E1810 | 14: TOP || NMC0 || NMD0 || Map: Off || Map: On || Arrows: Off | D_80125880; shared 16 | - | -
-no | func_800BE768 | 800BE768 | 0x170 | - | func_800BDC7C | - | - | libc tu_4C370 tu_8EB0 tu_97030 tu_A80B0 tu_DD50 | 0 | -; shared 7 | - | -
+START | func_800BD7E0 | 800BD7E0 | 0x49C | - | - | tbl:_vt.11GameSession tu_7FE0:2 | - | tu_4C060 tu_4C370 tu_86D20 tu_8EB0 tu_90C10 tu_94390 tu_97030 tu_9C470 tu_9D0B0 tu_A2C70 tu_BA380 tu_CA860 | 4: TUDY | -; shared 11 | - | -
+no | update__11GameSession | 800BDC7C | 0xAEC | - | - | tbl:_vt.11GameSession | startLevel__11GameSession | libc tu_103CB0 tu_1049B0 tu_4C060 tu_4C370 tu_86D20 tu_8EB0 tu_90C10 tu_93480 tu_94390 tu_94AA0 tu_967F0 tu_97030 tu_9C470 tu_9D0B0 tu_A2C70 tu_AC440 tu_B00E0 tu_BA380 tu_CA860 tu_D9810 tu_DD50 tu_E1810 | 14: TOP || NMC0 || NMD0 || Map: Off || Map: On || Arrows: Off | gSelectedLevel; shared 16 | - | -
+no | startLevel__11GameSession | 800BE768 | 0x170 | - | update__11GameSession | - | - | libc tu_4C370 tu_8EB0 tu_97030 tu_A80B0 tu_DD50 | 0 | -; shared 7 | - | -
 no | func_800BE8D8 | 800BE8D8 | 0x14 | - | - | - | - | - | 0 | -; shared 1 | - | -
-no | func_800BE8EC | 800BE8EC | 0x28 | - | - | tbl:_vt.12Unk_800B1938 | - | - | 0 | - | - | -
+no | run__11GameSession | 800BE8EC | 0x28 | - | - | tbl:_vt.11GameSession | - | - | 0 | - | - | -
 no | func_800BE914 | 800BE914 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | func_800BE91C | 800BE91C | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_D260
-no | func_800BE928 | 800BE928 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
+no | getPauseMenuState__11GameSession | 800BE91C | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_D260
+no | GameSession_Get | 800BE928 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -

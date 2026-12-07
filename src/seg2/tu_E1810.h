@@ -2,12 +2,12 @@
 #define SRC_SEG2_TU_E1810_H
 
 #include "common.h"
-#include "types/unk_801198C8.h"
+#include "types/effect_master.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern Unk_801198C8* D_80129570;
+extern EffectMaster* gEffectMaster;
 #ifdef __cplusplus
 }
 #endif

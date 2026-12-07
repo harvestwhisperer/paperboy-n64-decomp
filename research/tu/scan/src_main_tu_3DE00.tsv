@@ -1,9 +1,9 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8003D200	func_8003D200	8					1	0		start
-8003D208	func_8003D208	8	0	0	shared _vt.12Unk_80003D40	-	1	0		no
-8003D210	func_8003D210	8	1	1	shared _vt.12Unk_80003D40	-	1	0		ro-no
-8003D218	func_8003D218	8	0	0	shared _vt.12Unk_80003D40	-	1	0		no
-8003D220	func_8003D220	8	1	1	shared _vt.12Unk_80003D40	-	1	0		ro-no
-8003D228	func_8003D228	8	0	0	shared _vt.12Unk_80003D40	-	1	0		no
-8003D230	func_8003D230	8	1	1	shared _vt.12Unk_80003D40	-	1	0		ro-no
-8003D238	func_8003D238		0	0	shared _vt.12Unk_80003D40	-	1	0		no
+8003D200	getBank__14NullSoundVoice	8					1	0		start
+8003D208	setPriority__14NullSoundVoice	8	0	0	shared _vt.14NullSoundVoice	-	1	0		no
+8003D210	setPitch__14NullSoundVoice	8	1	1	shared _vt.14NullSoundVoice	-	1	0		ro-no
+8003D218	setPan__14NullSoundVoice	8	0	0	shared _vt.14NullSoundVoice	-	1	0		no
+8003D220	setVolume__14NullSoundVoice	8	1	1	shared _vt.14NullSoundVoice	-	1	0		ro-no
+8003D228	isPlaying__14NullSoundVoice	8	0	0	shared _vt.14NullSoundVoice	-	1	0		no
+8003D230	stop__14NullSoundVoice	8	1	1	shared _vt.14NullSoundVoice	-	1	0		ro-no
+8003D238	start__14NullSoundVoice		0	0	shared _vt.14NullSoundVoice	-	1	0		no

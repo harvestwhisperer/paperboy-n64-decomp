@@ -1,23 +1,23 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8012D100	func_8012D100	420					4	0		start
-8012D2A4	func_8012D2A4	292	0	0	ok	-	1	0		no
-8012D3C8	func_8012D3C8	236	0	0	order	-	0	0		no
-8012D4B4	func_8012D4B4	8	0	0	order	-	1	0		no
-8012D4BC	func_8012D4BC	56	0	0	shared _vt.12Unk_801296E8	-	0	0		no
-8012D4F4	func_8012D4F4	56	0	0	shared _vt.12Unk_801296E8	-	0	0		no
-8012D52C	func_8012D52C	56	0	0	shared _vt.12Unk_801296E8	-	0	0		no
-8012D564	func_8012D564	56	0	0	shared _vt.12Unk_801296E8	-	0	0		no
-8012D59C	func_8012D59C	8	0	0	shared _vt.12Unk_801296E8	-	1	0		no
-8012D5A4	func_8012D5A4	20	0	0	shared _vt.12Unk_801296E8	-	0	0		no
-8012D5B8	_._12Unk_801296E8	48	0	0	shared _vt.12Unk_801296E8	-	1	0		no
-8012D5E8	__12Unk_801296E8	52	0	0	shared _vt.12Unk_801296E8	-	1	0		no
-8012D61C	func_8012D61C	8	0	0	-	-	0	0		no
-8012D624	func_8012D624	12	0	0	-	-	0	0		no
-8012D630	func_8012D630	208	1	1	-	-	0	0		open
-8012D700	func_8012D700	80	1	1	-	-	0	0		open
-8012D750	func_8012D750	80	1	1	-	-	0	0		open
-8012D7A0	func_8012D7A0	168	1	1	-	-	0	0		open
-8012D848	func_8012D848	144	0	0	-	-	0	0		no
-8012D8D8	func_8012D8D8	80	0	0	-	-	0	0		no
-8012D928	func_8012D928	12	0	0	-	-	0	0		no
-8012D934	__12Unk_8012D934		0	0	-	-	0	0		no
+8012D100	parseModel__13CinemaElementP13GolFileParserP11CinemaSceneUl	420					4	0		start
+8012D2A4	getJointAxes__13CinemaElementlP5Vec3fT2	292	0	0	ok	-	1	0		no
+8012D3C8	getJointPosition__13CinemaElementlP5Vec3f	236	0	0	order	-	0	0		no
+8012D4B4	stop__13CinemaElement	8	0	0	order	-	1	0		no
+8012D4BC	attachJointed__13CinemaElementP14GolModelEntity	56	0	0	shared _vt.13CinemaElement	-	0	0		no
+8012D4F4	attachModel__13CinemaElementP14GolWorldEntity	56	0	0	shared _vt.13CinemaElement	-	0	0		no
+8012D52C	attachEntity__13CinemaElementP14GolWorldEntity	56	0	0	shared _vt.13CinemaElement	-	0	0		no
+8012D564	startAt__13CinemaElementP5Vec3fN21	56	0	0	shared _vt.13CinemaElement	-	0	0		no
+8012D59C	begin__13CinemaElement	8	0	0	shared _vt.13CinemaElement	-	1	0		no
+8012D5A4	reset__13CinemaElement	20	0	0	shared _vt.13CinemaElement	-	0	0		no
+8012D5B8	_._13CinemaElement	48	0	0	shared _vt.13CinemaElement	-	1	0		no
+8012D5E8	__13CinemaElement	52	0	0	shared _vt.13CinemaElement	-	1	0		no
+8012D61C	clearStarted__13CinemaElement	8	0	0	-	-	0	0		no
+8012D624	setStarted__13CinemaElement	12	0	0	-	-	0	0		no
+8012D630	onModelEvent__12CinemaEffectP10MovieEvent	208	1	1	-	-	0	0		open
+8012D700	onLightEvent__12CinemaEffectP10MovieEvent	80	1	1	-	-	0	0		open
+8012D750	onAmbientEvent__12CinemaEffectP10MovieEvent	80	1	1	-	-	0	0		open
+8012D7A0	onPlaceEvent__12CinemaEffectP10MovieEvent	168	1	1	-	-	0	0		open
+8012D848	onCameraEvent__12CinemaEffectP10MovieEvent	144	0	0	-	-	0	0		no
+8012D8D8	onEvent__12CinemaEffect	80	0	0	-	-	0	0		no
+8012D928	bind__12CinemaEffectlP13CinemaElement	12	0	0	-	-	0	0		no
+8012D934	__12CinemaEffect		0	0	-	-	0	0		no

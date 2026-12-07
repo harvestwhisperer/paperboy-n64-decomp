@@ -3,10 +3,10 @@
 
 #include "common.h"
 
-class Unk_800BC3F0;
+class WorldObjectFactory;
 
 extern "C" {
-extern Unk_800BC3F0* D_801294E0;
+extern WorldObjectFactory* gWorldObjectFactory;
 }
 
 #endif

@@ -1,11 +1,11 @@
 # src/seg3/tu_108210  us rom 108210-10857C  vram 8013FEE0-8014024C  7 functions
 # rodata: 3 labels 8012C870-8012C8D0
-# table _vt.12Unk_8012C898 (tu_108210, 6 ptrs): _._12Unk_8012C898 func_8014003C func_801400D8 func_8014005C  + elsewhere tu_108960:2
+# table _vt.16MovieCameraEvent (tu_108210, 6 ptrs): _._16MovieCameraEvent update__16MovieCameraEventl begin__16MovieCameraEventP5MovieP13MovieListener stop__16MovieCameraEventP5MovieP13MovieListener  + elsewhere tu_108960:2
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_8013FEE0 | 8013FEE0 | 0x15C | - | - | tu_108B60:1 | - | libc tu_46B40 | 0 | - | - | -
-no | func_8014003C | 8014003C | 0x20 | - | - | tbl:_vt.12Unk_8012C898 | - | tu_146D0 | 0 | - | - | -
-no | func_8014005C | 8014005C | 0x7C | - | - | tbl:_vt.12Unk_8012C898 | - | tu_108960 tu_108B60 | 0 | - | - | -
-no | func_801400D8 | 801400D8 | 0x104 | - | - | tbl:_vt.12Unk_8012C898 | - | libc tu_108960 tu_108B60 tu_10A650 tu_1F7F0 | 2: : Unable to find named camera | - | - | -
-no | __12Unk_8012C898 | 801401DC | 0x48 | - | - | tu_108B60:1 | - | tu_108960 | 1 | - | - | -
-no | func_80140224 | 80140224 | 0xC | - | - | - | - | - | 0 | - | - | 6: tu_1077B0 tu_10B520 tu_23450 tu_41CE0 tu_94AA0 tu_E5AB0
-ro-no ro:shared _vt.12Unk_8012C898 da:- | _._12Unk_8012C898 | 80140230 | 0x1C | - | - | tbl:_vt.12Unk_8012C898 | - | tu_108960 | 0 | - | - | 2: tu_108580 tu_108B60
+START | read__16MovieCameraEventP11GolMovieSetP13GolFileParser | 8013FEE0 | 0x15C | - | - | tu_108B60:1 | - | libc tu_46B40 | 0 | - | - | -
+no | update__16MovieCameraEventl | 8014003C | 0x20 | - | - | tbl:_vt.16MovieCameraEvent | - | tu_146D0 | 0 | - | - | -
+no | stop__16MovieCameraEventP5MovieP13MovieListener | 8014005C | 0x7C | - | - | tbl:_vt.16MovieCameraEvent | - | tu_108960 tu_108B60 | 0 | - | - | -
+no | begin__16MovieCameraEventP5MovieP13MovieListener | 801400D8 | 0x104 | - | - | tbl:_vt.16MovieCameraEvent | - | libc tu_108960 tu_108B60 tu_10A650 tu_1F7F0 | 2: : Unable to find named camera | - | - | -
+no | __16MovieCameraEvent | 801401DC | 0x48 | - | - | tu_108B60:1 | - | tu_108960 | 1 | - | - | -
+no | getCamera__16MovieCameraEvent | 80140224 | 0xC | - | - | - | - | - | 0 | - | - | 6: tu_1077B0 tu_10B520 tu_23450 tu_41CE0 tu_94AA0 tu_E5AB0
+ro-no ro:shared _vt.16MovieCameraEvent da:- | _._16MovieCameraEvent | 80140230 | 0x1C | - | - | tbl:_vt.16MovieCameraEvent | - | tu_108960 | 0 | - | - | 2: tu_108580 tu_108B60

@@ -1,8 +1,8 @@
-#pragma implementation "unk_800E84B4.h"
+#pragma implementation "cheat_codes.h"
 #include "common.h"
 #include "types/game.h"
-#include "types/unk_800B6950.h"
-#include "types/unk_800E84B4.h"
+#include "types/ui_manager.h"
+#include "types/cheat_codes.h"
 #include "src/seg2/tu_94390.h"
 #include "src/seg2/tu_A2C70.h"
 #include "src/seg2/tu_B00E0.h"
@@ -12,8 +12,8 @@ INCLUDE_RODATA("src/seg2/tu_B00E0", D_800B77E0);
 // The cheat functions: inline members in this order (their literals come here), emitted by
 // #pragma implementation after the ordinary functions in reverse order, as the ROM has them.
 // Turns a cheat of the same group off (its entry and its flag) when this one is turned on.
-static inline void exclude(Unk_800E84B4* cheats, const char* name, s32* flag, s32 on) {
-    Unk_800E8FE4* e = cheats->func_800E85D0(name);
+static inline void exclude(CheatCodes* cheats, const char* name, s32* flag, s32 on) {
+    CheatEntry* e = cheats->findEntry(name);
     if (e != NULL && on) {
         e->enabled = !on;
         *flag = !on;
@@ -26,206 +26,206 @@ static inline void setName(GameSubContext* sub, const char* name) {
 }
 
 // NOFPS.
-inline void Unk_800E84B4::func_800E8FAC(s32 on) {
-    D_8006AB10->unk138 = !on;
+inline void CheatCodes::cheatNoFps(s32 on) {
+    gGameSubContext->unk138 = !on;
 }
 
 // JUMBLE: off SCREAM, THUNK.
-inline void Unk_800E84B4::func_800E8F18(s32 on) {
-    Unk_800E84B4* cheats = D_80128620;
+inline void CheatCodes::cheatJumble(s32 on) {
+    CheatCodes* cheats = gCheatCodes;
     cheats->jumble = on;
     exclude(cheats, "SCREAM", &cheats->scream, on);
     exclude(cheats, "THUNK", &cheats->thunk, on);
-    cheats->func_800E801C();
+    cheats->showCodes();
 }
 
 // SCREAM: off JUMBLE, THUNK.
-inline void Unk_800E84B4::func_800E8E84(s32 on) {
-    Unk_800E84B4* cheats = D_80128620;
+inline void CheatCodes::cheatScream(s32 on) {
+    CheatCodes* cheats = gCheatCodes;
     cheats->scream = on;
     exclude(cheats, "JUMBLE", &cheats->jumble, on);
     exclude(cheats, "THUNK", &cheats->thunk, on);
-    cheats->func_800E801C();
+    cheats->showCodes();
 }
 
 // THUNK: off JUMBLE, SCREAM.
-inline void Unk_800E84B4::func_800E8DF0(s32 on) {
-    Unk_800E84B4* cheats = D_80128620;
+inline void CheatCodes::cheatThunk(s32 on) {
+    CheatCodes* cheats = gCheatCodes;
     cheats->thunk = on;
     exclude(cheats, "JUMBLE", &cheats->jumble, on);
     exclude(cheats, "SCREAM", &cheats->scream, on);
-    cheats->func_800E801C();
+    cheats->showCodes();
 }
 
 // MOON.
-inline void Unk_800E84B4::func_800E8DE0(s32 on) {
-    D_80128620->moon = on;
+inline void CheatCodes::cheatMoon(s32 on) {
+    gCheatCodes->moon = on;
 }
 
 // WAKING: off RUSH.
-inline void Unk_800E84B4::func_800E8D78(s32 on) {
-    Unk_800E84B4* cheats = D_80128620;
+inline void CheatCodes::cheatWaking(s32 on) {
+    CheatCodes* cheats = gCheatCodes;
     cheats->waking = on;
     exclude(cheats, "RUSH", &cheats->rush, on);
-    cheats->func_800E801C();
+    cheats->showCodes();
 }
 
 // RUSH: off WAKING.
-inline void Unk_800E84B4::func_800E8D10(s32 on) {
-    Unk_800E84B4* cheats = D_80128620;
+inline void CheatCodes::cheatRush(s32 on) {
+    CheatCodes* cheats = gCheatCodes;
     cheats->rush = on;
     exclude(cheats, "WAKING", &cheats->waking, on);
-    cheats->func_800E801C();
+    cheats->showCodes();
 }
 
 // ALLJUMP: off GOFAST.
-inline void Unk_800E84B4::func_800E8CA8(s32 on) {
-    Unk_800E84B4* cheats = D_80128620;
+inline void CheatCodes::cheatAllJump(s32 on) {
+    CheatCodes* cheats = gCheatCodes;
     cheats->allJump = on;
     exclude(cheats, "GOFAST", &cheats->goFast, on);
-    cheats->func_800E801C();
+    cheats->showCodes();
 }
 
 // GOFAST: off ALLJUMP.
-inline void Unk_800E84B4::func_800E8C40(s32 on) {
-    Unk_800E84B4* cheats = D_80128620;
+inline void CheatCodes::cheatGoFast(s32 on) {
+    CheatCodes* cheats = gCheatCodes;
     cheats->goFast = on;
     exclude(cheats, "ALLJUMP", &cheats->allJump, on);
-    cheats->func_800E801C();
+    cheats->showCodes();
 }
 
 // SIDES: off FRONTS, BACKWARD, RANDOM.
-inline void Unk_800E84B4::func_800E8B80(s32 on) {
-    Unk_800E84B4* cheats = D_80128620;
+inline void CheatCodes::cheatSides(s32 on) {
+    CheatCodes* cheats = gCheatCodes;
     cheats->sides = on;
     exclude(cheats, "FRONTS", &cheats->fronts, on);
     exclude(cheats, "BACKWARD", &cheats->backward, on);
     exclude(cheats, "RANDOM", &cheats->random, on);
-    cheats->func_800E801C();
+    cheats->showCodes();
 }
 
 // FRONTS: off SIDES, BACKWARD, RANDOM.
-inline void Unk_800E84B4::func_800E8AC0(s32 on) {
-    Unk_800E84B4* cheats = D_80128620;
+inline void CheatCodes::cheatFronts(s32 on) {
+    CheatCodes* cheats = gCheatCodes;
     cheats->fronts = on;
     exclude(cheats, "SIDES", &cheats->sides, on);
     exclude(cheats, "BACKWARD", &cheats->backward, on);
     exclude(cheats, "RANDOM", &cheats->random, on);
-    cheats->func_800E801C();
+    cheats->showCodes();
 }
 
 // BACKWARD: off SIDES, FRONTS, RANDOM.
-void Unk_800E84B4::func_800E7D00(s32 on) {
-    Unk_800E84B4* cheats = D_80128620;
+void CheatCodes::cheatBackward(s32 on) {
+    CheatCodes* cheats = gCheatCodes;
     cheats->backward = on;
     exclude(cheats, "SIDES", &cheats->sides, on);
-    exclude(D_80128620, "FRONTS", &cheats->fronts, on);
-    exclude(D_80128620, "RANDOM", &cheats->random, on);
-    cheats->func_800E801C();
+    exclude(gCheatCodes, "FRONTS", &cheats->fronts, on);
+    exclude(gCheatCodes, "RANDOM", &cheats->random, on);
+    cheats->showCodes();
 }
 
 // RANDOM: off FRONTS, SIDES, BACKWARD.
-void Unk_800E84B4::func_800E7DC8(s32 on) {
-    Unk_800E84B4* cheats = D_80128620;
+void CheatCodes::cheatRandom(s32 on) {
+    CheatCodes* cheats = gCheatCodes;
     cheats->random = on;
     exclude(cheats, "FRONTS", &cheats->fronts, on);
-    exclude(D_80128620, "SIDES", &cheats->sides, on);
-    exclude(D_80128620, "BACKWARD", &cheats->backward, on);
-    cheats->func_800E801C();
+    exclude(gCheatCodes, "SIDES", &cheats->sides, on);
+    exclude(gCheatCodes, "BACKWARD", &cheats->backward, on);
+    cheats->showCodes();
 }
 
 // LITTLE.
-inline void Unk_800E84B4::func_800E8AB0(s32 on) {
-    D_80128620->little = on;
+inline void CheatCodes::cheatLittle(s32 on) {
+    gCheatCodes->little = on;
 }
 
 // MAGOO.
-inline void Unk_800E84B4::func_800E8AA0(s32 on) {
-    D_80128620->magoo = on;
+inline void CheatCodes::cheatMagoo(s32 on) {
+    gCheatCodes->magoo = on;
 }
 
 // SUNDAY.
-inline void Unk_800E84B4::func_800E8A90(s32 on) {
-    D_80128620->sunday = on;
+inline void CheatCodes::cheatSunday(s32 on) {
+    gCheatCodes->sunday = on;
 }
 
-inline void Unk_800E84B4::func_800E8A80(s32 on) {
-    D_80128620->unk23C = on;
+inline void CheatCodes::func_800E8A80(s32 on) {
+    gCheatCodes->unk23C = on;
 }
 
 // PWRBST.
-inline void Unk_800E84B4::func_800E8A70(s32 on) {
-    D_80128620->pwrBst = on;
+inline void CheatCodes::cheatPwrBst(s32 on) {
+    gCheatCodes->pwrBst = on;
 }
 
 // INVINC.
-inline void Unk_800E84B4::func_800E8A60(s32 on) {
-    D_80128620->invinc = on;
+inline void CheatCodes::cheatInvinc(s32 on) {
+    gCheatCodes->invinc = on;
 }
 
 // MAXSUBS: GameSubContext::unk5EC 30, or -1 when off.
-inline void Unk_800E84B4::func_800E8A38(s32 on) {
+inline void CheatCodes::cheatMaxSubs(s32 on) {
     if (on) {
-        D_8006AB10->unk5EC = 30;
+        gGameSubContext->unk5EC = 30;
     } else {
-        D_8006AB10->unk5EC = -1;
+        gGameSubContext->unk5EC = -1;
     }
 }
 
 // NOBUNDLE.
-inline void Unk_800E84B4::func_800E8A28(s32 on) {
-    D_80128620->noBundle = on;
+inline void CheatCodes::cheatNoBundle(s32 on) {
+    gCheatCodes->noBundle = on;
 }
 
 // UNTIMED.
-inline void Unk_800E84B4::func_800E8A14(s32 on) {
-    D_8006AB10->unkC8 = !on;
+inline void CheatCodes::cheatUntimed(s32 on) {
+    gGameSubContext->unkC8 = !on;
 }
 
-inline void Unk_800E84B4::func_800E8A04(s32 on) {
-    D_8006AB10->unk120 = on;
+inline void CheatCodes::func_800E8A04(s32 on) {
+    gGameSubContext->unk120 = on;
 }
 
-inline void Unk_800E84B4::func_800E89F4(s32 value) {
-    D_8006AB10->unkCC = value;
+inline void CheatCodes::func_800E89F4(s32 value) {
+    gGameSubContext->unkCC = value;
 }
 
-inline void Unk_800E84B4::func_800E89E4(s32 value) {
-    D_8006AB10->unkD0 = value;
+inline void CheatCodes::func_800E89E4(s32 value) {
+    gGameSubContext->unkD0 = value;
 }
 
-inline void Unk_800E84B4::func_800E89D4(s32 on) {
-    D_80128620->unk22C = on;
+inline void CheatCodes::func_800E89D4(s32 on) {
+    gCheatCodes->unk22C = on;
 }
 
-inline void Unk_800E84B4::func_800E89C4(s32 on) {
-    D_80128620->unk230 = on;
+inline void CheatCodes::func_800E89C4(s32 on) {
+    gCheatCodes->unk230 = on;
 }
 
-inline void Unk_800E84B4::func_800E89B4(s32 on) {
-    D_80128620->unk234 = on;
+inline void CheatCodes::func_800E89B4(s32 on) {
+    gCheatCodes->unk234 = on;
 }
 
-inline void Unk_800E84B4::func_800E89A4(s32 value) {
-    D_8006AB10->unk160 = value;
+inline void CheatCodes::func_800E89A4(s32 value) {
+    gGameSubContext->unk160 = value;
 }
 
 // OBVIOUS: GameSubContext::unk120, the level "TT1" and its UI item "LV1".
-inline void Unk_800E84B4::func_800E893C(s32 on) {
-    GameSubContext* sub = D_8006AB10;
+inline void CheatCodes::cheatObvious(s32 on) {
+    GameSubContext* sub = gGameSubContext;
     sub->unk120 = on;
-    sub->func_80008B88();
-    sub->func_80008938();
-    setName(sub, "TT1");
-    Unk_800B6950* ui = D_80128010;
-    ui->unk5C = (Unk_800B7570*)D_80127310->func_800CC3B8("LV1");
+    sub->resetUnlockedLevels();
+    sub->updateUnlockedLevels();
+    ::setName(sub, "TT1");
+    UiManager* ui = gUiManager;
+    ui->unk5C = (UiElement*)gObjectNameTable->find("LV1");
 }
 
 // HEADLINE: a run of general headlines (GameSubContext::unk18) and the HEADLINE entry's flag.
-inline void Unk_800E84B4::func_800E88F4(s32 on) {
-    Unk_800E8FE4* e;
-    D_8006AB10->unk18 = on;
-    e = D_80128620->func_800E85D0("HEADLINE");
+inline void CheatCodes::cheatHeadline(s32 on) {
+    CheatEntry* e;
+    gGameSubContext->unk18 = on;
+    e = gCheatCodes->findEntry("HEADLINE");
     if (e != NULL) {
         e->enabled = on;
     }
@@ -235,7 +235,7 @@ inline void Unk_800E84B4::func_800E88F4(s32 on) {
 static inline s32 isCheat(const char* name) {
     u32 i;
     for (i = 0; i < UNK_800E84B4_CHEATS; i++) {
-        if (strcmp(D_801284B0[i].name, name) == 0) {
+        if (strcmp(gCheatTable[i].name, name) == 0) {
             return TRUE;
         }
     }
@@ -243,11 +243,11 @@ static inline s32 isCheat(const char* name) {
 }
 
 // Whether the named cheat has been entered.
-static inline s32 isEntered(Unk_800E84B4* cheats, const char* name) {
+static inline s32 isEntered(CheatCodes* cheats, const char* name) {
     u32 i;
     for (i = 0; i < cheats->count; i++) {
-        Unk_800E8FE4* e = (Unk_800E8FE4*)((u32)(i * sizeof(Unk_800E8FE4)) + (u32)cheats->entries);
-        Unk_800E84B4_Cheat* cheat = &D_801284B0[e->index];
+        CheatEntry* e = (CheatEntry*)((u32)(i * sizeof(CheatEntry)) + (u32)cheats->entries);
+        CheatCodes_Cheat* cheat = &gCheatTable[e->index];
         if (strcmp(cheat->name, name) == 0) {
             return TRUE;
         }
@@ -257,33 +257,33 @@ static inline s32 isEntered(Unk_800E84B4* cheats, const char* name) {
 
 // Enters a cheat by name (once; 0 if it is no cheat or there is no room).
 #ifdef NON_MATCHING
-s32 Unk_800E84B4::func_800E7E90(const char* name, const char* text) {  // differs: the entered-check loop adds 4 to its offset instead of using it as the displacement
+s32 CheatCodes::enterCheat(const char* name, const char* text) {  // differs: the entered-check loop adds 4 to its offset instead of using it as the displacement
     s32 hidden = TRUE;
 
-    if (!isCheat(name)) {
+    if (!::isCheat(name)) {
         return 0;
     }
-    if (isEntered(this, name)) {
+    if (::isEntered(this, name)) {
         return 0;
     }
     u32 n = count;
     if (n >= UNK_800E84B4_CHEATS) {
         return 0;
     }
-    (n + entries)->index = func_800E8550(name);
+    (n + entries)->index = findIndex(name);
     (count + entries)->unk4 = hidden;
     (count + entries)->enabled = TRUE;
     if (!hidden) {
-        (count + entries)->func_800E8448(text);
+        (count + entries)->setName(text);
     }
     count++;
     return TRUE;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_B00E0", func_800E7E90);
+INCLUDE_ASM("src/seg2/tu_B00E0", enterCheat__10CheatCodesPCcT1);
 #endif
 
-INCLUDE_ASM("src/seg2/tu_B00E0", func_800E801C);
+INCLUDE_ASM("src/seg2/tu_B00E0", showCodes__10CheatCodes);
 
 INCLUDE_RODATA("src/seg2/tu_B00E0", D_800B7878);
 
@@ -291,18 +291,18 @@ INCLUDE_RODATA("src/seg2/tu_B00E0", D_800B787C);
 
 INCLUDE_RODATA("src/seg2/tu_B00E0", D_800B7880);
 
-Unk_800E84B4_Cheat* Unk_800E84B4::func_800E82D0(s32 index) {
-    return &D_801284B0[index];
+CheatCodes_Cheat* CheatCodes::getCheat(s32 index) {
+    return &gCheatTable[index];
 }
 
 // Turns every entered cheat off and forgets them.
 #ifdef NON_MATCHING
-void Unk_800E84B4::func_800E82E4() {  // differs: entries[i] is strength-reduced to a pointer; the ROM adds an offset to this
+void CheatCodes::resetCheats() {  // differs: entries[i] is strength-reduced to a pointer; the ROM adds an offset to this
     s32 i;
 
     for (i = 0; i < UNK_800E84B4_CHEATS; i++) {
         if (entries[i].index != -1) {
-            void (*apply)(s32) = D_801284B0[entries[i].index].apply;
+            void (*apply)(s32) = gCheatTable[entries[i].index].apply;
             if (apply != NULL) {
                 apply(0);
             }
@@ -314,34 +314,34 @@ void Unk_800E84B4::func_800E82E4() {  // differs: entries[i] is strength-reduced
     count = 0;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_B00E0", func_800E82E4);
+INCLUDE_ASM("src/seg2/tu_B00E0", resetCheats__10CheatCodes);
 #endif
 
 #ifdef NON_MATCHING
-s32 Unk_800E84B4::func_800E83A4(const char* name) {  // differs: the loop adds 4 to its offset instead of using it as the displacement
-    return isEntered(this, name);
+s32 CheatCodes::isEntered(const char* name) {  // differs: the loop adds 4 to its offset instead of using it as the displacement
+    return ::isEntered(this, name);
 }
 #else
-INCLUDE_ASM("src/seg2/tu_B00E0", func_800E83A4);
+INCLUDE_ASM("src/seg2/tu_B00E0", isEntered__10CheatCodesPCc);
 #endif
 
-void Unk_800E84B4::func_800E8438() {
+void CheatCodes::release() {
 }
 
-void Unk_800E84B4::func_800E8440() {
+void CheatCodes::init() {
     count = 0;
 }
 
-void Unk_800E8FE4::func_800E8448(const char* name) {
+void CheatEntry::setName(const char* name) {
     strcpy(this->name, name);
 }
 
-Unk_800E84B4::~Unk_800E84B4() {
-    D_80128620 = NULL;
+CheatCodes::~CheatCodes() {
+    gCheatCodes = NULL;
 }
 
-Unk_800E84B4::Unk_800E84B4() : count(0) {
-    D_80128620 = this;
+CheatCodes::CheatCodes() : count(0) {
+    gCheatCodes = this;
     unk22C = 0;
     unk230 = 0;
     unk234 = 0;
@@ -367,26 +367,26 @@ Unk_800E84B4::Unk_800E84B4() : count(0) {
 }
 
 // The table index of the named cheat (-1: none).
-s32 Unk_800E84B4::func_800E8550(const char* name) {
+s32 CheatCodes::findIndex(const char* name) {
     u32 i;
     for (i = 0; i < UNK_800E84B4_CHEATS; i++) {
-        if (strcmp(D_801284B0[i].name, name) == 0) {
+        if (strcmp(gCheatTable[i].name, name) == 0) {
             return i;
         }
     }
     return -1;
 }
 
-Unk_800E8FE4* Unk_800E84B4::func_800E85B8(s32 index) {
+CheatEntry* CheatCodes::getEntry(s32 index) {
     return &entries[index];
 }
 
 // The entry of the named cheat (NULL: not entered).
 #ifdef NON_MATCHING
-Unk_800E8FE4* Unk_800E84B4::func_800E85D0(const char* name) {  // differs: entries[i] is strength-reduced to a pointer; the ROM adds an offset to this
+CheatEntry* CheatCodes::findEntry(const char* name) {  // differs: entries[i] is strength-reduced to a pointer; the ROM adds an offset to this
     u32 i;
     for (i = 0; i < count; i++) {
-        Unk_800E84B4_Cheat* cheat = &D_801284B0[entries[i].index];
+        CheatCodes_Cheat* cheat = &gCheatTable[entries[i].index];
         if (strcmp(cheat->name, name) == 0) {
             return &entries[i];
         }
@@ -394,64 +394,64 @@ Unk_800E8FE4* Unk_800E84B4::func_800E85D0(const char* name) {  // differs: entri
     return NULL;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_B00E0", func_800E85D0);
+INCLUDE_ASM("src/seg2/tu_B00E0", findEntry__10CheatCodesPCc);
 #endif
 
-Unk_800E84B4_Cheat* Unk_800E84B4::func_800E8674(s32 index) {
-    return &D_801284B0[index];
+CheatCodes_Cheat* CheatCodes::cheatAt(s32 index) {
+    return &gCheatTable[index];
 }
 
 // The table's record of the named cheat (NULL: none).
-Unk_800E84B4_Cheat* Unk_800E84B4::func_800E8688(const char* name) {
+CheatCodes_Cheat* CheatCodes::findCheat(const char* name) {
     u32 i;
     for (i = 0; i < UNK_800E84B4_CHEATS; i++) {
-        if (strcmp(D_801284B0[i].name, name) == 0) {
-            return &D_801284B0[i];
+        if (strcmp(gCheatTable[i].name, name) == 0) {
+            return &gCheatTable[i];
         }
     }
     return NULL;
 }
 
-Unk_800E84B4_Cheat* Unk_800E84B4::func_800E86F0(const char* name) {
+CheatCodes_Cheat* CheatCodes::findCheatByName(const char* name) {
     u32 i;
     for (i = 0; i < UNK_800E84B4_CHEATS; i++) {
-        if (strcmp(D_801284B0[i].name, name) == 0) {
-            return &D_801284B0[i];
+        if (strcmp(gCheatTable[i].name, name) == 0) {
+            return &gCheatTable[i];
         }
     }
     return NULL;
 }
 
-Unk_800E84B4_Cheat* Unk_800E84B4::func_800E8758(const char* name) {
-    return func_800E86F0(name);
+CheatCodes_Cheat* CheatCodes::getCheatByName(const char* name) {
+    return findCheatByName(name);
 }
 
-Unk_800E84B4_Cheat* Unk_800E84B4::func_800E8774(const char* name) {
-    return func_800E8688(name);
+CheatCodes_Cheat* CheatCodes::lookupCheat(const char* name) {
+    return findCheat(name);
 }
 
 #ifdef NON_MATCHING
-s32 Unk_800E84B4::func_800E8790(const char* name) {  // differs: the loop adds 4 to its offset instead of using it as the displacement
-    return isEntered(this, name);
+s32 CheatCodes::hasEntered(const char* name) {  // differs: the loop adds 4 to its offset instead of using it as the displacement
+    return ::isEntered(this, name);
 }
 #else
-INCLUDE_ASM("src/seg2/tu_B00E0", func_800E8790);
+INCLUDE_ASM("src/seg2/tu_B00E0", hasEntered__10CheatCodesPCc);
 #endif
 
-s32 Unk_800E84B4::func_800E8824(const char* name) {
+s32 CheatCodes::isCheat(const char* name) {
     u32 i;
     for (i = 0; i < UNK_800E84B4_CHEATS; i++) {
-        if (strcmp(D_801284B0[i].name, name) == 0) {
+        if (strcmp(gCheatTable[i].name, name) == 0) {
             return TRUE;
         }
     }
     return FALSE;
 }
 
-s32 Unk_800E84B4::func_800E888C(const char* name) {
+s32 CheatCodes::isCheatName(const char* name) {
     u32 i;
     for (i = 0; i < UNK_800E84B4_CHEATS; i++) {
-        if (strcmp(D_801284B0[i].name, name) == 0) {
+        if (strcmp(gCheatTable[i].name, name) == 0) {
             return TRUE;
         }
     }

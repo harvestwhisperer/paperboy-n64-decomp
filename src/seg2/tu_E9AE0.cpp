@@ -1,51 +1,51 @@
 #include "common.h"
-#include "types/unk_80002BC8.h"
+#include "types/n64_material_set.h"
 #include "types/gol_texture.h"
 
-inline void Unk_800BD150::func_801221E0(Unk_800BD150* n) {
+inline void GolMaterialDatabase::setNext(GolMaterialDatabase* n) {
     next = n;
 }
 
-inline Unk_800BD150* Unk_800BD150::func_801221D4() {
+inline GolMaterialDatabase* GolMaterialDatabase::getNext() {
     return next;
 }
 
-inline u32 Unk_800BD150::func_801221C8() {
+inline u32 GolMaterialDatabase::getCount() {
     return count;
 }
 
-inline GolMaterial* Unk_800BD150::func_801221A0(const char* name) {
+inline GolMaterial* GolMaterialDatabase::findMaterial(const char* name) {
     if (entries == NULL) {
         return NULL;
     }
     return (GolMaterial*)findByName(name);
 }
 
-inline s32 Unk_800BD150::func_80122194() {
+inline s32 GolMaterialDatabase::hasDevice() {
     return device != NULL;
 }
 
 #include "types/render/gol_render_device.h"
 #include "types/gol_bin_parser.h"
 #include "types/gol_file_parser.h"
-#include "types/unk_800400C0.h"
+#include "types/gol_text_parser.h"
 #include "src/main/tu_7FE0.h"
 
 #ifdef NON_MATCHING
-void Unk_800BD150::vfunc8(GolRenderDevice* dev, const char* path, s32 binary) {  // differs: v0/v1 and t-register choices in three blocks
+void GolMaterialDatabase::load(GolRenderDevice* dev, const char* path, s32 binary) {  // differs: v0/v1 and t-register choices in three blocks
     GolFileParser* file;
     u32 i;
-    PeacockExport exp;
+    GolMaterialSettings exp;
     u32 token;
-    GolTexture_Track name;
+    GolResourceName name;
     char texName[8];
     char msg[0x80];
 
     if (device != NULL) {
-        vfunc3();
+        clear();
     }
     device = dev;
-    dev->func_800265BC(this);
+    dev->addMaterialSet(this);
     source = NULL;
     if (binary) {
         file = new GolBinParser();
@@ -54,7 +54,7 @@ void Unk_800BD150::vfunc8(GolRenderDevice* dev, const char* path, s32 binary) { 
         }
         file->setExtension(".mdb");
     } else {
-        file = new Unk_80001910();
+        file = new GolTrackTextParser();
         if (file == NULL) {
             __assert("", 0, 0, 0);
         }
@@ -62,15 +62,15 @@ void Unk_800BD150::vfunc8(GolRenderDevice* dev, const char* path, s32 binary) { 
     file->selectDriver(path);
     file->expectToken(0x27);
     count = file->beginArray();
-    GolNameTable::vfunc2(count);
-    vfunc6();
+    GolNameTable::init(count);
+    allocMaterials();
     for (i = 0; i < count; i++) {
         GolMaterial* material;
 
         file->expectToken(0x27);
         file->nextToken();
         strncpy((char*)name.data, (char*)file->stringValue, 8);
-        material = vfunc11(i);
+        material = getMaterial(i);
         addName((char*)name.data, material);
         file->expectToken(5);
         exp.color1.c[0] = 0xFF;
@@ -110,7 +110,7 @@ void Unk_800BD150::vfunc8(GolRenderDevice* dev, const char* path, s32 binary) { 
                 case 0x2C:
                     file->nextToken();
                     strncpy(texName, (char*)file->stringValue, 8);
-                    exp.texture = dev->func_800265CC(texName);
+                    exp.texture = dev->findTexture(texName);
                     if (exp.texture == NULL) {
                         strcpy(msg, "Mat def file references unknown texture: ");
                         strcat(msg, texName);
@@ -241,18 +241,18 @@ void Unk_800BD150::vfunc8(GolRenderDevice* dev, const char* path, s32 binary) { 
                     break;
             }
         }
-        *(GolTexture_Track*)material->unk14 = name;
-        material->func_80020FA4((PeacockContext*)device, &exp);
+        *(GolResourceName*)material->unk14 = name;
+        material->importFrom((GolRenderDeviceCaps*)device, &exp);
     }
     file->expectToken(6);
     file->close();
-    func_80121E50();
+    loadMaterials();
     delete file;
 }
 #else
 INCLUDE_RODATA("src/seg2/tu_E9AE0", D_800BCF70);
 
-INCLUDE_ASM("src/seg2/tu_E9AE0", func_80121700);
+INCLUDE_ASM("src/seg2/tu_E9AE0", load__19GolMaterialDatabaseP15GolRenderDevicePCcl);
 
 INCLUDE_RODATA("src/seg2/tu_E9AE0", D_800BCF7C);
 
@@ -266,80 +266,80 @@ INCLUDE_RODATA("src/seg2/tu_E9AE0", D_800BD0A0);
 #endif
 
 #ifdef NON_MATCHING
-void Unk_800BD150::func_80121E50() {  // differs: material and the index swap s0/s1
+void GolMaterialDatabase::loadMaterials() {  // differs: material and the index swap s0/s1
     u32 i;
-    PeacockExport exp;
+    GolMaterialSettings exp;
 
     if (source != NULL) {
         for (i = 0; i < count; i++) {
-            GolMaterial* material = vfunc11(i);
+            GolMaterial* material = getMaterial(i);
             if (material->flags & 1) {
                 continue;
             }
-            source->vfunc1(i, &exp);
-            material->func_80020FA4((PeacockContext*)device, &exp);
-            vfunc7(i);
+            source->getSettings(i, &exp);
+            material->importFrom((GolRenderDeviceCaps*)device, &exp);
+            loadMaterial(i);
         }
     } else {
         for (i = 0; i < count; i++) {
-            GolMaterial* material = vfunc11(i);
+            GolMaterial* material = getMaterial(i);
             if (material->flags & 1) {
                 continue;
             }
-            vfunc7(i);
+            loadMaterial(i);
         }
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_E9AE0", func_80121E50);
+INCLUDE_ASM("src/seg2/tu_E9AE0", loadMaterials__19GolMaterialDatabase);
 #endif
 
-void Unk_800BD150::vfunc10(GolRenderDevice* dev, u32 n) {
+void GolMaterialDatabase::createDefault(GolRenderDevice* dev, u32 n) {
     if (device != NULL) {
-        vfunc3();
+        clear();
     }
     device = dev;
-    dev->func_800265BC(this);
+    dev->addMaterialSet(this);
     count = n;
-    GolNameTable::vfunc2(n);
-    vfunc6();
+    GolNameTable::init(n);
+    allocMaterials();
 }
 
-void Unk_800BD150::vfunc5() {
+void GolMaterialDatabase::reloadMaterials() {
 }
 
-void Unk_800BD150::vfunc4() {
+void GolMaterialDatabase::unloadMaterials() {
 }
 
-void Unk_800BD150::vfunc3() {
+void GolMaterialDatabase::clear() {
     count = 0;
     if (device != NULL) {
-        device->func_80026560(this);
+        device->removeMaterialSet(this);
         device = NULL;
     }
     if (entries != NULL) {
-        GolNameTable::vfunc3();
+        GolNameTable::clear();
     }
 }
 
-void Unk_800BD150::vfunc9(GolRenderDevice* dev, Unk_80121E50* src, u32 n) {
+void GolMaterialDatabase::createFromSource(GolRenderDevice* dev, MaterialSource* src, u32 n) {
     if (device != NULL) {
-        vfunc3();
+        clear();
     }
     device = dev;
-    dev->func_800265BC(this);
+    dev->addMaterialSet(this);
     source = src;
     count = n;
-    GolNameTable::vfunc2(n);
-    vfunc6();
-    func_80121E50();
+    GolNameTable::init(n);
+    allocMaterials();
+    loadMaterials();
 }
 
-Unk_800BD150::~Unk_800BD150() {
-    vfunc3();
+GolMaterialDatabase::~GolMaterialDatabase() {
+    clear();
 }
 
-Unk_800BD150::Unk_800BD150() {
+GolMaterialDatabase::GolMaterialDatabase() {
     device = NULL;
     next = NULL;
     source = NULL;

@@ -6,7 +6,7 @@
 #include "src/main/tu_43DD0.h"
 #include "src/main/tu_7FE0.h"
 
-const u32 D_80004D50[] = { TOKEN_OPEN_BRACKET, TOKEN_INT, TOKEN_CLOSE_BRACKET, TOKEN_CLOSE_BRACKET };
+const u32 sArrayTokenSequence[] = { TOKEN_OPEN_BRACKET, TOKEN_INT, TOKEN_CLOSE_BRACKET, TOKEN_CLOSE_BRACKET };
 
 INCLUDE_RODATA("src/main/tu_46B40", D_80004A80);
 
@@ -27,7 +27,7 @@ static inline s32 nextRepeatedTokenInline(GolFileParser* self) {
         self->structPos = 0;
     } else if (self->inArray) {
         u32 idx = self->structPos;
-        ret = D_80004D50[idx];
+        ret = sArrayTokenSequence[idx];
         idx++;
         self->structPos = idx;
         if (idx < 4u) {
@@ -51,7 +51,7 @@ f32 GolFileParser::readFloat() {
         return this->floatValue;
     }
     s32 cur1E8 = this->cursor;
-    ParrotDriver* driver = this->driver;
+    GolStreamBufferView* driver = this->driver;
     u32 total = cur1E8 + this->fileOffset;
     u32 base = driver->dataStart;
     s32 raw;
@@ -113,7 +113,7 @@ s32 GolFileParser::readInt() {  // differs: TOKEN_INT case builds the value in $
         return this->intValue;
     }
     s32 cur1E8 = this->cursor;
-    ParrotDriver* driver = this->driver;
+    GolStreamBufferView* driver = this->driver;
     u32 total = cur1E8 + this->fileOffset;
     u32 base = driver->dataStart;
     if (total >= base && driver->dataEnd >= total + 5) {
@@ -173,7 +173,7 @@ void GolFileParser::expectToken(s32 arg1) {
         return;
     }
     u32 base = this->cursor;
-    ParrotDriver* driver = this->driver;
+    GolStreamBufferView* driver = this->driver;
     u32 total = base + this->fileOffset;
     if (total < driver->dataStart || driver->dataEnd < total + 1) {
         this->nextToken();
@@ -196,7 +196,7 @@ void GolFileParser::expectToken(s32 arg1) {
         }
         return;
     }
-    ParrotDriver* d2 = this->driver;
+    GolStreamBufferView* d2 = this->driver;
     if (d2->data[total - d2->dataStart] == arg1) {
         this->cursor++;
         return;
@@ -212,7 +212,7 @@ s32 GolFileParser::beginArray() {
     return this->intValue;
 }
 
-s32 GolFileParser::vfunc21(char*, s32) {
+s32 GolFileParser::lookupKeyword(char*, s32) {
     return 0;
 }
 
@@ -229,7 +229,7 @@ s32 GolFileParser::nextRepeatedToken() {
         this->structPos = 0;
     } else if (this->inArray) {
         u32 idx = this->structPos;
-        ret = D_80004D50[idx];
+        ret = sArrayTokenSequence[idx];
         idx++;
         this->structPos = idx;
         if (idx < 4u) {
@@ -265,15 +265,15 @@ char* GolFileParser::getExtension() {
 
 void GolFileParser::selectDriver(const char*) {
     u32 offset = this->archiveIndex * sizeof(GolFileSource);
-    this->driver = *(ParrotDriver**)(offset + (u32)D_800763F8);
+    this->driver = *(GolStreamBufferView**)(offset + (u32)gGolStreamArchives);
 }
 
 void GolFileParser::ioError(s32 err) {
     if (this->path != NULL) {
-        s32 total = strlen(this->path) + strlen(D_80076640) + strlen(GolStream::errorMessage(err));
+        s32 total = strlen(this->path) + strlen(gIoErrorFormat) + strlen(GolStream::errorMessage(err));
         this->readBuf[0] = 0;
         if (total < 0xFF) {
-            sprintf((char*)this->readBuf, D_80076640, this->path);
+            sprintf((char*)this->readBuf, gIoErrorFormat, this->path);
         }
         strcat((char*)this->readBuf, GolStream::errorMessage(err));
     }
@@ -284,7 +284,7 @@ const char* GolFileParser::errorMessage(s32 code) {
     if (code >= 0x14) {
         __assert(D_80004C10, 0, 0, 0);
     }
-    return D_80076644[code];
+    return gParseErrorMessages[code];
 }
 
 s32 GolFileParser::close() {
@@ -324,7 +324,7 @@ GolFileParser::GolFileParser() {
     this->init();
 }
 
-u8* GolFileParser::func_8004698C() {
+u8* GolFileParser::getString() {
     return this->stringValue;
 }
 
@@ -353,12 +353,12 @@ char* GolFileParser::getPath() {
     return this->path;
 }
 
-u8* GolFileParser::func_800469DC() {
+u8* GolFileParser::readString() {
     this->nextToken();
     return this->stringValue;
 }
 
-u8* GolFileParser::func_80046A14() {
+u8* GolFileParser::readName() {
     this->nextToken();
     return this->stringValue;
 }

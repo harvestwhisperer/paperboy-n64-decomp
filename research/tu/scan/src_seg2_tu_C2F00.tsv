@@ -1,93 +1,93 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800FAB20	func_800FAB20	324					0	0		start
-800FAC64	func_800FAC64	588	0	0	-	-	3	0		no
-800FAEB0	func_800FAEB0	316	1	1	align	-	0	0		ro-no
-800FAFEC	func_800FAFEC	560	0	0	align	-	0	0		no
-800FB21C	func_800FB21C	324	0	0	align	-	1	0		no
-800FB360	func_800FB360	516	1	1	shared _vt.12Unk_800B9300	-	2	0		ro-no
-800FB564	func_800FB564	280	0	0	shared _vt.12Unk_800B9300	-	0	0		no
-800FB67C	func_800FB67C	596	0	0	shared _vt.12Unk_800B9300	-	0	0		no
-800FB8D0	func_800FB8D0	452	1	1	shared _vt.12Unk_800B9300	-	0	0		ro-no
-800FBA94	func_800FBA94	13672	0	0	shared _vt.12Unk_800B9300	-	19	0		no
-800FEFFC	func_800FEFFC	656	0	0	shared D_800B8FA0	-	1	0		no
-800FF28C	func_800FF28C	424	0	0	shared D_800B8FA0	-	0	0		no
-800FF434	func_800FF434	416	0	0	shared D_800B8FA0	-	0	0		no
-800FF5D4	func_800FF5D4	408	0	0	shared D_800B8FA0	-	0	0		no
-800FF76C	func_800FF76C	348	0	0	shared D_800B8FA0	-	0	0		no
-800FF8C8	func_800FF8C8	344	0	0	shared D_800B8FA0	-	0	0		no
-800FFA20	func_800FFA20	344	1	1	shared D_800B8FA0	-	0	0		ro-no
-800FFB78	func_800FFB78	380	0	0	shared D_800B8FA0	-	0	0		no
-800FFCF4	func_800FFCF4	624	0	0	shared D_800B8FA0	-	0	0		no
-800FFF64	func_800FFF64	996	0	0	shared D_800B8FA0	-	0	0		no
-80100348	func_80100348	200	0	0	shared D_800B8FA0	-	0	0		no
-80100410	func_80100410	200	1	1	shared D_800B8FA0	-	0	0		ro-no
-801004D8	func_801004D8	532	0	0	shared D_800B8FA0	-	2	0		no
-801006EC	func_801006EC	244	0	0	shared D_800B8FA0	-	0	0		no
-801007E0	func_801007E0	44	1	1	shared D_800B8FA0	-	0	0		ro-no
-8010080C	func_8010080C	108	0	0	shared D_800B8FA0	-	0	0		no
-80100878	func_80100878	168	0	0	shared D_800B8FA0	-	0	0		no
-80100920	func_80100920	204	1	1	shared D_800B8FA0	-	0	0		ro-no
-801009EC	func_801009EC	256	0	0	shared D_800B8FA0	-	2	0		no
-80100AEC	func_80100AEC	12	0	0	shared _vt.12Unk_800B9300	-	0	0		no
-80100AF8	func_80100AF8	80	0	0	shared _vt.12Unk_800B9300	-	0	0		no
-80100B48	func_80100B48	32	0	0	shared _vt.12Unk_800B9300	-	0	0		no
-80100B68	func_80100B68	76	0	0	shared _vt.12Unk_800B9300	-	0	0		no
-80100BB4	func_80100BB4	84	0	0	shared _vt.12Unk_800B9300	-	0	0		no
-80100C08	func_80100C08	56	0	0	shared _vt.12Unk_800B9300	-	0	0		no
-80100C40	func_80100C40	164	1	1	shared _vt.12Unk_800B9300	-	1	0		ro-no
-80100CE4	func_80100CE4	152	0	0	shared _vt.12Unk_800B9300	-	0	0		no
-80100D7C	func_80100D7C	60	0	0	shared _vt.12Unk_800B9300	-	0	0		no
-80100DB8	func_80100DB8	12	0	0	shared _vt.12Unk_800B9300	-	0	0		no
-80100DC4	func_80100DC4	140	0	0	shared _vt.12Unk_800B9300	-	0	0		no
-80100E50	func_80100E50	104	1	1	shared _vt.12Unk_800B9300	-	1	0		ro-no
-80100EB8	func_80100EB8	120	0	0	shared _vt.12Unk_800B9300	-	0	0		no
-80100F30	func_80100F30	8	1	1	shared _vt.12Unk_800B9300	-	0	0		ro-no
-80100F38	func_80100F38	8	0	0	shared _vt.12Unk_800B9300	-	0	0		no
-80100F40	func_80100F40	56	1	1	shared _vt.12Unk_800B9300	-	0	0		ro-no
-80100F78	func_80100F78	120	0	0	shared _vt.12Unk_800B9300	-	0	0		no
-80100FF0	func_80100FF0	64	1	1	shared _vt.12Unk_800B9300	-	0	0		ro-no
-80101030	func_80101030	72	1	1	shared _vt.12Unk_800B9300	-	0	0		ro-no
-80101078	func_80101078	40	0	0	shared _vt.12Unk_800B9300	-	0	0		no
-801010A0	func_801010A0	140	1	1	shared _vt.12Unk_800B9300	-	0	0		ro-no
-8010112C	func_8010112C	308	0	0	shared _vt.12Unk_800B9300	-	1	0		no
-80101260	func_80101260	200	1	1	shared _vt.12Unk_800B9300	-	0	0		ro-no
-80101328	func_80101328	240	0	0	shared _vt.12Unk_800B9300	-	0	0		no
-80101418	func_80101418	156	0	0	shared _vt.12Unk_800B9300	-	0	0		no
-801014B4	func_801014B4	188	0	0	shared _vt.12Unk_800B9300	-	0	0		no
-80101570	func_80101570	116	1	1	shared _vt.12Unk_800B9300	-	0	0		ro-no
-801015E4	func_801015E4	76	0	0	shared _vt.12Unk_800B9300	-	0	0		no
-80101630	func_80101630	128	1	1	shared _vt.12Unk_800B9300	-	0	0		ro-no
-801016B0	func_801016B0	188	1	1	shared _vt.12Unk_800B9300	-	3	0		ro-no
-8010176C	func_8010176C	64	0	0	shared _vt.12Unk_800B9300	-	0	0		no
-801017AC	func_801017AC	108	0	0	shared _vt.12Unk_800B9300	-	0	0		no
-80101818	func_80101818	32	0	0	shared _vt.12Unk_800B9300	-	0	0		no
-80101838	func_80101838	36	0	0	shared _vt.12Unk_800B9300	-	0	0		no
-8010185C	func_8010185C	88	0	0	shared _vt.12Unk_800B9300	-	0	0		no
-801018B4	func_801018B4	132	0	0	shared _vt.12Unk_800B9300	-	0	0		no
-80101938	func_80101938	100	0	0	shared _vt.12Unk_800B9300	-	0	0		no
-8010199C	func_8010199C	80	0	0	shared _vt.12Unk_800B9300	-	0	0		no
-801019EC	func_801019EC	28	0	0	shared _vt.12Unk_800B9300	-	0	0		no
-80101A08	func_80101A08	40	0	0	shared _vt.12Unk_800B9300	-	0	0		no
-80101A30	func_80101A30	28	1	1	shared _vt.12Unk_800B9300	-	0	0		ro-no
-80101A4C	func_80101A4C	156	0	0	shared _vt.12Unk_800B9300	-	0	0		no
-80101AE8	func_80101AE8	216	0	0	shared _vt.12Unk_800B9300	-	0	0		no
-80101BC0	func_80101BC0	92	1	1	shared _vt.12Unk_800B9300	-	0	0		ro-no
-80101C1C	func_80101C1C	40	0	0	shared _vt.12Unk_800B9300	-	0	0		no
-80101C44	func_80101C44	52	0	0	shared _vt.12Unk_800B9300	-	0	0		no
-80101C78	func_80101C78	24	0	0	shared _vt.12Unk_800B9300	-	1	0		no
-80101C90	func_80101C90	200	1	1	shared _vt.12Unk_800B9300	-	0	0		ro-no
-80101D58	func_80101D58	132	0	0	shared _vt.12Unk_800B9300	-	0	0		no
-80101DDC	_._12Unk_800B9300	36	0	0	shared _vt.12Unk_800B9300	-	1	0		no
-80101E00	func_80101E00	204	1	1	shared _vt.12Unk_800B9300	-	3	0		ro-no
-80101ECC	func_80101ECC	8	0	0	-	-	0	0		no
-80101ED4	func_80101ED4	12	0	0	-	-	0	0		no
-80101EE0	func_80101EE0	12	1	1	-	-	0	0		open
-80101EEC	func_80101EEC	12	0	0	-	-	0	0		no
-80101EF8	func_80101EF8	12	0	0	-	-	0	0		no
-80101F04	func_80101F04	12	0	0	-	-	0	0		no
-80101F10	func_80101F10	12	1	1	-	-	0	0		open
-80101F1C	func_80101F1C	12	0	0	-	-	0	0		no
-80101F28	func_80101F28	16	0	0	-	-	0	0		no
-80101F38	func_80101F38	8	0	0	-	-	0	0		no
-80101F40	func_80101F40	12	1	1	-	-	0	0		open
-80101F4C	func_80101F4C		0	0	-	-	0	0		no
+800FAB20	Script_GetQuadrant	324					0	0		start
+800FAC64	Script_InterceptDir	588	0	0	-	-	3	0		no
+800FAEB0	startObject__14ScriptedObject	316	1	1	align	-	0	0		ro-no
+800FAFEC	setupScript__14ScriptedObject	560	0	0	align	-	0	0		no
+800FB21C	release__14ScriptedObject	324	0	0	align	-	1	0		no
+800FB360	advance__14ScriptedObjectl	516	1	1	shared _vt.14ScriptedObject	-	2	0		ro-no
+800FB564	checkRegions__14ScriptedObject	280	0	0	shared _vt.14ScriptedObject	-	0	0		no
+800FB67C	sendNear__14ScriptedObject	596	0	0	shared _vt.14ScriptedObject	-	0	0		no
+800FB8D0	handleEvent__14ScriptedObjectl	452	1	1	shared _vt.14ScriptedObject	-	0	0		ro-no
+800FBA94	interpret__14ScriptedObjectPUc	13672	0	0	shared _vt.14ScriptedObject	-	19	0		no
+800FEFFC	enterBehavior__14ScriptedObjectUc	656	0	0	shared D_800B8FA0	-	1	0		no
+800FF28C	nearestInGroupTo__14ScriptedObjectUlG5Vec3f	424	0	0	shared D_800B8FA0	-	0	0		no
+800FF434	nearestInGroup__14ScriptedObjectUl	416	0	0	shared D_800B8FA0	-	0	0		no
+800FF5D4	farthestInGroup__14ScriptedObjectUl	408	0	0	shared D_800B8FA0	-	0	0		no
+800FF76C	farthestPathPoint__14ScriptedObjectUl	348	0	0	shared D_800B8FA0	-	0	0		no
+800FF8C8	nearestRegionPoint__14ScriptedObjectUl	344	0	0	shared D_800B8FA0	-	0	0		no
+800FFA20	farthestRegionPoint__14ScriptedObjectUl	344	1	1	shared D_800B8FA0	-	0	0		ro-no
+800FFB78	randomRegionPoint__14ScriptedObjectUl	380	0	0	shared D_800B8FA0	-	0	0		no
+800FFCF4	perform__14ScriptedObjectlUc	624	0	0	shared D_800B8FA0	-	0	0		no
+800FFF64	shoot__14ScriptedObjectP5Vec3fT1PCc	996	0	0	shared D_800B8FA0	-	0	0		no
+80100348	nextAnim__14ScriptedObject	200	0	0	shared D_800B8FA0	-	0	0		no
+80100410	prevAnim__14ScriptedObject	200	1	1	shared D_800B8FA0	-	0	0		ro-no
+801004D8	bounce__14ScriptedObjectP10GameObjectf	532	0	0	shared D_800B8FA0	-	2	0		no
+801006EC	applyHouseMaterials__14ScriptedObject	244	0	0	shared D_800B8FA0	-	0	0		no
+801007E0	setVarAt__14ScriptedObjectUll	44	1	1	shared D_800B8FA0	-	0	0		ro-no
+8010080C	render__14ScriptedObject	108	0	0	shared D_800B8FA0	-	0	0		no
+80100878	setPose__14ScriptedObjectUcUc	168	0	0	shared D_800B8FA0	-	0	0		no
+80100920	scaleParts__14ScriptedObjectf	204	1	1	shared D_800B8FA0	-	0	0		ro-no
+801009EC	addScore__14ScriptedObjectl	256	0	0	shared D_800B8FA0	-	2	0		no
+80100AEC	getTargetObject__14ScriptedObject	12	0	0	shared _vt.14ScriptedObject	-	0	0		no
+80100AF8	setTargetObject__14ScriptedObjectP14ScriptedObject	80	0	0	shared _vt.14ScriptedObject	-	0	0		no
+80100B48	setTargetPoint__14ScriptedObjectP5Vec3f	32	0	0	shared _vt.14ScriptedObject	-	0	0		no
+80100B68	getTargetCenter__14ScriptedObjectP5Vec3f	76	0	0	shared _vt.14ScriptedObject	-	0	0		no
+80100BB4	getTargetPos__14ScriptedObjectP5Vec3f	84	0	0	shared _vt.14ScriptedObject	-	0	0		no
+80100C08	isInRegion__14ScriptedObjectP6Region	56	0	0	shared _vt.14ScriptedObject	-	0	0		no
+80100C40	unfreeze__14ScriptedObject	164	1	1	shared _vt.14ScriptedObject	-	1	0		ro-no
+80100CE4	freeze__14ScriptedObjectlf	152	0	0	shared _vt.14ScriptedObject	-	0	0		no
+80100D7C	remove__14ScriptedObject	60	0	0	shared _vt.14ScriptedObject	-	0	0		no
+80100DB8	getHouse__14ScriptedObject	12	0	0	shared _vt.14ScriptedObject	-	0	0		no
+80100DC4	setHouse__14ScriptedObjectP5House	140	0	0	shared _vt.14ScriptedObject	-	0	0		no
+80100E50	custom__14ScriptedObjectUc	104	1	1	shared _vt.14ScriptedObject	-	1	0		ro-no
+80100EB8	makeGroups__14ScriptedObject	120	0	0	shared _vt.14ScriptedObject	-	0	0		no
+80100F30	setGroupCount__14ScriptedObjectUl	8	1	1	shared _vt.14ScriptedObject	-	0	0		ro-no
+80100F38	setGroups__14ScriptedObjectP11ObjectGroup	8	0	0	shared _vt.14ScriptedObject	-	0	0		no
+80100F40	freeGroups__14ScriptedObject	56	1	1	shared _vt.14ScriptedObject	-	0	0		ro-no
+80100F78	findScriptEffect__14ScriptedObjectSc	120	0	0	shared _vt.14ScriptedObject	-	0	0		no
+80100FF0	getVar__14ScriptedObjectl	64	1	1	shared _vt.14ScriptedObject	-	0	0		ro-no
+80101030	setVar__14ScriptedObjectll	72	1	1	shared _vt.14ScriptedObject	-	0	0		ro-no
+80101078	hasVar__14ScriptedObjectl	40	0	0	shared _vt.14ScriptedObject	-	0	0		no
+801010A0	regionCenter__14ScriptedObjectUl	140	1	1	shared _vt.14ScriptedObject	-	0	0		ro-no
+8010112C	nearestPathPointIndex__14ScriptedObjectUlP5Vec3f	308	0	0	shared _vt.14ScriptedObject	-	1	0		no
+80101260	nearestPathPoint__14ScriptedObjectUl	200	1	1	shared _vt.14ScriptedObject	-	0	0		ro-no
+80101328	randomPathPoint__14ScriptedObjectUl	240	0	0	shared _vt.14ScriptedObject	-	0	0		no
+80101418	pathPoint__14ScriptedObjectUlUl	156	0	0	shared _vt.14ScriptedObject	-	0	0		no
+801014B4	randomInGroup__14ScriptedObjectUl	188	0	0	shared _vt.14ScriptedObject	-	0	0		no
+80101570	groupMember__14ScriptedObjectUlUl	116	1	1	shared _vt.14ScriptedObject	-	0	0		ro-no
+801015E4	readString__14ScriptedObjectPPc	76	0	0	shared _vt.14ScriptedObject	-	0	0		no
+80101630	readArg__14ScriptedObjectPPUcPUc	128	1	1	shared _vt.14ScriptedObject	-	0	0		ro-no
+801016B0	setAnimDelay__14ScriptedObjectUl	188	1	1	shared _vt.14ScriptedObject	-	3	0		ro-no
+8010176C	runCommands__14ScriptedObjectP14CompiledScript	64	0	0	shared _vt.14ScriptedObject	-	0	0		no
+801017AC	getMass__14ScriptedObject	108	0	0	shared _vt.14ScriptedObject	-	0	0		no
+80101818	setMotion__14ScriptedObjectP5Vec3ff	32	0	0	shared _vt.14ScriptedObject	-	0	0		no
+80101838	getMotion__14ScriptedObjectP5Vec3fPf	36	0	0	shared _vt.14ScriptedObject	-	0	0		no
+8010185C	handlesEvent__14ScriptedObjectlUc	88	0	0	shared _vt.14ScriptedObject	-	0	0		no
+801018B4	signal__14ScriptedObjectl	132	0	0	shared _vt.14ScriptedObject	-	0	0		no
+80101938	onMessage__14ScriptedObjectG15DispatchMessage	100	0	0	shared _vt.14ScriptedObject	-	0	0		no
+8010199C	deactivate__14ScriptedObject	80	0	0	shared _vt.14ScriptedObject	-	0	0		no
+801019EC	sleep__14ScriptedObject	28	0	0	shared _vt.14ScriptedObject	-	0	0		no
+80101A08	activate__14ScriptedObject	40	0	0	shared _vt.14ScriptedObject	-	0	0		no
+80101A30	wake__14ScriptedObject	28	1	1	shared _vt.14ScriptedObject	-	0	0		ro-no
+80101A4C	findNearGroups__14ScriptedObject	156	0	0	shared _vt.14ScriptedObject	-	0	0		no
+80101AE8	makeMotionStates__14ScriptedObjectUlPUc	216	0	0	shared _vt.14ScriptedObject	-	0	0		no
+80101BC0	init__14ScriptedObject	92	1	1	shared _vt.14ScriptedObject	-	0	0		ro-no
+80101C1C	deleteScript__14ScriptedObject	40	0	0	shared _vt.14ScriptedObject	-	0	0		no
+80101C44	newScript__14ScriptedObject	52	0	0	shared _vt.14ScriptedObject	-	0	0		no
+80101C78	reset__14ScriptedObject	24	0	0	shared _vt.14ScriptedObject	-	1	0		no
+80101C90	Script_IsOnSide	200	1	1	shared _vt.14ScriptedObject	-	0	0		ro-no
+80101D58	Script_IsAhead	132	0	0	shared _vt.14ScriptedObject	-	0	0		no
+80101DDC	_._14ScriptedObject	36	0	0	shared _vt.14ScriptedObject	-	1	0		no
+80101E00	__14ScriptedObject	204	1	1	shared _vt.14ScriptedObject	-	3	0		ro-no
+80101ECC	setAnimSpeed__14ScriptedObjectf	8	0	0	-	-	0	0		no
+80101ED4	getAnimSpeed__14ScriptedObject	12	0	0	-	-	0	0		no
+80101EE0	getState__14ScriptedObject	12	1	1	-	-	0	0		open
+80101EEC	getPathIndex__14ScriptedObject	12	0	0	-	-	0	0		no
+80101EF8	getRegionIndex__14ScriptedObject	12	0	0	-	-	0	0		no
+80101F04	getGroupCount__14ScriptedObject	12	0	0	-	-	0	0		no
+80101F10	getGroups__14ScriptedObject	12	1	1	-	-	0	0		open
+80101F1C	getScript__14ScriptedObject	12	0	0	-	-	0	0		no
+80101F28	isAwake__14ScriptedObject	16	0	0	-	-	0	0		no
+80101F38	setScript__14ScriptedObjectP14ObjectBehavior	8	0	0	-	-	0	0		no
+80101F40	targetObject__14ScriptedObject	12	1	1	-	-	0	0		open
+80101F4C	setOdb__14ScriptedObjectP7OdbFile		0	0	-	-	0	0		no

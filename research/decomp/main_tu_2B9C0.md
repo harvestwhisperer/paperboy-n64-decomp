@@ -4,7 +4,7 @@
 - Purpose: `GolTransform` (Lego Racers name, tentative; paperboy-n64
   `src/camera/gol_transform.cpp`), the concrete transform node: a local 3×4 matrix (rows at
   0x10/0x20/0x30, translation at 0x40) and a world 4×4 (0x50..0x8C) that `vfunc1`/
-  `func_8002B1D0` (scaled) recompute and push down the child tree (`func_8002B3B0`, recursive,
+  `updateWorldScaled__12GolTransformf` (scaled) recompute and push down the child tree (`updateFromParent__12GolTransformP12GolTransform`, recursive,
   `mat4_mul` = 4×4 product). Implements `GolTransformBase`'s 19 pure virtuals.
 - Data owned: `.rodata` `_vt.12GolTransform`, then three literals (`2.0f`, `1.0f`, `1.0f`;
   scope `literal`), then junk (`pad/main_800028FC`).
@@ -12,23 +12,23 @@
 - Versions: identical.
 - Emission: the vtable precedes the literals of `vfunc12` and the constructor, so the first
   nine bodies (`vfunc3`…`vfunc13`) are ordinary and the rest `inline` in reverse ROM order.
-  `func_8002B3B0` is then defined before `vfunc1` and `func_8002B1D0`, and the compiler
+  `updateFromParent__12GolTransformP12GolTransform` is then defined before `vfunc1` and `updateWorldScaled__12GolTransformf`, and the compiler
   inlines it once into each: their source is a plain loop calling it per child (paperboy-n64
   wrote the inlined level out by hand and kept `vfunc1`, `vfunc12` and the vtable as asm).
 
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `func_8002ADC0` | `vfunc3`: world point → local | vtable | matching | |
-| `func_8002AF2C` | `vfunc19`: copies another transform's local matrix | vtable | matching | |
-| `func_8002AF90` | `vfunc6`: rotation → quaternion (`mat3_to_quat`) | vtable | matching | |
-| `func_8002AFF4`…`func_8002B0A0` | `vfunc18`…`vfunc13`: translation set/get, squared distance, row getters | vtable | matching | |
-| `func_8002B0BC` | `vfunc12`: quaternion → rotation | vtable | matching | |
-| `func_8002B1D0` | scaled world matrix, then children | | matching | |
-| `func_8002B2CC` | `vfunc1`: world matrix, then children | vtable | matching | |
-| `func_8002B3B0` | child's world = local × parent's world, recursively | | matching | |
-| `func_8002B408`…`func_8002B590` | `vfunc5`/`vfunc4`/`vfunc2`: vector and point transforms | vtable | matching | |
-| `func_8002B684`, `func_8002B7C8` | `vfunc11`/`vfunc10`: rotation from two vectors (`vec3_normalize` normalize) | vtable | matching | |
-| `func_8002B8FC`…`func_8002B964` | `vfunc9`/`vfunc8`/`vfunc7`: row getters | vtable | matching | |
+| `inverseTransformPoint__12GolTransformPfT1` | `vfunc3`: world point → local | vtable | matching | |
+| `copyFrom__12GolTransformP16GolTransformBase` | `vfunc19`: copies another transform's local matrix | vtable | matching | |
+| `getRotation__12GolTransformPf` | `vfunc6`: rotation → quaternion (`mat3_to_quat`) | vtable | matching | |
+| `setPosition__12GolTransformPf`…`getRight__12GolTransformPf` | `vfunc18`…`vfunc13`: translation set/get, squared distance, row getters | vtable | matching | |
+| `setRotation__12GolTransformPf` | `vfunc12`: quaternion → rotation | vtable | matching | |
+| `updateWorldScaled__12GolTransformf` | scaled world matrix, then children | | matching | |
+| `updateWorld__12GolTransform` | `vfunc1`: world matrix, then children | vtable | matching | |
+| `updateFromParent__12GolTransformP12GolTransform` | child's world = local × parent's world, recursively | | matching | |
+| `inverseTransformVector__12GolTransformPfT1`…`transformPoint__12GolTransformPfT1` | `vfunc5`/`vfunc4`/`vfunc2`: vector and point transforms | vtable | matching | |
+| `setRightForward__12GolTransformPfT1`, `setForwardUp__12GolTransformPfT1` | `vfunc11`/`vfunc10`: rotation from two vectors (`vec3_normalize` normalize) | vtable | matching | |
+| `getRightForward__12GolTransformPfT1`…`getAxes__12GolTransformPfN21` | `vfunc9`/`vfunc8`/`vfunc7`: row getters | vtable | matching | |
 | `__12GolTransform` | constructor: identity | | matching | |
-| `func_8002BA6C`…`func_8002BA90` | world translation, world and local matrix pointers | | matching | |
+| `getWorldPosition__12GolTransformPf`…`getLocalMatrix__12GolTransform` | world translation, world and local matrix pointers | | matching | |

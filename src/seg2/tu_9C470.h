@@ -3,15 +3,15 @@
 
 #include "common.h"
 #include "types/vector.h"
-#include "types/unk_800D4674.h"
+#include "types/camera_rig.h"
 
-class Unk_800B9300;
-struct Unk_800F79A8;
+class ScriptedObject;
+struct Route;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern Unk_800D4674* D_80127670;
+extern CameraRig* gCameraRig;
 #ifdef __cplusplus
 }
 #endif

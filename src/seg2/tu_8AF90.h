@@ -4,7 +4,7 @@
 #include "common.h"
 
 extern "C" {
-void func_800C2BB0(const char* path);
+void Edb_Read(const char* path);
 }
 
 #endif

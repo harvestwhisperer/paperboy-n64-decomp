@@ -8,7 +8,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern Unk_8004DDA0* D_80076D80;
+extern SfxRegistry* gSfxRegistry;
 #ifdef __cplusplus
 }
 #endif

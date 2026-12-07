@@ -1,74 +1,74 @@
 # src/seg3/tu_10B520  us rom 10B520-10F9E0  vram 801431F0-801476B0  67 functions
 # rodata: 30 labels 8012CB70-8012D000
 # data: 1 labels 80148350-80148360
-# table _vt.12Unk_80003AD8 (tu_3C030, 22 ptrs): func_80143520 func_801452C0 func_801431F0 func_801468C0  + elsewhere tu_3C030:18
+# table _vt.8N64Scene (tu_3C030, 22 ptrs): freeDescription__5World allocObjects__5World load__5WorldP15GolRenderDevicePCclf setLoadTextureImages__5Worldl  + elsewhere tu_3C030:18
 # table D_8012CE90 (tu_10B520, 21 ptrs): func_80147398  + elsewhere tu_40CC0:5 tu_43DD0:8 tu_46B40:1 tu_49630:6
-# table _vt.12Unk_8012CF40 (tu_10B520, 22 ptrs): func_80143520 func_801452C0 _._12Unk_8012CF40 func_801431F0 func_801437B4 func_801468C0  + elsewhere tu_109C0:16
+# table _vt.5World (tu_10B520, 22 ptrs): freeDescription__5World allocObjects__5World _._5World load__5WorldP15GolRenderDevicePCclf release__5World setLoadTextureImages__5Worldl  + elsewhere tu_109C0:16
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_801431F0 | 801431F0 | 0x330 | - | - | tbl:_vt.12Unk_80003AD8 tbl:_vt.12Unk_8012CF40 | func_801439C4 func_80143E14 func_8014434C func_8014470C func_801449A4 func_80144BEC func_80144FA0 func_80145110 func_801455C8 func_80146C50 func_80146CF0 func_80146D90 func_80146E30 func_80146ED0 func_80146F70 func_80147010 func_801470B0 func_80147150 | tu_40D10 tu_46B40 tu_4BF70 | 4: .wdb ||  | - | - | -
-ro-no ro:shared D_8012CB70 da:- | func_80143520 | 80143520 | 0x294 | - | - | tbl:_vt.12Unk_80003AD8 tbl:_vt.12Unk_8012CF40 | - | _op_vdel | 0 | - | - | -
-no | func_801437B4 | 801437B4 | 0x210 | - | _._12Unk_8012CF40 | tbl:_vt.12Unk_8012CF40 tu_3C030:1 | - | _op_vdel tu_25690 | 1 | - | - | -
-no | func_801439C4 | 801439C4 | 0x450 | - | func_801431F0 | - | func_80146B94 | _op_vnew libc tu_46B40 | 3 | - | - | -
-no | func_80143E14 | 80143E14 | 0x538 | - | func_801431F0 | - | func_80146B94 | _op_vnew libc tu_46B40 | 4 | - | - | -
-no | func_8014434C | 8014434C | 0x3C0 | - | func_801431F0 | - | func_80146B94 | _op_vnew libc tu_46B40 | 3 | - | - | -
-no | func_8014470C | 8014470C | 0x298 | - | func_801431F0 | - | - | _op_vnew libc tu_46B40 | 1 | - | - | -
-no | func_801449A4 | 801449A4 | 0x248 | - | func_801431F0 | - | - | _op_vnew libc tu_46B40 | 2 | - | - | -
-no | func_80144BEC | 80144BEC | 0x3B4 | - | func_801431F0 | - | - | _op_vnew libc tu_46B40 | 5 | - | - | -
-ro-no ro:shared D_8012CB70 da:- | func_80144FA0 | 80144FA0 | 0x170 | - | func_801431F0 | - | - | _op_vnew libc tu_46B40 | 0 | - | - | -
-ro-no ro:shared D_8012CB70 da:- | func_80145110 | 80145110 | 0x1B0 | - | func_801431F0 | - | - | _op_vnew libc tu_46B40 | 0 | - | - | -
-ro-no ro:shared D_8012CB70 da:- | func_801452C0 | 801452C0 | 0x308 | - | - | tbl:_vt.12Unk_80003AD8 tbl:_vt.12Unk_8012CF40 | - | _op_vnew tu_10F9E0 tu_1F7F0 tu_24A30 tu_4BF70 tu_E5930 tu_E5AB0 tu_E7550 tu_E9740 | 1 | -; shared 1 | - | -
-no | func_801455C8 | 801455C8 | 0xDC0 | - | func_801431F0 | - | func_80146388 | tu_10F9E0 tu_110160 tu_1F7F0 tu_24A30 tu_25690 tu_E5AB0 tu_E9740 | 6 | - | - | -
-no | func_80146388 | 80146388 | 0x1CC | - | func_801455C8 | - | - | tu_146D0 tu_1F7F0 tu_25690 | 0 | - | - | -
-no | func_80146554 | 80146554 | 0x148 | - | - | - | - | tu_10FA40 tu_146D0 | 0 | - | - | -
-no | func_8014669C | 8014669C | 0x224 | - | - | - | - | tu_11B40 tu_22520 tu_23450 tu_E5930 tu_EA5D0 tu_ECC20 | 0 | - | - | -
-ro-no ro:shared D_8012CB70 da:- | func_801468C0 | 801468C0 | 0x1C | - | - | tbl:_vt.12Unk_80003AD8 tbl:_vt.12Unk_8012CF40 | - | tu_29290 | 0 | - | - | -
-no | func_801468DC | 801468DC | 0xC | - | - | tu_885D0:1 | - | - | 0 | -; shared 1 | - | -
-no | func_801468E8 | 801468E8 | 0x78 | - | - | tu_10A650:1 | - | tu_146D0 | 0 | - | - | -
-ro-no ro:shared D_8012CB70 da:- | func_80146960 | 80146960 | 0xB0 | - | - | - | - | - | 0 | - | - | -
-ro-no ro:shared D_8012CB70 da:- | func_80146A10 | 80146A10 | 0xB4 | - | - | tu_3C030:1 | - | tu_110160 | 1 | - | - | -
-no | func_80146AC4 | 80146AC4 | 0xD0 | - | - | - | - | tu_110160 | 0 | - | - | -
-no | func_80146B94 | 80146B94 | 0xBC | - | func_801439C4 func_80143E14 func_8014434C | - | - | _op_vnew tu_46B40 | 0 | - | - | -
-ro-no ro:shared D_8012CE90 da:- | func_80146C50 | 80146C50 | 0xA0 | - | func_801431F0 | - | - | _op_vnew libc tu_46B40 | 0 | - | - | -
-ro-no ro:shared D_8012CE90 da:- | func_80146CF0 | 80146CF0 | 0xA0 | - | func_801431F0 | - | - | _op_vnew libc tu_46B40 | 0 | - | - | -
-ro-no ro:shared D_8012CE90 da:- | func_80146D90 | 80146D90 | 0xA0 | - | func_801431F0 | - | - | _op_vnew libc tu_46B40 | 0 | - | - | -
-ro-no ro:shared D_8012CE90 da:- | func_80146E30 | 80146E30 | 0xA0 | - | func_801431F0 | - | - | _op_vnew libc tu_46B40 | 0 | - | - | -
-ro-no ro:shared D_8012CE90 da:- | func_80146ED0 | 80146ED0 | 0xA0 | - | func_801431F0 | - | - | _op_vnew libc tu_46B40 | 0 | - | - | -
-ro-no ro:shared D_8012CE90 da:- | func_80146F70 | 80146F70 | 0xA0 | - | func_801431F0 | - | - | _op_vnew libc tu_46B40 | 0 | - | - | -
-ro-no ro:shared D_8012CE90 da:- | func_80147010 | 80147010 | 0xA0 | - | func_801431F0 | - | - | _op_vnew libc tu_46B40 | 0 | - | - | -
-ro-no ro:shared D_8012CE90 da:- | func_801470B0 | 801470B0 | 0xA0 | - | func_801431F0 | - | - | _op_vnew libc tu_46B40 | 0 | - | - | -
-ro-no ro:shared D_8012CE90 da:- | func_80147150 | 80147150 | 0xA0 | - | func_801431F0 | - | - | _op_vnew libc tu_46B40 | 0 | - | - | -
-ro-no ro:shared D_8012CE90 da:- | _._12Unk_8012CF40 | 801471F0 | 0x8C | - | - | tbl:_vt.12Unk_8012CF40 tu_3C030:1 | func_801437B4 | tu_25690 tu_4BF70 | 1 | - | - | -
-no | func_8014727C | 8014727C | 0xBC | - | __12Unk_8012CF40 | - | - | - | 1 | - | - | -
-no | __12Unk_8012CF40 | 80147338 | 0x60 | - | - | tu_3C030:1 | func_8014727C | tu_25690 | 1 | - | - | -
+START | load__5WorldP15GolRenderDevicePCclf | 801431F0 | 0x330 | - | - | tbl:_vt.8N64Scene tbl:_vt.5World | readEntities__5WorldP13GolFileParser readAnimEntities__5WorldP13GolFileParser readBspModels__5WorldP13GolFileParser readBoundedEntities__5WorldP13GolFileParser readBillboards__5WorldP13GolFileParser readCameras__5WorldP13GolFileParser readAmbientLights__5WorldP13GolFileParser readDirectionalLights__5WorldP13GolFileParser build__5World readMafNames__5WorldP13GolFileParser readBoundsNames__5WorldP13GolFileParser readBspTreeNames__5WorldP13GolFileParser readSkeletonNames__5WorldP13GolFileParser readMaterialTableNames__5WorldP13GolFileParser readModelNames__5WorldP13GolFileParser readAnimSetNames__5WorldP13GolFileParser readMaterialSetNames__5WorldP13GolFileParser readTextureNames__5WorldP13GolFileParser | tu_40D10 tu_46B40 tu_4BF70 | 4: .wdb ||  | - | - | -
+ro-no ro:shared D_8012CB70 da:- | freeDescription__5World | 80143520 | 0x294 | - | - | tbl:_vt.8N64Scene tbl:_vt.5World | - | _op_vdel | 0 | - | - | -
+no | release__5World | 801437B4 | 0x210 | - | _._5World | tbl:_vt.5World tu_3C030:1 | - | _op_vdel tu_25690 | 1 | - | - | -
+no | readEntities__5WorldP13GolFileParser | 801439C4 | 0x450 | - | load__5WorldP15GolRenderDevicePCclf | - | readBindings__5WorldP13GolFileParserPP13World_BindingPUl | _op_vnew libc tu_46B40 | 3 | - | - | -
+no | readAnimEntities__5WorldP13GolFileParser | 80143E14 | 0x538 | - | load__5WorldP15GolRenderDevicePCclf | - | readBindings__5WorldP13GolFileParserPP13World_BindingPUl | _op_vnew libc tu_46B40 | 4 | - | - | -
+no | readBspModels__5WorldP13GolFileParser | 8014434C | 0x3C0 | - | load__5WorldP15GolRenderDevicePCclf | - | readBindings__5WorldP13GolFileParserPP13World_BindingPUl | _op_vnew libc tu_46B40 | 3 | - | - | -
+no | readBoundedEntities__5WorldP13GolFileParser | 8014470C | 0x298 | - | load__5WorldP15GolRenderDevicePCclf | - | - | _op_vnew libc tu_46B40 | 1 | - | - | -
+no | readBillboards__5WorldP13GolFileParser | 801449A4 | 0x248 | - | load__5WorldP15GolRenderDevicePCclf | - | - | _op_vnew libc tu_46B40 | 2 | - | - | -
+no | readCameras__5WorldP13GolFileParser | 80144BEC | 0x3B4 | - | load__5WorldP15GolRenderDevicePCclf | - | - | _op_vnew libc tu_46B40 | 5 | - | - | -
+ro-no ro:shared D_8012CB70 da:- | readAmbientLights__5WorldP13GolFileParser | 80144FA0 | 0x170 | - | load__5WorldP15GolRenderDevicePCclf | - | - | _op_vnew libc tu_46B40 | 0 | - | - | -
+ro-no ro:shared D_8012CB70 da:- | readDirectionalLights__5WorldP13GolFileParser | 80145110 | 0x1B0 | - | load__5WorldP15GolRenderDevicePCclf | - | - | _op_vnew libc tu_46B40 | 0 | - | - | -
+ro-no ro:shared D_8012CB70 da:- | allocObjects__5World | 801452C0 | 0x308 | - | - | tbl:_vt.8N64Scene tbl:_vt.5World | - | _op_vnew tu_10F9E0 tu_1F7F0 tu_24A30 tu_4BF70 tu_E5930 tu_E5AB0 tu_E7550 tu_E9740 | 1 | -; shared 1 | - | -
+no | build__5World | 801455C8 | 0xDC0 | - | load__5WorldP15GolRenderDevicePCclf | - | setUpCamera__5WorldUlP13GolCameraBase | tu_10F9E0 tu_110160 tu_1F7F0 tu_24A30 tu_25690 tu_E5AB0 tu_E9740 | 6 | - | - | -
+no | setUpCamera__5WorldUlP13GolCameraBase | 80146388 | 0x1CC | - | build__5World | - | - | tu_146D0 tu_1F7F0 tu_25690 | 0 | - | - | -
+no | update__5Worldl | 80146554 | 0x148 | - | - | - | - | tu_10FA40 tu_146D0 | 0 | - | - | -
+no | mirrorY__5World | 8014669C | 0x224 | - | - | - | - | tu_11B40 tu_22520 tu_23450 tu_E5930 tu_EA5D0 tu_ECC20 | 0 | - | - | -
+ro-no ro:shared D_8012CB70 da:- | setLoadTextureImages__5Worldl | 801468C0 | 0x1C | - | - | tbl:_vt.8N64Scene tbl:_vt.5World | - | tu_29290 | 0 | - | - | -
+no | World_SetHeapId | 801468DC | 0xC | - | - | tu_885D0:1 | - | - | 0 | -; shared 1 | - | -
+no | setAspect__5Worldf | 801468E8 | 0x78 | - | - | tu_10A650:1 | - | tu_146D0 | 0 | - | - | -
+ro-no ro:shared D_8012CB70 da:- | draw__5World | 80146960 | 0xB0 | - | - | - | - | - | 0 | - | - | -
+ro-no ro:shared D_8012CB70 da:- | bindBillboardTrack__5WorldP12N64BillboardP15World_Billboard | 80146A10 | 0xB4 | - | - | tu_3C030:1 | - | tu_110160 | 1 | - | - | -
+no | bindEntityTracks__5WorldP14GolModelEntityP12World_Object | 80146AC4 | 0xD0 | - | - | - | - | tu_110160 | 0 | - | - | -
+no | readBindings__5WorldP13GolFileParserPP13World_BindingPUl | 80146B94 | 0xBC | - | readEntities__5WorldP13GolFileParser readAnimEntities__5WorldP13GolFileParser readBspModels__5WorldP13GolFileParser | - | - | _op_vnew tu_46B40 | 0 | - | - | -
+ro-no ro:shared D_8012CE90 da:- | readMafNames__5WorldP13GolFileParser | 80146C50 | 0xA0 | - | load__5WorldP15GolRenderDevicePCclf | - | - | _op_vnew libc tu_46B40 | 0 | - | - | -
+ro-no ro:shared D_8012CE90 da:- | readBoundsNames__5WorldP13GolFileParser | 80146CF0 | 0xA0 | - | load__5WorldP15GolRenderDevicePCclf | - | - | _op_vnew libc tu_46B40 | 0 | - | - | -
+ro-no ro:shared D_8012CE90 da:- | readBspTreeNames__5WorldP13GolFileParser | 80146D90 | 0xA0 | - | load__5WorldP15GolRenderDevicePCclf | - | - | _op_vnew libc tu_46B40 | 0 | - | - | -
+ro-no ro:shared D_8012CE90 da:- | readSkeletonNames__5WorldP13GolFileParser | 80146E30 | 0xA0 | - | load__5WorldP15GolRenderDevicePCclf | - | - | _op_vnew libc tu_46B40 | 0 | - | - | -
+ro-no ro:shared D_8012CE90 da:- | readMaterialTableNames__5WorldP13GolFileParser | 80146ED0 | 0xA0 | - | load__5WorldP15GolRenderDevicePCclf | - | - | _op_vnew libc tu_46B40 | 0 | - | - | -
+ro-no ro:shared D_8012CE90 da:- | readModelNames__5WorldP13GolFileParser | 80146F70 | 0xA0 | - | load__5WorldP15GolRenderDevicePCclf | - | - | _op_vnew libc tu_46B40 | 0 | - | - | -
+ro-no ro:shared D_8012CE90 da:- | readAnimSetNames__5WorldP13GolFileParser | 80147010 | 0xA0 | - | load__5WorldP15GolRenderDevicePCclf | - | - | _op_vnew libc tu_46B40 | 0 | - | - | -
+ro-no ro:shared D_8012CE90 da:- | readMaterialSetNames__5WorldP13GolFileParser | 801470B0 | 0xA0 | - | load__5WorldP15GolRenderDevicePCclf | - | - | _op_vnew libc tu_46B40 | 0 | - | - | -
+ro-no ro:shared D_8012CE90 da:- | readTextureNames__5WorldP13GolFileParser | 80147150 | 0xA0 | - | load__5WorldP15GolRenderDevicePCclf | - | - | _op_vnew libc tu_46B40 | 0 | - | - | -
+ro-no ro:shared D_8012CE90 da:- | _._5World | 801471F0 | 0x8C | - | - | tbl:_vt.5World tu_3C030:1 | release__5World | tu_25690 tu_4BF70 | 1 | - | - | -
+no | clear__5World | 8014727C | 0xBC | - | __5World | - | - | - | 1 | - | - | -
+no | __5World | 80147338 | 0x60 | - | - | tu_3C030:1 | clear__5World | tu_25690 | 1 | - | - | -
 no | func_80147398 | 80147398 | 0x1C | - | - | tbl:D_8012CE90 | - | tu_46B40 | 0 | - | - | 19: tu_10A650 tu_10FA40 tu_11B40 tu_17910 tu_21010 tu_21F80
-no | func_801473B4 | 801473B4 | 0x58 | - | - | - | - | - | 0 | - | - | -
-no | func_8014740C | 8014740C | 0x2C | - | - | - | - | libc | 0 | - | - | -
-no | func_80147438 | 80147438 | 0x10 | - | - | - | - | - | 0 | - | - | -
-no | func_80147448 | 80147448 | 0x10 | - | - | - | - | - | 0 | - | - | -
-no | func_80147458 | 80147458 | 0x34 | - | - | - | - | tu_25690 | 0 | - | - | -
-no | func_8014748C | 8014748C | 0x34 | - | - | - | - | tu_25690 | 0 | - | - | -
-open ro:- da:- | func_801474C0 | 801474C0 | 0x34 | - | - | - | - | tu_25690 | 0 | - | - | -
-no | func_801474F4 | 801474F4 | 0x34 | - | - | - | - | tu_25690 | 0 | - | - | -
-no | func_80147528 | 80147528 | 0x34 | - | - | - | - | tu_25690 | 0 | - | - | -
-no | func_8014755C | 8014755C | 0x18 | - | - | - | - | - | 0 | - | - | -
-no | func_80147574 | 80147574 | 0x18 | - | - | - | - | - | 0 | - | - | -
-no | func_8014758C | 8014758C | 0x20 | - | - | - | - | - | 0 | - | - | -
-no | func_801475AC | 801475AC | 0x18 | - | - | - | - | - | 0 | - | - | -
-no | func_801475C4 | 801475C4 | 0x20 | - | - | - | - | - | 0 | - | - | -
-no | func_801475E4 | 801475E4 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_41CE0 tu_94AA0 tu_BFF50
-open ro:- da:- | func_801475F0 | 801475F0 | 0xC | - | - | - | - | - | 0 | - | - | 2: tu_94AA0 tu_BFF50
-no | func_801475FC | 801475FC | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_94AA0 tu_A2C70 tu_BFF50 tu_D260 tu_F5C80
-no | func_80147608 | 80147608 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_3DE40 tu_94AA0 tu_A2C70 tu_BFF50 tu_D260
-no | func_80147614 | 80147614 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_94AA0 tu_D260 tu_F5C80
-open ro:- da:- | func_80147620 | 80147620 | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_A2C70
-no | func_8014762C | 8014762C | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_1BE30
-no | func_80147638 | 80147638 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_1BE30 tu_2F750 tu_41CE0 tu_94AA0 tu_A2C70
-no | func_80147644 | 80147644 | 0xC | - | - | - | - | - | 0 | - | - | 9: tu_1BE30 tu_41CE0 tu_7FE0 tu_94AA0 tu_96EA0 tu_98090
-open ro:- da:- | func_80147650 | 80147650 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_1AA60 tu_3F580 tu_42940 tu_46B40 tu_ED560
-no | func_8014765C | 8014765C | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_177B0 tu_1AA60 tu_42940
-no | func_80147668 | 80147668 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_146D0 tu_1AA60 tu_42940
-no | func_80147674 | 80147674 | 0xC | - | - | - | - | - | 0 | - | - | 6: tu_1077B0 tu_108210 tu_23450 tu_41CE0 tu_94AA0 tu_E5AB0
-open ro:- da:- | func_80147680 | 80147680 | 0xC | - | - | - | - | - | 0 | - | - | 11: tu_108960 tu_10A650 tu_18120 tu_29290 tu_38440 tu_41CE0
-no | func_8014768C | 8014768C | 0xC | - | - | - | - | - | 0 | - | - | 17: player tu_108960 tu_16970 tu_17440 tu_17910 tu_21B40
-no | func_80147698 | 80147698 | 0xC | - | - | - | - | - | 0 | - | - | 19: tu_108960 tu_16970 tu_17440 tu_25B30 tu_27750 tu_28F80
-no | func_801476A4 | 801476A4 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_17880 tu_25690 tu_455F0 tu_96380 tu_E1460
+no | getEntityDesc__5WorldUlP12World_Object | 801473B4 | 0x58 | - | - | - | - | - | 0 | - | - | -
+no | getMafName__5WorldUlPc | 8014740C | 0x2C | - | - | - | - | libc | 0 | - | - | -
+no | getLight__5WorldUl | 80147438 | 0x10 | - | - | - | - | - | 0 | - | - | -
+no | getAmbient__5WorldUl | 80147448 | 0x10 | - | - | - | - | - | 0 | - | - | -
+no | findCamera__5WorldPCc | 80147458 | 0x34 | - | - | - | - | tu_25690 | 0 | - | - | -
+no | findBoundedEntity__5WorldPCc | 8014748C | 0x34 | - | - | - | - | tu_25690 | 0 | - | - | -
+open ro:- da:- | findBspModel__5WorldPCc | 801474C0 | 0x34 | - | - | - | - | tu_25690 | 0 | - | - | -
+no | findAnimEntity__5WorldPCc | 801474F4 | 0x34 | - | - | - | - | tu_25690 | 0 | - | - | -
+no | findEntity__5WorldPCc | 80147528 | 0x34 | - | - | - | - | tu_25690 | 0 | - | - | -
+no | getBoundedEntity__5WorldUl | 8014755C | 0x18 | - | - | - | - | - | 0 | - | - | -
+no | getBspModel__5WorldUl | 80147574 | 0x18 | - | - | - | - | - | 0 | - | - | -
+no | getAnimEntity__5WorldUl | 8014758C | 0x20 | - | - | - | - | - | 0 | - | - | -
+no | getEntity__5WorldUl | 801475AC | 0x18 | - | - | - | - | - | 0 | - | - | -
+no | getBounds__5WorldUl | 801475C4 | 0x20 | - | - | - | - | - | 0 | - | - | -
+no | getLightCount__5World | 801475E4 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_41CE0 tu_94AA0 tu_BFF50
+open ro:- da:- | getAmbientCount__5World | 801475F0 | 0xC | - | - | - | - | - | 0 | - | - | 2: tu_94AA0 tu_BFF50
+no | getCameraCount__5World | 801475FC | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_94AA0 tu_A2C70 tu_BFF50 tu_D260 tu_F5C80
+no | getMafCount__5World | 80147608 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_3DE40 tu_94AA0 tu_A2C70 tu_BFF50 tu_D260
+no | getBillboardCount__5World | 80147614 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_94AA0 tu_D260 tu_F5C80
+open ro:- da:- | getBoundedCount__5World | 80147620 | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_A2C70
+no | getBspModelCount__5World | 8014762C | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_1BE30
+no | getAnimEntityCount__5World | 80147638 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_1BE30 tu_2F750 tu_41CE0 tu_94AA0 tu_A2C70
+no | getEntityCount__5World | 80147644 | 0xC | - | - | - | - | - | 0 | - | - | 9: tu_1BE30 tu_41CE0 tu_7FE0 tu_94AA0 tu_96EA0 tu_98090
+open ro:- da:- | getBspTreeCount__5World | 80147650 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_1AA60 tu_3F580 tu_42940 tu_46B40 tu_ED560
+no | getSkeletonCount__5World | 8014765C | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_177B0 tu_1AA60 tu_42940
+no | getMaterialTableCount__5World | 80147668 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_146D0 tu_1AA60 tu_42940
+no | getModelCount__5World | 80147674 | 0xC | - | - | - | - | - | 0 | - | - | 6: tu_1077B0 tu_108210 tu_23450 tu_41CE0 tu_94AA0 tu_E5AB0
+open ro:- da:- | getAnimSetCount__5World | 80147680 | 0xC | - | - | - | - | - | 0 | - | - | 11: tu_108960 tu_10A650 tu_18120 tu_29290 tu_38440 tu_41CE0
+no | getMaterialSetCount__5World | 8014768C | 0xC | - | - | - | - | - | 0 | - | - | 17: player tu_108960 tu_16970 tu_17440 tu_17910 tu_21B40
+no | getTextureCount__5World | 80147698 | 0xC | - | - | - | - | - | 0 | - | - | 19: tu_108960 tu_16970 tu_17440 tu_25B30 tu_27750 tu_28F80
+no | isLoaded__5World | 801476A4 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_17880 tu_25690 tu_455F0 tu_96380 tu_E1460

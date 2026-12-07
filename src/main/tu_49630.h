@@ -10,12 +10,12 @@ class RomFile;
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 func_80048D60(RomFile* self);
-extern s32 D_800768B0;
-extern OSIoMesg D_800768B4;
-extern OSMesg D_800768CC;
-extern OSMesgQueue D_800768D0;
-void func_80048DD4(void);
+s32 RomFile_GetRomAddress(RomFile* self);
+extern s32 gRomFileHalted;
+extern OSIoMesg gRomFileIoMesg;
+extern OSMesg gRomFileDmaMsgBuf;
+extern OSMesgQueue gRomFileDmaMQ;
+void RomFile_InitDma(void);
 #ifdef __cplusplus
 }
 #endif

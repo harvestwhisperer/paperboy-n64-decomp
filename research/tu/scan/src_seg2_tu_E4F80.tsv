@@ -1,11 +1,11 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8011CBA0	func_8011CBA0	28					1	0		start
-8011CBBC	func_8011CBBC	28	0	0	shared _vt.12Unk_800BC9F0	-	1	0		no
-8011CBD8	func_8011CBD8	28	0	0	shared _vt.12Unk_800BC9F0	-	1	0		no
-8011CBF4	func_8011CBF4	28	0	0	shared _vt.12Unk_800BC9F0	-	1	0		no
-8011CC10	func_8011CC10	32	1	1	shared _vt.12Unk_800BC9F0	-	1	0		ro-no
-8011CC30	func_8011CC30	28	1	1	shared _vt.12Unk_800BC9F0	-	1	0		ro-no
-8011CC4C	func_8011CC4C	28	0	0	shared _vt.12Unk_800BC9F0	-	1	0		no
-8011CC68	func_8011CC68	28	0	0	shared _vt.12Unk_800BC9F0	-	1	0		no
-8011CC84	_._12Unk_800BC9F0	36	0	0	shared _vt.12Unk_800BC9F0	-	1	0		no
-8011CCA8	func_8011CCA8		0	0	shared _vt.12Unk_800BC9F0	-	1	0		no
+8011CBA0	releaseResource__11EffectType1	28					1	0		start
+8011CBBC	takeResource__11EffectType1P12Unk_800CAA20	28	0	0	shared _vt.11EffectType1	-	1	0		no
+8011CBD8	deactivate__11EffectType1	28	0	0	shared _vt.11EffectType1	-	1	0		no
+8011CBF4	activate__11EffectType1	28	0	0	shared _vt.11EffectType1	-	1	0		no
+8011CC10	draw__11EffectType1	32	1	1	shared _vt.11EffectType1	-	1	0		ro-no
+8011CC30	update__11EffectType1l	28	1	1	shared _vt.11EffectType1	-	1	0		ro-no
+8011CC4C	release__11EffectType1	28	0	0	shared _vt.11EffectType1	-	1	0		no
+8011CC68	setup__11EffectType1lP10GameObjectP12EffectRecord	28	0	0	shared _vt.11EffectType1	-	1	0		no
+8011CC84	_._11EffectType1	36	0	0	shared _vt.11EffectType1	-	1	0		no
+8011CCA8	__11EffectType1		0	0	shared _vt.11EffectType1	-	1	0		no

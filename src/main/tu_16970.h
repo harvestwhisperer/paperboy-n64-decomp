@@ -5,38 +5,38 @@
 #include "types/gol_surface.h"
 
 extern "C" {
-s32 func_800165C4(GolSurface* self, const u8* rgba);
-u16 func_800165E0(GolSurface* self);
-s32 func_800165EC(GolSurface* self);
-s32 func_800165F8(GolSurface* self);
-s32 func_80016604(GolSurface* self);
-s32 func_80016610(GolSurface* self);
-s32 func_8001661C(GolSurface* self);
-s32 func_80016628(GolSurface* self);
-s32 func_80016644(GolSurface* self);
-s32 func_80016660(GolSurface* self);
-s32 func_8001667C(GolSurface* self);
-s32 func_80016698(GolSurface* self);
-s32 func_800166B4(GolSurface* self);
-s32 func_800166D0(GolSurface* self);
-s32 func_800166EC(GolSurface* self);
-s32 func_80016708(GolSurface* self);
-s32 func_80016724(GolSurface* self);
-s32 func_80016740(GolSurface* self);
-s32 func_8001675C(GolSurface* self);
-s32 func_80016778(GolSurface* self);
-s32 func_80016784(GolSurface* self);
-s32 func_80016790(GolSurface* self);
+s32 GolSurface_PackColor(GolSurface* self, const u8* rgba);
+u16 GolSurface_GetPaletteMask(GolSurface* self);
+s32 GolSurface_GetIntensityMask(GolSurface* self);
+s32 GolSurface_GetAlphaMask(GolSurface* self);
+s32 GolSurface_GetBlueMask(GolSurface* self);
+s32 GolSurface_GetGreenMask(GolSurface* self);
+s32 GolSurface_GetRedMask(GolSurface* self);
+s32 GolSurface_GetPaletteShift(GolSurface* self);
+s32 GolSurface_GetIntensityShift(GolSurface* self);
+s32 GolSurface_GetAlphaShift(GolSurface* self);
+s32 GolSurface_GetBlueShift(GolSurface* self);
+s32 GolSurface_GetGreenShift(GolSurface* self);
+s32 GolSurface_GetRedShift(GolSurface* self);
+s32 GolSurface_GetPaletteBits(GolSurface* self);
+s32 GolSurface_GetIntensityBits(GolSurface* self);
+s32 GolSurface_GetAlphaBits(GolSurface* self);
+s32 GolSurface_GetBlueBits(GolSurface* self);
+s32 GolSurface_GetGreenBits(GolSurface* self);
+s32 GolSurface_GetRedBits(GolSurface* self);
+s32 GolSurface_HasIntensity(GolSurface* self);
+s32 GolSurface_HasAlpha(GolSurface* self);
+s32 GolSurface_IsPaletted(GolSurface* self);
 s32 func_8001679C(GolSurface* self);
-s32 func_800167A8(GolSurface* self);
-s32 func_800167B4(GolSurface* self);
-s32 func_800167C0(GolSurface* self);
-void func_800167CC(GolSurface* self, GolSurface* dst);
-u16 func_80016800(GolSurface* self);
-u16 func_8001680C(GolSurface* self);
-u16 func_80016818(GolSurface* self);
-u16 func_80016824(GolSurface* self);
-u16 func_80016830(GolSurface* self);
+s32 GolSurface_IsBackLocked(GolSurface* self);
+s32 GolSurface_IsLocked(GolSurface* self);
+s32 GolSurface_IsAllocated(GolSurface* self);
+void GolSurface_CopyFormat(GolSurface* self, GolSurface* dst);
+u16 GolSurface_GetBitDepth(GolSurface* self);
+u16 GolSurface_GetHeight(GolSurface* self);
+u16 GolSurface_GetNumRows(GolSurface* self);
+u16 GolSurface_GetWidth(GolSurface* self);
+u16 GolSurface_GetNumColumns(GolSurface* self);
 }
 
 #endif

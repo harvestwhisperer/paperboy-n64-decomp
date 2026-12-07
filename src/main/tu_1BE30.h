@@ -11,7 +11,7 @@ extern "C" {
 extern const char D_80001620[];
 extern const char D_80001628[];
 extern const char D_800016A4[];
-extern ColorRGBA D_80070AF0;
+extern ColorRGBA gImgBlackColor;
 
 #ifdef __cplusplus
 }

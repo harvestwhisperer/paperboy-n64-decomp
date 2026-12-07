@@ -1,44 +1,44 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800EB4E0	func_800EB4E0	156					0	0		start
+800EB4E0	growItems__11ObjectTable	156					0	0		start
 800EB57C	func_800EB57C	116	0	0	-	-	0	0		no
 800EB5F0	func_800EB5F0	116	1	1	-	-	0	0		open
-800EB664	_._12Unk_800B85A8	36	0	0	-	-	1	0		no
-800EB688	__12Unk_800B85A8	68	0	0	shared _vt.12Unk_800B85A8	-	1	0		no
-800EB6CC	func_800EB6CC	24	0	0	shared _vt.12Unk_800B85A8	-	0	0		no
-800EB6E4	func_800EB6E4	12	0	0	shared _vt.12Unk_800B85A8	-	0	0		no
-800EB6F0	func_800EB6F0	16	1	1	shared _vt.12Unk_800B85A8	-	0	0		ro-no
-800EB700	func_800EB700	8	1	1	shared _vt.12Unk_800B85A8	-	1	0		ro-no
-800EB708	func_800EB708	8	0	0	shared _vt.12Unk_800B85A8	-	0	0		no
-800EB710	func_800EB710	132	1	1	shared _vt.12Unk_800B85A8	-	0	0		ro-no
-800EB794	func_800EB794	160	0	0	shared _vt.12Unk_800B85A8	-	0	0		no
-800EB834	func_800EB834	8	0	0	shared _vt.12Unk_800B85A8	-	0	0		no
-800EB83C	func_800EB83C	28	0	0	shared _vt.12Unk_800B85A8	-	0	0		no
-800EB858	func_800EB858	8	0	0	shared _vt.12Unk_800B85A8	-	1	0		no
-800EB860	func_800EB860	784	1	1	-	-	0	0		open
-800EBB70	func_800EBB70	264	1	1	-	-	0	0		open
-800EBC78	func_800EBC78	108	0	0	-	-	0	0		no
-800EBCE4	func_800EBCE4	264	0	0	-	-	0	0		no
-800EBDEC	func_800EBDEC	64	0	0	-	-	0	0		no
-800EBE2C	func_800EBE2C	264	0	0	-	-	0	0		no
-800EBF34	func_800EBF34	264	0	0	-	-	0	0		no
-800EC03C	func_800EC03C	116	0	0	-	-	0	0		no
-800EC0B0	func_800EC0B0	264	1	1	-	-	0	0		open
-800EC1B8	func_800EC1B8	64	0	0	-	-	0	0		no
-800EC1F8	func_800EC1F8	184	0	0	-	-	0	0		no
-800EC2B0	func_800EC2B0	24	1	1	-	-	0	0		open
-800EC2C8	func_800EC2C8	24	0	0	-	-	0	0		no
-800EC2E0	func_800EC2E0	24	1	1	-	-	0	0		open
-800EC2F8	func_800EC2F8	24	0	0	-	-	0	0		no
-800EC310	func_800EC310	24	1	1	-	-	0	0		open
-800EC328	func_800EC328	44	0	0	-	-	0	0		no
-800EC354	func_800EC354	32	0	0	-	-	0	0		no
-800EC374	func_800EC374	36	0	0	-	-	0	0		no
-800EC398	func_800EC398	32	0	0	-	-	0	0		no
-800EC3B8	func_800EC3B8	24	0	0	-	-	0	0		no
-800EC3D0	func_800EC3D0	16	1	1	-	-	0	0		open
-800EC3E0	func_800EC3E0	60	1	1	-	-	0	0		open
-800EC41C	_._12Unk_800EC440	36	0	0	-	-	0	0		no
-800EC440	__12Unk_800EC440	96	1	1	-	-	0	0		open
-800EC4A0	func_800EC4A0	16	1	1	-	-	0	0		open
-800EC4B0	func_800EC4B0	24	1	1	-	-	0	0		open
-800EC4C8	func_800EC4C8		0	0	-	-	0	0		no
+800EB664	_._11ObjectTable	36	0	0	-	-	1	0		no
+800EB688	__11ObjectTable	68	0	0	shared _vt.11ObjectTable	-	1	0		no
+800EB6CC	getItem__11ObjectTableUl	24	0	0	shared _vt.11ObjectTable	-	0	0		no
+800EB6E4	getCount__11ObjectTable	12	0	0	shared _vt.11ObjectTable	-	0	0		no
+800EB6F0	clearItems__11ObjectTable	16	1	1	shared _vt.11ObjectTable	-	0	0		ro-no
+800EB700	draw__11ObjectTable	8	1	1	shared _vt.11ObjectTable	-	1	0		ro-no
+800EB708	endSlowMotion__11ObjectTable	8	0	0	shared _vt.11ObjectTable	-	0	0		no
+800EB710	slowAll__11ObjectTablel	132	1	1	shared _vt.11ObjectTable	-	0	0		ro-no
+800EB794	touchesPlayer__11ObjectTableP5Vec3ff	160	0	0	shared _vt.11ObjectTable	-	0	0		no
+800EB834	func_800EB834	8	0	0	shared _vt.11ObjectTable	-	0	0		no
+800EB83C	bindWorld__11ObjectTable	28	0	0	shared _vt.11ObjectTable	-	0	0		no
+800EB858	startObjects__11ObjectTable	8	0	0	shared _vt.11ObjectTable	-	1	0		no
+800EB860	freeAll__14ObjectBehavior	784	1	1	-	-	0	0		open
+800EBB70	allocRegions__14ObjectBehaviorUl	264	1	1	-	-	0	0		open
+800EBC78	makeVariableSet__14ObjectBehavior	108	0	0	-	-	0	0		no
+800EBCE4	allocTimers__14ObjectBehaviorUl	264	0	0	-	-	0	0		no
+800EBDEC	allocExpressions__14ObjectBehaviorUl	64	0	0	-	-	0	0		no
+800EBE2C	allocPaths__14ObjectBehaviorUl	264	0	0	-	-	0	0		no
+800EBF34	allocGroups__14ObjectBehaviorUl	264	0	0	-	-	0	0		no
+800EC03C	allocMotionStates__14ObjectBehaviorUl	116	0	0	-	-	0	0		no
+800EC0B0	allocBehaviorStates__14ObjectBehaviorUl	264	1	1	-	-	0	0		open
+800EC1B8	allocTriggerScripts__14ObjectBehaviorUl	64	0	0	-	-	0	0		no
+800EC1F8	allocVariables__14ObjectBehaviorUl	184	0	0	-	-	0	0		no
+800EC2B0	getGroup__14ObjectBehaviorl	24	1	1	-	-	0	0		open
+800EC2C8	getVariableKey__14ObjectBehaviorl	24	0	0	-	-	0	0		no
+800EC2E0	getVariableValue__14ObjectBehaviorl	24	1	1	-	-	0	0		open
+800EC2F8	getRegion__14ObjectBehaviorl	24	0	0	-	-	0	0		no
+800EC310	getPath__14ObjectBehaviorl	24	1	1	-	-	0	0		open
+800EC328	getBehaviorToken__14ObjectBehaviorl	44	0	0	-	-	0	0		no
+800EC354	findVariable__14ObjectBehaviorl	32	0	0	-	-	0	0		no
+800EC374	findVariableIndex__14ObjectBehaviorl	36	0	0	-	-	0	0		no
+800EC398	getBehaviorId__14ObjectBehaviorl	32	0	0	-	-	0	0		no
+800EC3B8	getBehaviorState__14ObjectBehaviorl	24	0	0	-	-	0	0		no
+800EC3D0	getExpression__14ObjectBehaviorl	16	1	1	-	-	0	0		open
+800EC3E0	findTriggerScript__14ObjectBehaviorl	60	1	1	-	-	0	0		open
+800EC41C	_._14ObjectBehavior	36	0	0	-	-	0	0		no
+800EC440	__14ObjectBehavior	96	1	1	-	-	0	0		open
+800EC4A0	getTriggerScript__14ObjectBehaviorl	16	1	1	-	-	0	0		open
+800EC4B0	setScripts__14ObjectBehaviorP14CompiledScriptP13BehaviorStateUlUl	24	1	1	-	-	0	0		open
+800EC4C8	setName__14ObjectBehaviorPCc		0	0	-	-	0	0		no

@@ -3,11 +3,11 @@
 
 #include "common.h"
 
-class Unk_800B7570;
+class UiElement;
 
 extern "C" {
 // Called by tu_A2C70 on each kind-8 element it shows.
-void func_8013ACDC(Unk_800B7570* e);
+void UiScrollList_Relayout(UiElement* e);
 }
 
 #endif

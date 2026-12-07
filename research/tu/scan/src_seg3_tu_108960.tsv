@@ -1,19 +1,19 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80140630	func_80140630	56					0	0		start
-80140668	func_80140668	56	0	0	-	-	0	0		no
-801406A0	func_801406A0	60	1	1	-	-	1	0		open
-801406DC	func_801406DC	64	0	0	shared _vt.12Unk_8012C960	-	1	0		no
-8014071C	func_8014071C	8	0	0	shared _vt.12Unk_8012C960	-	0	0		no
-80140724	func_80140724	8	0	0	shared _vt.12Unk_8012C960	-	0	0		no
-8014072C	func_8014072C	8	0	0	shared _vt.12Unk_8012C960	-	0	0		no
-80140734	func_80140734	28	0	0	shared _vt.12Unk_8012C960	-	0	0		no
-80140750	_._12Unk_8012C960	80	1	1	shared _vt.12Unk_8012C960	-	1	0		ro-no
-801407A0	__12Unk_8012C960	52	1	1	shared _vt.12Unk_8012C960	-	1	0		ro-no
-801407D4	func_801407D4	12	0	0	-	-	0	0		no
-801407E0	func_801407E0	16	1	1	-	-	0	0		open
-801407F0	func_801407F0	12	1	1	-	-	0	0		open
-801407FC	func_801407FC	12	0	0	-	-	0	0		no
-80140808	func_80140808	8	0	0	-	-	0	0		no
-80140810	func_80140810	12	1	1	-	-	0	0		open
-8014081C	func_8014081C	8	0	0	-	-	0	0		no
-80140824	func_80140824		0	0	-	-	0	0		no
+80140630	MovieEvent_CompareEnd	56					0	0		start
+80140668	MovieEvent_CompareStart	56	0	0	-	-	0	0		no
+801406A0	stop__10MovieEventP5MovieP13MovieListener	60	1	1	-	-	1	0		open
+801406DC	begin__10MovieEventP5MovieP13MovieListener	64	0	0	shared _vt.10MovieEvent	-	1	0		no
+8014071C	drawTranslucent__10MovieEventP15GolRenderDevice	8	0	0	shared _vt.10MovieEvent	-	0	0		no
+80140724	draw__10MovieEventP15GolRenderDevice	8	0	0	shared _vt.10MovieEvent	-	0	0		no
+8014072C	update__10MovieEventl	8	0	0	shared _vt.10MovieEvent	-	0	0		no
+80140734	clear__10MovieEvent	28	0	0	shared _vt.10MovieEvent	-	0	0		no
+80140750	_._10MovieEvent	80	1	1	shared _vt.10MovieEvent	-	1	0		ro-no
+801407A0	__10MovieEvent	52	1	1	shared _vt.10MovieEvent	-	1	0		ro-no
+801407D4	isActive__10MovieEvent	12	0	0	-	-	0	0		no
+801407E0	getDuration__10MovieEvent	16	1	1	-	-	0	0		open
+801407F0	getEnd__10MovieEvent	12	1	1	-	-	0	0		open
+801407FC	getStart__10MovieEvent	12	0	0	-	-	0	0		no
+80140808	setNext__10MovieEventP10MovieEvent	8	0	0	-	-	0	0		no
+80140810	getNext__10MovieEvent	12	1	1	-	-	0	0		open
+8014081C	setPrev__10MovieEventP10MovieEvent	8	0	0	-	-	0	0		no
+80140824	getPrev__10MovieEvent		0	0	-	-	0	0		no

@@ -1,12 +1,12 @@
 #include "common.h"
-#include "types/unk_80003A08.h"
+#include "types/n64_z_buffer.h"
 #include "src/main/tu_3BEB0.h"
 #include "src/main/tu_4BF70.h"
 #include "src/main/tu_7FE0.h"
 
-s32 D_800740C0 = -1;
+s32 gZBufferHeapId = -1;
 
-void Unk_80003A08::func_8003B2B0() {
+void N64ZBuffer::free() {
     if (this->unk18 != NULL) {
         delete[] this->unk18;
         this->unk18 = NULL;
@@ -18,7 +18,7 @@ void Unk_80003A08::func_8003B2B0() {
     this->unk30 = NULL;
 }
 
-void Unk_80003A08::func_8003B2FC(s32 unused, GolSurface* src) {
+void N64ZBuffer::allocate(s32 unused, GolSurface* src) {
     this->unk22 = 1;
     this->unk26 = src->unk26;
     this->unk20 = this->unk26 * 2;
@@ -26,22 +26,22 @@ void Unk_80003A08::func_8003B2FC(s32 unused, GolSurface* src) {
     this->unk30 = src;
     this->hdr.bitDepth = 0x10;
     u32 size = this->unk20 * this->unk28;
-    func_8004B3BC(D_800740C0);
+    Heap_PushId(gZBufferHeapId);
     this->unk18 = new u8[size];
-    func_8004B390();
+    Heap_PopId();
     if (this->unk18 == NULL) {
         __assert("", 0, 0, 0);
     }
 }
 
-void Unk_80003A08::func_8003B3A0(s32 val) {
-    D_800740C0 = val;
+void N64ZBuffer::setHeapId(s32 val) {
+    gZBufferHeapId = val;
 }
 
-Unk_80003A08::~Unk_80003A08() {
-    this->func_8003B2B0();
+N64ZBuffer::~N64ZBuffer() {
+    this->free();
 }
 
-Unk_80003A08::Unk_80003A08() {
+N64ZBuffer::N64ZBuffer() {
     this->unk30 = NULL;
 }

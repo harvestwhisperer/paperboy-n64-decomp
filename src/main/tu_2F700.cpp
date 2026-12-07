@@ -1,10 +1,10 @@
 #include "common.h"
-#include "types/unk_80002BC8.h"
+#include "types/n64_material_set.h"
 
-void Unk_80002C28::func_8002EB00() {
+void N64Material::func_8002EB00() {
 }
 
-void Unk_80002C28::func_8002EB08() {
+void N64Material::func_8002EB08() {
     if (flags & 1) {
         func_8002EB00();
     }

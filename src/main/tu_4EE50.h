@@ -6,7 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void func_8004E250(const char* name, void* sounds);
+void SfxBank_ReadSrb(const char* name, void* sounds);
 #ifdef __cplusplus
 }
 #endif

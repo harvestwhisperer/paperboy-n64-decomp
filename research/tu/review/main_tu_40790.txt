@@ -1,25 +1,25 @@
 # src/main/tu_40790  us rom 40790-40CB4  vram 8003FB90-800400B4  20 functions
 # rodata: 4 labels 800041F0-80004250
 # data: 1 labels 80074150-80076160
-# table _vt.12Unk_800041F0 (tu_40790, 9 ptrs): func_8003FE8C func_8003FE40 func_8003FE34 func_8003FD90 func_8003FD10 func_8003FCA4 func_8003FC9C func_8003FB90 _._12Unk_800041F0
+# table _vt.13MusSoundVoice (tu_40790, 9 ptrs): start__13MusSoundVoicel stop__13MusSoundVoice isPlaying__13MusSoundVoice setVolume__13MusSoundVoicef setPan__13MusSoundVoicef setPitch__13MusSoundVoicef setPriority__13MusSoundVoicel getBank__13MusSoundVoice _._13MusSoundVoice
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_8003FB90 | 8003FB90 | 0xC | - | - | tbl:_vt.12Unk_800041F0 | - | - | 0 | - | - | 17: player tu_10FA40 tu_16970 tu_17440 tu_21B40 tu_27750
-no | func_8003FB9C | 8003FB9C | 0x3C | - | - | tu_3F580:1 tu_3F820:1 | - | - | 0 | - | - | -
-no | func_8003FBD8 | 8003FBD8 | 0x64 | - | - | tu_3F580:1 tu_3F820:1 | - | player | 0 | - | - | -
-no | func_8003FC3C | 8003FC3C | 0x60 | - | - | tu_3F580:1 tu_3F820:1 | - | player | 0 | - | - | -
-no | func_8003FC9C | 8003FC9C | 0x8 | - | - | tbl:_vt.12Unk_800041F0 tu_3F580:1 | - | - | 0 | - | - | -
-no | func_8003FCA4 | 8003FCA4 | 0x6C | - | - | tbl:_vt.12Unk_800041F0 tu_3F580:1 | - | player | 1 | D_80074150 | - | -
-ro-no ro:shared _vt.12Unk_800041F0 da:- | func_8003FD10 | 8003FD10 | 0x80 | - | - | tbl:_vt.12Unk_800041F0 tu_3F580:1 | - | player | 1 | - | - | -
-ro-no ro:shared _vt.12Unk_800041F0 da:- | func_8003FD90 | 8003FD90 | 0xA4 | - | - | tbl:_vt.12Unk_800041F0 tu_3F580:2 | - | player | 1 | - | - | -
-no | func_8003FE34 | 8003FE34 | 0xC | - | - | tbl:_vt.12Unk_800041F0 tu_3F580:1 | - | - | 0 | - | - | 1: tu_17440
-ro-no ro:shared _vt.12Unk_800041F0 da:- | func_8003FE40 | 8003FE40 | 0x4C | - | - | tbl:_vt.12Unk_800041F0 tu_3F580:1 | - | player | 0 | - | - | -
-no | func_8003FE8C | 8003FE8C | 0xF4 | - | - | tbl:_vt.12Unk_800041F0 tu_3F580:1 | - | player | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_800041F0 da:- | func_8003FF80 | 8003FF80 | 0x48 | - | _._12Unk_800041F0 | tu_3F580:1 tu_3F820:3 | - | - | 0 | - | - | -
-no | func_8003FFC8 | 8003FFC8 | 0x28 | - | - | tu_3F580:1 tu_3F820:2 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_800041F0 da:- | _._12Unk_800041F0 | 8003FFF0 | 0x50 | - | - | tbl:_vt.12Unk_800041F0 tu_3F580:1 | func_8003FF80 | tu_4BF70 | 1 | - | - | -
-ro-no ro:shared _vt.12Unk_800041F0 da:- | __12Unk_800041F0 | 80040040 | 0x40 | - | - | tu_3F580:1 tu_3F820:2 | - | - | 1 | - | - | -
-open ro:- da:- | func_80040080 | 80040080 | 0xC | - | - | - | - | - | 0 | - | - | 17: player tu_10FA40 tu_16970 tu_17440 tu_21B40 tu_27750
-no | func_8004008C | 8004008C | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_17440
-no | func_80040098 | 80040098 | 0x8 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_800400A0 | 800400A0 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | func_800400A8 | 800400A8 | 0xC | - | - | - | - | - | 0 | - | - | 19: tu_108960 tu_10B520 tu_16970 tu_17440 tu_25B30 tu_27750
+START | getBank__13MusSoundVoice | 8003FB90 | 0xC | - | - | tbl:_vt.13MusSoundVoice | - | - | 0 | - | - | 17: player tu_10FA40 tu_16970 tu_17440 tu_21B40 tu_27750
+no | resume__13MusSoundVoice | 8003FB9C | 0x3C | - | - | tu_3F580:1 tu_3F820:1 | - | - | 0 | - | - | -
+no | pause__13MusSoundVoice | 8003FBD8 | 0x64 | - | - | tu_3F580:1 tu_3F820:1 | - | player | 0 | - | - | -
+no | poll__13MusSoundVoice | 8003FC3C | 0x60 | - | - | tu_3F580:1 tu_3F820:1 | - | player | 0 | - | - | -
+no | setPriority__13MusSoundVoicel | 8003FC9C | 0x8 | - | - | tbl:_vt.13MusSoundVoice tu_3F580:1 | - | - | 0 | - | - | -
+no | setPitch__13MusSoundVoicef | 8003FCA4 | 0x6C | - | - | tbl:_vt.13MusSoundVoice tu_3F580:1 | - | player | 1 | gSemitoneTable | - | -
+ro-no ro:shared _vt.13MusSoundVoice da:- | setPan__13MusSoundVoicef | 8003FD10 | 0x80 | - | - | tbl:_vt.13MusSoundVoice tu_3F580:1 | - | player | 1 | - | - | -
+ro-no ro:shared _vt.13MusSoundVoice da:- | setVolume__13MusSoundVoicef | 8003FD90 | 0xA4 | - | - | tbl:_vt.13MusSoundVoice tu_3F580:2 | - | player | 1 | - | - | -
+no | isPlaying__13MusSoundVoice | 8003FE34 | 0xC | - | - | tbl:_vt.13MusSoundVoice tu_3F580:1 | - | - | 0 | - | - | 1: tu_17440
+ro-no ro:shared _vt.13MusSoundVoice da:- | stop__13MusSoundVoice | 8003FE40 | 0x4C | - | - | tbl:_vt.13MusSoundVoice tu_3F580:1 | - | player | 0 | - | - | -
+no | start__13MusSoundVoicel | 8003FE8C | 0xF4 | - | - | tbl:_vt.13MusSoundVoice tu_3F580:1 | - | player | 0 | - | - | -
+ro-no ro:shared _vt.13MusSoundVoice da:- | release__13MusSoundVoice | 8003FF80 | 0x48 | - | _._13MusSoundVoice | tu_3F580:1 tu_3F820:3 | - | - | 0 | - | - | -
+no | init__13MusSoundVoicel | 8003FFC8 | 0x28 | - | - | tu_3F580:1 tu_3F820:2 | - | - | 0 | - | - | -
+ro-no ro:shared _vt.13MusSoundVoice da:- | _._13MusSoundVoice | 8003FFF0 | 0x50 | - | - | tbl:_vt.13MusSoundVoice tu_3F580:1 | release__13MusSoundVoice | tu_4BF70 | 1 | - | - | -
+ro-no ro:shared _vt.13MusSoundVoice da:- | __13MusSoundVoice | 80040040 | 0x40 | - | - | tu_3F580:1 tu_3F820:2 | - | - | 1 | - | - | -
+open ro:- da:- | getOwner__13MusSoundVoice | 80040080 | 0xC | - | - | - | - | - | 0 | - | - | 17: player tu_10FA40 tu_16970 tu_17440 tu_21B40 tu_27750
+no | isInUse__13MusSoundVoice | 8004008C | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_17440
+no | setOwner__13MusSoundVoiceP12MusSoundBank | 80040098 | 0x8 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | setNext__13MusSoundVoiceP13MusSoundVoice | 800400A0 | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | getNext__13MusSoundVoice | 800400A8 | 0xC | - | - | - | - | - | 0 | - | - | 19: tu_108960 tu_10B520 tu_16970 tu_17440 tu_25B30 tu_27750

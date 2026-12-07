@@ -1,27 +1,27 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800CB0A0	func_800CB0A0	268					0	0		start
-800CB1AC	func_800CB1AC	172	0	0	-	-	0	0		no
-800CB258	func_800CB258	72	0	0	-	-	0	0		no
-800CB2A0	func_800CB2A0	8	1	1	-	-	0	0		open
-800CB2A8	func_800CB2A8	12	0	0	-	-	0	0		no
-800CB2B4	func_800CB2B4	144	0	0	-	-	0	0		no
-800CB344	func_800CB344	48	0	0	-	-	0	0		no
-800CB374	func_800CB374	12	0	0	-	-	0	0		no
-800CB380	func_800CB380	12	1	1	-	-	0	0		open
-800CB38C	func_800CB38C	116	0	0	-	-	0	0		no
-800CB400	func_800CB400	52	1	1	-	-	0	0		open
-800CB434	func_800CB434	8	0	0	-	-	0	0		no
-800CB43C	func_800CB43C	32	0	0	-	-	0	0		no
-800CB45C	func_800CB45C	248	0	0	-	-	0	0		no
-800CB554	func_800CB554	8	0	0	-	-	0	0		no
-800CB55C	_._12Unk_800CB588	44	0	0	-	-	0	0		no
-800CB588	func_800CB588	68	0	0	-	-	0	0		no
-800CB5CC	func_800CB5CC	152	0	0	-	-	0	0		no
-800CB664	func_800CB664	52	0	0	-	-	0	0		no
-800CB698	func_800CB698	8	0	0	-	-	0	0		no
-800CB6A0	func_800CB6A0	68	1	1	-	-	0	0		open
+800CB0A0	release__13DemoRecording	268					0	0		start
+800CB1AC	addEvent__13DemoRecordingll	172	0	0	-	-	0	0		no
+800CB258	setStick__13DemoRecordingPf	72	0	0	-	-	0	0		no
+800CB2A0	recordFrame__13DemoRecording	8	1	1	-	-	0	0		open
+800CB2A8	setHeader__13DemoRecordingll	12	0	0	-	-	0	0		no
+800CB2B4	advance__13DemoRecording	144	0	0	-	-	0	0		no
+800CB344	getFrame__13DemoRecording	48	0	0	-	-	0	0		no
+800CB374	finish__13DemoRecording	12	0	0	-	-	0	0		no
+800CB380	isFinished__13DemoRecording	12	1	1	-	-	0	0		open
+800CB38C	framesDiffer__13DemoRecordingll	116	0	0	-	-	0	0		no
+800CB400	rewind__13DemoRecording	52	1	1	-	-	0	0		open
+800CB434	freeEvents__13DemoRecordingP9DemoEventl	8	0	0	-	-	0	0		no
+800CB43C	allocEvents__13DemoRecordingl	32	0	0	-	-	0	0		no
+800CB45C	allocate__13DemoRecordingll	248	0	0	-	-	0	0		no
+800CB554	clearFinished__13DemoRecording	8	0	0	-	-	0	0		no
+800CB55C	_._13DemoRecording	44	0	0	-	-	0	0		no
+800CB588	__13DemoRecording	68	0	0	-	-	0	0		no
+800CB5CC	addEvent__9DemoFramell	152	0	0	-	-	0	0		no
+800CB664	nextEvent__9DemoFrame	52	0	0	-	-	0	0		no
+800CB698	rewind__9DemoFrame	8	0	0	-	-	0	0		no
+800CB6A0	release__9DemoFrame	68	1	1	-	-	0	0		open
 800CB6E4	func_800CB6E4	8	0	0	-	-	0	0		no
-800CB6EC	_._12Unk_800CB710	36	0	0	-	-	0	0		no
-800CB710	func_800CB710	52	1	1	-	-	0	0		open
-800CB744	_._12Unk_800CB768	36	0	0	-	-	0	0		no
-800CB768	func_800CB768		0	0	-	-	0	0		no
+800CB6EC	_._9DemoFrame	36	0	0	-	-	0	0		no
+800CB710	__9DemoFrame	52	1	1	-	-	0	0		open
+800CB744	_._9DemoEvent	36	0	0	-	-	0	0		no
+800CB768	__9DemoEvent		0	0	-	-	0	0		no

@@ -1,18 +1,18 @@
 #include "common.h"
-#include "types/unk_800EC514.h"
+#include "types/behavior_state.h"
 
-Unk_800EC514::~Unk_800EC514() {
+BehaviorState::~BehaviorState() {
 }
 
-Unk_800EC514::Unk_800EC514() {
+BehaviorState::BehaviorState() {
     unk4 = 0;
     unk8 = 0x27;
 }
 
-void Unk_800EC514::func_800EC528() {
+void BehaviorState::release() {
 }
 
-void Unk_800EC514::func_800EC530(s32 a, s32 b) {
+void BehaviorState::set(s32 a, s32 b) {
     unk0 = a;
     unk8 = b;
 }

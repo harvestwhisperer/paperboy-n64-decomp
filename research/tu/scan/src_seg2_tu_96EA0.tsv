@@ -1,10 +1,10 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800CEAC0	func_800CEAC0	104					1	0		start
-800CEB28	func_800CEB28	28	0	0	shared _vt.12Unk_800B4960	-	0	0		no
-800CEB44	func_800CEB44	68	0	0	shared _vt.12Unk_800B4960	-	0	0		no
-800CEB88	_._12Unk_800B4960	44	0	0	shared _vt.12Unk_800B4960	-	1	0		no
-800CEBB4	func_800CEBB4	64	0	0	shared _vt.12Unk_800B4960	-	1	0		no
-800CEBF4	func_800CEBF4	36	0	0	shared _vt.12Unk_800B4960	-	0	0		no
-800CEC18	func_800CEC18	28	0	0	shared _vt.12Unk_800B4960	-	0	0		no
-800CEC34	func_800CEC34	12	0	0	shared _vt.12Unk_800B4960	-	1	0		no
-800CEC40	func_800CEC40		1	1	-	-	0	0		open
+800CEAC0	createObject__12WorldLevelDbP12ObjectRecordl	104					1	0		start
+800CEB28	clear__12WorldLevelDb	28	0	0	shared _vt.12WorldLevelDb	-	0	0		no
+800CEB44	load__12WorldLevelDbPCcT1	68	0	0	shared _vt.12WorldLevelDb	-	0	0		no
+800CEB88	_._12WorldLevelDb	44	0	0	shared _vt.12WorldLevelDb	-	1	0		no
+800CEBB4	__12WorldLevelDb	64	0	0	shared _vt.12WorldLevelDb	-	1	0		no
+800CEBF4	getName__12WorldLevelDbPc	36	0	0	shared _vt.12WorldLevelDb	-	0	0		no
+800CEC18	setName__12WorldLevelDbPCc	28	0	0	shared _vt.12WorldLevelDb	-	0	0		no
+800CEC34	getWorld__12WorldLevelDb	12	0	0	shared _vt.12WorldLevelDb	-	1	0		no
+800CEC40	getInstance__12WorldLevelDb		1	1	-	-	0	0		open

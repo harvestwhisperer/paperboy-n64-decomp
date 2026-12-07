@@ -1,31 +1,31 @@
 #include "common.h"
-#include "types/unk_800BC390.h"
-#include "types/unk_800C87D8.h"
-#include "types/unk_800B46D8.h"
+#include "types/hidden_world_object.h"
+#include "types/track_obj.h"
+#include "types/track_obj_manager.h"
 #include "src/seg2/tu_90C10.h"
 
-s32 Unk_800BC390::vfunc4() {
+s32 HiddenWorldObject::draw() {
     return 0;
 }
 
-s32 Unk_800BC390::vfunc3(s32 steps) {
+s32 HiddenWorldObject::update(s32 steps) {
     return 0;
 }
 
-void Unk_800BC390::vfunc2() {
-    D_801272D0->func_800CA9D4(obj, desc, variant, 0);
-    Unk_800BC580::vfunc2();
+void HiddenWorldObject::release() {
+    gTrackObjManager->deleteTrackObj(obj, desc, variant, 0);
+    WorldObject::release();
 }
 
-s32 Unk_800BC390::vfunc6(Unk_800C79C0* desc, u8 variant, s32 binary) {
-    Unk_800BC580::vfunc6(desc, variant, binary);
-    obj = D_801272D0->func_800CAA20(desc, variant, 0, 0x4F, binary);
+s32 HiddenWorldObject::load(ObjectDesc* desc, u8 variant, s32 binary) {
+    WorldObject::load(desc, variant, binary);
+    obj = gTrackObjManager->makeTrackObj(desc, variant, 0, 0x4F, binary);
     return 0;
 }
 
-Unk_800BC390::~Unk_800BC390() {
+HiddenWorldObject::~HiddenWorldObject() {
 }
 
-Unk_800BC390::Unk_800BC390() {
+HiddenWorldObject::HiddenWorldObject() {
 }
 

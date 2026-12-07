@@ -1,4 +1,4 @@
 # src/main/tu_3D300  us rom 3D300-3D36C  vram 8003C700-8003C76C  1 functions
 # rodata: 3 labels 80003B90-80003BA0
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | __12Unk_8003C700 | 8003C700 | 0x6C | - | - | tu_3DE40:1 tu_F5C80:1 | - | - | 3 | - | - | -
+START | __13SoundListener | 8003C700 | 0x6C | - | - | tu_3DE40:1 tu_F5C80:1 | - | - | 3 | - | - | -

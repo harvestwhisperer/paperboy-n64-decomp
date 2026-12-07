@@ -7,18 +7,18 @@
   image file blit itself in (`GolImgFile` slot 6), with the colour key when flag 0x20 is set.
 - paperboy-n64's `BunyipScene` (vfunc16's second argument) is `GolImgFile`: same layout (format
   at 0x4C, size at 0x40/0x44, colour key at 0x9C, vptr at 0x5AC) and slot 6 is its blit.
-- Data owned: `.rodata` `D_80002430` (a zero `ColorRGBA`, the colour key stored when the device
+- Data owned: `.rodata` `gZeroColorKey` (a zero `ColorRGBA`, the colour key stored when the device
   sets flag 0x200), `_vt.10GolTexture` (14/15 pure).
 - Ported from paperboy-n64 `src/gol_texture.cpp`. Versions: identical.
 
 ## Functions (ROM order)
 | Function | What | Status |
 |---|---|---|
-| `func_80028F80` | `vfunc16`: create from an image file | matching |
+| `loadImage__10GolTextureP15GolRenderDeviceP10GolImgFile` | `vfunc16`: create from an image file | matching |
 | `__10GolTexture` | | matching |
 | `func_80029194`…`func_800292A8` | accessors: `unk34`, flags, `unk38`, the colour key (setting it sets flag 0x800), flag tests | matching |
 | `_._10GolTexture` | implicit destructor, emitted after the vtable | matching |
 
 ## Open questions
-- `GolTexture_Track` (`unk38`, 8 bytes) is still a paperboy-n64 nickname: rename to
+- `GolResourceName` (`unk38`, 8 bytes) is still a paperboy-n64 nickname: rename to
   `GolTexture_Sub` or a real type once its use is known.

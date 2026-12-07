@@ -1,12 +1,12 @@
 #include "common.h"
 #include "types/game.h"
-#include "types/unk_800EF238.h"
-#include "types/unk_800B8BC8.h"
-#include "types/unk_80111504.h"
-#include "types/unk_800B4860.h"
-#include "types/unk_800BC8F8.h"
-#include "types/unk_800CBF94.h"
-#include "types/unk_800C87D8.h"
+#include "types/collision_grid.h"
+#include "types/game_object.h"
+#include "types/collision_manager.h"
+#include "types/level_table.h"
+#include "types/particle_effect.h"
+#include "types/message_dispatcher.h"
+#include "types/track_obj.h"
 #include "ultra_gu.h"
 #include "src/main/tu_E2C0.h"
 #include "src/seg2/tu_93D30.h"
@@ -34,13 +34,13 @@ static inline f32 distance(Vec3f* a, Vec3f* b) {
 // skipping pairs that share their other band unless it starts here); handles the first
 // contact found. Nested calls stop at depth 6.
 #ifdef NON_MATCHING
-s32 Unk_800EF4EC::func_800EC540(Unk_800B8BC8* obj) {  // differs: saved registers and loop layout differ
+s32 CollisionBand::collideNeighbors(GameObject* obj) {  // differs: saved registers and loop layout differ
     Vec3f normal;
     Vec3f point;
     f32 d;
     s32 r;
-    Unk_800B8BC8* cur;
-    Unk_801113AC* link;
+    GameObject* cur;
+    CollisionGridLink* link;
     f32 x;
 
     point.z = 0.0f;
@@ -52,30 +52,30 @@ s32 Unk_800EF4EC::func_800EC540(Unk_800B8BC8* obj) {  // differs: saved register
         return 0;
     }
     link = &obj->link;
-    x = obj->func_800FA258();
-    for (cur = link->nodes[parity].next; cur != NULL && !(x < cur->func_800FA2A0());
+    x = obj->getRight();
+    for (cur = link->nodes[parity].next; cur != NULL && !(x < cur->getLeft());
          cur = cur->link.nodes[parity].next) {
         u32 f = link->flags & cur->link.flags;
         if ((f & 0x20) && !(f & mask)) {
             continue;
         }
         d = 0.0f;
-        if (func_800EF360(obj, cur, &d, &normal, &point)) {
-            func_800EF3C0(obj, cur, &d, &normal, &point);
+        if (testContact(obj, cur, &d, &normal, &point)) {
+            reportContact(obj, cur, &d, &normal, &point);
             r = 1;
             goto end;
         }
     }
-    x = obj->func_800FA2A0() - 64.0f;
-    for (cur = link->nodes[parity].prev; cur != NULL && !(cur->func_800FA2A0() < x);
+    x = obj->getLeft() - 64.0f;
+    for (cur = link->nodes[parity].prev; cur != NULL && !(cur->getLeft() < x);
          cur = cur->link.nodes[parity].prev) {
         u32 f = link->flags & cur->link.flags;
         if ((f & 0x20) && !(f & mask)) {
             continue;
         }
         d = 0.0f;
-        if (func_800EF360(obj, cur, &d, &normal, &point)) {
-            func_800EF3C0(obj, cur, &d, &normal, &point);
+        if (testContact(obj, cur, &d, &normal, &point)) {
+            reportContact(obj, cur, &d, &normal, &point);
             r = 1;
             goto end;
         }
@@ -86,14 +86,14 @@ end:
     return r;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_B4920", func_800EC540);
+INCLUDE_ASM("src/seg2/tu_B4920", collideNeighbors__13CollisionBandP10GameObject);
 #endif
 
 // The first object of this band (other than skip) whose sphere touches the sphere (pos, radius).
 #ifdef NON_MATCHING
-Unk_800B8BC8* Unk_800EF4EC::func_800EC77C(Vec3f* pos, f32 radius, Unk_800B8BC8* skip) {  // differs: loop layout and register allocation differ
-    Unk_800B8BC8* cur;
-    Unk_800B8BC8* n;
+GameObject* CollisionBand::findTouching(Vec3f* pos, f32 radius, GameObject* skip) {  // differs: loop layout and register allocation differ
+    GameObject* cur;
+    GameObject* n;
     f32 lim;
     Vec3f p;
 
@@ -104,21 +104,21 @@ Unk_800B8BC8* Unk_800EF4EC::func_800EC77C(Vec3f* pos, f32 radius, Unk_800B8BC8* 
     if (skip == NULL) {
         cur = head;
         if (lim < 0.0f) {
-            while ((n = cur->link.nodes[parity].next) != NULL && !(lim < n->func_800FA2A0())) {
+            while ((n = cur->link.nodes[parity].next) != NULL && !(lim < n->getLeft())) {
                 cur = n;
             }
         } else {
             cur = tail;
-            while ((n = cur->link.nodes[parity].prev) != NULL && !(n->func_800FA2A0() < lim)) {
+            while ((n = cur->link.nodes[parity].prev) != NULL && !(n->getLeft() < lim)) {
                 cur = n;
             }
         }
     } else {
         cur = skip;
-        while ((n = cur->link.nodes[parity].next) != NULL && !(lim < n->func_800FA2A0())) {
+        while ((n = cur->link.nodes[parity].next) != NULL && !(lim < n->getLeft())) {
             cur = n;
         }
-        while ((n = cur->link.nodes[parity].prev) != NULL && !(n->func_800FA2A0() < lim)) {
+        while ((n = cur->link.nodes[parity].prev) != NULL && !(n->getLeft() < lim)) {
             cur = n;
         }
     }
@@ -127,8 +127,8 @@ Unk_800B8BC8* Unk_800EF4EC::func_800EC77C(Vec3f* pos, f32 radius, Unk_800B8BC8* 
     }
     for (; cur != NULL; cur = cur->link.nodes[parity].next) {
         f32 r;
-        cur->func_800FA30C(&p);
-        r = cur->func_800FA2E8();
+        cur->getObjectCenter(&p);
+        r = cur->getBoundRadius();
         if (pos->x + radius < p.x - r) {
             return NULL;
         }
@@ -139,19 +139,19 @@ Unk_800B8BC8* Unk_800EF4EC::func_800EC77C(Vec3f* pos, f32 radius, Unk_800B8BC8* 
     return NULL;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_B4920", func_800EC77C);
+INCLUDE_ASM("src/seg2/tu_B4920", findTouching__13CollisionBandP5Vec3ffP10GameObject);
 #endif
 
 // Moves obj to its place in this band's order after its x changed.
 #ifdef NON_MATCHING
-void Unk_800EF4EC::func_800EC9D4(Unk_800B8BC8* obj, s32 moved) {  // differs: the link pointers are kept in other registers; loop layout differs
-    Unk_801113AC* link = &obj->link;
-    Unk_800B8BC8* cur = link->nodes[parity].prev;
-    Unk_800B8BC8* p;
-    Unk_800B8BC8* n;
-    f32 x = obj->func_800FA2A0();
+void CollisionBand::resortObject(GameObject* obj, s32 moved) {  // differs: the link pointers are kept in other registers; loop layout differs
+    CollisionGridLink* link = &obj->link;
+    GameObject* cur = link->nodes[parity].prev;
+    GameObject* p;
+    GameObject* n;
+    f32 x = obj->getLeft();
 
-    if (cur != NULL && x < cur->func_800FA2A0()) {
+    if (cur != NULL && x < cur->getLeft()) {
         p = link->nodes[parity].prev;
         n = link->nodes[parity].next;
         if (p != NULL) {
@@ -165,7 +165,7 @@ void Unk_800EF4EC::func_800EC9D4(Unk_800B8BC8* obj, s32 moved) {  // differs: th
             n->link.nodes[parity].prev = p;
         }
         while (1) {
-            Unk_801113AC* l;
+            CollisionGridLink* l;
             cur = cur->link.nodes[parity].prev;
             l = &obj->link;
             if (cur == NULL) {
@@ -175,16 +175,16 @@ void Unk_800EF4EC::func_800EC9D4(Unk_800B8BC8* obj, s32 moved) {  // differs: th
                 head = obj;
                 return;
             }
-            if (!(x < cur->func_800FA2A0())) {
+            if (!(x < cur->getLeft())) {
                 l->nodes[parity].prev = cur;
                 l->nodes[parity].next = cur->link.nodes[parity].next;
                 break;
             }
         }
     } else {
-        Unk_801113AC* link2 = &obj->link;
+        CollisionGridLink* link2 = &obj->link;
         cur = link2->nodes[parity].next;
-        if (cur == NULL || !(cur->func_800FA2A0() < x)) {
+        if (cur == NULL || !(cur->getLeft() < x)) {
             return;
         }
         p = link2->nodes[parity].prev;
@@ -200,7 +200,7 @@ void Unk_800EF4EC::func_800EC9D4(Unk_800B8BC8* obj, s32 moved) {  // differs: th
             n->link.nodes[parity].prev = p;
         }
         while (1) {
-            Unk_801113AC* l;
+            CollisionGridLink* l;
             cur = cur->link.nodes[parity].next;
             l = &obj->link;
             if (cur == NULL) {
@@ -210,7 +210,7 @@ void Unk_800EF4EC::func_800EC9D4(Unk_800B8BC8* obj, s32 moved) {  // differs: th
                 tail = obj;
                 return;
             }
-            if (!(cur->func_800FA2A0() < x)) {
+            if (!(cur->getLeft() < x)) {
                 l->nodes[parity].prev = cur->link.nodes[parity].prev;
                 l->nodes[parity].next = cur;
                 break;
@@ -218,19 +218,19 @@ void Unk_800EF4EC::func_800EC9D4(Unk_800B8BC8* obj, s32 moved) {  // differs: th
         }
     }
     {
-        Unk_801113AC* l = &obj->link;
+        CollisionGridLink* l = &obj->link;
         l->nodes[parity].prev->link.nodes[parity].next = obj;
         l->nodes[parity].next->link.nodes[parity].prev = obj;
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_B4920", func_800EC9D4);
+INCLUDE_ASM("src/seg2/tu_B4920", resortObject__13CollisionBandP10GameObjectl);
 #endif
 
 // Inserts obj in this band, ordered by its low x.
-void Unk_800EF4EC::func_800ECC60(Unk_800B8BC8* obj) {
-    Unk_801113AC* link = &obj->link;
-    Unk_800B8BC8* cur;
+void CollisionBand::insertSorted(GameObject* obj) {
+    CollisionGridLink* link = &obj->link;
+    GameObject* cur;
     f32 x;
 
     if (head == NULL) {
@@ -241,12 +241,12 @@ void Unk_800EF4EC::func_800ECC60(Unk_800B8BC8* obj) {
         return;
     }
     cur = tail;
-    x = obj->func_800FA2A0();
+    x = obj->getLeft();
     while (1) {
         if (cur == NULL) {
             break;
         }
-        if (cur->func_800FA2A0() < x) {
+        if (cur->getLeft() < x) {
             break;
         }
         cur = cur->link.nodes[parity].prev;
@@ -259,7 +259,7 @@ void Unk_800EF4EC::func_800ECC60(Unk_800B8BC8* obj) {
         return;
     }
     {
-        Unk_801113AC* curLink = &cur->link;
+        CollisionGridLink* curLink = &cur->link;
         if (curLink->nodes[parity].next == NULL) {
             link->nodes[parity].next = NULL;
             link->nodes[parity].prev = tail;
@@ -276,8 +276,8 @@ void Unk_800EF4EC::func_800ECC60(Unk_800B8BC8* obj) {
 
 // Removes obj from this band.
 #ifdef NON_MATCHING
-void Unk_800EF4EC::func_800ECE04(Unk_800B8BC8* obj) {  // differs: register allocation in the first unlink
-    Unk_8011141C* n = node(obj);
+void CollisionBand::unlink(GameObject* obj) {  // differs: register allocation in the first unlink
+    CollisionGridNode* n = node(obj);
     if (n->prev != NULL) {
         n->prev->link.nodes[parity].next = n->next;
     } else {
@@ -293,38 +293,38 @@ void Unk_800EF4EC::func_800ECE04(Unk_800B8BC8* obj) {  // differs: register allo
     node(obj)->prev = NULL;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_B4920", func_800ECE04);
+INCLUDE_ASM("src/seg2/tu_B4920", unlink__13CollisionBandP10GameObject);
 #endif
 
 // The nearest object of this band around obj that accept() takes, if nearer than range
 // (distance between the spheres).
 #ifdef NON_MATCHING
-Unk_800B8BC8* Unk_800EF4EC::func_800ECE90(Unk_800B8BC8* obj, s32 (*accept)(Unk_800B8BC8*), f32 range) {  // differs: loop layout differs (the accept/advance loops)
-    Unk_800B8BC8* best = NULL;
-    Unk_800B8BC8* cur;
+GameObject* CollisionBand::findNearest(GameObject* obj, s32 (*accept)(GameObject*), f32 range) {  // differs: loop layout differs (the accept/advance loops)
+    GameObject* best = NULL;
+    GameObject* cur;
     Vec3f pos;
     Vec3f p;
 
-    obj->func_800FA30C(&pos);
+    obj->getObjectCenter(&pos);
     for (cur = obj->link.nodes[parity].next; cur != NULL; cur = cur->link.nodes[parity].next) {
         if (!accept(cur)) {
             continue;
         }
-        if (!(pos.x - (cur->func_800FA2A0() + 64.0f) < range)) {
+        if (!(pos.x - (cur->getLeft() + 64.0f) < range)) {
             break;
         }
         while (1) {
             f32 dist;
-            cur->func_800FA30C(&p);
+            cur->getObjectCenter(&p);
             dist = distance(&pos, &p);
-            dist -= cur->func_800FA2E8();
+            dist -= cur->getBoundRadius();
             if (dist < range) {
                 best = cur;
                 range = dist;
             }
             do {
                 cur = cur->link.nodes[parity].next;
-                if (cur == NULL || range <= pos.x - (cur->func_800FA2A0() + 64.0f)) {
+                if (cur == NULL || range <= pos.x - (cur->getLeft() + 64.0f)) {
                     goto back;
                 }
             } while (!accept(cur));
@@ -335,21 +335,21 @@ back:
         if (!accept(cur)) {
             continue;
         }
-        if (!(cur->func_800FA2A0() - pos.x < range)) {
+        if (!(cur->getLeft() - pos.x < range)) {
             break;
         }
         while (1) {
             f32 dist;
-            cur->func_800FA30C(&p);
+            cur->getObjectCenter(&p);
             dist = distance(&pos, &p);
-            dist -= cur->func_800FA2E8();
+            dist -= cur->getBoundRadius();
             if (dist < range) {
                 best = cur;
                 range = dist;
             }
             do {
                 cur = cur->link.nodes[parity].prev;
-                if (cur == NULL || range <= cur->func_800FA2A0() - pos.x) {
+                if (cur == NULL || range <= cur->getLeft() - pos.x) {
                     return best;
                 }
             } while (!accept(cur));
@@ -358,13 +358,13 @@ back:
     return best;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_B4920", func_800ECE90);
+INCLUDE_ASM("src/seg2/tu_B4920", findNearest__13CollisionBandP10GameObjectPFP10GameObject_lf);
 #endif
 
 // Pushes a and b apart along normal: a by -t of the push, b by 1 - t, each only if it is
 // pushable (flags 0x40); the push is depth * 1.25 along the normal.
 #ifdef NON_MATCHING
-void func_800ED16C(Unk_800B8BC8* a, Unk_800B8BC8* b, f32 depth, Vec3f normal, Vec3f* point, f32 t) {  // differs: scheduling of the push vectors; frame size
+void Collision_PushApart(GameObject* a, GameObject* b, f32 depth, Vec3f normal, Vec3f* point, f32 t) {  // differs: scheduling of the push vectors; frame size
     Vec3f posA;
     Vec3f posB;
     Vec3f va;
@@ -379,8 +379,8 @@ void func_800ED16C(Unk_800B8BC8* a, Unk_800B8BC8* b, f32 depth, Vec3f normal, Ve
     f32 s;
     f32 scale = depth * 1.25f;
 
-    a->vfunc33(&va, &fa);
-    b->vfunc33(&vb, &fb);
+    a->getMotion(&va, &fa);
+    b->getMotion(&vb, &fb);
     diff.x = va.x - vb.x;
     diff.y = va.y - vb.y;
     diff.z = va.z - vb.z;
@@ -403,7 +403,7 @@ void func_800ED16C(Unk_800B8BC8* a, Unk_800B8BC8* b, f32 depth, Vec3f normal, Ve
         posA.x += delta.x;
         posA.y += delta.y;
         posA.z += delta.z;
-        a->vfunc32(&posA, 0);
+        a->moveTo(&posA, 0);
     }
     if ((b->flags >> 6) & 1) {
         f32 k = 1.0f - t;
@@ -413,60 +413,60 @@ void func_800ED16C(Unk_800B8BC8* a, Unk_800B8BC8* b, f32 depth, Vec3f normal, Ve
         posB.x += delta.x;
         posB.y += delta.y;
         posB.z += delta.z;
-        b->vfunc32(&posB, 1);
+        b->moveTo(&posB, 1);
     }
     if ((a->flags >> 6) & 1) {
-        a->vfunc32(&posA, 1);
+        a->moveTo(&posA, 1);
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_B4920", func_800ED16C);
+INCLUDE_ASM("src/seg2/tu_B4920", Collision_PushApart);
 #endif
 
 // Separates a and b after a contact (unless one ignores the other or the depth is below
 // 1/16), then, outside nested calls, puts each pushed object back on the ground.
 #ifdef NON_MATCHING
-void func_800ED448(Unk_800B8BC8* a, Unk_800B8BC8* b, f32 depth, Vec3f normal, Vec3f* point, f32 t, s32 flag) {  // differs: register allocation; the copies of the positions
+void Collision_Separate(GameObject* a, GameObject* b, f32 depth, Vec3f normal, Vec3f* point, f32 t, s32 flag) {  // differs: register allocation; the copies of the positions
     Vec3f pos;
-    TriData triA;
-    TriData triB;
+    GolTriangle triA;
+    GolTriangle triB;
 
     if (a == b->parent || b == a->parent || depth < 0.0625f) {
         return;
     }
-    D_801286A0++;
-    func_800ED16C(a, b, depth, normal, point, t);
-    D_801286A0--;
-    if (D_801286A0 > 0) {
+    sSeparateDepth++;
+    Collision_PushApart(a, b, depth, normal, point, t);
+    sSeparateDepth--;
+    if (sSeparateDepth > 0) {
         return;
     }
     if ((a->flags >> 6) & 1) {
         pos = a->pos;
-        if (a->func_800F9850()) {
-            func_800D33CC(&pos, &triA);
+        if (a->followsGround()) {
+            Ground_DropPoint(&pos, &triA);
         } else {
-            D_80129040->unk0.func_800EFCE4(&pos);
+            gCollisionManager->unk0.liftToGround(&pos);
         }
-        a->vfunc32(&pos, 0);
+        a->moveTo(&pos, 0);
     }
     if ((b->flags >> 6) & 1) {
         pos = b->pos;
-        if (b->func_800F9850()) {
-            func_800D33CC(&pos, &triB);
+        if (b->followsGround()) {
+            Ground_DropPoint(&pos, &triB);
         } else {
-            D_80129040->unk0.func_800EFCE4(&pos);
+            gCollisionManager->unk0.liftToGround(&pos);
         }
-        b->vfunc32(&pos, 0);
+        b->moveTo(&pos, 0);
     }
-    D_801286A0 = 0;
+    sSeparateDepth = 0;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_B4920", func_800ED448);
+INCLUDE_ASM("src/seg2/tu_B4920", Collision_Separate);
 #endif
 
 // The player's field at 0x270 (a target point) and the kinds 6/20/24 of tu_B4920's contacts;
 // not in the player's header yet.
-static inline Vec3f* targetOf(Unk_800B8BC8* obj) {
+static inline Vec3f* targetOf(GameObject* obj) {
     return (Vec3f*)((u8*)obj + 0x270);
 }
 
@@ -474,14 +474,14 @@ static inline Vec3f* targetOf(Unk_800B8BC8* obj) {
 // overlap; an object of kind 6 or 20 against one of kind 24 instead moves its target point
 // out of the other's sphere.
 #ifdef NON_MATCHING
-void func_800ED604(Unk_800B8BC8* a, Unk_800B8BC8* b, f32 t) {  // differs: draft: control flow of the kind swap and the push; the player field 0x270 read raw
+void Collision_SeparateSpheres(GameObject* a, GameObject* b, f32 t) {  // differs: draft: control flow of the kind swap and the push; the player field 0x270 read raw
     Vec3f posA;
     Vec3f posB;
     Vec3f dir;
     Vec3f delta;
     Vec3f target;
     Vec3f away;
-    TriData tri;
+    GolTriangle tri;
     s32 ka;
     s32 kb;
 
@@ -491,7 +491,7 @@ void func_800ED604(Unk_800B8BC8* a, Unk_800B8BC8* b, f32 t) {  // differs: draft
     kb = b->desc->unk64;
     ka = a->desc->unk64;
     if (kb == 0x18) {
-        Unk_800B8BC8* o = a;
+        GameObject* o = a;
         kb = ka;
         ka = 0x18;
         a = b;
@@ -502,17 +502,17 @@ void func_800ED604(Unk_800B8BC8* a, Unk_800B8BC8* b, f32 t) {  // differs: draft
         f32 rb;
         f32 dist;
         f32 overlap;
-        a->func_800FA30C(&posA);
-        b->func_800FA30C(&posB);
-        ra = a->func_800FA2E8();
+        a->getObjectCenter(&posA);
+        b->getObjectCenter(&posB);
+        ra = a->getBoundRadius();
         dir.x = posB.x - posA.x;
         dir.y = posB.y - posA.y;
         dir.z = posB.z - posA.z;
-        rb = b->func_800FA2E8();
+        rb = b->getBoundRadius();
         dist = sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
         vec3_normalize(&dir, &dir);
-        a->vfunc2(&posA);
-        b->vfunc2(&posB);
+        a->getPosition(&posA);
+        b->getPosition(&posB);
         overlap = (ra + rb) - dist;
         delta.x = dir.x * -overlap;
         delta.y = dir.y * -overlap;
@@ -526,15 +526,15 @@ void func_800ED604(Unk_800B8BC8* a, Unk_800B8BC8* b, f32 t) {  // differs: draft
         posB.x += delta.x;
         posB.z += delta.z;
         posB.y += delta.y;
-        func_8010CE7C(&posA, &tri);
-        func_8010CE7C(&posB, &tri);
+        Driving_SnapToGround(&posA, &tri);
+        Driving_SnapToGround(&posB, &tri);
         if ((a->flags >> 6) & 1) {
-            D_80129040->unk0.func_800EFCE4(&posA);
-            a->vfunc32(&posA, 0);
+            gCollisionManager->unk0.liftToGround(&posA);
+            a->moveTo(&posA, 0);
         }
         if ((b->flags >> 6) & 1) {
-            D_80129040->unk0.func_800EFCE4(&posB);
-            b->vfunc32(&posB, 0);
+            gCollisionManager->unk0.liftToGround(&posB);
+            b->moveTo(&posB, 0);
         }
         return;
     }
@@ -545,10 +545,10 @@ void func_800ED604(Unk_800B8BC8* a, Unk_800B8BC8* b, f32 t) {  // differs: draft
             f32 rb;
             f32 s;
             target = *targetOf(a);
-            a->func_800FA30C(&posA);
-            b->func_800FA30C(&posB);
-            ra = a->func_800FA2E8();
-            rb = b->func_800FA2E8();
+            a->getObjectCenter(&posA);
+            b->getObjectCenter(&posB);
+            ra = a->getBoundRadius();
+            rb = b->getBoundRadius();
             away.z = 0.0f;
             away.x = posA.x - posB.x;
             away.y = posA.y - posB.y;
@@ -567,40 +567,40 @@ void func_800ED604(Unk_800B8BC8* a, Unk_800B8BC8* b, f32 t) {  // differs: draft
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_B4920", func_800ED604);
+INCLUDE_ASM("src/seg2/tu_B4920", Collision_SeparateSpheres);
 #endif
 
 // The player's fields at 0x1CC and 0x234 and a description's at 0x74/0x78 (damage limits),
 // not in their headers yet.
 static inline s32* playerField(s32 offset) {
-    return (s32*)((u8*)D_80128FD8 + offset);
+    return (s32*)((u8*)gPlayer + offset);
 }
 
-static inline s32 descField(Unk_800B8BC8* obj, s32 offset) {
+static inline s32 descField(GameObject* obj, s32 offset) {
     return *(s32*)((u8*)obj->desc + offset);
 }
 
 #ifdef NON_MATCHING
-static const Vec3f D_800B8600 = { 0.0f, 20.0f, 0.0f };
+static const Vec3f sCoinIconOffset = { 0.0f, 20.0f, 0.0f };
 
 // Handles a contact between a and b: records both as the grid's stand-ins, works out the
 // share of the push from their masses (vfunc29) and pushability, lets a bouncing object
 // rebound, sends the hit messages (0x2C..0x2F) through the dispatcher once per pair every
 // 333 ticks, scores a delivery icon ("GIcon"), and separates them.
-void Unk_800EF238::func_800ED9B8(Unk_800B8BC8* a, Unk_800B8BC8* b, f32* depth, Vec3f* normal, Vec3f* point) {  // differs: draft: branch layout of the hit messages; flag bits 16 tested with lhu; player and description fields read raw
-    Unk_800EFF10_Vec3 diff;
+void CollisionGrid::handleContact(GameObject* a, GameObject* b, f32* depth, Vec3f* normal, Vec3f* point) {  // differs: draft: branch layout of the hit messages; flag bits 16 tested with lhu; player and description fields read raw
+    ClearedVec3 diff;
     f32 ma;
     f32 mb;
     f32 t;
     s32 bounced;
     f32 dist;
-    Unk_800B8BC8* last;
+    GameObject* last;
     u32 lastTime;
-    Unk_800B8BC8* lastB;
+    GameObject* lastB;
     u32 lastTimeB;
 
-    ma = a->vfunc29();
-    mb = b->vfunc29();
+    ma = a->getMass();
+    mb = b->getMass();
     if (((b->flags >> 8) & 1) && ((a->flags >> 9) & 1)) {
         *playerField(0x234) = (s32)b;
         return;
@@ -611,12 +611,12 @@ void Unk_800EF238::func_800ED9B8(Unk_800B8BC8* a, Unk_800B8BC8* b, f32* depth, V
     }
     entries[0].obj = a;
     entries[0].pos = a->pos;
-    a->vfunc30(&entries[0].unk10, &entries[0].unk1C);
-    a->vfunc33(&entries[0].unk2C, &entries[0].unk28);
+    a->getOrientation(&entries[0].unk10, &entries[0].unk1C);
+    a->getMotion(&entries[0].unk2C, &entries[0].unk28);
     entries[1].obj = b;
     entries[1].pos = b->pos;
-    b->vfunc30(&entries[1].unk10, &entries[1].unk1C);
-    b->vfunc33(&entries[1].unk2C, &entries[1].unk28);
+    b->getOrientation(&entries[1].unk10, &entries[1].unk1C);
+    b->getMotion(&entries[1].unk2C, &entries[1].unk28);
     bounced = 0;
     if (!((a->flags >> 6) & 1) || mb < 1.0f) {
         t = 0.0f;
@@ -628,20 +628,20 @@ void Unk_800EF238::func_800ED9B8(Unk_800B8BC8* a, Unk_800B8BC8* b, f32* depth, V
         t = 1.0f;
     }
     {
-        Unk_800EFF10_Vec3 vel;
+        ClearedVec3 vel;
         f32 speed = 0.0f;
-        Unk_800B8BC8* mover = NULL;
+        GameObject* mover = NULL;
         if ((a->flags >> 9) & 1) {
-            a->vfunc33(&vel, &speed);
+            a->getMotion(&vel, &speed);
         } else if ((b->flags >> 9) & 1) {
-            b->vfunc33(&vel, &speed);
+            b->getMotion(&vel, &speed);
         }
         if ((a->flags >> 9) & 1) {
-            if (D_80128FD8->func_80105AF0() == 0 && vel.z < -10.0f && point->z < entries[0].pos.z) {
+            if (gPlayer->rightIfFlipped() == 0 && vel.z < -10.0f && point->z < entries[0].pos.z) {
                 mover = a;
             }
         } else if ((b->flags >> 9) & 1) {
-            if (D_80128FD8->func_80105AF0() == 0 && vel.z < -10.0f && point->z < entries[1].pos.z) {
+            if (gPlayer->rightIfFlipped() == 0 && vel.z < -10.0f && point->z < entries[1].pos.z) {
                 mover = b;
             }
         }
@@ -649,7 +649,7 @@ void Unk_800EF238::func_800ED9B8(Unk_800B8BC8* a, Unk_800B8BC8* b, f32* depth, V
             bounced = 1;
             *playerField(0x1CC) = 1;
             vel.z = -(vel.z * 0.8f);
-            mover->vfunc34(&vel, speed);
+            mover->setMotion(&vel, speed);
         }
     }
     last = a->link.last;
@@ -661,7 +661,7 @@ void Unk_800EF238::func_800ED9B8(Unk_800B8BC8* a, Unk_800B8BC8* b, f32* depth, V
     b->link.last = a;
     b->link.lastTime = unk4;
     if ((last != b || (u32)unk4 >= lastTime + 333) && (lastB != a || (u32)unk4 >= lastTimeB + 333)) {
-        Unk_800B8BC8* scorer = NULL;
+        GameObject* scorer = NULL;
         if ((a->flags >> 11) & 1) {
             if (((b->flags >> 16) & 1) && !((a->flags >> 12) & 1)) {
                 scorer = a;
@@ -670,17 +670,17 @@ void Unk_800EF238::func_800ED9B8(Unk_800B8BC8* a, Unk_800B8BC8* b, f32* depth, V
             scorer = b;
         }
         if (scorer != NULL) {
-            s8 id = D_80127330->func_800CD658((s32)scorer);
-            if (D_8006AB10->func_80008D3C(id) == 0) {
-                D_8006AB10->func_80008CE4(id);
+            s8 id = gLevelTable->findId((s32)scorer);
+            if (gGameSubContext->testLevelFlag(id) == 0) {
+                gGameSubContext->setLevelFlag(id);
                 scorer->flags |= 0x1000;
                 if ((scorer->flags >> 5) & 1) {
-                    Unk_800EFF10_Vec3 v;
-                    Vec3f offset = D_800B8600;
-                    scorer->vfunc35(&offset, &v, "GIcon");
-                    ((Unk_800BC8F8*)D_80128FD8->func_80100F78(0xE))->func_8011A760((s32)scorer, NULL, -1);
-                    ((Unk_800BC8F8*)D_80128FD8->func_80100F78(0xD))->func_8011A760((s32)scorer, NULL, -1);
-                    D_80128FD8->vfunc44(0xD7);
+                    ClearedVec3 v;
+                    Vec3f offset = sCoinIconOffset;
+                    scorer->shoot(&offset, &v, "GIcon");
+                    ((ParticleEffect*)gPlayer->findScriptEffect(0xE))->emit((s32)scorer, NULL, -1);
+                    ((ParticleEffect*)gPlayer->findScriptEffect(0xD))->emit((s32)scorer, NULL, -1);
+                    gPlayer->playSound(0xD7);
                 }
             }
         }
@@ -696,7 +696,7 @@ void Unk_800EF238::func_800ED9B8(Unk_800B8BC8* a, Unk_800B8BC8* b, f32* depth, V
             dist = (dist + dn) * 0.5f;
         }
         {
-            Unk_800CB950 msg((Unk_800B4700*)NULL, NULL, 0x27);
+            DispatchMessage msg((DispatchEntity*)NULL, NULL, 0x27);
             s32 kind = 0;
             if (((a->flags >> 9) & 1) && descField(b, 0x78) * 3 <= dist) {
                 kind = bounced ? 0x2C : 0x2F;
@@ -710,16 +710,16 @@ void Unk_800EF238::func_800ED9B8(Unk_800B8BC8* a, Unk_800B8BC8* b, f32* depth, V
             }
             if (kind != 0) {
                 if (kind == 0x2C || kind == 0x2D) {
-                    a->vfunc53(b);
+                    a->bump(b);
                 } else {
-                    a->vfunc54(b);
+                    a->crash(b);
                 }
-                msg.a = (Unk_800B4700*)a;
-                msg.b = (Unk_800B4700*)b;
+                msg.a = (DispatchEntity*)a;
+                msg.b = (DispatchEntity*)b;
                 msg.c = kind;
-                D_80127304->func_800CB950(msg, 1);
+                gMessageDispatcher->send(msg, 1);
                 if (kind != 0x2D && kind != 0x2F && ((b->flags >> 16) & 1 || bounced)) {
-                    a->vfunc55(kind);
+                    a->addScore(kind);
                 }
             }
             kind = 0;
@@ -735,44 +735,44 @@ void Unk_800EF238::func_800ED9B8(Unk_800B8BC8* a, Unk_800B8BC8* b, f32* depth, V
             }
             if (kind != 0) {
                 if (kind == 0x2C || kind == 0x2D) {
-                    b->vfunc53(a);
+                    b->bump(a);
                 } else {
-                    b->vfunc54(a);
+                    b->crash(a);
                 }
-                msg.a = (Unk_800B4700*)b;
-                msg.b = (Unk_800B4700*)a;
+                msg.a = (DispatchEntity*)b;
+                msg.b = (DispatchEntity*)a;
                 msg.c = kind;
-                D_80127304->func_800CB950(msg, 1);
+                gMessageDispatcher->send(msg, 1);
                 if (kind != 0x2D && kind != 0x2F && ((a->flags >> 16) & 1 || bounced)) {
-                    b->vfunc55(kind);
+                    b->addScore(kind);
                 }
             }
         }
     }
     if (*depth == 0.0f) {
-        func_800ED604(a, b, t);
+        Collision_SeparateSpheres(a, b, t);
         entries[0].obj = NULL;
     } else {
-        func_800ED448(a, b, *depth, *normal, point, t, 1);
+        Collision_Separate(a, b, *depth, *normal, point, t, 1);
         entries[0].obj = NULL;
     }
     entries[1].obj = NULL;
 }
 #else
-INCLUDE_RODATA("src/seg2/tu_B4920", D_800B8600);
+INCLUDE_RODATA("src/seg2/tu_B4920", sCoinIconOffset);
 
 INCLUDE_RODATA("src/seg2/tu_B4920", D_800B860C);
 
-INCLUDE_ASM("src/seg2/tu_B4920", func_800ED9B8);
+INCLUDE_ASM("src/seg2/tu_B4920", handleContact__13CollisionGridP10GameObjectT1PfP5Vec3fT4);
 #endif
 
 // Updates obj's place in the grid after it moved (moved: mark it); objects spanning more than
 // two bands leave the grid, objects outside it are removed (vfunc38). Then collides it with
 // its bands if it moved and the grid is live (unk0).
 #ifdef NON_MATCHING
-void Unk_800EF238::func_800EE6E8(Unk_800B8BC8* obj, s32 moved) {  // differs: band addresses computed as this + (i * 24 + 8) instead of (i * 24 + this) + 8
+void CollisionGrid::updateObject(GameObject* obj, s32 moved) {  // differs: band addresses computed as this + (i * 24 + 8) instead of (i * 24 + this) + 8
     s32 skip = 0;
-    Unk_801113AC* link;
+    CollisionGridLink* link;
     s32 oldLo;
     s32 oldHi;
     s32 lo;
@@ -788,68 +788,68 @@ void Unk_800EF238::func_800EE6E8(Unk_800B8BC8* obj, s32 moved) {  // differs: ba
     if (moved) {
         link->flags |= 1;
     }
-    oldLo = link->func_801112CC();
-    oldHi = link->func_80111290();
-    lo = BAND(obj->func_800FA210());
-    hi = BAND(obj->func_800FA1C8());
+    oldLo = link->getLowBand();
+    oldHi = link->getHighBand();
+    lo = BAND(obj->getBottom());
+    hi = BAND(obj->getTop());
     if (hi - lo >= 2) {
-        obj->func_800FA3DC();
+        obj->setPassThrough();
         return;
     }
     if (lo < 0 || hi >= 32) {
-        obj->vfunc38();
+        obj->remove();
         return;
     }
     if (lo != oldLo || hi != oldHi) {
         if (lo != oldLo && hi != oldLo) {
-            bands[oldLo].func_800ECE04(obj);
+            bands[oldLo].unlink(obj);
         }
         if (lo != oldHi && hi != oldHi && oldLo != oldHi) {
-            bands[oldHi].func_800ECE04(obj);
+            bands[oldHi].unlink(obj);
         }
         if (lo != oldLo && lo != oldHi) {
-            bands[lo].func_800ECC60(obj);
+            bands[lo].insertSorted(obj);
         }
         if (hi != oldHi && hi != oldLo && hi != lo) {
-            bands[hi].func_800ECC60(obj);
+            bands[hi].insertSorted(obj);
         }
-        link->func_801112D8(lo);
-        link->func_8011129C(hi);
+        link->setLowBand(lo);
+        link->setHighBand(hi);
     }
-    bands[lo].func_800EC9D4(obj, moved);
+    bands[lo].resortObject(obj, moved);
     if (lo != hi) {
-        bands[hi].func_800EC9D4(obj, moved);
+        bands[hi].resortObject(obj, moved);
     }
     if (moved && unk0) {
-        bands[lo].func_800EC540(obj);
+        bands[lo].collideNeighbors(obj);
         if (lo != hi) {
-            bands[hi].func_800EC540(obj);
+            bands[hi].collideNeighbors(obj);
         }
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_B4920", func_800EE6E8);
+INCLUDE_ASM("src/seg2/tu_B4920", updateObject__13CollisionGridP10GameObjectl);
 #endif
 
 // The nearest object around obj (in its band below and above) that accept() takes, within
 // range; band lo is searched twice (the second search was meant for hi).
 #ifdef NON_MATCHING
-Unk_800B8BC8* Unk_800EF238::func_800EE994(Unk_800B8BC8* obj, s32 (*accept)(Unk_800B8BC8*), f32 range) {  // differs: register allocation; the distance helper
+GameObject* CollisionGrid::findNearestAround(GameObject* obj, s32 (*accept)(GameObject*), f32 range) {  // differs: register allocation; the distance helper
     Vec3f pos;
     Vec3f p;
-    Unk_800B8BC8* r1 = NULL;
-    Unk_800B8BC8* r2 = r1;
+    GameObject* r1 = NULL;
+    GameObject* r2 = r1;
     s32 lo;
     s32 hi;
 
-    obj->func_800FA30C(&pos);
+    obj->getObjectCenter(&pos);
     lo = BAND(pos.y - range);
     hi = BAND(pos.y + range);
     if ((u32)lo < 32) {
-        r1 = bands[lo].func_800ECE90(obj, accept, range);
+        r1 = bands[lo].findNearest(obj, accept, range);
     }
     if ((u32)hi < 32 && lo < hi) {
-        r2 = bands[lo].func_800ECE90(obj, accept, range);
+        r2 = bands[lo].findNearest(obj, accept, range);
     }
     if (r2 == NULL) {
         return r1;
@@ -860,55 +860,55 @@ Unk_800B8BC8* Unk_800EF238::func_800EE994(Unk_800B8BC8* obj, s32 (*accept)(Unk_8
     {
         f32 d1;
         f32 d2;
-        r1->func_800FA30C(&p);
+        r1->getObjectCenter(&p);
         d1 = distance(&pos, &p);
-        d1 -= r1->func_800FA2E8();
-        r2->func_800FA30C(&p);
+        d1 -= r1->getBoundRadius();
+        r2->getObjectCenter(&p);
         d2 = distance(&pos, &p);
-        if (d1 < d2 - r2->func_800FA2E8()) {
+        if (d1 < d2 - r2->getBoundRadius()) {
             return r1;
         }
         return r2;
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_B4920", func_800EE994);
+INCLUDE_ASM("src/seg2/tu_B4920", findNearestAround__13CollisionGridP10GameObjectPFP10GameObject_lf);
 #endif
 
 // The first object (other than skip) whose sphere touches the sphere (pos, radius): searches
 // the bands skip lies in first, then the bands of the sphere.
-Unk_800B8BC8* Unk_800EF238::func_800EEBC4(Vec3f* pos, f32 radius, Unk_800B8BC8* skip) {
-    Unk_800B8BC8* r;
+GameObject* CollisionGrid::findTouching(Vec3f* pos, f32 radius, GameObject* skip) {
+    GameObject* r;
     s32 lo = BAND(pos->y - radius);
     s32 hi = BAND(pos->y + radius);
     s32 skipLo = -1;
     s32 skipHi = -1;
 
     if (skip != NULL) {
-        skipLo = BAND(skip->func_800FA210());
-        skipHi = BAND(skip->func_800FA1C8());
+        skipLo = BAND(skip->getBottom());
+        skipHi = BAND(skip->getTop());
     }
     if (lo <= 0 || hi >= 32) {
         return NULL;
     }
     if (lo == skipLo || lo == skipHi) {
-        r = bands[lo].func_800EC77C(pos, radius, skip);
+        r = bands[lo].findTouching(pos, radius, skip);
         if (r != NULL && r != skip) {
             return r;
         }
     }
     if (hi == skipLo || hi == skipHi) {
-        r = bands[hi].func_800EC77C(pos, radius, skip);
+        r = bands[hi].findTouching(pos, radius, skip);
         if (r != NULL && r != skip) {
             return r;
         }
     }
-    r = bands[lo].func_800EC77C(pos, radius, NULL);
+    r = bands[lo].findTouching(pos, radius, NULL);
     if (r != NULL && r != skip) {
         return r;
     }
     if (lo != hi) {
-        r = bands[hi].func_800EC77C(pos, radius, NULL);
+        r = bands[hi].findTouching(pos, radius, NULL);
         if (r != NULL && r != skip) {
             return r;
         }
@@ -917,8 +917,8 @@ Unk_800B8BC8* Unk_800EF238::func_800EEBC4(Vec3f* pos, f32 radius, Unk_800B8BC8* 
 }
 
 // obj's vfunc33 values, or its stand-in's while it is in a contact.
-void Unk_800EF238::func_800EEDC0(Unk_800B8BC8* obj, Vec3f* v, f32* f) {
-    Unk_800EF238_Entry* e = &entries[0];
+void CollisionGrid::getSphere(GameObject* obj, Vec3f* v, f32* f) {
+    CollisionGrid_Entry* e = &entries[0];
     if (obj != entries[0].obj) {
         e = NULL;
         if (obj == entries[1].obj) {
@@ -930,12 +930,12 @@ void Unk_800EF238::func_800EEDC0(Unk_800B8BC8* obj, Vec3f* v, f32* f) {
         *f = e->unk28;
         return;
     }
-    obj->vfunc33(v, f);
+    obj->getMotion(v, f);
 }
 
 // obj's vfunc30 values, or its stand-in's.
-void Unk_800EF238::func_800EEE38(Unk_800B8BC8* obj, Vec3f* a, Vec3f* b) {
-    Unk_800EF238_Entry* e = &entries[0];
+void CollisionGrid::getOrientation(GameObject* obj, Vec3f* a, Vec3f* b) {
+    CollisionGrid_Entry* e = &entries[0];
     if (obj != entries[0].obj) {
         e = NULL;
         if (obj == entries[1].obj) {
@@ -947,12 +947,12 @@ void Unk_800EF238::func_800EEE38(Unk_800B8BC8* obj, Vec3f* a, Vec3f* b) {
         *b = e->unk1C;
         return;
     }
-    obj->vfunc30(a, b);
+    obj->getOrientation(a, b);
 }
 
 // obj's position, or its stand-in's.
-void Unk_800EF238::func_800EEEC4(Unk_800B8BC8* obj, Vec3f* out) {
-    Unk_800EF238_Entry* e = &entries[0];
+void CollisionGrid::getPosition(GameObject* obj, Vec3f* out) {
+    CollisionGrid_Entry* e = &entries[0];
     if (obj != entries[0].obj) {
         e = NULL;
         if (obj == entries[1].obj) {
@@ -967,7 +967,7 @@ void Unk_800EF238::func_800EEEC4(Unk_800B8BC8* obj, Vec3f* out) {
 }
 
 // obj's stand-in, if it has one.
-Unk_800EF238_Entry* Unk_800EF238::func_800EEF24(Unk_800B8BC8* obj) {
+CollisionGrid_Entry* CollisionGrid::findEntry(GameObject* obj) {
     if (obj == entries[0].obj) {
         return &entries[0];
     }
@@ -978,47 +978,47 @@ Unk_800EF238_Entry* Unk_800EF238::func_800EEF24(Unk_800B8BC8* obj) {
 }
 
 // Takes obj out of the grid.
-void Unk_800EF238::func_800EEF4C(Unk_800B8BC8* obj) {
+void CollisionGrid::remove(GameObject* obj) {
     if (!((obj->flags >> 7) & 1)) {
-        Unk_801113AC* link = &obj->link;
-        s32 lo = link->func_801112CC();
-        s32 hi = link->func_80111290();
-        link->func_801112D8(-2);
-        link->func_8011129C(-2);
-        bands[lo].func_800ECE04(obj);
+        CollisionGridLink* link = &obj->link;
+        s32 lo = link->getLowBand();
+        s32 hi = link->getHighBand();
+        link->setLowBand(-2);
+        link->setHighBand(-2);
+        bands[lo].unlink(obj);
         if (lo < hi) {
-            bands[hi].func_800ECE04(obj);
+            bands[hi].unlink(obj);
         }
         link->flags |= 2;
     }
 }
 
 // Puts obj into the grid if it fits (at most two bands, inside the grid).
-void Unk_800EF238::func_800EF01C(Unk_800B8BC8* obj) {
+void CollisionGrid::insert(GameObject* obj) {
     if ((obj->flags >> 7) & 1) {
-        s32 lo = BAND(obj->func_800FA210());
-        s32 hi = BAND(obj->func_800FA1C8());
+        s32 lo = BAND(obj->getBottom());
+        s32 hi = BAND(obj->getTop());
         if (hi - lo < 2 && lo >= 0 && hi < 32) {
-            Unk_801113AC* link = &obj->link;
-            link->func_8011133C();
-            link->func_801112D8(lo);
-            link->func_8011129C(hi);
-            bands[lo].func_800ECC60(obj);
+            CollisionGridLink* link = &obj->link;
+            link->reset();
+            link->setLowBand(lo);
+            link->setHighBand(hi);
+            bands[lo].insertSorted(obj);
             if (lo < hi) {
-                bands[hi].func_800ECC60(obj);
+                bands[hi].insertSorted(obj);
             }
         }
     }
 }
 
-void Unk_800EF238::func_800EF134() {
+void CollisionGrid::updateBands() {
     s32 i;
     for (i = 0; i < 32; i++) {
         bands[i].func_800EF490();
     }
 }
 
-void Unk_800EF238::func_800EF14C(s32 dt) {
+void CollisionGrid::tick(s32 dt) {
     s32 i;
     unk4 += dt;
     for (i = 0; i < 32; i++) {
@@ -1026,7 +1026,7 @@ void Unk_800EF238::func_800EF14C(s32 dt) {
     }
 }
 
-void Unk_800EF238::func_800EF170() {
+void CollisionGrid::reset() {
     s32 i;
     unk0 = 0;
     unk4 = 0;
@@ -1035,28 +1035,28 @@ void Unk_800EF238::func_800EF170() {
     }
 }
 
-Unk_800EF238::~Unk_800EF238() {
+CollisionGrid::~CollisionGrid() {
 }
 
-Unk_800EF238::Unk_800EF238() : unk0(0), unk4(0) {
+CollisionGrid::CollisionGrid() : unk0(0), unk4(0) {
 }
 
 // The distance from pos to obj's sphere.
-f32 func_800EF29C(Vec3f* pos, Unk_800B8BC8* obj) {
+f32 Collision_DistanceToSphere(Vec3f* pos, GameObject* obj) {
     Vec3f p;
     f32 d;
-    obj->func_800FA30C(&p);
+    obj->getObjectCenter(&p);
     d = distance(pos, &p);
-    return d - obj->func_800FA2E8();
+    return d - obj->getBoundRadius();
 }
 
-void Unk_800EF4EC::func_800EF344(Unk_800B8BC8* obj, s32 moved) {
-    func_800EC9D4(obj, moved);
+void CollisionBand::resort(GameObject* obj, s32 moved) {
+    resortObject(obj, moved);
 }
 
-// Whether a and b touch (func_800FA330); while nested, a pair that ignores each other
+// Whether a and b touch (collidesWith); while nested, a pair that ignores each other
 // (unk8C both ways) does not.
-s32 Unk_800EF4EC::func_800EF360(Unk_800B8BC8* a, Unk_800B8BC8* b, f32* d, Vec3f* normal, Vec3f* point) {
+s32 CollisionBand::testContact(GameObject* a, GameObject* b, f32* d, Vec3f* normal, Vec3f* point) {
     if (depth >= 2) {
         s32 x = 0;
         if (a->link.last == b) {
@@ -1066,38 +1066,38 @@ s32 Unk_800EF4EC::func_800EF360(Unk_800B8BC8* a, Unk_800B8BC8* b, f32* d, Vec3f*
             return 0;
         }
     }
-    return a->func_800FA330(b, d, normal, point);
+    return a->collidesWith(b, d, normal, point);
 }
 
-void Unk_800EF4EC::func_800EF3C0(Unk_800B8BC8* a, Unk_800B8BC8* b, f32* d, Vec3f* normal, Vec3f* point) {
-    D_80129040->table.func_800ED9B8(a, b, d, normal, point);
+void CollisionBand::reportContact(GameObject* a, GameObject* b, f32* d, Vec3f* normal, Vec3f* point) {
+    gCollisionManager->table.handleContact(a, b, d, normal, point);
 }
 
 // Handles a contact between a and b if they touch.
-s32 Unk_800EFF10::func_800EF3F4(Unk_800B8BC8* a, Unk_800B8BC8* b) {
+s32 WorldCollision::testAndSeparate(GameObject* a, GameObject* b) {
     Vec3f normal;
     Vec3f point;
     f32 d;
 
     s32 r;
-    if (!a->func_800F7DC0(b, &d, &normal, &point)) {
+    if (!a->testCollision(b, &d, &normal, &point)) {
         r = 0;
     } else {
-        func_800ED448(a, b, d, normal, &point, 1.0f, 0);
+        Collision_Separate(a, b, d, normal, &point, 1.0f, 0);
         r = 1;
     }
     return r;
 }
 
-// The out-of-line copies of Unk_800EF4EC's inline members (header). #pragma implementation
-// would emit them, but also Unk_800EF238_Entry's constructor and destructor and
-// Unk_800EF4EC::node, which the ROM does not have.
-INCLUDE_ASM("src/seg2/tu_B4920", func_800EF490__12Unk_800EF4EC);
+// The out-of-line copies of CollisionBand's inline members (header). #pragma implementation
+// would emit them, but also CollisionGrid_Entry's constructor and destructor and
+// CollisionBand::node, which the ROM does not have.
+INCLUDE_ASM("src/seg2/tu_B4920", func_800EF490__13CollisionBand);
 
-INCLUDE_ASM("src/seg2/tu_B4920", func_800EF498__12Unk_800EF4EC);
+INCLUDE_ASM("src/seg2/tu_B4920", func_800EF498__13CollisionBand);
 
-INCLUDE_ASM("src/seg2/tu_B4920", set__12Unk_800EF4ECl);
+INCLUDE_ASM("src/seg2/tu_B4920", set__13CollisionBandl);
 
-INCLUDE_ASM("src/seg2/tu_B4920", _._12Unk_800EF4EC);
+INCLUDE_ASM("src/seg2/tu_B4920", _._13CollisionBand);
 
-INCLUDE_ASM("src/seg2/tu_B4920", __12Unk_800EF4EC);
+INCLUDE_ASM("src/seg2/tu_B4920", __13CollisionBand);

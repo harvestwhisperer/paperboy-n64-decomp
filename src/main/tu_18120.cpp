@@ -12,50 +12,50 @@ INCLUDE_RODATA("src/main/tu_18120", D_800014F0);
 
 INCLUDE_RODATA("src/main/tu_18120", D_80001530);
 
-void GolFontBase::vfunc1(const char* arg1, GolRenderDevice* arg2) {
+void GolFontBase::build(const char* arg1, GolRenderDevice* arg2) {
     GolSurfaceFormat fmt;
 
     GolImgFile* ctx;
     if (this->unk28 & 0x10) {
-        ctx = &D_80070508;
+        ctx = &gTgaReader;
     } else {
-        ctx = &D_8006F630;
+        ctx = &gBmpReader;
     }
 
-    ctx->vfunc3(arg1);
+    ctx->open(arg1);
 
     this->unk18 = ctx->unk44;
 
-    D_8008CA40.flags = this->unk28;
-    D_8006F624 = &D_8008CA40;
+    gFontTexture.flags = this->unk28;
+    gFontTexturePtr = &gFontTexture;
 
     if (this->unk28 & 0x20) {
-        D_8008CA40.unk30 = this->unk34;
-        D_8008CA40.unk30.a = 0;
-        D_8008CA40.flags |= 0x800;
+        gFontTexture.unk30 = this->unk34;
+        gFontTexture.unk30.a = 0;
+        gFontTexture.flags |= 0x800;
     }
 
-    D_8006F624->vfunc16(arg2, ctx);
+    gFontTexturePtr->loadImage(arg2, ctx);
 
-    fmt = D_8006F624->hdr;
+    fmt = gFontTexturePtr->hdr;
 
-    ctx->vfunc4();
+    ctx->close();
 
-    func_800176EC(arg1);
-    func_800179CC(arg2, &fmt);
+    measureGlyphs(arg1);
+    packStrips(arg2, &fmt);
 
-    this->vfunc2(arg2, &fmt);
+    this->createStrips(arg2, &fmt);
 
-    func_80017DA8();
-    qsort(this->unk24, this->unk20, 0xC, func_8001908C);
+    blitGlyphs();
+    qsort(this->unk24, this->unk20, 0xC, Font_CompareGlyphs);
 
-    D_8006F624->flags = 0;
-    D_8006F624->vfunc15();
+    gFontTexturePtr->flags = 0;
+    gFontTexturePtr->destroy();
 }
 
 #ifdef NON_MATCHING
 // differs: register allocation and the branch layout around the first assert (paperboy-n64 draft)
-void GolFontBase::func_800176EC(const char* arg1) {
+void GolFontBase::measureGlyphs(const char* arg1) {
     char buf[256];
     u8* addr;
     s32 pitch;
@@ -65,37 +65,37 @@ void GolFontBase::func_800176EC(const char* arg1) {
     if (glyphBuf == NULL) {
         __assert(D_80001530, NULL, 0, NULL);
     }
-    D_8006F624->vfunc2(&addr, &pitch, 1);
-    func_80019800(glyphBuf, addr, pitch);
-    s32 r = func_80019648(glyphBuf, addr, pitch, 0);
+    gFontTexturePtr->lock(&addr, &pitch, 1);
+    readReferenceColumn(glyphBuf, addr, pitch);
+    s32 r = countSeparatorColumns(glyphBuf, addr, pitch, 0);
     this->unk14 = r;
     this->unk24[0].unk2 = 0;
     this->unk24[0].unkA = this->unk14;
     s32 x = r + 1;
     for (; i < this->unk20; i++) {
         if (i != 1) {
-            x += func_80019648(glyphBuf, addr, pitch, x);
+            x += countSeparatorColumns(glyphBuf, addr, pitch, x);
         }
         this->unk24[i].unk2 = x;
-        this->unk24[i].unkA = func_80019724(glyphBuf, addr, pitch, x);
+        this->unk24[i].unkA = countGlyphColumns(glyphBuf, addr, pitch, x);
         if (this->unk24[i].unkA == 0) {
             sprintf(buf, "Incomplete font image: %s\nmissing character %x\n", arg1, this->unk24[i].unk0);
             __assert(D_80001530, NULL, 0, NULL);
         }
         x += this->unk24[i].unkA;
     }
-    D_8006F624->vfunc3();
+    gFontTexturePtr->unlock();
     delete[] glyphBuf;
 }
 #else
-INCLUDE_ASM("src/main/tu_18120", func_800176EC);
+INCLUDE_ASM("src/main/tu_18120", measureGlyphs__11GolFontBasePCc);
 #endif
 
 #ifdef NON_MATCHING
 // differs: the 8-bit loop keeps its y < h entry test and y = 0 (the ROM folds both)
-s32 GolFontBase::func_800178D0(s32* ref, u8* addr, s32 pitch, s32 lowNibble) {
+s32 GolFontBase::isSeparatorColumn(s32* ref, u8* addr, s32 pitch, s32 lowNibble) {
     u32 y;
-    u32 bpp = D_8006F624->hdr.bitDepth;
+    u32 bpp = gFontTexturePtr->hdr.bitDepth;
 
     if (bpp == 4) {
         if (lowNibble) {
@@ -130,24 +130,24 @@ s32 GolFontBase::func_800178D0(s32* ref, u8* addr, s32 pitch, s32 lowNibble) {
     return 1;
 }
 #else
-INCLUDE_ASM("src/main/tu_18120", func_800178D0);
+INCLUDE_ASM("src/main/tu_18120", isSeparatorColumn__11GolFontBasePlPUcll);
 #endif
 
 #ifdef NON_MATCHING
 // differs: draft: layout differs
-void GolFontBase::func_800179CC(GolRenderDevice* device, GolSurfaceFormat* format) {
+void GolFontBase::packStrips(GolRenderDevice* device, GolSurfaceFormat* format) {
     u16 depth = format->bitDepth;
     s16 x;
     s16 y;
     u32 i;
     u32 lastCount;
 
-    this->unk08 = device->vfunc65(depth);
+    this->unk08 = device->getMaxTextureHeight(depth);
     if (this->unk08 > 0x100) {
         this->unk08 = 0x100;
     }
-    if (device->vfunc66()) {
-        this->unk04 = device->vfunc63(depth);
+    if (device->needsPow2Textures()) {
+        this->unk04 = device->getMaxTextureWidth(depth);
         if (this->unk04 > 0x100) {
             this->unk04 = 0x100;
         }
@@ -192,8 +192,8 @@ void GolFontBase::func_800179CC(GolRenderDevice* device, GolSurfaceFormat* forma
         bits++;
     }
     this->unk10 = 1 << (bits + round);
-    if (this->unk10 < (u32)device->vfunc64(depth)) {
-        this->unk10 = device->vfunc64(depth);
+    if (this->unk10 < (u32)device->getMinTextureHeight(depth)) {
+        this->unk10 = device->getMinTextureHeight(depth);
     }
     this->unk0C = this->unk10;
 
@@ -222,45 +222,45 @@ void GolFontBase::func_800179CC(GolRenderDevice* device, GolSurfaceFormat* forma
             break;
         }
         this->unk10 *= 2;
-        if ((u32)device->vfunc65(depth) < this->unk10) {
-            this->unk10 = device->vfunc65(depth);
+        if ((u32)device->getMaxTextureHeight(depth) < this->unk10) {
+            this->unk10 = device->getMaxTextureHeight(depth);
         }
         this->unk0C *= 2;
-        if ((u32)device->vfunc63(depth) < this->unk0C) {
-            this->unk0C = device->vfunc63(depth);
+        if ((u32)device->getMaxTextureWidth(depth) < this->unk0C) {
+            this->unk0C = device->getMaxTextureWidth(depth);
         }
         placed = 0;
     }
 }
 #else
-INCLUDE_ASM("src/main/tu_18120", func_800179CC);
+INCLUDE_ASM("src/main/tu_18120", packStrips__11GolFontBaseP15GolRenderDeviceP16GolSurfaceFormat);
 #endif
 
-void GolFontBase::func_80017DA8() {
-    Rect16970 rect;
+void GolFontBase::blitGlyphs() {
+    GolRect rect;
     u8* addr;
     s32 pitch;
     s32 ch = 0;
 
-    GolSurface* src = this->vfunc3(ch);
+    GolSurface* src = this->getStrip(ch);
     rect.unk4 = 0;
     rect.unkC = this->unk18;
-    D_8006F624->vfunc2(&addr, &pitch, 1);
-    src->vfunc2(&addr, &pitch, 2);
+    gFontTexturePtr->lock(&addr, &pitch, 1);
+    src->lock(&addr, &pitch, 2);
 
     for (u32 i = 0; i < this->unk20; i++) {
         if (this->unk24[i].unk4 != ch) {
-            src->vfunc3();
+            src->unlock();
             ch = this->unk24[i].unk4;
-            src = this->vfunc3(ch);
-            src->vfunc2(&addr, &pitch, 2);
+            src = this->getStrip(ch);
+            src->lock(&addr, &pitch, 2);
         }
         rect.unk0 = this->unk24[i].unk2;
         rect.unk8 = rect.unk0 + this->unk24[i].unkA;
-        src->vfunc10(this->unk24[i].unk6, this->unk24[i].unk8, &D_8008CA40, &rect);
+        src->blit(this->unk24[i].unk6, this->unk24[i].unk8, &gFontTexture, &rect);
     }
-    src->vfunc3();
-    D_8006F624->vfunc3();
+    src->unlock();
+    gFontTexturePtr->unlock();
 }
 
 // The glyph index of character ch (0 when the font has none): binary search of the sorted table.
@@ -290,12 +290,12 @@ static inline s32 glyphWidth(GolFontBase* font, u16 ch) {
     if (ch == ' ') {
         return font->unk14;
     }
-    return font->unk24[findGlyph(font, ch)].unkA;
+    return font->unk24[::findGlyph(font, ch)].unkA;
 }
 
 #ifdef NON_MATCHING
 // differs: draft: the word-wrap measuring logic; block layout differs (0x504 vs 0x42C)
-void GolFontBase::func_80017F80(GolString* str, s32 maxWidth, s32 lineGap, f32 sx, f32 sy, u32* outWidth, s32* outHeight) {
+void GolFontBase::measureWrapped(GolString* str, s32 maxWidth, s32 lineGap, f32 sx, f32 sy, u32* outWidth, s32* outHeight) {
     u32 len;
     s32 pos;
     u8 newLine = 1;
@@ -330,16 +330,16 @@ void GolFontBase::func_80017F80(GolString* str, s32 maxWidth, s32 lineGap, f32 s
     for (pos = 0; (u32)pos < len;) {
         u32 lineW = 0;
         if (!newLine) {
-            while (*str->func_8001075C(pos) == ' ') {
+            while (*str->charAt(pos) == ' ') {
                 pos++;
             }
         }
         newLine = 0;
         s32 wordStart = pos;
         s32 wordW = 0;
-        while (limit >= lineW && (u32)pos < len && *str->func_8001075C(pos) != '\n' && *str->func_8001075C(pos) != '\r') {
-            u16 ch = *str->func_8001075C(pos);
-            if (ch == ' ' && wordW != 0 && *str->func_8001075C(pos - 1) != ' ') {
+        while (limit >= lineW && (u32)pos < len && *str->charAt(pos) != '\n' && *str->charAt(pos) != '\r') {
+            u16 ch = *str->charAt(pos);
+            if (ch == ' ' && wordW != 0 && *str->charAt(pos - 1) != ' ') {
                 wordStart = pos;
                 wordW = 0;
             }
@@ -355,7 +355,7 @@ void GolFontBase::func_80017F80(GolString* str, s32 maxWidth, s32 lineGap, f32 s
             } else {
                 while (limit < lineW && (u32)(wordStart + 1) < (u32)pos) {
                     pos--;
-                    lineW -= glyphWidth(this, *str->func_8001075C(pos)) + this->unk1C;
+                    lineW -= glyphWidth(this, *str->charAt(pos)) + this->unk1C;
                 }
             }
         }
@@ -363,11 +363,11 @@ void GolFontBase::func_80017F80(GolString* str, s32 maxWidth, s32 lineGap, f32 s
         if (*outWidth < w) {
             *outWidth = w;
         }
-        if (*str->func_8001075C(pos) == '\r') {
+        if (*str->charAt(pos) == '\r') {
             pos++;
             newLine = 1;
         }
-        if (*str->func_8001075C(pos) == '\n') {
+        if (*str->charAt(pos) == '\n') {
             pos++;
             newLine = 1;
         }
@@ -386,13 +386,13 @@ void GolFontBase::func_80017F80(GolString* str, s32 maxWidth, s32 lineGap, f32 s
     *outWidth = (s32)cw;
 }
 #else
-INCLUDE_ASM("src/main/tu_18120", func_80017F80);
+INCLUDE_ASM("src/main/tu_18120", measureWrapped__11GolFontBaseP9GolStringllffPUlPl);
 #endif
 
 #ifdef NON_MATCHING
 // differs: draft: the word-wrapped drawing; block layout differs (0x51C vs 0x404)
-void GolFontBase::func_800183AC(GolString* str, GolRenderDevice* device, s32 x, s32 y, s32 maxWidth, s32 lineGap,
-                                f32 sx, f32 sy, Rect16970* clip, s32 arg10, s32 align) {
+void GolFontBase::drawWrapped(GolString* str, GolRenderDevice* device, s32 x, s32 y, s32 maxWidth, s32 lineGap,
+                                f32 sx, f32 sy, GolRect* clip, s32 arg10, s32 align) {
     u32 len;
     s32 pos;
     u8 newLine = 1;
@@ -417,7 +417,7 @@ void GolFontBase::func_800183AC(GolString* str, GolRenderDevice* device, s32 x, 
     for (pos = 0; (u32)pos < len;) {
         u32 lineW = 0;
         if (newLine) {
-            while (*str->func_8001075C(pos) == ' ') {
+            while (*str->charAt(pos) == ' ') {
                 pos++;
             }
         }
@@ -425,9 +425,9 @@ void GolFontBase::func_800183AC(GolString* str, GolRenderDevice* device, s32 x, 
         s32 lineStart = pos;
         s32 wordStart = pos;
         s32 wordW = 0;
-        while (limit >= lineW && (u32)pos < len && *str->func_8001075C(pos) != '\n' && *str->func_8001075C(pos) != '\r') {
-            u16 ch = *str->func_8001075C(pos);
-            if (ch == ' ' && wordW != 0 && *str->func_8001075C(pos - 1) != ' ') {
+        while (limit >= lineW && (u32)pos < len && *str->charAt(pos) != '\n' && *str->charAt(pos) != '\r') {
+            u16 ch = *str->charAt(pos);
+            if (ch == ' ' && wordW != 0 && *str->charAt(pos - 1) != ' ') {
                 wordStart = pos;
                 wordW = 0;
             }
@@ -443,7 +443,7 @@ void GolFontBase::func_800183AC(GolString* str, GolRenderDevice* device, s32 x, 
             } else {
                 while (limit < lineW && (u32)(wordStart + 1) < (u32)pos) {
                     pos--;
-                    lineW -= glyphWidth(this, *str->func_8001075C(pos)) + this->unk1C;
+                    lineW -= glyphWidth(this, *str->charAt(pos)) + this->unk1C;
                 }
             }
         }
@@ -457,28 +457,28 @@ void GolFontBase::func_800183AC(GolString* str, GolRenderDevice* device, s32 x, 
                 n = 0x80;
             }
             for (u32 k = 0; k < n; k++) {
-                D_8008CA90[k] = findGlyph(this, *str->func_8001075C(lineStart++));
+                gGlyphIndexBuf[k] = ::findGlyph(this, *str->charAt(lineStart++));
             }
-            cx = func_80018B94(n, device, cx, y, sx, sy, clip, arg10);
+            cx = drawGlyphs(n, device, cx, y, sx, sy, clip, arg10);
         }
         y += lineGap;
-        if (*str->func_8001075C(pos) == '\r') {
+        if (*str->charAt(pos) == '\r') {
             pos++;
             newLine = 1;
         }
-        if (*str->func_8001075C(pos) == '\n') {
+        if (*str->charAt(pos) == '\n') {
             pos++;
             newLine = 1;
         }
     }
 }
 #else
-INCLUDE_ASM("src/main/tu_18120", func_800183AC);
+INCLUDE_ASM("src/main/tu_18120", drawWrapped__11GolFontBaseP9GolStringP15GolRenderDevicellllffP7GolRectll);
 #endif
 
-// Draws str in runs of up to 0x80 glyphs (func_800190B8's body).
+// Draws str in runs of up to 0x80 glyphs (drawString's body).
 static inline s32 drawString(GolFontBase* font, GolString* str, GolRenderDevice* device, s32 x, s32 y, f32 sx, f32 sy,
-                             Rect16970* clip, s32 arg8) {
+                             GolRect* clip, s32 arg8) {
     u32 len = str->size();
     if (len != 0) {
         u32 start = 0;
@@ -493,9 +493,9 @@ static inline s32 drawString(GolFontBase* font, GolString* str, GolRenderDevice*
                 remaining = 0;
             }
             for (u32 k = 0; k < n; k++) {
-                D_8008CA90[k] = findGlyph(font, *str->func_8001075C(start + k));
+                gGlyphIndexBuf[k] = ::findGlyph(font, *str->charAt(start + k));
             }
-            x = font->func_80018B94(n, device, x, y, sx, sy, clip, arg8);
+            x = font->drawGlyphs(n, device, x, y, sx, sy, clip, arg8);
             start += n;
         }
     }
@@ -504,8 +504,8 @@ static inline s32 drawString(GolFontBase* font, GolString* str, GolRenderDevice*
 
 #ifdef NON_MATCHING
 // differs: draft: measuring and drawing inlined; differs (0x29C vs 0x26C)
-void GolFontBase::func_800187B0(GolString* str, GolRenderDevice* device, s32 x, s32 y, f32 width, f32 height,
-                                Rect16970* clip, s32 arg8) {
+void GolFontBase::drawInBox(GolString* str, GolRenderDevice* device, s32 x, s32 y, f32 width, f32 height,
+                                GolRect* clip, s32 arg8) {
     u32 len = str->size();
     if (len != 0) {
         s32 w;
@@ -514,38 +514,38 @@ void GolFontBase::func_800187B0(GolString* str, GolRenderDevice* device, s32 x, 
         } else {
             s32 sum = 0;
             for (u32 i = 0; i < len; i++) {
-                sum += glyphWidth(this, *str->func_8001075C(i)) + this->unk1C;
+                sum += glyphWidth(this, *str->charAt(i)) + this->unk1C;
             }
             sum -= this->unk1C;
             w = sum >= 0 ? sum : 0;
         }
-        drawString(this, str, device, x, y, width / (f32)w, height / (f32)this->unk18, clip, arg8);
+        ::drawString(this, str, device, x, y, width / (f32)w, height / (f32)this->unk18, clip, arg8);
     }
 }
 #else
-INCLUDE_ASM("src/main/tu_18120", func_800187B0);
+INCLUDE_ASM("src/main/tu_18120", drawInBox__11GolFontBaseP9GolStringP15GolRenderDevicellffP7GolRectl);
 #endif
 
 #ifdef NON_MATCHING
 // differs: the clip == NULL path does not share the unkC tail with the last clamp (0x198 vs 0x178)
-s32 GolFontBase::func_80018A1C(GolRenderDevice* device, Rect16970* clip, Rect16970* out) {
+s32 GolFontBase::getClipRect(GolRenderDevice* device, GolRect* clip, GolRect* out) {
     if (clip == NULL) {
         out->unk0 = 0;
         out->unk4 = 0;
-        out->unk8 = device->vfunc6()->unk26;
-        out->unkC = device->vfunc6()->unk28;
+        out->unk8 = device->getSurface()->unk26;
+        out->unkC = device->getSurface()->unk28;
         return 1;
     }
     if (clip->unk8 <= 0) {
         return 0;
     }
-    if (clip->unk0 >= device->vfunc6()->unk26) {
+    if (clip->unk0 >= device->getSurface()->unk26) {
         return 0;
     }
     if (clip->unkC <= 0) {
         return 0;
     }
-    if (clip->unk4 >= device->vfunc6()->unk28) {
+    if (clip->unk4 >= device->getSurface()->unk28) {
         return 0;
     }
     if (clip->unk0 < 0) {
@@ -558,24 +558,24 @@ s32 GolFontBase::func_80018A1C(GolRenderDevice* device, Rect16970* clip, Rect169
     } else {
         out->unk4 = clip->unk4;
     }
-    if (device->vfunc6()->unk26 < clip->unk8) {
-        out->unk8 = device->vfunc6()->unk26;
+    if (device->getSurface()->unk26 < clip->unk8) {
+        out->unk8 = device->getSurface()->unk26;
     } else {
         out->unk8 = clip->unk8;
     }
-    if (device->vfunc6()->unk28 < clip->unkC) {
-        out->unkC = device->vfunc6()->unk28;
+    if (device->getSurface()->unk28 < clip->unkC) {
+        out->unkC = device->getSurface()->unk28;
     } else {
         out->unkC = clip->unkC;
     }
     return 1;
 }
 #else
-INCLUDE_ASM("src/main/tu_18120", func_80018A1C);
+INCLUDE_ASM("src/main/tu_18120", getClipRect__11GolFontBaseP15GolRenderDeviceP7GolRectT2);
 #endif
 
 // Clips the glyph rectangle dst to box, moving src's edges by the clipped amount (scaled).
-static inline void clipGlyph(Rect16970* box, Rect16970* src, Rect16970* dst, f32 sx, f32 sy) {
+static inline void clipGlyph(GolRect* box, GolRect* src, GolRect* dst, f32 sx, f32 sy) {
     s32 lo, hi;
     lo = box->unkC;
     hi = dst->unkC;
@@ -610,17 +610,17 @@ static inline void clipGlyph(Rect16970* box, Rect16970* src, Rect16970* dst, f32
 
 #ifdef NON_MATCHING
 // differs: draft: the glyph loop; differs (0x3AC vs 0x398)
-s32 GolFontBase::func_80018B94(u32 count, GolRenderDevice* device, s32 x, s32 y, f32 sx, f32 sy, Rect16970* clip,
+s32 GolFontBase::drawGlyphs(u32 count, GolRenderDevice* device, s32 x, s32 y, f32 sx, f32 sy, GolRect* clip,
                                s32 arg8) {
-    Rect16970 src;
-    Rect16970 dst;
-    Rect16970 box;
+    GolRect src;
+    GolRect dst;
+    GolRect box;
     s32 cx = 0;
 
     if (sx <= 0.0f || sy <= 0.0f) {
         return x;
     }
-    if (!func_80018A1C(device, clip, &box)) {
+    if (!getClipRect(device, clip, &box)) {
         return x;
     }
     if (box.unk8 < x || box.unkC < y) {
@@ -633,19 +633,19 @@ s32 GolFontBase::func_80018B94(u32 count, GolRenderDevice* device, s32 x, s32 y,
     f32 gap = sx * (f32)this->unk1C;
     f32 invSx = 1.0f / sx;
     f32 invSy = 1.0f / sy;
-    this->vfunc4(device, count);
+    this->beginDraw(device, count);
     for (u32 surf = 0; surf < this->unk00; surf++) {
         s32 started = 0;
         cx = x;
         f32 fx = cx;
         for (u32 k = 0; k < count && cx < box.unk8; k++) {
-            GolFontBase_Glyph* g = &this->unk24[D_8008CA90[k]];
+            GolFontBase_Glyph* g = &this->unk24[gGlyphIndexBuf[k]];
             dst.unk0 = cx;
             f32 w = sx * (f32)g->unkA;
             dst.unk8 = cx + (s32)w;
             fx += w + gap;
             cx = (s32)fx;
-            if (this->unk24[D_8008CA90[k]].unk4 != surf || dst.unk8 < box.unk0) {
+            if (this->unk24[gGlyphIndexBuf[k]].unk4 != surf || dst.unk8 < box.unk0) {
                 continue;
             }
             dst.unk4 = y;
@@ -657,20 +657,20 @@ s32 GolFontBase::func_80018B94(u32 count, GolRenderDevice* device, s32 x, s32 y,
             clipGlyph(&box, &src, &dst, invSx, invSy);
             if (!started) {
                 started = 1;
-                this->vfunc5(surf);
+                this->selectStrip(surf);
             }
-            this->vfunc6(&src, &dst);
+            this->drawGlyph(&src, &dst);
         }
     }
-    this->vfunc7();
+    this->endDraw();
     return cx;
 }
 #else
-INCLUDE_ASM("src/main/tu_18120", func_80018B94);
+INCLUDE_ASM("src/main/tu_18120", drawGlyphs__11GolFontBaseUlP15GolRenderDevicellffP7GolRectl);
 #endif
 
 // The static constructor and destructor of D_8008CA40. Defined in C, the global gets them in
 // the other order (research/decomp/main_tu_8260.md).
-INCLUDE_ASM("src/main/tu_18120", func_80018F2C);
+INCLUDE_ASM("src/main/tu_18120", _GLOBAL_.I.gFontTexture);
 
-INCLUDE_ASM("src/main/tu_18120", func_80018F6C);
+INCLUDE_ASM("src/main/tu_18120", _GLOBAL_.D.gFontTexture);

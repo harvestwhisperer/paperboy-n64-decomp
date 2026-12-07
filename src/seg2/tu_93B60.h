@@ -4,7 +4,7 @@
 #include "common.h"
 #include "types/game.h"
 
-// The working directory (Unk_800CB930's constructor sets it, its destructor clears it).
-extern Unk_800CB930* D_801272F0;
+// The working directory (DirectoryStack's constructor sets it, its destructor clears it).
+extern DirectoryStack* gDirectoryStack;
 
 #endif

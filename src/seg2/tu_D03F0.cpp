@@ -7,14 +7,14 @@ Unk_800BAE30::~Unk_800BAE30() {
 Unk_800BAE30::Unk_800BAE30() {
 }
 
-void Unk_800BAE30::vfunc24() {
-    Unk_800B9300::vfunc24();
+void Unk_800BAE30::release() {
+    ScriptedObject::release();
 }
 
-void Unk_800BAE30::vfunc26(s32 dt) {
-    Unk_800B9300::vfunc26(dt);
+void Unk_800BAE30::advance(s32 dt) {
+    ScriptedObject::advance(dt);
 }
 
-void Unk_800BAE30::vfunc57() {
-    Unk_800B9300::vfunc57();
+void Unk_800BAE30::reset() {
+    ScriptedObject::reset();
 }

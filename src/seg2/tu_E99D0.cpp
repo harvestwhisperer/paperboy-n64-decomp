@@ -1,15 +1,15 @@
 #include "common.h"
-#include "types/unk_801216E4.h"
+#include "types/material_key.h"
 #include "types/render/gol_render_device.h"
 #include "src/main/tu_7FE0.h"
 
-void Unk_801216E4::func_801215F0() {
+void MaterialKey::clear() {
     material = NULL;
     value = 0;
 }
 
-void Unk_801216E4::func_801215FC(GolRenderDevice* dev, const char* name, s32 value) {
-    material = (GolMaterial*)dev->func_800264FC(name);
+void MaterialKey::setByName(GolRenderDevice* dev, const char* name, s32 value) {
+    material = (GolMaterial*)dev->findMaterial(name);
     if (material == NULL) {
         char msg[40];
         strcpy(msg, "Unable to find named material: ");
@@ -21,7 +21,7 @@ void Unk_801216E4::func_801215FC(GolRenderDevice* dev, const char* name, s32 val
     this->value = value;
 }
 
-Unk_801216E4::Unk_801216E4() {
+MaterialKey::MaterialKey() {
     material = NULL;
     value = 0;
 }

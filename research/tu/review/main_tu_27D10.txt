@@ -1,15 +1,15 @@
 # src/main/tu_27D10  us rom 27D10-28F80  vram 80027110-80028380  10 functions
 # rodata: 4 labels 800021E0-800022C0
 # data: 1 labels 80070B60-80070B70
-# table _vt.10GolTgaFile (tu_27D10, 10 ptrs): func_80027110 _._10GolTgaFile func_8002820C func_80028308 func_800275FC func_80027AF8 func_8002835C func_80028354  + elsewhere tu_16970:1 tu_1BE30:1
+# table _vt.10GolTgaFile (tu_27D10, 10 ptrs): readHeader__10GolTgaFile _._10GolTgaFile open__10GolTgaFilePCc getExtension__10GolTgaFile readToSurface__10GolTgaFileP10GolSurfacelPUc readToTiledSurface__10GolTgaFileP12TiledSurfacelPUc readToBuffer__10GolTgaFilePUc decodeToSurface__10GolTgaFilePUcP10GolSurfacelT1  + elsewhere tu_16970:1 tu_1BE30:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_80027110 | 80027110 | 0x4EC | - | - | tbl:_vt.10GolTgaFile | - | _op_vdel _op_vnew tu_43DD0 | 2 | - | - | -
-no | func_800275FC | 800275FC | 0x3DC | - | - | tbl:_vt.10GolTgaFile | decompressTgaRle__10GolTgaFilePUcT1 | _op_vdel _op_vnew string tu_1BE30 tu_43DD0 | 1 | - | - | -
-no | decompressTgaRle__10GolTgaFilePUcT1 | 800279D8 | 0x120 | - | func_800275FC func_80027AF8 | - | - | - | 0 | - | - | -
-no | func_80027AF8 | 80027AF8 | 0x714 | - | - | tbl:_vt.10GolTgaFile | decompressTgaRle__10GolTgaFilePUcT1 | _op_vdel _op_vnew string tu_1BE30 tu_43DD0 | 1 | - | - | -
-no | func_8002820C | 8002820C | 0xFC | - | - | tbl:_vt.10GolTgaFile | - | _op_vdel _op_vnew libc string tu_1BE30 | 1 | D_80070B60 | - | -
-no | func_80028308 | 80028308 | 0x10 | - | - | tbl:_vt.10GolTgaFile | - | - | 0 | D_80070B60 | - | -
+START | readHeader__10GolTgaFile | 80027110 | 0x4EC | - | - | tbl:_vt.10GolTgaFile | - | _op_vdel _op_vnew tu_43DD0 | 2 | - | - | -
+no | readToSurface__10GolTgaFileP10GolSurfacelPUc | 800275FC | 0x3DC | - | - | tbl:_vt.10GolTgaFile | decompressTgaRle__10GolTgaFilePUcT1 | _op_vdel _op_vnew string tu_1BE30 tu_43DD0 | 1 | - | - | -
+no | decompressTgaRle__10GolTgaFilePUcT1 | 800279D8 | 0x120 | - | readToSurface__10GolTgaFileP10GolSurfacelPUc readToTiledSurface__10GolTgaFileP12TiledSurfacelPUc | - | - | - | 0 | - | - | -
+no | readToTiledSurface__10GolTgaFileP12TiledSurfacelPUc | 80027AF8 | 0x714 | - | - | tbl:_vt.10GolTgaFile | decompressTgaRle__10GolTgaFilePUcT1 | _op_vdel _op_vnew string tu_1BE30 tu_43DD0 | 1 | - | - | -
+no | open__10GolTgaFilePCc | 8002820C | 0xFC | - | - | tbl:_vt.10GolTgaFile | - | _op_vdel _op_vnew libc string tu_1BE30 | 1 | gTgaExtension | - | -
+no | getExtension__10GolTgaFile | 80028308 | 0x10 | - | - | tbl:_vt.10GolTgaFile | - | - | 0 | gTgaExtension | - | -
 no | __10GolTgaFile | 80028318 | 0x3C | - | - | tu_1AA60:1 | - | tu_1BE30 | 1 | - | - | -
-no | func_80028354 | 80028354 | 0x8 | - | - | tbl:_vt.10GolTgaFile | - | - | 0 | - | - | -
-no | func_8002835C | 8002835C | 0x8 | - | - | tbl:_vt.10GolTgaFile | - | - | 0 | - | - | -
+no | decodeToSurface__10GolTgaFilePUcP10GolSurfacelT1 | 80028354 | 0x8 | - | - | tbl:_vt.10GolTgaFile | - | - | 0 | - | - | -
+no | readToBuffer__10GolTgaFilePUc | 8002835C | 0x8 | - | - | tbl:_vt.10GolTgaFile | - | - | 0 | - | - | -
 no | _._10GolTgaFile | 80028364 | 0x1C | - | - | tbl:_vt.10GolTgaFile | - | tu_1BE30 | 0 | - | - | 1: tu_12480

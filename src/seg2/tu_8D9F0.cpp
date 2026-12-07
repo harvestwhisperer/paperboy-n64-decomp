@@ -1,6 +1,6 @@
 #include "common.h"
 #include "src/seg2/tu_8D9F0.h"
-#include "types/unk_800EAE7C.h"
+#include "types/compiled_script.h"
 
 INCLUDE_RODATA("src/seg2/tu_8D9F0", D_800B27C0);
 
@@ -10,18 +10,18 @@ INCLUDE_RODATA("src/seg2/tu_8D9F0", D_800B2808);
 
 INCLUDE_RODATA("src/seg2/tu_8D9F0", D_800B3ED8);
 
-INCLUDE_ASM("src/seg2/tu_8D9F0", func_800C5610);
+INCLUDE_ASM("src/seg2/tu_8D9F0", Obb_Load);
 
 // Compiles a script block `{ 0x35 size ... }` into obj's byte code: tokens 0x44/0x46 set its two
 // bytes, 0x66 its token; 0x34 an opcode and an int; 0x28 an opcode, `[n]` and n operand bytes
 // (0x41 an inline string, 0x66 a token, 0x3D..0x46 an int).
-void func_800C6058(Unk_800EAE7C* obj, GolFileParser* parser) {
+void Obb_CompileScript(CompiledScript* obj, GolFileParser* parser) {
     u8* code = NULL;
     u32 pos = 0;
     parser->expectToken(5);
     parser->expectToken(0x35);
     u32 size = parser->readInt();
-    obj->func_800EAEE4(size);
+    obj->allocCode(size);
     u8* str = parser->stringValue;
     if (size != 0) {
         code = obj->code;
@@ -109,28 +109,28 @@ void* func_800C6338(void* p) {
     return p;
 }
 
-INCLUDE_RODATA("src/seg2/tu_8D9F0", _vt.12Unk_800B4028);
+INCLUDE_RODATA("src/seg2/tu_8D9F0", _vt.9ObbParser);
 
 
-Unk_800B4028::Unk_800B4028() {
-    alphaIndex = D_80127244;
-    entries = D_801258F4;
+ObbParser::ObbParser() {
+    alphaIndex = gObbKeywordIndex;
+    entries = gObbKeywords;
     count = 0x21C;
-    readyFlag = &D_801258F0;
+    readyFlag = &gObbKeywordsReady;
     prepare();
 }
 
-char* Unk_800B4028::getExtension() {
+char* ObbParser::getExtension() {
     return D_800B3ED8;
 }
 
 // The name of the keyword with value `value` that starts with `name`, NULL if none.
-const char* func_800C63B4(s32 value, const char* name) {
+const char* Obb_FindKeywordName(s32 value, const char* name) {
     for (u32 i = 0; i < 0x21C; i++) {
-        if (D_801258F4[i].value == value) {
+        if (gObbKeywords[i].value == value) {
             s32 len = strlen(name);
-            if (strncmp(name, D_801258F4[i].name, len) == 0) {
-                return D_801258F4[i].name;
+            if (strncmp(name, gObbKeywords[i].name, len) == 0) {
+                return gObbKeywords[i].name;
             }
         }
     }
@@ -138,4 +138,4 @@ const char* func_800C63B4(s32 value, const char* name) {
 }
 
 // The class's implicit destructor (emitted with the vtable, which stays asm).
-INCLUDE_ASM("src/seg2/tu_8D9F0", _._12Unk_800B4028);
+INCLUDE_ASM("src/seg2/tu_8D9F0", _._9ObbParser);

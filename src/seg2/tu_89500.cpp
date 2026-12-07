@@ -1,16 +1,16 @@
 #include "common.h"
 #include "types/game.h"
-#include "types/unk_800B1938.h"
-#include "types/unk_800B1CB0.h"
-#include "types/unk_800B46D8.h"
-#include "types/unk_800B4860.h"
-#include "types/unk_800B4A38.h"
-#include "types/unk_800B6950.h"
-#include "types/unk_800B8BC8.h"
-#include "types/unk_800CC5A0.h"
-#include "types/unk_800D991C.h"
-#include "types/unk_800EADD0.h"
-#include "types/unk_801158A8.h"
+#include "types/game_session.h"
+#include "types/level_state.h"
+#include "types/track_obj_manager.h"
+#include "types/level_table.h"
+#include "types/ui_level_db.h"
+#include "types/ui_manager.h"
+#include "types/game_object.h"
+#include "types/object_name_table.h"
+#include "types/ui_command_registry.h"
+#include "types/tutorial.h"
+#include "types/text_renderer.h"
 #include "src/main/tu_7FE0.h"
 #include "src/main/tu_DD50.h"
 #include "src/seg2/tu_86D20.h"
@@ -32,35 +32,35 @@ INCLUDE_RODATA("src/seg2/tu_89500", D_800B1C90);
 // Starts a level: the UI, "MT.LDB" (".LDF" from the development build's files), the level's
 // background colour.
 #ifdef NON_MATCHING
-void Unk_800B1CB0::vfunc3() {  // differs: levelName's address not kept in a saved register (the ROM keeps it)
+void LevelState::enter() {  // differs: levelName's address not kept in a saved register (the ROM keeps it)
     char levelName[8];
     char name[16];
 
-    Unk_800B1B40::vfunc3();
-    names = new Unk_800CC5A0;
-    ui = new Unk_800B6950;
-    ui->func_800DED84();
-    GameContext* game = D_8006AB04;
-    Unk_800B4860* table = D_80127330;
+    GameState::enter();
+    names = new ObjectNameTable;
+    ui = new UiManager;
+    ui->setup();
+    GameContext* game = gGameContextPtr;
+    LevelTable* table = gLevelTable;
     GameSubContext* sub = &game->unk54;
-    Unk_800CDEF0* level = table->levels[sub->unkE4];
-    func_8000D2FC(levelName, level->name);
-    func_8000D2C0(name, levelName);
+    LevelInfo* level = table->levels[sub->unkE4];
+    Name8_ToBaseName(levelName, level->name);
+    Name8_ToString(name, levelName);
     strcpy(game->unk54.unk17C, name);
-    D_80127700->func_800D5884(1.0f);
-    unk18 = new Unk_800D991C;
-    unk18->func_800D9890();
-    ldb = new Unk_800B4A38;
-    ldb->func_800CFEC4("UI", D_8006AB04->unk10 ? "MT.LDB" : "MT.LDF");
+    gInputRouter->setDeadZone(1.0f);
+    unk18 = new UiCommandRegistry;
+    unk18->clearFlag();
+    ldb = new UiLevelDb;
+    ldb->load("UI", gGameContextPtr->unk10 ? "MT.LDB" : "MT.LDF");
     char dbName[8];
-    func_8000D270(dbName, "MT");
-    func_8000D2FC(ldb->name, dbName);
-    ui->func_800DEC5C();
-    ui->vfunc6();
-    unk1C = new Unk_801158A8;
-    func_80113A40(unk1C, 0, 1);
-    ui->func_800DE6AC(0);
-    D_80127950->unk84 = 0;
+    Name8_Copy(dbName, "MT");
+    Name8_ToBaseName(ldb->name, dbName);
+    ui->useLevelActions();
+    ui->startObjects();
+    unk1C = new TextRenderer;
+    TextRenderer_Init(unk1C, 0, 1);
+    ui->setTimeValue(0);
+    gHeadlineDb->unk84 = 0;
     if (sub->unk12C != 0) {
         strcpy(sub->unk110, "LV1");
         sub->unk12C = 0;
@@ -68,85 +68,85 @@ void Unk_800B1CB0::vfunc3() {  // differs: levelName's address not kept in a sav
     s32 kind = level->unk24;
     s32 index = sub->unkE4;
     if (kind == 2 || kind == 4) {
-        D_801282B0->func_800E3BCC(kind);
+        gRouteMap->collectMarkers(kind);
     } else if (index == 0x18) {
-        D_801282B0->func_800E3824(kind);
+        gRouteMap->placeHersHouse(kind);
     }
     ui->unk74 = 1;
-    D_801282B0->func_800E1BDC();
+    gRouteMap->loadLevelMap();
     if (sub->unk168 == 0 && sub->unk164 == 0 && index == 0) {
-        unk24 = new Unk_800EADD0;
-        unk24->func_800EAD84(0);
+        unk24 = new Tutorial;
+        unk24->start(0);
     }
     sub->unk5DC = (u32)level;
-    D_80127310->func_800CC3B8("BG")->func_800F95D4(&level->unk44, 4);
-    D_801272D0->func_800CAAAC(*(ColorRGBA*)&level->unk44);
-    table->func_800CD188();
+    gObjectNameTable->find("BG")->setVertexColors(&level->unk44, 4);
+    gTrackObjManager->setClearColor(*(ColorRGBA*)&level->unk44);
+    table->beginRoundSummary();
     sub->unk5F0 = 0;
-    D_80125894->unk88 = 1;
+    gGameSession->unk88 = 1;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_89500", func_800C1120);
+INCLUDE_ASM("src/seg2/tu_89500", enter__10LevelState);
 #endif
 
-void Unk_800B1CB0::vfunc4() {
-    D_80127700->func_800D5884(1.0f);
-    if (D_8006AB10->unk5F0 == 0) {
-        Unk_800B4860* table = D_80127330;
-        table->func_800CD03C();
-        table->func_800CCF0C(table->unk68 + table->func_800CD780());
-        table->func_800CD58C();
-        table->func_800CD278();
+void LevelState::exit() {
+    gInputRouter->setDeadZone(1.0f);
+    if (gGameSubContext->unk5F0 == 0) {
+        LevelTable* table = gLevelTable;
+        table->storeResults();
+        table->enterHighScore(table->unk68 + table->getExtraScore());
+        table->storeGoalMet();
+        table->endRoundSummary();
     }
     if (unk24 != NULL) {
-        unk24->func_800EAD7C();
+        unk24->release();
         delete unk24;
     }
-    ldb->func_800CFE9C();
+    ldb->clear();
     delete ldb;
     delete unk18;
-    ui->func_800DE930();
+    ui->destroyElements();
     delete ui;
-    func_80113FE0(unk1C);
+    TextRenderer_Release(unk1C);
     delete unk1C;
     delete names;
-    Unk_800B1B40::vfunc4();
+    GameState::exit();
 }
 
-void Unk_800B1CB0::vfunc5() {
+void LevelState::draw() {
 }
 
-void Unk_800B1CB0::vfunc6(s32 dt) {
-    Unk_800B1B40::vfunc6(dt);
+void LevelState::update(s32 dt) {
+    GameState::update(dt);
     if (unk24 != NULL) {
-        unk24->func_800E9E40(dt);
+        unk24->update(dt);
     }
 }
 
-INCLUDE_RODATA("src/seg2/tu_89500", _vt.12Unk_800B1CB0);
+INCLUDE_RODATA("src/seg2/tu_89500", _vt.10LevelState);
 
-Unk_800B1CB0::~Unk_800B1CB0() {
+LevelState::~LevelState() {
 }
 
-Unk_800B1CB0::Unk_800B1CB0() {
+LevelState::LevelState() {
     ui = NULL;
     ldb = NULL;
     unk18 = NULL;
     unk1C = NULL;
     names = NULL;
     unk24 = NULL;
-    func_800C04E8();
+    prepareSeg3();
 }
 
-s32 Unk_800B1CB0::vfunc8() {
+s32 LevelState::isInGame() {
     return 1;
 }
 
-s32 Unk_800B1CB0::vfunc7() {
+s32 LevelState::loadsLevelData() {
     return 1;
 }
 
-s32 Unk_800B1CB0::vfunc1() {
+s32 LevelState::usesSeg3() {
     return 0;
 }
 

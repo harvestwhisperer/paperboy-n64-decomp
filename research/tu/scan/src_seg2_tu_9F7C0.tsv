@@ -1,22 +1,22 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800D73E0	func_800D73E0	260					5	0		start
-800D74E4	func_800D74E4	216	0	0	shared _vt.12Unk_800B5BF0	-	0	0		no
-800D75BC	func_800D75BC	208	0	0	shared _vt.12Unk_800B5BF0	-	1	0		no
-800D768C	func_800D768C	48	0	0	shared _vt.12Unk_800B5BF0	-	0	0		no
-800D76BC	func_800D76BC	48	0	0	shared _vt.12Unk_800B5BF0	-	0	0		no
-800D76EC	func_800D76EC	100	0	0	shared _vt.12Unk_800B5BF0	-	0	0		no
-800D7750	func_800D7750	100	1	1	shared _vt.12Unk_800B5BF0	-	0	0		ro-no
-800D77B4	func_800D77B4	144	0	0	shared _vt.12Unk_800B5BF0	-	0	0		no
-800D7844	_._12Unk_800B5BF0	36	0	0	shared _vt.12Unk_800B5BF0	-	1	0		no
-800D7868	__12Unk_800B5BF0	56	0	0	shared _vt.12Unk_800B5BF0	-	1	0		no
-800D78A0	func_800D78A0	28	1	1	shared _vt.12Unk_800B5BF0	-	1	0		ro-no
-800D78BC	func_800D78BC	108	0	0	shared _vt.12Unk_800B5BF0	-	1	0		no
-800D7928	func_800D7928	84	0	0	shared _vt.12Unk_800B5BF0	-	1	0		no
+800D73E0	render__13UiCommandItem	260					5	0		start
+800D74E4	focusIn__13UiCommandItem	216	0	0	shared _vt.13UiCommandItem	-	0	0		no
+800D75BC	select__13UiCommandItem	208	0	0	shared _vt.13UiCommandItem	-	1	0		no
+800D768C	pressDown__13UiCommandItem	48	0	0	shared _vt.13UiCommandItem	-	0	0		no
+800D76BC	pressUp__13UiCommandItem	48	0	0	shared _vt.13UiCommandItem	-	0	0		no
+800D76EC	pressLeft__13UiCommandItem	100	0	0	shared _vt.13UiCommandItem	-	0	0		no
+800D7750	pressRight__13UiCommandItem	100	1	1	shared _vt.13UiCommandItem	-	0	0		ro-no
+800D77B4	focusOut__13UiCommandItem	144	0	0	shared _vt.13UiCommandItem	-	0	0		no
+800D7844	_._13UiCommandItem	36	0	0	shared _vt.13UiCommandItem	-	1	0		no
+800D7868	__13UiCommandItem	56	0	0	shared _vt.13UiCommandItem	-	1	0		no
+800D78A0	release__13UiCommandItem	28	1	1	shared _vt.13UiCommandItem	-	1	0		ro-no
+800D78BC	advance__13UiCommandIteml	108	0	0	shared _vt.13UiCommandItem	-	1	0		no
+800D7928	reset__13UiCommandItem	84	0	0	shared _vt.13UiCommandItem	-	1	0		no
 800D797C	func_800D797C	8	0	0	-	-	0	0		no
 800D7984	func_800D7984	8	0	0	-	-	0	0		no
 800D798C	func_800D798C	8	0	0	-	-	0	0		no
 800D7994	func_800D7994	8	0	0	-	-	0	0		no
-800D799C	func_800D799C	8	0	0	-	-	0	0		no
-800D79A4	func_800D79A4	8	0	0	-	-	0	0		no
-800D79AC	func_800D79AC	8	0	0	-	-	0	0		no
-800D79B4	func_800D79B4		0	0	-	-	0	0		no
+800D799C	releaseUp__13UiCommandItem	8	0	0	-	-	0	0		no
+800D79A4	releaseDown__13UiCommandItem	8	0	0	-	-	0	0		no
+800D79AC	releaseLeft__13UiCommandItem	8	0	0	-	-	0	0		no
+800D79B4	releaseRight__13UiCommandItem		0	0	-	-	0	0		no

@@ -5,7 +5,7 @@
 #include "types/sfx.h"
 
 extern "C" {
-extern Unk_8004DB44* D_80076D70;
+extern SfxBankList* gSfxBankList;
 }
 
 #endif

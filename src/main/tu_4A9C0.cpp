@@ -1,9 +1,9 @@
 #include "common.h"
 #include "types/gol_file_parser.h"
 
-static s32 func_8004A00C(Unk_800052E0_Entry* a, Unk_800052E0_Entry* b);
+static s32 GolKeywordParser_CompareEntries(GolKeywordParser_Entry* a, GolKeywordParser_Entry* b);
 
-void Unk_800052E0::prepare() {
+void GolKeywordParser::prepare() {
     s32 i;
     s32 entryOffset;
 
@@ -15,13 +15,13 @@ void Unk_800052E0::prepare() {
 
     i = 0;
     entryOffset = 0;
-    qsort(this->entries, this->count, sizeof(Unk_800052E0_Entry),
-          (int (*)(const void*, const void*))func_8004A00C);
+    qsort(this->entries, this->count, sizeof(GolKeywordParser_Entry),
+          (int (*)(const void*, const void*))GolKeywordParser_CompareEntries);
 
     for (; i < this->count; i++) {
-        Unk_800052E0_Entry* e = (Unk_800052E0_Entry*)(entryOffset + (s32)this->entries);
+        GolKeywordParser_Entry* e = (GolKeywordParser_Entry*)(entryOffset + (s32)this->entries);
         e->length = strlen(e->name);
-        entryOffset += sizeof(Unk_800052E0_Entry);
+        entryOffset += sizeof(GolKeywordParser_Entry);
     }
 
     for (i = 0; i < 0x1A; i++) {
@@ -47,11 +47,11 @@ void Unk_800052E0::prepare() {
     *this->readyFlag = 1;
 }
 
-s32 Unk_800052E0::vfunc21(char* name, s32 len) {
+s32 GolKeywordParser::lookupKeyword(char* name, s32 len) {
     s32 c = (u8)name[0] - 'A';
     u32 start = this->alphaIndex[c];
     u32 end = this->alphaIndex[c + 1];
-    Unk_800052E0_Entry* p = &this->entries[start];
+    GolKeywordParser_Entry* p = &this->entries[start];
 
     while (1) {
         if (start >= end) {
@@ -72,7 +72,7 @@ s32 Unk_800052E0::vfunc21(char* name, s32 len) {
 }
 
 /* qsort comparator: orders entries by the upper-cased first letter of their names. */
-static s32 func_8004A00C(Unk_800052E0_Entry* a, Unk_800052E0_Entry* b) {
+static s32 GolKeywordParser_CompareEntries(GolKeywordParser_Entry* a, GolKeywordParser_Entry* b) {
     u8 ca = toupper(a->name[0]);
     u8 cb = toupper(b->name[0]);
     if (ca < cb) {
@@ -81,16 +81,16 @@ static s32 func_8004A00C(Unk_800052E0_Entry* a, Unk_800052E0_Entry* b) {
     return ca != cb;
 }
 
-Unk_800052E0::Unk_800052E0() {
+GolKeywordParser::GolKeywordParser() {
     alphaIndex = NULL;
     entries = NULL;
     count = 0;
 }
 
-char* Unk_800052E0::getLastMatch() {
+char* GolKeywordParser::getLastMatch() {
     return this->lastMatch;
 }
 
-s32 Unk_800052E0::isReady() {
+s32 GolKeywordParser::isReady() {
     return *this->readyFlag;
 }

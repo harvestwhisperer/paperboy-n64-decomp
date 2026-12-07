@@ -20,13 +20,13 @@ struct GolTgaFile : public GolImgFile {
     /* 0x5D8 */ s32 dataSize;
 
     GolTgaFile();
-    void vfunc1() asm("func_80027110");
-    void vfunc3(const char* filename) asm("func_8002820C");
-    const char* vfunc5() asm("func_80028308");
-    void vfunc6(GolSurface* dstSurface, s32 flipFlag, u8* transColor) asm("func_800275FC");
-    void vfunc7(TiledSurface* dstSurface, s32 flipFlag, u8* transColor) asm("func_80027AF8");
-    void vfunc8(u8* dst) asm("func_8002835C");
-    void vfunc9(u8* srcBuffer, GolSurface* dstSurface, s32 flipFlag, u8* transColor) asm("func_80028354");
+    void readHeader();
+    void open(const char* filename);
+    const char* getExtension();
+    void readToSurface(GolSurface* dstSurface, s32 flipFlag, u8* transColor);
+    void readToTiledSurface(TiledSurface* dstSurface, s32 flipFlag, u8* transColor);
+    void readToBuffer(u8* dst);
+    void decodeToSurface(u8* srcBuffer, GolSurface* dstSurface, s32 flipFlag, u8* transColor);
 
     void decompressTgaRle(u8* src, u8* dst);
 };

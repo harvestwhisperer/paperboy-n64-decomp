@@ -2,8 +2,8 @@
 #include "types/game.h"
 #include "types/gol_bin_parser.h"
 #include "types/gol_file_parser.h"
-#include "types/unk_800B4860.h"
-#include "types/unk_800F79A8.h"
+#include "types/level_table.h"
+#include "types/route.h"
 #include "src/main/tu_DD50.h"
 #include "src/seg2/tu_8F7D0.h"
 #include "src/seg2/tu_94AA0.h"
@@ -16,21 +16,21 @@ static inline void nextString(GolFileParser* p) {
 }
 
 #ifdef NON_MATCHING
-// Reads a level list (`LEVELS\*.UDB`): settings for D_80128720 (tokens 0x48..0x4E), the round
-// timings D_80127490/94/98 (0x30, 0x2F, 0x2E), then `[count]` levels of D_80127330 (made new with
+// Reads a level list (`LEVELS\*.UDB`): settings for gRoute (tokens 0x48..0x4E), the round
+// timings gSecondsPerSubscriber/94/98 (0x30, 0x2F, 0x2E), then `[count]` levels of gLevelTable (made new with
 // `create`, else the table's own), each a block of tokens 0x28..0x46.
-void func_800C73F0(const char* path, s32 create) {  // differs: draft from the control flow
+void Udb_Read(const char* path, s32 create) {  // differs: draft from the control flow
     GolBinParser parser;
     char name[8];
     u32 count;
-    Unk_800F79A8* o;
-    Unk_800B4860* table;
-    Unk_800CDEF0* level;
+    Route* o;
+    LevelTable* table;
+    LevelInfo* level;
     s32 noFlags;
     u32 i;
     u32 token;
 
-    o = D_80128720;
+    o = gRoute;
     parser.selectDriver(path);
     parser.expectToken(0x47);
     parser.expectToken(5);
@@ -43,39 +43,39 @@ void func_800C73F0(const char* path, s32 create) {  // differs: draft from the c
                 o->mode = 0;
                 break;
             case 0x4A:
-                o->func_800F6EC4(0, (u8)parser.readInt());
+                o->setThreshold(0, (u8)parser.readInt());
                 break;
             case 0x4B:
-                o->func_800F6EC4(1, (u8)parser.readInt());
+                o->setThreshold(1, (u8)parser.readInt());
                 break;
             case 0x4C:
-                o->func_800F6EC4(2, (u8)parser.readInt());
+                o->setThreshold(2, (u8)parser.readInt());
                 break;
             case 0x4D:
-                o->func_800F6EC4(3, (u8)parser.readInt());
+                o->setThreshold(3, (u8)parser.readInt());
                 break;
             case 0x4E:
-                o->func_800F6EC4(4, (u8)parser.readInt());
+                o->setThreshold(4, (u8)parser.readInt());
                 break;
         }
     }
     parser.expectToken(0x30);
-    D_80127490 = parser.readInt();
+    gSecondsPerSubscriber = parser.readInt();
     parser.expectToken(0x2F);
-    D_80127494 = parser.readInt();
+    gPerfectTimeBonus = parser.readInt();
     parser.expectToken(0x2E);
-    D_80127498 = parser.readInt();
+    gDeliveryTimeBonus = parser.readInt();
     parser.expectToken(0x27);
     parser.expectToken(7);
     parser.readInt();
     count = parser.intValue;
     parser.expectToken(8);
     parser.expectToken(5);
-    table = D_80127330;
-    noFlags = D_8006AB10->unk10;
+    table = gLevelTable;
+    noFlags = gGameSubContext->unk10;
     for (i = 0; i < count; i++) {
         if (create) {
-            level = table->func_800CDA70();
+            level = table->addLevel();
         } else {
             level = table->levels[i];
         }
@@ -88,13 +88,13 @@ void func_800C73F0(const char* path, s32 create) {  // differs: draft from the c
                     break;
                 case 0x29:
                     nextString(&parser);
-                    func_8000D270(name, (const char*)parser.stringValue);
-                    func_8000D2FC(level->name, name);
+                    Name8_Copy(name, (const char*)parser.stringValue);
+                    Name8_ToBaseName(level->name, name);
                     break;
                 case 0x2A:
                     nextString(&parser);
-                    func_8000D270(name, (const char*)parser.stringValue);
-                    func_8000D2FC(level->unkC, name);
+                    Name8_Copy(name, (const char*)parser.stringValue);
+                    Name8_ToBaseName(level->unkC, name);
                     break;
                 case 0x2B:
                     level->unk14 = parser.readInt();
@@ -212,5 +212,5 @@ void func_800C73F0(const char* path, s32 create) {  // differs: draft from the c
     parser.close();
 }
 #else
-INCLUDE_ASM("src/seg2/tu_8F7D0", func_800C73F0);
+INCLUDE_ASM("src/seg2/tu_8F7D0", Udb_Read);
 #endif

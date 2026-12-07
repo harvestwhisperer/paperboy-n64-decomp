@@ -9,7 +9,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern HeapPool D_800768F0;
+extern HeapPool gHeapPool;
 #ifdef __cplusplus
 }
 #endif

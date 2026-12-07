@@ -1,5 +1,5 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8010F690	func_8010F690	496					4	0		start
-8010F880	func_8010F880	2260	1	1	shared _vt.12Unk_800BB930	-	16	0		ro-no
-80110154	_._12Unk_800BB930	36	0	0	shared _vt.12Unk_800BB930	-	1	0		no
-80110178	__12Unk_800BB930		0	0	shared _vt.12Unk_800BB930	-	1	0		no
+8010F690	begin__12WanderMotion	496					4	0		start
+8010F880	update__12WanderMotionl	2260	1	1	shared _vt.12WanderMotion	-	16	0		ro-no
+80110154	_._12WanderMotion	36	0	0	shared _vt.12WanderMotion	-	1	0		no
+80110178	__12WanderMotion		0	0	shared _vt.12WanderMotion	-	1	0		no

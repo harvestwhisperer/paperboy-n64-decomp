@@ -1,20 +1,20 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800F46C0	func_800F46C0	28					0	0		start
-800F46DC	func_800F46DC	52	0	0	-	-	0	0		no
-800F4710	func_800F4710	60	1	1	-	-	0	0		open
-800F474C	func_800F474C	104	0	0	-	-	0	0		no
-800F47B4	func_800F47B4	24	0	0	-	-	0	0		no
-800F47CC	func_800F47CC	136	0	0	-	-	0	0		no
-800F4854	func_800F4854	44	0	0	-	-	0	0		no
-800F4880	func_800F4880	76	1	1	-	-	0	0		open
-800F48CC	func_800F48CC	80	0	0	-	-	0	0		no
+800F46C0	setName__7OdbFilePCc	28					0	0		start
+800F46DC	allocTable__7OdbFile	52	0	0	-	-	0	0		no
+800F4710	allocRecords__7OdbFileUl	60	1	1	-	-	0	0		open
+800F474C	release__7OdbFile	104	0	0	-	-	0	0		no
+800F47B4	__7OdbFile	24	0	0	-	-	0	0		no
+800F47CC	mark__10ObjectDesc	136	0	0	-	-	0	0		no
+800F4854	nextObject__10ObjectDesc	44	0	0	-	-	0	0		no
+800F4880	removeObject__10ObjectDescP10GameObject	76	1	1	-	-	0	0		open
+800F48CC	addObject__10ObjectDescP10GameObject	80	0	0	-	-	0	0		no
 800F491C	func_800F491C	56	0	0	-	-	0	0		no
-800F4954	func_800F4954	104	0	0	-	-	0	0		no
-800F49BC	func_800F49BC	28	0	0	-	-	0	0		no
-800F49D8	func_800F49D8	28	0	0	-	-	0	0		no
+800F4954	allocParts__10ObjectDescl	104	0	0	-	-	0	0		no
+800F49BC	setSpawnName__10ObjectDescPCc	28	0	0	-	-	0	0		no
+800F49D8	setSoundBank__10ObjectDescPCc	28	0	0	-	-	0	0		no
 800F49F4	func_800F49F4	28	0	0	-	-	0	0		no
-800F4A10	func_800F4A10	124	1	1	-	-	0	0		open
+800F4A10	setName__10ObjectDescPCc	124	1	1	-	-	0	0		open
 800F4A8C	func_800F4A8C	56	0	0	-	-	0	0		no
 800F4AC4	func_800F4AC4	8	0	0	-	-	0	0		no
-800F4ACC	_._12Unk_800C79C0	36	0	0	-	-	0	0		no
-800F4AF0	func_800F4AF0		1	1	-	-	0	0		open
+800F4ACC	_._10ObjectDesc	36	0	0	-	-	0	0		no
+800F4AF0	__10ObjectDesc		1	1	-	-	0	0		open

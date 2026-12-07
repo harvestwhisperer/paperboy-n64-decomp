@@ -1,32 +1,32 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80046BC0	func_80046BC0	368					0	2		start
-80046D30	restart__19N64ControllerSystem	272	1	1	-	shared D_800766A0	1	1		ro-no
-80046E40	func_80046E40	1336	1	1	shared _vt.19N64ControllerSystem	shared D_800766A0	1	1		ro-no
-80047378	findOrDefault__19N64ControllerSysteml	32	0	0	shared _vt.19N64ControllerSystem	shared D_800766A0	1	0		no
-80047398	findByPort__19N64ControllerSysteml	32	0	0	shared _vt.19N64ControllerSystem	shared D_800766A0	1	0		no
-800473B8	func_800473B8	12	0	0	shared _vt.19N64ControllerSystem	shared D_800766A0	0	1		no
-800473C4	pfsFreeBlocks__19N64ControllerSystemP5OSPfsPl	100	0	0	shared _vt.19N64ControllerSystem	shared D_800766A0	0	1		no
-80047428	pfsFileState__19N64ControllerSystemP5OSPfslP10OSPfsState	104	0	0	shared _vt.19N64ControllerSystem	shared D_800766A0	0	1		no
-80047490	pfsNumFiles__19N64ControllerSystemP5OSPfsPlT2	104	1	1	shared _vt.19N64ControllerSystem	shared D_800766A0	0	1		ro-no
-800474F8	func_800474F8	96	0	0	shared _vt.19N64ControllerSystem	shared D_800766A0	0	1		no
-80047558	motorStop__19N64ControllerSystemP5OSPfs	96	0	0	shared _vt.19N64ControllerSystem	shared D_800766A0	0	1		no
-800475B8	motorStart__19N64ControllerSystemP5OSPfs	96	0	0	shared _vt.19N64ControllerSystem	shared D_800766A0	0	1		no
-80047618	motorInit__19N64ControllerSystemP5OSPfsl	100	0	0	shared _vt.19N64ControllerSystem	shared D_800766A0	0	1		no
-8004767C	pfsRepairId__19N64ControllerSystemP5OSPfs	96	0	0	shared _vt.19N64ControllerSystem	shared D_800766A0	0	1		no
-800476DC	pfsReadWriteFile__19N64ControllerSystemP5OSPfslUcllPUc	128	0	0	shared _vt.19N64ControllerSystem	shared D_800766A0	0	1		no
-8004775C	pfsDeleteFile__19N64ControllerSystemP5OSPfsUsUlPUcT4	120	0	0	shared _vt.19N64ControllerSystem	shared D_800766A0	0	1		no
-800477D4	pfsFindFile__19N64ControllerSystemP5OSPfsUsUlPUcT4Pl	128	0	0	shared _vt.19N64ControllerSystem	shared D_800766A0	0	1		no
-80047854	pfsAllocateFile__19N64ControllerSystemP5OSPfsUsUlPUcT4lPl	136	0	0	shared _vt.19N64ControllerSystem	shared D_800766A0	0	1		no
-800478DC	tryInitAccessory__19N64ControllerSystemP5OSPfsl	176	0	0	shared _vt.19N64ControllerSystem	shared D_800766A0	0	1		no
-8004798C	pfsInitPak__19N64ControllerSystemP5OSPfsl	100	0	0	shared _vt.19N64ControllerSystem	shared D_800766A0	0	1		no
-800479F0	pfsIsPlug__19N64ControllerSystemPUc	96	1	1	shared _vt.19N64ControllerSystem	shared D_800766A0	0	1		ro-no
-80047A50	isAbsolute__19N64ControllerSysteml	20	1	1	shared _vt.19N64ControllerSystem	shared D_800766A0	0	0		ro-no
-80047A64	isJoyport__19N64ControllerSysteml	20	0	0	shared _vt.19N64ControllerSystem	shared D_800766A0	0	0		no
-80047A78	getChangeCount__19N64ControllerSystem	12	0	0	shared _vt.19N64ControllerSystem	shared D_800766A0	1	0		no
-80047A84	poll__19N64ControllerSysteml	272	0	0	shared _vt.19N64ControllerSystem	shared D_800766A0	1	0		no
-80047B94	shutdown__19N64ControllerSystem	148	0	0	shared _vt.19N64ControllerSystem	shared D_800766A0	1	0		no
-80047C28	startThread__19N64ControllerSystem	204	0	0	shared _vt.19N64ControllerSystem	shared D_800766A0	0	1		no
-80047CF4	refresh__19N64ControllerSystem	64	0	0	shared _vt.19N64ControllerSystem	shared D_800766A0	0	1		no
+80046BC0	start__19N64ControllerSystem	368					0	2		start
+80046D30	restart__19N64ControllerSystem	272	1	1	-	shared gContQueryMsg	1	1		ro-no
+80046E40	ControllerSystem_ThreadMain	1336	1	1	shared _vt.19N64ControllerSystem	shared gContQueryMsg	1	1		ro-no
+80047378	findOrDefault__19N64ControllerSysteml	32	0	0	shared _vt.19N64ControllerSystem	shared gContQueryMsg	1	0		no
+80047398	findByPort__19N64ControllerSysteml	32	0	0	shared _vt.19N64ControllerSystem	shared gContQueryMsg	1	0		no
+800473B8	ControllerSystem_SetReadCallback	12	0	0	shared _vt.19N64ControllerSystem	shared gContQueryMsg	0	1		no
+800473C4	pfsFreeBlocks__19N64ControllerSystemP5OSPfsPl	100	0	0	shared _vt.19N64ControllerSystem	shared gContQueryMsg	0	1		no
+80047428	pfsFileState__19N64ControllerSystemP5OSPfslP10OSPfsState	104	0	0	shared _vt.19N64ControllerSystem	shared gContQueryMsg	0	1		no
+80047490	pfsNumFiles__19N64ControllerSystemP5OSPfsPlT2	104	1	1	shared _vt.19N64ControllerSystem	shared gContQueryMsg	0	1		ro-no
+800474F8	motorForceStop__19N64ControllerSystemP5OSPfs	96	0	0	shared _vt.19N64ControllerSystem	shared gContQueryMsg	0	1		no
+80047558	motorStop__19N64ControllerSystemP5OSPfs	96	0	0	shared _vt.19N64ControllerSystem	shared gContQueryMsg	0	1		no
+800475B8	motorStart__19N64ControllerSystemP5OSPfs	96	0	0	shared _vt.19N64ControllerSystem	shared gContQueryMsg	0	1		no
+80047618	motorInit__19N64ControllerSystemP5OSPfsl	100	0	0	shared _vt.19N64ControllerSystem	shared gContQueryMsg	0	1		no
+8004767C	pfsRepairId__19N64ControllerSystemP5OSPfs	96	0	0	shared _vt.19N64ControllerSystem	shared gContQueryMsg	0	1		no
+800476DC	pfsReadWriteFile__19N64ControllerSystemP5OSPfslUcllPUc	128	0	0	shared _vt.19N64ControllerSystem	shared gContQueryMsg	0	1		no
+8004775C	pfsDeleteFile__19N64ControllerSystemP5OSPfsUsUlPUcT4	120	0	0	shared _vt.19N64ControllerSystem	shared gContQueryMsg	0	1		no
+800477D4	pfsFindFile__19N64ControllerSystemP5OSPfsUsUlPUcT4Pl	128	0	0	shared _vt.19N64ControllerSystem	shared gContQueryMsg	0	1		no
+80047854	pfsAllocateFile__19N64ControllerSystemP5OSPfsUsUlPUcT4lPl	136	0	0	shared _vt.19N64ControllerSystem	shared gContQueryMsg	0	1		no
+800478DC	tryInitAccessory__19N64ControllerSystemP5OSPfsl	176	0	0	shared _vt.19N64ControllerSystem	shared gContQueryMsg	0	1		no
+8004798C	pfsInitPak__19N64ControllerSystemP5OSPfsl	100	0	0	shared _vt.19N64ControllerSystem	shared gContQueryMsg	0	1		no
+800479F0	pfsIsPlug__19N64ControllerSystemPUc	96	1	1	shared _vt.19N64ControllerSystem	shared gContQueryMsg	0	1		ro-no
+80047A50	isAbsolute__19N64ControllerSysteml	20	1	1	shared _vt.19N64ControllerSystem	shared gContQueryMsg	0	0		ro-no
+80047A64	isJoyport__19N64ControllerSysteml	20	0	0	shared _vt.19N64ControllerSystem	shared gContQueryMsg	0	0		no
+80047A78	getChangeCount__19N64ControllerSystem	12	0	0	shared _vt.19N64ControllerSystem	shared gContQueryMsg	1	0		no
+80047A84	poll__19N64ControllerSysteml	272	0	0	shared _vt.19N64ControllerSystem	shared gContQueryMsg	1	0		no
+80047B94	shutdown__19N64ControllerSystem	148	0	0	shared _vt.19N64ControllerSystem	shared gContQueryMsg	1	0		no
+80047C28	startThread__19N64ControllerSystem	204	0	0	shared _vt.19N64ControllerSystem	shared gContQueryMsg	0	1		no
+80047CF4	refresh__19N64ControllerSystem	64	0	0	shared _vt.19N64ControllerSystem	shared gContQueryMsg	0	1		no
 80047D34	_._19N64ControllerSystem	144	0	0	shared _vt.19N64ControllerSystem	-	1	0		no
 80047DC4	__19N64ControllerSystem	168	0	0	shared _vt.19N64ControllerSystem	-	1	0		no
 80047E6C	init__19N64ControllerSystem	92	0	0	shared _vt.19N64ControllerSystem	-	1	0		no

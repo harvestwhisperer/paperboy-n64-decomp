@@ -7,68 +7,68 @@
 #include "src/main/tu_DD50.h"
 
 // The index of the effect with this name (case-insensitive, 8 characters), or -1.
-s32 Unk_8004C4B0::func_8004C190(const char* name) {
+s32 SfxSet::findEffect(const char* name) {
     u32 i;
     for (i = 0; i < this->count; i++) {
-        if (func_8000D374(name, this->names[i]) == 0) {
+        if (Name8_ICompare(name, this->names[i]) == 0) {
             return (s16)i;
         }
     }
     return -1;
 }
 
-void Unk_8004C4B0::func_8004C20C() {
+void SfxSet::freeNames() {
     if (this->names != NULL) {
         delete[] this->names;
     }
     this->names = NULL;
 }
 
-void Unk_8004C4B0::func_8004C244(const char* name, u16 i, s32 flag) {
-    func_8000D2FC(this->names[i], name);
+void SfxSet::setEffectName(const char* name, u16 i, s32 flag) {
+    Name8_ToBaseName(this->names[i], name);
     this->flags[i] = flag != 0;
 }
 
-void Unk_8004C4B0::func_8004C2A0(u32 count) {
+void SfxSet::allocateNames(u32 count) {
     this->count = count;
     this->names = new char[count][8];
     this->flags = new s32[this->count];
 }
 
 // Unloads: frees the flags and the bank.
-void Unk_8004C4B0::func_8004C2E0() {
-    Unk_80000830* player;
+void SfxSet::unload() {
+    GameMusic* player;
     this->loaded = 0;
     if (this->flags != NULL) {
         delete[] this->flags;
     }
     this->flags = NULL;
-    player = D_8006AB20;
-    this->bank->vfunc2();
-    player->vfunc8(this->bank);
+    player = gGameMusic;
+    this->bank->unload();
+    player->destroySoundBank(this->bank);
     this->bank = NULL;
 }
 
 // Loads the bank `<name>` from GAMEDATA\AUDIO\AUDION64, then its effect names from
-// GAMEDATA\AUDIO (func_8004E0E0).
-void Unk_8004C4B0::func_8004C360(const char* name, u8 slot) {
+// GAMEDATA\AUDIO (SfxSet_ReadSmb).
+void SfxSet::load(const char* name, u8 slot) {
     char bankName[16];
     this->loaded = 1;
-    this->bank = D_8006AB20->vfunc7();
+    this->bank = gGameMusic->createSoundBank();
     GolStream::setCurrentDir("GAMEDATA\\AUDIO\\AUDION64");
-    func_8000D2C0(bankName, name);
-    this->bank->vfunc1(bankName);
+    Name8_ToString(bankName, name);
+    this->bank->load(bankName);
     GolStream::setCurrentDir("GAMEDATA\\AUDIO");
-    func_8004E0E0(name, slot);
+    SfxSet_ReadSmb(name, slot);
     GolStream::setCurrentDir("GAMEDATA");
 }
 
 RODATA_JUNK("0x00, 0x00, 0x00");
 
-Unk_8004C4B0::~Unk_8004C4B0() {
+SfxSet::~SfxSet() {
 }
 
-Unk_8004C4B0::Unk_8004C4B0() {
+SfxSet::SfxSet() {
     this->loaded = 0;
     this->count = 0;
     this->bank = NULL;

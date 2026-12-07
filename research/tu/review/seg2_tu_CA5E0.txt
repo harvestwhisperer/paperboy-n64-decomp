@@ -1,10 +1,10 @@
 # src/seg2/tu_CA5E0  us rom CA5E0-CA700  vram 80102200-80102320  6 functions
 # rodata: 1 labels 800B9720-800B9900
-# table _vt.12Unk_800B9720 (tu_CA5E0, 59 ptrs): _._12Unk_800B9720 func_801022C4 func_801022E0 func_80102200 func_801022FC  + elsewhere tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
+# table _vt.12Unk_800B9720 (tu_CA5E0, 59 ptrs): _._12Unk_800B9720 release__12Unk_800B9720 advance__12Unk_800B9720l render__12Unk_800B9720 reset__12Unk_800B9720  + elsewhere tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_80102200 | 80102200 | 0x6C | - | - | tbl:_vt.12Unk_800B9720 | - | - | 0 | - | - | 2: tu_BFF50 tu_C2F00
+START | render__12Unk_800B9720 | 80102200 | 0x6C | - | - | tbl:_vt.12Unk_800B9720 | - | - | 0 | - | - | 2: tu_BFF50 tu_C2F00
 no | _._12Unk_800B9720 | 8010226C | 0x24 | - | - | tbl:_vt.12Unk_800B9720 | - | tu_C2F00 | 1 | - | - | -
-ro-no ro:shared _vt.12Unk_800B9720 da:- | func_80102290 | 80102290 | 0x34 | - | - | tu_BA380:1 | - | tu_C2F00 | 1 | - | - | -
-no | func_801022C4 | 801022C4 | 0x1C | - | - | tbl:_vt.12Unk_800B9720 | - | tu_C2F00 | 0 | - | - | 11: tu_984C0 tu_AFA30 tu_BD780 tu_C2E50 tu_CA340 tu_CA700
-ro-no ro:shared _vt.12Unk_800B9720 da:- | func_801022E0 | 801022E0 | 0x1C | - | - | tbl:_vt.12Unk_800B9720 | - | tu_C2F00 | 0 | - | - | 8: tu_AFA30 tu_BD780 tu_C2E50 tu_CA700 tu_CA7B0 tu_D01A0
-no | func_801022FC | 801022FC | 0x24 | - | - | tbl:_vt.12Unk_800B9720 | - | tu_C2F00 | 0 | - | - | -
+ro-no ro:shared _vt.12Unk_800B9720 da:- | __12Unk_800B9720 | 80102290 | 0x34 | - | - | tu_BA380:1 | - | tu_C2F00 | 1 | - | - | -
+no | release__12Unk_800B9720 | 801022C4 | 0x1C | - | - | tbl:_vt.12Unk_800B9720 | - | tu_C2F00 | 0 | - | - | 11: tu_984C0 tu_AFA30 tu_BD780 tu_C2E50 tu_CA340 tu_CA700
+ro-no ro:shared _vt.12Unk_800B9720 da:- | advance__12Unk_800B9720l | 801022E0 | 0x1C | - | - | tbl:_vt.12Unk_800B9720 | - | tu_C2F00 | 0 | - | - | 8: tu_AFA30 tu_BD780 tu_C2E50 tu_CA700 tu_CA7B0 tu_D01A0
+no | reset__12Unk_800B9720 | 801022FC | 0x24 | - | - | tbl:_vt.12Unk_800B9720 | - | tu_C2F00 | 0 | - | - | -

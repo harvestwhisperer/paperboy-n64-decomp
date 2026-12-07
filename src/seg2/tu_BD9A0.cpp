@@ -1,9 +1,9 @@
 #include "common.h"
-#include "types/unk_800BA688.h"
-#include "types/unk_800F79A8.h"
-#include "types/unk_800B9300.h"
-#include "types/unk_800CFBA0.h"
-#include "types/unk_800B4860.h"
+#include "types/player.h"
+#include "types/route.h"
+#include "types/scripted_object.h"
+#include "types/round_clock.h"
+#include "types/level_table.h"
 #include "types/game.h"
 #include "src/seg2/tu_94AA0.h"
 #include "src/seg2/tu_967F0.h"
@@ -15,106 +15,106 @@
 
 // Adds `obj` to the slot's objects, taking it out of its previous slot's (after the first).
 #ifdef NON_MATCHING
-void Unk_800F79A8_Entry::func_800F55C0(Unk_800B9300* obj) {  // differs: the search loop and the array growth are laid out differently (0x18 bytes shorter)
-    D_80128720->dirty = 1;
-    Unk_800F79A8_Entry* prev = obj->func_80100DB8();
+void House::addObject(ScriptedObject* obj) {  // differs: the search loop and the array growth are laid out differently (0x18 bytes shorter)
+    gRoute->dirty = 1;
+    House* prev = obj->getHouse();
     u32 i = 1;
     if (prev != NULL) {
-        D_80128720->dirty = 1;
+        gRoute->dirty = 1;
         for (; i < prev->objCountA; i++) {
-            Unk_800B9300** p = &prev->objsA[i];
+            ScriptedObject** p = &prev->objsA[i];
             if (*p == obj) {
-                memcpy(p, p + 1, (prev->objCountA - i - 1) * sizeof(Unk_800B9300*));
+                memcpy(p, p + 1, (prev->objCountA - i - 1) * sizeof(ScriptedObject*));
                 prev->objCountA--;
                 break;
             }
         }
     }
     if (objCountA == objCapA) {
-        Unk_800B9300** old = objsA;
-        objsA = new Unk_800B9300*[objCountA + 20];
+        ScriptedObject** old = objsA;
+        objsA = new ScriptedObject*[objCountA + 20];
         if (old != NULL) {
-            memcpy(objsA, old, objCapA * sizeof(Unk_800B9300*));
+            memcpy(objsA, old, objCapA * sizeof(ScriptedObject*));
             delete[] old;
         }
         objCapA += 20;
     }
     objsA[objCountA] = obj;
     objCountA++;
-    obj->func_80100DC4(this);
+    obj->setHouse(this);
 }
 #else
-INCLUDE_ASM("src/seg2/tu_BD9A0", func_800F55C0);
+INCLUDE_ASM("src/seg2/tu_BD9A0", addObject__5HouseP14ScriptedObject);
 #endif
 
 // Adds `obj` to the slot's second list, taking it out of its previous slot's.
 #ifdef NON_MATCHING
-void Unk_800F79A8_Entry::func_800F5708(Unk_800B9300* obj) {  // differs: the search loop and the array growth are laid out differently
-    D_80128720->dirty = 1;
-    Unk_800F79A8_Entry* prev = obj->func_80100DB8();
+void House::addChild(ScriptedObject* obj) {  // differs: the search loop and the array growth are laid out differently
+    gRoute->dirty = 1;
+    House* prev = obj->getHouse();
     if (prev != NULL) {
-        D_80128720->dirty = 1;
+        gRoute->dirty = 1;
         for (u32 i = 0; i < prev->objCountB; i++) {
-            Unk_800B9300** p = &prev->objsB[i];
+            ScriptedObject** p = &prev->objsB[i];
             if (*p == obj) {
-                memcpy(p, p + 1, (prev->objCountB - i - 1) * sizeof(Unk_800B9300*));
-                obj->func_80100DC4(NULL);
+                memcpy(p, p + 1, (prev->objCountB - i - 1) * sizeof(ScriptedObject*));
+                obj->setHouse(NULL);
                 prev->objCountB--;
                 break;
             }
         }
     }
     if (objCountB == objCapB) {
-        Unk_800B9300** old = objsB;
-        objsB = new Unk_800B9300*[objCountB + 20];
+        ScriptedObject** old = objsB;
+        objsB = new ScriptedObject*[objCountB + 20];
         if (old != NULL) {
-            memcpy(objsB, old, objCapB * sizeof(Unk_800B9300*));
+            memcpy(objsB, old, objCapB * sizeof(ScriptedObject*));
             delete[] old;
         }
         objCapB += 20;
     }
     objsB[objCountB] = obj;
     objCountB++;
-    obj->func_80100DC4(this);
+    obj->setHouse(this);
 }
 #else
-INCLUDE_ASM("src/seg2/tu_BD9A0", func_800F5708);
+INCLUDE_ASM("src/seg2/tu_BD9A0", addChild__5HouseP14ScriptedObject);
 #endif
 
 // A paper delivered to a subscriber's house: "NICE" / "DELIVERY", 250 points, message
 // 0x47 to the house's objects and the player, sound 0xAB.
-void Unk_800F79A8_Entry::func_800F5858() {
+void House::deliver() {
     if (delivered == 0 && bonus == 0 && subscriber != 0) {
-        D_80128FD8->func_80105EB4("NICE");
-        D_80127330->unk68 += 250;
-        D_80127330->unk88 += 250;
-        D_801274D0->func_800CFA4C(D_80127498);
-        D_80128010->func_800DE6AC(1);
-        func_80107500((u8*)D_80128FD8 + 0x520, "DELIVERY", 250, D_80127498);
+        gPlayer->showText("NICE");
+        gLevelTable->unk68 += 250;
+        gLevelTable->unk88 += 250;
+        gRoundClock->addSeconds(gDeliveryTimeBonus);
+        gUiManager->setTimeValue(1);
+        func_80107500((u8*)gPlayer + 0x520, "DELIVERY", 250, gDeliveryTimeBonus);
         for (u32 i = 0; i < objCountA; i++) {
-            Unk_800B9300* o = objsA[i];
-            o->func_801018B4(0x47);
+            ScriptedObject* o = objsA[i];
+            o->signal(0x47);
         }
-        D_80128FD8->func_800FB8D0(0x47);
-        D_80128720->dirty = 1;
+        gPlayer->handleEvent(0x47);
+        gRoute->dirty = 1;
         delivered = 1;
-        func_800F5E20(0xAB);
+        playSound(0xAB);
         for (u32 j = 0; j < objCountA; j++) {
-            Unk_800B9300* o = objsA[j];
-            o->func_801006EC();
+            ScriptedObject* o = objsA[j];
+            o->applyHouseMaterials();
         }
-        D_80127AD0->func_800DBFD0();
+        gRoundHud->flashHighlight();
     }
 }
 
 // A paper thrown `dist` feet into the house: the distance's text ("PERFECT" up to 30 feet),
 // 500 points and the sound of its rank, message 0x48, sound 0xAC.
-void Unk_800F79A8_Entry::func_800F59C4(f32 dist) {
+void House::perfect(f32 dist) {
     if (delivered == 0 && bonus == 0 && subscriber != 0) {
         char text[0x18];
         s32 rank;
         if (dist > 30.0f) {
-            D_80128FD8->vfunc44(0xF0);
+            gPlayer->playSound(0xF0);
         }
         rank = 0;
         if (dist > 90.0f) {
@@ -141,36 +141,36 @@ void Unk_800F79A8_Entry::func_800F59C4(f32 dist) {
         } else {
             sprintf(text, "PERFECT");
         }
-        D_80128FD8->func_80105EB4(text);
-        D_80127330->unk68 += 500;
-        D_80127330->unk88 += 500;
-        D_801274D0->func_800CFA4C(D_80127494 + rank);
-        D_80128010->func_800DE6AC(1);
-        func_80107500((u8*)D_80128FD8 + 0x520, "PERFECT", 500, D_80127494 + rank);
+        gPlayer->showText(text);
+        gLevelTable->unk68 += 500;
+        gLevelTable->unk88 += 500;
+        gRoundClock->addSeconds(gPerfectTimeBonus + rank);
+        gUiManager->setTimeValue(1);
+        func_80107500((u8*)gPlayer + 0x520, "PERFECT", 500, gPerfectTimeBonus + rank);
         for (u32 i = 0; i < objCountA; i++) {
-            Unk_800B9300* o = objsA[i];
-            o->func_801018B4(0x48);
+            ScriptedObject* o = objsA[i];
+            o->signal(0x48);
         }
-        D_80128FD8->func_800FB8D0(0x48);
-        D_80128720->dirty = 1;
+        gPlayer->handleEvent(0x48);
+        gRoute->dirty = 1;
         delivered = 1;
         bonus = 1;
-        func_800F5E20(0xAC);
+        playSound(0xAC);
         for (u32 j = 0; j < objCountA; j++) {
-            Unk_800B9300* o = objsA[j];
-            o->func_801006EC();
+            ScriptedObject* o = objsA[j];
+            o->applyHouseMaterials();
         }
-        D_80127AD0->func_800DBFD0();
+        gRoundHud->flashHighlight();
     }
 }
 
 // Hides the house's objects not shown today: flags 1/2/4 (subscribers) and 0x10/0x20
 // (others) in each object's unkCC; the first object's 0x10/0x20 are ignored.
 #ifdef NON_MATCHING
-void Unk_800F79A8_Entry::func_800F5CF8() {  // differs: the flag tests' branch layout
-    s32 skip = D_8006AB10->unk20;
+void House::hideNotToday() {  // differs: the flag tests' branch layout
+    s32 skip = gGameSubContext->unk20;
     for (u32 i = 0; i < objCountA; i++) {
-        Unk_800B9300* obj = objsA[i];
+        ScriptedObject* obj = objsA[i];
         u16 f = obj->unkCC;
         if (i == 0) {
             f &= ~0x30;
@@ -198,27 +198,27 @@ void Unk_800F79A8_Entry::func_800F5CF8() {  // differs: the flag tests' branch l
             }
         }
         if (!shown) {
-            obj->func_800FA530();
-            obj->func_800FA3DC();
-            obj->vfunc40();
+            obj->disappear();
+            obj->setPassThrough();
+            obj->retire();
         }
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_BD9A0", func_800F5CF8);
+INCLUDE_ASM("src/seg2/tu_BD9A0", hideNotToday__5House);
 #endif
 
 // Plays sound `id` on the objects.
-void Unk_800F79A8_Entry::func_800F5E20(s32 id) {
+void House::playSound(s32 id) {
     for (u32 i = 0; i < objCountA; i++) {
-        Unk_800B9300* o = objsA[i];
-        o->vfunc44(id);
+        ScriptedObject* o = objsA[i];
+        o->playSound(id);
     }
 }
 
-void Unk_800F79A8_Entry::func_800F5E98(s32 id) {
+void House::playBankSound(s32 id) {
     for (u32 i = 0; i < objCountA; i++) {
-        Unk_800B9300* o = objsA[i];
-        o->vfunc43(id);
+        ScriptedObject* o = objsA[i];
+        o->playBankSound(id);
     }
 }

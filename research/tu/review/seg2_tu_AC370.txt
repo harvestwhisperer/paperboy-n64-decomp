@@ -2,9 +2,9 @@
 # rodata: 1 labels 800B6DA0-800B6F50
 # data: 2 labels 80128480-80128490
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_800E3F90 | 800E3F90 | 0x8 | - | - | tu_89D80:1 | - | - | 0 | - | - | -
-no | func_800E3F98 | 800E3F98 | 0x8 | - | - | tu_89D80:1 | - | - | 0 | - | - | -
-open ro:- da:- | func_800E3FA0 | 800E3FA0 | 0x34 | - | - | - | - | - | 0 | D_80128484 | - | -
-no | func_800E3FD4 | 800E3FD4 | 0x44 | - | - | tu_A2C70:1 | - | - | 0 | D_80128484 | - | -
-no | _._12Unk_800E4044 | 800E4018 | 0x2C | - | - | tu_89D80:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
-no | __12Unk_800E4044 | 800E4044 | 0x14 | - | - | tu_89D80:1 | - | - | 0 | -; shared 1 | - | -
+START | release__11ScreenTable | 800E3F90 | 0x8 | - | - | tu_89D80:1 | - | - | 0 | - | - | -
+no | init__11ScreenTable | 800E3F98 | 0x8 | - | - | tu_89D80:1 | - | - | 0 | - | - | -
+open ro:- da:- | countScreens__11ScreenTable | 800E3FA0 | 0x34 | - | - | - | - | - | 0 | gScreenEntries | - | -
+no | getScreenName__11ScreenTablel | 800E3FD4 | 0x44 | - | - | tu_A2C70:1 | - | - | 0 | gScreenEntries | - | -
+no | _._11ScreenTable | 800E4018 | 0x2C | - | - | tu_89D80:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
+no | __11ScreenTable | 800E4044 | 0x14 | - | - | tu_89D80:1 | - | - | 0 | -; shared 1 | - | -

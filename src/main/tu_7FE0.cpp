@@ -1,7 +1,7 @@
 #include "common.h"
 #include "src/main/tu_7FE0.h"
 
-void func_800073E0(const char* src, char* dest, s32 len) {
+void Pak_NoteNameToAscii(const char* src, char* dest, s32 len) {
     const char* buf;
     const char* end;
     u8 c;
@@ -42,7 +42,7 @@ void func_800073E0(const char* src, char* dest, s32 len) {
     }
 }
 
-void func_8000752C(const char* src, char* dest, s32 len) {
+void Pak_AsciiToNoteName(const char* src, char* dest, s32 len) {
     const char* end;
     u8 c;
 

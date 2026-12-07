@@ -1,20 +1,20 @@
 # src/main/tu_4DF80  us rom 4DF80-4E3BC  vram 8004D380-8004D7BC  17 functions
 # data: 3 labels 80076D50-80076D80
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_8004D380 | 8004D380 | 0x6C | - | - | tu_BFF50:1 | func_8004D614 | tu_4D370 | 0 | -; shared 1 | - | -
-no | func_8004D3EC | 8004D3EC | 0x60 | - | - | tu_BFF50:1 | func_8004D614 | tu_4D370 | 0 | -; shared 1 | - | -
-no | func_8004D44C | 8004D44C | 0x2C | - | - | tu_BFF50:1 | - | tu_4D370 | 0 | -; shared 1 | - | -
-no | func_8004D478 | 8004D478 | 0x2C | - | func_8004D524 | tu_BFF50:1 | - | tu_4D370 | 0 | -; shared 1 | - | -
-no | func_8004D4A4 | 8004D4A4 | 0x24 | - | - | tu_BFF50:1 | func_8004D614 | - | 0 | - | - | -
-no | func_8004D4C8 | 8004D4C8 | 0x5C | - | - | tu_BFF50:1 | func_8004D614 | tu_4D370 | 0 | -; shared 1 | - | -
-no | func_8004D524 | 8004D524 | 0x3C | - | - | tu_BFF50:2 | func_8004D478 | - | 0 | - | - | -
-open ro:- da:- | func_8004D560 | 8004D560 | 0x58 | - | - | tu_BFF50:1 | - | tu_4E3C0 | 0 | -; shared 1 | - | -
-no | _._12Unk_8004D5DC | 8004D5B8 | 0x24 | - | - | tu_BFF50:1 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
-no | func_8004D5DC | 8004D5DC | 0x14 | - | - | tu_BFF50:1 | - | - | 0 | - | - | 3: tu_21F80 tu_9D0B0 tu_F5430
-open ro:- da:- | func_8004D5F0 | 8004D5F0 | 0x24 | - | - | tu_4EE50:1 | - | - | 0 | - | - | -
-no | func_8004D614 | 8004D614 | 0xA4 | - | func_8004D380 func_8004D3EC func_8004D4A4 func_8004D4C8 | - | - | - | 0 | D_80076D60 | - | -
-no | func_8004D6B8 | 8004D6B8 | 0x4C | - | - | tu_4EE50:1 | - | _op_vnew | 0 | - | - | -
-no | func_8004D704 | 8004D704 | 0x54 | - | - | tu_4E3C0:1 | - | _op_vdel | 0 | - | - | -
-no | func_8004D758 | 8004D758 | 0x24 | - | - | tu_4E3C0:2 | - | tu_DD50 | 0 | - | - | -
-no | _._12Unk_8004D7A0 | 8004D77C | 0x24 | - | - | tu_4E3C0:1 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
-open ro:- da:- | func_8004D7A0 | 8004D7A0 | 0x1C | - | - | tu_4E3C0:2 | - | - | 0 | - | - | -
+START | setVolume__9SfxHandleP10GameObjectlf | 8004D380 | 0x6C | - | - | tu_BFF50:1 | find__7SfxBankUs | tu_4D370 | 0 | -; shared 1 | - | -
+no | isPlaying__9SfxHandleP10GameObjectl | 8004D3EC | 0x60 | - | - | tu_BFF50:1 | find__7SfxBankUs | tu_4D370 | 0 | -; shared 1 | - | -
+no | stopLooping__9SfxHandle | 8004D44C | 0x2C | - | - | tu_BFF50:1 | - | tu_4D370 | 0 | -; shared 1 | - | -
+no | stop__9SfxHandle | 8004D478 | 0x2C | - | close__9SfxHandle | tu_BFF50:1 | - | tu_4D370 | 0 | -; shared 1 | - | -
+no | hasSound__9SfxHandlel | 8004D4A4 | 0x24 | - | - | tu_BFF50:1 | find__7SfxBankUs | - | 0 | - | - | -
+no | play__9SfxHandleP10GameObjectl | 8004D4C8 | 0x5C | - | - | tu_BFF50:1 | find__7SfxBankUs | tu_4D370 | 0 | -; shared 1 | - | -
+no | close__9SfxHandle | 8004D524 | 0x3C | - | - | tu_BFF50:2 | stop__9SfxHandle | - | 0 | - | - | -
+open ro:- da:- | open__9SfxHandlePCcP5Vec3f | 8004D560 | 0x58 | - | - | tu_BFF50:1 | - | tu_4E3C0 | 0 | -; shared 1 | - | -
+no | _._9SfxHandle | 8004D5B8 | 0x24 | - | - | tu_BFF50:1 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
+no | __9SfxHandle | 8004D5DC | 0x14 | - | - | tu_BFF50:1 | - | - | 0 | - | - | 3: tu_21F80 tu_9D0B0 tu_F5430
+open ro:- da:- | setEntry__7SfxBanklUsP8SfxSound | 8004D5F0 | 0x24 | - | - | tu_4EE50:1 | - | - | 0 | - | - | -
+no | find__7SfxBankUs | 8004D614 | 0xA4 | - | setVolume__9SfxHandleP10GameObjectlf isPlaying__9SfxHandleP10GameObjectl hasSound__9SfxHandlel play__9SfxHandleP10GameObjectl | - | - | - | 0 | gSfxVariantCounter | - | -
+no | allocate__7SfxBankl | 8004D6B8 | 0x4C | - | - | tu_4EE50:1 | - | _op_vnew | 0 | - | - | -
+no | release__7SfxBank | 8004D704 | 0x54 | - | - | tu_4E3C0:1 | - | _op_vdel | 0 | - | - | -
+no | setName__7SfxBankPCc | 8004D758 | 0x24 | - | - | tu_4E3C0:2 | - | tu_DD50 | 0 | - | - | -
+no | _._7SfxBank | 8004D77C | 0x24 | - | - | tu_4E3C0:1 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
+open ro:- da:- | __7SfxBank | 8004D7A0 | 0x1C | - | - | tu_4E3C0:2 | - | - | 0 | - | - | -

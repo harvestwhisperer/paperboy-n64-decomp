@@ -1,11 +1,11 @@
 #include "common.h"
-#include "types/unk_800EB370.h"
+#include "types/script_cache.h"
 #include "src/main/tu_DD50.h"
 #include "src/seg2/tu_B31D0.h"
 
 // Walks the byte code's entries ([?][count][?][size][size bytes]) until `index` falls inside
 // one; returns the entry's third byte and its size in `out`.
-u8* Unk_800EAE7C::func_800EADF0(s32 index, s32* out) {
+u8* CompiledScript::findEntry(s32 index, s32* out) {
     u8* p = code;
     u8 n = p[1];
     u8 len;
@@ -21,15 +21,15 @@ u8* Unk_800EAE7C::func_800EADF0(s32 index, s32* out) {
     return p;
 }
 
-u8* Unk_800EAE7C::func_800EAE40(s32* out) {
+u8* CompiledScript::getCode(s32* out) {
     *out = code[1];
     return code;
 }
 
-Unk_800EAE7C::~Unk_800EAE7C() {
+CompiledScript::~CompiledScript() {
 }
 
-Unk_800EAE7C::Unk_800EAE7C() {
+CompiledScript::CompiledScript() {
     unk0 = 0;
     unk4 = 0xFF;
     unk5 = 0xFF;
@@ -37,7 +37,7 @@ Unk_800EAE7C::Unk_800EAE7C() {
     size = 0;
 }
 
-void Unk_800EAE7C::func_800EAE9C() {
+void CompiledScript::freeCode() {
     unk0 = 0;
     if (size != 0) {
         if (code != NULL) {
@@ -48,7 +48,7 @@ void Unk_800EAE7C::func_800EAE9C() {
     }
 }
 
-void Unk_800EAE7C::func_800EAEE4(u32 size) {
+void CompiledScript::allocCode(u32 size) {
     if (code != NULL) {
         delete[] code;
         code = NULL;
@@ -61,19 +61,19 @@ void Unk_800EAE7C::func_800EAEE4(u32 size) {
 }
 
 #ifdef NON_MATCHING
-void Unk_800EB370::func_800EAF40() {  // differs: head loaded into a0 first; calls _._12Unk_800EAE7C (_._12Unk_800EAE7C)
-    Unk_800EB370_Node* node;
+void ScriptCache::freeAll() {  // differs: head loaded into a0 first; calls _._14CompiledScript (_._14CompiledScript)
+    ScriptCache_Node* node;
     while ((node = head) != NULL) {
         head = node->next;
         if (node->scriptsA != NULL) {
             for (u32 i = 0; i < node->countA; i++) {
-                node->scriptsA[i].func_800EAE9C();
+                node->scriptsA[i].freeCode();
             }
             delete[] node->scriptsA;
         }
         if (node->scriptsB != NULL) {
             for (u32 i = 0; i < node->countB; i++) {
-                node->scriptsB[i].func_800EAE9C();
+                node->scriptsB[i].freeCode();
             }
             delete[] node->scriptsB;
         }
@@ -81,56 +81,56 @@ void Unk_800EB370::func_800EAF40() {  // differs: head loaded into a0 first; cal
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_B31D0", func_800EAF40);
+INCLUDE_ASM("src/seg2/tu_B31D0", freeAll__11ScriptCache);
 #endif
 
-static inline Unk_800EB370_Node* findOrAdd(Unk_800EB370* lib, const char* name) {
-    Unk_800EB370_Node* node;
+static inline ScriptCache_Node* findOrAdd(ScriptCache* lib, const char* name) {
+    ScriptCache_Node* node;
     for (node = lib->head; node != NULL; node = node->next) {
-        if (func_8000D374(node->name, name) == 0) {
+        if (Name8_ICompare(node->name, name) == 0) {
             break;
         }
     }
     if (node == NULL) {
-        node = new Unk_800EB370_Node;
-        memset(node, 0, sizeof(Unk_800EB370_Node));
-        func_8000D2FC(node->name, name);
+        node = new ScriptCache_Node;
+        memset(node, 0, sizeof(ScriptCache_Node));
+        Name8_ToBaseName(node->name, name);
         node->next = lib->head;
         lib->head = node;
     }
     return node;
 }
 
-Unk_800EAE7C* Unk_800EB370::func_800EB098(const char* name, u32 count) {
-    Unk_800EB370_Node* node = findOrAdd(this, name);
+CompiledScript* ScriptCache::getExpressions(const char* name, u32 count) {
+    ScriptCache_Node* node = findOrAdd(this, name);
     if (node->countB == 0) {
         node->countB = count;
-        node->scriptsB = new Unk_800EAE7C[count];
+        node->scriptsB = new CompiledScript[count];
     }
     return node->scriptsB;
 }
 
-Unk_800EAE7C* Unk_800EB370::func_800EB19C(const char* name, u32 count) {
-    Unk_800EB370_Node* node = findOrAdd(this, name);
+CompiledScript* ScriptCache::getTriggerScripts(const char* name, u32 count) {
+    ScriptCache_Node* node = findOrAdd(this, name);
     if (node->countA == 0) {
         node->countA = count;
-        node->scriptsA = new Unk_800EAE7C[count];
+        node->scriptsA = new CompiledScript[count];
     }
     return node->scriptsA;
 }
 
-Unk_800EB370_Node* Unk_800EB370::func_800EB2A0(const char* name) {
+ScriptCache_Node* ScriptCache::findOrAddNode(const char* name) {
     return findOrAdd(this, name);
 }
 
-void Unk_800EB370::func_800EB33C() {
+void ScriptCache::init() {
 }
 
-Unk_800EB370::~Unk_800EB370() {
-    D_80128690 = NULL;
+ScriptCache::~ScriptCache() {
+    gScriptCache = NULL;
 }
 
-Unk_800EB370::Unk_800EB370() {
+ScriptCache::ScriptCache() {
     head = NULL;
-    D_80128690 = this;
+    gScriptCache = this;
 }

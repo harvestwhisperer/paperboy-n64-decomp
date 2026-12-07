@@ -1,7 +1,7 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8010DF50	func_8010DF50	448					2	0		start
-8010E110	_._12Unk_800BB688	36	1	1	shared _vt.12Unk_800BB688	-	1	0		ro-no
-8010E134	__12Unk_800BB688	72	0	0	shared _vt.12Unk_800BB688	-	1	0		no
-8010E17C	func_8010E17C	28	0	0	shared _vt.12Unk_800BB688	-	1	0		no
-8010E198	func_8010E198	8	0	0	shared _vt.12Unk_800BB688	-	1	0		no
-8010E1A0	func_8010E1A0		1	1	-	-	0	0		open
+8010DF50	update__10GotoMotionl	448					2	0		start
+8010E110	_._10GotoMotion	36	1	1	shared _vt.10GotoMotion	-	1	0		ro-no
+8010E134	__10GotoMotion	72	0	0	shared _vt.10GotoMotion	-	1	0		no
+8010E17C	begin__10GotoMotion	28	0	0	shared _vt.10GotoMotion	-	1	0		no
+8010E198	setParam__10GotoMotionG15MotionState_Arg	8	0	0	shared _vt.10GotoMotion	-	1	0		no
+8010E1A0	setSpeed__10GotoMotionf		1	1	-	-	0	0		open

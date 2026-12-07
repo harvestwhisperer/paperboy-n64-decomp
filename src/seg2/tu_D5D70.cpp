@@ -1,14 +1,14 @@
 #include "common.h"
-#include "types/unk_800BB640.h"
-#include "types/unk_800B9300.h"
-#include "types/unk_800C87D8.h"
-#include "types/unk_800EFF10.h"
+#include "types/forward_motion.h"
+#include "types/scripted_object.h"
+#include "types/track_obj.h"
+#include "types/world_collision.h"
 #include "src/seg2/tu_B78F0.h"
 #include "src/main/tu_E2C0.h"
 
 #ifdef NON_MATCHING
 // Rolls along the ground (see the class); in the air it falls.
-void Unk_800BB640::vfunc4(s32 dt) {  // differs: unverified draft
+void ForwardMotion::update(s32 dt) {  // differs: unverified draft
     static const Vec3f worldUp = { 0.0f, 0.0f, 1.0f };
     Vec3f pos;
     Vec3f vel;
@@ -27,9 +27,9 @@ void Unk_800BB640::vfunc4(s32 dt) {  // differs: unverified draft
     gravity.y = 0.0f;
     gravity.z = -16.0f;
     t = dt * 0.001f;
-    obj->vfunc30(&dir, &up);
+    obj->getOrientation(&dir, &up);
     pos = obj->pos;
-    obj->vfunc33(&vel, &speed);
+    obj->getMotion(&vel, &speed);
     step.x = vel.x * t;
     step.y = vel.y * t;
     step.z = vel.z * t;
@@ -40,8 +40,8 @@ void Unk_800BB640::vfunc4(s32 dt) {  // differs: unverified draft
     pos.y += step.y;
     pos.z += step.z;
     probe.pos = pos;
-    D_801286B0->func_800EF510(&probe);
-    if (pos.z < probe.ground.z || obj->func_800F9850()) {
+    gWorldCollision->followGround(&probe);
+    if (pos.z < probe.ground.z || obj->followsGround()) {
         if (!(obj->desc->flags & 0x2000)) {
             vertical = worldUp;
             i = 0;
@@ -57,7 +57,7 @@ void Unk_800BB640::vfunc4(s32 dt) {  // differs: unverified draft
                     pos.y += back.y;
                     pos.z += back.z;
                     probe.pos = pos;
-                    D_801286B0->func_800EF510(&probe);
+                    gWorldCollision->followGround(&probe);
                 } while (probe.normal.x * vertical.x + probe.normal.y * vertical.y + probe.normal.z * vertical.z < 0.5f
                          && ++i < 5);
             } else {
@@ -75,25 +75,25 @@ void Unk_800BB640::vfunc4(s32 dt) {  // differs: unverified draft
     } else {
         vel.z += t * gravity.z;
     }
-    obj->vfunc34(&vel, speed);
-    if (obj->func_800F9820()) {
+    obj->setMotion(&vel, speed);
+    if (obj->staysUpright()) {
         up.y = 0.0f;
         up.x = 0.0f;
         up.z = 1.0f;
     }
-    obj->vfunc31(&dir, &up);
-    obj->vfunc32(&pos, 1);
+    obj->turnTo(&dir, &up);
+    obj->moveTo(&pos, 1);
 }
 #else
-INCLUDE_RODATA("src/seg2/tu_D5D70", D_800BB620);
+INCLUDE_RODATA("src/seg2/tu_D5D70", sForwardMotionUp);
 
-INCLUDE_ASM("src/seg2/tu_D5D70", func_8010D990);
+INCLUDE_ASM("src/seg2/tu_D5D70", update__13ForwardMotionl);
 #endif
 
-Unk_800BB640::~Unk_800BB640() {
+ForwardMotion::~ForwardMotion() {
 }
 
-Unk_800BB640::Unk_800BB640() {
+ForwardMotion::ForwardMotion() {
     kind = 0x3C;
     obj = NULL;
 }
@@ -105,16 +105,16 @@ static inline void vec3_scale(Vec3f* v, f32 s) {
 }
 
 // Sets off along the object's direction at the speed of key 0x32; clears the probe.
-void Unk_800BB640::vfunc3() {
+void ForwardMotion::begin() {
     Vec3f vel;
     Vec3f dir;
     Vec3f up;
     f32 speed;
 
-    obj->vfunc30(&dir, &up);
+    obj->getOrientation(&dir, &up);
     vec3_normalize(&dir, &vel);
-    speed = obj->func_80100FF0(0x32);
+    speed = obj->getVar(0x32);
     vec3_scale(&vel, speed);
-    obj->vfunc34(&vel, speed);
-    probe.func_800EFE30();
+    obj->setMotion(&vel, speed);
+    probe.reset();
 }

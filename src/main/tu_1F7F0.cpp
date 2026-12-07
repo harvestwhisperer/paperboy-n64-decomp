@@ -1,5 +1,5 @@
 #include "common.h"
-#include "types/unk_80001820.h"
+#include "types/gol_animated_entity.h"
 #include "ultra_gu.h"
 #include "src/main/tu_1F7F0.h"
 #include "src/main/tu_29ED0.h"
@@ -8,7 +8,7 @@
 // Poses skeleton `index` from the current animation (blended with the second one when
 // flags & 0x20000), once per skeleton frame.
 #ifdef NON_MATCHING
-void Unk_80001820::vfunc24(s32 index) {  // differs: stack slots and registers of the locals in the blend set-up
+void GolAnimatedEntity::poseSkeleton(s32 index) {  // differs: stack slots and registers of the locals in the blend set-up
     f32 rot[4];
     f32 blendRot[4];
     Vec3f pos;
@@ -29,7 +29,7 @@ void Unk_80001820::vfunc24(s32 index) {  // differs: stack slots and registers o
     if (skip) {
         return;
     }
-    Unk_80003140* skel = this->skeleton[index];
+    N64Skeleton* skel = this->skeleton[index];
     s32 frame = skel->frame;
     if (frame == this->posedFrame[index]) {
         return;
@@ -54,7 +54,7 @@ void Unk_80001820::vfunc24(s32 index) {  // differs: stack slots and registers o
         t = this->time;
     }
     if (this->flags & 0x20000) {
-        Unk_80000FA0* set = this->animSet[index];
+        GolAnimationTable* set = this->animSet[index];
         if (this->blendAnim < set->numParts) {
             CmbModelPartData* b = &set->parts[this->blendAnim];
             blendBase = b->field20;
@@ -76,14 +76,14 @@ void Unk_80001820::vfunc24(s32 index) {  // differs: stack slots and registers o
         pos.x = 0.0f;
         pos.y = 0.0f;
         pos.z = 0.0f;
-        GolTransformBase* part = skel->vfunc7(p);
+        GolTransformBase* part = skel->getTransform(p);
         CmbModelPartTrack* track = &this->animSet[index]->tracks[base + p];
-        s32 hasPos = td->func_80020860(&pos, track, t, frames);
-        s32 hasRot = td->func_80020B00(rot, track, t, frames);
+        s32 hasPos = td->sampleOffset(&pos, track, t, frames);
+        s32 hasRot = td->sampleRotation(rot, track, t, frames);
         if (this->flags & 0x20000) {
             CmbModelPartTrack* track2 = &this->animSet[index]->tracks[blendBase + p];
-            hasBlendPos = td->func_80020860(&blendPos, track2, blendT, blendFrames);
-            hasBlendRot = td->func_80020B00(blendRot, track2, blendT, blendFrames);
+            hasBlendPos = td->sampleOffset(&blendPos, track2, blendT, blendFrames);
+            hasBlendRot = td->sampleRotation(blendRot, track2, blendT, blendFrames);
         }
         if (hasPos) {
             if (hasBlendPos) {
@@ -97,36 +97,36 @@ void Unk_80001820::vfunc24(s32 index) {  // differs: stack slots and registers o
                 tmp[0] = pos.x + step.x;
                 tmp[1] = pos.y + step.y;
                 tmp[2] = pos.z + step.z;
-                part->vfunc18(tmp);
+                part->setPosition(tmp);
             } else {
-                part->vfunc18((f32*)&pos);
+                part->setPosition((f32*)&pos);
             }
         } else if (hasBlendPos) {
-            part->vfunc18((f32*)&blendPos);
+            part->setPosition((f32*)&blendPos);
         }
         if (hasRot) {
             if (hasBlendRot) {
                 quat_nlerp(rot, blendRot, this->blend, tmp);
-                part->vfunc12(tmp);
+                part->setRotation(tmp);
             } else {
-                part->vfunc12(rot);
+                part->setRotation(rot);
             }
         } else if (hasBlendRot) {
-            part->vfunc12(blendRot);
+            part->setRotation(blendRot);
         }
     }
 }
 #else
-INCLUDE_ASM("src/main/tu_1F7F0", func_8001EBF0);
+INCLUDE_ASM("src/main/tu_1F7F0", poseSkeleton__17GolAnimatedEntityl);
 #endif
 
-static inline void resetPosed(Unk_80001820* e) {
+static inline void resetPosed(GolAnimatedEntity* e) {
     for (u32 i = 0; i < N_ANIM_SLOTS; i++) {
         e->posedFrame[i] = -1;
     }
 }
 
-static inline void setAnim(Unk_80001820* e, u16 anim, s32 startFrame) {
+static inline void setAnim(GolAnimatedEntity* e, u16 anim, s32 startFrame) {
     resetPosed(e);
     e->animIndex = anim;
     e->halfExtent = -1.0f;
@@ -146,10 +146,10 @@ static inline void setAnim(Unk_80001820* e, u16 anim, s32 startFrame) {
 // Starts animation `anim`: at once (blendFrames 0, from startTime), or blended in over
 // blendFrames frames.
 #ifdef NON_MATCHING
-void Unk_80001820::func_8001F038(s32 anim, s32 blendFrames, f32 startTime, s32 a4, s32 a5, s32 loop) {  // differs: the ROM loads stack arguments a4/a5 where used, not at entry
+void GolAnimatedEntity::playAnim(s32 anim, s32 blendFrames, f32 startTime, s32 a4, s32 a5, s32 loop) {  // differs: the ROM loads stack arguments a4/a5 where used, not at entry
     resetPosed(this);
     if (blendFrames == 0) {
-        setAnim(this, anim, startTime == 0.0f ? 0 : (s32)(startTime / animSet[0]->parts[animIndex].speed));
+        ::setAnim(this, anim, startTime == 0.0f ? 0 : (s32)(startTime / animSet[0]->parts[animIndex].speed));
         if (!loop) {
             flags &= ~0x40000;
         }
@@ -195,11 +195,11 @@ void Unk_80001820::func_8001F038(s32 anim, s32 blendFrames, f32 startTime, s32 a
     }
 }
 #else
-INCLUDE_ASM("src/main/tu_1F7F0", func_8001F038);
+INCLUDE_ASM("src/main/tu_1F7F0", playAnim__17GolAnimatedEntityllflll);
 #endif
 
 // Advances the animation (and the blend) by dt frames.
-void Unk_80001820::vfunc4(s32 dt) {
+void GolAnimatedEntity::update(s32 dt) {
     flags &= ~0x2000000;
     if (flags & 0x10000) {
         resetPosed(this);
@@ -274,7 +274,7 @@ void Unk_80001820::vfunc4(s32 dt) {
                     time = w;
                 } else {
                     if (flags & 0x100000) {
-                        func_8001FD7C(blendAnim, 0);
+                        setAnimAt(blendAnim, 0);
                     } else {
                         time = end;
                     }
@@ -283,16 +283,16 @@ void Unk_80001820::vfunc4(s32 dt) {
             }
         }
     }
-    GolModelEntity::vfunc4(dt);
+    GolModelEntity::update(dt);
 }
 
 // Bounding sphere of slot `index`: the animation's (both animations' when blending) or the
 // model's, scaled.
 #ifdef NON_MATCHING
-void Unk_80001820::vfunc20(s32 index) {  // differs: one multiply's register order
+void GolAnimatedEntity::updateBounds(s32 index) {  // differs: one multiply's register order
     GolModelBase* m = anim[index];
     if (m == NULL) {
-        func_80022144(0.0f);
+        setHalfExtent(0.0f);
         return;
     }
     Vec3f c;
@@ -328,52 +328,52 @@ void Unk_80001820::vfunc20(s32 index) {  // differs: one multiply's register ord
     p->x *= s;
     p->y *= s;
     p->z *= s;
-    vfunc12(p, &c2);
-    func_80022168(&c2);
-    func_80022144(rad[0] * s);
+    localToWorld(p, &c2);
+    setPos(&c2);
+    setHalfExtent(rad[0] * s);
 }
 #else
-INCLUDE_ASM("src/main/tu_1F7F0", func_8001F790);
+INCLUDE_ASM("src/main/tu_1F7F0", updateBounds__17GolAnimatedEntityl);
 #endif
 
-INCLUDE_RODATA("src/main/tu_1F7F0", _vt.12Unk_80001820);
+INCLUDE_RODATA("src/main/tu_1F7F0", _vt.17GolAnimatedEntity);
 
 #ifdef NON_MATCHING
-void Unk_80001820::func_8001F9DC(s32 index, s32 part, s32 anim, f32* outRot) {  // differs: instruction order of the track address
-    Unk_80000FA0* set = animSet[index];
+void GolAnimatedEntity::getEndRotation(s32 index, s32 part, s32 anim, f32* outRot) {  // differs: instruction order of the track address
+    GolAnimationTable* set = animSet[index];
     CmbModelPartData* a = &set->parts[anim];
     u16 n = a->field24;
-    set->trackData.func_80020B00(outRot, &set->tracks[a->field20 + part], (f32)(n - 1), n);
+    set->trackData.sampleRotation(outRot, &set->tracks[a->field20 + part], (f32)(n - 1), n);
 }
 #else
-INCLUDE_ASM("src/main/tu_1F7F0", func_8001F9DC);
+INCLUDE_ASM("src/main/tu_1F7F0", getEndRotation__17GolAnimatedEntitylllPf);
 #endif
 
 #ifdef NON_MATCHING
-void Unk_80001820::func_8001FA58(s32 index, s32 part, s32 anim, Vec3f* outPos) {  // differs: instruction order of the track address
-    Unk_80000FA0* set = animSet[index];
+void GolAnimatedEntity::getEndOffset(s32 index, s32 part, s32 anim, Vec3f* outPos) {  // differs: instruction order of the track address
+    GolAnimationTable* set = animSet[index];
     CmbModelPartData* a = &set->parts[anim];
     u16 n = a->field24;
-    set->trackData.func_80020860(outPos, &set->tracks[a->field20 + part], (f32)(n - 1), n);
+    set->trackData.sampleOffset(outPos, &set->tracks[a->field20 + part], (f32)(n - 1), n);
 }
 #else
-INCLUDE_ASM("src/main/tu_1F7F0", func_8001FA58);
+INCLUDE_ASM("src/main/tu_1F7F0", getEndOffset__17GolAnimatedEntitylllP5Vec3f);
 #endif
 
-void Unk_80001820::func_8001FAD4(s32 index, s32 part, s32 anim, s32 frame, f32* outRot) {
-    Unk_80000FA0* set = animSet[index];
+void GolAnimatedEntity::getRotationAt(s32 index, s32 part, s32 anim, s32 frame, f32* outRot) {
+    GolAnimationTable* set = animSet[index];
     CmbModelPartData* a = &set->parts[anim];
-    set->trackData.func_80020B00(outRot, &set->tracks[a->field20 + part], (f32)frame * speed, a->field24);
+    set->trackData.sampleRotation(outRot, &set->tracks[a->field20 + part], (f32)frame * speed, a->field24);
 }
 
-void Unk_80001820::func_8001FB54(s32 index, s32 part, s32 anim, s32 frame, Vec3f* outPos) {
-    Unk_80000FA0* set = animSet[index];
+void GolAnimatedEntity::getOffsetAt(s32 index, s32 part, s32 anim, s32 frame, Vec3f* outPos) {
+    GolAnimationTable* set = animSet[index];
     CmbModelPartData* a = &set->parts[anim];
-    set->trackData.func_80020860(outPos, &set->tracks[a->field20 + part], (f32)frame * speed, a->field24);
+    set->trackData.sampleOffset(outPos, &set->tracks[a->field20 + part], (f32)frame * speed, a->field24);
 }
 
 // Whether a non-looping animation has reached its last frame.
-s32 Unk_80001820::func_8001FBD4() {
+s32 GolAnimatedEntity::isFinished() {
     s32 done = 0;
     if ((flags & 0x80000) ||
         (!(flags & 0x40000) && (f32)(animSet[0]->parts[animIndex].field24 - 1) <= time)) {
@@ -383,10 +383,10 @@ s32 Unk_80001820::func_8001FBD4() {
 }
 
 #ifdef NON_MATCHING
-void Unk_80001820::vfunc6(Vec3f* point, GolWorldEntity_FrustumResult* result) {  // differs: the radius copy is scheduled differently
+void GolAnimatedEntity::testFrustum(Vec3f* point, GolWorldEntity_FrustumResult* result) {  // differs: the radius copy is scheduled differently
     Vec3f pos;
 
-    func_80122414(&pos);
+    getCenter(&pos);
     u32 i = 0;
     if (animRadius[0] != 1e37f) {
         Vec3f* p = &pos;
@@ -409,29 +409,29 @@ void Unk_80001820::vfunc6(Vec3f* point, GolWorldEntity_FrustumResult* result) { 
         return;
     }
     if (i != 0) {
-        vfunc20(i);
-        func_80122414(&pos);
+        updateBounds(i);
+        getCenter(&pos);
     }
-    result->result = func_80029480((FrustumData*)point, &pos, func_801223AC());
+    result->result = Frustum_TestSphere((FrustumData*)point, &pos, getRadius());
 }
 #else
-INCLUDE_ASM("src/main/tu_1F7F0", func_8001FC50);
+INCLUDE_ASM("src/main/tu_1F7F0", testFrustum__17GolAnimatedEntityP5Vec3fP28GolWorldEntity_FrustumResult);
 #endif
 
 #ifdef NON_MATCHING
-void Unk_80001820::func_8001FD7C(s32 anim, s32 startFrame) {  // differs: loop registers and the animIndex store order
-    setAnim(this, anim, startFrame);
+void GolAnimatedEntity::setAnimAt(s32 anim, s32 startFrame) {  // differs: loop registers and the animIndex store order
+    ::setAnim(this, anim, startFrame);
 }
 #else
-INCLUDE_ASM("src/main/tu_1F7F0", func_8001FD7C);
+INCLUDE_ASM("src/main/tu_1F7F0", setAnimAt__17GolAnimatedEntityll);
 #endif
 
-void Unk_80001820::func_8001FEB8(s32 anim) {
-    func_8001FD7C(anim, 0);
+void GolAnimatedEntity::setAnim(s32 anim) {
+    setAnimAt(anim, 0);
 }
 
 #ifdef NON_MATCHING
-void Unk_80001820::func_8001FED4(Unk_80003140* skel, Unk_80000FA0* set, f32 radius) {  // differs: the ROM has the single-slot loop folded away (index 0 kept)
+void GolAnimatedEntity::attachSkeleton(N64Skeleton* skel, GolAnimationTable* set, f32 radius) {  // differs: the ROM has the single-slot loop folded away (index 0 kept)
     for (s32 i = 0; i < N_ANIM_SLOTS; i++) {
         skeleton[i] = skel;
         posedFrame[i] = -1;
@@ -440,11 +440,11 @@ void Unk_80001820::func_8001FED4(Unk_80003140* skel, Unk_80000FA0* set, f32 radi
     }
 }
 #else
-INCLUDE_ASM("src/main/tu_1F7F0", func_8001FED4);
+INCLUDE_ASM("src/main/tu_1F7F0", attachSkeleton__17GolAnimatedEntityP11N64SkeletonP17GolAnimationTablef);
 #endif
 
 #ifdef NON_MATCHING
-void Unk_80001820::func_8001FEFC(GolModelBase* model, Unk_80003140* skel, Unk_80000FA0* set, f32 radius) {  // differs: the ROM has the single-slot loop folded away (index 0 kept)
+void GolAnimatedEntity::attachModelSkeleton(GolModelBase* model, N64Skeleton* skel, GolAnimationTable* set, f32 radius) {  // differs: the ROM has the single-slot loop folded away (index 0 kept)
     for (s32 i = 0; i < N_ANIM_SLOTS; i++) {
         anim[i] = model;
         skeleton[i] = skel;
@@ -454,14 +454,14 @@ void Unk_80001820::func_8001FEFC(GolModelBase* model, Unk_80003140* skel, Unk_80
     }
 }
 #else
-INCLUDE_ASM("src/main/tu_1F7F0", func_8001FEFC);
+INCLUDE_ASM("src/main/tu_1F7F0", attachModelSkeleton__17GolAnimatedEntityP12GolModelBaseP11N64SkeletonP17GolAnimationTablef);
 #endif
 
-void Unk_80001820::func_8001FF28() {
+void GolAnimatedEntity::clearPosedFrames() {
     resetPosed(this);
 }
 
-void Unk_80001820::func_8001FF48() {
+void GolAnimatedEntity::resetAnim() {
     for (u32 i = 0; i < N_ANIM_SLOTS; i++) {
         skeleton[i] = NULL;
         animSet[i] = NULL;
@@ -478,12 +478,12 @@ void Unk_80001820::func_8001FF48() {
     halfExtent = -1.0f;
 }
 
-void Unk_80001820::vfunc22() {
-    GolModelEntity::vfunc22();
-    func_8001FF48();
+void GolAnimatedEntity::reset() {
+    GolModelEntity::reset();
+    resetAnim();
 }
 
-void Unk_80001820::func_8001FFC8(Unk_80003140* skel, Unk_80000FA0* set, f32 radius) {
+void GolAnimatedEntity::setup(N64Skeleton* skel, GolAnimationTable* set, f32 radius) {
     animRadius[0] = radius;
     halfExtent = 0.0f;
     yawRate = 0;
@@ -496,73 +496,73 @@ void Unk_80001820::func_8001FFC8(Unk_80003140* skel, Unk_80000FA0* set, f32 radi
     flags |= 1;
 }
 
-void Unk_80001820::func_80020004(GolModelBase* model, Unk_80003140* skel, Unk_80000FA0* set, f32 radius) {
-    GolModelEntity::vfunc21(model, radius);
+void GolAnimatedEntity::setupWithModel(GolModelBase* model, N64Skeleton* skel, GolAnimationTable* set, f32 radius) {
+    GolModelEntity::setModel(model, radius);
     skeleton[0] = skel;
     animSet[0] = set;
 }
 
-Unk_80001820::Unk_80001820() {
-    func_8001FF48();
+GolAnimatedEntity::GolAnimatedEntity() {
+    resetAnim();
 }
 
-Unk_80000FA0* Unk_80001820::func_80020088(s32 index) {
+GolAnimationTable* GolAnimatedEntity::getAnimTable(s32 index) {
     return animSet[index];
 }
 
-Unk_800BD420* Unk_80001820::vfunc23(s32 index) {
+GolSkeletonBase* GolAnimatedEntity::getSkeleton(s32 index) {
     return skeleton[index];
 }
 
-s32 Unk_80001820::func_800200B0() {
+s32 GolAnimatedEntity::hasWrapped() {
     return flags & 0x2000000;
 }
 
-f32 Unk_80001820::func_800200C0() {
+f32 GolAnimatedEntity::getCurrentFrame() {
     return (flags & 0x20000) ? blendTime / blendSpeed : time / speed;
 }
 
-f32 Unk_80001820::func_800200F4() {
+f32 GolAnimatedEntity::getFrame() {
     return time / speed;
 }
 
-f32 Unk_80001820::func_80020104() {
+f32 GolAnimatedEntity::getCurrentTime() {
     return (flags & 0x20000) ? blendTime : time;
 }
 
-f32 Unk_80001820::func_80020130() {
+f32 GolAnimatedEntity::getTime() {
     return time;
 }
 
-void Unk_80001820::func_8002013C(f32 v) {
+void GolAnimatedEntity::setBlendSpeed(f32 v) {
     blendSpeed = v;
 }
 
-void Unk_80001820::func_80020144(f32 v) {
+void GolAnimatedEntity::setSpeed(f32 v) {
     speed = v;
 }
 
-f32 Unk_80001820::func_8002014C() {
+f32 GolAnimatedEntity::getCurrentSpeed() {
     return (flags & 0x20000) ? blendSpeed : speed;
 }
 
-f32 Unk_80001820::func_80020178() {
+f32 GolAnimatedEntity::getSpeed() {
     return speed;
 }
 
-void Unk_80001820::func_80020184(f32 v) {
+void GolAnimatedEntity::setBlendRate(f32 v) {
     blendRate = v;
 }
 
-f32 Unk_80001820::func_8002018C() {
+f32 GolAnimatedEntity::getBlendRate() {
     return blendRate;
 }
 
-f32 Unk_80001820::func_80020198() {
+f32 GolAnimatedEntity::getBlend() {
     return blend;
 }
 
-s32 Unk_80001820::func_800201A4() {
+s32 GolAnimatedEntity::getNextAnim() {
     s32 a = -1;
     if (flags & 0x120000) {
         a = blendAnim;
@@ -570,16 +570,16 @@ s32 Unk_80001820::func_800201A4() {
     return a;
 }
 
-u16 Unk_80001820::func_800201C4() {
+u16 GolAnimatedEntity::getCurrentAnim() {
     return (flags & 0x20000) ? blendAnim : animIndex;
 }
 
-u16 Unk_80001820::func_800201F0() {
+u16 GolAnimatedEntity::getAnim() {
     return animIndex;
 }
 
 // Queues animation `anim` to start when the current one ends.
-void Unk_80001820::func_800201FC(u16 anim, s32 loop) {
+void GolAnimatedEntity::queueAnim(u16 anim, s32 loop) {
     blendAnim = anim;
     flags = (flags & ~0x4E0000) | 0x100000;
     if (loop) {
@@ -587,73 +587,73 @@ void Unk_80001820::func_800201FC(u16 anim, s32 loop) {
     }
 }
 
-void Unk_80001820::func_80020234() {
+void GolAnimatedEntity::func_80020234() {
     flags &= ~0x200000;
 }
 
-void Unk_80001820::func_8002024C() {
+void GolAnimatedEntity::func_8002024C() {
     flags |= 0x200000;
 }
 
-void Unk_80001820::func_80020260() {
+void GolAnimatedEntity::clearLoop() {
     flags &= ~0x40000;
 }
 
-void Unk_80001820::func_80020278() {
+void GolAnimatedEntity::setLoop() {
     flags |= 0x40000;
 }
 
-void Unk_80001820::func_8002028C() {
+void GolAnimatedEntity::stopPlaying() {
     flags &= ~0x10000;
 }
 
-void Unk_80001820::func_800202A4() {
+void GolAnimatedEntity::startPlaying() {
     flags |= 0x10000;
 }
 
-s32 Unk_80001820::func_800202B8() {
+s32 GolAnimatedEntity::isCurrentLooping() {
     if (!(flags & 0x20000)) {
         return flags & 0x40000;
     }
     return flags & 0x400000;
 }
 
-s32 Unk_80001820::func_800202E0() {
+s32 GolAnimatedEntity::isNextLooping() {
     return flags & 0x400000;
 }
 
-s32 Unk_80001820::func_800202F0() {
+s32 GolAnimatedEntity::isLooping() {
     return flags & 0x40000;
 }
 
-s32 Unk_80001820::func_80020300() {
+s32 GolAnimatedEntity::isLoopSet() {
     return flags & 0x40000;
 }
 
-s32 Unk_80001820::func_80020310() {
+s32 GolAnimatedEntity::isBlending() {
     return flags & 0x20000;
 }
 
-s32 Unk_80001820::func_80020320() {
+s32 GolAnimatedEntity::isPlaying() {
     return flags & 0x10000;
 }
 
-void Unk_80001820::func_80020330(f32 frame) {
-    func_8001FF28();
+void GolAnimatedEntity::setBlendFrame(f32 frame) {
+    clearPosedFrames();
     blendTime = frame * blendSpeed;
 }
 
-void Unk_80001820::func_8002036C(f32 t) {
-    func_8001FF28();
+void GolAnimatedEntity::setBlendTime(f32 t) {
+    clearPosedFrames();
     blendTime = t;
 }
 
-void Unk_80001820::func_800203A0(f32 frame) {
-    func_8001FF28();
+void GolAnimatedEntity::setFrameIndex(f32 frame) {
+    clearPosedFrames();
     time = frame * speed;
 }
 
-void Unk_80001820::func_800203DC(f32 t) {
-    func_8001FF28();
+void GolAnimatedEntity::setTime(f32 t) {
+    clearPosedFrames();
     time = t;
 }

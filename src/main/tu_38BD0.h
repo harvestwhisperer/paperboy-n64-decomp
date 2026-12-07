@@ -6,11 +6,11 @@
 #include "types/scene/gol_billboard.h"
 
 extern "C" {
-// Unk_800031C0's quad vertex tables, by frames per row (1, 2, 3, 4).
-extern Vtx D_80072C80[32];
-extern Vtx D_80072E80[64];
-extern Vtx D_80073280[96];
-extern Vtx D_80073880[128];
+// N64Billboard's quad vertex tables, by frames per row (1, 2, 3, 4).
+extern Vtx gBillboardQuads1[32];
+extern Vtx gBillboardQuads2[64];
+extern Vtx gBillboardQuads3[96];
+extern Vtx gBillboardQuads4[128];
 }
 
 #endif

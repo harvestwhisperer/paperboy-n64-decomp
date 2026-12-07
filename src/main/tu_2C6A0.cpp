@@ -1,14 +1,14 @@
 #include "common.h"
 #include "PR/os_cache.h"
 #include "PR/os_convert.h"
-#include "types/unk_8002BD80.h"
+#include "types/n64_display_list.h"
 #include "src/main/tu_2C6A0.h"
 #include "src/main/tu_4BF70.h"
 #include "src/main/tu_7FE0.h"
 
-s32 D_80072BB0 = -1;
+s32 gDisplayListHeapId = -1;
 
-void Unk_8002BD80::disableClipping() {
+void N64DisplayList::disableClipping() {
     if (clipping == 0)
         return;
     if (count >= capacity - 2)
@@ -17,7 +17,7 @@ void Unk_8002BD80::disableClipping() {
     clipping = 0;
 }
 
-void Unk_8002BD80::enableClipping() {
+void N64DisplayList::enableClipping() {
     if (clipping != 0)
         return;
     if (count >= capacity - 2)
@@ -26,7 +26,7 @@ void Unk_8002BD80::enableClipping() {
     clipping = 1;
 }
 
-void Unk_8002BD80::close(s32 arg1) {
+void N64DisplayList::close(s32 arg1) {
     if (count >= capacity - 2) {
         count = capacity - 2;
     }
@@ -39,18 +39,18 @@ void Unk_8002BD80::close(s32 arg1) {
     osWritebackDCache(buffer, count * 8);
 }
 
-void Unk_8002BD80::branch(Unk_8002BD80* other) {
+void N64DisplayList::branch(N64DisplayList* other) {
     if (count >= capacity - 2)
         return;
     gSPDisplayList(buffer, OS_K0_TO_PHYSICAL(other->buffer));
 }
 
-void Unk_8002BD80::func_8002BC14(s32 n) {
+void N64DisplayList::commit(s32 n) {
     active = 0;
     count += n;
 }
 
-s32 Unk_8002BD80::reserve(Gfx** out, u32 needed) {
+s32 N64DisplayList::reserve(Gfx** out, u32 needed) {
     if (capacity - count - 2 < needed) {
         return 0;
     }
@@ -59,7 +59,7 @@ s32 Unk_8002BD80::reserve(Gfx** out, u32 needed) {
     return 1;
 }
 
-void Unk_8002BD80::clear() {
+void N64DisplayList::clear() {
     if (buffer != NULL) {
         delete[] buffer;
         buffer = NULL;
@@ -68,12 +68,12 @@ void Unk_8002BD80::clear() {
     count = 0;
 }
 
-void Unk_8002BD80::open(s32 id, u32 size) {
+void N64DisplayList::open(s32 id, u32 size) {
     capacity = size >> 3;
     count = 0;
-    func_8004B3BC(D_80072BB0);
+    Heap_PushId(gDisplayListHeapId);
     buffer = new Gfx[capacity];
-    func_8004B390();
+    Heap_PopId();
     if (buffer == NULL) {
         __assert("", NULL, 0, NULL);
     }
@@ -81,15 +81,15 @@ void Unk_8002BD80::open(s32 id, u32 size) {
     active = 0;
 }
 
-void Unk_8002BD80::func_8002BD30(s32 value) {
-    D_80072BB0 = value;
+void N64DisplayList::setHeapId(s32 value) {
+    gDisplayListHeapId = value;
 }
 
-Unk_8002BD80::~Unk_8002BD80() {
+N64DisplayList::~N64DisplayList() {
     clear();
 }
 
-Unk_8002BD80::Unk_8002BD80() {
+N64DisplayList::N64DisplayList() {
     segment = 0;
     buffer = NULL;
     active = 0;

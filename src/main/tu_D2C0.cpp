@@ -2,14 +2,14 @@
 #include "types/app.h"
 
 
-void GolApp::func_8000C6C0() {
+void GolApp::closeArchives() {
     for (u32 i = 0; i < this->unk68; i++) {
-        this->archives[i].func_80045288();
+        this->archives[i].resetRoot();
     }
 }
 
-void GolApp::vfunc8(s32 a, s32 b, s32 c, s32 d) {
-    this->vfunc9(a, b, c, d);
+void GolApp::setDisplayMode(s32 a, s32 b, s32 c, s32 d) {
+    this->openDisplay(a, b, c, d);
 }
 
 void GolApp::func_8000C74C() {
@@ -18,12 +18,12 @@ void GolApp::func_8000C74C() {
     }
 }
 
-void GolApp::vfunc1() {
-    this->unk70->vfunc7();
+void GolApp::swapBuffers() {
+    this->unk70->swapBuffers();
 }
 
-void GolApp::func_8000C7AC() {
-    this->vfunc10();
+void GolApp::releaseDisplay() {
+    this->closeDisplay();
 }
 
 GolApp::~GolApp() {
@@ -60,7 +60,7 @@ GolApp::GolApp() {
     this->unk88 = 0;
 }
 
-void GolApp::func_8000C9B8() {
+void GolApp::reset() {
     this->unk6C = 0;
     this->unk70 = NULL;
     this->unk74 = 0;
@@ -77,11 +77,11 @@ void GolApp::func_8000C9B8() {
     this->unk88 = NULL;
 }
 
-s32 GolApp::func_8000C9F8() {
+s32 GolApp::getFlags() {
     return this->unk0;
 }
 
-GolFileSource* GolApp::func_8000CA04(s32 idx) {
+GolFileSource* GolApp::getArchive(s32 idx) {
     return &this->archives[idx];
 }
 
@@ -97,7 +97,7 @@ s32 GolApp::func_8000CA48() {
     return this->unk0 & 0x4000;
 }
 
-s32 GolApp::func_8000CA54() {
+s32 GolApp::getArchiveCount() {
     return this->unk68;
 }
 
@@ -113,35 +113,35 @@ s32 GolApp::func_8000CA78() {
     return this->unk0 & 0x100;
 }
 
-void GolApp::func_8000CA84(s32 v) {
+void GolApp::setMaxFrameTicks(s32 v) {
     this->unk94 = v;
 }
 
-s32 GolApp::func_8000CA8C() {
+s32 GolApp::getMaxFrameTicks() {
     return this->unk94;
 }
 
-s32 GolApp::func_8000CA98() {
+s32 GolApp::getFrameTicks() {
     return this->unk90;
 }
 
-s32 GolApp::func_8000CAA4() {
+s32 GolApp::getTimeStamp() {
     return this->unk8C;
 }
 
-s32 GolApp::func_8000CAB0() {
+s32 GolApp::getRenderDevice() {
     return this->unk78;
 }
 
-s32 GolApp::func_8000CABC() {
+s32 GolApp::getRenderSurface() {
     return this->unk74;
 }
 
-Unk_800025D0* GolApp::func_8000CAC8() {
+N64DrawState* GolApp::getDrawState() {
     return this->unk70;
 }
 
-Unk_80003278* GolApp::func_8000CAD4() {
+N64Platform* GolApp::getPlatform() {
     return this->unk6C;
 }
 
@@ -153,10 +153,10 @@ s32 GolApp::func_8000CAF0() {
     return this->unk0 & 8;
 }
 
-s32 GolApp::func_8000CAFC() {
+s32 GolApp::isDisplayOpen() {
     return this->unk0 & 2;
 }
 
-s32 GolApp::func_8000CB08() {
+s32 GolApp::isOpen() {
     return this->unk0 & 1;
 }

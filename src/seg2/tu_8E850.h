@@ -4,7 +4,7 @@
 #include "common.h"
 
 extern "C" {
-void func_800C6470(const char* name, s32 arg);
+void Ocb_Read(const char* name, s32 arg);
 }
 
 #endif

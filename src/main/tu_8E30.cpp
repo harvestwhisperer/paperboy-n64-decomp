@@ -1,27 +1,27 @@
 #include "common.h"
-#include "types/unk_80000680.h"
+#include "types/game_session_base.h"
 
-Unk_80000680::~Unk_80000680() {
+GameSessionBase::~GameSessionBase() {
 }
 
-void Unk_80000680::func_80008260() {
+void GameSessionBase::deactivate() {
     unk8 = 0;
     unkC = 0;
 }
 
-void Unk_80000680::func_8000826C() {
+void GameSessionBase::activate() {
     unk8 = 1;
     unkC = 0;
 }
 
-Unk_80000680::Unk_80000680() {
+GameSessionBase::GameSessionBase() {
     unk8 = 0;
 }
 
-void Unk_80000680::func_80008294() {
+void GameSessionBase::func_80008294() {
     unkC = 0;
 }
 
-u32 Unk_80000680::func_8000829C() {
+u32 GameSessionBase::isActive() {
     return unk8;
 }

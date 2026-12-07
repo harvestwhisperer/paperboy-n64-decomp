@@ -9,7 +9,7 @@ struct TiledSurface;
 
 #pragma pack(push, 1)
 
-// A .bmp file header ('BM' signature) that GolBmpFile::vfunc1 reads into a stack buffer.
+// A .bmp file header ('BM' signature) that GolBmpFile::readHeader reads into a stack buffer.
 struct BmpHeader {
     /* 0x00 */ u16 sig;
     /* 0x02 */ u16 pad;
@@ -32,13 +32,13 @@ struct GolBmpFile : public GolImgFile {
     /* 0xED4 */ s32 unkED4;
 
     GolBmpFile();
-    void vfunc1() asm("func_80011880");
-    void vfunc3(const char* filename) asm("func_8001393C");
-    const char* vfunc5() asm("func_80013A60");
-    void vfunc6(GolSurface* dstSurface, s32 flipFlag, u8* transColor) asm("func_80012384");
-    void vfunc7(TiledSurface* dstSurface, s32 flipFlag, u8* transColor) asm("func_80012F8C");
-    void vfunc8(u8* dst) asm("func_80012CE8");
-    void vfunc9(u8* srcBuffer, GolSurface* dstSurface, s32 flipFlag, u8* transColor) asm("func_80012954");
+    void readHeader();
+    void open(const char* filename);
+    const char* getExtension();
+    void readToSurface(GolSurface* dstSurface, s32 flipFlag, u8* transColor);
+    void readToTiledSurface(TiledSurface* dstSurface, s32 flipFlag, u8* transColor);
+    void readToBuffer(u8* dst);
+    void decodeToSurface(u8* srcBuffer, GolSurface* dstSurface, s32 flipFlag, u8* transColor);
 };
 
 #endif

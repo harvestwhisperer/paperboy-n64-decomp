@@ -1,11 +1,11 @@
 #include "common.h"
-#include "types/unk_8011B00C.h"
+#include "types/effect_type4_record.h"
 
 
-Unk_8011B00C::~Unk_8011B00C() {
+EffectType4Record::~EffectType4Record() {
 }
 
-Unk_8011B00C::Unk_8011B00C() {
+EffectType4Record::EffectType4Record() {
     unk40 = 0;
     unk20[0] = '\0';
     unk28.clear();

@@ -1,12 +1,12 @@
 #include "common.h"
 #include "types/gol_surface.h"
 
-void GolDisplaySurface::vfunc15() {
+void GolDisplaySurface::release() {
     this->unk30 = NULL;
     this->unk34 = 0;
 }
 
-void GolDisplaySurface::vfunc14(GolDrawState* owner, s32 w, s32 h, u32 bpp) {
+void GolDisplaySurface::allocate(GolDrawState* owner, s32 w, s32 h, u32 bpp) {
     this->unk30 = owner;
     this->unk26 = w;
     this->unk28 = h;
@@ -14,7 +14,7 @@ void GolDisplaySurface::vfunc14(GolDrawState* owner, s32 w, s32 h, u32 bpp) {
 }
 
 GolDisplaySurface::~GolDisplaySurface() {
-    this->vfunc15();
+    this->release();
 }
 
 GolDisplaySurface::GolDisplaySurface() {
@@ -30,6 +30,6 @@ s32 GolDisplaySurface::func_80016C64() {
     return this->unk34 & 1;
 }
 
-GolDrawState* GolDisplaySurface::func_80016C70() {
+GolDrawState* GolDisplaySurface::getDrawState() {
     return this->unk30;
 }

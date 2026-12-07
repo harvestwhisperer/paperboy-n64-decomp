@@ -1,10 +1,10 @@
 #include "common.h"
-#include "types/unk_8010D8D4.h"
+#include "types/flee_motion.h"
 
-Unk_8010D8D4::~Unk_8010D8D4() {
+FleeMotion::~FleeMotion() {
 }
 
-Unk_8010D8D4::Unk_8010D8D4() {
+FleeMotion::FleeMotion() {
     kind = 0x31;
     obj = NULL;
 }

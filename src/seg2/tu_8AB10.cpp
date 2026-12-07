@@ -10,14 +10,14 @@ static inline void expectCloseBrace(GolFileParser* parser) {
 
 // Reads `<name>.BBB`: a count, then that many six-float records. NULL if the file is missing or
 // empty.
-Unk_800C2730* func_800C2730(const char* name) {
+BbbRecord* Bbb_Read(const char* name) {
     char path[16];
     GolBinParser parser;
     u32 count;
     u32 i;
-    Unk_800C2730* records;
+    BbbRecord* records;
 
-    func_8000D5CC(path, name, "BBB");
+    Name8_MakeFileName(path, name, "BBB");
     if (GolStream::findFile(path) == 8) {
         return NULL;
     }
@@ -31,7 +31,7 @@ Unk_800C2730* func_800C2730(const char* name) {
     if (count == 0) {
         return NULL;
     }
-    records = new Unk_800C2730[count];
+    records = new BbbRecord[count];
     for (i = 0; i < count; i++) {
         records[i].unk0.x = parser.readFloat();
         records[i].unk0.y = parser.readFloat();

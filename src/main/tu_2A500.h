@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 /* The scheduler thread's stack (osCreateScheduler gets its end). */
-extern u64 D_80070BA0[0x2000 / sizeof(u64)];
+extern u64 gSchedulerStack[0x2000 / sizeof(u64)];
 #ifdef __cplusplus
 }
 #endif

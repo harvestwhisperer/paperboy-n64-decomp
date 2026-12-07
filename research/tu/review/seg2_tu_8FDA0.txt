@@ -1,32 +1,32 @@
 # src/seg2/tu_8FDA0  us rom 8FDA0-90C08  vram 800C79C0-800C8828  29 functions
 # rodata: 2 labels 800B4610-800B4620
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_800C79C0 | 800C79C0 | 0x410 | - | - | tu_90C10:1 | func_800C868C func_800C86A8 func_800C86B0 func_800C86C8 func_800C86E0 func_800C86F8 func_800C8700 func_800C871C func_800C8724 func_800C8748 func_800C8778 func_800C8794 func_800C879C func_800C87A4 func_800C87AC | tu_90C10 tu_DD50 | 2 | -; shared 1 | - | -
-open ro:- da:- | func_800C7DD0 | 800C7DD0 | 0x270 | - | - | tu_90C10:1 | - | tu_90C10 tu_DD50 | 0 | -; shared 1 | - | -
-open ro:- da:- | func_800C8040 | 800C8040 | 0x104 | - | - | tu_A2C70:1 tu_DE2B0:1 tu_DE960:1 | - | - | 0 | - | - | -
-no | func_800C8144 | 800C8144 | 0x12C | - | - | tu_BFF50:7 | func_800C8270 | sqrtf tu_EA5D0 | 0 | - | - | -
-open ro:- da:- | func_800C8270 | 800C8270 | 0x120 | - | func_800C8144 | tu_BFF50:1 tu_D0BF0:1 tu_DE960:2 | - | tu_11890 tu_EA5D0 | 0 | - | - | -
-open ro:- da:- | func_800C8390 | 800C8390 | 0x90 | - | - | tu_BFF50:8 tu_DBE20:1 tu_DE960:2 | - | tu_EA5D0 | 0 | - | - | -
-open ro:- da:- | func_800C8420 | 800C8420 | 0xA8 | - | - | tu_A2C70:1 tu_B1680:1 tu_DBE20:2 tu_FF430:1 | - | - | 0 | - | - | -
-no | func_800C84C8 | 800C84C8 | 0xC4 | - | - | tu_A2C70:1 tu_B1680:1 tu_DBE20:1 tu_FF430:1 | - | tu_E2C0 | 0 | - | - | -
-no | func_800C858C | 800C858C | 0x20 | - | - | - | - | tu_1F7F0 | 0 | - | - | -
-no | func_800C85AC | 800C85AC | 0x20 | - | - | tu_A2C70:1 | - | tu_1F7F0 | 0 | - | - | -
-no | func_800C85CC | 800C85CC | 0xB0 | - | - | tu_C2F00:1 | - | tu_1F7F0 | 0 | - | - | -
-no | func_800C867C | 800C867C | 0x10 | - | - | - | - | - | 0 | - | - | -
-no | func_800C868C | 800C868C | 0x1C | - | func_800C79C0 | - | - | - | 0 | - | - | -
-no | func_800C86A8 | 800C86A8 | 0x8 | - | func_800C79C0 | - | - | - | 0 | - | - | -
-open ro:- da:- | func_800C86B0 | 800C86B0 | 0x18 | - | func_800C79C0 | - | - | - | 0 | - | - | -
-no | func_800C86C8 | 800C86C8 | 0x18 | - | func_800C79C0 | - | - | - | 0 | - | - | -
-open ro:- da:- | func_800C86E0 | 800C86E0 | 0x18 | - | func_800C79C0 | - | - | - | 0 | - | - | -
-no | func_800C86F8 | 800C86F8 | 0x8 | - | func_800C79C0 | - | - | - | 0 | - | - | -
-open ro:- da:- | func_800C8700 | 800C8700 | 0x1C | - | func_800C79C0 | - | - | - | 0 | - | - | -
-no | func_800C871C | 800C871C | 0x8 | - | func_800C79C0 | - | - | - | 0 | - | - | -
-no | func_800C8724 | 800C8724 | 0x24 | - | func_800C79C0 | - | - | - | 0 | - | - | -
-no | func_800C8748 | 800C8748 | 0x30 | - | func_800C79C0 | - | - | - | 0 | - | - | -
-no | func_800C8778 | 800C8778 | 0x1C | - | func_800C79C0 | - | - | - | 0 | - | - | -
-no | func_800C8794 | 800C8794 | 0x8 | - | func_800C79C0 | - | - | - | 0 | - | - | -
-no | func_800C879C | 800C879C | 0x8 | - | func_800C79C0 | - | - | - | 0 | - | - | -
-no | func_800C87A4 | 800C87A4 | 0x8 | - | func_800C79C0 | - | - | - | 0 | - | - | -
-no | func_800C87AC | 800C87AC | 0x8 | - | func_800C79C0 | - | - | - | 0 | - | - | -
-no | _._12Unk_800C87D8 | 800C87B4 | 0x24 | - | - | tu_90C10:1 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_932C0 tu_93480 tu_967F0
-no | __12Unk_800C87D8 | 800C87D8 | 0x50 | - | - | tu_90C10:1 | - | - | 0 | - | - | -
+START | load__8TrackObjP10ObjectDesclll | 800C79C0 | 0x410 | - | - | tu_90C10:1 | setBounded__8TrackObjP16GolBoundedEntity setBoundingVolume__8TrackObjP17GolBoundingVolume setTrail__8TrackObjPv setParticles__8TrackObjPv setBillboard__8TrackObjP12GolBillboard setBdb__8TrackObjP7BspTree setCulledEntity__8TrackObjP17GolBspModelEntity setAnims__8TrackObjP17GolAnimationTable setSkeleton__8TrackObjP15GolSkeletonBase setAnimEntity__8TrackObjP17GolAnimatedEntity setEntity__8TrackObjP14GolModelEntity setMaterialTable__8TrackObjP21GolModelMaterialTable setModel__8TrackObjP8N64Model setMaterials__8TrackObjP14N64MaterialSet setTextures__8TrackObjP13N64TextureSet | tu_90C10 tu_DD50 | 2 | -; shared 1 | - | -
+open ro:- da:- | unload__8TrackObjP10ObjectDescll | 800C7DD0 | 0x270 | - | - | tu_90C10:1 | - | tu_90C10 tu_DD50 | 0 | -; shared 1 | - | -
+open ro:- da:- | update__8TrackObjl | 800C8040 | 0x104 | - | - | tu_A2C70:1 tu_DE2B0:1 tu_DE960:1 | - | - | 0 | - | - | -
+no | getRadius__8TrackObj | 800C8144 | 0x12C | - | - | tu_BFF50:7 | getExtents__8TrackObjP5Vec3f | sqrtf tu_EA5D0 | 0 | - | - | -
+open ro:- da:- | getExtents__8TrackObjP5Vec3f | 800C8270 | 0x120 | - | getRadius__8TrackObj | tu_BFF50:1 tu_D0BF0:1 tu_DE960:2 | - | tu_11890 tu_EA5D0 | 0 | - | - | -
+open ro:- da:- | getPos__8TrackObjP5Vec3f | 800C8390 | 0x90 | - | - | tu_BFF50:8 tu_DBE20:1 tu_DE960:2 | - | tu_EA5D0 | 0 | - | - | -
+open ro:- da:- | getSkeletonPos__8TrackObjP5Vec3f | 800C8420 | 0xA8 | - | - | tu_A2C70:1 tu_B1680:1 tu_DBE20:2 tu_FF430:1 | - | - | 0 | - | - | -
+no | getRotation__8TrackObjP5Mat3f | 800C84C8 | 0xC4 | - | - | tu_A2C70:1 tu_B1680:1 tu_DBE20:1 tu_FF430:1 | - | tu_E2C0 | 0 | - | - | -
+no | setAnimFrom__8TrackObjll | 800C858C | 0x20 | - | - | - | - | tu_1F7F0 | 0 | - | - | -
+no | setAnim__8TrackObjl | 800C85AC | 0x20 | - | - | tu_A2C70:1 | - | tu_1F7F0 | 0 | - | - | -
+no | playAnim__8TrackObjll | 800C85CC | 0xB0 | - | - | tu_C2F00:1 | - | tu_1F7F0 | 0 | - | - | -
+no | getKind__8TrackObj | 800C867C | 0x10 | - | - | - | - | - | 0 | - | - | -
+no | setBounded__8TrackObjP16GolBoundedEntity | 800C868C | 0x1C | - | load__8TrackObjP10ObjectDesclll | - | - | - | 0 | - | - | -
+no | setBoundingVolume__8TrackObjP17GolBoundingVolume | 800C86A8 | 0x8 | - | load__8TrackObjP10ObjectDesclll | - | - | - | 0 | - | - | -
+open ro:- da:- | setTrail__8TrackObjPv | 800C86B0 | 0x18 | - | load__8TrackObjP10ObjectDesclll | - | - | - | 0 | - | - | -
+no | setParticles__8TrackObjPv | 800C86C8 | 0x18 | - | load__8TrackObjP10ObjectDesclll | - | - | - | 0 | - | - | -
+open ro:- da:- | setBillboard__8TrackObjP12GolBillboard | 800C86E0 | 0x18 | - | load__8TrackObjP10ObjectDesclll | - | - | - | 0 | - | - | -
+no | setBdb__8TrackObjP7BspTree | 800C86F8 | 0x8 | - | load__8TrackObjP10ObjectDesclll | - | - | - | 0 | - | - | -
+open ro:- da:- | setCulledEntity__8TrackObjP17GolBspModelEntity | 800C8700 | 0x1C | - | load__8TrackObjP10ObjectDesclll | - | - | - | 0 | - | - | -
+no | setAnims__8TrackObjP17GolAnimationTable | 800C871C | 0x8 | - | load__8TrackObjP10ObjectDesclll | - | - | - | 0 | - | - | -
+no | setSkeleton__8TrackObjP15GolSkeletonBase | 800C8724 | 0x24 | - | load__8TrackObjP10ObjectDesclll | - | - | - | 0 | - | - | -
+no | setAnimEntity__8TrackObjP17GolAnimatedEntity | 800C8748 | 0x30 | - | load__8TrackObjP10ObjectDesclll | - | - | - | 0 | - | - | -
+no | setEntity__8TrackObjP14GolModelEntity | 800C8778 | 0x1C | - | load__8TrackObjP10ObjectDesclll | - | - | - | 0 | - | - | -
+no | setMaterialTable__8TrackObjP21GolModelMaterialTable | 800C8794 | 0x8 | - | load__8TrackObjP10ObjectDesclll | - | - | - | 0 | - | - | -
+no | setModel__8TrackObjP8N64Model | 800C879C | 0x8 | - | load__8TrackObjP10ObjectDesclll | - | - | - | 0 | - | - | -
+no | setMaterials__8TrackObjP14N64MaterialSet | 800C87A4 | 0x8 | - | load__8TrackObjP10ObjectDesclll | - | - | - | 0 | - | - | -
+no | setTextures__8TrackObjP13N64TextureSet | 800C87AC | 0x8 | - | load__8TrackObjP10ObjectDesclll | - | - | - | 0 | - | - | -
+no | _._8TrackObj | 800C87B4 | 0x24 | - | - | tu_90C10:1 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_932C0 tu_93480 tu_967F0
+no | __8TrackObj | 800C87D8 | 0x50 | - | - | tu_90C10:1 | - | - | 0 | - | - | -

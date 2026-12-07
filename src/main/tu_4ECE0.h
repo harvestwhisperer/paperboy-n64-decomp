@@ -4,7 +4,7 @@
 #include "common.h"
 
 extern "C" {
-void func_8004E0E0(const char* name, u8 slot);
+void SfxSet_ReadSmb(const char* name, u8 slot);
 }
 
 #endif

@@ -24,12 +24,12 @@ IPL3 copies ROM 0x1000–0x101000 to 0x80000400 and jumps to `entrypoint`. The s
 [0x8000FE94]. The 1 MB IPL3 copy also brings in the start of seg2's ROM, which the `.bss` clear
 then overwrites; seg2 and seg3 are loaded by code:
 
-- **seg2**: `func_80007A60` (main) clears 0x800B1700–0x80129690 and loads `seg2_ROM_START` –
+- **seg2**: `mainLoop__11GameContext` (main) clears 0x800B1700–0x80129690 and loads `seg2_ROM_START` –
   `seg3_ROM_START` to 0x800B1700 through `func_80055CB0` (seg2 follows main's `.bss`), then
   calls into it.
-- **seg3**: `func_800C01F0` (seg2) clears 0x80129690–0x80148370 and loads `seg3_ROM_START` –
-  `jam_ROM_START` to 0x80129690 through `func_80055CB0`; `func_800C0444` starts the same load
-  through `bind__8HeapPoolUlPUcUl` (an asynchronous read?) and records it in `D_801258DC`/`D_801258D8`.
+- **seg3**: `loadSeg3__9GameState` (seg2) clears 0x80129690–0x80148370 and loads `seg3_ROM_START` –
+  `jam_ROM_START` to 0x80129690 through `func_80055CB0`; `bindSeg3Heap__9GameState` starts the same load
+  through `bind__8HeapPoolUlPUcUl` (an asynchronous read?) and records it in `gSeg3HeapId`/`gSeg3HeapBound`.
   seg3 is the only code loaded there, so its vram is unique and no symbol needs a segment tag.
 
 `seg2`/`seg3` are placeholder segment names until their roles are known.
@@ -130,12 +130,12 @@ an atlas row at each boundary inside a label (13, mostly vtables). All 182 bound
 between two TUs' pieces: the owner assignment and the cuts agree with every one. Alignment inside
 one object never pads 12 bytes before a string or word, and vtables are 8-aligned (192 of 194), so
 the 4 bytes of zeros before a vtable say nothing. Junk equal in both versions is not found. Real
-version differences in data are excluded by hand (`D_80127B30`…`D_80127BCC`, 110 → 112;
-`D_800026E0`, a small-integer table).
+version differences in data are excluded by hand (`gPakCheckActionTable`…`gPreGameActionTable`, 110 → 112;
+`sViModeTable`, a small-integer table).
 
 Junk after a jump table looks like more cases: stale code pointers relocate like real ones, so
 `sect_junk.py` does not see them. `jtbl_800B5268` (`tu_98F50`, 8 cases by its `sltiu`) ran on
-into two such words; in `us` they point into another TU's function (`func_800C2BB0`), which only
+into two such words; in `us` they point into another TU's function (`Edb_Read`), which only
 links while the table is in the same object as that function. The atlas gives the table its size
 (0x20) and the junk its own row (`D_800B5288`, raw words). Other tables end in zero words or, in
 `us` `jtbl_800052B0`, a pointer to a function start (`writeLine__9GolStreamPvl`); both link as they are.
@@ -159,8 +159,8 @@ right after junk is preferred), and
 
 - Pieces per version: `.rodata` 314, `.data` 151, `.bss` 35.
 - `.rodata` is file-local: of 2755 referenced labels, 2736 are used by their owner alone. The 19
-  used from another TU are vtables that a constructor elsewhere stores (`_vt.12Unk_80003278`, three in
-  seg2, ...), tables shared by related classes in neighbouring TUs (`_vt.12Unk_800037A8`, ...), libultra
+  used from another TU are vtables that a constructor elsewhere stores (`_vt.11N64Platform`, three in
+  seg2, ...), tables shared by related classes in neighbouring TUs (`_vt.10N64Texture`, ...), libultra
   tables shared by two objects (`__osRcpImTable`-like `__osRcpImTable`, cosf/sinf), the linker lists,
   and the load addresses of seg2 (`D_800B1700`, = the end of main's `.bss`) and seg3
   (`D_80129690`).
@@ -174,10 +174,10 @@ right after junk is preferred), and
 
 The end of main's `.rodata` holds the linker-built static-constructor list (0x80005F40) and
 destructor list (0x80005F90, up to `.text`): every object with static objects contributes one
-function pointer in a 0x10-byte slot (the rest is junk padding). `func_8001005C`/`func_80010000`
+function pointer in a 0x10-byte slot (the rest is junk padding). `Boot_RunConstructors`/`Boot_RunDestructors`
 walk them with a stride of 0x10, skipping zero entries: 5 constructors, 4 destructors, each pair
-in one TU and in TU order. seg2's list is 0x800BD7D0 (one entry, `func_800CD398`), run by
-`func_80007D14` after seg2 is loaded; seg3 has none. They are data-only TUs `link/main_ctors`,
+in one TU and in TU order. seg2's list is 0x800BD7D0 (one entry, `LevelTable_InitFarClips`), run by
+`Seg2_RunConstructors` after seg2 is loaded; seg3 has none. They are data-only TUs `link/main_ctors`,
 `link/main_dtors`, `link/seg2_ctors`.
 
 ## Linker-defined symbols
@@ -185,7 +185,7 @@ in one TU and in TU order. seg2's list is 0x800BD7D0 (one entry, `func_800CD398`
 Code builds four ROM offsets with `%hi/%lo`; they are splat's segment symbols (atlas kind
 `segsym`, defined by the generated linker script): `seg2_ROM_START`, `seg3_ROM_START`
 (= seg2's end), `jam_ROM_START` (= seg3's end), `romfill_ROM_START` (= the archive's end).
-`D_72C30` (0x00072C30) is the physical address of `D_80072C30`, a matrix in main's `.data`
+`D_72C30` (0x00072C30) is the physical address of `gOrthoMtx`, a matrix in main's `.data`
 (RSP DMA): a `K0_TO_PHYS` the linker computed; still an `undefined_syms_auto` entry.
 
 ## Open

@@ -1,5 +1,5 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80037FD0	func_80037FD0	412					1	4		start
-8003816C	func_8003816C	596	0	0	align	-	2	0		no
-800383C0	func_800383C0	2204	1	1	align	-	1	0		ro-no
-80038C5C	func_80038C5C		0	0	-	-	0	0		no
+80037FD0	setImage__12N64BillboardP11GolMaterialfff	412					1	4		start
+8003816C	buildMatrix__12N64BillboardP5Vec3fT1P5Mat4f	596	0	0	align	-	2	0		no
+800383C0	drawQuad__12N64BillboardP16N64RenderContextP14N64DisplayListP5Vec3fT3P3Mtx	2204	1	1	align	-	1	0		ro-no
+80038C5C	setAnimEntry__12N64BillboardP21GolModelMaterialTablelfff		0	0	-	-	0	0		no

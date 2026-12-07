@@ -11,11 +11,11 @@
 #include "types/gol_texture_palette.h"
 #include "types/gol_paletted_texture.h"
 #include "types/gdb_vertex_array.h"
-#include "types/unk_80003978.h"
-#include "types/unk_80002CF8.h"
-#include "types/unk_800037A8.h"
-#include "types/unk_80003A08.h"
-#include "types/unk_8002BD80.h"
+#include "types/n64_vertex_array.h"
+#include "types/n64_palette.h"
+#include "types/n64_texture.h"
+#include "types/n64_z_buffer.h"
+#include "types/n64_display_list.h"
 #include "types/heap.h"
 #include "src/main/tu_8260.h"
 #include "src/main/tu_8660.h"
@@ -53,7 +53,7 @@ INCLUDE_RODATA("src/main/tu_8660", D_800005C0);
 
 INCLUDE_RODATA("src/main/tu_8660", D_800005CC);
 
-void GameContext::func_80007A60() {
+void GameContext::mainLoop() {
     s32 size = (s32)(D_80129690 - D_800B1700);
     memset(D_800B1700, 0, size);
     osInvalDCache(D_800B1700, size);
@@ -62,50 +62,50 @@ void GameContext::func_80007A60() {
                  &this->unk14);
     osRecvMesg(&this->unk14, NULL, OS_MESG_BLOCK);
 
-    Unk_800037A8::func_8003A340(D_8006AAE8);
-    Unk_80002CF8::func_800308D8(D_8006AAE8);
-    Unk_800037A8::func_8003A340(D_8006AAE8);
-    Unk_80002CF8::func_800308D8(D_8006AAE8);
-    func_80038C90(D_8006AAE8);
-    GolNameTable::func_80024C10(D_8006AAE8);
-    Unk_80003978::func_8003B1B4(D_8006AAE8);
-    func_80037C08(D_8006AAE8);
-    CmbModelPartTrackData::func_80020DA4(D_8006AAE8);
-    func_80011500(D_8006AAE8);
-    func_800284D8(D_8006AAE8);
-    Unk_80003978::func_8003B1B4(D_8006AAE8);
-    func_8011EC68(D_8006AAE8);
-    func_8012016C(D_8006AAE8);
-    func_80039A94(D_8006AAE8);
-    func_8002E874(D_8006AAE8);
-    GolModelMaterialTable::func_8002151C(D_8006AAE8);
-    func_80124198(D_8006AAE8);
-    func_8002DFF0(D_8006AAE8);
-    func_8002C2CC(D_8006AAE8);
-    func_8002DBBC(D_8006AAE8);
-    func_80019080(D_8006AAE8);
-    func_8002377C(D_8006AAE8);
-    GdbVertexArray::func_80029654(D_8006AAE8);
-    func_8003F97C(D_8006AAE4);
-    D_80076170 = D_8006AAE8;
-    D_80076630 = D_8006AAE8;
-    GolTexturePalette::func_80026B50(D_8006AAE8);
-    GolPalettedTexture::func_80026F10(D_8006AAE8);
-    D_801286D4 = D_8006AAE8;
-    func_80007D14();
+    N64Texture::setHeapId(gGameHeap);
+    N64Palette::setHeapId(gGameHeap);
+    N64Texture::setHeapId(gGameHeap);
+    N64Palette::setHeapId(gGameHeap);
+    N64Platform_SetHeapId(gGameHeap);
+    GolNameTable::setHeapId(gGameHeap);
+    N64VertexArray::setVertexHeapId(gGameHeap);
+    N64Skeleton_SetHeapId(gGameHeap);
+    CmbModelPartTrackData::setHeap(gGameHeap);
+    AnimationTable_SetHeap(gGameHeap);
+    GdbModelIndexArray_SetHeapId(gGameHeap);
+    N64VertexArray::setVertexHeapId(gGameHeap);
+    BspTree_SetHeapId(gGameHeap);
+    BoundingVolume_SetHeapId(gGameHeap);
+    N64TextureSet_SetHeapId(gGameHeap);
+    N64MaterialSet_SetHeapId(gGameHeap);
+    GolModelMaterialTable::setHeap(gGameHeap);
+    ParticleSystem_SetHeapId(gGameHeap);
+    N64TiledSurfaceSet_SetHeapId(gGameHeap);
+    N64FontSet_SetHeapId(gGameHeap);
+    N64TiledSurface_SetHeapId(gGameHeap);
+    Font_SetHeap(gGameHeap);
+    GolModelBase_SetHeap(gGameHeap);
+    GdbVertexArray::setHeapId(gGameHeap);
+    MusSoundBank_SetHeapId(gSoundBankHeap);
+    gInputEventQueueHeapId = gGameHeap;
+    gGolStringTableHeapId = gGameHeap;
+    GolTexturePalette::setHeapId(gGameHeap);
+    GolPalettedTexture::setHeapId(gGameHeap);
+    gObjectRecordHeap = gGameHeap;
+    Seg2_RunConstructors();
 
-    GameSubContext* actor = D_8006AB10;
-    actor->func_800085B8();
+    GameSubContext* actor = gGameSubContext;
+    actor->init();
     while (this->unk54.unkB4 != 0) {
-        func_800BFF50(&this->unk54);
+        Game_RunState(&this->unk54);
     }
-    actor->func_80008FA8();
-    func_80007CB8();
+    actor->destroy();
+    Seg2_RunDestructors();
 }
 
 typedef void (*InitFunc)(void);
 
-void func_80007CB8(void) {
+void Seg2_RunDestructors(void) {
     InitFunc* p = (InitFunc*)func_800BD7E0;
     InitFunc* end = (InitFunc*)addr_800BD7E0;
     if (p < end) {
@@ -118,7 +118,7 @@ void func_80007CB8(void) {
     }
 }
 
-void func_80007D14(void) {
+void Seg2_RunConstructors(void) {
     InitFunc* p = (InitFunc*)D_800BD7D0;
     InitFunc* end = (InitFunc*)func_800BD7E0;
     if (p < end) {
@@ -131,99 +131,99 @@ void func_80007D14(void) {
     }
 }
 
-void GameContext::func_80007D70() {
+void GameContext::shutdown() {
     if (this->unk4C != NULL) {
-        this->unk4C->func_800092F8();
+        this->unk4C->close();
         delete this->unk4C;
         this->unk4C = NULL;
     }
-    this->unk48->vfunc10();
+    this->unk48->closeDisplay();
 }
 
-void GameContext::func_80007DE0() {
-    this->unk48->vfunc9(this->unk4, this->unk8, this->unkC, this->unk50);
+void GameContext::startup() {
+    this->unk48->openDisplay(this->unk4, this->unk8, this->unkC, this->unk50);
 #if defined(VERSION_PAL)
     osViBlack(1);
 #endif
     GolStream::setCurrentDir("GAMEDATA\\AUDIO");
-    this->unk4C = new Unk_80000830();
+    this->unk4C = new GameMusic();
     this->unk4C->sched = &this->unk48->unk70->scheduler;
-    this->unk4C->func_80009350(0x14);
+    this->unk4C->open(0x14);
     GolStream::setCurrentDir("GAMEDATA");
 }
 
-void GameContext::func_80007EC4() {
+void GameContext::run() {
     if (this->unk48->unk0 & 1) {
-        this->func_80007DE0();
-        this->func_80007A60();
-        this->func_80007D70();
+        this->startup();
+        this->mainLoop();
+        this->shutdown();
     }
 }
 
-void GameContext::func_80007F10() {
+void GameContext::destroyApp() {
     delete this->unk48;
     this->unk48 = NULL;
 }
 
-s32 GameContext::func_80007F54(s32, u8**) {
-    this->unk48 = new Unk_80000B78();
+s32 GameContext::createApp(s32, u8**) {
+    this->unk48 = new N64App();
     if (this->unk48->unk0 & 1) {
-        this->func_80007F10();
+        this->destroyApp();
     }
-    this->unk48->vfunc2(D_800005CC, D_8006AAFC);
+    this->unk48->open(D_800005CC, gArchiveName);
     osCreateMesgQueue(&this->unk14, &this->unk2C, 1);
     return 1;
 }
 
 GameContext::~GameContext() {
-    D_8006AB04 = NULL;
+    gGameContextPtr = NULL;
 }
 
 inline s32 GameContext::func_80008194() {
     return this->unk10;
 }
 
-inline GameContext* GameContext::func_80008184() {
-    return D_8006AB04;
+inline GameContext* GameContext::instance() {
+    return gGameContextPtr;
 }
 
-inline s32 GameContext::func_80008174() {
-    return D_8006AB04 != 0;
+inline s32 GameContext::exists() {
+    return gGameContextPtr != 0;
 }
 
-inline s32 GameContext::func_80008164() {
+inline s32 GameContext::isAppOpen() {
     return this->unk48->unk0 & 1;
 }
 
-inline Unk_80000B78* GameContext::func_80008158() {
+inline N64App* GameContext::getGameApp() {
     return this->unk48;
 }
 
-inline Unk_80003278* GameContext::func_80008148() {
+inline N64Platform* GameContext::getPlatform() {
     return this->unk48->unk6C;
 }
 
-inline s32 GameContext::func_80008138() {
+inline s32 GameContext::getRenderDevice() {
     return this->unk48->unk78;
 }
 
-inline Unk_80000B78* GameContext::func_8000812C() {
+inline N64App* GameContext::getApp() {
     return this->unk48;
 }
 
-inline void GameContext::func_80008100() {
-    this->unk48->vfunc13();
+inline void GameContext::getControllerSystem() {
+    this->unk48->getControllerSystem();
 }
 
-inline GameSubContext* GameContext::func_800080F8() {
+inline GameSubContext* GameContext::getSubContext() {
     return &this->unk54;
 }
 
 inline GameContext::GameContext() : unk4C(NULL) {
-    D_8006AB04 = this;
-    unk4 = D_8006AAF0;
-    unk8 = D_8006AAF4;
-    unkC = D_8006AAF8;
+    gGameContextPtr = this;
+    unk4 = gScreenWidth;
+    unk8 = gScreenHeight;
+    unkC = gScreenDepth;
     unk48 = 0;
     this->unk54.unkB0 = 1;
     unk50 = 0x58;
@@ -235,5 +235,5 @@ inline GameContext::GameContext() : unk4C(NULL) {
     unk10 = 1;
     this->unk54.unkB8 = 80.0f;
     this->unk54.unkBC = 4.0f;
-    this->unk54.unkC0 = D_8006AB00;
+    this->unk54.unkC0 = gCameraFar;
 }

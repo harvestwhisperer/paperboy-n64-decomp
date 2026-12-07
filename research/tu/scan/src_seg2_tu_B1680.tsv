@@ -1,23 +1,23 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800E92A0	func_800E92A0	584					5	0		start
-800E94E8	func_800E94E8	320	0	0	shared _vt.12Unk_800B7B50	-	3	0		no
-800E9628	func_800E9628	208	0	0	shared _vt.12Unk_800B7B50	-	1	0		no
-800E96F8	func_800E96F8	64	0	0	shared _vt.12Unk_800B7B50	-	1	0		no
-800E9738	func_800E9738	64	0	0	shared _vt.12Unk_800B7B50	-	1	0		no
-800E9778	_._12Unk_800B7B50	36	0	0	shared _vt.12Unk_800B7B50	-	1	0		no
-800E979C	__12Unk_800B7B50	60	0	0	shared _vt.12Unk_800B7B50	-	1	0		no
-800E97D8	func_800E97D8	28	0	0	shared _vt.12Unk_800B7B50	-	1	0		no
-800E97F4	func_800E97F4	48	0	0	shared _vt.12Unk_800B7B50	-	1	0		no
-800E9824	func_800E9824	92	0	0	shared _vt.12Unk_800B7B50	-	1	0		no
-800E9880	func_800E9880	8	1	1	shared _vt.12Unk_800B7B50	-	1	0		ro-no
-800E9888	func_800E9888	8	0	0	shared _vt.12Unk_800B7B50	-	1	0		no
-800E9890	func_800E9890	8	1	1	shared _vt.12Unk_800B7B50	-	1	0		ro-no
-800E9898	func_800E9898	8	0	0	shared _vt.12Unk_800B7B50	-	1	0		no
-800E98A0	func_800E98A0	8	1	1	shared _vt.12Unk_800B7B50	-	1	0		ro-no
-800E98A8	func_800E98A8	8	0	0	shared _vt.12Unk_800B7B50	-	1	0		no
-800E98B0	func_800E98B0	8	1	1	shared _vt.12Unk_800B7B50	-	1	0		ro-no
-800E98B8	func_800E98B8	8	0	0	shared _vt.12Unk_800B7B50	-	1	0		no
-800E98C0	func_800E98C0	8	1	1	shared _vt.12Unk_800B7B50	-	1	0		ro-no
-800E98C8	func_800E98C8	8	0	0	shared _vt.12Unk_800B7B50	-	1	0		no
-800E98D0	func_800E98D0	8	1	1	shared _vt.12Unk_800B7B50	-	1	0		ro-no
-800E98D8	func_800E98D8		0	0	shared _vt.12Unk_800B7B50	-	1	0		no
+800E92A0	render__11UiModelItem	584					5	0		start
+800E94E8	playCharacterAnim__11UiModelItem	320	0	0	shared _vt.11UiModelItem	-	3	0		no
+800E9628	select__11UiModelItem	208	0	0	shared _vt.11UiModelItem	-	1	0		no
+800E96F8	focusOut__11UiModelItem	64	0	0	shared _vt.11UiModelItem	-	1	0		no
+800E9738	focusIn__11UiModelItem	64	0	0	shared _vt.11UiModelItem	-	1	0		no
+800E9778	_._11UiModelItem	36	0	0	shared _vt.11UiModelItem	-	1	0		no
+800E979C	__11UiModelItem	60	0	0	shared _vt.11UiModelItem	-	1	0		no
+800E97D8	release__11UiModelItem	28	0	0	shared _vt.11UiModelItem	-	1	0		no
+800E97F4	advance__11UiModelIteml	48	0	0	shared _vt.11UiModelItem	-	1	0		no
+800E9824	reset__11UiModelItem	92	0	0	shared _vt.11UiModelItem	-	1	0		no
+800E9880	func_800E9880	8	1	1	shared _vt.11UiModelItem	-	1	0		ro-no
+800E9888	func_800E9888	8	0	0	shared _vt.11UiModelItem	-	1	0		no
+800E9890	func_800E9890	8	1	1	shared _vt.11UiModelItem	-	1	0		ro-no
+800E9898	func_800E9898	8	0	0	shared _vt.11UiModelItem	-	1	0		no
+800E98A0	releaseUp__11UiModelItem	8	1	1	shared _vt.11UiModelItem	-	1	0		ro-no
+800E98A8	pressUp__11UiModelItem	8	0	0	shared _vt.11UiModelItem	-	1	0		no
+800E98B0	releaseDown__11UiModelItem	8	1	1	shared _vt.11UiModelItem	-	1	0		ro-no
+800E98B8	pressDown__11UiModelItem	8	0	0	shared _vt.11UiModelItem	-	1	0		no
+800E98C0	releaseLeft__11UiModelItem	8	1	1	shared _vt.11UiModelItem	-	1	0		ro-no
+800E98C8	releaseRight__11UiModelItem	8	0	0	shared _vt.11UiModelItem	-	1	0		no
+800E98D0	pressLeft__11UiModelItem	8	1	1	shared _vt.11UiModelItem	-	1	0		ro-no
+800E98D8	pressRight__11UiModelItem		0	0	shared _vt.11UiModelItem	-	1	0		no

@@ -1,13 +1,13 @@
 # src/main/tu_27B10  us rom 27B10-27D0C  vram 80026F10-8002710C  8 functions
 # rodata: 2 labels 80002150-800021E0
 # data: 1 labels 80070B50-80070B60
-# table _vt.18GolPalettedTexture (tu_27B10, 16 ptrs): _._18GolPalettedTexture func_80026F1C func_80026F68 func_80026F24 func_800270F0  + elsewhere tu_16970:11
+# table _vt.18GolPalettedTexture (tu_27B10, 16 ptrs): _._18GolPalettedTexture getPalette__18GolPalettedTexture create__18GolPalettedTextureP15GolRenderDeviceP16GolSurfaceFormatll destroy__18GolPalettedTexture loadImage__18GolPalettedTextureP15GolRenderDeviceP10GolImgFile  + elsewhere tu_16970:11
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_80026F10 | 80026F10 | 0xC | - | - | tu_7FE0:1 | - | - | 0 | D_80070B50 | - | -
-no | func_80026F1C | 80026F1C | 0x8 | - | - | tbl:_vt.18GolPalettedTexture | - | - | 0 | - | - | -
-no | func_80026F24 | 80026F24 | 0x44 | - | _._18GolPalettedTexture | tbl:_vt.18GolPalettedTexture | - | _op_vdel tu_27750 | 0 | - | - | -
-no | func_80026F68 | 80026F68 | 0x11C | - | - | tbl:_vt.18GolPalettedTexture | - | _op_vnew tu_27750 tu_4BF70 | 1 | D_80070B50 | - | -
-no | _._18GolPalettedTexture | 80027084 | 0x54 | - | - | tbl:_vt.18GolPalettedTexture tu_18120:1 | func_80026F24 | tu_16970 tu_27750 | 1 | - | - | -
-no | func_800270D8 | 800270D8 | 0x10 | - | - | - | - | - | 0 | D_80070B50 | - | -
-no | func_800270E8 | 800270E8 | 0x8 | - | - | - | - | - | 0 | - | - | -
-ro-no ro:shared _vt.18GolPalettedTexture da:- | func_800270F0 | 800270F0 | 0x1C | - | - | tbl:_vt.18GolPalettedTexture | - | tu_29B80 | 0 | - | - | -
+START | setHeapId__18GolPalettedTexturel | 80026F10 | 0xC | - | - | tu_7FE0:1 | - | - | 0 | gPalettedTextureHeapId | - | -
+no | getPalette__18GolPalettedTexture | 80026F1C | 0x8 | - | - | tbl:_vt.18GolPalettedTexture | - | - | 0 | - | - | -
+no | destroy__18GolPalettedTexture | 80026F24 | 0x44 | - | _._18GolPalettedTexture | tbl:_vt.18GolPalettedTexture | - | _op_vdel tu_27750 | 0 | - | - | -
+no | create__18GolPalettedTextureP15GolRenderDeviceP16GolSurfaceFormatll | 80026F68 | 0x11C | - | - | tbl:_vt.18GolPalettedTexture | - | _op_vnew tu_27750 tu_4BF70 | 1 | gPalettedTextureHeapId | - | -
+no | _._18GolPalettedTexture | 80027084 | 0x54 | - | - | tbl:_vt.18GolPalettedTexture tu_18120:1 | destroy__18GolPalettedTexture | tu_16970 tu_27750 | 1 | - | - | -
+no | getHeapId__18GolPalettedTexture | 800270D8 | 0x10 | - | - | - | - | - | 0 | gPalettedTextureHeapId | - | -
+no | getTexturePalette__18GolPalettedTexture | 800270E8 | 0x8 | - | - | - | - | - | 0 | - | - | -
+ro-no ro:shared _vt.18GolPalettedTexture da:- | loadImage__18GolPalettedTextureP15GolRenderDeviceP10GolImgFile | 800270F0 | 0x1C | - | - | tbl:_vt.18GolPalettedTexture | - | tu_29B80 | 0 | - | - | -

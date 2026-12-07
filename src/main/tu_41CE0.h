@@ -8,10 +8,10 @@ extern "C" {
 #endif
 
 /* Identity code map: entry i holds i (filled by the InputDevice constructor). */
-extern u16 D_80076180[256];
+extern u16 gIdentityCodeMap[256];
 
 /* The device-type bits (top nibble) of an input code. */
-u32 func_80041D1C(u32 id);
+u32 Input_GetCodeType(u32 id);
 
 #ifdef __cplusplus
 }

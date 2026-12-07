@@ -1,14 +1,14 @@
 # src/main/tu_2C9A0  us rom 2C9A0-2CD44  vram 8002BDA0-8002C144  9 functions
 # rodata: 2 labels 80002910-800029A0
 # data: 1 labels 80072BC0-80072BD0
-# table _vt.12Unk_80002918 (tu_2C9A0, 16 ptrs): _._12Unk_80002918 func_8002BE6C func_8002BEB8 func_8002BE34 func_8002BF3C func_8002BED8  + elsewhere tu_16970:9 tu_40CC0:1
+# table _vt.14N64FrameBuffer (tu_2C9A0, 16 ptrs): _._14N64FrameBuffer lock__14N64FrameBufferPPUcPll swapBuffers__14N64FrameBufferl copyFrontToBack__14N64FrameBufferPvssl allocate__14N64FrameBufferP12GolDrawStatellUl release__14N64FrameBuffer  + elsewhere tu_16970:9 tu_40CC0:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_8002BDA0 | 8002BDA0 | 0x94 | - | - | tu_318E0:1 | - | - | 0 | - | - | -
-no | func_8002BE34 | 8002BE34 | 0x38 | - | - | tbl:_vt.12Unk_80002918 | - | string | 0 | - | - | -
-no | func_8002BE6C | 8002BE6C | 0x4C | - | - | tbl:_vt.12Unk_80002918 | - | - | 0 | - | - | -
-no | func_8002BEB8 | 8002BEB8 | 0x14 | - | - | tbl:_vt.12Unk_80002918 | - | - | 0 | - | - | -
-no | func_8002BECC | 8002BECC | 0xC | - | - | tu_7FE0:1 | - | - | 0 | D_80072BC0 | - | -
-no | func_8002BED8 | 8002BED8 | 0x64 | - | _._12Unk_80002918 | tbl:_vt.12Unk_80002918 | - | _op_vdel tu_177B0 | 0 | - | - | -
-no | func_8002BF3C | 8002BF3C | 0x188 | - | - | tbl:_vt.12Unk_80002918 | - | _op_vnew libc tu_4BF70 viblack viswapbuf | 1 | D_80072BC0 | - | -
-no | _._12Unk_80002918 | 8002C0C4 | 0x48 | - | - | tbl:_vt.12Unk_80002918 tu_2A500:1 | func_8002BED8 | tu_177B0 | 1 | - | - | -
-no | __12Unk_80002918 | 8002C10C | 0x38 | - | - | tu_2A500:1 | - | tu_177B0 | 1 | - | - | -
+START | fillBuffers__14N64FrameBufferUl | 8002BDA0 | 0x94 | - | - | tu_318E0:1 | - | - | 0 | - | - | -
+no | copyFrontToBack__14N64FrameBufferPvssl | 8002BE34 | 0x38 | - | - | tbl:_vt.14N64FrameBuffer | - | string | 0 | - | - | -
+no | lock__14N64FrameBufferPPUcPll | 8002BE6C | 0x4C | - | - | tbl:_vt.14N64FrameBuffer | - | - | 0 | - | - | -
+no | swapBuffers__14N64FrameBufferl | 8002BEB8 | 0x14 | - | - | tbl:_vt.14N64FrameBuffer | - | - | 0 | - | - | -
+no | N64FrameBuffer_SetHeapId | 8002BECC | 0xC | - | - | tu_7FE0:1 | - | - | 0 | gFrameBufferHeapId | - | -
+no | release__14N64FrameBuffer | 8002BED8 | 0x64 | - | _._14N64FrameBuffer | tbl:_vt.14N64FrameBuffer | - | _op_vdel tu_177B0 | 0 | - | - | -
+no | allocate__14N64FrameBufferP12GolDrawStatellUl | 8002BF3C | 0x188 | - | - | tbl:_vt.14N64FrameBuffer | - | _op_vnew libc tu_4BF70 viblack viswapbuf | 1 | gFrameBufferHeapId | - | -
+no | _._14N64FrameBuffer | 8002C0C4 | 0x48 | - | - | tbl:_vt.14N64FrameBuffer tu_2A500:1 | release__14N64FrameBuffer | tu_177B0 | 1 | - | - | -
+no | __14N64FrameBuffer | 8002C10C | 0x38 | - | - | tu_2A500:1 | - | tu_177B0 | 1 | - | - | -

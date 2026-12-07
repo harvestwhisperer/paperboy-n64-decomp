@@ -7,14 +7,14 @@
 #include "src/seg2/tu_A2C70.h"
 #include "src/seg2/tu_CA860.h"
 #include "src/main/tu_DD50.h"
-#include "types/unk_800B1B40.h"
+#include "types/game_state.h"
 
-Unk_800B4A38* D_80127530 = NULL;
+UiLevelDb* gUiLevelDb = NULL;
 
-// Loads `<TYPE>.LDB` for the level's hazard type (func_800CD56C), if it has one.
-void Unk_800B4A38::func_800CFCB0() {
+// Loads `<TYPE>.LDB` for the level's hazard type (getHazard), if it has one.
+void UiLevelDb::loadHazard() {
     char path[64];
-    u32 type = D_80127330->func_800CD56C(D_8006AB10->unkE4);
+    u32 type = gLevelTable->getHazard(gGameSubContext->unkE4);
     s32 found = TRUE;
     switch (type) {
         case 1:
@@ -51,61 +51,61 @@ void Unk_800B4A38::func_800CFCB0() {
     }
     if (found) {
         strcat(path, ".LDB");
-        func_800C4D2C(path, this, 1, 0);
+        Ldb_Read(path, this, 1, 0);
     }
 }
 
-void* Unk_800B4A38::vfunc1(Unk_800F1B78* arg, s32 a2) {
-    return ((Unk_800B6950*)unk48)->func_800DCA68(arg, a2);
+void* UiLevelDb::createObject(ObjectRecord* arg, s32 a2) {
+    return ((UiManager*)unk48)->buildElements(arg, a2);
 }
 
-void Unk_800B4A38::func_800CFE9C() {
-    Unk_800B47B0::func_800CABF0();
+void UiLevelDb::clear() {
+    LevelDb::clearStrings();
     unk48 = NULL;
 }
 
-static inline Unk_800CB930* Unk_800B4A38_cwd() {
-    return D_801272F0;
+static inline DirectoryStack* UiLevelDb_cwd() {
+    return gDirectoryStack;
 }
 
 // Loads the section from path in directory dir, then the hazard's own script.
-void Unk_800B4A38::func_800CFEC4(const char* dir, const char* path) {
-    Unk_800CB930* cwd = Unk_800B4A38_cwd();
-    Unk_800B1B40* game;
-    cwd->func_800CB804(dir);
+void UiLevelDb::load(const char* dir, const char* path) {
+    DirectoryStack* cwd = UiLevelDb_cwd();
+    GameState* game;
+    cwd->push(dir);
     strcpy(name, dir);
-    unk0 = D_80128710;
-    unk48 = D_80128010;
-    game = D_801258D0;
-    func_800C4D2C(path, this, game->vfunc8(), 0);
-    if (game->vfunc8()) {
-        func_800CFCB0();
+    unk0 = gObjectDescDb;
+    unk48 = gUiManager;
+    game = gGameState;
+    Ldb_Read(path, this, game->isInGame(), 0);
+    if (game->isInGame()) {
+        loadHazard();
     }
-    cwd->func_800CB780();
+    cwd->pop();
 }
 
-Unk_800B4A38::~Unk_800B4A38() {
-    D_80127530 = NULL;
+UiLevelDb::~UiLevelDb() {
+    gUiLevelDb = NULL;
 }
 
-Unk_800B4A38::Unk_800B4A38() {
+UiLevelDb::UiLevelDb() {
     unk48 = NULL;
-    D_80127530 = this;
+    gUiLevelDb = this;
 }
 
-void Unk_800B4A38::func_800D0000(char* out) {
-    func_8000D2FC(out, unk6C);
+void UiLevelDb::getName(char* out) {
+    Name8_ToBaseName(out, unk6C);
 }
 
-void Unk_800B4A38::func_800D0024(const char* name) {
-    func_8000D2FC(unk6C, name);
+void UiLevelDb::setName(const char* name) {
+    Name8_ToBaseName(unk6C, name);
 }
 
-void* Unk_800B4A38::vfunc2() {
+void* UiLevelDb::getWorld() {
     return unk48;
 }
 
-Unk_800B4A38* Unk_800B4A38::func_800D004C() {
-    return D_80127530;
+UiLevelDb* UiLevelDb::getInstance() {
+    return gUiLevelDb;
 }
 

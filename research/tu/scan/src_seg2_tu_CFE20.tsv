@@ -1,7 +1,7 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80107A40	func_80107A40	448					1	0		start
-80107C00	_._12Unk_800BA890	36	1	1	shared _vt.12Unk_800BA890	-	1	0		ro-no
-80107C24	__12Unk_800BA890	52	0	0	shared _vt.12Unk_800BA890	-	1	0		no
-80107C58	func_80107C58	28	0	0	shared _vt.12Unk_800BA890	-	1	0		no
-80107C74	func_80107C74	296	0	0	shared _vt.12Unk_800BA890	-	1	0		no
-80107D9C	func_80107D9C		0	0	shared _vt.12Unk_800BA890	-	1	0		no
+80107A40	custom__11CollectableUc	448					1	0		start
+80107C00	_._11Collectable	36	1	1	shared _vt.11Collectable	-	1	0		ro-no
+80107C24	__11Collectable	52	0	0	shared _vt.11Collectable	-	1	0		no
+80107C58	release__11Collectable	28	0	0	shared _vt.11Collectable	-	1	0		no
+80107C74	advance__11Collectablel	296	0	0	shared _vt.11Collectable	-	1	0		no
+80107D9C	reset__11Collectable		0	0	shared _vt.11Collectable	-	1	0		no

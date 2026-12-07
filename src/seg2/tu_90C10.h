@@ -3,10 +3,10 @@
 
 #include "common.h"
 
-#include "types/unk_800B46D8.h"
+#include "types/track_obj_manager.h"
 
 extern "C" {
-extern Unk_800B46D8* D_801272D0;
+extern TrackObjManager* gTrackObjManager;
 }
 
 #endif

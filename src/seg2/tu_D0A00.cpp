@@ -1,52 +1,52 @@
 #include "common.h"
-#include "types/unk_800BB290.h"
-#include "types/unk_800B9300.h"
-#include "types/unk_800C87D8.h"
-#include "types/unk_800BC580.h"
-#include "types/unk_80001820.h"
+#include "types/attached_motion.h"
+#include "types/scripted_object.h"
+#include "types/track_obj.h"
+#include "types/world_object.h"
+#include "types/gol_animated_entity.h"
 
-static inline Unk_80001820* animOf(Unk_800B8BC8* o) {
+static inline GolAnimatedEntity* animOf(GameObject* o) {
     return o->obj->obj->animEntity;
 }
 
 #ifdef NON_MATCHING
 // Puts the object where its leader is, facing the same way, in the same state.
-void Unk_800BB290::vfunc4(s32 dt) {  // differs: the last copy's two pointer chains load in the other order
-    Unk_800B9300* leader = (Unk_800B9300*)obj->parent;
+void AttachedMotion::update(s32 dt) {  // differs: the last copy's two pointer chains load in the other order
+    ScriptedObject* leader = (ScriptedObject*)obj->parent;
     Vec3f pos = leader->pos;
     Vec3f dir;
     Vec3f up;
 
-    obj->parent->vfunc30(&dir, &up);
+    obj->parent->getOrientation(&dir, &up);
     if ((s8)obj->state != (s8)leader->state) {
-        obj->func_800FEFFC((s8)leader->state);
+        obj->enterBehavior((s8)leader->state);
     }
-    obj->vfunc31(&dir, &up);
-    obj->vfunc32(&pos, 1);
-    obj->animSpeed = ((Unk_800B9300*)obj->parent)->animSpeed;
+    obj->turnTo(&dir, &up);
+    obj->moveTo(&pos, 1);
+    obj->animSpeed = ((ScriptedObject*)obj->parent)->animSpeed;
     animOf(obj)->speed = animOf(leader)->speed;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_D0A00", func_80108620);
+INCLUDE_ASM("src/seg2/tu_D0A00", update__14AttachedMotionl);
 #endif
 
-Unk_800BB290::~Unk_800BB290() {
+AttachedMotion::~AttachedMotion() {
 }
 
-Unk_800BB290::Unk_800BB290() {
+AttachedMotion::AttachedMotion() {
     kind = 0x29;
     obj = NULL;
 }
 
 // Stops the object where it faces.
-void Unk_800BB290::vfunc3() {
+void AttachedMotion::begin() {
     Vec3f dir;
     Vec3f up;
 
-    obj->vfunc30(&dir, &up);
-    obj->vfunc34(&dir, 0.0f);
+    obj->getOrientation(&dir, &up);
+    obj->setMotion(&dir, 0.0f);
 }
 
-void Unk_800BB290::vfunc2(Unk_800BB200_Arg arg) {
+void AttachedMotion::setParam(MotionState_Arg arg) {
     unkC = arg.p;
 }

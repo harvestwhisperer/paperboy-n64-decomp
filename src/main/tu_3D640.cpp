@@ -20,7 +20,7 @@ static inline void sub(Vec3f* out, Vec3f* a, Vec3f* b) {
 
 #ifdef NON_MATCHING
 // Volume, pan and Doppler pitch with the source position relative to the listener.
-void Unk_80003CE8::func_8003CA40() {  // differs: the zero constant lives in one callee-saved register; the ROM reloads it after the pan
+void SoundSource::computeWithoutListener() {  // differs: the zero constant lives in one callee-saved register; the ROM reloads it after the pan
     Vec3f dir;
     f32 dist2 = dot(&this->pos, &this->pos);
     f32 side2 = this->pos.y * this->pos.y;
@@ -61,12 +61,12 @@ void Unk_80003CE8::func_8003CA40() {  // differs: the zero constant lives in one
     }
 }
 #else
-INCLUDE_ASM("src/main/tu_3D640", func_8003CA40);
+INCLUDE_ASM("src/main/tu_3D640", computeWithoutListener__11SoundSource);
 #endif
 
 #ifdef NON_MATCHING
 // Volume, pan and Doppler pitch as heard by one listener.
-void Unk_80003CE8::func_8003CC08(Unk_8003C700* listener) {  // differs: one more callee-saved register; same zero-constant reuse as func_8003CA40
+void SoundSource::computeForListener(SoundListener* listener) {  // differs: one more callee-saved register; same zero-constant reuse as computeWithoutListener
     Vec3f rel;
     Vec3f axis;
     Vec3f lvel;
@@ -121,51 +121,51 @@ void Unk_80003CE8::func_8003CC08(Unk_8003C700* listener) {  // differs: one more
     }
 }
 #else
-INCLUDE_ASM("src/main/tu_3D640", func_8003CC08);
+INCLUDE_ASM("src/main/tu_3D640", computeForListener__11SoundSourceP13SoundListener);
 #endif
 
-INCLUDE_RODATA("src/main/tu_3D640", _vt.12Unk_80003CE8);
+INCLUDE_RODATA("src/main/tu_3D640", _vt.11SoundSource);
 
-f32 Unk_80003CE8::func_8003CE94() {
-    f32 master = this->vfunc4()->vfunc11()->unkC;
+f32 SoundSource::getVolume() {
+    f32 master = this->getBank()->getDriver()->unkC;
     return this->volume / master;
 }
 
-void Unk_80003CE8::func_8003CEE8(f32 volume) {
-    this->volume = volume * this->vfunc4()->vfunc11()->unkC;
+void SoundSource::setVolume(f32 volume) {
+    this->volume = volume * this->getBank()->getDriver()->unkC;
 }
 
-void Unk_80003CE8::vfunc5(s32) {
+void SoundSource::setPriority(s32) {
 }
 
-Unk_80004100* Unk_80003CE8::vfunc4() {
+MusSoundBank* SoundSource::getBank() {
     return NULL;
 }
 
-s32 Unk_80003CE8::vfunc3() {
+s32 SoundSource::isPlaying() {
     return 0;
 }
 
-void Unk_80003CE8::vfunc2() {
+void SoundSource::stop() {
 }
 
-void Unk_80003CE8::vfunc1(s32) {
+void SoundSource::start(s32) {
 }
 
 #ifdef NON_MATCHING
 // Mixes the sound as heard by every active listener: the loudest volume, pan and pitch weighted
 // by volume.
-void Unk_80003CE8::vfunc6(Unk_8003C700* listeners) {  // differs: maxVol/sumVol/sumPan initialised from the zero in another order
-    Unk_8003C700* l = listeners;
+void SoundSource::update(SoundListener* listeners) {  // differs: maxVol/sumVol/sumPan initialised from the zero in another order
+    SoundListener* l = listeners;
     s32 n;
 
     if (l == NULL) {
-        this->func_8003CA40();
+        this->computeWithoutListener();
         return;
     }
     n = 0;
     if (l->activeNext == NULL) {
-        this->func_8003CC08(l);
+        this->computeForListener(l);
         return;
     }
     {
@@ -180,7 +180,7 @@ void Unk_80003CE8::vfunc6(Unk_8003C700* listeners) {  // differs: maxVol/sumVol/
         maxVol = 0.0f;
 
         do {
-            this->func_8003CC08(l);
+            this->computeForListener(l);
             if (this->outVolume != 0.0f) {
                 n++;
                 if (maxVol < this->outVolume) {
@@ -204,13 +204,13 @@ void Unk_80003CE8::vfunc6(Unk_8003C700* listeners) {  // differs: maxVol/sumVol/
     }
 }
 #else
-INCLUDE_ASM("src/main/tu_3D640", func_8003CF70);
+INCLUDE_ASM("src/main/tu_3D640", update__11SoundSourceP13SoundListener);
 #endif
 
-Unk_80003CE8::~Unk_80003CE8() {
+SoundSource::~SoundSource() {
 }
 
-Unk_80003CE8::Unk_80003CE8() {
+SoundSource::SoundSource() {
     this->outPan = 0.0f;
     this->pos.x = 0.0f;
     this->pos.y = 0.0f;
@@ -226,47 +226,47 @@ Unk_80003CE8::Unk_80003CE8() {
     this->maxDist2 = 1024.0f;
 }
 
-void Unk_80003CE8::func_8003D12C(f32 minDist, f32 maxDist) {
+void SoundSource::setDistances(f32 minDist, f32 maxDist) {
     this->minDist2 = minDist * minDist;
     this->maxDist2 = maxDist * maxDist;
 }
 
-void Unk_80003CE8::func_8003D150(Vec3f* out) {
+void SoundSource::getVelocity(Vec3f* out) {
     out->x = this->vel.x;
     out->y = this->vel.y;
     out->z = this->vel.z;
 }
 
-void Unk_80003CE8::func_8003D16C(Vec3f* vel) {
+void SoundSource::setVelocity(Vec3f* vel) {
     this->vel.x = vel->x;
     this->vel.y = vel->y;
     this->vel.z = vel->z;
 }
 
-void Unk_80003CE8::func_8003D188(Vec3f* out) {
+void SoundSource::getPosition(Vec3f* out) {
     *out = this->pos;
 }
 
-void Unk_80003CE8::func_8003D1A8(Vec3f* pos) {
+void SoundSource::setPosition(Vec3f* pos) {
     this->pos = *pos;
 }
 
-f32 Unk_80003CE8::func_8003D1C8() {
+f32 SoundSource::getOutPan() {
     return this->outPan;
 }
 
-f32 Unk_80003CE8::func_8003D1D4() {
+f32 SoundSource::getOutPitch() {
     return this->outPitch;
 }
 
-f32 Unk_80003CE8::func_8003D1E0() {
+f32 SoundSource::getPitch() {
     return this->pitch;
 }
 
-void Unk_80003CE8::func_8003D1EC(f32 pitch) {
+void SoundSource::setPitch(f32 pitch) {
     this->pitch = pitch;
 }
 
-f32 Unk_80003CE8::func_8003D1F4() {
+f32 SoundSource::getOutVolume() {
     return this->outVolume;
 }

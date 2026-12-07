@@ -2,18 +2,18 @@
 # rodata: 7 labels 800B4910-800B4951
 # data: 5 labels 80127490-801274C0
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_800CE410 | 800CE410 | 0x128 | - | - | tu_8EB0:1 tu_AC440:1 | - | tu_1F7F0 tu_8EB0 tu_94390 tu_B3770 | 2 | -; shared 2 | - | -
-no | func_800CE538 | 800CE538 | 0x220 | - | - | tu_B13E0:1 | - | tu_1F7F0 tu_8EB0 tu_94390 tu_B3770 | 2 | -; shared 2 | - | -
-no | func_800CE758 | 800CE758 | 0x28 | - | - | tu_9FDA0:1 tu_AC440:1 | - | tu_4D370 | 0 | -; shared 1 | - | -
-ro-no ro:order da:- | func_800CE780 | 800CE780 | 0x28 | - | - | tu_9FDA0:1 tu_AC440:1 | - | tu_4C370 | 0 | -; shared 1 | - | -
-no | func_800CE7A8 | 800CE7A8 | 0x74 | - | - | tu_9FDA0:1 tu_AC440:1 tu_CA860:1 tu_E1CC0:1 | - | - | 0 | -; shared 3 | - | -
-no | func_800CE81C | 800CE81C | 0x90 | - | - | tu_85BC0:1 tu_86D20:1 tu_8EB0:1 tu_9FDA0:1 tu_AC440:1 | - | tu_8EB0 tu_8F7D0 | 3: LEVELS\\EASY.UDB || LEVELS\\MEDIUM.UDB || LEVELS\\HARD.UDB | -; shared 1 | - | -
-no | func_800CE8AC | 800CE8AC | 0x8 | - | - | tu_86D20:1 tu_88A80:1 tu_8EB0:1 tu_AC440:1 tu_B13E0:1 tu_FE880:1 | - | - | 0 | - | - | -
-no | _._12Unk_800CE964 | 800CE8B4 | 0x2C | - | - | tu_8EB0:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
-ro-no ro:order da:- | func_800CE8E0 | 800CE8E0 | 0x1C | - | - | tu_8EB0:1 tu_AC440:1 tu_FE880:1 | - | libc | 0 | - | - | 1: tu_B00E0
+START | applyCharacterAnims__12GameSettings | 800CE410 | 0x128 | - | - | tu_8EB0:1 tu_AC440:1 | - | tu_1F7F0 tu_8EB0 tu_94390 tu_B3770 | 2 | -; shared 2 | - | -
+no | blendCharacterAnims__12GameSettings | 800CE538 | 0x220 | - | - | tu_B13E0:1 | - | tu_1F7F0 tu_8EB0 tu_94390 tu_B3770 | 2 | -; shared 2 | - | -
+no | setSfxVolume__12GameSettingsUc | 800CE758 | 0x28 | - | - | tu_9FDA0:1 tu_AC440:1 | - | tu_4D370 | 0 | -; shared 1 | - | -
+ro-no ro:order da:- | setMusicVolume__12GameSettingsUc | 800CE780 | 0x28 | - | - | tu_9FDA0:1 tu_AC440:1 | - | tu_4C370 | 0 | -; shared 1 | - | -
+no | getThrowAngle__12GameSettings | 800CE7A8 | 0x74 | - | - | tu_9FDA0:1 tu_AC440:1 tu_CA860:1 tu_E1CC0:1 | - | - | 0 | -; shared 3 | - | -
+no | setDifficulty__12GameSettingsl | 800CE81C | 0x90 | - | - | tu_85BC0:1 tu_86D20:1 tu_8EB0:1 tu_9FDA0:1 tu_AC440:1 | - | tu_8EB0 tu_8F7D0 | 3: LEVELS\\EASY.UDB || LEVELS\\MEDIUM.UDB || LEVELS\\HARD.UDB | -; shared 1 | - | -
+no | setGirl__12GameSettingsl | 800CE8AC | 0x8 | - | - | tu_86D20:1 tu_88A80:1 tu_8EB0:1 tu_AC440:1 tu_B13E0:1 tu_FE880:1 | - | - | 0 | - | - | -
+no | _._12GameSettings | 800CE8B4 | 0x2C | - | - | tu_8EB0:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
+ro-no ro:order da:- | setName__12GameSettingsPCc | 800CE8E0 | 0x1C | - | - | tu_8EB0:1 tu_AC440:1 tu_FE880:1 | - | libc | 0 | - | - | 1: tu_B00E0
 no | _._12Unk_800CE8FC | 800CE8FC | 0x24 | - | - | - | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
-ro-no ro:order da:- | __12Unk_800CE920 | 800CE920 | 0x24 | - | __12Unk_800CE964 | - | - | - | 0 | - | - | -
-no | func_800CE944 | 800CE944 | 0x20 | - | __12Unk_800CE964 | tu_8EB0:1 | - | - | 0 | - | - | -
-no | __12Unk_800CE964 | 800CE964 | 0xD8 | - | - | tu_8EB0:1 | __12Unk_800CE920 func_800CE944 | - | 1: PLAYER | -; shared 1 | - | -
-no | func_800CEA3C | 800CEA3C | 0x38 | - | - | tu_8EB0:1 tu_98F50:1 tu_AC440:1 | - | - | 0 | D_801274A4 | - | -
-no | func_800CEA74 | 800CEA74 | 0x40 | - | - | tu_98F50:1 tu_A2C70:1 tu_AC440:1 | - | - | 0 | D_801274A4 | - | -
+ro-no ro:order da:- | __12RoundSummary | 800CE920 | 0x24 | - | __12GameSettings | - | - | - | 0 | - | - | -
+no | clear__12RoundSummary | 800CE944 | 0x20 | - | __12GameSettings | tu_8EB0:1 | - | - | 0 | - | - | -
+no | __12GameSettings | 800CE964 | 0xD8 | - | - | tu_8EB0:1 | __12RoundSummary clear__12RoundSummary | - | 1: PLAYER | -; shared 1 | - | -
+no | setCameraZoom__12GameSettingsUcSc | 800CEA3C | 0x38 | - | - | tu_8EB0:1 tu_98F50:1 tu_AC440:1 | - | - | 0 | gLevelZoomOverrides | - | -
+no | getCameraZoom__12GameSettingsSc | 800CEA74 | 0x40 | - | - | tu_98F50:1 tu_A2C70:1 tu_AC440:1 | - | - | 0 | gLevelZoomOverrides | - | -

@@ -27,7 +27,7 @@ enum ParrotToken {
     TOKEN_STRUCT_BASE = 0x17 // user struct IDs are 0x17..0x26
 };
 
-struct ParrotDriver {
+struct GolStreamBufferView {
     /* 0x00 */ u8 pad00[0x18];
     /* 0x18 */ u32 dataStart;
     /* 0x1C */ u32 dataEnd;
@@ -55,7 +55,7 @@ struct GolFileParser : public RomFile {
     /* 0x208 */ u32 structPos;
     /* 0x20C */ u32 structDefs[16][16];
     /* 0x60C */ u32 structLengths[0x10];
-    /* 0x64C */ ParrotDriver* driver;
+    /* 0x64C */ GolStreamBufferView* driver;
 
     GolFileParser();
     virtual ~GolFileParser();
@@ -64,7 +64,7 @@ struct GolFileParser : public RomFile {
     virtual char* getExtension();
     virtual void parseError(s32 code) = 0;
     virtual s32 nextToken();
-    virtual s32 vfunc21(char* name, s32 len) asm("func_800465BC");
+    virtual s32 lookupKeyword(char* name, s32 len);
 
     void init();
     void expectToken(s32 arg1);
@@ -75,15 +75,15 @@ struct GolFileParser : public RomFile {
     const char* errorMessage(s32 code);
     f32 readFloat();
     s32 readInt();
-    u8* func_8004698C() asm("func_8004698C");
+    u8* getString();
     s32 getInt();
     f32 getFloat();
     f32 func_800469AC() asm("func_800469AC");
     s32 pushBack();
     s32 getCurrentType();
     char* getPath();
-    u8* func_800469DC() asm("func_800469DC");
-    u8* func_80046A14() asm("func_80046A14");
+    u8* readString();
+    u8* readName();
     void expectCloseBrace();
     void expectOpenBrace();
     void expectCloseBracket();
@@ -93,7 +93,7 @@ struct GolFileParser : public RomFile {
 
 /* A GolFileParser whose virtuals do nothing (text files, ".txt"); its vtable and implicit
  * destructor are in tu_40CC0, its subclasses' vtables are local copies. */
-class Unk_800400C0 : public GolFileParser {
+class GolTextParser : public GolFileParser {
   public:
     /* 0x650 */ u8 pad650[8];
 
@@ -101,27 +101,27 @@ class Unk_800400C0 : public GolFileParser {
     virtual char* getExtension();
     virtual void parseError(s32 code);
     virtual s32 nextToken();
-    virtual s32 vfunc21(char* name, s32 len) asm("func_800400C8");
+    virtual s32 lookupKeyword(char* name, s32 len);
 };
 
-struct Unk_800052E0_Entry {
+struct GolKeywordParser_Entry {
     /* 0x0 */ s32 length;
     /* 0x4 */ s32 value;
     /* 0x8 */ char* name;
 };
-SIZE_ASSERT(Unk_800052E0_Entry, 0xC);
+SIZE_ASSERT(GolKeywordParser_Entry, 0xC);
 
 /* A parser with a keyword table, indexed by first letter. */
-class Unk_800052E0 : public Unk_800400C0 {
+class GolKeywordParser : public GolTextParser {
   public:
     /* 0x658 */ s32 count;
     /* 0x65C */ u32* alphaIndex;
-    /* 0x660 */ Unk_800052E0_Entry* entries;
+    /* 0x660 */ GolKeywordParser_Entry* entries;
     /* 0x664 */ s32* readyFlag;
     /* 0x668 */ char* lastMatch;
 
-    Unk_800052E0();
-    virtual s32 vfunc21(char* name, s32 len) asm("func_80049F18");
+    GolKeywordParser();
+    virtual s32 lookupKeyword(char* name, s32 len);
 
     void prepare();
     char* getLastMatch();

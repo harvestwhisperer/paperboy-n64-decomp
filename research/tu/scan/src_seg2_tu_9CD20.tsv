@@ -1,6 +1,6 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800D4940	func_800D4940	728					6	0		start
-800D4C18	func_800D4C18	64	0	0	shared _vt.12Unk_800B56C8	-	1	0		no
-800D4C58	func_800D4C58	8	0	0	shared _vt.12Unk_800B56C8	-	1	0		no
-800D4C60	func_800D4C60	8	1	1	shared _vt.12Unk_800B56C8	-	1	0		ro-no
-800D4C68	func_800D4C68		0	0	shared _vt.12Unk_800B56C8	-	1	0		no
+800D4940	processEvents__11CameraInput	728					6	0		start
+800D4C18	updateAnalog__11CameraInputl	64	0	0	shared _vt.11CameraInput	-	1	0		no
+800D4C58	clearState__11CameraInput	8	0	0	shared _vt.11CameraInput	-	1	0		no
+800D4C60	func_800D4C60	8	1	1	shared _vt.11CameraInput	-	1	0		ro-no
+800D4C68	reset__11CameraInput		0	0	shared _vt.11CameraInput	-	1	0		no

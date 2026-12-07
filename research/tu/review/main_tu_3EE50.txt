@@ -2,25 +2,25 @@
 # rodata: 6 labels 80003F90-80004090
 # data: 1 labels 80074130-80074140
 # table D_80003FA0 (tu_3EE50, 16 ptrs): func_8003E924  + elsewhere tu_43DD0:9 tu_49630:6
-# table _vt.12Unk_80004028 (tu_3EE50, 10 ptrs): _._12Unk_80004028 func_8003E788 func_8003E73C func_8003E64C func_8003E584 func_8003E578 func_8003E4C8 func_8003E440 func_8003E438 func_8003E40C
+# table _vt.7MusSong (tu_3EE50, 10 ptrs): _._7MusSong play__7MusSongl stop__7MusSong pause__7MusSong resume__7MusSong isPlaying__7MusSong setVolume__7MusSongf setPan__7MusSongf func_8003E438 setTempo__7MusSongUs
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_8003E250 | 8003E250 | 0x1BC | - | - | tu_3E8E0:1 | - | _op_vnew libc tu_43DD0 tu_49630 tu_4BF70 | 3: .bin | D_80074130 | - | -
-no | func_8003E40C | 8003E40C | 0x20 | - | - | tbl:_vt.12Unk_80004028 | - | player | 0 | - | - | -
-no | func_8003E42C | 8003E42C | 0xC | - | - | tu_7FE0:1 | - | - | 0 | D_80074130 | - | -
-no | func_8003E438 | 8003E438 | 0x8 | - | - | tbl:_vt.12Unk_80004028 | - | - | 0 | - | - | -
-ro-no ro:shared D_80003FA0 da:- | func_8003E440 | 8003E440 | 0x88 | - | - | tbl:_vt.12Unk_80004028 | - | player | 1 | - | - | -
-no | func_8003E4C8 | 8003E4C8 | 0xB0 | - | - | tbl:_vt.12Unk_80004028 | - | player | 1 | - | - | -
-no | func_8003E578 | 8003E578 | 0xC | - | - | tbl:_vt.12Unk_80004028 | - | - | 0 | - | - | -
-no | func_8003E584 | 8003E584 | 0xC8 | - | - | tbl:_vt.12Unk_80004028 | - | player tu_3DE40 | 0 | - | - | -
-no | func_8003E64C | 8003E64C | 0xF0 | - | - | tbl:_vt.12Unk_80004028 | - | player tu_3DE40 | 0 | - | - | -
-no | func_8003E73C | 8003E73C | 0x4C | - | - | tbl:_vt.12Unk_80004028 | - | player | 0 | - | - | -
-no | func_8003E788 | 8003E788 | 0xA8 | - | - | tbl:_vt.12Unk_80004028 | - | player | 0 | - | - | -
-ro-no ro:shared D_80003FA0 da:- | func_8003E830 | 8003E830 | 0x74 | - | _._12Unk_80004028 | tu_3E8E0:1 | - | _op_vdel player | 0 | - | - | -
-no | _._12Unk_80004028 | 8003E8A4 | 0x48 | - | - | tbl:_vt.12Unk_80004028 | func_8003E830 | tu_3D370 | 1 | - | - | -
-no | __12Unk_80004028 | 8003E8EC | 0x38 | - | - | tu_3E8E0:1 | - | - | 1 | - | - | -
+START | load__7MusSongPCc | 8003E250 | 0x1BC | - | - | tu_3E8E0:1 | - | _op_vnew libc tu_43DD0 tu_49630 tu_4BF70 | 3: .bin | gSongHeapId | - | -
+no | setTempo__7MusSongUs | 8003E40C | 0x20 | - | - | tbl:_vt.7MusSong | - | player | 0 | - | - | -
+no | MusSong_SetHeapId | 8003E42C | 0xC | - | - | tu_7FE0:1 | - | - | 0 | gSongHeapId | - | -
+no | func_8003E438 | 8003E438 | 0x8 | - | - | tbl:_vt.7MusSong | - | - | 0 | - | - | -
+ro-no ro:shared D_80003FA0 da:- | setPan__7MusSongf | 8003E440 | 0x88 | - | - | tbl:_vt.7MusSong | - | player | 1 | - | - | -
+no | setVolume__7MusSongf | 8003E4C8 | 0xB0 | - | - | tbl:_vt.7MusSong | - | player | 1 | - | - | -
+no | isPlaying__7MusSong | 8003E578 | 0xC | - | - | tbl:_vt.7MusSong | - | - | 0 | - | - | -
+no | resume__7MusSong | 8003E584 | 0xC8 | - | - | tbl:_vt.7MusSong | - | player tu_3DE40 | 0 | - | - | -
+no | pause__7MusSong | 8003E64C | 0xF0 | - | - | tbl:_vt.7MusSong | - | player tu_3DE40 | 0 | - | - | -
+no | stop__7MusSong | 8003E73C | 0x4C | - | - | tbl:_vt.7MusSong | - | player | 0 | - | - | -
+no | play__7MusSongl | 8003E788 | 0xA8 | - | - | tbl:_vt.7MusSong | - | player | 0 | - | - | -
+ro-no ro:shared D_80003FA0 da:- | unload__7MusSong | 8003E830 | 0x74 | - | _._7MusSong | tu_3E8E0:1 | - | _op_vdel player | 0 | - | - | -
+no | _._7MusSong | 8003E8A4 | 0x48 | - | - | tbl:_vt.7MusSong | unload__7MusSong | tu_3D370 | 1 | - | - | -
+no | __7MusSong | 8003E8EC | 0x38 | - | - | tu_3E8E0:1 | - | - | 1 | - | - | -
 no | func_8003E924 | 8003E924 | 0x1C | - | - | tbl:D_80003FA0 | - | tu_49630 | 0 | - | - | 7: tu_1BE30 tu_3DE40 tu_3E8E0 tu_3F820 tu_465A0 tu_8EB0
-open ro:- da:- | func_8003E940 | 8003E940 | 0xC | - | - | - | - | - | 0 | - | - | 17: player tu_10FA40 tu_16970 tu_17440 tu_21B40 tu_27750
-no | func_8003E94C | 8003E94C | 0xC | - | - | - | - | - | 0 | - | - | -
-no | func_8003E958 | 8003E958 | 0x8 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_8003E960 | 8003E960 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | func_8003E968 | 8003E968 | 0xC | - | - | - | - | - | 0 | - | - | 19: tu_108960 tu_10B520 tu_16970 tu_17440 tu_25B30 tu_27750
+open ro:- da:- | getOwner__7MusSong | 8003E940 | 0xC | - | - | - | - | - | 0 | - | - | 17: player tu_10FA40 tu_16970 tu_17440 tu_21B40 tu_27750
+no | isLoaded__7MusSong | 8003E94C | 0xC | - | - | - | - | - | 0 | - | - | -
+no | setOwner__7MusSongP12MusMusicBank | 8003E958 | 0x8 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | setNext__7MusSongP7MusSong | 8003E960 | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | getNext__7MusSong | 8003E968 | 0xC | - | - | - | - | - | 0 | - | - | 19: tu_108960 tu_10B520 tu_16970 tu_17440 tu_25B30 tu_27750

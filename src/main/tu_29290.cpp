@@ -2,21 +2,21 @@
 #include "types/gol_bin_parser.h"
 #include "types/gol_img_file.h"
 #include "types/render/gol_render_device.h"
-#pragma implementation "unk_800023D0.h"
-#include "types/unk_800023D0.h"
-#include "types/unk_800400C0.h"
+#pragma implementation "gol_texture_set.h"
+#include "types/gol_texture_set.h"
+#include "types/gol_text_parser.h"
 #include "src/main/tu_29290.h"
 #include "src/main/tu_18120.h"
 #include "src/main/tu_7FE0.h"
 
-s32 D_80070B80 = 1;
+s32 gTextureSetLoadImages = 1;
 
-void Unk_800023D0::vfunc8(GolRenderDevice* device, const char* name, s32 useBinaryParser) {
+void GolTextureSet::load(GolRenderDevice* device, const char* name, s32 useBinaryParser) {
     if (this->device) {
-        this->vfunc3();
+        this->clear();
     }
     this->device = device;
-    device->func_8002668C(this);
+    device->addTextureSet(this);
     this->source = NULL;
 
     GolFileParser* file;
@@ -26,7 +26,7 @@ void Unk_800023D0::vfunc8(GolRenderDevice* device, const char* name, s32 useBina
             __assert("", NULL, 0, NULL);
         file->setExtension(".tdb");
     } else {
-        file = new Unk_80002320();
+        file = new GolTextureSetParser();
         if (!file)
             __assert("", NULL, 0, NULL);
     }
@@ -36,20 +36,20 @@ void Unk_800023D0::vfunc8(GolRenderDevice* device, const char* name, s32 useBina
     if ((this->count = file->beginArray()) == 0) {
         file->close();
     } else {
-        this->GolNameTable::vfunc2(this->count);
-        this->vfunc6();
+        this->GolNameTable::init(this->count);
+        this->allocTextures();
         for (u32 i = 0; i < this->count; i++) {
-            GolTexture_Track texName;
+            GolResourceName texName;
             ColorRGBA color;
             u16 flags;
             s32 unk34;
             s32 token;
 
             file->expectToken(0x27);
-            GolTexture* tex = this->vfunc11(i);
+            GolTexture* tex = this->getTexture(i);
             file->nextToken();
             strncpy((char*)texName.data, (char*)file->stringValue, sizeof(texName));
-            if (this->device->func_800265CC((char*)texName.data) != NULL) {
+            if (this->device->findTexture((char*)texName.data) != NULL) {
                 texName.data[0] = 0;
             } else {
                 this->addName((char*)texName.data, tex);
@@ -102,27 +102,27 @@ void Unk_800023D0::vfunc8(GolRenderDevice* device, const char* name, s32 useBina
         }
         file->expectToken(TOKEN_CLOSE_BRACE);
         file->close();
-        if (D_80070B80) {
-            this->func_80028A38();
+        if (gTextureSetLoadImages) {
+            this->loadImages();
         }
     }
     delete file;
 }
 
-void Unk_800023D0::func_80028A38() {
-    GolTexture_Track texName;
+void GolTextureSet::loadImages() {
+    GolResourceName texName;
     char path[9];
-    Unk_80028A38_Info info;
+    GolTextureSource_Info info;
     GolSurfaceFormat format;
     u32 i = 0;
 
     if (this->source != NULL) {
         for (; i < this->count; i++) {
-            GolTexture* tex = this->vfunc11(i);
+            GolTexture* tex = this->getTexture(i);
             if (tex->unk22 & 1) {
                 continue;
             }
-            this->source->vfunc1(i, &info);
+            this->source->getInfo(i, &info);
             u16 flags = info.flags;
             if (this->device->vfunc68()) {
                 flags |= 0x40;
@@ -136,13 +136,13 @@ void Unk_800023D0::func_80028A38() {
             tex->unk30 = info.color;
             tex->unk30.a = 0;
             tex->flags |= 0x800;
-            this->device->vfunc4(&info.format, &format, tex->flags & 0x20);
-            this->vfunc7(i, &format, info.width, info.height);
-            this->source->vfunc2(i, 0, tex);
+            this->device->findFormat(&info.format, &format, tex->flags & 0x20);
+            this->createTexture(i, &format, info.width, info.height);
+            this->source->readImage(i, 0, tex);
         }
     } else {
         for (; i < this->count; i++) {
-            GolTexture* tex = this->vfunc11(i);
+            GolTexture* tex = this->getTexture(i);
             if (tex->unk22 & 1) {
                 continue;
             }
@@ -155,68 +155,68 @@ void Unk_800023D0::func_80028A38() {
 
             GolImgFile* img;
             if (tex->flags & 8) {
-                img = &D_8006F630;
+                img = &gBmpReader;
             } else {
-                img = &D_80070508;
+                img = &gTgaReader;
             }
-            img->vfunc3(path);
-            tex->vfunc16(this->device, img);
-            img->vfunc4();
+            img->open(path);
+            tex->loadImage(this->device, img);
+            img->close();
         }
     }
 }
 
-void func_80028CE8(s32 value) {
-    D_80070B80 = value;
+void TextureSet_SetLoadImages(s32 value) {
+    gTextureSetLoadImages = value;
 }
 
-void Unk_800023D0::vfunc5() {
+void GolTextureSet::restore() {
 }
 
-void Unk_800023D0::vfunc4() {
+void GolTextureSet::release() {
 }
 
-void Unk_800023D0::vfunc3() {
+void GolTextureSet::clear() {
     this->count = 0;
     if (this->device != NULL) {
-        this->device->func_80026630(this);
+        this->device->removeTextureSet(this);
         this->device = NULL;
     }
     if (this->entries != NULL) {
-        this->GolNameTable::vfunc3();
+        this->GolNameTable::clear();
     }
 }
 
-void Unk_800023D0::vfunc10(GolRenderDevice* device, u32 count) {
+void GolTextureSet::setup(GolRenderDevice* device, u32 count) {
     if (this->device) {
-        this->vfunc3();
+        this->clear();
     }
     this->device = device;
-    device->func_8002668C(this);
+    device->addTextureSet(this);
     this->count = count;
-    this->GolNameTable::vfunc2(count);
-    this->vfunc6();
+    this->GolNameTable::init(count);
+    this->allocTextures();
 }
 
-void Unk_800023D0::vfunc9(GolRenderDevice* device, Unk_80028A38* source, u32 count) {
+void GolTextureSet::loadFromSource(GolRenderDevice* device, GolTextureSource* source, u32 count) {
     if (this->device) {
-        this->vfunc3();
+        this->clear();
     }
     this->device = device;
-    device->func_8002668C(this);
+    device->addTextureSet(this);
     this->source = source;
     this->count = count;
-    this->vfunc6();
-    if (D_80070B80) {
-        this->func_80028A38();
+    this->allocTextures();
+    if (gTextureSetLoadImages) {
+        this->loadImages();
     }
 }
 
-Unk_800023D0::~Unk_800023D0() {
-    this->vfunc3();
+GolTextureSet::~GolTextureSet() {
+    this->clear();
 }
 
-Unk_800023D0::Unk_800023D0() {
+GolTextureSet::GolTextureSet() {
     this->device = NULL;
     this->next = NULL;
     this->source = NULL;

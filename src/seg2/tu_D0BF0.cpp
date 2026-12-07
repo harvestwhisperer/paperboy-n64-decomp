@@ -1,12 +1,12 @@
 #include "common.h"
 #include "ultra_gu.h"
-#pragma implementation "unk_800BB328.h"
-#include "types/unk_800BB328.h"
-#include "types/unk_800B9300.h"
-#include "types/unk_800C87D8.h"
-#include "types/unk_800BC580.h"
+#pragma implementation "chase_motion.h"
+#include "types/chase_motion.h"
+#include "types/scripted_object.h"
+#include "types/track_obj.h"
+#include "types/world_object.h"
 #include "types/gol_world_entity.h"
-#include "types/unk_80111504.h"
+#include "types/collision_manager.h"
 #include "src/seg2/tu_D9810.h"
 #include "src/main/tu_E2C0.h"
 
@@ -14,7 +14,7 @@
 // Steers the object: toward its target (away for kind 0x31) at a turn rate from key 0x33,
 // around the nearest object in the way (not for kind 0x33); on the ground it slides along the
 // ground's normal at the speed of key 0x32, else it falls. Reaching the target sends key 0x3D.
-void Unk_800BB328::vfunc4(s32 dt) {  // differs: unverified draft
+void ChaseMotion::update(s32 dt) {  // differs: unverified draft
     Vec3f pos;
     Vec3f targetPos;
     Vec3f dir;
@@ -42,36 +42,36 @@ void Unk_800BB328::vfunc4(s32 dt) {  // differs: unverified draft
     f32 weight;
     f32 blend;
     f32 accel;
-    Unk_800B9300* target;
-    Unk_800B8BC8* near;
+    ScriptedObject* target;
+    GameObject* near;
 
     worldUp.x = 0.0f;
     worldUp.y = 0.0f;
     worldUp.z = 1.0f;
     t = dt * 0.001f;
     speed = 0.0f;
-    if (obj->func_80101078(0x33)) {
-        turnRate = obj->func_80100FF0(0x33) * 0.25f;
+    if (obj->hasVar(0x33)) {
+        turnRate = obj->getVar(0x33) * 0.25f;
     }
     pos = obj->pos;
     pos.z -= height;
-    obj->vfunc30(&dir, &up);
+    obj->getOrientation(&dir, &up);
     side.x = dir.y * up.z - dir.z * up.y;
     side.y = dir.z * up.x - dir.x * up.z;
     side.z = dir.x * up.y - dir.y * up.x;
-    obj->vfunc33(&vel, &speed);
-    obj->func_800FA30C(&center);
-    radius = obj->func_800FA2E8();
+    obj->getMotion(&vel, &speed);
+    obj->getObjectCenter(&center);
+    radius = obj->getBoundRadius();
     obj->obj->obj->getExtents(&extents);
     if (extents.x > 0.0f) {
         reach = extents.x * 2.125f;
     } else {
         reach = radius * 1.5f;
     }
-    obj->func_80100BB4(&targetPos);
-    target = obj->func_80100AEC();
+    obj->getTargetPos(&targetPos);
+    target = obj->getTargetObject();
     if (target != NULL) {
-        targetRadius = target->func_801223AC();
+        targetRadius = target->getRadius();
     }
     if (kind == 0x31) {
         want.x = pos.x - targetPos.x;
@@ -98,18 +98,18 @@ void Unk_800BB328::vfunc4(s32 dt) {  // differs: unverified draft
             probePos.x = center.x + other.x;
             probePos.y = center.y + other.y;
             probePos.z = center.z + other.z;
-            near = D_80129040->table.func_800EEBC4(&probePos, reach, obj);
+            near = gCollisionManager->table.findTouching(&probePos, reach, obj);
             if (near != NULL && near != target) {
                 f32 dist;
                 f32 ratio;
 
-                near->func_800FA30C(&other);
+                near->getObjectCenter(&other);
                 diff.x = probePos.x - other.x;
                 diff.y = probePos.y - other.y;
                 diff.z = probePos.z - other.z;
                 dist = sqrtf(diff.x * diff.x + diff.y * diff.y + diff.z * diff.z);
                 want = side;
-                ratio = dist / (reach + near->func_800FA2E8());
+                ratio = dist / (reach + near->getBoundRadius());
                 weight = 1.0f - ratio * ratio * ratio;
                 if (want.x * diff.x + want.y * diff.y + want.z * diff.z < flat.z) {
                     want.x = -want.x;
@@ -142,16 +142,16 @@ void Unk_800BB328::vfunc4(s32 dt) {  // differs: unverified draft
         vec3_normalize(&side, &side);
     }
     probe.pos = pos;
-    D_80129040->unk0.func_800EF510(&probe);
-    if (pos.z < probe.ground.z || obj->func_800F9850()) {
+    gCollisionManager->unk0.followGround(&probe);
+    if (pos.z < probe.ground.z || obj->followsGround()) {
         f32 target_speed;
         f32 rate = 5.0f;
 
         pos = probe.ground;
         up = probe.normal;
-        target_speed = obj->func_80100FF0(0x32);
-        if (obj->func_80101078(0x3D)) {
-            rate = obj->func_80100FF0(0x3D);
+        target_speed = obj->getVar(0x32);
+        if (obj->hasVar(0x3D)) {
+            rate = obj->getVar(0x3D);
         }
         speed += (target_speed - speed) * rate * t * 0.125f;
         if (worldUp.x * up.x + worldUp.y * up.y + worldUp.z * up.z < 0.5) {
@@ -206,50 +206,50 @@ void Unk_800BB328::vfunc4(s32 dt) {  // differs: unverified draft
     pos.x += step.x;
     pos.y += step.y;
     pos.z += step.z;
-    obj->vfunc34(&vel, speed);
-    if (obj->func_800F9820()) {
+    obj->setMotion(&vel, speed);
+    if (obj->staysUpright()) {
         up.y = 0.0f;
         up.x = 0.0f;
         up.z = 1.0f;
     }
-    obj->vfunc31(&dir, &up);
+    obj->turnTo(&dir, &up);
     pos.z += height;
-    obj->vfunc32(&pos, 1);
+    obj->moveTo(&pos, 1);
     if (reached) {
-        obj->func_800FB8D0(0x3D);
+        obj->handleEvent(0x3D);
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_D0BF0", func_80108810);
+INCLUDE_ASM("src/seg2/tu_D0BF0", update__11ChaseMotionl);
 #endif
 
 // The inline tail, emitted after the vtable in reverse order.
-inline void Unk_800BB328::vfunc2(Unk_800BB200_Arg arg) {
+inline void ChaseMotion::setParam(MotionState_Arg arg) {
     unkC = arg.p;
 }
 
 // Clears the probe; the height above the ground is key 0x28, if the object has it.
-inline void Unk_800BB328::vfunc3() {
-    probe.func_800EFE30();
-    if (obj->func_80101078(0x28)) {
-        height = obj->func_80100FF0(0x28);
+inline void ChaseMotion::begin() {
+    probe.reset();
+    if (obj->hasVar(0x28)) {
+        height = obj->getVar(0x28);
     } else {
         height = 0.0f;
     }
 }
 
-inline Unk_800BB328::Unk_800BB328() {
+inline ChaseMotion::ChaseMotion() {
     kind = 0x32;
     obj = NULL;
 }
 
-inline Unk_800BB328::~Unk_800BB328() {
+inline ChaseMotion::~ChaseMotion() {
 }
 
-inline Unk_80109328::Unk_80109328() {
+inline ChaseDumbMotion::ChaseDumbMotion() {
     kind = 0x33;
     obj = NULL;
 }
 
-inline Unk_80109328::~Unk_80109328() {
+inline ChaseDumbMotion::~ChaseDumbMotion() {
 }

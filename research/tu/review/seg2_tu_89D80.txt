@@ -1,10 +1,10 @@
 # src/seg2/tu_89D80  us rom 89D80-8A294  vram 800C19A0-800C1EB4  6 functions
 # rodata: 11 labels 800B1D70-800B1E20
-# table _vt.12Unk_800B1DD0 (tu_89D80, 8 ptrs): _._12Unk_800B1DD0 func_800C19A0 func_800C1D4C func_800C1D28 func_800C1D30  + elsewhere tu_885D0:3
+# table _vt.13FrontEndState (tu_89D80, 8 ptrs): _._13FrontEndState enter__13FrontEndState exit__13FrontEndState draw__13FrontEndState update__13FrontEndStatel  + elsewhere tu_885D0:3
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_800C19A0 | 800C19A0 | 0x388 | - | - | tbl:_vt.12Unk_800B1DD0 | - | tu_4BF70 tu_885D0 tu_8EB0 tu_90C10 tu_94390 tu_97030 tu_98090 tu_9D0B0 tu_9FDA0 tu_A2C70 tu_A80B0 tu_AC370 tu_AC440 tu_DBE20 tu_DD50 | 10: UI.LDB || UI.LDF || SBTY || LIC0 || TOP || GMWM | -; shared 10 | - | -
-no | func_800C1D28 | 800C1D28 | 0x8 | - | - | tbl:_vt.12Unk_800B1DD0 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_800B1DD0 da:- | func_800C1D30 | 800C1D30 | 0x1C | - | - | tbl:_vt.12Unk_800B1DD0 | - | tu_885D0 | 0 | - | - | 3: tu_89A50 tu_8A2A0 tu_8A720
-no | func_800C1D4C | 800C1D4C | 0xF0 | - | - | tbl:_vt.12Unk_800B1DD0 | - | tu_885D0 tu_94390 tu_98090 tu_9D0B0 tu_9FDA0 tu_A2C70 tu_AC370 tu_DBE20 | 0 | -; shared 1 | - | -
-no | _._12Unk_800B1DD0 | 800C1E3C | 0x24 | - | - | tbl:_vt.12Unk_800B1DD0 | - | tu_885D0 | 1 | - | - | -
-ro-no ro:shared _vt.12Unk_800B1DD0 da:- | __12Unk_800B1DD0 | 800C1E60 | 0x54 | - | - | tu_88330:1 | - | tu_885D0 | 1 | - | - | -
+START | enter__13FrontEndState | 800C19A0 | 0x388 | - | - | tbl:_vt.13FrontEndState | - | tu_4BF70 tu_885D0 tu_8EB0 tu_90C10 tu_94390 tu_97030 tu_98090 tu_9D0B0 tu_9FDA0 tu_A2C70 tu_A80B0 tu_AC370 tu_AC440 tu_DBE20 tu_DD50 | 10: UI.LDB || UI.LDF || SBTY || LIC0 || TOP || GMWM | -; shared 10 | - | -
+no | draw__13FrontEndState | 800C1D28 | 0x8 | - | - | tbl:_vt.13FrontEndState | - | - | 0 | - | - | -
+ro-no ro:shared _vt.13FrontEndState da:- | update__13FrontEndStatel | 800C1D30 | 0x1C | - | - | tbl:_vt.13FrontEndState | - | tu_885D0 | 0 | - | - | 3: tu_89A50 tu_8A2A0 tu_8A720
+no | exit__13FrontEndState | 800C1D4C | 0xF0 | - | - | tbl:_vt.13FrontEndState | - | tu_885D0 tu_94390 tu_98090 tu_9D0B0 tu_9FDA0 tu_A2C70 tu_AC370 tu_DBE20 | 0 | -; shared 1 | - | -
+no | _._13FrontEndState | 800C1E3C | 0x24 | - | - | tbl:_vt.13FrontEndState | - | tu_885D0 | 1 | - | - | -
+ro-no ro:shared _vt.13FrontEndState da:- | __13FrontEndState | 800C1E60 | 0x54 | - | - | tu_88330:1 | - | tu_885D0 | 1 | - | - | -

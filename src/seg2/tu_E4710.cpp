@@ -1,11 +1,11 @@
 #include "common.h"
-#include "types/unk_8011C34C.h"
+#include "types/trail_effect_record.h"
 
 
-Unk_8011C34C::~Unk_8011C34C() {
+TrailEffectRecord::~TrailEffectRecord() {
 }
 
-Unk_8011C34C::Unk_8011C34C() {
+TrailEffectRecord::TrailEffectRecord() {
     u32 i;
 
     unk28 = 3;

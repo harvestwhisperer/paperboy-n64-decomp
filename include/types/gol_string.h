@@ -10,22 +10,22 @@ class GolString {
     /* 0x6 */ u16 unk6;
     /* 0x8 */ u16 length;
 
-    s32 func_800100C0() asm("func_800100C0");
-    void func_80010118(u8* dst) asm("func_80010118");
-    void func_800101A4(u8* dst) asm("func_800101A4");
+    s32 countLines();
+    void copyLineToName8(u8* dst);
+    void copyLineToAscii(u8* dst);
     void func_800101F0() asm("func_800101F0");
-    s32 func_800101F8(u16* src) asm("func_800101F8");
-    s32 func_80010280(GolString* src) asm("func_80010280");
-    s32 func_800102FC(u16* src) asm("func_800102FC");
-    s32 func_80010374(GolString* src) asm("func_80010374");
-    s32 func_800103F0(u16* src) asm("func_800103F0");
-    s32 func_800104B8(GolString* src) asm("func_800104B8");
-    void func_80010564() asm("func_80010564");
-    void func_800105E0() asm("func_800105E0");
-    void func_80010640() asm("func_80010640");
-    s32 func_80010680(GolString* src) asm("func_80010680");
-    s32 func_800106BC(u16* d, u16 cap) asm("func_800106BC");
-    u16* func_8001075C(s32 index) asm("func_8001075C");
+    s32 copyFrom(u16* src);
+    s32 copyFromString(GolString* src);
+    s32 equals(u16* src);
+    s32 equalsString(GolString* src);
+    s32 append(u16* src);
+    s32 appendString(GolString* src);
+    void nextLine();
+    void firstLine();
+    void selectAll();
+    s32 attach(GolString* src);
+    s32 attachBuffer(u16* d, u16 cap);
+    u16* charAt(s32 index);
     ~GolString();
     GolString();
 

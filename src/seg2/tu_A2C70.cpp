@@ -1,19 +1,19 @@
 #include "common.h"
 #include "types/game.h"
-#include "types/unk_800B6950.h"
-#include "types/unk_800B7570.h"
-#include "types/unk_800B4860.h"
-#include "types/unk_800CC5A0.h"
-#include "types/unk_800D5E54.h"
-#include "types/unk_800DC554.h"
-#include "types/unk_800E4044.h"
-#include "types/unk_800F79A8.h"
-#include "types/unk_800BC3F0.h"
-#include "types/unk_800C87D8.h"
-#include "types/unk_8012C2B0.h"
-#include "types/unk_8012AF28.h"
-#include "types/unk_8012B5E8.h"
-#include "types/unk_8012B938.h"
+#include "types/ui_manager.h"
+#include "types/ui_element.h"
+#include "types/level_table.h"
+#include "types/object_name_table.h"
+#include "types/input_router.h"
+#include "types/round_hud.h"
+#include "types/screen_table.h"
+#include "types/route.h"
+#include "types/world_object_factory.h"
+#include "types/track_obj.h"
+#include "types/ui_round_results.h"
+#include "types/ui_scroll_list.h"
+#include "types/ui_level_intro.h"
+#include "types/ui_title_screen.h"
 #include "src/main/tu_8660.h"
 #include "src/seg2/tu_94390.h"
 #include "src/seg2/tu_94AA0.h"
@@ -25,13 +25,13 @@
 #include "src/seg2/tu_BCAA0.h"
 #include "src/seg2/tu_CA860.h"
 #include "src/seg3/tu_102110.h"
-#include "types/unk_8012A510.h"
-#include "types/unk_8012A208.h"
-#include "types/unk_800BC3F0.h"
-#include "types/unk_800F1B78.h"
-#include "types/unk_8012A7B8.h"
-#include "types/unk_8012C538.h"
-#include "types/unk_8012AC58.h"
+#include "types/menu_name_entry.h"
+#include "types/menu_text_scroller.h"
+#include "types/world_object_factory.h"
+#include "types/object_record.h"
+#include "types/sound_menu_slider.h"
+#include "types/ui_vertical_slider.h"
+#include "types/level_sign.h"
 
 INCLUDE_RODATA("src/seg2/tu_A2C70", D_800B6190);
 
@@ -51,45 +51,45 @@ INCLUDE_RODATA("src/seg2/tu_A2C70", D_800B61C0);
 
 INCLUDE_RODATA("src/seg2/tu_A2C70", D_800B61C8);
 
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DA890);
+INCLUDE_ASM("src/seg2/tu_A2C70", draw__8RoundHud);
 
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DAC04);
+INCLUDE_ASM("src/seg2/tu_A2C70", updateTimeWarning__8RoundHud);
 
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DACD0);
+INCLUDE_ASM("src/seg2/tu_A2C70", drawTime__8RoundHudP12TextRendererP12Unk_800C3A18);
 
 INCLUDE_RODATA("src/seg2/tu_A2C70", D_800B6240);
 
 INCLUDE_RODATA("src/seg2/tu_A2C70", D_800B6318);
 
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DAEC8);
+INCLUDE_ASM("src/seg2/tu_A2C70", drawCrashQuip__8RoundHudP12TextRendererP15ObjectNameTable);
 
 INCLUDE_RODATA("src/seg2/tu_A2C70", D_800B6330);
 
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DB02C);
+INCLUDE_ASM("src/seg2/tu_A2C70", drawScore__8RoundHudP12TextRendererP15ObjectNameTable);
 
 INCLUDE_RODATA("src/seg2/tu_A2C70", D_800B63DC);
 
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DB6E0);
+INCLUDE_ASM("src/seg2/tu_A2C70", drawPapers__8RoundHudP12TextRendererP15ObjectNameTable);
 
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DB87C);
+INCLUDE_ASM("src/seg2/tu_A2C70", drawPowerUp__8RoundHudP15ObjectNameTable);
 
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DBCCC);
+INCLUDE_ASM("src/seg2/tu_A2C70", drawBonusIcons__8RoundHudP15ObjectNameTableP9UiManager);
 
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DBE1C);
+INCLUDE_ASM("src/seg2/tu_A2C70", setBar__8RoundHudScScPCc);
 
-void Unk_800DC554::func_800DBFD0() {
+void RoundHud::flashHighlight() {
     unk0 = 15;
 }
 
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DBFDC);
+INCLUDE_ASM("src/seg2/tu_A2C70", resetBar);
 
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DC024);
+INCLUDE_ASM("src/seg2/tu_A2C70", drawCountdown__8RoundHudP12TextRendererP15ObjectNameTableP9UiManager);
 
-void Unk_800DC554::func_800DC160() {
+void RoundHud::func_800DC160() {
 }
 
 // Writes `n` as tally marks: n % 10 '+', then n / 10 '*'.
-void Unk_800DC554::func_800DC168(u8 n, char* out) {
+void RoundHud::formatTally(u8 n, char* out) {
     if (n != 0) {
         u8 tens = n / 10;
         u8 ones = n % 10;
@@ -104,23 +104,23 @@ void Unk_800DC554::func_800DC168(u8 n, char* out) {
     }
 }
 
-void Unk_800DC554::func_800DC1EC() {
+void RoundHud::func_800DC1EC() {
 }
 
-void Unk_800DC554::func_800DC1F4() {
+void RoundHud::release() {
 }
 
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DC1FC);
+INCLUDE_ASM("src/seg2/tu_A2C70", drawMiniMap__8RoundHud);
 
-void Unk_800DC554::func_800DC22C() {
-    if (D_80128010->unkC4 != 0) {
-        D_801282B0->func_800DFE00();
+void RoundHud::drawMapScreen() {
+    if (gUiManager->unkC4 != 0) {
+        gRouteMap->drawMap();
     }
 }
 
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DC260);
+INCLUDE_ASM("src/seg2/tu_A2C70", drawScoreNote__8RoundHudP12TextRendererP15ObjectNameTableP9UiManager);
 
-void Unk_800DC554::func_800DC324() {
+void RoundHud::offsetPowerUpIcon() {
     unk34 = -5.0f;
     unk38 = -8.0f;
 }
@@ -128,9 +128,9 @@ void Unk_800DC554::func_800DC324() {
 // Places the "SUB" text by the level's kind.
 #ifdef NON_MATCHING
 // differs: the else value is loaded before the test instead of in its own branch
-void Unk_800DC554::func_800DC340() {
+void RoundHud::offsetSubText() {
     f32 x;
-    if (D_80127330->levels[D_8006AB10->unkE4]->unk24 == 1) {
+    if (gLevelTable->levels[gGameSubContext->unkE4]->unk24 == 1) {
         x = 12.0f;
     } else {
         x = -1.0f;
@@ -139,41 +139,41 @@ void Unk_800DC554::func_800DC340() {
     unk30 = -12.0f;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DC340);
+INCLUDE_ASM("src/seg2/tu_A2C70", offsetSubText__8RoundHud);
 #endif
 
-void Unk_800DC554::func_800DC3A0() {
+void RoundHud::offsetScoreText() {
     unk24 = -1.0f;
     unk28 = -12.0f;
 }
 
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DC3BC);
+INCLUDE_ASM("src/seg2/tu_A2C70", drawCameraMode__8RoundHud);
 
 #ifdef NON_MATCHING
 // differs: matches; its names are the literals at the head of .rodata (a header inline's), which asm keeps there
-void Unk_800DC554::func_800DC418() {
-    Unk_800CC5A0* names = D_80127310;
-    dumy = names->func_800CC3B8("DUMY");
-    puf = names->func_800CC3B8("PUF");
-    ihlt = names->func_800CC3B8("IHLT");
-    ibos = names->func_800CC3B8("IBOS");
-    sub = names->func_800CC3B8("SUB");
-    scor = names->func_800CC3B8("SCOR");
-    time = names->func_800CC3B8("TIME");
+void RoundHud::findElements() {
+    ObjectNameTable* names = gObjectNameTable;
+    dumy = names->find("DUMY");
+    puf = names->find("PUF");
+    ihlt = names->find("IHLT");
+    ibos = names->find("IBOS");
+    sub = names->find("SUB");
+    scor = names->find("SCOR");
+    time = names->find("TIME");
 }
 #else
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DC418);
+INCLUDE_ASM("src/seg2/tu_A2C70", findElements__8RoundHud);
 #endif
 
-void Unk_800DC554::func_800DC4D4() {
-    unk20 = D_80127330->func_800CD8D0();
+void RoundHud::initHouseCount() {
+    unk20 = gLevelTable->calcRemaining();
 }
 
-void Unk_800DC554::func_800DC508() {
+void RoundHud::pulseIbos() {
     unk10 = 1.0f;
 }
 
-void Unk_800DC554::func_800DC518() {
+void RoundHud::pulseIhlt() {
     unkC = 1.0f;
 }
 
@@ -198,12 +198,12 @@ INCLUDE_RODATA("src/seg2/tu_A2C70", D_800B67C0);
 
 #endif
 
-Unk_800DC554::~Unk_800DC554() {
-    D_80127AD0 = NULL;
+RoundHud::~RoundHud() {
+    gRoundHud = NULL;
 }
 
-Unk_800DC554::Unk_800DC554() {
-    D_80127AD0 = this;
+RoundHud::RoundHud() {
+    gRoundHud = this;
     unk0 = 0;
     unk4 = 0;
     powerUp = 0;
@@ -229,55 +229,55 @@ Unk_800DC554::Unk_800DC554() {
     dumy = NULL;
 }
 
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DC5C0);
+INCLUDE_ASM("src/seg2/tu_A2C70", draw__9UiManager);
 
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DC944);
+INCLUDE_ASM("src/seg2/tu_A2C70", setHudCamera__9UiManager);
 
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DCA68);
+INCLUDE_ASM("src/seg2/tu_A2C70", buildElements__9UiManagerP12ObjectRecordl);
 
 // Shows the screen whose first element is named `name` and focuses it.
-void Unk_800B6950::func_800DCED4(const char* name) {
-    Unk_800B7570* e;
-    D_801295F0 = D_8006AB10->unk178;
-    strcpy(D_80128030, name);
-    e = (Unk_800B7570*)names->func_800CC3B8(name);
+void UiManager::showScreen(const char* name) {
+    UiElement* e;
+    gScreenShownTime = gGameSubContext->unk178;
+    strcpy(gLastScreenName, name);
+    e = (UiElement*)names->find(name);
     focus = e;
     screen = e;
-    for (; e != NULL; e = e->func_800E7650(UI_LINK_NEXT)) {
-        e->vfunc61();
+    for (; e != NULL; e = e->getLink(UI_LINK_NEXT)) {
+        e->focusOut();
         if (e->props->hidden != 0) {
-            e->func_800FA530();
+            e->disappear();
         } else {
-            e->func_800FA544();
+            e->appear();
         }
-        Unk_800B7570* child = e->func_800E7650(UI_LINK_CHILD);
+        UiElement* child = e->getLink(UI_LINK_CHILD);
         if (child != NULL) {
-            func_800DF020(child);
+            showChain(child);
         }
-        if (e->func_800E7A04()) {
-            func_8013ACDC(e);
+        if (e->isList()) {
+            UiScrollList_Relayout(e);
         }
     }
-    screen->vfunc60();
-    unk40->func_800D5914(0);
+    screen->focusIn();
+    unk40->setMode(0);
     unk70 = 1;
 }
 
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DCFF0);
+INCLUDE_ASM("src/seg2/tu_A2C70", updateResult__9UiManager);
 
 INCLUDE_RODATA("src/seg2/tu_A2C70", D_800B68C8);
 
 INCLUDE_RODATA("src/seg2/tu_A2C70", D_800B68D0);
 
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DD2C0);
+INCLUDE_ASM("src/seg2/tu_A2C70", updateIntro__9UiManagerUl);
 
 // vfunc4: updates the shown elements, the timer, the result screen and the round's intro.
-void Unk_800B6950::vfunc4(s32 dt) {
+void UiManager::update(s32 dt) {
     u32 i;
     for (i = 0; i < count; i++) {
-        Unk_800B8BC8* e = items[i];
+        GameObject* e = items[i];
         if (e->flags & 1) {
-            e->vfunc26(dt);
+            e->advance(dt);
         }
     }
     if (dt < timer) {
@@ -286,49 +286,49 @@ void Unk_800B6950::vfunc4(s32 dt) {
         timer = 0;
     }
     s32 round = FALSE;
-    if (D_8006AB10->func_80008C74() == 4) {
+    if (gGameSubContext->getState() == 4) {
         round = TRUE;
-    } else if (D_8006AB10->func_80008C74() == 5) {
+    } else if (gGameSubContext->getState() == 5) {
         round = TRUE;
     }
     if (round) {
-        D_801282B0->func_800E2F54(dt);
+        gRouteMap->update(dt);
     }
     if (unk70 == 0) {
-        func_800DD2C0(dt);
+        updateIntro(dt);
     }
 }
 
 // The result code of the action whose element is `e` (0: none).
-s32 Unk_800B6950::func_800DD7BC(Unk_800B7570* e) {
-    Unk_800B6950_Action* a;
+s32 UiManager::findResult(UiElement* e) {
+    UiManager_Action* a;
     s32 i;
-    for (i = 0, a = D_80128014; i < actionCounts[0]; i++, a++) {
+    for (i = 0, a = gFrontEndActions; i < actionCounts[0]; i++, a++) {
         if (e == a->element) {
             return a->result;
         }
     }
-    for (i = 0, a = D_80128018; i < actionCounts[1]; i++, a++) {
+    for (i = 0, a = gLevelActions; i < actionCounts[1]; i++, a++) {
         if (e == a->element) {
             return a->result;
         }
     }
-    for (i = 0, a = D_80128020; i < actionCounts[2]; i++, a++) {
+    for (i = 0, a = gPreGameActions; i < actionCounts[2]; i++, a++) {
         if (e == a->element) {
             return a->result;
         }
     }
-    for (i = 0, a = D_8012801C; i < actionCounts[3]; i++, a++) {
+    for (i = 0, a = gCinemaActions; i < actionCounts[3]; i++, a++) {
         if (e == a->element) {
             return a->result;
         }
     }
-    for (i = 0, a = D_80128024; i < actionCounts[4]; i++, a++) {
+    for (i = 0, a = gPaperActions; i < actionCounts[4]; i++, a++) {
         if (e == a->element) {
             return a->result;
         }
     }
-    for (i = 0, a = D_80128028; i < actionCounts[5]; i++, a++) {
+    for (i = 0, a = gPakCheckActions; i < actionCounts[5]; i++, a++) {
         if (e == a->element) {
             return a->result;
         }
@@ -336,62 +336,62 @@ s32 Unk_800B6950::func_800DD7BC(Unk_800B7570* e) {
     return 0;
 }
 
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DD8D8);
+INCLUDE_ASM("src/seg2/tu_A2C70", handleAction__9UiManagerUl);
 
 // Leaves the shown screen for `next`, remembering the way back.
-void Unk_800B6950::func_800DDCA4(Unk_800B7570* next) {
-    Unk_800B7570* e;
-    next->func_800E787C(screen->props->names[0]);
+void UiManager::enterScreen(UiElement* next) {
+    UiElement* e;
+    next->setCallerName(screen->props->names[0]);
     prevFocus = focus;
     prevScreen = screen;
     if (next->desc->unk64 == 3) {
-        ((Unk_8012A510*)next)->func_80136DA0("");
+        ((MenuNameEntry*)next)->setName("");
     }
-    for (e = screen; e != NULL; e = e->func_800E7650(UI_LINK_NEXT)) {
-        e->func_800FA530();
-        Unk_800B7570* child = e->func_800E7650(UI_LINK_CHILD);
+    for (e = screen; e != NULL; e = e->getLink(UI_LINK_NEXT)) {
+        e->disappear();
+        UiElement* child = e->getLink(UI_LINK_CHILD);
         if (child != NULL) {
-            func_800DEEC8(child);
+            hideChain(child);
         }
     }
     e = next;
     focus = e;
     screen = e;
-    for (; e != NULL; e = e->func_800E7650(UI_LINK_NEXT)) {
-        e->vfunc61();
+    for (; e != NULL; e = e->getLink(UI_LINK_NEXT)) {
+        e->focusOut();
         if (e->props->hidden != 0) {
-            e->func_800FA530();
+            e->disappear();
         } else {
-            e->func_800FA544();
+            e->appear();
         }
-        Unk_800B7570* child = e->func_800E7650(UI_LINK_CHILD);
+        UiElement* child = e->getLink(UI_LINK_CHILD);
         if (child != NULL) {
-            func_800DF020(child);
+            showChain(child);
         }
-        if (e->func_800E7A04()) {
-            func_8013ACDC(e);
+        if (e->isList()) {
+            UiScrollList_Relayout(e);
         }
     }
-    screen->vfunc60();
+    screen->focusIn();
 }
 
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DDE08);
+INCLUDE_ASM("src/seg2/tu_A2C70", placeAtPlayer);
 
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DDF90);
+INCLUDE_ASM("src/seg2/tu_A2C70", showLevelSelect__9UiManager);
 
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DE3FC);
+INCLUDE_ASM("src/seg2/tu_A2C70", setTrickScore__9UiManagerPCc);
 
-void Unk_800B6950::func_800DE498(const char* text) {
+void UiManager::setTrickPoints(const char* text) {
     if (text == NULL) {
         unk9E[0] = '\0';
         return;
     }
-    D_80127AD0->func_800DC340();
+    gRoundHud->offsetSubText();
     strcpy(unk9E, text);
     timer = 3000;
 }
 
-void Unk_800B6950::func_800DE4F4(const char* text) {
+void UiManager::setTrickName(const char* text) {
     if (text == NULL) {
         unk80[0] = '\0';
         return;
@@ -401,139 +401,139 @@ void Unk_800B6950::func_800DE4F4(const char* text) {
 }
 
 // Whether level `level` can be played (unlocked, reached and available).
-static inline Unk_800B4860* levelTable() {
-    return D_80127330;
+static inline LevelTable* levelTable() {
+    return gLevelTable;
 }
 
-s32 Unk_800B6950::func_800DE530(u8 level) {
-    Unk_800B4860* levels = levelTable();
-    GameSubContext* sub = D_8006AB10;
-    s32 ok = levels->func_800CDA14(level) != 0;
+s32 UiManager::isLevelPlayable(u8 level) {
+    LevelTable* levels = levelTable();
+    GameSubContext* sub = gGameSubContext;
+    s32 ok = levels->isAllowedAtDifficulty(level) != 0;
     if (sub->unk24[level] == 0) {
         ok = FALSE;
     }
-    if (!levels->func_800CCAAC(level)) {
+    if (!levels->isLevelOpen(level)) {
         ok = FALSE;
     }
     return ok;
 }
 
 // Goes back to the level select, focusing the element the manager kept (unk5C).
-void Unk_800B6950::func_800DE5AC() {
-    Unk_800B7570* e;
-    Unk_800B7570* keep = D_80128010->unk5C;
-    for (e = screen; e != NULL; e = e->func_800E7650(UI_LINK_NEXT)) {
-        e->func_800FA530();
-        Unk_800B7570* child = e->func_800E7650(UI_LINK_CHILD);
+void UiManager::returnToLevelSelect() {
+    UiElement* e;
+    UiElement* keep = gUiManager->unk5C;
+    for (e = screen; e != NULL; e = e->getLink(UI_LINK_NEXT)) {
+        e->disappear();
+        UiElement* child = e->getLink(UI_LINK_CHILD);
         if (child != NULL) {
-            func_800DEEC8(child);
+            hideChain(child);
         }
     }
     screen = NULL;
     unk70 = 0;
-    unk40->func_800D5914(1);
-    func_800DCED4(D_800B6590);
-    focus->vfunc61();
-    keep->vfunc60();
+    unk40->setMode(1);
+    showScreen(D_800B6590);
+    focus->focusOut();
+    keep->focusIn();
     focus = keep;
 }
 
 #ifdef NON_MATCHING
-// differs: matches; its "TIME" is func_800DD2C0's literal, which asm keeps
+// differs: matches; its "TIME" is updateIntro's literal, which asm keeps
 // TIME's block type is not known: a word at 0x54 (types 3, 5 and 6 have one; read as 3).
-s32 Unk_800B6950::func_800DE67C() {
-    return ((Unk_800F1B78_Props3*)D_80127310->func_800CC3B8("TIME")->props)->unk54;
+s32 UiManager::getTimeValue() {
+    return ((ObjectRecord_Props3*)gObjectNameTable->find("TIME")->props)->unk54;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DE67C);
+INCLUDE_ASM("src/seg2/tu_A2C70", getTimeValue__9UiManager);
 #endif
 
 #ifdef NON_MATCHING
-// differs: matches; its "TIME" is func_800DD2C0's literal, which asm keeps
+// differs: matches; its "TIME" is updateIntro's literal, which asm keeps
 // TIME's block type is not known: a word at 0x54 (types 3, 5 and 6 have one; read as 3).
-void Unk_800B6950::func_800DE6AC(s32 value) {
-    ((Unk_800F1B78_Props3*)D_80127310->func_800CC3B8("TIME")->props)->unk54 = value;
+void UiManager::setTimeValue(s32 value) {
+    ((ObjectRecord_Props3*)gObjectNameTable->find("TIME")->props)->unk54 = value;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DE6AC);
+INCLUDE_ASM("src/seg2/tu_A2C70", setTimeValue__9UiManagerl);
 #endif
 
 // vfunc6.
-void Unk_800B6950::vfunc6() {
+void UiManager::startObjects() {
     u32 i = 0;
     while (i < count) {
-        Unk_800B8BC8* e = items[i];
+        GameObject* e = items[i];
         i++;
-        e->vfunc28();
+        e->startObject();
     }
-    if (D_8006AB10->func_80008C74() == 5) {
-        hud->func_800DC418();
+    if (gGameSubContext->getState() == 5) {
+        hud->findElements();
     }
 }
 
-u32 Unk_800B6950::func_800DE778(const char* level) {
-    return D_80128720->func_800F77A0();
+u32 UiManager::getHouseCount(const char* level) {
+    return gRoute->getCount();
 }
 
-Unk_800B7570* Unk_800B6950::func_800DE7A0(Unk_800B7570* e) {
-    return e->func_800E7650(UI_LINK_CHILD);
+UiElement* UiManager::getChild(UiElement* e) {
+    return e->getLink(UI_LINK_CHILD);
 }
 
-Unk_800B7570* Unk_800B6950::func_800DE7C0(Unk_800B7570* e) {
-    return e->func_800E7650(8);
+UiElement* UiManager::getList(UiElement* e) {
+    return e->getLink(8);
 }
 
-void Unk_800B6950::func_800DE7E0(const char* name) {
-    func_800DDCA4((Unk_800B7570*)D_80127310->func_800CC3B8(name));
+void UiManager::enterScreenByName(const char* name) {
+    enterScreen((UiElement*)gObjectNameTable->find(name));
 }
 
 // Moves the focus to `e`.
-void Unk_800B6950::func_800DE81C(Unk_800B7570* e) {
-    focus->vfunc61();
-    e->vfunc60();
+void UiManager::moveFocus(UiElement* e) {
+    focus->focusOut();
+    e->focusIn();
     focus = e;
 }
 
 // Hides the shown screen.
-void Unk_800B6950::func_800DE878() {
-    Unk_800B7570* e;
-    for (e = screen; e != NULL; e = e->func_800E7650(UI_LINK_NEXT)) {
-        e->func_800FA530();
-        Unk_800B7570* child = e->func_800E7650(UI_LINK_CHILD);
+void UiManager::hideScreen() {
+    UiElement* e;
+    for (e = screen; e != NULL; e = e->getLink(UI_LINK_NEXT)) {
+        e->disappear();
+        UiElement* child = e->getLink(UI_LINK_CHILD);
         if (child != NULL) {
-            func_800DEEC8(child);
+            hideChain(child);
         }
     }
     screen = NULL;
     unk70 = 0;
-    unk40->func_800D5914(1);
+    unk40->setMode(1);
 }
 
 // Shows screen `id` of tu_AC370's table.
-void Unk_800B6950::func_800DE8F4(s32 id) {
-    func_800DCED4(D_80128480->func_800E3FD4(id));
+void UiManager::showScreenById(s32 id) {
+    showScreen(gScreenTable->getScreenName(id));
 }
 
 // Deletes the elements and the HUD.
-void Unk_800B6950::func_800DE930() {
+void UiManager::destroyElements() {
     u32 i;
     for (i = 0; i < count; i++) {
-        Unk_800B8BC8* e = items[i];
-        e->desc->func_800F4880(e);
-        e->vfunc24();
+        GameObject* e = items[i];
+        e->desc->removeObject(e);
+        e->release();
         delete e;
     }
     delete[] items;
-    func_800EB6F0();
-    hud->func_800DC1F4();
+    clearItems();
+    hud->release();
     delete hud;
 }
 
 // Chooses the action table D_80128024.
-void Unk_800B6950::func_800DEA00() {
-    Unk_800B6950_Action* a = D_80128024;
+void UiManager::usePaperActions() {
+    UiManager_Action* a = gPaperActions;
     s32 n = 0;
-    Unk_800B6950_Action* entry = a;
+    UiManager_Action* entry = a;
     while (TRUE) {
         s32 result = a->result;
         a++;
@@ -541,7 +541,7 @@ void Unk_800B6950::func_800DEA00() {
             break;
         }
         n++;
-        entry->element = (Unk_800B7570*)names->func_800CC3B8(entry->name);
+        entry->element = (UiElement*)names->find(entry->name);
         entry++;
     }
     actionCounts[4] = n;
@@ -554,10 +554,10 @@ void Unk_800B6950::func_800DEA00() {
 }
 
 // Chooses the action table D_80128020.
-void Unk_800B6950::func_800DEA98() {
-    Unk_800B6950_Action* a = D_80128020;
+void UiManager::usePreGameActions() {
+    UiManager_Action* a = gPreGameActions;
     s32 n = 0;
-    Unk_800B6950_Action* entry = a;
+    UiManager_Action* entry = a;
     while (TRUE) {
         s32 result = a->result;
         a++;
@@ -565,7 +565,7 @@ void Unk_800B6950::func_800DEA98() {
             break;
         }
         n++;
-        entry->element = (Unk_800B7570*)names->func_800CC3B8(entry->name);
+        entry->element = (UiElement*)names->find(entry->name);
         entry++;
     }
     actionCounts[2] = n;
@@ -578,10 +578,10 @@ void Unk_800B6950::func_800DEA98() {
 }
 
 // Chooses the action table D_80128028.
-void Unk_800B6950::func_800DEB30() {
-    Unk_800B6950_Action* a = D_80128028;
+void UiManager::usePakCheckActions() {
+    UiManager_Action* a = gPakCheckActions;
     s32 n = 0;
-    Unk_800B6950_Action* entry = a;
+    UiManager_Action* entry = a;
     while (TRUE) {
         s32 result = a->result;
         a++;
@@ -589,7 +589,7 @@ void Unk_800B6950::func_800DEB30() {
             break;
         }
         n++;
-        entry->element = (Unk_800B7570*)names->func_800CC3B8(entry->name);
+        entry->element = (UiElement*)names->find(entry->name);
         entry++;
     }
     actionCounts[5] = n;
@@ -601,10 +601,10 @@ void Unk_800B6950::func_800DEB30() {
 }
 
 // Chooses the action table D_8012801C.
-void Unk_800B6950::func_800DEBC4() {
-    Unk_800B6950_Action* a = D_8012801C;
+void UiManager::useCinemaActions() {
+    UiManager_Action* a = gCinemaActions;
     s32 n = 0;
-    Unk_800B6950_Action* entry = a;
+    UiManager_Action* entry = a;
     while (TRUE) {
         s32 result = a->result;
         a++;
@@ -612,7 +612,7 @@ void Unk_800B6950::func_800DEBC4() {
             break;
         }
         n++;
-        entry->element = (Unk_800B7570*)names->func_800CC3B8(entry->name);
+        entry->element = (UiElement*)names->find(entry->name);
         entry++;
     }
     actionCounts[3] = n;
@@ -625,10 +625,10 @@ void Unk_800B6950::func_800DEBC4() {
 }
 
 // Chooses the action table D_80128018.
-void Unk_800B6950::func_800DEC5C() {
-    Unk_800B6950_Action* a = D_80128018;
+void UiManager::useLevelActions() {
+    UiManager_Action* a = gLevelActions;
     s32 n = 0;
-    Unk_800B6950_Action* entry = a;
+    UiManager_Action* entry = a;
     while (TRUE) {
         s32 result = a->result;
         a++;
@@ -636,7 +636,7 @@ void Unk_800B6950::func_800DEC5C() {
             break;
         }
         n++;
-        entry->element = (Unk_800B7570*)names->func_800CC3B8(entry->name);
+        entry->element = (UiElement*)names->find(entry->name);
         entry++;
     }
     actionCounts[0] = 0;
@@ -648,10 +648,10 @@ void Unk_800B6950::func_800DEC5C() {
 }
 
 // Chooses the action table D_80128014.
-void Unk_800B6950::func_800DECF0() {
-    Unk_800B6950_Action* a = D_80128014;
+void UiManager::useFrontEndActions() {
+    UiManager_Action* a = gFrontEndActions;
     s32 n = 0;
-    Unk_800B6950_Action* entry = a;
+    UiManager_Action* entry = a;
     while (TRUE) {
         s32 result = a->result;
         a++;
@@ -659,7 +659,7 @@ void Unk_800B6950::func_800DECF0() {
             break;
         }
         n++;
-        entry->element = (Unk_800B7570*)names->func_800CC3B8(entry->name);
+        entry->element = (UiElement*)names->find(entry->name);
         entry++;
     }
     actionCounts[0] = n;
@@ -670,10 +670,10 @@ void Unk_800B6950::func_800DECF0() {
     result = 0;
 }
 
-void Unk_800B6950::func_800DED84() {
+void UiManager::setup() {
     unk7C = -750;
-    Unk_800D5E54* d = D_80127700;
-    func_800EB83C();
+    InputRouter* d = gInputRouter;
+    bindWorld();
     unk6C = -1;
     screen = NULL;
     focus = NULL;
@@ -692,203 +692,203 @@ void Unk_800B6950::func_800DED84() {
     unk78 = 0;
     unkC4 = 0;
     unk40 = d;
-    names = D_80127310;
-    hud = new Unk_800DC554;
-    hud->func_800DC4D4();
+    names = gObjectNameTable;
+    hud = new RoundHud;
+    hud->initHouseCount();
 }
 
-Unk_800B8BC8* Unk_800B6950::func_800DEE3C(const char* name) {
-    return names->func_800CC3B8(name);
+GameObject* UiManager::findElement(const char* name) {
+    return names->find(name);
 }
 
 // Hides the shown screen's elements.
-void Unk_800B6950::func_800DEE5C() {
-    Unk_800B7570* e;
-    for (e = screen; e != NULL; e = e->func_800E7650(UI_LINK_NEXT)) {
-        e->func_800FA530();
-        Unk_800B7570* child = e->func_800E7650(UI_LINK_CHILD);
+void UiManager::hideScreenElements() {
+    UiElement* e;
+    for (e = screen; e != NULL; e = e->getLink(UI_LINK_NEXT)) {
+        e->disappear();
+        UiElement* child = e->getLink(UI_LINK_CHILD);
         if (child != NULL) {
-            func_800DEEC8(child);
+            hideChain(child);
         }
     }
 }
 
 // Hides `e`, the elements after it and their groups.
-void Unk_800B6950::func_800DEEC8(Unk_800B7570* e) {
-    for (; e != NULL; e = e->func_800E7650(UI_LINK_NEXT)) {
-        e->func_800FA530();
-        Unk_800B7570* child = e->func_800E7650(UI_LINK_CHILD);
+void UiManager::hideChain(UiElement* e) {
+    for (; e != NULL; e = e->getLink(UI_LINK_NEXT)) {
+        e->disappear();
+        UiElement* child = e->getLink(UI_LINK_CHILD);
         if (child != NULL) {
-            func_800DEEC8(child);
+            hideChain(child);
         }
     }
 }
 
-void Unk_800B6950::func_800DEF34(Unk_800B8BC8* e) {
-    e->func_800FA530();
+void UiManager::hideElement(GameObject* e) {
+    e->disappear();
 }
 
 // Shows the screen's elements again and focuses its first.
-void Unk_800B6950::func_800DEF50() {
-    Unk_800B7570* e;
-    for (e = screen; e != NULL; e = e->func_800E7650(UI_LINK_NEXT)) {
-        e->vfunc61();
+void UiManager::reshowScreen() {
+    UiElement* e;
+    for (e = screen; e != NULL; e = e->getLink(UI_LINK_NEXT)) {
+        e->focusOut();
         if (e->props->hidden != 0) {
-            e->func_800FA530();
+            e->disappear();
         } else {
-            e->func_800FA544();
+            e->appear();
         }
-        Unk_800B7570* child = e->func_800E7650(UI_LINK_CHILD);
+        UiElement* child = e->getLink(UI_LINK_CHILD);
         if (child != NULL) {
-            func_800DF020(child);
+            showChain(child);
         }
-        if (e->func_800E7A04()) {
-            func_8013ACDC(e);
+        if (e->isList()) {
+            UiScrollList_Relayout(e);
         }
     }
-    screen->vfunc60();
+    screen->focusIn();
 }
 
 // Shows `e`, the elements after it and their groups.
-void Unk_800B6950::func_800DF020(Unk_800B7570* e) {
-    for (; e != NULL; e = e->func_800E7650(UI_LINK_NEXT)) {
-        e->vfunc61();
+void UiManager::showChain(UiElement* e) {
+    for (; e != NULL; e = e->getLink(UI_LINK_NEXT)) {
+        e->focusOut();
         if (e->props->hidden != 0) {
-            e->func_800FA530();
+            e->disappear();
         } else {
-            e->func_800FA544();
+            e->appear();
         }
-        Unk_800B7570* child = e->func_800E7650(UI_LINK_CHILD);
+        UiElement* child = e->getLink(UI_LINK_CHILD);
         if (child != NULL) {
-            func_800DF020(child);
+            showChain(child);
         }
-        if (e->func_800E7A04()) {
-            func_8013ACDC(e);
+        if (e->isList()) {
+            UiScrollList_Relayout(e);
         }
     }
 }
 
-void Unk_800B6950::func_800DF0D8(Unk_800B7570* e) {
-    e->vfunc61();
+void UiManager::showElement(UiElement* e) {
+    e->focusOut();
     if (e->props->hidden != 0) {
-        e->func_800FA530();
+        e->disappear();
     } else {
-        e->func_800FA544();
+        e->appear();
     }
 }
 
 // Deletes element `e`.
-void Unk_800B6950::func_800DF134(Unk_800B8BC8* e) {
-    e->desc->func_800F4880(e);
-    e->vfunc24();
+void UiManager::destroyElement(GameObject* e) {
+    e->desc->removeObject(e);
+    e->release();
     delete e;
 }
 
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DF190);
+INCLUDE_ASM("src/seg2/tu_A2C70", makeModelItem__9UiManagerP12ObjectRecord);
 
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DF21C);
+INCLUDE_ASM("src/seg2/tu_A2C70", addElement__9UiManagerP12ObjectRecordP9UiElement);
 
-// Makes a name-entry field or key (Unk_8012A510) for `desc`.
-Unk_800B7570* Unk_800B6950::func_800DF25C(Unk_800F1B78* desc) {
-    Unk_800BC580* model = unk18->func_80115D88(desc->desc, desc->variant);
-    Unk_8012A510* e = new Unk_8012A510;
-    e->Unk_800B8BC8::vfunc23(model);
-    func_800DF21C(desc, e);
+// Makes a name-entry field or key (MenuNameEntry) for `desc`.
+UiElement* UiManager::makeNameEntry(ObjectRecord* desc) {
+    WorldObject* model = unk18->createAnim(desc->desc, desc->variant);
+    MenuNameEntry* e = new MenuNameEntry;
+    e->GameObject::setWorldObject(model);
+    addElement(desc, e);
     return e;
 }
 
-// Makes a slider (Unk_8012C538) for `desc`.
-Unk_800B7570* Unk_800B6950::func_800DF2E4(Unk_800F1B78* desc) {
-    Unk_800BC580* model = unk18->func_80115D88(desc->desc, desc->variant);
-    Unk_8012C538* e = new Unk_8012C538;
-    e->Unk_800B8BC8::vfunc23(model);
-    func_800DF21C(desc, e);
+// Makes a slider (UiVerticalSlider) for `desc`.
+UiElement* UiManager::makeSlider(ObjectRecord* desc) {
+    WorldObject* model = unk18->createAnim(desc->desc, desc->variant);
+    UiVerticalSlider* e = new UiVerticalSlider;
+    e->GameObject::setWorldObject(model);
+    addElement(desc, e);
     return e;
 }
 
-// Makes a sound slider (Unk_8012A7B8) for `desc`.
-Unk_800B7570* Unk_800B6950::func_800DF36C(Unk_800F1B78* desc) {
-    Unk_800BC580* model = unk18->func_80115D88(desc->desc, desc->variant);
-    Unk_8012A7B8* e = new Unk_8012A7B8;
-    e->Unk_800B8BC8::vfunc23(model);
-    func_800DF21C(desc, e);
+// Makes a sound slider (SoundMenuSlider) for `desc`.
+UiElement* UiManager::makeSoundSlider(ObjectRecord* desc) {
+    WorldObject* model = unk18->createAnim(desc->desc, desc->variant);
+    SoundMenuSlider* e = new SoundMenuSlider;
+    e->GameObject::setWorldObject(model);
+    addElement(desc, e);
     return e;
 }
 
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DF3F4);
+INCLUDE_ASM("src/seg2/tu_A2C70", makeOptionItem__9UiManagerP12ObjectRecord);
 
-// Makes a level sign (Unk_8012AC58) for `desc`.
-Unk_800B7570* Unk_800B6950::func_800DF47C(Unk_800F1B78* desc) {
-    Unk_800BC580* model = unk18->func_80115D88(desc->desc, desc->variant);
-    Unk_8012AC58* e = new Unk_8012AC58;
-    e->Unk_800B8BC8::vfunc23(model);
-    func_800DF21C(desc, e);
+// Makes a level sign (LevelSign) for `desc`.
+UiElement* UiManager::makeLevelSign(ObjectRecord* desc) {
+    WorldObject* model = unk18->createAnim(desc->desc, desc->variant);
+    LevelSign* e = new LevelSign;
+    e->GameObject::setWorldObject(model);
+    addElement(desc, e);
     return e;
 }
 
 INCLUDE_ASM("src/seg2/tu_A2C70", func_800DF504);
 
-// Makes scrolling lines (Unk_8012A208) for `desc`.
-Unk_800B7570* Unk_800B6950::func_800DF58C(Unk_800F1B78* desc) {
-    Unk_800BC580* model = unk18->func_80115D88(desc->desc, desc->variant);
-    Unk_8012A208* e = new Unk_8012A208;
-    e->Unk_800B8BC8::vfunc23(model);
-    func_800DF21C(desc, e);
+// Makes scrolling lines (MenuTextScroller) for `desc`.
+UiElement* UiManager::makeScrollLines(ObjectRecord* desc) {
+    WorldObject* model = unk18->createAnim(desc->desc, desc->variant);
+    MenuTextScroller* e = new MenuTextScroller;
+    e->GameObject::setWorldObject(model);
+    addElement(desc, e);
     return e;
 }
 
 // Makes the title screen's camera flight (tu_103CB0) for record `desc`.
-Unk_800B7570* Unk_800B6950::func_800DF614(Unk_800F1B78* desc) {
-    Unk_800BC580* obj = unk18->func_80115D88(desc->desc, desc->variant);
-    Unk_8012B938* e = new Unk_8012B938;
-    e->Unk_800B8BC8::vfunc23(obj);
-    func_800DF21C(desc, e);
+UiElement* UiManager::makeTitleFlight(ObjectRecord* desc) {
+    WorldObject* obj = unk18->createAnim(desc->desc, desc->variant);
+    UiTitleScreen* e = new UiTitleScreen;
+    e->GameObject::setWorldObject(obj);
+    addElement(desc, e);
     return e;
 }
 
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DF69C);
+INCLUDE_ASM("src/seg2/tu_A2C70", makePakMenu__9UiManagerP12ObjectRecord);
 
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DF724);
+INCLUDE_ASM("src/seg2/tu_A2C70", makeCaption__9UiManagerP12ObjectRecord);
 
 // Makes the results screen (tu_1049B0) for record `desc`.
-Unk_800B7570* Unk_800B6950::func_800DF7AC(Unk_800F1B78* desc) {
-    Unk_800BC580* obj = unk18->func_80115D88(desc->desc, desc->variant);
-    Unk_8012C2B0* e = new Unk_8012C2B0;
-    e->Unk_800B8BC8::vfunc23(obj);
-    func_800DF21C(desc, e);
+UiElement* UiManager::makeResults(ObjectRecord* desc) {
+    WorldObject* obj = unk18->createAnim(desc->desc, desc->variant);
+    UiRoundResults* e = new UiRoundResults;
+    e->GameObject::setWorldObject(obj);
+    addElement(desc, e);
     return e;
 }
 
 // Makes the level intro (tu_103130) for record `desc`.
-Unk_800B7570* Unk_800B6950::func_800DF834(Unk_800F1B78* desc) {
-    Unk_800BC580* obj = unk18->func_80115D88(desc->desc, desc->variant);
-    Unk_8012B5E8* e = new Unk_8012B5E8;
-    e->Unk_800B8BC8::vfunc23(obj);
-    func_800DF21C(desc, e);
+UiElement* UiManager::makeLevelIntro(ObjectRecord* desc) {
+    WorldObject* obj = unk18->createAnim(desc->desc, desc->variant);
+    UiLevelIntro* e = new UiLevelIntro;
+    e->GameObject::setWorldObject(obj);
+    addElement(desc, e);
     return e;
 }
 
 // Makes the scrolling caption list (tu_102110) for record `desc`.
-Unk_800B7570* Unk_800B6950::func_800DF8BC(Unk_800F1B78* desc) {
-    Unk_800BC580* obj = unk18->func_80115D88(desc->desc, desc->variant);
-    Unk_8012AF28* e = new Unk_8012AF28;
-    e->Unk_800B8BC8::vfunc23(obj);
-    func_800DF21C(desc, e);
+UiElement* UiManager::makeCaptionList(ObjectRecord* desc) {
+    WorldObject* obj = unk18->createAnim(desc->desc, desc->variant);
+    UiScrollList* e = new UiScrollList;
+    e->GameObject::setWorldObject(obj);
+    addElement(desc, e);
     return e;
 }
 
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DF944);
+INCLUDE_ASM("src/seg2/tu_A2C70", makeCommandItem__9UiManagerP12ObjectRecord);
 
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DF9C8);
+INCLUDE_ASM("src/seg2/tu_A2C70", saveCamera__9UiManager);
 
-INCLUDE_RODATA("src/seg2/tu_A2C70", _vt.12Unk_800B6950);
+INCLUDE_RODATA("src/seg2/tu_A2C70", _vt.9UiManager);
 
-Unk_800B6950::~Unk_800B6950() {
-    D_80128010 = NULL;
+UiManager::~UiManager() {
+    gUiManager = NULL;
 }
 
-Unk_800B6950::Unk_800B6950() {
-    D_80128010 = this;
+UiManager::UiManager() {
+    gUiManager = this;
     unk20 = 0;
     actionCounts[0] = 0;
     actionCounts[1] = 0;
@@ -909,181 +909,181 @@ Unk_800B6950::Unk_800B6950() {
 }
 
 #if defined(VERSION_PAL)
-s32 Unk_800B6950::func_pal_800DFCAC() {
+s32 UiManager::func_pal_800DFCAC() {
     return unk12C;
 }
 
-void Unk_800B6950::func_pal_800DFCB8(s32 value) {
+void UiManager::func_pal_800DFCB8(s32 value) {
     unk12C = value;
 }
 
 #endif
-void Unk_800B6950::func_800DFADC(s32 value) {
+void UiManager::setResult(s32 value) {
     result = value;
 }
 
-Unk_800B7570* Unk_800B6950::func_800DFAE4() {
+UiElement* UiManager::getKeptFocus() {
     return unk5C;
 }
 
-char* Unk_800B6950::func_800DFAF0() {
+char* UiManager::getScoreNoteText() {
     return unkD6;
 }
 
-char* Unk_800B6950::func_800DFAF8() {
+char* UiManager::getScoreNoteTitle() {
     return unkCC;
 }
 
-s32 Unk_800B6950::func_800DFB00() {
+s32 UiManager::isScoreNoteShown() {
     return unkC8;
 }
 
-s32 Unk_800B6950::func_800DFB0C() {
+s32 UiManager::isMapShown() {
     return unkC4;
 }
 
-s32 Unk_800B6950::func_800DFB18() {
+s32 UiManager::getIntroStep() {
     return unk78;
 }
 
-char* Unk_800B6950::func_800DFB24() {
+char* UiManager::getTrickScore() {
     return unkAA;
 }
 
-char* Unk_800B6950::func_800DFB2C() {
+char* UiManager::getTrickPoints() {
     return unk9E;
 }
 
-char* Unk_800B6950::func_800DFB34() {
+char* UiManager::getTrickName() {
     return unk80;
 }
 
-s32 Unk_800B6950::func_800DFB3C() {
+s32 UiManager::isIntroRunning() {
     return unk74;
 }
 
-s32 Unk_800B6950::func_800DFB48() {
+s32 UiManager::func_800DFB48() {
     return unk6C;
 }
 
-Unk_800B7570* Unk_800B6950::func_800DFB54() {
+UiElement* UiManager::getPrevScreen() {
     return prevScreen;
 }
 
-Unk_800B7570* Unk_800B6950::func_800DFB60() {
+UiElement* UiManager::getPrevFocus() {
     return prevFocus;
 }
 
-s32 Unk_800B6950::func_800DFB6C() {
+s32 UiManager::func_800DFB6C() {
     return unkBC;
 }
 
-s32 Unk_800B6950::func_800DFB78() {
+s32 UiManager::func_800DFB78() {
     return unk60;
 }
 
-s32 Unk_800B6950::func_800DFB84() {
+s32 UiManager::isPaused() {
     return unkB4;
 }
 
-s32 Unk_800B6950::func_800DFB90() {
+s32 UiManager::isScreenShown() {
     return unk70;
 }
 
-s32 Unk_800B6950::func_800DFB9C() {
+s32 UiManager::isTrickShown() {
     return timer > 0;
 }
 
-f32 Unk_800B6950::func_800DFBA8() {
+f32 UiManager::func_800DFBA8() {
     return unk68;
 }
 
-void Unk_800B6950::func_800DFBB4(Unk_800B7570* e) {
+void UiManager::setKeptFocus(UiElement* e) {
     unk5C = e;
 }
 
-void Unk_800B6950::func_800DFBBC() {
+void UiManager::clearTrick() {
     timer = 0;
 }
 
-void Unk_800B6950::func_800DFBC4(const char* text) {
+void UiManager::setScoreNoteText(const char* text) {
     strcpy(unkD6, text);
     unkC8 = 1;
 }
 
-void Unk_800B6950::func_800DFBF4(const char* text) {
+void UiManager::setScoreNoteTitle(const char* text) {
     strcpy(unkCC, text);
     unkC8 = 1;
 }
 
-void Unk_800B6950::func_800DFC24(s32 value) {
+void UiManager::setScoreNoteShown(s32 value) {
     unkC8 = value;
 }
 
-void Unk_800B6950::func_800DFC2C(s32 value) {
+void UiManager::setMapShown(s32 value) {
     unkC4 = value;
 }
 
-void Unk_800B6950::func_800DFC34(s32 value) {
+void UiManager::setIntroStep(s32 value) {
     unk78 = value;
 }
 
-void Unk_800B6950::func_800DFC3C(s32 value) {
+void UiManager::setIntroRunning(s32 value) {
     unk74 = value;
 }
 
-void Unk_800B6950::func_800DFC44(Unk_800B7570* e) {
+void UiManager::setPrevScreen(UiElement* e) {
     prevScreen = e;
 }
 
-void Unk_800B6950::func_800DFC4C(Unk_800B7570* e) {
+void UiManager::setPrevFocus(UiElement* e) {
     prevFocus = e;
 }
 
-void Unk_800B6950::func_800DFC54(s32 value) {
+void UiManager::func_800DFC54(s32 value) {
     unkBC = value;
 }
 
-void Unk_800B6950::func_800DFC5C(s32 value) {
+void UiManager::func_800DFC5C(s32 value) {
     unk60 = value;
 }
 
-void Unk_800B6950::func_800DFC64(s32 value) {
+void UiManager::func_800DFC64(s32 value) {
     unk6C = value;
 }
 
-void Unk_800B6950::func_800DFC6C(s32 value) {
+void UiManager::setPaused(s32 value) {
     unkB4 = value;
 }
 
-void Unk_800B6950::func_800DFC74(s32 value) {
+void UiManager::setScreenShown(s32 value) {
     unk70 = value;
 }
 
-void Unk_800B6950::func_800DFC7C(s32 value) {
+void UiManager::func_800DFC7C(s32 value) {
     unkB0 = value;
 }
 
-void Unk_800B6950::func_800DFC84(s32 value) {
+void UiManager::func_800DFC84(s32 value) {
     unkB8 = value;
 }
 
-void Unk_800B6950::func_800DFC8C(f32 value) {
+void UiManager::func_800DFC8C(f32 value) {
     unk68 = value;
 }
 
-void Unk_800B6950::func_800DFC94(Unk_800B7570* e) {
+void UiManager::setFocus(UiElement* e) {
     focus = e;
 }
 
-Unk_800B7570* Unk_800B6950::func_800DFC9C() {
+UiElement* UiManager::getFocus() {
     return focus;
 }
 
-Unk_800B7570* Unk_800B6950::func_800DFCA8() {
+UiElement* UiManager::getScreen() {
     return screen;
 }
 
-Unk_800B6950* Unk_800B6950::func_800DFCB4() {
-    return D_80128010;
+UiManager* UiManager::getInstance() {
+    return gUiManager;
 }

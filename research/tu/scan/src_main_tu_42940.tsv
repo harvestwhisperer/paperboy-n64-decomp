@@ -1,19 +1,19 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80041D40	func_80041D40	220					0	0		start
-80041E1C	func_80041E1C	288	0	0	-	-	0	0		no
+80041D40	resumeDevices__12InputManager	220					0	0		start
+80041E1C	suspendDevices__12InputManager	288	0	0	-	-	0	0		no
 80041F3C	findOrDefault__12InputManagerl	92	0	0	-	-	1	0		no
 80041F98	findByPort__12InputManagerl	60	0	0	shared _vt.12InputManager	-	1	0		no
-80041FD4	func_80041FD4	48	0	0	shared _vt.12InputManager	-	0	0		no
-80042004	func_80042004	52	0	0	shared _vt.12InputManager	-	0	0		no
+80041FD4	disableAllAnalogHooks__12InputManager	48	0	0	shared _vt.12InputManager	-	0	0		no
+80042004	enableAllAnalogHooks__12InputManager	52	0	0	shared _vt.12InputManager	-	0	0		no
 80042038	init__12InputManager	112	0	0	shared _vt.12InputManager	-	1	0		no
 800420A8	_._12InputManager	48	0	0	shared _vt.12InputManager	-	1	0		no
 800420D8	__12InputManager	52	0	0	shared _vt.12InputManager	-	1	0		no
 8004210C	func_8004210C	16	0	0	-	-	0	0		no
-8004211C	func_8004211C	20	0	0	-	-	0	0		no
-80042130	func_80042130	12	1	1	-	-	0	0		open
-8004213C	func_8004213C	12	0	0	-	-	0	0		no
+8004211C	getEntry__12InputManagerl	20	0	0	-	-	0	0		no
+80042130	getExtraDeviceB__12InputManager	12	1	1	-	-	0	0		open
+8004213C	getExtraDeviceA__12InputManager	12	0	0	-	-	0	0		no
 80042148	func_80042148	20	0	0	-	-	0	0		no
-8004215C	func_8004215C	12	0	0	-	-	0	0		no
+8004215C	getCount__12InputManager	12	0	0	-	-	0	0		no
 80042168	func_80042168	12	0	0	-	-	0	0		no
 80042174	func_80042174	12	0	0	-	-	0	0		no
-80042180	func_80042180		1	1	-	-	0	0		open
+80042180	isStarted__12InputManager		1	1	-	-	0	0		open

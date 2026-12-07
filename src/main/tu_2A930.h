@@ -10,11 +10,11 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-/* N64Camera::vfunc5's minimum near-plane window width and height, as fractions of the near-plane
+/* N64Camera::setWindow's minimum near-plane window width and height, as fractions of the near-plane
 extent (f32s). tu_2A500 passes the first one's address as the top of the scheduler stack, the
 .data block that ends there, so it is declared as bytes. */
-extern u8 D_80072BA0[];
-extern f32 D_80072BA4;
+extern u8 gCameraMinWindowWidth[];
+extern f32 gCameraMinWindowHeight;
 #ifdef __cplusplus
 }
 #endif

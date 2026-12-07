@@ -5,7 +5,7 @@
 #include "src/main/tu_7FE0.h"
 
 /* Format of parseError's message prefix. */
-char* D_80076160 = "file %s\n";
+char* gBinParserErrorFormat = "file %s\n";
 
 void GolBinParser::selectDriver(const char* path) {
     if (this->state & 1) {
@@ -265,17 +265,17 @@ s32 GolBinParser::nextToken() {
 
 void GolBinParser::parseError(s32 code) {
     if (this->path != NULL) {
-        s32 total = strlen(this->path) + strlen(D_80076160) + strlen(this->errorMessage(code));
+        s32 total = strlen(this->path) + strlen(gBinParserErrorFormat) + strlen(this->errorMessage(code));
         this->readBuf[0] = 0;
         if (total < 0xFF) {
-            sprintf((char*)this->readBuf, D_80076160, this->path);
+            sprintf((char*)this->readBuf, gBinParserErrorFormat, this->path);
         }
         strcat((char*)this->readBuf, this->errorMessage(code));
     }
     __assert("", 0, 0, 0);
 }
 
-s32 GolBinParser::vfunc21(char*, s32) {
+s32 GolBinParser::lookupKeyword(char*, s32) {
     return 1;
 }
 

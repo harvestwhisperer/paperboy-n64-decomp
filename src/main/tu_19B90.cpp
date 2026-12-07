@@ -36,12 +36,12 @@ static inline s32 glyphWidth(GolFontBase* font, u16 ch) {
     if (ch == ' ') {
         return font->unk14;
     }
-    return font->unk24[findGlyph(font, ch)].unkA;
+    return font->unk24[::findGlyph(font, ch)].unkA;
 }
 
-// Draws str in runs of up to 0x80 glyphs (func_800190B8's body).
+// Draws str in runs of up to 0x80 glyphs (drawString's body).
 static inline s32 drawString(GolFontBase* font, GolString* str, GolRenderDevice* device, s32 x, s32 y, f32 sx, f32 sy,
-                             Rect16970* clip, s32 arg8) {
+                             GolRect* clip, s32 arg8) {
     u32 len = str->size();
     if (len != 0) {
         u32 start = 0;
@@ -56,9 +56,9 @@ static inline s32 drawString(GolFontBase* font, GolString* str, GolRenderDevice*
                 remaining = 0;
             }
             for (u32 k = 0; k < n; k++) {
-                D_8008CA90[k] = findGlyph(font, *str->func_8001075C(start + k));
+                gGlyphIndexBuf[k] = ::findGlyph(font, *str->charAt(start + k));
             }
-            x = font->func_80018B94(n, device, x, y, sx, sy, clip, arg8);
+            x = font->drawGlyphs(n, device, x, y, sx, sy, clip, arg8);
             start += n;
         }
     }
@@ -66,7 +66,7 @@ static inline s32 drawString(GolFontBase* font, GolString* str, GolRenderDevice*
 }
 
 // Clips the glyph rectangle dst to box, moving src's edges by the clipped amount (scaled).
-static inline void clipGlyph(Rect16970* box, Rect16970* src, Rect16970* dst, f32 sx, f32 sy) {
+static inline void clipGlyph(GolRect* box, GolRect* src, GolRect* dst, f32 sx, f32 sy) {
     s32 lo, hi;
     lo = box->unkC;
     hi = dst->unkC;
@@ -99,15 +99,15 @@ static inline void clipGlyph(Rect16970* box, Rect16970* src, Rect16970* dst, f32
     }
 }
 
-void func_80018F90(void* arg0, Rect16970* a1, Rect16970* a2, Rect16970* a3, f32 sx, f32 sy) {
+void Font_ClipGlyph(void* arg0, GolRect* a1, GolRect* a2, GolRect* a3, f32 sx, f32 sy) {
     clipGlyph(a1, a2, a3, sx, sy);
 }
 
-void func_80019080(s32 heap) {
-    D_8006F620 = heap;
+void Font_SetHeap(s32 heap) {
+    gFontHeap = heap;
 }
 
-int func_8001908C(const void* a, const void* b) {
+int Font_CompareGlyphs(const void* a, const void* b) {
     u16 x = ((const GolFontBase_Glyph*)a)->unk0;
     u16 y = ((const GolFontBase_Glyph*)b)->unk0;
     if (x > y) {
@@ -119,26 +119,26 @@ int func_8001908C(const void* a, const void* b) {
     return -1;
 }
 
-void GolFontBase::func_800190B8(GolString* str, GolRenderDevice* device, s32 x, s32 y, f32 sx, f32 sy, Rect16970* clip,
+void GolFontBase::drawString(GolString* str, GolRenderDevice* device, s32 x, s32 y, f32 sx, f32 sy, GolRect* clip,
                                 s32 arg8) {
-    drawString(this, str, device, x, y, sx, sy, clip, arg8);
+    ::drawString(this, str, device, x, y, sx, sy, clip, arg8);
 }
 
-void GolFontBase::func_80019250(u8* str, GolRenderDevice* device, s32 x, s32 y, f32 sx, f32 sy, Rect16970* clip,
+void GolFontBase::drawCString(u8* str, GolRenderDevice* device, s32 x, s32 y, f32 sx, f32 sy, GolRect* clip,
                                 s32 arg8) {
     u8* s = str;
     while (*s != 0) {
         u32 n = 0;
         while (*s != 0 && n < 0x80) {
-            D_8008CA90[n] = findGlyph(this, *s);
+            gGlyphIndexBuf[n] = ::findGlyph(this, *s);
             n++;
             s++;
         }
-        x = func_80018B94(n, device, x, y, sx, sy, clip, arg8);
+        x = drawGlyphs(n, device, x, y, sx, sy, clip, arg8);
     }
 }
 
-s32 GolFontBase::func_80019398(u16 ch) {
+s32 GolFontBase::findGlyph(u16 ch) {
     s32 lo = 0;
     s32 hi = this->unk20 - 1;
     s32 mid;
@@ -161,7 +161,7 @@ s32 GolFontBase::func_80019398(u16 ch) {
 
 #ifdef NON_MATCHING
 // differs: register allocation: str/width and i/w swapped, the width clamp's branch inverted
-void GolFontBase::func_80019408(u8* str, s32* width, s32* height) {
+void GolFontBase::measureCString(u8* str, s32* width, s32* height) {
     u32 len;
     s32 w;
     s32 cw;
@@ -186,7 +186,7 @@ void GolFontBase::func_80019408(u8* str, s32* width, s32* height) {
             if (str[i] == ' ') {
                 cw = this->unk14;
             } else {
-                cw = this->unk24[func_80019398(str[i])].unkA;
+                cw = this->unk24[findGlyph(str[i])].unkA;
             }
             w += cw + this->unk1C;
         }
@@ -198,12 +198,12 @@ void GolFontBase::func_80019408(u8* str, s32* width, s32* height) {
     }
 }
 #else
-INCLUDE_ASM("src/main/tu_19B90", func_80019408);
+INCLUDE_ASM("src/main/tu_19B90", measureCString__11GolFontBasePUcPlT2);
 #endif
 
 #ifdef NON_MATCHING
 // differs: register allocation: i/w swapped, the width clamp's branch inverted
-void GolFontBase::func_80019520(GolString* str, s32* width, s32* height) {
+void GolFontBase::measureString(GolString* str, s32* width, s32* height) {
     u32 len;
     s32 w;
     s32 cw;
@@ -225,10 +225,10 @@ void GolFontBase::func_80019520(GolString* str, s32* width, s32* height) {
         len = str->size();
         w = 0;
         for (i = 0; i < len; i++) {
-            if (*str->func_8001075C(i) == ' ') {
+            if (*str->charAt(i) == ' ') {
                 cw = this->unk14;
             } else {
-                cw = this->unk24[func_80019398(*str->func_8001075C(i))].unkA;
+                cw = this->unk24[findGlyph(*str->charAt(i))].unkA;
             }
             w += cw + this->unk1C;
         }
@@ -240,22 +240,22 @@ void GolFontBase::func_80019520(GolString* str, s32* width, s32* height) {
     }
 }
 #else
-INCLUDE_ASM("src/main/tu_19B90", func_80019520);
+INCLUDE_ASM("src/main/tu_19B90", measureString__11GolFontBaseP9GolStringPlT2);
 #endif
 
 #ifdef NON_MATCHING
 // differs: the column address is built through $v0, not in $a2 (twice)
-s32 GolFontBase::func_80019648(s32* ref, u8* addr, s32 pitch, s32 x) {
-    u32 nibbles = D_8006F624->hdr.bitDepth >> 2;
+s32 GolFontBase::countSeparatorColumns(s32* ref, u8* addr, s32 pitch, s32 x) {
+    u32 nibbles = gFontTexturePtr->hdr.bitDepth >> 2;
     s32 i = x;
     u32 pos = x * nibbles;
     u8* p = addr + (pos >> 1);
 
     while (1) {
-        if ((u32)i >= D_8006F624->unk26) {
+        if ((u32)i >= gFontTexturePtr->unk26) {
             break;
         }
-        if (func_800178D0(ref, p, pitch, pos & 1) == 0) {
+        if (isSeparatorColumn(ref, p, pitch, pos & 1) == 0) {
             break;
         }
         pos += nibbles;
@@ -265,22 +265,22 @@ s32 GolFontBase::func_80019648(s32* ref, u8* addr, s32 pitch, s32 x) {
     return i - x;
 }
 #else
-INCLUDE_ASM("src/main/tu_19B90", func_80019648);
+INCLUDE_ASM("src/main/tu_19B90", countSeparatorColumns__11GolFontBasePlPUcll);
 #endif
 
 #ifdef NON_MATCHING
 // differs: the column address is built through $v0, not in $a2 (twice)
-s32 GolFontBase::func_80019724(s32* ref, u8* addr, s32 pitch, s32 x) {
-    u32 nibbles = D_8006F624->hdr.bitDepth >> 2;
+s32 GolFontBase::countGlyphColumns(s32* ref, u8* addr, s32 pitch, s32 x) {
+    u32 nibbles = gFontTexturePtr->hdr.bitDepth >> 2;
     s32 i = x;
     u32 pos = x * nibbles;
     u8* p = addr + (pos >> 1);
 
     while (1) {
-        if ((u32)i >= D_8006F624->unk26) {
+        if ((u32)i >= gFontTexturePtr->unk26) {
             break;
         }
-        if (func_800178D0(ref, p, pitch, pos & 1) != 0) {
+        if (isSeparatorColumn(ref, p, pitch, pos & 1) != 0) {
             break;
         }
         pos += nibbles;
@@ -290,11 +290,11 @@ s32 GolFontBase::func_80019724(s32* ref, u8* addr, s32 pitch, s32 x) {
     return i - x;
 }
 #else
-INCLUDE_ASM("src/main/tu_19B90", func_80019724);
+INCLUDE_ASM("src/main/tu_19B90", countGlyphColumns__11GolFontBasePlPUcll);
 #endif
 
-void GolFontBase::func_80019800(s32* buf, u8* addr, s32 pitch) {
-    u16 depth = D_8006F624->hdr.bitDepth;
+void GolFontBase::readReferenceColumn(s32* buf, u8* addr, s32 pitch) {
+    u16 depth = gFontTexturePtr->hdr.bitDepth;
     u32 i;
 
     if (depth == 4) {
@@ -309,7 +309,7 @@ void GolFontBase::func_80019800(s32* buf, u8* addr, s32 pitch) {
     }
 }
 
-void GolFontBase::vfunc9() {
+void GolFontBase::free() {
     if (this->unk24 != NULL) {
         delete[] this->unk24;
         this->unk24 = NULL;
@@ -325,24 +325,24 @@ void GolFontBase::vfunc9() {
     this->unk38.a = 0xFF;
 }
 
-void GolFontBase::func_80019924(s32 arg1) {
+void GolFontBase::allocGlyphs(s32 arg1) {
     this->unk20 = arg1;
-    func_8004B3BC(D_8006F620);
+    Heap_PushId(gFontHeap);
     this->unk24 = new GolFontBase_Glyph[this->unk20];
-    func_8004B390();
+    Heap_PopId();
     if (this->unk24 == NULL) {
         __assert(D_80001530, NULL, 0, NULL);
     }
 }
 
-void GolFontBase::func_80019990(const char* a1, GolRenderDevice* a2, u8* color, GolString* str, s32 count) {
+void GolFontBase::createFromString(const char* a1, GolRenderDevice* a2, u8* color, GolString* str, s32 count) {
     if (this->unk24 != NULL) {
-        this->vfunc9();
+        this->free();
     }
-    func_80019924(count + 1);
+    allocGlyphs(count + 1);
     this->unk24[0].unk0 = 0x20;
     for (u32 i = 1; i < this->unk20; i++) {
-        this->unk24[i].unk0 = *str->func_8001075C(i - 1);
+        this->unk24[i].unk0 = *str->charAt(i - 1);
     }
     this->unk28 = 8;
     if (color != NULL) {
@@ -352,18 +352,18 @@ void GolFontBase::func_80019990(const char* a1, GolRenderDevice* a2, u8* color, 
         this->unk34.b = color[2];
         this->unk34.a = color[3];
     }
-    this->vfunc1(a1, a2);
+    this->build(a1, a2);
 }
 
-void GolFontBase::func_80019ABC(const char* a1, GolRenderDevice* a2, u8* color, u8* str, s32 count) {
+void GolFontBase::createFromCString(const char* a1, GolRenderDevice* a2, u8* color, u8* str, s32 count) {
     if (this->unk24 != NULL) {
-        this->vfunc9();
+        this->free();
     }
     if (str == NULL) {
-        str = D_8006F628;
+        str = gDefaultCharSet;
         count = 0x3F;
     }
-    func_80019924(count + 1);
+    allocGlyphs(count + 1);
     this->unk24[0].unk0 = 0x20;
     for (u32 i = 1; i < this->unk20; i++) {
         this->unk24[i].unk0 = str[i - 1];
@@ -376,25 +376,25 @@ void GolFontBase::func_80019ABC(const char* a1, GolRenderDevice* a2, u8* color, 
         this->unk34.b = color[2];
         this->unk34.a = color[3];
     }
-    this->vfunc1(a1, a2);
+    this->build(a1, a2);
 }
 
-void GolFontBase::func_80019BE8(GolRenderDevice* a1, GolString* str, s32 count) {
+void GolFontBase::createFromTable(GolRenderDevice* a1, GolString* str, s32 count) {
     if (this->unk24 != NULL) {
-        this->vfunc9();
+        this->free();
     }
-    func_80019924(count + 1);
+    allocGlyphs(count + 1);
     this->unk24[0].unk0 = 0x20;
     for (u32 i = 1; i < this->unk20; i++) {
-        this->unk24[i].unk0 = *str->func_8001075C(i - 1);
+        this->unk24[i].unk0 = *str->charAt(i - 1);
     }
     GolFontBase_DrawPos pos;
     pos.xy = this->unk2C.coords;
     pos.flag = 0;
-    this->vfunc1((const char*)&pos, a1);
+    this->build((const char*)&pos, a1);
 }
 
-void GolFontBase::func_80019CDC() {
+void GolFontBase::reset() {
     this->unk00 = 0;
     this->unk18 = 0;
     this->unk20 = 0;
@@ -407,53 +407,53 @@ void GolFontBase::func_80019CDC() {
 }
 
 GolFontBase::~GolFontBase() {
-    GolFontBase::vfunc9();
+    GolFontBase::free();
 }
 
 GolFontBase::GolFontBase() {
-    func_80019CDC();
+    reset();
     this->unk2C.raw.b[0] = 0;
     this->unk28 = 0;
     this->unk1C = 0;
 }
 
-void GolFontBase::func_80019D98(ColorRGBA* arg1) {
+void GolFontBase::getColor(ColorRGBA* arg1) {
     *arg1 = this->unk38;
 }
 
-void GolFontBase::func_80019DB0(ColorRGBA* arg1) {
+void GolFontBase::setColor(ColorRGBA* arg1) {
     this->unk38 = *arg1;
 }
 
-s32 GolFontBase::func_80019DC8() {
+s32 GolFontBase::isColorKeyed() {
     return this->unk28 & 0x20;
 }
 
-void GolFontBase::func_80019DD4(s32 arg1) {
+void GolFontBase::setSpacing(s32 arg1) {
     this->unk1C = arg1;
 }
 
-s32 GolFontBase::func_80019DDC() {
+s32 GolFontBase::getSpacing() {
     return this->unk1C;
 }
 
-s32 GolFontBase::func_80019DE8() {
+s32 GolFontBase::isBuilt() {
     return this->unk24 != NULL;
 }
 
-s32 GolFontBase::func_80019DF4() {
+s32 GolFontBase::getHeight() {
     return this->unk18;
 }
 
-void GolFontBase::func_80019E00(GolFontBase_Bytes8* arg1) {
+void GolFontBase::setImageName(Bytes8* arg1) {
     this->unk2C.raw = *arg1;
 }
 
-void GolFontBase::func_80019E28(ColorRGBA* arg1) {
+void GolFontBase::setColorKey(ColorRGBA* arg1) {
     this->unk34 = *arg1;
     this->unk28 |= 0x800;
 }
 
-void GolFontBase::func_80019E48(u16 arg1) {
+void GolFontBase::setFlags(u16 arg1) {
     this->unk28 = arg1;
 }

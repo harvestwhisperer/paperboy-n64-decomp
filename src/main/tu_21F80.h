@@ -4,8 +4,8 @@
 #include "common.h"
 
 extern "C" {
-extern s32 D_80070B10;
-extern const char D_800019EC[];  // ": Material assignment failed"
+extern s32 gMaterialTableHeap;
+extern const char sMaterialAssignFailed[];  // ": Material assignment failed"
 }
 
 #endif

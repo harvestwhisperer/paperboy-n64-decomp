@@ -2,21 +2,21 @@
 #define SRC_SEG2_TU_885D0_H
 
 #include "common.h"
-#include "types/unk_800B1B40.h"
+#include "types/game_state.h"
 
-class Unk_800B1B40;
+class GameState;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern Unk_800B1B40* D_801258D0;
-extern s32 D_801258D4;
-extern s32 D_801258D8;
-extern s32 D_801258DC;
-s32 func_800C02F4(void);
-Unk_800B1B40* func_800C065C(void);
-s32 func_800C066C(void);
-s32 func_800C067C(void);
+extern GameState* gGameState;
+extern s32 gSeg3Loaded;
+extern s32 gSeg3HeapBound;
+extern s32 gSeg3HeapId;
+s32 GameState_IsStartHeldAtBoot(void);
+GameState* GameState_Get(void);
+s32 GameState_IsSeg3Loaded(void);
+s32 GameState_IsSeg3LoadedCopy(void);
 #ifdef __cplusplus
 }
 #endif

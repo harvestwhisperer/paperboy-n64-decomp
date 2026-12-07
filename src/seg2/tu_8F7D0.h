@@ -4,7 +4,7 @@
 #include "common.h"
 
 extern "C" {
-void func_800C73F0(const char* path, s32 create);
+void Udb_Read(const char* path, s32 create);
 }
 
 #endif

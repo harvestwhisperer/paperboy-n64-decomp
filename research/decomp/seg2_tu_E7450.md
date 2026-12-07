@@ -12,15 +12,15 @@
 
 ## TU boundary
 - Cut from `tu_E5AB0` at ROM 0xE7450 (pal 0xE7650): that TU ends with deferred inline bodies
-  (its parser's local destructor `func_8011F014` and the accessors `func_8011F030`…`F064`),
+  (its parser's local destructor `func_8011F014` and the accessors `getLast__7BspTree`…`F064`),
   which can't precede ordinary functions of the same TU. Ends at the pad `pad/seg2_8011F168`.
 
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `func_8011F070` | transforms a segment into local space (`vfunc13`), ray-tests the volume | | matching | |
-| `func_8011F118` | clears the volume pointer and `unk6C` | | matching | |
-| `func_8011F124` | sets the volume pointer | | matching | |
+| `rayTest__16GolBoundedEntityP5Vec3fT1P11GolTriangleT1Pl` | transforms a segment into local space (`vfunc13`), ray-tests the volume | | matching | |
+| `clearVolume__16GolBoundedEntity` | clears the volume pointer and `unk6C` | | matching | |
+| `setVolume__16GolBoundedEntityP17GolBoundingVolume` | sets the volume pointer | | matching | |
 | `__16GolBoundedEntity` | constructor | | matching | |
 
 ## Open questions

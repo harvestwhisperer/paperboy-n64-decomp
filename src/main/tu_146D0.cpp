@@ -1,18 +1,18 @@
 #include "common.h"
-#include "types/scene/unk_80003140.h"
+#include "types/scene/n64_skeleton.h"
 #include "types/gol_model_entity.h"
 #include "types/gol_camera_base.h"
 #include "src/main/tu_29ED0.h"
 #include "src/main/tu_E2C0.h"
 #include "ultra_gu.h"
 
-void GolCameraBase::func_80013AD0(f32* out) {
+void GolCameraBase::buildFrustum(f32* out) {
     f32 dir[3];
     f32 e0[3];
     f32 e1[3];
     f32 norm[3];
 
-    this->node->vfunc17(out);
+    this->node->getPosition(out);
 
     f32 angle = this->fov * 0.008726646f;
     f32 tanA = __sinf(angle) / __cosf(angle);
@@ -25,18 +25,18 @@ void GolCameraBase::func_80013AD0(f32* out) {
     dir[0] = -farW;
     dir[1] = -this->field_20;
     dir[2] = this->farClip;
-    this->node->vfunc2(dir, out + 3);
+    this->node->transformPoint(dir, out + 3);
 
     dir[1] = this->field_20;
     f32* c9 = out + 9;
-    this->node->vfunc2(dir, c9);
+    this->node->transformPoint(dir, c9);
 
     dir[0] = this->field_1C;
     dir[1] = -this->field_20;
-    this->node->vfunc2(dir, out + 6);
+    this->node->transformPoint(dir, out + 6);
 
     dir[1] = this->field_20;
-    this->node->vfunc2(dir, out + 12);
+    this->node->transformPoint(dir, out + 12);
 
     f32 nearH = tanA * this->nearClip;
     f32 nearW = this->aspect * nearH;
@@ -47,19 +47,19 @@ void GolCameraBase::func_80013AD0(f32* out) {
     dir[1] = -this->field_18;
     dir[2] = this->nearClip;
     f32* c15 = out + 15;
-    this->node->vfunc2(dir, c15);
+    this->node->transformPoint(dir, c15);
 
     dir[1] = this->field_18;
     f32* c21 = out + 21;
-    this->node->vfunc2(dir, c21);
+    this->node->transformPoint(dir, c21);
 
     dir[0] = this->field_14;
     dir[1] = -this->field_18;
     f32* c18 = out + 18;
-    this->node->vfunc2(dir, c18);
+    this->node->transformPoint(dir, c18);
 
     dir[1] = this->field_18;
-    this->node->vfunc2(dir, out + 24);
+    this->node->transformPoint(dir, out + 24);
 
     e0[0] = out[3] - out[15];
     e0[1] = out[4] - out[16];
@@ -133,7 +133,7 @@ void GolCameraBase::func_80013AD0(f32* out) {
         out[42] = -(p[0] * c15[0] + p[1] * c15[1] + p[2] * c15[2]);
     }
 
-    this->node->vfunc15(norm);
+    this->node->getForward(norm);
     out[47] = norm[0];
     out[48] = norm[1];
     out[49] = norm[2];
@@ -147,14 +147,14 @@ void GolCameraBase::func_80013AD0(f32* out) {
     out[46] = norm[0] * c9[0] + norm[1] * c9[1] + norm[2] * c9[2];
 }
 
-void GolCameraBase::func_800141D8(f32* out) {
+void GolCameraBase::buildWindowFrustum(f32* out) {
     f32 dir[3];
     f32 e0[3];
     f32 e1[3];
     f32 norm[3];
     f32 farExt[4];
 
-    this->node->vfunc17(out);
+    this->node->getPosition(out);
 
     f32 ratio = this->farClip / this->nearClip;
     farExt[0] = this->window.left * ratio;
@@ -167,36 +167,36 @@ void GolCameraBase::func_800141D8(f32* out) {
     dir[0] = farExt[0];
     dir[1] = farExt[1];
     dir[2] = this->farClip;
-    this->node->vfunc2(dir, out + 3);
+    this->node->transformPoint(dir, out + 3);
 
     dir[1] = farExt[3];
     f32* c9 = out + 9;
-    this->node->vfunc2(dir, c9);
+    this->node->transformPoint(dir, c9);
 
     dir[0] = farExt[2];
     dir[1] = farExt[1];
-    this->node->vfunc2(dir, out + 6);
+    this->node->transformPoint(dir, out + 6);
 
     dir[1] = farExt[3];
-    this->node->vfunc2(dir, out + 12);
+    this->node->transformPoint(dir, out + 12);
 
     dir[0] = this->window.left;
     dir[1] = this->window.top;
     dir[2] = this->nearClip;
     f32* c15 = out + 15;
-    this->node->vfunc2(dir, c15);
+    this->node->transformPoint(dir, c15);
 
     dir[1] = this->window.bottom;
     f32* c21 = out + 21;
-    this->node->vfunc2(dir, c21);
+    this->node->transformPoint(dir, c21);
 
     dir[0] = this->window.right;
     dir[1] = this->window.top;
     f32* c18 = out + 18;
-    this->node->vfunc2(dir, c18);
+    this->node->transformPoint(dir, c18);
 
     dir[1] = this->window.bottom;
-    this->node->vfunc2(dir, out + 24);
+    this->node->transformPoint(dir, out + 24);
 
     e0[0] = out[3] - out[15];
     e0[1] = out[4] - out[16];
@@ -270,7 +270,7 @@ void GolCameraBase::func_800141D8(f32* out) {
         out[42] = -(p[0] * c15[0] + p[1] * c15[1] + p[2] * c15[2]);
     }
 
-    this->node->vfunc15(norm);
+    this->node->getForward(norm);
     out[47] = norm[0];
     out[48] = norm[1];
     out[49] = norm[2];
@@ -284,7 +284,7 @@ void GolCameraBase::func_800141D8(f32* out) {
     out[46] = norm[0] * c9[0] + norm[1] * c9[1] + norm[2] * c9[2];
 }
 
-s32 GolCameraBase::vfunc10(f32* pos, f32 dist, f32* outHit) {
+s32 GolCameraBase::testSphere(f32* pos, f32 dist, f32* outHit) {
     f32 hitPoint[3];
     f32 slot1[4];
     f32 slot2[4];
@@ -294,12 +294,12 @@ s32 GolCameraBase::vfunc10(f32* pos, f32 dist, f32* outHit) {
     f32 upDir[3];
     f32 hitDir[3];
 
-    s32 result = func_80029480(&this->frustum, (Vec3f*)pos, dist);
+    s32 result = Frustum_TestSphere(&this->frustum, (Vec3f*)pos, dist);
     if (result == 0) {
         return 0;
     }
 
-    this->node->vfunc13(dir);
+    this->node->getRight(dir);
 
     f32* hp = hitPoint;
     f32 nd;
@@ -315,7 +315,7 @@ s32 GolCameraBase::vfunc10(f32* pos, f32 dist, f32* outHit) {
     hitPoint[0] = pos[0] + hitDir[0];
     hp[1] = pos[1] + hitDir[1];
     hp[2] = pos[2] + hitDir[2];
-    this->vfunc9(hp, slot0);
+    this->worldToScreen(hp, slot0);
 
     plane = this->frustum.planes[0];
     f32 denom1 = dir[0] * plane[0] + dir[1] * plane[1];
@@ -328,9 +328,9 @@ s32 GolCameraBase::vfunc10(f32* pos, f32 dist, f32* outHit) {
     hitPoint[0] = pos[0] + hitDir[0];
     hp[1] = pos[1] + hitDir[1];
     hp[2] = pos[2] + hitDir[2];
-    this->vfunc9(hp, slot1);
+    this->worldToScreen(hp, slot1);
 
-    this->node->vfunc14(upDir);
+    this->node->getUp(upDir);
 
     plane = this->frustum.planes[3];
     f32 denom2 = upDir[0] * plane[0] + upDir[1] * plane[1];
@@ -343,7 +343,7 @@ s32 GolCameraBase::vfunc10(f32* pos, f32 dist, f32* outHit) {
     hitPoint[0] = pos[0] + hitDir[0];
     hp[1] = pos[1] + hitDir[1];
     hp[2] = pos[2] + hitDir[2];
-    this->vfunc9(hp, slot2);
+    this->worldToScreen(hp, slot2);
 
     plane = this->frustum.planes[2];
     f32 denom3 = upDir[0] * plane[0] + upDir[1] * plane[1];
@@ -356,7 +356,7 @@ s32 GolCameraBase::vfunc10(f32* pos, f32 dist, f32* outHit) {
     hitPoint[0] = pos[0] + hitDir[0];
     hp[1] = pos[1] + hitDir[1];
     hp[2] = pos[2] + hitDir[2];
-    this->vfunc9(hp, slot3);
+    this->worldToScreen(hp, slot3);
 
     outHit[0] = slot1[0];
     outHit[2] = slot0[0];
@@ -366,18 +366,18 @@ s32 GolCameraBase::vfunc10(f32* pos, f32 dist, f32* outHit) {
     return result;
 }
 
-void GolCameraBase::func_80014BF0() {
+void GolCameraBase::snapToTarget() {
     GolModelEntity* scene = this->sceneTarget;
     if (scene == NULL) {
         return;
     }
 
-    scene->vfunc24(0);
+    scene->poseSkeleton(0);
 
     scene = this->sceneTarget;
-    Unk_800BD420* world = scene->vfunc23(0);
+    GolSkeletonBase* world = scene->getSkeleton(0);
 
-    GolTransformBase* child = world->vfunc7(this->field_28);
+    GolTransformBase* child = world->getTransform(this->field_28);
 
     Vec3f pos;
     Vec3f newPos;
@@ -386,56 +386,56 @@ void GolCameraBase::func_80014BF0() {
     Vec3f newDir1;
     Vec3f newDir2;
 
-    child->vfunc17(&pos.x);
-    child->vfunc9(&dir1.x, &dir2.x);
+    child->getPosition(&pos.x);
+    child->getRightForward(&dir1.x, &dir2.x);
 
     while (1) {
         child = child->parent;
         if (child == NULL) {
             break;
         }
-        child->vfunc2(&pos.x, &newPos.x);
-        child->vfunc4(&dir1.x, &newDir1.x);
-        child->vfunc4(&dir2.x, &newDir2.x);
+        child->transformPoint(&pos.x, &newPos.x);
+        child->transformVector(&dir1.x, &newDir1.x);
+        child->transformVector(&dir2.x, &newDir2.x);
         pos = newPos;
         dir1 = newDir1;
         dir2 = newDir2;
     }
 
     scene = this->sceneTarget;
-    scene->vfunc12(&pos, &newPos);
+    scene->localToWorld(&pos, &newPos);
 
     scene = this->sceneTarget;
-    scene->vfunc14(&dir1, &newDir1);
+    scene->localToWorldDir(&dir1, &newDir1);
 
     scene = this->sceneTarget;
-    scene->vfunc14(&dir2, &newDir2);
+    scene->localToWorldDir(&dir2, &newDir2);
 
-    this->node->vfunc18(&newPos.x);
+    this->node->setPosition(&newPos.x);
     this->flags |= 1;
 
     newDir2.x = -newDir2.x;
     newDir2.y = -newDir2.y;
     newDir2.z = -newDir2.z;
 
-    this->node->vfunc10(&newDir1.x, &newDir2.x);
+    this->node->setForwardUp(&newDir1.x, &newDir2.x);
     this->flags |= 1;
 }
 
-void GolCameraBase::func_80014E40() {
+void GolCameraBase::clearTarget() {
     this->sceneTarget = NULL;
     this->field_28 = 0;
 }
 
-void GolCameraBase::func_80014E4C(GolModelEntity* a, s32 b) {
+void GolCameraBase::setTarget(GolModelEntity* a, s32 b) {
     this->sceneTarget = a;
     this->field_28 = b;
 }
 
-void GolCameraBase::vfunc9(f32* point, f32* out) {
+void GolCameraBase::worldToScreen(f32* point, f32* out) {
 }
 
-void GolCameraBase::func_80014E60(f32 value) {
+void GolCameraBase::setAspect(f32 value) {
     if (value > 0.0f) {
         this->aspect = value;
         this->flags |= 8;
@@ -445,14 +445,14 @@ void GolCameraBase::func_80014E60(f32 value) {
     this->flags |= 3;
 }
 
-void GolCameraBase::func_80014EA4(f32 fov, f32 nearClip, f32 farClip, f32 aspect) {
+void GolCameraBase::setProjection(f32 fov, f32 nearClip, f32 farClip, f32 aspect) {
     this->fov = fov;
     this->nearClip = nearClip;
     this->farClip = farClip;
-    func_80014E60(aspect);
+    setAspect(aspect);
 }
 
-void GolCameraBase::func_80014ED0(f32* eye, f32* target, f32* up) {
+void GolCameraBase::lookAt(f32* eye, f32* target, f32* up) {
     f32 dir[3];
     f32 negUp[3];
 
@@ -464,157 +464,157 @@ void GolCameraBase::func_80014ED0(f32* eye, f32* target, f32* up) {
     negUp[1] = -up[1];
     negUp[2] = -up[2];
 
-    this->node->vfunc10(dir, negUp);
-    this->node->vfunc18(eye);
+    this->node->setForwardUp(dir, negUp);
+    this->node->setPosition(eye);
 }
 
 GolCameraBase::~GolCameraBase() {
 }
 
-inline void GolCameraBase::func_800154D4(f32* src, f32* dst) {
-    this->node->vfunc2(src, dst);
+inline void GolCameraBase::transformPoint(f32* src, f32* dst) {
+    this->node->transformPoint(src, dst);
 }
 
-inline void GolCameraBase::func_80015484(FrustumData* out) {
+inline void GolCameraBase::copyFrustum(FrustumData* out) {
     *out = this->frustum;
 }
 
-inline FrustumData* GolCameraBase::func_8001547C() {
+inline FrustumData* GolCameraBase::getFrustum() {
     return &this->frustum;
 }
 
-inline void GolCameraBase::func_8001542C(FrustumNearData* out) {
+inline void GolCameraBase::getFrustumNear(FrustumNearData* out) {
     *out = this->frustum.near;
 }
 
-inline void GolCameraBase::func_800153D0(f32* out) {
-    this->node->vfunc14(out);
+inline void GolCameraBase::getDown(f32* out) {
+    this->node->getUp(out);
     out[0] = -out[0];
     out[1] = -out[1];
     out[2] = -out[2];
 }
 
-inline void GolCameraBase::func_800153A0(f32* vec) {
-    this->node->vfunc14(vec);
+inline void GolCameraBase::getUp(f32* vec) {
+    this->node->getUp(vec);
 }
 
-inline void GolCameraBase::func_80015344(f32* out) {
-    this->node->vfunc15(out);
+inline void GolCameraBase::getBackward(f32* out) {
+    this->node->getForward(out);
     out[0] = -out[0];
     out[1] = -out[1];
     out[2] = -out[2];
 }
 
-inline void GolCameraBase::func_80015314(f32* vec) {
-    this->node->vfunc15(vec);
+inline void GolCameraBase::getForward(f32* vec) {
+    this->node->getForward(vec);
 }
 
-inline void GolCameraBase::func_800152B8(f32* out) {
-    this->node->vfunc13(out);
+inline void GolCameraBase::getLeft(f32* out) {
+    this->node->getRight(out);
     out[0] = -out[0];
     out[1] = -out[1];
     out[2] = -out[2];
 }
 
-inline void GolCameraBase::func_80015288(f32* vec) {
-    this->node->vfunc13(vec);
+inline void GolCameraBase::getRight(f32* vec) {
+    this->node->getRight(vec);
 }
 
-inline void GolCameraBase::func_80015258(f32* a, f32* b) {
-    this->node->vfunc8(a, b);
+inline void GolCameraBase::getOrientation(f32* a, f32* b) {
+    this->node->getForwardUp(a, b);
 }
 
-inline void GolCameraBase::func_80015210(f32* dir, f32* up) {
-    this->node->vfunc10(dir, up);
+inline void GolCameraBase::setOrientation(f32* dir, f32* up) {
+    this->node->setForwardUp(dir, up);
     this->flags |= 1;
 }
 
-inline void GolCameraBase::func_800151C8(GolTransformBase** arg) {
-    this->node->vfunc19(*arg);
+inline void GolCameraBase::copyTransform(GolTransformBase** arg) {
+    this->node->copyFrom(*arg);
     this->flags |= 1;
 }
 
-inline void GolCameraBase::func_80015180(f32* pos) {
-    this->node->vfunc18(pos);
+inline void GolCameraBase::setPosition(f32* pos) {
+    this->node->setPosition(pos);
     this->flags |= 1;
 }
 
-inline void GolCameraBase::func_8001516C(f32 value) {
+inline void GolCameraBase::setFov(f32 value) {
     this->fov = value;
     this->flags |= 2;
 }
 
-inline f32 GolCameraBase::func_80015160() {
+inline f32 GolCameraBase::getFov() {
     return this->fov;
 }
 
-inline f32 GolCameraBase::func_80015154() {
+inline f32 GolCameraBase::getAspect() {
     return this->aspect;
 }
 
-inline f32 GolCameraBase::func_80015148() {
+inline f32 GolCameraBase::getNear() {
     return this->nearClip;
 }
 
-inline void GolCameraBase::func_80015134(f32 value) {
+inline void GolCameraBase::setNear(f32 value) {
     this->nearClip = value;
     this->flags |= 2;
 }
 
-inline f32 GolCameraBase::func_80015128() {
+inline f32 GolCameraBase::getFar() {
     return this->farClip;
 }
 
-inline void GolCameraBase::func_80015114(f32 value) {
+inline void GolCameraBase::setFar(f32 value) {
     this->farClip = value;
     this->flags |= 2;
 }
 
-inline void GolCameraBase::func_800150E4(f32* out) {
-    this->node->vfunc17(out);
+inline void GolCameraBase::getPosition(f32* out) {
+    this->node->getPosition(out);
 }
 
-inline f32 GolCameraBase::func_800150D8() {
+inline f32 GolCameraBase::getNearHalfWidth() {
     return this->field_14;
 }
 
-inline f32 GolCameraBase::func_800150CC() {
+inline f32 GolCameraBase::getNearHalfHeight() {
     return this->field_18;
 }
 
-inline f32 GolCameraBase::func_800150C0() {
+inline f32 GolCameraBase::getFarHalfWidth() {
     return this->field_1C;
 }
 
-inline f32 GolCameraBase::func_800150B4() {
+inline f32 GolCameraBase::getFarHalfHeight() {
     return this->field_20;
 }
 
-inline s32 GolCameraBase::func_800150A4() {
+inline s32 GolCameraBase::isViewValid() {
     return (this->flags ^ 1) & 1;
 }
 
-inline s32 GolCameraBase::func_80015090() {
+inline s32 GolCameraBase::isProjectionValid() {
     return ((this->flags >> 1) ^ 1) & 1;
 }
 
-inline s32 GolCameraBase::func_80015084() {
+inline s32 GolCameraBase::hasWindow() {
     return this->flags & 4;
 }
 
-inline void GolCameraBase::func_8001505C(Viewport* out) {
+inline void GolCameraBase::getViewport(Viewport* out) {
     *out = this->viewport;
 }
 
-inline s32 GolCameraBase::func_80015050() {
+inline s32 GolCameraBase::hasTarget() {
     return this->sceneTarget != NULL;
 }
 
-inline GolModelEntity* GolCameraBase::func_80015044() {
+inline GolModelEntity* GolCameraBase::getTarget() {
     return this->sceneTarget;
 }
 
-inline s32 GolCameraBase::func_80015038() {
+inline s32 GolCameraBase::getTargetNode() {
     return this->field_28;
 }
 

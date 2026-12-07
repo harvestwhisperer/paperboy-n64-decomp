@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-extern char* D_8006F610;
+extern char* gBmpExtension;
 
 #ifdef __cplusplus
 }

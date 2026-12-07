@@ -4,8 +4,8 @@
 #include "common.h"
 
 extern "C" {
-extern s32 D_80148360;  // the heap id the .mab resources allocate with
-void func_80147C64(s32 heap);
+extern s32 gMaterialAnimHeapId;  // the heap id the .mab resources allocate with
+void MaterialAnim_SetHeapId(s32 heap);
 }
 
 #endif

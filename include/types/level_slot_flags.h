@@ -1,0 +1,27 @@
+#ifndef LEVEL_SLOT_FLAGS_H
+#define LEVEL_SLOT_FLAGS_H
+
+#include "common.h"
+
+/* One of LevelSlotFlags's 32 slots: two flags on top of a 30-bit value. */
+struct LevelSlotFlags_Slot {
+    u32 unkBit31 : 1;
+    s32 unkBit30 : 1;
+    u32 unkBits : 30;
+};
+SIZE_ASSERT(LevelSlotFlags_Slot, 0x4);
+
+/* 32 flagged slots (tu_4B220); seg2's LevelRecord holds one at 0xB8. */
+class LevelSlotFlags {
+  public:
+    /* 0x00 */ u32 unk0;
+    /* 0x04 */ LevelSlotFlags_Slot slots[32];
+
+    u32 countFlag30();
+    u32 countFlag31();
+    u32 countFlag30Copy();
+    LevelSlotFlags();
+};
+SIZE_ASSERT(LevelSlotFlags, 0x84);
+
+#endif

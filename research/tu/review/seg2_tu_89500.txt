@@ -1,13 +1,13 @@
 # src/seg2/tu_89500  us rom 89500-89A44  vram 800C1120-800C1664  10 functions  (not in us: func_pal_800C1794)
 # rodata: 7 labels 800B1C90-800B1D00
-# table _vt.12Unk_800B1CB0 (tu_89500, 8 ptrs): func_800C165C _._12Unk_800B1CB0 func_800C1120 func_800C1444 func_800C1588 func_800C1590 func_800C1654 func_800C164C
+# table _vt.10LevelState (tu_89500, 8 ptrs): usesSeg3__10LevelState _._10LevelState enter__10LevelState exit__10LevelState draw__10LevelState update__10LevelStatel loadsLevelData__10LevelState isInGame__10LevelState
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_800C1120 | 800C1120 | 0x324 | - | - | tbl:_vt.12Unk_800B1CB0 | - | libc tu_4BF70 tu_885D0 tu_90C10 tu_94390 tu_94AA0 tu_98090 tu_9D0B0 tu_9FDA0 tu_A2C70 tu_A80B0 tu_B2220 tu_BFF50 tu_DBE20 tu_DD50 | 6: MT.LDB || MT.LDF || MT || LV1 || BG | -; shared 8 | - | -
-no | func_800C1444 | 800C1444 | 0x144 | - | - | tbl:_vt.12Unk_800B1CB0 | - | tu_885D0 tu_94390 tu_94AA0 tu_98090 tu_9D0B0 tu_9FDA0 tu_A2C70 tu_B2220 tu_DBE20 | 0 | -; shared 3 | - | -
-no | func_800C1588 | 800C1588 | 0x8 | - | - | tbl:_vt.12Unk_800B1CB0 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_800B1CB0 da:- | func_800C1590 | 800C1590 | 0x44 | - | - | tbl:_vt.12Unk_800B1CB0 | - | tu_885D0 tu_B2220 | 0 | - | - | -
-no | _._12Unk_800B1CB0 | 800C15D4 | 0x24 | - | - | tbl:_vt.12Unk_800B1CB0 | - | tu_885D0 | 1 | - | - | -
-no | __12Unk_800B1CB0 | 800C15F8 | 0x54 | - | - | tu_88330:1 | - | tu_885D0 | 1 | - | - | -
-no | func_800C164C | 800C164C | 0x8 | - | - | tbl:_vt.12Unk_800B1CB0 | - | - | 0 | - | - | -
-no | func_800C1654 | 800C1654 | 0x8 | - | - | tbl:_vt.12Unk_800B1CB0 | - | - | 0 | - | - | -
-no | func_800C165C | 800C165C | 0x8 | - | - | tbl:_vt.12Unk_800B1CB0 | - | - | 0 | - | - | -
+START | enter__10LevelState | 800C1120 | 0x324 | - | - | tbl:_vt.10LevelState | - | libc tu_4BF70 tu_885D0 tu_90C10 tu_94390 tu_94AA0 tu_98090 tu_9D0B0 tu_9FDA0 tu_A2C70 tu_A80B0 tu_B2220 tu_BFF50 tu_DBE20 tu_DD50 | 6: MT.LDB || MT.LDF || MT || LV1 || BG | -; shared 8 | - | -
+no | exit__10LevelState | 800C1444 | 0x144 | - | - | tbl:_vt.10LevelState | - | tu_885D0 tu_94390 tu_94AA0 tu_98090 tu_9D0B0 tu_9FDA0 tu_A2C70 tu_B2220 tu_DBE20 | 0 | -; shared 3 | - | -
+no | draw__10LevelState | 800C1588 | 0x8 | - | - | tbl:_vt.10LevelState | - | - | 0 | - | - | -
+ro-no ro:shared _vt.10LevelState da:- | update__10LevelStatel | 800C1590 | 0x44 | - | - | tbl:_vt.10LevelState | - | tu_885D0 tu_B2220 | 0 | - | - | -
+no | _._10LevelState | 800C15D4 | 0x24 | - | - | tbl:_vt.10LevelState | - | tu_885D0 | 1 | - | - | -
+no | __10LevelState | 800C15F8 | 0x54 | - | - | tu_88330:1 | - | tu_885D0 | 1 | - | - | -
+no | isInGame__10LevelState | 800C164C | 0x8 | - | - | tbl:_vt.10LevelState | - | - | 0 | - | - | -
+no | loadsLevelData__10LevelState | 800C1654 | 0x8 | - | - | tbl:_vt.10LevelState | - | - | 0 | - | - | -
+no | usesSeg3__10LevelState | 800C165C | 0x8 | - | - | tbl:_vt.10LevelState | - | - | 0 | - | - | -

@@ -27,12 +27,12 @@ static inline f32 stickValue(ControllerDevice* self, s8 raw) {
     return r;
 }
 
-void ControllerDevice::func_80047ED0() {
-    this->func_800410E0(stickValue(this, this->pad->stick_x), this->sticks[0], 0x40000000);
-    this->func_800410E0(stickValue(this, this->pad->stick_y), this->sticks[1], 0x40000002);
+void ControllerDevice::sendStickChanges() {
+    this->sendAxisChange(stickValue(this, this->pad->stick_x), this->sticks[0], 0x40000000);
+    this->sendAxisChange(stickValue(this, this->pad->stick_y), this->sticks[1], 0x40000002);
 }
 
-s32 ControllerDevice::vfunc6(s32 arg1) {
+s32 ControllerDevice::update(s32 arg1) {
     s32 mask;
     s32 i;
 
@@ -55,13 +55,13 @@ s32 ControllerDevice::vfunc6(s32 arg1) {
             } while (i < 16);
         }
         if (this->hasAnalogHooks != 0) {
-            this->func_80047ED0();
+            this->sendStickChanges();
         }
     }
     this->sticks[0] = stickValue(this, this->pad->stick_x);
     this->sticks[1] = stickValue(this, this->pad->stick_y);
     this->prev = *this->pad;
-    InputDevice::vfunc6(arg1);
+    InputDevice::update(arg1);
     return 0;
 }
 
@@ -125,32 +125,32 @@ s32 ControllerDevice::pakCheck() {
         return 1;
     }
     ((N64ControllerSystem*)this->system)->motorInit(&this->pfs, this->port);
-    return mapPfsRc(this, ((N64ControllerSystem*)this->system)->func_800474F8(&this->pfs));
+    return mapPfsRc(this, ((N64ControllerSystem*)this->system)->motorForceStop(&this->pfs));
 }
 
-s32 ControllerDevice::func_8004836C(s32 rc) {
+s32 ControllerDevice::mapPakResult(s32 rc) {
     return mapPfsRc(this, rc);
 }
 
-s32 ControllerDevice::vfunc37() {
+s32 ControllerDevice::motorStop() {
     if (this->system == NULL && this->pakPresent != 0) {
         return 1;
     }
-    return this->func_8004836C(((N64ControllerSystem*)this->system)->motorStop(&this->pfs));
+    return this->mapPakResult(((N64ControllerSystem*)this->system)->motorStop(&this->pfs));
 }
 
-s32 ControllerDevice::vfunc36() {
+s32 ControllerDevice::motorStart() {
     if (this->system == NULL && this->pakPresent != 0) {
         return 1;
     }
-    return this->func_8004836C(((N64ControllerSystem*)this->system)->motorStart(&this->pfs));
+    return this->mapPakResult(((N64ControllerSystem*)this->system)->motorStart(&this->pfs));
 }
 
 s32 ControllerDevice::pakInit() {
     if (this->system == NULL) {
         return 1;
     }
-    return this->func_8004836C(((N64ControllerSystem*)this->system)->motorInit(&this->pfs, this->port));
+    return this->mapPakResult(((N64ControllerSystem*)this->system)->motorInit(&this->pfs, this->port));
 }
 
 void ControllerDevice::onRepeat(s32 axis, f32 val) {
@@ -230,7 +230,7 @@ s32 ControllerDevice::getButtonState(s32 code) {
     }
 }
 
-void ControllerDevice::func_8004869C() {
+void ControllerDevice::sendButtonChanges() {
     if (this->handler != NULL) {
         if (this->pad->button != this->prev.button) {
             s32 i = 0;
@@ -245,14 +245,14 @@ void ControllerDevice::func_8004869C() {
             } while (i < 16);
         }
         if (this->hasAnalogHooks != 0) {
-            this->func_80047ED0();
+            this->sendStickChanges();
         }
     }
 }
 
 INCLUDE_RODATA("src/main/tu_48AD0", _vt.16ControllerDevice);
 
-f32 ControllerDevice::func_80048758(s8 raw) {
+f32 ControllerDevice::scaleStick(s8 raw) {
     s32 stick;
     s32 dz;
 
@@ -283,7 +283,7 @@ s32 ControllerDevice::disconnect() {
     return 1;
 }
 
-s32 ControllerDevice::func_8004880C(InputManager* system, s32 port) {
+s32 ControllerDevice::bind(InputManager* system, s32 port) {
     this->disconnect();
     this->system = system;
     this->port = port;
@@ -317,15 +317,15 @@ ControllerDevice::ControllerDevice() {
     init();
 }
 
-s32 ControllerDevice::func_800489A8() {
+s32 ControllerDevice::isPakPresent() {
     return this->pakPresent;
 }
 
-OSPfs* ControllerDevice::func_800489B4() {
+OSPfs* ControllerDevice::getPfs() {
     return &this->pfs;
 }
 
-void ControllerDevice::func_800489BC(OSContPad* p) {
+void ControllerDevice::setPad(OSContPad* p) {
     this->pad = p;
 }
 

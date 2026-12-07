@@ -1,11 +1,11 @@
 #include "common.h"
-#include "types/unk_8012A208.h"
-#include "types/unk_800B6950.h"
-#include "types/unk_800D991C.h"
-#include "types/unk_801158A8.h"
+#include "types/menu_text_scroller.h"
+#include "types/ui_manager.h"
+#include "types/ui_command_registry.h"
+#include "types/text_renderer.h"
 #include "types/game.h"
 #include "types/app.h"
-#include "types/unk_800BC580.h"
+#include "types/world_object.h"
 #include "types/render/gol_render_device.h"
 #include "src/main/tu_8660.h"
 #include "src/seg2/tu_9FDA0.h"
@@ -15,9 +15,9 @@
 INCLUDE_RODATA("src/seg3/tu_FE470", D_8012A1E0);
 
 // Draws the lines inside the window (heights -8..12), fading those near its edges.
-s32 Unk_8012A208::vfunc27() {
-    Unk_800F1B78_Props6* p = (Unk_800F1B78_Props6*)props;
-    Unk_801158A8* text = D_80129060;
+s32 MenuTextScroller::render() {
+    ObjectRecord_Props6* p = (ObjectRecord_Props6*)props;
+    TextRenderer* text = gTextRenderer;
     text->scale = 0.8f;
     text->unkC = 1;
     text->unk14 = 1;
@@ -37,97 +37,97 @@ s32 Unk_8012A208::vfunc27() {
             } else if (alpha > 255) {
                 alpha = 255;
             }
-            ((GolRenderDevice*)D_8006AB04->unk48->unk78)->vfunc46(alpha, 1);
-            text->func_80114BB0((char*)&p->entries[i], this, 0.0f, y, 1.0f, 0);
-            ((GolRenderDevice*)D_8006AB04->unk48->unk78)->vfunc47();
+            ((GolRenderDevice*)gGameContextPtr->unk48->unk78)->setAlphaOverride(alpha, 1);
+            text->drawFormatted((char*)&p->entries[i], this, 0.0f, y, 1.0f, 0);
+            ((GolRenderDevice*)gGameContextPtr->unk48->unk78)->clearAlphaOverride();
         }
         y -= lineHeight;
     }
     return 0;
 }
 
-s32 Unk_8012A208::vfunc65() {
+s32 MenuTextScroller::pressLeft() {
     return 1;
 }
 
-s32 Unk_8012A208::vfunc63() {
+s32 MenuTextScroller::pressRight() {
     return 1;
 }
 
-void Unk_8012A208::vfunc62() {
+void MenuTextScroller::select() {
 }
 
-void Unk_8012A208::vfunc61() {
+void MenuTextScroller::focusOut() {
 }
 
 // The stub lacks the vtable's 8-byte alignment.
 __asm__(".pushsection .rodata\n    .align 3\n.popsection\n");
-INCLUDE_RODATA("src/seg3/tu_FE470", _vt.12Unk_8012A208);
+INCLUDE_RODATA("src/seg3/tu_FE470", _vt.16MenuTextScroller);
 
 // Starts the lines below the window.
-void Unk_8012A208::vfunc60() {
-    Unk_800F1B78_Props6* p = (Unk_800F1B78_Props6*)props;
+void MenuTextScroller::focusIn() {
+    ObjectRecord_Props6* p = (ObjectRecord_Props6*)props;
     first = 0;
     lineHeight = 1.2f;
     count = p->unk54;
     pos = -10.0f;
     end = (u32)p->unk54 * lineHeight + 12.0f;
-    Unk_800D991C* events = D_80127970;
-    events->func_800D8A64(func_800E79BC()->names[0], 0x7A, 0);
+    UiCommandRegistry* events = gUiCommandRegistry;
+    events->run(getProps()->names[0], 0x7A, 0);
 }
 
-Unk_8012A208::~Unk_8012A208() {
+MenuTextScroller::~MenuTextScroller() {
 }
 
-Unk_8012A208::Unk_8012A208() {
+MenuTextScroller::MenuTextScroller() {
 }
 
-void Unk_8012A208::vfunc24() {
-    Unk_800B7570::vfunc24();
+void MenuTextScroller::release() {
+    UiElement::release();
 }
 
 // Scrolls; once the last line has left, starts again below and tells the hub.
-void Unk_8012A208::vfunc26(s32 dt) {
-    obj->vfunc3(dt);
+void MenuTextScroller::advance(s32 dt) {
+    obj->update(dt);
     pos += dt * 0.001f;
     if (pos >= end) {
         pos = -12.0f;
-        D_80128010->func_800DD8D8(0);
+        gUiManager->handleAction(0);
     }
 }
 
-void Unk_8012A208::vfunc57() {
-    Unk_800B7570::vfunc57();
+void MenuTextScroller::reset() {
+    UiElement::reset();
 }
 
-void Unk_8012A208::vfunc74() {
+void MenuTextScroller::vfunc74() {
 }
 
-void Unk_8012A208::vfunc73() {
+void MenuTextScroller::vfunc73() {
 }
 
-void Unk_8012A208::vfunc72() {
+void MenuTextScroller::vfunc72() {
 }
 
-void Unk_8012A208::vfunc71() {
+void MenuTextScroller::vfunc71() {
 }
 
-void Unk_8012A208::vfunc68() {
+void MenuTextScroller::releaseUp() {
 }
 
-s32 Unk_8012A208::vfunc67() {
+s32 MenuTextScroller::pressUp() {
     return 1;
 }
 
-void Unk_8012A208::vfunc70() {
+void MenuTextScroller::releaseDown() {
 }
 
-s32 Unk_8012A208::vfunc69() {
+s32 MenuTextScroller::pressDown() {
     return 1;
 }
 
-void Unk_8012A208::vfunc66() {
+void MenuTextScroller::releaseLeft() {
 }
 
-void Unk_8012A208::vfunc64() {
+void MenuTextScroller::releaseRight() {
 }

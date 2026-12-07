@@ -1,24 +1,24 @@
 # src/main/tu_2F750  us rom 2F750-313EC  vram 8002EB50-800307EC  20 functions
 # rodata: 6 labels 80002C40-80002CF0
-# table _vt.12Unk_80002C58 (tu_2F750, 18 ptrs): func_800303E8 func_80030334 func_80030280 _._12Unk_80002C58 func_80030690 func_80030510 func_8003049C  + elsewhere tu_23450:11
+# table _vt.8N64Model (tu_2F750, 18 ptrs): readUvVertices__8N64ModelP13GolFileParser readColorVertices__8N64ModelP13GolFileParser readNormalVertices__8N64ModelP13GolFileParser _._8N64Model load__8N64ModelP15GolRenderDevicePCcl create__8N64ModelP15GolRenderDeviceUsllUlUl free__8N64Model  + elsewhere tu_23450:11
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_8002EB50 | 8002EB50 | 0x2C0 | - | - | tu_318E0:1 | func_800301C4 | tu_2C6A0 tu_318E0 | 0 | - | - | -
-open ro:- da:- | func_8002EE10 | 8002EE10 | 0x40C | - | - | tu_318E0:1 | func_800301C4 | tu_2C6A0 tu_318E0 | 2 | - | - | -
-no | func_8002F21C | 8002F21C | 0x314 | - | - | tu_318E0:1 | func_800301C4 | tu_2C6A0 tu_318E0 | 0 | - | - | -
-ro-no ro:order da:- | func_8002F530 | 8002F530 | 0x338 | - | - | tu_318E0:1 | func_800301C4 | tu_2C6A0 tu_318E0 | 0 | - | - | -
-no | func_8002F868 | 8002F868 | 0x44C | - | - | tu_318E0:1 | func_800301C4 | tu_2C6A0 tu_318E0 | 2 | - | - | -
-no | func_8002FCB4 | 8002FCB4 | 0x2C8 | - | - | tu_318E0:1 | - | tu_2C6A0 tu_318E0 | 0 | - | - | -
-no | func_8002FF7C | 8002FF7C | 0x150 | - | - | tu_318E0:1 | - | tu_318E0 | 0 | - | - | -
-no | func_800300CC | 800300CC | 0xF8 | - | - | tu_318E0:1 | - | - | 0 | - | - | -
-no | func_800301C4 | 800301C4 | 0xBC | - | func_8002EB50 func_8002EE10 func_8002F21C func_8002F530 func_8002F868 func_80030690 | - | - | - | 0 | - | - | -
-ro-no ro:order da:- | func_80030280 | 80030280 | 0xB4 | - | - | tbl:_vt.12Unk_80002C58 | - | tu_3B130 tu_4BF70 | 1 | -; shared 1 | - | -
-no | func_80030334 | 80030334 | 0xB4 | - | - | tbl:_vt.12Unk_80002C58 | - | tu_2EEA0 tu_4BF70 | 1 | -; shared 1 | - | -
-no | func_800303E8 | 800303E8 | 0xB4 | - | - | tbl:_vt.12Unk_80002C58 | - | tu_3A0B0 tu_4BF70 | 1 | -; shared 1 | - | -
-no | func_8003049C | 8003049C | 0x74 | - | _._12Unk_80002C58 | tbl:_vt.12Unk_80002C58 | - | tu_23450 | 0 | - | - | -
-ro-no ro:shared D_80002C40 da:- | func_80030510 | 80030510 | 0x180 | - | - | tbl:_vt.12Unk_80002C58 | - | tu_21F80 tu_23450 tu_3A0B0 tu_3B130 tu_3B720 tu_4BF70 | 1 | -; shared 1 | - | -
-ro-no ro:shared _vt.12Unk_80002C58 da:- | func_80030690 | 80030690 | 0xB0 | - | - | tbl:_vt.12Unk_80002C58 | func_800301C4 | tu_23450 | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_80002C58 da:- | _._12Unk_80002C58 | 80030740 | 0x48 | - | - | tbl:_vt.12Unk_80002C58 | func_8003049C | tu_23450 | 1 | - | - | -
-no | __12Unk_80002C58 | 80030788 | 0x40 | - | - | tu_39890:1 tu_3C030:1 | - | tu_23450 | 1 | - | - | -
-no | func_800307C8 | 800307C8 | 0xC | - | - | - | - | - | 0 | - | - | 2: tu_1BE30 tu_A2C70
-no | func_800307D4 | 800307D4 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_1BE30 tu_41CE0 tu_A2C70
-open ro:- da:- | func_800307E0 | 800307E0 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_10B520 tu_1BE30 tu_41CE0 tu_94AA0 tu_A2C70
+START | buildDisplayList__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxP12GolModelBase | 8002EB50 | 0x2C0 | - | - | tu_318E0:1 | computeDlSize__8N64ModellUl | tu_2C6A0 tu_318E0 | 0 | - | - | -
+open ro:- da:- | buildDisplayListScrolled__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxP12GolModelBaseff | 8002EE10 | 0x40C | - | - | tu_318E0:1 | computeDlSize__8N64ModellUl | tu_2C6A0 tu_318E0 | 2 | - | - | -
+no | buildSkinnedDisplayList__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxT3UlP12GolModelBase | 8002F21C | 0x314 | - | - | tu_318E0:1 | computeDlSize__8N64ModellUl | tu_2C6A0 tu_318E0 | 0 | - | - | -
+ro-no ro:order da:- | buildSkinnedDisplayListProj__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxN23UlP12GolModelBase | 8002F530 | 0x338 | - | - | tu_318E0:1 | computeDlSize__8N64ModellUl | tu_2C6A0 tu_318E0 | 0 | - | - | -
+no | buildSkinnedDisplayListScrolled__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxT3UlP12GolModelBaseff | 8002F868 | 0x44C | - | - | tu_318E0:1 | computeDlSize__8N64ModellUl | tu_2C6A0 tu_318E0 | 2 | - | - | -
+no | buildNodeDisplayList__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxP12GolModelBaseP14SortedTreeNode | 8002FCB4 | 0x2C8 | - | - | tu_318E0:1 | - | tu_2C6A0 tu_318E0 | 0 | - | - | -
+no | drawTransformed__8N64ModelP16N64RenderContextP12GolModelBase | 8002FF7C | 0x150 | - | - | tu_318E0:1 | - | tu_318E0 | 0 | - | - | -
+no | computeMaxDlSize__8N64ModelP17N64Model_NodeList | 800300CC | 0xF8 | - | - | tu_318E0:1 | - | - | 0 | - | - | -
+no | computeDlSize__8N64ModellUl | 800301C4 | 0xBC | - | buildDisplayList__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxP12GolModelBase buildDisplayListScrolled__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxP12GolModelBaseff buildSkinnedDisplayList__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxT3UlP12GolModelBase buildSkinnedDisplayListProj__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxN23UlP12GolModelBase buildSkinnedDisplayListScrolled__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxT3UlP12GolModelBaseff load__8N64ModelP15GolRenderDevicePCcl | - | - | - | 0 | - | - | -
+ro-no ro:order da:- | readNormalVertices__8N64ModelP13GolFileParser | 80030280 | 0xB4 | - | - | tbl:_vt.8N64Model | - | tu_3B130 tu_4BF70 | 1 | -; shared 1 | - | -
+no | readColorVertices__8N64ModelP13GolFileParser | 80030334 | 0xB4 | - | - | tbl:_vt.8N64Model | - | tu_2EEA0 tu_4BF70 | 1 | -; shared 1 | - | -
+no | readUvVertices__8N64ModelP13GolFileParser | 800303E8 | 0xB4 | - | - | tbl:_vt.8N64Model | - | tu_3A0B0 tu_4BF70 | 1 | -; shared 1 | - | -
+no | free__8N64Model | 8003049C | 0x74 | - | _._8N64Model | tbl:_vt.8N64Model | - | tu_23450 | 0 | - | - | -
+ro-no ro:shared D_80002C40 da:- | create__8N64ModelP15GolRenderDeviceUsllUlUl | 80030510 | 0x180 | - | - | tbl:_vt.8N64Model | - | tu_21F80 tu_23450 tu_3A0B0 tu_3B130 tu_3B720 tu_4BF70 | 1 | -; shared 1 | - | -
+ro-no ro:shared _vt.8N64Model da:- | load__8N64ModelP15GolRenderDevicePCcl | 80030690 | 0xB0 | - | - | tbl:_vt.8N64Model | computeDlSize__8N64ModellUl | tu_23450 | 0 | - | - | -
+ro-no ro:shared _vt.8N64Model da:- | _._8N64Model | 80030740 | 0x48 | - | - | tbl:_vt.8N64Model | free__8N64Model | tu_23450 | 1 | - | - | -
+no | __8N64Model | 80030788 | 0x40 | - | - | tu_39890:1 tu_3C030:1 | - | tu_23450 | 1 | - | - | -
+no | getVertices__8N64Model | 800307C8 | 0xC | - | - | - | - | - | 0 | - | - | 2: tu_1BE30 tu_A2C70
+no | getMaxDlSize__8N64Model | 800307D4 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_1BE30 tu_41CE0 tu_A2C70
+open ro:- da:- | getDlSize__8N64Model | 800307E0 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_10B520 tu_1BE30 tu_41CE0 tu_94AA0 tu_A2C70

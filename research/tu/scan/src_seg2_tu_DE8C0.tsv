@@ -1,6 +1,6 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-801164E0	func_801164E0	28					1	0		start
-801164FC	func_801164FC	28	0	0	shared _vt.12Unk_800BC4E0	-	1	0		no
-80116518	_._12Unk_800BC4E0	36	0	0	shared _vt.12Unk_800BC4E0	-	1	0		no
-8011653C	__12Unk_800BC4E0	52	0	0	shared _vt.12Unk_800BC4E0	-	1	0		no
-80116570	func_80116570		1	1	shared _vt.12Unk_800BC4E0	-	1	0		ro-no
+801164E0	release__17PlayerWorldObject	28					1	0		start
+801164FC	load__17PlayerWorldObjectP10ObjectDescUcl	28	0	0	shared _vt.17PlayerWorldObject	-	1	0		no
+80116518	_._17PlayerWorldObject	36	0	0	shared _vt.17PlayerWorldObject	-	1	0		no
+8011653C	__17PlayerWorldObject	52	0	0	shared _vt.17PlayerWorldObject	-	1	0		no
+80116570	isPlayer__17PlayerWorldObject		1	1	shared _vt.17PlayerWorldObject	-	1	0		ro-no

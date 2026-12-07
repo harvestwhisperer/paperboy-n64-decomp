@@ -1,68 +1,68 @@
 #include "common.h"
-#include "types/unk_8012C538.h"
-#include "types/unk_800BC580.h"
-#include "types/unk_800D991C.h"
+#include "types/ui_vertical_slider.h"
+#include "types/world_object.h"
+#include "types/ui_command_registry.h"
 #include "src/seg2/tu_9FDA0.h"
 
 INCLUDE_RODATA("src/seg3/tu_107570", D_8012C530);
 
-void Unk_8012C538::vfunc61() {
-    Unk_800D991C* events = D_80127970;
-    events->func_800D8A64(func_800E79BC()->names[0], 0x7B, 0);
+void UiVerticalSlider::focusOut() {
+    UiCommandRegistry* events = gUiCommandRegistry;
+    events->run(getProps()->names[0], 0x7B, 0);
     step = 0;
 }
 
-void Unk_8012C538::vfunc60() {
-    Unk_80129F60::vfunc60();
-    Unk_800D991C* events = D_80127970;
-    events->func_800D8A64(func_800E79BC()->names[0], 0x7A, 0);
+void UiVerticalSlider::focusIn() {
+    MenuSlider::focusIn();
+    UiCommandRegistry* events = gUiCommandRegistry;
+    events->run(getProps()->names[0], 0x7A, 0);
 }
 
 // Action 6: stops and reports the value (event 0x5B).
-void Unk_8012C538::vfunc68() {
+void UiVerticalSlider::releaseUp() {
     step = 0;
-    Unk_800D991C* events = D_80127970;
-    events->func_800D8A64(func_800E79BC()->names[0], 0x5B, func_80135E84());
+    UiCommandRegistry* events = gUiCommandRegistry;
+    events->run(getProps()->names[0], 0x5B, getSliderValue());
 }
 
-s32 Unk_8012C538::vfunc67() {
+s32 UiVerticalSlider::pressUp() {
     step = 1;
     return 1;
 }
 
-s32 Unk_8012C538::vfunc27() {
-    Unk_80129F60::vfunc27();
+s32 UiVerticalSlider::render() {
+    MenuSlider::render();
     return 0;
 }
 
 // Action 8: stops and reports the value (event 0x5C).
-void Unk_8012C538::vfunc70() {
+void UiVerticalSlider::releaseDown() {
     step = 0;
-    Unk_800D991C* events = D_80127970;
-    events->func_800D8A64(func_800E79BC()->names[0], 0x5C, func_80135E84());
+    UiCommandRegistry* events = gUiCommandRegistry;
+    events->run(getProps()->names[0], 0x5C, getSliderValue());
 }
 
-s32 Unk_8012C538::vfunc69() {
+s32 UiVerticalSlider::pressDown() {
     step = -1;
     return 1;
 }
 
-INCLUDE_RODATA("src/seg3/tu_107570", _vt.12Unk_8012C538);
+INCLUDE_RODATA("src/seg3/tu_107570", _vt.16UiVerticalSlider);
 
-Unk_8012C538::~Unk_8012C538() {
+UiVerticalSlider::~UiVerticalSlider() {
 }
 
-Unk_8012C538::Unk_8012C538() {
+UiVerticalSlider::UiVerticalSlider() {
 }
 
-void Unk_8012C538::vfunc24() {
-    Unk_80129F60::vfunc24();
+void UiVerticalSlider::release() {
+    MenuSlider::release();
 }
 
-void Unk_8012C538::vfunc26(s32 dt) {
-    Unk_80129F60::vfunc26(dt);
+void UiVerticalSlider::advance(s32 dt) {
+    MenuSlider::advance(dt);
 }
 
-void Unk_8012C538::vfunc57() {
-    Unk_80129F60::vfunc57();
+void UiVerticalSlider::reset() {
+    MenuSlider::reset();
 }

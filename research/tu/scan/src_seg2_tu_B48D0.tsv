@@ -1,5 +1,5 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800EC4F0	_._12Unk_800EC514	36					0	0		start
-800EC514	__12Unk_800EC514	20	0	0	-	-	0	0		no
-800EC528	func_800EC528	8	0	0	-	-	0	0		no
-800EC530	func_800EC530		1	1	-	-	0	0		open
+800EC4F0	_._13BehaviorState	36					0	0		start
+800EC514	__13BehaviorState	20	0	0	-	-	0	0		no
+800EC528	release__13BehaviorState	8	0	0	-	-	0	0		no
+800EC530	set__13BehaviorStatell		1	1	-	-	0	0		open

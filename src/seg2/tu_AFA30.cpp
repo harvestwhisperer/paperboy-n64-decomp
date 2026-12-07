@@ -1,12 +1,12 @@
 #include "common.h"
-#include "types/unk_800B7570.h"
-#include "types/unk_800B6950.h"
-#include "types/unk_800CC5A0.h"
-#include "types/unk_80001820.h"
-#include "types/unk_80000FA0.h"
-#include "types/unk_800BC418.h"
-#include "types/unk_800C6CA0.h"
-#include "types/unk_800C87D8.h"
+#include "types/ui_element.h"
+#include "types/ui_manager.h"
+#include "types/object_name_table.h"
+#include "types/gol_animated_entity.h"
+#include "types/gol_animation_table.h"
+#include "types/anim_world_object.h"
+#include "types/odb_file.h"
+#include "types/track_obj.h"
 #include "src/seg2/tu_94390.h"
 #include "src/seg2/tu_A2C70.h"
 #include "src/seg2/tu_DBE20.h"
@@ -15,26 +15,26 @@ INCLUDE_RODATA("src/seg2/tu_AFA30", D_800B7540);
 
 // Link `slot`, looked up by its record's name on first use; the "back" link of a kind-3 element
 // that ends a list (or whose links[8] is a kind-8 element) is the current screen's.
-Unk_800B7570* Unk_800B7570::func_800E7650(s32 slot) {
-    Unk_800B7570** link = &links[slot];
-    Unk_800F1B78_Props* rec;
+UiElement* UiElement::getLink(s32 slot) {
+    UiElement** link = &links[slot];
+    ObjectRecord_Props* rec;
     if (*link == NULL) {
-        Unk_800CC5A0* names = D_80127310;
+        ObjectNameTable* names = gObjectNameTable;
         rec = props;
         if (rec != NULL) {
-            *link = (Unk_800B7570*)names->func_800CC3B8(rec->names[slot]);
+            *link = (UiElement*)names->find(rec->names[slot]);
         }
     }
     if (slot == UI_LINK_BACK && desc->unk64 == 3) {
         s32 last = FALSE;
         rec = props;
-        if (func_800E79C8()) {
+        if (isListItem()) {
             last = TRUE;
         } else if (strcmp(rec->text, " END") == 0) {
             last = TRUE;
         }
         if (last) {
-            return D_80128010->prevScreen;
+            return gUiManager->prevScreen;
         }
     }
     return *link;
@@ -44,13 +44,13 @@ INCLUDE_RODATA("src/seg2/tu_AFA30", D_800B7568);
 
 INCLUDE_RODATA("src/seg2/tu_AFA30", D_800B756C);
 
-INCLUDE_RODATA("src/seg2/tu_AFA30", _vt.12Unk_800B7570);
+INCLUDE_RODATA("src/seg2/tu_AFA30", _vt.9UiElement);
 
 // Writes `text` line by line (lines split at ' ' and '\n'), centred on the element.
 #ifdef NON_MATCHING
-void Unk_800B7570::func_800E7730(const char* text, f32 lineHeight) {  // differs: matches; its string comes before the vtable and its floats after (asm keeps them there)
+void UiElement::drawTextLines(const char* text, f32 lineHeight) {  // differs: matches; its string comes before the vtable and its floats after (asm keeps them there)
     char delims[3] = " \n";
-    Unk_801158A8* font = D_80129060;
+    TextRenderer* font = gTextRenderer;
     char buf[0x68];
     char* line;
     s32 lines;
@@ -73,17 +73,17 @@ void Unk_800B7570::func_800E7730(const char* text, f32 lineHeight) {  // differs
         y = lineHeight;
     }
     while (line != NULL) {
-        font->func_801142A0(line, this, 1.0f, y, 1.5f);
+        font->drawShadowed(line, this, 1.0f, y, 1.5f);
         y -= lineHeight;
         line = strtok(NULL, delims);
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_AFA30", func_800E7730);
+INCLUDE_ASM("src/seg2/tu_AFA30", drawTextLines__9UiElementPCcf);
 #endif
 
 #ifdef NON_MATCHING
-void Unk_800B7570::func_800E787C(const char* name) {  // differs: matches; "EB1" comes before the vtable (asm keeps it there)
+void UiElement::setCallerName(const char* name) {  // differs: matches; "EB1" comes before the vtable (asm keeps it there)
     if (name != NULL) {
         if (strcmp(name, "EB1") != 0) {
             strcpy(unk150, name);
@@ -93,95 +93,95 @@ void Unk_800B7570::func_800E787C(const char* name) {  // differs: matches; "EB1"
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_AFA30", func_800E787C);
+INCLUDE_ASM("src/seg2/tu_AFA30", setCallerName__9UiElementPCc);
 #endif
 
 // Shows this element and the ones after it.
 #ifdef NON_MATCHING
-void Unk_800B7570::func_800E78D8() {  // differs: the first call sets $a0 in its delay slot instead of the loop branch's
-    Unk_800B7570* e = this;
+void UiElement::showAll() {  // differs: the first call sets $a0 in its delay slot instead of the loop branch's
+    UiElement* e = this;
     do {
-        e->func_800FA544();
-    } while ((e = e->func_800E7650(UI_LINK_NEXT)) != NULL);
+        e->appear();
+    } while ((e = e->getLink(UI_LINK_NEXT)) != NULL);
 }
 #else
-INCLUDE_ASM("src/seg2/tu_AFA30", func_800E78D8);
+INCLUDE_ASM("src/seg2/tu_AFA30", showAll__9UiElement);
 #endif
 
 // Hides this element and the ones after it.
 #ifdef NON_MATCHING
-void Unk_800B7570::func_800E7918() {  // differs: the first call sets $a0 in its delay slot instead of the loop branch's
-    Unk_800B7570* e = this;
+void UiElement::hideAll() {  // differs: the first call sets $a0 in its delay slot instead of the loop branch's
+    UiElement* e = this;
     do {
-        e->func_800FA530();
-    } while ((e = e->func_800E7650(UI_LINK_NEXT)) != NULL);
+        e->disappear();
+    } while ((e = e->getLink(UI_LINK_NEXT)) != NULL);
 }
 #else
-INCLUDE_ASM("src/seg2/tu_AFA30", func_800E7918);
+INCLUDE_ASM("src/seg2/tu_AFA30", hideAll__9UiElement);
 #endif
 
-void Unk_800F1B78_Props4::func_800E7958(Vec3f* v) {
+void ObjectRecord_Props4::setStartPos(Vec3f* v) {
     unk7C.x = v->x;
     unk7C.y = v->y;
     unk7C.z = v->z;
 }
 
-void Unk_800F1B78_Props4::func_800E7974(Vec3f* out) {
+void ObjectRecord_Props4::getStartPos(Vec3f* out) {
     out->x = unk7C.x;
     out->y = unk7C.y;
     out->z = unk7C.z;
 }
 
-void Unk_800F1B78_Props::func_800E7990(s32 value) {
+void ObjectRecord_Props::setHidden(s32 value) {
     hidden = value;
 }
 
-void Unk_800F1B78_Props::func_800E7998(u8* rgba) {
+void ObjectRecord_Props::setColor(u8* rgba) {
     color[0] = rgba[0];
     color[1] = rgba[1];
     color[2] = rgba[2];
     color[3] = rgba[3];
 }
 
-Unk_800F1B78_Props* Unk_800B7570::func_800E79BC() {
+ObjectRecord_Props* UiElement::getProps() {
     return props;
 }
 
 // Whether links[8] is a kind-8 element.
 #ifdef NON_MATCHING
-s32 Unk_800B7570::func_800E79C8() {  // differs: kind == 8 is li/beq, not xori/beqz
-    Unk_800B7570* e = func_800E7650(8);
+s32 UiElement::isListItem() {  // differs: kind == 8 is li/beq, not xori/beqz
+    UiElement* e = getLink(8);
     if (e != NULL && e->desc->unk64 == 8) {
         return TRUE;
     }
     return FALSE;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_AFA30", func_800E79C8);
+INCLUDE_ASM("src/seg2/tu_AFA30", isListItem__9UiElement);
 #endif
 
-s32 Unk_800B7570::func_800E7A04() {
+s32 UiElement::isList() {
     return desc->unk64 == 8;
 }
 
-void Unk_800F1B78_Props2::func_800E7A18() {
+void ObjectRecord_Props2::nextOption() {
     index++;
     if (index >= count) {
         index = 0;
     }
 }
 
-void Unk_800B7570::func_800E7A40() {
+void UiElement::clearLinks() {
     s32 i;
     for (i = UI_LINK_COUNT - 1; i >= 0; i--) {
         links[i] = NULL;
     }
 }
 
-Unk_800B7570::~Unk_800B7570() {
+UiElement::~UiElement() {
 }
 
-Unk_800B7570::Unk_800B7570() {
+UiElement::UiElement() {
     s32 i;
     for (i = UI_LINK_COUNT - 1; i >= 0; i--) {
         links[i] = NULL;
@@ -190,43 +190,43 @@ Unk_800B7570::Unk_800B7570() {
     flags |= 8;
 }
 
-s32 Unk_800B7570::vfunc27() {
-    return Unk_800B8BC8::vfunc27();
+s32 UiElement::render() {
+    return GameObject::render();
 }
 
 // Plays the model's animation with id `id`, if it has one.
-static inline void playAnim(Unk_800B7570* e, s32 id) {
-    Unk_800BC580* m = e->obj;
+static inline void playAnim(UiElement* e, s32 id) {
+    WorldObject* m = e->obj;
     s32 count = m->obj->anims->numParts;
     s32 first = 0;
-    u8 anim = ((Unk_800BC418*)m)->data->func_800EB424(id);
+    u8 anim = ((AnimWorldObject*)m)->data->indexOf(id);
     if (anim >= first && anim < count) {
         e->obj->obj->animEntity->flags |= 0x10000;
-        e->obj->obj->animEntity->func_8001FEB8(anim);
+        e->obj->obj->animEntity->setAnim(anim);
     }
 }
 
-void Unk_800B7570::func_800E7AFC(s32 id) {
-    playAnim(this, id);
+void UiElement::playAnim(s32 id) {
+    ::playAnim(this, id);
 }
 
-void Unk_800B7570::vfunc76() {
-    playAnim(this, 0x4D);
+void UiElement::playIdleAnim() {
+    ::playAnim(this, 0x4D);
 }
 
-void Unk_800B7570::vfunc75() {
-    playAnim(this, 0xB8);
+void UiElement::vfunc75() {
+    ::playAnim(this, 0xB8);
 }
 
-void Unk_800B7570::vfunc24() {
-    Unk_800B9300::vfunc24();
+void UiElement::release() {
+    ScriptedObject::release();
 }
 
-void Unk_800B7570::vfunc26(s32 steps) {
-    Unk_800B9300::vfunc26(steps);
+void UiElement::advance(s32 steps) {
+    ScriptedObject::advance(steps);
 }
 
-void Unk_800B7570::vfunc57() {
-    Unk_800B9300::vfunc57();
+void UiElement::reset() {
+    ScriptedObject::reset();
     unk14C = 0;
 }

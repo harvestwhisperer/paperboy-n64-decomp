@@ -1,94 +1,94 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80030CE0	func_80030CE0	424					4	2		start
-80030E88	func_80030E88	744	0	0	ok	shared D_80072C2C	2	0		no
-80031170	func_80031170	1396	1	1	shared _vt.16N64RenderContext	shared D_80072C2C	2	0		ro-no
-800316E4	func_800316E4	808	0	0	shared _vt.16N64RenderContext	shared D_80072C2C	2	0		no
-80031A0C	func_80031A0C	332	0	0	shared _vt.16N64RenderContext	shared D_80072C2C	1	0		no
-80031B58	func_80031B58	448	0	0	shared _vt.16N64RenderContext	shared D_80072C2C	0	1		no
-80031D18	func_80031D18	740	0	0	shared _vt.16N64RenderContext	shared D_80072C2C	2	0		no
-80031FFC	func_80031FFC	2128	0	0	shared _vt.16N64RenderContext	shared D_80072C2C	6	0		no
-8003284C	func_8003284C	1156	0	0	shared _vt.16N64RenderContext	shared D_80072C2C	1	2		no
-80032CD0	func_80032CD0	752	1	1	shared _vt.16N64RenderContext	shared D_80072C28	1	1		ro-no
-80032FC0	func_80032FC0	216	1	1	shared _vt.16N64RenderContext	shared D_80072C20	1	0		ro-no
-80033098	func_80033098	1168	0	0	shared _vt.16N64RenderContext	shared D_80072C20	4	0		no
-80033528	func_80033528	2736	0	0	shared _vt.16N64RenderContext	shared D_80072C20	0	0		no
-80033FD8	func_80033FD8	536	0	0	shared _vt.16N64RenderContext	shared D_80072C20	1	0		no
-800341F0	func_800341F0	1324	1	1	shared _vt.16N64RenderContext	shared D_80072C20	0	0		ro-no
-8003471C	func_8003471C	360	0	0	shared _vt.16N64RenderContext	shared D_80072C20	1	0		no
-80034884	func_80034884	352	0	0	shared _vt.16N64RenderContext	shared D_80072C20	3	0		no
-800349E4	func_800349E4	372	0	0	shared _vt.16N64RenderContext	shared D_80072C20	7	0		no
-80034B58	func_80034B58	1036	0	0	shared _vt.16N64RenderContext	shared D_80072C20	0	0		no
-80034F64	func_80034F64	4516	0	0	shared _vt.16N64RenderContext	shared D_80072C20	1	0		no
-80036108	func_80036108	80	0	0	shared _vt.16N64RenderContext	shared D_80072C20	0	1		no
-80036158	func_80036158	144	0	1	shared _vt.16N64RenderContext	shared D_80072C20	0	0		no
-800361E8	func_800361E8	152	0	1	shared _vt.16N64RenderContext	shared D_80072C20	0	0		no
-80036280	func_80036280	64	1	0	shared _vt.16N64RenderContext	shared D_80072C20	1	0		no
-800362C0	func_800362C0	8	1	0	shared _vt.16N64RenderContext	shared D_80072C20	1	0		no
-800362C8	func_800362C8	16	0	1	shared _vt.16N64RenderContext	shared D_80072C20	1	0		no
-800362D8	func_800362D8	68	0	1	shared _vt.16N64RenderContext	shared D_80072C20	0	0		no
-8003631C	func_8003631C	68	0	0	shared _vt.16N64RenderContext	shared D_80072C20	0	0		no
-80036360	func_80036360	12	1	0	shared _vt.16N64RenderContext	shared D_80072C20	0	0		no
-8003636C	func_8003636C	52	0	0	shared _vt.16N64RenderContext	shared D_80072C20	1	0		no
-800363A0	func_800363A0	120	1	0	shared _vt.16N64RenderContext	shared D_80072C20	1	0		no
-80036418	func_80036418	8	0	1	shared _vt.16N64RenderContext	shared D_80072C20	1	0		no
-80036420	func_80036420	192	1	0	shared _vt.16N64RenderContext	shared D_80072C20	1	0		no
-800364E0	func_800364E0	264	1	0	shared _vt.16N64RenderContext	shared D_80072C20	1	0		no
-800365E8	func_800365E8	140	0	1	shared _vt.16N64RenderContext	shared D_80072C20	1	0		no
-80036674	func_80036674	156	0	0	shared _vt.16N64RenderContext	shared D_80072C20	1	0		no
-80036710	func_80036710	180	1	0	shared _vt.16N64RenderContext	shared D_80072C20	1	0		no
-800367C4	func_800367C4	180	0	0	shared _vt.16N64RenderContext	shared D_80072C20	1	0		no
-80036878	func_80036878	180	0	1	shared _vt.16N64RenderContext	shared D_80072C20	1	0		no
-8003692C	func_8003692C	8	0	0	shared _vt.16N64RenderContext	shared D_80072C20	1	0		no
-80036934	func_80036934	8	0	0	shared _vt.16N64RenderContext	shared D_80072C20	1	0		no
-8003693C	func_8003693C	24	0	0	shared _vt.16N64RenderContext	shared D_80072C20	1	0		no
-80036954	func_80036954	8	0	0	shared _vt.16N64RenderContext	shared D_80072C20	1	0		no
-8003695C	func_8003695C	24	0	0	shared _vt.16N64RenderContext	shared D_80072C20	1	0		no
-80036974	func_80036974	8	0	0	shared _vt.16N64RenderContext	shared D_80072C20	1	0		no
-8003697C	func_8003697C	216	0	0	shared _vt.16N64RenderContext	shared D_80072C20	1	0		no
-80036A54	func_80036A54	12	0	0	shared _vt.16N64RenderContext	shared D_80072C20	1	0		no
-80036A60	func_80036A60	8	1	0	shared _vt.16N64RenderContext	shared D_80072C20	1	0		no
-80036A68	func_80036A68	56	0	1	shared _vt.16N64RenderContext	shared D_80072C20	1	0		no
-80036AA0	func_80036AA0	76	1	0	shared _vt.16N64RenderContext	shared D_80072C20	1	0		no
-80036AEC	func_80036AEC	264	0	0	shared _vt.16N64RenderContext	shared D_80072C20	0	0		no
-80036BF4	func_80036BF4	12	0	0	shared _vt.16N64RenderContext	shared D_80072C20	0	1		no
-80036C00	func_80036C00	24	1	0	shared _vt.16N64RenderContext	shared D_80072C2C	1	0		no
-80036C18	func_80036C18	364	0	1	shared _vt.16N64RenderContext	shared D_80072C2C	1	0		no
-80036D84	func_80036D84	224	0	0	shared _vt.16N64RenderContext	shared D_80072C2C	0	0		no
-80036E64	func_80036E64	96	0	0	shared _vt.16N64RenderContext	shared D_80072C2C	0	0		no
-80036EC4	func_80036EC4	16	0	0	shared _vt.16N64RenderContext	shared D_80072C2C	1	0		no
-80036ED4	func_80036ED4	20	0	0	shared _vt.16N64RenderContext	shared D_80072C2C	1	0		no
-80036EE8	func_80036EE8	140	0	1	shared _vt.16N64RenderContext	shared D_80072C2C	1	0		no
-80036F74	func_80036F74	140	0	0	shared _vt.16N64RenderContext	shared D_80072C2C	1	0		no
-80037000	func_80037000	260	1	0	shared _vt.16N64RenderContext	shared D_80072C2C	0	0		no
-80037104	func_80037104	260	0	0	shared _vt.16N64RenderContext	shared D_80072C2C	1	0		no
-80037208	func_80037208	156	0	1	shared _vt.16N64RenderContext	shared D_80072C2C	0	0		no
-800372A4	func_800372A4	48	0	0	shared _vt.16N64RenderContext	shared D_80072C2C	0	0		no
-800372D4	func_800372D4	76	0	0	shared _vt.16N64RenderContext	shared D_80072C2C	0	1		no
-80037320	func_80037320	88	1	0	shared _vt.16N64RenderContext	shared D_80072C2C	1	0		no
-80037378	func_80037378	80	0	1	shared _vt.16N64RenderContext	shared D_80072C2C	0	0		no
-800373C8	func_800373C8	180	0	1	shared _vt.16N64RenderContext	shared D_80072C2C	1	0		no
-8003747C	func_8003747C	196	0	0	shared _vt.16N64RenderContext	shared D_80072C2C	1	0		no
-80037540	func_80037540	76	1	0	shared _vt.16N64RenderContext	shared D_80072C2C	1	0		no
-8003758C	func_8003758C	12	0	0	shared _vt.16N64RenderContext	shared D_80072C2C	1	0		no
-80037598	func_80037598	12	0	1	shared _vt.16N64RenderContext	shared D_80072C2C	0	1		no
+80030CE0	reset__16N64RenderContext	424					4	2		start
+80030E88	drawModelScrolled__16N64RenderContextP14GolModelEntityff	744	0	0	ok	shared gDisplayListSize	2	0		no
+80031170	emitModel__16N64RenderContextP14GolModelEntityP14N64DisplayListl	1396	1	1	shared _vt.16N64RenderContext	shared gDisplayListSize	2	0		ro-no
+800316E4	drawSortedModel__16N64RenderContextP17GolBspModelEntity	808	0	0	shared _vt.16N64RenderContext	shared gDisplayListSize	2	0		no
+80031A0C	drawBillboard__16N64RenderContextP12GolBillboard	332	0	0	shared _vt.16N64RenderContext	shared gDisplayListSize	1	0		no
+80031B58	open__16N64RenderContextP12N64DrawStateP14N64FrameBufferll	448	0	0	shared _vt.16N64RenderContext	shared gDisplayListSize	0	1		no
+80031D18	emitCamera__16N64RenderContextPP3GfxP9N64Camera	740	0	0	shared _vt.16N64RenderContext	shared gDisplayListSize	2	0		no
+80031FFC	setupFrame__16N64RenderContextlP10GolSurfaceP13GolCameraBaseP9ColorRGBA	2128	0	0	shared _vt.16N64RenderContext	shared gDisplayListSize	6	0		no
+8003284C	endScene__16N64RenderContext	1156	0	0	shared _vt.16N64RenderContext	shared gDisplayListSize	1	2		no
+80032CD0	initFormats__16N64RenderContext	752	1	1	shared _vt.16N64RenderContext	shared gGfxSubmitEnabled	1	1		ro-no
+80032FC0	enableZBuffer__16N64RenderContext	216	1	1	shared _vt.16N64RenderContext	shared gRenderContextHeapId	1	0		ro-no
+80033098	drawScreenTriangle__16N64RenderContextP12ScreenVertexN21P11GolMaterial	1168	0	0	shared _vt.16N64RenderContext	shared gRenderContextHeapId	4	0		no
+80033528	emitTextureLoad__16N64RenderContextPP3GfxP10GolSurface	2736	0	0	shared _vt.16N64RenderContext	shared gRenderContextHeapId	0	0		no
+80033FD8	drawModelTransformed__16N64RenderContextP14GolModelEntityP12DrawCallbackl	536	0	0	shared _vt.16N64RenderContext	shared gRenderContextHeapId	1	0		no
+800341F0	transformVertices__16N64RenderContextlUll	1324	1	1	shared _vt.16N64RenderContext	shared gRenderContextHeapId	0	0		ro-no
+8003471C	setViewportScissor__16N64RenderContext	360	0	0	shared _vt.16N64RenderContext	shared gRenderContextHeapId	1	0		no
+80034884	setFullScissor__16N64RenderContext	352	0	0	shared _vt.16N64RenderContext	shared gRenderContextHeapId	3	0		no
+800349E4	addLight__16N64RenderContextP16DirectionalLight	372	0	0	shared _vt.16N64RenderContext	shared gRenderContextHeapId	7	0		no
+80034B58	emitLights__16N64RenderContextP11GolMaterialPP3Gfx	1036	0	0	shared _vt.16N64RenderContext	shared gRenderContextHeapId	0	0		no
+80034F64	emitMaterial__16N64RenderContextP11GolMaterialPP3Gfx	4516	0	0	shared _vt.16N64RenderContext	shared gRenderContextHeapId	1	0		no
+80036108	N64RenderContext_PreNmiThread	80	0	0	shared _vt.16N64RenderContext	shared gRenderContextHeapId	0	1		no
+80036158	disableLighting__16N64RenderContext	144	0	1	shared _vt.16N64RenderContext	shared gRenderContextHeapId	0	0		no
+800361E8	enableLighting__16N64RenderContext	152	0	1	shared _vt.16N64RenderContext	shared gRenderContextHeapId	0	0		no
+80036280	setAmbientLight__16N64RenderContextP9ColorRGBA	64	1	0	shared _vt.16N64RenderContext	shared gRenderContextHeapId	1	0		no
+800362C0	clearAlphaOverride__16N64RenderContext	8	1	0	shared _vt.16N64RenderContext	shared gRenderContextHeapId	1	0		no
+800362C8	setAlphaOverride__16N64RenderContextll	16	0	1	shared _vt.16N64RenderContext	shared gRenderContextHeapId	1	0		no
+800362D8	runCallbackDraw__16N64RenderContextll	68	0	1	shared _vt.16N64RenderContext	shared gRenderContextHeapId	0	0		no
+8003631C	setBoneMatrix__16N64RenderContextl	68	0	0	shared _vt.16N64RenderContext	shared gRenderContextHeapId	0	0		no
+80036360	setCallbackMaterial__16N64RenderContextP11GolMaterial	12	1	0	shared _vt.16N64RenderContext	shared gRenderContextHeapId	0	0		no
+8003636C	drawModelWithCallback__16N64RenderContextP14GolModelEntityP12DrawCallbackl	52	0	0	shared _vt.16N64RenderContext	shared gRenderContextHeapId	1	0		no
+800363A0	waitIdle__16N64RenderContext	120	1	0	shared _vt.16N64RenderContext	shared gRenderContextHeapId	1	0		no
+80036418	func_80036418	8	0	1	shared _vt.16N64RenderContext	shared gRenderContextHeapId	1	0		no
+80036420	drawImage__16N64RenderContextPvfllll	192	1	0	shared _vt.16N64RenderContext	shared gRenderContextHeapId	1	0		no
+800364E0	drawImageRegion__16N64RenderContextPvfllllllll	264	1	0	shared _vt.16N64RenderContext	shared gRenderContextHeapId	1	0		no
+800365E8	drawImageClipped__16N64RenderContextPvfP7GolRectT3	140	0	1	shared _vt.16N64RenderContext	shared gRenderContextHeapId	1	0		no
+80036674	drawImageRegionClipped__16N64RenderContextPvfP7GolRectN23	156	0	0	shared _vt.16N64RenderContext	shared gRenderContextHeapId	1	0		no
+80036710	drawStringFitted__16N64RenderContextPvP11GolFontBasellffll	180	1	0	shared _vt.16N64RenderContext	shared gRenderContextHeapId	1	0		no
+800367C4	drawString__16N64RenderContextPvP11GolFontBasellffll	180	0	0	shared _vt.16N64RenderContext	shared gRenderContextHeapId	1	0		no
+80036878	drawCString__16N64RenderContextPvP11GolFontBasellffll	180	0	1	shared _vt.16N64RenderContext	shared gRenderContextHeapId	1	0		no
+8003692C	needsSquareTextures__16N64RenderContext	8	0	0	shared _vt.16N64RenderContext	shared gRenderContextHeapId	1	0		no
+80036934	needsPow2Textures__16N64RenderContext	8	0	0	shared _vt.16N64RenderContext	shared gRenderContextHeapId	1	0		no
+8003693C	getMaxTextureHeight__16N64RenderContextUl	24	0	0	shared _vt.16N64RenderContext	shared gRenderContextHeapId	1	0		no
+80036954	getMinTextureHeight__16N64RenderContextUl	8	0	0	shared _vt.16N64RenderContext	shared gRenderContextHeapId	1	0		no
+8003695C	getMaxTextureWidth__16N64RenderContextUl	24	0	0	shared _vt.16N64RenderContext	shared gRenderContextHeapId	1	0		no
+80036974	getMinTextureWidth__16N64RenderContextUl	8	0	0	shared _vt.16N64RenderContext	shared gRenderContextHeapId	1	0		no
+8003697C	disableZBuffer__16N64RenderContextl	216	0	0	shared _vt.16N64RenderContext	shared gRenderContextHeapId	1	0		no
+80036A54	getSurface__16N64RenderContext	12	0	0	shared _vt.16N64RenderContext	shared gRenderContextHeapId	1	0		no
+80036A60	func_80036A60	8	1	0	shared _vt.16N64RenderContext	shared gRenderContextHeapId	1	0		no
+80036A68	restore__16N64RenderContext	56	0	1	shared _vt.16N64RenderContext	shared gRenderContextHeapId	1	0		no
+80036AA0	release__16N64RenderContext	76	1	0	shared _vt.16N64RenderContext	shared gRenderContextHeapId	1	0		no
+80036AEC	setZBufferEnabled__16N64RenderContextl	264	0	0	shared _vt.16N64RenderContext	shared gRenderContextHeapId	0	0		no
+80036BF4	N64RenderContext_SetHeapId	12	0	0	shared _vt.16N64RenderContext	shared gRenderContextHeapId	0	1		no
+80036C00	setClearColor__16N64RenderContextP9ColorRGBA	24	1	0	shared _vt.16N64RenderContext	shared gDisplayListSize	1	0		no
+80036C18	beginScene__16N64RenderContextl	364	0	1	shared _vt.16N64RenderContext	shared gDisplayListSize	1	0		no
+80036D84	beginSceneOnTarget__16N64RenderContextlP10GolSurfaceP13GolCameraBaseP9ColorRGBA	224	0	0	shared _vt.16N64RenderContext	shared gDisplayListSize	0	0		no
+80036E64	waitForFreeTask__16N64RenderContext	96	0	0	shared _vt.16N64RenderContext	shared gDisplayListSize	0	0		no
+80036EC4	func_80036EC4	16	0	0	shared _vt.16N64RenderContext	shared gDisplayListSize	1	0		no
+80036ED4	func_80036ED4	20	0	0	shared _vt.16N64RenderContext	shared gDisplayListSize	1	0		no
+80036EE8	disableDither__16N64RenderContext	140	0	1	shared _vt.16N64RenderContext	shared gDisplayListSize	1	0		no
+80036F74	enableDither__16N64RenderContext	140	0	0	shared _vt.16N64RenderContext	shared gDisplayListSize	1	0		no
+80037000	applyCameraFor__16N64RenderContextP13GolCameraBase	260	1	0	shared _vt.16N64RenderContext	shared gDisplayListSize	0	0		no
+80037104	applyCamera__16N64RenderContext	260	0	0	shared _vt.16N64RenderContext	shared gDisplayListSize	1	0		no
+80037208	emitProjection__16N64RenderContextP3Mtx	156	0	1	shared _vt.16N64RenderContext	shared gDisplayListSize	0	0		no
+800372A4	freeDisplayLists__16N64RenderContext	48	0	0	shared _vt.16N64RenderContext	shared gDisplayListSize	0	0		no
+800372D4	openDisplayLists__16N64RenderContext	76	0	0	shared _vt.16N64RenderContext	shared gDisplayListSize	0	1		no
+80037320	close__16N64RenderContext	88	1	0	shared _vt.16N64RenderContext	shared gDisplayListSize	1	0		no
+80037378	computeModelMatrix__16N64RenderContextP14GolModelEntityl	80	0	1	shared _vt.16N64RenderContext	shared gDisplayListSize	0	0		no
+800373C8	drawModelCulled__16N64RenderContextP14GolModelEntityP28GolWorldEntity_FrustumResult	180	0	1	shared _vt.16N64RenderContext	shared gDisplayListSize	1	0		no
+8003747C	drawModel__16N64RenderContextP14GolModelEntity	196	0	0	shared _vt.16N64RenderContext	shared gDisplayListSize	1	0		no
+80037540	setCamera__16N64RenderContextP13GolCameraBase	76	1	0	shared _vt.16N64RenderContext	shared gDisplayListSize	1	0		no
+8003758C	getDrawState__16N64RenderContext	12	0	0	shared _vt.16N64RenderContext	shared gDisplayListSize	1	0		no
+80037598	N64RenderContext_SetDisplayListSize	12	0	1	shared _vt.16N64RenderContext	shared gDisplayListSize	0	1		no
 800375A4	_._16N64RenderContext	156	0	0	shared _vt.16N64RenderContext	-	1	0		no
 80037640	__16N64RenderContext	148	1	0	shared _vt.16N64RenderContext	-	2	0		no
 800376D4	func_800376D4	8	0	0	shared D_80003018	-	0	0		no
-800376DC	func_800376DC	8	0	0	shared D_80003018	-	0	0		no
-800376E4	func_800376E4	8	0	0	shared D_80003018	-	0	0		no
-800376EC	func_800376EC	8	0	0	shared D_80003018	-	0	0		no
+800376DC	setAlphaRef__16N64RenderContextl	8	0	0	shared D_80003018	-	0	0		no
+800376E4	setBlendParam__16N64RenderContextl	8	0	0	shared D_80003018	-	0	0		no
+800376EC	setBlendMode__16N64RenderContextl	8	0	0	shared D_80003018	-	0	0		no
 800376F4	func_800376F4	12	0	0	shared D_80003018	-	0	0		no
-80037700	func_80037700	12	1	0	shared D_80003018	-	0	0		no
-8003770C	func_8003770C	12	0	0	shared D_80003018	-	0	0		no
-80037718	func_80037718	12	0	1	shared D_80003018	-	0	0		no
-80037724	func_80037724	8	0	0	shared D_80003018	-	0	0		no
-8003772C	func_8003772C	12	0	0	shared D_80003018	-	0	0		no
-80037738	func_80037738	8	0	1	shared D_80003018	-	0	0		no
-80037740	func_80037740	12	1	0	shared D_80003018	-	0	0		no
-8003774C	func_8003774C	8	0	0	shared D_80003018	-	0	0		no
-80037754	func_80037754	28	0	0	shared D_80003018	-	0	0		no
-80037770	func_80037770	12	1	0	shared D_80003018	-	0	0		no
-8003777C	func_8003777C	80	0	0	shared D_80003018	-	0	0		no
-800377CC	func_800377CC	44	0	0	shared D_80003018	-	0	0		no
-800377F8	func_800377F8	44	0	1	shared D_80003018	-	0	0		no
+80037700	getAlphaRef__16N64RenderContext	12	1	0	shared D_80003018	-	0	0		no
+8003770C	getBlendParam__16N64RenderContext	12	0	0	shared D_80003018	-	0	0		no
+80037718	getBlendMode__16N64RenderContext	12	0	1	shared D_80003018	-	0	0		no
+80037724	setStateFlags__16N64RenderContextUl	8	0	0	shared D_80003018	-	0	0		no
+8003772C	getStateFlags__16N64RenderContext	12	0	0	shared D_80003018	-	0	0		no
+80037738	setCurrentTexture__16N64RenderContextP10GolSurface	8	0	1	shared D_80003018	-	0	0		no
+80037740	getCurrentTexture__16N64RenderContext	12	1	0	shared D_80003018	-	0	0		no
+8003774C	setCallbackVertexBase__16N64RenderContextl	8	0	0	shared D_80003018	-	0	0		no
+80037754	getDisplayList__16N64RenderContext	28	0	0	shared D_80003018	-	0	0		no
+80037770	getFrame__16N64RenderContext	12	1	0	shared D_80003018	-	0	0		no
+8003777C	setFrustum__16N64RenderContextP11FrustumData	80	0	0	shared D_80003018	-	0	0		no
+800377CC	allocProjMtx__16N64RenderContext	44	0	0	shared D_80003018	-	0	0		no
+800377F8	allocViewport__16N64RenderContext	44	0	1	shared D_80003018	-	0	0		no
 80037824	func_80037824		0	0	shared D_80003018	-	1	0		no

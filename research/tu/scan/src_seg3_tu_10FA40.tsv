@@ -1,15 +1,15 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80147710	func_80147710	340					4	0		start
-80147864	func_80147864	384	0	0	shared D_8012D010	-	1	1		no
-801479E4	func_801479E4	640	0	0	shared D_8012D010	shared D_80148360	1	1		no
-80147C64	func_80147C64	12	0	0	shared D_8012D020	shared D_80148360	0	1		no
-80147C70	func_80147C70	136	1	1	shared D_8012D020	-	0	0		ro-no
-80147CF8	func_80147CF8	88	0	0	shared D_8012D020	-	1	0		no
-80147D50	_._12Unk_8012D0D0	80	1	1	shared D_8012D020	-	1	0		ro-no
-80147DA0	__12Unk_8012D0D0	36	1	1	shared D_8012D020	-	1	0		ro-no
+80147710	load__12MaterialAnimP15GolRenderDevicePCcl	340					4	0		start
+80147864	readKeys__12MaterialAnimP15GolRenderDeviceP13GolFileParser	384	0	0	shared D_8012D010	-	1	1		no
+801479E4	readTracks__12MaterialAnimP13GolFileParser	640	0	0	shared D_8012D010	shared gMaterialAnimHeapId	1	1		no
+80147C64	MaterialAnim_SetHeapId	12	0	0	shared D_8012D020	shared gMaterialAnimHeapId	0	1		no
+80147C70	update__12MaterialAniml	136	1	1	shared D_8012D020	-	0	0		ro-no
+80147CF8	release__12MaterialAnim	88	0	0	shared D_8012D020	-	1	0		no
+80147D50	_._12MaterialAnim	80	1	1	shared D_8012D020	-	1	0		ro-no
+80147DA0	__12MaterialAnim	36	1	1	shared D_8012D020	-	1	0		ro-no
 80147DC4	func_80147DC4	28	0	0	shared D_8012D020	-	1	0		no
-80147DE0	func_80147DE0	12	1	1	-	-	0	0		open
-80147DEC	func_80147DEC	12	0	0	-	-	0	0		no
-80147DF8	func_80147DF8	24	0	0	-	-	0	0		no
-80147E10	func_80147E10	12	1	1	-	-	0	0		open
-80147E1C	func_80147E1C		0	0	-	-	0	0		no
+80147DE0	getKeyCount__12MaterialAnim	12	1	1	-	-	0	0		open
+80147DEC	getKeys__12MaterialAnim	12	0	0	-	-	0	0		no
+80147DF8	getTrack__12MaterialAnimUl	24	0	0	-	-	0	0		no
+80147E10	getTrackCount__12MaterialAnim	12	1	1	-	-	0	0		open
+80147E1C	isLoaded__12MaterialAnim		0	0	-	-	0	0		no

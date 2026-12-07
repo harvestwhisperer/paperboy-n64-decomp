@@ -1,12 +1,12 @@
 #include "common.h"
-#include "types/unk_8012C830.h"
-#include "types/unk_8012CB00.h"
-#include "types/unk_8012D0D0.h"
-#include "types/unk_80148174.h"
+#include "types/movie_model_event.h"
+#include "types/gol_movie_set.h"
+#include "types/material_anim.h"
+#include "types/material_anim_track.h"
 #include "types/gol_file_parser.h"
 #include "types/gol_model_entity.h"
 #include "types/gol_model_base.h"
-#include "types/unk_80001820.h"
+#include "types/gol_animated_entity.h"
 #include "src/main/tu_4BF90.h"
 #include "src/main/tu_8260.h"
 #include "src/seg3/tu_1077B0.h"
@@ -14,7 +14,7 @@
 // Reads the event: `0x2E name { 0x2B start 0x2C duration 0x2D animation 0x2F model
 // 0x30 jointed-model 0x31 bsp-model 0x32 world billboard 0x33 x y z 0x34 ax ay az bx by bz
 // 0x36 [world maf track material slot ...] }`.
-void Unk_8012C830::func_8013F480(Unk_8012CB00* set, GolFileParser* p) {
+void MovieModelEvent::read(GolMovieSet* set, GolFileParser* p) {
     u32 duration;
     u32 token;
     u32 i;
@@ -58,9 +58,9 @@ void Unk_8012C830::func_8013F480(Unk_8012CB00* set, GolFileParser* p) {
                 break;
             case 0x36:
                 trackCount = p->beginArray();
-                func_8004B3BC(D_80148320);
-                tracks = new Unk_8012C830_Track[trackCount];
-                func_8004B390();
+                Heap_PushId(gMovieModelEventHeapId);
+                tracks = new MovieModelEvent_Track[trackCount];
+                Heap_PopId();
                 if (tracks == NULL) {
                     __assert("", 0, 0, 0);
                 }
@@ -92,13 +92,13 @@ void Unk_8012C830::func_8013F480(Unk_8012CB00* set, GolFileParser* p) {
 }
 
 // Finds the model in the set's worlds (by name or index), and the tracks' `.maf` resources.
-void Unk_8012C830::func_8013F7AC() {
+void MovieModelEvent::findModel() {
     char msg[0x40];
 
     if (model == NULL) {
         switch (kind) {
             case 1:
-                if ((model = (GolModelEntity*)set->func_80142A30(modelName)) == NULL) {
+                if ((model = (GolModelEntity*)set->findModel(modelName)) == NULL) {
                     strncpy(msg, modelName, 8);
                     msg[8] = '\0';
                     strcat(msg, ": Unable to find model");
@@ -106,7 +106,7 @@ void Unk_8012C830::func_8013F7AC() {
                 }
                 break;
             case 2:
-                if ((model = (GolModelEntity*)set->func_801429AC(modelName)) == NULL) {
+                if ((model = (GolModelEntity*)set->findJointedModel(modelName)) == NULL) {
                     strncpy(msg, modelName, 8);
                     msg[8] = '\0';
                     strcat(msg, ": Unable to find jointed model");
@@ -114,7 +114,7 @@ void Unk_8012C830::func_8013F7AC() {
                 }
                 break;
             case 3:
-                if ((model = (GolModelEntity*)set->func_80142928(modelName)) == NULL) {
+                if ((model = (GolModelEntity*)set->findBspModel(modelName)) == NULL) {
                     strncpy(msg, modelName, 8);
                     msg[8] = '\0';
                     strcat(msg, ": Unable to find bsp model");
@@ -122,90 +122,90 @@ void Unk_8012C830::func_8013F7AC() {
                 }
                 break;
             case 4:
-                model = (GolModelEntity*)set->func_801428EC(billboard[0], billboard[1]);
+                model = (GolModelEntity*)set->getBillboard(billboard[0], billboard[1]);
                 break;
             default:
                 return;
         }
     }
     if (trackCount != 0 && (u32)(kind - 1) < 3) {
-        Unk_8012C830_Track* t = tracks;
-        Unk_8012C830_Track* end = &tracks[trackCount];
+        MovieModelEvent_Track* t = tracks;
+        MovieModelEvent_Track* end = &tracks[trackCount];
         for (; t < end; t++) {
-            t->maf = set->func_801428B0(t->world, t->mafIndex);
-            t->track = set->func_80142854(t->world, t->mafIndex, t->trackIndex);
+            t->maf = set->getMaf(t->world, t->mafIndex);
+            t->track = set->getMafTrack(t->world, t->mafIndex, t->trackIndex);
         }
     }
 }
 
-void Unk_8012C830::vfunc5(Unk_801422F8* movie, Unk_8013F998* listener) {
+void MovieModelEvent::begin(Movie* movie, MovieListener* listener) {
     if (model != NULL) {
-        translucent = model->vfunc9();
-        model->vfunc3(&pos);
-        model->vfunc16(&vecA, &vecB);
+        translucent = model->isTranslucent();
+        model->setPosition(&pos);
+        model->setOrientation(&vecA, &vecB);
         if (trackCount != 0 && (u32)(kind - 1) < 3) {
-            Unk_8012C830_Track* t = tracks;
-            Unk_8012C830_Track* end = &tracks[trackCount];
+            MovieModelEvent_Track* t = tracks;
+            MovieModelEvent_Track* end = &tracks[trackCount];
             for (; t < end; t++) {
                 GolModelBase* m = model->overrideAnim[t->slot];
                 if (m == NULL) {
                     m = model->anim[t->slot];
                 }
-                t->track->func_80148024(&m->materialTable, t->material, 1);
+                t->track->start(&m->materialTable, t->material, 1);
             }
         }
         if (kind == 2 && anim >= 0) {
-            ((Unk_80001820*)model)->func_8001FEB8(anim);
+            ((GolAnimatedEntity*)model)->setAnim(anim);
             model->flags |= 0x10000;
         }
-        Unk_8012C960::vfunc5(movie, listener);
+        MovieEvent::begin(movie, listener);
         if (listener != NULL) {
-            listener->vfunc5(movie, this, this);
+            listener->onModelStart(movie, this, this);
         }
     }
 }
 
-void Unk_8012C830::vfunc6(Unk_801422F8* movie, Unk_8013F998* listener) {
+void MovieModelEvent::stop(Movie* movie, MovieListener* listener) {
     if (model != NULL) {
         if (kind == 2 && anim >= 0) {
             model->flags &= ~0x10000;
         }
-        Unk_8012C960::vfunc6(movie, listener);
+        MovieEvent::stop(movie, listener);
         if (listener != NULL) {
-            listener->vfunc6(movie, this, this);
+            listener->onModelStop(movie, this, this);
         }
     }
 }
 
-void Unk_8012C830::vfunc4(GolRenderDevice* dev) {
+void MovieModelEvent::drawTranslucent(GolRenderDevice* dev) {
     if (active && translucent) {
-        model->vfunc8(dev);
+        model->draw(dev);
     }
 }
 
-void Unk_8012C830::vfunc3(GolRenderDevice* dev) {
+void MovieModelEvent::draw(GolRenderDevice* dev) {
     if (active && !translucent) {
-        model->vfunc8(dev);
+        model->draw(dev);
     }
 }
 
-void Unk_8012C830::vfunc2(s32 dt) {
+void MovieModelEvent::update(s32 dt) {
     if (active) {
         u32 i;
-        model->vfunc4(dt);
+        model->update(dt);
         for (i = 0; i < trackCount; i++) {
-            Unk_8012C830_Track* t = (Unk_8012C830_Track*)(i * sizeof(Unk_8012C830_Track) + (u32)tracks);
-            t->track->func_80147EE0(dt, t->maf->keys, t->maf->keyCount);
+            MovieModelEvent_Track* t = (MovieModelEvent_Track*)(i * sizeof(MovieModelEvent_Track) + (u32)tracks);
+            t->track->update(dt, t->maf->keys, t->maf->keyCount);
         }
     }
 }
 
 #ifndef NON_MATCHING
 __asm__(".pushsection .rodata\n    .align 3\n.popsection\n");
-INCLUDE_RODATA("src/seg3/tu_1077B0", _vt.12Unk_8012C830);
+INCLUDE_RODATA("src/seg3/tu_1077B0", _vt.15MovieModelEvent);
 #endif
 
-void Unk_8012C830::func_8013FD00() {
+void MovieModelEvent::freeTracks() {
     if (tracks != NULL) {
         delete[] tracks;
     }
@@ -230,7 +230,7 @@ void Unk_8012C830::func_8013FD00() {
     vecB.z = 1.0f;
 }
 
-void Unk_8012C830::func_8013FD8C() {
+void MovieModelEvent::clearModel() {
     kind = 0;
     modelName[0] = '\0';
     billboard[0] = 0;
@@ -252,42 +252,42 @@ void Unk_8012C830::func_8013FD8C() {
     vecB.z = 1.0f;
 }
 
-Unk_8012C830::~Unk_8012C830() {
-    func_8013FD00();
+MovieModelEvent::~MovieModelEvent() {
+    freeTracks();
 }
 
-Unk_8012C830::Unk_8012C830() {
-    func_8013FD8C();
+MovieModelEvent::MovieModelEvent() {
+    clearModel();
 }
 
-Unk_8012C830_Track* Unk_8012C830::func_8013FE6C(s32 i) {
+MovieModelEvent_Track* MovieModelEvent::getTrack(s32 i) {
     return &tracks[i];
 }
 
-u32 Unk_8012C830::func_8013FE84() {
+u32 MovieModelEvent::getTrackCount() {
     return trackCount;
 }
 
-void Unk_8012C830::func_8013FE90(GolModelEntity* m) {
+void MovieModelEvent::setModel(GolModelEntity* m) {
     model = m;
 }
 
-GolModelEntity* Unk_8012C830::func_8013FE98() {
+GolModelEntity* MovieModelEvent::getModel() {
     return model;
 }
 
-GolModelEntity* Unk_8012C830::func_8013FEA4() {
+GolModelEntity* MovieModelEvent::getJointedModel() {
     return model;
 }
 
-GolModelEntity* Unk_8012C830::func_8013FEB0() {
+GolModelEntity* MovieModelEvent::getBspModel() {
     return model;
 }
 
-s32 Unk_8012C830::func_8013FEBC() {
+s32 MovieModelEvent::getKind() {
     return kind;
 }
 
-void func_8013FEC8(s32 heap) {
-    D_80148320 = heap;
+void MovieModelEvent_SetHeapId(s32 heap) {
+    gMovieModelEventHeapId = heap;
 }

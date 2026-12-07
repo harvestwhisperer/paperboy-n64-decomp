@@ -1,8 +1,8 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800EB390	func_800EB390	20					0	0		start
-800EB3A4	_._12Unk_800EB3C8	36	0	0	-	-	0	0		no
-800EB3C8	__12Unk_800EB3C8	16	0	0	-	-	0	0		no
-800EB3D8	func_800EB3D8	76	0	0	-	-	0	0		no
-800EB424	func_800EB424	72	0	0	-	-	0	0		no
-800EB46C	func_800EB46C	24	0	0	-	-	0	0		no
-800EB484	func_800EB484		0	0	-	-	0	0		no
+800EB390	getAt__9TokenListl	20					0	0		start
+800EB3A4	_._9TokenList	36	0	0	-	-	0	0		no
+800EB3C8	__9TokenList	16	0	0	-	-	0	0		no
+800EB3D8	clear__9TokenList	76	0	0	-	-	0	0		no
+800EB424	indexOf__9TokenListl	72	0	0	-	-	0	0		no
+800EB46C	setAt__9TokenListlSc	24	0	0	-	-	0	0		no
+800EB484	resize__9TokenListUc		0	0	-	-	0	0		no

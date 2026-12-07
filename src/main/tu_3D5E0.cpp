@@ -1,13 +1,13 @@
 #include "common.h"
 #include "types/audio.h"
 
-MusicGroupState::~MusicGroupState() {
+MusicBank::~MusicBank() {
 }
 
-MusicGroupState::MusicGroupState() {
+MusicBank::MusicBank() {
     this->unk0 = 0;
 }
 
-u32 MusicGroupState::func_8003CA28() {
+u32 MusicBank::getSongCount() {
     return this->unk0;
 }

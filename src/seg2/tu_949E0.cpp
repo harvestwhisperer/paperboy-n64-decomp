@@ -1,10 +1,10 @@
 #include "common.h"
 #include "src/seg2/tu_949E0.h"
 
-Unk_800CC6AC* D_80127320 = NULL;
+IdList* gIdList = NULL;
 
 // The index of id in the list, -1 if it is not there.
-s32 Unk_800CC6AC::func_800CC600(s32 id) {
+s32 IdList::indexOf(s32 id) {
     for (u32 i = 0; i < 3; i++) {
         if (ids[i] == id) {
             return i;
@@ -13,12 +13,12 @@ s32 Unk_800CC6AC::func_800CC600(s32 id) {
     return -1;
 }
 
-void Unk_800CC6AC::func_800CC62C(s32 id) {
+void IdList::add(s32 id) {
     ids[idCount] = id;
     idCount++;
 }
 
-void Unk_800CC6AC::func_800CC64C() {
+void IdList::reset() {
     unk0 = -1;
     unk4 = 0;
     unk8 = 0;
@@ -32,11 +32,11 @@ void Unk_800CC6AC::func_800CC64C() {
     idCount = 0;
 }
 
-Unk_800CC6AC::~Unk_800CC6AC() {
-    D_80127320 = NULL;
+IdList::~IdList() {
+    gIdList = NULL;
 }
 
-Unk_800CC6AC::Unk_800CC6AC() {
-    D_80127320 = this;
+IdList::IdList() {
+    gIdList = this;
 }
 

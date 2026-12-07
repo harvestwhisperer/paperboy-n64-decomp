@@ -1,6 +1,6 @@
 # src/seg2/tu_B48D0  us rom B48D0-B491C  vram 800EC4F0-800EC53C  4 functions
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | _._12Unk_800EC514 | 800EC4F0 | 0x24 | - | - | tu_B38C0:1 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
-no | __12Unk_800EC514 | 800EC514 | 0x14 | - | - | tu_B38C0:1 | - | - | 0 | - | - | -
-no | func_800EC528 | 800EC528 | 0x8 | - | - | tu_B38C0:1 | - | - | 0 | - | - | -
-open ro:- da:- | func_800EC530 | 800EC530 | 0xC | - | - | tu_8D9F0:1 | - | - | 0 | - | - | -
+START | _._13BehaviorState | 800EC4F0 | 0x24 | - | - | tu_B38C0:1 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
+no | __13BehaviorState | 800EC514 | 0x14 | - | - | tu_B38C0:1 | - | - | 0 | - | - | -
+no | release__13BehaviorState | 800EC528 | 0x8 | - | - | tu_B38C0:1 | - | - | 0 | - | - | -
+open ro:- da:- | set__13BehaviorStatell | 800EC530 | 0xC | - | - | tu_8D9F0:1 | - | - | 0 | - | - | -

@@ -1,8 +1,8 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800E9000	func_800E9000	312					3	0		start
-800E9138	_._12Unk_800B78B0	36	0	0	shared _vt.12Unk_800B78B0	-	1	0		no
-800E915C	__12Unk_800B78B0	52	0	0	shared _vt.12Unk_800B78B0	-	1	0		no
-800E9190	func_800E9190	28	1	1	shared _vt.12Unk_800B78B0	-	1	0		ro-no
-800E91AC	func_800E91AC	156	0	0	shared _vt.12Unk_800B78B0	-	3	0		no
-800E9248	func_800E9248	48	0	0	shared _vt.12Unk_800B78B0	-	1	0		no
-800E9278	func_800E9278		0	0	shared _vt.12Unk_800B78B0	-	1	0		no
+800E9000	select__12UiOptionItem	312					3	0		start
+800E9138	_._12UiOptionItem	36	0	0	shared _vt.12UiOptionItem	-	1	0		no
+800E915C	__12UiOptionItem	52	0	0	shared _vt.12UiOptionItem	-	1	0		no
+800E9190	reset__12UiOptionItem	28	1	1	shared _vt.12UiOptionItem	-	1	0		ro-no
+800E91AC	render__12UiOptionItem	156	0	0	shared _vt.12UiOptionItem	-	3	0		no
+800E9248	advance__12UiOptionIteml	48	0	0	shared _vt.12UiOptionItem	-	1	0		no
+800E9278	release__12UiOptionItem		0	0	shared _vt.12UiOptionItem	-	1	0		no

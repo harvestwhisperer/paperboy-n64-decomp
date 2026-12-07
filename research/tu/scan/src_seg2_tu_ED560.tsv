@@ -1,25 +1,25 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80125180	func_80125180	60					0	0		start
-801251BC	func_801251BC	48	0	0	-	-	0	0		no
-801251EC	func_801251EC	56	0	0	-	-	0	0		no
-80125224	func_80125224	180	0	0	-	-	0	0		no
-801252D8	func_801252D8	224	0	0	-	-	1	0		no
-801253B8	func_801253B8	20	0	0	order	-	0	0		no
-801253CC	func_801253CC	104	0	0	order	-	0	0		no
-80125434	func_80125434	132	0	0	order	-	2	0		no
+80125180	isTranslucent__12GolBillboard	60					0	0		start
+801251BC	draw__12GolBillboardP15GolRenderDevice	48	0	0	-	-	0	0		no
+801251EC	getCurrentMaterial__12GolBillboard	56	0	0	-	-	0	0		no
+80125224	testRange__12GolBillboardP5Vec3fP28GolWorldEntity_FrustumResult	180	0	0	-	-	0	0		no
+801252D8	testFrustum__12GolBillboardP11FrustumDataP28GolWorldEntity_FrustumResult	224	0	0	-	-	1	0		no
+801253B8	clearImage__12GolBillboard	20	0	0	order	-	0	0		no
+801253CC	setAnimatedImage__12GolBillboardP21GolModelMaterialTablelfff	104	0	0	order	-	0	0		no
+80125434	setImage__12GolBillboardP11GolMaterialfff	132	0	0	order	-	2	0		no
 801254B8	__12GolBillboard	108	0	0	shared _vt.12GolBillboard	-	3	0		no
-80125524	func_80125524	12	0	0	-	-	0	0		no
-80125530	func_80125530	8	1	1	-	-	0	0		open
-80125538	func_80125538	12	0	0	-	-	0	0		no
-80125544	func_80125544	16	0	0	-	-	0	0		no
-80125554	func_80125554	44	0	0	-	-	0	0		no
-80125580	func_80125580	28	1	1	-	-	0	0		open
-8012559C	func_8012559C	8	0	0	-	-	0	0		no
-801255A4	func_801255A4	8	0	0	-	-	0	0		no
-801255AC	func_801255AC	28	0	0	-	-	0	0		no
-801255C8	func_801255C8	12	0	0	-	-	0	0		no
-801255D4	func_801255D4	12	0	0	-	-	0	0		no
-801255E0	func_801255E0	8	1	1	-	-	0	0		open
-801255E8	func_801255E8	12	0	0	-	-	0	0		no
-801255F4	func_801255F4	12	0	0	-	-	0	0		no
-80125600	func_80125600		1	1	-	-	0	0		open
+80125524	getFrames__12GolBillboard	12	0	0	-	-	0	0		no
+80125530	setViewDistance__12GolBillboardf	8	1	1	-	-	0	0		open
+80125538	getViewDistance__12GolBillboard	12	0	0	-	-	0	0		no
+80125544	clearFacing__12GolBillboard	16	0	0	-	-	0	0		no
+80125554	setFacing__12GolBillboardP5Vec3f	44	0	0	-	-	0	0		no
+80125580	setPosition__12GolBillboardP5Vec3f	28	1	1	-	-	0	0		open
+8012559C	setHeight__12GolBillboardf	8	0	0	-	-	0	0		no
+801255A4	setWidth__12GolBillboardf	8	0	0	-	-	0	0		no
+801255AC	getOrigin__12GolBillboardP5Vec3f	28	0	0	-	-	0	0		no
+801255C8	getHeight__12GolBillboard	12	0	0	-	-	0	0		no
+801255D4	getWidth__12GolBillboard	12	0	0	-	-	0	0		no
+801255E0	setMaterial__12GolBillboardP11GolMaterial	8	1	1	-	-	0	0		open
+801255E8	isAnimated__12GolBillboard	12	0	0	-	-	0	0		no
+801255F4	hasFacing__12GolBillboard	12	0	0	-	-	0	0		no
+80125600	hasImage__12GolBillboard		1	1	-	-	0	0		open

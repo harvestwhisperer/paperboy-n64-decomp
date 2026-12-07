@@ -1,25 +1,25 @@
 #include "common.h"
-#pragma implementation "unk_800BB700.h"
-#include "types/unk_800BB700.h"
-#include "types/unk_800B9300.h"
+#pragma implementation "rising_motion.h"
+#include "types/rising_motion.h"
+#include "types/scripted_object.h"
 
-Unk_800BB700::~Unk_800BB700() {
+RisingMotion::~RisingMotion() {
 }
 
-Unk_800BB700::Unk_800BB700() {
+RisingMotion::RisingMotion() {
     kind = 0x3B;
     obj = NULL;
 }
 
 // The inline tail, emitted after the vtable (and its literal after it) in reverse order.
-inline void Unk_800BB700::vfunc3() {
-    speed = obj->func_80100FF0(0x32);
+inline void RisingMotion::begin() {
+    speed = obj->getVar(0x32);
 }
 
 // Raises the target (the object itself if it has none) by `speed` per second.
-inline void Unk_800BB700::vfunc4(s32 dt) {
+inline void RisingMotion::update(s32 dt) {
     f32 t = dt * 0.001f;
-    Unk_800B9300* e = obj->target;
+    ScriptedObject* e = obj->target;
     Vec3f pos;
 
     if (e == NULL) {
@@ -27,5 +27,5 @@ inline void Unk_800BB700::vfunc4(s32 dt) {
     }
     pos = e->pos;
     pos.z += t * speed;
-    e->vfunc32(&pos, 1);
+    e->moveTo(&pos, 1);
 }

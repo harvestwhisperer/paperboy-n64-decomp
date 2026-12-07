@@ -1,41 +1,41 @@
 #include "common.h"
 #include "types/gol_stream.h"
-#include "types/unk_800B1938.h"
-#include "types/unk_800BFF2C.h"
+#include "types/game_session.h"
+#include "types/session_runner.h"
 #include "src/seg2/tu_881A0.h"
 
-Unk_800BFF2C* D_801258C0 = NULL;
+SessionRunner* gSessionRunner = NULL;
 
 // Ends the state: the session's vfunc17 (destroy its subsystems), then deletes it.
-void Unk_800BFF2C::func_800BFDC0() {
+void SessionRunner::end() {
     GolStream::setCurrentDir(NULL);
-    session->vfunc17();
-    session->func_80008260();
+    session->destroy();
+    session->deactivate();
     delete session;
     sub = NULL;
 }
 
-void Unk_800BFF2C::func_800BFE30() {
-    session->vfunc18();
+void SessionRunner::run() {
+    session->run();
 }
 
 // Starts the state: makes the session and lets it create its subsystems.
-void Unk_800BFF2C::func_800BFE5C(GameSubContext* s) {
-    session = new Unk_800B1938;
+void SessionRunner::begin(GameSubContext* s) {
+    session = new GameSession;
     sub = s;
     GolStream::setCurrentDir("GameData");
-    session->func_8000826C();
-    session->vfunc16("paperboy.udb", 1);
+    session->activate();
+    session->create("paperboy.udb", 1);
 }
 
-Unk_800BFF2C::~Unk_800BFF2C() {
-    D_801258C0 = NULL;
+SessionRunner::~SessionRunner() {
+    gSessionRunner = NULL;
 }
 
-Unk_800BFF2C::Unk_800BFF2C() {
+SessionRunner::SessionRunner() {
     sub = NULL;
     child = NULL;
-    D_801258C0 = this;
+    gSessionRunner = this;
 }
 
 RODATA_JUNK("0x00, 0x00, 0x00");

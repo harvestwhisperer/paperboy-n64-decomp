@@ -1,22 +1,22 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8003D240	func_8003D240	876					4	2		start
-8003D5AC	func_8003D5AC	256	0	0	shared D_80003D9C	shared D_80074114	0	0		no
-8003D6AC	func_8003D6AC	192	0	0	shared D_80003D9C	shared D_80074114	0	1		no
-8003D76C	func_8003D76C	12	0	0	shared D_80003D9C	shared D_80074114	0	1		no
-8003D778	func_8003D778	64	0	0	shared D_80003D9C	order	0	1		no
-8003D7B8	func_8003D7B8	76	0	0	shared D_80003D9C	-	0	0		no
-8003D804	func_8003D804	104	0	0	shared D_80003D9C	-	0	0		no
-8003D86C	func_8003D86C	108	0	0	shared D_80003D9C	-	0	0		no
-8003D8D8	func_8003D8D8	96	0	0	shared D_80003D9C	-	0	0		no
-8003D938	func_8003D938	100	0	0	shared D_80003D9C	-	1	0		no
-8003D99C	func_8003D99C	156	0	0	shared D_80003D9C	-	0	0		no
-8003DA38	func_8003DA38	128	0	0	shared D_80003D9C	-	1	0		no
-8003DAB8	func_8003DAB8	156	0	0	shared D_80003D9C	-	0	0		no
-8003DB54	func_8003DB54	128	0	0	shared D_80003D9C	-	1	0		no
-8003DBD4	func_8003DBD4	76	0	0	shared D_80003DB0	-	0	0		no
-8003DC20	_._12Unk_80003E38	72	1	1	shared D_80003DB0	-	1	0		ro-no
-8003DC68	__12Unk_80003E38	60	0	0	shared D_80003DB0	-	1	0		no
+8003D240	init__14MusAudioDriverl	876					4	2		start
+8003D5AC	shutdown__14MusAudioDriver	256	0	0	shared D_80003D9C	shared gAudioDriverHeapId	0	0		no
+8003D6AC	MusAudioDriver_ThreadMain	192	0	0	shared D_80003D9C	shared gAudioDriverHeapId	0	1		no
+8003D76C	MusAudioDriver_SetHeapId	12	0	0	shared D_80003D9C	shared gAudioDriverHeapId	0	1		no
+8003D778	syncAudioThread__14MusAudioDriver	64	0	0	shared D_80003D9C	order	0	1		no
+8003D7B8	update__14MusAudioDriver	76	0	0	shared D_80003D9C	-	0	0		no
+8003D804	resumeAll__14MusAudioDriver	104	0	0	shared D_80003D9C	-	0	0		no
+8003D86C	pauseAll__14MusAudioDriver	108	0	0	shared D_80003D9C	-	0	0		no
+8003D8D8	destroyListener__14MusAudioDriverP13SoundListener	96	0	0	shared D_80003D9C	-	0	0		no
+8003D938	createListener__14MusAudioDriver	100	0	0	shared D_80003D9C	-	1	0		no
+8003D99C	destroySoundBank__14MusAudioDriverP12MusSoundBank	156	0	0	shared D_80003D9C	-	0	0		no
+8003DA38	createSoundBank__14MusAudioDriver	128	0	0	shared D_80003D9C	-	1	0		no
+8003DAB8	destroyMusicBank__14MusAudioDriverP12MusMusicBank	156	0	0	shared D_80003D9C	-	0	0		no
+8003DB54	createMusicBank__14MusAudioDriver	128	0	0	shared D_80003D9C	-	1	0		no
+8003DBD4	MusAudioDriver_Clear	76	0	0	shared D_80003DB0	-	0	0		no
+8003DC20	_._14MusAudioDriver	72	1	1	shared D_80003DB0	-	1	0		ro-no
+8003DC68	__14MusAudioDriver	60	0	0	shared D_80003DB0	-	1	0		no
 8003DCA4	func_8003DCA4	28	0	0	shared D_80003DB0	-	1	0		no
-8003DCC0	func_8003DCC0	12	1	1	-	-	0	0		open
-8003DCCC	func_8003DCCC	12	0	0	-	-	0	0		no
-8003DCD8	func_8003DCD8		0	0	-	-	0	0		no
+8003DCC0	MusAudioDriver_IsPaused	12	1	1	-	-	0	0		open
+8003DCCC	MusAudioDriver_GetChannelCount	12	0	0	-	-	0	0		no
+8003DCD8	MusAudioDriver_SetScheduler		0	0	-	-	0	0		no

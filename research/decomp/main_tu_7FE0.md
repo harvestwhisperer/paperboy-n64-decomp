@@ -2,8 +2,8 @@
 
 ## Summary
 - Purpose: (paperboy-n64 `7FE0.cpp`) converts Controller Pak note text between the Pak's
-  character codes and ASCII: `func_800073E0` Pak → ASCII (NUL ends, a leading NUL is a space,
-  unknown codes `*`), `func_8000752C` ASCII → Pak (upper-cased; unknown characters 0x38).
+  character codes and ASCII: `Pak_NoteNameToAscii` Pak → ASCII (NUL ends, a leading NUL is a space,
+  unknown codes `*`), `Pak_AsciiToNoteName` ASCII → Pak (upper-cased; unknown characters 0x38).
   Called by the Controller Pak code (`tu_4A000`).
 - Strings, data: none.
 - Versions: identical.
@@ -11,8 +11,8 @@
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `func_800073E0` | Pak font → ASCII | `tu_4A000` | matching | |
-| `func_8000752C` | ASCII → Pak font | `tu_4A000` | matching | |
+| `Pak_NoteNameToAscii` | Pak font → ASCII | `tu_4A000` | matching | |
+| `Pak_AsciiToNoteName` | ASCII → Pak font | `tu_4A000` | matching | |
 
 ## Open questions
 - TU boundary at ROM 0x8260 (pass 3): the next TU (`tu_8260`) starts with the heap setup and

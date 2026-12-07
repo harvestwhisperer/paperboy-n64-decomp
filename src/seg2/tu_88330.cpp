@@ -3,14 +3,14 @@
 #include "types/app.h"
 #include "types/game.h"
 #include "types/heap.h"
-#include "types/unk_800B1B40.h"
-#include "types/unk_800B1C40.h"
-#include "types/unk_800B1CB0.h"
-#include "types/unk_800B1D20.h"
-#include "types/unk_800B1DD0.h"
-#include "types/unk_800B1E60.h"
-#include "types/unk_800B1EE8.h"
-#include "types/unk_800BFF2C.h"
+#include "types/game_state.h"
+#include "types/cinema_state.h"
+#include "types/level_state.h"
+#include "types/pre_game_state.h"
+#include "types/front_end_state.h"
+#include "types/mem_card_state.h"
+#include "types/paper_state.h"
+#include "types/session_runner.h"
 #include "src/main/tu_4BF70.h"
 #include "src/main/tu_7FE0.h"
 #include "src/main/tu_8DA0.h"
@@ -25,22 +25,22 @@
 #include "src/seg2/tu_8A2A0.h"
 #include "src/seg2/tu_8A720.h"
 
-static Unk_800BFF2C* D_801295E0;
+static SessionRunner* sSessionRunner;
 
-void func_800BFF50(GameSubContext* self) {
+void Game_RunState(GameSubContext* self) {
     s32 state;
     s32 var_s0;
     N64ControllerSystem* controllers;
-    Unk_800B1B40* child;
-    Unk_80000B78* app;
+    GameState* child;
+    N64App* app;
 
-    D_801295E0 = new Unk_800BFF2C;
-    if (self->func_80008C68() == 7) {
-        app = D_8006AB04->unk48;
-        controllers = app->vfunc13();
+    sSessionRunner = new SessionRunner;
+    if (self->getNextState() == 7) {
+        app = gGameContextPtr->unk48;
+        controllers = app->getControllerSystem();
         if (self->unkC == 0) {
             var_s0 = 0;
-            if (func_800C02F4() == 0 && self->unk10 == 0) {
+            if (GameState_IsStartHeldAtBoot() == 0 && self->unk10 == 0) {
                 var_s0 = (u32)controllers->count > 0U;
             }
             if (var_s0 != 0) {
@@ -49,12 +49,12 @@ void func_800BFF50(GameSubContext* self) {
 #else
                 if (osTvType != 0) {
 #endif
-                    self->func_80008C80(1);
+                    self->setNextState(1);
                     if (self->unk5B4 == 0) {
-                        self->func_80008C80(6);
+                        self->setNextState(6);
                     }
                     if (self->unk11C == 0) {
-                        self->func_80008C80(5);
+                        self->setNextState(5);
                     }
                 } else {
                     self->unk8 = 1;
@@ -64,51 +64,51 @@ void func_800BFF50(GameSubContext* self) {
             }
         }
     }
-    self->func_80008C58();
-    D_800768F0.initHeap(D_8006AAE4);
+    self->advanceState();
+    gHeapPool.initHeap(gSoundBankHeap);
     child = NULL;
-    state = self->func_80008C74();
+    state = self->getState();
     switch (state) {
         case 5:
-            child = new Unk_800B1CB0;
+            child = new LevelState;
             break;
         case 4:
-            child = new Unk_800B1D20;
+            child = new PreGameState;
             break;
         case 3:
-            child = new Unk_800B1EE8;
+            child = new PaperState;
             break;
         case 1:
-            child = new Unk_800B1DD0;
+            child = new FrontEndState;
             break;
         case 7:
-            child = new Unk_800B1E60;
+            child = new MemCardState;
             break;
         case 6:
-            child = new Unk_800B1C40;
+            child = new CinemaState;
             break;
     }
-    D_8006AB10->func_800090BC();
+    gGameSubContext->createHelpers();
     if (child != NULL) {
         child->state = state;
     }
-    D_801295E0->child = child;
-    D_801295E0->func_800BFE5C(self);
+    sSessionRunner->child = child;
+    sSessionRunner->begin(self);
     if (child != NULL) {
-        child->vfunc3();
+        child->enter();
     }
-    func_800081A0((s32)D_80125894);
+    Game_CloseArchives((s32)gGameSession);
 #if defined(VERSION_PAL)
     if (osTvType == 0) {
         osViSetYScale(0.833f);
     }
     osViBlack(0);
 #endif
-    D_801295E0->func_800BFE30();
+    sSessionRunner->run();
     if (child != NULL) {
-        child->vfunc4();
+        child->exit();
         delete child;
     }
-    D_801295E0->func_800BFDC0();
-    delete D_801295E0;
+    sSessionRunner->end();
+    delete sSessionRunner;
 }

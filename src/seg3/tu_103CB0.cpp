@@ -1,17 +1,17 @@
 #include "common.h"
-#include "types/unk_8012B938.h"
+#include "types/ui_title_screen.h"
 #include "types/app.h"
 #include "types/game.h"
-#include "types/unk_800B4960.h"
-#include "types/unk_800B6950.h"
-#include "types/unk_800B8730.h"
-#include "types/unk_800BC418.h"
-#include "types/unk_800C6CA0.h"
-#include "types/unk_800D4674.h"
-#include "types/unk_800D5E54.h"
-#include "types/unk_800DA834.h"
-#include "types/unk_801158A8.h"
-#include "types/unk_8004b74c.h"
+#include "types/world_level_db.h"
+#include "types/ui_manager.h"
+#include "types/game_object_manager.h"
+#include "types/anim_world_object.h"
+#include "types/odb_file.h"
+#include "types/camera_rig.h"
+#include "types/input_router.h"
+#include "types/headline_db.h"
+#include "types/text_renderer.h"
+#include "types/sound_front_end.h"
 #include "types/camera/n64_camera.h"
 #include "types/gol_transform_base.h"
 #include "types/render/gol_render_device.h"
@@ -31,14 +31,14 @@ INCLUDE_RODATA("src/seg3/tu_103CB0", D_8012B850);
 
 // The render device, read anew at each use.
 static inline GolRenderDevice* renderDevice() {
-    return (GolRenderDevice*)D_8006AB04->unk48->unk78;
+    return (GolRenderDevice*)gGameContextPtr->unk48->unk78;
 }
 
 // Places the menu camera: eye, the target turned round `axis` while turning, the window.
-void Unk_8012B938::func_8013B980() {
+void UiTitleScreen::placeCamera() {
     GolRenderDevice* dev = renderDevice();
-    N64Camera* cam = D_80127670->unkC;
-    if (D_8006AB10->unk18 != 0) {
+    N64Camera* cam = gCameraRig->unkC;
+    if (gGameSubContext->unk18 != 0) {
         startEye.z = eye.z;
         window.top = -1.7f;
         window.left = -2.2f;
@@ -50,75 +50,75 @@ void Unk_8012B938::func_8013B980() {
     look.y = target.y;
     look.z = target.z;
     if (turning) {
-        D_80148290 += 0.5235988f;
-        func_8000E884(&target, &look, &axis, D_80148290);
+        gTitleSceneAngle += 0.5235988f;
+        vec3_rotate_axis_angle(&target, &look, &axis, gTitleSceneAngle);
     }
     Vec3f pos = eye;
-    cam->node->vfunc18(&pos.x);
+    cam->node->setPosition(&pos.x);
     cam->flags |= CAMERA_VIEW_DIRTY;
-    cam->node->vfunc10(&axis.x, &look.x);
+    cam->node->setForwardUp(&axis.x, &look.x);
     cam->flags |= CAMERA_VIEW_DIRTY;
     cam->farClip = 3000.0f;
     cam->flags |= CAMERA_PROJ_DIRTY;
-    cam->vfunc5(&window);
-    dev->vfunc9(cam);
-    dev->vfunc24();
+    cam->setWindow(&window);
+    dev->setCamera(cam);
+    dev->applyCamera();
 }
 
-INCLUDE_RODATA("src/seg3/tu_103CB0", D_8012B870);
+INCLUDE_RODATA("src/seg3/tu_103CB0", gTitleFlightDir);
 
-INCLUDE_RODATA("src/seg3/tu_103CB0", D_8012B87C);
+INCLUDE_RODATA("src/seg3/tu_103CB0", gTitleFlightUp);
 
 // Shows and draws every object of the level's object list.
 static inline void drawObjects() {
-    Unk_800B8730* objs = D_801286E0;
-    for (u32 i = 0; i < objs->func_800EB6E4(); i++) {
-        Unk_800B8BC8* o = objs->func_800EB6CC(i);
-        o->func_800FA544();
-        o->vfunc27();
+    GameObjectManager* objs = gGameObjectManager;
+    for (u32 i = 0; i < objs->getCount(); i++) {
+        GameObject* o = objs->getItem(i);
+        o->appear();
+        o->render();
     }
 }
 
 // Draws the screen's elements with the menu camera.
-static inline void drawWithCamera(Unk_8012B938* screen) {
+static inline void drawWithCamera(UiTitleScreen* screen) {
     GolRenderDevice* dev = renderDevice();
-    D_80128010->func_800DC944();
-    N64Camera* cam = D_80127670->unkC;
-    cam->vfunc5(&screen->window);
-    dev->vfunc9(cam);
-    dev->vfunc24();
+    gUiManager->setHudCamera();
+    N64Camera* cam = gCameraRig->unkC;
+    cam->setWindow(&screen->window);
+    dev->setCamera(cam);
+    dev->applyCamera();
 }
 
-// Draws the scene, the turned title, D_80127950's title and the prompts.
-s32 Unk_8012B938::vfunc27() {
-    renderDevice()->vfunc57();
-    func_8013B980();
+// Draws the scene, the turned title, gHeadlineDb's title and the prompts.
+s32 UiTitleScreen::render() {
+    renderDevice()->enableZBuffer();
+    placeCamera();
     drawObjects();
     drawWithCamera(this);
-    renderDevice()->vfunc58(0);
-    Vec3f dir = D_8012B870;
-    Vec3f up = D_8012B87C;
+    renderDevice()->disableZBuffer(0);
+    Vec3f dir = gTitleFlightDir;
+    Vec3f up = gTitleFlightUp;
     Vec3f turned;
-    func_8000E884(&dir, &turned, &up, angle);
-    vfunc31(&turned, &up);
-    Unk_800B7570::vfunc27();
-    renderDevice()->vfunc57();
-    Unk_801158A8* text = D_80129060;
+    vec3_rotate_axis_angle(&dir, &turned, &up, angle);
+    turnTo(&turned, &up);
+    UiElement::render();
+    renderDevice()->enableZBuffer();
+    TextRenderer* text = gTextRenderer;
     text->scale = 1.5f;
     text->font = 2;
     text->unk14 = 0;
-    renderDevice()->vfunc58(0);
+    renderDevice()->disableZBuffer(0);
     if (showTitle) {
-        s32 lines = text->func_80115248(D_80127950->unk88);
+        s32 lines = text->countLines(gHeadlineDb->unk88);
         if (lines == 1) {
             text->scale = 2.0f;
-            text->func_80114BB0(D_80127950->unk88, this, 1.5f, 7.0f, 2.3f, 0);
+            text->drawFormatted(gHeadlineDb->unk88, this, 1.5f, 7.0f, 2.3f, 0);
         } else if (lines == 2) {
             text->scale = 2.0f;
-            text->func_80114BB0(D_80127950->unk88, this, 1.5f, 8.0f, 2.3f, 0);
+            text->drawFormatted(gHeadlineDb->unk88, this, 1.5f, 8.0f, 2.3f, 0);
         } else if (lines == 3) {
             text->scale = 1.5f;
-            text->func_80114BB0(D_80127950->unk88, this, 1.5f, 8.0f, 1.6f, 0);
+            text->drawFormatted(gHeadlineDb->unk88, this, 1.5f, 8.0f, 1.6f, 0);
         }
     }
     text->font = 0;
@@ -127,38 +127,38 @@ s32 Unk_8012B938::vfunc27() {
     if (timer > 1000 && prompt) {
         text->unk14 = 1;
         text->scale = 1.4f;
-        text->func_80114BB0("%VABT:GO", this, 0.0f, -3.0f, 1.0f, 0);
+        text->drawFormatted("%VABT:GO", this, 0.0f, -3.0f, 1.0f, 0);
     }
     if (rumble == 0 && prompt) {
         text->unk14 = 1;
         text->scale = 1.3f;
-        text->func_80114BB0("If Using a Rumble Pak%Cinsert it now", this, 0.0f, -4.5f, 1.3f, 0);
+        text->drawFormatted("If Using a Rumble Pak%Cinsert it now", this, 0.0f, -4.5f, 1.3f, 0);
     }
-    D_80128010->func_800DC944();
+    gUiManager->setHudCamera();
     text->font = 0;
     return 0;
 }
 
 // Advances the timers, the turn (until the view has faced forward six times, then the music
 // starts) and the camera window, by `steps` ms.
-void Unk_8012B938::vfunc26(s32 steps) {
-    Vec3f dir = D_8012B870;
-    Vec3f up = D_8012B87C;
+void UiTitleScreen::advance(s32 steps) {
+    Vec3f dir = gTitleFlightDir;
+    Vec3f up = gTitleFlightUp;
     if (prompt) {
         rumbleTimer += steps;
         if (rumbleTimer > 1000) {
-            rumble = D_80127700->func_800D5D3C();
+            rumble = gInputRouter->hasRumblePak();
             rumbleTimer = 0;
         }
     }
     timer += steps;
     if (timer > 2000) {
-        rumble = D_80127700->func_800D5D3C();
+        rumble = gInputRouter->hasRumblePak();
         prompt = 1;
         timer = 0;
     }
     if (turning) {
-        vfunc30(&dir, &up);
+        getOrientation(&dir, &up);
         f32 x = dir.x;
         f32 y = dir.y;
         f32 a;
@@ -182,11 +182,11 @@ void Unk_8012B938::vfunc26(s32 steps) {
         showTitle = 1;
         facings = 5;
         if (!musicStarted) {
-            Unk_8004BA10* music = D_80076D20;
-            GameSubContext* sub = D_8006AB10;
-            music->func_8004B8E4();
+            MusicPlayer* music = gMusicPlayer;
+            GameSubContext* sub = gGameSubContext;
+            music->stop();
             sub->unkF0 = 0x38;
-            music->func_8004B928(0x38, 0);
+            music->play(0x38, 0);
             musicStarted = 1;
         }
     } else {
@@ -214,12 +214,12 @@ void Unk_8012B938::vfunc26(s32 steps) {
 }
 
 // The level's start view, read anew at each use.
-static inline Unk_800B4960* startView() {
-    return D_801274C0;
+static inline WorldLevelDb* startView() {
+    return gWorldLevelDb;
 }
 
 // Gains the focus: starts the flight from the level's start view.
-void Unk_8012B938::vfunc60() {
+void UiTitleScreen::focusIn() {
     Vec3f v;
     v = *(Vec3f*)&startView()->unk1C;
     eye.x = v.x;
@@ -242,7 +242,7 @@ void Unk_8012B938::vfunc60() {
     startTarget.z = v.z;
     unk1E8 = 1;
     turning = 1;
-    ((Unk_800BC418*)obj)->data->func_800EB424(0xBC);
+    ((AnimWorldObject*)obj)->data->indexOf(0xBC);
     unk1A0.x = 0.0f;
     unk1A0.y = 0.0f;
     unk1A0.z = 0.0f;
@@ -256,13 +256,13 @@ void Unk_8012B938::vfunc60() {
     window.top = -15.0f;
     window.right = 20.0f;
     window.bottom = 15.0f;
-    vfunc44(0xFE);
+    playSound(0xFE);
 }
 
-INCLUDE_RODATA("src/seg3/tu_103CB0", _vt.12Unk_8012B938);
+INCLUDE_RODATA("src/seg3/tu_103CB0", _vt.13UiTitleScreen);
 
 // Ends the flight: the title and the window at their final places.
-void Unk_8012B938::func_8013C3AC() {
+void UiTitleScreen::skipFlight() {
     angle = 0.0f;
     turning = 0;
     showTitle = 1;
@@ -274,38 +274,38 @@ void Unk_8012B938::func_8013C3AC() {
     window.left = -2.0f;
 }
 
-s32 Unk_8012B938::vfunc65() {
+s32 UiTitleScreen::pressLeft() {
     return 1;
 }
 
-s32 Unk_8012B938::vfunc63() {
+s32 UiTitleScreen::pressRight() {
     return 1;
 }
 
-void Unk_8012B938::vfunc61() {
-    D_80128010->func_800DC944();
+void UiTitleScreen::focusOut() {
+    gUiManager->setHudCamera();
 }
 
-Unk_8012B938::~Unk_8012B938() {
+UiTitleScreen::~UiTitleScreen() {
 }
 
-Unk_8012B938::Unk_8012B938() {
+UiTitleScreen::UiTitleScreen() {
 }
 
-void Unk_8012B938::vfunc24() {
-    Unk_800B7570::vfunc24();
+void UiTitleScreen::release() {
+    UiElement::release();
 }
 
-void Unk_8012B938::func_8013C4A4() {
+void UiTitleScreen::drawLevelObjects() {
     drawObjects();
 }
 
-void Unk_8012B938::func_8013C524() {
+void UiTitleScreen::drawElements() {
     drawWithCamera(this);
 }
 
-void Unk_8012B938::vfunc57() {
-    Unk_800B7570::vfunc57();
+void UiTitleScreen::reset() {
+    UiElement::reset();
     unk1E8 = 0;
     prompt = 0;
     timer = 0;
@@ -318,41 +318,41 @@ void Unk_8012B938::vfunc57() {
     rumbleTimer = 0;
 }
 
-s32 Unk_8012B938::func_8013C614() {
+s32 UiTitleScreen::isDone() {
     return done;
 }
 
-void Unk_8012B938::vfunc74() {
+void UiTitleScreen::vfunc74() {
 }
 
-void Unk_8012B938::vfunc73() {
+void UiTitleScreen::vfunc73() {
 }
 
-void Unk_8012B938::vfunc72() {
+void UiTitleScreen::vfunc72() {
 }
 
-void Unk_8012B938::vfunc71() {
+void UiTitleScreen::vfunc71() {
 }
 
-void Unk_8012B938::vfunc68() {
+void UiTitleScreen::releaseUp() {
 }
 
-s32 Unk_8012B938::vfunc67() {
+s32 UiTitleScreen::pressUp() {
     return 1;
 }
 
-void Unk_8012B938::vfunc70() {
+void UiTitleScreen::releaseDown() {
 }
 
-s32 Unk_8012B938::vfunc69() {
+s32 UiTitleScreen::pressDown() {
     return 1;
 }
 
-void Unk_8012B938::vfunc66() {
+void UiTitleScreen::releaseLeft() {
 }
 
-void Unk_8012B938::vfunc64() {
+void UiTitleScreen::releaseRight() {
 }
 
-void Unk_8012B938::vfunc62() {
+void UiTitleScreen::select() {
 }

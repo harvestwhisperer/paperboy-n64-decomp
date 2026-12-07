@@ -5,16 +5,16 @@
 #include "src/main/tu_4BF70.h"
 #include "src/main/tu_7FE0.h"
 
-s32 D_80070B70 = -1;
+s32 gModelIndexArrayHeapId = -1;
 
-void GdbModelIndexArray::vfunc2(GolFileParser* parser) {
+void GdbModelIndexArray::read(GolFileParser* parser) {
     if (this->unk0 != 0) {
-        this->func_80016C80();
+        this->free();
     }
     this->unk0 = parser->beginArray();
-    func_8004B3BC(D_80070B70);
+    Heap_PushId(gModelIndexArrayHeapId);
     this->unk8 = new GdbModelIndexArray::Indices[this->unk0];
-    func_8004B390();
+    Heap_PopId();
     if (this->unk8 == NULL) {
         __assert("", 0, 0, 0);
     }
@@ -30,25 +30,25 @@ void GdbModelIndexArray::vfunc2(GolFileParser* parser) {
     }
 }
 
-void func_800284D8(s32 arg) {
-    D_80070B70 = arg;
+void GdbModelIndexArray_SetHeapId(s32 arg) {
+    gModelIndexArrayHeapId = arg;
 }
 
-void GdbModelIndexArray::func_80016C80() {
+void GdbModelIndexArray::free() {
     if (this->unk8 != NULL) {
         delete[] this->unk8;
         this->unk8 = NULL;
     }
 }
 
-void GdbModelIndexArray::func_8002851C(s32 count) {
+void GdbModelIndexArray::allocate(s32 count) {
     if (this->unk0 != 0) {
-        this->func_80016C80();
+        this->free();
     }
-    func_8004B3BC(D_80070B70);
+    Heap_PushId(gModelIndexArrayHeapId);
     this->unk0 = count;
     this->unk8 = new GdbModelIndexArray::Indices[count];
-    func_8004B390();
+    Heap_PopId();
     if (this->unk8 == NULL) {
         __assert("", 0, 0, 0);
     }
@@ -56,23 +56,23 @@ void GdbModelIndexArray::func_8002851C(s32 count) {
 }
 
 GdbModelIndexArray::~GdbModelIndexArray() {
-    this->func_80016C80();
+    this->free();
 }
 
 GdbModelIndexArray::GdbModelIndexArray() {
     this->unk8 = NULL;
 }
 
-GdbModelIndexArray::Indices* GdbModelIndexArray::func_8002863C() {
+GdbModelIndexArray::Indices* GdbModelIndexArray::getTriangles() {
     return this->unk8;
 }
 
-void GdbModelIndexArray::func_80028648(s32 idx, const GdbModelIndexArray::Indices* src) {
+void GdbModelIndexArray::setTriangle(s32 idx, const GdbModelIndexArray::Indices* src) {
     this->unk8[idx].unk1 = src->unk1;
     this->unk8[idx].unk2 = src->unk2;
     this->unk8[idx].unk3 = src->unk3;
 }
 
-GdbModelIndexArray::Indices* GdbModelIndexArray::func_80028680(s32 idx) {
+GdbModelIndexArray::Indices* GdbModelIndexArray::getTriangle(s32 idx) {
     return &this->unk8[idx];
 }

@@ -1,56 +1,56 @@
 #include "common.h"
-#include "types/unk_80002BC8.h"
+#include "types/n64_material_set.h"
 #include "src/main/tu_2F430.h"
 #include "src/main/tu_4BF70.h"
 #include "src/main/tu_7FE0.h"
 
-s32 D_80072C00 = -1;
+s32 gMaterialSetHeapId = -1;
 
-void Unk_80002BC8::vfunc7(u32 index) {
+void N64MaterialSet::loadMaterial(u32 index) {
     materials[index].func_8002EB08();
 }
 
-GolMaterial* Unk_80002BC8::vfunc11(u32 index) {
+GolMaterial* N64MaterialSet::getMaterial(u32 index) {
     return &materials[index];
 }
 
 // Sets the heap the material arrays are allocated from.
-void func_8002E874(s32 heapId) {
-    D_80072C00 = heapId;
+void N64MaterialSet_SetHeapId(s32 heapId) {
+    gMaterialSetHeapId = heapId;
 }
 
-void Unk_80002BC8::vfunc3() {
+void N64MaterialSet::clear() {
     if (materials != NULL) {
         delete[] materials;
         materials = NULL;
     }
-    Unk_800BD150::vfunc3();
+    GolMaterialDatabase::clear();
 }
 
-void Unk_80002BC8::vfunc5() {
-    func_80121E50();
+void N64MaterialSet::reloadMaterials() {
+    loadMaterials();
 }
 
-void Unk_80002BC8::vfunc4() {
+void N64MaterialSet::unloadMaterials() {
     for (u32 i = 0; i < count; i++) {
         materials[i].func_8002EB00();
     }
 }
 
-void Unk_80002BC8::vfunc6() {
-    func_8004B3BC(D_80072C00);
-    materials = new Unk_80002C28[count];
+void N64MaterialSet::allocMaterials() {
+    Heap_PushId(gMaterialSetHeapId);
+    materials = new N64Material[count];
     if (materials == NULL) {
         __assert("", NULL, 0, NULL);
     }
-    func_8004B390();
+    Heap_PopId();
 }
 
-// The vtable _vt.12Unk_80002BC8 is the compiler's _vt.12Unk_80002BC8.
-Unk_80002BC8::~Unk_80002BC8() {
-    Unk_80002BC8::vfunc3();
+// The vtable _vt.14N64MaterialSet is the compiler's _vt.12Unk_80002BC8.
+N64MaterialSet::~N64MaterialSet() {
+    N64MaterialSet::clear();
 }
 
-Unk_80002BC8::Unk_80002BC8() {
+N64MaterialSet::N64MaterialSet() {
     materials = NULL;
 }

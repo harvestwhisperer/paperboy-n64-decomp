@@ -2,18 +2,18 @@
 #define SRC_SEG2_TU_DBE20_H
 
 #include "common.h"
-#include "types/unk_801158A8.h"
+#include "types/text_renderer.h"
 
-struct Unk_801158A8_Glyph;
+struct TextRenderer_Glyph;
 
 extern "C" {
-extern Unk_801158A8* D_80129060;            // the text drawer, while it lives
-extern Unk_801158A8_Glyph D_80129080[124];  // font 0's glyphs, by character
-extern Unk_801158A8_Glyph D_801291F4[124];  // font 1's
-extern Unk_801158A8_Glyph D_80129368[124];  // font 2's
-void func_80113A40(Unk_801158A8*, s32, s32);
-void func_80113FE0(Unk_801158A8*);
-extern Unk_801158A8* D_80129060;
+extern TextRenderer* gTextRenderer;            // the text drawer, while it lives
+extern TextRenderer_Glyph gMainFontGlyphs[124];  // font 0's glyphs, by character
+extern TextRenderer_Glyph gTitleFontGlyphs[124];  // font 1's
+extern TextRenderer_Glyph gPaperFontGlyphs[124];  // font 2's
+void TextRenderer_Init(TextRenderer*, s32, s32);
+void TextRenderer_Release(TextRenderer*);
+extern TextRenderer* gTextRenderer;
 }
 
 #endif

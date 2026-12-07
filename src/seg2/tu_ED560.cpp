@@ -5,28 +5,28 @@
 #include "types/gol_camera_base.h"
 #include "ultra_gu.h"
 
-s32 GolBillboard::vfunc9() {
+s32 GolBillboard::isTranslucent() {
     if (unk54 & 4) {
         material = frames->entries[unk56];
     }
     return material->flags & 0x1100;
 }
 
-void GolBillboard::vfunc8(GolRenderDevice* dev) {
-    dev->vfunc45(this);
+void GolBillboard::draw(GolRenderDevice* dev) {
+    dev->drawBillboard(this);
 }
 
-GolMaterial* GolBillboard::func_801251EC() {
+GolMaterial* GolBillboard::getCurrentMaterial() {
     if (unk54 & 4) {
         material = frames->entries[unk56];
     }
     return material;
 }
 
-void GolBillboard::func_80125224(Vec3f* point, GolWorldEntity_FrustumResult* out) {
+void GolBillboard::testRange(Vec3f* point, GolWorldEntity_FrustumResult* out) {
     Vec3f myPos;
     out->pad = 0;
-    func_80122414(&myPos);
+    getCenter(&myPos);
     Vec3f* p = &myPos;
     f32 dx = point->x - p->x;
     f32 dy = point->y - p->y;
@@ -43,64 +43,64 @@ void GolBillboard::func_80125224(Vec3f* point, GolWorldEntity_FrustumResult* out
     out->result = 1;
 }
 
-inline s32 GolBillboard::func_80125600() {
+inline s32 GolBillboard::hasImage() {
     return unk54 & 1;
 }
 
-inline s32 GolBillboard::func_801255F4() {
+inline s32 GolBillboard::hasFacing() {
     return unk54 & 2;
 }
 
-inline s32 GolBillboard::func_801255E8() {
+inline s32 GolBillboard::isAnimated() {
     return unk54 & 4;
 }
 
-inline void GolBillboard::func_801255E0(GolMaterial* val) {
+inline void GolBillboard::setMaterial(GolMaterial* val) {
     material = val;
 }
 
-inline f32 GolBillboard::func_801255D4() {
+inline f32 GolBillboard::getWidth() {
     return unk48;
 }
 
-inline f32 GolBillboard::func_801255C8() {
+inline f32 GolBillboard::getHeight() {
     return unk4C;
 }
 
-inline void GolBillboard::func_801255AC(Vec3f* out) {
-    func_80122414(out);
+inline void GolBillboard::getOrigin(Vec3f* out) {
+    getCenter(out);
 }
 
-inline void GolBillboard::func_801255A4(f32 val) {
+inline void GolBillboard::setWidth(f32 val) {
     unk48 = val;
 }
 
-inline void GolBillboard::func_8012559C(f32 val) {
+inline void GolBillboard::setHeight(f32 val) {
     unk4C = val;
 }
 
-inline void GolBillboard::vfunc3(Vec3f* v) {
-    func_80122354(v);
+inline void GolBillboard::setPosition(Vec3f* v) {
+    placeAt(v);
 }
 
-inline void GolBillboard::func_80125554(Vec3f* v) {
+inline void GolBillboard::setFacing(Vec3f* v) {
     unk54 |= 2;
     unk3C = *v;
 }
 
-inline void GolBillboard::func_80125544() {
+inline void GolBillboard::clearFacing() {
     unk54 &= ~2;
 }
 
-inline f32 GolBillboard::func_80125538() {
+inline f32 GolBillboard::getViewDistance() {
     return unk50;
 }
 
-inline void GolBillboard::func_80125530(f32 val) {
+inline void GolBillboard::setViewDistance(f32 val) {
     unk50 = val;
 }
 
-inline void* GolBillboard::func_80125524() {
+inline void* GolBillboard::getFrames() {
     return frames;
 }
 
@@ -117,7 +117,7 @@ inline GolBillboard::GolBillboard() {
     unk50 = 9.999999934e+36f;
 }
 
-inline void GolBillboard::vfunc20(GolMaterial* obj, f32 width, f32 height, f32 radius) {
+inline void GolBillboard::setImage(GolMaterial* obj, f32 width, f32 height, f32 radius) {
     f32 hw = width * 0.5f;
     f32 hh = height * 0.5f;
     material = obj;
@@ -125,28 +125,28 @@ inline void GolBillboard::vfunc20(GolMaterial* obj, f32 width, f32 height, f32 r
     unk48 = width;
     unk4C = height;
     unk50 = radius;
-    func_80122330(sqrtf(hw * hw + hh * hh));
+    setRadius(sqrtf(hw * hw + hh * hh));
 }
 
-inline void GolBillboard::func_801253CC(GolModelMaterialTable* data, s32 index, f32 width, f32 height, f32 radius) {
+inline void GolBillboard::setAnimatedImage(GolModelMaterialTable* data, s32 index, f32 width, f32 height, f32 radius) {
     unk56 = index;
     frames = data;
     GolMaterial* entry = data->entries[index];
-    vfunc20(entry, width, height, radius);
+    setImage(entry, width, height, radius);
     unk54 |= 4;
 }
 
-inline void GolBillboard::vfunc21() {
+inline void GolBillboard::clearImage() {
     material = NULL;
     unk54 = 0;
     unk48 = 0;
     unk4C = 0;
 }
 
-inline void GolBillboard::vfunc6(FrustumData* frustum, GolWorldEntity_FrustumResult* out) {
+inline void GolBillboard::testFrustum(FrustumData* frustum, GolWorldEntity_FrustumResult* out) {
     Vec3f* eye = (Vec3f*)frustum->near.header;
     Vec3f myPos;
-    func_80122414(&myPos);
+    getCenter(&myPos);
     out->pad = 0;
     f32 radius = unk50;
     if (radius != 9.999999934e+36f) {
@@ -164,5 +164,5 @@ inline void GolBillboard::vfunc6(FrustumData* frustum, GolWorldEntity_FrustumRes
             return;
         }
     }
-    out->result = func_80029480(frustum, &myPos, func_801223AC());
+    out->result = Frustum_TestSphere(frustum, &myPos, getRadius());
 }

@@ -1,10 +1,10 @@
 # src/seg2/tu_932C0  us rom 932C0-9347C  vram 800CAEE0-800CB09C  7 functions
 # rodata: 1 labels 800B47D0-800B47D9
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_800CAEE0 | 800CAEE0 | 0x34 | - | - | tu_8EB0:1 | - | tu_4B220 | 0 | - | - | -
-no | func_800CAF14 | 800CAF14 | 0x34 | - | - | tu_8EB0:2 | - | tu_4B220 | 0 | - | - | -
-no | func_800CAF48 | 800CAF48 | 0x34 | - | - | - | - | tu_4B220 | 0 | - | - | -
-no | _._12Unk_800CAFA0 | 800CAF7C | 0x24 | - | - | tu_8EB0:2 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_93480 tu_967F0
-open ro:- da:- | __12Unk_800CAFA0 | 800CAFA0 | 0xA0 | - | - | tu_8EB0:2 | - | tu_4B220 | 1: NONE || Map: On | - | - | -
-open ro:- da:- | func_800CB040 | 800CB040 | 0x40 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_800CB080 | 800CB080 | 0x1C | - | - | tu_8BA90:5 tu_BA380:5 | - | - | 0 | - | - | -
+START | countSubscribers__11LevelRecord | 800CAEE0 | 0x34 | - | - | tu_8EB0:1 | - | tu_4B220 | 0 | - | - | -
+no | getSubscriberCount__11LevelRecord | 800CAF14 | 0x34 | - | - | tu_8EB0:2 | - | tu_4B220 | 0 | - | - | -
+no | countMarked__11LevelRecord | 800CAF48 | 0x34 | - | - | - | - | tu_4B220 | 0 | - | - | -
+no | _._11LevelRecord | 800CAF7C | 0x24 | - | - | tu_8EB0:2 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_93480 tu_967F0
+open ro:- da:- | __11LevelRecord | 800CAFA0 | 0xA0 | - | - | tu_8EB0:2 | - | tu_4B220 | 1: NONE || Map: On | - | - | -
+open ro:- da:- | setFlag__11LevelRecordll | 800CB040 | 0x40 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | testFlag__11LevelRecordl | 800CB080 | 0x1C | - | - | tu_8BA90:5 tu_BA380:5 | - | - | 0 | - | - | -

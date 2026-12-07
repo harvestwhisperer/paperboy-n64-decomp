@@ -1,81 +1,81 @@
 #include "common.h"
-#include "types/unk_800BC3F0.h"
-#include "types/unk_800BC330.h"
-#include "types/unk_800BC418.h"
-#include "types/unk_800BC480.h"
-#include "types/unk_800BC4E0.h"
-#include "types/unk_800BC640.h"
+#include "types/world_object_factory.h"
+#include "types/bsp_world_object.h"
+#include "types/anim_world_object.h"
+#include "types/static_world_object.h"
+#include "types/player_world_object.h"
+#include "types/collision_world_object.h"
 #include "types/game.h"
 #include "types/app.h"
 #include "src/main/tu_7FE0.h"
 #include "src/seg2/tu_DDF60.h"
 
-Unk_800BC3F0* D_801294E0 = NULL;
+WorldObjectFactory* gWorldObjectFactory = NULL;
 
-void Unk_800BC3F0::func_80115B80(Unk_800BC580* obj) {
+void WorldObjectFactory::destroy(WorldObject* obj) {
     delete obj;
 }
 
-Unk_800BC3F0::~Unk_800BC3F0() {
-    D_801294E0 = NULL;
+WorldObjectFactory::~WorldObjectFactory() {
+    gWorldObjectFactory = NULL;
 }
 
-Unk_800BC3F0::Unk_800BC3F0() {
+WorldObjectFactory::WorldObjectFactory() {
     device = NULL;
     factory = NULL;
-    D_801294E0 = this;
+    gWorldObjectFactory = this;
 }
 
-Unk_800BC580* Unk_800BC3F0::func_80115C20(Unk_800C79C0* desc, u8 variant) {
-    Unk_800BC580* obj = new Unk_800BC640;
-    obj->vfunc6(desc, variant, binary);
+WorldObject* WorldObjectFactory::createCollision(ObjectDesc* desc, u8 variant) {
+    WorldObject* obj = new CollisionWorldObject;
+    obj->load(desc, variant, binary);
     return obj;
 }
 
-Unk_800BC580* Unk_800BC3F0::func_80115C98(Unk_800C79C0* desc, u8 variant) {
-    Unk_800BC580* obj = new Unk_800BC4E0;
-    obj->vfunc6(desc, variant, binary);
+WorldObject* WorldObjectFactory::createPlayer(ObjectDesc* desc, u8 variant) {
+    WorldObject* obj = new PlayerWorldObject;
+    obj->load(desc, variant, binary);
     return obj;
 }
 
-Unk_800BC580* Unk_800BC3F0::func_80115D10(Unk_800C79C0* desc, u8 variant) {
-    Unk_800BC580* obj = new Unk_800BC330;
-    obj->vfunc6(desc, variant, binary);
+WorldObject* WorldObjectFactory::createBsp(ObjectDesc* desc, u8 variant) {
+    WorldObject* obj = new BspWorldObject;
+    obj->load(desc, variant, binary);
     return obj;
 }
 
-Unk_800BC580* Unk_800BC3F0::func_80115D88(Unk_800C79C0* desc, u8 variant) {
-    Unk_800BC580* obj = new Unk_800BC418;
-    obj->vfunc6(desc, variant, binary);
+WorldObject* WorldObjectFactory::createAnim(ObjectDesc* desc, u8 variant) {
+    WorldObject* obj = new AnimWorldObject;
+    obj->load(desc, variant, binary);
     return obj;
 }
 
-Unk_800BC580* Unk_800BC3F0::func_80115E00(Unk_800C79C0* desc, u8 variant) {
-    Unk_800BC580* obj = new Unk_800BC480;
-    obj->vfunc6(desc, variant, binary);
+WorldObject* WorldObjectFactory::createStatic(ObjectDesc* desc, u8 variant) {
+    WorldObject* obj = new StaticWorldObject;
+    obj->load(desc, variant, binary);
     return obj;
 }
 
-void Unk_800BC3F0::func_80115E78() {
+void WorldObjectFactory::detachDevice() {
     device = NULL;
     factory = NULL;
 }
 
 // Takes the render device and the platform factory from the application, and whether the
 // game reads binary files.
-void Unk_800BC3F0::func_80115E84() {
-    GolRenderDevice* dev = (GolRenderDevice*)D_8006AB04->unk48->unk78;
-    Unk_80003278* f = D_8006AB04->unk48->unk6C;
+void WorldObjectFactory::attachDevice() {
+    GolRenderDevice* dev = (GolRenderDevice*)gGameContextPtr->unk48->unk78;
+    N64Platform* f = gGameContextPtr->unk48->unk6C;
     device = dev;
     factory = f;
-    if (D_8006AB04->unk10) {
+    if (gGameContextPtr->unk10) {
         binary = TRUE;
     } else {
         binary = FALSE;
     }
 }
 
-Unk_800BC3F0* Unk_800BC3F0::func_80115EC0() {
-    return D_801294E0;
+WorldObjectFactory* WorldObjectFactory::getInstance() {
+    return gWorldObjectFactory;
 }
 

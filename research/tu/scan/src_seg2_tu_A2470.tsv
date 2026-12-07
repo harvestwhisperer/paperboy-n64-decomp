@@ -1,15 +1,15 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800DA090	func_800DA090	384					1	0		start
-800DA210	func_800DA210	472	1	1	order	-	3	0		ro-no
-800DA3E8	func_800DA3E8	128	0	0	shared D_800B6138	-	0	0		no
-800DA468	func_800DA468	280	0	0	shared D_800B6138	-	0	0		no
+800DA090	pickNext__10HeadlineDbPcPl	384					1	0		start
+800DA210	loadPage__10HeadlineDb	472	1	1	order	-	3	0		ro-no
+800DA3E8	resetUsed__10HeadlineDb	128	0	0	shared D_800B6138	-	0	0		no
+800DA468	queueSpecial__10HeadlineDbl	280	0	0	shared D_800B6138	-	0	0		no
 800DA580	func_800DA580	8	1	1	shared D_800B6138	-	0	0		ro-no
-800DA588	func_800DA588	28	0	0	shared D_800B6138	-	0	0		no
-800DA5A4	func_800DA5A4	28	0	0	shared D_800B6138	-	0	0		no
-800DA5C0	func_800DA5C0	88	1	1	shared D_800B6138	-	0	0		ro-no
-800DA618	func_800DA618	144	0	0	shared D_800B6138	-	0	0		no
-800DA6A8	func_800DA6A8	120	0	0	shared D_800B6138	-	0	0		no
-800DA720	func_800DA720	80	1	1	shared D_800B6138	-	2	0		ro-no
-800DA770	func_800DA770	152	1	1	-	-	0	0		open
-800DA808	_._12Unk_800DA834	44	0	0	-	-	0	0		no
-800DA834	__12Unk_800DA834		0	0	-	-	0	0		no
+800DA588	setPageName__10HeadlineDbPCc	28	0	0	shared D_800B6138	-	0	0		no
+800DA5A4	setTitle__10HeadlineDbPCc	28	0	0	shared D_800B6138	-	0	0		no
+800DA5C0	randomGeneral__10HeadlineDb	88	1	1	shared D_800B6138	-	0	0		ro-no
+800DA618	findList__10HeadlineDbPc	144	0	0	shared D_800B6138	-	0	0		no
+800DA6A8	freeLists__10HeadlineDb	120	0	0	shared D_800B6138	-	0	0		no
+800DA720	load__10HeadlineDb	80	1	1	shared D_800B6138	-	2	0		ro-no
+800DA770	addList__10HeadlineDbPCcUc	152	1	1	-	-	0	0		open
+800DA808	_._10HeadlineDb	44	0	0	-	-	0	0		no
+800DA834	__10HeadlineDb		0	0	-	-	0	0		no

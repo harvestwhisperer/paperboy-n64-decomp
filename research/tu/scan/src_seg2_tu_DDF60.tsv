@@ -1,12 +1,12 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80115B80	func_80115B80	48					0	0		start
-80115BB0	_._12Unk_800BC3F0	44	1	1	-	-	1	0		open
-80115BDC	__12Unk_800BC3F0	68	0	0	shared _vt.12Unk_800BC3F0	-	1	0		no
-80115C20	func_80115C20	120	1	1	-	-	0	0		open
-80115C98	func_80115C98	120	0	0	-	-	0	0		no
-80115D10	func_80115D10	120	1	1	-	-	0	0		open
-80115D88	func_80115D88	120	0	0	-	-	0	0		no
-80115E00	func_80115E00	120	1	1	-	-	0	0		open
-80115E78	func_80115E78	12	0	0	-	-	0	0		no
-80115E84	func_80115E84	60	0	0	-	-	0	0		no
-80115EC0	func_80115EC0		1	1	-	-	0	0		open
+80115B80	destroy__18WorldObjectFactoryP11WorldObject	48					0	0		start
+80115BB0	_._18WorldObjectFactory	44	1	1	-	-	1	0		open
+80115BDC	__18WorldObjectFactory	68	0	0	shared _vt.18WorldObjectFactory	-	1	0		no
+80115C20	createCollision__18WorldObjectFactoryP10ObjectDescUc	120	1	1	-	-	0	0		open
+80115C98	createPlayer__18WorldObjectFactoryP10ObjectDescUc	120	0	0	-	-	0	0		no
+80115D10	createBsp__18WorldObjectFactoryP10ObjectDescUc	120	1	1	-	-	0	0		open
+80115D88	createAnim__18WorldObjectFactoryP10ObjectDescUc	120	0	0	-	-	0	0		no
+80115E00	createStatic__18WorldObjectFactoryP10ObjectDescUc	120	1	1	-	-	0	0		open
+80115E78	detachDevice__18WorldObjectFactory	12	0	0	-	-	0	0		no
+80115E84	attachDevice__18WorldObjectFactory	60	0	0	-	-	0	0		no
+80115EC0	getInstance__18WorldObjectFactory		1	1	-	-	0	0		open

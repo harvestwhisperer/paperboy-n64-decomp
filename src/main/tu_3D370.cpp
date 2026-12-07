@@ -1,10 +1,10 @@
-#pragma implementation "unk_80003BF8.h"
+#pragma implementation "audio_driver.h"
 #include "common.h"
-#include "types/unk_80003BF8.h"
+#include "types/audio_driver.h"
 
-void Unk_80003BF8::vfunc12(Unk_8003C700* l) {
-    Unk_8003C700* prev;
-    Unk_8003C700* cur;
+void AudioDriver::deactivateListener(SoundListener* l) {
+    SoundListener* prev;
+    SoundListener* cur;
     if (this->unk8 == NULL) {
         return;
     }
@@ -29,8 +29,8 @@ void Unk_80003BF8::vfunc12(Unk_8003C700* l) {
     }
 }
 
-void Unk_80003BF8::vfunc11(Unk_8003C700* l) {
-    Unk_8003C700* cur;
+void AudioDriver::activateListener(SoundListener* l) {
+    SoundListener* cur;
     for (cur = this->unk8; cur != NULL; cur = cur->activeNext) {
         if (cur == l) {
             return;
@@ -40,9 +40,9 @@ void Unk_80003BF8::vfunc11(Unk_8003C700* l) {
     this->unk8 = l;
 }
 
-Unk_8003C700* Unk_80003BF8::func_8003C804(Unk_8003C700* l) {
-    Unk_8003C700* prev;
-    Unk_8003C700* cur;
+SoundListener* AudioDriver::removeListener(SoundListener* l) {
+    SoundListener* prev;
+    SoundListener* cur;
     if (this->unk4 == NULL) {
         return NULL;
     }
@@ -68,8 +68,8 @@ Unk_8003C700* Unk_80003BF8::func_8003C804(Unk_8003C700* l) {
     return NULL;
 }
 
-void Unk_80003BF8::func_8003C870(Unk_8003C700* l) {
-    Unk_8003C700* cur;
+void AudioDriver::addListener(SoundListener* l) {
+    SoundListener* cur;
     for (cur = this->unk4; cur != NULL; cur = cur->next) {
         if (cur == l) {
             return;
@@ -79,10 +79,10 @@ void Unk_80003BF8::func_8003C870(Unk_8003C700* l) {
     this->unk4 = l;
 }
 
-inline Unk_80003BA0::~Unk_80003BA0() {
+inline Song::~Song() {
 }
 
-inline Unk_80003BF8::Unk_80003BF8() {
+inline AudioDriver::AudioDriver() {
     this->unk0 = 0;
     this->unk8 = NULL;
     this->unk4 = NULL;
@@ -90,11 +90,11 @@ inline Unk_80003BF8::Unk_80003BF8() {
     this->unk10 = 1.0f;
 }
 
-inline Unk_80003BF8::~Unk_80003BF8() {
-    this->vfunc2();
+inline AudioDriver::~AudioDriver() {
+    this->shutdown();
 }
 
-inline void Unk_80003BF8::vfunc2() {
+inline void AudioDriver::shutdown() {
     this->unk0 = 0;
     this->unk8 = NULL;
     this->unkC = 1.0f;

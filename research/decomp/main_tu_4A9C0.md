@@ -1,26 +1,26 @@
-# src/main/tu_4A9C0 — Unk_800052E0, a parser with a keyword table
+# src/main/tu_4A9C0 — GolKeywordParser, a parser with a keyword table
 
 ## Summary
-- Purpose: `Unk_800052E0` (paperboy-n64's `Magpie`), a subclass of `Unk_800400C0`
+- Purpose: `GolKeywordParser` (paperboy-n64's `Magpie`), a subclass of `GolTextParser`
   (paperboy-n64's `OtherBird`, a concrete `GolFileParser`). `prepare` sorts a keyword table
-  (`Unk_800052E0_Entry`: length, value, name) by first letter with `qsort` and builds a
+  (`GolKeywordParser_Entry`: length, value, name) by first letter with `qsort` and builds a
   per-letter index (`alphaIndex`, 27 entries); `vfunc21` looks a word up with `strnicmp`.
-- Data owned: `.rodata` `_vt.12Unk_800052E0`.
-- Types: `Unk_800400C0`, `Unk_800052E0`, `Unk_800052E0_Entry` added to
+- Data owned: `.rodata` `_vt.16GolKeywordParser`.
+- Types: `GolTextParser`, `GolKeywordParser`, `GolKeywordParser_Entry` added to
   `include/types/gol_file_parser.h`.
 - Versions: identical.
 
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `prepare__12Unk_800052E0` | sort and index the table | | matching | |
-| `func_80049F18` | `vfunc21`: keyword lookup | vtable | matching | |
-| `func_8004A00C` | qsort comparator (static) | `prepare` | matching | `compareByFirstLetter` (paperboy-n64; behaviour) |
-| `__12Unk_800052E0` | constructor | | matching | |
-| `getLastMatch__12Unk_800052E0`, `isReady__12Unk_800052E0` | accessors | | matching | |
-| `_._12Unk_800052E0` | implicit destructor | | matching | |
+| `prepare__16GolKeywordParser` | sort and index the table | | matching | |
+| `lookupKeyword__16GolKeywordParserPcl` | `vfunc21`: keyword lookup | vtable | matching | |
+| `GolKeywordParser_CompareEntries` | qsort comparator (static) | `prepare` | matching | `compareByFirstLetter` (paperboy-n64; behaviour) |
+| `__16GolKeywordParser` | constructor | | matching | |
+| `getLastMatch__16GolKeywordParser`, `isReady__16GolKeywordParser` | accessors | | matching | |
+| `_._16GolKeywordParser` | implicit destructor | | matching | |
 
 ## Reported to the coordinator
-- New types `Unk_800400C0` (paperboy-n64 `OtherBird`, methods in `tu_40CC0`), used by
-  `Unk_800052E0` here and by other workers' parser subclasses (`Corella`, `Rosella`,
+- New types `GolTextParser` (paperboy-n64 `OtherBird`, methods in `tu_40CC0`), used by
+  `GolKeywordParser` here and by other workers' parser subclasses (`Corella`, `Rosella`,
   `Lorikeet`, `JabiruParrot` in paperboy-n64).

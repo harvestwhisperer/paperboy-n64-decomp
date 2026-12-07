@@ -2,9 +2,9 @@
 #define SRC_SEG2_TU_949E0_H
 
 #include "common.h"
-#include "types/unk_800CC6AC.h"
+#include "types/id_list.h"
 
-// Set by Unk_800CC6AC's constructor, cleared by its destructor.
-extern Unk_800CC6AC* D_80127320;
+// Set by IdList's constructor, cleared by its destructor.
+extern IdList* gIdList;
 
 #endif

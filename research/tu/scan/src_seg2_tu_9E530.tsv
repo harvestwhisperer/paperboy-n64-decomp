@@ -1,20 +1,20 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800D6150	func_800D6150	2172					2	0		start
-800D69CC	func_800D69CC	372	0	0	ok	-	1	0		no
-800D6B40	func_800D6B40	384	1	1	shared _vt.12Unk_800B5918	-	2	1		ro-no
-800D6CC0	func_800D6CC0	196	1	1	shared _vt.12Unk_800B5918	order	0	0		ro-no
-800D6D84	func_800D6D84	148	0	0	shared _vt.12Unk_800B5918	order	0	0		no
-800D6E18	func_800D6E18	24	0	0	shared _vt.12Unk_800B5918	order	0	1		no
-800D6E30	func_800D6E30	28	1	1	shared _vt.12Unk_800B5918	shared D_80127810	0	1		ro-no
-800D6E4C	func_800D6E4C	68	0	0	shared _vt.12Unk_800B5918	order	0	1		no
-800D6E90	func_800D6E90	28	1	1	shared _vt.12Unk_800B5918	order	0	1		ro-no
-800D6EAC	func_800D6EAC	152	0	0	shared _vt.12Unk_800B5918	-	1	0		no
-800D6F44	func_800D6F44	8	0	0	shared _vt.12Unk_800B5918	-	1	0		no
-800D6F4C	func_800D6F4C	80	0	0	shared _vt.12Unk_800B5918	-	1	0		no
-800D6F9C	func_800D6F9C	148	0	0	shared _vt.12Unk_800B5918	-	1	0		no
-800D7030	func_800D7030	224	1	1	-	-	0	0		open
-800D7110	func_800D7110	48	1	1	-	-	0	0		open
-800D7140	func_800D7140	32	1	1	-	-	0	0		open
-800D7160	func_800D7160	32	1	1	-	-	0	0		open
-800D7180	func_800D7180	44	1	1	-	-	0	0		open
-800D71AC	func_800D71AC		0	0	-	-	0	0		no
+800D6150	handleEvent__11PlayerInputlUl	2172					2	0		start
+800D69CC	processEvents__11PlayerInput	372	0	0	ok	-	1	0		no
+800D6B40	PlayerInput_IsHeld	384	1	1	shared _vt.11PlayerInput	-	2	1		ro-no
+800D6CC0	findLayoutSlot__11PlayerInputUs	196	1	1	shared _vt.11PlayerInput	order	0	0		ro-no
+800D6D84	selectLayout__11PlayerInput	148	0	0	shared _vt.11PlayerInput	order	0	0		no
+800D6E18	getButton__11PlayerInputUs	24	0	0	shared _vt.11PlayerInput	order	0	1		no
+800D6E30	getButtonCode__11PlayerInputl	28	1	1	shared _vt.11PlayerInput	shared gControllerButtons	0	1		ro-no
+800D6E4C	getActionName__11PlayerInputUs	68	0	0	shared _vt.11PlayerInput	order	0	1		no
+800D6E90	getSlotGlyph__11PlayerInputUs	28	1	1	shared _vt.11PlayerInput	order	0	1		ro-no
+800D6EAC	updateAnalog__11PlayerInputl	152	0	0	shared _vt.11PlayerInput	-	1	0		no
+800D6F44	func_800D6F44	8	0	0	shared _vt.11PlayerInput	-	1	0		no
+800D6F4C	clearState__11PlayerInput	80	0	0	shared _vt.11PlayerInput	-	1	0		no
+800D6F9C	reset__11PlayerInput	148	0	0	shared _vt.11PlayerInput	-	1	0		no
+800D7030	replayChanges__11PlayerInputUl	224	1	1	-	-	0	0		open
+800D7110	snapshot__11PlayerInputUl	48	1	1	-	-	0	0		open
+800D7140	getStamp__11ButtonStatel	32	1	1	-	-	0	0		open
+800D7160	getDown__11ButtonStatel	32	1	1	-	-	0	0		open
+800D7180	set__11ButtonStatellUl	44	1	1	-	-	0	0		open
+800D71AC	clear__11ButtonState		0	0	-	-	0	0		no

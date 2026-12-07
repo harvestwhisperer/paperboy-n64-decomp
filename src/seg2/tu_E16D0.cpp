@@ -1,45 +1,45 @@
 #include "common.h"
-#include "types/unk_800BC740.h"
+#include "types/effect_type4.h"
 
-void Unk_800BC740::vfunc12() {
-    Unk_800BC6D0::vfunc12();
+void EffectType4::releaseResource() {
+    Effect::releaseResource();
 }
 
-void Unk_800BC740::vfunc11(Unk_800CAA20* handle) {
-    Unk_800BC6D0::vfunc11(handle);
+void EffectType4::takeResource(Unk_800CAA20* handle) {
+    Effect::takeResource(handle);
 }
 
-void Unk_800BC740::vfunc10() {
-    Unk_800BC6D0::vfunc10();
+void EffectType4::deactivate() {
+    Effect::deactivate();
 }
 
-void Unk_800BC740::vfunc9() {
-    Unk_800BC6D0::vfunc9();
+void EffectType4::activate() {
+    Effect::activate();
 }
 
-s32 Unk_800BC740::vfunc4() {
-    Unk_800BC6D0::vfunc4();
+s32 EffectType4::draw() {
+    Effect::draw();
     return 0;
 }
 
-s32 Unk_800BC740::vfunc3(s32 dt) {
-    return Unk_800BC6D0::vfunc3(dt);
+s32 EffectType4::update(s32 dt) {
+    return Effect::update(dt);
 }
 
-void Unk_800BC740::vfunc2() {
-    Unk_800BC6D0::vfunc2();
+void EffectType4::release() {
+    Effect::release();
 }
 
-void Unk_800BC740::vfunc6(s32 type, Unk_800B8BC8* owner, Unk_8011AFC4* record) {
-    Unk_800BC6D0::vfunc6(type, owner, record);
+void EffectType4::setup(s32 type, GameObject* owner, EffectRecord* record) {
+    Effect::setup(type, owner, record);
 }
 
-INCLUDE_RODATA("src/seg2/tu_E16D0", _vt.12Unk_800BC740);
+INCLUDE_RODATA("src/seg2/tu_E16D0", _vt.11EffectType4);
 
 
-Unk_800BC740::~Unk_800BC740() {
+EffectType4::~EffectType4() {
 }
 
 
-Unk_800BC740::Unk_800BC740() {
+EffectType4::EffectType4() {
 }

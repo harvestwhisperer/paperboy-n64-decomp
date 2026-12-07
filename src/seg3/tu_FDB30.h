@@ -4,7 +4,7 @@
 #include "common.h"
 
 extern "C" {
-extern s32 D_801481E0;  // heap id of the emitter descriptions' spawn points
+extern s32 gEmitterDescHeapId;  // heap id of the emitter descriptions' spawn points
 }
 
 #endif

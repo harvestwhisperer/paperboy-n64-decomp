@@ -1,21 +1,21 @@
 #include "common.h"
-#include "types/unk_800037A8.h"
+#include "types/n64_texture.h"
 #include "src/main/tu_3AF40.h"
 #include "src/main/tu_4BF70.h"
 #include "src/main/tu_7FE0.h"
 
-s32 D_800740A0 = -1;
+s32 gN64TextureHeapId = -1;
 
-void Unk_800037A8::func_8003A340(s32 val) {
-    D_800740A0 = val;
+void N64Texture::setHeapId(s32 val) {
+    gN64TextureHeapId = val;
 }
 
-GolPaletteBase* Unk_800037A8::vfunc8() {
+GolPaletteBase* N64Texture::getPalette() {
     return &palette;
 }
 
-void Unk_800037A8::vfunc15() {
-    palette.func_80030B50();
+void N64Texture::destroy() {
+    palette.free();
     if (unk18 != NULL) {
         delete[] unk18;
         unk18 = NULL;
@@ -23,9 +23,9 @@ void Unk_800037A8::vfunc15() {
     unk22 = 0;
 }
 
-void Unk_800037A8::vfunc14(GolRenderDevice* ctx, GolSurfaceFormat* pf, s32 w, s32 h) {
+void N64Texture::create(GolRenderDevice* ctx, GolSurfaceFormat* pf, s32 w, s32 h) {
     if (unk22 & 1) {
-        vfunc15();
+        destroy();
     }
 
     unk26 = w;
@@ -35,32 +35,32 @@ void Unk_800037A8::vfunc14(GolRenderDevice* ctx, GolSurfaceFormat* pf, s32 w, s3
     hdr = *pf;
 
     if (pf->paletteMask != 0) {
-        palette.func_80030B88(pf);
+        palette.allocate(pf);
     }
 
     unk20 = ((u32)(w * pf->bitDepth) + 7) >> 3;
 
-    func_8004B3BC(D_800740A0);
+    Heap_PushId(gN64TextureHeapId);
     unk18 = new u8[unk20 * h];
-    func_8004B390();
+    Heap_PopId();
 
     if (unk18 == NULL) {
         __assert("", 0, 0, 0);
     }
 }
 
-Unk_800037A8::~Unk_800037A8() {
-    vfunc15();
+N64Texture::~N64Texture() {
+    destroy();
 }
 
-s32 Unk_800037A8::func_8003A508() {
-    return D_800740A0;
+s32 N64Texture::getHeapId() {
+    return gN64TextureHeapId;
 }
 
-void Unk_800037A8::func_8003A518(u16 val) {
+void N64Texture::func_8003A518(u16 val) {
     unk34 = val;
 }
 
-void Unk_800037A8::func_8003A520(u16 val) {
+void N64Texture::setTextureFlags(u16 val) {
     flags = val;
 }

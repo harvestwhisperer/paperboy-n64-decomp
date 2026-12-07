@@ -4,8 +4,8 @@
 #include "common.h"
 
 extern "C" {
-void func_801468DC(s32 heap);
-extern s32 D_80148350;  // the heap id the scene (Unk_8012CF40) allocates its resources with
+void World_SetHeapId(s32 heap);
+extern s32 gWorldHeapId;  // the heap id the scene (World) allocates its resources with
 }
 
 #endif

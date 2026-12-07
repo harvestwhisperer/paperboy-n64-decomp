@@ -22,30 +22,30 @@ struct TiledSurface {
     /* 0x34 */ u32 totalHeight;
     /* 0x38 */ s32 flags;
     /* 0x3C */ u16 texFlags; // copied to each tile's GolTexture::flags
-    /* 0x3E */ GolTexture_Track name;
+    /* 0x3E */ GolResourceName name;
     /* 0x46 */ ColorRGBA unk46;
     /* 0x4A */ u8 pad4A[2];
     /* 0x4C */ // vptr
 
     TiledSurface() asm("__12TiledSurface");
-    virtual void vfunc1() = 0;                              // allocates tileWidths
-    virtual void vfunc2() = 0;                              // allocates tileHeights
-    virtual void vfunc3() = 0;                              // allocates the tiles
-    virtual void vfunc4(u32 row, u32 col, GolSurfaceFormat* format) = 0; // sets up one tile
-    virtual void vfunc5() asm("func_80019E60");             // loads the image named `name`
+    virtual void allocTileWidths() = 0;                              // allocates tileWidths
+    virtual void allocTileHeights() = 0;                              // allocates tileHeights
+    virtual void allocTiles() = 0;                              // allocates the tiles
+    virtual void setupTile(u32 row, u32 col, GolSurfaceFormat* format) = 0; // sets up one tile
+    virtual void load();             // loads the image named `name`
     virtual ~TiledSurface();
-    virtual void vfunc7() asm("func_8001AEA4");             // resets the fields
-    virtual GolTexture* vfunc8(u32 row, u32 col) = 0;       // the tile at (row, col)
+    virtual void reset();             // resets the fields
+    virtual GolTexture* getTile(u32 row, u32 col) = 0;       // the tile at (row, col)
 
-    void func_8001A008() asm("func_8001A008");
-    void func_8001A470() asm("func_8001A470");
-    void func_8001AC14() asm("func_8001AC14");
-    u32 func_8001ADA0(u32 min, u32 max, u32 left) asm("func_8001ADA0");
-    u32 func_8001AE20(u32 n) asm("func_8001AE20");
-    void func_8001AE54() asm("func_8001AE54");
-    void func_8001AF64(ColorRGBA* dst) asm("func_8001AF64");
-    void func_8001AF7C(ColorRGBA* src) asm("func_8001AF7C");
-    void func_8001AF94(u32 row, u32 col, s32* w, s32* h) asm("func_8001AF94");
+    void computeGrid();
+    void computeGridPow2();
+    void setupTiles();
+    u32 pickTileSize(u32 min, u32 max, u32 left);
+    u32 roundUpPow2(u32 n);
+    void clear();
+    void getColor(ColorRGBA* dst);
+    void setColor(ColorRGBA* src);
+    void getTileSize(u32 row, u32 col, s32* w, s32* h);
     void func_8001AFC4() asm("func_8001AFC4");
     void func_8001AFF0() asm("func_8001AFF0");
     void func_8001B008() asm("func_8001B008");
@@ -58,43 +58,43 @@ struct TiledSurface {
     s32 func_8001B088() asm("func_8001B088");
     s32 func_8001B094() asm("func_8001B094");
     s32 func_8001B0A0() asm("func_8001B0A0");
-    s32 func_8001B0B0() asm("func_8001B0B0");
-    void func_8001B0BC(char* dst) asm("func_8001B0BC");
-    s32 func_8001B0E4() asm("func_8001B0E4");
-    GolSurfaceFormat* func_8001B0F0() asm("func_8001B0F0");
-    u32 func_8001B0F8() asm("func_8001B0F8");
-    u32 func_8001B11C() asm("func_8001B11C");
-    u32 func_8001B140() asm("func_8001B140");
-    u32 func_8001B14C() asm("func_8001B14C");
-    u32 func_8001B158() asm("func_8001B158");
-    u32 func_8001B164() asm("func_8001B164");
+    s32 isLoaded();
+    void getName(char* dst);
+    s32 getFlags();
+    GolSurfaceFormat* getFormat();
+    u32 getAvgTileHeight();
+    u32 getAvgTileWidth();
+    u32 getTotalHeight();
+    u32 getTotalWidth();
+    u32 getColCount();
+    u32 getRowCount();
     void func_8001B170() asm("func_8001B170");
-    void func_8001B180() asm("func_8001B180");
-    void func_8001B194() asm("func_8001B194");
-    void func_8001B1A8(ColorRGBA* dst) asm("func_8001B1A8");
-    s32 func_8001B1C0() asm("func_8001B1C0");
-    void func_8001B1D0(GolRenderDevice* dev) asm("func_8001B1D0");
-    void func_8001B1D8(GolTexture_Track* src) asm("func_8001B1D8");
-    void func_8001B200(ColorRGBA* src) asm("func_8001B200");
-    void func_8001B220(u16 v) asm("func_8001B220");
+    void useTga();
+    void useBmp();
+    void getColorKey(ColorRGBA* dst);
+    s32 isColorKeyed();
+    void setDevice(GolRenderDevice* dev);
+    void setName(GolResourceName* src);
+    void setColorKey(ColorRGBA* src);
+    void setTexFlags(u16 v);
 };
 SIZE_ASSERT(TiledSurface, 0x50);
 
-struct Unk_800037A8;
+struct N64Texture;
 
-// tu_2DC10's TiledSurface: owns its tiles (Unk_800037A8, a GolTexture) as one array.
-struct Unk_80002A78 : TiledSurface {
-    /* 0x50 */ Unk_800037A8* tiles;
+// tu_2DC10's TiledSurface: owns its tiles (N64Texture, a GolTexture) as one array.
+struct N64TiledSurface : TiledSurface {
+    /* 0x50 */ N64Texture* tiles;
 
-    Unk_80002A78();
-    ~Unk_80002A78();
-    void vfunc1() asm("func_8002DE34");
-    void vfunc2() asm("func_8002DDD0");
-    void vfunc3() asm("func_8002DCD0");
-    void vfunc4(u32 row, u32 col, GolSurfaceFormat* format) asm("func_8002DC40");
-    void vfunc7() asm("func_8002DE98");
-    GolTexture* vfunc8(u32 row, u32 col) asm("func_8002DBC8");
+    N64TiledSurface();
+    ~N64TiledSurface();
+    void allocTileWidths();
+    void allocTileHeights();
+    void allocTiles();
+    void setupTile(u32 row, u32 col, GolSurfaceFormat* format);
+    void reset();
+    GolTexture* getTile(u32 row, u32 col);
 };
-SIZE_ASSERT(Unk_80002A78, 0x54);
+SIZE_ASSERT(N64TiledSurface, 0x54);
 
 #endif

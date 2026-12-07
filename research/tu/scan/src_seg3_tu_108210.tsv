@@ -1,8 +1,8 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8013FEE0	func_8013FEE0	348					0	0		start
-8014003C	func_8014003C	32	0	0	-	-	1	0		no
-8014005C	func_8014005C	124	0	0	shared _vt.12Unk_8012C898	-	1	0		no
-801400D8	func_801400D8	260	0	0	shared _vt.12Unk_8012C898	-	3	0		no
-801401DC	__12Unk_8012C898	72	0	0	shared _vt.12Unk_8012C898	-	1	0		no
-80140224	func_80140224	12	0	0	shared _vt.12Unk_8012C898	-	0	0		no
-80140230	_._12Unk_8012C898		1	1	shared _vt.12Unk_8012C898	-	1	0		ro-no
+8013FEE0	read__16MovieCameraEventP11GolMovieSetP13GolFileParser	348					0	0		start
+8014003C	update__16MovieCameraEventl	32	0	0	-	-	1	0		no
+8014005C	stop__16MovieCameraEventP5MovieP13MovieListener	124	0	0	shared _vt.16MovieCameraEvent	-	1	0		no
+801400D8	begin__16MovieCameraEventP5MovieP13MovieListener	260	0	0	shared _vt.16MovieCameraEvent	-	3	0		no
+801401DC	__16MovieCameraEvent	72	0	0	shared _vt.16MovieCameraEvent	-	1	0		no
+80140224	getCamera__16MovieCameraEvent	12	0	0	shared _vt.16MovieCameraEvent	-	0	0		no
+80140230	_._16MovieCameraEvent		1	1	shared _vt.16MovieCameraEvent	-	1	0		ro-no

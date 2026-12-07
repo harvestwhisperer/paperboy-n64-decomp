@@ -1,40 +1,40 @@
 #include "common.h"
-#include "types/unk_80129C10.h"
-#include "types/unk_801299F0.h"
+#include "types/cinema_sound.h"
+#include "types/cinema_scene.h"
 #include "types/gol_file_parser.h"
 #include "types/audio.h"
-#include "types/unk_800041F0.h"
+#include "types/mus_sound_voice.h"
 
-INCLUDE_RODATA("src/seg3/tu_FA860", _vt.12Unk_80129C10);
+INCLUDE_RODATA("src/seg3/tu_FA860", _vt.11CinemaSound);
 
 // Starts the effect on a voice of the bank.
-void Unk_80129C10::vfunc2() {
+void CinemaSound::begin() {
     if (voice == NULL) {
-        voice = bank->vfunc6(effect);
-        voice->vfunc4(volume);
-        voice->vfunc5(pan);
-        voice->vfunc6(pitch);
-        voice->vfunc7(priority);
-        voice->vfunc1(loop);
+        voice = bank->createVoice(effect);
+        voice->setVolume(volume);
+        voice->setPan(pan);
+        voice->setPitch(pitch);
+        voice->setPriority(priority);
+        voice->start(loop);
     }
 }
 
 // Stops the element once its voice has finished.
-void Unk_80129C10::func_80132604() {
-    if (voice != NULL && voice->vfunc3() == 0) {
-        vfunc7();
+void CinemaSound::update() {
+    if (voice != NULL && voice->isPlaying() == 0) {
+        stop();
     }
 }
 
 // Gives the voice back to the bank.
-void Unk_80129C10::vfunc7() {
+void CinemaSound::stop() {
     if (voice != NULL) {
-        bank->vfunc7(voice);
+        bank->destroyVoice(voice);
         voice = NULL;
     }
 }
 
-void Unk_80129C10::func_801326AC() {
+void CinemaSound::resetSound() {
     bank = NULL;
     voice = NULL;
     priority = 0;
@@ -43,11 +43,11 @@ void Unk_80129C10::func_801326AC() {
     effect = 0;
     volume = 1.0f;
     pitch = 1.0f;
-    func_8012D5A4();
+    reset();
 }
 
 // Parses one of the sound tokens (0x30..0x35); FALSE for any other.
-s32 Unk_80129C10::func_801326EC(GolFileParser* parser, Unk_801299F0* player, s32 token) {
+s32 CinemaSound::parseSoundToken(GolFileParser* parser, CinemaScene* player, s32 token) {
     u32 index;
 
     switch (token) {
@@ -81,15 +81,15 @@ s32 Unk_80129C10::func_801326EC(GolFileParser* parser, Unk_801299F0* player, s32
 }
 
 // Parses the element's block; a sound element needs a bank.
-void Unk_80129C10::func_80132800(GolFileParser* parser, Unk_801299F0* player) {
+void CinemaSound::parseSound(GolFileParser* parser, CinemaScene* player) {
     s32 token;
 
     if (bank != NULL) {
-        func_801326AC();
+        resetSound();
     }
     parser->expectToken(5);
     while ((token = parser->nextToken()) != 6) {
-        if (!func_801326EC(parser, player, token)) {
+        if (!parseSoundToken(parser, player, token)) {
             parser->parseError(0);
         }
     }
@@ -98,7 +98,7 @@ void Unk_80129C10::func_80132800(GolFileParser* parser, Unk_801299F0* player) {
     }
 }
 
-void Unk_80129C10::func_801328D0() {
+void CinemaSound::initSound() {
     bank = NULL;
     voice = NULL;
     priority = 0;
@@ -109,13 +109,13 @@ void Unk_80129C10::func_801328D0() {
     pitch = 1.0f;
 }
 
-Unk_80129C10::Unk_80129C10() {
-    func_801328D0();
+CinemaSound::CinemaSound() {
+    initSound();
 }
 
-s32 Unk_80129C10::func_80132938() {
+s32 CinemaSound::hasBank() {
     return bank != NULL;
 }
 
-// The compiler's implicit destructor (_._12Unk_80129C10), emitted with the vtable.
-INCLUDE_ASM("src/seg3/tu_FA860", _._12Unk_80129C10);
+// The compiler's implicit destructor (_._11CinemaSound), emitted with the vtable.
+INCLUDE_ASM("src/seg3/tu_FA860", _._11CinemaSound);

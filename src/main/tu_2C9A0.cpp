@@ -5,9 +5,9 @@
 #include "src/main/tu_4BF70.h"
 #include "src/main/tu_7FE0.h"
 
-s32 D_80072BC0 = -1;
+s32 gFrameBufferHeapId = -1;
 
-void Unk_80002918::func_8002BDA0(u32 color) {
+void N64FrameBuffer::fillBuffers(u32 color) {
     u32* start = (u32*)this->unk18;
     u32* end = start + ((this->unk26 * this->unk28) >> 1);
     u32 doubleColor = (color << 16) | (color & 0xFFFF);
@@ -23,11 +23,11 @@ void Unk_80002918::func_8002BDA0(u32 color) {
     }
 }
 
-void Unk_80002918::vfunc13(void*, s16, s16, s32) {
+void N64FrameBuffer::copyFrontToBack(void*, s16, s16, s32) {
     memcpy(this->unk38, this->unk18, this->unk20 * this->unk28);
 }
 
-void Unk_80002918::vfunc2(u8** outAddr, s32* outPitch, s32 mode) {
+void N64FrameBuffer::lock(u8** outAddr, s32* outPitch, s32 mode) {
     *outPitch = this->unk20;
     *outAddr = this->unk38;
     u16 v = this->unk22;
@@ -40,17 +40,17 @@ void Unk_80002918::vfunc2(u8** outAddr, s32* outPitch, s32 mode) {
     }
 }
 
-void Unk_80002918::vfunc6(s32) {
+void N64FrameBuffer::swapBuffers(s32) {
     u8* t = this->unk18;
     this->unk18 = this->unk38;
     this->unk38 = t;
 }
 
-void func_8002BECC(s32 v) {
-    D_80072BC0 = v;
+void N64FrameBuffer_SetHeapId(s32 v) {
+    gFrameBufferHeapId = v;
 }
 
-void Unk_80002918::vfunc15() {
+void N64FrameBuffer::release() {
     if (this->unk38) {
         delete[] this->unk38;
         this->unk38 = NULL;
@@ -62,13 +62,13 @@ void Unk_80002918::vfunc15() {
     this->unk26 = 0;
     this->unk28 = 0;
     this->unk20 = 0;
-    this->GolDisplaySurface::vfunc15();
+    this->GolDisplaySurface::release();
 }
 
-void Unk_80002918::vfunc14(GolDrawState* owner, s32 w, s32 h, u32 bpp) {
-    Unk_800025D0* ctx = (Unk_800025D0*)owner;
+void N64FrameBuffer::allocate(GolDrawState* owner, s32 w, s32 h, u32 bpp) {
+    N64DrawState* ctx = (N64DrawState*)owner;
     if (this->unk22 & 1) {
-        this->vfunc15();
+        this->release();
     }
     this->unk26 = w;
     this->unk22 = 1;
@@ -82,9 +82,9 @@ void Unk_80002918::vfunc14(GolDrawState* owner, s32 w, s32 h, u32 bpp) {
     this->hdr.maskAlpha = 1;
     this->hdr.bitDepth = 0x10;
     u32 size = this->unk20 * this->unk28;
-    func_8004B3BC(D_80072BC0);
+    Heap_PushId(gFrameBufferHeapId);
     this->unk18 = new u8[size];
-    func_8004B390();
+    Heap_PopId();
     if (!this->unk18) {
         __assert("", 0, 0, 0);
     }
@@ -94,18 +94,18 @@ void Unk_80002918::vfunc14(GolDrawState* owner, s32 w, s32 h, u32 bpp) {
         ctx->unkD03C = 0;
     }
     osViSwapBuffer(this->unk18);
-    func_8004B3BC(D_80072BC0);
+    Heap_PushId(gFrameBufferHeapId);
     this->unk38 = new u8[size];
-    func_8004B390();
+    Heap_PopId();
     if (!this->unk38) {
         __assert("", 0, 0, 0);
     }
 }
 
-Unk_80002918::~Unk_80002918() {
-    this->vfunc15();
+N64FrameBuffer::~N64FrameBuffer() {
+    this->release();
 }
 
-Unk_80002918::Unk_80002918() {
+N64FrameBuffer::N64FrameBuffer() {
     this->unk38 = NULL;
 }

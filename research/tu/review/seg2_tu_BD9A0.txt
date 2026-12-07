@@ -1,10 +1,10 @@
 # src/seg2/tu_BD9A0  us rom BD9A0-BE2F0  vram 800F55C0-800F5F10  7 functions
 # rodata: 17 labels 800B8AC0-800B8B60
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_800F55C0 | 800F55C0 | 0x148 | - | - | tu_BE2F0:1 | - | _op_vdel _op_vnew string tu_C2F00 | 0 | -; shared 1 | - | -
-no | func_800F5708 | 800F5708 | 0x150 | - | - | tu_BE2F0:1 | - | _op_vdel _op_vnew string tu_C2F00 | 0 | -; shared 1 | - | -
-no | func_800F5858 | 800F5858 | 0x16C | - | - | tu_C2F00:1 | func_800F5E20 | tu_97030 tu_A2C70 tu_C2F00 tu_CA860 | 2: NICE || DELIVERY | -; shared 7 | - | -
-no | func_800F59C4 | 800F59C4 | 0x334 | - | - | tu_C2F00:1 | func_800F5E20 | sprintf tu_97030 tu_A2C70 tu_C2F00 tu_CA860 | 15: PSYCHO! %d FT. || GRAND! %d FT. || MASSIVE! %d FT. || HUGE! %d FT. || WOW! %d FT. || BIG! %d FT. | -; shared 7 | - | -
-no | func_800F5CF8 | 800F5CF8 | 0x128 | - | - | tu_BE2F0:1 | - | tu_BFF50 | 0 | -; shared 1 | - | -
-open ro:- da:- | func_800F5E20 | 800F5E20 | 0x78 | - | func_800F5858 func_800F59C4 | - | - | - | 0 | - | - | -
-no | func_800F5E98 | 800F5E98 | 0x78 | - | - | - | - | - | 0 | - | - | -
+START | addObject__5HouseP14ScriptedObject | 800F55C0 | 0x148 | - | - | tu_BE2F0:1 | - | _op_vdel _op_vnew string tu_C2F00 | 0 | -; shared 1 | - | -
+no | addChild__5HouseP14ScriptedObject | 800F5708 | 0x150 | - | - | tu_BE2F0:1 | - | _op_vdel _op_vnew string tu_C2F00 | 0 | -; shared 1 | - | -
+no | deliver__5House | 800F5858 | 0x16C | - | - | tu_C2F00:1 | playSound__5Housel | tu_97030 tu_A2C70 tu_C2F00 tu_CA860 | 2: NICE || DELIVERY | -; shared 7 | - | -
+no | perfect__5Housef | 800F59C4 | 0x334 | - | - | tu_C2F00:1 | playSound__5Housel | sprintf tu_97030 tu_A2C70 tu_C2F00 tu_CA860 | 15: PSYCHO! %d FT. || GRAND! %d FT. || MASSIVE! %d FT. || HUGE! %d FT. || WOW! %d FT. || BIG! %d FT. | -; shared 7 | - | -
+no | hideNotToday__5House | 800F5CF8 | 0x128 | - | - | tu_BE2F0:1 | - | tu_BFF50 | 0 | -; shared 1 | - | -
+open ro:- da:- | playSound__5Housel | 800F5E20 | 0x78 | - | deliver__5House perfect__5Housef | - | - | - | 0 | - | - | -
+no | playBankSound__5Housel | 800F5E98 | 0x78 | - | - | - | - | - | 0 | - | - | -

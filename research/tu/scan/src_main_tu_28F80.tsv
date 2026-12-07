@@ -1,10 +1,10 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80028380	func_80028380	344					2	1		start
-800284D8	func_800284D8	12	0	0	shared D_800022C0	shared D_80070B70	0	1		no
-800284E4	func_800284E4	56	0	0	shared D_800022C0	shared D_80070B70	1	0		no
-8002851C	func_8002851C	160	0	0	shared D_800022C0	shared D_80070B70	2	1		no
+80028380	read__18GdbModelIndexArrayP13GolFileParser	344					2	1		start
+800284D8	GdbModelIndexArray_SetHeapId	12	0	0	shared D_800022C0	shared gModelIndexArrayHeapId	0	1		no
+800284E4	free__18GdbModelIndexArray	56	0	0	shared D_800022C0	shared gModelIndexArrayHeapId	1	0		no
+8002851C	allocate__18GdbModelIndexArrayl	160	0	0	shared D_800022C0	shared gModelIndexArrayHeapId	2	1		no
 800285BC	_._18GdbModelIndexArray	72	0	0	shared _vt.18GdbModelIndexArray	-	1	0		no
 80028604	__18GdbModelIndexArray	56	0	0	shared _vt.18GdbModelIndexArray	-	1	0		no
-8002863C	func_8002863C	12	0	0	-	-	0	0		no
-80028648	func_80028648	56	0	0	-	-	0	0		no
-80028680	func_80028680		1	1	-	-	0	0		open
+8002863C	getTriangles__18GdbModelIndexArray	12	0	0	-	-	0	0		no
+80028648	setTriangle__18GdbModelIndexArraylPCQ218GdbModelIndexArray7Indices	56	0	0	-	-	0	0		no
+80028680	getTriangle__18GdbModelIndexArrayl		1	1	-	-	0	0		open

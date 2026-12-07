@@ -1,19 +1,19 @@
 #include "common.h"
-#include "types/unk_80003978.h"
+#include "types/n64_vertex_array.h"
 #include "src/main/tu_3B130.h"
 #include "src/main/tu_4BF70.h"
 #include "src/main/tu_7FE0.h"
 
-void Unk_80003978::vfunc14(PotorooTruffle* adj) {
+void N64VertexArray::adjustColors(VertexColorAdjust* adj) {
     s32 c0, c1, c2, c3;
-    Unk_80003978_Vertex* vertex;
+    N64VertexArray_Vertex* vertex;
     u8* color;
     u8* end;
 
     if (unk14 == NULL) {
-        func_8004B3BC(D_800740B0);
+        Heap_PushId(gN64VertexArrayHeapId);
         unk14 = new u8[unk0 * 4];
-        func_8004B390();
+        Heap_PopId();
         if (unk14 == NULL) {
             __assert("", NULL, 0, NULL);
         }
@@ -65,12 +65,12 @@ void Unk_80003978::vfunc14(PotorooTruffle* adj) {
     unk10 = 1;
 }
 
-void Unk_80003978::vfunc15(void) {
+void N64VertexArray::restoreColors(void) {
     if (unk10 == 0) {
         return;
     }
     u8* src = unk14;
-    Unk_80003978_Vertex* dst = unkC;
+    N64VertexArray_Vertex* dst = unkC;
     u8* end = src + unk0 * 4;
     while (src < end) {
         dst->unkC = src[0];
@@ -83,11 +83,11 @@ void Unk_80003978::vfunc15(void) {
     unk10 = 0;
 }
 
-void Unk_80003978::func_8003B1B4(s32 arg0) {
-    D_800740B0 = arg0;
+void N64VertexArray::setVertexHeapId(s32 arg0) {
+    gN64VertexArrayHeapId = arg0;
 }
 
-void Unk_80003978::vfunc4(void) {
+void N64VertexArray::free(void) {
     unk0 = 0;
     if (unk14 != NULL) {
         delete[] unk14;
@@ -96,24 +96,24 @@ void Unk_80003978::vfunc4(void) {
     unk10 = 0;
 }
 
-Unk_80003978::~Unk_80003978() {
-    vfunc4();
+N64VertexArray::~N64VertexArray() {
+    free();
 }
 
-Unk_80003978::Unk_80003978() {
+N64VertexArray::N64VertexArray() {
     unk0 = 0;
     unk14 = NULL;
     unk10 = 0;
 }
 
-Unk_80003978_Vertex* Unk_80003978::func_8003B284(s32 index) {
+N64VertexArray_Vertex* N64VertexArray::getVertex(s32 index) {
     return &unkC[index];
 }
 
-u16 Unk_80003978::func_8003B294() {
+u16 N64VertexArray::getNumVertices() {
     return unk0;
 }
 
-s32 Unk_80003978::func_8003B2A0() {
+s32 N64VertexArray::isAllocated() {
     return unk0 != 0;
 }

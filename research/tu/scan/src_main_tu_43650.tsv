@@ -1,18 +1,18 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80042A50	func_80042A50	360					0	0		start
-80042BB8	func_80042BB8	216	0	0	-	-	0	0		no
-80042C90	func_80042C90	28	1	1	-	-	1	0		open
-80042CAC	func_80042CAC	188	0	0	order	-	2	1		no
-80042D68	func_80042D68	212	0	0	shared D_80004660	shared D_80076380	0	0		no
-80042E3C	func_80042E3C	96	0	0	shared D_80004660	shared D_80076380	0	0		no
-80042E9C	func_80042E9C	148	0	0	shared D_80004660	shared D_80076380	1	0		no
-80042F30	func_80042F30	156	1	1	shared D_80004660	shared D_80076380	1	1		ro-no
-80042FCC	func_80042FCC	252	0	0	shared D_80004660	shared D_80076380	2	1		no
-800430C8	func_800430C8	40	0	0	shared _vt.12Unk_80004668	shared D_80076380	0	1		no
-800430F0	_._12Unk_80004668	80	1	1	shared _vt.12Unk_80004668	shared D_80076380	1	0		ro-no
-80043140	__12Unk_80004668	52	1	1	shared _vt.12Unk_80004668	shared D_80076380	1	0		ro-no
-80043174	func_80043174	12	0	0	-	shared D_80076380	0	1		no
-80043180	func_80043180	8	1	1	-	-	0	0		open
-80043188	func_80043188	40	0	0	-	-	0	0		no
-800431B0	func_800431B0	12	1	1	-	-	0	0		open
-800431BC	func_800431BC		0	0	-	-	0	0		no
+80042A50	intern__15StringHashTablePCc	360					0	0		start
+80042BB8	getStats__15StringHashTableP21StringHashTable_Stats	216	0	0	-	-	0	0		no
+80042C90	getEntryString__15StringHashTableP21StringHashTable_Entry	28	1	1	-	-	1	0		open
+80042CAC	addToBucket__15StringHashTablePP21StringHashTable_EntryPCc	188	0	0	order	-	2	1		no
+80042D68	find__15StringHashTablePCc	212	0	0	shared D_80004660	shared gStringHashTableHeapId	0	0		no
+80042E3C	hash__15StringHashTablePCc	96	0	0	shared D_80004660	shared gStringHashTableHeapId	0	0		no
+80042E9C	clear__15StringHashTable	148	0	0	shared D_80004660	shared gStringHashTableHeapId	1	0		no
+80042F30	release__15StringHashTable	156	1	1	shared D_80004660	shared gStringHashTableHeapId	1	1		ro-no
+80042FCC	allocate__15StringHashTablelUl	252	0	0	shared D_80004660	shared gStringHashTableHeapId	2	1		no
+800430C8	init__15StringHashTable	40	0	0	shared _vt.15StringHashTable	shared gStringHashTableHeapId	0	1		no
+800430F0	_._15StringHashTable	80	1	1	shared _vt.15StringHashTable	shared gStringHashTableHeapId	1	0		ro-no
+80043140	__15StringHashTable	52	1	1	shared _vt.15StringHashTable	shared gStringHashTableHeapId	1	0		ro-no
+80043174	setHeapId__15StringHashTablel	12	0	0	-	shared gStringHashTableHeapId	0	1		no
+80043180	setCurrent__15StringHashTableP21StringHashTable_Entry	8	1	1	-	-	0	0		open
+80043188	internCurrent__15StringHashTablePCc	40	0	0	-	-	0	0		no
+800431B0	getCurrent__15StringHashTable	12	1	1	-	-	0	0		open
+800431BC	isAllocated__15StringHashTable		0	0	-	-	0	0		no

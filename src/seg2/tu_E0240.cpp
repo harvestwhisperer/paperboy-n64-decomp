@@ -1,13 +1,13 @@
 #include "common.h"
-#include "types/unk_80119048.h"
-#include "types/unk_80002C58.h"
+#include "types/trail.h"
+#include "types/n64_model.h"
 #include "types/app.h"
 #include "types/render/gol_render_device.h"
 #include "src/main/tu_E2C0.h"
 #include "src/seg2/tu_E0240.h"
 
-// Clears the trail (func_80118F60's body, inlined into func_80118E6C).
-static inline void reset(Unk_80119048* o) {
+// Clears the trail (clear's body, inlined into release).
+static inline void reset(Trail* o) {
     o->unkA8 = 0x20;
     o->platform = NULL;
     o->model = NULL;
@@ -48,8 +48,8 @@ static inline void reset(Unk_80119048* o) {
     o->colors[2].a = 0xFF;
 }
 
-// The strip indices joining the last two rows (func_80118C74's body).
-static inline void stripIndices(Unk_80119048* o) {
+// The strip indices joining the last two rows (writeIndices's body).
+static inline void stripIndices(Trail* o) {
     u32 i = 0;
     GdbModelIndexArray::Indices* t = &o->indices[o->unkB4];
     u8* p;
@@ -85,29 +85,29 @@ static inline void stripIndices(Unk_80119048* o) {
     t->unk1 = o->unk9C;
 }
 
-// A straight segment to `p` (func_80118DD8's body).
-static inline void straightSegment(Unk_80119048* o, Vec3f* p) {
+// A straight segment to `p` (addLine's body).
+static inline void straightSegment(Trail* o, Vec3f* p) {
     Vec3f q;
     Vec3f d;
 
     d.x = p->x - o->origin.x;
     d.y = p->y - o->origin.y;
     d.z = p->z - o->origin.z;
-    o->entity.vfunc15(&d, &q);
-    o->func_801181C4(&q, &o->colors[0], 0);
-    o->func_80118C74();
+    o->entity.worldToLocalDir(&d, &q);
+    o->writeRow(&q, &o->colors[0], 0);
+    o->writeIndices();
     o->last = q;
 }
 
 #ifdef NON_MATCHING
 // Builds the trail's model from `params`: `sections` segments of `steps` points `width` wide.
-void Unk_80119048::func_80117E60(Unk_80119048_Params* params) {  // differs: the batch size and the counts are in other registers
+void Trail::build(TrailParams* params) {  // differs: the batch size and the counts are in other registers
     u32 i;
     u32 n;
     u32 batch;
 
     if (model != NULL) {
-        func_80118E6C();
+        release();
     }
     platform = params->platform;
     sections = params->sections;
@@ -129,30 +129,30 @@ void Unk_80119048::func_80117E60(Unk_80119048_Params* params) {  // differs: the
     batch = n / (0x20 - width * 2);
     vertexCount = n;
     indexCount = sections * steps * width * 2;
-    model = platform->vfunc5();
-    model->vfunc9(params->device, 1, vertexCount, indexCount, batch * 2 + 4, 1);
-    entity.vfunc21(model, 1e37f);
-    model->materialTable.func_80021528(0, params->material);
+    model = platform->createModel();
+    model->create(params->device, 1, vertexCount, indexCount, batch * 2 + 4, 1);
+    entity.setModel(model, 1e37f);
+    model->materialTable.setMaterial(0, params->material);
     model->unk40 = 0.03125f;
     entity.halfExtent = -1.0f;
     entity.scale = 1.0f;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_E0240", func_80117E60);
+INCLUDE_ASM("src/seg2/tu_E0240", build__5TrailP11TrailParams);
 #endif
 
 INCLUDE_RODATA("src/seg2/tu_E0240", D_800BC6B0);
 
 #ifdef NON_MATCHING
 // Starts the trail at `pos`, facing `dir`.
-void Unk_80119048::func_80118058(Vec3f* pos, Vec3f* dir) {  // differs: the command list's stores are ordered differently
+void Trail::start(Vec3f* pos, Vec3f* dir) {  // differs: the command list's stores are ordered differently
     Vec3f up = {0.0f, 0.0f, 1.0f};
     GdbModelIndexArray* idx;
-    Unk_80002C58* m;
+    N64Model* m;
     s32 c;
 
-    model->vfunc11(&vertices);
-    model->vfunc13(&idx);
+    model->getVertexArray(&vertices);
+    model->getIndexArray(&idx);
     m = model;
     command = 0;
     c = command;
@@ -174,23 +174,23 @@ void Unk_80119048::func_80118058(Vec3f* pos, Vec3f* dir) {  // differs: the comm
     last.y = 0;
     last.z = 0;
     origin.z = pos->z;
-    func_801181C4(&last, &colors[0], 0);
-    entity.vfunc3(pos);
-    entity.vfunc16(dir, &up);
+    writeRow(&last, &colors[0], 0);
+    entity.setPosition(pos);
+    entity.setOrientation(dir, &up);
 }
 #else
-INCLUDE_ASM("src/seg2/tu_E0240", func_80118058);
+INCLUDE_ASM("src/seg2/tu_E0240", start__5TrailP5Vec3fT1);
 #endif
 
 #ifdef NON_MATCHING
 // Writes a row of `width` points around `p` (in the entity's space, plus `jitter[row]` while
 // flag 2 is set) with `color`, starting a new batch of vertices when this one is full.
-void Unk_80119048::func_801181C4(Vec3f* p, ColorRGBA* color, u32 row) {  // differs: the row loops differ (jitter read through a temporary, the rows' offsets)
+void Trail::writeRow(Vec3f* p, ColorRGBA* color, u32 row) {  // differs: the row loops differ (jitter read through a temporary, the rows' offsets)
     Vec3f v;
     u32 i;
 
     if (unkA8 < unk9C + width + width) {
-        func_80118458();
+        writeBatch();
         if (unkA8 < 0x20) {
             unkA0 = 0;
             unkA8 = 0x20;
@@ -213,8 +213,8 @@ void Unk_80119048::func_801181C4(Vec3f* p, ColorRGBA* color, u32 row) {  // diff
             v.x *= 32.0f;
             v.y *= 32.0f;
             v.z *= 32.0f;
-            vertices->vfunc10(written, &v);
-            vertices->vfunc13(written++, (u8*)color);
+            vertices->setPosition(written, &v);
+            vertices->setColor(written++, (u8*)color);
         }
     } else {
         for (i = 0; i < width; i++) {
@@ -224,24 +224,24 @@ void Unk_80119048::func_801181C4(Vec3f* p, ColorRGBA* color, u32 row) {  // diff
             v.x *= 32.0f;
             v.y *= 32.0f;
             v.z *= 32.0f;
-            vertices->vfunc10(written, &v);
-            vertices->vfunc13(written++, (u8*)color);
+            vertices->setPosition(written, &v);
+            vertices->setColor(written++, (u8*)color);
         }
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_E0240", func_801181C4);
+INCLUDE_ASM("src/seg2/tu_E0240", writeRow__5TrailP5Vec3fP9ColorRGBAUl);
 #endif
 
 #ifdef NON_MATCHING
 // Closes the batch: a vertex-load command for the vertices written since the last one, then a
 // strip command for the indices.
-void Unk_80119048::func_80118458() {  // differs: the command words are built with fewer loads
+void Trail::writeBatch() {  // differs: the command words are built with fewer loads
     s32 n = unkB4 - unkB0;
     u32 first;
     s32 count;
     s32 c;
-    Unk_80002C58* m;
+    N64Model* m;
 
     if (n != 0) {
         first = unkAC;
@@ -271,7 +271,7 @@ void Unk_80119048::func_80118458() {  // differs: the command words are built wi
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_E0240", func_80118458);
+INCLUDE_ASM("src/seg2/tu_E0240", writeBatch__5Trail);
 #endif
 
 INCLUDE_RODATA("src/seg2/tu_E0240", D_800BC6C4);
@@ -279,7 +279,7 @@ INCLUDE_RODATA("src/seg2/tu_E0240", D_800BC6C4);
 #ifdef NON_MATCHING
 // Adds a curved segment to `p`: from the last point through a control point to its side
 // (`side`: which colour and offset), in `steps` rows.
-void Unk_80119048::func_801185F4(Vec3f* p, s32 side) {  // differs: draft from the control flow (curve control point, stack layout)
+void Trail::addCurve(Vec3f* p, s32 side) {  // differs: draft from the control flow (curve control point, stack layout)
     Vec3f mid;
     Vec3f ctrl;
     Vec3f a;
@@ -301,7 +301,7 @@ void Unk_80119048::func_801185F4(Vec3f* p, s32 side) {  // differs: draft from t
     d.x = p->x - origin.x;
     d.y = p->y - origin.y;
     d.z = p->z - origin.z;
-    entity.vfunc15(&d, &q);
+    entity.worldToLocalDir(&d, &q);
     mid.x = (q.x + last.x) * 0.5f;
     mid.y = (q.y + last.y) * 0.5f;
     mid.z = (q.z + last.z) * 0.5f;
@@ -323,34 +323,34 @@ void Unk_80119048::func_801185F4(Vec3f* p, s32 side) {  // differs: draft from t
     ctrl.z = mid.z + n[1] * unk130;
     for (i = 0; i < steps - 1; i++) {
         t += stepSize;
-        func_80118AC0(&last, &ctrl, &colors[0], &cside, t, &a, &ca);
-        func_80118AC0(&ctrl, &q, &cside, &colors[0], t, &b, &cb);
-        func_80118AC0(&a, &b, &ca, &cb, t, &d, &cq);
-        func_801181C4(&d, &cq, i);
+        lerpPoint(&last, &ctrl, &colors[0], &cside, t, &a, &ca);
+        lerpPoint(&ctrl, &q, &cside, &colors[0], t, &b, &cb);
+        lerpPoint(&a, &b, &ca, &cb, t, &d, &cq);
+        writeRow(&d, &cq, i);
         stripIndices(this);
     }
-    func_801181C4(&q, &colors[0], i);
+    writeRow(&q, &colors[0], i);
     stripIndices(this);
     last.x = q.x;
     last.y = q.y;
     last.z = q.z;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_E0240", func_801185F4);
+INCLUDE_ASM("src/seg2/tu_E0240", addCurve__5TrailP5Vec3fl);
 #endif
 
-void Unk_80119048::func_80118A94() {
+void Trail::clearJitter() {
     jitter = NULL;
     flags &= ~2;
 }
 
-void Unk_80119048::func_80118AAC(Vec3f* j) {
+void Trail::setJitter(Vec3f* j) {
     jitter = j;
     flags |= 2;
 }
 
 // Interpolates the point and the colour between `a` and `b` by `t`.
-void Unk_80119048::func_80118AC0(Vec3f* a, Vec3f* b, ColorRGBA* ca, ColorRGBA* cb, f32 t, Vec3f* out, ColorRGBA* cout) {
+void Trail::lerpPoint(Vec3f* a, Vec3f* b, ColorRGBA* ca, ColorRGBA* cb, f32 t, Vec3f* out, ColorRGBA* cout) {
     Vec3f d;
 
     out->x = b->x - a->x;
@@ -369,51 +369,51 @@ void Unk_80119048::func_80118AC0(Vec3f* a, Vec3f* b, ColorRGBA* ca, ColorRGBA* c
 }
 
 // Draws the trail once it has started.
-void Unk_80119048::func_80118BFC(GolRenderDevice* dev) {
+void Trail::draw(GolRenderDevice* dev) {
     if (flags & 1) {
-        dev->vfunc35(&entity);
+        dev->drawModel(&entity);
     }
 }
 
-void Unk_80119048::func_80118C3C(const ColorRGBA* a, const ColorRGBA* b, const ColorRGBA* c) {
+void Trail::setColors(const ColorRGBA* a, const ColorRGBA* b, const ColorRGBA* c) {
     colors[0] = *a;
     colors[1] = *b;
     colors[2] = *c;
 }
 
 #ifdef NON_MATCHING
-void Unk_80119048::func_80118C74() {  // differs: the index loop keeps fewer pointers
+void Trail::writeIndices() {  // differs: the index loop keeps fewer pointers
     stripIndices(this);
 }
 #else
-INCLUDE_ASM("src/seg2/tu_E0240", func_80118C74);
+INCLUDE_ASM("src/seg2/tu_E0240", writeIndices__5Trail);
 #endif
 
 // Ends the trail: closes the batch with an end command and resets the model's arrays.
-void Unk_80119048::func_80118D38() {
+void Trail::end() {
     if (unkB4 != 0) {
-        Unk_80002C58* m;
-        func_80118458();
+        N64Model* m;
+        writeBatch();
         m = model;
         m->unk20[command] = 0x60000000;
         m->unk44 = 1;
         flags |= 1;
     }
-    model->vfunc14(0);
-    model->vfunc12(0, 0);
+    model->markDirty(0);
+    model->markDirtyAndBound(0, 0);
 }
 
-void Unk_80119048::func_80118DD8(Vec3f* p) {
+void Trail::addLine(Vec3f* p) {
     straightSegment(this, p);
 }
 
 // Gives the model back to the platform and clears the trail.
-void Unk_80119048::func_80118E6C() {
+void Trail::release() {
     if (platform != NULL) {
         if (model == NULL) {
             platform = NULL;
         } else {
-            platform->vfunc18(model);
+            platform->destroyModel(model);
             model = NULL;
             platform = NULL;
         }
@@ -421,14 +421,14 @@ void Unk_80119048::func_80118E6C() {
     reset(this);
 }
 
-void Unk_80119048::func_80118F60() {
+void Trail::clear() {
     reset(this);
 }
 
-Unk_80119048::~Unk_80119048() {
-    func_80118E6C();
+Trail::~Trail() {
+    release();
 }
 
-Unk_80119048::Unk_80119048() {
-    func_80118F60();
+Trail::Trail() {
+    clear();
 }

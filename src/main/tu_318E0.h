@@ -5,23 +5,23 @@
 #include "types/render/gol_render_device.h"
 
 extern "C" {
-void func_80036BF4(s32);
-void func_80037598(s32 v);
-void func_80036108(void* arg);
+void N64RenderContext_SetHeapId(s32);
+void N64RenderContext_SetDisplayListSize(s32 v);
+void N64RenderContext_PreNmiThread(void* arg);
 
-extern s32 D_80072C20;
-extern s32 D_80072C24;
-extern s32 D_80072C28;
-extern u32 D_80072C2C;
-extern Mtx D_80072C30;
-extern u64 D_8008CB10[0x400 / 8];
-extern u64 D_8008CF10[0x20000 / 8];
-extern u64 D_800ACF10[0xC00 / 8];
-extern OSMesgQueue D_800ADB10;
-extern OSMesg D_800ADB30[16];
-extern OSThread D_800ADB70;
-extern u64 D_800ADD20[0x400 / 8];
-extern OSScClient D_800AE120;
+extern s32 gRenderContextHeapId;
+extern s32 gPreNmiThreadStarted;
+extern s32 gGfxSubmitEnabled;
+extern u32 gDisplayListSize;
+extern Mtx gOrthoMtx;
+extern u64 gRspDramStack[0x400 / 8];
+extern u64 gRspFifoBuffer[0x20000 / 8];
+extern u64 gRspYieldBuffer[0xC00 / 8];
+extern OSMesgQueue gPreNmiMsgQueue;
+extern OSMesg gPreNmiMsgBuf[16];
+extern OSThread gPreNmiThread;
+extern u64 gPreNmiThreadStack[0x400 / 8];
+extern OSScClient gPreNmiScClient;
 }
 
 #endif

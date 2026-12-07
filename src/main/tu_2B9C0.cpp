@@ -2,7 +2,7 @@
 #include "types/camera/gol_transform.h"
 #include "src/main/tu_E2C0.h"
 
-void GolTransform::vfunc3(f32* src, f32* dst) {
+void GolTransform::inverseTransformPoint(f32* src, f32* dst) {
     dst[0] = src[0] * this->local.m[0][0];
     dst[1] = src[0] * this->local.m[1][0];
     dst[2] = src[0] * this->local.m[2][0];
@@ -17,7 +17,7 @@ void GolTransform::vfunc3(f32* src, f32* dst) {
     dst[2] -= this->local.m[2][0] * this->local.m[3][0] + this->local.m[2][1] * this->local.m[3][1] + this->local.m[2][2] * this->local.m[3][2];
 }
 
-void GolTransform::vfunc19(GolTransformBase* arg) {
+void GolTransform::copyFrom(GolTransformBase* arg) {
     GolTransform* src = (GolTransform*)arg;
     this->local.m[0][0] = src->local.m[0][0];
     this->local.m[0][1] = src->local.m[0][1];
@@ -33,7 +33,7 @@ void GolTransform::vfunc19(GolTransformBase* arg) {
     this->local.m[3][2] = src->local.m[3][2];
 }
 
-void GolTransform::vfunc6(f32* quat) {
+void GolTransform::getRotation(f32* quat) {
     f32 mat[12];
     mat[0] = this->local.m[0][0];
     mat[1] = this->local.m[0][1];
@@ -47,52 +47,52 @@ void GolTransform::vfunc6(f32* quat) {
     mat3_to_quat((f32(*)[3])mat, quat);
 }
 
-void GolTransform::vfunc18(f32* vec) {
+void GolTransform::setPosition(f32* vec) {
     this->local.m[3][0] = vec[0];
     this->local.m[3][1] = vec[1];
     this->local.m[3][2] = vec[2];
 }
 
-void GolTransform::vfunc17(f32* vec) {
+void GolTransform::getPosition(f32* vec) {
     vec[0] = this->local.m[3][0];
     vec[1] = this->local.m[3][1];
     vec[2] = this->local.m[3][2];
 }
 
-f32 GolTransform::vfunc16(f32* vec) {
+f32 GolTransform::distanceSqTo(f32* vec) {
     f32 dx = this->local.m[3][0] - vec[0];
     f32 dy = this->local.m[3][1] - vec[1];
     f32 dz = this->local.m[3][2] - vec[2];
     return dx * dx + dy * dy + dz * dz;
 }
 
-void GolTransform::vfunc15(f32* vec) {
+void GolTransform::getForward(f32* vec) {
     vec[0] = this->local.m[2][0];
     vec[1] = this->local.m[2][1];
     vec[2] = this->local.m[2][2];
 }
 
-void GolTransform::vfunc14(f32* vec) {
+void GolTransform::getUp(f32* vec) {
     vec[0] = this->local.m[1][0];
     vec[1] = this->local.m[1][1];
     vec[2] = this->local.m[1][2];
 }
 
-void GolTransform::vfunc13(f32* vec) {
+void GolTransform::getRight(f32* vec) {
     vec[0] = this->local.m[0][0];
     vec[1] = this->local.m[0][1];
     vec[2] = this->local.m[0][2];
 }
 
-inline f32* GolTransform::func_8002BA90() {
+inline f32* GolTransform::getLocalMatrix() {
     return this->local.m[0];
 }
 
-inline f32* GolTransform::func_8002BA88() {
+inline f32* GolTransform::getWorldMatrix() {
     return this->world.m[0];
 }
 
-inline void GolTransform::func_8002BA6C(f32* vec) {
+inline void GolTransform::getWorldPosition(f32* vec) {
     vec[0] = this->world.m[3][0];
     vec[1] = this->world.m[3][1];
     vec[2] = this->world.m[3][2];
@@ -133,7 +133,7 @@ inline GolTransform::GolTransform() {
     this->local.m[3][3] = 1.0f;
 }
 
-inline void GolTransform::vfunc7(f32* a, f32* b, f32* c) {
+inline void GolTransform::getAxes(f32* a, f32* b, f32* c) {
     c[0] = this->local.m[0][0];
     c[1] = this->local.m[0][1];
     c[2] = this->local.m[0][2];
@@ -145,7 +145,7 @@ inline void GolTransform::vfunc7(f32* a, f32* b, f32* c) {
     a[2] = this->local.m[2][2];
 }
 
-inline void GolTransform::vfunc8(f32* a, f32* b) {
+inline void GolTransform::getForwardUp(f32* a, f32* b) {
     b[0] = this->local.m[1][0];
     b[1] = this->local.m[1][1];
     b[2] = this->local.m[1][2];
@@ -154,7 +154,7 @@ inline void GolTransform::vfunc8(f32* a, f32* b) {
     a[2] = this->local.m[2][2];
 }
 
-inline void GolTransform::vfunc9(f32* a, f32* b) {
+inline void GolTransform::getRightForward(f32* a, f32* b) {
     a[0] = this->local.m[0][0];
     a[1] = this->local.m[0][1];
     a[2] = this->local.m[0][2];
@@ -163,7 +163,7 @@ inline void GolTransform::vfunc9(f32* a, f32* b) {
     b[2] = this->local.m[2][2];
 }
 
-inline void GolTransform::vfunc10(f32* a, f32* b) {
+inline void GolTransform::setForwardUp(f32* a, f32* b) {
     f32 Z[3];
     f32 Y[3];
     f32 X[3];
@@ -188,7 +188,7 @@ inline void GolTransform::vfunc10(f32* a, f32* b) {
     this->local.m[2][2] = X[2];
 }
 
-inline void GolTransform::vfunc11(f32* a, f32* b) {
+inline void GolTransform::setRightForward(f32* a, f32* b) {
     f32 X[3];
     f32 Z[3];
     f32 Y[3];
@@ -213,7 +213,7 @@ inline void GolTransform::vfunc11(f32* a, f32* b) {
     this->local.m[2][2] = Y[2];
 }
 
-inline void GolTransform::vfunc2(f32* src, f32* dst) {
+inline void GolTransform::transformPoint(f32* src, f32* dst) {
     dst[0] = src[0] * this->local.m[0][0];
     dst[1] = src[0] * this->local.m[0][1];
     dst[2] = src[0] * this->local.m[0][2];
@@ -228,7 +228,7 @@ inline void GolTransform::vfunc2(f32* src, f32* dst) {
     dst[2] += this->local.m[3][2];
 }
 
-inline void GolTransform::vfunc4(f32* src, f32* dst) {
+inline void GolTransform::transformVector(f32* src, f32* dst) {
     dst[0] = src[0] * this->local.m[0][0];
     dst[1] = src[0] * this->local.m[0][1];
     dst[2] = src[0] * this->local.m[0][2];
@@ -240,7 +240,7 @@ inline void GolTransform::vfunc4(f32* src, f32* dst) {
     dst[2] += src[2] * this->local.m[2][2];
 }
 
-inline void GolTransform::vfunc5(f32* src, f32* dst) {
+inline void GolTransform::inverseTransformVector(f32* src, f32* dst) {
     dst[0] = src[0] * this->local.m[0][0];
     dst[1] = src[0] * this->local.m[1][0];
     dst[2] = src[0] * this->local.m[2][0];
@@ -252,14 +252,14 @@ inline void GolTransform::vfunc5(f32* src, f32* dst) {
     dst[2] += src[2] * this->local.m[2][2];
 }
 
-inline void GolTransform::func_8002B3B0(GolTransform* parent) {
+inline void GolTransform::updateFromParent(GolTransform* parent) {
     mat4_mul(this->local.m, parent->world.m, this->world.m);
     for (GolTransformBase* child = this->child; child != NULL; child = child->next) {
-        ((GolTransform*)child)->func_8002B3B0(this);
+        ((GolTransform*)child)->updateFromParent(this);
     }
 }
 
-inline void GolTransform::vfunc1() {
+inline void GolTransform::updateWorld() {
     this->world.m[0][0] = this->local.m[0][0];
     this->world.m[0][1] = this->local.m[0][1];
     this->world.m[0][2] = this->local.m[0][2];
@@ -273,11 +273,11 @@ inline void GolTransform::vfunc1() {
     this->world.m[3][1] = this->local.m[3][1];
     this->world.m[3][2] = this->local.m[3][2];
     for (GolTransformBase* child = this->child; child != NULL; child = child->next) {
-        ((GolTransform*)child)->func_8002B3B0(this);
+        ((GolTransform*)child)->updateFromParent(this);
     }
 }
 
-inline void GolTransform::func_8002B1D0(f32 scale) {
+inline void GolTransform::updateWorldScaled(f32 scale) {
     this->world.m[0][0] = this->local.m[0][0] * scale;
     this->world.m[0][1] = this->local.m[0][1] * scale;
     this->world.m[0][2] = this->local.m[0][2] * scale;
@@ -291,11 +291,11 @@ inline void GolTransform::func_8002B1D0(f32 scale) {
     this->world.m[3][1] = this->local.m[3][1];
     this->world.m[3][2] = this->local.m[3][2];
     for (GolTransformBase* child = this->child; child != NULL; child = child->next) {
-        ((GolTransform*)child)->func_8002B3B0(this);
+        ((GolTransform*)child)->updateFromParent(this);
     }
 }
 
-inline void GolTransform::vfunc12(f32* quat) {
+inline void GolTransform::setRotation(f32* quat) {
     f32 x = quat[0];
     f32 y = quat[1];
     f32 z = quat[2];

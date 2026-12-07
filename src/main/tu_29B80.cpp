@@ -4,9 +4,9 @@
 #include "types/render/gol_render_device.h"
 #include "src/main/tu_29B80.h"
 
-const ColorRGBA D_80002430 = { 0, 0, 0, 0 };
+const ColorRGBA gZeroColorKey = { 0, 0, 0, 0 };
 
-void GolTexture::vfunc16(GolRenderDevice* ctx, GolImgFile* arg2) {
+void GolTexture::loadImage(GolRenderDevice* ctx, GolImgFile* arg2) {
     GolSurfaceFormat pf1;
     GolSurfaceFormat pf2;
 
@@ -21,11 +21,11 @@ void GolTexture::vfunc16(GolRenderDevice* ctx, GolImgFile* arg2) {
         flags = fl | 0x80;
     }
 
-    ctx->vfunc4(&pf1, &pf2, flags & 0x20);
+    ctx->findFormat(&pf1, &pf2, flags & 0x20);
 
     s32 a40 = arg2->unk40;
     s32 a44 = arg2->unk44;
-    vfunc14(ctx, &pf2, a40, a44);
+    create(ctx, &pf2, a40, a44);
 
     u16 fl2 = flags;
     if (fl2 & 0x20) {
@@ -33,14 +33,14 @@ void GolTexture::vfunc16(GolRenderDevice* ctx, GolImgFile* arg2) {
         mark = unk30;
 
         if (ctx->flags & 0x200) {
-            arg2->unk9C = D_80002430;
+            arg2->unk9C = gZeroColorKey;
         } else {
             arg2->unk9C = mark;
         }
 
-        arg2->vfunc6(this, flags & 0x4, (u8*)&mark);
+        arg2->readToSurface(this, flags & 0x4, (u8*)&mark);
     } else {
-        arg2->vfunc6(this, fl2 & 0x4, NULL);
+        arg2->readToSurface(this, fl2 & 0x4, NULL);
     }
 }
 
@@ -53,27 +53,27 @@ void GolTexture::func_80029194(u16 val) {
     unk34 = val;
 }
 
-u16 GolTexture::func_8002919C() {
+u16 GolTexture::getFlags() {
     return flags;
 }
 
-void GolTexture::func_800291A8(u16 val) {
+void GolTexture::setFlags(u16 val) {
     flags = val;
 }
 
-void GolTexture::func_800291B0(GolTexture_Track* dst) {
+void GolTexture::func_800291B0(GolResourceName* dst) {
     *dst = unk38;
 }
 
-void GolTexture::func_800291D8(GolTexture_Track* src) {
+void GolTexture::func_800291D8(GolResourceName* src) {
     unk38 = *src;
 }
 
-void GolTexture::func_80029200(ColorRGBA* dst) {
+void GolTexture::getColorKey(ColorRGBA* dst) {
     *dst = unk30;
 }
 
-void GolTexture::func_80029218(ColorRGBA* src) {
+void GolTexture::setColorKey(ColorRGBA* src) {
     unk30 = *src;
     unk30.a = 0;
     flags |= 0x800;
@@ -83,7 +83,7 @@ u16 GolTexture::func_8002923C() {
     return flags & 0x1000;
 }
 
-u16 GolTexture::func_80029248() {
+u16 GolTexture::isColorKeyed() {
     return flags & 0x20;
 }
 
@@ -103,7 +103,7 @@ u16 GolTexture::func_80029278() {
     return flags & 0x100;
 }
 
-u16 GolTexture::func_80029284() {
+u16 GolTexture::isFlipped() {
     return flags & 0x4;
 }
 

@@ -1,8 +1,8 @@
 #include "common.h"
-#include "types/unk_8004a6ac.h"
+#include "types/level_slot_flags.h"
 
 // Counts the slots with flag 30 set.
-u32 Unk_8004A6AC::func_8004A620() {
+u32 LevelSlotFlags::countFlag30() {
     u32 n = 0;
     for (u32 i = 0; i < 32; i++) {
         if (this->slots[i].unkBit30) {
@@ -13,7 +13,7 @@ u32 Unk_8004A6AC::func_8004A620() {
 }
 
 // Counts the slots with flag 31 set.
-u32 Unk_8004A6AC::func_8004A650() {
+u32 LevelSlotFlags::countFlag31() {
     u32 n = 0;
     for (u32 i = 0; i < 32; i++) {
         if (this->slots[i].unkBit31) {
@@ -23,8 +23,8 @@ u32 Unk_8004A6AC::func_8004A650() {
     return n;
 }
 
-// The same as func_8004A620.
-u32 Unk_8004A6AC::func_8004A67C() {
+// The same as countFlag30.
+u32 LevelSlotFlags::countFlag30Copy() {
     u32 n = 0;
     for (u32 i = 0; i < 32; i++) {
         if (this->slots[i].unkBit30) {
@@ -34,7 +34,7 @@ u32 Unk_8004A6AC::func_8004A67C() {
     return n;
 }
 
-Unk_8004A6AC::Unk_8004A6AC() {
+LevelSlotFlags::LevelSlotFlags() {
     this->unk0 = 0;
     memset(this->slots, 0, sizeof(this->slots));
 }

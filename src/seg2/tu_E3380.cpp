@@ -1,10 +1,10 @@
 #include "common.h"
-#include "types/unk_8011AFC4.h"
+#include "types/effect_record.h"
 
-Unk_8011AFC4::~Unk_8011AFC4() {
+EffectRecord::~EffectRecord() {
 }
 
-Unk_8011AFC4::Unk_8011AFC4() {
+EffectRecord::EffectRecord() {
     unk0 = 0x27;
     unk4 = 0;
     unk8 = 0;

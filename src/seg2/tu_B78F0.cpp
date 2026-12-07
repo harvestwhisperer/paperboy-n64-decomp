@@ -1,8 +1,8 @@
 #include "common.h"
-#include "types/unk_800EFF10.h"
-#include "types/unk_800BB018.h"
-#include "types/unk_800BC580.h"
-#include "types/unk_800C87D8.h"
+#include "types/world_collision.h"
+#include "types/collide_object.h"
+#include "types/world_object.h"
+#include "types/track_obj.h"
 #include "types/gol_bounded_entity.h"
 #include "types/gol_material.h"
 #include "src/main/tu_E2C0.h"
@@ -11,17 +11,17 @@
 // Moves p's ground point under its position: on the triangle it stood on if it is still above
 // it, else along a ray from 8 above to 128 below; returns whether it stands on the ground.
 #ifdef NON_MATCHING
-s32 Unk_800EFF10::func_800EF510(Unk_800EFEBC* p) {  // differs: saved registers shifted by one, frame 8 bytes larger
+s32 WorldCollision::followGround(GroundProbe* p) {  // differs: saved registers shifted by one, frame 8 bytes larger
     Vec3f local;
     Vec3f* pos = &p->pos;
     Vec3f* ground = &p->ground;
     Vec3f saved = *ground;
     Vec3f* prev = &p->prev;
     GolBoundedEntity* geo = world->carried->obj->bounded;
-    TriData* tri = &p->tri;
+    GolTriangle* tri = &p->tri;
 
     if (p->onGround) {
-        geo->vfunc13(&p->pos, &local);
+        geo->worldToLocal(&p->pos, &local);
         if (tri_contains_point(&local, &tri->v0)) {
             p->ground.x = p->pos.x;
             ground->y = p->pos.y;
@@ -30,21 +30,21 @@ s32 Unk_800EFF10::func_800EF510(Unk_800EFEBC* p) {  // differs: saved registers 
             return 1;
         }
     }
-    Vec3f a = Unk_800EFF10_Vec3(pos->x, pos->y, pos->z + 8.0f);
-    Vec3f b = Unk_800EFF10_Vec3(pos->x, pos->y, pos->z - 128.0f);
+    Vec3f a = ClearedVec3(pos->x, pos->y, pos->z + 8.0f);
+    Vec3f b = ClearedVec3(pos->x, pos->y, pos->z - 128.0f);
     s32 mat = 0;
-    if (geo->func_8011F070(&a, &b, tri, ground, &mat)) {
+    if (geo->rayTest(&a, &b, tri, ground, &mat)) {
         if (tri->normal.x == 0.0f && tri->normal.y == 0.0f && tri->normal.z == 0.0f) {
             tri->normal.z = 1.0f;
         }
         p->onGround = 1;
-        geo->vfunc12(ground, &local);
+        geo->localToWorld(ground, &local);
         *ground = local;
-        p->surface = (Unk_800EFEBC_Surface*)((GolMaterial*)mat)->unk10;
+        p->surface = (GroundSurface*)((GolMaterial*)mat)->unk10;
         local.x = tri->normal.x;
         local.y = tri->normal.y;
         local.z = tri->normal.z;
-        geo->vfunc14(&local, &p->normal);
+        geo->localToWorldDir(&local, &p->normal);
     } else {
         if (p->onGround) {
             ground->x = pos->x;
@@ -59,12 +59,12 @@ s32 Unk_800EFF10::func_800EF510(Unk_800EFEBC* p) {  // differs: saved registers 
     return p->onGround;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_B78F0", func_800EF510);
+INCLUDE_ASM("src/seg2/tu_B78F0", followGround__14WorldCollisionP11GroundProbe);
 #endif
 
 // Puts out on the ground under pos: on tri if useTri and pos is above it, else along a ray
 // (4 above to 64 below, or 512 both ways if far).
-void Unk_800EFF10::func_800EF828(Vec3f* pos, TriData* tri, Vec3f* out, s32 useTri, s32 far) {
+void WorldCollision::snapToGround(Vec3f* pos, GolTriangle* tri, Vec3f* out, s32 useTri, s32 far) {
     GolBoundedEntity* geo = world->carried->obj->bounded;
     Vec3f local;
 
@@ -72,7 +72,7 @@ void Unk_800EFF10::func_800EF828(Vec3f* pos, TriData* tri, Vec3f* out, s32 useTr
         if (pos->x == out->x && pos->y == out->y && pos->z == out->z) {
             return;
         }
-        geo->vfunc13(pos, &local);
+        geo->worldToLocal(pos, &local);
         if (tri_contains_point(&local, &tri->v0)) {
             out->x = pos->x;
             out->y = pos->y;
@@ -80,8 +80,8 @@ void Unk_800EFF10::func_800EF828(Vec3f* pos, TriData* tri, Vec3f* out, s32 useTr
             return;
         }
     }
-    Vec3f a = Unk_800EFF10_Vec3(pos->x, pos->y, pos->z);
-    Vec3f b = Unk_800EFF10_Vec3(pos->x, pos->y, pos->z);
+    Vec3f a = ClearedVec3(pos->x, pos->y, pos->z);
+    Vec3f b = ClearedVec3(pos->x, pos->y, pos->z);
     if (far) {
         a.z += 512.0f;
         b.z -= 512.0f;
@@ -90,7 +90,7 @@ void Unk_800EFF10::func_800EF828(Vec3f* pos, TriData* tri, Vec3f* out, s32 useTr
         b.z -= 64.0f;
     }
     s32 mat = 0;
-    if (!geo->func_8011F070(&a, &b, tri, out, &mat)) {
+    if (!geo->rayTest(&a, &b, tri, out, &mat)) {
         if (tri->normal.x == 0.0f && tri->normal.y == 0.0f && tri->normal.z == 0.0f) {
             tri->normal.z = 1.0f;
         }
@@ -99,19 +99,19 @@ void Unk_800EFF10::func_800EF828(Vec3f* pos, TriData* tri, Vec3f* out, s32 useTr
         out->z = pos->z;
         return;
     }
-    geo->vfunc12(out, &local);
+    geo->localToWorld(out, &local);
     *out = local;
 }
 
 // Casts a ray from a to b: the hit point, the triangle, its normal (in world space) and the
 // hit triangle's material index (unk10); returns whether it hit.
-s32 Unk_800EFF10::func_800EFAE0(Vec3f* a, Vec3f* b, TriData* tri, Vec3f* hit, Vec3f* normal, s32* index) {
+s32 WorldCollision::rayCast(Vec3f* a, Vec3f* b, GolTriangle* tri, Vec3f* hit, Vec3f* normal, s32* index) {
     GolBoundedEntity* geo = world->carried->obj->bounded;
     Vec3f local;
     s32 mat;
 
-    if (geo->func_8011F070(a, b, tri, hit, &mat)) {
-        geo->vfunc12(hit, &local);
+    if (geo->rayTest(a, b, tri, hit, &mat)) {
+        geo->localToWorld(hit, &local);
         *hit = local;
         if (tri->normal.x == 0.0f && tri->normal.y == 0.0f && tri->normal.z == 0.0f) {
             tri->normal.z = 1.0f;
@@ -119,7 +119,7 @@ s32 Unk_800EFF10::func_800EFAE0(Vec3f* a, Vec3f* b, TriData* tri, Vec3f* hit, Ve
         normal->x = tri->normal.x;
         normal->y = tri->normal.y;
         normal->z = tri->normal.z;
-        geo->vfunc14(normal, &local);
+        geo->localToWorldDir(normal, &local);
         *normal = local;
         if (index != NULL) {
             *index = ((GolMaterial*)mat)->unk10;
@@ -131,41 +131,41 @@ s32 Unk_800EFF10::func_800EFAE0(Vec3f* a, Vec3f* b, TriData* tri, Vec3f* hit, Ve
 
 // Casts a ray from a to b in the geometry's own space.
 #ifdef NON_MATCHING
-s32 Unk_800EFF10::func_800EFC40(Vec3f* a, Vec3f* b, TriData* tri, Vec3f* hit) {  // differs: the copy of tri is scheduled after the call setup
+s32 WorldCollision::rayCastLocal(Vec3f* a, Vec3f* b, GolTriangle* tri, Vec3f* hit) {  // differs: the copy of tri is scheduled after the call setup
     s32 r;
-    r = world->carried->obj->bounded->func_8011F070(a, b, tri, hit, NULL);
+    r = world->carried->obj->bounded->rayTest(a, b, tri, hit, NULL);
     if (tri->normal.x == 0.0f && tri->normal.y == 0.0f && tri->normal.z == 0.0f) {
         tri->normal.z = 1.0f;
     }
     return r;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_B78F0", func_800EFC40);
+INCLUDE_ASM("src/seg2/tu_B78F0", rayCastLocal__14WorldCollisionP5Vec3fT1P11GolTriangleT1);
 #endif
 
-void Unk_800EFF10::func_800EFCCC(Unk_800BB018* w) {
+void WorldCollision::setWorld(CollideObject* w) {
     world = w;
 }
 
-void Unk_800EFF10::func_800EFCD4() {
+void WorldCollision::onFrame() {
 }
 
-void Unk_800EFF10::func_800EFCDC() {
+void WorldCollision::onReset() {
 }
 
 // Lifts pos onto the ground if the ground (searched 4 above to 96 below) is above it.
 #ifdef NON_MATCHING
-s32 Unk_800EFF10::func_800EFCE4(Vec3f* pos) {  // differs: z + 4 / z - 96 computed before memset
-    TriData tri;
+s32 WorldCollision::liftToGround(Vec3f* pos) {  // differs: z + 4 / z - 96 computed before memset
+    GolTriangle tri;
     Vec3f hit;
     Vec3f local;
-    Vec3f a = Unk_800EFF10_Vec3(pos->x, pos->y, pos->z + 4.0f);
-    Vec3f b = Unk_800EFF10_Vec3(pos->x, pos->y, pos->z - 96.0f);
+    Vec3f a = ClearedVec3(pos->x, pos->y, pos->z + 4.0f);
+    Vec3f b = ClearedVec3(pos->x, pos->y, pos->z - 96.0f);
     GolBoundedEntity* geo = world->carried->obj->bounded;
     s32 mat;
 
-    if (geo->func_8011F070(&a, &b, &tri, &hit, &mat)) {
-        geo->vfunc12(&hit, &local);
+    if (geo->rayTest(&a, &b, &tri, &hit, &mat)) {
+        geo->localToWorld(&hit, &local);
         if (pos->z < local.z) {
             pos->z = hit.z;
             return 1;
@@ -174,7 +174,7 @@ s32 Unk_800EFF10::func_800EFCE4(Vec3f* pos) {  // differs: z + 4 / z - 96 comput
     return 0;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_B78F0", func_800EFCE4);
+INCLUDE_ASM("src/seg2/tu_B78F0", liftToGround__14WorldCollisionP5Vec3f);
 #endif
 
 static inline void zero(Vec3f* v) {
@@ -183,7 +183,7 @@ static inline void zero(Vec3f* v) {
     v->x = 0.0f;
 }
 
-void Unk_800EFEBC::func_800EFE30() {
+void GroundProbe::reset() {
     surface = NULL;
     zero(&pos);
     zero(&prev);
@@ -201,14 +201,14 @@ void Unk_800EFEBC::func_800EFE30() {
     onGround = 0;
 }
 
-Unk_800EFEBC::Unk_800EFEBC() {
-    func_800EFE30();
+GroundProbe::GroundProbe() {
+    reset();
 }
 
-Unk_800EFF10::~Unk_800EFF10() {
-    D_801286B0 = NULL;
+WorldCollision::~WorldCollision() {
+    gWorldCollision = NULL;
 }
 
-Unk_800EFF10::Unk_800EFF10() {
-    D_801286B0 = this;
+WorldCollision::WorldCollision() {
+    gWorldCollision = this;
 }

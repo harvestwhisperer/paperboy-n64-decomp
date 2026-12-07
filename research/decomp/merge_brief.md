@@ -14,16 +14,16 @@ merging" or unmerged paths), or you start it with
 ## Who owns what (the owner's definition wins; adapt the other side's code to it)
 | Class / file | Owner (already on master unless noted) |
 |---|---|
-| `Unk_800B8BC8` (game-object base, tu_BFF50), `Unk_800B8DA0`, `Unk_800F0B74`, `Unk_800F0CF8`, `Unk_800F097C`, `Unk_800F1B78` | R1 (master) |
-| `Unk_800B9300` and its subclasses, `Unk_800C79C0` (in unk_800C87D8.h), `Unk_800C6CA0`, `Unk_800F537C`, `Unk_800F79A8*`, `Unk_800F7A64`, `Unk_800B88D0` | R2 (master) |
-| `Unk_800BA688` (player), `Unk_800B5918` | R3 (master) |
-| `Unk_800EAE7C`, `Unk_800EB370`, `Unk_800EB3C8`, `Unk_800B85A8`, `Unk_800EC440`, `Unk_800EC514`, `Unk_800F1F80`, `Unk_800B8730`, `Unk_800EF238`, `Unk_800EF4EC`, `Unk_800EFF10`/`Unk_800EFEBC` | G (master) |
-| `Unk_800DA834`, `Unk_800E84B4` (was `Unk_80128620`), `Unk_800D991C`, `Unk_800D8A54` | U2 (master) |
-| `Unk_800B7570`, `Unk_800B6950`, `Unk_800DC554`, `Unk_800E4044`, `Unk_800E69AC` | U1 (master) |
-| `Unk_800B7B50`, `Unk_800B7DD8`, `Unk_800B78B0`, `Unk_800B72C0`, `Unk_800EADD0`, `Unk_800E3F40` | U3 (master) |
-| `Unk_800CE964` (absorbs `Unk_801274A0`), `Unk_800CFBA0`, `Unk_800CFC7C`, `Unk_80119048`, `GolBoundedEntity` (tu_E7450) | L (master) |
-| `Unk_800B55D8`, `Unk_800B56C8`, `Unk_800B57B8`, `Unk_800B4B20`, `Unk_800B4F90`, `Unk_800B5308`, `Unk_800D4674`, `Unk_800D5E54` | P (master) |
-| `Unk_801113AC`, `Unk_80111504`, `Unk_80113180`, `Unk_801158A8`, `Unk_80112BE0`, `Unk_8010CF90`, tu_D9920/tu_DBE20 classes | E (not merged yet; master has stand-ins) |
+| `GameObject` (game-object base, tu_BFF50), `Unk_800B8DA0`, `ObjectGroupIter`, `ObjectGroup`, `GroupDef`, `ObjectRecord` | R1 (master) |
+| `ScriptedObject` and its subclasses, `ObjectDesc` (in track_obj.h), `OdbFile`, `ObjectDescDb`, `Route*`, `ByteSet`, `BillboardObject` | R2 (master) |
+| `Player` (player), `PlayerInput` | R3 (master) |
+| `CompiledScript`, `ScriptCache`, `TokenList`, `ObjectTable`, `ObjectBehavior`, `BehaviorState`, `ObjectRecordList`, `GameObjectManager`, `CollisionGrid`, `CollisionBand`, `WorldCollision`/`GroundProbe` | G (master) |
+| `HeadlineDb`, `CheatCodes` (was `Unk_80128620`), `UiCommandRegistry`, `UiCommand` | U2 (master) |
+| `UiElement`, `UiManager`, `RoundHud`, `ScreenTable`, `PakSaveMenu` | U1 (master) |
+| `UiModelItem`, `UiCaption`, `UiOptionItem`, `ControllerPakMenu`, `Tutorial`, `RouteMap` | U3 (master) |
+| `GameSettings` (absorbs `Unk_801274A0`), `RoundClock`, `TimedEvent`, `Trail`, `GolBoundedEntity` (tu_E7450) | L (master) |
+| `InputHandler`, `CameraInput`, `MenuInput`, `CameraDriver`, `ChaseCamera`, `FreeCamera`, `CameraRig`, `InputRouter` | P (master) |
+| `CollisionGridLink`, `CollisionManager`, `Path`, `TextRenderer`, `Unk_80112BE0`, `Unk_8010CF90`, tu_D9920/tu_DBE20 classes | E (not merged yet; master has stand-ins) |
 
 A header that only one side has stays. For a class both sides define (add/add or content
 conflict): take the owner's file, then merge in members the other side's code needs that the

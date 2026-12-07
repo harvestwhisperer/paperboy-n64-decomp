@@ -1,18 +1,18 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8003DCE0	func_8003DCE0	336					1	0		start
-8003DE30	func_8003DE30	12	1	1	shared D_80003EB8	-	1	0		ro-no
-8003DE3C	func_8003DE3C	12	0	0	shared D_80003EB8	-	0	0		no
-8003DE48	func_8003DE48	72	0	0	shared D_80003EB8	-	0	0		no
-8003DE90	func_8003DE90	72	1	1	shared D_80003EB8	-	0	0		ro-no
-8003DED8	func_8003DED8	12	0	0	shared D_80003EB8	-	1	0		no
-8003DEE4	func_8003DEE4	140	0	0	shared D_80003EB8	-	1	0		no
-8003DF70	func_8003DF70	160	1	1	shared D_80003EB8	-	2	0		ro-no
-8003E010	func_8003E010	116	1	1	shared D_80003EB8	-	1	0		ro-no
-8003E084	func_8003E084	244	0	0	shared D_80003EB8	-	4	0		no
-8003E178	_._12Unk_80003EC0	72	0	0	shared _vt.12Unk_80003EC0	-	1	0		no
-8003E1C0	__12Unk_80003EC0	68	1	1	shared _vt.12Unk_80003EC0	-	1	0		ro-no
-8003E204	getOwner__12Unk_80003EC0	12	0	0	shared D_80003F00	-	0	0		no
-8003E210	setOwner__12Unk_80003EC0P12Unk_80003E38	8	1	1	shared D_80003F00	-	0	0		ro-no
-8003E218	setNext__12Unk_80003EC0P12Unk_80003EC0	8	0	0	shared D_80003F00	-	0	0		no
-8003E220	getNext__12Unk_80003EC0	12	1	1	shared D_80003F00	-	0	0		ro-no
+8003DCE0	readSongNames__12MusMusicBankP7RomFile	336					1	0		start
+8003DE30	getDriver__12MusMusicBank	12	1	1	shared D_80003EB8	-	1	0		ro-no
+8003DE3C	MusMusicBank_SetHeapId	12	0	0	shared D_80003EB8	-	0	0		no
+8003DE48	resumeSongs__12MusMusicBank	72	0	0	shared D_80003EB8	-	0	0		no
+8003DE90	pauseSongs__12MusMusicBank	72	1	1	shared D_80003EB8	-	0	0		ro-no
+8003DED8	isLoaded__12MusMusicBank	12	0	0	shared D_80003EB8	-	1	0		no
+8003DEE4	destroySong__12MusMusicBankP7MusSong	140	0	0	shared D_80003EB8	-	1	0		no
+8003DF70	createSong__12MusMusicBankl	160	1	1	shared D_80003EB8	-	2	0		ro-no
+8003E010	unload__12MusMusicBank	116	1	1	shared D_80003EB8	-	1	0		ro-no
+8003E084	load__12MusMusicBankPCc	244	0	0	shared D_80003EB8	-	4	0		no
+8003E178	_._12MusMusicBank	72	0	0	shared _vt.12MusMusicBank	-	1	0		no
+8003E1C0	__12MusMusicBank	68	1	1	shared _vt.12MusMusicBank	-	1	0		ro-no
+8003E204	getOwner__12MusMusicBank	12	0	0	shared D_80003F00	-	0	0		no
+8003E210	setOwner__12MusMusicBankP14MusAudioDriver	8	1	1	shared D_80003F00	-	0	0		ro-no
+8003E218	setNext__12MusMusicBankP12MusMusicBank	8	0	0	shared D_80003F00	-	0	0		no
+8003E220	getNext__12MusMusicBank	12	1	1	shared D_80003F00	-	0	0		ro-no
 8003E22C	func_8003E22C		0	0	shared D_80003F00	-	1	0		no

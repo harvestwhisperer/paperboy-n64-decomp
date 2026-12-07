@@ -3,7 +3,7 @@
 #include "src/main/tu_16970.h"
 
 #ifdef NON_MATCHING
-void GolSurface::vfunc9(u32 fill) {  // differs: row counter and row end swap registers
+void GolSurface::fill(u32 fill) {  // differs: row counter and row end swap registers
     u8* addr;
     s32 pitch;
     s32 didLock;
@@ -12,7 +12,7 @@ void GolSurface::vfunc9(u32 fill) {  // differs: row counter and row end swap re
         pitch = this->unk20;
         didLock = 0;
     } else {
-        this->vfunc2(&addr, &pitch, 2);
+        this->lock(&addr, &pitch, 2);
         didLock = 1;
     }
     u32 width = this->unk26;
@@ -106,15 +106,15 @@ void GolSurface::vfunc9(u32 fill) {  // differs: row counter and row end swap re
         }
     }
     if (didLock) {
-        this->vfunc3();
+        this->unlock();
     }
 }
 #else
-INCLUDE_ASM("src/main/tu_16970", func_80015D70);
+INCLUDE_ASM("src/main/tu_16970", fill__10GolSurfaceUl);
 #endif
 
 #ifdef NON_MATCHING
-void GolSurface::vfunc11(s32 dstX, s32 dstY, u8* srcAddr, s32 srcPitch, Rect16970* clip) {  // differs: register allocation, address order in the 4-bit loop
+void GolSurface::blitRaw(s32 dstX, s32 dstY, u8* srcAddr, s32 srcPitch, GolRect* clip) {  // differs: register allocation, address order in the 4-bit loop
     if (clip->unk0 >= clip->unk8) {
         return;
     }
@@ -143,7 +143,7 @@ void GolSurface::vfunc11(s32 dstX, s32 dstY, u8* srcAddr, s32 srcPitch, Rect1697
         dstPitch = this->unk20;
         didLock = 0;
     } else {
-        this->vfunc2(&dstAddr, &dstPitch, 2);
+        this->lock(&dstAddr, &dstPitch, 2);
         didLock = 1;
     }
     if (this->hdr.bitDepth == 4) {
@@ -220,14 +220,14 @@ void GolSurface::vfunc11(s32 dstX, s32 dstY, u8* srcAddr, s32 srcPitch, Rect1697
         }
     }
     if (didLock) {
-        this->vfunc3();
+        this->unlock();
     }
 }
 #else
-INCLUDE_ASM("src/main/tu_16970", func_80015FD4);
+INCLUDE_ASM("src/main/tu_16970", blitRaw__10GolSurfacellPUclP7GolRect);
 #endif
 
-void GolSurface::vfunc10(s32 a1, s32 a2, GolSurface* src, Rect16970* clip) {
+void GolSurface::blit(s32 a1, s32 a2, GolSurface* src, GolRect* clip) {
     if (this->hdr.bitDepth != src->hdr.bitDepth) {
         return;
     }
@@ -238,7 +238,7 @@ void GolSurface::vfunc10(s32 a1, s32 a2, GolSurface* src, Rect16970* clip) {
         clip->unkC = src->unk28;
     }
     if (this->hdr.paletteMask) {
-        this->vfunc8()->vfunc4(src->vfunc8());
+        this->getPalette()->copyFrom(src->getPalette());
     }
     u8* addr;
     s32 pitch;
@@ -247,39 +247,39 @@ void GolSurface::vfunc10(s32 a1, s32 a2, GolSurface* src, Rect16970* clip) {
         addr = src->unk18;
         pitch = src->unk20;
     } else {
-        src->vfunc2(&addr, &pitch, 1);
+        src->lock(&addr, &pitch, 1);
         didLock = 1;
     }
-    this->vfunc11(a1, a2, addr, pitch, clip);
+    this->blitRaw(a1, a2, addr, pitch, clip);
     if (didLock) {
-        src->vfunc3();
+        src->unlock();
     }
 }
 
-void GolSurface::vfunc13(void*, s16, s16, s32) {
+void GolSurface::copyFrontToBack(void*, s16, s16, s32) {
 }
 
 void GolSurface::vfunc12() {
 }
 
-GolPaletteBase* GolSurface::vfunc8() {
+GolPaletteBase* GolSurface::getPalette() {
     return NULL;
 }
 
 void GolSurface::vfunc7() {
 }
 
-void GolSurface::vfunc6(s32) {
+void GolSurface::swapBuffers(s32) {
 }
 
-void GolSurface::vfunc5() {
+void GolSurface::unlockBack() {
     u16 v = this->unk24;
     if (v & 2) {
         this->unk24 = v & 0xFFE5;
     }
 }
 
-void GolSurface::vfunc4(u8** outAddr, s32* outPitch, s32 mode) {
+void GolSurface::lockBack(u8** outAddr, s32* outPitch, s32 mode) {
     *outPitch = this->unk20;
     *outAddr = (u8*)this->unk1C;
     u16 v = this->unk24;
@@ -292,14 +292,14 @@ void GolSurface::vfunc4(u8** outAddr, s32* outPitch, s32 mode) {
     }
 }
 
-void GolSurface::vfunc3() {
+void GolSurface::unlock() {
     u16 v = this->unk22;
     if (v & 2) {
         this->unk22 = v & 0xFFE5;
     }
 }
 
-void GolSurface::vfunc2(u8** outAddr, s32* outPitch, s32 mode) {
+void GolSurface::lock(u8** outAddr, s32* outPitch, s32 mode) {
     *outPitch = this->unk20;
     *outAddr = this->unk18;
     u16 v = this->unk22;
@@ -325,91 +325,91 @@ GolSurface::GolSurface() {
     this->unk28 = 0;
 }
 
-s32 func_800165C4(GolSurface* self, const u8* rgba) {
+s32 GolSurface_PackColor(GolSurface* self, const u8* rgba) {
     return self->hdr.packColor(rgba);
 }
 
-u16 func_800165E0(GolSurface* self) {
+u16 GolSurface_GetPaletteMask(GolSurface* self) {
     return self->hdr.paletteMask;
 }
 
-s32 func_800165EC(GolSurface* self) {
+s32 GolSurface_GetIntensityMask(GolSurface* self) {
     return self->hdr.unk10;
 }
 
-s32 func_800165F8(GolSurface* self) {
+s32 GolSurface_GetAlphaMask(GolSurface* self) {
     return self->hdr.maskAlpha;
 }
 
-s32 func_80016604(GolSurface* self) {
+s32 GolSurface_GetBlueMask(GolSurface* self) {
     return self->hdr.maskBlue;
 }
 
-s32 func_80016610(GolSurface* self) {
+s32 GolSurface_GetGreenMask(GolSurface* self) {
     return self->hdr.maskGreen;
 }
 
-s32 func_8001661C(GolSurface* self) {
+s32 GolSurface_GetRedMask(GolSurface* self) {
     return self->hdr.maskRed;
 }
 
-s32 func_80016628(GolSurface* self) {
+s32 GolSurface_GetPaletteShift(GolSurface* self) {
     return self->hdr.ctzPaletteMask();
 }
 
-s32 func_80016644(GolSurface* self) {
+s32 GolSurface_GetIntensityShift(GolSurface* self) {
     return self->hdr.ctzUnk10();
 }
 
-s32 func_80016660(GolSurface* self) {
+s32 GolSurface_GetAlphaShift(GolSurface* self) {
     return self->hdr.ctzMaskAlpha();
 }
 
-s32 func_8001667C(GolSurface* self) {
+s32 GolSurface_GetBlueShift(GolSurface* self) {
     return self->hdr.ctzMaskBlue();
 }
 
-s32 func_80016698(GolSurface* self) {
+s32 GolSurface_GetGreenShift(GolSurface* self) {
     return self->hdr.ctzMaskGreen();
 }
 
-s32 func_800166B4(GolSurface* self) {
+s32 GolSurface_GetRedShift(GolSurface* self) {
     return self->hdr.ctzMaskRed();
 }
 
-s32 func_800166D0(GolSurface* self) {
+s32 GolSurface_GetPaletteBits(GolSurface* self) {
     return self->hdr.bitWidthPaletteMask();
 }
 
-s32 func_800166EC(GolSurface* self) {
+s32 GolSurface_GetIntensityBits(GolSurface* self) {
     return self->hdr.bitWidthUnk10();
 }
 
-s32 func_80016708(GolSurface* self) {
+s32 GolSurface_GetAlphaBits(GolSurface* self) {
     return self->hdr.bitWidthMaskAlpha();
 }
 
-s32 func_80016724(GolSurface* self) {
+s32 GolSurface_GetBlueBits(GolSurface* self) {
     return self->hdr.bitWidthMaskBlue();
 }
 
-s32 func_80016740(GolSurface* self) {
+s32 GolSurface_GetGreenBits(GolSurface* self) {
     return self->hdr.bitWidthMaskGreen();
 }
 
-s32 func_8001675C(GolSurface* self) {
+s32 GolSurface_GetRedBits(GolSurface* self) {
     return self->hdr.bitWidthMaskRed();
 }
 
-s32 func_80016778(GolSurface* self) {
+s32 GolSurface_HasIntensity(GolSurface* self) {
     return self->hdr.unk10 != 0;
 }
 
-s32 func_80016784(GolSurface* self) {
+s32 GolSurface_HasAlpha(GolSurface* self) {
     return self->hdr.maskAlpha != 0;
 }
 
-s32 func_80016790(GolSurface* self) {
+s32 GolSurface_IsPaletted(GolSurface* self) {
     return self->hdr.paletteMask != 0;
 }
 
@@ -417,38 +417,38 @@ s32 func_8001679C(GolSurface* self) {
     return self->unk22 & 4;
 }
 
-s32 func_800167A8(GolSurface* self) {
+s32 GolSurface_IsBackLocked(GolSurface* self) {
     return self->unk24 & 2;
 }
 
-s32 func_800167B4(GolSurface* self) {
+s32 GolSurface_IsLocked(GolSurface* self) {
     return self->unk22 & 2;
 }
 
-s32 func_800167C0(GolSurface* self) {
+s32 GolSurface_IsAllocated(GolSurface* self) {
     return self->unk22 & 1;
 }
 
-void func_800167CC(GolSurface* self, GolSurface* dst) {
+void GolSurface_CopyFormat(GolSurface* self, GolSurface* dst) {
     dst->hdr = self->hdr;
 }
 
-u16 func_80016800(GolSurface* self) {
+u16 GolSurface_GetBitDepth(GolSurface* self) {
     return self->hdr.bitDepth;
 }
 
-u16 func_8001680C(GolSurface* self) {
+u16 GolSurface_GetHeight(GolSurface* self) {
     return self->unk28;
 }
 
-u16 func_80016818(GolSurface* self) {
+u16 GolSurface_GetNumRows(GolSurface* self) {
     return self->unk28;
 }
 
-u16 func_80016824(GolSurface* self) {
+u16 GolSurface_GetWidth(GolSurface* self) {
     return self->unk26;
 }
 
-u16 func_80016830(GolSurface* self) {
+u16 GolSurface_GetNumColumns(GolSurface* self) {
     return self->unk26;
 }

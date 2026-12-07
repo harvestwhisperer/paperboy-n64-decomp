@@ -17,21 +17,21 @@ struct GolTexturePalette : GolPaletteBase {
     GolTexturePalette();
     virtual ~GolTexturePalette();
 
-    void vfunc1(u8* dst, s32 start, u32 num) asm("func_80026D00");
-    void vfunc2(ColorRGBA* src, s32 start, u32 num) asm("func_80026C94");
-    void vfunc3(u8* dst, s32 index) asm("func_80026C4C");
-    void vfunc4(GolPaletteBase* src) asm("func_80026BEC");
-    s32 vfunc5(u8* color) asm("func_80026B7C");
-    s32 vfunc6() asm("func_80026B74");
-    u32 vfunc7() asm("func_80026B68");
-    u32 vfunc8() asm("func_80026B5C");
+    void getEntries(u8* dst, s32 start, u32 num);
+    void setEntries(ColorRGBA* src, s32 start, u32 num);
+    void getEntry(u8* dst, s32 index);
+    void copyFrom(GolPaletteBase* src);
+    s32 findColor(u8* color);
+    s32 getFirstFree();
+    u32 getFreeCount();
+    u32 getCount();
 
-    void func_80026D68() asm("func_80026D68");
-    void func_80026DA0(GolSurfaceFormat* pf) asm("func_80026DA0");
-    ColorRGBA* func_80026EEC() asm("func_80026EEC");
-    s32 func_80026EF8() asm("func_80026EF8");
+    void free();
+    void allocate(GolSurfaceFormat* pf);
+    ColorRGBA* getData();
+    s32 hasData();
 
-    static void func_80026B50(s32 heap) asm("func_80026B50");
+    static void setHeapId(s32 heap);
 };
 
 #endif

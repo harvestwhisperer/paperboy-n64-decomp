@@ -1,26 +1,26 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8011D6D0	func_8011D6D0	480					4	0		start
-8011D8B0	func_8011D8B0	576	1	1	shared D_800BCBD0	-	1	1		ro-no
-8011DAF0	func_8011DAF0	312	1	1	shared D_800BCBD0	shared D_801295A0	1	1		ro-no
-8011DC28	func_8011DC28	1296	0	0	shared D_800BCBD0	shared D_801295A0	0	0		no
-8011E138	func_8011E138	680	0	0	shared D_800BCBD0	shared D_801295A0	0	0		no
-8011E3E0	func_8011E3E0	676	1	1	shared D_800BCBD0	shared D_801295A0	0	0		ro-no
-8011E684	func_8011E684	752	0	0	shared D_800BCBD0	shared D_801295A0	0	0		no
-8011E974	func_8011E974	756	0	0	shared D_800BCBD0	shared D_801295A0	0	0		no
-8011EC68	func_8011EC68	12	0	0	shared D_800BCBD0	shared D_801295A0	0	1		no
-8011EC74	func_8011EC74	152	0	0	shared D_800BCBD0	shared D_801295A0	0	0		no
-8011ED0C	func_8011ED0C	324	0	0	shared D_800BCBD0	shared D_801295A0	0	0		no
-8011EE50	func_8011EE50	116	1	1	shared D_800BCBD0	shared D_801295A0	1	0		ro-no
-8011EEC4	func_8011EEC4	196	0	0	shared D_800BCBD0	shared D_801295A0	1	1		no
-8011EF88	_._12Unk_800BCC90	80	0	0	shared D_800BCBE0	-	1	0		no
-8011EFD8	__12Unk_800BCC90	60	0	0	shared D_800BCBE0	-	1	0		no
+8011D6D0	load__7BspTreePCcl	480					4	0		start
+8011D8B0	readNodes__7BspTreeP13GolFileParser	576	1	1	shared D_800BCBD0	-	1	1		ro-no
+8011DAF0	readBounds__7BspTreeP13GolFileParser	312	1	1	shared D_800BCBD0	shared gBspTreeHeapId	1	1		ro-no
+8011DC28	cullFrustum__7BspTreeP11FrustumDataPP12BspTree_LeafT2	1296	0	0	shared D_800BCBD0	shared gBspTreeHeapId	0	0		no
+8011E138	cullToPoint__7BspTreeP5Vec3fT1PP12BspTree_LeafT3	680	0	0	shared D_800BCBD0	shared gBspTreeHeapId	0	0		no
+8011E3E0	cullSphere__7BspTreeP5Vec3ffPP12BspTree_LeafT3	676	1	1	shared D_800BCBD0	shared gBspTreeHeapId	0	0		ro-no
+8011E684	cullPoints__7BspTreeP5Vec3fUl	752	0	0	shared D_800BCBD0	shared gBspTreeHeapId	0	0		no
+8011E974	cullPointsTo__7BspTreeP5Vec3fUlPP12BspTree_LeafT3	756	0	0	shared D_800BCBD0	shared gBspTreeHeapId	0	0		no
+8011EC68	BspTree_SetHeapId	12	0	0	shared D_800BCBD0	shared gBspTreeHeapId	0	1		no
+8011EC74	mirrorY__7BspTree	152	0	0	shared D_800BCBD0	shared gBspTreeHeapId	0	0		no
+8011ED0C	cullFrustumVis__7BspTreeP11FrustumDataP12BspTree_NodePP12BspTree_LeafT3	324	0	0	shared D_800BCBD0	shared gBspTreeHeapId	0	0		no
+8011EE50	release__7BspTree	116	1	1	shared D_800BCBD0	shared gBspTreeHeapId	1	0		ro-no
+8011EEC4	readVisList__7BspTreeP13GolFileParser	196	0	0	shared D_800BCBD0	shared gBspTreeHeapId	1	1		no
+8011EF88	_._7BspTree	80	0	0	shared D_800BCBE0	-	1	0		no
+8011EFD8	__7BspTree	60	0	0	shared D_800BCBE0	-	1	0		no
 8011F014	func_8011F014	28	0	0	shared D_800BCBE0	-	1	0		no
-8011F030	func_8011F030	12	1	1	-	-	0	0		open
-8011F03C	func_8011F03C	12	0	0	-	-	0	0		no
-8011F048	func_8011F048	16	0	0	-	-	0	0		no
-8011F058	func_8011F058	12	0	0	-	-	0	0		no
-8011F064	func_8011F064	12	0	0	-	-	0	0		no
-8011F070	func_8011F070	168	1	1	-	-	0	0		open
-8011F118	func_8011F118	12	0	0	-	-	0	0		no
-8011F124	func_8011F124	8	0	0	-	-	0	0		no
+8011F030	getLast__7BspTree	12	1	1	-	-	0	0		open
+8011F03C	getFirst__7BspTree	12	0	0	-	-	0	0		no
+8011F048	getNode__7BspTreeUl	16	0	0	-	-	0	0		no
+8011F058	getNodeCount__7BspTree	12	0	0	-	-	0	0		no
+8011F064	isLoaded__7BspTree	12	0	0	-	-	0	0		no
+8011F070	rayTest__16GolBoundedEntityP5Vec3fT1P11GolTriangleT1Pl	168	1	1	-	-	0	0		open
+8011F118	clearVolume__16GolBoundedEntity	12	0	0	-	-	0	0		no
+8011F124	setVolume__16GolBoundedEntityP17GolBoundingVolume	8	0	0	-	-	0	0		no
 8011F12C	__16GolBoundedEntity		0	0	-	-	0	0		no

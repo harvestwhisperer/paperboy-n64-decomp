@@ -4,7 +4,7 @@
 #include "common.h"
 
 extern "C" {
-void func_8004A490(const char* path);
+void Headline_LoadPage(const char* path);
 }
 
 #endif

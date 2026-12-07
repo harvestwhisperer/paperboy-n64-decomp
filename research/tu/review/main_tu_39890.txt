@@ -1,36 +1,36 @@
 # src/main/tu_39890  us rom 39890-3A0AC  vram 80038C90-800394AC  30 functions
 # rodata: 4 labels 800031C0-80003450
 # data: 1 labels 80074080-80074090
-# table _vt.12Unk_80003278 (tu_39890, 28 ptrs): _._12Unk_80003278 func_80039420 func_800393BC func_80039358 func_800392F4 func_80039290 func_8003922C func_800391C8 func_80039164 func_80039100 func_8003909C func_80039038 func_80038FC8 func_80038F64 func_80038F00 func_80038ED0 func_80038EA0 func_80038E70 func_80038E40 func_80038E10 func_80038DE0 func_80038DB0 func_80038D80 func_80038D50 func_80038D20 func_80038CFC func_80038CCC func_80038C9C
+# table _vt.11N64Platform (tu_39890, 28 ptrs): _._11N64Platform getDrawState__11N64Platform createScene__11N64Platform createTextureSet__11N64Platform createMaterialSet__11N64Platform createModel__11N64Platform createSkeleton__11N64Platform createBspTree__11N64Platform createCamera__11N64Platform createOffscreenDevice__11N64Platform createTiledSurface__11N64Platform createFont__11N64Platform createBillboard__11N64Platform createTiledSurfaceSet__11N64Platform createFontSet__11N64Platform destroyScene__11N64PlatformP8N64Scene destroyTextureSet__11N64PlatformP13N64TextureSet destroyMaterialSet__11N64PlatformP14N64MaterialSet destroyModel__11N64PlatformP8N64Model destroySkeleton__11N64PlatformP11N64Skeleton destroyBspTree__11N64PlatformP7BspTree destroyCamera__11N64PlatformP9N64Camera destroyOffscreenDevice__11N64PlatformP18N64OffscreenDevice destroyTiledSurface__11N64PlatformP15N64TiledSurface destroyFont__11N64PlatformP7N64Font destroyBillboard__11N64PlatformP12N64Billboard destroyTiledSurfaceSet__11N64PlatformP18N64TiledSurfaceSet destroyFontSet__11N64PlatformP10N64FontSet
 # table D_80003360 (tu_39890, 29 ptrs): func_8003947C  + elsewhere tu_109C0:27 tu_16970:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_80038C90 | 80038C90 | 0xC | - | - | tu_7FE0:1 | - | - | 0 | D_80074080 | - | -
-no | func_80038C9C | 80038C9C | 0x30 | - | - | tbl:_vt.12Unk_80003278 | - | - | 0 | - | - | 4: tu_39890
-no | func_80038CCC | 80038CCC | 0x30 | - | - | tbl:_vt.12Unk_80003278 | - | - | 0 | - | - | 4: tu_39890
-no | func_80038CFC | 80038CFC | 0x24 | - | - | tbl:_vt.12Unk_80003278 | - | tu_4BF70 | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_80003278 da:shared D_80074080 | func_80038D20 | 80038D20 | 0x30 | - | - | tbl:_vt.12Unk_80003278 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_80003278 da:shared D_80074080 | func_80038D50 | 80038D50 | 0x30 | - | - | tbl:_vt.12Unk_80003278 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_80003278 da:shared D_80074080 | func_80038D80 | 80038D80 | 0x30 | - | - | tbl:_vt.12Unk_80003278 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_80003278 da:shared D_80074080 | func_80038DB0 | 80038DB0 | 0x30 | - | - | tbl:_vt.12Unk_80003278 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_80003278 da:shared D_80074080 | func_80038DE0 | 80038DE0 | 0x30 | - | - | tbl:_vt.12Unk_80003278 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_80003278 da:shared D_80074080 | func_80038E10 | 80038E10 | 0x30 | - | - | tbl:_vt.12Unk_80003278 | - | - | 0 | - | - | 4: tu_39890
-ro-no ro:shared _vt.12Unk_80003278 da:shared D_80074080 | func_80038E40 | 80038E40 | 0x30 | - | - | tbl:_vt.12Unk_80003278 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_80003278 da:shared D_80074080 | func_80038E70 | 80038E70 | 0x30 | - | - | tbl:_vt.12Unk_80003278 | - | - | 0 | - | - | 4: tu_39890
-ro-no ro:shared _vt.12Unk_80003278 da:shared D_80074080 | func_80038EA0 | 80038EA0 | 0x30 | - | - | tbl:_vt.12Unk_80003278 | - | - | 0 | - | - | 4: tu_39890
-ro-no ro:shared _vt.12Unk_80003278 da:shared D_80074080 | func_80038ED0 | 80038ED0 | 0x30 | - | - | tbl:_vt.12Unk_80003278 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_80003278 da:shared D_80074080 | func_80038F00 | 80038F00 | 0x64 | - | - | tbl:_vt.12Unk_80003278 | - | tu_2CD50 tu_4BF70 | 1 | D_80074080 | - | -
-no | func_80038F64 | 80038F64 | 0x64 | - | - | tbl:_vt.12Unk_80003278 | - | tu_2EBF0 tu_4BF70 | 1 | D_80074080 | - | -
-no | func_80038FC8 | 80038FC8 | 0x70 | - | - | tbl:_vt.12Unk_80003278 | - | tu_4BF70 tu_ED560 | 2 | D_80074080 | - | -
-no | func_80039038 | 80039038 | 0x64 | - | - | tbl:_vt.12Unk_80003278 | - | tu_2D1C0 tu_4BF70 | 1 | D_80074080 | - | -
-no | func_8003909C | 8003909C | 0x64 | - | - | tbl:_vt.12Unk_80003278 | - | tu_2DC10 tu_4BF70 | 1 | D_80074080 | - | -
-ro-no ro:shared D_80003270 da:shared D_80074080 | func_80039100 | 80039100 | 0x64 | - | - | tbl:_vt.12Unk_80003278 | - | tu_3A950 tu_4BF70 | 1 | D_80074080 | - | -
-no | func_80039164 | 80039164 | 0x64 | - | - | tbl:_vt.12Unk_80003278 | - | tu_2A930 tu_4BF70 | 1 | D_80074080 | - | -
-no | func_800391C8 | 800391C8 | 0x64 | - | - | tbl:_vt.12Unk_80003278 | - | tu_4BF70 tu_E5AB0 | 1 | D_80074080 | - | -
-no | func_8003922C | 8003922C | 0x64 | - | - | tbl:_vt.12Unk_80003278 | - | tu_38440 tu_4BF70 | 1 | D_80074080 | - | -
-ro-no ro:shared D_80003270 da:shared D_80074080 | func_80039290 | 80039290 | 0x64 | - | - | tbl:_vt.12Unk_80003278 | - | tu_2F750 tu_4BF70 | 1 | D_80074080 | - | -
-no | func_800392F4 | 800392F4 | 0x64 | - | - | tbl:_vt.12Unk_80003278 | - | tu_2F430 tu_4BF70 | 1 | D_80074080 | - | -
-no | func_80039358 | 80039358 | 0x64 | - | - | tbl:_vt.12Unk_80003278 | - | tu_3A620 tu_4BF70 | 1 | D_80074080 | - | -
-no | func_800393BC | 800393BC | 0x64 | - | - | tbl:_vt.12Unk_80003278 | - | tu_3C030 tu_4BF70 | 1 | D_80074080 | - | -
-ro-no ro:shared _vt.12Unk_80003278 da:- | func_80039420 | 80039420 | 0x8 | - | - | tbl:_vt.12Unk_80003278 tu_D730:1 | - | - | 0 | - | - | -
-no | _._12Unk_80003278 | 80039428 | 0x54 | - | - | tbl:_vt.12Unk_80003278 | - | tu_2A500 tu_4BF70 | 1 | - | - | -
+START | N64Platform_SetHeapId | 80038C90 | 0xC | - | - | tu_7FE0:1 | - | - | 0 | gPlatformHeapId | - | -
+no | destroyFontSet__11N64PlatformP10N64FontSet | 80038C9C | 0x30 | - | - | tbl:_vt.11N64Platform | - | - | 0 | - | - | 4: tu_39890
+no | destroyTiledSurfaceSet__11N64PlatformP18N64TiledSurfaceSet | 80038CCC | 0x30 | - | - | tbl:_vt.11N64Platform | - | - | 0 | - | - | 4: tu_39890
+no | destroyBillboard__11N64PlatformP12N64Billboard | 80038CFC | 0x24 | - | - | tbl:_vt.11N64Platform | - | tu_4BF70 | 0 | - | - | -
+ro-no ro:shared _vt.11N64Platform da:shared gPlatformHeapId | destroyFont__11N64PlatformP7N64Font | 80038D20 | 0x30 | - | - | tbl:_vt.11N64Platform | - | - | 0 | - | - | -
+ro-no ro:shared _vt.11N64Platform da:shared gPlatformHeapId | destroyTiledSurface__11N64PlatformP15N64TiledSurface | 80038D50 | 0x30 | - | - | tbl:_vt.11N64Platform | - | - | 0 | - | - | -
+ro-no ro:shared _vt.11N64Platform da:shared gPlatformHeapId | destroyOffscreenDevice__11N64PlatformP18N64OffscreenDevice | 80038D80 | 0x30 | - | - | tbl:_vt.11N64Platform | - | - | 0 | - | - | -
+ro-no ro:shared _vt.11N64Platform da:shared gPlatformHeapId | destroyCamera__11N64PlatformP9N64Camera | 80038DB0 | 0x30 | - | - | tbl:_vt.11N64Platform | - | - | 0 | - | - | -
+ro-no ro:shared _vt.11N64Platform da:shared gPlatformHeapId | destroyBspTree__11N64PlatformP7BspTree | 80038DE0 | 0x30 | - | - | tbl:_vt.11N64Platform | - | - | 0 | - | - | -
+ro-no ro:shared _vt.11N64Platform da:shared gPlatformHeapId | destroySkeleton__11N64PlatformP11N64Skeleton | 80038E10 | 0x30 | - | - | tbl:_vt.11N64Platform | - | - | 0 | - | - | 4: tu_39890
+ro-no ro:shared _vt.11N64Platform da:shared gPlatformHeapId | destroyModel__11N64PlatformP8N64Model | 80038E40 | 0x30 | - | - | tbl:_vt.11N64Platform | - | - | 0 | - | - | -
+ro-no ro:shared _vt.11N64Platform da:shared gPlatformHeapId | destroyMaterialSet__11N64PlatformP14N64MaterialSet | 80038E70 | 0x30 | - | - | tbl:_vt.11N64Platform | - | - | 0 | - | - | 4: tu_39890
+ro-no ro:shared _vt.11N64Platform da:shared gPlatformHeapId | destroyTextureSet__11N64PlatformP13N64TextureSet | 80038EA0 | 0x30 | - | - | tbl:_vt.11N64Platform | - | - | 0 | - | - | 4: tu_39890
+ro-no ro:shared _vt.11N64Platform da:shared gPlatformHeapId | destroyScene__11N64PlatformP8N64Scene | 80038ED0 | 0x30 | - | - | tbl:_vt.11N64Platform | - | - | 0 | - | - | -
+ro-no ro:shared _vt.11N64Platform da:shared gPlatformHeapId | createFontSet__11N64Platform | 80038F00 | 0x64 | - | - | tbl:_vt.11N64Platform | - | tu_2CD50 tu_4BF70 | 1 | gPlatformHeapId | - | -
+no | createTiledSurfaceSet__11N64Platform | 80038F64 | 0x64 | - | - | tbl:_vt.11N64Platform | - | tu_2EBF0 tu_4BF70 | 1 | gPlatformHeapId | - | -
+no | createBillboard__11N64Platform | 80038FC8 | 0x70 | - | - | tbl:_vt.11N64Platform | - | tu_4BF70 tu_ED560 | 2 | gPlatformHeapId | - | -
+no | createFont__11N64Platform | 80039038 | 0x64 | - | - | tbl:_vt.11N64Platform | - | tu_2D1C0 tu_4BF70 | 1 | gPlatformHeapId | - | -
+no | createTiledSurface__11N64Platform | 8003909C | 0x64 | - | - | tbl:_vt.11N64Platform | - | tu_2DC10 tu_4BF70 | 1 | gPlatformHeapId | - | -
+ro-no ro:shared D_80003270 da:shared gPlatformHeapId | createOffscreenDevice__11N64Platform | 80039100 | 0x64 | - | - | tbl:_vt.11N64Platform | - | tu_3A950 tu_4BF70 | 1 | gPlatformHeapId | - | -
+no | createCamera__11N64Platform | 80039164 | 0x64 | - | - | tbl:_vt.11N64Platform | - | tu_2A930 tu_4BF70 | 1 | gPlatformHeapId | - | -
+no | createBspTree__11N64Platform | 800391C8 | 0x64 | - | - | tbl:_vt.11N64Platform | - | tu_4BF70 tu_E5AB0 | 1 | gPlatformHeapId | - | -
+no | createSkeleton__11N64Platform | 8003922C | 0x64 | - | - | tbl:_vt.11N64Platform | - | tu_38440 tu_4BF70 | 1 | gPlatformHeapId | - | -
+ro-no ro:shared D_80003270 da:shared gPlatformHeapId | createModel__11N64Platform | 80039290 | 0x64 | - | - | tbl:_vt.11N64Platform | - | tu_2F750 tu_4BF70 | 1 | gPlatformHeapId | - | -
+no | createMaterialSet__11N64Platform | 800392F4 | 0x64 | - | - | tbl:_vt.11N64Platform | - | tu_2F430 tu_4BF70 | 1 | gPlatformHeapId | - | -
+no | createTextureSet__11N64Platform | 80039358 | 0x64 | - | - | tbl:_vt.11N64Platform | - | tu_3A620 tu_4BF70 | 1 | gPlatformHeapId | - | -
+no | createScene__11N64Platform | 800393BC | 0x64 | - | - | tbl:_vt.11N64Platform | - | tu_3C030 tu_4BF70 | 1 | gPlatformHeapId | - | -
+ro-no ro:shared _vt.11N64Platform da:- | getDrawState__11N64Platform | 80039420 | 0x8 | - | - | tbl:_vt.11N64Platform tu_D730:1 | - | - | 0 | - | - | -
+no | _._11N64Platform | 80039428 | 0x54 | - | - | tbl:_vt.11N64Platform | - | tu_2A500 tu_4BF70 | 1 | - | - | -
 no | func_8003947C | 8003947C | 0x30 | - | - | tbl:D_80003360 | - | tu_4BF70 | 1 | - | - | -

@@ -4,7 +4,7 @@
 #include "common.h"
 
 extern "C" {
-void func_8004A0E0(const char* path);
+void Headline_LoadLists(const char* path);
 }
 
 #endif

@@ -1,6 +1,6 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80140250	func_80140250	524					2	0		start
-8014045C	func_8014045C	164	0	0	ok	-	1	0		no
-80140500	func_80140500	124	1	1	shared _vt.12Unk_8012C920	-	1	0		ro-no
-8014057C	func_8014057C	144	0	0	shared _vt.12Unk_8012C920	-	1	0		no
-8014060C	_._12Unk_8012C920		0	0	shared _vt.12Unk_8012C920	-	1	0		no
+80140250	read__15MovieLightEventP13GolFileParser	524					2	0		start
+8014045C	update__15MovieLightEventl	164	0	0	ok	-	1	0		no
+80140500	stop__15MovieLightEventP5MovieP13MovieListener	124	1	1	shared _vt.15MovieLightEvent	-	1	0		ro-no
+8014057C	begin__15MovieLightEventP5MovieP13MovieListener	144	0	0	shared _vt.15MovieLightEvent	-	1	0		no
+8014060C	_._15MovieLightEvent		0	0	shared _vt.15MovieLightEvent	-	1	0		no

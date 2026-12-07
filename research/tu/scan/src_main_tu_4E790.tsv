@@ -1,9 +1,9 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8004DB90	func_8004DB90	28					0	0		start
-8004DBAC	func_8004DBAC	84	0	0	-	-	0	0		no
-8004DC00	func_8004DC00	84	1	1	-	-	0	0		open
-8004DC54	func_8004DC54	160	0	0	-	-	0	0		no
-8004DCF4	func_8004DCF4	116	0	0	-	-	0	0		no
-8004DD68	func_8004DD68	12	0	0	-	-	0	0		no
-8004DD74	_._12Unk_8004DDA0	44	0	0	-	-	0	0		no
-8004DDA0	func_8004DDA0		1	1	-	-	0	0		open
+8004DB90	loadTable__11SfxRegistryPCc	28					0	0		start
+8004DBAC	findInSet__11SfxRegistryPCcT1	84	0	0	-	-	0	0		no
+8004DC00	find__11SfxRegistryPCc	84	1	1	-	-	0	0		open
+8004DC54	add__11SfxRegistryPCc	160	0	0	-	-	0	0		no
+8004DCF4	releaseAll__11SfxRegistry	116	0	0	-	-	0	0		no
+8004DD68	activate__11SfxRegistry	12	0	0	-	-	0	0		no
+8004DD74	_._11SfxRegistry	44	0	0	-	-	0	0		no
+8004DDA0	__11SfxRegistry		1	1	-	-	0	0		open

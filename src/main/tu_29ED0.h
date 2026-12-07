@@ -6,10 +6,10 @@
 #include "types/vector.h"
 
 extern "C" {
-extern s32 D_80070B90;
+extern s32 gVertexArrayHeapId;
 
-s32 func_800292D0(FrustumData* frustum, f32* box);
-s32 func_80029480(FrustumData* frustum, Vec3f* point, f32 radius);
+s32 Frustum_TestBox(FrustumData* frustum, f32* box);
+s32 Frustum_TestSphere(FrustumData* frustum, Vec3f* point, f32 radius);
 }
 
 #endif

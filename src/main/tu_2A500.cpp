@@ -4,9 +4,9 @@
 #include "src/main/tu_2A500.h"
 #include "src/main/tu_2A930.h"
 
-u64 D_80070BA0[0x2000 / sizeof(u64)];
+u64 gSchedulerStack[0x2000 / sizeof(u64)];
 
-static const s32 D_800026E0[] = {
+static const s32 sViModeTable[] = {
     OS_VI_NTSC_LPN1, OS_VI_NTSC_LPF1, OS_VI_NTSC_LAN1, OS_VI_NTSC_LAF1,
     OS_VI_NTSC_LPN2, OS_VI_NTSC_LPF2, OS_VI_NTSC_LAN2, OS_VI_NTSC_LAF2,
     OS_VI_NTSC_HPF1, OS_VI_NTSC_HPN1, OS_VI_NTSC_HAF1, OS_VI_NTSC_HAN1,
@@ -31,7 +31,7 @@ static const s32 D_800026E0[] = {
     -1, -1,
 };
 
-s32 Unk_800025D0::vfunc1() {
+s32 N64DrawState::applyVideoMode() {
     s32 idx = 0;
     if (this->unkC & 4) {
         idx |= 1;
@@ -50,10 +50,10 @@ s32 Unk_800025D0::vfunc1() {
     } else if (this->unkC & 0x100000) {
         idx |= 0x20;
     }
-    s32 vimode = D_800026E0[idx];
+    s32 vimode = sViModeTable[idx];
     OSViMode* vi_mode = &osViModeTable[vimode];
     if (this->unkD038 == 0) {
-        osCreateScheduler(&this->scheduler, D_80070BA0 + ARRAY_COUNT(D_80070BA0), 0x13, vimode, 1);
+        osCreateScheduler(&this->scheduler, gSchedulerStack + ARRAY_COUNT(gSchedulerStack), 0x13, vimode, 1);
         this->unkD038 = 1;
     } else {
         osViSetMode(vi_mode);
@@ -78,11 +78,11 @@ s32 Unk_800025D0::vfunc1() {
         vi_mode->comRegs.xScale = (s32)((this->unk0 << 10) / 640.0f);
         vi_mode->fldRegs[1].origin = vi_mode->fldRegs[0].origin = this->unk0 << 1;
     }
-    this->func_80029AEC();
+    this->applyViFeatures();
     return 0;
 }
 
-void Unk_800025D0::func_80029AEC() {
+void N64DrawState::applyViFeatures() {
     u32 flags = 0;
     flags |= (this->unkC & 0x60) ? OS_VI_GAMMA_ON : OS_VI_GAMMA_OFF;
     flags |= (this->unkC & 0x40) ? OS_VI_GAMMA_DITHER_ON : OS_VI_GAMMA_DITHER_OFF;
@@ -91,33 +91,33 @@ void Unk_800025D0::func_80029AEC() {
     osViSetSpecialFeatures(flags);
 }
 
-void Unk_800025D0::vfunc4() {
+void N64DrawState::disableDitherFilter() {
     this->unkC &= ~0x80;
-    this->func_80029AEC();
+    this->applyViFeatures();
 }
 
-void Unk_800025D0::vfunc3() {
+void N64DrawState::enableDitherFilter() {
     this->unkC |= 0x80;
-    this->func_80029AEC();
+    this->applyViFeatures();
 }
 
-s32 Unk_800025D0::vfunc10() {
+s32 N64DrawState::startRenderContext() {
     N64RenderContext* inner = &this->inner2;
     s32 ret;
     if (inner->flags & 1) {
-        ret = inner->N64RenderContext::vfunc1();
+        ret = inner->N64RenderContext::restore();
     } else {
-        inner->func_80031B58(this, &this->inner1, this->unkC & 0x1000, 0x280);
+        inner->open(this, &this->inner1, this->unkC & 0x1000, 0x280);
         ret = 0;
     }
     return ret;
 }
 
-Unk_800025D0::~Unk_800025D0() {
-    this->vfunc6();
+N64DrawState::~N64DrawState() {
+    this->close();
 }
 
-Unk_800025D0::Unk_800025D0() {
+N64DrawState::N64DrawState() {
     memset(&this->scheduler, 0, sizeof(OSSched));
     this->unk10 = &this->inner1;
     this->unk1C = &this->inner2;
@@ -125,18 +125,18 @@ Unk_800025D0::Unk_800025D0() {
     this->unkD03C = 0;
 }
 
-void Unk_800025D0::func_80029CDC() {
+void N64DrawState::clearUnblankOnSwap() {
     this->unkD03C = 0;
 }
 
-s32 Unk_800025D0::func_80029CEC() {
+s32 N64DrawState::isUnblankOnSwap() {
     return this->unkD03C;
 }
 
-OSSched* Unk_800025D0::func_80029D00() {
+OSSched* N64DrawState::getScheduler() {
     return &this->scheduler;
 }
 
-OSMesgQueue* Unk_800025D0::func_80029D08() {
+OSMesgQueue* N64DrawState::getSchedulerCmdQueue() {
     return osScGetCmdQ(&this->scheduler);
 }

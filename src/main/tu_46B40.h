@@ -9,8 +9,8 @@ extern "C" {
 
 extern char D_80004C10[];
 extern char D_80004C14[];
-extern char* D_80076640;
-extern const char* D_80076644[];
+extern char* gIoErrorFormat;
+extern const char* gParseErrorMessages[];
 
 #ifdef __cplusplus
 }

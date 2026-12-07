@@ -1,10 +1,10 @@
 #include "common.h"
-#include "types/unk_8012480C.h"
-#include "types/unk_800BC8F8.h"
-#include "types/unk_800B8BC8.h"
-#include "types/unk_8011C19C.h"
-#include "types/unk_8011CB30.h"
-#include "types/unk_800023D0.h"
+#include "types/particle_system.h"
+#include "types/particle_effect.h"
+#include "types/game_object.h"
+#include "types/particle_effect_record.h"
+#include "types/effect_resources.h"
+#include "types/gol_texture_set.h"
 #include "types/unk_800CAA20.h"
 #include "types/game.h"
 #include "types/app.h"
@@ -12,7 +12,7 @@
 #include "src/seg2/tu_E4DB0.h"
 #include "src/seg2/tu_EB720.h"
 
-static inline void addOffset(Vec3f* v, Unk_8011B00C_Sub* o) {
+static inline void addOffset(Vec3f* v, EffectRecordVec3* o) {
     v->x += o->x;
     v->y += o->y;
     v->z += o->z;
@@ -20,83 +20,83 @@ static inline void addOffset(Vec3f* v, Unk_8011B00C_Sub* o) {
 
 #ifdef NON_MATCHING
 // differs: the two vector addresses of the offset add swap v0/v1
-s32 Unk_800BC8F8::vfunc3(s32 dt) {
+s32 ParticleEffect::update(s32 dt) {
     if (next != NULL) {
-        next->vfunc3(dt);
+        next->update(dt);
     }
     if (unk1C != 0) {
         Unk_800CAA20* handle = (Unk_800CAA20*)obj;
         if (handle != NULL) {
             if (enabled != 0) {
-                u32 period = ((Unk_8011C19C*)record)->unk40;
+                u32 period = ((ParticleEffectRecord*)record)->unk40;
                 if (period != 0) {
                     for (elapsed += dt; period < elapsed; elapsed -= period) {
-                        func_8011A760(0, NULL, -1);
+                        emit(0, NULL, -1);
                     }
                 } else {
                     elapsed = 0;
                 }
             }
-            ((Unk_8012480C*)((Unk_800CAA20*)obj)->unk3C)->func_801234F4(dt);
+            ((ParticleSystem*)((Unk_800CAA20*)obj)->unk3C)->update(dt);
             if (unk60 != 0) {
                 Vec3f pos;
-                owner->vfunc2(&pos);
+                owner->getPosition(&pos);
                 addOffset(&pos, &offset);
-                ((Unk_8012480C*)((Unk_800CAA20*)obj)->unk3C)->func_80123654(dt, unk64, unk68, &pos);
+                ((ParticleSystem*)((Unk_800CAA20*)obj)->unk3C)->steerTowards(dt, unk64, unk68, &pos);
             }
         } else {
-            vfunc11(D_80129590->lists[2].func_8011C770(this));
+            takeResource(gEffectResources->lists[2].claimAny(this));
         }
     }
     return 0;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_E27E0", func_8011A400);
+INCLUDE_ASM("src/seg2/tu_E27E0", update__14ParticleEffectl);
 #endif
 
-INCLUDE_ASM("src/seg2/tu_E27E0", func_8011A580);
+INCLUDE_ASM("src/seg2/tu_E27E0", emitText__14ParticleEffectPCcl);
 
-INCLUDE_ASM("src/seg2/tu_E27E0", func_8011A760);
+INCLUDE_ASM("src/seg2/tu_E27E0", emit__14ParticleEffectlP5Vec3fl);
 
-void Unk_800BC8F8::vfunc12() {
-    Unk_800BC6D0::vfunc12();
+void ParticleEffect::releaseResource() {
+    Effect::releaseResource();
 }
 
 #ifdef NON_MATCHING
 // differs: the arguments are loaded in another order, leaving the jal delay slot empty in the ROM
-void Unk_800BC8F8::vfunc11(Unk_800CAA20* handle) {
-    Unk_800023D0* textures;
+void ParticleEffect::takeResource(Unk_800CAA20* handle) {
+    GolTextureSet* textures;
 
-    Unk_800BC6D0::vfunc11(handle);
-    textures = (Unk_800023D0*)record->unkC;
-    ((Unk_8012480C*)handle->unk3C)->func_801245C4((GolMaterial*)textures->vfunc11(0), unk20, unk28, unk24, unk2C, unk30, (Vec3f*)&unk38);
+    Effect::takeResource(handle);
+    textures = (GolTextureSet*)record->unkC;
+    ((ParticleSystem*)handle->unk3C)->setShapeAndMaterial((GolMaterial*)textures->getTexture(0), unk20, unk28, unk24, unk2C, unk30, (Vec3f*)&unk38);
 }
 #else
-INCLUDE_ASM("src/seg2/tu_E27E0", func_8011ABF4);
+INCLUDE_ASM("src/seg2/tu_E27E0", takeResource__14ParticleEffectP12Unk_800CAA20);
 #endif
 
-void Unk_800BC8F8::vfunc10() {
-    Unk_800BC6D0::vfunc10();
+void ParticleEffect::deactivate() {
+    Effect::deactivate();
 }
 
-void Unk_800BC8F8::vfunc9() {
-    Unk_800BC6D0::vfunc9();
+void ParticleEffect::activate() {
+    Effect::activate();
 }
 
-s32 Unk_800BC8F8::vfunc4() {
-    Unk_800BC6D0::vfunc4();
+s32 ParticleEffect::draw() {
+    Effect::draw();
     if (unk1C != 0 && obj != 0) {
-        ((Unk_8012480C*)((Unk_800CAA20*)obj)->unk3C)->func_801238E8((GolRenderDevice*)D_8006AB04->unk48->unk78);
+        ((ParticleSystem*)((Unk_800CAA20*)obj)->unk3C)->draw((GolRenderDevice*)gGameContextPtr->unk48->unk78);
     }
     return 0;
 }
 
-void Unk_800BC8F8::vfunc2() {
-    Unk_800BC6D0::vfunc2();
+void ParticleEffect::release() {
+    Effect::release();
 }
 
-void Unk_800BC8F8::vfunc6(s32 type, Unk_800B8BC8* owner, Unk_8011AFC4* record) {
-    Unk_8011C19C* rec = (Unk_8011C19C*)record;
+void ParticleEffect::setup(s32 type, GameObject* owner, EffectRecord* record) {
+    ParticleEffectRecord* rec = (ParticleEffectRecord*)record;
 
     unk20 = rec->unk28;
     unk24 = rec->unk2C;
@@ -109,41 +109,41 @@ void Unk_800BC8F8::vfunc6(s32 type, Unk_800B8BC8* owner, Unk_8011AFC4* record) {
     unk64 = rec->unk84;
     unk68 = rec->unk88;
     offset = rec->unk74;
-    Unk_800BC6D0::vfunc6(type, owner, record);
+    Effect::setup(type, owner, record);
 }
 
-INCLUDE_RODATA("src/seg2/tu_E27E0", _vt.12Unk_800BC8F8);
+INCLUDE_RODATA("src/seg2/tu_E27E0", _vt.14ParticleEffect);
 
 
-Unk_800BC8F8::~Unk_800BC8F8() {
+ParticleEffect::~ParticleEffect() {
 }
 
 
-Unk_800BC8F8::Unk_800BC8F8() {
+ParticleEffect::ParticleEffect() {
     elapsed = 0;
     enabled = 0;
 }
 
-void Unk_800BC8F8::vfunc8() {
+void ParticleEffect::disable() {
     enabled = 0;
 }
 
-void Unk_800BC8F8::vfunc7() {
+void ParticleEffect::enable() {
     enabled = 1;
 }
 
-f32 Unk_800BC8F8::func_8011AE30() {
+f32 ParticleEffect::getHeight() {
     return unk28;
 }
 
-f32 Unk_800BC8F8::func_8011AE3C() {
+f32 ParticleEffect::getWidth() {
     return unk20;
 }
 
-void Unk_800BC8F8::func_8011AE48(f32 v) {
+void ParticleEffect::setHeight(f32 v) {
     unk28 = v;
 }
 
-void Unk_800BC8F8::func_8011AE50(f32 v) {
+void ParticleEffect::setWidth(f32 v) {
     unk20 = v;
 }

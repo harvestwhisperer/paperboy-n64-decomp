@@ -1,8 +1,8 @@
 #include "common.h"
-#include "types/unk_800CE964.h"
+#include "types/game_settings.h"
 #include "types/game.h"
 #include "types/sfx.h"
-#include "types/unk_8004b74c.h"
+#include "types/sound_front_end.h"
 #include "src/main/tu_4C370.h"
 #include "src/main/tu_4D370.h"
 #include "src/main/tu_DD50.h"
@@ -12,7 +12,7 @@
 
 INCLUDE_RODATA("src/seg2/tu_967F0", D_800B4910);
 
-static inline void setDefaultName(Unk_800CE964* p) {
+static inline void setDefaultName(GameSettings* p) {
     p->name[0] = '\0';
     strcpy(p->name, "PLAYER");
 }
@@ -21,26 +21,26 @@ INCLUDE_RODATA("src/seg2/tu_967F0", D_800B4920);
 
 INCLUDE_RODATA("src/seg2/tu_967F0", D_800B4924);
 
-INCLUDE_ASM("src/seg2/tu_967F0", func_800CE410);
+INCLUDE_ASM("src/seg2/tu_967F0", applyCharacterAnims__12GameSettings);
 
-INCLUDE_ASM("src/seg2/tu_967F0", func_800CE538);
+INCLUDE_ASM("src/seg2/tu_967F0", blendCharacterAnims__12GameSettings);
 
 // Sets the sound effects' volume.
-void Unk_800CE964::func_800CE758(u8 volume) {
+void GameSettings::setSfxVolume(u8 volume) {
     sfxVolume = volume;
-    D_80076D50->func_8004CEF4(volume);
+    gSfxPlayer->setVolume(volume);
 }
 
 // Sets the music's volume.
-void Unk_800CE964::func_800CE780(u8 volume) {
+void GameSettings::setMusicVolume(u8 volume) {
     musicVolume = volume;
-    D_80076D20->func_8004B898(volume);
+    gMusicPlayer->setVolume(volume);
 }
 
 // The per-level byte unk1D, unless one of the cheats sides, fronts, backward, random forces 0x5A, 0, 0xB4
 // or a random 0x1C..0x5B.
-u8 Unk_800CE964::func_800CE7A8() {
-    Unk_800E84B4* c = D_80128620;
+u8 GameSettings::getThrowAngle() {
+    CheatCodes* c = gCheatCodes;
 
     if (c->sides) {
         return 0x5A;
@@ -52,39 +52,39 @@ u8 Unk_800CE964::func_800CE7A8() {
         return 0xB4;
     }
     if (c->random) {
-        D_8006B5E0 = (D_8006B5E0 + 1) & 0x3FF;
-        return (D_8006ADE0[D_8006B5E0] & 0x3F) + 0x1C;
+        gRandIndex = (gRandIndex + 1) & 0x3FF;
+        return (gRandTable[gRandIndex] & 0x3F) + 0x1C;
     }
     return unk1D;
 }
 
 // Sets the difficulty and, unless the game is in mode 5, loads its level list.
-void Unk_800CE964::func_800CE81C(s32 d) {
+void GameSettings::setDifficulty(s32 d) {
     difficulty = d;
-    if (D_8006AB10->func_80008C74() != 5) {
+    if (gGameSubContext->getState() != 5) {
         switch (difficulty) {
             case 0:
-                func_800C73F0("LEVELS\\EASY.UDB", 0);
+                Udb_Read("LEVELS\\EASY.UDB", 0);
                 break;
             case 1:
-                func_800C73F0("LEVELS\\MEDIUM.UDB", 0);
+                Udb_Read("LEVELS\\MEDIUM.UDB", 0);
                 break;
             case 2:
-                func_800C73F0("LEVELS\\HARD.UDB", 0);
+                Udb_Read("LEVELS\\HARD.UDB", 0);
                 break;
         }
     }
 }
 
-void Unk_800CE964::func_800CE8AC(s32 v) {
+void GameSettings::setGirl(s32 v) {
     unk18 = v;
 }
 
-Unk_800CE964::~Unk_800CE964() {
-    D_801274A0 = NULL;
+GameSettings::~GameSettings() {
+    gGameSettings = NULL;
 }
 
-void Unk_800CE964::func_800CE8E0(const char* s) {
+void GameSettings::setName(const char* s) {
     strcpy(name, s);
 }
 
@@ -92,7 +92,7 @@ void Unk_800CE964::func_800CE8E0(const char* s) {
 Unk_800CE8FC::~Unk_800CE8FC() {
 }
 
-Unk_800CE920::Unk_800CE920() {
+RoundSummary::RoundSummary() {
     unk0 = 0;
     unk1 = 0;
     unk2 = 0;
@@ -102,7 +102,7 @@ Unk_800CE920::Unk_800CE920() {
     unk10 = 0;
 }
 
-void Unk_800CE920::func_800CE944() {
+void RoundSummary::clear() {
     unk0 = 0;
     unk1 = 0;
     unk2 = 0;
@@ -112,12 +112,12 @@ void Unk_800CE920::func_800CE944() {
     unkC = 0;
 }
 
-Unk_800CE964::Unk_800CE964()
+GameSettings::GameSettings()
     : sfxVolume(0x55), musicVolume(0x5A), difficulty(0), unk8(0), unk18(0), unk1C(1), unk1D(0x32),
       unk1E(0x2D) {
     u8 i;
 
-    D_801274A0 = this;
+    gGameSettings = this;
     unkA4 = 0;
     unkA8 = 0;
     unkAC = 0;
@@ -129,30 +129,30 @@ Unk_800CE964::Unk_800CE964()
     for (i = 0; i < 0x1C; i++) {
         unk20[i] = 0;
     }
-    unk90.func_800CE944();
+    unk90.clear();
 }
 
 // Sets the per-level byte: level `index`'s override when it has one, else the default.
-void Unk_800CE964::func_800CEA3C(u8 v, s8 index) {
+void GameSettings::setCameraZoom(u8 v, s8 index) {
     if (index == -1) {
         unk1C = v;
         return;
     }
-    if (D_801274A4[index] == -1) {
+    if (gLevelZoomOverrides[index] == -1) {
         unk1C = v;
         return;
     }
-    D_801274A4[index] = v;
+    gLevelZoomOverrides[index] = v;
 }
 
 // The per-level byte of level `index` (-1: the default).
-s32 Unk_800CE964::func_800CEA74(s8 index) {
+s32 GameSettings::getCameraZoom(s8 index) {
     s32 v;
 
     if (index == -1) {
         return unk1C;
     }
-    v = D_801274A4[index];
+    v = gLevelZoomOverrides[index];
     if (v == -1) {
         v = unk1C;
     }

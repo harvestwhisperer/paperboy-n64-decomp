@@ -2,21 +2,21 @@
 #include "types/n64_controller_system.h"
 #include "src/main/tu_477C0.h"
 
-void N64ControllerSystem::func_80046BC0() {
+void N64ControllerSystem::start() {
     shutdown();
-    memset(&D_800AE880, 0, 8);
-    osCreateMesgQueue(&D_800AE7C0, D_800AE7E0, 0x10);
-    osCreateMesgQueue(&D_800AE820, D_800AE838, 1);
-    osScAddClient(sched, &D_800AE880, &D_800AE7C0);
-    osCreateThread(&thread, 2, &func_80046E40, this, &stack[sizeof(stack)], 0x33);
+    memset(&gContScClient, 0, 8);
+    osCreateMesgQueue(&gContRequestMQ, gContRequestMsgBuf, 0x10);
+    osCreateMesgQueue(&gContReplyMQ, gContReplyMsgBuf, 1);
+    osScAddClient(sched, &gContScClient, &gContRequestMQ);
+    osCreateThread(&thread, 2, &ControllerSystem_ThreadMain, this, &stack[sizeof(stack)], 0x33);
     osStartThread(&thread);
-    D_800768A0 = 1;
-    osSendMesg(&D_800AE7C0, &D_800766A0, 1);
-    osRecvMesg(&D_800AE820, NULL, 1);
+    gContThreadStarted = 1;
+    osSendMesg(&gContRequestMQ, &gContQueryMsg, 1);
+    osRecvMesg(&gContReplyMQ, NULL, 1);
     s32 idx = 0;
     for (s32 i = 0; i < 4; i++) {
         if (connected[i]) {
-            devices[i].func_8004880C(this, i);
+            devices[i].bind(this, i);
             entries[idx++] = &devices[i];
         }
     }
@@ -32,37 +32,37 @@ s32 N64ControllerSystem::restart() {
     }
     memset(connected, 0, sizeof(connected));
     changeCount = 0;
-    osSendMesg(&D_800AE7C0, &D_800766A0, 1);
-    osRecvMesg(&D_800AE820, NULL, 1);
+    osSendMesg(&gContRequestMQ, &gContQueryMsg, 1);
+    osRecvMesg(&gContReplyMQ, NULL, 1);
     s32 idx = 0;
     for (s32 i = 0; i < 4; i++) {
         if (connected[i]) {
-            devices[i].func_8004880C(this, i);
+            devices[i].bind(this, i);
             entries[idx++] = &devices[i];
         }
     }
     return 1;
 }
 
-void func_80046E40(void* arg) {
+void ControllerSystem_ThreadMain(void* arg) {
     N64ControllerSystem* this_ = (N64ControllerSystem*)arg;
     OSMesg sp24;
     u8 sp20;
     s32 i;
 
-    osCreateMesgQueue(&D_800AE860, D_800AE878, 1);
-    osCreateMesgQueue(&D_800AE840, D_800AE858, 1);
-    osSetEventMesg(5, &D_800AE840, (OSMesg)1);
-    osContInit(&D_800AE840, &sp20, this_->status);
+    osCreateMesgQueue(&gContSpareMQ, gContSpareMsgBuf, 1);
+    osCreateMesgQueue(&gContSiMQ, gContSiMsgBuf, 1);
+    osSetEventMesg(5, &gContSiMQ, (OSMesg)1);
+    osContInit(&gContSiMQ, &sp20, this_->status);
 
     while (1) {
-        osRecvMesg(&D_800AE7C0, &sp24, OS_MESG_BLOCK);
+        osRecvMesg(&gContRequestMQ, &sp24, OS_MESG_BLOCK);
         s16 type = *(s16*)sp24;
         switch (type) {
             case 1: {
                 if (this_->unk28 != 0) {
-                    osContStartQuery(&D_800AE840);
-                    osRecvMesg(&D_800AE840, NULL, OS_MESG_BLOCK);
+                    osContStartQuery(&gContSiMQ);
+                    osRecvMesg(&gContSiMQ, NULL, OS_MESG_BLOCK);
                     osContGetQuery(this_->status);
                     this_->changeCount = 0;
                     for (i = 0; i < 4; i++) {
@@ -70,12 +70,12 @@ void func_80046E40(void* arg) {
                             this_->changeCount++;
                         }
                     }
-                    osContStartReadData(&D_800AE840);
-                    osRecvMesg(&D_800AE840, NULL, OS_MESG_BLOCK);
+                    osContStartReadData(&gContSiMQ);
+                    osRecvMesg(&gContSiMQ, NULL, OS_MESG_BLOCK);
                     osContGetReadData(this_->pads[this_->writeIdx]);
                     this_->pollReady = 1;
-                    if (D_800768A4 != NULL) {
-                        ((void (*)())D_800768A4)();
+                    if (gContReadCallback != NULL) {
+                        ((void (*)())gContReadCallback)();
                     }
                 }
                 break;
@@ -84,7 +84,7 @@ void func_80046E40(void* arg) {
                 for (i = 0; i < 4; i++) {
                     ControllerDevice* d = this_->entries[i];
                     if (d != NULL && d->pakPresent != 0) {
-                        osMotorInit(&D_800AE840, &d->pfs, d->port);
+                        osMotorInit(&gContSiMQ, &d->pfs, d->port);
                         osMotorStop(&d->pfs);
                         osMotorStop(&d->pfs);
                         osMotorStop(&d->pfs);
@@ -94,8 +94,8 @@ void func_80046E40(void* arg) {
             }
             case 7: {
                 memset(this_->status, 0, sizeof(this_->status));
-                osContStartQuery(&D_800AE840);
-                osRecvMesg(&D_800AE840, NULL, OS_MESG_BLOCK);
+                osContStartQuery(&gContSiMQ);
+                osRecvMesg(&gContSiMQ, NULL, OS_MESG_BLOCK);
                 osContGetQuery(this_->status);
                 this_->count = 0;
                 for (i = 0; i < 4; i++) {
@@ -108,67 +108,67 @@ void func_80046E40(void* arg) {
                         }
                     }
                 }
-                osSendMesg(&D_800AE820, &D_800766C0, OS_MESG_BLOCK);
+                osSendMesg(&gContReplyMQ, &gContReplyMsg, OS_MESG_BLOCK);
                 break;
             }
             case 10: {
                 PlugArgs* args = (PlugArgs*)this_->msgArgs;
-                args->out = osPfsIsPlug(&D_800AE840, args->bitpattern);
-                osSendMesg(&D_800AE820, &D_800766C0, OS_MESG_BLOCK);
+                args->out = osPfsIsPlug(&gContSiMQ, args->bitpattern);
+                osSendMesg(&gContReplyMQ, &gContReplyMsg, OS_MESG_BLOCK);
                 break;
             }
             case 11: {
                 InitPakArgs* args = (InitPakArgs*)this_->msgArgs;
-                args->out = osPfsInitPak(&D_800AE840, args->pfs, args->controller_no);
-                osSendMesg(&D_800AE820, &D_800766C0, OS_MESG_BLOCK);
+                args->out = osPfsInitPak(&gContSiMQ, args->pfs, args->controller_no);
+                osSendMesg(&gContReplyMQ, &gContReplyMsg, OS_MESG_BLOCK);
                 break;
             }
             case 12: {
                 AllocateFileArgs* args = (AllocateFileArgs*)this_->msgArgs;
                 args->out = osPfsAllocateFile(args->pfs, args->company_code, args->game_code, args->game_name, args->ext_name, args->length, args->file_no);
-                osSendMesg(&D_800AE820, &D_800766C0, OS_MESG_BLOCK);
+                osSendMesg(&gContReplyMQ, &gContReplyMsg, OS_MESG_BLOCK);
                 break;
             }
             case 13: {
                 FindFileArgs* args = (FindFileArgs*)this_->msgArgs;
                 args->out = osPfsFindFile(args->pfs, args->company_code, args->game_code, args->game_name, args->ext_name, args->file_no);
-                osSendMesg(&D_800AE820, &D_800766C0, OS_MESG_BLOCK);
+                osSendMesg(&gContReplyMQ, &gContReplyMsg, OS_MESG_BLOCK);
                 break;
             }
             case 14: {
                 DeleteFileArgs* args = (DeleteFileArgs*)this_->msgArgs;
                 args->out = osPfsDeleteFile(args->pfs, args->company_code, args->game_code, args->game_name, args->ext_name);
-                osSendMesg(&D_800AE820, &D_800766C0, OS_MESG_BLOCK);
+                osSendMesg(&gContReplyMQ, &gContReplyMsg, OS_MESG_BLOCK);
                 break;
             }
             case 15: {
                 ReadWriteFileArgs* args = (ReadWriteFileArgs*)this_->msgArgs;
                 args->out = osPfsReadWriteFile(args->pfs, args->file_no, args->flag, args->offset, args->nbytes, args->data);
-                osSendMesg(&D_800AE820, &D_800766C0, OS_MESG_BLOCK);
+                osSendMesg(&gContReplyMQ, &gContReplyMsg, OS_MESG_BLOCK);
                 break;
             }
             case 16: {
                 RepairIdArgs* args = (RepairIdArgs*)this_->msgArgs;
                 args->out = osPfsRepairId(args->pfs);
-                osSendMesg(&D_800AE820, &D_800766C0, OS_MESG_BLOCK);
+                osSendMesg(&gContReplyMQ, &gContReplyMsg, OS_MESG_BLOCK);
                 break;
             }
             case 17: {
                 MotorArgs* args = (MotorArgs*)this_->msgArgs;
-                args->out = osMotorInit(&D_800AE840, args->pfs, args->channel);
-                osSendMesg(&D_800AE820, &D_800766C0, OS_MESG_BLOCK);
+                args->out = osMotorInit(&gContSiMQ, args->pfs, args->channel);
+                osSendMesg(&gContReplyMQ, &gContReplyMsg, OS_MESG_BLOCK);
                 break;
             }
             case 18: {
                 MotorArgs* args = (MotorArgs*)this_->msgArgs;
                 args->out = osMotorStart(args->pfs);
-                osSendMesg(&D_800AE820, &D_800766C0, OS_MESG_BLOCK);
+                osSendMesg(&gContReplyMQ, &gContReplyMsg, OS_MESG_BLOCK);
                 break;
             }
             case 19: {
                 MotorArgs* args = (MotorArgs*)this_->msgArgs;
                 args->out = osMotorStop(args->pfs);
-                osSendMesg(&D_800AE820, &D_800766C0, OS_MESG_BLOCK);
+                osSendMesg(&gContReplyMQ, &gContReplyMsg, OS_MESG_BLOCK);
                 break;
             }
             case 23: {
@@ -176,25 +176,25 @@ void func_80046E40(void* arg) {
                 args->out = osMotorStop(args->pfs);
                 args->out = osMotorStop(args->pfs);
                 args->out = osMotorStop(args->pfs);
-                osSendMesg(&D_800AE820, &D_800766C0, OS_MESG_BLOCK);
+                osSendMesg(&gContReplyMQ, &gContReplyMsg, OS_MESG_BLOCK);
                 break;
             }
             case 20: {
                 NumFilesArgs* args = (NumFilesArgs*)this_->msgArgs;
                 args->out = osPfsNumFiles(args->pfs, args->max_files, args->files_used);
-                osSendMesg(&D_800AE820, &D_800766C0, OS_MESG_BLOCK);
+                osSendMesg(&gContReplyMQ, &gContReplyMsg, OS_MESG_BLOCK);
                 break;
             }
             case 21: {
                 FileStateArgs* args = (FileStateArgs*)this_->msgArgs;
                 args->out = osPfsFileState(args->pfs, args->file_no, args->state);
-                osSendMesg(&D_800AE820, &D_800766C0, OS_MESG_BLOCK);
+                osSendMesg(&gContReplyMQ, &gContReplyMsg, OS_MESG_BLOCK);
                 break;
             }
             case 22: {
                 FreeBlocksArgs* args = (FreeBlocksArgs*)this_->msgArgs;
                 args->out = osPfsFreeBlocks(args->pfs, args->bytes_not_used);
-                osSendMesg(&D_800AE820, &D_800766C0, OS_MESG_BLOCK);
+                osSendMesg(&gContReplyMQ, &gContReplyMsg, OS_MESG_BLOCK);
                 break;
             }
         }
@@ -209,8 +209,8 @@ ControllerDevice* N64ControllerSystem::findByPort(s32 i) {
     return &devices[i];
 }
 
-void func_800473B8(void (*fn)(void)) {
-    D_800768A4 = fn;
+void ControllerSystem_SetReadCallback(void (*fn)(void)) {
+    gContReadCallback = fn;
 }
 
 s32 N64ControllerSystem::pfsFreeBlocks(OSPfs* pfs, s32* bytes_not_used) {
@@ -218,8 +218,8 @@ s32 N64ControllerSystem::pfsFreeBlocks(OSPfs* pfs, s32* bytes_not_used) {
     msg.pfs = pfs;
     msg.bytes_not_used = bytes_not_used;
     msgArgs = &msg;
-    osSendMesg(&D_800AE7C0, &D_80076880, 1);
-    osRecvMesg(&D_800AE820, NULL, 1);
+    osSendMesg(&gContRequestMQ, &gPfsFreeBlocksMsg, 1);
+    osRecvMesg(&gContReplyMQ, NULL, 1);
     msgArgs = NULL;
     return msg.out;
 }
@@ -230,8 +230,8 @@ s32 N64ControllerSystem::pfsFileState(OSPfs* pfs, s32 file_no, OSPfsState* state
     msg.file_no = file_no;
     msg.state = state;
     msgArgs = &msg;
-    osSendMesg(&D_800AE7C0, &D_80076860, 1);
-    osRecvMesg(&D_800AE820, NULL, 1);
+    osSendMesg(&gContRequestMQ, &gPfsFileStateMsg, 1);
+    osRecvMesg(&gContReplyMQ, NULL, 1);
     msgArgs = NULL;
     return msg.out;
 }
@@ -242,18 +242,18 @@ s32 N64ControllerSystem::pfsNumFiles(OSPfs* pfs, s32* max_files, s32* files_used
     msg.max_files = max_files;
     msg.files_used = files_used;
     msgArgs = &msg;
-    osSendMesg(&D_800AE7C0, &D_80076840, 1);
-    osRecvMesg(&D_800AE820, NULL, 1);
+    osSendMesg(&gContRequestMQ, &gPfsNumFilesMsg, 1);
+    osRecvMesg(&gContReplyMQ, NULL, 1);
     msgArgs = NULL;
     return msg.out;
 }
 
-s32 N64ControllerSystem::func_800474F8(OSPfs* pfs) {
+s32 N64ControllerSystem::motorForceStop(OSPfs* pfs) {
     MotorArgs msg;
     msg.pfs = pfs;
     msgArgs = &msg;
-    osSendMesg(&D_800AE7C0, &D_80076820, 1);
-    osRecvMesg(&D_800AE820, NULL, 1);
+    osSendMesg(&gContRequestMQ, &gMotorForceStopMsg, 1);
+    osRecvMesg(&gContReplyMQ, NULL, 1);
     msgArgs = NULL;
     return msg.out;
 }
@@ -262,8 +262,8 @@ s32 N64ControllerSystem::motorStop(OSPfs* pfs) {
     MotorArgs msg;
     msg.pfs = pfs;
     msgArgs = &msg;
-    osSendMesg(&D_800AE7C0, &D_80076800, 1);
-    osRecvMesg(&D_800AE820, NULL, 1);
+    osSendMesg(&gContRequestMQ, &gMotorStopMsg, 1);
+    osRecvMesg(&gContReplyMQ, NULL, 1);
     msgArgs = NULL;
     return msg.out;
 }
@@ -272,8 +272,8 @@ s32 N64ControllerSystem::motorStart(OSPfs* pfs) {
     MotorArgs msg;
     msg.pfs = pfs;
     msgArgs = &msg;
-    osSendMesg(&D_800AE7C0, &D_800767E0, 1);
-    osRecvMesg(&D_800AE820, NULL, 1);
+    osSendMesg(&gContRequestMQ, &gMotorStartMsg, 1);
+    osRecvMesg(&gContReplyMQ, NULL, 1);
     msgArgs = NULL;
     return msg.out;
 }
@@ -283,8 +283,8 @@ s32 N64ControllerSystem::motorInit(OSPfs* pfs, s32 channel) {
     msg.pfs = pfs;
     msg.channel = channel;
     msgArgs = &msg;
-    osSendMesg(&D_800AE7C0, &D_800767C0, 1);
-    osRecvMesg(&D_800AE820, NULL, 1);
+    osSendMesg(&gContRequestMQ, &gMotorInitMsg, 1);
+    osRecvMesg(&gContReplyMQ, NULL, 1);
     msgArgs = NULL;
     return msg.out;
 }
@@ -293,8 +293,8 @@ s32 N64ControllerSystem::pfsRepairId(OSPfs* pfs) {
     RepairIdArgs msg;
     msg.pfs = pfs;
     msgArgs = &msg;
-    osSendMesg(&D_800AE7C0, &D_800767A0, 1);
-    osRecvMesg(&D_800AE820, NULL, 1);
+    osSendMesg(&gContRequestMQ, &gPfsRepairIdMsg, 1);
+    osRecvMesg(&gContReplyMQ, NULL, 1);
     msgArgs = NULL;
     return msg.out;
 }
@@ -308,8 +308,8 @@ s32 N64ControllerSystem::pfsReadWriteFile(OSPfs* pfs, s32 file_no, u8 flag, s32 
     msg.nbytes = nbytes;
     msg.data = data;
     msgArgs = &msg;
-    osSendMesg(&D_800AE7C0, &D_80076780, 1);
-    osRecvMesg(&D_800AE820, NULL, 1);
+    osSendMesg(&gContRequestMQ, &gPfsReadWriteFileMsg, 1);
+    osRecvMesg(&gContReplyMQ, NULL, 1);
     msgArgs = NULL;
     return msg.out;
 }
@@ -322,8 +322,8 @@ s32 N64ControllerSystem::pfsDeleteFile(OSPfs* pfs, u16 cc, u32 gc, u8* gn, u8* e
     msg.game_name = gn;
     msg.ext_name = en;
     msgArgs = &msg;
-    osSendMesg(&D_800AE7C0, &D_80076760, 1);
-    osRecvMesg(&D_800AE820, NULL, 1);
+    osSendMesg(&gContRequestMQ, &gPfsDeleteFileMsg, 1);
+    osRecvMesg(&gContReplyMQ, NULL, 1);
     msgArgs = NULL;
     return msg.out;
 }
@@ -337,8 +337,8 @@ s32 N64ControllerSystem::pfsFindFile(OSPfs* pfs, u16 cc, u32 gc, u8* gn, u8* en,
     msg.ext_name = en;
     msg.file_no = file_no;
     msgArgs = &msg;
-    osSendMesg(&D_800AE7C0, &D_80076740, 1);
-    osRecvMesg(&D_800AE820, NULL, 1);
+    osSendMesg(&gContRequestMQ, &gPfsFindFileMsg, 1);
+    osRecvMesg(&gContReplyMQ, NULL, 1);
     msgArgs = NULL;
     return msg.out;
 }
@@ -353,8 +353,8 @@ s32 N64ControllerSystem::pfsAllocateFile(OSPfs* pfs, u16 cc, u32 gc, u8* gn, u8*
     msg.length = length;
     msg.file_no = file_no;
     msgArgs = &msg;
-    osSendMesg(&D_800AE7C0, &D_80076720, 1);
-    osRecvMesg(&D_800AE820, NULL, 1);
+    osSendMesg(&gContRequestMQ, &gPfsAllocateFileMsg, 1);
+    osRecvMesg(&gContReplyMQ, NULL, 1);
     msgArgs = NULL;
     return msg.out;
 }
@@ -364,8 +364,8 @@ s32 N64ControllerSystem::tryInitAccessory(OSPfs* pfs, s32 controller_no) {
     msg.pfs = pfs;
     msg.controller_no = controller_no;
     msgArgs = &msg;
-    osSendMesg(&D_800AE7C0, &D_80076700, 1);
-    osRecvMesg(&D_800AE820, NULL, 1);
+    osSendMesg(&gContRequestMQ, &gPfsInitPakMsg, 1);
+    osRecvMesg(&gContReplyMQ, NULL, 1);
     msgArgs = NULL;
     s32 v = msg.out;
     s32 pakResult = v;
@@ -383,8 +383,8 @@ s32 N64ControllerSystem::pfsInitPak(OSPfs* pfs, s32 controller_no) {
     msg.pfs = pfs;
     msg.controller_no = controller_no;
     msgArgs = &msg;
-    osSendMesg(&D_800AE7C0, &D_80076700, 1);
-    osRecvMesg(&D_800AE820, NULL, 1);
+    osSendMesg(&gContRequestMQ, &gPfsInitPakMsg, 1);
+    osRecvMesg(&gContReplyMQ, NULL, 1);
     msgArgs = NULL;
     return msg.out;
 }
@@ -393,8 +393,8 @@ s32 N64ControllerSystem::pfsIsPlug(u8* bitpattern) {
     PlugArgs msg;
     msg.bitpattern = bitpattern;
     msgArgs = &msg;
-    osSendMesg(&D_800AE7C0, &D_800766E0, 1);
-    osRecvMesg(&D_800AE820, NULL, 1);
+    osSendMesg(&gContRequestMQ, &gPfsIsPlugMsg, 1);
+    osRecvMesg(&gContReplyMQ, NULL, 1);
     msgArgs = NULL;
     return msg.out;
 }
@@ -422,7 +422,7 @@ s32 N64ControllerSystem::poll(s32 arg1) {  // differs: the device loop keeps &de
         if (devices[i].enabled != 0) {
             ControllerDevice* device = &devices[i];
             device->pad = &pads[readIdx][i];
-            s32 r = device->vfunc6(arg1);
+            s32 r = device->update(arg1);
             if (r != 0) {
                 result = r;
             }
@@ -459,18 +459,18 @@ s32 N64ControllerSystem::shutdown() {
 }
 
 void N64ControllerSystem::startThread() {
-    memset(&D_800AE880, 0, 8);
-    osCreateMesgQueue(&D_800AE7C0, D_800AE7E0, 0x10);
-    osCreateMesgQueue(&D_800AE820, D_800AE838, 1);
-    osScAddClient(sched, &D_800AE880, &D_800AE7C0);
-    osCreateThread(&thread, 2, &func_80046E40, this, &stack[sizeof(stack)], 0x33);
+    memset(&gContScClient, 0, 8);
+    osCreateMesgQueue(&gContRequestMQ, gContRequestMsgBuf, 0x10);
+    osCreateMesgQueue(&gContReplyMQ, gContReplyMsgBuf, 1);
+    osScAddClient(sched, &gContScClient, &gContRequestMQ);
+    osCreateThread(&thread, 2, &ControllerSystem_ThreadMain, this, &stack[sizeof(stack)], 0x33);
     osStartThread(&thread);
-    D_800768A0 = 1;
+    gContThreadStarted = 1;
 }
 
 void N64ControllerSystem::refresh() {
-    osSendMesg(&D_800AE7C0, &D_800766A0, 1);
-    osRecvMesg(&D_800AE820, NULL, 1);
+    osSendMesg(&gContRequestMQ, &gContQueryMsg, 1);
+    osRecvMesg(&gContReplyMQ, NULL, 1);
 }
 
 N64ControllerSystem::~N64ControllerSystem() {

@@ -3,24 +3,24 @@
 
 #include "common.h"
 #include "types/vector.h"
-#include "types/unk_800B4F90.h"
+#include "types/chase_camera.h"
 
-struct TriData;
+struct GolTriangle;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 func_800D33CC(Vec3f* pos, TriData* tri);
-extern Unk_800B4F90* D_8012765C;
+s32 Ground_DropPoint(Vec3f* pos, GolTriangle* tri);
+extern ChaseCamera* gChaseCamera;
 // The handling table, one row per gear.
-extern Unk_800B4F90_Params D_80127540[7];
-extern s32 D_8012763C;
+extern ChaseCamera_Params gChaseCameraZoomPresets[7];
+extern s32 gChaseCameraSnap;
 // (0, 0, 1) and (0, 0, -1), copied by the physics and by vfunc32.
-extern const Vec3f D_800B4E0C;
+extern const Vec3f sChaseCameraUp;
 extern const Vec3f D_800B4F84;
 // The angle opposite side c of a triangle with sides a, b, c (law of cosines, acos table).
-f32 func_800D3314(f32 a, f32 b, f32 c);
-Unk_800B4F90* func_800D37D8(void);
+f32 Math_TriangleAngle(f32 a, f32 b, f32 c);
+ChaseCamera* ChaseCamera_GetInstance(void);
 #ifdef __cplusplus
 }
 #endif

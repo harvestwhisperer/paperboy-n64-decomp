@@ -1,17 +1,17 @@
 # src/seg2/tu_D1840  us rom D1840-D5368  vram 80109460-8010CF88  12 functions
 # rodata: 85 labels 800BB360-800BB500
 # data: 1 labels 80129010-80129020
-# table _vt.12Unk_800BB4B0 (tu_D1840, 6 ptrs): func_8010CB04 func_80109460 func_80109894 func_801096A4  + elsewhere tu_D0710:2
+# table _vt.13DrivingMotion (tu_D1840, 6 ptrs): init__13DrivingMotionlP14ScriptedObject begin__13DrivingMotion update__13DrivingMotionl reset__13DrivingMotion  + elsewhere tu_D0710:2
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_80109460 | 80109460 | 0x244 | - | - | tbl:_vt.12Unk_800BB4B0 | - | tu_C2F00 | 8 | -; shared 1 | - | -
-no | func_801096A4 | 801096A4 | 0x1F0 | - | - | tbl:_vt.12Unk_800BB4B0 | - | tu_984C0 tu_C2F00 tu_CA860 | 3 | -; shared 1 | - | -
-no | func_80109894 | 80109894 | 0x3270 | - | - | tbl:_vt.12Unk_800BB4B0 | func_8010CB68 | sqrtf tu_8EB0 tu_B78F0 tu_BFF50 tu_C2F00 tu_CA860 tu_DD50 tu_E27E0 tu_E2C0 | 70: FXfont || FXbundle | D_80129010; shared 6 | - | -
-no | func_8010CB04 | 8010CB04 | 0x64 | - | - | tbl:_vt.12Unk_800BB4B0 | - | tu_D0710 | 0 | - | - | -
-no | func_8010CB68 | 8010CB68 | 0x1CC | - | func_80109894 | - | - | tu_B78F0 | 0 | -; shared 2 | - | -
-no | _._12Unk_800BB4B0 | 8010CD34 | 0x24 | - | - | - | - | tu_D0710 | 1 | - | - | -
-no | __12Unk_800BB4B0 | 8010CD58 | 0xB0 | - | - | tu_D5370:1 | - | tu_D0710 | 3 | -; shared 1 | - | -
-no | func_8010CE08 | 8010CE08 | 0x74 | - | - | - | - | tu_CA860 | 0 | - | - | -
-no | func_8010CE7C | 8010CE7C | 0xC0 | - | - | tu_B4920:1 | - | tu_B78F0 | 1 | -; shared 1 | - | -
-no | func_8010CF3C | 8010CF3C | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_D260
-no | func_8010CF48 | 8010CF48 | 0x20 | - | - | - | - | - | 0 | - | - | -
-no | func_8010CF68 | 8010CF68 | 0x20 | - | - | - | - | - | 0 | - | - | -
+START | begin__13DrivingMotion | 80109460 | 0x244 | - | - | tbl:_vt.13DrivingMotion | - | tu_C2F00 | 8 | -; shared 1 | - | -
+no | reset__13DrivingMotion | 801096A4 | 0x1F0 | - | - | tbl:_vt.13DrivingMotion | - | tu_984C0 tu_C2F00 tu_CA860 | 3 | -; shared 1 | - | -
+no | update__13DrivingMotionl | 80109894 | 0x3270 | - | - | tbl:_vt.13DrivingMotion | Driving_PickGround | sqrtf tu_8EB0 tu_B78F0 tu_BFF50 tu_C2F00 tu_CA860 tu_DD50 tu_E27E0 tu_E2C0 | 70: FXfont || FXbundle | sDrivingClampedLen; shared 6 | - | -
+no | init__13DrivingMotionlP14ScriptedObject | 8010CB04 | 0x64 | - | - | tbl:_vt.13DrivingMotion | - | tu_D0710 | 0 | - | - | -
+no | Driving_PickGround | 8010CB68 | 0x1CC | - | update__13DrivingMotionl | - | - | tu_B78F0 | 0 | -; shared 2 | - | -
+no | _._13DrivingMotion | 8010CD34 | 0x24 | - | - | - | - | tu_D0710 | 1 | - | - | -
+no | __13DrivingMotion | 8010CD58 | 0xB0 | - | - | tu_D5370:1 | - | tu_D0710 | 3 | -; shared 1 | - | -
+no | respawn__13DrivingMotion | 8010CE08 | 0x74 | - | - | - | - | tu_CA860 | 0 | - | - | -
+no | Driving_SnapToGround | 8010CE7C | 0xC0 | - | - | tu_B4920:1 | - | tu_B78F0 | 1 | -; shared 1 | - | -
+no | hasPendingSafePos__13DrivingMotion | 8010CF3C | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_D260
+no | getPendingSafePos__13DrivingMotionP5Vec3f | 8010CF48 | 0x20 | - | - | - | - | - | 0 | - | - | -
+no | getSafePos__13DrivingMotionP5Vec3f | 8010CF68 | 0x20 | - | - | - | - | - | 0 | - | - | -

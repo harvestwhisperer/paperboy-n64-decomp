@@ -1,10 +1,10 @@
 # src/seg2/tu_E0080  us rom E0080-E0238  vram 80117CA0-80117E58  6 functions
 # rodata: 1 labels 800BC640-800BC6A0
-# table _vt.12Unk_800BC640 (tu_E0080, 11 ptrs): func_80117CB0 func_80117CA8 func_80117CA0 _._12Unk_800BC640 func_80117CF8  + elsewhere tu_DBDA0:1 tu_DE960:5
+# table _vt.20CollisionWorldObject (tu_E0080, 11 ptrs): release__20CollisionWorldObject update__20CollisionWorldObjectl draw__20CollisionWorldObject _._20CollisionWorldObject load__20CollisionWorldObjectP10ObjectDescUcl  + elsewhere tu_DBDA0:1 tu_DE960:5
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_80117CA0 | 80117CA0 | 0x8 | - | - | tbl:_vt.12Unk_800BC640 | - | - | 0 | - | - | -
-no | func_80117CA8 | 80117CA8 | 0x8 | - | - | tbl:_vt.12Unk_800BC640 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_800BC640 da:- | func_80117CB0 | 80117CB0 | 0x48 | - | - | tbl:_vt.12Unk_800BC640 | - | tu_90C10 tu_DE960 | 0 | -; shared 1 | - | 4: tu_DDCC0 tu_DDE30 tu_DE740 tu_DFF10
-no | func_80117CF8 | 80117CF8 | 0x108 | - | - | tbl:_vt.12Unk_800BC640 | - | tu_90C10 tu_DB5B0 tu_DE960 | 0 | -; shared 2 | - | -
-ro-no ro:shared _vt.12Unk_800BC640 da:- | _._12Unk_800BC640 | 80117E00 | 0x24 | - | - | tbl:_vt.12Unk_800BC640 | - | tu_DE960 | 1 | - | - | -
-no | __12Unk_800BC640 | 80117E24 | 0x34 | - | - | tu_DDF60:1 | - | tu_DE960 | 1 | - | - | -
+START | draw__20CollisionWorldObject | 80117CA0 | 0x8 | - | - | tbl:_vt.20CollisionWorldObject | - | - | 0 | - | - | -
+no | update__20CollisionWorldObjectl | 80117CA8 | 0x8 | - | - | tbl:_vt.20CollisionWorldObject | - | - | 0 | - | - | -
+ro-no ro:shared _vt.20CollisionWorldObject da:- | release__20CollisionWorldObject | 80117CB0 | 0x48 | - | - | tbl:_vt.20CollisionWorldObject | - | tu_90C10 tu_DE960 | 0 | -; shared 1 | - | 4: tu_DDCC0 tu_DDE30 tu_DE740 tu_DFF10
+no | load__20CollisionWorldObjectP10ObjectDescUcl | 80117CF8 | 0x108 | - | - | tbl:_vt.20CollisionWorldObject | - | tu_90C10 tu_DB5B0 tu_DE960 | 0 | -; shared 2 | - | -
+ro-no ro:shared _vt.20CollisionWorldObject da:- | _._20CollisionWorldObject | 80117E00 | 0x24 | - | - | tbl:_vt.20CollisionWorldObject | - | tu_DE960 | 1 | - | - | -
+no | __20CollisionWorldObject | 80117E24 | 0x34 | - | - | tu_DDF60:1 | - | tu_DE960 | 1 | - | - | -

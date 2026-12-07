@@ -3,12 +3,12 @@
 
 #include "common.h"
 
-class Unk_800F0CF8;
-class Unk_800F097C;
+class ObjectGroup;
+class GroupDef;
 
 extern "C" {
-Unk_800F0CF8* func_800EFF20(Unk_800F097C* blobs, u32 count, u32* outCount);
-void func_800F0B7C(Unk_800F0CF8* groups, u32 count);
+ObjectGroup* ObjectGroup_BuildAll(GroupDef* blobs, u32 count, u32* outCount);
+void ObjectGroup_FreeAll(ObjectGroup* groups, u32 count);
 }
 
 #endif

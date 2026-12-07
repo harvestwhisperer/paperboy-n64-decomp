@@ -1,21 +1,21 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8002EB50	func_8002EB50	704					0	0		start
-8002EE10	func_8002EE10	1036	1	1	-	-	2	0		open
-8002F21C	func_8002F21C	788	0	0	order	-	0	0		no
-8002F530	func_8002F530	824	1	1	order	-	0	0		ro-no
-8002F868	func_8002F868	1100	0	0	order	-	2	0		no
-8002FCB4	func_8002FCB4	712	0	0	order	-	0	0		no
-8002FF7C	func_8002FF7C	336	0	0	order	-	0	0		no
-800300CC	func_800300CC	248	0	0	order	-	0	0		no
-800301C4	func_800301C4	188	0	0	order	-	0	0		no
-80030280	func_80030280	180	1	1	order	-	2	0		ro-no
-80030334	func_80030334	180	0	0	shared D_80002C40	-	2	0		no
-800303E8	func_800303E8	180	0	0	shared D_80002C40	-	2	0		no
-8003049C	func_8003049C	116	0	0	shared D_80002C40	-	1	0		no
-80030510	func_80030510	384	1	1	shared D_80002C40	-	2	0		ro-no
-80030690	func_80030690	176	1	1	shared _vt.12Unk_80002C58	-	1	0		ro-no
-80030740	_._12Unk_80002C58	72	1	1	shared _vt.12Unk_80002C58	-	1	0		ro-no
-80030788	__12Unk_80002C58	64	0	0	shared _vt.12Unk_80002C58	-	1	0		no
-800307C8	func_800307C8	12	0	0	-	-	0	0		no
-800307D4	func_800307D4	12	0	0	-	-	0	0		no
-800307E0	func_800307E0		1	1	-	-	0	0		open
+8002EB50	buildDisplayList__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxP12GolModelBase	704					0	0		start
+8002EE10	buildDisplayListScrolled__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxP12GolModelBaseff	1036	1	1	-	-	2	0		open
+8002F21C	buildSkinnedDisplayList__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxT3UlP12GolModelBase	788	0	0	order	-	0	0		no
+8002F530	buildSkinnedDisplayListProj__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxN23UlP12GolModelBase	824	1	1	order	-	0	0		ro-no
+8002F868	buildSkinnedDisplayListScrolled__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxT3UlP12GolModelBaseff	1100	0	0	order	-	2	0		no
+8002FCB4	buildNodeDisplayList__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxP12GolModelBaseP14SortedTreeNode	712	0	0	order	-	0	0		no
+8002FF7C	drawTransformed__8N64ModelP16N64RenderContextP12GolModelBase	336	0	0	order	-	0	0		no
+800300CC	computeMaxDlSize__8N64ModelP17N64Model_NodeList	248	0	0	order	-	0	0		no
+800301C4	computeDlSize__8N64ModellUl	188	0	0	order	-	0	0		no
+80030280	readNormalVertices__8N64ModelP13GolFileParser	180	1	1	order	-	2	0		ro-no
+80030334	readColorVertices__8N64ModelP13GolFileParser	180	0	0	shared D_80002C40	-	2	0		no
+800303E8	readUvVertices__8N64ModelP13GolFileParser	180	0	0	shared D_80002C40	-	2	0		no
+8003049C	free__8N64Model	116	0	0	shared D_80002C40	-	1	0		no
+80030510	create__8N64ModelP15GolRenderDeviceUsllUlUl	384	1	1	shared D_80002C40	-	2	0		ro-no
+80030690	load__8N64ModelP15GolRenderDevicePCcl	176	1	1	shared _vt.8N64Model	-	1	0		ro-no
+80030740	_._8N64Model	72	1	1	shared _vt.8N64Model	-	1	0		ro-no
+80030788	__8N64Model	64	0	0	shared _vt.8N64Model	-	1	0		no
+800307C8	getVertices__8N64Model	12	0	0	-	-	0	0		no
+800307D4	getMaxDlSize__8N64Model	12	0	0	-	-	0	0		no
+800307E0	getDlSize__8N64Model		1	1	-	-	0	0		open

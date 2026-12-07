@@ -1,61 +1,61 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8012D950	__12Unk_801299F0	216					1	0		start
-8012DA28	_._12Unk_801299F0	308	0	0	shared _vt.12Unk_801299F0	-	1	0		no
-8012DB5C	func_8012DB5C	244	0	0	shared _vt.12Unk_801299F0	-	0	0		no
-8012DC50	func_8012DC50	1500	1	1	shared _vt.12Unk_801299F0	-	4	0		ro-no
-8012E22C	func_8012E22C	1880	0	0	shared D_80129730	-	0	0		no
-8012E984	func_8012E984	544	0	0	shared D_80129730	-	1	1		no
-8012EBA4	func_8012EBA4	484	0	0	shared D_80129730	shared D_801481A0	2	1		no
-8012ED88	func_8012ED88	292	0	0	shared D_80129730	shared D_801481A0	2	0		no
-8012EEAC	func_8012EEAC	420	0	0	shared D_80129730	shared D_801481A0	1	1		no
-8012F050	func_8012F050	360	1	1	shared D_80129730	shared D_801481A0	1	1		ro-no
-8012F1B8	func_8012F1B8	360	0	0	shared D_80129730	shared D_801481A0	1	1		no
-8012F320	func_8012F320	456	1	1	shared D_80129730	shared D_801481A0	1	1		ro-no
-8012F4E8	func_8012F4E8	456	0	0	shared D_80129730	shared D_801481A0	1	1		no
-8012F6B0	func_8012F6B0	456	1	1	shared D_80129730	shared D_801481A0	1	1		ro-no
-8012F878	func_8012F878	456	0	0	shared D_80129730	shared D_801481A0	1	1		no
-8012FA40	func_8012FA40	540	1	1	shared D_80129730	shared D_801481A0	1	1		ro-no
-8012FC5C	func_8012FC5C	460	0	0	shared D_80129730	shared D_801481A0	1	1		no
-8012FE28	func_8012FE28	468	0	0	shared D_80129730	shared D_801481A0	1	1		no
-8012FFFC	func_8012FFFC	912	0	0	shared D_80129730	shared D_801481A0	3	1		no
-8013038C	func_8013038C	472	0	0	shared D_80129730	shared D_801481A0	1	0		no
-80130564	func_80130564	376	0	0	shared D_80129730	shared D_801481A0	0	0		no
-801306DC	func_801306DC	368	0	0	shared D_80129730	shared D_801481A0	0	0		no
-8013084C	func_8013084C	12	0	0	shared D_80129730	shared D_801481A0	0	1		no
-80130858	func_80130858	48	0	0	shared D_80129730	-	0	0		no
-80130888	func_80130888	32	0	0	shared D_80129730	-	0	0		no
-801308A8	func_801308A8	32	0	0	shared D_80129730	-	0	0		no
-801308C8	func_801308C8	32	0	0	shared D_80129730	-	0	0		no
-801308E8	func_801308E8	236	0	0	shared D_80129730	-	0	0		no
-801309D4	func_801309D4	120	0	0	shared D_80129730	-	0	0		no
-80130A4C	func_80130A4C	128	0	0	shared D_80129730	-	0	0		no
-80130ACC	func_80130ACC	96	0	0	shared D_80129730	-	1	0		no
-80130B2C	func_80130B2C	96	0	0	shared D_80129730	-	1	0		no
-80130B8C	func_80130B8C	96	0	0	shared D_80129730	-	1	0		no
-80130BEC	func_80130BEC	96	0	0	shared D_80129730	-	1	0		no
-80130C4C	func_80130C4C	96	0	0	shared D_80129730	-	1	0		no
-80130CAC	func_80130CAC	96	0	0	shared D_80129730	-	1	0		no
-80130D0C	func_80130D0C	96	0	0	shared D_80129730	-	1	0		no
-80130D6C	func_80130D6C	96	0	0	shared D_80129730	-	1	0		no
-80130DCC	func_80130DCC	96	0	0	shared D_80129730	-	1	0		no
-80130E2C	func_80130E2C	96	0	0	shared D_80129730	-	1	0		no
-80130E8C	func_80130E8C	84	0	0	shared D_80129730	-	1	0		no
-80130EE0	func_80130EE0	84	1	1	shared D_80129730	-	1	0		ro-no
-80130F34	func_80130F34	100	0	0	shared D_80129730	-	0	0		no
-80130F98	func_80130F98	104	0	0	shared D_80129730	-	0	0		no
-80131000	func_80131000	216	1	1	shared D_80129730	-	0	0		ro-no
-801310D8	func_801310D8	216	0	0	shared D_80129730	-	0	0		no
-801311B0	func_801311B0	164	1	1	shared D_80129730	-	0	0		ro-no
-80131254	func_80131254	256	0	0	shared D_80129730	-	0	0		no
-80131354	func_80131354	172	0	0	shared D_80129730	-	1	0		no
+8012D950	__11CinemaScene	216					1	0		start
+8012DA28	_._11CinemaScene	308	0	0	shared _vt.11CinemaScene	-	1	0		no
+8012DB5C	clearFields__11CinemaScene	244	0	0	shared _vt.11CinemaScene	-	0	0		no
+8012DC50	load__11CinemaSceneP11N64PlatformP15GolRenderDeviceP11AudioDriverP11GolMovieSetPCcl	1500	1	1	shared _vt.11CinemaScene	-	4	0		ro-no
+8012E22C	release__11CinemaScene	1880	0	0	shared D_80129730	-	0	0		no
+8012E984	readEmbSets__11CinemaSceneP13GolFileParser	544	0	0	shared D_80129730	-	1	1		no
+8012EBA4	readStringTables__11CinemaSceneP13GolFileParser	484	0	0	shared D_80129730	shared gCinemaSceneHeapId	2	1		no
+8012ED88	loadStringTables__11CinemaScene	292	0	0	shared D_80129730	shared gCinemaSceneHeapId	2	0		no
+8012EEAC	readSoundBanks__11CinemaSceneP13GolFileParser	420	0	0	shared D_80129730	shared gCinemaSceneHeapId	1	1		no
+8012F050	readFonts__11CinemaSceneP13GolFileParser	360	1	1	shared D_80129730	shared gCinemaSceneHeapId	1	1		ro-no
+8012F1B8	readImageSets__11CinemaSceneP13GolFileParser	360	0	0	shared D_80129730	shared gCinemaSceneHeapId	1	1		no
+8012F320	readColorRamps__11CinemaSceneP13GolFileParser	456	1	1	shared D_80129730	shared gCinemaSceneHeapId	1	1		ro-no
+8012F4E8	readSounds__11CinemaSceneP13GolFileParser	456	0	0	shared D_80129730	shared gCinemaSceneHeapId	1	1		no
+8012F6B0	readPositionalSounds__11CinemaSceneP13GolFileParser	456	1	1	shared D_80129730	shared gCinemaSceneHeapId	1	1		ro-no
+8012F878	readParticles__11CinemaSceneP13GolFileParser	456	0	0	shared D_80129730	shared gCinemaSceneHeapId	1	1		no
+8012FA40	readFades__11CinemaSceneP13GolFileParser	540	1	1	shared D_80129730	shared gCinemaSceneHeapId	1	1		ro-no
+8012FC5C	readTexts__11CinemaSceneP13GolFileParser	460	0	0	shared D_80129730	shared gCinemaSceneHeapId	1	1		no
+8012FE28	readImages__11CinemaSceneP13GolFileParser	468	0	0	shared D_80129730	shared gCinemaSceneHeapId	1	1		no
+8012FFFC	readEffects__11CinemaSceneP13GolFileParserlPUlPP12CinemaEffectP12GolNameTable	912	0	0	shared D_80129730	shared gCinemaSceneHeapId	3	1		no
+8013038C	update__11CinemaScenel	472	0	0	shared D_80129730	shared gCinemaSceneHeapId	1	0		no
+80130564	placeListener__11CinemaSceneP13GolCameraBase	376	0	0	shared D_80129730	shared gCinemaSceneHeapId	0	0		no
+801306DC	stopElements__11CinemaScene	368	0	0	shared D_80129730	shared gCinemaSceneHeapId	0	0		no
+8013084C	CinemaScene_SetHeapId	12	0	0	shared D_80129730	shared gCinemaSceneHeapId	0	1		no
+80130858	getStringTable__11CinemaSceneUl	48	0	0	shared D_80129730	-	0	0		no
+80130888	findBspModel__11CinemaScenePCc	32	0	0	shared D_80129730	-	0	0		no
+801308A8	findJointedModel__11CinemaScenePCc	32	0	0	shared D_80129730	-	0	0		no
+801308C8	findModel__11CinemaScenePCc	32	0	0	shared D_80129730	-	0	0		no
+801308E8	drawScreen__11CinemaSceneP15GolRenderDevice	236	0	0	shared D_80129730	-	0	0		no
+801309D4	drawEffects__11CinemaSceneP15GolRenderDevice	120	0	0	shared D_80129730	-	0	0		no
+80130A4C	drawEffectsLate__11CinemaSceneP15GolRenderDevice	128	0	0	shared D_80129730	-	0	0		no
+80130ACC	onLightStop__11CinemaSceneP5MovieP10MovieEventP15MovieLightEvent	96	0	0	shared D_80129730	-	1	0		no
+80130B2C	onLightStart__11CinemaSceneP5MovieP10MovieEventP15MovieLightEvent	96	0	0	shared D_80129730	-	1	0		no
+80130B8C	onAmbientStop__11CinemaSceneP5MovieP10MovieEventP17MovieAmbientEvent	96	0	0	shared D_80129730	-	1	0		no
+80130BEC	onAmbientStart__11CinemaSceneP5MovieP10MovieEventP17MovieAmbientEvent	96	0	0	shared D_80129730	-	1	0		no
+80130C4C	onPlacementStop__11CinemaSceneP5MovieP10MovieEventP19MoviePlacementEvent	96	0	0	shared D_80129730	-	1	0		no
+80130CAC	onPlacementStart__11CinemaSceneP5MovieP10MovieEventP19MoviePlacementEvent	96	0	0	shared D_80129730	-	1	0		no
+80130D0C	onModelStop__11CinemaSceneP5MovieP10MovieEventP15MovieModelEvent	96	0	0	shared D_80129730	-	1	0		no
+80130D6C	onModelStart__11CinemaSceneP5MovieP10MovieEventP15MovieModelEvent	96	0	0	shared D_80129730	-	1	0		no
+80130DCC	onCameraStop__11CinemaSceneP5MovieP10MovieEventP16MovieCameraEvent	96	0	0	shared D_80129730	-	1	0		no
+80130E2C	onCameraStart__11CinemaSceneP5MovieP10MovieEventP16MovieCameraEvent	96	0	0	shared D_80129730	-	1	0		no
+80130E8C	onEventStop__11CinemaSceneP5MovieP10MovieEventT2	84	0	0	shared D_80129730	-	1	0		no
+80130EE0	onEventStart__11CinemaSceneP5MovieP10MovieEventT2	84	1	1	shared D_80129730	-	1	0		ro-no
+80130F34	bindImages__11CinemaScene	100	0	0	shared D_80129730	-	0	0		no
+80130F98	bindTexts__11CinemaScene	104	0	0	shared D_80129730	-	0	0		no
+80131000	loadImageSets__11CinemaScenel	216	1	1	shared D_80129730	-	0	0		ro-no
+801310D8	loadFonts__11CinemaScenel	216	0	0	shared D_80129730	-	0	0		no
+801311B0	loadSoundBanks__11CinemaScene	164	1	1	shared D_80129730	-	0	0		ro-no
+80131254	loadEmbSets__11CinemaScenel	256	0	0	shared D_80129730	-	0	0		no
+80131354	fileExists__11CinemaScenePCcT1	172	0	0	shared D_80129730	-	1	0		no
 80131400	func_80131400	28	1	1	shared D_80129940	-	1	0		ro-no
-8013141C	func_8013141C	12	0	0	-	-	0	0		no
-80131428	func_80131428	8	0	0	-	-	0	0		no
-80131430	func_80131430	12	1	1	-	-	0	0		open
-8013143C	func_8013143C	28	0	0	-	-	0	0		no
-80131458	func_80131458	40	0	0	-	-	0	0		no
-80131480	func_80131480	12	1	1	-	-	0	0		open
-8013148C	func_8013148C	12	0	0	-	-	0	0		no
-80131498	func_80131498	24	0	0	-	-	0	0		no
-801314B0	func_801314B0	12	1	1	-	-	0	0		open
-801314BC	func_801314BC		0	0	-	-	0	0		no
+8013141C	getTextCount__11CinemaScene	12	0	0	-	-	0	0		no
+80131428	setStringTable0__11CinemaSceneP14GolStringTable	8	0	0	-	-	0	0		no
+80131430	getStringTable0__11CinemaScene	12	1	1	-	-	0	0		open
+8013143C	findText__11CinemaScenePCc	28	0	0	-	-	0	0		no
+80131458	getEmbSet__11CinemaSceneUl	40	0	0	-	-	0	0		no
+80131480	getEmbSetCount__11CinemaScene	12	1	1	-	-	0	0		open
+8013148C	getStringTableCount__11CinemaScene	12	0	0	-	-	0	0		no
+80131498	getSoundBank__11CinemaSceneUl	24	0	0	-	-	0	0		no
+801314B0	getSoundBankCount__11CinemaScene	12	1	1	-	-	0	0		open
+801314BC	isLoaded__11CinemaScene		0	0	-	-	0	0		no

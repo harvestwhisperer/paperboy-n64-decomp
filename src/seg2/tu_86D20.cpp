@@ -1,11 +1,11 @@
 #include "common.h"
 #include "types/app.h"
 #include "types/game.h"
-#include "types/unk_800B1938.h"
+#include "types/game_session.h"
 #include "src/main/tu_7FE0.h"
 #include "src/seg2/tu_86D20.h"
 
-INCLUDE_RODATA("src/seg2/tu_86D20", _vt.12Unk_800B1938);
+INCLUDE_RODATA("src/seg2/tu_86D20", _vt.11GameSession);
 
 INCLUDE_RODATA("src/seg2/tu_86D20", D_800B19D8);
 
@@ -13,12 +13,12 @@ INCLUDE_RODATA("src/seg2/tu_86D20", D_800B19E4);
 
 // Whether controller 0 holds button 0x3000000F or 0x3000000C.
 #ifdef NON_MATCHING
-s32 func_800BE940(void) {  // differs: the last test becomes sltu (the ROM branches, v0 = 1 in the delay slot)
-    ControllerDevice* pad = D_8006AB04->unk48->vfunc13()->entries[0];
+s32 GameSession_IsAOrStartHeld(void) {  // differs: the last test becomes sltu (the ROM branches, v0 = 1 in the delay slot)
+    ControllerDevice* pad = gGameContextPtr->unk48->getControllerSystem()->entries[0];
     if (pad == NULL) {
         return 0;
     }
-    pad->vfunc6(0);
+    pad->update(0);
     if (pad->getButtonState(0x3000000F)) {
         return 1;
     }
@@ -28,10 +28,10 @@ s32 func_800BE940(void) {  // differs: the last test becomes sltu (the ROM branc
     return 0;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_86D20", func_800BE940);
+INCLUDE_ASM("src/seg2/tu_86D20", GameSession_IsAOrStartHeld);
 #endif
 
-INCLUDE_ASM("src/seg2/tu_86D20", func_800BE9EC);
+INCLUDE_ASM("src/seg2/tu_86D20", create__11GameSessionPCcl);
 
 INCLUDE_RODATA("src/seg2/tu_86D20", D_800B1A1C);
 
@@ -63,25 +63,25 @@ INCLUDE_RODATA("src/seg2/tu_86D20", D_800B1ABC);
 
 INCLUDE_RODATA("src/seg2/tu_86D20", jtbl_800B1AC0);
 
-INCLUDE_ASM("src/seg2/tu_86D20", func_800BF568);
+INCLUDE_ASM("src/seg2/tu_86D20", destroy__11GameSession);
 
-void Unk_800B1938::func_800BFA74(s32, s32) {
+void GameSession::func_800BFA74(s32, s32) {
 }
 
-void Unk_800B1938::func_800BFA7C() {
+void GameSession::func_800BFA7C() {
 }
 
-void Unk_800B1938::func_800BFA84() {
+void GameSession::func_800BFA84() {
 }
 
-void Unk_800B1938::func_800BFA8C() {
+void GameSession::func_800BFA8C() {
 }
 
-Unk_800B1938::~Unk_800B1938() {
-    D_80125894 = NULL;
+GameSession::~GameSession() {
+    gGameSession = NULL;
 }
 
-Unk_800B1938::Unk_800B1938() {
+GameSession::GameSession() {
     unk50 = NULL;
     unk54 = NULL;
     unk58 = NULL;
@@ -90,5 +90,5 @@ Unk_800B1938::Unk_800B1938() {
     unk64 = NULL;
     unk68 = NULL;
     unk6C = NULL;
-    D_80125894 = this;
+    gGameSession = this;
 }

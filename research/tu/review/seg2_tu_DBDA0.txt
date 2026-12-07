@@ -1,27 +1,27 @@
 # src/seg2/tu_DBDA0  us rom DBDA0-DBE14  vram 801139C0-80113A34  7 functions
 # rodata: 2 labels 800BBAA0-800BBB19
-# table _vt.12Unk_800BBAA0 (tu_DBDA0, 5 ptrs): func_801139D8 func_801139D0 func_801139C8 func_801139C0 _._12Unk_800BBAA0
-# table _vt.12Unk_800BC330 (tu_DDCC0, 11 ptrs): func_801139D8  + elsewhere tu_DDCC0:5 tu_DE960:5
-# table _vt.12Unk_800BC390 (tu_DDE30, 11 ptrs): func_801139D8  + elsewhere tu_DDE30:5 tu_DE960:5
-# table _vt.12Unk_800BC418 (tu_DE2B0, 12 ptrs): func_801139D8  + elsewhere tu_DE2B0:8 tu_DE960:3
-# table _vt.12Unk_800BC480 (tu_DE740, 11 ptrs): func_801139D8  + elsewhere tu_DE740:5 tu_DE960:5
-# table _vt.12Unk_800BC4E0 (tu_DE8C0, 12 ptrs): func_801139D8  + elsewhere tu_DE2B0:4 tu_DE8C0:4 tu_DE960:3
-# table _vt.12Unk_800BC580 (tu_DE960, 11 ptrs): func_801139D8  + elsewhere tu_DE960:10
-# table _vt.12Unk_800BC5E0 (tu_DFF10, 11 ptrs): func_801139D8  + elsewhere tu_DE960:5 tu_DFF10:5
-# table _vt.12Unk_800BC640 (tu_E0080, 11 ptrs): func_801139D8  + elsewhere tu_DE960:5 tu_E0080:5
-# table _vt.12Unk_800BC6D0 (tu_E1460, 12 ptrs): func_801139D8  + elsewhere tu_E1460:11
-# table _vt.12Unk_800BC740 (tu_E16D0, 13 ptrs): func_801139D8  + elsewhere tu_E1460:2 tu_E16D0:9 tu_EA5D0:1
-# table _vt.12Unk_800BC810 (tu_E1CC0, 12 ptrs): func_801139D8  + elsewhere tu_E1CC0:11
-# table _vt.12Unk_800BC880 (tu_E2430, 12 ptrs): func_801139D8  + elsewhere tu_E2430:11
-# table _vt.12Unk_800BC8F8 (tu_E27E0, 12 ptrs): func_801139D8  + elsewhere tu_E27E0:11
-# table _vt.12Unk_800BC960 (tu_E3240, 12 ptrs): func_801139D8  + elsewhere tu_E1460:2 tu_E3240:9
-# table _vt.12Unk_800BC9F0 (tu_E4F80, 12 ptrs): func_801139D8  + elsewhere tu_E1460:2 tu_E4F80:9
-# table _vt.12Unk_800BCA78 (tu_E50C0, 12 ptrs): func_801139D8  + elsewhere tu_E50C0:11
+# table _vt.6Visual (tu_DBDA0, 5 ptrs): init__6Visual release__6Visual update__6Visuall draw__6Visual _._6Visual
+# table _vt.14BspWorldObject (tu_DDCC0, 11 ptrs): init__6Visual  + elsewhere tu_DDCC0:5 tu_DE960:5
+# table _vt.17HiddenWorldObject (tu_DDE30, 11 ptrs): init__6Visual  + elsewhere tu_DDE30:5 tu_DE960:5
+# table _vt.15AnimWorldObject (tu_DE2B0, 12 ptrs): init__6Visual  + elsewhere tu_DE2B0:8 tu_DE960:3
+# table _vt.17StaticWorldObject (tu_DE740, 11 ptrs): init__6Visual  + elsewhere tu_DE740:5 tu_DE960:5
+# table _vt.17PlayerWorldObject (tu_DE8C0, 12 ptrs): init__6Visual  + elsewhere tu_DE2B0:4 tu_DE8C0:4 tu_DE960:3
+# table _vt.11WorldObject (tu_DE960, 11 ptrs): init__6Visual  + elsewhere tu_DE960:10
+# table _vt.20BillboardWorldObject (tu_DFF10, 11 ptrs): init__6Visual  + elsewhere tu_DE960:5 tu_DFF10:5
+# table _vt.20CollisionWorldObject (tu_E0080, 11 ptrs): init__6Visual  + elsewhere tu_DE960:5 tu_E0080:5
+# table _vt.6Effect (tu_E1460, 12 ptrs): init__6Visual  + elsewhere tu_E1460:11
+# table _vt.11EffectType4 (tu_E16D0, 13 ptrs): init__6Visual  + elsewhere tu_E1460:2 tu_E16D0:9 tu_EA5D0:1
+# table _vt.11ModelEffect (tu_E1CC0, 12 ptrs): init__6Visual  + elsewhere tu_E1CC0:11
+# table _vt.18PaletteCycleEffect (tu_E2430, 12 ptrs): init__6Visual  + elsewhere tu_E2430:11
+# table _vt.14ParticleEffect (tu_E27E0, 12 ptrs): init__6Visual  + elsewhere tu_E27E0:11
+# table _vt.11EffectType2 (tu_E3240, 12 ptrs): init__6Visual  + elsewhere tu_E1460:2 tu_E3240:9
+# table _vt.11EffectType1 (tu_E4F80, 12 ptrs): init__6Visual  + elsewhere tu_E1460:2 tu_E4F80:9
+# table _vt.11TrailEffect (tu_E50C0, 12 ptrs): init__6Visual  + elsewhere tu_E50C0:11
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_801139C0 | 801139C0 | 0x8 | - | - | tbl:_vt.12Unk_800BBAA0 tu_DE960:1 | - | - | 0 | - | - | -
-no | func_801139C8 | 801139C8 | 0x8 | - | - | tbl:_vt.12Unk_800BBAA0 tu_DE960:1 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_800BBAA0 da:- | func_801139D0 | 801139D0 | 0x8 | - | - | tbl:_vt.12Unk_800BBAA0 tu_DE960:1 tu_E1460:1 | - | - | 0 | - | - | -
-no | func_801139D8 | 801139D8 | 0x8 | - | - | tbl:_vt.12Unk_800BBAA0 tbl:_vt.12Unk_800BC330 tbl:_vt.12Unk_800BC390 tbl:_vt.12Unk_800BC418 tbl:_vt.12Unk_800BC480 tbl:_vt.12Unk_800BC4E0 tbl:_vt.12Unk_800BC580 tbl:_vt.12Unk_800BC5E0 tbl:_vt.12Unk_800BC640 tbl:_vt.12Unk_800BC6D0 tbl:_vt.12Unk_800BC740 tbl:_vt.12Unk_800BC810 tbl:_vt.12Unk_800BC880 tbl:_vt.12Unk_800BC8F8 tbl:_vt.12Unk_800BC960 tbl:_vt.12Unk_800BC9F0 tbl:_vt.12Unk_800BCA78 tu_DE960:1 tu_E1460:1 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_800BBAA0 da:- | _._12Unk_800BBAA0 | 801139E0 | 0x30 | - | - | tbl:_vt.12Unk_800BBAA0 tu_DE960:1 tu_E1460:1 | - | tu_4BF70 | 1 | - | - | -
-ro-no ro:shared _vt.12Unk_800BBAA0 da:- | __12Unk_800BBAA0 | 80113A10 | 0x18 | - | - | tu_DE960:1 tu_E1460:1 | - | - | 1 | - | - | -
-no | func_80113A28 | 80113A28 | 0xC | - | - | - | - | - | 0 | - | - | 12: tu_10FA40 tu_16970 tu_17440 tu_17880 tu_21B40 tu_3D5E0
+START | draw__6Visual | 801139C0 | 0x8 | - | - | tbl:_vt.6Visual tu_DE960:1 | - | - | 0 | - | - | -
+no | update__6Visuall | 801139C8 | 0x8 | - | - | tbl:_vt.6Visual tu_DE960:1 | - | - | 0 | - | - | -
+ro-no ro:shared _vt.6Visual da:- | release__6Visual | 801139D0 | 0x8 | - | - | tbl:_vt.6Visual tu_DE960:1 tu_E1460:1 | - | - | 0 | - | - | -
+no | init__6Visual | 801139D8 | 0x8 | - | - | tbl:_vt.6Visual tbl:_vt.14BspWorldObject tbl:_vt.17HiddenWorldObject tbl:_vt.15AnimWorldObject tbl:_vt.17StaticWorldObject tbl:_vt.17PlayerWorldObject tbl:_vt.11WorldObject tbl:_vt.20BillboardWorldObject tbl:_vt.20CollisionWorldObject tbl:_vt.6Effect tbl:_vt.11EffectType4 tbl:_vt.11ModelEffect tbl:_vt.18PaletteCycleEffect tbl:_vt.14ParticleEffect tbl:_vt.11EffectType2 tbl:_vt.11EffectType1 tbl:_vt.11TrailEffect tu_DE960:1 tu_E1460:1 | - | - | 0 | - | - | -
+ro-no ro:shared _vt.6Visual da:- | _._6Visual | 801139E0 | 0x30 | - | - | tbl:_vt.6Visual tu_DE960:1 tu_E1460:1 | - | tu_4BF70 | 1 | - | - | -
+ro-no ro:shared _vt.6Visual da:- | __6Visual | 80113A10 | 0x18 | - | - | tu_DE960:1 tu_E1460:1 | - | - | 1 | - | - | -
+no | getTrackObj__6Visual | 80113A28 | 0xC | - | - | - | - | - | 0 | - | - | 12: tu_10FA40 tu_16970 tu_17440 tu_17880 tu_21B40 tu_3D5E0

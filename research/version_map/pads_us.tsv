@@ -198,5 +198,5 @@ main	80063238	63E38	0x0	80063238	split __osSiRawWriteIo after a return
 main	80063238	63E38	0x8	80063240	
 main	80063298	63E98	0x0	80063298	split osMapTLBRdb after a return
 main	80063298	63E98	0x8	800632A0	
-seg2	801074D0	CF8B0	0x0	801074D0	merged func_801074D0 into func_8010749C
-seg2	801074D0	CF8B0	0x0	801074D0	split func_8010749C at a data pointer
+seg2	801074D0	CF8B0	0x0	801074D0	merged func_801074D0 into reset__6Player
+seg2	801074D0	CF8B0	0x0	801074D0	split reset__6Player at a data pointer

@@ -1,12 +1,12 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-801341D0	func_801341D0	348					1	1		start
-8013432C	func_8013432C	12	0	0	-	shared D_801481C0	0	1		no
-80134338	func_80134338	112	0	0	-	-	0	0		no
-801343A8	func_801343A8	128	0	0	-	-	0	0		no
-80134428	func_80134428	128	0	0	-	-	0	0		no
-801344A8	func_801344A8	72	0	0	-	-	0	0		no
-801344F0	func_801344F0	48	1	1	-	-	0	0		open
-80134520	func_80134520	152	1	1	-	-	0	0		open
-801345B8	func_801345B8	192	0	0	-	-	0	0		no
-80134678	_._12Unk_801346BC	68	0	0	-	-	0	0		no
-801346BC	__12Unk_801346BC		0	0	-	-	0	0		no
+801341D0	init__14ScreenFadePooll	348					1	1		start
+8013432C	ScreenFadePool_SetHeapId	12	0	0	-	shared gScreenFadePoolHeapId	0	1		no
+80134338	stopAll__14ScreenFadePool	112	0	0	-	-	0	0		no
+801343A8	draw__14ScreenFadePoolP15GolRenderDevice	128	0	0	-	-	0	0		no
+80134428	update__14ScreenFadePooll	128	0	0	-	-	0	0		no
+801344A8	isRunning__14ScreenFadePool	72	0	0	-	-	0	0		no
+801344F0	stopFade__14ScreenFadePoolP10ScreenFade	48	1	1	-	-	0	0		open
+80134520	startFade__14ScreenFadePoolUllP11GolMaterialP13GolCameraBase	152	1	1	-	-	0	0		open
+801345B8	release__14ScreenFadePool	192	0	0	-	-	0	0		no
+80134678	_._14ScreenFadePool	68	0	0	-	-	0	0		no
+801346BC	__14ScreenFadePool		0	0	-	-	0	0		no

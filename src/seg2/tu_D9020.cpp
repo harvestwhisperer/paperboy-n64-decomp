@@ -1,34 +1,34 @@
 #include "common.h"
-#include "types/unk_800BB9E8.h"
-#include "types/unk_800B9300.h"
+#include "types/homing_motion.h"
+#include "types/scripted_object.h"
 
-INCLUDE_ASM("src/seg2/tu_D9020", func_80110C40);
+INCLUDE_ASM("src/seg2/tu_D9020", update__12HomingMotionl);
 
-Unk_800BB9E8::~Unk_800BB9E8() {
+HomingMotion::~HomingMotion() {
 }
 
-Unk_800BB9E8::Unk_800BB9E8() {
+HomingMotion::HomingMotion() {
     kind = 0x34;
     obj = NULL;
 }
 
 // Sets off along the object's direction at the speed of key 0x32; clears the probe.
-void Unk_800BB9E8::vfunc3() {
+void HomingMotion::begin() {
     Vec3f vel;
     Vec3f dir;
     Vec3f up;
 
-    obj->vfunc30(&dir, &up);
+    obj->getOrientation(&dir, &up);
     vel = dir;
-    speed = obj->func_80100FF0(0x32);
-    obj->vfunc34(&vel, speed);
-    probe.func_800EFE30();
+    speed = obj->getVar(0x32);
+    obj->setMotion(&vel, speed);
+    probe.reset();
 }
 
-void Unk_800BB9E8::vfunc2(Unk_800BB200_Arg arg) {
+void HomingMotion::setParam(MotionState_Arg arg) {
     unkC = arg.p;
 }
 
-void Unk_800BB9E8::func_8011127C(f32 speed) {
+void HomingMotion::setSpeed(f32 speed) {
     this->speed = speed;
 }

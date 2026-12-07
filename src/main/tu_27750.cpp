@@ -4,25 +4,25 @@
 #include "src/main/tu_4BF70.h"
 #include "src/main/tu_7FE0.h"
 
-s32 D_80070B40 = -1;
+s32 gTexturePaletteHeapId = -1;
 
-void GolTexturePalette::func_80026B50(s32 heap) {
-    D_80070B40 = heap;
+void GolTexturePalette::setHeapId(s32 heap) {
+    gTexturePaletteHeapId = heap;
 }
 
-u32 GolTexturePalette::vfunc8() {
+u32 GolTexturePalette::getCount() {
     return count;
 }
 
-u32 GolTexturePalette::vfunc7() {
+u32 GolTexturePalette::getFreeCount() {
     return count;
 }
 
-s32 GolTexturePalette::vfunc6() {
+s32 GolTexturePalette::getFirstFree() {
     return 0;
 }
 
-s32 GolTexturePalette::vfunc5(u8* bytes) {
+s32 GolTexturePalette::findColor(u8* bytes) {
     ColorRGBA* color = (ColorRGBA*)bytes;
     for (u32 i = 0; i < count; i++) {
         if (data[i].r != color->r)
@@ -38,12 +38,12 @@ s32 GolTexturePalette::vfunc5(u8* bytes) {
     return -1;
 }
 
-void GolTexturePalette::vfunc4(GolPaletteBase* src) {
-    s32 num = src->vfunc7();
-    src->vfunc1((u8*)data, 0, num);
+void GolTexturePalette::copyFrom(GolPaletteBase* src) {
+    s32 num = src->getFreeCount();
+    src->getEntries((u8*)data, 0, num);
 }
 
-void GolTexturePalette::vfunc3(u8* bytes, s32 index) {
+void GolTexturePalette::getEntry(u8* bytes, s32 index) {
     ColorRGBA* dst = (ColorRGBA*)bytes;
     dst->r = data[index].r;
     dst->g = data[index].g;
@@ -51,7 +51,7 @@ void GolTexturePalette::vfunc3(u8* bytes, s32 index) {
     dst->a = data[index].a;
 }
 
-void GolTexturePalette::vfunc2(ColorRGBA* colors, s32 start, u32 num) {
+void GolTexturePalette::setEntries(ColorRGBA* colors, s32 start, u32 num) {
     ColorRGBA* src = (ColorRGBA*)colors;
     for (u32 i = 0; i < num; i++) {
         data[i + start].r = src[i].r;
@@ -61,7 +61,7 @@ void GolTexturePalette::vfunc2(ColorRGBA* colors, s32 start, u32 num) {
     }
 }
 
-void GolTexturePalette::vfunc1(u8* bytes, s32 start, u32 num) {
+void GolTexturePalette::getEntries(u8* bytes, s32 start, u32 num) {
     ColorRGBA* dst = (ColorRGBA*)bytes;
     for (u32 i = 0; i < num; i++) {
         dst[i].r = data[i + start].r;
@@ -71,7 +71,7 @@ void GolTexturePalette::vfunc1(u8* bytes, s32 start, u32 num) {
     }
 }
 
-void GolTexturePalette::func_80026D68() {
+void GolTexturePalette::free() {
     count = 0;
     if (data != NULL) {
         delete[] data;
@@ -79,14 +79,14 @@ void GolTexturePalette::func_80026D68() {
     }
 }
 
-void GolTexturePalette::func_80026DA0(GolSurfaceFormat* pf) {
+void GolTexturePalette::allocate(GolSurfaceFormat* pf) {
     if (data != NULL) {
-        func_80026D68();
+        free();
     }
     count = 1 << pf->bitDepth;
-    func_8004B3BC(D_80070B40);
+    Heap_PushId(gTexturePaletteHeapId);
     data = new ColorRGBA[count];
-    func_8004B390();
+    Heap_PopId();
     if (data == NULL) {
         __assert("", 0, 0, 0);
     }
@@ -99,7 +99,7 @@ void GolTexturePalette::func_80026DA0(GolSurfaceFormat* pf) {
 }
 
 GolTexturePalette::~GolTexturePalette() {
-    func_80026D68();
+    free();
 }
 
 GolTexturePalette::GolTexturePalette() {
@@ -107,10 +107,10 @@ GolTexturePalette::GolTexturePalette() {
     count = 0;
 }
 
-ColorRGBA* GolTexturePalette::func_80026EEC() {
+ColorRGBA* GolTexturePalette::getData() {
     return data;
 }
 
-s32 GolTexturePalette::func_80026EF8() {
+s32 GolTexturePalette::hasData() {
     return data != NULL;
 }

@@ -7,11 +7,11 @@
 extern "C" {
 #endif
 
-void func_800107C4(u16* a, u8* b);
-void func_800107E8(u8* src, u16* dst);
-void func_80010814(s32 n, u16* dst);
-s32 func_8001091C(u16* a0, u16* a1);
-s32 func_80010944(u16* s);
+void WStr_ToAscii(u16* a, u8* b);
+void WStr_FromAscii(u8* src, u16* dst);
+void WStr_FromInt(s32 n, u16* dst);
+s32 WStr_Equals(u16* a0, u16* a1);
+s32 WStr_Length(u16* s);
 
 #ifdef __cplusplus
 }

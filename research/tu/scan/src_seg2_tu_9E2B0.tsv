@@ -1,7 +1,7 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800D5ED0	func_800D5ED0	512					2	0		start
-800D60D0	func_800D60D0	8	1	1	shared _vt.12Unk_800B57B8	-	1	0		ro-no
-800D60D8	func_800D60D8	8	0	0	shared _vt.12Unk_800B57B8	-	1	0		no
-800D60E0	func_800D60E0	8	1	1	shared _vt.12Unk_800B57B8	-	1	0		ro-no
-800D60E8	func_800D60E8	96	0	0	shared _vt.12Unk_800B57B8	-	1	0		no
+800D5ED0	processEvents__9MenuInput	512					2	0		start
+800D60D0	updateAnalog__9MenuInputl	8	1	1	shared _vt.9MenuInput	-	1	0		ro-no
+800D60D8	func_800D60D8	8	0	0	shared _vt.9MenuInput	-	1	0		no
+800D60E0	clearState__9MenuInput	8	1	1	shared _vt.9MenuInput	-	1	0		ro-no
+800D60E8	reset__9MenuInput	96	0	0	shared _vt.9MenuInput	-	1	0		no
 800D6148	func_800D6148		0	0	-	-	0	0		no

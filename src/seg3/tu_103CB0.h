@@ -6,10 +6,10 @@
 
 extern "C" {
 // The title screen's turning angle, kept across screens.
-extern f32 D_80148290;
+extern f32 gTitleSceneAngle;
 // The view's forward and up directions before the scene's turn.
-extern const Vec3f D_8012B870;
-extern const Vec3f D_8012B87C;
+extern const Vec3f gTitleFlightDir;
+extern const Vec3f gTitleFlightUp;
 }
 
 #endif

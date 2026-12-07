@@ -1,23 +1,23 @@
 # src/main/tu_29290  us rom 29290-29B78  vram 80028690-80028F78  16 functions
 # rodata: 5 labels 800022F0-80002430
 # data: 1 labels 80070B80-80070B90
-# table _vt.12Unk_80002320 (tu_29290, 21 ptrs): _._12Unk_80002320  + elsewhere tu_40CC0:5 tu_43DD0:8 tu_46B40:1 tu_49630:6
-# table _vt.12Unk_800023D0 (tu_29290, 11 ptrs): _._12Unk_800023D0 func_80028D04 func_80028CFC func_80028CF4 func_80028690 func_80028DD8 func_80028D50  + elsewhere tu_109C0:3 tu_25690:1
-# table _vt.12Unk_800034F8 (tu_3A620, 12 ptrs): func_80028690 func_80028DD8 func_80028D50  + elsewhere tu_25690:1 tu_2A4A0:1 tu_3A620:7
+# table _vt.19GolTextureSetParser (tu_29290, 21 ptrs): _._19GolTextureSetParser  + elsewhere tu_40CC0:5 tu_43DD0:8 tu_46B40:1 tu_49630:6
+# table _vt.13GolTextureSet (tu_29290, 11 ptrs): _._13GolTextureSet clear__13GolTextureSet release__13GolTextureSet restore__13GolTextureSet load__13GolTextureSetP15GolRenderDevicePCcl loadFromSource__13GolTextureSetP15GolRenderDeviceP16GolTextureSourceUl setup__13GolTextureSetP15GolRenderDeviceUl  + elsewhere tu_109C0:3 tu_25690:1
+# table _vt.13N64TextureSet (tu_3A620, 12 ptrs): load__13GolTextureSetP15GolRenderDevicePCcl loadFromSource__13GolTextureSetP15GolRenderDeviceP16GolTextureSourceUl setup__13GolTextureSetP15GolRenderDeviceUl  + elsewhere tu_25690:1 tu_2A4A0:1 tu_3A620:7
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_80028690 | 80028690 | 0x3A8 | - | - | tbl:_vt.12Unk_800023D0 tbl:_vt.12Unk_800034F8 | func_80028A38 | libc tu_25690 tu_25B30 tu_40D10 tu_46B40 tu_4BF70 | 4: .tdb ||  | D_80070B80 | - | -
-no | func_80028A38 | 80028A38 | 0x2B0 | - | func_80028690 func_80028DD8 | tu_3A620:1 | - | - | 0 | -; shared 2 | - | -
-no | func_80028CE8 | 80028CE8 | 0xC | - | - | tu_10B520:1 | - | - | 0 | D_80070B80 | - | -
-no | func_80028CF4 | 80028CF4 | 0x8 | - | - | tbl:_vt.12Unk_800023D0 | - | - | 0 | - | - | -
-no | func_80028CFC | 80028CFC | 0x8 | - | - | tbl:_vt.12Unk_800023D0 | - | - | 0 | - | - | -
-no | func_80028D04 | 80028D04 | 0x4C | - | _._12Unk_800023D0 | tbl:_vt.12Unk_800023D0 tu_3A620:1 | - | tu_25690 tu_25B30 | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_80002320 da:shared D_80070B80 | func_80028D50 | 80028D50 | 0x88 | - | - | tbl:_vt.12Unk_800023D0 tbl:_vt.12Unk_800034F8 | - | tu_25690 tu_25B30 | 0 | - | - | -
-no | func_80028DD8 | 80028DD8 | 0xA4 | - | - | tbl:_vt.12Unk_800023D0 tbl:_vt.12Unk_800034F8 | func_80028A38 | tu_25B30 | 0 | D_80070B80 | - | -
-no | _._12Unk_800023D0 | 80028E7C | 0x48 | - | - | tbl:_vt.12Unk_800023D0 tu_3A620:1 | func_80028D04 | tu_25690 | 1 | - | - | -
-no | __12Unk_800023D0 | 80028EC4 | 0x44 | - | - | tu_3A620:1 | - | tu_25690 | 1 | - | - | -
-no | _._12Unk_80002320 | 80028F08 | 0x1C | - | - | tbl:_vt.12Unk_80002320 | - | tu_46B40 | 0 | - | - | 19: tu_10A650 tu_10B520 tu_10FA40 tu_11B40 tu_17910 tu_21010
-no | func_80028F24 | 80028F24 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_16970 tu_4A000 tu_E9AE0
-open ro:- da:- | func_80028F30 | 80028F30 | 0x28 | - | - | - | - | tu_25690 | 0 | - | - | 4: tu_10A650 tu_17910 tu_E8FD0 tu_E9AE0
-no | func_80028F58 | 80028F58 | 0xC | - | - | - | - | - | 0 | - | - | 11: tu_108960 tu_10A650 tu_10B520 tu_18120 tu_38440 tu_41CE0
-no | func_80028F64 | 80028F64 | 0xC | - | - | - | - | - | 0 | - | - | 17: player tu_108960 tu_10B520 tu_16970 tu_17440 tu_17910
-open ro:- da:- | func_80028F70 | 80028F70 | 0x8 | - | - | - | - | - | 0 | - | - | -
+START | load__13GolTextureSetP15GolRenderDevicePCcl | 80028690 | 0x3A8 | - | - | tbl:_vt.13GolTextureSet tbl:_vt.13N64TextureSet | loadImages__13GolTextureSet | libc tu_25690 tu_25B30 tu_40D10 tu_46B40 tu_4BF70 | 4: .tdb ||  | gTextureSetLoadImages | - | -
+no | loadImages__13GolTextureSet | 80028A38 | 0x2B0 | - | load__13GolTextureSetP15GolRenderDevicePCcl loadFromSource__13GolTextureSetP15GolRenderDeviceP16GolTextureSourceUl | tu_3A620:1 | - | - | 0 | -; shared 2 | - | -
+no | TextureSet_SetLoadImages | 80028CE8 | 0xC | - | - | tu_10B520:1 | - | - | 0 | gTextureSetLoadImages | - | -
+no | restore__13GolTextureSet | 80028CF4 | 0x8 | - | - | tbl:_vt.13GolTextureSet | - | - | 0 | - | - | -
+no | release__13GolTextureSet | 80028CFC | 0x8 | - | - | tbl:_vt.13GolTextureSet | - | - | 0 | - | - | -
+no | clear__13GolTextureSet | 80028D04 | 0x4C | - | _._13GolTextureSet | tbl:_vt.13GolTextureSet tu_3A620:1 | - | tu_25690 tu_25B30 | 0 | - | - | -
+ro-no ro:shared _vt.19GolTextureSetParser da:shared gTextureSetLoadImages | setup__13GolTextureSetP15GolRenderDeviceUl | 80028D50 | 0x88 | - | - | tbl:_vt.13GolTextureSet tbl:_vt.13N64TextureSet | - | tu_25690 tu_25B30 | 0 | - | - | -
+no | loadFromSource__13GolTextureSetP15GolRenderDeviceP16GolTextureSourceUl | 80028DD8 | 0xA4 | - | - | tbl:_vt.13GolTextureSet tbl:_vt.13N64TextureSet | loadImages__13GolTextureSet | tu_25B30 | 0 | gTextureSetLoadImages | - | -
+no | _._13GolTextureSet | 80028E7C | 0x48 | - | - | tbl:_vt.13GolTextureSet tu_3A620:1 | clear__13GolTextureSet | tu_25690 | 1 | - | - | -
+no | __13GolTextureSet | 80028EC4 | 0x44 | - | - | tu_3A620:1 | - | tu_25690 | 1 | - | - | -
+no | _._19GolTextureSetParser | 80028F08 | 0x1C | - | - | tbl:_vt.19GolTextureSetParser | - | tu_46B40 | 0 | - | - | 19: tu_10A650 tu_10B520 tu_10FA40 tu_11B40 tu_17910 tu_21010
+no | hasDevice__13GolTextureSet | 80028F24 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_16970 tu_4A000 tu_E9AE0
+open ro:- da:- | findTexture__13GolTextureSetPCc | 80028F30 | 0x28 | - | - | - | - | tu_25690 | 0 | - | - | 4: tu_10A650 tu_17910 tu_E8FD0 tu_E9AE0
+no | getCount__13GolTextureSet | 80028F58 | 0xC | - | - | - | - | - | 0 | - | - | 11: tu_108960 tu_10A650 tu_10B520 tu_18120 tu_38440 tu_41CE0
+no | getNext__13GolTextureSet | 80028F64 | 0xC | - | - | - | - | - | 0 | - | - | 17: player tu_108960 tu_10B520 tu_16970 tu_17440 tu_17910
+open ro:- da:- | setNext__13GolTextureSetP13GolTextureSet | 80028F70 | 0x8 | - | - | - | - | - | 0 | - | - | -

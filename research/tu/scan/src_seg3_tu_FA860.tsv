@@ -1,11 +1,11 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80132530	func_80132530	212					1	0		start
-80132604	func_80132604	92	0	0	shared _vt.12Unk_80129C10	-	0	0		no
-80132660	func_80132660	76	1	1	shared _vt.12Unk_80129C10	-	1	0		ro-no
-801326AC	func_801326AC	64	0	0	shared _vt.12Unk_80129C10	-	1	0		no
-801326EC	func_801326EC	276	0	0	shared _vt.12Unk_80129C10	-	1	0		no
-80132800	func_80132800	208	1	1	shared _vt.12Unk_80129C10	-	0	0		ro-no
-801328D0	func_801328D0	44	1	1	shared _vt.12Unk_80129C10	-	1	0		ro-no
-801328FC	__12Unk_80129C10	60	0	0	shared _vt.12Unk_80129C10	-	1	0		no
-80132938	func_80132938	12	0	0	shared _vt.12Unk_80129C10	-	0	0		no
-80132944	_._12Unk_80129C10		0	0	shared _vt.12Unk_80129C10	-	1	0		no
+80132530	begin__11CinemaSound	212					1	0		start
+80132604	update__11CinemaSound	92	0	0	shared _vt.11CinemaSound	-	0	0		no
+80132660	stop__11CinemaSound	76	1	1	shared _vt.11CinemaSound	-	1	0		ro-no
+801326AC	resetSound__11CinemaSound	64	0	0	shared _vt.11CinemaSound	-	1	0		no
+801326EC	parseSoundToken__11CinemaSoundP13GolFileParserP11CinemaScenel	276	0	0	shared _vt.11CinemaSound	-	1	0		no
+80132800	parseSound__11CinemaSoundP13GolFileParserP11CinemaScene	208	1	1	shared _vt.11CinemaSound	-	0	0		ro-no
+801328D0	initSound__11CinemaSound	44	1	1	shared _vt.11CinemaSound	-	1	0		ro-no
+801328FC	__11CinemaSound	60	0	0	shared _vt.11CinemaSound	-	1	0		no
+80132938	hasBank__11CinemaSound	12	0	0	shared _vt.11CinemaSound	-	0	0		no
+80132944	_._11CinemaSound		0	0	shared _vt.11CinemaSound	-	1	0		no

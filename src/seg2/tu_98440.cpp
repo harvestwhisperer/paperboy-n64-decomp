@@ -1,11 +1,11 @@
 #include "common.h"
-#include "types/unk_800B4A50.h"
+#include "types/message_entity.h"
 
-Unk_800B4A50::~Unk_800B4A50() {
+MessageEntity::~MessageEntity() {
 }
 
-Unk_800B4A50::Unk_800B4A50() {
+MessageEntity::MessageEntity() {
 }
 
-void Unk_800B4A50::vfunc20(Unk_800CB950 msg) {
+void MessageEntity::onMessage(DispatchMessage msg) {
 }

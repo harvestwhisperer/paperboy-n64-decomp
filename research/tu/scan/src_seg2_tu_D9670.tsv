@@ -1,11 +1,11 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80111290	func_80111290	12					0	0		start
-8011129C	func_8011129C	48	0	0	-	-	0	0		no
-801112CC	func_801112CC	12	0	0	-	-	0	0		no
-801112D8	func_801112D8	100	0	0	-	-	0	0		no
-8011133C	func_8011133C	44	0	0	-	-	0	0		no
-80111368	_._12Unk_801113AC	68	0	0	-	-	0	0		no
-801113AC	__12Unk_801113AC	64	0	0	-	-	0	0		no
-801113EC	func_801113EC__12Unk_8011141C	12	0	0	-	-	0	0		no
-801113F8	_._12Unk_8011141C	36	0	0	-	-	0	0		no
-8011141C	__12Unk_8011141C		0	0	-	-	0	0		no
+80111290	getHighBand__17CollisionGridLink	12					0	0		start
+8011129C	setHighBand__17CollisionGridLinkl	48	0	0	-	-	0	0		no
+801112CC	getLowBand__17CollisionGridLink	12	0	0	-	-	0	0		no
+801112D8	setLowBand__17CollisionGridLinkl	100	0	0	-	-	0	0		no
+8011133C	reset__17CollisionGridLink	44	0	0	-	-	0	0		no
+80111368	_._17CollisionGridLink	68	0	0	-	-	0	0		no
+801113AC	__17CollisionGridLink	64	0	0	-	-	0	0		no
+801113EC	clear__17CollisionGridNode	12	0	0	-	-	0	0		no
+801113F8	_._17CollisionGridNode	36	0	0	-	-	0	0		no
+8011141C	__17CollisionGridNode		0	0	-	-	0	0		no

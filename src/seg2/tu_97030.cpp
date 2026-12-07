@@ -1,24 +1,24 @@
-#pragma implementation "unk_800CFBA0.h"
+#pragma implementation "round_clock.h"
 #include "common.h"
 #include "types/game.h"
-#include "types/unk_800B4860.h"
-#include "types/unk_800B9300.h"
-#include "types/unk_800CFBA0.h"
-#include "types/unk_800D5E54.h"
-#include "types/unk_800F79A8.h"
+#include "types/level_table.h"
+#include "types/scripted_object.h"
+#include "types/round_clock.h"
+#include "types/input_router.h"
+#include "types/route.h"
 #include "src/seg2/tu_94AA0.h"
 #include "src/seg2/tu_967F0.h"
 #include "src/seg2/tu_97030.h"
 #include "src/seg2/tu_984C0.h"
 #include "src/seg2/tu_98F50.h"
 #include "src/seg2/tu_9D0B0.h"
-#include "types/unk_800B8730.h"
+#include "types/game_object_manager.h"
 #include "src/seg2/tu_BA380.h"
 #include "src/seg2/tu_C2F00.h"
 #include "src/seg2/tu_CA860.h"
 
 // The event's members, emitted at the end of the TU in reverse order.
-inline Unk_800CFC7C::Unk_800CFC7C() {
+inline TimedEvent::TimedEvent() {
     id = 0;
     time = 0;
     repeat = 0;
@@ -28,10 +28,10 @@ inline Unk_800CFC7C::Unk_800CFC7C() {
     arg = 0;
 }
 
-inline Unk_800CFC7C::~Unk_800CFC7C() {
+inline TimedEvent::~TimedEvent() {
 }
 
-inline void Unk_800CFC7C::func_800CFC24(Unk_800CFC7C* src) {
+inline void TimedEvent::copy(TimedEvent* src) {
     id = src->id;
     time = src->time;
     repeat = src->repeat;
@@ -42,8 +42,8 @@ inline void Unk_800CFC7C::func_800CFC24(Unk_800CFC7C* src) {
 
 
 // Fills the clock in for the current level: its time limit, the events all free.
-void Unk_800CFBA0::func_800CEC50() {
-    Unk_800CDEF0* level = D_80127330->levels[D_8006AB10->unkE4];
+void RoundClock::reset() {
+    LevelInfo* level = gLevelTable->levels[gGameSubContext->unkE4];
     s32 t = level->func_800CDE04();
     s32 i;
 
@@ -76,40 +76,40 @@ void Unk_800CFBA0::func_800CEC50() {
     unk54 = 0;
     rate = 1.0f;
     for (i = 0; i < 0x100; i++) {
-        func_800CF9CC(&events[i]);
+        freeEvent(&events[i]);
     }
 }
 
 // Ends the round: keeps the level's best grade, and has the player react to it.
 #ifdef NON_MATCHING
-void Unk_800CFBA0::func_800CED50()  {  // differs: the subtraction is scheduled before the func_800F6ED0 call
-    GameSubContext* sub = D_8006AB10;
-    Unk_800CAFA0* entry;
-    Unk_800BA688* player;
-    Unk_800F79A8* o;
+void RoundClock::endRound()  {  // differs: the subtraction is scheduled before the getThreshold call
+    GameSubContext* sub = gGameSubContext;
+    LevelRecord* entry;
+    Player* player;
+    Route* o;
     s32 grade;
     s32 n;
     s32 total;
 
-    func_800CF5B8();
-    grade = D_80127330->func_800CD8A8();
+    onRoundEnd();
+    grade = gLevelTable->updateGrade();
     entry = &sub->unk98[sub->unkE4];
     if ((s32)entry->unk140 < grade) {
         entry->unk140 = grade;
     }
-    player = D_80128FD8;
-    player->vfunc44(0xE0);
+    player = gPlayer;
+    player->playSound(0xE0);
     switch (grade) {
         case 0:
-            if (D_80127330->func_800CCD18() == 0) {
-                o = D_80128720;
-                n = o->func_800F77A0();
+            if (gLevelTable->isGoalMet() == 0) {
+                o = gRoute;
+                n = o->getCount();
                 if (n > 0) {
-                    o->func_800F6A30();
+                    o->updateStats();
                     total = o->subscribers;
                     if (n != total) {
-                        o->func_800F6A30();
-                        if (total - o->delivered <= (u8)o->func_800F6ED0(0)) {
+                        o->updateStats();
+                        if (total - o->delivered <= (u8)o->getThreshold(0)) {
                             player->func_80105F10(0x64);
                         } else {
                             player->func_80105F10(0);
@@ -134,23 +134,23 @@ void Unk_800CFBA0::func_800CED50()  {  // differs: the subtraction is scheduled 
             player->func_80105F10(0x64);
             break;
         default:
-            D_80128FD8->func_80105F10(0x64);
+            gPlayer->func_80105F10(0x64);
             break;
     }
     func_800CF644();
 }
 #else
-INCLUDE_ASM("src/seg2/tu_97030", func_800CED50);
+INCLUDE_ASM("src/seg2/tu_97030", endRound__10RoundClock);
 #endif
 
 // Advances the clock by `ms` (a sixth of it while slowed), counts the time left down (warning
 // sounds at 30 s and the last 6 s), ends the round when the time is up, fires the due events.
-void Unk_800CFBA0::func_800CEEFC(u32 ms) {
+void RoundClock::update(u32 ms) {
     s32 before;
 
     if (slow) {
         if (!(ms < slowLeft)) {
-            func_800CF9E8();
+            endSlowTime();
         } else {
             slowLeft -= ms;
         }
@@ -163,7 +163,7 @@ void Unk_800CFBA0::func_800CEEFC(u32 ms) {
     before = left;
     clock += ms;
     left = limit - elapsed / 1000;
-    GameSubContext* sub = D_8006AB10;
+    GameSubContext* sub = gGameSubContext;
     if (left > 0) {
         shown = left;
     } else if (left == 0 && shown == 1) {
@@ -171,8 +171,8 @@ void Unk_800CFBA0::func_800CEEFC(u32 ms) {
     }
     if (sub->unkC8 != 0) {
         s32 r = FALSE;
-        if (((Unk_800CDEF0*)D_8006AB10->unk5DC)->unk24 == 7) {
-            r = D_80127330->func_800CCD18() != 0;
+        if (((LevelInfo*)gGameSubContext->unk5DC)->unk24 == 7) {
+            r = gLevelTable->isGoalMet() != 0;
         }
         unk18 = r ? 9 : 4;
         if (left < -unk18) {
@@ -180,37 +180,37 @@ void Unk_800CFBA0::func_800CEEFC(u32 ms) {
             running = 0;
         } else if (unk30) {
             if (left < 0x1F && before >= 0x1F) {
-                func_800CF604();
+                warnThirtySeconds();
             }
             if ((u32)(left - 1) < 6 && left < before) {
-                func_800CF5C8();
+                warnLastSeconds();
             }
             if (running) {
                 s32 end = FALSE;
-                if (left <= 0 || D_80127330->func_800CCD18() != 0 ||
-                    (D_8006AB10->unk168 != 0 && clock > 30000)) {
+                if (left <= 0 || gLevelTable->isGoalMet() != 0 ||
+                    (gGameSubContext->unk168 != 0 && clock > 30000)) {
                     end = TRUE;
                 }
                 if (end) {
-                    func_800CED50();
+                    endRound();
                 }
             }
         }
     } else if (running) {
-        if (D_80127330->func_800CCD18() != 0) {
-            func_800CED50();
+        if (gLevelTable->isGoalMet() != 0) {
+            endRound();
             left = 0;
         }
     } else if (left < -unk18) {
         unk38 = 0;
         running = 0;
     }
-    func_800CF778(ms);
+    fireDueEvents(ms);
 }
 
 // Measures the frame rate over the last 15 frames.
 #ifdef NON_MATCHING
-void Unk_800CFBA0::func_800CF190()  {  // differs: the table address is loaded earlier
+void RoundClock::updateFrameRate()  {  // differs: the table address is loaded earlier
     u32 now;
     s32 sum;
     u32 i;
@@ -218,16 +218,16 @@ void Unk_800CFBA0::func_800CF190()  {  // differs: the table address is loaded e
 
     frames++;
     now = osGetTime() * 64 / 3000;
-    D_801274EC[D_801274D8 % 15] = now - D_801274DC;
-    D_801274D8 = (D_801274D8 + 1) % 15;
+    gFrameTimes[gFrameTimeIndex % 15] = now - gLastFrameTime;
+    gFrameTimeIndex = (gFrameTimeIndex + 1) % 15;
     sum = 0;
-    p = D_801274EC;
+    p = gFrameTimes;
     for (i = 0; i < 15; i++) {
         sum += *p++;
     }
     fps = 15000000.0f / sum;
     rate = fps / 30.0f;
-    D_801274DC = now;
+    gLastFrameTime = now;
     if (rate < 0.5f) {
         rate = 0.5f;
     } else if (rate > 1.5f) {
@@ -235,12 +235,12 @@ void Unk_800CFBA0::func_800CF190()  {  // differs: the table address is loaded e
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_97030", func_800CF190);
+INCLUDE_ASM("src/seg2/tu_97030", updateFrameRate__10RoundClock);
 #endif
 
 // The queued event `id`, or NULL.
-static inline Unk_800CFC7C* findEvent(Unk_800CFBA0* clock, s32 id) {
-    Unk_800CFC7C* e;
+static inline TimedEvent* findEvent(RoundClock* clock, s32 id) {
+    TimedEvent* e;
 
     for (e = clock->active; e != NULL; e = e->next) {
         if (e->id == id) {
@@ -251,8 +251,8 @@ static inline Unk_800CFC7C* findEvent(Unk_800CFBA0* clock, s32 id) {
 }
 
 // Takes an unused event, or NULL.
-static inline Unk_800CFC7C* allocEvent(Unk_800CFBA0* clock) {
-    Unk_800CFC7C* e = clock->free;
+static inline TimedEvent* allocEvent(RoundClock* clock) {
+    TimedEvent* e = clock->free;
     if (e != NULL) {
         clock->free = e->next;
     }
@@ -260,13 +260,13 @@ static inline Unk_800CFC7C* allocEvent(Unk_800CFBA0* clock) {
 }
 
 // Queues a copy of `ev` (its time relative to now) under a new id, given back in ev->id.
-static inline void queueEvent(Unk_800CFBA0* clock, Unk_800CFC7C* ev) {
-    Unk_800CFC7C* n;
-    Unk_800CFC7C* prev;
-    Unk_800CFC7C* cur;
+static inline void queueEvent(RoundClock* clock, TimedEvent* ev) {
+    TimedEvent* n;
+    TimedEvent* prev;
+    TimedEvent* cur;
 
-    clock->func_800CF850(ev);
-    n = allocEvent(clock);
+    clock->cancel(ev);
+    n = ::allocEvent(clock);
     if (n != NULL) {
         n->id = ev->id = ++clock->lastId;
         n->time = ev->time + clock->clock;
@@ -288,59 +288,59 @@ static inline void queueEvent(Unk_800CFBA0* clock, Unk_800CFC7C* ev) {
 }
 
 // Moves the queued event ev->id to ev->time (relative to when it was queued) plus `delay`.
-void Unk_800CFBA0::func_800CF2D0(Unk_800CFC7C* ev, s32 delay) {
-    Unk_800CFC7C* e = findEvent(this, ev->id);
+void RoundClock::reschedule(TimedEvent* ev, s32 delay) {
+    TimedEvent* e = ::findEvent(this, ev->id);
 
     if (e != NULL) {
-        Unk_800CFC7C tmp;
-        tmp.func_800CFC24(e);
+        TimedEvent tmp;
+        tmp.copy(e);
         tmp.time = ev->time - (clock - tmp.time) + delay;
-        func_800CF710(e);
+        unqueue(e);
         queueEvent(this, &tmp);
         ev->id = tmp.id;
     }
 }
 
-u32 func_800CF464(void) {
+u32 SpanTimer_Now(void) {
     return osGetTime();
 }
 
-void func_800CF484(void) {
-    D_801274E8 = 0xFFFFFFFF;
+void SpanTimer_Invalidate(void) {
+    gSpanTimerCount = 0xFFFFFFFF;
 }
 
 // The mean of the timed spans.
-u32 func_800CF494(void) {
-    return D_801274E0 / D_801274E8;
+u32 SpanTimer_GetMean(void) {
+    return gSpanTimerTotal / gSpanTimerCount;
 }
 
 // Ends a timed span.
 #ifdef NON_MATCHING
-void func_800CF4C0(void)  {  // differs: two adds in the other order
-    D_801274E4 += func_800CF464();
-    D_801274E8 += 1;
-    D_801274E0 += D_801274E4;
+void SpanTimer_End(void)  {  // differs: two adds in the other order
+    gSpanTimerCurrent += SpanTimer_Now();
+    gSpanTimerCount += 1;
+    gSpanTimerTotal += gSpanTimerCurrent;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_97030", func_800CF4C0);
+INCLUDE_ASM("src/seg2/tu_97030", SpanTimer_End);
 #endif
 
 // Starts a timed span.
-void func_800CF510(void) {
-    D_801274E4 = -func_800CF464();
+void SpanTimer_Start(void) {
+    gSpanTimerCurrent = -SpanTimer_Now();
 }
 
-void func_800CF53C(void) {
-    D_801274E8 = 0;
-    D_801274E0 = 0;
-    D_801274E4 = 0;
+void SpanTimer_Reset(void) {
+    gSpanTimerCount = 0;
+    gSpanTimerTotal = 0;
+    gSpanTimerCurrent = 0;
 }
 
 // Adds `seconds` to the time limit while the round runs.
-void Unk_800CFBA0::func_800CF558(s32 seconds) {
+void RoundClock::addSecondsWhileRunning(s32 seconds) {
     s32 ok = FALSE;
 
-    if (left > 0 && D_8006AB10->unk18 == 0) {
+    if (left > 0 && gGameSubContext->unk18 == 0) {
         ok = running != 0;
     }
     if (ok) {
@@ -349,52 +349,52 @@ void Unk_800CFBA0::func_800CF558(s32 seconds) {
     }
 }
 
-void Unk_800CFBA0::func_800CF5B8() {
+void RoundClock::onRoundEnd() {
 }
 
-void Unk_800CFBA0::func_800CF5C0() {
+void RoundClock::func_800CF5C0() {
 }
 
-void Unk_800CFBA0::func_800CF5C8() {
-    D_80128FD8->vfunc44(0xA1);
+void RoundClock::warnLastSeconds() {
+    gPlayer->playSound(0xA1);
 }
 
-void Unk_800CFBA0::func_800CF5FC() {
+void RoundClock::func_800CF5FC() {
 }
 
-void Unk_800CFBA0::func_800CF604() {
-    D_80128FD8->vfunc44(0xD8);
+void RoundClock::warnThirtySeconds() {
+    gPlayer->playSound(0xD8);
 }
 
-void Unk_800CFBA0::func_800CF638() {
+void RoundClock::stop() {
     running = 0;
     unk38 = 0;
 }
 
 // Stops the clock: the limit becomes the time taken.
-void Unk_800CFBA0::func_800CF644(Unk_800B1938* unused) {
+void RoundClock::func_800CF644(GameSession* unused) {
     if (running) {
         running = 0;
         slow = 0;
         slowLeft = 0;
         unk38 = 1;
         limit = elapsed / 1000;
-        D_801286E0->func_800EB708();
-        D_80128FD8->vfunc42();
-        D_801286E0->func_800F362C(0x36);
-        D_8012765C->func_800D0B70(6);
-        D_8012765C->func_800D0338(5.0f);
+        gGameObjectManager->endSlowMotion();
+        gPlayer->unfreeze();
+        gGameObjectManager->broadcast(0x36);
+        gChaseCamera->applyZoomPreset(6);
+        gChaseCamera->setBlendRate(5.0f);
     }
-    D_80127700->func_800D5ABC();
+    gInputRouter->checkRumblePaks();
 }
 
-void Unk_800CFBA0::func_800CF708() {
+void RoundClock::release() {
 }
 
 // Takes `e` off the queue into the unused events.
-void Unk_800CFBA0::func_800CF710(Unk_800CFC7C* e) {
-    Unk_800CFC7C* prev;
-    Unk_800CFC7C* cur;
+void RoundClock::unqueue(TimedEvent* e) {
+    TimedEvent* prev;
+    TimedEvent* cur;
 
     if (e != NULL && active != NULL) {
         prev = NULL;
@@ -416,13 +416,13 @@ void Unk_800CFBA0::func_800CF710(Unk_800CFC7C* e) {
 
 // Fires the events that are due, requeueing the repeating ones.
 #ifdef NON_MATCHING
-void Unk_800CFBA0::func_800CF778(u32 ms)  {  // differs: registers differ in the requeue loop
-    Unk_800CFC7C* e;
-    Unk_800CFC7C* prev;
-    Unk_800CFC7C* cur;
+void RoundClock::fireDueEvents(u32 ms)  {  // differs: registers differ in the requeue loop
+    TimedEvent* e;
+    TimedEvent* prev;
+    TimedEvent* cur;
 
     while (1) {
-        Unk_800CFC7C* head = active;
+        TimedEvent* head = active;
         if (head == NULL || head->time > clock) {
             break;
         }
@@ -447,35 +447,35 @@ void Unk_800CFBA0::func_800CF778(u32 ms)  {  // differs: registers differ in the
                 prev->next = e;
             }
         }
-        e->arg->func_800FB8D0(e->kind);
+        e->arg->handleEvent(e->kind);
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_97030", func_800CF778);
+INCLUDE_ASM("src/seg2/tu_97030", fireDueEvents__10RoundClockUl);
 #endif
 
 // Cancels the queued event ev->id.
-void Unk_800CFBA0::func_800CF850(Unk_800CFC7C* ev) {
-    Unk_800CFC7C* e = findEvent(this, ev->id);
+void RoundClock::cancel(TimedEvent* ev) {
+    TimedEvent* e = ::findEvent(this, ev->id);
 
     if (e != NULL) {
-        func_800CF710(e);
+        unqueue(e);
     }
 }
 
-Unk_800CFC7C* Unk_800CFBA0::func_800CF8A8(s32 id) {
-    return findEvent(this, id);
+TimedEvent* RoundClock::findEvent(s32 id) {
+    return ::findEvent(this, id);
 }
 
-void Unk_800CFBA0::func_800CF8DC(Unk_800CFC7C* ev) {
+void RoundClock::queue(TimedEvent* ev) {
     queueEvent(this, ev);
 }
 
-Unk_800CFC7C* Unk_800CFBA0::func_800CF9B0() {
-    return allocEvent(this);
+TimedEvent* RoundClock::allocEvent() {
+    return ::allocEvent(this);
 }
 
-void Unk_800CFBA0::func_800CF9CC(Unk_800CFC7C* e) {
+void RoundClock::freeEvent(TimedEvent* e) {
     if (e != NULL) {
         e->next = free;
         free = e;
@@ -483,65 +483,65 @@ void Unk_800CFBA0::func_800CF9CC(Unk_800CFC7C* e) {
 }
 
 // Ends the slow time.
-void Unk_800CFBA0::func_800CF9E8() {
+void RoundClock::endSlowTime() {
     slow = 0;
     slowLeft = 0;
-    D_801286E0->func_800EB708();
+    gGameObjectManager->endSlowMotion();
 }
 
 // Slows the time for `ms` more.
-void Unk_800CFBA0::func_800CFA14(u32 ms) {
+void RoundClock::startSlowTime(u32 ms) {
     slow = 1;
     slowLeft += ms;
-    D_801286E0->func_800EB710(ms);
+    gGameObjectManager->slowAll(ms);
 }
 
 // Adds `seconds` to the time limit.
-void Unk_800CFBA0::func_800CFA4C(s32 seconds) {
+void RoundClock::addSeconds(s32 seconds) {
     s32 l = left + seconds;
     limit += seconds;
     left = l;
     shown = l;
 }
 
-// Unless GameSubContext::unk10 is set, adds D_80127490 seconds per D_80128720 subscriber.
-void Unk_800CFBA0::func_800CFA6C() {
-    if (D_8006AB10->unk10 == 0) {
-        Unk_800F79A8* o = D_80128720;
-        o->func_800F6A30();
-        limit += D_80127490 * o->subscribers;
+// Unless GameSubContext::unk10 is set, adds gSecondsPerSubscriber seconds per gRoute subscriber.
+void RoundClock::addSubscriberTime() {
+    if (gGameSubContext->unk10 == 0) {
+        Route* o = gRoute;
+        o->updateStats();
+        limit += gSecondsPerSubscriber * o->subscribers;
     }
     left = limit;
     shown = limit;
 }
 
 #ifdef NON_MATCHING
-void Unk_800CFBA0::func_800CFAE4(s32 on)  {  // differs: D_8006AB10 is loaded before D_80127700
-    GameSubContext* sub = D_8006AB10;
-    Unk_800D5E54* t = D_80127700;
+void RoundClock::setPaused(s32 on)  {  // differs: gGameSubContext is loaded before gInputRouter
+    GameSubContext* sub = gGameSubContext;
+    InputRouter* t = gInputRouter;
 
     sub->unk5CC = on;
     if (on) {
-        t->func_800D5BD4(0);
-        t->func_800D5ABC();
+        t->pauseRumble(0);
+        t->checkRumblePaks();
     } else {
-        t->func_800D5B20(0);
+        t->resumeRumble(0);
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_97030", func_800CFAE4);
+INCLUDE_ASM("src/seg2/tu_97030", setPaused__10RoundClockl);
 #endif
 
-s32 Unk_800CFBA0::func_800CFB3C() {
-    return D_8006AB10->unk5CC;
+s32 RoundClock::isPaused() {
+    return gGameSubContext->unk5CC;
 }
 
-Unk_800CFBA0::~Unk_800CFBA0() {
-    D_801274D0 = NULL;
+RoundClock::~RoundClock() {
+    gRoundClock = NULL;
 }
 
-Unk_800CFBA0::Unk_800CFBA0()
+RoundClock::RoundClock()
     : unk4(0x96), slow(0), slowLeft(0), dt(0), dtSeconds(0), clock(0), unk40(0), frames(0), fps(0),
       rate(1.0f) {
-    D_801274D0 = this;
+    gRoundClock = this;
 }

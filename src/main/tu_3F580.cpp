@@ -1,39 +1,39 @@
 #include "common.h"
 #include "types/audio.h"
 
-INCLUDE_RODATA("src/main/tu_3F580", _vt.12Unk_80004090);
+INCLUDE_RODATA("src/main/tu_3F580", _vt.14MusSoundSource);
 
-Unk_80004100* Unk_80004090::vfunc4() {
+MusSoundBank* MusSoundSource::getBank() {
     return this->bank;
 }
 
 // Recomputes the source for the listeners and passes the result to the voice.
-void Unk_80004090::vfunc6(Unk_8003C700* listeners) {
-    this->Unk_80003CE8::vfunc6(listeners);
-    this->voice.vfunc4(this->outVolume);
-    this->voice.vfunc5(this->outPan);
-    this->voice.vfunc6(this->outPitch);
+void MusSoundSource::update(SoundListener* listeners) {
+    this->SoundSource::update(listeners);
+    this->voice.setVolume(this->outVolume);
+    this->voice.setPan(this->outPan);
+    this->voice.setPitch(this->outPitch);
 }
 
-s32 Unk_80004090::vfunc3() {
-    return this->voice.vfunc3();
+s32 MusSoundSource::isPlaying() {
+    return this->voice.isPlaying();
 }
 
-void Unk_80004090::vfunc2() {
-    this->voice.vfunc2();
+void MusSoundSource::stop() {
+    this->voice.stop();
 }
 
-void Unk_80004090::vfunc1(s32 loop) {
-    this->voice.vfunc4(0.0f);
-    this->voice.vfunc1(loop);
+void MusSoundSource::start(s32 loop) {
+    this->voice.setVolume(0.0f);
+    this->voice.start(loop);
 }
 
-void Unk_80004090::func_8003EA5C() {
-    this->voice.func_8003FF80();
+void MusSoundSource::releaseVoice() {
+    this->voice.release();
 }
 
 // Resets the source and takes the voice for an effect.
-void Unk_80004090::func_8003EA78(s32 effect) {
+void MusSoundSource::init(s32 effect) {
     this->outPan = 0.0f;
     this->pos.x = 0.0f;
     this->pos.y = 0.0f;
@@ -47,47 +47,47 @@ void Unk_80004090::func_8003EA78(s32 effect) {
     this->outPitch = 1.0f;
     this->minDist2 = 8.0f;
     this->maxDist2 = 1024.0f;
-    this->voice.func_8003FFC8(effect);
+    this->voice.init(effect);
 }
 
-Unk_80004090::~Unk_80004090() {
-    this->func_8003EA5C();
+MusSoundSource::~MusSoundSource() {
+    this->releaseVoice();
 }
 
-Unk_80004090::Unk_80004090() {
+MusSoundSource::MusSoundSource() {
     this->bank = NULL;
     this->next = NULL;
 }
 
-void Unk_80004090::func_8003EB78() {
-    this->voice.func_8003FB9C();
+void MusSoundSource::resume() {
+    this->voice.resume();
 }
 
-void Unk_80004090::func_8003EB94() {
-    this->voice.func_8003FBD8();
+void MusSoundSource::pause() {
+    this->voice.pause();
 }
 
-void Unk_80004090::func_8003EBB0() {
-    this->voice.func_8003FC3C();
+void MusSoundSource::poll() {
+    this->voice.poll();
 }
 
-void Unk_80004090::vfunc5(s32 priority) {
-    this->voice.vfunc7(priority);
+void MusSoundSource::setPriority(s32 priority) {
+    this->voice.setPriority(priority);
 }
 
-s32 Unk_80004090::func_8003EBE8() {
+s32 MusSoundSource::isInUse() {
     return this->voice.flags & 1;
 }
 
-void Unk_80004090::func_8003EBF4(Unk_80004100* bank) {
+void MusSoundSource::setBank(MusSoundBank* bank) {
     this->bank = bank;
     this->voice.bank = bank;
 }
 
-void Unk_80004090::func_8003EC00(Unk_80004090* next) {
+void MusSoundSource::setNext(MusSoundSource* next) {
     this->next = next;
 }
 
-Unk_80004090* Unk_80004090::func_8003EC08() {
+MusSoundSource* MusSoundSource::getNext() {
     return this->next;
 }

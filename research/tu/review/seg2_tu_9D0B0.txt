@@ -2,27 +2,27 @@
 # rodata: 9 labels 800B5700-800B5730
 # data: 7 labels 801276A0-80127710
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_800D4CD0 | 800D4CD0 | 0xD0 | - | - | tu_86D20:1 | - | - | 0 | -; shared 1 | - | -
-open ro:- da:- | func_800D4DA0 | 800D4DA0 | 0xB4 | - | func_800D5668 func_800D5A30 | tu_C2F00:1 | - | - | 0 | -; shared 1 | - | -
-no | func_800D4E54 | 800D4E54 | 0x3D0 | - | func_800D5224 | - | - | tu_41CE0 | 1 | D_80127704 D_80127708 | - | -
-no | func_800D5224 | 800D5224 | 0x134 | - | - | tu_85BC0:1 | func_800D4E54 func_800D5914 | - | 0 | - | - | -
-no | func_800D5358 | 800D5358 | 0x310 | - | func_800D5668 | - | - | - | 7 | - | - | -
-no | func_800D5668 | 800D5668 | 0xF8 | - | - | tu_85BC0:1 | func_800D4DA0 func_800D5358 | - | 0 | - | - | -
-open+ ro:ok da:- | func_800D5760 | 800D5760 | 0x124 | - | func_800D5914 func_800D5A30 | - | - | tu_41CE0 | 0 | - | - | -
-no | func_800D5884 | 800D5884 | 0x50 | - | - | tu_89500:2 tu_89D80:2 | - | - | 1 | - | - | -
-no | func_800D58D4 | 800D58D4 | 0x40 | - | - | - | - | - | 0 | - | - | -
-no | func_800D5914 | 800D5914 | 0x10C | - | func_800D5224 | tu_85BC0:2 tu_86D20:1 tu_A2C70:5 tu_B2220:4 | func_800D5760 | - | 0 | - | - | -
-open ro:- da:- | func_800D5A20 | 800D5A20 | 0x10 | - | - | tu_86D20:1 | - | - | 0 | - | - | -
-open ro:- da:- | func_800D5A30 | 800D5A30 | 0x64 | - | - | tu_86D20:1 | func_800D4DA0 func_800D5760 | - | 0 | - | - | -
+START | init__11InputRouter | 800D4CD0 | 0xD0 | - | - | tu_86D20:1 | - | - | 0 | -; shared 1 | - | -
+open ro:- da:- | stopRumble__11InputRouterl | 800D4DA0 | 0xB4 | - | update__11InputRouterl unbindAll__11InputRouter | tu_C2F00:1 | - | - | 0 | -; shared 1 | - | -
+no | stickToEvents__11InputRouterP12InputHandlerP16ControllerDevice | 800D4E54 | 0x3D0 | - | processEvents__11InputRouter | - | - | tu_41CE0 | 1 | gLastStickX gLastStickY | - | -
+no | processEvents__11InputRouter | 800D5224 | 0x134 | - | - | tu_85BC0:1 | stickToEvents__11InputRouterP12InputHandlerP16ControllerDevice setMode__11InputRouterl | - | 0 | - | - | -
+no | calcAxes__11InputRouterl | 800D5358 | 0x310 | - | update__11InputRouterl | - | - | - | 7 | - | - | -
+no | update__11InputRouterl | 800D5668 | 0xF8 | - | - | tu_85BC0:1 | stopRumble__11InputRouterl calcAxes__11InputRouterl | - | 0 | - | - | -
+open+ ro:ok da:- | bind__11InputRouterll | 800D5760 | 0x124 | - | setMode__11InputRouterl unbindAll__11InputRouter | - | - | tu_41CE0 | 0 | - | - | -
+no | setDeadZone__11InputRouterf | 800D5884 | 0x50 | - | - | tu_89500:2 tu_89D80:2 | - | - | 1 | - | - | -
+no | Input_FindCode | 800D58D4 | 0x40 | - | - | - | - | - | 0 | - | - | -
+no | setMode__11InputRouterl | 800D5914 | 0x10C | - | processEvents__11InputRouter | tu_85BC0:2 tu_86D20:1 tu_A2C70:5 tu_B2220:4 | bind__11InputRouterll | - | 0 | - | - | -
+open ro:- da:- | setHandler__11InputRouterlP12InputHandler | 800D5A20 | 0x10 | - | - | tu_86D20:1 | - | - | 0 | - | - | -
+open ro:- da:- | unbindAll__11InputRouter | 800D5A30 | 0x64 | - | - | tu_86D20:1 | stopRumble__11InputRouterl bind__11InputRouterll | - | 0 | - | - | -
 no | func_800D5A94 | 800D5A94 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | func_800D5A9C | 800D5A9C | 0x20 | - | - | tu_A2C70:1 | - | tu_9E530 | 0 | - | - | -
-no | func_800D5ABC | 800D5ABC | 0x64 | - | - | tu_97030:2 | - | - | 0 | - | - | -
-open ro:- da:- | func_800D5B20 | 800D5B20 | 0xB4 | - | - | tu_97030:1 | - | - | 0 | - | - | -
-no | func_800D5BD4 | 800D5BD4 | 0xA0 | - | - | tu_97030:1 | - | - | 0 | - | - | -
-no | func_800D5C74 | 800D5C74 | 0xC8 | - | - | tu_C2F00:1 | - | - | 0 | -; shared 1 | - | -
-no | func_800D5D3C | 800D5D3C | 0x7C | - | - | tu_103CB0:1 tu_AC440:4 | - | - | 0 | -; shared 1 | - | -
-no | func_800D5DB8 | 800D5DB8 | 0x4C | - | - | tu_85BC0:2 | - | tu_41770 | 0 | - | - | -
-no | _._12Unk_800D5E54 | 800D5E04 | 0x50 | - | - | tu_86D20:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
-no | __12Unk_800D5E54 | 800D5E54 | 0x3C | - | - | tu_86D20:1 | - | - | 0 | -; shared 1 | - | -
-open ro:- da:- | _._17Unk_800D5E54_Port | 800D5E90 | 0x24 | - | - | - | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
-no | __17Unk_800D5E54_Port | 800D5EB4 | 0x14 | - | - | - | - | - | 0 | - | - | 3: tu_21F80 tu_4DF80 tu_F5430
+no | replayPlayerInput__11InputRouter | 800D5A9C | 0x20 | - | - | tu_A2C70:1 | - | tu_9E530 | 0 | - | - | -
+no | checkRumblePaks__11InputRouter | 800D5ABC | 0x64 | - | - | tu_97030:2 | - | - | 0 | - | - | -
+open ro:- da:- | resumeRumble__11InputRouterl | 800D5B20 | 0xB4 | - | - | tu_97030:1 | - | - | 0 | - | - | -
+no | pauseRumble__11InputRouterl | 800D5BD4 | 0xA0 | - | - | tu_97030:1 | - | - | 0 | - | - | -
+no | startRumble__11InputRouterllf | 800D5C74 | 0xC8 | - | - | tu_C2F00:1 | - | - | 0 | -; shared 1 | - | -
+no | hasRumblePak__11InputRouter | 800D5D3C | 0x7C | - | - | tu_103CB0:1 tu_AC440:4 | - | - | 0 | -; shared 1 | - | -
+no | clearQueues__11InputRouter | 800D5DB8 | 0x4C | - | - | tu_85BC0:2 | - | tu_41770 | 0 | - | - | -
+no | _._11InputRouter | 800D5E04 | 0x50 | - | - | tu_86D20:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
+no | __11InputRouter | 800D5E54 | 0x3C | - | - | tu_86D20:1 | - | - | 0 | -; shared 1 | - | -
+open ro:- da:- | _._16InputRouter_Port | 800D5E90 | 0x24 | - | - | - | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
+no | __16InputRouter_Port | 800D5EB4 | 0x14 | - | - | - | - | - | 0 | - | - | 3: tu_21F80 tu_4DF80 tu_F5430

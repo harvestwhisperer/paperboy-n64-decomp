@@ -1,36 +1,36 @@
 #include "common.h"
-#include "types/unk_800BB930.h"
-#include "types/unk_800B9300.h"
-#include "types/unk_80113994.h"
+#include "types/wander_motion.h"
+#include "types/scripted_object.h"
+#include "types/region.h"
 
 #ifdef NON_MATCHING
 // Takes the orientation, speed (key 0x32), height (key 0x28), rate (key 0x33) and the centre:
 // the object's sphere `unk10C` (0 for -1) and its radius, else its home position, radius 20.
-void Unk_800BB930::vfunc3() {  // differs: unverified draft
+void WanderMotion::begin() {  // differs: unverified draft
     Vec3f dir;
-    Unk_80113994* sphere;
+    Region* sphere;
     s32 index;
 
-    obj->vfunc30(&dir, &up);
-    speed = obj->func_80100FF0(0x32);
+    obj->getOrientation(&dir, &up);
+    speed = obj->getVar(0x32);
     unk1C = 0;
-    if (!obj->func_80101078(0x28)) {
+    if (!obj->hasVar(0x28)) {
         height = 0.0f;
     } else {
-        height = obj->func_80100FF0(0x28);
+        height = obj->getVar(0x28);
     }
-    if (obj->func_80101078(0x33)) {
-        rate = obj->func_80100FF0(0x33) * 0.19634955f;
+    if (obj->hasVar(0x33)) {
+        rate = obj->getVar(0x33) * 0.19634955f;
     } else {
         rate = 6.2831855f;
     }
-    if (obj->func_800F9ECC()) {
+    if (obj->getRegionCount()) {
         index = obj->unk10C;
         if (index == -1) {
             index = 0;
         }
-        obj->func_800F9550(index)->func_801137C0(&center);
-        radius = obj->func_800F9550(index)->radius;
+        obj->getRegion(index)->getWorldPos(&center);
+        radius = obj->getRegion(index)->radius;
     } else {
         center = obj->offset;
         radius = 20.0f;
@@ -39,25 +39,25 @@ void Unk_800BB930::vfunc3() {  // differs: unverified draft
     side.y = dir.z * up.x - dir.x * up.z;
     side.z = dir.x * up.y - dir.y * up.x;
     unk2C = 0;
-    probe.func_800EFE30();
+    probe.reset();
 }
 #else
-INCLUDE_ASM("src/seg2/tu_D7A70", func_8010F690);
+INCLUDE_ASM("src/seg2/tu_D7A70", begin__12WanderMotion);
 #endif
 
-INCLUDE_RODATA("src/seg2/tu_D7A70", D_800BB8EC);
+INCLUDE_RODATA("src/seg2/tu_D7A70", sWanderMotionUp);
 
-INCLUDE_ASM("src/seg2/tu_D7A70", func_8010F880);
+INCLUDE_ASM("src/seg2/tu_D7A70", update__12WanderMotionl);
 
 // The vtable stays asm while its key function (vfunc3) is.
 #ifndef NON_MATCHING
-INCLUDE_RODATA("src/seg2/tu_D7A70", _vt.12Unk_800BB930);
+INCLUDE_RODATA("src/seg2/tu_D7A70", _vt.12WanderMotion);
 #endif
 
-Unk_800BB930::~Unk_800BB930() {
+WanderMotion::~WanderMotion() {
 }
 
-Unk_800BB930::Unk_800BB930() {
+WanderMotion::WanderMotion() {
     kind = 0x30;
     obj = NULL;
 }

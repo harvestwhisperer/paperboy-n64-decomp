@@ -1,26 +1,26 @@
-# src/seg2/tu_D9020 — Unk_800BB9E8, a ground-probing behaviour
+# src/seg2/tu_D9020 — HomingMotion, a ground-probing behaviour
 
 ## Summary
-- Purpose: an `Unk_800BB200` (kind 0x34) that on start sets its object off along its direction
-  at `speed` (key 0x32; `func_8011127C` sets it) and clears its ground probe (0x14); the update
-  (`func_80110C40`, 0x51C bytes, the ground probe and the object's sphere/effect, still asm)
+- Purpose: an `MotionState` (kind 0x34) that on start sets its object off along its direction
+  at `speed` (key 0x32; `setSpeed__12HomingMotionf` sets it) and clears its ground probe (0x14); the update
+  (`update__12HomingMotionl`, 0x51C bytes, the ground probe and the object's sphere/effect, still asm)
   moves it.
-- Data owned: `.rodata` the update's literals, `_vt.12Unk_800BB9E8` (vtable, compiled: vfunc2 is
+- Data owned: `.rodata` the update's literals, `_vt.12HomingMotion` (vtable, compiled: vfunc2 is
   declared first so it is the key function).
-- Types: `Unk_800BB9E8` (`include/types/unk_800BB9E8.h`).
+- Types: `HomingMotion` (`include/types/homing_motion.h`).
 - Versions: identical.
 
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `func_80110C40` | vfunc4: moves on the ground | vtable | asm | |
-| `_._12Unk_800BB9E8` | destructor | | matching (`.set` alias) | `_._12Unk_800BB9E8` |
-| `__12Unk_800BB9E8` | constructor (kind 0x34) | tu_D5370 | matching (asm label) | `__12Unk_800BB9E8` |
-| `func_801111C8` | vfunc3: sets off at key 0x32's speed | vtable | matching | |
-| `func_80111274` | vfunc2: stores its argument | vtable | matching | |
-| `func_8011127C` | sets the speed | | matching | |
+| `update__12HomingMotionl` | vfunc4: moves on the ground | vtable | asm | |
+| `_._12HomingMotion` | destructor | | matching (`.set` alias) | `_._12HomingMotion` |
+| `__12HomingMotion` | constructor (kind 0x34) | tu_D5370 | matching (asm label) | `__12HomingMotion` |
+| `begin__12HomingMotion` | vfunc3: sets off at key 0x32's speed | vtable | matching | |
+| `setParam__12HomingMotionG15MotionState_Arg` | vfunc2: stores its argument | vtable | matching | |
+| `setSpeed__12HomingMotionf` | sets the speed | | matching | |
 
 ## Reported to the coordinator
-- Renames (auto): `_vt.12Unk_800BB9E8 -> _vt.12Unk_800BB9E8`, `_._12Unk_800BB9E8 -> _._12Unk_800BB9E8`,
-  `__12Unk_800BB9E8 -> __12Unk_800BB9E8`.
-- Left as asm: `func_80110C40` (no draft).
+- Renames (auto): `_vt.12HomingMotion -> _vt.12HomingMotion`, `_._12HomingMotion -> _._12HomingMotion`,
+  `__12HomingMotion -> __12HomingMotion`.
+- Left as asm: `update__12HomingMotionl` (no draft).

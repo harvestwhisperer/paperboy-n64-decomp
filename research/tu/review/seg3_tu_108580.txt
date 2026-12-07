@@ -1,9 +1,9 @@
 # src/seg3/tu_108580  us rom 108580-108958  vram 80140250-80140628  5 functions
 # rodata: 3 labels 8012C8D0-8012C960
-# table _vt.12Unk_8012C920 (tu_108580, 6 ptrs): _._12Unk_8012C920 func_8014045C func_8014057C func_80140500  + elsewhere tu_108960:2
+# table _vt.15MovieLightEvent (tu_108580, 6 ptrs): _._15MovieLightEvent update__15MovieLightEventl begin__15MovieLightEventP5MovieP13MovieListener stop__15MovieLightEventP5MovieP13MovieListener  + elsewhere tu_108960:2
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_80140250 | 80140250 | 0x20C | - | - | tu_108B60:1 | - | libc tu_10F9E0 tu_46B40 tu_E9740 | 2 | - | - | -
-no | func_8014045C | 8014045C | 0xA4 | - | - | tbl:_vt.12Unk_8012C920 | - | tu_108960 tu_108B60 | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_8012C920 da:- | func_80140500 | 80140500 | 0x7C | - | - | tbl:_vt.12Unk_8012C920 | - | tu_108960 tu_108B60 | 0 | - | - | -
-no | func_8014057C | 8014057C | 0x90 | - | - | tbl:_vt.12Unk_8012C920 | - | tu_108960 tu_108B60 | 0 | - | - | -
-no | _._12Unk_8012C920 | 8014060C | 0x1C | - | - | tbl:_vt.12Unk_8012C920 | - | tu_108960 | 0 | - | - | 2: tu_108210 tu_108B60
+START | read__15MovieLightEventP13GolFileParser | 80140250 | 0x20C | - | - | tu_108B60:1 | - | libc tu_10F9E0 tu_46B40 tu_E9740 | 2 | - | - | -
+no | update__15MovieLightEventl | 8014045C | 0xA4 | - | - | tbl:_vt.15MovieLightEvent | - | tu_108960 tu_108B60 | 0 | - | - | -
+ro-no ro:shared _vt.15MovieLightEvent da:- | stop__15MovieLightEventP5MovieP13MovieListener | 80140500 | 0x7C | - | - | tbl:_vt.15MovieLightEvent | - | tu_108960 tu_108B60 | 0 | - | - | -
+no | begin__15MovieLightEventP5MovieP13MovieListener | 8014057C | 0x90 | - | - | tbl:_vt.15MovieLightEvent | - | tu_108960 tu_108B60 | 0 | - | - | -
+no | _._15MovieLightEvent | 8014060C | 0x1C | - | - | tbl:_vt.15MovieLightEvent | - | tu_108960 | 0 | - | - | 2: tu_108210 tu_108B60

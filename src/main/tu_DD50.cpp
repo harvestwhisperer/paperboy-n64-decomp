@@ -3,7 +3,7 @@
 #include "src/main/tu_DD50.h"
 
 // Random numbers 0..1023, read in turn at D_8006B5E0.
-u16 D_8006ADE0[0x400] = {
+u16 gRandTable[0x400] = {
     598, 512, 817, 129, 407, 58, 977, 765, 594, 438, 918, 321, 12, 819, 595, 421,
     587, 631, 459, 435, 3, 1007, 197, 229, 849, 918, 94, 175, 363, 279, 931, 448,
     728, 822, 351, 646, 988, 620, 50, 752, 311, 721, 227, 375, 271, 320, 759, 351,
@@ -69,10 +69,10 @@ u16 D_8006ADE0[0x400] = {
     924, 771, 936, 669, 700, 86, 721, 501, 895, 500, 396, 337, 8, 191, 823, 98,
     984, 644, 389, 230, 325, 405, 394, 878, 808, 948, 786, 357, 727, 51, 567, 78,
 };
-u32 D_8006B5E0 = 0;
+u32 gRandIndex = 0;
 
 // Parses a decimal number as 20.12 fixed point; returns that value (not scaled back) as a float.
-f32 func_8000D150(u8* str) {
+f32 Str_ParseFixed(u8* str) {
     s32 mult = 0x1000;
     s32 div = 10;
     if (*str == '-') {
@@ -118,7 +118,7 @@ integer:
 }
 
 // Copies an 8-character name and cuts it at the first dot.
-void func_8000D270(char* dst, const char* src) {
+void Name8_Copy(char* dst, const char* src) {
     strncpy(dst, src, 8);
     for (u32 i = 0; i < 8; i++) {
         if (dst[i] == '.') {
@@ -128,16 +128,16 @@ void func_8000D270(char* dst, const char* src) {
 }
 
 // Reads an 8-character name field (NULL: empty) as a terminated string.
-void func_8000D2C0(char* dst, const void* src) {
+void Name8_ToString(char* dst, const void* src) {
     if (src == NULL) {
-        src = D_80000CE4;
+        src = gEmptyName;
     }
     memcpy(dst, src, 8);
     dst[8] = '\0';
 }
 
 // The same, cut at a dot; only the first character is ever tested.
-void func_8000D2FC(char* dst, const void* src) {
+void Name8_ToBaseName(char* dst, const void* src) {
     s32 n = 8;
     if (src == NULL) {
         *dst = '\0';
@@ -153,13 +153,13 @@ void func_8000D2FC(char* dst, const void* src) {
 }
 
 // Compares two 8-character name fields, ignoring case.
-s32 func_8000D374(const char* a, const char* b) {
+s32 Name8_ICompare(const char* a, const char* b) {
     if (a == NULL) {
-        a = D_80000CE4;
+        a = gEmptyName;
     }
     s32 i = 7;
     if (b == NULL) {
-        b = D_80000CE4;
+        b = gEmptyName;
     }
     do {
         u8 v1 = *a;
@@ -187,19 +187,19 @@ s32 func_8000D374(const char* a, const char* b) {
 }
 
 // The 12-character versions of the four above.
-char* func_8000D438(char* dst, const char* src) {
+char* Name12_Copy(char* dst, const char* src) {
     return strncpy(dst, src, 12);
 }
 
-void func_8000D454(char* dst, const void* src) {
+void Name12_ToString(char* dst, const void* src) {
     if (src == NULL) {
-        src = D_80000CE4;
+        src = gEmptyName;
     }
     memcpy(dst, src, 12);
     dst[12] = '\0';
 }
 
-void func_8000D490(char* dst, const void* src) {
+void Name12_ToBaseName(char* dst, const void* src) {
     s32 n = 12;
     if (src == NULL) {
         *dst = '\0';
@@ -214,13 +214,13 @@ void func_8000D490(char* dst, const void* src) {
     }
 }
 
-s32 func_8000D508(const char* a, const char* b) {
+s32 Name12_ICompare(const char* a, const char* b) {
     if (a == NULL) {
-        a = D_80000CE4;
+        a = gEmptyName;
     }
     s32 i = 11;
     if (b == NULL) {
-        b = D_80000CE4;
+        b = gEmptyName;
     }
     do {
         u8 v1 = *a;
@@ -248,7 +248,7 @@ s32 func_8000D508(const char* a, const char* b) {
 }
 
 // Builds "name.ext" from an 8-character name and an extension.
-char* func_8000D5CC(char* dst, const char* a, const char* b) {
+char* Name8_MakeFileName(char* dst, const char* a, const char* b) {
     strncpy(dst, a, 8);
     dst[8] = 0;
     strcat(dst, ".");
@@ -256,7 +256,7 @@ char* func_8000D5CC(char* dst, const char* a, const char* b) {
 }
 
 // Appends src while dst stays shorter than maxLen.
-void func_8000D620(char* dst, const char* src, u32 maxLen) {
+void Str_AppendBounded(char* dst, const char* src, u32 maxLen) {
     u32 len = strlen(dst);
     s32 remaining = maxLen - len;
     dst += len;
@@ -279,11 +279,11 @@ void func_8000D620(char* dst, const char* src, u32 maxLen) {
 }
 
 // Seeds the random table index from the clock.
-void func_8000D690(void) {
-    D_8006B5E0 = (u32)osGetTime() & 0x3FF;
+void Rand_Seed(void) {
+    gRandIndex = (u32)osGetTime() & 0x3FF;
 }
 
-const char D_80000CE4[1] = { 0 };
+const char gEmptyName[1] = { 0 };
 
 // The linker filled the rest of the word after it with junk.
 #if defined(VERSION_PAL)

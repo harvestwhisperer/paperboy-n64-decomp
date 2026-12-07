@@ -1,10 +1,10 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8003AFA0	func_8003AFA0	420					1	0		start
-8003B144	func_8003B144	112	0	0	align	-	0	0		no
-8003B1B4	func_8003B1B4	12	0	0	align	-	0	0		no
-8003B1C0	func_8003B1C0	60	1	1	align	-	1	0		ro-no
-8003B1FC	_._12Unk_80003978	72	0	0	shared _vt.12Unk_80003978	-	1	0		no
-8003B244	__12Unk_80003978	64	0	0	shared _vt.12Unk_80003978	-	1	0		no
-8003B284	func_8003B284	16	0	0	-	-	0	0		no
-8003B294	func_8003B294	12	0	0	-	-	0	0		no
-8003B2A0	func_8003B2A0		1	1	-	-	0	0		open
+8003AFA0	adjustColors__14N64VertexArrayP17VertexColorAdjust	420					1	0		start
+8003B144	restoreColors__14N64VertexArray	112	0	0	align	-	0	0		no
+8003B1B4	setVertexHeapId__14N64VertexArrayl	12	0	0	align	-	0	0		no
+8003B1C0	free__14N64VertexArray	60	1	1	align	-	1	0		ro-no
+8003B1FC	_._14N64VertexArray	72	0	0	shared _vt.14N64VertexArray	-	1	0		no
+8003B244	__14N64VertexArray	64	0	0	shared _vt.14N64VertexArray	-	1	0		no
+8003B284	getVertex__14N64VertexArrayl	16	0	0	-	-	0	0		no
+8003B294	getNumVertices__14N64VertexArray	12	0	0	-	-	0	0		no
+8003B2A0	isAllocated__14N64VertexArray		1	1	-	-	0	0		open

@@ -1,41 +1,41 @@
 #include "common.h"
-#include "types/unk_800BCE78.h"
+#include "types/gol_image_database.h"
 #include "types/surface/tiled_surface.h"
 
-inline void Unk_800BCE78::func_80121358(Unk_800BCE78* n) {
+inline void GolImageDatabase::setNext(GolImageDatabase* n) {
     next = n;
 }
 
-inline Unk_800BCE78* Unk_800BCE78::func_8012134C() {
+inline GolImageDatabase* GolImageDatabase::getNext() {
     return next;
 }
 
-inline void Unk_800BCE78::func_801212F8(u32 index, GolTexture_Track* n) {
-    vfunc9(index)->name = *n;
+inline void GolImageDatabase::setImageName(u32 index, GolResourceName* n) {
+    getImage(index)->name = *n;
 }
 
-inline void Unk_800BCE78::func_801212C0(u32 index, u16 texFlags) {
-    vfunc9(index)->texFlags = texFlags;
+inline void GolImageDatabase::setImageFlags(u32 index, u16 texFlags) {
+    getImage(index)->texFlags = texFlags;
 }
 
-inline void Unk_800BCE78::func_80121270(u32 index, ColorRGBA* colorKey) {
-    TiledSurface* image = vfunc9(index);
+inline void GolImageDatabase::setColorKey(u32 index, ColorRGBA* colorKey) {
+    TiledSurface* image = getImage(index);
     image->colorKey = *colorKey;
     image->texFlags |= 0x800;
 }
 
-inline u32 Unk_800BCE78::func_80121264() {
+inline u32 GolImageDatabase::getCount() {
     return count;
 }
 
-inline TiledSurface* Unk_800BCE78::func_8012123C(const char* name) {
+inline TiledSurface* GolImageDatabase::findImage(const char* name) {
     if (entries == NULL) {
         return NULL;
     }
     return (TiledSurface*)findByName(name);
 }
 
-inline s32 Unk_800BCE78::func_80121230() {
+inline s32 GolImageDatabase::hasImages() {
     return count != 0;
 }
 
@@ -43,18 +43,18 @@ inline s32 Unk_800BCE78::func_80121230() {
 #include "types/render/gol_render_device.h"
 #include "types/gol_bin_parser.h"
 #include "types/gol_file_parser.h"
-#include "types/unk_800400C0.h"
+#include "types/gol_text_parser.h"
 #include "src/main/tu_7FE0.h"
 
-void Unk_800BCE78::vfunc8(GolRenderDevice* dev, const char* path, s32 binary) {
+void GolImageDatabase::load(GolRenderDevice* dev, const char* path, s32 binary) {
     GolFileParser* file;
     u32 i;
 
     if (count != 0) {
-        vfunc3();
+        clear();
     }
     device = dev;
-    dev->func_8002675C((Unk_80024F30*)this);
+    dev->addTiledSet((GolTiledSurfaceSet*)this);
     if (binary) {
         file = new GolBinParser();
         if (file == NULL) {
@@ -62,7 +62,7 @@ void Unk_800BCE78::vfunc8(GolRenderDevice* dev, const char* path, s32 binary) {
         }
         file->setExtension(".idb");
     } else {
-        file = new Unk_80001910();
+        file = new GolTrackTextParser();
         if (file == NULL) {
             __assert("", 0, 0, 0);
         }
@@ -75,18 +75,18 @@ void Unk_800BCE78::vfunc8(GolRenderDevice* dev, const char* path, s32 binary) {
         delete file;
         return;
     }
-    GolNameTable::vfunc2(count);
+    GolNameTable::init(count);
     i = 0;
-    vfunc4();
+    allocImages();
     for (; i < count; i++) {
         TiledSurface* image;
         u16 flags;
-        GolTexture_Track name;
+        GolResourceName name;
         ColorRGBA colorKey;
         ColorRGBA color;
 
         file->expectToken(0x27);
-        image = vfunc9(i);
+        image = getImage(i);
         flags = 0;
         file->nextToken();
         strncpy((char*)name.data, (char*)file->stringValue, 8);
@@ -154,58 +154,58 @@ void Unk_800BCE78::vfunc8(GolRenderDevice* dev, const char* path, s32 binary) {
     func_8012110C();
 }
 
-void Unk_800BCE78::vfunc6() {
+void GolImageDatabase::reloadImages() {
 }
 
-void Unk_800BCE78::vfunc5() {
+void GolImageDatabase::unloadImages() {
 }
 
-void Unk_800BCE78::vfunc3() {
+void GolImageDatabase::clear() {
     count = 0;
     if (device != NULL) {
-        device->func_80026700((Unk_80024F30*)this);
+        device->removeTiledSet((GolTiledSurfaceSet*)this);
         device = NULL;
     }
     if (entries != NULL) {
-        GolNameTable::vfunc3();
+        GolNameTable::clear();
     }
 }
 
-void Unk_800BCE78::vfunc7(GolRenderDevice* dev, u32 n) {
+void GolImageDatabase::createEmpty(GolRenderDevice* dev, u32 n) {
     u32 i;
 
     if (count != 0) {
-        vfunc3();
+        clear();
     }
     device = dev;
-    dev->func_8002675C((Unk_80024F30*)this);
+    dev->addTiledSet((GolTiledSurfaceSet*)this);
     i = 0;
     count = n;
-    vfunc4();
+    allocImages();
     for (; i < n; i++) {
-        TiledSurface* image = vfunc9(i);
+        TiledSurface* image = getImage(i);
         image->device = dev;
     }
 }
 
-void Unk_800BCE78::func_8012110C() {
+void GolImageDatabase::func_8012110C() {
     u32 i;
 
     for (i = 0; i < count; i++) {
-        TiledSurface* image = vfunc9(i);
+        TiledSurface* image = getImage(i);
         if (!(image->flags & 1)) {
-            image->vfunc5();
+            image->load();
         }
     }
 }
 
-Unk_800BCE78::~Unk_800BCE78() {
-    vfunc3();
+GolImageDatabase::~GolImageDatabase() {
+    clear();
 }
 
-// The atlas row of the destructor is still _._12Unk_800BCE78 (rename to _._12Unk_800BCE78 reported),
+// The atlas row of the destructor is still _._16GolImageDatabase (rename to _._16GolImageDatabase reported),
 
-Unk_800BCE78::Unk_800BCE78() {
+GolImageDatabase::GolImageDatabase() {
     device = NULL;
     next = NULL;
     count = 0;

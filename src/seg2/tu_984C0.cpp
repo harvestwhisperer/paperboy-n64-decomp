@@ -1,5 +1,5 @@
 #include "common.h"
-#include "types/unk_800B4B20.h"
+#include "types/camera_driver.h"
 #include "types/camera/n64_camera.h"
 #include "types/game.h"
 #include "src/seg2/tu_984C0.h"
@@ -23,7 +23,7 @@ static inline void Vec3f_zero(Vec3f* v) {
 }
 
 #ifdef NON_MATCHING
-void Unk_800B4B20::func_800D00E0(s32 dt) {  // differs: register allocation in the series loop; the blends write their temporaries through a pointer
+void CameraDriver::followTarget(s32 dt) {  // differs: register allocation in the series loop; the blends write their temporaries through a pointer
     f32 t;
     f32 s;
     Vec3f a;
@@ -54,44 +54,44 @@ void Unk_800B4B20::func_800D00E0(s32 dt) {  // differs: register allocation in t
     s = 1.0f - t;
     Vec3f_scale(&b, &unk174, s);
     Vec3f_add(&unk150, &a, &b);
-    Unk_800B8BC8::vfunc32(&unk150, 1);
-    vfunc30(&unk15C, &unk168);
+    GameObject::moveTo(&unk150, 1);
+    getOrientation(&unk15C, &unk168);
     Vec3f_scale(&a, &unk15C, t);
     Vec3f_scale(&b, &unk180, s);
     Vec3f_add(&unk15C, &a, &b);
-    vfunc31(&unk15C, &unk168);
+    turnTo(&unk15C, &unk168);
 }
 #else
-INCLUDE_ASM("src/seg2/tu_984C0", func_800D00E0);
+INCLUDE_ASM("src/seg2/tu_984C0", followTarget__12CameraDriverl);
 #endif
 
-INCLUDE_RODATA("src/seg2/tu_984C0", _vt.12Unk_800B4B20);
+INCLUDE_RODATA("src/seg2/tu_984C0", _vt.12CameraDriver);
 
-void Unk_800B4B20::func_800D0338(f32 value) {
+void CameraDriver::setBlendRate(f32 value) {
     unk1D8 = value;
 }
 
 #ifdef NON_MATCHING
-void Unk_800B4B20::func_800D0340(Vec3f* out) {  // differs: float register allocation
+void CameraDriver::getFarPoint(Vec3f* out) {  // differs: float register allocation
     Vec3f p;
     Vec3f dir;
     Vec3f up;
     Vec3f d;
     f32 a = unk1DC * 0.008726646f;
     p = pos;
-    vfunc30(&dir, &up);
+    getOrientation(&dir, &up);
     f32 c = __cosf(a);
     f32 k = camera->farClip / (c * c) * 0.5f;
     Vec3f_scale(&d, &dir, k);
     Vec3f_add(out, &p, &d);
 }
 #else
-INCLUDE_ASM("src/seg2/tu_984C0", func_800D0340);
+INCLUDE_ASM("src/seg2/tu_984C0", getFarPoint__12CameraDriverP5Vec3f);
 #endif
 
 #ifdef NON_MATCHING
-void Unk_800B4B20::func_800D0430(f32 angle) {  // differs: float register allocation
-    GameSubContext* game = D_8006AB10;
+void CameraDriver::setViewAngle(f32 angle) {  // differs: float register allocation
+    GameSubContext* game = gGameSubContext;
     CameraWindow w;
     f32 hw;
     f32 h;
@@ -103,38 +103,38 @@ void Unk_800B4B20::func_800D0430(f32 angle) {  // differs: float register alloca
     w.left = -hw;
     w.right = hw;
     if (camera != NULL) {
-        camera->vfunc5(&w);
+        camera->setWindow(&w);
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_984C0", func_800D0430);
+INCLUDE_ASM("src/seg2/tu_984C0", setViewAngle__12CameraDriverf);
 #endif
 
-void Unk_800B4B20::func_800D04D0(Vec3f* point, Vec3f* out) {
-    camera->vfunc9(&point->x, &out->x);
+void CameraDriver::project(Vec3f* point, Vec3f* out) {
+    camera->worldToScreen(&point->x, &out->x);
 }
 
-f32 func_800D0500(f32 a, f32 b, f32 c) {
+f32 Math_Product3(f32 a, f32 b, f32 c) {
     return a * b * c;
 }
 
-void Unk_800B4B20::func_800D0514(Vec3f* v) {
+void CameraDriver::setGoalDir(Vec3f* v) {
     unk180 = *v;
 }
 
-void Unk_800B4B20::func_800D0534(Vec3f* out) {
+void CameraDriver::getGoalDir(Vec3f* out) {
     *out = unk180;
 }
 
-void Unk_800B4B20::func_800D0554(Vec3f* v) {
+void CameraDriver::setGoalPos(Vec3f* v) {
     unk174 = *v;
 }
 
-void Unk_800B4B20::func_800D0574(Vec3f* out) {
+void CameraDriver::getGoalPos(Vec3f* out) {
     *out = unk174;
 }
 
-void Unk_800B4B20::func_800D0594(Mat3f* out) {
+void CameraDriver::getViewMatrix(Mat3f* out) {
     Vec3f* up = &unk168;
     Vec3f* fwd = &unk15C;
     Vec3f side;
@@ -152,22 +152,22 @@ void Unk_800B4B20::func_800D0594(Mat3f* out) {
     out->m[2][2] = unk15C.z;
 }
 
-void Unk_800B4B20::func_800D0658(Vec3f* out) {
+void CameraDriver::getUp(Vec3f* out) {
     *out = unk168;
 }
 
-void Unk_800B4B20::func_800D0678(Vec3f* out) {
+void CameraDriver::getForward(Vec3f* out) {
     *out = unk15C;
 }
 
-void Unk_800B4B20::func_800D0698() {
+void CameraDriver::decreaseSpeed() {
     unk1BC -= 0.00390625f;
     if (unk1BC < 0.00390625f) {
         unk1BC = 0.00390625f;
     }
 }
 
-void Unk_800B4B20::func_800D06C4() {
+void CameraDriver::increaseSpeed() {
     unk1BC += 0.00390625f;
     if (unk19C > 0.0f) {
         unk19C = unk1BC;
@@ -191,7 +191,7 @@ void Unk_800B4B20::func_800D06C4() {
     }
 }
 
-void Unk_800B4B20::func_800D07CC() {
+void CameraDriver::resetSteering() {
     unk18C = 0;
     unk190 = 0;
     unk194 = 0;
@@ -218,25 +218,25 @@ void Unk_800B4B20::func_800D07CC() {
     unk1BC = 0.015625f;
 }
 
-void Unk_800B4B20::vfunc62(GolCameraBase* cam) {
+void CameraDriver::setCamera(GolCameraBase* cam) {
     camera = cam;
 }
 
-void Unk_800B4B20::vfunc24() {
-    Unk_800B9300::vfunc24();
+void CameraDriver::release() {
+    ScriptedObject::release();
 }
 
-void Unk_800B4B20::vfunc61(s32 a, f32 b, f32 c, s32 d) {
+void CameraDriver::setTurnInput(s32 a, f32 b, f32 c, s32 d) {
 }
 
-void Unk_800B4B20::vfunc60(s32 dt, s32 b) {
+void CameraDriver::updateCamera(s32 dt, s32 b) {
 }
 
-void Unk_800B4B20::vfunc57() {
+void CameraDriver::reset() {
     Vec3f v;
-    Unk_800B9300::vfunc57();
-    GolCameraBase* cam = D_80127670->unk8;
-    cam->node->vfunc17((f32*)&v);
+    ScriptedObject::reset();
+    GolCameraBase* cam = gCameraRig->unk8;
+    cam->node->getPosition((f32*)&v);
     unk150.x = v.x;
     unk150.y = v.y;
     unk150.z = v.z;
@@ -246,14 +246,14 @@ void Unk_800B4B20::vfunc57() {
     unk168.x = 0;
     unk168.y = 0;
     unk168.z = -1.0f;
-    vfunc62(cam);
-    func_800D07CC();
+    setCamera(cam);
+    resetSteering();
 }
 
-Unk_800B4B20::~Unk_800B4B20() {
+CameraDriver::~CameraDriver() {
 }
 
-Unk_800B4B20::Unk_800B4B20() {
+CameraDriver::CameraDriver() {
     camera = NULL;
     unk18C = 0;
     unk190 = 0;
@@ -286,105 +286,105 @@ Unk_800B4B20::Unk_800B4B20() {
     unk1D8 = 100.0f;
 }
 
-f32 Unk_800B4B20::func_800D0A24() {
+f32 CameraDriver::getBlendRate() {
     return unk1D8;
 }
 
-void Unk_800B4B20::func_800D0A30(Vec3f* v) {
+void CameraDriver::setForward(Vec3f* v) {
     unk15C = *v;
 }
 
-void Unk_800B4B20::func_800D0A50(Vec3f* v) {
+void CameraDriver::setSmoothedPos(Vec3f* v) {
     unk150 = *v;
 }
 
-void Unk_800B4B20::vfunc78() {
+void CameraDriver::glideMinusOff() {
 }
 
-void Unk_800B4B20::vfunc77() {
+void CameraDriver::glideMinus() {
 }
 
-void Unk_800B4B20::vfunc76() {
+void CameraDriver::glidePlusOff() {
 }
 
-void Unk_800B4B20::vfunc75() {
+void CameraDriver::glidePlus() {
 }
 
-void Unk_800B4B20::vfunc74() {
+void CameraDriver::advanceMinusOff() {
 }
 
-void Unk_800B4B20::vfunc73() {
+void CameraDriver::advanceMinus() {
 }
 
-void Unk_800B4B20::vfunc72() {
+void CameraDriver::advancePlusOff() {
 }
 
-void Unk_800B4B20::vfunc71() {
+void CameraDriver::advancePlus() {
 }
 
-void Unk_800B4B20::vfunc70() {
+void CameraDriver::liftMinusOff() {
 }
 
-void Unk_800B4B20::vfunc69() {
+void CameraDriver::liftMinus() {
 }
 
-void Unk_800B4B20::vfunc68() {
+void CameraDriver::liftPlusOff() {
 }
 
-void Unk_800B4B20::vfunc67() {
+void CameraDriver::liftPlus() {
 }
 
-void Unk_800B4B20::vfunc66() {
+void CameraDriver::strafeMinusOff() {
 }
 
-void Unk_800B4B20::vfunc65() {
+void CameraDriver::strafeMinus() {
 }
 
-void Unk_800B4B20::vfunc64() {
+void CameraDriver::strafePlusOff() {
 }
 
-void Unk_800B4B20::vfunc63() {
+void CameraDriver::strafePlus() {
 }
 
-void Unk_800B4B20::func_800D0AF0() {
+void CameraDriver::func_800D0AF0() {
 }
 
-void Unk_800B4B20::func_800D0AF8() {
+void CameraDriver::func_800D0AF8() {
 }
 
-void Unk_800B4B20::func_800D0B00() {
+void CameraDriver::func_800D0B00() {
     unk1B8 = 0.0f;
 }
 
-void Unk_800B4B20::func_800D0B08() {
+void CameraDriver::func_800D0B08() {
     unk1B8 = 0.01f;
 }
 
-void Unk_800B4B20::func_800D0B18() {
+void CameraDriver::func_800D0B18() {
     unk1B8 = 0.0f;
 }
 
-void Unk_800B4B20::func_800D0B20() {
+void CameraDriver::func_800D0B20() {
     unk1B8 = -0.01f;
 }
 
-void Unk_800B4B20::func_800D0B30() {
+void CameraDriver::func_800D0B30() {
     unk1B0 = 0.0f;
 }
 
-void Unk_800B4B20::func_800D0B38() {
+void CameraDriver::func_800D0B38() {
     unk1B0 = -0.01f;
 }
 
-void Unk_800B4B20::func_800D0B48() {
+void CameraDriver::func_800D0B48() {
     unk1B0 = 0.0f;
 }
 
-void Unk_800B4B20::func_800D0B50() {
+void CameraDriver::func_800D0B50() {
     unk1B0 = 0.01f;
 }
 
-GolCameraBase* Unk_800B4B20::func_800D0B60() {
+GolCameraBase* CameraDriver::getCamera() {
     return camera;
 }
 

@@ -8,26 +8,26 @@ extern "C" {
 #include "types/gol_surface.h"
 #include "types/render/gol_render_device.h"
 
-class Unk_800009F0;
-class Unk_80000680;
+class GameComponent;
+class GameSessionBase;
 class GolDirEntry;
 class GolFileSource;
 class Unk_8000C74C;
 class GolApp;
-class Unk_80000BF8;
-class Unk_80003278;
-class Unk_80000B78;
+class GolPlatform;
+class N64Platform;
+class N64App;
 class GolDrawState;
 class GolCommonDrawState;
-class Unk_80002918;
-class Unk_800025D0;
-class Unk_80004028_Base;
-class Unk_80004028;
-class MusicGroupState;
-class Unk_80003EC0;
-class Unk_80003BF8;
-class Unk_80003E38;
-class Unk_80000830;
+class N64FrameBuffer;
+class N64DrawState;
+class MusSong_Base;
+class MusSong;
+class MusicBank;
+class MusMusicBank;
+class AudioDriver;
+class MusAudioDriver;
+class GameMusic;
 
 class GolDrawState {
   public:
@@ -39,15 +39,15 @@ class GolDrawState {
     /* 0x14 */ // vtable
 
     GolDrawState();
-    virtual s32 vfunc1() = 0;
+    virtual s32 applyVideoMode() = 0;
     virtual ~GolDrawState();
-    virtual void vfunc3() asm("func_800168C8");
-    virtual void vfunc4() asm("func_800168C0");
-    virtual s32 vfunc5(s32, s32, s32, s32) asm("func_800169C8");
-    virtual void vfunc6() asm("func_80016840");
-    virtual void vfunc7() asm("func_80016890");
-    virtual void vfunc8() asm("func_8001697C");
-    virtual s32 vfunc9(s32, s32, s32, s32) asm("func_800168D0");
+    virtual void enableDitherFilter();
+    virtual void disableDitherFilter();
+    virtual s32 resetMode(s32, s32, s32, s32);
+    virtual void close();
+    virtual void swapBuffers();
+    virtual void suspend();
+    virtual s32 setMode(s32, s32, s32, s32);
 
     s32 func_80016AB8() asm("func_80016AB8");
     s32 func_80016AC8() asm("func_80016AC8");
@@ -55,19 +55,19 @@ class GolDrawState {
     s32 func_80016AE8() asm("func_80016AE8");
     s32 func_80016AF4() asm("func_80016AF4");
     s32 func_80016B00() asm("func_80016B00");
-    s32 func_80016B0C() asm("func_80016B0C");
-    s32 func_80016B18() asm("func_80016B18");
-    s32 func_80016B24() asm("func_80016B24");
-    s32 func_80016B30() asm("func_80016B30");
-    s32 func_80016B3C() asm("func_80016B3C");
-    s32 func_80016B48() asm("func_80016B48");
-    s32 func_80016B54() asm("func_80016B54");
-    s32 func_80016B60() asm("func_80016B60");
-    s32 func_80016B6C() asm("func_80016B6C");
-    s32 func_80016B78() asm("func_80016B78");
-    s32 func_80016B84() asm("func_80016B84");
-    s32 func_80016B90() asm("func_80016B90");
-    GolDisplaySurface* func_80016B9C() asm("func_80016B9C");
+    s32 isDivotOn();
+    s32 isDitherFilter();
+    s32 isGammaDither();
+    s32 isGammaOn();
+    s32 isPal();
+    s32 isAntiAliased();
+    s32 isInterlaced();
+    s32 isSuspended();
+    s32 isOpen();
+    s32 getDepth();
+    s32 getHeight();
+    s32 getWidth();
+    GolDisplaySurface* getSurface();
 };
 
 class GolCommonDrawState : public GolDrawState {
@@ -76,11 +76,11 @@ class GolCommonDrawState : public GolDrawState {
     /* 0x1C */ GolRenderDevice* unk1C;
 
     GolCommonDrawState();
-    virtual s32 vfunc5(s32, s32, s32, s32) asm("func_80010BC0");
-    virtual void vfunc6() asm("func_80010B60");
-    virtual void vfunc8() asm("func_80010B04");
-    virtual s32 vfunc9(s32, s32, s32, s32) asm("func_80010A7C");
-    virtual s32 vfunc10() = 0;
+    virtual s32 resetMode(s32, s32, s32, s32);
+    virtual void close();
+    virtual void suspend();
+    virtual s32 setMode(s32, s32, s32, s32);
+    virtual s32 startRenderContext() = 0;
     virtual s32 vfunc11() asm("func_80010A00");
     virtual s32 vfunc12() asm("func_80010A08");
     virtual s32 vfunc13() asm("func_800109F8");
@@ -105,51 +105,51 @@ class GolCommonDrawState : public GolDrawState {
     virtual s32 vfunc32() asm("func_80010C64");
     virtual s32 vfunc33() asm("func_80010C5C");
 
-    void func_80010A10(GolRenderDevice* node) asm("func_80010A10");
-    void func_80010A6C(GolRenderDevice* node) asm("func_80010A6C");
-    GolRenderDevice* func_80010C50() asm("func_80010C50");
+    void removeDevice(GolRenderDevice* node);
+    void addDevice(GolRenderDevice* node);
+    GolRenderDevice* getCurrentDevice();
 };
 
 // Double-buffered Surface177B0: owns a back buffer at unk38.
 // Overrides vfunc2 (lock back buf), vfunc6 (swap front/back), vfunc13
 // (memcpy front→back), vfunc14 (allocate + init dims), vfunc15 (free both).
-class Unk_80002918 : public GolDisplaySurface {
+class N64FrameBuffer : public GolDisplaySurface {
   public:
     /* 0x38 */ u8* unk38;
     /* 0x3C */ s32 pad3C; // garbage / unused tail
 
-    Unk_80002918();
-    virtual ~Unk_80002918();
+    N64FrameBuffer();
+    virtual ~N64FrameBuffer();
 
-    virtual void vfunc2(u8** outAddr, s32* outPitch, s32 mode) asm("func_8002BE6C");
-    virtual void vfunc6(s32 arg) asm("func_8002BEB8");
-    virtual void vfunc13(void* ctx, s16 w, s16 h, s32 bpp) asm("func_8002BE34");
-    virtual void vfunc14(GolDrawState* owner, s32 w, s32 h, u32 bpp) asm("func_8002BF3C");
-    virtual void vfunc15() asm("func_8002BED8");
+    virtual void lock(u8** outAddr, s32* outPitch, s32 mode);
+    virtual void swapBuffers(s32 arg);
+    virtual void copyFrontToBack(void* ctx, s16 w, s16 h, s32 bpp);
+    virtual void allocate(GolDrawState* owner, s32 w, s32 h, u32 bpp);
+    virtual void release();
 
-    void func_8002BDA0(u32 color) asm("func_8002BDA0");
+    void fillBuffers(u32 color);
 };
 
-class Unk_800025D0 : public GolCommonDrawState {
+class N64DrawState : public GolCommonDrawState {
   public:
     /* 0x20 */ OSSched scheduler;
-    /* 0x2A8 */ Unk_80002918 inner1;
+    /* 0x2A8 */ N64FrameBuffer inner1;
     /* 0x2E8 */ N64RenderContext inner2;
     /* 0xD038 */ s32 unkD038;
     /* 0xD03C */ s32 unkD03C;
 
-    Unk_800025D0();
-    virtual s32 vfunc1() asm("func_80029900");
-    virtual ~Unk_800025D0();
-    virtual void vfunc3() asm("func_80029B80");
-    virtual void vfunc4() asm("func_80029B58");
-    virtual s32 vfunc10() asm("func_80029BA4");
+    N64DrawState();
+    virtual s32 applyVideoMode();
+    virtual ~N64DrawState();
+    virtual void enableDitherFilter();
+    virtual void disableDitherFilter();
+    virtual s32 startRenderContext();
 
-    void func_80029AEC() asm("func_80029AEC");
-    void func_80029CDC() asm("func_80029CDC");
-    s32 func_80029CEC() asm("func_80029CEC");
-    OSSched* func_80029D00() asm("func_80029D00");
-    OSMesgQueue* func_80029D08() asm("func_80029D08");
+    void applyViFeatures();
+    void clearUnblankOnSwap();
+    s32 isUnblankOnSwap();
+    OSSched* getScheduler();
+    OSMesgQueue* getSchedulerCmdQueue();
 };
 
 #endif

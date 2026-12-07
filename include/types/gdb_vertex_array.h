@@ -6,7 +6,7 @@
 
 class GolFileParser;
 
-struct PotorooTruffle {
+struct VertexColorAdjust {
     /* 0x00 */ s32 unk0;
     /* 0x04 */ s32 unk4;
     /* 0x08 */ s32 unk8;
@@ -26,27 +26,27 @@ class GdbVertexArray {
 
     GdbVertexArray();
     virtual ~GdbVertexArray();
-    virtual void vfunc2(GolFileParser* parser) asm("func_80029520");
-    virtual void vfunc3(s32 newCount) asm("func_80029778");
-    virtual void vfunc4(void) asm("func_80029740");
-    virtual void vfunc5(void) asm("func_80029660");
-    virtual void vfunc6(s32 index, Vec3f* out) asm("func_80029700");
-    virtual void vfunc7(s32 index, Vec3f* out) asm("func_800296F4");
-    virtual void vfunc8(s32 index, Vec3f* out) asm("func_800296E4");
-    virtual void vfunc9(s32 index, u8* out) asm("func_800296D0");
-    virtual void vfunc10(s32 index, Vec3f* src) asm("func_80029690");
-    virtual void vfunc11(s32 index, Vec3f* src) asm("func_80029688");
-    virtual void vfunc12(s32 index, Vec3f* src) asm("func_80029680");
-    virtual void vfunc13(s32 index, u8* src) asm("func_80029678");
-    virtual void vfunc14(PotorooTruffle* op) asm("func_80029670");
-    virtual void vfunc15(void) asm("func_80029668");
+    virtual void read(GolFileParser* parser);
+    virtual void allocate(s32 newCount);
+    virtual void free(void);
+    virtual void freeNormals(void);
+    virtual void getPosition(s32 index, Vec3f* out);
+    virtual void getTexCoord(s32 index, Vec3f* out);
+    virtual void getNormal(s32 index, Vec3f* out);
+    virtual void getColor(s32 index, u8* out);
+    virtual void setPosition(s32 index, Vec3f* src);
+    virtual void setTexCoord(s32 index, Vec3f* src);
+    virtual void setNormal(s32 index, Vec3f* src);
+    virtual void setColor(s32 index, u8* src);
+    virtual void adjustColors(VertexColorAdjust* op);
+    virtual void restoreColors(void);
 
-    u16 func_8002986C() asm("func_8002986C");
-    u16 func_80029878() asm("func_80029878");
-    s32 func_80029884() asm("func_80029884");
-    Vec3f* func_80029890() asm("func_80029890");
+    u16 getType();
+    u16 getCount();
+    s32 hasVertices();
+    Vec3f* getPositions();
 
-    static void func_80029654(s32 arg0) asm("func_80029654");
+    static void setHeapId(s32 arg0);
 };
 
 #endif // GDB_VERTEX_ARRAY_H

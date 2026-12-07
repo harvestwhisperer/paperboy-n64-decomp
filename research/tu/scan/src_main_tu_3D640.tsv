@@ -1,23 +1,23 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8003CA40	func_8003CA40	456					5	0		start
-8003CC08	func_8003CC08	652	0	0	align	-	4	0		no
-8003CE94	func_8003CE94	84	0	0	align	-	0	0		no
-8003CEE8	func_8003CEE8	96	0	0	align	-	0	0		no
-8003CF48	func_8003CF48	8	0	0	align	-	1	0		no
-8003CF50	func_8003CF50	8	1	1	shared _vt.12Unk_80003CE8	-	1	0		ro-no
-8003CF58	func_8003CF58	8	0	0	shared _vt.12Unk_80003CE8	-	1	0		no
-8003CF60	func_8003CF60	8	1	1	shared _vt.12Unk_80003CE8	-	1	0		ro-no
-8003CF68	func_8003CF68	8	0	0	shared _vt.12Unk_80003CE8	-	1	0		no
-8003CF70	func_8003CF70	300	1	1	shared _vt.12Unk_80003CE8	-	2	0		ro-no
-8003D09C	_._12Unk_80003CE8	48	0	0	shared _vt.12Unk_80003CE8	-	1	0		no
-8003D0CC	__12Unk_80003CE8	96	0	0	shared _vt.12Unk_80003CE8	-	4	0		no
-8003D12C	func_8003D12C	36	0	0	-	-	0	0		no
-8003D150	func_8003D150	28	1	1	-	-	0	0		open
-8003D16C	func_8003D16C	28	0	0	-	-	0	0		no
-8003D188	func_8003D188	32	0	0	-	-	0	0		no
-8003D1A8	func_8003D1A8	32	0	0	-	-	0	0		no
-8003D1C8	func_8003D1C8	12	0	0	-	-	0	0		no
-8003D1D4	func_8003D1D4	12	0	0	-	-	0	0		no
-8003D1E0	func_8003D1E0	12	1	1	-	-	0	0		open
-8003D1EC	func_8003D1EC	8	0	0	-	-	0	0		no
-8003D1F4	func_8003D1F4		0	0	-	-	0	0		no
+8003CA40	computeWithoutListener__11SoundSource	456					5	0		start
+8003CC08	computeForListener__11SoundSourceP13SoundListener	652	0	0	align	-	4	0		no
+8003CE94	getVolume__11SoundSource	84	0	0	align	-	0	0		no
+8003CEE8	setVolume__11SoundSourcef	96	0	0	align	-	0	0		no
+8003CF48	setPriority__11SoundSourcel	8	0	0	align	-	1	0		no
+8003CF50	getBank__11SoundSource	8	1	1	shared _vt.11SoundSource	-	1	0		ro-no
+8003CF58	isPlaying__11SoundSource	8	0	0	shared _vt.11SoundSource	-	1	0		no
+8003CF60	stop__11SoundSource	8	1	1	shared _vt.11SoundSource	-	1	0		ro-no
+8003CF68	start__11SoundSourcel	8	0	0	shared _vt.11SoundSource	-	1	0		no
+8003CF70	update__11SoundSourceP13SoundListener	300	1	1	shared _vt.11SoundSource	-	2	0		ro-no
+8003D09C	_._11SoundSource	48	0	0	shared _vt.11SoundSource	-	1	0		no
+8003D0CC	__11SoundSource	96	0	0	shared _vt.11SoundSource	-	4	0		no
+8003D12C	setDistances__11SoundSourceff	36	0	0	-	-	0	0		no
+8003D150	getVelocity__11SoundSourceP5Vec3f	28	1	1	-	-	0	0		open
+8003D16C	setVelocity__11SoundSourceP5Vec3f	28	0	0	-	-	0	0		no
+8003D188	getPosition__11SoundSourceP5Vec3f	32	0	0	-	-	0	0		no
+8003D1A8	setPosition__11SoundSourceP5Vec3f	32	0	0	-	-	0	0		no
+8003D1C8	getOutPan__11SoundSource	12	0	0	-	-	0	0		no
+8003D1D4	getOutPitch__11SoundSource	12	0	0	-	-	0	0		no
+8003D1E0	getPitch__11SoundSource	12	1	1	-	-	0	0		open
+8003D1EC	setPitch__11SoundSourcef	8	0	0	-	-	0	0		no
+8003D1F4	getOutVolume__11SoundSource		0	0	-	-	0	0		no

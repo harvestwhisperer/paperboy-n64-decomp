@@ -1,11 +1,11 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-801339E0	func_801339E0	116					0	0		start
-80133A54	func_80133A54	160	0	0	-	-	0	0		no
-80133AF4	func_80133AF4	64	0	0	-	-	1	0		no
-80133B34	func_80133B34	68	0	0	shared _vt.12Unk_80129DA0	-	1	0		no
-80133B78	func_80133B78	88	0	0	shared _vt.12Unk_80129DA0	-	1	0		no
-80133BD0	func_80133BD0	80	1	1	shared _vt.12Unk_80129DA0	-	0	0		ro-no
-80133C20	func_80133C20	296	1	1	shared _vt.12Unk_80129DA0	-	0	0		ro-no
-80133D48	func_80133D48	60	0	0	shared _vt.12Unk_80129DA0	-	0	0		no
-80133D84	__12Unk_80129DA0	60	0	0	shared _vt.12Unk_80129DA0	-	1	0		no
-80133DC0	_._12Unk_80129DA0		1	1	shared _vt.12Unk_80129DA0	-	1	0		ro-no
+801339E0	apply__15CinemaColorRamp	116					0	0		start
+80133A54	update__15CinemaColorRampf	160	0	0	-	-	0	0		no
+80133AF4	stop__15CinemaColorRamp	64	0	0	-	-	1	0		no
+80133B34	attachModel__15CinemaColorRampP14GolWorldEntity	68	0	0	shared _vt.15CinemaColorRamp	-	1	0		no
+80133B78	begin__15CinemaColorRamp	88	0	0	shared _vt.15CinemaColorRamp	-	1	0		no
+80133BD0	resetRamp__15CinemaColorRamp	80	1	1	shared _vt.15CinemaColorRamp	-	0	0		ro-no
+80133C20	parseRamp__15CinemaColorRampP13GolFileParserP11CinemaScene	296	1	1	shared _vt.15CinemaColorRamp	-	0	0		ro-no
+80133D48	initRamp__15CinemaColorRamp	60	0	0	shared _vt.15CinemaColorRamp	-	0	0		no
+80133D84	__15CinemaColorRamp	60	0	0	shared _vt.15CinemaColorRamp	-	1	0		no
+80133DC0	_._15CinemaColorRamp		1	1	shared _vt.15CinemaColorRamp	-	1	0		ro-no

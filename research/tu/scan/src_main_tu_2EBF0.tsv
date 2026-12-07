@@ -1,9 +1,9 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8002DFF0	func_8002DFF0	12					0	1		start
-8002DFFC	func_8002DFFC	28	0	0	-	shared D_80072BF0	1	0		no
-8002E018	func_8002E018	136	0	0	shared _vt.12Unk_80002AC8	shared D_80072BF0	1	0		no
-8002E0A0	func_8002E0A0	32	1	1	shared _vt.12Unk_80002AC8	shared D_80072BF0	1	0		ro-no
-8002E0C0	func_8002E0C0	148	1	1	shared _vt.12Unk_80002AC8	shared D_80072BF0	1	0		ro-no
-8002E154	func_8002E154	196	0	0	shared _vt.12Unk_80002AC8	shared D_80072BF0	2	1		no
-8002E218	_._12Unk_80002AC8	72	0	0	shared _vt.12Unk_80002AC8	-	1	0		no
-8002E260	__12Unk_80002AC8		1	1	shared _vt.12Unk_80002AC8	-	1	0		ro-no
+8002DFF0	N64TiledSurfaceSet_SetHeapId	12					0	1		start
+8002DFFC	restore__18N64TiledSurfaceSet	28	0	0	-	shared gTiledSurfaceSetHeapId	1	0		no
+8002E018	release__18N64TiledSurfaceSet	136	0	0	shared _vt.18N64TiledSurfaceSet	shared gTiledSurfaceSetHeapId	1	0		no
+8002E0A0	getSurface__18N64TiledSurfaceSetUl	32	1	1	shared _vt.18N64TiledSurfaceSet	shared gTiledSurfaceSetHeapId	1	0		ro-no
+8002E0C0	clear__18N64TiledSurfaceSet	148	1	1	shared _vt.18N64TiledSurfaceSet	shared gTiledSurfaceSetHeapId	1	0		ro-no
+8002E154	allocSurfaces__18N64TiledSurfaceSet	196	0	0	shared _vt.18N64TiledSurfaceSet	shared gTiledSurfaceSetHeapId	2	1		no
+8002E218	_._18N64TiledSurfaceSet	72	0	0	shared _vt.18N64TiledSurfaceSet	-	1	0		no
+8002E260	__18N64TiledSurfaceSet		1	1	shared _vt.18N64TiledSurfaceSet	-	1	0		ro-no

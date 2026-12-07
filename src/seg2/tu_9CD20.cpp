@@ -1,14 +1,14 @@
 #include "common.h"
-#include "types/unk_800B56C8.h"
-#include "types/unk_800B4B20.h"
+#include "types/camera_input.h"
+#include "types/camera_driver.h"
 #include "types/game.h"
 #include "src/seg2/tu_98F50.h"
 #include "src/seg2/tu_CA860.h"
 
-s32 Unk_800B56C8::vfunc3() {
+s32 CameraInput::processEvents() {
     while (queue.count != 0) {
-        Unk_80004458_Entry* e = queue.func_80040E20();
-        switch (func_800D483C(e)) {
+        InputEvent* e = queue.pop();
+        switch (getEventCode(e)) {
             case -1:
                 break;
             case 10:
@@ -32,87 +32,87 @@ s32 Unk_800B56C8::vfunc3() {
                 unk68->unk1B8 = 0.0f;
                 break;
             case 18:
-                unk68->func_800D06C4();
+                unk68->increaseSpeed();
                 break;
             case 20:
-                unk68->func_800D0698();
+                unk68->decreaseSpeed();
                 break;
             case 22:
-                unk68->vfunc63();
+                unk68->strafePlus();
                 break;
             case 23:
-                unk68->vfunc64();
+                unk68->strafePlusOff();
                 break;
             case 24:
-                unk68->vfunc65();
+                unk68->strafeMinus();
                 break;
             case 25:
-                unk68->vfunc66();
+                unk68->strafeMinusOff();
                 break;
             case 26:
-                unk68->vfunc67();
+                unk68->liftPlus();
                 break;
             case 27:
-                unk68->vfunc68();
+                unk68->liftPlusOff();
                 break;
             case 28:
-                unk68->vfunc69();
+                unk68->liftMinus();
                 break;
             case 29:
-                unk68->vfunc70();
+                unk68->liftMinusOff();
                 break;
             case 30:
-                unk68->vfunc71();
+                unk68->advancePlus();
                 break;
             case 31:
-                unk68->vfunc72();
+                unk68->advancePlusOff();
                 break;
             case 32:
-                unk68->vfunc73();
+                unk68->advanceMinus();
                 break;
             case 33:
-                unk68->vfunc74();
+                unk68->advanceMinusOff();
                 break;
             case 34:
-                unk68->vfunc75();
+                unk68->glidePlus();
                 break;
             case 35:
-                unk68->vfunc76();
+                unk68->glidePlusOff();
                 break;
             case 36:
-                unk68->vfunc77();
+                unk68->glideMinus();
                 break;
             case 37:
-                unk68->vfunc78();
+                unk68->glideMinusOff();
                 break;
             case 38:
-                D_8012765C->func_800D3638();
+                gChaseCamera->cycleZoom();
                 break;
             case 40:
-                D_80128FD8->vfunc37();
+                gPlayer->prevAnim();
                 break;
             case 2:
-                queue.func_80040B70();
+                queue.clear();
                 return 2;
             case 0:
-                queue.func_80040B70();
+                queue.clear();
                 return 0;
         }
     }
     return -1;
 }
 
-void Unk_800B56C8::vfunc4(s32 a) {
-    unk68->vfunc61(a, axes[0], axes[1], 0);
+void CameraInput::updateAnalog(s32 a) {
+    unk68->setTurnInput(a, axes[0], axes[1], 0);
 }
 
-void Unk_800B56C8::vfunc2() {
+void CameraInput::clearState() {
 }
 
-void Unk_800B56C8::vfunc5() {
+void CameraInput::vfunc5() {
 }
 
-void Unk_800B56C8::vfunc1() {
+void CameraInput::reset() {
     s32 i;
     for (i = 0; i < 6; i++) {
         mapList[i] = NULL;
@@ -120,5 +120,5 @@ void Unk_800B56C8::vfunc1() {
     for (i = 0; i < 2; i++) {
         axes[i] = 0;
     }
-    vfunc2();
+    clearState();
 }

@@ -6,41 +6,41 @@
 #include "src/main/tu_29B80.h"
 
 // Loads the image file `name` (a .tga when texFlags & 0x10, else a .bmp) into the tiles.
-void TiledSurface::vfunc5() {
+void TiledSurface::load() {
     char fileName[9];
     GolSurfaceFormat pf;
     GolImgFile* file;
 
-    *(GolTexture_Track*)fileName = name;
+    *(GolResourceName*)fileName = name;
     fileName[8] = 0;
     if (texFlags & 0x10) {
-        file = &D_80070508;
+        file = &gTgaReader;
     } else {
-        file = &D_8006F630;
+        file = &gBmpReader;
     }
-    file->vfunc3(fileName);
+    file->open(fileName);
     pf = file->pixelFormat;
-    device->vfunc4(&pf, &format, texFlags & 0x20);
+    device->findFormat(&pf, &format, texFlags & 0x20);
     totalWidth = file->unk40;
     totalHeight = file->unk44;
-    func_8001A008();
+    computeGrid();
     if (texFlags & 0x20) {
         if (device->flags & 0x200) {
-            file->unk9C = D_80002430;
+            file->unk9C = gZeroColorKey;
         } else {
             file->unk9C = colorKey;
         }
-        file->vfunc7(this, texFlags & 4, (u8*)&colorKey);
+        file->readToTiledSurface(this, texFlags & 4, (u8*)&colorKey);
     } else {
-        file->vfunc7(this, texFlags & 4, NULL);
+        file->readToTiledSurface(this, texFlags & 4, NULL);
     }
-    file->vfunc4();
+    file->close();
 }
 
 // Cuts the image into tiles within the device's size limits for this bit depth, then sets the
 // tiles up.
 #ifdef NON_MATCHING
-void TiledSurface::func_8001A008() {  // differs: size and the col * maxH induction variable swap s4/s5
+void TiledSurface::computeGrid() {  // differs: size and the col * maxH induction variable swap s4/s5
     u32 minW;
     u32 minH;
     u32 maxH;
@@ -48,17 +48,17 @@ void TiledSurface::func_8001A008() {  // differs: size and the col * maxH induct
     s32 square;
     u32 maxW;
 
-    pow2 = device->vfunc66();
-    square = device->vfunc67();
+    pow2 = device->needsPow2Textures();
+    square = device->needsSquareTextures();
     if (square && pow2) {
-        func_8001A470();
+        computeGridPow2();
         return;
     }
     GolSurfaceFormat* pf = &format;
-    minW = device->vfunc62(pf->bitDepth);
-    maxW = device->vfunc63(pf->bitDepth);
-    minH = device->vfunc64(pf->bitDepth);
-    maxH = device->vfunc65(pf->bitDepth);
+    minW = device->getMinTextureWidth(pf->bitDepth);
+    maxW = device->getMaxTextureWidth(pf->bitDepth);
+    minH = device->getMinTextureHeight(pf->bitDepth);
+    maxH = device->getMaxTextureHeight(pf->bitDepth);
     u32 size = 0;
     if (!square) {
         if (pow2) {
@@ -78,7 +78,7 @@ void TiledSurface::func_8001A008() {  // differs: size and the col * maxH induct
         } else {
             size = totalWidth;
         }
-        size = func_8001AE20(size);
+        size = roundUpPow2(size);
         if (size < minH) {
             size = minH;
         }
@@ -89,15 +89,15 @@ void TiledSurface::func_8001A008() {  // differs: size and the col * maxH induct
         colCount = (totalHeight - 1) / size + 1;
     }
     u32 x = 0;
-    vfunc1();
-    vfunc2();
+    allocTileWidths();
+    allocTileHeights();
     u32 row = 0;
-    vfunc3();
+    allocTiles();
     for (; row < rowCount; row++) {
         u32 w;
         if (square) {
             if (pow2) {
-                w = func_8001ADA0(minW, maxW, totalWidth - x);
+                w = pickTileSize(minW, maxW, totalWidth - x);
             } else {
                 w = size;
             }
@@ -117,7 +117,7 @@ void TiledSurface::func_8001A008() {  // differs: size and the col * maxH induct
         for (col = 0; col < colCount; col++) {
             if (square) {
                 if (pow2) {
-                    h = func_8001ADA0(minW, maxW, totalHeight - y);
+                    h = pickTileSize(minW, maxW, totalHeight - y);
                 } else {
                     h = size;
                 }
@@ -132,8 +132,8 @@ void TiledSurface::func_8001A008() {  // differs: size and the col * maxH induct
                 h = minH;
             }
             if (square) {
-                w = func_8001AE20(w);
-                h = func_8001AE20(h);
+                w = roundUpPow2(w);
+                h = roundUpPow2(h);
             }
             if (!pow2 && w != h) {
                 if (h < w) {
@@ -152,18 +152,18 @@ void TiledSurface::func_8001A008() {  // differs: size and the col * maxH induct
         }
         x += w;
     }
-    func_8001AC14();
+    setupTiles();
     flags |= 0x281;
 }
 
 #else
-INCLUDE_ASM("src/main/tu_1AA60", func_8001A008);
+INCLUDE_ASM("src/main/tu_1AA60", computeGrid__12TiledSurface);
 #endif
 
 // For devices that need square power-of-two tiles: cuts the shorter side first, then picks
 // each tile of the other side from the sizes 1/8x..8x the first side's tiles share.
 #ifdef NON_MATCHING
-void TiledSurface::func_8001A470() {  // differs: register allocation of the loop counters
+void TiledSurface::computeGridPow2() {  // differs: register allocation of the loop counters
     u32 sizes[7];
     s32 shared[7];
     u32 pos;
@@ -177,22 +177,22 @@ void TiledSurface::func_8001A470() {  // differs: register allocation of the loo
     s32 diff;
 
     GolSurfaceFormat* pf = &format;
-    u32 minW = device->vfunc62(pf->bitDepth);
-    u32 maxW = device->vfunc63(pf->bitDepth);
-    u32 minH = device->vfunc64(pf->bitDepth);
-    u32 maxH = device->vfunc65(pf->bitDepth);
+    u32 minW = device->getMinTextureWidth(pf->bitDepth);
+    u32 maxW = device->getMaxTextureWidth(pf->bitDepth);
+    u32 minH = device->getMinTextureHeight(pf->bitDepth);
+    u32 maxH = device->getMaxTextureHeight(pf->bitDepth);
     if (totalWidth < totalHeight) {
         pos = 0;
         rowCount = 0;
         while (pos < totalWidth) {
-            pos += func_8001ADA0(minW, maxW, totalWidth - pos);
+            pos += pickTileSize(minW, maxW, totalWidth - pos);
             rowCount++;
         }
-        vfunc1();
+        allocTileWidths();
         i = 0;
         pos = 0;
         while (pos < totalWidth) {
-            tileWidths[i] = func_8001ADA0(minW, maxW, totalWidth - pos);
+            tileWidths[i] = pickTileSize(minW, maxW, totalWidth - pos);
             pos += tileWidths[i];
             i++;
         }
@@ -232,7 +232,7 @@ void TiledSurface::func_8001A470() {  // differs: register allocation of the loo
         pos = 0;
         colCount = 0;
         while (pos < totalHeight) {
-            size = func_8001ADA0(minH, maxH, totalHeight - pos);
+            size = pickTileSize(minH, maxH, totalHeight - pos);
             best = 7;
             bestDiff = ~0;
             for (k = 0; k < 7; k++) {
@@ -248,11 +248,11 @@ void TiledSurface::func_8001A470() {  // differs: register allocation of the loo
             pos += sizes[best];
             colCount++;
         }
-        vfunc2();
+        allocTileHeights();
         i = 0;
         pos = 0;
         while (pos < totalHeight) {
-            size = func_8001ADA0(minH, maxH, totalHeight - pos);
+            size = pickTileSize(minH, maxH, totalHeight - pos);
             best = 7;
             bestDiff = ~0;
             for (k = 0; k < 7; k++) {
@@ -273,14 +273,14 @@ void TiledSurface::func_8001A470() {  // differs: register allocation of the loo
         pos = 0;
         colCount = 0;
         while (pos < totalHeight) {
-            pos += func_8001ADA0(minH, maxH, totalHeight - pos);
+            pos += pickTileSize(minH, maxH, totalHeight - pos);
             colCount++;
         }
-        vfunc2();
+        allocTileHeights();
         i = 0;
         pos = 0;
         while (pos < totalHeight) {
-            tileHeights[i] = func_8001ADA0(minH, maxH, totalHeight - pos);
+            tileHeights[i] = pickTileSize(minH, maxH, totalHeight - pos);
             pos += tileHeights[i];
             i++;
         }
@@ -320,7 +320,7 @@ void TiledSurface::func_8001A470() {  // differs: register allocation of the loo
         pos = 0;
         rowCount = 0;
         while (pos < totalWidth) {
-            size = func_8001ADA0(minW, maxW, totalWidth - pos);
+            size = pickTileSize(minW, maxW, totalWidth - pos);
             best = 7;
             bestDiff = ~0;
             for (k = 0; k < 7; k++) {
@@ -336,11 +336,11 @@ void TiledSurface::func_8001A470() {  // differs: register allocation of the loo
             pos += sizes[best];
             rowCount++;
         }
-        vfunc1();
+        allocTileWidths();
         i = 0;
         pos = 0;
         while (pos < totalWidth) {
-            size = func_8001ADA0(minW, maxW, totalWidth - pos);
+            size = pickTileSize(minW, maxW, totalWidth - pos);
             best = 7;
             bestDiff = ~0;
             for (k = 0; k < 7; k++) {
@@ -358,20 +358,20 @@ void TiledSurface::func_8001A470() {  // differs: register allocation of the loo
             i++;
         }
     }
-    vfunc3();
-    func_8001AC14();
+    allocTiles();
+    setupTiles();
     flags |= 0x281;
 }
 
 #else
-INCLUDE_ASM("src/main/tu_1AA60", func_8001A470);
+INCLUDE_ASM("src/main/tu_1AA60", computeGridPow2__12TiledSurface);
 #endif
 
 // Sets up every tile not yet set up, with this surface's format, flags and colour key.
-void TiledSurface::func_8001AC14() {
+void TiledSurface::setupTiles() {
     for (u32 row = 0; row < rowCount; row++) {
         for (u32 col = 0; col < colCount; col++) {
-            GolTexture* tile = vfunc8(row, col);
+            GolTexture* tile = getTile(row, col);
             if (tile->unk22 & 1) {
                 continue;
             }
@@ -387,11 +387,11 @@ void TiledSurface::func_8001AC14() {
             tile->unk30 = colorKey;
             tile->unk30.a = 0;
             tile->flags |= 0x800;
-            vfunc4(row, col, &format);
+            setupTile(row, col, &format);
         }
     }
 }
 
-INCLUDE_ASM("src/main/tu_1AA60", func_8001AD40);
+INCLUDE_ASM("src/main/tu_1AA60", _GLOBAL_.I.gBmpReader);
 
-INCLUDE_ASM("src/main/tu_1AA60", func_8001AD6C);
+INCLUDE_ASM("src/main/tu_1AA60", _GLOBAL_.D.gBmpReader);

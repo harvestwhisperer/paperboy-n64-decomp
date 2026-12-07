@@ -1,13 +1,13 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800EF510	func_800EF510	792					3	0		start
-800EF828	func_800EF828	696	0	0	align	-	4	0		no
-800EFAE0	func_800EFAE0	352	1	1	align	-	1	0		ro-no
-800EFC40	func_800EFC40	140	1	1	ok	-	1	0		open+
-800EFCCC	func_800EFCCC	8	0	0	align	-	0	0		no
-800EFCD4	func_800EFCD4	8	0	0	align	-	0	0		no
-800EFCDC	func_800EFCDC	8	0	0	align	-	0	0		no
-800EFCE4	func_800EFCE4	332	0	0	align	-	2	0		no
-800EFE30	func_800EFE30	140	1	1	align	-	1	0		ro-no
-800EFEBC	func_800EFEBC	40	0	0	-	-	0	0		no
-800EFEE4	_._12Unk_800EFF10	44	0	0	-	-	0	0		no
-800EFF10	func_800EFF10		1	1	-	-	0	0		open
+800EF510	followGround__14WorldCollisionP11GroundProbe	792					3	0		start
+800EF828	snapToGround__14WorldCollisionP5Vec3fP11GolTriangleT1ll	696	0	0	align	-	4	0		no
+800EFAE0	rayCast__14WorldCollisionP5Vec3fT1P11GolTriangleT1T1Pl	352	1	1	align	-	1	0		ro-no
+800EFC40	rayCastLocal__14WorldCollisionP5Vec3fT1P11GolTriangleT1	140	1	1	ok	-	1	0		open+
+800EFCCC	setWorld__14WorldCollisionP13CollideObject	8	0	0	align	-	0	0		no
+800EFCD4	onFrame__14WorldCollision	8	0	0	align	-	0	0		no
+800EFCDC	onReset__14WorldCollision	8	0	0	align	-	0	0		no
+800EFCE4	liftToGround__14WorldCollisionP5Vec3f	332	0	0	align	-	2	0		no
+800EFE30	reset__11GroundProbe	140	1	1	align	-	1	0		ro-no
+800EFEBC	__11GroundProbe	40	0	0	-	-	0	0		no
+800EFEE4	_._14WorldCollision	44	0	0	-	-	0	0		no
+800EFF10	__14WorldCollision		1	1	-	-	0	0		open

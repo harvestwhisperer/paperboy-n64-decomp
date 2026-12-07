@@ -1,24 +1,24 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800E7650	func_800E7650	224					1	0		start
-800E7730	func_800E7730	332	1	1	align	-	3	0		ro-no
-800E787C	func_800E787C	92	0	0	order	-	1	0		no
-800E78D8	func_800E78D8	64	0	0	order	-	0	0		no
-800E7918	func_800E7918	64	0	0	order	-	0	0		no
-800E7958	func_800E7958	28	0	0	order	-	0	0		no
-800E7974	func_800E7974	28	0	0	order	-	0	0		no
-800E7990	func_800E7990	8	1	1	order	-	0	0		ro-no
-800E7998	func_800E7998	36	0	0	order	-	0	0		no
-800E79BC	func_800E79BC	12	0	0	order	-	0	0		no
-800E79C8	func_800E79C8	60	0	0	order	-	0	0		no
-800E7A04	func_800E7A04	20	0	0	order	-	0	0		no
-800E7A18	func_800E7A18	40	0	0	order	-	0	0		no
-800E7A40	func_800E7A40	32	1	1	order	-	0	0		ro-no
-800E7A60	_._12Unk_800B7570	36	1	1	order	-	1	0		ro-no
-800E7A84	__12Unk_800B7570	92	0	0	shared _vt.12Unk_800B7570	-	1	0		no
-800E7AE0	func_800E7AE0	28	1	1	shared _vt.12Unk_800B7570	-	1	0		ro-no
-800E7AFC	func_800E7AFC	136	0	0	shared _vt.12Unk_800B7570	-	0	0		no
-800E7B84	func_800E7B84	136	0	0	shared _vt.12Unk_800B7570	-	0	0		no
-800E7C0C	func_800E7C0C	136	0	0	shared _vt.12Unk_800B7570	-	0	0		no
-800E7C94	func_800E7C94	28	0	0	shared _vt.12Unk_800B7570	-	1	0		no
-800E7CB0	func_800E7CB0	28	1	1	shared _vt.12Unk_800B7570	-	1	0		ro-no
-800E7CCC	func_800E7CCC		0	0	shared _vt.12Unk_800B7570	-	1	0		no
+800E7650	getLink__9UiElementl	224					1	0		start
+800E7730	drawTextLines__9UiElementPCcf	332	1	1	align	-	3	0		ro-no
+800E787C	setCallerName__9UiElementPCc	92	0	0	order	-	1	0		no
+800E78D8	showAll__9UiElement	64	0	0	order	-	0	0		no
+800E7918	hideAll__9UiElement	64	0	0	order	-	0	0		no
+800E7958	setStartPos__19ObjectRecord_Props4P5Vec3f	28	0	0	order	-	0	0		no
+800E7974	getStartPos__19ObjectRecord_Props4P5Vec3f	28	0	0	order	-	0	0		no
+800E7990	setHidden__18ObjectRecord_Propsl	8	1	1	order	-	0	0		ro-no
+800E7998	setColor__18ObjectRecord_PropsPUc	36	0	0	order	-	0	0		no
+800E79BC	getProps__9UiElement	12	0	0	order	-	0	0		no
+800E79C8	isListItem__9UiElement	60	0	0	order	-	0	0		no
+800E7A04	isList__9UiElement	20	0	0	order	-	0	0		no
+800E7A18	nextOption__19ObjectRecord_Props2	40	0	0	order	-	0	0		no
+800E7A40	clearLinks__9UiElement	32	1	1	order	-	0	0		ro-no
+800E7A60	_._9UiElement	36	1	1	order	-	1	0		ro-no
+800E7A84	__9UiElement	92	0	0	shared _vt.9UiElement	-	1	0		no
+800E7AE0	render__9UiElement	28	1	1	shared _vt.9UiElement	-	1	0		ro-no
+800E7AFC	playAnim__9UiElementl	136	0	0	shared _vt.9UiElement	-	0	0		no
+800E7B84	playIdleAnim__9UiElement	136	0	0	shared _vt.9UiElement	-	0	0		no
+800E7C0C	func_800E7C0C	136	0	0	shared _vt.9UiElement	-	0	0		no
+800E7C94	release__9UiElement	28	0	0	shared _vt.9UiElement	-	1	0		no
+800E7CB0	advance__9UiElementl	28	1	1	shared _vt.9UiElement	-	1	0		ro-no
+800E7CCC	reset__9UiElement		0	0	shared _vt.9UiElement	-	1	0		no

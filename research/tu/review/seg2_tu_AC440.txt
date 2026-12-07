@@ -4,36 +4,36 @@
 # table D_800B7090 (tu_AC440, 18 ptrs): func_800E69BC  + elsewhere tu_43DD0:5 tu_463C0:3 tu_49630:3 tu_49A80:6
 # table D_800B7128 (tu_AC440, 4 ptrs): func_800E69D8  + elsewhere tu_49D50:3
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_800E4060 | 800E4060 | 0x124 | - | func_800E4184 | - | func_800E4BD4 func_800E4DF8 func_800E641C | tu_463C0 tu_49A80 tu_A2C70 | 2 | -; shared 1 | - | -
-no | func_800E4184 | 800E4184 | 0x42C | - | - | tu_85BC0:1 | func_800E4060 func_800E46D0 func_800E47AC func_800E4898 func_800E4BD4 func_800E4DF8 func_800E5B98 func_800E5BB8 func_800E5CE8 func_800E641C func_800E6750 | libc tu_8EB0 tu_A2C70 | 4: MCLG | -; shared 2 | - | -
-no | func_800E45B0 | 800E45B0 | 0x120 | - | func_800E5CE8 | - | func_800E623C func_800E641C | - | 1 | -; shared 1 | - | -
-no | func_800E46D0 | 800E46D0 | 0xDC | - | func_800E4184 func_800E4BD4 func_800E4DF8 func_800E5BB8 func_800E5F1C | - | func_800E641C | - | 1 | - | - | -
-no | func_800E47AC | 800E47AC | 0xEC | - | func_800E4184 func_800E4BD4 func_800E4DF8 func_800E5BB8 func_800E5CE8 func_800E5F1C | tu_8A2A0:1 | func_800E641C func_800E64A8 | tu_477C0 tu_9D0B0 | 0 | -; shared 1 | - | -
-no | func_800E4898 | 800E4898 | 0x19C | - | func_800E4184 | - | func_800E641C | tu_A2C70 | 0 | -; shared 2 | - | -
-no | func_800E4A34 | 800E4A34 | 0x1A0 | - | - | tu_9FDA0:1 | func_800E5684 func_800E641C func_800E65C4 | tu_463C0 tu_49A80 tu_8EB0 tu_94390 tu_967F0 tu_A2C70 | 4: LV1 || LGF1 | -; shared 4 | - | -
-no | func_800E4BD4 | 800E4BD4 | 0x224 | - | func_800E4060 func_800E4184 | tu_9FDA0:1 | func_800E46D0 func_800E47AC func_800E5044 func_800E623C func_800E641C | tu_43DD0 tu_463C0 tu_49A80 tu_A2C70 | 2 | -; shared 2 | - | -
-no | func_800E4DF8 | 800E4DF8 | 0x24C | - | func_800E4060 func_800E4184 func_800E605C | tu_9FDA0:1 | func_800E46D0 func_800E47AC func_800E5044 func_800E623C func_800E6330 func_800E641C | tu_43DD0 tu_463C0 tu_49A80 tu_A2C70 | 2 | -; shared 2 | - | -
-no | func_800E5044 | 800E5044 | 0x640 | - | func_800E4BD4 func_800E4DF8 | - | - | libc tu_967F0 tu_B00E0 | 1: Paperboy || SGB4 | -; shared 4 | - | -
-no | func_800E5684 | 800E5684 | 0x514 | - | func_800E4A34 | - | - | libc tu_967F0 tu_B00E0 | 0 | -; shared 5 | - | -
-no | func_800E5B98 | 800E5B98 | 0x20 | - | func_800E4184 | tu_85BC0:1 | func_800E641C | - | 0 | - | - | -
-no | func_800E5BB8 | 800E5BB8 | 0x130 | - | func_800E4184 func_800E605C | tu_89D80:1 | func_800E46D0 func_800E47AC func_800E623C func_800E6330 func_800E641C | tu_A2C70 | 0 | -; shared 2 | - | -
-no | func_800E5CE8 | 800E5CE8 | 0x234 | - | func_800E4184 func_800E605C | - | func_800E45B0 func_800E47AC func_800E623C func_800E6330 func_800E641C | tu_A2C70 | 0 | -; shared 2 | - | -
-no | func_800E5F1C | 800E5F1C | 0x140 | - | func_800E605C | tu_85BC0:1 | func_800E46D0 func_800E47AC func_800E623C func_800E6330 func_800E641C | tu_A2C70 | 0 | -; shared 2 | - | -
-no | func_800E605C | 800E605C | 0x1E0 | - | - | tu_85BC0:1 | func_800E4DF8 func_800E5BB8 func_800E5CE8 func_800E5F1C func_800E623C func_800E6330 func_800E641C | tu_9D0B0 tu_A2C70 | 1 | D_80128490; shared 4 | - | -
-no | func_800E623C | 800E623C | 0xF4 | - | func_800E45B0 func_800E4BD4 func_800E4DF8 func_800E5BB8 func_800E5CE8 func_800E5F1C func_800E605C func_800E6330 func_800E6750 | - | - | tu_477C0 tu_4A000 | 0 | - | - | -
-no | func_800E6330 | 800E6330 | 0xEC | - | func_800E4DF8 func_800E5BB8 func_800E5CE8 func_800E5F1C func_800E605C | - | func_800E623C | tu_477C0 tu_9D0B0 | 0 | -; shared 1 | - | -
-no | func_800E641C | 800E641C | 0x8C | - | func_800E4060 func_800E4184 func_800E45B0 func_800E46D0 func_800E47AC func_800E4898 func_800E4A34 func_800E4BD4 func_800E4DF8 func_800E5B98 func_800E5BB8 func_800E5CE8 func_800E5F1C func_800E605C func_800E65C4 func_800E6750 func_800E6830 | tu_AEDE0:3 | - | tu_477C0 | 0 | - | - | -
-no | func_800E64A8 | 800E64A8 | 0x68 | - | func_800E47AC | - | - | tu_477C0 | 0 | - | - | -
-no | func_800E6510 | 800E6510 | 0x10 | - | - | tu_8A2A0:1 | - | - | 0 | - | - | -
-no | func_800E6520 | 800E6520 | 0xA4 | - | - | - | - | - | 0 | - | - | -
-no | func_800E65C4 | 800E65C4 | 0x18C | - | func_800E4A34 | tu_AEDE0:1 | func_800E641C | tu_43DD0 tu_463C0 tu_49A80 | 2 | - | - | -
-no | func_800E6750 | 800E6750 | 0x94 | - | func_800E4184 | tu_85BC0:1 tu_8A2A0:1 | func_800E623C func_800E641C | - | 0 | -; shared 1 | - | -
-no | func_800E67E4 | 800E67E4 | 0x4C | - | - | tu_AEDE0:1 | - | tu_9D0B0 | 0 | -; shared 1 | - | -
-no | func_800E6830 | 800E6830 | 0x3C | - | - | tu_A2C70:1 tu_AEDE0:1 | func_800E641C | - | 0 | - | - | -
-no | func_800E686C | 800E686C | 0x58 | - | - | tu_8EB0:1 | - | - | 0 | - | - | -
-no | func_800E68C4 | 800E68C4 | 0xA0 | - | - | tu_8EB0:1 | - | tu_49D50 tu_4BF70 | 1 | -; shared 1 | - | -
-no | func_800E6964 | 800E6964 | 0x1C | - | - | - | - | libc | 0 | - | - | -
-no | _._12Unk_800E69AC | 800E6980 | 0x2C | - | - | tu_8EB0:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
-no | __12Unk_800E69AC | 800E69AC | 0x10 | - | - | tu_8EB0:1 | - | - | 0 | -; shared 1 | - | -
+START | askDeleteSave__11PakSaveMenu | 800E4060 | 0x124 | - | handleResult__11PakSaveMenul | - | saveGame__11PakSaveMenu startSave__11PakSaveMenu getPak__11PakSaveMenu | tu_463C0 tu_49A80 tu_A2C70 | 2 | -; shared 1 | - | -
+no | handleResult__11PakSaveMenul | 800E4184 | 0x42C | - | - | tu_85BC0:1 | askDeleteSave__11PakSaveMenu isPakFull__11PakSaveMenu wasPakSwapped__11PakSaveMenu startMode__11PakSaveMenu saveGame__11PakSaveMenu startSave__11PakSaveMenu touchPak__11PakSaveMenu checkPakForMenu__11PakSaveMenu checkPakForLoad__11PakSaveMenu getPak__11PakSaveMenu isPakReady__11PakSaveMenu | libc tu_8EB0 tu_A2C70 | 4: MCLG | -; shared 2 | - | -
+no | isPakUnreadable__11PakSaveMenu | 800E45B0 | 0x120 | - | checkPakForLoad__11PakSaveMenu | - | rereadPak__11PakSaveMenu getPak__11PakSaveMenu | - | 1 | -; shared 1 | - | -
+no | isPakFull__11PakSaveMenu | 800E46D0 | 0xDC | - | handleResult__11PakSaveMenul saveGame__11PakSaveMenu startSave__11PakSaveMenu checkPakForMenu__11PakSaveMenu checkPakForSave__11PakSaveMenu | - | getPak__11PakSaveMenu | - | 1 | - | - | -
+no | wasPakSwapped__11PakSaveMenu | 800E47AC | 0xEC | - | handleResult__11PakSaveMenul saveGame__11PakSaveMenu startSave__11PakSaveMenu checkPakForMenu__11PakSaveMenu checkPakForLoad__11PakSaveMenu checkPakForSave__11PakSaveMenu | tu_8A2A0:1 | getPak__11PakSaveMenu getPort__11PakSaveMenu | tu_477C0 tu_9D0B0 | 0 | -; shared 1 | - | -
+no | startMode__11PakSaveMenu | 800E4898 | 0x19C | - | handleResult__11PakSaveMenul | - | getPak__11PakSaveMenu | tu_A2C70 | 0 | -; shared 2 | - | -
+no | loadGame__11PakSaveMenu | 800E4A34 | 0x1A0 | - | - | tu_9FDA0:1 | applySaveImage__11PakSaveMenu getPak__11PakSaveMenu readSave__11PakSaveMenuPl | tu_463C0 tu_49A80 tu_8EB0 tu_94390 tu_967F0 tu_A2C70 | 4: LV1 || LGF1 | -; shared 4 | - | -
+no | saveGame__11PakSaveMenu | 800E4BD4 | 0x224 | - | askDeleteSave__11PakSaveMenu handleResult__11PakSaveMenul | tu_9FDA0:1 | isPakFull__11PakSaveMenu wasPakSwapped__11PakSaveMenu buildSaveImage__11PakSaveMenu rereadPak__11PakSaveMenu getPak__11PakSaveMenu | tu_43DD0 tu_463C0 tu_49A80 tu_A2C70 | 2 | -; shared 2 | - | -
+no | startSave__11PakSaveMenu | 800E4DF8 | 0x24C | - | askDeleteSave__11PakSaveMenu handleResult__11PakSaveMenul pollPak__11PakSaveMenul | tu_9FDA0:1 | isPakFull__11PakSaveMenu wasPakSwapped__11PakSaveMenu buildSaveImage__11PakSaveMenu rereadPak__11PakSaveMenu rereadPakStatus__11PakSaveMenu getPak__11PakSaveMenu | tu_43DD0 tu_463C0 tu_49A80 tu_A2C70 | 2 | -; shared 2 | - | -
+no | buildSaveImage__11PakSaveMenu | 800E5044 | 0x640 | - | saveGame__11PakSaveMenu startSave__11PakSaveMenu | - | - | libc tu_967F0 tu_B00E0 | 1: Paperboy || SGB4 | -; shared 4 | - | -
+no | applySaveImage__11PakSaveMenu | 800E5684 | 0x514 | - | loadGame__11PakSaveMenu | - | - | libc tu_967F0 tu_B00E0 | 0 | -; shared 5 | - | -
+no | touchPak__11PakSaveMenu | 800E5B98 | 0x20 | - | handleResult__11PakSaveMenul | tu_85BC0:1 | getPak__11PakSaveMenu | - | 0 | - | - | -
+no | checkPakForMenu__11PakSaveMenu | 800E5BB8 | 0x130 | - | handleResult__11PakSaveMenul pollPak__11PakSaveMenul | tu_89D80:1 | isPakFull__11PakSaveMenu wasPakSwapped__11PakSaveMenu rereadPak__11PakSaveMenu rereadPakStatus__11PakSaveMenu getPak__11PakSaveMenu | tu_A2C70 | 0 | -; shared 2 | - | -
+no | checkPakForLoad__11PakSaveMenu | 800E5CE8 | 0x234 | - | handleResult__11PakSaveMenul pollPak__11PakSaveMenul | - | isPakUnreadable__11PakSaveMenu wasPakSwapped__11PakSaveMenu rereadPak__11PakSaveMenu rereadPakStatus__11PakSaveMenu getPak__11PakSaveMenu | tu_A2C70 | 0 | -; shared 2 | - | -
+no | checkPakForSave__11PakSaveMenu | 800E5F1C | 0x140 | - | pollPak__11PakSaveMenul | tu_85BC0:1 | isPakFull__11PakSaveMenu wasPakSwapped__11PakSaveMenu rereadPak__11PakSaveMenu rereadPakStatus__11PakSaveMenu getPak__11PakSaveMenu | tu_A2C70 | 0 | -; shared 2 | - | -
+no | pollPak__11PakSaveMenul | 800E605C | 0x1E0 | - | - | tu_85BC0:1 | startSave__11PakSaveMenu checkPakForMenu__11PakSaveMenu checkPakForLoad__11PakSaveMenu checkPakForSave__11PakSaveMenu rereadPak__11PakSaveMenu rereadPakStatus__11PakSaveMenu getPak__11PakSaveMenu | tu_9D0B0 tu_A2C70 | 1 | sPakPollTime; shared 4 | - | -
+no | rereadPak__11PakSaveMenu | 800E623C | 0xF4 | - | isPakUnreadable__11PakSaveMenu saveGame__11PakSaveMenu startSave__11PakSaveMenu checkPakForMenu__11PakSaveMenu checkPakForLoad__11PakSaveMenu checkPakForSave__11PakSaveMenu pollPak__11PakSaveMenul rereadPakStatus__11PakSaveMenu isPakReady__11PakSaveMenu | - | - | tu_477C0 tu_4A000 | 0 | - | - | -
+no | rereadPakStatus__11PakSaveMenu | 800E6330 | 0xEC | - | startSave__11PakSaveMenu checkPakForMenu__11PakSaveMenu checkPakForLoad__11PakSaveMenu checkPakForSave__11PakSaveMenu pollPak__11PakSaveMenul | - | rereadPak__11PakSaveMenu | tu_477C0 tu_9D0B0 | 0 | -; shared 1 | - | -
+no | getPak__11PakSaveMenu | 800E641C | 0x8C | - | askDeleteSave__11PakSaveMenu handleResult__11PakSaveMenul isPakUnreadable__11PakSaveMenu isPakFull__11PakSaveMenu wasPakSwapped__11PakSaveMenu startMode__11PakSaveMenu loadGame__11PakSaveMenu saveGame__11PakSaveMenu startSave__11PakSaveMenu touchPak__11PakSaveMenu checkPakForMenu__11PakSaveMenu checkPakForLoad__11PakSaveMenu checkPakForSave__11PakSaveMenu pollPak__11PakSaveMenul readSave__11PakSaveMenuPl isPakReady__11PakSaveMenu ackPakChange__11PakSaveMenu | tu_AEDE0:3 | - | tu_477C0 | 0 | - | - | -
+no | getPort__11PakSaveMenu | 800E64A8 | 0x68 | - | wasPakSwapped__11PakSaveMenu | - | - | tu_477C0 | 0 | - | - | -
+no | isPal__11PakSaveMenu | 800E6510 | 0x10 | - | - | tu_8A2A0:1 | - | - | 0 | - | - | -
+no | hasRoomForSave__11PakSaveMenuP13PakFileSystem | 800E6520 | 0xA4 | - | - | - | - | - | 0 | - | - | -
+no | readSave__11PakSaveMenuPl | 800E65C4 | 0x18C | - | loadGame__11PakSaveMenu | tu_AEDE0:1 | getPak__11PakSaveMenu | tu_43DD0 tu_463C0 tu_49A80 | 2 | - | - | -
+no | isPakReady__11PakSaveMenu | 800E6750 | 0x94 | - | handleResult__11PakSaveMenul | tu_85BC0:1 tu_8A2A0:1 | rereadPak__11PakSaveMenu getPak__11PakSaveMenu | - | 0 | -; shared 1 | - | -
+no | notePakChange__11PakSaveMenul | 800E67E4 | 0x4C | - | - | tu_AEDE0:1 | - | tu_9D0B0 | 0 | -; shared 1 | - | -
+no | ackPakChange__11PakSaveMenu | 800E6830 | 0x3C | - | - | tu_A2C70:1 tu_AEDE0:1 | getPak__11PakSaveMenu | - | 0 | - | - | -
+no | shutdown__11PakSaveMenu | 800E686C | 0x58 | - | - | tu_8EB0:1 | - | - | 0 | - | - | -
+no | init__11PakSaveMenu | 800E68C4 | 0xA0 | - | - | tu_8EB0:1 | - | tu_49D50 tu_4BF70 | 1 | -; shared 1 | - | -
+no | setReturnScreen__11PakSaveMenuPCc | 800E6964 | 0x1C | - | - | - | - | libc | 0 | - | - | -
+no | _._11PakSaveMenu | 800E6980 | 0x2C | - | - | tu_8EB0:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
+no | __11PakSaveMenu | 800E69AC | 0x10 | - | - | tu_8EB0:1 | - | - | 0 | -; shared 1 | - | -
 no | func_800E69BC | 800E69BC | 0x1C | - | - | tbl:D_800B7090 | - | tu_463C0 | 0 | - | - | 1: tu_49A80
 no | func_800E69D8 | 800E69D8 | 0x1C | - | - | tbl:D_800B7128 | - | tu_49D50 | 0 | - | - | -

@@ -2,49 +2,49 @@
 # rodata: 10 labels 80001530-800015D0
 # data: 5 labels 8006F620-80070AF0
 # bss: 2 labels 8008CA40-8008CB10
-# ctor list: func_80018F2C
-# dtor list: func_80018F6C
-# table _vt.11GolFontBase (tu_18120, 9 ptrs): func_80017520 _._11GolFontBase func_800198C4  + elsewhere tu_109C0:6
-# table _vt.12Unk_80002A08 (tu_2D1C0, 10 ptrs): func_80017520  + elsewhere tu_2D1C0:8 tu_46B40:1
+# ctor list: _GLOBAL_.I.gFontTexture
+# dtor list: _GLOBAL_.D.gFontTexture
+# table _vt.11GolFontBase (tu_18120, 9 ptrs): build__11GolFontBasePCcP15GolRenderDevice _._11GolFontBase free__11GolFontBase  + elsewhere tu_109C0:6
+# table _vt.7N64Font (tu_2D1C0, 10 ptrs): build__11GolFontBasePCcP15GolRenderDevice  + elsewhere tu_2D1C0:8 tu_46B40:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_80017520 | 80017520 | 0x1CC | - | - | tbl:_vt.11GolFontBase tbl:_vt.12Unk_80002A08 | func_800176EC func_800179CC func_80017DA8 func_8001908C | libc | 1 | D_8006F624 D_8008CA40; shared 2 | - | -
-no | func_800176EC | 800176EC | 0x1E4 | - | func_80017520 | - | func_80019648 func_80019724 func_80019800 | _op_vdel _op_vnew sprintf | 2: Incomplete font image: %s\nmissing chara | D_8006F624 | - | -
-ro-no ro:shared D_80001530 da:shared D_8006F624 | func_800178D0 | 800178D0 | 0xFC | - | func_80019648 func_80019724 | - | - | - | 0 | D_8006F624 | - | -
-no | func_800179CC | 800179CC | 0x3DC | - | func_80017520 | - | - | - | 1 | - | - | -
-no | func_80017DA8 | 80017DA8 | 0x1D8 | - | func_80017520 | - | - | - | 0 | D_8006F624 D_8008CA40 | - | -
-ro-no ro:shared D_80001530 da:shared D_8006F624 | func_80017F80 | 80017F80 | 0x42C | - | - | - | func_80019398 | tu_10CC0 | 4 | - | - | -
-no | func_800183AC | 800183AC | 0x404 | - | - | - | func_80018B94 func_80019398 | tu_10CC0 | 2 | D_8008CA90 | - | -
-ro-no ro:shared D_80001530 da:shared D_8006F624 | func_800187B0 | 800187B0 | 0x26C | - | - | tu_318E0:1 | func_80018B94 func_80019398 | tu_10CC0 | 0 | D_8008CA90 | - | -
-no | func_80018A1C | 80018A1C | 0x178 | - | func_80018B94 | - | - | - | 0 | - | - | -
-no | func_80018B94 | 80018B94 | 0x398 | - | func_800183AC func_800187B0 func_800190B8 func_80019250 | - | func_80018A1C | - | 1 | D_8008CA90 | - | -
-no | func_80018F2C | 80018F2C | 0x40 | - | - | - | - | tu_27750 tu_29B80 | 1 | D_8008CA40 | ctor | -
-no | func_80018F6C | 80018F6C | 0x24 | - | - | - | - | tu_27B10 | 0 | D_8008CA40 | dtor | -
-ro-no ro:shared D_80001530 da:shared D_8006F624 | func_80018F90 | 80018F90 | 0xF0 | - | - | - | - | - | 0 | - | - | -
-ro-no ro:shared D_80001530 da:shared D_8006F624 | func_80019080 | 80019080 | 0xC | - | - | tu_7FE0:1 | - | - | 0 | -; shared 1 | - | -
-no | func_8001908C | 8001908C | 0x2C | - | func_80017520 | - | - | - | 0 | - | - | -
-no | func_800190B8 | 800190B8 | 0x198 | - | - | tu_318E0:1 | func_80018B94 | tu_10CC0 | 0 | D_8008CA90 | - | -
-ro-no ro:shared D_80001530 da:shared D_8006F624 | func_80019250 | 80019250 | 0x148 | - | - | tu_318E0:1 | func_80018B94 | - | 0 | D_8008CA90 | - | -
-no | func_80019398 | 80019398 | 0x70 | - | func_80017F80 func_800183AC func_800187B0 func_80019408 func_80019520 | - | - | - | 0 | - | - | -
-no | func_80019408 | 80019408 | 0x118 | - | - | tu_FB4B0:1 | func_80019398 | string | 0 | - | - | -
-ro-no ro:shared D_80001530 da:shared D_8006F624 | func_80019520 | 80019520 | 0x128 | - | - | tu_FB4B0:1 | func_80019398 | tu_10CC0 | 0 | - | - | -
-no | func_80019648 | 80019648 | 0xDC | - | func_800176EC | - | func_800178D0 | - | 0 | D_8006F624 | - | -
-no | func_80019724 | 80019724 | 0xDC | - | func_800176EC | - | func_800178D0 | - | 0 | D_8006F624 | - | -
-ro-no ro:shared D_80001530 da:shared D_8006F624 | func_80019800 | 80019800 | 0xC4 | - | func_800176EC | - | - | - | 0 | D_8006F624 | - | -
-no | func_800198C4 | 800198C4 | 0x60 | - | _._11GolFontBase | tbl:_vt.11GolFontBase tu_2D1C0:1 | - | _op_vdel | 0 | - | - | -
-no | func_80019924 | 80019924 | 0x6C | - | func_80019990 func_80019ABC func_80019BE8 | - | - | _op_vnew tu_4BF70 | 1 | -; shared 1 | - | -
-ro-no ro:shared _vt.11GolFontBase da:align | func_80019990 | 80019990 | 0x12C | - | - | - | func_80019924 | tu_10CC0 | 0 | - | - | -
-no | func_80019ABC | 80019ABC | 0x12C | - | - | - | func_80019924 | - | 0 | D_8006F628 | - | -
-no | func_80019BE8 | 80019BE8 | 0xF4 | - | - | tu_17910:1 | func_80019924 | tu_10CC0 | 0 | - | - | -
-no | func_80019CDC | 80019CDC | 0x2C | - | __11GolFontBase | - | - | - | 0 | - | - | -
-no | _._11GolFontBase | 80019D08 | 0x50 | - | - | tbl:_vt.11GolFontBase tu_2D1C0:1 | func_800198C4 | tu_4BF70 | 1 | - | - | -
-no | __11GolFontBase | 80019D58 | 0x40 | - | - | tu_2D1C0:1 | func_80019CDC | - | 1 | - | - | -
-no | func_80019D98 | 80019D98 | 0x18 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_80019DB0 | 80019DB0 | 0x18 | - | - | - | - | - | 0 | - | - | -
-no | func_80019DC8 | 80019DC8 | 0xC | - | - | - | - | - | 0 | - | - | -
-no | func_80019DD4 | 80019DD4 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | func_80019DDC | 80019DDC | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_11570 tu_23450 tu_3DE40 tu_94AA0 tu_E1460
-no | func_80019DE8 | 80019DE8 | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_146D0
-no | func_80019DF4 | 80019DF4 | 0xC | - | - | - | - | - | 0 | - | - | 11: tu_108960 tu_10A650 tu_10B520 tu_29290 tu_38440 tu_41CE0
-open ro:- da:- | func_80019E00 | 80019E00 | 0x28 | - | - | - | - | - | 0 | - | - | -
-no | func_80019E28 | 80019E28 | 0x20 | - | - | - | - | - | 0 | - | - | -
-no | func_80019E48 | 80019E48 | 0xC | - | - | - | - | - | 0 | - | - | -
+START | build__11GolFontBasePCcP15GolRenderDevice | 80017520 | 0x1CC | - | - | tbl:_vt.11GolFontBase tbl:_vt.7N64Font | measureGlyphs__11GolFontBasePCc packStrips__11GolFontBaseP15GolRenderDeviceP16GolSurfaceFormat blitGlyphs__11GolFontBase Font_CompareGlyphs | libc | 1 | gFontTexturePtr gFontTexture; shared 2 | - | -
+no | measureGlyphs__11GolFontBasePCc | 800176EC | 0x1E4 | - | build__11GolFontBasePCcP15GolRenderDevice | - | countSeparatorColumns__11GolFontBasePlPUcll countGlyphColumns__11GolFontBasePlPUcll readReferenceColumn__11GolFontBasePlPUcl | _op_vdel _op_vnew sprintf | 2: Incomplete font image: %s\nmissing chara | gFontTexturePtr | - | -
+ro-no ro:shared D_80001530 da:shared gFontTexturePtr | isSeparatorColumn__11GolFontBasePlPUcll | 800178D0 | 0xFC | - | countSeparatorColumns__11GolFontBasePlPUcll countGlyphColumns__11GolFontBasePlPUcll | - | - | - | 0 | gFontTexturePtr | - | -
+no | packStrips__11GolFontBaseP15GolRenderDeviceP16GolSurfaceFormat | 800179CC | 0x3DC | - | build__11GolFontBasePCcP15GolRenderDevice | - | - | - | 1 | - | - | -
+no | blitGlyphs__11GolFontBase | 80017DA8 | 0x1D8 | - | build__11GolFontBasePCcP15GolRenderDevice | - | - | - | 0 | gFontTexturePtr gFontTexture | - | -
+ro-no ro:shared D_80001530 da:shared gFontTexturePtr | measureWrapped__11GolFontBaseP9GolStringllffPUlPl | 80017F80 | 0x42C | - | - | - | findGlyph__11GolFontBaseUs | tu_10CC0 | 4 | - | - | -
+no | drawWrapped__11GolFontBaseP9GolStringP15GolRenderDevicellllffP7GolRectll | 800183AC | 0x404 | - | - | - | drawGlyphs__11GolFontBaseUlP15GolRenderDevicellffP7GolRectl findGlyph__11GolFontBaseUs | tu_10CC0 | 2 | gGlyphIndexBuf | - | -
+ro-no ro:shared D_80001530 da:shared gFontTexturePtr | drawInBox__11GolFontBaseP9GolStringP15GolRenderDevicellffP7GolRectl | 800187B0 | 0x26C | - | - | tu_318E0:1 | drawGlyphs__11GolFontBaseUlP15GolRenderDevicellffP7GolRectl findGlyph__11GolFontBaseUs | tu_10CC0 | 0 | gGlyphIndexBuf | - | -
+no | getClipRect__11GolFontBaseP15GolRenderDeviceP7GolRectT2 | 80018A1C | 0x178 | - | drawGlyphs__11GolFontBaseUlP15GolRenderDevicellffP7GolRectl | - | - | - | 0 | - | - | -
+no | drawGlyphs__11GolFontBaseUlP15GolRenderDevicellffP7GolRectl | 80018B94 | 0x398 | - | drawWrapped__11GolFontBaseP9GolStringP15GolRenderDevicellllffP7GolRectll drawInBox__11GolFontBaseP9GolStringP15GolRenderDevicellffP7GolRectl drawString__11GolFontBaseP9GolStringP15GolRenderDevicellffP7GolRectl drawCString__11GolFontBasePUcP15GolRenderDevicellffP7GolRectl | - | getClipRect__11GolFontBaseP15GolRenderDeviceP7GolRectT2 | - | 1 | gGlyphIndexBuf | - | -
+no | _GLOBAL_.I.gFontTexture | 80018F2C | 0x40 | - | - | - | - | tu_27750 tu_29B80 | 1 | gFontTexture | ctor | -
+no | _GLOBAL_.D.gFontTexture | 80018F6C | 0x24 | - | - | - | - | tu_27B10 | 0 | gFontTexture | dtor | -
+ro-no ro:shared D_80001530 da:shared gFontTexturePtr | Font_ClipGlyph | 80018F90 | 0xF0 | - | - | - | - | - | 0 | - | - | -
+ro-no ro:shared D_80001530 da:shared gFontTexturePtr | Font_SetHeap | 80019080 | 0xC | - | - | tu_7FE0:1 | - | - | 0 | -; shared 1 | - | -
+no | Font_CompareGlyphs | 8001908C | 0x2C | - | build__11GolFontBasePCcP15GolRenderDevice | - | - | - | 0 | - | - | -
+no | drawString__11GolFontBaseP9GolStringP15GolRenderDevicellffP7GolRectl | 800190B8 | 0x198 | - | - | tu_318E0:1 | drawGlyphs__11GolFontBaseUlP15GolRenderDevicellffP7GolRectl | tu_10CC0 | 0 | gGlyphIndexBuf | - | -
+ro-no ro:shared D_80001530 da:shared gFontTexturePtr | drawCString__11GolFontBasePUcP15GolRenderDevicellffP7GolRectl | 80019250 | 0x148 | - | - | tu_318E0:1 | drawGlyphs__11GolFontBaseUlP15GolRenderDevicellffP7GolRectl | - | 0 | gGlyphIndexBuf | - | -
+no | findGlyph__11GolFontBaseUs | 80019398 | 0x70 | - | measureWrapped__11GolFontBaseP9GolStringllffPUlPl drawWrapped__11GolFontBaseP9GolStringP15GolRenderDevicellllffP7GolRectll drawInBox__11GolFontBaseP9GolStringP15GolRenderDevicellffP7GolRectl measureCString__11GolFontBasePUcPlT2 measureString__11GolFontBaseP9GolStringPlT2 | - | - | - | 0 | - | - | -
+no | measureCString__11GolFontBasePUcPlT2 | 80019408 | 0x118 | - | - | tu_FB4B0:1 | findGlyph__11GolFontBaseUs | string | 0 | - | - | -
+ro-no ro:shared D_80001530 da:shared gFontTexturePtr | measureString__11GolFontBaseP9GolStringPlT2 | 80019520 | 0x128 | - | - | tu_FB4B0:1 | findGlyph__11GolFontBaseUs | tu_10CC0 | 0 | - | - | -
+no | countSeparatorColumns__11GolFontBasePlPUcll | 80019648 | 0xDC | - | measureGlyphs__11GolFontBasePCc | - | isSeparatorColumn__11GolFontBasePlPUcll | - | 0 | gFontTexturePtr | - | -
+no | countGlyphColumns__11GolFontBasePlPUcll | 80019724 | 0xDC | - | measureGlyphs__11GolFontBasePCc | - | isSeparatorColumn__11GolFontBasePlPUcll | - | 0 | gFontTexturePtr | - | -
+ro-no ro:shared D_80001530 da:shared gFontTexturePtr | readReferenceColumn__11GolFontBasePlPUcl | 80019800 | 0xC4 | - | measureGlyphs__11GolFontBasePCc | - | - | - | 0 | gFontTexturePtr | - | -
+no | free__11GolFontBase | 800198C4 | 0x60 | - | _._11GolFontBase | tbl:_vt.11GolFontBase tu_2D1C0:1 | - | _op_vdel | 0 | - | - | -
+no | allocGlyphs__11GolFontBasel | 80019924 | 0x6C | - | createFromString__11GolFontBasePCcP15GolRenderDevicePUcP9GolStringl createFromCString__11GolFontBasePCcP15GolRenderDevicePUcT3l createFromTable__11GolFontBaseP15GolRenderDeviceP9GolStringl | - | - | _op_vnew tu_4BF70 | 1 | -; shared 1 | - | -
+ro-no ro:shared _vt.11GolFontBase da:align | createFromString__11GolFontBasePCcP15GolRenderDevicePUcP9GolStringl | 80019990 | 0x12C | - | - | - | allocGlyphs__11GolFontBasel | tu_10CC0 | 0 | - | - | -
+no | createFromCString__11GolFontBasePCcP15GolRenderDevicePUcT3l | 80019ABC | 0x12C | - | - | - | allocGlyphs__11GolFontBasel | - | 0 | gDefaultCharSet | - | -
+no | createFromTable__11GolFontBaseP15GolRenderDeviceP9GolStringl | 80019BE8 | 0xF4 | - | - | tu_17910:1 | allocGlyphs__11GolFontBasel | tu_10CC0 | 0 | - | - | -
+no | reset__11GolFontBase | 80019CDC | 0x2C | - | __11GolFontBase | - | - | - | 0 | - | - | -
+no | _._11GolFontBase | 80019D08 | 0x50 | - | - | tbl:_vt.11GolFontBase tu_2D1C0:1 | free__11GolFontBase | tu_4BF70 | 1 | - | - | -
+no | __11GolFontBase | 80019D58 | 0x40 | - | - | tu_2D1C0:1 | reset__11GolFontBase | - | 1 | - | - | -
+no | getColor__11GolFontBaseP9ColorRGBA | 80019D98 | 0x18 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | setColor__11GolFontBaseP9ColorRGBA | 80019DB0 | 0x18 | - | - | - | - | - | 0 | - | - | -
+no | isColorKeyed__11GolFontBase | 80019DC8 | 0xC | - | - | - | - | - | 0 | - | - | -
+no | setSpacing__11GolFontBasel | 80019DD4 | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | getSpacing__11GolFontBase | 80019DDC | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_11570 tu_23450 tu_3DE40 tu_94AA0 tu_E1460
+no | isBuilt__11GolFontBase | 80019DE8 | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_146D0
+no | getHeight__11GolFontBase | 80019DF4 | 0xC | - | - | - | - | - | 0 | - | - | 11: tu_108960 tu_10A650 tu_10B520 tu_29290 tu_38440 tu_41CE0
+open ro:- da:- | setImageName__11GolFontBaseP6Bytes8 | 80019E00 | 0x28 | - | - | - | - | - | 0 | - | - | -
+no | setColorKey__11GolFontBaseP9ColorRGBA | 80019E28 | 0x20 | - | - | - | - | - | 0 | - | - | -
+no | setFlags__11GolFontBaseUs | 80019E48 | 0xC | - | - | - | - | - | 0 | - | - | -

@@ -1,46 +1,46 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8013C680	func_8013C680	508					3	0		start
-8013C87C	func_8013C87C	588	0	0	ok	-	12	0		no
-8013CAC8	func_8013CAC8	428	0	0	shared D_8012BC2C	-	5	1		no
-8013CC74	func_8013CC74	1024	0	0	shared D_8012BC2C	order	28	0		no
-8013D074	func_8013D074	304	0	0	shared D_8012BC2C	order	9	0		no
-8013D1A4	func_8013D1A4	452	0	0	shared D_8012BC2C	order	12	0		no
-8013D368	func_8013D368	488	0	0	shared D_8012BC2C	order	12	0		no
-8013D550	func_8013D550	1516	1	1	shared D_8012BC2C	order	59	0		ro-no
-8013DB3C	func_8013DB3C	1200	0	0	shared D_8012BC2C	order	29	0		no
-8013DFEC	func_8013DFEC	684	0	0	shared D_8012BD04	order	14	0		no
-8013E298	func_8013E298	480	0	0	shared D_8012BD04	order	6	1		no
-8013E478	func_8013E478	312	0	0	shared D_8012BD04	shared D_801482A0	0	1		no
-8013E5B0	func_8013E5B0	556	1	1	shared D_8012BD04	shared D_801482A0	0	1		ro-no
-8013E7DC	func_8013E7DC	380	0	0	shared D_8012BD04	shared D_801482A0	4	1		no
-8013E958	func_8013E958	304	0	0	shared D_8012BD04	shared D_801482A0	1	1		no
-8013EA88	func_8013EA88	300	0	0	shared D_8012BD04	shared D_801482A0	0	1		no
-8013EBB4	func_8013EBB4	8	0	0	shared D_8012BD04	shared D_801482A0	1	0		no
-8013EBBC	_._12Unk_8012C2B0	36	0	0	shared D_8012BD04	shared D_801482A0	1	0		no
-8013EBE0	__12Unk_8012C2B0	52	1	1	shared D_8012BD04	shared D_801482A0	1	0		ro-no
-8013EC14	func_8013EC14	28	0	0	shared D_8012BD04	shared D_801482A0	1	0		no
-8013EC30	func_8013EC30	176	1	1	shared D_8012BD04	shared D_801482A0	3	0		ro-no
-8013ECE0	func_8013ECE0	100	1	1	shared D_8012BD04	shared D_801482A0	0	0		ro-no
-8013ED44	func_8013ED44	168	0	0	shared D_8012BD04	shared D_801482A0	0	0		no
-8013EDEC	func_8013EDEC	96	0	0	shared D_8012BD04	shared D_801482A0	0	0		no
-8013EE4C	func_8013EE4C	88	0	0	shared D_8012BD04	shared D_801482A0	0	0		no
-8013EEA4	func_8013EEA4	112	0	0	shared D_8012BD04	shared D_801482A0	0	0		no
-8013EF14	func_8013EF14	160	0	0	shared D_8012BD04	shared D_801482A0	5	0		no
-8013EFB4	func_8013EFB4	8	0	0	shared _vt.12Unk_8012C2B0	shared D_801482A0	0	0		no
-8013EFBC	func_8013EFBC	140	0	0	shared _vt.12Unk_8012C2B0	shared D_801482A0	0	1		no
-8013F048	func_8013F048	116	0	0	shared _vt.12Unk_8012C2B0	shared D_801482A0	0	0		no
-8013F0BC	func_8013F0BC	160	0	0	shared _vt.12Unk_8012C2B0	shared D_801482A0	0	0		no
-8013F15C	func_8013F15C	112	0	0	shared _vt.12Unk_8012C2B0	shared D_801482A0	1	1		no
-8013F1CC	func_8013F1CC	8	0	0	shared _vt.12Unk_8012C2B0	-	1	0		no
-8013F1D4	func_8013F1D4	8	0	0	shared _vt.12Unk_8012C2B0	-	1	0		no
-8013F1DC	func_8013F1DC	8	0	0	shared _vt.12Unk_8012C2B0	-	1	0		no
-8013F1E4	func_8013F1E4	8	0	0	shared _vt.12Unk_8012C2B0	-	1	0		no
-8013F1EC	func_8013F1EC	8	0	0	shared _vt.12Unk_8012C2B0	-	1	0		no
-8013F1F4	func_8013F1F4	8	0	0	shared _vt.12Unk_8012C2B0	-	1	0		no
-8013F1FC	func_8013F1FC	8	0	0	shared _vt.12Unk_8012C2B0	-	1	0		no
-8013F204	func_8013F204	8	0	0	shared _vt.12Unk_8012C2B0	-	1	0		no
-8013F20C	func_8013F20C	8	0	0	shared _vt.12Unk_8012C2B0	-	1	0		no
-8013F214	func_8013F214	8	0	0	shared _vt.12Unk_8012C2B0	-	1	0		no
-8013F21C	func_8013F21C	8	0	0	shared _vt.12Unk_8012C2B0	-	1	0		no
-8013F224	func_8013F224	8	0	0	shared _vt.12Unk_8012C2B0	-	1	0		no
-8013F22C	func_8013F22C		0	0	shared _vt.12Unk_8012C2B0	-	1	0		no
+8013C680	drawSubscriberHits__14UiRoundResultsl	508					3	0		start
+8013C87C	drawRating__14UiRoundResults	588	0	0	ok	-	12	0		no
+8013CAC8	drawSecretCode__14UiRoundResults	428	0	0	shared D_8012BC2C	-	5	1		no
+8013CC74	drawUnlocks__14UiRoundResults	1024	0	0	shared D_8012BC2C	order	28	0		no
+8013D074	drawTimeRemaining__14UiRoundResults	304	0	0	shared D_8012BC2C	order	9	0		no
+8013D1A4	drawCollected__14UiRoundResults	452	0	0	shared D_8012BC2C	order	12	0		no
+8013D368	drawHitTally__14UiRoundResults	488	0	0	shared D_8012BC2C	order	12	0		no
+8013D550	drawBossOutcome__14UiRoundResults	1516	1	1	shared D_8012BC2C	order	59	0		ro-no
+8013DB3C	drawMedalResult__14UiRoundResults	1200	0	0	shared D_8012BC2C	order	29	0		no
+8013DFEC	drawLevelResults__14UiRoundResults	684	0	0	shared D_8012BD04	order	14	0		no
+8013E298	render__14UiRoundResults	480	0	0	shared D_8012BD04	order	6	1		no
+8013E478	tickStepTimer__14UiRoundResultsl	312	0	0	shared D_8012BD04	shared gResultsStep	0	1		no
+8013E5B0	runStep__14UiRoundResultsl	556	1	1	shared D_8012BD04	shared gResultsStep	0	1		ro-no
+8013E7DC	advance__14UiRoundResultsl	380	0	0	shared D_8012BD04	shared gResultsStep	4	1		no
+8013E958	focusIn__14UiRoundResults	304	0	0	shared D_8012BD04	shared gResultsStep	1	1		no
+8013EA88	advanceStep__14UiRoundResults	300	0	0	shared D_8012BD04	shared gResultsStep	0	1		no
+8013EBB4	focusOut__14UiRoundResults	8	0	0	shared D_8012BD04	shared gResultsStep	1	0		no
+8013EBBC	_._14UiRoundResults	36	0	0	shared D_8012BD04	shared gResultsStep	1	0		no
+8013EBE0	__14UiRoundResults	52	1	1	shared D_8012BD04	shared gResultsStep	1	0		ro-no
+8013EC14	release__14UiRoundResults	28	0	0	shared D_8012BD04	shared gResultsStep	1	0		no
+8013EC30	animateMedal__14UiRoundResultsl	176	1	1	shared D_8012BD04	shared gResultsStep	3	0		ro-no
+8013ECE0	countMissedHouses__14UiRoundResults	100	1	1	shared D_8012BD04	shared gResultsStep	0	0		ro-no
+8013ED44	countMapHits__14UiRoundResults	168	0	0	shared D_8012BD04	shared gResultsStep	0	0		no
+8013EDEC	startHouseCount__14UiRoundResults	96	0	0	shared D_8012BD04	shared gResultsStep	0	0		no
+8013EE4C	updateHouseCount__14UiRoundResults	88	0	0	shared D_8012BD04	shared gResultsStep	0	0		no
+8013EEA4	drawMap__14UiRoundResults	112	0	0	shared D_8012BD04	shared gResultsStep	0	0		no
+8013EF14	drawPoints__14UiRoundResults	160	0	0	shared D_8012BD04	shared gResultsStep	5	0		no
+8013EFB4	func_8013EFB4	8	0	0	shared _vt.14UiRoundResults	shared gResultsStep	0	0		no
+8013EFBC	drawStep__14UiRoundResults	140	0	0	shared _vt.14UiRoundResults	shared gResultsStep	0	1		no
+8013F048	updateHitCount__14UiRoundResults	116	0	0	shared _vt.14UiRoundResults	shared gResultsStep	0	0		no
+8013F0BC	updateSubscriberCount__14UiRoundResults	160	0	0	shared _vt.14UiRoundResults	shared gResultsStep	0	0		no
+8013F15C	reset__14UiRoundResults	112	0	0	shared _vt.14UiRoundResults	shared gResultsStep	1	1		no
+8013F1CC	func_8013F1CC	8	0	0	shared _vt.14UiRoundResults	-	1	0		no
+8013F1D4	func_8013F1D4	8	0	0	shared _vt.14UiRoundResults	-	1	0		no
+8013F1DC	func_8013F1DC	8	0	0	shared _vt.14UiRoundResults	-	1	0		no
+8013F1E4	func_8013F1E4	8	0	0	shared _vt.14UiRoundResults	-	1	0		no
+8013F1EC	releaseUp__14UiRoundResults	8	0	0	shared _vt.14UiRoundResults	-	1	0		no
+8013F1F4	pressUp__14UiRoundResults	8	0	0	shared _vt.14UiRoundResults	-	1	0		no
+8013F1FC	releaseDown__14UiRoundResults	8	0	0	shared _vt.14UiRoundResults	-	1	0		no
+8013F204	pressDown__14UiRoundResults	8	0	0	shared _vt.14UiRoundResults	-	1	0		no
+8013F20C	releaseLeft__14UiRoundResults	8	0	0	shared _vt.14UiRoundResults	-	1	0		no
+8013F214	releaseRight__14UiRoundResults	8	0	0	shared _vt.14UiRoundResults	-	1	0		no
+8013F21C	pressLeft__14UiRoundResults	8	0	0	shared _vt.14UiRoundResults	-	1	0		no
+8013F224	pressRight__14UiRoundResults	8	0	0	shared _vt.14UiRoundResults	-	1	0		no
+8013F22C	select__14UiRoundResults		0	0	shared _vt.14UiRoundResults	-	1	0		no

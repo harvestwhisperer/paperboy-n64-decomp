@@ -1,10 +1,10 @@
 #include "common.h"
-#include "types/unk_801296E8.h"
-#include "types/unk_8012D934.h"
+#include "types/cinema_element.h"
+#include "types/cinema_effect.h"
 #include "types/gol_file_parser.h"
 #include "types/gol_model_entity.h"
-#include "types/unk_800BD420.h"
-#include "types/unk_801299F0.h"
+#include "types/gol_skeleton_base.h"
+#include "types/cinema_scene.h"
 #include "src/main/tu_8260.h"
 #include "src/seg3/tu_F5430.h"
 
@@ -13,7 +13,7 @@ INCLUDE_RODATA("src/seg3/tu_F5430", D_80129690);
 
 // Parses one of the element's common tokens: the jointed model (0x5D), model (0x5E) or bsp
 // model (0x5F) it is attached to, by name.
-void Unk_801296E8::func_8012D100(GolFileParser* parser, Unk_801299F0* player, u32 token) {
+void CinemaElement::parseModel(GolFileParser* parser, CinemaScene* player, u32 token) {
     char name[8];
     char msg[0x40];
 
@@ -21,7 +21,7 @@ void Unk_801296E8::func_8012D100(GolFileParser* parser, Unk_801299F0* player, u3
     strncpy(name, (char*)parser->stringValue, 8);
     switch (token) {
         case 0x5D:
-            entity = unk4 = jointed = (GolModelEntity*)player->func_801308A8(name);
+            entity = unk4 = jointed = (GolModelEntity*)player->findJointedModel(name);
             if (jointed == NULL) {
                 strncpy(msg, name, 8);
                 msg[8] = '\0';
@@ -30,7 +30,7 @@ void Unk_801296E8::func_8012D100(GolFileParser* parser, Unk_801299F0* player, u3
             }
             break;
         case 0x5E:
-            entity = unk4 = (GolWorldEntity*)player->func_801308C8(name);
+            entity = unk4 = (GolWorldEntity*)player->findModel(name);
             if (unk4 == NULL) {
                 strncpy(msg, name, 8);
                 msg[8] = '\0';
@@ -39,7 +39,7 @@ void Unk_801296E8::func_8012D100(GolFileParser* parser, Unk_801299F0* player, u3
             }
             break;
         case 0x5F:
-            entity = unk4 = (GolWorldEntity*)player->func_80130888(name);
+            entity = unk4 = (GolWorldEntity*)player->findBspModel(name);
             if (unk4 == NULL) {
                 strncpy(msg, name, 8);
                 msg[8] = '\0';
@@ -53,145 +53,145 @@ void Unk_801296E8::func_8012D100(GolFileParser* parser, Unk_801299F0* player, u3
     }
 }
 
-INCLUDE_RODATA("src/seg3/tu_F5430", _vt.12Unk_801296E8);
+INCLUDE_RODATA("src/seg3/tu_F5430", _vt.13CinemaElement);
 
 // The world positions of the jointed model's joint `joint` axes x and z.
-void Unk_801296E8::func_8012D2A4(s32 joint, Vec3f* outX, Vec3f* outZ) {
+void CinemaElement::getJointAxes(s32 joint, Vec3f* outX, Vec3f* outZ) {
     Vec3f axis;
     Vec3f local;
-    Unk_800BD420* skeleton;
+    GolSkeletonBase* skeleton;
 
-    jointed->vfunc24(0);
-    skeleton = jointed->vfunc23(0);
+    jointed->poseSkeleton(0);
+    skeleton = jointed->getSkeleton(0);
     axis.x = 1.0f;
     axis.y = 0.0f;
     axis.z = 0.0f;
-    skeleton->func_80124E90(joint, &axis, &local);
-    jointed->vfunc14(&local, outX);
+    skeleton->directionToRoot(joint, &axis, &local);
+    jointed->localToWorldDir(&local, outX);
     axis.x = 0.0f;
     axis.y = 0.0f;
     axis.z = 1.0f;
-    skeleton->func_80124E90(joint, &axis, &local);
-    jointed->vfunc14(&local, outZ);
+    skeleton->directionToRoot(joint, &axis, &local);
+    jointed->localToWorldDir(&local, outZ);
 }
 
 // The world position of the jointed model's joint `joint`.
-void Unk_801296E8::func_8012D3C8(s32 joint, Vec3f* out) {
+void CinemaElement::getJointPosition(s32 joint, Vec3f* out) {
     Vec3f origin;
     Vec3f local;
-    Unk_800BD420* skeleton;
+    GolSkeletonBase* skeleton;
 
-    jointed->vfunc24(0);
-    skeleton = jointed->vfunc23(0);
+    jointed->poseSkeleton(0);
+    skeleton = jointed->getSkeleton(0);
     origin.x = 0.0f;
     origin.y = 0.0f;
     origin.z = 0.0f;
-    skeleton->func_80124F2C(joint, &origin, &local);
+    skeleton->pointToRoot(joint, &origin, &local);
     f32 extent = jointed->anim[0]->unk40;
     f32 scale = jointed->scale * extent;
     local.x *= scale;
     local.y *= scale;
     local.z *= scale;
-    jointed->vfunc12(&local, out);
+    jointed->localToWorld(&local, out);
 }
 
-void Unk_801296E8::vfunc7() {
+void CinemaElement::stop() {
 }
 
-void Unk_801296E8::vfunc6(GolModelEntity* jointed) {
+void CinemaElement::attachJointed(GolModelEntity* jointed) {
     if (!started) {
-        vfunc5(jointed);
+        attachModel(jointed);
     }
 }
 
-void Unk_801296E8::vfunc5(GolWorldEntity* entity) {
+void CinemaElement::attachModel(GolWorldEntity* entity) {
     if (!started) {
-        vfunc4(entity);
+        attachEntity(entity);
     }
 }
 
-void Unk_801296E8::vfunc4(GolWorldEntity* entity) {
+void CinemaElement::attachEntity(GolWorldEntity* entity) {
     if (!started) {
-        vfunc2();
+        begin();
     }
 }
 
-void Unk_801296E8::vfunc3(Vec3f* pos, Vec3f* a, Vec3f* b) {
+void CinemaElement::startAt(Vec3f* pos, Vec3f* a, Vec3f* b) {
     if (!started) {
-        vfunc2();
+        begin();
     }
 }
 
-void Unk_801296E8::vfunc2() {
+void CinemaElement::begin() {
 }
 
-void Unk_801296E8::func_8012D5A4() {
+void CinemaElement::reset() {
     entity = NULL;
     unk4 = NULL;
     jointed = NULL;
     started = FALSE;
 }
 
-Unk_801296E8::~Unk_801296E8() {
+CinemaElement::~CinemaElement() {
 }
 
-Unk_801296E8::Unk_801296E8() {
-    func_8012D5A4();
+CinemaElement::CinemaElement() {
+    reset();
 }
 
-void Unk_801296E8::func_8012D61C() {
+void CinemaElement::clearStarted() {
     started = FALSE;
 }
 
-void Unk_801296E8::func_8012D624() {
+void CinemaElement::setStarted() {
     started = TRUE;
 }
 
-static inline Unk_8012C960_Payload* payload(Unk_8012C960* event) {
-    return (Unk_8012C960_Payload*)event;
+static inline MovieEvent_Payload* payload(MovieEvent* event) {
+    return (MovieEvent_Payload*)event;
 }
 
-static inline s32 eventKind(Unk_8012C960_Payload* ev) {
+static inline s32 eventKind(MovieEvent_Payload* ev) {
     return ev->attach.kind;
 }
 
 // An attach event: hands the event's object to the element by kind.
-void Unk_8012D934::func_8012D630(Unk_8012C960* event) {
-    Unk_8012C960_Payload* ev = payload(event);
+void CinemaEffect::onModelEvent(MovieEvent* event) {
+    MovieEvent_Payload* ev = payload(event);
     s32 kind = eventKind(ev);
 
     if (kind == 2) {
         if (on) {
-            target->vfunc6((GolModelEntity*)ev->attach.entity);
+            target->attachJointed((GolModelEntity*)ev->attach.entity);
             return;
         }
     } else if (kind == 3 || kind == 1) {
         if (on) {
-            target->vfunc5(ev->attach.entity);
+            target->attachModel(ev->attach.entity);
             return;
         }
     } else {
         if (on) {
-            target->vfunc4(ev->attach.entity);
+            target->attachEntity(ev->attach.entity);
             return;
         }
     }
-    target->vfunc7();
+    target->stop();
 }
 
-void Unk_8012D934::func_8012D700(Unk_8012C960* event) {
+void CinemaEffect::onLightEvent(MovieEvent* event) {
     if (on) {
-        target->vfunc2();
+        target->begin();
     } else {
-        target->vfunc7();
+        target->stop();
     }
 }
 
-void Unk_8012D934::func_8012D750(Unk_8012C960* event) {
+void CinemaEffect::onAmbientEvent(MovieEvent* event) {
     if (on) {
-        target->vfunc2();
+        target->begin();
     } else {
-        target->vfunc7();
+        target->stop();
     }
 }
 
@@ -200,8 +200,8 @@ static inline void vec3_copy(Vec3f* dst, Vec3f* src) {
 }
 
 // A place event: the element's position and two axes.
-void Unk_8012D934::func_8012D7A0(Unk_8012C960* event) {
-    Unk_8012C960_Payload* ev = payload(event);
+void CinemaEffect::onPlaceEvent(MovieEvent* event) {
+    MovieEvent_Payload* ev = payload(event);
     Vec3f pos;
     Vec3f a;
     Vec3f b;
@@ -211,44 +211,44 @@ void Unk_8012D934::func_8012D7A0(Unk_8012C960* event) {
     vec3_copy(&b, &ev->place.b);
 
     if (on) {
-        target->vfunc3(&pos, &a, &b);
+        target->startAt(&pos, &a, &b);
     } else {
-        target->vfunc7();
+        target->stop();
     }
 }
 
-void Unk_8012D934::func_8012D848(Unk_8012C960* event) {
-    Unk_8012C960_Payload* ev = payload(event);
+void CinemaEffect::onCameraEvent(MovieEvent* event) {
+    MovieEvent_Payload* ev = payload(event);
     GolModelEntity* jointed = (GolModelEntity*)ev->source->attach.entity;
 
     if (jointed != NULL) {
         if (on) {
-            target->vfunc6(jointed);
+            target->attachJointed(jointed);
             return;
         }
     } else {
         if (on) {
-            target->vfunc2();
+            target->begin();
             return;
         }
     }
-    target->vfunc7();
+    target->stop();
 }
 
-void Unk_8012D934::func_8012D8D8() {
+void CinemaEffect::onEvent() {
     if (on) {
-        target->vfunc2();
+        target->begin();
     } else {
-        target->vfunc7();
+        target->stop();
     }
 }
 
-void Unk_8012D934::func_8012D928(s32 on, Unk_801296E8* target) {
+void CinemaEffect::bind(s32 on, CinemaElement* target) {
     this->on = on;
     this->target = target;
 }
 
-Unk_8012D934::Unk_8012D934() {
+CinemaEffect::CinemaEffect() {
     on = 0;
     target = NULL;
     next = NULL;

@@ -3,14 +3,14 @@
 
 #include "common.h"
 
-class Unk_8004BA10;
+class MusicPlayer;
 
 extern "C" {
-extern Unk_8004BA10* D_80076D20;
+extern MusicPlayer* gMusicPlayer;
 extern const char D_80005440[];
-/* Unk_8004BA10::func_8004B848/func_8004B878, as tu_8EB0 calls them. */
-void func_8004B848(Unk_8004BA10*, s32);
-void func_8004B878(Unk_8004BA10*, s32);
+/* MusicPlayer::MusicPlayer_ClearTempoFlag/MusicPlayer_SetTempoFlag, as tu_8EB0 calls them. */
+void MusicPlayer_ClearTempoFlag(MusicPlayer*, s32);
+void MusicPlayer_SetTempoFlag(MusicPlayer*, s32);
 }
 
 #endif

@@ -1,28 +1,28 @@
 #include "common.h"
 #include "ultra_gu.h"
-#include "types/unk_80113180.h"
+#include "types/path.h"
 #include "src/seg2/tu_D9920.h"
 #include "src/main/tu_E2C0.h"
 
 INCLUDE_RODATA("src/seg2/tu_D9920", D_800BBA20);
 
-INCLUDE_RODATA("src/seg2/tu_D9920", D_800BBA2C);
+INCLUDE_RODATA("src/seg2/tu_D9920", gPathUp);
 
 // Turns a relative path's points about the vertical through `center`.
-void Unk_80113180::func_80111540(Vec3f* center, f32 angle) {
+void Path::rotateAbout(Vec3f* center, f32 angle) {
     Vec3f c;
     Vec3f d;
     Vec3f axis;
     u32 i;
 
     if (relative) {
-        axis = D_800BBA2C;
+        axis = gPathUp;
         c = *center;
         for (i = 0; i < count; i++) {
             d.x = points[i].x - c.x;
             d.y = points[i].y - c.y;
             d.z = points[i].z - c.z;
-            func_8000E884(&d, &points[i], &axis, angle);
+            vec3_rotate_axis_angle(&d, &points[i], &axis, angle);
             points[i].x += c.x;
             points[i].y += c.y;
             points[i].z += c.z;
@@ -32,7 +32,7 @@ void Unk_80113180::func_80111540(Vec3f* center, f32 angle) {
 
 #ifdef NON_MATCHING
 // Rebuilds the segment lengths and the lengths up to each point.
-void Unk_80113180::func_80111688() {  // differs: unverified draft
+void Path::updateLengths() {  // differs: unverified draft
     f32 total = 0.0f;
     Vec3f d;
     u32 i;
@@ -66,13 +66,13 @@ void Unk_80113180::func_80111688() {  // differs: unverified draft
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_D9920", func_80111688);
+INCLUDE_ASM("src/seg2/tu_D9920", updateLengths__4Path);
 #endif
 
 #ifdef NON_MATCHING
 // The point `dist` along the path (wrapped on a closed path, clamped on an open one); the
 // search for its segment starts at `seg`. Returns the segment.
-u32 Unk_80113180::func_80111838(f32 dist, Vec3f* out, u32 seg) {  // differs: unverified draft
+u32 Path::getPointAt(f32 dist, Vec3f* out, u32 seg) {  // differs: unverified draft
     f32 total;
 
     if (count == 0) {
@@ -120,16 +120,16 @@ u32 Unk_80113180::func_80111838(f32 dist, Vec3f* out, u32 seg) {  // differs: un
     if (seg != 0) {
         dist -= cumLen[seg];
     }
-    func_80112DE8(seg, dist, out);
+    getPointInSegment(seg, dist, out);
     return seg;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_D9920", func_80111838);
+INCLUDE_ASM("src/seg2/tu_D9920", getPointAt__4PathfP5Vec3fUl);
 #endif
 
 #ifdef NON_MATCHING
 // The point at `t` (0..1) of segment `seg`: linear (type 1) or a cardinal spline (type 2).
-void Unk_80113180::func_80111A50(u32 seg, f32 t, Vec3f* out) {  // differs: unverified draft
+void Path::interpolate(u32 seg, f32 t, Vec3f* out) {  // differs: unverified draft
     Vec3f a;
     Vec3f b;
 
@@ -215,13 +215,13 @@ void Unk_80113180::func_80111A50(u32 seg, f32 t, Vec3f* out) {  // differs: unve
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_D9920", func_80111A50);
+INCLUDE_ASM("src/seg2/tu_D9920", interpolate__4PathUlfP5Vec3f);
 #endif
 
 #ifdef NON_MATCHING
 // Adds `n` points at the end, copies of the last one (the copies after the first read past the
 // old array); a path without points gets `n` zero points.
-void Unk_80113180::func_80111DE8(u32 n) {  // differs: unverified draft
+void Path::addNodes(u32 n) {  // differs: unverified draft
     Vec3f* newPoints = new Vec3f[count + n];
     u32 old = count;
     u8* newFlags = new u8[count + n];
@@ -252,15 +252,15 @@ void Unk_80113180::func_80111DE8(u32 n) {  // differs: unverified draft
     }
     points = newPoints;
     flags = newFlags;
-    func_80111688();
+    updateLengths();
 }
 #else
-INCLUDE_ASM("src/seg2/tu_D9920", func_80111DE8);
+INCLUDE_ASM("src/seg2/tu_D9920", addNodes__4PathUl);
 #endif
 
 #ifdef NON_MATCHING
 // Inserts a point after `index`, halfway between its neighbours.
-void Unk_80113180::func_80111F74(u32 index) {  // differs: unverified draft
+void Path::insertNode(u32 index) {  // differs: unverified draft
     Vec3f* newPoints = new Vec3f[count + 1];
     u8* newFlags = new u8[count + 1];
     Vec3f* at;
@@ -289,15 +289,15 @@ void Unk_80113180::func_80111F74(u32 index) {  // differs: unverified draft
         at->y *= 0.5f;
         at->z *= 0.5f;
     }
-    func_80111688();
+    updateLengths();
 }
 #else
-INCLUDE_ASM("src/seg2/tu_D9920", func_80111F74);
+INCLUDE_ASM("src/seg2/tu_D9920", insertNode__4PathUl);
 #endif
 
 #ifdef NON_MATCHING
 // Removes `n` points from `index` on.
-void Unk_80113180::func_80112110(u32 index, u32 n) {  // differs: unverified draft
+void Path::removeNodes(u32 index, u32 n) {  // differs: unverified draft
     Vec3f* newPoints = NULL;
     u8* newFlags = NULL;
 
@@ -318,17 +318,17 @@ void Unk_80113180::func_80112110(u32 index, u32 n) {  // differs: unverified dra
     points = newPoints;
     flags = newFlags;
     count -= n;
-    func_80111688();
+    updateLengths();
 }
 #else
-INCLUDE_ASM("src/seg2/tu_D9920", func_80112110);
+INCLUDE_ASM("src/seg2/tu_D9920", removeNodes__4PathUlUl);
 #endif
 
 #ifdef NON_MATCHING
 // Where `pos` lies along the path near point *hint: the direction there (`dir`, the point
 // directions blended), the point on the path (`point`) and the blended flag value; *hint
 // becomes the nearer point.
-void Unk_80113180::func_80112260(u8* hint, Vec3f pos, Vec3f* dir, Vec3f* point, f32* flag) {  // differs: unverified draft
+void Path::project(u8* hint, Vec3f pos, Vec3f* dir, Vec3f* point, f32* flag) {  // differs: unverified draft
     Vec3f here;
     Vec3f toPos;
     Vec3f tangent;
@@ -351,7 +351,7 @@ void Unk_80113180::func_80112260(u8* hint, Vec3f pos, Vec3f* dir, Vec3f* point, 
     f32 w;
     f32 v;
 
-    nearest = func_8011293C(*hint, &pos);
+    nearest = climbToNearestNode(*hint, &pos);
     prev = nearest - 1;
     if (nearest == 0) {
         prev = count - 1;
@@ -361,7 +361,7 @@ void Unk_80113180::func_80112260(u8* hint, Vec3f pos, Vec3f* dir, Vec3f* point, 
         next = 0;
     }
     here = points[nearest];
-    func_80112654(nearest, &tangent);
+    getNodeDirection(nearest, &tangent);
     toPos.x = pos.x - here.x;
     toPos.y = pos.y - here.y;
     toPos.z = pos.z - here.z;
@@ -372,8 +372,8 @@ void Unk_80113180::func_80112260(u8* hint, Vec3f pos, Vec3f* dir, Vec3f* point, 
         i0 = prev;
         i1 = nearest;
     }
-    func_80112654(i0, &tangent0);
-    func_80112654(i1, &tangent1);
+    getNodeDirection(i0, &tangent0);
+    getNodeDirection(i1, &tangent1);
     p0 = points[i0];
     p1 = points[i1];
     d0.x = pos.x - p0.x;
@@ -419,12 +419,12 @@ void Unk_80113180::func_80112260(u8* hint, Vec3f pos, Vec3f* dir, Vec3f* point, 
     point->z = a.z + b.z;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_D9920", func_80112260);
+INCLUDE_ASM("src/seg2/tu_D9920", project__4PathPUcG5Vec3fP5Vec3fT3Pf);
 #endif
 
 #ifdef NON_MATCHING
-// The direction of the segment from point `index` (func_80112AE4), inlined into func_80112654.
-static inline void segDir(Unk_80113180* path, u8 index, Vec3f* out) {
+// The direction of the segment from point `index` (getSegmentDirection), inlined into getNodeDirection.
+static inline void segDir(Path* path, u8 index, Vec3f* out) {
     u8 next = index + 1;
     Vec3f* b;
     Vec3f* a;
@@ -441,7 +441,7 @@ static inline void segDir(Unk_80113180* path, u8 index, Vec3f* out) {
 }
 
 // The direction of the path at point `index`: the mean of its two segments' directions.
-void Unk_80113180::func_80112654(u8 index, Vec3f* out) {  // differs: unverified draft
+void Path::getNodeDirection(u8 index, Vec3f* out) {  // differs: unverified draft
     Vec3f d0;
     Vec3f d1;
     Vec3f a;
@@ -460,11 +460,11 @@ void Unk_80113180::func_80112654(u8 index, Vec3f* out) {  // differs: unverified
     out->z = a.z + b.z;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_D9920", func_80112654);
+INCLUDE_ASM("src/seg2/tu_D9920", getNodeDirection__4PathUcP5Vec3f);
 #endif
 
-// func_80112BE0, inlined into func_80112818.
-static inline void getPoint(Unk_80113180* path, u32 index, Vec3f* out) {
+// getNode, inlined into findNearestNode.
+static inline void getPoint(Path* path, u32 index, Vec3f* out) {
     if (path->count == 0) {
         if (index == 0) {
             out->x = 0.0f;
@@ -481,7 +481,7 @@ static inline void getPoint(Unk_80113180* path, u32 index, Vec3f* out) {
 
 #ifdef NON_MATCHING
 // The index of the point nearest `pos`.
-u8 Unk_80113180::func_80112818(Vec3f* pos) {  // differs: unverified draft
+u8 Path::findNearestNode(Vec3f* pos) {  // differs: unverified draft
     Vec3f p = *pos;
     f32 best = 1e7f;
     u8 nearest = 0;
@@ -507,13 +507,13 @@ u8 Unk_80113180::func_80112818(Vec3f* pos) {  // differs: unverified draft
     return nearest;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_D9920", func_80112818);
+INCLUDE_ASM("src/seg2/tu_D9920", findNearestNode__4PathP5Vec3f);
 #endif
 
 #ifdef NON_MATCHING
 // From point `index`, the nearest point to `pos` along the path (moving toward the nearer
 // neighbour until neither is nearer).
-u8 Unk_80113180::func_8011293C(u8 index, Vec3f* pos) {  // differs: unverified draft
+u8 Path::climbToNearestNode(u8 index, Vec3f* pos) {  // differs: unverified draft
     Vec3f a;
     Vec3f b;
     Vec3f c;
@@ -539,15 +539,15 @@ u8 Unk_80113180::func_8011293C(u8 index, Vec3f* pos) {  // differs: unverified d
     } else if (da < dc) {
         next = prev;
     }
-    return func_8011293C(next, pos);
+    return climbToNearestNode(next, pos);
 }
 #else
-INCLUDE_ASM("src/seg2/tu_D9920", func_8011293C);
+INCLUDE_ASM("src/seg2/tu_D9920", climbToNearestNode__4PathUcP5Vec3f);
 #endif
 
 #ifdef NON_MATCHING
 // The direction of the segment from point `index`.
-void Unk_80113180::func_80112AE4(u8 index, Vec3f* out) {  // differs: unverified draft
+void Path::getSegmentDirection(u8 index, Vec3f* out) {  // differs: unverified draft
     u8 next = index + 1;
     Vec3f* b;
     Vec3f* a;
@@ -563,24 +563,24 @@ void Unk_80113180::func_80112AE4(u8 index, Vec3f* out) {  // differs: unverified
     vec3_normalize(out, out);
 }
 #else
-INCLUDE_ASM("src/seg2/tu_D9920", func_80112AE4);
+INCLUDE_ASM("src/seg2/tu_D9920", getSegmentDirection__4PathUcP5Vec3f);
 #endif
 
-void Unk_80113180::func_80112B78(u32 index, u8 flag) {
+void Path::setNodeFlag(u32 index, u8 flag) {
     flags[index] = flag;
 }
 
-u8 Unk_80113180::func_80112B88(u32 index) {
+u8 Path::getNodeFlag(u32 index) {
     return flags[index];
 }
 
-void Unk_80113180::func_80112B9C(u32 index, Vec3f* v) {
+void Path::setNode(u32 index, Vec3f* v) {
     points[index] = *v;
-    func_80111688();
+    updateLengths();
 }
 
 #ifdef NON_MATCHING
-void Unk_80113180::func_80112BE0(u32 index, Vec3f* out) {  // differs: unverified draft
+void Path::getNode(u32 index, Vec3f* out) {  // differs: unverified draft
     if (count == 0) {
         if (index == 0) {
             out->x = 0.0f;
@@ -595,11 +595,11 @@ void Unk_80113180::func_80112BE0(u32 index, Vec3f* out) {  // differs: unverifie
     *out = points[count < index ? count : index];
 }
 #else
-INCLUDE_ASM("src/seg2/tu_D9920", func_80112BE0);
+INCLUDE_ASM("src/seg2/tu_D9920", getNode__4PathUlP5Vec3f);
 #endif
 
 #ifdef NON_MATCHING
-void Unk_80113180::func_80112C74(u32 index, f32* out) {  // differs: unverified draft
+void Path::getNodeDistance(u32 index, f32* out) {  // differs: unverified draft
     if (count == 0) {
         *out = 0.0f;
         return;
@@ -609,26 +609,26 @@ void Unk_80113180::func_80112C74(u32 index, f32* out) {  // differs: unverified 
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_D9920", func_80112C74);
+INCLUDE_ASM("src/seg2/tu_D9920", getNodeDistance__4PathUlPf);
 #endif
 
-void Unk_80113180::func_80112CA4(u32 n) {
+void Path::grow(u32 n) {
     if (n != 0) {
-        func_80111DE8(n);
+        addNodes(n);
     }
 }
 
-f32 Unk_80113180::func_80112CC4() {
+f32 Path::getTension() {
     return tension;
 }
 
-void Unk_80113180::func_80112CD0(f32 tension) {
+void Path::setTension(f32 tension) {
     this->tension = tension;
-    func_80111688();
+    updateLengths();
 }
 
 // Makes the points relative to `origin` (or absolute again).
-void Unk_80113180::func_80112CEC(Vec3f* origin, s32 relative) {
+void Path::setRelative(Vec3f* origin, s32 relative) {
     Vec3f o;
     u32 i;
 
@@ -652,7 +652,7 @@ void Unk_80113180::func_80112CEC(Vec3f* origin, s32 relative) {
     }
 }
 
-f32 Unk_80113180::func_80112DA0() {
+f32 Path::getLength() {
     if (count != 0) {
         if (closed) {
             return cumLen[0];
@@ -663,7 +663,7 @@ f32 Unk_80113180::func_80112DA0() {
 }
 
 // The point `dist` into segment `seg`.
-void Unk_80113180::func_80112DE8(u32 seg, f32 dist, Vec3f* out) {
+void Path::getPointInSegment(u32 seg, f32 dist, Vec3f* out) {
     f32 len;
 
     if (closed) {
@@ -677,10 +677,10 @@ void Unk_80113180::func_80112DE8(u32 seg, f32 dist, Vec3f* out) {
     if (len <= 0.0f) {
         len = 0.01f;
     }
-    func_80111A50(seg, dist / len, out);
+    interpolate(seg, dist / len, out);
 }
 
-void Unk_80113180::func_80112E90(Unk_80113180* other) {
+void Path::copy(Path* other) {
     type = other->type;
     unk4 = other->unk4;
     count = other->count;
@@ -701,10 +701,10 @@ void Unk_80113180::func_80112E90(Unk_80113180* other) {
         memcpy(points, other->points, count * sizeof(Vec3f));
         memcpy(flags, other->flags, count);
     }
-    func_80111688();
+    updateLengths();
 }
 
-void Unk_80113180::func_80112F78(Unk_80113180* other) {
+void Path::assign(Path* other) {
     type = other->type;
     unk4 = other->unk4;
     count = other->count;
@@ -725,14 +725,14 @@ void Unk_80113180::func_80112F78(Unk_80113180* other) {
         memcpy(points, other->points, count * sizeof(Vec3f));
         memcpy(flags, other->flags, count);
     }
-    func_80111688();
+    updateLengths();
 }
 
-void Unk_80113180::func_80113060() {
+void Path::func_80113060() {
 }
 
 // Moves a relative path's points by `offset`.
-void Unk_80113180::func_80113068(Vec3f* offset) {
+void Path::translate(Vec3f* offset) {
     u32 i;
 
     if (relative && count != 0) {
@@ -746,7 +746,7 @@ void Unk_80113180::func_80113068(Vec3f* offset) {
     }
 }
 
-Unk_80113180::~Unk_80113180() {
+Path::~Path() {
     if (count != 0) {
         if (points != NULL) {
             delete[] points;
@@ -763,7 +763,7 @@ Unk_80113180::~Unk_80113180() {
     }
 }
 
-Unk_80113180::Unk_80113180() {
+Path::Path() {
     type = 0;
     count = 0;
     unk10 = 0;

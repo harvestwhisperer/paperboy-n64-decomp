@@ -1,13 +1,13 @@
 #include "common.h"
-#pragma implementation "unk_801113AC.h"
-#include "types/unk_801113AC.h"
+#pragma implementation "collision_grid_link.h"
+#include "types/collision_grid_link.h"
 
-s32 Unk_801113AC::func_80111290() {
+s32 CollisionGridLink::getHighBand() {
     return next;
 }
 
 // Requests `value`; flags 0x20 while it differs from the current one.
-void Unk_801113AC::func_8011129C(s32 value) {
+void CollisionGridLink::setHighBand(s32 value) {
     next = value;
     if (cur != value) {
         flags |= 0x20;
@@ -16,13 +16,13 @@ void Unk_801113AC::func_8011129C(s32 value) {
     }
 }
 
-s32 Unk_801113AC::func_801112CC() {
+s32 CollisionGridLink::getLowBand() {
     return cur;
 }
 
 // Sets the current value: flags 0x10 if it is odd, else 0x8; 0x20 while it differs from the
 // requested one.
-void Unk_801113AC::func_801112D8(s32 value) {
+void CollisionGridLink::setLowBand(s32 value) {
     cur = value;
     if (value & 1) {
         flags = (flags & ~0x8) | 0x10;
@@ -36,9 +36,9 @@ void Unk_801113AC::func_801112D8(s32 value) {
     }
 }
 
-void Unk_801113AC::func_8011133C() {
-    nodes[0].func_801113EC();
-    nodes[1].func_801113EC();
+void CollisionGridLink::reset() {
+    nodes[0].clear();
+    nodes[1].clear();
     cur = -1;
     next = -1;
     flags = 0;
@@ -46,10 +46,10 @@ void Unk_801113AC::func_8011133C() {
     lastTime = 0;
 }
 
-Unk_801113AC::~Unk_801113AC() {
+CollisionGridLink::~CollisionGridLink() {
 }
 
-Unk_801113AC::Unk_801113AC() {
+CollisionGridLink::CollisionGridLink() {
     cur = -1;
     next = -1;
     flags = 0;

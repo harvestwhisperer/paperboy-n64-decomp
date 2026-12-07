@@ -1,23 +1,23 @@
 #include "common.h"
 #include "types/gol_bin_parser.h"
 #include "types/render/gol_render_device.h"
-#pragma implementation "unk_80001498.h"
-#include "types/unk_80001498.h"
-#include "types/unk_800400C0.h"
+#pragma implementation "gol_font_table.h"
+#include "types/gol_font_table.h"
+#include "types/gol_text_parser.h"
 #include "src/main/tu_7FE0.h"
 
-void Unk_80001498::vfunc9(GolRenderDevice* device, const char* name, s32 useBinaryParser) {
+void GolFontTable::load(GolRenderDevice* device, const char* name, s32 useBinaryParser) {
     u16 chars[100];
-    GolFontBase_Bytes8 fontName;
+    Bytes8 fontName;
     ColorRGBA color;
     ColorRGBA color2;
     u16 count;
 
     if (this->count != 0) {
-        this->vfunc3();
+        this->clear();
     }
     this->device = device;
-    device->func_8002682C(this);
+    device->addFontSet(this);
 
     GolFileParser* file;
     if (useBinaryParser) {
@@ -26,7 +26,7 @@ void Unk_80001498::vfunc9(GolRenderDevice* device, const char* name, s32 useBina
             __assert("", NULL, 0, NULL);
         file->setExtension(".fdb");
     } else {
-        file = new Unk_800013E8();
+        file = new GolFontTableTextParser();
         if (!file)
             __assert("", NULL, 0, NULL);
     }
@@ -39,14 +39,14 @@ void Unk_80001498::vfunc9(GolRenderDevice* device, const char* name, s32 useBina
         return;
     }
 
-    this->GolNameTable::vfunc2(this->count);
-    this->vfunc4();
+    this->GolNameTable::init(this->count);
+    this->allocArrays();
     for (u32 i = 0; i < this->count; i++) {
         u16 flags;
         s32 token;
 
         file->expectToken(0x27);
-        GolFontBase* font = this->vfunc10(i);
+        GolFontBase* font = this->getFont(i);
         flags = 0;
         file->nextToken();
         strncpy((char*)fontName.b, (char*)file->stringValue, sizeof(fontName));
@@ -79,12 +79,12 @@ void Unk_80001498::vfunc9(GolRenderDevice* device, const char* name, s32 useBina
                     font->unk1C = file->readInt();
                     break;
                 case 0x2B:
-                    this->func_800171D0(file, chars, &count);
+                    this->readCharList(file, chars, &count);
                     this->numChars[i] = count;
-                    this->vfunc5(i);
+                    this->allocCharSet(i);
                     memcpy(this->chars[i], chars, count * sizeof(u16));
                     this->chars[i][count] = 0;
-                    if (!this->charSets[i].func_800106BC(this->chars[i], this->numChars[i] + 1))
+                    if (!this->charSets[i].attachBuffer(this->chars[i], this->numChars[i] + 1))
                         __assert("", NULL, 0, NULL);
                     break;
                 case 0x2D:
@@ -108,10 +108,10 @@ void Unk_80001498::vfunc9(GolRenderDevice* device, const char* name, s32 useBina
     file->expectToken(TOKEN_CLOSE_BRACE);
     file->close();
     delete file;
-    this->func_80017398();
+    this->buildFonts();
 }
 
-void Unk_80001498::func_800171D0(GolFileParser* file, u16* chars, u16* count) {
+void GolFontTable::readCharList(GolFileParser* file, u16* chars, u16* count) {
     char buf[4];
     s32 token;
     u32 ch;
@@ -145,34 +145,34 @@ void Unk_80001498::func_800171D0(GolFileParser* file, u16* chars, u16* count) {
     }
 }
 
-void Unk_80001498::vfunc8() {
+void GolFontTable::restore() {
 }
 
-void Unk_80001498::vfunc7() {
+void GolFontTable::invalidate() {
 }
 
-void Unk_80001498::vfunc3() {
+void GolFontTable::clear() {
     this->count = 0;
     if (this->device != NULL) {
-        this->device->func_800267D0(this);
+        this->device->removeFontSet(this);
         this->device = NULL;
     }
     if (this->entries != NULL) {
-        this->GolNameTable::vfunc3();
+        this->GolNameTable::clear();
     }
 }
 
-void Unk_80001498::func_80017398() {
+void GolFontTable::buildFonts() {
     for (u32 i = 0; i < this->count; i++) {
-        this->vfunc10(i)->func_80019BE8(this->device, &this->charSets[i], this->numChars[i]);
+        this->getFont(i)->createFromTable(this->device, &this->charSets[i], this->numChars[i]);
     }
 }
 
-Unk_80001498::~Unk_80001498() {
-    this->vfunc3();
+GolFontTable::~GolFontTable() {
+    this->clear();
 }
 
-Unk_80001498::Unk_80001498() {
+GolFontTable::GolFontTable() {
     this->device = NULL;
     this->count = 0;
 }

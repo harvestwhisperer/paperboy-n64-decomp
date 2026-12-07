@@ -1,10 +1,10 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800CABF0	func_800CABF0	160					0	0		start
+800CABF0	clearStrings__7LevelDb	160					0	0		start
 800CAC90	func_800CAC90	76	1	1	-	-	0	0		open
 800CACDC	func_800CACDC	76	0	0	-	-	0	0		no
 800CAD28	func_800CAD28	76	0	0	-	-	0	0		no
 800CAD74	func_800CAD74	76	0	0	-	-	0	0		no
 800CADC0	func_800CADC0	76	1	1	-	-	0	0		open
 800CAE0C	func_800CAE0C	76	0	0	-	-	0	0		no
-800CAE58	_._12Unk_800B47B0	48	0	0	-	-	1	0		no
-800CAE88	__12Unk_800B47B0		0	0	shared D_800B47B0	-	1	0		no
+800CAE58	_._7LevelDb	48	0	0	-	-	1	0		no
+800CAE88	__7LevelDb		0	0	shared D_800B47B0	-	1	0		no

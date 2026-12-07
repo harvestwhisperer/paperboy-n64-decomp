@@ -1,6 +1,6 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80047ED0	func_80047ED0	340					6	0		start
-80048024	func_80048024	556	0	0	align	-	7	0		no
+80047ED0	sendStickChanges__16ControllerDevice	340					6	0		start
+80048024	update__16ControllerDevicel	556	0	0	align	-	7	0		no
 80048250	func_80048250	8	1	1	shared _vt.16ControllerDevice	-	1	0		ro-no
 80048258	func_80048258	8	0	0	shared _vt.16ControllerDevice	-	1	0		no
 80048260	func_80048260	8	1	1	shared _vt.16ControllerDevice	-	1	0		ro-no
@@ -13,26 +13,26 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80048298	func_80048298	8	0	0	shared _vt.16ControllerDevice	-	1	0		no
 800482A0	getAxisRaw__16ControllerDevicel	20	1	1	shared _vt.16ControllerDevice	-	1	0		ro-no
 800482B4	pakCheck__16ControllerDevice	184	0	0	shared _vt.16ControllerDevice	-	0	0		no
-8004836C	func_8004836C	80	0	0	shared _vt.16ControllerDevice	-	0	0		no
+8004836C	mapPakResult__16ControllerDevicel	80	0	0	shared _vt.16ControllerDevice	-	0	0		no
 800483BC	func_800483BC	8	0	0	shared _vt.16ControllerDevice	-	0	0		no
-800483C4	func_800483C4	80	0	0	shared _vt.16ControllerDevice	-	0	0		no
-80048414	func_80048414	80	0	0	shared _vt.16ControllerDevice	-	0	0		no
+800483C4	motorStop__16ControllerDevice	80	0	0	shared _vt.16ControllerDevice	-	0	0		no
+80048414	motorStart__16ControllerDevice	80	0	0	shared _vt.16ControllerDevice	-	0	0		no
 80048464	pakInit__16ControllerDevice	68	0	0	shared _vt.16ControllerDevice	-	0	0		no
 800484A8	onRepeat__16ControllerDevicelf	56	0	0	shared _vt.16ControllerDevice	-	1	0		no
 800484E0	onInput__16ControllerDevicelll	304	1	1	shared _vt.16ControllerDevice	-	1	0		ro-no
 80048610	getAxisValue__16ControllerDevicel	56	1	1	shared _vt.16ControllerDevice	-	1	0		ro-no
 80048648	getButtonState__16ControllerDevicel	76	0	0	shared _vt.16ControllerDevice	-	1	0		no
 80048694	func_80048694	8	0	0	shared _vt.16ControllerDevice	-	0	0		no
-8004869C	func_8004869C	188	0	0	shared _vt.16ControllerDevice	-	0	0		no
-80048758	func_80048758	140	0	0	shared _vt.16ControllerDevice	-	3	0		no
+8004869C	sendButtonChanges__16ControllerDevice	188	0	0	shared _vt.16ControllerDevice	-	0	0		no
+80048758	scaleStick__16ControllerDeviceSc	140	0	0	shared _vt.16ControllerDevice	-	3	0		no
 800487E4	disconnect__16ControllerDevice	40	0	0	shared _vt.16ControllerDevice	-	1	0		no
-8004880C	func_8004880C	96	0	0	shared _vt.16ControllerDevice	-	0	0		no
+8004880C	bind__16ControllerDeviceP12InputManagerl	96	0	0	shared _vt.16ControllerDevice	-	0	0		no
 8004886C	init__16ControllerDevice	184	0	0	shared _vt.16ControllerDevice	-	0	0		no
 80048924	_._16ControllerDevice	72	0	0	shared _vt.16ControllerDevice	-	1	0		no
 8004896C	__16ControllerDevice	60	0	0	shared _vt.16ControllerDevice	-	1	0		no
-800489A8	func_800489A8	12	0	0	shared _vt.16ControllerDevice	-	0	0		no
-800489B4	func_800489B4	8	0	0	shared _vt.16ControllerDevice	-	0	0		no
-800489BC	func_800489BC	8	0	0	shared _vt.16ControllerDevice	-	0	0		no
+800489A8	isPakPresent__16ControllerDevice	12	0	0	shared _vt.16ControllerDevice	-	0	0		no
+800489B4	getPfs__16ControllerDevice	8	0	0	shared _vt.16ControllerDevice	-	0	0		no
+800489BC	setPad__16ControllerDeviceP9OSContPad	8	0	0	shared _vt.16ControllerDevice	-	0	0		no
 800489C4	func_800489C4	12	0	0	shared _vt.16ControllerDevice	-	0	0		no
 800489D0	func_800489D0	12	1	1	shared _vt.16ControllerDevice	-	1	0		ro-no
 800489DC	func_800489DC	12	0	0	shared _vt.16ControllerDevice	-	1	0		no

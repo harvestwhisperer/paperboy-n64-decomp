@@ -1,22 +1,22 @@
 # src/main/tu_3E8E0  us rom 3E8E0-3EE48  vram 8003DCE0-8003E248  17 functions
 # rodata: 4 labels 80003EB0-80003F90
-# table _vt.12Unk_80003EC0 (tu_3E8E0, 7 ptrs): _._12Unk_80003EC0 func_8003E084 func_8003E010 func_8003DED8 func_8003DF70 func_8003DEE4 func_8003DE30
+# table _vt.12MusMusicBank (tu_3E8E0, 7 ptrs): _._12MusMusicBank load__12MusMusicBankPCc unload__12MusMusicBank isLoaded__12MusMusicBank createSong__12MusMusicBankl destroySong__12MusMusicBankP7MusSong getDriver__12MusMusicBank
 # table D_80003F00 (tu_3E8E0, 17 ptrs): func_8003E22C  + elsewhere tu_25B30:1 tu_43DD0:9 tu_49630:6
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_8003DCE0 | 8003DCE0 | 0x150 | - | func_8003E084 | - | - | _op_vnew libc tu_4BF70 | 1 | -; shared 1 | - | -
-ro-no ro:shared D_80003EB8 da:- | func_8003DE30 | 8003DE30 | 0xC | - | - | tbl:_vt.12Unk_80003EC0 | - | - | 0 | - | - | 19: tu_108960 tu_10B520 tu_16970 tu_17440 tu_25B30 tu_27750
-no | func_8003DE3C | 8003DE3C | 0xC | - | - | tu_7FE0:1 | - | - | 0 | -; shared 1 | - | -
-no | func_8003DE48 | 8003DE48 | 0x48 | - | - | tu_3DE40:1 | - | - | 0 | - | - | -
-ro-no ro:shared D_80003EB8 da:- | func_8003DE90 | 8003DE90 | 0x48 | - | - | tu_3DE40:1 | - | - | 0 | - | - | -
-no | func_8003DED8 | 8003DED8 | 0xC | - | - | tbl:_vt.12Unk_80003EC0 | - | - | 0 | - | - | 4: tu_10A650 tu_16970 tu_ECC20 tu_FD0A0
-no | func_8003DEE4 | 8003DEE4 | 0x8C | - | - | tbl:_vt.12Unk_80003EC0 | - | tu_3EE50 | 0 | - | - | -
-ro-no ro:shared D_80003EB8 da:- | func_8003DF70 | 8003DF70 | 0xA0 | - | - | tbl:_vt.12Unk_80003EC0 | - | tu_3EE50 tu_4BF70 | 1 | -; shared 1 | - | -
-ro-no ro:shared D_80003EB8 da:- | func_8003E010 | 8003E010 | 0x74 | - | _._12Unk_80003EC0 | tbl:_vt.12Unk_80003EC0 | - | _op_vdel | 0 | - | - | -
-no | func_8003E084 | 8003E084 | 0xF4 | - | - | tbl:_vt.12Unk_80003EC0 | func_8003DCE0 | libc tu_43DD0 tu_49630 | 3: .mbk | - | - | -
-no | _._12Unk_80003EC0 | 8003E178 | 0x48 | - | - | tbl:_vt.12Unk_80003EC0 | func_8003E010 | tu_3D5E0 | 1 | - | - | -
-ro-no ro:shared _vt.12Unk_80003EC0 da:- | __12Unk_80003EC0 | 8003E1C0 | 0x44 | - | - | tu_3DE40:1 | - | tu_3D5E0 | 1 | - | - | -
-no | getOwner__12Unk_80003EC0 | 8003E204 | 0xC | - | - | - | - | - | 0 | - | - | 19: tu_108960 tu_10B520 tu_16970 tu_17440 tu_25B30 tu_27750
-ro-no ro:shared D_80003F00 da:- | setOwner__12Unk_80003EC0P12Unk_80003E38 | 8003E210 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | setNext__12Unk_80003EC0P12Unk_80003EC0 | 8003E218 | 0x8 | - | - | - | - | - | 0 | - | - | -
-ro-no ro:shared D_80003F00 da:- | getNext__12Unk_80003EC0 | 8003E220 | 0xC | - | - | - | - | - | 0 | - | - | 8: tu_108960 tu_10A650 tu_10FA40 tu_16970 tu_3F820 tu_49D50
+START | readSongNames__12MusMusicBankP7RomFile | 8003DCE0 | 0x150 | - | load__12MusMusicBankPCc | - | - | _op_vnew libc tu_4BF70 | 1 | -; shared 1 | - | -
+ro-no ro:shared D_80003EB8 da:- | getDriver__12MusMusicBank | 8003DE30 | 0xC | - | - | tbl:_vt.12MusMusicBank | - | - | 0 | - | - | 19: tu_108960 tu_10B520 tu_16970 tu_17440 tu_25B30 tu_27750
+no | MusMusicBank_SetHeapId | 8003DE3C | 0xC | - | - | tu_7FE0:1 | - | - | 0 | -; shared 1 | - | -
+no | resumeSongs__12MusMusicBank | 8003DE48 | 0x48 | - | - | tu_3DE40:1 | - | - | 0 | - | - | -
+ro-no ro:shared D_80003EB8 da:- | pauseSongs__12MusMusicBank | 8003DE90 | 0x48 | - | - | tu_3DE40:1 | - | - | 0 | - | - | -
+no | isLoaded__12MusMusicBank | 8003DED8 | 0xC | - | - | tbl:_vt.12MusMusicBank | - | - | 0 | - | - | 4: tu_10A650 tu_16970 tu_ECC20 tu_FD0A0
+no | destroySong__12MusMusicBankP7MusSong | 8003DEE4 | 0x8C | - | - | tbl:_vt.12MusMusicBank | - | tu_3EE50 | 0 | - | - | -
+ro-no ro:shared D_80003EB8 da:- | createSong__12MusMusicBankl | 8003DF70 | 0xA0 | - | - | tbl:_vt.12MusMusicBank | - | tu_3EE50 tu_4BF70 | 1 | -; shared 1 | - | -
+ro-no ro:shared D_80003EB8 da:- | unload__12MusMusicBank | 8003E010 | 0x74 | - | _._12MusMusicBank | tbl:_vt.12MusMusicBank | - | _op_vdel | 0 | - | - | -
+no | load__12MusMusicBankPCc | 8003E084 | 0xF4 | - | - | tbl:_vt.12MusMusicBank | readSongNames__12MusMusicBankP7RomFile | libc tu_43DD0 tu_49630 | 3: .mbk | - | - | -
+no | _._12MusMusicBank | 8003E178 | 0x48 | - | - | tbl:_vt.12MusMusicBank | unload__12MusMusicBank | tu_3D5E0 | 1 | - | - | -
+ro-no ro:shared _vt.12MusMusicBank da:- | __12MusMusicBank | 8003E1C0 | 0x44 | - | - | tu_3DE40:1 | - | tu_3D5E0 | 1 | - | - | -
+no | getOwner__12MusMusicBank | 8003E204 | 0xC | - | - | - | - | - | 0 | - | - | 19: tu_108960 tu_10B520 tu_16970 tu_17440 tu_25B30 tu_27750
+ro-no ro:shared D_80003F00 da:- | setOwner__12MusMusicBankP14MusAudioDriver | 8003E210 | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | setNext__12MusMusicBankP12MusMusicBank | 8003E218 | 0x8 | - | - | - | - | - | 0 | - | - | -
+ro-no ro:shared D_80003F00 da:- | getNext__12MusMusicBank | 8003E220 | 0xC | - | - | - | - | - | 0 | - | - | 8: tu_108960 tu_10A650 tu_10FA40 tu_16970 tu_3F820 tu_49D50
 no | func_8003E22C | 8003E22C | 0x1C | - | - | tbl:D_80003F00 | - | tu_49630 | 0 | - | - | 7: tu_1BE30 tu_3DE40 tu_3EE50 tu_3F820 tu_465A0 tu_8EB0

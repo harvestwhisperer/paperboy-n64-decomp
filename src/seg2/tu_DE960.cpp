@@ -1,10 +1,10 @@
 #include "common.h"
-#include "types/unk_800BC580.h"
-#include "types/unk_800C87D8.h"
+#include "types/world_object.h"
+#include "types/track_obj.h"
 #include "types/gol_model_entity.h"
 #include "src/seg2/tu_DE960.h"
 #include "src/main/tu_E2C0.h"
-#include "types/scene/unk_80003140.h"
+#include "types/scene/n64_skeleton.h"
 
 // TRUE if all three components are 0.
 static inline s32 vec3_isZero(Vec3f* v) {
@@ -18,9 +18,9 @@ static inline s32 vec3_isZero(Vec3f* v) {
 // Whether this object meets `other`: their bounding spheres, then their boxes (an object
 // without extents always meets), then vfunc9 of whichever has a BBB file. `normal` points
 // from this object to the other.
-s32 Unk_800BC580::vfunc8(Unk_800BC580* other, f32* depth, Vec3f* normal, Vec3f* point, s32 useZ) {
-    Unk_80117844 box;
-    Unk_80117844 otherBox;
+s32 WorldObject::collide(WorldObject* other, f32* depth, Vec3f* normal, Vec3f* point, s32 useZ) {
+    OrientedBox box;
+    OrientedBox otherBox;
     Vec3f pos;
     Vec3f extent;
     Mat3f axes;
@@ -28,7 +28,7 @@ s32 Unk_800BC580::vfunc8(Unk_800BC580* other, f32* depth, Vec3f* normal, Vec3f* 
     GolModelEntity* otherEntity = other->obj->entity;
     s32 hit;
 
-    if (!entity->vfunc7(otherEntity)) {
+    if (!entity->overlaps(otherEntity)) {
         return 0;
     }
     obj->getPos(&pos);
@@ -36,23 +36,23 @@ s32 Unk_800BC580::vfunc8(Unk_800BC580* other, f32* depth, Vec3f* normal, Vec3f* 
     if (vec3_isZero(&extent)) {
         return 1;
     }
-    entity->vfunc18(&axes);
-    func_80117844(&box, &pos, &extent, &axes);
+    entity->getRotation(&axes);
+    Obb_Make(&box, &pos, &extent, &axes);
     other->obj->getPos(&pos);
     other->obj->getExtents(&extent);
     if (vec3_isZero(&extent)) {
         return 1;
     }
-    otherEntity->vfunc18(&axes);
-    func_80117844(&otherBox, &pos, &extent, &axes);
-    if (!func_80116CD8(&box, &otherBox, depth, normal, point, useZ)) {
+    otherEntity->getRotation(&axes);
+    Obb_Make(&otherBox, &pos, &extent, &axes);
+    if (!Obb_Intersect(&box, &otherBox, depth, normal, point, useZ)) {
         return 0;
     }
     if (obj->bbb != NULL) {
-        return vfunc9(other, depth, normal, *point, useZ);
+        return collideParts(other, depth, normal, *point, useZ);
     }
     if (other->obj->bbb != NULL) {
-        hit = other->vfunc9(this, depth, normal, *point, useZ);
+        hit = other->collideParts(this, depth, normal, *point, useZ);
         normal->x = -normal->x;
         normal->y = -normal->y;
         normal->z = -normal->z;
@@ -64,21 +64,21 @@ s32 Unk_800BC580::vfunc8(Unk_800BC580* other, f32* depth, Vec3f* normal, Vec3f* 
 #ifdef NON_MATCHING
 // The finer test of an object with a BBB file: one box per skeleton part (its bounds in the
 // BBB data, posed by the part's transform) against `other`'s box.
-s32 Unk_800BC580::vfunc9(Unk_800BC580* other, f32* depth, Vec3f* normal, Vec3f point, s32 useZ) {  // differs: unverified draft
+s32 WorldObject::collideParts(WorldObject* other, f32* depth, Vec3f* normal, Vec3f point, s32 useZ) {  // differs: unverified draft
     f32 root[12];
     f32 part[12];
-    Unk_80117844 partBox;
-    Unk_80117844 otherBox;
+    OrientedBox partBox;
+    OrientedBox otherBox;
     Vec3f center;
     Vec3f extent;
     Mat3f axes;
     GolModelEntity* entity = obj->entity;
-    Unk_80003140* skeleton = (Unk_80003140*)obj->skeleton;
-    Unk_800C87D8* otherObj;
+    N64Skeleton* skeleton = (N64Skeleton*)obj->skeleton;
+    TrackObj* otherObj;
     f32 scale;
     u32 i;
 
-    entity->vfunc24(0);
+    entity->poseSkeleton(0);
     scale = entity->scale * entity->anim[0]->unk40;
     root[0] = entity->rotation.m[0][0];
     root[1] = entity->rotation.m[0][1];
@@ -95,21 +95,21 @@ s32 Unk_800BC580::vfunc9(Unk_800BC580* other, f32* depth, Vec3f* normal, Vec3f p
     for (i = 0; i < 9; i++) {
         root[i] *= scale;
     }
-    skeleton->vfunc9(root);
+    skeleton->poseAffine(root);
 
     otherObj = other->obj;
     scale = entity->scale * entity->anim[0]->unk40;
     otherObj->getPos(&center);
     otherObj->getExtents(&extent);
-    otherObj->entity->vfunc18(&axes);
-    func_80117844(&otherBox, &center, &extent, &axes);
+    otherObj->entity->getRotation(&axes);
+    Obb_Make(&otherBox, &center, &extent, &axes);
 
     for (i = 0; i < skeleton->count; i++) {
         Vec3f* bounds = (Vec3f*)((u8*)obj->bbb + i * 0x18); // min, max
         f32 s;
         f32 inv;
 
-        skeleton->vfunc11(i, part);
+        skeleton->getNodeMatrix(i, part);
         extent.x = (bounds[1].x - bounds[0].x) * 0.5f;
         extent.y = (bounds[1].y - bounds[0].y) * 0.5f;
         extent.z = (bounds[1].z - bounds[0].z) * 0.5f;
@@ -136,15 +136,15 @@ s32 Unk_800BC580::vfunc9(Unk_800BC580* other, f32* depth, Vec3f* normal, Vec3f p
         axes.m[0][2] = part[2] * inv;
         axes.m[1][2] = part[5] * inv;
         axes.m[2][2] = part[8] * inv;
-        func_80117844(&partBox, &center, &extent, &axes);
-        if (func_80116CD8(&partBox, &otherBox, depth, normal, &point, useZ)) {
+        Obb_Make(&partBox, &center, &extent, &axes);
+        if (Obb_Intersect(&partBox, &otherBox, depth, normal, &point, useZ)) {
             return 1;
         }
     }
     return 0;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_DE960", func_80116838);
+INCLUDE_ASM("src/seg2/tu_DE960", collideParts__11WorldObjectP11WorldObjectPfP5Vec3fG5Vec3fl);
 #endif
 
 #ifdef NON_MATCHING
@@ -158,7 +158,7 @@ static inline f32 absf(f32 x) {
 // Whether two oriented boxes overlap (the separating-axis test on the 15 axes). On a hit,
 // *depth is the smallest overlap along a face axis (the third axes only count with useZ),
 // `normal` that axis turned from a towards b, and `point` the midpoint of the centres.
-s32 func_80116CD8(Unk_80117844* a, Unk_80117844* b, f32* depth, Vec3f* normal, Vec3f* point, s32 useZ) {  // differs: unverified draft
+s32 Obb_Intersect(OrientedBox* a, OrientedBox* b, f32* depth, Vec3f* normal, Vec3f* point, s32 useZ) {  // differs: unverified draft
     Vec3f t;      // b's centre in a's frame
     Vec3f be;     // b's extents
     f32 r[9];     // b's axes in a's frame
@@ -183,8 +183,8 @@ s32 func_80116CD8(Unk_80117844* a, Unk_80117844* b, f32* depth, Vec3f* normal, V
     t.x = b->center.x - a->center.x;
     t.y = b->center.y - a->center.y;
     t.z = b->center.z - a->center.z;
-    func_8000F380(t, a->axes.m[0], &t.x);
-    func_8000EF44(b->axes.m[0], a->axes.m[0], r);
+    vec3_mul_mat3(t, a->axes.m[0], &t.x);
+    mat3_mul_transpose(b->axes.m[0], a->axes.m[0], r);
     be = b->extent;
     abs_r[0] = absf(r[0]) + 1.525878906e-05f;
     abs_r[1] = absf(r[1]) + 1.525878906e-05f;
@@ -331,10 +331,10 @@ s32 func_80116CD8(Unk_80117844* a, Unk_80117844* b, f32* depth, Vec3f* normal, V
     return 1;
 }
 #else
-INCLUDE_ASM("src/seg2/tu_DE960", func_80116CD8);
+INCLUDE_ASM("src/seg2/tu_DE960", Obb_Intersect);
 #endif
 
-void func_80117844(Unk_80117844* box, Vec3f* center, Vec3f* extent, Mat3f* axes) {
+void Obb_Make(OrientedBox* box, Vec3f* center, Vec3f* extent, Mat3f* axes) {
     box->center = *center;
     box->extent = *extent;
     box->axes.m[0][0] = axes->m[0][0];
@@ -348,12 +348,12 @@ void func_80117844(Unk_80117844* box, Vec3f* center, Vec3f* extent, Mat3f* axes)
     box->axes.m[2][2] = axes->m[2][2];
 }
 
-s32 Unk_800BC580::vfunc7(GolWorldEntity* other, f32* depth, Vec3f* normal, Vec3f* point) {
-    return obj->entity->vfunc7(other);
+s32 WorldObject::collideSphere(GolWorldEntity* other, f32* depth, Vec3f* normal, Vec3f* point) {
+    return obj->entity->overlaps(other);
 }
 
 // Sets the material table every object's entity draws with.
-void Unk_800BC580::func_801178F4(void* materials) {
+void WorldObject::setMaterialTable(void* materials) {
     GolModelEntity* shown = obj->entity;
     s32 i;
 
@@ -361,7 +361,7 @@ void Unk_800BC580::func_801178F4(void* materials) {
         shown->overrideAnim[0] = (GolModelBase*)materials;
     }
     for (i = 0; i < 2; i++) {
-        Unk_800C87D8* o = objs[i];
+        TrackObj* o = objs[i];
         if (o != NULL && o->entity != NULL && o->entity != shown) {
             o->entity->overrideAnim[0] = (GolModelBase*)materials;
         }
@@ -369,57 +369,57 @@ void Unk_800BC580::func_801178F4(void* materials) {
 }
 
 // Shows objs[index] in place of the current object, at its place and orientation.
-void Unk_800BC580::vfunc11(s32 index) {
+void WorldObject::showPart(s32 index) {
     Vec3f pos;
     Vec3f dir;
     Vec3f up;
     GolModelEntity* entity = obj->entity;
 
     if (entity != NULL) {
-        entity->vfunc2(&pos);
-        entity->vfunc17(&dir, &up);
+        entity->getPosition(&pos);
+        entity->getAxes(&dir, &up);
     }
     if (objs[index] != NULL) {
         obj = objs[index];
         entity = obj->entity;
         if (entity != NULL) {
-            entity->vfunc3(&pos);
-            entity->vfunc16(&dir, &up);
+            entity->setPosition(&pos);
+            entity->setOrientation(&dir, &up);
         }
     }
 }
 
-s32 Unk_800BC580::vfunc4() {
-    return Unk_800BBAA0::vfunc4();
+s32 WorldObject::draw() {
+    return Visual::draw();
 }
 
-s32 Unk_800BC580::vfunc3(s32 steps) {
+s32 WorldObject::update(s32 steps) {
     obj->update(steps);
-    return Unk_800BBAA0::vfunc3(steps);
+    return Visual::update(steps);
 }
 
-void Unk_800BC580::vfunc2() {
-    Unk_800BBAA0::vfunc2();
+void WorldObject::release() {
+    Visual::release();
 }
 
-s32 Unk_800BC580::vfunc6(Unk_800C79C0* desc, u8 variant, s32 binary) {
+s32 WorldObject::load(ObjectDesc* desc, u8 variant, s32 binary) {
     this->desc = desc;
     this->variant = variant;
     cur = 0;
-    Unk_800BBAA0::vfunc1();
+    Visual::init();
     return 0;
 }
 
-Unk_800BC580::~Unk_800BC580() {
+WorldObject::~WorldObject() {
 }
 
-Unk_800BC580::Unk_800BC580() {
+WorldObject::WorldObject() {
     for (s32 i = 1; i >= 0; i--) {
         objs[i] = NULL;
     }
 }
 
-s32 Unk_800BC580::vfunc10() {
+s32 WorldObject::isAnimated() {
     return 0;
 }
 

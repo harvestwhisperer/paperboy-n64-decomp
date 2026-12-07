@@ -1,7 +1,7 @@
 #include "common.h"
 #include "types/render/gol_render_device.h"
-#include "types/unk_80002A08.h"
-#include "types/unk_8002BD80.h"
+#include "types/n64_font.h"
+#include "types/n64_display_list.h"
 #include "src/main/tu_18120.h"
 #include "src/main/tu_318E0.h"
 #include "src/main/tu_4BF70.h"
@@ -21,25 +21,25 @@ static inline s32* ctxField14C(GolRenderDevice* ctx) {
     return (s32*)((u8*)ctx + 0x14C);
 }
 
-static inline Unk_8002BD80* ctxDisplayList(GolRenderDevice* ctx) {
-    return (Unk_8002BD80*)((u8*)ctx + 0x204) + *(s32*)((u8*)ctx + 0x308);
+static inline N64DisplayList* ctxDisplayList(GolRenderDevice* ctx) {
+    return (N64DisplayList*)((u8*)ctx + 0x204) + *(s32*)((u8*)ctx + 0x308);
 }
 
-void Unk_80002A08::vfunc2(GolRenderDevice* device, GolSurfaceFormat* format) {
-    func_8004B3BC(D_8006F620);
-    this->surfaces = new Unk_800037A8[this->unk00];
-    func_8004B390();
+void N64Font::createStrips(GolRenderDevice* device, GolSurfaceFormat* format) {
+    Heap_PushId(gFontHeap);
+    this->surfaces = new N64Texture[this->unk00];
+    Heap_PopId();
     if (this->surfaces == NULL)
         __assert("", NULL, 0, NULL);
 
     u32 i;
     for (i = 0; i < this->unk00 - 1; i++) {
-        this->surfaces[i].vfunc14(device, format, this->unk04, this->unk08);
+        this->surfaces[i].create(device, format, this->unk04, this->unk08);
     }
-    this->surfaces[this->unk00 - 1].vfunc14(device, format, this->unk0C, this->unk10);
+    this->surfaces[this->unk00 - 1].create(device, format, this->unk0C, this->unk10);
 }
 
-void Unk_80002A08::vfunc4(GolRenderDevice* device, u32 numChars) {
+void N64Font::beginDraw(GolRenderDevice* device, u32 numChars) {
     this->device = device;
     if (!ctxDisplayList(device)->reserve(&this->dlStart, this->unk00 * 19 + numChars * 3 + 40)) {
         this->dlStart = NULL;
@@ -103,13 +103,13 @@ void Unk_80002A08::vfunc4(GolRenderDevice* device, u32 numChars) {
     *ctxRenderState(this->device) = state;
 }
 
-void Unk_80002A08::vfunc5(s32 idx) {
+void N64Font::selectStrip(s32 idx) {
     if (this->dlStart != NULL) {
-        Unk_800037A8* surface = &this->surfaces[idx];
+        N64Texture* surface = &this->surfaces[idx];
         gDPPipeSync(this->dl++);
         if (surface->hdr.paletteMask != 0) {
             gDPSetTextureLUT(this->dl++, G_TT_RGBA16);
-            Unk_80002CF8* palette = (Unk_80002CF8*)surface->vfunc8();
+            N64Palette* palette = (N64Palette*)surface->getPalette();
             if (surface->hdr.bitDepth == 4) {
                 gDPLoadTLUT_pal16(this->dl++, 0, palette->data);
             } else {
@@ -118,22 +118,22 @@ void Unk_80002A08::vfunc5(s32 idx) {
         } else {
             gDPSetTextureLUT(this->dl++, G_TT_NONE);
         }
-        ((N64RenderContext*)this->device)->func_80033528(&this->dl, surface);
+        ((N64RenderContext*)this->device)->emitTextureLoad(&this->dl, surface);
     }
 }
 
-void Unk_80002A08::vfunc7() {
+void N64Font::endDraw() {
     if (this->dlStart != NULL) {
         gDPPipeSync(this->dl++);
         gDPSetTexturePersp(this->dl++, G_TP_PERSP);
-        ctxDisplayList(this->device)->func_8002BC14(this->dl - this->dlStart);
+        ctxDisplayList(this->device)->commit(this->dl - this->dlStart);
         *ctxField14C(this->device) = 0;
     }
 }
 
 #ifdef NON_MATCHING
 // differs: du/dv in t3/t4 swapped, three instructions scheduled differently
-void Unk_80002A08::vfunc6(Rect16970* src, Rect16970* dst) {
+void N64Font::drawGlyph(GolRect* src, GolRect* dst) {
     if (this->dlStart != NULL) {
         s32 dv;
         s32 du;
@@ -156,14 +156,14 @@ void Unk_80002A08::vfunc6(Rect16970* src, Rect16970* dst) {
     }
 }
 #else
-INCLUDE_ASM("src/main/tu_2D1C0", func_8002CD78);
+INCLUDE_ASM("src/main/tu_2D1C0", drawGlyph__7N64FontP7GolRectT1);
 #endif
 
-GolSurface* Unk_80002A08::vfunc3(s32 idx) {
+GolSurface* N64Font::getStrip(s32 idx) {
     return &this->surfaces[idx];
 }
 
-void Unk_80002A08::vfunc9() {
+void N64Font::free() {
     if (this->surfaces != NULL) {
         delete[] this->surfaces;
         this->surfaces = NULL;
@@ -171,14 +171,14 @@ void Unk_80002A08::vfunc9() {
     this->device = NULL;
     this->dlStart = NULL;
     this->dl = NULL;
-    this->GolFontBase::vfunc9();
+    this->GolFontBase::free();
 }
 
-Unk_80002A08::~Unk_80002A08() {
-    this->vfunc9();
+N64Font::~N64Font() {
+    this->free();
 }
 
-Unk_80002A08::Unk_80002A08() {
+N64Font::N64Font() {
     this->surfaces = NULL;
     this->device = NULL;
     this->dlStart = NULL;

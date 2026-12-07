@@ -1,5 +1,5 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8010E610	func_8010E610	1172					6	0		start
-8010EAA4	func_8010EAA4	84	0	0	shared _vt.12Unk_800BB7B8	-	1	0		no
-8010EAF8	_._12Unk_800BB7B8	36	0	0	shared _vt.12Unk_800BB7B8	-	1	0		no
-8010EB1C	__12Unk_800BB7B8		0	0	shared _vt.12Unk_800BB7B8	-	1	0		no
+8010E610	update__11SlideMotionl	1172					6	0		start
+8010EAA4	begin__11SlideMotion	84	0	0	shared _vt.11SlideMotion	-	1	0		no
+8010EAF8	_._11SlideMotion	36	0	0	shared _vt.11SlideMotion	-	1	0		no
+8010EB1C	__11SlideMotion		0	0	shared _vt.11SlideMotion	-	1	0		no

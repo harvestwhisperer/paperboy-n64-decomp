@@ -4,8 +4,8 @@
 #include "common.h"
 
 extern "C" {
-void func_80011500(s32);
-extern s32 D_8006F600;
+void AnimationTable_SetHeap(s32);
+extern s32 gAnimationTableHeap;
 }
 
 #endif

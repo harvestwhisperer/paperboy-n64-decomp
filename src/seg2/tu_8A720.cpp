@@ -1,16 +1,16 @@
 #include "common.h"
-#include "types/unk_800CFBA0.h"
+#include "types/round_clock.h"
 #include "types/game.h"
-#include "types/unk_800B1EE8.h"
-#include "types/unk_800B46D8.h"
-#include "types/unk_800B4860.h"
-#include "types/unk_800B4A38.h"
-#include "types/unk_800B6950.h"
-#include "types/unk_800CC5A0.h"
-#include "types/unk_800B4960.h"
-#include "types/unk_800D991C.h"
-#include "types/unk_801158A8.h"
-#include "types/unk_801198C8.h"
+#include "types/paper_state.h"
+#include "types/track_obj_manager.h"
+#include "types/level_table.h"
+#include "types/ui_level_db.h"
+#include "types/ui_manager.h"
+#include "types/object_name_table.h"
+#include "types/world_level_db.h"
+#include "types/ui_command_registry.h"
+#include "types/text_renderer.h"
+#include "types/effect_master.h"
 #include "src/main/tu_7FE0.h"
 #include "src/main/tu_DD50.h"
 #include "src/seg2/tu_8A720.h"
@@ -27,86 +27,86 @@
 
 // Starts the paper screen: "PAPER.LDB", then the level's `LEVELS\<name>.LDB` ("STBASIC").
 #ifdef NON_MATCHING
-void Unk_800B1EE8::vfunc3() {  // differs: one more saved register (the stack addresses are kept differently); D_801272D0 loaded early
+void PaperState::enter() {  // differs: one more saved register (the stack addresses are kept differently); gTrackObjManager loaded early
     char path[0x400];
     char name[16];
     char levelName[8];
     ColorRGBA black;
 
-    Unk_800B1B40::vfunc3();
+    GameState::enter();
     black.r = 0;
     black.g = 0;
     black.b = 0;
     black.a = 0xFF;
-    D_801272D0->func_800CAAAC(black);
-    names = new Unk_800CC5A0;
-    ui = new Unk_800B6950;
-    ui->func_800DED84();
-    ui->func_800DF9C8();
-    func_8000D2FC(levelName, D_80127330->levels[D_8006AB04->unk54.unkE4]->name);
-    func_8000D2C0(name, levelName);
-    strcpy(D_8006AB10->unk17C, name);
-    unk18 = new Unk_800D991C;
-    unk18->func_800D9890();
-    ldb = new Unk_800B4A38;
-    ldb->func_800CFEC4("UI", "PAPER.LDB");
+    gTrackObjManager->setClearColor(black);
+    names = new ObjectNameTable;
+    ui = new UiManager;
+    ui->setup();
+    ui->saveCamera();
+    Name8_ToBaseName(levelName, gLevelTable->levels[gGameContextPtr->unk54.unkE4]->name);
+    Name8_ToString(name, levelName);
+    strcpy(gGameSubContext->unk17C, name);
+    unk18 = new UiCommandRegistry;
+    unk18->clearFlag();
+    ldb = new UiLevelDb;
+    ldb->load("UI", "PAPER.LDB");
     char dbName[8];
-    func_8000D270(dbName, "PAPER");
-    func_8000D2FC(ldb->name, dbName);
-    ui->func_800DEA00();
-    ui->vfunc6();
-    unk1C = new Unk_801158A8;
-    func_80113A40(unk1C, 1, 5);
-    unk24 = new Unk_800B4960;
+    Name8_Copy(dbName, "PAPER");
+    Name8_ToBaseName(ldb->name, dbName);
+    ui->usePaperActions();
+    ui->startObjects();
+    unk1C = new TextRenderer;
+    TextRenderer_Init(unk1C, 1, 5);
+    unk24 = new WorldLevelDb;
     strcpy(path, "LEVELS\\");
-    strcat(path, D_80127950->unkC4);
+    strcat(path, gHeadlineDb->unkC4);
     strcat(path, ".LDB");
-    unk24->func_800CEB44(path, "STBASIC");
-    D_80129570->func_801197B8();
-    D_801274D0->func_800CFAE4(1);
-    D_80128010->func_800DCED4("SPNP");
-    ui->func_800DF9C8();
+    unk24->load(path, "STBASIC");
+    gEffectMaster->loadResources();
+    gRoundClock->setPaused(1);
+    gUiManager->showScreen("SPNP");
+    ui->saveCamera();
 }
 #else
-INCLUDE_ASM("src/seg2/tu_8A720", func_800C2340);
+INCLUDE_ASM("src/seg2/tu_8A720", enter__10PaperState);
 INCLUDE_RODATA("src/seg2/tu_8A720", D_800B1EC8);
 INCLUDE_RODATA("src/seg2/tu_8A720", D_800B1ED0);
 INCLUDE_RODATA("src/seg2/tu_8A720", D_800B1ED8);
 INCLUDE_RODATA("src/seg2/tu_8A720", D_800B1EE0);
 #endif
 
-void Unk_800B1EE8::vfunc5() {
+void PaperState::draw() {
 }
 
-void Unk_800B1EE8::vfunc6(s32 dt) {
-    Unk_800B1B40::vfunc6(dt);
+void PaperState::update(s32 dt) {
+    GameState::update(dt);
 }
 
-void Unk_800B1EE8::vfunc4() {
-    ldb->func_800CFE9C();
+void PaperState::exit() {
+    ldb->clear();
     delete ldb;
     delete unk18;
-    ui->func_800DE930();
+    ui->destroyElements();
     delete ui;
-    func_80113FE0(unk1C);
+    TextRenderer_Release(unk1C);
     delete unk1C;
     delete names;
-    unk24->func_800CEB28();
+    unk24->clear();
     delete unk24;
-    Unk_800B1B40::vfunc4();
+    GameState::exit();
 }
 
-INCLUDE_RODATA("src/seg2/tu_8A720", _vt.12Unk_800B1EE8);
+INCLUDE_RODATA("src/seg2/tu_8A720", _vt.10PaperState);
 
-Unk_800B1EE8::~Unk_800B1EE8() {
+PaperState::~PaperState() {
 }
 
-Unk_800B1EE8::Unk_800B1EE8() {
+PaperState::PaperState() {
     ui = NULL;
     ldb = NULL;
     unk18 = NULL;
     unk1C = NULL;
     names = NULL;
     unk24 = NULL;
-    func_800C04E8();
+    prepareSeg3();
 }

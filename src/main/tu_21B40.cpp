@@ -1,7 +1,7 @@
 #include "common.h"
 #include "types/gol_material.h"
 
-void GolMaterial::func_80020F40(PeacockExport* dst) {
+void GolMaterial::exportTo(GolMaterialSettings* dst) {
     dst->flags = this->flags;
     dst->texture = this->texture;
     char* d = (char*)dst;
@@ -15,7 +15,7 @@ void GolMaterial::func_80020F40(PeacockExport* dst) {
     dst->unk13 = this->unk1F;
 }
 
-void GolMaterial::func_80020FA4(PeacockContext* ctx, PeacockExport* src) {
+void GolMaterial::importFrom(GolRenderDeviceCaps* ctx, GolMaterialSettings* src) {
     s32 cond;
     this->color2 = src->color2;
     this->color1 = src->color1;
@@ -93,11 +93,11 @@ u32 GolMaterial::func_80021168() {
     return this->texture->unk34;
 }
 
-void GolMaterial::func_80021180(GolTexture* texture) {
+void GolMaterial::setTexture(GolTexture* texture) {
     this->texture = texture;
 }
 
-GolTexture* GolMaterial::func_80021188() {
+GolTexture* GolMaterial::getTexture() {
     return this->texture;
 }
 
@@ -114,31 +114,31 @@ void GolMaterial::func_800211B0(s32 val) {
     this->flags |= 0x40000;
 }
 
-u32 GolMaterial::func_800211C8() {
+u32 GolMaterial::getSrcBlend() {
     return this->unk1E;
 }
 
-void GolMaterial::func_800211D4(u8* src) {
+void GolMaterial::setDstBlend(u8* src) {
     this->unk1F = *src;
 }
 
-u32 GolMaterial::func_800211E0() {
+u32 GolMaterial::getDstBlend() {
     return this->unk1F;
 }
 
-void GolMaterial::func_800211EC(char* dst) {
+void GolMaterial::getTextureName(char* dst) {
     memcpy(dst, this->unk14, 8);
 }
 
-void GolMaterial::func_80021214(char* src) {
+void GolMaterial::setTextureName(char* src) {
     memcpy(this->unk14, src, 8);
 }
 
-u32 GolMaterial::func_8002123C() {
+u32 GolMaterial::getDstBlendFactor() {
     return this->unk1F;
 }
 
-u32 GolMaterial::func_80021248() {
+u32 GolMaterial::getSrcBlendFactor() {
     return this->unk1E;
 }
 
@@ -146,23 +146,23 @@ u32 GolMaterial::func_80021254() {
     return this->flags & 0x4000;
 }
 
-u32 GolMaterial::func_80021260() {
+u32 GolMaterial::isBlendedOrFogged() {
     return this->flags & 0x1100;
 }
 
-u32 GolMaterial::func_8002126C() {
+u32 GolMaterial::isBlended() {
     return this->flags & 0x100;
 }
 
-u32 GolMaterial::func_80021278() {
+u32 GolMaterial::isAlphaTested() {
     return this->flags & 0x40;
 }
 
-u32 GolMaterial::func_80021284() {
+u32 GolMaterial::isFogged() {
     return this->flags & 0x1000;
 }
 
-u32 GolMaterial::func_80021290() {
+u32 GolMaterial::isPointFiltered() {
     return this->flags & 0x800;
 }
 
@@ -186,39 +186,39 @@ u32 GolMaterial::func_800212D4() {
     return this->flags & 0x20;
 }
 
-u32 GolMaterial::func_800212E0() {
+u32 GolMaterial::isDecal() {
     return this->flags & 0x10;
 }
 
-u32 GolMaterial::func_800212EC() {
+u32 GolMaterial::isTextured() {
     return this->flags & 0x8;
 }
 
-u32 GolMaterial::func_800212F8() {
+u32 GolMaterial::isSmoothShaded() {
     return this->flags & 0x4;
 }
 
-u32 GolMaterial::func_80021304() {
+u32 GolMaterial::isFlatShaded() {
     return this->flags & 0x2;
 }
 
-u32 GolMaterial::func_80021310() {
+u32 GolMaterial::isUnshaded() {
     return (this->flags & 0x6) == 0;
 }
 
-u32 GolMaterial::func_80021320() {
+u32 GolMaterial::getAlphaFunc() {
     return this->unk1C;
 }
 
-u32 GolMaterial::func_8002132C() {
+u32 GolMaterial::getAlphaRef() {
     return this->unk1D;
 }
 
-void GolMaterial::func_80021338(char* dst) {
+void GolMaterial::getColor1(char* dst) {
     memcpy(dst, this->color1.c, 4);
 }
 
-void GolMaterial::func_80021350(char* dst) {
+void GolMaterial::getColor2(char* dst) {
     memcpy(dst, this->color2.c, 4);
 }
 
@@ -226,6 +226,6 @@ u32 GolMaterial::func_80021368() {
     return this->flags & 0x1;
 }
 
-u32 GolMaterial::func_80021374() {
+u32 GolMaterial::getFlags() {
     return this->flags;
 }

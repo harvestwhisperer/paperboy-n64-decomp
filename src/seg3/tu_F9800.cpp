@@ -1,6 +1,6 @@
 #include "common.h"
-#include "types/unk_80129AF0.h"
-#include "types/unk_80129B60.h"
+#include "types/cinema_screen_element.h"
+#include "types/cinema_image.h"
 #include "types/gol_file_parser.h"
 #include "types/gol_camera_base.h"
 #include "types/gol_surface.h"
@@ -11,7 +11,7 @@
 // Parses one of the screen element's tokens: start position (0x43, 0x44) or placement (0x45,
 // 0x46) per axis, start size (0x47, 0x48), velocity (0x49, 0x4A), growth (0x4B, 0x4C), tint
 // (0x66).
-void Unk_80129AF0::func_801314D0(GolFileParser* parser, u32 token, Unk_801299F0* player,
+void CinemaScreenElement::parseScreenToken(GolFileParser* parser, u32 token, CinemaScene* player,
                                  GolRenderDevice* dev) {
     switch (token) {
         case 0x43:
@@ -70,10 +70,10 @@ static inline u32 surfaceHeight(GolSurface* s) {
     return s->unk28;
 }
 
-void Unk_80129AF0::func_80131648(GolRenderDevice* dev) {
+void CinemaScreenElement::draw(GolRenderDevice* dev) {
     if (flags & 0x40) {
-        s32 screenW = surfaceWidth(dev->vfunc6());
-        s32 screenH = surfaceHeight(dev->vfunc6());
+        s32 screenW = surfaceWidth(dev->getSurface());
+        s32 screenH = surfaceHeight(dev->getSurface());
         f32 fw = screenW;
         f32 fh = screenH;
         u32 x;
@@ -84,7 +84,7 @@ void Unk_80129AF0::func_80131648(GolRenderDevice* dev) {
         s32 contentH;
 
         if (flags & 0x80) {
-            func_80131828(dev, fw, fh);
+            layout(dev, fw, fh);
         }
         if (pos.x < 0.0f || pos.y < 0.0f) {
             return;
@@ -99,16 +99,16 @@ void Unk_80129AF0::func_80131648(GolRenderDevice* dev) {
         if (screenW < x + w || screenH < y + h) {
             return;
         }
-        vfunc8(&contentW, &contentH);
+        measure(&contentW, &contentH);
         f32 cw = contentW;
         f32 ch = contentH;
-        vfunc9(dev, x, y, w, h, w / cw, h / ch);
+        drawContent(dev, x, y, w, h, w / cw, h / ch);
     }
 }
 
 // Centres the element in the camera's viewport, in screen fractions, on the axes and sizes the
 // file did not give.
-void Unk_80129AF0::func_80131828(GolRenderDevice* dev, f32 width, f32 height) {
+void CinemaScreenElement::layout(GolRenderDevice* dev, f32 width, f32 height) {
     Viewport vp = dev->unk8->viewport;
     s32 contentW;
     s32 contentH;
@@ -117,7 +117,7 @@ void Unk_80129AF0::func_80131828(GolRenderDevice* dev, f32 width, f32 height) {
     s32 x;
     s32 y;
 
-    vfunc8(&contentW, &contentH);
+    measure(&contentW, &contentH);
     if (flags & 0x10) {
         contentW = size.x * width;
     }
@@ -145,7 +145,7 @@ void Unk_80129AF0::func_80131828(GolRenderDevice* dev, f32 width, f32 height) {
 }
 
 // Moves and grows the element by `dt` seconds.
-void Unk_80129AF0::func_801319CC(f32 dt) {
+void CinemaScreenElement::update(f32 dt) {
     if (flags & 0x40) {
         if (!(flags & 0x80)) {
             f32 dx = vel.x * dt;
@@ -161,11 +161,11 @@ void Unk_80129AF0::func_801319CC(f32 dt) {
     }
 }
 
-void Unk_80129AF0::vfunc7() {
+void CinemaScreenElement::stop() {
     flags &= ~0x40;
 }
 
-void Unk_80129AF0::vfunc2() {
+void CinemaScreenElement::begin() {
     if (!(flags & 0x40) && !started) {
         pos = startPos;
         size = startSize;
@@ -173,7 +173,7 @@ void Unk_80129AF0::vfunc2() {
     }
 }
 
-void Unk_80129AF0::func_80131AA4() {
+void CinemaScreenElement::resetScreen() {
     startPos.x = 0.0f;
     startPos.y = 0.0f;
     pos.x = 0.0f;
@@ -193,7 +193,7 @@ void Unk_80129AF0::func_80131AA4() {
     flags = 0;
 }
 
-void Unk_80129AF0::func_80131AF0() {
+void CinemaScreenElement::initScreen() {
     startPos.x = 0.0f;
     startPos.y = 0.0f;
     pos.x = 0.0f;
@@ -213,21 +213,21 @@ void Unk_80129AF0::func_80131AF0() {
     flags = 0;
 }
 
-INCLUDE_RODATA("src/seg3/tu_F9800", _vt.12Unk_80129AF0);
+INCLUDE_RODATA("src/seg3/tu_F9800", _vt.19CinemaScreenElement);
 
-Unk_80129AF0::~Unk_80129AF0() {
-    func_80131AA4();
+CinemaScreenElement::~CinemaScreenElement() {
+    resetScreen();
 }
 
-Unk_80129AF0::Unk_80129AF0() {
-    func_80131AF0();
+CinemaScreenElement::CinemaScreenElement() {
+    initScreen();
 }
 
 // Draws the image into the rectangle, tinted while the element has a colour.
-void Unk_80129B60::vfunc9(GolRenderDevice* dev, s32 x, s32 y, s32 w, s32 h, f32 scaleX,
+void CinemaImage::drawContent(GolRenderDevice* dev, s32 x, s32 y, s32 w, s32 h, f32 scaleX,
                           f32 scaleY) {
     ColorRGBA white;
-    Rect16970 rect;
+    GolRect rect;
 
     rect.unk0 = x;
     rect.unk4 = y;
@@ -236,7 +236,7 @@ void Unk_80129B60::vfunc9(GolRenderDevice* dev, s32 x, s32 y, s32 w, s32 h, f32 
     if (flags & 0x100) {
         image->unk46 = color;
     }
-    dev->vfunc30(image, 0.0f, &rect, NULL);
+    dev->drawImageClipped(image, 0.0f, &rect, NULL);
     if (flags & 0x100) {
         white.r = 0xFF;
         white.g = 0xFF;
@@ -246,23 +246,23 @@ void Unk_80129B60::vfunc9(GolRenderDevice* dev, s32 x, s32 y, s32 w, s32 h, f32 
     }
 }
 
-void Unk_80129B60::vfunc8(s32* width, s32* height) {
+void CinemaImage::measure(s32* width, s32* height) {
     *width = image->totalWidth;
     *height = image->totalHeight;
 }
 
-void Unk_80129B60::func_80131C98() {
+void CinemaImage::resetImage() {
     image = NULL;
     imageName[0] = '\0';
-    func_80131AF0();
-    func_8012D5A4();
+    initScreen();
+    reset();
 }
 
 // Finds the image by name on the device.
-void Unk_80129B60::func_80131CCC(GolRenderDevice* dev) {
+void CinemaImage::bindImage(GolRenderDevice* dev) {
     char msg[0x40];
 
-    image = dev->func_8002669C(imageName);
+    image = dev->findTiledSurface(imageName);
     if (image == NULL) {
         strncpy(msg, imageName, 8);
         msg[8] = '\0';
@@ -275,7 +275,7 @@ void Unk_80129B60::func_80131CCC(GolRenderDevice* dev) {
 __asm__(".pushsection .rodata\n    .align 3\n.popsection\n");
 
 // Parses the image's block: its name (0x4D) and the screen element's tokens.
-void Unk_80129B60::func_80131D48(GolFileParser* parser, Unk_801299F0* player, GolRenderDevice* dev) {
+void CinemaImage::parseImage(GolFileParser* parser, CinemaScene* player, GolRenderDevice* dev) {
     s32 token;
 
     parser->expectToken(5);
@@ -285,7 +285,7 @@ void Unk_80129B60::func_80131D48(GolFileParser* parser, Unk_801299F0* player, Go
             parser->nextToken();
             strncpy(imageName, (char*)parser->stringValue, 8);
         } else {
-            func_801314D0(parser, token, player, dev);
+            parseScreenToken(parser, token, player, dev);
         }
     }
     if (imageName[0] == '\0') {
@@ -293,18 +293,18 @@ void Unk_80129B60::func_80131D48(GolFileParser* parser, Unk_801299F0* player, Go
     }
 }
 
-void Unk_80129B60::func_80131E44() {
+void CinemaImage::initImage() {
     image = NULL;
     imageName[0] = '\0';
-    func_80131AF0();
+    initScreen();
 }
 
-INCLUDE_RODATA("src/seg3/tu_F9800", _vt.12Unk_80129B60);
+INCLUDE_RODATA("src/seg3/tu_F9800", _vt.11CinemaImage);
 
-Unk_80129B60::~Unk_80129B60() {
-    func_80131C98();
+CinemaImage::~CinemaImage() {
+    resetImage();
 }
 
-Unk_80129B60::Unk_80129B60() {
-    func_80131E44();
+CinemaImage::CinemaImage() {
+    initImage();
 }

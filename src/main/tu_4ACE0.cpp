@@ -1,6 +1,6 @@
 #include "common.h"
 #include "types/gol_bin_parser.h"
-#include "types/unk_800da074.h"
+#include "types/headline_list.h"
 #include "src/main/tu_4ACE0.h"
 #include "src/main/tu_DD50.h"
 #include "src/seg2/tu_9FDA0.h"
@@ -11,7 +11,7 @@
 // Reads a name token into an 8-character name.
 static inline void readName(GolFileParser* file, char* name) {
     file->nextToken();
-    func_8000D270(name, (char*)file->stringValue);
+    Name8_Copy(name, (char*)file->stringValue);
 }
 
 // Maps the key tokens 0x31..0x3A to 1..10 and 0x3C to 0; whether 0x3B (11) is accepted depends
@@ -30,7 +30,7 @@ static inline s32 keyIndex(s32 tok, s32 with11) {
 }
 
 // One list entry: a kind token, then its operands.
-static inline void readEntry(GolBinParser* file, Unk_800D9EF4* e) {
+static inline void readEntry(GolBinParser* file, HeadlineEntry* e) {
     s32 key;
     e->kind = file->GolBinParser::nextToken();
     switch (e->kind) {
@@ -58,18 +58,18 @@ static inline void readEntry(GolBinParser* file, Unk_800D9EF4* e) {
 
 // One named list: name, entry count, the entries.
 static inline void readList(GolBinParser* file, char* name) {
-    readName(file, name);
+    ::readName(file, name);
     file->GolBinParser::nextToken();
     s32 n = file->readInt();
-    Unk_800DA074* list = D_80127950->func_800DA770(name, n & 0xFF);
+    HeadlineList* list = gHeadlineDb->addList(name, n & 0xFF);
     for (u8 j = 0; j < (u8)n; j++) {
-        readEntry(file, list->func_800D9F18(j));
+        readEntry(file, list->getEntry(j));
     }
 }
 
-// Loads a file of named lists into D_80127950's table: token 0x27 starts a counted block of
+// Loads a file of named lists into gHeadlineDb's table: token 0x27 starts a counted block of
 // "{ 0x28 list }" items; a bare 0x28 reads one list, entering the block's loop body.
-void func_8004A0E0(const char* path) {  // differs: draft; the key switches and loop layout
+void Headline_LoadLists(const char* path) {  // differs: draft; the key switches and loop layout
     GolBinParser file;
     char name[8];
     u8 count = 0;
@@ -101,5 +101,5 @@ void func_8004A0E0(const char* path) {  // differs: draft; the key switches and 
     file.close();
 }
 #else
-INCLUDE_ASM("src/main/tu_4ACE0", func_8004A0E0);
+INCLUDE_ASM("src/main/tu_4ACE0", Headline_LoadLists);
 #endif

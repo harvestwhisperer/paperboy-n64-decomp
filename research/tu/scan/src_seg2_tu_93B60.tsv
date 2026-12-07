@@ -1,8 +1,8 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800CB780	func_800CB780	132					0	0		start
-800CB804	func_800CB804	112	0	0	-	-	1	0		no
-800CB874	func_800CB874	72	0	0	-	-	0	0		no
-800CB8BC	func_800CB8BC	28	0	0	-	-	0	0		no
-800CB8D8	func_800CB8D8	44	0	0	-	-	0	0		no
-800CB904	_._12Unk_800CB930	44	0	0	-	-	0	0		no
-800CB930	__12Unk_800CB930		1	1	-	-	0	0		open
+800CB780	pop__14DirectoryStack	132					0	0		start
+800CB804	push__14DirectoryStackPCc	112	0	0	-	-	1	0		no
+800CB874	apply__14DirectoryStack	72	0	0	-	-	0	0		no
+800CB8BC	clear__14DirectoryStack	28	0	0	-	-	0	0		no
+800CB8D8	set__14DirectoryStackPCc	44	0	0	-	-	0	0		no
+800CB904	_._14DirectoryStack	44	0	0	-	-	0	0		no
+800CB930	__14DirectoryStack		1	1	-	-	0	0		open

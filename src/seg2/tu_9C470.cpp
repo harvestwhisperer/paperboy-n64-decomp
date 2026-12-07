@@ -1,11 +1,11 @@
 #include "common.h"
-#include "types/unk_800D4674.h"
-#include "types/unk_800B4B20.h"
+#include "types/camera_rig.h"
+#include "types/camera_driver.h"
 #include "types/app.h"
 #include "types/camera/n64_camera.h"
 #include "types/render/gol_render_device.h"
 #include "types/gol_surface.h"
-#include "types/unk_800B46D8.h"
+#include "types/track_obj_manager.h"
 #include "types/game.h"
 #include "src/main/tu_8660.h"
 #include "src/seg2/tu_90C10.h"
@@ -14,12 +14,12 @@
 
 // GolCameraBase's setters, inlined from its header.
 static inline void Camera_setPos(GolCameraBase* cam, f32* pos) {
-    cam->node->vfunc18(pos);
+    cam->node->setPosition(pos);
     cam->flags |= 1;
 }
 
 static inline void Camera_setDir(GolCameraBase* cam, f32* dir, f32* up) {
-    cam->node->vfunc10(dir, up);
+    cam->node->setForwardUp(dir, up);
     cam->flags |= 1;
 }
 
@@ -39,8 +39,8 @@ static inline void Camera_setFar(GolCameraBase* cam, f32 value) {
 }
 
 #ifdef NON_MATCHING
-void Unk_800D4674::func_800D4090() {  // differs: float registers of the window; the viewport's top store is scheduled before the first call
-    GameContext* game = D_8006AB04;
+void CameraRig::setup() {  // differs: float registers of the window; the viewport's top store is scheduled before the first call
+    GameContext* game = gGameContextPtr;
     Vec3f pos;
     Vec3f dir;
     Vec3f up;
@@ -48,7 +48,7 @@ void Unk_800D4674::func_800D4090() {  // differs: float registers of the window;
     Viewport vp;
 
     factory = game->unk48->unk6C;
-    device = D_801272D0->device;
+    device = gTrackObjManager->device;
     GameSubContext* sub = &game->unk54;
     unk18.x = unk18.y = unk18.z = 30.0f;
     unk24.x = 1.0f;
@@ -58,7 +58,7 @@ void Unk_800D4674::func_800D4090() {  // differs: float registers of the window;
     unk30.y = 0.0f;
     unk30.z = -1.0f;
 
-    unkC = factory->vfunc8();
+    unkC = factory->createCamera();
     pos.x = 0.0f;
     pos.y = 0.0f;
     pos.z = 32.0f;
@@ -74,7 +74,7 @@ void Unk_800D4674::func_800D4090() {  // differs: float registers of the window;
     Camera_setNear(unkC, 5.0f);
     Camera_setFar(unkC, 900.0f);
 
-    unk8 = factory->vfunc8();
+    unk8 = factory->createCamera();
     Camera_setNear(unk8, sub->unkBC);
     Camera_setFar(unk8, sub->unkC0);
     Camera_setPos(unk8, (f32*)&unk18);
@@ -88,7 +88,7 @@ void Unk_800D4674::func_800D4090() {  // differs: float registers of the window;
     w.top = -h;
     w.left = -hw;
     w.right = hw;
-    unk8->vfunc5(&w);
+    unk8->setWindow(&w);
 
     w.left = -2.0f;
     w.top = -1.5f;
@@ -96,14 +96,14 @@ void Unk_800D4674::func_800D4090() {  // differs: float registers of the window;
     w.bottom = 1.5f;
     Camera_setNear(unkC, sub->unkBC);
     Camera_setFar(unkC, sub->unkC0);
-    unkC->vfunc5(&w);
+    unkC->setWindow(&w);
 
     vp.left = 0;
     vp.top = 0;
-    vp.right = device->vfunc6()->unk26;
-    vp.bottom = device->vfunc6()->unk28;
-    device->vfunc9(unkC);
-    device->vfunc9(unk8);
+    vp.right = device->getSurface()->unk26;
+    vp.bottom = device->getSurface()->unk28;
+    device->setCamera(unkC);
+    device->setCamera(unk8);
 
     unk3C = 0;
     for (s32 i = 0; i < 2; i++) {
@@ -111,61 +111,61 @@ void Unk_800D4674::func_800D4090() {  // differs: float registers of the window;
     }
 }
 #else
-INCLUDE_ASM("src/seg2/tu_9C470", func_800D4090);
+INCLUDE_ASM("src/seg2/tu_9C470", setup__9CameraRig);
 
 INCLUDE_RODATA("src/seg2/tu_9C470", D_800B55B4);
 #endif
 
-void Unk_800D4674::func_800D4450(Vec3f* point, Vec3f* out) {
-    unk10[unk3C]->func_800D04D0(point, out);
+void CameraRig::project(Vec3f* point, Vec3f* out) {
+    unk10[unk3C]->project(point, out);
 }
 
-void Unk_800D4674::func_800D447C(Mat3f* out) {
-    unk10[unk3C]->func_800D0594(out);
+void CameraRig::getOrientation(Mat3f* out) {
+    unk10[unk3C]->getViewMatrix(out);
 }
 
-void Unk_800D4674::func_800D44A8(Vec3f* out) {
-    unk10[unk3C]->func_800D0658(out);
+void CameraRig::getUp(Vec3f* out) {
+    unk10[unk3C]->getUp(out);
 }
 
-void Unk_800D4674::func_800D44D4(Vec3f* out) {
-    unk10[unk3C]->func_800D0678(out);
+void CameraRig::getForward(Vec3f* out) {
+    unk10[unk3C]->getForward(out);
 }
 
-void Unk_800D4674::func_800D4500(s32 i, Unk_800B4B20* obj) {
+void CameraRig::setDriver(s32 i, CameraDriver* obj) {
     unk10[i] = obj;
     if (unk10[unk3C] == NULL) {
         unk3C = i;
     }
 }
 
-void Unk_800D4674::func_800D452C(s32 i) {
+void CameraRig::selectDriver(s32 i) {
     if (unk10[i] != NULL) {
         unk3C = i;
-        unk10[i]->func_800D07CC();
+        unk10[i]->resetSteering();
     }
 }
 
-void Unk_800D4674::func_800D4564() {
-    factory->vfunc21(unk8);
-    factory->vfunc21(unkC);
+void CameraRig::releaseCameras() {
+    factory->destroyCamera(unk8);
+    factory->destroyCamera(unkC);
     unk8 = NULL;
     unkC = NULL;
     factory = NULL;
 }
 
-void Unk_800D4674::func_800D45C8(s32 dt) {
+void CameraRig::update(s32 dt) {
     for (s32 i = 0; i < 2; i++) {
         if (unk10[i] != NULL) {
-            unk10[i]->vfunc60(dt, unk3C == i);
+            unk10[i]->updateCamera(dt, unk3C == i);
         }
     }
 }
 
-Unk_800D4674::~Unk_800D4674() {
-    D_80127670 = NULL;
+CameraRig::~CameraRig() {
+    gCameraRig = NULL;
 }
 
-Unk_800D4674::Unk_800D4674() {
-    D_80127670 = this;
+CameraRig::CameraRig() {
+    gCameraRig = this;
 }

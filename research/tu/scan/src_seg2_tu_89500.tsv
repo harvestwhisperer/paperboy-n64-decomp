@@ -1,10 +1,10 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800C1120	func_800C1120	804					7	0		start
-800C1444	func_800C1444	324	0	0	shared _vt.12Unk_800B1CB0	-	1	0		no
-800C1588	func_800C1588	8	0	0	shared _vt.12Unk_800B1CB0	-	1	0		no
-800C1590	func_800C1590	68	1	1	shared _vt.12Unk_800B1CB0	-	1	0		ro-no
-800C15D4	_._12Unk_800B1CB0	36	0	0	shared _vt.12Unk_800B1CB0	-	1	0		no
-800C15F8	__12Unk_800B1CB0	84	0	0	shared _vt.12Unk_800B1CB0	-	1	0		no
-800C164C	func_800C164C	8	0	0	shared _vt.12Unk_800B1CB0	-	1	0		no
-800C1654	func_800C1654	8	0	0	shared _vt.12Unk_800B1CB0	-	1	0		no
-800C165C	func_800C165C		0	0	shared _vt.12Unk_800B1CB0	-	1	0		no
+800C1120	enter__10LevelState	804					7	0		start
+800C1444	exit__10LevelState	324	0	0	shared _vt.10LevelState	-	1	0		no
+800C1588	draw__10LevelState	8	0	0	shared _vt.10LevelState	-	1	0		no
+800C1590	update__10LevelStatel	68	1	1	shared _vt.10LevelState	-	1	0		ro-no
+800C15D4	_._10LevelState	36	0	0	shared _vt.10LevelState	-	1	0		no
+800C15F8	__10LevelState	84	0	0	shared _vt.10LevelState	-	1	0		no
+800C164C	isInGame__10LevelState	8	0	0	shared _vt.10LevelState	-	1	0		no
+800C1654	loadsLevelData__10LevelState	8	0	0	shared _vt.10LevelState	-	1	0		no
+800C165C	usesSeg3__10LevelState		0	0	shared _vt.10LevelState	-	1	0		no

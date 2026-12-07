@@ -4,8 +4,8 @@
 #include "common.h"
 
 extern "C" {
-void func_8002DFF0(s32);
-extern s32 D_80072BF0;
+void N64TiledSurfaceSet_SetHeapId(s32);
+extern s32 gTiledSurfaceSetHeapId;
 }
 
 #endif

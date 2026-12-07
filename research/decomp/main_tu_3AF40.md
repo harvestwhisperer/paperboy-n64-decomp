@@ -1,26 +1,26 @@
-# src/main/tu_3AF40 — Unk_800037A8, a texture with an RGBA5551 palette (paperboy-n64 `Echidna`)
+# src/main/tu_3AF40 — N64Texture, a texture with an RGBA5551 palette (paperboy-n64 `Echidna`)
 
 ## Summary
-- Purpose: `GolTexture` subclass with an embedded palette `Unk_80002CF8` (`tu_313F0`) at 0x40:
+- Purpose: `GolTexture` subclass with an embedded palette `N64Palette` (`tu_313F0`) at 0x40:
   `vfunc14` allocates the pixel buffer (and the palette when the format has one), `vfunc15`
-  frees both. `func_8003A340` sets its heap id `D_800740A0`.
-- Data owned: `.rodata` `""` (literal), `_vt.12Unk_800037A8`. `.data` `D_800740A0` (`s32 = -1`,
+  frees both. `setHeapId__10N64Texturel` sets its heap id `gN64TextureHeapId`.
+- Data owned: `.rodata` `""` (literal), `_vt.10N64Texture`. `.data` `gN64TextureHeapId` (`s32 = -1`,
   then 12 bytes of linker padding, `pad/main_800740A4`).
-- Types: `Unk_800037A8` in `include/types/unk_800037A8.h`.
+- Types: `N64Texture` in `include/types/n64_texture.h`.
 - Versions: identical.
 
 ## Functions (ROM order)
 | Function | What | Status |
 |---|---|---|
-| `func_8003A340` | static: set the heap id | matching |
-| `func_8003A34C` | `vfunc8`: the palette | matching |
-| `func_8003A354` | `vfunc15`: free | matching |
-| `func_8003A398` | `vfunc14`: allocate w×h at the format's depth | matching |
-| `_._12Unk_800037A8` | destructor | matching |
-| `func_8003A508` | static: get the heap id | matching |
+| `setHeapId__10N64Texturel` | static: set the heap id | matching |
+| `getPalette__10N64Texture` | `vfunc8`: the palette | matching |
+| `destroy__10N64Texture` | `vfunc15`: free | matching |
+| `create__10N64TextureP15GolRenderDeviceP16GolSurfaceFormatll` | `vfunc14`: allocate w×h at the format's depth | matching |
+| `_._10N64Texture` | destructor | matching |
+| `getHeapId__10N64Texture` | static: get the heap id | matching |
 | `func_8003A518` | stores a u16 at 0x34 (`GolTexture::unk34`) | matching |
-| `func_8003A520` | stores a u16 at 0x36 (`GolTexture::flags`) | matching |
+| `setTextureFlags__10N64TextureUs` | stores a u16 at 0x36 (`GolTexture::flags`) | matching |
 
 ## Open questions
-- `func_8003A518`/`func_8003A520` have no callers: ordinary setters of this class (they follow
-  `func_8003A508` in source order), duplicating `GolTexture::func_80029194`/`func_800291A8`.
+- `func_8003A518`/`setTextureFlags__10N64TextureUs` have no callers: ordinary setters of this class (they follow
+  `getHeapId__10N64Texture` in source order), duplicating `GolTexture::func_80029194`/`setFlags__10GolTextureUs`.
