@@ -20,7 +20,12 @@
 #include "src/seg2/tu_BCAA0.h"
 #include "src/seg2/tu_CA860.h"
 #include "src/seg3/tu_102110.h"
-#include "src/seg3/tu_FE880.h"
+#include "types/unk_8012A510.h"
+#include "types/unk_8012A208.h"
+#include "types/unk_800BC3F0.h"
+#include "types/unk_800F1B78.h"
+#include "types/unk_8012A7B8.h"
+#include "types/unk_8012C538.h"
 
 INCLUDE_RODATA("src/seg2/tu_A2C70", D_800B6190);
 
@@ -334,7 +339,7 @@ void Unk_800B6950::func_800DDCA4(Unk_800B7570* next) {
     prevFocus = focus;
     prevScreen = screen;
     if (next->desc->unk64 == 3) {
-        func_80136DA0(next, "");
+        ((Unk_8012A510*)next)->func_80136DA0("");
     }
     for (e = screen; e != NULL; e = e->func_800E7650(UI_LINK_NEXT)) {
         e->func_800FA530();
@@ -777,11 +782,32 @@ INCLUDE_ASM("src/seg2/tu_A2C70", func_800DF190);
 
 INCLUDE_ASM("src/seg2/tu_A2C70", func_800DF21C);
 
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DF25C);
+// Makes a name-entry field or key (Unk_8012A510) for `desc`.
+Unk_800B7570* Unk_800B6950::func_800DF25C(Unk_800F1B78* desc) {
+    Unk_800BC580* model = unk18->func_80115D88(desc->desc, desc->variant);
+    Unk_8012A510* e = new Unk_8012A510;
+    e->Unk_800B8BC8::vfunc23(model);
+    func_800DF21C(desc, e);
+    return e;
+}
 
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DF2E4);
+// Makes a slider (Unk_8012C538) for `desc`.
+Unk_800B7570* Unk_800B6950::func_800DF2E4(Unk_800F1B78* desc) {
+    Unk_800BC580* model = unk18->func_80115D88(desc->desc, desc->variant);
+    Unk_8012C538* e = new Unk_8012C538;
+    e->Unk_800B8BC8::vfunc23(model);
+    func_800DF21C(desc, e);
+    return e;
+}
 
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DF36C);
+// Makes a sound slider (Unk_8012A7B8) for `desc`.
+Unk_800B7570* Unk_800B6950::func_800DF36C(Unk_800F1B78* desc) {
+    Unk_800BC580* model = unk18->func_80115D88(desc->desc, desc->variant);
+    Unk_8012A7B8* e = new Unk_8012A7B8;
+    e->Unk_800B8BC8::vfunc23(model);
+    func_800DF21C(desc, e);
+    return e;
+}
 
 INCLUDE_ASM("src/seg2/tu_A2C70", func_800DF3F4);
 
@@ -789,7 +815,14 @@ INCLUDE_ASM("src/seg2/tu_A2C70", func_800DF47C);
 
 INCLUDE_ASM("src/seg2/tu_A2C70", func_800DF504);
 
-INCLUDE_ASM("src/seg2/tu_A2C70", func_800DF58C);
+// Makes scrolling lines (Unk_8012A208) for `desc`.
+Unk_800B7570* Unk_800B6950::func_800DF58C(Unk_800F1B78* desc) {
+    Unk_800BC580* model = unk18->func_80115D88(desc->desc, desc->variant);
+    Unk_8012A208* e = new Unk_8012A208;
+    e->Unk_800B8BC8::vfunc23(model);
+    func_800DF21C(desc, e);
+    return e;
+}
 
 INCLUDE_ASM("src/seg2/tu_A2C70", func_800DF614);
 
