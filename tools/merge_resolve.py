@@ -12,7 +12,8 @@
 Run during a conflicted `git merge` (it reads the index's base/ours/theirs stages).
 - csv: each conflict hunk becomes the union of both sides' rows, keyed by the first column; a
   row both sides have keeps the side that changed it since the merge base (HEAD's if both did,
-  printed for review). symbols.csv is re-sorted (`atlas.sort_key`).
+  printed for review); a row one side deleted or renamed and the other left as in the base is
+  dropped. symbols.csv is re-sorted (`atlas.sort_key`).
 - yaml: each hunk becomes the union of its piece lines keyed by ROM offset; a compiled (`.rodata`,
   `.data`, ...) or binary (`...bin`) piece wins over a plain asm piece at the same offset.
 - header: rebuilt from both sides: guard, union of includes, forward declarations and
@@ -60,6 +61,8 @@ def hunks(text: str):
 
 def resolve_csv(path: str) -> None:
     base = {ln.split(",")[0]: ln for ln in stage(path, 1).splitlines()}
+    ours = {ln.split(",")[0] for ln in stage(path, 2).splitlines()}
+    theirs = {ln.split(",")[0] for ln in stage(path, 3).splitlines()}
     lines = []
     for h in hunks((ROOT / path).read_text()):
         if h[0] == "text":
@@ -67,9 +70,13 @@ def resolve_csv(path: str) -> None:
             continue
         rows: dict[str, str] = {}
         for r in h[1]:
-            rows[r.split(",")[0]] = r
+            k = r.split(",")[0]
+            if not (k not in theirs and base.get(k) == r):  # theirs deleted (or renamed) it
+                rows[k] = r
         for r in h[2]:
             k = r.split(",")[0]
+            if k not in ours and base.get(k) == r:  # ours deleted (or renamed) it
+                continue
             if k not in rows:
                 rows[k] = r
             elif rows[k] != r:
