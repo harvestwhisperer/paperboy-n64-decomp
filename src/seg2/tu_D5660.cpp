@@ -101,7 +101,7 @@ void Unk_800BB598::vfunc4(s32 dt) {  // differs: unverified draft
     if (e != -0x7F) {
         if (e >= 0) {
             // The player as the Unk_800B9300 it derives from (worker R3's class).
-            ((Unk_800BC8F8*)((Unk_800B9300*)D_80128FD8)->func_80100F78(e))->func_8011A760((s32)obj, NULL, -1);
+            ((Unk_800BC8F8*)D_80128FD8->func_80100F78(e))->func_8011A760((s32)obj, NULL, -1);
         } else {
             D_80129030++;
             if (D_80129030 & 1) {

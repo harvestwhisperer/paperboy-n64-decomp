@@ -1043,7 +1043,7 @@ void Unk_800B9300::vfunc55(s32 kind) {
             func_8000D270(font, "FXfont");
             sprintf(text, D_800B8FA0, points);
             if ((flags >> 5) & 1) {
-                Unk_800BC8F8* fx = (Unk_800BC8F8*)((Unk_800B8BC8*)D_80128FD8)->func_800F97B8(font);
+                Unk_800BC8F8* fx = (Unk_800BC8F8*)D_80128FD8->func_800F97B8(font);
                 if (fx != NULL) {
                     fx->func_8011A580(text, (s32)this);
                 }

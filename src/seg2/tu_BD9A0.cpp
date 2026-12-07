@@ -95,7 +95,7 @@ void Unk_800F79A8_Entry::func_800F5858() {
             Unk_800B9300* o = objsA[i];
             o->func_801018B4(0x47);
         }
-        ((Unk_800B9300*)D_80128FD8)->func_800FB8D0(0x47);
+        D_80128FD8->func_800FB8D0(0x47);
         D_80128720->dirty = 1;
         delivered = 1;
         func_800F5E20(0xAB);
@@ -151,7 +151,7 @@ void Unk_800F79A8_Entry::func_800F59C4(f32 dist) {
             Unk_800B9300* o = objsA[i];
             o->func_801018B4(0x48);
         }
-        ((Unk_800B9300*)D_80128FD8)->func_800FB8D0(0x48);
+        D_80128FD8->func_800FB8D0(0x48);
         D_80128720->dirty = 1;
         delivered = 1;
         bonus = 1;
