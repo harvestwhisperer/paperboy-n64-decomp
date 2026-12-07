@@ -25,9 +25,9 @@ class Unk_80004458 : public InputDevice::Callback {
     /* 0x14 */ s32 capacity;
     /* 0x18 */ s32 count;
 
-    Unk_80004458_Entry* onPressed(InputDevice* dev, s32 code, s32 time) asm("func_80040CB0");
-    Unk_80004458_Entry* onReleased(InputDevice* dev, s32 code, s32 time) asm("func_80040C20");
-    Unk_80004458_Entry* onRepeat(InputDevice* dev, s32 code, s32 time) asm("func_80040B80");
+    Unk_80004458_Entry* onPressed(InputDevice* dev, s32 code, s32 time);
+    Unk_80004458_Entry* onReleased(InputDevice* dev, s32 code, s32 time);
+    Unk_80004458_Entry* onRepeat(InputDevice* dev, s32 code, s32 time);
     virtual ~Unk_80004458();
     virtual s32 vfunc5(s32 capacity) asm("func_80040EE8");
     virtual s32 vfunc6() asm("func_80040E90");

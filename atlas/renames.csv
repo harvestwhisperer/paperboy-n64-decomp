@@ -1204,3 +1204,6 @@ date,old,new,reason
 2026-12-06,_._12Unk_800F7678,_._12Unk_800F79A8,"no vtable: named by its constructor, func 0x800F79A8"
 2026-12-06,__12Unk_800F7678,__12Unk_800F79A8,"no vtable: named by its constructor, func 0x800F79A8"
 2026-12-06,Unk_800F7678,Unk_800F79A8,"no vtable: named by its constructor, func 0x800F79A8"
+2026-12-06,func_80040CB0,onPressed__12Unk_80004458P11InputDevicell,InputDevice::Callback slot 1 (queues the pressed event); slot names are InputDevice::Callback's
+2026-12-06,func_80040C20,onReleased__12Unk_80004458P11InputDevicell,InputDevice::Callback slot 2 (released)
+2026-12-06,func_80040B80,onRepeat__12Unk_80004458P11InputDevicell,InputDevice::Callback slot 3 (pressed + repeat)

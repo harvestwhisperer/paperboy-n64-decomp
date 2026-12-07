@@ -1,12 +1,12 @@
 # src/main/tu_41770  us rom 41770-41CDC  vram 80040B70-800410DC  18 functions
 # rodata: 2 labels 80004450-80004490
 # data: 1 labels 80076170-80076180
-# table _vt.12Unk_80004458 (tu_41770, 6 ptrs): func_80040CB0 func_80040C20 func_80040B80 _._12Unk_80004458 func_80040EE8 func_80040E90
+# table _vt.12Unk_80004458 (tu_41770, 6 ptrs): onPressed__12Unk_80004458P11InputDevicell onReleased__12Unk_80004458P11InputDevicell onRepeat__12Unk_80004458P11InputDevicell _._12Unk_80004458 func_80040EE8 func_80040E90
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | func_80040B70 | 80040B70 | 0x10 | - | func_80040E90 func_80040F9C | tu_9CD20:1 tu_9D0B0:1 tu_9E2B0:1 tu_9E530:1 | - | - | 0 | - | - | -
-open ro:- da:- | func_80040B80 | 80040B80 | 0xA0 | - | - | tbl:_vt.12Unk_80004458 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_80004458 da:- | func_80040C20 | 80040C20 | 0x90 | - | - | tbl:_vt.12Unk_80004458 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12Unk_80004458 da:- | func_80040CB0 | 80040CB0 | 0x9C | - | - | tbl:_vt.12Unk_80004458 | - | - | 0 | - | - | -
+open ro:- da:- | onRepeat__12Unk_80004458P11InputDevicell | 80040B80 | 0xA0 | - | - | tbl:_vt.12Unk_80004458 | - | - | 0 | - | - | -
+ro-no ro:shared _vt.12Unk_80004458 da:- | onReleased__12Unk_80004458P11InputDevicell | 80040C20 | 0x90 | - | - | tbl:_vt.12Unk_80004458 | - | - | 0 | - | - | -
+ro-no ro:shared _vt.12Unk_80004458 da:- | onPressed__12Unk_80004458P11InputDevicell | 80040CB0 | 0x9C | - | - | tbl:_vt.12Unk_80004458 | - | - | 0 | - | - | -
 no | func_80040D4C | 80040D4C | 0x90 | - | - | - | - | - | 0 | - | - | -
 no | func_80040DDC | 80040DDC | 0x44 | - | - | - | - | - | 0 | - | - | -
 ro-no ro:shared _vt.12Unk_80004458 da:- | func_80040E20 | 80040E20 | 0x70 | - | - | tu_9CD20:1 tu_9E2B0:1 tu_9E530:1 | - | - | 0 | - | - | -

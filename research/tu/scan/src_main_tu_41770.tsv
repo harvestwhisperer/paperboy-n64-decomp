@@ -1,8 +1,8 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80040B70	func_80040B70	16					0	0		start
-80040B80	func_80040B80	160	1	1	-	-	1	0		open
-80040C20	func_80040C20	144	1	1	shared _vt.12Unk_80004458	-	1	0		ro-no
-80040CB0	func_80040CB0	156	1	1	shared _vt.12Unk_80004458	-	1	0		ro-no
+80040B80	onRepeat__12Unk_80004458P11InputDevicell	160	1	1	-	-	1	0		open
+80040C20	onReleased__12Unk_80004458P11InputDevicell	144	1	1	shared _vt.12Unk_80004458	-	1	0		ro-no
+80040CB0	onPressed__12Unk_80004458P11InputDevicell	156	1	1	shared _vt.12Unk_80004458	-	1	0		ro-no
 80040D4C	func_80040D4C	144	0	0	shared _vt.12Unk_80004458	-	0	0		no
 80040DDC	func_80040DDC	68	0	0	shared _vt.12Unk_80004458	-	0	0		no
 80040E20	func_80040E20	112	1	1	shared _vt.12Unk_80004458	-	0	0		ro-no

@@ -235,7 +235,7 @@ decision depended on. Read-only; nothing but this file was written.
 ### src/main/tu_41770 (1 object)
 - A circular queue of 16-byte entries: vtable `_vt.12Unk_80004458`; callers in tu_9CA70 and
   tu_9CD20-tu_9E2B0.
-- Rejected: `func_80040B80`, `func_80040C20`, `func_80040CB0`, `func_80040E20` and
+- Rejected: `onRepeat__12Unk_80004458P11InputDevicell`, `onReleased__12Unk_80004458P11InputDevicell`, `onPressed__12Unk_80004458P11InputDevicell`, `func_80040E20` and
   `func_80040E90`. One vtable's entries lie on both sides of each, and `func_80040B70` is
   called from both sides (kinds b and c). The uncalled functions in the middle are push/pop
   variants of the same struct, not an inline tail. `func_80041050` and `func_800410A0` are

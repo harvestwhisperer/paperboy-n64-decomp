@@ -420,18 +420,8 @@ Open from phase 6:
   - [x] Class names against the rule (`atlas.py class-rename`, 6f879b7): the player
     `Unk_80128FD8` → `Unk_800BA688` (vtable), `Unk_800EB46C` → `Unk_800EB3C8`, `Unk_800EAEE4` →
     `Unk_800EAE7C`, `Unk_800F7678` → `Unk_800F79A8` (constructors; no vtables)
-  - [ ] Types to unify (casts the merges left; `research/decomp/pass4_merge_notes.md` lists each): `Unk_800CEAC0`
-    is `Unk_800F1B78`; `Unk_800F252C` is `Unk_800B9300`; `Unk_800F3CE8` is `Unk_800C6CA0`;
-    `Unk_800BC6D0_Owner`, `Unk_8004C158_Owner`, `Unk_80113994_Parent` are `Unk_800B8BC8`;
-    `D_80128710` (`Unk_800F537C*`), `D_801286E0` (`Unk_800B8730*`) still `void*`;
-    `Unk_800CFC7C::arg` is its owning `Unk_800B9300*`; `Unk_800B9300::target` is an
-    `Unk_800B9300*`; `Unk_800B8BC8::props` is the record's properties block
-    (`Unk_800B7570_Props` for UI elements, whose `func_800E7990`/`func_800E7A18` are its methods);
-    the UI element's words at 0x4B..0x55 and 0x7C (inside `link`/`blobs`, `FIELD()` in tu_AFA30);
-    `func_80100FF0` returns `s8`, `func_800EC374` `u8`; `Unk_80113180::count` is read as a byte at
-    0xF; `Unk_800F79A8` `thresholds` is `s8[5]`; `D_80127670->func_800D4450` takes `Vec3f*`;
-    `Unk_80004458_Entry` (`unk0` an `InputDevice*`, button at 6) and `InputDevice::Callback` is
-    `Unk_80004458_Base`
+  - [x] Types to unify (pass 5: every class pass 4's notes named has one definition; the merges'
+    casts are gone except real downcasts)
   - [ ] `#pragma interface`/`implementation` layouts: tu_BFF50 switches to the ROM's layout once
     `func_800F9BF8`/`func_800F9EEC` match (frees 51 accessors; `vfuncNN__12Unk_800B8BC8` aliases
     go); tu_B4920 needs `Unk_800EF238_Entry` out of the interface header; `Unk_800B72C0`,
@@ -453,6 +443,25 @@ Open from phase 6:
     addresses, so one grown function shifts every later comparison (a per-function compare
     against the ROM bytes); m2c: labels in delay slots, `this` dropped on methods, calls through
     vtables at non-zero vptr offsets
+- [x] Pass 5: type cleanup after pass 4 (2 workers, `research/decomp/pass5.md`). Folded:
+  `Unk_800CEAC0` into `Unk_800F1B78`, `Unk_800F252C` into `Unk_800B9300` (`func_800F252C` is an
+  `Unk_800B8730` method), `Unk_800F3CE8` into `Unk_800C6CA0`, the `_Owner`/`_Parent` stand-ins into
+  `Unk_800B8BC8`, `Unk_800B7570_Props` and the per-kind `_Desc` blocks into the record's properties
+  block `Unk_800F1B78_Props` (Props2, Props4, Props5; its methods `func_800E7958`..`func_800E7A18`),
+  `Unk_80004458_Base` into `InputDevice::Callback`. Typed: `D_80128710`, `D_801286E0`, the name
+  table's values, `Unk_800CFC7C::arg`, `Unk_800B9300::target`, `Unk_800EFF10::world`
+  (`Unk_800BB018*`), `Unk_800BC418::data`; `func_80100FF0`/`func_800EC374` return `s8`/`u8`. The
+  `FIELD()` reads in tu_AFA30/tu_CA860 became fields. Nothing parked, no match lost. Kept on
+  purpose: downcasts of list members to `Unk_800B9300*` (the factory also makes plain
+  `Unk_800B8BC8`s), `(Unk_800BC8F8*)` on effect lookups, `(Unk_800BC418*)obj`, `(u8)` on
+  `Unk_80113180::count` (the ROM reads the low byte of a word other code reads whole)
+  Open from pass 5:
+  - [ ] The player's `unk234` (passed to `func_800EFCCC`) is an `Unk_800BB018*`, still `s32`;
+    `GameSubContext::unk5DC` is a pointer typed `u32` (tu_CA860 reads +0x24 through `FIELD()`)
+  - [ ] Which properties-block kind "TIME" has (tu_A2C70 reads its 0x54 as Props3, a guess);
+    Props3's 0x54 is an `f32`, 0x58 a `u8` (seg3 tu_102110)
+  - [ ] `func_800F8064` still differs after its call's third argument was fixed (frame 0x50
+    larger, the flag test, registers)
 - [ ] Later passes: seg3 (710 functions in 35 TUs: `tu_10B520`, `tu_F5C80` largest), seg2's 302
   and the 348 drafts (phase 10)
 

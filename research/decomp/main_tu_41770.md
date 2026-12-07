@@ -19,9 +19,9 @@
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
 | `func_80040B70` | reset head, tail, count | seg2 (4 TUs), here | matching | |
-| `func_80040B80` | `vfunc3`: push, both flags set | vtable | matching | |
-| `func_80040C20` | `vfunc2`: push | vtable | matching | |
-| `func_80040CB0` | `vfunc1`: push, flag 0xC set | vtable | matching | |
+| `onRepeat__12Unk_80004458P11InputDevicell` | `vfunc3`: push, both flags set | vtable | matching | |
+| `onReleased__12Unk_80004458P11InputDevicell` | `vfunc2`: push | vtable | matching | |
+| `onPressed__12Unk_80004458P11InputDevicell` | `vfunc1`: push, flag 0xC set | vtable | matching | |
 | `func_80040D4C` | push, no flags (non-virtual) | | matching | |
 | `func_80040DDC` | take back the newest entry | | NON_MATCHING tier 1 | |
 | `func_80040E20` | pop the oldest entry | seg2 (3 TUs) | matching | |
