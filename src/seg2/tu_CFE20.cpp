@@ -16,12 +16,12 @@ void Unk_800BA890::vfunc59(u8 event) {
         return;
     }
     player = D_80128FD8;
-    kind = (s8)func_80100FF0(0x3A);
+    kind = func_80100FF0(0x3A);
     if (kind == 1) {
         if (!func_80101078(0x37)) {
             return;
         }
-        if (!player->func_80106DA0((s8)func_80100FF0(0x37))) {
+        if (!player->func_80106DA0(func_80100FF0(0x37))) {
             return;
         }
         vfunc44(0xD2);

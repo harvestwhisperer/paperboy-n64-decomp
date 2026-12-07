@@ -213,36 +213,36 @@ void Unk_800BA688::vfunc28() {  // differs: unverified draft (register use and o
     unk4E8 = 0;
     unk4F4 = 40;
     if (func_80101078(0x45)) {
-        unk4E8 = (s8)func_80100FF0(0x45);
+        unk4E8 = func_80100FF0(0x45);
     }
     if (func_80101078(0x46)) {
-        unk4EC = (s8)func_80100FF0(0x46);
+        unk4EC = func_80100FF0(0x46);
     }
     if (func_80101078(0x47)) {
-        unk4F0 = (s8)func_80100FF0(0x47);
+        unk4F0 = func_80100FF0(0x47);
     }
     if (func_80101078(0x48)) {
-        unk4F4 = (s8)func_80100FF0(0x48);
+        unk4F4 = func_80100FF0(0x48);
     }
     D_8006AB10->unkFC = 1;
     if (func_80101078(0x43)) {
-        D_8006AB10->unkFD = (s8)func_80100FF0(0x43);
-        D_8006AB10->unkFC = (s8)func_80100FF0(0x43);
+        D_8006AB10->unkFD = func_80100FF0(0x43);
+        D_8006AB10->unkFC = func_80100FF0(0x43);
     }
     D_8006AB10->unk104 = 1;
     if (func_80101078(0x44)) {
-        D_8006AB10->unk104 = (s8)func_80100FF0(0x44);
+        D_8006AB10->unk104 = func_80100FF0(0x44);
     }
     a = 1;
     if (func_80101078(0x49)) {
-        a = (s8)func_80100FF0(0x49);
+        a = func_80100FF0(0x49);
     }
     b = 0;
     if (a != 0) {
         D_8006AB10->func_80008EAC();
     }
     if (func_80101078(0x4A)) {
-        b = (s8)func_80100FF0(0x4A);
+        b = func_80100FF0(0x4A);
     }
     if (b != 0) {
         D_8006AB10->func_80008EA0();
@@ -616,7 +616,7 @@ void Unk_800BA688::func_80105878() {
                 vfunc44(0xBE);
             }
         }
-        top = vars[(u8)script->func_800EC374(0x32)];
+        top = vars[script->func_800EC374(0x32)];
         speed = 0.0f;
         vfunc33(&p, &speed);
         t = speed / top;
@@ -1172,7 +1172,7 @@ s32 Unk_800BA688::func_80106DA0(s32 n) {  // differs: the slot goes to $a2 (the 
         slot = script->func_800EC374(0x37);
     }
     max = script->unk1C[slot];
-    cur = (s8)func_80100FF0(0x37);
+    cur = func_80100FF0(0x37);
     if (cur >= max) {
         return 0;
     }
@@ -1195,7 +1195,7 @@ INCLUDE_ASM("src/seg2/tu_CA860", func_80106DA0);
 // Takes power-up `n` (3 and up, property 0x3A): sound 0xBF and "FXpowrup". Returns whether it
 // was new.
 s32 Unk_800BA688::func_80106EA4(s32 n) {
-    if (n >= 3 && (s8)func_80100FF0(0x3A) != n) {
+    if (n >= 3 && func_80100FF0(0x3A) != n) {
         char name[8];
         vfunc44(0xBF);
         func_80101030(0x3A, n);
@@ -1209,7 +1209,7 @@ s32 Unk_800BA688::func_80106EA4(s32 n) {
 // The single-action presses and releases (Unk_800B5918::func_800D6150): each sets its held
 // state, its `actions` bit and sends its message.
 void Unk_800BA688::func_80106F50() {
-    unk194 = (s8)func_80100FF0(0x3A);
+    unk194 = func_80100FF0(0x3A);
     func_801068D4(0x77);
     actions |= 0x2000000;
 }
@@ -1371,7 +1371,7 @@ Unk_800BA688::~Unk_800BA688() {
 // vfunc24: keeps the power-up (property 0x3A) in the game context, then the base's.
 void Unk_800BA688::vfunc24() {
     GameSubContext* ctx = D_8006AB10;
-    ctx->unkE0 = (s8)func_80100FF0(0x3A);
+    ctx->unkE0 = func_80100FF0(0x3A);
     Unk_800B9300::vfunc24();
 }
 

@@ -105,7 +105,7 @@ u32 Unk_800B8730::func_800F33E4() {
     for (u32 i = 0; i < count; i++) {
         Unk_800B8BC8* obj = items[i];
         if (((obj->flags >> 5) & 1) && ((Unk_800B9300*)obj)->func_80101078(0x41) != 0) {
-            total += (s8)((Unk_800B9300*)obj)->func_80100FF0(0x41);
+            total += ((Unk_800B9300*)obj)->func_80100FF0(0x41);
         }
     }
     return total;

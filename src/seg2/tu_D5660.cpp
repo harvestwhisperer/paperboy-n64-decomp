@@ -129,7 +129,7 @@ Unk_800BB598::Unk_800BB598() {
 // Reads gravity (key 0x34, else -16; a third of it with the flag) and the effect (key 0x42).
 inline void Unk_800BB598::vfunc3() {
     if (obj->func_80101078(0x34)) {
-        gravity = (s8)obj->func_80100FF0(0x34);
+        gravity = obj->func_80100FF0(0x34);
     } else {
         gravity = -16.0f;
     }

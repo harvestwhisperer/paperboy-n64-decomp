@@ -8,7 +8,6 @@
 #include "types/vector.h"
 #include "types/unk_800B8BC8.h"
 
-class GolWorldEntity;
 class Unk_80113994;
 class Unk_800EC440;
 class Unk_800CFC7C;
@@ -48,7 +47,7 @@ class Unk_800B9300 : public Unk_800B8BC8 {
     /* 0x110 */ Unk_800F79A8_Entry* slot;
     /* 0x114 */ Unk_800B4700* sender;   // the message being handled
     /* 0x118 */ Unk_800B9300* other;
-    /* 0x11C */ GolWorldEntity* target;
+    /* 0x11C */ Unk_800B9300* target;
     /* 0x120 */ Vec3f targetPos;
     /* 0x12C */ u32 sphere;     // the sphere last entered or left; 0xFF: none
     /* 0x130 */ Vec3f dir;
@@ -97,8 +96,8 @@ class Unk_800B9300 : public Unk_800B8BC8 {
     void func_801006EC() asm("func_801006EC");
     void func_801007E0(u32 i, s32 value) asm("func_801007E0");
     void func_80100878(u8 anim, u8 seconds) asm("func_80100878");
-    GolWorldEntity* func_80100AEC() asm("func_80100AEC");
-    void func_80100AF8(GolWorldEntity* target) asm("func_80100AF8");
+    Unk_800B9300* func_80100AEC() asm("func_80100AEC");
+    void func_80100AF8(Unk_800B9300* target) asm("func_80100AF8");
     void func_80100B48(Vec3f* pos) asm("func_80100B48");
     void func_80100B68(Vec3f* out) asm("func_80100B68");
     void func_80100BB4(Vec3f* out) asm("func_80100BB4");
@@ -110,7 +109,7 @@ class Unk_800B9300 : public Unk_800B8BC8 {
     void func_80100F38(Unk_800F0CF8* groups) asm("func_80100F38");
     void func_80100F40() asm("func_80100F40");
     Unk_800BC6D0* func_80100F78(s8 i) asm("func_80100F78");
-    s32 func_80100FF0(s32 key) asm("func_80100FF0");
+    s8 func_80100FF0(s32 key) asm("func_80100FF0");
     void func_80101030(s32 key, s32 value) asm("func_80101030");
     s32 func_80101078(s32 key) asm("func_80101078");
     Vec3f* func_801010A0(u32 i) asm("func_801010A0");
@@ -144,7 +143,7 @@ class Unk_800B9300 : public Unk_800B8BC8 {
     Unk_800EC440* func_80101F1C() asm("func_80101F1C");
     s32 func_80101F28() asm("func_80101F28");
     void func_80101F38(Unk_800EC440* script) asm("func_80101F38");
-    GolWorldEntity* func_80101F40() asm("func_80101F40");
+    Unk_800B9300* func_80101F40() asm("func_80101F40");
     void func_80101F4C(Unk_800C6CA0* odb) asm("func_80101F4C");
 };
 SIZE_ASSERT(Unk_800B9300, 0x14C);

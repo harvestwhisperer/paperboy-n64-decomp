@@ -172,11 +172,11 @@ void Unk_800B9300::func_800FAFEC() {  // differs: the timer array's construction
         timers = NULL;
     } else {
         timers = new Unk_800CFC7C[timerCount];
-        u8* src = (u8*)script->unk28;
+        Unk_800CFC7C* src = script->unk28;
         for (u32 i = 0; i < timerCount; i++) {
-            timers[i].func_800CFC24((Unk_800CFC7C*)src);
-            src += 0x1C;
-            timers[i].arg = (s32)this;
+            timers[i].func_800CFC24(src);
+            src++;
+            timers[i].arg = this;
         }
     }
     varCount = script->count1C;
@@ -1055,12 +1055,12 @@ void Unk_800B9300::vfunc55(s32 kind) {
 
 INCLUDE_RODATA("src/seg2/tu_C2F00", _vt.12Unk_800B9300);
 
-GolWorldEntity* Unk_800B9300::func_80100AEC() {
+Unk_800B9300* Unk_800B9300::func_80100AEC() {
     return target;
 }
 
 // Follows `target` (its position into targetPos), or nothing.
-void Unk_800B9300::func_80100AF8(GolWorldEntity* target) {
+void Unk_800B9300::func_80100AF8(Unk_800B9300* target) {
     this->target = target;
     if (target != NULL) {
         target->vfunc2(&targetPos);
@@ -1220,12 +1220,12 @@ INCLUDE_ASM("src/seg2/tu_C2F00", func_80100F78);
 #endif
 
 // The variable the script keeps for message `key`.
-s32 Unk_800B9300::func_80100FF0(s32 key) {
-    return vars[(u8)script->func_800EC374(key)];
+s8 Unk_800B9300::func_80100FF0(s32 key) {
+    return vars[script->func_800EC374(key)];
 }
 
 void Unk_800B9300::func_80101030(s32 key, s32 value) {
-    vars[(u8)script->func_800EC374(key)] = value;
+    vars[script->func_800EC374(key)] = value;
 }
 
 // Whether the script keeps a variable for message `key`.
@@ -1399,7 +1399,7 @@ void Unk_800B9300::func_8010176C(Unk_800EAE7C* cmd) {
 // The variable for message 0x35, else the description's unk70.
 s32 Unk_800B9300::vfunc29() {
     if (script != NULL && script->func_800EC354(0x35) != 0) {
-        return vars[(u8)script->func_800EC374(0x35)];
+        return vars[script->func_800EC374(0x35)];
     }
     return desc->unk70;
 }
@@ -1640,7 +1640,7 @@ void Unk_800B9300::func_80101F38(Unk_800EC440* script) {
     this->script = script;
 }
 
-GolWorldEntity* Unk_800B9300::func_80101F40() {
+Unk_800B9300* Unk_800B9300::func_80101F40() {
     return target;
 }
 

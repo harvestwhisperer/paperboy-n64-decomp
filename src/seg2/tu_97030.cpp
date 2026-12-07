@@ -447,7 +447,7 @@ void Unk_800CFBA0::func_800CF778(u32 ms)  {  // differs: registers differ in the
                 prev->next = e;
             }
         }
-        ((Unk_800B9300*)e->arg)->func_800FB8D0(e->kind);
+        e->arg->func_800FB8D0(e->kind);
     }
 }
 #else

@@ -12,15 +12,15 @@ void Unk_800BB930::vfunc3() {  // differs: unverified draft
     s32 index;
 
     obj->vfunc30(&dir, &up);
-    speed = (s8)obj->func_80100FF0(0x32);
+    speed = obj->func_80100FF0(0x32);
     unk1C = 0;
     if (!obj->func_80101078(0x28)) {
         height = 0.0f;
     } else {
-        height = (s8)obj->func_80100FF0(0x28);
+        height = obj->func_80100FF0(0x28);
     }
     if (obj->func_80101078(0x33)) {
-        rate = (s8)obj->func_80100FF0(0x33) * 0.19634955f;
+        rate = obj->func_80100FF0(0x33) * 0.19634955f;
     } else {
         rate = 6.2831855f;
     }
