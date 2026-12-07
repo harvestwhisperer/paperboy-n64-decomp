@@ -504,5 +504,5 @@ Open from phase 6:
     shifted build until the TU defines it); `D_80129690` is seg3's load address used by
     tu_885D0/tu_8660 (a segsym); heap ids stay asm `.data` while their TUs have stubs
   - [ ] `Unk_801422F8` (the movie) shares `unk_8012CB00.h` with the movie set
-- [ ] Later passes: seg2's 296 asm and the 387 drafts (phase 10)
+- [ ] Later passes: the 322 asm functions (most in seg2) and the 395 drafts (phase 10)
 
