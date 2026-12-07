@@ -779,7 +779,7 @@ Unk_800F79A8::Unk_800F79A8() {  // differs: the houses' construction loop and th
     thresholds[1] = 2;
     thresholds[2] = 1;
     thresholds[3] = 0;
-    unkB0C = 1;
+    thresholds[4] = 1;
 }
 #else
 INCLUDE_ASM("src/seg2/tu_BE2F0", __12Unk_800F79A8);

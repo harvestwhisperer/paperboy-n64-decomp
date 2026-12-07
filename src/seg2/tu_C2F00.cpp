@@ -1292,7 +1292,7 @@ INCLUDE_ASM("src/seg2/tu_C2F00", func_80101260);
 // A random point of set `i`.
 Vec3f* Unk_800B9300::func_80101328(u32 i) {
     if (i < func_800F9ED8() && (u8)items[i].count != 0) {
-        u8 n = (u8)items[i].count;
+        u8 n = items[i].count;
         D_8006B5E0 = (D_8006B5E0 + 1) & 0x3FF;
         items[i].func_80112BE0((s32)D_8006ADE0[D_8006B5E0] % n, &D_80129610);
     } else {

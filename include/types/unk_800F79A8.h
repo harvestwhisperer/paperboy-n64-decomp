@@ -81,8 +81,7 @@ struct Unk_800F79A8 {
     /* 0xB05 */ u8 subscribers;
     /* 0xB06 */ u8 delivered;
     /* 0xB07 */ u8 deliveredSubs;
-    /* 0xB08 */ s8 thresholds[4]; // subscribers gained at the end for these percentages
-    /* 0xB0C */ u8 unkB0C;
+    /* 0xB08 */ s8 thresholds[5]; // [0..3]: subscribers gained at the end for these percentages; [4] defaults to 1
     /* 0xB10 */ s32 mode;
     /* 0xB14 */ s32 subPct;       // delivered subscribers, percent
     /* 0xB18 */ s32 pct;          // subscribers, percent of the houses
