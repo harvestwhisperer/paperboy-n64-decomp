@@ -5082,11 +5082,13 @@ D_800BB4A0,rodata,,800BB4A0,800BB5A0,,src/seg2/tu_D1840,,auto,
 D_800BB4A4,rodata,,800BB4A4,800BB5A4,,src/seg2/tu_D1840,,auto,
 D_800BB4A8,rodata,,800BB4A8,800BB5A8,,src/seg2/tu_D1840,,auto,
 D_800BB4AC,rodata,,800BB4AC,800BB5AC,,src/seg2/tu_D1840,,auto,
-D_800BB4B0,rodata,,800BB4B0,800BB5B0,,src/seg2/tu_D1840,,auto,
+D_800BB4B0,rodata,,800BB4B0,800BB5B0,,src/seg2/tu_D1840,,auto,_vt.12Unk_800BB4B0 (rename pending)
 D_800BB4E8,rodata,,800BB4E8,800BB5E8,,src/seg2/tu_D1840,,auto,
 D_800BB4EC,rodata,,800BB4EC,800BB5EC,,src/seg2/tu_D1840,,auto,
 D_800BB4F0,rodata,,800BB4F0,800BB5F0,,src/seg2/tu_D1840,,auto,
+D_800BB4F4,rodata,,800BB4F4,800BB5F4,,pad/seg2_800BB4F4,,auto,linker padding after tu_D1840's .rodata
 jtbl_800BB500,rodata,,800BB500,800BB600,,src/seg2/tu_D5370,,auto,
+D_800BB578,rodata,,800BB578,800BB678,,pad/seg2_800BB578,,auto,linker padding after tu_D5370's .rodata
 D_800BB580,rodata,,800BB580,800BB680,,src/seg2/tu_D5660,,auto,
 D_800BB584,rodata,,800BB584,800BB684,,src/seg2/tu_D5660,,auto,
 D_800BB588,rodata,,800BB588,800BB688,,src/seg2/tu_D5660,,auto,
@@ -7544,8 +7546,8 @@ func_801096A4,func,,801096A4,801098A4,,src/seg2/tu_D1840,,auto,
 func_80109894,func,,80109894,80109A94,,src/seg2/tu_D1840,,auto,
 func_8010CB04,func,,8010CB04,8010CD04,,src/seg2/tu_D1840,,auto,
 func_8010CB68,func,,8010CB68,8010CD68,,src/seg2/tu_D1840,,auto,
-func_8010CD34,func,,8010CD34,8010CF34,,src/seg2/tu_D1840,,auto,
-func_8010CD58,func,,8010CD58,8010CF58,,src/seg2/tu_D1840,,auto,
+func_8010CD34,func,,8010CD34,8010CF34,,src/seg2/tu_D1840,,auto,_._12Unk_800BB4B0 (rename pending)
+func_8010CD58,func,,8010CD58,8010CF58,,src/seg2/tu_D1840,,auto,__12Unk_800BB4B0 (rename pending)
 func_8010CE08,func,,8010CE08,8010D008,,src/seg2/tu_D1840,,auto,
 func_8010CE7C,func,,8010CE7C,8010D07C,,src/seg2/tu_D1840,,auto,
 func_8010CF3C,func,,8010CF3C,8010D13C,,src/seg2/tu_D1840,,auto,
@@ -7553,8 +7555,8 @@ func_8010CF48,func,,8010CF48,8010D148,,src/seg2/tu_D1840,,auto,
 func_8010CF68,func,,8010CF68,8010D168,,src/seg2/tu_D1840,,auto,
 func_8010CF90,func,,8010CF90,8010D190,,src/seg2/tu_D5370,,auto,
 func_8010D1F4,func,,8010D1F4,8010D3F4,,src/seg2/tu_D5370,,auto,
-func_8010D200,func,,8010D200,8010D400,,src/seg2/tu_D5370,,auto,
-func_8010D22C,func,,8010D22C,8010D42C,,src/seg2/tu_D5370,,auto,
+func_8010D200,func,,8010D200,8010D400,,src/seg2/tu_D5370,,auto,_._12Unk_8010D22C (rename pending)
+func_8010D22C,func,,8010D22C,8010D42C,,src/seg2/tu_D5370,,auto,__12Unk_8010D22C (rename pending)
 func_8010D23C,func,,8010D23C,8010D43C,,src/seg2/tu_D5370,,auto,
 func_8010D274,func,,8010D274,8010D474,,src/seg2/tu_D5370,,auto,
 func_8010D280,func,,8010D280,8010D480,,src/seg2/tu_D5660,,auto,
@@ -8367,7 +8369,8 @@ D_80128FE8,data,,80128FE8,801291F8,,src/seg2/tu_CA860,,auto,
 D_80128FF4,data,,80128FF4,80129204,,src/seg2/tu_CA860,,auto,
 D_80129000,data,,80129000,80129210,,src/seg2/tu_CA860,,auto,
 D_80129010,data,,80129010,80129220,,src/seg2/tu_D1840,,auto,
-D_80129020,data,,80129020,80129230,,src/seg2/tu_D5370,,auto,
+D_80129020,data,,80129020,80129230,,src/seg2/tu_D5370,global,auto,the behaviour factory (Unk_8010D22C*) while it lives
+D_80129024,data,,80129024,80129234,,pad/seg2_80129024,,auto,linker padding after tu_D5370's .data
 D_80129030,data,,80129030,80129240,,src/seg2/tu_D5660,,auto,
 D_80129040,data,,80129040,80129250,,src/seg2/tu_D9810,global,auto,the effect system (Unk_80111504*) while it lives
 D_80129044,data,,80129044,80129254,,pad/seg2_80129044,,auto,linker padding after tu_D9810's .data

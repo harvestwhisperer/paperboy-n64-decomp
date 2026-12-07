@@ -976,3 +976,6 @@ pad/seg2_800BB678,pad,,,split,linker padding after tu_D5D70's .rodata
 pad/seg2_800BB5D8,pad,,,split,linker padding after tu_D5660's .rodata
 pad/seg2_800BBA74,pad,,,split,linker padding after tu_D9920's .rodata
 pad/seg2_800BB8D8,pad,,,split,linker padding after tu_D71A0's .rodata
+pad/seg2_80129024,pad,,,split,linker padding after tu_D5370's .data
+pad/seg2_800BB578,pad,,,split,linker padding after tu_D5370's .rodata
+pad/seg2_800BB4F4,pad,,,split,linker padding after tu_D1840's .rodata

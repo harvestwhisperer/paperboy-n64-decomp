@@ -161,3 +161,4 @@ func_80112AE4,src/seg2/tu_D9920,2,this kept in another register; a branch-likely
 func_80112BE0,src/seg2/tu_D9920,2,branch layout of the zero-count cases (0x8C vs 0x94)
 func_80112C74,src/seg2/tu_D9920,2,the in-range store is laid out before the shared return
 func_8010EDC0,src/seg2/tu_D71A0,3,unverified draft (0x698 vs 0x6DC)
+func_8010CD58,src/seg2/tu_D1840,1,the player is loaded before the float literals (needs worker R3's probe fields)

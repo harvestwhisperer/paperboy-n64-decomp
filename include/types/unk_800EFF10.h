@@ -15,7 +15,10 @@ class Unk_800EFF10 {
     Unk_800EFF10() asm("func_800EFF10");
     ~Unk_800EFF10();
 
-    void func_800EF510(Unk_800EFEBC* probe) asm("func_800EF510"); // finds the ground below
+    s32 func_800EF510(Unk_800EFEBC* probe) asm("func_800EF510"); // finds the ground below
+    // Casts a ray from `from` to `to`; the hit point, TRUE on a hit.
+    s32 func_800EFC40(Vec3f* from, Vec3f* to, s32 arg, Vec3f* point) asm("func_800EFC40");
+    void func_800EFCCC(void* arg) asm("func_800EFCCC"); // sets unk0
     // Casts a ray from `from` to `to`: the hit point and normal, TRUE on a hit.
     s32 func_800EFAE0(Vec3f* from, Vec3f* to, void* info, Vec3f* point, Vec3f* normal, s32 arg) asm("func_800EFAE0");
     void func_800EFCD4() asm("func_800EFCD4");
