@@ -41,12 +41,12 @@ void Unk_80134CFC::func_801346D0(Vec3f* forward, Vec3f* up) {
     basis.m[2][2] = u.z;
 }
 
-static inline s32 mafUnk0(Unk_8012D0D0* maf) {
-    return maf->unk0[0];
+static inline s32 mafKeys(Unk_8012D0D0* maf) {
+    return (s32)maf->keys;
 }
 
-static inline s32 mafUnk4(Unk_8012D0D0* maf) {
-    return maf->unk0[1];
+static inline s32 mafKeyCount(Unk_8012D0D0* maf) {
+    return maf->keyCount;
 }
 
 // Starts running `desc`: sets the particle system up with its look and acceleration.
@@ -57,7 +57,7 @@ void Unk_80134CFC::func_80134834(Unk_80135CAC* desc) {
     desc->func_80135B74(&accel);
     Unk_80135CAC* d = this->desc;
     if (d->getFrame() != NULL) {
-        particles.func_80124614((s32)d->getFrame(), mafUnk0(d->getMaf()), mafUnk4(d->getMaf()), d->getWidth(),
+        particles.func_80124614((s32)d->getFrame(), mafKeys(d->getMaf()), mafKeyCount(d->getMaf()), d->getWidth(),
                                 d->getHeight(), d->getWidthGrowth(), d->getHeightGrowth(), d->getRadius(),
                                 &accel);
     } else {

@@ -13,7 +13,7 @@
 #include "types/unk_800BD420.h"
 #include "types/unk_8012D0D0.h"
 #include "types/unk_801476D4.h"
-#include "types/unk_80147E30.h"
+#include "types/unk_80148174.h"
 #include "types/scene/unk_80003140.h"
 #include "types/scene/unk_800031C0.h"
 #include "src/main/tu_4BF70.h"
@@ -1131,8 +1131,8 @@ void Unk_8012CF40::vfunc2() {
 }
 
 // Track `track` of a .maf resource.
-static inline Unk_80147E30* mafTrack(Unk_8012D0D0* maf, s32 track) {
-    return &((Unk_80147E30*)maf->unk0[2])[track];
+static inline Unk_80148174* mafTrack(Unk_8012D0D0* maf, s32 track) {
+    return &maf->tracks[track];
 }
 
 // The material table model slot `slot` of an entity draws with (GolModelEntity::func_80024A50).
@@ -1156,7 +1156,7 @@ static inline void bindTracks(Unk_8012CF40* world, GolModelEntity* entity, Unk_8
     for (u32 i = 0; i < desc->bindingCount; i++) {
         Unk_8012CF40_Binding* b = &desc->bindings[i];
         if (b->maf < world->unk70) {
-            Unk_80147E30* track = mafTrack(world->vfunc20(b->maf), b->track);
+            Unk_80148174* track = mafTrack(world->vfunc20(b->maf), b->track);
             GolModelMaterialTable* table = slotTable(entity, b->slot);
             track->func_80148024(table, b->frame, 1);
         }
@@ -1369,7 +1369,7 @@ void Unk_8012CF40::func_801455C8() {  // differs: register allocation (i and the
 
     if (this->lightCount != 0) {
         for (u32 i = 0; i < this->lightCount; i++) {
-            this->lights[i].func_801215B0(*(Unk_801215CC*)&this->lightDescs[i]);
+            this->lights[i].color.func_801215B0(*(Unk_801215CC*)&this->lightDescs[i]);
             this->lights[i].func_801476B0(&this->lightDescs[i].dir);
         }
     }

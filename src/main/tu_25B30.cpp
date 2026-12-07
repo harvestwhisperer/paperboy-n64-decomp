@@ -531,7 +531,7 @@ void GolRenderDevice::vfunc17() {
 void GolRenderDevice::vfunc16() {
 }
 
-void GolRenderDevice::vfunc59() {
+void GolRenderDevice::vfunc59(s32) {
 }
 
 void GolRenderDevice::vfunc15() {

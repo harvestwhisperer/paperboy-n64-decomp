@@ -6,10 +6,8 @@
 class Unk_80142D84;
 
 extern "C" {
+extern s32 D_80148340;  // the heap id the movie sets allocate with
 void func_801427DC(s32 heap);
-void* func_80142928(Unk_80142D84* movies, const char* name);
-void* func_801429AC(Unk_80142D84* movies, const char* name);
-void* func_80142A30(Unk_80142D84* movies, const char* name);
 }
 
 #endif

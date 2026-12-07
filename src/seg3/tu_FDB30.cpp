@@ -1,6 +1,7 @@
 #include "common.h"
 #include "types/unk_80135CAC.h"
 #include "types/unk_8012D0D0.h"
+#include "types/unk_80148174.h"
 #include "types/gol_file_parser.h"
 #include "types/gol_name_table.h"
 #include "types/render/gol_render_device.h"
@@ -71,7 +72,7 @@ void Unk_80135CAC::func_80135800(Unk_8012D0D0* maf, GolRenderDevice* dev, GolFil
                 accel.z = parser->readFloat();
                 break;
             case 0x2E:
-                frame = &((Unk_80135CAC_Frame*)maf->unk0[2])[parser->readInt()];
+                frame = &maf->tracks[parser->readInt()];
                 break;
             case 0x34:
                 parser->nextToken();

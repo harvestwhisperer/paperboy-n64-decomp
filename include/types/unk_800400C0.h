@@ -22,6 +22,12 @@ class Unk_80001910 : public Unk_800400C0 {};
 // paperboy-n64's Rosella: the parser GolModelMaterialTable reads text files with (tu_21F80).
 class Unk_80001A10 : public Unk_800400C0 {};
 
+// The parser the `.cdb` movie set (Unk_80142D84, tu_10A650) reads text files with.
+class Unk_8012CA50 : public Unk_800400C0 {};
+
+// The parser the `.mab` resources (Unk_8012D0D0, tu_10FA40) read text files with.
+class Unk_8012D020 : public Unk_800400C0 {};
+
 // paperboy-n64's Corella: the parser GolModelBase reads text models with (tu_23450).
 class Unk_80001BF8 : public Unk_800400C0 {};
 

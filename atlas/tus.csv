@@ -1015,3 +1015,7 @@ pad/seg3_80129C0C,pad,,,split,linker padding after tu_FA220's .rodata
 pad/seg3_801481C4,pad,,,split,linker padding after tu_FC500's .data
 pad/seg3_801481E4,pad,,,split,linker padding after tu_FDB30's .data
 pad/seg3_8012B198,pad,,,split,linker padding after tu_102110's .rodata
+pad/seg3_8012D0F4,pad,,,split,linker padding after tu_110160's .rodata
+pad/seg3_8012D004,pad,,,split,linker padding after tu_10F9E0's .rodata
+pad/seg3_8012CA38,pad,,,split,linker padding after tu_108B60's .rodata
+pad/seg3_8012CB24,pad,,,split,linker padding after tu_10A650's .rodata

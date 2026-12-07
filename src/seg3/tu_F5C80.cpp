@@ -23,6 +23,7 @@
 #include "src/main/tu_4BF90.h"
 #include "src/main/tu_8260.h"
 #include "src/main/tu_E2C0.h"
+#include "types/unk_80142D84.h"
 #include "src/seg3/tu_10A650.h"
 #include "src/seg3/tu_F5C80.h"
 
@@ -980,15 +981,15 @@ GolStringTable* Unk_801299F0::func_80130858(u32 i) {
 }
 
 void* Unk_801299F0::func_80130888(const char* name) {
-    return func_80142928(movies, name);
+    return movies->func_80142928(name);
 }
 
 void* Unk_801299F0::func_801308A8(const char* name) {
-    return func_801429AC(movies, name);
+    return movies->func_801429AC(name);
 }
 
 void* Unk_801299F0::func_801308C8(const char* name) {
-    return func_80142A30(movies, name);
+    return movies->func_80142A30(name);
 }
 
 // Draws the image and text elements.

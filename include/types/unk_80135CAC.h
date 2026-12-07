@@ -9,12 +9,7 @@ class GolRenderDevice;
 class GolMaterial;
 struct GolNameTable;
 class Unk_8012D0D0;
-
-// An entry of the frame array of an Unk_8012D0D0 (its word at 0x8; 0x18 bytes, read only by
-// the particle system).
-struct Unk_80135CAC_Frame {
-    /* 0x00 */ u8 pad0[0x18];
-};
+class Unk_80148174;
 
 // A named particle-emitter description of an `.emb` file (tu_FDB30; no vtable, named after its
 // constructor): spawn points, rate, chance and the particles' size, growth, lifetime and look.
@@ -34,8 +29,8 @@ class Unk_80135CAC {
     /* 0x2C */ f32 radius;           // token 0x33
     /* 0x30 */ s32 lifetime;         // a particle's (token 0x2F)
     /* 0x34 */ s32 duration;         // the emitter's, -1: forever (token 0x30)
-    /* 0x38 */ Unk_80135CAC_Frame* frame;  // token 0x2E
-    /* 0x3C */ Unk_8012D0D0* maf;          // its words 0x0 and 0x4 go to the particle system
+    /* 0x38 */ Unk_80148174* frame;        // token 0x2E: one of `maf`'s tracks
+    /* 0x3C */ Unk_8012D0D0* maf;          // its keys go to the particle system
     /* 0x40 */ GolMaterial* material;      // token 0x34
 
     void func_80135800(Unk_8012D0D0* maf, GolRenderDevice* dev, GolFileParser* parser,
@@ -44,7 +39,7 @@ class Unk_80135CAC {
     void func_80135B90(Vec3f* out, u32 index) asm("func_80135B90");
     void func_80135BD0() asm("func_80135BD0");
     void func_80135C28() asm("func_80135C28");
-    Unk_80135CAC_Frame* getFrame() { return frame; }
+    Unk_80148174* getFrame() { return frame; }
     Unk_8012D0D0* getMaf() { return maf; }
     GolMaterial* getMaterial() { return material; }
     f32 getWidth() { return width; }
