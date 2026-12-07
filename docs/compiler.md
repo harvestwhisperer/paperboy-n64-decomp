@@ -593,3 +593,19 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   component form uses `lwc1`/`swc1` (`func_80118DD8`).
 - An unused argument register at a call site with no visible setter: the callee's other caller
   passes something there; give the method an unused parameter only where the ROM sets it.
+- `done = (a & BIT) != 0;` after `done = FALSE` gives `srl; andi`; the ROM's `and` + `sltu
+  $flag, $flag, $bit` (reusing the flag's zero) comes from `u32 bit = a & BIT; done = bit !=
+  0;` (`func_800EA3D0`, `func_800EA24C`, `func_800EA440`).
+- A string literal of a `static inline` helper is emitted even when nothing calls the helper:
+  keep such helpers with their users on the same side of `NON_MATCHING` (tu_B1680, tu_AEDE0).
+- Identical string literals share one label: an inline tail function (emitted after the vtable)
+  and its copy inlined into an earlier function, written as a `static inline` helper plus the
+  ordinary function, put the literal at the helper's place, as the ROM has ("Free Pages %d",
+  `func_800E74C4`/`func_800E6BBC`).
+- Two globals the ROM loads before the first test of a `||` chain (the second in the first
+  branch's delay slot) are locals declared at the top (`clock = D_801274D0; hub =
+  D_80128010;`), not read in the condition (`func_800EA0DC`).
+- A `char buf[N]` sets the frame: size it from the ROM's frame and saved-register offsets
+  (`func_800E6BBC`: 0x68 and an inlined helper's 0x20; `func_800E6FF8`: 0x18).
+- Open: `(a & 0x10) || (a & 0x20)` folds into one `andi 0x30` test; the ROM tests the bits one
+  by one (`func_800EAACC`, `func_800EACD4`); if/else-if flags and `== 0x20` did not stop it.

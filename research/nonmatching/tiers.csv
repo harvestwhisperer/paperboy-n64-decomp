@@ -358,3 +358,31 @@ func_800DC418,src/seg2/tu_A2C70,1,"matches; its names are the literals at the he
 func_800DE67C,src/seg2/tu_A2C70,1,"matches; its ""TIME"" is func_800DD2C0's literal, which asm keeps"
 func_800DE6AC,src/seg2/tu_A2C70,1,"matches; its ""TIME"" is func_800DD2C0's literal, which asm keeps"
 func_800DFA40,src/seg2/tu_A2C70,1,matches; needs its atlas name (_._12Unk_800B6950) and its base's (_._12Unk_800B85A8)
+func_800E92A0,src/seg2/tu_B1680,1,s0/s1 swapped (the text drawer and the description)
+func_800E94E8,src/seg2/tu_B1680,1,s0/s1 swapped (this and the flag)
+func_800E9778,src/seg2/tu_B1680,1,matches; needs its atlas name _._12Unk_800B7B50
+func_800E979C,src/seg2/tu_B1680,1,"matches; needs its atlas name __12Unk_800B7B50 (and _vt.12Unk_800B7B50)"
+func_800E98E0,src/seg2/tu_B1CC0,2,the ROM reads the scale byte twice through two copies of the style pointer
+func_800E9BBC,src/seg2/tu_B1CC0,1,matches; needs its atlas name _._12Unk_800B7DD8
+func_800E9BE0,src/seg2/tu_B1CC0,1,"matches; needs its atlas name __12Unk_800B7DD8 (and _vt.12Unk_800B7DD8)"
+func_800E9000,src/seg2/tu_B13E0,2,"D_801274A0 kept in two registers in the ROM, so the two arms' calls are not cross-jumped"
+func_800E9138,src/seg2/tu_B13E0,1,matches; needs its atlas name _._12Unk_800B78B0
+func_800E915C,src/seg2/tu_B13E0,1,"matches; needs its atlas name __12Unk_800B78B0 (and _vt.12Unk_800B78B0)"
+func_800E91AC,src/seg2/tu_B13E0,2,colour chosen by branch and jump in the ROM; ours sets 1 before the branch
+func_800E6A00,src/seg2/tu_AEDE0,2,the ROM keeps the colour 5 in a register (bnel); frame 8 bytes larger
+func_800E6E74,src/seg2/tu_AEDE0,2,one saved register more; the PBOY.1 test builds a flag
+func_800E6FF8,src/seg2/tu_AEDE0,2,the ROM keeps D_80128010 and D_80127310 in two registers each
+func_800E716C,src/seg2/tu_AEDE0,1,matches; kept asm while func_800E6FF8 (shared MCB literals) is
+func_800E7214,src/seg2/tu_AEDE0,1,matches; kept asm while func_800E6FF8 (shared MCB literals) is
+func_800E72A8,src/seg2/tu_AEDE0,1,matches; kept asm while func_800E6FF8 (shared MCB literals) is
+func_800E7370,src/seg2/tu_AEDE0,1,"matches; needs its atlas name __12Unk_800B72C0 (and _vt.12Unk_800B72C0)"
+func_800E7548,src/seg2/tu_AEDE0,1,matches; kept asm while func_800E6E74 (shared EMPTY literal) is
+func_800E7620,src/seg2/tu_AEDE0,1,matches; needs its atlas name _._12Unk_800B72C0
+func_800E9E40,src/seg2/tu_B2220,2,"the step-6 test folds 0x10|0x20 into one mask; the clock not in a0 for func_800CFB3C"
+func_800EA7F4,src/seg2/tu_B2220,2,the ROM allocates an empty 16-byte frame
+func_800EA80C,src/seg2/tu_B2220,1,the ROM copies this to a0 again before func_800EA7E4
+func_800EA8C8,src/seg2/tu_B2220,1,s0/s1 swapped (the clock and the camera)
+func_800EAACC,src/seg2/tu_B2220,2,0x10|0x20 folded into one mask test
+func_800EACD4,src/seg2/tu_B2220,2,4|8 folded into one mask test
+func_800EADA4,src/seg2/tu_B2220,1,matches; needs its atlas name _._12Unk_800EADD0
+func_800E3AD0,src/seg2/tu_A80B0,1,registers: the loop's index offset and pointer in other saved registers

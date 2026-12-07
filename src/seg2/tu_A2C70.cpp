@@ -461,7 +461,7 @@ void Unk_800B6950::vfunc6() {
     }
 }
 
-u8 Unk_800B6950::func_800DE778() {
+u32 Unk_800B6950::func_800DE778(const char* level) {
     return D_80128720->func_800F77A0();
 }
 

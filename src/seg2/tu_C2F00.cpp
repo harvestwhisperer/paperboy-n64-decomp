@@ -1147,7 +1147,7 @@ void Unk_800B9300::vfunc59(u8 kind) {
     switch (kind) {
         case 9:
             if (D_801274D0->running != 0) {
-                *(s32*)&D_80128630->pad0[0x14] = 1;
+                D_80128630->hidden = 1;
             }
             break;
         case 10:

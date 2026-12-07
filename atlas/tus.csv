@@ -969,3 +969,5 @@ pad/seg2_800B8B5C,pad,,,split,linker padding after tu_BD9A0's .rodata
 pad/seg2_80129594,pad,,,split,linker padding after tu_E4DB0's .data
 pad/seg2_801294E4,pad,,,split,after tu_DDF60's .data: 0x8C zero bytes (padding or unreferenced data of a later TU)
 pad/seg2_800B49A8,pad,,,split,linker padding after tu_97030's .rodata
+pad/seg2_800B7534,pad,,,split,linker padding after tu_AEDE0's .rodata
+pad/seg2_800B859C,pad,,,split,linker padding after tu_B2220's .rodata

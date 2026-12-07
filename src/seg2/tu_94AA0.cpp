@@ -212,7 +212,7 @@ void Unk_800B4860::func_800CCC0C() {
     D_80127AD0->func_800DBFD0();
 }
 
-// Whether the level's goal is met (unk58 down to 0), or, on level 0, D_80128630's unk14.
+// Whether the level's goal is met (unk58 down to 0), or, on level 0, the tutorial's hidden flag.
 s32 Unk_800B4860::func_800CCD18() {
     u8 index = D_8006AB10->unkE4;
 
@@ -229,7 +229,7 @@ s32 Unk_800B4860::func_800CCD18() {
             break;
     }
     if (index == 0) {
-        if (D_80128630->unk14 != 0) {
+        if (D_80128630->hidden != 0) {
             return 1;
         }
     }
