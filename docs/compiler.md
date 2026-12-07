@@ -687,3 +687,22 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - Stack arguments the ROM loads all before storing any (five `lwc1`, then five `swc1`) come from
   inline getters (`d->getWidth()`): a call argument is pre-evaluated into a register, a plain
   field read is stored as it is loaded (`func_80134834`).
+- A constructor declared with an asm label (`Unk_80129D60() asm("func_80133980");`) compiles
+  under its atlas name; with the vtable still an `INCLUDE_RODATA` stub under `#pragma interface`,
+  `asm(".set _vt.12Unk_80129D60, D_80129D60");` after the stub gives the vptr store its symbol
+  (seg3 tu_F5430..tu_FDB30). Destructors can't carry labels and stay parked.
+- An if/else-if chain on a field the ROM keeps in two registers (`addu $a2, $v1` in the first
+  branch's delay slot) reads it through a `static inline` getter (`eventKind(ev)`,
+  `func_8012D630`).
+- Struct copies to locals made before a test whose arm passes their addresses: through a
+  `static inline void vec3_copy(Vec3f*, Vec3f*)` the addresses are computed in the arm, as the
+  ROM has; `pos = ev->pos;` hoists them above the test (`func_8012D7A0`).
+- Two `if (p->q != NULL) p->q->f();` in a row: written in place, jump threading sends the first
+  test's NULL branch past the second; the ROM's branch into the second test came from two
+  `static inline` helpers taking `p` (`func_801320E4`).
+- `if (a & 0x40) { if (!(a & 0x80)) ... }` keeps the ROM's two bit tests; `&&`, a flag local or
+  early returns fold into one `andi 0xC0` test (`func_801319CC`).
+- A `u16` field loaded into one saved register and copied to another after the next call was
+  read through a `static inline` accessor returning `u32` (`func_80131648`).
+- An `s32` field passed where the ROM loads its low half with `lhu` takes `(u16)field` at the
+  call (`func_801334D0`, `func_80130858`).
