@@ -131,7 +131,7 @@ s32 Unk_800BC418::vfunc10() {
     return 1;
 }
 
-void* Unk_800BC418::func_8011634C() {
+Unk_800EB3C8* Unk_800BC418::func_8011634C() {
     return data;
 }
 

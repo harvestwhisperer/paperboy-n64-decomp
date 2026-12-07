@@ -5,13 +5,14 @@
 #include "types/unk_800BC580.h"
 
 struct Unk_800C6CA0;
+struct Unk_800EB3C8;
 
 // A world object of up to two animated track objects (one per part name of its variant; a
 // part named like an earlier one is skipped), each with an optional object database.
 class Unk_800BC418 : public Unk_800BC580 {
   public:
-    /* 0x18 */ void* data;            // data of the shown part's database
-    /* 0x1C */ void* datas[2];
+    /* 0x18 */ Unk_800EB3C8* data;    // the shown part's database's table (Unk_800C6CA0::unk8)
+    /* 0x1C */ Unk_800EB3C8* datas[2];
     /* 0x24 */ Unk_800C6CA0* odbs[2]; // `.ODB` databases from D_801286E0->func_800F3CE8
 
     Unk_800BC418() asm("__12Unk_800BC418");
@@ -24,7 +25,7 @@ class Unk_800BC418 : public Unk_800BC580 {
     void vfunc11(s32 index) asm("func_801160F8");
     virtual s32 vfunc12() asm("func_8011633C");
 
-    void* func_8011634C() asm("func_8011634C");
+    Unk_800EB3C8* func_8011634C() asm("func_8011634C");
 };
 SIZE_ASSERT(Unk_800BC418, 0x2C);
 

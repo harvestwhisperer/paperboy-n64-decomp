@@ -196,7 +196,7 @@ void Unk_800B9300::func_800FAFEC() {  // differs: the timer array's construction
     }
     s32 key = script->func_800EC328(state);
     if (obj->vfunc10() != 0 && key != 0x27) {
-        anim = ((Unk_800EB3C8*)((Unk_800BC418*)obj)->data)->func_800EB424(key);
+        anim = ((Unk_800BC418*)obj)->data->func_800EB424(key);
         if (anim != 0xFF) {
             obj->obj->animEntity->func_8001FEB8(anim);
         }
@@ -476,7 +476,7 @@ void Unk_800B9300::func_800FEFFC(u8 state) {  // differs: the u8 state's registe
         prevState = prev;
         s32 key = script->func_800EC328(state);
         if (obj->vfunc10() != 0 && key != 0x27) {
-            anim = ((Unk_800EB3C8*)((Unk_800BC418*)obj)->data)->func_800EB424(key);
+            anim = ((Unk_800BC418*)obj)->data->func_800EB424(key);
             if (anim != 0xFF) {
                 if (hasHandler(this, 0x34)) {
                     obj->obj->func_800C85CC(anim, FALSE);

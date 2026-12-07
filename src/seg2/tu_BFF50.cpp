@@ -167,12 +167,12 @@ void Unk_800B8BC8::vfunc35(Vec3f* axes, Vec3f* local, const char* name) {  // di
     Vec3f side;
     Vec3f moved;
     f32 f;
-    Unk_800B8BC8* child;
+    Unk_800B9300* child;
 
     func_8000D270(buf, name);
     child = D_801286E0->func_800F252C(D_801286D0->func_800F1C40(D_80128710->func_800F5120(buf)), 1);
     if (child->flags & GAMEOBJ_INSTANCED) {
-        ((Unk_800B9300*)child)->func_80100EB8();
+        child->func_80100EB8();
         child->vfunc28();
     }
     vfunc30(&fwd, &up);
