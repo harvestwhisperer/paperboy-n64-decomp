@@ -664,3 +664,7 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   its callers mask or sign-extend the result themselves (`func_800EC374` keeps
   `return (u8)...`; `func_80100FF0` returns `s8` straight from an `s32` array, and its callers'
   `sll`/`sra` need no cast).
+- Two stores through a member pointer (`sound->minDist2 = ...; sound->maxDist2 = ...;`) reload
+  the pointer from `this` after each store (no type-based aliasing); the ROM's single load came
+  from a `static inline` helper taking the pointer (`setDistances(sound, min, max)`,
+  `setVelocity(sound, &vel)`, tu_FAC90).

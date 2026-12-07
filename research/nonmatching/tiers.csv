@@ -353,3 +353,5 @@ func_8012D5B8,src/seg3/tu_F5430,1,matches; needs its atlas name (_._12Unk_801296
 func_8012D5E8,src/seg3/tu_F5430,1,matches; needs its atlas name (__12Unk_801296E8)
 func_8012D934,src/seg3/tu_F5430,1,matches; needs its atlas name (__12Unk_8012D934)
 func_80133D84,src/seg3/tu_FBD10,1,matches; needs its atlas name (__12Unk_80129DA0)
+func_801328FC,src/seg3/tu_FA860,1,matches; needs its atlas name (__12Unk_80129C10)
+func_80133120,src/seg3/tu_FAC90,1,matches; needs its atlas name (__12Unk_80129C98)
