@@ -352,3 +352,4 @@ func_800CC924,src/seg2/tu_94AA0,1,the ROM passes 0 in $a1 to func_800F6D74 (decl
 func_8012D5B8,src/seg3/tu_F5430,1,matches; needs its atlas name (_._12Unk_801296E8)
 func_8012D5E8,src/seg3/tu_F5430,1,matches; needs its atlas name (__12Unk_801296E8)
 func_8012D934,src/seg3/tu_F5430,1,matches; needs its atlas name (__12Unk_8012D934)
+func_80133D84,src/seg3/tu_FBD10,1,matches; needs its atlas name (__12Unk_80129DA0)
