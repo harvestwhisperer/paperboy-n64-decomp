@@ -16,6 +16,8 @@ class Unk_8012D0D0 {
     virtual ~Unk_8012D0D0();                                                              // func_80147D50
     virtual void vfunc2(GolRenderDevice* device, const char* name, s32 useBinaryParser) asm("func_80147710"); // loads `name`
     virtual void vfunc3() asm("func_80147CF8");
+
+    void func_80147C70(s32 dt) asm("func_80147C70");  // advances every track by `dt`
 };
 SIZE_ASSERT(Unk_8012D0D0, 0x14);
 

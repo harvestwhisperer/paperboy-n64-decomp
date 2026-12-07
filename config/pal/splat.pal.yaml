@@ -1510,6 +1510,7 @@ segments:
       - [0xF4F80, .rodata, src/seg3/tu_10A650]
       - [0xF5070, .rodata, src/seg3/tu_10B1B0]
       - [0xF50B0, .rodata, src/seg3/tu_10B520]
+      - [0xF553C, rodatabin, pad/seg3_8012CFFC]
       - [0xF5540, .rodata, src/seg3/tu_10F9E0]
       - [0xF5550, .rodata, src/seg3/tu_10FA40]
       - [0xF5630, .rodata, src/seg3/tu_110160]

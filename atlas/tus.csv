@@ -1001,3 +1001,4 @@ pad/seg2_800B7DB8,pad,,,split,linker padding after tu_B1680's .rodata
 pad/seg2_800B1B88,pad,,,split,linker padding after tu_885D0's .rodata
 pad/seg2_800BC9C8,pad,,,split,linker padding after tu_E3240's .rodata
 pad/seg3_801481A4,pad,,,split,linker padding after tu_F5C80's .data
+pad/seg3_8012CFFC,pad,,,split,linker padding after tu_10B520's .rodata
