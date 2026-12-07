@@ -489,3 +489,37 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   declare the callee with the parameter (`Unk_8004D350::func_8004CF78(s32)`).
 - `new T[n]` of a class with an implicit inline constructor and a destructor gives the ROM's
   cookie, loop and inlined base/member constructors (`func_8002DCD0`, `func_8004D24C`).
+- A destructor that destroys two subobjects with 2 and then frees itself (`flags & 1`) has them
+  as members; a base's destructor is passed the caller's flags instead, a second base gets 0
+  (`Unk_80111504`, tu_D9810).
+- `.set alias, undefined_symbol` (a compiler name for another TU's asm function, e.g.
+  `_._12Unk_800B9300 = func_80101DDC`) resolves inside the one object only and is not exported:
+  repeat it in every TU that needs it (tu_D01A0 .. tu_D04A0).
+- A message object built in a named local and passed by value to a global's method loads the
+  global after the argument copy only when it is read through a `static inline` getter
+  (`dispatcher()->func_800CB950(msg, 1)`, `func_80107C74`). An out-parameter scalar declared in
+  the loop body (`f32 depth;`) gets its stack slot after that block's message temporaries.
+- Zeroing a float vector one statement per component gives `sw $zero`; the chained
+  `a.x = a.y = a.z = 0.0f` goes through `mtc1` (`func_80107C74`).
+- A test of bit 16 of a `u32` flag word compiled as `lhu 0x94; andi 1` comes from a `u16` view
+  of the word's high half (a union member); a bitfield of `u32` or `u16` in that union still
+  reads the word (`func_8010EBE0`).
+- A ROM vtable placed before the literals of the functions after it: either those functions are
+  an out-of-class `inline` tail emitted by `#pragma implementation` in reverse order (tu_D6680,
+  tu_D67B0, tu_D0BF0; a subclass constructor defined after the base's inline one inlines it), or,
+  when one of them stays asm, the vtable is kept as an `INCLUDE_RODATA` stub under `#pragma
+  interface` with `.set _vt.<class>, D_<vram>` (tu_D1840). The compiler otherwise emits the
+  vtable at the end of `.rodata`.
+- While the key function (the first declared non-inline virtual) is parked, declare another,
+  compiled virtual first so the vtable is still emitted (tu_D0A00, tu_D69F0, tu_D5D70); with no
+  compiled virtual left, keep the vtable stub and `.set _vt.<class>, D_<vram>` (tu_D7A70).
+- A jump table that starts one below the lowest real case has a `case N:` label sharing the
+  default (`func_8010CF90`).
+- A virtual whose overriders store their argument as a pointer in one class and a float in
+  another takes a register-sized union (`Unk_800BB200_Arg`); passed by value it stays in `$a1`.
+- `p->x *= s` written through an inline helper taking the vector's address (`vec3_scale(&v, s)`,
+  `vec2_scale`) gives the ROM's `addiu $a1, $sp, N` and `lwc1 4($a1)` loads, and loads the
+  scale literal first (`func_8010DE90`, `func_801083D0`); likewise `vec3_add`, `vec3_sub`,
+  `vec3_clear` (stores z, y, x through the pointer) (`func_8010DF50`, `func_8010F530`).
+- A distance written through `static inline f32 vec3_dist(Vec3f* a, Vec3f* b)` with the squared
+  terms in their own locals gives the ROM's `sqrt.s`/`sqrtf` sequence (`func_80107E70`).
