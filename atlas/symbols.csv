@@ -7710,8 +7710,8 @@ func_801155A8,func,,801155A8,801157A8,,src/seg2/tu_DBE20,,auto,
 func_8011562C,func,,8011562C,8011582C,,src/seg2/tu_DBE20,,auto,
 func_801156B4,func,,801156B4,801158B4,,src/seg2/tu_DBE20,,auto,
 func_801157BC,func,,801157BC,801159BC,,src/seg2/tu_DBE20,,auto,
-func_8011587C,func,,8011587C,80115A7C,,src/seg2/tu_DBE20,,auto,
-func_801158A8,func,,801158A8,80115AA8,,src/seg2/tu_DBE20,,auto,
+func_8011587C,func,,8011587C,80115A7C,,src/seg2/tu_DBE20,,auto,_._12Unk_801158A8 (rename pending)
+func_801158A8,func,,801158A8,80115AA8,,src/seg2/tu_DBE20,,auto,__12Unk_801158A8 (rename pending)
 func_801158E0,func,,801158E0,80115AE0,,src/seg2/tu_DDCC0,,auto,
 func_80115924,func,,80115924,80115B24,,src/seg2/tu_DDCC0,,auto,
 func_8011592C,func,,8011592C,80115B2C,,src/seg2/tu_DDCC0,,auto,
