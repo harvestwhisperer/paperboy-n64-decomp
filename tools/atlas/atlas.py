@@ -7,7 +7,7 @@
     atlas.py rename OLD NEW "why" [--tentative]
                                      rename in symbols.csv, journal it, rewrite src/include/docs
     atlas.py rename --map FILE       same for many: TSV lines `old new status why` (status named|tentative|lib)
-    atlas.py class-rename OLD NEW "why"
+    atlas.py class-rename OLD NEW "why"  (or: class-rename --map FILE, TSV `old new status why`)
                                      rename a C++ class: atlas rows carrying its mangling (and
                                      OLD_Suffix helpers), source spelling, include/types header
     atlas.py reconcile               re-apply every journaled rename to the tree (idempotent)
@@ -398,25 +398,56 @@ def mangled_with_class(name: str, old: str, new: str) -> str:
     return "".join(out) + name[i:]
 
 
+def header_stem(cls: str) -> str:
+    """include/types/ file stem of a class: `unk_<vram>[_suffix]` for a placeholder, else snake_case."""
+    if cls.startswith("Unk_"):
+        return "unk_" + cls[4:]
+    return re.sub(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", "_", cls).lower()
+
+
 def cmd_class_rename(old: str, new: str, why: str) -> int:
-    """Rename a C++ class: every atlas row whose mangled name carries it (or an `old_Suffix`
-    helper class), its spelling in source and docs, and include/types/<old lower>.h."""
+    return cmd_class_rename_map([(old, new, "", why)])
+
+
+def cmd_class_rename_map(items: list[tuple[str, str, str, str]]) -> int:
+    """Rename C++ classes, items (old, new, status, why): every atlas row whose mangled name carries
+    one (or an `old_Suffix` helper class not renamed itself), its spelling in source and docs, and
+    its header include/types/[dir/]<old stem>.h (moved to <new stem>.h, include guard too). Longer
+    old names go first, so a helper named in the same batch keeps its own new name."""
+    order = sorted(items, key=lambda i: len(i[0]), reverse=True)
     rows = read_csv(SYMBOLS, SYM_FIELDS)
-    items = [(r["name"], mangled_with_class(r["name"], old, new), "", why) for r in rows]
-    items = [i for i in items if i[0] != i[1]]
-    if items and cmd_rename(items):
+    status = {o: s for o, _, s, _ in items}
+    ren = []
+    for r in rows:
+        name, why, st = r["name"], "", ""
+        for o, n, s, w in order:
+            m = mangled_with_class(name, o, n)
+            if m != name:
+                name, why, st = m, why or w, st or s
+        if name != r["name"]:
+            ren.append((r["name"], name, st, why))
+    if ren and cmd_rename(ren):
         return 1
-    hdr_old, hdr_new = "unk_" + old[4:] if old.startswith("Unk_") else old.lower(), None
-    hdr_new = "unk_" + new[4:] if new.startswith("Unk_") else new.lower()
-    src = ROOT / "include" / "types" / f"{hdr_old}.h"
-    if src.exists():
-        dst = src.with_name(f"{hdr_new}.h")
-        if dst.exists():
-            print(f"{dst} exists; merge by hand")
-            return 1
-        subprocess.run(["git", "mv", str(src), str(dst)], cwd=ROOT, check=True)
-    rx = re.compile(r"(?<![A-Za-z0-9_.$])" + re.escape(old) + r"(?![A-Za-z0-9.$])")
-    hx = re.compile(r"\b" + re.escape(hdr_old) + r"\.h\b")
+    types = ROOT / "include" / "types"
+    hdr: dict[str, str] = {}
+    for o, n, _, _ in order:
+        for stem in dict.fromkeys([header_stem(o), o.lower()]):
+            hits = list(types.rglob(f"{stem}.h"))
+            if len(hits) == 1:
+                dst = hits[0].with_name(f"{header_stem(n)}.h")
+                if dst.exists():
+                    print(f"{dst} exists; merge by hand")
+                    return 1
+                subprocess.run(["git", "mv", str(hits[0]), str(dst)], cwd=ROOT, check=True)
+                hdr[stem] = header_stem(n)
+                break
+    alt = "|".join(re.escape(o) for o, _, _, _ in order)
+    # a member qualification (`obj.Base::f()`) may follow a `.`; a mangled name never has `::`
+    rx = re.compile(r"(?:(?<![A-Za-z0-9_.$])|(?<=\.)(?=(?:" + alt + r")::))(?:" + alt + r")(?![A-Za-z0-9.$])")
+    cmap = {o: n for o, n, _, _ in items}
+    hx = re.compile(r"\b(" + "|".join(map(re.escape, sorted(hdr, key=len, reverse=True))) + r")\.h\b") if hdr else None
+    gx = re.compile(r"\b(" + "|".join(re.escape(s.upper()) for s in sorted(hdr, key=len, reverse=True)) + r")_H\b") if hdr else None
+    gmap = {s.upper(): n.upper() for s, n in hdr.items()}
     changed = 0
     for d in REWRITE_DIRS:
         for p in (ROOT / d).rglob("*") if (ROOT / d).exists() else []:
@@ -425,13 +456,15 @@ def cmd_class_rename(old: str, new: str, why: str) -> int:
             if any(p.relative_to(ROOT).match(g) for g in REWRITE_SKIP):
                 continue
             text = p.read_text(errors="replace")
-            nw = hx.sub(f"{hdr_new}.h", rx.sub(new, text))
-            nw = re.sub(rf"\b{hdr_old.upper()}_H\b", f"{hdr_new.upper()}_H", nw)
+            nw = rx.sub(lambda m: cmap[m[0]], text)
+            if hx:
+                nw = hx.sub(lambda m: hdr[m[1]] + ".h", nw)
+                nw = gx.sub(lambda m: gmap[m[1]] + "_H", nw)
             if nw != text:
                 p.write_text(nw)
                 changed += 1
-    journal([(old, new, why)])
-    print(f"class {old} -> {new}: {len(items)} atlas row(s); rewrote {changed} file(s)")
+    journal([(o, n, w) for o, n, _, w in items])
+    print(f"{len(items)} class(es): {len(ren)} atlas row(s), {len(hdr)} header(s); rewrote {changed} file(s)")
     return 0
 
 
@@ -647,6 +680,13 @@ def main(argv: list[str]) -> int:
         return cmd_rename(items)
     if cmd == "rename" and len(argv) in (5, 6) and argv[5:] in ([], ["--tentative"]):
         return cmd_rename([(argv[2], argv[3], "tentative" if argv[5:] else "", argv[4])])
+    if cmd == "class-rename" and len(argv) == 4 and argv[2] == "--map":
+        items = []
+        for ln in Path(argv[3]).read_text().splitlines():
+            if ln.strip() and not ln.startswith("#"):
+                old, new, status, why = ln.split("\t", 3)
+                items.append((old, new, status, why))
+        return cmd_class_rename_map(items)
     if cmd == "class-rename" and len(argv) == 5:
         return cmd_class_rename(argv[2], argv[3], argv[4])
     if cmd == "reconcile":

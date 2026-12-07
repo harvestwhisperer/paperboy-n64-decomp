@@ -299,6 +299,7 @@ def main() -> int:
     # (class, new identifier, old atlas label, status, why): rows to rename after the probe
     todo: list[tuple[str, str, str, str, str]] = []
     plain: dict[str, str] = {}               # method identifiers: func_X -> new (unique words)
+    named_already: list[str] = []
     slots: dict[tuple[str, str], str] = {}   # (root, vfuncN) -> new
     slot_classes: dict[tuple[str, str], list[str]] = {}
 
@@ -313,7 +314,7 @@ def main() -> int:
                 skipped.append(f"{old}: no declaration with its asm label")
                 continue
             owners = [class_at(classes, p, off) for p, off, _ in decls]
-            if None in owners or any(d[2] != old for d in decls):
+            if None in owners or any(d[2] not in (old, new) for d in decls):
                 skipped.append(f"{old}: declared outside a class body, or under another identifier")
                 continue
             own = [o for o in owners if o and old in atlas_names]
@@ -322,7 +323,10 @@ def main() -> int:
             if len(base) != 1:
                 skipped.append(f"{old}: declared in unrelated classes {own}")
                 continue
-            plain[old] = new
+            if any(d[2] == old for d in decls):
+                plain[old] = new
+            else:
+                named_already.append(old)  # identifier is the new name already: only the label goes
             todo.append((base[0], new, old, st, why))
         else:
             root, _, slot = old.partition("::")
@@ -347,7 +351,7 @@ def main() -> int:
 
     # 1. methods: identifier everywhere in code, labels off the base declaration
     labels_kept: list[str] = []
-    for cls, new, old, _, _ in [t for t in todo if t[2] in plain]:
+    for cls, new, old, _, _ in [t for t in todo if t[2] in plain or t[2] in named_already]:
         for p, off, ident in label_decls(old):
             if class_at(classes, p, off) == cls:
                 drop_label(p, ident, old)
