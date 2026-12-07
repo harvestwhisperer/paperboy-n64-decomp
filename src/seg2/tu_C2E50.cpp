@@ -1,8 +1,6 @@
 #include "common.h"
 #include "types/unk_800B8DA0.h"
 
-INCLUDE_RODATA("src/seg2/tu_C2E50", _vt.12Unk_800B8DA0);
-
 Unk_800B8DA0::~Unk_800B8DA0() {
 }
 

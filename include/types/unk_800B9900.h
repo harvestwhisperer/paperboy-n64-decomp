@@ -1,9 +1,6 @@
 #ifndef UNK_800B9900_H
 #define UNK_800B9900_H
 
-// tu_CA700 holds the vtable (an INCLUDE_RODATA until its atlas name is given).
-#pragma interface
-
 #include "common.h"
 #include "types/unk_800B9300.h"
 

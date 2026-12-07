@@ -16,6 +16,12 @@
 #include "src/seg3/tu_10B520.h"
 #include "src/seg3/tu_10FA40.h"
 
+// The one Unk_800B1B40, whether seg3 is loaded, whether its memory is bound as a heap, and that heap.
+Unk_800B1B40* D_801258D0 = NULL;
+s32 D_801258D4 = 0;
+s32 D_801258D8 = 0;
+s32 D_801258DC = 0;
+
 // Loads seg3 (cleared, then read from the ROM) and starts its subsystems.
 void Unk_800B1B40::func_800C01F0() {
     u32 size = seg3_VRAM_END - D_80129690;
@@ -103,8 +109,6 @@ void Unk_800B1B40::vfunc4() {
 void Unk_800B1B40::vfunc3() {
     unk0 = 1;
 }
-
-INCLUDE_RODATA("src/seg2/tu_885D0", _vt.12Unk_800B1B40);
 
 Unk_800B1B40::~Unk_800B1B40() {
     D_801258D0 = NULL;

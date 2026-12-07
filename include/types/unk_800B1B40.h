@@ -1,10 +1,6 @@
 #ifndef UNK_800B1B40_H
 #define UNK_800B1B40_H
 
-// The vtables stay asm (INCLUDE_RODATA) until they carry their mangled names: this keeps the
-// compiler from emitting them.
-#pragma interface
-
 #include "common.h"
 
 // A game state (title, level, ...): func_800BFF50 creates one for the state it enters, runs it

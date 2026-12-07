@@ -3816,6 +3816,7 @@ D_800B1B1C,rodata,,800B1B1C,800B1BDC,,pad/seg2_800B1B1C,,auto,linker padding aft
 jtbl_800B1B20,rodata,,800B1B20,800B1BE0,,src/seg2/tu_88330,,auto,
 D_800B1B3C,rodata,,800B1B3C,,,pad/seg2_800B1B3C,,auto,linker padding after tu_88330's .rodata (us; pal has its float there)
 _vt.12Unk_800B1B40,rodata,,800B1B40,800B1C00,,src/seg2/tu_885D0,,auto,
+D_800B1B88,rodata,,800B1B88,800B1C48,,pad/seg2_800B1B88,,auto,linker padding after tu_885D0's .rodata
 D_800B1B90,rodata,,800B1B90,800B1C50,,src/seg2/tu_88A80,,auto,
 D_800B1B98,rodata,,800B1B98,800B1C58,,src/seg2/tu_88A80,,auto,
 D_800B1BA4,rodata,,800B1BA4,800B1C64,,src/seg2/tu_88A80,,auto,
@@ -4700,6 +4701,7 @@ D_800B7B3C,rodata,,800B7B3C,800B7C3C,,src/seg2/tu_B1680,,auto,
 D_800B7B40,rodata,,800B7B40,800B7C40,,src/seg2/tu_B1680,,auto,
 D_800B7B48,rodata,,800B7B48,800B7C48,,src/seg2/tu_B1680,,auto,
 _vt.12Unk_800B7B50,rodata,,800B7B50,800B7C50,,src/seg2/tu_B1680,,auto,
+D_800B7DB8,rodata,,800B7DB8,800B7EB8,,pad/seg2_800B7DB8,,auto,linker padding after tu_B1680's .rodata
 D_800B7DC0,rodata,,800B7DC0,800B7EC0,,src/seg2/tu_B1CC0,,auto,object start after linker junk (tools/sect_junk.py)
 D_800B7DC8,rodata,,800B7DC8,800B7EC8,,src/seg2/tu_B1CC0,,auto,
 D_800B7DCC,rodata,,800B7DCC,800B7ECC,,src/seg2/tu_B1CC0,,auto,
@@ -5472,6 +5474,7 @@ D_800BC8F0,rodata,,800BC8F0,800BC9F0,,src/seg2/tu_E27E0,,auto,
 D_800BC8F4,rodata,,800BC8F4,800BC9F4,,src/seg2/tu_E27E0,,auto,
 _vt.12Unk_800BC8F8,rodata,,800BC8F8,800BC9F8,,src/seg2/tu_E27E0,,auto,
 _vt.12Unk_800BC960,rodata,,800BC960,800BCA60,,src/seg2/tu_E3240,,auto,
+D_800BC9C8,rodata,,800BC9C8,800BCAC8,,pad/seg2_800BC9C8,,auto,linker padding after tu_E3240's .rodata
 D_800BC9D0,rodata,,800BC9D0,800BCAD0,,src/seg2/tu_E4710,literal,auto,
 D_800BC9D4,rodata,,800BC9D4,800BCAD4,,src/seg2/tu_E4710,literal,auto,
 D_800BC9D8,rodata,,800BC9D8,800BCAD8,,pad/seg2_800BC9D8,,auto,linker padding after tu_E4710's .rodata

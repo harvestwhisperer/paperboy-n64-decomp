@@ -135,8 +135,6 @@ void Unk_800B7B50::vfunc60() {
     events->func_800D8A64((const char*)func_800E79BC(), 0x7A, 0);
 }
 
-INCLUDE_RODATA("src/seg2/tu_B1680", _vt.12Unk_800B7B50);
-
 Unk_800B7B50::~Unk_800B7B50() {
 }
 

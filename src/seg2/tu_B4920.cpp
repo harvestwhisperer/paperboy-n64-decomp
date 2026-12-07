@@ -1089,9 +1089,9 @@ s32 Unk_800EFF10::func_800EF3F4(Unk_800B8BC8* a, Unk_800B8BC8* b) {
     return r;
 }
 
-// The out-of-line copies of Unk_800EF4EC's inline members (header), which keep their atlas
-// names until they are renamed (func_800EF490__12Unk_800EF4EC, func_800EF498__12Unk_800EF4EC,
-// set__12Unk_800EF4ECl, _._12Unk_800EF4EC, __12Unk_800EF4EC; then #pragma implementation).
+// The out-of-line copies of Unk_800EF4EC's inline members (header). #pragma implementation
+// would emit them, but also Unk_800EF238_Entry's constructor and destructor and
+// Unk_800EF4EC::node, which the ROM does not have.
 INCLUDE_ASM("src/seg2/tu_B4920", func_800EF490__12Unk_800EF4EC);
 
 INCLUDE_ASM("src/seg2/tu_B4920", func_800EF498__12Unk_800EF4EC);

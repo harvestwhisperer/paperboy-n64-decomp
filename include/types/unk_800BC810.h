@@ -1,7 +1,8 @@
 #ifndef UNK_800BC810_H
 #define UNK_800BC810_H
 
-// The vtable stays asm (INCLUDE_RODATA in tu_E1CC0) until its rename.
+// The vtable stays asm (INCLUDE_RODATA in tu_E1CC0): compiled, it lands 8 bytes later than
+// in the ROM.
 #pragma interface
 
 #include "common.h"

@@ -1,8 +1,8 @@
 #ifndef UNK_800B78B0_H
 #define UNK_800B78B0_H
 
-// The vtable stays asm (INCLUDE_RODATA in tu_B13E0) until the class's constructor, destructor
-// and vtable carry their mangled names: this keeps the compiler from emitting it.
+// The vtable stays asm (INCLUDE_RODATA in tu_B13E0): compiled, it would follow literals that
+// come after it in the ROM. This keeps the compiler from emitting it.
 #pragma interface
 
 #include "common.h"

@@ -1,10 +1,6 @@
 #ifndef UNK_800B7B50_H
 #define UNK_800B7B50_H
 
-// The vtable stays asm (INCLUDE_RODATA in tu_B1680) until the class's constructor, destructor
-// and vtable carry their mangled names: this keeps the compiler from emitting it.
-#pragma interface
-
 #include "common.h"
 #include "types/unk_800B7570.h"
 

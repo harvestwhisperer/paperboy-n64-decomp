@@ -1,7 +1,8 @@
 #ifndef UNK_800B1938_H
 #define UNK_800B1938_H
 
-// The vtable stays asm (INCLUDE_RODATA in tu_86D20) until it carries its mangled name.
+// The vtable stays asm (INCLUDE_RODATA in tu_86D20): compiled, it would follow literals that
+// come after it in the ROM.
 #pragma interface
 
 #include "common.h"

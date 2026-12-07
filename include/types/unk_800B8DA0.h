@@ -1,9 +1,6 @@
 #ifndef UNK_800B8DA0_H
 #define UNK_800B8DA0_H
 
-// The vtable stays asm (INCLUDE_RODATA in tu_C2E50) until its rename.
-#pragma interface
-
 #include "common.h"
 #include "types/unk_800B9300.h"
 
