@@ -1,27 +1,27 @@
-# src/seg3/tu_FE880  us rom FE880-FF428  vram 80136550-801370F8  33 functions
+# src/seg3/menu_name_entry  us rom FE880-FF428  vram 80136550-801370F8  33 functions
 # rodata: 20 labels 8012A490-8012A780
-# table _vt.13MenuNameEntry (tu_FE880, 76 ptrs): _._13MenuNameEntry release__13MenuNameEntry advance__13MenuNameEntryl render__13MenuNameEntry reset__13MenuNameEntry focusIn__13MenuNameEntry focusOut__13MenuNameEntry select__13MenuNameEntry pressRight__13MenuNameEntry releaseRight__13MenuNameEntry pressLeft__13MenuNameEntry releaseLeft__13MenuNameEntry pressUp__13MenuNameEntry releaseUp__13MenuNameEntry pressDown__13MenuNameEntry releaseDown__13MenuNameEntry func_801370D0 func_801370C8 func_801370C0 func_801370B8  + elsewhere tu_AFA30:2 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
+# table _vt.13MenuNameEntry (menu_name_entry, 76 ptrs): _._13MenuNameEntry release__13MenuNameEntry advance__13MenuNameEntryl render__13MenuNameEntry reset__13MenuNameEntry focusIn__13MenuNameEntry focusOut__13MenuNameEntry select__13MenuNameEntry pressRight__13MenuNameEntry releaseRight__13MenuNameEntry pressLeft__13MenuNameEntry releaseLeft__13MenuNameEntry pressUp__13MenuNameEntry releaseUp__13MenuNameEntry pressDown__13MenuNameEntry releaseDown__13MenuNameEntry func_801370D0 func_801370C8 func_801370C0 func_801370B8  + elsewhere ui_element:2 game_object:19 scripted_object:16 gol_world_entity:19
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | focusIn__13MenuNameEntry | 80136550 | 0xF4 | - | - | tbl:_vt.13MenuNameEntry | - | tu_1F7F0 tu_A2C70 tu_AFA30 tu_B3770 | 0 | -; shared 1 | - | -
-no | render__13MenuNameEntry | 80136644 | 0x14C | - | - | tbl:_vt.13MenuNameEntry | getCaption__13MenuNameEntry | libc sprintf tu_AFA30 tu_DBE20 | 5: %c | -; shared 1 | - | -
-ro-no ro:shared _vt.13MenuNameEntry da:- | select__13MenuNameEntry | 80136790 | 0x180 | - | - | tbl:_vt.13MenuNameEntry | finishEntry__13MenuNameEntry deleteLetter__13MenuNameEntry appendText__13MenuNameEntryPCc getCaption__13MenuNameEntry | libc tu_1F7F0 tu_AFA30 tu_B3770 | 4:  END || \\x27 || \\x26 ||   | - | - | -
-ro-no ro:shared _vt.13MenuNameEntry da:- | finishEntry__13MenuNameEntry | 80136910 | 0x45C | - | select__13MenuNameEntry | - | - | libc tu_1F7F0 tu_94390 tu_967F0 tu_AFA30 tu_B00E0 tu_B3770 | 9: SCEC || NGN || PAPERBOY || NGG || PAPERGIRL ||  | -; shared 4 | - | -
+START | focusIn__13MenuNameEntry | 80136550 | 0xF4 | - | - | tbl:_vt.13MenuNameEntry | - | gol_animated_entity ui_manager ui_element token_list | 0 | -; shared 1 | - | -
+no | render__13MenuNameEntry | 80136644 | 0x14C | - | - | tbl:_vt.13MenuNameEntry | getCaption__13MenuNameEntry | libc sprintf ui_element text_renderer | 5: %c | -; shared 1 | - | -
+ro-no ro:shared _vt.13MenuNameEntry da:- | select__13MenuNameEntry | 80136790 | 0x180 | - | - | tbl:_vt.13MenuNameEntry | finishEntry__13MenuNameEntry deleteLetter__13MenuNameEntry appendText__13MenuNameEntryPCc getCaption__13MenuNameEntry | libc gol_animated_entity ui_element token_list | 4:  END || \\x27 || \\x26 ||   | - | - | -
+ro-no ro:shared _vt.13MenuNameEntry da:- | finishEntry__13MenuNameEntry | 80136910 | 0x45C | - | select__13MenuNameEntry | - | - | libc gol_animated_entity object_name_table game_settings ui_element cheat_codes token_list | 9: SCEC || NGN || PAPERBOY || NGG || PAPERGIRL ||  | -; shared 4 | - | -
 no | decLength__13MenuNameEntry | 80136D6C | 0x18 | - | deleteLetter__13MenuNameEntry | - | - | - | 0 | - | - | -
 no | func_80136D84 | 80136D84 | 0x1C | - | - | - | - | libc | 0 | - | - | -
-ro-no ro:shared _vt.13MenuNameEntry da:- | setName__13MenuNameEntryPCc | 80136DA0 | 0x1C | - | - | tu_A2C70:1 | - | libc | 0 | - | - | -
+ro-no ro:shared _vt.13MenuNameEntry da:- | setName__13MenuNameEntryPCc | 80136DA0 | 0x1C | - | - | ui_manager:1 | - | libc | 0 | - | - | -
 no | deleteLetter__13MenuNameEntry | 80136DBC | 0x28 | - | select__13MenuNameEntry | - | decLength__13MenuNameEntry | - | 0 | - | - | -
 no | appendText__13MenuNameEntryPCc | 80136DE4 | 0x60 | - | select__13MenuNameEntry | - | - | libc string | 0 | - | - | -
 no | getCaption__13MenuNameEntry | 80136E44 | 0xC | - | render__13MenuNameEntry select__13MenuNameEntry | - | - | - | 0 | - | - | -
-ro-no ro:shared _vt.13MenuNameEntry da:- | focusOut__13MenuNameEntry | 80136E50 | 0xAC | - | - | tbl:_vt.13MenuNameEntry | - | tu_1F7F0 tu_B3770 | 0 | - | - | -
-no | _._13MenuNameEntry | 80136EFC | 0x24 | - | - | tbl:_vt.13MenuNameEntry | - | tu_AFA30 | 1 | - | - | -
-ro-no ro:shared _vt.13MenuNameEntry da:- | __13MenuNameEntry | 80136F20 | 0x48 | - | - | tu_A2C70:1 | - | tu_AFA30 | 1 | - | - | -
+ro-no ro:shared _vt.13MenuNameEntry da:- | focusOut__13MenuNameEntry | 80136E50 | 0xAC | - | - | tbl:_vt.13MenuNameEntry | - | gol_animated_entity token_list | 0 | - | - | -
+no | _._13MenuNameEntry | 80136EFC | 0x24 | - | - | tbl:_vt.13MenuNameEntry | - | ui_element | 1 | - | - | -
+ro-no ro:shared _vt.13MenuNameEntry da:- | __13MenuNameEntry | 80136F20 | 0x48 | - | - | ui_manager:1 | - | ui_element | 1 | - | - | -
 no | pressRight__13MenuNameEntry | 80136F68 | 0x8 | - | - | tbl:_vt.13MenuNameEntry | - | - | 0 | - | - | -
 ro-no ro:shared _vt.13MenuNameEntry da:- | pressLeft__13MenuNameEntry | 80136F70 | 0x8 | - | - | tbl:_vt.13MenuNameEntry | - | - | 0 | - | - | -
 no | pressUp__13MenuNameEntry | 80136F78 | 0x8 | - | - | tbl:_vt.13MenuNameEntry | - | - | 0 | - | - | -
-ro-no ro:shared _vt.13MenuNameEntry da:- | pressDown__13MenuNameEntry | 80136F80 | 0x40 | - | - | tbl:_vt.13MenuNameEntry | - | tu_A2C70 | 0 | -; shared 1 | - | -
-ro-no ro:shared _vt.13MenuNameEntry da:- | release__13MenuNameEntry | 80136FC0 | 0x1C | - | - | tbl:_vt.13MenuNameEntry | - | tu_AFA30 | 0 | - | - | 12: tu_102110 tu_103130 tu_103CB0 tu_1049B0 tu_9F5C0 tu_9F7C0
-no | advance__13MenuNameEntryl | 80136FDC | 0x30 | - | - | tbl:_vt.13MenuNameEntry | - | - | 0 | - | - | 4: tu_102110 tu_9F5C0 tu_B13E0 tu_B1680
-no | reset__13MenuNameEntry | 8013700C | 0x74 | - | - | tbl:_vt.13MenuNameEntry | - | tu_1F7F0 tu_AFA30 tu_B3770 | 0 | - | - | -
+ro-no ro:shared _vt.13MenuNameEntry da:- | pressDown__13MenuNameEntry | 80136F80 | 0x40 | - | - | tbl:_vt.13MenuNameEntry | - | ui_manager | 0 | -; shared 1 | - | -
+ro-no ro:shared _vt.13MenuNameEntry da:- | release__13MenuNameEntry | 80136FC0 | 0x1C | - | - | tbl:_vt.13MenuNameEntry | - | ui_element | 0 | - | - | 12: ui_scroll_list ui_level_intro ui_title_screen ui_round_results ui_background_item ui_command_item
+no | advance__13MenuNameEntryl | 80136FDC | 0x30 | - | - | tbl:_vt.13MenuNameEntry | - | - | 0 | - | - | 4: ui_scroll_list ui_background_item ui_option_item ui_model_item
+no | reset__13MenuNameEntry | 8013700C | 0x74 | - | - | tbl:_vt.13MenuNameEntry | - | gol_animated_entity ui_element token_list | 0 | - | - | -
 ro-no ro:shared _vt.13MenuNameEntry da:- | func_80137080 | 80137080 | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | func_80137088 | 80137088 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | getLength__13MenuNameEntry | 80137094 | 0xC | - | - | - | - | - | 0 | - | - | -

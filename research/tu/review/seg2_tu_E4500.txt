@@ -1,4 +1,4 @@
-# src/seg2/tu_E4500  us rom E4500-E455C  vram 8011C120-8011C17C  2 functions
+# src/seg2/palette_cycle_record  us rom E4500-E455C  vram 8011C120-8011C17C  2 functions
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | _._18PaletteCycleRecord | 8011C120 | 0x1C | - | - | - | - | tu_E3380 | 0 | - | - | 6: tu_E33D0 tu_E4490 tu_E4560 tu_E4630 tu_E4710
-no | __18PaletteCycleRecord | 8011C13C | 0x40 | - | - | tu_E3450:1 | - | tu_E3380 | 0 | - | - | -
+START | _._18PaletteCycleRecord | 8011C120 | 0x1C | - | - | - | - | effect_record | 0 | - | - | 6: effect_type4_record model_effect_record particle_effect_record effect_type_records trail_effect_record
+no | __18PaletteCycleRecord | 8011C13C | 0x40 | - | - | effect_database:1 | - | effect_record | 0 | - | - | -

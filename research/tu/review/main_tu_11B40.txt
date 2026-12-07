@@ -1,31 +1,31 @@
-# src/main/tu_11B40  us rom 11B40-1247C  vram 80010F40-8001187C  25 functions
+# src/main/gol_animation_table  us rom 11B40-1247C  vram 80010F40-8001187C  25 functions
 # rodata: 4 labels 80000EE0-80000FE0
 # data: 1 labels 8006F600-8006F610
-# table _vt.22GolAnimationTextParser (tu_11B40, 21 ptrs): _._22GolAnimationTextParser  + elsewhere tu_40CC0:5 tu_43DD0:8 tu_46B40:1 tu_49630:6
-# table _vt.17GolAnimationTable (tu_11B40, 6 ptrs): _._17GolAnimationTable clear__17GolAnimationTable readTracks__17GolAnimationTableP13GolFileParser readAnims__17GolAnimationTableP13GolFileParser load__17GolAnimationTablePCcl  + elsewhere tu_25690:1
+# table _vt.22GolAnimationTextParser (gol_animation_table, 21 ptrs): _._22GolAnimationTextParser  + elsewhere gol_text_parser:5 gol_stream:8 gol_file_parser:1 rom_file:6
+# table _vt.17GolAnimationTable (gol_animation_table, 6 ptrs): _._17GolAnimationTable clear__17GolAnimationTable readTracks__17GolAnimationTableP13GolFileParser readAnims__17GolAnimationTableP13GolFileParser load__17GolAnimationTablePCcl  + elsewhere gol_name_table:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | load__17GolAnimationTablePCcl | 80010F40 | 0x1D8 | - | - | tbl:_vt.17GolAnimationTable | - | tu_21010 tu_40D10 tu_46B40 tu_4BF70 | 3: .adb ||  | - | - | -
-no | readTracks__17GolAnimationTableP13GolFileParser | 80011118 | 0x134 | - | - | tbl:_vt.17GolAnimationTable | - | _op_vnew tu_46B40 tu_4BF70 | 1 | gAnimationTableHeap | - | -
-no | readAnims__17GolAnimationTableP13GolFileParser | 8001124C | 0x180 | - | - | tbl:_vt.17GolAnimationTable | - | _op_vnew libc tu_11890 tu_25690 tu_46B40 tu_4BF70 | 1 | gAnimationTableHeap | - | -
-no | mirrorY__17GolAnimationTable | 800113CC | 0x134 | - | - | tu_10B520:1 | - | tu_11890 tu_21010 | 0 | - | - | -
-ro-no ro:shared _vt.22GolAnimationTextParser da:shared gAnimationTableHeap | AnimationTable_SetHeap | 80011500 | 0xC | - | - | tu_7FE0:1 | - | - | 0 | gAnimationTableHeap | - | -
-no | clear__17GolAnimationTable | 8001150C | 0x68 | - | _._17GolAnimationTable | tbl:_vt.17GolAnimationTable | - | _op_vdel tu_21010 tu_25690 | 0 | - | - | -
-no | _._17GolAnimationTable | 80011574 | 0x54 | - | - | tbl:_vt.17GolAnimationTable tu_90C10:1 | clear__17GolAnimationTable | tu_21010 tu_25690 | 1 | - | - | -
-no | __17GolAnimationTable | 800115C8 | 0x4C | - | - | tu_3C030:1 tu_90C10:1 | - | tu_21010 tu_25690 | 1 | - | - | -
-no | _._22GolAnimationTextParser | 80011614 | 0x1C | - | - | tbl:_vt.22GolAnimationTextParser | - | tu_46B40 | 0 | - | - | 19: tu_10A650 tu_10B520 tu_10FA40 tu_17910 tu_21010 tu_21F80
-open ro:- da:- | getAnimPos__17GolAnimationTablelPf | 80011630 | 0x38 | - | - | - | - | tu_11890 | 0 | - | - | -
+START | load__17GolAnimationTablePCcl | 80010F40 | 0x1D8 | - | - | tbl:_vt.17GolAnimationTable | - | cmb_model_part_track_data gol_bin_parser gol_file_parser heap_pool_global | 3: .adb ||  | - | - | -
+no | readTracks__17GolAnimationTableP13GolFileParser | 80011118 | 0x134 | - | - | tbl:_vt.17GolAnimationTable | - | _op_vnew gol_file_parser heap_pool_global | 1 | gAnimationTableHeap | - | -
+no | readAnims__17GolAnimationTableP13GolFileParser | 8001124C | 0x180 | - | - | tbl:_vt.17GolAnimationTable | - | _op_vnew libc cmb_model_part_data gol_name_table gol_file_parser heap_pool_global | 1 | gAnimationTableHeap | - | -
+no | mirrorY__17GolAnimationTable | 800113CC | 0x134 | - | - | world:1 | - | cmb_model_part_data cmb_model_part_track_data | 0 | - | - | -
+ro-no ro:shared _vt.22GolAnimationTextParser da:shared gAnimationTableHeap | AnimationTable_SetHeap | 80011500 | 0xC | - | - | pak_note_name:1 | - | - | 0 | gAnimationTableHeap | - | -
+no | clear__17GolAnimationTable | 8001150C | 0x68 | - | _._17GolAnimationTable | tbl:_vt.17GolAnimationTable | - | _op_vdel cmb_model_part_track_data gol_name_table | 0 | - | - | -
+no | _._17GolAnimationTable | 80011574 | 0x54 | - | - | tbl:_vt.17GolAnimationTable track_obj_manager:1 | clear__17GolAnimationTable | cmb_model_part_track_data gol_name_table | 1 | - | - | -
+no | __17GolAnimationTable | 800115C8 | 0x4C | - | - | n64_scene:1 track_obj_manager:1 | - | cmb_model_part_track_data gol_name_table | 1 | - | - | -
+no | _._22GolAnimationTextParser | 80011614 | 0x1C | - | - | tbl:_vt.22GolAnimationTextParser | - | gol_file_parser | 0 | - | - | 19: movie_set world material_anim gol_font_table cmb_model_part_track_data gol_model_material_table
+open ro:- da:- | getAnimPos__17GolAnimationTablelPf | 80011630 | 0x38 | - | - | - | - | cmb_model_part_data | 0 | - | - | -
 no | getBounds__17GolAnimationTablelP5Vec3fPf | 80011668 | 0x40 | - | - | - | - | - | 0 | - | - | -
 no | getSpeed__17GolAnimationTablel | 800116A8 | 0x28 | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | getVelocity__17GolAnimationTablelP5Vec3f | 800116D0 | 0x3C | - | - | - | - | - | 0 | - | - | -
 no | getWrapFrames__17GolAnimationTablel | 8001170C | 0x28 | - | - | - | - | - | 0 | - | - | -
-no | getNumFrames__17GolAnimationTablel | 80011734 | 0x28 | - | - | - | - | - | 0 | - | - | 1: tu_11B40
-no | getFrameCount__17GolAnimationTablel | 8001175C | 0x28 | - | - | - | - | - | 0 | - | - | 1: tu_11B40
+no | getNumFrames__17GolAnimationTablel | 80011734 | 0x28 | - | - | - | - | - | 0 | - | - | 1: gol_animation_table
+no | getFrameCount__17GolAnimationTablel | 8001175C | 0x28 | - | - | - | - | - | 0 | - | - | 1: gol_animation_table
 no | getLastFrame__17GolAnimationTablel | 80011784 | 0x28 | - | - | - | - | - | 0 | - | - | -
 no | getTrackData__17GolAnimationTable | 800117AC | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | getTrackCount__17GolAnimationTable | 800117B4 | 0xC | - | - | - | - | - | 0 | - | - | 7: tu_1077B0 tu_10A650 tu_146D0 tu_41CE0 tu_E5AB0
+no | getTrackCount__17GolAnimationTable | 800117B4 | 0xC | - | - | - | - | - | 0 | - | - | 7: movie_model_event movie_set gol_camera_base input_device bsp_tree
 open ro:- da:- | getTrack__17GolAnimationTablel | 800117C0 | 0x18 | - | - | - | - | - | 0 | - | - | -
-no | findAnimIndex__17GolAnimationTablePCc | 800117D8 | 0x50 | - | - | - | - | tu_25690 | 0 | - | - | -
-no | findAnim__17GolAnimationTablePCc | 80011828 | 0x1C | - | - | - | - | tu_25690 | 0 | - | - | 1: tu_ECC20
+no | findAnimIndex__17GolAnimationTablePCc | 800117D8 | 0x50 | - | - | - | - | gol_name_table | 0 | - | - | -
+no | findAnim__17GolAnimationTablePCc | 80011828 | 0x1C | - | - | - | - | gol_name_table | 0 | - | - | 1: gol_skeleton_base
 no | getAnim__17GolAnimationTablel | 80011844 | 0x20 | - | - | - | - | - | 0 | - | - | -
-no | getAnimCount__17GolAnimationTable | 80011864 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_1AA60 tu_42940 tu_455F0
+no | getAnimCount__17GolAnimationTable | 80011864 | 0xC | - | - | - | - | - | 0 | - | - | 3: tiled_surface input_manager gol_file_source
 open ro:- da:- | isLoaded__17GolAnimationTable | 80011870 | 0xC | - | - | - | - | - | 0 | - | - | -

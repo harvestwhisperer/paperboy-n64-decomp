@@ -1,7 +1,7 @@
 #ifndef EFFECT_H
 #define EFFECT_H
 
-// The vtable stays asm (INCLUDE_RODATA in tu_E1460) until its rename: this keeps the compiler
+// The vtable stays asm (INCLUDE_RODATA in effect) until its rename: this keeps the compiler
 // from emitting it, and every body is an ordinary definition in ROM order.
 #pragma interface
 
@@ -12,7 +12,7 @@ struct EffectRecord;
 class GameObject;
 struct Unk_800CAA20;
 
-// tu_E1460: the base of the seven effect classes built from Master.EDB records
+// effect: the base of the seven effect classes built from Master.EDB records
 // (EffectMaster::create, one class per record type 0x10000..0x70000). Effects of one
 // owner form a list through `next`; slots 3/4 pass on down the list. `active` (the base's
 // unk0) and `unk1C` drive the start/stop calls to the master (onResourceReleased/requestResource).

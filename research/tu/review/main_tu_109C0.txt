@@ -1,49 +1,49 @@
-# src/main/tu_109C0  us rom 109C0-10CB8  vram 8000FDC0-800100B8  6 functions
+# src/main/boot  us rom 109C0-10CB8  vram 8000FDC0-800100B8  6 functions
 # data: 2 labels 8006D5F0-8006F600
 # bss: 7 labels 800864B0-8008CA40
-# table _vt.15GameSessionBase (tu_8E30, 18 ptrs): __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual  + elsewhere tu_8E30:1 tu_D260:12
-# table _vt.6GolApp (tu_D260, 15 ptrs): __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual  + elsewhere tu_D260:3
-# table _vt.11GolPlatform (tu_D730, 28 ptrs): __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual  + elsewhere tu_D730:1
-# table _vt.18GolCommonDrawState (tu_11570, 33 ptrs): __pure_virtual __pure_virtual  + elsewhere tu_11570:28 tu_17440:3
-# table _vt.13GolCameraBase (tu_146D0, 11 ptrs): __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual  + elsewhere tu_146D0:3
-# table _vt.16GolTransformBase (tu_168C0, 19 ptrs): __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual
-# table _vt.12GolDrawState (tu_17440, 9 ptrs): __pure_virtual  + elsewhere tu_17440:8
-# table _vt.22GdbModelIndexArrayBase (tu_17880, 3 ptrs): __pure_virtual  + elsewhere tu_17880:2
-# table _vt.12GolFontTable (tu_17910, 10 ptrs): __pure_virtual __pure_virtual __pure_virtual __pure_virtual  + elsewhere tu_17910:5 tu_25690:1
-# table _vt.11GolFontBase (tu_18120, 9 ptrs): __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual  + elsewhere tu_18120:3
-# table _vt.12TiledSurface (tu_1AA60, 9 ptrs): __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual  + elsewhere tu_1AA60:3 tu_D260:1
-# table _vt.12GolModelBase (tu_23450, 17 ptrs): __pure_virtual __pure_virtual __pure_virtual  + elsewhere tu_23450:14
-# table _vt.15GolRenderDevice (tu_25B30, 68 ptrs): __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual  + elsewhere tu_25B30:34
-# table _vt.17GolTexturePalette (tu_27750, 10 ptrs): __pure_virtual  + elsewhere tu_27750:9
-# table _vt.13GolTextureSet (tu_29290, 11 ptrs): __pure_virtual __pure_virtual __pure_virtual  + elsewhere tu_25690:1 tu_29290:7
-# table _vt.10GolTexture (tu_29B80, 16 ptrs): __pure_virtual __pure_virtual  + elsewhere tu_16970:12 tu_29B80:2
-# table D_80003360 (tu_39890, 29 ptrs): __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual  + elsewhere tu_16970:1 tu_39890:1
-# table _vt.4Song (tu_3D370, 10 ptrs): __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual  + elsewhere tu_3D370:1
-# table _vt.11AudioDriver (tu_3D370, 14 ptrs): __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual  + elsewhere tu_3D370:4
-# table _vt.9MusicBank (tu_3D5E0, 7 ptrs): __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual  + elsewhere tu_3D5E0:1
-# table _vt.11InputDevice (tu_41CE0, 38 ptrs): __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual  + elsewhere tu_41CE0:14
-# table _vt.12InputManager (tu_42940, 9 ptrs): __pure_virtual __pure_virtual __pure_virtual __pure_virtual  + elsewhere tu_25B30:1 tu_42940:4
-# table _vt.9GolStream (tu_43DD0, 14 ptrs): __pure_virtual __pure_virtual __pure_virtual __pure_virtual  + elsewhere tu_43DD0:10
-# table _vt.14SaveFileSystem (tu_462D0, 9 ptrs): __pure_virtual __pure_virtual __pure_virtual __pure_virtual  + elsewhere tu_462D0:5
-# table _vt.12SaveGameFile (tu_463C0, 19 ptrs): __pure_virtual  + elsewhere tu_29ED0:1 tu_43DD0:7 tu_463C0:4 tu_49630:6
-# table _vt.13GolFileParser (tu_46B40, 21 ptrs): __pure_virtual  + elsewhere tu_43DD0:8 tu_46B40:6 tu_49630:6
-# table D_80005520 (tu_4ECE0, 2 ptrs): __pure_virtual  + elsewhere tu_41CE0:1
-# table D_80005558 (tu_4EE50, 2 ptrs): __pure_virtual __pure_virtual
-# table D_800B47B0 (tu_92FD0, 2 ptrs): __pure_virtual __pure_virtual
-# table D_800B55D8 (tu_9CA70, 5 ptrs): __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual
-# table _vt.9UiElement (tu_AFA30, 76 ptrs): __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual  + elsewhere tu_AFA30:7 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
-# table _vt.11ObjectTable (tu_B38C0, 6 ptrs): __pure_virtual  + elsewhere tu_96380:2 tu_B38C0:3
-# table _vt.16GolImageDatabase (tu_E8FD0, 9 ptrs): __pure_virtual __pure_virtual  + elsewhere tu_25690:1 tu_E8FD0:6
-# table _vt.16GolImgFileWriter (tu_E9740, 10 ptrs): __pure_virtual __pure_virtual  + elsewhere tu_1BE30:5 tu_E9740:3
-# table _vt.19GolMaterialDatabase (tu_E9AE0, 11 ptrs): __pure_virtual __pure_virtual __pure_virtual  + elsewhere tu_25690:1 tu_E9AE0:7
-# table _vt.15GolSkeletonBase (tu_ECC20, 12 ptrs): __pure_virtual __pure_virtual  + elsewhere tu_ECC20:10
-# table _vt.16GolSurfaceDevice (tu_EDB10, 70 ptrs): __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual  + elsewhere tu_25B30:33 tu_EDB10:5
-# table _vt.19CinemaScreenElement (tu_F9800, 9 ptrs): __pure_virtual __pure_virtual  + elsewhere tu_F5430:4 tu_F9800:3
-# table _vt.5World (tu_10B520, 22 ptrs): __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual  + elsewhere tu_10B520:6
+# table _vt.15GameSessionBase (game_session_base, 18 ptrs): __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual  + elsewhere game_session_base:1 game_component:12
+# table _vt.6GolApp (game_component, 15 ptrs): __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual  + elsewhere game_component:3
+# table _vt.11GolPlatform (n64_app, 28 ptrs): __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual  + elsewhere n64_app:1
+# table _vt.18GolCommonDrawState (gol_common_draw_state, 33 ptrs): __pure_virtual __pure_virtual  + elsewhere gol_common_draw_state:28 gol_draw_state:3
+# table _vt.13GolCameraBase (gol_camera_base, 11 ptrs): __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual  + elsewhere gol_camera_base:3
+# table _vt.16GolTransformBase (gol_transform_base, 19 ptrs): __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual
+# table _vt.12GolDrawState (gol_draw_state, 9 ptrs): __pure_virtual  + elsewhere gol_draw_state:8
+# table _vt.22GdbModelIndexArrayBase (gdb_model_index_array_base, 3 ptrs): __pure_virtual  + elsewhere gdb_model_index_array_base:2
+# table _vt.12GolFontTable (gol_font_table, 10 ptrs): __pure_virtual __pure_virtual __pure_virtual __pure_virtual  + elsewhere gol_font_table:5 gol_name_table:1
+# table _vt.11GolFontBase (gol_font_base, 9 ptrs): __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual  + elsewhere gol_font_base:3
+# table _vt.12TiledSurface (tiled_surface, 9 ptrs): __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual  + elsewhere tiled_surface:3 game_component:1
+# table _vt.12GolModelBase (gol_model_base, 17 ptrs): __pure_virtual __pure_virtual __pure_virtual  + elsewhere gol_model_base:14
+# table _vt.15GolRenderDevice (gol_render_device, 68 ptrs): __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual  + elsewhere gol_render_device:34
+# table _vt.17GolTexturePalette (gol_texture_palette, 10 ptrs): __pure_virtual  + elsewhere gol_texture_palette:9
+# table _vt.13GolTextureSet (gol_texture_set, 11 ptrs): __pure_virtual __pure_virtual __pure_virtual  + elsewhere gol_name_table:1 gol_texture_set:7
+# table _vt.10GolTexture (gol_texture, 16 ptrs): __pure_virtual __pure_virtual  + elsewhere gol_surface:12 gol_texture:2
+# table D_80003360 (n64_platform, 29 ptrs): __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual  + elsewhere gol_surface:1 n64_platform:1
+# table _vt.4Song (sound_system_base, 10 ptrs): __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual  + elsewhere sound_system_base:1
+# table _vt.11AudioDriver (sound_system_base, 14 ptrs): __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual  + elsewhere sound_system_base:4
+# table _vt.9MusicBank (music_bank, 7 ptrs): __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual  + elsewhere music_bank:1
+# table _vt.11InputDevice (input_device, 38 ptrs): __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual  + elsewhere input_device:14
+# table _vt.12InputManager (input_manager, 9 ptrs): __pure_virtual __pure_virtual __pure_virtual __pure_virtual  + elsewhere gol_render_device:1 input_manager:4
+# table _vt.9GolStream (gol_stream, 14 ptrs): __pure_virtual __pure_virtual __pure_virtual __pure_virtual  + elsewhere gol_stream:10
+# table _vt.14SaveFileSystem (save_file_system, 9 ptrs): __pure_virtual __pure_virtual __pure_virtual __pure_virtual  + elsewhere save_file_system:5
+# table _vt.12SaveGameFile (save_game_file, 19 ptrs): __pure_virtual  + elsewhere gdb_vertex_array:1 gol_stream:7 save_game_file:4 rom_file:6
+# table _vt.13GolFileParser (gol_file_parser, 21 ptrs): __pure_virtual  + elsewhere gol_stream:8 gol_file_parser:6 rom_file:6
+# table D_80005520 (smb_reader, 2 ptrs): __pure_virtual  + elsewhere input_device:1
+# table D_80005558 (srb_reader, 2 ptrs): __pure_virtual __pure_virtual
+# table D_800B47B0 (level_db, 2 ptrs): __pure_virtual __pure_virtual
+# table D_800B55D8 (input_handler, 5 ptrs): __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual
+# table _vt.9UiElement (ui_element, 76 ptrs): __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual  + elsewhere ui_element:7 game_object:19 scripted_object:16 gol_world_entity:19
+# table _vt.11ObjectTable (object_table, 6 ptrs): __pure_virtual  + elsewhere long_name_table:2 object_table:3
+# table _vt.16GolImageDatabase (gol_image_database, 9 ptrs): __pure_virtual __pure_virtual  + elsewhere gol_name_table:1 gol_image_database:6
+# table _vt.16GolImgFileWriter (gol_img_file_writer, 10 ptrs): __pure_virtual __pure_virtual  + elsewhere gol_img_file:5 gol_img_file_writer:3
+# table _vt.19GolMaterialDatabase (gol_material_database, 11 ptrs): __pure_virtual __pure_virtual __pure_virtual  + elsewhere gol_name_table:1 gol_material_database:7
+# table _vt.15GolSkeletonBase (gol_skeleton_base, 12 ptrs): __pure_virtual __pure_virtual  + elsewhere gol_skeleton_base:10
+# table _vt.16GolSurfaceDevice (gol_surface_device, 70 ptrs): __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual  + elsewhere gol_render_device:33 gol_surface_device:5
+# table _vt.19CinemaScreenElement (cinema_screen_element, 9 ptrs): __pure_virtual __pure_virtual  + elsewhere cinema_element:4 cinema_screen_element:3
+# table _vt.5World (world, 22 ptrs): __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual __pure_virtual  + elsewhere world:6
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | Boot_ParseArgs | 8000FDC0 | 0xBC | - | idle | - | - | - | 0 | sArgBuffer sArgc sArgv | - | -
 no | __pure_virtual | 8000FE7C | 0x8 | - | - | tbl:_vt.15GameSessionBase tbl:_vt.6GolApp tbl:_vt.11GolPlatform tbl:_vt.18GolCommonDrawState tbl:_vt.13GolCameraBase tbl:_vt.16GolTransformBase tbl:_vt.12GolDrawState tbl:_vt.22GdbModelIndexArrayBase tbl:_vt.12GolFontTable tbl:_vt.11GolFontBase tbl:_vt.12TiledSurface tbl:_vt.12GolModelBase tbl:_vt.15GolRenderDevice tbl:_vt.17GolTexturePalette tbl:_vt.13GolTextureSet tbl:_vt.10GolTexture tbl:D_80003360 tbl:_vt.4Song tbl:_vt.11AudioDriver tbl:_vt.9MusicBank tbl:_vt.11InputDevice tbl:_vt.12InputManager tbl:_vt.9GolStream tbl:_vt.14SaveFileSystem tbl:_vt.12SaveGameFile tbl:_vt.13GolFileParser tbl:D_80005520 tbl:D_80005558 tbl:D_800B47B0 tbl:D_800B55D8 tbl:_vt.9UiElement tbl:_vt.11ObjectTable tbl:_vt.16GolImageDatabase tbl:_vt.16GolImgFileWriter tbl:_vt.19GolMaterialDatabase tbl:_vt.15GolSkeletonBase tbl:_vt.16GolSurfaceDevice tbl:_vt.19CinemaScreenElement tbl:_vt.5World | - | - | 0 | - | - | -
 no | boot | 8000FE84 | 0x68 | - | - | - | idle | createthread initialize startthread unmaptlball | 1 | sArgBuffer sIdleThread sMainThread | - | -
-no | idle | 8000FEEC | 0x114 | - | boot | - | Boot_ParseArgs Boot_RunDestructors Boot_RunConstructors | createthread pimgr setthreadpri startthread tu_49630 tu_4B7D0 viblack vimgr visetmode visetspecial | 1 | D_80077CD0 sArgc sArgv sMainThread sPiMesgBuf sPiMesgQueue; shared 2 | - | -
+no | idle | 8000FEEC | 0x114 | - | boot | - | Boot_ParseArgs Boot_RunDestructors Boot_RunConstructors | createthread pimgr setthreadpri startthread rom_file heap_pool viblack vimgr visetmode visetspecial | 1 | D_80077CD0 sArgc sArgv sMainThread sPiMesgBuf sPiMesgQueue; shared 2 | - | -
 open ro:- da:- | Boot_RunDestructors | 80010000 | 0x5C | - | idle | - | - | libc | 1 | - | - | -
 no | Boot_RunConstructors | 8001005C | 0x5C | - | idle | - | - | - | 2 | - | - | -

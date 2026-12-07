@@ -8,8 +8,8 @@
 class CollideObject;
 class GameObject;
 
-// A vector built zeroed and then filled (tu_B78F0 and tu_B4920 build their ray ends with it;
-// tu_A80B0, tu_B1680, tu_CA860, tu_D6FC0 and seg3 call memset the same way).
+// A vector built zeroed and then filled (world_collision and collision_grid build their ray ends with it;
+// route_map, ui_model_item, player, stationary_motion and seg3 call memset the same way).
 struct ClearedVec3 : public Vec3f {
     ClearedVec3(const f32& ax, const f32& ay, const f32& az) {
         memset(this, 0, sizeof(ClearedVec3));
@@ -48,8 +48,8 @@ class GroundProbe {
 };
 SIZE_ASSERT(GroundProbe, 0x6C);
 
-// tu_B78F0: ground and ray queries against the collision geometry of the world object set by
-// setWorld (an CollideObject whose carried object's track object is the geometry); the base of CollisionManager (tu_D9810), whose one
+// world_collision: ground and ray queries against the collision geometry of the world object set by
+// setWorld (an CollideObject whose carried object's track object is the geometry); the base of CollisionManager (collision_manager), whose one
 // instance is also D_801286B0.
 class WorldCollision {
   public:

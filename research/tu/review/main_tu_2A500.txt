@@ -1,14 +1,14 @@
-# src/main/tu_2A500  us rom 2A500-2A924  vram 80029900-80029D24  11 functions
+# src/main/n64_draw_state  us rom 2A500-2A924  vram 80029900-80029D24  11 functions
 # rodata: 5 labels 800025C0-800027A0
-# table _vt.12N64DrawState (tu_2A500, 33 ptrs): applyVideoMode__12N64DrawState _._12N64DrawState enableDitherFilter__12N64DrawState disableDitherFilter__12N64DrawState startRenderContext__12N64DrawState  + elsewhere tu_11570:27 tu_17440:1
+# table _vt.12N64DrawState (n64_draw_state, 33 ptrs): applyVideoMode__12N64DrawState _._12N64DrawState enableDitherFilter__12N64DrawState disableDitherFilter__12N64DrawState startRenderContext__12N64DrawState  + elsewhere gol_common_draw_state:27 gol_draw_state:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | applyVideoMode__12N64DrawState | 80029900 | 0x1EC | - | - | tbl:_vt.12N64DrawState | applyViFeatures__12N64DrawState | sched viblack visetmode | 4 | -; shared 2 | - | -
 no | applyViFeatures__12N64DrawState | 80029AEC | 0x6C | - | applyVideoMode__12N64DrawState disableDitherFilter__12N64DrawState enableDitherFilter__12N64DrawState | - | - | visetspecial | 0 | - | - | -
 no | disableDitherFilter__12N64DrawState | 80029B58 | 0x28 | - | - | tbl:_vt.12N64DrawState | applyViFeatures__12N64DrawState | - | 0 | - | - | -
 ro-no ro:shared _vt.12N64DrawState da:- | enableDitherFilter__12N64DrawState | 80029B80 | 0x24 | - | - | tbl:_vt.12N64DrawState | applyViFeatures__12N64DrawState | - | 0 | - | - | -
-no | startRenderContext__12N64DrawState | 80029BA4 | 0x54 | - | - | tbl:_vt.12N64DrawState | - | tu_318E0 | 0 | - | - | -
-no | _._12N64DrawState | 80029BF8 | 0x60 | - | - | tbl:_vt.12N64DrawState tu_39890:1 tu_D730:2 | - | tu_11570 tu_17440 tu_2C9A0 tu_318E0 | 1 | - | - | -
-no | __12N64DrawState | 80029C58 | 0x84 | - | - | tu_D730:2 | - | libc tu_11570 tu_2C9A0 tu_318E0 | 1 | - | - | -
+no | startRenderContext__12N64DrawState | 80029BA4 | 0x54 | - | - | tbl:_vt.12N64DrawState | - | n64_render_context | 0 | - | - | -
+no | _._12N64DrawState | 80029BF8 | 0x60 | - | - | tbl:_vt.12N64DrawState n64_platform:1 n64_app:2 | - | gol_common_draw_state gol_draw_state n64_frame_buffer n64_render_context | 1 | - | - | -
+no | __12N64DrawState | 80029C58 | 0x84 | - | - | n64_app:2 | - | libc gol_common_draw_state n64_frame_buffer n64_render_context | 1 | - | - | -
 no | clearUnblankOnSwap__12N64DrawState | 80029CDC | 0x10 | - | - | - | - | - | 0 | - | - | -
 no | isUnblankOnSwap__12N64DrawState | 80029CEC | 0x14 | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | getScheduler__12N64DrawState | 80029D00 | 0x8 | - | - | - | - | - | 0 | - | - | -

@@ -34,7 +34,7 @@ struct ControllerButton {
 };
 SIZE_ASSERT(ControllerButton, 0x8);
 
-// The player's controls (tu_9E530; vtable _vt.11PlayerInput, built by tu_86D20's func_800BE9EC): turns
+// The player's controls (player_input; vtable _vt.11PlayerInput, built by game_session's func_800BE9EC): turns
 // the queued controller events into calls on the player (`player`, gPlayer), through the
 // button layout the game context selects (gButtonLayout), or replays a recording (gDemoRecording).
 class PlayerInput : public InputHandler {

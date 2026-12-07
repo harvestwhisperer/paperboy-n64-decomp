@@ -1,12 +1,12 @@
-# src/main/tu_9E10  us rom 9E10-A0B0  vram 80009210-800094B0  7 functions
+# src/main/game_music  us rom 9E10-A0B0  vram 80009210-800094B0  7 functions
 # rodata: 4 labels 80000800-800008B0
 # data: 1 labels 8006AB20-8006AB30
-# table _vt.9GameMusic (tu_9E10, 14 ptrs): _._9GameMusic  + elsewhere tu_3D370:2 tu_3DE40:11
+# table _vt.9GameMusic (game_music, 14 ptrs): _._9GameMusic  + elsewhere sound_system_base:2 mus_audio_driver:11
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | stopSong__9GameMusic | 80009210 | 0x60 | - | playSong__9GameMusicl close__9GameMusic | - | - | - | 0 | - | - | -
-open ro:- da:- | playSong__9GameMusicl | 80009270 | 0x88 | - | - | tu_4C370:1 | stopSong__9GameMusic | libc | 1 | -; shared 1 | - | -
-no | close__9GameMusic | 800092F8 | 0x58 | - | - | tu_7FE0:1 | stopSong__9GameMusic | - | 0 | - | - | -
-ro-no ro:shared D_80000800 da:- | open__9GameMusicl | 80009350 | 0xDC | - | - | tu_7FE0:1 | - | libc | 3: GAMEMSC || GAMEDATA ||  | -; shared 1 | - | -
-no | _._9GameMusic | 8000942C | 0x2C | - | - | tbl:_vt.9GameMusic | - | tu_3DE40 | 1 | -; shared 1 | - | -
-no | __9GameMusic | 80009458 | 0x48 | - | - | tu_7FE0:1 | - | tu_3DE40 | 1 | -; shared 1 | - | -
+open ro:- da:- | playSong__9GameMusicl | 80009270 | 0x88 | - | - | music_player:1 | stopSong__9GameMusic | libc | 1 | -; shared 1 | - | -
+no | close__9GameMusic | 800092F8 | 0x58 | - | - | pak_note_name:1 | stopSong__9GameMusic | - | 0 | - | - | -
+ro-no ro:shared D_80000800 da:- | open__9GameMusicl | 80009350 | 0xDC | - | - | pak_note_name:1 | - | libc | 3: GAMEMSC || GAMEDATA ||  | -; shared 1 | - | -
+no | _._9GameMusic | 8000942C | 0x2C | - | - | tbl:_vt.9GameMusic | - | mus_audio_driver | 1 | -; shared 1 | - | -
+no | __9GameMusic | 80009458 | 0x48 | - | - | pak_note_name:1 | - | mus_audio_driver | 1 | -; shared 1 | - | -
 open ro:- da:- | instance__9GameMusic | 800094A0 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -

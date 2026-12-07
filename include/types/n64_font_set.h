@@ -5,7 +5,7 @@
 #include "types/gol_font_table.h"
 #include "types/n64_font.h"
 
-// The font table with its own fonts (N64Font) and character set arrays (tu_2CD50).
+// The font table with its own fonts (N64Font) and character set arrays (n64_font_set).
 class N64FontSet : public GolFontTable {
   public:
     /* 0x24 */ N64Font* fonts;

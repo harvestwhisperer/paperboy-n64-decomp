@@ -7,7 +7,7 @@
 #include "types/motion_state.h"
 #include "types/world_collision.h"
 
-// tu_D5660's behaviour (kind 0x39): its object flies under `gravity` (key 0x34, else -16; a
+// falling_motion's behaviour (kind 0x39): its object flies under `gravity` (key 0x34, else -16; a
 // third of it with gCheatCodes's flag 0x254) and bounces off what the effect system's ray finds
 // between its old and new position, turning about its direction as it goes; hitting ground
 // flatter than about 41 degrees sends key 0x88. `effect` (key 0x42) is a player effect (>= 0)

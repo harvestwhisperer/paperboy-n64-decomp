@@ -1,14 +1,14 @@
-# src/seg2/tu_E3240  us rom E3240-E337C  vram 8011AE60-8011AF9C  10 functions
+# src/seg2/effect_type2  us rom E3240-E337C  vram 8011AE60-8011AF9C  10 functions
 # rodata: 1 labels 800BC960-800BC9D0
-# table _vt.11EffectType2 (tu_E3240, 12 ptrs): release__11EffectType2 update__11EffectType2l draw__11EffectType2 _._11EffectType2 setup__11EffectType2lP10GameObjectP12EffectRecord activate__11EffectType2 deactivate__11EffectType2 takeResource__11EffectType2P12Unk_800CAA20 releaseResource__11EffectType2  + elsewhere tu_DBDA0:1 tu_E1460:2
+# table _vt.11EffectType2 (effect_type2, 12 ptrs): release__11EffectType2 update__11EffectType2l draw__11EffectType2 _._11EffectType2 setup__11EffectType2lP10GameObjectP12EffectRecord activate__11EffectType2 deactivate__11EffectType2 takeResource__11EffectType2P12Unk_800CAA20 releaseResource__11EffectType2  + elsewhere visual:1 effect:2
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | releaseResource__11EffectType2 | 8011AE60 | 0x1C | - | - | tbl:_vt.11EffectType2 | - | tu_E1460 | 0 | - | - | 6: tu_E16D0 tu_E1CC0 tu_E2430 tu_E27E0 tu_E4F80 tu_E50C0
-no | takeResource__11EffectType2P12Unk_800CAA20 | 8011AE7C | 0x1C | - | - | tbl:_vt.11EffectType2 | - | tu_E1460 | 0 | - | - | 4: tu_E16D0 tu_E1CC0 tu_E2430 tu_E4F80
-no | deactivate__11EffectType2 | 8011AE98 | 0x1C | - | - | tbl:_vt.11EffectType2 | - | tu_E1460 | 0 | - | - | 6: tu_E16D0 tu_E1CC0 tu_E2430 tu_E27E0 tu_E4F80 tu_E50C0
-no | activate__11EffectType2 | 8011AEB4 | 0x1C | - | - | tbl:_vt.11EffectType2 | - | tu_E1460 | 0 | - | - | 6: tu_E16D0 tu_E1CC0 tu_E2430 tu_E27E0 tu_E4F80 tu_E50C0
-ro-no ro:shared _vt.11EffectType2 da:- | draw__11EffectType2 | 8011AED0 | 0x20 | - | - | tbl:_vt.11EffectType2 | - | tu_E1460 | 0 | - | - | 3: tu_E16D0 tu_E2430 tu_E4F80
-ro-no ro:shared _vt.11EffectType2 da:- | update__11EffectType2l | 8011AEF0 | 0x1C | - | - | tbl:_vt.11EffectType2 | - | tu_E1460 | 0 | - | - | 2: tu_E16D0 tu_E4F80
-no | release__11EffectType2 | 8011AF0C | 0x1C | - | - | tbl:_vt.11EffectType2 | - | tu_E1460 | 0 | - | - | 5: tu_E16D0 tu_E1CC0 tu_E2430 tu_E27E0 tu_E4F80
-no | setup__11EffectType2lP10GameObjectP12EffectRecord | 8011AF28 | 0x1C | - | - | tbl:_vt.11EffectType2 | - | tu_E1460 | 0 | - | - | 2: tu_E16D0 tu_E4F80
-no | _._11EffectType2 | 8011AF44 | 0x24 | - | - | tbl:_vt.11EffectType2 | - | tu_E1460 | 1 | - | - | -
-no | __11EffectType2 | 8011AF68 | 0x34 | - | - | tu_E1810:2 | - | tu_E1460 | 1 | - | - | -
+START | releaseResource__11EffectType2 | 8011AE60 | 0x1C | - | - | tbl:_vt.11EffectType2 | - | effect | 0 | - | - | 6: effect_type4 model_effect palette_cycle_effect particle_effect effect_type1 trail_effect
+no | takeResource__11EffectType2P12Unk_800CAA20 | 8011AE7C | 0x1C | - | - | tbl:_vt.11EffectType2 | - | effect | 0 | - | - | 4: effect_type4 model_effect palette_cycle_effect effect_type1
+no | deactivate__11EffectType2 | 8011AE98 | 0x1C | - | - | tbl:_vt.11EffectType2 | - | effect | 0 | - | - | 6: effect_type4 model_effect palette_cycle_effect particle_effect effect_type1 trail_effect
+no | activate__11EffectType2 | 8011AEB4 | 0x1C | - | - | tbl:_vt.11EffectType2 | - | effect | 0 | - | - | 6: effect_type4 model_effect palette_cycle_effect particle_effect effect_type1 trail_effect
+ro-no ro:shared _vt.11EffectType2 da:- | draw__11EffectType2 | 8011AED0 | 0x20 | - | - | tbl:_vt.11EffectType2 | - | effect | 0 | - | - | 3: effect_type4 palette_cycle_effect effect_type1
+ro-no ro:shared _vt.11EffectType2 da:- | update__11EffectType2l | 8011AEF0 | 0x1C | - | - | tbl:_vt.11EffectType2 | - | effect | 0 | - | - | 2: effect_type4 effect_type1
+no | release__11EffectType2 | 8011AF0C | 0x1C | - | - | tbl:_vt.11EffectType2 | - | effect | 0 | - | - | 5: effect_type4 model_effect palette_cycle_effect particle_effect effect_type1
+no | setup__11EffectType2lP10GameObjectP12EffectRecord | 8011AF28 | 0x1C | - | - | tbl:_vt.11EffectType2 | - | effect | 0 | - | - | 2: effect_type4 effect_type1
+no | _._11EffectType2 | 8011AF44 | 0x24 | - | - | tbl:_vt.11EffectType2 | - | effect | 1 | - | - | -
+no | __11EffectType2 | 8011AF68 | 0x34 | - | - | effect_master:2 | - | effect | 1 | - | - | -

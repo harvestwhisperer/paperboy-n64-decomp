@@ -6,7 +6,7 @@
 // A game state (title, level, ...): Game_RunState creates one for the state it enters, runs it
 // (vfunc3), ends it (vfunc4) and deletes it. Its one instance is D_801258D0. A state that runs
 // seg3's code (vfunc1) has the overlay loaded; otherwise the overlay's memory is a heap
-// (prepareSeg3). Subclasses: tu_88A80, tu_89500, tu_89A50, tu_89D80, tu_8A2A0, tu_8A720.
+// (prepareSeg3). Subclasses: cinema_state, level_state, pregame_state, front_end_state, memcard_state, paper_state.
 class GameState {
   public:
     /* 0x00 */ s32 unk0; // set by the base vfunc3

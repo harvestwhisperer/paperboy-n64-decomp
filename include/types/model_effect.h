@@ -1,14 +1,14 @@
 #ifndef MODEL_EFFECT_H
 #define MODEL_EFFECT_H
 
-// The vtable stays asm (INCLUDE_RODATA in tu_E1CC0): compiled, it lands 8 bytes later than
+// The vtable stays asm (INCLUDE_RODATA in model_effect): compiled, it lands 8 bytes later than
 // in the ROM.
 #pragma interface
 
 #include "common.h"
 #include "types/effect.h"
 
-// tu_E1CC0: the effect for Master.EDB records of type 0x50000 (ModelEffectRecord): takes the
+// model_effect: the effect for Master.EDB records of type 0x50000 (ModelEffectRecord): takes the
 // model resource the record names from list 1 of gEffectResources and keeps it at the owner,
 // drawing it while `enabled` (slots 7/8).
 class ModelEffect : public Effect {

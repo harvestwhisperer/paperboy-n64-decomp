@@ -1,9 +1,9 @@
-# src/seg2/tu_D0A00  us rom D0A00-D0BE8  vram 80108620-80108808  5 functions
+# src/seg2/attached_motion  us rom D0A00-D0BE8  vram 80108620-80108808  5 functions
 # rodata: 1 labels 800BB290-800BB2D0
-# table _vt.14AttachedMotion (tu_D0A00, 6 ptrs): setParam__14AttachedMotionG15MotionState_Arg begin__14AttachedMotion update__14AttachedMotionl  + elsewhere tu_D0710:3
+# table _vt.14AttachedMotion (attached_motion, 6 ptrs): setParam__14AttachedMotionG15MotionState_Arg begin__14AttachedMotion update__14AttachedMotionl  + elsewhere motion_state:3
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | update__14AttachedMotionl | 80108620 | 0x11C | - | - | tbl:_vt.14AttachedMotion | - | tu_C2F00 | 0 | - | - | -
-no | _._14AttachedMotion | 8010873C | 0x24 | - | - | - | - | tu_D0710 | 1 | - | - | -
-ro-no ro:shared _vt.14AttachedMotion da:- | __14AttachedMotion | 80108760 | 0x40 | - | - | tu_D5370:1 | - | tu_D0710 | 1 | - | - | -
-ro-no ro:shared _vt.14AttachedMotion da:- | begin__14AttachedMotion | 801087A0 | 0x60 | - | - | tbl:_vt.14AttachedMotion | - | - | 0 | - | - | 1: tu_D07B0
+START | update__14AttachedMotionl | 80108620 | 0x11C | - | - | tbl:_vt.14AttachedMotion | - | scripted_object | 0 | - | - | -
+no | _._14AttachedMotion | 8010873C | 0x24 | - | - | - | - | motion_state | 1 | - | - | -
+ro-no ro:shared _vt.14AttachedMotion da:- | __14AttachedMotion | 80108760 | 0x40 | - | - | motion_state_factory:1 | - | motion_state | 1 | - | - | -
+ro-no ro:shared _vt.14AttachedMotion da:- | begin__14AttachedMotion | 801087A0 | 0x60 | - | - | tbl:_vt.14AttachedMotion | - | - | 0 | - | - | 1: aiming_motion
 ro-no ro:shared _vt.14AttachedMotion da:- | setParam__14AttachedMotionG15MotionState_Arg | 80108800 | 0x8 | - | - | tbl:_vt.14AttachedMotion | - | - | 0 | - | - | -

@@ -1,13 +1,13 @@
-# src/main/tu_24A30  us rom 24A30-25684  vram 80023E30-80024A84  47 functions
+# src/main/gol_model_entity  us rom 24A30-25684  vram 80023E30-80024A84  47 functions
 # rodata: 19 labels 80001D40-80001E50
-# table _vt.17GolAnimatedEntity (tu_1F7F0, 24 ptrs): computeBounds__14GolModelEntity draw__14GolModelEntityP15GolRenderDevice isTranslucent__14GolModelEntity adjustColors__14GolModelEntityPv restoreColors__14GolModelEntity setModel__14GolModelEntityP12GolModelBasef  + elsewhere tu_1F7F0:6 tu_22520:10 tu_EA5D0:2
-# table _vt.14GolModelEntity (tu_24A30, 24 ptrs): computeBounds__14GolModelEntity update__14GolModelEntityl testFrustum__14GolModelEntityP11FrustumDataP28GolWorldEntity_FrustumResult draw__14GolModelEntityP15GolRenderDevice isTranslucent__14GolModelEntity adjustColors__14GolModelEntityPv restoreColors__14GolModelEntity updateBounds__14GolModelEntityl setModel__14GolModelEntityP12GolModelBasef reset__14GolModelEntity getSkeleton__14GolModelEntityl poseSkeleton__14GolModelEntityl  + elsewhere tu_22520:10 tu_EA5D0:2
-# table _vt.10N64Palette (tu_313F0, 10 ptrs): computeBounds__14GolModelEntity  + elsewhere tu_313F0:9
-# table _vt.17GolBspModelEntity (tu_E5930, 25 ptrs): computeBounds__14GolModelEntity update__14GolModelEntityl testFrustum__14GolModelEntityP11FrustumDataP28GolWorldEntity_FrustumResult isTranslucent__14GolModelEntity adjustColors__14GolModelEntityPv restoreColors__14GolModelEntity updateBounds__14GolModelEntityl setModel__14GolModelEntityP12GolModelBasef getSkeleton__14GolModelEntityl poseSkeleton__14GolModelEntityl  + elsewhere tu_22520:10 tu_E5930:3 tu_EA5D0:2
+# table _vt.17GolAnimatedEntity (gol_animated_entity, 24 ptrs): computeBounds__14GolModelEntity draw__14GolModelEntityP15GolRenderDevice isTranslucent__14GolModelEntity adjustColors__14GolModelEntityPv restoreColors__14GolModelEntity setModel__14GolModelEntityP12GolModelBasef  + elsewhere gol_animated_entity:6 gol_oriented_entity:10 gol_world_entity:2
+# table _vt.14GolModelEntity (gol_model_entity, 24 ptrs): computeBounds__14GolModelEntity update__14GolModelEntityl testFrustum__14GolModelEntityP11FrustumDataP28GolWorldEntity_FrustumResult draw__14GolModelEntityP15GolRenderDevice isTranslucent__14GolModelEntity adjustColors__14GolModelEntityPv restoreColors__14GolModelEntity updateBounds__14GolModelEntityl setModel__14GolModelEntityP12GolModelBasef reset__14GolModelEntity getSkeleton__14GolModelEntityl poseSkeleton__14GolModelEntityl  + elsewhere gol_oriented_entity:10 gol_world_entity:2
+# table _vt.10N64Palette (n64_palette, 10 ptrs): computeBounds__14GolModelEntity  + elsewhere n64_palette:9
+# table _vt.17GolBspModelEntity (gol_bsp_model_entity, 25 ptrs): computeBounds__14GolModelEntity update__14GolModelEntityl testFrustum__14GolModelEntityP11FrustumDataP28GolWorldEntity_FrustumResult isTranslucent__14GolModelEntity adjustColors__14GolModelEntityPv restoreColors__14GolModelEntity updateBounds__14GolModelEntityl setModel__14GolModelEntityP12GolModelBasef getSkeleton__14GolModelEntityl poseSkeleton__14GolModelEntityl  + elsewhere gol_oriented_entity:10 gol_bsp_model_entity:3 gol_world_entity:2
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | isTranslucent__14GolModelEntity | 80023E30 | 0x78 | - | - | tbl:_vt.17GolAnimatedEntity tbl:_vt.14GolModelEntity tbl:_vt.17GolBspModelEntity | - | - | 0 | - | - | -
-no | setPitchSpeed__14GolModelEntityf | 80023EA8 | 0x2C | - | - | tu_10B520:1 | - | - | 1 | - | - | -
-no | setYawSpeed__14GolModelEntityf | 80023ED4 | 0x2C | - | - | tu_10B520:1 | - | - | 1 | - | - | -
+no | setPitchSpeed__14GolModelEntityf | 80023EA8 | 0x2C | - | - | world:1 | - | - | 1 | - | - | -
+no | setYawSpeed__14GolModelEntityf | 80023ED4 | 0x2C | - | - | world:1 | - | - | 1 | - | - | -
 ro-no ro:order da:- | getPitchSpeed__14GolModelEntity | 80023F00 | 0x1C | - | - | - | - | - | 1 | - | - | -
 no | getYawSpeed__14GolModelEntity | 80023F1C | 0x1C | - | - | - | - | - | 1 | - | - | -
 no | setPitch__14GolModelEntityf | 80023F38 | 0x2C | - | - | - | - | - | 1 | - | - | -
@@ -17,19 +17,19 @@ ro-no ro:order da:- | getYaw__14GolModelEntity | 80023FB0 | 0x20 | - | draw__14G
 ro-no ro:order da:- | restoreColors__14GolModelEntity | 80023FD0 | 0x58 | - | - | tbl:_vt.17GolAnimatedEntity tbl:_vt.14GolModelEntity tbl:_vt.17GolBspModelEntity | - | - | 0 | - | - | -
 no | adjustColors__14GolModelEntityPv | 80024028 | 0x68 | - | - | tbl:_vt.17GolAnimatedEntity tbl:_vt.14GolModelEntity tbl:_vt.17GolBspModelEntity | - | - | 0 | - | - | -
 ro-no ro:order da:- | draw__14GolModelEntityP15GolRenderDevice | 80024090 | 0xBC | - | - | tbl:_vt.17GolAnimatedEntity tbl:_vt.14GolModelEntity | getPitch__14GolModelEntity getYaw__14GolModelEntity | - | 0 | - | - | -
-no | getLodBounds__14GolModelEntitylP5Vec3fPf | 8002414C | 0x88 | - | - | - | - | tu_EA5D0 | 0 | - | - | -
-no | update__14GolModelEntityl | 800241D4 | 0x100 | - | - | tbl:_vt.14GolModelEntity tbl:_vt.17GolBspModelEntity tu_1F7F0:1 | - | - | 1 | - | - | -
-no | updateBounds__14GolModelEntityl | 800242D4 | 0xD0 | - | - | tbl:_vt.14GolModelEntity tbl:_vt.17GolBspModelEntity | - | tu_22520 | 0 | - | - | -
+no | getLodBounds__14GolModelEntitylP5Vec3fPf | 8002414C | 0x88 | - | - | - | - | gol_world_entity | 0 | - | - | -
+no | update__14GolModelEntityl | 800241D4 | 0x100 | - | - | tbl:_vt.14GolModelEntity tbl:_vt.17GolBspModelEntity gol_animated_entity:1 | - | - | 1 | - | - | -
+no | updateBounds__14GolModelEntityl | 800242D4 | 0xD0 | - | - | tbl:_vt.14GolModelEntity tbl:_vt.17GolBspModelEntity | - | gol_oriented_entity | 0 | - | - | -
 no | computeBounds__14GolModelEntity | 800243A4 | 0x2C | - | - | tbl:_vt.17GolAnimatedEntity tbl:_vt.14GolModelEntity tbl:_vt.10N64Palette tbl:_vt.17GolBspModelEntity | - | - | 0 | - | - | -
-ro-no ro:order da:- | getLodMatrix__14GolModelEntityP5Mat4fl | 800243D0 | 0x38 | - | - | tu_318E0:4 | - | tu_22520 | 0 | - | - | -
+ro-no ro:order da:- | getLodMatrix__14GolModelEntityP5Mat4fl | 800243D0 | 0x38 | - | - | n64_render_context:4 | - | gol_oriented_entity | 0 | - | - | -
 no | poseSkeleton__14GolModelEntityl | 80024408 | 0x8 | - | - | tbl:_vt.14GolModelEntity tbl:_vt.17GolBspModelEntity | - | - | 0 | - | - | -
 ro-no ro:order da:- | getSkeleton__14GolModelEntityl | 80024410 | 0x8 | - | - | tbl:_vt.14GolModelEntity tbl:_vt.17GolBspModelEntity | - | - | 0 | - | - | -
-no | testFrustum__14GolModelEntityP11FrustumDataP28GolWorldEntity_FrustumResult | 80024418 | 0x124 | - | - | tbl:_vt.14GolModelEntity tbl:_vt.17GolBspModelEntity | - | tu_29ED0 tu_EA5D0 | 1 | - | - | -
+no | testFrustum__14GolModelEntityP11FrustumDataP28GolWorldEntity_FrustumResult | 80024418 | 0x124 | - | - | tbl:_vt.14GolModelEntity tbl:_vt.17GolBspModelEntity | - | gdb_vertex_array gol_world_entity | 1 | - | - | -
 no | selectLod__14GolModelEntityP5Vec3fP28GolWorldEntity_FrustumResult | 8002453C | 0x10C | - | - | - | - | - | 1 | - | - | -
 no | addLodModel__14GolModelEntityP12GolModelBasef | 80024648 | 0x1C | - | - | - | - | - | 0 | - | - | -
-no | reset__14GolModelEntity | 80024664 | 0x64 | - | - | tbl:_vt.14GolModelEntity tu_1F7F0:1 tu_E5930:1 tu_EB720:1 | - | tu_22520 | 2 | - | - | -
-no | setModel__14GolModelEntityP12GolModelBasef | 800246C8 | 0x94 | - | - | tbl:_vt.17GolAnimatedEntity tbl:_vt.14GolModelEntity tbl:_vt.17GolBspModelEntity tu_1F7F0:1 tu_E0240:1 tu_E5930:1 tu_EB720:1 | - | - | 2 | - | - | -
-no | __14GolModelEntity | 8002475C | 0x80 | - | - | tu_10B520:1 tu_1F7F0:1 tu_90C10:1 tu_E0240:1 tu_E5930:1 tu_EB720:1 | - | tu_22520 | 3 | - | - | -
+no | reset__14GolModelEntity | 80024664 | 0x64 | - | - | tbl:_vt.14GolModelEntity gol_animated_entity:1 gol_bsp_model_entity:1 particle_system:1 | - | gol_oriented_entity | 2 | - | - | -
+no | setModel__14GolModelEntityP12GolModelBasef | 800246C8 | 0x94 | - | - | tbl:_vt.17GolAnimatedEntity tbl:_vt.14GolModelEntity tbl:_vt.17GolBspModelEntity gol_animated_entity:1 trail:1 gol_bsp_model_entity:1 particle_system:1 | - | - | 2 | - | - | -
+no | __14GolModelEntity | 8002475C | 0x80 | - | - | world:1 gol_animated_entity:1 track_obj_manager:1 trail:1 gol_bsp_model_entity:1 particle_system:1 | - | gol_oriented_entity | 3 | - | - | -
 no | getMatrix34Scaled__14GolModelEntityPf | 800247DC | 0xE0 | - | - | - | - | - | 0 | - | - | -
 no | func_800248BC | 800248BC | 0x10 | - | - | - | - | - | 0 | - | - | -
 no | func_800248CC | 800248CC | 0xC | - | - | - | - | - | 0 | - | - | -
@@ -39,8 +39,8 @@ no | isRotated__14GolModelEntity | 800248FC | 0xC | - | - | - | - | - | 0 | - | 
 no | func_80024908 | 80024908 | 0x14 | - | - | - | - | - | 0 | - | - | -
 no | func_8002491C | 8002491C | 0x10 | - | - | - | - | - | 0 | - | - | -
 no | func_8002492C | 8002492C | 0xC | - | - | - | - | - | 0 | - | - | -
-no | isSpinning__14GolModelEntity | 80024938 | 0x24 | - | - | - | - | - | 0 | - | - | 1: tu_24A30
-no | hasSpin__14GolModelEntity | 8002495C | 0x24 | - | - | - | - | - | 0 | - | - | 1: tu_24A30
+no | isSpinning__14GolModelEntity | 80024938 | 0x24 | - | - | - | - | - | 0 | - | - | 1: gol_model_entity
+no | hasSpin__14GolModelEntity | 8002495C | 0x24 | - | - | - | - | - | 0 | - | - | 1: gol_model_entity
 ro-no ro:align da:- | getLodForDistance__14GolModelEntityf | 80024980 | 0x34 | - | - | - | - | - | 0 | - | - | -
 no | setScale__14GolModelEntityf | 800249B4 | 0x14 | - | - | - | - | - | 1 | - | - | -
 no | getModelScale__14GolModelEntityl | 800249C8 | 0x20 | - | - | - | - | - | 0 | - | - | -

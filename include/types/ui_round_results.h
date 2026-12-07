@@ -1,7 +1,7 @@
 #ifndef UI_ROUND_RESULTS_H
 #define UI_ROUND_RESULTS_H
 
-// The vtable stays asm (INCLUDE_RODATA in tu_1049B0): this keeps the compiler from emitting it.
+// The vtable stays asm (INCLUDE_RODATA in ui_round_results): this keeps the compiler from emitting it.
 #pragma interface
 
 #include "common.h"
@@ -13,7 +13,7 @@ class ObjectNameTable;
 class UiCommandRegistry;
 class RouteMap;
 
-// tu_1049B0: the round's results screen (vtable D_8012C2B0, constructor func_8013EBE0, made by
+// ui_round_results: the round's results screen (vtable D_8012C2B0, constructor func_8013EBE0, made by
 // UiManager::makeResults). It runs the steps of gResultsStep (3: the houses hit on the
 // route map, "TRY AGAIN!".."PERFECT!", "YOU GOT %d OF %d", the secret code of the level
 // (gSecretCodes); 4: the round's other results ("NEW LEVEL!", "You've earned", the coins, the

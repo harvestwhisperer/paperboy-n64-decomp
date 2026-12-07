@@ -11,7 +11,7 @@ struct TrailEffectRecord_Item {
     /* 0x04 */ s32 unk4;
 };
 
-// tu_E4710: a record of type 0x70000 (effect TrailEffect): `unk20` names a resource of which
+// trail_effect_record: a record of type 0x70000 (effect TrailEffect): `unk20` names a resource of which
 // `count` handles load into list 5 of gEffectResources (EffectDatabase::loadTrail).
 struct TrailEffectRecord : EffectRecord {
     /* 0x20 */ char unk20[8];

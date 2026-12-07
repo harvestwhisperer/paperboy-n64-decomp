@@ -1,11 +1,11 @@
-# src/main/tu_4D0D0  us rom 4D0D0-4D364  vram 8004C4D0-8004C764  9 functions
+# src/main/sfx_set_table  us rom 4D0D0-4D364  vram 8004C4D0-8004C764  9 functions
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | allocateNames__11SfxSetTableUcUl | 8004C4D0 | 0x2C | - | - | tu_4ECE0:1 | - | tu_4CD90 | 0 | - | - | -
-no | setEffectName__11SfxSetTablePCcUcUsl | 8004C4FC | 0x34 | - | - | tu_4ECE0:1 | - | tu_4CD90 | 0 | - | - | -
-open ro:- da:- | freeAllNames__11SfxSetTable | 8004C530 | 0x60 | - | - | tu_4D370:1 | - | tu_4CD90 | 0 | - | - | -
-open ro:- da:- | findEffect__11SfxSetTablePCc | 8004C590 | 0x88 | - | - | tu_4E9C0:1 | - | tu_4CD90 | 0 | - | - | -
-no | loadSet__11SfxSetTablePCc | 8004C618 | 0x64 | - | - | tu_4D370:1 | - | tu_4BF70 tu_4CD90 | 0 | - | - | -
-no | unloadAll__11SfxSetTable | 8004C67C | 0x98 | - | - | tu_4D370:1 | - | tu_4CD90 | 0 | - | - | -
-no | activate__11SfxSetTable | 8004C714 | 0xC | - | - | tu_4D370:1 | - | - | 0 | - | - | 5: tu_462D0 tu_4C370 tu_4E3C0 tu_4E790 tu_885D0
-open ro:- da:- | _._11SfxSetTable | 8004C720 | 0x2C | - | - | tu_4D370:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
-no | __11SfxSetTable | 8004C74C | 0x18 | - | - | tu_4D370:1 | - | - | 0 | -; shared 1 | - | -
+START | allocateNames__11SfxSetTableUcUl | 8004C4D0 | 0x2C | - | - | smb_reader:1 | - | sfx_set | 0 | - | - | -
+no | setEffectName__11SfxSetTablePCcUcUsl | 8004C4FC | 0x34 | - | - | smb_reader:1 | - | sfx_set | 0 | - | - | -
+open ro:- da:- | freeAllNames__11SfxSetTable | 8004C530 | 0x60 | - | - | sfx_player:1 | - | sfx_set | 0 | - | - | -
+open ro:- da:- | findEffect__11SfxSetTablePCc | 8004C590 | 0x88 | - | - | spb_reader:1 | - | sfx_set | 0 | - | - | -
+no | loadSet__11SfxSetTablePCc | 8004C618 | 0x64 | - | - | sfx_player:1 | - | heap_pool_global sfx_set | 0 | - | - | -
+no | unloadAll__11SfxSetTable | 8004C67C | 0x98 | - | - | sfx_player:1 | - | sfx_set | 0 | - | - | -
+no | activate__11SfxSetTable | 8004C714 | 0xC | - | - | sfx_player:1 | - | - | 0 | - | - | 5: save_file_system music_player sfx_bank_list sfx_registry game_state
+open ro:- da:- | _._11SfxSetTable | 8004C720 | 0x2C | - | - | sfx_player:1 | - | heap_pool_global | 0 | -; shared 1 | - | -
+no | __11SfxSetTable | 8004C74C | 0x18 | - | - | sfx_player:1 | - | - | 0 | -; shared 1 | - | -

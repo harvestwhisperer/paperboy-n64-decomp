@@ -1,12 +1,12 @@
-# src/seg2/tu_92FD0  us rom 92FD0-932BC  vram 800CABF0-800CAEDC  9 functions
+# src/seg2/level_db  us rom 92FD0-932BC  vram 800CABF0-800CAEDC  9 functions
 # rodata: 1 labels 800B47B0-800B47D0
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | clearStrings__7LevelDb | 800CABF0 | 0xA0 | - | - | tu_94AA0:1 tu_96EA0:1 tu_98090:1 | - | _op_vdel | 0 | - | - | -
+START | clearStrings__7LevelDb | 800CABF0 | 0xA0 | - | - | level_table:1 world_level_db:1 ui_level_db:1 | - | _op_vdel | 0 | - | - | -
 open ro:- da:- | func_800CAC90 | 800CAC90 | 0x4C | - | - | - | - | _op_vnew libc string | 0 | - | - | -
-no | func_800CACDC | 800CACDC | 0x4C | - | - | tu_8BA90:1 | - | _op_vnew libc string | 0 | - | - | -
-no | func_800CAD28 | 800CAD28 | 0x4C | - | - | tu_8BA90:1 | - | _op_vnew libc string | 0 | - | - | -
-no | func_800CAD74 | 800CAD74 | 0x4C | - | - | tu_8BA90:1 | - | _op_vnew libc string | 0 | - | - | -
-open ro:- da:- | func_800CADC0 | 800CADC0 | 0x4C | - | - | tu_8BA90:1 | - | _op_vnew libc string | 0 | - | - | -
-no | func_800CAE0C | 800CAE0C | 0x4C | - | - | tu_8BA90:1 | - | _op_vnew libc string | 0 | - | - | -
-no | _._7LevelDb | 800CAE58 | 0x30 | - | - | tu_94AA0:1 tu_96EA0:1 tu_98090:1 | - | tu_4BF70 | 1 | - | - | -
-no | __7LevelDb | 800CAE88 | 0x54 | - | - | tu_94AA0:1 tu_96EA0:1 tu_98090:1 | - | - | 1 | - | - | -
+no | func_800CACDC | 800CACDC | 0x4C | - | - | ldb_reader:1 | - | _op_vnew libc string | 0 | - | - | -
+no | func_800CAD28 | 800CAD28 | 0x4C | - | - | ldb_reader:1 | - | _op_vnew libc string | 0 | - | - | -
+no | func_800CAD74 | 800CAD74 | 0x4C | - | - | ldb_reader:1 | - | _op_vnew libc string | 0 | - | - | -
+open ro:- da:- | func_800CADC0 | 800CADC0 | 0x4C | - | - | ldb_reader:1 | - | _op_vnew libc string | 0 | - | - | -
+no | func_800CAE0C | 800CAE0C | 0x4C | - | - | ldb_reader:1 | - | _op_vnew libc string | 0 | - | - | -
+no | _._7LevelDb | 800CAE58 | 0x30 | - | - | level_table:1 world_level_db:1 ui_level_db:1 | - | heap_pool_global | 1 | - | - | -
+no | __7LevelDb | 800CAE88 | 0x54 | - | - | level_table:1 world_level_db:1 ui_level_db:1 | - | - | 1 | - | - | -

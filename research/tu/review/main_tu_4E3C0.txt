@@ -1,9 +1,9 @@
-# src/main/tu_4E3C0  us rom 4E3C0-4E764  vram 8004D7C0-8004DB64  7 functions
+# src/main/sfx_bank_list  us rom 4E3C0-4E764  vram 8004D7C0-8004DB64  7 functions
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | get__11SfxBankListPCc | 8004D7C0 | 0x148 | - | - | tu_4DF80:1 | - | _op_vdel _op_vnew string tu_4BF70 tu_4DF80 tu_4EE50 tu_DD50 | 0 | - | - | -
-no | load__11SfxBankListPCc | 8004D908 | 0xE4 | - | - | - | - | _op_vdel _op_vnew string tu_4BF70 tu_4DF80 tu_4EE50 | 0 | - | - | -
+START | get__11SfxBankListPCc | 8004D7C0 | 0x148 | - | - | sfx_handle:1 | - | _op_vdel _op_vnew string heap_pool_global sfx_handle srb_reader name_utils | 0 | - | - | -
+no | load__11SfxBankListPCc | 8004D908 | 0xE4 | - | - | - | - | _op_vdel _op_vnew string heap_pool_global sfx_handle srb_reader | 0 | - | - | -
 no | grow__11SfxBankList | 8004D9EC | 0x7C | - | - | - | - | _op_vdel _op_vnew string | 0 | - | - | -
-no | releaseAll__11SfxBankList | 8004DA68 | 0xA4 | - | - | tu_4D370:1 | - | _op_vdel tu_4DF80 | 0 | - | - | -
-no | activate__11SfxBankList | 8004DB0C | 0xC | - | - | tu_4D370:1 | - | - | 0 | - | - | 5: tu_462D0 tu_4C370 tu_4D0D0 tu_4E790 tu_885D0
-no | _._11SfxBankList | 8004DB18 | 0x2C | - | - | tu_4D370:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
-no | __11SfxBankList | 8004DB44 | 0x20 | - | - | tu_4D370:1 | - | - | 0 | -; shared 1 | - | -
+no | releaseAll__11SfxBankList | 8004DA68 | 0xA4 | - | - | sfx_player:1 | - | _op_vdel sfx_handle | 0 | - | - | -
+no | activate__11SfxBankList | 8004DB0C | 0xC | - | - | sfx_player:1 | - | - | 0 | - | - | 5: save_file_system music_player sfx_set_table sfx_registry game_state
+no | _._11SfxBankList | 8004DB18 | 0x2C | - | - | sfx_player:1 | - | heap_pool_global | 0 | -; shared 1 | - | -
+no | __11SfxBankList | 8004DB44 | 0x20 | - | - | sfx_player:1 | - | - | 0 | -; shared 1 | - | -

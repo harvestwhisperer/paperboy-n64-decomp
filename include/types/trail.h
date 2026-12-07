@@ -26,9 +26,9 @@ struct TrailParams {
     /* 0x50 */ f32 unk50;
 };
 
-// tu_E0240: a trail (a ribbon of strips) drawn with a model built at run time: its points are
+// trail: a trail (a ribbon of strips) drawn with a model built at run time: its points are
 // written into the model's vertex array and its strips into the command list as the owner
-// moves (Unk_800CAA20::unk3C of the type-0x70000 effects; built by tu_90C10).
+// moves (Unk_800CAA20::unk3C of the type-0x70000 effects; built by track_obj_manager).
 struct Trail {
     /* 0x000 */ N64Platform* platform;
     /* 0x004 */ N64Model* model;

@@ -1,8 +1,8 @@
-# src/main/tu_11890  us rom 11890-11B38  vram 80010C90-80010F38  5 functions
+# src/main/cmb_model_part_data  us rom 11890-11B38  vram 80010C90-80010F38  5 functions
 # rodata: 3 labels 80000EB0-80000EE0
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | read__16CmbModelPartDataP13GolFileParser | 80010C90 | 0x1E4 | - | - | tu_11B40:1 | - | tu_46B40 | 2 | - | - | -
-no | setPos__16CmbModelPartDataPf | 80010E74 | 0x1C | - | - | tu_11B40:1 tu_90C10:1 tu_C2F00:1 | - | - | 0 | - | - | -
-ro-no ro:align da:- | getPos__16CmbModelPartDataPf | 80010E90 | 0x1C | - | - | tu_11B40:2 tu_1F7F0:2 tu_8FDA0:1 tu_90C10:1 tu_C2F00:1 | - | - | 0 | - | - | -
-no | wrapValue__16CmbModelPartDataf | 80010EAC | 0x44 | - | - | tu_1F7F0:2 | - | - | 0 | - | - | -
-ro-no ro:align da:- | __16CmbModelPartData | 80010EF0 | 0x48 | - | - | tu_11B40:1 | - | - | 1 | - | - | -
+START | read__16CmbModelPartDataP13GolFileParser | 80010C90 | 0x1E4 | - | - | gol_animation_table:1 | - | gol_file_parser | 2 | - | - | -
+no | setPos__16CmbModelPartDataPf | 80010E74 | 0x1C | - | - | gol_animation_table:1 track_obj_manager:1 scripted_object:1 | - | - | 0 | - | - | -
+ro-no ro:align da:- | getPos__16CmbModelPartDataPf | 80010E90 | 0x1C | - | - | gol_animation_table:2 gol_animated_entity:2 track_obj:1 track_obj_manager:1 scripted_object:1 | - | - | 0 | - | - | -
+no | wrapValue__16CmbModelPartDataf | 80010EAC | 0x44 | - | - | gol_animated_entity:2 | - | - | 0 | - | - | -
+ro-no ro:align da:- | __16CmbModelPartData | 80010EF0 | 0x48 | - | - | gol_animation_table:1 | - | - | 1 | - | - | -

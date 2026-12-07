@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-// tu_B31D0: one compiled script of an `.OBB` file (tu_8D9F0's compiler fills it): a token
+// script_cache: one compiled script of an `.OBB` file (obb_loader's compiler fills it): a token
 // (0x27: none), two bytes and a byte-code buffer of `size` bytes. Element of the script arrays
 // of ScriptCache's nodes.
 struct CompiledScript {

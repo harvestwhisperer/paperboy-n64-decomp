@@ -28,10 +28,10 @@ class CinemaEffect;
 class GolMovieSet;
 class ScreenFadePool;
 
-// A scene (tu_F5C80): the elements of a ".ceb" file (binary; else a text file): `.emb` sets
-// (tu_FD0A0) with their tu_10FA40 resources, ".srf" string tables, fonts, image sets, sound
-// banks, seven kinds of tu_F5430 scene elements found by name, and twelve kinds of effects that
-// switch elements by name. The cinema (tu_88A80) plays its movies with one; the scene's listener
+// A scene (cinema_scene): the elements of a ".ceb" file (binary; else a text file): `.emb` sets
+// (particle_effect_set) with their material_anim resources, ".srf" string tables, fonts, image sets, sound
+// banks, seven kinds of cinema_element scene elements found by name, and twelve kinds of effects that
+// switch elements by name. The cinema (cinema_state) plays its movies with one; the scene's listener
 // hears its sounds.
 class CinemaScene : public MovieListener {
   public:
@@ -170,7 +170,7 @@ class CinemaScene : public MovieListener {
     void loadEmbSets(s32 binary);
     s32 fileExists(const char* name, const char* ext);
 
-    // inline accessors (emitted at the end of tu_F5C80)
+    // inline accessors (emitted at the end of cinema_scene)
     u32 getTextCount();
     void setStringTable0(GolStringTable* table);
     GolStringTable* getStringTable0();

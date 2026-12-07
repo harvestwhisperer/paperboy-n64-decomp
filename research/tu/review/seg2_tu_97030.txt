@@ -1,42 +1,42 @@
-# src/seg2/tu_97030  us rom 97030-98084  vram 800CEC50-800CFCA4  38 functions
+# src/seg2/round_clock  us rom 97030-98084  vram 800CEC50-800CFCA4  38 functions
 # rodata: 8 labels 800B4980-800B49B0
 # data: 7 labels 801274D0-80127530
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | reset__10RoundClock | 800CEC50 | 0x100 | - | - | tu_86D20:1 | freeEvent__10RoundClockP10TimedEvent | tu_94AA0 | 1 | -; shared 2 | - | -
-ro-no ro:align da:- | endRound__10RoundClock | 800CED50 | 0x1AC | - | update__10RoundClockUl | tu_8EB0:1 | onRoundEnd__10RoundClock func_800CF644 | tu_94AA0 tu_BE2F0 tu_CA860 | 0 | -; shared 4 | - | -
-no | update__10RoundClockUl | 800CEEFC | 0x294 | - | - | tu_85BC0:1 | endRound__10RoundClock warnLastSeconds__10RoundClock warnThirtySeconds__10RoundClock fireDueEvents__10RoundClockUl endSlowTime__10RoundClock | tu_94AA0 | 2 | -; shared 2 | - | -
-ro-no ro:align da:- | updateFrameRate__10RoundClock | 800CF190 | 0x140 | - | - | tu_85BC0:1 | - | _udivdi3 gettime | 4 | gFrameTimeIndex gLastFrameTime gFrameTimes | - | -
-ro-no ro:align da:order | reschedule__10RoundClockP10TimedEventl | 800CF2D0 | 0x194 | - | - | tu_C2F00:2 | unqueue__10RoundClockP10TimedEvent cancel__10RoundClockP10TimedEvent | - | 0 | - | - | -
+START | reset__10RoundClock | 800CEC50 | 0x100 | - | - | game_session:1 | freeEvent__10RoundClockP10TimedEvent | level_table | 1 | -; shared 2 | - | -
+ro-no ro:align da:- | endRound__10RoundClock | 800CED50 | 0x1AC | - | update__10RoundClockUl | game_sub_context:1 | onRoundEnd__10RoundClock func_800CF644 | level_table route player | 0 | -; shared 4 | - | -
+no | update__10RoundClockUl | 800CEEFC | 0x294 | - | - | game_session_frame:1 | endRound__10RoundClock warnLastSeconds__10RoundClock warnThirtySeconds__10RoundClock fireDueEvents__10RoundClockUl endSlowTime__10RoundClock | level_table | 2 | -; shared 2 | - | -
+ro-no ro:align da:- | updateFrameRate__10RoundClock | 800CF190 | 0x140 | - | - | game_session_frame:1 | - | _udivdi3 gettime | 4 | gFrameTimeIndex gLastFrameTime gFrameTimes | - | -
+ro-no ro:align da:order | reschedule__10RoundClockP10TimedEventl | 800CF2D0 | 0x194 | - | - | scripted_object:2 | unqueue__10RoundClockP10TimedEvent cancel__10RoundClockP10TimedEvent | - | 0 | - | - | -
 no | SpanTimer_Now | 800CF464 | 0x20 | - | SpanTimer_End SpanTimer_Start | - | - | gettime | 0 | - | - | -
 no | SpanTimer_Invalidate | 800CF484 | 0x10 | - | - | - | - | - | 0 | gSpanTimerCount | - | -
 no | SpanTimer_GetMean | 800CF494 | 0x2C | - | - | - | - | - | 0 | gSpanTimerTotal gSpanTimerCount | - | -
 ro-no ro:align da:shared gSpanTimerTotal | SpanTimer_End | 800CF4C0 | 0x50 | - | - | - | SpanTimer_Now | - | 0 | gSpanTimerTotal gSpanTimerCurrent gSpanTimerCount | - | -
 ro-no ro:align da:shared gSpanTimerTotal | SpanTimer_Start | 800CF510 | 0x2C | - | - | - | SpanTimer_Now | - | 0 | gSpanTimerCurrent | - | -
 no | SpanTimer_Reset | 800CF53C | 0x1C | - | - | - | - | - | 0 | gSpanTimerTotal gSpanTimerCurrent gSpanTimerCount | - | -
-no | addSecondsWhileRunning__10RoundClockl | 800CF558 | 0x60 | - | - | tu_C2F00:1 tu_CA860:2 | - | - | 0 | -; shared 1 | - | -
+no | addSecondsWhileRunning__10RoundClockl | 800CF558 | 0x60 | - | - | scripted_object:1 player:2 | - | - | 0 | -; shared 1 | - | -
 no | onRoundEnd__10RoundClock | 800CF5B8 | 0x8 | - | endRound__10RoundClock | - | - | - | 0 | - | - | -
 ro-no ro:align da:- | func_800CF5C0 | 800CF5C0 | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | warnLastSeconds__10RoundClock | 800CF5C8 | 0x34 | - | update__10RoundClockUl | - | - | - | 0 | -; shared 1 | - | -
 no | func_800CF5FC | 800CF5FC | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | warnThirtySeconds__10RoundClock | 800CF604 | 0x34 | - | update__10RoundClockUl | - | - | - | 0 | -; shared 1 | - | -
 no | stop__10RoundClock | 800CF638 | 0xC | - | - | - | - | - | 0 | - | - | -
-no | func_800CF644 | 800CF644 | 0xC4 | - | endRound__10RoundClock | tu_87F00:1 | - | tu_984C0 tu_98F50 tu_9D0B0 tu_B38C0 tu_BA380 | 0 | -; shared 4 | - | -
-no | release__10RoundClock | 800CF708 | 0x8 | - | - | tu_86D20:1 | - | - | 0 | - | - | -
+no | func_800CF644 | 800CF644 | 0xC4 | - | endRound__10RoundClock | game_session_clock:1 | - | camera_driver chase_camera input_router object_table game_object_manager | 0 | -; shared 4 | - | -
+no | release__10RoundClock | 800CF708 | 0x8 | - | - | game_session:1 | - | - | 0 | - | - | -
 ro-no ro:align da:- | unqueue__10RoundClockP10TimedEvent | 800CF710 | 0x68 | - | reschedule__10RoundClockP10TimedEventl cancel__10RoundClockP10TimedEvent | - | - | - | 0 | - | - | -
-no | fireDueEvents__10RoundClockUl | 800CF778 | 0xD8 | - | update__10RoundClockUl | - | - | tu_C2F00 | 0 | - | - | -
-ro-no ro:align da:- | cancel__10RoundClockP10TimedEvent | 800CF850 | 0x58 | - | reschedule__10RoundClockP10TimedEventl queue__10RoundClockP10TimedEvent | tu_C2F00:1 | unqueue__10RoundClockP10TimedEvent | - | 0 | - | - | -
+no | fireDueEvents__10RoundClockUl | 800CF778 | 0xD8 | - | update__10RoundClockUl | - | - | scripted_object | 0 | - | - | -
+ro-no ro:align da:- | cancel__10RoundClockP10TimedEvent | 800CF850 | 0x58 | - | reschedule__10RoundClockP10TimedEventl queue__10RoundClockP10TimedEvent | scripted_object:1 | unqueue__10RoundClockP10TimedEvent | - | 0 | - | - | -
 no | findEvent__10RoundClockl | 800CF8A8 | 0x34 | - | - | - | - | - | 0 | - | - | -
-no | queue__10RoundClockP10TimedEvent | 800CF8DC | 0xD4 | - | - | tu_C2F00:1 | cancel__10RoundClockP10TimedEvent | - | 0 | - | - | -
+no | queue__10RoundClockP10TimedEvent | 800CF8DC | 0xD4 | - | - | scripted_object:1 | cancel__10RoundClockP10TimedEvent | - | 0 | - | - | -
 ro-no ro:align da:- | allocEvent__10RoundClock | 800CF9B0 | 0x1C | - | - | - | - | - | 0 | - | - | -
 no | freeEvent__10RoundClockP10TimedEvent | 800CF9CC | 0x1C | - | reset__10RoundClock | - | - | - | 0 | - | - | -
-no | endSlowTime__10RoundClock | 800CF9E8 | 0x2C | - | update__10RoundClockUl | - | - | tu_B38C0 | 0 | -; shared 1 | - | -
-no | startSlowTime__10RoundClockUl | 800CFA14 | 0x38 | - | - | tu_CA860:1 | - | tu_B38C0 | 0 | -; shared 1 | - | -
-no | addSeconds__10RoundClockl | 800CFA4C | 0x20 | - | - | tu_BD9A0:2 | - | - | 0 | - | - | -
-no | addSubscriberTime__10RoundClock | 800CFA6C | 0x78 | - | - | tu_86D20:1 | - | tu_BE2F0 | 0 | -; shared 3 | - | -
-no | setPaused__10RoundClockl | 800CFAE4 | 0x58 | - | - | tu_85BC0:3 tu_88A80:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 tu_A2C70:1 tu_B2220:4 tu_CA860:3 | - | tu_9D0B0 | 0 | -; shared 2 | - | -
-no | isPaused__10RoundClock | 800CFB3C | 0x14 | - | - | tu_85BC0:1 tu_98F50:2 tu_9E530:1 tu_B2220:1 tu_C2F00:1 tu_CA860:18 | - | - | 0 | -; shared 1 | - | -
-ro-no ro:align da:- | _._10RoundClock | 800CFB50 | 0x50 | - | - | tu_86D20:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
-ro-no ro:align da:- | __10RoundClock | 800CFBA0 | 0x84 | - | - | tu_86D20:1 | - | - | 1 | -; shared 1 | - | -
-no | copy__10TimedEventP10TimedEvent | 800CFC24 | 0x34 | - | - | tu_C2F00:1 | - | - | 0 | - | - | -
-no | _._10TimedEvent | 800CFC58 | 0x24 | - | - | tu_B38C0:1 tu_C2F00:1 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
-no | __10TimedEvent | 800CFC7C | 0x28 | - | - | tu_B38C0:1 tu_C2F00:1 | - | - | 0 | - | - | -
+no | endSlowTime__10RoundClock | 800CF9E8 | 0x2C | - | update__10RoundClockUl | - | - | object_table | 0 | -; shared 1 | - | -
+no | startSlowTime__10RoundClockUl | 800CFA14 | 0x38 | - | - | player:1 | - | object_table | 0 | -; shared 1 | - | -
+no | addSeconds__10RoundClockl | 800CFA4C | 0x20 | - | - | house_events:2 | - | - | 0 | - | - | -
+no | addSubscriberTime__10RoundClock | 800CFA6C | 0x78 | - | - | game_session:1 | - | route | 0 | -; shared 3 | - | -
+no | setPaused__10RoundClockl | 800CFAE4 | 0x58 | - | - | game_session_frame:3 cinema_state:1 pregame_state:1 front_end_state:1 memcard_state:1 paper_state:1 ui_manager:1 tutorial:4 player:3 | - | input_router | 0 | -; shared 2 | - | -
+no | isPaused__10RoundClock | 800CFB3C | 0x14 | - | - | game_session_frame:1 chase_camera:2 player_input:1 tutorial:1 scripted_object:1 player:18 | - | - | 0 | -; shared 1 | - | -
+ro-no ro:align da:- | _._10RoundClock | 800CFB50 | 0x50 | - | - | game_session:1 | - | heap_pool_global | 0 | -; shared 1 | - | -
+ro-no ro:align da:- | __10RoundClock | 800CFBA0 | 0x84 | - | - | game_session:1 | - | - | 1 | -; shared 1 | - | -
+no | copy__10TimedEventP10TimedEvent | 800CFC24 | 0x34 | - | - | scripted_object:1 | - | - | 0 | - | - | -
+no | _._10TimedEvent | 800CFC58 | 0x24 | - | - | object_table:1 scripted_object:1 | - | heap_pool_global | 0 | - | - | 29: sfx_voice sfx_set sfx_handle track_obj level_record demo_recording
+no | __10TimedEvent | 800CFC7C | 0x28 | - | - | object_table:1 scripted_object:1 | - | - | 0 | - | - | -

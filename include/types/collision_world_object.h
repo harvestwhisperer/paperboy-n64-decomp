@@ -4,7 +4,7 @@
 #include "common.h"
 #include "types/world_object.h"
 
-// A world object of one track object (tu_E0080), not drawn; links each material to its gGroundTable entry.
+// A world object of one track object (collision_world_object), not drawn; links each material to its gGroundTable entry.
 class CollisionWorldObject : public WorldObject {
   public:
     CollisionWorldObject();

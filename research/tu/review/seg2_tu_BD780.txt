@@ -1,13 +1,13 @@
-# src/seg2/tu_BD780  us rom BD780-BD99C  vram 800F53A0-800F55BC  9 functions
+# src/seg2/billboard_object  us rom BD780-BD99C  vram 800F53A0-800F55BC  9 functions
 # rodata: 2 labels 800B88D0-800B8AC0
-# table _vt.15BillboardObject (tu_BD780, 60 ptrs): _._15BillboardObject release__15BillboardObject advance__15BillboardObjectl getOrientation__15BillboardObjectP5Vec3fT1 turnTo__15BillboardObjectP5Vec3fT1 moveTo__15BillboardObjectP5Vec3fl reset__15BillboardObject getBillboardPos__15BillboardObjectP5Vec3f  + elsewhere tu_BFF50:16 tu_C2F00:17 tu_EA5D0:19
+# table _vt.15BillboardObject (billboard_object, 60 ptrs): _._15BillboardObject release__15BillboardObject advance__15BillboardObjectl getOrientation__15BillboardObjectP5Vec3fT1 turnTo__15BillboardObjectP5Vec3fT1 moveTo__15BillboardObjectP5Vec3fl reset__15BillboardObject getBillboardPos__15BillboardObjectP5Vec3f  + elsewhere game_object:16 scripted_object:17 gol_world_entity:19
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | moveTo__15BillboardObjectP5Vec3fl | 800F53A0 | 0x94 | - | - | tbl:_vt.15BillboardObject | - | tu_BFF50 tu_EA5D0 | 0 | - | - | -
-no | getBillboardPos__15BillboardObjectP5Vec3f | 800F5434 | 0x40 | - | - | tbl:_vt.15BillboardObject | - | tu_EA5D0 | 0 | - | - | -
-no | turnTo__15BillboardObjectP5Vec3fT1 | 800F5474 | 0x44 | - | - | tbl:_vt.15BillboardObject | - | tu_E2C0 | 0 | - | - | -
+START | moveTo__15BillboardObjectP5Vec3fl | 800F53A0 | 0x94 | - | - | tbl:_vt.15BillboardObject | - | game_object gol_world_entity | 0 | - | - | -
+no | getBillboardPos__15BillboardObjectP5Vec3f | 800F5434 | 0x40 | - | - | tbl:_vt.15BillboardObject | - | gol_world_entity | 0 | - | - | -
+no | turnTo__15BillboardObjectP5Vec3fT1 | 800F5474 | 0x44 | - | - | tbl:_vt.15BillboardObject | - | math | 0 | - | - | -
 no | getOrientation__15BillboardObjectP5Vec3fT1 | 800F54B8 | 0x38 | - | - | tbl:_vt.15BillboardObject | - | - | 0 | - | - | -
-ro-no ro:shared _vt.15BillboardObject da:- | _._15BillboardObject | 800F54F0 | 0x24 | - | - | tbl:_vt.15BillboardObject | - | tu_C2F00 | 1 | - | - | -
-no | __15BillboardObject | 800F5514 | 0x54 | - | - | - | - | tu_C2F00 | 2 | - | - | -
-no | release__15BillboardObject | 800F5568 | 0x1C | - | - | tbl:_vt.15BillboardObject | - | tu_C2F00 | 0 | - | - | 11: tu_984C0 tu_AFA30 tu_C2E50 tu_CA340 tu_CA5E0 tu_CA700
-no | advance__15BillboardObjectl | 800F5584 | 0x1C | - | - | tbl:_vt.15BillboardObject | - | tu_C2F00 | 0 | - | - | 8: tu_AFA30 tu_C2E50 tu_CA5E0 tu_CA700 tu_CA7B0 tu_D01A0
-ro-no ro:shared _vt.15BillboardObject da:- | reset__15BillboardObject | 800F55A0 | 0x1C | - | - | tbl:_vt.15BillboardObject | - | tu_C2F00 | 0 | - | - | 6: tu_C2E50 tu_CA700 tu_CA7B0 tu_CFE20 tu_D01A0 tu_D03F0
+ro-no ro:shared _vt.15BillboardObject da:- | _._15BillboardObject | 800F54F0 | 0x24 | - | - | tbl:_vt.15BillboardObject | - | scripted_object | 1 | - | - | -
+no | __15BillboardObject | 800F5514 | 0x54 | - | - | - | - | scripted_object | 2 | - | - | -
+no | release__15BillboardObject | 800F5568 | 0x1C | - | - | tbl:_vt.15BillboardObject | - | scripted_object | 0 | - | - | 11: camera_driver ui_element tu_C2E50 pulsing_object tu_CA5E0 tu_CA700
+no | advance__15BillboardObjectl | 800F5584 | 0x1C | - | - | tbl:_vt.15BillboardObject | - | scripted_object | 0 | - | - | 8: ui_element tu_C2E50 tu_CA5E0 tu_CA700 tu_CA7B0 tu_D01A0
+ro-no ro:shared _vt.15BillboardObject da:- | reset__15BillboardObject | 800F55A0 | 0x1C | - | - | tbl:_vt.15BillboardObject | - | scripted_object | 0 | - | - | 6: tu_C2E50 tu_CA700 tu_CA7B0 collectable tu_D01A0 tu_D03F0

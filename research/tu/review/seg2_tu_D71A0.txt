@@ -1,12 +1,12 @@
-# src/seg2/tu_D71A0  us rom D71A0-D7A68  vram 8010EDC0-8010F688  8 functions
+# src/seg2/strict_path_motion  us rom D71A0-D7A68  vram 8010EDC0-8010F688  8 functions
 # rodata: 7 labels 800BB880-800BB8E0
-# table _vt.16StrictPathMotion (tu_D71A0, 6 ptrs): begin__16StrictPathMotion update__16StrictPathMotionl reverse__16StrictPathMotion reset__16StrictPathMotion  + elsewhere tu_D0710:2
+# table _vt.16StrictPathMotion (strict_path_motion, 6 ptrs): begin__16StrictPathMotion update__16StrictPathMotionl reverse__16StrictPathMotion reset__16StrictPathMotion  + elsewhere motion_state:2
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | update__16StrictPathMotionl | 8010EDC0 | 0x6DC | - | - | tbl:_vt.16StrictPathMotion | - | sqrtf tu_C2F00 tu_D9920 tu_E2C0 | 6 | - | - | -
-no | jumpToNode__16StrictPathMotionUl | 8010F49C | 0x60 | - | - | tu_C2F00:1 | - | tu_D9920 | 0 | - | - | -
+START | update__16StrictPathMotionl | 8010EDC0 | 0x6DC | - | - | tbl:_vt.16StrictPathMotion | - | sqrtf scripted_object path math | 6 | - | - | -
+no | jumpToNode__16StrictPathMotionUl | 8010F49C | 0x60 | - | - | scripted_object:1 | - | path | 0 | - | - | -
 no | reverse__16StrictPathMotion | 8010F4FC | 0x10 | - | - | tbl:_vt.16StrictPathMotion | - | - | 0 | - | - | -
-no | _._16StrictPathMotion | 8010F50C | 0x24 | - | - | - | - | tu_D0710 | 1 | - | - | -
-ro-no ro:shared _vt.16StrictPathMotion da:- | __16StrictPathMotion | 8010F530 | 0x70 | - | - | tu_D5370:1 | - | tu_D0710 | 1 | - | - | -
+no | _._16StrictPathMotion | 8010F50C | 0x24 | - | - | - | - | motion_state | 1 | - | - | -
+ro-no ro:shared _vt.16StrictPathMotion da:- | __16StrictPathMotion | 8010F530 | 0x70 | - | - | motion_state_factory:1 | - | motion_state | 1 | - | - | -
 ro-no ro:shared _vt.16StrictPathMotion da:- | reset__16StrictPathMotion | 8010F5A0 | 0x18 | - | - | tbl:_vt.16StrictPathMotion | - | - | 0 | - | - | -
-no | begin__16StrictPathMotion | 8010F5B8 | 0xC8 | - | - | tbl:_vt.16StrictPathMotion | - | tu_BFF50 tu_C2F00 tu_D9920 | 0 | - | - | -
+no | begin__16StrictPathMotion | 8010F5B8 | 0xC8 | - | - | tbl:_vt.16StrictPathMotion | - | game_object scripted_object path | 0 | - | - | -
 open ro:- da:- | setPath__16StrictPathMotionP4Path | 8010F680 | 0x8 | - | - | - | - | - | 0 | - | - | -

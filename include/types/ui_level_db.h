@@ -4,9 +4,9 @@
 #include "common.h"
 #include "types/level_db.h"
 
-// tu_98090: a level section (LevelDb) the six game states build (constructor) and load
+// ui_level_db: a level section (LevelDb) the six game states build (constructor) and load
 // (load) from a script in a named directory, then from the hazard's own `<TYPE>.LDB`;
-// its one instance is D_80127530. unk48 is gUiManager (tu_A2C70) when loaded.
+// its one instance is D_80127530. unk48 is gUiManager (ui_manager) when loaded.
 class UiLevelDb : public LevelDb {
   public:
     /* 0x48 */ void* unk48;

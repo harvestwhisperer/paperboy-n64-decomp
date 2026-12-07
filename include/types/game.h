@@ -26,7 +26,7 @@ struct LevelHighScore {
 };
 SIZE_ASSERT(LevelHighScore, 0x18);
 
-// One of the 0x1C entries of GameSubContext::unk98 (tu_932C0).
+// One of the 0x1C entries of GameSubContext::unk98 (level_record).
 class LevelRecord {
   public:
     /* 0x000 */ s32 unk0;
@@ -62,7 +62,7 @@ class LevelRecord {
 SIZE_ASSERT(LevelRecord, 0x144);
 
 
-// The save image tu_AC440 writes to and reads from the Controller Pak file "PBOY.1": the
+// The save image pak_save_menu writes to and reads from the Controller Pak file "PBOY.1": the
 // options, the high scores and the progress of the routes; 12345 at the end marks it valid.
 struct PakSaveMenu_Save {
     /* 0x000 */ u8 pad0[0xB08];
@@ -73,7 +73,7 @@ SIZE_ASSERT(PakSaveMenu_Save, 0xB0C);
 class PakManager;
 class PakFileSystem;
 
-// tu_AC440: the Controller Pak menus' saving and loading (constructor __11PakSaveMenu, one
+// pak_save_menu: the Controller Pak menus' saving and loading (constructor __11PakSaveMenu, one
 // instance gPakSaveMenu, GameSubContext::unkA0): finds the first controller with a pak, saves the
 // game to "PBOY.1" or loads it, and picks the screen (UiManager::showScreenById) that tells
 // the player how it went.
@@ -124,7 +124,7 @@ class PakSaveMenu {
 };
 SIZE_ASSERT(PakSaveMenu, 0xC24);
 
-// tu_93B60: the game's working directory (its one instance is gDirectoryStack): a path, pushed and
+// directory_stack: the game's working directory (its one instance is gDirectoryStack): a path, pushed and
 // popped one component at a time, each change copied to GolStream's current directory.
 class DirectoryStack {
   public:
@@ -140,7 +140,7 @@ class DirectoryStack {
 };
 SIZE_ASSERT(DirectoryStack, 0x100);
 
-// tu_A80B0: the round's map of the route (one instance, gRouteMap; GameSubContext::unkAC):
+// route_map: the round's map of the route (one instance, gRouteMap; GameSubContext::unkAC):
 // the subscribers' houses (`houses`, from gRoute or the "HVhers3" object), their states,
 // the objects that mark them (`markers`), the house nearest the player (`nearest`), and the map
 // screen's projection (`width`/`height`, `originX`/`originY`).

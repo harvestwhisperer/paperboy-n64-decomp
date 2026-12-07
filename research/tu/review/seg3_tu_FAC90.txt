@@ -1,16 +1,16 @@
-# src/seg3/tu_FAC90  us rom FAC90-FB4A8  vram 80132960-80133178  12 functions
+# src/seg3/cinema_positional_sound  us rom FAC90-FB4A8  vram 80132960-80133178  12 functions
 # rodata: 6 labels 80129C80-80129CF0
-# table _vt.21CinemaPositionalSound (tu_FAC90, 7 ptrs): _._21CinemaPositionalSound begin__21CinemaPositionalSound startAt__21CinemaPositionalSoundP5Vec3fN21 attachEntity__21CinemaPositionalSoundP14GolWorldEntity attachJointed__21CinemaPositionalSoundP14GolModelEntity stop__21CinemaPositionalSound  + elsewhere tu_F5430:1
+# table _vt.21CinemaPositionalSound (cinema_positional_sound, 7 ptrs): _._21CinemaPositionalSound begin__21CinemaPositionalSound startAt__21CinemaPositionalSoundP5Vec3fN21 attachEntity__21CinemaPositionalSoundP14GolWorldEntity attachJointed__21CinemaPositionalSoundP14GolModelEntity stop__21CinemaPositionalSound  + elsewhere cinema_element:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | parsePositional__21CinemaPositionalSoundP13GolFileParserP11CinemaScene | 80132960 | 0x190 | - | - | tu_F5C80:1 | resetPositional__21CinemaPositionalSound | tu_46B40 tu_F5430 tu_FA860 | 1 | - | - | -
+START | parsePositional__21CinemaPositionalSoundP13GolFileParserP11CinemaScene | 80132960 | 0x190 | - | - | cinema_scene:1 | resetPositional__21CinemaPositionalSound | gol_file_parser cinema_element cinema_sound | 1 | - | - | -
 ro-no ro:align da:- | startAt__21CinemaPositionalSoundP5Vec3fN21 | 80132AF0 | 0x140 | - | - | tbl:_vt.21CinemaPositionalSound | - | - | 0 | - | - | -
-ro-no ro:shared _vt.21CinemaPositionalSound da:- | updatePositional__21CinemaPositionalSound | 80132C30 | 0x138 | - | - | tu_F5C80:1 | - | tu_F5430 | 0 | - | - | -
+ro-no ro:shared _vt.21CinemaPositionalSound da:- | updatePositional__21CinemaPositionalSound | 80132C30 | 0x138 | - | - | cinema_scene:1 | - | cinema_element | 0 | - | - | -
 no | stop__21CinemaPositionalSound | 80132D68 | 0x58 | - | - | tbl:_vt.21CinemaPositionalSound | - | - | 0 | - | - | -
 ro-no ro:shared _vt.21CinemaPositionalSound da:- | attachJointed__21CinemaPositionalSoundP14GolModelEntity | 80132DC0 | 0x4C | - | - | tbl:_vt.21CinemaPositionalSound | - | - | 0 | - | - | -
 no | attachEntity__21CinemaPositionalSoundP14GolWorldEntity | 80132E0C | 0x44 | - | - | tbl:_vt.21CinemaPositionalSound | - | - | 0 | - | - | -
 ro-no ro:shared _vt.21CinemaPositionalSound da:- | startSourceAt__21CinemaPositionalSoundP5Vec3f | 80132E50 | 0x108 | - | begin__21CinemaPositionalSound | - | - | - | 0 | - | - | -
-no | begin__21CinemaPositionalSound | 80132F58 | 0x110 | - | - | tbl:_vt.21CinemaPositionalSound | startSourceAt__21CinemaPositionalSoundP5Vec3f | tu_F5430 | 0 | - | - | -
-no | resetPositional__21CinemaPositionalSound | 80133068 | 0x5C | - | parsePositional__21CinemaPositionalSoundP13GolFileParserP11CinemaScene | - | - | tu_F5430 tu_FA860 | 2 | - | - | -
-no | initPositional__21CinemaPositionalSound | 801330C4 | 0x5C | - | __21CinemaPositionalSound | - | - | tu_F5430 tu_FA860 | 2 | - | - | -
-ro-no ro:shared _vt.21CinemaPositionalSound da:- | __21CinemaPositionalSound | 80133120 | 0x3C | - | - | tu_F5C80:1 | initPositional__21CinemaPositionalSound | tu_FA860 | 1 | - | - | -
-no | _._21CinemaPositionalSound | 8013315C | 0x1C | - | - | tbl:_vt.21CinemaPositionalSound | - | tu_F5430 | 0 | - | - | 4: tu_FA220 tu_FA860 tu_FB9B0 tu_FBD10
+no | begin__21CinemaPositionalSound | 80132F58 | 0x110 | - | - | tbl:_vt.21CinemaPositionalSound | startSourceAt__21CinemaPositionalSoundP5Vec3f | cinema_element | 0 | - | - | -
+no | resetPositional__21CinemaPositionalSound | 80133068 | 0x5C | - | parsePositional__21CinemaPositionalSoundP13GolFileParserP11CinemaScene | - | - | cinema_element cinema_sound | 2 | - | - | -
+no | initPositional__21CinemaPositionalSound | 801330C4 | 0x5C | - | __21CinemaPositionalSound | - | - | cinema_element cinema_sound | 2 | - | - | -
+ro-no ro:shared _vt.21CinemaPositionalSound da:- | __21CinemaPositionalSound | 80133120 | 0x3C | - | - | cinema_scene:1 | initPositional__21CinemaPositionalSound | cinema_sound | 1 | - | - | -
+no | _._21CinemaPositionalSound | 8013315C | 0x1C | - | - | tbl:_vt.21CinemaPositionalSound | - | cinema_element | 0 | - | - | 4: cinema_particles cinema_sound cinema_fade cinema_color_ramp

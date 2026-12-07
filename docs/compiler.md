@@ -63,11 +63,11 @@ only by splat's boundaries in `pal`, a junk tail word and a split made by a junk
   (`no ~X() member function declared`). The atlas uses this to keep placeholder names for
   unnamed methods (`atlas/README.md`).
 - A vtable is `_vt.<class>` in `.rodata`, 8-byte aligned: an empty first entry, then one
-  `{delta, index; function}` entry per virtual in declaration order (`tu_D260`: twelve empty
+  `{delta, index; function}` entry per virtual in declaration order (`game_component`: twelve empty
   virtuals, laid out in reverse ROM order). It is emitted with the class's first non-inline
   virtual. A class whose virtuals are all inline or defined elsewhere gets a local copy of its
   vtable, plus local copies of its inline virtuals (an implicit destructor), in each TU that
-  constructs one (confirmed in `tu_D2C0`: `D_80000AE0` and `func_8000CB14` are the compiler's
+  constructs one (confirmed in `gol_app`: `D_80000AE0` and `func_8000CB14` are the compiler's
   `_vt.12Unk_80000AE0` and `_._12Unk_80000AE0`; the "inline tail" copies in many TUs).
 - `#pragma interface` / `#pragma implementation "foo.h"` decide which TU owns a header's vtables
   and inline bodies (paperboy-n64 uses them for three headers). They are scoped by the line
@@ -84,7 +84,7 @@ only by splat's boundaries in `pal`, a junk tail word and a split made by a junk
   (`func_80049DA0__12Unk_800051A0`) or get real names; until then they stay `INCLUDE_ASM`. The
   atlas keeps the placeholder identifier (`getManager`): renaming it rewrites the identifier too.
   `#pragma interface` in the header plus `#pragma implementation` in the TU is the way out
-  where a header's accessors must be labelled (`gol_model_base.h`, `tu_23450`).
+  where a header's accessors must be labelled (`gol_model_base.h`, `gol_model_base`).
 - The key function is the first virtual, in declaration order, not declared inline; the vtable
   is emitted only in the TU that defines it.
 - A class with only pure virtuals, or one whose derived class adds none, has no key function:
@@ -102,12 +102,12 @@ only by splat's boundaries in `pal`, a junk tail word and a split made by a junk
 - Literal order: string literals are emitted when the function using them is parsed, so an
   inline function's literals come where it is defined, not where its body is output; jump
   tables are emitted with their function's body, after its literals. A string the ROM places
-  after a later function's literal can't be reproduced as a literal (`tu_21F80`). `__assert("")`'s
+  after a later function's literal can't be reproduced as a literal (`gol_model_material_table`). `__assert("")`'s
   empty string is the zero word at the start of several TUs' `.rodata`; as the last literal it
   ends mid-word, followed by linker junk (`RODATA_JUNK`).
 - A vtable that the ROM places before the float literals: write every body from the first
-  literal user onward `inline`, in reverse ROM order, after an ordinary prefix (`tu_EA5D0`,
-  `tu_2B9C0`); `#pragma interface`/`implementation` does not move the vtable.
+  literal user onward `inline`, in reverse ROM order, after an ordinary prefix (`gol_world_entity`,
+  `gol_transform`); `#pragma interface`/`implementation` does not move the vtable.
 - libultra's `PR/gu.h` has no C++ guard: include it inside `extern "C"` (`include/ultra_gu.h`),
   or `sqrtf` gets C++ linkage and is not the inline `sqrt.s` the ROM has. Same for `PR/sched.h`.
 - A comparator passed to libc `qsort` from C++ must return `int`, not `s32` (`long`).
@@ -182,26 +182,26 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   the range (`func_800483BC`, `func_80048694`).
 - Once a callee is defined before its callers (as reverse inline order requires), the compiler
   inlines it one level by itself; paperboy-n64 sometimes wrote that level out by hand
-  (`tu_2B9C0`: `vfunc1`, `updateWorldScaled__12GolTransformf` around the recursive `updateFromParent__12GolTransformP12GolTransform`).
+  (`gol_transform`: `vfunc1`, `updateWorldScaled__12GolTransformf` around the recursive `updateFromParent__12GolTransformP12GolTransform`).
 - Float literals (`li.s`) are pooled by the assembler where the function stands in the `.s`, so
-  a body deferred after the vtable has its literals after the vtable (`tu_3D640`, `tu_40790`).
+  a body deferred after the vtable has its literals after the vtable (`sound_source`, `mus_sound_voice`).
 - `#pragma interface` with no `#pragma implementation` keeps the compiler from emitting a vtable
   even when its key function is defined in the TU: the vtable can stay `INCLUDE_RODATA` while
-  every body is ordinary, in ROM order, and a parked body keeps its place (`tu_3D640`,
-  `tu_3F580`, `tu_40790`). A body deferred after the vtable can't be parked otherwise.
+  every body is ordinary, in ROM order, and a parked body keeps its place (`sound_source`,
+  `mus_sound_source`, `mus_sound_voice`). A body deferred after the vtable can't be parked otherwise.
 - Out-of-class `inline` definitions with asm labels are emitted after the vtable, in reverse
   order of definition, when the vtable is emitted (another virtual defined non-inline, or
-  `#pragma implementation`); with neither, nothing is emitted (`tu_3D370`, `tu_3EE50`).
+  `#pragma implementation`); with neither, nothing is emitted (`sound_system_base`, `mus_song`).
 - Vtables, the compiler's local copies included (`_vt.12Unk_80000AE0`), come out in reverse
-  order of class definition: include order decides it (`tu_3EE50` includes its class first).
+  order of class definition: include order decides it (`mus_song` includes its class first).
 - A loop whose body calls an inline function stays unrotated (test at the top, `j` back);
   `while (1) { if (cur == NULL) break; ... }` does the same without one. Plain `for`/`while`
-  loops are rotated (`bnez` at the bottom) (`tu_3F820`, `tu_3D370`).
+  loops are rotated (`bnez` at the bottom) (`mus_sound_bank`, `sound_system_base`).
 - Fields of a local object read through an inline accessor's `this` load from a register
   (`lw 0x10($s0)`), not `$sp` (`file.fileSize` via `sizeOf(&file)`); `pool->heaps[id]` through
-  a pointer parameter sums `id * 24 + 0xC` before adding the base (`tu_3DE40`, `tu_3F820`).
+  a pointer parameter sums `id * 24 + 0xC` before adding the base (`mus_audio_driver`, `mus_sound_bank`).
 - A call on a local object through an inline helper's pointer is virtual (`jalr`): the ROM's
-  string-token reads (`nextString`, `tu_4ECE0`); `expectToken(6)` through an inline
+  string-token reads (`nextString`, `smb_reader`); `expectToken(6)` through an inline
   `expectCloseBrace` re-materialises the parser address after a loop.
 - `memcpy(ext, ".ptr", 4); ext[4] = '\0';` gives `swl/swr` + `sb $zero`; `strcpy` loads the
   terminator (`lb`) (`MusSoundBank::vfunc1`).
@@ -255,7 +255,7 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   in an unused inline helper does not count (`sRenderModeTable`, used only by `emitMaterial__16N64RenderContextP11GolMaterialPP3Gfx`).
 - Width/height `u16` fields used in gbi macros with unsigned arithmetic (`srl`, `sltiu`, `divu`,
   unsigned int-to-float) and reloaded at every use came from inline accessors returning `u32`
-  (`Surface_width`/`Surface_height` in `tu_318E0`); a `(u32)` cast on the field folds away.
+  (`Surface_width`/`Surface_height` in `n64_render_context`); a `(u32)` cast on the field folds away.
 - `flags |= a; flags &= ~b;` keeps `flags` in one register; `flags = (flags | a) & ~b` uses a
   temporary (`emitMaterial__16N64RenderContextP11GolMaterialPP3Gfx`). `(u32)this->flags >> 2` gives `srl` on an `s32` field.
 - `a == 6 && b == 1` on adjacent `u8` fields becomes one `lhu`/`xori`; the ROM's byte loads came
@@ -299,7 +299,7 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - A `static const char x[] = "."` becomes a string literal (`$LC`), placed where first used. A
   `const char x[1] = { 0 }` defined after the functions (extern in the header) lands after
   every literal, with `RODATA_JUNK` after it; a static or `""`-initialised one does not
-  (`tu_DD50`: `"."` before `gEmptyName`).
+  (`name_utils`: `"."` before `gEmptyName`).
 - Products later scaled by one factor: write `x * y * t` in each local; `xy = x * y; ...;
   xy *= t` schedules the multiplies differently (`mat4_from_axis_angle`, `vec3_rotate_axis_angle`).
 - A float literal duplicated in the ROM pool (two copies of 1.0, 1/3) means an inlined helper:
@@ -319,14 +319,14 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   no destructor: else its destructor stores the base vtable, `PakManager`).
 - An in-class inline constructor/destructor of a class is inlined into derived constructors in
   other TUs; the ROM calls `__13PakFileSystem`: such bodies belong `inline` in the class's own
-  `.cpp`, not in its header (`tu_49D50`).
-- `.lcomm`/`.comm` objects of 16 bytes or more are 16-aligned by ASN64 (`tu_109C0`'s statics);
+  `.cpp`, not in its header (`pak_manager`).
+- `.lcomm`/`.comm` objects of 16 bytes or more are 16-aligned by ASN64 (`boot`'s statics);
   `tools/modern-asn64` does so now.
 - `#pragma implementation` emits a non-polymorphic class's inline members too, in-class and
   out-of-class (without asm labels), after the ordinary functions in reverse order of
   definition, with their string literals where they are parsed: a ROM whose literals run
-  ahead of the functions' order (tu_E1810's "OBF"/"Master.EDB" before "FX") has such an
-  inline tail (probe in pass 3; `tu_E1810`, `tu_E3450`, `tu_E47D0`).
+  ahead of the functions' order (effect_master's "OBF"/"Master.EDB" before "FX") has such an
+  inline tail (probe in pass 3; `effect_master`, `effect_database`, `effect_resource_list`).
 - A store through a function's result before the value moves to a saved register
   (`sw $v1, 4($v0); addu $s2, $v0`), with the next field read after it, comes from a
   `static inline` wrapper that does the store and returns the pointer; written in place the
@@ -361,10 +361,10 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   gives the ROM's `addu $s1, $s0` copy made in a delay slot (`MemCardState_Leave`).
 - A string literal the ROM places at the head of a TU's `.rodata`, before an earlier function's
   float literals, comes from a `static inline` helper defined before those functions and
-  inlined into a later one (`tu_87F60`, "game.fdb").
+  inlined into a later one (`debug_text`, "game.fdb").
 - An `INCLUDE_RODATA` vtable stub after compiled `.rodata` that ends on a 4-byte boundary needs
-  an `.align 3` before it (the compiler emits that alignment for a vtable): `tu_89D80`,
-  `tu_94AA0`.
+  an `.align 3` before it (the compiler emits that alignment for a vtable): `front_end_state`,
+  `level_table`.
 - Open (seg2 game states' `vfunc3`): whether the address of a local `char[8]` used twice across a
   call is kept in a saved register or recomputed (`addiu $a0, $sp, 0x20` at each use) varies
   between TUs with the same source shape; none of block scopes, inline helpers, mid-function
@@ -380,12 +380,12 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   reduction makes the sum, and its stack slot comes after the compiler's own temporaries
   (`computeGrid__12TiledSurface`).
 - `#pragma interface` in a class's header lets its key function (here the destructor) be
-  ordinary C while the vtable stays an `INCLUDE_RODATA` (`N64Skeleton`, `tu_38440`).
+  ordinary C while the vtable stays an `INCLUDE_RODATA` (`N64Skeleton`, `n64_skeleton`).
 - 64-bit stores of pre-shifted index pairs (`*(u64*)gfx = (pair << 1) | ((u64)G_TRI2 << 56)`)
-  give the ROM's `sll`/`srl 31`/`or` with a `lui`/`addiu 0` constant pair (`tu_2F750`).
+  give the ROM's `sll`/`srl 31`/`or` with a `lui`/`addiu 0` constant pair (`n64_model`).
 - A `.rodata` piece that starts with another TU's vtable (the key function there) followed by
   the 16-aligned `""` of this TU means the cut is right after the vtable: the vtable is not a
-  local copy (`_vt.12N64Billboard`, `N64Billboard`, `tu_38BD0`/`tu_39890`).
+  local copy (`_vt.12N64Billboard`, `N64Billboard`, `n64_billboard`/`n64_platform`).
 - A local `char buf[N] = "literal";` copies the literal with `lwl`/`lwr`/`swl`/`swr` (a char
   array is byte-aligned); the ROM's aligned `lw`/`sw` block copy of exactly the literal's length
   comes from `char buf[N]; strcpy(buf, "literal");` (the builtin knows both alignments)
@@ -397,7 +397,7 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   ROM's vtable has `__pure_virtual` in a slot the base defines (`GolImgFileWriter`).
 - The compiler's local implicit destructor of a constructed class (`_._18GolTrackTextParser`) comes
   before the TU's deferred inline bodies only if those bodies are defined before the class's
-  header is included (`tu_E8FD0`; `tu_E7550` gets it from its header's include order).
+  header is included (`gol_image_database`; `gol_bounding_volume` gets it from its header's include order).
 - A Vec3f stored component by component with the first value still in a register and the
   other two reloaded from the stack is `dst.x = v.x; dst.y = v.y; dst.z = v.z;` after the local
   is computed; `dst = v` copies through integer registers (`spawn__14ParticleSystemP5Vec3fT1Ul`, `ParticleSystem`).
@@ -405,16 +405,16 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   the index (`freeAll__14ParticleSystem`).
 - A deleting destructor's atlas name can't be kept with an asm label; while the rename is
   pending, `__asm__(".globl func_X\n.set func_X, _._5Class\n")` keeps asm callers linking
-  (`tu_E8FD0`, to delete with the rename).
+  (`gol_image_database`, to delete with the rename).
 - A class that declares no virtual of its own but its (implicitly virtual) destructor gets its
   vtable emitted, global, in the TU that defines its constructor, even with the destructor
-  defined elsewhere (`tu_92F70`, `_vt.14DispatchEntity`).
+  defined elsewhere (`dispatch_entity`, `_vt.14DispatchEntity`).
 - Stores the ROM makes before an embedded member's constructor call are member initialisers
   (`: a(0), b(-1)`), not assignments in the body (`__11LevelRecord`).
 - `#pragma interface` in a header and `#pragma implementation` in the TU emit the header's
   inline members, global, at the end of `.text` in reverse definition order, while still
-  inlining them in the TU; non-polymorphic classes included (`tu_93480`, `tu_94390`,
-  `tu_96380`). A function emitted in place that is also inlined into earlier functions has its
+  inlining them in the TU; non-polymorphic classes included (`demo_recording`, `object_name_table`,
+  `long_name_table`). A function emitted in place that is also inlined into earlier functions has its
   body twice in the source: a `static inline` helper and the function (`insertSorted__15ObjectNameTablePP20ObjectNameTable_PairP20ObjectNameTable_Pairl`).
 - A load the ROM repeats at loop entry and at the bottom of the body (bisection) is written
   before the loop and again at the end of the body; cross-jumping merges them
@@ -438,14 +438,14 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   taken by address (`framesDiffer__13DemoRecordingll`).
 - `switch (getKind__8TrackObj())` through an inline accessor (`return flags & 0x1FF0000;`) keeps the
   value in a second register for the later case tests (`addu $a2, $v1, $zero`);
-  `switch (flags & 0x1FF0000)` or a local does not (`TrackObj::getPos`, `tu_8FDA0`).
+  `switch (flags & 0x1FF0000)` or a local does not (`TrackObj::getPos`, `track_obj`).
 - Inline members defined in the `.cpp` after their first caller are called (`jal`), not
   inlined, and `#pragma implementation` emits them at the end of the TU in reverse order of
   definition; in-class bodies come after those, in declaration order. Place the inline block
-  between the callers that call them and the ones that inline them (`tu_8FDA0`).
+  between the callers that call them and the ones that inline them (`track_obj`).
 - `if (binary) f(path, name, "TDB"); else f(path, name, "TDF");` gives the ROM's arms that set
   the arguments and join at one `jal`; `f(path, name, binary ? "TDB" : "TDF")` loads the
-  string into a register first (`tu_90C10`, every resource loader).
+  string into a register first (`track_obj_manager`, every resource loader).
 - `strcpy(buf, "GAMEDATA\\TRACKS\\")` is expanded inline as an aligned `lw`/`sw` copy of the
   literal; `char buf[0x50] = "..."` copies with `lwl`/`lwr` and zero-fills the rest
   (`enterTrackDir__15TrackObjManager`).
@@ -460,19 +460,19 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   `if (f()) return 1;` form does not (`AnimWorldObject::vfunc3`).
 - A literal shared by an `INCLUDE_ASM` function and a compiled one is emitted at the compiled
   one's place: keep the functions that share a literal on the same side of `NON_MATCHING`
-  (`tu_90C10`: the house set names of `loadHouseSets__15TrackObjManager` and `releaseHouseSets__15TrackObjManager`).
+  (`track_obj_manager`: the house set names of `loadHouseSets__15TrackObjManager` and `releaseHouseSets__15TrackObjManager`).
 - A destructor or constructor whose atlas row is still a placeholder can be compiled now:
   `asm(".globl func_X\n.set func_X, _._5Class")` gives the asm callers the old name (the
-  reverse of the pass-2 aliases), so the class's vtable compiles too (`tu_DBDA0`, `tu_DE960`).
+  reverse of the pass-2 aliases), so the class's vtable compiles too (`visual`, `world_object`).
 - Static initialisation: defining a global with a constructor makes cc1pln64 emit
   `_GLOBAL_.D.<global>` before `_GLOBAL_.I.<global>`, after the TU's ordinary functions, with
   every `-O2` flag combination tried (`-g`, `-fno-default-inline`, `#pragma interface`/
   `implementation`, statics, class statics). The ROM has the constructor first in every pair
-  (`tu_8260`, `tu_D730`, `tu_18120`, `tu_1AA60`); only `-O3`/`-finline-functions` gives I before
-  D, and it emits the whole TU in reverse. A TU with only a constructor (`tu_4BF70`) compiles
+  (`game_main`, `n64_app`, `gol_font_base`, `tiled_surface`); only `-O3`/`-finline-functions` gives I before
+  D, and it emits the whole TU in reverse. A TU with only a constructor (`heap_pool_global`) compiles
   to the ROM's code under the name `_GLOBAL_.I.<global>`.
 - A `li.s` float literal goes into `.rodata` where its function stands (modern-asn64); the ROM
-  can have a later function's string before it (`tu_4C370`: "GAMEDATA" before
+  can have a later function's string before it (`music_player`: "GAMEDATA" before
   `setVolume__11MusicPlayerUc`'s 150.0f). Kept as an `INCLUDE_RODATA` stub.
 - An array indexed by a loaded value, `*((char*)table + offset)` with `s32 offset = i * 8`,
   keeps the ROM's `lw; sll` before the table's `lui`; `table[i]` hoists the `lui` into a branch
@@ -506,11 +506,11 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   too) at the end of `.text` in reverse order of definition, unreferenced ones included; free
   `inline` functions are never emitted that way (not in the .cpp, not declared in an interface
   header, not declared `inline` there). Their literals come out where they are parsed, which
-  orders `.rodata` ahead of the TU's ordinary functions (tu_B00E0's cheat functions; a whole-TU
+  orders `.rodata` ahead of the TU's ordinary functions (cheat_codes's cheat functions; a whole-TU
   build matched).
 - An inline function's string literals are emitted in every TU that parses its body, used or
   not: a widely included header with such a body explains the unused "NULL" at the head of many
-  TUs' `.rodata`; bodies with literals belong where only their TU sees them (tu_B00E0).
+  TUs' `.rodata`; bodies with literals belong where only their TU sees them (cheat_codes).
 - `strcpy(field, "TT1")` is expanded inline; the ROM's `jal strcpy` with a constant source came
   from a `static inline` setter taking the string as a parameter (`cheatObvious__10CheatCodesl`).
 - `p->field = f()` with `p` a global loads `p` after the call; the ROM's load into a saved
@@ -542,18 +542,18 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   type, not `u8` (`getAt__9TokenListl` from `isOnRamp__6Player`).
 - The vtable of a class whose methods are all overrides is emitted with the first virtual
   *declared* in the class: when that one is parked (`INCLUDE_ASM`), declare a compiled virtual
-  first (`PlayerInput::vfunc5`, tu_9E530).
+  first (`PlayerInput::vfunc5`, player_input).
 - A u16 parameter is re-truncated (`andi 0xFFFF`) by both the caller and a callee that passes it
   on; ids passed through raw are `s32` all the way, the `u16` conversion inside the last callee
-  (`SfxHandle::hasSound__9SfxHandlel`, tu_BFF50's sound virtuals).
+  (`SfxHandle::hasSound__9SfxHandlel`, game_object's sound virtuals).
 - `addiu $a0, $a0, 0x98` before testing a member object's field is a local pointer to the member
   (`SfxHandle* s = &sounds; if (s->bank != NULL) s->f();`); `sounds.bank` tests first
-  (tu_BFF50 vfunc45-51).
+  (game_object vfunc45-51).
 - Two locals' addresses the ROM keeps in saved registers from before the first call (`addiu $s1,
   $sp, 0x10` ahead of `getPos`) where one is used only twice: an explicit `Vec3f* p = &pos;`
   (`showDebugSphere__10GameObject`).
 - `(flags >> 16) & 1` on a `u32` field gives `lhu; andi 1`, `(flags >> 7) & 1` gives `lbu 3;
-  srl 7` (tu_BFF50's in-class accessors).
+  srl 7` (game_object's in-class accessors).
 - An in-class accessor `if (a) return x; return 0;` lays out differently out of line and inlined;
   `s32 r; if (a) r = x; else r = 0; return r;` matched both (`canPlaySounds`).
 - Locals declared in a loop body keep it top-tested even when only assigned there: declaring
@@ -565,15 +565,15 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - `char name[8] = "";` copies the `""` byte from `.rodata` and memsets the other 7.
 - A loop counter zeroed by the `for` initialiser lands in the delay slot of the call before
   the loop, as the ROM has; declared and zeroed earlier (`u32 i = 0;` at the top) it is
-  scheduled before the call's argument setup (tu_BD9A0 `deliver__5House`, `perfect__5Housef`).
+  scheduled before the call's argument setup (house_events `deliver__5House`, `perfect__5Housef`).
 - A method that ignores an argument the callee still gets (`handlesEvent__14ScriptedObjectlUc(key)` passes its own
   `$a1` on to `findTriggerScript__14ObjectBehaviorl` without setting it): the ROM's missing `li $a1` means the
-  argument is the caller's parameter, not a constant (tu_C2F00).
+  argument is the caller's parameter, not a constant (scripted_object).
 - Self tail recursion in a `void` function stays a `jal` here (with or without
   `return f(...)`); the ROM's jump back to the top (`j Str_CopyLower`, no frame) is not
-  reproduced yet (tu_BCFA0).
+  reproduced yet (object_desc_db).
 - In-class bodies of a non-polymorphic class under `#pragma implementation` came out in reverse
-  declaration order (tu_97030's event class, three bodies); defined `inline` out of class in the
+  declaration order (round_clock's event class, three bodies); defined `inline` out of class in the
   `.cpp` (before their first caller, so they are still inlined) they come out in reverse
   definition order, which `gen_c --check` also sees (`TimedEvent`).
 - A global the ROM loads before stores through `this` (which could alias it) is read into a
@@ -597,7 +597,7 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   $flag, $flag, $bit` (reusing the flag's zero) comes from `u32 bit = a & BIT; done = bit !=
   0;` (`testBackFlip__8Tutoriall`, `testForwardFlip__8Tutoriall`, `testSpin__8Tutoriall`).
 - A string literal of a `static inline` helper is emitted even when nothing calls the helper:
-  keep such helpers with their users on the same side of `NON_MATCHING` (tu_B1680, tu_AEDE0).
+  keep such helpers with their users on the same side of `NON_MATCHING` (ui_model_item, controller_pak_menu).
 - Identical string literals share one label: an inline tail function (emitted after the vtable)
   and its copy inlined into an earlier function, written as a `static inline` helper plus the
   ordinary function, put the literal at the helper's place, as the ROM has ("Free Pages %d",
@@ -611,27 +611,27 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   by one (`testPowerslide__8Tutorial`, `testAnySpin__8Tutorial`); if/else-if flags and `== 0x20` did not stop it.
 - `asm(".set _._12Base, func_X")` with `func_X` defined in another object lets compiled code call
   a base class's destructor still under its placeholder: the relocation goes to `func_X`
-  (`tu_984C0`, `_._14ScriptedObject`).
+  (`camera_driver`, `_._14ScriptedObject`).
 - `v->x = v->y = v->z = 0.0f;` in a `static inline` helper taking the member's address gives the
   ROM's zeroing order (z, y through a copied pointer, x later from `this`) in constructors
   (`CameraDriver`, `ChaseCamera`).
 - A `.rodata` vector several functions copy (`lw`/`sw` of three words from one label) is a shared
   constant: write `Vec3f v = D_X;` with `D_X` an extern stub; a local aggregate initialiser
-  gives each function its own copy (`tu_98F50`).
+  gives each function its own copy (`chase_camera`).
 - In-class inline members of a `#pragma interface` header that the TU's `#pragma
   implementation` emits are not seen by `gen_c --check`; define them `inline` out of class in
-  the TU, before their first user (`InputRouter_Port`, `tu_9D0B0`).
+  the TU, before their first user (`InputRouter_Port`, `input_router`).
 - A clamp the ROM writes as `lwc1 v; lwc1 max; c.lt.s max, v` is `if (v > max)`; `if (max < v)`
   loads `max` first (`updateSlope__11ChaseCamera`, `updateCamera__10FreeCamerall`).
 - A switch's case bodies are laid out in source order: the ROM order of the bodies gives the
   case order, with `case -1: break;` when the jump table starts one below the first case
-  (`tu_9E2B0`, `tu_9CD20`, `processEvents__11InputRouter`).
+  (`menu_input`, `camera_input`, `processEvents__11InputRouter`).
 - A destructor that destroys two subobjects with 2 and then frees itself (`flags & 1`) has them
   as members; a base's destructor is passed the caller's flags instead, a second base gets 0
-  (`CollisionManager`, tu_D9810).
+  (`CollisionManager`, collision_manager).
 - `.set alias, undefined_symbol` (a compiler name for another TU's asm function, e.g.
   `_._14ScriptedObject = _._14ScriptedObject`) resolves inside the one object only and is not exported:
-  repeat it in every TU that needs it (tu_D01A0 .. tu_D04A0).
+  repeat it in every TU that needs it (tu_D01A0 .. collide_object).
 - A message object built in a named local and passed by value to a global's method loads the
   global after the argument copy only when it is read through a `static inline` getter
   (`dispatcher()->send__17MessageDispatcherG15DispatchMessagel(msg, 1)`, `advance__11Collectablel`). An out-parameter scalar declared in
@@ -641,14 +641,14 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - A test of bit 16 of a `u32` flag word compiled as `lhu 0x94; andi 1` is `(flags >> 16) & 1`
   (the accessor `func_800FA9E0`); no `u16` view is needed (`begin__16StationaryMotion`).
 - A ROM vtable placed before the literals of the functions after it: either those functions are
-  an out-of-class `inline` tail emitted by `#pragma implementation` in reverse order (tu_D6680,
-  tu_D67B0, tu_D0BF0; a subclass constructor defined after the base's inline one inlines it), or,
+  an out-of-class `inline` tail emitted by `#pragma implementation` in reverse order (rising_motion,
+  rotating_motion, chase_motion; a subclass constructor defined after the base's inline one inlines it), or,
   when one of them stays asm, the vtable is kept as an `INCLUDE_RODATA` stub under `#pragma
-  interface` with `.set _vt.<class>, D_<vram>` (tu_D1840). The compiler otherwise emits the
+  interface` with `.set _vt.<class>, D_<vram>` (driving_motion). The compiler otherwise emits the
   vtable at the end of `.rodata`.
 - While the key function (the first declared non-inline virtual) is parked, declare another,
-  compiled virtual first so the vtable is still emitted (tu_D0A00, tu_D69F0, tu_D5D70); with no
-  compiled virtual left, keep the vtable stub and `.set _vt.<class>, D_<vram>` (tu_D7A70).
+  compiled virtual first so the vtable is still emitted (attached_motion, slide_motion, forward_motion); with no
+  compiled virtual left, keep the vtable stub and `.set _vt.<class>, D_<vram>` (wander_motion).
 - A jump table that starts one below the lowest real case has a `case N:` label sharing the
   default (`create__18MotionStateFactorylP14ScriptedObject`).
 - A virtual whose overriders store their argument as a pointer in one class and a float in
@@ -683,7 +683,7 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - A compiler-made local copy of a class's implicit destructor (`_._18GolTrackTextParser`, a leaf parser
   constructed with `new`) sits in the `#pragma implementation` inline tail by where the class's
   header is included: including it between two inline definitions puts the destructor between
-  their bodies; its vtable copy still comes before the TU's own vtable (`tu_10B520`).
+  their bodies; its vtable copy still comes before the TU's own vtable (`world`).
 - A lookup `if (table.entries) return find(name); return NULL;` lays the `NULL` out first; the
   ROM's call, `j` over a zero, came from `GolNameTable* names = &table; T* r; if
   (names->entries != NULL) r = find(name); else r = NULL; return r;` (`findCamera__5WorldPCc`).
@@ -711,7 +711,7 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - Two stores through a member pointer (`sound->minDist2 = ...; sound->maxDist2 = ...;`) reload
   the pointer from `this` after each store (no type-based aliasing); the ROM's single load came
   from a `static inline` helper taking the pointer (`setDistances(sound, min, max)`,
-  `setVelocity(sound, &vel)`, tu_FAC90).
+  `setVelocity(sound, &vel)`, cinema_positional_sound).
 - In a token-parsing loop, `u8field = parser->readFloat() * 256.0f;` lets loop.c hoist the 256.0f
   literal into `$f20` (saved, frame grows); `(s32)(f * 256.0f)` keeps the load in its case, as the
   ROM has (`parse__11EmitterDescP12MaterialAnimP15GolRenderDeviceP13GolFileParserP12GolNameTable`).
@@ -721,7 +721,7 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - A constructor declared with an asm label (`CinemaFade() asm("__10CinemaFade");`) compiles
   under its atlas name; with the vtable still an `INCLUDE_RODATA` stub under `#pragma interface`,
   `asm(".set _vt.10CinemaFade, _vt.10CinemaFade");` after the stub gives the vptr store its symbol
-  (seg3 tu_F5430..tu_FDB30). Destructors can't carry labels and stay parked.
+  (seg3 cinema_element..emitter_desc). Destructors can't carry labels and stay parked.
 - An if/else-if chain on a field the ROM keeps in two registers (`addu $a2, $v1` in the first
   branch's delay slot) reads it through a `static inline` getter (`eventKind(ev)`,
   `onModelEvent__12CinemaEffectP10MovieEvent`).
@@ -740,7 +740,7 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - A list walk whose ROM loop has the `link(next)` call at its top, the null test right after it
   and a redundant `bnez e` back at the bottom is `while (1) { if (e == NULL) break; ...; if (e !=
   NULL) e = e->next(); }`; the first element handled before the loop with `i = 0` and a loop
-  `while (1) { if (e == NULL) break; e = e->next(); if (e == NULL) break; ... }` (tu_102110).
+  `while (1) { if (e == NULL) break; e = e->next(); if (e == NULL) break; ... }` (ui_scroll_list).
 - A `switch` whose case bodies come out in the order of each body's last case label while its
   string literals come out in the order of their first: one body per case label in label order,
   the duplicates cross-jumped (`drawGoalAndTargets__12UiLevelIntro`, the units "SECONDS".."ALIENS").
@@ -760,10 +760,10 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - A derived class whose destructor is declared but defined in no TU still gets its vtable
   emitted where its other overrides are defined; `#pragma interface` in its header keeps the
   vtable an `INCLUDE_RODATA` stub (with `.globl _vt.X; .set _vt.X, D_<vram>` for compiled
-  constructors), while the destructor keeps its placeholder (tu_108210, tu_108580, tu_10B1B0).
-  A base whose destructor is its first virtual needs nothing (tu_108960).
+  constructors), while the destructor keeps its placeholder (movie_camera_event, movie_light_event, movie_placement_event).
+  A base whose destructor is its first virtual needs nothing (movie_event).
 - A zero word between a TU's last string and its vtable that nothing references is the
-  vtable's `.align 3`, not a second `""` (tu_1077B0, tu_10FA40).
+  vtable's `.align 3`, not a second `""` (movie_model_event, material_anim).
 - Flags updated in both arms of an `if`/`else` before a call (`flags = (flags & ~0xC) | 8;` /
   `flags &= ~0xC;`) keep the ROM's shared store ahead of the call; one store after the `if`
   through a local is scheduled into the call's delay slot (`advance__5Moviel`).

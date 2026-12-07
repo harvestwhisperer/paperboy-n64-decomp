@@ -1,10 +1,10 @@
-# src/seg2/tu_DFF10  us rom DFF10-E0074  vram 80117B30-80117C94  6 functions
+# src/seg2/billboard_world_object  us rom DFF10-E0074  vram 80117B30-80117C94  6 functions
 # rodata: 1 labels 800BC5E0-800BC640
-# table _vt.20BillboardWorldObject (tu_DFF10, 11 ptrs): release__20BillboardWorldObject update__20BillboardWorldObjectl draw__20BillboardWorldObject _._20BillboardWorldObject load__20BillboardWorldObjectP10ObjectDescUcl  + elsewhere tu_DBDA0:1 tu_DE960:5
+# table _vt.20BillboardWorldObject (billboard_world_object, 11 ptrs): release__20BillboardWorldObject update__20BillboardWorldObjectl draw__20BillboardWorldObject _._20BillboardWorldObject load__20BillboardWorldObjectP10ObjectDescUcl  + elsewhere visual:1 world_object:5
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | draw__20BillboardWorldObject | 80117B30 | 0x44 | - | - | tbl:_vt.20BillboardWorldObject | - | - | 0 | -; shared 1 | - | -
 no | update__20BillboardWorldObjectl | 80117B74 | 0x8 | - | - | tbl:_vt.20BillboardWorldObject | - | - | 0 | - | - | -
-no | release__20BillboardWorldObject | 80117B7C | 0x48 | - | - | tbl:_vt.20BillboardWorldObject | - | tu_90C10 tu_DE960 | 0 | -; shared 1 | - | 4: tu_DDCC0 tu_DDE30 tu_DE740 tu_E0080
-no | load__20BillboardWorldObjectP10ObjectDescUcl | 80117BC4 | 0x78 | - | - | tbl:_vt.20BillboardWorldObject | - | tu_90C10 tu_DE960 | 0 | -; shared 1 | - | -
-no | _._20BillboardWorldObject | 80117C3C | 0x24 | - | - | tbl:_vt.20BillboardWorldObject | - | tu_DE960 | 1 | - | - | -
-ro-no ro:shared _vt.20BillboardWorldObject da:- | __20BillboardWorldObject | 80117C60 | 0x34 | - | - | - | - | tu_DE960 | 1 | - | - | -
+no | release__20BillboardWorldObject | 80117B7C | 0x48 | - | - | tbl:_vt.20BillboardWorldObject | - | track_obj_manager world_object | 0 | -; shared 1 | - | 4: bsp_world_object hidden_world_object static_world_object collision_world_object
+no | load__20BillboardWorldObjectP10ObjectDescUcl | 80117BC4 | 0x78 | - | - | tbl:_vt.20BillboardWorldObject | - | track_obj_manager world_object | 0 | -; shared 1 | - | -
+no | _._20BillboardWorldObject | 80117C3C | 0x24 | - | - | tbl:_vt.20BillboardWorldObject | - | world_object | 1 | - | - | -
+ro-no ro:shared _vt.20BillboardWorldObject da:- | __20BillboardWorldObject | 80117C60 | 0x34 | - | - | - | - | world_object | 1 | - | - | -

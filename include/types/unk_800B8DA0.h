@@ -4,7 +4,7 @@
 #include "common.h"
 #include "types/scripted_object.h"
 
-// tu_C2E50: a subclass of tu_C2F00's game object that adds nothing: its three overrides only
+// tu_C2E50: a subclass of scripted_object's game object that adds nothing: its three overrides only
 // call the base's (vfunc24 release, vfunc26 advance, vfunc57).
 class Unk_800B8DA0 : public ScriptedObject {
   public:

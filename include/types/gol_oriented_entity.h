@@ -4,7 +4,7 @@
 #include "common.h"
 #include "types/gol_world_entity.h"
 #include "types/vector.h"
-#include "src/main/tu_E2C0.h"
+#include "src/main/math.h"
 
 struct GolOrientedEntity : public GolWorldEntity {
     /* 0x34 */ Mat3f rotation;

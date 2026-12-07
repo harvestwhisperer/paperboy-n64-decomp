@@ -1,7 +1,7 @@
 #ifndef CINEMA_FADE_H
 #define CINEMA_FADE_H
 
-// The vtable stays asm (INCLUDE_RODATA in tu_FB9B0) while the destructor waits for its name: this keeps the compiler from emitting it.
+// The vtable stays asm (INCLUDE_RODATA in cinema_fade) while the destructor waits for its name: this keeps the compiler from emitting it.
 #pragma interface
 
 #include "common.h"
@@ -15,7 +15,7 @@ class CinemaScene;
 class ScreenFadePool;
 class ScreenFade;
 
-// A fade scene element (tu_FB9B0): starting it starts a fade of the cinema player's fade pool
+// A fade scene element (cinema_fade): starting it starts a fade of the cinema player's fade pool
 // in `color` with the named material, `duration` ticks long; flag 1 fades in, flag 2 out.
 class CinemaFade : public CinemaElement {
   public:

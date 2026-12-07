@@ -20,8 +20,8 @@ SIZE_ASSERT(OrientedBox, 0x3C);
 // A world object made of up to two track objects (`objs`, one shown at a time: obj ==
 // objs[cur]), loaded from an object description (`desc`, variant `variant`). Two objects
 // collide when their bounding spheres and boxes meet; vfunc9 is the finer test of objects
-// with a BBB file. Subclasses (tu_DDCC0, tu_DDE30, tu_DE740, tu_DFF10, tu_E0080) load and draw
-// one kind of object each; tu_DDF60's factory makes them.
+// with a BBB file. Subclasses (bsp_world_object, hidden_world_object, static_world_object, billboard_world_object, collision_world_object) load and draw
+// one kind of object each; world_object_factory's factory makes them.
 class WorldObject : public Visual {
   public:
     /* 0x08 */ TrackObj* objs[2];

@@ -11,7 +11,7 @@ class GroupDef;
 struct ObjectDesc;
 struct ObjectRecord_Props;
 
-// tu_B8300: a record of the object list, what a game object (GameObject) is made from
+// object_record: a record of the object list, what a game object (GameObject) is made from
 // (GameObject::initFromRecord): its description and variant, its place, flags, the arrays it
 // copies and a properties block of a type-dependent size. Once the object exists (`instanced`),
 // the arrays and the place are the object's.

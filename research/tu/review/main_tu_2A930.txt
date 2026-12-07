@@ -1,23 +1,23 @@
-# src/main/tu_2A930  us rom 2A930-2B9B4  vram 80029D30-8002ADB4  19 functions
+# src/main/n64_camera  us rom 2A930-2B9B4  vram 80029D30-8002ADB4  19 functions
 # rodata: 18 labels 800027A0-80002850
 # data: 2 labels 80072BA0-80072BB0
-# table _vt.9N64Camera (tu_2A930, 11 ptrs): updateView__9N64Camera updateProjection__9N64Camera _._9N64Camera setViewport__9N64CameraP8Viewport setWindow__9N64CameraP12CameraWindow getViewMatrix__9N64CameraP5Mat4f getProjectionMatrix__9N64CameraP5Mat4f worldToView__9N64CameraPfT1 worldToScreen__9N64CameraPfT1 update__9N64Camera  + elsewhere tu_146D0:1
+# table _vt.9N64Camera (n64_camera, 11 ptrs): updateView__9N64Camera updateProjection__9N64Camera _._9N64Camera setViewport__9N64CameraP8Viewport setWindow__9N64CameraP12CameraWindow getViewMatrix__9N64CameraP5Mat4f getProjectionMatrix__9N64CameraP5Mat4f worldToView__9N64CameraPfT1 worldToScreen__9N64CameraPfT1 update__9N64Camera  + elsewhere gol_camera_base:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | update__9N64Camera | 80029D30 | 0x10C | - | - | tbl:_vt.9N64Camera | - | tu_E2C0 | 0 | - | - | -
-no | updateView__9N64Camera | 80029E3C | 0x198 | - | - | tbl:_vt.9N64Camera | - | tu_146D0 tu_2B9C0 | 1 | - | - | -
+START | update__9N64Camera | 80029D30 | 0x10C | - | - | tbl:_vt.9N64Camera | - | math | 0 | - | - | -
+no | updateView__9N64Camera | 80029E3C | 0x198 | - | - | tbl:_vt.9N64Camera | - | gol_camera_base gol_transform | 1 | - | - | -
 no | updateProjection__9N64Camera | 80029FD4 | 0x1F8 | - | - | tbl:_vt.9N64Camera | - | cosf sinf | 8 | - | - | -
 no | worldToScreen__9N64CameraPfT1 | 8002A1CC | 0x22C | - | - | tbl:_vt.9N64Camera | - | - | 2 | - | - | -
-no | getScaledViewProjMtx__9N64CameraP3MtxfPf | 8002A3F8 | 0x228 | - | - | tu_318E0:1 | - | - | 2 | - | - | -
+no | getScaledViewProjMtx__9N64CameraP3MtxfPf | 8002A3F8 | 0x228 | - | - | n64_render_context:1 | - | - | 2 | - | - | -
 ro-no ro:shared _vt.9N64Camera da:- | setWindow__9N64CameraP12CameraWindow | 8002A620 | 0x158 | - | - | tbl:_vt.9N64Camera | - | cosf sinf | 3 | gCameraMinWindowHeight; shared 1 | - | -
 no | worldToView__9N64CameraPfT1 | 8002A778 | 0x148 | - | - | tbl:_vt.9N64Camera | - | - | 0 | - | - | -
 ro-no ro:shared _vt.9N64Camera da:- | getProjectionMatrix__9N64CameraP5Mat4f | 8002A8C0 | 0x84 | - | - | tbl:_vt.9N64Camera | - | - | 0 | - | - | -
 no | getViewMatrix__9N64CameraP5Mat4f | 8002A944 | 0x84 | - | - | tbl:_vt.9N64Camera | - | - | 0 | - | - | -
-no | prepare__9N64Cameral | 8002A9C8 | 0x28 | - | - | tu_318E0:1 tu_3A950:1 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.9N64Camera da:- | setViewport__9N64CameraP8Viewport | 8002A9F0 | 0x108 | - | - | tbl:_vt.9N64Camera | - | tu_146D0 tu_E2C0 | 0 | - | - | -
+no | prepare__9N64Cameral | 8002A9C8 | 0x28 | - | - | n64_render_context:1 n64_offscreen_device:1 | - | - | 0 | - | - | -
+ro-no ro:shared _vt.9N64Camera da:- | setViewport__9N64CameraP8Viewport | 8002A9F0 | 0x108 | - | - | tbl:_vt.9N64Camera | - | gol_camera_base math | 0 | - | - | -
 no | updateVp__9N64Camera | 8002AAF8 | 0x88 | - | bindDevice__9N64CameraP15GolRenderDevice | - | - | - | 0 | - | - | -
-ro-no ro:shared _vt.9N64Camera da:- | bindDevice__9N64CameraP15GolRenderDevice | 8002AB80 | 0x80 | - | - | tu_318E0:2 tu_3A950:2 | updateVp__9N64Camera | - | 0 | - | - | -
-ro-no ro:shared _vt.9N64Camera da:- | _._9N64Camera | 8002AC00 | 0x60 | - | - | tbl:_vt.9N64Camera | - | tu_146D0 | 1 | - | - | -
-ro-no ro:shared _vt.9N64Camera da:- | __9N64Camera | 8002AC60 | 0x88 | - | - | tu_39890:1 tu_3C030:1 | - | libc tu_146D0 tu_2B9C0 | 1 | - | - | -
+ro-no ro:shared _vt.9N64Camera da:- | bindDevice__9N64CameraP15GolRenderDevice | 8002AB80 | 0x80 | - | - | n64_render_context:2 n64_offscreen_device:2 | updateVp__9N64Camera | - | 0 | - | - | -
+ro-no ro:shared _vt.9N64Camera da:- | _._9N64Camera | 8002AC00 | 0x60 | - | - | tbl:_vt.9N64Camera | - | gol_camera_base | 1 | - | - | -
+ro-no ro:shared _vt.9N64Camera da:- | __9N64Camera | 8002AC60 | 0x88 | - | - | n64_platform:1 n64_scene:1 | - | libc gol_camera_base gol_transform | 1 | - | - | -
 no | getVp__9N64Camera | 8002ACE8 | 0x8 | - | - | - | - | - | 0 | - | - | -
 ro-no ro:align da:- | getPerspNorm__9N64Camera | 8002ACF0 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | getViewProjMtx__9N64CameraP3Mtx | 8002ACFC | 0xB0 | - | - | - | - | - | 1 | - | - | -

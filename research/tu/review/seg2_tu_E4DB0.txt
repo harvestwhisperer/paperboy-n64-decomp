@@ -1,8 +1,8 @@
-# src/seg2/tu_E4DB0  us rom E4DB0-E4F74  vram 8011C9D0-8011CB94  6 functions
+# src/seg2/effect_resources  us rom E4DB0-E4F74  vram 8011C9D0-8011CB94  6 functions
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | update__15EffectResourcesPv | 8011C9D0 | 0x54 | - | - | tu_E1810:1 | - | tu_E47D0 | 0 | - | - | -
-no | beginLoad__15EffectResources | 8011CA24 | 0x8 | - | - | tu_E1810:1 | - | - | 0 | - | - | -
-no | clear__15EffectResources | 8011CA2C | 0x44 | - | - | tu_E1810:1 | - | tu_E47D0 | 0 | - | - | -
-open ro:- da:- | initKinds__15EffectResources | 8011CA70 | 0x48 | - | - | tu_E1810:1 | - | tu_E47D0 | 0 | - | - | -
-no | _._15EffectResources | 8011CAB8 | 0x78 | - | - | tu_E1810:1 | - | tu_4BF70 tu_E47D0 | 0 | -; shared 1 | - | -
-open ro:- da:- | __15EffectResources | 8011CB30 | 0x64 | - | - | tu_E1810:1 | - | tu_E47D0 | 0 | -; shared 1 | - | -
+START | update__15EffectResourcesPv | 8011C9D0 | 0x54 | - | - | effect_master:1 | - | effect_resource_list | 0 | - | - | -
+no | beginLoad__15EffectResources | 8011CA24 | 0x8 | - | - | effect_master:1 | - | - | 0 | - | - | -
+no | clear__15EffectResources | 8011CA2C | 0x44 | - | - | effect_master:1 | - | effect_resource_list | 0 | - | - | -
+open ro:- da:- | initKinds__15EffectResources | 8011CA70 | 0x48 | - | - | effect_master:1 | - | effect_resource_list | 0 | - | - | -
+no | _._15EffectResources | 8011CAB8 | 0x78 | - | - | effect_master:1 | - | heap_pool_global effect_resource_list | 0 | -; shared 1 | - | -
+open ro:- da:- | __15EffectResources | 8011CB30 | 0x64 | - | - | effect_master:1 | - | effect_resource_list | 0 | -; shared 1 | - | -

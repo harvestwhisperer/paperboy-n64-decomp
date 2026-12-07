@@ -1,39 +1,39 @@
-# src/seg3/tu_108B60  us rom 108B60-10A650  vram 80140830-80142320  34 functions
+# src/seg3/movie  us rom 108B60-10A650  vram 80140830-80142320  34 functions
 # rodata: 5 labels 8012C9A0-8012CA40
 # data: 1 labels 80148330-80148340
-# table _vt.17MovieAmbientEvent (tu_108B60, 6 ptrs): _._17MovieAmbientEvent update__17MovieAmbientEventl begin__17MovieAmbientEventP5MovieP13MovieListener stop__17MovieAmbientEventP5MovieP13MovieListener  + elsewhere tu_108960:2
+# table _vt.17MovieAmbientEvent (movie, 6 ptrs): _._17MovieAmbientEvent update__17MovieAmbientEventl begin__17MovieAmbientEventP5MovieP13MovieListener stop__17MovieAmbientEventP5MovieP13MovieListener  + elsewhere movie_event:2
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | read__17MovieAmbientEventP13GolFileParser | 80140830 | 0x1E4 | - | readAmbients__5MovieP13GolFileParser | - | - | libc tu_46B40 tu_E9740 | 1 | - | - | -
-no | update__17MovieAmbientEventl | 80140A14 | 0xA4 | - | - | tbl:_vt.17MovieAmbientEvent | removeAmbient__5MovieP11PackedColor setAmbient__5MovieP11PackedColor | tu_108960 | 0 | - | - | -
-no | stop__17MovieAmbientEventP5MovieP13MovieListener | 80140AB8 | 0x7C | - | - | tbl:_vt.17MovieAmbientEvent | removeAmbient__5MovieP11PackedColor | tu_108960 | 0 | - | - | -
-no | begin__17MovieAmbientEventP5MovieP13MovieListener | 80140B34 | 0x90 | - | - | tbl:_vt.17MovieAmbientEvent | setAmbient__5MovieP11PackedColor | tu_108960 | 0 | - | - | -
-no | _._17MovieAmbientEvent | 80140BC4 | 0x1C | - | - | tbl:_vt.17MovieAmbientEvent | - | tu_108960 | 0 | - | - | 2: tu_108210 tu_108580
-ro-no ro:shared _vt.17MovieAmbientEvent da:- | read__5MovieP11GolMovieSetP13GolFileParser | 80140BE0 | 0x414 | - | - | tu_10A650:1 | release__5Movie readLights__5MovieP13GolFileParser readAmbients__5MovieP13GolFileParser readPlacements__5MovieP13GolFileParser readModels__5MovieP13GolFileParser readCameras__5MovieP13GolFileParser | _op_vnew libc tu_108960 tu_46B40 tu_4BF70 | 2 | gMovieHeapId | - | -
+START | read__17MovieAmbientEventP13GolFileParser | 80140830 | 0x1E4 | - | readAmbients__5MovieP13GolFileParser | - | - | libc gol_file_parser gol_img_file_writer | 1 | - | - | -
+no | update__17MovieAmbientEventl | 80140A14 | 0xA4 | - | - | tbl:_vt.17MovieAmbientEvent | removeAmbient__5MovieP11PackedColor setAmbient__5MovieP11PackedColor | movie_event | 0 | - | - | -
+no | stop__17MovieAmbientEventP5MovieP13MovieListener | 80140AB8 | 0x7C | - | - | tbl:_vt.17MovieAmbientEvent | removeAmbient__5MovieP11PackedColor | movie_event | 0 | - | - | -
+no | begin__17MovieAmbientEventP5MovieP13MovieListener | 80140B34 | 0x90 | - | - | tbl:_vt.17MovieAmbientEvent | setAmbient__5MovieP11PackedColor | movie_event | 0 | - | - | -
+no | _._17MovieAmbientEvent | 80140BC4 | 0x1C | - | - | tbl:_vt.17MovieAmbientEvent | - | movie_event | 0 | - | - | 2: movie_camera_event movie_light_event
+ro-no ro:shared _vt.17MovieAmbientEvent da:- | read__5MovieP11GolMovieSetP13GolFileParser | 80140BE0 | 0x414 | - | - | movie_set:1 | release__5Movie readLights__5MovieP13GolFileParser readAmbients__5MovieP13GolFileParser readPlacements__5MovieP13GolFileParser readModels__5MovieP13GolFileParser readCameras__5MovieP13GolFileParser | _op_vnew libc movie_event gol_file_parser heap_pool_global | 2 | gMovieHeapId | - | -
 no | release__5Movie | 80140FF4 | 0x2C4 | - | read__5MovieP11GolMovieSetP13GolFileParser _._5Movie | - | - | _op_vdel libc | 0 | - | - | -
-no | advance__5Moviel | 801412B8 | 0x1CC | - | - | tu_88A80:1 | startStopEvents__5MovieUlUl unlinkEvent__5MovieP10MovieEvent updateEvents__5Moviel | - | 1 | - | - | -
-no | draw__5MovieP15GolRenderDeviceUl | 80141484 | 0x1B0 | - | - | tu_88A80:1 | - | - | 0 | - | - | -
+no | advance__5Moviel | 801412B8 | 0x1CC | - | - | cinema_state:1 | startStopEvents__5MovieUlUl unlinkEvent__5MovieP10MovieEvent updateEvents__5Moviel | - | 1 | - | - | -
+no | draw__5MovieP15GolRenderDeviceUl | 80141484 | 0x1B0 | - | - | cinema_state:1 | - | - | 0 | - | - | -
 no | startStopEvents__5MovieUlUl | 80141634 | 0x198 | - | advance__5Moviel | - | unlinkEvent__5MovieP10MovieEvent linkEvent__5MovieP10MovieEvent | - | 0 | - | - | -
-no | Movie_SetHeapId | 801417CC | 0xC | - | - | tu_885D0:1 | - | - | 0 | gMovieHeapId | - | -
+no | Movie_SetHeapId | 801417CC | 0xC | - | - | game_state:1 | - | - | 0 | gMovieHeapId | - | -
 no | getTopCamera__5Movie | 801417D8 | 0x28 | - | - | - | - | - | 0 | - | - | -
-ro-no ro:shared _vt.17MovieAmbientEvent da:shared gMovieHeapId | findModels__5Movie | 80141800 | 0x60 | - | - | tu_10A650:1 | - | tu_1077B0 | 0 | - | - | -
-ro-no ro:shared _vt.17MovieAmbientEvent da:shared gMovieHeapId | removeLight__5MovieP12Unk_801476D4 | 80141860 | 0x8C | - | addLight__5MovieP12Unk_801476D4 | tu_108580:2 | - | - | 0 | - | - | -
-no | addLight__5MovieP12Unk_801476D4 | 801418EC | 0x84 | - | - | tu_108580:2 | removeLight__5MovieP12Unk_801476D4 | - | 0 | - | - | -
+ro-no ro:shared _vt.17MovieAmbientEvent da:shared gMovieHeapId | findModels__5Movie | 80141800 | 0x60 | - | - | movie_set:1 | - | movie_model_event | 0 | - | - | -
+ro-no ro:shared _vt.17MovieAmbientEvent da:shared gMovieHeapId | removeLight__5MovieP12Unk_801476D4 | 80141860 | 0x8C | - | addLight__5MovieP12Unk_801476D4 | movie_light_event:2 | - | - | 0 | - | - | -
+no | addLight__5MovieP12Unk_801476D4 | 801418EC | 0x84 | - | - | movie_light_event:2 | removeLight__5MovieP12Unk_801476D4 | - | 0 | - | - | -
 ro-no ro:shared _vt.17MovieAmbientEvent da:shared gMovieHeapId | removeAmbient__5MovieP11PackedColor | 80141970 | 0x14 | - | update__17MovieAmbientEventl stop__17MovieAmbientEventP5MovieP13MovieListener | - | - | - | 0 | - | - | -
 no | setAmbient__5MovieP11PackedColor | 80141984 | 0x8 | - | update__17MovieAmbientEventl begin__17MovieAmbientEventP5MovieP13MovieListener | - | - | - | 0 | - | - | -
-no | removeCamera__5MovieP13GolCameraBase | 8014198C | 0x8C | - | - | tu_108210:1 | - | - | 0 | - | - | -
-no | pushCamera__5MovieP13GolCameraBase | 80141A18 | 0x54 | - | - | tu_108210:1 | - | - | 0 | - | - | -
+no | removeCamera__5MovieP13GolCameraBase | 8014198C | 0x8C | - | - | movie_camera_event:1 | - | - | 0 | - | - | -
+no | pushCamera__5MovieP13GolCameraBase | 80141A18 | 0x54 | - | - | movie_camera_event:1 | - | - | 0 | - | - | -
 no | unlinkEvent__5MovieP10MovieEvent | 80141A6C | 0x24 | - | advance__5Moviel startStopEvents__5MovieUlUl rewind__5Movie | - | - | - | 0 | - | - | -
 ro-no ro:shared _vt.17MovieAmbientEvent da:shared gMovieHeapId | linkEvent__5MovieP10MovieEvent | 80141A90 | 0x24 | - | startStopEvents__5MovieUlUl | - | - | - | 0 | - | - | -
 no | updateEvents__5Moviel | 80141AB4 | 0x54 | - | advance__5Moviel | - | - | - | 0 | - | - | -
 no | setViewport__5MovieP8Viewport | 80141B08 | 0x30 | - | - | - | - | - | 0 | - | - | -
-no | stop__5Movie | 80141B38 | 0x14 | - | - | tu_88A80:1 | - | - | 0 | - | - | -
-no | rewind__5Movie | 80141B4C | 0x80 | - | play__5Movie | tu_88A80:1 | unlinkEvent__5MovieP10MovieEvent | - | 0 | - | - | -
-no | play__5Movie | 80141BCC | 0x4C | - | - | tu_88A80:2 | rewind__5Movie | - | 0 | - | - | -
-no | readLights__5MovieP13GolFileParser | 80141C18 | 0x144 | - | read__5MovieP11GolMovieSetP13GolFileParser | - | - | _op_vnew tu_108580 tu_108960 tu_10F9E0 tu_46B40 tu_4BF70 | 2 | gMovieHeapId | - | -
-no | readAmbients__5MovieP13GolFileParser | 80141D5C | 0x144 | - | read__5MovieP11GolMovieSetP13GolFileParser | - | read__17MovieAmbientEventP13GolFileParser | _op_vnew tu_108960 tu_46B40 tu_4BF70 tu_E9740 | 2 | gMovieHeapId | - | -
-ro-no ro:shared D_8012C9E0 da:shared gMovieHeapId | readPlacements__5MovieP13GolFileParser | 80141EA0 | 0x114 | - | read__5MovieP11GolMovieSetP13GolFileParser | - | - | _op_vnew tu_10B1B0 tu_46B40 tu_4BF70 | 1 | gMovieHeapId | - | -
-no | readModels__5MovieP13GolFileParser | 80141FB4 | 0x120 | - | read__5MovieP11GolMovieSetP13GolFileParser | - | - | _op_vnew tu_1077B0 tu_46B40 tu_4BF70 | 1 | gMovieHeapId | - | -
-no | readCameras__5MovieP13GolFileParser | 801420D4 | 0x120 | - | read__5MovieP11GolMovieSetP13GolFileParser | - | - | _op_vnew tu_108210 tu_46B40 tu_4BF70 | 1 | gMovieHeapId | - | -
+no | stop__5Movie | 80141B38 | 0x14 | - | - | cinema_state:1 | - | - | 0 | - | - | -
+no | rewind__5Movie | 80141B4C | 0x80 | - | play__5Movie | cinema_state:1 | unlinkEvent__5MovieP10MovieEvent | - | 0 | - | - | -
+no | play__5Movie | 80141BCC | 0x4C | - | - | cinema_state:2 | rewind__5Movie | - | 0 | - | - | -
+no | readLights__5MovieP13GolFileParser | 80141C18 | 0x144 | - | read__5MovieP11GolMovieSetP13GolFileParser | - | - | _op_vnew movie_light_event movie_event directional_light gol_file_parser heap_pool_global | 2 | gMovieHeapId | - | -
+no | readAmbients__5MovieP13GolFileParser | 80141D5C | 0x144 | - | read__5MovieP11GolMovieSetP13GolFileParser | - | read__17MovieAmbientEventP13GolFileParser | _op_vnew movie_event gol_file_parser heap_pool_global gol_img_file_writer | 2 | gMovieHeapId | - | -
+ro-no ro:shared D_8012C9E0 da:shared gMovieHeapId | readPlacements__5MovieP13GolFileParser | 80141EA0 | 0x114 | - | read__5MovieP11GolMovieSetP13GolFileParser | - | - | _op_vnew movie_placement_event gol_file_parser heap_pool_global | 1 | gMovieHeapId | - | -
+no | readModels__5MovieP13GolFileParser | 80141FB4 | 0x120 | - | read__5MovieP11GolMovieSetP13GolFileParser | - | - | _op_vnew movie_model_event gol_file_parser heap_pool_global | 1 | gMovieHeapId | - | -
+no | readCameras__5MovieP13GolFileParser | 801420D4 | 0x120 | - | read__5MovieP11GolMovieSetP13GolFileParser | - | - | _op_vnew movie_camera_event gol_file_parser heap_pool_global | 1 | gMovieHeapId | - | -
 no | clear__5Movie | 801421F4 | 0xC0 | - | __5Movie | - | - | libc | 0 | - | - | -
-no | _._5Movie | 801422B4 | 0x44 | - | - | tu_10A650:1 | release__5Movie | tu_4BF70 | 0 | - | - | -
-no | __5Movie | 801422F8 | 0x28 | - | - | tu_10A650:1 | clear__5Movie | - | 0 | - | - | -
+no | _._5Movie | 801422B4 | 0x44 | - | - | movie_set:1 | release__5Movie | heap_pool_global | 0 | - | - | -
+no | __5Movie | 801422F8 | 0x28 | - | - | movie_set:1 | clear__5Movie | - | 0 | - | - | -

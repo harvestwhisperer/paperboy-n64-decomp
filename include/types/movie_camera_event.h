@@ -11,7 +11,7 @@ class GolFileParser;
 struct GolCameraBase;
 class GolMovieSet;
 
-// A movie's camera event (tu_108210; `.cdb` token 0x29): while it runs, the world camera named
+// A movie's camera event (movie_camera_event; `.cdb` token 0x29): while it runs, the world camera named
 // `cameraName` is on top of the movie's camera stack, optionally playing animation `anim` of
 // the model it follows.
 class MovieCameraEvent : public MovieEvent {

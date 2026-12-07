@@ -1,13 +1,13 @@
-# src/seg3/tu_110160  us rom 110160-1104CC  vram 80147E30-8014819C  10 functions
+# src/seg3/material_anim_track  us rom 110160-1104CC  vram 80147E30-8014819C  10 functions
 # rodata: 1 labels 8012D0F0-8012D100
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | getMaterialAt__17MaterialAnimTracklP11MaterialKey | 80147E30 | 0xB0 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | update__17MaterialAnimTracklP11MaterialKeyl | 80147EE0 | 0x104 | - | - | tu_1077B0:1 tu_10FA40:1 | - | tu_21F80 | 0 | - | - | -
+open ro:- da:- | update__17MaterialAnimTracklP11MaterialKeyl | 80147EE0 | 0x104 | - | - | movie_model_event:1 material_anim:1 | - | gol_model_material_table | 0 | - | - | -
 no | seekEnd__17MaterialAnimTrack | 80147FE4 | 0x24 | - | - | - | - | - | 0 | - | - | -
 no | seekStart__17MaterialAnimTrack | 80148008 | 0x8 | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | stop__17MaterialAnimTrack | 80148010 | 0x14 | - | - | - | - | - | 0 | - | - | -
-no | start__17MaterialAnimTrackP21GolModelMaterialTablell | 80148024 | 0x38 | - | - | tu_1077B0:1 tu_10B520:3 | - | - | 0 | - | - | -
+no | start__17MaterialAnimTrackP21GolModelMaterialTablell | 80148024 | 0x38 | - | - | movie_model_event:1 world:3 | - | - | 0 | - | - | -
 no | clear__17MaterialAnimTrack | 8014805C | 0x24 | - | copyTiming__17MaterialAnimTrackP17MaterialAnimTrack setTiming__17MaterialAnimTrackllll | - | - | - | 0 | - | - | -
 open ro:- da:- | copyTiming__17MaterialAnimTrackP17MaterialAnimTrack | 80148080 | 0x6C | - | - | - | clear__17MaterialAnimTrack | - | 0 | - | - | -
-no | setTiming__17MaterialAnimTrackllll | 801480EC | 0x88 | - | - | tu_10FA40:1 | clear__17MaterialAnimTrack | - | 1 | - | - | -
-no | __17MaterialAnimTrack | 80148174 | 0x28 | - | - | tu_10FA40:1 | - | - | 0 | - | - | -
+no | setTiming__17MaterialAnimTrackllll | 801480EC | 0x88 | - | - | material_anim:1 | clear__17MaterialAnimTrack | - | 1 | - | - | -
+no | __17MaterialAnimTrack | 80148174 | 0x28 | - | - | material_anim:1 | - | - | 0 | - | - | -

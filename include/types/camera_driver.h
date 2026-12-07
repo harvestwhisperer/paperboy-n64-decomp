@@ -9,11 +9,11 @@
 
 struct GolCameraBase;
 
-// tu_984C0's round object with a camera (unk14C): the base of tu_98F50's ChaseCamera (the
-// paperboy's bike, gChaseCamera) and tu_9BBD0's FreeCamera (gFreeCamera). It keeps a position,
+// camera_driver's round object with a camera (unk14C): the base of chase_camera's ChaseCamera (the
+// paperboy's bike, gChaseCamera) and free_camera's FreeCamera (gFreeCamera). It keeps a position,
 // two direction vectors (0x15C, 0x168: the rows of its orientation, getViewMatrix) and two
 // offsets (0x174, 0x180) blended by followTarget, and steering state (0x18C..0x1D4) that the
-// rider's input handler (tu_9CD20's CameraInput) drives through slots 61 and 63..78.
+// rider's input handler (camera_input's CameraInput) drives through slots 61 and 63..78.
 class CameraDriver : public ScriptedObject {
   public:
     /* 0x14C */ GolCameraBase* camera;

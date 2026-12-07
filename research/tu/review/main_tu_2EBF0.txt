@@ -1,13 +1,13 @@
-# src/main/tu_2EBF0  us rom 2EBF0-2EE98  vram 8002DFF0-8002E298  8 functions
+# src/main/n64_tiled_surface_set  us rom 2EBF0-2EE98  vram 8002DFF0-8002E298  8 functions
 # rodata: 2 labels 80002AC0-80002B20
 # data: 1 labels 80072BF0-80072C00
-# table _vt.18N64TiledSurfaceSet (tu_2EBF0, 10 ptrs): _._18N64TiledSurfaceSet clear__18N64TiledSurfaceSet allocSurfaces__18N64TiledSurfaceSet release__18N64TiledSurfaceSet restore__18N64TiledSurfaceSet getSurface__18N64TiledSurfaceSetUl  + elsewhere tu_25690:1 tu_E8FD0:2 tu_EA5D0:1
+# table _vt.18N64TiledSurfaceSet (n64_tiled_surface_set, 10 ptrs): _._18N64TiledSurfaceSet clear__18N64TiledSurfaceSet allocSurfaces__18N64TiledSurfaceSet release__18N64TiledSurfaceSet restore__18N64TiledSurfaceSet getSurface__18N64TiledSurfaceSetUl  + elsewhere gol_name_table:1 gol_image_database:2 gol_world_entity:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | N64TiledSurfaceSet_SetHeapId | 8002DFF0 | 0xC | - | - | tu_7FE0:1 | - | - | 0 | gTiledSurfaceSetHeapId | - | -
-no | restore__18N64TiledSurfaceSet | 8002DFFC | 0x1C | - | - | tbl:_vt.18N64TiledSurfaceSet | - | tu_E8FD0 | 0 | - | - | -
+START | N64TiledSurfaceSet_SetHeapId | 8002DFF0 | 0xC | - | - | pak_note_name:1 | - | - | 0 | gTiledSurfaceSetHeapId | - | -
+no | restore__18N64TiledSurfaceSet | 8002DFFC | 0x1C | - | - | tbl:_vt.18N64TiledSurfaceSet | - | gol_image_database | 0 | - | - | -
 no | release__18N64TiledSurfaceSet | 8002E018 | 0x88 | - | - | tbl:_vt.18N64TiledSurfaceSet | - | - | 0 | - | - | -
 ro-no ro:shared _vt.18N64TiledSurfaceSet da:shared gTiledSurfaceSetHeapId | getSurface__18N64TiledSurfaceSetUl | 8002E0A0 | 0x20 | - | - | tbl:_vt.18N64TiledSurfaceSet | - | - | 0 | - | - | -
-ro-no ro:shared _vt.18N64TiledSurfaceSet da:shared gTiledSurfaceSetHeapId | clear__18N64TiledSurfaceSet | 8002E0C0 | 0x94 | - | _._18N64TiledSurfaceSet | tbl:_vt.18N64TiledSurfaceSet | - | _op_vdel tu_E8FD0 | 0 | - | - | -
-no | allocSurfaces__18N64TiledSurfaceSet | 8002E154 | 0xC4 | - | - | tbl:_vt.18N64TiledSurfaceSet | - | _op_vnew tu_2DC10 tu_4BF70 | 1 | gTiledSurfaceSetHeapId | - | -
-no | _._18N64TiledSurfaceSet | 8002E218 | 0x48 | - | - | tbl:_vt.18N64TiledSurfaceSet | clear__18N64TiledSurfaceSet | tu_E8FD0 | 1 | - | - | -
-ro-no ro:shared _vt.18N64TiledSurfaceSet da:- | __18N64TiledSurfaceSet | 8002E260 | 0x38 | - | - | tu_39890:1 | - | tu_E8FD0 | 1 | - | - | -
+ro-no ro:shared _vt.18N64TiledSurfaceSet da:shared gTiledSurfaceSetHeapId | clear__18N64TiledSurfaceSet | 8002E0C0 | 0x94 | - | _._18N64TiledSurfaceSet | tbl:_vt.18N64TiledSurfaceSet | - | _op_vdel gol_image_database | 0 | - | - | -
+no | allocSurfaces__18N64TiledSurfaceSet | 8002E154 | 0xC4 | - | - | tbl:_vt.18N64TiledSurfaceSet | - | _op_vnew n64_tiled_surface heap_pool_global | 1 | gTiledSurfaceSetHeapId | - | -
+no | _._18N64TiledSurfaceSet | 8002E218 | 0x48 | - | - | tbl:_vt.18N64TiledSurfaceSet | clear__18N64TiledSurfaceSet | gol_image_database | 1 | - | - | -
+ro-no ro:shared _vt.18N64TiledSurfaceSet da:- | __18N64TiledSurfaceSet | 8002E260 | 0x38 | - | - | n64_platform:1 | - | gol_image_database | 1 | - | - | -

@@ -6,8 +6,8 @@
 
 class UiManager;
 
-// The menus' input handler (tu_9E2B0): vfunc3 drains the input queue into the UI hub
-// (gUiManager, handleAction) as navigation codes. Built by tu_86D20 (0x70 bytes).
+// The menus' input handler (menu_input): vfunc3 drains the input queue into the UI hub
+// (gUiManager, handleAction) as navigation codes. Built by game_session (0x70 bytes).
 class MenuInput : public InputHandler {
   public:
     /* 0x68 */ UiManager* unk68;

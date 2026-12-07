@@ -19,7 +19,7 @@ struct UiCaption_Style {
 
 // The properties block of an object-list record (ObjectRecord::props) and of the game object
 // made from it (GameObject::props, a copy): by the record's `type` one of Props1..7
-// (makeProps), all starting with this. tu_AFA30, the UI element's TU, defines its methods.
+// (makeProps), all starting with this. ui_element, the UI element's TU, defines its methods.
 struct ObjectRecord_Props {
     /* 0x00 */ char names[UI_LINK_COUNT][5]; // "NULL" when unset; a UI element's links
     /* 0x37 */ char text[0x14];

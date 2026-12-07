@@ -1,16 +1,16 @@
-# src/seg2/tu_B31D0  us rom B31D0-B3764  vram 800EADF0-800EB384  13 functions
+# src/seg2/script_cache  us rom B31D0-B3764  vram 800EADF0-800EB384  13 functions
 # data: 1 labels 80128690-801286A0
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | findEntry__14CompiledScriptlPl | 800EADF0 | 0x50 | - | - | tu_C2F00:3 | - | - | 0 | - | - | -
-open ro:- da:- | getCode__14CompiledScriptPl | 800EAE40 | 0x18 | - | - | tu_C2F00:2 | - | - | 0 | - | - | -
-no | _._14CompiledScript | 800EAE58 | 0x24 | - | freeAll__11ScriptCache | - | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
+START | findEntry__14CompiledScriptlPl | 800EADF0 | 0x50 | - | - | scripted_object:3 | - | - | 0 | - | - | -
+open ro:- da:- | getCode__14CompiledScriptPl | 800EAE40 | 0x18 | - | - | scripted_object:2 | - | - | 0 | - | - | -
+no | _._14CompiledScript | 800EAE58 | 0x24 | - | freeAll__11ScriptCache | - | - | heap_pool_global | 0 | - | - | 29: sfx_voice sfx_set sfx_handle track_obj level_record demo_recording
 no | __14CompiledScript | 800EAE7C | 0x20 | - | getExpressions__11ScriptCachePCcUl getTriggerScripts__11ScriptCachePCcUl | - | - | - | 0 | - | - | -
 no | freeCode__14CompiledScript | 800EAE9C | 0x48 | - | freeAll__11ScriptCache | - | - | _op_vdel | 0 | - | - | -
-no | allocCode__14CompiledScriptUl | 800EAEE4 | 0x5C | - | - | tu_8D9F0:1 | - | _op_vdel _op_vnew | 0 | - | - | -
-open ro:- da:- | freeAll__11ScriptCache | 800EAF40 | 0x158 | - | - | tu_86D20:1 | _._14CompiledScript freeCode__14CompiledScript | _op_vdel tu_4BF70 | 0 | - | - | -
-no | getExpressions__11ScriptCachePCcUl | 800EB098 | 0x104 | - | - | tu_B38C0:1 | __14CompiledScript | _op_vnew libc tu_4BF70 tu_DD50 | 0 | - | - | -
-no | getTriggerScripts__11ScriptCachePCcUl | 800EB19C | 0x104 | - | - | tu_B38C0:1 | __14CompiledScript | _op_vnew libc tu_4BF70 tu_DD50 | 0 | - | - | -
-open ro:- da:- | findOrAddNode__11ScriptCachePCc | 800EB2A0 | 0x9C | - | - | - | - | libc tu_4BF70 tu_DD50 | 0 | - | - | -
-no | init__11ScriptCache | 800EB33C | 0x8 | - | - | tu_86D20:1 | - | - | 0 | - | - | -
-no | _._11ScriptCache | 800EB344 | 0x2C | - | - | tu_86D20:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
-open ro:- da:- | __11ScriptCache | 800EB370 | 0x14 | - | - | tu_86D20:1 | - | - | 0 | -; shared 1 | - | -
+no | allocCode__14CompiledScriptUl | 800EAEE4 | 0x5C | - | - | obb_loader:1 | - | _op_vdel _op_vnew | 0 | - | - | -
+open ro:- da:- | freeAll__11ScriptCache | 800EAF40 | 0x158 | - | - | game_session:1 | _._14CompiledScript freeCode__14CompiledScript | _op_vdel heap_pool_global | 0 | - | - | -
+no | getExpressions__11ScriptCachePCcUl | 800EB098 | 0x104 | - | - | object_table:1 | __14CompiledScript | _op_vnew libc heap_pool_global name_utils | 0 | - | - | -
+no | getTriggerScripts__11ScriptCachePCcUl | 800EB19C | 0x104 | - | - | object_table:1 | __14CompiledScript | _op_vnew libc heap_pool_global name_utils | 0 | - | - | -
+open ro:- da:- | findOrAddNode__11ScriptCachePCc | 800EB2A0 | 0x9C | - | - | - | - | libc heap_pool_global name_utils | 0 | - | - | -
+no | init__11ScriptCache | 800EB33C | 0x8 | - | - | game_session:1 | - | - | 0 | - | - | -
+no | _._11ScriptCache | 800EB344 | 0x2C | - | - | game_session:1 | - | heap_pool_global | 0 | -; shared 1 | - | -
+open ro:- da:- | __11ScriptCache | 800EB370 | 0x14 | - | - | game_session:1 | - | - | 0 | -; shared 1 | - | -

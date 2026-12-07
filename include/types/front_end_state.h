@@ -13,7 +13,7 @@ class TextRenderer;
 class ObjectNameTable;
 class ScreenTable;
 
-// Game state 1 (tu_89D80): the front end ("UI.LDB"), opening the screen GameSubContext::unk178
+// Game state 1 (front_end_state): the front end ("UI.LDB"), opening the screen GameSubContext::unk178
 // asks for (licence, title, credits, ...).
 class FrontEndState : public GameState {
   public:

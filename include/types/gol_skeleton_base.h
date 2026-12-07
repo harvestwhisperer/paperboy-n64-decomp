@@ -8,7 +8,7 @@
 
 class GolFileParser;
 
-// A skeleton database (".sdb", seg2 tu_ECC20): a GolNameTable of `count` named transforms that
+// A skeleton database (".sdb", seg2 gol_skeleton_base): a GolNameTable of `count` named transforms that
 // the subclass owns (vfunc4 allocates them, vfunc7 returns one), linked into a hierarchy.
 // vfunc5 reads it from a text or binary file, vfunc6 copies another one; `frame` counts up
 // (nextFrame, wrapping before -1).

@@ -5,7 +5,7 @@
 #include "types/gol_texture_set.h"
 #include "types/n64_texture.h"
 
-// The texture table with its own textures (N64Texture: a GolTexture with a palette). tu_3A620.
+// The texture table with its own textures (N64Texture: a GolTexture with a palette). n64_texture_set.
 class N64TextureSet : public GolTextureSet {
   public:
     /* 0x1C */ N64Texture* textures;

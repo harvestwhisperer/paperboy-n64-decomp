@@ -1,14 +1,14 @@
 #ifndef DEMO_RECORDING_H
 #define DEMO_RECORDING_H
 
-// The inline members of the two element classes are emitted (global) in tu_93480 only.
+// The inline members of the two element classes are emitted (global) in demo_recording only.
 #pragma interface
 
 #include "common.h"
 
 class DemoRecording;
 
-// tu_93480: an 8-byte element of DemoRecording's shared pool, two words (-1, 0 when built).
+// demo_recording: an 8-byte element of DemoRecording's shared pool, two words (-1, 0 when built).
 class DemoEvent {
   public:
     /* 0x0 */ s32 unk0;
@@ -19,7 +19,7 @@ class DemoEvent {
 };
 SIZE_ASSERT(DemoEvent, 0x8);
 
-// tu_93480: one 0x18-byte entry of DemoRecording: a run of `count` pool elements, a cursor over
+// demo_recording: one 0x18-byte entry of DemoRecording: a run of `count` pool elements, a cursor over
 // them and two floats.
 class DemoFrame {
   public:
@@ -39,7 +39,7 @@ class DemoFrame {
 };
 SIZE_ASSERT(DemoFrame, 0x18);
 
-// tu_93480: an array of entries (DemoFrame) walked by a cursor, whose elements come from a
+// demo_recording: an array of entries (DemoFrame) walked by a cursor, whose elements come from a
 // pool of DemoEvent in the last-constructed instance (gDemoRecording).
 class DemoRecording {
   public:

@@ -8,7 +8,7 @@
 class GameObject;
 
 // One link of a game object in a band of the collision grid (CollisionGrid): its neighbours,
-// sorted by their low x (tu_D9670).
+// sorted by their low x (collision_grid_link).
 class CollisionGridNode {
   public:
     /* 0x0 */ GameObject* prev;
@@ -27,7 +27,7 @@ class CollisionGridNode {
 };
 SIZE_ASSERT(CollisionGridNode, 0x8);
 
-// tu_D9670: a game object's place in the collision grid (GameObject at 0x38): one link for
+// collision_grid_link: a game object's place in the collision grid (GameObject at 0x38): one link for
 // the even and one for the odd bands, the current and the requested band, and flags (0x8:
 // current band even, 0x10: odd, 0x20: the requested band differs; 0x1: moved, 0x2: removed).
 class CollisionGridLink {

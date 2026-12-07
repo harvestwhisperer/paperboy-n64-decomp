@@ -7,7 +7,7 @@
 #include "types/motion_state.h"
 #include "types/world_collision.h"
 
-// tu_D0BF0's behaviour (kind 0x32): steers its object toward its target (away from it for kind
+// chase_motion's behaviour (kind 0x32): steers its object toward its target (away from it for kind
 // 0x31), around the nearest other object in the way (not for kind 0x33), and keeps it on the
 // ground found by its probe, `height` (key 0x28) above it.
 class ChaseMotion : public MotionState {
@@ -24,7 +24,7 @@ class ChaseMotion : public MotionState {
 };
 SIZE_ASSERT(ChaseMotion, 0x80);
 
-// tu_D0BF0's ChaseMotion of kind 0x33 (no virtuals of its own: it stores its base's vtable).
+// chase_motion's ChaseMotion of kind 0x33 (no virtuals of its own: it stores its base's vtable).
 class ChaseDumbMotion : public ChaseMotion {
   public:
     ~ChaseDumbMotion();

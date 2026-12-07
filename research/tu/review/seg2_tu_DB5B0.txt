@@ -1,12 +1,12 @@
-# src/seg2/tu_DB5B0  us rom DB5B0-DB7E0  vram 801131D0-80113400  8 functions
+# src/seg2/ground_table  us rom DB5B0-DB7E0  vram 801131D0-80113400  8 functions
 # rodata: 3 labels 800BBA80-800BBA90
 # data: 1 labels 80129050-80129060
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | __10GroundType | 801131D0 | 0x40 | - | allocEntries__11GroundTableUl | - | - | - | 3 | - | - | -
-open ro:- da:- | getEntry__11GroundTableUl | 80113210 | 0x34 | - | - | tu_8F360:1 | - | - | 0 | - | - | -
-no | findByName__11GroundTablePCc | 80113244 | 0x8C | - | - | tu_E0080:1 | - | libc | 0 | - | - | -
-open ro:- da:- | freeEntries__11GroundTable | 801132D0 | 0x3C | - | - | tu_86D20:1 | - | _op_vdel | 0 | - | - | -
-no | allocEntries__11GroundTableUl | 8011330C | 0x94 | - | - | tu_8F360:1 | __10GroundType | _op_vnew | 0 | - | - | -
-open ro:- da:- | load__11GroundTablePCc | 801133A0 | 0x1C | - | - | tu_86D20:1 | - | tu_8F360 | 0 | - | - | -
-no | _._11GroundTable | 801133BC | 0x2C | - | - | tu_86D20:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
-no | __11GroundTable | 801133E8 | 0x18 | - | - | tu_86D20:1 | - | - | 0 | -; shared 1 | - | -
+open ro:- da:- | getEntry__11GroundTableUl | 80113210 | 0x34 | - | - | pgb_scb_reader:1 | - | - | 0 | - | - | -
+no | findByName__11GroundTablePCc | 80113244 | 0x8C | - | - | collision_world_object:1 | - | libc | 0 | - | - | -
+open ro:- da:- | freeEntries__11GroundTable | 801132D0 | 0x3C | - | - | game_session:1 | - | _op_vdel | 0 | - | - | -
+no | allocEntries__11GroundTableUl | 8011330C | 0x94 | - | - | pgb_scb_reader:1 | __10GroundType | _op_vnew | 0 | - | - | -
+open ro:- da:- | load__11GroundTablePCc | 801133A0 | 0x1C | - | - | game_session:1 | - | pgb_scb_reader | 0 | - | - | -
+no | _._11GroundTable | 801133BC | 0x2C | - | - | game_session:1 | - | heap_pool_global | 0 | -; shared 1 | - | -
+no | __11GroundTable | 801133E8 | 0x18 | - | - | game_session:1 | - | - | 0 | -; shared 1 | - | -

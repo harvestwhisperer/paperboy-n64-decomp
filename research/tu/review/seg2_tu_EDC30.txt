@@ -1,6 +1,6 @@
-# src/seg2/tu_EDC30  us rom EDC30-EDC58  vram 80125850-80125878  5 functions
+# src/seg2/empty_virtuals  us rom EDC30-EDC58  vram 80125850-80125878  5 functions
 # rodata: 1 labels 800BD7A0-800BD7D0
-# table _vt.12Unk_800BD7A0 (tu_EDC30, 5 ptrs): func_80125870 func_80125868 func_80125860 func_80125858 func_80125850
+# table _vt.12Unk_800BD7A0 (empty_virtuals, 5 ptrs): func_80125870 func_80125868 func_80125860 func_80125858 func_80125850
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | func_80125850 | 80125850 | 0x8 | - | - | tbl:_vt.12Unk_800BD7A0 | - | - | 0 | - | - | -
 no | func_80125858 | 80125858 | 0x8 | - | - | tbl:_vt.12Unk_800BD7A0 | - | - | 0 | - | - | -

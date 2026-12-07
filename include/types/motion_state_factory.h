@@ -6,7 +6,7 @@
 class MotionState;
 class ScriptedObject;
 
-// tu_D5370's behaviour factory, one instance (gMotionStateFactory while it lives): makes the behaviour
+// motion_state_factory's behaviour factory, one instance (gMotionStateFactory while it lives): makes the behaviour
 // of a kind (0x28..0x44) for an object and deletes it.
 class MotionStateFactory {
   public:

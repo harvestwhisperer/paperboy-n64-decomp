@@ -14,8 +14,8 @@ class TimedEvent;
 // One 16-byte record the `.OBB` holder looks up by its first word (findTriggerScript): its scripts.
 typedef CompiledScript ObjectBehavior_Script;
 
-// tu_B38C0: what Obb_Load (tu_8D9F0) loads a `<name>.OBB` file into, one per object
-// definition (tu_BA380 keeps them by name; a game object holds its own at 0xD8). The loader
+// object_table: what Obb_Load (obb_loader) loads a `<name>.OBB` file into, one per object
+// definition (game_object_manager keeps them by name; a game object holds its own at 0xD8). The loader
 // sizes each array through the setters below; both script arrays come from the script cache
 // (gScriptCache) under the holder's name, so holders of one name share them.
 class ObjectBehavior {

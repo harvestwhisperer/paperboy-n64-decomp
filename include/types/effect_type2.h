@@ -4,7 +4,7 @@
 #include "common.h"
 #include "types/effect.h"
 
-// tu_E3240: the effect for Master.EDB records of type 0x20000 (EffectMaster::create).
+// effect_type2: the effect for Master.EDB records of type 0x20000 (EffectMaster::create).
 // Every slot it overrides only calls the base's.
 class EffectType2 : public Effect {
   public:

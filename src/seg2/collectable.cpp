@@ -1,0 +1,97 @@
+#include "common.h"
+#include "types/collectable.h"
+#include "types/object_group_iter.h"
+#include "types/message_dispatcher.h"
+#include "types/game.h"
+#include "src/seg2/message_dispatcher.h"
+#include "src/seg2/player.h"
+
+// The player takes what this object holds (key 0x3A: 1, 10 or a player item); the object then
+// plays sound 0xD2 (0xAE for 10) and goes away.
+void Collectable::custom(u8 event) {
+    Player* player;
+    s32 kind;
+
+    if (!(flags & 1)) {
+        return;
+    }
+    player = gPlayer;
+    kind = getVar(0x3A);
+    if (kind == 1) {
+        if (!hasVar(0x37)) {
+            return;
+        }
+        if (!player->pickUpBundle(getVar(0x37))) {
+            return;
+        }
+        playSound(0xD2);
+        if (event == 0) {
+            remove();
+        } else {
+            disappear();
+        }
+        player->actions |= 0x80000;
+    } else if (kind == 10) {
+        if (gGameSubContext->unkFE < gGameSubContext->unkFF) {
+            gGameSubContext->addHealth(event);
+            playSound(0xAE);
+            remove();
+        }
+    } else if (player->takePowerup(kind)) {
+        playSound(0xD2);
+        if (event == 0) {
+            remove();
+        } else {
+            disappear();
+        }
+        if (kind == 9) {
+            player->actions |= 0x100000;
+        }
+    }
+}
+
+Collectable::~Collectable() {
+}
+
+Collectable::Collectable() {
+}
+
+void Collectable::release() {
+    ScriptedObject::release();
+}
+
+static inline MessageDispatcher* dispatcher() {
+    return gMessageDispatcher;
+}
+
+// Tells every object of its list it touches (message 0x3B).
+void Collectable::advance(s32 dt) {
+    ScriptedObject::advance(dt);
+    if (flags & 1) {
+        ObjectGroupIter it;
+        Vec3f a;
+        Vec3f b;
+        GameObject* obj;
+
+        a.z = 0.0f;
+        a.y = 0.0f;
+        a.x = 0.0f;
+        b.z = 0.0f;
+        b.y = 0.0f;
+        b.x = 0.0f;
+        it.start(groups);
+        while ((obj = it.nextInWorld()) != NULL) {
+            f32 depth;
+
+            if (testCollision(obj, &depth, &a, &b)) {
+                DispatchMessage msg(this, obj, 0x3B);
+
+                dispatcher()->send(msg, 1);
+            }
+        }
+    }
+}
+
+void Collectable::reset() {
+    ScriptedObject::reset();
+}

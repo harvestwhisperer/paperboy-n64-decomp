@@ -1,105 +1,105 @@
-# src/seg2/tu_CA860  us rom CA860-CFE14  vram 80102480-80107A34  170 functions
+# src/seg2/player  us rom CA860-CFE14  vram 80102480-80107A34  170 functions
 # rodata: 110 labels 800B9CD0-800BA890
 # data: 11 labels 801286E0-80129010
 # bss: 1 labels 80129620-80129650
-# table _vt.6Player (tu_CA860, 60 ptrs): _._6Player openSounds__6Player release__6Player advance__6Playerl render__6Player startObject__6Player shoot__6PlayerP5Vec3fT1PCc nextAnim__6Player prevAnim__6Player unfreeze__6Player playSound__6Playerl bump__6PlayerP10GameObject crash__6PlayerP10GameObject reset__6Player perform__6PlayerlUc custom__6PlayerUc setStick__6Playerlff  + elsewhere tu_BFF50:15 tu_C2F00:9 tu_EA5D0:19
+# table _vt.6Player (player, 60 ptrs): _._6Player openSounds__6Player release__6Player advance__6Playerl render__6Player startObject__6Player shoot__6PlayerP5Vec3fT1PCc nextAnim__6Player prevAnim__6Player unfreeze__6Player playSound__6Playerl bump__6PlayerP10GameObject crash__6PlayerP10GameObject reset__6Player perform__6PlayerlUc custom__6PlayerUc setStick__6Playerlff  + elsewhere game_object:15 scripted_object:9 gol_world_entity:19
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | addTurns__12TrickCounterff | 80102480 | 0x21C | - | - | tu_D1840:1 | - | - | 6 | -; shared 1 | - | -
-no | award__12TrickCounter | 8010269C | 0x16C | - | - | tu_D1840:1 | func_80107500 | tu_97030 | 2 | gTricks gTrickCount; shared 1 | - | -
-no | startObject__6Player | 80102808 | 0x428 | - | - | tbl:_vt.6Player | - | tu_8EB0 tu_BCAA0 tu_BCFA0 tu_BFF50 tu_C2F00 tu_D9920 tu_DD50 | 6: gopapr ||  | -; shared 5 | - | -
-ro-no ro:shared _vt.6Player da:align | advance__6Playerl | 80102C30 | 0x5D0 | - | - | tbl:_vt.6Player | findAimTarget__6Player updateRiding__6Player showText__6PlayerPCc isFast__6Player endStun__6Player takePowerup__6Playerl | tu_4C370 tu_94390 tu_97030 tu_B3770 tu_BFF50 tu_C2F00 tu_D9920 tu_DD50 tu_E27E0 | 14: CHEAT || IMPOSSIBLE || CMON || INHUMAN || CHEAP || UNLIKELY | -; shared 8 | - | -
-ro-no ro:shared D_800BA418 da:align | updateArrows__6Player | 80103200 | 0x15C | - | setStick__6Playerlff | - | hideArrow__6Player showArrowRight__6Player showArrowLeft__6Player | tu_9E530 tu_C2F00 | 0 | -; shared 2 | - | -
-no | readInputs__6Player | 8010335C | 0x120 | - | unpause__6Player | - | - | tu_9E530 | 0 | - | - | -
-no | __6Player | 8010347C | 0x120 | - | - | tu_BA380:1 | - | tu_B78F0 tu_C2F00 | 1 | -; shared 1 | - | -
-no | shoot__6PlayerP5Vec3fT1PCc | 8010359C | 0x578 | - | - | tbl:_vt.6Player | - | sqrtf tu_22520 tu_967F0 tu_98F50 tu_BA020 tu_BA380 tu_BCAA0 tu_BCFA0 tu_BFF50 tu_C2F00 tu_DD50 tu_E2C0 | 6 | -; shared 4 | - | -
-no | custom__6PlayerUc | 80103B14 | 0xA54 | - | - | tbl:_vt.6Player | spitEffect__6PlayerScl isFast__6Player showMarker__6Playerl unfreezeWithPapers__6Playerl earthquake__6Player endStun__6Player stun__6Playerl | tu_87F00 tu_8EB0 tu_A80B0 tu_B78F0 tu_C2F00 tu_E2C0 | 6 | D_80128FDC D_80128FE8 D_80128FF4 D_80129000; shared 6 | - | -
-no | findAimTarget__6Player | 80104568 | 0x1DC | - | advance__6Playerl | - | canTakePaper__6PlayerP10GameObject | tu_B4920 tu_BFF50 tu_C2F00 | 3 | -; shared 1 | - | -
-no | placeShadow__6Playerl | 80104744 | 0x258 | - | render__6Player | - | canThrow__6Player | tu_94390 tu_97030 tu_BFF50 tu_E2C0 | 6: SHAD | -; shared 2 | - | -
-no | perform__6PlayerlUc | 8010499C | 0x20C | - | - | tbl:_vt.6Player | - | tu_C2F00 tu_E2C0 | 2 | - | - | -
-no | render__6Player | 80104BA8 | 0xAA4 | - | - | tbl:_vt.6Player | placeShadow__6Playerl | cosf sprintf sqrtf tu_8EB0 tu_94390 tu_94AA0 tu_984C0 tu_9C470 tu_A2C70 tu_A80B0 tu_BE2F0 tu_BFF50 tu_E2C0 | 27: SUPERMAN || TABLETOP || HANDSTAND || TAILWHIP | D_80129620; shared 12 | - | -
-no | crash__6PlayerP10GameObject | 8010564C | 0x22C | - | - | tbl:_vt.6Player | isOnRamp__6Player | tu_BFF50 tu_DD50 tu_E27E0 | 17: FXfont2 || OW || CRASH || KAPOW || SMACK | -; shared 3 | - | -
-no | updateRiding__6Player | 80105878 | 0x1AC | - | advance__6Playerl | - | getGroundSound__6Player | tu_B38C0 | 1 | gRidingSoundDelay | - | -
+START | addTurns__12TrickCounterff | 80102480 | 0x21C | - | - | driving_motion:1 | - | - | 6 | -; shared 1 | - | -
+no | award__12TrickCounter | 8010269C | 0x16C | - | - | driving_motion:1 | func_80107500 | round_clock | 2 | gTricks gTrickCount; shared 1 | - | -
+no | startObject__6Player | 80102808 | 0x428 | - | - | tbl:_vt.6Player | - | game_sub_context object_desc object_desc_db game_object scripted_object path name_utils | 6: gopapr ||  | -; shared 5 | - | -
+ro-no ro:shared _vt.6Player da:align | advance__6Playerl | 80102C30 | 0x5D0 | - | - | tbl:_vt.6Player | findAimTarget__6Player updateRiding__6Player showText__6PlayerPCc isFast__6Player endStun__6Player takePowerup__6Playerl | music_player object_name_table round_clock token_list game_object scripted_object path name_utils particle_effect | 14: CHEAT || IMPOSSIBLE || CMON || INHUMAN || CHEAP || UNLIKELY | -; shared 8 | - | -
+ro-no ro:shared D_800BA418 da:align | updateArrows__6Player | 80103200 | 0x15C | - | setStick__6Playerlff | - | hideArrow__6Player showArrowRight__6Player showArrowLeft__6Player | player_input scripted_object | 0 | -; shared 2 | - | -
+no | readInputs__6Player | 8010335C | 0x120 | - | unpause__6Player | - | - | player_input | 0 | - | - | -
+no | __6Player | 8010347C | 0x120 | - | - | game_object_manager:1 | - | world_collision scripted_object | 1 | -; shared 1 | - | -
+no | shoot__6PlayerP5Vec3fT1PCc | 8010359C | 0x578 | - | - | tbl:_vt.6Player | - | sqrtf gol_oriented_entity game_settings chase_camera object_record_list game_object_manager object_desc object_desc_db game_object scripted_object name_utils math | 6 | -; shared 4 | - | -
+no | custom__6PlayerUc | 80103B14 | 0xA54 | - | - | tbl:_vt.6Player | spitEffect__6PlayerScl isFast__6Player showMarker__6Playerl unfreezeWithPapers__6Playerl earthquake__6Player endStun__6Player stun__6Playerl | game_session_clock game_sub_context route_map world_collision scripted_object math | 6 | D_80128FDC D_80128FE8 D_80128FF4 D_80129000; shared 6 | - | -
+no | findAimTarget__6Player | 80104568 | 0x1DC | - | advance__6Playerl | - | canTakePaper__6PlayerP10GameObject | collision_grid game_object scripted_object | 3 | -; shared 1 | - | -
+no | placeShadow__6Playerl | 80104744 | 0x258 | - | render__6Player | - | canThrow__6Player | object_name_table round_clock game_object math | 6: SHAD | -; shared 2 | - | -
+no | perform__6PlayerlUc | 8010499C | 0x20C | - | - | tbl:_vt.6Player | - | scripted_object math | 2 | - | - | -
+no | render__6Player | 80104BA8 | 0xAA4 | - | - | tbl:_vt.6Player | placeShadow__6Playerl | cosf sprintf sqrtf game_sub_context object_name_table level_table camera_driver camera_rig ui_manager route_map route game_object math | 27: SUPERMAN || TABLETOP || HANDSTAND || TAILWHIP | D_80129620; shared 12 | - | -
+no | crash__6PlayerP10GameObject | 8010564C | 0x22C | - | - | tbl:_vt.6Player | isOnRamp__6Player | game_object name_utils particle_effect | 17: FXfont2 || OW || CRASH || KAPOW || SMACK | -; shared 3 | - | -
+no | updateRiding__6Player | 80105878 | 0x1AC | - | advance__6Playerl | - | getGroundSound__6Player | object_table | 1 | gRidingSoundDelay | - | -
 no | getGroundSound__6Player | 80105A24 | 0xCC | - | updateRiding__6Player | - | - | - | 1 | - | - | -
-ro-no ro:shared D_800BA384 da:- | rightIfFlipped__6Player | 80105AF0 | 0x134 | - | - | tu_B4920:1 | - | tu_C2F00 | 1 | -; shared 1 | - | -
-no | playSound__6Playerl | 80105C24 | 0xCC | - | - | tbl:_vt.6Player | - | tu_4C370 tu_BFF50 | 0 | -; shared 3 | - | -
-ro-no ro:shared D_800BA384 da:- | openSounds__6Player | 80105CF0 | 0x58 | - | - | tbl:_vt.6Player | - | tu_BFF50 tu_DD50 | 1: SCPGIRL | -; shared 1 | - | -
-no | func_80105D48 | 80105D48 | 0x3C | - | - | tu_98F50:1 | - | - | 0 | - | - | -
-no | unpause__6Player | 80105D84 | 0xA0 | - | - | tu_85BC0:2 tu_B2220:2 | readInputs__6Player | tu_4C060 tu_97030 tu_C2F00 | 0 | -; shared 3 | - | -
-no | isOnRamp__6Player | 80105E24 | 0x50 | - | crash__6PlayerP10GameObject | tu_D1840:1 | - | tu_B3770 | 0 | - | - | -
-no | spitEffect__6PlayerScl | 80105E74 | 0x40 | - | custom__6PlayerUc pressAccelerate__6Player | - | - | tu_C2F00 tu_E27E0 | 0 | - | - | -
-no | showText__6PlayerPCc | 80105EB4 | 0x5C | - | advance__6Playerl | tu_A2C70:1 tu_BD9A0:2 tu_C2F00:1 | - | tu_BFF50 tu_DD50 tu_E27E0 | 1: FXfont | - | - | -
-ro-no ro:shared D_800BA384 da:- | func_80105F10 | 80105F10 | 0x20 | - | - | tu_97030:1 | - | - | 0 | - | - | -
-ro-no ro:shared D_800BA384 da:- | hideArrow__6Player | 80105F30 | 0x58 | - | updateArrows__6Player | tu_B2220:5 | - | tu_BFF50 tu_DD50 | 1 | - | - | -
-no | showArrowRight__6Player | 80105F88 | 0x5C | - | updateArrows__6Player | tu_B2220:3 | - | tu_BFF50 tu_DD50 | 1 | - | - | -
-no | showArrowLeft__6Player | 80105FE4 | 0x5C | - | updateArrows__6Player | tu_B2220:2 | - | tu_BFF50 tu_DD50 | 1 | - | - | -
-ro-no ro:shared D_800BA384 da:- | resume__6Player | 80106040 | 0x58 | - | - | tu_9E530:1 | - | tu_4C060 tu_97030 | 0 | -; shared 2 | - | -
-no | pause__6Player | 80106098 | 0x5C | - | - | tu_9E530:1 | - | tu_4C060 tu_97030 | 0 | -; shared 2 | - | -
-no | bump__6PlayerP10GameObject | 801060F4 | 0x1C | - | - | tbl:_vt.6Player | - | tu_BFF50 | 0 | - | - | -
-ro-no ro:shared D_800BA384 da:- | isFast__6Player | 80106110 | 0x30 | - | advance__6Playerl custom__6PlayerUc | tu_8EB0:1 tu_C2F00:1 tu_D1840:2 | - | - | 0 | - | - | -
-ro-no ro:shared D_800BA384 da:- | canThrow__6Player | 80106140 | 0x54 | - | placeShadow__6Playerl unfreeze__6Player | tu_B2220:1 tu_C2F00:1 | - | - | 0 | - | - | -
-no | Model_SwitchAnim | 80106194 | 0x8C | - | - | - | - | tu_1F7F0 | 0 | - | - | -
-ro-no ro:shared D_800BA384 da:- | prevAnim__6Player | 80106220 | 0x24 | - | - | tbl:_vt.6Player | - | tu_B38C0 | 0 | -; shared 1 | - | -
-no | nextAnim__6Player | 80106244 | 0x24 | - | - | tbl:_vt.6Player | - | tu_B38C0 | 0 | -; shared 1 | - | -
-no | releasePose4__6Player | 80106268 | 0x60 | - | - | tu_9E530:1 | - | tu_97030 tu_C2F00 | 0 | -; shared 1 | - | -
-no | pressPose4__6Player | 801062C8 | 0x9C | - | - | tu_9E530:1 | - | tu_97030 tu_C2F00 | 0 | -; shared 1 | - | -
-no | releasePose3__6Player | 80106364 | 0x60 | - | - | tu_9E530:1 | - | tu_97030 tu_C2F00 | 0 | -; shared 1 | - | -
-no | pressPose3__6Player | 801063C4 | 0x9C | - | - | tu_9E530:1 | - | tu_97030 tu_C2F00 | 0 | -; shared 1 | - | -
-ro-no ro:shared D_800BA384 da:- | releasePose2__6Player | 80106460 | 0x60 | - | - | tu_9E530:1 | - | tu_97030 tu_C2F00 | 0 | -; shared 1 | - | -
-ro-no ro:shared D_800BA384 da:- | pressPose2__6Player | 801064C0 | 0x9C | - | - | tu_9E530:1 | - | tu_97030 tu_C2F00 | 0 | -; shared 1 | - | -
-no | releasePose1__6Player | 8010655C | 0x60 | - | - | tu_9E530:1 | - | tu_97030 tu_C2F00 | 0 | -; shared 1 | - | -
-no | pressPose1__6Player | 801065BC | 0x98 | - | - | tu_9E530:1 | - | tu_97030 tu_C2F00 | 0 | -; shared 1 | - | -
-no | throwPowerRight__6Player | 80106654 | 0x74 | - | - | tu_9E530:1 | - | tu_97030 tu_C2F00 | 0 | -; shared 2 | - | -
-no | throwRight__6Player | 801066C8 | 0x88 | - | - | tu_9E530:1 | - | tu_97030 tu_C2F00 | 0 | -; shared 2 | - | -
-ro-no ro:shared D_800BA384 da:- | windUpRight__6Player | 80106750 | 0x44 | - | - | tu_9E530:1 | - | tu_97030 tu_C2F00 | 0 | -; shared 1 | - | -
-no | throwPowerLeft__6Player | 80106794 | 0x74 | - | - | tu_9E530:1 | - | tu_97030 tu_C2F00 | 0 | -; shared 2 | - | -
-no | throwLeft__6Player | 80106808 | 0x88 | - | - | tu_9E530:1 | - | tu_97030 tu_C2F00 | 0 | -; shared 2 | - | -
-ro-no ro:shared D_800BA384 da:- | windUpLeft__6Player | 80106890 | 0x44 | - | - | tu_9E530:1 | - | tu_97030 tu_C2F00 | 0 | -; shared 1 | - | -
-no | sendInput__6Playerl | 801068D4 | 0x48 | - | activatePowerup__6Player windUpPowerup__6Player pressWheelie__6Player releaseLeanBack__6Player pressLeanBack__6Player releaseLeanForward__6Player pressLeanForward__6Player fullBunnyHop__6Player shortBunnyHop__6Player windUpBunnyHop__6Player releaseSkidRight__6Player pressSkidRight__6Player releaseSkidLeft__6Player pressSkidLeft__6Player releaseTurnRight__6Player pressTurnRight__6Player releaseTurnLeft__6Player pressTurnLeft__6Player releaseBrake__6Player pressBrake__6Player releaseAccelerate__6Player | - | - | tu_97030 tu_C2F00 | 0 | -; shared 1 | - | -
-no | placeMarker__6Player | 8010691C | 0xFC | - | - | - | - | tu_94390 tu_9C470 tu_BFF50 | 5 | -; shared 4 | - | -
-no | findNearHouseTarget__6Player | 80106A18 | 0x34 | - | - | - | isHouseTarget__6PlayerP10GameObject | tu_B4920 | 1 | -; shared 1 | - | -
-no | isHouseTarget__6PlayerP10GameObject | 80106A4C | 0x60 | - | findNearHouseTarget__6Player | - | - | tu_BE2F0 tu_C2F00 | 0 | - | - | -
+ro-no ro:shared D_800BA384 da:- | rightIfFlipped__6Player | 80105AF0 | 0x134 | - | - | collision_grid:1 | - | scripted_object | 1 | -; shared 1 | - | -
+no | playSound__6Playerl | 80105C24 | 0xCC | - | - | tbl:_vt.6Player | - | music_player game_object | 0 | -; shared 3 | - | -
+ro-no ro:shared D_800BA384 da:- | openSounds__6Player | 80105CF0 | 0x58 | - | - | tbl:_vt.6Player | - | game_object name_utils | 1: SCPGIRL | -; shared 1 | - | -
+no | func_80105D48 | 80105D48 | 0x3C | - | - | chase_camera:1 | - | - | 0 | - | - | -
+no | unpause__6Player | 80105D84 | 0xA0 | - | - | game_session_frame:2 tutorial:2 | readInputs__6Player | sound_front_end round_clock scripted_object | 0 | -; shared 3 | - | -
+no | isOnRamp__6Player | 80105E24 | 0x50 | - | crash__6PlayerP10GameObject | driving_motion:1 | - | token_list | 0 | - | - | -
+no | spitEffect__6PlayerScl | 80105E74 | 0x40 | - | custom__6PlayerUc pressAccelerate__6Player | - | - | scripted_object particle_effect | 0 | - | - | -
+no | showText__6PlayerPCc | 80105EB4 | 0x5C | - | advance__6Playerl | ui_manager:1 house_events:2 scripted_object:1 | - | game_object name_utils particle_effect | 1: FXfont | - | - | -
+ro-no ro:shared D_800BA384 da:- | func_80105F10 | 80105F10 | 0x20 | - | - | round_clock:1 | - | - | 0 | - | - | -
+ro-no ro:shared D_800BA384 da:- | hideArrow__6Player | 80105F30 | 0x58 | - | updateArrows__6Player | tutorial:5 | - | game_object name_utils | 1 | - | - | -
+no | showArrowRight__6Player | 80105F88 | 0x5C | - | updateArrows__6Player | tutorial:3 | - | game_object name_utils | 1 | - | - | -
+no | showArrowLeft__6Player | 80105FE4 | 0x5C | - | updateArrows__6Player | tutorial:2 | - | game_object name_utils | 1 | - | - | -
+ro-no ro:shared D_800BA384 da:- | resume__6Player | 80106040 | 0x58 | - | - | player_input:1 | - | sound_front_end round_clock | 0 | -; shared 2 | - | -
+no | pause__6Player | 80106098 | 0x5C | - | - | player_input:1 | - | sound_front_end round_clock | 0 | -; shared 2 | - | -
+no | bump__6PlayerP10GameObject | 801060F4 | 0x1C | - | - | tbl:_vt.6Player | - | game_object | 0 | - | - | -
+ro-no ro:shared D_800BA384 da:- | isFast__6Player | 80106110 | 0x30 | - | advance__6Playerl custom__6PlayerUc | game_sub_context:1 scripted_object:1 driving_motion:2 | - | - | 0 | - | - | -
+ro-no ro:shared D_800BA384 da:- | canThrow__6Player | 80106140 | 0x54 | - | placeShadow__6Playerl unfreeze__6Player | tutorial:1 scripted_object:1 | - | - | 0 | - | - | -
+no | Model_SwitchAnim | 80106194 | 0x8C | - | - | - | - | gol_animated_entity | 0 | - | - | -
+ro-no ro:shared D_800BA384 da:- | prevAnim__6Player | 80106220 | 0x24 | - | - | tbl:_vt.6Player | - | object_table | 0 | -; shared 1 | - | -
+no | nextAnim__6Player | 80106244 | 0x24 | - | - | tbl:_vt.6Player | - | object_table | 0 | -; shared 1 | - | -
+no | releasePose4__6Player | 80106268 | 0x60 | - | - | player_input:1 | - | round_clock scripted_object | 0 | -; shared 1 | - | -
+no | pressPose4__6Player | 801062C8 | 0x9C | - | - | player_input:1 | - | round_clock scripted_object | 0 | -; shared 1 | - | -
+no | releasePose3__6Player | 80106364 | 0x60 | - | - | player_input:1 | - | round_clock scripted_object | 0 | -; shared 1 | - | -
+no | pressPose3__6Player | 801063C4 | 0x9C | - | - | player_input:1 | - | round_clock scripted_object | 0 | -; shared 1 | - | -
+ro-no ro:shared D_800BA384 da:- | releasePose2__6Player | 80106460 | 0x60 | - | - | player_input:1 | - | round_clock scripted_object | 0 | -; shared 1 | - | -
+ro-no ro:shared D_800BA384 da:- | pressPose2__6Player | 801064C0 | 0x9C | - | - | player_input:1 | - | round_clock scripted_object | 0 | -; shared 1 | - | -
+no | releasePose1__6Player | 8010655C | 0x60 | - | - | player_input:1 | - | round_clock scripted_object | 0 | -; shared 1 | - | -
+no | pressPose1__6Player | 801065BC | 0x98 | - | - | player_input:1 | - | round_clock scripted_object | 0 | -; shared 1 | - | -
+no | throwPowerRight__6Player | 80106654 | 0x74 | - | - | player_input:1 | - | round_clock scripted_object | 0 | -; shared 2 | - | -
+no | throwRight__6Player | 801066C8 | 0x88 | - | - | player_input:1 | - | round_clock scripted_object | 0 | -; shared 2 | - | -
+ro-no ro:shared D_800BA384 da:- | windUpRight__6Player | 80106750 | 0x44 | - | - | player_input:1 | - | round_clock scripted_object | 0 | -; shared 1 | - | -
+no | throwPowerLeft__6Player | 80106794 | 0x74 | - | - | player_input:1 | - | round_clock scripted_object | 0 | -; shared 2 | - | -
+no | throwLeft__6Player | 80106808 | 0x88 | - | - | player_input:1 | - | round_clock scripted_object | 0 | -; shared 2 | - | -
+ro-no ro:shared D_800BA384 da:- | windUpLeft__6Player | 80106890 | 0x44 | - | - | player_input:1 | - | round_clock scripted_object | 0 | -; shared 1 | - | -
+no | sendInput__6Playerl | 801068D4 | 0x48 | - | activatePowerup__6Player windUpPowerup__6Player pressWheelie__6Player releaseLeanBack__6Player pressLeanBack__6Player releaseLeanForward__6Player pressLeanForward__6Player fullBunnyHop__6Player shortBunnyHop__6Player windUpBunnyHop__6Player releaseSkidRight__6Player pressSkidRight__6Player releaseSkidLeft__6Player pressSkidLeft__6Player releaseTurnRight__6Player pressTurnRight__6Player releaseTurnLeft__6Player pressTurnLeft__6Player releaseBrake__6Player pressBrake__6Player releaseAccelerate__6Player | - | - | round_clock scripted_object | 0 | -; shared 1 | - | -
+no | placeMarker__6Player | 8010691C | 0xFC | - | - | - | - | object_name_table camera_rig game_object | 5 | -; shared 4 | - | -
+no | findNearHouseTarget__6Player | 80106A18 | 0x34 | - | - | - | isHouseTarget__6PlayerP10GameObject | collision_grid | 1 | -; shared 1 | - | -
+no | isHouseTarget__6PlayerP10GameObject | 80106A4C | 0x60 | - | findNearHouseTarget__6Player | - | - | route scripted_object | 0 | - | - | -
 no | canTakePaper__6PlayerP10GameObject | 80106AAC | 0x40 | - | findAimTarget__6Player | - | - | - | 0 | - | - | -
-no | showMarker__6Playerl | 80106AEC | 0x34 | - | custom__6PlayerUc | - | - | tu_94390 tu_BFF50 | 1 | -; shared 1 | - | -
-ro-no ro:shared D_800BA384 da:- | unfreeze__6Player | 80106B20 | 0x74 | - | - | tbl:_vt.6Player | canThrow__6Player | libc tu_C2F00 | 0 | - | - | -
-no | unfreezeWithPapers__6Playerl | 80106B94 | 0xE0 | - | custom__6PlayerUc | - | - | tu_97030 tu_BCAA0 tu_BCFA0 | 0 | -; shared 2 | - | -
-no | earthquake__6Player | 80106C74 | 0x94 | - | custom__6PlayerUc | - | - | tu_BA380 tu_BFF50 tu_DD50 | 2: FXQUAKE | -; shared 2 | - | -
-no | playEffect__6PlayerPCc | 80106D08 | 0x3C | - | - | tu_D1840:1 | - | tu_BFF50 tu_E27E0 | 0 | - | - | -
-no | endStun__6Player | 80106D44 | 0x40 | - | advance__6Playerl custom__6PlayerUc | - | - | tu_984C0 tu_BFF50 | 0 | -; shared 1 | - | -
-no | stun__6Playerl | 80106D84 | 0x1C | - | custom__6PlayerUc | tu_D1840:1 | - | tu_BFF50 | 0 | - | - | -
-ro-no ro:shared D_800BA384 da:- | pickUpBundle__6Playerl | 80106DA0 | 0x104 | - | - | tu_CFE20:1 | - | tu_B38C0 tu_BFF50 tu_C2F00 tu_DD50 tu_E27E0 | 1: FXbundle | - | - | -
-no | takePowerup__6Playerl | 80106EA4 | 0xAC | - | advance__6Playerl | tu_CFE20:1 | - | tu_BFF50 tu_C2F00 tu_DD50 tu_E27E0 | 1: FXpowrup | - | - | -
-ro-no ro:shared D_800BA384 da:- | activatePowerup__6Player | 80106F50 | 0x48 | - | - | tu_9E530:1 | sendInput__6Playerl | tu_C2F00 | 0 | - | - | -
-no | windUpPowerup__6Player | 80106F98 | 0x1C | - | - | tu_9E530:1 | sendInput__6Playerl | - | 0 | - | - | -
+no | showMarker__6Playerl | 80106AEC | 0x34 | - | custom__6PlayerUc | - | - | object_name_table game_object | 1 | -; shared 1 | - | -
+ro-no ro:shared D_800BA384 da:- | unfreeze__6Player | 80106B20 | 0x74 | - | - | tbl:_vt.6Player | canThrow__6Player | libc scripted_object | 0 | - | - | -
+no | unfreezeWithPapers__6Playerl | 80106B94 | 0xE0 | - | custom__6PlayerUc | - | - | round_clock object_desc object_desc_db | 0 | -; shared 2 | - | -
+no | earthquake__6Player | 80106C74 | 0x94 | - | custom__6PlayerUc | - | - | game_object_manager game_object name_utils | 2: FXQUAKE | -; shared 2 | - | -
+no | playEffect__6PlayerPCc | 80106D08 | 0x3C | - | - | driving_motion:1 | - | game_object particle_effect | 0 | - | - | -
+no | endStun__6Player | 80106D44 | 0x40 | - | advance__6Playerl custom__6PlayerUc | - | - | camera_driver game_object | 0 | -; shared 1 | - | -
+no | stun__6Playerl | 80106D84 | 0x1C | - | custom__6PlayerUc | driving_motion:1 | - | game_object | 0 | - | - | -
+ro-no ro:shared D_800BA384 da:- | pickUpBundle__6Playerl | 80106DA0 | 0x104 | - | - | collectable:1 | - | object_table game_object scripted_object name_utils particle_effect | 1: FXbundle | - | - | -
+no | takePowerup__6Playerl | 80106EA4 | 0xAC | - | advance__6Playerl | collectable:1 | - | game_object scripted_object name_utils particle_effect | 1: FXpowrup | - | - | -
+ro-no ro:shared D_800BA384 da:- | activatePowerup__6Player | 80106F50 | 0x48 | - | - | player_input:1 | sendInput__6Playerl | scripted_object | 0 | - | - | -
+no | windUpPowerup__6Player | 80106F98 | 0x1C | - | - | player_input:1 | sendInput__6Playerl | - | 0 | - | - | -
 no | pressWheelie__6Player | 80106FB4 | 0x24 | - | - | - | sendInput__6Playerl | - | 0 | - | - | -
-no | releaseLeanBack__6Player | 80106FD8 | 0x34 | - | - | tu_9E530:1 | sendInput__6Playerl | - | 0 | - | - | -
-no | pressLeanBack__6Player | 8010700C | 0x34 | - | - | tu_9E530:1 | sendInput__6Playerl | - | 0 | - | - | -
-ro-no ro:shared D_800BA384 da:- | releaseLeanForward__6Player | 80107040 | 0x34 | - | - | tu_9E530:1 | sendInput__6Playerl | - | 0 | - | - | -
-no | pressLeanForward__6Player | 80107074 | 0x34 | - | - | tu_9E530:1 | sendInput__6Playerl | - | 0 | - | - | -
-no | fullBunnyHop__6Player | 801070A8 | 0x2C | - | - | tu_9E530:1 | sendInput__6Playerl | - | 0 | - | - | -
-no | shortBunnyHop__6Player | 801070D4 | 0x2C | - | - | tu_9E530:1 | sendInput__6Playerl | - | 0 | - | - | -
-ro-no ro:shared D_800BA384 da:- | windUpBunnyHop__6Player | 80107100 | 0x24 | - | - | tu_9E530:1 | sendInput__6Playerl | - | 0 | - | - | -
-no | releaseSkidBack__6Player | 80107124 | 0x8 | - | - | tu_9E530:1 | - | - | 0 | - | - | -
-no | pressSkidBack__6Player | 8010712C | 0xC | - | - | tu_9E530:1 | - | - | 0 | - | - | -
-no | releaseSkidForward__6Player | 80107138 | 0x8 | - | - | tu_9E530:1 | - | - | 0 | - | - | -
-ro-no ro:shared D_800BA384 da:- | pressSkidForward__6Player | 80107140 | 0xC | - | - | tu_9E530:1 | - | - | 0 | - | - | -
-no | releaseSkidRight__6Player | 8010714C | 0x30 | - | - | tu_9E530:1 | sendInput__6Playerl | - | 0 | - | - | -
-no | pressSkidRight__6Player | 8010717C | 0x30 | - | - | tu_9E530:1 | sendInput__6Playerl | - | 0 | - | - | -
-no | releaseSkidLeft__6Player | 801071AC | 0x30 | - | - | tu_9E530:1 | sendInput__6Playerl | - | 0 | - | - | -
-no | pressSkidLeft__6Player | 801071DC | 0x30 | - | - | tu_9E530:1 | sendInput__6Playerl | - | 0 | - | - | -
-no | releaseTurnRight__6Player | 8010720C | 0x30 | - | - | tu_9E530:1 | sendInput__6Playerl | - | 0 | - | - | -
-no | pressTurnRight__6Player | 8010723C | 0x30 | - | - | tu_9E530:1 | sendInput__6Playerl | - | 0 | - | - | -
-no | releaseTurnLeft__6Player | 8010726C | 0x30 | - | - | tu_9E530:1 | sendInput__6Playerl | - | 0 | - | - | -
-no | pressTurnLeft__6Player | 8010729C | 0x30 | - | - | tu_9E530:1 | sendInput__6Playerl | - | 0 | - | - | -
-no | releaseBrake__6Player | 801072CC | 0x30 | - | - | tu_9E530:1 | sendInput__6Playerl | - | 0 | - | - | -
-no | pressBrake__6Player | 801072FC | 0x30 | - | - | tu_9E530:1 | sendInput__6Playerl | - | 0 | - | - | -
-no | releaseAccelerate__6Player | 8010732C | 0x30 | - | - | tu_9E530:1 | sendInput__6Playerl | - | 0 | - | - | -
-no | pressAccelerate__6Player | 8010735C | 0xA8 | - | - | tu_9E530:1 | spitEffect__6PlayerScl | tu_C2F00 | 0 | - | - | -
-no | _._6Player | 80107404 | 0x2C | - | - | tbl:_vt.6Player | - | tu_C2F00 | 1 | -; shared 1 | - | -
-ro-no ro:shared D_800BA384 da:- | release__6Player | 80107430 | 0x4C | - | - | tbl:_vt.6Player | - | tu_C2F00 | 0 | -; shared 1 | - | -
+no | releaseLeanBack__6Player | 80106FD8 | 0x34 | - | - | player_input:1 | sendInput__6Playerl | - | 0 | - | - | -
+no | pressLeanBack__6Player | 8010700C | 0x34 | - | - | player_input:1 | sendInput__6Playerl | - | 0 | - | - | -
+ro-no ro:shared D_800BA384 da:- | releaseLeanForward__6Player | 80107040 | 0x34 | - | - | player_input:1 | sendInput__6Playerl | - | 0 | - | - | -
+no | pressLeanForward__6Player | 80107074 | 0x34 | - | - | player_input:1 | sendInput__6Playerl | - | 0 | - | - | -
+no | fullBunnyHop__6Player | 801070A8 | 0x2C | - | - | player_input:1 | sendInput__6Playerl | - | 0 | - | - | -
+no | shortBunnyHop__6Player | 801070D4 | 0x2C | - | - | player_input:1 | sendInput__6Playerl | - | 0 | - | - | -
+ro-no ro:shared D_800BA384 da:- | windUpBunnyHop__6Player | 80107100 | 0x24 | - | - | player_input:1 | sendInput__6Playerl | - | 0 | - | - | -
+no | releaseSkidBack__6Player | 80107124 | 0x8 | - | - | player_input:1 | - | - | 0 | - | - | -
+no | pressSkidBack__6Player | 8010712C | 0xC | - | - | player_input:1 | - | - | 0 | - | - | -
+no | releaseSkidForward__6Player | 80107138 | 0x8 | - | - | player_input:1 | - | - | 0 | - | - | -
+ro-no ro:shared D_800BA384 da:- | pressSkidForward__6Player | 80107140 | 0xC | - | - | player_input:1 | - | - | 0 | - | - | -
+no | releaseSkidRight__6Player | 8010714C | 0x30 | - | - | player_input:1 | sendInput__6Playerl | - | 0 | - | - | -
+no | pressSkidRight__6Player | 8010717C | 0x30 | - | - | player_input:1 | sendInput__6Playerl | - | 0 | - | - | -
+no | releaseSkidLeft__6Player | 801071AC | 0x30 | - | - | player_input:1 | sendInput__6Playerl | - | 0 | - | - | -
+no | pressSkidLeft__6Player | 801071DC | 0x30 | - | - | player_input:1 | sendInput__6Playerl | - | 0 | - | - | -
+no | releaseTurnRight__6Player | 8010720C | 0x30 | - | - | player_input:1 | sendInput__6Playerl | - | 0 | - | - | -
+no | pressTurnRight__6Player | 8010723C | 0x30 | - | - | player_input:1 | sendInput__6Playerl | - | 0 | - | - | -
+no | releaseTurnLeft__6Player | 8010726C | 0x30 | - | - | player_input:1 | sendInput__6Playerl | - | 0 | - | - | -
+no | pressTurnLeft__6Player | 8010729C | 0x30 | - | - | player_input:1 | sendInput__6Playerl | - | 0 | - | - | -
+no | releaseBrake__6Player | 801072CC | 0x30 | - | - | player_input:1 | sendInput__6Playerl | - | 0 | - | - | -
+no | pressBrake__6Player | 801072FC | 0x30 | - | - | player_input:1 | sendInput__6Playerl | - | 0 | - | - | -
+no | releaseAccelerate__6Player | 8010732C | 0x30 | - | - | player_input:1 | sendInput__6Playerl | - | 0 | - | - | -
+no | pressAccelerate__6Player | 8010735C | 0xA8 | - | - | player_input:1 | spitEffect__6PlayerScl | scripted_object | 0 | - | - | -
+no | _._6Player | 80107404 | 0x2C | - | - | tbl:_vt.6Player | - | scripted_object | 1 | -; shared 1 | - | -
+ro-no ro:shared D_800BA384 da:- | release__6Player | 80107430 | 0x4C | - | - | tbl:_vt.6Player | - | scripted_object | 0 | -; shared 1 | - | -
 no | setStick__6Playerlff | 8010747C | 0x20 | - | - | tbl:_vt.6Player | updateArrows__6Player | - | 0 | - | - | -
-no | reset__6Player | 8010749C | 0x64 | - | - | tbl:_vt.6Player | - | tu_C2F00 | 0 | - | - | -
-ro-no ro:shared D_800BA384 da:- | func_80107500 | 80107500 | 0xA4 | - | award__12TrickCounter | tu_A2C70:1 tu_BD9A0:2 | - | sprintf tu_A2C70 | 2 | -; shared 1 | - | -
-no | startJump__12TrickCounter | 801075A4 | 0x30 | - | - | tu_D1840:2 | - | - | 1 | - | - | -
+no | reset__6Player | 8010749C | 0x64 | - | - | tbl:_vt.6Player | - | scripted_object | 0 | - | - | -
+ro-no ro:shared D_800BA384 da:- | func_80107500 | 80107500 | 0xA4 | - | award__12TrickCounter | ui_manager:1 house_events:2 | - | sprintf ui_manager | 2 | -; shared 1 | - | -
+no | startJump__12TrickCounter | 801075A4 | 0x30 | - | - | driving_motion:2 | - | - | 1 | - | - | -
 no | __12TrickCounter | 801075D4 | 0x30 | - | - | - | - | - | 0 | - | - | -
 no | func_80107604 | 80107604 | 0x20 | - | - | - | - | - | 0 | - | - | -
 no | func_80107624 | 80107624 | 0x20 | - | - | - | - | - | 0 | - | - | -
@@ -136,7 +136,7 @@ no | getStickX__6Player | 801077CC | 0xC | - | - | - | - | - | 0 | - | - | -
 no | isSkidTurning__6Player | 801077D8 | 0x24 | - | - | - | - | - | 0 | - | - | -
 no | func_801077FC | 801077FC | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | func_80107804 | 80107804 | 0xC | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_80107810 | 80107810 | 0x8 | - | func_8010783C func_80107860 | tu_D1840:1 | - | - | 0 | - | - | -
+open ro:- da:- | func_80107810 | 80107810 | 0x8 | - | func_8010783C func_80107860 | driving_motion:1 | - | - | 0 | - | - | -
 no | func_80107818 | 80107818 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | func_80107824 | 80107824 | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | func_8010782C | 8010782C | 0x8 | - | - | - | - | - | 0 | - | - | -
@@ -151,12 +151,12 @@ open ro:- da:- | func_801078B0 | 801078B0 | 0xC | - | - | - | - | - | 0 | - | - 
 no | func_801078BC | 801078BC | 0x10 | - | - | - | - | - | 0 | - | - | -
 no | hasNoTarget__6Player | 801078CC | 0x1C | - | - | - | - | - | 0 | - | - | -
 no | func_801078E8 | 801078E8 | 0x1C | - | - | - | - | - | 0 | - | - | -
-no | func_80107904 | 80107904 | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_46B40
+no | func_80107904 | 80107904 | 0xC | - | - | - | - | - | 0 | - | - | 1: gol_file_parser
 open ro:- da:- | func_80107910 | 80107910 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | func_8010791C | 8010791C | 0xC | - | - | - | - | - | 0 | - | - | -
 no | func_80107928 | 80107928 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | isPosing__6Player | 80107934 | 0x20 | - | - | - | - | - | 0 | - | - | -
-no | isPose4Held__6Player | 80107954 | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_103130
+no | isPose4Held__6Player | 80107954 | 0xC | - | - | - | - | - | 0 | - | - | 1: ui_level_intro
 open ro:- da:- | isPose3Held__6Player | 80107960 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | isPose2Held__6Player | 8010796C | 0xC | - | - | - | - | - | 0 | - | - | -
 no | isPose1Held__6Player | 80107978 | 0xC | - | - | - | - | - | 0 | - | - | -
@@ -170,7 +170,7 @@ no | isSkidRightHeld__6Player | 801079CC | 0xC | - | - | - | - | - | 0 | - | - |
 no | isSkidLeftHeld__6Player | 801079D8 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | isTurnRightHeld__6Player | 801079E4 | 0xC | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | isTurnLeftHeld__6Player | 801079F0 | 0xC | - | - | - | - | - | 0 | - | - | -
-no | isBrakeHeld__6Player | 801079FC | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_318E0
+no | isBrakeHeld__6Player | 801079FC | 0xC | - | - | - | - | - | 0 | - | - | 1: n64_render_context
 no | isAccelerateHeld__6Player | 80107A08 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | exists__6Player | 80107A14 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
 no | get__6Player | 80107A24 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -

@@ -1,34 +1,34 @@
-# src/seg3/tu_FF910  us rom FF910-102104  vram 801375E0-80139DD4  39 functions
+# src/seg3/level_sign  us rom FF910-102104  vram 801375E0-80139DD4  39 functions
 # rodata: 104 labels 8012AA20-8012AEE0
 # data: 6 labels 801481F0-80148210
-# table _vt.9LevelSign (tu_FF910, 76 ptrs): _._9LevelSign release__9LevelSign advance__9LevelSignl render__9LevelSign reset__9LevelSign focusIn__9LevelSign focusOut__9LevelSign select__9LevelSign pressRight__9LevelSign releaseRight__9LevelSign pressLeft__9LevelSign releaseLeft__9LevelSign pressUp__9LevelSign releaseUp__9LevelSign pressDown__9LevelSign releaseDown__9LevelSign func_80139DAC func_80139DA4 func_80139D9C func_80139D94  + elsewhere tu_AFA30:2 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
+# table _vt.9LevelSign (level_sign, 76 ptrs): _._9LevelSign release__9LevelSign advance__9LevelSignl render__9LevelSign reset__9LevelSign focusIn__9LevelSign focusOut__9LevelSign select__9LevelSign pressRight__9LevelSign releaseRight__9LevelSign pressLeft__9LevelSign releaseLeft__9LevelSign pressUp__9LevelSign releaseUp__9LevelSign pressDown__9LevelSign releaseDown__9LevelSign func_80139DAC func_80139DA4 func_80139D9C func_80139D94  + elsewhere ui_element:2 game_object:19 scripted_object:16 gol_world_entity:19
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | drawArrows__9LevelSign | 801375E0 | 0x4F0 | - | render__9LevelSign | - | - | libc sprintf tu_94390 tu_94AA0 tu_AFA30 tu_BFF50 tu_DBE20 tu_DD50 | 23: NEED | gLockedLevelTimer; shared 5 | - | -
-ro-no ro:shared D_8012AA38 da:shared gLockedLevelTimer | drawMedal__9LevelSign | 80137AD0 | 0x304 | - | render__9LevelSign | - | - | sprintf tu_94390 tu_94AA0 tu_BFF50 tu_DBE20 tu_DD50 | 19: UABL || UABZ || BRONZE || UASR || SILVER || UAGD | -; shared 4 | - | -
-no | drawCounts__9LevelSignP14LevelSlotFlagsP11LevelRecordP9LevelInfol | 80137DD4 | 0x39C | - | render__9LevelSign | - | - | sprintf tu_4B220 tu_94390 tu_BE2F0 tu_BFF50 tu_DBE20 | 18: of %d || LEVEL || COMPLETE! | gLockedLevelTimer D_80127964 gLevelSignTurning gLevelSignTurnEnded; shared 5 | - | -
-ro-no ro:shared D_8012AA38 da:shared gLockedLevelTimer | drawScore__9LevelSignP11LevelRecord | 80138170 | 0x1B0 | - | - | - | - | sprintf tu_94390 tu_94AA0 tu_DBE20 | 10: SCORE | -; shared 3 | - | -
-ro-no ro:shared D_8012AA38 da:shared gLockedLevelTimer | render__9LevelSign | 80138320 | 0x3D4 | - | - | tbl:_vt.9LevelSign | drawArrows__9LevelSign drawMedal__9LevelSign drawCounts__9LevelSignP14LevelSlotFlagsP11LevelRecordP9LevelInfol drawInfoPanel__9LevelSignP9UiElementSc | libc tu_94390 tu_94AA0 tu_AFA30 tu_BFF50 tu_DBE20 tu_DD50 | 16: INFO | gLevelSignTurning; shared 4 | - | -
-no | drawInfoPanel__9LevelSignP9UiElementSc | 801386F4 | 0x514 | - | render__9LevelSign | - | - | libc sprintf tu_8EB0 tu_94390 tu_94AA0 tu_BFF50 tu_DBE20 tu_DD50 | 20: DABL || DABZ || DASR || DAGD || DAMT || CN1 | D_80127964; shared 4 | - | -
-no | advance__9LevelSignl | 80138C08 | 0x390 | - | - | tbl:_vt.9LevelSign | - | libc tu_1F7F0 tu_8EB0 tu_94390 tu_AFA30 tu_B3770 | 4 | gLockedLevelTimer D_80127964 gLevelSignTurn gLevelSignTurning gLevelSignTurnEnded gLevelSignBlink gLevelSignBlinkPhase gLevelSignBlinkTimer; shared 3 | - | -
-no | focusIn__9LevelSign | 80138F98 | 0x134 | - | - | tbl:_vt.9LevelSign | - | libc tu_1F7F0 tu_8EB0 tu_9FDA0 tu_AFA30 tu_B3770 | 0 | gLockedLevelTimer D_80127964 gLevelSignTurning gLevelSignTurnEnded gLevelSignBlink; shared 3 | - | -
-no | select__9LevelSign | 801390CC | 0x198 | - | - | tbl:_vt.9LevelSign | findNextLocked__9LevelSign | libc tu_4C370 tu_94AA0 tu_A2470 tu_A80B0 tu_AFA30 tu_DD50 | 1: STTutor ||  | -; shared 5 | - | -
-no | findNextLocked__9LevelSign | 80139264 | 0x118 | - | select__9LevelSign | - | - | libc tu_94AA0 tu_AFA30 tu_DD50 | 0 | -; shared 5 | - | -
-no | pressRight__9LevelSign | 8013937C | 0x250 | - | - | tbl:_vt.9LevelSign | - | tu_1F7F0 tu_94390 tu_94AA0 tu_AFA30 tu_B3770 tu_DD50 | 2 | gLockedLevelTimer D_80127964 gLevelSignTurn gLevelSignTurning gLevelSignTurnEnded; shared 3 | - | -
-no | pressLeft__9LevelSign | 801395CC | 0x14C | - | - | tbl:_vt.9LevelSign | - | tu_1F7F0 tu_94390 tu_AFA30 tu_B3770 | 2 | gLockedLevelTimer D_80127964 gLevelSignTurn gLevelSignTurning gLevelSignTurnEnded; shared 1 | - | -
-no | pressUp__9LevelSign | 80139718 | 0xE8 | - | - | tbl:_vt.9LevelSign | - | tu_1F7F0 tu_AFA30 tu_B3770 | 0 | gLevelSignTurn gLevelSignTurning gLevelSignTurnEnded | - | -
-ro-no ro:shared D_8012AA28 da:shared gLockedLevelTimer | pressDown__9LevelSign | 80139800 | 0x1E8 | - | - | tbl:_vt.9LevelSign | - | tu_1F7F0 tu_94AA0 tu_AFA30 tu_B3770 tu_DD50 | 0 | gLockedLevelTimer D_80127964 gLevelSignTurn gLevelSignTurning gLevelSignTurnEnded; shared 2 | - | -
+START | drawArrows__9LevelSign | 801375E0 | 0x4F0 | - | render__9LevelSign | - | - | libc sprintf object_name_table level_table ui_element game_object text_renderer name_utils | 23: NEED | gLockedLevelTimer; shared 5 | - | -
+ro-no ro:shared D_8012AA38 da:shared gLockedLevelTimer | drawMedal__9LevelSign | 80137AD0 | 0x304 | - | render__9LevelSign | - | - | sprintf object_name_table level_table game_object text_renderer name_utils | 19: UABL || UABZ || BRONZE || UASR || SILVER || UAGD | -; shared 4 | - | -
+no | drawCounts__9LevelSignP14LevelSlotFlagsP11LevelRecordP9LevelInfol | 80137DD4 | 0x39C | - | render__9LevelSign | - | - | sprintf level_slot_flags object_name_table route game_object text_renderer | 18: of %d || LEVEL || COMPLETE! | gLockedLevelTimer D_80127964 gLevelSignTurning gLevelSignTurnEnded; shared 5 | - | -
+ro-no ro:shared D_8012AA38 da:shared gLockedLevelTimer | drawScore__9LevelSignP11LevelRecord | 80138170 | 0x1B0 | - | - | - | - | sprintf object_name_table level_table text_renderer | 10: SCORE | -; shared 3 | - | -
+ro-no ro:shared D_8012AA38 da:shared gLockedLevelTimer | render__9LevelSign | 80138320 | 0x3D4 | - | - | tbl:_vt.9LevelSign | drawArrows__9LevelSign drawMedal__9LevelSign drawCounts__9LevelSignP14LevelSlotFlagsP11LevelRecordP9LevelInfol drawInfoPanel__9LevelSignP9UiElementSc | libc object_name_table level_table ui_element game_object text_renderer name_utils | 16: INFO | gLevelSignTurning; shared 4 | - | -
+no | drawInfoPanel__9LevelSignP9UiElementSc | 801386F4 | 0x514 | - | render__9LevelSign | - | - | libc sprintf game_sub_context object_name_table level_table game_object text_renderer name_utils | 20: DABL || DABZ || DASR || DAGD || DAMT || CN1 | D_80127964; shared 4 | - | -
+no | advance__9LevelSignl | 80138C08 | 0x390 | - | - | tbl:_vt.9LevelSign | - | libc gol_animated_entity game_sub_context object_name_table ui_element token_list | 4 | gLockedLevelTimer D_80127964 gLevelSignTurn gLevelSignTurning gLevelSignTurnEnded gLevelSignBlink gLevelSignBlinkPhase gLevelSignBlinkTimer; shared 3 | - | -
+no | focusIn__9LevelSign | 80138F98 | 0x134 | - | - | tbl:_vt.9LevelSign | - | libc gol_animated_entity game_sub_context ui_commands ui_element token_list | 0 | gLockedLevelTimer D_80127964 gLevelSignTurning gLevelSignTurnEnded gLevelSignBlink; shared 3 | - | -
+no | select__9LevelSign | 801390CC | 0x198 | - | - | tbl:_vt.9LevelSign | findNextLocked__9LevelSign | libc music_player level_table headline_db route_map ui_element name_utils | 1: STTutor ||  | -; shared 5 | - | -
+no | findNextLocked__9LevelSign | 80139264 | 0x118 | - | select__9LevelSign | - | - | libc level_table ui_element name_utils | 0 | -; shared 5 | - | -
+no | pressRight__9LevelSign | 8013937C | 0x250 | - | - | tbl:_vt.9LevelSign | - | gol_animated_entity object_name_table level_table ui_element token_list name_utils | 2 | gLockedLevelTimer D_80127964 gLevelSignTurn gLevelSignTurning gLevelSignTurnEnded; shared 3 | - | -
+no | pressLeft__9LevelSign | 801395CC | 0x14C | - | - | tbl:_vt.9LevelSign | - | gol_animated_entity object_name_table ui_element token_list | 2 | gLockedLevelTimer D_80127964 gLevelSignTurn gLevelSignTurning gLevelSignTurnEnded; shared 1 | - | -
+no | pressUp__9LevelSign | 80139718 | 0xE8 | - | - | tbl:_vt.9LevelSign | - | gol_animated_entity ui_element token_list | 0 | gLevelSignTurn gLevelSignTurning gLevelSignTurnEnded | - | -
+ro-no ro:shared D_8012AA28 da:shared gLockedLevelTimer | pressDown__9LevelSign | 80139800 | 0x1E8 | - | - | tbl:_vt.9LevelSign | - | gol_animated_entity level_table ui_element token_list name_utils | 0 | gLockedLevelTimer D_80127964 gLevelSignTurn gLevelSignTurning gLevelSignTurnEnded; shared 2 | - | -
 no | focusOut__9LevelSign | 801399E8 | 0x8 | - | - | tbl:_vt.9LevelSign | - | - | 0 | - | - | -
-ro-no ro:shared D_8012AA28 da:shared gLockedLevelTimer | _._9LevelSign | 801399F0 | 0x24 | - | - | tbl:_vt.9LevelSign | - | tu_AFA30 | 1 | - | - | -
-no | __9LevelSign | 80139A14 | 0x34 | - | - | tu_A2C70:1 | - | tu_AFA30 | 1 | - | - | -
-no | release__9LevelSign | 80139A48 | 0x1C | - | - | tbl:_vt.9LevelSign | - | tu_AFA30 | 0 | - | - | 12: tu_102110 tu_103130 tu_103CB0 tu_1049B0 tu_9F5C0 tu_9F7C0
+ro-no ro:shared D_8012AA28 da:shared gLockedLevelTimer | _._9LevelSign | 801399F0 | 0x24 | - | - | tbl:_vt.9LevelSign | - | ui_element | 1 | - | - | -
+no | __9LevelSign | 80139A14 | 0x34 | - | - | ui_manager:1 | - | ui_element | 1 | - | - | -
+no | release__9LevelSign | 80139A48 | 0x1C | - | - | tbl:_vt.9LevelSign | - | ui_element | 0 | - | - | 12: ui_scroll_list ui_level_intro ui_title_screen ui_round_results ui_background_item ui_command_item
 no | setTextScale__9LevelSign | 80139A64 | 0x18 | - | - | - | - | - | 1 | -; shared 1 | - | -
 no | func_80139A7C | 80139A7C | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | updateArrows__9LevelSignl | 80139A84 | 0xE0 | - | - | - | - | tu_94390 | 4 | -; shared 1 | - | -
-no | placeSbhp__9LevelSignP5Vec3f | 80139B64 | 0x90 | - | - | - | - | tu_94390 | 3: SBHP | -; shared 1 | - | -
+no | updateArrows__9LevelSignl | 80139A84 | 0xE0 | - | - | - | - | object_name_table | 4 | -; shared 1 | - | -
+no | placeSbhp__9LevelSignP5Vec3f | 80139B64 | 0x90 | - | - | - | - | object_name_table | 3: SBHP | -; shared 1 | - | -
 no | func_80139BF4 | 80139BF4 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | drawName__9LevelSignPCc | 80139BFC | 0x94 | - | - | - | - | libc tu_94390 tu_AFA30 | 2 | -; shared 2 | - | -
+no | drawName__9LevelSignPCc | 80139BFC | 0x94 | - | - | - | - | libc object_name_table ui_element | 2 | -; shared 2 | - | -
 ro-no ro:shared _vt.9LevelSign da:shared gLockedLevelTimer | func_80139C90 | 80139C90 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | reset__9LevelSign | 80139C98 | 0x98 | - | - | tbl:_vt.9LevelSign | - | tu_1F7F0 tu_AFA30 tu_B3770 | 0 | gLockedLevelTimer D_80127964 gLevelSignTurning gLevelSignTurnEnded gLevelSignBlink | - | -
+no | reset__9LevelSign | 80139C98 | 0x98 | - | - | tbl:_vt.9LevelSign | - | gol_animated_entity ui_element token_list | 0 | gLockedLevelTimer D_80127964 gLevelSignTurning gLevelSignTurnEnded gLevelSignBlink | - | -
 ro-no ro:shared _vt.9LevelSign da:shared gLockedLevelTimer | clearPromptTimers__9LevelSign | 80139D30 | 0x14 | - | - | - | - | - | 0 | gLockedLevelTimer D_80127964 | - | -
 no | getNextLevelName__9LevelSign | 80139D44 | 0xC | - | - | - | - | - | 0 | -; shared 1 | - | -
 ro-no ro:shared _vt.9LevelSign da:- | setNextLevelName__9LevelSignPCc | 80139D50 | 0x24 | - | - | - | - | libc | 0 | -; shared 1 | - | -

@@ -12,7 +12,7 @@ union MotionState_Arg {
     s32 i;
 };
 
-// The base of the behaviours tu_D5370's factory makes (tu_D07B0 .. tu_D9020): a kind (`kind`,
+// The base of the behaviours motion_state_factory's factory makes (aiming_motion .. homing_motion): a kind (`kind`,
 // 0x27 here), the object it drives (`obj`), then the vtable. Its virtuals do nothing; the
 // destructor is not virtual (the factory deletes through this class).
 class MotionState {

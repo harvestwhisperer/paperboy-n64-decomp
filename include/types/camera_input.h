@@ -6,9 +6,9 @@
 
 class CameraDriver;
 
-// The rider's input handler (tu_9CD20): vfunc3 drains the input queue into the round object
+// The rider's input handler (camera_input): vfunc3 drains the input queue into the round object
 // unk68 (an CameraDriver: steering values, its slots 63..78), the bike (gChaseCamera) and the
-// player. Built by tu_86D20 (0x6C bytes).
+// player. Built by game_session (0x6C bytes).
 class CameraInput : public InputHandler {
   public:
     /* 0x68 */ CameraDriver* unk68;

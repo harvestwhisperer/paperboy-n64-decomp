@@ -1,15 +1,15 @@
 #ifndef TRAIL_EFFECT_H
 #define TRAIL_EFFECT_H
 
-// The vtable stays asm (INCLUDE_RODATA in tu_E50C0) until its rename.
+// The vtable stays asm (INCLUDE_RODATA in trail_effect) until its rename.
 #pragma interface
 
 #include "common.h"
 #include "types/trail.h"
 #include "types/effect.h"
 
-// tu_E50C0: the effect for Master.EDB records of type 0x70000 (TrailEffectRecord): a resource from
-// list 5 of gEffectResources driven through tu_E0240 (build and the rest).
+// trail_effect: the effect for Master.EDB records of type 0x70000 (TrailEffectRecord): a resource from
+// list 5 of gEffectResources driven through trail (build and the rest).
 class TrailEffect : public Effect {
   public:
     /* 0x20 */ u8 pad20[0xC];

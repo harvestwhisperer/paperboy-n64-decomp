@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-// A class tu_967F0 defines only an empty destructor of (_._12Unk_800CE8FC); nothing in the ROM
+// A class game_settings defines only an empty destructor of (_._12Unk_800CE8FC); nothing in the ROM
 // constructs or deletes one.
 struct Unk_800CE8FC {
     ~Unk_800CE8FC();
@@ -26,7 +26,7 @@ struct RoundSummary {
 };
 SIZE_ASSERT(RoundSummary, 0x14);
 
-// tu_967F0: the game's settings (paperboy-n64 `ObjA8`/`ObjF`), GameSubContext::unkA8 and the one
+// game_settings: the game's settings (paperboy-n64 `ObjA8`/`ObjF`), GameSubContext::unkA8 and the one
 // instance gGameSettings: sound and music volumes, the difficulty (its LEVELS\<difficulty>.UDB),
 // the player's name, and a per-level byte (unk1C, with overrides in gLevelZoomOverrides).
 class GameSettings {

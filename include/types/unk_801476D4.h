@@ -5,8 +5,8 @@
 #include "types/vector.h"
 #include "types/gol_img_file_writer.h"
 
-// A directional light (tu_10F9E0): a colour and a unit direction, (0, 0, -1) by default. The
-// movie's light events (MovieLightEvent) and the world (tu_10B520) hold them.
+// A directional light (directional_light): a colour and a unit direction, (0, 0, -1) by default. The
+// movie's light events (MovieLightEvent) and the world (world) hold them.
 class Unk_801476D4 {
   public:
     /* 0x0 */ PackedColor color;

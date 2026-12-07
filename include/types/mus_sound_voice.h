@@ -1,7 +1,7 @@
 #ifndef MUS_SOUND_VOICE_H
 #define MUS_SOUND_VOICE_H
 
-// Interface only: tu_40790 keeps the vtable as asm, so its functions keep their ROM order.
+// Interface only: mus_sound_voice keeps the vtable as asm, so its functions keep their ROM order.
 #pragma interface
 
 #include "common.h"
@@ -24,7 +24,7 @@ class SoundVoice {
     virtual class MusSoundBank* getBank() = 0;
 };
 
-// A sound effect voice: one libmus effect handle of a sound bank (tu_40790).
+// A sound effect voice: one libmus effect handle of a sound bank (mus_sound_voice).
 class MusSoundVoice : public SoundVoice {
   public:
     /* 0x04 */ class MusSoundBank* bank;

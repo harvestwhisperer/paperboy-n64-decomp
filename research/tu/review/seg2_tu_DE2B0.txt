@@ -1,15 +1,15 @@
-# src/seg2/tu_DE2B0  us rom DE2B0-DE738  vram 80115ED0-80116358  10 functions
+# src/seg2/anim_world_object  us rom DE2B0-DE738  vram 80115ED0-80116358  10 functions
 # rodata: 2 labels 800BC410-800BC480
-# table _vt.15AnimWorldObject (tu_DE2B0, 12 ptrs): release__15AnimWorldObject update__15AnimWorldObjectl draw__15AnimWorldObject _._15AnimWorldObject load__15AnimWorldObjectP10ObjectDescUcl isAnimated__15AnimWorldObject showPart__15AnimWorldObjectl isPlayer__15AnimWorldObject  + elsewhere tu_DBDA0:1 tu_DE960:3
-# table _vt.17PlayerWorldObject (tu_DE8C0, 12 ptrs): update__15AnimWorldObjectl draw__15AnimWorldObject isAnimated__15AnimWorldObject showPart__15AnimWorldObjectl  + elsewhere tu_DBDA0:1 tu_DE8C0:4 tu_DE960:3
+# table _vt.15AnimWorldObject (anim_world_object, 12 ptrs): release__15AnimWorldObject update__15AnimWorldObjectl draw__15AnimWorldObject _._15AnimWorldObject load__15AnimWorldObjectP10ObjectDescUcl isAnimated__15AnimWorldObject showPart__15AnimWorldObjectl isPlayer__15AnimWorldObject  + elsewhere visual:1 world_object:3
+# table _vt.17PlayerWorldObject (player_world_object, 12 ptrs): update__15AnimWorldObjectl draw__15AnimWorldObject isAnimated__15AnimWorldObject showPart__15AnimWorldObjectl  + elsewhere visual:1 player_world_object:4 world_object:3
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | load__15AnimWorldObjectP10ObjectDescUcl | 80115ED0 | 0x228 | - | - | tbl:_vt.15AnimWorldObject tu_DE8C0:1 | - | tu_1F7F0 tu_43DD0 tu_90C10 tu_BA380 tu_DD50 tu_DE960 | 1: ODB ||  | -; shared 2 | - | -
-no | showPart__15AnimWorldObjectl | 801160F8 | 0x70 | - | - | tbl:_vt.15AnimWorldObject tbl:_vt.17PlayerWorldObject | - | tu_1F7F0 tu_DE960 | 0 | - | - | -
+START | load__15AnimWorldObjectP10ObjectDescUcl | 80115ED0 | 0x228 | - | - | tbl:_vt.15AnimWorldObject player_world_object:1 | - | gol_animated_entity gol_stream track_obj_manager game_object_manager name_utils world_object | 1: ODB ||  | -; shared 2 | - | -
+no | showPart__15AnimWorldObjectl | 801160F8 | 0x70 | - | - | tbl:_vt.15AnimWorldObject tbl:_vt.17PlayerWorldObject | - | gol_animated_entity world_object | 0 | - | - | -
 no | draw__15AnimWorldObject | 80116168 | 0x44 | - | - | tbl:_vt.15AnimWorldObject tbl:_vt.17PlayerWorldObject | - | - | 0 | -; shared 1 | - | -
-no | update__15AnimWorldObjectl | 801161AC | 0x60 | - | - | tbl:_vt.15AnimWorldObject tbl:_vt.17PlayerWorldObject | - | tu_1F7F0 tu_8FDA0 | 0 | - | - | -
-no | release__15AnimWorldObject | 8011620C | 0xB4 | - | - | tbl:_vt.15AnimWorldObject tu_DE8C0:1 | - | tu_90C10 tu_BA380 tu_DE960 | 0 | -; shared 2 | - | -
-ro-no ro:shared _vt.15AnimWorldObject da:- | _._15AnimWorldObject | 801162C0 | 0x24 | - | - | tbl:_vt.15AnimWorldObject tu_DE8C0:1 | - | tu_DE960 | 1 | - | - | -
-no | __15AnimWorldObject | 801162E4 | 0x58 | - | - | tu_DDF60:1 tu_DE8C0:1 | - | tu_DE960 | 1 | - | - | -
+no | update__15AnimWorldObjectl | 801161AC | 0x60 | - | - | tbl:_vt.15AnimWorldObject tbl:_vt.17PlayerWorldObject | - | gol_animated_entity track_obj | 0 | - | - | -
+no | release__15AnimWorldObject | 8011620C | 0xB4 | - | - | tbl:_vt.15AnimWorldObject player_world_object:1 | - | track_obj_manager game_object_manager world_object | 0 | -; shared 2 | - | -
+ro-no ro:shared _vt.15AnimWorldObject da:- | _._15AnimWorldObject | 801162C0 | 0x24 | - | - | tbl:_vt.15AnimWorldObject player_world_object:1 | - | world_object | 1 | - | - | -
+no | __15AnimWorldObject | 801162E4 | 0x58 | - | - | world_object_factory:1 player_world_object:1 | - | world_object | 1 | - | - | -
 no | isPlayer__15AnimWorldObject | 8011633C | 0x8 | - | - | tbl:_vt.15AnimWorldObject | - | - | 0 | - | - | -
 no | isAnimated__15AnimWorldObject | 80116344 | 0x8 | - | - | tbl:_vt.15AnimWorldObject tbl:_vt.17PlayerWorldObject | - | - | 0 | - | - | -
-no | getPartData__15AnimWorldObject | 8011634C | 0xC | - | - | - | - | - | 0 | - | - | 11: tu_108960 tu_10A650 tu_10B520 tu_18120 tu_29290 tu_38440
+no | getPartData__15AnimWorldObject | 8011634C | 0xC | - | - | - | - | - | 0 | - | - | 11: movie_event movie_set world gol_font_base gol_texture_set n64_skeleton

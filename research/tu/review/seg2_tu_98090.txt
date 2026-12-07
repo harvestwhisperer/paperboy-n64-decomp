@@ -1,15 +1,15 @@
-# src/seg2/tu_98090  us rom 98090-9843C  vram 800CFCB0-800D005C  10 functions
+# src/seg2/ui_level_db  us rom 98090-9843C  vram 800CFCB0-800D005C  10 functions
 # rodata: 12 labels 800B49B0-800B4A50
 # data: 1 labels 80127530-80127540
-# table _vt.9UiLevelDb (tu_98090, 2 ptrs): createObject__9UiLevelDbP12ObjectRecordl getWorld__9UiLevelDb
+# table _vt.9UiLevelDb (ui_level_db, 2 ptrs): createObject__9UiLevelDbP12ObjectRecordl getWorld__9UiLevelDb
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | loadHazard__9UiLevelDb | 800CFCB0 | 0x1CC | - | load__9UiLevelDbPCcT1 | - | - | libc tu_8BA90 tu_94AA0 | 11: ALIEN || BRAIN || DYNAMITE || FLAG || FIRE || ZOMBIE | -; shared 2 | - | -
-no | createObject__9UiLevelDbP12ObjectRecordl | 800CFE7C | 0x20 | - | - | tbl:_vt.9UiLevelDb | - | tu_A2C70 | 0 | - | - | -
-no | clear__9UiLevelDb | 800CFE9C | 0x28 | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | - | tu_92FD0 | 0 | - | - | -
-no | load__9UiLevelDbPCcT1 | 800CFEC4 | 0xD0 | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | loadHazard__9UiLevelDb | libc tu_8BA90 tu_93B60 | 0 | -; shared 4 | - | -
-no | _._9UiLevelDb | 800CFF94 | 0x2C | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | - | tu_92FD0 | 1 | gUiLevelDb | - | -
-ro-no ro:shared _vt.9UiLevelDb da:shared gUiLevelDb | __9UiLevelDb | 800CFFC0 | 0x40 | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | - | tu_92FD0 | 1 | gUiLevelDb | - | -
-ro-no ro:shared _vt.9UiLevelDb da:shared gUiLevelDb | getName__9UiLevelDbPc | 800D0000 | 0x24 | - | - | - | - | tu_DD50 | 0 | - | - | 1: tu_96EA0
-no | setName__9UiLevelDbPCc | 800D0024 | 0x1C | - | - | - | - | tu_DD50 | 0 | - | - | 1: tu_96EA0
-ro-no ro:shared _vt.9UiLevelDb da:shared gUiLevelDb | getWorld__9UiLevelDb | 800D0040 | 0xC | - | - | tbl:_vt.9UiLevelDb | - | - | 0 | - | - | 9: tu_10B520 tu_1BE30 tu_41CE0 tu_7FE0 tu_94AA0 tu_96EA0
+START | loadHazard__9UiLevelDb | 800CFCB0 | 0x1CC | - | load__9UiLevelDbPCcT1 | - | - | libc ldb_reader level_table | 11: ALIEN || BRAIN || DYNAMITE || FLAG || FIRE || ZOMBIE | -; shared 2 | - | -
+no | createObject__9UiLevelDbP12ObjectRecordl | 800CFE7C | 0x20 | - | - | tbl:_vt.9UiLevelDb | - | ui_manager | 0 | - | - | -
+no | clear__9UiLevelDb | 800CFE9C | 0x28 | - | - | cinema_state:1 level_state:1 pregame_state:1 front_end_state:1 memcard_state:1 paper_state:1 | - | level_db | 0 | - | - | -
+no | load__9UiLevelDbPCcT1 | 800CFEC4 | 0xD0 | - | - | cinema_state:1 level_state:1 pregame_state:1 front_end_state:1 memcard_state:1 paper_state:1 | loadHazard__9UiLevelDb | libc ldb_reader directory_stack | 0 | -; shared 4 | - | -
+no | _._9UiLevelDb | 800CFF94 | 0x2C | - | - | cinema_state:1 level_state:1 pregame_state:1 front_end_state:1 memcard_state:1 paper_state:1 | - | level_db | 1 | gUiLevelDb | - | -
+ro-no ro:shared _vt.9UiLevelDb da:shared gUiLevelDb | __9UiLevelDb | 800CFFC0 | 0x40 | - | - | cinema_state:1 level_state:1 pregame_state:1 front_end_state:1 memcard_state:1 paper_state:1 | - | level_db | 1 | gUiLevelDb | - | -
+ro-no ro:shared _vt.9UiLevelDb da:shared gUiLevelDb | getName__9UiLevelDbPc | 800D0000 | 0x24 | - | - | - | - | name_utils | 0 | - | - | 1: world_level_db
+no | setName__9UiLevelDbPCc | 800D0024 | 0x1C | - | - | - | - | name_utils | 0 | - | - | 1: world_level_db
+ro-no ro:shared _vt.9UiLevelDb da:shared gUiLevelDb | getWorld__9UiLevelDb | 800D0040 | 0xC | - | - | tbl:_vt.9UiLevelDb | - | - | 0 | - | - | 9: world gol_img_file input_device pak_note_name level_table world_level_db
 no | getInstance__9UiLevelDb | 800D004C | 0x10 | - | - | - | - | - | 0 | gUiLevelDb | - | -

@@ -1,24 +1,24 @@
-# src/seg2/tu_AEDE0  us rom AEDE0-AFA24  vram 800E6A00-800E7644  29 functions
+# src/seg2/controller_pak_menu  us rom AEDE0-AFA24  vram 800E6A00-800E7644  29 functions
 # rodata: 48 labels 800B7150-800B7540
 # data: 1 labels 801284A0-801284B0
-# table D_800B731C (tu_AEDE0, 66 ptrs): _._17ControllerPakMenu release__17ControllerPakMenu advance__17ControllerPakMenul render__17ControllerPakMenu reset__17ControllerPakMenu focusIn__17ControllerPakMenu focusOut__17ControllerPakMenu select__17ControllerPakMenu pressRight__17ControllerPakMenu releaseRight__17ControllerPakMenu pressLeft__17ControllerPakMenu releaseLeft__17ControllerPakMenu pressUp__17ControllerPakMenu releaseUp__17ControllerPakMenu pressDown__17ControllerPakMenu releaseDown__17ControllerPakMenu func_800E75E0 func_800E75D8 func_800E75D0 func_800E75C8  + elsewhere tu_AFA30:2 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:9
+# table D_800B731C (controller_pak_menu, 66 ptrs): _._17ControllerPakMenu release__17ControllerPakMenu advance__17ControllerPakMenul render__17ControllerPakMenu reset__17ControllerPakMenu focusIn__17ControllerPakMenu focusOut__17ControllerPakMenu select__17ControllerPakMenu pressRight__17ControllerPakMenu releaseRight__17ControllerPakMenu pressLeft__17ControllerPakMenu releaseLeft__17ControllerPakMenu pressUp__17ControllerPakMenu releaseUp__17ControllerPakMenu pressDown__17ControllerPakMenu releaseDown__17ControllerPakMenu func_800E75E0 func_800E75D8 func_800E75D0 func_800E75C8  + elsewhere ui_element:2 game_object:19 scripted_object:16 gol_world_entity:9
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | render__17ControllerPakMenu | 800E6A00 | 0x1BC | - | - | tbl:D_800B731C | drawDialogue__17ControllerPakMenu | sprintf tu_DBE20 | 11: %d. || %d || CONTROLLER PAK MENU | -; shared 1 | - | -
-no | drawDialogue__17ControllerPakMenu | 800E6BBC | 0x2B8 | - | render__17ControllerPakMenu | - | - | sprintf tu_DBE20 | 26: Delete file? || File will be lost forever! || Do you really want to delete it? || Delete Aborted || File deleted || Paperboy save uses 1 note, 12 pages | -; shared 1 | - | -
-no | readNotes__17ControllerPakMenuP13PakFileSystem | 800E6E74 | 0x184 | - | deleteNote__17ControllerPakMenu advance__17ControllerPakMenul | - | - | libc tu_4A000 tu_AC440 | 2: PBOY.1 | -; shared 1 | - | -
-no | deleteNote__17ControllerPakMenu | 800E6FF8 | 0x148 | - | - | tu_9FDA0:1 | readNotes__17ControllerPakMenuP13PakFileSystem | sprintf tu_94390 tu_A2C70 tu_AC440 tu_BFF50 | 3 | -; shared 3 | - | -
-ro-no ro:shared D_800B7158 da:- | focusIn__17ControllerPakMenu | 800E7140 | 0x2C | - | - | tbl:D_800B731C | - | tu_AC440 | 0 | -; shared 1 | - | -
-no | showDeleteButtons__17ControllerPakMenu | 800E716C | 0xA8 | - | - | tu_9FDA0:1 | - | tu_94390 tu_A2C70 tu_AC440 tu_BFF50 | 2 | -; shared 3 | - | -
-no | abortDelete__17ControllerPakMenu | 800E7214 | 0x94 | - | - | tu_9FDA0:1 | - | tu_94390 tu_A2C70 tu_BFF50 | 3 | -; shared 2 | - | -
-no | hideDeleteButtons__17ControllerPakMenu | 800E72A8 | 0x54 | - | - | - | - | tu_94390 tu_BFF50 | 2 | -; shared 1 | - | -
+START | render__17ControllerPakMenu | 800E6A00 | 0x1BC | - | - | tbl:D_800B731C | drawDialogue__17ControllerPakMenu | sprintf text_renderer | 11: %d. || %d || CONTROLLER PAK MENU | -; shared 1 | - | -
+no | drawDialogue__17ControllerPakMenu | 800E6BBC | 0x2B8 | - | render__17ControllerPakMenu | - | - | sprintf text_renderer | 26: Delete file? || File will be lost forever! || Do you really want to delete it? || Delete Aborted || File deleted || Paperboy save uses 1 note, 12 pages | -; shared 1 | - | -
+no | readNotes__17ControllerPakMenuP13PakFileSystem | 800E6E74 | 0x184 | - | deleteNote__17ControllerPakMenu advance__17ControllerPakMenul | - | - | libc pak_file_system pak_save_menu | 2: PBOY.1 | -; shared 1 | - | -
+no | deleteNote__17ControllerPakMenu | 800E6FF8 | 0x148 | - | - | ui_commands:1 | readNotes__17ControllerPakMenuP13PakFileSystem | sprintf object_name_table ui_manager pak_save_menu game_object | 3 | -; shared 3 | - | -
+ro-no ro:shared D_800B7158 da:- | focusIn__17ControllerPakMenu | 800E7140 | 0x2C | - | - | tbl:D_800B731C | - | pak_save_menu | 0 | -; shared 1 | - | -
+no | showDeleteButtons__17ControllerPakMenu | 800E716C | 0xA8 | - | - | ui_commands:1 | - | object_name_table ui_manager pak_save_menu game_object | 2 | -; shared 3 | - | -
+no | abortDelete__17ControllerPakMenu | 800E7214 | 0x94 | - | - | ui_commands:1 | - | object_name_table ui_manager game_object | 3 | -; shared 2 | - | -
+no | hideDeleteButtons__17ControllerPakMenu | 800E72A8 | 0x54 | - | - | - | - | object_name_table game_object | 2 | -; shared 1 | - | -
 no | pressDown__17ControllerPakMenu | 800E72FC | 0x1C | - | - | tbl:D_800B731C | - | - | 0 | - | - | -
 no | pressUp__17ControllerPakMenu | 800E7318 | 0x18 | - | - | tbl:D_800B731C | - | - | 0 | - | - | -
-ro-no ro:shared D_800B7158 da:- | select__17ControllerPakMenu | 800E7330 | 0x40 | - | - | tbl:D_800B731C | - | tu_9FDA0 tu_AFA30 | 0 | -; shared 1 | - | -
-ro-no ro:shared D_800B7158 da:- | __17ControllerPakMenu | 800E7370 | 0x54 | - | - | tu_A2C70:1 | - | tu_AFA30 | 1 | - | - | -
-no | release__17ControllerPakMenu | 800E73C4 | 0x1C | - | - | tbl:D_800B731C | - | tu_AFA30 | 0 | - | - | 12: tu_102110 tu_103130 tu_103CB0 tu_1049B0 tu_9F5C0 tu_9F7C0
-ro-no ro:shared D_800B7158 da:- | advance__17ControllerPakMenul | 800E73E0 | 0xE4 | - | - | tbl:D_800B731C | readNotes__17ControllerPakMenuP13PakFileSystem | tu_AC440 | 0 | sPakMessageTime; shared 1 | - | -
-no | drawFreePages__17ControllerPakMenuP12TextRenderer | 800E74C4 | 0x84 | - | - | - | - | sprintf tu_DBE20 | 4 | - | - | -
-no | reset__17ControllerPakMenu | 800E7548 | 0x78 | - | - | tbl:D_800B731C | - | tu_AFA30 | 1 | - | - | -
+ro-no ro:shared D_800B7158 da:- | select__17ControllerPakMenu | 800E7330 | 0x40 | - | - | tbl:D_800B731C | - | ui_commands ui_element | 0 | -; shared 1 | - | -
+ro-no ro:shared D_800B7158 da:- | __17ControllerPakMenu | 800E7370 | 0x54 | - | - | ui_manager:1 | - | ui_element | 1 | - | - | -
+no | release__17ControllerPakMenu | 800E73C4 | 0x1C | - | - | tbl:D_800B731C | - | ui_element | 0 | - | - | 12: ui_scroll_list ui_level_intro ui_title_screen ui_round_results ui_background_item ui_command_item
+ro-no ro:shared D_800B7158 da:- | advance__17ControllerPakMenul | 800E73E0 | 0xE4 | - | - | tbl:D_800B731C | readNotes__17ControllerPakMenuP13PakFileSystem | pak_save_menu | 0 | sPakMessageTime; shared 1 | - | -
+no | drawFreePages__17ControllerPakMenuP12TextRenderer | 800E74C4 | 0x84 | - | - | - | - | sprintf text_renderer | 4 | - | - | -
+no | reset__17ControllerPakMenu | 800E7548 | 0x78 | - | - | tbl:D_800B731C | - | ui_element | 1 | - | - | -
 ro-no ro:shared _vt.17ControllerPakMenu da:- | setState__17ControllerPakMenul | 800E75C0 | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | func_800E75C8 | 800E75C8 | 0x8 | - | - | tbl:D_800B731C | - | - | 0 | - | - | -
 ro-no ro:shared _vt.17ControllerPakMenu da:- | func_800E75D0 | 800E75D0 | 0x8 | - | - | tbl:D_800B731C | - | - | 0 | - | - | -
@@ -31,4 +31,4 @@ ro-no ro:shared _vt.17ControllerPakMenu da:- | releaseRight__17ControllerPakMenu
 no | pressLeft__17ControllerPakMenu | 800E7608 | 0x8 | - | - | tbl:D_800B731C | - | - | 0 | - | - | -
 ro-no ro:shared _vt.17ControllerPakMenu da:- | pressRight__17ControllerPakMenu | 800E7610 | 0x8 | - | - | tbl:D_800B731C | - | - | 0 | - | - | -
 no | focusOut__17ControllerPakMenu | 800E7618 | 0x8 | - | - | tbl:D_800B731C | - | - | 0 | - | - | -
-ro-no ro:shared _vt.17ControllerPakMenu da:- | _._17ControllerPakMenu | 800E7620 | 0x24 | - | - | tbl:D_800B731C | - | tu_AFA30 | 1 | - | - | -
+ro-no ro:shared _vt.17ControllerPakMenu da:- | _._17ControllerPakMenu | 800E7620 | 0x24 | - | - | tbl:D_800B731C | - | ui_element | 1 | - | - | -

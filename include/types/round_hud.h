@@ -9,7 +9,7 @@ class ObjectNameTable;
 class TextRenderer;
 struct Unk_800C3A18;
 
-// tu_A2C70: the round's HUD (constructor __8RoundHud, one instance gRoundHud), owned by the
+// ui_manager: the round's HUD (constructor __8RoundHud, one instance gRoundHud), owned by the
 // screen manager (UiManager::hud): score, time, papers, power-ups, the medal and the
 // "READY/SET/GO" count, drawn on the UI elements it finds by name (findElements).
 class RoundHud {

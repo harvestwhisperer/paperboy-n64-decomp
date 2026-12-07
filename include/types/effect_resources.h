@@ -6,7 +6,7 @@
 #include "common.h"
 #include "types/effect_resource_list.h"
 
-// tu_E4DB0: the effects' six resource lists, the one instance gEffectResources (made by
+// effect_resources: the effects' six resource lists, the one instance gEffectResources (made by
 // EffectMaster::init__12EffectMaster). Records of type 0x50000 load into list 1, 0x30000 into list 2,
 // 0x60000 into list 5 (EffectDatabase).
 class EffectResources {

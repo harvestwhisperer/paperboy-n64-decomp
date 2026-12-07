@@ -1,11 +1,11 @@
-# src/seg2/tu_93B60  us rom 93B60-93D24  vram 800CB780-800CB944  7 functions
+# src/seg2/directory_stack  us rom 93B60-93D24  vram 800CB780-800CB944  7 functions
 # rodata: 1 labels 800B47E0-800B47F0
 # data: 1 labels 801272F0-80127300
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | pop__14DirectoryStack | 800CB780 | 0x84 | - | - | tu_86D20:1 tu_88A80:1 tu_90C10:1 tu_98090:1 tu_A2470:2 tu_A2C70:1 tu_BA380:1 tu_BCFA0:1 tu_DBE20:1 tu_E1810:2 | - | libc string | 0 | -; shared 1 | - | -
-no | push__14DirectoryStackPCc | 800CB804 | 0x70 | - | - | tu_86D20:1 tu_88A80:1 tu_90C10:1 tu_98090:1 tu_A2470:2 tu_A2C70:1 tu_BA380:1 tu_BCFA0:1 tu_DBE20:1 tu_E1810:2 | - | libc | 1 | -; shared 1 | - | -
-no | apply__14DirectoryStack | 800CB874 | 0x48 | - | clear__14DirectoryStack set__14DirectoryStackPCc | tu_86D20:1 | - | libc | 0 | -; shared 1 | - | 1: tu_43DD0
-no | clear__14DirectoryStack | 800CB8BC | 0x1C | - | - | tu_86D20:1 tu_8EB0:1 | apply__14DirectoryStack | - | 0 | - | - | -
-no | set__14DirectoryStackPCc | 800CB8D8 | 0x2C | - | - | tu_86D20:1 tu_8EB0:1 | apply__14DirectoryStack | libc | 0 | - | - | -
-no | _._14DirectoryStack | 800CB904 | 0x2C | - | - | tu_86D20:1 tu_8EB0:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
-open ro:- da:- | __14DirectoryStack | 800CB930 | 0x14 | - | - | tu_86D20:1 tu_8EB0:1 | - | - | 0 | -; shared 1 | - | -
+START | pop__14DirectoryStack | 800CB780 | 0x84 | - | - | game_session:1 cinema_state:1 track_obj_manager:1 ui_level_db:1 headline_db:2 ui_manager:1 game_object_manager:1 object_desc_db:1 text_renderer:1 effect_master:2 | - | libc string | 0 | -; shared 1 | - | -
+no | push__14DirectoryStackPCc | 800CB804 | 0x70 | - | - | game_session:1 cinema_state:1 track_obj_manager:1 ui_level_db:1 headline_db:2 ui_manager:1 game_object_manager:1 object_desc_db:1 text_renderer:1 effect_master:2 | - | libc | 1 | -; shared 1 | - | -
+no | apply__14DirectoryStack | 800CB874 | 0x48 | - | clear__14DirectoryStack set__14DirectoryStackPCc | game_session:1 | - | libc | 0 | -; shared 1 | - | 1: gol_stream
+no | clear__14DirectoryStack | 800CB8BC | 0x1C | - | - | game_session:1 game_sub_context:1 | apply__14DirectoryStack | - | 0 | - | - | -
+no | set__14DirectoryStackPCc | 800CB8D8 | 0x2C | - | - | game_session:1 game_sub_context:1 | apply__14DirectoryStack | libc | 0 | - | - | -
+no | _._14DirectoryStack | 800CB904 | 0x2C | - | - | game_session:1 game_sub_context:1 | - | heap_pool_global | 0 | -; shared 1 | - | -
+open ro:- da:- | __14DirectoryStack | 800CB930 | 0x14 | - | - | game_session:1 game_sub_context:1 | - | - | 0 | -; shared 1 | - | -

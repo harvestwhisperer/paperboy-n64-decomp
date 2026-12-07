@@ -1,16 +1,16 @@
-# src/main/tu_21F80  us rom 21F80-22520  vram 80021380-80021920  11 functions
+# src/main/gol_model_material_table  us rom 21F80-22520  vram 80021380-80021920  11 functions
 # rodata: 4 labels 800019E0-80001AC0
 # data: 1 labels 80070B10-80070B20
-# table _vt.21GolMaterialTextParser (tu_21F80, 21 ptrs): _._21GolMaterialTextParser  + elsewhere tu_40CC0:5 tu_43DD0:8 tu_46B40:1 tu_49630:6
+# table _vt.21GolMaterialTextParser (gol_model_material_table, 21 ptrs): _._21GolMaterialTextParser  + elsewhere gol_text_parser:5 gol_stream:8 gol_file_parser:1 rom_file:6
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | read__21GolModelMaterialTableP15GolRenderDeviceP13GolFileParser | 80021380 | 0x19C | - | load__21GolModelMaterialTableP15GolRenderDevicePCcl | tu_23450:1 tu_E7550:1 | free__21GolModelMaterialTable | _op_vnew libc tu_25B30 tu_46B40 tu_4BF70 | 2 | gMaterialTableHeap | - | -
-no | setHeap__21GolModelMaterialTablel | 8002151C | 0xC | - | - | tu_7FE0:1 | - | - | 0 | gMaterialTableHeap | - | -
-no | setMaterial__21GolModelMaterialTablelP11GolMaterial | 80021528 | 0x14 | - | - | tu_110160:1 tu_90C10:1 tu_DBE20:1 tu_E0240:1 tu_EB720:1 | - | - | 0 | - | - | -
-no | setMaterialByName__21GolModelMaterialTablelPCc | 8002153C | 0xA0 | - | - | - | - | libc tu_25B30 | 2 | - | - | -
+START | read__21GolModelMaterialTableP15GolRenderDeviceP13GolFileParser | 80021380 | 0x19C | - | load__21GolModelMaterialTableP15GolRenderDevicePCcl | gol_model_base:1 gol_bounding_volume:1 | free__21GolModelMaterialTable | _op_vnew libc gol_render_device gol_file_parser heap_pool_global | 2 | gMaterialTableHeap | - | -
+no | setHeap__21GolModelMaterialTablel | 8002151C | 0xC | - | - | pak_note_name:1 | - | - | 0 | gMaterialTableHeap | - | -
+no | setMaterial__21GolModelMaterialTablelP11GolMaterial | 80021528 | 0x14 | - | - | material_anim_track:1 track_obj_manager:1 text_renderer:1 trail:1 particle_system:1 | - | - | 0 | - | - | -
+no | setMaterialByName__21GolModelMaterialTablelPCc | 8002153C | 0xA0 | - | - | - | - | libc gol_render_device | 2 | - | - | -
 no | findMaterial__21GolModelMaterialTablePCc | 800215DC | 0xA4 | - | - | - | - | libc | 0 | - | - | -
-ro-no ro:shared D_800019E0 da:shared gMaterialTableHeap | free__21GolModelMaterialTable | 80021680 | 0x40 | - | read__21GolModelMaterialTableP15GolRenderDeviceP13GolFileParser load__21GolModelMaterialTableP15GolRenderDevicePCcl alloc__21GolModelMaterialTableP15GolRenderDeviceUl _._21GolModelMaterialTable | tu_23450:1 tu_90C10:2 tu_DBE20:1 | - | _op_vdel | 0 | - | - | -
-ro-no ro:shared D_800019E0 da:shared gMaterialTableHeap | load__21GolModelMaterialTableP15GolRenderDevicePCcl | 800216C0 | 0x148 | - | - | tu_3C030:1 | read__21GolModelMaterialTableP15GolRenderDeviceP13GolFileParser free__21GolModelMaterialTable | tu_40D10 tu_46B40 tu_4BF70 | 3: .gdb | - | - | -
-no | alloc__21GolModelMaterialTableP15GolRenderDeviceUl | 80021808 | 0xA4 | - | - | tu_2F750:1 tu_90C10:2 tu_DBE20:1 | free__21GolModelMaterialTable | _op_vnew libc tu_4BF70 | 1 | gMaterialTableHeap | - | -
-no | _._21GolModelMaterialTable | 800218AC | 0x44 | - | - | tu_23450:1 tu_3C030:1 tu_90C10:2 tu_DBE20:1 tu_E7550:1 | free__21GolModelMaterialTable | tu_4BF70 | 0 | - | - | -
-ro-no ro:shared _vt.21GolMaterialTextParser da:- | __21GolModelMaterialTable | 800218F0 | 0x14 | - | - | tu_23450:1 tu_3C030:1 tu_90C10:2 tu_DBE20:1 tu_E7550:1 | - | - | 0 | - | - | 3: tu_4DF80 tu_9D0B0 tu_F5430
-no | _._21GolMaterialTextParser | 80021904 | 0x1C | - | - | tbl:_vt.21GolMaterialTextParser | - | tu_46B40 | 0 | - | - | 19: tu_10A650 tu_10B520 tu_10FA40 tu_11B40 tu_17910 tu_21010
+ro-no ro:shared D_800019E0 da:shared gMaterialTableHeap | free__21GolModelMaterialTable | 80021680 | 0x40 | - | read__21GolModelMaterialTableP15GolRenderDeviceP13GolFileParser load__21GolModelMaterialTableP15GolRenderDevicePCcl alloc__21GolModelMaterialTableP15GolRenderDeviceUl _._21GolModelMaterialTable | gol_model_base:1 track_obj_manager:2 text_renderer:1 | - | _op_vdel | 0 | - | - | -
+ro-no ro:shared D_800019E0 da:shared gMaterialTableHeap | load__21GolModelMaterialTableP15GolRenderDevicePCcl | 800216C0 | 0x148 | - | - | n64_scene:1 | read__21GolModelMaterialTableP15GolRenderDeviceP13GolFileParser free__21GolModelMaterialTable | gol_bin_parser gol_file_parser heap_pool_global | 3: .gdb | - | - | -
+no | alloc__21GolModelMaterialTableP15GolRenderDeviceUl | 80021808 | 0xA4 | - | - | n64_model:1 track_obj_manager:2 text_renderer:1 | free__21GolModelMaterialTable | _op_vnew libc heap_pool_global | 1 | gMaterialTableHeap | - | -
+no | _._21GolModelMaterialTable | 800218AC | 0x44 | - | - | gol_model_base:1 n64_scene:1 track_obj_manager:2 text_renderer:1 gol_bounding_volume:1 | free__21GolModelMaterialTable | heap_pool_global | 0 | - | - | -
+ro-no ro:shared _vt.21GolMaterialTextParser da:- | __21GolModelMaterialTable | 800218F0 | 0x14 | - | - | gol_model_base:1 n64_scene:1 track_obj_manager:2 text_renderer:1 gol_bounding_volume:1 | - | - | 0 | - | - | 3: sfx_handle input_router cinema_element
+no | _._21GolMaterialTextParser | 80021904 | 0x1C | - | - | tbl:_vt.21GolMaterialTextParser | - | gol_file_parser | 0 | - | - | 19: movie_set world material_anim gol_animation_table gol_font_table cmb_model_part_track_data

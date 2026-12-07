@@ -1,17 +1,17 @@
-# src/seg2/tu_B1680  us rom B1680-B1CC0  vram 800E92A0-800E98E0  22 functions
+# src/seg2/ui_model_item  us rom B1680-B1CC0  vram 800E92A0-800E98E0  22 functions
 # rodata: 9 labels 800B7B20-800B7DC0
-# table _vt.11UiModelItem (tu_B1680, 76 ptrs): _._11UiModelItem release__11UiModelItem advance__11UiModelIteml render__11UiModelItem reset__11UiModelItem focusIn__11UiModelItem focusOut__11UiModelItem select__11UiModelItem pressRight__11UiModelItem releaseRight__11UiModelItem pressLeft__11UiModelItem releaseLeft__11UiModelItem pressUp__11UiModelItem releaseUp__11UiModelItem pressDown__11UiModelItem releaseDown__11UiModelItem func_800E9898 func_800E9890 func_800E9888 func_800E9880  + elsewhere tu_AFA30:2 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
+# table _vt.11UiModelItem (ui_model_item, 76 ptrs): _._11UiModelItem release__11UiModelItem advance__11UiModelIteml render__11UiModelItem reset__11UiModelItem focusIn__11UiModelItem focusOut__11UiModelItem select__11UiModelItem pressRight__11UiModelItem releaseRight__11UiModelItem pressLeft__11UiModelItem releaseLeft__11UiModelItem pressUp__11UiModelItem releaseUp__11UiModelItem pressDown__11UiModelItem releaseDown__11UiModelItem func_800E9898 func_800E9890 func_800E9888 func_800E9880  + elsewhere ui_element:2 game_object:19 scripted_object:16 gol_world_entity:19
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | render__11UiModelItem | 800E92A0 | 0x248 | - | - | tbl:_vt.11UiModelItem | - | libc tu_8FDA0 tu_AFA30 tu_DBE20 tu_DD50 | 4: EOVAL | -; shared 1 | - | -
-no | playCharacterAnim__11UiModelItem | 800E94E8 | 0x140 | - | reset__11UiModelItem | - | - | libc tu_1F7F0 tu_AFA30 tu_B3770 | 3: BY || SBBY || BYWV | -; shared 1 | - | -
-no | select__11UiModelItem | 800E9628 | 0xD0 | - | - | tbl:_vt.11UiModelItem | - | tu_1F7F0 tu_9FDA0 tu_AFA30 tu_B3770 | 0 | -; shared 1 | - | -
-no | focusOut__11UiModelItem | 800E96F8 | 0x40 | - | - | tbl:_vt.11UiModelItem | - | tu_9FDA0 tu_AFA30 | 0 | -; shared 1 | - | -
-no | focusIn__11UiModelItem | 800E9738 | 0x40 | - | - | tbl:_vt.11UiModelItem | - | tu_9FDA0 tu_AFA30 | 0 | -; shared 1 | - | -
-no | _._11UiModelItem | 800E9778 | 0x24 | - | - | tbl:_vt.11UiModelItem | - | tu_AFA30 | 1 | - | - | -
-no | __11UiModelItem | 800E979C | 0x3C | - | - | tu_A2C70:1 | - | tu_AFA30 tu_BFF50 | 1 | - | - | -
-no | release__11UiModelItem | 800E97D8 | 0x1C | - | - | tbl:_vt.11UiModelItem | - | tu_AFA30 | 0 | - | - | 12: tu_102110 tu_103130 tu_103CB0 tu_1049B0 tu_9F5C0 tu_9F7C0
-no | advance__11UiModelIteml | 800E97F4 | 0x30 | - | - | tbl:_vt.11UiModelItem | - | - | 0 | - | - | 4: tu_102110 tu_9F5C0 tu_B13E0 tu_FE880
-no | reset__11UiModelItem | 800E9824 | 0x5C | - | - | tbl:_vt.11UiModelItem | playCharacterAnim__11UiModelItem | tu_1F7F0 tu_AFA30 | 0 | - | - | -
+START | render__11UiModelItem | 800E92A0 | 0x248 | - | - | tbl:_vt.11UiModelItem | - | libc track_obj ui_element text_renderer name_utils | 4: EOVAL | -; shared 1 | - | -
+no | playCharacterAnim__11UiModelItem | 800E94E8 | 0x140 | - | reset__11UiModelItem | - | - | libc gol_animated_entity ui_element token_list | 3: BY || SBBY || BYWV | -; shared 1 | - | -
+no | select__11UiModelItem | 800E9628 | 0xD0 | - | - | tbl:_vt.11UiModelItem | - | gol_animated_entity ui_commands ui_element token_list | 0 | -; shared 1 | - | -
+no | focusOut__11UiModelItem | 800E96F8 | 0x40 | - | - | tbl:_vt.11UiModelItem | - | ui_commands ui_element | 0 | -; shared 1 | - | -
+no | focusIn__11UiModelItem | 800E9738 | 0x40 | - | - | tbl:_vt.11UiModelItem | - | ui_commands ui_element | 0 | -; shared 1 | - | -
+no | _._11UiModelItem | 800E9778 | 0x24 | - | - | tbl:_vt.11UiModelItem | - | ui_element | 1 | - | - | -
+no | __11UiModelItem | 800E979C | 0x3C | - | - | ui_manager:1 | - | ui_element game_object | 1 | - | - | -
+no | release__11UiModelItem | 800E97D8 | 0x1C | - | - | tbl:_vt.11UiModelItem | - | ui_element | 0 | - | - | 12: ui_scroll_list ui_level_intro ui_title_screen ui_round_results ui_background_item ui_command_item
+no | advance__11UiModelIteml | 800E97F4 | 0x30 | - | - | tbl:_vt.11UiModelItem | - | - | 0 | - | - | 4: ui_scroll_list ui_background_item ui_option_item menu_name_entry
+no | reset__11UiModelItem | 800E9824 | 0x5C | - | - | tbl:_vt.11UiModelItem | playCharacterAnim__11UiModelItem | gol_animated_entity ui_element | 0 | - | - | -
 ro-no ro:shared _vt.11UiModelItem da:- | func_800E9880 | 800E9880 | 0x8 | - | - | tbl:_vt.11UiModelItem | - | - | 0 | - | - | -
 no | func_800E9888 | 800E9888 | 0x8 | - | - | tbl:_vt.11UiModelItem | - | - | 0 | - | - | -
 ro-no ro:shared _vt.11UiModelItem da:- | func_800E9890 | 800E9890 | 0x8 | - | - | tbl:_vt.11UiModelItem | - | - | 0 | - | - | -

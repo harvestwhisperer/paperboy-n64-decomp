@@ -5,7 +5,7 @@
 #include "types/motion_state.h"
 #include "types/world_collision.h"
 
-// tu_D85A0's behaviour (kind 0x28), with a ground probe.
+// animation_motion's behaviour (kind 0x28), with a ground probe.
 class AnimationMotion : public MotionState {
   public:
     /* 0x0C */ GroundProbe probe;

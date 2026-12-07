@@ -1,7 +1,7 @@
 #ifndef CINEMA_SCREEN_ELEMENT_H
 #define CINEMA_SCREEN_ELEMENT_H
 
-// The vtable stays asm (INCLUDE_RODATA in tu_F9800) while the constructor and destructor wait
+// The vtable stays asm (INCLUDE_RODATA in cinema_screen_element) while the constructor and destructor wait
 // for their names: this keeps the compiler from emitting it.
 #pragma interface
 
@@ -13,7 +13,7 @@
 struct GolFileParser;
 class GolRenderDevice;
 
-// A scene element drawn on the screen (tu_F9800, vtable D_80129AF0, abstract): a rectangle in
+// A scene element drawn on the screen (cinema_screen_element, vtable D_80129AF0, abstract): a rectangle in
 // screen fractions that moves and grows while running, centred in the camera's viewport unless
 // its position or size was given. Subclasses measure (vfunc8) and draw (vfunc9) the content.
 class CinemaScreenElement : public CinemaElement {

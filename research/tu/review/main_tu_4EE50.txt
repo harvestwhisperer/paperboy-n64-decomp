@@ -1,4 +1,4 @@
-# src/main/tu_4EE50  us rom 4EE50-4F098  vram 8004E250-8004E498  1 functions
+# src/main/srb_reader  us rom 4EE50-4F098  vram 8004E250-8004E498  1 functions
 # rodata: 5 labels 80005530-80005570
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | SfxBank_ReadSrb | 8004E250 | 0x248 | - | - | tu_4E3C0:2 | - | libc tu_40D10 tu_43DD0 tu_46B40 tu_4DF80 tu_4E790 tu_DD50 | 5: SRB || GAMEDATA\\AUDIO || SCREAM || METALBIG | -; shared 3 | - | -
+START | SfxBank_ReadSrb | 8004E250 | 0x248 | - | - | sfx_bank_list:2 | - | libc gol_bin_parser gol_stream gol_file_parser sfx_handle sfx_registry name_utils | 5: SRB || GAMEDATA\\AUDIO || SCREAM || METALBIG | -; shared 3 | - | -

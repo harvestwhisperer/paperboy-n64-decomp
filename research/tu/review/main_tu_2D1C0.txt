@@ -1,13 +1,13 @@
-# src/main/tu_2D1C0  us rom 2D1C0-2DC0C  vram 8002C5C0-8002D00C  9 functions
+# src/main/n64_font  us rom 2D1C0-2DC0C  vram 8002C5C0-8002D00C  9 functions
 # rodata: 2 labels 80002A00-80002A60
-# table _vt.7N64Font (tu_2D1C0, 10 ptrs): createStrips__7N64FontP15GolRenderDeviceP16GolSurfaceFormat getStrip__7N64Fontl beginDraw__7N64FontP15GolRenderDeviceUl selectStrip__7N64Fontl drawGlyph__7N64FontP7GolRectT1 endDraw__7N64Font _._7N64Font free__7N64Font  + elsewhere tu_18120:1 tu_46B40:1
+# table _vt.7N64Font (n64_font, 10 ptrs): createStrips__7N64FontP15GolRenderDeviceP16GolSurfaceFormat getStrip__7N64Fontl beginDraw__7N64FontP15GolRenderDeviceUl selectStrip__7N64Fontl drawGlyph__7N64FontP7GolRectT1 endDraw__7N64Font _._7N64Font free__7N64Font  + elsewhere gol_font_base:1 gol_file_parser:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | createStrips__7N64FontP15GolRenderDeviceP16GolSurfaceFormat | 8002C5C0 | 0x1B8 | - | - | tbl:_vt.7N64Font | - | _op_vnew tu_29B80 tu_313F0 tu_4BF70 | 2 | -; shared 1 | - | -
-no | beginDraw__7N64FontP15GolRenderDeviceUl | 8002C778 | 0x344 | - | - | tbl:_vt.7N64Font | - | tu_2C6A0 | 0 | - | - | -
-no | selectStrip__7N64Fontl | 8002CABC | 0x21C | - | - | tbl:_vt.7N64Font | - | tu_318E0 | 0 | - | - | -
-no | endDraw__7N64Font | 8002CCD8 | 0xA0 | - | - | tbl:_vt.7N64Font | - | tu_2C6A0 | 0 | - | - | -
+START | createStrips__7N64FontP15GolRenderDeviceP16GolSurfaceFormat | 8002C5C0 | 0x1B8 | - | - | tbl:_vt.7N64Font | - | _op_vnew gol_texture n64_palette heap_pool_global | 2 | -; shared 1 | - | -
+no | beginDraw__7N64FontP15GolRenderDeviceUl | 8002C778 | 0x344 | - | - | tbl:_vt.7N64Font | - | n64_display_list | 0 | - | - | -
+no | selectStrip__7N64Fontl | 8002CABC | 0x21C | - | - | tbl:_vt.7N64Font | - | n64_render_context | 0 | - | - | -
+no | endDraw__7N64Font | 8002CCD8 | 0xA0 | - | - | tbl:_vt.7N64Font | - | n64_display_list | 0 | - | - | -
 no | drawGlyph__7N64FontP7GolRectT1 | 8002CD78 | 0x148 | - | - | tbl:_vt.7N64Font | - | - | 0 | - | - | -
 ro-no ro:shared _vt.7N64Font da:- | getStrip__7N64Fontl | 8002CEC0 | 0x20 | - | - | tbl:_vt.7N64Font | - | - | 0 | - | - | -
-ro-no ro:shared _vt.7N64Font da:- | free__7N64Font | 8002CEE0 | 0xA0 | - | _._7N64Font | tbl:_vt.7N64Font | - | _op_vdel tu_18120 | 0 | - | - | -
-ro-no ro:shared _vt.7N64Font da:- | _._7N64Font | 8002CF80 | 0x48 | - | - | tbl:_vt.7N64Font | free__7N64Font | tu_18120 | 1 | - | - | -
-no | __7N64Font | 8002CFC8 | 0x44 | - | - | tu_2CD50:1 tu_39890:1 | - | tu_18120 | 1 | - | - | -
+ro-no ro:shared _vt.7N64Font da:- | free__7N64Font | 8002CEE0 | 0xA0 | - | _._7N64Font | tbl:_vt.7N64Font | - | _op_vdel gol_font_base | 0 | - | - | -
+ro-no ro:shared _vt.7N64Font da:- | _._7N64Font | 8002CF80 | 0x48 | - | - | tbl:_vt.7N64Font | free__7N64Font | gol_font_base | 1 | - | - | -
+no | __7N64Font | 8002CFC8 | 0x44 | - | - | n64_font_set:1 n64_platform:1 | - | gol_font_base | 1 | - | - | -

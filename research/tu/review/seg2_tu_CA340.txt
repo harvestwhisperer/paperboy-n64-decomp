@@ -1,10 +1,10 @@
-# src/seg2/tu_CA340  us rom CA340-CA5E0  vram 80101F60-80102200  6 functions
+# src/seg2/pulsing_object  us rom CA340-CA5E0  vram 80101F60-80102200  6 functions
 # rodata: 11 labels 800B9500-800B9720
-# table _vt.13PulsingObject (tu_CA340, 59 ptrs): _._13PulsingObject release__13PulsingObject advance__13PulsingObjectl render__13PulsingObject reset__13PulsingObject  + elsewhere tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
+# table _vt.13PulsingObject (pulsing_object, 59 ptrs): _._13PulsingObject release__13PulsingObject advance__13PulsingObjectl render__13PulsingObject reset__13PulsingObject  + elsewhere game_object:19 scripted_object:16 gol_world_entity:19
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | advance__13PulsingObjectl | 80101F60 | 0x144 | - | - | tbl:_vt.13PulsingObject | - | cosf tu_C2F00 | 7 | -; shared 2 | - | -
-no | render__13PulsingObject | 801020A4 | 0xB8 | - | - | tbl:_vt.13PulsingObject | - | tu_BFF50 | 2 | -; shared 1 | - | -
-no | _._13PulsingObject | 8010215C | 0x24 | - | - | tbl:_vt.13PulsingObject | - | tu_C2F00 | 1 | - | - | -
-ro-no ro:shared _vt.13PulsingObject da:- | __13PulsingObject | 80102180 | 0x34 | - | - | tu_BA380:1 | - | tu_C2F00 | 1 | - | - | -
-no | release__13PulsingObject | 801021B4 | 0x1C | - | - | tbl:_vt.13PulsingObject | - | tu_C2F00 | 0 | - | - | 11: tu_984C0 tu_AFA30 tu_BD780 tu_C2E50 tu_CA5E0 tu_CA700
-ro-no ro:shared _vt.13PulsingObject da:- | reset__13PulsingObject | 801021D0 | 0x30 | - | - | tbl:_vt.13PulsingObject | - | tu_C2F00 | 1 | - | - | -
+START | advance__13PulsingObjectl | 80101F60 | 0x144 | - | - | tbl:_vt.13PulsingObject | - | cosf scripted_object | 7 | -; shared 2 | - | -
+no | render__13PulsingObject | 801020A4 | 0xB8 | - | - | tbl:_vt.13PulsingObject | - | game_object | 2 | -; shared 1 | - | -
+no | _._13PulsingObject | 8010215C | 0x24 | - | - | tbl:_vt.13PulsingObject | - | scripted_object | 1 | - | - | -
+ro-no ro:shared _vt.13PulsingObject da:- | __13PulsingObject | 80102180 | 0x34 | - | - | game_object_manager:1 | - | scripted_object | 1 | - | - | -
+no | release__13PulsingObject | 801021B4 | 0x1C | - | - | tbl:_vt.13PulsingObject | - | scripted_object | 0 | - | - | 11: camera_driver ui_element billboard_object tu_C2E50 tu_CA5E0 tu_CA700
+ro-no ro:shared _vt.13PulsingObject da:- | reset__13PulsingObject | 801021D0 | 0x30 | - | - | tbl:_vt.13PulsingObject | - | scripted_object | 1 | - | - | -

@@ -1,7 +1,7 @@
 #ifndef TRACK_OBJ_H
 #define TRACK_OBJ_H
 
-// tu_8FDA0 holds the out-of-line copies of the inline members (#pragma implementation).
+// track_obj holds the out-of-line copies of the inline members (#pragma implementation).
 #pragma interface
 
 #include "common.h"
@@ -26,7 +26,7 @@ class GolSkeletonBase;
 class GameObject;
 
 // The description of a world object a track object is loaded from (an entry of the object
-// database ObjectDescDb, tu_BCFA0; the class's members are in tu_BCAA0): `names[variant][part]`
+// database ObjectDescDb, object_desc_db; the class's members are in object_desc): `names[variant][part]`
 // are the resource names, `flags` its options. The round objects made from it are kept in a
 // list (`head`..`tail`, linked through GameObject::next), handed out in turn from `cur`.
 struct ObjectDesc {
@@ -96,7 +96,7 @@ SIZE_ASSERT(ObjectDesc, 0xBC);
 #define TRACKOBJ_RADIUS_STALE 0x20000000
 
 // A track object: the resources one world object loads through the track-object manager
-// (gTrackObjManager, tu_90C10) and the entity it puts in the world. The low bits of `flags` say
+// (gTrackObjManager, track_obj_manager) and the entity it puts in the world. The low bits of `flags` say
 // which resources TrackObj::load asked for.
 class TrackObj {
   public:

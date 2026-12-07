@@ -4,7 +4,7 @@
 #include "common.h"
 #include "types/world_object.h"
 
-// A world object of one track object (tu_DE740), drawn as a model entity (GolRenderDevice::drawModel).
+// A world object of one track object (static_world_object), drawn as a model entity (GolRenderDevice::drawModel).
 class StaticWorldObject : public WorldObject {
   public:
     StaticWorldObject();

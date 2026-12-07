@@ -11,7 +11,7 @@ struct LevelSlotFlags_Slot {
 };
 SIZE_ASSERT(LevelSlotFlags_Slot, 0x4);
 
-/* 32 flagged slots (tu_4B220); seg2's LevelRecord holds one at 0xB8. */
+/* 32 flagged slots (level_slot_flags); seg2's LevelRecord holds one at 0xB8. */
 class LevelSlotFlags {
   public:
     /* 0x00 */ u32 unk0;

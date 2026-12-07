@@ -1,7 +1,7 @@
 #ifndef PARTICLE_EFFECT_H
 #define PARTICLE_EFFECT_H
 
-// The vtable stays asm (INCLUDE_RODATA in tu_E27E0) until its rename.
+// The vtable stays asm (INCLUDE_RODATA in particle_effect) until its rename.
 #pragma interface
 
 #include "common.h"
@@ -9,7 +9,7 @@
 #include "types/effect_type4_record.h"
 #include "types/vector.h"
 
-// tu_E27E0: the effect for Master.EDB records of type 0x30000 (ParticleEffectRecord). It takes a
+// particle_effect: the effect for Master.EDB records of type 0x30000 (ParticleEffectRecord). It takes a
 // resource from list 2 of gEffectResources (the record's unk6C) and drives it every `period` time
 // units while `enabled`; emitText lays out a string through emit, one
 // character at a time, along the owner's facing. The floats come from the record.

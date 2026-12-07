@@ -1,13 +1,13 @@
-# src/seg3/tu_10B1B0  us rom 10B1B0-10B520  vram 80142E80-801431F0  9 functions
+# src/seg3/movie_placement_event  us rom 10B1B0-10B520  vram 80142E80-801431F0  9 functions
 # rodata: 3 labels 8012CB30-8012CB70
-# table _vt.19MoviePlacementEvent (tu_10B1B0, 6 ptrs): _._19MoviePlacementEvent begin__19MoviePlacementEventP5MovieP13MovieListener stop__19MoviePlacementEventP5MovieP13MovieListener  + elsewhere tu_108960:3
+# table _vt.19MoviePlacementEvent (movie_placement_event, 6 ptrs): _._19MoviePlacementEvent begin__19MoviePlacementEventP5MovieP13MovieListener stop__19MoviePlacementEventP5MovieP13MovieListener  + elsewhere movie_event:3
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | read__19MoviePlacementEventP13GolFileParser | 80142E80 | 0x174 | - | - | tu_108B60:1 | - | libc tu_46B40 | 0 | - | - | -
-no | stop__19MoviePlacementEventP5MovieP13MovieListener | 80142FF4 | 0x60 | - | - | tbl:_vt.19MoviePlacementEvent | - | tu_108960 | 0 | - | - | -
-no | begin__19MoviePlacementEventP5MovieP13MovieListener | 80143054 | 0x60 | - | - | tbl:_vt.19MoviePlacementEvent | - | tu_108960 | 0 | - | - | -
+START | read__19MoviePlacementEventP13GolFileParser | 80142E80 | 0x174 | - | - | movie:1 | - | libc gol_file_parser | 0 | - | - | -
+no | stop__19MoviePlacementEventP5MovieP13MovieListener | 80142FF4 | 0x60 | - | - | tbl:_vt.19MoviePlacementEvent | - | movie_event | 0 | - | - | -
+no | begin__19MoviePlacementEventP5MovieP13MovieListener | 80143054 | 0x60 | - | - | tbl:_vt.19MoviePlacementEvent | - | movie_event | 0 | - | - | -
 no | resetPlacement__19MoviePlacementEvent | 801430B4 | 0x30 | - | _._19MoviePlacementEvent | - | - | - | 1 | - | - | -
 no | initPlacement__19MoviePlacementEvent | 801430E4 | 0x30 | - | __19MoviePlacementEvent | - | - | - | 1 | - | - | -
-no | _._19MoviePlacementEvent | 80143114 | 0x48 | - | - | tbl:_vt.19MoviePlacementEvent | resetPlacement__19MoviePlacementEvent | tu_108960 | 1 | - | - | -
-no | __19MoviePlacementEvent | 8014315C | 0x3C | - | - | tu_108B60:1 | initPlacement__19MoviePlacementEvent | tu_108960 | 1 | - | - | -
+no | _._19MoviePlacementEvent | 80143114 | 0x48 | - | - | tbl:_vt.19MoviePlacementEvent | resetPlacement__19MoviePlacementEvent | movie_event | 1 | - | - | -
+no | __19MoviePlacementEvent | 8014315C | 0x3C | - | - | movie:1 | initPlacement__19MoviePlacementEvent | movie_event | 1 | - | - | -
 no | getOrientation__19MoviePlacementEventP5Vec3fT1 | 80143198 | 0x38 | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | getPosition__19MoviePlacementEventP5Vec3f | 801431D0 | 0x20 | - | - | - | - | - | 0 | - | - | -

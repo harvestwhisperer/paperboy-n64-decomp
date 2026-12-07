@@ -1,14 +1,14 @@
 #ifndef UI_CAPTION_H
 #define UI_CAPTION_H
 
-// The vtable stays asm (INCLUDE_RODATA in tu_B1CC0): the compiler does not emit it where the
+// The vtable stays asm (INCLUDE_RODATA in ui_caption): the compiler does not emit it where the
 // ROM has it. This keeps the compiler from emitting it.
 #pragma interface
 
 #include "common.h"
 #include "types/ui_element.h"
 
-// tu_B1CC0's menu item (vtable _vt.9UiCaption, constructor __9UiCaption, destructor _._9UiCaption):
+// ui_caption's menu item (vtable _vt.9UiCaption, constructor __9UiCaption, destructor _._9UiCaption):
 // a caption that blinks (on/off times) or scrolls between two heights, for a time, after a
 // delay. Its properties block is type 5 (ObjectRecord_Props5).
 class UiCaption : public UiElement {

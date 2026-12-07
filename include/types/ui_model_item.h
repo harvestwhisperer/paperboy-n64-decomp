@@ -4,7 +4,7 @@
 #include "common.h"
 #include "types/ui_element.h"
 
-// tu_B1680's menu item (vtable _vt.11UiModelItem, constructor __11UiModelItem, destructor _._11UiModelItem):
+// ui_model_item's menu item (vtable _vt.11UiModelItem, constructor __11UiModelItem, destructor _._11UiModelItem):
 // a model placed on the skeleton root of its object 9 with a caption; "EOVAL" items write the
 // caption one word per line. Its "BY"/"SBBY"/"BYWV" objects play the boy's or the girl's
 // animation when shown (playCharacterAnim). Its caption is its properties block's `text`.

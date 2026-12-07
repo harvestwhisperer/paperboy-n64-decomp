@@ -10,9 +10,9 @@ class N64Platform;
 class GolRenderDevice;
 struct EmitterSlot;
 
-// A particle emitter (tu_FCA00; no vtable, named after its constructor): runs an emitter
+// A particle emitter (particle_emitter; no vtable, named after its constructor): runs an emitter
 // description (EmitterDesc) on its particle system, spawning particles at `pos` with the
-// description's spawn velocities turned by `basis` plus `vel`. The `.emb` set (tu_FD0A0)
+// description's spawn velocities turned by `basis` plus `vel`. The `.emb` set (particle_effect_set)
 // owns an array of them and hands them out through its slots.
 class ParticleEmitter {
   public:
@@ -44,8 +44,8 @@ class ParticleEmitter {
 };
 SIZE_ASSERT(ParticleEmitter, 0x188);
 
-// A slot of the `.emb` set (tu_FD0A0) that an emitter is handed out through (constructor and
-// destructor in tu_FCA00, named after the constructor).
+// A slot of the `.emb` set (particle_effect_set) that an emitter is handed out through (constructor and
+// destructor in particle_emitter, named after the constructor).
 struct EmitterSlot {
     /* 0x0 */ ParticleEmitter* emitter;
     /* 0x4 */ u8 flags;  // 1: in use

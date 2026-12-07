@@ -1,13 +1,13 @@
 #ifndef MENU_NAME_ENTRY_H
 #define MENU_NAME_ENTRY_H
 
-// The vtable stays asm (INCLUDE_RODATA in tu_FE880): it keeps the compiler from emitting it.
+// The vtable stays asm (INCLUDE_RODATA in menu_name_entry): it keeps the compiler from emitting it.
 #pragma interface
 
 #include "common.h"
 #include "types/ui_element.h"
 
-// tu_FE880's menu item (vtable D_8012A510, constructor func_80136F20, destructor func_80136EFC;
+// menu_name_entry's menu item (vtable D_8012A510, constructor func_80136F20, destructor func_80136EFC;
 // 0x1A4 bytes, the UI hub's kind 3, made by makeNameEntry): the name-entry screen's text field
 // and its keys. A key (one with a link 8, the field) adds its caption to the field when pressed
 // (vfunc62): "\x27" deletes a letter, "\x26" adds a space, " END" ends the entry

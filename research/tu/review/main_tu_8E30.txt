@@ -1,10 +1,10 @@
-# src/main/tu_8E30  us rom 8E30-8EA8  vram 80008230-800082A8  6 functions
+# src/main/game_session_base  us rom 8E30-8EA8  vram 80008230-800082A8  6 functions
 # rodata: 1 labels 80000680-80000720
-# table _vt.15GameSessionBase (tu_8E30, 18 ptrs): _._15GameSessionBase  + elsewhere tu_109C0:5 tu_D260:12
+# table _vt.15GameSessionBase (game_session_base, 18 ptrs): _._15GameSessionBase  + elsewhere boot:5 game_component:12
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | _._15GameSessionBase | 80008230 | 0x30 | - | - | tbl:_vt.15GameSessionBase tu_86D20:1 | - | tu_4BF70 | 1 | - | - | -
-ro-no ro:shared _vt.15GameSessionBase da:- | deactivate__15GameSessionBase | 80008260 | 0xC | - | - | tu_881A0:1 | - | - | 0 | - | - | -
-no | activate__15GameSessionBase | 8000826C | 0x10 | - | - | tu_881A0:1 | - | - | 0 | - | - | -
-no | __15GameSessionBase | 8000827C | 0x18 | - | - | tu_86D20:1 | - | - | 1 | - | - | -
+START | _._15GameSessionBase | 80008230 | 0x30 | - | - | tbl:_vt.15GameSessionBase game_session:1 | - | heap_pool_global | 1 | - | - | -
+ro-no ro:shared _vt.15GameSessionBase da:- | deactivate__15GameSessionBase | 80008260 | 0xC | - | - | session_runner:1 | - | - | 0 | - | - | -
+no | activate__15GameSessionBase | 8000826C | 0x10 | - | - | session_runner:1 | - | - | 0 | - | - | -
+no | __15GameSessionBase | 8000827C | 0x18 | - | - | game_session:1 | - | - | 1 | - | - | -
 no | func_80008294 | 80008294 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | isActive__15GameSessionBase | 8000829C | 0xC | - | - | - | - | - | 0 | - | - | 19: tu_108960 tu_10B520 tu_16970 tu_17440 tu_25B30 tu_27750
+no | isActive__15GameSessionBase | 8000829C | 0xC | - | - | - | - | - | 0 | - | - | 19: movie_event world gol_surface gol_draw_state gol_render_device gol_texture_palette

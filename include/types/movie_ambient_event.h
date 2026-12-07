@@ -10,7 +10,7 @@
 
 class GolFileParser;
 
-// A movie's ambient-colour event (tu_108B60; `.cdb` token 0x35): while it runs, `color` is the
+// A movie's ambient-colour event (movie; `.cdb` token 0x35): while it runs, `color` is the
 // movie's ambient colour; it can flicker like a light (MovieLightEvent).
 class MovieAmbientEvent : public MovieEvent {
   public:

@@ -6,7 +6,7 @@
 
 #define UNK_800DA834_LISTS 0x1C
 
-// tu_A2470: the headlines (its one instance is gHeadlineDb, GameSubContext::unkA4): the named
+// headline_db: the headlines (its one instance is gHeadlineDb, GameSubContext::unkA4): the named
 // lists of headline.hdb, one per level, and the files that hold the headline pages
 // ("GENERAL.HLB", "HEADLINE.HLB").
 class HeadlineDb {

@@ -3,9 +3,9 @@
 
 #include "common.h"
 
-// One entry of the gGroundTable table, read by Pgb_Read (tu_8F360): two names and
+// One entry of the gGroundTable table, read by Pgb_Read (pgb_scb_reader): two names and
 // parameters the file's tags 40-47 set; materials are linked to the entry of their name
-// (tu_E0080).
+// (collision_world_object).
 struct GroundType {
     /* 0x00 */ s32 unk0;
     /* 0x04 */ f32 unk4;

@@ -1,10 +1,10 @@
-# src/seg2/tu_89D80  us rom 89D80-8A294  vram 800C19A0-800C1EB4  6 functions
+# src/seg2/front_end_state  us rom 89D80-8A294  vram 800C19A0-800C1EB4  6 functions
 # rodata: 11 labels 800B1D70-800B1E20
-# table _vt.13FrontEndState (tu_89D80, 8 ptrs): _._13FrontEndState enter__13FrontEndState exit__13FrontEndState draw__13FrontEndState update__13FrontEndStatel  + elsewhere tu_885D0:3
+# table _vt.13FrontEndState (front_end_state, 8 ptrs): _._13FrontEndState enter__13FrontEndState exit__13FrontEndState draw__13FrontEndState update__13FrontEndStatel  + elsewhere game_state:3
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | enter__13FrontEndState | 800C19A0 | 0x388 | - | - | tbl:_vt.13FrontEndState | - | tu_4BF70 tu_885D0 tu_8EB0 tu_90C10 tu_94390 tu_97030 tu_98090 tu_9D0B0 tu_9FDA0 tu_A2C70 tu_A80B0 tu_AC370 tu_AC440 tu_DBE20 tu_DD50 | 10: UI.LDB || UI.LDF || SBTY || LIC0 || TOP || GMWM | -; shared 10 | - | -
+START | enter__13FrontEndState | 800C19A0 | 0x388 | - | - | tbl:_vt.13FrontEndState | - | heap_pool_global game_state game_sub_context track_obj_manager object_name_table round_clock ui_level_db input_router ui_commands ui_manager route_map screen_table pak_save_menu text_renderer name_utils | 10: UI.LDB || UI.LDF || SBTY || LIC0 || TOP || GMWM | -; shared 10 | - | -
 no | draw__13FrontEndState | 800C1D28 | 0x8 | - | - | tbl:_vt.13FrontEndState | - | - | 0 | - | - | -
-ro-no ro:shared _vt.13FrontEndState da:- | update__13FrontEndStatel | 800C1D30 | 0x1C | - | - | tbl:_vt.13FrontEndState | - | tu_885D0 | 0 | - | - | 3: tu_89A50 tu_8A2A0 tu_8A720
-no | exit__13FrontEndState | 800C1D4C | 0xF0 | - | - | tbl:_vt.13FrontEndState | - | tu_885D0 tu_94390 tu_98090 tu_9D0B0 tu_9FDA0 tu_A2C70 tu_AC370 tu_DBE20 | 0 | -; shared 1 | - | -
-no | _._13FrontEndState | 800C1E3C | 0x24 | - | - | tbl:_vt.13FrontEndState | - | tu_885D0 | 1 | - | - | -
-ro-no ro:shared _vt.13FrontEndState da:- | __13FrontEndState | 800C1E60 | 0x54 | - | - | tu_88330:1 | - | tu_885D0 | 1 | - | - | -
+ro-no ro:shared _vt.13FrontEndState da:- | update__13FrontEndStatel | 800C1D30 | 0x1C | - | - | tbl:_vt.13FrontEndState | - | game_state | 0 | - | - | 3: pregame_state memcard_state paper_state
+no | exit__13FrontEndState | 800C1D4C | 0xF0 | - | - | tbl:_vt.13FrontEndState | - | game_state object_name_table ui_level_db input_router ui_commands ui_manager screen_table text_renderer | 0 | -; shared 1 | - | -
+no | _._13FrontEndState | 800C1E3C | 0x24 | - | - | tbl:_vt.13FrontEndState | - | game_state | 1 | - | - | -
+ro-no ro:shared _vt.13FrontEndState da:- | __13FrontEndState | 800C1E60 | 0x54 | - | - | game_state_machine:1 | - | game_state | 1 | - | - | -

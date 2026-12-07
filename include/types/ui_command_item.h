@@ -4,9 +4,9 @@
 #include "common.h"
 #include "types/ui_element.h"
 
-// tu_9F7C0's menu item (vtable _vt.13UiCommandItem, constructor __13UiCommandItem, destructor _._13UiCommandItem),
-// the base of tu_B13E0's. Stand-in: the slots from the ROM's vtables and what tu_B13E0 uses;
-// tu_9F7C0's owner holds the rest.
+// ui_command_item's menu item (vtable _vt.13UiCommandItem, constructor __13UiCommandItem, destructor _._13UiCommandItem),
+// the base of ui_option_item's. Stand-in: the slots from the ROM's vtables and what ui_option_item uses;
+// ui_command_item's owner holds the rest.
 class UiCommandItem : public UiElement {
   public:
     /* 0x184 */ s32 unk184;

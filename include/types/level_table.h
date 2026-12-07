@@ -48,7 +48,7 @@ class LevelInfo {
 };
 SIZE_ASSERT(LevelInfo, 0x5C);
 
-// The level table (paperboy-n64's level loader, tu_94AA0): the levels of a `LEVELS\*.UDB`
+// The level table (paperboy-n64's level loader, level_table): the levels of a `LEVELS\*.UDB`
 // (vfunc16 of the game session picks EASY/MEDIUM/HARD) and the current level's database
 // (`levels\%s.LDB`/`.LDF`) and score. Its one instance is D_80127330.
 class LevelTable : public LevelDb {

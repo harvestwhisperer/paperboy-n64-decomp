@@ -1,22 +1,22 @@
-# src/main/tu_43650  us rom 43650-43DC8  vram 80042A50-800431C8  17 functions
+# src/main/string_hash_table  us rom 43650-43DC8  vram 80042A50-800431C8  17 functions
 # rodata: 3 labels 80004660-800047F0
 # data: 1 labels 80076380-80076390
-# table _vt.15StringHashTable (tu_43650, 4 ptrs): clear__15StringHashTable addToBucket__15StringHashTablePP21StringHashTable_EntryPCc allocate__15StringHashTablelUl release__15StringHashTable
+# table _vt.15StringHashTable (string_hash_table, 4 ptrs): clear__15StringHashTable addToBucket__15StringHashTablePP21StringHashTable_EntryPCc allocate__15StringHashTablelUl release__15StringHashTable
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | intern__15StringHashTablePCc | 80042A50 | 0x168 | - | internCurrent__15StringHashTablePCc | - | - | libc | 0 | - | - | -
 no | getStats__15StringHashTableP21StringHashTable_Stats | 80042BB8 | 0xD8 | - | - | - | - | libc | 0 | - | - | -
 open ro:- da:- | getEntryString__15StringHashTableP21StringHashTable_Entry | 80042C90 | 0x1C | - | - | - | - | - | 1: \\ | - | - | -
-no | addToBucket__15StringHashTablePP21StringHashTable_EntryPCc | 80042CAC | 0xBC | - | - | tbl:_vt.15StringHashTable | - | libc string tu_4BF70 | 1 | gStringHashTableHeapId | - | -
+no | addToBucket__15StringHashTablePP21StringHashTable_EntryPCc | 80042CAC | 0xBC | - | - | tbl:_vt.15StringHashTable | - | libc string heap_pool_global | 1 | gStringHashTableHeapId | - | -
 no | find__15StringHashTablePCc | 80042D68 | 0xD4 | - | - | - | - | libc | 0 | - | - | -
 no | hash__15StringHashTablePCc | 80042E3C | 0x60 | - | - | - | - | - | 0 | - | - | -
-no | clear__15StringHashTable | 80042E9C | 0x94 | - | - | tbl:_vt.15StringHashTable | - | tu_4BF70 | 0 | - | - | -
+no | clear__15StringHashTable | 80042E9C | 0x94 | - | - | tbl:_vt.15StringHashTable | - | heap_pool_global | 0 | - | - | -
 ro-no ro:shared D_80004660 da:shared gStringHashTableHeapId | release__15StringHashTable | 80042F30 | 0x9C | - | _._15StringHashTable | tbl:_vt.15StringHashTable | - | _op_vdel | 0 | gStringHashTableHeapId | - | -
-no | allocate__15StringHashTablelUl | 80042FCC | 0xFC | - | - | tbl:_vt.15StringHashTable | - | _op_vnew libc tu_4BF70 | 1 | gStringHashTableHeapId | - | -
+no | allocate__15StringHashTablelUl | 80042FCC | 0xFC | - | - | tbl:_vt.15StringHashTable | - | _op_vnew libc heap_pool_global | 1 | gStringHashTableHeapId | - | -
 no | init__15StringHashTable | 800430C8 | 0x28 | - | __15StringHashTable | - | - | - | 0 | gStringHashTableHeapId | - | -
-ro-no ro:shared _vt.15StringHashTable da:shared gStringHashTableHeapId | _._15StringHashTable | 800430F0 | 0x50 | - | - | - | release__15StringHashTable | tu_4BF70 | 1 | - | - | -
+ro-no ro:shared _vt.15StringHashTable da:shared gStringHashTableHeapId | _._15StringHashTable | 800430F0 | 0x50 | - | - | - | release__15StringHashTable | heap_pool_global | 1 | - | - | -
 ro-no ro:shared _vt.15StringHashTable da:shared gStringHashTableHeapId | __15StringHashTable | 80043140 | 0x34 | - | - | - | init__15StringHashTable | - | 1 | - | - | -
 no | setHeapId__15StringHashTablel | 80043174 | 0xC | - | - | - | - | - | 0 | gStringHashTableHeapId | - | -
 open ro:- da:- | setCurrent__15StringHashTableP21StringHashTable_Entry | 80043180 | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | internCurrent__15StringHashTablePCc | 80043188 | 0x28 | - | - | - | intern__15StringHashTablePCc | - | 0 | - | - | -
-open ro:- da:- | getCurrent__15StringHashTable | 800431B0 | 0xC | - | - | - | - | - | 0 | - | - | 9: tu_108960 tu_17910 tu_23450 tu_41CE0 tu_90C10 tu_B38C0
+open ro:- da:- | getCurrent__15StringHashTable | 800431B0 | 0xC | - | - | - | - | - | 0 | - | - | 9: movie_event gol_font_table gol_model_base input_device track_obj_manager object_table
 no | isAllocated__15StringHashTable | 800431BC | 0xC | - | - | - | - | - | 0 | - | - | -

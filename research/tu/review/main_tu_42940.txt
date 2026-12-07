@@ -1,6 +1,6 @@
-# src/main/tu_42940  us rom 42940-42D8C  vram 80041D40-8004218C  18 functions
+# src/main/input_manager  us rom 42940-42D8C  vram 80041D40-8004218C  18 functions
 # rodata: 1 labels 800045E0-80004630
-# table _vt.12InputManager (tu_42940, 9 ptrs): init__12InputManager _._12InputManager findByPort__12InputManagerl findOrDefault__12InputManagerl  + elsewhere tu_109C0:4 tu_25B30:1
+# table _vt.12InputManager (input_manager, 9 ptrs): init__12InputManager _._12InputManager findByPort__12InputManagerl findOrDefault__12InputManagerl  + elsewhere boot:4 gol_render_device:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | resumeDevices__12InputManager | 80041D40 | 0xDC | - | - | - | - | - | 0 | - | - | -
 no | suspendDevices__12InputManager | 80041E1C | 0x120 | - | - | - | - | - | 0 | - | - | -
@@ -8,15 +8,15 @@ no | findOrDefault__12InputManagerl | 80041F3C | 0x5C | - | - | tbl:_vt.12InputM
 no | findByPort__12InputManagerl | 80041F98 | 0x3C | - | - | tbl:_vt.12InputManager | - | - | 0 | - | - | -
 no | disableAllAnalogHooks__12InputManager | 80041FD4 | 0x30 | - | - | - | - | - | 0 | - | - | -
 no | enableAllAnalogHooks__12InputManager | 80042004 | 0x34 | - | - | - | - | - | 0 | - | - | -
-no | init__12InputManager | 80042038 | 0x70 | - | __12InputManager | tbl:_vt.12InputManager tu_477C0:2 | - | libc | 0 | - | - | -
-no | _._12InputManager | 800420A8 | 0x30 | - | - | tbl:_vt.12InputManager tu_477C0:1 | - | tu_4BF70 | 1 | - | - | -
-no | __12InputManager | 800420D8 | 0x34 | - | - | tu_477C0:1 | init__12InputManager | - | 1 | - | - | -
+no | init__12InputManager | 80042038 | 0x70 | - | __12InputManager | tbl:_vt.12InputManager n64_controller_system:2 | - | libc | 0 | - | - | -
+no | _._12InputManager | 800420A8 | 0x30 | - | - | tbl:_vt.12InputManager n64_controller_system:1 | - | heap_pool_global | 1 | - | - | -
+no | __12InputManager | 800420D8 | 0x34 | - | - | n64_controller_system:1 | init__12InputManager | - | 1 | - | - | -
 no | func_8004210C | 8004210C | 0x10 | - | - | - | - | - | 0 | - | - | -
 no | getEntry__12InputManagerl | 8004211C | 0x14 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | getExtraDeviceB__12InputManager | 80042130 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_3F580 tu_41CE0 tu_EAD50
-no | getExtraDeviceA__12InputManager | 8004213C | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_10B520 tu_1AA60 tu_3F580 tu_46B40 tu_ED560
+open ro:- da:- | getExtraDeviceB__12InputManager | 80042130 | 0xC | - | - | - | - | - | 0 | - | - | 3: mus_sound_source input_device gol_entity_group
+no | getExtraDeviceA__12InputManager | 8004213C | 0xC | - | - | - | - | - | 0 | - | - | 5: world tiled_surface mus_sound_source gol_file_parser gol_billboard
 no | func_80042148 | 80042148 | 0x14 | - | - | - | - | - | 0 | - | - | -
-no | getCount__12InputManager | 8004215C | 0xC | - | - | - | - | - | 0 | - | - | 4: tu_1AA60 tu_41CE0 tu_46B40 tu_EAD50
-no | func_80042168 | 80042168 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_10B520 tu_177B0 tu_1AA60
-no | func_80042174 | 80042174 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_11B40 tu_1AA60 tu_455F0
-open ro:- da:- | isStarted__12InputManager | 80042180 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_10B520 tu_146D0 tu_1AA60
+no | getCount__12InputManager | 8004215C | 0xC | - | - | - | - | - | 0 | - | - | 4: tiled_surface input_device gol_file_parser gol_entity_group
+no | func_80042168 | 80042168 | 0xC | - | - | - | - | - | 0 | - | - | 3: world gol_display_surface tiled_surface
+no | func_80042174 | 80042174 | 0xC | - | - | - | - | - | 0 | - | - | 3: gol_animation_table tiled_surface gol_file_source
+open ro:- da:- | isStarted__12InputManager | 80042180 | 0xC | - | - | - | - | - | 0 | - | - | 3: world gol_camera_base tiled_surface

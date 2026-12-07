@@ -1,7 +1,7 @@
 #ifndef GOL_ANIMATED_ENTITY_H
 #define GOL_ANIMATED_ENTITY_H
 
-// The vtable stays asm (INCLUDE_RODATA in tu_1F7F0, between the float literals): this keeps
+// The vtable stays asm (INCLUDE_RODATA in gol_animated_entity, between the float literals): this keeps
 // the compiler from emitting it.
 #pragma interface
 

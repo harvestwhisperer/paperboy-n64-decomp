@@ -1,32 +1,32 @@
-# src/seg2/tu_D9920  us rom D9920-DB5A8  vram 80111540-801131C8  29 functions
+# src/seg2/path  us rom D9920-DB5A8  vram 80111540-801131C8  29 functions
 # rodata: 17 labels 800BBA20-800BBA80
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | rotateAbout__4PathP5Vec3ff | 80111540 | 0x148 | - | - | - | - | tu_E2C0 | 1 | - | - | -
-no | updateLengths__4Path | 80111688 | 0x1B0 | - | addNodes__4PathUl insertNode__4PathUl removeNodes__4PathUlUl setNode__4PathUlP5Vec3f setTension__4Pathf copy__4PathP4Path assign__4PathP4Path | tu_8BA90:1 tu_D71A0:1 | - | _op_vdel _op_vnew sqrtf | 0 | - | - | -
-no | getPointAt__4PathfP5Vec3fUl | 80111838 | 0x218 | - | - | tu_D71A0:1 | getPointInSegment__4PathUlfP5Vec3f | - | 0 | - | - | -
+START | rotateAbout__4PathP5Vec3ff | 80111540 | 0x148 | - | - | - | - | math | 1 | - | - | -
+no | updateLengths__4Path | 80111688 | 0x1B0 | - | addNodes__4PathUl insertNode__4PathUl removeNodes__4PathUlUl setNode__4PathUlP5Vec3f setTension__4Pathf copy__4PathP4Path assign__4PathP4Path | ldb_reader:1 strict_path_motion:1 | - | _op_vdel _op_vnew sqrtf | 0 | - | - | -
+no | getPointAt__4PathfP5Vec3fUl | 80111838 | 0x218 | - | - | strict_path_motion:1 | getPointInSegment__4PathUlfP5Vec3f | - | 0 | - | - | -
 ro-no ro:align da:- | interpolate__4PathUlfP5Vec3f | 80111A50 | 0x398 | - | getPointInSegment__4PathUlfP5Vec3f | - | - | - | 7 | - | - | -
 no | addNodes__4PathUl | 80111DE8 | 0x18C | - | grow__4PathUl | - | updateLengths__4Path | _op_vdel _op_vnew string | 0 | - | - | -
 no | insertNode__4PathUl | 80111F74 | 0x19C | - | - | - | updateLengths__4Path | _op_vdel _op_vnew string | 1 | - | - | -
 ro-no ro:align da:- | removeNodes__4PathUlUl | 80112110 | 0x150 | - | - | - | updateLengths__4Path | _op_vdel _op_vnew string | 0 | - | - | -
-ro-no ro:align da:- | project__4PathPUcG5Vec3fP5Vec3fT3Pf | 80112260 | 0x3F4 | - | - | tu_CA860:2 | getNodeDirection__4PathUcP5Vec3f climbToNearestNode__4PathUcP5Vec3f | - | 2 | - | - | -
-no | getNodeDirection__4PathUcP5Vec3f | 80112654 | 0x1C4 | - | project__4PathPUcG5Vec3fP5Vec3fT3Pf | - | - | tu_E2C0 | 1 | - | - | -
+ro-no ro:align da:- | project__4PathPUcG5Vec3fP5Vec3fT3Pf | 80112260 | 0x3F4 | - | - | player:2 | getNodeDirection__4PathUcP5Vec3f climbToNearestNode__4PathUcP5Vec3f | - | 2 | - | - | -
+no | getNodeDirection__4PathUcP5Vec3f | 80112654 | 0x1C4 | - | project__4PathPUcG5Vec3fP5Vec3fT3Pf | - | - | math | 1 | - | - | -
 no | findNearestNode__4PathP5Vec3f | 80112818 | 0x124 | - | - | - | - | - | 1 | - | - | -
 no | climbToNearestNode__4PathUcP5Vec3f | 8011293C | 0x1A8 | - | project__4PathPUcG5Vec3fP5Vec3fT3Pf | - | - | - | 0 | - | - | -
-no | getSegmentDirection__4PathUcP5Vec3f | 80112AE4 | 0x94 | - | - | - | - | tu_E2C0 | 0 | - | - | -
-no | setNodeFlag__4PathUlUc | 80112B78 | 0x10 | - | - | tu_8BA90:1 | - | - | 0 | - | - | -
-no | getNodeFlag__4PathUl | 80112B88 | 0x14 | - | - | tu_D71A0:1 | - | - | 0 | - | - | -
-no | setNode__4PathUlP5Vec3f | 80112B9C | 0x44 | - | - | tu_8BA90:1 | updateLengths__4Path | - | 0 | - | - | -
-ro-no ro:align da:- | getNode__4PathUlP5Vec3f | 80112BE0 | 0x94 | - | - | tu_C2F00:5 tu_D71A0:1 | - | - | 0 | - | - | -
-no | getNodeDistance__4PathUlPf | 80112C74 | 0x30 | - | - | tu_D71A0:1 | - | - | 0 | - | - | -
-no | grow__4PathUl | 80112CA4 | 0x20 | - | - | tu_8BA90:1 | addNodes__4PathUl | - | 0 | - | - | -
-no | getTension__4Path | 80112CC4 | 0xC | - | - | - | - | - | 0 | - | - | 2: tu_146D0 tu_3D640
-ro-no ro:align da:- | setTension__4Pathf | 80112CD0 | 0x1C | - | - | tu_8BA90:1 | updateLengths__4Path | - | 0 | - | - | -
-no | setRelative__4PathP5Vec3fl | 80112CEC | 0xB4 | - | - | tu_8BA90:1 | - | - | 0 | - | - | -
-ro-no ro:align da:- | getLength__4Path | 80112DA0 | 0x48 | - | - | tu_D71A0:1 | - | - | 0 | - | - | -
+no | getSegmentDirection__4PathUcP5Vec3f | 80112AE4 | 0x94 | - | - | - | - | math | 0 | - | - | -
+no | setNodeFlag__4PathUlUc | 80112B78 | 0x10 | - | - | ldb_reader:1 | - | - | 0 | - | - | -
+no | getNodeFlag__4PathUl | 80112B88 | 0x14 | - | - | strict_path_motion:1 | - | - | 0 | - | - | -
+no | setNode__4PathUlP5Vec3f | 80112B9C | 0x44 | - | - | ldb_reader:1 | updateLengths__4Path | - | 0 | - | - | -
+ro-no ro:align da:- | getNode__4PathUlP5Vec3f | 80112BE0 | 0x94 | - | - | scripted_object:5 strict_path_motion:1 | - | - | 0 | - | - | -
+no | getNodeDistance__4PathUlPf | 80112C74 | 0x30 | - | - | strict_path_motion:1 | - | - | 0 | - | - | -
+no | grow__4PathUl | 80112CA4 | 0x20 | - | - | ldb_reader:1 | addNodes__4PathUl | - | 0 | - | - | -
+no | getTension__4Path | 80112CC4 | 0xC | - | - | - | - | - | 0 | - | - | 2: gol_camera_base sound_source
+ro-no ro:align da:- | setTension__4Pathf | 80112CD0 | 0x1C | - | - | ldb_reader:1 | updateLengths__4Path | - | 0 | - | - | -
+no | setRelative__4PathP5Vec3fl | 80112CEC | 0xB4 | - | - | ldb_reader:1 | - | - | 0 | - | - | -
+ro-no ro:align da:- | getLength__4Path | 80112DA0 | 0x48 | - | - | strict_path_motion:1 | - | - | 0 | - | - | -
 no | getPointInSegment__4PathUlfP5Vec3f | 80112DE8 | 0xA8 | - | getPointAt__4PathfP5Vec3fUl | - | interpolate__4PathUlfP5Vec3f | - | 1 | - | - | -
-ro-no ro:align da:- | copy__4PathP4Path | 80112E90 | 0xE8 | - | - | tu_BA380:2 tu_BFF50:1 | updateLengths__4Path | _op_vdel _op_vnew string | 0 | - | - | 1: tu_D9920
-no | assign__4PathP4Path | 80112F78 | 0xE8 | - | - | - | updateLengths__4Path | _op_vdel _op_vnew string | 0 | - | - | 1: tu_D9920
-ro-no ro:align da:- | func_80113060 | 80113060 | 0x8 | - | - | tu_BA380:2 | - | - | 0 | - | - | -
+ro-no ro:align da:- | copy__4PathP4Path | 80112E90 | 0xE8 | - | - | game_object_manager:2 game_object:1 | updateLengths__4Path | _op_vdel _op_vnew string | 0 | - | - | 1: path
+no | assign__4PathP4Path | 80112F78 | 0xE8 | - | - | - | updateLengths__4Path | _op_vdel _op_vnew string | 0 | - | - | 1: path
+ro-no ro:align da:- | func_80113060 | 80113060 | 0x8 | - | - | game_object_manager:2 | - | - | 0 | - | - | -
 no | translate__4PathP5Vec3f | 80113068 | 0x80 | - | - | - | - | - | 0 | - | - | -
-no | _._4Path | 801130E8 | 0x98 | - | - | tu_B38C0:1 tu_B8300:2 tu_BFF50:2 | - | _op_vdel tu_4BF70 | 0 | - | - | -
-ro-no ro:align da:- | __4Path | 80113180 | 0x48 | - | - | tu_B38C0:1 tu_B8300:1 tu_BFF50:2 | - | - | 2 | - | - | -
+no | _._4Path | 801130E8 | 0x98 | - | - | object_table:1 object_record:2 game_object:2 | - | _op_vdel heap_pool_global | 0 | - | - | -
+ro-no ro:align da:- | __4Path | 80113180 | 0x48 | - | - | object_table:1 object_record:1 game_object:2 | - | - | 2 | - | - | -

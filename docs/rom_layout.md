@@ -134,7 +134,7 @@ version differences in data are excluded by hand (`gPakCheckActionTable`…`gPre
 `sViModeTable`, a small-integer table).
 
 Junk after a jump table looks like more cases: stale code pointers relocate like real ones, so
-`sect_junk.py` does not see them. `jtbl_800B5268` (`tu_98F50`, 8 cases by its `sltiu`) ran on
+`sect_junk.py` does not see them. `jtbl_800B5268` (`chase_camera`, 8 cases by its `sltiu`) ran on
 into two such words; in `us` they point into another TU's function (`Edb_Read`), which only
 links while the table is in the same object as that function. The atlas gives the table its size
 (0x20) and the junk its own row (`D_800B5288`, raw words). Other tables end in zero words or, in

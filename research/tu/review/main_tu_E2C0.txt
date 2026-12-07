@@ -1,31 +1,31 @@
-# src/main/tu_E2C0  us rom E2C0-109BC  vram 8000D6C0-8000FDBC  27 functions
+# src/main/math  us rom E2C0-109BC  vram 8000D6C0-8000FDBC  27 functions
 # rodata: 44 labels 80000CF0-80000DA0
 # data: 1 labels 8006C5F0-8006D5F0
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | mat4_mul | 8000D6C0 | 0x404 | - | - | tu_2A930:2 tu_2B9C0:3 | - | - | 0 | - | - | -
-no | mat4_mul_affine | 8000DAC4 | 0x25C | - | - | tu_38440:3 | - | - | 0 | - | - | -
+START | mat4_mul | 8000D6C0 | 0x404 | - | - | n64_camera:2 gol_transform:3 | - | - | 0 | - | - | -
+no | mat4_mul_affine | 8000DAC4 | 0x25C | - | - | n64_skeleton:3 | - | - | 0 | - | - | -
 open ro:- da:- | mat43_mul | 8000DD20 | 0x25C | - | - | - | - | - | 0 | - | - | -
-no | mat3_mul | 8000DF7C | 0x1B4 | - | - | tu_22520:1 | - | - | 0 | - | - | -
-open ro:- da:- | mat3_to_quat | 8000E130 | 0x2B4 | - | - | tu_22520:1 tu_2B9C0:1 | - | sqrtf | 8 | - | - | -
+no | mat3_mul | 8000DF7C | 0x1B4 | - | - | gol_oriented_entity:1 | - | - | 0 | - | - | -
+open ro:- da:- | mat3_to_quat | 8000E130 | 0x2B4 | - | - | gol_oriented_entity:1 gol_transform:1 | - | sqrtf | 8 | - | - | -
 no | mat4_to_quat | 8000E3E4 | 0x2BC | - | - | - | - | sqrtf | 8 | - | - | -
 open+ ro:ok da:- | quat_slerp | 8000E6A0 | 0x1E4 | - | - | - | - | sinf | 3 | -; shared 1 | - | -
-no | vec3_rotate_axis_angle | 8000E884 | 0x1D4 | - | - | tu_103CB0:2 tu_1049B0:1 tu_98F50:2 tu_9BBD0:1 tu_A80B0:6 tu_C2F00:1 tu_CA860:1 tu_D1840:1 tu_D5660:1 tu_D67B0:1 tu_D7A70:1 tu_D9920:1 tu_E1CC0:1 | - | cosf sinf | 1 | - | - | -
-no | tri_contains_point | 8000EA58 | 0x2E0 | - | - | tu_B78F0:2 tu_E7550:2 | - | - | 0 | - | - | -
+no | vec3_rotate_axis_angle | 8000E884 | 0x1D4 | - | - | ui_title_screen:2 ui_round_results:1 chase_camera:2 free_camera:1 route_map:6 scripted_object:1 player:1 driving_motion:1 falling_motion:1 rotating_motion:1 wander_motion:1 path:1 model_effect:1 | - | cosf sinf | 1 | - | - | -
+no | tri_contains_point | 8000EA58 | 0x2E0 | - | - | world_collision:2 gol_bounding_volume:2 | - | - | 0 | - | - | -
 no | vec3_move_toward | 8000ED38 | 0x20C | - | - | - | - | sqrtf | 1 | - | - | -
-no | mat3_mul_transpose | 8000EF44 | 0x1B4 | - | - | tu_DE960:1 | - | - | 0 | - | - | -
+no | mat3_mul_transpose | 8000EF44 | 0x1B4 | - | - | world_object:1 | - | - | 0 | - | - | -
 no | vec4_reflect | 8000F0F8 | 0x94 | - | - | - | - | - | 0 | - | - | -
 no | vec3_reflect | 8000F18C | 0x88 | - | - | - | - | - | 0 | - | - | -
 no | vec4_reflect_swapyz | 8000F214 | 0x74 | - | - | - | - | - | 0 | - | - | -
 no | vec3_reflect_swapyz | 8000F288 | 0x68 | - | - | - | - | - | 0 | - | - | -
 ro-no ro:align da:- | vec3_reflect_plane | 8000F2F0 | 0x90 | - | - | - | - | - | 0 | - | - | -
-ro-no ro:align da:- | vec3_mul_mat3 | 8000F380 | 0xA4 | - | - | tu_DE960:1 | - | - | 0 | - | - | -
-no | atanf | 8000F424 | 0xF4 | - | - | tu_103CB0:1 tu_41CE0:1 tu_A80B0:2 | - | - | 10 | - | - | -
-no | quat_nlerp | 8000F518 | 0x108 | - | - | tu_1F7F0:1 tu_21010:1 | - | - | 0 | - | - | -
+ro-no ro:align da:- | vec3_mul_mat3 | 8000F380 | 0xA4 | - | - | world_object:1 | - | - | 0 | - | - | -
+no | atanf | 8000F424 | 0xF4 | - | - | ui_title_screen:1 input_device:1 route_map:2 | - | - | 10 | - | - | -
+no | quat_nlerp | 8000F518 | 0x108 | - | - | gol_animated_entity:1 cmb_model_part_track_data:1 | - | - | 0 | - | - | -
 ro-no ro:align da:- | quat_to_mat4 | 8000F620 | 0x124 | - | - | - | - | - | 2 | - | - | -
-no | quat_to_mat3 | 8000F744 | 0x114 | - | - | tu_22520:1 tu_8FDA0:1 | - | - | 2 | - | - | -
+no | quat_to_mat3 | 8000F744 | 0x114 | - | - | gol_oriented_entity:1 track_obj:1 | - | - | 2 | - | - | -
 no | quat_to_axis_angle | 8000F858 | 0x104 | - | - | - | - | sinf | 4 | -; shared 1 | - | -
 no | quat_from_axis_angle | 8000F95C | 0x7C | - | - | - | - | cosf sinf | 1 | - | - | -
 no | mat4_from_axis_angle | 8000F9D8 | 0x138 | - | - | - | - | cosf sinf | 1 | - | - | -
 ro-no ro:align da:- | mat43_from_axis_angle | 8000FB10 | 0x138 | - | - | - | - | cosf sinf | 1 | - | - | -
-no | vec3_normalize | 8000FC48 | 0xCC | - | - | tu_10F9E0:1 tu_146D0:2 tu_22520:3 tu_23450:1 tu_25B30:1 tu_2B9C0:2 tu_318E0:1 tu_38BD0:1 tu_4D370:1 tu_98F50:5 tu_9BBD0:1 tu_B4920:2 tu_BD780:1 tu_C2F00:5 tu_CA860:4 tu_D07B0:1 tu_D0BF0:1 tu_D1840:1 tu_D5660:1 tu_D5D70:1 tu_D6330:1 tu_D69F0:1 tu_D71A0:1 tu_D7A70:1 tu_D85A0:2 tu_D9020:1 tu_D9920:2 tu_E1CC0:1 tu_E27E0:1 tu_E50C0:1 tu_E7550:2 tu_EB720:1 tu_F5C80:1 tu_FCA00:1 | - | sqrtf | 1 | - | - | -
-no | vec2_normalize | 8000FD14 | 0xA8 | - | - | tu_25B30:1 tu_98F50:1 tu_C2F00:1 tu_D07B0:1 tu_E0240:1 | - | sqrtf | 1 | - | - | -
+no | vec3_normalize | 8000FC48 | 0xCC | - | - | directional_light:1 gol_camera_base:2 gol_oriented_entity:3 gol_model_base:1 gol_render_device:1 gol_transform:2 n64_render_context:1 n64_billboard:1 sfx_player:1 chase_camera:5 free_camera:1 collision_grid:2 billboard_object:1 scripted_object:5 player:4 aiming_motion:1 chase_motion:1 driving_motion:1 falling_motion:1 forward_motion:1 goto_motion:1 slide_motion:1 strict_path_motion:1 wander_motion:1 animation_motion:2 homing_motion:1 path:2 model_effect:1 particle_effect:1 trail_effect:1 gol_bounding_volume:2 particle_system:1 cinema_scene:1 particle_emitter:1 | - | sqrtf | 1 | - | - | -
+no | vec2_normalize | 8000FD14 | 0xA8 | - | - | gol_render_device:1 chase_camera:1 scripted_object:1 aiming_motion:1 trail:1 | - | sqrtf | 1 | - | - | -

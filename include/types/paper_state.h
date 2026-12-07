@@ -13,7 +13,7 @@ class TextRenderer;
 class ObjectNameTable;
 class WorldLevelDb;
 
-// Game state 3 (tu_8A720): the paper screen ("PAPER.LDB", the level's `LEVELS\<name>.LDB` with
+// Game state 3 (paper_state): the paper screen ("PAPER.LDB", the level's `LEVELS\<name>.LDB` with
 // "STBASIC"; screen "SPNP").
 class PaperState : public GameState {
   public:

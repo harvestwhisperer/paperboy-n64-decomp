@@ -1,20 +1,20 @@
-# src/seg2/tu_E0240  us rom E0240-E145C  vram 80117E60-8011907C  17 functions
+# src/seg2/trail  us rom E0240-E145C  vram 80117E60-8011907C  17 functions
 # rodata: 8 labels 800BC6A0-800BC6D0
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | build__5TrailP11TrailParams | 80117E60 | 0x1F8 | - | - | tu_E50C0:1 | release__5Trail | tu_21F80 tu_24A30 | 4 | - | - | -
-no | start__5TrailP5Vec3fT1 | 80118058 | 0x16C | - | - | tu_E50C0:1 | writeRow__5TrailP5Vec3fP9ColorRGBAUl | tu_22520 | 1 | - | - | -
+START | build__5TrailP11TrailParams | 80117E60 | 0x1F8 | - | - | trail_effect:1 | release__5Trail | gol_model_material_table gol_model_entity | 4 | - | - | -
+no | start__5TrailP5Vec3fT1 | 80118058 | 0x16C | - | - | trail_effect:1 | writeRow__5TrailP5Vec3fP9ColorRGBAUl | gol_oriented_entity | 1 | - | - | -
 no | writeRow__5TrailP5Vec3fP9ColorRGBAUl | 801181C4 | 0x294 | - | start__5TrailP5Vec3fT1 addCurve__5TrailP5Vec3fl addLine__5TrailP5Vec3f | - | writeBatch__5Trail | - | 2 | - | - | -
 no | writeBatch__5Trail | 80118458 | 0x19C | - | writeRow__5TrailP5Vec3fP9ColorRGBAUl end__5Trail | - | - | - | 0 | - | - | -
-no | addCurve__5TrailP5Vec3fl | 801185F4 | 0x4A0 | - | - | - | writeRow__5TrailP5Vec3fP9ColorRGBAUl lerpPoint__5TrailP5Vec3fT1P9ColorRGBAT3fT1T3 writeIndices__5Trail | tu_22520 tu_E2C0 | 1 | - | - | -
+no | addCurve__5TrailP5Vec3fl | 801185F4 | 0x4A0 | - | - | - | writeRow__5TrailP5Vec3fP9ColorRGBAUl lerpPoint__5TrailP5Vec3fT1P9ColorRGBAT3fT1T3 writeIndices__5Trail | gol_oriented_entity math | 1 | - | - | -
 no | clearJitter__5Trail | 80118A94 | 0x18 | - | - | - | - | - | 0 | - | - | -
 no | setJitter__5TrailP5Vec3f | 80118AAC | 0x14 | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | lerpPoint__5TrailP5Vec3fT1P9ColorRGBAT3fT1T3 | 80118AC0 | 0x13C | - | addCurve__5TrailP5Vec3fl | - | - | - | 0 | - | - | -
-no | draw__5TrailP15GolRenderDevice | 80118BFC | 0x40 | - | - | tu_E50C0:1 | - | - | 0 | - | - | -
-no | setColors__5TrailPC9ColorRGBAN21 | 80118C3C | 0x38 | - | - | tu_E50C0:1 | - | - | 0 | - | - | -
+no | draw__5TrailP15GolRenderDevice | 80118BFC | 0x40 | - | - | trail_effect:1 | - | - | 0 | - | - | -
+no | setColors__5TrailPC9ColorRGBAN21 | 80118C3C | 0x38 | - | - | trail_effect:1 | - | - | 0 | - | - | -
 no | writeIndices__5Trail | 80118C74 | 0xC4 | - | addCurve__5TrailP5Vec3fl addLine__5TrailP5Vec3f | - | - | - | 0 | - | - | -
-no | end__5Trail | 80118D38 | 0xA0 | - | - | tu_E50C0:1 | writeBatch__5Trail | - | 0 | - | - | -
-no | addLine__5TrailP5Vec3f | 80118DD8 | 0x94 | - | - | tu_E50C0:1 | writeRow__5TrailP5Vec3fP9ColorRGBAUl writeIndices__5Trail | tu_22520 | 0 | - | - | -
+no | end__5Trail | 80118D38 | 0xA0 | - | - | trail_effect:1 | writeBatch__5Trail | - | 0 | - | - | -
+no | addLine__5TrailP5Vec3f | 80118DD8 | 0x94 | - | - | trail_effect:1 | writeRow__5TrailP5Vec3fP9ColorRGBAUl writeIndices__5Trail | gol_oriented_entity | 0 | - | - | -
 no | release__5Trail | 80118E6C | 0xF4 | - | build__5TrailP11TrailParams _._5Trail | - | - | - | 0 | - | - | -
 open ro:- da:- | clear__5Trail | 80118F60 | 0xA4 | - | __5Trail | - | - | - | 0 | - | - | -
-no | _._5Trail | 80119004 | 0x44 | - | - | tu_90C10:1 | release__5Trail | tu_4BF70 | 0 | - | - | -
-no | __5Trail | 80119048 | 0x34 | - | - | tu_90C10:1 | clear__5Trail | tu_24A30 | 0 | - | - | -
+no | _._5Trail | 80119004 | 0x44 | - | - | track_obj_manager:1 | release__5Trail | heap_pool_global | 0 | - | - | -
+no | __5Trail | 80119048 | 0x34 | - | - | track_obj_manager:1 | clear__5Trail | gol_model_entity | 0 | - | - | -

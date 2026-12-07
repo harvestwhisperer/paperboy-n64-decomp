@@ -23,8 +23,8 @@ seg2 +0x100 … +0x204 (vram after main's `.bss` moves +0xB0); seg3 +0x210 throu
 |---|---|
 | `enter__11CinemaState`, `enter__10LevelState`, `enter__12PreGameState`, `enter__13FrontEndState`, `enter__10PaperState` | `operator new(0x130)` → `0x134`: a class grows by 4 bytes |
 | `draw__8RoundHud`, `update__9UiManagerl`, `setTrickScore__9UiManagerPCc`, `setTrickPoints__9UiManagerPCc`, `setTrickName__9UiManagerPCc`, `isTrickShown__9UiManager`, `clearTrick__9UiManager`, `custom__6PlayerUc` | field 0x12C → 0x130 (the same class: `pal` adds a member at 0x12C, see `__9UiManager` below) |
-| `enter__13FrontEndState` | switch bound `sltiu 7` → `8`: one more case (`case 8`, with the default: `tu_89D80`) |
-| `enter__12MemCardState` | `beqz` → `bnez`: `pal` shows the licence screen ("LIC0") when `gPakSaveMenu->isPal__11PakSaveMenu()` is 0, `us` when it is not (`tu_8A2A0`) |
+| `enter__13FrontEndState` | switch bound `sltiu 7` → `8`: one more case (`case 8`, with the default: `front_end_state`) |
+| `enter__12MemCardState` | `beqz` → `bnez`: `pal` shows the licence screen ("LIC0") when `gPakSaveMenu->isPal__11PakSaveMenu()` is 0, `us` when it is not (`memcard_state`) |
 | `usePaperActions__9UiManager`, `usePreGameActions__9UiManager`, `usePakCheckActions__9UiManager`, `useCinemaActions__9UiManager`, `useLevelActions__9UiManager`, `useFrontEndActions__9UiManager` | constant 110 → 112: the result code that ends the UI's action tables (`UI_ACTIONS_END`, `ui_manager.h`); `pal` has two more codes |
 | `init__11PakSaveMenu` | the header game code `'NYPE'` → `'NYPP'`, an argument of a virtual call (Controller Pak access?) |
 
@@ -47,7 +47,7 @@ with `.data`/`.bss`).
 | seg2 | `handleResult__11PakSaveMenul` | 0x800E4364 | 267 / 276 | 0.98 |
 
 What they do:
-- `N64RenderContext_PreNmiThread` (`tu_318E0`, the render context's pre-NMI thread): on the scheduler's pre-NMI
+- `N64RenderContext_PreNmiThread` (`n64_render_context`, the render context's pre-NMI thread): on the scheduler's pre-NMI
   message `pal` also blanks the screen (`osViBlack(TRUE)`), resets the vertical scale
   (`osViSetYScale(1.0f)`) and waits for `osAfterPreNMI()`.
 
@@ -71,6 +71,6 @@ row); `D_800B67C0` and `D_800B67F0` are used only by changed code, and their `pa
 
 | Class | Change |
 |---|---|
-| `DirectionPad` (`tu_42D90`) | `pal`'s vtable has no slot 5 (`us`: `drawImageRegion__18N64OffscreenDevicePvfllllllll`, an empty method); linker junk follows it (`pad/main_80004658`, `pal` only) |
-| `UiManager` (`tu_A2C70`, the UI hub screen) | 0x130 → 0x134 bytes (the member at 0x12C); the game states `new` it (`include/types/ui_manager.h`) |
-| `GameState` and its six subclasses (`tu_885D0`...`tu_8A720`) | `pal`'s vtable stubs end with one more `{0, f}` entry; it is linker junk (the base's points into `GameState_Get`), and `func_pal_800C1794` (`tu_89500`, `return 1`), which only such an entry names, is probably stale code too |
+| `DirectionPad` (`direction_pad`) | `pal`'s vtable has no slot 5 (`us`: `drawImageRegion__18N64OffscreenDevicePvfllllllll`, an empty method); linker junk follows it (`pad/main_80004658`, `pal` only) |
+| `UiManager` (`ui_manager`, the UI hub screen) | 0x130 → 0x134 bytes (the member at 0x12C); the game states `new` it (`include/types/ui_manager.h`) |
+| `GameState` and its six subclasses (`game_state`...`paper_state`) | `pal`'s vtable stubs end with one more `{0, f}` entry; it is linker junk (the base's points into `GameState_Get`), and `func_pal_800C1794` (`level_state`, `return 1`), which only such an entry names, is probably stale code too |

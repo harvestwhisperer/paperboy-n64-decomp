@@ -10015,3 +10015,324 @@ date,old,new,reason
 2026-12-06,load__18N64TiledSurfaceSetP15GolRenderDevicePCcl,load__16GolImageDatabaseP15GolRenderDevicePCcl,GolImageDatabase::load (N64TiledSurfaceSet stands it in through a label)
 2026-12-06,setup__18N64TiledSurfaceSet,createEmpty__16GolImageDatabaseP15GolRenderDeviceUl,GolImageDatabase::createEmpty (N64TiledSurfaceSet stands it in through a label)
 2026-12-06,getKind,getKind__8TrackObj,the compiled method name
+2026-12-06,src/main/tu_7660,src/main/nnsched,SDK nnsched.c (nnScCreateScheduler...)
+2026-12-06,src/main/tu_7FE0,src/main/pak_note_name,the two Controller Pak note-name charset converters
+2026-12-06,src/main/tu_8260,src/main/game_main,"heap setup, the GameContext global, error/assert handlers, main"
+2026-12-06,src/main/tu_8660,src/main/game_context,GameContext methods
+2026-12-06,src/main/tu_8DA0,src/main/game_close_archives,one function: closes the app's archives
+2026-12-06,src/main/tu_8E30,src/main/game_session_base,Unk_80000680 (GameSessionBase)
+2026-12-06,src/main/tu_8EB0,src/main/game_sub_context,GameSubContext
+2026-12-06,src/main/tu_9E10,src/main/game_music,Unk_80000830 (GameMusic)
+2026-12-06,src/main/tu_D260,src/main/game_component,the twelve empty virtuals of Unk_800009F0 (GameComponent)
+2026-12-06,src/main/tu_D2C0,src/main/gol_app,GolApp
+2026-12-06,src/main/tu_D730,src/main/n64_app,Unk_80000B78 (N64App) and the static N64 platform
+2026-12-06,src/main/tu_DD50,src/main/name_utils,"8/12-char name helpers, fixed-point parse, random table"
+2026-12-06,src/main/tu_E2C0,src/main/math,"matrix, quaternion and vector math"
+2026-12-06,src/main/tu_109C0,src/main/boot,"boot, the idle and main threads, the static ctor/dtor runners, __pure_virtual"
+2026-12-06,src/main/tu_10CC0,src/main/gol_string,GolString and the u16 string helpers
+2026-12-06,src/main/tu_11570,src/main/gol_common_draw_state,GolCommonDrawState
+2026-12-06,src/main/tu_17440,src/main/gol_draw_state,GolDrawState
+2026-12-06,src/main/tu_11890,src/main/cmb_model_part_data,CmbModelPartData
+2026-12-06,src/main/tu_11B40,src/main/gol_animation_table,Unk_80000FA0 (GolAnimationTable)
+2026-12-06,src/main/tu_12480,src/main/gol_bmp_file,GolBmpFile
+2026-12-06,src/main/tu_1BE30,src/main/gol_img_file,GolImgFile
+2026-12-06,src/main/tu_168C0,src/main/gol_transform_base,GolTransformBase
+2026-12-06,src/main/tu_146D0,src/main/gol_camera_base,GolCameraBase
+2026-12-06,src/main/tu_16970,src/main/gol_surface,GolSurface and its format accessors
+2026-12-06,src/main/tu_16110,src/main/gol_surface_format,GolSurfaceFormat
+2026-12-06,src/main/tu_177B0,src/main/gol_display_surface,GolDisplaySurface
+2026-12-06,src/main/tu_17880,src/main/gdb_model_index_array_base,GdbModelIndexArrayBase
+2026-12-06,src/main/tu_17910,src/main/gol_font_table,Unk_80001498 (GolFontTable)
+2026-12-06,src/main/tu_18120,src/main/gol_font_base,"GolFontBase: building, measuring, drawing"
+2026-12-06,src/main/tu_19B90,src/main/gol_font_base_inline,GolFontBase's small (header-inline) methods
+2026-12-06,src/main/tu_1AA60,src/main/tiled_surface,"TiledSurface's loader and grid code, the shared image readers"
+2026-12-06,src/main/tu_1B9A0,src/main/tiled_surface_methods,"the rest of TiledSurface (tile sizes, reset, accessors)"
+2026-12-06,src/main/tu_1F7F0,src/main/gol_animated_entity,Unk_80001820 (GolAnimatedEntity)
+2026-12-06,src/main/tu_21010,src/main/cmb_model_part_track_data,CmbModelPartTrackData
+2026-12-06,src/main/tu_21B40,src/main/gol_material,GolMaterial
+2026-12-06,src/main/tu_21F80,src/main/gol_model_material_table,GolModelMaterialTable
+2026-12-06,src/main/tu_22520,src/main/gol_oriented_entity,GolOrientedEntity
+2026-12-06,src/main/tu_23450,src/main/gol_model_base,GolModelBase
+2026-12-06,src/main/tu_24A30,src/main/gol_model_entity,GolModelEntity
+2026-12-06,src/main/tu_25690,src/main/gol_name_table,holds GolNameTable
+2026-12-06,src/main/tu_25B30,src/main/gol_render_device,holds GolRenderDevice
+2026-12-06,src/main/tu_27750,src/main/gol_texture_palette,holds GolTexturePalette
+2026-12-06,src/main/tu_27B10,src/main/gol_paletted_texture,holds GolPalettedTexture
+2026-12-06,src/main/tu_27D10,src/main/gol_tga_file,holds GolTgaFile
+2026-12-06,src/main/tu_29B80,src/main/gol_texture,holds GolTexture
+2026-12-06,src/main/tu_28F80,src/main/gdb_model_index_array,holds GdbModelIndexArray
+2026-12-06,src/main/tu_29290,src/main/gol_texture_set,holds GolTextureSet (.tdb)
+2026-12-06,src/main/tu_29ED0,src/main/gdb_vertex_array,frustum tests and GdbVertexArray
+2026-12-06,src/main/tu_2A4A0,src/main/gol_attached_surface,holds GolAttachedSurface's constructor and vtable
+2026-12-06,src/main/tu_2A500,src/main/n64_draw_state,holds N64DrawState
+2026-12-06,src/main/tu_2A930,src/main/n64_camera,holds N64Camera
+2026-12-06,src/main/tu_2B9C0,src/main/gol_transform,holds GolTransform
+2026-12-06,src/main/tu_2C6A0,src/main/n64_display_list,holds N64DisplayList
+2026-12-06,src/main/tu_2C9A0,src/main/n64_frame_buffer,holds N64FrameBuffer
+2026-12-06,src/main/tu_2CD50,src/main/n64_font_set,holds N64FontSet
+2026-12-06,src/main/tu_2D1C0,src/main/n64_font,holds N64Font
+2026-12-06,src/main/tu_2DC10,src/main/n64_tiled_surface,holds N64TiledSurface and its draw routines
+2026-12-06,src/main/tu_2EBF0,src/main/n64_tiled_surface_set,holds N64TiledSurfaceSet
+2026-12-06,src/main/tu_2EEA0,src/main/n64_color_vertex_array,holds N64ColorVertexArray
+2026-12-06,src/main/tu_3A0B0,src/main/n64_tex_vertex_array,holds N64TexVertexArray
+2026-12-06,src/main/tu_3A620,src/main/n64_texture_set,holds N64TextureSet
+2026-12-06,src/main/tu_3AF40,src/main/n64_texture,holds N64Texture
+2026-12-06,src/main/tu_3B130,src/main/n64_lit_vertex_array,holds N64LitVertexArray and the vertex arrays' heap id
+2026-12-06,src/main/tu_3B720,src/main/n64_color_normal_vertex_array,holds N64ColorNormalVertexArray
+2026-12-06,src/main/tu_3BBA0,src/main/n64_vertex_array,holds N64VertexArray
+2026-12-06,src/main/tu_3BEB0,src/main/n64_zbuffer,holds N64ZBuffer
+2026-12-06,src/main/tu_2F430,src/main/n64_material_set,holds N64MaterialSet
+2026-12-06,src/main/tu_2F700,src/main/n64_material,holds N64Material's methods
+2026-12-06,src/main/tu_313F0,src/main/n64_palette,holds N64Palette
+2026-12-06,src/main/tu_2F750,src/main/n64_model,holds N64Model
+2026-12-06,src/main/tu_318E0,src/main/n64_render_context,holds N64RenderContext
+2026-12-06,src/main/tu_38440,src/main/n64_skeleton,holds N64Skeleton
+2026-12-06,src/main/tu_38BD0,src/main/n64_billboard,holds N64Billboard's methods
+2026-12-06,src/main/tu_39890,src/main/n64_platform,holds N64Platform
+2026-12-06,src/main/tu_3A950,src/main/n64_offscreen_device,holds N64OffscreenDevice
+2026-12-06,src/main/tu_3C030,src/main/n64_scene,holds N64Scene
+2026-12-06,src/main/tu_3D300,src/main/sound_listener,holds SoundListener's constructor
+2026-12-06,src/main/tu_3D370,src/main/sound_system_base,holds SoundSystemBase and SongPlayerBase's vtables and inline bodies
+2026-12-06,src/main/tu_3D5E0,src/main/music_bank,holds only MusicGroupState (music bank interface)
+2026-12-06,src/main/tu_3D640,src/main/sound_source,holds only Unk_80003CE8
+2026-12-06,src/main/tu_3DE00,src/main/null_sound_voice,holds only Unk_80003D40
+2026-12-06,src/main/tu_3DE40,src/main/mus_audio_driver,holds only Unk_80003E38 and its audio thread
+2026-12-06,src/main/tu_3E8E0,src/main/mus_music_bank,holds only Unk_80003EC0
+2026-12-06,src/main/tu_3EE50,src/main/mus_song,holds only Unk_80004028
+2026-12-06,src/main/tu_3F580,src/main/mus_sound_source,holds only Unk_80004090
+2026-12-06,src/main/tu_3F820,src/main/mus_sound_bank,holds only Unk_80004100
+2026-12-06,src/main/tu_40790,src/main/mus_sound_voice,holds only Unk_800041F0
+2026-12-06,src/main/tu_40CC0,src/main/gol_text_parser,holds only Unk_800400C0
+2026-12-06,src/main/tu_40D10,src/main/gol_bin_parser,holds only GolBinParser
+2026-12-06,src/main/tu_46B40,src/main/gol_file_parser,holds only GolFileParser
+2026-12-06,src/main/tu_4A9C0,src/main/gol_keyword_parser,holds only Unk_800052E0
+2026-12-06,src/main/tu_41770,src/main/input_event_queue,holds only Unk_80004458
+2026-12-06,src/main/tu_41CE0,src/main/input_device,holds only InputDevice (paperboy-n64 input_device.cpp)
+2026-12-06,src/main/tu_42940,src/main/input_manager,holds only InputManager (paperboy-n64 input_manager.cpp)
+2026-12-06,src/main/tu_42D90,src/main/direction_pad,holds only Unk_80004630
+2026-12-06,src/main/tu_477C0,src/main/n64_controller_system,holds only N64ControllerSystem (paperboy-n64 n64_controller_system.cpp)
+2026-12-06,src/main/tu_48AD0,src/main/controller_device,holds only ControllerDevice (paperboy-n64 48AD0.cpp)
+2026-12-06,src/main/tu_43650,src/main/string_hash_table,holds only Unk_80004668
+2026-12-06,src/main/tu_43DD0,src/main/gol_stream,holds only GolStream
+2026-12-06,src/main/tu_455F0,src/main/gol_file_source,"holds GolFileSource and GolDirEntry, the ""LJAM"" archive reader"
+2026-12-06,src/main/tu_462D0,src/main/save_file_system,holds only Unk_800048D0
+2026-12-06,src/main/tu_463C0,src/main/save_game_file,holds only SaveGameFile
+2026-12-06,src/main/tu_465A0,src/main/gol_string_table,holds only GolStringTable
+2026-12-06,src/main/tu_476E0,src/main/lzss,holds only lzss_decompress (paperboy-n64 lzss.c)
+2026-12-06,src/main/tu_49630,src/main/rom_file,holds only RomFile
+2026-12-06,src/main/tu_49A80,src/main/pak_save_file,holds only Unk_80005020
+2026-12-06,src/main/tu_49D50,src/main/pak_manager,holds only Unk_800050C0
+2026-12-06,src/main/tu_4A000,src/main/pak_file_system,holds only Unk_800051A0
+2026-12-06,src/main/tu_4ACE0,src/main/headline_lists,holds only the headline.hdb list loader
+2026-12-06,src/main/tu_4B090,src/main/headline_page,holds only the .HLB page reader
+2026-12-06,src/main/tu_4B220,src/main/level_slot_flags,holds only Unk_8004A6AC
+2026-12-06,src/main/tu_4B2F0,src/main/heap,holds only Heap (paperboy-n64 heap.cpp)
+2026-12-06,src/main/tu_4B7D0,src/main/heap_pool,holds only HeapPool (paperboy-n64 heap_pool.cpp)
+2026-12-06,src/main/tu_4BF70,src/main/heap_pool_global,defines only the global HeapPool and its static constructor
+2026-12-06,src/main/tu_4BF90,src/main/operator_new,"__builtin_new/__builtin_delete over the global HeapPool, and the heap-id stack"
+2026-12-06,src/main/tu_4C060,src/main/sound_front_end,holds only Unk_8004B74C
+2026-12-06,src/main/tu_4C370,src/main/music_player,holds only Unk_8004BA10
+2026-12-06,src/main/tu_4C630,src/main/sfx_voice,holds only Unk_8004C158
+2026-12-06,src/main/tu_4CD90,src/main/sfx_set,holds only Unk_8004C4B0
+2026-12-06,src/main/tu_4D0D0,src/main/sfx_set_table,holds only Unk_8004C74C
+2026-12-06,src/main/tu_4D370,src/main/sfx_player,holds only Unk_8004D350
+2026-12-06,src/main/tu_4DF80,src/main/sfx_handle,holds Unk_8004D5DC (handle) and Unk_8004D7A0 (bank)
+2026-12-06,src/main/tu_4E3C0,src/main/sfx_bank_list,holds only Unk_8004DB44
+2026-12-06,src/main/tu_4E770,src/main/sfx_sound,holds only Unk_8004DB70's constructor
+2026-12-06,src/main/tu_4E790,src/main/sfx_registry,holds only Unk_8004DDA0
+2026-12-06,src/main/tu_4E9C0,src/main/spb_reader,holds only the .SPB reader
+2026-12-06,src/main/tu_4ECE0,src/main/smb_reader,holds only the .SMB reader
+2026-12-06,src/main/tu_4EE50,src/main/srb_reader,holds only the .SRB reader
+2026-12-06,src/seg2/tu_85BC0,src/seg2/game_session_frame,"first part of Unk_800B1938: pause menu, per-frame command switch, level start"
+2026-12-06,src/seg2/tu_86D20,src/seg2/game_session,"Unk_800B1938's vtable, subsystem creation and destruction"
+2026-12-06,src/seg2/tu_87F00,src/seg2/game_session_clock,holds only Unk_800B1938::func_800BFB20 (stops the round clock)
+2026-12-06,src/seg2/tu_87F60,src/seg2/debug_text,holds only Unk_800BFDA4
+2026-12-06,src/seg2/tu_881A0,src/seg2/session_runner,holds only Unk_800BFF2C
+2026-12-06,src/seg2/tu_88330,src/seg2/game_state_machine,holds only func_800BFF50
+2026-12-06,src/seg2/tu_885D0,src/seg2/game_state,holds only Unk_800B1B40
+2026-12-06,src/seg2/tu_88A80,src/seg2/cinema_state,holds only Unk_800B1C40
+2026-12-06,src/seg2/tu_89500,src/seg2/level_state,holds only Unk_800B1CB0
+2026-12-06,src/seg2/tu_89A50,src/seg2/pregame_state,holds only Unk_800B1D20
+2026-12-06,src/seg2/tu_89D80,src/seg2/front_end_state,holds only Unk_800B1DD0
+2026-12-06,src/seg2/tu_8A2A0,src/seg2/memcard_state,holds only Unk_800B1E60
+2026-12-06,src/seg2/tu_8A720,src/seg2/paper_state,holds only Unk_800B1EE8
+2026-12-06,src/seg2/tu_8AB10,src/seg2/bbb_reader,"holds only the `.BBB` reader (string ""BBB"")"
+2026-12-06,src/seg2/tu_8AC80,src/seg2/dmb_reader,"holds only the `.DMB` (demo) reader (string "".DMB"")"
+2026-12-06,src/seg2/tu_8AF90,src/seg2/edb_reader,"holds only the `Master.EDB` reader (string ""Master.EDB"")"
+2026-12-06,src/seg2/tu_93480,src/seg2/demo_recording,holds the DemoRecording class and its frame/event elements
+2026-12-06,src/seg2/tu_8BA90,src/seg2/ldb_reader,holds the `.LDB` level/screen database reader and its section readers
+2026-12-06,src/seg2/tu_8D9F0,src/seg2/obb_loader,"holds the `.OBB` loader, its script compiler and keyword parser (string "".OBB"")"
+2026-12-06,src/seg2/tu_8E850,src/seg2/ocb_reader,holds only the `.OCB` reader (object definitions)
+2026-12-06,src/seg2/tu_8F080,src/seg2/odb_reader,"holds the `.ODB` reader (string ""ODB"") and an unused identity function"
+2026-12-06,src/seg2/tu_8F360,src/seg2/pgb_scb_reader,holds the `.PGB` (ground table) and `.scb` (route houses) readers
+2026-12-06,src/seg2/tu_8F7D0,src/seg2/udb_reader,holds only the `.UDB` level-list reader
+2026-12-06,src/seg2/tu_8FDA0,src/seg2/track_obj,holds the TrackObj class
+2026-12-06,src/seg2/tu_90C10,src/seg2/track_obj_manager,holds the TrackObjManager class
+2026-12-06,src/seg2/tu_92F70,src/seg2/dispatch_entity,holds the DispatchEntity class
+2026-12-06,src/seg2/tu_98440,src/seg2/message_entity,holds the MessageEntity class
+2026-12-06,src/seg2/tu_93D30,src/seg2/message_dispatcher,holds the MessageDispatcher class
+2026-12-06,src/seg2/tu_92FD0,src/seg2/level_db,holds the LevelDb base class
+2026-12-06,src/seg2/tu_96EA0,src/seg2/world_level_db,holds the WorldLevelDb class
+2026-12-06,src/seg2/tu_98090,src/seg2/ui_level_db,holds the UiLevelDb class
+2026-12-06,src/seg2/tu_932C0,src/seg2/level_record,holds the LevelRecord class
+2026-12-06,src/seg2/tu_93B60,src/seg2/directory_stack,holds the DirectoryStack class
+2026-12-06,src/seg2/tu_94390,src/seg2/object_name_table,holds the ObjectNameTable class
+2026-12-06,src/seg2/tu_949E0,src/seg2/id_list,holds the unused IdList class
+2026-12-06,src/seg2/tu_94AA0,src/seg2/level_table,holds the LevelTable and LevelInfo classes
+2026-12-06,src/seg2/tu_96380,src/seg2/long_name_table,holds the LongNameTable class
+2026-12-06,src/seg2/tu_967F0,src/seg2/game_settings,holds the GameSettings class
+2026-12-06,src/seg2/tu_97030,src/seg2/round_clock,"holds the RoundClock class, its TimedEvent and the span timers"
+2026-12-06,src/seg2/tu_984C0,src/seg2/camera_driver,holds the CameraDriver class
+2026-12-06,src/seg2/tu_98F50,src/seg2/chase_camera,holds the ChaseCamera class
+2026-12-06,src/seg2/tu_9BBD0,src/seg2/free_camera,holds the FreeCamera class
+2026-12-06,src/seg2/tu_9C470,src/seg2/camera_rig,holds the CameraRig class
+2026-12-06,src/seg2/tu_9CA70,src/seg2/input_handler,holds the InputHandler base class
+2026-12-06,src/seg2/tu_9CD20,src/seg2/camera_input,holds the CameraInput class
+2026-12-06,src/seg2/tu_9E2B0,src/seg2/menu_input,holds the MenuInput class
+2026-12-06,src/seg2/tu_9D0B0,src/seg2/input_router,holds the InputRouter class
+2026-12-06,src/seg2/tu_9E530,src/seg2/player_input,holds the PlayerInput class and its button tables
+2026-12-06,src/seg2/tu_9F5C0,src/seg2/ui_background_item,holds the UiBackgroundItem class
+2026-12-06,src/seg2/tu_9F7C0,src/seg2/ui_command_item,holds the UiCommandItem class
+2026-12-06,src/seg2/tu_9FDA0,src/seg2/ui_commands,holds the UiCommandRegistry and the UI command handlers
+2026-12-06,src/seg2/tu_A1D70,src/seg2/headline_list,HeadlineList and HeadlineEntry
+2026-12-06,src/seg2/tu_A2470,src/seg2/headline_db,"HeadlineDb (headline.hdb, GENERAL.HLB, HEADLINE.HLB)"
+2026-12-06,src/seg2/tu_A2C70,src/seg2/ui_manager,UiManager and RoundHud
+2026-12-06,src/seg2/tu_AFA30,src/seg2/ui_element,"UiElement, the menu element base"
+2026-12-06,src/seg2/tu_AEDE0,src/seg2/controller_pak_menu,ControllerPakMenu
+2026-12-06,src/seg2/tu_B13E0,src/seg2/ui_option_item,UiOptionItem
+2026-12-06,src/seg2/tu_B1680,src/seg2/ui_model_item,UiModelItem
+2026-12-06,src/seg2/tu_B1CC0,src/seg2/ui_caption,UiCaption
+2026-12-06,src/seg2/tu_A80B0,src/seg2/route_map,RouteMap
+2026-12-06,src/seg2/tu_AC370,src/seg2/screen_table,ScreenTable
+2026-12-06,src/seg2/tu_AC440,src/seg2/pak_save_menu,PakSaveMenu
+2026-12-06,src/seg2/tu_B00E0,src/seg2/cheat_codes,CheatCodes
+2026-12-06,src/seg2/tu_B2220,src/seg2/tutorial,Tutorial
+2026-12-06,src/seg2/tu_B31D0,src/seg2/script_cache,ScriptCache and CompiledScript
+2026-12-06,src/seg2/tu_B38C0,src/seg2/object_table,ObjectTable and ObjectBehavior
+2026-12-06,src/seg2/tu_B48D0,src/seg2/behavior_state,BehaviorState
+2026-12-06,src/seg2/tu_B4920,src/seg2/collision_grid,CollisionGrid and CollisionBand
+2026-12-06,src/seg2/tu_B78F0,src/seg2/world_collision,WorldCollision
+2026-12-06,src/seg2/tu_B8300,src/seg2/object_record,"ObjectRecord, GroupDef, ObjectGroup and its iterator"
+2026-12-06,src/seg2/tu_B3770,src/seg2/token_list,TokenList
+2026-12-06,src/seg2/tu_BA020,src/seg2/object_record_list,ObjectRecordList only
+2026-12-06,src/seg2/tu_BA380,src/seg2/game_object_manager,GameObjectManager only
+2026-12-06,src/seg2/tu_BCAA0,src/seg2/object_desc,members of ObjectDesc and OdbFile
+2026-12-06,src/seg2/tu_BCFA0,src/seg2/object_desc_db,ObjectDescDb only
+2026-12-06,src/seg2/tu_BFF50,src/seg2/game_object,GameObject only
+2026-12-06,src/seg2/tu_C2F00,src/seg2/scripted_object,ScriptedObject and the script interpreter
+2026-12-06,src/seg2/tu_BD780,src/seg2/billboard_object,BillboardObject only
+2026-12-06,src/seg2/tu_CA340,src/seg2/pulsing_object,PulsingObject only
+2026-12-06,src/seg2/tu_CFE20,src/seg2/collectable,Collectable only
+2026-12-06,src/seg2/tu_D0250,src/seg2/newspaper,Newspaper only
+2026-12-06,src/seg2/tu_D04A0,src/seg2/collide_object,CollideObject only
+2026-12-06,src/seg2/tu_D0710,src/seg2/motion_state,MotionState only
+2026-12-06,src/seg2/tu_BD9A0,src/seg2/house_events,"House's object lists and delivery events (DELIVERY, PERFECT), today's objects"
+2026-12-06,src/seg2/tu_BE2F0,src/seg2/route,"Route, House (the rest) and ByteSet"
+2026-12-06,src/seg2/tu_CA860,src/seg2/player,"Player, TrickCounter and the trick table"
+2026-12-06,src/seg2/tu_D07B0,src/seg2/aiming_motion,holds AimingMotion (MS_Aiming)
+2026-12-06,src/seg2/tu_D0A00,src/seg2/attached_motion,holds AttachedMotion (MS_Attached)
+2026-12-06,src/seg2/tu_D0BF0,src/seg2/chase_motion,"holds ChaseMotion and ChaseDumbMotion (MS_Chase, MS_ChaseDumb)"
+2026-12-06,src/seg2/tu_D1840,src/seg2/driving_motion,holds DrivingMotion (MS_Driving)
+2026-12-06,src/seg2/tu_D5370,src/seg2/motion_state_factory,holds MotionStateFactory
+2026-12-06,src/seg2/tu_D5660,src/seg2/falling_motion,holds FallingMotion (MS_Falling)
+2026-12-06,src/seg2/tu_D5C90,src/seg2/flee_motion,holds FleeMotion (MS_Flee)
+2026-12-06,src/seg2/tu_D5D00,src/seg2/flying_motion,holds FlyingMotion (MS_Flying)
+2026-12-06,src/seg2/tu_D5D70,src/seg2/forward_motion,holds ForwardMotion (MS_Forward)
+2026-12-06,src/seg2/tu_D6330,src/seg2/goto_motion,holds GotoMotion (MS_Goto)
+2026-12-06,src/seg2/tu_D6590,src/seg2/return_home_motion,holds ReturnHomeMotion
+2026-12-06,src/seg2/tu_D6680,src/seg2/rising_motion,holds RisingMotion (MS_Rising)
+2026-12-06,src/seg2/tu_D67B0,src/seg2/rotating_motion,holds RotatingMotion (MS_Rotating)
+2026-12-06,src/seg2/tu_D69F0,src/seg2/slide_motion,holds SlideMotion (MS_Slide)
+2026-12-06,src/seg2/tu_D6F50,src/seg2/smashing_motion,holds SmashingMotion (MS_Smashing)
+2026-12-06,src/seg2/tu_D6FC0,src/seg2/stationary_motion,holds StationaryMotion (MS_Stationary)
+2026-12-06,src/seg2/tu_D71A0,src/seg2/strict_path_motion,holds StrictPathMotion (MS_StrictPath)
+2026-12-06,src/seg2/tu_D7A70,src/seg2/wander_motion,holds WanderMotion (MS_Wander)
+2026-12-06,src/seg2/tu_D85A0,src/seg2/animation_motion,holds AnimationMotion (MS_Animation)
+2026-12-06,src/seg2/tu_D9020,src/seg2/homing_motion,holds HomingMotion (MS_Homing)
+2026-12-06,src/seg2/tu_D9670,src/seg2/collision_grid_link,holds CollisionGridLink and its node
+2026-12-06,src/seg2/tu_D9810,src/seg2/collision_manager,holds CollisionManager
+2026-12-06,src/seg2/tu_D9920,src/seg2/path,holds Path
+2026-12-06,src/seg2/tu_DB5B0,src/seg2/ground_table,holds GroundTable (GROUND.PGB)
+2026-12-06,src/seg2/tu_DB7E0,src/seg2/region,holds Region
+2026-12-06,src/seg2/tu_DBDA0,src/seg2/visual,holds Visual
+2026-12-06,src/seg2/tu_DE960,src/seg2/world_object,holds WorldObject and its box test
+2026-12-06,src/seg2/tu_DDE30,src/seg2/hidden_world_object,holds HiddenWorldObject
+2026-12-06,src/seg2/tu_DDF60,src/seg2/world_object_factory,holds WorldObjectFactory
+2026-12-06,src/seg2/tu_DE2B0,src/seg2/anim_world_object,"holds AnimWorldObject (""ODB"")"
+2026-12-06,src/seg2/tu_DE740,src/seg2/static_world_object,holds StaticWorldObject
+2026-12-06,src/seg2/tu_DE8C0,src/seg2/player_world_object,holds PlayerWorldObject
+2026-12-06,src/seg2/tu_DFF10,src/seg2/billboard_world_object,holds BillboardWorldObject
+2026-12-06,src/seg2/tu_E0080,src/seg2/collision_world_object,holds CollisionWorldObject
+2026-12-06,src/seg2/tu_E0240,src/seg2/trail,holds Trail
+2026-12-06,src/seg2/tu_DBE20,src/seg2/text_renderer,"holds TextRenderer, its glyph tables and font image names"
+2026-12-06,src/seg2/tu_E1460,src/seg2/effect,holds Effect
+2026-12-06,src/seg2/tu_E16D0,src/seg2/effect_type4,holds EffectType4
+2026-12-06,src/seg2/tu_E1810,src/seg2/effect_master,"holds EffectMaster (""Master.EDB"", ""OBF"", ""FX"")"
+2026-12-06,src/seg2/tu_E1CC0,src/seg2/model_effect,holds ModelEffect
+2026-12-06,src/seg2/tu_E2430,src/seg2/palette_cycle_effect,holds PaletteCycleEffect
+2026-12-06,src/seg2/tu_E27E0,src/seg2/particle_effect,holds ParticleEffect
+2026-12-06,src/seg2/tu_E3240,src/seg2/effect_type2,holds EffectType2
+2026-12-06,src/seg2/tu_E3380,src/seg2/effect_record,holds EffectRecord's constructor and destructor
+2026-12-06,src/seg2/tu_E33D0,src/seg2/effect_type4_record,holds EffectType4Record
+2026-12-06,src/seg2/tu_E3450,src/seg2/effect_database,holds EffectDatabase
+2026-12-06,src/seg2/tu_E4490,src/seg2/model_effect_record,holds ModelEffectRecord's constructor/destructor
+2026-12-06,src/seg2/tu_E4500,src/seg2/palette_cycle_record,holds PaletteCycleRecord's constructor/destructor
+2026-12-06,src/seg2/tu_E4560,src/seg2/particle_effect_record,holds ParticleEffectRecord's constructor/destructor
+2026-12-06,src/seg2/tu_E4630,src/seg2/effect_type_records,holds the two records of the no-op effect types 0x20000 and 0x10000
+2026-12-06,src/seg2/tu_E4710,src/seg2/trail_effect_record,holds TrailEffectRecord's constructor/destructor
+2026-12-06,src/seg2/tu_E47D0,src/seg2/effect_resource_list,holds EffectResourceList
+2026-12-06,src/seg2/tu_E4DB0,src/seg2/effect_resources,holds EffectResources and its instance
+2026-12-06,src/seg2/tu_E4F80,src/seg2/effect_type1,holds EffectType1
+2026-12-06,src/seg2/tu_E50C0,src/seg2/trail_effect,holds TrailEffect
+2026-12-06,src/seg2/tu_E7450,src/seg2/gol_bounded_entity,holds GolBoundedEntity (Lego Racers name)
+2026-12-06,src/seg2/tu_E7550,src/seg2/gol_bounding_volume,holds GolBoundingVolume (Lego Racers name)
+2026-12-06,src/seg2/tu_E8FD0,src/seg2/gol_image_database,holds GolImageDatabase
+2026-12-06,src/seg2/tu_E9740,src/seg2/gol_img_file_writer,holds GolImgFileWriter and PackedColor
+2026-12-06,src/seg2/tu_E99D0,src/seg2/material_key,holds MaterialKey
+2026-12-06,src/seg2/tu_E9AE0,src/seg2/gol_material_database,holds GolMaterialDatabase
+2026-12-06,src/seg2/tu_EA5D0,src/seg2/gol_world_entity,holds GolWorldEntity (Lego Racers name)
+2026-12-06,src/seg2/tu_EAD50,src/seg2/gol_entity_group,holds GolEntityGroup
+2026-12-06,src/seg2/tu_EB720,src/seg2/particle_system,holds ParticleSystem
+2026-12-06,src/seg2/tu_ECC20,src/seg2/gol_skeleton_base,holds GolSkeletonBase
+2026-12-06,src/seg2/tu_ED560,src/seg2/gol_billboard,holds GolBillboard (Lego Racers name)
+2026-12-06,src/seg2/tu_ED9F0,src/seg2/particle,holds Particle
+2026-12-06,src/seg2/tu_EDB10,src/seg2/gol_surface_device,holds GolSurfaceDevice
+2026-12-06,src/seg2/tu_EDC30,src/seg2/empty_virtuals,holds only the out-of-line bodies of an unused class's five empty virtuals (Unk_800BD7A0)
+2026-12-06,src/seg3/tu_F5430,src/seg3/cinema_element,holds CinemaElement and CinemaEffect
+2026-12-06,src/seg3/tu_F5C80,src/seg3/cinema_scene,holds CinemaScene
+2026-12-06,src/seg3/tu_F9800,src/seg3/cinema_screen_element,holds CinemaScreenElement and CinemaImage
+2026-12-06,src/seg3/tu_FA220,src/seg3/cinema_particles,holds CinemaParticles
+2026-12-06,src/seg3/tu_FA860,src/seg3/cinema_sound,holds CinemaSound
+2026-12-06,src/seg3/tu_FAC90,src/seg3/cinema_positional_sound,holds CinemaPositionalSound
+2026-12-06,src/seg3/tu_FB4B0,src/seg3/cinema_text,holds CinemaText
+2026-12-06,src/seg3/tu_FB9B0,src/seg3/cinema_fade,holds CinemaFade
+2026-12-06,src/seg3/tu_FBD10,src/seg3/cinema_color_ramp,holds CinemaColorRamp
+2026-12-06,src/seg3/tu_FC110,src/seg3/screen_fade,holds ScreenFade
+2026-12-06,src/seg3/tu_FC500,src/seg3/screen_fade_pool,holds ScreenFadePool
+2026-12-06,src/seg3/tu_FCA00,src/seg3/particle_emitter,holds ParticleEmitter and EmitterSlot
+2026-12-06,src/seg3/tu_FD0A0,src/seg3/particle_effect_set,holds ParticleEffectSet
+2026-12-06,src/seg3/tu_FDB30,src/seg3/emitter_desc,holds EmitterDesc
+2026-12-06,src/seg3/tu_FE010,src/seg3/menu_slider,holds MenuSlider
+2026-12-06,src/seg3/tu_FE470,src/seg3/menu_text_scroller,holds MenuTextScroller
+2026-12-06,src/seg3/tu_FE880,src/seg3/menu_name_entry,holds MenuNameEntry
+2026-12-06,src/seg3/tu_FF430,src/seg3/sound_menu_slider,holds SoundMenuSlider
+2026-12-06,src/seg3/tu_FF910,src/seg3/level_sign,holds LevelSign
+2026-12-06,src/seg3/tu_102110,src/seg3/ui_scroll_list,holds the scrolling caption list element (UiScrollList)
+2026-12-06,src/seg3/tu_103130,src/seg3/ui_level_intro,holds the level intro element (UiLevelIntro) and its goal texts
+2026-12-06,src/seg3/tu_103CB0,src/seg3/ui_title_screen,holds the title screen element (UiTitleScreen)
+2026-12-06,src/seg3/tu_1049B0,src/seg3/ui_round_results,holds the round results element (UiRoundResults)
+2026-12-06,src/seg3/tu_107570,src/seg3/ui_vertical_slider,holds the up/down slider element (UiVerticalSlider)
+2026-12-06,src/seg3/tu_108960,src/seg3/movie_event,holds the movie event base class (MovieEvent) and its sort comparators
+2026-12-06,src/seg3/tu_1077B0,src/seg3/movie_model_event,holds the movie's model event (MovieModelEvent)
+2026-12-06,src/seg3/tu_108210,src/seg3/movie_camera_event,holds the movie's camera event (MovieCameraEvent)
+2026-12-06,src/seg3/tu_108580,src/seg3/movie_light_event,holds the movie's light event (MovieLightEvent)
+2026-12-06,src/seg3/tu_108B60,src/seg3/movie,holds the movie (Movie) and its ambient colour event
+2026-12-06,src/seg3/tu_10A650,src/seg3/movie_set,holds the .cdb movie set (GolMovieSet)
+2026-12-06,src/seg3/tu_10B1B0,src/seg3/movie_placement_event,holds the movie's placement event (MoviePlacementEvent)
+2026-12-06,src/seg3/tu_10B520,src/seg3/world,holds the .wdb world (World) and its description records
+2026-12-06,src/seg3/tu_10F9E0,src/seg3/directional_light,holds the directional light (DirectionalLight)
+2026-12-06,src/seg3/tu_10FA40,src/seg3/material_anim,holds the .mab material animation resource (MaterialAnim)
+2026-12-06,src/seg3/tu_110160,src/seg3/material_anim_track,holds the material animation track (MaterialAnimTrack)
+2026-12-06,src/seg2/tu_DDCC0,src/seg2/bsp_world_object,holds BspWorldObject
+2026-12-06,src/seg2/tu_E5930,src/seg2/gol_bsp_model_entity,holds GolBspModelEntity
+2026-12-06,src/seg2/tu_E5AB0,src/seg2/bsp_tree,holds BspTree

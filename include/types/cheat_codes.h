@@ -1,14 +1,14 @@
 #ifndef CHEAT_CODES_H
 #define CHEAT_CODES_H
 
-// The inline members are emitted (global) in tu_B00E0 only.
+// The inline members are emitted (global) in cheat_codes only.
 #pragma interface
 
 #include "common.h"
 
 #define UNK_800E84B4_CHEATS 23
 
-// One cheat code of the table gCheatTable (tu_B00E0): its name and the function that turns it on
+// One cheat code of the table gCheatTable (cheat_codes): its name and the function that turns it on
 // or off.
 struct CheatCodes_Cheat {
     /* 0x0 */ char name[0xC];
@@ -36,7 +36,7 @@ class CheatEntry {
 };
 SIZE_ASSERT(CheatEntry, 0x18);
 
-// tu_B00E0: the cheat codes (its one instance is gCheatCodes, GameSubContext::unk9C): the
+// cheat_codes: the cheat codes (its one instance is gCheatCodes, GameSubContext::unk9C): the
 // entered cheats and the flags the cheat functions set, named after the cheats of the table.
 class CheatCodes {
   public:
@@ -49,9 +49,9 @@ class CheatCodes {
     /* 0x23C */ s32 unk23C;
     /* 0x240 */ s32 invinc;
     /* 0x244 */ s32 pwrBst;
-    /* 0x248 */ s32 jumble;   // sound effects use the index before their own (tu_4C630)
-    /* 0x24C */ s32 scream;   // tu_4EE50 replaces the sounds of kind 0
-    /* 0x250 */ s32 thunk;    // tu_4EE50 replaces the sounds of kind 1
+    /* 0x248 */ s32 jumble;   // sound effects use the index before their own (sfx_voice)
+    /* 0x24C */ s32 scream;   // srb_reader replaces the sounds of kind 0
+    /* 0x250 */ s32 thunk;    // srb_reader replaces the sounds of kind 1
     /* 0x254 */ s32 moon;
     /* 0x258 */ s32 waking;
     /* 0x25C */ s32 rush;
@@ -87,7 +87,7 @@ class CheatCodes {
     s32 isCheatName(const char* name);
 
     // The cheat functions of the table gCheatTable (turn a cheat on or off). Inline, defined in
-    // tu_B00E0 and emitted there after its ordinary functions (#pragma implementation), so they
+    // cheat_codes and emitted there after its ordinary functions (#pragma implementation), so they
     // keep their mangled names; cheatBackward and cheatRandom are ordinary.
     static void cheatBackward(s32 on);
     static void cheatRandom(s32 on);

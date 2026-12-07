@@ -6,7 +6,7 @@
 
 struct GolWorldEntity;
 
-// tu_D07B0's behaviour (kind 0x2C): turns its object toward `target` each update, keeping the
+// aiming_motion's behaviour (kind 0x2C): turns its object toward `target` each update, keeping the
 // direction within 30 degrees of level.
 class AimingMotion : public MotionState {
   public:

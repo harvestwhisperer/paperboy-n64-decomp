@@ -1,7 +1,7 @@
 #ifndef CINEMA_SOUND_H
 #define CINEMA_SOUND_H
 
-// The vtable stays asm (INCLUDE_RODATA in tu_FA860) while the constructor and destructor wait
+// The vtable stays asm (INCLUDE_RODATA in cinema_sound) while the constructor and destructor wait
 // for their names: this keeps the compiler from emitting it.
 #pragma interface
 
@@ -13,7 +13,7 @@ class CinemaScene;
 class SoundBank;
 class MusSoundVoice;
 
-// A sound scene element (tu_FA860): plays effect `effect` of one of the cinema player's sound
+// A sound scene element (cinema_sound): plays effect `effect` of one of the cinema player's sound
 // banks with the parsed volume, pan, pitch, priority and loop flag, and stops when it ends.
 class CinemaSound : public CinemaElement {
   public:

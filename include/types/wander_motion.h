@@ -6,7 +6,7 @@
 #include "types/motion_state.h"
 #include "types/world_collision.h"
 
-// tu_D7A70's behaviour (kind 0x30): circles its object about a centre (`center`: the object's
+// wander_motion's behaviour (kind 0x30): circles its object about a centre (`center`: the object's
 // first sphere, else its home position) at `speed` (key 0x32), `radius` out, turning at `rate`
 // (key 0x33 in sixteenths of pi, else 2 pi), `height` (key 0x28) above the ground its probe
 // finds.

@@ -1,33 +1,33 @@
-# src/seg2/tu_B00E0  us rom B00E0-B13E0  vram 800E7D00-800E9000  54 functions
+# src/seg2/cheat_codes  us rom B00E0-B13E0  vram 800E7D00-800E9000  54 functions
 # rodata: 22 labels 800B77E0-800B7890
 # data: 2 labels 801284B0-80128630
-# table gCheatTable (tu_B00E0, 23 ptrs): cheatMaxSubs__10CheatCodesl cheatNoFps__10CheatCodesl cheatUntimed__10CheatCodesl cheatObvious__10CheatCodesl cheatHeadline__10CheatCodesl cheatNoBundle__10CheatCodesl cheatPwrBst__10CheatCodesl cheatInvinc__10CheatCodesl cheatJumble__10CheatCodesl cheatScream__10CheatCodesl cheatThunk__10CheatCodesl cheatMoon__10CheatCodesl cheatWaking__10CheatCodesl cheatRush__10CheatCodesl cheatAllJump__10CheatCodesl cheatGoFast__10CheatCodesl cheatSides__10CheatCodesl cheatFronts__10CheatCodesl cheatBackward__10CheatCodesl cheatRandom__10CheatCodesl cheatLittle__10CheatCodesl cheatMagoo__10CheatCodesl cheatSunday__10CheatCodesl
+# table gCheatTable (cheat_codes, 23 ptrs): cheatMaxSubs__10CheatCodesl cheatNoFps__10CheatCodesl cheatUntimed__10CheatCodesl cheatObvious__10CheatCodesl cheatHeadline__10CheatCodesl cheatNoBundle__10CheatCodesl cheatPwrBst__10CheatCodesl cheatInvinc__10CheatCodesl cheatJumble__10CheatCodesl cheatScream__10CheatCodesl cheatThunk__10CheatCodesl cheatMoon__10CheatCodesl cheatWaking__10CheatCodesl cheatRush__10CheatCodesl cheatAllJump__10CheatCodesl cheatGoFast__10CheatCodesl cheatSides__10CheatCodesl cheatFronts__10CheatCodesl cheatBackward__10CheatCodesl cheatRandom__10CheatCodesl cheatLittle__10CheatCodesl cheatMagoo__10CheatCodesl cheatSunday__10CheatCodesl
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | cheatBackward__10CheatCodesl | 800E7D00 | 0xC8 | - | - | tbl:gCheatTable | showCodes__10CheatCodes findEntry__10CheatCodesPCc | - | 3 | -; shared 1 | - | -
 no | cheatRandom__10CheatCodesl | 800E7DC8 | 0xC8 | - | - | tbl:gCheatTable | showCodes__10CheatCodes findEntry__10CheatCodesPCc | - | 3 | -; shared 1 | - | -
-ro-no ro:shared D_800B7820 da:shared gCheatTable | enterCheat__10CheatCodesPCcT1 | 800E7E90 | 0x18C | - | - | tu_AC440:1 tu_FE880:1 | setName__10CheatEntryPCc findIndex__10CheatCodesPCc | libc | 0 | gCheatTable | - | -
-no | showCodes__10CheatCodes | 800E801C | 0x2B4 | - | cheatBackward__10CheatCodesl cheatRandom__10CheatCodesl cheatFronts__10CheatCodesl cheatSides__10CheatCodesl cheatGoFast__10CheatCodesl cheatAllJump__10CheatCodesl cheatRush__10CheatCodesl cheatWaking__10CheatCodesl cheatThunk__10CheatCodesl cheatScream__10CheatCodesl cheatJumble__10CheatCodesl | tu_85BC0:1 tu_AC440:1 tu_FE880:1 | - | libc tu_94390 tu_AFA30 | 7: SCNO || SCOK || LBX1 || Codes | gCheatTable; shared 1 | - | -
-ro-no ro:shared D_800B7820 da:shared gCheatTable | getCheat__10CheatCodesl | 800E82D0 | 0x14 | - | - | tu_AC440:1 | - | - | 0 | gCheatTable | - | 1: tu_B00E0
-no | resetCheats__10CheatCodes | 800E82E4 | 0xC0 | - | - | tu_AC440:1 | - | - | 0 | gCheatTable | - | -
-no | isEntered__10CheatCodesPCc | 800E83A4 | 0x94 | - | - | - | - | libc | 0 | gCheatTable | - | 1: tu_B00E0
-no | release__10CheatCodes | 800E8438 | 0x8 | - | - | tu_8EB0:1 | - | - | 0 | - | - | -
-ro-no ro:shared D_800B7820 da:shared gCheatTable | init__10CheatCodes | 800E8440 | 0x8 | - | - | tu_8EB0:1 | - | - | 0 | - | - | -
-no | setName__10CheatEntryPCc | 800E8448 | 0x1C | - | enterCheat__10CheatCodesPCcT1 | - | - | libc | 0 | - | - | 1: tu_967F0
-no | _._10CheatCodes | 800E8464 | 0x50 | - | - | tu_8EB0:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
-no | __10CheatCodes | 800E84B4 | 0x9C | - | - | tu_8EB0:1 | - | - | 0 | -; shared 1 | - | -
+ro-no ro:shared D_800B7820 da:shared gCheatTable | enterCheat__10CheatCodesPCcT1 | 800E7E90 | 0x18C | - | - | pak_save_menu:1 menu_name_entry:1 | setName__10CheatEntryPCc findIndex__10CheatCodesPCc | libc | 0 | gCheatTable | - | -
+no | showCodes__10CheatCodes | 800E801C | 0x2B4 | - | cheatBackward__10CheatCodesl cheatRandom__10CheatCodesl cheatFronts__10CheatCodesl cheatSides__10CheatCodesl cheatGoFast__10CheatCodesl cheatAllJump__10CheatCodesl cheatRush__10CheatCodesl cheatWaking__10CheatCodesl cheatThunk__10CheatCodesl cheatScream__10CheatCodesl cheatJumble__10CheatCodesl | game_session_frame:1 pak_save_menu:1 menu_name_entry:1 | - | libc object_name_table ui_element | 7: SCNO || SCOK || LBX1 || Codes | gCheatTable; shared 1 | - | -
+ro-no ro:shared D_800B7820 da:shared gCheatTable | getCheat__10CheatCodesl | 800E82D0 | 0x14 | - | - | pak_save_menu:1 | - | - | 0 | gCheatTable | - | 1: cheat_codes
+no | resetCheats__10CheatCodes | 800E82E4 | 0xC0 | - | - | pak_save_menu:1 | - | - | 0 | gCheatTable | - | -
+no | isEntered__10CheatCodesPCc | 800E83A4 | 0x94 | - | - | - | - | libc | 0 | gCheatTable | - | 1: cheat_codes
+no | release__10CheatCodes | 800E8438 | 0x8 | - | - | game_sub_context:1 | - | - | 0 | - | - | -
+ro-no ro:shared D_800B7820 da:shared gCheatTable | init__10CheatCodes | 800E8440 | 0x8 | - | - | game_sub_context:1 | - | - | 0 | - | - | -
+no | setName__10CheatEntryPCc | 800E8448 | 0x1C | - | enterCheat__10CheatCodesPCcT1 | - | - | libc | 0 | - | - | 1: game_settings
+no | _._10CheatCodes | 800E8464 | 0x50 | - | - | game_sub_context:1 | - | heap_pool_global | 0 | -; shared 1 | - | -
+no | __10CheatCodes | 800E84B4 | 0x9C | - | - | game_sub_context:1 | - | - | 0 | -; shared 1 | - | -
 ro-no ro:shared D_800B7820 da:shared gCheatTable | findIndex__10CheatCodesPCc | 800E8550 | 0x68 | - | enterCheat__10CheatCodesPCcT1 | - | - | libc | 0 | gCheatTable | - | -
-no | getEntry__10CheatCodesl | 800E85B8 | 0x18 | - | - | tu_AC440:2 | - | - | 0 | - | - | -
-ro-no ro:shared D_800B7820 da:shared gCheatTable | findEntry__10CheatCodesPCc | 800E85D0 | 0xA4 | - | cheatBackward__10CheatCodesl cheatRandom__10CheatCodesl cheatHeadline__10CheatCodesl cheatFronts__10CheatCodesl cheatSides__10CheatCodesl cheatGoFast__10CheatCodesl cheatAllJump__10CheatCodesl cheatRush__10CheatCodesl cheatWaking__10CheatCodesl cheatThunk__10CheatCodesl cheatScream__10CheatCodesl cheatJumble__10CheatCodesl | tu_9FDA0:1 | - | libc | 0 | gCheatTable | - | -
-no | cheatAt__10CheatCodesl | 800E8674 | 0x14 | - | - | tu_AC440:1 | - | - | 0 | gCheatTable | - | 1: tu_B00E0
-no | findCheat__10CheatCodesPCc | 800E8688 | 0x68 | - | lookupCheat__10CheatCodesPCc | - | - | libc | 0 | gCheatTable | - | 1: tu_B00E0
-ro-no ro:shared D_800B7820 da:shared gCheatTable | findCheatByName__10CheatCodesPCc | 800E86F0 | 0x68 | - | getCheatByName__10CheatCodesPCc | tu_9FDA0:1 tu_FE880:1 | - | libc | 0 | gCheatTable | - | 1: tu_B00E0
-no | getCheatByName__10CheatCodesPCc | 800E8758 | 0x1C | - | - | tu_FE880:1 | findCheatByName__10CheatCodesPCc | - | 0 | - | - | -
+no | getEntry__10CheatCodesl | 800E85B8 | 0x18 | - | - | pak_save_menu:2 | - | - | 0 | - | - | -
+ro-no ro:shared D_800B7820 da:shared gCheatTable | findEntry__10CheatCodesPCc | 800E85D0 | 0xA4 | - | cheatBackward__10CheatCodesl cheatRandom__10CheatCodesl cheatHeadline__10CheatCodesl cheatFronts__10CheatCodesl cheatSides__10CheatCodesl cheatGoFast__10CheatCodesl cheatAllJump__10CheatCodesl cheatRush__10CheatCodesl cheatWaking__10CheatCodesl cheatThunk__10CheatCodesl cheatScream__10CheatCodesl cheatJumble__10CheatCodesl | ui_commands:1 | - | libc | 0 | gCheatTable | - | -
+no | cheatAt__10CheatCodesl | 800E8674 | 0x14 | - | - | pak_save_menu:1 | - | - | 0 | gCheatTable | - | 1: cheat_codes
+no | findCheat__10CheatCodesPCc | 800E8688 | 0x68 | - | lookupCheat__10CheatCodesPCc | - | - | libc | 0 | gCheatTable | - | 1: cheat_codes
+ro-no ro:shared D_800B7820 da:shared gCheatTable | findCheatByName__10CheatCodesPCc | 800E86F0 | 0x68 | - | getCheatByName__10CheatCodesPCc | ui_commands:1 menu_name_entry:1 | - | libc | 0 | gCheatTable | - | 1: cheat_codes
+no | getCheatByName__10CheatCodesPCc | 800E8758 | 0x1C | - | - | menu_name_entry:1 | findCheatByName__10CheatCodesPCc | - | 0 | - | - | -
 no | lookupCheat__10CheatCodesPCc | 800E8774 | 0x1C | - | - | - | findCheat__10CheatCodesPCc | - | 0 | - | - | -
-ro-no ro:shared D_800B7820 da:shared gCheatTable | hasEntered__10CheatCodesPCc | 800E8790 | 0x94 | - | - | - | - | libc | 0 | gCheatTable | - | 1: tu_B00E0
-no | isCheat__10CheatCodesPCc | 800E8824 | 0x68 | - | - | - | - | libc | 0 | gCheatTable | - | 1: tu_B00E0
-no | isCheatName__10CheatCodesPCc | 800E888C | 0x68 | - | - | tu_FE880:1 | - | libc | 0 | gCheatTable | - | 1: tu_B00E0
-no | cheatHeadline__10CheatCodesl | 800E88F4 | 0x48 | - | - | tbl:gCheatTable tu_86D20:1 | findEntry__10CheatCodesPCc | - | 1: HEADLINE | -; shared 2 | - | -
-no | cheatObvious__10CheatCodesl | 800E893C | 0x68 | - | - | tbl:gCheatTable | - | libc tu_8EB0 tu_94390 | 2: TT1 || LV1 | -; shared 3 | - | -
+ro-no ro:shared D_800B7820 da:shared gCheatTable | hasEntered__10CheatCodesPCc | 800E8790 | 0x94 | - | - | - | - | libc | 0 | gCheatTable | - | 1: cheat_codes
+no | isCheat__10CheatCodesPCc | 800E8824 | 0x68 | - | - | - | - | libc | 0 | gCheatTable | - | 1: cheat_codes
+no | isCheatName__10CheatCodesPCc | 800E888C | 0x68 | - | - | menu_name_entry:1 | - | libc | 0 | gCheatTable | - | 1: cheat_codes
+no | cheatHeadline__10CheatCodesl | 800E88F4 | 0x48 | - | - | tbl:gCheatTable game_session:1 | findEntry__10CheatCodesPCc | - | 1: HEADLINE | -; shared 2 | - | -
+no | cheatObvious__10CheatCodesl | 800E893C | 0x68 | - | - | tbl:gCheatTable | - | libc game_sub_context object_name_table | 2: TT1 || LV1 | -; shared 3 | - | -
 no | func_800E89A4__10CheatCodesl | 800E89A4 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
 no | func_800E89B4__10CheatCodesl | 800E89B4 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
 no | func_800E89C4__10CheatCodesl | 800E89C4 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
@@ -55,5 +55,5 @@ ro-no ro:order da:shared gCheatTable | cheatThunk__10CheatCodesl | 800E8DF0 | 0x
 no | cheatScream__10CheatCodesl | 800E8E84 | 0x94 | - | - | tbl:gCheatTable | showCodes__10CheatCodes findEntry__10CheatCodesPCc | - | 2 | -; shared 1 | - | -
 no | cheatJumble__10CheatCodesl | 800E8F18 | 0x94 | - | - | tbl:gCheatTable | showCodes__10CheatCodes findEntry__10CheatCodesPCc | - | 2 | -; shared 1 | - | -
 no | cheatNoFps__10CheatCodesl | 800E8FAC | 0x14 | - | - | tbl:gCheatTable | - | - | 0 | -; shared 1 | - | -
-open ro:- da:- | _._10CheatEntry | 800E8FC0 | 0x24 | - | - | - | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
+open ro:- da:- | _._10CheatEntry | 800E8FC0 | 0x24 | - | - | - | - | heap_pool_global | 0 | - | - | 29: sfx_voice sfx_set sfx_handle track_obj level_record demo_recording
 no | __10CheatEntry | 800E8FE4 | 0x1C | - | - | - | - | - | 0 | - | - | -

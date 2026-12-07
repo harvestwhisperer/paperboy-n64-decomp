@@ -1,6 +1,6 @@
 #ifndef SCENE_UNK_800031C0_H
 #define SCENE_UNK_800031C0_H
-// The vtable (_vt.12N64Billboard) is in tu_39890's .rodata: this keeps the compiler from emitting it.
+// The vtable (_vt.12N64Billboard) is in n64_platform's .rodata: this keeps the compiler from emitting it.
 #pragma interface
 
 #include "common.h"

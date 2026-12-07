@@ -1,7 +1,7 @@
 #ifndef UI_LEVEL_INTRO_H
 #define UI_LEVEL_INTRO_H
 
-// The vtable stays asm (INCLUDE_RODATA in tu_103130): this keeps the compiler from emitting it.
+// The vtable stays asm (INCLUDE_RODATA in ui_level_intro): this keeps the compiler from emitting it.
 #pragma interface
 
 #include "common.h"
@@ -16,7 +16,7 @@ struct UiLevelIntro_Pair {
     /* 0x4 */ s32 unk4;
 };
 
-// tu_103130: the level intro screen's element (vtable D_8012B5E8, constructor func_8013B890,
+// ui_level_intro: the level intro screen's element (vtable D_8012B5E8, constructor func_8013B890,
 // made by UiManager::makeLevelIntro): draws the level's goal text (gLevelGoalTexts, one per level;
 // "RACE TIME!...", "Collect fireflies!", ...), the "BY" character's caption from the level
 // table, the gold/silver/bronze targets with the level's unit ("SECONDS", "FIREFLIES", ...),

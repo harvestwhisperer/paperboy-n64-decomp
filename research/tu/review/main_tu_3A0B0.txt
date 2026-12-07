@@ -1,17 +1,17 @@
-# src/main/tu_3A0B0  us rom 3A0B0-3A620  vram 800394B0-80039A20  13 functions
+# src/main/n64_tex_vertex_array  us rom 3A0B0-3A620  vram 800394B0-80039A20  13 functions
 # rodata: 8 labels 80003450-800034F0
-# table _vt.17N64TexVertexArray (tu_3A0B0, 15 ptrs): _._17N64TexVertexArray read__17N64TexVertexArrayP13GolFileParser allocate__17N64TexVertexArrayl free__17N64TexVertexArray getPosition__17N64TexVertexArraylP5Vec3f getTexCoord__17N64TexVertexArraylP5Vec3f getNormal__17N64TexVertexArraylP5Vec3f getColor__17N64TexVertexArraylPUc setPosition__17N64TexVertexArraylP5Vec3f setTexCoord__17N64TexVertexArraylP5Vec3f setNormal__17N64TexVertexArraylP5Vec3f setColor__17N64TexVertexArraylPUc  + elsewhere tu_29ED0:1 tu_3BBA0:2
+# table _vt.17N64TexVertexArray (n64_tex_vertex_array, 15 ptrs): _._17N64TexVertexArray read__17N64TexVertexArrayP13GolFileParser allocate__17N64TexVertexArrayl free__17N64TexVertexArray getPosition__17N64TexVertexArraylP5Vec3f getTexCoord__17N64TexVertexArraylP5Vec3f getNormal__17N64TexVertexArraylP5Vec3f getColor__17N64TexVertexArraylPUc setPosition__17N64TexVertexArraylP5Vec3f setTexCoord__17N64TexVertexArraylP5Vec3f setNormal__17N64TexVertexArraylP5Vec3f setColor__17N64TexVertexArraylPUc  + elsewhere gdb_vertex_array:1 n64_vertex_array:2
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | read__17N64TexVertexArrayP13GolFileParser | 800394B0 | 0x240 | - | - | tbl:_vt.17N64TexVertexArray | - | _op_vnew libc tu_46B40 tu_4BF70 | 3 | -; shared 1 | - | -
-ro-no ro:shared D_80003450 da:- | setColor__17N64TexVertexArraylPUc | 800396F0 | 0x48 | - | - | tbl:_vt.17N64TexVertexArray | - | - | 0 | - | - | 1: tu_2EEA0
+START | read__17N64TexVertexArrayP13GolFileParser | 800394B0 | 0x240 | - | - | tbl:_vt.17N64TexVertexArray | - | _op_vnew libc gol_file_parser heap_pool_global | 3 | -; shared 1 | - | -
+ro-no ro:shared D_80003450 da:- | setColor__17N64TexVertexArraylPUc | 800396F0 | 0x48 | - | - | tbl:_vt.17N64TexVertexArray | - | - | 0 | - | - | 1: n64_color_vertex_array
 no | setNormal__17N64TexVertexArraylP5Vec3f | 80039738 | 0x8 | - | - | tbl:_vt.17N64TexVertexArray | - | - | 0 | - | - | -
 ro-no ro:shared D_80003450 da:- | setTexCoord__17N64TexVertexArraylP5Vec3f | 80039740 | 0x5C | - | - | tbl:_vt.17N64TexVertexArray | - | - | 2 | - | - | -
-no | setPosition__17N64TexVertexArraylP5Vec3f | 8003979C | 0x50 | - | - | tbl:_vt.17N64TexVertexArray | - | - | 0 | - | - | 2: tu_2EEA0 tu_3B130
-no | getColor__17N64TexVertexArraylPUc | 800397EC | 0x48 | - | - | tbl:_vt.17N64TexVertexArray | - | - | 0 | - | - | 1: tu_2EEA0
-no | getNormal__17N64TexVertexArraylP5Vec3f | 80039834 | 0x10 | - | - | tbl:_vt.17N64TexVertexArray | - | - | 0 | - | - | 2: tu_29ED0 tu_2EEA0
+no | setPosition__17N64TexVertexArraylP5Vec3f | 8003979C | 0x50 | - | - | tbl:_vt.17N64TexVertexArray | - | - | 0 | - | - | 2: n64_color_vertex_array n64_lit_vertex_array
+no | getColor__17N64TexVertexArraylPUc | 800397EC | 0x48 | - | - | tbl:_vt.17N64TexVertexArray | - | - | 0 | - | - | 1: n64_color_vertex_array
+no | getNormal__17N64TexVertexArraylP5Vec3f | 80039834 | 0x10 | - | - | tbl:_vt.17N64TexVertexArray | - | - | 0 | - | - | 2: gdb_vertex_array n64_color_vertex_array
 no | getTexCoord__17N64TexVertexArraylP5Vec3f | 80039844 | 0x58 | - | - | tbl:_vt.17N64TexVertexArray | - | - | 2 | - | - | -
-no | getPosition__17N64TexVertexArraylP5Vec3f | 8003989C | 0x50 | - | - | tbl:_vt.17N64TexVertexArray | - | - | 0 | - | - | 2: tu_2EEA0 tu_3B130
-no | allocate__17N64TexVertexArrayl | 800398EC | 0xA0 | - | - | tbl:_vt.17N64TexVertexArray | - | _op_vnew libc tu_4BF70 | 1 | -; shared 1 | - | -
-no | free__17N64TexVertexArray | 8003998C | 0x38 | - | - | tbl:_vt.17N64TexVertexArray | - | _op_vdel | 0 | - | - | 3: tu_2EEA0 tu_3B130 tu_B8300
-no | __17N64TexVertexArray | 800399C4 | 0x40 | - | - | tu_2F750:2 | - | tu_3BBA0 | 1 | - | - | -
-no | _._17N64TexVertexArray | 80039A04 | 0x1C | - | - | tbl:_vt.17N64TexVertexArray | - | tu_3BBA0 | 0 | - | - | 3: tu_2EEA0 tu_3B130 tu_3B720
+no | getPosition__17N64TexVertexArraylP5Vec3f | 8003989C | 0x50 | - | - | tbl:_vt.17N64TexVertexArray | - | - | 0 | - | - | 2: n64_color_vertex_array n64_lit_vertex_array
+no | allocate__17N64TexVertexArrayl | 800398EC | 0xA0 | - | - | tbl:_vt.17N64TexVertexArray | - | _op_vnew libc heap_pool_global | 1 | -; shared 1 | - | -
+no | free__17N64TexVertexArray | 8003998C | 0x38 | - | - | tbl:_vt.17N64TexVertexArray | - | _op_vdel | 0 | - | - | 3: n64_color_vertex_array n64_lit_vertex_array object_record
+no | __17N64TexVertexArray | 800399C4 | 0x40 | - | - | n64_model:2 | - | n64_vertex_array | 1 | - | - | -
+no | _._17N64TexVertexArray | 80039A04 | 0x1C | - | - | tbl:_vt.17N64TexVertexArray | - | n64_vertex_array | 0 | - | - | 3: n64_color_vertex_array n64_lit_vertex_array n64_color_normal_vertex_array

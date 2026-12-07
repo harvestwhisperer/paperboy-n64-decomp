@@ -6,7 +6,7 @@
 
 class GameObject;
 
-// tu_B8300: walks a group's objects, then the instances of its descriptions.
+// object_record: walks a group's objects, then the instances of its descriptions.
 class ObjectGroupIter {
   public:
     /* 0x00 */ ObjectGroup* group;
@@ -21,7 +21,7 @@ class ObjectGroupIter {
     GameObject* next();
     GameObject* nextInWorld();
     void start(ObjectGroup* group);
-    // Empty; other TUs call them (__15ObjectGroupIter, _._15ObjectGroupIter), tu_B8300 inlines them.
+    // Empty; other TUs call them (__15ObjectGroupIter, _._15ObjectGroupIter), object_record inlines them.
     ObjectGroupIter();
     ~ObjectGroupIter();
 };

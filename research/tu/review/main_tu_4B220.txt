@@ -1,6 +1,6 @@
-# src/main/tu_4B220  us rom 4B220-4B2E4  vram 8004A620-8004A6E4  4 functions
+# src/main/level_slot_flags  us rom 4B220-4B2E4  vram 8004A620-8004A6E4  4 functions
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | countFlag30__14LevelSlotFlags | 8004A620 | 0x30 | - | - | tu_932C0:1 tu_94AA0:1 tu_FF910:1 | - | - | 0 | - | - | 1: tu_4B220
-open ro:- da:- | countFlag31__14LevelSlotFlags | 8004A650 | 0x2C | - | - | tu_932C0:1 | - | - | 0 | - | - | -
-no | countFlag30Copy__14LevelSlotFlags | 8004A67C | 0x30 | - | - | tu_932C0:1 | - | - | 0 | - | - | 1: tu_4B220
-no | __14LevelSlotFlags | 8004A6AC | 0x38 | - | - | tu_932C0:1 | - | libc | 0 | - | - | -
+START | countFlag30__14LevelSlotFlags | 8004A620 | 0x30 | - | - | level_record:1 level_table:1 level_sign:1 | - | - | 0 | - | - | 1: level_slot_flags
+open ro:- da:- | countFlag31__14LevelSlotFlags | 8004A650 | 0x2C | - | - | level_record:1 | - | - | 0 | - | - | -
+no | countFlag30Copy__14LevelSlotFlags | 8004A67C | 0x30 | - | - | level_record:1 | - | - | 0 | - | - | 1: level_slot_flags
+no | __14LevelSlotFlags | 8004A6AC | 0x38 | - | - | level_record:1 | - | libc | 0 | - | - | -

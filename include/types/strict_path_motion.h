@@ -7,7 +7,7 @@
 
 class Path;
 
-// tu_D71A0's behaviour (kind 0x2E): moves its object along a path (`path`, the object's
+// strict_path_motion's behaviour (kind 0x2E): moves its object along a path (`path`, the object's
 // paths[pathIndex]) at `speed` (key 0x32), `dist` along it, forward or back; at an end a closed
 // path wraps and an open one turns round (key 0x3D on each); the object faces 5 units ahead
 // and gets the keys 0x3F + flag of the points it passes.

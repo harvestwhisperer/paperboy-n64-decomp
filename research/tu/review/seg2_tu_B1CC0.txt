@@ -1,16 +1,16 @@
-# src/seg2/tu_B1CC0  us rom B1CC0-B2214  vram 800E98E0-800E9E34  24 functions
+# src/seg2/ui_caption  us rom B1CC0-B2214  vram 800E98E0-800E9E34  24 functions
 # rodata: 6 labels 800B7DC0-800B8520
-# table _vt.9UiCaption (tu_B1CC0, 76 ptrs): _._9UiCaption release__9UiCaption advance__9UiCaptionl render__9UiCaption reset__9UiCaption focusIn__9UiCaption focusOut__9UiCaption select__9UiCaption pressRight__9UiCaption releaseRight__9UiCaption pressLeft__9UiCaption releaseLeft__9UiCaption pressUp__9UiCaption releaseUp__9UiCaption pressDown__9UiCaption releaseDown__9UiCaption func_800E9DDC func_800E9DD4 func_800E9DCC func_800E9DC4  + elsewhere tu_AFA30:2 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
+# table _vt.9UiCaption (ui_caption, 76 ptrs): _._9UiCaption release__9UiCaption advance__9UiCaptionl render__9UiCaption reset__9UiCaption focusIn__9UiCaption focusOut__9UiCaption select__9UiCaption pressRight__9UiCaption releaseRight__9UiCaption pressLeft__9UiCaption releaseLeft__9UiCaption pressUp__9UiCaption releaseUp__9UiCaption pressDown__9UiCaption releaseDown__9UiCaption func_800E9DDC func_800E9DD4 func_800E9DCC func_800E9DC4  + elsewhere ui_element:2 game_object:19 scripted_object:16 gol_world_entity:19
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | render__9UiCaption | 800E98E0 | 0x180 | - | - | tbl:_vt.9UiCaption | - | tu_DBE20 | 4 | -; shared 1 | - | -
-ro-no ro:shared _vt.9UiCaption da:- | updateBlink__9UiCaptionlP19ObjectRecord_Props5 | 800E9A60 | 0x114 | - | advance__9UiCaptionl | - | - | tu_AFA30 tu_BFF50 | 0 | - | - | -
-no | focusIn__9UiCaption | 800E9B74 | 0x48 | - | - | tbl:_vt.9UiCaption | - | tu_9FDA0 tu_AFA30 | 0 | -; shared 1 | - | -
-no | _._9UiCaption | 800E9BBC | 0x24 | - | - | tbl:_vt.9UiCaption | - | tu_AFA30 | 1 | - | - | -
-ro-no ro:shared _vt.9UiCaption da:- | __9UiCaption | 800E9BE0 | 0x34 | - | - | tu_A2C70:1 | - | tu_AFA30 | 1 | - | - | -
-no | release__9UiCaption | 800E9C14 | 0x1C | - | - | tbl:_vt.9UiCaption | - | tu_AFA30 | 0 | - | - | 12: tu_102110 tu_103130 tu_103CB0 tu_1049B0 tu_9F5C0 tu_9F7C0
-ro-no ro:shared _vt.9UiCaption da:- | updateScroll__9UiCaptionlP19ObjectRecord_Props5 | 800E9C30 | 0xD0 | - | advance__9UiCaptionl | - | - | tu_DBE20 | 0 | -; shared 1 | - | -
+START | render__9UiCaption | 800E98E0 | 0x180 | - | - | tbl:_vt.9UiCaption | - | text_renderer | 4 | -; shared 1 | - | -
+ro-no ro:shared _vt.9UiCaption da:- | updateBlink__9UiCaptionlP19ObjectRecord_Props5 | 800E9A60 | 0x114 | - | advance__9UiCaptionl | - | - | ui_element game_object | 0 | - | - | -
+no | focusIn__9UiCaption | 800E9B74 | 0x48 | - | - | tbl:_vt.9UiCaption | - | ui_commands ui_element | 0 | -; shared 1 | - | -
+no | _._9UiCaption | 800E9BBC | 0x24 | - | - | tbl:_vt.9UiCaption | - | ui_element | 1 | - | - | -
+ro-no ro:shared _vt.9UiCaption da:- | __9UiCaption | 800E9BE0 | 0x34 | - | - | ui_manager:1 | - | ui_element | 1 | - | - | -
+no | release__9UiCaption | 800E9C14 | 0x1C | - | - | tbl:_vt.9UiCaption | - | ui_element | 0 | - | - | 12: ui_scroll_list ui_level_intro ui_title_screen ui_round_results ui_background_item ui_command_item
+ro-no ro:shared _vt.9UiCaption da:- | updateScroll__9UiCaptionlP19ObjectRecord_Props5 | 800E9C30 | 0xD0 | - | advance__9UiCaptionl | - | - | text_renderer | 0 | -; shared 1 | - | -
 ro-no ro:shared _vt.9UiCaption da:- | advance__9UiCaptionl | 800E9D00 | 0x80 | - | - | tbl:_vt.9UiCaption | updateBlink__9UiCaptionlP19ObjectRecord_Props5 updateScroll__9UiCaptionlP19ObjectRecord_Props5 | - | 0 | - | - | -
-ro-no ro:shared _vt.9UiCaption da:- | reset__9UiCaption | 800E9D80 | 0x3C | - | - | tbl:_vt.9UiCaption | - | tu_AFA30 | 0 | - | - | -
+ro-no ro:shared _vt.9UiCaption da:- | reset__9UiCaption | 800E9D80 | 0x3C | - | - | tbl:_vt.9UiCaption | - | ui_element | 0 | - | - | -
 no | setElapsed__9UiCaptionl | 800E9DBC | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | func_800E9DC4 | 800E9DC4 | 0x8 | - | - | tbl:_vt.9UiCaption | - | - | 0 | - | - | -
 no | func_800E9DCC | 800E9DCC | 0x8 | - | - | tbl:_vt.9UiCaption | - | - | 0 | - | - | -

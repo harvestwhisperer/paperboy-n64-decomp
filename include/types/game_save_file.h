@@ -4,8 +4,8 @@
 #include "common.h"
 #include "types/pak_save_file.h"
 
-// The Controller Pak save file tu_AC440 opens: an PakSaveFile that adds nothing. Its
-// constructor, destructor (func_800E69BC) and vtable (D_800B7090) are local copies in tu_AC440.
+// The Controller Pak save file pak_save_menu opens: an PakSaveFile that adds nothing. Its
+// constructor, destructor (func_800E69BC) and vtable (D_800B7090) are local copies in pak_save_menu.
 class GameSaveFile : public PakSaveFile {};
 
 #endif

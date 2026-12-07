@@ -1,14 +1,14 @@
-# src/main/tu_2CD50  us rom 2CD50-2D1B8  vram 8002C150-8002C5B8  8 functions
+# src/main/n64_font_set  us rom 2CD50-2D1B8  vram 8002C150-8002C5B8  8 functions
 # rodata: 2 labels 800029A0-80002A00
 # data: 1 labels 80072BD0-80072BE0
-# table _vt.10N64FontSet (tu_2CD50, 10 ptrs): _._10N64FontSet clear__10N64FontSet allocArrays__10N64FontSet allocCharSet__10N64FontSetl freeArrays__10N64FontSet getFont__10N64FontSetl  + elsewhere tu_17910:3 tu_25690:1
-# table _vt.14N64VertexArray (tu_3BBA0, 16 ptrs): getFont__10N64FontSetl  + elsewhere tu_29ED0:11 tu_3BBA0:4
+# table _vt.10N64FontSet (n64_font_set, 10 ptrs): _._10N64FontSet clear__10N64FontSet allocArrays__10N64FontSet allocCharSet__10N64FontSetl freeArrays__10N64FontSet getFont__10N64FontSetl  + elsewhere gol_font_table:3 gol_name_table:1
+# table _vt.14N64VertexArray (n64_vertex_array, 16 ptrs): getFont__10N64FontSetl  + elsewhere gdb_vertex_array:11 n64_vertex_array:4
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | allocArrays__10N64FontSet | 8002C150 | 0x17C | - | - | tbl:_vt.10N64FontSet | - | _op_vnew tu_10CC0 tu_2D1C0 tu_4BF70 | 1 | gFontSetHeapId | - | -
-no | N64FontSet_SetHeapId | 8002C2CC | 0xC | - | - | tu_7FE0:1 | - | - | 0 | gFontSetHeapId | - | -
+START | allocArrays__10N64FontSet | 8002C150 | 0x17C | - | - | tbl:_vt.10N64FontSet | - | _op_vnew gol_string n64_font heap_pool_global | 1 | gFontSetHeapId | - | -
+no | N64FontSet_SetHeapId | 8002C2CC | 0xC | - | - | pak_note_name:1 | - | - | 0 | gFontSetHeapId | - | -
 no | getFont__10N64FontSetl | 8002C2D8 | 0x18 | - | - | tbl:_vt.10N64FontSet tbl:_vt.14N64VertexArray | - | - | 0 | - | - | -
-ro-no ro:shared D_800029A0 da:shared gFontSetHeapId | freeArrays__10N64FontSet | 8002C2F0 | 0x10C | - | - | tbl:_vt.10N64FontSet | - | _op_vdel tu_10CC0 | 0 | - | - | -
-no | clear__10N64FontSet | 8002C3FC | 0xA0 | - | _._10N64FontSet | tbl:_vt.10N64FontSet | - | _op_vdel tu_17910 | 0 | - | - | -
-no | allocCharSet__10N64FontSetl | 8002C49C | 0x90 | - | - | tbl:_vt.10N64FontSet | - | _op_vnew tu_4BF70 | 1 | gFontSetHeapId | - | -
-no | _._10N64FontSet | 8002C52C | 0x48 | - | - | tbl:_vt.10N64FontSet | clear__10N64FontSet | tu_17910 | 1 | - | - | -
-no | __10N64FontSet | 8002C574 | 0x44 | - | - | tu_39890:1 | - | tu_17910 | 1 | - | - | -
+ro-no ro:shared D_800029A0 da:shared gFontSetHeapId | freeArrays__10N64FontSet | 8002C2F0 | 0x10C | - | - | tbl:_vt.10N64FontSet | - | _op_vdel gol_string | 0 | - | - | -
+no | clear__10N64FontSet | 8002C3FC | 0xA0 | - | _._10N64FontSet | tbl:_vt.10N64FontSet | - | _op_vdel gol_font_table | 0 | - | - | -
+no | allocCharSet__10N64FontSetl | 8002C49C | 0x90 | - | - | tbl:_vt.10N64FontSet | - | _op_vnew heap_pool_global | 1 | gFontSetHeapId | - | -
+no | _._10N64FontSet | 8002C52C | 0x48 | - | - | tbl:_vt.10N64FontSet | clear__10N64FontSet | gol_font_table | 1 | - | - | -
+no | __10N64FontSet | 8002C574 | 0x44 | - | - | n64_platform:1 | - | gol_font_table | 1 | - | - | -

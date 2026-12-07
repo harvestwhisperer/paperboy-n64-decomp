@@ -1,7 +1,7 @@
 #ifndef LONG_NAME_TABLE_H
 #define LONG_NAME_TABLE_H
 
-// The inline members are emitted (global) in tu_96380 only.
+// The inline members are emitted (global) in long_name_table only.
 #pragma interface
 
 #include "common.h"
@@ -14,9 +14,9 @@ struct LongNameTable_Entry {
 };
 SIZE_ASSERT(LongNameTable_Entry, 0x10);
 
-// tu_96380: seg2's name table, GolNameTable (main tu_25690) with 12-character names and a
+// long_name_table: seg2's name table, GolNameTable (main gol_name_table) with 12-character names and a
 // capacity rounded up to a prime: open addressing, asserts on a duplicate name or a full table.
-// Base of the tables in tu_90C10, tu_A2C70, tu_B38C0 and tu_BA380.
+// Base of the tables in track_obj_manager, ui_manager, object_table and game_object_manager.
 class LongNameTable {
   public:
     /* 0x00 */ LongNameTable_Entry* entries;

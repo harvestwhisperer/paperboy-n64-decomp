@@ -1,18 +1,18 @@
-# src/seg3/tu_FE470  us rom FE470-FE878  vram 80136140-80136548  21 functions
+# src/seg3/menu_text_scroller  us rom FE470-FE878  vram 80136140-80136548  21 functions
 # rodata: 15 labels 8012A1E0-8012A490
-# table _vt.16MenuTextScroller (tu_FE470, 76 ptrs): _._16MenuTextScroller release__16MenuTextScroller advance__16MenuTextScrollerl render__16MenuTextScroller reset__16MenuTextScroller focusIn__16MenuTextScroller focusOut__16MenuTextScroller select__16MenuTextScroller pressRight__16MenuTextScroller releaseRight__16MenuTextScroller pressLeft__16MenuTextScroller releaseLeft__16MenuTextScroller pressUp__16MenuTextScroller releaseUp__16MenuTextScroller pressDown__16MenuTextScroller releaseDown__16MenuTextScroller func_80136510 func_80136508 func_80136500 func_801364F8  + elsewhere tu_AFA30:2 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
+# table _vt.16MenuTextScroller (menu_text_scroller, 76 ptrs): _._16MenuTextScroller release__16MenuTextScroller advance__16MenuTextScrollerl render__16MenuTextScroller reset__16MenuTextScroller focusIn__16MenuTextScroller focusOut__16MenuTextScroller select__16MenuTextScroller pressRight__16MenuTextScroller releaseRight__16MenuTextScroller pressLeft__16MenuTextScroller releaseLeft__16MenuTextScroller pressUp__16MenuTextScroller releaseUp__16MenuTextScroller pressDown__16MenuTextScroller releaseDown__16MenuTextScroller func_80136510 func_80136508 func_80136500 func_801364F8  + elsewhere ui_element:2 game_object:19 scripted_object:16 gol_world_entity:19
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | render__16MenuTextScroller | 80136140 | 0x1D8 | - | - | tbl:_vt.16MenuTextScroller | - | tu_DBE20 | 7 | -; shared 2 | - | -
+START | render__16MenuTextScroller | 80136140 | 0x1D8 | - | - | tbl:_vt.16MenuTextScroller | - | text_renderer | 7 | -; shared 2 | - | -
 no | pressLeft__16MenuTextScroller | 80136318 | 0x8 | - | - | tbl:_vt.16MenuTextScroller | - | - | 0 | - | - | -
 ro-no ro:shared _vt.16MenuTextScroller da:- | pressRight__16MenuTextScroller | 80136320 | 0x8 | - | - | tbl:_vt.16MenuTextScroller | - | - | 0 | - | - | -
 no | select__16MenuTextScroller | 80136328 | 0x8 | - | - | tbl:_vt.16MenuTextScroller | - | - | 0 | - | - | -
 ro-no ro:shared _vt.16MenuTextScroller da:- | focusOut__16MenuTextScroller | 80136330 | 0x8 | - | - | tbl:_vt.16MenuTextScroller | - | - | 0 | - | - | -
-no | focusIn__16MenuTextScroller | 80136338 | 0xA0 | - | - | tbl:_vt.16MenuTextScroller | - | tu_9FDA0 tu_AFA30 | 4 | -; shared 1 | - | -
-no | _._16MenuTextScroller | 801363D8 | 0x24 | - | - | tbl:_vt.16MenuTextScroller | - | tu_AFA30 | 1 | - | - | -
-no | __16MenuTextScroller | 801363FC | 0x34 | - | - | tu_A2C70:1 | - | tu_AFA30 | 1 | - | - | -
-ro-no ro:shared _vt.16MenuTextScroller da:- | release__16MenuTextScroller | 80136430 | 0x1C | - | - | tbl:_vt.16MenuTextScroller | - | tu_AFA30 | 0 | - | - | 12: tu_102110 tu_103130 tu_103CB0 tu_1049B0 tu_9F5C0 tu_9F7C0
-no | advance__16MenuTextScrollerl | 8013644C | 0x90 | - | - | tbl:_vt.16MenuTextScroller | - | tu_A2C70 | 2 | -; shared 1 | - | -
-no | reset__16MenuTextScroller | 801364DC | 0x1C | - | - | tbl:_vt.16MenuTextScroller | - | tu_AFA30 | 0 | - | - | 1: tu_B13E0
+no | focusIn__16MenuTextScroller | 80136338 | 0xA0 | - | - | tbl:_vt.16MenuTextScroller | - | ui_commands ui_element | 4 | -; shared 1 | - | -
+no | _._16MenuTextScroller | 801363D8 | 0x24 | - | - | tbl:_vt.16MenuTextScroller | - | ui_element | 1 | - | - | -
+no | __16MenuTextScroller | 801363FC | 0x34 | - | - | ui_manager:1 | - | ui_element | 1 | - | - | -
+ro-no ro:shared _vt.16MenuTextScroller da:- | release__16MenuTextScroller | 80136430 | 0x1C | - | - | tbl:_vt.16MenuTextScroller | - | ui_element | 0 | - | - | 12: ui_scroll_list ui_level_intro ui_title_screen ui_round_results ui_background_item ui_command_item
+no | advance__16MenuTextScrollerl | 8013644C | 0x90 | - | - | tbl:_vt.16MenuTextScroller | - | ui_manager | 2 | -; shared 1 | - | -
+no | reset__16MenuTextScroller | 801364DC | 0x1C | - | - | tbl:_vt.16MenuTextScroller | - | ui_element | 0 | - | - | 1: ui_option_item
 no | func_801364F8 | 801364F8 | 0x8 | - | - | tbl:_vt.16MenuTextScroller | - | - | 0 | - | - | -
 ro-no ro:shared _vt.16MenuTextScroller da:- | func_80136500 | 80136500 | 0x8 | - | - | tbl:_vt.16MenuTextScroller | - | - | 0 | - | - | -
 no | func_80136508 | 80136508 | 0x8 | - | - | tbl:_vt.16MenuTextScroller | - | - | 0 | - | - | -

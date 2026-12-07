@@ -23,7 +23,7 @@ struct PakFileSystem : public SaveFileSystem {
         return this->unkC;
     }
 
-    // Defined inline in tu_4A000.cpp: other TUs call them out of line.
+    // Defined inline in pak_file_system.cpp: other TUs call them out of line.
     PakFileSystem();
     virtual ~PakFileSystem();
 

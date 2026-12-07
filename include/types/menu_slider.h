@@ -1,17 +1,17 @@
 #ifndef MENU_SLIDER_H
 #define MENU_SLIDER_H
 
-// The vtable stays asm (INCLUDE_RODATA in tu_FE010, before the float literals of the functions
+// The vtable stays asm (INCLUDE_RODATA in menu_slider, before the float literals of the functions
 // after it): this keeps the compiler from emitting it.
 #pragma interface
 
 #include "common.h"
 #include "types/ui_element.h"
 
-// tu_FE010's menu item (vtable D_80129F60, constructor func_80135F44, destructor func_80135F20;
+// menu_slider's menu item (vtable D_80129F60, constructor func_80135F44, destructor func_80135F20;
 // 0x190 bytes): a slider. `value` (0..100, 50 at first) moves by `step` every update and picks
 // the frame of the model's animation 0x4D (value / 100 of its length); the caption is drawn
-// larger while the item has the focus. tu_FF430 and tu_107570 derive from it.
+// larger while the item has the focus. sound_menu_slider and ui_vertical_slider derive from it.
 class MenuSlider : public UiElement {
   public:
     /* 0x184 */ s8 value;   // 0..100

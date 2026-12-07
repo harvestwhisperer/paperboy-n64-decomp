@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-// One entry of tu_AC370's screen table (gScreenTableEntries): a screen id and its four-letter name;
+// One entry of screen_table's screen table (gScreenTableEntries): a screen id and its four-letter name;
 // the table ends with id 0x39.
 struct ScreenTable_Entry {
     /* 0x0 */ s32 id;
@@ -11,7 +11,7 @@ struct ScreenTable_Entry {
 };
 SIZE_ASSERT(ScreenTable_Entry, 0x8);
 
-// tu_AC370's screen-name table: the front-end state makes the one instance (gScreenTable points
+// screen_table's screen-name table: the front-end state makes the one instance (gScreenTable points
 // at it while it lives); it counts the table and maps screen ids to names.
 class ScreenTable {
   public:

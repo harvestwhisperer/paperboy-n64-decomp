@@ -1,10 +1,10 @@
-# src/seg2/tu_E0080  us rom E0080-E0238  vram 80117CA0-80117E58  6 functions
+# src/seg2/collision_world_object  us rom E0080-E0238  vram 80117CA0-80117E58  6 functions
 # rodata: 1 labels 800BC640-800BC6A0
-# table _vt.20CollisionWorldObject (tu_E0080, 11 ptrs): release__20CollisionWorldObject update__20CollisionWorldObjectl draw__20CollisionWorldObject _._20CollisionWorldObject load__20CollisionWorldObjectP10ObjectDescUcl  + elsewhere tu_DBDA0:1 tu_DE960:5
+# table _vt.20CollisionWorldObject (collision_world_object, 11 ptrs): release__20CollisionWorldObject update__20CollisionWorldObjectl draw__20CollisionWorldObject _._20CollisionWorldObject load__20CollisionWorldObjectP10ObjectDescUcl  + elsewhere visual:1 world_object:5
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | draw__20CollisionWorldObject | 80117CA0 | 0x8 | - | - | tbl:_vt.20CollisionWorldObject | - | - | 0 | - | - | -
 no | update__20CollisionWorldObjectl | 80117CA8 | 0x8 | - | - | tbl:_vt.20CollisionWorldObject | - | - | 0 | - | - | -
-ro-no ro:shared _vt.20CollisionWorldObject da:- | release__20CollisionWorldObject | 80117CB0 | 0x48 | - | - | tbl:_vt.20CollisionWorldObject | - | tu_90C10 tu_DE960 | 0 | -; shared 1 | - | 4: tu_DDCC0 tu_DDE30 tu_DE740 tu_DFF10
-no | load__20CollisionWorldObjectP10ObjectDescUcl | 80117CF8 | 0x108 | - | - | tbl:_vt.20CollisionWorldObject | - | tu_90C10 tu_DB5B0 tu_DE960 | 0 | -; shared 2 | - | -
-ro-no ro:shared _vt.20CollisionWorldObject da:- | _._20CollisionWorldObject | 80117E00 | 0x24 | - | - | tbl:_vt.20CollisionWorldObject | - | tu_DE960 | 1 | - | - | -
-no | __20CollisionWorldObject | 80117E24 | 0x34 | - | - | tu_DDF60:1 | - | tu_DE960 | 1 | - | - | -
+ro-no ro:shared _vt.20CollisionWorldObject da:- | release__20CollisionWorldObject | 80117CB0 | 0x48 | - | - | tbl:_vt.20CollisionWorldObject | - | track_obj_manager world_object | 0 | -; shared 1 | - | 4: bsp_world_object hidden_world_object static_world_object billboard_world_object
+no | load__20CollisionWorldObjectP10ObjectDescUcl | 80117CF8 | 0x108 | - | - | tbl:_vt.20CollisionWorldObject | - | track_obj_manager ground_table world_object | 0 | -; shared 2 | - | -
+ro-no ro:shared _vt.20CollisionWorldObject da:- | _._20CollisionWorldObject | 80117E00 | 0x24 | - | - | tbl:_vt.20CollisionWorldObject | - | world_object | 1 | - | - | -
+no | __20CollisionWorldObject | 80117E24 | 0x34 | - | - | world_object_factory:1 | - | world_object | 1 | - | - | -

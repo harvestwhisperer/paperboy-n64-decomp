@@ -1,8 +1,8 @@
-# src/seg2/tu_D6590  us rom D6590-D667C  vram 8010E1B0-8010E29C  4 functions
+# src/seg2/return_home_motion  us rom D6590-D667C  vram 8010E1B0-8010E29C  4 functions
 # rodata: 1 labels 800BB6C0-800BB700
-# table _vt.16ReturnHomeMotion (tu_D6590, 6 ptrs): begin__16ReturnHomeMotion update__16ReturnHomeMotionl  + elsewhere tu_D0710:4
+# table _vt.16ReturnHomeMotion (return_home_motion, 6 ptrs): begin__16ReturnHomeMotion update__16ReturnHomeMotionl  + elsewhere motion_state:4
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | _._16ReturnHomeMotion | 8010E1B0 | 0x24 | - | - | - | - | tu_D0710 | 1 | - | - | -
-no | __16ReturnHomeMotion | 8010E1D4 | 0x40 | - | - | tu_D5370:1 | - | tu_D0710 | 1 | - | - | -
+START | _._16ReturnHomeMotion | 8010E1B0 | 0x24 | - | - | - | - | motion_state | 1 | - | - | -
+no | __16ReturnHomeMotion | 8010E1D4 | 0x40 | - | - | motion_state_factory:1 | - | motion_state | 1 | - | - | -
 no | update__16ReturnHomeMotionl | 8010E214 | 0x8 | - | - | tbl:_vt.16ReturnHomeMotion | - | - | 0 | - | - | -
 no | begin__16ReturnHomeMotion | 8010E21C | 0x80 | - | - | tbl:_vt.16ReturnHomeMotion | - | - | 0 | - | - | -

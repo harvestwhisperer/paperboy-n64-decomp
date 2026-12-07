@@ -1,18 +1,18 @@
-# src/seg2/tu_A2470  us rom A2470-A2C64  vram 800DA090-800DA884  14 functions
+# src/seg2/headline_db  us rom A2470-A2C64  vram 800DA090-800DA884  14 functions
 # rodata: 6 labels 800B6130-800B6190
 # data: 1 labels 80127AC0-80127AD0
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | pickNext__10HeadlineDbPcPl | 800DA090 | 0x180 | - | loadPage__10HeadlineDb | - | - | libc tu_A1D70 tu_DD50 | 1 | - | - | -
-ro-no ro:order da:- | loadPage__10HeadlineDb | 800DA210 | 0x1D8 | - | - | tu_86D20:1 tu_FF910:1 | pickNext__10HeadlineDbPcPl | libc tu_4B090 tu_8EB0 tu_93B60 tu_DD50 | 3: GENERAL.HLB | -; shared 4 | - | -
-no | resetUsed__10HeadlineDb | 800DA3E8 | 0x80 | - | - | tu_8EB0:1 | - | tu_A1D70 | 0 | - | - | -
-no | queueSpecial__10HeadlineDbl | 800DA468 | 0x118 | - | - | tu_C2F00:1 | - | libc tu_A1D70 tu_DD50 | 0 | -; shared 1 | - | -
+START | pickNext__10HeadlineDbPcPl | 800DA090 | 0x180 | - | loadPage__10HeadlineDb | - | - | libc headline_list name_utils | 1 | - | - | -
+ro-no ro:order da:- | loadPage__10HeadlineDb | 800DA210 | 0x1D8 | - | - | game_session:1 level_sign:1 | pickNext__10HeadlineDbPcPl | libc headline_page game_sub_context directory_stack name_utils | 3: GENERAL.HLB | -; shared 4 | - | -
+no | resetUsed__10HeadlineDb | 800DA3E8 | 0x80 | - | - | game_sub_context:1 | - | headline_list | 0 | - | - | -
+no | queueSpecial__10HeadlineDbl | 800DA468 | 0x118 | - | - | scripted_object:1 | - | libc headline_list name_utils | 0 | -; shared 1 | - | -
 ro-no ro:shared D_800B6138 da:- | func_800DA580 | 800DA580 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | setPageName__10HeadlineDbPCc | 800DA588 | 0x1C | - | - | tu_4B090:1 | - | libc | 0 | - | - | -
-no | setTitle__10HeadlineDbPCc | 800DA5A4 | 0x1C | - | - | tu_4B090:1 | - | libc | 0 | - | - | -
-ro-no ro:shared D_800B6138 da:- | randomGeneral__10HeadlineDb | 800DA5C0 | 0x58 | - | - | tu_A1D70:1 | - | - | 0 | -; shared 2 | - | -
-no | findList__10HeadlineDbPc | 800DA618 | 0x90 | - | - | - | - | libc tu_DD50 | 0 | - | - | -
-no | freeLists__10HeadlineDb | 800DA6A8 | 0x78 | - | - | tu_8EB0:1 | - | tu_A1D70 | 0 | - | - | -
-ro-no ro:shared D_800B6138 da:- | load__10HeadlineDb | 800DA720 | 0x50 | - | - | tu_8EB0:1 | - | tu_4ACE0 tu_93B60 | 2: headline.hdb ||  | -; shared 1 | - | -
-open ro:- da:- | addList__10HeadlineDbPCcUc | 800DA770 | 0x98 | - | - | tu_4ACE0:1 | - | tu_4BF70 tu_A1D70 tu_DD50 | 0 | - | - | -
-no | _._10HeadlineDb | 800DA808 | 0x2C | - | - | tu_8EB0:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
-no | __10HeadlineDb | 800DA834 | 0x50 | - | - | tu_8EB0:1 | - | - | 0 | -; shared 1 | - | -
+no | setPageName__10HeadlineDbPCc | 800DA588 | 0x1C | - | - | headline_page:1 | - | libc | 0 | - | - | -
+no | setTitle__10HeadlineDbPCc | 800DA5A4 | 0x1C | - | - | headline_page:1 | - | libc | 0 | - | - | -
+ro-no ro:shared D_800B6138 da:- | randomGeneral__10HeadlineDb | 800DA5C0 | 0x58 | - | - | headline_list:1 | - | - | 0 | -; shared 2 | - | -
+no | findList__10HeadlineDbPc | 800DA618 | 0x90 | - | - | - | - | libc name_utils | 0 | - | - | -
+no | freeLists__10HeadlineDb | 800DA6A8 | 0x78 | - | - | game_sub_context:1 | - | headline_list | 0 | - | - | -
+ro-no ro:shared D_800B6138 da:- | load__10HeadlineDb | 800DA720 | 0x50 | - | - | game_sub_context:1 | - | headline_lists directory_stack | 2: headline.hdb ||  | -; shared 1 | - | -
+open ro:- da:- | addList__10HeadlineDbPCcUc | 800DA770 | 0x98 | - | - | headline_lists:1 | - | heap_pool_global headline_list name_utils | 0 | - | - | -
+no | _._10HeadlineDb | 800DA808 | 0x2C | - | - | game_sub_context:1 | - | heap_pool_global | 0 | -; shared 1 | - | -
+no | __10HeadlineDb | 800DA834 | 0x50 | - | - | game_sub_context:1 | - | - | 0 | -; shared 1 | - | -

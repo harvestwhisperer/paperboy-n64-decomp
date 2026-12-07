@@ -13,7 +13,7 @@ struct N64OffscreenDevice_BeginArgs {
 };
 
 // A render device that attaches to a draw state's device list (vtable _vt.16GolSurfaceDevice, seg2's
-// tu_EDB10): vfunc69 attaches it with a surface, vfunc7 detaches it.
+// gol_surface_device): vfunc69 attaches it with a surface, vfunc7 detaches it.
 class GolSurfaceDevice : public GolRenderDevice {
   public:
     /* 0x130 */ GolCommonDrawState* drawState;

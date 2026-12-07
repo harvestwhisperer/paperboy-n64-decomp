@@ -1,17 +1,17 @@
-# src/main/tu_3BBA0  us rom 3BBA0-3BEAC  vram 8003AFA0-8003B2AC  9 functions
+# src/main/n64_vertex_array  us rom 3BBA0-3BEAC  vram 8003AFA0-8003B2AC  9 functions
 # rodata: 2 labels 80003970-80003A00
-# table _vt.19N64ColorVertexArray (tu_2EEA0, 15 ptrs): adjustColors__14N64VertexArrayP17VertexColorAdjust restoreColors__14N64VertexArray  + elsewhere tu_29ED0:1 tu_2EEA0:12
-# table _vt.17N64TexVertexArray (tu_3A0B0, 15 ptrs): adjustColors__14N64VertexArrayP17VertexColorAdjust restoreColors__14N64VertexArray  + elsewhere tu_29ED0:1 tu_3A0B0:12
-# table _vt.17N64LitVertexArray (tu_3B130, 15 ptrs): adjustColors__14N64VertexArrayP17VertexColorAdjust restoreColors__14N64VertexArray  + elsewhere tu_29ED0:1 tu_3B130:12
-# table _vt.25N64ColorNormalVertexArray (tu_3B720, 15 ptrs): adjustColors__14N64VertexArrayP17VertexColorAdjust restoreColors__14N64VertexArray  + elsewhere tu_2EEA0:6 tu_3B720:7
-# table _vt.14N64VertexArray (tu_3BBA0, 16 ptrs): _._14N64VertexArray free__14N64VertexArray adjustColors__14N64VertexArrayP17VertexColorAdjust restoreColors__14N64VertexArray  + elsewhere tu_29ED0:11 tu_2CD50:1
+# table _vt.19N64ColorVertexArray (n64_color_vertex_array, 15 ptrs): adjustColors__14N64VertexArrayP17VertexColorAdjust restoreColors__14N64VertexArray  + elsewhere gdb_vertex_array:1 n64_color_vertex_array:12
+# table _vt.17N64TexVertexArray (n64_tex_vertex_array, 15 ptrs): adjustColors__14N64VertexArrayP17VertexColorAdjust restoreColors__14N64VertexArray  + elsewhere gdb_vertex_array:1 n64_tex_vertex_array:12
+# table _vt.17N64LitVertexArray (n64_lit_vertex_array, 15 ptrs): adjustColors__14N64VertexArrayP17VertexColorAdjust restoreColors__14N64VertexArray  + elsewhere gdb_vertex_array:1 n64_lit_vertex_array:12
+# table _vt.25N64ColorNormalVertexArray (n64_color_normal_vertex_array, 15 ptrs): adjustColors__14N64VertexArrayP17VertexColorAdjust restoreColors__14N64VertexArray  + elsewhere n64_color_vertex_array:6 n64_color_normal_vertex_array:7
+# table _vt.14N64VertexArray (n64_vertex_array, 16 ptrs): _._14N64VertexArray free__14N64VertexArray adjustColors__14N64VertexArrayP17VertexColorAdjust restoreColors__14N64VertexArray  + elsewhere gdb_vertex_array:11 n64_font_set:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | adjustColors__14N64VertexArrayP17VertexColorAdjust | 8003AFA0 | 0x1A4 | - | - | tbl:_vt.19N64ColorVertexArray tbl:_vt.17N64TexVertexArray tbl:_vt.17N64LitVertexArray tbl:_vt.25N64ColorNormalVertexArray tbl:_vt.14N64VertexArray | - | _op_vnew tu_4BF70 | 1 | -; shared 1 | - | -
+START | adjustColors__14N64VertexArrayP17VertexColorAdjust | 8003AFA0 | 0x1A4 | - | - | tbl:_vt.19N64ColorVertexArray tbl:_vt.17N64TexVertexArray tbl:_vt.17N64LitVertexArray tbl:_vt.25N64ColorNormalVertexArray tbl:_vt.14N64VertexArray | - | _op_vnew heap_pool_global | 1 | -; shared 1 | - | -
 no | restoreColors__14N64VertexArray | 8003B144 | 0x70 | - | - | tbl:_vt.19N64ColorVertexArray tbl:_vt.17N64TexVertexArray tbl:_vt.17N64LitVertexArray tbl:_vt.25N64ColorNormalVertexArray tbl:_vt.14N64VertexArray | - | - | 0 | - | - | -
-no | setVertexHeapId__14N64VertexArrayl | 8003B1B4 | 0xC | - | - | tu_7FE0:1 | - | - | 0 | -; shared 1 | - | -
+no | setVertexHeapId__14N64VertexArrayl | 8003B1B4 | 0xC | - | - | pak_note_name:1 | - | - | 0 | -; shared 1 | - | -
 ro-no ro:align da:- | free__14N64VertexArray | 8003B1C0 | 0x3C | - | _._14N64VertexArray | tbl:_vt.14N64VertexArray | - | _op_vdel | 0 | - | - | -
-no | _._14N64VertexArray | 8003B1FC | 0x48 | - | - | tbl:_vt.14N64VertexArray tu_2EEA0:1 tu_3A0B0:1 tu_3B130:1 tu_3B720:1 | free__14N64VertexArray | tu_29ED0 | 1 | - | - | -
-no | __14N64VertexArray | 8003B244 | 0x40 | - | - | tu_2EEA0:1 tu_3A0B0:1 tu_3B130:1 | - | tu_29ED0 | 1 | - | - | -
+no | _._14N64VertexArray | 8003B1FC | 0x48 | - | - | tbl:_vt.14N64VertexArray n64_color_vertex_array:1 n64_tex_vertex_array:1 n64_lit_vertex_array:1 n64_color_normal_vertex_array:1 | free__14N64VertexArray | gdb_vertex_array | 1 | - | - | -
+no | __14N64VertexArray | 8003B244 | 0x40 | - | - | n64_color_vertex_array:1 n64_tex_vertex_array:1 n64_lit_vertex_array:1 | - | gdb_vertex_array | 1 | - | - | -
 no | getVertex__14N64VertexArrayl | 8003B284 | 0x10 | - | - | - | - | - | 0 | - | - | -
-no | getNumVertices__14N64VertexArray | 8003B294 | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_29ED0
-open ro:- da:- | isAllocated__14N64VertexArray | 8003B2A0 | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_29ED0
+no | getNumVertices__14N64VertexArray | 8003B294 | 0xC | - | - | - | - | - | 0 | - | - | 1: gdb_vertex_array
+open ro:- da:- | isAllocated__14N64VertexArray | 8003B2A0 | 0xC | - | - | - | - | - | 0 | - | - | 1: gdb_vertex_array

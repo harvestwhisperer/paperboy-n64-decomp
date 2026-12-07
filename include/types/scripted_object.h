@@ -1,7 +1,7 @@
 #ifndef SCRIPTED_OBJECT_H
 #define SCRIPTED_OBJECT_H
 
-// tu_C2F00 holds the vtable (an INCLUDE_RODATA until its atlas name is given).
+// scripted_object holds the vtable (an INCLUDE_RODATA until its atlas name is given).
 #pragma interface
 
 #include "common.h"
@@ -17,11 +17,11 @@ struct House;
 class ObjectGroup;
 struct CompiledScript;
 
-// A round object driven by a script (tu_C2F00): the script (`script`) maps message keys to
+// A round object driven by a script (scripted_object): the script (`script`) maps message keys to
 // command lists run by interpret, per state (`state`); it can follow a target, keeps
 // variables (`vars`), timers, groups of objects it reacts to and its actions (one per state).
-// Subclasses: tu_BD780, tu_C2E50, tu_CA340, tu_CA5E0, tu_CA700, tu_CA7B0, tu_CFE20, tu_D01A0,
-// tu_D0250, tu_D03F0, tu_D04A0.
+// Subclasses: billboard_object, tu_C2E50, pulsing_object, tu_CA5E0, tu_CA700, tu_CA7B0, collectable, tu_D01A0,
+// newspaper, tu_D03F0, collide_object.
 class ScriptedObject : public GameObject {
   public:
     /* 0x0D4 */ u8 state;

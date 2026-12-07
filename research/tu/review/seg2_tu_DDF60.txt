@@ -1,15 +1,15 @@
-# src/seg2/tu_DDF60  us rom DDF60-DE2B0  vram 80115B80-80115ED0  11 functions
+# src/seg2/world_object_factory  us rom DDF60-DE2B0  vram 80115B80-80115ED0  11 functions
 # rodata: 1 labels 800BC3F0-800BC410
-# table _vt.18WorldObjectFactory (tu_DDF60, 3 ptrs): _._18WorldObjectFactory  + elsewhere tu_25690:2
+# table _vt.18WorldObjectFactory (world_object_factory, 3 ptrs): _._18WorldObjectFactory  + elsewhere gol_name_table:2
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | destroy__18WorldObjectFactoryP11WorldObject | 80115B80 | 0x30 | - | - | tu_BFF50:1 tu_D04A0:1 tu_DBE20:1 | - | - | 0 | - | - | -
-open ro:- da:- | _._18WorldObjectFactory | 80115BB0 | 0x2C | - | - | tbl:_vt.18WorldObjectFactory | - | tu_25690 | 1 | -; shared 1 | - | -
-no | __18WorldObjectFactory | 80115BDC | 0x44 | - | - | tu_86D20:1 | - | tu_25690 | 1 | -; shared 1 | - | -
-open ro:- da:- | createCollision__18WorldObjectFactoryP10ObjectDescUc | 80115C20 | 0x78 | - | - | tu_BA380:1 | - | tu_4BF70 tu_E0080 | 0 | - | - | -
-no | createPlayer__18WorldObjectFactoryP10ObjectDescUc | 80115C98 | 0x78 | - | - | tu_BA380:1 | - | tu_4BF70 tu_DE8C0 | 0 | - | - | -
-open ro:- da:- | createBsp__18WorldObjectFactoryP10ObjectDescUc | 80115D10 | 0x78 | - | - | tu_BA380:1 | - | tu_4BF70 tu_DDCC0 | 0 | - | - | -
-no | createAnim__18WorldObjectFactoryP10ObjectDescUc | 80115D88 | 0x78 | - | - | tu_A2C70:15 tu_BA380:7 | - | tu_4BF70 tu_DE2B0 | 0 | - | - | -
-open ro:- da:- | createStatic__18WorldObjectFactoryP10ObjectDescUc | 80115E00 | 0x78 | - | - | tu_BA380:4 tu_DBE20:1 | - | tu_4BF70 tu_DE740 | 0 | - | - | -
-no | detachDevice__18WorldObjectFactory | 80115E78 | 0xC | - | - | tu_86D20:1 | - | - | 0 | - | - | -
-no | attachDevice__18WorldObjectFactory | 80115E84 | 0x3C | - | - | tu_86D20:1 | - | - | 0 | -; shared 1 | - | -
+START | destroy__18WorldObjectFactoryP11WorldObject | 80115B80 | 0x30 | - | - | game_object:1 collide_object:1 text_renderer:1 | - | - | 0 | - | - | -
+open ro:- da:- | _._18WorldObjectFactory | 80115BB0 | 0x2C | - | - | tbl:_vt.18WorldObjectFactory | - | gol_name_table | 1 | -; shared 1 | - | -
+no | __18WorldObjectFactory | 80115BDC | 0x44 | - | - | game_session:1 | - | gol_name_table | 1 | -; shared 1 | - | -
+open ro:- da:- | createCollision__18WorldObjectFactoryP10ObjectDescUc | 80115C20 | 0x78 | - | - | game_object_manager:1 | - | heap_pool_global collision_world_object | 0 | - | - | -
+no | createPlayer__18WorldObjectFactoryP10ObjectDescUc | 80115C98 | 0x78 | - | - | game_object_manager:1 | - | heap_pool_global player_world_object | 0 | - | - | -
+open ro:- da:- | createBsp__18WorldObjectFactoryP10ObjectDescUc | 80115D10 | 0x78 | - | - | game_object_manager:1 | - | heap_pool_global bsp_world_object | 0 | - | - | -
+no | createAnim__18WorldObjectFactoryP10ObjectDescUc | 80115D88 | 0x78 | - | - | ui_manager:15 game_object_manager:7 | - | heap_pool_global anim_world_object | 0 | - | - | -
+open ro:- da:- | createStatic__18WorldObjectFactoryP10ObjectDescUc | 80115E00 | 0x78 | - | - | game_object_manager:4 text_renderer:1 | - | heap_pool_global static_world_object | 0 | - | - | -
+no | detachDevice__18WorldObjectFactory | 80115E78 | 0xC | - | - | game_session:1 | - | - | 0 | - | - | -
+no | attachDevice__18WorldObjectFactory | 80115E84 | 0x3C | - | - | game_session:1 | - | - | 0 | -; shared 1 | - | -
 open ro:- da:- | getInstance__18WorldObjectFactory | 80115EC0 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -

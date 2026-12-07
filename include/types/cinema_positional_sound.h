@@ -1,7 +1,7 @@
 #ifndef CINEMA_POSITIONAL_SOUND_H
 #define CINEMA_POSITIONAL_SOUND_H
 
-// The vtable stays asm (INCLUDE_RODATA in tu_FAC90) while the constructor and destructor wait
+// The vtable stays asm (INCLUDE_RODATA in cinema_positional_sound) while the constructor and destructor wait
 // for their names: this keeps the compiler from emitting it.
 #pragma interface
 
@@ -10,7 +10,7 @@
 
 class MusSoundSource;
 
-// A positioned sound scene element (tu_FAC90): the sound element's effect played as a sound
+// A positioned sound scene element (cinema_positional_sound): the sound element's effect played as a sound
 // source (MusSoundSource) at a fixed position, at the attached object or at a joint of the
 // attached jointed model, following it while it plays.
 class CinemaPositionalSound : public CinemaSound {

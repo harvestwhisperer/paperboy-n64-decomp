@@ -5,7 +5,7 @@
 #include "types/pak_file_system.h"
 
 /* A Controller Pak file system of PakManager's (paperboy-n64's Sugarglider): an
- * PakFileSystem that adds nothing; its vtable and destructor are local copies in tu_49D50. */
+ * PakFileSystem that adds nothing; its vtable and destructor are local copies in pak_manager. */
 class PakSlot : public PakFileSystem {};
 
 /* The interface PakManager implements (only places the vptr at 0). */

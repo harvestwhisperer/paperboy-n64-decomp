@@ -15,8 +15,8 @@ class GolMovieSet;
 class CinemaScene;
 struct Movie;
 
-// Game state 6 (tu_88A80): a cinema ("CINEMA.LDB"; the boy's or girl's `.CDB` movie set from
-// seg3's tu_10A650, played by tu_F5C80's player; screen "ECIN"). Runs seg3's code.
+// Game state 6 (cinema_state): a cinema ("CINEMA.LDB"; the boy's or girl's `.CDB` movie set from
+// seg3's movie_set, played by cinema_scene's player; screen "ECIN"). Runs seg3's code.
 class CinemaState : public GameState {
   public:
     /* 0x010 */ UiManager* ui;

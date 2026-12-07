@@ -1,15 +1,15 @@
-# src/seg3/tu_FC500  us rom FC500-FC9FC  vram 801341D0-801346CC  11 functions
+# src/seg3/screen_fade_pool  us rom FC500-FC9FC  vram 801341D0-801346CC  11 functions
 # rodata: 1 labels 80129DF0-80129E00
 # data: 1 labels 801481C0-801481D0
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | init__14ScreenFadePooll | 801341D0 | 0x15C | - | - | tu_F5C80:1 | - | _op_vdel _op_vnew tu_4BF70 tu_FC110 | 1 | gScreenFadePoolHeapId | - | -
-no | ScreenFadePool_SetHeapId | 8013432C | 0xC | - | - | tu_885D0:1 | - | - | 0 | gScreenFadePoolHeapId | - | -
-no | stopAll__14ScreenFadePool | 80134338 | 0x70 | - | - | - | - | tu_FC110 | 0 | - | - | -
-no | draw__14ScreenFadePoolP15GolRenderDevice | 801343A8 | 0x80 | - | - | tu_F5C80:1 | - | tu_FC110 | 0 | - | - | -
-no | update__14ScreenFadePooll | 80134428 | 0x80 | - | - | tu_F5C80:1 | - | tu_FC110 | 0 | - | - | -
+START | init__14ScreenFadePooll | 801341D0 | 0x15C | - | - | cinema_scene:1 | - | _op_vdel _op_vnew heap_pool_global screen_fade | 1 | gScreenFadePoolHeapId | - | -
+no | ScreenFadePool_SetHeapId | 8013432C | 0xC | - | - | game_state:1 | - | - | 0 | gScreenFadePoolHeapId | - | -
+no | stopAll__14ScreenFadePool | 80134338 | 0x70 | - | - | - | - | screen_fade | 0 | - | - | -
+no | draw__14ScreenFadePoolP15GolRenderDevice | 801343A8 | 0x80 | - | - | cinema_scene:1 | - | screen_fade | 0 | - | - | -
+no | update__14ScreenFadePooll | 80134428 | 0x80 | - | - | cinema_scene:1 | - | screen_fade | 0 | - | - | -
 no | isRunning__14ScreenFadePool | 801344A8 | 0x48 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | stopFade__14ScreenFadePoolP10ScreenFade | 801344F0 | 0x30 | - | - | tu_FB9B0:1 | - | tu_FC110 | 0 | - | - | -
-open ro:- da:- | startFade__14ScreenFadePoolUllP11GolMaterialP13GolCameraBase | 80134520 | 0x98 | - | - | tu_FB9B0:1 | - | tu_FC110 | 0 | - | - | -
-no | release__14ScreenFadePool | 801345B8 | 0xC0 | - | _._14ScreenFadePool | - | - | _op_vdel tu_FC110 | 0 | - | - | -
-no | _._14ScreenFadePool | 80134678 | 0x44 | - | - | tu_F5C80:1 | release__14ScreenFadePool | tu_4BF70 | 0 | - | - | -
-no | __14ScreenFadePool | 801346BC | 0x10 | - | - | tu_F5C80:1 | - | - | 0 | - | - | 2: tu_D9670 tu_E99D0
+open ro:- da:- | stopFade__14ScreenFadePoolP10ScreenFade | 801344F0 | 0x30 | - | - | cinema_fade:1 | - | screen_fade | 0 | - | - | -
+open ro:- da:- | startFade__14ScreenFadePoolUllP11GolMaterialP13GolCameraBase | 80134520 | 0x98 | - | - | cinema_fade:1 | - | screen_fade | 0 | - | - | -
+no | release__14ScreenFadePool | 801345B8 | 0xC0 | - | _._14ScreenFadePool | - | - | _op_vdel screen_fade | 0 | - | - | -
+no | _._14ScreenFadePool | 80134678 | 0x44 | - | - | cinema_scene:1 | release__14ScreenFadePool | heap_pool_global | 0 | - | - | -
+no | __14ScreenFadePool | 801346BC | 0x10 | - | - | cinema_scene:1 | - | - | 0 | - | - | 2: collision_grid_link material_key

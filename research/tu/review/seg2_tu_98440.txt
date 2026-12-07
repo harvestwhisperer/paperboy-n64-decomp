@@ -1,9 +1,9 @@
-# src/seg2/tu_98440  us rom 98440-984B4  vram 800D0060-800D00D4  3 functions
+# src/seg2/message_entity  us rom 98440-984B4  vram 800D0060-800D00D4  3 functions
 # rodata: 1 labels 800B4A50-800B4B00
-# table _vt.14DispatchEntity (tu_92F70, 21 ptrs): onMessage__13MessageEntityG15DispatchMessage  + elsewhere tu_92F70:1 tu_EA5D0:19
-# table _vt.13MessageEntity (tu_98440, 21 ptrs): onMessage__13MessageEntityG15DispatchMessage _._13MessageEntity  + elsewhere tu_EA5D0:19
-# table _vt.10GameObject (tu_BFF50, 56 ptrs): onMessage__13MessageEntityG15DispatchMessage  + elsewhere tu_BFF50:36 tu_EA5D0:19
+# table _vt.14DispatchEntity (dispatch_entity, 21 ptrs): onMessage__13MessageEntityG15DispatchMessage  + elsewhere dispatch_entity:1 gol_world_entity:19
+# table _vt.13MessageEntity (message_entity, 21 ptrs): onMessage__13MessageEntityG15DispatchMessage _._13MessageEntity  + elsewhere gol_world_entity:19
+# table _vt.10GameObject (game_object, 56 ptrs): onMessage__13MessageEntityG15DispatchMessage  + elsewhere game_object:36 gol_world_entity:19
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | _._13MessageEntity | 800D0060 | 0x30 | - | - | tbl:_vt.13MessageEntity tu_92F70:1 | - | tu_4BF70 | 1 | - | - | -
-ro-no ro:shared _vt.13MessageEntity da:- | __13MessageEntity | 800D0090 | 0x34 | - | - | tu_92F70:1 | - | tu_EA5D0 | 1 | - | - | -
+START | _._13MessageEntity | 800D0060 | 0x30 | - | - | tbl:_vt.13MessageEntity dispatch_entity:1 | - | heap_pool_global | 1 | - | - | -
+ro-no ro:shared _vt.13MessageEntity da:- | __13MessageEntity | 800D0090 | 0x34 | - | - | dispatch_entity:1 | - | gol_world_entity | 1 | - | - | -
 no | onMessage__13MessageEntityG15DispatchMessage | 800D00C4 | 0x10 | - | - | tbl:_vt.14DispatchEntity tbl:_vt.13MessageEntity tbl:_vt.10GameObject | - | - | 0 | - | - | -

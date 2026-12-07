@@ -1,61 +1,61 @@
-# src/seg2/tu_B8300  us rom B8300-BA01C  vram 800EFF20-800F1C3C  58 functions
+# src/seg2/object_record  us rom B8300-BA01C  vram 800EFF20-800F1C3C  58 functions
 # rodata: 3 labels 800B8670-800B86A0
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | ObjectGroup_BuildAll | 800EFF20 | 0x290 | - | - | tu_C2F00:1 | - | _op_vnew tu_BCFA0 | 0 | -; shared 1 | - | -
-open ro:- da:- | anyInSphere__11ObjectGroupP6Region | 800F01B0 | 0x14C | - | - | tu_C2F00:1 | nextInWorld__15ObjectGroupIter | tu_BCFA0 tu_DB7E0 | 0 | -; shared 1 | - | -
-no | runScriptKey__11ObjectGrouplP10GameObject | 800F02FC | 0x15C | - | - | - | nextInWorld__15ObjectGroupIter | tu_BCFA0 tu_C2F00 | 0 | -; shared 1 | - | -
-no | sendMessage__11ObjectGroupG15DispatchMessageP10GameObject | 800F0458 | 0x18C | - | - | tu_C2F00:1 | nextInWorld__15ObjectGroupIter | tu_BCFA0 | 0 | -; shared 1 | - | -
-no | getAt__15ObjectGroupIterUl | 800F05E4 | 0x124 | - | - | tu_C2F00:2 | - | tu_BCFA0 | 0 | -; shared 1 | - | -
-no | next__15ObjectGroupIter | 800F0708 | 0x148 | - | nextInWorld__15ObjectGroupIter | - | - | tu_BCFA0 | 0 | -; shared 1 | - | -
-open ro:- da:- | alloc__8GroupDefUl | 800F0850 | 0x30 | - | - | tu_8BA90:1 tu_8D9F0:1 | - | _op_vnew | 0 | - | - | -
-open ro:- da:- | setName__8GroupDefPCc | 800F0880 | 0x1C | - | copyFrom__8GroupDefP8GroupDef | tu_8BA90:1 tu_8D9F0:1 | - | tu_DD50 | 0 | - | - | 1: tu_BCAA0
-no | copyFrom__8GroupDefP8GroupDef | 800F089C | 0x78 | - | - | tu_BA380:2 tu_BFF50:1 | setName__8GroupDefPCc | _op_vdel _op_vnew string | 0 | - | - | -
-no | copyNumber__8GroupDefP8GroupDef | 800F0914 | 0xC | - | - | tu_BA380:2 | - | - | 0 | - | - | -
-open ro:- da:- | freeData__8GroupDef | 800F0920 | 0x38 | - | freeArrays__12ObjectRecord | tu_B38C0:1 tu_BFF50:1 | - | _op_vdel | 0 | - | - | 3: tu_2EEA0 tu_3A0B0 tu_3B130
-no | _._8GroupDef | 800F0958 | 0x24 | - | freeArrays__12ObjectRecord allocGroupDefs__12ObjectRecordUc | tu_B38C0:1 tu_BFF50:2 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
-no | __8GroupDef | 800F097C | 0x18 | - | allocGroupDefs__12ObjectRecordUc | tu_B38C0:1 tu_BFF50:2 | - | - | 0 | - | - | -
-no | nextInWorld__15ObjectGroupIter | 800F0994 | 0x4C | - | anyInSphere__11ObjectGroupP6Region runScriptKey__11ObjectGrouplP10GameObject sendMessage__11ObjectGroupG15DispatchMessageP10GameObject | tu_C2F00:4 tu_CFE20:1 | next__15ObjectGroupIter | - | 0 | - | - | -
-open ro:- da:- | contains__11ObjectGroupP10GameObject | 800F09E0 | 0x84 | - | - | tu_C2F00:2 | - | - | 0 | - | - | -
-no | start__15ObjectGroupIterP11ObjectGroup | 800F0A64 | 0xEC | - | - | tu_C2F00:6 tu_CFE20:1 | - | tu_BCFA0 | 0 | -; shared 1 | - | -
-open ro:- da:- | _._15ObjectGroupIter | 800F0B50 | 0x24 | - | - | tu_C2F00:6 tu_CFE20:1 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
-no | __15ObjectGroupIter | 800F0B74 | 0x8 | - | - | tu_C2F00:6 tu_CFE20:1 | - | - | 0 | - | - | -
-no | ObjectGroup_FreeAll | 800F0B7C | 0xB8 | - | - | tu_C2F00:2 | - | _op_vdel | 0 | - | - | -
+START | ObjectGroup_BuildAll | 800EFF20 | 0x290 | - | - | scripted_object:1 | - | _op_vnew object_desc_db | 0 | -; shared 1 | - | -
+open ro:- da:- | anyInSphere__11ObjectGroupP6Region | 800F01B0 | 0x14C | - | - | scripted_object:1 | nextInWorld__15ObjectGroupIter | object_desc_db region | 0 | -; shared 1 | - | -
+no | runScriptKey__11ObjectGrouplP10GameObject | 800F02FC | 0x15C | - | - | - | nextInWorld__15ObjectGroupIter | object_desc_db scripted_object | 0 | -; shared 1 | - | -
+no | sendMessage__11ObjectGroupG15DispatchMessageP10GameObject | 800F0458 | 0x18C | - | - | scripted_object:1 | nextInWorld__15ObjectGroupIter | object_desc_db | 0 | -; shared 1 | - | -
+no | getAt__15ObjectGroupIterUl | 800F05E4 | 0x124 | - | - | scripted_object:2 | - | object_desc_db | 0 | -; shared 1 | - | -
+no | next__15ObjectGroupIter | 800F0708 | 0x148 | - | nextInWorld__15ObjectGroupIter | - | - | object_desc_db | 0 | -; shared 1 | - | -
+open ro:- da:- | alloc__8GroupDefUl | 800F0850 | 0x30 | - | - | ldb_reader:1 obb_loader:1 | - | _op_vnew | 0 | - | - | -
+open ro:- da:- | setName__8GroupDefPCc | 800F0880 | 0x1C | - | copyFrom__8GroupDefP8GroupDef | ldb_reader:1 obb_loader:1 | - | name_utils | 0 | - | - | 1: object_desc
+no | copyFrom__8GroupDefP8GroupDef | 800F089C | 0x78 | - | - | game_object_manager:2 game_object:1 | setName__8GroupDefPCc | _op_vdel _op_vnew string | 0 | - | - | -
+no | copyNumber__8GroupDefP8GroupDef | 800F0914 | 0xC | - | - | game_object_manager:2 | - | - | 0 | - | - | -
+open ro:- da:- | freeData__8GroupDef | 800F0920 | 0x38 | - | freeArrays__12ObjectRecord | object_table:1 game_object:1 | - | _op_vdel | 0 | - | - | 3: n64_color_vertex_array n64_tex_vertex_array n64_lit_vertex_array
+no | _._8GroupDef | 800F0958 | 0x24 | - | freeArrays__12ObjectRecord allocGroupDefs__12ObjectRecordUc | object_table:1 game_object:2 | - | heap_pool_global | 0 | - | - | 29: sfx_voice sfx_set sfx_handle track_obj level_record demo_recording
+no | __8GroupDef | 800F097C | 0x18 | - | allocGroupDefs__12ObjectRecordUc | object_table:1 game_object:2 | - | - | 0 | - | - | -
+no | nextInWorld__15ObjectGroupIter | 800F0994 | 0x4C | - | anyInSphere__11ObjectGroupP6Region runScriptKey__11ObjectGrouplP10GameObject sendMessage__11ObjectGroupG15DispatchMessageP10GameObject | scripted_object:4 collectable:1 | next__15ObjectGroupIter | - | 0 | - | - | -
+open ro:- da:- | contains__11ObjectGroupP10GameObject | 800F09E0 | 0x84 | - | - | scripted_object:2 | - | - | 0 | - | - | -
+no | start__15ObjectGroupIterP11ObjectGroup | 800F0A64 | 0xEC | - | - | scripted_object:6 collectable:1 | - | object_desc_db | 0 | -; shared 1 | - | -
+open ro:- da:- | _._15ObjectGroupIter | 800F0B50 | 0x24 | - | - | scripted_object:6 collectable:1 | - | heap_pool_global | 0 | - | - | 29: sfx_voice sfx_set sfx_handle track_obj level_record demo_recording
+no | __15ObjectGroupIter | 800F0B74 | 0x8 | - | - | scripted_object:6 collectable:1 | - | - | 0 | - | - | -
+no | ObjectGroup_FreeAll | 800F0B7C | 0xB8 | - | - | scripted_object:2 | - | _op_vdel | 0 | - | - | -
 no | release__11ObjectGroup | 800F0C34 | 0x4C | - | - | - | - | _op_vdel | 0 | - | - | -
 open ro:- da:- | setup__11ObjectGroupUlUl | 800F0C80 | 0x54 | - | - | - | - | _op_vnew | 0 | - | - | -
-no | _._11ObjectGroup | 800F0CD4 | 0x24 | - | - | - | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
+no | _._11ObjectGroup | 800F0CD4 | 0x24 | - | - | - | - | heap_pool_global | 0 | - | - | 29: sfx_voice sfx_set sfx_handle track_obj level_record demo_recording
 no | __11ObjectGroup | 800F0CF8 | 0x18 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | freeArrays__12ObjectRecord | 800F0D10 | 0x1AC | - | - | tu_BA020:2 | freeData__8GroupDef _._8GroupDef | _op_vdel tu_4BF70 tu_D9920 tu_DB7E0 | 0 | - | - | -
-no | makeProps__12ObjectRecordl | 800F0EBC | 0x434 | - | - | tu_102110:1 tu_8BA90:1 | - | tu_4BF70 | 2 | - | - | -
-ro-no ro:align da:- | getValues__12ObjectRecord | 800F12F0 | 0x28 | - | - | tu_8BA90:2 tu_BFF50:1 | - | - | 0 | - | - | -
-no | getGroupDefs__12ObjectRecord | 800F1318 | 0x28 | - | - | tu_8BA90:1 tu_BFF50:1 | - | - | 0 | - | - | -
-ro-no ro:align da:- | getSpheres__12ObjectRecord | 800F1340 | 0x28 | - | - | tu_8BA90:1 tu_BFF50:1 | - | - | 0 | - | - | -
-no | getItems__12ObjectRecord | 800F1368 | 0x28 | - | - | tu_8BA90:1 tu_BFF50:1 | - | - | 0 | - | - | -
-ro-no ro:align da:- | getPos__12ObjectRecordP5Vec3f | 800F1390 | 0x20 | - | - | tu_102110:1 tu_A2C70:1 tu_BA380:1 tu_BFF50:1 | - | - | 0 | - | - | -
-ro-no ro:align da:- | setPos__12ObjectRecordP5Vec3f | 800F13B0 | 0x48 | - | - | tu_102110:1 tu_8BA90:1 tu_A2C70:1 tu_BA380:1 | - | - | 0 | - | - | -
-no | setDir__12ObjectRecordP5Vec3f | 800F13F8 | 0x48 | - | - | tu_8BA90:1 | - | - | 0 | - | - | -
-ro-no ro:align da:- | setUp__12ObjectRecordP5Vec3f | 800F1440 | 0x48 | - | - | tu_8BA90:1 | - | - | 0 | - | - | -
-no | getOrientation__12ObjectRecordP5Vec3fT1 | 800F1488 | 0x38 | - | - | tu_A2C70:1 tu_BA380:1 tu_BFF50:1 | - | - | 0 | - | - | -
-ro-no ro:align da:- | setOrientation__12ObjectRecordP5Vec3fT1 | 800F14C0 | 0x7C | - | - | tu_102110:1 tu_8BA90:1 tu_A2C70:1 tu_BA380:1 | - | - | 0 | - | - | -
+open ro:- da:- | freeArrays__12ObjectRecord | 800F0D10 | 0x1AC | - | - | object_record_list:2 | freeData__8GroupDef _._8GroupDef | _op_vdel heap_pool_global path region | 0 | - | - | -
+no | makeProps__12ObjectRecordl | 800F0EBC | 0x434 | - | - | ui_scroll_list:1 ldb_reader:1 | - | heap_pool_global | 2 | - | - | -
+ro-no ro:align da:- | getValues__12ObjectRecord | 800F12F0 | 0x28 | - | - | ldb_reader:2 game_object:1 | - | - | 0 | - | - | -
+no | getGroupDefs__12ObjectRecord | 800F1318 | 0x28 | - | - | ldb_reader:1 game_object:1 | - | - | 0 | - | - | -
+ro-no ro:align da:- | getSpheres__12ObjectRecord | 800F1340 | 0x28 | - | - | ldb_reader:1 game_object:1 | - | - | 0 | - | - | -
+no | getItems__12ObjectRecord | 800F1368 | 0x28 | - | - | ldb_reader:1 game_object:1 | - | - | 0 | - | - | -
+ro-no ro:align da:- | getPos__12ObjectRecordP5Vec3f | 800F1390 | 0x20 | - | - | ui_scroll_list:1 ui_manager:1 game_object_manager:1 game_object:1 | - | - | 0 | - | - | -
+ro-no ro:align da:- | setPos__12ObjectRecordP5Vec3f | 800F13B0 | 0x48 | - | - | ui_scroll_list:1 ldb_reader:1 ui_manager:1 game_object_manager:1 | - | - | 0 | - | - | -
+no | setDir__12ObjectRecordP5Vec3f | 800F13F8 | 0x48 | - | - | ldb_reader:1 | - | - | 0 | - | - | -
+ro-no ro:align da:- | setUp__12ObjectRecordP5Vec3f | 800F1440 | 0x48 | - | - | ldb_reader:1 | - | - | 0 | - | - | -
+no | getOrientation__12ObjectRecordP5Vec3fT1 | 800F1488 | 0x38 | - | - | ui_manager:1 game_object_manager:1 game_object:1 | - | - | 0 | - | - | -
+ro-no ro:align da:- | setOrientation__12ObjectRecordP5Vec3fT1 | 800F14C0 | 0x7C | - | - | ui_scroll_list:1 ldb_reader:1 ui_manager:1 game_object_manager:1 | - | - | 0 | - | - | -
 no | func_800F153C | 800F153C | 0xC | - | - | - | - | - | 0 | - | - | -
 no | func_800F1548 | 800F1548 | 0x5C | - | - | - | - | - | 0 | - | - | -
 no | isCoinDropped__12ObjectRecord | 800F15A4 | 0xC | - | - | - | - | - | 0 | - | - | -
 ro-no ro:align da:- | setCoinDropped__12ObjectRecordl | 800F15B0 | 0x28 | - | - | - | - | - | 0 | - | - | -
-no | hasCoin__12ObjectRecord | 800F15D8 | 0xC | - | - | tu_BA020:1 | - | - | 0 | - | - | -
-no | setCoin__12ObjectRecordl | 800F15E4 | 0x5C | - | - | tu_8BA90:1 | - | - | 0 | - | - | -
-ro-no ro:align da:- | getValueCount__12ObjectRecord | 800F1640 | 0x54 | - | - | tu_BFF50:1 | - | tu_BFF50 | 0 | - | - | -
-no | allocValues__12ObjectRecordUc | 800F1694 | 0x5C | - | - | tu_8BA90:2 | - | _op_vdel _op_vnew | 0 | - | - | -
-ro-no ro:align da:- | getGroupDefCount__12ObjectRecord | 800F16F0 | 0x54 | - | - | tu_BFF50:1 | - | tu_BFF50 | 0 | - | - | -
-no | allocGroupDefs__12ObjectRecordUc | 800F1744 | 0xE8 | - | - | tu_8BA90:1 | _._8GroupDef __8GroupDef | _op_vdel _op_vnew | 0 | - | - | -
-no | getSphereCount__12ObjectRecord | 800F182C | 0x54 | - | - | tu_BFF50:1 | - | tu_BFF50 | 0 | - | - | -
-ro-no ro:align da:- | allocSpheres__12ObjectRecordUc | 800F1880 | 0xE8 | - | - | tu_8BA90:1 | - | _op_vdel _op_vnew tu_DB7E0 | 0 | - | - | -
-no | getItemCount__12ObjectRecord | 800F1968 | 0x54 | - | - | tu_BFF50:1 | - | tu_BFF50 | 0 | - | - | -
-no | allocItems__12ObjectRecordUc | 800F19BC | 0xE8 | - | - | tu_8BA90:1 | - | _op_vdel _op_vnew tu_D9920 | 0 | - | - | -
-no | func_800F1AA4 | 800F1AA4 | 0x1C | - | - | tu_8BA90:1 | - | tu_DD50 | 0 | - | - | -
-ro-no ro:align da:- | func_800F1AC0 | 800F1AC0 | 0x8 | - | - | tu_102110:1 tu_8BA90:1 | - | - | 0 | - | - | -
-no | setVariantOnce__12ObjectRecordUc | 800F1AC8 | 0x28 | - | - | tu_8BA90:1 tu_BA380:1 | - | - | 0 | - | - | -
-ro-no ro:align da:- | setName__12ObjectRecordPCc | 800F1AF0 | 0x1C | - | - | tu_102110:1 tu_8BA90:1 | - | libc | 0 | - | - | -
+no | hasCoin__12ObjectRecord | 800F15D8 | 0xC | - | - | object_record_list:1 | - | - | 0 | - | - | -
+no | setCoin__12ObjectRecordl | 800F15E4 | 0x5C | - | - | ldb_reader:1 | - | - | 0 | - | - | -
+ro-no ro:align da:- | getValueCount__12ObjectRecord | 800F1640 | 0x54 | - | - | game_object:1 | - | game_object | 0 | - | - | -
+no | allocValues__12ObjectRecordUc | 800F1694 | 0x5C | - | - | ldb_reader:2 | - | _op_vdel _op_vnew | 0 | - | - | -
+ro-no ro:align da:- | getGroupDefCount__12ObjectRecord | 800F16F0 | 0x54 | - | - | game_object:1 | - | game_object | 0 | - | - | -
+no | allocGroupDefs__12ObjectRecordUc | 800F1744 | 0xE8 | - | - | ldb_reader:1 | _._8GroupDef __8GroupDef | _op_vdel _op_vnew | 0 | - | - | -
+no | getSphereCount__12ObjectRecord | 800F182C | 0x54 | - | - | game_object:1 | - | game_object | 0 | - | - | -
+ro-no ro:align da:- | allocSpheres__12ObjectRecordUc | 800F1880 | 0xE8 | - | - | ldb_reader:1 | - | _op_vdel _op_vnew region | 0 | - | - | -
+no | getItemCount__12ObjectRecord | 800F1968 | 0x54 | - | - | game_object:1 | - | game_object | 0 | - | - | -
+no | allocItems__12ObjectRecordUc | 800F19BC | 0xE8 | - | - | ldb_reader:1 | - | _op_vdel _op_vnew path | 0 | - | - | -
+no | func_800F1AA4 | 800F1AA4 | 0x1C | - | - | ldb_reader:1 | - | name_utils | 0 | - | - | -
+ro-no ro:align da:- | func_800F1AC0 | 800F1AC0 | 0x8 | - | - | ui_scroll_list:1 ldb_reader:1 | - | - | 0 | - | - | -
+no | setVariantOnce__12ObjectRecordUc | 800F1AC8 | 0x28 | - | - | ldb_reader:1 game_object_manager:1 | - | - | 0 | - | - | -
+ro-no ro:align da:- | setName__12ObjectRecordPCc | 800F1AF0 | 0x1C | - | - | ui_scroll_list:1 ldb_reader:1 | - | libc | 0 | - | - | -
 no | setValue__12ObjectRecordlSc | 800F1B0C | 0x1C | - | - | - | - | - | 0 | - | - | -
 no | getValue__12ObjectRecordl | 800F1B28 | 0x18 | - | - | - | - | - | 0 | - | - | -
 ro-no ro:align da:- | func_800F1B40 | 800F1B40 | 0x14 | - | - | - | - | - | 0 | - | - | -
-no | _._12ObjectRecord | 800F1B54 | 0x24 | - | - | tu_BA020:2 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
-no | __12ObjectRecord | 800F1B78 | 0xC4 | - | - | tu_BA020:1 | - | - | 1 | - | - | -
+no | _._12ObjectRecord | 800F1B54 | 0x24 | - | - | object_record_list:2 | - | heap_pool_global | 0 | - | - | 29: sfx_voice sfx_set sfx_handle track_obj level_record demo_recording
+no | __12ObjectRecord | 800F1B78 | 0xC4 | - | - | object_record_list:1 | - | - | 1 | - | - | -

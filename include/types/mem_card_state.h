@@ -12,7 +12,7 @@ class UiCommandRegistry;
 class TextRenderer;
 class ObjectNameTable;
 
-// Game state 7 (tu_8A2A0): the Controller Pak check at start-up ("MEMCARD.LDB"; screens "LIC0",
+// Game state 7 (memcard_state): the Controller Pak check at start-up ("MEMCARD.LDB"; screens "LIC0",
 // "NC00" no controller, "MCB0").
 class MemCardState : public GameState {
   public:

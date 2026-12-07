@@ -1,7 +1,7 @@
 #ifndef GAME_OBJECT_H
 #define GAME_OBJECT_H
 
-// tu_BFF50 emits the vtable and the inline members (#pragma implementation); other TUs inline
+// game_object emits the vtable and the inline members (#pragma implementation); other TUs inline
 // the accessors and call the rest.
 #pragma interface
 
@@ -30,7 +30,7 @@ struct ObjectRecord_Props;
 #define GAMEOBJ_NO_Z 0x40          // collides without the depth test (testCollision)
 #define GAMEOBJ_LISTED 0x80        // in the moving-object list (gCollisionManager)
 #define GAMEOBJ_100 0x100
-#define GAMEOBJ_200 0x200          // its sounds keep their volume (tu_4C630)
+#define GAMEOBJ_200 0x200          // its sounds keep their volume (sfx_voice)
 #define GAMEOBJ_400 0x400
 #define GAMEOBJ_COIN 0x800         // drops a coin ("GIcoin") once (dropCoin)
 #define GAMEOBJ_COIN_DROPPED 0x1000
@@ -39,12 +39,12 @@ struct ObjectRecord_Props;
 #define GAMEOBJ_10000 0x10000
 #define GAMEOBJ_20000 0x20000
 
-// tu_BFF50: the game object nearly all of seg2 works with (paperboy-n64's game objects): a
+// game_object: the game object nearly all of seg2 works with (paperboy-n64's game objects): a
 // world entity that shows a world object (`obj`, WorldObject) made from an object
 // description (`desc`), with effects (`effects`), collision spheres, named data blocks and a
-// sound handle (`sounds`). The object list (tu_B8300) builds them from its records; children
+// sound handle (`sounds`). The object list (object_record) builds them from its records; children
 // (`children`) follow their parent's position and orientation. Every kind of game object
-// (tu_C2F00, tu_CA860, the tu_CFE20.. effect objects, seg3's) derives from it.
+// (scripted_object, player, the collectable.. effect objects, seg3's) derives from it.
 class GameObject : public DispatchEntity {
   public:
     /* 0x38 */ CollisionGridLink link;
@@ -63,7 +63,7 @@ class GameObject : public DispatchEntity {
     /* 0x7C */ GroupDef* blobs;      // named data blocks
     /* 0x80 */ s32* values;
     /* 0x84 */ GameObject** children;  // follow this object (followParent)
-    /* 0x88 */ GameObject* next;   // the next instance of its description (tu_B8300)
+    /* 0x88 */ GameObject* next;   // the next instance of its description (object_record)
     /* 0x8C */ GameObject* parent;
     /* 0x90 */ u32 numChildren;
     /* 0x94 */ u32 flags;                // GAMEOBJ_*
@@ -79,7 +79,7 @@ class GameObject : public DispatchEntity {
     GameObject();
 
     // Slots 22-56, after MessageEntity's vfunc20 and destructor; the inline ones are in-class,
-    // the others are defined in tu_BFF50.
+    // the others are defined in game_object.
     virtual void openSounds();                     // opens the sound bank
     virtual void setWorldObject(WorldObject* obj);    // sets the world object
     virtual void release();                     // releases everything

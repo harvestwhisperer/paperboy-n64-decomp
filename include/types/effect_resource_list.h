@@ -16,7 +16,7 @@ struct EffectResourceList_Entry {
 };
 SIZE_ASSERT(EffectResourceList_Entry, 0x10);
 
-// tu_E47D0: a list of resource slots shared by the effects (six of them in EffectResources). The
+// effect_resource_list: a list of resource slots shared by the effects (six of them in EffectResources). The
 // first `active` entries are in use, ordered by their effects' priority; claimSlot hands a
 // slot to an effect (stopping the effect that held it).
 class EffectResourceList {

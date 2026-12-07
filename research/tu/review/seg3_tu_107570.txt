@@ -1,16 +1,16 @@
-# src/seg3/tu_107570  us rom 107570-1077AC  vram 8013F240-8013F47C  12 functions
+# src/seg3/ui_vertical_slider  us rom 107570-1077AC  vram 8013F240-8013F47C  12 functions
 # rodata: 2 labels 8012C530-8012C7A0
-# table _vt.16UiVerticalSlider (tu_107570, 76 ptrs): _._16UiVerticalSlider release__16UiVerticalSlider advance__16UiVerticalSliderl render__16UiVerticalSlider reset__16UiVerticalSlider focusIn__16UiVerticalSlider focusOut__16UiVerticalSlider pressUp__16UiVerticalSlider releaseUp__16UiVerticalSlider pressDown__16UiVerticalSlider releaseDown__16UiVerticalSlider  + elsewhere tu_AFA30:2 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19 tu_FE010:9
+# table _vt.16UiVerticalSlider (ui_vertical_slider, 76 ptrs): _._16UiVerticalSlider release__16UiVerticalSlider advance__16UiVerticalSliderl render__16UiVerticalSlider reset__16UiVerticalSlider focusIn__16UiVerticalSlider focusOut__16UiVerticalSlider pressUp__16UiVerticalSlider releaseUp__16UiVerticalSlider pressDown__16UiVerticalSlider releaseDown__16UiVerticalSlider  + elsewhere ui_element:2 game_object:19 scripted_object:16 gol_world_entity:19 menu_slider:9
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | focusOut__16UiVerticalSlider | 8013F240 | 0x4C | - | - | tbl:_vt.16UiVerticalSlider | - | tu_9FDA0 tu_AFA30 | 0 | -; shared 1 | - | -
-no | focusIn__16UiVerticalSlider | 8013F28C | 0x4C | - | - | tbl:_vt.16UiVerticalSlider | - | tu_9FDA0 tu_AFA30 tu_FE010 | 0 | -; shared 1 | - | 1: tu_FF430
-no | releaseUp__16UiVerticalSlider | 8013F2D8 | 0x5C | - | - | tbl:_vt.16UiVerticalSlider | - | tu_9FDA0 tu_AFA30 tu_FE010 | 0 | -; shared 1 | - | -
-no | pressUp__16UiVerticalSlider | 8013F334 | 0x10 | - | - | tbl:_vt.16UiVerticalSlider | - | - | 0 | - | - | 1: tu_FF430
-no | render__16UiVerticalSlider | 8013F344 | 0x20 | - | - | tbl:_vt.16UiVerticalSlider | - | tu_FE010 | 0 | - | - | -
-no | releaseDown__16UiVerticalSlider | 8013F364 | 0x5C | - | - | tbl:_vt.16UiVerticalSlider | - | tu_9FDA0 tu_AFA30 tu_FE010 | 0 | -; shared 1 | - | -
-ro-no ro:shared _vt.16UiVerticalSlider da:- | pressDown__16UiVerticalSlider | 8013F3C0 | 0x10 | - | - | tbl:_vt.16UiVerticalSlider | - | - | 0 | - | - | 1: tu_FF430
-ro-no ro:shared _vt.16UiVerticalSlider da:- | _._16UiVerticalSlider | 8013F3D0 | 0x24 | - | - | tbl:_vt.16UiVerticalSlider | - | tu_FE010 | 1 | - | - | -
-no | __16UiVerticalSlider | 8013F3F4 | 0x34 | - | - | tu_A2C70:1 | - | tu_FE010 | 1 | - | - | -
-no | release__16UiVerticalSlider | 8013F428 | 0x1C | - | - | tbl:_vt.16UiVerticalSlider | - | tu_FE010 | 0 | - | - | 1: tu_FF430
-no | advance__16UiVerticalSliderl | 8013F444 | 0x1C | - | - | tbl:_vt.16UiVerticalSlider | - | tu_FE010 | 0 | - | - | -
-ro-no ro:shared _vt.16UiVerticalSlider da:- | reset__16UiVerticalSlider | 8013F460 | 0x1C | - | - | tbl:_vt.16UiVerticalSlider | - | tu_FE010 | 0 | - | - | 1: tu_FF430
+START | focusOut__16UiVerticalSlider | 8013F240 | 0x4C | - | - | tbl:_vt.16UiVerticalSlider | - | ui_commands ui_element | 0 | -; shared 1 | - | -
+no | focusIn__16UiVerticalSlider | 8013F28C | 0x4C | - | - | tbl:_vt.16UiVerticalSlider | - | ui_commands ui_element menu_slider | 0 | -; shared 1 | - | 1: sound_menu_slider
+no | releaseUp__16UiVerticalSlider | 8013F2D8 | 0x5C | - | - | tbl:_vt.16UiVerticalSlider | - | ui_commands ui_element menu_slider | 0 | -; shared 1 | - | -
+no | pressUp__16UiVerticalSlider | 8013F334 | 0x10 | - | - | tbl:_vt.16UiVerticalSlider | - | - | 0 | - | - | 1: sound_menu_slider
+no | render__16UiVerticalSlider | 8013F344 | 0x20 | - | - | tbl:_vt.16UiVerticalSlider | - | menu_slider | 0 | - | - | -
+no | releaseDown__16UiVerticalSlider | 8013F364 | 0x5C | - | - | tbl:_vt.16UiVerticalSlider | - | ui_commands ui_element menu_slider | 0 | -; shared 1 | - | -
+ro-no ro:shared _vt.16UiVerticalSlider da:- | pressDown__16UiVerticalSlider | 8013F3C0 | 0x10 | - | - | tbl:_vt.16UiVerticalSlider | - | - | 0 | - | - | 1: sound_menu_slider
+ro-no ro:shared _vt.16UiVerticalSlider da:- | _._16UiVerticalSlider | 8013F3D0 | 0x24 | - | - | tbl:_vt.16UiVerticalSlider | - | menu_slider | 1 | - | - | -
+no | __16UiVerticalSlider | 8013F3F4 | 0x34 | - | - | ui_manager:1 | - | menu_slider | 1 | - | - | -
+no | release__16UiVerticalSlider | 8013F428 | 0x1C | - | - | tbl:_vt.16UiVerticalSlider | - | menu_slider | 0 | - | - | 1: sound_menu_slider
+no | advance__16UiVerticalSliderl | 8013F444 | 0x1C | - | - | tbl:_vt.16UiVerticalSlider | - | menu_slider | 0 | - | - | -
+ro-no ro:shared _vt.16UiVerticalSlider da:- | reset__16UiVerticalSlider | 8013F460 | 0x1C | - | - | tbl:_vt.16UiVerticalSlider | - | menu_slider | 0 | - | - | 1: sound_menu_slider

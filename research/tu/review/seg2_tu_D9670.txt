@@ -1,12 +1,12 @@
-# src/seg2/tu_D9670  us rom D9670-D980C  vram 80111290-8011142C  10 functions
+# src/seg2/collision_grid_link  us rom D9670-D980C  vram 80111290-8011142C  10 functions
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | getHighBand__17CollisionGridLink | 80111290 | 0xC | - | - | tu_B4920:2 | - | - | 0 | - | - | 9: tu_108960 tu_17910 tu_23450 tu_41CE0 tu_43650 tu_90C10
-no | setHighBand__17CollisionGridLinkl | 8011129C | 0x30 | - | - | tu_B4920:3 | - | - | 0 | - | - | -
-no | getLowBand__17CollisionGridLink | 801112CC | 0xC | - | - | tu_B4920:2 | - | - | 0 | - | - | 17: player tu_108960 tu_10B520 tu_16970 tu_17440 tu_17910
-no | setLowBand__17CollisionGridLinkl | 801112D8 | 0x64 | - | - | tu_B4920:3 | - | - | 0 | - | - | -
-no | reset__17CollisionGridLink | 8011133C | 0x2C | - | - | tu_B4920:1 | - | - | 0 | - | - | -
-no | _._17CollisionGridLink | 80111368 | 0x44 | - | - | tu_BFF50:1 | - | tu_4BF70 | 0 | - | - | -
-no | __17CollisionGridLink | 801113AC | 0x40 | - | - | tu_BFF50:1 | - | - | 0 | - | - | -
-no | clear__17CollisionGridNode | 801113EC | 0xC | - | - | - | - | - | 0 | - | - | 2: tu_4C370 tu_E99D0
-no | _._17CollisionGridNode | 801113F8 | 0x24 | - | - | - | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
-no | __17CollisionGridNode | 8011141C | 0x10 | - | - | - | - | - | 0 | - | - | 2: tu_E99D0 tu_FC500
+START | getHighBand__17CollisionGridLink | 80111290 | 0xC | - | - | collision_grid:2 | - | - | 0 | - | - | 9: movie_event gol_font_table gol_model_base input_device string_hash_table track_obj_manager
+no | setHighBand__17CollisionGridLinkl | 8011129C | 0x30 | - | - | collision_grid:3 | - | - | 0 | - | - | -
+no | getLowBand__17CollisionGridLink | 801112CC | 0xC | - | - | collision_grid:2 | - | - | 0 | - | - | 17: player movie_event world gol_surface gol_draw_state gol_font_table
+no | setLowBand__17CollisionGridLinkl | 801112D8 | 0x64 | - | - | collision_grid:3 | - | - | 0 | - | - | -
+no | reset__17CollisionGridLink | 8011133C | 0x2C | - | - | collision_grid:1 | - | - | 0 | - | - | -
+no | _._17CollisionGridLink | 80111368 | 0x44 | - | - | game_object:1 | - | heap_pool_global | 0 | - | - | -
+no | __17CollisionGridLink | 801113AC | 0x40 | - | - | game_object:1 | - | - | 0 | - | - | -
+no | clear__17CollisionGridNode | 801113EC | 0xC | - | - | - | - | - | 0 | - | - | 2: music_player material_key
+no | _._17CollisionGridNode | 801113F8 | 0x24 | - | - | - | - | heap_pool_global | 0 | - | - | 29: sfx_voice sfx_set sfx_handle track_obj level_record demo_recording
+no | __17CollisionGridNode | 8011141C | 0x10 | - | - | - | - | - | 0 | - | - | 2: material_key screen_fade_pool

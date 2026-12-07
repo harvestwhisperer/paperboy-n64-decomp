@@ -12,7 +12,7 @@ class MoviePlacementEvent;
 class MovieAmbientEvent;
 class MovieLightEvent;
 
-// A movie event (tu_108960): a named span of a movie's time line, read from a `.cdb` file and
+// A movie event (movie_event): a named span of a movie's time line, read from a `.cdb` file and
 // started and stopped by the movie (Movie) as its time passes `start` and `end`.
 // While it runs it is on the movie's list of active events (`prev`/`next`). Subclasses:
 // cameras (MovieCameraEvent), models (MovieModelEvent), MoviePlacementEvent, ambient colours (MovieAmbientEvent)

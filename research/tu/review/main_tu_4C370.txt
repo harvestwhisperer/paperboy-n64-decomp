@@ -1,14 +1,14 @@
-# src/main/tu_4C370  us rom 4C370-4C62C  vram 8004B770-8004BA2C  10 functions
+# src/main/music_player  us rom 4C370-4C62C  vram 8004B770-8004BA2C  10 functions
 # rodata: 2 labels 80005440-80005450
 # data: 1 labels 80076D20-80076D30
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | applyTempo__11MusicPlayer | 8004B770 | 0xD8 | - | - | tu_4C060:1 | - | - | 0 | - | - | -
-no | MusicPlayer_ClearTempoFlag | 8004B848 | 0x30 | - | - | tu_8EB0:1 tu_A2C70:1 tu_CA860:1 | - | - | 0 | - | - | -
-no | MusicPlayer_SetTempoFlag | 8004B878 | 0x20 | - | - | tu_8EB0:1 tu_A2C70:2 tu_CA860:2 | - | - | 0 | - | - | -
-no | setVolume__11MusicPlayerUc | 8004B898 | 0x4C | - | play__11MusicPlayerll | tu_85BC0:2 tu_967F0:1 tu_9FDA0:1 | - | - | 1 | - | - | -
-no | stop__11MusicPlayer | 8004B8E4 | 0x44 | - | - | tu_103CB0:1 tu_88A80:1 tu_8A2A0:1 | - | - | 0 | - | - | -
-no | play__11MusicPlayerll | 8004B928 | 0xA4 | - | - | tu_103CB0:1 tu_85BC0:2 tu_88A80:2 tu_9FDA0:3 tu_A2C70:1 tu_CA860:1 tu_FF910:1 | setVolume__11MusicPlayerUc | libc tu_9E10 | 1: GAMEDATA | -; shared 3 | - | -
-no | reset__11MusicPlayer | 8004B9CC | 0xC | - | - | tu_4C060:1 | - | - | 0 | - | - | 2: tu_D9670 tu_E99D0
-no | activate__11MusicPlayer | 8004B9D8 | 0xC | - | - | tu_4C060:1 | - | - | 0 | - | - | 5: tu_462D0 tu_4D0D0 tu_4E3C0 tu_4E790 tu_885D0
-no | _._11MusicPlayer | 8004B9E4 | 0x2C | - | - | tu_4C060:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
-open ro:- da:- | __11MusicPlayer | 8004BA10 | 0x1C | - | - | tu_4C060:1 | - | - | 0 | -; shared 1 | - | -
+START | applyTempo__11MusicPlayer | 8004B770 | 0xD8 | - | - | sound_front_end:1 | - | - | 0 | - | - | -
+no | MusicPlayer_ClearTempoFlag | 8004B848 | 0x30 | - | - | game_sub_context:1 ui_manager:1 player:1 | - | - | 0 | - | - | -
+no | MusicPlayer_SetTempoFlag | 8004B878 | 0x20 | - | - | game_sub_context:1 ui_manager:2 player:2 | - | - | 0 | - | - | -
+no | setVolume__11MusicPlayerUc | 8004B898 | 0x4C | - | play__11MusicPlayerll | game_session_frame:2 game_settings:1 ui_commands:1 | - | - | 1 | - | - | -
+no | stop__11MusicPlayer | 8004B8E4 | 0x44 | - | - | ui_title_screen:1 cinema_state:1 memcard_state:1 | - | - | 0 | - | - | -
+no | play__11MusicPlayerll | 8004B928 | 0xA4 | - | - | ui_title_screen:1 game_session_frame:2 cinema_state:2 ui_commands:3 ui_manager:1 player:1 level_sign:1 | setVolume__11MusicPlayerUc | libc game_music | 1: GAMEDATA | -; shared 3 | - | -
+no | reset__11MusicPlayer | 8004B9CC | 0xC | - | - | sound_front_end:1 | - | - | 0 | - | - | 2: collision_grid_link material_key
+no | activate__11MusicPlayer | 8004B9D8 | 0xC | - | - | sound_front_end:1 | - | - | 0 | - | - | 5: save_file_system sfx_set_table sfx_bank_list sfx_registry game_state
+no | _._11MusicPlayer | 8004B9E4 | 0x2C | - | - | sound_front_end:1 | - | heap_pool_global | 0 | -; shared 1 | - | -
+open ro:- da:- | __11MusicPlayer | 8004BA10 | 0x1C | - | - | sound_front_end:1 | - | - | 0 | -; shared 1 | - | -

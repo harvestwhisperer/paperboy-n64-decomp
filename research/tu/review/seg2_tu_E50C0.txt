@@ -1,19 +1,19 @@
-# src/seg2/tu_E50C0  us rom E50C0-E5924  vram 8011CCE0-8011D544  15 functions
+# src/seg2/trail_effect  us rom E50C0-E5924  vram 8011CCE0-8011D544  15 functions
 # rodata: 13 labels 800BCA60-800BCB00
-# table _vt.11TrailEffect (tu_E50C0, 12 ptrs): release__11TrailEffect update__11TrailEffectl draw__11TrailEffect _._11TrailEffect setup__11TrailEffectlP10GameObjectP12EffectRecord enable__11TrailEffect disable__11TrailEffect activate__11TrailEffect deactivate__11TrailEffect takeResource__11TrailEffectP12Unk_800CAA20 releaseResource__11TrailEffect  + elsewhere tu_DBDA0:1
+# table _vt.11TrailEffect (trail_effect, 12 ptrs): release__11TrailEffect update__11TrailEffectl draw__11TrailEffect _._11TrailEffect setup__11TrailEffectlP10GameObjectP12EffectRecord enable__11TrailEffect disable__11TrailEffect activate__11TrailEffect deactivate__11TrailEffect takeResource__11TrailEffectP12Unk_800CAA20 releaseResource__11TrailEffect  + elsewhere visual:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | setup__11TrailEffectlP10GameObjectP12EffectRecord | 8011CCE0 | 0x15C | - | - | tbl:_vt.11TrailEffect | - | _op_vnew tu_E1460 | 2 | -; shared 1 | - | -
-no | draw__11TrailEffect | 8011CE3C | 0x3F8 | - | - | tbl:_vt.11TrailEffect | - | sinf sqrtf tu_C2F00 tu_E0240 tu_E1460 tu_E2C0 | 3 | -; shared 3 | - | -
+START | setup__11TrailEffectlP10GameObjectP12EffectRecord | 8011CCE0 | 0x15C | - | - | tbl:_vt.11TrailEffect | - | _op_vnew effect | 2 | -; shared 1 | - | -
+no | draw__11TrailEffect | 8011CE3C | 0x3F8 | - | - | tbl:_vt.11TrailEffect | - | sinf sqrtf scripted_object trail effect math | 3 | -; shared 3 | - | -
 no | refillJitter__11TrailEffect | 8011D234 | 0xA4 | - | - | - | - | - | 2 | -; shared 2 | - | -
 no | nextJitter__11TrailEffect | 8011D2D8 | 0x88 | - | - | - | - | - | 2 | -; shared 2 | - | -
-ro-no ro:shared _vt.11TrailEffect da:- | releaseResource__11TrailEffect | 8011D360 | 0x1C | - | - | tbl:_vt.11TrailEffect | - | tu_E1460 | 0 | - | - | 6: tu_E16D0 tu_E1CC0 tu_E2430 tu_E27E0 tu_E3240 tu_E4F80
-no | takeResource__11TrailEffectP12Unk_800CAA20 | 8011D37C | 0x5C | - | - | tbl:_vt.11TrailEffect | - | tu_E0240 tu_E1460 | 3 | - | - | -
-no | deactivate__11TrailEffect | 8011D3D8 | 0x1C | - | - | tbl:_vt.11TrailEffect | - | tu_E1460 | 0 | - | - | 6: tu_E16D0 tu_E1CC0 tu_E2430 tu_E27E0 tu_E3240 tu_E4F80
-no | activate__11TrailEffect | 8011D3F4 | 0x1C | - | - | tbl:_vt.11TrailEffect | - | tu_E1460 | 0 | - | - | 6: tu_E16D0 tu_E1CC0 tu_E2430 tu_E27E0 tu_E3240 tu_E4F80
+ro-no ro:shared _vt.11TrailEffect da:- | releaseResource__11TrailEffect | 8011D360 | 0x1C | - | - | tbl:_vt.11TrailEffect | - | effect | 0 | - | - | 6: effect_type4 model_effect palette_cycle_effect particle_effect effect_type2 effect_type1
+no | takeResource__11TrailEffectP12Unk_800CAA20 | 8011D37C | 0x5C | - | - | tbl:_vt.11TrailEffect | - | trail effect | 3 | - | - | -
+no | deactivate__11TrailEffect | 8011D3D8 | 0x1C | - | - | tbl:_vt.11TrailEffect | - | effect | 0 | - | - | 6: effect_type4 model_effect palette_cycle_effect particle_effect effect_type2 effect_type1
+no | activate__11TrailEffect | 8011D3F4 | 0x1C | - | - | tbl:_vt.11TrailEffect | - | effect | 0 | - | - | 6: effect_type4 model_effect palette_cycle_effect particle_effect effect_type2 effect_type1
 ro-no ro:shared _vt.11TrailEffect da:- | func_8011D410 | 8011D410 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | update__11TrailEffectl | 8011D418 | 0x84 | - | - | tbl:_vt.11TrailEffect | - | tu_E47D0 | 0 | -; shared 1 | - | -
-no | release__11TrailEffect | 8011D49C | 0x40 | - | - | tbl:_vt.11TrailEffect | - | _op_vdel tu_E1460 | 0 | - | - | -
-no | _._11TrailEffect | 8011D4DC | 0x24 | - | - | tbl:_vt.11TrailEffect | - | tu_E1460 | 1 | - | - | -
-ro-no ro:shared _vt.11TrailEffect da:- | __11TrailEffect | 8011D500 | 0x34 | - | - | tu_E1810:2 | - | tu_E1460 | 1 | - | - | -
+no | update__11TrailEffectl | 8011D418 | 0x84 | - | - | tbl:_vt.11TrailEffect | - | effect_resource_list | 0 | -; shared 1 | - | -
+no | release__11TrailEffect | 8011D49C | 0x40 | - | - | tbl:_vt.11TrailEffect | - | _op_vdel effect | 0 | - | - | -
+no | _._11TrailEffect | 8011D4DC | 0x24 | - | - | tbl:_vt.11TrailEffect | - | effect | 1 | - | - | -
+ro-no ro:shared _vt.11TrailEffect da:- | __11TrailEffect | 8011D500 | 0x34 | - | - | effect_master:2 | - | effect | 1 | - | - | -
 no | disable__11TrailEffect | 8011D534 | 0x8 | - | - | tbl:_vt.11TrailEffect | - | - | 0 | - | - | -
 no | enable__11TrailEffect | 8011D53C | 0x8 | - | - | tbl:_vt.11TrailEffect | - | - | 0 | - | - | -

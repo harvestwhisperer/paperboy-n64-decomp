@@ -16,4 +16,4 @@ Each object is a `c` TU built from a two-line wrapper (`src/_<member>.c`: `#defi
 `#include "libgcc2.c"`), as GCC builds its members. Compiled with the game's compiler (SN 2.8.1
 `cc1n64 -O2 -G0`), every function and `__clz_tab` match the ROM word for word; each object ends in
 junk up to its 0x10 boundary (`pad/` pieces). `__builtin_new` and `__builtin_delete` are the
-game's own (its heap, in game code `tu_4BF70`), not libgcc's: the members' relocations name them.
+game's own (its heap, in game code `heap_pool_global`), not libgcc's: the members' relocations name them.

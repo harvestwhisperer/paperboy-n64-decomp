@@ -1,7 +1,7 @@
-# src/main/tu_2A4A0  us rom 2A4A0-2A4F4  vram 800298A0-800298F4  2 functions
+# src/main/gol_attached_surface  us rom 2A4A0-2A4F4  vram 800298A0-800298F4  2 functions
 # rodata: 1 labels 80002550-800025C0
-# table _vt.18GolAttachedSurface (tu_2A4A0, 13 ptrs): _._18GolAttachedSurface  + elsewhere tu_16970:12
-# table _vt.13N64TextureSet (tu_3A620, 12 ptrs): _._18GolAttachedSurface  + elsewhere tu_25690:1 tu_29290:3 tu_3A620:7
+# table _vt.18GolAttachedSurface (gol_attached_surface, 13 ptrs): _._18GolAttachedSurface  + elsewhere gol_surface:12
+# table _vt.13N64TextureSet (n64_texture_set, 12 ptrs): _._18GolAttachedSurface  + elsewhere gol_name_table:1 gol_texture_set:3 n64_texture_set:7
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | __18GolAttachedSurface | 800298A0 | 0x38 | - | - | tu_3BEB0:1 | - | tu_16970 | 1 | - | - | -
-no | _._18GolAttachedSurface | 800298D8 | 0x1C | - | - | tbl:_vt.18GolAttachedSurface tbl:_vt.13N64TextureSet | - | tu_16970 | 0 | - | - | 1: tu_29B80
+START | __18GolAttachedSurface | 800298A0 | 0x38 | - | - | n64_zbuffer:1 | - | gol_surface | 1 | - | - | -
+no | _._18GolAttachedSurface | 800298D8 | 0x1C | - | - | tbl:_vt.18GolAttachedSurface tbl:_vt.13N64TextureSet | - | gol_surface | 0 | - | - | 1: gol_texture

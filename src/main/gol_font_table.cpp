@@ -1,0 +1,178 @@
+#include "common.h"
+#include "types/gol_bin_parser.h"
+#include "types/render/gol_render_device.h"
+#pragma implementation "gol_font_table.h"
+#include "types/gol_font_table.h"
+#include "types/gol_text_parser.h"
+#include "src/main/pak_note_name.h"
+
+void GolFontTable::load(GolRenderDevice* device, const char* name, s32 useBinaryParser) {
+    u16 chars[100];
+    Bytes8 fontName;
+    ColorRGBA color;
+    ColorRGBA color2;
+    u16 count;
+
+    if (this->count != 0) {
+        this->clear();
+    }
+    this->device = device;
+    device->addFontSet(this);
+
+    GolFileParser* file;
+    if (useBinaryParser) {
+        file = new GolBinParser();
+        if (!file)
+            __assert("", NULL, 0, NULL);
+        file->setExtension(".fdb");
+    } else {
+        file = new GolFontTableTextParser();
+        if (!file)
+            __assert("", NULL, 0, NULL);
+    }
+
+    file->selectDriver(name);
+    file->expectToken(0x27);
+    if ((this->count = file->beginArray()) == 0) {
+        file->close();
+        delete file;
+        return;
+    }
+
+    this->GolNameTable::init(this->count);
+    this->allocArrays();
+    for (u32 i = 0; i < this->count; i++) {
+        u16 flags;
+        s32 token;
+
+        file->expectToken(0x27);
+        GolFontBase* font = this->getFont(i);
+        flags = 0;
+        file->nextToken();
+        strncpy((char*)fontName.b, (char*)file->stringValue, sizeof(fontName));
+        this->addName((char*)fontName.b, font);
+
+        file->expectToken(TOKEN_OPEN_BRACE);
+        color.r = 0;
+        color.g = 0;
+        color.b = 0;
+        color.a = 0xFF;
+        color2.r = 0xFF;
+        color2.g = 0xFF;
+        color2.b = 0xFF;
+        color2.a = 0xFF;
+        while ((token = file->nextToken()) != TOKEN_CLOSE_BRACE) {
+            switch (token) {
+                case 0x28:
+                    flags = (flags | 8) & ~0x10;
+                    break;
+                case 0x29:
+                    flags = (flags | 0x10) & ~8;
+                    break;
+                case 0x2A:
+                    flags |= 0x20;
+                    color.r = file->readInt();
+                    color.g = file->readInt();
+                    color.b = file->readInt();
+                    break;
+                case 0x2C:
+                    font->unk1C = file->readInt();
+                    break;
+                case 0x2B:
+                    this->readCharList(file, chars, &count);
+                    this->numChars[i] = count;
+                    this->allocCharSet(i);
+                    memcpy(this->chars[i], chars, count * sizeof(u16));
+                    this->chars[i][count] = 0;
+                    if (!this->charSets[i].attachBuffer(this->chars[i], this->numChars[i] + 1))
+                        __assert("", NULL, 0, NULL);
+                    break;
+                case 0x2D:
+                    color2.r = file->readInt();
+                    color2.g = file->readInt();
+                    color2.b = file->readInt();
+                    break;
+                default:
+                    file->parseError(0);
+                    break;
+            }
+        }
+        font->unk2C.raw = fontName;
+        font->unk28 = flags;
+        font->unk38 = color2;
+        if (flags & 0x20) {
+            font->unk34 = color;
+            font->unk28 |= 0x800;
+        }
+    }
+    file->expectToken(TOKEN_CLOSE_BRACE);
+    file->close();
+    delete file;
+    this->buildFonts();
+}
+
+void GolFontTable::readCharList(GolFileParser* file, u16* chars, u16* count) {
+    char buf[4];
+    s32 token;
+    u32 ch;
+
+    *count = 0;
+    if (file->nextToken() != TOKEN_OPEN_BRACKET) {
+        file->parseError(TOKEN_OPEN_BRACKET);
+    }
+    while ((token = file->nextToken()) != TOKEN_CLOSE_BRACKET) {
+        switch (token) {
+            case TOKEN_STRING:
+                if (strlen((char*)file->stringValue) >= 2) {
+                    file->parseError(0);
+                }
+                strncpy(buf, (char*)file->stringValue, 1);
+                ch = (u8)buf[0];
+                chars[*count] = ch;
+                break;
+            case TOKEN_INT:
+                ch = file->intValue;
+                if (ch > 0xFFFF) {
+                    file->parseError(0);
+                }
+                chars[*count] = ch;
+                break;
+            default:
+                file->parseError(0);
+                break;
+        }
+        (*count)++;
+    }
+}
+
+void GolFontTable::restore() {
+}
+
+void GolFontTable::invalidate() {
+}
+
+void GolFontTable::clear() {
+    this->count = 0;
+    if (this->device != NULL) {
+        this->device->removeFontSet(this);
+        this->device = NULL;
+    }
+    if (this->entries != NULL) {
+        this->GolNameTable::clear();
+    }
+}
+
+void GolFontTable::buildFonts() {
+    for (u32 i = 0; i < this->count; i++) {
+        this->getFont(i)->createFromTable(this->device, &this->charSets[i], this->numChars[i]);
+    }
+}
+
+GolFontTable::~GolFontTable() {
+    this->clear();
+}
+
+GolFontTable::GolFontTable() {
+    this->device = NULL;
+    this->count = 0;
+}

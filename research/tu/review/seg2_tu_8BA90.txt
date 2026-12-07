@@ -1,17 +1,17 @@
-# src/seg2/tu_8BA90  us rom 8BA90-8D9E8  vram 800C36B0-800C5608  14 functions
+# src/seg2/ldb_reader  us rom 8BA90-8D9E8  vram 800C36B0-800C5608  14 functions
 # rodata: 6 labels 800B22F8-800B26A0
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | Ldb_ReadProps | 800C36B0 | 0x704 | - | Ldb_ReadObject | - | - | libc tu_46B40 tu_AFA30 tu_B8300 | 1 | - | - | -
+START | Ldb_ReadProps | 800C36B0 | 0x704 | - | Ldb_ReadObject | - | - | libc gol_file_parser ui_element object_record | 1 | - | - | -
 no | Ldb_ReadPropsName | 800C3DB4 | 0x7C | - | Ldb_ReadObject | - | - | libc | 1 | - | - | -
-open+ ro:ok da:- | Ldb_ReadPropsColor | 800C3E30 | 0x94 | - | Ldb_ReadObject | - | - | tu_46B40 tu_AFA30 | 1 | - | - | -
-no | Ldb_ReadPropsHidden | 800C3EC4 | 0x64 | - | Ldb_ReadObject | - | - | tu_46B40 tu_AFA30 | 1 | - | - | -
-no | Ldb_ReadPaths | 800C3F28 | 0x330 | - | Ldb_ReadObject | - | - | tu_46B40 tu_932C0 tu_B8300 tu_D9920 | 0 | - | - | -
-no | Ldb_ReadSpheres | 800C4258 | 0x19C | - | Ldb_ReadObject | - | - | tu_46B40 tu_932C0 tu_B8300 tu_DB7E0 | 0 | - | - | -
-no | Ldb_ReadDataBlocks | 800C43F4 | 0x1CC | - | Ldb_ReadObject | - | - | tu_46B40 tu_932C0 tu_B8300 tu_DD50 | 0 | - | - | -
-open+ ro:ok da:- | Ldb_ReadObject | 800C45C0 | 0x654 | - | Ldb_Read | - | Ldb_ReadProps Ldb_ReadPropsName Ldb_ReadPropsColor Ldb_ReadPropsHidden Ldb_ReadPaths Ldb_ReadSpheres Ldb_ReadDataBlocks | tu_46B40 tu_932C0 tu_B8300 tu_BA020 tu_BCAA0 tu_BCFA0 tu_DD50 | 1 | -; shared 1 | - | -
-no | Ldb_ReadCommand | 800C4C14 | 0x118 | - | Ldb_Read | - | - | tu_46B40 tu_9FDA0 | 0 | -; shared 1 | - | -
-no | Ldb_Read | 800C4D2C | 0x4D4 | - | - | tu_94AA0:1 tu_96EA0:1 tu_98090:2 | Ldb_ReadObject Ldb_ReadCommand | libc tu_40D10 tu_46B40 tu_92FD0 tu_BCFA0 | 1 | -; shared 3 | - | -
-open ro:- da:- | Ldb_ReadColors | 800C5200 | 0xE8 | - | - | - | - | libc tu_46B40 | 0 | -; shared 1 | - | -
-no | Ldb_ReadPlacement | 800C52E8 | 0xF4 | - | - | - | - | tu_46B40 | 0 | - | - | -
-no | Ldb_ReadItems | 800C53DC | 0x118 | - | - | - | - | tu_46B40 tu_932C0 tu_B8300 | 0 | - | - | -
-no | Ldb_SkipRecords | 800C54F4 | 0x114 | - | - | - | - | tu_46B40 | 0 | - | - | -
+open+ ro:ok da:- | Ldb_ReadPropsColor | 800C3E30 | 0x94 | - | Ldb_ReadObject | - | - | gol_file_parser ui_element | 1 | - | - | -
+no | Ldb_ReadPropsHidden | 800C3EC4 | 0x64 | - | Ldb_ReadObject | - | - | gol_file_parser ui_element | 1 | - | - | -
+no | Ldb_ReadPaths | 800C3F28 | 0x330 | - | Ldb_ReadObject | - | - | gol_file_parser level_record object_record path | 0 | - | - | -
+no | Ldb_ReadSpheres | 800C4258 | 0x19C | - | Ldb_ReadObject | - | - | gol_file_parser level_record object_record region | 0 | - | - | -
+no | Ldb_ReadDataBlocks | 800C43F4 | 0x1CC | - | Ldb_ReadObject | - | - | gol_file_parser level_record object_record name_utils | 0 | - | - | -
+open+ ro:ok da:- | Ldb_ReadObject | 800C45C0 | 0x654 | - | Ldb_Read | - | Ldb_ReadProps Ldb_ReadPropsName Ldb_ReadPropsColor Ldb_ReadPropsHidden Ldb_ReadPaths Ldb_ReadSpheres Ldb_ReadDataBlocks | gol_file_parser level_record object_record object_record_list object_desc object_desc_db name_utils | 1 | -; shared 1 | - | -
+no | Ldb_ReadCommand | 800C4C14 | 0x118 | - | Ldb_Read | - | - | gol_file_parser ui_commands | 0 | -; shared 1 | - | -
+no | Ldb_Read | 800C4D2C | 0x4D4 | - | - | level_table:1 world_level_db:1 ui_level_db:2 | Ldb_ReadObject Ldb_ReadCommand | libc gol_bin_parser gol_file_parser level_db object_desc_db | 1 | -; shared 3 | - | -
+open ro:- da:- | Ldb_ReadColors | 800C5200 | 0xE8 | - | - | - | - | libc gol_file_parser | 0 | -; shared 1 | - | -
+no | Ldb_ReadPlacement | 800C52E8 | 0xF4 | - | - | - | - | gol_file_parser | 0 | - | - | -
+no | Ldb_ReadItems | 800C53DC | 0x118 | - | - | - | - | gol_file_parser level_record object_record | 0 | - | - | -
+no | Ldb_SkipRecords | 800C54F4 | 0x114 | - | - | - | - | gol_file_parser | 0 | - | - | -

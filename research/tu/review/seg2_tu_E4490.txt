@@ -1,4 +1,4 @@
-# src/seg2/tu_E4490  us rom E4490-E44F8  vram 8011C0B0-8011C118  2 functions
+# src/seg2/model_effect_record  us rom E4490-E44F8  vram 8011C0B0-8011C118  2 functions
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | _._17ModelEffectRecord | 8011C0B0 | 0x1C | - | - | - | - | tu_E3380 | 0 | - | - | 6: tu_E33D0 tu_E4500 tu_E4560 tu_E4630 tu_E4710
-no | __17ModelEffectRecord | 8011C0CC | 0x4C | - | - | tu_E3450:1 | - | tu_E3380 | 0 | - | - | -
+START | _._17ModelEffectRecord | 8011C0B0 | 0x1C | - | - | - | - | effect_record | 0 | - | - | 6: effect_type4_record palette_cycle_record particle_effect_record effect_type_records trail_effect_record
+no | __17ModelEffectRecord | 8011C0CC | 0x4C | - | - | effect_database:1 | - | effect_record | 0 | - | - | -

@@ -1,7 +1,7 @@
 #ifndef BILLBOARD_OBJECT_H
 #define BILLBOARD_OBJECT_H
 
-// tu_BD780 holds the vtable (an INCLUDE_RODATA until its atlas name is given).
+// billboard_object holds the vtable (an INCLUDE_RODATA until its atlas name is given).
 #pragma interface
 
 #include "common.h"
@@ -9,7 +9,7 @@
 #include "types/scripted_object.h"
 
 // A script-driven round object (ScriptedObject) shown as its track object's billboard
-// (tu_BD780): it keeps its own direction and up vectors and moves the billboard with it.
+// (billboard_object): it keeps its own direction and up vectors and moves the billboard with it.
 class BillboardObject : public ScriptedObject {
   public:
     /* 0x14C */ Vec3f dir;

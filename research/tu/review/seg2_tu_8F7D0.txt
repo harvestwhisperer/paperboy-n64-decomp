@@ -1,4 +1,4 @@
-# src/seg2/tu_8F7D0  us rom 8F7D0-8FD94  vram 800C73F0-800C79B4  1 functions
+# src/seg2/udb_reader  us rom 8F7D0-8FD94  vram 800C73F0-800C79B4  1 functions
 # rodata: 3 labels 800B4550-800B4610
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | Udb_Read | 800C73F0 | 0x5C4 | - | - | tu_94AA0:1 tu_967F0:1 | - | _op_vnew tu_40D10 tu_46B40 tu_94AA0 tu_BE2F0 tu_DD50 | 3 | -; shared 6 | - | -
+START | Udb_Read | 800C73F0 | 0x5C4 | - | - | level_table:1 game_settings:1 | - | _op_vnew gol_bin_parser gol_file_parser level_table route name_utils | 3 | -; shared 6 | - | -

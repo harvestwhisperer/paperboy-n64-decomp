@@ -1,8 +1,8 @@
-# src/seg2/tu_D69F0  us rom D69F0-D6F44  vram 8010E610-8010EB64  4 functions
+# src/seg2/slide_motion  us rom D69F0-D6F44  vram 8010E610-8010EB64  4 functions
 # rodata: 6 labels 800BB7A0-800BB7F0
-# table _vt.11SlideMotion (tu_D69F0, 6 ptrs): begin__11SlideMotion update__11SlideMotionl  + elsewhere tu_D0710:4
+# table _vt.11SlideMotion (slide_motion, 6 ptrs): begin__11SlideMotion update__11SlideMotionl  + elsewhere motion_state:4
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | update__11SlideMotionl | 8010E610 | 0x494 | - | - | tbl:_vt.11SlideMotion | - | tu_B78F0 tu_BFF50 tu_C2F00 tu_E27E0 tu_E2C0 | 5 | -; shared 2 | - | -
-no | begin__11SlideMotion | 8010EAA4 | 0x54 | - | - | tbl:_vt.11SlideMotion | - | tu_B78F0 tu_C2F00 | 0 | - | - | -
-no | _._11SlideMotion | 8010EAF8 | 0x24 | - | - | - | - | tu_D0710 | 1 | - | - | -
-no | __11SlideMotion | 8010EB1C | 0x48 | - | - | tu_D5370:1 | - | tu_B78F0 tu_D0710 | 1 | - | - | -
+START | update__11SlideMotionl | 8010E610 | 0x494 | - | - | tbl:_vt.11SlideMotion | - | world_collision game_object scripted_object particle_effect math | 5 | -; shared 2 | - | -
+no | begin__11SlideMotion | 8010EAA4 | 0x54 | - | - | tbl:_vt.11SlideMotion | - | world_collision scripted_object | 0 | - | - | -
+no | _._11SlideMotion | 8010EAF8 | 0x24 | - | - | - | - | motion_state | 1 | - | - | -
+no | __11SlideMotion | 8010EB1C | 0x48 | - | - | motion_state_factory:1 | - | world_collision motion_state | 1 | - | - | -

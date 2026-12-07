@@ -8,7 +8,7 @@
 
 // One band of the collision grid: the game objects whose x range starts or ends in it, a
 // list sorted by their low x through link.nodes[parity] (CollisionGridLink). The out-of-line
-// copies of the inline members are the last functions of tu_B4920.
+// copies of the inline members are the last functions of collision_grid.
 class CollisionBand {
   public:
     /* 0x00 */ s32 index;
@@ -79,7 +79,7 @@ struct CollisionGrid_Entry {
 };
 SIZE_ASSERT(CollisionGrid_Entry, 0x38);
 
-// tu_B4920: the collision grid of the game objects (the member at 4 of CollisionManager, one
+// collision_grid: the collision grid of the game objects (the member at 4 of CollisionManager, one
 // instance at gCollisionManager): 32 bands of 64 units along y over -1024..1024, each sorted by x.
 class CollisionGrid {
   public:

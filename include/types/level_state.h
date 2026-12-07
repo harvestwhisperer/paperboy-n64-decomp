@@ -13,7 +13,7 @@ class TextRenderer;
 class ObjectNameTable;
 class Tutorial;
 
-// Game state 5 (tu_89500): a level ("MT.LDB"); runs without seg3 (vfunc1).
+// Game state 5 (level_state): a level ("MT.LDB"); runs without seg3 (vfunc1).
 class LevelState : public GameState {
   public:
     /* 0x10 */ UiManager* ui;

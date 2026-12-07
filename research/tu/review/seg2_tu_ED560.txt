@@ -1,26 +1,26 @@
-# src/seg2/tu_ED560  us rom ED560-ED9EC  vram 80125180-8012560C  24 functions
+# src/seg2/gol_billboard  us rom ED560-ED9EC  vram 80125180-8012560C  24 functions
 # rodata: 5 labels 800BD490-800BD550
-# table _vt.12N64Billboard (tu_39890, 21 ptrs): setPosition__12GolBillboardP5Vec3f testFrustum__12GolBillboardP11FrustumDataP28GolWorldEntity_FrustumResult draw__12GolBillboardP15GolRenderDevice isTranslucent__12GolBillboard clearImage__12GolBillboard  + elsewhere tu_38BD0:1 tu_EA5D0:15
-# table _vt.12GolBillboard (tu_ED560, 21 ptrs): setPosition__12GolBillboardP5Vec3f testFrustum__12GolBillboardP11FrustumDataP28GolWorldEntity_FrustumResult draw__12GolBillboardP15GolRenderDevice isTranslucent__12GolBillboard setImage__12GolBillboardP11GolMaterialfff clearImage__12GolBillboard  + elsewhere tu_EA5D0:15
+# table _vt.12N64Billboard (n64_platform, 21 ptrs): setPosition__12GolBillboardP5Vec3f testFrustum__12GolBillboardP11FrustumDataP28GolWorldEntity_FrustumResult draw__12GolBillboardP15GolRenderDevice isTranslucent__12GolBillboard clearImage__12GolBillboard  + elsewhere n64_billboard:1 gol_world_entity:15
+# table _vt.12GolBillboard (gol_billboard, 21 ptrs): setPosition__12GolBillboardP5Vec3f testFrustum__12GolBillboardP11FrustumDataP28GolWorldEntity_FrustumResult draw__12GolBillboardP15GolRenderDevice isTranslucent__12GolBillboard setImage__12GolBillboardP11GolMaterialfff clearImage__12GolBillboard  + elsewhere gol_world_entity:15
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | isTranslucent__12GolBillboard | 80125180 | 0x3C | - | - | tbl:_vt.12N64Billboard tbl:_vt.12GolBillboard | - | - | 0 | - | - | -
 no | draw__12GolBillboardP15GolRenderDevice | 801251BC | 0x30 | - | - | tbl:_vt.12N64Billboard tbl:_vt.12GolBillboard | - | - | 0 | - | - | -
-no | getCurrentMaterial__12GolBillboard | 801251EC | 0x38 | - | - | tu_38BD0:1 | - | - | 0 | - | - | -
-no | testRange__12GolBillboardP5Vec3fP28GolWorldEntity_FrustumResult | 80125224 | 0xB4 | - | - | - | - | tu_EA5D0 | 0 | - | - | -
-no | testFrustum__12GolBillboardP11FrustumDataP28GolWorldEntity_FrustumResult | 801252D8 | 0xE0 | - | - | tbl:_vt.12N64Billboard tbl:_vt.12GolBillboard | - | tu_29ED0 tu_EA5D0 | 1 | - | - | -
+no | getCurrentMaterial__12GolBillboard | 801251EC | 0x38 | - | - | n64_billboard:1 | - | - | 0 | - | - | -
+no | testRange__12GolBillboardP5Vec3fP28GolWorldEntity_FrustumResult | 80125224 | 0xB4 | - | - | - | - | gol_world_entity | 0 | - | - | -
+no | testFrustum__12GolBillboardP11FrustumDataP28GolWorldEntity_FrustumResult | 801252D8 | 0xE0 | - | - | tbl:_vt.12N64Billboard tbl:_vt.12GolBillboard | - | gdb_vertex_array gol_world_entity | 1 | - | - | -
 no | clearImage__12GolBillboard | 801253B8 | 0x14 | - | - | tbl:_vt.12N64Billboard tbl:_vt.12GolBillboard | - | - | 0 | - | - | -
-no | setAnimatedImage__12GolBillboardP21GolModelMaterialTablelfff | 801253CC | 0x68 | - | - | tu_38BD0:1 tu_3C030:1 | - | - | 0 | - | - | -
-no | setImage__12GolBillboardP11GolMaterialfff | 80125434 | 0x84 | - | - | tbl:_vt.12GolBillboard tu_38BD0:1 | - | sqrtf tu_EA5D0 | 1 | - | - | -
-no | __12GolBillboard | 801254B8 | 0x6C | - | - | tu_39890:1 tu_3C030:1 tu_90C10:1 | - | tu_EA5D0 | 3 | - | - | -
-no | getFrames__12GolBillboard | 80125524 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_10B520 tu_1AA60 tu_3F580 tu_42940 tu_46B40
+no | setAnimatedImage__12GolBillboardP21GolModelMaterialTablelfff | 801253CC | 0x68 | - | - | n64_billboard:1 n64_scene:1 | - | - | 0 | - | - | -
+no | setImage__12GolBillboardP11GolMaterialfff | 80125434 | 0x84 | - | - | tbl:_vt.12GolBillboard n64_billboard:1 | - | sqrtf gol_world_entity | 1 | - | - | -
+no | __12GolBillboard | 801254B8 | 0x6C | - | - | n64_platform:1 n64_scene:1 track_obj_manager:1 | - | gol_world_entity | 3 | - | - | -
+no | getFrames__12GolBillboard | 80125524 | 0xC | - | - | - | - | - | 0 | - | - | 5: world tiled_surface mus_sound_source input_manager gol_file_parser
 open ro:- da:- | setViewDistance__12GolBillboardf | 80125530 | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | getViewDistance__12GolBillboard | 80125538 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | clearFacing__12GolBillboard | 80125544 | 0x10 | - | - | - | - | - | 0 | - | - | -
 no | setFacing__12GolBillboardP5Vec3f | 80125554 | 0x2C | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | setPosition__12GolBillboardP5Vec3f | 80125580 | 0x1C | - | - | tbl:_vt.12N64Billboard tbl:_vt.12GolBillboard | - | tu_EA5D0 | 0 | - | - | 1: tu_EA5D0
+open ro:- da:- | setPosition__12GolBillboardP5Vec3f | 80125580 | 0x1C | - | - | tbl:_vt.12N64Billboard tbl:_vt.12GolBillboard | - | gol_world_entity | 0 | - | - | 1: gol_world_entity
 no | setHeight__12GolBillboardf | 8012559C | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | setWidth__12GolBillboardf | 801255A4 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | getOrigin__12GolBillboardP5Vec3f | 801255AC | 0x1C | - | - | - | - | tu_EA5D0 | 0 | - | - | -
+no | getOrigin__12GolBillboardP5Vec3f | 801255AC | 0x1C | - | - | - | - | gol_world_entity | 0 | - | - | -
 no | getHeight__12GolBillboard | 801255C8 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | getWidth__12GolBillboard | 801255D4 | 0xC | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | setMaterial__12GolBillboardP11GolMaterial | 801255E0 | 0x8 | - | - | - | - | - | 0 | - | - | -

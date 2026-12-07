@@ -1,7 +1,7 @@
 #ifndef UNK_80128FD8_H
 #define UNK_80128FD8_H
 
-// The vtable stays asm (INCLUDE_RODATA in tu_CA860) and the inline members are emitted there
+// The vtable stays asm (INCLUDE_RODATA in player) and the inline members are emitted there
 // (as ordinary functions while the TU is not whole): this keeps the compiler from emitting them.
 #pragma interface
 
@@ -24,7 +24,7 @@ struct Trick {
 };
 SIZE_ASSERT(Trick, 0x10);
 
-// The trick counter of a jump (the player's at 0x520; tu_D1840 uses it too): two angles that wrap at
+// The trick counter of a jump (the player's at 0x520; driving_motion uses it too): two angles that wrap at
 // pi/2, counting the quarter turns in each direction, then the best trick of gTricks those
 // counts make.
 class TrickCounter {
@@ -42,7 +42,7 @@ class TrickCounter {
     s32 award();
     void func_80107500(const char* label, s32 shown, s32 unk) asm("func_80107500");
 
-    // Inline in the original header; emitted in tu_CA860 as func_801075D4.
+    // Inline in the original header; emitted in player as func_801075D4.
     TrickCounter() {
         turns[0] = 0;
         turns[1] = 0;
@@ -70,7 +70,7 @@ class TrickCounter {
 };
 SIZE_ASSERT(TrickCounter, 0x34);
 
-// The player (paperboy-n64 `ObjDB8`): the object at gPlayer (tu_CA860; vtable _vt.6Player,
+// The player (paperboy-n64 `ObjDB8`): the object at gPlayer (player; vtable _vt.6Player,
 // constructor __6Player, destructor _._6Player; 0x554 bytes, built by makePlayer).
 // 0x154..0x190 are the held states of the control actions (PlayerInput sets them), each with a
 // bit in `actions` (0x254).

@@ -1,18 +1,18 @@
-# src/seg3/tu_FF430  us rom FF430-FF908  vram 80137100-801375D8  14 functions
+# src/seg3/sound_menu_slider  us rom FF430-FF908  vram 80137100-801375D8  14 functions
 # rodata: 10 labels 8012A780-8012AA20
-# table _vt.15SoundMenuSlider (tu_FF430, 76 ptrs): _._15SoundMenuSlider release__15SoundMenuSlider advance__15SoundMenuSliderl render__15SoundMenuSlider reset__15SoundMenuSlider focusIn__15SoundMenuSlider focusOut__15SoundMenuSlider pressRight__15SoundMenuSlider releaseRight__15SoundMenuSlider pressLeft__15SoundMenuSlider releaseLeft__15SoundMenuSlider pressUp__15SoundMenuSlider pressDown__15SoundMenuSlider  + elsewhere tu_AFA30:2 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19 tu_FE010:7
+# table _vt.15SoundMenuSlider (sound_menu_slider, 76 ptrs): _._15SoundMenuSlider release__15SoundMenuSlider advance__15SoundMenuSliderl render__15SoundMenuSlider reset__15SoundMenuSlider focusIn__15SoundMenuSlider focusOut__15SoundMenuSlider pressRight__15SoundMenuSlider releaseRight__15SoundMenuSlider pressLeft__15SoundMenuSlider releaseLeft__15SoundMenuSlider pressUp__15SoundMenuSlider pressDown__15SoundMenuSlider  + elsewhere ui_element:2 game_object:19 scripted_object:16 gol_world_entity:19 menu_slider:7
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | render__15SoundMenuSlider | 80137100 | 0x24C | - | - | tbl:_vt.15SoundMenuSlider | - | libc tu_8FDA0 tu_94390 tu_DBE20 tu_FE010 | 8: SDSE || SDRD || BACK | -; shared 2 | - | -
-no | focusOut__15SoundMenuSlider | 8013734C | 0x50 | - | - | tbl:_vt.15SoundMenuSlider | - | tu_9FDA0 tu_AFA30 | 0 | -; shared 1 | - | -
-no | focusIn__15SoundMenuSlider | 8013739C | 0x4C | - | - | tbl:_vt.15SoundMenuSlider | - | tu_9FDA0 tu_AFA30 tu_FE010 | 0 | -; shared 1 | - | 1: tu_107570
-no | releaseRight__15SoundMenuSlider | 801373E8 | 0x28 | - | - | tbl:_vt.15SoundMenuSlider | - | tu_4D370 | 0 | -; shared 1 | - | 1: tu_FF430
-ro-no ro:shared _vt.15SoundMenuSlider da:- | pressRight__15SoundMenuSlider | 80137410 | 0x10 | - | - | tbl:_vt.15SoundMenuSlider | - | - | 0 | - | - | 1: tu_107570
-ro-no ro:shared _vt.15SoundMenuSlider da:- | releaseLeft__15SoundMenuSlider | 80137420 | 0x28 | - | - | tbl:_vt.15SoundMenuSlider | - | tu_4D370 | 0 | -; shared 1 | - | 1: tu_FF430
-no | pressDown__15SoundMenuSlider | 80137448 | 0x2C | - | - | tbl:_vt.15SoundMenuSlider | - | tu_4D370 | 0 | -; shared 1 | - | 1: tu_FF430
-no | pressUp__15SoundMenuSlider | 80137474 | 0x2C | - | - | tbl:_vt.15SoundMenuSlider | - | tu_4D370 | 0 | -; shared 1 | - | 1: tu_FF430
-ro-no ro:shared _vt.15SoundMenuSlider da:- | pressLeft__15SoundMenuSlider | 801374A0 | 0x10 | - | - | tbl:_vt.15SoundMenuSlider | - | - | 0 | - | - | 1: tu_107570
-ro-no ro:shared _vt.15SoundMenuSlider da:- | _._15SoundMenuSlider | 801374B0 | 0x24 | - | - | tbl:_vt.15SoundMenuSlider | - | tu_FE010 | 1 | - | - | -
-no | __15SoundMenuSlider | 801374D4 | 0x34 | - | - | tu_A2C70:1 | - | tu_FE010 | 1 | - | - | -
-no | release__15SoundMenuSlider | 80137508 | 0x1C | - | - | tbl:_vt.15SoundMenuSlider | - | tu_FE010 | 0 | - | - | 1: tu_107570
-no | advance__15SoundMenuSliderl | 80137524 | 0x98 | - | - | tbl:_vt.15SoundMenuSlider | - | tu_9FDA0 tu_AFA30 tu_FE010 | 0 | -; shared 1 | - | -
-no | reset__15SoundMenuSlider | 801375BC | 0x1C | - | - | tbl:_vt.15SoundMenuSlider | - | tu_FE010 | 0 | - | - | 1: tu_107570
+START | render__15SoundMenuSlider | 80137100 | 0x24C | - | - | tbl:_vt.15SoundMenuSlider | - | libc track_obj object_name_table text_renderer menu_slider | 8: SDSE || SDRD || BACK | -; shared 2 | - | -
+no | focusOut__15SoundMenuSlider | 8013734C | 0x50 | - | - | tbl:_vt.15SoundMenuSlider | - | ui_commands ui_element | 0 | -; shared 1 | - | -
+no | focusIn__15SoundMenuSlider | 8013739C | 0x4C | - | - | tbl:_vt.15SoundMenuSlider | - | ui_commands ui_element menu_slider | 0 | -; shared 1 | - | 1: ui_vertical_slider
+no | releaseRight__15SoundMenuSlider | 801373E8 | 0x28 | - | - | tbl:_vt.15SoundMenuSlider | - | sfx_player | 0 | -; shared 1 | - | 1: sound_menu_slider
+ro-no ro:shared _vt.15SoundMenuSlider da:- | pressRight__15SoundMenuSlider | 80137410 | 0x10 | - | - | tbl:_vt.15SoundMenuSlider | - | - | 0 | - | - | 1: ui_vertical_slider
+ro-no ro:shared _vt.15SoundMenuSlider da:- | releaseLeft__15SoundMenuSlider | 80137420 | 0x28 | - | - | tbl:_vt.15SoundMenuSlider | - | sfx_player | 0 | -; shared 1 | - | 1: sound_menu_slider
+no | pressDown__15SoundMenuSlider | 80137448 | 0x2C | - | - | tbl:_vt.15SoundMenuSlider | - | sfx_player | 0 | -; shared 1 | - | 1: sound_menu_slider
+no | pressUp__15SoundMenuSlider | 80137474 | 0x2C | - | - | tbl:_vt.15SoundMenuSlider | - | sfx_player | 0 | -; shared 1 | - | 1: sound_menu_slider
+ro-no ro:shared _vt.15SoundMenuSlider da:- | pressLeft__15SoundMenuSlider | 801374A0 | 0x10 | - | - | tbl:_vt.15SoundMenuSlider | - | - | 0 | - | - | 1: ui_vertical_slider
+ro-no ro:shared _vt.15SoundMenuSlider da:- | _._15SoundMenuSlider | 801374B0 | 0x24 | - | - | tbl:_vt.15SoundMenuSlider | - | menu_slider | 1 | - | - | -
+no | __15SoundMenuSlider | 801374D4 | 0x34 | - | - | ui_manager:1 | - | menu_slider | 1 | - | - | -
+no | release__15SoundMenuSlider | 80137508 | 0x1C | - | - | tbl:_vt.15SoundMenuSlider | - | menu_slider | 0 | - | - | 1: ui_vertical_slider
+no | advance__15SoundMenuSliderl | 80137524 | 0x98 | - | - | tbl:_vt.15SoundMenuSlider | - | ui_commands ui_element menu_slider | 0 | -; shared 1 | - | -
+no | reset__15SoundMenuSlider | 801375BC | 0x1C | - | - | tbl:_vt.15SoundMenuSlider | - | menu_slider | 0 | - | - | 1: ui_vertical_slider

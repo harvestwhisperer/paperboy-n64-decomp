@@ -1,4 +1,4 @@
-# src/seg2/tu_D5C90  us rom D5C90-D5CF4  vram 8010D8B0-8010D914  2 functions
+# src/seg2/flee_motion  us rom D5C90-D5CF4  vram 8010D8B0-8010D914  2 functions
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | _._10FleeMotion | 8010D8B0 | 0x24 | - | - | - | - | tu_D0BF0 | 1 | - | - | -
-no | __10FleeMotion | 8010D8D4 | 0x40 | - | - | tu_D5370:1 | - | tu_D0BF0 | 1 | - | - | -
+START | _._10FleeMotion | 8010D8B0 | 0x24 | - | - | - | - | chase_motion | 1 | - | - | -
+no | __10FleeMotion | 8010D8D4 | 0x40 | - | - | motion_state_factory:1 | - | chase_motion | 1 | - | - | -

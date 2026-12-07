@@ -82,7 +82,7 @@ SIZE_ASSERT(TiledSurface, 0x50);
 
 struct N64Texture;
 
-// tu_2DC10's TiledSurface: owns its tiles (N64Texture, a GolTexture) as one array.
+// n64_tiled_surface's TiledSurface: owns its tiles (N64Texture, a GolTexture) as one array.
 struct N64TiledSurface : TiledSurface {
     /* 0x50 */ N64Texture* tiles;
 

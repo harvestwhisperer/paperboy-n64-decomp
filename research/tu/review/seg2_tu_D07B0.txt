@@ -1,9 +1,9 @@
-# src/seg2/tu_D07B0  us rom D07B0-D09FC  vram 801083D0-8010861C  5 functions
+# src/seg2/aiming_motion  us rom D07B0-D09FC  vram 801083D0-8010861C  5 functions
 # rodata: 5 labels 800BB240-800BB290
-# table _vt.12AimingMotion (tu_D07B0, 6 ptrs): setParam__12AimingMotionG15MotionState_Arg begin__12AimingMotion update__12AimingMotionl  + elsewhere tu_D0710:3
+# table _vt.12AimingMotion (aiming_motion, 6 ptrs): setParam__12AimingMotionG15MotionState_Arg begin__12AimingMotion update__12AimingMotionl  + elsewhere motion_state:3
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | update__12AimingMotionl | 801083D0 | 0x180 | - | - | tbl:_vt.12AimingMotion | - | tu_E2C0 tu_EA5D0 | 4 | - | - | -
-ro-no ro:shared _vt.12AimingMotion da:- | _._12AimingMotion | 80108550 | 0x24 | - | - | - | - | tu_D0710 | 1 | - | - | -
-no | __12AimingMotion | 80108574 | 0x40 | - | - | tu_D5370:1 | - | tu_D0710 | 1 | - | - | -
-no | begin__12AimingMotion | 801085B4 | 0x60 | - | - | tbl:_vt.12AimingMotion | - | - | 0 | - | - | 1: tu_D0A00
+START | update__12AimingMotionl | 801083D0 | 0x180 | - | - | tbl:_vt.12AimingMotion | - | math gol_world_entity | 4 | - | - | -
+ro-no ro:shared _vt.12AimingMotion da:- | _._12AimingMotion | 80108550 | 0x24 | - | - | - | - | motion_state | 1 | - | - | -
+no | __12AimingMotion | 80108574 | 0x40 | - | - | motion_state_factory:1 | - | motion_state | 1 | - | - | -
+no | begin__12AimingMotion | 801085B4 | 0x60 | - | - | tbl:_vt.12AimingMotion | - | - | 0 | - | - | 1: attached_motion
 no | setParam__12AimingMotionG15MotionState_Arg | 80108614 | 0x8 | - | - | tbl:_vt.12AimingMotion | - | - | 0 | - | - | -

@@ -1,4 +1,4 @@
-# src/main/tu_7660  us rom 7660-7FD8  vram 80006A60-800073D8  8 functions
+# src/main/nnsched  us rom 7660-7FD8  vram 80006A60-800073D8  8 functions
 # data: 6 labels 80064470-8006A480
 # bss: 2 labels 80078EF0-80079360
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark

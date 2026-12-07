@@ -4,7 +4,7 @@
 #include "common.h"
 #include "types/effect_type4_record.h"
 
-// tu_E4560: a record of type 0x30000 (effect ParticleEffect): `unk6C` names a resource that
+// particle_effect_record: a record of type 0x30000 (effect ParticleEffect): `unk6C` names a resource that
 // loads into list 2 of gEffectResources (EffectDatabase::loadParticle).
 struct ParticleEffectRecord : EffectRecord {
     /* 0x20 */ char unk20[8];

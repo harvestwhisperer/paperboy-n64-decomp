@@ -1,7 +1,7 @@
 #ifndef MUS_SOUND_SOURCE_H
 #define MUS_SOUND_SOURCE_H
 
-// Interface only: tu_3F580 keeps the vtable as asm, so its functions keep their ROM order.
+// Interface only: mus_sound_source keeps the vtable as asm, so its functions keep their ROM order.
 #pragma interface
 
 #include "common.h"
@@ -10,7 +10,7 @@
 
 class MusSoundBank;
 
-// A positioned sound effect: a sound source driving a voice (tu_3F580).
+// A positioned sound effect: a sound source driving a voice (mus_sound_source).
 class MusSoundSource : public SoundSource {
   public:
     /* 0x38 */ class MusSoundBank* bank;

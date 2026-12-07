@@ -1,15 +1,15 @@
-# src/seg2/tu_9C470  us rom 9C470-9CA64  vram 800D4090-800D4684  11 functions
+# src/seg2/camera_rig  us rom 9C470-9CA64  vram 800D4090-800D4684  11 functions
 # rodata: 14 labels 800B5580-800B55C0
 # data: 1 labels 80127670-80127680
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | setup__9CameraRig | 800D4090 | 0x3C0 | - | - | tu_86D20:1 | - | sinf | 14 | -; shared 2 | - | -
-open ro:- da:- | project__9CameraRigP5Vec3fT1 | 800D4450 | 0x2C | - | - | tu_CA860:2 | - | tu_984C0 | 0 | - | - | -
-no | getOrientation__9CameraRigP5Mat3f | 800D447C | 0x2C | - | - | - | - | tu_984C0 | 0 | - | - | -
-no | getUp__9CameraRigP5Vec3f | 800D44A8 | 0x2C | - | - | - | - | tu_984C0 | 0 | - | - | -
-no | getForward__9CameraRigP5Vec3f | 800D44D4 | 0x2C | - | - | - | - | tu_984C0 | 0 | - | - | -
-open ro:- da:- | setDriver__9CameraRiglP12CameraDriver | 800D4500 | 0x2C | - | - | tu_86D20:1 | - | - | 0 | - | - | -
-no | selectDriver__9CameraRigl | 800D452C | 0x38 | - | - | tu_85BC0:2 tu_86D20:1 | - | tu_984C0 | 0 | - | - | -
-no | releaseCameras__9CameraRig | 800D4564 | 0x64 | - | - | tu_86D20:1 | - | - | 0 | - | - | -
-no | update__9CameraRigl | 800D45C8 | 0x80 | - | - | tu_85BC0:1 | - | - | 0 | - | - | -
-no | _._9CameraRig | 800D4648 | 0x2C | - | - | tu_86D20:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
-no | __9CameraRig | 800D4674 | 0x10 | - | - | tu_86D20:1 | - | - | 0 | -; shared 1 | - | -
+START | setup__9CameraRig | 800D4090 | 0x3C0 | - | - | game_session:1 | - | sinf | 14 | -; shared 2 | - | -
+open ro:- da:- | project__9CameraRigP5Vec3fT1 | 800D4450 | 0x2C | - | - | player:2 | - | camera_driver | 0 | - | - | -
+no | getOrientation__9CameraRigP5Mat3f | 800D447C | 0x2C | - | - | - | - | camera_driver | 0 | - | - | -
+no | getUp__9CameraRigP5Vec3f | 800D44A8 | 0x2C | - | - | - | - | camera_driver | 0 | - | - | -
+no | getForward__9CameraRigP5Vec3f | 800D44D4 | 0x2C | - | - | - | - | camera_driver | 0 | - | - | -
+open ro:- da:- | setDriver__9CameraRiglP12CameraDriver | 800D4500 | 0x2C | - | - | game_session:1 | - | - | 0 | - | - | -
+no | selectDriver__9CameraRigl | 800D452C | 0x38 | - | - | game_session_frame:2 game_session:1 | - | camera_driver | 0 | - | - | -
+no | releaseCameras__9CameraRig | 800D4564 | 0x64 | - | - | game_session:1 | - | - | 0 | - | - | -
+no | update__9CameraRigl | 800D45C8 | 0x80 | - | - | game_session_frame:1 | - | - | 0 | - | - | -
+no | _._9CameraRig | 800D4648 | 0x2C | - | - | game_session:1 | - | heap_pool_global | 0 | -; shared 1 | - | -
+no | __9CameraRig | 800D4674 | 0x10 | - | - | game_session:1 | - | - | 0 | -; shared 1 | - | -

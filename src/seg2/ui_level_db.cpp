@@ -1,0 +1,111 @@
+#include "common.h"
+#include "src/seg2/ui_level_db.h"
+#include "src/seg2/ldb_reader.h"
+#include "src/seg2/game_state.h"
+#include "src/seg2/directory_stack.h"
+#include "src/seg2/level_table.h"
+#include "src/seg2/ui_manager.h"
+#include "src/seg2/player.h"
+#include "src/main/name_utils.h"
+#include "types/game_state.h"
+
+UiLevelDb* gUiLevelDb = NULL;
+
+// Loads `<TYPE>.LDB` for the level's hazard type (getHazard), if it has one.
+void UiLevelDb::loadHazard() {
+    char path[64];
+    u32 type = gLevelTable->getHazard(gGameSubContext->unkE4);
+    s32 found = TRUE;
+    switch (type) {
+        case 1:
+            strcpy(path, "ALIEN");
+            break;
+        case 2:
+            strcpy(path, "BRAIN");
+            break;
+        case 3:
+            strcpy(path, "DYNAMITE");
+            break;
+        case 4:
+            strcpy(path, "FLAG");
+            break;
+        case 5:
+            strcpy(path, "FIRE");
+            break;
+        case 6:
+            strcpy(path, "ZOMBIE");
+            break;
+        case 7:
+            strcpy(path, "FROG");
+            break;
+        case 9:
+            strcpy(path, "MBOX");
+            break;
+        case 10:
+            strcpy(path, "ANIMAL");
+            break;
+        case 0:
+        default:
+            found = FALSE;
+            break;
+    }
+    if (found) {
+        strcat(path, ".LDB");
+        Ldb_Read(path, this, 1, 0);
+    }
+}
+
+void* UiLevelDb::createObject(ObjectRecord* arg, s32 a2) {
+    return ((UiManager*)unk48)->buildElements(arg, a2);
+}
+
+void UiLevelDb::clear() {
+    LevelDb::clearStrings();
+    unk48 = NULL;
+}
+
+static inline DirectoryStack* UiLevelDb_cwd() {
+    return gDirectoryStack;
+}
+
+// Loads the section from path in directory dir, then the hazard's own script.
+void UiLevelDb::load(const char* dir, const char* path) {
+    DirectoryStack* cwd = UiLevelDb_cwd();
+    GameState* game;
+    cwd->push(dir);
+    strcpy(name, dir);
+    unk0 = gObjectDescDb;
+    unk48 = gUiManager;
+    game = gGameState;
+    Ldb_Read(path, this, game->isInGame(), 0);
+    if (game->isInGame()) {
+        loadHazard();
+    }
+    cwd->pop();
+}
+
+UiLevelDb::~UiLevelDb() {
+    gUiLevelDb = NULL;
+}
+
+UiLevelDb::UiLevelDb() {
+    unk48 = NULL;
+    gUiLevelDb = this;
+}
+
+void UiLevelDb::getName(char* out) {
+    Name8_ToBaseName(out, unk6C);
+}
+
+void UiLevelDb::setName(const char* name) {
+    Name8_ToBaseName(unk6C, name);
+}
+
+void* UiLevelDb::getWorld() {
+    return unk48;
+}
+
+UiLevelDb* UiLevelDb::getInstance() {
+    return gUiLevelDb;
+}
+

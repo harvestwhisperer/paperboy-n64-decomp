@@ -1,6 +1,6 @@
 # Per-TU research notes
 
-One file per TU, `research/decomp/<seg>_<tu>.md` (`main_tu_D2C0.md`), written by whoever
+One file per TU, `research/decomp/<seg>_<tu>.md` (`main_gol_app.md`), written by whoever
 decompiles it:
 
 ```markdown

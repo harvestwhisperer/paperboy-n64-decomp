@@ -4,7 +4,7 @@
 #include "common.h"
 #include "types/effect_type4_record.h"
 
-// tu_E4630: a record of type 0x20000 (effect EffectType2); nothing to load.
+// effect_type_records: a record of type 0x20000 (effect EffectType2); nothing to load.
 struct EffectType2Record : EffectRecord {
     /* 0x20 */ s32 unk20;
     /* 0x24 */ s32 unk24;
@@ -18,7 +18,7 @@ struct EffectType2Record : EffectRecord {
 };
 SIZE_ASSERT(EffectType2Record, 0x44);
 
-// tu_E4630: a record of type 0x10000 (effect EffectType1); nothing to load.
+// effect_type_records: a record of type 0x10000 (effect EffectType1); nothing to load.
 struct EffectType1Record : EffectRecord {
     /* 0x20 */ s32 unk20;
     /* 0x24 */ s32 unk24;

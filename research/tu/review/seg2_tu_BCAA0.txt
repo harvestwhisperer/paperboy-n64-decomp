@@ -1,22 +1,22 @@
-# src/seg2/tu_BCAA0  us rom BCAA0-BCF98  vram 800F46C0-800F4BB8  19 functions
+# src/seg2/object_desc  us rom BCAA0-BCF98  vram 800F46C0-800F4BB8  19 functions
 # rodata: 1 labels 800B8770-800B88D0
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | setName__7OdbFilePCc | 800F46C0 | 0x1C | - | - | tu_BA380:1 | - | tu_DD50 | 0 | - | - | 1: tu_B8300
-no | allocTable__7OdbFile | 800F46DC | 0x34 | - | - | tu_8F080:1 | - | tu_4BF70 tu_B3770 | 0 | - | - | -
-open ro:- da:- | allocRecords__7OdbFileUl | 800F4710 | 0x3C | - | - | tu_8F080:1 | - | _op_vnew | 0 | - | - | -
-no | release__7OdbFile | 800F474C | 0x68 | - | - | tu_BA380:1 | - | _op_vdel tu_B3770 | 0 | - | - | -
-no | __7OdbFile | 800F47B4 | 0x18 | - | - | tu_BA380:1 | - | - | 0 | - | - | -
-no | mark__10ObjectDesc | 800F47CC | 0x88 | - | - | tu_8BA90:1 tu_90C10:1 | - | tu_BCFA0 | 0 | -; shared 1 | - | -
-no | nextObject__10ObjectDesc | 800F4854 | 0x2C | - | - | tu_C2F00:1 tu_CA860:3 | - | - | 0 | - | - | -
-open ro:- da:- | removeObject__10ObjectDescP10GameObject | 800F4880 | 0x4C | - | - | tu_A2C70:2 tu_BA380:1 | - | - | 0 | - | - | -
-no | addObject__10ObjectDescP10GameObject | 800F48CC | 0x50 | - | - | tu_A2C70:1 tu_BA380:1 | - | - | 0 | - | - | -
+START | setName__7OdbFilePCc | 800F46C0 | 0x1C | - | - | game_object_manager:1 | - | name_utils | 0 | - | - | 1: object_record
+no | allocTable__7OdbFile | 800F46DC | 0x34 | - | - | odb_reader:1 | - | heap_pool_global token_list | 0 | - | - | -
+open ro:- da:- | allocRecords__7OdbFileUl | 800F4710 | 0x3C | - | - | odb_reader:1 | - | _op_vnew | 0 | - | - | -
+no | release__7OdbFile | 800F474C | 0x68 | - | - | game_object_manager:1 | - | _op_vdel token_list | 0 | - | - | -
+no | __7OdbFile | 800F47B4 | 0x18 | - | - | game_object_manager:1 | - | - | 0 | - | - | -
+no | mark__10ObjectDesc | 800F47CC | 0x88 | - | - | ldb_reader:1 track_obj_manager:1 | - | object_desc_db | 0 | -; shared 1 | - | -
+no | nextObject__10ObjectDesc | 800F4854 | 0x2C | - | - | scripted_object:1 player:3 | - | - | 0 | - | - | -
+open ro:- da:- | removeObject__10ObjectDescP10GameObject | 800F4880 | 0x4C | - | - | ui_manager:2 game_object_manager:1 | - | - | 0 | - | - | -
+no | addObject__10ObjectDescP10GameObject | 800F48CC | 0x50 | - | - | ui_manager:1 game_object_manager:1 | - | - | 0 | - | - | -
 no | func_800F491C | 800F491C | 0x38 | - | - | - | - | _op_vnew | 0 | - | - | -
 no | allocParts__10ObjectDescl | 800F4954 | 0x68 | - | - | - | - | _op_vdel _op_vnew | 0 | - | - | -
-no | setSpawnName__10ObjectDescPCc | 800F49BC | 0x1C | - | - | tu_8E850:1 | - | tu_DD50 | 0 | - | - | -
-no | setSoundBank__10ObjectDescPCc | 800F49D8 | 0x1C | - | - | tu_8E850:1 | - | tu_DD50 | 0 | - | - | -
-no | func_800F49F4 | 800F49F4 | 0x1C | - | - | tu_8E850:1 | - | tu_DD50 | 0 | - | - | -
-open ro:- da:- | setName__10ObjectDescPCc | 800F4A10 | 0x7C | - | - | tu_8E850:1 | - | tu_DD50 | 0 | - | - | -
-no | func_800F4A8C | 800F4A8C | 0x38 | - | - | tu_BCFA0:1 | - | _op_vdel | 0 | - | - | -
-no | func_800F4AC4 | 800F4AC4 | 0x8 | - | - | tu_BCFA0:1 | - | - | 0 | - | - | -
-no | _._10ObjectDesc | 800F4ACC | 0x24 | - | - | tu_BCFA0:1 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
-open ro:- da:- | __10ObjectDesc | 800F4AF0 | 0xC8 | - | - | tu_BCFA0:1 | - | - | 0 | - | - | -
+no | setSpawnName__10ObjectDescPCc | 800F49BC | 0x1C | - | - | ocb_reader:1 | - | name_utils | 0 | - | - | -
+no | setSoundBank__10ObjectDescPCc | 800F49D8 | 0x1C | - | - | ocb_reader:1 | - | name_utils | 0 | - | - | -
+no | func_800F49F4 | 800F49F4 | 0x1C | - | - | ocb_reader:1 | - | name_utils | 0 | - | - | -
+open ro:- da:- | setName__10ObjectDescPCc | 800F4A10 | 0x7C | - | - | ocb_reader:1 | - | name_utils | 0 | - | - | -
+no | func_800F4A8C | 800F4A8C | 0x38 | - | - | object_desc_db:1 | - | _op_vdel | 0 | - | - | -
+no | func_800F4AC4 | 800F4AC4 | 0x8 | - | - | object_desc_db:1 | - | - | 0 | - | - | -
+no | _._10ObjectDesc | 800F4ACC | 0x24 | - | - | object_desc_db:1 | - | heap_pool_global | 0 | - | - | 29: sfx_voice sfx_set sfx_handle track_obj level_record demo_recording
+open ro:- da:- | __10ObjectDesc | 800F4AF0 | 0xC8 | - | - | object_desc_db:1 | - | - | 0 | - | - | -

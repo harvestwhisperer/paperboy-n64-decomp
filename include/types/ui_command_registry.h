@@ -6,7 +6,7 @@
 #define UNK_800D991C_ENTRIES 0x70
 
 // One named command of UiCommandRegistry (constructor func_800D8A54): its name, kind, key and the
-// handler the key selects from gUiCommandHandlers (tu_9FDA0's table of 41 handlers).
+// handler the key selects from gUiCommandHandlers (ui_commands's table of 41 handlers).
 class UiCommand {
   public:
     /* 0x00 */ char name[8];
@@ -29,7 +29,7 @@ struct UiCommand_Handler {
 };
 SIZE_ASSERT(UiCommand_Handler, 0x8);
 
-// tu_9FDA0's 0x8D8-byte object every game state makes (constructor func_800D991C, its one
+// ui_commands's 0x8D8-byte object every game state makes (constructor func_800D991C, its one
 // instance gUiCommandRegistry): the UI's named commands (up to 0x70), each run by name and kind.
 class UiCommandRegistry {
   public:
@@ -47,7 +47,7 @@ class UiCommandRegistry {
 };
 SIZE_ASSERT(UiCommandRegistry, 0x8D8);
 
-// A high-score entry of tu_9FDA0's tables (compared by HighScore_Compare, descending score).
+// A high-score entry of ui_commands's tables (compared by HighScore_Compare, descending score).
 struct HighScoreEntry {
     /* 0x00 */ u32 score;
     /* 0x04 */ u8 unk4;

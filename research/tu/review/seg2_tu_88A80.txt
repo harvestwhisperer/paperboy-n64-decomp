@@ -1,13 +1,13 @@
-# src/seg2/tu_88A80  us rom 88A80-89500  vram 800C06A0-800C1120  8 functions
+# src/seg2/cinema_state  us rom 88A80-89500  vram 800C06A0-800C1120  8 functions
 # rodata: 18 labels 800B1B90-800B1C90
 # data: 2 labels 801258E0-801258F0
-# table _vt.11CinemaState (tu_88A80, 8 ptrs): _._11CinemaState enter__11CinemaState exit__11CinemaState draw__11CinemaState update__11CinemaStatel  + elsewhere tu_885D0:3
+# table _vt.11CinemaState (cinema_state, 8 ptrs): _._11CinemaState enter__11CinemaState exit__11CinemaState draw__11CinemaState update__11CinemaStatel  + elsewhere game_state:3
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | enter__11CinemaState | 800C06A0 | 0x40C | - | - | tbl:_vt.11CinemaState | playEndingMusic__11CinemaState | libc tu_108B60 tu_10A650 tu_4BF70 tu_4C370 tu_885D0 tu_90C10 tu_93B60 tu_94390 tu_97030 tu_98090 tu_9FDA0 tu_A2C70 tu_DBE20 tu_DD50 tu_F5C80 | 12: MOVIES || PBOY.CDB || PBOY || PGRL.CDB || PGRL || CINEMA.LDB | gCinemaMovieIndex gCinemaSkip; shared 10 | - | -
-no | update__11CinemaStatel | 800C0AAC | 0x36C | - | - | tbl:_vt.11CinemaState | - | libc tu_108B60 tu_4C370 tu_885D0 tu_8EB0 tu_967F0 tu_9FDA0 tu_F5C80 | 2 | gCinemaMovieIndex; shared 3 | - | -
-no | draw__11CinemaState | 800C0E18 | 0x6C | - | - | tbl:_vt.11CinemaState | - | tu_108B60 tu_F5C80 | 0 | -; shared 1 | - | -
-no | exit__11CinemaState | 800C0E84 | 0xBC | - | - | tbl:_vt.11CinemaState | - | tu_885D0 tu_94390 tu_98090 tu_9FDA0 tu_A2C70 tu_DBE20 | 0 | - | - | 2: tu_89A50 tu_8A2A0
-ro-no ro:shared _vt.11CinemaState da:shared gCinemaMovieIndex | playEndingMusic__11CinemaState | 800C0F40 | 0xD0 | - | enter__11CinemaState | - | - | libc tu_4C370 | 4: FTONE || FTTWO || FTTHREE || GAMEEND | -; shared 2 | - | -
-ro-no ro:shared _vt.11CinemaState da:shared gCinemaMovieIndex | _._11CinemaState | 800C1010 | 0x84 | - | - | tbl:_vt.11CinemaState | - | tu_885D0 | 1 | - | - | -
-no | __11CinemaState | 800C1094 | 0x7C | - | - | tu_88330:1 | - | tu_10A650 tu_4BF70 tu_885D0 tu_F5C80 | 1 | - | - | -
+START | enter__11CinemaState | 800C06A0 | 0x40C | - | - | tbl:_vt.11CinemaState | playEndingMusic__11CinemaState | libc movie movie_set heap_pool_global music_player game_state track_obj_manager directory_stack object_name_table round_clock ui_level_db ui_commands ui_manager text_renderer name_utils cinema_scene | 12: MOVIES || PBOY.CDB || PBOY || PGRL.CDB || PGRL || CINEMA.LDB | gCinemaMovieIndex gCinemaSkip; shared 10 | - | -
+no | update__11CinemaStatel | 800C0AAC | 0x36C | - | - | tbl:_vt.11CinemaState | - | libc movie music_player game_state game_sub_context game_settings ui_commands cinema_scene | 2 | gCinemaMovieIndex; shared 3 | - | -
+no | draw__11CinemaState | 800C0E18 | 0x6C | - | - | tbl:_vt.11CinemaState | - | movie cinema_scene | 0 | -; shared 1 | - | -
+no | exit__11CinemaState | 800C0E84 | 0xBC | - | - | tbl:_vt.11CinemaState | - | game_state object_name_table ui_level_db ui_commands ui_manager text_renderer | 0 | - | - | 2: pregame_state memcard_state
+ro-no ro:shared _vt.11CinemaState da:shared gCinemaMovieIndex | playEndingMusic__11CinemaState | 800C0F40 | 0xD0 | - | enter__11CinemaState | - | - | libc music_player | 4: FTONE || FTTWO || FTTHREE || GAMEEND | -; shared 2 | - | -
+ro-no ro:shared _vt.11CinemaState da:shared gCinemaMovieIndex | _._11CinemaState | 800C1010 | 0x84 | - | - | tbl:_vt.11CinemaState | - | game_state | 1 | - | - | -
+no | __11CinemaState | 800C1094 | 0x7C | - | - | game_state_machine:1 | - | movie_set heap_pool_global game_state cinema_scene | 1 | - | - | -
 ro-no ro:- da:shared gCinemaMovieIndex | CinemaState_GetMovieIndex | 800C1110 | 0x10 | - | - | - | - | - | 0 | gCinemaMovieIndex | - | -

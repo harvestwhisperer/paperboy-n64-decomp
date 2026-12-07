@@ -21,8 +21,8 @@ struct InputRouter_Port {
 };
 SIZE_ASSERT(InputRouter_Port, 0xC);
 
-// tu_9D0B0's input router (constructor __11InputRouter, one instance gInputRouter, the game session's
-// unk4C, built by tu_86D20): binds the controller system's devices to up to four input
+// input_router's input router (constructor __11InputRouter, one instance gInputRouter, the game session's
+// unk4C, built by game_session): binds the controller system's devices to up to four input
 // handlers (InputHandler; `mode` picks which handler gets which device), runs the handlers each
 // frame (their analog values, then vfunc3/vfunc4), turns the stick into press/release events,
 // and drives the rumble pak of each port.

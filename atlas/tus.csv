@@ -4,18 +4,18 @@ lib/libultra/src/os/afterprenmi,lib/libultra,,63AF0-63B10,lib,
 boot/entry,boot,1000-1060,1000-1060,split,hand-written entry stub (SN template)
 lib/libc/src/libc,lib/libc,6BD0-7654,6BD0-7654,lib,
 pad/main_80006A54,pad,7654-7660,7654-7660,split,linker padding: junk bytes
-src/main/tu_7660,game,7660-7FD8,7660-7FD8,split,pad
+src/main/nnsched,game,7660-7FD8,7660-7FD8,split,pad
 pad/main_800073D8,pad,7FD8-7FE0,7FD8-7FE0,split,linker padding: junk bytes
-src/main/tu_7FE0,game,7FE0-8260,7FE0-8260,split,pad; Controller Pak character converters
-src/main/tu_8260,game,8260-8660,8260-8660,split,"heap setup; GameContext global (static init after the ordinary functions), error handlers inline"
-src/main/tu_8660,game,8660-8DA0,8660-8DA8,split,GameContext methods; game.jam pointer; junk after the previous TU's jump table
+src/main/pak_note_name,game,7FE0-8260,7FE0-8260,split,pad; Controller Pak character converters
+src/main/game_main,game,8260-8660,8260-8660,split,"heap setup; GameContext global (static init after the ordinary functions), error handlers inline"
+src/main/game_context,game,8660-8DA0,8660-8DA8,split,GameContext methods; game.jam pointer; junk after the previous TU's jump table
 pad/main_800081A0,pad,,8DA8-8DB0,split,linker padding: junk bytes
-src/main/tu_8DA0,game,8DA0-8E30,8DB0-8E40,split,pad
-src/main/tu_8E30,game,8E30-8EA8,8E40-8EB8,split,review
+src/main/game_close_archives,game,8DA0-8E30,8DB0-8E40,split,pad
+src/main/game_session_base,game,8E30-8EA8,8E40-8EB8,split,review
 pad/main_800082A8,pad,8EA8-8EB0,8EB8-8EC0,split,linker padding: junk bytes
-src/main/tu_8EB0,game,8EB0-9E08,8EC0-9E18,split,pad
+src/main/game_sub_context,game,8EB0-9E08,8EC0-9E18,split,pad
 pad/main_80009208,pad,9E08-9E10,9E18-9E20,split,linker padding: junk bytes
-src/main/tu_9E10,game,9E10-A0B0,9E20-A0C0,split,pad
+src/main/game_music,game,9E10-A0B0,9E20-A0C0,split,pad
 lib/n_audio/src/n_auxbus,lib/n_audio,A0B0-A150,A0C0-A160,lib,
 lib/n_audio/src/n_drvrNew,lib/n_audio,A150-A664,A160-A674,lib,
 pad/main_80009A64,pad,A664-A670,A674-A680,split,linker padding: junk bytes
@@ -63,213 +63,213 @@ pad/main_8000C094,pad,CC94-CCA0,CCA4-CCB0,split,linker padding: junk bytes
 lib/n_audio/src/n_synstopvoice,lib/n_audio,CCA0-CD10,CCB0-CD20,lib,
 lib/n_audio/src/n_synthesizer,lib/n_audio,CD10-D254,CD20-D264,lib,
 pad/main_8000C654,pad,D254-D260,D264-D270,split,linker padding: junk bytes
-src/main/tu_D260,game,D260-D2C0,D270-D2D0,split,junk
-src/main/tu_D2C0,game,D2C0-D730,D2D0-D740,split,junk
-src/main/tu_D730,game,D730-DD50,D740-DD60,split,junk
-src/main/tu_DD50,game,DD50-E2B8,DD60-E2C8,split,review
+src/main/game_component,game,D260-D2C0,D270-D2D0,split,junk
+src/main/gol_app,game,D2C0-D730,D2D0-D740,split,junk
+src/main/n64_app,game,D730-DD50,D740-DD60,split,junk
+src/main/name_utils,game,DD50-E2B8,DD60-E2C8,split,review
 pad/main_8000D6B8,pad,E2B8-E2C0,E2C8-E2D0,split,linker padding: junk bytes
-src/main/tu_E2C0,game,E2C0-109BC,E2D0-109CC,split,pad
+src/main/math,game,E2C0-109BC,E2D0-109CC,split,pad
 pad/main_8000FDBC,pad,109BC-109C0,109CC-109D0,split,linker padding: junk bytes (decode as j in pal)
-src/main/tu_109C0,game,109C0-10CB8,109D0-10CC8,split,pad
+src/main/boot,game,109C0-10CB8,109D0-10CC8,split,pad
 pad/main_800100B8,pad,10CB8-10CC0,10CC8-10CD0,split,linker padding: junk bytes
-src/main/tu_10CC0,game,10CC0-11564,10CD0-11574,split,pad
+src/main/gol_string,game,10CC0-11564,10CD0-11574,split,pad
 pad/main_80010964,pad,11564-11570,11574-11580,split,linker padding: junk bytes
-src/main/tu_11570,game,11570-11890,11580-118A0,split,pad
-src/main/tu_11890,game,11890-11B38,118A0-11B48,split,review
+src/main/gol_common_draw_state,game,11570-11890,11580-118A0,split,pad
+src/main/cmb_model_part_data,game,11890-11B38,118A0-11B48,split,review
 pad/main_80010F38,pad,11B38-11B40,11B48-11B50,split,linker padding: junk bytes (source text; decode as j in pal)
-src/main/tu_11B40,game,11B40-1247C,11B50-1248C,split,pad
+src/main/gol_animation_table,game,11B40-1247C,11B50-1248C,split,pad
 pad/main_8001187C,pad,1247C-12480,1248C-12490,split,linker padding: junk bytes
-src/main/tu_12480,game,12480-146CC,12490-146DC,split,pad
+src/main/gol_bmp_file,game,12480-146CC,12490-146DC,split,pad
 pad/main_80013ACC,pad,146CC-146D0,146DC-146E0,split,linker padding: junk bytes
-src/main/tu_146D0,game,146D0-16104,146E0-16114,split,pad
+src/main/gol_camera_base,game,146D0-16104,146E0-16114,split,pad
 pad/main_80015504,pad,16104-16110,16114-16120,split,linker padding: junk bytes
-src/main/tu_16110,game,16110-168BC,16120-168CC,split,pad
+src/main/gol_surface_format,game,16110-168BC,16120-168CC,split,pad
 pad/main_80015CBC,pad,168BC-168C0,168CC-168D0,split,linker padding: junk bytes
-src/main/tu_168C0,game,168C0-16964,168D0-16974,split,pad
+src/main/gol_transform_base,game,168C0-16964,168D0-16974,split,pad
 pad/main_80015D64,pad,16964-16970,16974-16980,split,linker padding: junk bytes
-src/main/tu_16970,game,16970-1743C,16980-1744C,split,pad
+src/main/gol_surface,game,16970-1743C,16980-1744C,split,pad
 pad/main_8001683C,pad,1743C-17440,1744C-17450,split,linker padding: junk bytes
-src/main/tu_17440,game,17440-177A8,17450-177B8,split,pad
+src/main/gol_draw_state,game,17440-177A8,17450-177B8,split,pad
 pad/main_80016BA8,pad,177A8-177B0,177B8-177C0,split,linker padding: junk bytes
-src/main/tu_177B0,game,177B0-1787C,177C0-1788C,split,pad
+src/main/gol_display_surface,game,177B0-1787C,177C0-1788C,split,pad
 pad/main_80016C7C,pad,1787C-17880,1788C-17890,split,linker padding: junk bytes
-src/main/tu_17880,game,17880-17908,17890-17918,split,pad
+src/main/gdb_model_index_array_base,game,17880-17908,17890-17918,split,pad
 pad/main_80016D08,pad,17908-17910,17918-17920,split,linker padding: junk bytes
-src/main/tu_17910,game,17910-18114,17920-18124,split,pad
+src/main/gol_font_table,game,17910-18114,17920-18124,split,pad
 pad/main_80017514,pad,18114-18120,18124-18130,split,linker padding: junk bytes
-src/main/tu_18120,game,18120-19B90,18130-19BA0,split,pad; GolFontBase (static init of D_8008CA40 at its end)
-src/main/tu_19B90,game,19B90-1AA54,19BA0-1AA64,split,GolFontBase inline methods (inlined into tu_18120)
+src/main/gol_font_base,game,18120-19B90,18130-19BA0,split,pad; GolFontBase (static init of D_8008CA40 at its end)
+src/main/gol_font_base_inline,game,19B90-1AA54,19BA0-1AA64,split,GolFontBase inline methods (inlined into tu_18120)
 pad/main_80019E54,pad,1AA54-1AA60,1AA64-1AA70,split,linker padding: junk bytes
-src/main/tu_1AA60,game,1AA60-1B9A0,1AA70-1B9B0,split,pad; ends after its static init/fini (func_8001AD40/AD6C)
-src/main/tu_1B9A0,game,1B9A0-1BE28,1B9B0-1BE38,split,cut after tu_1AA60 static init/fini; TiledSurface helpers and accessors
+src/main/tiled_surface,game,1AA60-1B9A0,1AA70-1B9B0,split,pad; ends after its static init/fini (func_8001AD40/AD6C)
+src/main/tiled_surface_methods,game,1B9A0-1BE28,1B9B0-1BE38,split,cut after tu_1AA60 static init/fini; TiledSurface helpers and accessors
 pad/main_8001B228,pad,1BE28-1BE30,1BE38-1BE40,split,linker padding: junk bytes
-src/main/tu_1BE30,game,1BE30-1F7EC,1BE40-1F7FC,split,pad
+src/main/gol_img_file,game,1BE30-1F7EC,1BE40-1F7FC,split,pad
 pad/main_8001EBEC,pad,1F7EC-1F7F0,1F7FC-1F800,split,linker padding: junk bytes
-src/main/tu_1F7F0,game,1F7F0-21010,1F800-21020,split,pad
-src/main/tu_21010,game,21010-21B34,21020-21B44,split,junk
+src/main/gol_animated_entity,game,1F7F0-21010,1F800-21020,split,pad
+src/main/cmb_model_part_track_data,game,21010-21B34,21020-21B44,split,junk
 pad/main_80020F34,pad,21B34-21B40,21B44-21B50,split,linker padding: junk bytes
-src/main/tu_21B40,game,21B40-21F80,21B50-21F90,split,pad
-src/main/tu_21F80,game,21F80-22520,21F90-22530,split,review
-src/main/tu_22520,game,22520-23444,22530-23454,split,review
+src/main/gol_material,game,21B40-21F80,21B50-21F90,split,pad
+src/main/gol_model_material_table,game,21F80-22520,21F90-22530,split,review
+src/main/gol_oriented_entity,game,22520-23444,22530-23454,split,review
 pad/main_80022844,pad,23444-23450,23454-23460,split,linker padding: junk bytes
-src/main/tu_23450,game,23450-24A30,23460-24A40,split,pad
-src/main/tu_24A30,game,24A30-25684,24A40-25694,split,review
+src/main/gol_model_base,game,23450-24A30,23460-24A40,split,pad
+src/main/gol_model_entity,game,24A30-25684,24A40-25694,split,review
 pad/main_80024A84,pad,25684-25690,25694-256A0,split,linker padding: junk bytes
-src/main/tu_25690,game,25690-25B2C,256A0-25B3C,split,pad
+src/main/gol_name_table,game,25690-25B2C,256A0-25B3C,split,pad
 pad/main_80024F2C,pad,25B2C-25B30,25B3C-25B40,split,linker padding: junk bytes
-src/main/tu_25B30,game,25B30-27744,25B40-27754,split,pad
+src/main/gol_render_device,game,25B30-27744,25B40-27754,split,pad
 pad/main_80026B44,pad,27744-27750,27754-27760,split,linker padding: junk bytes
-src/main/tu_27750,game,27750-27B04,27760-27B14,split,pad
+src/main/gol_texture_palette,game,27750-27B04,27760-27B14,split,pad
 pad/main_80026F04,pad,27B04-27B10,27B14-27B20,split,linker padding: junk bytes
-src/main/tu_27B10,game,27B10-27D0C,27B20-27D1C,split,pad
+src/main/gol_paletted_texture,game,27B10-27D0C,27B20-27D1C,split,pad
 pad/main_8002710C,pad,27D0C-27D10,27D1C-27D20,split,linker padding: junk bytes
-src/main/tu_27D10,game,27D10-28F80,27D20-28F90,split,pad
-src/main/tu_28F80,game,28F80-29290,28F90-292A0,split,junk
-src/main/tu_29290,game,29290-29B78,292A0-29B88,split,review
+src/main/gol_tga_file,game,27D10-28F80,27D20-28F90,split,pad
+src/main/gdb_model_index_array,game,28F80-29290,28F90-292A0,split,junk
+src/main/gol_texture_set,game,29290-29B78,292A0-29B88,split,review
 pad/main_80028F78,pad,29B78-29B80,29B88-29B90,split,linker padding: junk bytes
-src/main/tu_29B80,game,29B80-29ED0,29B90-29EE0,split,pad
-src/main/tu_29ED0,game,29ED0-2A49C,29EE0-2A4AC,split,review
+src/main/gol_texture,game,29B80-29ED0,29B90-29EE0,split,pad
+src/main/gdb_vertex_array,game,29ED0-2A49C,29EE0-2A4AC,split,review
 pad/main_8002989C,pad,2A49C-2A4A0,2A4AC-2A4B0,split,linker padding: junk bytes
-src/main/tu_2A4A0,game,2A4A0-2A4F4,2A4B0-2A504,split,pad
+src/main/gol_attached_surface,game,2A4A0-2A4F4,2A4B0-2A504,split,pad
 pad/main_800298F4,pad,2A4F4-2A500,2A504-2A510,split,linker padding: junk bytes
-src/main/tu_2A500,game,2A500-2A924,2A510-2A924,split,pad
+src/main/n64_draw_state,game,2A500-2A924,2A510-2A924,split,pad
 pad/main_80029D24,pad,2A924-2A930,2A924-2A930,split,linker padding: junk bytes
-src/main/tu_2A930,game,2A930-2B9B4,2A930-2B9B4,split,pad
+src/main/n64_camera,game,2A930-2B9B4,2A930-2B9B4,split,pad
 pad/main_8002ADB4,pad,2B9B4-2B9C0,2B9B4-2B9C0,split,linker padding: junk bytes
-src/main/tu_2B9C0,game,2B9C0-2C698,2B9C0-2C698,split,pad
+src/main/gol_transform,game,2B9C0-2C698,2B9C0-2C698,split,pad
 pad/main_8002BA98,pad,2C698-2C6A0,2C698-2C6A0,split,linker padding: junk bytes
-src/main/tu_2C6A0,game,2C6A0-2C99C,2C6A0-2C99C,split,pad
+src/main/n64_display_list,game,2C6A0-2C99C,2C6A0-2C99C,split,pad
 pad/main_8002BD9C,pad,2C99C-2C9A0,2C99C-2C9A0,split,linker padding: junk bytes
-src/main/tu_2C9A0,game,2C9A0-2CD44,2C9A0-2CD44,split,pad
+src/main/n64_frame_buffer,game,2C9A0-2CD44,2C9A0-2CD44,split,pad
 pad/main_8002C144,pad,2CD44-2CD50,2CD44-2CD50,split,linker padding: junk bytes
-src/main/tu_2CD50,game,2CD50-2D1B8,2CD50-2D1B8,split,pad
+src/main/n64_font_set,game,2CD50-2D1B8,2CD50-2D1B8,split,pad
 pad/main_8002C5B8,pad,2D1B8-2D1C0,2D1B8-2D1C0,split,linker padding: junk bytes
-src/main/tu_2D1C0,game,2D1C0-2DC0C,2D1C0-2DC0C,split,pad
+src/main/n64_font,game,2D1C0-2DC0C,2D1C0-2DC0C,split,pad
 pad/main_8002D00C,pad,2DC0C-2DC10,2DC0C-2DC10,split,linker padding: junk bytes
-src/main/tu_2DC10,game,2DC10-2EBE8,2DC10-2EBE8,split,pad
+src/main/n64_tiled_surface,game,2DC10-2EBE8,2DC10-2EBE8,split,pad
 pad/main_8002DFE8,pad,2EBE8-2EBF0,2EBE8-2EBF0,split,linker padding: junk bytes
-src/main/tu_2EBF0,game,2EBF0-2EE98,2EBF0-2EE98,split,pad
+src/main/n64_tiled_surface_set,game,2EBF0-2EE98,2EBF0-2EE98,split,pad
 pad/main_8002E298,pad,2EE98-2EEA0,2EE98-2EEA0,split,linker padding: junk bytes
-src/main/tu_2EEA0,game,2EEA0-2F424,2EEA0-2F424,split,pad
+src/main/n64_color_vertex_array,game,2EEA0-2F424,2EEA0-2F424,split,pad
 pad/main_8002E824,pad,2F424-2F430,2F424-2F430,split,linker padding: junk bytes
-src/main/tu_2F430,game,2F430-2F6F4,2F430-2F6F4,split,pad
+src/main/n64_material_set,game,2F430-2F6F4,2F430-2F6F4,split,pad
 pad/main_8002EAF4,pad,2F6F4-2F700,2F6F4-2F700,split,linker padding: junk bytes
-src/main/tu_2F700,game,2F700-2F74C,2F700-2F74C,split,pad
+src/main/n64_material,game,2F700-2F74C,2F700-2F74C,split,pad
 pad/main_8002EB4C,pad,2F74C-2F750,2F74C-2F750,split,linker padding: junk bytes
-src/main/tu_2F750,game,2F750-313EC,2F750-313EC,split,pad
+src/main/n64_model,game,2F750-313EC,2F750-313EC,split,pad
 pad/main_800307EC,pad,313EC-313F0,313EC-313F0,split,linker padding: junk bytes
-src/main/tu_313F0,game,313F0-318D8,313F0-318D8,split,pad
+src/main/n64_palette,game,313F0-318D8,313F0-318D8,split,pad
 pad/main_80030CD8,pad,318D8-318E0,318D8-318E0,split,linker padding: junk bytes
-src/main/tu_318E0,game,318E0-38440,318E0-38468,split,pad
+src/main/n64_render_context,game,318E0-38440,318E0-38468,split,pad
 pad/main_80037840,pad,,38468-38470,split,linker padding: junk bytes
-src/main/tu_38440,game,38440-38BD0,38470-38C00,split,pad
-src/main/tu_38BD0,game,38BD0-39884,38C00-398B4,split,review
+src/main/n64_skeleton,game,38440-38BD0,38470-38C00,split,pad
+src/main/n64_billboard,game,38BD0-39884,38C00-398B4,split,review
 pad/main_80038C84,pad,39884-39890,398B4-398C0,split,linker padding: junk bytes
-src/main/tu_39890,game,39890-3A0AC,398C0-3A0DC,split,pad
+src/main/n64_platform,game,39890-3A0AC,398C0-3A0DC,split,pad
 pad/main_800394AC,pad,3A0AC-3A0B0,3A0DC-3A0E0,split,linker padding: junk bytes
-src/main/tu_3A0B0,game,3A0B0-3A620,3A0E0-3A650,split,pad
-src/main/tu_3A620,game,3A620-3A94C,3A650-3A97C,split,review
+src/main/n64_tex_vertex_array,game,3A0B0-3A620,3A0E0-3A650,split,pad
+src/main/n64_texture_set,game,3A620-3A94C,3A650-3A97C,split,review
 pad/main_80039D4C,pad,3A94C-3A950,3A97C-3A980,split,linker padding: junk bytes
-src/main/tu_3A950,game,3A950-3AF40,3A980-3AF70,split,pad
-src/main/tu_3AF40,game,3AF40-3B128,3AF70-3B158,split,junk
+src/main/n64_offscreen_device,game,3A950-3AF40,3A980-3AF70,split,pad
+src/main/n64_texture,game,3AF40-3B128,3AF70-3B158,split,junk
 pad/main_8003A528,pad,3B128-3B130,3B158-3B160,split,linker padding: junk bytes
-src/main/tu_3B130,game,3B130-3B714,3B160-3B744,split,pad
+src/main/n64_lit_vertex_array,game,3B130-3B714,3B160-3B744,split,pad
 pad/main_8003AB14,pad,3B714-3B720,3B744-3B750,split,linker padding: junk bytes
-src/main/tu_3B720,game,3B720-3BBA0,3B750-3BBD0,split,pad
-src/main/tu_3BBA0,game,3BBA0-3BEAC,3BBD0-3BEDC,split,review
+src/main/n64_color_normal_vertex_array,game,3B720-3BBA0,3B750-3BBD0,split,pad
+src/main/n64_vertex_array,game,3BBA0-3BEAC,3BBD0-3BEDC,split,review
 pad/main_8003B2AC,pad,3BEAC-3BEB0,3BEDC-3BEE0,split,linker padding: junk bytes
-src/main/tu_3BEB0,game,3BEB0-3C02C,3BEE0-3C05C,split,pad
+src/main/n64_zbuffer,game,3BEB0-3C02C,3BEE0-3C05C,split,pad
 pad/main_8003B42C,pad,3C02C-3C030,3C05C-3C060,split,linker padding: junk bytes
-src/main/tu_3C030,game,3C030-3D2FC,3C060-3D32C,split,pad
+src/main/n64_scene,game,3C030-3D2FC,3C060-3D32C,split,pad
 pad/main_8003C6FC,pad,3D2FC-3D300,3D32C-3D330,split,linker padding: junk bytes
-src/main/tu_3D300,game,3D300-3D36C,3D330-3D39C,split,pad
+src/main/sound_listener,game,3D300-3D36C,3D330-3D39C,split,pad
 pad/main_8003C76C,pad,3D36C-3D370,3D39C-3D3A0,split,linker padding: junk bytes
-src/main/tu_3D370,game,3D370-3D5E0,3D3A0-3D610,split,pad
-src/main/tu_3D5E0,game,3D5E0-3D634,3D610-3D664,split,review
+src/main/sound_system_base,game,3D370-3D5E0,3D3A0-3D610,split,pad
+src/main/music_bank,game,3D5E0-3D634,3D610-3D664,split,review
 pad/main_8003CA34,pad,3D634-3D640,3D664-3D670,split,linker padding: junk bytes
-src/main/tu_3D640,game,3D640-3DE00,3D670-3DE30,split,pad
-src/main/tu_3DE00,game,3DE00-3DE40,3DE30-3DE70,split,junk
-src/main/tu_3DE40,game,3DE40-3E8E0,3DE70-3E910,split,junk
-src/main/tu_3E8E0,game,3E8E0-3EE48,3E910-3EE78,split,review
+src/main/sound_source,game,3D640-3DE00,3D670-3DE30,split,pad
+src/main/null_sound_voice,game,3DE00-3DE40,3DE30-3DE70,split,junk
+src/main/mus_audio_driver,game,3DE40-3E8E0,3DE70-3E910,split,junk
+src/main/mus_music_bank,game,3E8E0-3EE48,3E910-3EE78,split,review
 pad/main_8003E248,pad,3EE48-3EE50,3EE78-3EE80,split,linker padding: junk bytes
-src/main/tu_3EE50,game,3EE50-3F574,3EE80-3F5A4,split,pad
+src/main/mus_song,game,3EE50-3F574,3EE80-3F5A4,split,pad
 pad/main_8003E974,pad,3F574-3F580,3F5A4-3F5B0,split,linker padding: junk bytes
-src/main/tu_3F580,game,3F580-3F814,3F5B0-3F844,split,pad
+src/main/mus_sound_source,game,3F580-3F814,3F5B0-3F844,split,pad
 pad/main_8003EC14,pad,3F814-3F820,3F844-3F850,split,linker padding: junk bytes
-src/main/tu_3F820,game,3F820-40788,3F850-407B8,split,pad
+src/main/mus_sound_bank,game,3F820-40788,3F850-407B8,split,pad
 pad/main_8003FB88,pad,40788-40790,407B8-407C0,split,linker padding: junk bytes
-src/main/tu_40790,game,40790-40CB4,407C0-40CE4,split,pad
+src/main/mus_sound_voice,game,40790-40CB4,407C0-40CE4,split,pad
 pad/main_800400B4,pad,40CB4-40CC0,40CE4-40CF0,split,linker padding: junk bytes
-src/main/tu_40CC0,game,40CC0-40D08,40CF0-40D38,split,pad
+src/main/gol_text_parser,game,40CC0-40D08,40CF0-40D38,split,pad
 pad/main_80040108,pad,40D08-40D10,40D38-40D40,split,linker padding: junk bytes
-src/main/tu_40D10,game,40D10-41768,40D40-41798,split,pad
+src/main/gol_bin_parser,game,40D10-41768,40D40-41798,split,pad
 pad/main_80040B68,pad,41768-41770,41798-417A0,split,linker padding: junk bytes
-src/main/tu_41770,game,41770-41CDC,417A0-41D0C,split,pad
+src/main/input_event_queue,game,41770-41CDC,417A0-41D0C,split,pad
 pad/main_800410DC,pad,41CDC-41CE0,41D0C-41D10,split,linker padding: junk bytes
-src/main/tu_41CE0,game,41CE0-42940,41D10-42970,split,pad
-src/main/tu_42940,game,42940-42D8C,42970-42DBC,split,review
+src/main/input_device,game,41CE0-42940,41D10-42970,split,pad
+src/main/input_manager,game,42940-42D8C,42970-42DBC,split,review
 pad/main_8004218C,pad,42D8C-42D90,42DBC-42DC0,split,linker padding: junk bytes
-src/main/tu_42D90,game,42D90-43650,42DC0-43680,split,pad
-src/main/tu_43650,game,43650-43DC8,43680-43DF8,split,junk
+src/main/direction_pad,game,42D90-43650,42DC0-43680,split,pad
+src/main/string_hash_table,game,43650-43DC8,43680-43DF8,split,junk
 pad/main_800431C8,pad,43DC8-43DD0,43DF8-43E00,split,linker padding: junk bytes
-src/main/tu_43DD0,game,43DD0-455F0,43E00-45620,split,pad
-src/main/tu_455F0,game,455F0-462CC,45620-462FC,split,review
+src/main/gol_stream,game,43DD0-455F0,43E00-45620,split,pad
+src/main/gol_file_source,game,455F0-462CC,45620-462FC,split,review
 pad/main_800456CC,pad,462CC-462D0,462FC-46300,split,linker padding: junk bytes
-src/main/tu_462D0,game,462D0-463C0,46300-463F0,split,pad
-src/main/tu_463C0,game,463C0-4659C,463F0-465CC,split,review
+src/main/save_file_system,game,462D0-463C0,46300-463F0,split,pad
+src/main/save_game_file,game,463C0-4659C,463F0-465CC,split,review
 pad/main_8004599C,pad,4659C-465A0,465CC-465D0,split,linker padding: junk bytes
-src/main/tu_465A0,game,465A0-46B34,465D0-46B64,split,pad
+src/main/gol_string_table,game,465A0-46B34,465D0-46B64,split,pad
 pad/main_80045F34,pad,46B34-46B40,46B64-46B70,split,linker padding: junk bytes
-src/main/tu_46B40,game,46B40-476D8,46B70-47708,split,pad
+src/main/gol_file_parser,game,46B40-476D8,46B70-47708,split,pad
 pad/main_80046AD8,pad,476D8-476E0,47708-47710,split,linker padding: junk bytes
-src/main/tu_476E0,game,476E0-477BC,47710-477EC,split,pad
+src/main/lzss,game,476E0-477BC,47710-477EC,split,pad
 pad/main_80046BBC,pad,477BC-477C0,477EC-477F0,split,linker padding: junk bytes
-src/main/tu_477C0,game,477C0-48AD0,477F0-48B00,split,pad
-src/main/tu_48AD0,game,48AD0-49624,48B00-49664,split,junk
+src/main/n64_controller_system,game,477C0-48AD0,477F0-48B00,split,pad
+src/main/controller_device,game,48AD0-49624,48B00-49664,split,junk
 pad/main_80048A24,pad,49624-49630,49664-49670,split,linker padding: junk bytes
-src/main/tu_49630,game,49630-49A80,49670-49AC0,split,pad
-src/main/tu_49A80,game,49A80-49D50,49AC0-49D90,split,junk
-src/main/tu_49D50,game,49D50-49FFC,49D90-4A03C,split,junk
+src/main/rom_file,game,49630-49A80,49670-49AC0,split,pad
+src/main/pak_save_file,game,49A80-49D50,49AC0-49D90,split,junk
+src/main/pak_manager,game,49D50-49FFC,49D90-4A03C,split,junk
 pad/main_800493FC,pad,49FFC-4A000,4A03C-4A040,split,linker padding: junk bytes
-src/main/tu_4A000,game,4A000-4A9C0,4A040-4AA00,split,pad
-src/main/tu_4A9C0,game,4A9C0-4ACDC,4AA00-4AD1C,split,review
+src/main/pak_file_system,game,4A000-4A9C0,4A040-4AA00,split,pad
+src/main/gol_keyword_parser,game,4A9C0-4ACDC,4AA00-4AD1C,split,review
 pad/main_8004A0DC,pad,4ACDC-4ACE0,4AD1C-4AD20,split,linker padding: junk bytes
-src/main/tu_4ACE0,game,4ACE0-4B088,4AD20-4B0C8,split,pad
+src/main/headline_lists,game,4ACE0-4B088,4AD20-4B0C8,split,pad
 pad/main_8004A488,pad,4B088-4B090,4B0C8-4B0D0,split,linker padding: junk bytes
-src/main/tu_4B090,game,4B090-4B21C,4B0D0-4B25C,split,pad
+src/main/headline_page,game,4B090-4B21C,4B0D0-4B25C,split,pad
 pad/main_8004A61C,pad,4B21C-4B220,4B25C-4B260,split,linker padding: junk bytes
-src/main/tu_4B220,game,4B220-4B2E4,4B260-4B324,split,pad
+src/main/level_slot_flags,game,4B220-4B2E4,4B260-4B324,split,pad
 pad/main_8004A6E4,pad,4B2E4-4B2F0,4B324-4B330,split,linker padding: junk bytes
-src/main/tu_4B2F0,game,4B2F0-4B7C4,4B330-4B804,split,pad
+src/main/heap,game,4B2F0-4B7C4,4B330-4B804,split,pad
 pad/main_8004ABC4,pad,4B7C4-4B7D0,4B804-4B810,split,linker padding: junk bytes
-src/main/tu_4B7D0,game,4B7D0-4BF64,4B810-4BFA4,split,pad
+src/main/heap_pool,game,4B7D0-4BF64,4B810-4BFA4,split,pad
 pad/main_8004B364,pad,4BF64-4BF70,4BFA4-4BFB0,split,linker padding: junk bytes
-src/main/tu_4BF70,game,4BF70-4BF90,4BFB0-4BFD0,split,HeapPool D_800768F0 alone: its static constructor starts the text
-src/main/tu_4BF90,game,4BF90-4C054,4BFD0-4C094,split,"operator new/delete, heap-id stack"
+src/main/heap_pool_global,game,4BF70-4BF90,4BFB0-4BFD0,split,HeapPool D_800768F0 alone: its static constructor starts the text
+src/main/operator_new,game,4BF90-4C054,4BFD0-4C094,split,"operator new/delete, heap-id stack"
 pad/main_8004B454,pad,4C054-4C060,4C094-4C0A0,split,linker padding: junk bytes
-src/main/tu_4C060,game,4C060-4C370,4C0A0-4C3B0,split,pad
-src/main/tu_4C370,game,4C370-4C62C,4C3B0-4C66C,split,junk
+src/main/sound_front_end,game,4C060-4C370,4C0A0-4C3B0,split,pad
+src/main/music_player,game,4C370-4C62C,4C3B0-4C66C,split,junk
 pad/main_8004BA2C,pad,4C62C-4C630,4C66C-4C670,split,linker padding: junk bytes
-src/main/tu_4C630,game,4C630-4CD8C,4C670-4CDCC,split,pad
+src/main/sfx_voice,game,4C630-4CD8C,4C670-4CDCC,split,pad
 pad/main_8004C18C,pad,4CD8C-4CD90,4CDCC-4CDD0,split,linker padding: junk bytes
-src/main/tu_4CD90,game,4CD90-4D0CC,4CDD0-4D10C,split,pad
+src/main/sfx_set,game,4CD90-4D0CC,4CDD0-4D10C,split,pad
 pad/main_8004C4CC,pad,4D0CC-4D0D0,4D10C-4D110,split,linker padding: junk bytes
-src/main/tu_4D0D0,game,4D0D0-4D364,4D110-4D3A4,split,pad
+src/main/sfx_set_table,game,4D0D0-4D364,4D110-4D3A4,split,pad
 pad/main_8004C764,pad,4D364-4D370,4D3A4-4D3B0,split,linker padding: junk bytes
-src/main/tu_4D370,game,4D370-4DF7C,4D3B0-4DFBC,split,pad
+src/main/sfx_player,game,4D370-4DF7C,4D3B0-4DFBC,split,pad
 pad/main_8004D37C,pad,4DF7C-4DF80,4DFBC-4DFC0,split,linker padding: junk bytes
-src/main/tu_4DF80,game,4DF80-4E3BC,4DFC0-4E3FC,split,pad
+src/main/sfx_handle,game,4DF80-4E3BC,4DFC0-4E3FC,split,pad
 pad/main_8004D7BC,pad,4E3BC-4E3C0,4E3FC-4E400,split,linker padding: junk bytes
-src/main/tu_4E3C0,game,4E3C0-4E764,4E400-4E7A4,split,pad
+src/main/sfx_bank_list,game,4E3C0-4E764,4E400-4E7A4,split,pad
 pad/main_8004DB64,pad,4E764-4E770,4E7A4-4E7B0,split,linker padding: junk bytes
-src/main/tu_4E770,game,4E770-4E78C,4E7B0-4E7CC,split,pad
+src/main/sfx_sound,game,4E770-4E78C,4E7B0-4E7CC,split,pad
 pad/main_8004DB8C,pad,4E78C-4E790,4E7CC-4E7D0,split,linker padding: junk bytes
-src/main/tu_4E790,game,4E790-4E9B8,4E7D0-4E9F8,split,pad
+src/main/sfx_registry,game,4E790-4E9B8,4E7D0-4E9F8,split,pad
 pad/main_8004DDB8,pad,4E9B8-4E9C0,4E9F8-4EA00,split,linker padding: junk bytes
-src/main/tu_4E9C0,game,4E9C0-4ECD4,4EA00-4ED14,split,pad
+src/main/spb_reader,game,4E9C0-4ECD4,4EA00-4ED14,split,pad
 pad/main_8004E0D4,pad,4ECD4-4ECE0,4ED14-4ED20,split,linker padding: junk bytes
-src/main/tu_4ECE0,game,4ECE0-4EE50,4ED20-4EE90,split,pad
-src/main/tu_4EE50,game,4EE50-4F098,4EE90-4F0D8,split,junk
+src/main/smb_reader,game,4ECE0-4EE50,4ED20-4EE90,split,pad
+src/main/srb_reader,game,4EE50-4F098,4EE90-4F0D8,split,junk
 pad/main_8004E498,pad,4F098-4F0A0,4F0D8-4F0E0,split,linker padding: junk bytes
 rsp/rspboot,rsp,4F0A0-4F170,4F0E0-4F1B0,lib,RSP microcode text
 rsp/gspF3DEX2_NoN_fifo,rsp,4F170-50500,4F1B0-50540,lib,RSP microcode text
@@ -429,370 +429,370 @@ lib/gcc/src/_op_vdel,lib/gcc,64F40-64F5C,64FF0-6500C,lib,
 pad/main_8006435C,pad,64F5C-64F60,6500C-65010,split,linker padding: junk bytes
 link/main_ctors,link,,,split,"static-constructor list: .ctors of every object, a 0x10 slot each (end of main .rodata)"
 link/main_dtors,link,,,split,"static-destructor list: .dtors of every object, a 0x10 slot each"
-src/seg2/tu_85BC0,game,85BC0-86D18,85CC0-86E1C,split,pad
+src/seg2/game_session_frame,game,85BC0-86D18,85CC0-86E1C,split,pad
 pad/seg2_800BE938,pad,86D18-86D20,86E1C-86E20,split,linker padding: junk bytes
-src/seg2/tu_86D20,game,86D20-87EFC,86E20-87FFC,split,pad
+src/seg2/game_session,game,86D20-87EFC,86E20-87FFC,split,pad
 pad/seg2_800BFB1C,pad,87EFC-87F00,87FFC-88000,split,linker padding: junk bytes
-src/seg2/tu_87F00,game,87F00-87F5C,88000-8805C,split,pad
+src/seg2/game_session_clock,game,87F00-87F5C,88000-8805C,split,pad
 pad/seg2_800BFB7C,pad,87F5C-87F60,8805C-88060,split,linker padding: junk bytes
-src/seg2/tu_87F60,game,87F60-88198,88060-88298,split,pad
+src/seg2/debug_text,game,87F60-88198,88060-88298,split,pad
 pad/seg2_800BFDB8,pad,88198-881A0,88298-882A0,split,linker padding: junk bytes
-src/seg2/tu_881A0,game,881A0-88324,882A0-88424,split,pad
+src/seg2/session_runner,game,881A0-88324,882A0-88424,split,pad
 pad/seg2_800BFF44,pad,88324-88330,88424-88430,split,linker padding: junk bytes
-src/seg2/tu_88330,game,88330-885CC,88430-886FC,split,pad
+src/seg2/game_state_machine,game,88330-885CC,88430-886FC,split,pad
 pad/seg2_800C01EC,pad,885CC-885D0,886FC-88700,split,linker padding: junk bytes
-src/seg2/tu_885D0,game,885D0-88A74,88700-88BA4,split,pad
+src/seg2/game_state,game,885D0-88A74,88700-88BA4,split,pad
 pad/seg2_800C0694,pad,88A74-88A80,88BA4-88BB0,split,linker padding: junk bytes
-src/seg2/tu_88A80,game,88A80-89500,88BB0-89630,split,pad
-src/seg2/tu_89500,game,89500-89A44,89630-89B7C,split,junk
+src/seg2/cinema_state,game,88A80-89500,88BB0-89630,split,pad
+src/seg2/level_state,game,89500-89A44,89630-89B7C,split,junk
 pad/seg2_800C1664,pad,89A44-89A50,89B7C-89B80,split,linker padding: junk bytes
-src/seg2/tu_89A50,game,89A50-89D74,89B80-89EA4,split,pad
+src/seg2/pregame_state,game,89A50-89D74,89B80-89EA4,split,pad
 pad/seg2_800C1994,pad,89D74-89D80,89EA4-89EB0,split,linker padding: junk bytes
-src/seg2/tu_89D80,game,89D80-8A294,89EB0-8A3C4,split,pad
+src/seg2/front_end_state,game,89D80-8A294,89EB0-8A3C4,split,pad
 pad/seg2_800C1EB4,pad,8A294-8A2A0,8A3C4-8A3D0,split,linker padding: junk bytes
-src/seg2/tu_8A2A0,game,8A2A0-8A71C,8A3D0-8A84C,split,pad
+src/seg2/memcard_state,game,8A2A0-8A71C,8A3D0-8A84C,split,pad
 pad/seg2_800C233C,pad,8A71C-8A720,8A84C-8A850,split,linker padding: junk bytes
-src/seg2/tu_8A720,game,8A720-8AB08,8A850-8AC38,split,pad
+src/seg2/paper_state,game,8A720-8AB08,8A850-8AC38,split,pad
 pad/seg2_800C2728,pad,8AB08-8AB10,8AC38-8AC40,split,linker padding: junk bytes
-src/seg2/tu_8AB10,game,8AB10-8AC80,8AC40-8ADB0,split,pad
-src/seg2/tu_8AC80,game,8AC80-8AF84,8ADB0-8B0B4,split,review
+src/seg2/bbb_reader,game,8AB10-8AC80,8AC40-8ADB0,split,pad
+src/seg2/dmb_reader,game,8AC80-8AF84,8ADB0-8B0B4,split,review
 pad/seg2_800C2BA4,pad,8AF84-8AF90,8B0B4-8B0C0,split,linker padding: junk bytes
-src/seg2/tu_8AF90,game,8AF90-8BA88,8B0C0-8BBB8,split,pad
+src/seg2/edb_reader,game,8AF90-8BA88,8B0C0-8BBB8,split,pad
 pad/seg2_800C36A8,pad,8BA88-8BA90,8BBB8-8BBC0,split,linker padding: junk bytes
-src/seg2/tu_8BA90,game,8BA90-8D9E8,8BBC0-8DB18,split,pad
+src/seg2/ldb_reader,game,8BA90-8D9E8,8BBC0-8DB18,split,pad
 pad/seg2_800C5608,pad,8D9E8-8D9F0,8DB18-8DB20,split,linker padding: junk bytes
-src/seg2/tu_8D9F0,game,8D9F0-8E844,8DB20-8E974,split,pad
+src/seg2/obb_loader,game,8D9F0-8E844,8DB20-8E974,split,pad
 pad/seg2_800C6464,pad,8E844-8E850,8E974-8E980,split,linker padding: junk bytes
-src/seg2/tu_8E850,game,8E850-8F074,8E980-8F1A4,split,pad
+src/seg2/ocb_reader,game,8E850-8F074,8E980-8F1A4,split,pad
 pad/seg2_800C6C94,pad,8F074-8F080,8F1A4-8F1B0,split,linker padding: junk bytes
-src/seg2/tu_8F080,game,8F080-8F358,8F1B0-8F488,split,pad
+src/seg2/odb_reader,game,8F080-8F358,8F1B0-8F488,split,pad
 pad/seg2_800C6F78,pad,8F358-8F360,8F488-8F490,split,linker padding: junk bytes
-src/seg2/tu_8F360,game,8F360-8F7CC,8F490-8F8FC,split,"pad; possible cut before func_800C7180 (second chunk loader); no section evidence, kept whole"
+src/seg2/pgb_scb_reader,game,8F360-8F7CC,8F490-8F8FC,split,"pad; possible cut before func_800C7180 (second chunk loader); no section evidence, kept whole"
 pad/seg2_800C73EC,pad,8F7CC-8F7D0,8F8FC-8F900,split,linker padding: junk bytes
-src/seg2/tu_8F7D0,game,8F7D0-8FD94,8F900-8FEC4,split,pad
+src/seg2/udb_reader,game,8F7D0-8FD94,8F900-8FEC4,split,pad
 pad/seg2_800C79B4,pad,8FD94-8FDA0,8FEC4-8FED0,split,linker padding: junk bytes
-src/seg2/tu_8FDA0,game,8FDA0-90C08,8FED0-90D38,split,pad
+src/seg2/track_obj,game,8FDA0-90C08,8FED0-90D38,split,pad
 pad/seg2_800C8828,pad,90C08-90C10,90D38-90D40,split,linker padding: junk bytes
-src/seg2/tu_90C10,game,90C10-92F6C,90D40-9309C,split,pad
+src/seg2/track_obj_manager,game,90C10-92F6C,90D40-9309C,split,pad
 pad/seg2_800CAB8C,pad,92F6C-92F70,9309C-930A0,split,linker padding: junk bytes
-src/seg2/tu_92F70,game,92F70-92FD0,930A0-93100,split,pad
-src/seg2/tu_92FD0,game,92FD0-932BC,93100-933EC,split,review
+src/seg2/dispatch_entity,game,92F70-92FD0,930A0-93100,split,pad
+src/seg2/level_db,game,92FD0-932BC,93100-933EC,split,review
 pad/seg2_800CAEDC,pad,932BC-932C0,933EC-933F0,split,linker padding: junk bytes
-src/seg2/tu_932C0,game,932C0-9347C,933F0-935AC,split,pad
+src/seg2/level_record,game,932C0-9347C,933F0-935AC,split,pad
 pad/seg2_800CB09C,pad,9347C-93480,935AC-935B0,split,linker padding: junk bytes
-src/seg2/tu_93480,game,93480-93B5C,935B0-93C8C,split,pad
+src/seg2/demo_recording,game,93480-93B5C,935B0-93C8C,split,pad
 pad/seg2_800CB77C,pad,93B5C-93B60,93C8C-93C90,split,linker padding: junk bytes
-src/seg2/tu_93B60,game,93B60-93D24,93C90-93E54,split,pad
+src/seg2/directory_stack,game,93B60-93D24,93C90-93E54,split,pad
 pad/seg2_800CB944,pad,93D24-93D30,93E54-93E60,split,linker padding: junk bytes
-src/seg2/tu_93D30,game,93D30-94384,93E60-944B4,split,pad
+src/seg2/message_dispatcher,game,93D30-94384,93E60-944B4,split,pad
 pad/seg2_800CBFA4,pad,94384-94390,944B4-944C0,split,linker padding: junk bytes
-src/seg2/tu_94390,game,94390-949E0,944C0-94B10,split,pad
-src/seg2/tu_949E0,game,949E0-94A9C,94B10-94BCC,split,review
+src/seg2/object_name_table,game,94390-949E0,944C0-94B10,split,pad
+src/seg2/id_list,game,949E0-94A9C,94B10-94BCC,split,review
 pad/seg2_800CC6BC,pad,94A9C-94AA0,94BCC-94BD0,split,linker padding: junk bytes
-src/seg2/tu_94AA0,game,94AA0-96378,94BD0-964A8,split,pad
+src/seg2/level_table,game,94AA0-96378,94BD0-964A8,split,pad
 pad/seg2_800CDF98,pad,96378-96380,964A8-964B0,split,linker padding: junk bytes
-src/seg2/tu_96380,game,96380-967E8,964B0-96918,split,pad
+src/seg2/long_name_table,game,96380-967E8,964B0-96918,split,pad
 pad/seg2_800CE408,pad,967E8-967F0,96918-96920,split,linker padding: junk bytes
-src/seg2/tu_967F0,game,967F0-96E94,96920-96FC4,split,pad
+src/seg2/game_settings,game,967F0-96E94,96920-96FC4,split,pad
 pad/seg2_800CEAB4,pad,96E94-96EA0,96FC4-96FD0,split,linker padding: junk bytes
-src/seg2/tu_96EA0,game,96EA0-97030,96FD0-97160,split,pad
-src/seg2/tu_97030,game,97030-98084,97160-981B4,split,junk
+src/seg2/world_level_db,game,96EA0-97030,96FD0-97160,split,pad
+src/seg2/round_clock,game,97030-98084,97160-981B4,split,junk
 pad/seg2_800CFCA4,pad,98084-98090,981B4-981C0,split,linker padding: junk bytes
-src/seg2/tu_98090,game,98090-9843C,981C0-9856C,split,pad
+src/seg2/ui_level_db,game,98090-9843C,981C0-9856C,split,pad
 pad/seg2_800D005C,pad,9843C-98440,9856C-98570,split,linker padding: junk bytes
-src/seg2/tu_98440,game,98440-984B4,98570-985E4,split,pad
+src/seg2/message_entity,game,98440-984B4,98570-985E4,split,pad
 pad/seg2_800D00D4,pad,984B4-984C0,985E4-985F0,split,linker padding: junk bytes
-src/seg2/tu_984C0,game,984C0-98F4C,985F0-9907C,split,pad
+src/seg2/camera_driver,game,984C0-98F4C,985F0-9907C,split,pad
 pad/seg2_800D0B6C,pad,98F4C-98F50,9907C-99080,split,linker padding: junk bytes
-src/seg2/tu_98F50,game,98F50-9BBC8,99080-9BCF8,split,pad
+src/seg2/chase_camera,game,98F50-9BBC8,99080-9BCF8,split,pad
 pad/seg2_800D37E8,pad,9BBC8-9BBD0,9BCF8-9BD00,split,linker padding: junk bytes
-src/seg2/tu_9BBD0,game,9BBD0-9C46C,9BD00-9C59C,split,pad
+src/seg2/free_camera,game,9BBD0-9C46C,9BD00-9C59C,split,pad
 pad/seg2_800D408C,pad,9C46C-9C470,9C59C-9C5A0,split,linker padding: junk bytes
-src/seg2/tu_9C470,game,9C470-9CA64,9C5A0-9CB94,split,pad
+src/seg2/camera_rig,game,9C470-9CA64,9C5A0-9CB94,split,pad
 pad/seg2_800D4684,pad,9CA64-9CA70,9CB94-9CBA0,split,linker padding: junk bytes
-src/seg2/tu_9CA70,game,9CA70-9CD1C,9CBA0-9CE4C,split,pad
+src/seg2/input_handler,game,9CA70-9CD1C,9CBA0-9CE4C,split,pad
 pad/seg2_800D493C,pad,9CD1C-9CD20,9CE4C-9CE50,split,linker padding: junk bytes
-src/seg2/tu_9CD20,game,9CD20-9D0A4,9CE50-9D1D4,split,pad
+src/seg2/camera_input,game,9CD20-9D0A4,9CE50-9D1D4,split,pad
 pad/seg2_800D4CC4,pad,9D0A4-9D0B0,9D1D4-9D1E0,split,linker padding: junk bytes
-src/seg2/tu_9D0B0,game,9D0B0-9E2A8,9D1E0-9E3D8,split,pad
+src/seg2/input_router,game,9D0B0-9E2A8,9D1E0-9E3D8,split,pad
 pad/seg2_800D5EC8,pad,9E2A8-9E2B0,9E3D8-9E3E0,split,linker padding: junk bytes
-src/seg2/tu_9E2B0,game,9E2B0-9E530,9E3E0-9E660,split,pad
-src/seg2/tu_9E530,game,9E530-9F5B4,9E660-9F6E4,split,review
+src/seg2/menu_input,game,9E2B0-9E530,9E3E0-9E660,split,pad
+src/seg2/player_input,game,9E530-9F5B4,9E660-9F6E4,split,review
 pad/seg2_800D71D4,pad,9F5B4-9F5C0,9F6E4-9F6F0,split,linker padding: junk bytes
-src/seg2/tu_9F5C0,game,9F5C0-9F7B4,9F6F0-9F8E4,split,pad
+src/seg2/ui_background_item,game,9F5C0-9F7B4,9F6F0-9F8E4,split,pad
 pad/seg2_800D73D4,pad,9F7B4-9F7C0,9F8E4-9F8F0,split,linker padding: junk bytes
-src/seg2/tu_9F7C0,game,9F7C0-9FD9C,9F8F0-9FECC,split,pad
+src/seg2/ui_command_item,game,9F7C0-9FD9C,9F8F0-9FECC,split,pad
 pad/seg2_800D79BC,pad,9FD9C-9FDA0,9FECC-9FED0,split,linker padding: junk bytes
-src/seg2/tu_9FDA0,game,9FDA0-A1D64,9FED0-A1E94,split,pad
+src/seg2/ui_commands,game,9FDA0-A1D64,9FED0-A1E94,split,pad
 pad/seg2_800D9984,pad,A1D64-A1D70,A1E94-A1EA0,split,linker padding: junk bytes
-src/seg2/tu_A1D70,game,A1D70-A246C,A1EA0-A259C,split,pad
+src/seg2/headline_list,game,A1D70-A246C,A1EA0-A259C,split,pad
 pad/seg2_800DA08C,pad,A246C-A2470,A259C-A25A0,split,linker padding: junk bytes
-src/seg2/tu_A2470,game,A2470-A2C64,A25A0-A2D94,split,pad
+src/seg2/headline_db,game,A2470-A2C64,A25A0-A2D94,split,pad
 pad/seg2_800DA884,pad,A2C64-A2C70,A2D94-A2DA0,split,linker padding: junk bytes
-src/seg2/tu_A2C70,game,A2C70-A80A4,A2DA0-A8288,split,pad
+src/seg2/ui_manager,game,A2C70-A80A4,A2DA0-A8288,split,pad
 pad/seg2_800DFCC4,pad,A80A4-A80B0,A8288-A8290,split,linker padding: junk bytes
-src/seg2/tu_A80B0,game,A80B0-AC36C,A8290-AC54C,split,pad
+src/seg2/route_map,game,A80B0-AC36C,A8290-AC54C,split,pad
 pad/seg2_800E3F8C,pad,AC36C-AC370,AC54C-AC550,split,linker padding: junk bytes
-src/seg2/tu_AC370,game,AC370-AC438,AC550-AC618,split,pad
+src/seg2/screen_table,game,AC370-AC438,AC550-AC618,split,pad
 pad/seg2_800E4058,pad,AC438-AC440,AC618-AC620,split,linker padding: junk bytes
-src/seg2/tu_AC440,game,AC440-AEDD4,AC620-AEFD8,split,pad
+src/seg2/pak_save_menu,game,AC440-AEDD4,AC620-AEFD8,split,pad
 pad/seg2_800E69F4,pad,AEDD4-AEDE0,AEFD8-AEFE0,split,linker padding: junk bytes
-src/seg2/tu_AEDE0,game,AEDE0-AFA24,AEFE0-AFC24,split,pad
+src/seg2/controller_pak_menu,game,AEDE0-AFA24,AEFE0-AFC24,split,pad
 pad/seg2_800E7644,pad,AFA24-AFA30,AFC24-AFC30,split,linker padding: junk bytes
-src/seg2/tu_AFA30,game,AFA30-B00D4,AFC30-B02D4,split,pad
+src/seg2/ui_element,game,AFA30-B00D4,AFC30-B02D4,split,pad
 pad/seg2_800E7CF4,pad,B00D4-B00E0,B02D4-B02E0,split,linker padding: junk bytes
-src/seg2/tu_B00E0,game,B00E0-B13E0,B02E0-B15E0,split,pad
-src/seg2/tu_B13E0,game,B13E0-B1674,B15E0-B1874,split,junk
+src/seg2/cheat_codes,game,B00E0-B13E0,B02E0-B15E0,split,pad
+src/seg2/ui_option_item,game,B13E0-B1674,B15E0-B1874,split,junk
 pad/seg2_800E9294,pad,B1674-B1680,B1874-B1880,split,linker padding: junk bytes
-src/seg2/tu_B1680,game,B1680-B1CC0,B1880-B1EC0,split,pad
-src/seg2/tu_B1CC0,game,B1CC0-B2214,B1EC0-B2414,split,junk
+src/seg2/ui_model_item,game,B1680-B1CC0,B1880-B1EC0,split,pad
+src/seg2/ui_caption,game,B1CC0-B2214,B1EC0-B2414,split,junk
 pad/seg2_800E9E34,pad,B2214-B2220,B2414-B2420,split,linker padding: junk bytes
-src/seg2/tu_B2220,game,B2220-B31C4,B2420-B33C4,split,pad
+src/seg2/tutorial,game,B2220-B31C4,B2420-B33C4,split,pad
 pad/seg2_800EADE4,pad,B31C4-B31D0,B33C4-B33D0,split,linker padding: junk bytes
-src/seg2/tu_B31D0,game,B31D0-B3764,B33D0-B3964,split,pad
+src/seg2/script_cache,game,B31D0-B3764,B33D0-B3964,split,pad
 pad/seg2_800EB384,pad,B3764-B3770,B3964-B3970,split,linker padding: junk bytes
-src/seg2/tu_B3770,game,B3770-B38B8,B3970-B3AB8,split,pad
+src/seg2/token_list,game,B3770-B38B8,B3970-B3AB8,split,pad
 pad/seg2_800EB4D8,pad,B38B8-B38C0,B3AB8-B3AC0,split,linker padding: junk bytes
-src/seg2/tu_B38C0,game,B38C0-B48C4,B3AC0-B4AC4,split,"pad; possible cut before func_800EB860 (scene data holder after the object-list class); no section evidence, kept whole"
+src/seg2/object_table,game,B38C0-B48C4,B3AC0-B4AC4,split,"pad; possible cut before func_800EB860 (scene data holder after the object-list class); no section evidence, kept whole"
 pad/seg2_800EC4E4,pad,B48C4-B48D0,B4AC4-B4AD0,split,linker padding: junk bytes
-src/seg2/tu_B48D0,game,B48D0-B491C,B4AD0-B4B1C,split,pad
+src/seg2/behavior_state,game,B48D0-B491C,B4AD0-B4B1C,split,pad
 pad/seg2_800EC53C,pad,B491C-B4920,B4B1C-B4B20,split,linker padding: junk bytes
-src/seg2/tu_B4920,game,B4920-B78E8,B4B20-B7AE8,split,pad
+src/seg2/collision_grid,game,B4920-B78E8,B4B20-B7AE8,split,pad
 pad/seg2_800EF508,pad,B78E8-B78F0,B7AE8-B7AF0,split,linker padding: junk bytes
-src/seg2/tu_B78F0,game,B78F0-B8300,B7AF0-B8500,split,pad
-src/seg2/tu_B8300,game,B8300-BA01C,B8500-BA21C,split,review
+src/seg2/world_collision,game,B78F0-B8300,B7AF0-B8500,split,pad
+src/seg2/object_record,game,B8300-BA01C,B8500-BA21C,split,review
 pad/seg2_800F1C3C,pad,BA01C-BA020,BA21C-BA220,split,linker padding: junk bytes
-src/seg2/tu_BA020,game,BA020-BA37C,BA220-BA57C,split,pad
+src/seg2/object_record_list,game,BA020-BA37C,BA220-BA57C,split,pad
 pad/seg2_800F1F9C,pad,BA37C-BA380,BA57C-BA580,split,linker padding: junk bytes
-src/seg2/tu_BA380,game,BA380-BCA98,BA580-BCC98,split,pad
+src/seg2/game_object_manager,game,BA380-BCA98,BA580-BCC98,split,pad
 pad/seg2_800F46B8,pad,BCA98-BCAA0,BCC98-BCCA0,split,linker padding: junk bytes
-src/seg2/tu_BCAA0,game,BCAA0-BCF98,BCCA0-BD198,split,pad
+src/seg2/object_desc,game,BCAA0-BCF98,BCCA0-BD198,split,pad
 pad/seg2_800F4BB8,pad,BCF98-BCFA0,BD198-BD1A0,split,linker padding: junk bytes
-src/seg2/tu_BCFA0,game,BCFA0-BD778,BD1A0-BD978,split,pad
+src/seg2/object_desc_db,game,BCFA0-BD778,BD1A0-BD978,split,pad
 pad/seg2_800F5398,pad,BD778-BD780,BD978-BD980,split,linker padding: junk bytes
-src/seg2/tu_BD780,game,BD780-BD99C,BD980-BDB9C,split,pad
+src/seg2/billboard_object,game,BD780-BD99C,BD980-BDB9C,split,pad
 pad/seg2_800F55BC,pad,BD99C-BD9A0,BDB9C-BDBA0,split,linker padding: junk bytes
-src/seg2/tu_BD9A0,game,BD9A0-BE2F0,BDBA0-BE4F0,split,pad
-src/seg2/tu_BE2F0,game,BE2F0-BFF48,BE4F0-C0148,split,"junk; possible cut before func_800F7A40 (byte-set class like tu_B3770); no section evidence, kept whole"
+src/seg2/house_events,game,BD9A0-BE2F0,BDBA0-BE4F0,split,pad
+src/seg2/route,game,BE2F0-BFF48,BE4F0-C0148,split,"junk; possible cut before func_800F7A40 (byte-set class like tu_B3770); no section evidence, kept whole"
 pad/seg2_800F7B68,pad,BFF48-BFF50,C0148-C0150,split,linker padding: junk bytes
-src/seg2/tu_BFF50,game,BFF50-C2E48,C0150-C3048,split,pad
+src/seg2/game_object,game,BFF50-C2E48,C0150-C3048,split,pad
 pad/seg2_800FAA68,pad,C2E48-C2E50,C3048-C3050,split,linker padding: junk bytes
 src/seg2/tu_C2E50,game,C2E50-C2EFC,C3050-C30FC,split,pad
 pad/seg2_800FAB1C,pad,C2EFC-C2F00,C30FC-C3100,split,linker padding: junk bytes
-src/seg2/tu_C2F00,game,C2F00-CA334,C3100-CA534,split,pad
+src/seg2/scripted_object,game,C2F00-CA334,C3100-CA534,split,pad
 pad/seg2_80101F54,pad,CA334-CA340,CA534-CA540,split,linker padding: junk bytes
-src/seg2/tu_CA340,game,CA340-CA5E0,CA540-CA7E0,split,pad
+src/seg2/pulsing_object,game,CA340-CA5E0,CA540-CA7E0,split,pad
 src/seg2/tu_CA5E0,game,CA5E0-CA700,CA7E0-CA900,split,junk
 src/seg2/tu_CA700,game,CA700-CA7AC,CA900-CA9AC,split,review
 pad/seg2_801023CC,pad,CA7AC-CA7B0,CA9AC-CA9B0,split,linker padding: junk bytes
 src/seg2/tu_CA7B0,game,CA7B0-CA85C,CA9B0-CAA5C,split,pad
 pad/seg2_8010247C,pad,CA85C-CA860,CAA5C-CAA60,split,linker padding: junk bytes
-src/seg2/tu_CA860,game,CA860-CFE14,CAA60-D0014,split,pad
+src/seg2/player,game,CA860-CFE14,CAA60-D0014,split,pad
 pad/seg2_80107A34,pad,CFE14-CFE20,D0014-D0020,split,linker padding: junk bytes
-src/seg2/tu_CFE20,game,CFE20-D0198,D0020-D0398,split,pad
+src/seg2/collectable,game,CFE20-D0198,D0020-D0398,split,pad
 pad/seg2_80107DB8,pad,D0198-D01A0,D0398-D03A0,split,linker padding: junk bytes
 src/seg2/tu_D01A0,game,D01A0-D024C,D03A0-D044C,split,pad
 pad/seg2_80107E6C,pad,D024C-D0250,D044C-D0450,split,linker padding: junk bytes
-src/seg2/tu_D0250,game,D0250-D03EC,D0450-D05EC,split,pad
+src/seg2/newspaper,game,D0250-D03EC,D0450-D05EC,split,pad
 pad/seg2_8010800C,pad,D03EC-D03F0,D05EC-D05F0,split,linker padding: junk bytes
 src/seg2/tu_D03F0,game,D03F0-D049C,D05F0-D069C,split,pad
 pad/seg2_801080BC,pad,D049C-D04A0,D069C-D06A0,split,linker padding: junk bytes
-src/seg2/tu_D04A0,game,D04A0-D0704,D06A0-D0904,split,pad
+src/seg2/collide_object,game,D04A0-D0704,D06A0-D0904,split,pad
 pad/seg2_80108324,pad,D0704-D0710,D0904-D0910,split,linker padding: junk bytes
-src/seg2/tu_D0710,game,D0710-D07A8,D0910-D09A8,split,pad
+src/seg2/motion_state,game,D0710-D07A8,D0910-D09A8,split,pad
 pad/seg2_801083C8,pad,D07A8-D07B0,D09A8-D09B0,split,linker padding: junk bytes
-src/seg2/tu_D07B0,game,D07B0-D09FC,D09B0-D0BFC,split,pad
+src/seg2/aiming_motion,game,D07B0-D09FC,D09B0-D0BFC,split,pad
 pad/seg2_8010861C,pad,D09FC-D0A00,D0BFC-D0C00,split,linker padding: junk bytes
-src/seg2/tu_D0A00,game,D0A00-D0BE8,D0C00-D0DE8,split,pad
+src/seg2/attached_motion,game,D0A00-D0BE8,D0C00-D0DE8,split,pad
 pad/seg2_80108808,pad,D0BE8-D0BF0,D0DE8-D0DF0,split,linker padding: junk bytes
-src/seg2/tu_D0BF0,game,D0BF0-D1838,D0DF0-D1A38,split,pad
+src/seg2/chase_motion,game,D0BF0-D1838,D0DF0-D1A38,split,pad
 pad/seg2_80109458,pad,D1838-D1840,D1A38-D1A40,split,linker padding: junk bytes
-src/seg2/tu_D1840,game,D1840-D5368,D1A40-D5568,split,pad
+src/seg2/driving_motion,game,D1840-D5368,D1A40-D5568,split,pad
 pad/seg2_8010CF88,pad,D5368-D5370,D5568-D5570,split,linker padding: junk bytes
-src/seg2/tu_D5370,game,D5370-D565C,D5570-D585C,split,pad
+src/seg2/motion_state_factory,game,D5370-D565C,D5570-D585C,split,pad
 pad/seg2_8010D27C,pad,D565C-D5660,D585C-D5860,split,linker padding: junk bytes
-src/seg2/tu_D5660,game,D5660-D5C88,D5860-D5E88,split,pad
+src/seg2/falling_motion,game,D5660-D5C88,D5860-D5E88,split,pad
 pad/seg2_8010D8A8,pad,D5C88-D5C90,D5E88-D5E90,split,linker padding: junk bytes
-src/seg2/tu_D5C90,game,D5C90-D5CF4,D5E90-D5EF4,split,pad
+src/seg2/flee_motion,game,D5C90-D5CF4,D5E90-D5EF4,split,pad
 pad/seg2_8010D914,pad,D5CF4-D5D00,D5EF4-D5F00,split,linker padding: junk bytes
-src/seg2/tu_D5D00,game,D5D00-D5D6C,D5F00-D5F6C,split,pad
+src/seg2/flying_motion,game,D5D00-D5D6C,D5F00-D5F6C,split,pad
 pad/seg2_8010D98C,pad,D5D6C-D5D70,D5F6C-D5F70,split,linker padding: junk bytes
-src/seg2/tu_D5D70,game,D5D70-D6330,D5F70-D6530,split,pad
-src/seg2/tu_D6330,game,D6330-D6588,D6530-D6788,split,junk
+src/seg2/forward_motion,game,D5D70-D6330,D5F70-D6530,split,pad
+src/seg2/goto_motion,game,D6330-D6588,D6530-D6788,split,junk
 pad/seg2_8010E1A8,pad,D6588-D6590,D6788-D6790,split,linker padding: junk bytes
-src/seg2/tu_D6590,game,D6590-D667C,D6790-D687C,split,pad
+src/seg2/return_home_motion,game,D6590-D667C,D6790-D687C,split,pad
 pad/seg2_8010E29C,pad,D667C-D6680,D687C-D6880,split,linker padding: junk bytes
-src/seg2/tu_D6680,game,D6680-D67A4,D6880-D69A4,split,pad
+src/seg2/rising_motion,game,D6680-D67A4,D6880-D69A4,split,pad
 pad/seg2_8010E3C4,pad,D67A4-D67B0,D69A4-D69B0,split,linker padding: junk bytes
-src/seg2/tu_D67B0,game,D67B0-D69F0,D69B0-D6BF0,split,pad
-src/seg2/tu_D69F0,game,D69F0-D6F44,D6BF0-D7144,split,junk
+src/seg2/rotating_motion,game,D67B0-D69F0,D69B0-D6BF0,split,pad
+src/seg2/slide_motion,game,D69F0-D6F44,D6BF0-D7144,split,junk
 pad/seg2_8010EB64,pad,D6F44-D6F50,D7144-D7150,split,linker padding: junk bytes
-src/seg2/tu_D6F50,game,D6F50-D6FC0,D7150-D71C0,split,pad
-src/seg2/tu_D6FC0,game,D6FC0-D719C,D71C0-D739C,split,junk
+src/seg2/smashing_motion,game,D6F50-D6FC0,D7150-D71C0,split,pad
+src/seg2/stationary_motion,game,D6FC0-D719C,D71C0-D739C,split,junk
 pad/seg2_8010EDBC,pad,D719C-D71A0,D739C-D73A0,split,linker padding: junk bytes
-src/seg2/tu_D71A0,game,D71A0-D7A68,D73A0-D7C68,split,pad
+src/seg2/strict_path_motion,game,D71A0-D7A68,D73A0-D7C68,split,pad
 pad/seg2_8010F688,pad,D7A68-D7A70,D7C68-D7C70,split,linker padding: junk bytes
-src/seg2/tu_D7A70,game,D7A70-D85A0,D7C70-D87A0,split,pad
-src/seg2/tu_D85A0,game,D85A0-D9018,D87A0-D9218,split,junk
+src/seg2/wander_motion,game,D7A70-D85A0,D7C70-D87A0,split,pad
+src/seg2/animation_motion,game,D85A0-D9018,D87A0-D9218,split,junk
 pad/seg2_80110C38,pad,D9018-D9020,D9218-D9220,split,linker padding: junk bytes
-src/seg2/tu_D9020,game,D9020-D9664,D9220-D9864,split,pad
+src/seg2/homing_motion,game,D9020-D9664,D9220-D9864,split,pad
 pad/seg2_80111284,pad,D9664-D9670,D9864-D9870,split,linker padding: junk bytes
-src/seg2/tu_D9670,game,D9670-D980C,D9870-D9A0C,split,pad
+src/seg2/collision_grid_link,game,D9670-D980C,D9870-D9A0C,split,pad
 pad/seg2_8011142C,pad,D980C-D9810,D9A0C-D9A10,split,linker padding: junk bytes
-src/seg2/tu_D9810,game,D9810-D991C,D9A10-D9B1C,split,pad
+src/seg2/collision_manager,game,D9810-D991C,D9A10-D9B1C,split,pad
 pad/seg2_8011153C,pad,D991C-D9920,D9B1C-D9B20,split,linker padding: junk bytes
-src/seg2/tu_D9920,game,D9920-DB5A8,D9B20-DB7A8,split,pad
+src/seg2/path,game,D9920-DB5A8,D9B20-DB7A8,split,pad
 pad/seg2_801131C8,pad,DB5A8-DB5B0,DB7A8-DB7B0,split,linker padding: junk bytes
-src/seg2/tu_DB5B0,game,DB5B0-DB7E0,DB7B0-DB9E0,split,pad
-src/seg2/tu_DB7E0,game,DB7E0-DBD9C,DB9E0-DBF9C,split,review
+src/seg2/ground_table,game,DB5B0-DB7E0,DB7B0-DB9E0,split,pad
+src/seg2/region,game,DB7E0-DBD9C,DB9E0-DBF9C,split,review
 pad/seg2_801139BC,pad,DBD9C-DBDA0,DBF9C-DBFA0,split,linker padding: junk bytes
-src/seg2/tu_DBDA0,game,DBDA0-DBE14,DBFA0-DC014,split,pad
+src/seg2/visual,game,DBDA0-DBE14,DBFA0-DC014,split,pad
 pad/seg2_80113A34,pad,DBE14-DBE20,DC014-DC020,split,linker padding: junk bytes
-src/seg2/tu_DBE20,game,DBE20-DDCC0,DC020-DDEC0,split,pad
-src/seg2/tu_DDCC0,game,DDCC0-DDE24,DDEC0-DE024,split,review
+src/seg2/text_renderer,game,DBE20-DDCC0,DC020-DDEC0,split,pad
+src/seg2/bsp_world_object,game,DDCC0-DDE24,DDEC0-DE024,split,review
 pad/seg2_80115A44,pad,DDE24-DDE30,DE024-DE030,split,linker padding: junk bytes
-src/seg2/tu_DDE30,game,DDE30-DDF58,DE030-DE158,split,pad
+src/seg2/hidden_world_object,game,DDE30-DDF58,DE030-DE158,split,pad
 pad/seg2_80115B78,pad,DDF58-DDF60,DE158-DE160,split,linker padding: junk bytes
-src/seg2/tu_DDF60,game,DDF60-DE2B0,DE160-DE4B0,split,pad
-src/seg2/tu_DE2B0,game,DE2B0-DE738,DE4B0-DE938,split,review
+src/seg2/world_object_factory,game,DDF60-DE2B0,DE160-DE4B0,split,pad
+src/seg2/anim_world_object,game,DE2B0-DE738,DE4B0-DE938,split,review
 pad/seg2_80116358,pad,DE738-DE740,DE938-DE940,split,linker padding: junk bytes
-src/seg2/tu_DE740,game,DE740-DE8B4,DE940-DEAB4,split,pad
+src/seg2/static_world_object,game,DE740-DE8B4,DE940-DEAB4,split,pad
 pad/seg2_801164D4,pad,DE8B4-DE8C0,DEAB4-DEAC0,split,linker padding: junk bytes
-src/seg2/tu_DE8C0,game,DE8C0-DE958,DEAC0-DEB58,split,pad
+src/seg2/player_world_object,game,DE8C0-DE958,DEAC0-DEB58,split,pad
 pad/seg2_80116578,pad,DE958-DE960,DEB58-DEB60,split,linker padding: junk bytes
-src/seg2/tu_DE960,game,DE960-DFF08,DEB60-E0108,split,pad
+src/seg2/world_object,game,DE960-DFF08,DEB60-E0108,split,pad
 pad/seg2_80117B28,pad,DFF08-DFF10,E0108-E0110,split,linker padding: junk bytes
-src/seg2/tu_DFF10,game,DFF10-E0074,E0110-E0274,split,pad
+src/seg2/billboard_world_object,game,DFF10-E0074,E0110-E0274,split,pad
 pad/seg2_80117C94,pad,E0074-E0080,E0274-E0280,split,linker padding: junk bytes
-src/seg2/tu_E0080,game,E0080-E0238,E0280-E0438,split,pad
+src/seg2/collision_world_object,game,E0080-E0238,E0280-E0438,split,pad
 pad/seg2_80117E58,pad,E0238-E0240,E0438-E0440,split,linker padding: junk bytes
-src/seg2/tu_E0240,game,E0240-E145C,E0440-E165C,split,pad
+src/seg2/trail,game,E0240-E145C,E0440-E165C,split,pad
 pad/seg2_8011907C,pad,E145C-E1460,E165C-E1660,split,linker padding: junk bytes
-src/seg2/tu_E1460,game,E1460-E16D0,E1660-E18D0,split,pad
-src/seg2/tu_E16D0,game,E16D0-E180C,E18D0-E1A0C,split,review
+src/seg2/effect,game,E1460-E16D0,E1660-E18D0,split,pad
+src/seg2/effect_type4,game,E16D0-E180C,E18D0-E1A0C,split,review
 pad/seg2_8011942C,pad,E180C-E1810,E1A0C-E1A10,split,linker padding: junk bytes
-src/seg2/tu_E1810,game,E1810-E1CC0,E1A10-E1EC0,split,pad
-src/seg2/tu_E1CC0,game,E1CC0-E2428,E1EC0-E2628,split,junk
+src/seg2/effect_master,game,E1810-E1CC0,E1A10-E1EC0,split,pad
+src/seg2/model_effect,game,E1CC0-E2428,E1EC0-E2628,split,junk
 pad/seg2_8011A048,pad,E2428-E2430,E2628-E2630,split,linker padding: junk bytes
-src/seg2/tu_E2430,game,E2430-E27D8,E2630-E29D8,split,pad
+src/seg2/palette_cycle_effect,game,E2430-E27D8,E2630-E29D8,split,pad
 pad/seg2_8011A3F8,pad,E27D8-E27E0,E29D8-E29E0,split,linker padding: junk bytes
-src/seg2/tu_E27E0,game,E27E0-E3238,E29E0-E3438,split,pad
+src/seg2/particle_effect,game,E27E0-E3238,E29E0-E3438,split,pad
 pad/seg2_8011AE58,pad,E3238-E3240,E3438-E3440,split,linker padding: junk bytes
-src/seg2/tu_E3240,game,E3240-E337C,E3440-E357C,split,pad
+src/seg2/effect_type2,game,E3240-E337C,E3440-E357C,split,pad
 pad/seg2_8011AF9C,pad,E337C-E3380,E357C-E3580,split,linker padding: junk bytes
-src/seg2/tu_E3380,game,E3380-E33CC,E3580-E35CC,split,pad
+src/seg2/effect_record,game,E3380-E33CC,E3580-E35CC,split,pad
 pad/seg2_8011AFEC,pad,E33CC-E33D0,E35CC-E35D0,split,linker padding: junk bytes
-src/seg2/tu_E33D0,game,E33D0-E3444,E35D0-E3644,split,pad
+src/seg2/effect_type4_record,game,E33D0-E3444,E35D0-E3644,split,pad
 pad/seg2_8011B064,pad,E3444-E3450,E3644-E3650,split,linker padding: junk bytes
-src/seg2/tu_E3450,game,E3450-E448C,E3650-E468C,split,pad
+src/seg2/effect_database,game,E3450-E448C,E3650-E468C,split,pad
 pad/seg2_8011C0AC,pad,E448C-E4490,E468C-E4690,split,linker padding: junk bytes
-src/seg2/tu_E4490,game,E4490-E44F8,E4690-E46F8,split,pad
+src/seg2/model_effect_record,game,E4490-E44F8,E4690-E46F8,split,pad
 pad/seg2_8011C118,pad,E44F8-E4500,E46F8-E4700,split,linker padding: junk bytes
-src/seg2/tu_E4500,game,E4500-E455C,E4700-E475C,split,pad
+src/seg2/palette_cycle_record,game,E4500-E455C,E4700-E475C,split,pad
 pad/seg2_8011C17C,pad,E455C-E4560,E475C-E4760,split,linker padding: junk bytes
-src/seg2/tu_E4560,game,E4560-E4624,E4760-E4824,split,pad
+src/seg2/particle_effect_record,game,E4560-E4624,E4760-E4824,split,pad
 pad/seg2_8011C244,pad,E4624-E4630,E4824-E4830,split,linker padding: junk bytes
-src/seg2/tu_E4630,game,E4630-E470C,E4830-E490C,split,"pad; possible cut before func_8011C2C0 (second E3380-derived class); no section evidence, kept whole"
+src/seg2/effect_type_records,game,E4630-E470C,E4830-E490C,split,"pad; possible cut before func_8011C2C0 (second E3380-derived class); no section evidence, kept whole"
 pad/seg2_8011C32C,pad,E470C-E4710,E490C-E4910,split,linker padding: junk bytes
-src/seg2/tu_E4710,game,E4710-E47CC,E4910-E49CC,split,pad
+src/seg2/trail_effect_record,game,E4710-E47CC,E4910-E49CC,split,pad
 pad/seg2_8011C3EC,pad,E47CC-E47D0,E49CC-E49D0,split,linker padding: junk bytes
-src/seg2/tu_E47D0,game,E47D0-E4DA4,E49D0-E4FA4,split,pad
+src/seg2/effect_resource_list,game,E47D0-E4DA4,E49D0-E4FA4,split,pad
 pad/seg2_8011C9C4,pad,E4DA4-E4DB0,E4FA4-E4FB0,split,linker padding: junk bytes
-src/seg2/tu_E4DB0,game,E4DB0-E4F74,E4FB0-E5174,split,pad
+src/seg2/effect_resources,game,E4DB0-E4F74,E4FB0-E5174,split,pad
 pad/seg2_8011CB94,pad,E4F74-E4F80,E5174-E5180,split,linker padding: junk bytes
-src/seg2/tu_E4F80,game,E4F80-E50BC,E5180-E52BC,split,pad
+src/seg2/effect_type1,game,E4F80-E50BC,E5180-E52BC,split,pad
 pad/seg2_8011CCDC,pad,E50BC-E50C0,E52BC-E52C0,split,linker padding: junk bytes
-src/seg2/tu_E50C0,game,E50C0-E5924,E52C0-E5B24,split,pad
+src/seg2/trail_effect,game,E50C0-E5924,E52C0-E5B24,split,pad
 pad/seg2_8011D544,pad,E5924-E5930,E5B24-E5B30,split,linker padding: junk bytes
-src/seg2/tu_E5930,game,E5930-E5AA8,E5B30-E5CA8,split,pad
+src/seg2/gol_bsp_model_entity,game,E5930-E5AA8,E5B30-E5CA8,split,pad
 pad/seg2_8011D6C8,pad,E5AA8-E5AB0,E5CA8-E5CB0,split,linker padding: junk bytes
-src/seg2/tu_E5AB0,game,E5AB0-E7450,E5CB0-E7650,split,"pad; Unk_800BCC90 (.bdb BSP tree), ends with its local destructor and inline accessors"
-src/seg2/tu_E7450,game,E7450-E7548,E7650-E7748,split,cut after tu_E5AB0's deferred inline bodies; GolBoundedEntity
+src/seg2/bsp_tree,game,E5AB0-E7450,E5CB0-E7650,split,"pad; Unk_800BCC90 (.bdb BSP tree), ends with its local destructor and inline accessors"
+src/seg2/gol_bounded_entity,game,E7450-E7548,E7650-E7748,split,cut after tu_E5AB0's deferred inline bodies; GolBoundedEntity
 pad/seg2_8011F168,pad,E7548-E7550,E7748-E7750,split,linker padding: junk bytes
-src/seg2/tu_E7550,game,E7550-E8FC8,E7750-E91C8,split,pad
+src/seg2/gol_bounding_volume,game,E7550-E8FC8,E7750-E91C8,split,pad
 pad/seg2_80120BE8,pad,E8FC8-E8FD0,E91C8-E91D0,split,linker padding: junk bytes
-src/seg2/tu_E8FD0,game,E8FD0-E9740,E91D0-E9940,split,pad
-src/seg2/tu_E9740,game,E9740-E99C8,E9940-E9BC8,split,junk
+src/seg2/gol_image_database,game,E8FD0-E9740,E91D0-E9940,split,pad
+src/seg2/gol_img_file_writer,game,E9740-E99C8,E9940-E9BC8,split,junk
 pad/seg2_801215E8,pad,E99C8-E99D0,E9BC8-E9BD0,split,linker padding: junk bytes
-src/seg2/tu_E99D0,game,E99D0-E9AD4,E9BD0-E9CD4,split,pad
+src/seg2/material_key,game,E99D0-E9AD4,E9BD0-E9CD4,split,pad
 pad/seg2_801216F4,pad,E9AD4-E9AE0,E9CD4-E9CE0,split,linker padding: junk bytes
-src/seg2/tu_E9AE0,game,E9AE0-EA5C8,E9CE0-EA7C8,split,pad
+src/seg2/gol_material_database,game,E9AE0-EA5C8,E9CE0-EA7C8,split,pad
 pad/seg2_801221E8,pad,EA5C8-EA5D0,EA7C8-EA7D0,split,linker padding: junk bytes
-src/seg2/tu_EA5D0,game,EA5D0-EAD44,EA7D0-EAF44,split,pad
+src/seg2/gol_world_entity,game,EA5D0-EAD44,EA7D0-EAF44,split,pad
 pad/seg2_80122964,pad,EAD44-EAD50,EAF44-EAF50,split,linker padding: junk bytes
-src/seg2/tu_EAD50,game,EAD50-EB720,EAF50-EB920,split,pad
-src/seg2/tu_EB720,game,EB720-ECC20,EB920-ECE20,split,review
-src/seg2/tu_ECC20,game,ECC20-ED55C,ECE20-ED75C,split,junk
+src/seg2/gol_entity_group,game,EAD50-EB720,EAF50-EB920,split,pad
+src/seg2/particle_system,game,EB720-ECC20,EB920-ECE20,split,review
+src/seg2/gol_skeleton_base,game,ECC20-ED55C,ECE20-ED75C,split,junk
 pad/seg2_8012517C,pad,ED55C-ED560,ED75C-ED760,split,linker padding: junk bytes
-src/seg2/tu_ED560,game,ED560-ED9EC,ED760-EDBEC,split,pad
+src/seg2/gol_billboard,game,ED560-ED9EC,ED760-EDBEC,split,pad
 pad/seg2_8012560C,pad,ED9EC-ED9F0,EDBEC-EDBF0,split,linker padding: junk bytes
-src/seg2/tu_ED9F0,game,ED9F0-EDB04,EDBF0-EDD04,split,pad
+src/seg2/particle,game,ED9F0-EDB04,EDBF0-EDD04,split,pad
 pad/seg2_80125724,pad,EDB04-EDB10,EDD04-EDD10,split,linker padding: junk bytes
-src/seg2/tu_EDB10,game,EDB10-EDC30,EDD10-EDE30,split,pad
-src/seg2/tu_EDC30,game,EDC30-EDC58,EDE30-EDE58,split,junk
+src/seg2/gol_surface_device,game,EDB10-EDC30,EDD10-EDE30,split,pad
+src/seg2/empty_virtuals,game,EDC30-EDC58,EDE30-EDE58,split,junk
 pad/seg2_80125878,pad,EDC58-EDC60,EDE58-EDE60,split,linker padding: junk bytes
 link/seg2_ctors,link,,,split,"static-constructor list of seg2 (end of seg2 .rodata), run by func_80007D14"
-src/seg3/tu_F5430,game,F5430-F5C78,F5640-F5E88,split,pad
+src/seg3/cinema_element,game,F5430-F5C78,F5640-F5E88,split,pad
 pad/seg3_8012D948,pad,F5C78-F5C80,F5E88-F5E90,split,linker padding: junk bytes
-src/seg3/tu_F5C80,game,F5C80-F97F8,F5E90-F9A08,split,pad
+src/seg3/cinema_scene,game,F5C80-F97F8,F5E90-F9A08,split,pad
 pad/seg3_801314C8,pad,F97F8-F9800,F9A08-F9A10,split,linker padding: junk bytes
-src/seg3/tu_F9800,game,F9800-FA218,F9A10-FA428,split,pad
+src/seg3/cinema_screen_element,game,F9800-FA218,F9A10-FA428,split,pad
 pad/seg3_80131EE8,pad,FA218-FA220,FA428-FA430,split,linker padding: junk bytes
-src/seg3/tu_FA220,game,FA220-FA858,FA430-FAA68,split,pad
+src/seg3/cinema_particles,game,FA220-FA858,FA430-FAA68,split,pad
 pad/seg3_80132528,pad,FA858-FA860,FAA68-FAA70,split,linker padding: junk bytes
-src/seg3/tu_FA860,game,FA860-FAC90,FAA70-FAEA0,split,pad
-src/seg3/tu_FAC90,game,FAC90-FB4A8,FAEA0-FB6B8,split,junk
+src/seg3/cinema_sound,game,FA860-FAC90,FAA70-FAEA0,split,pad
+src/seg3/cinema_positional_sound,game,FAC90-FB4A8,FAEA0-FB6B8,split,junk
 pad/seg3_80133178,pad,FB4A8-FB4B0,FB6B8-FB6C0,split,linker padding: junk bytes
-src/seg3/tu_FB4B0,game,FB4B0-FB9A8,FB6C0-FBBB8,split,pad
+src/seg3/cinema_text,game,FB4B0-FB9A8,FB6C0-FBBB8,split,pad
 pad/seg3_80133678,pad,FB9A8-FB9B0,FBBB8-FBBC0,split,linker padding: junk bytes
-src/seg3/tu_FB9B0,game,FB9B0-FBD08,FBBC0-FBF18,split,pad
+src/seg3/cinema_fade,game,FB9B0-FBD08,FBBC0-FBF18,split,pad
 pad/seg3_801339D8,pad,FBD08-FBD10,FBF18-FBF20,split,linker padding: junk bytes
-src/seg3/tu_FBD10,game,FBD10-FC10C,FBF20-FC31C,split,pad
+src/seg3/cinema_color_ramp,game,FBD10-FC10C,FBF20-FC31C,split,pad
 pad/seg3_80133DDC,pad,FC10C-FC110,FC31C-FC320,split,linker padding: junk bytes
-src/seg3/tu_FC110,game,FC110-FC4F4,FC320-FC704,split,pad
+src/seg3/screen_fade,game,FC110-FC4F4,FC320-FC704,split,pad
 pad/seg3_801341C4,pad,FC4F4-FC500,FC704-FC710,split,linker padding: junk bytes
-src/seg3/tu_FC500,game,FC500-FC9FC,FC710-FCC0C,split,pad
+src/seg3/screen_fade_pool,game,FC500-FC9FC,FC710-FCC0C,split,pad
 pad/seg3_801346CC,pad,FC9FC-FCA00,FCC0C-FCC10,split,linker padding: junk bytes
-src/seg3/tu_FCA00,game,FCA00-FD09C,FCC10-FD2AC,split,pad
+src/seg3/particle_emitter,game,FCA00-FD09C,FCC10-FD2AC,split,pad
 pad/seg3_80134D6C,pad,FD09C-FD0A0,FD2AC-FD2B0,split,linker padding: junk bytes
-src/seg3/tu_FD0A0,game,FD0A0-FDB30,FD2B0-FDD40,split,pad
-src/seg3/tu_FDB30,game,FDB30-FE004,FDD40-FE214,split,review
+src/seg3/particle_effect_set,game,FD0A0-FDB30,FD2B0-FDD40,split,pad
+src/seg3/emitter_desc,game,FDB30-FE004,FDD40-FE214,split,review
 pad/seg3_80135CD4,pad,FE004-FE010,FE214-FE220,split,linker padding: junk bytes
-src/seg3/tu_FE010,game,FE010-FE468,FE220-FE678,split,pad
+src/seg3/menu_slider,game,FE010-FE468,FE220-FE678,split,pad
 pad/seg3_80136138,pad,FE468-FE470,FE678-FE680,split,linker padding: junk bytes
-src/seg3/tu_FE470,game,FE470-FE878,FE680-FEA88,split,pad
+src/seg3/menu_text_scroller,game,FE470-FE878,FE680-FEA88,split,pad
 pad/seg3_80136548,pad,FE878-FE880,FEA88-FEA90,split,linker padding: junk bytes
-src/seg3/tu_FE880,game,FE880-FF428,FEA90-FF638,split,pad
+src/seg3/menu_name_entry,game,FE880-FF428,FEA90-FF638,split,pad
 pad/seg3_801370F8,pad,FF428-FF430,FF638-FF640,split,linker padding: junk bytes
-src/seg3/tu_FF430,game,FF430-FF908,FF640-FFB18,split,pad
+src/seg3/sound_menu_slider,game,FF430-FF908,FF640-FFB18,split,pad
 pad/seg3_801375D8,pad,FF908-FF910,FFB18-FFB20,split,linker padding: junk bytes
-src/seg3/tu_FF910,game,FF910-102104,FFB20-102314,split,pad
+src/seg3/level_sign,game,FF910-102104,FFB20-102314,split,pad
 pad/seg3_80139DD4,pad,102104-102110,102314-102320,split,linker padding: junk bytes
-src/seg3/tu_102110,game,102110-103130,102320-103340,split,pad
-src/seg3/tu_103130,game,103130-103CA8,103340-103EB8,split,review
+src/seg3/ui_scroll_list,game,102110-103130,102320-103340,split,pad
+src/seg3/ui_level_intro,game,103130-103CA8,103340-103EB8,split,review
 pad/seg3_8013B978,pad,103CA8-103CB0,103EB8-103EC0,split,linker padding: junk bytes
-src/seg3/tu_103CB0,game,103CB0-1049A8,103EC0-104BB8,split,pad
+src/seg3/ui_title_screen,game,103CB0-1049A8,103EC0-104BB8,split,pad
 pad/seg3_8013C678,pad,1049A8-1049B0,104BB8-104BC0,split,linker padding: junk bytes
-src/seg3/tu_1049B0,game,1049B0-107564,104BC0-107774,split,pad
+src/seg3/ui_round_results,game,1049B0-107564,104BC0-107774,split,pad
 pad/seg3_8013F234,pad,107564-107570,107774-107780,split,linker padding: junk bytes
-src/seg3/tu_107570,game,107570-1077AC,107780-1079BC,split,pad
+src/seg3/ui_vertical_slider,game,107570-1077AC,107780-1079BC,split,pad
 pad/seg3_8013F47C,pad,1077AC-1077B0,1079BC-1079C0,split,linker padding: junk bytes
-src/seg3/tu_1077B0,game,1077B0-108204,1079C0-108414,split,pad
+src/seg3/movie_model_event,game,1077B0-108204,1079C0-108414,split,pad
 pad/seg3_8013FED4,pad,108204-108210,108414-108420,split,linker padding: junk bytes
-src/seg3/tu_108210,game,108210-10857C,108420-10878C,split,pad
+src/seg3/movie_camera_event,game,108210-10857C,108420-10878C,split,pad
 pad/seg3_8014024C,pad,10857C-108580,10878C-108790,split,linker padding: junk bytes
-src/seg3/tu_108580,game,108580-108958,108790-108B68,split,pad
+src/seg3/movie_light_event,game,108580-108958,108790-108B68,split,pad
 pad/seg3_80140628,pad,108958-108960,108B68-108B70,split,linker padding: junk bytes
-src/seg3/tu_108960,game,108960-108B60,108B70-108D70,split,pad
-src/seg3/tu_108B60,game,108B60-10A650,108D70-10A860,split,junk
-src/seg3/tu_10A650,game,10A650-10B1A4,10A860-10B3B4,split,junk
+src/seg3/movie_event,game,108960-108B60,108B70-108D70,split,pad
+src/seg3/movie,game,108B60-10A650,108D70-10A860,split,junk
+src/seg3/movie_set,game,10A650-10B1A4,10A860-10B3B4,split,junk
 pad/seg3_80142E74,pad,10B1A4-10B1B0,10B3B4-10B3C0,split,linker padding: junk bytes
-src/seg3/tu_10B1B0,game,10B1B0-10B520,10B3C0-10B730,split,pad
-src/seg3/tu_10B520,game,10B520-10F9E0,10B730-10FBF0,split,review
-src/seg3/tu_10F9E0,game,10F9E0-10FA40,10FBF0-10FC50,split,junk
-src/seg3/tu_10FA40,game,10FA40-110158,10FC50-110368,split,junk
+src/seg3/movie_placement_event,game,10B1B0-10B520,10B3C0-10B730,split,pad
+src/seg3/world,game,10B520-10F9E0,10B730-10FBF0,split,review
+src/seg3/directional_light,game,10F9E0-10FA40,10FBF0-10FC50,split,junk
+src/seg3/material_anim,game,10FA40-110158,10FC50-110368,split,junk
 pad/seg3_80147E28,pad,110158-110160,110368-110370,split,linker padding: junk bytes
-src/seg3/tu_110160,game,110160-1104CC,110370-1106DC,split,pad
+src/seg3/material_anim_track,game,110160-1104CC,110370-1106DC,split,pad
 pad/seg3_8014819C,pad,1104CC-1104D0,1106DC-1106E0,split,linker padding: junk bytes
 pad/main_8000567C,pad,,,split,linker padding after a library object's data
 pad/main_80077514,pad,,,split,linker padding after a library object's data

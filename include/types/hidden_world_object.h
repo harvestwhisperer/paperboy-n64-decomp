@@ -4,7 +4,7 @@
 #include "common.h"
 #include "types/world_object.h"
 
-// A world object of one track object (tu_DDE30), not drawn.
+// A world object of one track object (hidden_world_object), not drawn.
 class HiddenWorldObject : public WorldObject {
   public:
     HiddenWorldObject();

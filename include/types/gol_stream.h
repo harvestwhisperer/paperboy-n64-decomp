@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 
 #include "common.h"
-#include "src/main/tu_43DD0.h"
+#include "src/main/gol_stream.h"
 
 class GolFileSource;
 

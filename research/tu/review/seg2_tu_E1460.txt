@@ -1,26 +1,26 @@
-# src/seg2/tu_E1460  us rom E1460-E16D0  vram 80119080-801192F0  19 functions
+# src/seg2/effect  us rom E1460-E16D0  vram 80119080-801192F0  19 functions
 # rodata: 1 labels 800BC6D0-800BC740
-# table _vt.6Effect (tu_E1460, 12 ptrs): release__6Effect update__6Effectl draw__6Effect _._6Effect setup__6EffectlP10GameObjectP12EffectRecord enable__6Effect disable__6Effect activate__6Effect deactivate__6Effect takeResource__6EffectP12Unk_800CAA20 releaseResource__6Effect  + elsewhere tu_DBDA0:1
-# table _vt.11EffectType4 (tu_E16D0, 13 ptrs): enable__6Effect disable__6Effect  + elsewhere tu_DBDA0:1 tu_E16D0:9 tu_EA5D0:1
-# table _vt.11EffectType2 (tu_E3240, 12 ptrs): enable__6Effect disable__6Effect  + elsewhere tu_DBDA0:1 tu_E3240:9
-# table _vt.11EffectType1 (tu_E4F80, 12 ptrs): enable__6Effect disable__6Effect  + elsewhere tu_DBDA0:1 tu_E4F80:9
+# table _vt.6Effect (effect, 12 ptrs): release__6Effect update__6Effectl draw__6Effect _._6Effect setup__6EffectlP10GameObjectP12EffectRecord enable__6Effect disable__6Effect activate__6Effect deactivate__6Effect takeResource__6EffectP12Unk_800CAA20 releaseResource__6Effect  + elsewhere visual:1
+# table _vt.11EffectType4 (effect_type4, 13 ptrs): enable__6Effect disable__6Effect  + elsewhere visual:1 effect_type4:9 gol_world_entity:1
+# table _vt.11EffectType2 (effect_type2, 12 ptrs): enable__6Effect disable__6Effect  + elsewhere visual:1 effect_type2:9
+# table _vt.11EffectType1 (effect_type1, 12 ptrs): enable__6Effect disable__6Effect  + elsewhere visual:1 effect_type1:9
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | releaseResource__6Effect | 80119080 | 0x34 | - | - | tbl:_vt.6Effect tu_E16D0:1 tu_E1CC0:1 tu_E2430:1 tu_E27E0:1 tu_E3240:1 tu_E4F80:1 tu_E50C0:1 | - | tu_E1810 | 0 | -; shared 1 | - | -
-no | takeResource__6EffectP12Unk_800CAA20 | 801190B4 | 0x38 | - | - | tbl:_vt.6Effect tu_E16D0:1 tu_E1CC0:1 tu_E2430:1 tu_E27E0:1 tu_E3240:1 tu_E4F80:1 tu_E50C0:1 | - | - | 0 | - | - | -
-no | deactivate__6Effect | 801190EC | 0x8 | - | - | tbl:_vt.6Effect tu_E16D0:1 tu_E1CC0:1 tu_E2430:1 tu_E27E0:1 tu_E3240:1 tu_E4F80:1 tu_E50C0:1 | - | - | 0 | - | - | -
-no | activate__6Effect | 801190F4 | 0xC | - | - | tbl:_vt.6Effect tu_E16D0:1 tu_E1CC0:1 tu_E2430:1 tu_E27E0:1 tu_E3240:1 tu_E4F80:1 tu_E50C0:1 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.6Effect da:- | draw__6Effect | 80119100 | 0x38 | - | - | tbl:_vt.6Effect tu_E16D0:1 tu_E1CC0:1 tu_E2430:1 tu_E27E0:1 tu_E3240:1 tu_E4F80:1 tu_E50C0:1 | - | - | 0 | - | - | -
-no | update__6Effectl | 80119138 | 0x9C | - | - | tbl:_vt.6Effect tu_E16D0:1 tu_E1CC0:1 tu_E3240:1 tu_E4F80:1 | - | tu_E1810 | 0 | -; shared 1 | - | -
-no | release__6Effect | 801191D4 | 0x1C | - | - | tbl:_vt.6Effect tu_E16D0:1 tu_E1CC0:1 tu_E2430:1 tu_E27E0:1 tu_E3240:1 tu_E4F80:1 tu_E50C0:1 | - | tu_DBDA0 | 0 | - | - | 1: tu_DE960
-ro-no ro:shared _vt.6Effect da:- | setup__6EffectlP10GameObjectP12EffectRecord | 801191F0 | 0x24 | - | - | tbl:_vt.6Effect tu_E16D0:1 tu_E1CC0:1 tu_E2430:1 tu_E27E0:1 tu_E3240:1 tu_E4F80:1 tu_E50C0:1 | - | tu_DBDA0 | 0 | - | - | -
-no | _._6Effect | 80119214 | 0x24 | - | - | tbl:_vt.6Effect tu_E16D0:1 tu_E1CC0:1 tu_E2430:1 tu_E27E0:1 tu_E3240:1 tu_E4F80:1 tu_E50C0:1 | - | tu_DBDA0 | 1 | - | - | -
-no | __6Effect | 80119238 | 0x48 | - | - | tu_E16D0:1 tu_E1CC0:1 tu_E2430:1 tu_E27E0:1 tu_E3240:1 tu_E4F80:1 tu_E50C0:1 | - | tu_DBDA0 | 1 | - | - | -
+START | releaseResource__6Effect | 80119080 | 0x34 | - | - | tbl:_vt.6Effect effect_type4:1 model_effect:1 palette_cycle_effect:1 particle_effect:1 effect_type2:1 effect_type1:1 trail_effect:1 | - | effect_master | 0 | -; shared 1 | - | -
+no | takeResource__6EffectP12Unk_800CAA20 | 801190B4 | 0x38 | - | - | tbl:_vt.6Effect effect_type4:1 model_effect:1 palette_cycle_effect:1 particle_effect:1 effect_type2:1 effect_type1:1 trail_effect:1 | - | - | 0 | - | - | -
+no | deactivate__6Effect | 801190EC | 0x8 | - | - | tbl:_vt.6Effect effect_type4:1 model_effect:1 palette_cycle_effect:1 particle_effect:1 effect_type2:1 effect_type1:1 trail_effect:1 | - | - | 0 | - | - | -
+no | activate__6Effect | 801190F4 | 0xC | - | - | tbl:_vt.6Effect effect_type4:1 model_effect:1 palette_cycle_effect:1 particle_effect:1 effect_type2:1 effect_type1:1 trail_effect:1 | - | - | 0 | - | - | -
+ro-no ro:shared _vt.6Effect da:- | draw__6Effect | 80119100 | 0x38 | - | - | tbl:_vt.6Effect effect_type4:1 model_effect:1 palette_cycle_effect:1 particle_effect:1 effect_type2:1 effect_type1:1 trail_effect:1 | - | - | 0 | - | - | -
+no | update__6Effectl | 80119138 | 0x9C | - | - | tbl:_vt.6Effect effect_type4:1 model_effect:1 effect_type2:1 effect_type1:1 | - | effect_master | 0 | -; shared 1 | - | -
+no | release__6Effect | 801191D4 | 0x1C | - | - | tbl:_vt.6Effect effect_type4:1 model_effect:1 palette_cycle_effect:1 particle_effect:1 effect_type2:1 effect_type1:1 trail_effect:1 | - | visual | 0 | - | - | 1: world_object
+ro-no ro:shared _vt.6Effect da:- | setup__6EffectlP10GameObjectP12EffectRecord | 801191F0 | 0x24 | - | - | tbl:_vt.6Effect effect_type4:1 model_effect:1 palette_cycle_effect:1 particle_effect:1 effect_type2:1 effect_type1:1 trail_effect:1 | - | visual | 0 | - | - | -
+no | _._6Effect | 80119214 | 0x24 | - | - | tbl:_vt.6Effect effect_type4:1 model_effect:1 palette_cycle_effect:1 particle_effect:1 effect_type2:1 effect_type1:1 trail_effect:1 | - | visual | 1 | - | - | -
+no | __6Effect | 80119238 | 0x48 | - | - | effect_type4:1 model_effect:1 palette_cycle_effect:1 particle_effect:1 effect_type2:1 effect_type1:1 trail_effect:1 | - | visual | 1 | - | - | -
 open ro:- da:- | getPriority__6Effect | 80119280 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | isRunning__6Effect | 8011928C | 0x1C | - | - | - | - | - | 0 | - | - | -
-no | hasResource__6Effect | 801192A8 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_10B520 tu_17880 tu_25690 tu_455F0 tu_96380
-no | isActive__6Effect | 801192B4 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_11570 tu_18120 tu_23450 tu_3DE40 tu_94AA0
-open ro:- da:- | getNext__6Effect | 801192C0 | 0xC | - | - | - | - | - | 0 | - | - | 19: tu_108960 tu_10B520 tu_16970 tu_17440 tu_25B30 tu_27750
+no | hasResource__6Effect | 801192A8 | 0xC | - | - | - | - | - | 0 | - | - | 5: world gdb_model_index_array_base gol_name_table gol_file_source long_name_table
+no | isActive__6Effect | 801192B4 | 0xC | - | - | - | - | - | 0 | - | - | 5: gol_common_draw_state gol_font_base gol_model_base mus_audio_driver level_table
+open ro:- da:- | getNext__6Effect | 801192C0 | 0xC | - | - | - | - | - | 0 | - | - | 19: movie_event world gol_surface gol_draw_state gol_render_device gol_texture_palette
 no | setNext__6EffectP6Effect | 801192CC | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | getRecord__6Effect | 801192D4 | 0xC | - | - | - | - | - | 0 | - | - | 17: player tu_108960 tu_10B520 tu_16970 tu_17440 tu_17910
+no | getRecord__6Effect | 801192D4 | 0xC | - | - | - | - | - | 0 | - | - | 17: player movie_event world gol_surface gol_draw_state gol_font_table
 open ro:- da:- | disable__6Effect | 801192E0 | 0x8 | - | - | tbl:_vt.6Effect tbl:_vt.11EffectType4 tbl:_vt.11EffectType2 tbl:_vt.11EffectType1 | - | - | 0 | - | - | -
 no | enable__6Effect | 801192E8 | 0x8 | - | - | tbl:_vt.6Effect tbl:_vt.11EffectType4 tbl:_vt.11EffectType2 tbl:_vt.11EffectType1 | - | - | 0 | - | - | -

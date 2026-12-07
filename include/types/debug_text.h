@@ -8,7 +8,7 @@ class N64FontSet;
 class GolRenderDevice;
 struct GolFontBase;
 
-// The game session's debug text (tu_87F60): lines drawn with the first font of "game.fdb", one
+// The game session's debug text (debug_text): lines drawn with the first font of "game.fdb", one
 // below the other. Its one instance is D_801258B0.
 class DebugText {
   public:

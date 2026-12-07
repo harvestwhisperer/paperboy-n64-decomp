@@ -1,21 +1,21 @@
-# src/seg2/tu_E1810  us rom E1810-E1CC0  vram 80119430-801198E0  17 functions
+# src/seg2/effect_master  us rom E1810-E1CC0  vram 80119430-801198E0  17 functions
 # rodata: 3 labels 800BC7B0-800BC7D0
 # data: 2 labels 80129570-80129590
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | create__12EffectMasterPCcP10GameObject | 80119430 | 0x1A8 | - | - | tu_C2F00:1 | - | tu_4BF70 tu_E16D0 tu_E1CC0 tu_E2430 tu_E27E0 tu_E3240 tu_E3450 tu_E4F80 tu_E50C0 | 0 | -; shared 1 | - | -
-no | onResourceReleased__12EffectMasterP6Effect | 801195D8 | 0x8 | - | - | tu_E1460:1 tu_E47D0:1 | - | - | 0 | - | - | -
-open ro:- da:- | requestResource__12EffectMasterP6Effect | 801195E0 | 0x8 | - | - | tu_E1460:1 | - | - | 0 | - | - | -
-no | destroy__12EffectMasterP6Effect | 801195E8 | 0x50 | - | - | tu_BFF50:1 | - | - | 0 | - | - | -
-no | newTrailEffect__12EffectMaster | 80119638 | 0x24 | - | - | - | - | tu_4BF70 tu_E50C0 | 0 | - | - | -
-no | newModelEffect__12EffectMaster | 8011965C | 0x24 | - | - | - | - | tu_4BF70 tu_E1CC0 | 0 | - | - | -
-open ro:- da:- | newEffectType4__12EffectMaster | 80119680 | 0x24 | - | - | - | - | tu_4BF70 tu_E16D0 | 0 | - | - | -
-no | newParticleEffect__12EffectMaster | 801196A4 | 0x24 | - | - | - | - | tu_4BF70 tu_E27E0 | 0 | - | - | -
-no | newPaletteCycleEffect__12EffectMaster | 801196C8 | 0x24 | - | - | - | - | tu_4BF70 tu_E2430 | 0 | - | - | -
-no | newEffectType2__12EffectMaster | 801196EC | 0x24 | - | - | - | - | tu_4BF70 tu_E3240 | 0 | - | - | -
-open ro:- da:- | newEffectType1__12EffectMaster | 80119710 | 0x24 | - | - | - | - | tu_4BF70 tu_E4F80 | 0 | - | - | -
-no | update__12EffectMasterPv | 80119734 | 0x20 | - | - | tu_85BC0:1 | - | tu_E4DB0 | 0 | - | - | -
-no | shutdown__12EffectMaster | 80119754 | 0x64 | - | - | tu_86D20:1 | - | tu_E3450 tu_E4DB0 | 0 | - | - | -
-no | loadResources__12EffectMaster | 801197B8 | 0x60 | - | - | tu_86D20:1 tu_8A720:1 | - | tu_93B60 tu_E3450 tu_E4DB0 | 1: FX | -; shared 1 | - | -
-no | init__12EffectMaster | 80119818 | 0x84 | - | - | tu_86D20:1 | - | tu_4BF70 tu_8AF90 tu_93B60 tu_E3450 tu_E4DB0 | 2: OBF || Master.EDB | -; shared 1 | - | -
-no | _._12EffectMaster | 8011989C | 0x2C | - | - | tu_86D20:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
-no | __12EffectMaster | 801198C8 | 0x18 | - | - | tu_86D20:1 | - | - | 0 | -; shared 1 | - | -
+START | create__12EffectMasterPCcP10GameObject | 80119430 | 0x1A8 | - | - | scripted_object:1 | - | heap_pool_global effect_type4 model_effect palette_cycle_effect particle_effect effect_type2 effect_database effect_type1 trail_effect | 0 | -; shared 1 | - | -
+no | onResourceReleased__12EffectMasterP6Effect | 801195D8 | 0x8 | - | - | effect:1 effect_resource_list:1 | - | - | 0 | - | - | -
+open ro:- da:- | requestResource__12EffectMasterP6Effect | 801195E0 | 0x8 | - | - | effect:1 | - | - | 0 | - | - | -
+no | destroy__12EffectMasterP6Effect | 801195E8 | 0x50 | - | - | game_object:1 | - | - | 0 | - | - | -
+no | newTrailEffect__12EffectMaster | 80119638 | 0x24 | - | - | - | - | heap_pool_global trail_effect | 0 | - | - | -
+no | newModelEffect__12EffectMaster | 8011965C | 0x24 | - | - | - | - | heap_pool_global model_effect | 0 | - | - | -
+open ro:- da:- | newEffectType4__12EffectMaster | 80119680 | 0x24 | - | - | - | - | heap_pool_global effect_type4 | 0 | - | - | -
+no | newParticleEffect__12EffectMaster | 801196A4 | 0x24 | - | - | - | - | heap_pool_global particle_effect | 0 | - | - | -
+no | newPaletteCycleEffect__12EffectMaster | 801196C8 | 0x24 | - | - | - | - | heap_pool_global palette_cycle_effect | 0 | - | - | -
+no | newEffectType2__12EffectMaster | 801196EC | 0x24 | - | - | - | - | heap_pool_global effect_type2 | 0 | - | - | -
+open ro:- da:- | newEffectType1__12EffectMaster | 80119710 | 0x24 | - | - | - | - | heap_pool_global effect_type1 | 0 | - | - | -
+no | update__12EffectMasterPv | 80119734 | 0x20 | - | - | game_session_frame:1 | - | effect_resources | 0 | - | - | -
+no | shutdown__12EffectMaster | 80119754 | 0x64 | - | - | game_session:1 | - | effect_database effect_resources | 0 | - | - | -
+no | loadResources__12EffectMaster | 801197B8 | 0x60 | - | - | game_session:1 paper_state:1 | - | directory_stack effect_database effect_resources | 1: FX | -; shared 1 | - | -
+no | init__12EffectMaster | 80119818 | 0x84 | - | - | game_session:1 | - | heap_pool_global edb_reader directory_stack effect_database effect_resources | 2: OBF || Master.EDB | -; shared 1 | - | -
+no | _._12EffectMaster | 8011989C | 0x2C | - | - | game_session:1 | - | heap_pool_global | 0 | -; shared 1 | - | -
+no | __12EffectMaster | 801198C8 | 0x18 | - | - | game_session:1 | - | - | 0 | -; shared 1 | - | -

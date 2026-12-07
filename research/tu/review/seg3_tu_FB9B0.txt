@@ -1,12 +1,12 @@
-# src/seg3/tu_FB9B0  us rom FB9B0-FBD08  vram 80133680-801339D8  8 functions
+# src/seg3/cinema_fade  us rom FB9B0-FBD08  vram 80133680-801339D8  8 functions
 # rodata: 1 labels 80129D60-80129DA0
-# table _vt.10CinemaFade (tu_FB9B0, 7 ptrs): _._10CinemaFade begin__10CinemaFade stop__10CinemaFade  + elsewhere tu_F5430:4
+# table _vt.10CinemaFade (cinema_fade, 7 ptrs): _._10CinemaFade begin__10CinemaFade stop__10CinemaFade  + elsewhere cinema_element:4
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | parseFade__10CinemaFadeP13GolFileParserP11CinemaSceneP14ScreenFadePoolP15GolRenderDevice | 80133680 | 0x1B0 | - | - | tu_F5C80:1 | - | libc tu_25B30 tu_46B40 tu_F5430 | 0 | - | - | -
+START | parseFade__10CinemaFadeP13GolFileParserP11CinemaSceneP14ScreenFadePoolP15GolRenderDevice | 80133680 | 0x1B0 | - | - | cinema_scene:1 | - | libc gol_render_device gol_file_parser cinema_element | 0 | - | - | -
 open ro:- da:- | pollFade__10CinemaFade | 80133830 | 0x24 | - | - | - | - | - | 0 | - | - | -
-no | stop__10CinemaFade | 80133854 | 0x3C | - | - | tbl:_vt.10CinemaFade | - | tu_FC500 | 0 | - | - | -
-ro-no ro:shared _vt.10CinemaFade da:- | begin__10CinemaFade | 80133890 | 0x8C | - | - | tbl:_vt.10CinemaFade | - | tu_FC500 | 0 | - | - | -
-no | resetFade__10CinemaFade | 8013391C | 0x3C | - | - | - | - | tu_F5430 | 0 | - | - | -
+no | stop__10CinemaFade | 80133854 | 0x3C | - | - | tbl:_vt.10CinemaFade | - | screen_fade_pool | 0 | - | - | -
+ro-no ro:shared _vt.10CinemaFade da:- | begin__10CinemaFade | 80133890 | 0x8C | - | - | tbl:_vt.10CinemaFade | - | screen_fade_pool | 0 | - | - | -
+no | resetFade__10CinemaFade | 8013391C | 0x3C | - | - | - | - | cinema_element | 0 | - | - | -
 no | initFade__10CinemaFade | 80133958 | 0x28 | - | __10CinemaFade | - | - | - | 0 | - | - | -
-ro-no ro:shared _vt.10CinemaFade da:- | __10CinemaFade | 80133980 | 0x3C | - | - | tu_F5C80:1 | initFade__10CinemaFade | tu_F5430 | 1 | - | - | -
-no | _._10CinemaFade | 801339BC | 0x1C | - | - | tbl:_vt.10CinemaFade | - | tu_F5430 | 0 | - | - | 4: tu_FA220 tu_FA860 tu_FAC90 tu_FBD10
+ro-no ro:shared _vt.10CinemaFade da:- | __10CinemaFade | 80133980 | 0x3C | - | - | cinema_scene:1 | initFade__10CinemaFade | cinema_element | 1 | - | - | -
+no | _._10CinemaFade | 801339BC | 0x1C | - | - | tbl:_vt.10CinemaFade | - | cinema_element | 0 | - | - | 4: cinema_particles cinema_sound cinema_positional_sound cinema_color_ramp

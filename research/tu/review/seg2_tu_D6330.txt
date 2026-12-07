@@ -1,11 +1,11 @@
-# src/seg2/tu_D6330  us rom D6330-D6588  vram 8010DF50-8010E1A8  6 functions
+# src/seg2/goto_motion  us rom D6330-D6588  vram 8010DF50-8010E1A8  6 functions
 # rodata: 2 labels 800BB680-800BB6C0
 # data: 1 labels 80129040-80129050
-# table _vt.10GotoMotion (tu_D6330, 6 ptrs): setParam__10GotoMotionG15MotionState_Arg begin__10GotoMotion update__10GotoMotionl  + elsewhere tu_D0710:3
+# table _vt.10GotoMotion (goto_motion, 6 ptrs): setParam__10GotoMotionG15MotionState_Arg begin__10GotoMotion update__10GotoMotionl  + elsewhere motion_state:3
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | update__10GotoMotionl | 8010DF50 | 0x1C0 | - | - | tbl:_vt.10GotoMotion | - | tu_B78F0 tu_E2C0 tu_EA5D0 | 1 | -; shared 1 | - | -
-ro-no ro:shared _vt.10GotoMotion da:- | _._10GotoMotion | 8010E110 | 0x24 | - | - | - | - | tu_D0710 | 1 | - | - | -
-no | __10GotoMotion | 8010E134 | 0x48 | - | - | tu_D5370:1 | - | tu_B78F0 tu_D0710 | 1 | - | - | -
-no | begin__10GotoMotion | 8010E17C | 0x1C | - | - | tbl:_vt.10GotoMotion | - | tu_B78F0 | 0 | - | - | -
+START | update__10GotoMotionl | 8010DF50 | 0x1C0 | - | - | tbl:_vt.10GotoMotion | - | world_collision math gol_world_entity | 1 | -; shared 1 | - | -
+ro-no ro:shared _vt.10GotoMotion da:- | _._10GotoMotion | 8010E110 | 0x24 | - | - | - | - | motion_state | 1 | - | - | -
+no | __10GotoMotion | 8010E134 | 0x48 | - | - | motion_state_factory:1 | - | world_collision motion_state | 1 | - | - | -
+no | begin__10GotoMotion | 8010E17C | 0x1C | - | - | tbl:_vt.10GotoMotion | - | world_collision | 0 | - | - | -
 no | setParam__10GotoMotionG15MotionState_Arg | 8010E198 | 0x8 | - | - | tbl:_vt.10GotoMotion | - | - | 0 | - | - | -
 open ro:- da:- | setSpeed__10GotoMotionf | 8010E1A0 | 0x8 | - | - | - | - | - | 0 | - | - | -

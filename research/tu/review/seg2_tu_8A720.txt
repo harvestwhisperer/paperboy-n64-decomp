@@ -1,10 +1,10 @@
-# src/seg2/tu_8A720  us rom 8A720-8AB08  vram 800C2340-800C2728  6 functions
+# src/seg2/paper_state  us rom 8A720-8AB08  vram 800C2340-800C2728  6 functions
 # rodata: 8 labels 800B1EB0-800B1F30
-# table _vt.10PaperState (tu_8A720, 8 ptrs): _._10PaperState enter__10PaperState exit__10PaperState draw__10PaperState update__10PaperStatel  + elsewhere tu_885D0:3
+# table _vt.10PaperState (paper_state, 8 ptrs): _._10PaperState enter__10PaperState exit__10PaperState draw__10PaperState update__10PaperStatel  + elsewhere game_state:3
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | enter__10PaperState | 800C2340 | 0x270 | - | - | tbl:_vt.10PaperState | - | libc tu_4BF70 tu_885D0 tu_90C10 tu_94390 tu_96EA0 tu_97030 tu_98090 tu_9FDA0 tu_A2C70 tu_DBE20 tu_DD50 tu_E1810 | 7: UI || PAPER.LDB || PAPER || .LDB || STBASIC || SPNP | -; shared 8 | - | -
+START | enter__10PaperState | 800C2340 | 0x270 | - | - | tbl:_vt.10PaperState | - | libc heap_pool_global game_state track_obj_manager object_name_table world_level_db round_clock ui_level_db ui_commands ui_manager text_renderer name_utils effect_master | 7: UI || PAPER.LDB || PAPER || .LDB || STBASIC || SPNP | -; shared 8 | - | -
 ro-no ro:shared _vt.10PaperState da:- | draw__10PaperState | 800C25B0 | 0x8 | - | - | tbl:_vt.10PaperState | - | - | 0 | - | - | -
-no | update__10PaperStatel | 800C25B8 | 0x1C | - | - | tbl:_vt.10PaperState | - | tu_885D0 | 0 | - | - | 3: tu_89A50 tu_89D80 tu_8A2A0
-no | exit__10PaperState | 800C25D4 | 0xDC | - | - | tbl:_vt.10PaperState | - | tu_885D0 tu_94390 tu_96EA0 tu_98090 tu_9FDA0 tu_A2C70 tu_DBE20 | 0 | - | - | -
-ro-no ro:shared _vt.10PaperState da:- | _._10PaperState | 800C26B0 | 0x24 | - | - | tbl:_vt.10PaperState | - | tu_885D0 | 1 | - | - | -
-no | __10PaperState | 800C26D4 | 0x54 | - | - | tu_88330:1 | - | tu_885D0 | 1 | - | - | -
+no | update__10PaperStatel | 800C25B8 | 0x1C | - | - | tbl:_vt.10PaperState | - | game_state | 0 | - | - | 3: pregame_state front_end_state memcard_state
+no | exit__10PaperState | 800C25D4 | 0xDC | - | - | tbl:_vt.10PaperState | - | game_state object_name_table world_level_db ui_level_db ui_commands ui_manager text_renderer | 0 | - | - | -
+ro-no ro:shared _vt.10PaperState da:- | _._10PaperState | 800C26B0 | 0x24 | - | - | tbl:_vt.10PaperState | - | game_state | 1 | - | - | -
+no | __10PaperState | 800C26D4 | 0x54 | - | - | game_state_machine:1 | - | game_state | 1 | - | - | -

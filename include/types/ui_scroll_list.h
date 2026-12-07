@@ -1,14 +1,14 @@
 #ifndef UI_SCROLL_LIST_H
 #define UI_SCROLL_LIST_H
 
-// The vtable stays asm (INCLUDE_RODATA in tu_102110, before the float literals of the
+// The vtable stays asm (INCLUDE_RODATA in ui_scroll_list, before the float literals of the
 // functions after it): this keeps the compiler from emitting it.
 #pragma interface
 
 #include "common.h"
 #include "types/ui_element.h"
 
-// tu_102110: a scrolling list of captions (vtable D_8012AF28, constructor func_8013AC24, made by
+// ui_scroll_list: a scrolling list of captions (vtable D_8012AF28, constructor func_8013AC24, made by
 // UiManager::makeCaptionList): its items are the element chain under links[UI_LINK_CHILD],
 // `rows` of them shown at a time, `spacing` apart; up/down (vfunc67/vfunc69) move the
 // selection and scroll, and the "SCUA"/"SCDA" arrows show whether there is more above or

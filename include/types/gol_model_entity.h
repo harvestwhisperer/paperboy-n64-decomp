@@ -1,7 +1,7 @@
 #ifndef GOL_MODEL_ENTITY_H
 #define GOL_MODEL_ENTITY_H
 
-// The vtable is still asm (INCLUDE_RODATA in tu_24A30): this keeps the compiler from emitting it.
+// The vtable is still asm (INCLUDE_RODATA in gol_model_entity): this keeps the compiler from emitting it.
 #pragma interface
 
 #include "common.h"
@@ -79,7 +79,7 @@ struct GolModelEntity : public GolOrientedEntity {
 
 // A model entity GolRenderDevice::drawSortedModel draws: it adds an object per model slot that
 // cullFrustum tests against the frustum. Its vtable (_vt.17GolBspModelEntity) and constructor are in
-// tu_E5930, so its placeholder name would be Unk_800BCB00.
+// gol_bsp_model_entity, so its placeholder name would be Unk_800BCB00.
 struct GolBspModelEntity : public GolModelEntity {
     /* 0x84 */ void* unk84[N_ANIM_SLOTS];
 

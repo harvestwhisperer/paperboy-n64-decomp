@@ -1,4 +1,4 @@
-# src/main/tu_4E9C0  us rom 4E9C0-4ECD4  vram 8004DDC0-8004E0D4  1 functions
+# src/main/spb_reader  us rom 4E9C0-4ECD4  vram 8004DDC0-8004E0D4  1 functions
 # rodata: 4 labels 800054F0-80005520
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | SfxRegistry_ReadSpb | 8004DDC0 | 0x314 | - | - | tu_4E790:1 | - | libc tu_40D10 tu_46B40 tu_4D0D0 tu_4E790 tu_DD50 | 4: GAMEDATA\\AUDIO || SPB || GAMEDATA | -; shared 3 | - | -
+START | SfxRegistry_ReadSpb | 8004DDC0 | 0x314 | - | - | sfx_registry:1 | - | libc gol_bin_parser gol_file_parser sfx_set_table sfx_registry name_utils | 4: GAMEDATA\\AUDIO || SPB || GAMEDATA | -; shared 3 | - | -

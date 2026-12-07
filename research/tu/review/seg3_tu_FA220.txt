@@ -1,16 +1,16 @@
-# src/seg3/tu_FA220  us rom FA220-FA858  vram 80131EF0-80132528  12 functions
+# src/seg3/cinema_particles  us rom FA220-FA858  vram 80131EF0-80132528  12 functions
 # rodata: 3 labels 80129BB0-80129C10
-# table _vt.15CinemaParticles (tu_FA220, 7 ptrs): _._15CinemaParticles begin__15CinemaParticles startAt__15CinemaParticlesP5Vec3fN21 attachEntity__15CinemaParticlesP14GolWorldEntity attachJointed__15CinemaParticlesP14GolModelEntity stop__15CinemaParticles  + elsewhere tu_F5430:1
+# table _vt.15CinemaParticles (cinema_particles, 7 ptrs): _._15CinemaParticles begin__15CinemaParticles startAt__15CinemaParticlesP5Vec3fN21 attachEntity__15CinemaParticlesP14GolWorldEntity attachJointed__15CinemaParticlesP14GolModelEntity stop__15CinemaParticles  + elsewhere cinema_element:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | parseParticles__15CinemaParticlesP13GolFileParserP11CinemaScene | 80131EF0 | 0x1F4 | - | - | tu_F5C80:1 | - | libc tu_46B40 tu_F5430 | 1 | - | - | -
-no | update__15CinemaParticlesl | 801320E4 | 0xAC | - | - | tu_F5C80:1 | - | tu_F5430 tu_FCA00 | 0 | - | - | -
-ro-no ro:align da:- | stop__15CinemaParticles | 80132190 | 0x3C | - | - | tbl:_vt.15CinemaParticles | - | tu_FD0A0 | 0 | - | - | -
-no | startEffect__15CinemaParticles | 801321CC | 0x40 | - | startAt__15CinemaParticlesP5Vec3fN21 | - | - | tu_FD0A0 | 0 | - | - | -
+START | parseParticles__15CinemaParticlesP13GolFileParserP11CinemaScene | 80131EF0 | 0x1F4 | - | - | cinema_scene:1 | - | libc gol_file_parser cinema_element | 1 | - | - | -
+no | update__15CinemaParticlesl | 801320E4 | 0xAC | - | - | cinema_scene:1 | - | cinema_element particle_emitter | 0 | - | - | -
+ro-no ro:align da:- | stop__15CinemaParticles | 80132190 | 0x3C | - | - | tbl:_vt.15CinemaParticles | - | particle_effect_set | 0 | - | - | -
+no | startEffect__15CinemaParticles | 801321CC | 0x40 | - | startAt__15CinemaParticlesP5Vec3fN21 | - | - | particle_effect_set | 0 | - | - | -
 no | attachJointed__15CinemaParticlesP14GolModelEntity | 8013220C | 0x44 | - | - | tbl:_vt.15CinemaParticles | - | - | 0 | - | - | -
 ro-no ro:shared _vt.15CinemaParticles da:- | attachEntity__15CinemaParticlesP14GolWorldEntity | 80132250 | 0x44 | - | - | tbl:_vt.15CinemaParticles | - | - | 0 | - | - | -
-no | startAt__15CinemaParticlesP5Vec3fN21 | 80132294 | 0x14C | - | - | tbl:_vt.15CinemaParticles | startEffect__15CinemaParticles | tu_F5430 | 0 | - | - | -
+no | startAt__15CinemaParticlesP5Vec3fN21 | 80132294 | 0x14C | - | - | tbl:_vt.15CinemaParticles | startEffect__15CinemaParticles | cinema_element | 0 | - | - | -
 ro-no ro:shared _vt.15CinemaParticles da:- | begin__15CinemaParticles | 801323E0 | 0x6C | - | - | tbl:_vt.15CinemaParticles | - | - | 1 | - | - | -
-no | resetParticles__15CinemaParticles | 8013244C | 0x4C | - | - | - | - | tu_F5430 | 0 | - | - | -
+no | resetParticles__15CinemaParticles | 8013244C | 0x4C | - | - | - | - | cinema_element | 0 | - | - | -
 no | initParticles__15CinemaParticles | 80132498 | 0x38 | - | __15CinemaParticles | - | - | - | 0 | - | - | -
-ro-no ro:shared _vt.15CinemaParticles da:- | __15CinemaParticles | 801324D0 | 0x3C | - | - | tu_F5C80:1 | initParticles__15CinemaParticles | tu_F5430 | 1 | - | - | -
-no | _._15CinemaParticles | 8013250C | 0x1C | - | - | tbl:_vt.15CinemaParticles | - | tu_F5430 | 0 | - | - | 4: tu_FA860 tu_FAC90 tu_FB9B0 tu_FBD10
+ro-no ro:shared _vt.15CinemaParticles da:- | __15CinemaParticles | 801324D0 | 0x3C | - | - | cinema_scene:1 | initParticles__15CinemaParticles | cinema_element | 1 | - | - | -
+no | _._15CinemaParticles | 8013250C | 0x1C | - | - | tbl:_vt.15CinemaParticles | - | cinema_element | 0 | - | - | 4: cinema_sound cinema_positional_sound cinema_fade cinema_color_ramp

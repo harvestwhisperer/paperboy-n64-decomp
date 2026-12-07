@@ -10,7 +10,7 @@
 
 class GolFileParser;
 
-// A movie event (tu_10B1B0; `.cdb` token 0x37) that carries a position (token 0x33) and two
+// A movie event (movie_placement_event; `.cdb` token 0x37) that carries a position (token 0x33) and two
 // vectors (token 0x34; by default (1, 0, 0) and (0, 0, 1)). The movie only starts and stops
 // it; its listener reads the vectors.
 class MoviePlacementEvent : public MovieEvent {

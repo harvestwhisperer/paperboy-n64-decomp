@@ -1,18 +1,18 @@
-# src/main/tu_25B30  us rom 25B30-27744  vram 80024F30-80026B44  76 functions
+# src/main/gol_render_device  us rom 25B30-27744  vram 80024F30-80026B44  76 functions
 # rodata: 11 labels 80001EA0-800020F0
-# table _vt.15GolRenderDevice (tu_25B30, 68 ptrs): restore__15GolRenderDevice release__15GolRenderDevice _._15GolRenderDevice findFormat__15GolRenderDeviceP16GolSurfaceFormatT1l detachCamera__15GolRenderDevice clearLights__15GolRenderDevice setAmbientLight__15GolRenderDeviceP9ColorRGBA addLight__15GolRenderDeviceP16DirectionalLight func_800263A0 func_80026398 func_80026388 func_80026380 func_8002636C func_80026354 func_8002634C func_80026344 beginSceneOn__15GolRenderDevicell func_800263B8 drawModelTransformed__15GolRenderDeviceP14GolModelEntityP12DrawCallbackl func_800264DC drawModelWithCallback__15GolRenderDeviceP14GolModelEntityP12DrawCallbackl func_800264CC drawModelEnvMapped__15GolRenderDeviceP14GolModelEntity drawModelEnvMappedAxes__15GolRenderDeviceP14GolModelEntityP5Vec3fN22 drawModelScrolled__15GolRenderDeviceP14GolModelEntityff setAlphaOverride__15GolRenderDevicell clearAlphaOverride__15GolRenderDevice func_80026450 func_80026438 func_800263B0 func_800263A8 func_80026390 waitIdle__15GolRenderDevice func_800264F4  + elsewhere tu_109C0:34
-# table _vt.16N64RenderContext (tu_318E0, 68 ptrs): findFormat__15GolRenderDeviceP16GolSurfaceFormatT1l detachCamera__15GolRenderDevice clearLights__15GolRenderDevice func_800263A0 func_80026398 func_80026388 func_80026380 func_8002636C func_80026354 func_8002634C func_80026344 beginSceneOn__15GolRenderDevicell func_800263B8 func_800264DC func_800264CC drawModelEnvMapped__15GolRenderDeviceP14GolModelEntity drawModelEnvMappedAxes__15GolRenderDeviceP14GolModelEntityP5Vec3fN22 func_80026450 func_80026438 func_800263B0 func_800263A8 func_80026390 func_800264F4  + elsewhere tu_318E0:45
-# table _vt.18N64OffscreenDevice (tu_3A950, 70 ptrs): restore__15GolRenderDevice release__15GolRenderDevice detachCamera__15GolRenderDevice clearLights__15GolRenderDevice setAmbientLight__15GolRenderDeviceP9ColorRGBA addLight__15GolRenderDeviceP16DirectionalLight func_800263A0 func_80026398 func_80026388 func_80026380 func_8002636C func_80026354 func_8002634C func_80026344 beginSceneOn__15GolRenderDevicell func_800263B8 drawModelTransformed__15GolRenderDeviceP14GolModelEntityP12DrawCallbackl func_800264DC drawModelWithCallback__15GolRenderDeviceP14GolModelEntityP12DrawCallbackl func_800264CC drawModelEnvMapped__15GolRenderDeviceP14GolModelEntity drawModelEnvMappedAxes__15GolRenderDeviceP14GolModelEntityP5Vec3fN22 drawModelScrolled__15GolRenderDeviceP14GolModelEntityff setAlphaOverride__15GolRenderDevicell clearAlphaOverride__15GolRenderDevice func_80026450 func_80026438 func_800263B0 func_800263A8 func_80026390 waitIdle__15GolRenderDevice func_800264F4  + elsewhere tu_3A950:36 tu_EDB10:2
-# table D_80003F00 (tu_3E8E0, 17 ptrs): func_800263A8  + elsewhere tu_3E8E0:1 tu_43DD0:9 tu_49630:6
-# table _vt.12InputManager (tu_42940, 9 ptrs): func_800263B8  + elsewhere tu_109C0:4 tu_42940:4
-# table _vt.16GolSurfaceDevice (tu_EDB10, 70 ptrs): restore__15GolRenderDevice release__15GolRenderDevice findFormat__15GolRenderDeviceP16GolSurfaceFormatT1l detachCamera__15GolRenderDevice clearLights__15GolRenderDevice setAmbientLight__15GolRenderDeviceP9ColorRGBA addLight__15GolRenderDeviceP16DirectionalLight func_800263A0 func_80026398 func_80026388 func_80026380 func_8002636C func_80026354 func_8002634C func_80026344 beginSceneOn__15GolRenderDevicell func_800263B8 drawModelTransformed__15GolRenderDeviceP14GolModelEntityP12DrawCallbackl func_800264DC drawModelWithCallback__15GolRenderDeviceP14GolModelEntityP12DrawCallbackl func_800264CC drawModelEnvMapped__15GolRenderDeviceP14GolModelEntity drawModelEnvMappedAxes__15GolRenderDeviceP14GolModelEntityP5Vec3fN22 drawModelScrolled__15GolRenderDeviceP14GolModelEntityff setAlphaOverride__15GolRenderDevicell clearAlphaOverride__15GolRenderDevice func_80026450 func_80026438 func_800263B0 func_800263A8 func_80026390 waitIdle__15GolRenderDevice func_800264F4  + elsewhere tu_109C0:32 tu_EDB10:5
+# table _vt.15GolRenderDevice (gol_render_device, 68 ptrs): restore__15GolRenderDevice release__15GolRenderDevice _._15GolRenderDevice findFormat__15GolRenderDeviceP16GolSurfaceFormatT1l detachCamera__15GolRenderDevice clearLights__15GolRenderDevice setAmbientLight__15GolRenderDeviceP9ColorRGBA addLight__15GolRenderDeviceP16DirectionalLight func_800263A0 func_80026398 func_80026388 func_80026380 func_8002636C func_80026354 func_8002634C func_80026344 beginSceneOn__15GolRenderDevicell func_800263B8 drawModelTransformed__15GolRenderDeviceP14GolModelEntityP12DrawCallbackl func_800264DC drawModelWithCallback__15GolRenderDeviceP14GolModelEntityP12DrawCallbackl func_800264CC drawModelEnvMapped__15GolRenderDeviceP14GolModelEntity drawModelEnvMappedAxes__15GolRenderDeviceP14GolModelEntityP5Vec3fN22 drawModelScrolled__15GolRenderDeviceP14GolModelEntityff setAlphaOverride__15GolRenderDevicell clearAlphaOverride__15GolRenderDevice func_80026450 func_80026438 func_800263B0 func_800263A8 func_80026390 waitIdle__15GolRenderDevice func_800264F4  + elsewhere boot:34
+# table _vt.16N64RenderContext (n64_render_context, 68 ptrs): findFormat__15GolRenderDeviceP16GolSurfaceFormatT1l detachCamera__15GolRenderDevice clearLights__15GolRenderDevice func_800263A0 func_80026398 func_80026388 func_80026380 func_8002636C func_80026354 func_8002634C func_80026344 beginSceneOn__15GolRenderDevicell func_800263B8 func_800264DC func_800264CC drawModelEnvMapped__15GolRenderDeviceP14GolModelEntity drawModelEnvMappedAxes__15GolRenderDeviceP14GolModelEntityP5Vec3fN22 func_80026450 func_80026438 func_800263B0 func_800263A8 func_80026390 func_800264F4  + elsewhere n64_render_context:45
+# table _vt.18N64OffscreenDevice (n64_offscreen_device, 70 ptrs): restore__15GolRenderDevice release__15GolRenderDevice detachCamera__15GolRenderDevice clearLights__15GolRenderDevice setAmbientLight__15GolRenderDeviceP9ColorRGBA addLight__15GolRenderDeviceP16DirectionalLight func_800263A0 func_80026398 func_80026388 func_80026380 func_8002636C func_80026354 func_8002634C func_80026344 beginSceneOn__15GolRenderDevicell func_800263B8 drawModelTransformed__15GolRenderDeviceP14GolModelEntityP12DrawCallbackl func_800264DC drawModelWithCallback__15GolRenderDeviceP14GolModelEntityP12DrawCallbackl func_800264CC drawModelEnvMapped__15GolRenderDeviceP14GolModelEntity drawModelEnvMappedAxes__15GolRenderDeviceP14GolModelEntityP5Vec3fN22 drawModelScrolled__15GolRenderDeviceP14GolModelEntityff setAlphaOverride__15GolRenderDevicell clearAlphaOverride__15GolRenderDevice func_80026450 func_80026438 func_800263B0 func_800263A8 func_80026390 waitIdle__15GolRenderDevice func_800264F4  + elsewhere n64_offscreen_device:36 gol_surface_device:2
+# table D_80003F00 (mus_music_bank, 17 ptrs): func_800263A8  + elsewhere mus_music_bank:1 gol_stream:9 rom_file:6
+# table _vt.12InputManager (input_manager, 9 ptrs): func_800263B8  + elsewhere boot:4 input_manager:4
+# table _vt.16GolSurfaceDevice (gol_surface_device, 70 ptrs): restore__15GolRenderDevice release__15GolRenderDevice findFormat__15GolRenderDeviceP16GolSurfaceFormatT1l detachCamera__15GolRenderDevice clearLights__15GolRenderDevice setAmbientLight__15GolRenderDeviceP9ColorRGBA addLight__15GolRenderDeviceP16DirectionalLight func_800263A0 func_80026398 func_80026388 func_80026380 func_8002636C func_80026354 func_8002634C func_80026344 beginSceneOn__15GolRenderDevicell func_800263B8 drawModelTransformed__15GolRenderDeviceP14GolModelEntityP12DrawCallbackl func_800264DC drawModelWithCallback__15GolRenderDeviceP14GolModelEntityP12DrawCallbackl func_800264CC drawModelEnvMapped__15GolRenderDeviceP14GolModelEntity drawModelEnvMappedAxes__15GolRenderDeviceP14GolModelEntityP5Vec3fN22 drawModelScrolled__15GolRenderDeviceP14GolModelEntityff setAlphaOverride__15GolRenderDevicell clearAlphaOverride__15GolRenderDevice func_80026450 func_80026438 func_800263B0 func_800263A8 func_80026390 waitIdle__15GolRenderDevice func_800264F4  + elsewhere boot:32 gol_surface_device:5
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | destroyResources__15GolRenderDevice | 80024F30 | 0x120 | - | _._15GolRenderDevice | tu_318E0:1 | - | _op_vdel | 0 | - | - | -
+START | destroyResources__15GolRenderDevice | 80024F30 | 0x120 | - | _._15GolRenderDevice | n64_render_context:1 | - | _op_vdel | 0 | - | - | -
 open ro:- da:- | release__15GolRenderDevice | 80025050 | 0x10C | - | - | tbl:_vt.15GolRenderDevice tbl:_vt.18N64OffscreenDevice tbl:_vt.16GolSurfaceDevice | - | _op_vdel | 0 | - | - | -
 no | restore__15GolRenderDevice | 8002515C | 0xDC | - | - | tbl:_vt.15GolRenderDevice tbl:_vt.18N64OffscreenDevice tbl:_vt.16GolSurfaceDevice | - | - | 0 | - | - | -
-no | findFormat__15GolRenderDeviceP16GolSurfaceFormatT1l | 80025238 | 0xC44 | - | - | tbl:_vt.15GolRenderDevice tbl:_vt.16N64RenderContext tbl:_vt.16GolSurfaceDevice | - | tu_16110 | 0 | - | - | -
-no | drawModelEnvMapped__15GolRenderDeviceP14GolModelEntity | 80025E7C | 0x230 | - | - | tbl:_vt.15GolRenderDevice tbl:_vt.16N64RenderContext tbl:_vt.18N64OffscreenDevice tbl:_vt.16GolSurfaceDevice | - | tu_E2C0 | 5 | -; shared 1 | - | -
-no | drawModelEnvMappedAxes__15GolRenderDeviceP14GolModelEntityP5Vec3fN22 | 800260AC | 0x264 | - | - | tbl:_vt.15GolRenderDevice tbl:_vt.16N64RenderContext tbl:_vt.18N64OffscreenDevice tbl:_vt.16GolSurfaceDevice | - | tu_E2C0 | 5 | -; shared 1 | - | -
+no | findFormat__15GolRenderDeviceP16GolSurfaceFormatT1l | 80025238 | 0xC44 | - | - | tbl:_vt.15GolRenderDevice tbl:_vt.16N64RenderContext tbl:_vt.16GolSurfaceDevice | - | gol_surface_format | 0 | - | - | -
+no | drawModelEnvMapped__15GolRenderDeviceP14GolModelEntity | 80025E7C | 0x230 | - | - | tbl:_vt.15GolRenderDevice tbl:_vt.16N64RenderContext tbl:_vt.18N64OffscreenDevice tbl:_vt.16GolSurfaceDevice | - | math | 5 | -; shared 1 | - | -
+no | drawModelEnvMappedAxes__15GolRenderDeviceP14GolModelEntityP5Vec3fN22 | 800260AC | 0x264 | - | - | tbl:_vt.15GolRenderDevice tbl:_vt.16N64RenderContext tbl:_vt.18N64OffscreenDevice tbl:_vt.16GolSurfaceDevice | - | math | 5 | -; shared 1 | - | -
 ro-no ro:align da:- | detachCamera__15GolRenderDevice | 80026310 | 0x8 | - | - | tbl:_vt.15GolRenderDevice tbl:_vt.16N64RenderContext tbl:_vt.18N64OffscreenDevice tbl:_vt.16GolSurfaceDevice | - | - | 0 | - | - | -
 no | beginSceneOn__15GolRenderDevicell | 80026318 | 0x2C | - | - | tbl:_vt.15GolRenderDevice tbl:_vt.16N64RenderContext tbl:_vt.18N64OffscreenDevice tbl:_vt.16GolSurfaceDevice | - | - | 0 | - | - | -
 no | func_80026344 | 80026344 | 0x8 | - | - | tbl:_vt.15GolRenderDevice tbl:_vt.16N64RenderContext tbl:_vt.18N64OffscreenDevice tbl:_vt.16GolSurfaceDevice | - | - | 0 | - | - | -
@@ -28,11 +28,11 @@ no | func_800263A8 | 800263A8 | 0x8 | - | - | tbl:_vt.15GolRenderDevice tbl:_vt.
 ro-no ro:align da:- | func_800263B0 | 800263B0 | 0x8 | - | - | tbl:_vt.15GolRenderDevice tbl:_vt.16N64RenderContext tbl:_vt.18N64OffscreenDevice tbl:_vt.16GolSurfaceDevice | - | - | 0 | - | - | -
 no | func_800263B8 | 800263B8 | 0x8 | - | - | tbl:_vt.15GolRenderDevice tbl:_vt.16N64RenderContext tbl:_vt.18N64OffscreenDevice tbl:_vt.12InputManager tbl:_vt.16GolSurfaceDevice | - | - | 0 | - | - | -
 ro-no ro:align da:- | addLight__15GolRenderDeviceP16DirectionalLight | 800263C0 | 0x40 | - | - | tbl:_vt.15GolRenderDevice tbl:_vt.18N64OffscreenDevice tbl:_vt.16GolSurfaceDevice | - | - | 0 | - | - | -
-ro-no ro:align da:- | setAmbientLight__15GolRenderDeviceP9ColorRGBA | 80026400 | 0x14 | - | - | tbl:_vt.15GolRenderDevice tbl:_vt.18N64OffscreenDevice tbl:_vt.16GolSurfaceDevice tu_318E0:1 | - | - | 0 | - | - | -
+ro-no ro:align da:- | setAmbientLight__15GolRenderDeviceP9ColorRGBA | 80026400 | 0x14 | - | - | tbl:_vt.15GolRenderDevice tbl:_vt.18N64OffscreenDevice tbl:_vt.16GolSurfaceDevice n64_render_context:1 | - | - | 0 | - | - | -
 no | clearLights__15GolRenderDevice | 80026414 | 0x24 | - | - | tbl:_vt.15GolRenderDevice tbl:_vt.16N64RenderContext tbl:_vt.18N64OffscreenDevice tbl:_vt.16GolSurfaceDevice | - | - | 0 | - | - | -
 no | func_80026438 | 80026438 | 0x18 | - | - | tbl:_vt.15GolRenderDevice tbl:_vt.16N64RenderContext tbl:_vt.18N64OffscreenDevice tbl:_vt.16GolSurfaceDevice | - | - | 0 | - | - | -
 ro-no ro:align da:- | func_80026450 | 80026450 | 0x24 | - | - | tbl:_vt.15GolRenderDevice tbl:_vt.16N64RenderContext tbl:_vt.18N64OffscreenDevice tbl:_vt.16GolSurfaceDevice | - | - | 0 | - | - | -
-no | clearAlphaOverride__15GolRenderDevice | 80026474 | 0x14 | - | - | tbl:_vt.15GolRenderDevice tbl:_vt.18N64OffscreenDevice tbl:_vt.16GolSurfaceDevice | - | - | 0 | - | - | 1: tu_D260
+no | clearAlphaOverride__15GolRenderDevice | 80026474 | 0x14 | - | - | tbl:_vt.15GolRenderDevice tbl:_vt.18N64OffscreenDevice tbl:_vt.16GolSurfaceDevice | - | - | 0 | - | - | 1: game_component
 no | setAlphaOverride__15GolRenderDevicell | 80026488 | 0x18 | - | - | tbl:_vt.15GolRenderDevice tbl:_vt.18N64OffscreenDevice tbl:_vt.16GolSurfaceDevice | - | - | 0 | - | - | -
 ro-no ro:align da:- | drawModelScrolled__15GolRenderDeviceP14GolModelEntityff | 800264A0 | 0x2C | - | - | tbl:_vt.15GolRenderDevice tbl:_vt.18N64OffscreenDevice tbl:_vt.16GolSurfaceDevice | - | - | 0 | - | - | -
 no | func_800264CC | 800264CC | 0x8 | - | - | tbl:_vt.15GolRenderDevice tbl:_vt.16N64RenderContext tbl:_vt.18N64OffscreenDevice tbl:_vt.16GolSurfaceDevice | - | - | 0 | - | - | -
@@ -41,20 +41,20 @@ no | func_800264DC | 800264DC | 0x8 | - | - | tbl:_vt.15GolRenderDevice tbl:_vt.
 no | drawModelTransformed__15GolRenderDeviceP14GolModelEntityP12DrawCallbackl | 800264E4 | 0x8 | - | - | tbl:_vt.15GolRenderDevice tbl:_vt.18N64OffscreenDevice tbl:_vt.16GolSurfaceDevice | - | - | 0 | - | - | -
 no | waitIdle__15GolRenderDevice | 800264EC | 0x8 | - | - | tbl:_vt.15GolRenderDevice tbl:_vt.18N64OffscreenDevice tbl:_vt.16GolSurfaceDevice | - | - | 0 | - | - | -
 no | func_800264F4 | 800264F4 | 0x8 | - | - | tbl:_vt.15GolRenderDevice tbl:_vt.16N64RenderContext tbl:_vt.18N64OffscreenDevice tbl:_vt.16GolSurfaceDevice | - | - | 0 | - | - | -
-no | findMaterial__15GolRenderDevicePCc | 800264FC | 0x64 | - | - | tu_21F80:2 tu_3C030:1 tu_E99D0:1 tu_FB9B0:1 tu_FDB30:1 | - | tu_25690 | 0 | - | - | -
-ro-no ro:align da:- | removeMaterialSet__15GolRenderDeviceP19GolMaterialDatabase | 80026560 | 0x5C | - | - | tu_E9AE0:1 | - | - | 0 | - | - | -
-no | addMaterialSet__15GolRenderDeviceP19GolMaterialDatabase | 800265BC | 0x10 | - | - | tu_E9AE0:3 | - | - | 0 | - | - | -
-no | findTexture__15GolRenderDevicePCc | 800265CC | 0x64 | - | - | tu_29290:1 tu_E9AE0:1 | - | tu_25690 | 0 | - | - | -
-ro-no ro:align da:- | removeTextureSet__15GolRenderDeviceP13GolTextureSet | 80026630 | 0x5C | - | - | tu_29290:1 | - | - | 0 | - | - | -
-no | addTextureSet__15GolRenderDeviceP13GolTextureSet | 8002668C | 0x10 | - | - | tu_29290:3 | - | - | 0 | - | - | -
-no | findTiledSurface__15GolRenderDevicePCc | 8002669C | 0x64 | - | - | tu_F9800:1 | - | tu_25690 | 0 | - | - | -
-ro-no ro:align da:- | removeTiledSet__15GolRenderDeviceP18GolTiledSurfaceSet | 80026700 | 0x5C | - | - | tu_E8FD0:1 | - | - | 0 | - | - | -
-no | addTiledSet__15GolRenderDeviceP18GolTiledSurfaceSet | 8002675C | 0x10 | - | - | tu_E8FD0:2 | - | - | 0 | - | - | -
-no | findFont__15GolRenderDevicePCc | 8002676C | 0x64 | - | - | tu_FB4B0:1 | - | tu_25690 | 0 | - | - | -
-ro-no ro:align da:- | removeFontSet__15GolRenderDeviceP12GolFontTable | 800267D0 | 0x5C | - | - | tu_17910:1 | - | - | 0 | - | - | -
-no | addFontSet__15GolRenderDeviceP12GolFontTable | 8002682C | 0x10 | - | - | tu_17910:1 | - | - | 0 | - | - | -
-no | _._15GolRenderDevice | 8002683C | 0x50 | - | - | tbl:_vt.15GolRenderDevice tu_318E0:1 tu_3A950:1 tu_EDB10:1 | destroyResources__15GolRenderDevice | tu_4BF70 | 1 | - | - | -
-no | __15GolRenderDevice | 8002688C | 0xA0 | - | - | tu_318E0:1 tu_EDB10:1 | - | libc | 1 | - | - | -
+no | findMaterial__15GolRenderDevicePCc | 800264FC | 0x64 | - | - | gol_model_material_table:2 n64_scene:1 material_key:1 cinema_fade:1 emitter_desc:1 | - | gol_name_table | 0 | - | - | -
+ro-no ro:align da:- | removeMaterialSet__15GolRenderDeviceP19GolMaterialDatabase | 80026560 | 0x5C | - | - | gol_material_database:1 | - | - | 0 | - | - | -
+no | addMaterialSet__15GolRenderDeviceP19GolMaterialDatabase | 800265BC | 0x10 | - | - | gol_material_database:3 | - | - | 0 | - | - | -
+no | findTexture__15GolRenderDevicePCc | 800265CC | 0x64 | - | - | gol_texture_set:1 gol_material_database:1 | - | gol_name_table | 0 | - | - | -
+ro-no ro:align da:- | removeTextureSet__15GolRenderDeviceP13GolTextureSet | 80026630 | 0x5C | - | - | gol_texture_set:1 | - | - | 0 | - | - | -
+no | addTextureSet__15GolRenderDeviceP13GolTextureSet | 8002668C | 0x10 | - | - | gol_texture_set:3 | - | - | 0 | - | - | -
+no | findTiledSurface__15GolRenderDevicePCc | 8002669C | 0x64 | - | - | cinema_screen_element:1 | - | gol_name_table | 0 | - | - | -
+ro-no ro:align da:- | removeTiledSet__15GolRenderDeviceP18GolTiledSurfaceSet | 80026700 | 0x5C | - | - | gol_image_database:1 | - | - | 0 | - | - | -
+no | addTiledSet__15GolRenderDeviceP18GolTiledSurfaceSet | 8002675C | 0x10 | - | - | gol_image_database:2 | - | - | 0 | - | - | -
+no | findFont__15GolRenderDevicePCc | 8002676C | 0x64 | - | - | cinema_text:1 | - | gol_name_table | 0 | - | - | -
+ro-no ro:align da:- | removeFontSet__15GolRenderDeviceP12GolFontTable | 800267D0 | 0x5C | - | - | gol_font_table:1 | - | - | 0 | - | - | -
+no | addFontSet__15GolRenderDeviceP12GolFontTable | 8002682C | 0x10 | - | - | gol_font_table:1 | - | - | 0 | - | - | -
+no | _._15GolRenderDevice | 8002683C | 0x50 | - | - | tbl:_vt.15GolRenderDevice n64_render_context:1 n64_offscreen_device:1 gol_surface_device:1 | destroyResources__15GolRenderDevice | heap_pool_global | 1 | - | - | -
+no | __15GolRenderDevice | 8002688C | 0xA0 | - | - | n64_render_context:1 gol_surface_device:1 | - | libc | 1 | - | - | -
 no | func_8002692C | 8002692C | 0x10 | - | - | - | - | - | 0 | - | - | -
 no | func_8002693C | 8002693C | 0x10 | - | - | - | - | - | 0 | - | - | -
 no | func_8002694C | 8002694C | 0x10 | - | - | - | - | - | 0 | - | - | -
@@ -62,24 +62,24 @@ no | func_8002695C | 8002695C | 0x10 | - | - | - | - | - | 0 | - | - | -
 no | hasLights__15GolRenderDevice | 8002696C | 0xC | - | - | - | - | - | 0 | - | - | -
 no | getAlphaOverride__15GolRenderDevice | 80026978 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | getAlphaOverrideMode__15GolRenderDevice | 80026984 | 0xC | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | hasAlphaOverride__15GolRenderDevice | 80026990 | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_D260
+open ro:- da:- | hasAlphaOverride__15GolRenderDevice | 80026990 | 0xC | - | - | - | - | - | 0 | - | - | 1: game_component
 no | getCameraPosition__15GolRenderDevicePf | 8002699C | 0x34 | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | getCameraNearFrustum__15GolRenderDeviceP15FrustumNearData | 800269D0 | 0x54 | - | - | - | - | - | 0 | - | - | -
 no | getFrustum__15GolRenderDevice | 80026A24 | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | getLight__15GolRenderDevicel | 80026A2C | 0x14 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | getLightCount__15GolRenderDevice | 80026A40 | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_F5C80
-no | getAmbientLight__15GolRenderDevice | 80026A4C | 0xC | - | - | - | - | - | 0 | - | - | 2: tu_C2F00
-no | getCamera__15GolRenderDevice | 80026A58 | 0xC | - | - | - | - | - | 0 | - | - | 19: tu_108960 tu_10B520 tu_16970 tu_17440 tu_27750 tu_28F80
+open ro:- da:- | getLightCount__15GolRenderDevice | 80026A40 | 0xC | - | - | - | - | - | 0 | - | - | 1: cinema_scene
+no | getAmbientLight__15GolRenderDevice | 80026A4C | 0xC | - | - | - | - | - | 0 | - | - | 2: scripted_object
+no | getCamera__15GolRenderDevice | 80026A58 | 0xC | - | - | - | - | - | 0 | - | - | 19: movie_event world gol_surface gol_draw_state gol_texture_palette gdb_model_index_array
 no | getCameraFrustum__15GolRenderDeviceP11FrustumData | 80026A64 | 0x54 | - | - | - | - | - | 0 | - | - | -
 no | func_80026AB8 | 80026AB8 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | func_80026AC4 | 80026AC4 | 0xC | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | usesAlphaColorKey__15GolRenderDevice | 80026AD0 | 0xC | - | - | - | - | - | 0 | - | - | -
-no | func_80026ADC | 80026ADC | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_D260
+no | func_80026ADC | 80026ADC | 0xC | - | - | - | - | - | 0 | - | - | 1: game_component
 no | func_80026AE8 | 80026AE8 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | func_80026AF4 | 80026AF4 | 0xC | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | isAntiAliased__15GolRenderDevice | 80026B00 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | isZBufferEnabled__15GolRenderDevice | 80026B0C | 0xC | - | - | - | - | - | 0 | - | - | -
-no | hasZBuffer__15GolRenderDevice | 80026B18 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_3D370 tu_43DD0 tu_D260
-no | isOpen__15GolRenderDevice | 80026B24 | 0xC | - | - | - | - | - | 0 | - | - | 2: tu_3D370 tu_D260
-open ro:- da:- | getNext__15GolRenderDevice | 80026B30 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_1BE30 tu_23450 tu_41CE0
+no | hasZBuffer__15GolRenderDevice | 80026B18 | 0xC | - | - | - | - | - | 0 | - | - | 3: sound_system_base gol_stream game_component
+no | isOpen__15GolRenderDevice | 80026B24 | 0xC | - | - | - | - | - | 0 | - | - | 2: sound_system_base game_component
+open ro:- da:- | getNext__15GolRenderDevice | 80026B30 | 0xC | - | - | - | - | - | 0 | - | - | 3: gol_img_file gol_model_base input_device
 no | setNext__15GolRenderDeviceP15GolRenderDevice | 80026B3C | 0x8 | - | - | - | - | - | 0 | - | - | -

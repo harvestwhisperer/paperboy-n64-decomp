@@ -25,7 +25,7 @@ class MovieAmbientEvent;
 class MovieLightEvent;
 class GolMovieSet;
 
-// A movie of a `.cdb` movie set (tu_108B60): its events by kind, all of them sorted by start and
+// A movie of a `.cdb` movie set (movie): its events by kind, all of them sorted by start and
 // by end time, the running ones, and what they set up for drawing: a stack of cameras, the
 // ambient colour and up to three lights. `time` counts `rate` units per millisecond
 // (`.cdb` default 30, a frame rate), `length` is in the same units.
@@ -93,9 +93,9 @@ class Movie {
 };
 SIZE_ASSERT(Movie, 0xA8);
 
-// A `.cdb` movie set (tu_10A650; vtable D_8012CB00): the worlds its movies play in (`.wdb`
+// A `.cdb` movie set (movie_set; vtable D_8012CB00): the worlds its movies play in (`.wdb`
 // worlds made by the platform) and the movies, by name. The listener hears of every event
-// starting and stopping (the cinema's player, tu_F5C80).
+// starting and stopping (the cinema's player, cinema_scene).
 class GolMovieSet : public GolNameTable {
   public:
     /* 0x0C */ MovieListener* listener;

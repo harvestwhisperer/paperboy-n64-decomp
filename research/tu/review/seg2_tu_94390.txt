@@ -1,15 +1,15 @@
-# src/seg2/tu_94390  us rom 94390-949E0  vram 800CBFB0-800CC600  11 functions
+# src/seg2/object_name_table  us rom 94390-949E0  vram 800CBFB0-800CC600  11 functions
 # rodata: 1 labels 800B47F0-800B4800
 # data: 2 labels 80127310-80127320
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | add__15ObjectNameTablePCcP10GameObject | 800CBFB0 | 0x154 | - | __15ObjectNameTable | tu_A2C70:2 | - | _op_vdel _op_vnew string tu_4BF70 | 0 | - | - | -
-no | addHash__15ObjectNameTablelP10GameObject | 800CC104 | 0x120 | - | - | - | - | _op_vdel _op_vnew string tu_4BF70 | 0 | - | - | -
+START | add__15ObjectNameTablePCcP10GameObject | 800CBFB0 | 0x154 | - | __15ObjectNameTable | ui_manager:2 | - | _op_vdel _op_vnew string heap_pool_global | 0 | - | - | -
+no | addHash__15ObjectNameTablelP10GameObject | 800CC104 | 0x120 | - | - | - | - | _op_vdel _op_vnew string heap_pool_global | 0 | - | - | -
 no | insertSorted__15ObjectNameTablePP20ObjectNameTable_PairP20ObjectNameTable_Pairl | 800CC224 | 0x78 | - | - | - | - | - | 0 | - | - | -
 no | findPair__15ObjectNameTablePCc | 800CC29C | 0xBC | - | - | - | - | string | 0 | - | - | -
 no | findPairByHash__15ObjectNameTablel | 800CC358 | 0x60 | - | find__15ObjectNameTablePCc findByHash__15ObjectNameTablel | - | - | - | 0 | - | - | -
-no | find__15ObjectNameTablePCc | 800CC3B8 | 0x68 | - | - | tu_102110:1 tu_103130:2 tu_1049B0:12 tu_85BC0:2 tu_89500:1 tu_89D80:1 tu_90C10:1 tu_967F0:2 tu_9FDA0:25 tu_A2C70:21 tu_A80B0:8 tu_AC440:1 tu_AEDE0:4 tu_AFA30:1 tu_B00E0:2 tu_B2220:15 tu_BFF50:3 tu_CA860:5 tu_FE880:1 tu_FF430:1 tu_FF910:12 | findPairByHash__15ObjectNameTablel | string | 0 | - | - | -
+no | find__15ObjectNameTablePCc | 800CC3B8 | 0x68 | - | - | ui_scroll_list:1 ui_level_intro:2 ui_round_results:12 game_session_frame:2 level_state:1 front_end_state:1 track_obj_manager:1 game_settings:2 ui_commands:25 ui_manager:21 route_map:8 pak_save_menu:1 controller_pak_menu:4 ui_element:1 cheat_codes:2 tutorial:15 game_object:3 player:5 menu_name_entry:1 sound_menu_slider:1 level_sign:12 | findPairByHash__15ObjectNameTablel | string | 0 | - | - | -
 open ro:- da:- | findByHash__15ObjectNameTablel | 800CC420 | 0x20 | - | - | - | findPairByHash__15ObjectNameTablel | - | 0 | - | - | -
 open ro:- da:- | grow__15ObjectNameTable | 800CC440 | 0x6C | - | - | - | - | _op_vdel _op_vnew string | 0 | - | - | -
 no | hash__15ObjectNameTablePCc | 800CC4AC | 0x54 | - | - | - | - | string | 0 | - | - | -
-open ro:- da:- | _._15ObjectNameTable | 800CC500 | 0xA0 | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | - | _op_vdel tu_4BF70 | 0 | gObjectNameTableAlt; shared 1 | - | -
-ro-no ro:- da:shared gObjectNameTableAlt | __15ObjectNameTable | 800CC5A0 | 0x60 | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | add__15ObjectNameTablePCcP10GameObject | _op_vnew | 1 | gObjectNameTableAlt; shared 1 | - | -
+open ro:- da:- | _._15ObjectNameTable | 800CC500 | 0xA0 | - | - | cinema_state:1 level_state:1 pregame_state:1 front_end_state:1 memcard_state:1 paper_state:1 | - | _op_vdel heap_pool_global | 0 | gObjectNameTableAlt; shared 1 | - | -
+ro-no ro:- da:shared gObjectNameTableAlt | __15ObjectNameTable | 800CC5A0 | 0x60 | - | - | cinema_state:1 level_state:1 pregame_state:1 front_end_state:1 memcard_state:1 paper_state:1 | add__15ObjectNameTablePCcP10GameObject | _op_vnew | 1 | gObjectNameTableAlt; shared 1 | - | -

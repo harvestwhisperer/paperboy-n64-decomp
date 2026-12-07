@@ -1,7 +1,7 @@
 #ifndef LEVEL_SIGN_H
 #define LEVEL_SIGN_H
 
-// The vtable stays asm (INCLUDE_RODATA in tu_FF910): it keeps the compiler from emitting it.
+// The vtable stays asm (INCLUDE_RODATA in level_sign): it keeps the compiler from emitting it.
 #pragma interface
 
 #include "common.h"
@@ -12,7 +12,7 @@ class LevelSlotFlags;
 class LevelRecord;
 class LevelInfo;
 
-// tu_FF910's menu item (vtable D_8012AC58, constructor func_80139A14, destructor func_801399F0;
+// level_sign's menu item (vtable D_8012AC58, constructor func_80139A14, destructor func_801399F0;
 // 0x190 bytes, made by the UI hub's makeLevelSign): a level's sign on the level-select screen.
 // While shown it draws the level's name, its medal ("BRONZE"/"SILVER"/"GOLD"), the points it
 // still needs or its "TOTAL"/"of %d" counts and "LEVEL COMPLETE!", the arrows to the

@@ -1,24 +1,24 @@
-# src/seg3/tu_F9800  us rom F9800-FA218  vram 801314D0-80131EE8  18 functions
+# src/seg3/cinema_screen_element  us rom F9800-FA218  vram 801314D0-80131EE8  18 functions
 # rodata: 5 labels 80129A60-80129BB0
-# table _vt.19CinemaScreenElement (tu_F9800, 9 ptrs): _._19CinemaScreenElement begin__19CinemaScreenElement stop__19CinemaScreenElement  + elsewhere tu_109C0:2 tu_F5430:4
-# table _vt.11CinemaImage (tu_F9800, 9 ptrs): _._11CinemaImage begin__19CinemaScreenElement stop__19CinemaScreenElement measure__11CinemaImagePlT1 drawContent__11CinemaImageP15GolRenderDevicellllff  + elsewhere tu_F5430:4
-# table _vt.10CinemaText (tu_FB4B0, 9 ptrs): begin__19CinemaScreenElement stop__19CinemaScreenElement  + elsewhere tu_F5430:4 tu_FB4B0:3
+# table _vt.19CinemaScreenElement (cinema_screen_element, 9 ptrs): _._19CinemaScreenElement begin__19CinemaScreenElement stop__19CinemaScreenElement  + elsewhere boot:2 cinema_element:4
+# table _vt.11CinemaImage (cinema_screen_element, 9 ptrs): _._11CinemaImage begin__19CinemaScreenElement stop__19CinemaScreenElement measure__11CinemaImagePlT1 drawContent__11CinemaImageP15GolRenderDevicellllff  + elsewhere cinema_element:4
+# table _vt.10CinemaText (cinema_text, 9 ptrs): begin__19CinemaScreenElement stop__19CinemaScreenElement  + elsewhere cinema_element:4 cinema_text:3
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | parseScreenToken__19CinemaScreenElementP13GolFileParserUlP11CinemaSceneP15GolRenderDevice | 801314D0 | 0x178 | - | parseImage__11CinemaImageP13GolFileParserP11CinemaSceneP15GolRenderDevice | tu_FB4B0:1 | - | tu_46B40 | 1 | - | - | -
-no | draw__19CinemaScreenElementP15GolRenderDevice | 80131648 | 0x1E0 | - | - | tu_F5C80:1 | layout__19CinemaScreenElementP15GolRenderDeviceff | - | 0 | - | - | -
+START | parseScreenToken__19CinemaScreenElementP13GolFileParserUlP11CinemaSceneP15GolRenderDevice | 801314D0 | 0x178 | - | parseImage__11CinemaImageP13GolFileParserP11CinemaSceneP15GolRenderDevice | cinema_text:1 | - | gol_file_parser | 1 | - | - | -
+no | draw__19CinemaScreenElementP15GolRenderDevice | 80131648 | 0x1E0 | - | - | cinema_scene:1 | layout__19CinemaScreenElementP15GolRenderDeviceff | - | 0 | - | - | -
 no | layout__19CinemaScreenElementP15GolRenderDeviceff | 80131828 | 0x1A4 | - | draw__19CinemaScreenElementP15GolRenderDevice | - | - | - | 0 | - | - | -
-no | update__19CinemaScreenElementf | 801319CC | 0x74 | - | - | tu_F5C80:1 | - | - | 0 | - | - | -
+no | update__19CinemaScreenElementf | 801319CC | 0x74 | - | - | cinema_scene:1 | - | - | 0 | - | - | -
 open+ ro:ok da:- | stop__19CinemaScreenElement | 80131A40 | 0x14 | - | - | tbl:_vt.19CinemaScreenElement tbl:_vt.11CinemaImage tbl:_vt.10CinemaText | - | - | 0 | - | - | -
 no | begin__19CinemaScreenElement | 80131A54 | 0x50 | - | - | tbl:_vt.19CinemaScreenElement tbl:_vt.11CinemaImage tbl:_vt.10CinemaText | - | - | 0 | - | - | -
-no | resetScreen__19CinemaScreenElement | 80131AA4 | 0x4C | - | _._19CinemaScreenElement | - | - | - | 0 | - | - | 1: tu_F9800
-open+ ro:ok da:- | initScreen__19CinemaScreenElement | 80131AF0 | 0x4C | - | __19CinemaScreenElement resetImage__11CinemaImage initImage__11CinemaImage | tu_FB4B0:2 | - | - | 0 | - | - | 1: tu_F9800
-no | _._19CinemaScreenElement | 80131B3C | 0x48 | - | _._11CinemaImage | tbl:_vt.19CinemaScreenElement tu_FB4B0:1 | resetScreen__19CinemaScreenElement | tu_F5430 | 1 | - | - | -
-no | __19CinemaScreenElement | 80131B84 | 0x3C | - | __11CinemaImage | tu_FB4B0:1 | initScreen__19CinemaScreenElement | tu_F5430 | 1 | - | - | -
+no | resetScreen__19CinemaScreenElement | 80131AA4 | 0x4C | - | _._19CinemaScreenElement | - | - | - | 0 | - | - | 1: cinema_screen_element
+open+ ro:ok da:- | initScreen__19CinemaScreenElement | 80131AF0 | 0x4C | - | __19CinemaScreenElement resetImage__11CinemaImage initImage__11CinemaImage | cinema_text:2 | - | - | 0 | - | - | 1: cinema_screen_element
+no | _._19CinemaScreenElement | 80131B3C | 0x48 | - | _._11CinemaImage | tbl:_vt.19CinemaScreenElement cinema_text:1 | resetScreen__19CinemaScreenElement | cinema_element | 1 | - | - | -
+no | __19CinemaScreenElement | 80131B84 | 0x3C | - | __11CinemaImage | cinema_text:1 | initScreen__19CinemaScreenElement | cinema_element | 1 | - | - | -
 open+ ro:ok da:- | drawContent__11CinemaImageP15GolRenderDevicellllff | 80131BC0 | 0xBC | - | - | tbl:_vt.11CinemaImage | - | - | 0 | - | - | -
 no | measure__11CinemaImagePlT1 | 80131C7C | 0x1C | - | - | tbl:_vt.11CinemaImage | - | - | 0 | - | - | -
-no | resetImage__11CinemaImage | 80131C98 | 0x34 | - | _._11CinemaImage | - | initScreen__19CinemaScreenElement | tu_F5430 | 0 | - | - | -
-no | bindImage__11CinemaImageP15GolRenderDevice | 80131CCC | 0x7C | - | - | tu_F5C80:1 | - | libc tu_25B30 | 2: : Unable to find image | - | - | -
-no | parseImage__11CinemaImageP13GolFileParserP11CinemaSceneP15GolRenderDevice | 80131D48 | 0xFC | - | - | tu_F5C80:1 | parseScreenToken__19CinemaScreenElementP13GolFileParserUlP11CinemaSceneP15GolRenderDevice | libc tu_46B40 | 0 | - | - | -
+no | resetImage__11CinemaImage | 80131C98 | 0x34 | - | _._11CinemaImage | - | initScreen__19CinemaScreenElement | cinema_element | 0 | - | - | -
+no | bindImage__11CinemaImageP15GolRenderDevice | 80131CCC | 0x7C | - | - | cinema_scene:1 | - | libc gol_render_device | 2: : Unable to find image | - | - | -
+no | parseImage__11CinemaImageP13GolFileParserP11CinemaSceneP15GolRenderDevice | 80131D48 | 0xFC | - | - | cinema_scene:1 | parseScreenToken__19CinemaScreenElementP13GolFileParserUlP11CinemaSceneP15GolRenderDevice | libc gol_file_parser | 0 | - | - | -
 no | initImage__11CinemaImage | 80131E44 | 0x20 | - | __11CinemaImage | - | initScreen__19CinemaScreenElement | - | 0 | - | - | -
 no | _._11CinemaImage | 80131E64 | 0x48 | - | - | tbl:_vt.11CinemaImage | _._19CinemaScreenElement resetImage__11CinemaImage | - | 1 | - | - | -
-no | __11CinemaImage | 80131EAC | 0x3C | - | - | tu_F5C80:1 | __19CinemaScreenElement initImage__11CinemaImage | - | 1 | - | - | -
+no | __11CinemaImage | 80131EAC | 0x3C | - | - | cinema_scene:1 | __19CinemaScreenElement initImage__11CinemaImage | - | 1 | - | - | -

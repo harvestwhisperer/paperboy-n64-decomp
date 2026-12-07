@@ -1,10 +1,10 @@
-# src/seg2/tu_DDE30  us rom DDE30-DDF58  vram 80115A50-80115B78  6 functions
+# src/seg2/hidden_world_object  us rom DDE30-DDF58  vram 80115A50-80115B78  6 functions
 # rodata: 1 labels 800BC390-800BC3F0
-# table _vt.17HiddenWorldObject (tu_DDE30, 11 ptrs): release__17HiddenWorldObject update__17HiddenWorldObjectl draw__17HiddenWorldObject _._17HiddenWorldObject load__17HiddenWorldObjectP10ObjectDescUcl  + elsewhere tu_DBDA0:1 tu_DE960:5
+# table _vt.17HiddenWorldObject (hidden_world_object, 11 ptrs): release__17HiddenWorldObject update__17HiddenWorldObjectl draw__17HiddenWorldObject _._17HiddenWorldObject load__17HiddenWorldObjectP10ObjectDescUcl  + elsewhere visual:1 world_object:5
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | draw__17HiddenWorldObject | 80115A50 | 0x8 | - | - | tbl:_vt.17HiddenWorldObject | - | - | 0 | - | - | -
 no | update__17HiddenWorldObjectl | 80115A58 | 0x8 | - | - | tbl:_vt.17HiddenWorldObject | - | - | 0 | - | - | -
-ro-no ro:shared _vt.17HiddenWorldObject da:- | release__17HiddenWorldObject | 80115A60 | 0x48 | - | - | tbl:_vt.17HiddenWorldObject | - | tu_90C10 tu_DE960 | 0 | -; shared 1 | - | 4: tu_DDCC0 tu_DE740 tu_DFF10 tu_E0080
-no | load__17HiddenWorldObjectP10ObjectDescUcl | 80115AA8 | 0x78 | - | - | tbl:_vt.17HiddenWorldObject | - | tu_90C10 tu_DE960 | 0 | -; shared 1 | - | 1: tu_DDCC0
-ro-no ro:shared _vt.17HiddenWorldObject da:- | _._17HiddenWorldObject | 80115B20 | 0x24 | - | - | tbl:_vt.17HiddenWorldObject | - | tu_DE960 | 1 | - | - | -
-no | __17HiddenWorldObject | 80115B44 | 0x34 | - | - | - | - | tu_DE960 | 1 | - | - | -
+ro-no ro:shared _vt.17HiddenWorldObject da:- | release__17HiddenWorldObject | 80115A60 | 0x48 | - | - | tbl:_vt.17HiddenWorldObject | - | track_obj_manager world_object | 0 | -; shared 1 | - | 4: bsp_world_object static_world_object billboard_world_object collision_world_object
+no | load__17HiddenWorldObjectP10ObjectDescUcl | 80115AA8 | 0x78 | - | - | tbl:_vt.17HiddenWorldObject | - | track_obj_manager world_object | 0 | -; shared 1 | - | 1: bsp_world_object
+ro-no ro:shared _vt.17HiddenWorldObject da:- | _._17HiddenWorldObject | 80115B20 | 0x24 | - | - | tbl:_vt.17HiddenWorldObject | - | world_object | 1 | - | - | -
+no | __17HiddenWorldObject | 80115B44 | 0x34 | - | - | - | - | world_object | 1 | - | - | -

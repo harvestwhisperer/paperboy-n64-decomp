@@ -4,7 +4,7 @@
 #include "common.h"
 #include "types/effect_type4_record.h"
 
-// tu_E4490: a record of type 0x50000 (effect ModelEffect): `unk20` names a resource that
+// model_effect_record: a record of type 0x50000 (effect ModelEffect): `unk20` names a resource that
 // loads into list 1 of gEffectResources (EffectDatabase::loadModel).
 struct ModelEffectRecord : EffectRecord {
     /* 0x20 */ char unk20[8];

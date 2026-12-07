@@ -1,22 +1,22 @@
-# src/seg3/tu_FE010  us rom FE010-FE468  vram 80135CE0-80136138  27 functions
+# src/seg3/menu_slider  us rom FE010-FE468  vram 80135CE0-80136138  27 functions
 # rodata: 9 labels 80129F40-8012A1E0
-# table _vt.10MenuSlider (tu_FE010, 76 ptrs): _._10MenuSlider release__10MenuSlider advance__10MenuSliderl render__10MenuSlider reset__10MenuSlider focusIn__10MenuSlider focusOut__10MenuSlider select__10MenuSlider pressRight__10MenuSlider releaseRight__10MenuSlider pressLeft__10MenuSlider releaseLeft__10MenuSlider pressUp__10MenuSlider releaseUp__10MenuSlider pressDown__10MenuSlider releaseDown__10MenuSlider func_801360E8 func_801360E0 func_801360D8 func_801360D0  + elsewhere tu_AFA30:2 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
-# table _vt.15SoundMenuSlider (tu_FF430, 76 ptrs): select__10MenuSlider releaseUp__10MenuSlider releaseDown__10MenuSlider func_801360E8 func_801360E0 func_801360D8 func_801360D0  + elsewhere tu_AFA30:2 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19 tu_FF430:13
-# table _vt.16UiVerticalSlider (tu_107570, 76 ptrs): select__10MenuSlider pressRight__10MenuSlider releaseRight__10MenuSlider pressLeft__10MenuSlider releaseLeft__10MenuSlider func_801360E8 func_801360E0 func_801360D8 func_801360D0  + elsewhere tu_107570:11 tu_AFA30:2 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
+# table _vt.10MenuSlider (menu_slider, 76 ptrs): _._10MenuSlider release__10MenuSlider advance__10MenuSliderl render__10MenuSlider reset__10MenuSlider focusIn__10MenuSlider focusOut__10MenuSlider select__10MenuSlider pressRight__10MenuSlider releaseRight__10MenuSlider pressLeft__10MenuSlider releaseLeft__10MenuSlider pressUp__10MenuSlider releaseUp__10MenuSlider pressDown__10MenuSlider releaseDown__10MenuSlider func_801360E8 func_801360E0 func_801360D8 func_801360D0  + elsewhere ui_element:2 game_object:19 scripted_object:16 gol_world_entity:19
+# table _vt.15SoundMenuSlider (sound_menu_slider, 76 ptrs): select__10MenuSlider releaseUp__10MenuSlider releaseDown__10MenuSlider func_801360E8 func_801360E0 func_801360D8 func_801360D0  + elsewhere ui_element:2 game_object:19 scripted_object:16 gol_world_entity:19 sound_menu_slider:13
+# table _vt.16UiVerticalSlider (ui_vertical_slider, 76 ptrs): select__10MenuSlider pressRight__10MenuSlider releaseRight__10MenuSlider pressLeft__10MenuSlider releaseLeft__10MenuSlider func_801360E8 func_801360E0 func_801360D8 func_801360D0  + elsewhere ui_vertical_slider:11 ui_element:2 game_object:19 scripted_object:16 gol_world_entity:19
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | stepAndPose__10MenuSlider | 80135CE0 | 0x1A4 | - | advance__10MenuSliderl | tu_9FDA0:2 | getSliderValue__10MenuSlider applyStep__10MenuSlider | tu_1F7F0 tu_B3770 | 4 | - | - | -
-no | getSliderValue__10MenuSlider | 80135E84 | 0xC | - | stepAndPose__10MenuSlider | tu_107570:2 tu_FF430:1 | - | - | 0 | - | - | -
-open+ ro:ok da:- | setSliderValue__10MenuSliderSc | 80135E90 | 0x10 | - | - | tu_9FDA0:2 | - | - | 0 | - | - | -
+START | stepAndPose__10MenuSlider | 80135CE0 | 0x1A4 | - | advance__10MenuSliderl | ui_commands:2 | getSliderValue__10MenuSlider applyStep__10MenuSlider | gol_animated_entity token_list | 4 | - | - | -
+no | getSliderValue__10MenuSlider | 80135E84 | 0xC | - | stepAndPose__10MenuSlider | ui_vertical_slider:2 sound_menu_slider:1 | - | - | 0 | - | - | -
+open+ ro:ok da:- | setSliderValue__10MenuSliderSc | 80135E90 | 0x10 | - | - | ui_commands:2 | - | - | 0 | - | - | -
 open+ ro:ok da:- | applyStep__10MenuSlider | 80135EA0 | 0x38 | - | stepAndPose__10MenuSlider | - | - | - | 0 | - | - | -
 no | select__10MenuSlider | 80135ED8 | 0x8 | - | - | tbl:_vt.10MenuSlider tbl:_vt.15SoundMenuSlider tbl:_vt.16UiVerticalSlider | - | - | 0 | - | - | -
 open+ ro:ok da:- | focusOut__10MenuSlider | 80135EE0 | 0x8 | - | - | tbl:_vt.10MenuSlider | - | - | 0 | - | - | -
-no | focusIn__10MenuSlider | 80135EE8 | 0x38 | - | - | tbl:_vt.10MenuSlider tu_107570:1 tu_FF430:1 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.10MenuSlider da:- | _._10MenuSlider | 80135F20 | 0x24 | - | - | tbl:_vt.10MenuSlider tu_107570:1 tu_FF430:1 | - | tu_AFA30 | 1 | - | - | -
-no | __10MenuSlider | 80135F44 | 0x44 | - | - | tu_107570:1 tu_FF430:1 | - | tu_AFA30 | 1 | - | - | -
-no | release__10MenuSlider | 80135F88 | 0x1C | - | - | tbl:_vt.10MenuSlider tu_107570:1 tu_FF430:1 | - | tu_AFA30 | 0 | - | - | 12: tu_102110 tu_103130 tu_103CB0 tu_1049B0 tu_9F5C0 tu_9F7C0
-no | advance__10MenuSliderl | 80135FA4 | 0x4C | - | - | tbl:_vt.10MenuSlider tu_107570:1 tu_FF430:1 | stepAndPose__10MenuSlider | - | 0 | - | - | -
-ro-no ro:shared _vt.10MenuSlider da:- | reset__10MenuSlider | 80135FF0 | 0x44 | - | - | tbl:_vt.10MenuSlider tu_107570:1 tu_FF430:1 | - | tu_AFA30 | 0 | - | - | -
-no | render__10MenuSlider | 80136034 | 0x90 | - | - | tbl:_vt.10MenuSlider tu_107570:1 tu_FF430:1 | - | tu_AFA30 tu_DBE20 | 3 | -; shared 1 | - | -
+no | focusIn__10MenuSlider | 80135EE8 | 0x38 | - | - | tbl:_vt.10MenuSlider ui_vertical_slider:1 sound_menu_slider:1 | - | - | 0 | - | - | -
+ro-no ro:shared _vt.10MenuSlider da:- | _._10MenuSlider | 80135F20 | 0x24 | - | - | tbl:_vt.10MenuSlider ui_vertical_slider:1 sound_menu_slider:1 | - | ui_element | 1 | - | - | -
+no | __10MenuSlider | 80135F44 | 0x44 | - | - | ui_vertical_slider:1 sound_menu_slider:1 | - | ui_element | 1 | - | - | -
+no | release__10MenuSlider | 80135F88 | 0x1C | - | - | tbl:_vt.10MenuSlider ui_vertical_slider:1 sound_menu_slider:1 | - | ui_element | 0 | - | - | 12: ui_scroll_list ui_level_intro ui_title_screen ui_round_results ui_background_item ui_command_item
+no | advance__10MenuSliderl | 80135FA4 | 0x4C | - | - | tbl:_vt.10MenuSlider ui_vertical_slider:1 sound_menu_slider:1 | stepAndPose__10MenuSlider | - | 0 | - | - | -
+ro-no ro:shared _vt.10MenuSlider da:- | reset__10MenuSlider | 80135FF0 | 0x44 | - | - | tbl:_vt.10MenuSlider ui_vertical_slider:1 sound_menu_slider:1 | - | ui_element | 0 | - | - | -
+no | render__10MenuSlider | 80136034 | 0x90 | - | - | tbl:_vt.10MenuSlider ui_vertical_slider:1 sound_menu_slider:1 | - | ui_element text_renderer | 3 | -; shared 1 | - | -
 no | getStep__10MenuSlider | 801360C4 | 0xC | - | - | - | - | - | 0 | - | - | -
 ro-no ro:shared _vt.10MenuSlider da:- | func_801360D0 | 801360D0 | 0x8 | - | - | tbl:_vt.10MenuSlider tbl:_vt.15SoundMenuSlider tbl:_vt.16UiVerticalSlider | - | - | 0 | - | - | -
 no | func_801360D8 | 801360D8 | 0x8 | - | - | tbl:_vt.10MenuSlider tbl:_vt.15SoundMenuSlider tbl:_vt.16UiVerticalSlider | - | - | 0 | - | - | -

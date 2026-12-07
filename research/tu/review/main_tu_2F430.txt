@@ -1,16 +1,16 @@
-# src/main/tu_2F430  us rom 2F430-2F6F4  vram 8002E830-8002EAF4  10 functions
+# src/main/n64_material_set  us rom 2F430-2F6F4  vram 8002E830-8002EAF4  10 functions
 # rodata: 3 labels 80002BC0-80002C40
 # data: 1 labels 80072C00-80072C10
-# table _vt.14N64MaterialSet (tu_2F430, 11 ptrs): _._14N64MaterialSet clear__14N64MaterialSet unloadMaterials__14N64MaterialSet reloadMaterials__14N64MaterialSet allocMaterials__14N64MaterialSet loadMaterial__14N64MaterialSetUl getMaterial__14N64MaterialSetUl  + elsewhere tu_25690:1 tu_E9AE0:3
-# table D_80002C28 (tu_2F430, 2 ptrs): func_8002EAD8  + elsewhere tu_43DD0:1
+# table _vt.14N64MaterialSet (n64_material_set, 11 ptrs): _._14N64MaterialSet clear__14N64MaterialSet unloadMaterials__14N64MaterialSet reloadMaterials__14N64MaterialSet allocMaterials__14N64MaterialSet loadMaterial__14N64MaterialSetUl getMaterial__14N64MaterialSetUl  + elsewhere gol_name_table:1 gol_material_database:3
+# table D_80002C28 (n64_material_set, 2 ptrs): func_8002EAD8  + elsewhere gol_stream:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | loadMaterial__14N64MaterialSetUl | 8002E830 | 0x2C | - | - | tbl:_vt.14N64MaterialSet | - | tu_2F700 | 0 | - | - | -
+START | loadMaterial__14N64MaterialSetUl | 8002E830 | 0x2C | - | - | tbl:_vt.14N64MaterialSet | - | n64_material | 0 | - | - | -
 no | getMaterial__14N64MaterialSetUl | 8002E85C | 0x18 | - | - | tbl:_vt.14N64MaterialSet | - | - | 0 | - | - | -
-no | N64MaterialSet_SetHeapId | 8002E874 | 0xC | - | - | tu_7FE0:1 | - | - | 0 | gMaterialSetHeapId | - | -
-ro-no ro:shared _vt.14N64MaterialSet da:shared gMaterialSetHeapId | clear__14N64MaterialSet | 8002E880 | 0x8C | - | _._14N64MaterialSet | tbl:_vt.14N64MaterialSet | - | _op_vdel tu_E9AE0 | 0 | - | - | -
-no | reloadMaterials__14N64MaterialSet | 8002E90C | 0x1C | - | - | tbl:_vt.14N64MaterialSet | - | tu_E9AE0 | 0 | - | - | -
-no | unloadMaterials__14N64MaterialSet | 8002E928 | 0x60 | - | - | tbl:_vt.14N64MaterialSet | - | tu_2F700 | 0 | - | - | -
-no | allocMaterials__14N64MaterialSet | 8002E988 | 0xD0 | - | - | tbl:_vt.14N64MaterialSet | - | _op_vnew tu_21B40 tu_4BF70 | 2 | gMaterialSetHeapId | - | -
-no | _._14N64MaterialSet | 8002EA58 | 0x48 | - | - | tbl:_vt.14N64MaterialSet | clear__14N64MaterialSet | tu_E9AE0 | 1 | - | - | -
-ro-no ro:shared _vt.14N64MaterialSet da:- | __14N64MaterialSet | 8002EAA0 | 0x38 | - | - | tu_39890:1 tu_3C030:1 | - | tu_E9AE0 | 1 | - | - | -
-no | func_8002EAD8 | 8002EAD8 | 0x1C | - | - | tbl:D_80002C28 | - | tu_21B40 | 0 | - | - | 1: tu_318E0
+no | N64MaterialSet_SetHeapId | 8002E874 | 0xC | - | - | pak_note_name:1 | - | - | 0 | gMaterialSetHeapId | - | -
+ro-no ro:shared _vt.14N64MaterialSet da:shared gMaterialSetHeapId | clear__14N64MaterialSet | 8002E880 | 0x8C | - | _._14N64MaterialSet | tbl:_vt.14N64MaterialSet | - | _op_vdel gol_material_database | 0 | - | - | -
+no | reloadMaterials__14N64MaterialSet | 8002E90C | 0x1C | - | - | tbl:_vt.14N64MaterialSet | - | gol_material_database | 0 | - | - | -
+no | unloadMaterials__14N64MaterialSet | 8002E928 | 0x60 | - | - | tbl:_vt.14N64MaterialSet | - | n64_material | 0 | - | - | -
+no | allocMaterials__14N64MaterialSet | 8002E988 | 0xD0 | - | - | tbl:_vt.14N64MaterialSet | - | _op_vnew gol_material heap_pool_global | 2 | gMaterialSetHeapId | - | -
+no | _._14N64MaterialSet | 8002EA58 | 0x48 | - | - | tbl:_vt.14N64MaterialSet | clear__14N64MaterialSet | gol_material_database | 1 | - | - | -
+ro-no ro:shared _vt.14N64MaterialSet da:- | __14N64MaterialSet | 8002EAA0 | 0x38 | - | - | n64_platform:1 n64_scene:1 | - | gol_material_database | 1 | - | - | -
+no | func_8002EAD8 | 8002EAD8 | 0x1C | - | - | tbl:D_80002C28 | - | gol_material | 0 | - | - | 1: n64_render_context

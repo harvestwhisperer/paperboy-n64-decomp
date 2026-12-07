@@ -1,11 +1,11 @@
-# src/seg2/tu_8A2A0  us rom 8A2A0-8A71C  vram 800C1EC0-800C233C  7 functions
+# src/seg2/memcard_state  us rom 8A2A0-8A71C  vram 800C1EC0-800C233C  7 functions
 # rodata: 8 labels 800B1E20-800B1EB0
-# table _vt.12MemCardState (tu_8A2A0, 8 ptrs): _._12MemCardState enter__12MemCardState exit__12MemCardState draw__12MemCardState update__12MemCardStatel  + elsewhere tu_885D0:3
+# table _vt.12MemCardState (memcard_state, 8 ptrs): _._12MemCardState enter__12MemCardState exit__12MemCardState draw__12MemCardState update__12MemCardStatel  + elsewhere game_state:3
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | enter__12MemCardState | 800C1EC0 | 0x2B8 | - | - | tbl:_vt.12MemCardState | - | libc tu_4BF70 tu_4C370 tu_885D0 tu_8EB0 tu_90C10 tu_94390 tu_97030 tu_98090 tu_9FDA0 tu_A2C70 tu_AC440 tu_DBE20 tu_DD50 | 7: MEMCARD.LDB || MEMCARD.LDF || MEMCARD || LIC0 || NC00 || MCB0 | -; shared 8 | - | -
-no | update__12MemCardStatel | 800C2178 | 0x1C | - | - | tbl:_vt.12MemCardState | - | tu_885D0 | 0 | - | - | 3: tu_89A50 tu_89D80 tu_8A720
-no | MemCardState_Leave | 800C2194 | 0x70 | - | - | - | - | tu_8EB0 | 0 | -; shared 1 | - | -
+START | enter__12MemCardState | 800C1EC0 | 0x2B8 | - | - | tbl:_vt.12MemCardState | - | libc heap_pool_global music_player game_state game_sub_context track_obj_manager object_name_table round_clock ui_level_db ui_commands ui_manager pak_save_menu text_renderer name_utils | 7: MEMCARD.LDB || MEMCARD.LDF || MEMCARD || LIC0 || NC00 || MCB0 | -; shared 8 | - | -
+no | update__12MemCardStatel | 800C2178 | 0x1C | - | - | tbl:_vt.12MemCardState | - | game_state | 0 | - | - | 3: pregame_state front_end_state paper_state
+no | MemCardState_Leave | 800C2194 | 0x70 | - | - | - | - | game_sub_context | 0 | -; shared 1 | - | -
 no | draw__12MemCardState | 800C2204 | 0x8 | - | - | tbl:_vt.12MemCardState | - | - | 0 | - | - | -
-no | exit__12MemCardState | 800C220C | 0xBC | - | - | tbl:_vt.12MemCardState | - | tu_885D0 tu_94390 tu_98090 tu_9FDA0 tu_A2C70 tu_DBE20 | 0 | - | - | 2: tu_88A80 tu_89A50
-no | _._12MemCardState | 800C22C8 | 0x24 | - | - | tbl:_vt.12MemCardState | - | tu_885D0 | 1 | - | - | -
-no | __12MemCardState | 800C22EC | 0x50 | - | - | tu_88330:1 | - | tu_885D0 | 1 | - | - | -
+no | exit__12MemCardState | 800C220C | 0xBC | - | - | tbl:_vt.12MemCardState | - | game_state object_name_table ui_level_db ui_commands ui_manager text_renderer | 0 | - | - | 2: cinema_state pregame_state
+no | _._12MemCardState | 800C22C8 | 0x24 | - | - | tbl:_vt.12MemCardState | - | game_state | 1 | - | - | -
+no | __12MemCardState | 800C22EC | 0x50 | - | - | game_state_machine:1 | - | game_state | 1 | - | - | -

@@ -7,7 +7,7 @@ struct ObjectDesc;
 
 class ObjectRecord;
 
-// tu_BA020: a growing list of tu_B8300's 0x90-byte objects (ObjectRecord), each knowing its
+// object_record_list: a growing list of object_record's 0x90-byte objects (ObjectRecord), each knowing its
 // slot. One instance, gObjectRecordList, made by the game session (GameSession::unk40); the objects
 // come from the heap gObjectRecordHeap (seg3's free heap first).
 class ObjectRecordList {

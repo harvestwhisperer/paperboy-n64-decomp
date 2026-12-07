@@ -1,12 +1,12 @@
-# src/seg2/tu_EDB10  us rom EDB10-EDC30  vram 80125730-80125850  7 functions
+# src/seg2/gol_surface_device  us rom EDB10-EDC30  vram 80125730-80125850  7 functions
 # rodata: 1 labels 800BD560-800BD7A0
-# table _vt.18N64OffscreenDevice (tu_3A950, 70 ptrs): getSurface__16GolSurfaceDevice beginScene__16GolSurfaceDevicel  + elsewhere tu_25B30:32 tu_3A950:36
-# table _vt.16GolSurfaceDevice (tu_EDB10, 70 ptrs): _._16GolSurfaceDevice getSurface__16GolSurfaceDevice close__16GolSurfaceDevice beginScene__16GolSurfaceDevicel attach__16GolSurfaceDeviceP18GolCommonDrawStateP10GolSurface  + elsewhere tu_109C0:32 tu_25B30:33
+# table _vt.18N64OffscreenDevice (n64_offscreen_device, 70 ptrs): getSurface__16GolSurfaceDevice beginScene__16GolSurfaceDevicel  + elsewhere gol_render_device:32 n64_offscreen_device:36
+# table _vt.16GolSurfaceDevice (gol_surface_device, 70 ptrs): _._16GolSurfaceDevice getSurface__16GolSurfaceDevice close__16GolSurfaceDevice beginScene__16GolSurfaceDevicel attach__16GolSurfaceDeviceP18GolCommonDrawStateP10GolSurface  + elsewhere boot:32 gol_render_device:33
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | beginScene__16GolSurfaceDevicel | 80125730 | 0x8 | - | - | tbl:_vt.18N64OffscreenDevice tbl:_vt.16GolSurfaceDevice | - | - | 0 | - | - | -
 no | getSurface__16GolSurfaceDevice | 80125738 | 0xC | - | - | tbl:_vt.18N64OffscreenDevice tbl:_vt.16GolSurfaceDevice | - | - | 0 | - | - | -
-no | close__16GolSurfaceDevice | 80125744 | 0x38 | - | - | tbl:_vt.16GolSurfaceDevice tu_3A950:1 | - | tu_11570 | 0 | - | - | -
-no | attach__16GolSurfaceDeviceP18GolCommonDrawStateP10GolSurface | 8012577C | 0x74 | - | - | tbl:_vt.16GolSurfaceDevice tu_3A950:1 | - | tu_11570 | 0 | - | - | -
-ro-no ro:shared _vt.16GolSurfaceDevice da:- | __16GolSurfaceDevice | 801257F0 | 0x3C | - | - | tu_3A950:1 | - | tu_25B30 | 1 | - | - | -
+no | close__16GolSurfaceDevice | 80125744 | 0x38 | - | - | tbl:_vt.16GolSurfaceDevice n64_offscreen_device:1 | - | gol_common_draw_state | 0 | - | - | -
+no | attach__16GolSurfaceDeviceP18GolCommonDrawStateP10GolSurface | 8012577C | 0x74 | - | - | tbl:_vt.16GolSurfaceDevice n64_offscreen_device:1 | - | gol_common_draw_state | 0 | - | - | -
+ro-no ro:shared _vt.16GolSurfaceDevice da:- | __16GolSurfaceDevice | 801257F0 | 0x3C | - | - | n64_offscreen_device:1 | - | gol_render_device | 1 | - | - | -
 no | setSurface__16GolSurfaceDeviceP10GolSurface | 8012582C | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | _._16GolSurfaceDevice | 80125834 | 0x1C | - | - | tbl:_vt.16GolSurfaceDevice | - | tu_25B30 | 0 | - | - | -
+no | _._16GolSurfaceDevice | 80125834 | 0x1C | - | - | tbl:_vt.16GolSurfaceDevice | - | gol_render_device | 0 | - | - | -

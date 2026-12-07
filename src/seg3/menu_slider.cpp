@@ -1,0 +1,155 @@
+#include "common.h"
+#include "types/menu_slider.h"
+#include "types/anim_world_object.h"
+#include "types/odb_file.h"
+#include "types/track_obj.h"
+#include "types/gol_animated_entity.h"
+#include "types/text_renderer.h"
+#include "src/seg2/text_renderer.h"
+
+INCLUDE_RODATA("src/seg3/menu_slider", D_80129F40);
+
+// Steps the value; when it moved (or `changed` is set) poses the model at that share of its
+// animation 0x4D.
+void MenuSlider::stepAndPose() {
+    if (step != 0 || changed) {
+        applyStep();
+        GolAnimationTable* anims = obj->obj->anims;
+        s32 anim = ((AnimWorldObject*)obj)->data->indexOf(0x4D);
+        s32 first = 0;
+        if (anim >= first && anim < anims->getAnimCount()) {
+            u32 frames = anims->getFrameCount(anim);
+            u32 frame = getSliderValue() / 100.0f * (frames - 1) * 33.0f;
+            obj->obj->animEntity->flags |= 0x10000;
+            obj->obj->animEntity->setAnimAt(anim, frame);
+            obj->obj->animEntity->poseSkeleton(0);
+            obj->obj->animEntity->flags &= ~0x10000;
+        }
+        changed = 0;
+    }
+}
+
+u8 MenuSlider::getSliderValue() {
+    return value;
+}
+
+void MenuSlider::setSliderValue(s8 v) {
+    value = v;
+    changed = 1;
+}
+
+void MenuSlider::applyStep() {
+    value += step;
+    if (value < 0) {
+        value = 0;
+    }
+    if (value > 100) {
+        value = 100;
+    }
+}
+
+void MenuSlider::select() {
+}
+
+void MenuSlider::focusOut() {
+    focused = 0;
+}
+
+void MenuSlider::focusIn() {
+    focused = 1;
+    changed = 0;
+    playSound(0xEC);
+}
+
+INCLUDE_RODATA("src/seg3/menu_slider", _vt.10MenuSlider);
+
+MenuSlider::~MenuSlider() {
+}
+
+MenuSlider::MenuSlider() {
+    value = 50;
+    step = 0;
+    focused = 0;
+}
+
+void MenuSlider::release() {
+    UiElement::release();
+}
+
+void MenuSlider::advance(s32 dt) {
+    stepAndPose();
+    obj->update(dt);
+}
+
+void MenuSlider::reset() {
+    UiElement::reset();
+    obj->obj->animEntity->flags &= ~0x10000;
+}
+
+// Draws the item, then its caption: colour 5 and larger while focused.
+s32 MenuSlider::render() {
+    UiElement::render();
+    ObjectRecord_Props* desc = props;
+    TextRenderer* text = gTextRenderer;
+    if (desc != NULL) {
+        if (focused) {
+            text->unkC = 1;
+            text->unk14 = 5;
+            text->scale = 1.1f;
+        } else {
+            text->unkC = 1;
+            text->unk14 = 1;
+            text->scale = 1.0f;
+        }
+        text->draw(desc->text, this, 3.0f, 1.5f, 1.5f);
+    }
+    return 0;
+}
+
+s8 MenuSlider::getStep() {
+    return step;
+}
+
+void MenuSlider::vfunc74() {
+}
+
+void MenuSlider::vfunc73() {
+}
+
+void MenuSlider::vfunc72() {
+}
+
+void MenuSlider::vfunc71() {
+}
+
+void MenuSlider::releaseUp() {
+}
+
+s32 MenuSlider::pressUp() {
+    return 1;
+}
+
+void MenuSlider::releaseDown() {
+}
+
+s32 MenuSlider::pressDown() {
+    return 1;
+}
+
+void MenuSlider::releaseLeft() {
+}
+
+void MenuSlider::releaseRight() {
+}
+
+s32 MenuSlider::pressLeft() {
+    return 1;
+}
+
+s32 MenuSlider::pressRight() {
+    return 1;
+}
+
+void MenuSlider::setStep(s8 s) {
+    step = s;
+}

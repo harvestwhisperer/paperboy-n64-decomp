@@ -8,9 +8,9 @@
 class GameObject;
 class WorldObjectFactory;
 
-// tu_B38C0: a name table (LongNameTable) that also keeps a growing array of game objects and
-// runs per-object virtuals over it. Base of the UI hub's screen object (UiManager, tu_A2C70)
-// and of tu_BA380's object manager (GameObjectManager).
+// object_table: a name table (LongNameTable) that also keeps a growing array of game objects and
+// runs per-object virtuals over it. Base of the UI hub's screen object (UiManager, ui_manager)
+// and of game_object_manager's object manager (GameObjectManager).
 class ObjectTable : public LongNameTable {
   public:
     /* 0x0C */ GameObject** items;

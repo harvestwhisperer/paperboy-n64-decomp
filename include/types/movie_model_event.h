@@ -27,7 +27,7 @@ struct MovieModelEvent_Track {
 };
 SIZE_ASSERT(MovieModelEvent_Track, 0x1C);
 
-// A movie's model event (tu_1077B0; `.cdb` token 0x2E): while it runs, a model of the set's
+// A movie's model event (movie_model_event; `.cdb` token 0x2E): while it runs, a model of the set's
 // worlds (found by name: a model, a jointed model or a bsp model; or a world's billboard by
 // index) is placed, oriented, animated and drawn, with material tracks.
 class MovieModelEvent : public MovieEvent {

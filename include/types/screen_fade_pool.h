@@ -8,7 +8,7 @@ class GolMaterial;
 class GolRenderDevice;
 struct GolCameraBase;
 
-// seg3's fade pool (tu_FC500): the cinema player (tu_F5C80) owns one, sizes it, updates and draws
+// seg3's fade pool (screen_fade_pool): the cinema player (cinema_scene) owns one, sizes it, updates and draws
 // it; CinemaFade elements start and stop its fades (ScreenFade).
 class ScreenFadePool {
   public:

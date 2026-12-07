@@ -1,0 +1,28 @@
+#ifndef SRC_SEG2_PLAYER_H
+#define SRC_SEG2_PLAYER_H
+
+#include "common.h"
+#include "types/game.h"
+#include "types/player.h"
+
+struct Route;
+class GameObjectManager;
+class ObjectDescDb;
+struct GolAnimatedEntity;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern Player* gPlayer;
+extern ObjectDescDb* gObjectDescDb;
+extern GameObjectManager* gGameObjectManager;
+extern Route* gRoute;
+extern Trick gTricks[];
+extern s32 gTrickCount;
+extern s32 gRidingSoundDelay;
+void Model_SwitchAnim(GolAnimatedEntity* model, s32 anim, s32 blend);
+#ifdef __cplusplus
+}
+#endif
+
+#endif

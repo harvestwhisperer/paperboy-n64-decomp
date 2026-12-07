@@ -1,7 +1,7 @@
 #ifndef CINEMA_ELEMENT_H
 #define CINEMA_ELEMENT_H
 
-// The vtable stays asm (INCLUDE_RODATA in tu_F5430) while the destructor waits for its name:
+// The vtable stays asm (INCLUDE_RODATA in cinema_element) while the destructor waits for its name:
 // this keeps the compiler from emitting it.
 #pragma interface
 
@@ -13,8 +13,8 @@ class CinemaScene;
 struct GolWorldEntity;
 struct GolModelEntity;
 
-// The base of seg3's scene elements (tu_F5430, vtable D_801296E8): the cinema player
-// (tu_F5C80) creates them from its `.ceb` file and drives them through the movie's events.
+// The base of seg3's scene elements (cinema_element, vtable D_801296E8): the cinema player
+// (cinema_scene) creates them from its `.ceb` file and drives them through the movie's events.
 // Each element is attached to up to three world objects, looked up by name while parsing
 // (parseModel) or handed over by an event (vfunc4..vfunc6).
 class CinemaElement {

@@ -1,7 +1,7 @@
-# src/seg2/tu_D6F50  us rom D6F50-D6FC0  vram 8010EB70-8010EBE0  3 functions
+# src/seg2/smashing_motion  us rom D6F50-D6FC0  vram 8010EB70-8010EBE0  3 functions
 # rodata: 1 labels 800BB7F0-800BB830
-# table _vt.14SmashingMotion (tu_D6F50, 6 ptrs): update__14SmashingMotionl  + elsewhere tu_D0710:5
+# table _vt.14SmashingMotion (smashing_motion, 6 ptrs): update__14SmashingMotionl  + elsewhere motion_state:5
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | _._14SmashingMotion | 8010EB70 | 0x24 | - | - | - | - | tu_D0710 | 1 | - | - | -
-no | __14SmashingMotion | 8010EB94 | 0x44 | - | - | tu_D5370:1 | - | tu_B78F0 tu_D0710 | 1 | - | - | -
+START | _._14SmashingMotion | 8010EB70 | 0x24 | - | - | - | - | motion_state | 1 | - | - | -
+no | __14SmashingMotion | 8010EB94 | 0x44 | - | - | motion_state_factory:1 | - | world_collision motion_state | 1 | - | - | -
 no | update__14SmashingMotionl | 8010EBD8 | 0x8 | - | - | tbl:_vt.14SmashingMotion | - | - | 0 | - | - | -

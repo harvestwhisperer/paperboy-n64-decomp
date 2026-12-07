@@ -1,38 +1,38 @@
-# src/main/tu_146D0  us rom 146D0-16104  vram 80013AD0-80015504  45 functions
+# src/main/gol_camera_base  us rom 146D0-16104  vram 80013AD0-80015504  45 functions
 # rodata: 6 labels 800010C0-80001140
-# table _vt.13GolCameraBase (tu_146D0, 11 ptrs): _._13GolCameraBase worldToScreen__13GolCameraBasePfT1 testSphere__13GolCameraBasePffT1  + elsewhere tu_109C0:8
-# table _vt.9N64Camera (tu_2A930, 11 ptrs): testSphere__13GolCameraBasePffT1  + elsewhere tu_2A930:10
+# table _vt.13GolCameraBase (gol_camera_base, 11 ptrs): _._13GolCameraBase worldToScreen__13GolCameraBasePfT1 testSphere__13GolCameraBasePffT1  + elsewhere boot:8
+# table _vt.9N64Camera (n64_camera, 11 ptrs): testSphere__13GolCameraBasePffT1  + elsewhere n64_camera:10
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | buildFrustum__13GolCameraBasePf | 80013AD0 | 0x708 | - | - | tu_2A930:2 | - | cosf sinf tu_E2C0 | 1 | - | - | -
-no | buildWindowFrustum__13GolCameraBasePf | 800141D8 | 0x6EC | - | - | tu_2A930:2 | - | tu_E2C0 | 0 | - | - | -
-no | testSphere__13GolCameraBasePffT1 | 800148C4 | 0x32C | - | - | tbl:_vt.13GolCameraBase tbl:_vt.9N64Camera | - | tu_29ED0 | 0 | - | - | -
-ro-no ro:align da:- | snapToTarget__13GolCameraBase | 80014BF0 | 0x250 | - | - | tu_108210:1 tu_10B520:1 | - | - | 0 | - | - | -
+START | buildFrustum__13GolCameraBasePf | 80013AD0 | 0x708 | - | - | n64_camera:2 | - | cosf sinf math | 1 | - | - | -
+no | buildWindowFrustum__13GolCameraBasePf | 800141D8 | 0x6EC | - | - | n64_camera:2 | - | math | 0 | - | - | -
+no | testSphere__13GolCameraBasePffT1 | 800148C4 | 0x32C | - | - | tbl:_vt.13GolCameraBase tbl:_vt.9N64Camera | - | gdb_vertex_array | 0 | - | - | -
+ro-no ro:align da:- | snapToTarget__13GolCameraBase | 80014BF0 | 0x250 | - | - | movie_camera_event:1 world:1 | - | - | 0 | - | - | -
 ro-no ro:align da:- | clearTarget__13GolCameraBase | 80014E40 | 0xC | - | - | - | - | - | 0 | - | - | -
-no | setTarget__13GolCameraBaseP14GolModelEntityl | 80014E4C | 0xC | - | - | tu_10B520:1 | - | - | 0 | - | - | -
+no | setTarget__13GolCameraBaseP14GolModelEntityl | 80014E4C | 0xC | - | - | world:1 | - | - | 0 | - | - | -
 no | worldToScreen__13GolCameraBasePfT1 | 80014E58 | 0x8 | - | - | tbl:_vt.13GolCameraBase | - | - | 0 | - | - | -
-ro-no ro:shared _vt.13GolCameraBase da:- | setAspect__13GolCameraBasef | 80014E60 | 0x44 | - | setProjection__13GolCameraBaseffff | tu_10B520:1 | - | - | 0 | - | - | -
+ro-no ro:shared _vt.13GolCameraBase da:- | setAspect__13GolCameraBasef | 80014E60 | 0x44 | - | setProjection__13GolCameraBaseffff | world:1 | - | - | 0 | - | - | -
 no | setProjection__13GolCameraBaseffff | 80014EA4 | 0x2C | - | - | - | setAspect__13GolCameraBasef | - | 0 | - | - | -
-ro-no ro:shared _vt.13GolCameraBase da:- | lookAt__13GolCameraBasePfN21 | 80014ED0 | 0xBC | - | - | tu_A80B0:5 | - | - | 0 | - | - | -
-no | _._13GolCameraBase | 80014F8C | 0x30 | - | - | tbl:_vt.13GolCameraBase tu_2A930:1 | - | tu_4BF70 | 1 | - | - | -
-no | __13GolCameraBase | 80014FBC | 0x7C | - | - | tu_2A930:1 | - | - | 5 | - | - | -
-no | getTargetNode__13GolCameraBase | 80015038 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_10B520 tu_1AA60 tu_42940
-no | getTarget__13GolCameraBase | 80015044 | 0xC | - | - | - | - | - | 0 | - | - | 7: tu_1077B0 tu_10A650 tu_11B40 tu_41CE0 tu_E5AB0
-open ro:- da:- | hasTarget__13GolCameraBase | 80015050 | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_18120
+ro-no ro:shared _vt.13GolCameraBase da:- | lookAt__13GolCameraBasePfN21 | 80014ED0 | 0xBC | - | - | route_map:5 | - | - | 0 | - | - | -
+no | _._13GolCameraBase | 80014F8C | 0x30 | - | - | tbl:_vt.13GolCameraBase n64_camera:1 | - | heap_pool_global | 1 | - | - | -
+no | __13GolCameraBase | 80014FBC | 0x7C | - | - | n64_camera:1 | - | - | 5 | - | - | -
+no | getTargetNode__13GolCameraBase | 80015038 | 0xC | - | - | - | - | - | 0 | - | - | 3: world tiled_surface input_manager
+no | getTarget__13GolCameraBase | 80015044 | 0xC | - | - | - | - | - | 0 | - | - | 7: movie_model_event movie_set gol_animation_table input_device bsp_tree
+open ro:- da:- | hasTarget__13GolCameraBase | 80015050 | 0xC | - | - | - | - | - | 0 | - | - | 1: gol_font_base
 no | getViewport__13GolCameraBaseP8Viewport | 8001505C | 0x28 | - | - | - | - | - | 0 | - | - | -
 no | hasWindow__13GolCameraBase | 80015084 | 0xC | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | isProjectionValid__13GolCameraBase | 80015090 | 0x14 | - | - | - | - | - | 0 | - | - | -
 no | isViewValid__13GolCameraBase | 800150A4 | 0x10 | - | - | - | - | - | 0 | - | - | -
-no | getFarHalfHeight__13GolCameraBase | 800150B4 | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_E27E0
+no | getFarHalfHeight__13GolCameraBase | 800150B4 | 0xC | - | - | - | - | - | 0 | - | - | 1: particle_effect
 open ro:- da:- | getFarHalfWidth__13GolCameraBase | 800150C0 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | getNearHalfHeight__13GolCameraBase | 800150CC | 0xC | - | - | - | - | - | 0 | - | - | -
 no | getNearHalfWidth__13GolCameraBase | 800150D8 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | getPosition__13GolCameraBasePf | 800150E4 | 0x30 | - | - | - | - | - | 0 | - | - | -
 no | setFar__13GolCameraBasef | 80015114 | 0x14 | - | - | - | - | - | 0 | - | - | -
-no | getFar__13GolCameraBase | 80015128 | 0xC | - | - | - | - | - | 0 | - | - | 2: tu_3D370 tu_3D640
+no | getFar__13GolCameraBase | 80015128 | 0xC | - | - | - | - | - | 0 | - | - | 2: sound_system_base sound_source
 no | setNear__13GolCameraBasef | 80015134 | 0x14 | - | - | - | - | - | 0 | - | - | -
-no | getNear__13GolCameraBase | 80015148 | 0xC | - | - | - | - | - | 0 | - | - | 2: tu_3D370 tu_3D640
-no | getAspect__13GolCameraBase | 80015154 | 0xC | - | - | - | - | - | 0 | - | - | 2: tu_3D640 tu_D9920
-open ro:- da:- | getFov__13GolCameraBase | 80015160 | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_3D640
+no | getNear__13GolCameraBase | 80015148 | 0xC | - | - | - | - | - | 0 | - | - | 2: sound_system_base sound_source
+no | getAspect__13GolCameraBase | 80015154 | 0xC | - | - | - | - | - | 0 | - | - | 2: sound_source path
+open ro:- da:- | getFov__13GolCameraBase | 80015160 | 0xC | - | - | - | - | - | 0 | - | - | 1: sound_source
 no | setFov__13GolCameraBasef | 8001516C | 0x14 | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | setPosition__13GolCameraBasePf | 80015180 | 0x48 | - | - | - | - | - | 0 | - | - | -
 no | copyTransform__13GolCameraBasePP16GolTransformBase | 800151C8 | 0x48 | - | - | - | - | - | 0 | - | - | -

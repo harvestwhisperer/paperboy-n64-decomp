@@ -1,9 +1,9 @@
-# src/seg2/tu_DE8C0  us rom DE8C0-DE958  vram 801164E0-80116578  5 functions
+# src/seg2/player_world_object  us rom DE8C0-DE958  vram 801164E0-80116578  5 functions
 # rodata: 1 labels 800BC4E0-800BC550
-# table _vt.17PlayerWorldObject (tu_DE8C0, 12 ptrs): release__17PlayerWorldObject _._17PlayerWorldObject load__17PlayerWorldObjectP10ObjectDescUcl isPlayer__17PlayerWorldObject  + elsewhere tu_DBDA0:1 tu_DE2B0:4 tu_DE960:3
+# table _vt.17PlayerWorldObject (player_world_object, 12 ptrs): release__17PlayerWorldObject _._17PlayerWorldObject load__17PlayerWorldObjectP10ObjectDescUcl isPlayer__17PlayerWorldObject  + elsewhere visual:1 anim_world_object:4 world_object:3
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | release__17PlayerWorldObject | 801164E0 | 0x1C | - | - | tbl:_vt.17PlayerWorldObject | - | tu_DE2B0 | 0 | - | - | -
-no | load__17PlayerWorldObjectP10ObjectDescUcl | 801164FC | 0x1C | - | - | tbl:_vt.17PlayerWorldObject | - | tu_DE2B0 | 0 | - | - | -
-no | _._17PlayerWorldObject | 80116518 | 0x24 | - | - | tbl:_vt.17PlayerWorldObject | - | tu_DE2B0 | 1 | - | - | -
-no | __17PlayerWorldObject | 8011653C | 0x34 | - | - | tu_DDF60:1 | - | tu_DE2B0 | 1 | - | - | -
+START | release__17PlayerWorldObject | 801164E0 | 0x1C | - | - | tbl:_vt.17PlayerWorldObject | - | anim_world_object | 0 | - | - | -
+no | load__17PlayerWorldObjectP10ObjectDescUcl | 801164FC | 0x1C | - | - | tbl:_vt.17PlayerWorldObject | - | anim_world_object | 0 | - | - | -
+no | _._17PlayerWorldObject | 80116518 | 0x24 | - | - | tbl:_vt.17PlayerWorldObject | - | anim_world_object | 1 | - | - | -
+no | __17PlayerWorldObject | 8011653C | 0x34 | - | - | world_object_factory:1 | - | anim_world_object | 1 | - | - | -
 ro-no ro:shared _vt.17PlayerWorldObject da:- | isPlayer__17PlayerWorldObject | 80116570 | 0x8 | - | - | tbl:_vt.17PlayerWorldObject | - | - | 0 | - | - | -

@@ -5,7 +5,7 @@
 #include "types/motion_state.h"
 #include "types/world_collision.h"
 
-// tu_D6F50's behaviour: two ground probes and an update that does nothing (its constructor
+// smashing_motion's behaviour: two ground probes and an update that does nothing (its constructor
 // leaves the base's kind, 0x27).
 class SmashingMotion : public MotionState {
   public:

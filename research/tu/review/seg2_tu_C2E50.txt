@@ -1,9 +1,9 @@
 # src/seg2/tu_C2E50  us rom C2E50-C2EFC  vram 800FAA70-800FAB1C  5 functions
 # rodata: 1 labels 800B8DA0-800B8F80
-# table _vt.12Unk_800B8DA0 (tu_C2E50, 59 ptrs): _._12Unk_800B8DA0 release__12Unk_800B8DA0 advance__12Unk_800B8DA0l reset__12Unk_800B8DA0  + elsewhere tu_BFF50:19 tu_C2F00:17 tu_EA5D0:19
+# table _vt.12Unk_800B8DA0 (tu_C2E50, 59 ptrs): _._12Unk_800B8DA0 release__12Unk_800B8DA0 advance__12Unk_800B8DA0l reset__12Unk_800B8DA0  + elsewhere game_object:19 scripted_object:17 gol_world_entity:19
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | _._12Unk_800B8DA0 | 800FAA70 | 0x24 | - | - | tbl:_vt.12Unk_800B8DA0 | - | tu_C2F00 | 1 | - | - | -
-no | __12Unk_800B8DA0 | 800FAA94 | 0x34 | - | - | - | - | tu_C2F00 | 1 | - | - | -
-no | release__12Unk_800B8DA0 | 800FAAC8 | 0x1C | - | - | tbl:_vt.12Unk_800B8DA0 | - | tu_C2F00 | 0 | - | - | 11: tu_984C0 tu_AFA30 tu_BD780 tu_CA340 tu_CA5E0 tu_CA700
-no | advance__12Unk_800B8DA0l | 800FAAE4 | 0x1C | - | - | tbl:_vt.12Unk_800B8DA0 | - | tu_C2F00 | 0 | - | - | 8: tu_AFA30 tu_BD780 tu_CA5E0 tu_CA700 tu_CA7B0 tu_D01A0
-ro-no ro:shared _vt.12Unk_800B8DA0 da:- | reset__12Unk_800B8DA0 | 800FAB00 | 0x1C | - | - | tbl:_vt.12Unk_800B8DA0 | - | tu_C2F00 | 0 | - | - | 6: tu_BD780 tu_CA700 tu_CA7B0 tu_CFE20 tu_D01A0 tu_D03F0
+START | _._12Unk_800B8DA0 | 800FAA70 | 0x24 | - | - | tbl:_vt.12Unk_800B8DA0 | - | scripted_object | 1 | - | - | -
+no | __12Unk_800B8DA0 | 800FAA94 | 0x34 | - | - | - | - | scripted_object | 1 | - | - | -
+no | release__12Unk_800B8DA0 | 800FAAC8 | 0x1C | - | - | tbl:_vt.12Unk_800B8DA0 | - | scripted_object | 0 | - | - | 11: camera_driver ui_element billboard_object pulsing_object tu_CA5E0 tu_CA700
+no | advance__12Unk_800B8DA0l | 800FAAE4 | 0x1C | - | - | tbl:_vt.12Unk_800B8DA0 | - | scripted_object | 0 | - | - | 8: ui_element billboard_object tu_CA5E0 tu_CA700 tu_CA7B0 tu_D01A0
+ro-no ro:shared _vt.12Unk_800B8DA0 da:- | reset__12Unk_800B8DA0 | 800FAB00 | 0x1C | - | - | tbl:_vt.12Unk_800B8DA0 | - | scripted_object | 0 | - | - | 6: billboard_object tu_CA700 tu_CA7B0 collectable tu_D01A0 tu_D03F0

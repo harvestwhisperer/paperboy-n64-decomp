@@ -7,7 +7,7 @@
 
 struct GolWorldEntity;
 
-// tu_D6330's behaviour (kind 0x36): moves its object straight away from `from` at `speed`,
+// goto_motion's behaviour (kind 0x36): moves its object straight away from `from` at `speed`,
 // facing away from it; a ground probe follows the object.
 class GotoMotion : public MotionState {
   public:

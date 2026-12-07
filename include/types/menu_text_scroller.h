@@ -1,14 +1,14 @@
 #ifndef MENU_TEXT_SCROLLER_H
 #define MENU_TEXT_SCROLLER_H
 
-// The vtable stays asm (INCLUDE_RODATA in tu_FE470, before the float literals of the functions
+// The vtable stays asm (INCLUDE_RODATA in menu_text_scroller, before the float literals of the functions
 // after it): this keeps the compiler from emitting it.
 #pragma interface
 
 #include "common.h"
 #include "types/ui_element.h"
 
-// tu_FE470's menu item (vtable D_8012A208, constructor func_801363FC, destructor func_801363D8;
+// menu_text_scroller's menu item (vtable D_8012A208, constructor func_801363FC, destructor func_801363D8;
 // 0x198 bytes, made by the UI hub's makeScrollLines): text that scrolls up. Its properties block
 // (type 6) holds the lines (ObjectRecord_Props6::entries, 0x20 bytes each) and their count; the
 // lines fade out at the top and bottom of the window and the hub is told (handleAction) when

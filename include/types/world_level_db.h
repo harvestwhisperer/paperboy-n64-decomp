@@ -4,8 +4,8 @@
 #include "common.h"
 #include "types/level_db.h"
 
-// tu_96EA0: a level section (LevelDb) built by tu_8A720's state from a script; its one
-// instance is D_801274C0. unk48 is gGameObjectManager (tu_CA860) when loaded.
+// world_level_db: a level section (LevelDb) built by paper_state's state from a script; its one
+// instance is D_801274C0. unk48 is gGameObjectManager (player) when loaded.
 class WorldLevelDb : public LevelDb {
   public:
     /* 0x48 */ GameObjectManager* unk48;

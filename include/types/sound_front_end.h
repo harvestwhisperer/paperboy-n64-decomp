@@ -1,14 +1,14 @@
 #ifndef SOUND_FRONT_END_H
 #define SOUND_FRONT_END_H
 
-/* The game's sound front end (tu_4C060, tu_4C370, tu_4C630, tu_4D0D0): global singletons that
+/* The game's sound front end (sound_front_end, music_player, sfx_voice, sfx_set_table): global singletons that
  * load sound banks and play music and positional sound effects through the audio objects of
  * types/audio.h. Classes are named after their constructors. */
 
 #include "common.h"
 #include "types/audio.h"
 
-/* The music player (tu_4C370), singleton gMusicPlayer: the playing track's handle and volume
+/* The music player (music_player), singleton gMusicPlayer: the playing track's handle and volume
  * flags. */
 class MusicPlayer {
   public:
@@ -28,10 +28,10 @@ class MusicPlayer {
 };
 SIZE_ASSERT(MusicPlayer, 0x10);
 
-class SfxSet; // a sound bank (tu_4CD90)
-class SfxPlayer; // the sound effect banks' owner (tu_4D370)
+class SfxSet; // a sound bank (sfx_set)
+class SfxPlayer; // the sound effect banks' owner (sfx_player)
 
-/* The loaded sound sets (tu_4D0D0), singleton gSfxSetTable; SfxPlayer holds one. An effect
+/* The loaded sound sets (sfx_set_table), singleton gSfxSetTable; SfxPlayer holds one. An effect
  * id is (set << 16) | index. */
 class SfxSetTable {
   public:
@@ -51,7 +51,7 @@ class SfxSetTable {
 };
 SIZE_ASSERT(SfxSetTable, 0x14);
 
-/* The sound front end (tu_4C060), singleton gSoundFrontEnd: the sound effect banks ("General",
+/* The sound front end (sound_front_end), singleton gSoundFrontEnd: the sound effect banks ("General",
  * the level's, "ui") and the music player. */
 class SoundFrontEnd {
   public:

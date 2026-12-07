@@ -1,7 +1,7 @@
 #ifndef SOUND_SOURCE_H
 #define SOUND_SOURCE_H
 
-// Interface only: tu_3D640 keeps the vtable as asm, so its functions keep their ROM order.
+// Interface only: sound_source keeps the vtable as asm, so its functions keep their ROM order.
 #pragma interface
 
 #include "common.h"
@@ -11,7 +11,7 @@
 class MusSoundBank;
 
 // A sound source: volume and pitch in; volume attenuated by distance, pan and Doppler pitch out
-// (tu_3D640).
+// (sound_source).
 class SoundSource {
   public:
     /* 0x00 */ f32 volume;

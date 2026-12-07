@@ -1,118 +1,118 @@
-# src/seg2/tu_A2C70  us rom A2C70-A80A4  vram 800DA890-800DFCC4  135 functions  (not in us: func_pal_800DFCAC, func_pal_800DFCB8)
+# src/seg2/ui_manager  us rom A2C70-A80A4  vram 800DA890-800DFCC4  135 functions  (not in us: func_pal_800DFCAC, func_pal_800DFCB8)
 # rodata: 165 labels 800B6190-800B6990
 # data: 22 labels 80127AD0-801282B0
 # bss: 1 labels 801295F0-80129600
-# table _vt.9UiManager (tu_A2C70, 6 ptrs): _._9UiManager update__9UiManagerl draw__9UiManager startObjects__9UiManager  + elsewhere tu_96380:2
+# table _vt.9UiManager (ui_manager, 6 ptrs): _._9UiManager update__9UiManagerl draw__9UiManager startObjects__9UiManager  + elsewhere long_name_table:2
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | draw__8RoundHud | 800DA890 | 0x374 | - | draw__9UiManager | - | drawTime__8RoundHudP12TextRendererP12Unk_800C3A18 drawCrashQuip__8RoundHudP12TextRendererP15ObjectNameTable drawScore__8RoundHudP12TextRendererP15ObjectNameTable drawPapers__8RoundHudP12TextRendererP15ObjectNameTable drawPowerUp__8RoundHudP15ObjectNameTable drawBonusIcons__8RoundHudP15ObjectNameTableP9UiManager drawCountdown__8RoundHudP12TextRendererP15ObjectNameTableP9UiManager func_800DC160 drawMiniMap__8RoundHud drawMapScreen__8RoundHud drawScoreNote__8RoundHudP12TextRendererP15ObjectNameTableP9UiManager setHudCamera__9UiManager | libc string tu_B2220 tu_DBE20 | 14 | -; shared 8 | - | -
-no | updateTimeWarning__8RoundHud | 800DAC04 | 0xCC | - | updateResult__9UiManager | - | - | tu_4C370 | 0 | sLastClockSecond; shared 2 | - | -
-ro-no ro:shared D_800B61C8 da:align | drawTime__8RoundHudP12TextRendererP12Unk_800C3A18 | 800DACD0 | 0x1F8 | - | draw__8RoundHud | - | - | sprintf tu_DBE20 | 10: %d:%02d ||  || %2d ||  | -; shared 1 | - | -
-no | drawCrashQuip__8RoundHudP12TextRendererP15ObjectNameTable | 800DAEC8 | 0x164 | - | draw__8RoundHud | - | - | sprintf tu_94AA0 tu_DBE20 | 6 | gCrashQuips; shared 3 | - | -
-no | drawScore__8RoundHudP12TextRendererP15ObjectNameTable | 800DB02C | 0x6B4 | - | draw__8RoundHud | - | setBar__8RoundHudScScPCc | sprintf tu_8EB0 tu_94AA0 tu_BFF50 tu_CA860 tu_DBE20 | 39: SILVER! || GOLD! || /%d || %d || SILVER!! || GOLD!!! | -; shared 3 | - | -
-ro-no ro:shared D_800B61AC da:align | drawPapers__8RoundHudP12TextRendererP15ObjectNameTable | 800DB6E0 | 0x19C | - | draw__8RoundHud | - | - | sprintf tu_94390 tu_BFF50 tu_C2F00 tu_DBE20 | 6: PAPR | sLowPaperBlink; shared 1 | - | -
-no | drawPowerUp__8RoundHudP15ObjectNameTable | 800DB87C | 0x450 | - | draw__8RoundHud | - | - | tu_94390 tu_BFF50 tu_C2F00 | 16: PU3 || PU4 || PU5 || PU6 || PU7 || PU8 | -; shared 3 | - | -
-no | drawBonusIcons__8RoundHudP15ObjectNameTableP9UiManager | 800DBCCC | 0x150 | - | draw__8RoundHud | - | - | tu_94390 tu_94AA0 tu_BFF50 | 10: LIAL || LIAN || LIBR || LIDY || LIFL || LIFI | -; shared 2 | - | -
-no | setBar__8RoundHudScScPCc | 800DBE1C | 0x1B4 | - | drawScore__8RoundHudP12TextRendererP15ObjectNameTable drawCountdown__8RoundHudP12TextRendererP15ObjectNameTableP9UiManager | tu_8EB0:2 | - | tu_94390 | 0 | -; shared 1 | - | -
-ro-no ro:shared D_800B61AC da:ok | flashHighlight__8RoundHud | 800DBFD0 | 0xC | - | - | tu_94AA0:1 tu_BD9A0:2 | - | - | 0 | - | - | -
-no | resetBar | 800DBFDC | 0x48 | - | - | - | - | tu_94390 | 0 | -; shared 1 | - | -
-no | drawCountdown__8RoundHudP12TextRendererP15ObjectNameTableP9UiManager | 800DC024 | 0x13C | - | draw__8RoundHud | - | setBar__8RoundHudScScPCc | tu_DBE20 | 11: READY || SET || GO | - | - | -
+START | draw__8RoundHud | 800DA890 | 0x374 | - | draw__9UiManager | - | drawTime__8RoundHudP12TextRendererP12Unk_800C3A18 drawCrashQuip__8RoundHudP12TextRendererP15ObjectNameTable drawScore__8RoundHudP12TextRendererP15ObjectNameTable drawPapers__8RoundHudP12TextRendererP15ObjectNameTable drawPowerUp__8RoundHudP15ObjectNameTable drawBonusIcons__8RoundHudP15ObjectNameTableP9UiManager drawCountdown__8RoundHudP12TextRendererP15ObjectNameTableP9UiManager func_800DC160 drawMiniMap__8RoundHud drawMapScreen__8RoundHud drawScoreNote__8RoundHudP12TextRendererP15ObjectNameTableP9UiManager setHudCamera__9UiManager | libc string tutorial text_renderer | 14 | -; shared 8 | - | -
+no | updateTimeWarning__8RoundHud | 800DAC04 | 0xCC | - | updateResult__9UiManager | - | - | music_player | 0 | sLastClockSecond; shared 2 | - | -
+ro-no ro:shared D_800B61C8 da:align | drawTime__8RoundHudP12TextRendererP12Unk_800C3A18 | 800DACD0 | 0x1F8 | - | draw__8RoundHud | - | - | sprintf text_renderer | 10: %d:%02d ||  || %2d ||  | -; shared 1 | - | -
+no | drawCrashQuip__8RoundHudP12TextRendererP15ObjectNameTable | 800DAEC8 | 0x164 | - | draw__8RoundHud | - | - | sprintf level_table text_renderer | 6 | gCrashQuips; shared 3 | - | -
+no | drawScore__8RoundHudP12TextRendererP15ObjectNameTable | 800DB02C | 0x6B4 | - | draw__8RoundHud | - | setBar__8RoundHudScScPCc | sprintf game_sub_context level_table game_object player text_renderer | 39: SILVER! || GOLD! || /%d || %d || SILVER!! || GOLD!!! | -; shared 3 | - | -
+ro-no ro:shared D_800B61AC da:align | drawPapers__8RoundHudP12TextRendererP15ObjectNameTable | 800DB6E0 | 0x19C | - | draw__8RoundHud | - | - | sprintf object_name_table game_object scripted_object text_renderer | 6: PAPR | sLowPaperBlink; shared 1 | - | -
+no | drawPowerUp__8RoundHudP15ObjectNameTable | 800DB87C | 0x450 | - | draw__8RoundHud | - | - | object_name_table game_object scripted_object | 16: PU3 || PU4 || PU5 || PU6 || PU7 || PU8 | -; shared 3 | - | -
+no | drawBonusIcons__8RoundHudP15ObjectNameTableP9UiManager | 800DBCCC | 0x150 | - | draw__8RoundHud | - | - | object_name_table level_table game_object | 10: LIAL || LIAN || LIBR || LIDY || LIFL || LIFI | -; shared 2 | - | -
+no | setBar__8RoundHudScScPCc | 800DBE1C | 0x1B4 | - | drawScore__8RoundHudP12TextRendererP15ObjectNameTable drawCountdown__8RoundHudP12TextRendererP15ObjectNameTableP9UiManager | game_sub_context:2 | - | object_name_table | 0 | -; shared 1 | - | -
+ro-no ro:shared D_800B61AC da:ok | flashHighlight__8RoundHud | 800DBFD0 | 0xC | - | - | level_table:1 house_events:2 | - | - | 0 | - | - | -
+no | resetBar | 800DBFDC | 0x48 | - | - | - | - | object_name_table | 0 | -; shared 1 | - | -
+no | drawCountdown__8RoundHudP12TextRendererP15ObjectNameTableP9UiManager | 800DC024 | 0x13C | - | draw__8RoundHud | - | setBar__8RoundHudScScPCc | text_renderer | 11: READY || SET || GO | - | - | -
 ro-no ro:shared D_800B61A4 da:ok | func_800DC160 | 800DC160 | 0x8 | - | draw__8RoundHud | - | - | - | 0 | - | - | -
 no | formatTally__8RoundHudUcPc | 800DC168 | 0x84 | - | - | - | - | - | 0 | - | - | -
 no | func_800DC1EC | 800DC1EC | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | release__8RoundHud | 800DC1F4 | 0x8 | - | destroyElements__9UiManager | - | - | - | 0 | - | - | -
-no | drawMiniMap__8RoundHud | 800DC1FC | 0x30 | - | draw__8RoundHud | - | - | tu_A80B0 | 0 | -; shared 1 | - | -
-no | drawMapScreen__8RoundHud | 800DC22C | 0x34 | - | draw__8RoundHud | - | - | tu_A80B0 | 0 | -; shared 2 | - | -
-ro-no ro:shared D_800B61A4 da:ok | drawScoreNote__8RoundHudP12TextRendererP15ObjectNameTableP9UiManager | 800DC260 | 0xC4 | - | draw__8RoundHud | - | - | tu_DBE20 | 5 | -; shared 1 | - | -
+no | drawMiniMap__8RoundHud | 800DC1FC | 0x30 | - | draw__8RoundHud | - | - | route_map | 0 | -; shared 1 | - | -
+no | drawMapScreen__8RoundHud | 800DC22C | 0x34 | - | draw__8RoundHud | - | - | route_map | 0 | -; shared 2 | - | -
+ro-no ro:shared D_800B61A4 da:ok | drawScoreNote__8RoundHudP12TextRendererP15ObjectNameTableP9UiManager | 800DC260 | 0xC4 | - | draw__8RoundHud | - | - | text_renderer | 5 | -; shared 1 | - | -
 no | offsetPowerUpIcon__8RoundHud | 800DC324 | 0x1C | - | - | - | - | - | 2 | - | - | -
 ro-no ro:shared D_800B61A4 da:ok | offsetSubText__8RoundHud | 800DC340 | 0x60 | - | setTrickPoints__9UiManagerPCc | - | - | - | 3 | -; shared 2 | - | -
 ro-no ro:shared D_800B61A4 da:ok | offsetScoreText__8RoundHud | 800DC3A0 | 0x1C | - | setTrickScore__9UiManagerPCc | - | - | - | 2 | - | - | -
-no | drawCameraMode__8RoundHud | 800DC3BC | 0x5C | - | - | - | - | tu_DBE20 | 2 | -; shared 2 | - | -
-no | findElements__8RoundHud | 800DC418 | 0xBC | - | startObjects__9UiManager | - | - | tu_94390 | 7: DUMY || PUF || SUB || SCOR || TIME | -; shared 1 | - | -
-no | initHouseCount__8RoundHud | 800DC4D4 | 0x34 | - | setup__9UiManager | - | - | tu_94AA0 | 0 | -; shared 1 | - | -
+no | drawCameraMode__8RoundHud | 800DC3BC | 0x5C | - | - | - | - | text_renderer | 2 | -; shared 2 | - | -
+no | findElements__8RoundHud | 800DC418 | 0xBC | - | startObjects__9UiManager | - | - | object_name_table | 7: DUMY || PUF || SUB || SCOR || TIME | -; shared 1 | - | -
+no | initHouseCount__8RoundHud | 800DC4D4 | 0x34 | - | setup__9UiManager | - | - | level_table | 0 | -; shared 1 | - | -
 no | pulseIbos__8RoundHud | 800DC508 | 0x10 | - | - | - | - | - | 1 | - | - | -
 no | pulseIhlt__8RoundHud | 800DC518 | 0x10 | - | - | - | - | - | 1 | - | - | -
-no | _._8RoundHud | 800DC528 | 0x2C | - | destroyElements__9UiManager | - | - | tu_4BF70 | 0 | -; shared 1 | - | -
+no | _._8RoundHud | 800DC528 | 0x2C | - | destroyElements__9UiManager | - | - | heap_pool_global | 0 | -; shared 1 | - | -
 no | __8RoundHud | 800DC554 | 0x6C | - | setup__9UiManager | - | - | - | 0 | -; shared 1 | - | -
-ro-no ro:align da:ok | draw__9UiManager | 800DC5C0 | 0x384 | - | - | tbl:_vt.9UiManager | draw__8RoundHud setHudCamera__9UiManager saveCamera__9UiManager | sinf tu_8EB0 tu_94390 tu_DBE20 | 11: A NEW CONTROLLER PAK%CHAS BEEN DETECTED || DEMO | sDemoPulse; shared 7 | - | -
-no | setHudCamera__9UiManager | 800DC944 | 0x124 | - | draw__8RoundHud draw__9UiManager | tu_103CB0:3 tu_A80B0:3 | - | - | 4 | -; shared 2 | - | -
-no | buildElements__9UiManagerP12ObjectRecordl | 800DCA68 | 0x46C | - | - | tu_102110:1 tu_98090:1 | makeModelItem__9UiManagerP12ObjectRecord makeNameEntry__9UiManagerP12ObjectRecord makeSlider__9UiManagerP12ObjectRecord makeSoundSlider__9UiManagerP12ObjectRecord makeOptionItem__9UiManagerP12ObjectRecord makeLevelSign__9UiManagerP12ObjectRecord func_800DF504 makeScrollLines__9UiManagerP12ObjectRecord makeTitleFlight__9UiManagerP12ObjectRecord makePakMenu__9UiManagerP12ObjectRecord makeCaption__9UiManagerP12ObjectRecord makeResults__9UiManagerP12ObjectRecord makeLevelIntro__9UiManagerP12ObjectRecord makeCaptionList__9UiManagerP12ObjectRecord makeCommandItem__9UiManagerP12ObjectRecord | tu_43DD0 tu_8D9F0 tu_93B60 tu_B38C0 tu_B8300 tu_BA020 tu_BCAA0 tu_BCFA0 tu_BFF50 tu_C2F00 tu_DD50 | 3: OBB || OBF | -; shared 3 | - | -
-no | showScreen__9UiManagerPCc | 800DCED4 | 0x11C | - | handleAction__9UiManagerUl showLevelSelect__9UiManager returnToLevelSelect__9UiManager showScreenById__9UiManagerl | tu_85BC0:2 tu_88A80:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 tu_9FDA0:2 tu_AC440:2 tu_B2220:2 | showChain__9UiManagerP9UiElement | libc tu_102110 tu_94390 tu_9D0B0 tu_AFA30 tu_BFF50 | 0 | gLastScreenName gScreenShownTime; shared 1 | - | -
-no | updateResult__9UiManager | 800DCFF0 | 0x2D0 | - | - | tu_85BC0:1 | updateTimeWarning__8RoundHud | libc tu_8EB0 tu_94390 tu_AC440 | 5: SPNP || PARD || PARG || PAEL || PAGM || PAGA | gLastScreenName gDemoScreenIndex gDemoScreens gScreenShownTime; shared 5 | - | -
-no | updateIntro__9UiManagerUl | 800DD2C0 | 0x3FC | - | update__9UiManagerl | - | - | tu_1F7F0 tu_4C370 tu_8FDA0 tu_94390 tu_94AA0 tu_967F0 tu_97030 tu_984C0 tu_98F50 tu_9D0B0 tu_B2220 tu_C2F00 | 6 | sHintIdleTime; shared 9 | - | -
-no | update__9UiManagerl | 800DD6BC | 0x100 | - | - | tbl:_vt.9UiManager | updateIntro__9UiManagerUl | tu_8EB0 tu_A80B0 | 0 | -; shared 2 | - | -
+ro-no ro:align da:ok | draw__9UiManager | 800DC5C0 | 0x384 | - | - | tbl:_vt.9UiManager | draw__8RoundHud setHudCamera__9UiManager saveCamera__9UiManager | sinf game_sub_context object_name_table text_renderer | 11: A NEW CONTROLLER PAK%CHAS BEEN DETECTED || DEMO | sDemoPulse; shared 7 | - | -
+no | setHudCamera__9UiManager | 800DC944 | 0x124 | - | draw__8RoundHud draw__9UiManager | ui_title_screen:3 route_map:3 | - | - | 4 | -; shared 2 | - | -
+no | buildElements__9UiManagerP12ObjectRecordl | 800DCA68 | 0x46C | - | - | ui_scroll_list:1 ui_level_db:1 | makeModelItem__9UiManagerP12ObjectRecord makeNameEntry__9UiManagerP12ObjectRecord makeSlider__9UiManagerP12ObjectRecord makeSoundSlider__9UiManagerP12ObjectRecord makeOptionItem__9UiManagerP12ObjectRecord makeLevelSign__9UiManagerP12ObjectRecord func_800DF504 makeScrollLines__9UiManagerP12ObjectRecord makeTitleFlight__9UiManagerP12ObjectRecord makePakMenu__9UiManagerP12ObjectRecord makeCaption__9UiManagerP12ObjectRecord makeResults__9UiManagerP12ObjectRecord makeLevelIntro__9UiManagerP12ObjectRecord makeCaptionList__9UiManagerP12ObjectRecord makeCommandItem__9UiManagerP12ObjectRecord | gol_stream obb_loader directory_stack object_table object_record object_record_list object_desc object_desc_db game_object scripted_object name_utils | 3: OBB || OBF | -; shared 3 | - | -
+no | showScreen__9UiManagerPCc | 800DCED4 | 0x11C | - | handleAction__9UiManagerUl showLevelSelect__9UiManager returnToLevelSelect__9UiManager showScreenById__9UiManagerl | game_session_frame:2 cinema_state:1 pregame_state:1 front_end_state:1 memcard_state:1 paper_state:1 ui_commands:2 pak_save_menu:2 tutorial:2 | showChain__9UiManagerP9UiElement | libc ui_scroll_list object_name_table input_router ui_element game_object | 0 | gLastScreenName gScreenShownTime; shared 1 | - | -
+no | updateResult__9UiManager | 800DCFF0 | 0x2D0 | - | - | game_session_frame:1 | updateTimeWarning__8RoundHud | libc game_sub_context object_name_table pak_save_menu | 5: SPNP || PARD || PARG || PAEL || PAGM || PAGA | gLastScreenName gDemoScreenIndex gDemoScreens gScreenShownTime; shared 5 | - | -
+no | updateIntro__9UiManagerUl | 800DD2C0 | 0x3FC | - | update__9UiManagerl | - | - | gol_animated_entity music_player track_obj object_name_table level_table game_settings round_clock camera_driver chase_camera input_router tutorial scripted_object | 6 | sHintIdleTime; shared 9 | - | -
+no | update__9UiManagerl | 800DD6BC | 0x100 | - | - | tbl:_vt.9UiManager | updateIntro__9UiManagerUl | game_sub_context route_map | 0 | -; shared 2 | - | -
 no | findResult__9UiManagerP9UiElement | 800DD7BC | 0x11C | - | handleAction__9UiManagerUl | - | - | - | 0 | gFrontEndActions gLevelActions gCinemaActions gPreGameActions gPaperActions gPakCheckActions | - | -
-no | handleAction__9UiManagerUl | 800DD8D8 | 0x3CC | - | - | tu_85BC0:1 tu_9E2B0:1 tu_FE470:1 tu_FE880:1 | showScreen__9UiManagerPCc findResult__9UiManagerP9UiElement enterScreen__9UiManagerP9UiElement hideChain__9UiManagerP9UiElement | tu_9D0B0 tu_9FDA0 tu_AFA30 tu_BFF50 | 1 | -; shared 2 | - | -
-no | enterScreen__9UiManagerP9UiElement | 800DDCA4 | 0x164 | - | handleAction__9UiManagerUl enterScreenByName__9UiManagerPCc | tu_9FDA0:1 | hideChain__9UiManagerP9UiElement showChain__9UiManagerP9UiElement | tu_102110 tu_AFA30 tu_BFF50 tu_FE880 | 1 | - | - | -
-no | placeAtPlayer | 800DDE08 | 0x188 | - | - | - | - | libc tu_8FDA0 | 1 | - | - | -
-no | showLevelSelect__9UiManager | 800DDF90 | 0x46C | - | - | tu_1049B0:2 tu_85BC0:1 | showScreen__9UiManagerPCc hideChain__9UiManagerP9UiElement | tu_8EB0 tu_94390 tu_94AA0 tu_9D0B0 tu_AFA30 tu_BFF50 tu_DD50 | 1 | -; shared 6 | - | -
-no | setTrickScore__9UiManagerPCc | 800DE3FC | 0x9C | - | - | tu_C2F00:1 tu_CA860:2 | offsetScoreText__8RoundHud | libc | 0 | -; shared 2 | - | -
-no | setTrickPoints__9UiManagerPCc | 800DE498 | 0x5C | - | - | tu_C2F00:1 tu_CA860:2 | offsetSubText__8RoundHud | libc | 0 | -; shared 1 | - | -
-no | setTrickName__9UiManagerPCc | 800DE4F4 | 0x3C | - | - | tu_C2F00:1 tu_CA860:2 | - | libc | 0 | - | - | -
-no | isLevelPlayable__9UiManagerUc | 800DE530 | 0x7C | - | - | - | - | tu_94AA0 | 0 | -; shared 2 | - | -
-no | returnToLevelSelect__9UiManager | 800DE5AC | 0xD0 | - | - | tu_85BC0:1 | showScreen__9UiManagerPCc hideChain__9UiManagerP9UiElement | tu_9D0B0 tu_AFA30 tu_BFF50 | 1 | -; shared 1 | - | -
-no | getTimeValue__9UiManager | 800DE67C | 0x30 | - | - | - | - | tu_94390 | 1 | -; shared 1 | - | -
-no | setTimeValue__9UiManagerl | 800DE6AC | 0x3C | - | - | tu_89500:1 tu_BD9A0:2 | - | tu_94390 | 1 | -; shared 1 | - | -
-no | startObjects__9UiManager | 800DE6E8 | 0x90 | - | - | tbl:_vt.9UiManager | findElements__8RoundHud | tu_8EB0 | 0 | -; shared 1 | - | -
-no | getHouseCount__9UiManagerPCc | 800DE778 | 0x28 | - | - | tu_A80B0:5 | - | tu_BE2F0 | 0 | -; shared 1 | - | -
-no | getChild__9UiManagerP9UiElement | 800DE7A0 | 0x20 | - | - | tu_FE880:1 | - | tu_AFA30 | 0 | - | - | -
-no | getList__9UiManagerP9UiElement | 800DE7C0 | 0x20 | - | - | - | - | tu_AFA30 | 0 | - | - | -
-no | enterScreenByName__9UiManagerPCc | 800DE7E0 | 0x3C | - | - | - | enterScreen__9UiManagerP9UiElement | tu_94390 | 0 | -; shared 1 | - | -
-no | moveFocus__9UiManagerP9UiElement | 800DE81C | 0x5C | - | - | tu_102110:1 tu_89D80:1 tu_9FDA0:1 tu_AC440:1 tu_AEDE0:3 | - | - | 0 | - | - | -
-no | hideScreen__9UiManager | 800DE878 | 0x7C | - | - | tu_85BC0:2 tu_9FDA0:2 tu_AC440:9 tu_B2220:2 | hideChain__9UiManagerP9UiElement | tu_9D0B0 tu_AFA30 tu_BFF50 | 0 | - | - | -
-no | showScreenById__9UiManagerl | 800DE8F4 | 0x3C | - | - | tu_AC440:9 | showScreen__9UiManagerPCc | tu_AC370 | 0 | -; shared 1 | - | -
-no | destroyElements__9UiManager | 800DE930 | 0xD0 | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | release__8RoundHud _._8RoundHud | _op_vdel tu_B38C0 tu_BCAA0 | 0 | - | - | -
-no | usePaperActions__9UiManager | 800DEA00 | 0x98 | - | - | tu_8A720:1 | - | tu_94390 | 0 | gPaperActions | - | -
-no | usePreGameActions__9UiManager | 800DEA98 | 0x98 | - | - | tu_89A50:1 | - | tu_94390 | 0 | gPreGameActions | - | -
-no | usePakCheckActions__9UiManager | 800DEB30 | 0x94 | - | - | tu_8A2A0:1 | - | tu_94390 | 0 | gPakCheckActions | - | -
-no | useCinemaActions__9UiManager | 800DEBC4 | 0x98 | - | - | tu_88A80:1 | - | tu_94390 | 0 | gCinemaActions | - | -
-no | useLevelActions__9UiManager | 800DEC5C | 0x94 | - | - | tu_89500:1 | - | tu_94390 | 0 | gLevelActions | - | -
-no | useFrontEndActions__9UiManager | 800DECF0 | 0x94 | - | - | tu_89D80:1 | - | tu_94390 | 0 | gFrontEndActions | - | -
-no | setup__9UiManager | 800DED84 | 0xB8 | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | initHouseCount__8RoundHud __8RoundHud | tu_4BF70 tu_B38C0 | 0 | -; shared 2 | - | -
-no | findElement__9UiManagerPCc | 800DEE3C | 0x20 | - | - | - | - | tu_94390 | 0 | - | - | -
-no | hideScreenElements__9UiManager | 800DEE5C | 0x6C | - | - | - | hideChain__9UiManagerP9UiElement | tu_AFA30 tu_BFF50 | 0 | - | - | -
-no | hideChain__9UiManagerP9UiElement | 800DEEC8 | 0x6C | - | handleAction__9UiManagerUl enterScreen__9UiManagerP9UiElement showLevelSelect__9UiManager returnToLevelSelect__9UiManager hideScreen__9UiManager hideScreenElements__9UiManager | - | - | tu_AFA30 tu_BFF50 | 0 | - | - | -
-no | hideElement__9UiManagerP10GameObject | 800DEF34 | 0x1C | - | - | - | - | tu_BFF50 | 0 | - | - | -
-no | reshowScreen__9UiManager | 800DEF50 | 0xD0 | - | - | - | showChain__9UiManagerP9UiElement | tu_102110 tu_AFA30 tu_BFF50 | 0 | - | - | -
-no | showChain__9UiManagerP9UiElement | 800DF020 | 0xB8 | - | showScreen__9UiManagerPCc enterScreen__9UiManagerP9UiElement reshowScreen__9UiManager | - | - | tu_102110 tu_AFA30 tu_BFF50 | 0 | - | - | -
-no | showElement__9UiManagerP9UiElement | 800DF0D8 | 0x5C | - | - | - | - | tu_BFF50 | 0 | - | - | -
-no | destroyElement__9UiManagerP10GameObject | 800DF134 | 0x5C | - | - | - | - | tu_BCAA0 | 0 | - | - | 1: tu_BA380
-no | makeModelItem__9UiManagerP12ObjectRecord | 800DF190 | 0x8C | - | buildElements__9UiManagerP12ObjectRecordl | - | - | tu_4BF70 tu_94390 tu_B1680 tu_BFF50 tu_DDF60 | 0 | -; shared 1 | - | -
-no | addElement__9UiManagerP12ObjectRecordP9UiElement | 800DF21C | 0x40 | - | makeNameEntry__9UiManagerP12ObjectRecord makeSlider__9UiManagerP12ObjectRecord makeSoundSlider__9UiManagerP12ObjectRecord makeOptionItem__9UiManagerP12ObjectRecord makeLevelSign__9UiManagerP12ObjectRecord func_800DF504 makeScrollLines__9UiManagerP12ObjectRecord makeTitleFlight__9UiManagerP12ObjectRecord makePakMenu__9UiManagerP12ObjectRecord makeCaption__9UiManagerP12ObjectRecord makeResults__9UiManagerP12ObjectRecord makeLevelIntro__9UiManagerP12ObjectRecord makeCaptionList__9UiManagerP12ObjectRecord makeCommandItem__9UiManagerP12ObjectRecord | - | - | tu_94390 tu_BFF50 | 0 | -; shared 1 | - | -
-no | makeNameEntry__9UiManagerP12ObjectRecord | 800DF25C | 0x88 | - | buildElements__9UiManagerP12ObjectRecordl | - | addElement__9UiManagerP12ObjectRecordP9UiElement | tu_4BF70 tu_BFF50 tu_DDF60 tu_FE880 | 0 | - | - | -
-no | makeSlider__9UiManagerP12ObjectRecord | 800DF2E4 | 0x88 | - | buildElements__9UiManagerP12ObjectRecordl | - | addElement__9UiManagerP12ObjectRecordP9UiElement | tu_107570 tu_4BF70 tu_BFF50 tu_DDF60 | 0 | - | - | -
-no | makeSoundSlider__9UiManagerP12ObjectRecord | 800DF36C | 0x88 | - | buildElements__9UiManagerP12ObjectRecordl | - | addElement__9UiManagerP12ObjectRecordP9UiElement | tu_4BF70 tu_BFF50 tu_DDF60 tu_FF430 | 0 | - | - | -
-no | makeOptionItem__9UiManagerP12ObjectRecord | 800DF3F4 | 0x88 | - | buildElements__9UiManagerP12ObjectRecordl | - | addElement__9UiManagerP12ObjectRecordP9UiElement | tu_4BF70 tu_B13E0 tu_BFF50 tu_DDF60 | 0 | - | - | -
-no | makeLevelSign__9UiManagerP12ObjectRecord | 800DF47C | 0x88 | - | buildElements__9UiManagerP12ObjectRecordl | - | addElement__9UiManagerP12ObjectRecordP9UiElement | tu_4BF70 tu_BFF50 tu_DDF60 tu_FF910 | 0 | - | - | -
-no | func_800DF504 | 800DF504 | 0x88 | - | buildElements__9UiManagerP12ObjectRecordl | - | addElement__9UiManagerP12ObjectRecordP9UiElement | tu_4BF70 tu_9F5C0 tu_BFF50 tu_DDF60 | 0 | - | - | -
-no | makeScrollLines__9UiManagerP12ObjectRecord | 800DF58C | 0x88 | - | buildElements__9UiManagerP12ObjectRecordl | - | addElement__9UiManagerP12ObjectRecordP9UiElement | tu_4BF70 tu_BFF50 tu_DDF60 tu_FE470 | 0 | - | - | -
-no | makeTitleFlight__9UiManagerP12ObjectRecord | 800DF614 | 0x88 | - | buildElements__9UiManagerP12ObjectRecordl | - | addElement__9UiManagerP12ObjectRecordP9UiElement | tu_103CB0 tu_4BF70 tu_BFF50 tu_DDF60 | 0 | - | - | -
-no | makePakMenu__9UiManagerP12ObjectRecord | 800DF69C | 0x88 | - | buildElements__9UiManagerP12ObjectRecordl | - | addElement__9UiManagerP12ObjectRecordP9UiElement | tu_4BF70 tu_AEDE0 tu_BFF50 tu_DDF60 | 0 | - | - | -
-no | makeCaption__9UiManagerP12ObjectRecord | 800DF724 | 0x88 | - | buildElements__9UiManagerP12ObjectRecordl | - | addElement__9UiManagerP12ObjectRecordP9UiElement | tu_4BF70 tu_B1CC0 tu_BFF50 tu_DDF60 | 0 | - | - | -
-no | makeResults__9UiManagerP12ObjectRecord | 800DF7AC | 0x88 | - | buildElements__9UiManagerP12ObjectRecordl | - | addElement__9UiManagerP12ObjectRecordP9UiElement | tu_1049B0 tu_4BF70 tu_BFF50 tu_DDF60 | 0 | - | - | -
-no | makeLevelIntro__9UiManagerP12ObjectRecord | 800DF834 | 0x88 | - | buildElements__9UiManagerP12ObjectRecordl | - | addElement__9UiManagerP12ObjectRecordP9UiElement | tu_103130 tu_4BF70 tu_BFF50 tu_DDF60 | 0 | - | - | -
-no | makeCaptionList__9UiManagerP12ObjectRecord | 800DF8BC | 0x88 | - | buildElements__9UiManagerP12ObjectRecordl | - | addElement__9UiManagerP12ObjectRecordP9UiElement | tu_102110 tu_4BF70 tu_BFF50 tu_DDF60 | 0 | - | - | -
-no | makeCommandItem__9UiManagerP12ObjectRecord | 800DF944 | 0x84 | - | buildElements__9UiManagerP12ObjectRecordl | - | addElement__9UiManagerP12ObjectRecordP9UiElement | tu_4BF70 tu_9F7C0 tu_BFF50 tu_DDF60 | 0 | - | - | -
-no | saveCamera__9UiManager | 800DF9C8 | 0x78 | - | draw__9UiManager | tu_89A50:1 tu_89D80:1 tu_8A720:1 tu_90C10:1 | - | - | 0 | -; shared 1 | - | -
-no | _._9UiManager | 800DFA40 | 0x2C | - | - | tbl:_vt.9UiManager | - | tu_B38C0 | 1 | -; shared 1 | - | -
-no | __9UiManager | 800DFA6C | 0x70 | - | - | tu_88A80:1 tu_89500:1 tu_89A50:1 tu_89D80:1 tu_8A2A0:1 tu_8A720:1 | - | tu_B38C0 | 1 | -; shared 1 | - | -
+no | handleAction__9UiManagerUl | 800DD8D8 | 0x3CC | - | - | game_session_frame:1 menu_input:1 menu_text_scroller:1 menu_name_entry:1 | showScreen__9UiManagerPCc findResult__9UiManagerP9UiElement enterScreen__9UiManagerP9UiElement hideChain__9UiManagerP9UiElement | input_router ui_commands ui_element game_object | 1 | -; shared 2 | - | -
+no | enterScreen__9UiManagerP9UiElement | 800DDCA4 | 0x164 | - | handleAction__9UiManagerUl enterScreenByName__9UiManagerPCc | ui_commands:1 | hideChain__9UiManagerP9UiElement showChain__9UiManagerP9UiElement | ui_scroll_list ui_element game_object menu_name_entry | 1 | - | - | -
+no | placeAtPlayer | 800DDE08 | 0x188 | - | - | - | - | libc track_obj | 1 | - | - | -
+no | showLevelSelect__9UiManager | 800DDF90 | 0x46C | - | - | ui_round_results:2 game_session_frame:1 | showScreen__9UiManagerPCc hideChain__9UiManagerP9UiElement | game_sub_context object_name_table level_table input_router ui_element game_object name_utils | 1 | -; shared 6 | - | -
+no | setTrickScore__9UiManagerPCc | 800DE3FC | 0x9C | - | - | scripted_object:1 player:2 | offsetScoreText__8RoundHud | libc | 0 | -; shared 2 | - | -
+no | setTrickPoints__9UiManagerPCc | 800DE498 | 0x5C | - | - | scripted_object:1 player:2 | offsetSubText__8RoundHud | libc | 0 | -; shared 1 | - | -
+no | setTrickName__9UiManagerPCc | 800DE4F4 | 0x3C | - | - | scripted_object:1 player:2 | - | libc | 0 | - | - | -
+no | isLevelPlayable__9UiManagerUc | 800DE530 | 0x7C | - | - | - | - | level_table | 0 | -; shared 2 | - | -
+no | returnToLevelSelect__9UiManager | 800DE5AC | 0xD0 | - | - | game_session_frame:1 | showScreen__9UiManagerPCc hideChain__9UiManagerP9UiElement | input_router ui_element game_object | 1 | -; shared 1 | - | -
+no | getTimeValue__9UiManager | 800DE67C | 0x30 | - | - | - | - | object_name_table | 1 | -; shared 1 | - | -
+no | setTimeValue__9UiManagerl | 800DE6AC | 0x3C | - | - | level_state:1 house_events:2 | - | object_name_table | 1 | -; shared 1 | - | -
+no | startObjects__9UiManager | 800DE6E8 | 0x90 | - | - | tbl:_vt.9UiManager | findElements__8RoundHud | game_sub_context | 0 | -; shared 1 | - | -
+no | getHouseCount__9UiManagerPCc | 800DE778 | 0x28 | - | - | route_map:5 | - | route | 0 | -; shared 1 | - | -
+no | getChild__9UiManagerP9UiElement | 800DE7A0 | 0x20 | - | - | menu_name_entry:1 | - | ui_element | 0 | - | - | -
+no | getList__9UiManagerP9UiElement | 800DE7C0 | 0x20 | - | - | - | - | ui_element | 0 | - | - | -
+no | enterScreenByName__9UiManagerPCc | 800DE7E0 | 0x3C | - | - | - | enterScreen__9UiManagerP9UiElement | object_name_table | 0 | -; shared 1 | - | -
+no | moveFocus__9UiManagerP9UiElement | 800DE81C | 0x5C | - | - | ui_scroll_list:1 front_end_state:1 ui_commands:1 pak_save_menu:1 controller_pak_menu:3 | - | - | 0 | - | - | -
+no | hideScreen__9UiManager | 800DE878 | 0x7C | - | - | game_session_frame:2 ui_commands:2 pak_save_menu:9 tutorial:2 | hideChain__9UiManagerP9UiElement | input_router ui_element game_object | 0 | - | - | -
+no | showScreenById__9UiManagerl | 800DE8F4 | 0x3C | - | - | pak_save_menu:9 | showScreen__9UiManagerPCc | screen_table | 0 | -; shared 1 | - | -
+no | destroyElements__9UiManager | 800DE930 | 0xD0 | - | - | cinema_state:1 level_state:1 pregame_state:1 front_end_state:1 memcard_state:1 paper_state:1 | release__8RoundHud _._8RoundHud | _op_vdel object_table object_desc | 0 | - | - | -
+no | usePaperActions__9UiManager | 800DEA00 | 0x98 | - | - | paper_state:1 | - | object_name_table | 0 | gPaperActions | - | -
+no | usePreGameActions__9UiManager | 800DEA98 | 0x98 | - | - | pregame_state:1 | - | object_name_table | 0 | gPreGameActions | - | -
+no | usePakCheckActions__9UiManager | 800DEB30 | 0x94 | - | - | memcard_state:1 | - | object_name_table | 0 | gPakCheckActions | - | -
+no | useCinemaActions__9UiManager | 800DEBC4 | 0x98 | - | - | cinema_state:1 | - | object_name_table | 0 | gCinemaActions | - | -
+no | useLevelActions__9UiManager | 800DEC5C | 0x94 | - | - | level_state:1 | - | object_name_table | 0 | gLevelActions | - | -
+no | useFrontEndActions__9UiManager | 800DECF0 | 0x94 | - | - | front_end_state:1 | - | object_name_table | 0 | gFrontEndActions | - | -
+no | setup__9UiManager | 800DED84 | 0xB8 | - | - | cinema_state:1 level_state:1 pregame_state:1 front_end_state:1 memcard_state:1 paper_state:1 | initHouseCount__8RoundHud __8RoundHud | heap_pool_global object_table | 0 | -; shared 2 | - | -
+no | findElement__9UiManagerPCc | 800DEE3C | 0x20 | - | - | - | - | object_name_table | 0 | - | - | -
+no | hideScreenElements__9UiManager | 800DEE5C | 0x6C | - | - | - | hideChain__9UiManagerP9UiElement | ui_element game_object | 0 | - | - | -
+no | hideChain__9UiManagerP9UiElement | 800DEEC8 | 0x6C | - | handleAction__9UiManagerUl enterScreen__9UiManagerP9UiElement showLevelSelect__9UiManager returnToLevelSelect__9UiManager hideScreen__9UiManager hideScreenElements__9UiManager | - | - | ui_element game_object | 0 | - | - | -
+no | hideElement__9UiManagerP10GameObject | 800DEF34 | 0x1C | - | - | - | - | game_object | 0 | - | - | -
+no | reshowScreen__9UiManager | 800DEF50 | 0xD0 | - | - | - | showChain__9UiManagerP9UiElement | ui_scroll_list ui_element game_object | 0 | - | - | -
+no | showChain__9UiManagerP9UiElement | 800DF020 | 0xB8 | - | showScreen__9UiManagerPCc enterScreen__9UiManagerP9UiElement reshowScreen__9UiManager | - | - | ui_scroll_list ui_element game_object | 0 | - | - | -
+no | showElement__9UiManagerP9UiElement | 800DF0D8 | 0x5C | - | - | - | - | game_object | 0 | - | - | -
+no | destroyElement__9UiManagerP10GameObject | 800DF134 | 0x5C | - | - | - | - | object_desc | 0 | - | - | 1: game_object_manager
+no | makeModelItem__9UiManagerP12ObjectRecord | 800DF190 | 0x8C | - | buildElements__9UiManagerP12ObjectRecordl | - | - | heap_pool_global object_name_table ui_model_item game_object world_object_factory | 0 | -; shared 1 | - | -
+no | addElement__9UiManagerP12ObjectRecordP9UiElement | 800DF21C | 0x40 | - | makeNameEntry__9UiManagerP12ObjectRecord makeSlider__9UiManagerP12ObjectRecord makeSoundSlider__9UiManagerP12ObjectRecord makeOptionItem__9UiManagerP12ObjectRecord makeLevelSign__9UiManagerP12ObjectRecord func_800DF504 makeScrollLines__9UiManagerP12ObjectRecord makeTitleFlight__9UiManagerP12ObjectRecord makePakMenu__9UiManagerP12ObjectRecord makeCaption__9UiManagerP12ObjectRecord makeResults__9UiManagerP12ObjectRecord makeLevelIntro__9UiManagerP12ObjectRecord makeCaptionList__9UiManagerP12ObjectRecord makeCommandItem__9UiManagerP12ObjectRecord | - | - | object_name_table game_object | 0 | -; shared 1 | - | -
+no | makeNameEntry__9UiManagerP12ObjectRecord | 800DF25C | 0x88 | - | buildElements__9UiManagerP12ObjectRecordl | - | addElement__9UiManagerP12ObjectRecordP9UiElement | heap_pool_global game_object world_object_factory menu_name_entry | 0 | - | - | -
+no | makeSlider__9UiManagerP12ObjectRecord | 800DF2E4 | 0x88 | - | buildElements__9UiManagerP12ObjectRecordl | - | addElement__9UiManagerP12ObjectRecordP9UiElement | ui_vertical_slider heap_pool_global game_object world_object_factory | 0 | - | - | -
+no | makeSoundSlider__9UiManagerP12ObjectRecord | 800DF36C | 0x88 | - | buildElements__9UiManagerP12ObjectRecordl | - | addElement__9UiManagerP12ObjectRecordP9UiElement | heap_pool_global game_object world_object_factory sound_menu_slider | 0 | - | - | -
+no | makeOptionItem__9UiManagerP12ObjectRecord | 800DF3F4 | 0x88 | - | buildElements__9UiManagerP12ObjectRecordl | - | addElement__9UiManagerP12ObjectRecordP9UiElement | heap_pool_global ui_option_item game_object world_object_factory | 0 | - | - | -
+no | makeLevelSign__9UiManagerP12ObjectRecord | 800DF47C | 0x88 | - | buildElements__9UiManagerP12ObjectRecordl | - | addElement__9UiManagerP12ObjectRecordP9UiElement | heap_pool_global game_object world_object_factory level_sign | 0 | - | - | -
+no | func_800DF504 | 800DF504 | 0x88 | - | buildElements__9UiManagerP12ObjectRecordl | - | addElement__9UiManagerP12ObjectRecordP9UiElement | heap_pool_global ui_background_item game_object world_object_factory | 0 | - | - | -
+no | makeScrollLines__9UiManagerP12ObjectRecord | 800DF58C | 0x88 | - | buildElements__9UiManagerP12ObjectRecordl | - | addElement__9UiManagerP12ObjectRecordP9UiElement | heap_pool_global game_object world_object_factory menu_text_scroller | 0 | - | - | -
+no | makeTitleFlight__9UiManagerP12ObjectRecord | 800DF614 | 0x88 | - | buildElements__9UiManagerP12ObjectRecordl | - | addElement__9UiManagerP12ObjectRecordP9UiElement | ui_title_screen heap_pool_global game_object world_object_factory | 0 | - | - | -
+no | makePakMenu__9UiManagerP12ObjectRecord | 800DF69C | 0x88 | - | buildElements__9UiManagerP12ObjectRecordl | - | addElement__9UiManagerP12ObjectRecordP9UiElement | heap_pool_global controller_pak_menu game_object world_object_factory | 0 | - | - | -
+no | makeCaption__9UiManagerP12ObjectRecord | 800DF724 | 0x88 | - | buildElements__9UiManagerP12ObjectRecordl | - | addElement__9UiManagerP12ObjectRecordP9UiElement | heap_pool_global ui_caption game_object world_object_factory | 0 | - | - | -
+no | makeResults__9UiManagerP12ObjectRecord | 800DF7AC | 0x88 | - | buildElements__9UiManagerP12ObjectRecordl | - | addElement__9UiManagerP12ObjectRecordP9UiElement | ui_round_results heap_pool_global game_object world_object_factory | 0 | - | - | -
+no | makeLevelIntro__9UiManagerP12ObjectRecord | 800DF834 | 0x88 | - | buildElements__9UiManagerP12ObjectRecordl | - | addElement__9UiManagerP12ObjectRecordP9UiElement | ui_level_intro heap_pool_global game_object world_object_factory | 0 | - | - | -
+no | makeCaptionList__9UiManagerP12ObjectRecord | 800DF8BC | 0x88 | - | buildElements__9UiManagerP12ObjectRecordl | - | addElement__9UiManagerP12ObjectRecordP9UiElement | ui_scroll_list heap_pool_global game_object world_object_factory | 0 | - | - | -
+no | makeCommandItem__9UiManagerP12ObjectRecord | 800DF944 | 0x84 | - | buildElements__9UiManagerP12ObjectRecordl | - | addElement__9UiManagerP12ObjectRecordP9UiElement | heap_pool_global ui_command_item game_object world_object_factory | 0 | - | - | -
+no | saveCamera__9UiManager | 800DF9C8 | 0x78 | - | draw__9UiManager | pregame_state:1 front_end_state:1 paper_state:1 track_obj_manager:1 | - | - | 0 | -; shared 1 | - | -
+no | _._9UiManager | 800DFA40 | 0x2C | - | - | tbl:_vt.9UiManager | - | object_table | 1 | -; shared 1 | - | -
+no | __9UiManager | 800DFA6C | 0x70 | - | - | cinema_state:1 level_state:1 pregame_state:1 front_end_state:1 memcard_state:1 paper_state:1 | - | object_table | 1 | -; shared 1 | - | -
 no | setResult__9UiManagerl | 800DFADC | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | getKeptFocus__9UiManager | 800DFAE4 | 0xC | - | - | - | - | - | 0 | - | - | 4: tu_1077B0 tu_1BE30 tu_94AA0 tu_BFF50
+no | getKeptFocus__9UiManager | 800DFAE4 | 0xC | - | - | - | - | - | 0 | - | - | 4: movie_model_event gol_img_file level_table game_object
 no | getScoreNoteText__9UiManager | 800DFAF0 | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | getScoreNoteTitle__9UiManager | 800DFAF8 | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | isScoreNoteShown__9UiManager | 800DFB00 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | isMapShown__9UiManager | 800DFB0C | 0xC | - | - | - | - | - | 0 | - | - | -
-no | getIntroStep__9UiManager | 800DFB18 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_10B520 tu_94AA0 tu_BFF50 tu_D260 tu_F5C80
+no | getIntroStep__9UiManager | 800DFB18 | 0xC | - | - | - | - | - | 0 | - | - | 5: world level_table game_object game_component cinema_scene
 no | getTrickScore__9UiManager | 800DFB24 | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | getTrickPoints__9UiManager | 800DFB2C | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | getTrickName__9UiManager | 800DFB34 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | isIntroRunning__9UiManager | 800DFB3C | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_94AA0 tu_BFF50 tu_D260
-no | func_800DFB48 | 800DFB48 | 0xC | - | - | - | - | - | 0 | - | - | 4: tu_94AA0 tu_AFA30 tu_BFF50 tu_D260
-no | getPrevScreen__9UiManager | 800DFB54 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_1BE30 tu_2F750 tu_41CE0
-no | getPrevFocus__9UiManager | 800DFB60 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_10B520 tu_1BE30 tu_2F750 tu_41CE0 tu_94AA0
-no | func_800DFB6C | 800DFB6C | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_48AD0
-no | func_800DFB78 | 800DFB78 | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_10B520
+no | isIntroRunning__9UiManager | 800DFB3C | 0xC | - | - | - | - | - | 0 | - | - | 3: level_table game_object game_component
+no | func_800DFB48 | 800DFB48 | 0xC | - | - | - | - | - | 0 | - | - | 4: level_table ui_element game_object game_component
+no | getPrevScreen__9UiManager | 800DFB54 | 0xC | - | - | - | - | - | 0 | - | - | 3: gol_img_file n64_model input_device
+no | getPrevFocus__9UiManager | 800DFB60 | 0xC | - | - | - | - | - | 0 | - | - | 5: world gol_img_file n64_model input_device level_table
+no | func_800DFB6C | 800DFB6C | 0xC | - | - | - | - | - | 0 | - | - | 1: controller_device
+no | func_800DFB78 | 800DFB78 | 0xC | - | - | - | - | - | 0 | - | - | 1: world
 no | isPaused__9UiManager | 800DFB84 | 0xC | - | - | - | - | - | 0 | - | - | -
-no | isScreenShown__9UiManager | 800DFB90 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_10B520 tu_3DE40 tu_94AA0 tu_BFF50 tu_D260
+no | isScreenShown__9UiManager | 800DFB90 | 0xC | - | - | - | - | - | 0 | - | - | 5: world mus_audio_driver level_table game_object game_component
 no | isTrickShown__9UiManager | 800DFB9C | 0xC | - | - | - | - | - | 0 | - | - | -
 no | func_800DFBA8 | 800DFBA8 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | setKeptFocus__9UiManagerP9UiElement | 800DFBB4 | 0x8 | - | - | - | - | - | 0 | - | - | -
@@ -134,6 +134,6 @@ no | func_800DFC7C | 800DFC7C | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | func_800DFC84 | 800DFC84 | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | func_800DFC8C | 800DFC8C | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | setFocus__9UiManagerP9UiElement | 800DFC94 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | getFocus__9UiManager | 800DFC9C | 0xC | - | - | - | - | - | 0 | - | - | 2: tu_1BE30 tu_2F750
-no | getScreen__9UiManager | 800DFCA8 | 0xC | - | - | - | - | - | 0 | - | - | 9: tu_10B520 tu_1BE30 tu_41CE0 tu_7FE0 tu_94AA0 tu_96EA0
+no | getFocus__9UiManager | 800DFC9C | 0xC | - | - | - | - | - | 0 | - | - | 2: gol_img_file n64_model
+no | getScreen__9UiManager | 800DFCA8 | 0xC | - | - | - | - | - | 0 | - | - | 9: world gol_img_file input_device pak_note_name level_table world_level_db
 no | getInstance__9UiManager | 800DFCB4 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -

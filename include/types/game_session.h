@@ -1,7 +1,7 @@
 #ifndef GAME_SESSION_H
 #define GAME_SESSION_H
 
-// The vtable stays asm (INCLUDE_RODATA in tu_86D20): compiled, it would follow literals that
+// The vtable stays asm (INCLUDE_RODATA in game_session): compiled, it would follow literals that
 // come after it in the ROM.
 #pragma interface
 
@@ -35,8 +35,8 @@ class EffectMaster;
 
 // The game session (paperboy-n64 `GameData`): made by SessionRunner for each game state, it
 // creates and owns the subsystems of a level or a menu (vfunc16), runs a frame (vfunc13, then
-// vfunc14) and destroys them (vfunc17). Its one instance is D_80125894. Methods in tu_85BC0,
-// tu_86D20 and tu_87F00.
+// vfunc14) and destroys them (vfunc17). Its one instance is D_80125894. Methods in game_session_frame,
+// game_session and game_session_clock.
 class GameSession : public GameSessionBase {
   public:
     /* 0x10 */ DirectoryStack* unk10;  // directory stack ("GAMEDATA")

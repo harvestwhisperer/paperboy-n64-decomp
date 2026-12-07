@@ -1,14 +1,14 @@
-# src/main/tu_12480  us rom 12480-146CC  vram 80011880-80013ACC  9 functions
+# src/main/gol_bmp_file  us rom 12480-146CC  vram 80011880-80013ACC  9 functions
 # rodata: 4 labels 80000FE0-800010C0
 # data: 1 labels 8006F610-8006F620
-# table _vt.10GolBmpFile (tu_12480, 9 ptrs): readHeader__10GolBmpFile _._10GolBmpFile open__10GolBmpFilePCc getExtension__10GolBmpFile readToSurface__10GolBmpFileP10GolSurfacelPUc readToTiledSurface__10GolBmpFileP12TiledSurfacelPUc readToBuffer__10GolBmpFilePUc decodeToSurface__10GolBmpFilePUcP10GolSurfacelT1  + elsewhere tu_1BE30:1
+# table _vt.10GolBmpFile (gol_bmp_file, 9 ptrs): readHeader__10GolBmpFile _._10GolBmpFile open__10GolBmpFilePCc getExtension__10GolBmpFile readToSurface__10GolBmpFileP10GolSurfacelPUc readToTiledSurface__10GolBmpFileP12TiledSurfacelPUc readToBuffer__10GolBmpFilePUc decodeToSurface__10GolBmpFilePUcP10GolSurfacelT1  + elsewhere gol_img_file:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | readHeader__10GolBmpFile | 80011880 | 0xB04 | - | - | tbl:_vt.10GolBmpFile | - | _op_vdel _op_vnew libc tu_43DD0 | 2 | - | - | -
-no | readToSurface__10GolBmpFileP10GolSurfacelPUc | 80012384 | 0x5D0 | - | - | tbl:_vt.10GolBmpFile | - | _op_vdel _op_vnew string tu_1BE30 tu_43DD0 tu_476E0 | 1 | - | - | -
-no | decodeToSurface__10GolBmpFilePUcP10GolSurfacelT1 | 80012954 | 0x394 | - | - | tbl:_vt.10GolBmpFile | - | string tu_1BE30 | 1 | - | - | -
-no | readToBuffer__10GolBmpFilePUc | 80012CE8 | 0x2A4 | - | - | tbl:_vt.10GolBmpFile | - | string tu_43DD0 tu_476E0 | 1 | - | - | -
-no | readToTiledSurface__10GolBmpFileP12TiledSurfacelPUc | 80012F8C | 0x9B0 | - | - | tbl:_vt.10GolBmpFile | - | _op_vdel _op_vnew string tu_1BE30 tu_43DD0 tu_476E0 | 1 | - | - | -
-no | open__10GolBmpFilePCc | 8001393C | 0x124 | - | - | tbl:_vt.10GolBmpFile | - | _op_vdel _op_vnew libc string tu_1BE30 | 1 | gBmpExtension | - | -
+START | readHeader__10GolBmpFile | 80011880 | 0xB04 | - | - | tbl:_vt.10GolBmpFile | - | _op_vdel _op_vnew libc gol_stream | 2 | - | - | -
+no | readToSurface__10GolBmpFileP10GolSurfacelPUc | 80012384 | 0x5D0 | - | - | tbl:_vt.10GolBmpFile | - | _op_vdel _op_vnew string gol_img_file gol_stream lzss | 1 | - | - | -
+no | decodeToSurface__10GolBmpFilePUcP10GolSurfacelT1 | 80012954 | 0x394 | - | - | tbl:_vt.10GolBmpFile | - | string gol_img_file | 1 | - | - | -
+no | readToBuffer__10GolBmpFilePUc | 80012CE8 | 0x2A4 | - | - | tbl:_vt.10GolBmpFile | - | string gol_stream lzss | 1 | - | - | -
+no | readToTiledSurface__10GolBmpFileP12TiledSurfacelPUc | 80012F8C | 0x9B0 | - | - | tbl:_vt.10GolBmpFile | - | _op_vdel _op_vnew string gol_img_file gol_stream lzss | 1 | - | - | -
+no | open__10GolBmpFilePCc | 8001393C | 0x124 | - | - | tbl:_vt.10GolBmpFile | - | _op_vdel _op_vnew libc string gol_img_file | 1 | gBmpExtension | - | -
 ro-no ro:shared _vt.10GolBmpFile da:shared gBmpExtension | getExtension__10GolBmpFile | 80013A60 | 0x10 | - | - | tbl:_vt.10GolBmpFile | - | - | 0 | gBmpExtension | - | -
-ro-no ro:shared _vt.10GolBmpFile da:- | __10GolBmpFile | 80013A70 | 0x40 | - | - | tu_1AA60:1 | - | tu_1BE30 | 1 | - | - | -
-ro-no ro:shared _vt.10GolBmpFile da:- | _._10GolBmpFile | 80013AB0 | 0x1C | - | - | tbl:_vt.10GolBmpFile | - | tu_1BE30 | 0 | - | - | 1: tu_27D10
+ro-no ro:shared _vt.10GolBmpFile da:- | __10GolBmpFile | 80013A70 | 0x40 | - | - | tiled_surface:1 | - | gol_img_file | 1 | - | - | -
+ro-no ro:shared _vt.10GolBmpFile da:- | _._10GolBmpFile | 80013AB0 | 0x1C | - | - | tbl:_vt.10GolBmpFile | - | gol_img_file | 0 | - | - | 1: gol_tga_file

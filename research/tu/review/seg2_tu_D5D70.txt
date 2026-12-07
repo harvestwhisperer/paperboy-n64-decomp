@@ -1,8 +1,8 @@
-# src/seg2/tu_D5D70  us rom D5D70-D6330  vram 8010D990-8010DF50  4 functions
+# src/seg2/forward_motion  us rom D5D70-D6330  vram 8010D990-8010DF50  4 functions
 # rodata: 7 labels 800BB620-800BB680
-# table _vt.13ForwardMotion (tu_D5D70, 6 ptrs): begin__13ForwardMotion update__13ForwardMotionl  + elsewhere tu_D0710:4
+# table _vt.13ForwardMotion (forward_motion, 6 ptrs): begin__13ForwardMotion update__13ForwardMotionl  + elsewhere motion_state:4
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | update__13ForwardMotionl | 8010D990 | 0x494 | - | - | tbl:_vt.13ForwardMotion | - | tu_B78F0 tu_BFF50 | 6 | -; shared 1 | - | -
-no | _._13ForwardMotion | 8010DE24 | 0x24 | - | - | - | - | tu_D0710 | 1 | - | - | -
-no | __13ForwardMotion | 8010DE48 | 0x48 | - | - | tu_D5370:1 | - | tu_B78F0 tu_D0710 | 1 | - | - | -
-ro-no ro:shared _vt.13ForwardMotion da:- | begin__13ForwardMotion | 8010DE90 | 0xC0 | - | - | tbl:_vt.13ForwardMotion | - | tu_B78F0 tu_C2F00 tu_E2C0 | 0 | - | - | -
+START | update__13ForwardMotionl | 8010D990 | 0x494 | - | - | tbl:_vt.13ForwardMotion | - | world_collision game_object | 6 | -; shared 1 | - | -
+no | _._13ForwardMotion | 8010DE24 | 0x24 | - | - | - | - | motion_state | 1 | - | - | -
+no | __13ForwardMotion | 8010DE48 | 0x48 | - | - | motion_state_factory:1 | - | world_collision motion_state | 1 | - | - | -
+ro-no ro:shared _vt.13ForwardMotion da:- | begin__13ForwardMotion | 8010DE90 | 0xC0 | - | - | tbl:_vt.13ForwardMotion | - | world_collision scripted_object math | 0 | - | - | -

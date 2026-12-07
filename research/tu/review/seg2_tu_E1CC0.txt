@@ -1,17 +1,17 @@
-# src/seg2/tu_E1CC0  us rom E1CC0-E2428  vram 801198E0-8011A048  12 functions
+# src/seg2/model_effect  us rom E1CC0-E2428  vram 801198E0-8011A048  12 functions
 # rodata: 14 labels 800BC7D0-800BC880
 # data: 1 labels 80129590-801295A0
-# table _vt.11ModelEffect (tu_E1CC0, 12 ptrs): release__11ModelEffect update__11ModelEffectl draw__11ModelEffect _._11ModelEffect setup__11ModelEffectlP10GameObjectP12EffectRecord enable__11ModelEffect disable__11ModelEffect activate__11ModelEffect deactivate__11ModelEffect takeResource__11ModelEffectP12Unk_800CAA20 releaseResource__11ModelEffect  + elsewhere tu_DBDA0:1
+# table _vt.11ModelEffect (model_effect, 12 ptrs): release__11ModelEffect update__11ModelEffectl draw__11ModelEffect _._11ModelEffect setup__11ModelEffectlP10GameObjectP12EffectRecord enable__11ModelEffect disable__11ModelEffect activate__11ModelEffect deactivate__11ModelEffect takeResource__11ModelEffectP12Unk_800CAA20 releaseResource__11ModelEffect  + elsewhere visual:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | update__11ModelEffectl | 801198E0 | 0x524 | - | - | tbl:_vt.11ModelEffect | - | tu_21B40 tu_967F0 tu_E1460 tu_E2C0 tu_E47D0 | 11 | -; shared 4 | - | -
-no | draw__11ModelEffect | 80119E04 | 0xD0 | - | - | tbl:_vt.11ModelEffect | - | tu_E1460 | 0 | -; shared 3 | - | -
+START | update__11ModelEffectl | 801198E0 | 0x524 | - | - | tbl:_vt.11ModelEffect | - | gol_material game_settings effect math effect_resource_list | 11 | -; shared 4 | - | -
+no | draw__11ModelEffect | 80119E04 | 0xD0 | - | - | tbl:_vt.11ModelEffect | - | effect | 0 | -; shared 3 | - | -
 no | disable__11ModelEffect | 80119ED4 | 0x8 | - | - | tbl:_vt.11ModelEffect | - | - | 0 | - | - | -
 no | enable__11ModelEffect | 80119EDC | 0x60 | - | - | tbl:_vt.11ModelEffect | - | - | 2 | - | - | -
-no | releaseResource__11ModelEffect | 80119F3C | 0x1C | - | - | tbl:_vt.11ModelEffect | - | tu_E1460 | 0 | - | - | 6: tu_E16D0 tu_E2430 tu_E27E0 tu_E3240 tu_E4F80 tu_E50C0
-no | takeResource__11ModelEffectP12Unk_800CAA20 | 80119F58 | 0x1C | - | - | tbl:_vt.11ModelEffect | - | tu_E1460 | 0 | - | - | 4: tu_E16D0 tu_E2430 tu_E3240 tu_E4F80
-no | deactivate__11ModelEffect | 80119F74 | 0x1C | - | - | tbl:_vt.11ModelEffect | - | tu_E1460 | 0 | - | - | 6: tu_E16D0 tu_E2430 tu_E27E0 tu_E3240 tu_E4F80 tu_E50C0
-ro-no ro:shared _vt.11ModelEffect da:- | activate__11ModelEffect | 80119F90 | 0x1C | - | - | tbl:_vt.11ModelEffect | - | tu_E1460 | 0 | - | - | 6: tu_E16D0 tu_E2430 tu_E27E0 tu_E3240 tu_E4F80 tu_E50C0
-no | release__11ModelEffect | 80119FAC | 0x1C | - | - | tbl:_vt.11ModelEffect | - | tu_E1460 | 0 | - | - | 5: tu_E16D0 tu_E2430 tu_E27E0 tu_E3240 tu_E4F80
-no | setup__11ModelEffectlP10GameObjectP12EffectRecord | 80119FC8 | 0x28 | - | - | tbl:_vt.11ModelEffect | - | tu_E1460 | 0 | - | - | -
-ro-no ro:shared _vt.11ModelEffect da:- | _._11ModelEffect | 80119FF0 | 0x24 | - | - | tbl:_vt.11ModelEffect | - | tu_E1460 | 1 | - | - | -
-no | __11ModelEffect | 8011A014 | 0x34 | - | - | tu_E1810:2 | - | tu_E1460 | 1 | - | - | -
+no | releaseResource__11ModelEffect | 80119F3C | 0x1C | - | - | tbl:_vt.11ModelEffect | - | effect | 0 | - | - | 6: effect_type4 palette_cycle_effect particle_effect effect_type2 effect_type1 trail_effect
+no | takeResource__11ModelEffectP12Unk_800CAA20 | 80119F58 | 0x1C | - | - | tbl:_vt.11ModelEffect | - | effect | 0 | - | - | 4: effect_type4 palette_cycle_effect effect_type2 effect_type1
+no | deactivate__11ModelEffect | 80119F74 | 0x1C | - | - | tbl:_vt.11ModelEffect | - | effect | 0 | - | - | 6: effect_type4 palette_cycle_effect particle_effect effect_type2 effect_type1 trail_effect
+ro-no ro:shared _vt.11ModelEffect da:- | activate__11ModelEffect | 80119F90 | 0x1C | - | - | tbl:_vt.11ModelEffect | - | effect | 0 | - | - | 6: effect_type4 palette_cycle_effect particle_effect effect_type2 effect_type1 trail_effect
+no | release__11ModelEffect | 80119FAC | 0x1C | - | - | tbl:_vt.11ModelEffect | - | effect | 0 | - | - | 5: effect_type4 palette_cycle_effect particle_effect effect_type2 effect_type1
+no | setup__11ModelEffectlP10GameObjectP12EffectRecord | 80119FC8 | 0x28 | - | - | tbl:_vt.11ModelEffect | - | effect | 0 | - | - | -
+ro-no ro:shared _vt.11ModelEffect da:- | _._11ModelEffect | 80119FF0 | 0x24 | - | - | tbl:_vt.11ModelEffect | - | effect | 1 | - | - | -
+no | __11ModelEffect | 8011A014 | 0x34 | - | - | effect_master:2 | - | effect | 1 | - | - | -

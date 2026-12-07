@@ -12,7 +12,7 @@ class GolRenderDevice;
 class GolFileParser;
 
 // A named table of fonts (`.fdb`, or text), on GolRenderDevice's fontSets list; each font also has
-// a character set (a GolString). The fonts and the arrays come from the subclass. tu_17910.
+// a character set (a GolString). The fonts and the arrays come from the subclass. gol_font_table.
 class GolFontTable : public GolNameTable {
   public:
     /* 0x0C */ GolRenderDevice* device;

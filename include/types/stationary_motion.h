@@ -4,7 +4,7 @@
 #include "common.h"
 #include "types/motion_state.h"
 
-// tu_D6FC0's behaviour (kind 0x2A): stops its object; on start it also stands it upright (when
+// stationary_motion's behaviour (kind 0x2A): stops its object; on start it also stands it upright (when
 // its flags have bit 16), keeping its heading.
 class StationaryMotion : public MotionState {
   public:

@@ -1,7 +1,7 @@
 #ifndef ROUND_CLOCK_H
 #define ROUND_CLOCK_H
 
-// The event's inline members are emitted (global) in tu_97030.
+// The event's inline members are emitted (global) in round_clock.
 #pragma interface
 
 #include "common.h"
@@ -22,14 +22,14 @@ class TimedEvent {
     /* 0x14 */ TimedEvent* next;
     /* 0x18 */ ScriptedObject* arg; // the object whose script gets `kind`
 
-    // Inline, defined in tu_97030.
+    // Inline, defined in round_clock.
     TimedEvent();
     ~TimedEvent();
     void copy(TimedEvent* src);
 };
 SIZE_ASSERT(TimedEvent, 0x1C);
 
-// tu_97030: the round's clock (one instance, gRoundClock; the game session's unk28): the time
+// round_clock: the round's clock (one instance, gRoundClock; the game session's unk28): the time
 // limit and what is left of it in seconds, the elapsed time in ms (slowed to a sixth while
 // `slow` lasts), the frame rate, and a queue of timed events (`events`, kept sorted by time in
 // `active`, the unused ones in `free`).
@@ -75,7 +75,7 @@ class RoundClock {
     void warnThirtySeconds();
     void stop();
     void func_800CF644() asm("func_800CF644");
-    // The same function as tu_87F00 calls it, with an argument it ignores.
+    // The same function as game_session_clock calls it, with an argument it ignores.
     void func_800CF644(GameSession* unused) asm("func_800CF644");
     void release();
     void unqueue(TimedEvent* event);

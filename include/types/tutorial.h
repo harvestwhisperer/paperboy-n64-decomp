@@ -5,7 +5,7 @@
 
 class Player;
 
-// tu_B2220: the tutorial (one instance, gTutorial; the level state makes it for the first
+// tutorial: the tutorial (one instance, gTutorial; the level state makes it for the first
 // level of a game). Each step shows its text (gTutorialTexts[step]) on the "DUMY" object under the
 // "TBOX" box until the player does what it asks (the player's `actions` bits) or, for the
 // timed steps, until its time is up; then the box closes (`showing` 0) and after two seconds
@@ -17,7 +17,7 @@ class Tutorial {
     /* 0x08 */ Player* player;
     /* 0x0C */ s32 unkC;
     /* 0x10 */ s32 timer;   // ms
-    /* 0x14 */ s32 hidden;  // tested by the level table (tu_94AA0) on level 0
+    /* 0x14 */ s32 hidden;  // tested by the level table (level_table) on level 0
 
     Tutorial();
     ~Tutorial();

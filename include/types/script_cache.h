@@ -16,7 +16,7 @@ struct ScriptCache_Node {
 };
 SIZE_ASSERT(ScriptCache_Node, 0x18);
 
-// tu_B31D0: the script cache, a list of named nodes; its one instance is gScriptCache (made by
+// script_cache: the script cache, a list of named nodes; its one instance is gScriptCache (made by
 // the game session, GameSession::create).
 class ScriptCache {
   public:

@@ -1,43 +1,43 @@
-# src/seg2/tu_AFA30  us rom AFA30-B00D4  vram 800E7650-800E7CF4  23 functions
+# src/seg2/ui_element  us rom AFA30-B00D4  vram 800E7650-800E7CF4  23 functions
 # rodata: 7 labels 800B7540-800B77E0
-# table D_800B5968 (tu_9F5C0, 76 ptrs): func_800E7C0C playIdleAnim__9UiElement  + elsewhere tu_9F5C0:20 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
-# table _vt.13UiCommandItem (tu_9F7C0, 76 ptrs): func_800E7C0C playIdleAnim__9UiElement  + elsewhere tu_9F7C0:20 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
-# table D_800B731C (tu_AEDE0, 66 ptrs): func_800E7C0C playIdleAnim__9UiElement  + elsewhere tu_AEDE0:20 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:9
-# table _vt.9UiElement (tu_AFA30, 76 ptrs): _._9UiElement release__9UiElement advance__9UiElementl render__9UiElement reset__9UiElement func_800E7C0C playIdleAnim__9UiElement  + elsewhere tu_109C0:15 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
-# table _vt.12UiOptionItem (tu_B13E0, 76 ptrs): func_800E7C0C playIdleAnim__9UiElement  + elsewhere tu_9F7C0:14 tu_B13E0:6 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
-# table _vt.11UiModelItem (tu_B1680, 76 ptrs): func_800E7C0C playIdleAnim__9UiElement  + elsewhere tu_B1680:20 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
-# table _vt.9UiCaption (tu_B1CC0, 76 ptrs): func_800E7C0C playIdleAnim__9UiElement  + elsewhere tu_B1CC0:20 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
-# table _vt.10MenuSlider (tu_FE010, 76 ptrs): func_800E7C0C playIdleAnim__9UiElement  + elsewhere tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19 tu_FE010:20
-# table _vt.16MenuTextScroller (tu_FE470, 76 ptrs): func_800E7C0C playIdleAnim__9UiElement  + elsewhere tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19 tu_FE470:20
-# table _vt.13MenuNameEntry (tu_FE880, 76 ptrs): func_800E7C0C playIdleAnim__9UiElement  + elsewhere tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19 tu_FE880:20
-# table _vt.15SoundMenuSlider (tu_FF430, 76 ptrs): func_800E7C0C playIdleAnim__9UiElement  + elsewhere tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19 tu_FE010:7 tu_FF430:13
-# table _vt.9LevelSign (tu_FF910, 76 ptrs): func_800E7C0C playIdleAnim__9UiElement  + elsewhere tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19 tu_FF910:20
-# table _vt.12UiScrollList (tu_102110, 76 ptrs): func_800E7C0C playIdleAnim__9UiElement  + elsewhere tu_102110:20 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
-# table _vt.12UiLevelIntro (tu_103130, 76 ptrs): func_800E7C0C playIdleAnim__9UiElement  + elsewhere tu_103130:20 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
-# table _vt.13UiTitleScreen (tu_103CB0, 76 ptrs): func_800E7C0C playIdleAnim__9UiElement  + elsewhere tu_103CB0:20 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
-# table _vt.14UiRoundResults (tu_1049B0, 76 ptrs): func_800E7C0C playIdleAnim__9UiElement  + elsewhere tu_1049B0:20 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
-# table _vt.16UiVerticalSlider (tu_107570, 76 ptrs): func_800E7C0C playIdleAnim__9UiElement  + elsewhere tu_107570:11 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19 tu_FE010:9
+# table D_800B5968 (ui_background_item, 76 ptrs): func_800E7C0C playIdleAnim__9UiElement  + elsewhere ui_background_item:20 game_object:19 scripted_object:16 gol_world_entity:19
+# table _vt.13UiCommandItem (ui_command_item, 76 ptrs): func_800E7C0C playIdleAnim__9UiElement  + elsewhere ui_command_item:20 game_object:19 scripted_object:16 gol_world_entity:19
+# table D_800B731C (controller_pak_menu, 66 ptrs): func_800E7C0C playIdleAnim__9UiElement  + elsewhere controller_pak_menu:20 game_object:19 scripted_object:16 gol_world_entity:9
+# table _vt.9UiElement (ui_element, 76 ptrs): _._9UiElement release__9UiElement advance__9UiElementl render__9UiElement reset__9UiElement func_800E7C0C playIdleAnim__9UiElement  + elsewhere boot:15 game_object:19 scripted_object:16 gol_world_entity:19
+# table _vt.12UiOptionItem (ui_option_item, 76 ptrs): func_800E7C0C playIdleAnim__9UiElement  + elsewhere ui_command_item:14 ui_option_item:6 game_object:19 scripted_object:16 gol_world_entity:19
+# table _vt.11UiModelItem (ui_model_item, 76 ptrs): func_800E7C0C playIdleAnim__9UiElement  + elsewhere ui_model_item:20 game_object:19 scripted_object:16 gol_world_entity:19
+# table _vt.9UiCaption (ui_caption, 76 ptrs): func_800E7C0C playIdleAnim__9UiElement  + elsewhere ui_caption:20 game_object:19 scripted_object:16 gol_world_entity:19
+# table _vt.10MenuSlider (menu_slider, 76 ptrs): func_800E7C0C playIdleAnim__9UiElement  + elsewhere game_object:19 scripted_object:16 gol_world_entity:19 menu_slider:20
+# table _vt.16MenuTextScroller (menu_text_scroller, 76 ptrs): func_800E7C0C playIdleAnim__9UiElement  + elsewhere game_object:19 scripted_object:16 gol_world_entity:19 menu_text_scroller:20
+# table _vt.13MenuNameEntry (menu_name_entry, 76 ptrs): func_800E7C0C playIdleAnim__9UiElement  + elsewhere game_object:19 scripted_object:16 gol_world_entity:19 menu_name_entry:20
+# table _vt.15SoundMenuSlider (sound_menu_slider, 76 ptrs): func_800E7C0C playIdleAnim__9UiElement  + elsewhere game_object:19 scripted_object:16 gol_world_entity:19 menu_slider:7 sound_menu_slider:13
+# table _vt.9LevelSign (level_sign, 76 ptrs): func_800E7C0C playIdleAnim__9UiElement  + elsewhere game_object:19 scripted_object:16 gol_world_entity:19 level_sign:20
+# table _vt.12UiScrollList (ui_scroll_list, 76 ptrs): func_800E7C0C playIdleAnim__9UiElement  + elsewhere ui_scroll_list:20 game_object:19 scripted_object:16 gol_world_entity:19
+# table _vt.12UiLevelIntro (ui_level_intro, 76 ptrs): func_800E7C0C playIdleAnim__9UiElement  + elsewhere ui_level_intro:20 game_object:19 scripted_object:16 gol_world_entity:19
+# table _vt.13UiTitleScreen (ui_title_screen, 76 ptrs): func_800E7C0C playIdleAnim__9UiElement  + elsewhere ui_title_screen:20 game_object:19 scripted_object:16 gol_world_entity:19
+# table _vt.14UiRoundResults (ui_round_results, 76 ptrs): func_800E7C0C playIdleAnim__9UiElement  + elsewhere ui_round_results:20 game_object:19 scripted_object:16 gol_world_entity:19
+# table _vt.16UiVerticalSlider (ui_vertical_slider, 76 ptrs): func_800E7C0C playIdleAnim__9UiElement  + elsewhere ui_vertical_slider:11 game_object:19 scripted_object:16 gol_world_entity:19 menu_slider:9
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | getLink__9UiElementl | 800E7650 | 0xE0 | - | showAll__9UiElement hideAll__9UiElement isListItem__9UiElement | tu_102110:9 tu_A2C70:12 tu_B00E0:1 tu_B1680:1 tu_FE880:3 tu_FF910:8 | isListItem__9UiElement | libc tu_94390 | 1:  END | -; shared 2 | - | -
-ro-no ro:align da:- | drawTextLines__9UiElementPCcf | 800E7730 | 0x14C | - | - | tu_103130:1 tu_B1680:1 tu_FF910:2 | - | libc tu_DBE20 | 3 | -; shared 1 | - | -
-no | setCallerName__9UiElementPCc | 800E787C | 0x5C | - | - | tu_A2C70:1 | - | libc | 1: EB1 | - | - | -
-no | showAll__9UiElement | 800E78D8 | 0x40 | - | - | - | getLink__9UiElementl | tu_BFF50 | 0 | - | - | -
-no | hideAll__9UiElement | 800E7918 | 0x40 | - | - | - | getLink__9UiElementl | tu_BFF50 | 0 | - | - | -
-no | setStartPos__19ObjectRecord_Props4P5Vec3f | 800E7958 | 0x1C | - | - | tu_8BA90:1 | - | - | 0 | - | - | -
-no | getStartPos__19ObjectRecord_Props4P5Vec3f | 800E7974 | 0x1C | - | - | tu_A80B0:1 | - | - | 0 | - | - | -
-ro-no ro:order da:- | setHidden__18ObjectRecord_Propsl | 800E7990 | 0x8 | - | - | tu_8BA90:1 tu_B00E0:1 tu_B1CC0:1 tu_FE880:1 | - | - | 0 | - | - | -
-no | setColor__18ObjectRecord_PropsPUc | 800E7998 | 0x24 | - | - | tu_8BA90:1 | - | - | 0 | - | - | -
-no | getProps__9UiElement | 800E79BC | 0xC | - | - | tu_103130:3 tu_1049B0:1 tu_107570:4 tu_9F7C0:5 tu_9FDA0:1 tu_A2C70:1 tu_AEDE0:1 tu_B13E0:1 tu_B1680:4 tu_B1CC0:1 tu_FE470:1 tu_FF430:3 tu_FF910:3 | - | - | 0 | - | - | 4: tu_94AA0 tu_A2C70 tu_BFF50 tu_D260
-no | isListItem__9UiElement | 800E79C8 | 0x3C | - | getLink__9UiElementl | tu_A2C70:1 | getLink__9UiElementl | - | 0 | - | - | -
-no | isList__9UiElement | 800E7A04 | 0x14 | - | - | tu_A2C70:4 | - | - | 0 | - | - | -
-no | nextOption__19ObjectRecord_Props2 | 800E7A18 | 0x28 | - | - | tu_B13E0:1 tu_FE880:1 | - | - | 0 | - | - | -
-ro-no ro:order da:- | clearLinks__9UiElement | 800E7A40 | 0x20 | - | - | tu_102110:2 | - | - | 0 | - | - | -
-ro-no ro:order da:- | _._9UiElement | 800E7A60 | 0x24 | - | - | tbl:_vt.9UiElement tu_102110:1 tu_103130:1 tu_103CB0:1 tu_1049B0:1 tu_9F5C0:1 tu_9F7C0:1 tu_AEDE0:1 tu_B1680:1 tu_B1CC0:1 tu_FE010:1 tu_FE470:1 tu_FE880:1 tu_FF910:1 | - | tu_C2F00 | 1 | - | - | -
-no | __9UiElement | 800E7A84 | 0x5C | - | - | tu_102110:1 tu_103130:1 tu_103CB0:1 tu_1049B0:1 tu_9F5C0:1 tu_9F7C0:1 tu_AEDE0:1 tu_B1680:1 tu_B1CC0:1 tu_FE010:1 tu_FE470:1 tu_FE880:1 tu_FF910:1 | - | tu_C2F00 | 1 | - | - | -
-ro-no ro:shared _vt.9UiElement da:- | render__9UiElement | 800E7AE0 | 0x1C | - | - | tbl:_vt.9UiElement tu_102110:1 tu_103CB0:1 tu_9F5C0:1 tu_9F7C0:1 tu_B13E0:1 tu_B1680:1 tu_FE010:1 tu_FE880:1 tu_FF910:1 | - | tu_BFF50 | 0 | - | - | -
-no | playAnim__9UiElementl | 800E7AFC | 0x88 | - | - | tu_9FDA0:3 | - | tu_1F7F0 tu_B3770 | 0 | - | - | -
-no | playIdleAnim__9UiElement | 800E7B84 | 0x88 | - | - | tbl:D_800B5968 tbl:_vt.13UiCommandItem tbl:D_800B731C tbl:_vt.9UiElement tbl:_vt.12UiOptionItem tbl:_vt.11UiModelItem tbl:_vt.9UiCaption tbl:_vt.10MenuSlider tbl:_vt.16MenuTextScroller tbl:_vt.13MenuNameEntry tbl:_vt.15SoundMenuSlider tbl:_vt.9LevelSign tbl:_vt.12UiScrollList tbl:_vt.12UiLevelIntro tbl:_vt.13UiTitleScreen tbl:_vt.14UiRoundResults tbl:_vt.16UiVerticalSlider | - | tu_1F7F0 tu_B3770 | 0 | - | - | -
-no | func_800E7C0C | 800E7C0C | 0x88 | - | - | tbl:D_800B5968 tbl:_vt.13UiCommandItem tbl:D_800B731C tbl:_vt.9UiElement tbl:_vt.12UiOptionItem tbl:_vt.11UiModelItem tbl:_vt.9UiCaption tbl:_vt.10MenuSlider tbl:_vt.16MenuTextScroller tbl:_vt.13MenuNameEntry tbl:_vt.15SoundMenuSlider tbl:_vt.9LevelSign tbl:_vt.12UiScrollList tbl:_vt.12UiLevelIntro tbl:_vt.13UiTitleScreen tbl:_vt.14UiRoundResults tbl:_vt.16UiVerticalSlider | - | tu_1F7F0 tu_B3770 | 0 | - | - | -
-no | release__9UiElement | 800E7C94 | 0x1C | - | - | tbl:_vt.9UiElement tu_102110:1 tu_103130:1 tu_103CB0:1 tu_1049B0:1 tu_9F5C0:1 tu_9F7C0:1 tu_AEDE0:1 tu_B1680:1 tu_B1CC0:1 tu_FE010:1 tu_FE470:1 tu_FE880:1 tu_FF910:1 | - | tu_C2F00 | 0 | - | - | 11: tu_984C0 tu_BD780 tu_C2E50 tu_CA340 tu_CA5E0 tu_CA700
-ro-no ro:shared _vt.9UiElement da:- | advance__9UiElementl | 800E7CB0 | 0x1C | - | - | tbl:_vt.9UiElement | - | tu_C2F00 | 0 | - | - | 8: tu_BD780 tu_C2E50 tu_CA5E0 tu_CA700 tu_CA7B0 tu_D01A0
-no | reset__9UiElement | 800E7CCC | 0x28 | - | - | tbl:_vt.9UiElement tu_102110:1 tu_103130:1 tu_103CB0:1 tu_1049B0:1 tu_9F5C0:1 tu_9F7C0:1 tu_AEDE0:1 tu_B13E0:1 tu_B1680:1 tu_B1CC0:1 tu_FE010:1 tu_FE470:1 tu_FE880:1 tu_FF910:1 | - | tu_C2F00 | 0 | - | - | -
+START | getLink__9UiElementl | 800E7650 | 0xE0 | - | showAll__9UiElement hideAll__9UiElement isListItem__9UiElement | ui_scroll_list:9 ui_manager:12 cheat_codes:1 ui_model_item:1 menu_name_entry:3 level_sign:8 | isListItem__9UiElement | libc object_name_table | 1:  END | -; shared 2 | - | -
+ro-no ro:align da:- | drawTextLines__9UiElementPCcf | 800E7730 | 0x14C | - | - | ui_level_intro:1 ui_model_item:1 level_sign:2 | - | libc text_renderer | 3 | -; shared 1 | - | -
+no | setCallerName__9UiElementPCc | 800E787C | 0x5C | - | - | ui_manager:1 | - | libc | 1: EB1 | - | - | -
+no | showAll__9UiElement | 800E78D8 | 0x40 | - | - | - | getLink__9UiElementl | game_object | 0 | - | - | -
+no | hideAll__9UiElement | 800E7918 | 0x40 | - | - | - | getLink__9UiElementl | game_object | 0 | - | - | -
+no | setStartPos__19ObjectRecord_Props4P5Vec3f | 800E7958 | 0x1C | - | - | ldb_reader:1 | - | - | 0 | - | - | -
+no | getStartPos__19ObjectRecord_Props4P5Vec3f | 800E7974 | 0x1C | - | - | route_map:1 | - | - | 0 | - | - | -
+ro-no ro:order da:- | setHidden__18ObjectRecord_Propsl | 800E7990 | 0x8 | - | - | ldb_reader:1 cheat_codes:1 ui_caption:1 menu_name_entry:1 | - | - | 0 | - | - | -
+no | setColor__18ObjectRecord_PropsPUc | 800E7998 | 0x24 | - | - | ldb_reader:1 | - | - | 0 | - | - | -
+no | getProps__9UiElement | 800E79BC | 0xC | - | - | ui_level_intro:3 ui_round_results:1 ui_vertical_slider:4 ui_command_item:5 ui_commands:1 ui_manager:1 controller_pak_menu:1 ui_option_item:1 ui_model_item:4 ui_caption:1 menu_text_scroller:1 sound_menu_slider:3 level_sign:3 | - | - | 0 | - | - | 4: level_table ui_manager game_object game_component
+no | isListItem__9UiElement | 800E79C8 | 0x3C | - | getLink__9UiElementl | ui_manager:1 | getLink__9UiElementl | - | 0 | - | - | -
+no | isList__9UiElement | 800E7A04 | 0x14 | - | - | ui_manager:4 | - | - | 0 | - | - | -
+no | nextOption__19ObjectRecord_Props2 | 800E7A18 | 0x28 | - | - | ui_option_item:1 menu_name_entry:1 | - | - | 0 | - | - | -
+ro-no ro:order da:- | clearLinks__9UiElement | 800E7A40 | 0x20 | - | - | ui_scroll_list:2 | - | - | 0 | - | - | -
+ro-no ro:order da:- | _._9UiElement | 800E7A60 | 0x24 | - | - | tbl:_vt.9UiElement ui_scroll_list:1 ui_level_intro:1 ui_title_screen:1 ui_round_results:1 ui_background_item:1 ui_command_item:1 controller_pak_menu:1 ui_model_item:1 ui_caption:1 menu_slider:1 menu_text_scroller:1 menu_name_entry:1 level_sign:1 | - | scripted_object | 1 | - | - | -
+no | __9UiElement | 800E7A84 | 0x5C | - | - | ui_scroll_list:1 ui_level_intro:1 ui_title_screen:1 ui_round_results:1 ui_background_item:1 ui_command_item:1 controller_pak_menu:1 ui_model_item:1 ui_caption:1 menu_slider:1 menu_text_scroller:1 menu_name_entry:1 level_sign:1 | - | scripted_object | 1 | - | - | -
+ro-no ro:shared _vt.9UiElement da:- | render__9UiElement | 800E7AE0 | 0x1C | - | - | tbl:_vt.9UiElement ui_scroll_list:1 ui_title_screen:1 ui_background_item:1 ui_command_item:1 ui_option_item:1 ui_model_item:1 menu_slider:1 menu_name_entry:1 level_sign:1 | - | game_object | 0 | - | - | -
+no | playAnim__9UiElementl | 800E7AFC | 0x88 | - | - | ui_commands:3 | - | gol_animated_entity token_list | 0 | - | - | -
+no | playIdleAnim__9UiElement | 800E7B84 | 0x88 | - | - | tbl:D_800B5968 tbl:_vt.13UiCommandItem tbl:D_800B731C tbl:_vt.9UiElement tbl:_vt.12UiOptionItem tbl:_vt.11UiModelItem tbl:_vt.9UiCaption tbl:_vt.10MenuSlider tbl:_vt.16MenuTextScroller tbl:_vt.13MenuNameEntry tbl:_vt.15SoundMenuSlider tbl:_vt.9LevelSign tbl:_vt.12UiScrollList tbl:_vt.12UiLevelIntro tbl:_vt.13UiTitleScreen tbl:_vt.14UiRoundResults tbl:_vt.16UiVerticalSlider | - | gol_animated_entity token_list | 0 | - | - | -
+no | func_800E7C0C | 800E7C0C | 0x88 | - | - | tbl:D_800B5968 tbl:_vt.13UiCommandItem tbl:D_800B731C tbl:_vt.9UiElement tbl:_vt.12UiOptionItem tbl:_vt.11UiModelItem tbl:_vt.9UiCaption tbl:_vt.10MenuSlider tbl:_vt.16MenuTextScroller tbl:_vt.13MenuNameEntry tbl:_vt.15SoundMenuSlider tbl:_vt.9LevelSign tbl:_vt.12UiScrollList tbl:_vt.12UiLevelIntro tbl:_vt.13UiTitleScreen tbl:_vt.14UiRoundResults tbl:_vt.16UiVerticalSlider | - | gol_animated_entity token_list | 0 | - | - | -
+no | release__9UiElement | 800E7C94 | 0x1C | - | - | tbl:_vt.9UiElement ui_scroll_list:1 ui_level_intro:1 ui_title_screen:1 ui_round_results:1 ui_background_item:1 ui_command_item:1 controller_pak_menu:1 ui_model_item:1 ui_caption:1 menu_slider:1 menu_text_scroller:1 menu_name_entry:1 level_sign:1 | - | scripted_object | 0 | - | - | 11: camera_driver billboard_object tu_C2E50 pulsing_object tu_CA5E0 tu_CA700
+ro-no ro:shared _vt.9UiElement da:- | advance__9UiElementl | 800E7CB0 | 0x1C | - | - | tbl:_vt.9UiElement | - | scripted_object | 0 | - | - | 8: billboard_object tu_C2E50 tu_CA5E0 tu_CA700 tu_CA7B0 tu_D01A0
+no | reset__9UiElement | 800E7CCC | 0x28 | - | - | tbl:_vt.9UiElement ui_scroll_list:1 ui_level_intro:1 ui_title_screen:1 ui_round_results:1 ui_background_item:1 ui_command_item:1 controller_pak_menu:1 ui_option_item:1 ui_model_item:1 ui_caption:1 menu_slider:1 menu_text_scroller:1 menu_name_entry:1 level_sign:1 | - | scripted_object | 0 | - | - | -

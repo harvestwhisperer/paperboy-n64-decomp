@@ -18,11 +18,11 @@ struct EffectRecordVec3 {
     }
 };
 
-// The Master.EDB records (tu_E33D0..tu_E4710) derive from EffectRecord: unk4 is set when an
+// The Master.EDB records (effect_type4_record..trail_effect_record) derive from EffectRecord: unk4 is set when an
 // effect is made from the record, unk8/unkC/unk10 hold what its type loads (EffectDatabase),
 // the 8-character name is at 0x14 (EffectRecord::unk14) and the type word at 0x1C.
 
-// tu_E33D0: a record of type 0x40000 (effect EffectType4).
+// effect_type4_record: a record of type 0x40000 (effect EffectType4).
 struct EffectType4Record : EffectRecord {
     /* 0x20 */ char unk20[8];
     /* 0x28 */ EffectRecordVec3 unk28;

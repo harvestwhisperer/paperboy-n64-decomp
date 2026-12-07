@@ -1,22 +1,22 @@
-# src/seg2/tu_E27E0  us rom E27E0-E3238  vram 8011A400-8011AE58  18 functions
+# src/seg2/particle_effect  us rom E27E0-E3238  vram 8011A400-8011AE58  18 functions
 # rodata: 3 labels 800BC8F0-800BC960
-# table _vt.14ParticleEffect (tu_E27E0, 12 ptrs): release__14ParticleEffect update__14ParticleEffectl draw__14ParticleEffect _._14ParticleEffect setup__14ParticleEffectlP10GameObjectP12EffectRecord enable__14ParticleEffect disable__14ParticleEffect activate__14ParticleEffect deactivate__14ParticleEffect takeResource__14ParticleEffectP12Unk_800CAA20 releaseResource__14ParticleEffect  + elsewhere tu_DBDA0:1
+# table _vt.14ParticleEffect (particle_effect, 12 ptrs): release__14ParticleEffect update__14ParticleEffectl draw__14ParticleEffect _._14ParticleEffect setup__14ParticleEffectlP10GameObjectP12EffectRecord enable__14ParticleEffect disable__14ParticleEffect activate__14ParticleEffect deactivate__14ParticleEffect takeResource__14ParticleEffectP12Unk_800CAA20 releaseResource__14ParticleEffect  + elsewhere visual:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | update__14ParticleEffectl | 8011A400 | 0x180 | - | - | tbl:_vt.14ParticleEffect | emit__14ParticleEffectlP5Vec3fl | tu_E47D0 tu_EB720 | 0 | -; shared 1 | - | -
-ro-no ro:shared _vt.14ParticleEffect da:- | emitText__14ParticleEffectPCcl | 8011A580 | 0x1E0 | - | - | tu_C2F00:1 tu_CA860:2 tu_D1840:1 | emit__14ParticleEffectlP5Vec3fl | string tu_DBE20 tu_E2C0 | 1 | -; shared 2 | - | -
-ro-no ro:shared _vt.14ParticleEffect da:- | emit__14ParticleEffectlP5Vec3fl | 8011A760 | 0x478 | - | update__14ParticleEffectl emitText__14ParticleEffectPCcl | tu_B4920:1 tu_C2F00:1 tu_CA860:5 tu_D1840:1 tu_D5660:1 tu_D69F0:1 tu_D9020:1 | - | tu_DBE20 tu_EB720 | 1 | -; shared 3 | - | -
-no | releaseResource__14ParticleEffect | 8011ABD8 | 0x1C | - | - | tbl:_vt.14ParticleEffect | - | tu_E1460 | 0 | - | - | 6: tu_E16D0 tu_E1CC0 tu_E2430 tu_E3240 tu_E4F80 tu_E50C0
-no | takeResource__14ParticleEffectP12Unk_800CAA20 | 8011ABF4 | 0x88 | - | - | tbl:_vt.14ParticleEffect | - | tu_E1460 tu_EB720 | 0 | - | - | -
-no | deactivate__14ParticleEffect | 8011AC7C | 0x1C | - | - | tbl:_vt.14ParticleEffect | - | tu_E1460 | 0 | - | - | 6: tu_E16D0 tu_E1CC0 tu_E2430 tu_E3240 tu_E4F80 tu_E50C0
-no | activate__14ParticleEffect | 8011AC98 | 0x1C | - | - | tbl:_vt.14ParticleEffect | - | tu_E1460 | 0 | - | - | 6: tu_E16D0 tu_E1CC0 tu_E2430 tu_E3240 tu_E4F80 tu_E50C0
-no | draw__14ParticleEffect | 8011ACB4 | 0x58 | - | - | tbl:_vt.14ParticleEffect | - | tu_E1460 tu_EB720 | 0 | -; shared 1 | - | -
-no | release__14ParticleEffect | 8011AD0C | 0x1C | - | - | tbl:_vt.14ParticleEffect | - | tu_E1460 | 0 | - | - | 5: tu_E16D0 tu_E1CC0 tu_E2430 tu_E3240 tu_E4F80
-no | setup__14ParticleEffectlP10GameObjectP12EffectRecord | 8011AD28 | 0x94 | - | - | tbl:_vt.14ParticleEffect | - | tu_E1460 | 0 | - | - | -
-no | _._14ParticleEffect | 8011ADBC | 0x24 | - | - | tbl:_vt.14ParticleEffect | - | tu_E1460 | 1 | - | - | -
-ro-no ro:shared _vt.14ParticleEffect da:- | __14ParticleEffect | 8011ADE0 | 0x3C | - | - | tu_E1810:2 | - | tu_E1460 | 1 | - | - | -
+START | update__14ParticleEffectl | 8011A400 | 0x180 | - | - | tbl:_vt.14ParticleEffect | emit__14ParticleEffectlP5Vec3fl | effect_resource_list particle_system | 0 | -; shared 1 | - | -
+ro-no ro:shared _vt.14ParticleEffect da:- | emitText__14ParticleEffectPCcl | 8011A580 | 0x1E0 | - | - | scripted_object:1 player:2 driving_motion:1 | emit__14ParticleEffectlP5Vec3fl | string text_renderer math | 1 | -; shared 2 | - | -
+ro-no ro:shared _vt.14ParticleEffect da:- | emit__14ParticleEffectlP5Vec3fl | 8011A760 | 0x478 | - | update__14ParticleEffectl emitText__14ParticleEffectPCcl | collision_grid:1 scripted_object:1 player:5 driving_motion:1 falling_motion:1 slide_motion:1 homing_motion:1 | - | text_renderer particle_system | 1 | -; shared 3 | - | -
+no | releaseResource__14ParticleEffect | 8011ABD8 | 0x1C | - | - | tbl:_vt.14ParticleEffect | - | effect | 0 | - | - | 6: effect_type4 model_effect palette_cycle_effect effect_type2 effect_type1 trail_effect
+no | takeResource__14ParticleEffectP12Unk_800CAA20 | 8011ABF4 | 0x88 | - | - | tbl:_vt.14ParticleEffect | - | effect particle_system | 0 | - | - | -
+no | deactivate__14ParticleEffect | 8011AC7C | 0x1C | - | - | tbl:_vt.14ParticleEffect | - | effect | 0 | - | - | 6: effect_type4 model_effect palette_cycle_effect effect_type2 effect_type1 trail_effect
+no | activate__14ParticleEffect | 8011AC98 | 0x1C | - | - | tbl:_vt.14ParticleEffect | - | effect | 0 | - | - | 6: effect_type4 model_effect palette_cycle_effect effect_type2 effect_type1 trail_effect
+no | draw__14ParticleEffect | 8011ACB4 | 0x58 | - | - | tbl:_vt.14ParticleEffect | - | effect particle_system | 0 | -; shared 1 | - | -
+no | release__14ParticleEffect | 8011AD0C | 0x1C | - | - | tbl:_vt.14ParticleEffect | - | effect | 0 | - | - | 5: effect_type4 model_effect palette_cycle_effect effect_type2 effect_type1
+no | setup__14ParticleEffectlP10GameObjectP12EffectRecord | 8011AD28 | 0x94 | - | - | tbl:_vt.14ParticleEffect | - | effect | 0 | - | - | -
+no | _._14ParticleEffect | 8011ADBC | 0x24 | - | - | tbl:_vt.14ParticleEffect | - | effect | 1 | - | - | -
+ro-no ro:shared _vt.14ParticleEffect da:- | __14ParticleEffect | 8011ADE0 | 0x3C | - | - | effect_master:2 | - | effect | 1 | - | - | -
 no | disable__14ParticleEffect | 8011AE1C | 0x8 | - | - | tbl:_vt.14ParticleEffect | - | - | 0 | - | - | -
 no | enable__14ParticleEffect | 8011AE24 | 0xC | - | - | tbl:_vt.14ParticleEffect | - | - | 0 | - | - | -
 open ro:- da:- | getHeight__14ParticleEffect | 8011AE30 | 0xC | - | - | - | - | - | 0 | - | - | -
-no | getWidth__14ParticleEffect | 8011AE3C | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_146D0
+no | getWidth__14ParticleEffect | 8011AE3C | 0xC | - | - | - | - | - | 0 | - | - | 1: gol_camera_base
 no | setHeight__14ParticleEffectf | 8011AE48 | 0x8 | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | setWidth__14ParticleEffectf | 8011AE50 | 0x8 | - | - | - | - | - | 0 | - | - | -

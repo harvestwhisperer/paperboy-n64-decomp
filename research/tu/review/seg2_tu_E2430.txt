@@ -1,17 +1,17 @@
-# src/seg2/tu_E2430  us rom E2430-E27D8  vram 8011A050-8011A3F8  13 functions
+# src/seg2/palette_cycle_effect  us rom E2430-E27D8  vram 8011A050-8011A3F8  13 functions
 # rodata: 1 labels 800BC880-800BC8F0
-# table _vt.18PaletteCycleEffect (tu_E2430, 12 ptrs): release__18PaletteCycleEffect update__18PaletteCycleEffectl draw__18PaletteCycleEffect _._18PaletteCycleEffect setup__18PaletteCycleEffectlP10GameObjectP12EffectRecord enable__18PaletteCycleEffect disable__18PaletteCycleEffect activate__18PaletteCycleEffect deactivate__18PaletteCycleEffect takeResource__18PaletteCycleEffectP12Unk_800CAA20 releaseResource__18PaletteCycleEffect  + elsewhere tu_DBDA0:1
+# table _vt.18PaletteCycleEffect (palette_cycle_effect, 12 ptrs): release__18PaletteCycleEffect update__18PaletteCycleEffectl draw__18PaletteCycleEffect _._18PaletteCycleEffect setup__18PaletteCycleEffectlP10GameObjectP12EffectRecord enable__18PaletteCycleEffect disable__18PaletteCycleEffect activate__18PaletteCycleEffect deactivate__18PaletteCycleEffect takeResource__18PaletteCycleEffectP12Unk_800CAA20 releaseResource__18PaletteCycleEffect  + elsewhere visual:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | cycle__18PaletteCycleEffect | 8011A050 | 0x134 | - | update__18PaletteCycleEffectl | - | - | - | 0 | - | - | -
-no | releaseResource__18PaletteCycleEffect | 8011A184 | 0x1C | - | - | tbl:_vt.18PaletteCycleEffect | - | tu_E1460 | 0 | - | - | 6: tu_E16D0 tu_E1CC0 tu_E27E0 tu_E3240 tu_E4F80 tu_E50C0
-ro-no ro:shared _vt.18PaletteCycleEffect da:- | takeResource__18PaletteCycleEffectP12Unk_800CAA20 | 8011A1A0 | 0x1C | - | - | tbl:_vt.18PaletteCycleEffect | - | tu_E1460 | 0 | - | - | 4: tu_E16D0 tu_E1CC0 tu_E3240 tu_E4F80
-no | deactivate__18PaletteCycleEffect | 8011A1BC | 0x1C | - | - | tbl:_vt.18PaletteCycleEffect | - | tu_E1460 | 0 | - | - | 6: tu_E16D0 tu_E1CC0 tu_E27E0 tu_E3240 tu_E4F80 tu_E50C0
-no | activate__18PaletteCycleEffect | 8011A1D8 | 0x1C | - | - | tbl:_vt.18PaletteCycleEffect | - | tu_E1460 | 0 | - | - | 6: tu_E16D0 tu_E1CC0 tu_E27E0 tu_E3240 tu_E4F80 tu_E50C0
-no | draw__18PaletteCycleEffect | 8011A1F4 | 0x20 | - | - | tbl:_vt.18PaletteCycleEffect | - | tu_E1460 | 0 | - | - | 3: tu_E16D0 tu_E3240 tu_E4F80
+no | releaseResource__18PaletteCycleEffect | 8011A184 | 0x1C | - | - | tbl:_vt.18PaletteCycleEffect | - | effect | 0 | - | - | 6: effect_type4 model_effect particle_effect effect_type2 effect_type1 trail_effect
+ro-no ro:shared _vt.18PaletteCycleEffect da:- | takeResource__18PaletteCycleEffectP12Unk_800CAA20 | 8011A1A0 | 0x1C | - | - | tbl:_vt.18PaletteCycleEffect | - | effect | 0 | - | - | 4: effect_type4 model_effect effect_type2 effect_type1
+no | deactivate__18PaletteCycleEffect | 8011A1BC | 0x1C | - | - | tbl:_vt.18PaletteCycleEffect | - | effect | 0 | - | - | 6: effect_type4 model_effect particle_effect effect_type2 effect_type1 trail_effect
+no | activate__18PaletteCycleEffect | 8011A1D8 | 0x1C | - | - | tbl:_vt.18PaletteCycleEffect | - | effect | 0 | - | - | 6: effect_type4 model_effect particle_effect effect_type2 effect_type1 trail_effect
+no | draw__18PaletteCycleEffect | 8011A1F4 | 0x20 | - | - | tbl:_vt.18PaletteCycleEffect | - | effect | 0 | - | - | 3: effect_type4 effect_type2 effect_type1
 no | update__18PaletteCycleEffectl | 8011A214 | 0xAC | - | - | tbl:_vt.18PaletteCycleEffect | cycle__18PaletteCycleEffect | - | 0 | - | - | -
-ro-no ro:shared _vt.18PaletteCycleEffect da:- | release__18PaletteCycleEffect | 8011A2C0 | 0x1C | - | - | tbl:_vt.18PaletteCycleEffect | - | tu_E1460 | 0 | - | - | 5: tu_E16D0 tu_E1CC0 tu_E27E0 tu_E3240 tu_E4F80
-no | setup__18PaletteCycleEffectlP10GameObjectP12EffectRecord | 8011A2DC | 0xA4 | - | - | tbl:_vt.18PaletteCycleEffect | - | tu_E1460 | 0 | - | - | -
-ro-no ro:shared _vt.18PaletteCycleEffect da:- | _._18PaletteCycleEffect | 8011A380 | 0x24 | - | - | tbl:_vt.18PaletteCycleEffect | - | tu_E1460 | 1 | - | - | -
-no | __18PaletteCycleEffect | 8011A3A4 | 0x40 | - | - | tu_E1810:2 | - | tu_E1460 | 1 | - | - | -
+ro-no ro:shared _vt.18PaletteCycleEffect da:- | release__18PaletteCycleEffect | 8011A2C0 | 0x1C | - | - | tbl:_vt.18PaletteCycleEffect | - | effect | 0 | - | - | 5: effect_type4 model_effect particle_effect effect_type2 effect_type1
+no | setup__18PaletteCycleEffectlP10GameObjectP12EffectRecord | 8011A2DC | 0xA4 | - | - | tbl:_vt.18PaletteCycleEffect | - | effect | 0 | - | - | -
+ro-no ro:shared _vt.18PaletteCycleEffect da:- | _._18PaletteCycleEffect | 8011A380 | 0x24 | - | - | tbl:_vt.18PaletteCycleEffect | - | effect | 1 | - | - | -
+no | __18PaletteCycleEffect | 8011A3A4 | 0x40 | - | - | effect_master:2 | - | effect | 1 | - | - | -
 no | disable__18PaletteCycleEffect | 8011A3E4 | 0x8 | - | - | tbl:_vt.18PaletteCycleEffect | - | - | 0 | - | - | -
 no | enable__18PaletteCycleEffect | 8011A3EC | 0xC | - | - | tbl:_vt.18PaletteCycleEffect | - | - | 0 | - | - | -

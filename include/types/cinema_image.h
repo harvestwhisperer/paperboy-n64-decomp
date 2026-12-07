@@ -1,7 +1,7 @@
 #ifndef CINEMA_IMAGE_H
 #define CINEMA_IMAGE_H
 
-// The vtable stays asm (INCLUDE_RODATA in tu_F9800) while the constructor and destructor wait
+// The vtable stays asm (INCLUDE_RODATA in cinema_screen_element) while the constructor and destructor wait
 // for their names: this keeps the compiler from emitting it.
 #pragma interface
 
@@ -10,7 +10,7 @@
 
 class TiledSurface;
 
-// The image scene element (tu_F9800, vtable D_80129B60, ": Unable to find image"): draws the
+// The image scene element (cinema_screen_element, vtable D_80129B60, ": Unable to find image"): draws the
 // device's tiled texture `imageName`.
 class CinemaImage : public CinemaScreenElement {
   public:

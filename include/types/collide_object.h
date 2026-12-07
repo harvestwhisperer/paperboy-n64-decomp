@@ -4,8 +4,8 @@
 #include "common.h"
 #include "types/scripted_object.h"
 
-// tu_D04A0's subclass of ScriptedObject carrying a second world object (`carried`, made by
-// tu_BA380's makeCollideObject): it moves and turns with this one and is handed back to the
+// collide_object's subclass of ScriptedObject carrying a second world object (`carried`, made by
+// game_object_manager's makeCollideObject): it moves and turns with this one and is handed back to the
 // factory on release.
 class CollideObject : public ScriptedObject {
   public:

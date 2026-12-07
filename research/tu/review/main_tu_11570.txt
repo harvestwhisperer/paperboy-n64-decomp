@@ -1,8 +1,8 @@
-# src/main/tu_11570  us rom 11570-11890  vram 80010970-80010C90  32 functions
+# src/main/gol_common_draw_state  us rom 11570-11890  vram 80010970-80010C90  32 functions
 # rodata: 1 labels 80000DA0-80000EB0
-# table _vt.18GolCommonDrawState (tu_11570, 33 ptrs): _._18GolCommonDrawState resetMode__18GolCommonDrawStatellll close__18GolCommonDrawState suspend__18GolCommonDrawState setMode__18GolCommonDrawStatellll func_80010A00 func_80010A08 func_800109F8 func_800109F0 func_800109E8 func_800109E0 func_800109D8 func_800109D0 func_800109C8 func_800109C0 func_800109B8 func_800109B0 func_800109A8 func_800109A0 func_80010988 func_80010970 func_80010980 func_80010998 func_80010990 func_80010978 func_80010C6C func_80010C64 func_80010C5C  + elsewhere tu_109C0:2 tu_17440:3
-# table _vt.12GolNameTable (tu_25690, 4 ptrs): func_80010C6C  + elsewhere tu_25690:3
-# table _vt.12N64DrawState (tu_2A500, 33 ptrs): resetMode__18GolCommonDrawStatellll close__18GolCommonDrawState suspend__18GolCommonDrawState setMode__18GolCommonDrawStatellll func_80010A00 func_80010A08 func_800109F8 func_800109F0 func_800109E8 func_800109E0 func_800109D8 func_800109D0 func_800109C8 func_800109C0 func_800109B8 func_800109B0 func_800109A8 func_800109A0 func_80010988 func_80010970 func_80010980 func_80010998 func_80010990 func_80010978 func_80010C6C func_80010C64 func_80010C5C  + elsewhere tu_17440:1 tu_2A500:5
+# table _vt.18GolCommonDrawState (gol_common_draw_state, 33 ptrs): _._18GolCommonDrawState resetMode__18GolCommonDrawStatellll close__18GolCommonDrawState suspend__18GolCommonDrawState setMode__18GolCommonDrawStatellll func_80010A00 func_80010A08 func_800109F8 func_800109F0 func_800109E8 func_800109E0 func_800109D8 func_800109D0 func_800109C8 func_800109C0 func_800109B8 func_800109B0 func_800109A8 func_800109A0 func_80010988 func_80010970 func_80010980 func_80010998 func_80010990 func_80010978 func_80010C6C func_80010C64 func_80010C5C  + elsewhere boot:2 gol_draw_state:3
+# table _vt.12GolNameTable (gol_name_table, 4 ptrs): func_80010C6C  + elsewhere gol_name_table:3
+# table _vt.12N64DrawState (n64_draw_state, 33 ptrs): resetMode__18GolCommonDrawStatellll close__18GolCommonDrawState suspend__18GolCommonDrawState setMode__18GolCommonDrawStatellll func_80010A00 func_80010A08 func_800109F8 func_800109F0 func_800109E8 func_800109E0 func_800109D8 func_800109D0 func_800109C8 func_800109C0 func_800109B8 func_800109B0 func_800109A8 func_800109A0 func_80010988 func_80010970 func_80010980 func_80010998 func_80010990 func_80010978 func_80010C6C func_80010C64 func_80010C5C  + elsewhere gol_draw_state:1 n64_draw_state:5
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | func_80010970 | 80010970 | 0x8 | - | - | tbl:_vt.18GolCommonDrawState tbl:_vt.12N64DrawState | - | - | 0 | - | - | -
 no | func_80010978 | 80010978 | 0x8 | - | - | tbl:_vt.18GolCommonDrawState tbl:_vt.12N64DrawState | - | - | 0 | - | - | -
@@ -24,15 +24,15 @@ open ro:- da:- | func_800109F0 | 800109F0 | 0x8 | - | - | tbl:_vt.18GolCommonDra
 no | func_800109F8 | 800109F8 | 0x8 | - | - | tbl:_vt.18GolCommonDrawState tbl:_vt.12N64DrawState | - | - | 0 | - | - | -
 open ro:- da:- | func_80010A00 | 80010A00 | 0x8 | - | - | tbl:_vt.18GolCommonDrawState tbl:_vt.12N64DrawState | - | - | 0 | - | - | -
 no | func_80010A08 | 80010A08 | 0x8 | - | - | tbl:_vt.18GolCommonDrawState tbl:_vt.12N64DrawState | - | - | 0 | - | - | -
-open ro:- da:- | removeDevice__18GolCommonDrawStateP15GolRenderDevice | 80010A10 | 0x5C | - | - | tu_EDB10:1 | - | - | 0 | - | - | -
-no | addDevice__18GolCommonDrawStateP15GolRenderDevice | 80010A6C | 0x10 | - | - | tu_318E0:1 tu_EDB10:1 | - | - | 0 | - | - | -
-no | setMode__18GolCommonDrawStatellll | 80010A7C | 0x88 | - | - | tbl:_vt.18GolCommonDrawState tbl:_vt.12N64DrawState | - | tu_17440 | 0 | - | - | -
-no | suspend__18GolCommonDrawState | 80010B04 | 0x5C | - | - | tbl:_vt.18GolCommonDrawState tbl:_vt.12N64DrawState | - | tu_17440 | 0 | - | - | -
-open ro:- da:- | close__18GolCommonDrawState | 80010B60 | 0x60 | - | - | tbl:_vt.18GolCommonDrawState tbl:_vt.12N64DrawState tu_2A500:1 | - | tu_17440 | 0 | - | - | -
-open ro:- da:- | resetMode__18GolCommonDrawStatellll | 80010BC0 | 0x54 | - | - | tbl:_vt.18GolCommonDrawState tbl:_vt.12N64DrawState | - | tu_17440 | 0 | - | - | -
-no | __18GolCommonDrawState | 80010C14 | 0x3C | - | - | tu_2A500:1 | - | tu_17440 | 1 | - | - | -
-ro-no ro:shared _vt.18GolCommonDrawState da:- | getCurrentDevice__18GolCommonDrawState | 80010C50 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_18120 tu_23450 tu_3DE40 tu_94AA0 tu_E1460
+open ro:- da:- | removeDevice__18GolCommonDrawStateP15GolRenderDevice | 80010A10 | 0x5C | - | - | gol_surface_device:1 | - | - | 0 | - | - | -
+no | addDevice__18GolCommonDrawStateP15GolRenderDevice | 80010A6C | 0x10 | - | - | n64_render_context:1 gol_surface_device:1 | - | - | 0 | - | - | -
+no | setMode__18GolCommonDrawStatellll | 80010A7C | 0x88 | - | - | tbl:_vt.18GolCommonDrawState tbl:_vt.12N64DrawState | - | gol_draw_state | 0 | - | - | -
+no | suspend__18GolCommonDrawState | 80010B04 | 0x5C | - | - | tbl:_vt.18GolCommonDrawState tbl:_vt.12N64DrawState | - | gol_draw_state | 0 | - | - | -
+open ro:- da:- | close__18GolCommonDrawState | 80010B60 | 0x60 | - | - | tbl:_vt.18GolCommonDrawState tbl:_vt.12N64DrawState n64_draw_state:1 | - | gol_draw_state | 0 | - | - | -
+open ro:- da:- | resetMode__18GolCommonDrawStatellll | 80010BC0 | 0x54 | - | - | tbl:_vt.18GolCommonDrawState tbl:_vt.12N64DrawState | - | gol_draw_state | 0 | - | - | -
+no | __18GolCommonDrawState | 80010C14 | 0x3C | - | - | n64_draw_state:1 | - | gol_draw_state | 1 | - | - | -
+ro-no ro:shared _vt.18GolCommonDrawState da:- | getCurrentDevice__18GolCommonDrawState | 80010C50 | 0xC | - | - | - | - | - | 0 | - | - | 5: gol_font_base gol_model_base mus_audio_driver level_table effect
 no | func_80010C5C | 80010C5C | 0x8 | - | - | tbl:_vt.18GolCommonDrawState tbl:_vt.12N64DrawState | - | - | 0 | - | - | -
 no | func_80010C64 | 80010C64 | 0x8 | - | - | tbl:_vt.18GolCommonDrawState tbl:_vt.12N64DrawState | - | - | 0 | - | - | -
 no | func_80010C6C | 80010C6C | 0x8 | - | - | tbl:_vt.18GolCommonDrawState tbl:_vt.12GolNameTable tbl:_vt.12N64DrawState | - | - | 0 | - | - | -
-no | _._18GolCommonDrawState | 80010C74 | 0x1C | - | - | tbl:_vt.18GolCommonDrawState | - | tu_17440 | 0 | - | - | -
+no | _._18GolCommonDrawState | 80010C74 | 0x1C | - | - | tbl:_vt.18GolCommonDrawState | - | gol_draw_state | 0 | - | - | -

@@ -1,13 +1,13 @@
 #ifndef EFFECT_TYPE1_H
 #define EFFECT_TYPE1_H
 
-// The vtable stays asm (INCLUDE_RODATA in tu_E4F80) until its rename.
+// The vtable stays asm (INCLUDE_RODATA in effect_type1) until its rename.
 #pragma interface
 
 #include "common.h"
 #include "types/effect.h"
 
-// tu_E4F80: the effect for Master.EDB records of type 0x10000 (EffectMaster::create).
+// effect_type1: the effect for Master.EDB records of type 0x10000 (EffectMaster::create).
 // Every slot it overrides only calls the base's.
 class EffectType1 : public Effect {
   public:

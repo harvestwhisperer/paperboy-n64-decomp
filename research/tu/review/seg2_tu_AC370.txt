@@ -1,10 +1,10 @@
-# src/seg2/tu_AC370  us rom AC370-AC438  vram 800E3F90-800E4058  6 functions
+# src/seg2/screen_table  us rom AC370-AC438  vram 800E3F90-800E4058  6 functions
 # rodata: 1 labels 800B6DA0-800B6F50
 # data: 2 labels 80128480-80128490
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | release__11ScreenTable | 800E3F90 | 0x8 | - | - | tu_89D80:1 | - | - | 0 | - | - | -
-no | init__11ScreenTable | 800E3F98 | 0x8 | - | - | tu_89D80:1 | - | - | 0 | - | - | -
+START | release__11ScreenTable | 800E3F90 | 0x8 | - | - | front_end_state:1 | - | - | 0 | - | - | -
+no | init__11ScreenTable | 800E3F98 | 0x8 | - | - | front_end_state:1 | - | - | 0 | - | - | -
 open ro:- da:- | countScreens__11ScreenTable | 800E3FA0 | 0x34 | - | - | - | - | - | 0 | gScreenEntries | - | -
-no | getScreenName__11ScreenTablel | 800E3FD4 | 0x44 | - | - | tu_A2C70:1 | - | - | 0 | gScreenEntries | - | -
-no | _._11ScreenTable | 800E4018 | 0x2C | - | - | tu_89D80:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
-no | __11ScreenTable | 800E4044 | 0x14 | - | - | tu_89D80:1 | - | - | 0 | -; shared 1 | - | -
+no | getScreenName__11ScreenTablel | 800E3FD4 | 0x44 | - | - | ui_manager:1 | - | - | 0 | gScreenEntries | - | -
+no | _._11ScreenTable | 800E4018 | 0x2C | - | - | front_end_state:1 | - | heap_pool_global | 0 | -; shared 1 | - | -
+no | __11ScreenTable | 800E4044 | 0x14 | - | - | front_end_state:1 | - | - | 0 | -; shared 1 | - | -

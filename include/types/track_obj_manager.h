@@ -1,7 +1,7 @@
 #ifndef TRACK_OBJ_MANAGER_H
 #define TRACK_OBJ_MANAGER_H
 
-// The vtable stays asm (INCLUDE_RODATA in tu_90C10, before the last functions' literals): this
+// The vtable stays asm (INCLUDE_RODATA in track_obj_manager, before the last functions' literals): this
 // keeps the compiler from emitting it.
 #pragma interface
 

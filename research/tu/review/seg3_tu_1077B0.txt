@@ -1,24 +1,24 @@
-# src/seg3/tu_1077B0  us rom 1077B0-108204  vram 8013F480-8013FED4  19 functions
+# src/seg3/movie_model_event  us rom 1077B0-108204  vram 8013F480-8013FED4  19 functions
 # rodata: 8 labels 8012C7A0-8012C870
 # data: 1 labels 80148320-80148330
-# table _vt.15MovieModelEvent (tu_1077B0, 6 ptrs): _._15MovieModelEvent update__15MovieModelEventl draw__15MovieModelEventP15GolRenderDevice drawTranslucent__15MovieModelEventP15GolRenderDevice begin__15MovieModelEventP5MovieP13MovieListener stop__15MovieModelEventP5MovieP13MovieListener
+# table _vt.15MovieModelEvent (movie_model_event, 6 ptrs): _._15MovieModelEvent update__15MovieModelEventl draw__15MovieModelEventP15GolRenderDevice drawTranslucent__15MovieModelEventP15GolRenderDevice begin__15MovieModelEventP5MovieP13MovieListener stop__15MovieModelEventP5MovieP13MovieListener
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | read__15MovieModelEventP11GolMovieSetP13GolFileParser | 8013F480 | 0x32C | - | - | tu_108B60:1 | - | _op_vnew libc tu_46B40 tu_4BF70 | 2 | gMovieModelEventHeapId | - | -
-no | findModel__15MovieModelEvent | 8013F7AC | 0x1EC | - | - | tu_108B60:1 | - | libc tu_10A650 | 4: : Unable to find model || : Unable to find jointed model || : Unable to find bsp model ||  | - | - | -
-no | begin__15MovieModelEventP5MovieP13MovieListener | 8013F998 | 0x198 | - | - | tbl:_vt.15MovieModelEvent | - | tu_108960 tu_110160 tu_1F7F0 | 0 | - | - | -
-ro-no ro:shared _vt.15MovieModelEvent da:shared gMovieModelEventHeapId | stop__15MovieModelEventP5MovieP13MovieListener | 8013FB30 | 0xA0 | - | - | tbl:_vt.15MovieModelEvent | - | tu_108960 | 0 | - | - | -
+START | read__15MovieModelEventP11GolMovieSetP13GolFileParser | 8013F480 | 0x32C | - | - | movie:1 | - | _op_vnew libc gol_file_parser heap_pool_global | 2 | gMovieModelEventHeapId | - | -
+no | findModel__15MovieModelEvent | 8013F7AC | 0x1EC | - | - | movie:1 | - | libc movie_set | 4: : Unable to find model || : Unable to find jointed model || : Unable to find bsp model ||  | - | - | -
+no | begin__15MovieModelEventP5MovieP13MovieListener | 8013F998 | 0x198 | - | - | tbl:_vt.15MovieModelEvent | - | movie_event material_anim_track gol_animated_entity | 0 | - | - | -
+ro-no ro:shared _vt.15MovieModelEvent da:shared gMovieModelEventHeapId | stop__15MovieModelEventP5MovieP13MovieListener | 8013FB30 | 0xA0 | - | - | tbl:_vt.15MovieModelEvent | - | movie_event | 0 | - | - | -
 ro-no ro:shared _vt.15MovieModelEvent da:shared gMovieModelEventHeapId | drawTranslucent__15MovieModelEventP15GolRenderDevice | 8013FBD0 | 0x48 | - | - | tbl:_vt.15MovieModelEvent | - | - | 0 | - | - | -
 no | draw__15MovieModelEventP15GolRenderDevice | 8013FC18 | 0x48 | - | - | tbl:_vt.15MovieModelEvent | - | - | 0 | - | - | -
-ro-no ro:shared _vt.15MovieModelEvent da:shared gMovieModelEventHeapId | update__15MovieModelEventl | 8013FC60 | 0xA0 | - | - | tbl:_vt.15MovieModelEvent | - | tu_110160 | 0 | - | - | -
+ro-no ro:shared _vt.15MovieModelEvent da:shared gMovieModelEventHeapId | update__15MovieModelEventl | 8013FC60 | 0xA0 | - | - | tbl:_vt.15MovieModelEvent | - | material_anim_track | 0 | - | - | -
 ro-no ro:shared _vt.15MovieModelEvent da:shared gMovieModelEventHeapId | freeTracks__15MovieModelEvent | 8013FD00 | 0x8C | - | _._15MovieModelEvent | - | - | _op_vdel | 1 | - | - | -
 no | clearModel__15MovieModelEvent | 8013FD8C | 0x5C | - | __15MovieModelEvent | - | - | - | 1 | - | - | -
-no | _._15MovieModelEvent | 8013FDE8 | 0x48 | - | - | tbl:_vt.15MovieModelEvent | freeTracks__15MovieModelEvent | tu_108960 | 1 | - | - | -
-ro-no ro:shared _vt.15MovieModelEvent da:shared gMovieModelEventHeapId | __15MovieModelEvent | 8013FE30 | 0x3C | - | - | tu_108B60:1 | clearModel__15MovieModelEvent | tu_108960 | 1 | - | - | -
+no | _._15MovieModelEvent | 8013FDE8 | 0x48 | - | - | tbl:_vt.15MovieModelEvent | freeTracks__15MovieModelEvent | movie_event | 1 | - | - | -
+ro-no ro:shared _vt.15MovieModelEvent da:shared gMovieModelEventHeapId | __15MovieModelEvent | 8013FE30 | 0x3C | - | - | movie:1 | clearModel__15MovieModelEvent | movie_event | 1 | - | - | -
 no | getTrack__15MovieModelEventl | 8013FE6C | 0x18 | - | - | - | - | - | 0 | - | - | -
-no | getTrackCount__15MovieModelEvent | 8013FE84 | 0xC | - | - | - | - | - | 0 | - | - | 4: tu_1BE30 tu_94AA0 tu_A2C70 tu_BFF50
+no | getTrackCount__15MovieModelEvent | 8013FE84 | 0xC | - | - | - | - | - | 0 | - | - | 4: gol_img_file level_table ui_manager game_object
 ro-no ro:- da:shared gMovieModelEventHeapId | setModel__15MovieModelEventP14GolModelEntity | 8013FE90 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | getModel__15MovieModelEvent | 8013FE98 | 0xC | - | - | - | - | - | 0 | - | - | 7: tu_1077B0 tu_10A650 tu_11B40 tu_146D0 tu_41CE0 tu_E5AB0
-no | getJointedModel__15MovieModelEvent | 8013FEA4 | 0xC | - | - | - | - | - | 0 | - | - | 7: tu_1077B0 tu_10A650 tu_11B40 tu_146D0 tu_41CE0 tu_E5AB0
-ro-no ro:- da:shared gMovieModelEventHeapId | getBspModel__15MovieModelEvent | 8013FEB0 | 0xC | - | - | - | - | - | 0 | - | - | 7: tu_1077B0 tu_10A650 tu_11B40 tu_146D0 tu_41CE0 tu_E5AB0
-no | getKind__15MovieModelEvent | 8013FEBC | 0xC | - | - | - | - | - | 0 | - | - | 6: tu_108210 tu_10B520 tu_23450 tu_41CE0 tu_94AA0 tu_E5AB0
+no | getModel__15MovieModelEvent | 8013FE98 | 0xC | - | - | - | - | - | 0 | - | - | 7: movie_model_event movie_set gol_animation_table gol_camera_base input_device bsp_tree
+no | getJointedModel__15MovieModelEvent | 8013FEA4 | 0xC | - | - | - | - | - | 0 | - | - | 7: movie_model_event movie_set gol_animation_table gol_camera_base input_device bsp_tree
+ro-no ro:- da:shared gMovieModelEventHeapId | getBspModel__15MovieModelEvent | 8013FEB0 | 0xC | - | - | - | - | - | 0 | - | - | 7: movie_model_event movie_set gol_animation_table gol_camera_base input_device bsp_tree
+no | getKind__15MovieModelEvent | 8013FEBC | 0xC | - | - | - | - | - | 0 | - | - | 6: movie_camera_event world gol_model_base input_device level_table bsp_tree
 no | MovieModelEvent_SetHeapId | 8013FEC8 | 0xC | - | - | - | - | - | 0 | gMovieModelEventHeapId | - | -

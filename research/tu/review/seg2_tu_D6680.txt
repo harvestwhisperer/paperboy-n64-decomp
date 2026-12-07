@@ -1,8 +1,8 @@
-# src/seg2/tu_D6680  us rom D6680-D67A4  vram 8010E2A0-8010E3C4  4 functions
+# src/seg2/rising_motion  us rom D6680-D67A4  vram 8010E2A0-8010E3C4  4 functions
 # rodata: 2 labels 800BB700-800BB740
-# table _vt.12RisingMotion (tu_D6680, 6 ptrs): begin__12RisingMotion update__12RisingMotionl  + elsewhere tu_D0710:4
+# table _vt.12RisingMotion (rising_motion, 6 ptrs): begin__12RisingMotion update__12RisingMotionl  + elsewhere motion_state:4
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | _._12RisingMotion | 8010E2A0 | 0x24 | - | - | - | - | tu_D0710 | 1 | - | - | -
-no | __12RisingMotion | 8010E2C4 | 0x40 | - | - | tu_D5370:1 | - | tu_D0710 | 1 | - | - | -
+START | _._12RisingMotion | 8010E2A0 | 0x24 | - | - | - | - | motion_state | 1 | - | - | -
+no | __12RisingMotion | 8010E2C4 | 0x40 | - | - | motion_state_factory:1 | - | motion_state | 1 | - | - | -
 no | update__12RisingMotionl | 8010E304 | 0x80 | - | - | tbl:_vt.12RisingMotion | - | - | 1 | - | - | -
-no | begin__12RisingMotion | 8010E384 | 0x40 | - | - | tbl:_vt.12RisingMotion | - | tu_C2F00 | 0 | - | - | -
+no | begin__12RisingMotion | 8010E384 | 0x40 | - | - | tbl:_vt.12RisingMotion | - | scripted_object | 0 | - | - | -

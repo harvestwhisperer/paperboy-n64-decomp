@@ -4,11 +4,11 @@
 #include "common.h"
 #include "types/vector.h"
 
-// The sound-effect layer over the audio driver (tu_4D370 .. tu_4E790): named sounds
+// The sound-effect layer over the audio driver (sfx_player .. sfx_registry): named sounds
 // (SfxSound) in one registry (SfxRegistry), banks mapping 16-bit sound ids to them
-// (SfxBank, loaded from "GAMEDATA\AUDIO\<name>.SRB" by tu_4EE50's SfxBank_ReadSrb) in one
+// (SfxBank, loaded from "GAMEDATA\AUDIO\<name>.SRB" by srb_reader's SfxBank_ReadSrb) in one
 // bank list (SfxBankList), and per-object handles (SfxHandle) that play a bank's sounds
-// through the global player gSfxPlayer (tu_4D370).
+// through the global player gSfxPlayer (sfx_player).
 
 class SfxSetTable;
 class SoundListener;
@@ -22,7 +22,7 @@ class MusSoundBank;
 
 class GameObject; // the game object a sound belongs to (seg2)
 
-// One of the player's eight voices (tu_4C630, constructor __8SfxVoice): a positioned sound of a
+// One of the player's eight voices (sfx_voice, constructor __8SfxVoice): a positioned sound of a
 // loaded bank that follows a position (or the listener), restarts when it loops and fades out
 // while its owner allows it.
 class SfxVoice {
@@ -59,7 +59,7 @@ class SfxVoice {
 };
 SIZE_ASSERT(SfxVoice, 0x34);
 
-// The sound player (singleton gSfxPlayer): eight voices (0x34-byte objects of tu_4C630), the
+// The sound player (singleton gSfxPlayer): eight voices (0x34-byte objects of sfx_voice), the
 // sound registry and the bank list.
 class SfxPlayer {
   public:
@@ -96,7 +96,7 @@ class SfxPlayer {
 };
 SIZE_ASSERT(SfxPlayer, 0x20);
 
-// A named sound of the `.SPB` table (filled by tu_4E9C0): an effect of a sound set with its
+// A named sound of the `.SPB` table (filled by spb_reader): an effect of a sound set with its
 // volume; sounds with the same name chain as variants through `variant`.
 class SfxSound {
   public:

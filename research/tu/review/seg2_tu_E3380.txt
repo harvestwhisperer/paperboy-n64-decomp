@@ -1,4 +1,4 @@
-# src/seg2/tu_E3380  us rom E3380-E33CC  vram 8011AFA0-8011AFEC  2 functions
+# src/seg2/effect_record  us rom E3380-E33CC  vram 8011AFA0-8011AFEC  2 functions
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | _._12EffectRecord | 8011AFA0 | 0x24 | - | - | tu_E33D0:1 tu_E3450:4 tu_E4490:1 tu_E4500:1 tu_E4560:1 tu_E4630:2 tu_E4710:1 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
-no | __12EffectRecord | 8011AFC4 | 0x28 | - | - | tu_E33D0:1 tu_E3450:1 tu_E4490:1 tu_E4500:1 tu_E4560:1 tu_E4630:2 tu_E4710:1 | - | - | 0 | - | - | -
+START | _._12EffectRecord | 8011AFA0 | 0x24 | - | - | effect_type4_record:1 effect_database:4 model_effect_record:1 palette_cycle_record:1 particle_effect_record:1 effect_type_records:2 trail_effect_record:1 | - | heap_pool_global | 0 | - | - | 29: sfx_voice sfx_set sfx_handle track_obj level_record demo_recording
+no | __12EffectRecord | 8011AFC4 | 0x28 | - | - | effect_type4_record:1 effect_database:1 model_effect_record:1 palette_cycle_record:1 particle_effect_record:1 effect_type_records:2 trail_effect_record:1 | - | - | 0 | - | - | -

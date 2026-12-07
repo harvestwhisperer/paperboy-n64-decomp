@@ -4,7 +4,7 @@
 #include "common.h"
 #include "types/vector.h"
 
-// tu_B3770: a small byte array (OdbFile::unk8); up to three bytes live in the object
+// token_list: a small byte array (OdbFile::unk8); up to three bytes live in the object
 // itself, more are allocated. The `.ODB` reader sizes and fills it.
 struct TokenList {
     /* 0x0 */ u8 count;
@@ -32,7 +32,7 @@ struct OdbRecord {
 };
 SIZE_ASSERT(OdbRecord, 0x30);
 
-// What Odb_Read (tu_8F080) reads an `.ODB` file into (tu_BA380's class, which sizes the
+// What Odb_Read (odb_reader) reads an `.ODB` file into (game_object_manager's class, which sizes the
 // record array through allocRecords).
 struct OdbFile {
     /* 0x00 */ char name[8]; // also the file name

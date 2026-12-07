@@ -1,7 +1,7 @@
 #ifndef MUS_SONG_H
 #define MUS_SONG_H
 
-// Included ahead of gol_stream.h: tu_3EE50 emits the local copy of GolFile's vtable before
+// Included ahead of gol_stream.h: mus_song emits the local copy of GolFile's vtable before
 // this class's (vtables come out in reverse order of class definition).
 
 #include "common.h"
@@ -45,7 +45,7 @@ class MusSong : public Song {
 };
 SIZE_ASSERT(MusSong, 0x28);
 
-// tu_3EE50 emits these after its other inline bodies (in reverse order of definition).
+// mus_song emits these after its other inline bodies (in reverse order of definition).
 inline MusSong* MusSong::getNext() {
     return this->next;
 }

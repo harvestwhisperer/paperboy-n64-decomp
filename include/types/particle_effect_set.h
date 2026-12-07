@@ -1,7 +1,7 @@
 #ifndef PARTICLE_EFFECT_SET_H
 #define PARTICLE_EFFECT_SET_H
 
-// The vtable stays asm (INCLUDE_RODATA in tu_FD0A0) while the constructor and destructor wait
+// The vtable stays asm (INCLUDE_RODATA in particle_effect_set) while the constructor and destructor wait
 // for their names: this keeps the compiler from emitting it.
 #pragma interface
 
@@ -17,7 +17,7 @@ class GolRenderDevice;
 
 #define UNK_80129ED0_SLOTS 100
 
-// A particle-effect set loaded from an `.emb` file (tu_FD0A0): a GolNameTable of named
+// A particle-effect set loaded from an `.emb` file (particle_effect_set): a GolNameTable of named
 // emitter descriptions (EmitterDesc) and a pool of emitters (ParticleEmitter) that run them;
 // startEffect starts the named effect on a free emitter (or the lowest-priority one) and, for
 // one that runs until stopped, returns the slot that holds it.

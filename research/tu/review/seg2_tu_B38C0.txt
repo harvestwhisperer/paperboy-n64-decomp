@@ -1,47 +1,47 @@
-# src/seg2/tu_B38C0  us rom B38C0-B48C4  vram 800EB4E0-800EC4E4  43 functions
+# src/seg2/object_table  us rom B38C0-B48C4  vram 800EB4E0-800EC4E4  43 functions
 # rodata: 2 labels 800B85A0-800B85E0
-# table _vt.11ObjectTable (tu_B38C0, 6 ptrs): _._11ObjectTable draw__11ObjectTable startObjects__11ObjectTable  + elsewhere tu_109C0:1 tu_96380:2
+# table _vt.11ObjectTable (object_table, 6 ptrs): _._11ObjectTable draw__11ObjectTable startObjects__11ObjectTable  + elsewhere boot:1 long_name_table:2
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | growItems__11ObjectTable | 800EB4E0 | 0x9C | - | - | tu_A2C70:1 tu_BA380:1 | - | _op_vdel _op_vnew | 0 | - | - | -
-no | func_800EB57C | 800EB57C | 0x74 | - | - | tu_CA860:1 | - | - | 0 | - | - | -
-open ro:- da:- | func_800EB5F0 | 800EB5F0 | 0x74 | - | - | tu_CA860:1 | - | - | 0 | - | - | -
-no | _._11ObjectTable | 800EB664 | 0x24 | - | - | tbl:_vt.11ObjectTable tu_A2C70:1 tu_BA380:1 | - | tu_96380 | 1 | - | - | -
-no | __11ObjectTable | 800EB688 | 0x44 | - | - | tu_A2C70:1 tu_BA380:1 | - | tu_96380 | 1 | - | - | -
-no | getItem__11ObjectTableUl | 800EB6CC | 0x18 | - | - | tu_103CB0:2 tu_A80B0:1 | - | - | 0 | - | - | -
-no | getCount__11ObjectTable | 800EB6E4 | 0xC | - | - | tu_103CB0:2 tu_A80B0:1 | - | - | 0 | - | - | 9: tu_108960 tu_17910 tu_23450 tu_41CE0 tu_43650 tu_90C10
-ro-no ro:shared _vt.11ObjectTable da:- | clearItems__11ObjectTable | 800EB6F0 | 0x10 | - | - | tu_A2C70:1 tu_BA380:1 | - | - | 0 | - | - | -
+START | growItems__11ObjectTable | 800EB4E0 | 0x9C | - | - | ui_manager:1 game_object_manager:1 | - | _op_vdel _op_vnew | 0 | - | - | -
+no | func_800EB57C | 800EB57C | 0x74 | - | - | player:1 | - | - | 0 | - | - | -
+open ro:- da:- | func_800EB5F0 | 800EB5F0 | 0x74 | - | - | player:1 | - | - | 0 | - | - | -
+no | _._11ObjectTable | 800EB664 | 0x24 | - | - | tbl:_vt.11ObjectTable ui_manager:1 game_object_manager:1 | - | long_name_table | 1 | - | - | -
+no | __11ObjectTable | 800EB688 | 0x44 | - | - | ui_manager:1 game_object_manager:1 | - | long_name_table | 1 | - | - | -
+no | getItem__11ObjectTableUl | 800EB6CC | 0x18 | - | - | ui_title_screen:2 route_map:1 | - | - | 0 | - | - | -
+no | getCount__11ObjectTable | 800EB6E4 | 0xC | - | - | ui_title_screen:2 route_map:1 | - | - | 0 | - | - | 9: movie_event gol_font_table gol_model_base input_device string_hash_table track_obj_manager
+ro-no ro:shared _vt.11ObjectTable da:- | clearItems__11ObjectTable | 800EB6F0 | 0x10 | - | - | ui_manager:1 game_object_manager:1 | - | - | 0 | - | - | -
 ro-no ro:shared _vt.11ObjectTable da:- | draw__11ObjectTable | 800EB700 | 0x8 | - | - | tbl:_vt.11ObjectTable | - | - | 0 | - | - | -
-no | endSlowMotion__11ObjectTable | 800EB708 | 0x8 | - | - | tu_97030:2 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.11ObjectTable da:- | slowAll__11ObjectTablel | 800EB710 | 0x84 | - | - | tu_97030:1 | - | - | 0 | - | - | -
-no | touchesPlayer__11ObjectTableP5Vec3ff | 800EB794 | 0xA0 | - | - | tu_C2F00:1 | - | tu_EA5D0 | 0 | -; shared 1 | - | -
+no | endSlowMotion__11ObjectTable | 800EB708 | 0x8 | - | - | round_clock:2 | - | - | 0 | - | - | -
+ro-no ro:shared _vt.11ObjectTable da:- | slowAll__11ObjectTablel | 800EB710 | 0x84 | - | - | round_clock:1 | - | - | 0 | - | - | -
+no | touchesPlayer__11ObjectTableP5Vec3ff | 800EB794 | 0xA0 | - | - | scripted_object:1 | - | gol_world_entity | 0 | -; shared 1 | - | -
 no | func_800EB834 | 800EB834 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | bindWorld__11ObjectTable | 800EB83C | 0x1C | - | - | tu_A2C70:1 tu_BA380:1 | - | - | 0 | -; shared 2 | - | -
+no | bindWorld__11ObjectTable | 800EB83C | 0x1C | - | - | ui_manager:1 game_object_manager:1 | - | - | 0 | -; shared 2 | - | -
 no | startObjects__11ObjectTable | 800EB858 | 0x8 | - | - | tbl:_vt.11ObjectTable | - | - | 0 | - | - | -
-open ro:- da:- | freeAll__14ObjectBehavior | 800EB860 | 0x310 | - | - | tu_BA380:1 | - | _op_vdel tu_97030 tu_B48D0 tu_B8300 tu_BE2F0 tu_D9920 tu_DB7E0 | 0 | - | - | -
-open ro:- da:- | allocRegions__14ObjectBehaviorUl | 800EBB70 | 0x108 | - | - | tu_8D9F0:1 | - | _op_vnew tu_4BF70 tu_DB7E0 | 0 | -; shared 1 | - | -
-no | makeVariableSet__14ObjectBehavior | 800EBC78 | 0x6C | - | - | tu_8D9F0:1 | - | tu_4BF70 tu_BE2F0 | 0 | -; shared 1 | - | -
-no | allocTimers__14ObjectBehaviorUl | 800EBCE4 | 0x108 | - | - | tu_8D9F0:1 | - | _op_vnew tu_4BF70 tu_97030 | 0 | -; shared 1 | - | -
-no | allocExpressions__14ObjectBehaviorUl | 800EBDEC | 0x40 | - | - | tu_8D9F0:1 | - | tu_B31D0 | 0 | -; shared 1 | - | -
-no | allocPaths__14ObjectBehaviorUl | 800EBE2C | 0x108 | - | - | tu_8D9F0:1 | - | _op_vnew tu_4BF70 tu_D9920 | 0 | -; shared 1 | - | -
-no | allocGroups__14ObjectBehaviorUl | 800EBF34 | 0x108 | - | - | tu_8D9F0:1 | - | _op_vnew tu_4BF70 tu_B8300 | 0 | -; shared 1 | - | -
-no | allocMotionStates__14ObjectBehaviorUl | 800EC03C | 0x74 | - | - | tu_8D9F0:1 | - | _op_vnew tu_4BF70 | 0 | -; shared 1 | - | -
-open ro:- da:- | allocBehaviorStates__14ObjectBehaviorUl | 800EC0B0 | 0x108 | - | - | tu_8D9F0:1 | - | _op_vnew tu_4BF70 tu_B48D0 | 0 | -; shared 1 | - | -
-no | allocTriggerScripts__14ObjectBehaviorUl | 800EC1B8 | 0x40 | - | - | tu_8D9F0:1 | - | tu_B31D0 | 0 | -; shared 1 | - | -
-no | allocVariables__14ObjectBehaviorUl | 800EC1F8 | 0xB8 | - | - | tu_8D9F0:1 | - | _op_vnew tu_4BF70 | 0 | -; shared 1 | - | -
-open ro:- da:- | getGroup__14ObjectBehaviorl | 800EC2B0 | 0x18 | - | - | tu_BA380:2 | - | - | 0 | - | - | -
-no | getVariableKey__14ObjectBehaviorl | 800EC2C8 | 0x18 | - | - | tu_BA380:2 | - | - | 0 | - | - | 1: tu_10A650
-open ro:- da:- | getVariableValue__14ObjectBehaviorl | 800EC2E0 | 0x18 | - | - | - | - | - | 0 | - | - | 1: tu_23450
-no | getRegion__14ObjectBehaviorl | 800EC2F8 | 0x18 | - | - | tu_BA380:1 | - | - | 0 | - | - | -
-open ro:- da:- | getPath__14ObjectBehaviorl | 800EC310 | 0x18 | - | - | tu_BA380:2 | - | - | 0 | - | - | -
-no | getBehaviorToken__14ObjectBehaviorl | 800EC328 | 0x2C | - | - | tu_C2F00:2 | - | - | 0 | - | - | -
-no | findVariable__14ObjectBehaviorl | 800EC354 | 0x20 | - | - | tu_C2F00:2 | - | tu_BE2F0 | 0 | - | - | -
-no | findVariableIndex__14ObjectBehaviorl | 800EC374 | 0x24 | - | - | tu_C2F00:4 tu_CA860:2 | - | tu_BE2F0 | 0 | - | - | -
-no | getBehaviorId__14ObjectBehaviorl | 800EC398 | 0x20 | - | - | tu_C2F00:1 | - | - | 0 | - | - | -
+open ro:- da:- | freeAll__14ObjectBehavior | 800EB860 | 0x310 | - | - | game_object_manager:1 | - | _op_vdel round_clock behavior_state object_record route path region | 0 | - | - | -
+open ro:- da:- | allocRegions__14ObjectBehaviorUl | 800EBB70 | 0x108 | - | - | obb_loader:1 | - | _op_vnew heap_pool_global region | 0 | -; shared 1 | - | -
+no | makeVariableSet__14ObjectBehavior | 800EBC78 | 0x6C | - | - | obb_loader:1 | - | heap_pool_global route | 0 | -; shared 1 | - | -
+no | allocTimers__14ObjectBehaviorUl | 800EBCE4 | 0x108 | - | - | obb_loader:1 | - | _op_vnew heap_pool_global round_clock | 0 | -; shared 1 | - | -
+no | allocExpressions__14ObjectBehaviorUl | 800EBDEC | 0x40 | - | - | obb_loader:1 | - | script_cache | 0 | -; shared 1 | - | -
+no | allocPaths__14ObjectBehaviorUl | 800EBE2C | 0x108 | - | - | obb_loader:1 | - | _op_vnew heap_pool_global path | 0 | -; shared 1 | - | -
+no | allocGroups__14ObjectBehaviorUl | 800EBF34 | 0x108 | - | - | obb_loader:1 | - | _op_vnew heap_pool_global object_record | 0 | -; shared 1 | - | -
+no | allocMotionStates__14ObjectBehaviorUl | 800EC03C | 0x74 | - | - | obb_loader:1 | - | _op_vnew heap_pool_global | 0 | -; shared 1 | - | -
+open ro:- da:- | allocBehaviorStates__14ObjectBehaviorUl | 800EC0B0 | 0x108 | - | - | obb_loader:1 | - | _op_vnew heap_pool_global behavior_state | 0 | -; shared 1 | - | -
+no | allocTriggerScripts__14ObjectBehaviorUl | 800EC1B8 | 0x40 | - | - | obb_loader:1 | - | script_cache | 0 | -; shared 1 | - | -
+no | allocVariables__14ObjectBehaviorUl | 800EC1F8 | 0xB8 | - | - | obb_loader:1 | - | _op_vnew heap_pool_global | 0 | -; shared 1 | - | -
+open ro:- da:- | getGroup__14ObjectBehaviorl | 800EC2B0 | 0x18 | - | - | game_object_manager:2 | - | - | 0 | - | - | -
+no | getVariableKey__14ObjectBehaviorl | 800EC2C8 | 0x18 | - | - | game_object_manager:2 | - | - | 0 | - | - | 1: movie_set
+open ro:- da:- | getVariableValue__14ObjectBehaviorl | 800EC2E0 | 0x18 | - | - | - | - | - | 0 | - | - | 1: gol_model_base
+no | getRegion__14ObjectBehaviorl | 800EC2F8 | 0x18 | - | - | game_object_manager:1 | - | - | 0 | - | - | -
+open ro:- da:- | getPath__14ObjectBehaviorl | 800EC310 | 0x18 | - | - | game_object_manager:2 | - | - | 0 | - | - | -
+no | getBehaviorToken__14ObjectBehaviorl | 800EC328 | 0x2C | - | - | scripted_object:2 | - | - | 0 | - | - | -
+no | findVariable__14ObjectBehaviorl | 800EC354 | 0x20 | - | - | scripted_object:2 | - | route | 0 | - | - | -
+no | findVariableIndex__14ObjectBehaviorl | 800EC374 | 0x24 | - | - | scripted_object:4 player:2 | - | route | 0 | - | - | -
+no | getBehaviorId__14ObjectBehaviorl | 800EC398 | 0x20 | - | - | scripted_object:1 | - | - | 0 | - | - | -
 no | getBehaviorState__14ObjectBehaviorl | 800EC3B8 | 0x18 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | getExpression__14ObjectBehaviorl | 800EC3D0 | 0x10 | - | - | tu_C2F00:1 | - | - | 0 | - | - | -
-open ro:- da:- | findTriggerScript__14ObjectBehaviorl | 800EC3E0 | 0x3C | - | - | tu_C2F00:2 | - | - | 0 | - | - | -
-no | _._14ObjectBehavior | 800EC41C | 0x24 | - | - | tu_BA380:1 tu_C2F00:1 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
-open ro:- da:- | __14ObjectBehavior | 800EC440 | 0x60 | - | - | tu_BA380:1 tu_C2F00:1 | - | - | 0 | - | - | -
-open ro:- da:- | getTriggerScript__14ObjectBehaviorl | 800EC4A0 | 0x10 | - | - | tu_BA380:1 tu_C2F00:2 | - | - | 0 | - | - | -
+open ro:- da:- | getExpression__14ObjectBehaviorl | 800EC3D0 | 0x10 | - | - | scripted_object:1 | - | - | 0 | - | - | -
+open ro:- da:- | findTriggerScript__14ObjectBehaviorl | 800EC3E0 | 0x3C | - | - | scripted_object:2 | - | - | 0 | - | - | -
+no | _._14ObjectBehavior | 800EC41C | 0x24 | - | - | game_object_manager:1 scripted_object:1 | - | heap_pool_global | 0 | - | - | 29: sfx_voice sfx_set sfx_handle track_obj level_record demo_recording
+open ro:- da:- | __14ObjectBehavior | 800EC440 | 0x60 | - | - | game_object_manager:1 scripted_object:1 | - | - | 0 | - | - | -
+open ro:- da:- | getTriggerScript__14ObjectBehaviorl | 800EC4A0 | 0x10 | - | - | game_object_manager:1 scripted_object:2 | - | - | 0 | - | - | -
 open ro:- da:- | setScripts__14ObjectBehaviorP14CompiledScriptP13BehaviorStateUlUl | 800EC4B0 | 0x18 | - | - | - | - | - | 0 | - | - | -
-no | setName__14ObjectBehaviorPCc | 800EC4C8 | 0x1C | - | - | tu_8D9F0:1 | - | tu_DD50 | 0 | - | - | -
+no | setName__14ObjectBehaviorPCc | 800EC4C8 | 0x1C | - | - | obb_loader:1 | - | name_utils | 0 | - | - | -

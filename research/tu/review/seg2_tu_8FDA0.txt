@@ -1,17 +1,17 @@
-# src/seg2/tu_8FDA0  us rom 8FDA0-90C08  vram 800C79C0-800C8828  29 functions
+# src/seg2/track_obj  us rom 8FDA0-90C08  vram 800C79C0-800C8828  29 functions
 # rodata: 2 labels 800B4610-800B4620
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | load__8TrackObjP10ObjectDesclll | 800C79C0 | 0x410 | - | - | tu_90C10:1 | setBounded__8TrackObjP16GolBoundedEntity setBoundingVolume__8TrackObjP17GolBoundingVolume setTrail__8TrackObjPv setParticles__8TrackObjPv setBillboard__8TrackObjP12GolBillboard setBdb__8TrackObjP7BspTree setCulledEntity__8TrackObjP17GolBspModelEntity setAnims__8TrackObjP17GolAnimationTable setSkeleton__8TrackObjP15GolSkeletonBase setAnimEntity__8TrackObjP17GolAnimatedEntity setEntity__8TrackObjP14GolModelEntity setMaterialTable__8TrackObjP21GolModelMaterialTable setModel__8TrackObjP8N64Model setMaterials__8TrackObjP14N64MaterialSet setTextures__8TrackObjP13N64TextureSet | tu_90C10 tu_DD50 | 2 | -; shared 1 | - | -
-open ro:- da:- | unload__8TrackObjP10ObjectDescll | 800C7DD0 | 0x270 | - | - | tu_90C10:1 | - | tu_90C10 tu_DD50 | 0 | -; shared 1 | - | -
-open ro:- da:- | update__8TrackObjl | 800C8040 | 0x104 | - | - | tu_A2C70:1 tu_DE2B0:1 tu_DE960:1 | - | - | 0 | - | - | -
-no | getRadius__8TrackObj | 800C8144 | 0x12C | - | - | tu_BFF50:7 | getExtents__8TrackObjP5Vec3f | sqrtf tu_EA5D0 | 0 | - | - | -
-open ro:- da:- | getExtents__8TrackObjP5Vec3f | 800C8270 | 0x120 | - | getRadius__8TrackObj | tu_BFF50:1 tu_D0BF0:1 tu_DE960:2 | - | tu_11890 tu_EA5D0 | 0 | - | - | -
-open ro:- da:- | getPos__8TrackObjP5Vec3f | 800C8390 | 0x90 | - | - | tu_BFF50:8 tu_DBE20:1 tu_DE960:2 | - | tu_EA5D0 | 0 | - | - | -
-open ro:- da:- | getSkeletonPos__8TrackObjP5Vec3f | 800C8420 | 0xA8 | - | - | tu_A2C70:1 tu_B1680:1 tu_DBE20:2 tu_FF430:1 | - | - | 0 | - | - | -
-no | getRotation__8TrackObjP5Mat3f | 800C84C8 | 0xC4 | - | - | tu_A2C70:1 tu_B1680:1 tu_DBE20:1 tu_FF430:1 | - | tu_E2C0 | 0 | - | - | -
-no | setAnimFrom__8TrackObjll | 800C858C | 0x20 | - | - | - | - | tu_1F7F0 | 0 | - | - | -
-no | setAnim__8TrackObjl | 800C85AC | 0x20 | - | - | tu_A2C70:1 | - | tu_1F7F0 | 0 | - | - | -
-no | playAnim__8TrackObjll | 800C85CC | 0xB0 | - | - | tu_C2F00:1 | - | tu_1F7F0 | 0 | - | - | -
+START | load__8TrackObjP10ObjectDesclll | 800C79C0 | 0x410 | - | - | track_obj_manager:1 | setBounded__8TrackObjP16GolBoundedEntity setBoundingVolume__8TrackObjP17GolBoundingVolume setTrail__8TrackObjPv setParticles__8TrackObjPv setBillboard__8TrackObjP12GolBillboard setBdb__8TrackObjP7BspTree setCulledEntity__8TrackObjP17GolBspModelEntity setAnims__8TrackObjP17GolAnimationTable setSkeleton__8TrackObjP15GolSkeletonBase setAnimEntity__8TrackObjP17GolAnimatedEntity setEntity__8TrackObjP14GolModelEntity setMaterialTable__8TrackObjP21GolModelMaterialTable setModel__8TrackObjP8N64Model setMaterials__8TrackObjP14N64MaterialSet setTextures__8TrackObjP13N64TextureSet | track_obj_manager name_utils | 2 | -; shared 1 | - | -
+open ro:- da:- | unload__8TrackObjP10ObjectDescll | 800C7DD0 | 0x270 | - | - | track_obj_manager:1 | - | track_obj_manager name_utils | 0 | -; shared 1 | - | -
+open ro:- da:- | update__8TrackObjl | 800C8040 | 0x104 | - | - | ui_manager:1 anim_world_object:1 world_object:1 | - | - | 0 | - | - | -
+no | getRadius__8TrackObj | 800C8144 | 0x12C | - | - | game_object:7 | getExtents__8TrackObjP5Vec3f | sqrtf gol_world_entity | 0 | - | - | -
+open ro:- da:- | getExtents__8TrackObjP5Vec3f | 800C8270 | 0x120 | - | getRadius__8TrackObj | game_object:1 chase_motion:1 world_object:2 | - | cmb_model_part_data gol_world_entity | 0 | - | - | -
+open ro:- da:- | getPos__8TrackObjP5Vec3f | 800C8390 | 0x90 | - | - | game_object:8 text_renderer:1 world_object:2 | - | gol_world_entity | 0 | - | - | -
+open ro:- da:- | getSkeletonPos__8TrackObjP5Vec3f | 800C8420 | 0xA8 | - | - | ui_manager:1 ui_model_item:1 text_renderer:2 sound_menu_slider:1 | - | - | 0 | - | - | -
+no | getRotation__8TrackObjP5Mat3f | 800C84C8 | 0xC4 | - | - | ui_manager:1 ui_model_item:1 text_renderer:1 sound_menu_slider:1 | - | math | 0 | - | - | -
+no | setAnimFrom__8TrackObjll | 800C858C | 0x20 | - | - | - | - | gol_animated_entity | 0 | - | - | -
+no | setAnim__8TrackObjl | 800C85AC | 0x20 | - | - | ui_manager:1 | - | gol_animated_entity | 0 | - | - | -
+no | playAnim__8TrackObjll | 800C85CC | 0xB0 | - | - | scripted_object:1 | - | gol_animated_entity | 0 | - | - | -
 no | getKind__8TrackObj | 800C867C | 0x10 | - | - | - | - | - | 0 | - | - | -
 no | setBounded__8TrackObjP16GolBoundedEntity | 800C868C | 0x1C | - | load__8TrackObjP10ObjectDesclll | - | - | - | 0 | - | - | -
 no | setBoundingVolume__8TrackObjP17GolBoundingVolume | 800C86A8 | 0x8 | - | load__8TrackObjP10ObjectDesclll | - | - | - | 0 | - | - | -
@@ -28,5 +28,5 @@ no | setMaterialTable__8TrackObjP21GolModelMaterialTable | 800C8794 | 0x8 | - | 
 no | setModel__8TrackObjP8N64Model | 800C879C | 0x8 | - | load__8TrackObjP10ObjectDesclll | - | - | - | 0 | - | - | -
 no | setMaterials__8TrackObjP14N64MaterialSet | 800C87A4 | 0x8 | - | load__8TrackObjP10ObjectDesclll | - | - | - | 0 | - | - | -
 no | setTextures__8TrackObjP13N64TextureSet | 800C87AC | 0x8 | - | load__8TrackObjP10ObjectDesclll | - | - | - | 0 | - | - | -
-no | _._8TrackObj | 800C87B4 | 0x24 | - | - | tu_90C10:1 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_932C0 tu_93480 tu_967F0
-no | __8TrackObj | 800C87D8 | 0x50 | - | - | tu_90C10:1 | - | - | 0 | - | - | -
+no | _._8TrackObj | 800C87B4 | 0x24 | - | - | track_obj_manager:1 | - | heap_pool_global | 0 | - | - | 29: sfx_voice sfx_set sfx_handle level_record demo_recording game_settings
+no | __8TrackObj | 800C87D8 | 0x50 | - | - | track_obj_manager:1 | - | - | 0 | - | - | -

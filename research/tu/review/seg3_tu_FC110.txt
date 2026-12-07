@@ -1,11 +1,11 @@
-# src/seg3/tu_FC110  us rom FC110-FC4F4  vram 80133DE0-801341C4  8 functions
+# src/seg3/screen_fade  us rom FC110-FC4F4  vram 80133DE0-801341C4  8 functions
 # rodata: 3 labels 80129DE0-80129DF0
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | draw__10ScreenFadeP15GolRenderDevice | 80133DE0 | 0x264 | - | - | tu_FC500:1 | - | - | 3 | - | - | -
-no | update__10ScreenFadeUl | 80134044 | 0x74 | - | - | tu_FC500:1 | - | - | 0 | - | - | -
-no | stop__10ScreenFade | 801340B8 | 0x28 | - | release__10ScreenFade | tu_FC500:2 | - | - | 0 | - | - | 1: tu_FC110
-open ro:- da:- | start__10ScreenFadeUllP11GolMaterialP13GolCameraBase | 801340E0 | 0x34 | - | - | tu_FC500:1 | - | - | 0 | - | - | -
-no | init__10ScreenFade | 80134114 | 0x28 | - | __10ScreenFade | - | - | - | 0 | - | - | 1: tu_FC110
-no | release__10ScreenFade | 8013413C | 0x1C | - | _._10ScreenFade | tu_FC500:2 | stop__10ScreenFade | - | 0 | - | - | -
-no | _._10ScreenFade | 80134158 | 0x44 | - | - | tu_FC500:2 | release__10ScreenFade | tu_4BF70 | 0 | - | - | -
-no | __10ScreenFade | 8013419C | 0x28 | - | - | tu_FC500:1 | init__10ScreenFade | - | 0 | - | - | -
+START | draw__10ScreenFadeP15GolRenderDevice | 80133DE0 | 0x264 | - | - | screen_fade_pool:1 | - | - | 3 | - | - | -
+no | update__10ScreenFadeUl | 80134044 | 0x74 | - | - | screen_fade_pool:1 | - | - | 0 | - | - | -
+no | stop__10ScreenFade | 801340B8 | 0x28 | - | release__10ScreenFade | screen_fade_pool:2 | - | - | 0 | - | - | 1: screen_fade
+open ro:- da:- | start__10ScreenFadeUllP11GolMaterialP13GolCameraBase | 801340E0 | 0x34 | - | - | screen_fade_pool:1 | - | - | 0 | - | - | -
+no | init__10ScreenFade | 80134114 | 0x28 | - | __10ScreenFade | - | - | - | 0 | - | - | 1: screen_fade
+no | release__10ScreenFade | 8013413C | 0x1C | - | _._10ScreenFade | screen_fade_pool:2 | stop__10ScreenFade | - | 0 | - | - | -
+no | _._10ScreenFade | 80134158 | 0x44 | - | - | screen_fade_pool:2 | release__10ScreenFade | heap_pool_global | 0 | - | - | -
+no | __10ScreenFade | 8013419C | 0x28 | - | - | screen_fade_pool:1 | init__10ScreenFade | - | 0 | - | - | -

@@ -1,7 +1,7 @@
 #ifndef OBJECT_NAME_TABLE_H
 #define OBJECT_NAME_TABLE_H
 
-// The inline members are emitted (global) in tu_94390 only.
+// The inline members are emitted (global) in object_name_table only.
 #pragma interface
 
 #include "common.h"
@@ -15,7 +15,7 @@ struct ObjectNameTable_Pair {
 };
 SIZE_ASSERT(ObjectNameTable_Pair, 0x8);
 
-// tu_94390: a table of game objects (UI elements among them) by name, kept sorted by the name's hash (the name's bytes, last
+// object_name_table: a table of game objects (UI elements among them) by name, kept sorted by the name's hash (the name's bytes, last
 // first, shifted in a byte at a time) and searched by bisection; grows by 20. Built with
 // ("NULL", 0); its instance is D_80127310.
 class ObjectNameTable {

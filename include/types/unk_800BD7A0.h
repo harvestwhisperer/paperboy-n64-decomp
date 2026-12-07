@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-// A class of five empty virtuals (the last returns 0), defined out of line in tu_EDC30. No
+// A class of five empty virtuals (the last returns 0), defined out of line in empty_virtuals. No
 // constructor in the ROM stores its vtable and no other vtable uses its bodies.
 class Unk_800BD7A0 {
   public:

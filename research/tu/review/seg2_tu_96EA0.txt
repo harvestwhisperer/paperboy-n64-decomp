@@ -1,14 +1,14 @@
-# src/seg2/tu_96EA0  us rom 96EA0-97030  vram 800CEAC0-800CEC50  9 functions
+# src/seg2/world_level_db  us rom 96EA0-97030  vram 800CEAC0-800CEC50  9 functions
 # rodata: 1 labels 800B4960-800B4980
 # data: 1 labels 801274C0-801274D0
-# table _vt.12WorldLevelDb (tu_96EA0, 2 ptrs): createObject__12WorldLevelDbP12ObjectRecordl getWorld__12WorldLevelDb
+# table _vt.12WorldLevelDb (world_level_db, 2 ptrs): createObject__12WorldLevelDbP12ObjectRecordl getWorld__12WorldLevelDb
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | createObject__12WorldLevelDbP12ObjectRecordl | 800CEAC0 | 0x68 | - | - | tbl:_vt.12WorldLevelDb | - | tu_BA380 tu_C2F00 | 0 | - | - | -
-no | clear__12WorldLevelDb | 800CEB28 | 0x1C | - | - | tu_8A720:1 | - | tu_92FD0 | 0 | - | - | -
-no | load__12WorldLevelDbPCcT1 | 800CEB44 | 0x44 | - | - | tu_8A720:1 | - | tu_8BA90 | 0 | -; shared 2 | - | -
-no | _._12WorldLevelDb | 800CEB88 | 0x2C | - | - | tu_8A720:1 | - | tu_92FD0 | 1 | -; shared 1 | - | -
-no | __12WorldLevelDb | 800CEBB4 | 0x40 | - | - | tu_8A720:1 | - | tu_92FD0 | 1 | -; shared 1 | - | -
-no | getName__12WorldLevelDbPc | 800CEBF4 | 0x24 | - | - | - | - | tu_DD50 | 0 | - | - | 1: tu_98090
-no | setName__12WorldLevelDbPCc | 800CEC18 | 0x1C | - | - | - | - | tu_DD50 | 0 | - | - | 1: tu_98090
-no | getWorld__12WorldLevelDb | 800CEC34 | 0xC | - | - | tbl:_vt.12WorldLevelDb | - | - | 0 | - | - | 9: tu_10B520 tu_1BE30 tu_41CE0 tu_7FE0 tu_94AA0 tu_98090
+START | createObject__12WorldLevelDbP12ObjectRecordl | 800CEAC0 | 0x68 | - | - | tbl:_vt.12WorldLevelDb | - | game_object_manager scripted_object | 0 | - | - | -
+no | clear__12WorldLevelDb | 800CEB28 | 0x1C | - | - | paper_state:1 | - | level_db | 0 | - | - | -
+no | load__12WorldLevelDbPCcT1 | 800CEB44 | 0x44 | - | - | paper_state:1 | - | ldb_reader | 0 | -; shared 2 | - | -
+no | _._12WorldLevelDb | 800CEB88 | 0x2C | - | - | paper_state:1 | - | level_db | 1 | -; shared 1 | - | -
+no | __12WorldLevelDb | 800CEBB4 | 0x40 | - | - | paper_state:1 | - | level_db | 1 | -; shared 1 | - | -
+no | getName__12WorldLevelDbPc | 800CEBF4 | 0x24 | - | - | - | - | name_utils | 0 | - | - | 1: ui_level_db
+no | setName__12WorldLevelDbPCc | 800CEC18 | 0x1C | - | - | - | - | name_utils | 0 | - | - | 1: ui_level_db
+no | getWorld__12WorldLevelDb | 800CEC34 | 0xC | - | - | tbl:_vt.12WorldLevelDb | - | - | 0 | - | - | 9: world gol_img_file input_device pak_note_name level_table ui_level_db
 open ro:- da:- | getInstance__12WorldLevelDb | 800CEC40 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -

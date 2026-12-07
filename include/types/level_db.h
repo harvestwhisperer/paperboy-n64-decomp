@@ -7,7 +7,7 @@
 class GameObjectManager;
 class ObjectDescDb;
 
-// tu_92FD0: the base of the level sections tu_94AA0, tu_96EA0 and tu_98090 build from a script
+// level_db: the base of the level sections level_table, world_level_db and ui_level_db build from a script
 // (Ldb_Read fills its strings): a word, six heap strings, and two pure virtuals.
 class LevelDb {
   public:

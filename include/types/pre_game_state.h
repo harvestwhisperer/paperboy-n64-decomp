@@ -12,7 +12,7 @@ class UiCommandRegistry;
 class TextRenderer;
 class ObjectNameTable;
 
-// Game state 4 (tu_89A50): the pre-game screen ("PREGAME.LDB", screen "NEIG").
+// Game state 4 (pregame_state): the pre-game screen ("PREGAME.LDB", screen "NEIG").
 class PreGameState : public GameState {
   public:
     /* 0x10 */ UiManager* ui;

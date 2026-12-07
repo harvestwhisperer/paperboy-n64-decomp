@@ -1,10 +1,10 @@
-# src/seg2/tu_D5370  us rom D5370-D565C  vram 8010CF90-8010D27C  6 functions
+# src/seg2/motion_state_factory  us rom D5370-D565C  vram 8010CF90-8010D27C  6 functions
 # rodata: 1 labels 800BB500-800BB578
 # data: 1 labels 80129020-80129030
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | create__18MotionStateFactorylP14ScriptedObject | 8010CF90 | 0x264 | - | - | tu_C2F00:1 | - | tu_4BF70 tu_D07B0 tu_D0A00 tu_D0BF0 tu_D1840 tu_D5660 tu_D5C90 tu_D5D00 tu_D5D70 tu_D6330 tu_D6590 tu_D6680 tu_D67B0 tu_D69F0 tu_D6F50 tu_D6FC0 tu_D71A0 tu_D7A70 tu_D85A0 tu_D9020 | 1 | - | - | -
-no | shutdown__18MotionStateFactory | 8010D1F4 | 0xC | - | - | tu_86D20:1 | - | - | 0 | -; shared 1 | - | -
-open ro:- da:- | _._18MotionStateFactory | 8010D200 | 0x2C | - | - | tu_86D20:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
-no | __18MotionStateFactory | 8010D22C | 0x10 | - | - | tu_86D20:1 | - | - | 0 | -; shared 1 | - | -
-no | destroy__18MotionStateFactoryP11MotionState | 8010D23C | 0x38 | - | - | tu_C2F00:1 | - | tu_D0710 | 0 | - | - | -
-no | init__18MotionStateFactory | 8010D274 | 0x8 | - | - | tu_86D20:1 | - | - | 0 | - | - | -
+START | create__18MotionStateFactorylP14ScriptedObject | 8010CF90 | 0x264 | - | - | scripted_object:1 | - | heap_pool_global aiming_motion attached_motion chase_motion driving_motion falling_motion flee_motion flying_motion forward_motion goto_motion return_home_motion rising_motion rotating_motion slide_motion smashing_motion stationary_motion strict_path_motion wander_motion animation_motion homing_motion | 1 | - | - | -
+no | shutdown__18MotionStateFactory | 8010D1F4 | 0xC | - | - | game_session:1 | - | - | 0 | -; shared 1 | - | -
+open ro:- da:- | _._18MotionStateFactory | 8010D200 | 0x2C | - | - | game_session:1 | - | heap_pool_global | 0 | -; shared 1 | - | -
+no | __18MotionStateFactory | 8010D22C | 0x10 | - | - | game_session:1 | - | - | 0 | -; shared 1 | - | -
+no | destroy__18MotionStateFactoryP11MotionState | 8010D23C | 0x38 | - | - | scripted_object:1 | - | motion_state | 0 | - | - | -
+no | init__18MotionStateFactory | 8010D274 | 0x8 | - | - | game_session:1 | - | - | 0 | - | - | -

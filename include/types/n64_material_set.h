@@ -9,7 +9,7 @@ class GolRenderDevice;
 struct GolTiledSurfaceSet;
 
 // A material of a material set: GolMaterial with a loaded flag (flags bit 0). Known only from
-// the local vtable copy D_80002C28 (tu_2F430); its methods are in tu_2F700.
+// the local vtable copy D_80002C28 (n64_material_set); its methods are in n64_material.
 struct N64Material : GolMaterial {
     void func_8002EB00() asm("func_8002EB00"); // unloads (empty)
     void func_8002EB08() asm("func_8002EB08"); // loads: unloads first if loaded
@@ -23,7 +23,7 @@ class MaterialSource {
     virtual void getSettings(u32 index, GolMaterialSettings* out) = 0;
 };
 
-// seg2 (tu_E9AE0): the base of a material set, a resource on the render device's list 0
+// seg2 (gol_material_database): the base of a material set, a resource on the render device's list 0
 // (device at 0xC, next at 0x10). vfunc8 reads a material database
 // (".mdb", text or binary), vfunc9 copies the settings from a source, vfunc10 makes `count`
 // default materials; loadMaterials loads every material not loaded yet.

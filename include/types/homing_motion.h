@@ -5,7 +5,7 @@
 #include "types/motion_state.h"
 #include "types/world_collision.h"
 
-// tu_D9020's behaviour (kind 0x34): sets off along its object's direction at `speed` (key
+// homing_motion's behaviour (kind 0x34): sets off along its object's direction at `speed` (key
 // 0x32) and moves it with a ground probe at 0x14 (the update is still asm).
 class HomingMotion : public MotionState {
   public:

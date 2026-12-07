@@ -2,7 +2,7 @@
 
 ## Summary
 - Purpose: the class `Unk_800B9AE0` (`include/types/unk_800B9AE0.h`, 0x14C bytes) derives from
-  `ScriptedObject` (tu_C2F00); no behaviour of its own (its overrides call ScriptedObject's). Made by tu_BA380 (`new`, 0x14C).
+  `ScriptedObject` (scripted_object); no behaviour of its own (its overrides call ScriptedObject's). Made by game_object_manager (`new`, 0x14C).
 - Data owned: `.rodata` the vtable `_vt.12Unk_800B9AE0` (`INCLUDE_RODATA` until its atlas name is given).
 - Versions: none.
 
@@ -10,7 +10,7 @@
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
 | `_._12Unk_800B9AE0` | destructor | vtable | NON_MATCHING tier 1: matches; needs its atlas name | `_._12Unk_800B9AE0` |
-| `__12Unk_800B9AE0` | constructor | tu_BA380 | NON_MATCHING tier 1: matches; needs the vtable's atlas name | `__12Unk_800B9AE0` |
+| `__12Unk_800B9AE0` | constructor | game_object_manager | NON_MATCHING tier 1: matches; needs the vtable's atlas name | `__12Unk_800B9AE0` |
 | `release__12Unk_800B9AE0` | vfunc24 (release): ScriptedObject's | vtable | matching | |
 | `advance__12Unk_800B9AE0l` | vfunc26 (update): ScriptedObject's | vtable | matching | |
 | vfunc57 (last function) | reset: ScriptedObject's | vtable | matching | |

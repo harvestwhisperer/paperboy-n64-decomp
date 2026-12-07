@@ -1,9 +1,9 @@
-# src/seg2/tu_B3770  us rom B3770-B38B8  vram 800EB390-800EB4D8  7 functions
+# src/seg2/token_list  us rom B3770-B38B8  vram 800EB390-800EB4D8  7 functions
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | getAt__9TokenListl | 800EB390 | 0x14 | - | - | tu_CA860:2 | - | - | 0 | - | - | -
-no | _._9TokenList | 800EB3A4 | 0x24 | - | - | tu_BCAA0:1 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
-no | __9TokenList | 800EB3C8 | 0x10 | - | - | tu_BCAA0:1 | - | - | 0 | - | - | 1: tu_BE2F0
-no | clear__9TokenList | 800EB3D8 | 0x4C | - | - | tu_BCAA0:1 | - | _op_vdel | 0 | - | - | -
-no | indexOf__9TokenListl | 800EB424 | 0x48 | - | - | tu_102110:1 tu_103CB0:1 tu_967F0:2 tu_9F7C0:3 tu_AFA30:3 tu_B1680:2 tu_C2F00:2 tu_FE010:1 tu_FE880:5 tu_FF910:7 | - | - | 0 | - | - | -
-no | setAt__9TokenListlSc | 800EB46C | 0x18 | - | - | tu_8F080:1 | - | - | 0 | - | - | 1: tu_BE2F0
-no | resize__9TokenListUc | 800EB484 | 0x54 | - | - | tu_8F080:1 | - | _op_vnew | 0 | - | - | -
+START | getAt__9TokenListl | 800EB390 | 0x14 | - | - | player:2 | - | - | 0 | - | - | -
+no | _._9TokenList | 800EB3A4 | 0x24 | - | - | object_desc:1 | - | heap_pool_global | 0 | - | - | 29: sfx_voice sfx_set sfx_handle track_obj level_record demo_recording
+no | __9TokenList | 800EB3C8 | 0x10 | - | - | object_desc:1 | - | - | 0 | - | - | 1: route
+no | clear__9TokenList | 800EB3D8 | 0x4C | - | - | object_desc:1 | - | _op_vdel | 0 | - | - | -
+no | indexOf__9TokenListl | 800EB424 | 0x48 | - | - | ui_scroll_list:1 ui_title_screen:1 game_settings:2 ui_command_item:3 ui_element:3 ui_model_item:2 scripted_object:2 menu_slider:1 menu_name_entry:5 level_sign:7 | - | - | 0 | - | - | -
+no | setAt__9TokenListlSc | 800EB46C | 0x18 | - | - | odb_reader:1 | - | - | 0 | - | - | 1: route
+no | resize__9TokenListUc | 800EB484 | 0x54 | - | - | odb_reader:1 | - | _op_vnew | 0 | - | - | -

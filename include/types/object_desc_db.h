@@ -6,8 +6,8 @@
 struct ObjectDesc;
 class GameObject;
 
-// The object descriptions of the game (the `.OCB` files, read by Ocb_Read in tu_8E850),
-// by name; its one instance is gObjectDescDb (GameSession::unk3C). tu_BCFA0.
+// The object descriptions of the game (the `.OCB` files, read by Ocb_Read in ocb_reader),
+// by name; its one instance is gObjectDescDb (GameSession::unk3C). object_desc_db.
 class ObjectDescDb {
   public:
     /* 0x0 */ u32 count;

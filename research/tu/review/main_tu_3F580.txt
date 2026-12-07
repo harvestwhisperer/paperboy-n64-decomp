@@ -1,22 +1,22 @@
-# src/main/tu_3F580  us rom 3F580-3F814  vram 8003E980-8003EC14  17 functions
+# src/main/mus_sound_source  us rom 3F580-3F814  vram 8003E980-8003EC14  17 functions
 # rodata: 4 labels 80004090-800040E0
-# table _vt.14MusSoundSource (tu_3F580, 7 ptrs): _._14MusSoundSource start__14MusSoundSourcel stop__14MusSoundSource isPlaying__14MusSoundSource getBank__14MusSoundSource setPriority__14MusSoundSourcel update__14MusSoundSourceP13SoundListener
-# table _vt.11PakSaveFile (tu_49A80, 19 ptrs): getBank__14MusSoundSource  + elsewhere tu_43DD0:5 tu_463C0:3 tu_49630:3 tu_49A80:7
+# table _vt.14MusSoundSource (mus_sound_source, 7 ptrs): _._14MusSoundSource start__14MusSoundSourcel stop__14MusSoundSource isPlaying__14MusSoundSource getBank__14MusSoundSource setPriority__14MusSoundSourcel update__14MusSoundSourceP13SoundListener
+# table _vt.11PakSaveFile (pak_save_file, 19 ptrs): getBank__14MusSoundSource  + elsewhere gol_stream:5 save_game_file:3 rom_file:3 pak_save_file:7
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | getBank__14MusSoundSource | 8003E980 | 0xC | - | - | tbl:_vt.14MusSoundSource tbl:_vt.11PakSaveFile | - | - | 0 | - | - | 5: tu_10B520 tu_1AA60 tu_42940 tu_46B40 tu_ED560
-no | update__14MusSoundSourceP13SoundListener | 8003E98C | 0x54 | - | - | tbl:_vt.14MusSoundSource | - | tu_3D640 tu_40790 | 0 | - | - | -
-ro-no ro:shared _vt.14MusSoundSource da:- | isPlaying__14MusSoundSource | 8003E9E0 | 0x1C | - | - | tbl:_vt.14MusSoundSource | - | tu_40790 | 0 | - | - | -
-no | stop__14MusSoundSource | 8003E9FC | 0x1C | - | - | tbl:_vt.14MusSoundSource | - | tu_40790 | 0 | - | - | -
-no | start__14MusSoundSourcel | 8003EA18 | 0x44 | - | - | tbl:_vt.14MusSoundSource | - | tu_40790 | 0 | - | - | -
-no | releaseVoice__14MusSoundSource | 8003EA5C | 0x1C | - | _._14MusSoundSource | tu_3F820:3 | - | tu_40790 | 0 | - | - | -
-no | init__14MusSoundSourcel | 8003EA78 | 0x68 | - | - | tu_3F820:2 | - | tu_40790 | 3 | - | - | -
-ro-no ro:shared _vt.14MusSoundSource da:- | _._14MusSoundSource | 8003EAE0 | 0x54 | - | - | tbl:_vt.14MusSoundSource | releaseVoice__14MusSoundSource | tu_3D640 tu_40790 | 1 | - | - | -
-no | __14MusSoundSource | 8003EB34 | 0x44 | - | - | tu_3F820:2 | - | tu_3D640 tu_40790 | 1 | - | - | -
-no | resume__14MusSoundSource | 8003EB78 | 0x1C | - | - | - | - | tu_40790 | 0 | - | - | -
-no | pause__14MusSoundSource | 8003EB94 | 0x1C | - | - | - | - | tu_40790 | 0 | - | - | -
-ro-no ro:shared _vt.14MusSoundSource da:- | poll__14MusSoundSource | 8003EBB0 | 0x1C | - | - | - | - | tu_40790 | 0 | - | - | -
-no | setPriority__14MusSoundSourcel | 8003EBCC | 0x1C | - | - | tbl:_vt.14MusSoundSource | - | tu_40790 | 0 | - | - | -
+START | getBank__14MusSoundSource | 8003E980 | 0xC | - | - | tbl:_vt.14MusSoundSource tbl:_vt.11PakSaveFile | - | - | 0 | - | - | 5: world tiled_surface input_manager gol_file_parser gol_billboard
+no | update__14MusSoundSourceP13SoundListener | 8003E98C | 0x54 | - | - | tbl:_vt.14MusSoundSource | - | sound_source mus_sound_voice | 0 | - | - | -
+ro-no ro:shared _vt.14MusSoundSource da:- | isPlaying__14MusSoundSource | 8003E9E0 | 0x1C | - | - | tbl:_vt.14MusSoundSource | - | mus_sound_voice | 0 | - | - | -
+no | stop__14MusSoundSource | 8003E9FC | 0x1C | - | - | tbl:_vt.14MusSoundSource | - | mus_sound_voice | 0 | - | - | -
+no | start__14MusSoundSourcel | 8003EA18 | 0x44 | - | - | tbl:_vt.14MusSoundSource | - | mus_sound_voice | 0 | - | - | -
+no | releaseVoice__14MusSoundSource | 8003EA5C | 0x1C | - | _._14MusSoundSource | mus_sound_bank:3 | - | mus_sound_voice | 0 | - | - | -
+no | init__14MusSoundSourcel | 8003EA78 | 0x68 | - | - | mus_sound_bank:2 | - | mus_sound_voice | 3 | - | - | -
+ro-no ro:shared _vt.14MusSoundSource da:- | _._14MusSoundSource | 8003EAE0 | 0x54 | - | - | tbl:_vt.14MusSoundSource | releaseVoice__14MusSoundSource | sound_source mus_sound_voice | 1 | - | - | -
+no | __14MusSoundSource | 8003EB34 | 0x44 | - | - | mus_sound_bank:2 | - | sound_source mus_sound_voice | 1 | - | - | -
+no | resume__14MusSoundSource | 8003EB78 | 0x1C | - | - | - | - | mus_sound_voice | 0 | - | - | -
+no | pause__14MusSoundSource | 8003EB94 | 0x1C | - | - | - | - | mus_sound_voice | 0 | - | - | -
+ro-no ro:shared _vt.14MusSoundSource da:- | poll__14MusSoundSource | 8003EBB0 | 0x1C | - | - | - | - | mus_sound_voice | 0 | - | - | -
+no | setPriority__14MusSoundSourcel | 8003EBCC | 0x1C | - | - | tbl:_vt.14MusSoundSource | - | mus_sound_voice | 0 | - | - | -
 no | isInUse__14MusSoundSource | 8003EBE8 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | setBank__14MusSoundSourceP12MusSoundBank | 8003EBF4 | 0xC | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | setNext__14MusSoundSourceP14MusSoundSource | 8003EC00 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | getNext__14MusSoundSource | 8003EC08 | 0xC | - | - | - | - | - | 0 | - | - | 3: tu_41CE0 tu_42940 tu_EAD50
+no | getNext__14MusSoundSource | 8003EC08 | 0xC | - | - | - | - | - | 0 | - | - | 3: input_device input_manager gol_entity_group

@@ -1,6 +1,6 @@
-# src/main/tu_168C0  us rom 168C0-16964  vram 80015CC0-80015D64  3 functions
+# src/main/gol_transform_base  us rom 168C0-16964  vram 80015CC0-80015D64  3 functions
 # rodata: 1 labels 80001140-800011E0
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | removeChild__16GolTransformBaseP16GolTransformBase | 80015CC0 | 0x60 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | addChild__16GolTransformBaseP16GolTransformBase | 80015D20 | 0x24 | - | - | tu_ECC20:2 | - | - | 0 | - | - | -
-no | __16GolTransformBase | 80015D44 | 0x20 | - | - | tu_2B9C0:1 | - | - | 1 | - | - | -
+open ro:- da:- | addChild__16GolTransformBaseP16GolTransformBase | 80015D20 | 0x24 | - | - | gol_skeleton_base:2 | - | - | 0 | - | - | -
+no | __16GolTransformBase | 80015D44 | 0x20 | - | - | gol_transform:1 | - | - | 1 | - | - | -

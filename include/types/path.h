@@ -4,17 +4,17 @@
 #include "common.h"
 #include "types/vector.h"
 
-// tu_D9920's path: `count` points (`points`, a byte per point in `flags`), the length of the
+// path's path: `count` points (`points`, a byte per point in `flags`), the length of the
 // segment ending at each point (`segLen`) and the length up to each point (`cumLen`), both
 // rebuilt by updateLengths. `type` 1 is a polyline, 2 a cardinal spline of tension `tension`;
 // a `closed` path joins its last point to the first. Moving or turning a `relative` path moves
-// its points. tu_D71A0's behaviour follows one; tu_8BA90 builds them.
+// its points. strict_path_motion's behaviour follows one; ldb_reader builds them.
 class Path {
   public:
     /* 0x00 */ s32 type;
     /* 0x04 */ f32 unk4;
     /* 0x08 */ f32 tension;
-    /* 0x0C */ u32 count;      // tu_C2F00 reads it as a byte (`(u8)count`: lbu 0xF)
+    /* 0x0C */ u32 count;      // scripted_object reads it as a byte (`(u8)count`: lbu 0xF)
     /* 0x10 */ s32 unk10;
     /* 0x14 */ s32 closed;
     /* 0x18 */ s32 relative;

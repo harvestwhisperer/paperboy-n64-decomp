@@ -1,17 +1,17 @@
-# src/seg2/tu_D1840  us rom D1840-D5368  vram 80109460-8010CF88  12 functions
+# src/seg2/driving_motion  us rom D1840-D5368  vram 80109460-8010CF88  12 functions
 # rodata: 85 labels 800BB360-800BB500
 # data: 1 labels 80129010-80129020
-# table _vt.13DrivingMotion (tu_D1840, 6 ptrs): init__13DrivingMotionlP14ScriptedObject begin__13DrivingMotion update__13DrivingMotionl reset__13DrivingMotion  + elsewhere tu_D0710:2
+# table _vt.13DrivingMotion (driving_motion, 6 ptrs): init__13DrivingMotionlP14ScriptedObject begin__13DrivingMotion update__13DrivingMotionl reset__13DrivingMotion  + elsewhere motion_state:2
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | begin__13DrivingMotion | 80109460 | 0x244 | - | - | tbl:_vt.13DrivingMotion | - | tu_C2F00 | 8 | -; shared 1 | - | -
-no | reset__13DrivingMotion | 801096A4 | 0x1F0 | - | - | tbl:_vt.13DrivingMotion | - | tu_984C0 tu_C2F00 tu_CA860 | 3 | -; shared 1 | - | -
-no | update__13DrivingMotionl | 80109894 | 0x3270 | - | - | tbl:_vt.13DrivingMotion | Driving_PickGround | sqrtf tu_8EB0 tu_B78F0 tu_BFF50 tu_C2F00 tu_CA860 tu_DD50 tu_E27E0 tu_E2C0 | 70: FXfont || FXbundle | sDrivingClampedLen; shared 6 | - | -
-no | init__13DrivingMotionlP14ScriptedObject | 8010CB04 | 0x64 | - | - | tbl:_vt.13DrivingMotion | - | tu_D0710 | 0 | - | - | -
-no | Driving_PickGround | 8010CB68 | 0x1CC | - | update__13DrivingMotionl | - | - | tu_B78F0 | 0 | -; shared 2 | - | -
-no | _._13DrivingMotion | 8010CD34 | 0x24 | - | - | - | - | tu_D0710 | 1 | - | - | -
-no | __13DrivingMotion | 8010CD58 | 0xB0 | - | - | tu_D5370:1 | - | tu_D0710 | 3 | -; shared 1 | - | -
-no | respawn__13DrivingMotion | 8010CE08 | 0x74 | - | - | - | - | tu_CA860 | 0 | - | - | -
-no | Driving_SnapToGround | 8010CE7C | 0xC0 | - | - | tu_B4920:1 | - | tu_B78F0 | 1 | -; shared 1 | - | -
-no | hasPendingSafePos__13DrivingMotion | 8010CF3C | 0xC | - | - | - | - | - | 0 | - | - | 1: tu_D260
+START | begin__13DrivingMotion | 80109460 | 0x244 | - | - | tbl:_vt.13DrivingMotion | - | scripted_object | 8 | -; shared 1 | - | -
+no | reset__13DrivingMotion | 801096A4 | 0x1F0 | - | - | tbl:_vt.13DrivingMotion | - | camera_driver scripted_object player | 3 | -; shared 1 | - | -
+no | update__13DrivingMotionl | 80109894 | 0x3270 | - | - | tbl:_vt.13DrivingMotion | Driving_PickGround | sqrtf game_sub_context world_collision game_object scripted_object player name_utils particle_effect math | 70: FXfont || FXbundle | sDrivingClampedLen; shared 6 | - | -
+no | init__13DrivingMotionlP14ScriptedObject | 8010CB04 | 0x64 | - | - | tbl:_vt.13DrivingMotion | - | motion_state | 0 | - | - | -
+no | Driving_PickGround | 8010CB68 | 0x1CC | - | update__13DrivingMotionl | - | - | world_collision | 0 | -; shared 2 | - | -
+no | _._13DrivingMotion | 8010CD34 | 0x24 | - | - | - | - | motion_state | 1 | - | - | -
+no | __13DrivingMotion | 8010CD58 | 0xB0 | - | - | motion_state_factory:1 | - | motion_state | 3 | -; shared 1 | - | -
+no | respawn__13DrivingMotion | 8010CE08 | 0x74 | - | - | - | - | player | 0 | - | - | -
+no | Driving_SnapToGround | 8010CE7C | 0xC0 | - | - | collision_grid:1 | - | world_collision | 1 | -; shared 1 | - | -
+no | hasPendingSafePos__13DrivingMotion | 8010CF3C | 0xC | - | - | - | - | - | 0 | - | - | 1: game_component
 no | getPendingSafePos__13DrivingMotionP5Vec3f | 8010CF48 | 0x20 | - | - | - | - | - | 0 | - | - | -
 no | getSafePos__13DrivingMotionP5Vec3f | 8010CF68 | 0x20 | - | - | - | - | - | 0 | - | - | -

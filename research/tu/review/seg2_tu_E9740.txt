@@ -1,10 +1,10 @@
-# src/seg2/tu_E9740  us rom E9740-E99C8  vram 80121360-801215E8  6 functions
+# src/seg2/gol_img_file_writer  us rom E9740-E99C8  vram 80121360-801215E8  6 functions
 # rodata: 3 labels 800BCED0-800BCF40
-# table _vt.16GolImgFileWriter (tu_E9740, 10 ptrs): _._16GolImgFileWriter open__16GolImgFileWriterPCc close__16GolImgFileWriter  + elsewhere tu_109C0:2 tu_1BE30:5
+# table _vt.16GolImgFileWriter (gol_img_file_writer, 10 ptrs): _._16GolImgFileWriter open__16GolImgFileWriterPCc close__16GolImgFileWriter  + elsewhere boot:2 gol_img_file:5
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | open__16GolImgFileWriterPCc | 80121360 | 0x17C | - | - | tbl:_vt.16GolImgFileWriter | - | _op_vnew libc string tu_43DD0 | 2: \nFile:  ||  | - | - | -
-no | close__16GolImgFileWriter | 801214DC | 0x54 | - | _._16GolImgFileWriter | tbl:_vt.16GolImgFileWriter | - | _op_vdel tu_43DD0 | 0 | - | - | -
-ro-no ro:shared _vt.16GolImgFileWriter da:- | _._16GolImgFileWriter | 80121530 | 0x48 | - | - | tbl:_vt.16GolImgFileWriter | close__16GolImgFileWriter | tu_1BE30 | 1 | - | - | -
-no | __16GolImgFileWriter | 80121578 | 0x38 | - | - | - | - | tu_1BE30 | 1 | - | - | -
-open ro:- da:- | set__11PackedColorT0 | 801215B0 | 0x1C | - | - | tu_108580:1 tu_108B60:1 tu_10B520:1 | - | - | 0 | - | - | -
-no | __11PackedColor | 801215CC | 0x1C | - | - | tu_108B60:1 tu_10B520:1 tu_10F9E0:1 | - | - | 0 | - | - | -
+START | open__16GolImgFileWriterPCc | 80121360 | 0x17C | - | - | tbl:_vt.16GolImgFileWriter | - | _op_vnew libc string gol_stream | 2: \nFile:  ||  | - | - | -
+no | close__16GolImgFileWriter | 801214DC | 0x54 | - | _._16GolImgFileWriter | tbl:_vt.16GolImgFileWriter | - | _op_vdel gol_stream | 0 | - | - | -
+ro-no ro:shared _vt.16GolImgFileWriter da:- | _._16GolImgFileWriter | 80121530 | 0x48 | - | - | tbl:_vt.16GolImgFileWriter | close__16GolImgFileWriter | gol_img_file | 1 | - | - | -
+no | __16GolImgFileWriter | 80121578 | 0x38 | - | - | - | - | gol_img_file | 1 | - | - | -
+open ro:- da:- | set__11PackedColorT0 | 801215B0 | 0x1C | - | - | movie_light_event:1 movie:1 world:1 | - | - | 0 | - | - | -
+no | __11PackedColor | 801215CC | 0x1C | - | - | movie:1 world:1 directional_light:1 | - | - | 0 | - | - | -

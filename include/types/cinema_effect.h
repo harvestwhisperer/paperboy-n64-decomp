@@ -8,8 +8,8 @@ class CinemaElement;
 class MovieEvent;
 struct GolWorldEntity;
 
-// What the dispatchers read of a movie event (tu_108960's MovieEvent subclasses, sent by
-// tu_108B60 through the scene, tu_F5C80): the fields after the base's 0x20 bytes.
+// What the dispatchers read of a movie event (movie_event's MovieEvent subclasses, sent by
+// movie through the scene, cinema_scene): the fields after the base's 0x20 bytes.
 struct MovieEvent_Payload {
     /* 0x00 */ u8 pad0[0x20];
     union {
@@ -26,7 +26,7 @@ struct MovieEvent_Payload {
     };
 };
 
-// An effect of the scene (tu_F5C80; arrays of them, chained per name through `next`): a switch
+// An effect of the scene (cinema_scene; arrays of them, chained per name through `next`): a switch
 // on a scene element. Each dispatcher forwards one kind of event to the element while `on` is
 // set, else stops it (vfunc7).
 class CinemaEffect {

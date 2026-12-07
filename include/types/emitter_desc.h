@@ -11,9 +11,9 @@ struct GolNameTable;
 class MaterialAnim;
 class MaterialAnimTrack;
 
-// A named particle-emitter description of an `.emb` file (tu_FDB30; no vtable, named after its
+// A named particle-emitter description of an `.emb` file (emitter_desc; no vtable, named after its
 // constructor): spawn points, rate, chance and the particles' size, growth, lifetime and look.
-// ParticleEmitter emitters (tu_FCA00) run it.
+// ParticleEmitter emitters (particle_emitter) run it.
 class EmitterDesc {
   public:
     /* 0x00 */ Vec3f* points;        // spawn velocities (token 0x2B)

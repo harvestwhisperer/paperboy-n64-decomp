@@ -1,7 +1,7 @@
 #ifndef CINEMA_COLOR_RAMP_H
 #define CINEMA_COLOR_RAMP_H
 
-// The vtable stays asm (INCLUDE_RODATA in tu_FBD10) while the destructor waits for its name: this keeps the compiler from emitting it.
+// The vtable stays asm (INCLUDE_RODATA in cinema_color_ramp) while the destructor waits for its name: this keeps the compiler from emitting it.
 #pragma interface
 
 #include "common.h"
@@ -18,7 +18,7 @@ struct CinemaColorRamp_Arg {
     /* 0x1C */ s32 unk1C;
 };
 
-// A scene element (tu_FBD10) that ramps three values from `start` by `rate` per second and
+// A scene element (cinema_color_ramp) that ramps three values from `start` by `rate` per second and
 // hands them, with three constants, to its object (unk4) while running.
 class CinemaColorRamp : public CinemaElement {
   public:

@@ -1,14 +1,14 @@
-# src/seg3/tu_FB4B0  us rom FB4B0-FB9A8  vram 80133180-80133678  9 functions
+# src/seg3/cinema_text  us rom FB4B0-FB9A8  vram 80133180-80133678  9 functions
 # rodata: 3 labels 80129CF0-80129D60
 # data: 1 labels 801481B0-801481C0
-# table _vt.10CinemaText (tu_FB4B0, 9 ptrs): _._10CinemaText measure__10CinemaTextPlT1 drawContent__10CinemaTextP15GolRenderDevicellllff  + elsewhere tu_F5430:4 tu_F9800:2
+# table _vt.10CinemaText (cinema_text, 9 ptrs): _._10CinemaText measure__10CinemaTextPlT1 drawContent__10CinemaTextP15GolRenderDevicellllff  + elsewhere cinema_element:4 cinema_screen_element:2
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | parseText__10CinemaTextP13GolFileParserP11CinemaSceneP15GolRenderDevice | 80133180 | 0x1A8 | - | - | tu_F5C80:1 | - | _op_vnew libc string tu_46B40 tu_4BF70 tu_F9800 | 1 | gCinemaTextHeapId | - | -
+START | parseText__10CinemaTextP13GolFileParserP11CinemaSceneP15GolRenderDevice | 80133180 | 0x1A8 | - | - | cinema_scene:1 | - | _op_vnew libc string gol_file_parser heap_pool_global cinema_screen_element | 1 | gCinemaTextHeapId | - | -
 no | drawContent__10CinemaTextP15GolRenderDevicellllff | 80133328 | 0xF0 | - | - | tbl:_vt.10CinemaText | - | - | 0 | - | - | -
-no | measure__10CinemaTextPlT1 | 80133418 | 0x4C | - | - | tbl:_vt.10CinemaText | - | tu_18120 | 0 | - | - | -
-no | resetText__10CinemaText | 80133464 | 0x6C | - | _._10CinemaText | - | - | _op_vdel tu_F5430 tu_F9800 | 0 | - | - | -
-ro-no ro:shared D_80129CF0 da:shared gCinemaTextHeapId | bindText__10CinemaTextP11CinemaSceneP15GolRenderDevice | 801334D0 | 0xD8 | - | - | tu_F5C80:1 | - | libc tu_25B30 tu_465A0 tu_F5C80 | 2: : Unable to find font ||  | - | - | -
-no | initText__10CinemaText | 801335A8 | 0x2C | - | __10CinemaText | - | - | tu_F9800 | 0 | - | - | -
-no | _._10CinemaText | 801335D4 | 0x54 | - | - | tbl:_vt.10CinemaText | resetText__10CinemaText | tu_10CC0 tu_F9800 | 1 | - | - | -
-no | __10CinemaText | 80133628 | 0x44 | - | - | tu_F5C80:1 | initText__10CinemaText | tu_10CC0 tu_F9800 | 1 | - | - | -
+no | measure__10CinemaTextPlT1 | 80133418 | 0x4C | - | - | tbl:_vt.10CinemaText | - | gol_font_base | 0 | - | - | -
+no | resetText__10CinemaText | 80133464 | 0x6C | - | _._10CinemaText | - | - | _op_vdel cinema_element cinema_screen_element | 0 | - | - | -
+ro-no ro:shared D_80129CF0 da:shared gCinemaTextHeapId | bindText__10CinemaTextP11CinemaSceneP15GolRenderDevice | 801334D0 | 0xD8 | - | - | cinema_scene:1 | - | libc gol_render_device gol_string_table cinema_scene | 2: : Unable to find font ||  | - | - | -
+no | initText__10CinemaText | 801335A8 | 0x2C | - | __10CinemaText | - | - | cinema_screen_element | 0 | - | - | -
+no | _._10CinemaText | 801335D4 | 0x54 | - | - | tbl:_vt.10CinemaText | resetText__10CinemaText | gol_string cinema_screen_element | 1 | - | - | -
+no | __10CinemaText | 80133628 | 0x44 | - | - | cinema_scene:1 | initText__10CinemaText | gol_string cinema_screen_element | 1 | - | - | -
 no | CinemaText_SetHeapId | 8013366C | 0xC | - | - | - | - | - | 0 | gCinemaTextHeapId | - | -

@@ -22,7 +22,7 @@ struct ChaseCamera_Params {
 SIZE_ASSERT(ChaseCamera_Params, 0x24);
 
 
-// tu_98F50's CameraDriver: the paperboy's bike (one instance gChaseCamera). Slot 60 is its
+// chase_camera's CameraDriver: the paperboy's bike (one instance gChaseCamera). Slot 60 is its
 // physics step; slots 63..78 set the rider's inputs (0x420..0x42C); `gear` selects a row of the
 // handling table D_80127540.
 class ChaseCamera : public CameraDriver {

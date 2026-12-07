@@ -16,12 +16,12 @@ struct HouseKey {
 };
 SIZE_ASSERT(HouseKey, 0xC);
 
-// A 0x54-byte slot of tu_BE2F0's owner (gRoute): a house of the route. Its round objects
+// A 0x54-byte slot of route's owner (gRoute): a house of the route. Its round objects
 // point at it (ScriptedObject::slot) and up to two more register in `objs`.
 struct House {
     /* 0x00 */ s32 subscriber;
     /* 0x04 */ s32 delivered;
-    /* 0x08 */ s32 bonus;        // the paper went in (tu_BD9A0's perfect)
+    /* 0x08 */ s32 bonus;        // the paper went in (house_events's perfect)
     /* 0x0C */ s32 damaged;
     /* 0x10 */ s32 inUse;
     /* 0x14 */ Vec3f unk14;
@@ -72,7 +72,7 @@ struct House {
 };
 SIZE_ASSERT(House, 0x54);
 
-// The route (tu_BE2F0; its one instance is gRoute): 32 houses, `count` of them on the
+// The route (route; its one instance is gRoute): 32 houses, `count` of them on the
 // route in `order`, and the counts and delivery percentages made from them.
 struct Route {
     /* 0x000 */ u8 count;
@@ -120,7 +120,7 @@ struct Route {
 };
 SIZE_ASSERT(Route, 0xB28);
 
-// A set of bytes (tu_BE2F0; the `.OBB` holders' unk18, tu_B38C0).
+// A set of bytes (route; the `.OBB` holders' unk18, object_table).
 struct ByteSet {
     /* 0x0 */ u8 count;
     /* 0x4 */ s8* items;
@@ -128,7 +128,7 @@ struct ByteSet {
     ByteSet();
     ~ByteSet();
     void clear();
-    s32 contains(s32 v); // tu_B38C0 passes its s32 on unchanged
+    s32 contains(s32 v); // object_table passes its s32 on unchanged
     s32 indexOf(s32 v);
     void setAt(s8 v, s8 i);
     void alloc(s32 n);

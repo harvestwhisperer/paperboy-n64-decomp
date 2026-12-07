@@ -7,7 +7,7 @@ class N64Platform;
 class GolTextureSet;
 struct GolModelEntity;
 
-// What tu_90C10's makeTrackObj makes from a loaded resource (S3's TU; only the fields the
+// What track_obj_manager's makeTrackObj makes from a loaded resource (S3's TU; only the fields the
 // effects use are known): a model instance. The Master.EDB effects keep these in their
 // resource lists and hold the current one in Visual::unk0.
 struct Unk_800CAA20 {

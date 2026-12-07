@@ -5,8 +5,8 @@
 #include "types/render/gol_render_device.h"
 #include "types/surface/tiled_surface.h"
 
-// A set of tiled textures (tu_2DC10's N64TiledSurface), one of the render device's resource lists
-// (GolTiledSurfaceSet). The seg2 base (vtable _vt.16GolImageDatabase, tu_E8FD0) is only partly modelled by
+// A set of tiled textures (n64_tiled_surface's N64TiledSurface), one of the render device's resource lists
+// (GolTiledSurfaceSet). The seg2 base (vtable _vt.16GolImageDatabase, gol_image_database) is only partly modelled by
 // GolTiledSurfaceSet: it also owns `count`, slot 3 is func_8012100C and slots 7/8 are defined
 // (createEmpty, load); the overrides below with their labels stand in for them.
 struct N64TiledSurfaceSet : GolTiledSurfaceSet {

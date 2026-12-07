@@ -4,7 +4,7 @@
 #include "common.h"
 #include "types/motion_state.h"
 
-// tu_D0A00's behaviour (kind 0x29): its object copies its leader's (`obj->leader`) position,
+// attached_motion's behaviour (kind 0x29): its object copies its leader's (`obj->leader`) position,
 // orientation, state byte 0xD4, 0x144 and animation speed each update.
 class AttachedMotion : public MotionState {
   public:

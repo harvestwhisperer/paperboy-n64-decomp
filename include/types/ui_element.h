@@ -1,7 +1,7 @@
 #ifndef UI_ELEMENT_H
 #define UI_ELEMENT_H
 
-// The vtable stays asm (INCLUDE_RODATA in tu_AFA30, between the strings and the float literals):
+// The vtable stays asm (INCLUDE_RODATA in ui_element, between the strings and the float literals):
 // this keeps the compiler from emitting it.
 #pragma interface
 
@@ -9,10 +9,10 @@
 #include "types/scripted_object.h"
 #include "types/unk_800F1B78_props.h"
 
-// tu_AFA30: a menu screen's element (constructor __9UiElement, vtable _vt.9UiElement): the base
-// of the menu items of tu_9F5C0, tu_9F7C0, tu_9FDA0, tu_AEDE0, tu_B1680, tu_B1CC0 and seg3.
+// ui_element: a menu screen's element (constructor __9UiElement, vtable _vt.9UiElement): the base
+// of the menu items of ui_background_item, ui_command_item, ui_commands, controller_pak_menu, ui_model_item, ui_caption and seg3.
 // Its properties block (props) names up to eleven linked elements (UI_LINK_*);
-// tu_A2C70's screen manager walks a screen's elements through links[UI_LINK_NEXT] and routes
+// ui_manager's screen manager walks a screen's elements through links[UI_LINK_NEXT] and routes
 // the pad's actions to the focused one through the virtuals from vfunc60 on.
 class UiElement : public ScriptedObject {
   public:

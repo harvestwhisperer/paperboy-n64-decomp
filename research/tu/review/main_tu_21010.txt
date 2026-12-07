@@ -1,16 +1,16 @@
-# src/main/tu_21010  us rom 21010-21B34  vram 80020410-80020F34  11 functions
+# src/main/cmb_model_part_track_data  us rom 21010-21B34  vram 80020410-80020F34  11 functions
 # rodata: 5 labels 80001900-800019D0
 # data: 1 labels 80070B00-80070B10
-# table _vt.18GolTrackTextParser (tu_21010, 21 ptrs): _._18GolTrackTextParser  + elsewhere tu_40CC0:5 tu_43DD0:8 tu_46B40:1 tu_49630:6
+# table _vt.18GolTrackTextParser (cmb_model_part_track_data, 21 ptrs): _._18GolTrackTextParser  + elsewhere gol_text_parser:5 gol_stream:8 gol_file_parser:1 rom_file:6
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | load__21CmbModelPartTrackDataPCcl | 80020410 | 0x138 | - | - | - | read__21CmbModelPartTrackDataP13GolFileParser free__21CmbModelPartTrackData | tu_40D10 tu_46B40 tu_4BF70 | 3: .adb | - | - | -
-no | read__21CmbModelPartTrackDataP13GolFileParser | 80020548 | 0x318 | - | load__21CmbModelPartTrackDataPCcl | tu_11B40:1 | - | _op_vnew tu_46B40 tu_4BF70 | 2 | gTrackDataHeap | - | -
-ro-no ro:shared _vt.18GolTrackTextParser da:shared gTrackDataHeap | sampleOffset__21CmbModelPartTrackDataP5Vec3fP17CmbModelPartTrackfl | 80020860 | 0x2A0 | - | - | tu_1F7F0:3 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.18GolTrackTextParser da:shared gTrackDataHeap | sampleRotation__21CmbModelPartTrackDataPfP17CmbModelPartTrackfl | 80020B00 | 0x224 | - | - | tu_1F7F0:3 | getRotation__21CmbModelPartTrackDatalPf | tu_E2C0 | 0 | - | - | -
+START | load__21CmbModelPartTrackDataPCcl | 80020410 | 0x138 | - | - | - | read__21CmbModelPartTrackDataP13GolFileParser free__21CmbModelPartTrackData | gol_bin_parser gol_file_parser heap_pool_global | 3: .adb | - | - | -
+no | read__21CmbModelPartTrackDataP13GolFileParser | 80020548 | 0x318 | - | load__21CmbModelPartTrackDataPCcl | gol_animation_table:1 | - | _op_vnew gol_file_parser heap_pool_global | 2 | gTrackDataHeap | - | -
+ro-no ro:shared _vt.18GolTrackTextParser da:shared gTrackDataHeap | sampleOffset__21CmbModelPartTrackDataP5Vec3fP17CmbModelPartTrackfl | 80020860 | 0x2A0 | - | - | gol_animated_entity:3 | - | - | 0 | - | - | -
+ro-no ro:shared _vt.18GolTrackTextParser da:shared gTrackDataHeap | sampleRotation__21CmbModelPartTrackDataPfP17CmbModelPartTrackfl | 80020B00 | 0x224 | - | - | gol_animated_entity:3 | getRotation__21CmbModelPartTrackDatalPf | math | 0 | - | - | -
 no | getRotation__21CmbModelPartTrackDatalPf | 80020D24 | 0x80 | - | sampleRotation__21CmbModelPartTrackDataPfP17CmbModelPartTrackfl | - | - | - | 1 | - | - | -
-no | setHeap__21CmbModelPartTrackDatal | 80020DA4 | 0xC | - | - | tu_7FE0:1 | - | - | 0 | gTrackDataHeap | - | -
-ro-no ro:shared _vt.18GolTrackTextParser da:- | mirrorY__21CmbModelPartTrackData | 80020DB0 | 0x90 | - | - | tu_11B40:1 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.18GolTrackTextParser da:- | free__21CmbModelPartTrackData | 80020E40 | 0x74 | - | load__21CmbModelPartTrackDataPCcl _._21CmbModelPartTrackData | tu_11B40:1 | - | _op_vdel | 0 | - | - | -
-no | _._21CmbModelPartTrackData | 80020EB4 | 0x44 | - | - | tu_11B40:1 | free__21CmbModelPartTrackData | tu_4BF70 | 0 | - | - | -
-no | __21CmbModelPartTrackData | 80020EF8 | 0x20 | - | - | tu_11B40:1 | - | - | 0 | - | - | -
-no | _._18GolTrackTextParser | 80020F18 | 0x1C | - | - | tbl:_vt.18GolTrackTextParser | - | tu_46B40 | 0 | - | - | 19: tu_10A650 tu_10B520 tu_10FA40 tu_11B40 tu_17910 tu_21F80
+no | setHeap__21CmbModelPartTrackDatal | 80020DA4 | 0xC | - | - | pak_note_name:1 | - | - | 0 | gTrackDataHeap | - | -
+ro-no ro:shared _vt.18GolTrackTextParser da:- | mirrorY__21CmbModelPartTrackData | 80020DB0 | 0x90 | - | - | gol_animation_table:1 | - | - | 0 | - | - | -
+ro-no ro:shared _vt.18GolTrackTextParser da:- | free__21CmbModelPartTrackData | 80020E40 | 0x74 | - | load__21CmbModelPartTrackDataPCcl _._21CmbModelPartTrackData | gol_animation_table:1 | - | _op_vdel | 0 | - | - | -
+no | _._21CmbModelPartTrackData | 80020EB4 | 0x44 | - | - | gol_animation_table:1 | free__21CmbModelPartTrackData | heap_pool_global | 0 | - | - | -
+no | __21CmbModelPartTrackData | 80020EF8 | 0x20 | - | - | gol_animation_table:1 | - | - | 0 | - | - | -
+no | _._18GolTrackTextParser | 80020F18 | 0x1C | - | - | tbl:_vt.18GolTrackTextParser | - | gol_file_parser | 0 | - | - | 19: movie_set world material_anim gol_animation_table gol_font_table gol_model_material_table

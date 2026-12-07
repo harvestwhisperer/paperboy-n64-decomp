@@ -21,7 +21,7 @@ struct MessageSender {
 };
 SIZE_ASSERT(MessageSender, 0xC);
 
-// tu_93D30: the message dispatcher (its one instance is gMessageDispatcher). Objects register in a slot
+// message_dispatcher: the message dispatcher (its one instance is gMessageDispatcher). Objects register in a slot
 // (their unk34) with a type; listeners subscribe to one object's slot or to every object of a
 // type, for one message key.
 class MessageDispatcher {

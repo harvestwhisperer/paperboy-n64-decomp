@@ -1,17 +1,17 @@
-# src/seg2/tu_96380  us rom 96380-967E8  vram 800CDFA0-800CE408  9 functions
+# src/seg2/long_name_table  us rom 96380-967E8  vram 800CDFA0-800CE408  9 functions
 # rodata: 4 labels 800B4880-800B4910
-# table _vt.15TrackObjManager (tu_90C10, 3 ptrs): init__13LongNameTableUl clear__13LongNameTable  + elsewhere tu_90C10:1
-# table _vt.13LongNameTable (tu_96380, 3 ptrs): _._13LongNameTable init__13LongNameTableUl clear__13LongNameTable
-# table _vt.9UiManager (tu_A2C70, 6 ptrs): init__13LongNameTableUl clear__13LongNameTable  + elsewhere tu_A2C70:4
-# table _vt.11ObjectTable (tu_B38C0, 6 ptrs): init__13LongNameTableUl clear__13LongNameTable  + elsewhere tu_109C0:1 tu_B38C0:3
-# table _vt.17GameObjectManager (tu_BA380, 6 ptrs): init__13LongNameTableUl clear__13LongNameTable  + elsewhere tu_BA380:4
+# table _vt.15TrackObjManager (track_obj_manager, 3 ptrs): init__13LongNameTableUl clear__13LongNameTable  + elsewhere track_obj_manager:1
+# table _vt.13LongNameTable (long_name_table, 3 ptrs): _._13LongNameTable init__13LongNameTableUl clear__13LongNameTable
+# table _vt.9UiManager (ui_manager, 6 ptrs): init__13LongNameTableUl clear__13LongNameTable  + elsewhere ui_manager:4
+# table _vt.11ObjectTable (object_table, 6 ptrs): init__13LongNameTableUl clear__13LongNameTable  + elsewhere boot:1 object_table:3
+# table _vt.17GameObjectManager (game_object_manager, 6 ptrs): init__13LongNameTableUl clear__13LongNameTable  + elsewhere game_object_manager:4
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | findByValue__13LongNameTablePvPc | 800CDFA0 | 0x64 | - | - | - | - | libc | 0 | - | - | -
-no | findByName__13LongNameTablePCc | 800CE004 | 0x108 | - | - | tu_90C10:15 tu_BA380:5 | - | libc | 0 | - | - | -
-no | addName__13LongNameTablePCcPv | 800CE10C | 0x160 | - | - | tu_90C10:15 tu_BA380:5 | - | libc | 2: : Duplicate name encountered ||  | - | - | -
-no | clear__13LongNameTable | 800CE26C | 0x38 | - | _._13LongNameTable | tbl:_vt.15TrackObjManager tbl:_vt.13LongNameTable tbl:_vt.9UiManager tbl:_vt.11ObjectTable tbl:_vt.17GameObjectManager | - | _op_vdel | 0 | - | - | 1: tu_25690
-no | init__13LongNameTableUl | 800CE2A4 | 0x94 | - | - | tbl:_vt.15TrackObjManager tbl:_vt.13LongNameTable tbl:_vt.9UiManager tbl:_vt.11ObjectTable tbl:_vt.17GameObjectManager tu_BA380:1 | - | _op_vnew libc | 2 | - | - | -
-no | _._13LongNameTable | 800CE338 | 0x50 | - | - | tbl:_vt.13LongNameTable tu_90C10:1 tu_B38C0:1 | clear__13LongNameTable | tu_4BF70 | 1 | - | - | -
-no | __13LongNameTable | 800CE388 | 0x1C | - | - | tu_90C10:1 tu_B38C0:1 | - | - | 1 | - | - | -
-no | hasEntries__13LongNameTable | 800CE3A4 | 0xC | - | - | - | - | - | 0 | - | - | 5: tu_10B520 tu_17880 tu_25690 tu_455F0 tu_E1460
+no | findByName__13LongNameTablePCc | 800CE004 | 0x108 | - | - | track_obj_manager:15 game_object_manager:5 | - | libc | 0 | - | - | -
+no | addName__13LongNameTablePCcPv | 800CE10C | 0x160 | - | - | track_obj_manager:15 game_object_manager:5 | - | libc | 2: : Duplicate name encountered ||  | - | - | -
+no | clear__13LongNameTable | 800CE26C | 0x38 | - | _._13LongNameTable | tbl:_vt.15TrackObjManager tbl:_vt.13LongNameTable tbl:_vt.9UiManager tbl:_vt.11ObjectTable tbl:_vt.17GameObjectManager | - | _op_vdel | 0 | - | - | 1: gol_name_table
+no | init__13LongNameTableUl | 800CE2A4 | 0x94 | - | - | tbl:_vt.15TrackObjManager tbl:_vt.13LongNameTable tbl:_vt.9UiManager tbl:_vt.11ObjectTable tbl:_vt.17GameObjectManager game_object_manager:1 | - | _op_vnew libc | 2 | - | - | -
+no | _._13LongNameTable | 800CE338 | 0x50 | - | - | tbl:_vt.13LongNameTable track_obj_manager:1 object_table:1 | clear__13LongNameTable | heap_pool_global | 1 | - | - | -
+no | __13LongNameTable | 800CE388 | 0x1C | - | - | track_obj_manager:1 object_table:1 | - | - | 1 | - | - | -
+no | hasEntries__13LongNameTable | 800CE3A4 | 0xC | - | - | - | - | - | 0 | - | - | 5: world gdb_model_index_array_base gol_name_table gol_file_source effect
 open ro:- da:- | hash__13LongNameTablePCc | 800CE3B0 | 0x58 | - | - | - | - | - | 0 | - | - | -

@@ -9,8 +9,8 @@ class GolRenderDevice;
 class N64Camera;
 class CameraDriver;
 
-// tu_9C470's camera rig (constructor __9CameraRig, 0x40 bytes, one instance gCameraRig, built
-// by tu_86D20): two cameras made by the platform's factory and registered with the render
+// camera_rig's camera rig (constructor __9CameraRig, 0x40 bytes, one instance gCameraRig, built
+// by game_session): two cameras made by the platform's factory and registered with the render
 // device (unk8 the game view, set up from the game's view angle and clip distances; unkC a
 // fixed one), the start position and orientation of unk8, and the round objects
 // (CameraDriver) that drive them, one of them selected (unk3C).

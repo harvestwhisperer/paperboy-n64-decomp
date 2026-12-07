@@ -5,14 +5,14 @@
 #include "types/util/input_event_queue.h"
 
 // A pair of button codes (InputDevice::getButtonState masks) of the tables at 0x34 and 0x44,
-// set from .data arrays by the game state that builds the handler (tu_86D20).
+// set from .data arrays by the game state that builds the handler (game_session).
 struct AxisButtonPair {
     /* 0x0 */ s32 unk0;
     /* 0x4 */ s32 unk4;
 };
 SIZE_ASSERT(AxisButtonPair, 0x8);
 
-// The button and analog maps a device gets when tu_9D0B0 binds it to the handler
+// The button and analog maps a device gets when input_router binds it to the handler
 // (InputDevice::setCodeMaps), one pair per device slot.
 struct InputHandler_Maps {
     /* 0x0 */ u16* buttons;
@@ -22,10 +22,10 @@ SIZE_ASSERT(InputHandler_Maps, 0x8);
 
 // An input handler: a queue of input events (InputEventQueue; a bound InputDevice pushes into it:
 // the device's `handler` is this queue) that a subclass drains in vfunc3, mapping each event's
-// button through the device's button map. tu_9D0B0's InputRouter binds devices to handlers and
+// button through the device's button map. input_router's InputRouter binds devices to handlers and
 // computes their analog values (`axes`).
-// Abstract; tu_86D20 builds the subclasses CameraInput (tu_9CD20, the rider), MenuInput
-// (tu_9E2B0, the menus) and tu_9E530's.
+// Abstract; game_session builds the subclasses CameraInput (camera_input, the rider), MenuInput
+// (menu_input, the menus) and player_input's.
 class InputHandler {
   public:
     /* 0x00 */ InputEventQueue queue;
@@ -35,7 +35,7 @@ class InputHandler {
     };
     /* 0x34 */ AxisButtonPair unk34[2];
     /* 0x44 */ AxisButtonPair unk44[2];
-    /* 0x54 */ f32 axes[2]; // the two analog values tu_9D0B0 computes each frame
+    /* 0x54 */ f32 axes[2]; // the two analog values input_router computes each frame
     /* 0x5C */ s32 unk5C;
     /* 0x60 */ s32 unk60;
     /* 0x64 */ // vtable

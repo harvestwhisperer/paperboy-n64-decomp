@@ -1,8 +1,8 @@
-# src/seg2/tu_C2E50 — Unk_800B8DA0, an empty subclass of tu_C2F00's game object
+# src/seg2/tu_C2E50 — Unk_800B8DA0, an empty subclass of scripted_object's game object
 
 ## Summary
 - Purpose: `Unk_800B8DA0` (vtable `_vt.12Unk_800B8DA0`, constructor `__12Unk_800B8DA0`) derives from
-  tu_C2F00's `ScriptedObject` (vtable `_vt.14ScriptedObject`, constructor `__14ScriptedObject`) and adds no
+  scripted_object's `ScriptedObject` (vtable `_vt.14ScriptedObject`, constructor `__14ScriptedObject`) and adds no
   fields; its three overrides (slots 24, 26, 57) only call the base's. The vtable is in this
   TU's `.rodata` (the key function, the destructor, is here); the class's constructor is called
   from nowhere in the asm (seg3 or a table may make it).

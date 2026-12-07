@@ -1,16 +1,16 @@
-# src/main/tu_2DC10  us rom 2DC10-2EBE8  vram 8002D010-8002DFE8  11 functions
+# src/main/n64_tiled_surface  us rom 2DC10-2EBE8  vram 8002D010-8002DFE8  11 functions
 # rodata: 6 labels 80002A60-80002AC0
 # data: 1 labels 80072BE0-80072BF0
-# table _vt.15N64TiledSurface (tu_2DC10, 8 ptrs): allocTileWidths__15N64TiledSurface allocTileHeights__15N64TiledSurface allocTiles__15N64TiledSurface setupTile__15N64TiledSurfaceUlUlP16GolSurfaceFormat _._15N64TiledSurface reset__15N64TiledSurface getTile__15N64TiledSurfaceUlUl  + elsewhere tu_1AA60:1
+# table _vt.15N64TiledSurface (n64_tiled_surface, 8 ptrs): allocTileWidths__15N64TiledSurface allocTileHeights__15N64TiledSurface allocTiles__15N64TiledSurface setupTile__15N64TiledSurfaceUlUlP16GolSurfaceFormat _._15N64TiledSurface reset__15N64TiledSurface getTile__15N64TiledSurfaceUlUl  + elsewhere tiled_surface:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | N64TiledSurface_DrawRegion | 8002D010 | 0xBAC | - | N64TiledSurface_Draw | tu_318E0:2 | - | tu_2C6A0 tu_318E0 | 4 | - | - | -
-no | N64TiledSurface_SetHeapId | 8002DBBC | 0xC | - | - | tu_7FE0:1 | - | - | 0 | gTiledSurfaceHeapId | - | -
+START | N64TiledSurface_DrawRegion | 8002D010 | 0xBAC | - | N64TiledSurface_Draw | n64_render_context:2 | - | n64_display_list n64_render_context | 4 | - | - | -
+no | N64TiledSurface_SetHeapId | 8002DBBC | 0xC | - | - | pak_note_name:1 | - | - | 0 | gTiledSurfaceHeapId | - | -
 no | getTile__15N64TiledSurfaceUlUl | 8002DBC8 | 0x30 | - | - | tbl:_vt.15N64TiledSurface | - | - | 0 | - | - | -
-no | N64TiledSurface_Draw | 8002DBF8 | 0x48 | - | - | tu_318E0:2 | N64TiledSurface_DrawRegion | - | 0 | - | - | -
+no | N64TiledSurface_Draw | 8002DBF8 | 0x48 | - | - | n64_render_context:2 | N64TiledSurface_DrawRegion | - | 0 | - | - | -
 ro-no ro:shared _vt.15N64TiledSurface da:shared gTiledSurfaceHeapId | setupTile__15N64TiledSurfaceUlUlP16GolSurfaceFormat | 8002DC40 | 0x90 | - | - | tbl:_vt.15N64TiledSurface | - | - | 0 | - | - | -
-ro-no ro:shared _vt.15N64TiledSurface da:shared gTiledSurfaceHeapId | allocTiles__15N64TiledSurface | 8002DCD0 | 0x100 | - | - | tbl:_vt.15N64TiledSurface | - | _op_vnew tu_29B80 tu_313F0 tu_4BF70 | 2 | gTiledSurfaceHeapId | - | -
-ro-no ro:shared D_80002A60 da:shared gTiledSurfaceHeapId | allocTileHeights__15N64TiledSurface | 8002DDD0 | 0x64 | - | - | tbl:_vt.15N64TiledSurface | - | _op_vnew tu_4BF70 | 1 | gTiledSurfaceHeapId | - | -
-no | allocTileWidths__15N64TiledSurface | 8002DE34 | 0x64 | - | - | tbl:_vt.15N64TiledSurface | - | _op_vnew tu_4BF70 | 1 | gTiledSurfaceHeapId | - | -
-no | reset__15N64TiledSurface | 8002DE98 | 0xC8 | - | _._15N64TiledSurface | tbl:_vt.15N64TiledSurface | - | _op_vdel tu_1AA60 | 0 | - | - | -
-ro-no ro:shared _vt.15N64TiledSurface da:- | _._15N64TiledSurface | 8002DF60 | 0x48 | - | - | tbl:_vt.15N64TiledSurface | reset__15N64TiledSurface | tu_1AA60 | 1 | - | - | -
-no | __15N64TiledSurface | 8002DFA8 | 0x40 | - | - | tu_2EBF0:1 tu_39890:1 | - | tu_1AA60 | 1 | - | - | -
+ro-no ro:shared _vt.15N64TiledSurface da:shared gTiledSurfaceHeapId | allocTiles__15N64TiledSurface | 8002DCD0 | 0x100 | - | - | tbl:_vt.15N64TiledSurface | - | _op_vnew gol_texture n64_palette heap_pool_global | 2 | gTiledSurfaceHeapId | - | -
+ro-no ro:shared D_80002A60 da:shared gTiledSurfaceHeapId | allocTileHeights__15N64TiledSurface | 8002DDD0 | 0x64 | - | - | tbl:_vt.15N64TiledSurface | - | _op_vnew heap_pool_global | 1 | gTiledSurfaceHeapId | - | -
+no | allocTileWidths__15N64TiledSurface | 8002DE34 | 0x64 | - | - | tbl:_vt.15N64TiledSurface | - | _op_vnew heap_pool_global | 1 | gTiledSurfaceHeapId | - | -
+no | reset__15N64TiledSurface | 8002DE98 | 0xC8 | - | _._15N64TiledSurface | tbl:_vt.15N64TiledSurface | - | _op_vdel tiled_surface | 0 | - | - | -
+ro-no ro:shared _vt.15N64TiledSurface da:- | _._15N64TiledSurface | 8002DF60 | 0x48 | - | - | tbl:_vt.15N64TiledSurface | reset__15N64TiledSurface | tiled_surface | 1 | - | - | -
+no | __15N64TiledSurface | 8002DFA8 | 0x40 | - | - | n64_tiled_surface_set:1 n64_platform:1 | - | tiled_surface | 1 | - | - | -

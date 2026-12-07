@@ -1,10 +1,10 @@
-# src/main/tu_3BEB0  us rom 3BEB0-3C02C  vram 8003B2B0-8003B42C  5 functions
+# src/main/n64_zbuffer  us rom 3BEB0-3C02C  vram 8003B2B0-8003B42C  5 functions
 # rodata: 2 labels 80003A00-80003A80
 # data: 1 labels 800740C0-800740D0
-# table _vt.10N64ZBuffer (tu_3BEB0, 13 ptrs): _._10N64ZBuffer  + elsewhere tu_16970:12
+# table _vt.10N64ZBuffer (n64_zbuffer, 13 ptrs): _._10N64ZBuffer  + elsewhere gol_surface:12
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | free__10N64ZBuffer | 8003B2B0 | 0x4C | - | _._10N64ZBuffer | tu_318E0:1 | - | _op_vdel | 0 | - | - | -
-no | allocate__10N64ZBufferlP10GolSurface | 8003B2FC | 0xA4 | - | - | tu_318E0:2 | - | _op_vnew tu_4BF70 | 1 | gZBufferHeapId | - | -
-ro-no ro:align da:shared gZBufferHeapId | setHeapId__10N64ZBufferl | 8003B3A0 | 0xC | - | - | tu_7FE0:1 | - | - | 0 | gZBufferHeapId | - | -
-no | _._10N64ZBuffer | 8003B3AC | 0x48 | - | - | tbl:_vt.10N64ZBuffer tu_318E0:1 | free__10N64ZBuffer | tu_16970 | 1 | - | - | -
-no | __10N64ZBuffer | 8003B3F4 | 0x38 | - | - | tu_318E0:1 | - | tu_2A4A0 | 1 | - | - | -
+START | free__10N64ZBuffer | 8003B2B0 | 0x4C | - | _._10N64ZBuffer | n64_render_context:1 | - | _op_vdel | 0 | - | - | -
+no | allocate__10N64ZBufferlP10GolSurface | 8003B2FC | 0xA4 | - | - | n64_render_context:2 | - | _op_vnew heap_pool_global | 1 | gZBufferHeapId | - | -
+ro-no ro:align da:shared gZBufferHeapId | setHeapId__10N64ZBufferl | 8003B3A0 | 0xC | - | - | pak_note_name:1 | - | - | 0 | gZBufferHeapId | - | -
+no | _._10N64ZBuffer | 8003B3AC | 0x48 | - | - | tbl:_vt.10N64ZBuffer n64_render_context:1 | free__10N64ZBuffer | gol_surface | 1 | - | - | -
+no | __10N64ZBuffer | 8003B3F4 | 0x38 | - | - | n64_render_context:1 | - | gol_attached_surface | 1 | - | - | -

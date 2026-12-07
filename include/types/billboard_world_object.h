@@ -4,7 +4,7 @@
 #include "common.h"
 #include "types/world_object.h"
 
-// A world object of one track object (tu_DFF10), drawn as a billboard (GolRenderDevice::drawBillboard).
+// A world object of one track object (billboard_world_object), drawn as a billboard (GolRenderDevice::drawBillboard).
 class BillboardWorldObject : public WorldObject {
   public:
     BillboardWorldObject();

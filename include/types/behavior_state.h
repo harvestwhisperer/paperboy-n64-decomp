@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-// tu_B48D0: a 12-byte element of the `.OBB` holders' unk8 array: two words the `.OBB` loader
+// behavior_state: a 12-byte element of the `.OBB` holders' unk8 array: two words the `.OBB` loader
 // sets (set), the second 0x27 (none) when built.
 class BehaviorState {
   public:

@@ -7,7 +7,7 @@
 #include "types/vector.h"
 #include "types/motion_state.h"
 
-// tu_D67B0's behaviour (kind 0x2B): spins its object about the vertical axis at `rate` radians
+// rotating_motion's behaviour (kind 0x2B): spins its object about the vertical axis at `rate` radians
 // a second (key 0x33 in sixteenths of pi, else 2 pi) from the direction it had on start.
 class RotatingMotion : public MotionState {
   public:

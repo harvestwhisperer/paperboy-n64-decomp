@@ -11,7 +11,7 @@ class ObjectBehavior;
 
 #define UNK_800B8730_MAX_NAMES 200
 
-// tu_BA380: the round's object manager (one instance, gGameObjectManager; the game session's unk34).
+// game_object_manager: the round's object manager (one instance, gGameObjectManager; the game session's unk34).
 // It makes the game objects of the track objects (makeObject), keeps them in its list
 // (ObjectTable) and runs them each frame, and shares the `.OBB` holders (ObjectBehavior) and
 // `.ODB` databases (OdbFile) they use by name, counting references.

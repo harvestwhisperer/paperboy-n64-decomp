@@ -1,7 +1,7 @@
 #ifndef CINEMA_TEXT_H
 #define CINEMA_TEXT_H
 
-// The vtable stays asm (INCLUDE_RODATA in tu_FB4B0) while the constructor and destructor wait
+// The vtable stays asm (INCLUDE_RODATA in cinema_text) while the constructor and destructor wait
 // for their names: this keeps the compiler from emitting it.
 #pragma interface
 
@@ -11,7 +11,7 @@
 
 struct GolFontBase;
 
-// The text scene element (tu_FB4B0, vtable D_80129D10, ": Unable to find font"): draws a text
+// The text scene element (cinema_text, vtable D_80129D10, ": Unable to find font"): draws a text
 // with the device's font `name`, either its own (token 0x41) or entry `unk6C` of the cinema
 // player's string table `unk50` (token 0x40).
 class CinemaText : public CinemaScreenElement {

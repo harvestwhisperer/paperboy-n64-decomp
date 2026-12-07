@@ -5,12 +5,12 @@
 #include "types/gol_world_entity.h"
 #include "types/dispatch_message.h"
 
-// A GolWorldEntity with one more (empty) virtual and a virtual destructor (tu_98440); the base
-// of DispatchEntity (tu_92F70) and, through it, of the player's world entity (tu_BFF50).
+// A GolWorldEntity with one more (empty) virtual and a virtual destructor (message_entity); the base
+// of DispatchEntity (dispatch_entity) and, through it, of the player's world entity (game_object).
 class MessageEntity : public GolWorldEntity {
   public:
     MessageEntity();
-    // Receives a message from the dispatcher (tu_93D30).
+    // Receives a message from the dispatcher (message_dispatcher).
     virtual void onMessage(DispatchMessage msg);
     virtual ~MessageEntity();
 };

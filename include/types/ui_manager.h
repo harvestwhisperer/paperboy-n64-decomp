@@ -1,7 +1,7 @@
 #ifndef UI_MANAGER_H
 #define UI_MANAGER_H
 
-// The vtable stays asm (INCLUDE_RODATA in tu_A2C70): this keeps the compiler from emitting it.
+// The vtable stays asm (INCLUDE_RODATA in ui_manager): this keeps the compiler from emitting it.
 #pragma interface
 
 #include "common.h"
@@ -31,7 +31,7 @@ struct UiManager_Action {
 };
 SIZE_ASSERT(UiManager_Action, 0xC);
 
-// tu_A2C70: the menu/HUD screen manager (constructor __9UiManager, one instance gUiManager):
+// ui_manager: the menu/HUD screen manager (constructor __9UiManager, one instance gUiManager):
 // each game state makes one; it builds the UI's elements from the level data (buildElements),
 // shows a screen's elements (a chain through links[UI_LINK_NEXT]) by its four-letter name
 // (showScreen), routes the pad's actions to the focused element and draws the round's HUD

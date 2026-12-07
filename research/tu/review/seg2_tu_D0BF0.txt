@@ -1,11 +1,11 @@
-# src/seg2/tu_D0BF0  us rom D0BF0-D1838  vram 80108810-80109458  7 functions
+# src/seg2/chase_motion  us rom D0BF0-D1838  vram 80108810-80109458  7 functions
 # rodata: 21 labels 800BB2D0-800BB360
-# table _vt.11ChaseMotion (tu_D0BF0, 6 ptrs): setParam__11ChaseMotionG15MotionState_Arg begin__11ChaseMotion update__11ChaseMotionl  + elsewhere tu_D0710:3
+# table _vt.11ChaseMotion (chase_motion, 6 ptrs): setParam__11ChaseMotionG15MotionState_Arg begin__11ChaseMotion update__11ChaseMotionl  + elsewhere motion_state:3
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | update__11ChaseMotionl | 80108810 | 0xAF4 | - | - | tbl:_vt.11ChaseMotion | - | sqrtf tu_8FDA0 tu_B4920 tu_B78F0 tu_BFF50 tu_C2F00 tu_E2C0 tu_EA5D0 | 20 | -; shared 1 | - | -
-no | _._15ChaseDumbMotion | 80109304 | 0x24 | - | - | - | - | tu_D0710 | 1 | - | - | 1: tu_D0BF0
-no | __15ChaseDumbMotion | 80109328 | 0x60 | - | - | tu_D5370:1 | - | tu_B78F0 tu_D0710 | 1 | - | - | -
-no | _._11ChaseMotion | 80109388 | 0x24 | - | - | tu_D5C90:1 | - | tu_D0710 | 1 | - | - | 1: tu_D0BF0
-no | __11ChaseMotion | 801093AC | 0x48 | - | - | tu_D5370:1 tu_D5C90:1 | - | tu_B78F0 tu_D0710 | 1 | - | - | -
-no | begin__11ChaseMotion | 801093F4 | 0x5C | - | - | tbl:_vt.11ChaseMotion | - | tu_B78F0 tu_C2F00 | 0 | - | - | -
+START | update__11ChaseMotionl | 80108810 | 0xAF4 | - | - | tbl:_vt.11ChaseMotion | - | sqrtf track_obj collision_grid world_collision game_object scripted_object math gol_world_entity | 20 | -; shared 1 | - | -
+no | _._15ChaseDumbMotion | 80109304 | 0x24 | - | - | - | - | motion_state | 1 | - | - | 1: chase_motion
+no | __15ChaseDumbMotion | 80109328 | 0x60 | - | - | motion_state_factory:1 | - | world_collision motion_state | 1 | - | - | -
+no | _._11ChaseMotion | 80109388 | 0x24 | - | - | flee_motion:1 | - | motion_state | 1 | - | - | 1: chase_motion
+no | __11ChaseMotion | 801093AC | 0x48 | - | - | motion_state_factory:1 flee_motion:1 | - | world_collision motion_state | 1 | - | - | -
+no | begin__11ChaseMotion | 801093F4 | 0x5C | - | - | tbl:_vt.11ChaseMotion | - | world_collision scripted_object | 0 | - | - | -
 ro-no ro:shared _vt.11ChaseMotion da:- | setParam__11ChaseMotionG15MotionState_Arg | 80109450 | 0x8 | - | - | tbl:_vt.11ChaseMotion | - | - | 0 | - | - | -

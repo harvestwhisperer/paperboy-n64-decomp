@@ -1,32 +1,32 @@
-# src/seg2/tu_E3450  us rom E3450-E448C  vram 8011B070-8011C0AC  30 functions
+# src/seg2/effect_database  us rom E3450-E448C  vram 8011B070-8011C0AC  30 functions
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | releaseAll__14EffectDatabase | 8011B070 | 0x1AC | - | - | tu_E1810:1 | releaseModel__14EffectDatabaseP17ModelEffectRecord releaseType4__14EffectDatabaseP17EffectType4Record releaseTrail__14EffectDatabaseP17TrailEffectRecord releaseParticle__14EffectDatabaseP20ParticleEffectRecord releasePaletteCycle__14EffectDatabaseP18PaletteCycleRecord releaseType2__14EffectDatabaseP17EffectType2Record releaseType1__14EffectDatabaseP17EffectType1Record | _op_vdel tu_E3380 | 0 | - | - | -
-no | loadUsed__14EffectDatabase | 8011B21C | 0x1CC | - | - | tu_E1810:1 | loadParticle__14EffectDatabaseP20ParticleEffectRecord loadTrail__14EffectDatabaseP17TrailEffectRecord loadModel__14EffectDatabaseP17ModelEffectRecord loadType4__14EffectDatabaseP17EffectType4Record loadPaletteCycle__14EffectDatabaseP18PaletteCycleRecord loadType2__14EffectDatabaseP17EffectType2Record loadType1__14EffectDatabaseP17EffectType1Record | tu_E3380 | 0 | - | - | -
-no | loadParticle__14EffectDatabaseP20ParticleEffectRecord | 8011B3E8 | 0xD0 | - | loadUsed__14EffectDatabase | - | - | tu_90C10 tu_E47D0 tu_EB720 | 0 | -; shared 3 | - | -
-no | loadTrail__14EffectDatabaseP17TrailEffectRecord | 8011B4B8 | 0x10C | - | loadUsed__14EffectDatabase | - | - | _op_vnew tu_90C10 tu_E47D0 | 0 | -; shared 3 | - | -
-no | releaseModel__14EffectDatabaseP17ModelEffectRecord | 8011B5C4 | 0x54 | - | releaseAll__14EffectDatabase | - | - | tu_90C10 tu_BCFA0 | 0 | -; shared 2 | - | -
-no | loadModel__14EffectDatabaseP17ModelEffectRecord | 8011B618 | 0x8C | - | loadUsed__14EffectDatabase | - | - | tu_90C10 tu_BCFA0 tu_E47D0 | 0 | -; shared 4 | - | -
+START | releaseAll__14EffectDatabase | 8011B070 | 0x1AC | - | - | effect_master:1 | releaseModel__14EffectDatabaseP17ModelEffectRecord releaseType4__14EffectDatabaseP17EffectType4Record releaseTrail__14EffectDatabaseP17TrailEffectRecord releaseParticle__14EffectDatabaseP20ParticleEffectRecord releasePaletteCycle__14EffectDatabaseP18PaletteCycleRecord releaseType2__14EffectDatabaseP17EffectType2Record releaseType1__14EffectDatabaseP17EffectType1Record | _op_vdel effect_record | 0 | - | - | -
+no | loadUsed__14EffectDatabase | 8011B21C | 0x1CC | - | - | effect_master:1 | loadParticle__14EffectDatabaseP20ParticleEffectRecord loadTrail__14EffectDatabaseP17TrailEffectRecord loadModel__14EffectDatabaseP17ModelEffectRecord loadType4__14EffectDatabaseP17EffectType4Record loadPaletteCycle__14EffectDatabaseP18PaletteCycleRecord loadType2__14EffectDatabaseP17EffectType2Record loadType1__14EffectDatabaseP17EffectType1Record | effect_record | 0 | - | - | -
+no | loadParticle__14EffectDatabaseP20ParticleEffectRecord | 8011B3E8 | 0xD0 | - | loadUsed__14EffectDatabase | - | - | track_obj_manager effect_resource_list particle_system | 0 | -; shared 3 | - | -
+no | loadTrail__14EffectDatabaseP17TrailEffectRecord | 8011B4B8 | 0x10C | - | loadUsed__14EffectDatabase | - | - | _op_vnew track_obj_manager effect_resource_list | 0 | -; shared 3 | - | -
+no | releaseModel__14EffectDatabaseP17ModelEffectRecord | 8011B5C4 | 0x54 | - | releaseAll__14EffectDatabase | - | - | track_obj_manager object_desc_db | 0 | -; shared 2 | - | -
+no | loadModel__14EffectDatabaseP17ModelEffectRecord | 8011B618 | 0x8C | - | loadUsed__14EffectDatabase | - | - | track_obj_manager object_desc_db effect_resource_list | 0 | -; shared 4 | - | -
 no | releaseType4__14EffectDatabaseP17EffectType4Record | 8011B6A4 | 0x8 | - | releaseAll__14EffectDatabase | - | - | - | 0 | - | - | -
 no | loadType4__14EffectDatabaseP17EffectType4Record | 8011B6AC | 0x8 | - | loadUsed__14EffectDatabase | - | - | - | 0 | - | - | -
-no | releaseTrail__14EffectDatabaseP17TrailEffectRecord | 8011B6B4 | 0xCC | - | releaseAll__14EffectDatabase | - | - | _op_vdel tu_90C10 | 0 | -; shared 1 | - | -
-open ro:- da:- | releaseParticle__14EffectDatabaseP20ParticleEffectRecord | 8011B780 | 0x84 | - | releaseAll__14EffectDatabase | - | - | tu_90C10 | 0 | -; shared 1 | - | -
+no | releaseTrail__14EffectDatabaseP17TrailEffectRecord | 8011B6B4 | 0xCC | - | releaseAll__14EffectDatabase | - | - | _op_vdel track_obj_manager | 0 | -; shared 1 | - | -
+open ro:- da:- | releaseParticle__14EffectDatabaseP20ParticleEffectRecord | 8011B780 | 0x84 | - | releaseAll__14EffectDatabase | - | - | track_obj_manager | 0 | -; shared 1 | - | -
 no | releasePaletteCycle__14EffectDatabaseP18PaletteCycleRecord | 8011B804 | 0x8 | - | releaseAll__14EffectDatabase | - | - | - | 0 | - | - | -
 no | loadPaletteCycle__14EffectDatabaseP18PaletteCycleRecord | 8011B80C | 0x8 | - | loadUsed__14EffectDatabase | - | - | - | 0 | - | - | -
 no | releaseType2__14EffectDatabaseP17EffectType2Record | 8011B814 | 0x8 | - | releaseAll__14EffectDatabase | - | - | - | 0 | - | - | -
 no | loadType2__14EffectDatabaseP17EffectType2Record | 8011B81C | 0x8 | - | loadUsed__14EffectDatabase | - | - | - | 0 | - | - | -
 no | releaseType1__14EffectDatabaseP17EffectType1Record | 8011B824 | 0x8 | - | releaseAll__14EffectDatabase | - | - | - | 0 | - | - | -
 no | loadType1__14EffectDatabaseP17EffectType1Record | 8011B82C | 0x8 | - | loadUsed__14EffectDatabase | - | - | - | 0 | - | - | -
-no | purgeUnused__14EffectDatabase | 8011B834 | 0xA4 | - | - | - | - | tu_E3380 | 0 | - | - | -
-no | addType1__14EffectDatabasePCc | 8011B8D8 | 0xD0 | - | - | tu_8AF90:1 | - | _op_vdel _op_vnew string tu_4BF70 tu_DD50 tu_E4630 | 0 | - | - | -
-no | addType2__14EffectDatabasePCc | 8011B9A8 | 0xD0 | - | - | tu_8AF90:1 | - | _op_vdel _op_vnew string tu_4BF70 tu_DD50 tu_E4630 | 0 | - | - | -
-no | addPaletteCycle__14EffectDatabasePCc | 8011BA78 | 0xD0 | - | - | tu_8AF90:1 | - | _op_vdel _op_vnew string tu_4BF70 tu_DD50 tu_E4500 | 0 | - | - | -
-no | addTrail__14EffectDatabasePCc | 8011BB48 | 0xD0 | - | - | tu_8AF90:1 | - | _op_vdel _op_vnew string tu_4BF70 tu_DD50 tu_E4710 | 0 | - | - | -
-no | addParticle__14EffectDatabasePCc | 8011BC18 | 0xD0 | - | - | tu_8AF90:1 | - | _op_vdel _op_vnew string tu_4BF70 tu_DD50 tu_E4560 | 0 | - | - | -
-no | addModel__14EffectDatabasePCc | 8011BCE8 | 0xD0 | - | - | tu_8AF90:1 | - | _op_vdel _op_vnew string tu_4BF70 tu_DD50 tu_E4490 | 0 | - | - | -
-no | addType4__14EffectDatabasePCc | 8011BDB8 | 0xD0 | - | - | tu_8AF90:1 | - | _op_vdel _op_vnew string tu_4BF70 tu_DD50 tu_E33D0 | 0 | - | - | -
-no | add__14EffectDatabaseP12EffectRecordPCc | 8011BE88 | 0xB8 | - | - | - | - | _op_vdel _op_vnew string tu_DD50 | 0 | - | - | -
-open ro:- da:- | findByName__14EffectDatabasePCc | 8011BF40 | 0x94 | - | - | tu_8D9F0:1 tu_90C10:1 tu_E1810:1 | - | tu_DD50 | 0 | - | - | -
+no | purgeUnused__14EffectDatabase | 8011B834 | 0xA4 | - | - | - | - | effect_record | 0 | - | - | -
+no | addType1__14EffectDatabasePCc | 8011B8D8 | 0xD0 | - | - | edb_reader:1 | - | _op_vdel _op_vnew string heap_pool_global name_utils effect_type_records | 0 | - | - | -
+no | addType2__14EffectDatabasePCc | 8011B9A8 | 0xD0 | - | - | edb_reader:1 | - | _op_vdel _op_vnew string heap_pool_global name_utils effect_type_records | 0 | - | - | -
+no | addPaletteCycle__14EffectDatabasePCc | 8011BA78 | 0xD0 | - | - | edb_reader:1 | - | _op_vdel _op_vnew string heap_pool_global name_utils palette_cycle_record | 0 | - | - | -
+no | addTrail__14EffectDatabasePCc | 8011BB48 | 0xD0 | - | - | edb_reader:1 | - | _op_vdel _op_vnew string heap_pool_global name_utils trail_effect_record | 0 | - | - | -
+no | addParticle__14EffectDatabasePCc | 8011BC18 | 0xD0 | - | - | edb_reader:1 | - | _op_vdel _op_vnew string heap_pool_global name_utils particle_effect_record | 0 | - | - | -
+no | addModel__14EffectDatabasePCc | 8011BCE8 | 0xD0 | - | - | edb_reader:1 | - | _op_vdel _op_vnew string heap_pool_global name_utils model_effect_record | 0 | - | - | -
+no | addType4__14EffectDatabasePCc | 8011BDB8 | 0xD0 | - | - | edb_reader:1 | - | _op_vdel _op_vnew string heap_pool_global name_utils effect_type4_record | 0 | - | - | -
+no | add__14EffectDatabaseP12EffectRecordPCc | 8011BE88 | 0xB8 | - | - | - | - | _op_vdel _op_vnew string name_utils | 0 | - | - | -
+open ro:- da:- | findByName__14EffectDatabasePCc | 8011BF40 | 0x94 | - | - | obb_loader:1 track_obj_manager:1 effect_master:1 | - | name_utils | 0 | - | - | -
 no | grow__14EffectDatabase | 8011BFD4 | 0x74 | - | - | - | - | _op_vdel _op_vnew string | 0 | - | - | -
-no | init__14EffectDatabase | 8011C048 | 0x8 | - | - | tu_E1810:1 | - | - | 0 | - | - | -
-open ro:- da:- | _._14EffectDatabase | 8011C050 | 0x20 | - | - | tu_E1810:1 | - | tu_E3380 | 0 | -; shared 1 | - | -
-open ro:- da:- | __14EffectDatabase | 8011C070 | 0x3C | - | - | tu_E1810:1 | - | tu_E3380 | 0 | -; shared 1 | - | -
+no | init__14EffectDatabase | 8011C048 | 0x8 | - | - | effect_master:1 | - | - | 0 | - | - | -
+open ro:- da:- | _._14EffectDatabase | 8011C050 | 0x20 | - | - | effect_master:1 | - | effect_record | 0 | -; shared 1 | - | -
+open ro:- da:- | __14EffectDatabase | 8011C070 | 0x3C | - | - | effect_master:1 | - | effect_record | 0 | -; shared 1 | - | -

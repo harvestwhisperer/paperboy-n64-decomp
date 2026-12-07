@@ -1,16 +1,16 @@
-# src/seg2/tu_B78F0  us rom B78F0-B8300  vram 800EF510-800EFF20  12 functions
+# src/seg2/world_collision  us rom B78F0-B8300  vram 800EF510-800EFF20  12 functions
 # rodata: 12 labels 800B8640-800B8670
 # data: 1 labels 801286B0-801286D0
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | followGround__14WorldCollisionP11GroundProbe | 800EF510 | 0x318 | - | - | tu_CA860:1 tu_D0BF0:1 tu_D1840:1 tu_D5D70:1 tu_D6330:1 tu_D69F0:1 tu_D7A70:1 tu_D85A0:1 tu_D9020:1 | - | libc tu_E2C0 tu_E5AB0 | 3 | - | - | -
-no | snapToGround__14WorldCollisionP5Vec3fP11GolTriangleT1ll | 800EF828 | 0x2B8 | - | - | - | - | libc tu_E2C0 tu_E5AB0 | 4 | - | - | -
-ro-no ro:align da:- | rayCast__14WorldCollisionP5Vec3fT1P11GolTriangleT1T1Pl | 800EFAE0 | 0x160 | - | - | tu_D1840:1 tu_D5660:1 tu_D85A0:1 | - | tu_E5AB0 | 1 | - | - | -
-open+ ro:ok da:- | rayCastLocal__14WorldCollisionP5Vec3fT1P11GolTriangleT1 | 800EFC40 | 0x8C | - | - | tu_98F50:1 tu_D1840:1 | - | tu_E5AB0 | 1 | - | - | -
-no | setWorld__14WorldCollisionP13CollideObject | 800EFCCC | 0x8 | - | - | tu_86D20:1 tu_D1840:1 | - | - | 0 | - | - | -
-no | onFrame__14WorldCollision | 800EFCD4 | 0x8 | - | - | tu_D9810:1 | - | - | 0 | - | - | -
-no | onReset__14WorldCollision | 800EFCDC | 0x8 | - | - | tu_D9810:1 | - | - | 0 | - | - | -
-no | liftToGround__14WorldCollisionP5Vec3f | 800EFCE4 | 0x14C | - | - | tu_B4920:2 | - | libc tu_E5AB0 | 2 | - | - | -
-ro-no ro:align da:- | reset__11GroundProbe | 800EFE30 | 0x8C | - | __11GroundProbe | tu_D0BF0:1 tu_D5660:1 tu_D5D70:1 tu_D6330:1 tu_D69F0:1 tu_D7A70:1 tu_D85A0:1 tu_D9020:1 | - | - | 1 | - | - | -
-no | __11GroundProbe | 800EFEBC | 0x28 | - | - | tu_98F50:1 tu_CA860:1 tu_D0BF0:2 tu_D5660:1 tu_D5D70:1 tu_D6330:1 tu_D69F0:1 tu_D6F50:1 tu_D7A70:1 tu_D85A0:1 tu_D9020:1 | reset__11GroundProbe | - | 0 | - | - | -
-no | _._14WorldCollision | 800EFEE4 | 0x2C | - | - | tu_D9810:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
-open ro:- da:- | __14WorldCollision | 800EFF10 | 0x10 | - | - | tu_D9810:1 | - | - | 0 | -; shared 1 | - | -
+START | followGround__14WorldCollisionP11GroundProbe | 800EF510 | 0x318 | - | - | player:1 chase_motion:1 driving_motion:1 forward_motion:1 goto_motion:1 slide_motion:1 wander_motion:1 animation_motion:1 homing_motion:1 | - | libc math bsp_tree | 3 | - | - | -
+no | snapToGround__14WorldCollisionP5Vec3fP11GolTriangleT1ll | 800EF828 | 0x2B8 | - | - | - | - | libc math bsp_tree | 4 | - | - | -
+ro-no ro:align da:- | rayCast__14WorldCollisionP5Vec3fT1P11GolTriangleT1T1Pl | 800EFAE0 | 0x160 | - | - | driving_motion:1 falling_motion:1 animation_motion:1 | - | bsp_tree | 1 | - | - | -
+open+ ro:ok da:- | rayCastLocal__14WorldCollisionP5Vec3fT1P11GolTriangleT1 | 800EFC40 | 0x8C | - | - | chase_camera:1 driving_motion:1 | - | bsp_tree | 1 | - | - | -
+no | setWorld__14WorldCollisionP13CollideObject | 800EFCCC | 0x8 | - | - | game_session:1 driving_motion:1 | - | - | 0 | - | - | -
+no | onFrame__14WorldCollision | 800EFCD4 | 0x8 | - | - | collision_manager:1 | - | - | 0 | - | - | -
+no | onReset__14WorldCollision | 800EFCDC | 0x8 | - | - | collision_manager:1 | - | - | 0 | - | - | -
+no | liftToGround__14WorldCollisionP5Vec3f | 800EFCE4 | 0x14C | - | - | collision_grid:2 | - | libc bsp_tree | 2 | - | - | -
+ro-no ro:align da:- | reset__11GroundProbe | 800EFE30 | 0x8C | - | __11GroundProbe | chase_motion:1 falling_motion:1 forward_motion:1 goto_motion:1 slide_motion:1 wander_motion:1 animation_motion:1 homing_motion:1 | - | - | 1 | - | - | -
+no | __11GroundProbe | 800EFEBC | 0x28 | - | - | chase_camera:1 player:1 chase_motion:2 falling_motion:1 forward_motion:1 goto_motion:1 slide_motion:1 smashing_motion:1 wander_motion:1 animation_motion:1 homing_motion:1 | reset__11GroundProbe | - | 0 | - | - | -
+no | _._14WorldCollision | 800EFEE4 | 0x2C | - | - | collision_manager:1 | - | heap_pool_global | 0 | -; shared 1 | - | -
+open ro:- da:- | __14WorldCollision | 800EFF10 | 0x10 | - | - | collision_manager:1 | - | - | 0 | -; shared 1 | - | -

@@ -8,7 +8,7 @@
 struct GolModelMaterialTable;
 class GolMaterial;
 
-// A material animation track (tu_110160): plays keys `first`..`first + count - 1` of a key array
+// A material animation track (material_anim_track): plays keys `first`..`first + count - 1` of a key array
 // (MaterialKey: a material and the frame it starts on) over `length` frames at `rate` frames
 // per millisecond, setting entry `index` of a model's material table. Flags: 1 = set up,
 // 2 = playing, 4 = looping.

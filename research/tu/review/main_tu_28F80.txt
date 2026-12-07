@@ -1,14 +1,14 @@
-# src/main/tu_28F80  us rom 28F80-29290  vram 80028380-80028690  9 functions
+# src/main/gdb_model_index_array  us rom 28F80-29290  vram 80028380-80028690  9 functions
 # rodata: 2 labels 800022C0-800022F0
 # data: 1 labels 80070B70-80070B80
-# table _vt.18GdbModelIndexArray (tu_28F80, 4 ptrs): _._18GdbModelIndexArray read__18GdbModelIndexArrayP13GolFileParser free__18GdbModelIndexArray allocate__18GdbModelIndexArrayl
+# table _vt.18GdbModelIndexArray (gdb_model_index_array, 4 ptrs): _._18GdbModelIndexArray read__18GdbModelIndexArrayP13GolFileParser free__18GdbModelIndexArray allocate__18GdbModelIndexArrayl
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | read__18GdbModelIndexArrayP13GolFileParser | 80028380 | 0x158 | - | - | tbl:_vt.18GdbModelIndexArray | - | _op_vnew libc tu_46B40 tu_4BF70 | 1 | gModelIndexArrayHeapId | - | -
-no | GdbModelIndexArray_SetHeapId | 800284D8 | 0xC | - | - | tu_7FE0:1 | - | - | 0 | gModelIndexArrayHeapId | - | -
+START | read__18GdbModelIndexArrayP13GolFileParser | 80028380 | 0x158 | - | - | tbl:_vt.18GdbModelIndexArray | - | _op_vnew libc gol_file_parser heap_pool_global | 1 | gModelIndexArrayHeapId | - | -
+no | GdbModelIndexArray_SetHeapId | 800284D8 | 0xC | - | - | pak_note_name:1 | - | - | 0 | gModelIndexArrayHeapId | - | -
 no | free__18GdbModelIndexArray | 800284E4 | 0x38 | - | _._18GdbModelIndexArray | tbl:_vt.18GdbModelIndexArray | - | _op_vdel | 0 | - | - | -
-no | allocate__18GdbModelIndexArrayl | 8002851C | 0xA0 | - | - | tbl:_vt.18GdbModelIndexArray | - | _op_vnew libc tu_4BF70 | 1 | gModelIndexArrayHeapId | - | -
-no | _._18GdbModelIndexArray | 800285BC | 0x48 | - | - | tbl:_vt.18GdbModelIndexArray | free__18GdbModelIndexArray | tu_17880 | 1 | - | - | -
-no | __18GdbModelIndexArray | 80028604 | 0x38 | - | - | tu_23450:2 | - | tu_17880 | 1 | - | - | -
-no | getTriangles__18GdbModelIndexArray | 8002863C | 0xC | - | - | - | - | - | 0 | - | - | 19: tu_108960 tu_10B520 tu_16970 tu_17440 tu_25B30 tu_27750
+no | allocate__18GdbModelIndexArrayl | 8002851C | 0xA0 | - | - | tbl:_vt.18GdbModelIndexArray | - | _op_vnew libc heap_pool_global | 1 | gModelIndexArrayHeapId | - | -
+no | _._18GdbModelIndexArray | 800285BC | 0x48 | - | - | tbl:_vt.18GdbModelIndexArray | free__18GdbModelIndexArray | gdb_model_index_array_base | 1 | - | - | -
+no | __18GdbModelIndexArray | 80028604 | 0x38 | - | - | gol_model_base:2 | - | gdb_model_index_array_base | 1 | - | - | -
+no | getTriangles__18GdbModelIndexArray | 8002863C | 0xC | - | - | - | - | - | 0 | - | - | 19: movie_event world gol_surface gol_draw_state gol_render_device gol_texture_palette
 no | setTriangle__18GdbModelIndexArraylPCQ218GdbModelIndexArray7Indices | 80028648 | 0x38 | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | getTriangle__18GdbModelIndexArrayl | 80028680 | 0x10 | - | - | - | - | - | 0 | - | - | -

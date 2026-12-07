@@ -1,21 +1,21 @@
-# src/seg2/tu_9F7C0  us rom 9F7C0-9FD9C  vram 800D73E0-800D79BC  21 functions
+# src/seg2/ui_command_item  us rom 9F7C0-9FD9C  vram 800D73E0-800D79BC  21 functions
 # rodata: 6 labels 800B5BD0-800B5E60
-# table _vt.13UiCommandItem (tu_9F7C0, 76 ptrs): _._13UiCommandItem release__13UiCommandItem advance__13UiCommandIteml render__13UiCommandItem reset__13UiCommandItem focusIn__13UiCommandItem focusOut__13UiCommandItem select__13UiCommandItem pressRight__13UiCommandItem releaseRight__13UiCommandItem pressLeft__13UiCommandItem releaseLeft__13UiCommandItem pressUp__13UiCommandItem releaseUp__13UiCommandItem pressDown__13UiCommandItem releaseDown__13UiCommandItem func_800D7994 func_800D798C func_800D7984 func_800D797C  + elsewhere tu_AFA30:2 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
-# table _vt.12UiOptionItem (tu_B13E0, 76 ptrs): focusIn__13UiCommandItem focusOut__13UiCommandItem pressRight__13UiCommandItem releaseRight__13UiCommandItem pressLeft__13UiCommandItem releaseLeft__13UiCommandItem pressUp__13UiCommandItem releaseUp__13UiCommandItem pressDown__13UiCommandItem releaseDown__13UiCommandItem func_800D7994 func_800D798C func_800D7984 func_800D797C  + elsewhere tu_AFA30:2 tu_B13E0:6 tu_BFF50:19 tu_C2F00:16 tu_EA5D0:19
+# table _vt.13UiCommandItem (ui_command_item, 76 ptrs): _._13UiCommandItem release__13UiCommandItem advance__13UiCommandIteml render__13UiCommandItem reset__13UiCommandItem focusIn__13UiCommandItem focusOut__13UiCommandItem select__13UiCommandItem pressRight__13UiCommandItem releaseRight__13UiCommandItem pressLeft__13UiCommandItem releaseLeft__13UiCommandItem pressUp__13UiCommandItem releaseUp__13UiCommandItem pressDown__13UiCommandItem releaseDown__13UiCommandItem func_800D7994 func_800D798C func_800D7984 func_800D797C  + elsewhere ui_element:2 game_object:19 scripted_object:16 gol_world_entity:19
+# table _vt.12UiOptionItem (ui_option_item, 76 ptrs): focusIn__13UiCommandItem focusOut__13UiCommandItem pressRight__13UiCommandItem releaseRight__13UiCommandItem pressLeft__13UiCommandItem releaseLeft__13UiCommandItem pressUp__13UiCommandItem releaseUp__13UiCommandItem pressDown__13UiCommandItem releaseDown__13UiCommandItem func_800D7994 func_800D798C func_800D7984 func_800D797C  + elsewhere ui_element:2 ui_option_item:6 game_object:19 scripted_object:16 gol_world_entity:19
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | render__13UiCommandItem | 800D73E0 | 0x104 | - | - | tbl:_vt.13UiCommandItem | - | libc sprintf tu_AFA30 tu_DBE20 | 4: NGN || Name:  | -; shared 2 | - | -
-no | focusIn__13UiCommandItem | 800D74E4 | 0xD8 | - | - | tbl:_vt.13UiCommandItem tbl:_vt.12UiOptionItem | - | tu_1F7F0 tu_9FDA0 tu_AFA30 tu_B3770 | 0 | -; shared 1 | - | -
-no | select__13UiCommandItem | 800D75BC | 0xD0 | - | - | tbl:_vt.13UiCommandItem tu_B13E0:1 | - | tu_1F7F0 tu_9FDA0 tu_AFA30 tu_B3770 | 0 | -; shared 1 | - | -
-no | pressDown__13UiCommandItem | 800D768C | 0x30 | - | - | tbl:_vt.13UiCommandItem tbl:_vt.12UiOptionItem | - | - | 0 | - | - | 3: tu_102110 tu_9F7C0
-no | pressUp__13UiCommandItem | 800D76BC | 0x30 | - | - | tbl:_vt.13UiCommandItem tbl:_vt.12UiOptionItem | - | - | 0 | - | - | 3: tu_102110 tu_9F7C0
-no | pressLeft__13UiCommandItem | 800D76EC | 0x64 | - | - | tbl:_vt.13UiCommandItem tbl:_vt.12UiOptionItem | - | tu_9FDA0 tu_AFA30 | 0 | -; shared 1 | - | -
-ro-no ro:shared _vt.13UiCommandItem da:- | pressRight__13UiCommandItem | 800D7750 | 0x64 | - | - | tbl:_vt.13UiCommandItem tbl:_vt.12UiOptionItem | - | tu_9FDA0 tu_AFA30 | 0 | -; shared 1 | - | -
-no | focusOut__13UiCommandItem | 800D77B4 | 0x90 | - | - | tbl:_vt.13UiCommandItem tbl:_vt.12UiOptionItem | - | tu_1F7F0 tu_B3770 | 0 | - | - | -
-no | _._13UiCommandItem | 800D7844 | 0x24 | - | - | tbl:_vt.13UiCommandItem tu_B13E0:1 | - | tu_AFA30 | 1 | - | - | -
-no | __13UiCommandItem | 800D7868 | 0x38 | - | - | tu_A2C70:1 tu_B13E0:1 | - | tu_AFA30 | 1 | - | - | -
-ro-no ro:shared _vt.13UiCommandItem da:- | release__13UiCommandItem | 800D78A0 | 0x1C | - | - | tbl:_vt.13UiCommandItem tu_B13E0:1 | - | tu_AFA30 | 0 | - | - | 12: tu_102110 tu_103130 tu_103CB0 tu_1049B0 tu_9F5C0 tu_AEDE0
-no | advance__13UiCommandIteml | 800D78BC | 0x6C | - | - | tbl:_vt.13UiCommandItem | - | tu_9FDA0 tu_AFA30 | 0 | -; shared 1 | - | -
-no | reset__13UiCommandItem | 800D7928 | 0x54 | - | - | tbl:_vt.13UiCommandItem | - | tu_1F7F0 tu_AFA30 | 0 | - | - | 1: tu_9F5C0
+START | render__13UiCommandItem | 800D73E0 | 0x104 | - | - | tbl:_vt.13UiCommandItem | - | libc sprintf ui_element text_renderer | 4: NGN || Name:  | -; shared 2 | - | -
+no | focusIn__13UiCommandItem | 800D74E4 | 0xD8 | - | - | tbl:_vt.13UiCommandItem tbl:_vt.12UiOptionItem | - | gol_animated_entity ui_commands ui_element token_list | 0 | -; shared 1 | - | -
+no | select__13UiCommandItem | 800D75BC | 0xD0 | - | - | tbl:_vt.13UiCommandItem ui_option_item:1 | - | gol_animated_entity ui_commands ui_element token_list | 0 | -; shared 1 | - | -
+no | pressDown__13UiCommandItem | 800D768C | 0x30 | - | - | tbl:_vt.13UiCommandItem tbl:_vt.12UiOptionItem | - | - | 0 | - | - | 3: ui_scroll_list ui_command_item
+no | pressUp__13UiCommandItem | 800D76BC | 0x30 | - | - | tbl:_vt.13UiCommandItem tbl:_vt.12UiOptionItem | - | - | 0 | - | - | 3: ui_scroll_list ui_command_item
+no | pressLeft__13UiCommandItem | 800D76EC | 0x64 | - | - | tbl:_vt.13UiCommandItem tbl:_vt.12UiOptionItem | - | ui_commands ui_element | 0 | -; shared 1 | - | -
+ro-no ro:shared _vt.13UiCommandItem da:- | pressRight__13UiCommandItem | 800D7750 | 0x64 | - | - | tbl:_vt.13UiCommandItem tbl:_vt.12UiOptionItem | - | ui_commands ui_element | 0 | -; shared 1 | - | -
+no | focusOut__13UiCommandItem | 800D77B4 | 0x90 | - | - | tbl:_vt.13UiCommandItem tbl:_vt.12UiOptionItem | - | gol_animated_entity token_list | 0 | - | - | -
+no | _._13UiCommandItem | 800D7844 | 0x24 | - | - | tbl:_vt.13UiCommandItem ui_option_item:1 | - | ui_element | 1 | - | - | -
+no | __13UiCommandItem | 800D7868 | 0x38 | - | - | ui_manager:1 ui_option_item:1 | - | ui_element | 1 | - | - | -
+ro-no ro:shared _vt.13UiCommandItem da:- | release__13UiCommandItem | 800D78A0 | 0x1C | - | - | tbl:_vt.13UiCommandItem ui_option_item:1 | - | ui_element | 0 | - | - | 12: ui_scroll_list ui_level_intro ui_title_screen ui_round_results ui_background_item controller_pak_menu
+no | advance__13UiCommandIteml | 800D78BC | 0x6C | - | - | tbl:_vt.13UiCommandItem | - | ui_commands ui_element | 0 | -; shared 1 | - | -
+no | reset__13UiCommandItem | 800D7928 | 0x54 | - | - | tbl:_vt.13UiCommandItem | - | gol_animated_entity ui_element | 0 | - | - | 1: ui_background_item
 no | func_800D797C | 800D797C | 0x8 | - | - | tbl:_vt.13UiCommandItem tbl:_vt.12UiOptionItem | - | - | 0 | - | - | -
 no | func_800D7984 | 800D7984 | 0x8 | - | - | tbl:_vt.13UiCommandItem tbl:_vt.12UiOptionItem | - | - | 0 | - | - | -
 no | func_800D798C | 800D798C | 0x8 | - | - | tbl:_vt.13UiCommandItem tbl:_vt.12UiOptionItem | - | - | 0 | - | - | -

@@ -7,7 +7,7 @@
 #include "PR/gbi.h"
 
 // The N64 font: its glyph surfaces are N64Texture textures, drawn as RDP texture rectangles
-// into a display list reserved from the device's (tu_2D1C0).
+// into a display list reserved from the device's (n64_font).
 class N64Font : public GolFontBase {
   public:
     /* 0x40 */ N64Texture* surfaces;

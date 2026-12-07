@@ -14,8 +14,8 @@ struct EffectType2Record;
 struct EffectType1Record;
 struct TrailEffectRecord;
 
-// tu_E3450: the Master.EDB record database, the one instance gEffectDatabase (itself a record).
-// The EDB reader (tu_8AF90) adds one record per entry by type (addType1..addType4);
+// effect_database: the Master.EDB record database, the one instance gEffectDatabase (itself a record).
+// The EDB reader (edb_reader) adds one record per entry by type (addType1..addType4);
 // loadUsed loads what each record needs (resources into the lists of gEffectResources),
 // releaseAll releases it and deletes the records.
 struct EffectDatabase : EffectRecord {

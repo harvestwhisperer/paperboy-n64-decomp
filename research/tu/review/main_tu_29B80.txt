@@ -1,10 +1,10 @@
-# src/main/tu_29B80  us rom 29B80-29ED0  vram 80028F80-800292D0  20 functions
+# src/main/gol_texture  us rom 29B80-29ED0  vram 80028F80-800292D0  20 functions
 # rodata: 2 labels 80002430-800024C0
-# table _vt.10GolTexture (tu_29B80, 16 ptrs): _._10GolTexture loadImage__10GolTextureP15GolRenderDeviceP10GolImgFile  + elsewhere tu_109C0:2 tu_16970:12
-# table _vt.10N64Texture (tu_3AF40, 16 ptrs): loadImage__10GolTextureP15GolRenderDeviceP10GolImgFile  + elsewhere tu_16970:11 tu_3AF40:4
+# table _vt.10GolTexture (gol_texture, 16 ptrs): _._10GolTexture loadImage__10GolTextureP15GolRenderDeviceP10GolImgFile  + elsewhere boot:2 gol_surface:12
+# table _vt.10N64Texture (n64_texture, 16 ptrs): loadImage__10GolTextureP15GolRenderDeviceP10GolImgFile  + elsewhere gol_surface:11 n64_texture:4
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | loadImage__10GolTextureP15GolRenderDeviceP10GolImgFile | 80028F80 | 0x1D8 | - | - | tbl:_vt.10GolTexture tbl:_vt.10N64Texture tu_27B10:1 | - | - | 1 | - | - | -
-no | __10GolTexture | 80029158 | 0x3C | - | - | tu_18120:1 tu_2D1C0:1 tu_2DC10:1 tu_3A620:1 | - | tu_16970 | 1 | - | - | -
+START | loadImage__10GolTextureP15GolRenderDeviceP10GolImgFile | 80028F80 | 0x1D8 | - | - | tbl:_vt.10GolTexture tbl:_vt.10N64Texture gol_paletted_texture:1 | - | - | 1 | - | - | -
+no | __10GolTexture | 80029158 | 0x3C | - | - | gol_font_base:1 n64_font:1 n64_tiled_surface:1 n64_texture_set:1 | - | gol_surface | 1 | - | - | -
 no | func_80029194 | 80029194 | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | getFlags__10GolTexture | 8002919C | 0xC | - | - | - | - | - | 0 | - | - | -
 no | setFlags__10GolTextureUs | 800291A8 | 0x8 | - | - | - | - | - | 0 | - | - | -
@@ -22,4 +22,4 @@ no | isFlipped__10GolTexture | 80029284 | 0xC | - | - | - | - | - | 0 | - | - | 
 ro-no ro:shared _vt.10GolTexture da:- | func_80029290 | 80029290 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | func_8002929C | 8002929C | 0xC | - | - | - | - | - | 0 | - | - | -
 no | func_800292A8 | 800292A8 | 0xC | - | - | - | - | - | 0 | - | - | -
-no | _._10GolTexture | 800292B4 | 0x1C | - | - | tbl:_vt.10GolTexture | - | tu_16970 | 0 | - | - | 1: tu_2A4A0
+no | _._10GolTexture | 800292B4 | 0x1C | - | - | tbl:_vt.10GolTexture | - | gol_surface | 0 | - | - | 1: gol_attached_surface

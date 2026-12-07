@@ -12,7 +12,7 @@ struct TiledSurface;
 // An image database (".idb"): a name table of tiled images, read from a text or binary file
 // (vfunc8) and kept in the render device's fourth resource list (GolRenderDevice::unk40,
 // addTiledSet/removeTiledSet). The subclass owns the images: vfunc4 allocates `count` of them
-// and vfunc9 returns one (tu_2EBF0's N64TiledSurfaceSet, whose TiledSurfaces are N64TiledSurface).
+// and vfunc9 returns one (n64_tiled_surface_set's N64TiledSurfaceSet, whose TiledSurfaces are N64TiledSurface).
 class GolImageDatabase : public GolNameTable {
   public:
     /* 0x0C */ GolRenderDevice* device;

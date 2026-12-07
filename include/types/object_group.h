@@ -7,7 +7,7 @@ class GameObject;
 class Region;
 struct DispatchMessage;
 
-// tu_B8300: a group of game objects: `objects` named one by one, then every instance of the
+// object_record: a group of game objects: `objects` named one by one, then every instance of the
 // descriptions `descs` (indices into the object database gObjectDescDb; an instance count at
 // 0x95 and a list of instances through GameObject::next at 0xA8 of each description).
 // ObjectGroup_BuildAll builds the groups from named data blocks.

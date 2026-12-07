@@ -1,8 +1,8 @@
-# src/seg2/tu_D6FC0  us rom D6FC0-D719C  vram 8010EBE0-8010EDBC  4 functions
+# src/seg2/stationary_motion  us rom D6FC0-D719C  vram 8010EBE0-8010EDBC  4 functions
 # rodata: 2 labels 800BB830-800BB880
-# table _vt.16StationaryMotion (tu_D6FC0, 6 ptrs): begin__16StationaryMotion update__16StationaryMotionl  + elsewhere tu_D0710:4
+# table _vt.16StationaryMotion (stationary_motion, 6 ptrs): begin__16StationaryMotion update__16StationaryMotionl  + elsewhere motion_state:4
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | begin__16StationaryMotion | 8010EBE0 | 0x128 | - | - | tbl:_vt.16StationaryMotion | - | libc | 1 | - | - | -
-no | _._16StationaryMotion | 8010ED08 | 0x24 | - | - | - | - | tu_D0710 | 1 | - | - | -
-no | __16StationaryMotion | 8010ED2C | 0x40 | - | - | tu_D5370:1 | - | tu_D0710 | 1 | - | - | -
+no | _._16StationaryMotion | 8010ED08 | 0x24 | - | - | - | - | motion_state | 1 | - | - | -
+no | __16StationaryMotion | 8010ED2C | 0x40 | - | - | motion_state_factory:1 | - | motion_state | 1 | - | - | -
 no | update__16StationaryMotionl | 8010ED6C | 0x50 | - | - | tbl:_vt.16StationaryMotion | - | libc | 0 | - | - | -

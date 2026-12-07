@@ -1,12 +1,12 @@
-# src/seg2/tu_9BBD0  us rom 9BBD0-9C46C  vram 800D37F0-800D408C  21 functions
+# src/seg2/free_camera  us rom 9BBD0-9C46C  vram 800D37F0-800D408C  21 functions
 # rodata: 28 labels 800B5290-800B5580
 # data: 1 labels 80127660-80127670
-# table _vt.10FreeCamera (tu_9BBD0, 78 ptrs): _._10FreeCamera updateCamera__10FreeCamerall setTurnInput__10FreeCameralffl strafePlus__10FreeCamera strafePlusOff__10FreeCamera strafeMinus__10FreeCamera strafeMinusOff__10FreeCamera liftPlus__10FreeCamera liftPlusOff__10FreeCamera liftMinus__10FreeCamera liftMinusOff__10FreeCamera advancePlus__10FreeCamera advancePlusOff__10FreeCamera advanceMinus__10FreeCamera advanceMinusOff__10FreeCamera glidePlus__10FreeCamera glidePlusOff__10FreeCamera glideMinus__10FreeCamera glideMinusOff__10FreeCamera  + elsewhere tu_984C0:3 tu_BFF50:19 tu_C2F00:18 tu_EA5D0:19
+# table _vt.10FreeCamera (free_camera, 78 ptrs): _._10FreeCamera updateCamera__10FreeCamerall setTurnInput__10FreeCameralffl strafePlus__10FreeCamera strafePlusOff__10FreeCamera strafeMinus__10FreeCamera strafeMinusOff__10FreeCamera liftPlus__10FreeCamera liftPlusOff__10FreeCamera liftMinus__10FreeCamera liftMinusOff__10FreeCamera advancePlus__10FreeCamera advancePlusOff__10FreeCamera advanceMinus__10FreeCamera advanceMinusOff__10FreeCamera glidePlus__10FreeCamera glidePlusOff__10FreeCamera glideMinus__10FreeCamera glideMinusOff__10FreeCamera  + elsewhere camera_driver:3 game_object:19 scripted_object:18 gol_world_entity:19
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | updateCamera__10FreeCamerall | 800D37F0 | 0x758 | - | - | tbl:_vt.10FreeCamera | - | tu_E2C0 | 27 | - | - | -
-no | setTurnInput__10FreeCameralffl | 800D3F48 | 0x1C | - | - | tbl:_vt.10FreeCamera | - | - | 0 | - | - | 1: tu_98F50
-no | _._10FreeCamera | 800D3F64 | 0x2C | - | - | tbl:_vt.10FreeCamera | - | tu_984C0 | 1 | gFreeCamera | - | -
-ro-no ro:shared _vt.10FreeCamera da:shared gFreeCamera | __10FreeCamera | 800D3F90 | 0x3C | - | - | tu_86D20:1 | - | tu_984C0 | 1 | gFreeCamera | - | -
+START | updateCamera__10FreeCamerall | 800D37F0 | 0x758 | - | - | tbl:_vt.10FreeCamera | - | math | 27 | - | - | -
+no | setTurnInput__10FreeCameralffl | 800D3F48 | 0x1C | - | - | tbl:_vt.10FreeCamera | - | - | 0 | - | - | 1: chase_camera
+no | _._10FreeCamera | 800D3F64 | 0x2C | - | - | tbl:_vt.10FreeCamera | - | camera_driver | 1 | gFreeCamera | - | -
+ro-no ro:shared _vt.10FreeCamera da:shared gFreeCamera | __10FreeCamera | 800D3F90 | 0x3C | - | - | game_session:1 | - | camera_driver | 1 | gFreeCamera | - | -
 no | glideMinusOff__10FreeCamera | 800D3FCC | 0x8 | - | - | tbl:_vt.10FreeCamera | - | - | 0 | - | - | -
 no | glideMinus__10FreeCamera | 800D3FD4 | 0x10 | - | - | tbl:_vt.10FreeCamera | - | - | 0 | - | - | -
 no | glidePlusOff__10FreeCamera | 800D3FE4 | 0x8 | - | - | tbl:_vt.10FreeCamera | - | - | 0 | - | - | -

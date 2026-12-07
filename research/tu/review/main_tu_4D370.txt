@@ -1,23 +1,23 @@
-# src/main/tu_4D370  us rom 4D370-4DF7C  vram 8004C770-8004D37C  20 functions
+# src/main/sfx_player  us rom 4D370-4DF7C  vram 8004C770-8004D37C  20 functions
 # rodata: 2 labels 800054D0-800054F0
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | shutdown__9SfxPlayer | 8004C770 | 0x148 | - | - | tu_4C060:1 | - | _op_vdel tu_4C630 tu_4D0D0 tu_4E3C0 tu_4E790 | 0 | -; shared 1 | - | -
-no | play__9SfxPlayerP10GameObjectP5Vec3flP8SfxSound | 8004C8B8 | 0x1EC | - | - | tu_4DF80:1 | isSoundPlaying__9SfxPlayerP10GameObjectP5Vec3flP8SfxSound | tu_4C630 | 0 | - | - | -
-no | updateListener__9SfxPlayer | 8004CAA4 | 0x188 | - | update__9SfxPlayerl | - | - | libc tu_E2C0 | 2 | -; shared 1 | - | -
-no | resumeAll__9SfxPlayer | 8004CC2C | 0x64 | - | - | tu_4C060:1 | - | tu_4C630 | 0 | - | - | -
-open ro:- da:- | pauseAll__9SfxPlayer | 8004CC90 | 0x64 | - | - | tu_4C060:1 | - | tu_4C630 | 0 | - | - | -
-no | setSoundVolume__9SfxPlayerP10GameObjectP5Vec3flP8SfxSoundf | 8004CCF4 | 0xCC | - | - | tu_4DF80:1 | - | tu_4C630 | 0 | - | - | -
-open ro:- da:- | isSoundPlaying__9SfxPlayerP10GameObjectP5Vec3flP8SfxSound | 8004CDC0 | 0xA0 | - | play__9SfxPlayerP10GameObjectP5Vec3flP8SfxSound | tu_4DF80:1 | - | tu_4C630 | 0 | - | - | -
-open ro:- da:- | stopAll__9SfxPlayer | 8004CE60 | 0x74 | - | - | tu_4C060:1 tu_9FDA0:1 tu_FF430:4 | - | tu_4C630 | 0 | - | - | -
-no | loadSounds__9SfxPlayerPCc | 8004CED4 | 0x20 | - | - | tu_4C060:1 | - | tu_4E790 | 0 | - | - | -
-no | setVolume__9SfxPlayerUc | 8004CEF4 | 0x84 | - | - | tu_86D20:1 tu_967F0:1 tu_9FDA0:1 | - | tu_4C630 | 0 | - | - | -
-no | update__9SfxPlayerl | 8004CF78 | 0x70 | - | - | tu_4C060:1 | updateListener__9SfxPlayer | tu_4C630 | 0 | - | - | -
-no | updateVoices__9SfxPlayer | 8004CFE8 | 0x6C | - | - | - | - | tu_4C630 | 0 | - | - | -
-no | stopLoopingAt__9SfxPlayerP5Vec3f | 8004D054 | 0x64 | - | - | tu_4DF80:1 | - | tu_4C630 | 0 | - | - | -
-no | stopAt__9SfxPlayerP5Vec3f | 8004D0B8 | 0x64 | - | - | tu_4DF80:1 | - | tu_4C630 | 0 | - | - | -
-no | stopSound__9SfxPlayerP5Vec3fl | 8004D11C | 0xA4 | - | - | - | - | tu_4C630 | 0 | - | - | -
-open ro:- da:- | attachListener__9SfxPlayer | 8004D1C0 | 0x6C | - | - | tu_4C060:1 | - | tu_4D0D0 | 0 | -; shared 1 | - | -
-no | loadSet__9SfxPlayerPCc | 8004D22C | 0x20 | - | - | tu_4C060:1 | - | tu_4D0D0 | 0 | - | - | -
-no | startup__9SfxPlayer | 8004D24C | 0xD8 | - | - | tu_4C060:1 | - | _op_vnew tu_4BF70 tu_4C630 tu_4D0D0 tu_4E3C0 tu_4E790 | 0 | - | - | -
-no | _._9SfxPlayer | 8004D324 | 0x2C | - | - | tu_4C060:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
-open ro:- da:- | __9SfxPlayer | 8004D350 | 0x2C | - | - | tu_4C060:1 | - | - | 0 | -; shared 1 | - | -
+START | shutdown__9SfxPlayer | 8004C770 | 0x148 | - | - | sound_front_end:1 | - | _op_vdel sfx_voice sfx_set_table sfx_bank_list sfx_registry | 0 | -; shared 1 | - | -
+no | play__9SfxPlayerP10GameObjectP5Vec3flP8SfxSound | 8004C8B8 | 0x1EC | - | - | sfx_handle:1 | isSoundPlaying__9SfxPlayerP10GameObjectP5Vec3flP8SfxSound | sfx_voice | 0 | - | - | -
+no | updateListener__9SfxPlayer | 8004CAA4 | 0x188 | - | update__9SfxPlayerl | - | - | libc math | 2 | -; shared 1 | - | -
+no | resumeAll__9SfxPlayer | 8004CC2C | 0x64 | - | - | sound_front_end:1 | - | sfx_voice | 0 | - | - | -
+open ro:- da:- | pauseAll__9SfxPlayer | 8004CC90 | 0x64 | - | - | sound_front_end:1 | - | sfx_voice | 0 | - | - | -
+no | setSoundVolume__9SfxPlayerP10GameObjectP5Vec3flP8SfxSoundf | 8004CCF4 | 0xCC | - | - | sfx_handle:1 | - | sfx_voice | 0 | - | - | -
+open ro:- da:- | isSoundPlaying__9SfxPlayerP10GameObjectP5Vec3flP8SfxSound | 8004CDC0 | 0xA0 | - | play__9SfxPlayerP10GameObjectP5Vec3flP8SfxSound | sfx_handle:1 | - | sfx_voice | 0 | - | - | -
+open ro:- da:- | stopAll__9SfxPlayer | 8004CE60 | 0x74 | - | - | sound_front_end:1 ui_commands:1 sound_menu_slider:4 | - | sfx_voice | 0 | - | - | -
+no | loadSounds__9SfxPlayerPCc | 8004CED4 | 0x20 | - | - | sound_front_end:1 | - | sfx_registry | 0 | - | - | -
+no | setVolume__9SfxPlayerUc | 8004CEF4 | 0x84 | - | - | game_session:1 game_settings:1 ui_commands:1 | - | sfx_voice | 0 | - | - | -
+no | update__9SfxPlayerl | 8004CF78 | 0x70 | - | - | sound_front_end:1 | updateListener__9SfxPlayer | sfx_voice | 0 | - | - | -
+no | updateVoices__9SfxPlayer | 8004CFE8 | 0x6C | - | - | - | - | sfx_voice | 0 | - | - | -
+no | stopLoopingAt__9SfxPlayerP5Vec3f | 8004D054 | 0x64 | - | - | sfx_handle:1 | - | sfx_voice | 0 | - | - | -
+no | stopAt__9SfxPlayerP5Vec3f | 8004D0B8 | 0x64 | - | - | sfx_handle:1 | - | sfx_voice | 0 | - | - | -
+no | stopSound__9SfxPlayerP5Vec3fl | 8004D11C | 0xA4 | - | - | - | - | sfx_voice | 0 | - | - | -
+open ro:- da:- | attachListener__9SfxPlayer | 8004D1C0 | 0x6C | - | - | sound_front_end:1 | - | sfx_set_table | 0 | -; shared 1 | - | -
+no | loadSet__9SfxPlayerPCc | 8004D22C | 0x20 | - | - | sound_front_end:1 | - | sfx_set_table | 0 | - | - | -
+no | startup__9SfxPlayer | 8004D24C | 0xD8 | - | - | sound_front_end:1 | - | _op_vnew heap_pool_global sfx_voice sfx_set_table sfx_bank_list sfx_registry | 0 | - | - | -
+no | _._9SfxPlayer | 8004D324 | 0x2C | - | - | sound_front_end:1 | - | heap_pool_global | 0 | -; shared 1 | - | -
+open ro:- da:- | __9SfxPlayer | 8004D350 | 0x2C | - | - | sound_front_end:1 | - | - | 0 | -; shared 1 | - | -

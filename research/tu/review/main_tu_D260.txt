@@ -1,10 +1,10 @@
-# src/main/tu_D260  us rom D260-D2C0  vram 8000C660-8000C6C0  12 functions
+# src/main/game_component  us rom D260-D2C0  vram 8000C660-8000C6C0  12 functions
 # rodata: 1 labels 800009F0-80000A60
-# table _vt.11GameContext (tu_7FE0, 13 ptrs): func_8000C6B8 func_8000C6B0 func_8000C6A8 func_8000C6A0 func_8000C698 func_8000C690 func_8000C688 func_8000C680 func_8000C678 func_8000C670 func_8000C668 func_8000C660  + elsewhere tu_7FE0:1
-# table _vt.15GameSessionBase (tu_8E30, 18 ptrs): func_8000C6B8 func_8000C6B0 func_8000C6A8 func_8000C6A0 func_8000C698 func_8000C690 func_8000C688 func_8000C680 func_8000C678 func_8000C670 func_8000C668 func_8000C660  + elsewhere tu_109C0:5 tu_8E30:1
-# table _vt.13GameComponent (tu_D260, 12 ptrs): func_8000C6B8 func_8000C6B0 func_8000C6A8 func_8000C6A0 func_8000C698 func_8000C690 func_8000C688 func_8000C680 func_8000C678 func_8000C670 func_8000C668 func_8000C660
-# table _vt.12TiledSurface (tu_1AA60, 9 ptrs): func_8000C6A0  + elsewhere tu_109C0:5 tu_1AA60:3
-# table _vt.11GameSession (tu_86D20, 18 ptrs): func_8000C6B8 func_8000C6B0 func_8000C6A8 func_8000C6A0 func_8000C698 func_8000C690 func_8000C688 func_8000C680 func_8000C678 func_8000C670 func_8000C668 func_8000C660  + elsewhere tu_85BC0:3 tu_86D20:3
+# table _vt.11GameContext (pak_note_name, 13 ptrs): func_8000C6B8 func_8000C6B0 func_8000C6A8 func_8000C6A0 func_8000C698 func_8000C690 func_8000C688 func_8000C680 func_8000C678 func_8000C670 func_8000C668 func_8000C660  + elsewhere pak_note_name:1
+# table _vt.15GameSessionBase (game_session_base, 18 ptrs): func_8000C6B8 func_8000C6B0 func_8000C6A8 func_8000C6A0 func_8000C698 func_8000C690 func_8000C688 func_8000C680 func_8000C678 func_8000C670 func_8000C668 func_8000C660  + elsewhere boot:5 game_session_base:1
+# table _vt.13GameComponent (game_component, 12 ptrs): func_8000C6B8 func_8000C6B0 func_8000C6A8 func_8000C6A0 func_8000C698 func_8000C690 func_8000C688 func_8000C680 func_8000C678 func_8000C670 func_8000C668 func_8000C660
+# table _vt.12TiledSurface (tiled_surface, 9 ptrs): func_8000C6A0  + elsewhere boot:5 tiled_surface:3
+# table _vt.11GameSession (game_session, 18 ptrs): func_8000C6B8 func_8000C6B0 func_8000C6A8 func_8000C6A0 func_8000C698 func_8000C690 func_8000C688 func_8000C680 func_8000C678 func_8000C670 func_8000C668 func_8000C660  + elsewhere game_session_frame:3 game_session:3
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | func_8000C660 | 8000C660 | 0x8 | - | - | tbl:_vt.11GameContext tbl:_vt.15GameSessionBase tbl:_vt.13GameComponent tbl:_vt.11GameSession | - | - | 0 | - | - | -
 no | func_8000C668 | 8000C668 | 0x8 | - | - | tbl:_vt.11GameContext tbl:_vt.15GameSessionBase tbl:_vt.13GameComponent tbl:_vt.11GameSession | - | - | 0 | - | - | -

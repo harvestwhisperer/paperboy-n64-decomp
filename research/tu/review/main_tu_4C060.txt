@@ -1,14 +1,14 @@
-# src/main/tu_4C060  us rom 4C060-4C370  vram 8004B460-8004B770  10 functions
+# src/main/sound_front_end  us rom 4C060-4C370  vram 8004B460-8004B770  10 functions
 # rodata: 3 labels 80005420-80005440
 # data: 3 labels 80076B50-80076D20
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | start__13SoundFrontEnd | 8004B460 | 0x134 | - | - | tu_86D20:1 | - | tu_4BF70 tu_4C370 tu_4D370 tu_DD50 | 3: General || ui || game | gLevelSoundSetsA gLevelSoundSetsB; shared 2 | - | -
-no | stopAllSounds__13SoundFrontEnd | 8004B594 | 0x20 | - | - | - | - | tu_4D370 | 0 | - | - | -
-no | isPaused__13SoundFrontEnd | 8004B5B4 | 0xC | - | - | - | - | - | 0 | - | - | 17: player tu_10FA40 tu_16970 tu_17440 tu_21B40 tu_27750
-open ro:- da:- | resume__13SoundFrontEnd | 8004B5C0 | 0x3C | - | - | tu_85BC0:2 tu_CA860:2 | - | tu_4D370 | 0 | - | - | -
-no | pause__13SoundFrontEnd | 8004B5FC | 0x40 | - | - | tu_85BC0:1 tu_CA860:1 | - | tu_4D370 | 0 | - | - | -
-no | update__13SoundFrontEndl | 8004B63C | 0x60 | - | - | tu_85BC0:1 | - | tu_4C370 tu_4D370 | 0 | -; shared 1 | - | -
-no | shutdown__13SoundFrontEnd | 8004B69C | 0x64 | - | - | tu_86D20:1 | - | tu_4C370 tu_4D370 | 0 | - | - | -
-open ro:- da:- | attachListener__13SoundFrontEnd | 8004B700 | 0x20 | - | - | tu_86D20:1 | - | tu_4D370 | 0 | - | - | -
-open ro:- da:- | _._13SoundFrontEnd | 8004B720 | 0x2C | - | - | tu_86D20:1 | - | tu_4BF70 | 0 | -; shared 1 | - | -
-no | __13SoundFrontEnd | 8004B74C | 0x24 | - | - | tu_86D20:1 | - | - | 0 | -; shared 1 | - | -
+START | start__13SoundFrontEnd | 8004B460 | 0x134 | - | - | game_session:1 | - | heap_pool_global music_player sfx_player name_utils | 3: General || ui || game | gLevelSoundSetsA gLevelSoundSetsB; shared 2 | - | -
+no | stopAllSounds__13SoundFrontEnd | 8004B594 | 0x20 | - | - | - | - | sfx_player | 0 | - | - | -
+no | isPaused__13SoundFrontEnd | 8004B5B4 | 0xC | - | - | - | - | - | 0 | - | - | 17: player material_anim gol_surface gol_draw_state gol_material gol_texture_palette
+open ro:- da:- | resume__13SoundFrontEnd | 8004B5C0 | 0x3C | - | - | game_session_frame:2 player:2 | - | sfx_player | 0 | - | - | -
+no | pause__13SoundFrontEnd | 8004B5FC | 0x40 | - | - | game_session_frame:1 player:1 | - | sfx_player | 0 | - | - | -
+no | update__13SoundFrontEndl | 8004B63C | 0x60 | - | - | game_session_frame:1 | - | music_player sfx_player | 0 | -; shared 1 | - | -
+no | shutdown__13SoundFrontEnd | 8004B69C | 0x64 | - | - | game_session:1 | - | music_player sfx_player | 0 | - | - | -
+open ro:- da:- | attachListener__13SoundFrontEnd | 8004B700 | 0x20 | - | - | game_session:1 | - | sfx_player | 0 | - | - | -
+open ro:- da:- | _._13SoundFrontEnd | 8004B720 | 0x2C | - | - | game_session:1 | - | heap_pool_global | 0 | -; shared 1 | - | -
+no | __13SoundFrontEnd | 8004B74C | 0x24 | - | - | game_session:1 | - | - | 0 | -; shared 1 | - | -

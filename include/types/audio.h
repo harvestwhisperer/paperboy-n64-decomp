@@ -134,7 +134,7 @@ class MusSoundBank : public SoundBank {
 SIZE_ASSERT(MusSoundBank, 0x1B24);
 
 // A named sound-effect set: a sound bank and, per effect, an 8-character name and a flag
-// (tu_4CD90; the tables in tu_4D0D0 hold them).
+// (sfx_set; the tables in sfx_set_table hold them).
 class SfxSet {
   public:
     /* 0x00 */ s32 loaded;
@@ -156,7 +156,7 @@ SIZE_ASSERT(SfxSet, 0x14);
 
 class SfxSound;  // types/sfx.h
 
-// Eight empty virtuals; no constructor stores the vtable (tu_3DE00).
+// Eight empty virtuals; no constructor stores the vtable (null_sound_voice).
 class NullSoundVoice {
   public:
     /* 0x00 */ // vtable

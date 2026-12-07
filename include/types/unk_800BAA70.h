@@ -5,7 +5,7 @@
 #include "types/scripted_object.h"
 
 // tu_D01A0's subclass of ScriptedObject that only forwards three virtuals to it (made by
-// tu_BA380's makeClass13Object).
+// game_object_manager's makeClass13Object).
 class Unk_800BAA70 : public ScriptedObject {
   public:
     Unk_800BAA70();

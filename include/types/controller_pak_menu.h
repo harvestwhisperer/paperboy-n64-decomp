@@ -1,7 +1,7 @@
 #ifndef CONTROLLER_PAK_MENU_H
 #define CONTROLLER_PAK_MENU_H
 
-// The vtable stays asm (INCLUDE_RODATA in tu_AEDE0): compiled, it would follow literals that
+// The vtable stays asm (INCLUDE_RODATA in controller_pak_menu): compiled, it would follow literals that
 // come after it in the ROM. This keeps the compiler from emitting it.
 #pragma interface
 
@@ -17,7 +17,7 @@ struct ControllerPakMenu_Entry {
     /* 0x20 */ u8 pages;
 };
 
-// tu_AEDE0's menu item, the CONTROLLER PAK MENU (vtable _vt.17ControllerPakMenu, constructor __17ControllerPakMenu,
+// controller_pak_menu's menu item, the CONTROLLER PAK MENU (vtable _vt.17ControllerPakMenu, constructor __17ControllerPakMenu,
 // destructor _._17ControllerPakMenu; 0x3A8 bytes, made by the UI hub's makePakMenu): the pak's 16
 // notes and free pages, a cursor, and the delete dialogue ("MCB7"/"MCB6" are its buttons,
 // "MCB0" the menu's).

@@ -1,7 +1,7 @@
 #ifndef DRIVING_MOTION_H
 #define DRIVING_MOTION_H
 
-// The vtable stays INCLUDE_RODATA in tu_D1840 (see there).
+// The vtable stays INCLUDE_RODATA in driving_motion (see there).
 #pragma interface
 
 #include "common.h"
@@ -10,7 +10,7 @@
 
 class GroundProbe;
 
-// tu_D1840's behaviour (kind 0x3A), the one that drives the player (gPlayer): it uses six of
+// driving_motion's behaviour (kind 0x3A), the one that drives the player (gPlayer): it uses six of
 // the player's ground probes (0x260 + 0x6C * i), a timer (`timer`, 0x294 = 660 frames) and
 // three positions (0x70 start, 0x7C, 0x88).
 class DrivingMotion : public MotionState {

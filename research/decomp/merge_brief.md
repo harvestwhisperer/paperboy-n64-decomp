@@ -14,16 +14,16 @@ merging" or unmerged paths), or you start it with
 ## Who owns what (the owner's definition wins; adapt the other side's code to it)
 | Class / file | Owner (already on master unless noted) |
 |---|---|
-| `GameObject` (game-object base, tu_BFF50), `Unk_800B8DA0`, `ObjectGroupIter`, `ObjectGroup`, `GroupDef`, `ObjectRecord` | R1 (master) |
+| `GameObject` (game-object base, game_object), `Unk_800B8DA0`, `ObjectGroupIter`, `ObjectGroup`, `GroupDef`, `ObjectRecord` | R1 (master) |
 | `ScriptedObject` and its subclasses, `ObjectDesc` (in track_obj.h), `OdbFile`, `ObjectDescDb`, `Route*`, `ByteSet`, `BillboardObject` | R2 (master) |
 | `Player` (player), `PlayerInput` | R3 (master) |
 | `CompiledScript`, `ScriptCache`, `TokenList`, `ObjectTable`, `ObjectBehavior`, `BehaviorState`, `ObjectRecordList`, `GameObjectManager`, `CollisionGrid`, `CollisionBand`, `WorldCollision`/`GroundProbe` | G (master) |
 | `HeadlineDb`, `CheatCodes` (was `Unk_80128620`), `UiCommandRegistry`, `UiCommand` | U2 (master) |
 | `UiElement`, `UiManager`, `RoundHud`, `ScreenTable`, `PakSaveMenu` | U1 (master) |
 | `UiModelItem`, `UiCaption`, `UiOptionItem`, `ControllerPakMenu`, `Tutorial`, `RouteMap` | U3 (master) |
-| `GameSettings` (absorbs `Unk_801274A0`), `RoundClock`, `TimedEvent`, `Trail`, `GolBoundedEntity` (tu_E7450) | L (master) |
+| `GameSettings` (absorbs `Unk_801274A0`), `RoundClock`, `TimedEvent`, `Trail`, `GolBoundedEntity` (gol_bounded_entity) | L (master) |
 | `InputHandler`, `CameraInput`, `MenuInput`, `CameraDriver`, `ChaseCamera`, `FreeCamera`, `CameraRig`, `InputRouter` | P (master) |
-| `CollisionGridLink`, `CollisionManager`, `Path`, `TextRenderer`, `Unk_80112BE0`, `Unk_8010CF90`, tu_D9920/tu_DBE20 classes | E (not merged yet; master has stand-ins) |
+| `CollisionGridLink`, `CollisionManager`, `Path`, `TextRenderer`, `Unk_80112BE0`, `Unk_8010CF90`, path/tu_DBE20 classes | E (not merged yet; master has stand-ins) |
 
 A header that only one side has stays. For a class both sides define (add/add or content
 conflict): take the owner's file, then merge in members the other side's code needs that the

@@ -1,7 +1,7 @@
 #ifndef UI_TITLE_SCREEN_H
 #define UI_TITLE_SCREEN_H
 
-// The vtable stays asm (INCLUDE_RODATA in tu_103CB0, before the float literals of the
+// The vtable stays asm (INCLUDE_RODATA in ui_title_screen, before the float literals of the
 // functions after it): this keeps the compiler from emitting it.
 #pragma interface
 
@@ -9,7 +9,7 @@
 #include "types/gol_camera_base.h"
 #include "types/ui_element.h"
 
-// tu_103CB0: the title screen's element (vtable D_8012B938, constructor func_8013C454, made by
+// ui_title_screen: the title screen's element (vtable D_8012B938, constructor func_8013C454, made by
 // UiManager::makeTitleFlight): it flies the menu camera from the level's start view
 // (gWorldLevelDb's eye, target and up) while turning the scene round `axis` by `angle` until the
 // view has faced forward six times, closing the camera window to its final size; then it

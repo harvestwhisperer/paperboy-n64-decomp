@@ -1,14 +1,14 @@
-# src/seg2/tu_DB7E0  us rom DB7E0-DBD9C  vram 80113400-801139BC  11 functions
+# src/seg2/region  us rom DB7E0-DBD9C  vram 80113400-801139BC  11 functions
 # rodata: 1 labels 800BBA90-800BBAA0
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | attachTo__6RegionP10GameObject | 80113400 | 0x1A4 | - | - | tu_BFF50:1 | - | - | 0 | - | - | -
-no | contains__6RegionP5Vec3f | 801135A4 | 0x13C | - | - | tu_B8300:1 tu_C2F00:2 | - | - | 0 | - | - | -
-open ro:- da:- | setWorldPos__6RegionP5Vec3f | 801136E0 | 0xE0 | - | setAttached__6Regionl copy__6RegionP6Region | tu_8BA90:1 tu_8D9F0:1 | - | - | 0 | - | - | -
-open ro:- da:- | getWorldPos__6RegionP5Vec3f | 801137C0 | 0xD4 | - | setAttached__6Regionl | tu_C2F00:4 tu_D7A70:1 | - | - | 0 | - | - | -
-no | setAttached__6Regionl | 80113894 | 0x60 | - | copy__6RegionP6Region copyAttached__6RegionP6Region | tu_8BA90:1 tu_8D9F0:1 | setWorldPos__6RegionP5Vec3f getWorldPos__6RegionP5Vec3f | - | 0 | - | - | -
-no | copy__6RegionP6Region | 801138F4 | 0x4C | - | - | tu_BA380:1 tu_BFF50:1 | setWorldPos__6RegionP5Vec3f setAttached__6Regionl | - | 0 | - | - | -
-open ro:- da:- | copyAttached__6RegionP6Region | 80113940 | 0x20 | - | - | tu_BA380:1 | setAttached__6Regionl | - | 0 | - | - | -
-open ro:- da:- | release__6Region | 80113960 | 0x8 | - | - | tu_B38C0:1 tu_B8300:1 tu_BFF50:1 | - | - | 0 | - | - | -
+START | attachTo__6RegionP10GameObject | 80113400 | 0x1A4 | - | - | game_object:1 | - | - | 0 | - | - | -
+no | contains__6RegionP5Vec3f | 801135A4 | 0x13C | - | - | object_record:1 scripted_object:2 | - | - | 0 | - | - | -
+open ro:- da:- | setWorldPos__6RegionP5Vec3f | 801136E0 | 0xE0 | - | setAttached__6Regionl copy__6RegionP6Region | ldb_reader:1 obb_loader:1 | - | - | 0 | - | - | -
+open ro:- da:- | getWorldPos__6RegionP5Vec3f | 801137C0 | 0xD4 | - | setAttached__6Regionl | scripted_object:4 wander_motion:1 | - | - | 0 | - | - | -
+no | setAttached__6Regionl | 80113894 | 0x60 | - | copy__6RegionP6Region copyAttached__6RegionP6Region | ldb_reader:1 obb_loader:1 | setWorldPos__6RegionP5Vec3f getWorldPos__6RegionP5Vec3f | - | 0 | - | - | -
+no | copy__6RegionP6Region | 801138F4 | 0x4C | - | - | game_object_manager:1 game_object:1 | setWorldPos__6RegionP5Vec3f setAttached__6Regionl | - | 0 | - | - | -
+open ro:- da:- | copyAttached__6RegionP6Region | 80113940 | 0x20 | - | - | game_object_manager:1 | setAttached__6Regionl | - | 0 | - | - | -
+open ro:- da:- | release__6Region | 80113960 | 0x8 | - | - | object_table:1 object_record:1 game_object:1 | - | - | 0 | - | - | -
 no | func_80113968 | 80113968 | 0x8 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | _._6Region | 80113970 | 0x24 | - | - | tu_B38C0:1 tu_B8300:2 tu_BFF50:2 | - | tu_4BF70 | 0 | - | - | 29: tu_4C630 tu_4CD90 tu_4DF80 tu_8FDA0 tu_932C0 tu_93480
-no | __6Region | 80113994 | 0x28 | - | - | tu_B38C0:1 tu_B8300:1 tu_BFF50:2 | - | - | 1 | - | - | -
+open ro:- da:- | _._6Region | 80113970 | 0x24 | - | - | object_table:1 object_record:2 game_object:2 | - | heap_pool_global | 0 | - | - | 29: sfx_voice sfx_set sfx_handle track_obj level_record demo_recording
+no | __6Region | 80113994 | 0x28 | - | - | object_table:1 object_record:1 game_object:2 | - | - | 1 | - | - | -

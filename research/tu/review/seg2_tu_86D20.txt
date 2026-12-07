@@ -1,14 +1,14 @@
-# src/seg2/tu_86D20  us rom 86D20-87EFC  vram 800BE940-800BFB1C  9 functions
+# src/seg2/game_session  us rom 86D20-87EFC  vram 800BE940-800BFB1C  9 functions
 # rodata: 23 labels 800B1938-800B1AE0
 # data: 2 labels 80125890-801258B0
-# table _vt.11GameSession (tu_86D20, 18 ptrs): _._11GameSession create__11GameSessionPCcl destroy__11GameSession  + elsewhere tu_85BC0:3 tu_D260:12
+# table _vt.11GameSession (game_session, 18 ptrs): _._11GameSession create__11GameSessionPCcl destroy__11GameSession  + elsewhere game_session_frame:3 game_component:12
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | GameSession_IsAOrStartHeld | 800BE940 | 0xAC | - | - | tu_85BC0:2 | - | - | 0 | -; shared 1 | - | -
-no | create__11GameSessionPCcl | 800BE9EC | 0xB7C | - | - | tbl:_vt.11GameSession | - | libc string tu_4BF70 tu_4C060 tu_4D370 tu_87F60 tu_8AC80 tu_8EB0 tu_90C10 tu_93480 tu_93B60 tu_93D30 tu_94AA0 tu_97030 tu_984C0 tu_98F50 tu_9BBD0 tu_9C470 tu_9CA70 tu_9D0B0 tu_9E530 tu_B31D0 tu_B78F0 tu_BA020 tu_BA380 tu_BCFA0 tu_BFF50 tu_D5370 tu_D9810 tu_DB5B0 tu_DD50 tu_DDF60 tu_E1810 | 25: EMPTY || IGUIDEFS || LEVELMAP || PAPER || CINEMA || UIDEFS | gCameraInputAuxAxes gCameraInputPadAxes gCameraInputMaps gMenuInputAuxAxes gMenuInputPadAxes gMenuInputMaps gPlayerInputAuxAxes gPlayerInputPadAxes; shared 9 | - | -
-no | destroy__11GameSession | 800BF568 | 0x50C | - | - | tbl:_vt.11GameSession | - | tu_4C060 tu_87F60 tu_8EB0 tu_90C10 tu_93480 tu_93B60 tu_93D30 tu_94AA0 tu_967F0 tu_97030 tu_9C470 tu_9CA70 tu_9D0B0 tu_A2470 tu_B00E0 tu_B31D0 tu_BA020 tu_BA380 tu_BCFA0 tu_D5370 tu_D9810 tu_DB5B0 tu_DDF60 tu_E1810 | 0 | -; shared 5 | - | -
-no | func_800BFA74 | 800BFA74 | 0x8 | - | - | tu_85BC0:1 | - | - | 0 | - | - | -
+START | GameSession_IsAOrStartHeld | 800BE940 | 0xAC | - | - | game_session_frame:2 | - | - | 0 | -; shared 1 | - | -
+no | create__11GameSessionPCcl | 800BE9EC | 0xB7C | - | - | tbl:_vt.11GameSession | - | libc string heap_pool_global sound_front_end sfx_player debug_text dmb_reader game_sub_context track_obj_manager demo_recording directory_stack message_dispatcher level_table round_clock camera_driver chase_camera free_camera camera_rig input_handler input_router player_input script_cache world_collision object_record_list game_object_manager object_desc_db game_object motion_state_factory collision_manager ground_table name_utils world_object_factory effect_master | 25: EMPTY || IGUIDEFS || LEVELMAP || PAPER || CINEMA || UIDEFS | gCameraInputAuxAxes gCameraInputPadAxes gCameraInputMaps gMenuInputAuxAxes gMenuInputPadAxes gMenuInputMaps gPlayerInputAuxAxes gPlayerInputPadAxes; shared 9 | - | -
+no | destroy__11GameSession | 800BF568 | 0x50C | - | - | tbl:_vt.11GameSession | - | sound_front_end debug_text game_sub_context track_obj_manager demo_recording directory_stack message_dispatcher level_table game_settings round_clock camera_rig input_handler input_router headline_db cheat_codes script_cache object_record_list game_object_manager object_desc_db motion_state_factory collision_manager ground_table world_object_factory effect_master | 0 | -; shared 5 | - | -
+no | func_800BFA74 | 800BFA74 | 0x8 | - | - | game_session_frame:1 | - | - | 0 | - | - | -
 no | func_800BFA7C | 800BFA7C | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | func_800BFA84 | 800BFA84 | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | func_800BFA8C | 800BFA8C | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | _._11GameSession | 800BFA94 | 0x2C | - | - | tbl:_vt.11GameSession | - | tu_8E30 | 1 | -; shared 1 | - | -
-ro-no ro:shared _vt.11GameSession da:- | __11GameSession | 800BFAC0 | 0x5C | - | - | tu_881A0:1 | - | tu_8E30 | 1 | -; shared 1 | - | -
+no | _._11GameSession | 800BFA94 | 0x2C | - | - | tbl:_vt.11GameSession | - | game_session_base | 1 | -; shared 1 | - | -
+ro-no ro:shared _vt.11GameSession da:- | __11GameSession | 800BFAC0 | 0x5C | - | - | session_runner:1 | - | game_session_base | 1 | -; shared 1 | - | -

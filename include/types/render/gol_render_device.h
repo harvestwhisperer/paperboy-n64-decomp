@@ -40,7 +40,7 @@ struct TiledSurface;
 struct GolTexture;
 class GolRenderDevice;
 
-// The seg2 base (vtable _vt.16GolImageDatabase, tu_E8FD0) of a set of tiled textures (N64TiledSurfaceSet), on
+// The seg2 base (vtable _vt.16GolImageDatabase, gol_image_database) of a set of tiled textures (N64TiledSurfaceSet), on
 // GolRenderDevice's tiledSets list: a name table with the device and a link. Only partly modelled.
 struct GolTiledSurfaceSet : GolNameTable {
     /* 0x0C */ GolRenderDevice* device;
@@ -261,7 +261,7 @@ struct ScreenVertex {
 };
 
 // GolMaterial subclass the render context embeds (unk378); its vtable and implicit destructor are
-// local copies in tu_318E0 (D_80003018, func_80037824).
+// local copies in n64_render_context (D_80003018, func_80037824).
 class Unk_80003018 : public GolMaterial {
   public:
     void func_8002EB00() asm("func_8002EB00");

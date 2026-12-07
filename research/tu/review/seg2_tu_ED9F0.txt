@@ -1,5 +1,5 @@
-# src/seg2/tu_ED9F0  us rom ED9F0-EDB04  vram 80125610-80125724  2 functions
+# src/seg2/particle  us rom ED9F0-EDB04  vram 80125610-80125724  2 functions
 # rodata: 1 labels 800BD550-800BD560
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | step__8ParticlefP5Vec3f | 80125610 | 0xD0 | - | - | tu_EB720:2 | - | - | 1 | - | - | -
-open ro:- da:- | __8Particle | 801256E0 | 0x44 | - | - | tu_EB720:1 | - | tu_EA5D0 | 1 | - | - | -
+START | step__8ParticlefP5Vec3f | 80125610 | 0xD0 | - | - | particle_system:2 | - | - | 1 | - | - | -
+open ro:- da:- | __8Particle | 801256E0 | 0x44 | - | - | particle_system:1 | - | gol_world_entity | 1 | - | - | -

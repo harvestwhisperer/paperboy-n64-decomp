@@ -1,26 +1,26 @@
-# src/main/tu_D730  us rom D730-DD50  vram 8000CB30-8000D150  18 functions
+# src/main/n64_app  us rom D730-DD50  vram 8000CB30-8000D150  18 functions
 # rodata: 3 labels 80000B70-80000CE0
 # bss: 1 labels 80079460-800864B0
 # ctor list: _GLOBAL_.I.gN64Platform
 # dtor list: _GLOBAL_.D.gN64Platform
-# table _vt.6N64App (tu_D730, 15 ptrs): _._6N64App open__6N64AppPCcl close__6N64App createDrawState__6N64App releaseDrawState__6N64App startControllers__6N64App stopControllers__6N64App openDisplay__6N64Appllll closeDisplay__6N64App func_8000CCA8 updateFrame__6N64App getControllerSystem__6N64App getVideoFlags__6N64Appl  + elsewhere tu_D260:2
-# table _vt.11GolPlatform (tu_D730, 28 ptrs): _._11GolPlatform  + elsewhere tu_109C0:27
+# table _vt.6N64App (n64_app, 15 ptrs): _._6N64App open__6N64AppPCcl close__6N64App createDrawState__6N64App releaseDrawState__6N64App startControllers__6N64App stopControllers__6N64App openDisplay__6N64Appllll closeDisplay__6N64App func_8000CCA8 updateFrame__6N64App getControllerSystem__6N64App getVideoFlags__6N64Appl  + elsewhere game_component:2
+# table _vt.11GolPlatform (n64_app, 28 ptrs): _._11GolPlatform  + elsewhere boot:27
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | _GLOBAL_.I.gN64Platform | 8000CB30 | 0x30 | - | - | - | - | tu_2A500 | 1 | gN64Platform | ctor | -
-open ro:- da:- | _GLOBAL_.D.gN64Platform | 8000CB60 | 0x3C | - | - | - | - | tu_2A500 | 1 | gN64Platform | dtor | -
+START | _GLOBAL_.I.gN64Platform | 8000CB30 | 0x30 | - | - | - | - | n64_draw_state | 1 | gN64Platform | ctor | -
+open ro:- da:- | _GLOBAL_.D.gN64Platform | 8000CB60 | 0x3C | - | - | - | - | n64_draw_state | 1 | gN64Platform | dtor | -
 no | getVideoFlags__6N64Appl | 8000CB9C | 0x48 | - | - | tbl:_vt.6N64App | - | - | 0 | - | - | -
 no | getControllerSystem__6N64App | 8000CBE4 | 0xC | - | - | tbl:_vt.6N64App | - | - | 0 | - | - | -
-ro-no ro:shared _vt.6N64App da:- | updateFrame__6N64App | 8000CBF0 | 0xB8 | - | - | tbl:_vt.6N64App | - | _udivdi3 gettime tu_477C0 | 0 | - | - | -
+ro-no ro:shared _vt.6N64App da:- | updateFrame__6N64App | 8000CBF0 | 0xB8 | - | - | tbl:_vt.6N64App | - | _udivdi3 gettime n64_controller_system | 0 | - | - | -
 no | func_8000CCA8 | 8000CCA8 | 0x8 | - | - | tbl:_vt.6N64App | - | - | 0 | - | - | -
 ro-no ro:shared _vt.6N64App da:- | openDisplay__6N64Appllll | 8000CCB0 | 0x128 | - | - | tbl:_vt.6N64App | - | - | 0 | - | - | -
-no | openRomArchive__6N64App | 8000CDD8 | 0xA0 | - | open__6N64AppPCcl | - | - | tu_455F0 tu_49630 | 1 | -; shared 2 | - | -
+no | openRomArchive__6N64App | 8000CDD8 | 0xA0 | - | open__6N64AppPCcl | - | - | gol_file_source rom_file | 1 | -; shared 2 | - | -
 no | releaseDrawState__6N64App | 8000CE78 | 0xC | - | - | tbl:_vt.6N64App | - | - | 0 | - | - | -
-no | createDrawState__6N64App | 8000CE84 | 0x30 | - | - | tbl:_vt.6N64App | - | tu_39890 | 0 | - | - | -
-no | stopControllers__6N64App | 8000CEB4 | 0x20 | - | - | tbl:_vt.6N64App | - | tu_477C0 | 0 | - | - | -
-no | startControllers__6N64App | 8000CED4 | 0x2C | - | - | tbl:_vt.6N64App | - | tu_477C0 | 0 | - | - | -
+no | createDrawState__6N64App | 8000CE84 | 0x30 | - | - | tbl:_vt.6N64App | - | n64_platform | 0 | - | - | -
+no | stopControllers__6N64App | 8000CEB4 | 0x20 | - | - | tbl:_vt.6N64App | - | n64_controller_system | 0 | - | - | -
+no | startControllers__6N64App | 8000CED4 | 0x2C | - | - | tbl:_vt.6N64App | - | n64_controller_system | 0 | - | - | -
 ro-no ro:shared _vt.6N64App da:- | close__6N64App | 8000CF00 | 0x38 | - | _._6N64App | tbl:_vt.6N64App | - | - | 0 | - | - | -
 no | closeDisplay__6N64App | 8000CF38 | 0x64 | - | - | tbl:_vt.6N64App | - | - | 0 | - | - | -
 no | open__6N64AppPCcl | 8000CF9C | 0xA4 | - | - | tbl:_vt.6N64App | openRomArchive__6N64App | gettime | 0 | - | - | -
-ro-no ro:shared _vt.6N64App da:- | _._6N64App | 8000D040 | 0x70 | - | - | tbl:_vt.6N64App | close__6N64App | tu_2A500 tu_477C0 tu_D260 | 2 | - | - | -
-ro-no ro:shared _vt.6N64App da:- | __6N64App | 8000D0B0 | 0x70 | - | - | tu_7FE0:1 | - | tu_2A500 tu_477C0 tu_4B7D0 tu_D260 | 2 | - | - | -
-ro-no ro:shared _vt.11GolPlatform da:- | _._11GolPlatform | 8000D120 | 0x30 | - | - | tbl:_vt.11GolPlatform | - | tu_4BF70 | 1 | - | - | -
+ro-no ro:shared _vt.6N64App da:- | _._6N64App | 8000D040 | 0x70 | - | - | tbl:_vt.6N64App | close__6N64App | n64_draw_state n64_controller_system game_component | 2 | - | - | -
+ro-no ro:shared _vt.6N64App da:- | __6N64App | 8000D0B0 | 0x70 | - | - | pak_note_name:1 | - | n64_draw_state n64_controller_system heap_pool game_component | 2 | - | - | -
+ro-no ro:shared _vt.11GolPlatform da:- | _._11GolPlatform | 8000D120 | 0x30 | - | - | tbl:_vt.11GolPlatform | - | heap_pool_global | 1 | - | - | -

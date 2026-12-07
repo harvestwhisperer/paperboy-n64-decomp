@@ -1,7 +1,7 @@
 #ifndef WORLD_H
 #define WORLD_H
 
-// The inline members are emitted by tu_10B520 (#pragma implementation) only.
+// The inline members are emitted by world (#pragma implementation) only.
 #pragma interface
 
 #include "common.h"
@@ -107,7 +107,7 @@ struct World_Light {
 };
 SIZE_ASSERT(World_Light, 0x10);
 
-// seg3 (tu_10B520): a world read from a .wdb description: per kind of resource a count and a
+// seg3 (world): a world read from a .wdb description: per kind of resource a count and a
 // table of names (0x08..0x44, 0x70), the placed objects, billboards, cameras and lights
 // (0x48..0x8C), and the objects built from them (0x94..0xAC), with name tables for lookups.
 // vfunc6 loads the file; a subclass (N64Scene) owns the resources (vfunc3/vfunc4).
@@ -186,7 +186,7 @@ class World {
     virtual N64Billboard* getBillboard(u32 i) = 0;  // billboard i
     virtual MaterialAnim* getMaf(u32 i) = 0;
     virtual N64Camera* getCamera(u32 i) = 0;  // camera i
-    virtual void setLoadTextureImages(s32 heap);                // sets tu_29290's heap id
+    virtual void setLoadTextureImages(s32 heap);                // sets gol_texture_set's heap id
 
     void readEntities(GolFileParser* file);
     void readAnimEntities(GolFileParser* file);

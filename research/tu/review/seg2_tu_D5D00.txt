@@ -1,7 +1,7 @@
-# src/seg2/tu_D5D00  us rom D5D00-D5D6C  vram 8010D920-8010D98C  3 functions
+# src/seg2/flying_motion  us rom D5D00-D5D6C  vram 8010D920-8010D98C  3 functions
 # rodata: 1 labels 800BB5E0-800BB620
-# table _vt.12FlyingMotion (tu_D5D00, 6 ptrs): update__12FlyingMotionl  + elsewhere tu_D0710:5
+# table _vt.12FlyingMotion (flying_motion, 6 ptrs): update__12FlyingMotionl  + elsewhere motion_state:5
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | _._12FlyingMotion | 8010D920 | 0x24 | - | - | - | - | tu_D0710 | 1 | - | - | -
-no | __12FlyingMotion | 8010D944 | 0x40 | - | - | tu_D5370:1 | - | tu_D0710 | 1 | - | - | -
+START | _._12FlyingMotion | 8010D920 | 0x24 | - | - | - | - | motion_state | 1 | - | - | -
+no | __12FlyingMotion | 8010D944 | 0x40 | - | - | motion_state_factory:1 | - | motion_state | 1 | - | - | -
 no | update__12FlyingMotionl | 8010D984 | 0x8 | - | - | tbl:_vt.12FlyingMotion | - | - | 0 | - | - | -

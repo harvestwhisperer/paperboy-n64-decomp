@@ -1,4 +1,4 @@
-# src/seg2/tu_8AB10  us rom 8AB10-8AC80  vram 800C2730-800C28A0  1 functions
+# src/seg2/bbb_reader  us rom 8AB10-8AC80  vram 800C2730-800C28A0  1 functions
 # rodata: 1 labels 800B1F30-800B1F40
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | Bbb_Read | 800C2730 | 0x170 | - | - | tu_90C10:1 | - | _op_vnew tu_40D10 tu_43DD0 tu_46B40 tu_DD50 | 1: BBB | - | - | -
+START | Bbb_Read | 800C2730 | 0x170 | - | - | track_obj_manager:1 | - | _op_vnew gol_bin_parser gol_stream gol_file_parser name_utils | 1: BBB | - | - | -

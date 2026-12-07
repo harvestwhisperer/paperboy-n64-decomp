@@ -1,11 +1,11 @@
-# src/seg3/tu_FDB30  us rom FDB30-FE004  vram 80135800-80135CD4  7 functions
+# src/seg3/emitter_desc  us rom FDB30-FE004  vram 80135800-80135CD4  7 functions
 # rodata: 5 labels 80129EF0-80129F40
 # data: 1 labels 801481E0-801481F0
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | parse__11EmitterDescP12MaterialAnimP15GolRenderDeviceP13GolFileParserP12GolNameTable | 80135800 | 0x374 | - | - | tu_FD0A0:1 | reset__11EmitterDesc | _op_vdel _op_vnew libc tu_25690 tu_25B30 tu_46B40 tu_4BF70 | 4 | gEmitterDescHeapId | - | -
-no | getAccel__11EmitterDescP5Vec3f | 80135B74 | 0x1C | - | - | tu_FCA00:1 | - | - | 0 | - | - | -
-ro-no ro:align da:- | getSpawnVelocity__11EmitterDescP5Vec3fUl | 80135B90 | 0x40 | - | - | tu_FCA00:1 | - | - | 0 | - | - | -
+START | parse__11EmitterDescP12MaterialAnimP15GolRenderDeviceP13GolFileParserP12GolNameTable | 80135800 | 0x374 | - | - | particle_effect_set:1 | reset__11EmitterDesc | _op_vdel _op_vnew libc gol_name_table gol_render_device gol_file_parser heap_pool_global | 4 | gEmitterDescHeapId | - | -
+no | getAccel__11EmitterDescP5Vec3f | 80135B74 | 0x1C | - | - | particle_emitter:1 | - | - | 0 | - | - | -
+ro-no ro:align da:- | getSpawnVelocity__11EmitterDescP5Vec3fUl | 80135B90 | 0x40 | - | - | particle_emitter:1 | - | - | 0 | - | - | -
 ro-no ro:align da:- | reset__11EmitterDesc | 80135BD0 | 0x58 | - | parse__11EmitterDescP12MaterialAnimP15GolRenderDeviceP13GolFileParserP12GolNameTable release__11EmitterDesc __11EmitterDesc | - | - | - | 1 | - | - | -
 no | release__11EmitterDesc | 80135C28 | 0x40 | - | _._11EmitterDesc | - | reset__11EmitterDesc | _op_vdel | 0 | - | - | -
-no | _._11EmitterDesc | 80135C68 | 0x44 | - | - | tu_FD0A0:1 | release__11EmitterDesc | tu_4BF70 | 0 | - | - | -
-no | __11EmitterDesc | 80135CAC | 0x28 | - | - | tu_FD0A0:1 | reset__11EmitterDesc | - | 0 | - | - | -
+no | _._11EmitterDesc | 80135C68 | 0x44 | - | - | particle_effect_set:1 | release__11EmitterDesc | heap_pool_global | 0 | - | - | -
+no | __11EmitterDesc | 80135CAC | 0x28 | - | - | particle_effect_set:1 | reset__11EmitterDesc | - | 0 | - | - | -

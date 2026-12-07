@@ -1,34 +1,34 @@
-# src/main/tu_7FE0  us rom 7FE0-8DA0  vram 800073E0-800081A0  26 functions
+# src/main/pak_note_name  us rom 7FE0-8DA0  vram 800073E0-800081A0  26 functions
 # rodata: 18 labels 800004A0-80000670
 # data: 16 labels 8006A480-8006AB20
 # bss: 1 labels 80079360-80079460
 # ctor list: _GLOBAL_.I.gGameContext
 # dtor list: _GLOBAL_.D.gGameContext
-# table _vt.11GameContext (tu_7FE0, 13 ptrs): _._11GameContext  + elsewhere tu_D260:12
+# table _vt.11GameContext (pak_note_name, 13 ptrs): _._11GameContext  + elsewhere game_component:12
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | Pak_NoteNameToAscii | 800073E0 | 0x14C | - | - | tu_4A000:1 | - | - | 0 | - | - | -
-no | Pak_AsciiToNoteName | 8000752C | 0x134 | - | - | tu_4A000:2 | - | libc | 0 | - | - | -
-open ro:- da:- | Game_InitHeaps | 80007660 | 0x238 | - | Error_Halt | - | - | tu_2C6A0 tu_2C9A0 tu_318E0 tu_3BEB0 tu_3DE40 tu_3E8E0 tu_3EE50 tu_43DD0 tu_455F0 tu_4B7D0 tu_4BF70 | 0 | gFrameBufferHeap gDisplayListHeap gFileHeap gMusicHeap gSongHeap gSurfaceHeap gScreenDepth; shared 6 | - | -
+START | Pak_NoteNameToAscii | 800073E0 | 0x14C | - | - | pak_file_system:1 | - | - | 0 | - | - | -
+no | Pak_AsciiToNoteName | 8000752C | 0x134 | - | - | pak_file_system:2 | - | libc | 0 | - | - | -
+open ro:- da:- | Game_InitHeaps | 80007660 | 0x238 | - | Error_Halt | - | - | n64_display_list n64_frame_buffer n64_render_context n64_zbuffer mus_audio_driver mus_music_bank mus_song gol_stream gol_file_source heap_pool heap_pool_global | 0 | gFrameBufferHeap gDisplayListHeap gFileHeap gMusicHeap gSongHeap gSurfaceHeap gScreenDepth; shared 6 | - | -
 no | _GLOBAL_.I.gGameContext | 80007898 | 0x20 | - | - | - | __11GameContext | - | 0 | -; shared 1 | ctor | -
 no | _GLOBAL_.D.gGameContext | 800078B8 | 0x24 | - | - | - | _._11GameContext | - | 0 | -; shared 1 | dtor | -
 no | Error_Halt | 800078DC | 0x184 | - | - | - | Game_InitHeaps run__11GameContext destroyApp__11GameContext createApp__11GameContextlPPUc | sprintf | 11: Invalid error condition || General error occurred || Invalid parameter detected || Invalid value detected || Out of memory error occured || Critical resource busy | gErrorText; shared 1 | - | -
-ro-no ro:ok da:shared gScreenDepth | mainLoop__11GameContext | 80007A60 | 0x258 | - | run__11GameContext | - | Seg2_RunDestructors Seg2_RunConstructors | invaldcache invalicache libc pidma recvmesg tu_11B40 tu_18120 tu_21010 tu_21F80 tu_23450 tu_25690 tu_27750 tu_27B10 tu_28F80 tu_29ED0 tu_2CD50 tu_2DC10 tu_2EBF0 tu_2F430 tu_313F0 tu_38440 tu_39890 tu_3A620 tu_3AF40 tu_3BBA0 tu_3F820 tu_88330 tu_8EB0 tu_E5AB0 tu_E7550 tu_EB720 | 2 | -; shared 6 | - | -
-no | Seg2_RunDestructors | 80007CB8 | 0x5C | - | mainLoop__11GameContext | - | - | tu_85BC0 | 1 | - | - | -
-no | Seg2_RunConstructors | 80007D14 | 0x5C | - | mainLoop__11GameContext | - | - | tu_85BC0 | 1 | - | - | -
-ro-no ro:ok da:shared gScreenDepth | shutdown__11GameContext | 80007D70 | 0x70 | - | run__11GameContext | - | - | tu_9E10 | 0 | - | - | -
-ro-no ro:ok da:shared gScreenDepth | startup__11GameContext | 80007DE0 | 0xE4 | - | run__11GameContext | - | - | libc tu_4BF70 tu_9E10 | 2: GAMEDATA\\AUDIO || GAMEDATA ||  | -; shared 1 | - | -
+ro-no ro:ok da:shared gScreenDepth | mainLoop__11GameContext | 80007A60 | 0x258 | - | run__11GameContext | - | Seg2_RunDestructors Seg2_RunConstructors | invaldcache invalicache libc pidma recvmesg gol_animation_table gol_font_base cmb_model_part_track_data gol_model_material_table gol_model_base gol_name_table gol_texture_palette gol_paletted_texture gdb_model_index_array gdb_vertex_array n64_font_set n64_tiled_surface n64_tiled_surface_set n64_material_set n64_palette n64_skeleton n64_platform n64_texture_set n64_texture n64_vertex_array mus_sound_bank game_state_machine game_sub_context bsp_tree gol_bounding_volume particle_system | 2 | -; shared 6 | - | -
+no | Seg2_RunDestructors | 80007CB8 | 0x5C | - | mainLoop__11GameContext | - | - | game_session_frame | 1 | - | - | -
+no | Seg2_RunConstructors | 80007D14 | 0x5C | - | mainLoop__11GameContext | - | - | game_session_frame | 1 | - | - | -
+ro-no ro:ok da:shared gScreenDepth | shutdown__11GameContext | 80007D70 | 0x70 | - | run__11GameContext | - | - | game_music | 0 | - | - | -
+ro-no ro:ok da:shared gScreenDepth | startup__11GameContext | 80007DE0 | 0xE4 | - | run__11GameContext | - | - | libc heap_pool_global game_music | 2: GAMEDATA\\AUDIO || GAMEDATA ||  | -; shared 1 | - | -
 no | run__11GameContext | 80007EC4 | 0x4C | - | Error_Halt | - | mainLoop__11GameContext shutdown__11GameContext startup__11GameContext | - | 0 | - | - | -
 no | destroyApp__11GameContext | 80007F10 | 0x44 | - | Error_Halt createApp__11GameContextlPPUc | - | - | - | 0 | - | - | -
-no | createApp__11GameContextlPPUc | 80007F54 | 0x8C | - | Error_Halt | - | destroyApp__11GameContext | createmesgqueue tu_4BF70 tu_D730 | 1: Paperboy | gArchiveName | - | -
-no | _._11GameContext | 80007FE0 | 0x60 | - | _GLOBAL_.D.gGameContext | tbl:_vt.11GameContext | - | tu_4BF70 tu_8EB0 | 1 | -; shared 1 | - | -
-no | __11GameContext | 80008040 | 0xB8 | - | _GLOBAL_.I.gGameContext | - | - | tu_8EB0 | 3 | gScreenDepth; shared 4 | - | -
+no | createApp__11GameContextlPPUc | 80007F54 | 0x8C | - | Error_Halt | - | destroyApp__11GameContext | createmesgqueue heap_pool_global n64_app | 1: Paperboy | gArchiveName | - | -
+no | _._11GameContext | 80007FE0 | 0x60 | - | _GLOBAL_.D.gGameContext | tbl:_vt.11GameContext | - | heap_pool_global game_sub_context | 1 | -; shared 1 | - | -
+no | __11GameContext | 80008040 | 0xB8 | - | _GLOBAL_.I.gGameContext | - | - | game_sub_context | 3 | gScreenDepth; shared 4 | - | -
 no | getSubContext__11GameContext | 800080F8 | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | getControllerSystem__11GameContext | 80008100 | 0x2C | - | - | - | - | - | 0 | - | - | -
-no | getApp__11GameContext | 8000812C | 0xC | - | - | - | - | - | 0 | - | - | 9: tu_10B520 tu_1BE30 tu_41CE0 tu_7FE0 tu_94AA0 tu_96EA0
+no | getApp__11GameContext | 8000812C | 0xC | - | - | - | - | - | 0 | - | - | 9: world gol_img_file input_device pak_note_name level_table world_level_db
 no | getRenderDevice__11GameContext | 80008138 | 0x10 | - | - | - | - | - | 0 | - | - | -
 no | getPlatform__11GameContext | 80008148 | 0x10 | - | - | - | - | - | 0 | - | - | -
-no | getGameApp__11GameContext | 80008158 | 0xC | - | - | - | - | - | 0 | - | - | 9: tu_10B520 tu_1BE30 tu_41CE0 tu_7FE0 tu_94AA0 tu_96EA0
+no | getGameApp__11GameContext | 80008158 | 0xC | - | - | - | - | - | 0 | - | - | 9: world gol_img_file input_device pak_note_name level_table world_level_db
 no | isAppOpen__11GameContext | 80008164 | 0x10 | - | - | - | - | - | 0 | - | - | -
 no | exists__11GameContext | 80008174 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
 no | instance__11GameContext | 80008184 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
-no | func_80008194 | 80008194 | 0xC | - | - | - | - | - | 0 | - | - | 17: player tu_108960 tu_10B520 tu_16970 tu_17440 tu_17910
+no | func_80008194 | 80008194 | 0xC | - | - | - | - | - | 0 | - | - | 17: player movie_event world gol_surface gol_draw_state gol_font_table

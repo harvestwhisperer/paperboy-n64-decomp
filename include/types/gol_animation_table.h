@@ -12,7 +12,7 @@
 class GolFileParser;
 
 // A model's animation database (`.adb`, or text): named parts (CmbModelPartData, found by name
-// through the GolNameTable), part tracks and the keyframe data they index (tu_11B40).
+// through the GolNameTable), part tracks and the keyframe data they index (gol_animation_table).
 class GolAnimationTable : public GolNameTable {
   public:
     /* 0x0C */ CmbModelPartTrackData trackData;

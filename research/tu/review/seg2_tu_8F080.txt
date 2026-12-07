@@ -1,5 +1,5 @@
-# src/seg2/tu_8F080  us rom 8F080-8F358  vram 800C6CA0-800C6F78  2 functions
+# src/seg2/odb_reader  us rom 8F080-8F358  vram 800C6CA0-800C6F78  2 functions
 # rodata: 2 labels 800B4510-800B452C
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | Odb_Read | 800C6CA0 | 0x2D0 | - | - | tu_BA380:1 | - | tu_40D10 tu_43DD0 tu_46B40 tu_B3770 tu_BCAA0 tu_DD50 | 2: ODB ||  | - | - | -
+START | Odb_Read | 800C6CA0 | 0x2D0 | - | - | game_object_manager:1 | - | gol_bin_parser gol_stream gol_file_parser token_list object_desc name_utils | 2: ODB ||  | - | - | -
 open ro:- da:- | func_800C6F70 | 800C6F70 | 0x8 | - | - | - | - | - | 0 | - | - | -

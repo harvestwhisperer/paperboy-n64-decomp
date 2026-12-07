@@ -1,51 +1,51 @@
-# src/seg2/tu_BA380  us rom BA380-BCA98  vram 800F1FA0-800F46B8  47 functions
+# src/seg2/game_object_manager  us rom BA380-BCA98  vram 800F1FA0-800F46B8  47 functions
 # rodata: 14 labels 800B86A0-800B8770
-# table _vt.17GameObjectManager (tu_BA380, 6 ptrs): _._17GameObjectManager update__17GameObjectManagerl draw__17GameObjectManager startObjects__17GameObjectManager  + elsewhere tu_96380:2
+# table _vt.17GameObjectManager (game_object_manager, 6 ptrs): _._17GameObjectManager update__17GameObjectManagerl draw__17GameObjectManager startObjects__17GameObjectManager  + elsewhere long_name_table:2
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | update__17GameObjectManagerl | 800F1FA0 | 0x220 | - | - | tbl:_vt.17GameObjectManager | - | tu_984C0 tu_C2F00 | 0 | -; shared 4 | - | -
-ro-no ro:shared _vt.17GameObjectManager da:- | draw__17GameObjectManager | 800F21C0 | 0x1F4 | - | - | tbl:_vt.17GameObjectManager | - | tu_BFF50 | 4 | -; shared 3 | - | -
-no | initRegions | 800F23B4 | 0x178 | - | makeObject__17GameObjectManagerP12ObjectRecordl | - | - | tu_932C0 tu_B38C0 tu_BFF50 tu_DB7E0 | 0 | - | - | -
-no | makeObject__17GameObjectManagerP12ObjectRecordl | 800F252C | 0x964 | - | - | tu_86D20:1 tu_94AA0:1 tu_96EA0:1 tu_A80B0:2 tu_BFF50:1 tu_C2F00:1 tu_CA860:1 | initRegions makeCollideObject makeChaseCamera makeCameraDriver makeClass6Object makeBrightObject makeNewspaper makePulsingObject makeClass15Object makeClass13Object makeScriptedObject makeBackdrop makeCollectable makePlayer getOdb__17GameObjectManagerPCc getObb__17GameObjectManagerPCc | libc tu_43DD0 tu_932C0 tu_93B60 tu_B38C0 tu_B8300 tu_BA020 tu_BCAA0 tu_BCFA0 tu_BE2F0 tu_BFF50 tu_C2F00 tu_D9920 tu_DD50 | 5: TrackObj || OBF | -; shared 4 | - | -
-ro-no ro:shared D_800B86C0 da:- | makeCollideObject | 800F2E90 | 0x108 | - | makeObject__17GameObjectManagerP12ObjectRecordl | - | - | tu_4BF70 tu_BFF50 tu_D04A0 tu_DD50 tu_DDF60 | 1: COLLIDE | - | - | -
-no | startObjects__17GameObjectManager | 800F2F98 | 0x144 | - | - | tbl:_vt.17GameObjectManager | - | tu_BFF50 tu_C2F00 | 1 | -; shared 1 | - | -
-no | isInGameMode__17GameObjectManagerP10GameObject | 800F30DC | 0x120 | - | retireOutOfMode__17GameObjectManager | - | - | tu_BE2F0 | 0 | -; shared 2 | - | -
-no | slamNearby__17GameObjectManagerP10GameObject | 800F31FC | 0x17C | - | - | tu_CA860:1 | - | tu_93D30 | 1 | -; shared 1 | - | -
-no | setBrightness__17GameObjectManagerl | 800F3378 | 0x6C | - | - | - | - | tu_BFF50 | 0 | - | - | -
-no | sumBonus__17GameObjectManager | 800F33E4 | 0xA0 | - | - | tu_94AA0:2 | - | tu_C2F00 | 0 | - | - | -
-no | retireOutOfMode__17GameObjectManager | 800F3484 | 0xA0 | - | - | tu_94AA0:1 | isInGameMode__17GameObjectManagerP10GameObject | tu_BFF50 | 0 | - | - | -
+START | update__17GameObjectManagerl | 800F1FA0 | 0x220 | - | - | tbl:_vt.17GameObjectManager | - | camera_driver scripted_object | 0 | -; shared 4 | - | -
+ro-no ro:shared _vt.17GameObjectManager da:- | draw__17GameObjectManager | 800F21C0 | 0x1F4 | - | - | tbl:_vt.17GameObjectManager | - | game_object | 4 | -; shared 3 | - | -
+no | initRegions | 800F23B4 | 0x178 | - | makeObject__17GameObjectManagerP12ObjectRecordl | - | - | level_record object_table game_object region | 0 | - | - | -
+no | makeObject__17GameObjectManagerP12ObjectRecordl | 800F252C | 0x964 | - | - | game_session:1 level_table:1 world_level_db:1 route_map:2 game_object:1 scripted_object:1 player:1 | initRegions makeCollideObject makeChaseCamera makeCameraDriver makeClass6Object makeBrightObject makeNewspaper makePulsingObject makeClass15Object makeClass13Object makeScriptedObject makeBackdrop makeCollectable makePlayer getOdb__17GameObjectManagerPCc getObb__17GameObjectManagerPCc | libc gol_stream level_record directory_stack object_table object_record object_record_list object_desc object_desc_db route game_object scripted_object path name_utils | 5: TrackObj || OBF | -; shared 4 | - | -
+ro-no ro:shared D_800B86C0 da:- | makeCollideObject | 800F2E90 | 0x108 | - | makeObject__17GameObjectManagerP12ObjectRecordl | - | - | heap_pool_global game_object collide_object name_utils world_object_factory | 1: COLLIDE | - | - | -
+no | startObjects__17GameObjectManager | 800F2F98 | 0x144 | - | - | tbl:_vt.17GameObjectManager | - | game_object scripted_object | 1 | -; shared 1 | - | -
+no | isInGameMode__17GameObjectManagerP10GameObject | 800F30DC | 0x120 | - | retireOutOfMode__17GameObjectManager | - | - | route | 0 | -; shared 2 | - | -
+no | slamNearby__17GameObjectManagerP10GameObject | 800F31FC | 0x17C | - | - | player:1 | - | message_dispatcher | 1 | -; shared 1 | - | -
+no | setBrightness__17GameObjectManagerl | 800F3378 | 0x6C | - | - | - | - | game_object | 0 | - | - | -
+no | sumBonus__17GameObjectManager | 800F33E4 | 0xA0 | - | - | level_table:2 | - | scripted_object | 0 | - | - | -
+no | retireOutOfMode__17GameObjectManager | 800F3484 | 0xA0 | - | - | level_table:1 | isInGameMode__17GameObjectManagerP10GameObject | game_object | 0 | - | - | -
 no | matchesGameMode | 800F3524 | 0x7C | - | - | - | - | - | 0 | -; shared 1 | - | -
-ro-no ro:shared D_800B86C0 da:- | matchesSubscriberCount | 800F35A0 | 0x8C | - | - | - | - | tu_BE2F0 | 0 | -; shared 1 | - | -
-no | broadcast__17GameObjectManagerl | 800F362C | 0x78 | - | - | tu_97030:1 | - | tu_C2F00 | 0 | - | - | -
-no | makeAllGroups__17GameObjectManager | 800F36A4 | 0x6C | - | - | tu_86D20:1 | - | tu_C2F00 | 0 | - | - | -
-ro-no ro:shared D_800B86C0 da:- | makeChaseCamera | 800F3710 | 0x64 | - | makeObject__17GameObjectManagerP12ObjectRecordl | - | - | tu_4BF70 tu_98F50 tu_BFF50 tu_DDF60 | 0 | - | - | -
-no | makeCameraDriver | 800F3774 | 0x24 | - | makeObject__17GameObjectManagerP12ObjectRecordl | - | - | tu_4BF70 tu_984C0 | 0 | - | - | -
-no | makeClass6Object | 800F3798 | 0x64 | - | makeObject__17GameObjectManagerP12ObjectRecordl | - | - | tu_4BF70 tu_BFF50 tu_CA5E0 tu_DDF60 | 0 | - | - | -
-no | makeBrightObject | 800F37FC | 0x70 | - | makeObject__17GameObjectManagerP12ObjectRecordl | - | - | tu_4BF70 tu_BFF50 tu_CA700 tu_DDF60 | 0 | - | - | -
-no | makeNewspaper | 800F386C | 0x64 | - | makeObject__17GameObjectManagerP12ObjectRecordl | - | - | tu_4BF70 tu_BFF50 tu_D0250 tu_DDF60 | 0 | - | - | -
-ro-no ro:shared D_800B86C0 da:- | makePulsingObject | 800F38D0 | 0x64 | - | makeObject__17GameObjectManagerP12ObjectRecordl | - | - | tu_4BF70 tu_BFF50 tu_CA340 tu_DDF60 | 0 | - | - | -
-no | makeClass15Object | 800F3934 | 0x64 | - | makeObject__17GameObjectManagerP12ObjectRecordl | - | - | tu_4BF70 tu_BFF50 tu_D03F0 tu_DDF60 | 0 | - | - | -
-no | makeClass13Object | 800F3998 | 0x64 | - | makeObject__17GameObjectManagerP12ObjectRecordl | - | - | tu_4BF70 tu_BFF50 tu_D01A0 tu_DDF60 | 0 | - | - | -
-no | makeScriptedObject | 800F39FC | 0x98 | - | makeObject__17GameObjectManagerP12ObjectRecordl | - | - | tu_4BF70 tu_BFF50 tu_C2F00 tu_DDF60 | 0 | -; shared 1 | - | -
-no | makeBackdrop | 800F3A94 | 0x64 | - | makeObject__17GameObjectManagerP12ObjectRecordl | - | - | tu_4BF70 tu_BFF50 tu_DDF60 | 0 | - | - | -
-no | makeCollectable | 800F3AF8 | 0x64 | - | makeObject__17GameObjectManagerP12ObjectRecordl | - | - | tu_4BF70 tu_BFF50 tu_CFE20 tu_DDF60 | 0 | - | - | -
-no | makePlayer | 800F3B5C | 0xAC | - | makeObject__17GameObjectManagerP12ObjectRecordl | - | - | tu_4BF70 tu_BFF50 tu_CA860 tu_DDF60 | 0 | -; shared 2 | - | -
-no | releaseOdb__17GameObjectManagerP7OdbFile | 800F3C08 | 0xE0 | - | - | tu_C2F00:1 tu_DE2B0:1 | - | tu_4BF70 tu_96380 tu_BCAA0 tu_DD50 | 1 | - | - | -
-no | getOdb__17GameObjectManagerPCc | 800F3CE8 | 0x114 | - | makeObject__17GameObjectManagerP12ObjectRecordl | tu_DE2B0:1 | - | tu_4BF70 tu_8F080 tu_96380 tu_BCAA0 tu_DD50 | 1 | - | - | -
-no | releaseObb__17GameObjectManagerP14ObjectBehavior | 800F3DFC | 0xE8 | - | - | tu_C2F00:1 | - | tu_96380 tu_B38C0 tu_DD50 | 1 | - | - | -
-no | getObb__17GameObjectManagerPCc | 800F3EE4 | 0x10C | - | makeObject__17GameObjectManagerP12ObjectRecordl | - | - | tu_4BF70 tu_8D9F0 tu_96380 tu_B38C0 tu_DD50 | 1 | - | - | -
-ro-no ro:shared _vt.17GameObjectManager da:- | indexOf__17GameObjectManagerPCc | 800F3FF0 | 0x88 | - | - | - | - | tu_96380 tu_DD50 | 0 | - | - | -
-no | destroyObject__17GameObjectManagerP10GameObject | 800F4078 | 0x5C | - | destroyAll__17GameObjectManager | - | - | tu_BCAA0 | 0 | - | - | 1: tu_A2C70
-no | func_800F40D4 | 800F40D4 | 0x8 | - | - | tu_85BC0:1 | - | - | 0 | - | - | -
+ro-no ro:shared D_800B86C0 da:- | matchesSubscriberCount | 800F35A0 | 0x8C | - | - | - | - | route | 0 | -; shared 1 | - | -
+no | broadcast__17GameObjectManagerl | 800F362C | 0x78 | - | - | round_clock:1 | - | scripted_object | 0 | - | - | -
+no | makeAllGroups__17GameObjectManager | 800F36A4 | 0x6C | - | - | game_session:1 | - | scripted_object | 0 | - | - | -
+ro-no ro:shared D_800B86C0 da:- | makeChaseCamera | 800F3710 | 0x64 | - | makeObject__17GameObjectManagerP12ObjectRecordl | - | - | heap_pool_global chase_camera game_object world_object_factory | 0 | - | - | -
+no | makeCameraDriver | 800F3774 | 0x24 | - | makeObject__17GameObjectManagerP12ObjectRecordl | - | - | heap_pool_global camera_driver | 0 | - | - | -
+no | makeClass6Object | 800F3798 | 0x64 | - | makeObject__17GameObjectManagerP12ObjectRecordl | - | - | heap_pool_global game_object tu_CA5E0 world_object_factory | 0 | - | - | -
+no | makeBrightObject | 800F37FC | 0x70 | - | makeObject__17GameObjectManagerP12ObjectRecordl | - | - | heap_pool_global game_object tu_CA700 world_object_factory | 0 | - | - | -
+no | makeNewspaper | 800F386C | 0x64 | - | makeObject__17GameObjectManagerP12ObjectRecordl | - | - | heap_pool_global game_object newspaper world_object_factory | 0 | - | - | -
+ro-no ro:shared D_800B86C0 da:- | makePulsingObject | 800F38D0 | 0x64 | - | makeObject__17GameObjectManagerP12ObjectRecordl | - | - | heap_pool_global game_object pulsing_object world_object_factory | 0 | - | - | -
+no | makeClass15Object | 800F3934 | 0x64 | - | makeObject__17GameObjectManagerP12ObjectRecordl | - | - | heap_pool_global game_object tu_D03F0 world_object_factory | 0 | - | - | -
+no | makeClass13Object | 800F3998 | 0x64 | - | makeObject__17GameObjectManagerP12ObjectRecordl | - | - | heap_pool_global game_object tu_D01A0 world_object_factory | 0 | - | - | -
+no | makeScriptedObject | 800F39FC | 0x98 | - | makeObject__17GameObjectManagerP12ObjectRecordl | - | - | heap_pool_global game_object scripted_object world_object_factory | 0 | -; shared 1 | - | -
+no | makeBackdrop | 800F3A94 | 0x64 | - | makeObject__17GameObjectManagerP12ObjectRecordl | - | - | heap_pool_global game_object world_object_factory | 0 | - | - | -
+no | makeCollectable | 800F3AF8 | 0x64 | - | makeObject__17GameObjectManagerP12ObjectRecordl | - | - | heap_pool_global game_object collectable world_object_factory | 0 | - | - | -
+no | makePlayer | 800F3B5C | 0xAC | - | makeObject__17GameObjectManagerP12ObjectRecordl | - | - | heap_pool_global game_object player world_object_factory | 0 | -; shared 2 | - | -
+no | releaseOdb__17GameObjectManagerP7OdbFile | 800F3C08 | 0xE0 | - | - | scripted_object:1 anim_world_object:1 | - | heap_pool_global long_name_table object_desc name_utils | 1 | - | - | -
+no | getOdb__17GameObjectManagerPCc | 800F3CE8 | 0x114 | - | makeObject__17GameObjectManagerP12ObjectRecordl | anim_world_object:1 | - | heap_pool_global odb_reader long_name_table object_desc name_utils | 1 | - | - | -
+no | releaseObb__17GameObjectManagerP14ObjectBehavior | 800F3DFC | 0xE8 | - | - | scripted_object:1 | - | long_name_table object_table name_utils | 1 | - | - | -
+no | getObb__17GameObjectManagerPCc | 800F3EE4 | 0x10C | - | makeObject__17GameObjectManagerP12ObjectRecordl | - | - | heap_pool_global obb_loader long_name_table object_table name_utils | 1 | - | - | -
+ro-no ro:shared _vt.17GameObjectManager da:- | indexOf__17GameObjectManagerPCc | 800F3FF0 | 0x88 | - | - | - | - | long_name_table name_utils | 0 | - | - | -
+no | destroyObject__17GameObjectManagerP10GameObject | 800F4078 | 0x5C | - | destroyAll__17GameObjectManager | - | - | object_desc | 0 | - | - | 1: ui_manager
+no | func_800F40D4 | 800F40D4 | 0x8 | - | - | game_session_frame:1 | - | - | 0 | - | - | -
 no | func_800F40DC | 800F40DC | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | initPaths | 800F40E4 | 0x110 | - | - | - | - | tu_932C0 tu_B38C0 tu_BFF50 tu_D9920 | 0 | - | - | -
-no | initValues | 800F41F4 | 0xFC | - | - | - | - | tu_932C0 tu_B38C0 tu_BFF50 tu_C2F00 | 0 | - | - | -
-ro-no ro:shared _vt.17GameObjectManager da:- | initGroupDefs | 800F42F0 | 0x110 | - | - | - | - | tu_932C0 tu_B38C0 tu_B8300 tu_BFF50 | 0 | - | - | -
+no | initPaths | 800F40E4 | 0x110 | - | - | - | - | level_record object_table game_object path | 0 | - | - | -
+no | initValues | 800F41F4 | 0xFC | - | - | - | - | level_record object_table game_object scripted_object | 0 | - | - | -
+ro-no ro:shared _vt.17GameObjectManager da:- | initGroupDefs | 800F42F0 | 0x110 | - | - | - | - | level_record object_table object_record game_object | 0 | - | - | -
 ro-no ro:shared _vt.17GameObjectManager da:- | drawFlagged__17GameObjectManager | 800F4400 | 0x84 | - | - | - | - | - | 0 | - | - | -
-no | drawBackdrop__17GameObjectManager | 800F4484 | 0xA0 | - | - | tu_90C10:1 | - | - | 0 | -; shared 1 | - | -
-no | updateBackdrop__17GameObjectManagerl | 800F4524 | 0x34 | - | - | tu_85BC0:1 | - | - | 0 | - | - | -
-no | destroyAll__17GameObjectManager | 800F4558 | 0x90 | - | - | tu_86D20:1 | destroyObject__17GameObjectManagerP10GameObject | _op_vdel tu_B38C0 | 0 | - | - | -
-no | setup__17GameObjectManager | 800F45E8 | 0x34 | - | - | tu_86D20:1 | - | tu_96380 tu_B38C0 | 0 | - | - | -
-no | _._17GameObjectManager | 800F461C | 0x2C | - | - | tbl:_vt.17GameObjectManager | - | tu_B38C0 | 1 | -; shared 1 | - | -
-no | __17GameObjectManager | 800F4648 | 0x54 | - | - | tu_86D20:1 | - | tu_B38C0 | 1 | -; shared 1 | - | -
+no | drawBackdrop__17GameObjectManager | 800F4484 | 0xA0 | - | - | track_obj_manager:1 | - | - | 0 | -; shared 1 | - | -
+no | updateBackdrop__17GameObjectManagerl | 800F4524 | 0x34 | - | - | game_session_frame:1 | - | - | 0 | - | - | -
+no | destroyAll__17GameObjectManager | 800F4558 | 0x90 | - | - | game_session:1 | destroyObject__17GameObjectManagerP10GameObject | _op_vdel object_table | 0 | - | - | -
+no | setup__17GameObjectManager | 800F45E8 | 0x34 | - | - | game_session:1 | - | long_name_table object_table | 0 | - | - | -
+no | _._17GameObjectManager | 800F461C | 0x2C | - | - | tbl:_vt.17GameObjectManager | - | object_table | 1 | -; shared 1 | - | -
+no | __17GameObjectManager | 800F4648 | 0x54 | - | - | game_session:1 | - | object_table | 1 | -; shared 1 | - | -
 no | func_800F469C | 800F469C | 0xC | - | - | - | - | - | 0 | - | - | -
 no | GameObjectManager_Get | 800F46A8 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -

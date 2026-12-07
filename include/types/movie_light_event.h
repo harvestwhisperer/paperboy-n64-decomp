@@ -10,7 +10,7 @@
 
 class GolFileParser;
 
-// A movie's light event (tu_108580; `.cdb` token 0x3A): while it runs, `light` is one of the
+// A movie's light event (movie_light_event; `.cdb` token 0x3A): while it runs, `light` is one of the
 // movie's lights; it can flicker, on for `onTime` and off for `offTime` milliseconds.
 class MovieLightEvent : public MovieEvent {
   public:
