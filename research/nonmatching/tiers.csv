@@ -411,3 +411,4 @@ drawWorld__15TrackObjManager,src/seg2/track_obj_manager,1,"this and the object m
 updateCamera__11ChaseCamerall,src/seg2/chase_camera,3,"draft: the ROM inlines attachToPlayer, updateSlope and stepSpring (0x5FC vs 0x768)"
 updateTargets__11ChaseCameral,src/seg2/chase_camera,3,"draft: logic from the asm, unverified (0x730 vs 0x720)"
 updateView__11ChaseCameral,src/seg2/chase_camera,3,"draft: logic from the asm, unverified (0xBF0 vs 0xC18)"
+N64TiledSurface_DrawRegion,src/main/n64_tiled_surface,3,"draft: logic and display-list words from the asm, unverified (0xB68 vs 0xBAC)"

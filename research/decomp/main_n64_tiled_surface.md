@@ -22,7 +22,7 @@
 ## Functions (ROM order)
 | Function | What | Status | Proposed name |
 |---|---|---|---|
-| `N64TiledSurface_DrawRegion` | draw a source rectangle into a destination | asm (0xBAC bytes, not drafted) | |
+| `N64TiledSurface_DrawRegion` | draw a source rectangle (texels) of the image into a screen rectangle, clipped, one texrect per tile in view (see the source comment) | NON_MATCHING tier 3 (pass 8) | `N64TiledSurface::drawRegion` (tentative; `src` is the surface) |
 | `N64TiledSurface_SetHeapId` | set the heap id | matching | |
 | `getTile__15N64TiledSurfaceUlUl` | `vfunc8`: tile (row, col) | matching | |
 | `N64TiledSurface_Draw` | draw the whole image | matching | |
