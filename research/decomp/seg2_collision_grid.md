@@ -22,8 +22,9 @@
 - Data owned: `.rodata` `D_800B85E0` (an unreferenced word 5 at the head), float literals,
   `sCoinIconOffset` (the icon offset {0, 20, 0}); `.data` `sSeparateDepth` (the nesting depth of
   `Collision_Separate`, reset to 0 at the outermost level).
-- Types: `include/types/collision_grid.h` (`CollisionGrid`, the band `CollisionBand`, the stand-in
-  `CollisionGrid_Entry`); stand-ins of other workers' classes: `collision_grid_link.h` (collision_grid_link's
+- Types: `include/types/collision_grid.h` (`CollisionGrid`, the band `CollisionBand`; a
+  `#pragma interface` header, this TU its implementation), `collision_grid_entry.h` (the stand-in
+  `CollisionGrid_Entry`, kept out of the interface header: its in-class members are not in the ROM); stand-ins of other workers' classes: `collision_grid_link.h` (collision_grid_link's
   grid link, E), `collision_manager.h` (collision_manager's manager, E), fields and slots of
   `GameObject` (game_object, R1).
 - Versions: identical.
@@ -57,7 +58,7 @@
 | `testContact__13CollisionBandP10GameObjectT1PfP5Vec3fT4` | band: contact test (a pair that last hit each other both ways is skipped when nested) | `collideNeighbors__13CollisionBandP10GameObject` | matching | |
 | `reportContact__13CollisionBandP10GameObjectT1PfP5Vec3fT4` | band: hand a contact to the grid | `collideNeighbors__13CollisionBandP10GameObject` | matching | |
 | `testAndSeparate__14WorldCollisionP10GameObjectT1` | `WorldCollision`: test and separate a pair (this unused) | chase_camera | matching | |
-| `func_800EF490__13CollisionBand`..`__13CollisionBand` | the band's inline members, out of line (two empty, set, destructor, constructor) | none | asm (need their mangled names) | `func_800EF490__13CollisionBand`, `func_800EF498__13CollisionBand`, `set__13CollisionBandl`, `_._13CollisionBand`, `__13CollisionBand` |
+| `func_800EF490__13CollisionBand`..`__13CollisionBand` | the band's in-class members, out of line (two empty, set, destructor, constructor) | none | matching (pass 8: `#pragma interface` in `collision_grid.h`, `#pragma implementation` here) | |
 
 ## Open questions
 - `GameObject::flags` (0x94) is a bitfield in the ROM (bit 16 read with `lhu`, bit 7 with
@@ -70,5 +71,7 @@
   its own method.
 
 ## Reported to the coordinator
-- Renames: `_._13CollisionGrid _._13CollisionGrid`; the inline tail above (then
-  `#pragma interface`/`implementation` for `collision_grid.h`).
+- Renames: `_._13CollisionGrid _._13CollisionGrid`.
+- Pass 8: the inline tail is compiled: `CollisionGrid_Entry` moved to its own header and
+  `CollisionBand::node` became the `static inline bandNode` (neither has an out-of-line copy in
+  the ROM), so `#pragma implementation` emits exactly the band's five members.

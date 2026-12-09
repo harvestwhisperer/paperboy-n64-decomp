@@ -1,10 +1,12 @@
 #ifndef COLLISION_GRID_H
 #define COLLISION_GRID_H
+// collision_grid is the implementation: CollisionBand's inline members come out at its end.
+#pragma interface
 
 #include "common.h"
 #include "types/vector.h"
 #include "types/game_object.h"
-
+#include "types/collision_grid_entry.h"
 
 // One band of the collision grid: the game objects whose x range starts or ends in it, a
 // list sorted by their low x through link.nodes[parity] (CollisionGridLink). The out-of-line
@@ -41,7 +43,6 @@ class CollisionBand {
     }
     void func_800EF490() {
     }
-    CollisionGridNode* node(GameObject* obj);
 
     s32 collideNeighbors(GameObject* obj);
     GameObject* findTouching(Vec3f* pos, f32 radius, GameObject* skip);
@@ -54,30 +55,6 @@ class CollisionBand {
     void reportContact(GameObject* a, GameObject* b, f32* depth, Vec3f* normal, Vec3f* point);
 };
 SIZE_ASSERT(CollisionBand, 0x18);
-
-// obj's link node of this band's parity.
-inline CollisionGridNode* CollisionBand::node(GameObject* obj) {
-    CollisionGridLink* link = &obj->link;
-    return &link->nodes[parity];
-}
-
-// A stand-in for one game object's position and extents, which the grid's getters return
-// instead of the object's own.
-struct CollisionGrid_Entry {
-    /* 0x00 */ GameObject* obj;
-    /* 0x04 */ Vec3f pos;
-    /* 0x10 */ Vec3f unk10;
-    /* 0x1C */ Vec3f unk1C;
-    /* 0x28 */ f32 unk28;
-    /* 0x2C */ Vec3f unk2C;
-
-    CollisionGrid_Entry() {
-        obj = (GameObject*)-1;
-    }
-    ~CollisionGrid_Entry() {
-    }
-};
-SIZE_ASSERT(CollisionGrid_Entry, 0x38);
 
 // collision_grid: the collision grid of the game objects (the member at 4 of CollisionManager, one
 // instance at gCollisionManager): 32 bands of 64 units along y over -1024..1024, each sorted by x.
