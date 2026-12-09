@@ -6,10 +6,36 @@ game loads them; `tools/assets/ljam.py`), and the build packs `game.jam` back fr
 (`tools/assets/extract.py [KIND ...]`) writes the converted forms to `assets/extract/<kind>/`.
 Everything under `assets/` is generated and never committed. Formats: `docs/resources.md`.
 
-| Kind | Writes | Files |
+| Kind | Writes | Count |
 |---|---|---|
-| `files` | `index.tsv`: path, offset, size, shared block, extension, format, reader | 4,056 |
-| `tokens` | `GAMEDATA/.../<file>.txt`: every token file in the lossless text form | 3,444 |
+| `files` | `index.tsv`: every entry with offset, size, shared block, extension, format, reader | 4,056 entries |
+| `tokens` | `GAMEDATA/.../<file>.txt`: every token file in the lossless text form | 3,444 files |
+| `textures` | `GAMEDATA/.../<NAME>.png`: every BMP as an indexed PNG, the users' colour key as `tRNS`; `index.tsv` | 473 images |
+| `materials` | `GAMEDATA/.../<file>.json`: texture sets, material databases, the image database, textures resolved to the PNGs; `index.tsv` | 263 TDB, 263 MDB, 1 IDB |
+| `fonts` | `GAME.FDB/` (the debug font cut into glyphs), `text/{main,title,paper}.json` + sheet PNG (the text drawer's fonts, character maps from code `.data`) | 4 fonts |
+| `models` | `GAMEDATA/.../<STEM>.glb` + `.json` per model set: mesh (skinned where the GDB has bone commands), skeleton, animations named `<AS_state>/<name>`, ODB parts as nodes, textured materials; `index.tsv` | 636 sets |
+| `volumes` | `GAMEDATA/.../<FILE>.json` + debug `.glb` per BVB (collision), BBB (bone boxes), BDB (BSP leaves) | 72 files |
+| `levels` | `<path>.json` for LDB/OCB/SCB/UDB/PGB; `index.tsv`/`index.json` (the 29 levels with their files, scripts, headlines); `overview/<level>.txt`; `ui/<db>.txt` (screens) | 260 files, 29 levels |
+| `gamedata` | `STBASIC.DMB.json/.txt` (the demo's timeline), `MASTER.EDB.json/.txt` (effects) | 2 files |
+| `headlines` | `HEADLINE.txt`, `GENERAL.txt` (UTF-8, `%`-codes explained), `lists.txt`, JSON | 288 headlines, 28 lists |
+| `scripts` | `GAMEDATA/.../<file>.OBB.txt`: object behaviour scripts with the game's own names; `index.json` (objects, states, events, cross-references) | 251 scripts, 9,029 statements |
+| `cinema` | `MOVIES/<m>/<file>.json` (movie sets, scenes, worlds, references resolved), `<SET>.timeline.txt`; `index.json` | 34 files |
+| `audio` | `<dir>/<BANK>/NNN_<name>.aifc` (VADPCM, codebook, loop) + `.wav` (`smpl` loop, root key); `index.tsv`, `banks.tsv` | 22 banks, 697 samples |
+| `songs` | `<NAME>.mid` (format 1), `GENMIDI.sf2`; `index.tsv` (song number, where the code starts it), `waves.tsv` | 57 songs |
+| `sfx` | `<dir>/<BANK>.json` (effect banks), `sets.json` (sets per level), `GAME.SPB.json`, `srb/<NAME>.json`, `srb.tsv` | 21 banks, 538 effects, 301 sounds, 253 object banks |
+
+Every kind fails loudly: `extract.py` exits 1 and lists each file it could not convert (none
+now). The whole run takes about a minute and writes about 130 MB.
+
+Estimates and conventions the outputs rely on (details in `docs/resources.md`):
+- Models keep the game's z-up numbers under a root node turned to glTF's y up; quaternions are
+  written conjugated (the engine's matrices are row-vector). Handedness is assumed, not shown
+  by a rendered frame.
+- A material name found in several loaded sets resolves to the model's own MDB first, then the
+  same directory, then `TRACKOBJ/S`'s shared sets: the game's real order is load order.
+- libmus has no per-sample rate: samples carry the rate they play at as the game plays them
+  (effects at note 19 of a 28,800 Hz output, about 5.4 kHz).
+- Sample names come from the sound set lists (SMB, MBK, SBK) where they line up.
 
 A token file's text can be edited and built back: `tools/assets/gol_bin.py build X.GDB.txt
 assets/jam/GAMEDATA/.../X.GDB`, then `make`.

@@ -536,3 +536,18 @@ Open from phase 6:
   - [ ] Methods that are also `extern "C"` functions (`func_80107500`, `func_8012110C`,
     `func_800BD7E0`, `func_8012100C`): one declaration each
 
+
+## 11. Assets
+- [x] The LJAM archive (`game.jam`) extracted by `make split` and rebuilt by the build from
+  `assets/jam/` and `config/jam/layout.tsv` (byte-identical; `tools/assets/ljam.py`)
+- [x] Token format codec with a lossless text form (`tools/assets/gol_bin.py`; all 3,444 token
+  files round-trip)
+- [x] Assets pass 1 (`research/assets/pass1.md`; merge notes `pass1_merge_notes.md`): every
+  format documented from its reader (`docs/resources.md`), keyword tables for the 27 token
+  formats (`tools/assets/keywords/`), 15 converter kinds (`make assets`, `docs/assets.md`):
+  PNG, glTF, JSON, readable scripts and timelines, AIFC/WAV, MIDI, SoundFont; every file converts
+- [ ] Code names from the formats (pass 1 proposals in `research/assets/*.md`): field and method
+  renames, keyword constants for the readers (`include/ids/`), sound and song id headers
+- [ ] Rebuild families from their converted form (token text -> binary exists; images, models,
+  audio do not)
+- [ ] Open questions per family (`research/assets/*.md`)
