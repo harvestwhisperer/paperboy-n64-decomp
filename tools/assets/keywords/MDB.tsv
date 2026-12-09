@@ -1,0 +1,45 @@
+# MDB keywords: GolMaterialDatabase::load (src/seg2/gol_material_database.cpp). Flags are GolMaterialSettings::flags
+# (default 0x50A694); N64RenderContext::emitMaterial (src/main/n64_render_context.cpp) turns them into RDP state.
+value	name	context	status	evidence
+0x27	Material		tentative	GolMaterialDatabase::load: the list keyword (beginArray) and each entry's, then the name (8 chars)
+0x28	Ambient		tentative	GolMaterialDatabase::load readInt r g b a into color2; N64RenderContext::emitLights scales the ambient light by it
+0x29	Diffuse		tentative	GolMaterialDatabase::load readInt r g b a into color1; N64RenderContext::emitLights scales each directional light by it
+0x2a	Flat		tentative	GolMaterialDatabase::load flags |= 2, clears 4: emitMaterial clears G_SHADING_SMOOTH
+0x2b	Smooth		tentative	GolMaterialDatabase::load flags |= 4, clears 2: emitMaterial sets G_SHADING_SMOOTH
+0x2c	Texture		tentative	GolMaterialDatabase::load string: GolRenderDevice::findTexture (asserts 'Mat def file references unknown texture'), flags |= 8
+0x2d	Modulate		tentative	GolMaterialDatabase::load flags |= 0x20, clears 0x10: emitMaterial combines G_CC_MODULATERGB(A)
+0x2e	Decal		tentative	GolMaterialDatabase::load flags |= 0x10, clears 0x20: emitMaterial combines G_CC_DECALRGB(A)
+0x2f	AlphaTest		tentative	GolMaterialDatabase::load flags |= 0x40, clears 0x80, then a function keyword and (not for functions 0 and 6) readInt ref: emitMaterial sets G_AC_THRESHOLD, blend colour alpha = ref; in no file
+0x30	AlphaFunc0		tentative	GolMaterialDatabase::load after AlphaTest: function 0 (unk10), no reference value; emitMaterial ignores the function; in no file
+0x31	AlphaFunc1		tentative	GolMaterialDatabase::load after AlphaTest: function 1; in no file
+0x32	AlphaFunc2		tentative	GolMaterialDatabase::load after AlphaTest: function 2 (the default); in no file
+0x33	AlphaFunc3		tentative	GolMaterialDatabase::load after AlphaTest: function 3; in no file
+0x34	AlphaFunc4		tentative	GolMaterialDatabase::load after AlphaTest: function 4; in no file
+0x35	AlphaFunc5		tentative	GolMaterialDatabase::load after AlphaTest: function 5; in no file
+0x36	AlphaFunc6		tentative	GolMaterialDatabase::load after AlphaTest: function 6, no reference value; in no file
+0x37	AlphaFunc7		tentative	GolMaterialDatabase::load after AlphaTest: function 7; in no file
+0x38	Blend		tentative	GolMaterialDatabase::load flags |= 0x2100, clears 0x1200, then two factor keywords (source unk12, destination unk13): emitMaterial's blended render modes; in no file
+0x39	BlendZero		tentative	GolMaterialDatabase::load blend factor 0: the default destination factor (with source One = opaque); in no file
+0x3a	BlendOne		tentative	GolMaterialDatabase::load blend factor 1: the default source factor; emitMaterial: source 6 with destination 1 is additive; in no file
+0x3b	BlendFactor2		tentative	GolMaterialDatabase::load blend factor 2; in no file
+0x3c	BlendFactor3		tentative	GolMaterialDatabase::load blend factor 3; in no file
+0x3d	BlendFactor4		tentative	GolMaterialDatabase::load blend factor 4; in no file
+0x3e	BlendFactor5		tentative	GolMaterialDatabase::load blend factor 5; in no file
+0x3f	BlendSrcAlpha		tentative	GolMaterialDatabase::load blend factor 6: GolMaterial::importFrom uses source 6 / destination 8 for colour-keyed textures, emitMaterial source 6 / destination 1 as additive; in no file
+0x40	BlendFactor7		tentative	GolMaterialDatabase::load blend factor 7; in no file
+0x41	BlendInvSrcAlpha		tentative	GolMaterialDatabase::load blend factor 8: the destination GolMaterial::importFrom pairs with source 6 for colour-keyed textures; in no file
+0x42	BlendFactor9		tentative	GolMaterialDatabase::load blend factor 9; in no file
+0x43	BlendFactor10		tentative	GolMaterialDatabase::load blend factor 10; in no file
+0x44	Bilinear		tentative	GolMaterialDatabase::load flags |= 0x400, clears 0x800: emitMaterial G_TF_BILERP (the default)
+0x45	PointFilter		tentative	GolMaterialDatabase::load flags |= 0x800, clears 0x400: emitMaterial G_TF_POINT; in no file
+0x46	Opacity		tentative	GolMaterialDatabase::load readInt into unk13, flags |= 0x1200, clears 0x2100: emitMaterial sets the fog colour's alpha to it and picks a render mode that blends by fog alpha
+0x47	Flag4000		tentative	GolMaterialDatabase::load flags |= 0x4000; read only by GolMaterial::func_80021254, uncalled; in no file
+0x48	Flag8000		tentative	GolMaterialDatabase::load flags |= 0x8000 (a default), clears 0x10000; no N64 reader; in no file
+0x49	Flag10000		tentative	GolMaterialDatabase::load flags |= 0x10000, clears 0x8000; no N64 reader; in no file
+0x4a	Flag20000		tentative	GolMaterialDatabase::load flags |= 0x20000; no N64 reader; in no file
+0x4b	Flag80000		tentative	GolMaterialDatabase::load flags |= 0x80000, clears 0x100000 (a default); no N64 reader; in no file
+0x4c	Flag200000		tentative	GolMaterialDatabase::load flags |= 0x200000, clears 0x400000 (a default); no N64 reader; in no file
+0x4d	Opacity2		tentative	GolMaterialDatabase::load the same as Opacity (0x46); in no file
+0x4e	Opacity3		tentative	GolMaterialDatabase::load the same as Opacity (0x46); in no file
+0x4f	Opacity4		tentative	GolMaterialDatabase::load the same as Opacity (0x46); in no file
+0x50	Opacity5		tentative	GolMaterialDatabase::load the same as Opacity (0x46); in no file

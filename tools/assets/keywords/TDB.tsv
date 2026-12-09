@@ -1,0 +1,10 @@
+# TDB keywords: GolTextureSet::load (src/main/gol_texture_set.cpp). Flags are GolTexture::flags.
+value	name	context	status	evidence
+0x27	Texture		tentative	GolTextureSet::load: the list keyword (beginArray) and each entry's, then the name (8 chars)
+0x28	Flip		tentative	GolTextureSet::load flags |= 4; GolTexture::loadImage passes it to readToSurface: file row 0 goes to the last surface row
+0x29	Param		tentative	GolTextureSet::load readInt into GolTexture::unk34, flags |= 1; nothing on N64 reads it (GolMaterial::func_80021168, uncalled); in no file
+0x2a	Bmp		tentative	GolTextureSet::load flags |= 8 (clears 0x10); loadImages reads the image with gBmpReader
+0x2b	Tga		tentative	GolTextureSet::load flags |= 0x10 (clears 8); loadImages uses gTgaReader without flag 8; in no file
+0x2c	ColorKey		tentative	GolTextureSet::load flags |= 0x20, readInt r g b into GolTexture::unk30; GolImgFile::mapPalette makes that palette colour transparent
+0x2d	Flag100		tentative	GolTextureSet::load flags |= 0x100; read only by GolTexture::func_80029278, uncalled
+0x2e	Flag200		tentative	GolTextureSet::load flags |= 0x200; read only by GolTexture::func_8002926C, uncalled; in no file
