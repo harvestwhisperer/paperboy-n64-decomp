@@ -670,8 +670,8 @@ game: a token of the wrong type fails the file.
 | level route | `Route::load` (`Scb_Read`) | `levels\<name>.scb` |
 | object descriptions | `GameSession::create` → `ObjectDescDb::load(name, 0x4100)` | `LEVELS\<level>.OCB` (`GameSubContext::unk17C`), `LEVELS\<page>.OCB` in state 3 (`gHeadlineDb->unkC4`), `EMPTY.OCB` without a level, `CHARDEFS.OCB` when `unk124` (not in the archive) |
 | UI descriptions | `GameSession::create` → `loadFromDir("UI", ..., 0x200)` | `UI\IGUIDEFS.OCB` (state 5), `LEVELMAP` (4), `PAPER` (3), `CINEMA` (6), `MEMCARD` (7), else `UIDEFS` |
-| UI databases | `UiLevelDb::load("UI", file)` from the state's `enter` | `UI.LDB` (FrontEndState), `MT.LDB` (LevelState), `PREGAME.LDB` (PregameState), `PAPER.LDB` (PaperState), `CINEMA.LDB` (CinemaState), `MEMCARD.LDB` (MemcardState); in game also `UiLevelDb::loadHazard` |
-| hazard UI database | `UiLevelDb::loadHazard` by `gLevelHazards[level]` | `UI\ALIEN BRAIN DYNAMITE FLAG FIRE ZOMBIE FROG MBOX ANIMAL .LDB` (types 1..7, 9, 10) |
+| UI databases | `UiLevelDb::load("UI", file)` from the state's `enter` | `UI.LDB` (FrontEndState), `MT.LDB` (LevelState), `PREGAME.LDB` (PregameState), `PAPER.LDB` (PaperState), `CINEMA.LDB` (CinemaState), `MEMCARD.LDB` (MemcardState); in game also `UiLevelDb::loadHudDb` |
+| HUD database | `UiLevelDb::loadHudDb` by `gLevelHudTypes[level]` | `UI\ALIEN BRAIN DYNAMITE FLAG FIRE ZOMBIE FROG MBOX ANIMAL .LDB` (types 1..7, 9, 10) |
 | headline scene | `PaperState::enter` (`WorldLevelDb::load`) | `LEVELS\<page>.LDB` (`gHeadlineDb->unkC4`, the HLB's scene name) |
 | ground types | `GameSession::create` → `GroundTable::load` | `LEVELS\GROUND.PGB` |
 | demo | `GameSession::create` when `GameSubContext::unk168` | `demos\<unk16C>.DMB` (`Dmb_Read` adds `.DMB`, returns quietly when missing) |
@@ -691,7 +691,7 @@ them), `UiLevelDb` makes UI elements (`UiManager::buildElements`). With `link` t
 descriptions are linked afterwards (`ObjectDescDb::func_800F4D48`).
 
 Files: `LEVELS\` 102 (29 levels including `EMPTY`, 73 headline scenes `Z*`), `UI\` 16 (6 state
-databases, 9 hazard databases, `TUTOR.LDB`).
+databases, 9 HUD databases, `TUTOR.LDB`).
 
 Top level, until 0x33 (any other keyword is a parse error):
 
@@ -778,8 +778,8 @@ behaviour; 0x99, 0xA3, 0xA5 unnamed).
 Counts: 6,470 objects (5,828 in `LEVELS\`), 352 with a type-1 block, 234 captions, 28 level
 signs, 24 option items; command tables in 6 UI files (111 in `UI.LDB`).
 
-Odd cases: `TUTOR.LDB` is never read (`gLevelHazards` gives the three stunt levels type 8, which
-`loadHazard` has no case for; its object is `STUTPAP`). The text-file names the headers keep
+Odd cases: `TUTOR.LDB` is never read (`gLevelHudTypes` gives the three stunt levels type 8, which
+`loadHudDb` has no case for; its object is `STUTPAP`). The text-file names the headers keep
 (`game.LDF`, `UI.LDF`, "7/28/98") are the same in every file. `Ldb_ReadProps` writes
 `names[slot]` for a special slot of another block type (a buffer overrun); no file does it.
 
@@ -946,7 +946,7 @@ the titles).
 ### The level index (`levels/index.tsv`, `index.json`)
 
 One row per level of the UDBs: index, name, title, kind, difficulties, track and its file count,
-the LDB/OCB/SCB, object/description/house counts, the hazard UI database (`gLevelHazards`), the
+the LDB/OCB/SCB, object/description/house counts, the HUD database (`gLevelHudTypes`), the
 prerequisite level (`gLevelPrerequisites`), the headline list's size and the OBB scripts its
 objects use (description script or override). Then the 73 headline scenes (how many headlines
 show each) and every other database with its loader. All 17 `TRACKS\` directories are used;

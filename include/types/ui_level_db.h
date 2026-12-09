@@ -13,7 +13,7 @@ class UiLevelDb : public LevelDb {
     /* 0x4C */ char name[0x20];
     /* 0x6C */ char unk6C[9];
 
-    void loadHazard();
+    void loadHudDb();
     virtual void* createObject(ObjectRecord* arg, s32 a2);
     void clear();
     void load(const char* dir, const char* path);

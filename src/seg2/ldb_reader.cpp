@@ -499,7 +499,7 @@ void Ldb_ReadObject(ObjectDescDb* db, LevelDb* section, GolFileParser* parser, s
             switch (token) {
                 case 0x34:
                     parser->nextToken();
-                    rec->func_800F1AC0(parser->readInt());
+                    rec->setId(parser->readInt());
                     break;
                 case 0x35:
                     parser->nextToken();
@@ -549,7 +549,7 @@ void Ldb_ReadObject(ObjectDescDb* db, LevelDb* section, GolFileParser* parser, s
                     break;
                 case 0x3B:
                     Name8_Copy(name, (char*)nextString(parser));
-                    rec->func_800F1AA4(name);
+                    rec->setScript(name);
                     break;
                 case 0x3C:
                     rec->unk4B = parser->readInt();
@@ -775,22 +775,22 @@ void Ldb_Read(const char* path, LevelDb* section, s32 link, s32 a3) {  // differ
                 readPlacement(p, section);
                 break;
             case 0x27:
-                section->func_800CAE0C((char*)nextString(&parser));
+                section->setSourceFile((char*)nextString(&parser));
                 break;
             case 0x28:
-                section->func_800CADC0((char*)nextString(&parser));
+                section->setLevelName((char*)nextString(&parser));
                 break;
             case 0x29:
-                section->func_800CAD74((char*)nextString(&parser));
+                section->setDescription((char*)nextString(&parser));
                 break;
             case 0x2A:
-                section->func_800CAD28((char*)nextString(&parser));
+                section->setDate((char*)nextString(&parser));
                 break;
             case 0x2B:
                 nextString(&parser);
                 break;
             case 0x2C:
-                section->func_800CACDC((char*)nextString(&parser));
+                section->setTextureFile((char*)nextString(&parser));
                 break;
             case 0x2D:
                 skipRecords(p);

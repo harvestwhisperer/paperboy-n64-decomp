@@ -178,7 +178,7 @@ s32 LevelTable::isLevelOpen(u8 level) {  // differs: the kind tests are laid out
     } else if (kind != 0) {
         return (s8)sub->countLevelFlags(level - 1) > 2;
     }
-    return sub->getScoreTotal(level) >= levels[level]->func_800CDE24();
+    return sub->getScoreTotal(level) >= levels[level]->getUnlockScore();
 }
 #else
 INCLUDE_ASM("src/seg2/level_table", isLevelOpen__10LevelTableUc);
@@ -473,8 +473,8 @@ s32 LevelTable::isScoredLevel() {  // differs: gGameSubContext is loaded into s0
 INCLUDE_ASM("src/seg2/level_table", isScoredLevel__10LevelTable);
 #endif
 
-s32 LevelTable::getHazard(u8 level) {
-    return gLevelHazards[level];
+s32 LevelTable::getHudType(u8 level) {
+    return gLevelHudTypes[level];
 }
 
 void LevelTable::storeGoalMet() {
@@ -812,7 +812,7 @@ s32 LevelInfo::getStartSubscribers() {
     return startSubscribers;
 }
 
-u32 LevelInfo::func_800CDE24() {
+u32 LevelInfo::getUnlockScore() {
     return unlockScore;
 }
 

@@ -86,7 +86,7 @@ void Ocb_Read(const char* name, s32 flags) {  // differs: 9 instructions short; 
                     desc->spawnCount = parser.readInt();
                     break;
                 case 0x5B:
-                    desc->func_800F49F4((char*)nextString(p));
+                    desc->setScript((char*)nextString(p));
                     break;
                 case 0x5C:
                     desc->setSoundBank((char*)nextString(p));

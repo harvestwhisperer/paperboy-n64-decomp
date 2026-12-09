@@ -53,8 +53,8 @@ class GolMaterial {
     u32 getSrcBlend();
     void setDstBlend(u8* src);
     u32 getDstBlend();
-    void getTextureName(char* dst);
-    void setTextureName(char* src);
+    void getName(char* dst);
+    void setName(char* src);
     u32 getDstBlendFactor();
     u32 getSrcBlendFactor();
     u32 func_80021254() asm("func_80021254");
@@ -66,8 +66,8 @@ class GolMaterial {
     u32 func_8002129C() asm("func_8002129C");
     u32 func_800212AC() asm("func_800212AC");
     u32 func_800212BC() asm("func_800212BC");
-    u32 func_800212C8() asm("func_800212C8");
-    u32 func_800212D4() asm("func_800212D4");
+    u32 isBilinear();
+    u32 isModulated();
     u32 isDecal();
     u32 isTextured();
     u32 isSmoothShaded();
@@ -75,8 +75,8 @@ class GolMaterial {
     u32 isUnshaded();
     u32 getAlphaFunc();
     u32 getAlphaRef();
-    void getColor1(char* dst);
-    void getColor2(char* dst);
+    void getDiffuse(char* dst);
+    void getAmbient(char* dst);
     u32 func_80021368() asm("func_80021368");
     u32 getFlags();
 };

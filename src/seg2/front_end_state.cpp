@@ -74,16 +74,16 @@ void FrontEndState::enter() {  // differs: levelName's address kept in a saved r
             break;
         case 1:
             ui->showScreen("TOP");
-            UiCmd_PlayMusic1C(0);
+            UiCmd_PlayMainUiMusic(0);
             break;
         case 7:
             ui->showScreen("GMWM");
-            UiCmd_PlayMusic1C(0);
+            UiCmd_PlayMainUiMusic(0);
             break;
         case 5:
             ui->showScreen("LV1");
             ui->moveFocus((UiElement*)gObjectNameTable->find(gGameSubContext->unk110));
-            UiCmd_PlayMusic1C(0);
+            UiCmd_PlayMainUiMusic(0);
             break;
         case 4:
             ui->showScreen("CRED");

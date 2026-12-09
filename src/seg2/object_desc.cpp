@@ -132,7 +132,7 @@ void ObjectDesc::setSoundBank(const char* s) {
     Name8_Copy(soundBank, s);
 }
 
-void ObjectDesc::func_800F49F4(const char* s) {
+void ObjectDesc::setScript(const char* s) {
     Name8_Copy(script, s);
 }
 

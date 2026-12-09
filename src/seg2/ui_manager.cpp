@@ -598,7 +598,7 @@ INCLUDE_ASM("src/seg2/ui_manager", drawPowerUp__8RoundHudP15ObjectNameTable);
 // "LIFI" fireflies, "LIZO" zombies, "LIFR" frogs, "MBOX"); the "IHLT" flash counts down.
 void RoundHud::drawBonusIcons(ObjectNameTable* names, UiManager* ui) {
     GameObject* icon = NULL;
-    switch (gLevelTable->getHazard((u8)gGameSubContext->levelIndex)) {
+    switch (gLevelTable->getHudType((u8)gGameSubContext->levelIndex)) {
     case 1:
         icon = names->find("LIAL");
         break;

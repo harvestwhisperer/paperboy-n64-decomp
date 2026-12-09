@@ -78,7 +78,7 @@ struct ObjectDesc {
     void allocParts(s32 count);
     void setSpawnName(const char* s);
     void setSoundBank(const char* s);
-    void func_800F49F4(const char* s) asm("func_800F49F4");
+    void setScript(const char* s);
     void setName(const char* name);
     void func_800F4A8C() asm("func_800F4A8C");
     void func_800F4AC4() asm("func_800F4AC4");

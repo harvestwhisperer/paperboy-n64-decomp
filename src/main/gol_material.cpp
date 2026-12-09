@@ -126,11 +126,11 @@ u32 GolMaterial::getDstBlend() {
     return this->dstBlend;
 }
 
-void GolMaterial::getTextureName(char* dst) {
+void GolMaterial::getName(char* dst) {
     memcpy(dst, this->name, 8);
 }
 
-void GolMaterial::setTextureName(char* src) {
+void GolMaterial::setName(char* src) {
     memcpy(this->name, src, 8);
 }
 
@@ -178,11 +178,11 @@ u32 GolMaterial::func_800212BC() {
     return this->flags & 0x8000;
 }
 
-u32 GolMaterial::func_800212C8() {
+u32 GolMaterial::isBilinear() {
     return this->flags & 0x400;
 }
 
-u32 GolMaterial::func_800212D4() {
+u32 GolMaterial::isModulated() {
     return this->flags & 0x20;
 }
 
@@ -214,11 +214,11 @@ u32 GolMaterial::getAlphaRef() {
     return this->alphaRef;
 }
 
-void GolMaterial::getColor1(char* dst) {
+void GolMaterial::getDiffuse(char* dst) {
     memcpy(dst, this->diffuse.c, 4);
 }
 
-void GolMaterial::getColor2(char* dst) {
+void GolMaterial::getAmbient(char* dst) {
     memcpy(dst, this->ambient.c, 4);
 }
 

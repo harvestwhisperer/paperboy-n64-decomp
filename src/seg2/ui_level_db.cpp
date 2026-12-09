@@ -11,10 +11,10 @@
 
 UiLevelDb* gUiLevelDb = NULL;
 
-// Loads `<TYPE>.LDB` for the level's hazard type (getHazard), if it has one.
-void UiLevelDb::loadHazard() {
+// Loads `<TYPE>.LDB` for the level's HUD database type (getHudType), if it has one.
+void UiLevelDb::loadHudDb() {
     char path[64];
-    u32 type = gLevelTable->getHazard(gGameSubContext->levelIndex);
+    u32 type = gLevelTable->getHudType(gGameSubContext->levelIndex);
     s32 found = TRUE;
     switch (type) {
         case 1:
@@ -79,7 +79,7 @@ void UiLevelDb::load(const char* dir, const char* path) {
     game = gGameState;
     Ldb_Read(path, this, game->isInGame(), 0);
     if (game->isInGame()) {
-        loadHazard();
+        loadHudDb();
     }
     cwd->pop();
 }

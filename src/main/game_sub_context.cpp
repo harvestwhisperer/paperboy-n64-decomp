@@ -264,7 +264,7 @@ void GameSubContext::updateUnlockedLevels() {
                     count = unk98[i].countSubscribers();
                 }
                 if (count == 0) {
-                    if (!(unk94 < entry->func_800CDE24() && !s5)) {
+                    if (!(unk94 < entry->getUnlockScore() && !s5)) {
                         count = entry->startSubscribers;
                     } else {
                         newState = 0;

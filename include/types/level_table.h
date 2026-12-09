@@ -43,7 +43,7 @@ class LevelInfo {
     s32 func_800CDE04() asm("func_800CDE04");
     void setStartSubscribers(s32 v);
     s32 getStartSubscribers();
-    u32 func_800CDE24() asm("func_800CDE24");
+    u32 getUnlockScore();
     void func_800CDE30(const char* s) asm("func_800CDE30");
 };
 SIZE_ASSERT(LevelInfo, 0x5C);
@@ -93,7 +93,7 @@ class LevelTable : public LevelDb {
     s32 sumBestScores();
     s32 getTotalBestScore();
     s32 getBestScore();
-    s32 getHazard(u8 level);
+    s32 getHudType(u8 level);
     void storeGoalMet();
     s32 countAcceptedIds();
     u32 findId(s32 v);

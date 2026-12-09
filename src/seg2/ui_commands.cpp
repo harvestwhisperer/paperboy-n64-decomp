@@ -921,7 +921,7 @@ void func_800D966C(s32) {
 }
 
 // Plays music track 0x1E (unless it is the current one).
-void UiCmd_PlayMusic1E(s32) {
+void UiCmd_PlayCreditsMusic(s32) {
     GameSubContext* sub = gGameSubContext;
     if (sub->currentSong != 0x1E) {
         sub->currentSong = 0x1E;
@@ -930,7 +930,7 @@ void UiCmd_PlayMusic1E(s32) {
 }
 
 // Plays music track 0x1D (unless it is the current one).
-void UiCmd_PlayMusic1D(s32) {
+void UiCmd_PlayTallyMusic(s32) {
     GameSubContext* sub = gGameSubContext;
     if (sub->currentSong != 0x1D) {
         sub->currentSong = 0x1D;
@@ -939,7 +939,7 @@ void UiCmd_PlayMusic1D(s32) {
 }
 
 // Plays music track 0x1C (unless it is the current one).
-void UiCmd_PlayMusic1C(s32) {
+void UiCmd_PlayMainUiMusic(s32) {
     GameSubContext* sub = gGameSubContext;
     if (sub->currentSong != 0x1C) {
         sub->currentSong = 0x1C;
@@ -971,7 +971,7 @@ void UiCmd_PakAbortDelete() {
 // differs: the second copy of the context pointer is not kept (0x80 vs 0x8C)
 // Leaves the front end: result 0x4E when already in state 1, else on to state 1 (6 without
 // unk5B4, 5 without unk11C).
-void func_800D97E4() {
+void UiCmd_LeaveFrontEnd() {
     GameSubContext* sub = gGameSubContext;
     GameSubContext* s = sub;
     if (sub->getState() == 1) {
@@ -988,7 +988,7 @@ void func_800D97E4() {
     }
 }
 #else
-INCLUDE_ASM("src/seg2/ui_commands", func_800D97E4);
+INCLUDE_ASM("src/seg2/ui_commands", UiCmd_LeaveFrontEnd);
 #endif
 
 void func_800D9870(u8 value) {

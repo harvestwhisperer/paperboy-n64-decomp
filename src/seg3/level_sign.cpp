@@ -133,7 +133,7 @@ void LevelSign::drawArrows() {
                 e->render();
                 e->disappear();
                 if (show) {
-                    u32 need = level->func_800CDE24();
+                    u32 need = level->getUnlockScore();
                     sprintf(text, "%d", need);
                     TextRenderer* t = gTextRenderer;
                     t->scale = 1.5f;

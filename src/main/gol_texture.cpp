@@ -87,11 +87,11 @@ u16 GolTexture::isColorKeyed() {
     return flags & 0x20;
 }
 
-u16 GolTexture::func_80029254() {
+u16 GolTexture::isTga() {
     return flags & 0x10;
 }
 
-u16 GolTexture::func_80029260() {
+u16 GolTexture::isBmp() {
     return flags & 0x8;
 }
 

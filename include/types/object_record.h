@@ -76,8 +76,8 @@ class ObjectRecord {
     void allocSpheres(u8 count);
     u8 getItemCount();
     void allocItems(u8 count);
-    void func_800F1AA4(const char* s) asm("func_800F1AA4");
-    void func_800F1AC0(u8 v) asm("func_800F1AC0");
+    void setScript(const char* s);
+    void setId(u8 v);
     void setVariantOnce(u8 v);
     void setName(const char* s);
     void setValue(s32 i, s8 v);

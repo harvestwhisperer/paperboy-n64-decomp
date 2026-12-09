@@ -10418,3 +10418,27 @@ date,old,new,reason
 2026-12-09,matchesGameMode,matchesDifficulty__17GameObjectManagerP10GameObject,tests GameSettings::difficulty against the object's unkCC bits 0x100/0x200/0x400 (pass 8 O)
 2026-12-09,_GLOBAL_.I.gN64Platform,_GLOBAL_.I.src_main_n64_app.cpp,the compiler's name: a -O3 TU whose first definition is static is named after its source file (pass 8)
 2026-12-09,_GLOBAL_.D.gN64Platform,_GLOBAL_.D.src_main_n64_app.cpp,the compiler's name: a -O3 TU whose first definition is static is named after its source file (pass 8)
+2026-12-09,func_800212D4,isModulated__11GolMaterial,"material flag 0x20, MDB Modulate (assets pass 1)"
+2026-12-09,func_800212C8,isBilinear__11GolMaterial,"material flag 0x400, MDB Bilinear"
+2026-12-09,func_80029260,isBmp__10GolTexture,texture flag 8: loadImages picks gBmpReader (TDB Bmp)
+2026-12-09,func_80029254,isTga__10GolTexture,TDB Tga
+2026-12-09,func_800CDE24,getUnlockScore__9LevelInfo,returns LevelInfo::unlockScore (UDB UnlockScore)
+2026-12-09,func_800F1AC0,setId__12ObjectRecordUc,sets ObjectRecord::id (LDB Id)
+2026-12-09,func_800F1AA4,setScript__12ObjectRecordPCc,sets ObjectRecord::script (LDB Script)
+2026-12-09,func_800F49F4,setScript__10ObjectDescPCc,sets ObjectDesc::script (OCB Script)
+2026-12-09,func_800CAE0C,setSourceFile__7LevelDbPCc,sets LevelDb::sourceFile (LDB header)
+2026-12-09,func_800CADC0,setLevelName__7LevelDbPCc,LDB header
+2026-12-09,func_800CAD74,setDescription__7LevelDbPCc,LDB header
+2026-12-09,func_800CAD28,setDate__7LevelDbPCc,LDB header
+2026-12-09,func_800CACDC,setTextureFile__7LevelDbPCc,LDB header
+2026-12-09,getTextureName__11GolMaterialPc,getName__11GolMaterialPc,copies the material's own name (MDB Material; assets pass 1)
+2026-12-09,setTextureName__11GolMaterialPc,setName__11GolMaterialPc,sets the material's name
+2026-12-09,getColor1__11GolMaterialPc,getDiffuse__11GolMaterialPc,MDB Diffuse
+2026-12-09,getColor2__11GolMaterialPc,getAmbient__11GolMaterialPc,MDB Ambient
+2026-12-09,getHazard__10LevelTableUc,getHudType__10LevelTableUc,the level's HUD database type (UiLevelDb::loadHazard; assets pass 1)
+2026-12-09,gLevelHazards,gLevelHudTypes,"per-level HUD database type (9 MBOX town, 4 FLAG obstacle, 8 stunt)"
+2026-12-09,UiCmd_PlayMusic1C,UiCmd_PlayMainUiMusic,song 0x1C is MAINUI in GAMEMSC.MBK
+2026-12-09,UiCmd_PlayMusic1D,UiCmd_PlayTallyMusic,song 0x1D is the tally music in GAMEMSC.MBK
+2026-12-09,UiCmd_PlayMusic1E,UiCmd_PlayCreditsMusic,song 0x1E is the credits music in GAMEMSC.MBK
+2026-12-09,func_800D97E4,UiCmd_LeaveFrontEnd,LDB command key 0x9E; leaves the front end (state 1)
+2026-12-09,loadHazard__9UiLevelDb,loadHudDb__9UiLevelDb,loads the level's HUD database (<TYPE>.LDB by getHudType; assets pass 1)

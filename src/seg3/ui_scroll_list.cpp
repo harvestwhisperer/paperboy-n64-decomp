@@ -143,7 +143,7 @@ void UiScrollList::insertItem(u8 index, s32 kind, const char* desc, const char* 
         rec->setName("UI BUTTON");
     }
     rec->makeProps(1);
-    rec->func_800F1AC0(0);
+    rec->setId(0);
     Vec3f dir = { 1.0f, 0.0f, 0.0f };
     Vec3f up = { 0.0f, 0.0f, 1.0f };
     rec->setOrientation(&dir, &up);

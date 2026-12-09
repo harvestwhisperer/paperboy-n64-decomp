@@ -5,8 +5,8 @@ Every `.LDB` (Ldb_Read; tools/assets/_ldb.py), `.OCB` (Ocb_Read), `.SCB` (Scb_Re
 loader builds its objects (tools/assets/_formats.py cites each reader). Then:
 
 - `levels/index.tsv` (and `index.json`): the level list of the UDBs (LevelTable::load) tied to
-  each level's `LEVELS\\<name>.LDB/.OCB/.SCB`, its `TRACKS\\<track>\\` directory, the UI hazard
-  database (UiLevelDb::loadHazard, gLevelHazards), its headline list (HEADLINE.HDB) and counts;
+  each level's `LEVELS\\<name>.LDB/.OCB/.SCB`, its `TRACKS\\<track>\\` directory, the UI HUD
+  database (UiLevelDb::loadHudDb, gLevelHudTypes), its headline list (HEADLINE.HDB) and counts;
   then the headline scenes (`LEVELS\\Z*`, PaperState::enter) and the UI databases.
 - `levels/overview/<NAME>.txt`: per level its files, its objects by description (model, script
   and sound-bank names, whether the files exist), its houses and the scripts it names.
@@ -33,11 +33,11 @@ ORDER = 40
 DOC = "levels/<path>.json for LDB/OCB/SCB/UDB/PGB, index.tsv, overview/<level>.txt, ui/<screen db>.txt"
 
 DIFFICULTIES = ("EASY", "MEDIUM", "HARD")  # GameSession::create, GameSettings (gGameSettings->difficulty)
-# gLevelHazards (level_table .data), the UI database UiLevelDb::loadHazard loads per level index;
+# gLevelHudTypes (level_table .data), the UI database UiLevelDb::loadHudDb loads per level index;
 # type 8 (the tutorial) has no case there, so TUTOR.LDB is never read
-LEVEL_HAZARDS = (8, 9, 4, 9, 4, 9, 5, 9, 8, 9, 2, 0, 9, 8, 9, 7, 9, 10, 0, 9, 4, 9, 6, 9, 3, 9, 1,
+LEVEL_HUD_TYPES = (8, 9, 4, 9, 4, 9, 5, 9, 8, 9, 2, 0, 9, 8, 9, 7, 9, 10, 0, 9, 4, 9, 6, 9, 3, 9, 1,
                  0, 0, 0, 0, 0)
-HAZARD_LDB = {1: "ALIEN", 2: "BRAIN", 3: "DYNAMITE", 4: "FLAG", 5: "FIRE", 6: "ZOMBIE", 7: "FROG",
+HUD_LDB = {1: "ALIEN", 2: "BRAIN", 3: "DYNAMITE", 4: "FLAG", 5: "FIRE", 6: "ZOMBIE", 7: "FROG",
               9: "MBOX", 10: "ANIMAL"}
 # gLevelPrerequisites (level_table .data): the level that must be finished first, -1 none
 LEVEL_PREREQ = (-1,) * 12 + (11,) * 6 + (-1,) + (18,) * 8 + (-1,)
@@ -240,8 +240,8 @@ def extract(out: Path) -> Result:
         ldb_p, ocb_p, scb_p = f"{base}.LDB", f"{base}.OCB", f"{base}.SCB"
         referenced |= {ldb_p, ocb_p, scb_p}
         track = first["track"]
-        hz = LEVEL_HAZARDS[first["index"]] if first["index"] < len(LEVEL_HAZARDS) else 0
-        hz_ldb = f"GAMEDATA/UI/{HAZARD_LDB[hz]}.LDB" if hz in HAZARD_LDB else ""
+        hz = LEVEL_HUD_TYPES[first["index"]] if first["index"] < len(LEVEL_HUD_TYPES) else 0
+        hz_ldb = f"GAMEDATA/UI/{HUD_LDB[hz]}.LDB" if hz in HUD_LDB else ""
         if hz_ldb:
             referenced.add(hz_ldb)
         hl = hlists.get(name)
@@ -253,7 +253,7 @@ def extract(out: Path) -> Result:
             "ldb": ldb_p if ldb_p in files else "", "ocb": ocb_p if ocb_p in files else "",
             "scb": scb_p if scb_p in files else "",
             "trackDir": f"GAMEDATA/TRACKS/{track.upper()}" if tfiles else "", "trackFiles": len(tfiles),
-            "hazard": hz, "hazardLdb": hz_ldb,
+            "hudType": hz, "hudLdb": hz_ldb,
             "prerequisite": LEVEL_PREREQ[first["index"]] if first["index"] < len(LEVEL_PREREQ) else -1,
             "objects": len((ldb or {}).get("objects", [])),
             "descriptions": len((ocb or {}).get("descriptions", [])),
@@ -266,7 +266,7 @@ def extract(out: Path) -> Result:
         index.append(entry)
         (ov / f"{name}.txt").write_text(_overview(
             name, rows, files, ldb_p, ocb_p, scb_p, track,
-            [("hazard UI database", hz_ldb or f"none (type {hz})"),
+            [("HUD database", hz_ldb or f"none (type {hz})"),
              ("headline list", f"{len(hl['entries'])} entries" if hl else "none")]))
 
     # headline scenes: LEVELS\<page>.LDB/.OCB (PaperState::enter, GameSession::create state 3)
@@ -307,11 +307,11 @@ def extract(out: Path) -> Result:
         elif p.startswith("GAMEDATA/LEVELS/EMPTY."):
             who = "LevelTable::load / Route::load (\"Empty\" when no level data)"
         elif fn == "TUTOR.LDB":
-            who = "none (hazard type 8 has no case in UiLevelDb::loadHazard)"
+            who = "none (HUD type 8 has no case in UiLevelDb::loadHudDb)"
         elif fn == "EMPTY_TS.OCB":
             who = "none found"
         elif who is None and p.startswith("GAMEDATA/UI/") and fn.endswith(".LDB"):
-            who = "UiLevelDb::loadHazard"
+            who = "UiLevelDb::loadHudDb"
         others.append({"path": p, "loader": who or "none found"})
 
     # the UI databases: their elements (descriptions from every UI\\*.OCB and the root's)
@@ -329,7 +329,7 @@ def extract(out: Path) -> Result:
     (out / "index.json").write_text(json.dumps(
         {"levels": index, "headlineScenes": scenes, "other": others}, indent=1, ensure_ascii=False) + "\n")
     cols = ("index", "name", "title", "kind", "difficulties", "track", "trackFiles", "ldb", "ocb",
-            "scb", "objects", "descriptions", "houses", "hazardLdb", "prerequisite", "headlines",
+            "scb", "objects", "descriptions", "houses", "hudLdb", "prerequisite", "headlines",
             "scripts")
     tsv = ["\t".join(cols)]
     for e in index:

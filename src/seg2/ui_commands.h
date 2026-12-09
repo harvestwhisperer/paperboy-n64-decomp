@@ -12,7 +12,7 @@ extern HeadlineDb* gHeadlineDb;
 void UiCmd_ShowControls(u32);
 void UiCmd_CountdownToDemo(s32);
 void UiCmd_ResetAttract(s32);
-void UiCmd_PlayMusic1C(s32);
+void UiCmd_PlayMainUiMusic(s32);
 extern PakSaveMenu* gPakSaveMenu;
 extern UiCommandRegistry* gUiCommandRegistry;
 extern UiCommand_Handler gUiCommandHandlers[41];
@@ -23,8 +23,8 @@ int HighScore_Compare(const void* a, const void* b);
 void UiCmd_SetMusicVolume(u8 volume);
 void UiCmd_ResetIdleTimer(s32);
 void func_800D966C(s32);
-void UiCmd_PlayMusic1E(s32);
-void UiCmd_PlayMusic1D(s32);
+void UiCmd_PlayCreditsMusic(s32);
+void UiCmd_PlayTallyMusic(s32);
 void func_800D9870(u8 value);
 void UiCmd_SetThrowAngle(u8 value);
 void UiCmd_GoNextScreen();
@@ -59,7 +59,7 @@ void UiCmd_ShowPakDelete();
 void func_800D9770();
 void UiCmd_PakDelete();
 void UiCmd_PakAbortDelete();
-void func_800D97E4();
+void UiCmd_LeaveFrontEnd();
 extern s8 gNextLevelIndex;      // the first level not yet open (level_sign), -1: none
 extern s32 D_8012795C;
 extern s32 gLockedLevelTimer;     // ms left of level_sign's "points needed" prompt

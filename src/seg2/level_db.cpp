@@ -21,27 +21,27 @@ void LevelDb::func_800CAC90(const char* s) {
     strcpy(unk18, s);
 }
 
-void LevelDb::func_800CACDC(const char* s) {
+void LevelDb::setTextureFile(const char* s) {
     textureFile = new char[strlen(s) + 1];
     strcpy(textureFile, s);
 }
 
-void LevelDb::func_800CAD28(const char* s) {
+void LevelDb::setDate(const char* s) {
     date = new char[strlen(s) + 1];
     strcpy(date, s);
 }
 
-void LevelDb::func_800CAD74(const char* s) {
+void LevelDb::setDescription(const char* s) {
     description = new char[strlen(s) + 1];
     strcpy(description, s);
 }
 
-void LevelDb::func_800CADC0(const char* s) {
+void LevelDb::setLevelName(const char* s) {
     levelName = new char[strlen(s) + 1];
     strcpy(levelName, s);
 }
 
-void LevelDb::func_800CAE0C(const char* s) {
+void LevelDb::setSourceFile(const char* s) {
     sourceFile = new char[strlen(s) + 1];
     strcpy(sourceFile, s);
 }

@@ -745,11 +745,11 @@ void ObjectRecord::allocItems(u8 count) {
     }
 }
 
-void ObjectRecord::func_800F1AA4(const char* s) {
+void ObjectRecord::setScript(const char* s) {
     Name8_ToBaseName(script, s);
 }
 
-void ObjectRecord::func_800F1AC0(u8 v) {
+void ObjectRecord::setId(u8 v) {
     id = v;
 }
 

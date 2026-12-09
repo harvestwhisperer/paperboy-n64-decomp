@@ -32,8 +32,8 @@ struct GolTexture : public GolSurface {
     void setColorKey(ColorRGBA* src);
     u16 func_8002923C() asm("func_8002923C");
     u16 isColorKeyed();
-    u16 func_80029254() asm("func_80029254");
-    u16 func_80029260() asm("func_80029260");
+    u16 isTga();
+    u16 isBmp();
     u16 func_8002926C() asm("func_8002926C");
     u16 func_80029278() asm("func_80029278");
     u16 isFlipped();

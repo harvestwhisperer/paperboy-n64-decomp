@@ -32,11 +32,11 @@ class LevelDb {
 
     void clearStrings();
     void func_800CAC90(const char* s) asm("func_800CAC90");
-    void func_800CACDC(const char* s) asm("func_800CACDC");
-    void func_800CAD28(const char* s) asm("func_800CAD28");
-    void func_800CAD74(const char* s) asm("func_800CAD74");
-    void func_800CADC0(const char* s) asm("func_800CADC0");
-    void func_800CAE0C(const char* s) asm("func_800CAE0C");
+    void setTextureFile(const char* s);
+    void setDate(const char* s);
+    void setDescription(const char* s);
+    void setLevelName(const char* s);
+    void setSourceFile(const char* s);
     ~LevelDb();
     LevelDb();
 
