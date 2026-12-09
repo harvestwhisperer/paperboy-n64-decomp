@@ -20,8 +20,8 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800E2F54	update__8RouteMapUl	420	0	0	shared sMapCameraUp	-	1	0		no
 800E30F8	checkNearHouse	360	0	0	shared sMapCameraUp	-	1	1		no
 800E3260	countShownHouses__8RouteMap	80	1	1	shared sMapCameraUp	align	0	0		ro-no
-800E32B0	func_800E32B0	156	1	1	shared sMapCameraUp	align	0	0		ro-no
-800E334C	func_800E334C	172	0	0	shared sMapCameraUp	align	0	0		no
+800E32B0	markLostSubscribers__8RouteMap	156	1	1	shared sMapCameraUp	align	0	0		ro-no
+800E334C	markDeliveries__8RouteMap	172	0	0	shared sMapCameraUp	align	0	0		no
 800E33F8	updateBlinks__8RouteMapl	232	0	0	shared sMapCameraUp	align	1	1		no
 800E34E0	findHersHouse	196	1	1	shared sMapCameraUp	-	1	0		ro-no
 800E35A4	countNewSubscribers__8RouteMap	124	0	0	shared sMapCameraUp	-	0	0		no

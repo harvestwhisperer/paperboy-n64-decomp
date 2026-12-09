@@ -777,7 +777,7 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - A small stack struct initialised through a register (`addiu $v0, $sp, 0x10; sw $zero, 8($v0)`)
   comes from a `static inline` initialiser taking its address (`initMask(&bits, &mask)`,
   `Ldb_ReadSpheres`); the same helper inlined one level deeper (an inline helper calling it) loses
-  the register form: write the body in the function (`Ldb_ReadItems`).
+  the register form: write the body in the function (`Ldb_ReadValues`).
 - An inner read loop the ROM keeps top-tested (`j` back) with the store after the call is
   `while (j < n) { u8 v = read(); data[j++] = v; }` (`Ldb_ReadDataBlocks`).
 - String literals of `static inline` helpers come out in the order the helpers are defined: the

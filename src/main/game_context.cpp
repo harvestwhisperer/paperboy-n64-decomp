@@ -106,7 +106,7 @@ void GameContext::mainLoop() {
 typedef void (*InitFunc)(void);
 
 void Seg2_RunDestructors(void) {
-    InitFunc* p = (InitFunc*)func_800BD7E0;
+    InitFunc* p = (InitFunc*)GameSession_RunFrameAddr;
     InitFunc* end = (InitFunc*)addr_800BD7E0;
     if (p < end) {
         do {
@@ -120,7 +120,7 @@ void Seg2_RunDestructors(void) {
 
 void Seg2_RunConstructors(void) {
     InitFunc* p = (InitFunc*)D_800BD7D0;
-    InitFunc* end = (InitFunc*)func_800BD7E0;
+    InitFunc* end = (InitFunc*)GameSession_RunFrameAddr;
     if (p < end) {
         do {
             if (*p != NULL) {

@@ -9,7 +9,7 @@ extern "C" {
 extern char D_800B1700[];
 #ifndef GAME_SESSION_FRAME_TU
 // The address of GameSession::runFrame (vfunc13): the end of seg2's constructor list.
-void func_800BD7E0(void);
+void GameSession_RunFrameAddr(void) asm("runFrame__11GameSession");
 #endif
 void func_800BE8D8(void);
 GameSession* GameSession_Get(void);

@@ -75,7 +75,7 @@ class GameSession : public GameSessionBase {
 
     GameSession();
     virtual ~GameSession();
-    virtual void runFrame() asm("func_800BD7E0");
+    virtual void runFrame();
     virtual void update();
     // Called with ("paperboy.udb", 1), which it ignores.
     virtual void create(const char* name, s32 arg);

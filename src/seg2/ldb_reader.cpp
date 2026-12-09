@@ -451,7 +451,7 @@ void Ldb_ReadDataBlocks(GolFileParser* parser, ObjectRecord* rec) {
 }
 
 #ifdef NON_MATCHING
-// The values block (`[n] [mask]`, an int per unmasked value; Ldb_ReadItems, inlined).
+// The values block (`[n] [mask]`, an int per unmasked value; Ldb_ReadValues, inlined).
 static inline void readValues(GolFileParser* parser, ObjectRecord* rec) {
     LdbMask bits;
     u32 mask;
@@ -864,7 +864,7 @@ void Ldb_ReadPlacement(GolFileParser* parser, LevelDb* section) {
 }
 
 // Reads the record's values: `[n] [mask]`, an int per unmasked value.
-void Ldb_ReadItems(GolFileParser* parser, ObjectRecord* rec) {
+void Ldb_ReadValues(GolFileParser* parser, ObjectRecord* rec) {
     LdbMask bits;
     u32 mask;
     parser->expectToken(7);

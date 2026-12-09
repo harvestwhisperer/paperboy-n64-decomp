@@ -1263,7 +1263,7 @@ void RouteMap::countShownHouses() {
 }
 
 // unk4F8: whether each house is a damaged subscriber.
-void RouteMap::func_800E32B0() {
+void RouteMap::markLostSubscribers() {
     Route* route = gRoute;
     for (u32 i = 0; i < count; i++) {
         House* h = route->getHouse(i);
@@ -1280,7 +1280,7 @@ void RouteMap::func_800E32B0() {
 }
 
 // unk480: each house's delivery: 1 hit (bonus), 2 not delivered, 0 delivered.
-void RouteMap::func_800E334C() {
+void RouteMap::markDeliveries() {
     Route* route = gRoute;
     for (u32 i = 0; i < count; i++) {
         House* h = route->getHouse(i);

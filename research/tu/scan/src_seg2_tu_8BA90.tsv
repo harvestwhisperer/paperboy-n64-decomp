@@ -11,5 +11,5 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800C4D2C	Ldb_Read	1236	0	0	ok	-	1	0		no
 800C5200	Ldb_ReadColors	232	1	1	-	-	0	0		open
 800C52E8	Ldb_ReadPlacement	244	0	0	-	-	0	0		no
-800C53DC	Ldb_ReadItems	280	0	0	-	-	0	0		no
+800C53DC	Ldb_ReadValues	280	0	0	-	-	0	0		no
 800C54F4	Ldb_SkipRecords		0	0	-	-	0	0		no

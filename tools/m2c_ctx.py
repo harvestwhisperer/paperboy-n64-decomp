@@ -20,6 +20,7 @@ Each declaration is checked with m2c's own C parser; one it rejects is left out 
 """
 from __future__ import annotations
 
+import os
 import argparse
 import re
 import subprocess
@@ -33,7 +34,8 @@ import atlas  # noqa: E402
 import gen_c  # noqa: E402
 import sect_split  # noqa: E402
 
-M2C = ROOT / "external/m2c"  # github.com/matt-kempster/m2c
+M2C_DIR = Path(os.environ.get("M2C") or ROOT / "external/m2c")  # github.com/matt-kempster/m2c
+M2C = M2C_DIR
 OUT = ROOT / "build/m2c"
 CC1PL = ROOT / "tools/sn/gcc-2.8.1-sn/cc1pln64.exe"
 

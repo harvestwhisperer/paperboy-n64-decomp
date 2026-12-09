@@ -13,5 +13,5 @@ no | Ldb_ReadCommand | 800C4C14 | 0x118 | - | Ldb_Read | - | - | gol_file_parser
 no | Ldb_Read | 800C4D2C | 0x4D4 | - | - | level_table:1 world_level_db:1 ui_level_db:2 | Ldb_ReadObject Ldb_ReadCommand | libc gol_bin_parser gol_file_parser level_db object_desc_db | 1 | -; shared 3 | - | -
 open ro:- da:- | Ldb_ReadColors | 800C5200 | 0xE8 | - | - | - | - | libc gol_file_parser | 0 | -; shared 1 | - | -
 no | Ldb_ReadPlacement | 800C52E8 | 0xF4 | - | - | - | - | gol_file_parser | 0 | - | - | -
-no | Ldb_ReadItems | 800C53DC | 0x118 | - | - | - | - | gol_file_parser level_record object_record | 0 | - | - | -
+no | Ldb_ReadValues | 800C53DC | 0x118 | - | - | - | - | gol_file_parser level_record object_record | 0 | - | - | -
 no | Ldb_SkipRecords | 800C54F4 | 0x114 | - | - | - | - | gol_file_parser | 0 | - | - | -

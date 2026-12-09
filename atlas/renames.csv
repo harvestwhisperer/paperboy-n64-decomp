@@ -10336,3 +10336,7 @@ date,old,new,reason
 2026-12-06,src/seg2/tu_DDCC0,src/seg2/bsp_world_object,holds BspWorldObject
 2026-12-06,src/seg2/tu_E5930,src/seg2/gol_bsp_model_entity,holds GolBspModelEntity
 2026-12-06,src/seg2/tu_E5AB0,src/seg2/bsp_tree,holds BspTree
+2026-12-09,func_800E32B0,markLostSubscribers__8RouteMap,fills unk4F8 from the damaged subscribers (pass 8 L)
+2026-12-09,func_800E334C,markDeliveries__8RouteMap,"unk480 per house: 1 hit, 2 missed, 0 delivered (pass 8 L)"
+2026-12-09,Ldb_ReadItems,Ldb_ReadValues,fills ObjectRecord::values (pass 8 L)
+2026-12-09,func_800BD7E0,runFrame__11GameSession,the session loop: GameSession's runFrame slot (pass 8 L)

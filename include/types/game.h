@@ -206,8 +206,8 @@ class RouteMap {
     void loadHouses();
     void placeHersHouse(s32);
     void collectMarkers(s32);
-    void func_800E32B0() asm("func_800E32B0");
-    void func_800E334C() asm("func_800E334C");
+    void markLostSubscribers();
+    void markDeliveries();
     void drawMap();
     void update(u32 dt);
     void countShownHouses();

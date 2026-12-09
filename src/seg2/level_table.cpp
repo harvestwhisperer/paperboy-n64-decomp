@@ -118,8 +118,8 @@ void LevelTable::unload() {  // differs: the ROM passes 0 in $a1 to finish (decl
         unk60->finish();
         unk60->saveSubscriptions(&sub->unk98[sub->unkE4].slots);
         if (levels[sub->unkE4]->unk24 == 0) {
-            gRouteMap->func_800E334C();
-            gRouteMap->func_800E32B0();
+            gRouteMap->markDeliveries();
+            gRouteMap->markLostSubscribers();
             Route* o = gRoute;
             RouteMap* t = gRouteMap;
             o->updateStats();

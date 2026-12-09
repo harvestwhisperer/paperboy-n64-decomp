@@ -2614,7 +2614,7 @@ main	80063890	__udivdi3	80063940	__udivdi3	same	1.000	353	353	asm/us/matchings/l
 main	80063E20	__umoddi3	80063ED0	__umoddi3	same	1.000	317	317	asm/us/matchings/lib/gcc/src/_umoddi3/__umoddi3.s
 main	80064320	__builtin_vec_new	800643D0	__builtin_vec_new	same	1.000	7	7	asm/us/matchings/lib/gcc/src/_op_vnew/__builtin_vec_new.s
 main	80064340	__builtin_vec_delete	800643F0	__builtin_vec_delete	same	1.000	7	7	asm/us/matchings/lib/gcc/src/_op_vdel/__builtin_vec_delete.s
-seg2	800BD7E0	func_800BD7E0	800BD8E0	func_800BD7E0	same	1.000	295	295	asm/us/nonmatchings/src/seg2/game_session_frame/func_800BD7E0.s
+seg2	800BD7E0	runFrame__11GameSession	800BD8E0	runFrame__11GameSession	same	1.000	295	295	asm/us/nonmatchings/src/seg2/game_session_frame/runFrame__11GameSession.s
 seg2	800BDC7C	update__11GameSession	800BDD7C	update__11GameSession	changed	0.998	699	700	asm/us/nonmatchings/src/seg2/game_session_frame/update__12Unk_800B1938.s
 seg2	800BE768	startLevel__11GameSession	800BE86C	startLevel__11GameSession	same	1.000	92	92	asm/us/nonmatchings/src/seg2/game_session_frame/startLevel__12Unk_800B1938.s
 seg2	800BE8D8	func_800BE8D8	800BE9DC	func_800BE8D8	same	1.000	5	5	asm/us/nonmatchings/src/seg2/game_session_frame/func_800BE8D8.s
@@ -2721,7 +2721,7 @@ seg2	800C4C14	Ldb_ReadCommand	800C4D44	Ldb_ReadCommand	same	1.000	70	70	asm/us/n
 seg2	800C4D2C	Ldb_Read	800C4E5C	Ldb_Read	same	1.000	309	309	asm/us/nonmatchings/src/seg2/ldb_reader/Ldb_Read.s
 seg2	800C5200	Ldb_ReadColors	800C5330	Ldb_ReadColors	same	1.000	58	58	asm/us/nonmatchings/src/seg2/ldb_reader/Ldb_ReadColors.s
 seg2	800C52E8	Ldb_ReadPlacement	800C5418	Ldb_ReadPlacement	same	1.000	61	61	asm/us/nonmatchings/src/seg2/ldb_reader/Ldb_ReadPlacement.s
-seg2	800C53DC	Ldb_ReadItems	800C550C	Ldb_ReadItems	same	1.000	70	70	asm/us/nonmatchings/src/seg2/ldb_reader/Ldb_ReadItems.s
+seg2	800C53DC	Ldb_ReadValues	800C550C	Ldb_ReadValues	same	1.000	70	70	asm/us/nonmatchings/src/seg2/ldb_reader/Ldb_ReadValues.s
 seg2	800C54F4	Ldb_SkipRecords	800C5624	Ldb_SkipRecords	same	1.000	69	69	asm/us/nonmatchings/src/seg2/ldb_reader/Ldb_SkipRecords.s
 seg2	800C5610	Obb_Load	800C5740	Obb_Load	same	1.000	658	658	asm/us/nonmatchings/src/seg2/obb_loader/Obb_Load.s
 seg2	800C6058	Obb_CompileScript	800C6188	Obb_CompileScript	same	1.000	176	176	asm/us/nonmatchings/src/seg2/obb_loader/Obb_CompileScript.s
@@ -3526,8 +3526,8 @@ seg2	800E2DC8	updateMarkerKeys	800E2FA8	updateMarkerKeys	same	1.000	99	99	asm/us
 seg2	800E2F54	update__8RouteMapUl	800E3134	update__8RouteMapUl	same	1.000	105	105	asm/us/nonmatchings/src/seg2/route_map/update__12Unk_800E3F40Ul.s
 seg2	800E30F8	checkNearHouse	800E32D8	checkNearHouse	same	1.000	90	90	asm/us/nonmatchings/src/seg2/route_map/checkNearHouse.s
 seg2	800E3260	countShownHouses__8RouteMap	800E3440	countShownHouses__8RouteMap	same	1.000	20	20	asm/us/nonmatchings/src/seg2/route_map/countShownHouses__12Unk_800E3F40.s
-seg2	800E32B0	func_800E32B0	800E3490	func_800E32B0	same	1.000	39	39	asm/us/nonmatchings/src/seg2/route_map/func_800E32B0.s
-seg2	800E334C	func_800E334C	800E352C	func_800E334C	same	1.000	43	43	asm/us/nonmatchings/src/seg2/route_map/func_800E334C.s
+seg2	800E32B0	markLostSubscribers__8RouteMap	800E3490	markLostSubscribers__8RouteMap	same	1.000	39	39	asm/us/nonmatchings/src/seg2/route_map/markLostSubscribers__8RouteMap.s
+seg2	800E334C	markDeliveries__8RouteMap	800E352C	markDeliveries__8RouteMap	same	1.000	43	43	asm/us/nonmatchings/src/seg2/route_map/markDeliveries__8RouteMap.s
 seg2	800E33F8	updateBlinks__8RouteMapl	800E35D8	updateBlinks__8RouteMapl	same	1.000	58	58	asm/us/nonmatchings/src/seg2/route_map/updateBlinks__12Unk_800E3F40l.s
 seg2	800E34E0	findHersHouse	800E36C0	findHersHouse	same	1.000	49	49	asm/us/nonmatchings/src/seg2/route_map/findHersHouse.s
 seg2	800E35A4	countNewSubscribers__8RouteMap	800E3784	countNewSubscribers__8RouteMap	same	1.000	31	31	asm/us/nonmatchings/src/seg2/route_map/countNewSubscribers__12Unk_800E3F40.s

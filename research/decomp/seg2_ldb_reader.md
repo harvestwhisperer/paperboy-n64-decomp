@@ -41,7 +41,7 @@
 | `Ldb_Read` | the database | ui_level_db, level_table, world_level_db | NON_MATCHING tier 3 (inlines Colors, Placement, SkipRecords) | |
 | `Ldb_ReadColors` | UI colours (RGB, alpha 0) into `UiCommandRegistry` 0x8C5 | none (inlined) | NON_MATCHING tier 2 | |
 | `Ldb_ReadPlacement` | camera placement | none (inlined) | matching | |
-| `Ldb_ReadItems` | values list | none (inlined into `Ldb_ReadObject`) | matching | `Ldb_ReadValues` (tentative: fills `ObjectRecord::values`) |
+| `Ldb_ReadValues` | values list | none (inlined into `Ldb_ReadObject`) | matching | `Ldb_ReadValues` (tentative: fills `ObjectRecord::values`) |
 | `Ldb_SkipRecords` | skips `[n]` records | none (inlined) | NON_MATCHING tier 2 | |
 
 ## Open questions
@@ -52,4 +52,4 @@
   ui_scroll_list).
 
 ## Reported to the coordinator
-- Renames: `Ldb_ReadItems -> Ldb_ReadValues` (tentative).
+- Renames: `Ldb_ReadValues -> Ldb_ReadValues` (tentative).

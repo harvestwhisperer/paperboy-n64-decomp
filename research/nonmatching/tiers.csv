@@ -399,7 +399,7 @@ Obb_Load,src/seg2/obb_loader,3,"logic complete; frame 8 bytes larger (separate V
 _._9ObbParser,src/seg2/obb_loader,1,"matches with #pragma implementation (pad/ piece after the vtable); parked: gen_c --check does not see implicit destructors"
 create__11GameSessionPCcl,src/seg2/game_session,3,"logic complete; register allocation and scheduling differ throughout, one instruction short"
 destroy__11GameSession,src/seg2/game_session,3,"logic complete; 7 instructions short (headline-page flag, delete null tests)"
-func_800BD7E0,src/seg2/game_session_frame,3,"logic complete; 14 instructions longer (event tests, flag helpers)"
+runFrame__11GameSession,src/seg2/game_session_frame,3,"logic complete; 14 instructions longer (event tests, flag helpers)"
 update__11GameSession,src/seg2/game_session_frame,3,"logic complete; 14 instructions longer, switch layout"
 loadHouseStates__8RouteMapl,src/seg2/route_map,1,register allocation of the two loops
 drawMap__8RouteMap,src/seg2/route_map,1,matches; parked with its 1.0f literal (in the D_800B6990 stub)

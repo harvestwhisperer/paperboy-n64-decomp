@@ -23,8 +23,8 @@ no | updateMarkerKeys | 800E2DC8 | 0x18C | - | update__8RouteMapUl | - | - | scr
 no | update__8RouteMapUl | 800E2F54 | 0x1A4 | - | - | ui_round_results:1 ui_manager:1 | updateMarkerKeys checkNearHouse updateBlinks__8RouteMapl | game_sub_context object_desc_db name_utils | 1 | -; shared 3 | - | -
 no | checkNearHouse | 800E30F8 | 0x168 | - | update__8RouteMapUl | - | updateNearest | tutorial | 1 | sFastBlinkTime; shared 5 | - | -
 ro-no ro:shared sMapCameraUp da:align | countShownHouses__8RouteMap | 800E3260 | 0x50 | - | - | ui_level_intro:1 | - | - | 0 | - | - | -
-ro-no ro:shared sMapCameraUp da:align | func_800E32B0 | 800E32B0 | 0x9C | - | - | level_table:1 | - | route | 0 | -; shared 1 | - | -
-no | func_800E334C | 800E334C | 0xAC | - | - | level_table:1 | - | route | 0 | -; shared 1 | - | -
+ro-no ro:shared sMapCameraUp da:align | markLostSubscribers__8RouteMap | 800E32B0 | 0x9C | - | - | level_table:1 | - | route | 0 | -; shared 1 | - | -
+no | markDeliveries__8RouteMap | 800E334C | 0xAC | - | - | level_table:1 | - | route | 0 | -; shared 1 | - | -
 no | updateBlinks__8RouteMapl | 800E33F8 | 0xE8 | - | update__8RouteMapUl | - | - | object_name_table | 1 | sSlowBlinkTime; shared 1 | - | -
 ro-no ro:shared sMapCameraUp da:- | findHersHouse | 800E34E0 | 0xC4 | - | - | - | - | object_desc_db name_utils | 1 | -; shared 1 | - | -
 no | countNewSubscribers__8RouteMap | 800E35A4 | 0x7C | - | - | ui_round_results:1 | - | ui_manager | 0 | -; shared 2 | - | -

@@ -1,9 +1,9 @@
 # src/seg2/game_session_frame  us rom 85BC0-86D18  vram 800BD7E0-800BE938  8 functions
 # rodata: 16 labels 800B1700-800B1930
 # data: 1 labels 80125880-80125890
-# table _vt.11GameSession (game_session, 18 ptrs): func_800BD7E0 update__11GameSession run__11GameSession  + elsewhere game_session:3 game_component:12
+# table _vt.11GameSession (game_session, 18 ptrs): runFrame__11GameSession update__11GameSession run__11GameSession  + elsewhere game_session:3 game_component:12
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_800BD7E0 | 800BD7E0 | 0x49C | - | - | tbl:_vt.11GameSession pak_note_name:2 | - | sound_front_end music_player game_session game_sub_context track_obj_manager object_name_table round_clock camera_rig input_router ui_manager game_object_manager player | 4: TUDY | -; shared 11 | - | -
+START | runFrame__11GameSession | 800BD7E0 | 0x49C | - | - | tbl:_vt.11GameSession pak_note_name:2 | - | sound_front_end music_player game_session game_sub_context track_obj_manager object_name_table round_clock camera_rig input_router ui_manager game_object_manager player | 4: TUDY | -; shared 11 | - | -
 no | update__11GameSession | 800BDC7C | 0xAEC | - | - | tbl:_vt.11GameSession | startLevel__11GameSession | libc ui_title_screen ui_round_results sound_front_end music_player game_session game_sub_context track_obj_manager demo_recording object_name_table level_table game_settings round_clock camera_rig input_router ui_manager pak_save_menu cheat_codes game_object_manager player collision_manager name_utils effect_master | 14: TOP || NMC0 || NMD0 || Map: Off || Map: On || Arrows: Off | gSelectedLevel; shared 16 | - | -
 no | startLevel__11GameSession | 800BE768 | 0x170 | - | update__11GameSession | - | - | libc music_player game_sub_context round_clock route_map name_utils | 0 | -; shared 7 | - | -
 no | func_800BE8D8 | 800BE8D8 | 0x14 | - | - | - | - | - | 0 | -; shared 1 | - | -

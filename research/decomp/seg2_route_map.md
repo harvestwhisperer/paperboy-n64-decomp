@@ -45,8 +45,8 @@ Free functions take the map (`RouteMap*`); their placeholder-free names are pass
 | `update__8RouteMapUl` | per frame by state and level kind | NON_MATCHING tier 2 | |
 | `checkNearHouse` | fast blink; nearest house; tutorial steps 9/7 within 40 units | NON_MATCHING tier 2 | |
 | `countShownHouses__8RouteMap` | counts the shown houses | matching | |
-| `func_800E32B0` | unk4F8: damaged subscribers | matching | `RouteMap::markLostSubscribers` (tentative) |
-| `func_800E334C` | unk480: 1 hit, 2 missed, 0 delivered | matching | `RouteMap::markDeliveries` (tentative) |
+| `markLostSubscribers__8RouteMap` | unk4F8: damaged subscribers | matching | `RouteMap::markLostSubscribers` (tentative) |
+| `markDeliveries__8RouteMap` | unk480: 1 hit, 2 missed, 0 delivered | matching | `RouteMap::markDeliveries` (tentative) |
 | `updateBlinks__8RouteMapl` | the 500 ms blinks, "NEIG" sound | matching | |
 | `findHersHouse` | "HVhers3"'s house, nearest | matching | |
 | `countNewSubscribers__8RouteMap`, `countLostSubscribers__8RouteMap` | counts | matching | |
