@@ -54,11 +54,11 @@
 | `addTurns__12TrickCounterff` | Tricks: add angle changes, count quarter turns | matching |
 | `award__12TrickCounter` | Tricks: award the trick | NON_MATCHING tier 2 (loop layout) |
 | `startObject__6Player` | `vfunc28`: round start (paper objects, counts, settings 0x43..0x4A) | NON_MATCHING tier 3 |
-| `advance__6Playerl` | `vfunc26(dt)`: the update (style rating, turbo, stun, aim, camera) | asm |
+| `advance__6Playerl` | `vfunc26(dt)`: the update: cheat jump/turbo, riding animation speed, music tempo, paper count as the bike's alpha (key 0x37), throw behaviour, style time (animations 0x94..0x9D) scored and rated, ramp smoke, stun and aim timers, the route camera on easy odd levels, throw-button edges | NON_MATCHING tier 3 (pass 8) |
 | `updateArrows__6Player` | throw arrows from the throw buttons | matching |
 | `readInputs__6Player` | read the held inputs | matching |
 | `__6Player` | constructor | matching |
-| `shoot__6PlayerP5Vec3fT1PCc` | `vfunc35`: throw a paper | asm |
+| `shoot__6PlayerP5Vec3fT1PCc` | `vfunc35`: throw a paper object (new from the database, or the player's cached kind 0x1E0 restored), aimed by the throw angle, doubled for long throws, lifted toward the ground ahead | NON_MATCHING tier 2 (pass 8) |
 | `custom__6PlayerUc` | `vfunc59(event)`: the 20 round events (stun, quake, bundles, power-ups, rewards) | asm |
 | `findAimTarget__6Player` | the aimed object | NON_MATCHING tier 3 |
 | `placeShadow__6Playerl` | the shadow | NON_MATCHING tier 3 |

@@ -406,3 +406,5 @@ update__12HomingMotionl,src/seg2/homing_motion,3,draft: the ROM keeps the time s
 update__12WanderMotionl,src/seg2/wander_motion,3,draft: same prologue; four instructions short and scheduled differently from the wobble update on
 reset__13DrivingMotion,src/seg2/driving_motion,2,a zero is kept in a saved float across the calls (the ROM reuses the reloaded z for the zero stores and the speed and stores $zero to 0x230)
 Driving_PickGround,src/seg2/driving_motion,2,the gPlayer/gWorldCollision loads use other registers and are scheduled differently; four instructions longer
+shoot__6PlayerP5Vec3fT1PCc,src/seg2/player,2,same instruction count; frame 0x18 larger (the ROM reuses the GolOrientedEntity temporary's slot for the direction) and the saved registers are allocated differently
+advance__6Playerl,src/seg2/player,3,draft: 11 instructions short; register allocation and the behaviour-switch ladder differ

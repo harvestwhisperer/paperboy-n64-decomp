@@ -43,6 +43,13 @@
 #include "src/seg2/object_desc_db.h"
 #include "src/seg2/route.h"
 #include "src/seg2/path.h"
+#include "src/seg2/object_record_list.h"
+#include "types/object_record_list.h"
+#include "types/newspaper.h"
+#include "types/n64_material_set.h"
+#include "types/level_table.h"
+#include "src/seg2/level_table.h"
+#include "types/gol_oriented_entity.h"
 
 // Words of other owners' objects that their headers do not have yet (reported).
 #define FIELD(type, obj, off) (*(type*)((u8*)(obj) + (off)))
@@ -261,7 +268,172 @@ void Player::startObject() {  // differs: unverified draft (register use and ord
 INCLUDE_ASM("src/seg2/player", startObject__6Player);
 #endif
 
+// vfunc26: the update. Cheats start a jump/turbo; the riding animation follows the speed and
+// the music's tempo the turbo; the paper count shows as the bike's transparency (key 0x37);
+// throws enter and leave the throwing behaviour; time spent in the style animations (0x94..0x9D)
+// adds score and seconds and is rated ("POSER".."CHEAT") when it ends; ramps (0x8D) puff
+// turbo smoke; stun and aim timers run down; on easy levels 1-9 (odd) the camera follows the
+// route; the throw buttons' edges are latched.
+#ifdef NON_MATCHING
+void Player::advance(s32 dt) {  // differs: draft: 11 instructions short; registers and the behaviour ladder laid out differently
+    s32 go = FALSE;
+    s32 kind;
+    u32 papers;
+
+    if (!func_800FA900()) {
+        if (!Player_noTarget(this) && (s8)getVar(0x3A) == 0) {
+            go = TRUE;
+        }
+    }
+    if (go) {
+        if (gCheatCodes->allJump != 0) {
+            takePowerup(5);
+        } else if (gCheatCodes->goFast != 0) {
+            takePowerup(9);
+        }
+    }
+    if (state == 1) {
+        obj->obj->animEntity->speed = speed * 0.003f;
+    }
+    MusicPlayer* music = gMusicPlayer;
+    if (isFast()) {
+        MusicPlayer_SetTempoFlag(music, 4);
+    } else {
+        MusicPlayer_ClearTempoFlag(music, 4);
+    }
+    papers = getVar(0x37);
+    if ((u8)papers > 10) {
+        papers = 10;
+    }
+    obj->obj->materials->getMaterial(0)->unk1F = (u8)papers * 25;
+    if (!Player_noTarget(this)) {
+        if (state == 0x6A) {
+            enterBehavior(0);
+        }
+    } else if (!(actions & 2) && !Player_noTarget(this)) {
+        if (state == 0) {
+            enterBehavior(1);
+        }
+    } else if (state == 1) {
+        enterBehavior(0);
+    }
+    if (action != 0) {
+        gChaseCamera->unk2D8 = 0;
+    } else {
+        gChaseCamera->unk2D8 = 1;
+    }
+    kind = ((AnimWorldObject*)obj)->data->getAt(anim);
+    switch (kind) {
+        case 0x94:
+        case 0x97:
+        case 0x9A:
+        case 0x9D:
+            unk238 += dt;
+            break;
+        default:
+            if (unk238 != 0) {
+                s32 points = unk238 / 6;
+
+                gLevelTable->unk68 += points;
+                gLevelTable->unk84 += points;
+                gRoundClock->addSecondsWhileRunning(unk238 / 500);
+                switch (unk238 / 500) {
+                    case 0:
+                        showText("POSER");
+                        break;
+                    case 1:
+                        showText("OKAY");
+                        break;
+                    case 2:
+                        showText("DECENT");
+                        break;
+                    case 3:
+                        showText("BETTER");
+                        break;
+                    case 4:
+                        showText("ROCK STAR");
+                        break;
+                    case 5:
+                        showText("GENIUS");
+                        break;
+                    case 6:
+                        showText("FREAK");
+                        break;
+                    case 7:
+                        showText("MASTER");
+                        break;
+                    case 8:
+                        showText("CHEAT");
+                        break;
+                }
+            }
+        case 0xA3:
+        case 0xA5:
+        case 0xA7:
+        case 0xA9:
+            unk238 = 0;
+            break;
+    }
+    if (kind == 0x8D) {
+        char name[8];
+
+        Name8_Copy(name, "FXturbo");
+        ((ParticleEffect*)findEffect(name))->emit(0, NULL, -1);
+    }
+    if (unk1D8 > 0) {
+        unk1D8 -= dt;
+        if (unk1D8 <= 0) {
+            endStun();
+        } else {
+            unk1DC = unk1DC == 0;
+        }
+    }
+    if (unk258 > 0) {
+        unk258 -= dt;
+        if (unk258 <= 0) {
+            gObjectNameTable->find(D_800BA418)->disappear();
+            unk25C = 0;
+        } else {
+            unk25C = (s32)findAimTarget();
+        }
+    }
+    ScriptedObject::advance(dt);
+    if (gGameSettings->difficulty == 0) {
+        switch (gGameSubContext->unkE4) {
+            case 1:
+            case 3:
+            case 5:
+            case 7:
+            case 9: {
+                Vec3f p = pos;
+                f32 along;
+
+                items->project(&unk518, p, &unk500, &unk50C, &along);
+                gChaseCamera->unk454 = along;
+                gChaseCamera->unk448.x = unk500.x;
+                gChaseCamera->unk448.y = unk500.y;
+                gChaseCamera->unk448.z = unk500.z;
+                break;
+            }
+        }
+    }
+    if (unk1A8 != 0) {
+        unk1A8 = 0;
+        unk1A0 = unk198;
+    } else if (unk198 != unk1A0) {
+        unk1A8 = 1;
+    }
+    if (unk1AC != 0) {
+        unk1AC = 0;
+        unk1A4 = unk19C;
+    } else if (unk19C != unk1A4) {
+        unk1AC = 1;
+    }
+    updateRiding();
+}
+#else
 INCLUDE_ASM("src/seg2/player", advance__6Playerl);
+#endif
 
 INCLUDE_RODATA("src/seg2/player", D_800BA418);
 
@@ -345,7 +517,120 @@ Player::Player()
     gPlayer = this;
 }
 
+// vfunc35: throws a paper object `name` (the one kept for the player's paper kind 0x1E0 is reused,
+// others are made from the object database): `v` and `offset` are in the player's level frame;
+// the throw turns by the throw angle (mirrored for a throw to the left), is doubled forward for
+// a long throw (offset over 50 units) and lifted toward the ground ahead within 7.5 units. The
+// aimed object (0x25C, while 0x258 > 0) becomes its target.
+#ifdef NON_MATCHING
+void Player::shoot(Vec3f* offset, Vec3f* v, const char* name) {  // differs: same length; frame 0x18 larger (the frame entity's slot is not shared) and the saved registers are allocated differently
+    char paper[8];
+    Vec3f launch;
+    Vec3f aim;
+    Vec3f pos;
+    Vec3f vel;
+    Vec3f ground;
+    Vec3f ahead;
+    GolTriangle tri;
+    Vec3f step;
+    f32 speed;
+    ScriptedObject* obj;
+    s32 far;
+    f32 angle;
+    f32 rise;
+
+    if ((flags >> 4) & 1) {
+        return;
+    }
+    far = FALSE;
+    if (sqrtf(offset->x * offset->x + offset->y * offset->y + offset->z * offset->z) > 50.0f) {
+        far = TRUE;
+    }
+    Name8_Copy(paper, name);
+    if (Name8_ICompare(paper, unk1E0) != 0) {
+        obj = gGameObjectManager->makeObject(gObjectRecordList->add(gObjectDescDb->find(paper)), 1);
+        obj->makeGroups();
+        obj->startObject();
+    } else {
+        obj = (ScriptedObject*)gObjectDescDb->find(paper)->nextObject();
+        obj->restore();
+        if (obj->hasVar(0x42)) {
+            obj->setVar(0x42, 10);
+        }
+        obj->enterBehavior(1);
+        obj->enterBehavior(0);
+    }
+    other = obj;
+    if (unk258 > 0 && unk25C != 0) {
+        obj->setVar(0x3A, 4);
+        obj->setTargetObject((ScriptedObject*)unk25C);
+    } else {
+        obj->setVar(0x3A, 0);
+    }
+    obj->enterBehavior(0);
+    obj->handleEvent(0x51);
+    {
+        GolOrientedEntity frame;
+
+        getOrientation(&pos, &vel);
+        vel.x = 0.0f;
+        vel.y = 0.0f;
+        vel.z = 1.0f;
+        frame.setOrientationFixedUp(&vel, &pos);
+        frame.localToWorldDir(v, &launch);
+        frame.localToWorldDir(offset, &aim);
+    }
+    Vec3f dir;
+    Vec3f up;
+    Vec3f side;
+
+    getOrientation(&dir, &up);
+    pos = this->pos;
+    getMotion(&vel, &speed);
+    side.x = dir.y * up.z - dir.z * up.y;
+    side.y = dir.z * up.x - dir.x * up.z;
+    side.z = dir.x * up.y - dir.y * up.x;
+    angle = (((gGameSettings->getThrowAngle() & 0xFF) - 50) * 0.9f) * 0.017453292519943295;
+    if (offset->y > 0.0f) {
+        angle = -angle;
+    }
+    vec3_rotate_axis_angle(&aim, &aim, &up, angle);
+    vel.z = 0.0f;
+    if (far) {
+        vel.x += vel.x;
+        vel.y += vel.y;
+    }
+    vel.x += aim.x;
+    vel.y += aim.y;
+    vel.z += aim.z;
+    pos.x += launch.x;
+    pos.y += launch.y;
+    pos.z += launch.z;
+    ground = pos;
+    Ground_DropPoint(&ground, &tri);
+    step.x = vel.x * 0.75f;
+    step.y = vel.y * 0.75f;
+    step.z = vel.z * 0.75f;
+    ahead.x = ground.x + step.x;
+    ahead.y = ground.y + step.y;
+    ahead.z = ground.z + step.z;
+    Ground_DropPoint(&ahead, &tri);
+    rise = ahead.z - ground.z;
+    if ((rise < 0.0f ? -rise : rise) < 7.5f) {
+        vel.z += rise * 0.75f;
+    }
+    obj->parent = this;
+    obj->turnTo(&dir, &up);
+    obj->moveTo(&pos, 1);
+    obj->setMotion(&vel, speed);
+    obj->unfreeze();
+    if (Name8_ICompare(paper, unk1E0) == 0) {
+        ((Newspaper*)obj)->start = pos;
+    }
+}
+#else
 INCLUDE_ASM("src/seg2/player", shoot__6PlayerP5Vec3fT1PCc);
+#endif
 
 INCLUDE_ASM("src/seg2/player", custom__6PlayerUc);
 
