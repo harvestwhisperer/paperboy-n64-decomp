@@ -6,6 +6,7 @@
 #include "src/main/gol_animation_table.h"
 #include "src/main/heap_pool_global.h"
 #include "src/main/pak_note_name.h"
+#include "ids/tokens/adb.h"
 
 s32 gAnimationTableHeap = -1;
 
@@ -31,13 +32,13 @@ void GolAnimationTable::load(const char* name, s32 useBinaryParser) {
     u32 token;
     while ((token = file->nextToken()) != 0) {
         switch (token) {
-            case 0x27:
+            case ADB_TrackData:
                 this->trackData.read(file);
                 break;
-            case 0x2B:
+            case ADB_Tracks:
                 this->readTracks(file);
                 break;
-            case 0x2C:
+            case ADB_Anim:
                 this->readAnims(file);
                 break;
             default:
@@ -81,7 +82,7 @@ void GolAnimationTable::readAnims(GolFileParser* file) {
     for (u32 i = 0; i < this->numParts; i++) {
         char name[8];
 
-        if (file->nextToken() != 0x2C) {
+        if (file->nextToken() != ADB_Anim) {
             file->parseError(0x13);
         }
         file->nextToken();

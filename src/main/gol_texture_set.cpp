@@ -8,6 +8,7 @@
 #include "src/main/gol_texture_set.h"
 #include "src/main/gol_font_base.h"
 #include "src/main/pak_note_name.h"
+#include "ids/tokens/tdb.h"
 
 s32 gTextureSetLoadImages = 1;
 
@@ -32,7 +33,7 @@ void GolTextureSet::load(GolRenderDevice* device, const char* name, s32 useBinar
     }
 
     file->selectDriver(name);
-    file->expectToken(0x27);
+    file->expectToken(TDB_Texture);
     if ((this->count = file->beginArray()) == 0) {
         file->close();
     } else {
@@ -45,7 +46,7 @@ void GolTextureSet::load(GolRenderDevice* device, const char* name, s32 useBinar
             s32 unk34;
             s32 token;
 
-            file->expectToken(0x27);
+            file->expectToken(TDB_Texture);
             GolTexture* tex = this->getTexture(i);
             file->nextToken();
             strncpy((char*)texName.data, (char*)file->stringValue, sizeof(texName));
@@ -63,29 +64,29 @@ void GolTextureSet::load(GolRenderDevice* device, const char* name, s32 useBinar
             color.b = 0;
             while ((token = file->nextToken()) != TOKEN_CLOSE_BRACE) {
                 switch (token) {
-                    case 0x28:
+                    case TDB_Flip:
                         flags |= 4;
                         break;
-                    case 0x29:
+                    case TDB_Param:
                         unk34 = file->readInt();
                         flags |= 1;
                         break;
-                    case 0x2A:
+                    case TDB_Bmp:
                         flags = (flags | 8) & ~0x10;
                         break;
-                    case 0x2B:
+                    case TDB_Tga:
                         flags = (flags | 0x10) & ~8;
                         break;
-                    case 0x2C:
+                    case TDB_ColorKey:
                         flags |= 0x20;
                         color.r = file->readInt();
                         color.g = file->readInt();
                         color.b = file->readInt();
                         break;
-                    case 0x2D:
+                    case TDB_Flag100:
                         flags |= 0x100;
                         break;
-                    case 0x2E:
+                    case TDB_Flag200:
                         flags |= 0x200;
                         break;
                     default:

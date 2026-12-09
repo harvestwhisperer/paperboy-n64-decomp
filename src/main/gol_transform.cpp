@@ -295,6 +295,8 @@ inline void GolTransform::updateWorldScaled(f32 scale) {
     }
 }
 
+// Sets the local rotation from quaternion x y z w (normalised). The matrices are row-vector
+// (v * M), so a point is rotated by the quaternion's conjugate.
 inline void GolTransform::setRotation(f32* quat) {
     f32 x = quat[0];
     f32 y = quat[1];

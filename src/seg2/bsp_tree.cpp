@@ -30,6 +30,7 @@ inline BspTree_Leaf* BspTree::getLast() {
 #include "src/main/pak_note_name.h"
 #include "src/main/gdb_vertex_array.h"
 #include "src/seg2/bsp_tree.h"
+#include "ids/tokens/bdb.h"
 
 #define NONE 0xFFFF
 
@@ -59,13 +60,13 @@ void BspTree::load(const char* path, s32 binary) {
     file->selectDriver(path);
     while ((token = file->nextToken()) != 0) {
         switch (token) {
-            case 0x27:
+            case BDB_Nodes:
                 readNodes(file);
                 break;
-            case 0x2A:
+            case BDB_LeafBounds:
                 readBounds(file);
                 break;
-            case 0x2B:
+            case BDB_VisibleLeaves:
                 readVisList(file);
                 break;
             default:
@@ -91,7 +92,7 @@ void BspTree::readNodes(GolFileParser* file) {
     for (i = 0; i < nodeCount; i++) {
         s32 token = file->nextToken();
         BspTree_Node* n = &nodes[i];
-        if (token == 0x28) {
+        if (token == BDB_Split) {
             n->type = 0;
             n->split.frontMark = 0;
             n->split.backMark = 0;
@@ -127,7 +128,7 @@ void BspTree::readNodes(GolFileParser* file) {
             n->split.ny = file->readFloat();
             n->split.nz = file->readFloat();
             n->split.d = file->readFloat();
-        } else if (token == 0x29) {
+        } else if (token == BDB_Leaf) {
             n->type = 1;
             if (file->readInt() < 0) {
                 n->parent = NONE;
@@ -147,7 +148,7 @@ void BspTree::readNodes(GolFileParser* file) {
             file->parseError(0);
         }
     }
-    file->expectToken(6);
+    file->expectToken(TOKEN_CLOSE_BRACE);
 }
 
 void BspTree::readBounds(GolFileParser* file) {
@@ -168,7 +169,7 @@ void BspTree::readBounds(GolFileParser* file) {
         bounds[i].v[4] = file->readFloat();
         bounds[i].v[5] = file->readFloat();
     }
-    file->expectToken(6);
+    file->expectToken(TOKEN_CLOSE_BRACE);
 }
 
 #ifdef NON_MATCHING
@@ -746,7 +747,7 @@ void BspTree::readVisList(GolFileParser* file) {
     for (i = 0; i < visCount; i++) {
         visList[i] = file->readInt();
     }
-    file->expectToken(6);
+    file->expectToken(TOKEN_CLOSE_BRACE);
 }
 
 BspTree::~BspTree() {

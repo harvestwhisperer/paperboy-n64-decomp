@@ -7,6 +7,7 @@
 #include "src/main/heap_pool_global.h"
 #include "src/main/math.h"
 #include "src/seg2/gol_bounding_volume.h"
+#include "ids/tokens/bvb.h"
 
 s32 gBoundingVolumeHeapId = -1;
 static Vec3f sRayDelta;
@@ -85,7 +86,7 @@ void GolBoundingVolume::load(GolRenderDevice* ctx, const char* path, s32 useBina
             break;
         }
         switch (token) {
-            case 0x27: {
+            case BVB_Materials: {
                 GolModelMaterialTable* sk = &this->materialTable;
                 if (sk->context != NULL) {
                     file->parseError(0x12);
@@ -93,16 +94,16 @@ void GolBoundingVolume::load(GolRenderDevice* ctx, const char* path, s32 useBina
                 sk->read(ctx, file);
                 break;
             }
-            case 0x34:
+            case BVB_Vertices:
                 this->readVertices(file);
                 break;
-            case 0x2D:
+            case BVB_Faces:
                 this->readFaces(file);
                 break;
-            case 0x8B:
+            case BVB_Nodes:
                 this->readNodes(file);
                 break;
-            case 0x8E:
+            case BVB_FixedNodes:
                 this->readNodesFixed(file);
                 break;
             default:
@@ -202,10 +203,10 @@ void GolBoundingVolume::readNodes(GolFileParser* file) {
                     this->nodes[i].children[j] = val;
                     break;
                 }
-                case 0x8C:
+                case BVB_Solid:
                     this->nodes[i].children[j] = 0xFFFF;
                     break;
-                case 0x8D:
+                case BVB_Empty:
                     this->nodes[i].children[j] = 0xFFFE;
                     break;
                 default:

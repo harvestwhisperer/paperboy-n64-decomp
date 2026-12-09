@@ -2,6 +2,7 @@
 #include "types/gol_bin_parser.h"
 #include "src/seg2/odb_reader.h"
 #include "src/main/name_utils.h"
+#include "ids/tokens/odb.h"
 
 // Reads the next token as a string (a virtual call: the parser is reached through a pointer).
 static inline u8* nextString(GolFileParser* parser) {
@@ -9,8 +10,8 @@ static inline u8* nextString(GolFileParser* parser) {
     return parser->stringValue;
 }
 
-// Reads `<obj->name>.ODB`: section 0x2C, a byte table (one token per index) for obj->unk8;
-// section 0x2D, the records (name, a word and three vectors each).
+// Reads `<obj->name>.ODB`: AnimStates, a byte table (one token per index) for obj->animStates;
+// Parts, the records (name, a word and three vectors each).
 void Odb_Read(OdbFile* obj) {
     char path[16];
     GolBinParser parser;
@@ -23,16 +24,16 @@ void Odb_Read(OdbFile* obj) {
     u32 token;
     while ((token = parser.nextToken()) != 0) {
         switch (token) {
-            case 0x2C: {
-                parser.expectToken(7);
+            case ODB_AnimStates: {
+                parser.expectToken(TOKEN_OPEN_BRACKET);
                 u32 count = parser.readInt();
                 obj->allocTable();
                 TokenList* table = obj->animStates;
                 if (table != NULL) {
                     table->resize(count);
                 }
-                parser.expectToken(8);
-                parser.expectToken(5);
+                parser.expectToken(TOKEN_CLOSE_BRACKET);
+                parser.expectToken(TOKEN_OPEN_BRACE);
                 for (u32 i = 0; i < count; i++) {
                     s8 index = i;
                     token = parser.nextToken();
@@ -40,37 +41,37 @@ void Odb_Read(OdbFile* obj) {
                         table->setAt(token, index);
                     }
                 }
-                parser.expectToken(6);
+                parser.expectToken(TOKEN_CLOSE_BRACE);
                 break;
             }
-            case 0x2D: {
-                parser.expectToken(7);
+            case ODB_Parts: {
+                parser.expectToken(TOKEN_OPEN_BRACKET);
                 u32 count = parser.readInt();
-                parser.expectToken(8);
-                parser.expectToken(5);
+                parser.expectToken(TOKEN_CLOSE_BRACKET);
+                parser.expectToken(TOKEN_OPEN_BRACE);
                 obj->allocRecords(count);
                 OdbRecord* rec = obj->records;
                 for (u32 i = 0; i < count; i++) {
-                    parser.expectToken(5);
-                    while ((token = parser.nextToken()) != 6) {
+                    parser.expectToken(TOKEN_OPEN_BRACE);
+                    while ((token = parser.nextToken()) != TOKEN_CLOSE_BRACE) {
                         switch (token) {
-                            case 0x2E:
+                            case ODB_Name:
                                 Name8_Copy(rec->name, (char*)nextString(&parser));
                                 break;
-                            case 0x2F:
+                            case ODB_Value:
                                 rec->unk8 = parser.readInt();
                                 break;
-                            case 0x30:
+                            case ODB_Position:
                                 rec->pos.x = parser.readFloat();
                                 rec->pos.y = parser.readFloat();
                                 rec->pos.z = parser.readFloat();
                                 break;
-                            case 0x31:
+                            case ODB_Forward:
                                 rec->forward.x = parser.readFloat();
                                 rec->forward.y = parser.readFloat();
                                 rec->forward.z = parser.readFloat();
                                 break;
-                            case 0x32:
+                            case ODB_Up:
                                 rec->up.x = parser.readFloat();
                                 rec->up.y = parser.readFloat();
                                 rec->up.z = parser.readFloat();
@@ -79,10 +80,10 @@ void Odb_Read(OdbFile* obj) {
                     }
                     rec++;
                 }
-                parser.expectToken(6);
+                parser.expectToken(TOKEN_CLOSE_BRACE);
                 break;
             }
-            case 0x2B:  // empty; the ROM's decision tree has its node
+            case ODB_Ignored:  // empty; the ROM's decision tree has its node
                 break;
         }
     }

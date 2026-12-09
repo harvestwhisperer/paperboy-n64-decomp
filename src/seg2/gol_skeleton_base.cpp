@@ -36,6 +36,7 @@ inline void GolSkeletonBase::func_80125104(s32 v) {
 #include "types/gol_file_parser.h"
 #include "types/gol_text_parser.h"
 #include "src/main/pak_note_name.h"
+#include "ids/tokens/sdb.h"
 
 void GolSkeletonBase::load(const char* path, s32 binary) {
     GolFileParser* file;
@@ -58,7 +59,7 @@ void GolSkeletonBase::load(const char* path, s32 binary) {
     }
     file->selectDriver(path);
     while ((token = file->nextToken()) != 0) {
-        if (token != 0x27) {
+        if (token != SDB_Bone) {
             file->parseError(0);
         }
         readBlock(file);
@@ -103,25 +104,25 @@ void GolSkeletonBase::readBlock(GolFileParser* file) {
     allocTransforms();
     for (i = 0; i < count; i++) {
         GolTransform* node = getTransform(i);
-        file->expectToken(0x27);
+        file->expectToken(SDB_Bone);
         file->nextToken();
         strncpy(name, (char*)file->stringValue, 8);
         addName(name, node);
-        file->expectToken(5);
+        file->expectToken(TOKEN_OPEN_BRACE);
         for (;;) {
             u32 token = file->nextToken();
-            if (token == 6) {
+            if (token == TOKEN_CLOSE_BRACE) {
                 break;
             }
             switch (token) {
-                case 0x28: {
+                case SDB_Position: {
                     pos.x = file->readFloat();
                     pos.y = file->readFloat();
                     pos.z = file->readFloat();
                     node->setPosition(&pos.x);
                     break;
                 }
-                case 0x29: {
+                case SDB_Rotation: {
                     quat[0] = file->readFloat();
                     quat[1] = file->readFloat();
                     quat[2] = file->readFloat();
@@ -129,7 +130,7 @@ void GolSkeletonBase::readBlock(GolFileParser* file) {
                     node->setRotation(quat);
                     break;
                 }
-                case 0x2A: {
+                case SDB_Parent: {
                     GolTransform* parent;
                     file->nextToken();
                     strncpy(name, (char*)file->stringValue, 8);
@@ -143,7 +144,7 @@ void GolSkeletonBase::readBlock(GolFileParser* file) {
             }
         }
     }
-    file->expectToken(6);
+    file->expectToken(TOKEN_CLOSE_BRACE);
 }
 
 void GolSkeletonBase::mirrorY() {

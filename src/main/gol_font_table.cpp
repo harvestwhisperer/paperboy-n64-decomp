@@ -5,6 +5,7 @@
 #include "types/gol_font_table.h"
 #include "types/gol_text_parser.h"
 #include "src/main/pak_note_name.h"
+#include "ids/tokens/fdb.h"
 
 void GolFontTable::load(GolRenderDevice* device, const char* name, s32 useBinaryParser) {
     u16 chars[100];
@@ -32,7 +33,7 @@ void GolFontTable::load(GolRenderDevice* device, const char* name, s32 useBinary
     }
 
     file->selectDriver(name);
-    file->expectToken(0x27);
+    file->expectToken(FDB_Font);
     if ((this->count = file->beginArray()) == 0) {
         file->close();
         delete file;
@@ -45,7 +46,7 @@ void GolFontTable::load(GolRenderDevice* device, const char* name, s32 useBinary
         u16 flags;
         s32 token;
 
-        file->expectToken(0x27);
+        file->expectToken(FDB_Font);
         GolFontBase* font = this->getFont(i);
         flags = 0;
         file->nextToken();
@@ -63,22 +64,22 @@ void GolFontTable::load(GolRenderDevice* device, const char* name, s32 useBinary
         color2.a = 0xFF;
         while ((token = file->nextToken()) != TOKEN_CLOSE_BRACE) {
             switch (token) {
-                case 0x28:
+                case FDB_Bmp:
                     flags = (flags | 8) & ~0x10;
                     break;
-                case 0x29:
+                case FDB_Tga:
                     flags = (flags | 0x10) & ~8;
                     break;
-                case 0x2A:
+                case FDB_ColorKey:
                     flags |= 0x20;
                     color.r = file->readInt();
                     color.g = file->readInt();
                     color.b = file->readInt();
                     break;
-                case 0x2C:
+                case FDB_Spacing:
                     font->spacing = file->readInt();
                     break;
-                case 0x2B:
+                case FDB_Chars:
                     this->readCharList(file, chars, &count);
                     this->numChars[i] = count;
                     this->allocCharSet(i);
@@ -87,7 +88,7 @@ void GolFontTable::load(GolRenderDevice* device, const char* name, s32 useBinary
                     if (!this->charSets[i].attachBuffer(this->chars[i], this->numChars[i] + 1))
                         __assert("", NULL, 0, NULL);
                     break;
-                case 0x2D:
+                case FDB_Color:
                     color2.r = file->readInt();
                     color2.g = file->readInt();
                     color2.b = file->readInt();

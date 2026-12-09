@@ -8,7 +8,7 @@ class GolFileParser;
 
 class CmbModelPartData {
   public:
-    /* 0x00 */ f32 speed;
+    /* 0x00 */ f32 speed;     // key frames per millisecond
     /* 0x04 */ Vec3f vel;     // the entity's velocity while the animation plays
     /* 0x10 */ Sphere bounds; // the bounding sphere
     /* 0x20 */ s32 trackBase;

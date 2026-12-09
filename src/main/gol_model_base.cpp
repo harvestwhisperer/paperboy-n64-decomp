@@ -11,6 +11,7 @@ extern "C" {
 #include "src/main/heap_pool_global.h"
 #include "src/main/pak_note_name.h"
 #include "src/main/math.h"
+#include "ids/tokens/gdb.h"
 
 s32 gModelHeap = -1;
 
@@ -42,34 +43,34 @@ void GolModelBase::load(GolRenderDevice* ctx, const char* path, s32 useBinaryPar
             break;
         }
         switch (token) {
-            case 0x27:
+            case GDB_Material:
                 if (this->materialTable.context != NULL) {
                     file->parseError(0x12);
                 }
                 this->materialTable.read(ctx, file);
                 break;
-            case 0x28:
+            case GDB_TexVertices:
                 this->readUvVertices(file);
                 break;
-            case 0x2A:
+            case GDB_ColorVertices:
                 this->readColorVertices(file);
                 break;
-            case 0x29:
+            case GDB_LitVertices:
                 this->readNormalVertices(file);
                 break;
-            case 0x2D:
+            case GDB_Faces:
                 this->readIndices(file);
                 break;
-            case 0x2E:
+            case GDB_Commands:
                 if (this->commands != NULL) {
                     file->parseError(0x12);
                 }
                 this->readCommands(file);
                 break;
-            case 0x33:
+            case GDB_Scale:
                 this->scale = file->readFloat();
                 break;
-            case 0x34:
+            case GDB_Vertices:
                 this->readVertices(file);
                 break;
             default:
@@ -144,8 +145,8 @@ void GolModelBase::readCommands(GolFileParser* file) {
     if (this->commandCount != 0) {
         do {
             s32 token = file->nextToken();
-            switch (token - 0x27) {
-                case 10:
+            switch (token) {
+                case GDB_LoadVertices:
                     if (dirty != 0) {
                         cmdIdx++;
                         dirty = 0;
@@ -165,7 +166,7 @@ void GolModelBase::readCommands(GolFileParser* file) {
                     this->commands[cmdIdx] |= startIdx & 0xFFFF;
                     cmdIdx++;
                     break;
-                case 6:
+                case GDB_Faces:
                     if (dirty != 0) {
                         cmdIdx++;
                         dirty = 0;
@@ -180,7 +181,7 @@ void GolModelBase::readCommands(GolFileParser* file) {
                     this->commands[cmdIdx] |= startIdx & 0xFFFF;
                     cmdIdx++;
                     break;
-                case 8:
+                case GDB_PushBone:
                     startIdx = file->readInt();
                     if (refDepth >= 10) {
                         file->parseError(0x12);
@@ -191,7 +192,7 @@ void GolModelBase::readCommands(GolFileParser* file) {
                     this->commands[cmdIdx] |= startIdx & 0xFFFFFF;
                     dirty = 1;
                     break;
-                case 9:
+                case GDB_PopBone:
                     if (refDepth == 0) {
                         file->parseError(0x12);
                     }
@@ -200,13 +201,13 @@ void GolModelBase::readCommands(GolFileParser* file) {
                     this->commands[cmdIdx] |= refStack[refDepth - 1] & 0xFFFFFF;
                     dirty = 1;
                     break;
-                case 11:
+                case GDB_Bone:
                     startIdx = file->readInt();
                     this->commands[cmdIdx] = 0x50000000;
                     this->commands[cmdIdx] |= startIdx & 0xFFFFFF;
                     dirty = 1;
                     break;
-                case 0:
+                case GDB_Material:
                     if (dirty != 0) {
                         cmdIdx++;
                         dirty = 0;
@@ -225,7 +226,7 @@ void GolModelBase::readCommands(GolFileParser* file) {
     }
 
     // the duplicated assignment gives the ROM's register allocation
-    if (file->nextToken() != 6) {
+    if (file->nextToken() != TOKEN_CLOSE_BRACE) {
         file->parseError(6);
         this->commandCount = cmdIdx;
     } else {

@@ -45,6 +45,7 @@ inline s32 GolImageDatabase::hasImages() {
 #include "types/gol_file_parser.h"
 #include "types/gol_text_parser.h"
 #include "src/main/pak_note_name.h"
+#include "ids/tokens/idb.h"
 
 void GolImageDatabase::load(GolRenderDevice* dev, const char* path, s32 binary) {
     GolFileParser* file;
@@ -68,7 +69,7 @@ void GolImageDatabase::load(GolRenderDevice* dev, const char* path, s32 binary) 
         }
     }
     file->selectDriver(path);
-    file->expectToken(0x27);
+    file->expectToken(IDB_Image);
     count = file->beginArray();
     if (count == 0) {
         file->close();
@@ -85,13 +86,13 @@ void GolImageDatabase::load(GolRenderDevice* dev, const char* path, s32 binary) 
         ColorRGBA colorKey;
         ColorRGBA color;
 
-        file->expectToken(0x27);
+        file->expectToken(IDB_Image);
         image = getImage(i);
         flags = 0;
         file->nextToken();
         strncpy((char*)name.data, (char*)file->stringValue, 8);
         addName((char*)name.data, image);
-        file->expectToken(5);
+        file->expectToken(TOKEN_OPEN_BRACE);
         colorKey.r = 0;
         colorKey.g = 0;
         colorKey.b = 0;
@@ -102,26 +103,26 @@ void GolImageDatabase::load(GolRenderDevice* dev, const char* path, s32 binary) 
         color.a = 0xFF;
         for (;;) {
             s32 token = file->nextToken();
-            if (token == 6) {
+            if (token == TOKEN_CLOSE_BRACE) {
                 break;
             }
             switch (token) {
-                case 0x28:
+                case IDB_Flip:
                     flags |= 4;
                     break;
-                case 0x29:
+                case IDB_Bmp:
                     flags = (flags | 8) & ~0x10;
                     break;
-                case 0x2A:
+                case IDB_Tga:
                     flags = (flags | 0x10) & ~8;
                     break;
-                case 0x2B:
+                case IDB_ColorKey:
                     flags |= 0x20;
                     colorKey.r = file->readInt();
                     colorKey.g = file->readInt();
                     colorKey.b = file->readInt();
                     break;
-                case 0x2C:
+                case IDB_Color:
                     color.r = file->readInt();
                     color.g = file->readInt();
                     color.b = file->readInt();
@@ -148,7 +149,7 @@ void GolImageDatabase::load(GolRenderDevice* dev, const char* path, s32 binary) 
         }
         image->device = dev;
     }
-    file->expectToken(6);
+    file->expectToken(TOKEN_CLOSE_BRACE);
     file->close();
     delete file;
     func_8012110C();

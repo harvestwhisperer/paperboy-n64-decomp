@@ -7,6 +7,7 @@
 #include "src/main/gol_model_material_table.h"
 #include "src/main/heap_pool_global.h"
 #include "src/main/pak_note_name.h"
+#include "ids/tokens/gdb.h"
 
 s32 gMaterialTableHeap = -1;
 
@@ -113,7 +114,7 @@ void GolModelMaterialTable::load(GolRenderDevice* ctx, const char* path, s32 use
     }
 
     file->selectDriver(path);
-    file->expectToken(0x27);
+    file->expectToken(GDB_Material);
     this->read(ctx, file);
     file->close();
 

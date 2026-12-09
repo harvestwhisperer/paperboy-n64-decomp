@@ -2,13 +2,14 @@
 #include "types/gol_bin_parser.h"
 #include "src/seg2/bbb_reader.h"
 #include "src/main/name_utils.h"
+#include "ids/tokens/bbb.h"
 
 // GolFileParser::expectCloseBrace, inline.
 static inline void expectCloseBrace(GolFileParser* parser) {
-    parser->expectToken(6);
+    parser->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-// Reads `<name>.BBB`: a count, then that many six-float records. NULL if the file is missing or
+// Reads `<name>.BBB`: Boxes, a count, then that many six-float records. NULL if the file is missing or
 // empty.
 BbbRecord* Bbb_Read(const char* name) {
     char path[16];
@@ -22,12 +23,12 @@ BbbRecord* Bbb_Read(const char* name) {
         return NULL;
     }
     parser.selectDriver(path);
-    parser.expectToken(0x27);
-    parser.expectToken(7);
+    parser.expectToken(BBB_Boxes);
+    parser.expectToken(TOKEN_OPEN_BRACKET);
     parser.readInt();
     count = parser.intValue;
-    parser.expectToken(8);
-    parser.expectToken(5);
+    parser.expectToken(TOKEN_CLOSE_BRACKET);
+    parser.expectToken(TOKEN_OPEN_BRACE);
     if (count == 0) {
         return NULL;
     }

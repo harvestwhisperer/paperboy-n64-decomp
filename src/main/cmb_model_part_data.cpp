@@ -1,6 +1,7 @@
 #include "common.h"
 #include "types/gol_file_parser.h"
 #include "types/cmb_model_part_data.h"
+#include "ids/tokens/adb.h"
 
 void CmbModelPartData::read(GolFileParser* parser) {
     parser->expectToken(TOKEN_OPEN_BRACE);
@@ -11,10 +12,10 @@ void CmbModelPartData::read(GolFileParser* parser) {
             return;
         }
         switch (token) {
-            case 0x2B:
+            case ADB_Tracks:
                 trackBase = parser->readInt();
                 break;
-            case 0x2D: {
+            case ADB_Frames: {
                 s32 t = parser->nextToken();
                 if (t != TOKEN_INT) {
                     parser->parseError(TOKEN_INT);
@@ -23,7 +24,7 @@ void CmbModelPartData::read(GolFileParser* parser) {
                 frames = v;
                 break;
             }
-            case 0x2E: {
+            case ADB_LoopFrames: {
                 s32 t = parser->nextToken();
                 if (t != TOKEN_INT) {
                     parser->parseError(TOKEN_INT);
@@ -32,21 +33,21 @@ void CmbModelPartData::read(GolFileParser* parser) {
                 loopFrames = v;
                 break;
             }
-            case 0x2F:
+            case ADB_Speed:
                 speed = parser->readInt() * 0.001f;
                 break;
-            case 0x30:
+            case ADB_Velocity:
                 vel.x = parser->readFloat();
                 vel.y = parser->readFloat();
                 vel.z = parser->readFloat();
                 break;
-            case 0x31:
+            case ADB_Bounds:
                 bounds.center.x = parser->readFloat();
                 bounds.center.y = parser->readFloat();
                 bounds.center.z = parser->readFloat();
                 bounds.radius = parser->readFloat();
                 break;
-            case 0x32:
+            case ADB_Position:
                 pos[0] = parser->readFloat();
                 pos[1] = parser->readFloat();
                 pos[2] = parser->readFloat();

@@ -7,6 +7,7 @@
 #include "src/main/heap_pool_global.h"
 #include "src/main/pak_note_name.h"
 #include "src/main/math.h"
+#include "ids/tokens/adb.h"
 
 s32 gTrackDataHeap = -1;
 
@@ -28,7 +29,7 @@ void CmbModelPartTrackData::load(const char* name, s32 useBinaryParser) {
     }
 
     file->selectDriver(name);
-    file->expectToken(0x27);
+    file->expectToken(ADB_TrackData);
     this->read(file);
     file->close();
     delete file;
@@ -48,7 +49,7 @@ void CmbModelPartTrackData::read(GolFileParser* file) {
         }
 
         switch (token) {
-            case 0x28: {
+            case ADB_Offsets: {
                 // offsets (OFFSET)
                 count = file->beginArray();
                 Heap_PushId(gTrackDataHeap);
@@ -66,7 +67,7 @@ void CmbModelPartTrackData::read(GolFileParser* file) {
                 break;
             }
 
-            case 0x29: {
+            case ADB_Rotations: {
                 // rotations (ROTATION)
                 count = file->beginArray();
                 Heap_PushId(gTrackDataHeap);
@@ -85,7 +86,7 @@ void CmbModelPartTrackData::read(GolFileParser* file) {
                 break;
             }
 
-            case 0x2A: {
+            case ADB_Times: {
                 // times (TIME)
                 count = file->beginArray();
                 Heap_PushId(gTrackDataHeap);
