@@ -31,6 +31,7 @@
 #include "types/movie_placement_event.h"
 #include "src/seg3/movie_set.h"
 #include "src/seg3/cinema_scene.h"
+#include "ids/tokens/ceb.h"
 
 // Emitted after the text parser's local destructor, in reverse order of definition.
 inline s32 CinemaScene::isLoaded() {
@@ -202,77 +203,77 @@ void CinemaScene::load(N64Platform* platform, GolRenderDevice* device,
     parser->selectDriver(name);
     while ((token = parser->nextToken()) != 0) {
         switch (token) {
-            case 0x27:
+            case CEB_EmbSets:
                 readEmbSets(parser);
                 break;
-            case 0x28:
+            case CEB_StringTables:
                 readStringTables(parser);
                 break;
-            case 0x5C:
+            case CEB_SoundBanks:
                 readSoundBanks(parser);
                 break;
-            case 0x29:
+            case CEB_Fonts:
                 readFonts(parser);
                 break;
-            case 0x2A:
+            case CEB_ImageSets:
                 readImageSets(parser);
                 break;
-            case 0x2B:
+            case CEB_ColorRamp:
                 readColorRamps(parser);
                 break;
-            case 0x2F:
+            case CEB_Sound:
                 readSounds(parser);
                 break;
-            case 0x36:
+            case CEB_PositionalSound:
                 readPositionalSounds(parser);
                 break;
-            case 0x3C:
+            case CEB_Particles:
                 readParticles(parser);
                 break;
-            case 0x60:
+            case CEB_Fade:
                 readFades(parser);
                 break;
-            case 0x3F:
+            case CEB_Text:
                 readTexts(parser);
                 break;
-            case 0x4D:
+            case CEB_Image:
                 readImages(parser);
                 break;
-            case 0x50:
-                readEffects(parser, 0x50, &effectCount50, &effects50, &effectNames50);
+            case CEB_OnEventStart:
+                readEffects(parser, CEB_OnEventStart, &effectCount50, &effects50, &effectNames50);
                 break;
-            case 0x51:
-                readEffects(parser, 0x51, &effectCount51, &effects51, &effectNames51);
+            case CEB_OnEventStop:
+                readEffects(parser, CEB_OnEventStop, &effectCount51, &effects51, &effectNames51);
                 break;
-            case 0x52:
-                readEffects(parser, 0x52, &effectCount52, &effects52, &effectNames52);
+            case CEB_OnCameraStart:
+                readEffects(parser, CEB_OnCameraStart, &effectCount52, &effects52, &effectNames52);
                 break;
-            case 0x53:
-                readEffects(parser, 0x53, &effectCount53, &effects53, &effectNames53);
+            case CEB_OnCameraStop:
+                readEffects(parser, CEB_OnCameraStop, &effectCount53, &effects53, &effectNames53);
                 break;
-            case 0x54:
-                readEffects(parser, 0x54, &effectCount54, &effects54, &effectNames54);
+            case CEB_OnModelStart:
+                readEffects(parser, CEB_OnModelStart, &effectCount54, &effects54, &effectNames54);
                 break;
-            case 0x55:
-                readEffects(parser, 0x55, &effectCount55, &effects55, &effectNames55);
+            case CEB_OnModelStop:
+                readEffects(parser, CEB_OnModelStop, &effectCount55, &effects55, &effectNames55);
                 break;
-            case 0x56:
-                readEffects(parser, 0x56, &effectCount56, &effects56, &effectNames56);
+            case CEB_OnPlacementStart:
+                readEffects(parser, CEB_OnPlacementStart, &effectCount56, &effects56, &effectNames56);
                 break;
-            case 0x57:
-                readEffects(parser, 0x57, &effectCount57, &effects57, &effectNames57);
+            case CEB_OnPlacementStop:
+                readEffects(parser, CEB_OnPlacementStop, &effectCount57, &effects57, &effectNames57);
                 break;
-            case 0x58:
-                readEffects(parser, 0x58, &effectCount58, &effects58, &effectNames58);
+            case CEB_OnAmbientStart:
+                readEffects(parser, CEB_OnAmbientStart, &effectCount58, &effects58, &effectNames58);
                 break;
-            case 0x59:
-                readEffects(parser, 0x59, &effectCount59, &effects59, &effectNames59);
+            case CEB_OnAmbientStop:
+                readEffects(parser, CEB_OnAmbientStop, &effectCount59, &effects59, &effectNames59);
                 break;
-            case 0x5A:
-                readEffects(parser, 0x5A, &effectCount5A, &effects5A, &effectNames5A);
+            case CEB_OnLightStart:
+                readEffects(parser, CEB_OnLightStart, &effectCount5A, &effects5A, &effectNames5A);
                 break;
-            case 0x5B:
-                readEffects(parser, 0x5B, &effectCount5B, &effects5B, &effectNames5B);
+            case CEB_OnLightStop:
+                readEffects(parser, CEB_OnLightStop, &effectCount5B, &effects5B, &effectNames5B);
                 break;
             default:
                 parser->parseError(0);
@@ -370,19 +371,19 @@ void CinemaScene::release() {
     clearFields();
 }
 
-// Token 0x27: the `.emb` sets.
+// EmbSets: the `.emb` sets.
 void CinemaScene::readEmbSets(GolFileParser* parser) {
     u32 i;
 
     if (embs != NULL) {
         parser->parseError(0x12);
     }
-    parser->expectToken(7);
+    parser->expectToken(TOKEN_OPEN_BRACKET);
     if ((embCount = parser->readInt()) == 0) {
         parser->parseError(4);
     }
-    parser->expectToken(8);
-    parser->expectToken(5);
+    parser->expectToken(TOKEN_CLOSE_BRACKET);
+    parser->expectToken(TOKEN_OPEN_BRACE);
     Heap_PushId(gCinemaSceneHeapId);
     embs = new ParticleEffectSet[embCount];
     mafs = new MaterialAnim[embCount];
@@ -401,22 +402,22 @@ void CinemaScene::readEmbSets(GolFileParser* parser) {
         embNames[i][8] = '\0';
         i++;
     }
-    parser->expectToken(6);
+    parser->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-// Token 0x28: the string tables (".srf").
+// StringTables: the string tables (".srf").
 void CinemaScene::readStringTables(GolFileParser* parser) {
     u32 i;
 
     if (stringTables != NULL) {
         parser->parseError(0x12);
     }
-    parser->expectToken(7);
+    parser->expectToken(TOKEN_OPEN_BRACKET);
     if ((stringTableCount = parser->readInt()) == 0) {
         parser->parseError(4);
     }
-    parser->expectToken(8);
-    parser->expectToken(5);
+    parser->expectToken(TOKEN_CLOSE_BRACKET);
+    parser->expectToken(TOKEN_OPEN_BRACE);
     Heap_PushId(gCinemaSceneHeapId);
     stringTables = new GolStringTable[stringTableCount];
     Heap_PopId();
@@ -436,7 +437,7 @@ void CinemaScene::readStringTables(GolFileParser* parser) {
         stringTables[i].init();
         i++;
     }
-    parser->expectToken(6);
+    parser->expectToken(TOKEN_CLOSE_BRACE);
 }
 
 // Loads the string tables.
@@ -459,19 +460,19 @@ void CinemaScene::loadStringTables() {
     }
 }
 
-// Token 0x5C: the sound banks.
+// SoundBanks: the sound banks.
 void CinemaScene::readSoundBanks(GolFileParser* parser) {
     u32 i;
 
     if (soundBanks != NULL) {
         parser->parseError(0x12);
     }
-    parser->expectToken(7);
+    parser->expectToken(TOKEN_OPEN_BRACKET);
     if ((soundBankCount = parser->readInt()) == 0) {
         parser->parseError(4);
     }
-    parser->expectToken(8);
-    parser->expectToken(5);
+    parser->expectToken(TOKEN_CLOSE_BRACKET);
+    parser->expectToken(TOKEN_OPEN_BRACE);
     Heap_PushId(gCinemaSceneHeapId);
     soundBanks = new MusSoundBank*[soundBankCount];
     Heap_PopId();
@@ -493,22 +494,22 @@ void CinemaScene::readSoundBanks(GolFileParser* parser) {
         soundBanks[i] = sound->createSoundBank();
         i++;
     }
-    parser->expectToken(6);
+    parser->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-// Token 0x29: the fonts.
+// Fonts: the fonts.
 void CinemaScene::readFonts(GolFileParser* parser) {
     u32 i;
 
     if (fonts != NULL) {
         parser->parseError(0x12);
     }
-    parser->expectToken(7);
+    parser->expectToken(TOKEN_OPEN_BRACKET);
     if ((fontCount = parser->readInt()) == 0) {
         parser->parseError(4);
     }
-    parser->expectToken(8);
-    parser->expectToken(5);
+    parser->expectToken(TOKEN_CLOSE_BRACKET);
+    parser->expectToken(TOKEN_OPEN_BRACE);
     Heap_PushId(gCinemaSceneHeapId);
     fonts = new N64FontSet*[fontCount];
     Heap_PopId();
@@ -526,22 +527,22 @@ void CinemaScene::readFonts(GolFileParser* parser) {
         fontNames[i][8] = '\0';
         i++;
     }
-    parser->expectToken(6);
+    parser->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-// Token 0x2A: the image sets.
+// ImageSets: the image sets.
 void CinemaScene::readImageSets(GolFileParser* parser) {
     u32 i;
 
     if (images != NULL) {
         parser->parseError(0x12);
     }
-    parser->expectToken(7);
+    parser->expectToken(TOKEN_OPEN_BRACKET);
     if ((imageCount = parser->readInt()) == 0) {
         parser->parseError(4);
     }
-    parser->expectToken(8);
-    parser->expectToken(5);
+    parser->expectToken(TOKEN_CLOSE_BRACKET);
+    parser->expectToken(TOKEN_OPEN_BRACE);
     Heap_PushId(gCinemaSceneHeapId);
     images = new N64TiledSurfaceSet*[imageCount];
     Heap_PopId();
@@ -559,22 +560,22 @@ void CinemaScene::readImageSets(GolFileParser* parser) {
         imageNames[i][8] = '\0';
         i++;
     }
-    parser->expectToken(6);
+    parser->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-// Token 0x2B: cinema_color_ramp's elements.
+// ColorRamp: cinema_color_ramp's elements.
 void CinemaScene::readColorRamps(GolFileParser* parser) {
     u32 i;
 
     if (elems2B != NULL) {
         parser->parseError(0x12);
     }
-    parser->expectToken(7);
+    parser->expectToken(TOKEN_OPEN_BRACKET);
     if ((count2B = parser->readInt()) == 0) {
         parser->parseError(4);
     }
-    parser->expectToken(8);
-    parser->expectToken(5);
+    parser->expectToken(TOKEN_CLOSE_BRACKET);
+    parser->expectToken(TOKEN_OPEN_BRACE);
     names2B.GolNameTable::init(count2B);
     Heap_PushId(gCinemaSceneHeapId);
     elems2B = new CinemaColorRamp[count2B];
@@ -585,28 +586,28 @@ void CinemaScene::readColorRamps(GolFileParser* parser) {
     for (i = 0; i < count2B; i++) {
         char name[8];
 
-        parser->expectToken(0x2B);
+        parser->expectToken(CEB_ColorRamp);
         parser->nextToken();
         strncpy(name, (char*)parser->stringValue, 8);
         names2B.addName(name, &elems2B[i]);
         elems2B[i].parseRamp(parser, this);
     }
-    parser->expectToken(6);
+    parser->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-// Token 0x2F: cinema_sound's elements.
+// Sound: cinema_sound's elements.
 void CinemaScene::readSounds(GolFileParser* parser) {
     u32 i;
 
     if (elems2F != NULL) {
         parser->parseError(0x12);
     }
-    parser->expectToken(7);
+    parser->expectToken(TOKEN_OPEN_BRACKET);
     if ((count2F = parser->readInt()) == 0) {
         parser->parseError(4);
     }
-    parser->expectToken(8);
-    parser->expectToken(5);
+    parser->expectToken(TOKEN_CLOSE_BRACKET);
+    parser->expectToken(TOKEN_OPEN_BRACE);
     names2F.GolNameTable::init(count2F);
     Heap_PushId(gCinemaSceneHeapId);
     elems2F = new CinemaSound[count2F];
@@ -617,28 +618,28 @@ void CinemaScene::readSounds(GolFileParser* parser) {
     for (i = 0; i < count2F; i++) {
         char name[8];
 
-        parser->expectToken(0x2F);
+        parser->expectToken(CEB_Sound);
         parser->nextToken();
         strncpy(name, (char*)parser->stringValue, 8);
         names2F.addName(name, &elems2F[i]);
         elems2F[i].parseSound(parser, this);
     }
-    parser->expectToken(6);
+    parser->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-// Token 0x36: cinema_positional_sound's elements.
+// PositionalSound: cinema_positional_sound's elements.
 void CinemaScene::readPositionalSounds(GolFileParser* parser) {
     u32 i;
 
     if (elems36 != NULL) {
         parser->parseError(0x12);
     }
-    parser->expectToken(7);
+    parser->expectToken(TOKEN_OPEN_BRACKET);
     if ((count36 = parser->readInt()) == 0) {
         parser->parseError(4);
     }
-    parser->expectToken(8);
-    parser->expectToken(5);
+    parser->expectToken(TOKEN_CLOSE_BRACKET);
+    parser->expectToken(TOKEN_OPEN_BRACE);
     names36.GolNameTable::init(count36);
     Heap_PushId(gCinemaSceneHeapId);
     elems36 = new CinemaPositionalSound[count36];
@@ -649,28 +650,28 @@ void CinemaScene::readPositionalSounds(GolFileParser* parser) {
     for (i = 0; i < count36; i++) {
         char name[8];
 
-        parser->expectToken(0x36);
+        parser->expectToken(CEB_PositionalSound);
         parser->nextToken();
         strncpy(name, (char*)parser->stringValue, 8);
         names36.addName(name, &elems36[i]);
         elems36[i].parsePositional(parser, this);
     }
-    parser->expectToken(6);
+    parser->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-// Token 0x3C: cinema_particles's elements.
+// Particles: cinema_particles's elements.
 void CinemaScene::readParticles(GolFileParser* parser) {
     u32 i;
 
     if (elems3C != NULL) {
         parser->parseError(0x12);
     }
-    parser->expectToken(7);
+    parser->expectToken(TOKEN_OPEN_BRACKET);
     if ((count3C = parser->readInt()) == 0) {
         parser->parseError(4);
     }
-    parser->expectToken(8);
-    parser->expectToken(5);
+    parser->expectToken(TOKEN_CLOSE_BRACKET);
+    parser->expectToken(TOKEN_OPEN_BRACE);
     names3C.GolNameTable::init(count3C);
     Heap_PushId(gCinemaSceneHeapId);
     elems3C = new CinemaParticles[count3C];
@@ -681,28 +682,28 @@ void CinemaScene::readParticles(GolFileParser* parser) {
     for (i = 0; i < count3C; i++) {
         char name[8];
 
-        parser->expectToken(0x3C);
+        parser->expectToken(CEB_Particles);
         parser->nextToken();
         strncpy(name, (char*)parser->stringValue, 8);
         names3C.addName(name, &elems3C[i]);
         elems3C[i].parseParticles(parser, this);
     }
-    parser->expectToken(6);
+    parser->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-// Token 0x60: cinema_fade's elements, with screen_fade_pool's object for them.
+// Fade: cinema_fade's elements, with screen_fade_pool's object for them.
 void CinemaScene::readFades(GolFileParser* parser) {
     u32 i;
 
     if (elems60 != NULL) {
         parser->parseError(0x12);
     }
-    parser->expectToken(7);
+    parser->expectToken(TOKEN_OPEN_BRACKET);
     if ((count60 = parser->readInt()) == 0) {
         parser->parseError(4);
     }
-    parser->expectToken(8);
-    parser->expectToken(5);
+    parser->expectToken(TOKEN_CLOSE_BRACKET);
+    parser->expectToken(TOKEN_OPEN_BRACE);
     names60.GolNameTable::init(count60);
     Heap_PushId(gCinemaSceneHeapId);
     elems60 = new CinemaFade[count60];
@@ -718,28 +719,28 @@ void CinemaScene::readFades(GolFileParser* parser) {
     for (i = 0; i < count60; i++) {
         char name[8];
 
-        parser->expectToken(0x60);
+        parser->expectToken(CEB_Fade);
         parser->nextToken();
         strncpy(name, (char*)parser->stringValue, 8);
         names60.addName(name, &elems60[i]);
         elems60[i].parseFade(parser, this, unk64, device);
     }
-    parser->expectToken(6);
+    parser->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-// Token 0x3F: cinema_text's elements.
+// Text: cinema_text's elements.
 void CinemaScene::readTexts(GolFileParser* parser) {
     u32 i;
 
     if (elems3F != NULL) {
         parser->parseError(0x12);
     }
-    parser->expectToken(7);
+    parser->expectToken(TOKEN_OPEN_BRACKET);
     if ((count3F = parser->readInt()) == 0) {
         parser->parseError(4);
     }
-    parser->expectToken(8);
-    parser->expectToken(5);
+    parser->expectToken(TOKEN_CLOSE_BRACKET);
+    parser->expectToken(TOKEN_OPEN_BRACE);
     names3F.GolNameTable::init(count3F);
     Heap_PushId(gCinemaSceneHeapId);
     elems3F = new CinemaText[count3F];
@@ -750,28 +751,28 @@ void CinemaScene::readTexts(GolFileParser* parser) {
     for (i = 0; i < count3F; i++) {
         char name[8];
 
-        parser->expectToken(0x3F);
+        parser->expectToken(CEB_Text);
         parser->nextToken();
         strncpy(name, (char*)parser->stringValue, 8);
         names3F.addName(name, &elems3F[i]);
         elems3F[i].parseText(parser, this, device);
     }
-    parser->expectToken(6);
+    parser->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-// Token 0x4D: cinema_screen_element's elements.
+// Image: cinema_screen_element's elements.
 void CinemaScene::readImages(GolFileParser* parser) {
     u32 i;
 
     if (elems4D != NULL) {
         parser->parseError(0x12);
     }
-    parser->expectToken(7);
+    parser->expectToken(TOKEN_OPEN_BRACKET);
     if ((count4D = parser->readInt()) == 0) {
         parser->parseError(4);
     }
-    parser->expectToken(8);
-    parser->expectToken(5);
+    parser->expectToken(TOKEN_CLOSE_BRACKET);
+    parser->expectToken(TOKEN_OPEN_BRACE);
     names4D.GolNameTable::init(count4D);
     Heap_PushId(gCinemaSceneHeapId);
     elems4D = new CinemaImage[count4D];
@@ -782,17 +783,17 @@ void CinemaScene::readImages(GolFileParser* parser) {
     for (i = 0; i < count4D; i++) {
         char name[8];
 
-        parser->expectToken(0x4D);
+        parser->expectToken(CEB_Image);
         parser->nextToken();
         strncpy(name, (char*)parser->stringValue, 8);
         names4D.addName(name, &elems4D[i]);
         elems4D[i].parseImage(parser, this, device);
     }
-    parser->expectToken(6);
+    parser->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-// Tokens 0x50..0x5B: effects, each `token { name { kind on|off element } }`: effects of one
-// name are linked from the first; each switches an element of `kind` found by name.
+// OnEventStart..OnLightStop: effects, each `token { name { kind On|Off element } }`: effects of
+// one name are linked from the first; each switches an element of `kind` found by name.
 void CinemaScene::readEffects(GolFileParser* parser, s32 token, u32* count,
                                  CinemaEffect** effects, GolNameTable* names) {
     s32 on = 0;
@@ -805,12 +806,12 @@ void CinemaScene::readEffects(GolFileParser* parser, s32 token, u32* count,
     if (*effects != NULL) {
         parser->parseError(0x12);
     }
-    parser->expectToken(7);
+    parser->expectToken(TOKEN_OPEN_BRACKET);
     if ((n = parser->readInt()) == 0) {
         parser->parseError(4);
     }
-    parser->expectToken(8);
-    parser->expectToken(5);
+    parser->expectToken(TOKEN_CLOSE_BRACKET);
+    parser->expectToken(TOKEN_OPEN_BRACE);
     *count = n;
     names->init(n);
     Heap_PushId(gCinemaSceneHeapId);
@@ -839,12 +840,12 @@ void CinemaScene::readEffects(GolFileParser* parser, s32 token, u32* count,
         } else {
             names->addName(name, e);
         }
-        parser->expectToken(5);
+        parser->expectToken(TOKEN_OPEN_BRACE);
         kind = parser->nextToken();
         state = parser->nextToken();
-        if (state == 0x4E) {
+        if (state == CEB_On) {
             on = 1;
-        } else if (state == 0x4F) {
+        } else if (state == CEB_Off) {
             on = 0;
         } else {
             parser->parseError(0x13);
@@ -852,25 +853,25 @@ void CinemaScene::readEffects(GolFileParser* parser, s32 token, u32* count,
         parser->nextToken();
         strncpy(targetName, (char*)parser->stringValue, 8);
         switch (kind) {
-            case 0x2B:
+            case CEB_ColorRamp:
                 target = (CinemaElement*)names2B.findByName(targetName);
                 break;
-            case 0x2F:
+            case CEB_Sound:
                 target = (CinemaElement*)names2F.findByName(targetName);
                 break;
-            case 0x36:
+            case CEB_PositionalSound:
                 target = (CinemaElement*)names36.findByName(targetName);
                 break;
-            case 0x3C:
+            case CEB_Particles:
                 target = (CinemaElement*)names3C.findByName(targetName);
                 break;
-            case 0x60:
+            case CEB_Fade:
                 target = (CinemaElement*)names60.findByName(targetName);
                 break;
-            case 0x3F:
+            case CEB_Text:
                 target = (CinemaElement*)names3F.findByName(targetName);
                 break;
-            case 0x4D:
+            case CEB_Image:
                 target = (CinemaElement*)names4D.findByName(targetName);
                 break;
             default:
@@ -884,9 +885,9 @@ void CinemaScene::readEffects(GolFileParser* parser, s32 token, u32* count,
             __assert("", 0, 0, 0);
         }
         e->bind(on, target);
-        parser->expectToken(6);
+        parser->expectToken(TOKEN_CLOSE_BRACE);
     }
-    parser->expectToken(6);
+    parser->expectToken(TOKEN_CLOSE_BRACE);
 }
 
 // Advances the elements by `dt` milliseconds.

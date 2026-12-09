@@ -5,6 +5,7 @@
 #include "types/gol_file_parser.h"
 #include "types/audio.h"
 #include "types/mus_sound_voice.h"
+#include "ids/tokens/ceb.h"
 
 // Starts the effect on a voice of the bank.
 void CinemaSound::begin() {
@@ -62,8 +63,8 @@ inline void CinemaSound::parseSound(GolFileParser* parser, CinemaScene* player) 
     if (bank != NULL) {
         resetSound();
     }
-    parser->expectToken(5);
-    while ((token = parser->nextToken()) != 6) {
+    parser->expectToken(TOKEN_OPEN_BRACE);
+    while ((token = parser->nextToken()) != TOKEN_CLOSE_BRACE) {
         if (!parseSoundToken(parser, player, token)) {
             parser->parseError(0);
         }
@@ -73,12 +74,13 @@ inline void CinemaSound::parseSound(GolFileParser* parser, CinemaScene* player) 
     }
 }
 
-// Parses one of the sound tokens (0x30..0x35); FALSE for any other.
+// Parses one of the sound tokens (Effect, Priority, Volume, Pitch, Pan, Loop); FALSE for any
+// other.
 inline s32 CinemaSound::parseSoundToken(GolFileParser* parser, CinemaScene* player, s32 token) {
     u32 index;
 
     switch (token) {
-        case 0x30:
+        case CEB_Effect:
             index = parser->readInt();
             if (index >= player->soundBankCount) {
                 parser->parseError(0xF);
@@ -86,19 +88,19 @@ inline s32 CinemaSound::parseSoundToken(GolFileParser* parser, CinemaScene* play
             bank = player->soundBanks[index];
             effect = parser->readInt();
             break;
-        case 0x31:
+        case CEB_Priority:
             priority = parser->readInt();
             break;
-        case 0x32:
+        case CEB_Volume:
             volume = parser->readFloat();
             break;
-        case 0x33:
+        case CEB_Pitch:
             pitch = parser->readFloat();
             break;
-        case 0x34:
+        case CEB_Pan:
             pan = parser->readFloat();
             break;
-        case 0x35:
+        case CEB_Loop:
             loop = 1;
             break;
         default:

@@ -5,35 +5,36 @@
 #include "types/gol_model_entity.h"
 #include "types/audio.h"
 #include "types/mus_sound_source.h"
+#include "ids/tokens/ceb.h"
 
-// Parses the element's block: distances (0x37, 0x38), where it plays (0x39..0x3B), the sound
-// element's tokens and the common ones; it needs a bank.
+// Parses the element's block: distances (MinDistance, MaxDistance), where it plays (Position,
+// FollowObject, Joint), the sound element's tokens and the common ones; it needs a bank.
 void CinemaPositionalSound::parsePositional(GolFileParser* parser, CinemaScene* player) {
     s32 token;
 
     if (bank != NULL) {
         resetPositional();
     }
-    parser->expectToken(5);
-    while ((token = parser->nextToken()) != 6) {
+    parser->expectToken(TOKEN_OPEN_BRACE);
+    while ((token = parser->nextToken()) != TOKEN_CLOSE_BRACE) {
         switch (token) {
-            case 0x37:
+            case CEB_MinDistance:
                 minDist = parser->readFloat();
                 break;
-            case 0x38:
+            case CEB_MaxDistance:
                 maxDist = parser->readFloat();
                 break;
-            case 0x39:
+            case CEB_Position:
                 pos.x = parser->readFloat();
                 pos.y = parser->readFloat();
                 pos.z = parser->readFloat();
                 flags |= 1;
                 break;
-            case 0x3A:
+            case CEB_FollowObject:
                 flags |= 2;
                 flags &= ~4;
                 break;
-            case 0x3B:
+            case CEB_Joint:
                 joint = parser->readInt();
                 flags |= 4;
                 flags &= ~2;

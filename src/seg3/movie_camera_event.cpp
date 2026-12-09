@@ -5,30 +5,32 @@
 #include "types/gol_camera_base.h"
 #include "types/gol_animated_entity.h"
 #include "src/main/game_main.h"
+#include "ids/tokens/cdb.h"
 
-// Reads the event: `0x29 name { 0x2A camera 0x2B start 0x2C duration 0x2D animation }`.
+// Reads the event: `Camera name { CameraName camera Start start Duration duration Anim
+// animation }`.
 void MovieCameraEvent::read(GolMovieSet* set, GolFileParser* p) {
     u32 duration = 0;
     u32 token;
 
     this->set = set;
-    p->expectToken(0x29);
+    p->expectToken(CDB_Camera);
     p->nextToken();
     strncpy(name, (char*)p->stringValue, 8);
-    p->expectToken(5);
-    while ((token = p->nextToken()) != 6) {
+    p->expectToken(TOKEN_OPEN_BRACE);
+    while ((token = p->nextToken()) != TOKEN_CLOSE_BRACE) {
         switch (token) {
-            case 0x2A:
+            case CDB_CameraName:
                 p->nextToken();
                 strncpy(cameraName, (char*)p->stringValue, 8);
                 break;
-            case 0x2B:
+            case CDB_Start:
                 start = p->readInt();
                 break;
-            case 0x2C:
+            case CDB_Duration:
                 duration = p->readInt();
                 break;
-            case 0x2D:
+            case CDB_Anim:
                 anim = p->readInt();
                 break;
         }

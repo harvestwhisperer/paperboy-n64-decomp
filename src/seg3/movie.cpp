@@ -12,9 +12,10 @@
 #include "src/main/game_main.h"
 #include "src/seg3/movie_event.h"
 #include "src/seg3/movie.h"
+#include "ids/tokens/cdb.h"
 
-// Reads the event: `0x35 name { 0x2B start 0x2C duration 0x38 r g b 0x3C on off }` (the
-// flicker times in frames of 1/30 s).
+// Reads the event: `Ambient name { Start start Duration duration Color r g b Flicker on off }`
+// (the flicker times in frames of 1/30 s).
 #ifdef NON_MATCHING
 // differs: the duration and the 33.33 literal are set up one call later (scheduling)
 void MovieAmbientEvent::read(GolFileParser* p) {
@@ -28,27 +29,27 @@ void MovieAmbientEvent::read(GolFileParser* p) {
     offTime = 0;
     countdown = 0;
     flags = 0;
-    p->expectToken(0x35);
+    p->expectToken(CDB_Ambient);
     frameMs = 33.333328f;
     p->nextToken();
     strncpy(name, (char*)p->stringValue, 8);
-    p->expectToken(5);
-    while ((token = p->nextToken()) != 6) {
+    p->expectToken(TOKEN_OPEN_BRACE);
+    while ((token = p->nextToken()) != TOKEN_CLOSE_BRACE) {
         switch (token) {
-            case 0x2B:
+            case CDB_Start:
                 start = p->readInt();
                 break;
-            case 0x2C:
+            case CDB_Duration:
                 duration = p->readInt();
                 break;
-            case 0x38:
+            case CDB_Color:
                 c.r = p->readInt();
                 c.g = p->readInt();
                 c.b = p->readInt();
                 c.a = 0xFF;
                 color.set(*(PackedColor*)&c);
                 break;
-            case 0x3C:
+            case CDB_Flicker:
                 onTime = (s32)(p->readInt() * frameMs);
                 offTime = (s32)(p->readInt() * frameMs);
                 flags |= 1;
@@ -113,8 +114,8 @@ MovieAmbientEvent::~MovieAmbientEvent() {
 INCLUDE_ASM("src/seg3/movie", _._17MovieAmbientEvent);
 #endif
 
-// Reads a movie: `{ 0x29 cameras 0x2E models 0x37 ... 0x35 ambients 0x3A lights 0x3B rate
-// 0x2C length }`, then sorts its events by start and by end time.
+// Reads a movie: `{ Camera cameras Model models Placement ... Ambient ambients Light lights
+// Rate rate Duration length }`, then sorts its events by start and by end time.
 void Movie::read(GolMovieSet* set, GolFileParser* p) {
     u32 i;
     u32 n;
@@ -124,28 +125,28 @@ void Movie::read(GolMovieSet* set, GolFileParser* p) {
         release();
     }
     this->set = set;
-    p->expectToken(5);
-    while ((token = p->nextToken()) != 6) {
+    p->expectToken(TOKEN_OPEN_BRACE);
+    while ((token = p->nextToken()) != TOKEN_CLOSE_BRACE) {
         switch (token) {
-            case 0x29:
+            case CDB_Camera:
                 readCameras(p);
                 break;
-            case 0x2E:
+            case CDB_Model:
                 readModels(p);
                 break;
-            case 0x37:
+            case CDB_Placement:
                 readPlacements(p);
                 break;
-            case 0x35:
+            case CDB_Ambient:
                 readAmbients(p);
                 break;
-            case 0x3A:
+            case CDB_Light:
                 readLights(p);
                 break;
-            case 0x3B:
+            case CDB_Rate:
                 rate = baseRate = p->readInt();
                 break;
-            case 0x2C:
+            case CDB_Duration:
                 length = p->readInt();
                 break;
             default:
@@ -594,7 +595,7 @@ void Movie::readLights(GolFileParser* p) {
     for (i = 0; i < lightCount; i++) {
         lights[i].read(p);
     }
-    p->expectToken(6);
+    p->expectToken(TOKEN_CLOSE_BRACE);
 }
 
 void Movie::readAmbients(GolFileParser* p) {
@@ -610,7 +611,7 @@ void Movie::readAmbients(GolFileParser* p) {
     for (i = 0; i < ambientCount; i++) {
         ambients[i].read(p);
     }
-    p->expectToken(6);
+    p->expectToken(TOKEN_CLOSE_BRACE);
 }
 
 void Movie::readPlacements(GolFileParser* p) {
@@ -626,7 +627,7 @@ void Movie::readPlacements(GolFileParser* p) {
     for (i = 0; i < unk14; i++) {
         unk18[i].read(p);
     }
-    p->expectToken(6);
+    p->expectToken(TOKEN_CLOSE_BRACE);
 }
 
 void Movie::readModels(GolFileParser* p) {
@@ -642,7 +643,7 @@ void Movie::readModels(GolFileParser* p) {
     for (i = 0; i < modelCount; i++) {
         models[i].read(set, p);
     }
-    p->expectToken(6);
+    p->expectToken(TOKEN_CLOSE_BRACE);
 }
 
 void Movie::readCameras(GolFileParser* p) {
@@ -658,7 +659,7 @@ void Movie::readCameras(GolFileParser* p) {
     for (i = 0; i < cameraCount; i++) {
         cameras[i].read(set, p);
     }
-    p->expectToken(6);
+    p->expectToken(TOKEN_CLOSE_BRACE);
 }
 
 void Movie::clear() {

@@ -6,17 +6,18 @@
 #include "types/particle_emitter.h"
 #include "types/gol_file_parser.h"
 #include "types/gol_model_entity.h"
+#include "ids/tokens/ceb.h"
 
-// Parses the element's block: the effect (0x3D: `.emb` set index and name), position (0x39),
-// axes (0x3E), flag 4 (0x3A), joint (0x3B) and the common tokens.
+// Parses the element's block: the effect (Emitter: `.emb` set index and name), Position, axes
+// (Orientation), flag 4 (FollowObject), Joint and the common tokens.
 void CinemaParticles::parseParticles(GolFileParser* parser, CinemaScene* scene) {
     u32 token;
     u32 index;
 
-    parser->expectToken(5);
-    while ((token = parser->nextToken()) != 6) {
+    parser->expectToken(TOKEN_OPEN_BRACE);
+    while ((token = parser->nextToken()) != TOKEN_CLOSE_BRACE) {
         switch (token) {
-            case 0x3D:
+            case CEB_Emitter:
                 index = parser->readInt();
                 if (index >= scene->embCount) {
                     parser->parseError(0xF);
@@ -25,13 +26,13 @@ void CinemaParticles::parseParticles(GolFileParser* parser, CinemaScene* scene) 
                 parser->nextToken();
                 strncpy(name, (char*)parser->stringValue, 8);
                 break;
-            case 0x39:
+            case CEB_Position:
                 pos.x = parser->readFloat();
                 pos.y = parser->readFloat();
                 pos.z = parser->readFloat();
                 flags |= 1;
                 break;
-            case 0x3E:
+            case CEB_Orientation:
                 forward.x = parser->readFloat();
                 forward.y = parser->readFloat();
                 forward.z = parser->readFloat();
@@ -40,10 +41,10 @@ void CinemaParticles::parseParticles(GolFileParser* parser, CinemaScene* scene) 
                 up.z = parser->readFloat();
                 flags |= 2;
                 break;
-            case 0x3A:
+            case CEB_FollowObject:
                 flags |= 4;
                 break;
-            case 0x3B:
+            case CEB_Joint:
                 joint = parser->readInt();
                 flags |= 8;
                 break;

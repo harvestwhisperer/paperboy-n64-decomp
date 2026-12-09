@@ -2,6 +2,7 @@
 #include "types/cinema_color_ramp.h"
 #include "types/gol_file_parser.h"
 #include "types/gol_world_entity.h"
+#include "ids/tokens/ceb.h"
 
 // Hands the constants and the current values (as integers) to the object.
 void CinemaColorRamp::apply() {
@@ -83,25 +84,24 @@ void CinemaColorRamp::resetRamp() {
     reset();
 }
 
-// Parses the element's block: the constants (0x2C), start values (0x2D), rates (0x2E) and the
-// common tokens.
+// Parses the element's block: Constants, StartValues, Rate and the common tokens.
 void CinemaColorRamp::parseRamp(GolFileParser* parser, CinemaScene* player) {
     u32 token;
 
-    parser->expectToken(5);
-    while ((token = parser->nextToken()) != 6) {
+    parser->expectToken(TOKEN_OPEN_BRACE);
+    while ((token = parser->nextToken()) != TOKEN_CLOSE_BRACE) {
         switch (token) {
-            case 0x2C:
+            case CEB_Constants:
                 unk18[0] = parser->readInt();
                 unk18[1] = parser->readInt();
                 unk18[2] = parser->readInt();
                 break;
-            case 0x2D:
+            case CEB_StartValues:
                 start[0] = parser->readInt();
                 start[1] = parser->readInt();
                 start[2] = parser->readInt();
                 break;
-            case 0x2E:
+            case CEB_Rate:
                 rate.x = parser->readFloat();
                 rate.y = parser->readFloat();
                 rate.z = parser->readFloat();

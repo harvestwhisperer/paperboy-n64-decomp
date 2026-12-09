@@ -10,53 +10,54 @@
 #include "src/main/operator_new.h"
 #include "src/main/game_main.h"
 #include "src/seg3/movie_model_event.h"
+#include "ids/tokens/cdb.h"
 
-// Reads the event: `0x2E name { 0x2B start 0x2C duration 0x2D animation 0x2F model
-// 0x30 jointed-model 0x31 bsp-model 0x32 world billboard 0x33 x y z 0x34 ax ay az bx by bz
-// 0x36 [world maf track material slot ...] }`.
+// Reads the event: `Model name { Start start Duration duration Anim animation EntityName model
+// AnimEntityName jointed-model BspEntityName bsp-model Billboard world billboard Position x y z
+// Orientation ax ay az bx by bz Tracks [world maf track material slot ...] }`.
 void MovieModelEvent::read(GolMovieSet* set, GolFileParser* p) {
     u32 duration;
     u32 token;
     u32 i;
 
     this->set = set;
-    p->expectToken(0x2E);
+    p->expectToken(CDB_Model);
     duration = 0;
     p->nextToken();
     strncpy(name, (char*)p->stringValue, 8);
-    p->expectToken(5);
-    while ((token = p->nextToken()) != 6) {
+    p->expectToken(TOKEN_OPEN_BRACE);
+    while ((token = p->nextToken()) != TOKEN_CLOSE_BRACE) {
         switch (token) {
-            case 0x2F:
+            case CDB_EntityName:
                 p->nextToken();
                 strncpy(modelName, (char*)p->stringValue, 8);
                 kind = 1;
                 break;
-            case 0x30:
+            case CDB_AnimEntityName:
                 p->nextToken();
                 strncpy(modelName, (char*)p->stringValue, 8);
                 kind = 2;
                 break;
-            case 0x31:
+            case CDB_BspEntityName:
                 p->nextToken();
                 strncpy(modelName, (char*)p->stringValue, 8);
                 kind = 3;
                 break;
-            case 0x32:
+            case CDB_Billboard:
                 billboard[0] = p->readInt();
                 billboard[1] = p->readInt();
                 kind = 4;
                 break;
-            case 0x2B:
+            case CDB_Start:
                 start = p->readInt();
                 break;
-            case 0x2C:
+            case CDB_Duration:
                 duration = p->readInt();
                 break;
-            case 0x2D:
+            case CDB_Anim:
                 anim = p->readInt();
                 break;
-            case 0x36:
+            case CDB_Tracks:
                 trackCount = p->beginArray();
                 Heap_PushId(gMovieModelEventHeapId);
                 tracks = new MovieModelEvent_Track[trackCount];
@@ -71,14 +72,14 @@ void MovieModelEvent::read(GolMovieSet* set, GolFileParser* p) {
                     tracks[i].material = p->readInt();
                     tracks[i].slot = p->readInt();
                 }
-                p->expectToken(6);
+                p->expectToken(TOKEN_CLOSE_BRACE);
                 break;
-            case 0x33:
+            case CDB_Position:
                 pos.x = p->readFloat();
                 pos.y = p->readFloat();
                 pos.z = p->readFloat();
                 break;
-            case 0x34:
+            case CDB_Orientation:
                 vecA.x = p->readFloat();
                 vecA.y = p->readFloat();
                 vecA.z = p->readFloat();

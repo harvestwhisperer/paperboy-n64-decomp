@@ -22,6 +22,7 @@
 #include "src/main/gol_model_base.h"
 #include "src/main/gol_texture_set.h"
 #include "src/seg3/world.h"
+#include "ids/tokens/wdb.h"
 
 // Getters and the constructor, emitted (in reverse order) after the vtables.
 
@@ -267,55 +268,55 @@ void World::load(GolRenderDevice* dev, const char* name, s32 useBinaryParser, f3
     s32 token;
     while ((token = file->nextToken()) != 0) {
         switch (token) {
-            case 0x27:
+            case WDB_Textures:
                 this->readTextureNames(file);
                 break;
-            case 0x28:
+            case WDB_MaterialSets:
                 this->readMaterialSetNames(file);
                 break;
-            case 0x29:
+            case WDB_AnimSets:
                 this->readAnimSetNames(file);
                 break;
-            case 0x2A:
+            case WDB_Model:
                 this->readModelNames(file);
                 break;
-            case 0x2B:
+            case WDB_MaterialTable:
                 this->readMaterialTableNames(file);
                 break;
-            case 0x2C:
+            case WDB_Skeleton:
                 this->readSkeletonNames(file);
                 break;
-            case 0x2D:
+            case WDB_BspTrees:
                 this->readBspTreeNames(file);
                 break;
-            case 0x40:
+            case WDB_BoundingVolume:
                 this->readBoundsNames(file);
                 break;
-            case 0x2E:
+            case WDB_Entity:
                 this->readEntities(file);
                 break;
-            case 0x2F:
+            case WDB_AnimEntity:
                 this->readAnimEntities(file);
                 break;
-            case 0x30:
+            case WDB_BspEntity:
                 this->readBspModels(file);
                 break;
-            case 0x41:
+            case WDB_BoundedEntity:
                 this->readBoundedEntities(file);
                 break;
-            case 0x37:
+            case WDB_Billboard:
                 this->readBillboards(file);
                 break;
-            case 0x3D:
+            case WDB_Mafs:
                 this->readMafNames(file);
                 break;
-            case 0x43:
+            case WDB_Camera:
                 this->readCameras(file);
                 break;
-            case 0x48:
+            case WDB_AmbientLight:
                 this->readAmbientLights(file);
                 break;
-            case 0x49:
+            case WDB_DirectionalLight:
                 this->readDirectionalLights(file);
                 break;
         }
@@ -452,7 +453,7 @@ static inline void setLodDist(f32* out, f32 dist) {
     }
 }
 
-// Reads the placed objects of block 0x2E: the entities.
+// Reads the placed objects of block Entity: the entities.
 void World::readEntities(GolFileParser* file) {
     this->entityCount = file->beginArray();
     this->entityDescs = new World_Object[this->entityCount];
@@ -460,7 +461,7 @@ void World::readEntities(GolFileParser* file) {
 
     World_Object* desc = this->entityDescs;
     for (u32 i = 0; i < this->entityCount; desc++, i++) {
-        file->expectToken(0x2E);
+        file->expectToken(WDB_Entity);
         if (file->nextToken() != TOKEN_STRING) {
             file->pushedBack = 1;
             desc->name[0] = '\0';
@@ -484,7 +485,7 @@ void World::readEntities(GolFileParser* file) {
                 break;
             }
             switch (token) {
-                case 0x2A:
+                case WDB_Model:
                     if (file->nextToken() != TOKEN_INT) {
                         file->parseError(4);
                     }
@@ -502,12 +503,12 @@ void World::readEntities(GolFileParser* file) {
                     }
                     lod++;
                     break;
-                case 0x31:
+                case WDB_Position:
                     desc->pos.x = file->readFloat();
                     desc->pos.y = file->readFloat();
                     desc->pos.z = file->readFloat();
                     break;
-                case 0x32:
+                case WDB_Orientation:
                     desc->dir.x = file->readFloat();
                     desc->dir.y = file->readFloat();
                     desc->dir.z = file->readFloat();
@@ -515,7 +516,7 @@ void World::readEntities(GolFileParser* file) {
                     desc->up.y = file->readFloat();
                     desc->up.z = file->readFloat();
                     break;
-                case 0x2B: {
+                case WDB_MaterialTable: {
                     if (file->nextToken() != TOKEN_INT) {
                         file->parseError(4);
                     }
@@ -532,13 +533,13 @@ void World::readEntities(GolFileParser* file) {
                     desc->materialTable[file->intValue] = table;
                     break;
                 }
-                case 0x36:
+                case WDB_Scale:
                     desc->scale = file->readFloat();
                     break;
-                case 0x3E:
+                case WDB_Tracks:
                     this->readBindings(file, &desc->bindings, &desc->bindingCount);
                     break;
-                case 0x3F:
+                case WDB_Spin:
                     desc->flags |= 8;
                     desc->unk58 = file->readFloat();
                     desc->unk5C = file->readFloat();
@@ -546,7 +547,7 @@ void World::readEntities(GolFileParser* file) {
                 case 0x42:
                     desc->flags |= 2;
                     break;
-                case 0x4C:
+                case WDB_Rotated:
                     desc->flags |= 4;
                     break;
                 default:
@@ -558,7 +559,7 @@ void World::readEntities(GolFileParser* file) {
     file->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-// Reads the placed objects of block 0x2F: the animated entities.
+// Reads the placed objects of block AnimEntity: the animated entities.
 void World::readAnimEntities(GolFileParser* file) {
     this->animEntityCount = file->beginArray();
     this->animEntityDescs = new World_Object[this->animEntityCount];
@@ -566,7 +567,7 @@ void World::readAnimEntities(GolFileParser* file) {
 
     World_Object* desc = this->animEntityDescs;
     for (u32 i = 0; i < this->animEntityCount; desc++, i++) {
-        file->expectToken(0x2F);
+        file->expectToken(WDB_AnimEntity);
         if (file->nextToken() != TOKEN_STRING) {
             file->pushedBack = 1;
             desc->name[0] = '\0';
@@ -593,7 +594,7 @@ void World::readAnimEntities(GolFileParser* file) {
                 break;
             }
             switch (token) {
-                case 0x33:
+                case WDB_AnimModel:
                     if ((u32)file->readInt() >= this->modelCount && this->modelCount != 0) {
                         file->parseError(0xF);
                     }
@@ -613,7 +614,7 @@ void World::readAnimEntities(GolFileParser* file) {
                     }
                     lod++;
                     break;
-                case 0x2C:
+                case WDB_Skeleton:
                     if ((u32)file->readInt() >= this->unk30 && this->unk30 != 0) {
                         file->parseError(0xF);
                     }
@@ -629,12 +630,12 @@ void World::readAnimEntities(GolFileParser* file) {
                     }
                     lod++;
                     break;
-                case 0x31:
+                case WDB_Position:
                     desc->pos.x = file->readFloat();
                     desc->pos.y = file->readFloat();
                     desc->pos.z = file->readFloat();
                     break;
-                case 0x32:
+                case WDB_Orientation:
                     desc->dir.x = file->readFloat();
                     desc->dir.y = file->readFloat();
                     desc->dir.z = file->readFloat();
@@ -642,7 +643,7 @@ void World::readAnimEntities(GolFileParser* file) {
                     desc->up.y = file->readFloat();
                     desc->up.z = file->readFloat();
                     break;
-                case 0x2B: {
+                case WDB_MaterialTable: {
                     if ((u32)file->readInt() >= this->materialTableCount && this->materialTableCount != 0) {
                         file->parseError(0xF);
                     }
@@ -653,7 +654,7 @@ void World::readAnimEntities(GolFileParser* file) {
                     desc->materialTable[file->intValue] = table;
                     break;
                 }
-                case 0x35: {
+                case WDB_Anim: {
                     s32 type = file->nextToken();
                     if (type == TOKEN_STRING) {
                         desc->anim = -1;
@@ -668,13 +669,13 @@ void World::readAnimEntities(GolFileParser* file) {
                     }
                     break;
                 }
-                case 0x36:
+                case WDB_Scale:
                     desc->scale = file->readFloat();
                     break;
-                case 0x3E:
+                case WDB_Tracks:
                     this->readBindings(file, &desc->bindings, &desc->bindingCount);
                     break;
-                case 0x3F:
+                case WDB_Spin:
                     desc->flags |= 8;
                     desc->unk58 = file->readFloat();
                     desc->unk5C = file->readFloat();
@@ -682,7 +683,7 @@ void World::readAnimEntities(GolFileParser* file) {
                 case 0x42:
                     desc->flags |= 2;
                     break;
-                case 0x4C:
+                case WDB_Rotated:
                     desc->flags |= 4;
                     break;
                 default:
@@ -694,7 +695,7 @@ void World::readAnimEntities(GolFileParser* file) {
     file->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-// Reads the placed objects of block 0x30: the unk58 entities (a model and a .bdf tree).
+// Reads the placed objects of block BspEntity: the unk58 entities (a model and a .bdf tree).
 void World::readBspModels(GolFileParser* file) {
     this->unk58 = file->beginArray();
     this->unk5C = new World_Object[this->unk58];
@@ -702,7 +703,7 @@ void World::readBspModels(GolFileParser* file) {
 
     World_Object* desc = this->unk5C;
     for (u32 i = 0; i < this->unk58; desc++, i++) {
-        file->expectToken(0x30);
+        file->expectToken(WDB_BspEntity);
         if (file->nextToken() != TOKEN_STRING) {
             file->pushedBack = 1;
             desc->name[0] = '\0';
@@ -726,7 +727,7 @@ void World::readBspModels(GolFileParser* file) {
                 break;
             }
             switch (token) {
-                case 0x34:
+                case WDB_BspModel:
                     if ((u32)file->readInt() >= this->modelCount && this->modelCount != 0) {
                         file->parseError(0xF);
                     }
@@ -742,12 +743,12 @@ void World::readBspModels(GolFileParser* file) {
                     }
                     lod++;
                     break;
-                case 0x31:
+                case WDB_Position:
                     desc->pos.x = file->readFloat();
                     desc->pos.y = file->readFloat();
                     desc->pos.z = file->readFloat();
                     break;
-                case 0x32:
+                case WDB_Orientation:
                     desc->dir.x = file->readFloat();
                     desc->dir.y = file->readFloat();
                     desc->dir.z = file->readFloat();
@@ -755,7 +756,7 @@ void World::readBspModels(GolFileParser* file) {
                     desc->up.y = file->readFloat();
                     desc->up.z = file->readFloat();
                     break;
-                case 0x2B: {
+                case WDB_MaterialTable: {
                     if ((u32)file->readInt() >= this->materialTableCount && this->materialTableCount != 0) {
                         file->parseError(0xF);
                     }
@@ -766,10 +767,10 @@ void World::readBspModels(GolFileParser* file) {
                     desc->materialTable[file->intValue] = table;
                     break;
                 }
-                case 0x3E:
+                case WDB_Tracks:
                     this->readBindings(file, &desc->bindings, &desc->bindingCount);
                     break;
-                case 0x3F:
+                case WDB_Spin:
                     desc->flags |= 8;
                     desc->unk58 = file->readFloat();
                     desc->unk5C = file->readFloat();
@@ -786,7 +787,7 @@ void World::readBspModels(GolFileParser* file) {
     file->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-// Reads the placed objects of block 0x41: the bounded entities (a bounding volume each).
+// Reads the placed objects of block BoundedEntity: the bounded entities (a bounding volume each).
 void World::readBoundedEntities(GolFileParser* file) {
     this->boundedCount = file->beginArray();
     this->boundedDescs = new World_Object[this->boundedCount];
@@ -794,7 +795,7 @@ void World::readBoundedEntities(GolFileParser* file) {
 
     World_Object* desc = this->boundedDescs;
     for (u32 i = 0; i < this->boundedCount; desc++, i++) {
-        file->expectToken(0x41);
+        file->expectToken(WDB_BoundedEntity);
         if (file->nextToken() != TOKEN_STRING) {
             file->pushedBack = 1;
             desc->name[0] = '\0';
@@ -812,18 +813,18 @@ void World::readBoundedEntities(GolFileParser* file) {
                 break;
             }
             switch (token) {
-                case 0x40:
+                case WDB_BoundingVolume:
                     desc->resource[0] = file->readInt();
                     if ((u32)desc->resource[0] >= this->boundsCount && this->boundsCount != 0) {
                         file->parseError(0xF);
                     }
                     break;
-                case 0x31:
+                case WDB_Position:
                     desc->pos.x = file->readFloat();
                     desc->pos.y = file->readFloat();
                     desc->pos.z = file->readFloat();
                     break;
-                case 0x32:
+                case WDB_Orientation:
                     desc->dir.x = file->readFloat();
                     desc->dir.y = file->readFloat();
                     desc->dir.z = file->readFloat();
@@ -831,7 +832,7 @@ void World::readBoundedEntities(GolFileParser* file) {
                     desc->up.y = file->readFloat();
                     desc->up.z = file->readFloat();
                     break;
-                case 0x2B: {
+                case WDB_MaterialTable: {
                     u32 table = file->readInt();
                     if (table >= this->materialTableCount && this->materialTableCount != 0) {
                         file->parseError(0xF);
@@ -848,7 +849,7 @@ void World::readBoundedEntities(GolFileParser* file) {
     file->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-// Reads the billboards of block 0x37.
+// Reads the billboards of block Billboard.
 void World::readBillboards(GolFileParser* file) {
     this->billboardCount = file->beginArray();
     this->billboardDescs = new World_Billboard[this->billboardCount];
@@ -856,7 +857,7 @@ void World::readBillboards(GolFileParser* file) {
 
     World_Billboard* desc = this->billboardDescs;
     for (u32 i = 0; i < this->billboardCount; desc++, i++) {
-        file->expectToken(0x37);
+        file->expectToken(WDB_Billboard);
         file->expectToken(TOKEN_OPEN_BRACE);
         desc->radius = 1e37f;
 
@@ -866,36 +867,36 @@ void World::readBillboards(GolFileParser* file) {
                 break;
             }
             switch (token) {
-                case 0x2B:
+                case WDB_MaterialTable:
                     desc->flags |= 4;
                     desc->frameTable = file->readInt();
                     desc->frame = file->readInt();
                     break;
-                case 0x31:
+                case WDB_Position:
                     desc->pos.x = file->readFloat();
                     desc->pos.y = file->readFloat();
                     desc->pos.z = file->readFloat();
                     break;
-                case 0x38:
+                case WDB_Axis:
                     desc->flags |= 2;
                     desc->axis.x = file->readFloat();
                     desc->axis.y = file->readFloat();
                     desc->axis.z = file->readFloat();
                     break;
-                case 0x39:
+                case WDB_Material:
                     file->nextToken();
                     strncpy((char*)&desc->material, (char*)file->stringValue, 8);
                     break;
-                case 0x3A:
+                case WDB_Width:
                     desc->width = file->readFloat();
                     break;
-                case 0x3B:
+                case WDB_Height:
                     desc->height = file->readFloat();
                     break;
-                case 0x3C:
+                case WDB_Radius:
                     desc->radius = file->readFloat();
                     break;
-                case 0x3E:
+                case WDB_Tracks:
                     desc->hasTrack = 1;
                     desc->maf = file->readInt();
                     desc->track = file->readInt();
@@ -909,7 +910,7 @@ void World::readBillboards(GolFileParser* file) {
     file->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-// Reads the cameras of block 0x43.
+// Reads the cameras of block Camera.
 void World::readCameras(GolFileParser* file) {
     this->cameraCount = file->beginArray();
     this->cameraDescs = new World_Camera[this->cameraCount];
@@ -922,7 +923,7 @@ void World::readCameras(GolFileParser* file) {
     lookAt.z = 0.0f;
     f32 one = 1.0f;
     for (u32 i = 0; i < this->cameraCount; desc++, i++) {
-        file->expectToken(0x43);
+        file->expectToken(WDB_Camera);
         if (file->nextToken() != TOKEN_STRING) {
             file->pushedBack = 1;
             desc->name[0] = '\0';
@@ -945,14 +946,14 @@ void World::readCameras(GolFileParser* file) {
                 break;
             }
             switch (token) {
-                case 0x2F:
+                case WDB_AnimEntity:
                     desc->target = file->readInt();
                     if ((u32)desc->target >= this->animEntityCount && this->animEntityCount != 0) {
                         file->parseError(0xF);
                     }
                     desc->targetNode = file->readInt();
                     break;
-                case 0x35: {
+                case WDB_Anim: {
                     s32 type = file->nextToken();
                     if (type == TOKEN_STRING) {
                         desc->anim = -1;
@@ -967,18 +968,18 @@ void World::readCameras(GolFileParser* file) {
                     }
                     break;
                 }
-                case 0x31:
+                case WDB_Position:
                     desc->pos.x = file->readFloat();
                     desc->pos.y = file->readFloat();
                     desc->pos.z = file->readFloat();
                     break;
-                case 0x44:
+                case WDB_LookAt:
                     hasLookAt = TRUE;
                     lookAt.x = file->readFloat();
                     lookAt.y = file->readFloat();
                     lookAt.z = file->readFloat();
                     break;
-                case 0x32:
+                case WDB_Orientation:
                     desc->dir.x = file->readFloat();
                     desc->dir.y = file->readFloat();
                     desc->dir.z = file->readFloat();
@@ -986,13 +987,13 @@ void World::readCameras(GolFileParser* file) {
                     desc->up.y = -file->readFloat();
                     desc->up.z = -file->readFloat();
                     break;
-                case 0x45:
+                case WDB_Near:
                     desc->nearClip = file->readFloat();
                     break;
-                case 0x46:
+                case WDB_Far:
                     desc->farClip = file->readFloat();
                     break;
-                case 0x47:
+                case WDB_Fov:
                     desc->fov = file->readFloat();
                     break;
                 default:
@@ -1009,14 +1010,14 @@ void World::readCameras(GolFileParser* file) {
     file->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-// Reads the ambient lights of block 0x48.
+// Reads the ambient lights of block AmbientLight.
 void World::readAmbientLights(GolFileParser* file) {
     this->ambientCount = file->beginArray();
     this->ambientDescs = new World_Light[this->ambientCount];
     memset(this->ambientDescs, 0, this->ambientCount * sizeof(World_Light));
 
     for (u32 i = 0; i < this->ambientCount; i++) {
-        file->expectToken(0x48);
+        file->expectToken(WDB_AmbientLight);
         if (file->nextToken() != TOKEN_STRING) {
             file->pushedBack = 1;
         }
@@ -1028,7 +1029,7 @@ void World::readAmbientLights(GolFileParser* file) {
                 break;
             }
             switch (token) {
-                case 0x4A:
+                case WDB_Color:
                     this->ambientDescs[i].r = file->readInt();
                     this->ambientDescs[i].g = file->readInt();
                     this->ambientDescs[i].b = file->readInt();
@@ -1043,14 +1044,14 @@ void World::readAmbientLights(GolFileParser* file) {
     file->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-// Reads the directional lights of block 0x49.
+// Reads the directional lights of block DirectionalLight.
 void World::readDirectionalLights(GolFileParser* file) {
     this->lightCount = file->beginArray();
     this->lightDescs = new World_Light[this->lightCount];
     memset(this->lightDescs, 0, this->lightCount * sizeof(World_Light));
 
     for (u32 i = 0; i < this->lightCount; i++) {
-        file->expectToken(0x49);
+        file->expectToken(WDB_DirectionalLight);
         if (file->nextToken() != TOKEN_STRING) {
             file->pushedBack = 1;
         }
@@ -1062,13 +1063,13 @@ void World::readDirectionalLights(GolFileParser* file) {
                 break;
             }
             switch (token) {
-                case 0x4A:
+                case WDB_Color:
                     this->lightDescs[i].r = file->readInt();
                     this->lightDescs[i].g = file->readInt();
                     this->lightDescs[i].b = file->readInt();
                     this->lightDescs[i].a = 0xFF;
                     break;
-                case 0x4B:
+                case WDB_Direction:
                     this->lightDescs[i].dir.x = file->readFloat();
                     this->lightDescs[i].dir.y = file->readFloat();
                     this->lightDescs[i].dir.z = file->readFloat();
@@ -1545,7 +1546,7 @@ void World::bindEntityTracks(GolModelEntity* entity, World_Object* desc) {  // d
 INCLUDE_ASM("src/seg3/world", bindEntityTracks__5WorldP14GolModelEntityP12World_Object);
 #endif
 
-// Reads a placed object's track bindings (token 0x3E).
+// Reads a placed object's track bindings (Tracks).
 void World::readBindings(GolFileParser* file, World_Binding** bindings, u32* count) {
     u32 n = file->beginArray();
     *count = n;
@@ -1560,9 +1561,9 @@ void World::readBindings(GolFileParser* file, World_Binding** bindings, u32* cou
     file->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-// The name lists: .maf resources (0x3D), bounding volumes (0x40), .bdf (0x2D), .sdf (0x2C),
-// material tables (0x2B), models (0x2A), animation sets (0x29), material sets (0x28), textures
-// (0x27).
+// The name lists: .maf resources (Mafs), bounding volumes (BoundingVolume), .bdf (BspTrees),
+// .sdf (Skeleton), material tables (MaterialTable), models (Model), animation sets (AnimSets),
+// material sets (MaterialSets), textures (Textures).
 void World::readMafNames(GolFileParser* file) {
     this->unk70 = file->beginArray();
     this->unk74 = new GolResourceName[this->unk70];

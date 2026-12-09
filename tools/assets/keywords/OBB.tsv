@@ -563,3 +563,4 @@ value	name	context	status	evidence
 0xca	AS_DNIN	AS	tentative	not in gObbKeywords: a UI animation state of ODB files, named after the ADB animation at its index (ODB.tsv)
 0xcb	AS_UPOUT	AS	tentative	not in gObbKeywords: a UI animation state of ODB files, named after the ADB animation at its index (ODB.tsv)
 0xcc	AS_UPIN	AS	tentative	not in gObbKeywords: a UI animation state of ODB files, named after the ADB animation at its index (ODB.tsv)
+0x37	MS_ReturnHome	MS	tentative	not in gObbKeywords: MotionStateFactory::create makes ReturnHomeMotion

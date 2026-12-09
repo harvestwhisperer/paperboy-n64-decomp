@@ -8,21 +8,22 @@
 #include "src/main/game_main.h"
 #include "src/main/operator_new.h"
 #include "src/seg3/cinema_text.h"
+#include "ids/tokens/ceb.h"
 
-// Parses the text's block: string-table entry (0x40), text (0x41), font name (0x42) and the
-// screen element's tokens.
+// Parses the text's block: StringEntry, text (String), Font name and the screen element's
+// tokens.
 void CinemaText::parseText(GolFileParser* parser, CinemaScene* player, GolRenderDevice* dev) {
     u32 token;
 
-    parser->expectToken(5);
+    parser->expectToken(TOKEN_OPEN_BRACE);
     flags = 3;
-    while ((token = parser->nextToken()) != 6) {
+    while ((token = parser->nextToken()) != TOKEN_CLOSE_BRACE) {
         switch (token) {
-            case 0x40:
+            case CEB_StringEntry:
                 unk50 = parser->readInt();
                 unk6C = parser->readInt();
                 break;
-            case 0x41: {
+            case CEB_String: {
                 char* str;
 
                 parser->nextToken();
@@ -36,7 +37,7 @@ void CinemaText::parseText(GolFileParser* parser, CinemaScene* player, GolRender
                 strcpy(text, str);
                 break;
             }
-            case 0x42:
+            case CEB_Font:
                 parser->nextToken();
                 strncpy(name, (char*)parser->stringValue, 8);
                 break;
