@@ -1,0 +1,6 @@
+# SMB keywords: a sound set's effect names (SfxSet_ReadSmb, src/main/smb_reader.cpp).
+value	name	context	status	evidence
+0x27	EffectNames		tentative	SfxSet_ReadSmb: first token, skipped (nextToken) before [count]
+0x28	Effect		tentative	SfxSet_ReadSmb: token before each effect name, skipped (nextToken); the name is effect i of the set's .BFX
+0x29	OneShot		tentative	SfxSet_ReadSmb: flag token after the name, 0x29 = flag 0 (SfxSet::setEffectName; SfxVoice::assign copies it to SfxVoice::loop)
+0x2a	Loop		tentative	SfxSet_ReadSmb: flag token 0x2A = flag 1 (SfxSet::flags -> SfxVoice::loop: SfxVoice::update restarts the effect when it ends)
