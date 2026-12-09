@@ -51,6 +51,7 @@ each comes back byte-identical.
 |---|---|---|---|
 | `tokens` | `tokens/GAMEDATA/.../<file>.txt` | the text form as written (value types, structs and repeats are in the text) | 3,444/3,444 |
 | `textures` | `textures/GAMEDATA/.../<NAME>.png` | the BMP's size and depth stay; an indexed PNG (indices within the depth) or an RGB(A) PNG using only palette colours; alpha is ignored (colour keys come from the TDB/IDB/FDB) | 473/473 |
+| `levels` | `levels/GAMEDATA/.../<file>.json` (LDB, OCB, SCB, UDB, PGB) | each record's `order` (keyword names in file order, repeats and skipped keywords included) says which keywords are written, its fields give their operands; derived, ignored: OCB `className`, `flags`, `unk20`, model slots no Model keyword names; LDB `count`, `use.flags`, `props.kind`/`type`, `coin`; UDB `index`, `kindName`, `unk54`, `unk58`; PGB `unk20`, `ignored`; index/overview/ui outputs | 260/260 |
 
 Converters that write JSON build their files as plain tokens (`_gamedata.Writer`), compiled the
 way the original tools did (`gol_bin.compile_tokens`: i32 and f32 values, `EXT` keywords from
@@ -62,6 +63,13 @@ which replays the original tool's block buffer (`config/jam/bmp_buffer.tsv`); an
 compresses validly whatever that buffer holds. When an edited file shares its data block with
 other entries (the same image in several directories), `ljam.py pack` stores it separately
 and says so; edit every copy to change them all.
+
+The level databases' JSON (`levels`) keeps values as the files write them: ints and floats as
+JSON `1` and `1.0`, the OCB's Yes/No fields as `"Yes"`/`"No"`, keyword values as the reader
+maps them (OCB `kind`, `class`, `unk60`, UDB `kind`; `"0x.. (ignored)"` for one the reader
+drops). To add a field, add its keyword to the record's `order` where it should go; a field
+no keyword of `order` takes, or a keyword whose field is missing, fails the file. Writers:
+`_ldb.write`, `_formats.write_ocb/scb/udb/pgb` (formats: `docs/resources.md`).
 
 A single token file can also be built by hand: `tools/assets/gol_bin.py build X.GDB.txt
 assets/jam/GAMEDATA/.../X.GDB`.

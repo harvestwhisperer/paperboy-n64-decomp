@@ -804,7 +804,14 @@ command keys 0x99, 0xA3, 0xA5.
 Converter: `levels/GAMEDATA/<path>.LDB.json` (header, camera, commands, objects with their
 paths, spheres, data blocks, values, use flags decoded and properties by element type);
 `levels/overview/<level>.txt` (levels and scenes), `levels/ui/<db>.txt` (UI elements with their
-class, links and texts, then the command table).
+class, links and texts, then the command table). The file and each object keep their keywords
+in file order as `order` (keyword names; 4 top-level orders, 101 object orders, one object
+of `UI.LDB` gives its Back link twice), so `_ldb.write` builds the file back from the JSON:
+`order` decides the keywords, the fields their operands (0x3A Placement takes `pos`, `dir`,
+`up`, which 0x37/0x39/0x38 also fill). A masked list's `mask` and `items` (null where masked)
+count, its `count` is derived; so are `use.flags` (from `use.value`), `props.kind`/`type` (the
+first properties keyword decides them) and `coin` (0x52 in `order`). The block markers are the
+usual keywords; any other would be kept as `props.markers`.
 
 ### OCB: object descriptions (109 files)
 
@@ -841,7 +848,12 @@ fields stored without a known use and the Kind, Class and 0x78 values without a 
 keep placeholder names (`Unk52`, `Kind1`, `Class6`, `Unk78_1`, ...).
 
 Converter: `levels/GAMEDATA/<path>.OCB.json`, a description per entry with the resolved model
-names, class (number and name), flags (with the loader's 0x4100/0x200) and the raw fields.
+names, class (number and name), flags (with the loader's 0x4100/0x200) and the raw fields. The
+Yes/No fields keep the value as written (`"upright": "No"`, `"unk80": "Yes"`: unk80 becomes 0),
+and `order` lists the description's keywords in file order (108 different orders), the Yes the
+reader skips after 0x7B included. `write_ocb` builds the file from `order` and the fields: a
+model slot is written only where a Model keyword is in `order` (the rest are filled from the
+name); `className`, `flags` and `unk20` are derived.
 
 ### SCB: routes (29 files)
 
@@ -855,7 +867,9 @@ description and Id number (`ObjectDescDb::findObject`). The house's first key is
 and `RouteMap::readScb` reads it into the map's houses. A house without 0x2E ends with its `}` directly (the reader's test of the token).
 256 houses in 13 files (the town levels and the tutorial); the other levels have none.
 
-Converter: `levels/GAMEDATA/LEVELS/<name>.SCB.json`; the houses are listed in the level overview.
+Converter: `levels/GAMEDATA/LEVELS/<name>.SCB.json` (`unk2F` the player mark; houses with name,
+keys and `pos`), built back by `write_scb` (the layout is fixed); the houses are listed in the
+level overview.
 
 ### UDB: level lists (3 files)
 
@@ -886,7 +900,10 @@ Route settings (`gRoute`): 0x48 Mode1 / 0x49 Mode0 (`Route::mode`), 0x4A..0x4E T
 The three files list the same 29 levels in the same order (Training, AlphaVille, ...,
 Invading Neptune, Empty) with different numbers.
 
-Converter: `levels/GAMEDATA/LEVELS/<file>.UDB.json`, and the level index.
+Converter: `levels/GAMEDATA/LEVELS/<file>.UDB.json`, and the level index. The fields keep the
+reader's names (`unk1C` time limit, `unk2C` house count, `unk58` untimed); the route and each
+level keep their keyword order as `order`. `write_udb` builds the file from them: the route's
+mode keyword follows `mode`; `index`, `kindName`, `unk54` and `unk58` are derived.
 
 ### PGB: ground types (1 file, `LEVELS\GROUND.PGB`)
 
@@ -896,6 +913,9 @@ FXGRASS), 0x2B/0x2A/0x2C floats (`unk4`, `unk8`, `unkC`), 0x2D Reset (`unk20 = 1
 LAVA), 0x2E/0x2F floats (`unk24`, `unk28`). 13 grounds; their ids are the keywords 0x27..0x33 in
 an order of their own (GRASS 0x27 ... EDGE 0x2E, SIDEWALK 0x2F, WOOD 0x30, OIL 0x31, RAMP 0x32,
 LAVA 0x33): the `ground` context of PGB.tsv names them.
+
+Converter: `levels/GAMEDATA/LEVELS/GROUND.PGB.json`, a ground per entry with its keyword `order`;
+`write_pgb` builds the file back (`unk20` and `ignored` derived from `order`).
 
 ### DMB: the demo (1 file, `DEMOS\STBASIC.DMB`)
 

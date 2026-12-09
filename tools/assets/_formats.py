@@ -6,7 +6,7 @@ tools/assets/keywords/<EXT>.tsv. Notes: research/assets/levels.md.
 """
 from __future__ import annotations
 
-from _gamedata import FormatError, Keys, Parser
+from _gamedata import FormatError, Keys, Parser, Writer
 
 OCB_KEYS, UDB_KEYS, DMB_KEYS, EDB_KEYS, HDB_KEYS = (Keys(e) for e in ("OCB", "UDB", "DMB", "EDB", "HDB"))
 YES, NO = 0x76, 0x43
@@ -18,6 +18,91 @@ def _end(p, what):
 
 
 # ------------------------------------------------------------------ OCB
+class KeyNames(Keys):
+    """A format's keyword names both ways, for the writers. `order(ids)` is a record's keywords
+    in file order as the text its JSON keeps (`"order": "Name Model0 Kind ..."`), `parse_order`
+    its reverse; a keyword without a name is `k<hex>`/`x<hex4>` (Keys.name)."""
+
+    def __init__(self, ext):
+        super().__init__(ext)
+        self._inv = {}
+
+    def id(self, name, context=""):
+        for ctx in (context, ""):
+            if ctx not in self._inv:
+                self.name(0, ctx)  # loads the context
+                self._inv[ctx] = {n: v for v, n in self._ctx[ctx].items()}
+            if name in self._inv[ctx]:
+                return self._inv[ctx][name]
+        if isinstance(name, str) and len(name) in (3, 5) and name[0] in "kx":
+            try:
+                return int(name[1:], 16)
+            except ValueError:
+                pass
+        raise FormatError(f"{self.ext}: no keyword named {name!r}")
+
+    def order(self, ids):
+        return " ".join(self.name(k) for k in ids)
+
+    def parse_order(self, text, what):
+        if not isinstance(text, str):
+            raise FormatError(f"{what}: no `order` (its keywords in file order)")
+        return [self.id(w) for w in text.split()]
+
+
+class Fields:
+    """A record's JSON fields as a writer takes them: a missing one is an error, and so is a
+    field of the format's `source` set that no keyword of the record's order took (`done`)."""
+
+    def __init__(self, d, what):
+        self.d, self.what, self.used = d, what, set()
+
+    def __getitem__(self, f):
+        if f not in self.d:
+            raise FormatError(f"{self.what}: a keyword of its order needs the field {f!r}")
+        self.used.add(f)
+        return self.d[f]
+
+    def done(self, source):
+        extra = [f for f in self.d if f in source and f not in self.used]
+        if extra:
+            raise FormatError(f"{self.what}: no keyword in its order for {', '.join(extra)}")
+
+
+def any_value(tok):
+    """A token the reader skips unread, as JSON: its value; a keyword as {"key": id}."""
+    k, v = tok
+    if k == "key" or v is None:
+        return {"key": v} if k == "key" else {"punct": k}
+    return v
+
+
+def write_any(w, v):
+    if isinstance(v, dict) and "key" in v:
+        w.key(v["key"])
+    elif isinstance(v, dict) and "punct" in v:
+        w.punct(v["punct"])
+    elif isinstance(v, str):
+        w.str(v)
+    elif isinstance(v, float):
+        w.float(v)
+    else:
+        w.int(v)
+
+
+def from_map(m, v, what):
+    """The keyword a reader mapped to `v` (m: keyword -> value); `"0x.. (ignored)"` as written."""
+    if isinstance(v, str):
+        try:
+            return int(v.split()[0], 16)
+        except ValueError:
+            pass
+    for k, x in m.items():
+        if x == v and not isinstance(v, bool):
+            return k
+    raise FormatError(f"{what}: no keyword for {v!r}")
+
+
 # ObjectDesc::unk64, the class makeObject (game_object_manager) and buildElements (ui_manager)
 # build; Ocb_Read's 0x2B switch
 OCB_CLASS = {0x2C: 20, 0x51: 9, 0x77: 18, 0x65: 13, 0x6E: 15, 0x42: 4, 0x6A: 14, 0x70: 16,
@@ -33,6 +118,19 @@ OCB_UNK60 = {0x27: 1, 0x67: 6, 0x48: 5, 0x40: 3, 0x7F: 9, 0x31: 2, 0x75: 7, 0x79
 DESC_FLAGS = ((0x1, "followsGround"), (0x2, "notUpright"), (0x400, "hasBbb"), (0x800, "flag800"),
               (0x1000, "house"), (0x2000, "noGroundTilt"), (0x4000, "fewParts"),
               (0x8000, "fullSize"))
+OCB_NAMES = KeyNames("OCB")
+# Ocb_Read's fields by keyword: names[variant][part]; strings; ints; tokens it skips; Yes/No
+# fields (the JSON keeps the value keyword's name: "Yes", "No")
+OCB_MODELS = {0x58: (0, 0), 0x59: (0, 1), 0x68: (1, 0), 0x69: (1, 1), 0x63: (2, 0), 0x64: (2, 1)}
+OCB_STRS = {0x6C: "spawn", 0x5B: "script", 0x5C: "soundBank", 0x44: "comment", 0x3D: "unused3D"}
+OCB_INTS = {0x6B: "spawnCount", 0x52: "unk7C", 0x53: "unk7D", 0x55: "unk70", 0x6D: "unk78",
+            0x2F: "unk74", 0x60: "points", 0x45: "brightness"}
+OCB_ANY = {0x38: "unused38", 0x4E: "unused4E"}
+OCB_YESNO = {0x4D: "unk80", 0x5F: "passThrough", 0x28: "unk88", 0x61: "unk8C",
+             0x37: "followsGround", 0x5A: "upright", 0x50: "fullSize", 0x66: "hasBbb",
+             0x3A: "unk3A", 0x3B: "house", 0x3C: "noGroundTilt"}
+OCB_SOURCE = {*OCB_STRS.values(), *OCB_INTS.values(), *OCB_ANY.values(), *OCB_YESNO.values(),
+              "kind", "unk60", "class"}
 
 
 def desc_flags(v):
@@ -43,10 +141,21 @@ def desc_flags(v):
     return out
 
 
+def _ocb_yesno(k, t, flags):
+    """Ocb_Read's Yes/No cases: flags after keyword k with value t."""
+    if k == 0x5A:
+        return flags | 2 if t == NO else flags & ~2
+    if k == 0x50:
+        return flags & ~0x8000 if t == NO else flags | 0x8000
+    bit = {0x37: 0x1, 0x66: 0x400, 0x3A: 0x800, 0x3B: 0x1000, 0x3C: 0x2000}.get(k, 0)
+    return flags | bit if t == YES else flags
+
+
 def read_ocb(data, load_flags=0x4100):
     """Ocb_Read (src/seg2/ocb_reader.cpp): `0x35 [n] {` descriptions `}`. `load_flags` is what
     the caller ORs into every description (GameSession::create: 0x4100 for the level's or
-    CHARDEFS, 0x200 for the UI's)."""
+    CHARDEFS, 0x200 for the UI's). Each description keeps its keywords in file order (`order`);
+    `models` (filled from the name), `className` and `flags` are what the game makes of them."""
     p = Parser(data)
     p.expect(0x35)
     n = p.begin_array()
@@ -56,7 +165,9 @@ def read_ocb(data, load_flags=0x4100):
         d = {"name": "", "models": [["", ""], ["", ""], ["", ""]]}
         flags = load_flags
         fields = {}
+        order = []
         while (k := p.key()) != 6:
+            order.append(k)
             if k == 0x4B:
                 name = p.read_str()
                 if not d["name"]:  # ObjectDesc::setName: unset model names take it
@@ -64,30 +175,21 @@ def read_ocb(data, load_flags=0x4100):
                     for v in d["models"]:
                         if not v[0]:
                             v[0] = name
-            elif k in (0x58, 0x59, 0x68, 0x69, 0x63, 0x64):
-                v, part = {0x58: (0, 0), 0x59: (0, 1), 0x68: (1, 0), 0x69: (1, 1), 0x63: (2, 0),
-                           0x64: (2, 1)}[k]
+            elif k in OCB_MODELS:
+                v, part = OCB_MODELS[k]
                 d["models"][v][part] = p.read_str()
             elif k == 0x3E:
                 t = p.key()
                 fields["kind"] = OCB_KIND.get(t, f"{t:#x} (ignored)")
-            elif k == 0x6C:
-                fields["spawn"] = p.read_str()
-            elif k == 0x6B:
-                fields["spawnCount"] = p.read_int()
-            elif k == 0x5B:
-                fields["script"] = p.read_str()
-            elif k == 0x5C:
-                fields["soundBank"] = p.read_str()
+            elif k in OCB_STRS:
+                fields[OCB_STRS[k]] = p.read_str()  # 0x44, 0x3D: skipped by the reader
+            elif k in OCB_INTS:
+                fields[OCB_INTS[k]] = p.read_int()
             elif k == 0x78:
                 t = p.key()
                 if t not in OCB_UNK60:
                     raise FormatError(f"OCB 0x78: value {t:#x} (parseError)")
                 fields["unk60"] = OCB_UNK60[t]
-            elif k == 0x52:
-                fields["unk7C"] = p.read_int()
-            elif k == 0x53:
-                fields["unk7D"] = p.read_int()
             elif k == 0x2B:
                 t = p.key()
                 if t not in OCB_CLASS:
@@ -99,56 +201,64 @@ def read_ocb(data, load_flags=0x4100):
                 fields["unk20"] = 1
             elif k == 0x7B:
                 flags &= ~0x4000
-            elif k == 0x4D:
-                if p.key() == YES:
-                    fields["unk80"] = 0
-            elif k in (0x38, 0x4E):
-                fields[f"unused{k:02X}"] = p.next()[1]
-            elif k == 0x44:
-                fields["comment"] = p.read_str()  # skipped by the reader
-            elif k == 0x3D:
-                fields["unused3D"] = p.read_str()
-            elif k == 0x55:
-                fields["unk70"] = p.read_int()
-            elif k == 0x6D:
-                fields["unk78"] = p.read_int()
-            elif k == 0x2F:
-                fields["unk74"] = p.read_int()
-            elif k == 0x5F:
-                if p.key() == YES:
-                    fields["passThrough"] = 1
-            elif k == 0x50:
-                flags = flags & ~0x8000 if p.key() == NO else flags | 0x8000
-            elif k == 0x28:
-                if p.key() == YES:
-                    fields["unk88"] = 1
-            elif k == 0x5A:
-                flags = flags | 2 if p.key() == NO else flags & ~2
-            elif k == 0x37:
-                if p.key() == YES:
-                    flags |= 1
-            elif k == 0x61:
+            elif k in OCB_YESNO:
+                # 0x4D Yes: unk80 = 0; 0x5F Yes: passThrough; 0x28 Yes: unk88 = 1; 0x61: unk8C
                 t = p.key()
-                if t in (YES, NO):
-                    fields["unk8C"] = int(t == YES)
-            elif k == 0x60:
-                fields["points"] = p.read_int()
-            elif k in (0x66, 0x3A, 0x3B, 0x3C):
-                if p.key() == YES:
-                    flags |= {0x66: 0x400, 0x3A: 0x800, 0x3B: 0x1000, 0x3C: 0x2000}[k]
-            elif k == 0x45:
-                fields["brightness"] = p.read_int()
+                fields[OCB_YESNO[k]] = OCB_NAMES.name(t)
+                flags = _ocb_yesno(k, t, flags)
+            elif k in OCB_ANY:
+                fields[OCB_ANY[k]] = any_value(p.next())
             elif k == YES:
-                fields.setdefault("strayYes", 0)
-                fields["strayYes"] += 1  # after 0x7B / 0x7A: the reader skips it
+                pass  # after 0x7B (which takes no operand): the loop skips it
             else:
                 raise FormatError(f"OCB: keyword {k:#x} the reader ignores")
         d.update(fields)
         d["flags"] = {"value": f"{flags:#06x}", "names": desc_flags(flags)}
+        d["order"] = OCB_NAMES.order(order)
         descs.append(d)
     p.expect("}")
     _end(p, "OCB")
     return {"descriptions": descs}
+
+
+def write_ocb(obj):
+    """read_ocb's output back to the file: each description's `order` keywords, each with its
+    field's value (models from `models`); `className`, `flags` and `unk20` are derived."""
+    w = Writer()
+    w.key(0x35)
+    descs = obj["descriptions"]
+    w.begin_array(len(descs))
+    for i, d in enumerate(descs):
+        what = f"description {i} ({d.get('name')})"
+        f = Fields(d, what)
+        w.punct("{")
+        for k in OCB_NAMES.parse_order(d.get("order"), what):
+            w.key(k)
+            if k == 0x4B:
+                w.str(f["name"])
+            elif k in OCB_MODELS:
+                v, part = OCB_MODELS[k]
+                w.str(f["models"][v][part])
+            elif k == 0x3E:
+                w.key(from_map(OCB_KIND, f["kind"], what))
+            elif k in OCB_STRS:
+                w.str(f[OCB_STRS[k]])
+            elif k in OCB_INTS:
+                w.int(f[OCB_INTS[k]])
+            elif k == 0x78:
+                w.key(from_map(OCB_UNK60, f["unk60"], what))
+            elif k == 0x2B:
+                w.key(from_map(OCB_CLASS, f["class"], what))
+            elif k in OCB_YESNO:
+                w.key(OCB_NAMES.id(f[OCB_YESNO[k]]))
+            elif k in OCB_ANY:
+                write_any(w, f[OCB_ANY[k]])
+            elif k not in (0x7A, 0x7B, YES):
+                raise FormatError(f"{what}: keyword {k:#x} the reader ignores")
+        f.done(OCB_SOURCE)
+        w.punct("}")
+    w.punct("}")
+    return w.bytes()
 
 
 # ------------------------------------------------------------------ SCB
@@ -187,9 +297,41 @@ def read_scb(data):
     return out
 
 
+def write_scb(obj):
+    """read_scb's output back to the file (the layout is fixed: no order to keep)."""
+    w = Writer()
+    if "unk2F" in obj:
+        w.key(0x2F)
+        w.vec(obj["unk2F"])
+    w.key(0x27)
+    w.counted(len(obj["houses"]))
+    w.punct("{")
+    for h in obj["houses"]:
+        w.key(0x28)
+        w.key(0x2B)
+        w.counted(len(h["keys"]))
+        w.str(h["name"])
+        w.punct("{")
+        for name, num in h["keys"]:
+            w.str(name)
+            w.int(num)
+        if "pos" in h:
+            w.key(0x2E)
+            w.vec(h["pos"])
+        w.punct("}")
+    w.punct("}")
+    return w.bytes()
+
+
 # ------------------------------------------------------------------ PGB
+PGB_NAMES = KeyNames("PGB")
+PGB_FLOATS = {0x2B: "unk4", 0x2A: "unk8", 0x2C: "unkC", 0x2E: "unk24", 0x2F: "unk28"}
+PGB_SOURCE = {"name", "id", "effect", *PGB_FLOATS.values()}
+
+
 def read_pgb(data):
-    """Pgb_Read (src/seg2/pgb_scb_reader.cpp): gGroundTable's GroundType entries."""
+    """Pgb_Read (src/seg2/pgb_scb_reader.cpp): gGroundTable's GroundType entries, each with its
+    keywords in file order (`order`)."""
     p = Parser(data)
     p.expect(0x27)
     n = p.begin_array()
@@ -197,46 +339,76 @@ def read_pgb(data):
     for _ in range(n):
         p.expect("{")
         g = {}
+        order = []
         while (k := p.key()) != 6:
+            order.append(k)
             if k == 0x28:
                 g["name"] = p.read_str()
                 g["id"] = p.key()  # GroundType::unk0: the keyword's value itself
             elif k == 0x29:
                 g["effect"] = p.read_str()  # name2: an effect of MASTER.EDB
-            elif k == 0x2B:
-                g["unk4"] = p.read_float()
-            elif k == 0x2A:
-                g["unk8"] = p.read_float()
-            elif k == 0x2C:
-                g["unkC"] = p.read_float()
+            elif k in PGB_FLOATS:
+                g[PGB_FLOATS[k]] = p.read_float()
             elif k == 0x2D:
                 g["unk20"] = 1
-            elif k == 0x2E:
-                g["unk24"] = p.read_float()
-            elif k == 0x2F:
-                g["unk28"] = p.read_float()
             else:
                 g.setdefault("ignored", []).append(f"{k:#x}")
+        g["order"] = PGB_NAMES.order(order)
         out.append(g)
     p.expect("}")
     _end(p, "PGB")
     return {"grounds": out}
 
 
+def write_pgb(obj):
+    """read_pgb's output back to the file; `unk20` and `ignored` are derived from `order`."""
+    w = Writer()
+    w.key(0x27)
+    w.begin_array(len(obj["grounds"]))
+    for i, g in enumerate(obj["grounds"]):
+        what = f"ground {i} ({g.get('name')})"
+        f = Fields(g, what)
+        w.punct("{")
+        for k in PGB_NAMES.parse_order(g.get("order"), what):
+            w.key(k)
+            if k == 0x28:
+                w.str(f["name"])
+                w.key(f["id"])
+            elif k == 0x29:
+                w.str(f["effect"])
+            elif k in PGB_FLOATS:
+                w.float(f[PGB_FLOATS[k]])
+        f.done(PGB_SOURCE)
+        w.punct("}")
+    w.punct("}")
+    return w.bytes()
+
+
 # ------------------------------------------------------------------ UDB
 # LevelInfo::unk24, the level's kind (Udb_Read's 0x33 switch)
 UDB_KIND = {0x39: 0, 0x3A: 1, 0x3B: 3, 0x3C: 2, 0x3D: 4, 0x3E: 5, 0x3F: 7, 0x40: 6}
+UDB_NAMES = KeyNames("UDB")
+UDB_STRS = {0x28: "title", 0x29: "name", 0x2A: "track"}
+# 0x2C: 0 when GameSubContext::unk10 is set; 0x31: 1 then
+UDB_INTS = {0x2B: "number", 0x2C: "unlockScore", 0x31: "unk1C", 0x2D: "unk2C",
+            0x32: "startSubscribers", 0x34: "unk28"}
+UDB_COLORS = {0x35: "bgColor1", 0x36: "bgColor2", 0x37: "bgColor3", 0x38: "bgColor4"}
+UDB_SOURCE = {*UDB_STRS.values(), *UDB_INTS.values(), *UDB_COLORS.values(), "kind", "grades",
+              "picks"}
 
 
 def read_udb(data):
     """Udb_Read (src/seg2/udb_reader.cpp): gRoute's settings, the round timings and the levels
-    (LevelInfo, level_table.h)."""
+    (LevelInfo, level_table.h). The route and each level keep their keywords in file order
+    (`order`)."""
     p = Parser(data)
     out = {}
     p.expect(0x47)
     p.expect("{")
     route = {}
+    order = []
     while (k := p.key()) != 6:
+        order.append(k)
         if k == 0x48:
             route["mode"] = 1
         elif k == 0x49:
@@ -245,6 +417,7 @@ def read_udb(data):
             route.setdefault("thresholds", [None] * 5)[k - 0x4A] = p.read_int()
         else:
             raise FormatError(f"UDB route: keyword {k:#x}")
+    route["order"] = UDB_NAMES.order(order)
     out["route"] = route
     p.expect(0x30)
     out["secondsPerSubscriber"] = p.read_int()
@@ -258,33 +431,20 @@ def read_udb(data):
     for i in range(n):
         p.expect("{")
         lv = {"index": i}
+        order = []
         while (k := p.key()) != 6:
-            if k == 0x28:
-                lv["title"] = p.read_str()
-            elif k == 0x29:
-                lv["name"] = p.read_str()
-            elif k == 0x2A:
-                lv["track"] = p.read_str()
-            elif k == 0x2B:
-                lv["number"] = p.read_int()
-            elif k == 0x2C:
-                lv["unlockScore"] = p.read_int()  # 0 when GameSubContext::unk10 is set
-            elif k == 0x31:
-                lv["unk1C"] = p.read_int()  # 1 when GameSubContext::unk10 is set
-            elif k == 0x2D:
-                lv["unk2C"] = p.read_int()
-            elif k == 0x32:
-                lv["startSubscribers"] = p.read_int()
+            order.append(k)
+            if k in UDB_STRS:
+                lv[UDB_STRS[k]] = p.read_str()
+            elif k in UDB_INTS:
+                lv[UDB_INTS[k]] = p.read_int()
             elif k == 0x33:
                 t = p.key()
                 lv["kind"] = UDB_KIND.get(t, f"{t:#x} (ignored)")
                 kname = UDB_KEYS.name(t, "kind")
                 lv["kindName"] = f"Kind{lv['kind']}" if kname.startswith("k") else kname
-            elif k == 0x34:
-                lv["unk28"] = p.read_int()
-            elif k in (0x35, 0x36, 0x37, 0x38):
-                field = {0x35: "bgColor1", 0x36: "bgColor2", 0x37: "bgColor3", 0x38: "bgColor4"}[k]
-                lv[field] = [p.read_int(), p.read_int(), p.read_int()]
+            elif k in UDB_COLORS:
+                lv[UDB_COLORS[k]] = [p.read_int(), p.read_int(), p.read_int()]
             elif k == 0x45:
                 lv["unk54"] = 1
             elif k == 0x44:
@@ -297,11 +457,66 @@ def read_udb(data):
                 p.expect("}")
             else:
                 raise FormatError(f"UDB level: keyword {k:#x}")
+        lv["order"] = UDB_NAMES.order(order)
         levels.append(lv)
     p.expect("}")
     _end(p, "UDB")
     out["levels"] = levels
     return out
+
+
+def write_udb(obj):
+    """read_udb's output back to the file. The route's mode keyword follows `mode` (0x48 for 1,
+    0x49 for 0); a level's `index`, `kindName`, `unk54` and `unk58` are derived."""
+    w = Writer()
+    w.key(0x47)
+    w.punct("{")
+    route = obj["route"]
+    f = Fields(route, "route")
+    for k in UDB_NAMES.parse_order(route.get("order"), "route"):
+        if k in (0x48, 0x49):
+            w.key(0x48 if f["mode"] == 1 else 0x49)
+        elif 0x4A <= k <= 0x4E:
+            w.key(k)
+            w.int(f["thresholds"][k - 0x4A])
+        else:
+            raise FormatError(f"UDB route: keyword {k:#x}")
+    f.done({"mode", "thresholds"})
+    w.punct("}")
+    for k, field in ((0x30, "secondsPerSubscriber"), (0x2F, "perfectTimeBonus"),
+                     (0x2E, "deliveryTimeBonus")):
+        w.key(k)
+        w.int(obj[field])
+    w.key(0x27)
+    w.begin_array(len(obj["levels"]))
+    for i, lv in enumerate(obj["levels"]):
+        what = f"level {i} ({lv.get('name')})"
+        f = Fields(lv, what)
+        w.punct("{")
+        for k in UDB_NAMES.parse_order(lv.get("order"), what):
+            w.key(k)
+            if k in UDB_STRS:
+                w.str(f[UDB_STRS[k]])
+            elif k in UDB_INTS:
+                w.int(f[UDB_INTS[k]])
+            elif k == 0x33:
+                w.key(from_map(UDB_KIND, f["kind"], what))
+            elif k in UDB_COLORS:
+                for v in f[UDB_COLORS[k]]:
+                    w.int(v)
+            elif k in (0x41, 0x42, 0x43):
+                w.int(f["grades"][k - 0x41])
+            elif k == 0x46:
+                w.begin_array(len(f["picks"]))
+                for v in f["picks"]:
+                    w.int(v)
+                w.punct("}")
+            elif k not in (0x44, 0x45):
+                raise FormatError(f"{what}: keyword {k:#x}")
+        f.done(UDB_SOURCE)
+        w.punct("}")
+    w.punct("}")
+    return w.bytes()
 
 
 # ------------------------------------------------------------------ DMB

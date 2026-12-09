@@ -15,6 +15,13 @@ loader builds its objects (tools/assets/_formats.py cites each reader). Then:
 
 OBB scripts and models are only named here (their kinds convert them). Formats:
 research/assets/levels.md.
+
+Rebuild (`tools/assets/rebuild.py levels`): an edited JSON is written back by the writer next to
+its reader (`_ldb.write`, `_formats.write_ocb/scb/udb/pgb`). A record's `order` (its keywords
+in file order, by keyword name, repeats included) says what is written and in which order;
+each keyword takes its operand from its field. Derived fields (OCB `models` slots no keyword
+names, `className`, `flags`; LDB `use.flags`, `props.kind/type`, `count`; UDB `index`,
+`kindName`) are ignored. All 260 files round-trip.
 """
 from __future__ import annotations
 
@@ -26,6 +33,7 @@ from pathlib import Path
 import _formats
 import _ldb
 import jamfs
+from _gamedata import same_json
 from extract import Result
 
 KIND = "levels"
@@ -56,20 +64,27 @@ UI_OCB_LOADERS = {  # GameSession::create, by game state
     "MEMCARD.OCB": "GameSession::create (state 7)", "UIDEFS.OCB": "GameSession::create (other states)",
 }
 
+EXTS = ("LDB", "OCB", "SCB", "UDB", "PGB")
 READERS = {"LDB": _ldb.read, "SCB": _formats.read_scb, "UDB": _formats.read_udb,
            "PGB": _formats.read_pgb}
+WRITERS = {"LDB": _ldb.write, "OCB": _formats.write_ocb, "SCB": _formats.write_scb,
+           "UDB": _formats.write_udb, "PGB": _formats.write_pgb}
+
+
+def _read(path):
+    """A file's JSON form. An OCB's flags include its loader's (0x200 for the UI's)."""
+    ext = jamfs.ext(path)
+    if ext == "OCB":
+        return _formats.read_ocb(jamfs.read(path), 0x200 if "/UI/" in path else 0x4100)
+    return READERS[ext](jamfs.read(path))
 
 
 def _read_all(out, r):
     files = {}
-    for ext in ("LDB", "OCB", "SCB", "UDB", "PGB"):
+    for ext in EXTS:
         for path in jamfs.by_ext(ext):
             try:
-                if ext == "OCB":
-                    flags = 0x200 if "/UI/" in path else 0x4100
-                    d = _formats.read_ocb(jamfs.read(path), flags)
-                else:
-                    d = READERS[ext](jamfs.read(path))
+                d = _read(path)
             except Exception as e:  # noqa: BLE001 - every failure is reported
                 r.problems.append(f"{path}: {type(e).__name__}: {e}")
                 continue
@@ -350,3 +365,26 @@ def extract(out: Path) -> Result:
     r.summary = (f"{len(files)} files as JSON, {len(index)} levels, {len(scenes)} headline scenes, "
                  f"{len(index) + len(scenes)} overviews")
     return r
+
+
+def rebuild(src: Path, every: bool) -> tuple:
+    """LDB/OCB/SCB/UDB/PGB files from `src/GAMEDATA/.../<file>.json`: those whose JSON differs
+    from a fresh conversion of the archive's file (every=True: all). Each record's `order`
+    gives its keywords, its fields their values; derived fields are ignored (docs/assets.md)."""
+    r = Result()
+    files = {}
+    n = 0
+    for ext in EXTS:
+        for path in jamfs.by_ext(ext):
+            n += 1
+            f = src / f"{path}.json"
+            if not f.exists():
+                continue
+            try:
+                if not every and same_json(f, _read(path)):
+                    continue
+                files[path] = WRITERS[ext](json.loads(f.read_text()))
+            except Exception as e:  # noqa: BLE001 - every failure is reported
+                r.problems.append(f"{path}: {type(e).__name__}: {e}")
+    r.summary = f"{n} level files"
+    return r, files
