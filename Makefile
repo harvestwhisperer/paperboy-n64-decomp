@@ -4,6 +4,7 @@
 #   make         [VERSION=...]             build and verify against the original ROM
 #   make all-versions                      split + build + verify every version
 #   make progress [VERSION=...]           matched/asm/library share of the code (verified build)
+#   make assets                            convert the archive's files to assets/extract/ (docs/assets.md)
 #   make lint / clean / distclean
 #
 # One codebase builds every version; VERSION selects config/<ver>/ and the -DVERSION_* macro.
@@ -34,6 +35,9 @@ ASM_DIR   := asm/$(VERSION)
 ASSET_DIR := assets/$(VERSION)
 CONFIG    := config/$(VERSION)
 SPLAT_YAML:= $(CONFIG)/splat.$(VERSION).yaml
+JAM_DIR   := assets/jam
+JAM_LAYOUT:= config/jam/layout.tsv
+JAM_FILES  = $(shell find $(JAM_DIR) -type f 2>/dev/null)
 
 ROM := $(BUILD_DIR)/$(BASENAME).z64
 ELF := $(BUILD_DIR)/$(BASENAME).elf
@@ -79,7 +83,7 @@ C_ASFLAGS := -EB -march=vr4300 -mtune=vr4300 -G0 --no-pad-sections -I. -Iinclude
 # Every object the splat-generated linker script links (asm, bins in any subdirectory).
 O_FILES := $(sort $(shell grep -oE '$(BUILD_DIR)/[^ ()]+\.o' $(LD_SCRIPT) 2>/dev/null))
 
-.PHONY: all split verify progress clean distclean all-versions atlas lint check-nm print-cpp print-cxxcpp print-cflags print-c-asflags
+.PHONY: all assets split verify progress clean distclean all-versions atlas lint check-nm print-cpp print-cxxcpp print-cflags print-c-asflags
 .DEFAULT_GOAL := all
 
 all: verify
@@ -90,6 +94,7 @@ split:
 	@mkdir -p research/splat
 	$(SPLAT) split $(SPLAT_YAML) 2>&1 | tee research/splat/$(VERSION).log | grep -iE 'error|warn' || true
 	@test -f $(LD_SCRIPT)
+	$(PYTHON) tools/assets/ljam.py extract $(ASSET_DIR)/jam.bin $(JAM_DIR)
 
 $(LD_SCRIPT):
 	@echo "Missing $(LD_SCRIPT); run 'make split VERSION=$(VERSION)' first" && false
@@ -130,6 +135,15 @@ $(BUILD_DIR)/%.o: %.s
 	@mkdir -p $(dir $@)
 	$(AS) $(ASFLAGS) -o $@ $<
 
+# The LJAM archive is rebuilt from its files (assets/jam/, the same in every version) and
+# config/jam/layout.tsv; tools/assets/ljam.py, docs/formats/ljam.md.
+$(BUILD_DIR)/game.jam: $(JAM_LAYOUT) tools/assets/ljam.py $(JAM_FILES)
+	@mkdir -p $(dir $@)
+	$(PYTHON) tools/assets/ljam.py pack $(JAM_DIR) $@ --layout $(JAM_LAYOUT)
+$(BUILD_DIR)/$(ASSET_DIR)/jam.o: $(BUILD_DIR)/game.jam
+	@mkdir -p $(dir $@)
+	$(OBJCOPY) -I binary -O elf32-tradbigmips -B mips $< $@
+
 $(BUILD_DIR)/%.o: %.bin
 	@mkdir -p $(dir $@)
 	$(OBJCOPY) -I binary -O elf32-tradbigmips -B mips $< $@
@@ -147,6 +161,9 @@ all-versions:
 	@set -e; for v in $(VERSIONS); do $(MAKE) --no-print-directory split VERSION=$$v; $(MAKE) --no-print-directory VERSION=$$v; done
 
 # the C/C++ pipeline of this VERSION, for tools (tools/compare_func.py)
+assets:
+	$(PYTHON) tools/assets/extract.py all
+
 print-cpp:
 	@echo $(CPP) $(C_CPPFLAGS)
 print-cxxcpp:
