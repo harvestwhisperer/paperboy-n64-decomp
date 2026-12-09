@@ -769,3 +769,21 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   through a local is scheduled into the call's delay slot (`advance__5Moviel`).
 - `a < n && b <= c` with the second test materialised (`sltu; xori 1; beqz`) is a `static inline`
   helper returning `b <= c` (`startStopEvents__5MovieUlUl`).
+- A jump table whose entries all lead to one body is a `switch` with each case written out with
+  its own copy of the body (cross-jumped after the table is built); `case 1: case 2: ...` sharing
+  one body folds into a range test (`Ldb_ReadPropsName`, `Ldb_ReadPropsColor`, `Ldb_ReadPropsHidden`).
+- Stores to a local vector nothing reads (`axis = (0, 0, 1)` after a call) are in the source and
+  set the frame: the ROM keeps them (`drawMap__8RouteMap`).
+- A small stack struct initialised through a register (`addiu $v0, $sp, 0x10; sw $zero, 8($v0)`)
+  comes from a `static inline` initialiser taking its address (`initMask(&bits, &mask)`,
+  `Ldb_ReadSpheres`); the same helper inlined one level deeper (an inline helper calling it) loses
+  the register form: write the body in the function (`Ldb_ReadItems`).
+- An inner read loop the ROM keeps top-tested (`j` back) with the store after the call is
+  `while (j < n) { u8 v = read(); data[j++] = v; }` (`Ldb_ReadDataBlocks`).
+- String literals of `static inline` helpers come out in the order the helpers are defined: the
+  helper with the ROM's first string goes first (`placeHers` before `readScbHeader`, route_map's
+  "HVhers3", "GameData", "LEVELS\%s.scb" before `loadHouses__8RouteMap`).
+- `#pragma implementation "x.h"` for a header whose class has only an implicit destructor emits the
+  vtable and `_._<class>` at the end of the TU as the ROM has them (`_._9ObbParser`, with a
+  `pad/` piece after the vtable); `gen_c --check` does not count the implicit destructor as defined
+  while the TU still has stubs, so it stays parked.
