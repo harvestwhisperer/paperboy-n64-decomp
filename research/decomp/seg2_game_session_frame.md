@@ -15,8 +15,8 @@
 ## Functions (ROM order)
 | Function | What | Status | Proposed name |
 |---|---|---|---|
-| `func_800BD7E0` | `vfunc13`: pause menu | asm (needs the UI hub, gUiManager/gRouteMap/gGameSettings fields) | |
-| `update__11GameSession` | `vfunc14`: the frame | asm (same) | |
+| `func_800BD7E0` | `vfunc13` (`GameSession::runFrame`): the session loop until `GameSubContext::unk100` or `unk4` ends it: input events (0 quit, 8 stop, 2 toggles the pause menu "PARG", its options "PAGA" arrows / "PAGM" map from `RouteMap::unk60`/`unk64`), the level title screen (`unk5F4`, closed by A/Start or after 5000 ms), vfunc14, the track's drawing; then `waitIdle` | NON_MATCHING tier 3: 14 instructions longer | `GameSession::runFrame` (tentative: the session loop) |
+| `update__11GameSession` | `vfunc14`: the frame: dt (rush x2, waking /2, at most 100 ms, 40 ms in demos), the child state, the UI's command (level pick, difficulty, Controller Pak results, pause menu, title screen "SPNP", "Map: On/Off", "Arrows: On/Off", results "SBTY", music test), then the subsystems; the round ends when the clock stops ("TITLES" cinema after a demo) | NON_MATCHING tier 3: 14 instructions longer | |
 | `startLevel__11GameSession` | start the current level (state 6 cinema for a kind-7 level, else state 5 with a random music track 0x26..0x30) | NON_MATCHING tier 2 | |
 | `func_800BE8D8` | GameSubContext::unk100 = 1 | matching | |
 | `run__11GameSession` | `vfunc18`: vfunc13 | matching | |
@@ -24,5 +24,9 @@
 | `GameSession_Get` | the instance `gGameSession` | matching | |
 
 ## Open questions
+- `GameSessionBase::pad4` is an `s32` (the loop's running flag, cleared by events 0 and 8);
+  `GameSubContext::pad15C` is the picked level's flag count (`countLevelFlags`); `RouteMap::pad64` the
+  pause menu's map flag ("Map: On").
+- `gSelectedLevel` is read as a byte (`lbu` of its low byte) by `countLevelFlags`/`isLevelOpen`.
 - `D_800B1930` (us) is the tail of `jtbl_800B1780` (a stub after update__11GameSession); once that
   function is C the label goes (delete the row).
