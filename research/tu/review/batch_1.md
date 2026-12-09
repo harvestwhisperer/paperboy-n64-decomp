@@ -353,7 +353,7 @@ How to read the evidence:
     8002014C, 800201C4 and 800202B8.
 - **Spurious `ro:order` from cross-TU constant references.** The scan counts these as the TU's own
   rodata.
-  - game_component: _GLOBAL_.I.gN64Platform and __6N64App reference _vt.11N64Platform, a vtable in n64_platform's rodata. That
+  - game_component: _GLOBAL_.I.src_main_n64_app.cpp and __6N64App reference _vt.11N64Platform, a vtable in n64_platform's rodata. That
     makes D150, D200, D270 and D2C0 `ro-no ro:order`.
   - Without _vt.11N64Platform, a cut at **Str_ParseFixed** would be `open+`: the left side uses D_80000B70,
     _vt.6N64App and _vt.11GolPlatform; the right uses the 0x10-aligned D_80000CE0 "." and gEmptyName "".
@@ -394,7 +394,7 @@ How to read the evidence:
 ```
 src/main/pak_note_name	Game_InitHeaps	likely	800073E0/8000752C are font-code<->ASCII converters used only by pak_file_system; rest is the main app object (sections silent)
 src/main/game_close_archives	_._15GameSessionBase	likely	open+: free GAMEDATA/list function 800081A0 vs small class with vtable _vt.15GameSessionBase; disjoint callers
-src/main/game_component	_GLOBAL_.I.gN64Platform	proven	rodata junk at 0x80000B68 (us "ere open", pal CRLF) ends base-class rodata; inline copy CB14 closes object 1; ctor/dtor + derived class follow
+src/main/game_component	_GLOBAL_.I.src_main_n64_app.cpp	proven	rodata junk at 0x80000B68 (us "ere open", pal CRLF) ends base-class rodata; inline copy CB14 closes object 1; ctor/dtor + derived class follow
 src/main/gol_common_draw_state	read__16CmbModelPartDataP13GolFileParser	proven	open+: list class with vtable _vt.18GolCommonDrawState vs 0x34-byte .adb element struct; disjoint callers, no cross calls
 src/main/gol_animated_entity	load__21CmbModelPartTrackDataPCcl	proven	rodata junk at 0x800018F8 (us 80009F20x2, pal "ocated;\r"); .adb loader object (vtable _vt.18GolTrackTextParser, gTrackDataHeap, copy 80020F18)
 src/main/gol_material	read__21GolModelMaterialTableP15GolRenderDeviceP13GolFileParser	proven	open+: Material class (vtable _vt.11GolMaterial) vs .gdb material-library loader (vtable _vt.21GolMaterialTextParser); disjoint calls

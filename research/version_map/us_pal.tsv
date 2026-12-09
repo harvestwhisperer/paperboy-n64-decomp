@@ -196,8 +196,8 @@ main	8000CAF0	func_8000CAF0	8000CB00	func_8000CAF0	same	1.000	3	3	asm/us/nonmatc
 main	8000CAFC	isDisplayOpen__6GolApp	8000CB0C	isDisplayOpen__6GolApp	same	1.000	3	3	asm/us/nonmatchings/src/main/gol_app/isDisplayOpen__6GolApp.s
 main	8000CB08	isOpen__6GolApp	8000CB18	isOpen__6GolApp	same	1.000	3	3	asm/us/nonmatchings/src/main/gol_app/isOpen__6GolApp.s
 main	8000CB14	func_8000CB14	8000CB24	func_8000CB14	same	1.000	7	7	asm/us/nonmatchings/src/main/gol_app/func_8000CB14.s
-main	8000CB30	_GLOBAL_.I.gN64Platform	8000CB40	_GLOBAL_.I.gN64Platform	same	1.000	12	12	asm/us/nonmatchings/src/main/n64_app/_GLOBAL_.I.gN64Platform.s
-main	8000CB60	_GLOBAL_.D.gN64Platform	8000CB70	_GLOBAL_.D.gN64Platform	same	1.000	15	15	asm/us/nonmatchings/src/main/n64_app/_GLOBAL_.D.gN64Platform.s
+main	8000CB30	_GLOBAL_.I.src_main_n64_app.cpp	8000CB40	_GLOBAL_.I.src_main_n64_app.cpp	same	1.000	12	12	asm/us/nonmatchings/src/main/n64_app/_GLOBAL_.I.gN64Platform.s
+main	8000CB60	_GLOBAL_.D.src_main_n64_app.cpp	8000CB70	_GLOBAL_.D.src_main_n64_app.cpp	same	1.000	15	15	asm/us/nonmatchings/src/main/n64_app/_GLOBAL_.D.gN64Platform.s
 main	8000CB9C	getVideoFlags__6N64Appl	8000CBAC	getVideoFlags__6N64Appl	same	1.000	18	18	asm/us/nonmatchings/src/main/n64_app/getVideoFlags__12Unk_80000B78l.s
 main	8000CBE4	getControllerSystem__6N64App	8000CBF4	getControllerSystem__6N64App	same	1.000	3	3	asm/us/nonmatchings/src/main/n64_app/getControllerSystem__12Unk_80000B78.s
 main	8000CBF0	updateFrame__6N64App	8000CC00	updateFrame__6N64App	same	1.000	46	46	asm/us/nonmatchings/src/main/n64_app/updateFrame__12Unk_80000B78.s

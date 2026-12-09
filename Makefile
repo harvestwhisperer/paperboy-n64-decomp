@@ -61,6 +61,10 @@ SN_DIR  := tools/sn
 CC1     := wibo $(SN_DIR)/gcc-2.8.1-sn/cc1n64.exe
 CC1PL   := wibo $(SN_DIR)/gcc-2.8.1-sn/cc1pln64.exe
 CFLAGS  := -quiet -G0 -O2
+# TUs the original built with -O3 (2.8.1: -O2 plus -finline-functions: small functions are
+# deferred to the end of the TU in reverse order, after the static constructor pair)
+O3_SRCS := src/main/n64_app.cpp
+cflags_for = $(if $(filter $(1),$(O3_SRCS)),$(subst -O2,-O3,$(CFLAGS)),$(CFLAGS))
 ASN64   := $(PYTHON) tools/modern-asn64/modern-asn64.py
 CPPFLAGS := -nostdinc -undef -D__GNUC__=2 -D__OPTIMIZE__ -Dmips -D__mips__ -D__mips \
             -D_MIPS_SZINT=32 -D_MIPS_SZLONG=32 -D_MIPSEB -D__CHAR_UNSIGNED__ \
@@ -102,7 +106,7 @@ $(BUILD_DIR)/lib/n_audio/src/%.o: C_CPPFLAGS += -Ilib/n_audio/src -Iultralib/inc
 $(BUILD_DIR)/%.o: %.c $$(wildcard $(ASM_DIR)/nonmatchings/$$*/*.s)
 	@mkdir -p $(dir $@)
 	$(CPP) $(C_CPPFLAGS) -MMD -MP -MT $@ -MF $(@:.o=.d) -o $(@:.o=.i) $<
-	$(CC1) $(CFLAGS) $(@:.o=.i) -o $(@:.o=.cc.s)
+	$(CC1) $(call cflags_for,$<) $(@:.o=.i) -o $(@:.o=.cc.s)
 	$(ASN64) $(AS) $(@:.o=.cc.s) $(C_ASFLAGS) -o $@
 
 # cc1pln64 accepts a call to an undeclared function (an implicit `int f(...)`) with a warning:
@@ -110,7 +114,7 @@ $(BUILD_DIR)/%.o: %.c $$(wildcard $(ASM_DIR)/nonmatchings/$$*/*.s)
 $(BUILD_DIR)/%.o: %.cpp $$(wildcard $(ASM_DIR)/nonmatchings/$$*/*.s)
 	@mkdir -p $(dir $@)
 	$(CPP) $(CXX_CPPFLAGS) -MMD -MP -MT $@ -MF $(@:.o=.d) -o $(@:.o=.ii) $<
-	$(CC1PL) $(CFLAGS) $(@:.o=.ii) -o $(@:.o=.cc.s) 2> $(@:.o=.err); s=$$?; cat $(@:.o=.err) >&2; \
+	$(CC1PL) $(call cflags_for,$<) $(@:.o=.ii) -o $(@:.o=.cc.s) 2> $(@:.o=.err); s=$$?; cat $(@:.o=.err) >&2; \
 	    if grep -q "implicit declaration" $(@:.o=.err); then echo "$<: call to an undeclared function" >&2; exit 1; fi; exit $$s
 	$(ASN64) $(AS) $(@:.o=.cc.s) $(C_ASFLAGS) -o $@
 
@@ -149,6 +153,8 @@ print-cxxcpp:
 	@echo $(CPP) $(CXX_CPPFLAGS)
 print-cflags:
 	@echo $(CFLAGS)
+print-o3-srcs:
+	@echo $(O3_SRCS)
 print-c-asflags:
 	@echo $(C_ASFLAGS)
 
@@ -161,8 +167,9 @@ progress:
 check-nm:
 	@set -e; n=0; for f in $$(grep -rlE '^#if(def[[:space:]]+|[[:space:]]+defined[[:space:]]*\(?)NON_MATCHING' src lib --include='*.c' --include='*.cpp'); do \
 	    case $$f in *.cpp) pp="$(CXX_CPPFLAGS)"; cc="$(CC1PL)";; *) pp="$(C_CPPFLAGS)"; cc="$(CC1)";; esac; \
+	    case " $(O3_SRCS) " in *" $$f "*) fl="$(subst -O2,-O3,$(CFLAGS))";; *) fl="$(CFLAGS)";; esac; \
 	    o=build/$(VERSION)-nm/$${f%.*}; mkdir -p $$(dirname $$o); \
-	    $(CPP) $$pp -DNON_MATCHING -o $$o.i $$f; $$cc $(CFLAGS) $$o.i -o $$o.s 2> $$o.err || { cat $$o.err; exit 1; }; \
+	    $(CPP) $$pp -DNON_MATCHING -o $$o.i $$f; $$cc $$fl $$o.i -o $$o.s 2> $$o.err || { cat $$o.err; exit 1; }; \
 	    if grep -q "implicit declaration" $$o.err; then grep "implicit declaration" $$o.err; echo "$$f: call to an undeclared function"; exit 1; fi; \
 	    $(ASN64) $(AS) $$o.s $(C_ASFLAGS) -o $$o.o; n=$$((n+1)); \
 	done; echo "check-nm: $$n file(s) with NON_MATCHING drafts compile and assemble ($(VERSION))"

@@ -954,8 +954,8 @@ func_8000CAF0,func,,8000CAF0,8000CB00,,src/main/gol_app,,auto,
 isDisplayOpen__6GolApp,func,,8000CAFC,8000CB0C,,src/main/gol_app,,tentative,
 isOpen__6GolApp,func,,8000CB08,8000CB18,,src/main/gol_app,,tentative,
 func_8000CB14,func,,8000CB14,8000CB24,,src/main/gol_app,static,auto,local copy of Unk_80000AE0's inline destructor (_._12Unk_80000AE0)
-_GLOBAL_.I.gN64Platform,func,,8000CB30,8000CB40,,src/main/n64_app,,tentative,
-_GLOBAL_.D.gN64Platform,func,,8000CB60,8000CB70,,src/main/n64_app,,tentative,
+_GLOBAL_.I.src_main_n64_app.cpp,func,,8000CB30,8000CB40,,src/main/n64_app,,tentative,
+_GLOBAL_.D.src_main_n64_app.cpp,func,,8000CB60,8000CB70,,src/main/n64_app,,tentative,
 getVideoFlags__6N64Appl,func,,8000CB9C,8000CBAC,,src/main/n64_app,,tentative,
 getControllerSystem__6N64App,func,,8000CBE4,8000CBF4,,src/main/n64_app,,tentative,
 updateFrame__6N64App,func,,8000CBF0,8000CC00,,src/main/n64_app,,tentative,
@@ -3642,6 +3642,7 @@ nnsc_perf_inptr,bss,,80079350,80079400,,src/main/nnsched,static,named,the frame 
 D_80079354,bss,,80079354,80079404,,pad/main_80079354,,auto,linker padding after tu_7660's .bss
 gErrorText,bss,,80079360,80079410,,src/main/game_main,,tentative,
 gN64Platform,bss,,80079460,80079510,,src/main/n64_app,,tentative,
+D_800864A8,bss,,800864A8,80086558,,pad/main_800864A8,,auto,linker padding after n64_app's .bss
 sArgBuffer,bss,,800864B0,80086560,,src/main/boot,static,tentative,
 sArgc,bss,,800865B0,80086660,,src/main/boot,static,tentative,
 sArgv,bss,,800865C0,80086670,,src/main/boot,static,tentative,

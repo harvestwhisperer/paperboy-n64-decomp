@@ -9,7 +9,7 @@
   `osGetTime` delta / 46875 = ticks, capped by `unk94`).
 - Data owned: `.rodata` `""` (literal, `D_80000B70`), `_vt.6N64App`, the compiler's local
   copy of `_vt.11GolPlatform` (static); `.bss` `gN64Platform` (a static object built by
-  `_GLOBAL_.I.gN64Platform`: an `N64Platform` vptr then an `N64DrawState` at +8).
+  `_GLOBAL_.I.src_main_n64_app.cpp`: an `N64Platform` vptr then an `N64DrawState` at +8).
 - Types: `N64App`, `GolPlatform` (destructor now inline in the class, which makes the
   local vtable/destructor copies) in `include/types/app.h`.
 - Versions: identical.
@@ -17,8 +17,8 @@
 ## Functions (ROM order)
 | Function | What | Status |
 |---|---|---|
-| `_GLOBAL_.I.gN64Platform` | builds the static `gN64Platform` (global constructor) | NON_MATCHING tier 1 (order only; see below) |
-| `_GLOBAL_.D.gN64Platform` | destroys it (global destructor) | NON_MATCHING tier 1 (order only) |
+| `_GLOBAL_.I.src_main_n64_app.cpp` | builds the static `gN64Platform` (global constructor) | NON_MATCHING tier 1 (order only; see below) |
+| `_GLOBAL_.D.src_main_n64_app.cpp` | destroys it (global destructor) | NON_MATCHING tier 1 (order only) |
 | `getVideoFlags__6N64Appl` | `vfunc14`: display flags | matching |
 | `getControllerSystem__6N64App` | `vfunc13`: the controller system | matching |
 | `updateFrame__6N64App` | `vfunc12`: frame timing, controller poll | matching |
@@ -60,5 +60,8 @@
   `stopControllers`, `createDrawState`, `releaseDrawState`, `openRomArchive`, `openDisplay`,
   `vfunc11`, `updateFrame`, `getControllerSystem`, `getVideoFlags` (near declaration order), the
   whole TU comes out in the ROM's order and all 18 functions match, the static pair included.
-  Needs a per-file `-O3` in the Makefile (reported); until then the global is defined under
-  `NON_MATCHING` (tier 1). The compiler names the pair after the first global definition.
+  Done in the pass 8 merge: the Makefile's `O3_SRCS` builds this file `-O3`, the source is in
+  the reverse of the ROM's order, and the TU matches whole. The global is `static` (a plain
+  global goes to `.data`), so the compiler names the pair after the source file
+  (`_GLOBAL_.I.src_main_n64_app.cpp`); the object's `.bss` ends 8 bytes before boot's
+  (`pad/main_800864A8`).

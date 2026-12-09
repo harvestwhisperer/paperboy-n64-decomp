@@ -208,7 +208,7 @@ def main() -> int:
     ap.add_argument("-t", "--toolchain", default="sn281", choices=[*SN_KITS, "kmc", "egcs"])
     ap.add_argument("--as", dest="asm", default="modern", choices=["asn64", "modern"],
                     help="SN assembler path (ignored for kmc/egcs)")
-    ap.add_argument("-O", "--opt", default=None, help="optimization/codegen flags (default -O2)")
+    ap.add_argument("-O", "--opt", default=None, help="optimization/codegen flags (default -O2; -O3 for the Makefile's O3_SRCS)")
     ap.add_argument("-D", dest="defines", action="append", default=[], metavar="NAME",
                     help="extra preprocessor define, e.g. -D NON_MATCHING")
     ap.add_argument("--show", action="store_true", help="print side-by-side even on match")
@@ -222,7 +222,9 @@ def main() -> int:
         sys.exit(f"{elf} missing; run `make VERSION={a.version}` first")
     rom_syms = nm_sizes(elf)
     rom = (ROOT / BASEROMS[a.version]).read_bytes()
-    opt = (a.opt or DEFAULT_OPT).split()
+    # the Makefile's per-file -O3 list (O3_SRCS)
+    o3 = make_var("print-o3-srcs", a.version)
+    opt = (a.opt or ("-O3" if str(a.c_file.resolve().relative_to(ROOT)) in o3 else DEFAULT_OPT)).split()
 
     (ROOT / "build/compare").mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix="cmpfn_", dir=ROOT / "build/compare"))

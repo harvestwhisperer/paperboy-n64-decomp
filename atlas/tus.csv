@@ -1021,3 +1021,4 @@ pad/seg3_8012CA38,pad,,,split,linker padding after tu_108B60's .rodata
 pad/seg3_8012CB24,pad,,,split,linker padding after tu_10A650's .rodata
 pad/seg2_800BA888,pad,,,split,linker padding after player's .rodata
 pad/seg2_800B40D8,pad,,,split,linker padding after obb_loader's .rodata
+pad/main_800864A8,pad,,,split,linker padding after n64_app's .bss

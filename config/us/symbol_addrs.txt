@@ -128,8 +128,8 @@ func_8000CAF0 = 0x8000CAF0; // type:func
 isDisplayOpen__6GolApp = 0x8000CAFC; // type:func
 isOpen__6GolApp = 0x8000CB08; // type:func
 func_8000CB14 = 0x8000CB14; // type:func
-_GLOBAL_.I.gN64Platform = 0x8000CB30; // type:func
-_GLOBAL_.D.gN64Platform = 0x8000CB60; // type:func
+_GLOBAL_.I.src_main_n64_app.cpp = 0x8000CB30; // type:func
+_GLOBAL_.D.src_main_n64_app.cpp = 0x8000CB60; // type:func
 getVideoFlags__6N64Appl = 0x8000CB9C; // type:func
 getControllerSystem__6N64App = 0x8000CBE4; // type:func
 updateFrame__6N64App = 0x8000CBF0; // type:func
@@ -9700,11 +9700,12 @@ __osPfsPifRam = 0x800B15B0; // size:0x40
 __osPfsInodeCache = 0x800B15F0; // size:0x100
 __osFinalrom = 0x800B16F0; // size:0x4
 
-// ---- .bss: static or common not known yet (40) ----
+// ---- .bss: static or common not known yet (41) ----
 D_80078EE4 = 0x80078EE4;
 D_80079354 = 0x80079354;
 gErrorText = 0x80079360;
 gN64Platform = 0x80079460;
+D_800864A8 = 0x800864A8;
 D_8008CA38 = 0x8008CA38;
 gFontTexture = 0x8008CA40;
 gRspDramStack = 0x8008CB10;

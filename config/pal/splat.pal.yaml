@@ -851,7 +851,8 @@ segments:
       - { start: 0x79B90, type: .bss, vram: 0x80078FA0, name: src/main/nnsched }
       - { start: 0x79B90, type: bss, vram: 0x80079404, name: pad/main_80079354 }
       - { start: 0x79B90, type: bss, vram: 0x80079410, name: src/main/game_main }
-      - { start: 0x79B90, type: bss, vram: 0x80079510, name: src/main/n64_app }
+      - { start: 0x79B90, type: .bss, vram: 0x80079510, name: src/main/n64_app }
+      - { start: 0x79B90, type: bss, vram: 0x80086558, name: pad/main_800864A8 }
       - { start: 0x79B90, type: .bss, vram: 0x80086560, name: src/main/boot }
       - { start: 0x79B90, type: bss, vram: 0x8008CAE8, name: pad/main_8008CA38 }
       - { start: 0x79B90, type: bss, vram: 0x8008CAF0, name: src/main/gol_font_base }

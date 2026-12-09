@@ -10416,3 +10416,5 @@ date,old,new,reason
 2026-12-09,initValues,initValues__17GameObjectManagerP10GameObjectUlP14ObjectBehavior,a GameObjectManager method (pass 8 O)
 2026-12-09,initGroupDefs,initGroupDefs__17GameObjectManagerP10GameObjectUlP14ObjectBehavior,a GameObjectManager method (pass 8 O)
 2026-12-09,matchesGameMode,matchesDifficulty__17GameObjectManagerP10GameObject,tests GameSettings::difficulty against the object's unkCC bits 0x100/0x200/0x400 (pass 8 O)
+2026-12-09,_GLOBAL_.I.gN64Platform,_GLOBAL_.I.src_main_n64_app.cpp,the compiler's name: a -O3 TU whose first definition is static is named after its source file (pass 8)
+2026-12-09,_GLOBAL_.D.gN64Platform,_GLOBAL_.D.src_main_n64_app.cpp,the compiler's name: a -O3 TU whose first definition is static is named after its source file (pass 8)

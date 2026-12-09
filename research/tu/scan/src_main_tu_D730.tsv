@@ -1,6 +1,6 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8000CB30	_GLOBAL_.I.gN64Platform	48					0	0		start
-8000CB60	_GLOBAL_.D.gN64Platform	60	1	1	-	-	1	0		open
+8000CB30	_GLOBAL_.I.src_main_n64_app.cpp	48					0	0		start
+8000CB60	_GLOBAL_.D.src_main_n64_app.cpp	60	1	1	-	-	1	0		open
 8000CB9C	getVideoFlags__6N64Appl	72	0	0	shared _vt.11GolPlatform	-	1	0		no
 8000CBE4	getControllerSystem__6N64App	12	0	0	shared _vt.6N64App	-	1	0		no
 8000CBF0	updateFrame__6N64App	184	1	1	shared _vt.6N64App	-	1	0		ro-no

@@ -511,8 +511,6 @@ render__6Player,src/seg2/player,3,draft: 0x58 bytes longer; one more saved float
 update__13DrivingMotionl,src/seg2/driving_motion,3,draft written section by section from the asm (0x31B8 bytes vs 0x3270): unverified; frame 0x88 smaller (the ROM keeps a separate slot for most temporaries)
 _GLOBAL_.I.gGameContext,src/main/game_main,1,same code; -O2 emits it after _GLOBAL_.D (the ROM's order comes from -O3)
 _GLOBAL_.D.gGameContext,src/main/game_main,1,same code; -O2 emits it before _GLOBAL_.I (the ROM's order comes from -O3)
-_GLOBAL_.I.gN64Platform,src/main/n64_app,1,same code; -O2 emits it after the TU's functions and _GLOBAL_.D (the ROM's order comes from -O3)
-_GLOBAL_.D.gN64Platform,src/main/n64_app,1,same code; -O2 emits it after the TU's functions (the ROM's order comes from -O3)
 _GLOBAL_.I.gFontTexture,src/main/gol_font_base,1,same code; -O2 emits it after _GLOBAL_.D (the ROM's order comes from -O3)
 _GLOBAL_.D.gFontTexture,src/main/gol_font_base,1,same code; -O2 emits it before _GLOBAL_.I (the ROM's order comes from -O3)
 _GLOBAL_.I.gBmpReader,src/main/tiled_surface,1,same code; -O2 emits it after _GLOBAL_.D (the ROM's order comes from -O3)
