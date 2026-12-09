@@ -22,27 +22,8 @@ def _end(p, what):
 
 # ------------------------------------------------------------------ OCB
 class KeyNames(Keys):
-    """A format's keyword names both ways, for the writers. `order(ids)` is a record's keywords
-    in file order as the text its JSON keeps (`"order": "Name Model0 Kind ..."`), `parse_order`
-    its reverse; a keyword without a name is `k<hex>`/`x<hex4>` (Keys.name)."""
-
-    def __init__(self, ext):
-        super().__init__(ext)
-        self._inv = {}
-
-    def id(self, name, context=""):
-        for ctx in (context, ""):
-            if ctx not in self._inv:
-                self.name(0, ctx)  # loads the context
-                self._inv[ctx] = {n: v for v, n in self._ctx[ctx].items()}
-            if name in self._inv[ctx]:
-                return self._inv[ctx][name]
-        if isinstance(name, str) and len(name) in (3, 5) and name[0] in "kx":
-            try:
-                return int(name[1:], 16)
-            except ValueError:
-                pass
-        raise FormatError(f"{self.ext}: no keyword named {name!r}")
+    """A record's keywords as the text its JSON keeps (`"order": "Name Model0 Kind ..."`):
+    `order(ids)`, and `parse_order` its reverse (names both ways: Keys.name / Keys.id)."""
 
     def order(self, ids):
         return " ".join(self.name(k) for k in ids)
@@ -529,17 +510,10 @@ def write_udb(obj):
 
 
 def _key_of(keys, name, context=""):
-    """A keyword id from its name as `Keys.name` gives it (context first, then the plain
-    rows; `k<hex>`/`x<hex4>` for unnamed ones)."""
+    """A keyword id from its name (Keys.id)."""
     if not isinstance(name, str):
         raise FormatError(f"expected a keyword name, got {name!r}")
-    for ctx in dict.fromkeys((context, "")):
-        for v, n in gol_bin.load_keys(keys.ext, ctx).items():
-            if n == name:
-                return v
-    if re.fullmatch(r"k[0-9a-f]{2}|x[0-9a-f]{4}", name):
-        return int(name[1:], 16)
-    raise FormatError(f"{keys.ext}: no keyword named {name!r}")
+    return keys.id(name, context)
 
 
 def _fields(d, known, derived=()):

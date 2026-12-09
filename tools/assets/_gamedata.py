@@ -195,6 +195,7 @@ class Keys:
     def __init__(self, ext):
         self.ext = ext
         self._ctx = {}
+        self._inv = {}
 
     def name(self, value, context=""):
         if context not in self._ctx:
@@ -205,6 +206,18 @@ class Keys:
         if context and value in self._ctx.setdefault("", gol_bin.load_keys(self.ext, "")):
             return self._ctx[""][value]
         return f"k{value:02x}" if value < 0x100 else f"x{value:04x}"
+
+    def id(self, name, context=""):
+        """The reverse of `name`: a keyword id from its name (the context's rows first, then the
+        plain ones; `k<hex2>`/`x<hex4>` for unnamed keywords)."""
+        for ctx in dict.fromkeys((context, "")):
+            self.name(0, ctx)  # loads the context
+            inv = self._inv.setdefault(ctx, {n: v for v, n in self._ctx[ctx].items()})
+            if name in inv:
+                return inv[name]
+        if isinstance(name, str) and re.fullmatch(r"k[0-9a-f]{2}|x[0-9a-f]{4}", name):
+            return int(name[1:], 16)
+        raise FormatError(f"{self.ext}: no keyword named {name!r}")
 
 
 def camel(name):
