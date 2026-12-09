@@ -6,6 +6,7 @@
 #include "src/seg2/object_name_table.h"
 #include "src/seg2/ui_manager.h"
 #include "src/seg2/cheat_codes.h"
+#include "types/ui_element.h"
 
 INCLUDE_RODATA("src/seg2/cheat_codes", D_800B77E0);
 
@@ -283,6 +284,83 @@ s32 CheatCodes::enterCheat(const char* name, const char* text) {  // differs: th
 INCLUDE_ASM("src/seg2/cheat_codes", enterCheat__10CheatCodesPCcT1);
 #endif
 
+#ifdef NON_MATCHING
+// differs: the list item and the entry pointer swap saved registers (s3/s4), the loop's index
+// and entry too (s2/s4)
+// A caption's text (a call: the ROM's copies of constant strings here are not inlined).
+static inline void setText(ObjectRecord_Props* props, const char* text) {
+    strcpy(props->text, text);
+}
+
+// Shows the entered cheats in the "Codes" list (LBX1): one option item per cheat, its options
+// "<name>-ON" and "<name>-OFF", set by the cheat's state; the items after the last cheat are
+// cleared.
+void CheatCodes::showCodes() {
+    CheatEntry* e;
+    gObjectNameTable->find("SCNO")->props->setHidden(1);
+    gObjectNameTable->find("SCOK")->props->setHidden(1);
+    UiElement* item = (UiElement*)gObjectNameTable->find("LBX1");
+    setText(item->props, "Codes");
+    item = item->getLink(3);
+    ObjectRecord_Props2* props = (ObjectRecord_Props2*)item->props;
+    strcpy(props->options[0], "");
+    strcpy(props->options[1], "");
+    u32 i = 0;
+    char buf[16];
+    if (count != 0) {
+        i = 1;
+        e = &entries[0];
+        if (e->index != -1) {
+            CheatCodes_Cheat* cheat = &gCheatTable[e->index];
+            strcpy(buf, cheat->name);
+            strcat(buf, "-ON");
+            strcpy(props->options[0], buf);
+            strcpy(buf, cheat->name);
+            strcat(buf, "-OFF");
+            strcpy(props->options[1], buf);
+            strcpy(props->text, cheat->name);
+            if (e->enabled != 0) {
+                props->index = 0;
+            } else {
+                props->index = 1;
+            }
+        }
+    } else {
+        setText(props, "");
+    }
+    while (item != NULL) {
+        item = item->getLink(1);
+        if (item == NULL) {
+            break;
+        }
+        props = (ObjectRecord_Props2*)item->props;
+        strcpy(props->options[0], "");
+        strcpy(props->options[1], "");
+        if (i < count) {
+            i++;
+            e = &entries[i - 1];
+            if (e->index != -1) {
+                s32 index = e->index;
+                CheatCodes_Cheat* cheat = &gCheatTable[index];
+                strcpy(buf, cheat->name);
+                strcat(buf, "-ON");
+                strcpy(props->options[0], buf);
+                strcpy(buf, cheat->name);
+                strcat(buf, "-OFF");
+                strcpy(props->options[1], buf);
+                if (e->enabled != 0) {
+                    props->index = 0;
+                } else {
+                    props->index = 1;
+                }
+                strcpy(props->text, gCheatTable[index].name);
+            }
+        } else {
+            setText(props, "");
+        }
+    }
+}
+#else
 INCLUDE_ASM("src/seg2/cheat_codes", showCodes__10CheatCodes);
 
 INCLUDE_RODATA("src/seg2/cheat_codes", D_800B7878);
@@ -290,6 +368,7 @@ INCLUDE_RODATA("src/seg2/cheat_codes", D_800B7878);
 INCLUDE_RODATA("src/seg2/cheat_codes", D_800B787C);
 
 INCLUDE_RODATA("src/seg2/cheat_codes", D_800B7880);
+#endif
 
 CheatCodes_Cheat* CheatCodes::getCheat(s32 index) {
     return &gCheatTable[index];

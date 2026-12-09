@@ -64,9 +64,86 @@ SIZE_ASSERT(LevelRecord, 0x144);
 
 // The save image pak_save_menu writes to and reads from the Controller Pak file "PBOY.1": the
 // options, the high scores and the progress of the routes; 12345 at the end marks it valid.
+// An entered cheat (CheatEntry) in the save image.
+struct PakSaveMenu_SaveCheat {
+    /* 0x00 */ s32 index;    // CheatEntry::index
+    /* 0x04 */ s32 enabled;  // CheatEntry::enabled
+    /* 0x08 */ s32 unk8;     // CheatEntry::unk4
+    /* 0x0C */ char name[0xC]; // the cheat's name, entered again on loading
+};
+SIZE_ASSERT(PakSaveMenu_SaveCheat, 0x18);
+
+// A slot of LevelSlotFlags in the save image: its two flags.
+struct PakSaveMenu_SaveSlot {
+    u8 flag31 : 1;
+    s8 flag30 : 2;
+    u8 pad : 5;
+};
+
+// The progress of a level of kind 0 (a route, LevelInfo::unk24): its slots' flags.
+struct PakSaveMenu_SaveRoute {
+    /* 0x00 */ PakSaveMenu_SaveSlot slots[32]; // LevelRecord::slots.slots
+    /* 0x20 */ s32 unk20;                   // LevelRecord::slots.unk0
+};
+SIZE_ASSERT(PakSaveMenu_SaveRoute, 0x24);
+
+// The progress of a level of another kind.
+struct PakSaveMenu_SaveBonus {
+    /* 0x0 */ u8 unk0; // LevelInfo::unk30
+    /* 0x1 */ u8 unk1; // LevelInfo::unk34
+    /* 0x2 */ u8 unk2; // LevelInfo::unk38
+    /* 0x4 */ s32 unk4; // LevelRecord::slots.unk0
+};
+SIZE_ASSERT(PakSaveMenu_SaveBonus, 0x8);
+
+// A level's high score: the score and the index of the name in PakSaveMenu_Save::names.
+struct PakSaveMenu_SaveScore {
+    /* 0x0 */ s32 score;
+    /* 0x4 */ s8 name; // -1: none
+};
+SIZE_ASSERT(PakSaveMenu_SaveScore, 0x8);
+
+// LevelRecord::unk13C and unk140.
+struct PakSaveMenu_SaveRecord {
+    /* 0x0 */ u8 unk13C;
+    /* 0x4 */ u32 unk140;
+};
+SIZE_ASSERT(PakSaveMenu_SaveRecord, 0x8);
+
+#define SAVE_NAME_COUNT 10
+#define SAVE_NAME_LENGTH 0xE
+
 struct PakSaveMenu_Save {
-    /* 0x000 */ u8 pad0[0xB08];
-    /* 0xB08 */ s32 magic;
+    /* 0x000 */ char name[0xC];       // GameSettings::name
+    /* 0x00C */ u8 padC[8];
+    /* 0x014 */ u8 musicVolume;
+    /* 0x015 */ s8 cameraZoom;
+    /* 0x016 */ u8 sfxVolume;
+    /* 0x017 */ s8 difficulty;
+    /* 0x018 */ s8 unk18;             // GameSettings::unk8
+    /* 0x019 */ s8 girl;              // GameSettings::unk18
+    /* 0x01A */ u8 cheatCount;
+    /* 0x01C */ PakSaveMenu_SaveCheat cheats[20];
+    /* 0x1FC */ PakSaveMenu_SaveRoute routes[12];
+    /* 0x3AC */ PakSaveMenu_SaveBonus bonuses[18];
+    /* 0x43C */ PakSaveMenu_SaveScore scores[0x1C][5]; // LevelRecord::entries
+    /* 0x89C */ char names[SAVE_NAME_COUNT][SAVE_NAME_LENGTH]; // the high scores' names, each once
+    /* 0x928 */ char screen[5];       // GameSubContext::unk110
+    /* 0x92D */ u8 throwAngle;
+    /* 0x92E */ u8 unk92E;            // GameSettings::unk1E
+    /* 0x930 */ u32 settings20[0x1C]; // GameSettings::unk20
+    /* 0x9A0 */ u32 sub24[0x1C];      // GameSubContext::unk24
+    /* 0xA10 */ u8 summary0;          // GameSettings::unk90 (RoundSummary), field by field
+    /* 0xA11 */ u8 summary1;
+    /* 0xA12 */ u8 summary2;
+    /* 0xA14 */ s32 summary4;
+    /* 0xA18 */ s32 summary8;
+    /* 0xA1C */ s32 summaryC;
+    /* 0xA20 */ u8 summary10;
+    /* 0xA21 */ s8 unkA21;            // GameSubContext::unk130
+    /* 0xA24 */ PakSaveMenu_SaveRecord records[0x1C];
+    /* 0xB04 */ u32 unkB04;           // GameSubContext::unk94
+    /* 0xB08 */ s32 magic;            // 12345
 };
 SIZE_ASSERT(PakSaveMenu_Save, 0xB0C);
 

@@ -35,7 +35,7 @@
 | `cheatBackward__10CheatCodesl` | BACKWARD: off SIDES/FRONTS/RANDOM, refresh | table | NON_MATCHING tier 1 (matches; literal order) | `CheatCodes::cheatBackward` |
 | `cheatRandom__10CheatCodesl` | RANDOM | table | same | `cheatRandom` |
 | `enterCheat__10CheatCodesPCcT1` | enters a cheat by name (if a cheat, not yet entered, room) | pak_save_menu, menu_name_entry | NON_MATCHING tier 2 | |
-| `showCodes__10CheatCodes` | shows the entered cheats in the "Codes" UI list | cheat functions, game_session_frame, pak_save_menu, menu_name_entry | asm: needs ui_element's class (U1's `UiElement`: the item's +0x6C text block, `getLink__9UiElementl`, `setHidden__18ObjectRecord_Propsl`) | |
+| `showCodes__10CheatCodes` | shows the entered cheats in the "Codes" list (LBX1, hides SCNO/SCOK): one option item (type 2 properties) per cheat, options "<name>-ON"/"<name>-OFF", the option set by the cheat's state; later items cleared | cheat functions, game_session_frame, pak_save_menu, menu_name_entry | NON_MATCHING tier 1: two pairs of saved registers swapped | |
 | `getCheat__10CheatCodesl` | table record i | pak_save_menu | matching | |
 | `resetCheats__10CheatCodes` | turns every entered cheat off and forgets them | pak_save_menu | NON_MATCHING tier 2 | |
 | `isEntered__10CheatCodesPCc` | whether the named cheat is entered | none | NON_MATCHING tier 2 | |
@@ -67,4 +67,3 @@
   Descriptive names (the table pairs each name with its function): `cheat<Name>` (named).
 - `UiManager::unk5C` (s32, ui_manager's class): OBVIOUS stores the "LV1" item there; written
   through a cast in the draft until the field exists.
-- ui_element's class (`UiElement`) for `showCodes__10CheatCodes`.

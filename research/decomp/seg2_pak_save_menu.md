@@ -29,8 +29,8 @@
 | `startMode__11PakSaveMenu` | open the screen that starts the mode | NON_MATCHING tier 2 |
 | `loadGame__11PakSaveMenu` | load the game, go to "LV1" | NON_MATCHING tier 2 |
 | `saveGame__11PakSaveMenu`, `startSave__11PakSaveMenu` | save the game (modes 5, 4) | NON_MATCHING tier 2 |
-| `buildSaveImage__11PakSaveMenu` | build the save image (404 insns) | asm |
-| `applySaveImage__11PakSaveMenu` | apply a loaded save image (325 insns) | asm |
+| `buildSaveImage__11PakSaveMenu` | build the save image (`PakSaveMenu_Save`): options, entered cheats, each level's progress, high scores with their names pooled (ten at most), magic 12345 | NON_MATCHING tier 3 |
+| `applySaveImage__11PakSaveMenu` | apply a loaded save image (re-enters the cheats and calls their functions, marks the route map dirty) | NON_MATCHING tier 3 |
 | `touchPak__11PakSaveMenu` | touch the pak, return 1 | NON_MATCHING tier 1 |
 | `checkPakForMenu__11PakSaveMenu`, `checkPakForLoad__11PakSaveMenu`, `checkPakForSave__11PakSaveMenu` | check the pak before mode 1 / 2-3 / 5 | NON_MATCHING tier 2 |
 | `pollPak__11PakSaveMenul` | while busy, poll the pak every 500 ms, restart on a change | NON_MATCHING tier 2 |
@@ -47,14 +47,19 @@
 | `init__11PakSaveMenu` | make the pak manager, reset the state | NON_MATCHING tier 1 (matches; layout) |
 | `setReturnScreen__11PakSaveMenuPCc` | set the screen to return to | matching |
 | `_._11PakSaveMenu`, `__11PakSaveMenu` | destructor, constructor | matching |
-| `func_800E69BC`, `func_800E69D8` | local copies of `_._12Unk_800B7090`, `_._12Unk_800B7128` | asm (compiler-made) |
+| `func_800E69BC`, `func_800E69D8` | local copies of `_._12GameSaveFile`, `_._14GamePakManager` | NON_MATCHING tier 1: compiler-made; the class definitions emit them under the compiler's names |
 
 ## Open questions
 - Whole-TU matching: once the users of the local classes match, the compiler emits both local
   vtables and implicit destructors; `D_800B7090`/`D_800B7128` and `func_800E69BC`/`func_800E69D8`
   then become scope `static` "local copy" rows.
-- The save image layout (`buildSaveImage__11PakSaveMenu`/`applySaveImage__11PakSaveMenu`): options, high scores and route
-  progress; `PakSaveMenu_Save` only has the magic so far.
+- The save image (`PakSaveMenu_Save`, `include/types/game.h`, 0xB0C bytes): name, volumes, zoom,
+  difficulty, character, 20 entered cheats, 12 route levels' slot flags (`LevelSlotFlags`' two
+  top bits per slot), 18 other levels' three `LevelInfo` bytes, 28 x 5 high scores (score + index
+  into ten pooled 14-byte names), the screen name, throw angle, `GameSettings::unk20`,
+  `GameSubContext::unk24`, `RoundSummary` field by field, `LevelRecord::unk13C`/`unk140`,
+  `GameSubContext::unk94`, magic. "SGB4" follows "Paperboy" in `.rodata` but no code uses it (a
+  literal of code compiled out?).
 
 ## Reported to the coordinator
 - `Unk_801274A0` needs s32 fields at 0xA4 and 0xA8 (`loadGame__11PakSaveMenu` writes them through a raw
