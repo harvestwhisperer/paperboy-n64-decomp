@@ -1,3 +1,4 @@
+#pragma implementation "cinema_particles.h"
 #include "common.h"
 #include "types/cinema_particles.h"
 #include "types/cinema_scene.h"
@@ -136,10 +137,48 @@ void CinemaParticles::startAt(Vec3f* pos, Vec3f* a, Vec3f* b) {
     }
 }
 
-INCLUDE_RODATA("src/seg3/cinema_particles", _vt.15CinemaParticles);
+// The functions below are emitted after the vtable in reverse order of definition, with the
+// implicit destructor (_._15CinemaParticles) last.
+
+inline CinemaParticles::CinemaParticles() {
+    initParticles();
+}
+
+inline void CinemaParticles::initParticles() {
+    emb = NULL;
+    slot = NULL;
+    name[0] = '\0';
+    pos.x = 0.0f;
+    pos.y = 0.0f;
+    pos.z = 0.0f;
+    forward.x = 0.0f;
+    forward.y = 0.0f;
+    forward.z = 0.0f;
+    up.x = 0.0f;
+    up.y = 0.0f;
+    up.z = 0.0f;
+    flags = 0;
+}
+
+inline void CinemaParticles::resetParticles() {
+    emb = NULL;
+    slot = NULL;
+    name[0] = '\0';
+    pos.x = 0.0f;
+    pos.y = 0.0f;
+    pos.z = 0.0f;
+    forward.x = 0.0f;
+    forward.y = 0.0f;
+    forward.z = 0.0f;
+    up.x = 0.0f;
+    up.y = 0.0f;
+    up.z = 0.0f;
+    flags = 0;
+    reset();
+}
 
 // Starts the effect at the origin, facing x with z up (unless placed otherwise).
-void CinemaParticles::begin() {
+inline void CinemaParticles::begin() {
     Vec3f p;
     Vec3f x;
     Vec3f z;
@@ -157,43 +196,3 @@ void CinemaParticles::begin() {
         startAt(&p, &x, &z);
     }
 }
-
-void CinemaParticles::resetParticles() {
-    emb = NULL;
-    slot = NULL;
-    name[0] = '\0';
-    pos.x = 0.0f;
-    pos.y = 0.0f;
-    pos.z = 0.0f;
-    forward.x = 0.0f;
-    forward.y = 0.0f;
-    forward.z = 0.0f;
-    up.x = 0.0f;
-    up.y = 0.0f;
-    up.z = 0.0f;
-    flags = 0;
-    reset();
-}
-
-void CinemaParticles::initParticles() {
-    emb = NULL;
-    slot = NULL;
-    name[0] = '\0';
-    pos.x = 0.0f;
-    pos.y = 0.0f;
-    pos.z = 0.0f;
-    forward.x = 0.0f;
-    forward.y = 0.0f;
-    forward.z = 0.0f;
-    up.x = 0.0f;
-    up.y = 0.0f;
-    up.z = 0.0f;
-    flags = 0;
-}
-
-CinemaParticles::CinemaParticles() {
-    initParticles();
-}
-
-// The compiler's implicit destructor (_._15CinemaParticles), emitted with the vtable.
-INCLUDE_ASM("src/seg3/cinema_particles", _._15CinemaParticles);

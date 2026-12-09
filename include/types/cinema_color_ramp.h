@@ -1,9 +1,6 @@
 #ifndef CINEMA_COLOR_RAMP_H
 #define CINEMA_COLOR_RAMP_H
 
-// The vtable stays asm (INCLUDE_RODATA in cinema_color_ramp) while the destructor waits for its name: this keeps the compiler from emitting it.
-#pragma interface
-
 #include "common.h"
 #include "types/cinema_element.h"
 
@@ -29,7 +26,6 @@ class CinemaColorRamp : public CinemaElement {
     /* 0x3C */ Vec3f rate;    // token 0x2E
 
     CinemaColorRamp();
-    virtual ~CinemaColorRamp();  // func_80133DC0: the compiler's implicit body (only the base destructor)
     virtual void begin();
     virtual void attachModel(GolWorldEntity* entity);
     virtual void stop();

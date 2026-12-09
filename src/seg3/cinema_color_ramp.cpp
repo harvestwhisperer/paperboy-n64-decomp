@@ -130,11 +130,8 @@ void CinemaColorRamp::initRamp() {
     rate.z = 0.0f;
 }
 
-INCLUDE_RODATA("src/seg3/cinema_color_ramp", _vt.15CinemaColorRamp);
-
 CinemaColorRamp::CinemaColorRamp() {
     initRamp();
 }
 
-// The compiler's implicit destructor (_._15CinemaColorRamp), emitted with the vtable.
-INCLUDE_ASM("src/seg3/cinema_color_ramp", _._15CinemaColorRamp);
+// The implicit destructor (_._15CinemaColorRamp) and the vtable are emitted here.

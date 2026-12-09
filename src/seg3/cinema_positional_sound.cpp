@@ -1,3 +1,4 @@
+#pragma implementation "cinema_positional_sound.h"
 #include "common.h"
 #include "types/cinema_positional_sound.h"
 #include "types/gol_file_parser.h"
@@ -48,10 +49,6 @@ void CinemaPositionalSound::parsePositional(GolFileParser* parser, CinemaScene* 
         parser->parseError(0x13);
     }
 }
-
-// The stub lacks the vtable's 8-byte alignment.
-__asm__(".pushsection .rodata\n    .align 3\n.popsection\n");
-INCLUDE_RODATA("src/seg3/cinema_positional_sound", _vt.21CinemaPositionalSound);
 
 static inline void setDistances(SoundSource* source, f32 minDist, f32 maxDist) {
     source->minDist2 = minDist * minDist;
@@ -188,35 +185,35 @@ void CinemaPositionalSound::begin() {
     }
 }
 
-void CinemaPositionalSound::resetPositional() {
-    sound = NULL;
-    pos.x = 0.0f;
-    pos.y = 0.0f;
-    pos.z = 0.0f;
-    flags = 0;
-    joint = 0;
-    minDist = 100.0f;
-    maxDist = 500.0f;
-    initSound();
-    reset();
-}
+// The functions below are emitted after the vtable in reverse order of definition, with the
+// implicit destructor (_._21CinemaPositionalSound) last.
 
-void CinemaPositionalSound::initPositional() {
-    sound = NULL;
-    pos.x = 0.0f;
-    pos.y = 0.0f;
-    pos.z = 0.0f;
-    flags = 0;
-    joint = 0;
-    minDist = 100.0f;
-    maxDist = 500.0f;
-    initSound();
-    reset();
-}
-
-CinemaPositionalSound::CinemaPositionalSound() {
+inline CinemaPositionalSound::CinemaPositionalSound() {
     initPositional();
 }
 
-// The compiler's implicit destructor (_._21CinemaPositionalSound), emitted with the vtable.
-INCLUDE_ASM("src/seg3/cinema_positional_sound", _._21CinemaPositionalSound);
+inline void CinemaPositionalSound::initPositional() {
+    sound = NULL;
+    pos.x = 0.0f;
+    pos.y = 0.0f;
+    pos.z = 0.0f;
+    flags = 0;
+    joint = 0;
+    minDist = 100.0f;
+    maxDist = 500.0f;
+    initSound();
+    reset();
+}
+
+inline void CinemaPositionalSound::resetPositional() {
+    sound = NULL;
+    pos.x = 0.0f;
+    pos.y = 0.0f;
+    pos.z = 0.0f;
+    flags = 0;
+    joint = 0;
+    minDist = 100.0f;
+    maxDist = 500.0f;
+    initSound();
+    reset();
+}

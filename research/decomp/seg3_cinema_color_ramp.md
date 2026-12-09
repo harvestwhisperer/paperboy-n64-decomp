@@ -7,7 +7,7 @@
   three constants, to its object through `GolWorldEntity::vfunc10` (`CinemaColorRamp_Arg`); stopping
   calls the object's vfunc11. The values look like a colour or light ramp (integers, three per
   group); no string names it.
-- Strings: none. Data owned: the vtable (stub, `#pragma interface`).
+- Strings: none. Data owned: the vtable (compiled: the header has no `#pragma interface`; `begin` is the key function).
 - Types: `include/types/cinema_color_ramp.h`.
 - Versions: none.
 
@@ -23,7 +23,7 @@
 | `parseRamp__15CinemaColorRampP13GolFileParserP11CinemaScene` | parses the `{ }` block: 0x2C constants, 0x2D start, 0x2E rate, else the base's tokens | F5C80 `readColorRamps__11CinemaSceneP13GolFileParser` | matching | |
 | `initRamp__15CinemaColorRamp` | clears the fields | constructor | matching | |
 | `__15CinemaColorRamp` | constructor | F5C80 | matching (asm label; the vtable through `.set _vt...`) | |
-| `_._15CinemaColorRamp` | the compiler's implicit destructor | vtable | asm (emitted with the vtable) | `_._15CinemaColorRamp` |
+| `_._15CinemaColorRamp` | the compiler's implicit destructor | vtable | matching (the implicit destructor, emitted after the vtable; pass 8) | |
 
 ## Reported to the coordinator
 - Renames: `__15CinemaColorRamp -> __15CinemaColorRamp`, `_._15CinemaColorRamp -> _._15CinemaColorRamp`,

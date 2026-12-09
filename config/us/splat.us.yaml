@@ -992,6 +992,7 @@ segments:
       - [0x81CE0, .rodata, src/seg2/tu_CA700]
       - [0x81EC0, .rodata, src/seg2/tu_CA7B0]
       - [0x820B0, .rodata, src/seg2/player]
+      - [0x82C68, rodatabin, pad/seg2_800BA888]
       - [0x82C70, .rodata, src/seg2/collectable]
       - [0x82E50, .rodata, src/seg2/tu_D01A0]
       - [0x83030, .rodata, src/seg2/newspaper]

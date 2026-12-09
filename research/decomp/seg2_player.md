@@ -54,16 +54,16 @@
 | `addTurns__12TrickCounterff` | Tricks: add angle changes, count quarter turns | matching |
 | `award__12TrickCounter` | Tricks: award the trick | NON_MATCHING tier 2 (loop layout) |
 | `startObject__6Player` | `vfunc28`: round start (paper objects, counts, settings 0x43..0x4A) | NON_MATCHING tier 3 |
-| `advance__6Playerl` | `vfunc26(dt)`: the update (style rating, turbo, stun, aim, camera) | asm |
+| `advance__6Playerl` | `vfunc26(dt)`: the update: cheat jump/turbo, riding animation speed, music tempo, paper count as the bike's alpha (key 0x37), throw behaviour, style time (animations 0x94..0x9D) scored and rated, ramp smoke, stun and aim timers, the route camera on easy odd levels, throw-button edges | NON_MATCHING tier 3 (pass 8) |
 | `updateArrows__6Player` | throw arrows from the throw buttons | matching |
 | `readInputs__6Player` | read the held inputs | matching |
 | `__6Player` | constructor | matching |
-| `shoot__6PlayerP5Vec3fT1PCc` | `vfunc35`: throw a paper | asm |
-| `custom__6PlayerUc` | `vfunc59(event)`: the 20 round events (stun, quake, bundles, power-ups, rewards) | asm |
+| `shoot__6PlayerP5Vec3fT1PCc` | `vfunc35`: throw a paper object (new from the database, or the player's cached kind 0x1E0 restored), aimed by the throw angle, doubled for long throws, lifted toward the ground ahead | NON_MATCHING tier 2 (pass 8) |
+| `custom__6PlayerUc` | `vfunc59(event)`: the 20 round events (0 stop clock + stun, 1 quake, 2 papers, 3 marker, 4/5 0x1BC, 6 end stun, 7 level heading, 8 riding behaviour from the held actions, 9-11 damage, 12 ground effect, 13 crash behaviour, 14 one driving step, 15 face the nearest house, 16 ride, 17 crash, 18 settle on four ground points `D_80128FDC`..`D_80129000`, 19 damage 20) | NON_MATCHING tier 3 (pass 8) |
 | `findAimTarget__6Player` | the aimed object | NON_MATCHING tier 3 |
 | `placeShadow__6Playerl` | the shadow | NON_MATCHING tier 3 |
 | `perform__6PlayerlUc` | `vfunc58`: kind 0x48 starts a jump | matching |
-| `render__6Player` | `vfunc27`: physics/animation step | asm |
+| `render__6Player` | `vfunc27`: draws the player and its markers: arrows ("RRAR") over the nearest house's objects (delivery levels) or toward it (scored levels), the style trick's name/points (`TrickCounter::func_80107500` inlined), the aim marker, the shadow without z-buffer, half-transparent while stunned | NON_MATCHING tier 3 (pass 8) |
 | `crash__6PlayerP10GameObject` | `vfunc54`: crash words | NON_MATCHING tier 3 |
 | `updateRiding__6Player` | riding animation and sound | matching |
 | `getGroundSound__6Player` | riding sound by ground kind | matching |
@@ -76,7 +76,7 @@
 | `takePowerup__6Playerl`..`pressAccelerate__6Player` | power-up, single actions | matching |
 | `_._6Player` | destructor | NON_MATCHING (matches; needs `_._6Player` and the base's `_._14ScriptedObject`) |
 | `release__6Player`..`func_80107500` | `vfunc24`, `vfunc60`, `vfunc57`, Tricks HUD | matching |
-| `startJump__12TrickCounter`, `__12TrickCounter` | Tricks reset (inline) and constructor (inline): C in the header | asm (need mangled names) |
+| `startJump__12TrickCounter`, `__12TrickCounter` | Tricks reset (inline) and constructor (inline): C in the header | NON_MATCHING tier 1 (pass 8): both match as free functions declared with the members' linker names (`src/seg2/player.h`), parked because `gen_c --check` does not count those as definitions; the header's bodies themselves can only be emitted here with `#pragma implementation "player.h"`, which also emits the vtable (so every function after `openSounds__6Player` would have to become the inline tail) |
 | `func_80107604`..`get__6Player` | accessors (and two statics: `gPlayer != NULL`, `gPlayer`) | matching |
 
 ## Open questions

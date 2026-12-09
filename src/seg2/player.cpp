@@ -43,6 +43,21 @@
 #include "src/seg2/object_desc_db.h"
 #include "src/seg2/route.h"
 #include "src/seg2/path.h"
+#include "src/seg2/object_record_list.h"
+#include "types/object_record_list.h"
+#include "types/newspaper.h"
+#include "types/n64_material_set.h"
+#include "types/level_table.h"
+#include "types/game_session.h"
+#include "src/seg2/world_collision.h"
+#include "src/seg2/game_session.h"
+#include "src/seg2/level_table.h"
+#include "types/gol_oriented_entity.h"
+#include "types/camera_rig.h"
+#include "types/app.h"
+#include "ultra_gu.h"
+#include "types/render/gol_render_device.h"
+#include "types/route.h"
 
 // Words of other owners' objects that their headers do not have yet (reported).
 #define FIELD(type, obj, off) (*(type*)((u8*)(obj) + (off)))
@@ -56,6 +71,10 @@ extern const char D_800BA478[];
 extern const char D_800BA504[];
 extern const char D_800BA634[];
 extern const char D_800BA63C[];
+extern const char D_800BA544[];
+extern const Vec3f D_800BA538;
+extern const Vec3f D_800BA54C;
+extern char D_80129620[];
 }
 
 INCLUDE_RODATA("src/seg2/player", D_800B9CD0);
@@ -261,7 +280,172 @@ void Player::startObject() {  // differs: unverified draft (register use and ord
 INCLUDE_ASM("src/seg2/player", startObject__6Player);
 #endif
 
+// vfunc26: the update. Cheats start a jump/turbo; the riding animation follows the speed and
+// the music's tempo the turbo; the paper count shows as the bike's transparency (key 0x37);
+// throws enter and leave the throwing behaviour; time spent in the style animations (0x94..0x9D)
+// adds score and seconds and is rated ("POSER".."CHEAT") when it ends; ramps (0x8D) puff
+// turbo smoke; stun and aim timers run down; on easy levels 1-9 (odd) the camera follows the
+// route; the throw buttons' edges are latched.
+#ifdef NON_MATCHING
+void Player::advance(s32 dt) {  // differs: draft: 11 instructions short; registers and the behaviour ladder laid out differently
+    s32 go = FALSE;
+    s32 kind;
+    u32 papers;
+
+    if (!func_800FA900()) {
+        if (!Player_noTarget(this) && (s8)getVar(0x3A) == 0) {
+            go = TRUE;
+        }
+    }
+    if (go) {
+        if (gCheatCodes->allJump != 0) {
+            takePowerup(5);
+        } else if (gCheatCodes->goFast != 0) {
+            takePowerup(9);
+        }
+    }
+    if (state == 1) {
+        obj->obj->animEntity->speed = speed * 0.003f;
+    }
+    MusicPlayer* music = gMusicPlayer;
+    if (isFast()) {
+        MusicPlayer_SetTempoFlag(music, 4);
+    } else {
+        MusicPlayer_ClearTempoFlag(music, 4);
+    }
+    papers = getVar(0x37);
+    if ((u8)papers > 10) {
+        papers = 10;
+    }
+    obj->obj->materials->getMaterial(0)->unk1F = (u8)papers * 25;
+    if (!Player_noTarget(this)) {
+        if (state == 0x6A) {
+            enterBehavior(0);
+        }
+    } else if (!(actions & 2) && !Player_noTarget(this)) {
+        if (state == 0) {
+            enterBehavior(1);
+        }
+    } else if (state == 1) {
+        enterBehavior(0);
+    }
+    if (action != 0) {
+        gChaseCamera->unk2D8 = 0;
+    } else {
+        gChaseCamera->unk2D8 = 1;
+    }
+    kind = ((AnimWorldObject*)obj)->data->getAt(anim);
+    switch (kind) {
+        case 0x94:
+        case 0x97:
+        case 0x9A:
+        case 0x9D:
+            unk238 += dt;
+            break;
+        default:
+            if (unk238 != 0) {
+                s32 points = unk238 / 6;
+
+                gLevelTable->unk68 += points;
+                gLevelTable->unk84 += points;
+                gRoundClock->addSecondsWhileRunning(unk238 / 500);
+                switch (unk238 / 500) {
+                    case 0:
+                        showText("POSER");
+                        break;
+                    case 1:
+                        showText("OKAY");
+                        break;
+                    case 2:
+                        showText("DECENT");
+                        break;
+                    case 3:
+                        showText("BETTER");
+                        break;
+                    case 4:
+                        showText("ROCK STAR");
+                        break;
+                    case 5:
+                        showText("GENIUS");
+                        break;
+                    case 6:
+                        showText("FREAK");
+                        break;
+                    case 7:
+                        showText("MASTER");
+                        break;
+                    case 8:
+                        showText("CHEAT");
+                        break;
+                }
+            }
+        case 0xA3:
+        case 0xA5:
+        case 0xA7:
+        case 0xA9:
+            unk238 = 0;
+            break;
+    }
+    if (kind == 0x8D) {
+        char name[8];
+
+        Name8_Copy(name, "FXturbo");
+        ((ParticleEffect*)findEffect(name))->emit(0, NULL, -1);
+    }
+    if (unk1D8 > 0) {
+        unk1D8 -= dt;
+        if (unk1D8 <= 0) {
+            endStun();
+        } else {
+            unk1DC = unk1DC == 0;
+        }
+    }
+    if (unk258 > 0) {
+        unk258 -= dt;
+        if (unk258 <= 0) {
+            gObjectNameTable->find(D_800BA418)->disappear();
+            unk25C = 0;
+        } else {
+            unk25C = (s32)findAimTarget();
+        }
+    }
+    ScriptedObject::advance(dt);
+    if (gGameSettings->difficulty == 0) {
+        switch (gGameSubContext->unkE4) {
+            case 1:
+            case 3:
+            case 5:
+            case 7:
+            case 9: {
+                Vec3f p = pos;
+                f32 along;
+
+                items->project(&unk518, p, &unk500, &unk50C, &along);
+                gChaseCamera->unk454 = along;
+                gChaseCamera->unk448.x = unk500.x;
+                gChaseCamera->unk448.y = unk500.y;
+                gChaseCamera->unk448.z = unk500.z;
+                break;
+            }
+        }
+    }
+    if (unk1A8 != 0) {
+        unk1A8 = 0;
+        unk1A0 = unk198;
+    } else if (unk198 != unk1A0) {
+        unk1A8 = 1;
+    }
+    if (unk1AC != 0) {
+        unk1AC = 0;
+        unk1A4 = unk19C;
+    } else if (unk19C != unk1A4) {
+        unk1AC = 1;
+    }
+    updateRiding();
+}
+#else
 INCLUDE_ASM("src/seg2/player", advance__6Playerl);
+#endif
 
 INCLUDE_RODATA("src/seg2/player", D_800BA418);
 
@@ -341,13 +525,378 @@ Player::Player()
     : unk154(0), unk158(0), unk15C(0), unk160(0), unk164(0), unk168(0), unk16C(0), unk170(0),
       unk174(0), unk178(0), unk17C(0), unk180(0), unk184(0), unk188(0), unk18C(0), unk190(0),
       unk198(0), unk19C(0), unk1A0(0), unk1A4(0), unk1A8(0), unk1AC(0), unk1B0(0), unk1B4(0),
-      unk1B8(1), unk1BC(0), unk1C0(0), unk1CC(0), unk1D8(0), unk1DC(0), unk234(0), unk51C(0xA0) {
+      unk1B8(1), unk1BC(0), unk1C0(0), unk1CC(0), unk1D8(0), unk1DC(0), unk234(NULL), unk51C(0xA0) {
     gPlayer = this;
 }
 
-INCLUDE_ASM("src/seg2/player", shoot__6PlayerP5Vec3fT1PCc);
+// vfunc35: throws a paper object `name` (the one kept for the player's paper kind 0x1E0 is reused,
+// others are made from the object database): `v` and `offset` are in the player's level frame;
+// the throw turns by the throw angle (mirrored for a throw to the left), is doubled forward for
+// a long throw (offset over 50 units) and lifted toward the ground ahead within 7.5 units. The
+// aimed object (0x25C, while 0x258 > 0) becomes its target.
+#ifdef NON_MATCHING
+void Player::shoot(Vec3f* offset, Vec3f* v, const char* name) {  // differs: same length; frame 0x18 larger (the frame entity's slot is not shared) and the saved registers are allocated differently
+    char paper[8];
+    Vec3f launch;
+    Vec3f aim;
+    Vec3f pos;
+    Vec3f vel;
+    Vec3f ground;
+    Vec3f ahead;
+    GolTriangle tri;
+    Vec3f step;
+    f32 speed;
+    ScriptedObject* obj;
+    s32 far;
+    f32 angle;
+    f32 rise;
 
+    if ((flags >> 4) & 1) {
+        return;
+    }
+    far = FALSE;
+    if (sqrtf(offset->x * offset->x + offset->y * offset->y + offset->z * offset->z) > 50.0f) {
+        far = TRUE;
+    }
+    Name8_Copy(paper, name);
+    if (Name8_ICompare(paper, unk1E0) != 0) {
+        obj = gGameObjectManager->makeObject(gObjectRecordList->add(gObjectDescDb->find(paper)), 1);
+        obj->makeGroups();
+        obj->startObject();
+    } else {
+        obj = (ScriptedObject*)gObjectDescDb->find(paper)->nextObject();
+        obj->restore();
+        if (obj->hasVar(0x42)) {
+            obj->setVar(0x42, 10);
+        }
+        obj->enterBehavior(1);
+        obj->enterBehavior(0);
+    }
+    other = obj;
+    if (unk258 > 0 && unk25C != 0) {
+        obj->setVar(0x3A, 4);
+        obj->setTargetObject((ScriptedObject*)unk25C);
+    } else {
+        obj->setVar(0x3A, 0);
+    }
+    obj->enterBehavior(0);
+    obj->handleEvent(0x51);
+    {
+        GolOrientedEntity frame;
+
+        getOrientation(&pos, &vel);
+        vel.x = 0.0f;
+        vel.y = 0.0f;
+        vel.z = 1.0f;
+        frame.setOrientationFixedUp(&vel, &pos);
+        frame.localToWorldDir(v, &launch);
+        frame.localToWorldDir(offset, &aim);
+    }
+    Vec3f dir;
+    Vec3f up;
+    Vec3f side;
+
+    getOrientation(&dir, &up);
+    pos = this->pos;
+    getMotion(&vel, &speed);
+    side.x = dir.y * up.z - dir.z * up.y;
+    side.y = dir.z * up.x - dir.x * up.z;
+    side.z = dir.x * up.y - dir.y * up.x;
+    angle = (((gGameSettings->getThrowAngle() & 0xFF) - 50) * 0.9f) * 0.017453292519943295;
+    if (offset->y > 0.0f) {
+        angle = -angle;
+    }
+    vec3_rotate_axis_angle(&aim, &aim, &up, angle);
+    vel.z = 0.0f;
+    if (far) {
+        vel.x += vel.x;
+        vel.y += vel.y;
+    }
+    vel.x += aim.x;
+    vel.y += aim.y;
+    vel.z += aim.z;
+    pos.x += launch.x;
+    pos.y += launch.y;
+    pos.z += launch.z;
+    ground = pos;
+    Ground_DropPoint(&ground, &tri);
+    step.x = vel.x * 0.75f;
+    step.y = vel.y * 0.75f;
+    step.z = vel.z * 0.75f;
+    ahead.x = ground.x + step.x;
+    ahead.y = ground.y + step.y;
+    ahead.z = ground.z + step.z;
+    Ground_DropPoint(&ahead, &tri);
+    rise = ahead.z - ground.z;
+    if ((rise < 0.0f ? -rise : rise) < 7.5f) {
+        vel.z += rise * 0.75f;
+    }
+    obj->parent = this;
+    obj->turnTo(&dir, &up);
+    obj->moveTo(&pos, 1);
+    obj->setMotion(&vel, speed);
+    obj->unfreeze();
+    if (Name8_ICompare(paper, unk1E0) == 0) {
+        ((Newspaper*)obj)->start = pos;
+    }
+}
+#else
+INCLUDE_ASM("src/seg2/player", shoot__6PlayerP5Vec3fT1PCc);
+#endif
+
+static inline s32 Vec_isZero(Vec3f* v) {
+    s32 zero = FALSE;
+
+    if (v->x == 0.0f && v->y == 0.0f && v->z == 0.0f) {
+        zero = TRUE;
+    }
+    return zero;
+}
+
+static inline void Vec_scaleBy(Vec3f* v, f32 s) {
+    v->x *= s;
+    v->y *= s;
+    v->z *= s;
+}
+
+// Drops `p` onto the ground under it (probe 0x3A4) when there is one.
+static inline void Player_dropCorner(Player* pl, Vec3f* p) {
+    pl->unk3A4.onGround = 0;
+    pl->unk3A4.pos = *p;
+    if (gWorldCollision->followGround(&pl->unk3A4)) {
+        *p = pl->unk3A4.ground;
+    }
+}
+
+// vfunc59: the round events: 0 stop the clock and stun, 1 earthquake, 2 papers, 3 marker,
+// 4/5 set/clear 0x1BC, 6 end the stun, 7 level the heading (or event 0x88 when aiming), 8 pick the
+// riding behaviour from the held actions, 9-11 damage (bump, hit, slam), 12 spit the ground's
+// effect, 13 crash behaviour, 14 one driving step, 15 face the nearest house (level kinds 2/4),
+// 16 back to riding, 17 crash, 18 settle on the ground under four points, 19 damage 20.
+#ifdef NON_MATCHING
+void Player::custom(u8 event) {  // differs: draft: 0x54 bytes longer, frame 0x28 larger (the ROM shares the vector slots between cases)
+    Vec3f pos;
+    Vec3f dir;
+    Vec3f up;
+    Vec3f side;
+    Vec3f house;
+    Vec3f d;
+
+    switch (event) {
+        case 0:
+            gGameSession->stopRoundClock();
+            stun(5000);
+            return;
+        case 1:
+            earthquake();
+            return;
+        case 2:
+            unfreezeWithPapers(10000);
+            return;
+        case 3:
+            showMarker(10000);
+            return;
+        case 4:
+            unk1BC = 1;
+            return;
+        case 5:
+            unk1BC = 0;
+            return;
+        case 6:
+            unk1B8 = 0;
+            endStun();
+            return;
+        case 7:
+            if (!Player_noTarget(this)) {
+                handleEvent(0x88);
+                return;
+            }
+            getOrientation(&pos, &dir);
+            pos.z = 0.0f;
+            dir.x = 0.0f;
+            dir.y = 0.0f;
+            dir.z = 1.0f;
+            if (Vec_isZero(&pos)) {
+                pos.x = 1.0f;
+            }
+            turnTo(&pos, &dir);
+            return;
+        case 8:
+            if (isFast()) {
+                return;
+            }
+            if (unk19C == 0 && unk198 == 0) {
+                if (state != 0x6A) {
+                    enterBehavior(0x6A);
+                }
+            } else if (unk178 != 0) {
+                if (state != 6) {
+                    enterBehavior(6);
+                }
+            } else if (unk164 != 0) {
+                if (state != 9) {
+                    enterBehavior(9);
+                    setAnimDelay(10);
+                }
+            } else if (unk168 != 0) {
+                if (state != 11) {
+                    enterBehavior(11);
+                    setAnimDelay(10);
+                }
+            } else if (actions & 2) {
+                if (state != 0) {
+                    enterBehavior(0);
+                }
+            } else if (state != 1) {
+                enterBehavior(1);
+            }
+            break;
+        case 9:
+            if (!isFast()) {
+                unk238 = 0;
+                gUiManager->timer = 0;
+                gGameSubContext->takeDamage(unk4E8);
+            }
+            break;
+        case 10:
+            if (!isFast()) {
+                unk238 = 0;
+                gUiManager->timer = 0;
+                gGameSubContext->takeDamage(unk4EC);
+            }
+            break;
+        case 11:
+            if (!isFast()) {
+                unk238 = 0;
+                gUiManager->timer = 0;
+                gGameSubContext->takeDamage(unk4F0);
+            }
+            break;
+        case 12:
+            if (unk3A4.surface != NULL) {
+                s8 id;
+
+                if (unk3A4.surface->kind == 0x2C) {
+                    spitEffect(4, (s32)this);
+                    spitEffect(4, (s32)this);
+                    id = 4;
+                } else {
+                    id = 11;
+                }
+                spitEffect(id, (s32)this);
+                return;
+            }
+            break;
+        case 13:
+            if (!Player_noTarget(this) && !isFast()) {
+                enterBehavior(6);
+                return;
+            }
+            break;
+        case 14: {
+            MotionState* m = ScriptedObject::actions[action];
+
+            if (m->kind == 0x3A) {
+                m->update(1);
+                return;
+            }
+            break;
+        }
+        case 15: {
+            s32 kind = gLevelTable->levels[gGameSubContext->unkE4]->unk24;
+            s32 aim = FALSE;
+
+            if (kind == 2 || kind == 4) {
+                aim = TRUE;
+            }
+            if (aim) {
+                pos = this->pos;
+                getOrientation(&dir, &up);
+                if (gRouteMap->getNearestHouse(&house) != -1) {
+                    dir.x = house.x - pos.x;
+                    dir.y = house.y - pos.y;
+                    dir.z = house.z - pos.z;
+                    vec3_normalize(&dir, &dir);
+                }
+                turnTo(&dir, &up);
+                return;
+            }
+            break;
+        }
+        case 16:
+            unk238 = 0;
+            if (!isFast()) {
+                enterBehavior(0);
+                return;
+            }
+            break;
+        case 17:
+            crash(NULL);
+            return;
+        case 18: {
+            pos = this->pos;
+            getOrientation(&dir, &up);
+            side.x = dir.y * up.z - dir.z * up.y;
+            side.y = dir.z * up.x - dir.x * up.z;
+            side.z = dir.x * up.y - dir.y * up.x;
+            d.x = side.x * 2.0f;
+            d.y = side.y * 2.0f;
+            d.z = side.z * 2.0f;
+            D_80128FDC.x = pos.x + d.x;
+            D_80128FDC.y = pos.y + d.y;
+            D_80128FDC.z = pos.z + d.z;
+            d.x = side.x * -2.0f;
+            d.y = side.y * -2.0f;
+            d.z = side.z * -2.0f;
+            D_80128FE8.x = pos.x + d.x;
+            D_80128FE8.y = pos.y + d.y;
+            D_80128FE8.z = pos.z + d.z;
+            d.x = 2.0f * dir.x;
+            d.y = 2.0f * dir.y;
+            d.z = 2.0f * dir.z;
+            D_80128FF4.x = pos.x + d.x;
+            D_80128FF4.y = pos.y + d.y;
+            D_80128FF4.z = pos.z + d.z;
+            d.x = dir.x * -2.0f;
+            d.y = dir.y * -2.0f;
+            d.z = dir.z * -2.0f;
+            D_80129000.x = pos.x + d.x;
+            D_80129000.y = pos.y + d.y;
+            D_80129000.z = pos.z + d.z;
+            Player_dropCorner(this, &D_80128FDC);
+            Player_dropCorner(this, &D_80128FE8);
+            Player_dropCorner(this, &D_80128FF4);
+            Player_dropCorner(this, &D_80129000);
+            dir.x = D_80128FF4.x - D_80129000.x;
+            dir.y = D_80128FF4.y - D_80129000.y;
+            dir.z = D_80128FF4.z - D_80129000.z;
+            side.x = D_80128FDC.x - D_80128FE8.x;
+            side.y = D_80128FDC.y - D_80128FE8.y;
+            side.z = D_80128FDC.z - D_80128FE8.z;
+            up.x = side.y * dir.z - side.z * dir.y;
+            up.y = side.z * dir.x - side.x * dir.z;
+            up.z = side.x * dir.y - side.y * dir.x;
+            if (!Vec_isZero(&dir) && !Vec_isZero(&up)) {
+                vec3_normalize(&dir, &dir);
+                vec3_normalize(&up, &up);
+                turnTo(&dir, &up);
+            }
+            pos.x = D_80128FDC.x + D_80128FE8.x;
+            pos.y = D_80128FDC.y + D_80128FE8.y;
+            pos.z = D_80128FDC.z + D_80128FE8.z;
+            Vec_scaleBy(&pos, 0.5f);
+            pos.z += 0.25f;
+            moveTo(&pos, 1);
+            return;
+        }
+        case 19:
+            gGameSubContext->takeDamage(20);
+            break;
+    }
+}
+#else
 INCLUDE_ASM("src/seg2/player", custom__6PlayerUc);
+#endif
 
 INCLUDE_RODATA("src/seg2/player", D_800BA504);
 
@@ -520,7 +1069,207 @@ INCLUDE_RODATA("src/seg2/player", D_800BA544);
 
 INCLUDE_RODATA("src/seg2/player", D_800BA54C);
 
+// TrickCounter::func_80107500, inlined into render.
+static inline void Player_showTrick(TrickCounter* t, const char* lbl, s32 a2, s32 a3) {
+    UiManager* hud = gUiManager;
+    char buf[0x18];
+
+    t->shown = a2;
+    t->unk2C = a3;
+    t->label = lbl;
+    hud->setTrickName(lbl);
+    if (t->shown != 0) {
+        sprintf(buf, D_800BA384, t->shown);
+    } else {
+        buf[0] = 0;
+    }
+    hud->setTrickPoints(buf);
+    if (t->unk2C != 0) {
+        sprintf(buf, D_800BA388, t->unk2C);
+    } else {
+        buf[0] = 0;
+    }
+    hud->setTrickScore(buf);
+}
+
+// vfunc27: draws the player and its markers: on delivery levels (kind 0) the bobbing arrows
+// ("RRAR") over the nearest house's objects within 50 units (shrinking from 40), on scored levels
+// an arrow toward the nearest house; the style trick's name and points while one runs
+// ("SUPERMAN", "TABLETOP", "HANDSTAND", "TAILWHIP" by the throw held); the aim marker over the
+// target; the shadow without the z-buffer; the player half-transparent while stunned.
+#ifdef NON_MATCHING
+s32 Player::render() {  // differs: draft: 0x58 bytes longer; one more saved float and a different allocation
+    Vec3f p;
+    Vec3f d;
+    Vec3f a;
+    Vec3f b;
+    Vec3f c;
+    Vec3f e;
+    Vec3f f;
+    Vec3f g;
+    GolRenderDevice* dev;
+    GameContext* ctx;
+    s32 r;
+    s32 show;
+
+    if (!(flags & 1)) {
+        return 0;
+    }
+    show = FALSE;
+    if (gRoundClock->running != 0) {
+        show = gRouteMap->unk60 > 0;
+    }
+    if (show) {
+        if (gGameSubContext->getState() == 5 && gLevelTable->levels[gGameSubContext->unkE4]->unk24 == 0) {
+            s32 index = gRouteMap->getNearestHouse(&p);
+
+            if (index != -1) {
+                f32 dist;
+
+                d = pos;
+                dist = sqrtf((d.x - p.x) * (d.x - p.x) + (d.y - p.y) * (d.y - p.y) + (d.z - p.z) * (d.z - p.z));
+                if (dist < 50.0f) {
+                    f32 size = 1.0f;
+                    House* house;
+                    f32 bob;
+                    u32 i;
+
+                    if (dist > 40.0f) {
+                        size = (50.0f - dist) * 0.1f;
+                    }
+                    house = gRoute->getHouse(index);
+                    bob = __cosf((f32)gRoundClock->clock * 0.012f);
+                    gChaseCamera->getOrientation(&a, &b);
+                    c = D_800BA538;
+                    e = a;
+                    e.x = -e.x;
+                    e.z = -e.z;
+                    e.y = -e.y;
+                    for (i = 0; i < house->objCount; i++) {
+                        GameObject* o = house->objs[i];
+                        GameObject* arrow;
+                        f32 scale;
+
+                        p = o->pos;
+                        o->getOrientation(&f, &g);
+                        d.x = f.y * g.z - f.z * g.y;
+                        d.y = f.z * g.x - f.x * g.z;
+                        d.z = f.x * g.y - f.y * g.x;
+                        switch (o->desc->unk70) {
+                            case 1:
+                                p.x += 2.0f * f.x;
+                                p.y += 2.0f * f.y;
+                                p.z += 2.0f * f.z;
+                                break;
+                            case 2:
+                                p.x += 2.0f * d.x;
+                                p.y += 2.0f * d.y;
+                                p.z += 2.0f * d.z;
+                                break;
+                            case 3:
+                                p.x += f.x * -2.0f;
+                                p.y += f.y * -2.0f;
+                                p.z += f.z * -2.0f;
+                                break;
+                            case 4:
+                                p.x += d.x * -2.0f;
+                                p.y += d.y * -2.0f;
+                                p.z += d.z * -2.0f;
+                                break;
+                        }
+                        p.z += bob + 7.0f;
+                        arrow = gObjectNameTable->find(D_800BA544);
+                        scale = arrow->getScale();
+                        arrow->setScale(scale * size);
+                        arrow->appear();
+                        arrow->moveTo(&p, 1);
+                        arrow->turnTo(&c, &e);
+                        arrow->render();
+                        arrow->disappear();
+                        arrow->setScale(scale);
+                    }
+                }
+            }
+        }
+        if (gLevelTable->isScoredLevel() && gRouteMap->getNearestHouse(&p) != -1) {
+            GameObject* arrow = gObjectNameTable->find(D_800BA544);
+            f32 scale;
+
+            a = D_800BA54C;
+            b = pos;
+            d.x = p.x - b.x;
+            d.y = p.y - b.y;
+            d.z = p.z - b.z;
+            vec3_normalize(&d, &d);
+            c.x = d.x * 4.0f;
+            c.y = d.y * 4.0f;
+            c.z = d.z * 4.0f;
+            b.x += c.x;
+            b.y += c.y;
+            b.z = b.z + c.z + 2.0f;
+            scale = arrow->getScale();
+            arrow->appear();
+            arrow->moveTo(&b, 1);
+            arrow->obj->obj->entity->setOrientation(&d, &a);
+            arrow->setScale(scale * 0.5f);
+            arrow->render();
+            arrow->setScale(scale);
+            arrow->disappear();
+        }
+    }
+    if (unk238 != 0) {
+        UiManager* hud;
+
+        sprintf((char*)&p, D_800BA388, unk238);
+        if (unk184 != 0) {
+            strcpy(D_80129620, "SUPERMAN");
+        } else if (unk188 != 0) {
+            strcpy(D_80129620, "TABLETOP");
+        } else if (unk18C != 0) {
+            strcpy(D_80129620, "HANDSTAND");
+        } else if (unk190 != 0) {
+            strcpy(D_80129620, "TAILWHIP");
+        }
+        Player_showTrick(&tricks, D_80129620, unk238 / 6, unk238 / 500);
+    } else {
+        gUiManager->unkC8 = 0;
+    }
+    if (unk258 > 0 && unk25C != 0) {
+        GameObject* mark = gObjectNameTable->find(D_800BA418);
+
+        ((GameObject*)unk25C)->getObjectCenter(&p);
+        gCameraRig->project(&p, &d);
+        d.x = d.x * 32.0f / gScreenWidth - 16.0f;
+        d.y = 12.0f - d.y * 24.0f / gScreenHeight;
+        mark->moveTo(&d, 1);
+        mark->render();
+    }
+    ctx = gGameContextPtr;
+    ((GolRenderDevice*)ctx->unk48->unk78)->disableZBuffer(0);
+    placeShadow(unk1B8);
+    ((GolRenderDevice*)ctx->unk48->unk78)->enableZBuffer();
+    if (gRoundClock->unk38 != 0) {
+        unk1D8 = 0;
+    }
+    if (unk1D8 > 0) {
+        gChaseCamera->setBlendRate((5000 - unk1D8) * 0.0194f + 3.0f);
+        ((GolRenderDevice*)ctx->unk48->unk78)->setAlphaOverride(0x40, 1);
+        r = obj->draw();
+        ((GolRenderDevice*)ctx->unk48->unk78)->clearAlphaOverride();
+    } else {
+        r = obj->draw();
+    }
+    if (effects != NULL) {
+        effects->draw();
+    }
+    if ((flags >> 4) & 1) {
+        showDebugBoxes();
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("src/seg2/player", render__6Player);
+#endif
 
 // vfunc54: a crash into `other`: unless the player is on a ramp, a comic-book word ("OW",
 // "CRASH", "KAPOW", "SMACK", from the random table) in the "FXfont2" effect, sized by the
@@ -1426,11 +2175,38 @@ void TrickCounter::func_80107500(const char* lbl, s32 a2, s32 a3) {
     hud->setTrickScore(buf);
 }
 
-INCLUDE_RODATA("src/seg2/player", D_800BA884);
+#ifdef NON_MATCHING
+// The out-of-line copies of TrickCounter's in-class members (types/player.h), which the original
+// emits here through #pragma implementation; driving_motion calls startJump.
+// differs: matches; written as free functions with the members' linker names, which gen_c does
+// not count as definitions (the header's bodies can't be emitted here while the vtable is a stub)
+void TrickCounter_startJump(TrickCounter* t) {
+    t->turns[3] = 0;
+    t->turns[2] = 0;
+    t->turns[1] = 0;
+    t->turns[0] = 0;
+    t->angle[0] = t->angle[1] = 0.0f;
+    t->rate[0] = t->rate[1] = 1.0f;
+}
 
+TrickCounter* TrickCounter_construct(TrickCounter* t) {
+    t->turns[0] = 0;
+    t->turns[1] = 0;
+    t->turns[2] = 0;
+    t->turns[3] = 0;
+    t->angle[0] = 0.0f;
+    t->angle[1] = 0.0f;
+    t->rate[0] = 0.0f;
+    t->rate[1] = 0.0f;
+    t->label = NULL;
+    t->points = 0;
+    return t;
+}
+#else
 INCLUDE_ASM("src/seg2/player", startJump__12TrickCounter);
 
 INCLUDE_ASM("src/seg2/player", __12TrickCounter);
+#endif
 
 // Accessors (inline in the original header, emitted here in reverse order of definition).
 
@@ -1608,11 +2384,11 @@ void Player::func_80107860(s32 v) {
     }
 }
 
-s32 Player::func_80107884() {
+CollideObject* Player::func_80107884() {
     return unk234;
 }
 
-void Player::func_80107890(s32 v) {
+void Player::func_80107890(CollideObject* v) {
     unk234 = v;
 }
 

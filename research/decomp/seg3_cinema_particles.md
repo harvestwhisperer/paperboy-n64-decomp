@@ -7,8 +7,9 @@
   file, taken from the attached object or the event, or following a joint of the jointed model
   (the scene's update, `update__15CinemaParticlesl`, moves the emitter with the joint). Stopping it frees
   the slot.
-- Strings: none. Data owned: the token switch's jump table (compiled), the vtable (stub,
-  `#pragma interface`, before `vfunc2`'s 1.0f as in the ROM), then linker junk
+- Strings: none. Data owned: the token switch's jump table (compiled), the vtable (compiled,
+  `#pragma implementation`: `begin` and the functions after it are an inline tail in reverse
+  order of definition, so the vtable comes before `begin`'s 1.0f as in the ROM), then linker junk
   (`pad/seg3_80129C0C`).
 - Types: `include/types/cinema_particles.h`.
 - Versions: none.
@@ -27,7 +28,7 @@
 | `resetParticles__15CinemaParticles` | clears the fields and the base's | — | matching | |
 | `initParticles__15CinemaParticles` | clears the fields | constructor | matching | |
 | `__15CinemaParticles` | constructor | F5C80 | matching (asm label) | |
-| `_._15CinemaParticles` | the compiler's implicit destructor | vtable | asm (emitted with the vtable) | `_._15CinemaParticles` |
+| `_._15CinemaParticles` | the compiler's implicit destructor | vtable | matching (the implicit destructor, last in the inline tail; pass 8) | |
 
 The emitter updates in `update__15CinemaParticlesl` go through two `static inline` helpers that test the
 slot's emitter: written in place, jump threading skips the second test the ROM keeps.

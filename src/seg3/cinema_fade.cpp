@@ -101,11 +101,8 @@ void CinemaFade::initFade() {
     color.a = 0;
 }
 
-INCLUDE_RODATA("src/seg3/cinema_fade", _vt.10CinemaFade);
-
 CinemaFade::CinemaFade() {
     initFade();
 }
 
-// The compiler's implicit destructor (_._10CinemaFade), emitted with the vtable.
-INCLUDE_ASM("src/seg3/cinema_fade", _._10CinemaFade);
+// The implicit destructor (_._10CinemaFade) and the vtable are emitted here.

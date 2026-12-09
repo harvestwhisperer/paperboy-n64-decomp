@@ -13,7 +13,7 @@
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `update__12HomingMotionl` | vfunc4: moves on the ground | vtable | asm | |
+| `update__12HomingMotionl` | vfunc4: steers toward the target (`getTargetCenter__14ScriptedObjectP5Vec3f`): the velocity turns toward it (96/s, harder the more it points away), climbs or drops toward its height (16/s), follows the ground probe on the ground; emits the player's "FXturbo" particles from the object | vtable | NON_MATCHING tier 3 (pass 8) | |
 | `_._12HomingMotion` | destructor | | matching (`.set` alias) | `_._12HomingMotion` |
 | `__12HomingMotion` | constructor (kind 0x34) | motion_state_factory | matching (asm label) | `__12HomingMotion` |
 | `begin__12HomingMotion` | vfunc3: sets off at key 0x32's speed | vtable | matching | |

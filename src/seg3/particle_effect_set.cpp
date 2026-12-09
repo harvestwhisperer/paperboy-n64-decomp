@@ -1,22 +1,37 @@
+#pragma implementation "particle_effect_set.h"
 #include "common.h"
 #include "types/particle_effect_set.h"
+#include "src/seg3/particle_effect_set.h"
+
+// The accessors are emitted at the end in reverse order of definition, after the text parser's
+// implicit destructor, which comes from the header included after them.
+
+inline u32 ParticleEffectSet::getEffectCount() {
+    return descCount;
+}
+
+inline u32 ParticleEffectSet::getEmitterCount() {
+    return emitterCount;
+}
+
+inline s32 ParticleEffectSet::isLoaded() {
+    return descs != NULL;
+}
+
+inline s32 ParticleEffectSet::getHeapId() {
+    return gParticleEffectSetHeapId;
+}
+
 #include "types/emitter_desc.h"
 #include "types/gol_text_parser.h"
 #include "types/gol_bin_parser.h"
 #include "src/main/operator_new.h"
 #include "src/main/game_main.h"
-#include "src/seg3/particle_effect_set.h"
 
-// "", ".emb" (load's literals).
-INCLUDE_RODATA("src/seg3/particle_effect_set", D_80129E10);
-
-#ifdef NON_MATCHING
 // Loads the set: `count` emitters (particle systems from `platform`), and the descriptions of the
 // `.emb` file `path` (binary or text).
 void ParticleEffectSet::load(u32 count, N64Platform* platform, GolRenderDevice* dev, MaterialAnim* maf,
                                  const char* path, s32 binary) {
-    // differs: matches; compiled, it makes the parser's local vtable copy, which the compiler
-    // puts after this class's vtable (a stub until its destructor has its name)
     GolFileParser* parser;
     u32 i;
 
@@ -64,12 +79,6 @@ void ParticleEffectSet::load(u32 count, N64Platform* platform, GolRenderDevice* 
         emitters[i].setup(platform, dev);
     }
 }
-#else
-INCLUDE_ASM("src/seg3/particle_effect_set", load__17ParticleEffectSetUlP11N64PlatformP15GolRenderDeviceP12MaterialAnimPCcl);
-#endif
-
-// The local copy of the text parser's vtable (EmbTextParser).
-INCLUDE_RODATA("src/seg3/particle_effect_set", D_80129E20);
 
 // Starts the description `name` on a free emitter, else on the one running the description of
 // lowest priority (if lower than this one's), at `pos` and turned to `forward`/`up` when given.
@@ -238,8 +247,6 @@ void ParticleEffectSet::clear() {
     emitterCount = 0;
 }
 
-INCLUDE_RODATA("src/seg3/particle_effect_set", _vt.17ParticleEffectSet);
-
 ParticleEffectSet::~ParticleEffectSet() {
     ParticleEffectSet::clear();
 }
@@ -249,23 +256,4 @@ ParticleEffectSet::ParticleEffectSet() {
     descs = NULL;
     descCount = 0;
     emitterCount = 0;
-}
-
-// The compiler's local destructor of the text parser (func_801357B0), behind its vtable copy.
-INCLUDE_ASM("src/seg3/particle_effect_set", func_801357B0);
-
-s32 ParticleEffectSet::getHeapId() {
-    return gParticleEffectSetHeapId;
-}
-
-s32 ParticleEffectSet::isLoaded() {
-    return descs != NULL;
-}
-
-u32 ParticleEffectSet::getEmitterCount() {
-    return emitterCount;
-}
-
-u32 ParticleEffectSet::getEffectCount() {
-    return descCount;
 }

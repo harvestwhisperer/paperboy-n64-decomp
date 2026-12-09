@@ -15,11 +15,11 @@ class WanderMotion : public MotionState {
     /* 0x0C */ u8 padC[0x10 - 0xC];
     /* 0x10 */ f32 radius;
     /* 0x14 */ u8 pad14[0x1C - 0x14];
-    /* 0x1C */ s32 unk1C;
+    /* 0x1C */ f32 turn;      // this update's turn (radians)
     /* 0x20 */ f32 rate;
     /* 0x24 */ f32 speed;
-    /* 0x28 */ u8 pad28[0x2C - 0x28];
-    /* 0x2C */ s32 unk2C;
+    /* 0x28 */ s32 wobble;    // a random walk of the turn, 16-bit angle units
+    /* 0x2C */ s32 returning; // set while it turns back toward the centre
     /* 0x30 */ u8 pad30[0x70 - 0x30];
     /* 0x70 */ Vec3f up;
     /* 0x7C */ Vec3f side;

@@ -1,8 +1,7 @@
 #ifndef PARTICLE_EFFECT_SET_H
 #define PARTICLE_EFFECT_SET_H
 
-// The vtable stays asm (INCLUDE_RODATA in particle_effect_set) while the constructor and destructor wait
-// for their names: this keeps the compiler from emitting it.
+// particle_effect_set emits the vtable and the inline members (#pragma implementation).
 #pragma interface
 
 #include "common.h"
