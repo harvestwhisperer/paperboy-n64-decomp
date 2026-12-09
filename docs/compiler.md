@@ -769,3 +769,20 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   through a local is scheduled into the call's delay slot (`advance__5Moviel`).
 - `a < n && b <= c` with the second test materialised (`sltu; xori 1; beqz`) is a `static inline`
   helper returning `b <= c` (`startStopEvents__5MovieUlUl`).
+- An implicit destructor emitted with the vtable (`jal` to the base destructor only, no vptr
+  store) needs the class to declare no destructor; an explicit empty `~X() {}` stores the vptr.
+  With the key function compiled and no `#pragma interface` the vtable and that destructor come
+  out at the end; when the ROM's vtable precedes later functions' literals, those functions are an
+  inline tail under `#pragma implementation`, the implicit destructor last (seg3 cinema_fade ..
+  cinema_positional_sound).
+- Two vtables compiled in one TU (the class's and a leaf parser's local copy) come out in reverse
+  order of class definition; the local copy's implicit destructor lands ahead of the TU's inline
+  accessors when the parser's header is included after their definitions (`particle_effect_set`).
+- `t->a[0] = t->a[1] = 0.0f` stores `a[1]` first through an FPR (`mtc1 $zero`); the separate
+  stores give `sw $zero` (`startJump__12TrickCounter`'s out-of-line copy).
+- `half = strlen(s) >> 1` converted to float goes through a double (unsigned); the ROM's
+  `srl; cvt.s.w` is `(s32)(strlen(s) >> 1)` (`emitText__14ParticleEffectPCcl`).
+- The low byte of a `u16` table entry (`lbu 1(addr)`) is `(u8)table[i]`; reading it through a
+  `u8*` folds the 1 into the table's address (`draw__11TrailEffect`).
+- A product the ROM loads first (`e->scale * anim->unk40` before `speed * 30.0f`) is a local
+  computed before the expression that uses it (`begin__15AnimationMotion`).
