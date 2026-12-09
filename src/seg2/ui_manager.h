@@ -19,6 +19,16 @@ extern UiManager_Action* gPreGameActions;
 extern UiManager_Action* gCinemaActions;
 extern UiManager_Action* gPaperActions;
 extern UiManager_Action* gPakCheckActions;
+// The TU's .data, defined in C once every function is: the clock second last warned about,
+// the crash hints (pairs of lines), the low-paper blink counter, the "DEMO" pulse, the attract
+// screens and the hint idle time.
+extern s32 sLastClockSecond;
+extern const char* gCrashQuips[];
+extern s32 sLowPaperBlink;
+extern u8 sDemoPulse;
+extern s32 gDemoScreenIndex;
+extern const char* gDemoScreens[28];
+extern s32 sHintIdleTime;
 }
 
 #endif

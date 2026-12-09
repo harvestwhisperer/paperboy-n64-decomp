@@ -96,6 +96,7 @@ class UiManager : public ObjectTable {
     void handleAction(u32 action);
     void enterScreen(UiElement* screen);
     void showLevelSelect();
+    void placeAtPlayer(UiElement* e, GameObject* anchor, f32 x, f32 y, f32 z) asm("placeAtPlayer");
     void setTrickScore(const char* text);
     void setTrickPoints(const char* text);
     void setTrickName(const char* text);
