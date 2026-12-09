@@ -39,14 +39,23 @@ Estimates and conventions the outputs rely on (details in `docs/resources.md`):
 
 ## Rebuilding from the converted forms
 
-`tools/assets/rebuild.py [KIND ...]` writes converted files back into `assets/jam/` (only the
-files whose bytes change); `make` then packs them into the ROM. `make assets-check` is the
-round-trip gate: it converts each rebuilding kind into a temporary directory, rebuilds, and
-fails unless every file comes back byte-identical.
+`tools/assets/rebuild.py [KIND ...]` builds the files whose converted form was edited and writes
+them into `assets/jam/`; `make` then packs them into the ROM. A converted file counts as edited
+when it differs from what `extract.py` would write from the archive's current file, so untouched
+or stale forms never overwrite anything; one file edited in two forms (say its `.txt` and its
+JSON) with different results is an error. `make assets-check` is the round-trip gate: it
+converts each rebuilding kind into a temporary directory, builds every file, and fails unless
+each comes back byte-identical.
 
 | Kind | Built from | Rules | Round trip |
 |---|---|---|---|
+| `tokens` | `tokens/GAMEDATA/.../<file>.txt` | the text form as written (value types, structs and repeats are in the text) | 3,444/3,444 |
 | `textures` | `textures/GAMEDATA/.../<NAME>.png` | the BMP's size and depth stay; an indexed PNG (indices within the depth) or an RGB(A) PNG using only palette colours; alpha is ignored (colour keys come from the TDB/IDB/FDB) | 473/473 |
+
+Converters that write JSON build their files as plain tokens (`_gamedata.Writer`), compiled the
+way the original tools did (`gol_bin.compile_tokens`: i32 and f32 values, `EXT` keywords from
+0x100, a run of 4+ same-type tokens as one `REPEAT`). That reproduces every file without struct
+definitions (1,476); the struct rules (models, MDB, 44 TDB, 11 WDB) are not recovered yet.
 
 Images are encoded in archive order with the recovered LZSS encoder (`tools/assets/_lzss.py`),
 which replays the original tool's block buffer (`config/jam/bmp_buffer.tsv`); an edited image
@@ -54,8 +63,8 @@ compresses validly whatever that buffer holds. When an edited file shares its da
 other entries (the same image in several directories), `ljam.py pack` stores it separately
 and says so; edit every copy to change them all.
 
-A token file's text can be edited and built back: `tools/assets/gol_bin.py build X.GDB.txt
-assets/jam/GAMEDATA/.../X.GDB`, then `make`.
+A single token file can also be built by hand: `tools/assets/gol_bin.py build X.GDB.txt
+assets/jam/GAMEDATA/.../X.GDB`.
 
 ## Archive contents
 

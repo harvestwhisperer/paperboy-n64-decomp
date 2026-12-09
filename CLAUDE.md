@@ -107,8 +107,8 @@ ROMs (`baserom.z64` = `us`, `baserom.pal.z64`) sit in the repo root, untracked. 
   unless the game has them, like OBB's `gObbKeywords`).
 - Converters are kind modules in `tools/assets/` (`KIND`, `ORDER`, `DOC`, `extract(out)`), found by
   `tools/assets/extract.py`; they follow the game's readers and cite them. A kind that can build
-  files back also defines `rebuild(src, out, write)` (`tools/assets/rebuild.py` writes into
-  `assets/jam/`); each must pass `make assets-check` byte-identically (images do).
+  files back also defines `rebuild(src, every)` (`tools/assets/rebuild.py` writes the edited ones
+  into `assets/jam/`); each must pass `make assets-check` byte-identically.
 
 ## Toolchain facts
 

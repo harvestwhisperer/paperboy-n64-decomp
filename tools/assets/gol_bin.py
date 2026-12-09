@@ -6,6 +6,8 @@ Most files in the LJAM archive (*.GDB, *.MDB, *.LDB, *.OBB, ...) are token strea
 
 - decodes a stream into events that keep every encoding choice (`decode`), and encodes them
   back byte for byte (`encode`);
+- compiles a plain token sequence the way the original tools did (`compile_tokens`), so a
+  converter can write tokens and get the archive's bytes;
 - prints them as text (`to_text`) and parses that text back (`from_text`), so a file can be
   read, edited and rebuilt;
 - reads a stream the way the game does (`Reader`: typed values, struct and repeat expansion),
@@ -214,6 +216,47 @@ def encode(events):
         elif k == "array":
             out.append(ARRAY)
             out += e[1]
+    return bytes(out)
+
+
+def compile_tokens(tokens):
+    """The original compiler's bytes for a plain token sequence (`Reader` tuples: ("key", id),
+    ("int", v), ("float", v), ("str", s), ("{"/"}"/"["/"]", None)). Its rules, which reproduce
+    every struct-free file in the archive: ints are i32 and floats f32; keywords from 0x100 use
+    EXT; a run of 4 or more tokens of the same type (the same keyword or punctuation, or values
+    of the same type) is one REPEAT (at most 0xFFFF per REPEAT). Files with struct definitions
+    (models, MDB, some TDB/WDB) follow further rules not reproduced here."""
+    units = []
+    for k, v in tokens:
+        if k == "key":
+            if not 0x27 <= v <= 0xFFFF:
+                raise ValueError(f"keyword {v:#x} out of range")
+            units.append((bytes([EXT]) + struct.pack("<H", v) if v >= 0x100 else bytes([v]), b""))
+        elif k in PUNCT_TOK:
+            units.append((bytes([PUNCT_TOK[k]]), b""))
+        elif k == "int":
+            units.append((bytes([INT]), struct.pack("<i", v)))
+        elif k == "float":
+            units.append((bytes([FLOAT]), struct.pack("<f", v)))
+        elif k == "str":
+            if "\0" in v:
+                raise ValueError("a string with a NUL")
+            units.append((bytes([STRING]), v.encode("latin1") + b"\0"))
+        else:
+            raise ValueError(f"token kind {k!r}")
+    out = bytearray()
+    i = 0
+    while i < len(units):
+        j = i + 1
+        while j < len(units) and units[j][0] == units[i][0] and j - i < 0xFFFF:
+            j += 1
+        if j - i >= 4:
+            out += bytes([REPEAT]) + struct.pack("<H", j - i) + units[i][0]
+            out += b"".join(u[1] for u in units[i:j])
+        else:
+            for t, payload in units[i:j]:
+                out += t + payload
+        i = j
     return bytes(out)
 
 

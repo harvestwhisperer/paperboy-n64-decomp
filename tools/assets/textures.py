@@ -158,13 +158,14 @@ def read_png(path: Path, orig: "T.Bmp") -> list:
     return out, list(orig.palette)
 
 
-def rebuild(src: Path, out: Path, write: bool) -> Result:
-    """Write each `src/GAMEDATA/.../<NAME>.png` back to `out/GAMEDATA/.../<NAME>.BMP` (only files
-    whose bytes change); with write=False, report every BMP that would differ."""
+def rebuild(src: Path, every: bool) -> tuple:
+    """BMP bytes from `src/GAMEDATA/.../<NAME>.png`: for the PNGs whose pixels or palette differ
+    from the archive's BMP (every=True: all). Every image goes through the block buffer in
+    archive order, edited or not, so each is encoded as the original tool would have."""
     r = Result()
     patches = buffer_patches()
     buf = _lzss.BlockBuffer()
-    same = changed = 0
+    files = {}
     for path in jamfs.by_ext("BMP"):
         if path in patches:
             p = patches[path]
@@ -173,24 +174,20 @@ def rebuild(src: Path, out: Path, write: bool) -> Result:
             else:
                 buf.buf[p[0]:p[0] + len(p[1])] = p[1]
         orig = T.read_bmp(jamfs.read(path))
+        rows, pal = [list(x) for x in orig.rows], list(orig.palette)
         try:
             rows, pal = read_png(src / f"{path.rpartition('.')[0]}.png", orig)
-            data = T.write_bmp(orig.width, orig.height, orig.bpp, pal, rows, buf)
         except (OSError, T.BmpError, png.Error) as e:
             r.problems.append(f"{path}: {e}")
-            stream = T.pixel_stream(orig.bpp, orig.rows)  # the replay goes on with the archive's
-            for i in range(0, len(stream), _lzss.BLOCK):
-                buf.load(stream[i:i + _lzss.BLOCK])
-            continue
-        dest = out / path
-        if dest.exists() and dest.read_bytes() == data:
-            same += 1
-            continue
-        changed += 1
-        if write:
-            dest.write_bytes(data)
-        else:
-            r.problems.append(f"{path}: differs from the PNG's rebuild")
-    verb = "written" if write else "differ"
-    r.summary = f"{same + changed} images: {same} unchanged, {changed} {verb}"
-    return r
+        if every or rows != [list(x) for x in orig.rows] or pal != list(orig.palette):
+            try:
+                files[path] = T.write_bmp(orig.width, orig.height, orig.bpp, pal, rows, buf)
+                continue
+            except T.BmpError as e:
+                r.problems.append(f"{path}: {e}")
+                rows = [list(x) for x in orig.rows]
+        stream = T.pixel_stream(orig.bpp, rows)
+        for i in range(0, len(stream), _lzss.BLOCK):
+            buf.load(stream[i:i + _lzss.BLOCK])
+    r.summary = f"{len(jamfs.by_ext('BMP'))} images"
+    return r, files

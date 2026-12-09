@@ -4,6 +4,9 @@ Writes `<archive path>.txt` for each file whose extension is in TOKEN_EXTS: the 
 form (`gol_bin.py build` turns it back into the same bytes), keywords named from
 tools/assets/keywords/<EXT>.tsv. Each file is checked: decode, text, re-encode must give the
 original bytes. Format: docs/resources.md (token files).
+
+Rebuild (`tools/assets/rebuild.py tokens`): an edited `.txt` is encoded back as written (every
+encoding choice is in the text: value types, structs, repeats), so all 3,444 round-trip.
 """
 from __future__ import annotations
 
@@ -45,3 +48,29 @@ def extract(out: Path) -> Result:
         n += 1
     r.summary = f"{n} files"
     return r
+
+
+def _text(path: str, keys: dict) -> str:
+    return gol_bin.to_text(gol_bin.decode(jamfs.read(path)), keys, header=path)
+
+
+def rebuild(src: Path, every: bool) -> tuple:
+    """Token files from `src/GAMEDATA/.../<file>.txt`: those whose text differs from the
+    archive file's (every=True: all)."""
+    r = Result()
+    names = {}
+    files = {}
+    for path in jamfs.by_ext(*TOKEN_EXTS):
+        f = src / f"{path}.txt"
+        if not f.exists():
+            continue
+        keys = names.setdefault(jamfs.ext(path), gol_bin.load_keys(jamfs.ext(path)))
+        text = f.read_text()
+        if not every and text == _text(path, keys):
+            continue
+        try:
+            files[path] = gol_bin.encode(gol_bin.from_text(text, keys))
+        except Exception as e:  # noqa: BLE001 - every failure is reported
+            r.problems.append(f"{path}: {e}")
+    r.summary = f"{len(jamfs.by_ext(*TOKEN_EXTS))} token files"
+    return r, files

@@ -12,10 +12,17 @@ calls the format readers make (src/main/gol_file_parser.cpp):
 
 The game takes a mismatched token silently (readInt of a float keeps the last int); here it is
 a FormatError, so a converter fails loudly where the file and the reader disagree.
+
+`Writer` is the reverse, for rebuilding a file from its converted form: the same calls append
+plain tokens, and `bytes()` compiles them as the original tools did (`gol_bin.compile_tokens`).
+`same_json(path, obj)` tells whether a converted JSON file still holds what the converter would
+write now (a rebuild skips it then).
 """
 from __future__ import annotations
 
+import json
 import re
+from pathlib import Path
 
 import gol_bin
 
@@ -101,6 +108,72 @@ class Parser:
         n = self.read_int()
         self.expect("]")
         return n
+
+
+class Writer:
+    """Plain tokens in Parser's terms; `bytes()` gives the file."""
+
+    def __init__(self):
+        self.toks = []
+
+    def key(self, k):
+        """A keyword by id (punctuation ids 5-8 as punctuation)."""
+        self.toks.append({5: ("{", None), 6: ("}", None), 7: ("[", None), 8: ("]", None)}.get(k, ("key", k)))
+
+    def punct(self, p):
+        self.toks.append((p, None))
+
+    def int(self, v):
+        if isinstance(v, bool) or not isinstance(v, int):
+            raise FormatError(f"expected an integer, got {v!r}")
+        self.toks.append(("int", v))
+
+    def float(self, v):
+        if isinstance(v, bool) or not isinstance(v, (int, float)):
+            raise FormatError(f"expected a number, got {v!r}")
+        self.toks.append(("float", float(v)))
+
+    def str(self, v):
+        if not isinstance(v, str):
+            raise FormatError(f"expected a string, got {v!r}")
+        self.toks.append(("str", v))
+
+    def vec(self, vs, n=3):
+        if len(vs) != n:
+            raise FormatError(f"expected {n} numbers, got {vs!r}")
+        for v in vs:
+            self.float(v)
+
+    def value(self, kind, v):
+        """A token as `Parser.next()` returned it: (kind, value)."""
+        if kind == "key":
+            self.key(v)
+        elif kind in ("{", "}", "[", "]"):
+            self.punct(kind)
+        else:
+            getattr(self, kind)(v)
+
+    def begin_array(self, n):
+        """`[ n ] {`"""
+        self.counted(n)
+        self.punct("{")
+
+    def counted(self, n):
+        """`[ n ]`"""
+        self.punct("[")
+        self.int(n)
+        self.punct("]")
+
+    def bytes(self):
+        return gol_bin.compile_tokens(self.toks)
+
+
+def same_json(path, obj):
+    """True if the JSON file at `path` holds `obj` (as written: tuples are lists)."""
+    try:
+        return json.loads(Path(path).read_text()) == json.loads(json.dumps(obj))
+    except (OSError, ValueError):
+        return False
 
 
 def round_f32(v):
