@@ -76,7 +76,7 @@ class UiRoundResults : public UiElement {
     void drawHitTally();
     void drawBossOutcome();
     void drawMedalResult();
-    void drawLevelResults();
+    void drawLevelResults(s32 kind) asm("drawLevelResults__14UiRoundResults");
     void tickStepTimer(s32 steps);
     void runStep(s32 steps);
     void advanceStep();

@@ -6,6 +6,7 @@
 extern "C" {
 // The results screen's step: 3 the houses, 4 the other results, 5 done.
 extern s32 gResultsStep;
+extern const char* gSecretCodes[]; // each level's secret code (hard), by level
 }
 
 #endif

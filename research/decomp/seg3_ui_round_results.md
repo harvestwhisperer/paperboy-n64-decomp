@@ -27,29 +27,32 @@
 ## Functions (ROM order)
 | Function | What | Status |
 |---|---|---|
-| `drawSubscriberHits__14UiRoundResultsl` | draws the subscribers' houses hit ("PAPR" at each, through the map camera) | asm |
-| `drawRating__14UiRoundResults` | rating, "YOU GOT %d OF %d", "MBOX" bonus | asm |
-| `drawSecretCode__14UiRoundResults` | "SECRET CODE: %s" | asm |
-| `drawUnlocks__14UiRoundResults` | step 4's results ("NEW LEVEL!", coins, boss/bonus levels) | asm |
-| `drawTimeRemaining__14UiRoundResults` | "You finished with %d second(s) remaining" | asm |
-| `drawCollected__14UiRoundResults` | fireflies/brains/frogs collected | asm |
-| `drawHitTally__14UiRoundResults`, `drawBossOutcome__14UiRoundResults`, `drawMedalResult__14UiRoundResults`, `drawLevelResults__14UiRoundResults` | other result texts (by level kind) | asm |
-| `render__14UiRoundResults` | slot 27: draws | asm |
+| `drawSubscriberHits__14UiRoundResultsl` | draws the subscribers' houses hit ("PAPR" at each, through the map camera) | NON_MATCHING tier 3 |
+| `drawRating__14UiRoundResults` | rating, "YOU GOT %d OF %d", "MBOX" bonus | matching (its `.rodata`, rows now scope `literal`) |
+| `drawSecretCode__14UiRoundResults` | "SECRET CODE: %s" (hard; route level with every subscriber hit, or kind 7 finished) | NON_MATCHING tier 3 |
+| `drawUnlocks__14UiRoundResults` | step 4's results ("NEW LEVEL!", coins, boss/bonus levels) | NON_MATCHING tier 3 |
+| `drawTimeRemaining__14UiRoundResults` | "You finished with %d second(s) remaining" | NON_MATCHING tier 3 |
+| `drawCollected__14UiRoundResults` | fireflies/brains/frogs collected (levels 6/10/15) | NON_MATCHING tier 3 |
+| `drawHitTally__14UiRoundResults` | animals/zombies/aliens hit (levels 17/22/26) | NON_MATCHING tier 3 |
+| `drawBossOutcome__14UiRoundResults` | boss levels 11/18/27 won (pulsing lines) or lost | NON_MATCHING tier 3 |
+| `drawMedalResult__14UiRoundResults` | medal texts, "+%d" for a better medal, what was had already | NON_MATCHING tier 3 |
+| `drawLevelResults__14UiRoundResults` | a non-route level's results by kind (1 points, 2 collected, 3 time, 4 hits, 7 boss), medal model, "BONUS"/"FINAL"; takes the kind (`a1`) | NON_MATCHING tier 2 |
+| `render__14UiRoundResults` | slot 27: route levels' map and steps (drawStep inlined), others' results, "A:GO" | NON_MATCHING tier 3 |
 | `tickStepTimer__14UiRoundResultsl` | step timer (5 s), sound 0x104 | NON_MATCHING tier 1 |
 | `runStep__14UiRoundResultsl` | runs the step | NON_MATCHING tier 1 |
-| `advance__14UiRoundResultsl` | slot 26: advances | asm |
+| `advance__14UiRoundResultsl` | slot 26: steps, map, medal model (animateMedal inlined), 500 ms blink | NON_MATCHING tier 3 |
 | `focusIn__14UiRoundResults` | slot 60: starts | NON_MATCHING tier 2 |
 | `advanceStep__14UiRoundResults` | leaves step 3 | NON_MATCHING tier 2 |
 | `focusOut__14UiRoundResults` | slot 61 | matching |
 | `_._14UiRoundResults` | destructor | NON_MATCHING tier 1: matches, needs its atlas name (`_._14UiRoundResults`) |
 | `__14UiRoundResults` | constructor (asm label) | matching (`__14UiRoundResults`) |
 | `release__14UiRoundResults` | slot 24 | matching |
-| `animateMedal__14UiRoundResultsl` | animates the medal object of the record's medal (`unk0` low byte 1-3) | asm (its strings precede the vtable) |
+| `animateMedal__14UiRoundResultsl` | animates the medal object of the record's medal (`unk0` low byte 1-3) | NON_MATCHING tier 1: matches; its strings are drawLevelResults's |
 | `countMissedHouses__14UiRoundResults` | counts the missed houses | matching |
 | `countMapHits__14UiRoundResults` | counts the hits after the map's `loadHouseStates__8RouteMapl` | NON_MATCHING tier 1 |
 | `startHouseCount__14UiRoundResults`, `updateHouseCount__14UiRoundResults` | count the houses delivered to | matching |
 | `drawMap__14UiRoundResults` | draws the route map | matching |
-| `drawPoints__14UiRoundResults` | "You got %d points" | asm |
+| `drawPoints__14UiRoundResults` | "You got %d points" | NON_MATCHING tier 1: matches; literals of parked functions |
 | `func_8013EFB4` | nothing | matching |
 | `drawStep__14UiRoundResults` | draws the map and the step's results | matching |
 | `updateHitCount__14UiRoundResults` | counts the hits | matching |
@@ -58,11 +61,14 @@
 | `func_8013F1CC`..`select__14UiRoundResults` | slots 74..62 | matching |
 
 ## Open questions
-- The 14 asm functions draw texts and hold most of the TU's literals; compiling them means
-  compiling the `.rodata` in order with them (and `animateMedal__14UiRoundResultsl`/`advance__14UiRoundResultsl`, whose
-  strings come before the vtable).
+- `gSecretCodes` looks like a function-local static of `drawSecretCode` (its strings, `D_8012BC60`
+  on, sit between drawRating's floats and "SECRET CODE: %s").
+- `animateMedal` is emitted after the vtable and inlined into `advance`: an inline member.
 
 ## Reported to the coordinator
+- Pass 8: `drawLevelResults__14UiRoundResults -> drawLevelResults__14UiRoundResultsl` (it takes the level kind;
+  asm label until renamed). `RouteMap` 0x648/0x64C are f32 (map screen offsets, read through a
+  helper); `GameSubContext::unk188` is an f32 angle (read through a cast).
 - Renames: `_vt.14UiRoundResults -> _vt.14UiRoundResults`, `_._14UiRoundResults -> _._14UiRoundResults`,
   `__14UiRoundResults -> __14UiRoundResults` (auto).
 - Fields: `GameSubContext::unkF4` is read signed (`lb`); `GameSubContext` 0x15C (pad15C) is read
