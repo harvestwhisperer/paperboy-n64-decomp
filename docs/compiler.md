@@ -812,4 +812,28 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   come out in place. With the source in that order, n64_app matches whole and game_main's and
   tiled_surface's pairs and functions match. The tail of small functions after `_GLOBAL_.D`
   (`gol_font_base_inline`, `tiled_surface_methods`) is the same TU's, inlined into its earlier
-  callers. Needs a per-file `-O3` (pass 8; until then the pairs are `NON_MATCHING`).
+  callers. The Makefile's `O3_SRCS` lists the files built `-O3` (`check-nm` and `compare_func` follow
+  it): n64_app so far (the others wait on a draft or a TU cut). A `static` global's pair is named
+  after the source file (`_GLOBAL_.I.src_main_n64_app.cpp`), a TU with an earlier public
+  definition after that (`_GLOBAL_.I.Game_InitHeaps`); a plain uninitialised global goes to
+  `.data`, a `static` one to `.bss`.
+- Under `-O3` a non-inline function is still inlined into later callers and also emitted.
+- Declarations at function scope vs block scope decide stack-slot reuse: a block's slots are
+  freed at its end (`makeObject__17GameObjectManagerP12ObjectRecordl`'s frame).
+- A float argument passed through a local gives `lwc1`/`mfc1`; a literal argument gives `lui`.
+- `if (a || b) given = TRUE;` gives one store, which changes register priority
+  (`checkCoin__10GameObject`).
+- A pointer local made after the first call gives the address computation before the branch
+  (`openSounds__10GameObject`).
+- A literal the ROM has twice comes from a `static inline` call wrapper (`makeBillboard`'s 1e37).
+- A function whose `a0` is overwritten unused and whose argument comes in `a1` is a method with an
+  unused `this` (`resetBar__8RoundHudPCc`, `placeAtPlayer__9UiManager...`).
+- A `u16` field written `lw` + `sb` from an `s32` needs the value in a local first:
+  `T* p = helper(); s32 v = sub->x; p->f = v;` (`UiCmd_FillLayoutChoice`).
+- A string at the head of a TU's `.rodata` that only later functions use is placed by a
+  `static inline` getter defined at that point; all its users must then be compiled
+  (ui_commands' "MCB0", "CCPT").
+- A switch where case 1 falls into case 0 unless a test sends it to default:
+  `case 1: if (!(w <= 1.0f)) goto centred; case 0: ...; default: centred: ...` (`drawChar`).
+- A character passed unextended (`lbu`, no `sll/sra`) goes to a plain `char` parameter (unsigned
+  here: `-D__CHAR_UNSIGNED__`), not `s8` (`getAdvance__12TextRendererc`).

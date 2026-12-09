@@ -57,3 +57,43 @@ Open from M:
   `WorldCollision::rayCast`'s last parameter is a `GroundSurface*`; `TrailEffectRecord_Item` and
   `TrailParams::offsets`/`unk4C..50` share a float-pair type.
 - `keepsSoundVolume__10GameObject` (flag bit 9) is doubtful: `animation_motion` stops at walls on it.
+
+## O (objects, script, camera, main leftovers)
+104 functions, none left asm. `game_object` is in its original layout (`#pragma implementation`,
+inline bodies in reverse ROM order): its 47 accessors and the old drafts `openSounds`/`checkCoin`
+match. The interpreter (`interpret__14ScriptedObjectPUc`) is a tier 3 draft with every opcode
+written out. Conflicts: `compiler.md` and `tiers.csv` appends. Renames applied: the 47 rows of
+`seg2_game_object_renames.tsv` (accessors and the five inline virtuals `init`, `nextAnim`,
+`prevAnim`, `freeze`, `unfreeze` take their compiler names), GameObjectManager's 18 labelled
+methods (`method_rename.py` self-renames) and `matchesGameMode` → `matchesDifficulty`. U's
+`buildElements` draft now passes the record to `GameObject::func_800F9EE4` (the ROM's `$a1`).
+Not applied: `func_8003DCA4` → `_._7GolFile` (a local copy); the identifiers
+`GameObject_IsActive`/`GetNext`/`SetNext` → `isActive`/`getNext`/`setNext` (their rows are now
+`..._10GameObject...`; a method rename later).
+
+The `-O3` finding: the main TUs with a static pair were built `-O3`. The Makefile's `O3_SRCS` now
+builds `n64_app` that way and the whole TU matches (its pair is named after the source file:
+`_GLOBAL_.I.src_main_n64_app.cpp`; `pad/main_800864A8` after its `.bss`). Open:
+- `game_main`: under `-O3` its pair, `Error_Halt`, `__assert` and `Game_Main` match, but
+  `Game_InitHeaps` (a draft) doesn't, and while it is a stub the `.data` global can't be defined
+  in C. Once it matches: add the file to `O3_SRCS`, define `gGameContext`, rename the pair
+  `_GLOBAL_.I.Game_InitHeaps`.
+- `tiled_surface` and `gol_font_base`: `-O3` too; `gol_font_base_inline` and
+  `tiled_surface_methods` are probably their deferred tails, not TUs of their own (a cut review).
+- `object_record`'s in-class ctor/dtor copies (4 drafts) may be the same effect.
+
+Open from O (proposals):
+- `DispatchMessage()` default constructor + inline setter (then `slamNearby` matches).
+- `Player::unk234` carries a `GameObject*` (M typed it `CollideObject*`: check which);
+  `GolApp::unk78` is a `GolRenderDevice*`.
+- `testAndSeparate__14WorldCollision` is called with the grid and with the manager as `this`:
+  probably not a `WorldCollision` method.
+- `Unk_800CA08C`'s f32 size at 0x24/0x28 is `EffectType1Record`'s/`EffectType2Record`'s (s32
+  there).
+
+## After the pass
+Game code: 5,010 / 5,539 functions matched (90.4%, was 87.1% after pass 6), 529 drafts, no asm;
+65.3% of code bytes done. 199 game TUs fully matched, the other 128 all C with drafts.
+Also in the merge: `gen_c --check` counts the symbols the built objects define (ObbParser's
+implicit destructor and TrickCounter's copies unparked); m2c tools find m2c in `external/m2c`;
+pal's linker junk `func_pal_80048A54`/`A5C`/`800C1794` folded into the following `pad/` pieces.

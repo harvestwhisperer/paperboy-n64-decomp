@@ -504,7 +504,17 @@ Open from phase 6:
     shifted build until the TU defines it); `D_80129690` is seg3's load address used by
     tu_885D0/tu_8660 (a segsym); heap ids stay asm `.data` while their TUs have stubs
   - [ ] `Unk_801422F8` (the movie) shares `unk_8012CB00.h` with the movie set
-- [ ] Later passes: the 322 asm functions (most in seg2) and the 395 drafts (phase 10)
+- [x] Pass 8: the asm that was left (4 workers, `research/decomp/pass8.md`; merges in
+  `pass8_merge_notes.md`). Every game function has C/C++: 5,010 / 5,539 matched (90.4%, was
+  87.1%), 529 `NON_MATCHING` drafts, no asm; 65.3% of code bytes done; 199 game TUs fully
+  matched. GameObject is in its original `#pragma implementation` layout. The main TUs with a
+  static pair were built `-O3`: the Makefile's `O3_SRCS` (n64_app matches whole)
+  - [ ] `-O3` for `game_main` (after `Game_InitHeaps` matches), `tiled_surface`, `gol_font_base`
+    (their `_inline`/`_methods` cuts are probably the deferred tails of the same TUs)
+  - [ ] Layouts the workers proved but read through casts (`pass8_merge_notes.md`):
+    `GameSubContext` 0x15C/0x188/0x18C..0x1A4, `RouteMap` 0x0/0x64/0x648, `LevelDb`, the effect
+    records' floats, `GroundSurface`, `GolRenderDevice::drawScreenTriangle`'s fifth argument
+- [ ] Later passes: the 529 drafts (phase 10)
 
 ## 8. Identification
 - [x] Pass 7: naming (9 workers, `research/decomp/pass7.md`; proposals in
