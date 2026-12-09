@@ -26,6 +26,10 @@
 #include "types/compiled_script.h"
 #include "types/world_object.h"
 #include "types/app.h"
+#include "types/round_clock.h"
+#include "types/object_record_list.h"
+#include "types/object_desc_db.h"
+#include "types/gol_stream.h"
 #include "types/render/gol_render_device.h"
 #include "types/message_dispatcher.h"
 #include "types/dispatch_message.h"
@@ -42,6 +46,10 @@
 #include "src/seg2/game_settings.h"
 #include "src/main/operator_new.h"
 #include "src/main/game_context.h"
+#include "src/seg2/round_clock.h"
+#include "src/seg2/chase_camera.h"
+#include "src/seg2/directory_stack.h"
+#include "src/seg2/object_record_list.h"
 
 inline s32 GameObjectManager::index(const char* key) {
     char k[16];
@@ -62,9 +70,99 @@ inline s32 GameObjectManager::index(const char* key) {
     return i;
 }
 
-INCLUDE_ASM("src/seg2/game_object_manager", update__17GameObjectManagerl);
+// The render device (the app's unk78).
+static inline GolRenderDevice* renderDevice() {
+    return (GolRenderDevice*)gGameContextPtr->unk48->unk78;
+}
 
-INCLUDE_ASM("src/seg2/game_object_manager", draw__17GameObjectManager);
+// ScriptedObject::isAwake, inlined.
+static inline u32 awake(GameObject* obj) {
+    return (obj->flags >> 2) & 1;
+}
+
+// vfunc4: while the round is paused for a cut scene (gRoundClock's unk38) only the player and
+// unk4DC run; while it runs, record-made objects within the chase camera's far distance (on x
+// and y) are woken, the others put to sleep, and every object in the world that plays sounds or
+// is frozen advances (by 7/8 of the steps on the easy difficulty).
+void GameObjectManager::update(s32 steps) {
+    if (gRoundClock->unk38 != 0) {
+        gPlayer->advance(steps);
+        if (unk4DC != NULL) {
+            if (!awake(unk4DC)) {
+                ((ScriptedObject*)unk4DC)->wake();
+            }
+            unk4DC->advance(steps);
+        }
+    } else if (gRoundClock->running != 0) {
+        Vec3f far;
+        f32 r = gChaseCamera->getFarPoint(&far);
+        f32 r2 = r * r;
+
+        if (gGameSettings->difficulty == 0) {
+            steps -= steps >> 3;
+        }
+        for (u32 i = 0; i < count; i++) {
+            GameObject* o = items[i];
+            if (o->isRemoved()) {
+                continue;
+            }
+            if (o->isInstanced()) {
+                ScriptedObject* so = (ScriptedObject*)o;
+                Vec3f p = o->pos;
+                f32 dx = p.x - far.x;
+                f32 dy = p.y - far.y;
+                if (dx * dx + dy * dy < r2) {
+                    if (!awake(o)) {
+                        so->wake();
+                    }
+                } else if (awake(o)) {
+                    so->sleep();
+                }
+            }
+            s32 run = FALSE;
+            if (o->canPlaySounds()) {
+                run = TRUE;
+            } else if (o->isFrozen()) {
+                run = TRUE;
+            }
+            if (run) {
+                o->advance(steps);
+            }
+        }
+    }
+}
+
+// vfunc5: draws the objects up to 128 units in front of the chase camera, fading out beyond 124;
+// the player (hidden meanwhile) last.
+void GameObjectManager::draw() {
+    Vec3f p;
+    Vec3f cam;
+    Vec3f dir;
+    Vec3f up;
+    Player* player = gPlayer;
+
+    player->disappear();
+    cam = gChaseCamera->pos;
+    gChaseCamera->getOrientation(&dir, &up);
+    GolRenderDevice* device = renderDevice();
+    for (u32 i = 0; i < count;) {
+        GameObject* o = items[i];
+        p = o->pos;
+        f32 d = (p.x - cam.x) * dir.x + (p.y - cam.y) * dir.y + (p.z - cam.z) * dir.z;
+        i++;
+        if (d < 128.0f) {
+            if (d <= 124.0f) {
+                o->render();
+            } else {
+                device->setAlphaOverride((s32)(255.0f - (d - 124.0f) * 63.75f), 1);
+                o->render();
+                device->clearAlphaOverride();
+            }
+        }
+    }
+    player->appear();
+    player->render();
+}
 
 // The object's collision spheres from its holder `obb`: copied where `mask` has the bit, else
 // only the attachment (all copied when the object had another count). Spheres a trigger script
@@ -96,15 +194,268 @@ void GameObjectManager::initRegions(GameObject* obj, u32 mask, ObjectBehavior* o
     }
 }
 
+// initGroupDefs (inlined into makeObject): the object's data blocks from its holder, copied where
+// `mask` has the bit, else only the group number (all copied when the count differs).
+static inline void setupGroupDefs(GameObject* obj, u32 mask, ObjectBehavior* obb) {
+    u32 count = obb->countC;
+    u32 i;
+
+    if (obj->getGroupDefCount() != count) {
+        obj->allocGroupDefs(obb->countC);
+        mask = 0xFFFFFFFF;
+    }
+    GameObjectManager_FlagReader flags(&mask);
+    for (i = 0; i < obj->getGroupDefCount(); i++) {
+        if (flags.testFlag(flags.next++)) {
+            obj->getGroupDef(i)->copyFrom(obb->getGroup(i));
+        } else {
+            obj->getGroupDef(i)->copyNumber(obb->getGroup(i));
+        }
+    }
+}
+
+// initValues (inlined into makeObject): the object's values from its holder's variables; a
+// scripted object also takes each into its variables.
+static inline void setupValues(GameObject* obj, u32 mask, ObjectBehavior* obb) {
+    u32 count = obb->count1C;
+    u32 i;
+
+    if (obj->getValueCount() != count) {
+        obj->allocValues(obb->count1C);
+        mask = 0xFFFFFFFF;
+    }
+    GameObjectManager_FlagReader flags(&mask);
+    for (i = 0; i < obj->getValueCount(); i++) {
+        if (flags.testFlag(flags.next++)) {
+            obj->setValue(i, obb->getVariableKey(i));
+        }
+        if (obj->isInstanced()) {
+            ((ScriptedObject*)obj)->setVarAt(i, obj->getValue(i));
+        }
+    }
+}
+
+// initPaths (inlined into makeObject): the object's paths from its holder.
+static inline void setupPaths(GameObject* obj, u32 mask, ObjectBehavior* obb) {
+    u32 count = obb->count10;
+    u32 i;
+
+    if (obj->getPathCount() != count) {
+        obj->allocPaths(obb->count10);
+        mask = 0xFFFFFFFF;
+    }
+    GameObjectManager_FlagReader flags(&mask);
+    for (i = 0; i < obj->getPathCount(); i++) {
+        if (flags.testFlag(flags.next++)) {
+            obj->getPath(i)->copy(obb->getPath(i));
+        } else {
+            obj->getPath(i)->func_80113060(obb->getPath(i));
+        }
+    }
+}
+
+// Makes the game object of an object-list record: the subscriber variant of a house, the object of
+// the description's kind with its world object, its place, and for a record-made (scripted)
+// object its .ODB parts, its .OBB holder ("OBF" directory) and the holder's data blocks, values,
+// paths, motion states and spheres; then the description's parts as children, the extra
+// instances of unk9E (made and removed), and the list entry. `arg` (unk4D4): the track objects'
+// directories are pushed while loading.
+#ifdef NON_MATCHING
+ScriptedObject* GameObjectManager::makeObject(ObjectRecord* rec, s32 arg) {  // differs: saved-register numbering (the scripted-object copy takes s4, the ROM s7) and some scheduling
+    char dirName[0x18];
+    GameObject* obj = NULL;
+    OdbFile* odb = NULL;
+    ObjectDesc* desc;
+
+    unk4D4 = arg;
+    desc = rec->desc;
+    House* house = gRoute->findHouse(desc->name, rec->unk9);
+    if (house != NULL && house->subscriber != 0) {
+        rec->setVariantOnce(1);
+    }
+    if (unk4D4 != 0) {
+        u8 c = desc->name[0];
+        const char* part = desc->names[rec->variant][0];
+        if (part != NULL) {
+            c = part[0];
+        }
+        DirectoryStack* ds = gDirectoryStack;
+        dirName[0] = c;
+        dirName[1] = '\0';
+        ds->push("TrackObj");
+        ds->push(dirName);
+    }
+    switch (desc->unk64) {
+        case 9:
+            obj = makeBackdrop(rec);
+            break;
+        case 20:
+            obj = makeCollideObject(rec);
+            break;
+        case 18:
+            obj = makeScriptedObject(rec);
+            break;
+        case 13:
+            obj = makeClass13Object(rec);
+            break;
+        case 15:
+            obj = makeClass15Object(rec);
+            break;
+        case 4:
+            obj = makePulsingObject(rec);
+            break;
+        case 14:
+            obj = makeNewspaper(rec);
+            break;
+        case 10:
+            obj = makeBrightObject(rec);
+            break;
+        case 6:
+            obj = makeClass6Object(rec);
+            break;
+        case 12:
+            obj = makeCollectable(rec);
+            break;
+        case 11:
+            obj = makePlayer(rec);
+            break;
+        case 23:
+            obj = makeCameraDriver(rec);
+            break;
+        case 24:
+            obj = makeChaseCamera(rec);
+            break;
+    }
+    if (desc->kind == 9) {
+        unk4E0 = obj;
+    }
+    if (desc->unk9A != 0) {
+        obj->setBrightness(desc->unk9A);
+    }
+    desc->addObject(obj);
+    obj->initFromRecord(rec);
+    rec->obj = obj;
+    {
+        Vec3f pos;
+        Vec3f dir;
+        Vec3f up;
+
+        rec->getPos(&pos);
+        rec->getOrientation(&dir, &up);
+        obj->turnTo(&dir, &up);
+        obj->moveTo(&pos, 0);
+    }
+    if (desc->unk88 != 0) {
+        obj->flags |= GAMEOBJ_SOUND_8;
+    }
+    if (obj->isInstanced()) {
+        ScriptedObject* so = (ScriptedObject*)obj;
+
+        so->reset();
+        if (rec->desc->names[0][0][0] != '\0') {
+            odb = getOdb(rec->desc->names[0][0]);
+            so->odb = odb;
+            if (odb != NULL) {
+                rec->desc->partCount = odb->count;
+                rec->desc->parts = (char(*)[0x30])odb->records;
+            }
+        }
+        if (unk4D4 != 0) {
+            DirectoryStack* ds = gDirectoryStack;
+            ds->pop();
+            ds->pop();
+        }
+        char path[0x18];
+        char name[8] = "";
+        if (rec->unk4E[0] != '\0') {
+            Name8_ToBaseName(name, rec->unk4E);
+        } else {
+            Name8_ToBaseName(name, rec->desc->unk8);
+        }
+        if (name[0] != '\0') {
+            Name8_MakeFileName(path, name, D_800B86C0);
+            DirectoryStack* ds = gDirectoryStack;
+            ds->push("OBF");
+            if (GolStream::findFile(path) == 8) {
+                so->setupScript();
+            } else {
+                ObjectBehavior* obb = getObb(name);
+                so->script = obb;
+                so->setupScript();
+                setupGroupDefs(obj, rec->unk70[2], obb);
+                setupValues(obj, rec->unk70[3], obb);
+                obj->init();
+                setupPaths(obj, rec->unk70[0], obb);
+                so->makeMotionStates(obb->count2C, obb->unk2C);
+                initRegions(obj, rec->unk70[1], obb);
+                if (so->hasVar(0x29)) {
+                    so->flags |= GAMEOBJ_SOUND_8;
+                }
+                if (so->hasVar(0x41) && so->getVar(0x41) >= 0x33) {
+                    unk4DC = so;
+                }
+            }
+            ds->pop();
+        } else {
+            so->setupScript();
+        }
+    } else if (unk4D4 != 0) {
+        DirectoryStack* ds = gDirectoryStack;
+        ds->pop();
+        ds->pop();
+    }
+    if (count >= capacity) {
+        growItems();
+    }
+    items[count] = obj;
+    count++;
+    obj->allocChildren(desc->partCount);
+    for (u32 i = 0; i < desc->partCount; i++) {
+        OdbRecord* part = &odb->records[i];
+        ObjectRecord* child = gObjectRecordList->add(gObjectDescDb->find(part->name));
+        child->setPos(&part->unkC);
+        child->setOrientation(&part->unk18, &part->unk24);
+        GameObject* c = makeObject(child, unk4D4);
+        obj->setChild(i, c);
+        c->parent = obj;
+    }
+    {
+        Vec3f pos;
+        Vec3f dir;
+        Vec3f up;
+
+        obj->getOrientation(&dir, &up);
+        pos = obj->pos;
+        obj->turnTo(&dir, &up);
+        obj->moveTo(&pos, 0);
+    }
+    if (desc->unk9E[0] != '\0') {
+        ObjectDesc* extra = gObjectDescDb->find(desc->unk9E);
+        for (s32 n = extra->count; n < desc->unk94; n++) {
+            makeObject(gObjectRecordList->add(extra), unk4D4)->remove();
+        }
+    }
+    if (desc->unk84 == 0) {
+        obj->clearPassThrough();
+    }
+    obj->func_800F9EE4(rec);
+    rec->instanced = 1;
+    gObjectRecordList->remove(rec);
+    return (ScriptedObject*)obj;
+}
+#else
 INCLUDE_ASM("src/seg2/game_object_manager", makeObject__17GameObjectManagerP12ObjectRecordl);
 
 INCLUDE_RODATA("src/seg2/game_object_manager", D_800B86BC);
+#endif
 
 INCLUDE_RODATA("src/seg2/game_object_manager", D_800B86C0);
 
+#ifndef NON_MATCHING
 INCLUDE_RODATA("src/seg2/game_object_manager", D_800B86C4);
 
 INCLUDE_RODATA("src/seg2/game_object_manager", jtbl_800B86C8);
+#endif
 
 INCLUDE_RODATA("src/seg2/game_object_manager", D_800B871C);
 
@@ -619,11 +970,6 @@ void GameObjectManager::drawFlagged() {  // differs: the ROM keeps flags in a1 a
 #else
 INCLUDE_ASM("src/seg2/game_object_manager", drawFlagged__17GameObjectManager);
 #endif
-
-// The render device (the app's unk78).
-static inline GolRenderDevice* renderDevice() {
-    return (GolRenderDevice*)gGameContextPtr->unk48->unk78;
-}
 
 // Draws the kind-9 object (the backdrop) without the z-buffer.
 s32 GameObjectManager::drawBackdrop() {

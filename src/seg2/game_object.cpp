@@ -467,7 +467,7 @@ inline void GameObject::checkCoin() {
     }
 }
 
-inline void GameObject::func_800F9EE4() {
+inline void GameObject::func_800F9EE4(ObjectRecord* rec) {
 }
 
 inline u8 GameObject::getPathCount() {

@@ -191,7 +191,7 @@ class GameObject : public DispatchEntity {
     u8 getGroupDefCount();
     u8 getRegionCount();
     u8 getPathCount();
-    void func_800F9EE4() asm("func_800F9EE4");
+    void func_800F9EE4(ObjectRecord* rec) asm("func_800F9EE4");
     void checkCoin();
     void setScale(f32 scale);
     f32 getScale();

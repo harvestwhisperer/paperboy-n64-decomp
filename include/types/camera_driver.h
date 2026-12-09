@@ -70,7 +70,7 @@ class CameraDriver : public ScriptedObject {
 
     void followTarget(s32 dt);
     void setBlendRate(f32 value);
-    void getFarPoint(Vec3f* out);
+    f32 getFarPoint(Vec3f* out);
     void setViewAngle(f32 angle);
     void project(Vec3f* point, Vec3f* out);
     void setGoalDir(Vec3f* v);

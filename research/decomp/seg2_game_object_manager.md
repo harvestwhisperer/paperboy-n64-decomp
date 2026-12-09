@@ -21,30 +21,30 @@
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `update__17GameObjectManagerl` | vfunc4: run the objects (near ones by distance) | vtable | asm: needs `gRoundClock`/`gChaseCamera`/`gGameSettings` fields | |
-| `draw__17GameObjectManager` | vfunc5: draw objects in front of the camera, fading 124..128 | vtable | asm: render device chain (`gGameContextPtr`) untyped | |
-| `initRegions` | per-object holder setup | `makeObject__17GameObjectManagerP12ObjectRecordl` | asm | |
-| `makeObject__17GameObjectManagerP12ObjectRecordl` | make a track object's game object | level_table, world_level_db, 6 more | asm (666 lines); takes a third argument (`unk4D4`) the declaration lacks | |
-| `makeCollideObject` | factory for kind 20 (with `"COLLIDE"`) | `makeObject__17GameObjectManagerP12ObjectRecordl` | asm | |
+| `update__17GameObjectManagerl` | vfunc4: paused for a cut scene (`gRoundClock` unk38): player and `unk4DC` only; else wake record-made objects within the chase camera's far distance (x/y), sleep the others, advance those that play sounds or are frozen (7/8 of the steps on easy) | vtable | matching (pass 8) | |
+| `draw__17GameObjectManager` | vfunc5: draw objects up to 128 in front of the chase camera, fading from 124 (device `setAlphaOverride`), the player last | vtable | matching (pass 8) | |
+| `initRegions` | the object's spheres from its holder (flag-word mask), trigger-script spheres get flag 2 | `makeObject__17GameObjectManagerP12ObjectRecordl` | matching (pass 8) | `initRegions__17GameObjectManagerP10GameObjectUlP14ObjectBehavior` |
+| `makeObject__17GameObjectManagerP12ObjectRecordl` | make a track object's game object (see the comment in the source) | level_table, world_level_db, 6 more | NON_MATCHING tier 2 (register numbering) | |
+| `makeCollideObject` | factory for kind 20 (with `"COLLIDE"`) | `makeObject__17GameObjectManagerP12ObjectRecordl` | matching (pass 8) | `makeCollideObject__17GameObjectManagerP12ObjectRecord` |
 | `startObjects__17GameObjectManager` | vfunc6: objects' vfunc28; holders within 128 of the player: `wake__14ScriptedObject` | vtable | matching | |
-| `isInGameMode__17GameObjectManagerP10GameObject` | object visible in this game mode | `retireOutOfMode__17GameObjectManager` | asm: needs `Unk_801274A0::unk4`, `Route::unkB05` | |
-| `slamNearby__17GameObjectManagerP10GameObject` | message 0x2E from objects within 50 units | player | asm: `DispatchMessage` has no constructor from `DispatchEntity*` | |
+| `isInGameMode__17GameObjectManagerP10GameObject` | the object takes part in this round: subscriber-count and difficulty tests (both inlined) | `retireOutOfMode__17GameObjectManager` | matching (pass 8) | `isInRound` (tentative) |
+| `slamNearby__17GameObjectManagerP10GameObject` | message 0x2E from objects within 50 units | player | NON_MATCHING tier 1 (the message's stack slot; matches with `DispatchMessage()` + an inline setter) | |
 | `setBrightness__17GameObjectManagerl` | `setBrightness__10GameObjectl(flags)` on all objects | level_table | matching | |
 | `sumBonus__17GameObjectManager` | sum of `getVar__14ScriptedObjectl(0x41)` | level_table | matching | |
 | `retireOutOfMode__17GameObjectManager` | retire objects `isInGameMode__17GameObjectManagerP10GameObject` rejects | level_table | matching | |
-| `matchesGameMode`, `matchesSubscriberCount` | mode/count tests | none | asm (as `isInGameMode__17GameObjectManagerP10GameObject`) | |
+| `matchesGameMode`, `matchesSubscriberCount` | difficulty test (unkCC bits 0x100/0x200/0x400 for `gGameSettings->difficulty` 0/1/2); subscriber test (0x1000: unkCE < subscribers, 0x2000: subscribers < unkCE) | none | matching (pass 8; bodies twice: methods and the static inline copies `isInGameMode__17GameObjectManagerP10GameObject` inlines) | `matchesDifficulty__17GameObjectManagerP10GameObject`, `matchesSubscriberCount__17GameObjectManagerP10GameObject` |
 | `broadcast__17GameObjectManagerl`, `makeAllGroups__17GameObjectManager` | holder objects: `handleEvent__14ScriptedObjectl`, `makeGroups__14ScriptedObject` | round_clock, game_session | matching | |
-| `makeChaseCamera`..`makePlayer` | the twelve factories | `makeObject__17GameObjectManagerP12ObjectRecordl` | asm: need `Unk_800CEAC0`'s 0x4/0x8 typed and the subclasses' headers | |
+| `makeChaseCamera`..`makePlayer` | the twelve factories | `makeObject__17GameObjectManagerP12ObjectRecordl` | matching (pass 8; methods, asm labels) | `<name>__17GameObjectManagerP12ObjectRecord` |
 | `releaseOdb__17GameObjectManagerP7OdbFile` | drop an `.ODB` reference | scripted_object, anim_world_object | matching | |
-| `getOdb__17GameObjectManagerPCc` | get an `.ODB` by name | anim_world_object | asm: `OdbFile` is 0x14 bytes (header says 0x10) | |
+| `getOdb__17GameObjectManagerPCc` | get an `.ODB` by name | anim_world_object | matching (pass 8) | |
 | `releaseObb__17GameObjectManagerP14ObjectBehavior` | drop an `.OBB` reference | scripted_object | NON_MATCHING tier 1: path arguments in the other order; needs `_._14ObjectBehavior` | |
 | `getObb__17GameObjectManagerPCc` | get an `.OBB` holder by name | `makeObject__17GameObjectManagerP12ObjectRecordl` | matching | |
 | `indexOf__17GameObjectManagerPCc` | name index | none | matching | |
 | `destroyObject__17GameObjectManagerP10GameObject` | remove and delete one object | `destroyAll__17GameObjectManager` | matching | |
 | `func_800F40D4`, `func_800F40DC` | setter, empty | game_session_frame | matching | |
-| `initPaths`, `initValues`, `initGroupDefs` | per-object holder element setup from a bit word | `makeObject__17GameObjectManagerP12ObjectRecordl` | asm: an on-stack bit reader (`testFlag__11LevelRecordl` on a 16-byte local) | |
+| `initPaths`, `initValues`, `initGroupDefs` | per-object holder element setup from a bit word (`GameObjectManager_FlagReader`) | inlined into `makeObject__17GameObjectManagerP12ObjectRecordl` | matching (pass 8; bodies twice: methods and the static inline copies `makeObject__17GameObjectManagerP12ObjectRecordl` uses) | `init<X>__17GameObjectManagerP10GameObjectUlP14ObjectBehavior` |
 | `drawFlagged__17GameObjectManager` | vfunc27(flags) of objects with flags 0 and 8 | none | matching | |
-| `drawBackdrop__17GameObjectManager` | draw the kind-9 object | track_obj_manager | asm (render device) | |
+| `drawBackdrop__17GameObjectManager` | draw the kind-9 object without the z-buffer | track_obj_manager | matching (pass 8) | |
 | `updateBackdrop__17GameObjectManagerl` | kind-9 object's vfunc26(steps) | game_session_frame | matching | |
 | `destroyAll__17GameObjectManager` | free all objects | game_session | matching | |
 | `setup__17GameObjectManager` | init: factory, 200-name table | game_session | matching | |
@@ -63,3 +63,22 @@
 - `Unk_800CEAC0`: 0x4 is the track object's `ObjectDesc*`, 0x8 its `u8` variant.
 - `Unk_801274A0`: 0x4 the game mode (0..2), 0x18 a flag; `Route`: 0xB05 a count.
 - `DispatchMessage` needs a constructor from `DispatchEntity*` for `slamNearby__17GameObjectManagerP10GameObject`.
+
+## Pass 8
+- The factories, `makeCollideObject`, the mode tests, the holder setup (`init*`) are
+  `GameObjectManager` methods (a0 is the manager; asm labels keep the atlas names): propose the
+  mangled names in the table.
+- `matchesGameMode` tests the difficulty (`GameSettings::difficulty`), not a game mode;
+  `isInGameMode` is "takes part in this round".
+- `GameObjectManager_FlagReader` (`include/types/game_object_manager.h`): the 16-byte reader of a
+  holder mask; its test is `testFlag__11LevelRecordl` (an asm label on the struct's method):
+  LevelRecord begins with the same words (the flag word's address at 4). The real class may be a
+  bit-array base of LevelRecord whose method pass 7 named after LevelRecord.
+- `CameraDriver::getFarPoint` returns the far distance (f32, `$f0` used by `update`); its draft
+  returns it.
+- `GameObject::func_800F9EE4` takes the record (`makeObject` passes it in `$a1`).
+- `Path::func_80113060(Path*)`: the empty counterpart of `copy` `initPaths` calls with the
+  holder's path (second declaration with the same label).
+- `slamNearby`: matches with the message declared first (`DispatchMessage msg;` before the loop,
+  `msg.set(o, obj, 0x2E)`), which needs `DispatchMessage()` and an inline setter in
+  `dispatch_message.h` (not this TU's; reported).
