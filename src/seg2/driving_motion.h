@@ -13,6 +13,8 @@ extern "C" {
 // Puts `pos` on the ground found within 10 units above or below it; TRUE if it moved up.
 s32 Driving_SnapToGround(Vec3f* pos, GolTriangle* tri);
 s32 Driving_PickGround(Vec3f* pos, Vec3f* out, GroundProbe* probeA, GroundProbe* probeB, s32* onA);
+// The distance of the last point the route clamp tested from the route line.
+extern f32 sDrivingClampedLen;
 #ifdef __cplusplus
 }
 #endif
