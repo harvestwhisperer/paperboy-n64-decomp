@@ -9,7 +9,9 @@
 class AnimationMotion : public MotionState {
   public:
     /* 0x0C */ GroundProbe probe;
-    /* 0x78 */ u8 pad78[0x8C - 0x78];
+    /* 0x78 */ Vec3f velocity;  // the start velocity (begin)
+    /* 0x84 */ f32 speed;
+    /* 0x88 */ f32 fall;      // the speed gained falling (-16 per second)
 
     virtual void begin();
     virtual void update(s32 dt);

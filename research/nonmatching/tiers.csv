@@ -401,3 +401,4 @@ setup__11TrailEffectlP10GameObjectP12EffectRecord,src/seg2/trail_effect,2,the re
 emitText__14ParticleEffectPCcl,src/seg2/particle_effect,2,the character is sign-extended for getAdvance__12TextRendererSc (the ROM passes the loaded byte: the parameter looks like plain char); the loop test is laid out differently
 emit__14ParticleEffectlP5Vec3fl,src/seg2/particle_effect,2,the count loop compares with -1 after the decrement (the ROM tests a copy); the glyph's character is sign-extended (the ROM passes the low byte)
 update__11ModelEffectl,src/seg2/model_effect,3,draft: frame 8 bytes larger (one more saved float register) and the arrow branch laid out differently
+update__15AnimationMotionl,src/seg2/animation_motion,2,one saved register fewer (the ROM uses $fp) and two instructions short: register allocation and scheduling differ
