@@ -20,9 +20,14 @@ The layers (src/main; research/assets/audio.md):
 
 Writes `sfx/<dir>/<BANK>.json` per effect bank (every effect: name, loop flag, priority, wave and
 sample, envelope, pan, volume, note, length, its command stream), `sets.json` (the sound sets
-and the sets each level loads), `GAME.SPB.json` (the named sounds, each variant resolved to the
-sets holding its effect), `srb/<NAME>.json` per object bank and `srb.tsv` (every entry: id,
-S_* name, sound, resolved effects), and `index.tsv` (one row per effect).
+and the sets each level loads), `smb/<NAME>.json` per sound set's name list, `GAME.SPB.json`
+(the named sounds, each variant resolved to the sets holding its effect), `srb/<NAME>.json` per
+object bank and `srb.tsv` (every entry: id, S_* name, sound, resolved effects), and `index.tsv`
+(one row per effect).
+
+Rebuild (`tools/assets/rebuild.py sfx`): the SMB, SPB and SRB files from `smb/`, `GAME.SPB.json`
+and `srb/` (the fields that count: docs/assets.md), all 268 byte-identical. The effect banks'
+JSON is a reading only.
 """
 from __future__ import annotations
 
@@ -36,11 +41,12 @@ from pathlib import Path
 import _libmus as L
 import gol_bin
 import jamfs
+from _gamedata import FormatError, Parser, Writer, same_json
 from extract import Result
 
 KIND = "sfx"
 ORDER = 32
-DOC = ("sfx/<dir>/<BANK>.json (effect banks), sets.json, GAME.SPB.json, srb/<NAME>.json + srb.tsv "
+DOC = ("sfx/<dir>/<BANK>.json (effect banks), sets.json, smb/<NAME>.json, GAME.SPB.json, srb/<NAME>.json + srb.tsv "
        "(sound tables resolved); index.tsv")
 
 SET_DIR = "GAMEDATA/AUDIO/AUDION64"   # SfxSet::load: the bank
@@ -159,62 +165,178 @@ def bank_json(bfx: str, r: Result) -> tuple[dict, list[list]]:
     return js, rows
 
 
-# --- GAME.SPB ------------------------------------------------------------------------------------
+# --- the sound tables: readers and writers -------------------------------------------------------
+# Each reader replays its game reader on a _gamedata.Parser; each writer emits the same plain
+# tokens on a _gamedata.Writer (compiled as the original tool did). The tokens the game skips
+# (the tables' leading keywords, the keyword before each name) hold one value in every file:
+# the readers require it and the writers write it. Names are kept as written; the game cuts
+# them at '.' to 8 characters (`Name8_Copy`), which `name8` does where they are looked up.
 
-def read_spb(data: bytes) -> list[dict]:
-    """The sounds of an SPB as SfxRegistry_ReadSpb reads them, in file order: name (the previous
-    one's when empty), and its variants (effect, at_player, ignored value, volume)."""
-    r = gol_bin.Reader(data)
-    names = gol_bin.load_keys("SPB")
+SMB_TABLE, SMB_EFFECT, SMB_ONE_SHOT, SMB_LOOP = 0x27, 0x28, 0x29, 0x2A
+SPB_TABLE, SPB_SOUND, SPB_EFFECT, SPB_AT_PLAYER, SPB_IGNORED, SPB_VOLUME = 0x27, 0x28, 0x29, 0x2A, 0x2B, 0x2F
+SRB_TABLE = 0x28
+TABLE_ERRORS = (FormatError, ValueError, KeyError, TypeError, AttributeError, gol_bin.DecodeError)
 
-    def want(kind, val=None):
-        t = r.next()
-        if t[0] != kind or (val is not None and t[1] != val):
-            raise ValueError(f"expected {kind} {val}, got {t}")
-        return t[1]
 
-    r.next()
-    want("[")
-    groups = want("int")
-    want("]")
-    want("{")
-    out, group = [], ""
-    for _ in range(groups):
-        r.next()
-        name = want("str").split(".")[0][:8]
-        if name:
-            group = name
-        want("[")
-        n = want("int")
-        want("]")
-        want("{")
-        variants = []
-        for _ in range(n):
-            want("{")
-            v = {"effect": None, "at_player": False, "ignored": None, "volume": 100}
-            while True:
-                kind, val = r.next()
-                if kind is None:
-                    raise ValueError("ends inside a variant")
-                if kind != "key":
-                    continue
-                if val == 0x29:
-                    v["effect"] = want("str").split(".")[0][:8]
-                elif val == 0x2A:
-                    v["at_player"] = True
-                elif val == 0x2B:
-                    t = r.next()
-                    v["ignored"] = names.get(t[1], t[1]) if t[0] == "key" else t[1]
-                elif val == 0x2F:
-                    v["volume"] = want("int")
-                    break
-            want("}")
-            variants.append(v)
-        want("}")
-        out.append({"name": group, "written": name, "variants": variants})
-    want("}")
+def name8(s: str) -> str:
+    """A name as the game keeps it (Name8_Copy: cut at '.', at most 8 characters)."""
+    return s.split(".")[0][:8]
+
+
+def _end(p: Parser):
+    if not p.at_end():
+        raise FormatError(f"token {p.count + 1}: data after the table")
+
+
+def read_smb(data: bytes) -> list[tuple[str, bool]]:
+    """(name as written, loop) per effect, as SfxSet_ReadSmb reads them (smb_reader.cpp):
+    `EffectNames [ n ] { (Effect "NAME" OneShot|Loop) * n }`. The game takes any token other
+    than Loop as OneShot; here it must be one of the two."""
+    p = Parser(data)
+    p.expect(SMB_TABLE)
+    out = []
+    for _ in range(p.begin_array()):
+        p.expect(SMB_EFFECT)
+        name = p.read_str()
+        flag = p.key()
+        if flag not in (SMB_ONE_SHOT, SMB_LOOP):
+            raise FormatError(f"token {p.count}: flag {flag:#x}, not OneShot/Loop")
+        out.append((name, flag == SMB_LOOP))
+    p.expect("}")
+    _end(p)
     return out
 
+
+def write_smb(js: dict) -> bytes:
+    """SMB bytes from `smb/<NAME>.json`: `effects` in order, each `name` and `loop`."""
+    w = Writer()
+    w.key(SMB_TABLE)
+    w.begin_array(len(js["effects"]))
+    for e in js["effects"]:
+        w.key(SMB_EFFECT)
+        w.str(e["name"])
+        if not isinstance(e["loop"], bool):
+            raise FormatError(f"loop {e['loop']!r}: true or false")
+        w.key(SMB_LOOP if e["loop"] else SMB_ONE_SHOT)
+    w.punct("}")
+    return w.bytes()
+
+
+@functools.cache
+def _spb_keys() -> dict[int, str]:
+    return gol_bin.load_keys("SPB")
+
+
+def _ignored_id(v) -> int:
+    """The keyword after `Ignored`: its SPB name, `kNN`/`xNNNN`, or the id as a number."""
+    if isinstance(v, int) and not isinstance(v, bool):
+        return v
+    if isinstance(v, str):
+        ids = {n: k for k, n in _spb_keys().items()}
+        if v in ids:
+            return ids[v]
+        if re.fullmatch(r"k[0-9a-f]{2}|x[0-9a-f]{4}", v):
+            return int(v[1:], 16)
+    raise FormatError(f"ignored {v!r}: not an SPB keyword")
+
+
+def read_spb(data: bytes) -> list[dict]:
+    """The sounds of an SPB as SfxRegistry_ReadSpb reads them (spb_reader.cpp), in file order:
+    `written` (the name as written; empty continues the previous sound), `name` (the sound it
+    names), and its variants `{ Effect "NAME" [Ignored <keyword>] [AtPlayer] Volume <int> }`
+    (effect, at_player, ignored, volume). The game's switch takes these keywords in any order
+    and skips other tokens until Volume; every variant in the archive has this order, and the
+    reader requires it, so the writer's order is the file's."""
+    p = Parser(data)
+    p.expect(SPB_TABLE)
+    out, group = [], ""
+    for _ in range(p.begin_array()):
+        p.expect(SPB_SOUND)
+        written = p.read_str()
+        group = name8(written) or group
+        variants = []
+        for _ in range(p.begin_array()):
+            p.expect("{")
+            p.expect(SPB_EFFECT)
+            v = {"effect": p.read_str(), "at_player": False, "ignored": None}
+            k = p.key()
+            if k == SPB_IGNORED:
+                ig = p.key()
+                v["ignored"] = _spb_keys().get(ig, ig)
+                k = p.key()
+            if k == SPB_AT_PLAYER:
+                v["at_player"] = True
+                k = p.key()
+            if k != SPB_VOLUME:
+                raise FormatError(f"token {p.count}: keyword {k:#x} where Ignored, AtPlayer or Volume goes")
+            v["volume"] = p.read_int()
+            p.expect("}")
+            variants.append(v)
+        p.expect("}")
+        out.append({"name": group, "written": written, "variants": variants})
+    p.expect("}")
+    _end(p)
+    return out
+
+
+def write_spb(js: dict) -> bytes:
+    """SPB bytes from `GAME.SPB.json`: `sounds` in order, each `written` and its `variants`
+    (effect, ignored, at_player, volume); `name` and `in_sets` are derived."""
+    w = Writer()
+    w.key(SPB_TABLE)
+    w.begin_array(len(js["sounds"]))
+    for s in js["sounds"]:
+        w.key(SPB_SOUND)
+        w.str(s["written"])
+        w.begin_array(len(s["variants"]))
+        for v in s["variants"]:
+            w.punct("{")
+            w.key(SPB_EFFECT)
+            w.str(v["effect"])
+            if v.get("ignored") is not None:
+                w.key(SPB_IGNORED)
+                w.key(_ignored_id(v["ignored"]))
+            if not isinstance(v.get("at_player", False), bool):
+                raise FormatError(f"at_player {v['at_player']!r}: true or false")
+            if v.get("at_player"):
+                w.key(SPB_AT_PLAYER)
+            w.key(SPB_VOLUME)
+            w.int(v["volume"])
+            w.punct("}")
+        w.punct("}")
+    w.punct("}")
+    return w.bytes()
+
+
+def read_srb(data: bytes) -> list[tuple[int, str, int]]:
+    """(entry index, sound name as written, id) as SfxBank_ReadSrb stores them (srb_reader.cpp):
+    `SoundBank [ n ] { (<0x29 + id> "sound") * n }`, in file order; the entries fill the bank
+    from the last index down (`i = count; while (--i != 0xFFFF)`)."""
+    p = Parser(data)
+    p.expect(SRB_TABLE)
+    count = p.begin_array()
+    out = []
+    for k in range(count):
+        tok = p.key()
+        out.append((count - 1 - k, p.read_str(), tok - SRB_BASE))
+    p.expect("}")
+    _end(p)
+    return out
+
+
+def write_srb(js: dict) -> bytes:
+    """SRB bytes from `srb/<NAME>.json`: `entries` in order, each `id` and `sound`."""
+    w = Writer()
+    w.key(SRB_TABLE)
+    w.begin_array(len(js["entries"]))
+    for e in js["entries"]:
+        w.key(e["id"] + SRB_BASE)
+        w.str(e["sound"])
+    w.punct("}")
+    return w.bytes()
+
+
+# --- the converted forms -------------------------------------------------------------------------
 
 def effect_index() -> dict[str, list[str]]:
     """Effect name (upper case) -> `set:index` of every sound set holding it (SfxSet::findEffect
@@ -227,27 +349,70 @@ def effect_index() -> dict[str, list[str]]:
     return out
 
 
-# --- SRB -----------------------------------------------------------------------------------------
+def smb_json(smb: str) -> dict:
+    stem = smb.rsplit("/", 1)[1][:-4]
+    return {"file": smb, "bank": set_paths(stem)[0], "loaded_by": "SfxSet_ReadSmb (SfxSet::load)",
+            "effects": [{"index": i, "name": n, "loop": f} for i, (n, f) in enumerate(read_smb(jamfs.read(smb)))]}
 
-def read_srb(data: bytes) -> list[tuple[int, str, int]]:
-    """(entry index, sound name, id) as SfxBank_ReadSrb stores them: the file's entries fill the
-    bank from the last index down (`i = count; while (--i != 0xFFFF)`)."""
-    r = gol_bin.Reader(data)
-    r.next()
-    toks = [r.next() for _ in range(4)]
-    if toks[0] != ("[", None) or toks[1][0] != "int" or toks[2] != ("]", None) or toks[3] != ("{", None):
-        raise ValueError("not `key [ n ] {`")
-    count = toks[1][1]
-    out = []
-    for k in range(count):
-        kind, tok = r.next()
-        skind, name = r.next()
-        if kind != "key" or skind != "str":
-            raise ValueError(f"entry {k}: {kind} {skind}")
-        out.append((count - 1 - k, name.split(".")[0][:8], tok - SRB_BASE))
-    if r.next() != ("}", None):
-        raise ValueError("no closing brace")
-    return out
+
+def spb_json(spb: str, where: dict) -> dict:
+    sounds = read_spb(jamfs.read(spb))
+    missing = 0
+    for s in sounds:
+        for v in s["variants"]:
+            v["in_sets"] = where.get(name8(v["effect"]).upper(), [])
+            missing += not v["in_sets"]
+    return {"file": spb, "loaded_by": "SfxRegistry_ReadSpb (SoundFrontEnd::start: loadSounds(\"game\"))",
+            "sounds": sounds, "variants_without_set": missing}
+
+
+def registry_of(spbs: list[dict]) -> dict[str, list[dict]]:
+    """Sound name (upper case) -> its variants, over the SPBs' JSON (SfxRegistry::add)."""
+    registry: dict[str, list[dict]] = {}
+    for js in spbs:
+        for s in js["sounds"]:
+            registry.setdefault(s["name"].upper(), []).extend(s["variants"])
+    return registry
+
+
+def srb_json(srb: str, registry: dict) -> dict:
+    kw = gol_bin.load_keys("SRB")
+    items = []
+    for idx, name, sid in read_srb(jamfs.read(srb)):
+        variants = registry.get(name8(name).upper())
+        items.append({"entry": idx, "id": sid, "game_id": f"{sid + SOUND_ID_BASE:#x}",
+                      "keyword": kw.get(sid + SRB_BASE), "sound": name, "in_spb": variants is not None,
+                      "variants": variants or []})
+    return {"file": srb, "entries": items}
+
+
+def rebuild(src: Path, every: bool) -> tuple:
+    """SMB, SPB and SRB bytes from `smb/<NAME>.json`, `GAME.SPB.json` and `srb/<NAME>.json`:
+    those that differ from a fresh conversion of the archive's file (every=True: all). Derived
+    fields are ignored (docs/assets.md). The effect banks (BFX) are not rebuilt."""
+    r = Result()
+    files = {}
+    where = effect_index()
+    spbs = {spb: spb_json(spb, where) for spb in jamfs.by_ext("SPB")}
+    registry = registry_of(list(spbs.values()))
+    jobs = ([(smb, f"smb/{smb.rsplit('/', 1)[1][:-4]}.json", smb_json, write_smb)
+             for smb in jamfs.by_ext("SMB")]
+            + [(spb, f"{spb.rsplit('/', 1)[1]}.json", lambda p: spbs[p], write_spb) for spb in spbs]
+            + [(srb, f"srb/{srb.rsplit('/', 1)[1][:-4]}.json", lambda p: srb_json(p, registry), write_srb)
+               for srb in jamfs.by_ext("SRB")])
+    for path, rel, fresh, write in jobs:
+        f = src / rel
+        if not f.exists():
+            continue
+        try:
+            if not every and same_json(f, fresh(path)):
+                continue
+            files[path] = write(json.loads(f.read_text()))
+        except TABLE_ERRORS as e:
+            r.problems.append(f"{path} (from {rel}): {type(e).__name__}: {e}")
+    r.summary = (f"{len(jamfs.by_ext('SMB'))} SMB, {len(jamfs.by_ext('SPB'))} SPB, "
+                 f"{len(jamfs.by_ext('SRB'))} SRB")
+    return r, files
 
 
 def extract(out: Path) -> Result:
@@ -267,16 +432,20 @@ def extract(out: Path) -> Result:
         rows += brows
     # sound sets
     sets = {}
+    mdir = out / "smb"
+    mdir.mkdir(exist_ok=True)
     for smb in jamfs.by_ext("SMB"):
         stem = smb.rsplit("/", 1)[1][:-4]
         bfx, _ = set_paths(stem)
         try:
             ents = L.smb_names(smb)
-        except (L.SongError, ValueError) as ex:
+            js = smb_json(smb)
+        except (L.SongError, *TABLE_ERRORS) as ex:
             r.problems.append(f"{smb}: {ex}")
             continue
         if not bfx:
             r.problems.append(f"{smb}: no {stem}.BFX in {SET_DIR}")
+        (mdir / f"{stem}.json").write_text(dumps(js) + "\n")
         sets[stem] = {"smb": smb, "bfx": bfx, "effects": len(ents), "loops": [n for n, f in ents if f]}
     try:
         lv = level_sets()
@@ -294,44 +463,32 @@ def extract(out: Path) -> Result:
                    for k, names in enumerate(lv)]}) + "\n")
     # named sounds
     where = effect_index()
-    registry: dict[str, list[dict]] = {}
+    spbs = []
     for spb in jamfs.by_ext("SPB"):
         try:
-            sounds = read_spb(jamfs.read(spb))
-        except (ValueError, gol_bin.DecodeError) as ex:
+            js = spb_json(spb, where)
+        except TABLE_ERRORS as ex:
             r.problems.append(f"{spb}: {ex}")
             continue
-        missing = 0
-        for s in sounds:
-            for v in s["variants"]:
-                v["in_sets"] = where.get((v["effect"] or "").upper(), [])
-                missing += not v["in_sets"]
-            registry.setdefault(s["name"].upper(), []).extend(s["variants"])
-        (out / f"{spb.rsplit('/', 1)[1]}.json").write_text(dumps({
-            "file": spb, "loaded_by": "SfxRegistry_ReadSpb (SoundFrontEnd::start: loadSounds(\"game\"))",
-            "sounds": sounds, "variants_without_set": missing}) + "\n")
+        spbs.append(js)
+        (out / f"{spb.rsplit('/', 1)[1]}.json").write_text(dumps(js) + "\n")
+    registry = registry_of(spbs)
     # object sound banks
     srows = []
     sdir = out / "srb"
     sdir.mkdir(exist_ok=True)
-    kw = gol_bin.load_keys("SRB")
     for srb in jamfs.by_ext("SRB"):
         stem = srb.rsplit("/", 1)[1][:-4]
         try:
-            ents = read_srb(jamfs.read(srb))
-        except (ValueError, gol_bin.DecodeError) as ex:
+            js = srb_json(srb, registry)
+        except TABLE_ERRORS as ex:
             r.problems.append(f"{srb}: {ex}")
             continue
-        items = []
-        for idx, name, sid in ents:
-            variants = registry.get(name.upper())
-            effs = [f"{v['effect']}@{'/'.join(v['in_sets']) or '-'}" for v in variants or []]
-            items.append({"entry": idx, "id": sid, "game_id": f"{sid + SOUND_ID_BASE:#x}",
-                          "keyword": kw.get(sid + SRB_BASE), "sound": name, "in_spb": variants is not None,
-                          "variants": variants or []})
-            srows.append([stem, idx, f"{sid + SOUND_ID_BASE:#x}", kw.get(sid + SRB_BASE, ""), name,
-                          int(variants is not None), " ".join(effs)])
-        (sdir / f"{stem}.json").write_text(dumps({"file": srb, "entries": items}) + "\n")
+        for e in js["entries"]:
+            effs = [f"{name8(v['effect'])}@{'/'.join(v['in_sets']) or '-'}" for v in e["variants"]]
+            srows.append([stem, e["entry"], e["game_id"], e["keyword"] or "", e["sound"], int(e["in_spb"]),
+                          " ".join(effs)])
+        (sdir / f"{stem}.json").write_text(dumps(js) + "\n")
     with (out / "srb.tsv").open("w", newline="") as fh:
         w = csv.writer(fh, delimiter="\t", lineterminator="\n")
         w.writerow(["bank", "entry", "game_id", "keyword", "sound", "in_spb", "effects (name@set:index)"])
