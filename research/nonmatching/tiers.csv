@@ -404,3 +404,5 @@ update__11ModelEffectl,src/seg2/model_effect,3,draft: frame 8 bytes larger (one 
 update__15AnimationMotionl,src/seg2/animation_motion,2,one saved register fewer (the ROM uses $fp) and two instructions short: register allocation and scheduling differ
 update__12HomingMotionl,src/seg2/homing_motion,3,draft: the ROM keeps the time step on the stack and uses one more saved float (frame 0x18 larger); allocation and scheduling differ
 update__12WanderMotionl,src/seg2/wander_motion,3,draft: same prologue; four instructions short and scheduled differently from the wobble update on
+reset__13DrivingMotion,src/seg2/driving_motion,2,a zero is kept in a saved float across the calls (the ROM reuses the reloaded z for the zero stores and the speed and stores $zero to 0x230)
+Driving_PickGround,src/seg2/driving_motion,2,the gPlayer/gWorldCollision loads use other registers and are scheduled differently; four instructions longer

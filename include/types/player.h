@@ -11,6 +11,7 @@
 #include "types/world_collision.h"
 
 class GolAnimatedEntity;
+class CollideObject;
 
 // One trick of the table gTricks (137 entries): awarded when the four turn counts of an
 // TrickCounter reach `count`; `name` ("NO WAY", "KING%CSPIN", ...) and `label` are
@@ -118,7 +119,7 @@ class Player : public ScriptedObject {
     /* 0x200 */ u8 pad200[0x22C - 0x200];
     /* 0x22C */ f32 unk22C;
     /* 0x230 */ f32 unk230;
-    /* 0x234 */ s32 unk234;
+    /* 0x234 */ CollideObject* unk234;  // a second ground (driving_motion's Driving_PickGround)
     /* 0x238 */ s32 unk238;
     /* 0x23C */ Vec3f unk23C;
     /* 0x248 */ Vec3f unk248;
@@ -280,8 +281,8 @@ class Player : public ScriptedObject {
     void setWheelieHeld(s32 v);
     void func_8010783C(s32 v) asm("func_8010783C");
     void func_80107860(s32 v) asm("func_80107860");
-    s32 func_80107884() asm("func_80107884");
-    void func_80107890(s32 v) asm("func_80107890");
+    CollideObject* func_80107884() asm("func_80107884");
+    void func_80107890(CollideObject* v) asm("func_80107890");
     s32 isInputLocked();
     s32 func_801078A4() asm("func_801078A4");
     s32 func_801078B0() asm("func_801078B0");

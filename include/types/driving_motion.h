@@ -15,14 +15,21 @@ class GroundProbe;
 // three positions (0x70 start, 0x7C, 0x88).
 class DrivingMotion : public MotionState {
   public:
-    /* 0x0C */ u8 padC[0x1C - 0xC];
+    /* 0x0C */ f32 unkC;   // key 0x33 / 8, else 2
+    /* 0x10 */ f32 unk10;  // key 0x32 (speed), else 14
+    /* 0x14 */ f32 unk14;  // key 0x3D, else 1/16
+    /* 0x18 */ f32 unk18;  // key 0x3E, else 20
     /* 0x1C */ s32 unk1C;
-    /* 0x20 */ u8 pad20[0x34 - 0x20];
+    /* 0x20 */ f32 unk20;  // key 0x40, else unk10
+    /* 0x24 */ f32 unk24;  // key 0x3F, else 2 * unk10
+    /* 0x28 */ f32 unk28;
+    /* 0x2C */ f32 unk2C;
+    /* 0x30 */ f32 unk30;
     /* 0x34 */ f32 unk34;
     /* 0x38 */ f32 unk38;
     /* 0x3C */ s32 unk3C;
     /* 0x40 */ s32 timer;
-    /* 0x44 */ u8 pad44[0x48 - 0x44];
+    /* 0x44 */ f32 unk44;  // 0.5 + the game settings' byte 0x1E / 100
     /* 0x48 */ GroundProbe* probes[6];
     /* 0x60 */ GroundProbe* probes2[3];
     /* 0x6C */ s32 unk6C;

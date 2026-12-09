@@ -341,7 +341,7 @@ Player::Player()
     : unk154(0), unk158(0), unk15C(0), unk160(0), unk164(0), unk168(0), unk16C(0), unk170(0),
       unk174(0), unk178(0), unk17C(0), unk180(0), unk184(0), unk188(0), unk18C(0), unk190(0),
       unk198(0), unk19C(0), unk1A0(0), unk1A4(0), unk1A8(0), unk1AC(0), unk1B0(0), unk1B4(0),
-      unk1B8(1), unk1BC(0), unk1C0(0), unk1CC(0), unk1D8(0), unk1DC(0), unk234(0), unk51C(0xA0) {
+      unk1B8(1), unk1BC(0), unk1C0(0), unk1CC(0), unk1D8(0), unk1DC(0), unk234(NULL), unk51C(0xA0) {
     gPlayer = this;
 }
 
@@ -1635,11 +1635,11 @@ void Player::func_80107860(s32 v) {
     }
 }
 
-s32 Player::func_80107884() {
+CollideObject* Player::func_80107884() {
     return unk234;
 }
 
-void Player::func_80107890(s32 v) {
+void Player::func_80107890(CollideObject* v) {
     unk234 = v;
 }
 
