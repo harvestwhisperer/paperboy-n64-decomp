@@ -1,0 +1,11 @@
+# SPB keywords: the named-sound table (SfxRegistry_ReadSpb, src/main/spb_reader.cpp).
+value	name	context	status	evidence
+0x27	SoundTable		tentative	SfxRegistry_ReadSpb: first token, skipped (nextToken) before [count]
+0x28	Sound		tentative	SfxRegistry_ReadSpb: token before each sound's name, skipped (nextToken); the name (empty: the previous one's) names the SfxSound entries (SfxRegistry::add)
+0x29	Effect		tentative	SfxRegistry_ReadSpb: case 0x29, the effect name (SfxSetTable::findEffect -> SfxSound::effect)
+0x2a	AtPlayer		tentative	SfxRegistry_ReadSpb: case 0x2A sets SfxSound::flag; SfxVoice::update then places the source at gPlayer's position instead of the voice's
+0x2b	Ignored		tentative	SfxRegistry_ReadSpb: case 0x2B skips the next token (0x2C/0x2D/0x2E); the game does not use it
+0x2c	IgnoredA		tentative	SfxRegistry_ReadSpb: value after 0x2B (116 sounds), skipped
+0x2d	IgnoredB		tentative	SfxRegistry_ReadSpb: value after 0x2B (14 sounds: CARHIT, SCREAM*, WINDOW*, ...), skipped
+0x2e	IgnoredC		tentative	SfxRegistry_ReadSpb: value after 0x2B (2 sounds: BEAR1, BEAR5), skipped
+0x2f	Volume		tentative	SfxRegistry_ReadSpb: case 0x2F, volume in percent (SfxSound::volume = (u8)v / 100), ends the variant

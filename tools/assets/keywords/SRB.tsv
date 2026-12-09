@@ -1,0 +1,108 @@
+# SRB keywords: a sound bank's entries. Each entry is a keyword 0x29 + id and a sound name; the id
+# is the game's sound id minus 0xA1 (GameObject::playSound(id) plays bank entry id - 0xA1; the OBB
+# interpreter plays ids 0xA1..0x106, gObbKeywords names 0xA1..0xE7 S_*). Names: gObbKeywords' S_* name
+# of id 0xA1 + (value - 0x29) (confirmed); Sound_<id> where the game's table has none.
+value	name	context	status	evidence
+0x28	SoundBank		tentative	SfxBank_ReadSrb: first token, skipped (nextToken) before [count]
+0x29	S_Hit1		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_Hit1 = 0xa1 (GameObject::playSound plays id - 0xA1)
+0x2a	S_Hit2		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_Hit2 = 0xa2 (GameObject::playSound plays id - 0xA1)
+0x2b	S_Collide1		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_Collide1 = 0xa3 (GameObject::playSound plays id - 0xA1)
+0x2c	S_Collide2		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_Collide2 = 0xa4 (GameObject::playSound plays id - 0xA1)
+0x2d	S_Move		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_Move = 0xa5 (GameObject::playSound plays id - 0xA1)
+0x2e	S_Move2		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_Move2 = 0xa6 (GameObject::playSound plays id - 0xA1)
+0x2f	S_Angry		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_Angry = 0xa7 (GameObject::playSound plays id - 0xA1)
+0x30	S_Happy		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_Happy = 0xa8 (GameObject::playSound plays id - 0xA1)
+0x31	S_Shoot		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_Shoot = 0xa9 (GameObject::playSound plays id - 0xA1)
+0x32	S_Surprised		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_Surprised = 0xaa (GameObject::playSound plays id - 0xA1)
+0x33	S_Delivery		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_Delivery = 0xab (GameObject::playSound plays id - 0xA1)
+0x34	S_Perfect		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_Perfect = 0xac (GameObject::playSound plays id - 0xA1)
+0x35	S_Occ		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_Occ = 0xad (GameObject::playSound plays id - 0xA1)
+0x36	S_Near		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_Near = 0xae (GameObject::playSound plays id - 0xA1)
+0x37	S_Warn		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_Warn = 0xaf (GameObject::playSound plays id - 0xA1)
+0x38	S_Explode		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_Explode = 0xb0 (GameObject::playSound plays id - 0xA1)
+0x39	S_Jump		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_Jump = 0xb1 (GameObject::playSound plays id - 0xA1)
+0x3a	S_LandSoft		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_LandSoft = 0xb2 (GameObject::playSound plays id - 0xA1)
+0x3b	S_LandHard		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_LandHard = 0xb3 (GameObject::playSound plays id - 0xA1)
+0x3c	S_On		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_On = 0xb4 (GameObject::playSound plays id - 0xA1)
+0x3d	S_GROUNDDIRT		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_GROUNDDIRT = 0xb5 (GameObject::playSound plays id - 0xA1)
+0x3e	S_GROUNDMUD		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_GROUNDMUD = 0xb6 (GameObject::playSound plays id - 0xA1)
+0x3f	S_GROUNDGRASS		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_GROUNDGRASS = 0xb7 (GameObject::playSound plays id - 0xA1)
+0x40	S_GROUNDGRAVEL		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_GROUNDGRAVEL = 0xb8 (GameObject::playSound plays id - 0xA1)
+0x41	S_GROUNDSAND		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_GROUNDSAND = 0xb9 (GameObject::playSound plays id - 0xA1)
+0x42	S_GROUNDSTONE		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_GROUNDSTONE = 0xba (GameObject::playSound plays id - 0xA1)
+0x43	S_GROUNDWATER		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_GROUNDWATER = 0xbb (GameObject::playSound plays id - 0xA1)
+0x44	S_GROUNDWOOD		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_GROUNDWOOD = 0xbc (GameObject::playSound plays id - 0xA1)
+0x45	S_GROUNDSIDE		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_GROUNDSIDE = 0xbd (GameObject::playSound plays id - 0xA1)
+0x46	S_SPLASH		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_SPLASH = 0xbe (GameObject::playSound plays id - 0xA1)
+0x47	S_POWRGT		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_POWRGT = 0xbf (GameObject::playSound plays id - 0xA1)
+0x48	S_ROCKET		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_ROCKET = 0xc0 (GameObject::playSound plays id - 0xA1)
+0x49	S_SUPERJ		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_SUPERJ = 0xc1 (GameObject::playSound plays id - 0xA1)
+0x4a	S_PSPRAY		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_PSPRAY = 0xc2 (GameObject::playSound plays id - 0xA1)
+0x4b	S_MONSTR		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_MONSTR = 0xc3 (GameObject::playSound plays id - 0xA1)
+0x4c	S_EARTHQ		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_EARTHQ = 0xc4 (GameObject::playSound plays id - 0xA1)
+0x4d	S_HOMING		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_HOMING = 0xc5 (GameObject::playSound plays id - 0xA1)
+0x4e	S_FREEZE		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_FREEZE = 0xc6 (GameObject::playSound plays id - 0xA1)
+0x4f	S_POWOUT		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_POWOUT = 0xc7 (GameObject::playSound plays id - 0xA1)
+0x50	S_STUNT		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_STUNT = 0xc8 (GameObject::playSound plays id - 0xA1)
+0x51	S_SECRET		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_SECRET = 0xc9 (GameObject::playSound plays id - 0xA1)
+0x52	S_DAMAGE		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_DAMAGE = 0xca (GameObject::playSound plays id - 0xA1)
+0x53	S_ENDGOOD		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_ENDGOOD = 0xcb (GameObject::playSound plays id - 0xA1)
+0x54	S_ENDBAD		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_ENDBAD = 0xcc (GameObject::playSound plays id - 0xA1)
+0x55	S_DIE		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_DIE = 0xcd (GameObject::playSound plays id - 0xA1)
+0x56	S_PRESET		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_PRESET = 0xce (GameObject::playSound plays id - 0xA1)
+0x57	S_HOMTRGT		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_HOMTRGT = 0xcf (GameObject::playSound plays id - 0xA1)
+0x58	S_ClassA		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_ClassA = 0xd0 (GameObject::playSound plays id - 0xA1)
+0x59	S_ClassC		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_ClassC = 0xd1 (GameObject::playSound plays id - 0xA1)
+0x5a	S_Misc1		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_Misc1 = 0xd2 (GameObject::playSound plays id - 0xA1)
+0x5b	S_Misc2		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_Misc2 = 0xd3 (GameObject::playSound plays id - 0xA1)
+0x5c	S_Misc3		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_Misc3 = 0xd4 (GameObject::playSound plays id - 0xA1)
+0x5d	S_BOYHIT		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_BOYHIT = 0xd5 (GameObject::playSound plays id - 0xA1)
+0x5e	S_BUNDLE		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_BUNDLE = 0xd6 (GameObject::playSound plays id - 0xA1)
+0x5f	S_COIN		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_COIN = 0xd7 (GameObject::playSound plays id - 0xA1)
+0x60	S_CURSMOVE		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_CURSMOVE = 0xd8 (GameObject::playSound plays id - 0xA1)
+0x61	S_CURSSELC		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_CURSSELC = 0xd9 (GameObject::playSound plays id - 0xA1)
+0x62	S_JUMP		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_JUMP = 0xda (GameObject::playSound plays id - 0xA1)
+0x63	S_LAND		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_LAND = 0xdb (GameObject::playSound plays id - 0xA1)
+0x64	S_PAPHIT		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_PAPHIT = 0xdc (GameObject::playSound plays id - 0xA1)
+0x65	S_POWER		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_POWER = 0xdd (GameObject::playSound plays id - 0xA1)
+0x66	S_THROW		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_THROW = 0xde (GameObject::playSound plays id - 0xA1)
+0x67	S_TURBO		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_TURBO = 0xdf (GameObject::playSound plays id - 0xA1)
+0x68	S_WOBBLE		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_WOBBLE = 0xe0 (GameObject::playSound plays id - 0xA1)
+0x69	S_BONTIM		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_BONTIM = 0xe1 (GameObject::playSound plays id - 0xA1)
+0x6a	S_BONLIF		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_BONLIF = 0xe2 (GameObject::playSound plays id - 0xA1)
+0x6b	S_BONHLT		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_BONHLT = 0xe3 (GameObject::playSound plays id - 0xA1)
+0x6c	S_BONGET		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_BONGET = 0xe4 (GameObject::playSound plays id - 0xA1)
+0x6d	S_BONHIT		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_BONHIT = 0xe5 (GameObject::playSound plays id - 0xA1)
+0x6e	S_SKID		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_SKID = 0xe6 (GameObject::playSound plays id - 0xA1)
+0x6f	S_LGJUMP		confirmed	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); gObbKeywords S_LGJUMP = 0xe7 (GameObject::playSound plays id - 0xA1)
+0x70	Sound_E8		tentative	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); game sound id 0xe8, no gObbKeywords name
+0x71	Sound_E9		tentative	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); game sound id 0xe9, no gObbKeywords name
+0x72	Sound_EA		tentative	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); game sound id 0xea, no gObbKeywords name
+0x73	Sound_EB		tentative	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); game sound id 0xeb, no gObbKeywords name
+0x74	Sound_EC		tentative	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); game sound id 0xec, no gObbKeywords name
+0x75	Sound_ED		tentative	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); game sound id 0xed, no gObbKeywords name
+0x76	Sound_EE		tentative	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); game sound id 0xee, no gObbKeywords name
+0x77	Sound_EF		tentative	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); game sound id 0xef, no gObbKeywords name
+0x78	Sound_F0		tentative	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); game sound id 0xf0, no gObbKeywords name
+0x79	Sound_F1		tentative	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); game sound id 0xf1, no gObbKeywords name
+0x7a	Sound_F2		tentative	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); game sound id 0xf2, no gObbKeywords name
+0x7b	Sound_F3		tentative	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); game sound id 0xf3, no gObbKeywords name
+0x7c	Sound_F4		tentative	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); game sound id 0xf4, no gObbKeywords name
+0x7d	Sound_F5		tentative	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); game sound id 0xf5, no gObbKeywords name
+0x7e	Sound_F6		tentative	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); game sound id 0xf6, no gObbKeywords name
+0x7f	Sound_F7		tentative	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); game sound id 0xf7, no gObbKeywords name
+0x80	Sound_F8		tentative	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); game sound id 0xf8, no gObbKeywords name
+0x81	Sound_F9		tentative	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); game sound id 0xf9, no gObbKeywords name
+0x82	Sound_FA		tentative	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); game sound id 0xfa, no gObbKeywords name
+0x83	Sound_FB		tentative	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); game sound id 0xfb, no gObbKeywords name
+0x84	Sound_FC		tentative	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); game sound id 0xfc, no gObbKeywords name
+0x85	Sound_FD		tentative	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); game sound id 0xfd, no gObbKeywords name
+0x86	Sound_FE		tentative	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); game sound id 0xfe, no gObbKeywords name
+0x87	Sound_FF		tentative	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); game sound id 0xff, no gObbKeywords name
+0x88	Sound_100		tentative	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); game sound id 0x100, no gObbKeywords name
+0x89	Sound_101		tentative	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); game sound id 0x101, no gObbKeywords name
+0x8a	Sound_102		tentative	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); game sound id 0x102, no gObbKeywords name
+0x8b	Sound_103		tentative	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); game sound id 0x103, no gObbKeywords name
+0x8c	Sound_104		tentative	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); game sound id 0x104, no gObbKeywords name
+0x8d	Sound_105		tentative	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); game sound id 0x105, no gObbKeywords name
+0x8e	Sound_106		tentative	SfxBank_ReadSrb: entry id token - 0x29 (SfxBank::setEntry); game sound id 0x106, no gObbKeywords name
