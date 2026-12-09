@@ -14,8 +14,8 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800211C8	getSrcBlend__11GolMaterial	12	0	0	-	-	0	0		no
 800211D4	setDstBlend__11GolMaterialPUc	12	0	0	-	-	0	0		no
 800211E0	getDstBlend__11GolMaterial	12	1	1	-	-	0	0		open
-800211EC	getTextureName__11GolMaterialPc	40	0	0	-	-	0	0		no
-80021214	setTextureName__11GolMaterialPc	40	0	0	-	-	0	0		no
+800211EC	getName__11GolMaterialPc	40	0	0	-	-	0	0		no
+80021214	setName__11GolMaterialPc	40	0	0	-	-	0	0		no
 8002123C	getDstBlendFactor__11GolMaterial	12	0	0	-	-	0	0		no
 80021248	getSrcBlendFactor__11GolMaterial	12	0	0	-	-	0	0		no
 80021254	func_80021254	12	0	0	-	-	0	0		no
@@ -27,8 +27,8 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8002129C	func_8002129C	16	0	0	-	-	0	0		no
 800212AC	func_800212AC	16	0	0	-	-	0	0		no
 800212BC	func_800212BC	12	0	0	-	-	0	0		no
-800212C8	func_800212C8	12	0	0	-	-	0	0		no
-800212D4	func_800212D4	12	0	0	-	-	0	0		no
+800212C8	isBilinear__11GolMaterial	12	0	0	-	-	0	0		no
+800212D4	isModulated__11GolMaterial	12	0	0	-	-	0	0		no
 800212E0	isDecal__11GolMaterial	12	1	1	-	-	0	0		open
 800212EC	isTextured__11GolMaterial	12	0	0	-	-	0	0		no
 800212F8	isSmoothShaded__11GolMaterial	12	0	0	-	-	0	0		no
@@ -36,7 +36,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80021310	isUnshaded__11GolMaterial	16	1	1	-	-	0	0		open
 80021320	getAlphaFunc__11GolMaterial	12	1	1	-	-	0	0		open
 8002132C	getAlphaRef__11GolMaterial	12	0	0	-	-	0	0		no
-80021338	getColor1__11GolMaterialPc	24	0	0	-	-	0	0		no
-80021350	getColor2__11GolMaterialPc	24	1	1	-	-	0	0		open
+80021338	getDiffuse__11GolMaterialPc	24	0	0	-	-	0	0		no
+80021350	getAmbient__11GolMaterialPc	24	1	1	-	-	0	0		open
 80021368	func_80021368	12	0	0	-	-	0	0		no
 80021374	getFlags__11GolMaterial		0	0	-	-	0	0		no

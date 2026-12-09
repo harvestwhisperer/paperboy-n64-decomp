@@ -87,11 +87,11 @@ static inline void blendTo(GolAnimatedEntity* e, u16 anim) {
 // The boy's or the girl's animation for the "BY", "SBBY" and "BYWV" items.
 void UiModelItem::playCharacterAnim() {
     s32 character = FALSE;
-    if (strcmp("BY", getProps()->names[0]) == 0) {
+    if (strcmp("BY", getProps()->names[UI_LINK_NAME]) == 0) {
         character = TRUE;
-    } else if (strcmp("SBBY", getProps()->names[0]) == 0) {
+    } else if (strcmp("SBBY", getProps()->names[UI_LINK_NAME]) == 0) {
         character = TRUE;
-    } else if (strcmp("BYWV", getProps()->names[0]) == 0) {
+    } else if (strcmp("BYWV", getProps()->names[UI_LINK_NAME]) == 0) {
         character = TRUE;
     }
     if (character) {
@@ -121,17 +121,17 @@ void UiModelItem::select() {
         blendTo(obj->obj->animEntity, anim);
     }
     UiCommandRegistry* events = gUiCommandRegistry;
-    events->run(getProps()->names[0], 0x58, 0);
+    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_SELECT, 0);
 }
 
 void UiModelItem::focusOut() {
     UiCommandRegistry* events = gUiCommandRegistry;
-    events->run(getProps()->names[0], 0x7B, 0);
+    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_UNFOCUS, 0);
 }
 
 void UiModelItem::focusIn() {
     UiCommandRegistry* events = gUiCommandRegistry;
-    events->run(getProps()->names[0], 0x7A, 0);
+    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_FOCUS, 0);
 }
 
 UiModelItem::~UiModelItem() {

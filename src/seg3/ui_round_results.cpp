@@ -1015,7 +1015,7 @@ void UiRoundResults::focusIn() {  // differs: the globals are loaded in another 
     unk194 = 0;
     unk198 = 0;
     countHouses(this);
-    events->run(getProps()->names[0], 0x7A, 0);
+    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_FOCUS, 0);
     map->unk44 = 0;
 }
 #else

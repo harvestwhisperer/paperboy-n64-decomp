@@ -77,14 +77,14 @@ INCLUDE_RODATA("src/seg3/sound_menu_slider", D_8012A7B0);
 void SoundMenuSlider::focusOut() {
     UiCommandRegistry* events = gUiCommandRegistry;
     focused = 0;
-    events->run(getProps()->names[0], 0x7B, 0);
+    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_UNFOCUS, 0);
     step = 0;
 }
 
 void SoundMenuSlider::focusIn() {
     MenuSlider::focusIn();
     UiCommandRegistry* events = gUiCommandRegistry;
-    events->run(getProps()->names[0], 0x7A, 0);
+    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_FOCUS, 0);
 }
 
 void SoundMenuSlider::releaseRight() {
@@ -136,10 +136,10 @@ void SoundMenuSlider::advance(s32 dt) {
     MenuSlider::advance(dt);
     if (step == -1) {
         UiCommandRegistry* events = gUiCommandRegistry;
-        events->run(getProps()->names[0], 0x5E, getSliderValue());
+        events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_LEFT, getSliderValue());
     } else if (step == 1) {
         UiCommandRegistry* events = gUiCommandRegistry;
-        events->run(getProps()->names[0], 0x5D, getSliderValue());
+        events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_RIGHT, getSliderValue());
     }
 }
 

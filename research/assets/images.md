@@ -9,10 +9,10 @@ Code (names from the readers above; the coordinator applies):
 - `GolMaterial`: `color1` -> `diffuse`, `color2` -> `ambient`; `unk1C` alphaFunc, `unk1D`
   alphaRef, `unk1E` srcBlend, `unk1F` dstBlend (also the opacity of 0x46); `unk14` holds the
   material's own name (`load` stores `name` there), so `getTextureName`/`setTextureName` ->
-  `getName`/`setName`; `func_800212D4` -> `isModulated` (flag 0x20), `func_800212C8` ->
+  `getName`/`setName`; `isModulated__11GolMaterial` -> `isModulated` (flag 0x20), `isBilinear__11GolMaterial` ->
   `isBilinear` (0x400). Same for `GolMaterialSettings` (`color1/2`, `unk10-13`).
 - `GolTexture`: `unk30` colorKey (accessors already say so), `unk34` param, `unk38` imageName;
-  `func_80029260` -> `isBmp` (flag 8: `loadImages` picks `gBmpReader`), `func_80029254` -> `isTga`.
+  `isBmp__10GolTexture` -> `isBmp` (flag 8: `loadImages` picks `gBmpReader`), `isTga__10GolTexture` -> `isTga`.
 - `GolBmpFile` / `GolImgFile`: `unk40` width, `unk44` height, `unk48` stride, `unk68`
   paletteCount, `unkECC` dataOffset, `unkED0` imageSize, `unkED4` compression (0x80 = the
   archive's LZSS blocks), `unk8F0` blockBuffer (0x1000), `unk9C` keyReplaceColor.

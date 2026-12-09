@@ -32,6 +32,7 @@
 #include "src/seg2/level_table.h"
 #include "src/seg2/round_clock.h"
 #include "src/seg2/track_obj_manager.h"
+#include "ids/songs.h"
 
 // Loads the movie set of the cinema named in the game context ("MOVIES\\<cinema>": the boy's
 // or the girl's), seg3's cinema player for it, and the cinema's UI ("CINEMA.LDB", screen
@@ -159,11 +160,11 @@ void CinemaState::update(s32 dt) {  // differs: one saved register fewer (the RO
         movie->play();
         if (strcmp(sub->unk1B0, "TITLES") == 0 && gCinemaMovieIndex == 3) {
             sub->currentSong = 0x1F;
-            gMusicPlayer->play(0x1F, 1);
+            gMusicPlayer->play(SONG_APBTHEME, 1);
         }
         if (strcmp(sub->unk1B0, "TITLES") == 0 && gCinemaMovieIndex == 2) {
             sub->currentSong = 0x35;
-            gMusicPlayer->play(0x35, 1);
+            gMusicPlayer->play(SONG_HVSINTRO, 1);
         }
         sub->unk5C8 = 0;
         return;

@@ -1,7 +1,7 @@
 # src/seg2/ui_commands  us rom 9FDA0-A1D64  vram 800D79C0-800D9984  59 functions
 # rodata: 70 labels 800B5E60-800B60C0
 # data: 9 labels 80127950-80127AC0
-# table gUiCommandHandlers (ui_commands, 41 ptrs): UiCmd_SetSfxVolume UiCmd_SetMusicVolume UiCmd_LeaveSoundMenu UiCmd_SetDifficulty UiCmd_ToggleCheatList UiCmd_ShowControls UiCmd_ShowSdls UiCmd_SelectSdls UiCmd_ShowSdlm UiCmd_SelectSdlm UiCmd_OpenSoundMenu UiCmd_SelectSnd UiCmd_SaveGame UiCmd_LoadGame UiCmd_FillTotalScore UiCmd_FillScoreScreen UiCmd_RefreshN UiCmd_FillHighScoresO UiCmd_RefreshB UiCmd_NextLevelB UiCmd_PrevLevelB UiCmd_NextLevelN UiCmd_PrevLevelN UiCmd_ResetAttract UiCmd_CountdownToDemo func_800D966C UiCmd_PlayMusic1C UiCmd_PlayMusic1D UiCmd_PlayMusic1E func_800D97E4 UiCmd_ShowPakDelete UiCmd_PakAbortDelete UiCmd_PakDelete UiCmd_GoNextScreen func_800D9770 UiCmd_SetThrowAngle func_800D9870 UiCmd_FillAngleSliders UiCmd_FillLayoutChoice UiCmd_OpenLevelEntry UiCmd_ShowPakScreen
+# table gUiCommandHandlers (ui_commands, 41 ptrs): UiCmd_SetSfxVolume UiCmd_SetMusicVolume UiCmd_LeaveSoundMenu UiCmd_SetDifficulty UiCmd_ToggleCheatList UiCmd_ShowControls UiCmd_ShowSdls UiCmd_SelectSdls UiCmd_ShowSdlm UiCmd_SelectSdlm UiCmd_OpenSoundMenu UiCmd_SelectSnd UiCmd_SaveGame UiCmd_LoadGame UiCmd_FillTotalScore UiCmd_FillScoreScreen UiCmd_RefreshN UiCmd_FillHighScoresO UiCmd_RefreshB UiCmd_NextLevelB UiCmd_PrevLevelB UiCmd_NextLevelN UiCmd_PrevLevelN UiCmd_ResetAttract UiCmd_CountdownToDemo func_800D966C UiCmd_PlayMainUiMusic UiCmd_PlayTallyMusic UiCmd_PlayCreditsMusic UiCmd_LeaveFrontEnd UiCmd_ShowPakDelete UiCmd_PakAbortDelete UiCmd_PakDelete UiCmd_GoNextScreen func_800D9770 UiCmd_SetThrowAngle func_800D9870 UiCmd_FillAngleSliders UiCmd_FillLayoutChoice UiCmd_OpenLevelEntry UiCmd_ShowPakScreen
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | UiCmd_GoNextScreen | 800D79C0 | 0x118 | - | - | tbl:gUiCommandHandlers | - | libc object_name_table ui_manager ui_element | 5: DID1 || DID2 || DID3 || NGGO || GMWM | -; shared 2 | - | -
 no | UiCmd_FillScoreScreen | 800D7AD8 | 0x108 | - | - | tbl:gUiCommandHandlers | - | libc sprintf object_name_table level_table name_utils | 4: YSC1 || YSC3 || YSC4 | -; shared 4 | - | -
@@ -49,14 +49,14 @@ no | UiCmd_CountdownToDemo | 800D956C | 0xC0 | - | - | tbl:gUiCommandHandlers ci
 no | UiCmd_ResetAttract | 800D962C | 0x2C | - | - | tbl:gUiCommandHandlers cinema_state:1 front_end_state:1 | - | - | 0 | -; shared 1 | - | -
 no | UiCmd_ResetIdleTimer | 800D9658 | 0x14 | - | - | ui_manager:1 | - | - | 0 | -; shared 1 | - | -
 no | func_800D966C | 800D966C | 0x14 | - | - | tbl:gUiCommandHandlers | - | - | 0 | -; shared 1 | - | -
-ro-no ro:order da:shared gUiCommandHandlers | UiCmd_PlayMusic1E | 800D9680 | 0x40 | - | - | tbl:gUiCommandHandlers | - | music_player | 0 | -; shared 2 | - | -
-ro-no ro:order da:shared gUiCommandHandlers | UiCmd_PlayMusic1D | 800D96C0 | 0x40 | - | - | tbl:gUiCommandHandlers | - | music_player | 0 | -; shared 2 | - | -
-ro-no ro:order da:shared gUiCommandHandlers | UiCmd_PlayMusic1C | 800D9700 | 0x40 | - | - | tbl:gUiCommandHandlers front_end_state:1 | - | music_player | 0 | -; shared 2 | - | -
+ro-no ro:order da:shared gUiCommandHandlers | UiCmd_PlayCreditsMusic | 800D9680 | 0x40 | - | - | tbl:gUiCommandHandlers | - | music_player | 0 | -; shared 2 | - | -
+ro-no ro:order da:shared gUiCommandHandlers | UiCmd_PlayTallyMusic | 800D96C0 | 0x40 | - | - | tbl:gUiCommandHandlers | - | music_player | 0 | -; shared 2 | - | -
+ro-no ro:order da:shared gUiCommandHandlers | UiCmd_PlayMainUiMusic | 800D9700 | 0x40 | - | - | tbl:gUiCommandHandlers front_end_state:1 | - | music_player | 0 | -; shared 2 | - | -
 ro-no ro:order da:shared gUiCommandHandlers | UiCmd_ShowPakDelete | 800D9740 | 0x30 | - | - | tbl:gUiCommandHandlers | - | object_name_table controller_pak_menu | 1 | -; shared 1 | - | -
 ro-no ro:shared D_800B5E68 da:shared gUiCommandHandlers | func_800D9770 | 800D9770 | 0x14 | - | - | tbl:gUiCommandHandlers | - | - | 0 | -; shared 1 | - | -
 no | UiCmd_PakDelete | 800D9784 | 0x30 | - | - | tbl:gUiCommandHandlers | - | object_name_table controller_pak_menu | 1 | -; shared 1 | - | -
 no | UiCmd_PakAbortDelete | 800D97B4 | 0x30 | - | - | tbl:gUiCommandHandlers | - | object_name_table controller_pak_menu | 1 | -; shared 1 | - | -
-no | func_800D97E4 | 800D97E4 | 0x8C | - | - | tbl:gUiCommandHandlers | - | game_sub_context | 0 | -; shared 2 | - | -
+no | UiCmd_LeaveFrontEnd | 800D97E4 | 0x8C | - | - | tbl:gUiCommandHandlers | - | game_sub_context | 0 | -; shared 2 | - | -
 ro-no ro:- da:shared gUiCommandHandlers | func_800D9870 | 800D9870 | 0x10 | - | - | tbl:gUiCommandHandlers | - | - | 0 | -; shared 1 | - | -
 ro-no ro:- da:shared gUiCommandHandlers | UiCmd_SetThrowAngle | 800D9880 | 0x10 | - | - | tbl:gUiCommandHandlers | - | - | 0 | -; shared 1 | - | -
 open ro:- da:- | clearFlag__17UiCommandRegistry | 800D9890 | 0x8 | - | - | cinema_state:1 level_state:1 pregame_state:1 front_end_state:1 memcard_state:1 paper_state:1 | - | - | 0 | - | - | -

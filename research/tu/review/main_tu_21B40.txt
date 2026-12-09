@@ -17,8 +17,8 @@ open ro:- da:- | func_800211B0 | 800211B0 | 0x18 | - | - | - | - | - | 0 | - | -
 no | getSrcBlend__11GolMaterial | 800211C8 | 0xC | - | - | - | - | - | 0 | - | - | 1: gol_material
 no | setDstBlend__11GolMaterialPUc | 800211D4 | 0xC | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | getDstBlend__11GolMaterial | 800211E0 | 0xC | - | - | - | - | - | 0 | - | - | 1: gol_material
-no | getTextureName__11GolMaterialPc | 800211EC | 0x28 | - | - | - | - | - | 0 | - | - | -
-no | setTextureName__11GolMaterialPc | 80021214 | 0x28 | - | - | - | - | - | 0 | - | - | -
+no | getName__11GolMaterialPc | 800211EC | 0x28 | - | - | - | - | - | 0 | - | - | -
+no | setName__11GolMaterialPc | 80021214 | 0x28 | - | - | - | - | - | 0 | - | - | -
 no | getDstBlendFactor__11GolMaterial | 8002123C | 0xC | - | - | - | - | - | 0 | - | - | 1: gol_material
 no | getSrcBlendFactor__11GolMaterial | 80021248 | 0xC | - | - | - | - | - | 0 | - | - | 1: gol_material
 no | func_80021254 | 80021254 | 0xC | - | - | - | - | - | 0 | - | - | -
@@ -30,8 +30,8 @@ open ro:- da:- | isPointFiltered__11GolMaterial | 80021290 | 0xC | - | - | - | -
 no | func_8002129C | 8002129C | 0x10 | - | - | - | - | - | 0 | - | - | -
 no | func_800212AC | 800212AC | 0x10 | - | - | - | - | - | 0 | - | - | -
 no | func_800212BC | 800212BC | 0xC | - | - | - | - | - | 0 | - | - | -
-no | func_800212C8 | 800212C8 | 0xC | - | - | - | - | - | 0 | - | - | -
-no | func_800212D4 | 800212D4 | 0xC | - | - | - | - | - | 0 | - | - | -
+no | isBilinear__11GolMaterial | 800212C8 | 0xC | - | - | - | - | - | 0 | - | - | -
+no | isModulated__11GolMaterial | 800212D4 | 0xC | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | isDecal__11GolMaterial | 800212E0 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | isTextured__11GolMaterial | 800212EC | 0xC | - | - | - | - | - | 0 | - | - | 1: gol_stream
 no | isSmoothShaded__11GolMaterial | 800212F8 | 0xC | - | - | - | - | - | 0 | - | - | 1: gol_stream
@@ -39,7 +39,7 @@ no | isFlatShaded__11GolMaterial | 80021304 | 0xC | - | - | - | - | - | 0 | - | 
 open ro:- da:- | isUnshaded__11GolMaterial | 80021310 | 0x10 | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | getAlphaFunc__11GolMaterial | 80021320 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | getAlphaRef__11GolMaterial | 8002132C | 0xC | - | - | - | - | - | 0 | - | - | -
-no | getColor1__11GolMaterialPc | 80021338 | 0x18 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | getColor2__11GolMaterialPc | 80021350 | 0x18 | - | - | - | - | - | 0 | - | - | -
+no | getDiffuse__11GolMaterialPc | 80021338 | 0x18 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | getAmbient__11GolMaterialPc | 80021350 | 0x18 | - | - | - | - | - | 0 | - | - | -
 no | func_80021368 | 80021368 | 0xC | - | - | - | - | - | 0 | - | - | 1: gol_stream
 no | getFlags__11GolMaterial | 80021374 | 0xC | - | - | - | - | - | 0 | - | - | 17: player material_anim gol_surface gol_draw_state gol_texture_palette gdb_vertex_array

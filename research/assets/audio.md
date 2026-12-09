@@ -15,7 +15,7 @@ Code (src/include/atlas):
 - `MusMusicBank`: `unk0` -> `songCount`, `unk10` -> `songNames` (8 chars each), `unk14` -> `songs`.
   `GameMusic`: `unk78` -> `isOpen`, `unk7C` -> `musicBank`, `unk80` -> `song`.
 - `SfxSound::flag` -> `atPlayer`; `SfxSet::flags` -> `loops`.
-- `UiCmd_PlayMusic1C/1D/1E` -> `UiCmd_PlayMainUiMusic`/`UiCmd_PlayTallyMusic`/
+- `UiCmd_PlayMainUiMusic/1D/1E` -> `UiCmd_PlayMainUiMusic`/`UiCmd_PlayTallyMusic`/
   `UiCmd_PlayCreditsMusic` (tentative, from the GAMEMSC names).
 - Comments: smb_reader's 0x29/0x2A are one-shot/loop; `SfxBank_ReadSrb` fills the bank from the
   last index; `Name8_ToBaseName` only tests the first character for '.' (it never advances

@@ -24,7 +24,7 @@ void UiOptionItem::select() {
     ObjectRecord_Props2* desc = (ObjectRecord_Props2*)props;
     desc->nextOption();
     UiCommandRegistry* events = gUiCommandRegistry;
-    events->run(getProps()->names[0], 0x58, desc->index);
+    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_SELECT, desc->index);
     GameSettings* game = gGameSettings;
     char* option = desc->options[desc->index];
     if (strstr(option, "Paperboy") != NULL) {

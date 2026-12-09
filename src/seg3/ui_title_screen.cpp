@@ -26,6 +26,7 @@
 #include "src/seg2/player.h"
 #include "src/seg2/text_renderer.h"
 #include "src/seg3/ui_title_screen.h"
+#include "ids/songs.h"
 
 INCLUDE_RODATA("src/seg3/ui_title_screen", D_8012B850);
 
@@ -186,7 +187,7 @@ void UiTitleScreen::advance(s32 steps) {
             GameSubContext* sub = gGameSubContext;
             music->stop();
             sub->currentSong = 0x38;
-            music->play(0x38, 0);
+            music->play(SONG_NEWS2, 0);
             musicStarted = 1;
         }
     } else {

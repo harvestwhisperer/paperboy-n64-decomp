@@ -25,7 +25,7 @@ UiElement* UiElement::getLink(s32 slot) {
             *link = (UiElement*)names->find(rec->names[slot]);
         }
     }
-    if (slot == UI_LINK_BACK && desc->objectClass == 3) {
+    if (slot == UI_LINK_SELECT && desc->objectClass == 3) {
         s32 last = FALSE;
         rec = props;
         if (isListItem()) {
@@ -150,7 +150,7 @@ ObjectRecord_Props* UiElement::getProps() {
 // Whether links[8] is a kind-8 element.
 #ifdef NON_MATCHING
 s32 UiElement::isListItem() {  // differs: kind == 8 is li/beq, not xori/beqz
-    UiElement* e = getLink(8);
+    UiElement* e = getLink(UI_LINK_LIST);
     if (e != NULL && e->desc->objectClass == 8) {
         return TRUE;
     }

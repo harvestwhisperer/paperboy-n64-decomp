@@ -16,6 +16,7 @@
 #include "src/seg2/game_object_manager.h"
 #include "src/seg2/scripted_object.h"
 #include "src/seg2/player.h"
+#include "ids/sounds.h"
 
 // The event's members, emitted at the end of the TU in reverse order.
 inline TimedEvent::TimedEvent() {
@@ -98,7 +99,7 @@ void RoundClock::endRound()  {  // differs: the subtraction is scheduled before 
         entry->unk140 = grade;
     }
     player = gPlayer;
-    player->playSound(0xE0);
+    player->playSound(S_WOBBLE);
     switch (grade) {
         case 0:
             if (gLevelTable->isGoalMet() == 0) {
@@ -356,14 +357,14 @@ void RoundClock::func_800CF5C0() {
 }
 
 void RoundClock::warnLastSeconds() {
-    gPlayer->playSound(0xA1);
+    gPlayer->playSound(S_Hit1);
 }
 
 void RoundClock::func_800CF5FC() {
 }
 
 void RoundClock::warnThirtySeconds() {
-    gPlayer->playSound(0xD8);
+    gPlayer->playSound(S_CURSMOVE);
 }
 
 void RoundClock::stop() {

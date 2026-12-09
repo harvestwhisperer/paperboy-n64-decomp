@@ -2828,7 +2828,7 @@ us_vram	name	section	tu	basis	referenced_by
 80127330	gLevelTable	data	src/seg2/level_table	ref	src/main/game_sub_context src/seg2/game_session_frame src/seg2/cinema_state src/seg2/level_state src/seg2/pregame_state src/seg2/front_end_state src/seg2/memcard_state src/seg2/paper_state src/seg2/udb_reader src/seg2/track_obj_manager src/seg2/level_table src/seg2/round_clock src/seg2/ui_level_db src/seg2/chase_camera src/seg2/ui_commands src/seg2/ui_manager src/seg2/route_map src/seg2/pak_save_menu src/seg2/collision_grid src/seg2/house_events src/seg2/route src/seg2/game_object src/seg2/scripted_object src/seg2/player src/seg2/driving_motion src/seg3/ui_level_intro src/seg3/ui_round_results src/seg3/level_sign
 80127334	gLevelPrerequisites	data	src/seg2/level_table	ref	src/seg2/level_table
 801273A4	gLevelFarClip	data	src/seg2/level_table	ref	src/seg2/level_table
-80127414	gLevelHazards	data	src/seg2/level_table	ref	src/seg2/level_table
+80127414	gLevelHudTypes	data	src/seg2/level_table	ref	src/seg2/level_table
 80127490	gSecondsPerSubscriber	data	src/seg2/game_settings	conflict	src/seg2/udb_reader src/seg2/round_clock
 80127494	gPerfectTimeBonus	data	src/seg2/game_settings	conflict	src/seg2/udb_reader src/seg2/house_events
 80127498	gDeliveryTimeBonus	data	src/seg2/game_settings	conflict	src/seg2/udb_reader src/seg2/house_events

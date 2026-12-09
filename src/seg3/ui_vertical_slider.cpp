@@ -8,21 +8,21 @@ INCLUDE_RODATA("src/seg3/ui_vertical_slider", D_8012C530);
 
 void UiVerticalSlider::focusOut() {
     UiCommandRegistry* events = gUiCommandRegistry;
-    events->run(getProps()->names[0], 0x7B, 0);
+    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_UNFOCUS, 0);
     step = 0;
 }
 
 void UiVerticalSlider::focusIn() {
     MenuSlider::focusIn();
     UiCommandRegistry* events = gUiCommandRegistry;
-    events->run(getProps()->names[0], 0x7A, 0);
+    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_FOCUS, 0);
 }
 
 // Action 6: stops and reports the value (event 0x5B).
 void UiVerticalSlider::releaseUp() {
     step = 0;
     UiCommandRegistry* events = gUiCommandRegistry;
-    events->run(getProps()->names[0], 0x5B, getSliderValue());
+    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_UP, getSliderValue());
 }
 
 s32 UiVerticalSlider::pressUp() {
@@ -39,7 +39,7 @@ s32 UiVerticalSlider::render() {
 void UiVerticalSlider::releaseDown() {
     step = 0;
     UiCommandRegistry* events = gUiCommandRegistry;
-    events->run(getProps()->names[0], 0x5C, getSliderValue());
+    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_DOWN, getSliderValue());
 }
 
 s32 UiVerticalSlider::pressDown() {

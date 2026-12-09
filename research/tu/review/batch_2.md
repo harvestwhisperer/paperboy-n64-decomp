@@ -89,7 +89,7 @@ decision depended on. Read-only; nothing but this file was written.
   before. The new side does not use F.
 - Alternative, weak (not proposed): a cut at `read__14GdbVertexArrayP13GolFileParser` would separate the frustum pair
   from G. The subjects differ, but the pair has no sections, so the cut could not be checked.
-- Rejected: `func_800291B0`, `getColorKey__10GolTextureP9ColorRGBA`, `func_80029260` and `func_80029290` are inside F's
+- Rejected: `func_800291B0`, `getColorKey__10GolTextureP9ColorRGBA`, `isBmp__10GolTexture` and `func_80029290` are inside F's
   tail. `getPositions__14GdbVertexArray` is inside G's tail.
 
 ### src/main/n64_draw_state (1 object)

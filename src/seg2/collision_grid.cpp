@@ -18,6 +18,7 @@
 #include "src/seg2/driving_motion.h"
 #include "src/seg2/collision_manager.h"
 #include "src/seg2/collision_grid.h"
+#include "ids/sounds.h"
 
 INCLUDE_RODATA("src/seg2/collision_grid", D_800B85E0);
 
@@ -687,7 +688,7 @@ void CollisionGrid::handleContact(GameObject* a, GameObject* b, f32* depth, Vec3
                     scorer->shoot(&offset, &v, "GIcon");
                     ((ParticleEffect*)gPlayer->findScriptEffect(0xE))->emit((s32)scorer, NULL, -1);
                     ((ParticleEffect*)gPlayer->findScriptEffect(0xD))->emit((s32)scorer, NULL, -1);
-                    gPlayer->playSound(0xD7);
+                    gPlayer->playSound(S_COIN);
                 }
             }
         }

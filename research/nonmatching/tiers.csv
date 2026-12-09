@@ -461,7 +461,7 @@ UiCmd_RefreshN,src/seg2/ui_commands,3,"draft: the search loop is laid out differ
 UiCmd_FillTotalScore,src/seg2/ui_commands,1,"matches; ""GWC4"" and ""%d"" sit earlier in the ROM (literals of a helper and of FillScoreScreen)"
 UiCmd_ShowSdls,src/seg2/ui_commands,2,"the ROM keeps the first element in s1 (frame 0x20)"
 UiCmd_CountdownToDemo,src/seg2/ui_commands,3,"draft: stores scheduled differently (0xB0 vs 0xC0)"
-func_800D97E4,src/seg2/ui_commands,2,"the second copy of the context pointer is not kept (0x80 vs 0x8C)"
+UiCmd_LeaveFrontEnd,src/seg2/ui_commands,2,"the second copy of the context pointer is not kept (0x80 vs 0x8C)"
 drawSubscriberHits__14UiRoundResultsl,src/seg3/ui_round_results,3,"draft: the projection loop differs (0x1EC vs 0x1FC); the sub-context copy at 0x198 is not made"
 drawSecretCode__14UiRoundResults,src/seg3/ui_round_results,3,"draft: the subscriber test loop differs; gSecretCodes is a local static of this function in the ROM (its strings follow drawRating)"
 drawUnlocks__14UiRoundResults,src/seg3/ui_round_results,3,"draft: register allocation and scheduling differ throughout (0x3E4 vs 0x400)"

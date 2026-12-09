@@ -35,6 +35,7 @@
 #include "src/seg2/collision_manager.h"
 #include "src/main/name_utils.h"
 #include "src/main/operator_new.h"
+#include "ids/sounds.h"
 
 // Releases everything the object holds: effects, children, world object, arrays, sounds.
 void GameObject::release() {
@@ -633,20 +634,20 @@ static inline void playHitSounds(GameObject* self, GameObject* other) {
         char c = self->desc->name[1];
         if (c != '\0') {
             if (c == 'a' || c == 'A') {
-                other->playSound(0xD0);
+                other->playSound(S_ClassA);
             } else if (c == 'c' || c == 'C') {
-                other->playSound(0xD1);
+                other->playSound(S_ClassC);
             }
-            self->playSound(0xDC);
+            self->playSound(S_PAPHIT);
         }
     }
 }
 
 void GameObject::crash(GameObject* other) {
-    if (hasSound(0xA2)) {
-        playSound(0xA2);
+    if (hasSound(S_Hit2)) {
+        playSound(S_Hit2);
     } else {
-        playSound(0xA1);
+        playSound(S_Hit1);
     }
     playHitSounds(this, other);
 }
@@ -853,7 +854,7 @@ s32 GameObject::isBoss() {
 }
 
 s32 GameObject::hasSound(s32 id) {
-    return hasBankSound(id - 0xA1);
+    return hasBankSound(id - S_Hit1);
 }
 
 s32 GameObject::hasBankSound(s32 id) {
@@ -920,7 +921,7 @@ void GameObject::setVertexColors(ColorRGBA* colors, u32 count) {
 }
 
 inline void GameObject::playSound(s32 id) {
-    playBankSound(id - 0xA1);
+    playBankSound(id - S_Hit1);
 }
 
 inline s32 GameObject::isBankSoundPlaying(s32 id) {
@@ -936,7 +937,7 @@ inline s32 GameObject::isBankSoundPlaying(s32 id) {
 }
 
 inline s32 GameObject::isSoundPlaying(s32 id) {
-    return isBankSoundPlaying(id - 0xA1);
+    return isBankSoundPlaying(id - S_Hit1);
 }
 
 inline void GameObject::setBankSoundVolume(s32 id, f32 volume) {
@@ -950,7 +951,7 @@ inline void GameObject::setBankSoundVolume(s32 id, f32 volume) {
 }
 
 inline void GameObject::setSoundVolume(s32 id, f32 volume) {
-    setBankSoundVolume(id - 0xA1, volume);
+    setBankSoundVolume(id - S_Hit1, volume);
 }
 
 inline void GameObject::stopSound() {
@@ -974,7 +975,7 @@ inline void GameObject::playClassSounds(GameObject* other) {
 }
 
 inline void GameObject::bump(GameObject* other) {
-    playSound(0xA1);
+    playSound(S_Hit1);
     playHitSounds(this, other);
 }
 

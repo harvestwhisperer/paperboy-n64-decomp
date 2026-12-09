@@ -15,6 +15,7 @@
 #include "src/seg2/pak_save_menu.h"
 #include "src/seg2/cheat_codes.h"
 #include "src/seg2/player.h"
+#include "ids/sounds.h"
 
 GameSubContext::GameSubContext() {
     unk0 = 7;
@@ -358,7 +359,7 @@ s32 GameSubContext::testLevelFlagAt(s8 bit, s8 idx) {
 
 void GameSubContext::killPlayer() {
     Player* obj = gPlayer;
-    obj->playSound(0xCD);
+    obj->playSound(S_DIE);
     obj->crash(obj);
     DispatchMessage p(obj, obj, 0x2E);
     MessageDispatcher* arg1 = gMessageDispatcher;

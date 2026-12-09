@@ -8,6 +8,7 @@
 #include "src/seg2/ui_commands.h"
 #include "src/seg2/ui_manager.h"
 #include "src/seg2/text_renderer.h"
+#include "ids/sounds.h"
 
 INCLUDE_RODATA("src/seg2/ui_command_item", D_800B5BD0);
 
@@ -56,7 +57,7 @@ void UiCommandItem::focusIn() {
     u8 anim = ((AnimWorldObject*)obj)->data->indexOf(0xC3);
     blendTo(obj->obj->animEntity, anim);
     UiCommandRegistry* events = gUiCommandRegistry;
-    events->run(getProps()->names[0], 0x7A, 0);
+    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_FOCUS, 0);
     playSound(0xEC);
     focused = 1;
 }
@@ -70,32 +71,32 @@ void UiCommandItem::select() {
         blendTo(obj->obj->animEntity, anim);
         if (desc->objectClass == 2) {
             UiCommandRegistry* events = gUiCommandRegistry;
-            events->run(getProps()->names[0], 0x58, 0);
+            events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_SELECT, 0);
         }
     }
 }
 
 s32 UiCommandItem::pressDown() {
-    playSound(0xD8);
+    playSound(S_CURSMOVE);
     return 1;
 }
 
 s32 UiCommandItem::pressUp() {
-    playSound(0xD8);
+    playSound(S_CURSMOVE);
     return 1;
 }
 
 s32 UiCommandItem::pressLeft() {
     UiCommandRegistry* events = gUiCommandRegistry;
-    events->run(getProps()->names[0], 0x5E, 0);
-    playSound(0xD8);
+    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_LEFT, 0);
+    playSound(S_CURSMOVE);
     return 1;
 }
 
 s32 UiCommandItem::pressRight() {
     UiCommandRegistry* events = gUiCommandRegistry;
-    events->run(getProps()->names[0], 0x5D, 0);
-    playSound(0xD8);
+    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_RIGHT, 0);
+    playSound(S_CURSMOVE);
     return 1;
 }
 
@@ -124,7 +125,7 @@ void UiCommandItem::release() {
 void UiCommandItem::advance(s32 dt) {
     obj->update(dt);
     UiCommandRegistry* events = gUiCommandRegistry;
-    events->run(getProps()->names[0], 0x98, dt);
+    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_TICK, dt);
 }
 
 void UiCommandItem::reset() {

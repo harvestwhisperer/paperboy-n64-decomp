@@ -50,8 +50,8 @@ no | getSphereCount__12ObjectRecord | 800F182C | 0x54 | - | - | game_object:1 | 
 ro-no ro:align da:- | allocSpheres__12ObjectRecordUc | 800F1880 | 0xE8 | - | - | ldb_reader:1 | - | _op_vdel _op_vnew region | 0 | - | - | -
 no | getItemCount__12ObjectRecord | 800F1968 | 0x54 | - | - | game_object:1 | - | game_object | 0 | - | - | -
 no | allocItems__12ObjectRecordUc | 800F19BC | 0xE8 | - | - | ldb_reader:1 | - | _op_vdel _op_vnew path | 0 | - | - | -
-no | func_800F1AA4 | 800F1AA4 | 0x1C | - | - | ldb_reader:1 | - | name_utils | 0 | - | - | -
-ro-no ro:align da:- | func_800F1AC0 | 800F1AC0 | 0x8 | - | - | ui_scroll_list:1 ldb_reader:1 | - | - | 0 | - | - | -
+no | setScript__12ObjectRecordPCc | 800F1AA4 | 0x1C | - | - | ldb_reader:1 | - | name_utils | 0 | - | - | -
+ro-no ro:align da:- | setId__12ObjectRecordUc | 800F1AC0 | 0x8 | - | - | ui_scroll_list:1 ldb_reader:1 | - | - | 0 | - | - | -
 no | setVariantOnce__12ObjectRecordUc | 800F1AC8 | 0x28 | - | - | ldb_reader:1 game_object_manager:1 | - | - | 0 | - | - | -
 ro-no ro:align da:- | setName__12ObjectRecordPCc | 800F1AF0 | 0x1C | - | - | ui_scroll_list:1 ldb_reader:1 | - | libc | 0 | - | - | -
 no | setValue__12ObjectRecordlSc | 800F1B0C | 0x1C | - | - | - | - | - | 0 | - | - | -

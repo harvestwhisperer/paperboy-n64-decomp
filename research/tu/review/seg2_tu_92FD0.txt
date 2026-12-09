@@ -3,10 +3,10 @@
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | clearStrings__7LevelDb | 800CABF0 | 0xA0 | - | - | level_table:1 world_level_db:1 ui_level_db:1 | - | _op_vdel | 0 | - | - | -
 open ro:- da:- | func_800CAC90 | 800CAC90 | 0x4C | - | - | - | - | _op_vnew libc string | 0 | - | - | -
-no | func_800CACDC | 800CACDC | 0x4C | - | - | ldb_reader:1 | - | _op_vnew libc string | 0 | - | - | -
-no | func_800CAD28 | 800CAD28 | 0x4C | - | - | ldb_reader:1 | - | _op_vnew libc string | 0 | - | - | -
-no | func_800CAD74 | 800CAD74 | 0x4C | - | - | ldb_reader:1 | - | _op_vnew libc string | 0 | - | - | -
-open ro:- da:- | func_800CADC0 | 800CADC0 | 0x4C | - | - | ldb_reader:1 | - | _op_vnew libc string | 0 | - | - | -
-no | func_800CAE0C | 800CAE0C | 0x4C | - | - | ldb_reader:1 | - | _op_vnew libc string | 0 | - | - | -
+no | setTextureFile__7LevelDbPCc | 800CACDC | 0x4C | - | - | ldb_reader:1 | - | _op_vnew libc string | 0 | - | - | -
+no | setDate__7LevelDbPCc | 800CAD28 | 0x4C | - | - | ldb_reader:1 | - | _op_vnew libc string | 0 | - | - | -
+no | setDescription__7LevelDbPCc | 800CAD74 | 0x4C | - | - | ldb_reader:1 | - | _op_vnew libc string | 0 | - | - | -
+open ro:- da:- | setLevelName__7LevelDbPCc | 800CADC0 | 0x4C | - | - | ldb_reader:1 | - | _op_vnew libc string | 0 | - | - | -
+no | setSourceFile__7LevelDbPCc | 800CAE0C | 0x4C | - | - | ldb_reader:1 | - | _op_vnew libc string | 0 | - | - | -
 no | _._7LevelDb | 800CAE58 | 0x30 | - | - | level_table:1 world_level_db:1 ui_level_db:1 | - | heap_pool_global | 1 | - | - | -
 no | __7LevelDb | 800CAE88 | 0x54 | - | - | level_table:1 world_level_db:1 ui_level_db:1 | - | - | 1 | - | - | -

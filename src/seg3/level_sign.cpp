@@ -27,6 +27,8 @@
 #include "src/seg2/player.h"
 #include "src/seg2/text_renderer.h"
 #include "src/seg3/level_sign.h"
+#include "ids/sounds.h"
+#include "ids/songs.h"
 
 INCLUDE_RODATA("src/seg3/level_sign", D_8012AA20);
 
@@ -103,7 +105,7 @@ void LevelSign::drawArrows() {
     char code[8];
     GameSubContext* sub = gGameSubContext;
     pos.x = -11.0f;
-    if (getLink(6) != NULL) {
+    if (getLink(UI_LINK_LEFT) != NULL) {
         GameObject* e = gObjectNameTable->find("LRAR");
         e->appear();
         e->moveTo(&pos, 1);
@@ -111,7 +113,7 @@ void LevelSign::drawArrows() {
         e->disappear();
     }
     LevelTable* levels = gLevelTable;
-    UiElement* next = getLink(7);
+    UiElement* next = getLink(UI_LINK_RIGHT);
     if (next != NULL) {
         s32 show = TRUE;
         Name8_Copy(code, levelCode(next));
@@ -409,7 +411,7 @@ s32 LevelSign::render() {
             gObjectNameTable->find("INFO");
             t->unk14 = 1;
             t->scale = 0.6f;
-            UiElement* info = getLink(5);
+            UiElement* info = getLink(UI_LINK_DOWN);
             if (info != NULL) {
                 drawInfoPanel(info, index);
             }
@@ -566,7 +568,7 @@ void LevelSign::advance(s32 dt) {
         gRandIndex = (gRandIndex + 1) & 0x3FF;
         GameSubContext* sub = gGameSubContext;
         ::updateArrows(dt);
-        if (strcmp(sub->unk110, getProps()->names[0]) == 0) {
+        if (strcmp(sub->unk110, getProps()->names[UI_LINK_NAME]) == 0) {
             if (gLevelSignBlink != 0) {
                 if (beatenLevel(sub)) {
                     gLevelSignBlinkTimer += dt;
@@ -640,8 +642,8 @@ void LevelSign::focusIn() {
         e->setAnim((u8)((AnimWorldObject*)obj)->data->indexOf(0x4D));
     }
     UiCommandRegistry* events = gUiCommandRegistry;
-    events->run(getProps()->names[0], 0x7A, 0);
-    if (strcmp(sub->unk110, getProps()->names[0]) == 0) {
+    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_FOCUS, 0);
+    if (strcmp(sub->unk110, getProps()->names[UI_LINK_NAME]) == 0) {
         if (gLevelSignBlink == 0) {
             if (beatenLevel(sub)) {
                 gLevelSignBlink = 1;
@@ -680,7 +682,7 @@ void LevelSign::select() {
     }
     if (go) {
         playSound(0x106);
-        strcpy(sub->unk110, getLink(0)->getProps()->names[0]);
+        strcpy(sub->unk110, getLink(UI_LINK_NAME)->getProps()->names[UI_LINK_NAME]);
         sub->unk128 = 0;
         if (strcmp(p->level, "STTutor") == 0) {
             gGameSubContext->unk128 = 1;
@@ -688,7 +690,7 @@ void LevelSign::select() {
         gRouteMap->applyLevelPlacement();
         gHeadlineDb->loadPage();
         sub->currentSong = 0x25;
-        gMusicPlayer->play(0x25, 0);
+        gMusicPlayer->play(SONG_NEWS, 0);
         findNextLocked();
     }
 }
@@ -701,9 +703,9 @@ void LevelSign::findNextLocked() {
     char code[8];
     gNextLevelIndex = -1;
     D_8012795C = 0;
-    UiElement* e = getLink(7);
+    UiElement* e = getLink(UI_LINK_RIGHT);
     if (e == NULL) {
-        e = getLink(4);
+        e = getLink(UI_LINK_UP);
     }
     s32 searching = TRUE;
     while (e != NULL && searching) {
@@ -716,7 +718,7 @@ void LevelSign::findNextLocked() {
             searching = FALSE;
             D_8012795C = 0;
         }
-        e = e->getLink(7);
+        e = e->getLink(UI_LINK_RIGHT);
     }
 }
 
@@ -728,7 +730,7 @@ s32 LevelSign::pressRight() {
     char code[8];
     GameSubContext* sub = gGameSubContext;
     D_80127964 = 0;
-    UiElement* next = getLink(7);
+    UiElement* next = getLink(UI_LINK_RIGHT);
     if (next != NULL) {
         if (gLevelSignTurning != 0 || gLevelSignTurnEnded != 0) {
             return 0;
@@ -782,7 +784,7 @@ INCLUDE_ASM("src/seg3/level_sign", pressRight__9LevelSign);
 s32 LevelSign::pressLeft() {
     gLockedLevelTimer = 0;
     D_80127964 = 0;
-    if (getLink(6) != NULL) {
+    if (getLink(UI_LINK_LEFT) != NULL) {
         if (gLevelSignTurning != 0 || gLevelSignTurnEnded != 0) {
             element("LGAR")->select();
             return 0;
@@ -805,8 +807,8 @@ INCLUDE_ASM("src/seg3/level_sign", pressLeft__9LevelSign);
 
 // Action 5: turns to link 4.
 s32 LevelSign::pressUp() {
-    playSound(0xD8);
-    if (getLink(4) != NULL) {
+    playSound(S_CURSMOVE);
+    if (getLink(UI_LINK_UP) != NULL) {
         if (gLevelSignTurning == 0 && gLevelSignTurnEnded == 0) {
             turning = 1;
             gLevelSignTurning = 1;
@@ -829,8 +831,8 @@ s32 LevelSign::pressDown() {
     GameSubContext* sub = gGameSubContext;
     gLockedLevelTimer = 0;
     D_80127964 = 0;
-    playSound(0xD8);
-    UiElement* next = getLink(5);
+    playSound(S_CURSMOVE);
+    UiElement* next = getLink(UI_LINK_DOWN);
     if (next != NULL) {
         if (gLevelSignTurning != 0 || gLevelSignTurnEnded != 0) {
             return 0;

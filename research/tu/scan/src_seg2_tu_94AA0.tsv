@@ -12,7 +12,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800CD398	LevelTable_InitFarClips	140	0	0	align	align	1	1		no
 800CD424	isTargetReached__10LevelTableUc	136	0	0	ok	shared gLevelFarClip	0	0		no
 800CD4AC	isScoredLevel__10LevelTable	192	0	0	ok	shared gLevelFarClip	0	0		no
-800CD56C	getHazard__10LevelTableUc	32	0	0	ok	shared gLevelFarClip	0	1		no
+800CD56C	getHudType__10LevelTableUc	32	0	0	ok	shared gLevelFarClip	0	1		no
 800CD58C	storeGoalMet__10LevelTable	76	0	0	ok	shared gLevelFarClip	0	0		no
 800CD5D8	countAcceptedIds__10LevelTable	128	0	0	ok	shared gLevelFarClip	0	0		no
 800CD658	findId__10LevelTablel	56	0	0	ok	shared gLevelFarClip	0	0		no
@@ -63,7 +63,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800CDE04	func_800CDE04	12	0	0	-	-	0	0		no
 800CDE10	setStartSubscribers__9LevelInfol	8	1	1	-	-	0	0		open
 800CDE18	getStartSubscribers__9LevelInfo	12	0	0	-	-	0	0		no
-800CDE24	func_800CDE24	12	0	0	-	-	0	0		no
+800CDE24	getUnlockScore__9LevelInfo	12	0	0	-	-	0	0		no
 800CDE30	func_800CDE30	92	1	1	-	-	0	0		open
 800CDE8C	_._9LevelInfo	100	0	0	-	-	0	0		no
 800CDEF0	__9LevelInfo		1	1	-	-	0	0		open

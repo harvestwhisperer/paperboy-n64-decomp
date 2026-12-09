@@ -24,6 +24,7 @@
 #include "src/seg2/cheat_codes.h"
 #include "src/seg2/level_table.h"
 #include "ultra_gu.h"
+#include "ids/sounds.h"
 
 // vfunc3: marks the player as driven and takes the tuning from the object's keys (0x33, 0x32,
 // 0x3D, 0x3E, 0x40, 0x3F, with defaults); clears the probes' contact.
@@ -930,7 +931,7 @@ void DrivingMotion::update(s32 dt) {  // differs: draft (0x3270 bytes): written 
             char name[8];
             ParticleEffect* fx;
 
-            player->playSound(0xC8);
+            player->playSound(S_STUNT);
             player->handleEvent(points >= 101 ? 0x4D : 0x4C);
             Name8_Copy(name, "FXfont");
             fx = (ParticleEffect*)player->findEffect(name);

@@ -19,7 +19,7 @@ Not applied (left for a code pass; each worker's notes list them with the eviden
   `GolFontBase`), G (`GolModelBase`, `N64VertexArray_Vertex`, `CmbModelPartData`, `OdbFile`,
   `BbbRecord`, `BspTree_Leaf`), L (`LevelInfo`, `ObjectRecord`, `ObjectDesc`, `LevelDb`, the
   Props types, `GroundType`, `DemoRecording`; `UI_LINK_SELECT`/`UI_LINK_BACK`;
-  `gLevelHazards` -> `gLevelHudTypes`), S (`ObjectBehavior`, `CompiledScript`, `Path`,
+  `gLevelHudTypes` -> `gLevelHudTypes`), S (`ObjectBehavior`, `CompiledScript`, `Path`,
   `GroupDef`, `ScriptedObject`), A (`GameSubContext`, `MusMusicBank`, `GameMusic`, `SfxSound`,
   `SfxSet`; the `UiCmd_PlayMusic*` handlers).
 - New constant headers: `include/ids/sounds.h` (`S_*` 0xA1..0x106), `include/ids/songs.h`

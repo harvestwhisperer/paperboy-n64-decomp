@@ -275,7 +275,7 @@ s32 UiLevelIntro::pressUp() {
 // Action 0: hides the route map; the next draw marks the intro started.
 void UiLevelIntro::select() {
     UiCommandRegistry* events = gUiCommandRegistry;
-    events->run(getProps()->names[0], 0x7B, 0);
+    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_UNFOCUS, 0);
     RouteMap* map = gRouteMap;
     map->unk44 = 0;
     map->unk54 = 0;
@@ -285,7 +285,7 @@ void UiLevelIntro::select() {
 void UiLevelIntro::focusOut() {
     focused = 0;
     UiCommandRegistry* events = gUiCommandRegistry;
-    events->run(getProps()->names[0], 0x7B, 0);
+    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_UNFOCUS, 0);
 }
 
 // The round state, read anew at each use.
@@ -303,7 +303,7 @@ void UiLevelIntro::focusIn() {
     unk1A0 = *(f32*)&getSub()->unk188;
     unk1AC = getSub()->unk1A4;
     UiCommandRegistry* events = gUiCommandRegistry;
-    events->run(getProps()->names[0], 0x7A, 0);
+    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_FOCUS, 0);
     map->unk44 = 1;
     map->countShownHouses();
 }

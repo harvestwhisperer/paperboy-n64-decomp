@@ -1377,12 +1377,12 @@ void UiManager::handleAction(u32 action) {
     case 5: {
         s32 moved;
         if (focus->isListItem()) {
-            moved = focus->getLink(8)->pressUp();
+            moved = focus->getLink(UI_LINK_LIST)->pressUp();
         } else {
             moved = focus->pressUp();
         }
         if (moved) {
-            focusLink(this, 4);
+            focusLink(this, UI_LINK_UP);
         }
         break;
     }
@@ -1392,12 +1392,12 @@ void UiManager::handleAction(u32 action) {
     case 7: {
         s32 moved;
         if (focus->isListItem()) {
-            moved = focus->getLink(8)->pressDown();
+            moved = focus->getLink(UI_LINK_LIST)->pressDown();
         } else {
             moved = focus->pressDown();
         }
         if (moved) {
-            focusLink(this, 5);
+            focusLink(this, UI_LINK_DOWN);
         }
         break;
     }
@@ -1418,7 +1418,7 @@ void UiManager::handleAction(u32 action) {
         break;
     case 3:
         if (focus->pressRight()) {
-            focusLink(this, 7);
+            focusLink(this, UI_LINK_RIGHT);
         }
         break;
     case 4:
@@ -1426,7 +1426,7 @@ void UiManager::handleAction(u32 action) {
         break;
     case 1:
         if (focus->pressLeft()) {
-            focusLink(this, 6);
+            focusLink(this, UI_LINK_LEFT);
         }
         break;
     case 2:
@@ -1435,28 +1435,28 @@ void UiManager::handleAction(u32 action) {
     case 0: {
         focus->select();
         result = findResult(focus);
-        UiElement* back = focus->getLink(2);
-        if (back != NULL) {
-            enterScreen(back);
-            back->playSound(0xFF);
+        UiElement* next = focus->getLink(UI_LINK_SELECT);
+        if (next != NULL) {
+            enterScreen(next);
+            next->playSound(0xFF);
         }
         break;
     }
     case 19: {
-        UiElement* back = focus->getLink(10);
+        UiElement* back = focus->getLink(UI_LINK_BACK);
         if (back != NULL) {
             enterScreen(back);
             back->playSound(0xFF);
             break;
         }
         UiCommandRegistry* events = gUiCommandRegistry;
-        if (events->run(focus->getProps()->names[0], 0x59, 0) == 0) {
+        if (events->run(focus->getProps()->names[UI_LINK_NAME], UI_EVENT_BACK, 0) == 0) {
             UiElement* screen = gUiManager->screen;
             if (screen->unk150[0] != '\0') {
                 UiManager* ui = gUiManager;
-                for (UiElement* e = screen; e != NULL; e = e->getLink(1)) {
+                for (UiElement* e = screen; e != NULL; e = e->getLink(UI_LINK_NEXT)) {
                     e->disappear();
-                    UiElement* child = e->getLink(3);
+                    UiElement* child = e->getLink(UI_LINK_CHILD);
                     if (child != NULL) {
                         ui->hideChain(child);
                     }
@@ -1556,9 +1556,9 @@ void UiManager::showLevelSelect() {
     UiElement* sign = (UiElement*)gObjectNameTable->find(sub->unk110);
     UiElement* next;
     char name[8];
-    for (UiElement* e = screen; e != NULL; e = e->getLink(1)) {
+    for (UiElement* e = screen; e != NULL; e = e->getLink(UI_LINK_NEXT)) {
         e->disappear();
-        UiElement* child = e->getLink(3);
+        UiElement* child = e->getLink(UI_LINK_CHILD);
         if (child != NULL) {
             hideChain(child);
         }
@@ -1567,13 +1567,13 @@ void UiManager::showLevelSelect() {
     unk70 = 0;
     unk40->setMode(1);
     showScreen("OPSC");
-    if (sign->getLink(5) != NULL) {
+    if (sign->getLink(UI_LINK_DOWN) != NULL) {
         s32 coins = FALSE;
         if ((s8)sub->countLevelFlags((u8)sub->levelIndex) >= 3) {
             coins = *(u8*)&sub->pad15C < (s8)sub->countLevelFlags((u8)sub->levelIndex);
         }
         if (coins) {
-            next = sign->getLink(5);
+            next = sign->getLink(UI_LINK_DOWN);
             next->playSound(0xFC);
             sub->unk5F8 = 0;
             focus->focusOut();
@@ -1582,11 +1582,11 @@ void UiManager::showLevelSelect() {
             return;
         }
     }
-    if (sign->getLink(4) != NULL) {
+    if (sign->getLink(UI_LINK_UP) != NULL) {
         sub->unk5F8 = 0;
-        next = sign->getLink(4);
+        next = sign->getLink(UI_LINK_UP);
     } else {
-        UiElement* right = sign->getLink(7);
+        UiElement* right = sign->getLink(UI_LINK_RIGHT);
         if (right == NULL) {
             next = (UiElement*)gObjectNameTable->find(sub->unk110);
         } else {
@@ -1755,7 +1755,7 @@ UiElement* UiManager::getChild(UiElement* e) {
 }
 
 UiElement* UiManager::getList(UiElement* e) {
-    return e->getLink(8);
+    return e->getLink(UI_LINK_LIST);
 }
 
 void UiManager::enterScreenByName(const char* name) {

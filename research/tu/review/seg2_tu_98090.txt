@@ -3,10 +3,10 @@
 # data: 1 labels 80127530-80127540
 # table _vt.9UiLevelDb (ui_level_db, 2 ptrs): createObject__9UiLevelDbP12ObjectRecordl getWorld__9UiLevelDb
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | loadHazard__9UiLevelDb | 800CFCB0 | 0x1CC | - | load__9UiLevelDbPCcT1 | - | - | libc ldb_reader level_table | 11: ALIEN || BRAIN || DYNAMITE || FLAG || FIRE || ZOMBIE | -; shared 2 | - | -
+START | loadHudDb__9UiLevelDb | 800CFCB0 | 0x1CC | - | load__9UiLevelDbPCcT1 | - | - | libc ldb_reader level_table | 11: ALIEN || BRAIN || DYNAMITE || FLAG || FIRE || ZOMBIE | -; shared 2 | - | -
 no | createObject__9UiLevelDbP12ObjectRecordl | 800CFE7C | 0x20 | - | - | tbl:_vt.9UiLevelDb | - | ui_manager | 0 | - | - | -
 no | clear__9UiLevelDb | 800CFE9C | 0x28 | - | - | cinema_state:1 level_state:1 pregame_state:1 front_end_state:1 memcard_state:1 paper_state:1 | - | level_db | 0 | - | - | -
-no | load__9UiLevelDbPCcT1 | 800CFEC4 | 0xD0 | - | - | cinema_state:1 level_state:1 pregame_state:1 front_end_state:1 memcard_state:1 paper_state:1 | loadHazard__9UiLevelDb | libc ldb_reader directory_stack | 0 | -; shared 4 | - | -
+no | load__9UiLevelDbPCcT1 | 800CFEC4 | 0xD0 | - | - | cinema_state:1 level_state:1 pregame_state:1 front_end_state:1 memcard_state:1 paper_state:1 | loadHudDb__9UiLevelDb | libc ldb_reader directory_stack | 0 | -; shared 4 | - | -
 no | _._9UiLevelDb | 800CFF94 | 0x2C | - | - | cinema_state:1 level_state:1 pregame_state:1 front_end_state:1 memcard_state:1 paper_state:1 | - | level_db | 1 | gUiLevelDb | - | -
 ro-no ro:shared _vt.9UiLevelDb da:shared gUiLevelDb | __9UiLevelDb | 800CFFC0 | 0x40 | - | - | cinema_state:1 level_state:1 pregame_state:1 front_end_state:1 memcard_state:1 paper_state:1 | - | level_db | 1 | gUiLevelDb | - | -
 ro-no ro:shared _vt.9UiLevelDb da:shared gUiLevelDb | getName__9UiLevelDbPc | 800D0000 | 0x24 | - | - | - | - | name_utils | 0 | - | - | 1: world_level_db

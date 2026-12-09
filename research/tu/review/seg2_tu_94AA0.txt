@@ -6,7 +6,7 @@
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | load__10LevelTablePCc | 800CC6C0 | 0x264 | - | - | game_session:1 | setStartSubscribers__9LevelInfol | libc heap_pool_global ldb_reader game_sub_context udb_reader game_object_manager route name_utils | 4: levels\\ || .LDB || .LDF | -; shared 5 | - | -
 no | unload__10LevelTable | 800CC924 | 0x188 | - | - | game_session:1 | _._9LevelInfo | _op_vdel game_sub_context level_db route_map route | 0 | -; shared 3 | - | -
-no | isLevelOpen__10LevelTableUc | 800CCAAC | 0x160 | - | - | game_session_frame:1 ui_manager:2 level_sign:2 | func_800CDE24 | game_sub_context | 0 | gLevelPrerequisites; shared 2 | - | -
+no | isLevelOpen__10LevelTableUc | 800CCAAC | 0x160 | - | - | game_session_frame:1 ui_manager:2 level_sign:2 | getUnlockScore__9LevelInfo | game_sub_context | 0 | gLevelPrerequisites; shared 2 | - | -
 no | addKindBonus__10LevelTable | 800CCC0C | 0x10C | - | - | scripted_object:1 | - | ui_manager game_object_manager | 1 | -; shared 2 | - | -
 no | isGoalMet__10LevelTable | 800CCD18 | 0x128 | - | calcGrade__10LevelTable storeGoalMet__10LevelTable | game_session_frame:1 game_sub_context:1 round_clock:2 chase_camera:2 scripted_object:1 | - | route | 0 | -; shared 3 | - | -
 ro-no ro:align da:align | calcGrade__10LevelTable | 800CCE40 | 0xCC | - | updateGrade__10LevelTable | ui_manager:2 | isGoalMet__10LevelTable | - | 1 | -; shared 2 | - | -
@@ -17,7 +17,7 @@ no | endRoundSummary__10LevelTable | 800CD278 | 0x120 | - | - | level_state:1 | 
 no | LevelTable_InitFarClips | 800CD398 | 0x8C | - | - | - | - | - | 1 | gLevelFarClip; shared 1 | ctor | -
 no | isTargetReached__10LevelTableUc | 800CD424 | 0x88 | - | - | ui_manager:1 | - | level_slot_flags | 0 | -; shared 2 | - | -
 no | isScoredLevel__10LevelTable | 800CD4AC | 0xC0 | - | - | player:1 | - | game_sub_context | 0 | -; shared 3 | - | -
-no | getHazard__10LevelTableUc | 800CD56C | 0x20 | - | - | ui_level_db:1 ui_manager:1 | - | - | 0 | gLevelHazards | - | -
+no | getHudType__10LevelTableUc | 800CD56C | 0x20 | - | - | ui_level_db:1 ui_manager:1 | - | - | 0 | gLevelHudTypes | - | -
 no | storeGoalMet__10LevelTable | 800CD58C | 0x4C | - | - | level_state:1 | isGoalMet__10LevelTable | - | 0 | -; shared 2 | - | -
 no | countAcceptedIds__10LevelTable | 800CD5D8 | 0x80 | - | - | - | - | game_sub_context | 0 | -; shared 1 | - | -
 no | findId__10LevelTablel | 800CD658 | 0x38 | - | - | collision_grid:1 game_object:2 | - | - | 0 | - | - | -
@@ -68,7 +68,7 @@ open ro:- da:- | pickRandomEntry__9LevelInfo | 800CDDB0 | 0x54 | - | - | ui_mana
 no | func_800CDE04 | 800CDE04 | 0xC | - | - | round_clock:1 | - | - | 0 | - | - | 5: gol_common_draw_state gol_font_base gol_model_base mus_audio_driver effect
 open ro:- da:- | setStartSubscribers__9LevelInfol | 800CDE10 | 0x8 | - | load__10LevelTablePCc | - | - | - | 0 | - | - | -
 no | getStartSubscribers__9LevelInfo | 800CDE18 | 0xC | - | - | route:2 | - | - | 0 | - | - | 6: movie_model_event movie_camera_event world gol_model_base input_device bsp_tree
-no | func_800CDE24 | 800CDE24 | 0xC | - | isLevelOpen__10LevelTableUc | game_sub_context:1 level_sign:1 | - | - | 0 | - | - | 11: movie_event movie_set world gol_font_base gol_texture_set n64_skeleton
+no | getUnlockScore__9LevelInfo | 800CDE24 | 0xC | - | isLevelOpen__10LevelTableUc | game_sub_context:1 level_sign:1 | - | - | 0 | - | - | 11: movie_event movie_set world gol_font_base gol_texture_set n64_skeleton
 open ro:- da:- | func_800CDE30 | 800CDE30 | 0x5C | - | - | udb_reader:1 | - | _op_vdel _op_vnew libc string | 0 | - | - | -
 no | _._9LevelInfo | 800CDE8C | 0x64 | - | unload__10LevelTable | - | - | _op_vdel heap_pool_global | 0 | - | - | -
 open ro:- da:- | __9LevelInfo | 800CDEF0 | 0xA8 | - | addLevel__10LevelTable | - | - | - | 0 | - | - | -

@@ -5,7 +5,7 @@
   UI screens' `.LDB`) with a `GolBinParser` into a `LevelDb` section and the object record list
   (`gObjectRecordList`): UI colours (0x91) and commands (0x66) into `gUiCommandRegistry`, the
   camera placement (0x95, LevelDb 0x1C/0x34/0x28), five names (0x27..0x2C, LevelDb's
-  `func_800CAC90`..`func_800CAE0C` setters; 0x2B is read and dropped), skipped records (0x2D) and
+  `func_800CAC90`..`setSourceFile__7LevelDbPCc` setters; 0x2B is read and dropped), skipped records (0x2D) and
   the object list (0x33, which ends the read). With `link` it then links the descriptions
   (`ObjectDescDb::func_800F4D48`), and hands each new record to `LevelDb::createObject(rec, arg)`.
   Callers: ui_level_db (`link` 1 or `isInGame`), level_table, world_level_db.

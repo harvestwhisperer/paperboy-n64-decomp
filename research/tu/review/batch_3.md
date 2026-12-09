@@ -252,7 +252,7 @@ level_table, world_level_db and ui_level_db.
 - **Cut before `clearStrings__7LevelDb`, proven.** Verdict `open+` (`_vt.14DispatchEntity` left, `D_800B47B0` right).
   The classes and vtables are separate (each ctor/dtor stores only its own). No calls cross, and the
   caller sets are disjoint (seg3 vs seg2).
-- Rejected `func_800CAC90` and `func_800CADC0` (`open+`): inside the string record class.
+- Rejected `func_800CAC90` and `setLevelName__7LevelDbPCc` (`open+`): inside the string record class.
   `clearStrings__7LevelDb`, `_._7LevelDb` and `__7LevelDb` share one caller set.
 
 ### src/seg2/level_record
@@ -303,7 +303,7 @@ Purpose: the level loader (`levels\`, `*.LDB`/`*.LDF`) and level state. It holds
 static-ctor entry, `LevelTable_InitFarClips`.
 - Rejected `func_800CDBF0`, `func_800CDC60`, `func_800CDCE0`, `func_800CDD10`, `getScore__10LevelTable`,
   `pickRandomEntry__9LevelInfo`, `setStartSubscribers__9LevelInfol`, `func_800CDE30` and `__9LevelInfo` (`open`). All are in the
-  trailing run, whose members `setStartSubscribers__9LevelInfol`, `func_800CDE24`, `_._9LevelInfo` and `__9LevelInfo`
+  trailing run, whose members `setStartSubscribers__9LevelInfol`, `getUnlockScore__9LevelInfo`, `_._9LevelInfo` and `__9LevelInfo`
   are called only from `load__10LevelTablePCc`, `isLevelOpen__10LevelTableUc`, `unload__10LevelTable` and `addLevel__10LevelTable`. One
   object.
 

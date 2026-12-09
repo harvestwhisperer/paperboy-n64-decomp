@@ -49,6 +49,7 @@
 #include "src/seg2/session_runner.h"
 #include "src/seg2/headline_db.h"
 #include "src/seg2/ui_commands.h"
+#include "ids/songs.h"
 
 INCLUDE_RODATA("src/seg2/game_session_frame", D_800B1700);
 
@@ -366,7 +367,7 @@ void GameSession::update() {  // differs: 14 instructions longer; the switch is 
                         sub->unk100 = done;
                         sub->setNextState(4);
                         sub->currentSong = 0x24;
-                        gMusicPlayer->play(0x24, 0);
+                        gMusicPlayer->play(SONG_MAP, 0);
                     }
                 }
             } else {
@@ -381,7 +382,7 @@ void GameSession::update() {  // differs: 14 instructions longer; the switch is 
         case 0x22:
             resume = 1;
             gMusicPlayer->setVolume(gGameSettings->musicVolume);
-            gMusicPlayer->play(0x2A, 0);
+            gMusicPlayer->play(SONG_FILL05, 0);
             sub->unk5F0 = 1;
             startLevel();
             break;
@@ -389,7 +390,7 @@ void GameSession::update() {  // differs: 14 instructions longer; the switch is 
             sub->unk5F0 = 1;
             sub->unk128 = 0;
             gMusicPlayer->setVolume(gGameSettings->musicVolume);
-            gMusicPlayer->play(0x2A, 0);
+            gMusicPlayer->play(SONG_FILL05, 0);
             sub->unk178 = 5;
             sub->finishLevel();
             break;

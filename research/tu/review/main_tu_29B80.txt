@@ -14,8 +14,8 @@ ro-no ro:shared _vt.10GolTexture da:- | getColorKey__10GolTextureP9ColorRGBA | 8
 no | setColorKey__10GolTextureP9ColorRGBA | 80029218 | 0x24 | - | - | - | - | - | 0 | - | - | -
 no | func_8002923C | 8002923C | 0xC | - | - | - | - | - | 0 | - | - | -
 no | isColorKeyed__10GolTexture | 80029248 | 0xC | - | - | - | - | - | 0 | - | - | -
-no | func_80029254 | 80029254 | 0xC | - | - | - | - | - | 0 | - | - | -
-ro-no ro:shared _vt.10GolTexture da:- | func_80029260 | 80029260 | 0xC | - | - | - | - | - | 0 | - | - | -
+no | isTga__10GolTexture | 80029254 | 0xC | - | - | - | - | - | 0 | - | - | -
+ro-no ro:shared _vt.10GolTexture da:- | isBmp__10GolTexture | 80029260 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | func_8002926C | 8002926C | 0xC | - | - | - | - | - | 0 | - | - | -
 no | func_80029278 | 80029278 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | isFlipped__10GolTexture | 80029284 | 0xC | - | - | - | - | - | 0 | - | - | -

@@ -301,7 +301,7 @@ void CheatCodes::showCodes() {
     gObjectNameTable->find("SCOK")->props->setHidden(1);
     UiElement* item = (UiElement*)gObjectNameTable->find("LBX1");
     setText(item->props, "Codes");
-    item = item->getLink(3);
+    item = item->getLink(UI_LINK_CHILD);
     ObjectRecord_Props2* props = (ObjectRecord_Props2*)item->props;
     strcpy(props->options[0], "");
     strcpy(props->options[1], "");
@@ -329,7 +329,7 @@ void CheatCodes::showCodes() {
         setText(props, "");
     }
     while (item != NULL) {
-        item = item->getLink(1);
+        item = item->getLink(UI_LINK_NEXT);
         if (item == NULL) {
             break;
         }

@@ -5,6 +5,7 @@
 #include "types/game.h"
 #include "src/seg2/message_dispatcher.h"
 #include "src/seg2/player.h"
+#include "ids/sounds.h"
 
 // The player takes what this object holds (key 0x3A: 1, 10 or a player item); the object then
 // plays sound 0xD2 (0xAE for 10) and goes away.
@@ -24,7 +25,7 @@ void Collectable::custom(u8 event) {
         if (!player->pickUpBundle(getVar(0x37))) {
             return;
         }
-        playSound(0xD2);
+        playSound(S_Misc1);
         if (event == 0) {
             remove();
         } else {
@@ -34,11 +35,11 @@ void Collectable::custom(u8 event) {
     } else if (kind == 10) {
         if (gGameSubContext->unkFE < gGameSubContext->unkFF) {
             gGameSubContext->addHealth(event);
-            playSound(0xAE);
+            playSound(S_Near);
             remove();
         }
     } else if (player->takePowerup(kind)) {
-        playSound(0xD2);
+        playSound(S_Misc1);
         if (event == 0) {
             remove();
         } else {

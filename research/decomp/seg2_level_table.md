@@ -6,7 +6,7 @@
   0x5C bytes each: names, kind `unk24`, background colours), the current level's database
   (`levels\%s.LDB` / `.LDF`, load__10LevelTablePCc), its score (`unk68` = sum of the eight counters
   `unk6C`..`unk88`, func_800CDBD4..func_800CDC98) and per-level tables in `.data`
-  (`gLevelPrerequisites`, `gLevelFarClip` f32[28], `gLevelHazards`).
+  (`gLevelPrerequisites`, `gLevelFarClip` f32[28], `gLevelHudTypes`).
 - Strings: "Empty" (stub), "levels\", ".LDB", ".LDF"; 255.0f, then the vtable, then 45.0f and
   1023.0f.
 - Types: `include/types/level_table.h` (replaces game.h's `Unk_80127330`/`_Entry`; game_sub_context

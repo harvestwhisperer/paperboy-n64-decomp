@@ -55,10 +55,10 @@
 | `UiCmd_SetSfxVolume` | effects volume, sound 0x105 | matching |
 | `UiCmd_CountdownToDemo` | idle countdown; at 0 the attract demo on the second level ("LV1") | NON_MATCHING tier 3 |
 | `UiCmd_ResetAttract`, `UiCmd_ResetIdleTimer`, `func_800D966C` | GameSubContext timers/flags | matching |
-| `UiCmd_PlayMusic1E`, `UiCmd_PlayMusic1D`, `UiCmd_PlayMusic1C` | play music track 0x1E/0x1D/0x1C | matching |
+| `UiCmd_PlayCreditsMusic`, `UiCmd_PlayTallyMusic`, `UiCmd_PlayMainUiMusic` | play music track 0x1E/0x1D/0x1C | matching |
 | `UiCmd_ShowPakDelete`, `UiCmd_PakDelete`, `UiCmd_PakAbortDelete` | controller_pak_menu actions on "MCB0" (the TU's first literal, through the inline `pakMenu`) | matching |
 | `func_800D9770` | UI result 0x2F | matching |
-| `func_800D97E4` | UI result 0x4E in state 1, else next state 1 (6, 5) | NON_MATCHING tier 2 |
+| `UiCmd_LeaveFrontEnd` | UI result 0x4E in state 1, else next state 1 (6, 5) | NON_MATCHING tier 2 |
 | `func_800D9870`, `UiCmd_SetThrowAngle` | `gGameSettings` bytes 0x1E/0x1D | matching |
 | `clearFlag__17UiCommandRegistry` | clears `unk8C4` | matching |
 | `_._17UiCommandRegistry` | destructor (clears `gUiCommandRegistry`) | NON_MATCHING tier 1: matches, needs `_._17UiCommandRegistry` |

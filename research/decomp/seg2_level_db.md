@@ -15,11 +15,11 @@
 |---|---|---|---|---|
 | `clearStrings__7LevelDb` | frees strings 0x4..0x14 and clears 0x0..0x18 (string 0x18 leaks) | level_table, world_level_db, ui_level_db | matching | |
 | `func_800CAC90` | `unk18 = strdup(s)` | none | matching | |
-| `func_800CACDC` | `unk14 = strdup(s)` | `Ldb_Read` | matching | |
-| `func_800CAD28` | `unk10 = strdup(s)` | `Ldb_Read` | matching | |
-| `func_800CAD74` | `unkC = strdup(s)` | `Ldb_Read` | matching | |
-| `func_800CADC0` | `unk8 = strdup(s)` | `Ldb_Read` | matching | |
-| `func_800CAE0C` | `unk4 = strdup(s)` | `Ldb_Read` | matching | |
+| `setTextureFile__7LevelDbPCc` | `unk14 = strdup(s)` | `Ldb_Read` | matching | |
+| `setDate__7LevelDbPCc` | `unk10 = strdup(s)` | `Ldb_Read` | matching | |
+| `setDescription__7LevelDbPCc` | `unkC = strdup(s)` | `Ldb_Read` | matching | |
+| `setLevelName__7LevelDbPCc` | `unk8 = strdup(s)` | `Ldb_Read` | matching | |
+| `setSourceFile__7LevelDbPCc` | `unk4 = strdup(s)` | `Ldb_Read` | matching | |
 | `_._7LevelDb` | destructor | derived destructors | NON_MATCHING tier 1 (matches; needs its rename) | `_._7LevelDb` |
 | `__7LevelDb` | constructor (asm label) | derived constructors | matching | `__7LevelDb` |
 

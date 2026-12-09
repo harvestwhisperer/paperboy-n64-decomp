@@ -41,7 +41,7 @@ void MenuNameEntry::focusIn() {
     }
     playSound(0xEC);
     focused = 1;
-    if (getLink(3) != NULL) {
+    if (getLink(UI_LINK_CHILD) != NULL) {
         gUiManager->handleAction(7);
     }
 }
@@ -53,7 +53,7 @@ s32 MenuNameEntry::render() {
 
     UiElement::render();
     TextRenderer* text = gTextRenderer;
-    if (getLink(8) != NULL) {
+    if (getLink(UI_LINK_LIST) != NULL) {
         strcpy(buf, getCaption());
         if (buf[0] == '\\' && buf[1] == 'x') {
             char num[4] = "";
@@ -90,7 +90,7 @@ void MenuNameEntry::select() {
     if (anim != 0xFF) {
         blendTo(obj->obj->animEntity, anim);
     }
-    MenuNameEntry* field = (MenuNameEntry*)getLink(8);
+    MenuNameEntry* field = (MenuNameEntry*)getLink(UI_LINK_LIST);
     if (field != NULL) {
         if (strcmp(getCaption(), " END") == 0) {
             unk19C = 0;

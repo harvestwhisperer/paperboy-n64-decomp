@@ -58,6 +58,8 @@
 #include "ultra_gu.h"
 #include "types/render/gol_render_device.h"
 #include "types/route.h"
+#include "ids/sounds.h"
+#include "ids/songs.h"
 
 // Words of other owners' objects that their headers do not have yet (reported).
 #define FIELD(type, obj, off) (*(type*)((u8*)(obj) + (off)))
@@ -90,7 +92,7 @@ void TrickCounter::addTurns(f32 da, f32 db) {
     if (a > 1.5707964f) {
         if (rate[0] > 0.0f) {
             if (!(++turns[0] & 0x11)) {
-                gPlayer->playSound(0xDE);
+                gPlayer->playSound(S_THROW);
             }
         }
         rate[0] = da;
@@ -98,7 +100,7 @@ void TrickCounter::addTurns(f32 da, f32 db) {
     } else if (a < 0.0f) {
         if (rate[0] < 0.0f) {
             if (!(++turns[1] & 0x11)) {
-                gPlayer->playSound(0xDE);
+                gPlayer->playSound(S_THROW);
             }
         }
         rate[0] = da;
@@ -109,7 +111,7 @@ void TrickCounter::addTurns(f32 da, f32 db) {
     if (b > 1.5707964f) {
         if (rate[1] > 0.0f) {
             if (!(++turns[2] & 0x11)) {
-                gPlayer->playSound(0xDE);
+                gPlayer->playSound(S_THROW);
             }
         }
         rate[1] = db;
@@ -117,7 +119,7 @@ void TrickCounter::addTurns(f32 da, f32 db) {
     } else if (b < 0.0f) {
         if (rate[1] < 0.0f) {
             if (!(++turns[3] & 0x11)) {
-                gPlayer->playSound(0xDE);
+                gPlayer->playSound(S_THROW);
             }
         }
         rate[1] = db;
@@ -1364,7 +1366,7 @@ void Player::updateRiding() {
             playSound(id);
             gRidingSoundDelay = 5;
             if (unk51C == 0xBB) {
-                playSound(0xBE);
+                playSound(S_SPLASH);
             }
         }
         top = vars[script->findVariableIndex(0x32)];
@@ -1448,15 +1450,15 @@ void Player::playSound(s32 id) {
             case 0xCB:
                 gSfxPlayer->unk4 = 1;
                 if (FIELD(s32, gGameSubContext->unk5DC, 0x24) == 7) {
-                    gMusicPlayer->play(0x37, 0);
+                    gMusicPlayer->play(SONG_WINBOSS9, 0);
                 } else {
-                    gMusicPlayer->play(0x33, 0);
+                    gMusicPlayer->play(SONG_WINLEV, 0);
                 }
                 MusicPlayer_SetTempoFlag(gMusicPlayer, 0x10);
                 break;
             case 0xCC:
                 gSfxPlayer->unk4 = 1;
-                gMusicPlayer->play(0x32, 0);
+                gMusicPlayer->play(SONG_LOSELEV, 0);
                 MusicPlayer_SetTempoFlag(gMusicPlayer, 0x10);
                 break;
         }
@@ -1883,7 +1885,7 @@ void Player::earthquake() {
     gChaseCamera->springVel += -600.0f;
     Name8_Copy(name, D_800BA504);
     findEffect(name)->enable();
-    playSound(0xC4);
+    playSound(S_EARTHQ);
 }
 
 // Plays the effect `name` if it is not empty.
@@ -1948,7 +1950,7 @@ INCLUDE_ASM("src/seg2/player", pickUpBundle__6Playerl);
 s32 Player::takePowerup(s32 n) {
     if (n >= 3 && getVar(0x3A) != n) {
         char name[8];
-        playSound(0xBF);
+        playSound(S_POWRGT);
         setVar(0x3A, n);
         Name8_Copy(name, D_800BA46C);
         ((ParticleEffect*)findEffect(name))->emit(0, NULL, -1);

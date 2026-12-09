@@ -1,5 +1,5 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800CFCB0	loadHazard__9UiLevelDb	460					11	0		start
+800CFCB0	loadHudDb__9UiLevelDb	460					11	0		start
 800CFE7C	createObject__9UiLevelDbP12ObjectRecordl	32	0	0	align	-	1	0		no
 800CFE9C	clear__9UiLevelDb	40	0	0	shared _vt.9UiLevelDb	-	0	0		no
 800CFEC4	load__9UiLevelDbPCcT1	208	0	0	shared _vt.9UiLevelDb	-	0	0		no

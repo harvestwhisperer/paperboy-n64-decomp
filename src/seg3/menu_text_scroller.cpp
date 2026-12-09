@@ -73,7 +73,7 @@ void MenuTextScroller::focusIn() {
     pos = -10.0f;
     end = (u32)p->lineCount * lineHeight + 12.0f;
     UiCommandRegistry* events = gUiCommandRegistry;
-    events->run(getProps()->names[0], 0x7A, 0);
+    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_FOCUS, 0);
 }
 
 MenuTextScroller::~MenuTextScroller() {

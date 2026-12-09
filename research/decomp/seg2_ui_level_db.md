@@ -6,8 +6,8 @@
   `load__9UiLevelDbPCcT1(dir, path)` pushes `dir` on the working directory (directory_stack), keeps it as the
   name at 0x4C, sets `unk0 = gObjectDescDb`, `unk48 = gUiManager`, reads `path` with the script
   reader (`Ldb_Read`, its third argument from `gGameState`'s slot 8), and, when that slot
-  says so, `loadHazard__9UiLevelDb` reads `<TYPE>.LDB` for the level's hazard type
-  (`getHazard__10LevelTableUc(gLevelTable, GameSubContext::unkE4)`: 1 ALIEN, 2 BRAIN, 3 DYNAMITE, 4 FLAG,
+  says so, `loadHudDb__9UiLevelDb` reads `<TYPE>.LDB` for the level's hazard type
+  (`getHudType__10LevelTableUc(gLevelTable, GameSubContext::unkE4)`: 1 ALIEN, 2 BRAIN, 3 DYNAMITE, 4 FLAG,
   5 FIRE, 6 ZOMBIE, 7 FROG, 9 MBOX, 10 ANIMAL; 0 and 8 none); then pops the directory.
   `vfunc1` hands its arguments to `buildElements__9UiManagerP12ObjectRecordl` (ui_manager) with `unk48`. Instance
   `gUiLevelDb`.
@@ -21,7 +21,7 @@
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `loadHazard__9UiLevelDb` | load the hazard type's `.LDB` | here | matching | |
+| `loadHudDb__9UiLevelDb` | load the hazard type's `.LDB` | here | matching | |
 | `createObject__9UiLevelDbP12ObjectRecordl` | `vfunc1` | vtable | matching | |
 | `clear__9UiLevelDb` | clear | game states | matching | |
 | `load__9UiLevelDbPCcT1` | load (see above); the working directory comes through an inline getter | game states | matching | |
@@ -37,4 +37,4 @@
 - `GameState` (S4, game_state) defined here with its vtable only (slot 2 the destructor,
   slot 8 `isInGame__9GameState` returning s32): merge with S4's definition.
 - Declarations added to other TUs' headers: `ui_manager.h` (`gUiManager`, `buildElements__9UiManagerP12ObjectRecordl`),
-  `level_table.h` (`getHazard__10LevelTableUc`), `game_state.h` (`gGameState`).
+  `level_table.h` (`getHudType__10LevelTableUc`), `game_state.h` (`gGameState`).

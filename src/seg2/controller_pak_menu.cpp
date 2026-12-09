@@ -255,7 +255,7 @@ s32 ControllerPakMenu::pressUp() {
 
 void ControllerPakMenu::select() {
     UiCommandRegistry* events = gUiCommandRegistry;
-    events->run(getProps()->names[0], 0x58, 0);
+    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_SELECT, 0);
 }
 
 INCLUDE_RODATA("src/seg2/controller_pak_menu", _vt.17ControllerPakMenu);

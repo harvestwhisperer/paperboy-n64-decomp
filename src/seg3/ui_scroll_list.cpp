@@ -17,6 +17,7 @@
 #include "src/seg2/player.h"
 #include "src/seg2/text_renderer.h"
 #include "src/seg3/ui_scroll_list.h"
+#include "ids/sounds.h"
 
 // Clears a link name. Defined first: its "NULL" heads the TU's .rodata.
 static inline void clearName(char* name) {
@@ -53,7 +54,7 @@ s32 UiScrollList::pressUp() {
         scrollItems(-1);
     }
     scrollItems(0);
-    playSound(0xD8);
+    playSound(S_CURSMOVE);
     return 1;
 }
 
@@ -93,7 +94,7 @@ s32 UiScrollList::pressDown() {
         scrollItems(1);
     }
     scrollItems(0);
-    playSound(0xD8);
+    playSound(S_CURSMOVE);
     return 1;
 }
 
@@ -174,7 +175,7 @@ void UiScrollList::insertItem(u8 index, s32 kind, const char* desc, const char* 
         strcpy(nextProps->names[4], props->names[0]);
         strcpy(props->names[1], nextProps->names[0]);
         first = getItem(0);
-        prev = first->getLink(8);
+        prev = first->getLink(UI_LINK_LIST);
         prevProps = prev->props;
         strcpy(prevProps->names[UI_LINK_CHILD], props->names[0]);
     } else {
@@ -304,12 +305,12 @@ s32 UiScrollList::isItemShown(u8 index) {
 }
 
 s32 UiScrollList::pressLeft() {
-    playSound(0xD8);
+    playSound(S_CURSMOVE);
     return 1;
 }
 
 s32 UiScrollList::pressRight() {
-    playSound(0xD8);
+    playSound(S_CURSMOVE);
     return 1;
 }
 

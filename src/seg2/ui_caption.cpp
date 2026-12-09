@@ -87,7 +87,7 @@ void UiCaption::updateBlink(s32 dt, ObjectRecord_Props5* desc) {
 void UiCaption::focusIn() {
     delay = ((ObjectRecord_Props5*)props)->delay;
     UiCommandRegistry* events = gUiCommandRegistry;
-    events->run(getProps()->names[0], 0x7A, 0);
+    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_FOCUS, 0);
 }
 
 INCLUDE_RODATA("src/seg2/ui_caption", _vt.9UiCaption);

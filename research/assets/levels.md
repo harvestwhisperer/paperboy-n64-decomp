@@ -7,14 +7,14 @@ proposals and open questions of assets pass 1.
 
 Code (atlas renames, all tentative):
 - `LevelInfo` fields: `unk0` title, `unkC` track, `unk14` number, `unk18` unlockScore (and
-  `func_800CDE24` → `getUnlockScore`), `unk20` startSubscribers (already has accessors),
+  `getUnlockScore__9LevelInfo` → `getUnlockScore`), `unk20` startSubscribers (already has accessors),
   `unk24` kind, `unk30..unk38` grade thresholds, `unk40`/`unk3C` picks/pickCount, `unk44..unk50`
   bgColors.
-- `ObjectRecord`: `unk9` id (and `func_800F1AC0` → `setId`), `unk4E` script (`func_800F1AA4` →
+- `ObjectRecord`: `unk9` id (and `setId__12ObjectRecordUc` → `setId`), `unk4E` script (`setScript__12ObjectRecordPCc` →
   `setScript`), `unk4C`/`unk4D` poseAnim/poseTime, `unk48`/`unk4A` useFlags/useSubscribers
   (`GameObject::unkCC/unkCE` likewise), `unk70[4]` masks of paths/spheres/blocks/values.
 - `ObjectDesc`: `unk8` script, `unk10` soundBank, `unk64` class, `unk9E`/`unk94` spawn name/count,
-  `unk9A` brightness, `unk84` passThrough; `func_800F49F4` → `setScript`.
+  `unk9A` brightness, `unk84` passThrough; `setScript__10ObjectDescPCc` → `setScript`.
 - `LevelDb`: `unk4..unk14` sourceFile, levelName, description, date, textureFile (setters
   `func_800CAE0C..func_800CACDC`).
 - `UI_LINK_BACK` (slot 2) is the screen entered on select (`handleAction` 0); the back link is
@@ -26,9 +26,9 @@ Code (atlas renames, all tentative):
 - `GroundType::unk0` id, `name2` effect.
 - `DemoRecording::unk28/unk2C` level/seed, `DemoFrame::unkC` hold, `unk10` stick; `DemoEvent`
   `unk0/unk4` code/time.
-- `gLevelHazards` is the per-level HUD database type (type 9 MBOX on the town levels, 4 FLAG on
+- `gLevelHudTypes` is the per-level HUD database type (type 9 MBOX on the town levels, 4 FLAG on
   the obstacle courses, 8 on the stunt levels): `gLevelHudTypes`, `getHazard` → `getHudType`.
-- The four unnamed UI command handlers: `func_800D97E4` (leaves the front end), `func_800D9770`
+- The four unnamed UI command handlers: `UiCmd_LeaveFrontEnd` (leaves the front end), `func_800D9770`
   (result 0x2F), `func_800D9870` (`GameSettings::unk1E`, beside `UiCmd_SetThrowAngle`),
   `func_800D966C` (`GameSubContext::unk5C8 = 1`).
 

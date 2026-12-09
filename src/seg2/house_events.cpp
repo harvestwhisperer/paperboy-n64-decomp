@@ -12,6 +12,7 @@
 #include "src/seg2/player.h"
 #include "src/seg2/newspaper.h"
 #include "PR/os_libc.h"
+#include "ids/sounds.h"
 
 // Adds `obj` to the slot's objects, taking it out of its previous slot's (after the first).
 #ifdef NON_MATCHING
@@ -98,7 +99,7 @@ void House::deliver() {
         gPlayer->handleEvent(0x47);
         gRoute->dirty = 1;
         delivered = 1;
-        playSound(0xAB);
+        playSound(S_Delivery);
         for (u32 j = 0; j < objCountA; j++) {
             ScriptedObject* o = objsA[j];
             o->applyHouseMaterials();
@@ -155,7 +156,7 @@ void House::perfect(f32 dist) {
         gRoute->dirty = 1;
         delivered = 1;
         bonus = 1;
-        playSound(0xAC);
+        playSound(S_Perfect);
         for (u32 j = 0; j < objCountA; j++) {
             ScriptedObject* o = objsA[j];
             o->applyHouseMaterials();

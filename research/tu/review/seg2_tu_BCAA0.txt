@@ -14,7 +14,7 @@ no | func_800F491C | 800F491C | 0x38 | - | - | - | - | _op_vnew | 0 | - | - | -
 no | allocParts__10ObjectDescl | 800F4954 | 0x68 | - | - | - | - | _op_vdel _op_vnew | 0 | - | - | -
 no | setSpawnName__10ObjectDescPCc | 800F49BC | 0x1C | - | - | ocb_reader:1 | - | name_utils | 0 | - | - | -
 no | setSoundBank__10ObjectDescPCc | 800F49D8 | 0x1C | - | - | ocb_reader:1 | - | name_utils | 0 | - | - | -
-no | func_800F49F4 | 800F49F4 | 0x1C | - | - | ocb_reader:1 | - | name_utils | 0 | - | - | -
+no | setScript__10ObjectDescPCc | 800F49F4 | 0x1C | - | - | ocb_reader:1 | - | name_utils | 0 | - | - | -
 open ro:- da:- | setName__10ObjectDescPCc | 800F4A10 | 0x7C | - | - | ocb_reader:1 | - | name_utils | 0 | - | - | -
 no | func_800F4A8C | 800F4A8C | 0x38 | - | - | object_desc_db:1 | - | _op_vdel | 0 | - | - | -
 no | func_800F4AC4 | 800F4AC4 | 0x8 | - | - | object_desc_db:1 | - | - | 0 | - | - | -

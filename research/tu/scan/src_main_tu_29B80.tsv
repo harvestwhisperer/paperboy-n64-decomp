@@ -10,8 +10,8 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80029218	setColorKey__10GolTextureP9ColorRGBA	36	0	0	shared _vt.10GolTexture	-	0	0		no
 8002923C	func_8002923C	12	0	0	shared _vt.10GolTexture	-	0	0		no
 80029248	isColorKeyed__10GolTexture	12	0	0	shared _vt.10GolTexture	-	0	0		no
-80029254	func_80029254	12	0	0	shared _vt.10GolTexture	-	0	0		no
-80029260	func_80029260	12	1	1	shared _vt.10GolTexture	-	0	0		ro-no
+80029254	isTga__10GolTexture	12	0	0	shared _vt.10GolTexture	-	0	0		no
+80029260	isBmp__10GolTexture	12	1	1	shared _vt.10GolTexture	-	0	0		ro-no
 8002926C	func_8002926C	12	0	0	shared _vt.10GolTexture	-	0	0		no
 80029278	func_80029278	12	0	0	shared _vt.10GolTexture	-	0	0		no
 80029284	isFlipped__10GolTexture	12	0	0	shared _vt.10GolTexture	-	0	0		no

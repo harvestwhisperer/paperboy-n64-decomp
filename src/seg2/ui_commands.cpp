@@ -25,6 +25,7 @@
 #include "src/seg2/input_router.h"
 #include "src/seg2/route_map.h"
 #include "src/seg2/text_renderer.h"
+#include "ids/songs.h"
 
 INCLUDE_RODATA("src/seg2/ui_commands", D_800B5E60);
 
@@ -45,8 +46,8 @@ void UiCmd_GoNextScreen() {
     s32 done = FALSE;
     const char* next;
     if (prev != NULL) {
-        if (strcmp(prev->getProps()->names[0], "DID1") == 0 || strcmp(prev->getProps()->names[0], "DID2") == 0
-            || strcmp(prev->getProps()->names[0], "DID3") == 0) {
+        if (strcmp(prev->getProps()->names[UI_LINK_NAME], "DID1") == 0 || strcmp(prev->getProps()->names[UI_LINK_NAME], "DID2") == 0
+            || strcmp(prev->getProps()->names[UI_LINK_NAME], "DID3") == 0) {
             done = TRUE;
         }
     }
@@ -925,7 +926,7 @@ void UiCmd_PlayCreditsMusic(s32) {
     GameSubContext* sub = gGameSubContext;
     if (sub->currentSong != 0x1E) {
         sub->currentSong = 0x1E;
-        gMusicPlayer->play(0x1E, 1);
+        gMusicPlayer->play(SONG_CREDITS, 1);
     }
 }
 
@@ -934,7 +935,7 @@ void UiCmd_PlayTallyMusic(s32) {
     GameSubContext* sub = gGameSubContext;
     if (sub->currentSong != 0x1D) {
         sub->currentSong = 0x1D;
-        gMusicPlayer->play(0x1D, 1);
+        gMusicPlayer->play(SONG_TALLY, 1);
     }
 }
 
@@ -943,7 +944,7 @@ void UiCmd_PlayMainUiMusic(s32) {
     GameSubContext* sub = gGameSubContext;
     if (sub->currentSong != 0x1C) {
         sub->currentSong = 0x1C;
-        gMusicPlayer->play(0x1C, 1);
+        gMusicPlayer->play(SONG_MAINUI, 1);
     }
 }
 

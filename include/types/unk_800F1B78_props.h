@@ -3,13 +3,10 @@
 
 #include "common.h"
 #include "types/vector.h"
+#include "ids/ui.h"
 
 // Slots of ObjectRecord_Props::names for a UI element (UiElement::links): the elements a
-// menu item leads to, found by name on first use.
-#define UI_LINK_NEXT 1  // the next element of the same screen
-#define UI_LINK_BACK 2  // the screen the "back" action opens
-#define UI_LINK_CHILD 3 // the element group shown with this one
-#define UI_LINK_COUNT 11
+// menu item leads to, found by name on first use (UI_LINK_*).
 
 // How a caption (type 5, UiCaption) reads the colour bytes.
 struct UiCaption_Style {
