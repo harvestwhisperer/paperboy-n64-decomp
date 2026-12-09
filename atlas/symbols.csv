@@ -3979,8 +3979,8 @@ sPrimeCapacities,rodata,,800B48C8,800B4988,0x40,src/seg2/long_name_table,static,
 D_800B4908,rodata,,800B4908,800B49C8,,pad/seg2_800B4908,,auto,linker padding after tu_96380's .rodata
 D_800B4910,rodata,,800B4910,800B49D0,,src/seg2/game_settings,,auto,object start before the first referenced label
 D_800B4918,rodata,,800B4918,800B49D8,,src/seg2/game_settings,,auto,
-D_800B4920,rodata,,800B4920,800B49E0,,src/seg2/game_settings,,auto,
-D_800B4924,rodata,,800B4924,800B49E4,,src/seg2/game_settings,,auto,
+D_800B4920,rodata,,800B4920,800B49E0,,src/seg2/game_settings,literal,auto,
+D_800B4924,rodata,,800B4924,800B49E4,,src/seg2/game_settings,literal,auto,
 D_800B492C,rodata,,800B492C,800B49EC,,src/seg2/game_settings,,auto,
 D_800B493C,rodata,,800B493C,800B49FC,,src/seg2/game_settings,,auto,
 D_800B4950,rodata,,800B4950,800B4A10,,src/seg2/game_settings,,auto,

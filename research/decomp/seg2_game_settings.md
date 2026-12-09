@@ -12,7 +12,7 @@
   `unk1D` (overridden by `gCheatCodes`'s flags 0x268..0x274 in `getThrowAngle__12GameSettings`).
 - Strings: "NULL" (head of `.rodata`, used by no function: a header's inline literal, kept as a
   stub), "PLAYER" (a `static inline` helper defined before every function, so it comes ahead of
-  "BY"), "BY", "BYWV", the three `.UDB` paths.
+  "BY"), "BY", "BYWV" (literals of `applyCharacterAnims__12GameSettings`), the three `.UDB` paths.
 - Data owned: `.rodata` above; `.data` `gSecondsPerSubscriber`, `gPerfectTimeBonus`, `gDeliveryTimeBonus` (words the
   `.UDB` reader `Udb_Read` sets), `gGameSettings` (the instance), `gLevelZoomOverrides` (s8[0x1C], the
   per-level overrides). `extern` while stubs remain.
@@ -23,8 +23,8 @@
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `applyCharacterAnims__12GameSettings` | in game mode 1: sets the animation 0xBD (`unk18` 0) or 0xBF (1) on the "BY" and "BYWV" UI objects' models | game_sub_context, pak_save_menu | asm: needs the UI object class (value of `gObjectNameTable`, built by `__11UiModelItem`; `unk5C` an `AnimWorldObject*` at 0x5C of a base from game_object/tu_AFA30) | |
-| `blendCharacterAnims__12GameSettings` | the same with 0xC0/0xBD (0xBE/0xBF), also setting the blend animation and flags of the model | ui_option_item | asm: same | |
+| `applyCharacterAnims__12GameSettings` | in game mode 1: sets the animation 0xBD (`unk18` 0) or 0xBF (1) on the "BY" and "BYWV" UI objects' models | game_sub_context, pak_save_menu | matching (`setModelAnim` helper: `GameObject::obj` as `AnimWorldObject`, its `data` token list) | |
+| `blendCharacterAnims__12GameSettings` | the same with 0xC0/0xBD (0xBE/0xBF), also setting the blend animation and flags of the model | ui_option_item | NON_MATCHING tier 1: the anim index is masked into `$a2` before the entity loads (`blendTo` as in menu_name_entry) | |
 | `setSfxVolume__12GameSettingsUc` | sets the sound effects' volume | ui_commands, pak_save_menu | matching | |
 | `setMusicVolume__12GameSettingsUc` | sets the music's volume | ui_commands, pak_save_menu | matching | |
 | `getThrowAngle__12GameSettings` | `unk1D` or the value a `gCheatCodes` flag forces | ui_commands, pak_save_menu, player, model_effect | matching | |

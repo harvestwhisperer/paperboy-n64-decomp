@@ -9,6 +9,12 @@
 #include "src/seg2/udb_reader.h"
 #include "src/seg2/game_settings.h"
 #include "src/seg2/cheat_codes.h"
+#include "types/anim_world_object.h"
+#include "types/odb_file.h"
+#include "types/track_obj.h"
+#include "types/object_name_table.h"
+#include "types/gol_animated_entity.h"
+#include "src/seg2/object_name_table.h"
 
 INCLUDE_RODATA("src/seg2/game_settings", D_800B4910);
 
@@ -17,13 +23,72 @@ static inline void setDefaultName(GameSettings* p) {
     strcpy(p->name, "PLAYER");
 }
 
-INCLUDE_RODATA("src/seg2/game_settings", D_800B4920);
+// Sets animation `id` of the UI object's model.
+static inline void setModelAnim(GameObject* e, s32 id) {
+    e->obj->obj->animEntity->setAnim((u8)((AnimWorldObject*)e->obj)->data->indexOf(id));
+}
 
-INCLUDE_RODATA("src/seg2/game_settings", D_800B4924);
+// Blends the animated entity into animation `anim`.
+static inline void blendTo(GolAnimatedEntity* e, u16 anim) {
+    e->blendAnim = anim;
+    e->flags &= ~0x4E0000;
+    e->flags |= 0x100000;
+    e->flags |= 0x400000;
+}
 
-INCLUDE_ASM("src/seg2/game_settings", applyCharacterAnims__12GameSettings);
+// Blends the UI object's model into animation `id`.
+static inline void blendModelAnim(GameObject* e, s32 id) {
+    u8 anim = ((AnimWorldObject*)e->obj)->data->indexOf(id);
+    blendTo(e->obj->obj->animEntity, anim);
+}
 
+// In the front end (state 1): poses the boy ("BY") and the waving boy ("BYWV") as the paperboy
+// (animation 0xBD) or the papergirl (0xBF).
+void GameSettings::applyCharacterAnims() {
+    GameObject* e;
+
+    if (gGameSubContext->getState() == 1) {
+        if (unk18 == 0) {
+            e = gObjectNameTable->find("BY");
+            setModelAnim(e, 0xBD);
+            e = gObjectNameTable->find("BYWV");
+            setModelAnim(e, 0xBD);
+        } else if (unk18 == 1) {
+            e = gObjectNameTable->find("BY");
+            setModelAnim(e, 0xBF);
+            e = gObjectNameTable->find("BYWV");
+            setModelAnim(e, 0xBF);
+        }
+    }
+}
+
+#ifdef NON_MATCHING
+// The same, turning around: animation 0xC0 blending into 0xBD (paperboy) or 0xBE into 0xBF
+// (papergirl).
+void GameSettings::blendCharacterAnims() {  // differs: the anim index is masked into $a2 before the entity loads
+    GameObject* e;
+
+    if (gGameSubContext->getState() == 1) {
+        if (unk18 == 0) {
+            e = gObjectNameTable->find("BY");
+            setModelAnim(e, 0xC0);
+            blendModelAnim(e, 0xBD);
+            e = gObjectNameTable->find("BYWV");
+            setModelAnim(e, 0xC0);
+            blendModelAnim(e, 0xBD);
+        } else if (unk18 == 1) {
+            e = gObjectNameTable->find("BY");
+            setModelAnim(e, 0xBE);
+            blendModelAnim(e, 0xBF);
+            e = gObjectNameTable->find("BYWV");
+            setModelAnim(e, 0xBE);
+            blendModelAnim(e, 0xBF);
+        }
+    }
+}
+#else
 INCLUDE_ASM("src/seg2/game_settings", blendCharacterAnims__12GameSettings);
+#endif
 
 // Sets the sound effects' volume.
 void GameSettings::setSfxVolume(u8 volume) {

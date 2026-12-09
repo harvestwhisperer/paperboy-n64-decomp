@@ -394,3 +394,4 @@ readTracks__12MaterialAnimP13GolFileParser,src/seg3/material_anim,3,"draft: the 
 _._12MaterialAnim,src/seg3/material_anim,1,matches; compiled it is the key function and emits _vt.12MaterialAnim (stub in the same #else)
 _._10MovieEvent,src/seg3/movie_event,1,matches; compiled it is the key function and emits _vt.10MovieEvent out of the ROM's .rodata order
 __10MovieEvent,src/seg3/movie_event,1,matches; parked with the destructor (the vtable stub stays until the vtable is placed)
+blendCharacterAnims__12GameSettings,src/seg2/game_settings,1,"the anim index is masked into $a2 before the entity loads, not after"
