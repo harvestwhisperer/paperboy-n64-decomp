@@ -1,0 +1,20 @@
+# PGB keywords (ground types): Pgb_Read (src/seg2/pgb_scb_reader.cpp). The keyword after a ground's
+# name is stored as its id (GroundType::unk0); the context ground names those ids after GROUND.PGB.
+value	name	context	status	evidence
+0x27	Grounds		tentative	Pgb_Read: the list ([n] GroundType, gGroundTable)
+0x28	Name		tentative	Pgb_Read: GroundType::name (materials link to it), then the id keyword (unk0)
+0x29	Effect		tentative	Pgb_Read: GroundType::name2, a MASTER.EDB effect name (FXGRASS, FXSKID, ...)
+0x2d	Reset		tentative	Pgb_Read: GroundType::unk20 = 1 (set on RESET and LAVA): name a guess
+0x30	Wood		tentative	Pgb_Read: the id after "WOOD"
+0x31	Oil		tentative	Pgb_Read: the id after "OIL"
+0x32	Ramp		tentative	Pgb_Read: the id after "RAMP"
+0x33	Lava		tentative	Pgb_Read: the id after "LAVA"
+0x27	Grass	ground	tentative	Pgb_Read: the id after "GRASS"
+0x28	Pavement	ground	tentative	Pgb_Read: the id after "PAVEMENT"
+0x29	Dirt	ground	tentative	Pgb_Read: the id after "DIRT"
+0x2a	DirtRoad	ground	tentative	Pgb_Read: the id after "DIRTROAD"
+0x2b	Sand	ground	tentative	Pgb_Read: the id after "SAND"
+0x2c	Water	ground	tentative	Pgb_Read: the id after "WATER"
+0x2d	ResetGround	ground	tentative	Pgb_Read: the id after "RESET"
+0x2e	Edge	ground	tentative	Pgb_Read: the id after "EDGE"
+0x2f	Sidewalk	ground	tentative	Pgb_Read: the id after "SIDEWALK"

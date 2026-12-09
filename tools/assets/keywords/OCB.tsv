@@ -1,0 +1,55 @@
+# OCB keywords (object descriptions): Ocb_Read (src/seg2/ocb_reader.cpp). Class values: the
+# factories of GameObjectManager::makeObject and UiManager::buildElements (ObjectDesc::unk64).
+value	name	context	status	evidence
+0x35	Descriptions		tentative	Ocb_Read: the list, [n] descriptions into gObjectDescDb
+0x4b	Name		tentative	Ocb_Read: ObjectDesc::setName (unset model names take it)
+0x58	Model0		tentative	Ocb_Read: names[0][0], variant 0's model (TrackObj, anim_world_object: names[variant][part])
+0x59	Model0b		tentative	Ocb_Read: names[0][1], variant 0's second part
+0x68	Model1		tentative	Ocb_Read: names[1][0], variant 1 (a subscriber's house: makeObject setVariantOnce(1))
+0x69	Model1b		tentative	Ocb_Read: names[1][1]
+0x63	Model2		tentative	Ocb_Read: names[2][0], variant 2
+0x64	Model2b		tentative	Ocb_Read: names[2][1]
+0x3e	Kind		tentative	Ocb_Read: ObjectDesc::kind from the keyword that follows (kind 9: GameObjectManager::unk4E0, pulsing_object)
+0x6c	Spawn		tentative	Ocb_Read: setSpawnName (unk9E): makeObject pre-makes objects of this description
+0x6b	SpawnCount		tentative	Ocb_Read: unk94, how many of Spawn makeObject keeps made
+0x5b	Script		tentative	Ocb_Read: unk8, the OBB script name (makeObject, buildElements)
+0x5c	SoundBank		tentative	Ocb_Read: setSoundBank (unk10), opened by GameObject::openSounds
+0x2b	Class		tentative	Ocb_Read: ObjectDesc::unk64 from the keyword that follows (the object or UI element class)
+0x7b	AllResources		tentative	Ocb_Read: clears flags 0x4000 (StaticWorldObject::load then asks for parts 0xF, not 9): name a guess
+0x5f	PassThrough		tentative	Ocb_Read: Yes -> unk84 (makeObject: 0 -> clearPassThrough)
+0x50	FullSize		tentative	Ocb_Read: No clears flags 0x8000, else sets it (track_obj: full size, no 0.8 scale)
+0x5a	Upright		tentative	Ocb_Read: No sets flags 2 (GameObject::staysUpright false)
+0x37	FollowsGround		tentative	Ocb_Read: Yes sets flags 1 (GameObject::followsGround)
+0x60	Points		tentative	Ocb_Read: ObjectDesc::points (shown with FXfont when hit)
+0x66	HasBbb		tentative	Ocb_Read: Yes sets flags 0x400 (TrackObj::load reads the BBB file)
+0x3b	House		tentative	Ocb_Read: Yes sets flags 0x1000 (ScriptedObject::applyHouseMaterials)
+0x3c	NoGroundTilt		tentative	Ocb_Read: Yes sets flags 0x2000 (forward_motion skips the ground-normal tilt)
+0x44	Comment		tentative	Ocb_Read: a string the reader skips; the files' are descriptions ("Trailer Trash Girl")
+0x45	Brightness		tentative	Ocb_Read: unk9A -> GameObject::setBrightness (makeObject)
+0x76	Yes		tentative	Ocb_Read: the true value of the yes/no fields
+0x43	No		tentative	Ocb_Read: the false value (0x50, 0x5A, 0x61)
+0x2d	Class1	class	tentative	Ocb_Read: class 1 (no factory case)
+0x30	CommandItem		tentative	class 2: UiManager::makeCommandItem
+0x41	NameEntry		tentative	class 3: UiManager::makeNameEntry
+0x42	Pulsing		tentative	class 4: GameObjectManager::makePulsingObject (also kind 9)
+0x49	SoundSlider		tentative	class 5: UiManager::makeSoundSlider
+0x81	LevelSignItem		tentative	class 7: UiManager::makeLevelSign
+0x4f	CaptionList		tentative	class 8: UiManager::makeCaptionList
+0x51	Backdrop		tentative	class 9: GameObjectManager::makeBackdrop
+0x54	Bright		tentative	class 10: GameObjectManager::makeBrightObject
+0x5e	Player		tentative	class 11: GameObjectManager::makePlayer
+0x62	Collectable		tentative	class 12: GameObjectManager::makeCollectable
+0x6a	Newspaper		tentative	class 14: GameObjectManager::makeNewspaper
+0x72	ModelItem		tentative	class 17: UiManager::makeModelItem
+0x77	Scripted		tentative	class 18: GameObjectManager::makeScriptedObject
+0x2c	Collide		tentative	class 20: GameObjectManager::makeCollideObject; the track's description (GameSession::create sets 0x14)
+0x7e	Slider		tentative	class 21: UiManager::makeSlider
+0x71	OptionItem		tentative	class 22: UiManager::makeOptionItem
+0x32	CameraDriver		tentative	class 23: GameObjectManager::makeCameraDriver
+0x33	ChaseCamera		tentative	class 24: GameObjectManager::makeChaseCamera
+0x82	LevelIntro		tentative	class 25: UiManager::makeLevelIntro
+0x84	Results		tentative	class 27: UiManager::makeResults
+0x74	CaptionItem		tentative	class 28: UiManager::makeCaption
+0x57	TitleFlight		tentative	class 29: UiManager::makeTitleFlight
+0x3f	ScrollLines		tentative	class 30: UiManager::makeScrollLines
+0x56	PakMenu		tentative	class 32: UiManager::makePakMenu

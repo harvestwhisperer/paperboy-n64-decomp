@@ -1,0 +1,37 @@
+# EDB keywords (OBF/MASTER.EDB, the effect records): Edb_Read (src/seg2/edb_reader.cpp). The mode context
+# is the keyword after 0x3D, kept as EffectRecord::unk0 (default 0x27).
+value	name	context	status	evidence
+0x27	Particles		tentative	Edb_Read: ParticleEffectRecord section (EffectDatabase::addParticle)
+0x28	Name		tentative	Edb_Read: starts a record (EffectRecord name, findByName)
+0x29	Offset		tentative	Edb_Read: the record's offset vector (ParticleEffect::offset, TrailEffect: added to the position)
+0x2a	Width		tentative	Edb_Read: ParticleEffectRecord::unk28 -> ParticleSystem::setShape w
+0x2b	WidthGrowth		tentative	Edb_Read: unk2C -> setShape wGrowth
+0x2c	Height		tentative	Edb_Read: unk30 -> setShape h
+0x2d	HeightGrowth		tentative	Edb_Read: unk34 -> setShape hGrowth
+0x2e	Radius		tentative	Edb_Read: unk38 -> setShape radius (entity animRadius)
+0x30	Acceleration		tentative	Edb_Read: unk48 -> setShape accel
+0x31	Velocity		tentative	Edb_Read: unk54, the emitted particles' velocity (ParticleEffect::emit)
+0x32	Spread		tentative	Edb_Read: unk60 (read x 1/256), the velocity's random spread (ParticleEffect::emit)
+0x33	EmitPeriod		tentative	Edb_Read: unk40, time between emissions; 0: on demand (ParticleEffect::update)
+0x34	Count		tentative	Edb_Read: unk44, particles per emission (ParticleEffect::emit)
+0x35	Resource		tentative	Edb_Read: the record's resource name (texture set or model loaded from FX\)
+0x36	Steer		tentative	Edb_Read: unk80 = 1 and two floats -> ParticleSystem::steerTowards (ParticleEffect::update)
+0x37	Type1s		tentative	Edb_Read: EffectType1Record section (addType1)
+0x39	Scale		tentative	Edb_Read: TrailEffectRecord::unk34 -> TrailEffect params.scale (also EffectType1Record::unk28)
+0x3a	Type2s		tentative	Edb_Read: EffectType2Record section (addType2)
+0x3d	Mode		tentative	Edb_Read: EffectRecord::unk0 from the keyword that follows (ModelEffect: 0x28 grows the model)
+0x3f	Type4s		tentative	Edb_Read: EffectType4Record section (addType4)
+0x42	Models		tentative	Edb_Read: ModelEffectRecord section (addModel)
+0x43	Model		tentative	Edb_Read: ModelEffectRecord::unk20, the description loaded (EffectDatabase::loadModel)
+0x44	PaletteCycles		tentative	Edb_Read: PaletteCycleRecord section (addPaletteCycle)
+0x45	First		tentative	Edb_Read: PaletteCycleRecord::unk20 -> PaletteCycleEffect first
+0x46	Last		tentative	Edb_Read: unk24 -> PaletteCycleEffect last
+0x47	Rate		tentative	Edb_Read: unk28 -> PaletteCycleEffect rate
+0x48	Texture		tentative	Edb_Read: unk2C -> PaletteCycleEffect texture
+0x49	Trails		tentative	Edb_Read: TrailEffectRecord section (addTrail)
+0x4a	Sections		tentative	Edb_Read: TrailEffectRecord::unk28 -> params.sections
+0x4b	TrailWidth		tentative	Edb_Read: unk2C -> params.width; also the count of Offsets pairs
+0x4c	Steps		tentative	Edb_Read: unk30 -> params.steps
+0x4d	Offsets		tentative	Edb_Read: TrailWidth pairs of floats, unk38 -> params.offsets
+0x27	Default	mode	tentative	EffectRecord::EffectRecord sets unk0 = 0x27
+0x28	Grow	mode	tentative	ModelEffect::update/draw: 0x28 scales the model up until 30, then disables

@@ -1,0 +1,4 @@
+# HLB keywords (UI/HEADLINE.HLB, UI/GENERAL.HLB: headline titles and their pages): Headline_LoadPage
+# (src/main/headline_page.cpp).
+value	name	context	status	evidence
+0x27	Headlines		tentative	Headline_LoadPage: [n] (number, title, page) triples
