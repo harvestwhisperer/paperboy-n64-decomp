@@ -18,7 +18,7 @@ Everything under `assets/` is generated and never committed. Formats: `docs/reso
 | `levels` | `<path>.json` for LDB/OCB/SCB/UDB/PGB; `index.tsv`/`index.json` (the 29 levels with their files, scripts, headlines); `overview/<level>.txt`; `ui/<db>.txt` (screens) | 260 files, 29 levels |
 | `gamedata` | `STBASIC.DMB.json/.txt` (the demo's timeline), `MASTER.EDB.json/.txt` (effects) | 2 files |
 | `headlines` | `HEADLINE.txt`, `GENERAL.txt` (UTF-8, `%`-codes explained), `lists.txt`, JSON | 288 headlines, 28 lists |
-| `scripts` | `GAMEDATA/.../<file>.OBB.txt`: object behaviour scripts with the game's own names; `index.json` (objects, states, events, cross-references) | 251 scripts, 9,029 statements |
+| `scripts` | `GAMEDATA/.../<file>.OBB.txt`: object behaviour scripts with the game's own names, lossless (they rebuild); `index.json` (objects, states, events, cross-references) | 251 scripts, 9,029 statements |
 | `cinema` | `MOVIES/<m>/<file>.json` (movie sets, scenes, worlds, references resolved), `<SET>.timeline.txt`; `index.json` | 34 files |
 | `audio` | `<dir>/<BANK>/NNN_<name>.aifc` (VADPCM, codebook, loop) + `.wav` (`smpl` loop, root key); `index.tsv`, `banks.tsv` | 22 banks, 697 samples |
 | `songs` | `<NAME>.mid` (format 1), `GENMIDI.sf2`; `index.tsv` (song number, where the code starts it), `waves.tsv` | 57 songs |
@@ -51,6 +51,7 @@ each comes back byte-identical.
 |---|---|---|---|
 | `tokens` | `tokens/GAMEDATA/.../<file>.txt` | the text form as written (value types, structs and repeats are in the text) | 3,444/3,444 |
 | `textures` | `textures/GAMEDATA/.../<NAME>.png` | the BMP's size and depth stay; an indexed PNG (indices within the depth) or an RGB(A) PNG using only palette colours; alpha is ignored (colour keys come from the TDB/IDB/FDB) | 473/473 |
+| `scripts` | `scripts/GAMEDATA/.../<file>.OBB.txt` | the text as written (syntax below): every token in file order, record fields in their order, `5` an int and `5.0` a float; section counts, `Length` and `BYTE` sizes are computed; `( ... )` and `#` are commentary; one statement per line, checked against the interpreter's argument counts | 251/251 |
 
 Converters that write JSON build their files as plain tokens (`_gamedata.Writer`), compiled the
 way the original tools did (`gol_bin.compile_tokens`: i32 and f32 values, `EXT` keywords from
@@ -62,6 +63,62 @@ which replays the original tool's block buffer (`config/jam/bmp_buffer.tsv`); an
 compresses validly whatever that buffer holds. When an edited file shares its data block with
 other entries (the same image in several directories), `ljam.py pack` stores it separately
 and says so; edit every copy to change them all.
+
+### Script text (`.OBB.txt`)
+
+```
+Variables  # V<i> id = initial value
+  V0 VAR_SPEED = 15
+  V1 VAR_GENERIC = 0
+Timers
+  T0: EVENT EV_Timer0, Name "beam", Time 30 (0.99 s), LoopTime 0, LoopCount 0
+Groups
+  G0: G 0, Name "paperboy", Class "SCpboy"
+MotionStates
+  M0 MS_Stationary
+BehaviorStates
+  B0 M0(MS_Stationary) AS_IDLE
+  B1 M0(MS_Stationary) AS_SHOOT
+  B2 M0(MS_Stationary) AS_HIT1
+Expressions
+  E0:
+    GETPBOK V1(VAR_GENERIC)
+    IF V1(VAR_GENERIC)
+      SHOOT I50 I0 I0 I2 I4 I0 S"AOray"
+    ELSE
+      B 0 (AS_IDLE)
+  E1: -
+TriggerScripts
+  on EV_Near from G0("paperboy"):
+    B0:
+      E 0
+    B1-B2: -
+```
+
+- Section names start at column 0; every other line is indented (how much does not matter).
+  Sections come in the file's order; the game reads them in any order.
+- `#` starts a comment; text in parentheses is commentary the compiler skips (names, seconds):
+  `V5(VAR_GENERIC)` is `V5`.
+- Entries are labelled in order from 0 (`V0`, `R0`, `F0`, `T0`, `G0`, `P0`, `M0`, `B0`, `E0`),
+  and references are by number (`V5`, `G1`, `B 6`, `E 7`), so inserting an entry means
+  renumbering the references after it.
+- Record lines (Regions, Effects, Timers, Groups, Paths) are `<label>: field, field, ...` in
+  any order and repeatable, as the loader takes them: `Name "s"`, `Class "s"`, `Radius f`,
+  `Position x y z`, `Global`/`Local`, `Fixed`/`Spline`/`Loose`, `EVENT EV_*`, `Time n`,
+  `LoopTime n`, `LoopCount n` (times in 33 ms ticks), `G n`, `IDs [n, ...]`. Another keyword
+  is a field the loader ignores (no value).
+- Numbers are integers where the game reads an int and floats with a point where it reads a
+  float (`Radius 5.0`); the other kind is an error, since the game would read garbage.
+- A script is a head line, `E<i>:` or `on EV_* [from G<n>] [in R<n>]:` (`G`/`R` 0..255, 255 is
+  any), then its statements, one per line: an opcode and its arguments. An argument is a tag
+  glued to a number (`V5` a variable by index, `I-14` a number, `T0`, `F1`, `G1`, `P0`, `R2`)
+  or `S"text"`; `B n`, `E n`, `V VAR_*` and `EVENT EV_*` as statements take their value after
+  a space. Code values are bytes (-128..255; the interpreter reads I/T/F/G/P/R signed, so
+  `ROTATE I180` turns -76). `-` after the colon is an empty block.
+- A trigger script's code is per behaviour state: `B<a>-B<b>:` (or `B<a>:`) entries cover
+  consecutive states from B0, each with its statements or `-`.
+- Strings are Latin-1, with the escapes `\"`, `\\` and `\xHH`.
+- Section counts, `Length` and the code block sizes are computed. Errors name the line.
 
 A single token file can also be built by hand: `tools/assets/gol_bin.py build X.GDB.txt
 assets/jam/GAMEDATA/.../X.GDB`.

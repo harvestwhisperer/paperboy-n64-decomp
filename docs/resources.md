@@ -1116,13 +1116,31 @@ FlexiblePath and 0x3D..0x43 have no `MotionStateFactory` case, and the factory's
 `ReturnHomeMotion`, has no name in `gObbKeywords`: OBB.tsv calls it `MS_ReturnHome`, tentative); 22 `EV_*`. Counts: 1,308 expressions, 1,990 triggers
 (510 with a group filter, 17 with a region filter), 9,029 statements. 112 group classes.
 
-**Converter** `scripts`: `scripts/<path>.OBB.txt`, one per file: each section as the game reads
-it (V/T/G/P/R/F/M/B/E numbered), expressions and triggers disassembled with the game's names
-(`IFN V4(VAR_SUBSCRIBING)`, `B 6 (AS_IDLE)`, `SEND G1("daddy") I0(EV_Send0)`), triggers per
-state range. `scripts/index.json`: per file the sections as data, and cross-references
-(events, classes, effects, motion and animation states, opcodes → files). Fails on: a token
-the loader does not expect, a Length that is not the compiled size, trigger entries that do not
-cover the states exactly, a statement that does not fit the argument table.
+**Converter** `scripts`: `scripts/<path>.OBB.txt`, one per file, holding every token of the
+file in file order with the game's names: the sections as the file has them (V/R/F/T/G/P/M/B/E
+entries numbered, record fields in their order), expressions and triggers disassembled one
+statement per line with the interpreter's argument counts (`IFN V4(VAR_SUBSCRIBING)`,
+`B 6 (AS_IDLE)`, `SEND G1("daddy") I0(EV_Send0)`), triggers as `on EV_* [from G<n>] [in R<n>]:`
+with an entry per state range (`B6-B7:`, `-` for none). Numbers keep their token type (`5` int,
+`5.0` float) and the file's value: an argument byte above 127 is written as the file has it
+with the signed value the interpreter reads as commentary (`ROTATE I180(read as -76)`, 36
+statements). Text in parentheses and after `#` is commentary; counts, `Length` and `BYTE`
+sizes are left out and computed. `scripts/index.json`: per file the sections as data, and
+cross-references (events, classes, effects, motion and animation states, opcodes → files).
+Fails on: a token the loader does not expect, a Length that is not the compiled size, trigger
+entries that do not cover the states exactly, a statement that does not fit the argument
+table, text that does not compile back to the file's bytes.
+
+**Rebuild** (`rebuild.py scripts`; `scripts.Compiler` → `_obb.write`, the reverse of `load`,
+→ `gol_bin.compile_tokens`): an `.OBB.txt` that differs from what extract writes now is
+compiled back to the file's tokens; all 251 come back byte-identical. The compiler is strict
+and names the line: unknown names, labels out of order, a missing or extra argument (each line
+must be exactly one statement), an int where the game reads a float or the reverse, code values
+outside a byte, state entries that do not continue from the previous one, an entry without
+statements or `-`. Syntax: `docs/assets.md`. What the text cannot express (no file has it;
+extract would report the file): a float where the game reads an int (the game would read
+garbage), header items (`EVENT`/`G`/`R`) after the code or more than one block before the
+entries, a `Repeat` without its block, a `Repeat` count outside 1..255.
 
 ### CDB: movie sets
 

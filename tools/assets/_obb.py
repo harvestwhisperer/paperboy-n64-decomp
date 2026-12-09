@@ -1,4 +1,4 @@
-"""OBB object behaviour scripts: the loader, the script compiler and a disassembler.
+"""OBB object behaviour scripts: the loader, the script compiler, a disassembler and a writer.
 
 `load(data)` replays `Obb_Load` (src/seg2/obb_loader.cpp) on a file's tokens (gol_bin.Reader,
 the values GolBinParser hands the game) and returns an `Obb`; each script block goes through
@@ -6,8 +6,10 @@ the values GolBinParser hands the game) and returns an `Obb`; each script block 
 builds (CompiledScript::code). `disasm(code)` splits a code body into statements with the
 argument counts of `ScriptedObject::interpret` (src/seg2/scripted_object.cpp; that function is
 a NON_MATCHING draft, so an argument count there is a reading of the asm, checked here against
-every file: a statement that does not fit is reported). Keyword names: keywords/OBB.tsv, one
-context per place (see CTX). Format notes: research/assets/scripts.md.
+every file: a statement that does not fit is reported). `Obb.sections` keeps the file's tokens
+as they are, and `write(sections)` is the reverse of `load`: the file's bytes, compiled as the
+original tools did. Keyword names: keywords/OBB.tsv, one context per place (see CTX). Format
+notes: research/assets/scripts.md.
 """
 from __future__ import annotations
 
@@ -34,6 +36,7 @@ G, R, TIME, LOOPTIME, LOOPCOUNT, EVENT = 0x44, 0x46, 0x62, 0x63, 0x64, 0x66
 BYTE = 0x28  # the code block (context op)
 B, E, V, I, S, T, F, P = 0x3D, 0x3E, 0x3F, 0x40, 0x41, 0x42, 0x43, 0x45
 SKIPPED = (0x2E, MOTIONSTATE, ANIMATIONSTATE)  # Obb_Load: `continue`, no closing brace
+RECORD_SECTIONS = (REGIONS, EFFECTS, TIMERS, GROUPS, PATHS)
 
 # Obb_CompileScript: inside a code block these tokens carry an int byte, EVENT a keyword, S a string
 INT_ITEMS = (0x3D, 0x3E, 0x3F, 0x40, 0x42, 0x43, 0x44, 0x45, 0x46)
@@ -112,6 +115,12 @@ class ObbError(Exception):
     pass
 
 
+# A raw token as gol_bin.Reader hands it out: ("int", v), ("float", v), ("str", s), ("key", k).
+def _ival(tok):
+    """readInt's value of a number token (a float truncated)."""
+    return int(tok[1])
+
+
 @dataclass
 class Script:
     """One compiled script (CompiledScript): its header and its byte code."""
@@ -122,6 +131,20 @@ class Script:
     group: int | None = None   # G: unk4 (0xFF any)
     region: int | None = None  # R: unk5 (0xFF any)
     header_order: list = field(default_factory=list)
+    # the tokens after Length in file order: (EVENT, ("key", k)), (G, num), (R, num),
+    # (REPEAT, num) or (BYTE, [(item token, its payload token or None)])
+    parts: list = field(default_factory=list)
+
+
+@dataclass
+class Section:
+    """A top-level section as the file has it, raw tokens (`write` is the reverse of `load`).
+    body: Variables [(VAR key, num)]; Regions/Effects/Timers/Groups/Paths [record], a record
+    [(field key, [value tokens])] (IDs: the member numbers); MotionStates [MS key];
+    BehaviorStates [(num, AS key)]; Expressions/TriggerScripts [Script]; None: a lone keyword
+    Obb_Load skips."""
+    tok: int
+    body: list | None
 
 
 @dataclass
@@ -138,6 +161,7 @@ class Obb:
     motions: list = field(default_factory=list)        # MS tokens
     order: list = field(default_factory=list)          # section tokens in file order
     notes: list = field(default_factory=list)          # oddities seen while loading
+    sections: list = field(default_factory=list)       # Section, in file order
 
 
 class _In:
@@ -160,19 +184,15 @@ class _In:
         if k != kind:
             raise ObbError(f"expected {kind}, got {k} {v!r}")
 
-    def int(self):
-        k, v = self.r.next()
-        if k == "float":
-            return int(v)
-        if k != "int":
-            raise ObbError(f"expected an int, got {k} {v!r}")
-        return v
-
-    def float(self):
+    def num(self):
+        """A number token as it is: ("int", v) or ("float", v)."""
         k, v = self.r.next()
         if k not in ("int", "float"):
             raise ObbError(f"expected a number, got {k} {v!r}")
-        return float(v)
+        return (k, v)
+
+    def int(self):
+        return _ival(self.num())
 
     def string(self):
         k, v = self.r.next()
@@ -209,19 +229,25 @@ def compile_script(inp: _In) -> Script:
     code = bytearray()
     while len(code) < size:
         tok = inp.key()
-        if tok == R:
-            s.region = inp.int() & 0xFF
+        if tok in (R, G):
+            v = inp.num()
+            if tok == R:
+                s.region = _ival(v) & 0xFF
+            else:
+                s.group = _ival(v) & 0xFF
             s.header_order.append(tok)
-        elif tok == G:
-            s.group = inp.int() & 0xFF
-            s.header_order.append(tok)
+            s.parts.append((tok, v))
         elif tok == EVENT:
-            s.event = inp.key() & 0xFF
+            k = inp.key()
+            s.event = k & 0xFF
             s.header_order.append(tok)
+            s.parts.append((tok, ("key", k)))
         elif tok == REPEAT:
-            n = inp.int()
+            v = inp.num()
+            n = _ival(v)
             code += bytes([tok, n & 0xFF])
             s.items.append((REPEAT, n))
+            s.parts.append((tok, v))
         elif tok == BYTE:
             code.append(tok)
             inp.expect("[")
@@ -230,28 +256,35 @@ def compile_script(inp: _In) -> Script:
             inp.expect("]")
             inp.expect("{")
             s.items.append((BYTE, n))
+            block = []
+            s.parts.append((tok, block))
             i = 0
             while i < n:
                 t = inp.key()
                 code.append(t & 0xFF)
                 if t in INT_ITEMS:
-                    v = inp.int()
+                    pv = inp.num()
+                    v = _ival(pv)
                     code.append(v & 0xFF)
                     i += 1
                     s.items.append((t, v))
+                    block.append((t, pv))
                 elif t == EVENT:
                     i += 1
                     k = inp.key()
                     code.append(k & 0xFF)
                     s.items.append((t, k))
+                    block.append((t, ("key", k)))
                 elif t == S:
                     st = inp.string()
                     b = st.encode("latin1") + b"\0"
                     code += b
                     i += len(b)
                     s.items.append((t, st))
+                    block.append((t, ("str", st)))
                 else:
                     s.items.append((t, None))
+                    block.append((t, None))
                 i += 1
             inp.expect("}")
         else:
@@ -274,104 +307,211 @@ def load(data: bytes) -> Obb:
         if k != "key":
             raise ObbError(f"top level: expected a section keyword, got {k} {tok!r}")
         o.order.append(tok)
+        body = []
+        o.sections.append(Section(tok, body))
         if tok == REGIONS:
             for _ in range(inp.count()):
                 reg = {"name": None, "radius": None, "position": None, "attached": None}
+                rec = []
                 for f in inp.record():
+                    vals = []
                     if f == NAME:
                         reg["name"] = inp.string()
+                        vals = [("str", reg["name"])]
                     elif f == RADIUS:
-                        reg["radius"] = inp.float()
+                        vals = [inp.num()]
+                        reg["radius"] = float(vals[0][1])
                     elif f == POSITION:
-                        reg["position"] = [inp.float(), inp.float(), inp.float()]
+                        vals = [inp.num() for _ in range(3)]
+                        reg["position"] = [float(x[1]) for x in vals]
                     elif f in (GLOBAL, LOCAL):
                         reg["attached"] = int(f == LOCAL)  # Region::setAttached
                     else:
                         o.notes.append(f"region field {f:#x} ignored")
+                    rec.append((f, vals))
                 o.regions.append(reg)
+                body.append(rec)
         elif tok == EFFECTS:
             for _ in range(inp.count()):
                 name = None
+                rec = []
                 for f in inp.record():
+                    vals = []
                     if f == NAME:
                         name = inp.string()
+                        vals = [("str", name)]
                     else:
                         o.notes.append(f"effect field {f:#x} ignored")
+                    rec.append((f, vals))
                 o.effects.append(name)
+                body.append(rec)
         elif tok == TIMERS:
             for _ in range(inp.count()):
                 t = {"name": None, "event": None, "time": None, "period": None, "repeat": None}
+                rec = []
                 for f in inp.record():
-                    if f == TIME:
-                        t["time"] = inp.int()
+                    vals = []
+                    if f in (TIME, LOOPTIME, LOOPCOUNT):
+                        vals = [inp.num()]
+                        t[{TIME: "time", LOOPTIME: "period", LOOPCOUNT: "repeat"}[f]] = _ival(vals[0])
                     elif f == EVENT:
                         t["event"] = inp.key()
-                    elif f == LOOPTIME:
-                        t["period"] = inp.int()
-                    elif f == LOOPCOUNT:
-                        t["repeat"] = inp.int()
+                        vals = [("key", t["event"])]
                     elif f == NAME:  # not a case in Obb_Load: the name string is skipped as a token
                         t["name"] = inp.string()
+                        vals = [("str", t["name"])]
                     else:
                         o.notes.append(f"timer field {f:#x} ignored")
+                    rec.append((f, vals))
                 o.timers.append(t)
+                body.append(rec)
         elif tok == GROUPS:
             for _ in range(inp.count()):
                 g = {"name": None, "class": None, "g": None, "ids": None}
+                rec = []
                 for f in inp.record():
+                    vals = []
                     if f == G:
-                        g["g"] = inp.int()
+                        vals = [inp.num()]
+                        g["g"] = _ival(vals[0])
                     elif f == NAME:
                         g["name"] = inp.string()
+                        vals = [("str", g["name"])]
                     elif f == CLASS:
                         g["class"] = inp.string()
+                        vals = [("str", g["class"])]
                     elif f == IDS:
                         inp.expect("[")
                         n = inp.int()
                         inp.expect("]")
-                        g["ids"] = [inp.int() for _ in range(n)]
+                        vals = [inp.num() for _ in range(n)]
+                        g["ids"] = [_ival(x) for x in vals]
                     else:
                         o.notes.append(f"group field {f:#x} ignored")
+                    rec.append((f, vals))
                 o.groups.append(g)
+                body.append(rec)
         elif tok == PATHS:
             for _ in range(inp.count()):
                 p = {"name": None, "global": None, "type": None}
+                rec = []
                 for f in inp.record():
+                    vals = []
                     if f == NAME:
                         p["name"] = inp.string()
+                        vals = [("str", p["name"])]
                     elif f in (GLOBAL, LOCAL):
                         p["global"] = int(f == GLOBAL)  # Path::unk10
                     elif f in (FIXED, SPLINE, LOOSE):
                         p["type"] = f - FIXED + 1  # Path::type
                     else:
                         o.notes.append(f"path field {f:#x} ignored")
+                    rec.append((f, vals))
                 o.paths.append(p)
+                body.append(rec)
         elif tok == VARIABLES:
-            n = inp.count()
-            for _ in range(n):
-                o.variables.append((inp.key(), inp.int()))
+            for _ in range(inp.count()):
+                k, v = inp.key(), inp.num()
+                o.variables.append((k, _ival(v)))
+                body.append((k, v))
         elif tok == MOTIONSTATES:
             n = inp.count()
             o.motions = [inp.key() for _ in range(n)]
+            body += o.motions
         elif tok == BEHAVIORSTATES:
             for _ in range(inp.count()):
                 inp.expect("{")
                 if inp.key() != MOTIONSTATE:
                     raise ObbError("behaviour state: expected MotionState")
-                m = inp.int()
+                m = inp.num()
                 if inp.key() != ANIMATIONSTATE:
                     raise ObbError("behaviour state: expected AnimationState")
-                o.behaviors.append((m, inp.key()))
+                a = inp.key()
+                o.behaviors.append((_ival(m), a))
+                body.append((m, a))
                 inp.expect("}")
         elif tok == EXPRESSIONS:
             o.expressions = [compile_script(inp) for _ in range(inp.count())]
+            body += o.expressions
         elif tok == TRIGGERSCRIPTS:
             o.triggers = [compile_script(inp) for _ in range(inp.count())]
+            body += o.triggers
         else:
             o.notes.append(f"top-level token {tok:#x} skipped")
+            o.sections[-1].body = None
             continue
         inp.expect("}")
     return o
+
+
+# ---------------------------------------------------------------- writing
+def block_size(items) -> int:
+    """The code bytes of a BYTE block's items: Obb_CompileScript's count `[n]`."""
+    n = 0
+    for t, pay in items:
+        if t == S:
+            n += 2 + len(pay[1].encode("latin1"))
+        else:
+            n += 1 if pay is None else 2
+    return n
+
+
+def script_size(parts) -> int:
+    """Length: the code bytes of a script's parts (header items take none)."""
+    return sum(2 if tok == REPEAT else 2 + block_size(v) if tok == BYTE else 0 for tok, v in parts)
+
+
+def write(sections) -> bytes:
+    """The file from its sections, the reverse of `load` token for token (counts, Length and
+    block sizes computed), compiled as the original tools did (_gamedata.Writer)."""
+    from _gamedata import Writer
+
+    w = Writer()
+    for sec in sections:
+        w.key(sec.tok)
+        if sec.body is None:
+            continue
+        w.begin_array(len(sec.body))
+        for item in sec.body:
+            if sec.tok == VARIABLES:
+                w.key(item[0])
+                w.value(*item[1])
+            elif sec.tok in RECORD_SECTIONS:
+                w.punct("{")
+                for f, vals in item:
+                    w.key(f)
+                    if f == IDS and sec.tok == GROUPS:
+                        w.counted(len(vals))
+                    for v in vals:
+                        w.value(*v)
+                w.punct("}")
+            elif sec.tok == MOTIONSTATES:
+                w.key(item)
+            elif sec.tok == BEHAVIORSTATES:
+                w.punct("{")
+                w.key(MOTIONSTATE)
+                w.value(*item[0])
+                w.key(ANIMATIONSTATE)
+                w.key(item[1])
+                w.punct("}")
+            else:  # EXPRESSIONS, TRIGGERSCRIPTS
+                w.punct("{")
+                w.key(LENGTH)
+                w.int(script_size(item.parts))
+                for tok, v in item.parts:
+                    w.key(tok)
+                    if tok != BYTE:
+                        w.value(*v)
+                        continue
+                    w.begin_array(block_size(v))
+                    for t, pay in v:
+                        w.key(t)
+                        if pay is not None:
+                            w.value(*pay)
+                    w.punct("}")
+                w.punct("}")
+        w.punct("}")
+    return w.bytes()
 
 
 # ---------------------------------------------------------------- the byte code
@@ -422,34 +562,44 @@ def code_items(body: bytes):
 ARG_TAGS = (V, I, S, T, F, G, P, R)
 
 
-def disasm(body: bytes):
-    """Statements of a code body: (op, payload, [args]), each arg (tag, value); with problems."""
-    items = code_items(body)
-    stmts = []
+def arg_count(op, items, i):
+    """interpret's argument count for opcode `op` whose arguments start at items[i] (items:
+    (tok, ...) tuples); "raw" when the opcode item carries its own byte; None: no case."""
+    spec = ARGS.get(op & 0xFF)
+    if spec == "in":
+        return 2 if i < len(items) and items[i][0] == G else 1
+    if spec == "shoot":
+        return 7
+    return spec
+
+
+def statements(items):
+    """Group code items ((tok, payload) per item) into statements the way interpret reads
+    them: [(start, end)] item ranges, with problems (offsets are item indices)."""
+    out = []
     problems = []
     i = 0
     while i < len(items):
-        off, op, pay = items[i]
+        start = i
+        op = items[i][0]
         i += 1
-        spec = ARGS.get(op)
-        if spec is None:
-            problems.append(f"+{off}: opcode {op:#x} has no case in interpret")
-            spec = 0
-        if spec == "raw":
-            stmts.append((op, pay, []))
-            continue
-        if spec == "in":
-            n = 2 if i < len(items) and items[i][1] == G else 1
-        elif spec == "shoot":
-            n = 7
-        else:
-            n = spec
-        args = []
-        for _ in range(n):
-            if i >= len(items) or items[i][1] not in ARG_TAGS:
-                problems.append(f"+{off}: opcode {op:#x} expects {n} arguments")
-                break
-            args.append(items[i][1:])
-            i += 1
-        stmts.append((op, pay, args))
-    return stmts, problems
+        n = arg_count(op, items, i)
+        if n is None:
+            problems.append((start, f"opcode {op & 0xFF:#x} has no case in interpret"))
+            n = 0
+        if n != "raw":
+            for _ in range(n):
+                if i >= len(items) or items[i][0] not in ARG_TAGS:
+                    problems.append((start, f"opcode {op & 0xFF:#x} expects {n} arguments"))
+                    break
+                i += 1
+        out.append((start, i))
+    return out, problems
+
+
+def disasm(body: bytes):
+    """Statements of a code body: (op, payload, [args]), each arg (tag, value); with problems."""
+    items = code_items(body)
+    groups, probs = statements([it[1:] for it in items])
+    stmts = [(items[a][1], items[a][2], [it[1:] for it in items[a + 1 : b]]) for a, b in groups]
+    return stmts, [f"+{items[i][0]}: {msg}" for i, msg in probs]
