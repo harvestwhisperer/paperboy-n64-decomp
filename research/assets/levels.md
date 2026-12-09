@@ -72,7 +72,7 @@ An object is a run of keywords until `}` (`Ldb_ReadObject`):
 | 0x37 / 0x38 / 0x39 | Position / UpVector / Direction | 3 floats | `setPos`, `setUp`, `setDir`; no file (0x3A is used) |
 | 0x3A | Placement | 9 floats | position, direction, up (`setPos`, `setOrientation`) |
 | 0x3B | Script | string | `unk4E`: the OBB used instead of the description's (386 objects) |
-| 0x3C | (none) | int | `unk4B`; always 0, no reader found |
+| 0x3C | (none) | int | `unk4B`; 0 (three objects 6), no reader found |
 | 0x3D / 0x3E | PoseAnim / PoseTime | int | `unk4C`/`unk4D` → `ScriptedObject::setPose(anim, seconds)` (WorldLevelDb only) |
 | 0x3F | Scale | float | `unk40`, default 1.0, never read (name a guess) |
 | 0x40 | (none) | token, int, then 0x53 | dropped; no file |
