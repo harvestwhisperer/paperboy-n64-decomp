@@ -410,7 +410,14 @@ drawHouses,src/seg2/route_map,3,"frame layout and scheduling, 3 instructions lon
 drawPlayerIcon,src/seg2/route_map,3,"frame layout and scheduling, 2 instructions short"
 applyLevelPlacement__8RouteMap,src/seg2/route_map,2,"saved registers swapped, one instruction short"
 checkNearHouse,src/seg2/route_map,2,4 instructions short: distance test and tutorial steps
-findHersHouse,src/seg2/route_map,1,"matches; parked: ""HVhers3"" is first emitted by loadHouses (asm)"
-readScbFloats,src/seg2/route_map,1,matches; parked with its strings (stubs after loadHouses' literals)
-placeHersHouse__8RouteMapl,src/seg2/route_map,1,"matches; parked: ""HVhers3"" is first emitted by loadHouses (asm)"
 drawMapModel,src/seg2/route_map,1,"the device is loaded into $a0, not $a2"
+setScreenCamera,src/seg2/route_map,1,matches; parked with its 3000.0f literal (in the D_800B6D94 stub)
+drawMarkers,src/seg2/route_map,3,"frame layout, 15 instructions short; drawScreenTriangle gets a fifth argument (0) in the ROM"
+drawMarkerText,src/seg2/route_map,1,the route and the sub-context load into swapped saved registers
+drawMiniMap,src/seg2/route_map,3,"frame layout, 15 instructions short"
+RouteMap_Init,src/seg2/route_map,2,4 instructions short: house loop and layout stores scheduled differently
+loadLevelMap__8RouteMap,src/seg2/route_map,3,"name tests laid out differently, 12 instructions short"
+loadNeighborhoodMap__8RouteMap,src/seg2/route_map,3,path copies 0x200 bytes larger; string tests laid out differently
+readScb,src/seg2/route_map,2,"loop layout, 5 instructions short"
+updateMarkerKeys,src/seg2/route_map,2,"loop layout, 3 instructions short"
+update__8RouteMapUl,src/seg2/route_map,2,"branch layout, 4 instructions longer"

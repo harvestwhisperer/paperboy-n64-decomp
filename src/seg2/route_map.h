@@ -33,6 +33,17 @@ void drawPointer(RouteMap* map);
 void resetCamera(void);
 void setScreenCamera(void);
 void drawMapModel(RouteMap* map);
+// The mini map's marker colours: blue, green, grey; the player arrow's white.
+extern ColorRGBA D_800B6A00;
+extern ColorRGBA D_800B6A04;
+extern ColorRGBA D_800B6A08;
+extern ColorRGBA D_800B6A44;
+void drawMarkers(RouteMap* map, s32 running);
+void drawMarkerText(RouteMap* map);
+void drawMiniMap(RouteMap* map);
+void drawLegend(void);
+void readScb(RouteMap* map);
+void updateMarkerKeys(RouteMap* map);
 #ifdef __cplusplus
 }
 #endif

@@ -149,11 +149,21 @@ class RouteMap {
     /* 0x000 */ u8 pad0[0x4];
     /* 0x004 */ GameObject* unk4;  // its model's entity is drawn with the map camera
     /* 0x008 */ GameObject* unk8;
-    /* 0x00C */ u8 padC[0x24 - 0xC];
+    /* 0x00C */ u16 unkC;            // the map screen's layout (RouteMap_Init: by screen width)
+    /* 0x00E */ u16 unkE;
+    /* 0x010 */ u16 unk10;
+    /* 0x012 */ u16 unk12;
+    /* 0x014 */ u16 unk14;
+    /* 0x016 */ u16 unk16;
+    /* 0x018 */ u16 unk18;
+    /* 0x01A */ u16 unk1A;
+    /* 0x01C */ f32 unk1C;
+    /* 0x020 */ f32 unk20;
     /* 0x024 */ u32 unk24;           // width of a marker
     /* 0x028 */ u32 unk28;           // height of a marker
     /* 0x02C */ u8 count;            // houses
-    /* 0x02D */ u8 pad2D[3];
+    /* 0x02D */ u8 unk2D;
+    /* 0x02E */ u8 pad2E[2];
     /* 0x030 */ f32 unk30;           // from LEVELS\<level>.scb
     /* 0x034 */ f32 unk34;
     /* 0x038 */ f32 unk38;
@@ -179,7 +189,7 @@ class RouteMap {
     /* 0x570 */ ScriptedObject* markers[50];
     /* 0x638 */ s32 markerCount;
     /* 0x63C */ s32 shownCount;
-    /* 0x640 */ u8 pad640[4];
+    /* 0x640 */ s32 unk640;
     /* 0x644 */ u8 unk644;
     /* 0x645 */ u8 unk645;
     /* 0x646 */ u8 unk646;

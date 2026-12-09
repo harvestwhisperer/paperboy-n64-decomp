@@ -20,27 +20,58 @@
 - Versions: identical.
 
 ## Functions (ROM order)
-| Function | What | Status |
-|---|---|---|
-| `loadHouseStates__8RouteMapl`..`checkNearHouse` (20) | house states from the level progress, the map camera and drawing, the markers' and the player's positions, the .scb/house tables, the update | asm (need `GameSubContext` 0x188..0x1AC as floats, `LevelRecord`'s 0xBC words, `Route`'s house records, the render device and camera classes) |
-| `countShownHouses__8RouteMap` | counts the shown houses | matching |
-| `func_800E32B0`, `func_800E334C` | house states from `gRoute` | asm (`Route::getHouse__5RouteUc`'s record) |
-| `updateBlinks__8RouteMapl` | the 500 ms blinks, "NEIG" sound | matching |
-| `findHersHouse`, `placeHersHouse__8RouteMapl` | the "HVhers3" house | asm (`getObject__12ObjectDescDbPCcl`'s object) |
-| `countNewSubscribers__8RouteMap`, `countLostSubscribers__8RouteMap` | count houses by unk70/unkE8 | matching |
-| `readScbFloats` | reads the .scb | asm (GolBinParser locals; to do) |
-| `updateMarkers__8RouteMap` | markers' positions; shown = key 0x41 | matching |
-| `RouteMap_Release`, `func_800E38A8` | empty | matching |
-| `toMapFrame__8RouteMapP5Vec3fT1` | map-screen point to map frame | matching |
-| `drawScreen__8RouteMap`, `drawPointer` | draw helpers | asm |
-| `getNearestHouse__8RouteMapP5Vec3f` | nearest house's position | matching |
-| `findNearestShown__8RouteMapP5Vec3f` | nearest shown marker to a point | NON_MATCHING tier 1 |
-| `collectMarkers__8RouteMapl` | collects the markers | asm (`gGameObjectManager`'s list type) |
-| `drawModel__8RouteMap` | `unk8->vfunc27()` | matching |
-| `resetCamera`, `setScreenCamera`, `drawMapModel` | map camera | asm |
-| `loadSubscriberStates__8RouteMap` | unkE8 from the level progress | asm |
-| `_._8RouteMap`, `__8RouteMap` | destructor, constructor | matching |
+Free functions take the map (`RouteMap*`); their placeholder-free names are pass 4's (tentative).
+
+| Function | What | Status | Proposed name |
+|---|---|---|---|
+| `loadHouseStates__8RouteMapl` | house states from the level's save slots (flag 30): with `start` into unk70/shown and the route's counts, else unkE8/shown | NON_MATCHING tier 1 | |
+| `drawMap__8RouteMap` | the map model (unk8) with the map camera, turned by GameSubContext 0x188 | NON_MATCHING tier 1 (matches; its 1.0f lies in the `D_800B6990` stub) | |
+| `setMapCamera` | screen camera looking down at GameSubContext 0x18C, far clip 3000 | NON_MATCHING tier 1 | |
+| `updateNearest` | nearest house still waiting for its paper | NON_MATCHING tier 2 | |
+| `drawArrow` | the "RRAR" arrow pointing to the nearest house, relative to the camera's heading | NON_MATCHING tier 3 | |
+| `drawMarkers` | mini map markers: screen-triangle quads, grey/green/blue by house state | NON_MATCHING tier 3 | |
+| `drawMarkerText` | "TEXT" for damaged subscribers (a debug leftover) | NON_MATCHING tier 1 | |
+| `drawMiniMap` | mini map: model, player arrow, markers (called by `RoundHud::drawMiniMap`) | NON_MATCHING tier 3 | `RouteMap::drawMiniMap` |
+| `drawLegend` | legend icons "SBNO"/"SBHP"/"SBAN"/"PAPR" with "NON SUBSCRIBER", "HAPPY", "ANGRY", "DELIVERED" | matching (literals compiled) | |
+| `drawHouses` | house icons on the map screen, blinking, then `drawPlayerIcon` | NON_MATCHING tier 3 | |
+| `drawPlayerIcon` | "BFAC"/"GFAC" face while unk58 blinks | NON_MATCHING tier 3 | |
+| `RouteMap_Init` | clears the map, layout by screen width | NON_MATCHING tier 2 | |
+| `loadLevelMap__8RouteMap` | "igmap" object from `GAMEDATA\TRACKS\<track>` (bonus levels use their track) | NON_MATCHING tier 3 | |
+| `loadNeighborhoodMap__8RouteMap` | "nhmap" object in kind-0 levels | NON_MATCHING tier 3 | |
+| `readScb` | `LEVELS\<level>.scb`: floats, then per house a name, ints and position | NON_MATCHING tier 2 | |
+| `applyLevelPlacement__8RouteMap` | map placement from the start object's props (GameSubContext 0x188..0x1AC, RouteMap 0x648) | NON_MATCHING tier 2 | |
+| `loadHouses__8RouteMap` | houses by level kind, route from the save, states | matching (inlines `readScbFloats`, `placeHersHouse`, `updateMarkers`) | |
+| `updateMarkerKeys` | markers' states and nearest shown marker | NON_MATCHING tier 2 | |
+| `update__8RouteMapUl` | per frame by state and level kind | NON_MATCHING tier 2 | |
+| `checkNearHouse` | fast blink; nearest house; tutorial steps 9/7 within 40 units | NON_MATCHING tier 2 | |
+| `countShownHouses__8RouteMap` | counts the shown houses | matching | |
+| `func_800E32B0` | unk4F8: damaged subscribers | matching | `RouteMap::markLostSubscribers` (tentative) |
+| `func_800E334C` | unk480: 1 hit, 2 missed, 0 delivered | matching | `RouteMap::markDeliveries` (tentative) |
+| `updateBlinks__8RouteMapl` | the 500 ms blinks, "NEIG" sound | matching | |
+| `findHersHouse` | "HVhers3"'s house, nearest | matching | |
+| `countNewSubscribers__8RouteMap`, `countLostSubscribers__8RouteMap` | counts | matching | |
+| `readScbFloats` | the `.scb`'s three floats | matching | |
+| `updateMarkers__8RouteMap` | markers' positions; shown = key 0x41 | matching | |
+| `placeHersHouse__8RouteMapl` | the "HVhers3" house | matching | |
+| `RouteMap_Release`, `func_800E38A8` | empty | matching | |
+| `toMapFrame__8RouteMapP5Vec3fT1` | map-screen point to map frame | matching | |
+| `drawScreen__8RouteMap` | map, player, houses | matching | |
+| `drawPointer` | `drawArrow(map, device)` | matching | |
+| `getNearestHouse__8RouteMapP5Vec3f` | nearest house's position | matching | |
+| `findNearestShown__8RouteMapP5Vec3f` | nearest shown marker | NON_MATCHING tier 1 | |
+| `collectMarkers__8RouteMapl` | collects the markers | matching | |
+| `drawModel__8RouteMap` | `unk8->render()` | matching | |
+| `resetCamera` | the device's camera back to the screen camera | matching | |
+| `setScreenCamera` | fixed screen camera at the map model | NON_MATCHING tier 1 (matches; its 3000.0f lies in the `D_800B6D94` stub) | |
+| `drawMapModel` | map model (unk4) with the screen camera | NON_MATCHING tier 1 | |
+| `loadSubscriberStates__8RouteMap` | unkE8 from the save slots | matching | |
+| `_._8RouteMap`, `__8RouteMap` | destructor, constructor | NON_MATCHING / matching | |
 
 ## Open questions
+- `GolRenderDevice::drawScreenTriangle` takes a fifth argument (both mini map calls pass 0 on the
+  stack); the header has four. `drawMarkers` gets `gRoundClock->running` as an unused second argument.
+- RouteMap 0x0 (loaded flag), 0x64 (pause menu "Map" option) and 0x648/0x64C (the houses' map
+  offset) are written through `pad0`/`pad64`/`pad647` casts, as route.cpp and ui_level_intro.cpp
+  already do; typing them needs those TUs changed in the same commit.
 - `GameSubContext` 0x188 is a float (an angle for `vec3_rotate_axis_angle`) and 0x18C/0x1A4 hold Vec3f
   positions as this TU reads them; game.h has them as u32 / `GameSubContext_Sub`.
