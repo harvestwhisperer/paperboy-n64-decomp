@@ -2,14 +2,16 @@
 #include "types/gol_bin_parser.h"
 #include "src/seg2/dmb_reader.h"
 #include "src/seg2/demo_recording.h"
+#include "ids/tokens/dmb.h"
 
 // GolFileParser::expectCloseBrace, inline.
 static inline void expectCloseBrace(GolFileParser* parser) {
-    parser->expectToken(6);
+    parser->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-// Reads `<name>.DMB` into the entry table gDemoRecording (demo_recording): its pool size, a word, two
-// settings, then the entries, each with a repeat count, floats and (key, value) pairs.
+// Reads `<name>.DMB` into the entry table gDemoRecording (demo_recording): the Header (level and
+// seed), EventPool, LastFrame, then the Frames, each with a Hold count, Stick floats and Events:
+// (keyword, time) pairs, the keyword minus DMB_Stop being the PlayerInput::handleEvent code.
 void Dmb_Read(const char* name) {
     char path[128];
     strcpy(path, name);
@@ -26,48 +28,48 @@ void Dmb_Read(const char* name) {
     poolSize = -1;
     while (!done) {
         switch ((u32)parser.nextToken()) {
-            case 0x27: {
+            case DMB_Header: {
                 parser.nextToken();
                 s32 a = parser.readInt();
                 parser.nextToken();
                 table->setHeader(a, parser.readInt());
                 break;
             }
-            case 0x2A:
+            case DMB_EventPool:
                 poolSize = parser.readInt();
                 break;
-            case 0x2B:
+            case DMB_LastFrame:
                 table->unk0 = parser.readInt();
                 break;
-            case 0x2C:
-                parser.expectToken(7);
+            case DMB_Frames:
+                parser.expectToken(TOKEN_OPEN_BRACKET);
                 count = parser.readInt();
                 table->allocate(count, poolSize);
-                parser.expectToken(8);
-                parser.expectToken(5);
+                parser.expectToken(TOKEN_CLOSE_BRACKET);
+                parser.expectToken(TOKEN_OPEN_BRACE);
                 for (s32 i = 0; i < count; i++) {
-                    parser.expectToken(5);
+                    parser.expectToken(TOKEN_OPEN_BRACE);
                     DemoFrame* entry = &table->entries[i];
                     s32 nValues = 0;
                     u32 token;
-                    while ((token = parser.nextToken()) != 6) {
+                    while ((token = parser.nextToken()) != TOKEN_CLOSE_BRACE) {
                         switch (token) {
-                            case 0x2D:
+                            case DMB_Hold:
                                 entry->hold = parser.readInt();
                                 break;
-                            case 0x2E:
+                            case DMB_Stick:
                                 entry->stick[nValues] = parser.readFloat();
                                 nValues++;
                                 break;
-                            case 0x2F: {
-                                parser.expectToken(7);
+                            case DMB_Events: {
+                                parser.expectToken(TOKEN_OPEN_BRACKET);
                                 s32 n = parser.readInt();
-                                parser.expectToken(8);
-                                parser.expectToken(5);
+                                parser.expectToken(TOKEN_CLOSE_BRACKET);
+                                parser.expectToken(TOKEN_OPEN_BRACE);
                                 s32 key;
                                 for (s32 j = 0; j < n; j++) {
                                     parser.nextToken();
-                                    key = parser.nextToken() - 0x33;
+                                    key = parser.nextToken() - DMB_Stop;
                                     parser.nextToken();
                                     entry->addEvent(key, parser.readInt());
                                 }

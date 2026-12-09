@@ -21,6 +21,8 @@ enum UdbToken {
     UDB_Track = 0x2A,
     UDB_Number = 0x2B,
     UDB_UnlockScore = 0x2C,
+    UDB_HouseCount = 0x2D,
+    UDB_TimeLimit = 0x31,
     UDB_StartSubscribers = 0x32,
     UDB_Kind = 0x33,
     UDB_BgColor1 = 0x35,
@@ -30,6 +32,7 @@ enum UdbToken {
     UDB_Grade1 = 0x41,
     UDB_Grade2 = 0x42,
     UDB_Grade3 = 0x43,
+    UDB_Untimed = 0x44,
     UDB_Picks = 0x46,
     UDB_Town = 0x39, // kind
     UDB_Stunt = 0x3A, // kind

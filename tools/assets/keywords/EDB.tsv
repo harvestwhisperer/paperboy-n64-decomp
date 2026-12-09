@@ -33,5 +33,6 @@ value	name	context	status	evidence
 0x4b	TrailWidth		tentative	Edb_Read: unk2C -> params.width; also the count of Offsets pairs
 0x4c	Steps		tentative	Edb_Read: unk30 -> params.steps
 0x4d	Offsets		tentative	Edb_Read: TrailWidth pairs of floats, unk38 -> params.offsets
+0x4e	Curve		tentative	Edb_Read: TrailEffectRecord::unk68/unk6C -> TrailParams::unk4C/unk50 -> Trail::unk12C/unk130, the lift and sideways bulge of a curved segment's control point (Trail::addCurve)
 0x27	Default	mode	tentative	EffectRecord::EffectRecord sets unk0 = 0x27
 0x28	Grow	mode	tentative	ModelEffect::update/draw: 0x28 scales the model up until 30, then disables
