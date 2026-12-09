@@ -76,7 +76,7 @@
 | `takePowerup__6Playerl`..`pressAccelerate__6Player` | power-up, single actions | matching |
 | `_._6Player` | destructor | NON_MATCHING (matches; needs `_._6Player` and the base's `_._14ScriptedObject`) |
 | `release__6Player`..`func_80107500` | `vfunc24`, `vfunc60`, `vfunc57`, Tricks HUD | matching |
-| `startJump__12TrickCounter`, `__12TrickCounter` | Tricks reset (inline) and constructor (inline): C in the header | asm (need mangled names) |
+| `startJump__12TrickCounter`, `__12TrickCounter` | Tricks reset (inline) and constructor (inline): C in the header | NON_MATCHING tier 1 (pass 8): both match as free functions declared with the members' linker names (`src/seg2/player.h`), parked because `gen_c --check` does not count those as definitions; the header's bodies themselves can only be emitted here with `#pragma implementation "player.h"`, which also emits the vtable (so every function after `openSounds__6Player` would have to become the inline tail) |
 | `func_80107604`..`get__6Player` | accessors (and two statics: `gPlayer != NULL`, `gPlayer`) | matching |
 
 ## Open questions

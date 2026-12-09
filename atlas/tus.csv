@@ -1019,3 +1019,4 @@ pad/seg3_8012D0F4,pad,,,split,linker padding after tu_110160's .rodata
 pad/seg3_8012D004,pad,,,split,linker padding after tu_10F9E0's .rodata
 pad/seg3_8012CA38,pad,,,split,linker padding after tu_108B60's .rodata
 pad/seg3_8012CB24,pad,,,split,linker padding after tu_10A650's .rodata
+pad/seg2_800BA888,pad,,,split,linker padding after player's .rodata

@@ -4977,6 +4977,7 @@ D_800BA878,rodata,,800BA878,800BA978,,src/seg2/player,,auto,
 D_800BA87C,rodata,,800BA87C,800BA97C,,src/seg2/player,,auto,
 D_800BA880,rodata,,800BA880,800BA980,,src/seg2/player,,auto,
 D_800BA884,rodata,,800BA884,800BA984,,src/seg2/player,,auto,
+D_800BA888,rodata,,800BA888,800BA988,,pad/seg2_800BA888,,auto,linker padding after player's .rodata
 _vt.11Collectable,rodata,,800BA890,800BA990,,src/seg2/collectable,global,tentative,
 _vt.12Unk_800BAA70,rodata,,800BAA70,800BAB70,,src/seg2/tu_D01A0,global,auto,
 _vt.9Newspaper,rodata,,800BAC50,800BAD50,,src/seg2/newspaper,global,tentative,

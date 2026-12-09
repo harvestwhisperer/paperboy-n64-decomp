@@ -1426,11 +1426,38 @@ void TrickCounter::func_80107500(const char* lbl, s32 a2, s32 a3) {
     hud->setTrickScore(buf);
 }
 
-INCLUDE_RODATA("src/seg2/player", D_800BA884);
+#ifdef NON_MATCHING
+// The out-of-line copies of TrickCounter's in-class members (types/player.h), which the original
+// emits here through #pragma implementation; driving_motion calls startJump.
+// differs: matches; written as free functions with the members' linker names, which gen_c does
+// not count as definitions (the header's bodies can't be emitted here while the vtable is a stub)
+void TrickCounter_startJump(TrickCounter* t) {
+    t->turns[3] = 0;
+    t->turns[2] = 0;
+    t->turns[1] = 0;
+    t->turns[0] = 0;
+    t->angle[0] = t->angle[1] = 0.0f;
+    t->rate[0] = t->rate[1] = 1.0f;
+}
 
+TrickCounter* TrickCounter_construct(TrickCounter* t) {
+    t->turns[0] = 0;
+    t->turns[1] = 0;
+    t->turns[2] = 0;
+    t->turns[3] = 0;
+    t->angle[0] = 0.0f;
+    t->angle[1] = 0.0f;
+    t->rate[0] = 0.0f;
+    t->rate[1] = 0.0f;
+    t->label = NULL;
+    t->points = 0;
+    return t;
+}
+#else
 INCLUDE_ASM("src/seg2/player", startJump__12TrickCounter);
 
 INCLUDE_ASM("src/seg2/player", __12TrickCounter);
+#endif
 
 // Accessors (inline in the original header, emitted here in reverse order of definition).
 
