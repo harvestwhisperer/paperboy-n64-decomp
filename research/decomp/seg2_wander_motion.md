@@ -8,14 +8,14 @@
   the update (0x8D4 bytes) is still asm.
 - Data owned: `.rodata` the asm functions' literals (`sWanderMotionUp` stub), `_vt.12WanderMotion` (vtable:
   a stub, `_vt.12WanderMotion` set to it, while vfunc3, the key function, is asm).
-- Types: `WanderMotion` (`include/types/wander_motion.h`).
+- Types: `WanderMotion` (`include/types/wander_motion.h`): 0x1C `turn` (f32), 0x28 `wobble`, 0x2C `returning` (pass 8). `sWanderMotionUp` is declared in `src/seg2/wander_motion.h`.
 - Versions: identical.
 
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
 | `begin__12WanderMotion` | vfunc3: takes centre, speed, rate | vtable | NON_MATCHING tier 3 (0x1E0 vs 0x1F0) | |
-| `update__12WanderMotionl` | vfunc4: circles | vtable | asm | |
+| `update__12WanderMotionl` | vfunc4: wanders: the heading turns by a random walk (`wobble`, `rand`), `height` above the ground; on ground steeper than 45 degrees it backs off and turns round; eases toward key 0x32's speed (rate key 0x3D, else 5) on the ground, falls otherwise; beyond `radius` from the centre it turns back (`returning`) until it faces it within 22.5 degrees (`gAcosTable`) | vtable | NON_MATCHING tier 3 (pass 8) | |
 | `_._12WanderMotion` | destructor | | matching (`.set` alias) | `_._12WanderMotion` |
 | `__12WanderMotion` | constructor (kind 0x30) | motion_state_factory | matching (asm label) | `__12WanderMotion` |
 

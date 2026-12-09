@@ -403,3 +403,4 @@ emit__14ParticleEffectlP5Vec3fl,src/seg2/particle_effect,2,the count loop compar
 update__11ModelEffectl,src/seg2/model_effect,3,draft: frame 8 bytes larger (one more saved float register) and the arrow branch laid out differently
 update__15AnimationMotionl,src/seg2/animation_motion,2,one saved register fewer (the ROM uses $fp) and two instructions short: register allocation and scheduling differ
 update__12HomingMotionl,src/seg2/homing_motion,3,draft: the ROM keeps the time step on the stack and uses one more saved float (frame 0x18 larger); allocation and scheduling differ
+update__12WanderMotionl,src/seg2/wander_motion,3,draft: same prologue; four instructions short and scheduled differently from the wobble update on
