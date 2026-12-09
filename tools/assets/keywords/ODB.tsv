@@ -1,0 +1,173 @@
+value	name	context	status	evidence
+0x2b	Ignored		tentative	Odb_Read: an empty case (the ROM's switch has it); not in the archive
+0x2c	AnimStates		tentative	Odb_Read: [n] { keyword ... }: entry i is the animation-state keyword of ADB animation i (TokenList::setAt; AnimWorldObject data->indexOf(state) -> setAnim); its entries use the AnimState context
+0x2d	Parts		tentative	Odb_Read: [n] { { ... } ... }: OdbRecord list, the object's child objects (GameObjectManager::makeObject makes one per record)
+0x2e	Name		tentative	Odb_Read: OdbRecord::name, the child's object description (gObjectDescDb->find)
+0x2f	Value		tentative	Odb_Read: OdbRecord::unk8 (an int; 0 in every file, use unknown)
+0x30	Position		tentative	Odb_Read: OdbRecord::unkC, the child's position (ObjectRecord::setPos)
+0x31	Forward		tentative	Odb_Read: OdbRecord::unk18, the child's forward vector (ObjectRecord::setOrientation)
+0x32	Up		tentative	Odb_Read: OdbRecord::unk24, the child's up vector (ObjectRecord::setOrientation)
+0x27	AS_A0	AnimState	confirmed	gObbKeywords AS_ name (gObbKeywords also gives AS_NONE, AS_NONAME this value); Odb_Read table entry; in 196 ODBs; ADB names at its index: a0 133, noname 31
+0x28	AS_ANGRY	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 15 ODBs; ADB names at its index: angry 15
+0x29	AS_ATTACK	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 20 ODBs; ADB names at its index: attack 20
+0x2a	AS_ATTACK2	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 4 ODBs; ADB names at its index: attack2 4
+0x2b	AS_POSTATTACK	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x2c	AS_BACKHIT1	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 5 ODBs; ADB names at its index: backhit1 5
+0x2d	AS_BACKHIT2	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 5 ODBs; ADB names at its index: backhit2 5
+0x2e	AS_BEENBACKHIT1	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 1 ODBs; ADB names at its index: been3371 1
+0x2f	AS_BEENBACKHIT2	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 3 ODBs; ADB names at its index: been3379 3
+0x30	AS_BEENHIT1	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 60 ODBs; ADB names at its index: beenhit1 60
+0x31	AS_BEENHIT2	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 99 ODBs; ADB names at its index: beenhit2 99
+0x32	AS_BEENHIT3	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x33	AS_BEENHIT4	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x34	AS_BEENCAUGHT	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x35	AS_BEENJERKED	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 1 ODBs; ADB names at its index: been2183 1
+0x36	AS_BEENSURPRISED	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 3 ODBs; ADB names at its index: been4852 3
+0x37	AS_BEENSURPRISED2	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 4 ODBs; ADB names at its index: been5352 4
+0x38	AS_CATCH	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x39	AS_CAUGHT	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x3a	AS_COLLISION	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x3b	AS_CPR	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x3c	AS_CRACKLE	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x3d	AS_CREATED	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x3e	AS_DELIVERED	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x3f	AS_DELIVERY	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x40	AS_DEPERCH	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x41	AS_DOGDGE	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x42	AS_DOWN	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 6 ODBs; ADB names at its index: down 6
+0x43	AS_DROP	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x44	AS_EAT	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 2 ODBs; ADB names at its index: eat 2
+0x45	AS_ENTER	AnimState	confirmed	gObbKeywords AS_ name (gObbKeywords also gives AS_EXPLODE this value); Odb_Read table entry; in no ODB
+0x47	AS_FROZEN	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 3 ODBs; ADB names at its index: frozen 3
+0x48	AS_HAPPY	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 8 ODBs; ADB names at its index: happy 8
+0x49	AS_HIT1	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 118 ODBs; ADB names at its index: hit1 118
+0x4a	AS_HIT2	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 106 ODBs; ADB names at its index: hit2 106
+0x4b	AS_HIT3	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x4c	AS_HIT4	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x4d	AS_IDLE	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 184 ODBs; ADB names at its index: idle 184
+0x4e	AS_IDLE2	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 17 ODBs; ADB names at its index: idle2 17
+0x4f	AS_JERKED	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 1 ODBs; ADB names at its index: jerked 1
+0x50	AS_KO	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 4 ODBs; ADB names at its index: ko 4
+0x51	AS_LAUNCHED	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x52	AS_LIFT	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 3 ODBs; ADB names at its index: lift 3
+0x53	AS_LIGHTNING	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x54	AS_LOWER	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 4 ODBs; ADB names at its index: lower 4
+0x55	AS_MOVE	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 101 ODBs; ADB names at its index: move 101
+0x56	AS_MOVE2	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 28 ODBs; ADB names at its index: move2 28
+0x57	AS_MOVE3	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 2 ODBs; ADB names at its index: move3 2
+0x58	AS_OCC	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 41 ODBs; ADB names at its index: occ 41
+0x59	AS_OCC2	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 8 ODBs; ADB names at its index: occ2 8
+0x5a	AS_ON	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x5b	AS_PARTICLE	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x5c	AS_PERFECT	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x5d	AS_POUNCE	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 3 ODBs; ADB names at its index: pounce 3
+0x5e	AS_PREATT	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 4 ODBs; ADB names at its index: preatt 4
+0x5f	AS_PREMOVE	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 8 ODBs; ADB names at its index: premove 8
+0x60	AS_PRESHOOT	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 5 ODBs; ADB names at its index: preshoot 5
+0x61	AS_RESET	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 112 ODBs; ADB names at its index: reset 111
+0x62	AS_RETREAT	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 1 ODBs; ADB names at its index: retreat 1
+0x63	AS_RISE	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 8 ODBs; ADB names at its index: rise 8
+0x64	AS_RIVAL	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x65	AS_ROTATE	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 5 ODBs; ADB names at its index: rotate 5
+0x66	AS_RUNSHOOT	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 2 ODBs; ADB names at its index: runshoot 2
+0x67	AS_SHOOT	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 18 ODBs; ADB names at its index: shoot 18
+0x68	AS_SHOOT2	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 4 ODBs; ADB names at its index: shoot2 4
+0x69	AS_SIREN	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x6a	AS_STALK	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x6b	AS_STOP	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 10 ODBs; ADB names at its index: stop 10
+0x6c	AS_SURPRISED	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 5 ODBs; ADB names at its index: surp1573 5
+0x6d	AS_SURPRISED2	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 4 ODBs; ADB names at its index: surp1873 4
+0x6e	AS_UP	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 8 ODBs; ADB names at its index: up 8
+0x6f	AS_VICTORY	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x70	AS_YELL	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 1 ODBs; ADB names at its index: yell 1
+0x71	AS_SITPED	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 4 ODBs; ADB names at its index: sitped 2
+0x72	AS_UPHILPED	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 2 ODBs; ADB names at its index: uphilped 1
+0x73	AS_STANDPED	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x74	AS_SKIDLEFT	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 2 ODBs; ADB names at its index: skidleft 1
+0x75	AS_SKDLFPOP	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 2 ODBs; ADB names at its index: skdlfpop 1
+0x76	AS_SKIDRT	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 2 ODBs; ADB names at its index: skidrt 1
+0x77	AS_SKDRTPOP	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 2 ODBs; ADB names at its index: skdrtpop 1
+0x78	AS_SMBNYHOP	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 4 ODBs; ADB names at its index: smbnyhop 2
+0x79	AS_SMBNFALL	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x7a	AS_SMBNLAND	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 4 ODBs; ADB names at its index: smbnland 2
+0x7b	AS_SITCOAST	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 4 ODBs; ADB names at its index: sitcoast 2
+0x7c	AS_STNDCOST	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 4 ODBs; ADB names at its index: stndcost 2
+0x7d	AS_WHEELPOP	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 2 ODBs; ADB names at its index: wheelpop 1
+0x7e	AS_WHEELRID	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 2 ODBs; ADB names at its index: wheelrid 1
+0x7f	AS_WHEELDWN	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 2 ODBs; ADB names at its index: wheeldwn 1
+0x80	AS_BGBNYHOP	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 2 ODBs; ADB names at its index: bgbnyhop 1
+0x81	AS_BGBNFALL	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x82	AS_BGBNLAND	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 2 ODBs; ADB names at its index: bgbnland 1
+0x83	AS_R1THRW	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 2 ODBs; ADB names at its index: r1thrw 1
+0x84	AS_R1WINDUP	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 4 ODBs; ADB names at its index: r1windup 2
+0x85	AS_R1LOOP	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x86	AS_R1PWTHRW	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 4 ODBs; ADB names at its index: r1pwthrw 2
+0x87	AS_R2THRW	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x88	AS_R2WINDUP	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x89	AS_R2LOOP	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x8a	AS_R2PWTHRW	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x8b	AS_THR1UPRR	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x8c	AS_THR2UPRR	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x8d	AS_TURBO	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 4 ODBs; ADB names at its index: turbo 2
+0x8e	AS_HOLDBRK	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 4 ODBs; ADB names at its index: holdbrk 2
+0x8f	AS_STOPR	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 2 ODBs; ADB names at its index: stopr 1
+0x90	AS_STOPTRNR	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x91	AS_STOPL	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 2 ODBs; ADB names at its index: stopl 1
+0x92	AS_STOPTRNL	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x93	AS_BCKFLP1	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x94	AS_BCKFLP2	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 2 ODBs; ADB names at its index: bckflp2 1
+0x95	AS_BCKFLP3	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x96	AS_TBLTOP1	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x97	AS_TBLTOP2	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 2 ODBs; ADB names at its index: tbltop2 1
+0x98	AS_TBLTOP3	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x99	AS_HNDSTND1	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x9a	AS_HNDSTND2	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 2 ODBs; ADB names at its index: hndstnd2 1
+0x9b	AS_HNDSTND3	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 2 ODBs; ADB names at its index: hndstnd3 1
+0x9c	AS_TAILWHP1	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x9d	AS_TAILWHP2	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 2 ODBs; ADB names at its index: tailwhp2 1
+0x9e	AS_TAILWHP3	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0x9f	AS_TRBOPDL	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 2 ODBs; ADB names at its index: trbopdl 1
+0xa0	AS_TRBOCOST	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0xa1	AS_LANDFRNT	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 2 ODBs; ADB names at its index: landfrnt 1
+0xa2	AS_LANDBACK	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 2 ODBs; ADB names at its index: landback 1
+0xa3	AS_CRSHFRNT	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 2 ODBs; ADB names at its index: crshfrnt 1
+0xa4	AS_STUNCRSF	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 2 ODBs; ADB names at its index: stuncrsf 1
+0xa5	AS_CRSHBACK	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 2 ODBs; ADB names at its index: crshback 1
+0xa6	AS_STUNCRSB	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 2 ODBs; ADB names at its index: stuncrsb 1
+0xa7	AS_CRSHLEFT	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 2 ODBs; ADB names at its index: crshleft 1
+0xa8	AS_STUNCRSL	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 2 ODBs; ADB names at its index: stuncrsl 1
+0xa9	AS_CRSHRGHT	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 2 ODBs; ADB names at its index: crshrght 1
+0xaa	AS_STUNCRSR	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 2 ODBs; ADB names at its index: stuncrsr 1
+0xab	AS_L1THRW	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 2 ODBs; ADB names at its index: l1thrw 1
+0xac	AS_L1WINDUP	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 4 ODBs; ADB names at its index: l1windup 2
+0xad	AS_L1LOOP	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0xae	AS_L1PWTHRW	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 4 ODBs; ADB names at its index: l1pwthrw 2
+0xaf	AS_WOBBLE	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 2 ODBs; ADB names at its index: wobble 1
+0xb0	AS_BRAKE	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in no ODB
+0xb1	AS_WOBLL2	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 2 ODBs; ADB names at its index: wobll2 1
+0xb2	AS_WOBLR2	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 2 ODBs; ADB names at its index: woblr2 1
+0xb3	AS_VIC1	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 2 ODBs; ADB names at its index: vic1 1
+0xb4	AS_VIC1LP	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 2 ODBs; ADB names at its index: vic1lp 1
+0xb5	AS_VIC2	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 2 ODBs; ADB names at its index: vic2 1
+0xb6	AS_VIC2LP	AnimState	confirmed	gObbKeywords AS_ name; Odb_Read table entry; in 2 ODBs; ADB names at its index: vic2lp 1
+0xb7	AS_PRESS	AnimState	tentative	not in gObbKeywords; named after the ADB animation at its index; in 29 ODBs; ADB names at its index: press 29
+0xb8	AS_DISABLED	AnimState	tentative	not in gObbKeywords; named after the ADB animation at its index; in 3 ODBs; ADB names at its index: disabled 3
+0xb9	AS_POWER	AnimState	tentative	not in gObbKeywords; named after the ADB animation at its index; in 1 ODBs; ADB names at its index: power 1
+0xba	AS_MUSIC	AnimState	tentative	not in gObbKeywords; named after the ADB animation at its index; in 1 ODBs; ADB names at its index: music 1
+0xbb	AS_FX	AnimState	tentative	not in gObbKeywords; named after the ADB animation at its index; in 1 ODBs; ADB names at its index: fx 1
+0xbd	AS_BOYIDLE	AnimState	tentative	not in gObbKeywords; named after the ADB animation at its index; in 1 ODBs; ADB names at its index: boyidle 1
+0xbe	AS_TOGIRL	AnimState	tentative	not in gObbKeywords; named after the ADB animation at its index; in 1 ODBs; ADB names at its index: togirl 1
+0xbf	AS_GIRLIDLE	AnimState	tentative	not in gObbKeywords; named after the ADB animation at its index; in 1 ODBs; ADB names at its index: girlidle 1
+0xc0	AS_TOBOY	AnimState	tentative	not in gObbKeywords; named after the ADB animation at its index; in 1 ODBs; ADB names at its index: toboy 1
+0xc1	AS_NORMAL	AnimState	tentative	not in gObbKeywords; named after the ADB animation at its index; in 11 ODBs; ADB names at its index: normal 11
+0xc2	AS_GETFOCUS	AnimState	tentative	not in gObbKeywords; named after the ADB animation at its index; in 11 ODBs; ADB names at its index: getfocus 9, getfocu 2
+0xc3	AS_INFOCUS	AnimState	tentative	not in gObbKeywords; named after the ADB animation at its index; in 11 ODBs; ADB names at its index: infocus 11
+0xc4	AS_UNFOCUS	AnimState	tentative	not in gObbKeywords; named after the ADB animation at its index; in 11 ODBs; ADB names at its index: unfocus 11
+0xc5	AS_RTOUT	AnimState	tentative	not in gObbKeywords; named after the ADB animation at its index; in 20 ODBs; ADB names at its index: rtout 20
+0xc6	AS_RTIN	AnimState	tentative	not in gObbKeywords; named after the ADB animation at its index; in 20 ODBs; ADB names at its index: rtin 20
+0xc7	AS_LTOUT	AnimState	tentative	not in gObbKeywords; named after the ADB animation at its index; in 20 ODBs; ADB names at its index: ltout 20
+0xc8	AS_LTIN	AnimState	tentative	not in gObbKeywords; named after the ADB animation at its index; in 20 ODBs; ADB names at its index: ltin 20
+0xc9	AS_DNOUT	AnimState	tentative	not in gObbKeywords; named after the ADB animation at its index; in 20 ODBs; ADB names at its index: dnout 20
+0xca	AS_DNIN	AnimState	tentative	not in gObbKeywords; named after the ADB animation at its index; in 20 ODBs; ADB names at its index: dnin 20
+0xcb	AS_UPOUT	AnimState	tentative	not in gObbKeywords; named after the ADB animation at its index; in 20 ODBs; ADB names at its index: upout 20
+0xcc	AS_UPIN	AnimState	tentative	not in gObbKeywords; named after the ADB animation at its index; in 20 ODBs; ADB names at its index: upin 20
