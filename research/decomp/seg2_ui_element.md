@@ -7,7 +7,7 @@
   name (0x150), eleven links to other elements (0x158; `getLink__9UiElementl` looks a link up by the
   name its record gives, on first use) and seventeen virtuals: fifteen pure ones the screen
   manager (ui_manager) calls for focus changes and pad actions, and two that play an animation
-  by id (0x4D, 0xB8). Subclasses: ui_background_item (`D_800B5968`), ui_command_item (`_vt.13UiCommandItem`), controller_pak_menu
+  by id (0x4D, 0xB8). Subclasses: ui_background_item (`_vt.12Unk_800B5968`), ui_command_item (`_vt.13UiCommandItem`), controller_pak_menu
   (`_vt.17ControllerPakMenu`), ui_model_item (`_vt.11UiModelItem`), ui_caption (`_vt.9UiCaption`), seg3 (`_vt.13UiTitleScreen`, ...).
 - Strings: `D_800B7540` ("NULL", "OPMM", "SCD", "CCD", "SND", "END": no reference; literals of
   inline members of headers this TU includes, like the "NULL" at the head of ui_manager's

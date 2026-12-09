@@ -3247,8 +3247,8 @@ seg2	800D7180	set__11ButtonStatellUl	800D72B0	set__11ButtonStatellUl	same	1.000	
 seg2	800D71AC	clear__11ButtonState	800D72DC	clear__11ButtonState	same	1.000	10	10	asm/us/nonmatchings/src/seg2/player_input/clear__20Unk_800B5918_Buttons.s
 seg2	800D71E0	func_800D71E0	800D7310	func_800D71E0	same	1.000	2	2	asm/us/nonmatchings/src/seg2/ui_background_item/func_800D71E0.s
 seg2	800D71E8	func_800D71E8	800D7318	func_800D71E8	same	1.000	2	2	asm/us/nonmatchings/src/seg2/ui_background_item/func_800D71E8.s
-seg2	800D71F0	func_800D71F0	800D7320	func_800D71F0	same	1.000	9	9	asm/us/nonmatchings/src/seg2/ui_background_item/func_800D71F0.s
-seg2	800D7214	func_800D7214	800D7344	func_800D7214	same	1.000	13	13	asm/us/nonmatchings/src/seg2/ui_background_item/func_800D7214.s
+seg2	800D71F0	_._12Unk_800B5968	800D7320	_._12Unk_800B5968	same	1.000	9	9	asm/us/nonmatchings/src/seg2/ui_background_item/_._12Unk_800B5968.s
+seg2	800D7214	__12Unk_800B5968	800D7344	__12Unk_800B5968	same	1.000	13	13	asm/us/nonmatchings/src/seg2/ui_background_item/__12Unk_800B5968.s
 seg2	800D7248	func_800D7248	800D7378	func_800D7248	same	1.000	7	7	asm/us/nonmatchings/src/seg2/ui_background_item/func_800D7248.s
 seg2	800D7264	func_800D7264	800D7394	func_800D7264	same	1.000	12	12	asm/us/nonmatchings/src/seg2/ui_background_item/func_800D7264.s
 seg2	800D7294	func_800D7294	800D73C4	func_800D7294	same	1.000	33	33	asm/us/nonmatchings/src/seg2/ui_background_item/func_800D7294.s
@@ -3380,7 +3380,7 @@ seg2	800DB87C	drawPowerUp__8RoundHudP15ObjectNameTable	800DB9AC	drawPowerUp__8Ro
 seg2	800DBCCC	drawBonusIcons__8RoundHudP15ObjectNameTableP9UiManager	800DBDFC	drawBonusIcons__8RoundHudP15ObjectNameTableP9UiManager	same	1.000	84	84	asm/us/nonmatchings/src/seg2/ui_manager/drawBonusIcons__12Unk_800DC554P12Unk_800CC5A0P12Unk_800B6950.s
 seg2	800DBE1C	setBar__8RoundHudScScPCc	800DBF4C	setBar__8RoundHudScScPCc	same	1.000	109	109	asm/us/nonmatchings/src/seg2/ui_manager/setBar__12Unk_800DC554ScScPCc.s
 seg2	800DBFD0	flashHighlight__8RoundHud	800DC100	flashHighlight__8RoundHud	same	1.000	3	3	asm/us/nonmatchings/src/seg2/ui_manager/flashHighlight__12Unk_800DC554.s
-seg2	800DBFDC	resetBar	800DC10C	resetBar	same	1.000	18	18	asm/us/nonmatchings/src/seg2/ui_manager/resetBar.s
+seg2	800DBFDC	resetBar__8RoundHudPCc	800DC10C	resetBar__8RoundHudPCc	same	1.000	18	18	asm/us/nonmatchings/src/seg2/ui_manager/resetBar__8RoundHudPCc.s
 seg2	800DC024	drawCountdown__8RoundHudP12TextRendererP15ObjectNameTableP9UiManager	800DC154	drawCountdown__8RoundHudP12TextRendererP15ObjectNameTableP9UiManager	same	1.000	79	79	asm/us/nonmatchings/src/seg2/ui_manager/drawCountdown__12Unk_800DC554P12Unk_801158A8P12Unk_800CC5A0P12Unk_800B6950.s
 seg2	800DC160	func_800DC160	800DC290	func_800DC160	same	1.000	2	2	asm/us/nonmatchings/src/seg2/ui_manager/func_800DC160.s
 seg2	800DC168	formatTally__8RoundHudUcPc	800DC298	formatTally__8RoundHudUcPc	same	1.000	33	33	asm/us/nonmatchings/src/seg2/ui_manager/formatTally__12Unk_800DC554UcPc.s
@@ -3409,7 +3409,7 @@ seg2	800DD6BC	update__9UiManagerl	800DD864	update__9UiManagerl	imm	1.000	64	64	a
 seg2	800DD7BC	findResult__9UiManagerP9UiElement	800DD964	findResult__9UiManagerP9UiElement	same	1.000	71	71	asm/us/nonmatchings/src/seg2/ui_manager/findResult__12Unk_800B6950P12Unk_800B7570.s
 seg2	800DD8D8	handleAction__9UiManagerUl	800DDA80	handleAction__9UiManagerUl	changed	0.974	243	252	asm/us/nonmatchings/src/seg2/ui_manager/handleAction__12Unk_800B6950Ul.s
 seg2	800DDCA4	enterScreen__9UiManagerP9UiElement	800DDE70	enterScreen__9UiManagerP9UiElement	same	1.000	89	89	asm/us/nonmatchings/src/seg2/ui_manager/enterScreen__12Unk_800B6950P12Unk_800B7570.s
-seg2	800DDE08	placeAtPlayer	800DDFD4	placeAtPlayer	same	1.000	98	98	asm/us/nonmatchings/src/seg2/ui_manager/placeAtPlayer.s
+seg2	800DDE08	placeAtPlayer__9UiManagerP9UiElementP10GameObjectfff	800DDFD4	placeAtPlayer__9UiManagerP9UiElementP10GameObjectfff	same	1.000	98	98	asm/us/nonmatchings/src/seg2/ui_manager/placeAtPlayer__9UiManagerP9UiElementP10GameObjectfff.s
 seg2	800DDF90	showLevelSelect__9UiManager	800DE15C	showLevelSelect__9UiManager	same	1.000	283	283	asm/us/nonmatchings/src/seg2/ui_manager/showLevelSelect__12Unk_800B6950.s
 seg2	800DE3FC	setTrickScore__9UiManagerPCc	800DE5C8	setTrickScore__9UiManagerPCc	imm	1.000	39	39	asm/us/nonmatchings/src/seg2/ui_manager/setTrickScore__12Unk_800B6950PCc.s
 seg2	800DE498	setTrickPoints__9UiManagerPCc	800DE664	setTrickPoints__9UiManagerPCc	imm	1.000	23	23	asm/us/nonmatchings/src/seg2/ui_manager/setTrickPoints__12Unk_800B6950PCc.s
@@ -4759,7 +4759,7 @@ seg2	80113FE0	TextRenderer_Release	801141E0	TextRenderer_Release	same	1.000	130	
 seg2	801141E8	getGlyphIndex__12TextRendererSc	801143E8	getGlyphIndex__12TextRendererSc	same	1.000	46	46	asm/us/nonmatchings/src/seg2/text_renderer/getGlyphIndex__12Unk_801158A8Sc.s
 seg2	801142A0	drawShadowed__12TextRendererPCcPvfff	801144A0	drawShadowed__12TextRendererPCcPvfff	same	1.000	155	155	asm/us/nonmatchings/src/seg2/text_renderer/drawShadowed__12Unk_801158A8PCcPvfff.s
 seg2	8011450C	drawChar__12TextRendererUcPvsfffff	8011470C	drawChar__12TextRendererUcPvsfffff	same	1.000	250	250	asm/us/nonmatchings/src/seg2/text_renderer/drawChar__12Unk_801158A8UcPvsfffff.s
-seg2	801148F4	drawCharAtObject__12TextRendererUcPvsfl	80114AF4	drawCharAtObject__12TextRendererUcPvsfl	same	1.000	175	175	asm/us/nonmatchings/src/seg2/text_renderer/drawCharAtObject__12Unk_801158A8UcPvsfl.s
+seg2	801148F4	drawCharAtObject__12TextRendererUcP10GameObjectsfP5Mat3f	80114AF4	drawCharAtObject__12TextRendererUcP10GameObjectsfP5Mat3f	same	1.000	175	175	asm/us/nonmatchings/src/seg2/text_renderer/drawCharAtObject__12Unk_801158A8UcPvsfl.s
 seg2	80114BB0	drawFormatted__12TextRendererPCcPvfffl	80114DB0	drawFormatted__12TextRendererPCcPvfffl	same	1.000	422	422	asm/us/nonmatchings/src/seg2/text_renderer/drawFormatted__12Unk_801158A8PCcPvfffl.s
 seg2	80115248	countLines__12TextRendererPCc	80115448	countLines__12TextRendererPCc	same	1.000	28	28	asm/us/nonmatchings/src/seg2/text_renderer/countLines__12Unk_801158A8PCc.s
 seg2	801152B8	getFont__12TextRenderer	801154B8	getFont__12TextRenderer	same	1.000	3	3	asm/us/nonmatchings/src/seg2/text_renderer/getFont__12Unk_801158A8.s
@@ -4769,7 +4769,7 @@ seg2	8011549C	drawClipped__12TextRendererPCcPvffff	8011569C	drawClipped__12TextR
 seg2	801155A8	getGlyphBearing__12TextRendererSc	801157A8	getGlyphBearing__12TextRendererSc	same	1.000	33	33	asm/us/nonmatchings/src/seg2/text_renderer/getGlyphBearing__12Unk_801158A8Sc.s
 seg2	8011562C	getAdvance__12TextRendererSc	8011582C	getAdvance__12TextRendererSc	same	1.000	34	34	asm/us/nonmatchings/src/seg2/text_renderer/getAdvance__12Unk_801158A8Sc.s
 seg2	801156B4	draw__12TextRendererPCcPvfff	801158B4	draw__12TextRendererPCcPvfff	same	1.000	66	66	asm/us/nonmatchings/src/seg2/text_renderer/draw__12Unk_801158A8PCcPvfff.s
-seg2	801157BC	drawAtObject__12TextRendererPCcPvl	801159BC	drawAtObject__12TextRendererPCcPvl	same	1.000	48	48	asm/us/nonmatchings/src/seg2/text_renderer/drawAtObject__12Unk_801158A8PCcPvl.s
+seg2	801157BC	drawAtObject__12TextRendererPCcP10GameObjectP5Mat3f	801159BC	drawAtObject__12TextRendererPCcP10GameObjectP5Mat3f	same	1.000	48	48	asm/us/nonmatchings/src/seg2/text_renderer/drawAtObject__12Unk_801158A8PCcPvl.s
 seg2	8011587C	_._12TextRenderer	80115A7C	_._12TextRenderer	same	1.000	11	11	asm/us/nonmatchings/src/seg2/text_renderer/_._12TextRenderer.s
 seg2	801158A8	__12TextRenderer	80115AA8	__12TextRenderer	same	1.000	14	14	asm/us/nonmatchings/src/seg2/text_renderer/__12TextRenderer.s
 seg2	801158E0	draw__14BspWorldObject	80115AE0	draw__14BspWorldObject	same	1.000	17	17	asm/us/nonmatchings/src/seg2/bsp_world_object/draw__12Unk_800BC330.s
@@ -5732,7 +5732,7 @@ seg3	8013D1A4	drawCollected__14UiRoundResults	8013D3B4	drawCollected__14UiRoundR
 seg3	8013D368	drawHitTally__14UiRoundResults	8013D578	drawHitTally__14UiRoundResults	same	1.000	122	122	asm/us/nonmatchings/src/seg3/ui_round_results/drawHitTally__12Unk_8012C2B0.s
 seg3	8013D550	drawBossOutcome__14UiRoundResults	8013D760	drawBossOutcome__14UiRoundResults	same	1.000	379	379	asm/us/nonmatchings/src/seg3/ui_round_results/drawBossOutcome__12Unk_8012C2B0.s
 seg3	8013DB3C	drawMedalResult__14UiRoundResults	8013DD4C	drawMedalResult__14UiRoundResults	same	1.000	300	300	asm/us/nonmatchings/src/seg3/ui_round_results/drawMedalResult__12Unk_8012C2B0.s
-seg3	8013DFEC	drawLevelResults__14UiRoundResults	8013E1FC	drawLevelResults__14UiRoundResults	same	1.000	171	171	asm/us/nonmatchings/src/seg3/ui_round_results/drawLevelResults__12Unk_8012C2B0.s
+seg3	8013DFEC	drawLevelResults__14UiRoundResultsl	8013E1FC	drawLevelResults__14UiRoundResultsl	same	1.000	171	171	asm/us/nonmatchings/src/seg3/ui_round_results/drawLevelResults__12Unk_8012C2B0.s
 seg3	8013E298	render__14UiRoundResults	8013E4A8	render__14UiRoundResults	same	1.000	120	120	asm/us/nonmatchings/src/seg3/ui_round_results/render__12Unk_8012C2B0.s
 seg3	8013E478	tickStepTimer__14UiRoundResultsl	8013E688	tickStepTimer__14UiRoundResultsl	same	1.000	78	78	asm/us/nonmatchings/src/seg3/ui_round_results/tickStepTimer__12Unk_8012C2B0l.s
 seg3	8013E5B0	runStep__14UiRoundResultsl	8013E7C0	runStep__14UiRoundResultsl	same	1.000	139	139	asm/us/nonmatchings/src/seg3/ui_round_results/runStep__12Unk_8012C2B0l.s

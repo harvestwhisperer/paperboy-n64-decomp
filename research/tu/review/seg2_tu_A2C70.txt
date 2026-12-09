@@ -14,7 +14,7 @@ no | drawPowerUp__8RoundHudP15ObjectNameTable | 800DB87C | 0x450 | - | draw__8Ro
 no | drawBonusIcons__8RoundHudP15ObjectNameTableP9UiManager | 800DBCCC | 0x150 | - | draw__8RoundHud | - | - | object_name_table level_table game_object | 10: LIAL || LIAN || LIBR || LIDY || LIFL || LIFI | -; shared 2 | - | -
 no | setBar__8RoundHudScScPCc | 800DBE1C | 0x1B4 | - | drawScore__8RoundHudP12TextRendererP15ObjectNameTable drawCountdown__8RoundHudP12TextRendererP15ObjectNameTableP9UiManager | game_sub_context:2 | - | object_name_table | 0 | -; shared 1 | - | -
 ro-no ro:shared D_800B61AC da:ok | flashHighlight__8RoundHud | 800DBFD0 | 0xC | - | - | level_table:1 house_events:2 | - | - | 0 | - | - | -
-no | resetBar | 800DBFDC | 0x48 | - | - | - | - | object_name_table | 0 | -; shared 1 | - | -
+no | resetBar__8RoundHudPCc | 800DBFDC | 0x48 | - | - | - | - | object_name_table | 0 | -; shared 1 | - | -
 no | drawCountdown__8RoundHudP12TextRendererP15ObjectNameTableP9UiManager | 800DC024 | 0x13C | - | draw__8RoundHud | - | setBar__8RoundHudScScPCc | text_renderer | 11: READY || SET || GO | - | - | -
 ro-no ro:shared D_800B61A4 da:ok | func_800DC160 | 800DC160 | 0x8 | - | draw__8RoundHud | - | - | - | 0 | - | - | -
 no | formatTally__8RoundHudUcPc | 800DC168 | 0x84 | - | - | - | - | - | 0 | - | - | -
@@ -43,7 +43,7 @@ no | update__9UiManagerl | 800DD6BC | 0x100 | - | - | tbl:_vt.9UiManager | updat
 no | findResult__9UiManagerP9UiElement | 800DD7BC | 0x11C | - | handleAction__9UiManagerUl | - | - | - | 0 | gFrontEndActions gLevelActions gCinemaActions gPreGameActions gPaperActions gPakCheckActions | - | -
 no | handleAction__9UiManagerUl | 800DD8D8 | 0x3CC | - | - | game_session_frame:1 menu_input:1 menu_text_scroller:1 menu_name_entry:1 | showScreen__9UiManagerPCc findResult__9UiManagerP9UiElement enterScreen__9UiManagerP9UiElement hideChain__9UiManagerP9UiElement | input_router ui_commands ui_element game_object | 1 | -; shared 2 | - | -
 no | enterScreen__9UiManagerP9UiElement | 800DDCA4 | 0x164 | - | handleAction__9UiManagerUl enterScreenByName__9UiManagerPCc | ui_commands:1 | hideChain__9UiManagerP9UiElement showChain__9UiManagerP9UiElement | ui_scroll_list ui_element game_object menu_name_entry | 1 | - | - | -
-no | placeAtPlayer | 800DDE08 | 0x188 | - | - | - | - | libc track_obj | 1 | - | - | -
+no | placeAtPlayer__9UiManagerP9UiElementP10GameObjectfff | 800DDE08 | 0x188 | - | - | - | - | libc track_obj | 1 | - | - | -
 no | showLevelSelect__9UiManager | 800DDF90 | 0x46C | - | - | ui_round_results:2 game_session_frame:1 | showScreen__9UiManagerPCc hideChain__9UiManagerP9UiElement | game_sub_context object_name_table level_table input_router ui_element game_object name_utils | 1 | -; shared 6 | - | -
 no | setTrickScore__9UiManagerPCc | 800DE3FC | 0x9C | - | - | scripted_object:1 player:2 | offsetScoreText__8RoundHud | libc | 0 | -; shared 2 | - | -
 no | setTrickPoints__9UiManagerPCc | 800DE498 | 0x5C | - | - | scripted_object:1 player:2 | offsetSubText__8RoundHud | libc | 0 | -; shared 1 | - | -

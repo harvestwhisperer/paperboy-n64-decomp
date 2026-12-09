@@ -1540,7 +1540,7 @@ void UiManager::placeAtPlayer(UiElement* e, GameObject* anchor, f32 x, f32 y, f3
     e->obj->obj->entity->setRotation(&rot);
 }
 #else
-INCLUDE_ASM("src/seg2/ui_manager", placeAtPlayer);
+INCLUDE_ASM("src/seg2/ui_manager", placeAtPlayer__9UiManagerP9UiElementP10GameObjectfff);
 #endif
 
 #ifdef NON_MATCHING

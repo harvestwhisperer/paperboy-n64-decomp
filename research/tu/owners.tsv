@@ -1488,7 +1488,7 @@ us_vram	name	section	tu	basis	referenced_by
 800B5914	D_800B5914	rodata	src/seg2/player_input	ref	src/seg2/player_input
 800B5918	_vt.11PlayerInput	rodata	src/seg2/player_input	slots	src/seg2/game_session
 800B5960	D_800B5960	rodata	src/seg2/ui_background_item	edge	
-800B5968	D_800B5968	rodata	src/seg2/ui_background_item	ref	src/seg2/ui_background_item
+800B5968	_vt.12Unk_800B5968	rodata	src/seg2/ui_background_item	ref	src/seg2/ui_background_item
 800B5BD0	D_800B5BD0	rodata	src/seg2/ui_command_item	edge	
 800B5BD8	D_800B5BD8	rodata	src/seg2/ui_command_item	ref	src/seg2/ui_command_item
 800B5BDC	D_800B5BDC	rodata	src/seg2/ui_command_item	ref	src/seg2/ui_command_item

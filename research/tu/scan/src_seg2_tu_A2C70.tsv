@@ -9,7 +9,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800DBCCC	drawBonusIcons__8RoundHudP15ObjectNameTableP9UiManager	336	0	0	shared D_800B61AC	ok	10	0		no
 800DBE1C	setBar__8RoundHudScScPCc	436	0	0	shared D_800B61AC	ok	0	0		no
 800DBFD0	flashHighlight__8RoundHud	12	1	1	shared D_800B61AC	ok	0	0		ro-no
-800DBFDC	resetBar	72	0	0	shared D_800B61AC	ok	0	0		no
+800DBFDC	resetBar__8RoundHudPCc	72	0	0	shared D_800B61AC	ok	0	0		no
 800DC024	drawCountdown__8RoundHudP12TextRendererP15ObjectNameTableP9UiManager	316	0	0	shared D_800B61AC	ok	11	0		no
 800DC160	func_800DC160	8	1	1	shared D_800B61A4	ok	0	0		ro-no
 800DC168	formatTally__8RoundHudUcPc	132	0	0	shared D_800B61A4	ok	0	0		no
@@ -38,7 +38,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800DD7BC	findResult__9UiManagerP9UiElement	284	0	0	shared D_800B68D0	order	0	6		no
 800DD8D8	handleAction__9UiManagerUl	972	0	1	shared D_800B68D0	shared gFrontEndActions	1	0		no
 800DDCA4	enterScreen__9UiManagerP9UiElement	356	0	1	shared D_800B68D0	shared gFrontEndActions	1	0		no
-800DDE08	placeAtPlayer	392	0	0	shared D_800B68D0	shared gFrontEndActions	1	0		no
+800DDE08	placeAtPlayer__9UiManagerP9UiElementP10GameObjectfff	392	0	0	shared D_800B68D0	shared gFrontEndActions	1	0		no
 800DDF90	showLevelSelect__9UiManager	1132	1	0	shared D_800B68D0	shared gFrontEndActions	1	0		no
 800DE3FC	setTrickScore__9UiManagerPCc	156	0	0	shared D_800B6590	shared gFrontEndActions	0	0		no
 800DE498	setTrickPoints__9UiManagerPCc	92	0	0	shared D_800B6590	shared gFrontEndActions	0	0		no

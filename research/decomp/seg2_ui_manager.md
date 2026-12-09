@@ -47,7 +47,7 @@
 | `drawBonusIcons__8RoundHudP15ObjectNameTableP9UiManager` | the level's hazard icon ("LIAL".."MBOX") | NON_MATCHING tier 1 |
 | `setBar__8RoundHudScScPCc` | fill a bar texture's palette (green/yellow/red) | NON_MATCHING tier 3 |
 | `flashHighlight__8RoundHud` | `unk0 = 15` | matching |
-| `resetBar` | a `RoundHud` method (asm label): the bar element's material set `getMaterial(0)` | matching |
+| `resetBar__8RoundHudPCc` | a `RoundHud` method (asm label): the bar element's material set `getMaterial(0)` | matching |
 | `drawCountdown__8RoundHudP12TextRendererP15ObjectNameTableP9UiManager` | "READY/SET/GO" | NON_MATCHING tier 3 |
 | `func_800DC160`, `func_800DC1EC`, `release__8RoundHud` | empty | matching |
 | `formatTally__8RoundHudUcPc` | tally marks ('+' ones, '*' tens) | matching |
@@ -69,7 +69,7 @@
 | `findResult__9UiManagerP9UiElement` | element → result code | matching |
 | `handleAction__9UiManagerUl` | pad action dispatch | NON_MATCHING tier 3 |
 | `enterScreen__9UiManagerP9UiElement` | go to a screen, remembering the way back | matching |
-| `placeAtPlayer` | place an element in another object's frame (UiManager method, asm label; no callers) | NON_MATCHING tier 3 |
+| `placeAtPlayer__9UiManagerP9UiElementP10GameObjectfff` | place an element in another object's frame (UiManager method, asm label; no callers) | NON_MATCHING tier 3 |
 | `showLevelSelect__9UiManager` | back to level select, focusing the next level | NON_MATCHING tier 3 |
 | `setTrickScore__9UiManagerPCc` | trick score text, 3/2/1 s by difficulty | matching |
 | `setTrickPoints__9UiManagerPCc`, `setTrickName__9UiManagerPCc`, `isLevelPlayable__9UiManagerUc`, `returnToLevelSelect__9UiManager`, `startObjects__9UiManager`, `getHouseCount__9UiManagerPCc`..`showScreenById__9UiManagerl`, `destroyElements__9UiManager`..`destroyElement__9UiManagerP10GameObject` | | matching |
@@ -89,7 +89,7 @@
   header and the order of the inline tail (the accessors).
 
 ## Reported to the coordinator
-- Pass 8: renames `resetBar -> resetBar__8RoundHudPCc`, `placeAtPlayer ->
+- Pass 8: renames `resetBar__8RoundHudPCc -> resetBar__8RoundHudPCc`, `placeAtPlayer__9UiManagerP9UiElementP10GameObjectfff ->
   placeAtPlayer__9UiManagerP9UiElementP10GameObjectfff` (tentative; asm labels until then).
   `RouteMap` 0x64 is an s32 (mini map shown) and 0x648/0x64C f32s (pad words now).
   `drawTime`'s `Unk_800C3A18` is `RoundClock`.

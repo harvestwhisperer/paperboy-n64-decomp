@@ -8,7 +8,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8013D368	drawHitTally__14UiRoundResults	488	0	0	shared D_8012BC2C	order	12	0		no
 8013D550	drawBossOutcome__14UiRoundResults	1516	1	1	shared D_8012BC2C	order	59	0		ro-no
 8013DB3C	drawMedalResult__14UiRoundResults	1200	0	0	shared D_8012BC2C	order	29	0		no
-8013DFEC	drawLevelResults__14UiRoundResults	684	0	0	shared D_8012BD04	order	14	0		no
+8013DFEC	drawLevelResults__14UiRoundResultsl	684	0	0	shared D_8012BD04	order	14	0		no
 8013E298	render__14UiRoundResults	480	0	0	shared D_8012BD04	order	6	1		no
 8013E478	tickStepTimer__14UiRoundResultsl	312	0	0	shared D_8012BD04	shared gResultsStep	0	1		no
 8013E5B0	runStep__14UiRoundResultsl	556	1	1	shared D_8012BD04	shared gResultsStep	0	1		ro-no

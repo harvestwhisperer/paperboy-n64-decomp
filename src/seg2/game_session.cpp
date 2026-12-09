@@ -179,7 +179,7 @@ void GameSession::create(const char* name, s32 arg) {  // differs: register allo
         unk6C = new DemoRecording;
         unk6C->clearFinished();
         char demo[0x20] = "demos\\";
-        strcat(demo, (char*)sub->pad16C);
+        strcat(demo, sub->unk16C);
         Dmb_Read(demo);
         sub->unkE4 = unk6C->unk28;
         srand(unk6C->unk2C);

@@ -14,20 +14,10 @@ void Unk_800B5968::focusOut() {
 void Unk_800B5968::focusIn() {
 }
 
-INCLUDE_RODATA("src/seg2/ui_background_item", D_800B5968);
-
-// The compiler's name for the vtable, until the atlas gives it.
-asm(".globl _vt.12Unk_800B5968\n.set _vt.12Unk_800B5968, D_800B5968\n");
-
-#ifdef NON_MATCHING
-// differs: nothing but its name: the atlas row is func_800D71F0 until renamed _._12Unk_800B5968
-asm(".globl func_800D71F0\n.set func_800D71F0, _._12Unk_800B5968\n");
+INCLUDE_RODATA("src/seg2/ui_background_item", _vt.12Unk_800B5968);
 
 Unk_800B5968::~Unk_800B5968() {
 }
-#else
-INCLUDE_ASM("src/seg2/ui_background_item", func_800D71F0);
-#endif
 
 Unk_800B5968::Unk_800B5968() {
 }

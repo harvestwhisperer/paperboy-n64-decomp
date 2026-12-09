@@ -67,7 +67,7 @@ Rejected:
   method) initialises.
 
 ## src/seg2/ui_background_item
-Purpose: one class with vtable D_800B5968 (76 slots). It is derived from ui_element's base
+Purpose: one class with vtable _vt.12Unk_800B5968 (76 slots). It is derived from ui_element's base
 (menu/UI element hierarchy, see ui_element). Only 0x800D7214 is outside the vtable.
 No cut. Rejected: 0x800D71F0 is a vtable method like its neighbours.
 
@@ -319,7 +319,7 @@ src/seg2/input_handler	small vtable class (D_800B55D8) with field-array setters 
 src/seg2/camera_input	one class, vtable _vt.11CameraInput (uses input_handler)
 src/seg2/input_router	singleton manager gInputRouter of 4 slots with per-slot flag records
 src/seg2/menu_input	two classes: state updater (vtable _vt.9MenuInput) | 2x18-entry tracker (vtable _vt.11PlayerInput); cut at 0x800D6150
-src/seg2/ui_background_item	UI element class, vtable D_800B5968 (derived from ui_element)
+src/seg2/ui_background_item	UI element class, vtable _vt.12Unk_800B5968 (derived from ui_element)
 src/seg2/ui_command_item	UI name-display element class ("Name: "), vtable _vt.13UiCommandItem
 src/seg2/ui_commands	script/event-command dispatcher: singleton gUiCommandRegistry, 4-char command handlers table gUiCommandHandlers
 src/seg2/headline_list	headline entry class with 0x14-byte record vector (used by headline_db)

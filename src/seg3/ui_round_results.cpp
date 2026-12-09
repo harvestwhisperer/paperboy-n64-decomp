@@ -846,7 +846,7 @@ void UiRoundResults::drawLevelResults(s32 kind) {
     }
 }
 #else
-INCLUDE_ASM("src/seg3/ui_round_results", drawLevelResults__14UiRoundResults);
+INCLUDE_ASM("src/seg3/ui_round_results", drawLevelResults__14UiRoundResultsl);
 #endif
 
 #ifdef NON_MATCHING

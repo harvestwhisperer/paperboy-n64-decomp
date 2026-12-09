@@ -1,20 +1,20 @@
 #ifndef UNK_800B5968_H
 #define UNK_800B5968_H
 
-// The vtable stays asm (INCLUDE_RODATA D_800B5968 in ui_background_item): this keeps the compiler
+// The vtable stays asm (INCLUDE_RODATA _vt.12Unk_800B5968 in ui_background_item): this keeps the compiler
 // from emitting it, so every body is ordinary, in ROM order.
 #pragma interface
 
 #include "common.h"
 #include "types/ui_element.h"
 
-// ui_background_item's UI element (vtable D_800B5968, constructor func_800D7214, made by ui_manager's
+// ui_background_item's UI element (vtable _vt.12Unk_800B5968, constructor __12Unk_800B5968, made by ui_manager's
 // func_800DF504): a screen's backdrop model. Drawing it sets the clear colour from its properties
 // (type 7, ObjectRecord_Props7::color2); it takes no focus and ignores the pad (empty actions,
 // the presses return 1).
 class Unk_800B5968 : public UiElement {
   public:
-    Unk_800B5968() asm("func_800D7214");
+    Unk_800B5968();
     virtual ~Unk_800B5968();
     void release() asm("func_800D7248");
     void advance(s32 steps) asm("func_800D7264");

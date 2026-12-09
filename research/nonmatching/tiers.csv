@@ -337,7 +337,7 @@ getGlyphIndex__12TextRendererSc,src/seg2/text_renderer,3,unverified draft (0xCC 
 getWidth__12TextRendererPCc,src/seg2/text_renderer,3,unverified draft (0x154 vs 0x130); its 10.0 is in the TU's literal stub
 drawClipped__12TextRendererPCcPvffff,src/seg2/text_renderer,1,this and dev in swapped saved registers
 draw__12TextRendererPCcPvfff,src/seg2/text_renderer,3,unverified draft (0x11C vs 0x108)
-drawAtObject__12TextRendererPCcPvl,src/seg2/text_renderer,2,register allocation and the loop's length copy (0xBC vs 0xC0)
+drawAtObject__12TextRendererPCcP10GameObjectP5Mat3f,src/seg2/text_renderer,2,register allocation and the loop's length copy (0xBC vs 0xC0)
 getAdvance__12TextRendererSc,src/seg2/text_renderer,2,branch layout of the three tables; its 10.0 is the stub D_800BC324
 begin__12WanderMotion,src/seg2/wander_motion,3,unverified draft (0x1E0 vs 0x1F0)
 findElements__8RoundHud,src/seg2/ui_manager,1,"matches; its names are the literals at the head of .rodata (a header inline's), which asm keeps there"
@@ -430,7 +430,6 @@ Ldb_SkipRecords,src/seg2/ldb_reader,2,"token tests laid out differently, 3 instr
 Edb_Read,src/seg2/edb_reader,3,"logic complete; 11 instructions short, section and case layout, registers"
 Ocb_Read,src/seg2/ocb_reader,3,"logic complete; 9 instructions short, case layout and registers"
 render__13UiCommandItem,src/seg2/ui_command_item,1,this and the text drawer swap saved registers; float constants swap registers; colour stored after the argument setup
-func_800D71F0,src/seg2/ui_background_item,1,matches; parked until the atlas names it _._12Unk_800B5968 (a destructor takes no asm label)
 buildSaveImage__11PakSaveMenu,src/seg2/pak_save_menu,3,"draft: settings' word fields loaded narrowed, the route/bonus offsets and loop registers differ; ""SGB4"" not emitted"
 applySaveImage__11PakSaveMenu,src/seg2/pak_save_menu,3,draft: frame and loop registers unverified
 func_800E69BC,src/seg2/pak_save_menu,1,compiler-made local copy of _._12GameSaveFile; emitted under the compiler's name
@@ -475,7 +474,7 @@ drawCollected__14UiRoundResults,src/seg3/ui_round_results,3,"draft: the name swi
 drawHitTally__14UiRoundResults,src/seg3/ui_round_results,3,"draft: the name switch and the second line differ (0x1AC vs 0x1E8)"
 drawBossOutcome__14UiRoundResults,src/seg3/ui_round_results,3,"draft: the ends of the arms share one call in the ROM; register allocation (0x5E4 vs 0x5EC)"
 drawMedalResult__14UiRoundResults,src/seg3/ui_round_results,3,"draft: 0x4A8 vs 0x4B0, registers differ throughout"
-drawLevelResults__14UiRoundResults,src/seg3/ui_round_results,2,"the medal switch and the kind switch lay out differently"
+drawLevelResults__14UiRoundResultsl,src/seg3/ui_round_results,2,"the medal switch and the kind switch lay out differently"
 render__14UiRoundResults,src/seg3/ui_round_results,3,"draft: the ROM inlines drawStep here (0x174 vs 0x1E0)"
 advance__14UiRoundResultsl,src/seg3/ui_round_results,3,"draft: the ROM inlines animateMedal (0xFC vs 0x17C)"
 animateMedal__14UiRoundResultsl,src/seg3/ui_round_results,1,"matches; ""SBBE""/""SBSR""/""SBGD"" are drawLevelResults's literals (parked)"
@@ -496,5 +495,5 @@ buildElements__9UiManagerP12ObjectRecordl,src/seg2/ui_manager,3,"draft: the fact
 updateResult__9UiManager,src/seg2/ui_manager,3,"draft: the attract tests are laid out differently"
 updateIntro__9UiManagerUl,src/seg2/ui_manager,3,"draft: register allocation throughout"
 handleAction__9UiManagerUl,src/seg2/ui_manager,3,"draft: the focus moves are shared in the ROM"
-placeAtPlayer,src/seg2/ui_manager,3,"draft: the matrix product is scheduled differently (0x19C vs 0x188)"
+placeAtPlayer__9UiManagerP9UiElementP10GameObjectfff,src/seg2/ui_manager,3,"draft: the matrix product is scheduled differently (0x19C vs 0x188)"
 showLevelSelect__9UiManager,src/seg2/ui_manager,3,"draft: the ROM inlines more of the level tests (0x33C vs 0x46C)"

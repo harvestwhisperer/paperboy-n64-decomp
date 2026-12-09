@@ -10340,3 +10340,11 @@ date,old,new,reason
 2026-12-09,func_800E334C,markDeliveries__8RouteMap,"unk480 per house: 1 hit, 2 missed, 0 delivered (pass 8 L)"
 2026-12-09,Ldb_ReadItems,Ldb_ReadValues,fills ObjectRecord::values (pass 8 L)
 2026-12-09,func_800BD7E0,runFrame__11GameSession,the session loop: GameSession's runFrame slot (pass 8 L)
+2026-12-09,D_800B5968,_vt.12Unk_800B5968,the compiler names the vtable of Unk_800B5968 (pass 8 U)
+2026-12-09,func_800D71F0,_._12Unk_800B5968,Unk_800B5968 destructor (pass 8 U)
+2026-12-09,func_800D7214,__12Unk_800B5968,Unk_800B5968 constructor (pass 8 U)
+2026-12-09,drawCharAtObject__12TextRendererUcPvsfl,drawCharAtObject__12TextRendererUcP10GameObjectsfP5Mat3f,arguments are a GameObject* and a Mat3f* (pass 8 U)
+2026-12-09,drawAtObject__12TextRendererPCcPvl,drawAtObject__12TextRendererPCcP10GameObjectP5Mat3f,arguments are a GameObject* and a Mat3f* (pass 8 U)
+2026-12-09,drawLevelResults__14UiRoundResults,drawLevelResults__14UiRoundResultsl,takes the level kind in a1 (pass 8 U)
+2026-12-09,resetBar,resetBar__8RoundHudPCc,a RoundHud method; this unused in a0 (pass 8 U)
+2026-12-09,placeAtPlayer,placeAtPlayer__9UiManagerP9UiElementP10GameObjectfff,a UiManager method; this unused in a0 (pass 8 U)

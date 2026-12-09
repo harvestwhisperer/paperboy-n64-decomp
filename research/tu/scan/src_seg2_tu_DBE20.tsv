@@ -4,7 +4,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 801141E8	getGlyphIndex__12TextRendererSc	184	0	0	align	ok	0	3		no
 801142A0	drawShadowed__12TextRendererPCcPvfff	620	1	1	align	shared gMainFontGlyphs	3	0		ro-no
 8011450C	drawChar__12TextRendererUcPvsfffff	1000	0	0	ok	shared gMainFontGlyphs	2	0		no
-801148F4	drawCharAtObject__12TextRendererUcPvsfl	700	0	0	align	shared gMainFontGlyphs	4	0		no
+801148F4	drawCharAtObject__12TextRendererUcP10GameObjectsfP5Mat3f	700	0	0	align	shared gMainFontGlyphs	4	0		no
 80114BB0	drawFormatted__12TextRendererPCcPvfffl	1688	1	1	align	shared gMainFontGlyphs	24	0		ro-no
 80115248	countLines__12TextRendererPCc	112	0	0	ok	shared gMainFontGlyphs	0	0		no
 801152B8	getFont__12TextRenderer	12	0	0	ok	shared gMainFontGlyphs	0	0		no
@@ -14,6 +14,6 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 801155A8	getGlyphBearing__12TextRendererSc	132	0	0	align	shared gMainFontGlyphs	0	0		no
 8011562C	getAdvance__12TextRendererSc	136	0	0	align	shared gMainFontGlyphs	1	3		no
 801156B4	draw__12TextRendererPCcPvfff	264	0	0	-	-	0	0		no
-801157BC	drawAtObject__12TextRendererPCcPvl	192	0	0	-	-	0	0		no
+801157BC	drawAtObject__12TextRendererPCcP10GameObjectP5Mat3f	192	0	0	-	-	0	0		no
 8011587C	_._12TextRenderer	44	0	0	-	-	0	0		no
 801158A8	__12TextRenderer		0	0	-	-	0	0		no

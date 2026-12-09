@@ -1057,7 +1057,7 @@ void TextRenderer::drawAtObject(const char* str, GameObject* owner, Mat3f* rot) 
     }
 }
 #else
-INCLUDE_ASM("src/seg2/text_renderer", drawAtObject__12TextRendererPCcPvl);
+INCLUDE_ASM("src/seg2/text_renderer", drawAtObject__12TextRendererPCcP10GameObjectP5Mat3f);
 #endif
 
 TextRenderer::~TextRenderer() {

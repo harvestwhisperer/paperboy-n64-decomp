@@ -47,7 +47,7 @@ class TextRenderer {
     s8 getGlyphIndex(s8 ch);                     // the glyph's index
     void drawShadowed(const char* str, void* dev, f32 x, f32 y, f32 size);
     void drawChar(u8 ch, void* dev, s16 i, f32 width, f32 x, f32 y, f32 offset, f32 extra);
-    void drawCharAtObject(u8 ch, GameObject* owner, s16 i, f32 len, Mat3f* rot) asm("drawCharAtObject__12TextRendererUcPvsfl");
+    void drawCharAtObject(u8 ch, GameObject* owner, s16 i, f32 len, Mat3f* rot);
     void drawFormatted(const char* str, void* dev, f32 x, f32 y, f32 size, s32 a6);
     s32 countLines(const char* str);          // number of lines
     s32 getFont();
@@ -57,7 +57,7 @@ class TextRenderer {
     f32 getGlyphBearing(s8 ch);
     f32 getAdvance(s8 ch);                    // the advance of a glyph
     void draw(const char* str, void* dev, f32 x, f32 y, f32 extra);
-    void drawAtObject(const char* str, GameObject* owner, Mat3f* rot) asm("drawAtObject__12TextRendererPCcPvl");
+    void drawAtObject(const char* str, GameObject* owner, Mat3f* rot);
     ~TextRenderer();
     TextRenderer();
 };

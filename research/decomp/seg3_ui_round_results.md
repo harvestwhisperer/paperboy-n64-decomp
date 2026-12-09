@@ -36,7 +36,7 @@
 | `drawHitTally__14UiRoundResults` | animals/zombies/aliens hit (levels 17/22/26) | NON_MATCHING tier 3 |
 | `drawBossOutcome__14UiRoundResults` | boss levels 11/18/27 won (pulsing lines) or lost | NON_MATCHING tier 3 |
 | `drawMedalResult__14UiRoundResults` | medal texts, "+%d" for a better medal, what was had already | NON_MATCHING tier 3 |
-| `drawLevelResults__14UiRoundResults` | a non-route level's results by kind (1 points, 2 collected, 3 time, 4 hits, 7 boss), medal model, "BONUS"/"FINAL"; takes the kind (`a1`) | NON_MATCHING tier 2 |
+| `drawLevelResults__14UiRoundResultsl` | a non-route level's results by kind (1 points, 2 collected, 3 time, 4 hits, 7 boss), medal model, "BONUS"/"FINAL"; takes the kind (`a1`) | NON_MATCHING tier 2 |
 | `render__14UiRoundResults` | slot 27: route levels' map and steps (drawStep inlined), others' results, "A:GO" | NON_MATCHING tier 3 |
 | `tickStepTimer__14UiRoundResultsl` | step timer (5 s), sound 0x104 | NON_MATCHING tier 1 |
 | `runStep__14UiRoundResultsl` | runs the step | NON_MATCHING tier 1 |
@@ -66,7 +66,7 @@
 - `animateMedal` is emitted after the vtable and inlined into `advance`: an inline member.
 
 ## Reported to the coordinator
-- Pass 8: `drawLevelResults__14UiRoundResults -> drawLevelResults__14UiRoundResultsl` (it takes the level kind;
+- Pass 8: `drawLevelResults__14UiRoundResultsl -> drawLevelResults__14UiRoundResultsl` (it takes the level kind;
   asm label until renamed). `RouteMap` 0x648/0x64C are f32 (map screen offsets, read through a
   helper); `GameSubContext::unk188` is an f32 angle (read through a cast).
 - Renames: `_vt.14UiRoundResults -> _vt.14UiRoundResults`, `_._14UiRoundResults -> _._14UiRoundResults`,
