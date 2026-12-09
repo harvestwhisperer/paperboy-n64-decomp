@@ -96,6 +96,7 @@ class Bmp:
     palette: list  # [(r, g, b)]
     rows: list  # [bytes]: one palette index per pixel, file order
     depth_byte: int = 0
+    colors: int = 0  # palette entries in the file
     blocks: int = 0  # data blocks
     packed: int = 0  # LZSS blocks among them
 
@@ -155,7 +156,7 @@ def read_bmp(data: bytes) -> Bmp:
         if bpp == 4:
             r = bytes(v for b in r for v in (b >> 4, b & 0xF))[:w]
         rows.append(bytes(r))
-    return Bmp(w, h, bpp, pal, rows, data[0], blocks, packed)
+    return Bmp(w, h, bpp, pal, rows, data[0], npal, blocks, packed)
 
 
 @lru_cache(maxsize=512)
