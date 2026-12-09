@@ -380,7 +380,7 @@ Open from phase 6:
     `D_8006F5F8` (boot stack end) as `D_8006D5F8 + 0x2000` in `boot/entry.s`
   - [ ] Vtable homes: `_vt.12Unk_800031C0` moves to `tu_38BD0` (its key function), then
     `tu_39890`'s `vfunc1` and `.data`; `tu_318E0`'s pal 1.0f literal between its vtables
-  - [ ] Cleanups: `tu_48AD0`'s `func_pal_80048A54`/`A5C` are pal linker junk (a `pad/` piece);
+  - [ ] Cleanups: ~~`tu_48AD0`'s `func_pal_80048A54`/`A5C` are pal linker junk~~ (pass 8: in `pad/main_80048A24`);
     the umbrella headers `tu_7FE0.h`/`tu_4BF70.h`/`tu_18120.h` (their includers move to the cut
     TUs' headers); S3's inline setters `func_800C867C`…`func_800C87AC` (mangled names in notes)
   - [ ] Tools: `tu_owner.py --apply` re-owns unrelated rows; `obj_fit --apply` adds no pad after a

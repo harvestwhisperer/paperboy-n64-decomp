@@ -149,7 +149,3 @@ s32 LevelState::loadsLevelData() {
 s32 LevelState::usesSeg3() {
     return 0;
 }
-
-#if defined(VERSION_PAL)
-INCLUDE_ASM("src/seg2/level_state", func_pal_800C1794);
-#endif

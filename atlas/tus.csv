@@ -225,8 +225,8 @@ pad/main_80046AD8,pad,476D8-476E0,47708-47710,split,linker padding: junk bytes
 src/main/lzss,game,476E0-477BC,47710-477EC,split,pad
 pad/main_80046BBC,pad,477BC-477C0,477EC-477F0,split,linker padding: junk bytes
 src/main/n64_controller_system,game,477C0-48AD0,477F0-48B00,split,pad
-src/main/controller_device,game,48AD0-49624,48B00-49664,split,junk
-pad/main_80048A24,pad,49624-49630,49664-49670,split,linker padding: junk bytes
+src/main/controller_device,game,48AD0-49624,48B00-49654,split,junk
+pad/main_80048A24,pad,49624-49630,49654-49670,split,linker padding: junk bytes (pal: also a copy of mapPakResult__16ControllerDevicel's tail and a lui)
 src/main/rom_file,game,49630-49A80,49670-49AC0,split,pad
 src/main/pak_save_file,game,49A80-49D50,49AC0-49D90,split,junk
 src/main/pak_manager,game,49D50-49FFC,49D90-4A03C,split,junk
@@ -444,8 +444,8 @@ pad/seg2_800C01EC,pad,885CC-885D0,886FC-88700,split,linker padding: junk bytes
 src/seg2/game_state,game,885D0-88A74,88700-88BA4,split,pad
 pad/seg2_800C0694,pad,88A74-88A80,88BA4-88BB0,split,linker padding: junk bytes
 src/seg2/cinema_state,game,88A80-89500,88BB0-89630,split,pad
-src/seg2/level_state,game,89500-89A44,89630-89B7C,split,junk
-pad/seg2_800C1664,pad,89A44-89A50,89B7C-89B80,split,linker padding: junk bytes
+src/seg2/level_state,game,89500-89A44,89630-89B74,split,junk
+pad/seg2_800C1664,pad,89A44-89A50,89B74-89B80,split,linker padding: junk bytes (pal: also a stale `return 1`)
 src/seg2/pregame_state,game,89A50-89D74,89B80-89EA4,split,pad
 pad/seg2_800C1994,pad,89D74-89D80,89EA4-89EB0,split,linker padding: junk bytes
 src/seg2/front_end_state,game,89D80-8A294,89EB0-8A3C4,split,pad

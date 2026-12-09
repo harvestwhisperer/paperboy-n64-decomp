@@ -366,9 +366,3 @@ s32 ControllerDevice::getAxisCount() {
 s32 ControllerDevice::getButtonCount() {
     return 0x10;
 }
-
-#if defined(VERSION_PAL)
-INCLUDE_ASM("src/main/controller_device", func_pal_80048A54);
-
-INCLUDE_ASM("src/main/controller_device", func_pal_80048A5C);
-#endif

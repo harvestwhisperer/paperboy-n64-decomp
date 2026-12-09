@@ -14,8 +14,8 @@
 - Types: `ControllerDevice` (`include/types/input/input_device.h`): the previous pad state at
   0x9C is one `OSContPad prev` (was four fields): `vfunc6` copies it as a 6-byte struct
   (`lwl/lwr` + `lh`).
-- Versions: pal has 0x10 more bytes at the end, kept as the stubs `func_pal_80048A54` /
-  `func_pal_80048A5C`: copies of `mapPakResult__16ControllerDevicel`'s tail and of a `lui` (linker junk, not code).
+- Versions: pal has 0x10 more junk bytes after the text (copies of `mapPakResult__16ControllerDevicel`'s
+  tail and of a `lui`): `pad/main_80048A24` starts 0x10 earlier in pal.
 - Source: paperboy-n64 `src/48AD0.cpp`; its parked `init` matches here, and its drafts of
   `sendStickChanges__16ControllerDevice` and `vfunc6` match with the stick scaling as a `static inline` helper
   (`stickValue`, the body of `scaleStick__16ControllerDeviceSc`).
@@ -45,5 +45,4 @@
   slot names; no names with evidence yet.
 
 ## Reported to the coordinator (pass 3)
-- `func_pal_80048A54`/`func_pal_80048A5C` are linker junk, not functions: cut them as a pal-only
-  `pad/` textbin after `controller_device` and delete the two rows (needs config/tus edits outside M1's list).
+- Done (pass 8 merge): the pal junk is part of `pad/main_80048A24`.

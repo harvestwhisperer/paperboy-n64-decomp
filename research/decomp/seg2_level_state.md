@@ -4,7 +4,7 @@
 - Purpose: the level being played: "MT.LDB"/".LDF", the level's background colour (level
   `unk44`) and "BG" item, `Tutorial` on the first level of a game; on exit saves the score
   into the level table (storeResults__10LevelTable, enterHighScore__10LevelTableUl, ...). Doesn't run seg3 (`vfunc1` 0).
-- Versions: pal's text ends with `func_pal_800C1794` (`return 1`), which only the junk after
+- Versions: pal's text is followed by a stale `return 1` (in `pad/seg2_800C1664`, 8 bytes longer in pal), which only the junk after
   pal's vtables points to (every state's pal vtable stub has a 9th `{0, f}` entry; the base's
   points into GameState_Get): probably stale code of an older build, not a real virtual.
 - Types: `include/types/level_state.h`.
@@ -17,7 +17,6 @@
 | `draw__10LevelState`, `update__10LevelStatel` | `vfunc5` empty, `vfunc6` | matching |
 | `_._10LevelState`, `__10LevelState` | destructor, constructor | NON_MATCHING tier 1: match, wait for names |
 | `isInGame__10LevelState`, `loadsLevelData__10LevelState`, `usesSeg3__10LevelState` | `vfunc8`/`vfunc7` 1, `vfunc1` 0 | matching |
-| `func_pal_800C1794` | see above | asm (pal) |
 
 ## Reported to the coordinator
 - Renames: `_vt.10LevelState -> _vt.10LevelState`, `__10LevelState -> __10LevelState`,

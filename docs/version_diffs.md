@@ -57,8 +57,6 @@ What they do:
 |---|---|---|---|
 | `pal` | `osViSetYScale` | 17 | libultra (`lib/libultra/src/io/visetyscale`) |
 | `pal` | `osAfterPreNMI` | 7 | libultra (`lib/libultra/src/os/afterprenmi`) |
-| `pal` | `func_pal_80048A54`, `func_pal_80048A5C` | 2, 2 | small accessors |
-| `pal` | `func_pal_800C1794` | 2 | `return 1` |
 | `pal` | `func_pal_800DFCAC`, `func_pal_800DFCB8` | 3, 2 | getter and setter of the member `pal` adds at 0x12C (the constructor `__9UiManager` zeroes it: its one extra instruction) |
 
 Data labels only in `pal`: ten `.rodata` (floats, `": Duplicate name encountered"`, `"NULL"`,
@@ -73,4 +71,4 @@ row); `D_800B67C0` and `D_800B67F0` are used only by changed code, and their `pa
 |---|---|
 | `DirectionPad` (`direction_pad`) | `pal`'s vtable has no slot 5 (`us`: `drawImageRegion__18N64OffscreenDevicePvfllllllll`, an empty method); linker junk follows it (`pad/main_80004658`, `pal` only) |
 | `UiManager` (`ui_manager`, the UI hub screen) | 0x130 → 0x134 bytes (the member at 0x12C); the game states `new` it (`include/types/ui_manager.h`) |
-| `GameState` and its six subclasses (`game_state`...`paper_state`) | `pal`'s vtable stubs end with one more `{0, f}` entry; it is linker junk (the base's points into `GameState_Get`), and `func_pal_800C1794` (`level_state`, `return 1`), which only such an entry names, is probably stale code too |
+| `GameState` and its six subclasses (`game_state`...`paper_state`) | `pal`'s vtable stubs end with one more `{0, f}` entry; it is linker junk (the base's points into `GameState_Get`), and the stale `return 1` after `level_state`'s text, which only such an entry names, is junk too (`pad/seg2_800C1664`, 8 bytes longer in `pal`) |
