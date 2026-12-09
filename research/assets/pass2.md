@@ -50,3 +50,10 @@ order, TDB ColorKey 0); the definition goes just before the token preceding the 
 
 Later (with the models pass): the model formats' structs (GDB, ADB, SDB, BVB, BDB, 11 WDB:
 compact member types), then ODB, volumes and models.
+
+## Result
+
+All merged; `make assets-check` passes for every kind (tokens 3,444, textures 473, materials 527,
+scripts 251, cinema 18, sfx 268, levels 260, gamedata 2, headlines 3). JSON shape changes and the
+fields that count per kind: `docs/assets.md`. Not rebuilt: WDB (11 need the model structs; 5 are
+empty), the BFX effect banks. Lesson for briefs: give each worker its own scratch subdirectory.

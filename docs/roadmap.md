@@ -556,6 +556,15 @@ Open from phase 6:
   (no files), FACE/AWAY in the interpreter (comments may be inverted)
 - [x] Images rebuild from PNG byte-identically (`tools/assets/rebuild.py`, `make assets-check`):
   the BMP LZSS encoder recovered from the archive (`research/assets/lzss.md`)
-- [ ] Rebuild the other families from their converted form (token text -> binary exists via
-  `gol_bin.py build`; JSON databases, audio, models do not)
+- [x] Token databases rebuild from their converted forms (`research/assets/pass2.md`;
+  `make assets-check`): every token file from its text (3,444), materials (527), levels (260),
+  scripts from the readable `.OBB.txt` (251), sound tables (268), cinema CDB/CEB (18), demo and
+  effects (2), headlines (3). The original compilers' rules: `gol_bin.compile_tokens` (plain
+  tokens, repeats, the material exporter's structs)
+- [ ] Rebuild the rest: WDB and the model formats (their struct rules: compact member types),
+  ODB, volumes, models from glTF; audio banks; the binary effect banks (BFX)
+- [ ] From the rebuild work: 30 `ROTATE I180` statements send 0xB4, which `readArg` reads signed
+  (-76): check when `ScriptedObject::interpret` matches (HEADLINE 131..134 the same); UDB JSON
+  `unk1C`/`unk2C`/`unk58` could take the names `timeLimit`/`houseCount`/`untimed`; PGB
+  0x2A-0x2C/0x2E/0x2F and UDB 0x34 have no names; SRB rebuild takes the keyword from `id`
 - [ ] Open questions per family (`research/assets/*.md`)
