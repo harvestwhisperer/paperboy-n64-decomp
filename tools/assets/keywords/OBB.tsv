@@ -1,543 +1,543 @@
 # OBB keywords: the game's own table (gObbKeywords, 540 entries, in table order). Values are
-# reused per context: the context column is filled by the OBB format work; empty = not yet placed.
+# reused per context: '' file structure (Obb_Load, Obb_CompileScript), VAR, op (code), AS, MS, EV; .alias/.dup: later entries for a value.
 value	name	context	status	evidence
-0x27	Variables	?	confirmed	gObbKeywords
-0x28	Expressions	?	confirmed	gObbKeywords
-0x29	Regions	?	confirmed	gObbKeywords
-0x2a	Effects	?	confirmed	gObbKeywords
-0x2b	Timers	?	confirmed	gObbKeywords
-0x2c	Groups	?	confirmed	gObbKeywords
-0x2d	Paths	?	confirmed	gObbKeywords
-0x2f	BehaviorStates	?	confirmed	gObbKeywords
-0x30	MotionState	?	confirmed	gObbKeywords
-0x31	MotionStates	?	confirmed	gObbKeywords
-0x32	AnimationState	?	confirmed	gObbKeywords
-0x33	TriggerScripts	?	confirmed	gObbKeywords
-0x35	Length	?	confirmed	gObbKeywords
-0x34	Repeat	?	confirmed	gObbKeywords
-0x38	Name	?	confirmed	gObbKeywords
-0x3d	Global	?	confirmed	gObbKeywords
-0x3e	Local	?	confirmed	gObbKeywords
-0x3f	Fixed	?	confirmed	gObbKeywords
-0x40	Spline	?	confirmed	gObbKeywords
-0x41	Loose	?	confirmed	gObbKeywords
-0x42	Radius	?	confirmed	gObbKeywords
-0x43	Position	?	confirmed	gObbKeywords
-0x37	Class	?	confirmed	gObbKeywords
-0x36	IDs	?	confirmed	gObbKeywords
-0x27	VAR_ANGLE	?	confirmed	gObbKeywords
-0x28	VAR_ALTITUDE	?	confirmed	gObbKeywords
-0x29	VAR_ALWAYSACTIVE	?	confirmed	gObbKeywords
-0x2a	VAR_ANGRY	?	confirmed	gObbKeywords
-0x2c	VAR_ATTITUDE	?	confirmed	gObbKeywords
-0x2d	VAR_NEAR	?	confirmed	gObbKeywords
-0x2e	VAR_PBDIST	?	confirmed	gObbKeywords
-0x2f	VAR_PBOK	?	confirmed	gObbKeywords
-0x30	VAR_PBKO	?	confirmed	gObbKeywords
-0x31	VAR_SUBSCRIBING	?	confirmed	gObbKeywords
-0x32	VAR_SPEED	?	confirmed	gObbKeywords
-0x33	VAR_ROTSPEED	?	confirmed	gObbKeywords
-0x34	VAR_GRAVITY	?	confirmed	gObbKeywords
-0x35	VAR_MASS	?	confirmed	gObbKeywords
-0x3d	VAR_ACCEL	?	confirmed	gObbKeywords
-0x3e	VAR_BRAKE	?	confirmed	gObbKeywords
-0x36	VAR_QUADRANT	?	confirmed	gObbKeywords
-0x37	VAR_PAPERS	?	confirmed	gObbKeywords
-0x38	VAR_MAXPAPERS	?	confirmed	gObbKeywords
-0x39	VAR_RADIUS	?	confirmed	gObbKeywords
-0x3a	VAR_POWERUP	?	confirmed	gObbKeywords
-0x2e	VAR_PBDIST	?	confirmed	gObbKeywords
-0x3b	VAR_GENERIC	?	confirmed	gObbKeywords
-0x3c	VAR_FACEPATH	?	confirmed	gObbKeywords
-0x3f	VAR_HALFTURN	?	confirmed	gObbKeywords
-0x40	VAR_FULLTURN	?	confirmed	gObbKeywords
-0x41	VAR_BONUS	?	confirmed	gObbKeywords
-0x42	VAR_SPITEFFECT	?	confirmed	gObbKeywords
-0x43	VAR_LIVES	?	confirmed	gObbKeywords
-0x44	VAR_DEATHENDSLEVEL	?	confirmed	gObbKeywords
-0x45	VAR_BUMPDAMAGE	?	confirmed	gObbKeywords
-0x46	VAR_HITDAMAGE	?	confirmed	gObbKeywords
-0x47	VAR_SLAMDAMAGE	?	confirmed	gObbKeywords
-0x48	VAR_SMASHDAMAGE	?	confirmed	gObbKeywords
-0x49	VAR_RESETHEALTH	?	confirmed	gObbKeywords
-0x4a	VAR_RESETLIVES	?	confirmed	gObbKeywords
-0x4b	VAR_HAPPY	?	confirmed	gObbKeywords
-0x4c	VAR_HASARROW	?	confirmed	gObbKeywords
-0x28	BYTE	?	confirmed	gObbKeywords
-0x29	IF	?	confirmed	gObbKeywords
-0x2a	IFN	?	confirmed	gObbKeywords
-0x2b	IFE	?	confirmed	gObbKeywords
-0x2c	IFNE	?	confirmed	gObbKeywords
-0x2d	IFL	?	confirmed	gObbKeywords
-0x2e	IFLE	?	confirmed	gObbKeywords
-0x2f	IFG	?	confirmed	gObbKeywords
-0x30	IFGE	?	confirmed	gObbKeywords
-0x31	IFIN	?	confirmed	gObbKeywords
-0x32	IFNIN	?	confirmed	gObbKeywords
-0x33	ENDIF	?	confirmed	gObbKeywords
-0x34	ELSEIF	?	confirmed	gObbKeywords
-0x35	ELSE	?	confirmed	gObbKeywords
-0x36	MOV	?	confirmed	gObbKeywords
-0x38	SUB	?	confirmed	gObbKeywords
-0x37	ADD	?	confirmed	gObbKeywords
-0x39	MUL	?	confirmed	gObbKeywords
-0x3a	INC	?	confirmed	gObbKeywords
-0x3b	DEC	?	confirmed	gObbKeywords
-0x3c	NOT	?	confirmed	gObbKeywords
-0x3d	B	?	confirmed	gObbKeywords
-0x45	P	?	confirmed	gObbKeywords
-0x46	R	?	confirmed	gObbKeywords
-0x3e	E	?	confirmed	gObbKeywords
-0x43	F	?	confirmed	gObbKeywords
-0x3f	V	?	confirmed	gObbKeywords
-0x40	I	?	confirmed	gObbKeywords
-0x41	S	?	confirmed	gObbKeywords
-0x42	T	?	confirmed	gObbKeywords
-0x44	G	?	confirmed	gObbKeywords
-0x66	EVENT	?	confirmed	gObbKeywords
-0x47	RESET	?	confirmed	gObbKeywords
-0x48	JUMP	?	confirmed	gObbKeywords
-0x49	TURBO	?	confirmed	gObbKeywords
-0x4a	STRAFE	?	confirmed	gObbKeywords
-0x4b	CENTRALIZE	?	confirmed	gObbKeywords
-0x4c	SHOOT	?	confirmed	gObbKeywords
-0x4d	POWERUP	?	confirmed	gObbKeywords
-0x4e	ATTACK	?	confirmed	gObbKeywords
-0x4f	BUMP	?	confirmed	gObbKeywords
-0x58	RUMBLESTART	?	confirmed	gObbKeywords
-0x59	RUMBLESTOP	?	confirmed	gObbKeywords
-0x5a	STARTTIMER	?	confirmed	gObbKeywords
-0x5b	ENDTIMER	?	confirmed	gObbKeywords
-0x5c	STARTFX	?	confirmed	gObbKeywords
-0x5d	ENDFX	?	confirmed	gObbKeywords
-0x5e	SPITFX	?	confirmed	gObbKeywords
-0x5f	STARTFXP	?	confirmed	gObbKeywords
-0x60	ENDFXP	?	confirmed	gObbKeywords
-0x61	SPITFXP	?	confirmed	gObbKeywords
-0x62	Time	?	confirmed	gObbKeywords
-0x63	LoopTime	?	confirmed	gObbKeywords
-0x64	LoopCount	?	confirmed	gObbKeywords
-0x65	CUSTOM	?	confirmed	gObbKeywords
-0x68	GETSPEED	?	confirmed	gObbKeywords
-0x67	GETDIFFICULTY	?	confirmed	gObbKeywords
-0x92	GETSUBSCRIBERS	?	confirmed	gObbKeywords
-0x6a	SETPATHNODE	?	confirmed	gObbKeywords
-0x6b	DELETE	?	confirmed	gObbKeywords
-0x6c	DISAPPEAR	?	confirmed	gObbKeywords
-0x6d	APPEAR	?	confirmed	gObbKeywords
-0x6e	VARIATION	?	confirmed	gObbKeywords
-0x6f	GETQUADRANT	?	confirmed	gObbKeywords
-0x71	GETLEFT	?	confirmed	gObbKeywords
-0x70	GETFRONT	?	confirmed	gObbKeywords
-0x72	TIG	?	confirmed	gObbKeywords
-0x73	BOUNCE	?	confirmed	gObbKeywords
-0x74	RAND	?	confirmed	gObbKeywords
-0x75	REGION	?	confirmed	gObbKeywords
-0x57	UNTARGET	?	confirmed	gObbKeywords
-0x50	TARGET	?	confirmed	gObbKeywords
-0x51	TARGETPBOY	?	confirmed	gObbKeywords
-0x52	TARGETSELF	?	confirmed	gObbKeywords
-0x53	TARGETINDEX	?	confirmed	gObbKeywords
-0x54	TARGETRANDOM	?	confirmed	gObbKeywords
-0x55	TARGETNEAREST	?	confirmed	gObbKeywords
-0x56	TARGETFARTHEST	?	confirmed	gObbKeywords
-0x76	BPREV	?	confirmed	gObbKeywords
-0x77	AIM	?	confirmed	gObbKeywords
-0x78	FACE	?	confirmed	gObbKeywords
-0x79	VFACE	?	confirmed	gObbKeywords
-0x7a	AWAY	?	confirmed	gObbKeywords
-0x7b	VAWAY	?	confirmed	gObbKeywords
-0x7c	REVERSE	?	confirmed	gObbKeywords
-0x86	PASSTHRU	?	confirmed	gObbKeywords
-0x87	PASSTHRUOFF	?	confirmed	gObbKeywords
-0x90	ABORT	?	confirmed	gObbKeywords
-0x93	PUBERTY	?	confirmed	gObbKeywords
-0x94	NEAR	?	confirmed	gObbKeywords
-0x95	HEADLINE	?	confirmed	gObbKeywords
-0x96	ADDTIME	?	confirmed	gObbKeywords
-0x97	ADDHEALTH	?	confirmed	gObbKeywords
-0x98	ADDLIVES	?	confirmed	gObbKeywords
-0x99	GRAP	?	confirmed	gObbKeywords
-0x9a	FREEZE	?	confirmed	gObbKeywords
-0x9b	UNFREEZE	?	confirmed	gObbKeywords
-0x9c	FREEZETARGET	?	confirmed	gObbKeywords
-0x9d	UNFREEZETARGET	?	confirmed	gObbKeywords
-0x9e	TUTORIAL	?	confirmed	gObbKeywords
-0xa1	S_Hit1	?	confirmed	gObbKeywords
-0xa2	S_Hit2	?	confirmed	gObbKeywords
-0xa3	S_Collide1	?	confirmed	gObbKeywords
-0xa4	S_Collide2	?	confirmed	gObbKeywords
-0xa5	S_Move	?	confirmed	gObbKeywords
-0xa6	S_Move2	?	confirmed	gObbKeywords
-0xa7	S_Angry	?	confirmed	gObbKeywords
-0xa8	S_Happy	?	confirmed	gObbKeywords
-0xa9	S_Shoot	?	confirmed	gObbKeywords
-0xaa	S_Surprised	?	confirmed	gObbKeywords
-0xab	S_Delivery	?	confirmed	gObbKeywords
-0xac	S_Perfect	?	confirmed	gObbKeywords
-0xad	S_Occ	?	confirmed	gObbKeywords
-0xae	S_Near	?	confirmed	gObbKeywords
-0xaf	S_Warn	?	confirmed	gObbKeywords
-0xb0	S_Explode	?	confirmed	gObbKeywords
-0xb1	S_Jump	?	confirmed	gObbKeywords
-0xb2	S_LandSoft	?	confirmed	gObbKeywords
-0xb3	S_LandHard	?	confirmed	gObbKeywords
-0xb4	S_On	?	confirmed	gObbKeywords
-0xb5	S_GROUNDDIRT	?	confirmed	gObbKeywords
-0xb6	S_GROUNDMUD	?	confirmed	gObbKeywords
-0xb7	S_GROUNDGRASS	?	confirmed	gObbKeywords
-0xb8	S_GROUNDGRAVEL	?	confirmed	gObbKeywords
-0xb9	S_GROUNDSAND	?	confirmed	gObbKeywords
-0xba	S_GROUNDSTONE	?	confirmed	gObbKeywords
-0xbb	S_GROUNDWATER	?	confirmed	gObbKeywords
-0xbc	S_GROUNDWOOD	?	confirmed	gObbKeywords
-0xbd	S_GROUNDSIDE	?	confirmed	gObbKeywords
-0xbe	S_SPLASH	?	confirmed	gObbKeywords
-0xbf	S_POWRGT	?	confirmed	gObbKeywords
-0xc0	S_ROCKET	?	confirmed	gObbKeywords
-0xc1	S_SUPERJ	?	confirmed	gObbKeywords
-0xc2	S_PSPRAY	?	confirmed	gObbKeywords
-0xc3	S_MONSTR	?	confirmed	gObbKeywords
-0xc4	S_EARTHQ	?	confirmed	gObbKeywords
-0xc5	S_HOMING	?	confirmed	gObbKeywords
-0xc6	S_FREEZE	?	confirmed	gObbKeywords
-0xc7	S_POWOUT	?	confirmed	gObbKeywords
-0xc8	S_STUNT	?	confirmed	gObbKeywords
-0xc9	S_SECRET	?	confirmed	gObbKeywords
-0xca	S_DAMAGE	?	confirmed	gObbKeywords
-0xcb	S_ENDGOOD	?	confirmed	gObbKeywords
-0xcc	S_ENDBAD	?	confirmed	gObbKeywords
-0xcd	S_DIE	?	confirmed	gObbKeywords
-0xce	S_PRESET	?	confirmed	gObbKeywords
-0xcf	S_HOMTRGT	?	confirmed	gObbKeywords
-0xd0	S_ClassA	?	confirmed	gObbKeywords
-0xd1	S_ClassC	?	confirmed	gObbKeywords
-0xd2	S_Misc1	?	confirmed	gObbKeywords
-0xd3	S_Misc2	?	confirmed	gObbKeywords
-0xd4	S_Misc3	?	confirmed	gObbKeywords
-0x9f	S_QUIET	?	confirmed	gObbKeywords
-0xa0	S_QUIET_LOOPS	?	confirmed	gObbKeywords
-0xd5	S_BOYHIT	?	confirmed	gObbKeywords
-0xd6	S_BUNDLE	?	confirmed	gObbKeywords
-0xd7	S_COIN	?	confirmed	gObbKeywords
-0xd8	S_CURSMOVE	?	confirmed	gObbKeywords
-0xd9	S_CURSSELC	?	confirmed	gObbKeywords
-0xda	S_JUMP	?	confirmed	gObbKeywords
-0xdb	S_LAND	?	confirmed	gObbKeywords
-0xdc	S_PAPHIT	?	confirmed	gObbKeywords
-0xdd	S_POWER	?	confirmed	gObbKeywords
-0xde	S_THROW	?	confirmed	gObbKeywords
-0xdf	S_TURBO	?	confirmed	gObbKeywords
-0xe0	S_WOBBLE	?	confirmed	gObbKeywords
-0xe1	S_BONTIM	?	confirmed	gObbKeywords
-0xe2	S_BONLIF	?	confirmed	gObbKeywords
-0xe3	S_BONHLT	?	confirmed	gObbKeywords
-0xe4	S_BONGET	?	confirmed	gObbKeywords
-0xe5	S_BONHIT	?	confirmed	gObbKeywords
-0xbf	S_POWRGT	?	confirmed	gObbKeywords
-0xc8	S_STUNT	?	confirmed	gObbKeywords
-0xce	S_PRESET	?	confirmed	gObbKeywords
-0xcd	S_DIE	?	confirmed	gObbKeywords
-0xe6	S_SKID	?	confirmed	gObbKeywords
-0xe7	S_LGJUMP	?	confirmed	gObbKeywords
-0x7d	DAMAGE	?	confirmed	gObbKeywords
-0x7e	DELIVERY	?	confirmed	gObbKeywords
-0x7f	PERFECT	?	confirmed	gObbKeywords
-0x80	STUNT	?	confirmed	gObbKeywords
-0x81	BIGSTUNT	?	confirmed	gObbKeywords
-0x83	GETPBOK	?	confirmed	gObbKeywords
-0x84	GETPBDIST	?	confirmed	gObbKeywords
-0x85	GETPBSIDE	?	confirmed	gObbKeywords
-0x88	ROTATE	?	confirmed	gObbKeywords
-0x89	BONUS	?	confirmed	gObbKeywords
-0x8a	SEND	?	confirmed	gObbKeywords
-0x8b	SENDNEXT	?	confirmed	gObbKeywords
-0x8c	SENDTARGET	?	confirmed	gObbKeywords
-0x8d	SENDCHILD	?	confirmed	gObbKeywords
-0x8e	SENDPARENT	?	confirmed	gObbKeywords
-0x8f	STOP	?	confirmed	gObbKeywords
-0x91	TRANS	?	confirmed	gObbKeywords
-0x27	AS_A0	?	confirmed	gObbKeywords
-0x27	AS_NONE	?	confirmed	gObbKeywords
-0x27	AS_NONAME	?	confirmed	gObbKeywords
-0x28	AS_ANGRY	?	confirmed	gObbKeywords
-0x29	AS_ATTACK	?	confirmed	gObbKeywords
-0x2a	AS_ATTACK2	?	confirmed	gObbKeywords
-0x2b	AS_POSTATTACK	?	confirmed	gObbKeywords
-0x30	AS_BEENHIT1	?	confirmed	gObbKeywords
-0x31	AS_BEENHIT2	?	confirmed	gObbKeywords
-0x32	AS_BEENHIT3	?	confirmed	gObbKeywords
-0x33	AS_BEENHIT4	?	confirmed	gObbKeywords
-0x2c	AS_BACKHIT1	?	confirmed	gObbKeywords
-0x2d	AS_BACKHIT2	?	confirmed	gObbKeywords
-0x2e	AS_BEENBACKHIT1	?	confirmed	gObbKeywords
-0x2f	AS_BEENBACKHIT2	?	confirmed	gObbKeywords
-0x34	AS_BEENCAUGHT	?	confirmed	gObbKeywords
-0x35	AS_BEENJERKED	?	confirmed	gObbKeywords
-0x36	AS_BEENSURPRISED	?	confirmed	gObbKeywords
-0x37	AS_BEENSURPRISED2	?	confirmed	gObbKeywords
-0x38	AS_CATCH	?	confirmed	gObbKeywords
-0x39	AS_CAUGHT	?	confirmed	gObbKeywords
-0x3a	AS_COLLISION	?	confirmed	gObbKeywords
-0x3b	AS_CPR	?	confirmed	gObbKeywords
-0x3c	AS_CRACKLE	?	confirmed	gObbKeywords
-0x3d	AS_CREATED	?	confirmed	gObbKeywords
-0x3e	AS_DELIVERED	?	confirmed	gObbKeywords
-0x3f	AS_DELIVERY	?	confirmed	gObbKeywords
-0x40	AS_DEPERCH	?	confirmed	gObbKeywords
-0x41	AS_DOGDGE	?	confirmed	gObbKeywords
-0x42	AS_DOWN	?	confirmed	gObbKeywords
-0x43	AS_DROP	?	confirmed	gObbKeywords
-0x44	AS_EAT	?	confirmed	gObbKeywords
-0x45	AS_ENTER	?	confirmed	gObbKeywords
-0x45	AS_EXPLODE	?	confirmed	gObbKeywords
-0x47	AS_FROZEN	?	confirmed	gObbKeywords
-0x48	AS_HAPPY	?	confirmed	gObbKeywords
-0x49	AS_HIT1	?	confirmed	gObbKeywords
-0x4a	AS_HIT2	?	confirmed	gObbKeywords
-0x4b	AS_HIT3	?	confirmed	gObbKeywords
-0x4c	AS_HIT4	?	confirmed	gObbKeywords
-0x4d	AS_IDLE	?	confirmed	gObbKeywords
-0x4e	AS_IDLE2	?	confirmed	gObbKeywords
-0x4f	AS_JERKED	?	confirmed	gObbKeywords
-0x50	AS_KO	?	confirmed	gObbKeywords
-0x51	AS_LAUNCHED	?	confirmed	gObbKeywords
-0x52	AS_LIFT	?	confirmed	gObbKeywords
-0x53	AS_LIGHTNING	?	confirmed	gObbKeywords
-0x54	AS_LOWER	?	confirmed	gObbKeywords
-0x55	AS_MOVE	?	confirmed	gObbKeywords
-0x56	AS_MOVE2	?	confirmed	gObbKeywords
-0x57	AS_MOVE3	?	confirmed	gObbKeywords
-0x58	AS_OCC	?	confirmed	gObbKeywords
-0x59	AS_OCC2	?	confirmed	gObbKeywords
-0x5a	AS_ON	?	confirmed	gObbKeywords
-0x5b	AS_PARTICLE	?	confirmed	gObbKeywords
-0x5d	AS_POUNCE	?	confirmed	gObbKeywords
-0x5c	AS_PERFECT	?	confirmed	gObbKeywords
-0x5e	AS_PREATT	?	confirmed	gObbKeywords
-0x5f	AS_PREMOVE	?	confirmed	gObbKeywords
-0x60	AS_PRESHOOT	?	confirmed	gObbKeywords
-0x61	AS_RESET	?	confirmed	gObbKeywords
-0x62	AS_RETREAT	?	confirmed	gObbKeywords
-0x63	AS_RISE	?	confirmed	gObbKeywords
-0x64	AS_RIVAL	?	confirmed	gObbKeywords
-0x65	AS_ROTATE	?	confirmed	gObbKeywords
-0x66	AS_RUNSHOOT	?	confirmed	gObbKeywords
-0x67	AS_SHOOT	?	confirmed	gObbKeywords
-0x68	AS_SHOOT2	?	confirmed	gObbKeywords
-0x69	AS_SIREN	?	confirmed	gObbKeywords
-0x6a	AS_STALK	?	confirmed	gObbKeywords
-0x6b	AS_STOP	?	confirmed	gObbKeywords
-0x6c	AS_SURPRISED	?	confirmed	gObbKeywords
-0x6d	AS_SURPRISED2	?	confirmed	gObbKeywords
-0x6e	AS_UP	?	confirmed	gObbKeywords
-0x6f	AS_VICTORY	?	confirmed	gObbKeywords
-0x70	AS_YELL	?	confirmed	gObbKeywords
-0x71	AS_SITPED	?	confirmed	gObbKeywords
-0x72	AS_UPHILPED	?	confirmed	gObbKeywords
-0x73	AS_STANDPED	?	confirmed	gObbKeywords
-0x74	AS_SKIDLEFT	?	confirmed	gObbKeywords
-0x75	AS_SKDLFPOP	?	confirmed	gObbKeywords
-0x76	AS_SKIDRT	?	confirmed	gObbKeywords
-0x77	AS_SKDRTPOP	?	confirmed	gObbKeywords
-0x78	AS_SMBNYHOP	?	confirmed	gObbKeywords
-0x79	AS_SMBNFALL	?	confirmed	gObbKeywords
-0x7a	AS_SMBNLAND	?	confirmed	gObbKeywords
-0x7b	AS_SITCOAST	?	confirmed	gObbKeywords
-0x7c	AS_STNDCOST	?	confirmed	gObbKeywords
-0x7d	AS_WHEELPOP	?	confirmed	gObbKeywords
-0x7e	AS_WHEELRID	?	confirmed	gObbKeywords
-0x7f	AS_WHEELDWN	?	confirmed	gObbKeywords
-0x80	AS_BGBNYHOP	?	confirmed	gObbKeywords
-0x81	AS_BGBNFALL	?	confirmed	gObbKeywords
-0x82	AS_BGBNLAND	?	confirmed	gObbKeywords
-0x83	AS_R1THRW	?	confirmed	gObbKeywords
-0x84	AS_R1WINDUP	?	confirmed	gObbKeywords
-0x85	AS_R1LOOP	?	confirmed	gObbKeywords
-0x86	AS_R1PWTHRW	?	confirmed	gObbKeywords
-0x87	AS_R2THRW	?	confirmed	gObbKeywords
-0x88	AS_R2WINDUP	?	confirmed	gObbKeywords
-0x89	AS_R2LOOP	?	confirmed	gObbKeywords
-0x8a	AS_R2PWTHRW	?	confirmed	gObbKeywords
-0x8b	AS_THR1UPRR	?	confirmed	gObbKeywords
-0x8c	AS_THR2UPRR	?	confirmed	gObbKeywords
-0x8d	AS_TURBO	?	confirmed	gObbKeywords
-0x8e	AS_HOLDBRK	?	confirmed	gObbKeywords
-0x8f	AS_STOPR	?	confirmed	gObbKeywords
-0x90	AS_STOPTRNR	?	confirmed	gObbKeywords
-0x91	AS_STOPL	?	confirmed	gObbKeywords
-0x92	AS_STOPTRNL	?	confirmed	gObbKeywords
-0x93	AS_BCKFLP1	?	confirmed	gObbKeywords
-0x94	AS_BCKFLP2	?	confirmed	gObbKeywords
-0x95	AS_BCKFLP3	?	confirmed	gObbKeywords
-0x96	AS_TBLTOP1	?	confirmed	gObbKeywords
-0x97	AS_TBLTOP2	?	confirmed	gObbKeywords
-0x98	AS_TBLTOP3	?	confirmed	gObbKeywords
-0x99	AS_HNDSTND1	?	confirmed	gObbKeywords
-0x9a	AS_HNDSTND2	?	confirmed	gObbKeywords
-0x9b	AS_HNDSTND3	?	confirmed	gObbKeywords
-0x9c	AS_TAILWHP1	?	confirmed	gObbKeywords
-0x9d	AS_TAILWHP2	?	confirmed	gObbKeywords
-0x9e	AS_TAILWHP3	?	confirmed	gObbKeywords
-0x9f	AS_TRBOPDL	?	confirmed	gObbKeywords
-0xa0	AS_TRBOCOST	?	confirmed	gObbKeywords
-0xa1	AS_LANDFRNT	?	confirmed	gObbKeywords
-0xa2	AS_LANDBACK	?	confirmed	gObbKeywords
-0xa3	AS_CRSHFRNT	?	confirmed	gObbKeywords
-0xa4	AS_STUNCRSF	?	confirmed	gObbKeywords
-0xa5	AS_CRSHBACK	?	confirmed	gObbKeywords
-0xa6	AS_STUNCRSB	?	confirmed	gObbKeywords
-0xa7	AS_CRSHLEFT	?	confirmed	gObbKeywords
-0xa8	AS_STUNCRSL	?	confirmed	gObbKeywords
-0xa9	AS_CRSHRGHT	?	confirmed	gObbKeywords
-0xaa	AS_STUNCRSR	?	confirmed	gObbKeywords
-0xab	AS_L1THRW	?	confirmed	gObbKeywords
-0xac	AS_L1WINDUP	?	confirmed	gObbKeywords
-0xad	AS_L1LOOP	?	confirmed	gObbKeywords
-0xae	AS_L1PWTHRW	?	confirmed	gObbKeywords
-0xaf	AS_WOBBLE	?	confirmed	gObbKeywords
-0xb0	AS_BRAKE	?	confirmed	gObbKeywords
-0xb1	AS_WOBLL2	?	confirmed	gObbKeywords
-0xb2	AS_WOBLR2	?	confirmed	gObbKeywords
-0xb3	AS_VIC1	?	confirmed	gObbKeywords
-0xb4	AS_VIC1LP	?	confirmed	gObbKeywords
-0xb5	AS_VIC2	?	confirmed	gObbKeywords
-0xb6	AS_VIC2LP	?	confirmed	gObbKeywords
-0x2a	MS_Stationary	?	confirmed	gObbKeywords
-0x2b	MS_Rotating	?	confirmed	gObbKeywords
-0x2c	MS_Aiming	?	confirmed	gObbKeywords
-0x29	MS_Attached	?	confirmed	gObbKeywords
-0x28	MS_Animation	?	confirmed	gObbKeywords
-0x2d	MS_Circling	?	confirmed	gObbKeywords
-0x2e	MS_StrictPath	?	confirmed	gObbKeywords
-0x2f	MS_FlexiblePath	?	confirmed	gObbKeywords
-0x30	MS_Wander	?	confirmed	gObbKeywords
-0x31	MS_Flee	?	confirmed	gObbKeywords
-0x32	MS_Chase	?	confirmed	gObbKeywords
-0x33	MS_ChaseDumb	?	confirmed	gObbKeywords
-0x34	MS_Homing	?	confirmed	gObbKeywords
-0x35	MS_Slide	?	confirmed	gObbKeywords
-0x36	MS_Goto	?	confirmed	gObbKeywords
-0x38	MS_Flying	?	confirmed	gObbKeywords
-0x3c	MS_Forward	?	confirmed	gObbKeywords
-0x39	MS_Falling	?	confirmed	gObbKeywords
-0x3a	MS_Driving	?	confirmed	gObbKeywords
-0x3b	MS_Rising	?	confirmed	gObbKeywords
-0x3d	MS_StrippedVel	?	confirmed	gObbKeywords
-0x3e	MS_Riding	?	confirmed	gObbKeywords
-0x3f	MS_Airborn	?	confirmed	gObbKeywords
-0x40	MS_Wheelie	?	confirmed	gObbKeywords
-0x41	MS_Skidding	?	confirmed	gObbKeywords
-0x42	MS_Wobbling	?	confirmed	gObbKeywords
-0x43	MS_Crashing	?	confirmed	gObbKeywords
-0x44	MS_Smashing	?	confirmed	gObbKeywords
-0x27	EV_None	?	confirmed	gObbKeywords
-0x28	EV_HitPaper	?	confirmed	gObbKeywords
-0x29	EV_HitPPaper	?	confirmed	gObbKeywords
-0x2a	EV_HitFriend	?	confirmed	gObbKeywords
-0x2b	EV_HitEnemy	?	confirmed	gObbKeywords
-0x2c	EV_Bump	?	confirmed	gObbKeywords
-0x2d	EV_Hit	?	confirmed	gObbKeywords
-0x2e	EV_Slam	?	confirmed	gObbKeywords
-0x2f	EV_Smash	?	confirmed	gObbKeywords
-0x30	EV_Active	?	confirmed	gObbKeywords
-0x31	EV_NotActive	?	confirmed	gObbKeywords
-0x32	EV_Timer	?	confirmed	gObbKeywords
-0x33	EV_Near	?	confirmed	gObbKeywords
-0x34	EV_AnimOver	?	confirmed	gObbKeywords
-0x35	EV_AnimLooped	?	confirmed	gObbKeywords
-0x36	EV_LevelOver	?	confirmed	gObbKeywords
-0x37	EV_Unpause	?	confirmed	gObbKeywords
-0x38	EV_EnterRegion	?	confirmed	gObbKeywords
-0x39	EV_LeaveRegion	?	confirmed	gObbKeywords
-0x3a	EV_AnimFrame	?	confirmed	gObbKeywords
-0x3b	EV_Register1	?	confirmed	gObbKeywords
-0x3c	EV_Register2	?	confirmed	gObbKeywords
-0x3d	EV_PathComplete	?	confirmed	gObbKeywords
-0x3e	EV_PathLoop	?	confirmed	gObbKeywords
-0x3f	EV_PathNode0	?	confirmed	gObbKeywords
-0x40	EV_PathNode1	?	confirmed	gObbKeywords
-0x41	EV_PathNode2	?	confirmed	gObbKeywords
-0x42	EV_PathNode3	?	confirmed	gObbKeywords
-0x43	EV_PathNode4	?	confirmed	gObbKeywords
-0x44	EV_PathNode5	?	confirmed	gObbKeywords
-0x45	EV_PathNode6	?	confirmed	gObbKeywords
-0x46	EV_PathNode7	?	confirmed	gObbKeywords
-0x47	EV_Delivery	?	confirmed	gObbKeywords
-0x48	EV_Perfect	?	confirmed	gObbKeywords
-0x49	EV_Damage	?	confirmed	gObbKeywords
-0x4a	EV_InitBehavior	?	confirmed	gObbKeywords
-0x4b	EV_ExitBehavior	?	confirmed	gObbKeywords
-0x4c	EV_Stunt	?	confirmed	gObbKeywords
-0x4d	EV_BigStunt	?	confirmed	gObbKeywords
-0x4e	EV_Happy	?	confirmed	gObbKeywords
-0x4f	EV_Neutral	?	confirmed	gObbKeywords
-0x50	EV_Unhappy	?	confirmed	gObbKeywords
-0x51	EV_Created	?	confirmed	gObbKeywords
-0x52	EV_Timer0	?	confirmed	gObbKeywords
-0x53	EV_Timer1	?	confirmed	gObbKeywords
-0x54	EV_Timer2	?	confirmed	gObbKeywords
-0x55	EV_Timer3	?	confirmed	gObbKeywords
-0x56	EV_Timer4	?	confirmed	gObbKeywords
-0x57	EV_Timer5	?	confirmed	gObbKeywords
-0x58	EV_Timer6	?	confirmed	gObbKeywords
-0x59	EV_Timer7	?	confirmed	gObbKeywords
-0x52	EV_T0	?	confirmed	gObbKeywords
-0x53	EV_T1	?	confirmed	gObbKeywords
-0x54	EV_T2	?	confirmed	gObbKeywords
-0x55	EV_T3	?	confirmed	gObbKeywords
-0x56	EV_T4	?	confirmed	gObbKeywords
-0x57	EV_T5	?	confirmed	gObbKeywords
-0x58	EV_T6	?	confirmed	gObbKeywords
-0x59	EV_T7	?	confirmed	gObbKeywords
-0x5a	EV_Send0	?	confirmed	gObbKeywords
-0x5b	EV_Send1	?	confirmed	gObbKeywords
-0x5c	EV_Send2	?	confirmed	gObbKeywords
-0x5d	EV_Send3	?	confirmed	gObbKeywords
-0x5e	EV_Send4	?	confirmed	gObbKeywords
-0x5f	EV_Send5	?	confirmed	gObbKeywords
-0x60	EV_Send6	?	confirmed	gObbKeywords
-0x61	EV_Send7	?	confirmed	gObbKeywords
-0x62	EV_Accelerate	?	confirmed	gObbKeywords
-0x63	EV_NoAccelerate	?	confirmed	gObbKeywords
-0x64	EV_Brake	?	confirmed	gObbKeywords
-0x65	EV_NoBrake	?	confirmed	gObbKeywords
-0x66	EV_TurnLeft	?	confirmed	gObbKeywords
-0x67	EV_NoTurnLeft	?	confirmed	gObbKeywords
-0x68	EV_TurnRight	?	confirmed	gObbKeywords
-0x69	EV_NoTurnRight	?	confirmed	gObbKeywords
-0x6a	EV_SkidTurnLeft	?	confirmed	gObbKeywords
-0x6b	EV_NoSkidTurnLeft	?	confirmed	gObbKeywords
-0x6c	EV_SkidTurnRight	?	confirmed	gObbKeywords
-0x6d	EV_NoSkidTurnRight	?	confirmed	gObbKeywords
-0x6e	EV_BunnyHopWindup	?	confirmed	gObbKeywords
-0x6f	EV_ShortBunnyHop	?	confirmed	gObbKeywords
-0x70	EV_FullBunnyHop	?	confirmed	gObbKeywords
-0x71	EV_LeanForward	?	confirmed	gObbKeywords
-0x72	EV_NoLeanForward	?	confirmed	gObbKeywords
-0x73	EV_LeanBackward	?	confirmed	gObbKeywords
-0x74	EV_NoLeanBackward	?	confirmed	gObbKeywords
-0x75	EV_Wheelie	?	confirmed	gObbKeywords
-0x76	EV_PowerupWindup	?	confirmed	gObbKeywords
-0x77	EV_ActivatePowerup	?	confirmed	gObbKeywords
-0x78	EV_ThrowPaperLeftWindup	?	confirmed	gObbKeywords
-0x79	EV_ThrowPaperLeft	?	confirmed	gObbKeywords
-0x7a	EV_ThrowPowerPaperLeft	?	confirmed	gObbKeywords
-0x7b	EV_ThrowPaperRightWindup	?	confirmed	gObbKeywords
-0x7c	EV_ThrowPaperRight	?	confirmed	gObbKeywords
-0x7d	EV_ThrowPowerPaperRight	?	confirmed	gObbKeywords
-0x7e	EV_Pose1	?	confirmed	gObbKeywords
-0x7f	EV_NoPose1	?	confirmed	gObbKeywords
-0x80	EV_Pose2	?	confirmed	gObbKeywords
-0x81	EV_NoPose2	?	confirmed	gObbKeywords
-0x82	EV_Pose3	?	confirmed	gObbKeywords
-0x83	EV_NoPose3	?	confirmed	gObbKeywords
-0x84	EV_Pose4	?	confirmed	gObbKeywords
-0x85	EV_NoPose4	?	confirmed	gObbKeywords
-0x86	EV_Launched	?	confirmed	gObbKeywords
-0x87	EV_LandHard	?	confirmed	gObbKeywords
-0x88	EV_LandSoft	?	confirmed	gObbKeywords
-0x89	EV_LandFront	?	confirmed	gObbKeywords
-0x8a	EV_LandBack	?	confirmed	gObbKeywords
-0x8b	EV_Stand	?	confirmed	gObbKeywords
-0x8c	EV_Sit	?	confirmed	gObbKeywords
+0x27	Variables		confirmed	gObbKeywords; Obb_Load section: variables (VAR_ keyword, initial value)
+0x28	Expressions		confirmed	gObbKeywords; Obb_Load section: expressions (Obb_CompileScript -> ObjectBehavior::scriptsB)
+0x29	Regions		confirmed	gObbKeywords; Obb_Load section: regions (spheres: Name, Radius, Position, Global/Local)
+0x2a	Effects		confirmed	gObbKeywords; Obb_Load section: effect names (marked used in gEffectDatabase)
+0x2b	Timers		confirmed	gObbKeywords; Obb_Load section: timers (EVENT, Name, Time, LoopTime, LoopCount)
+0x2c	Groups		confirmed	gObbKeywords; Obb_Load section: groups (G, Name, Class, IDs)
+0x2d	Paths		confirmed	gObbKeywords; Obb_Load section: paths (Name, Global/Local, Fixed/Spline/Loose)
+0x2f	BehaviorStates		confirmed	gObbKeywords; Obb_Load section: behaviour states (MotionState, AnimationState)
+0x30	MotionState		confirmed	gObbKeywords; Obb_Load BehaviorStates record: the motion state index (BehaviorState id); skipped at top level
+0x31	MotionStates		confirmed	gObbKeywords; Obb_Load section: motion state tokens (MS_)
+0x32	AnimationState		confirmed	gObbKeywords; Obb_Load BehaviorStates record: the animation token (AS_); skipped at top level
+0x33	TriggerScripts		confirmed	gObbKeywords; Obb_Load section: trigger scripts (Obb_CompileScript -> ObjectBehavior::scriptsA)
+0x35	Length		confirmed	gObbKeywords; Obb_CompileScript: the compiled code size (CompiledScript::allocCode)
+0x34	Repeat		confirmed	gObbKeywords; Obb_CompileScript: code bytes 0x34 n, a trigger entry for the next n behaviour states (CompiledScript::findEntry)
+0x38	Name		confirmed	gObbKeywords; Obb_Load Regions/Effects/Timers/Groups/Paths record: a name (read; kept only for effects)
+0x3d	Global		confirmed	gObbKeywords; Obb_Load Regions/Paths record: Region::setAttached(0) / Path::unk10 = 1
+0x3e	Local		confirmed	gObbKeywords; Obb_Load Regions/Paths record: Region::setAttached(1) / Path::unk10 = 0
+0x3f	Fixed		confirmed	gObbKeywords; Obb_Load Paths record: Path::type = 1
+0x40	Spline		confirmed	gObbKeywords; Obb_Load Paths record: Path::type = 2
+0x41	Loose		confirmed	gObbKeywords; Obb_Load Paths record: Path::type = 3
+0x42	Radius		confirmed	gObbKeywords; Obb_Load Regions record: Region::radius (float)
+0x43	Position		confirmed	gObbKeywords; Obb_Load Regions record: position x y z (Region::setWorldPos)
+0x37	Class		confirmed	gObbKeywords; Obb_Load Groups record: the class name (GroupDef::setName)
+0x36	IDs		confirmed	gObbKeywords; Obb_Load Groups record: [n] member ids (GroupDef data)
+0x27	VAR_ANGLE	VAR	confirmed	gObbKeywords; Obb_Load Variables: the variable's id (Obb_FindKeywordName prefix VAR_)
+0x28	VAR_ALTITUDE	VAR	confirmed	gObbKeywords; Obb_Load Variables: the variable's id (Obb_FindKeywordName prefix VAR_)
+0x29	VAR_ALWAYSACTIVE	VAR	confirmed	gObbKeywords; Obb_Load Variables: the variable's id (Obb_FindKeywordName prefix VAR_)
+0x2a	VAR_ANGRY	VAR	confirmed	gObbKeywords; Obb_Load Variables: the variable's id (Obb_FindKeywordName prefix VAR_)
+0x2c	VAR_ATTITUDE	VAR	confirmed	gObbKeywords; Obb_Load Variables: the variable's id (Obb_FindKeywordName prefix VAR_)
+0x2d	VAR_NEAR	VAR	confirmed	gObbKeywords; Obb_Load Variables: the variable's id (Obb_FindKeywordName prefix VAR_)
+0x2e	VAR_PBDIST	VAR	confirmed	gObbKeywords; Obb_Load Variables: the variable's id (Obb_FindKeywordName prefix VAR_)
+0x2f	VAR_PBOK	VAR	confirmed	gObbKeywords; Obb_Load Variables: the variable's id (Obb_FindKeywordName prefix VAR_)
+0x30	VAR_PBKO	VAR	confirmed	gObbKeywords; Obb_Load Variables: the variable's id (Obb_FindKeywordName prefix VAR_)
+0x31	VAR_SUBSCRIBING	VAR	confirmed	gObbKeywords; Obb_Load Variables: the variable's id (Obb_FindKeywordName prefix VAR_)
+0x32	VAR_SPEED	VAR	confirmed	gObbKeywords; Obb_Load Variables: the variable's id (Obb_FindKeywordName prefix VAR_)
+0x33	VAR_ROTSPEED	VAR	confirmed	gObbKeywords; Obb_Load Variables: the variable's id (Obb_FindKeywordName prefix VAR_)
+0x34	VAR_GRAVITY	VAR	confirmed	gObbKeywords; Obb_Load Variables: the variable's id (Obb_FindKeywordName prefix VAR_)
+0x35	VAR_MASS	VAR	confirmed	gObbKeywords; Obb_Load Variables: the variable's id (Obb_FindKeywordName prefix VAR_)
+0x3d	VAR_ACCEL	VAR	confirmed	gObbKeywords; Obb_Load Variables: the variable's id (Obb_FindKeywordName prefix VAR_)
+0x3e	VAR_BRAKE	VAR	confirmed	gObbKeywords; Obb_Load Variables: the variable's id (Obb_FindKeywordName prefix VAR_)
+0x36	VAR_QUADRANT	VAR	confirmed	gObbKeywords; Obb_Load Variables: the variable's id (Obb_FindKeywordName prefix VAR_)
+0x37	VAR_PAPERS	VAR	confirmed	gObbKeywords; Obb_Load Variables: the variable's id (Obb_FindKeywordName prefix VAR_)
+0x38	VAR_MAXPAPERS	VAR	confirmed	gObbKeywords; Obb_Load Variables: the variable's id (Obb_FindKeywordName prefix VAR_)
+0x39	VAR_RADIUS	VAR	confirmed	gObbKeywords; Obb_Load Variables: the variable's id (Obb_FindKeywordName prefix VAR_)
+0x3a	VAR_POWERUP	VAR	confirmed	gObbKeywords; Obb_Load Variables: the variable's id (Obb_FindKeywordName prefix VAR_)
+0x2e	VAR_PBDIST	VAR.dup	confirmed	gObbKeywords; same value as VAR_PBDIST (the game's first entry wins in Obb_FindKeywordName); Obb_Load Variables: the variable's id (Obb_FindKeywordName prefix VAR_)
+0x3b	VAR_GENERIC	VAR	confirmed	gObbKeywords; Obb_Load Variables: the variable's id (Obb_FindKeywordName prefix VAR_)
+0x3c	VAR_FACEPATH	VAR	confirmed	gObbKeywords; Obb_Load Variables: the variable's id (Obb_FindKeywordName prefix VAR_)
+0x3f	VAR_HALFTURN	VAR	confirmed	gObbKeywords; Obb_Load Variables: the variable's id (Obb_FindKeywordName prefix VAR_)
+0x40	VAR_FULLTURN	VAR	confirmed	gObbKeywords; Obb_Load Variables: the variable's id (Obb_FindKeywordName prefix VAR_)
+0x41	VAR_BONUS	VAR	confirmed	gObbKeywords; Obb_Load Variables: the variable's id (Obb_FindKeywordName prefix VAR_)
+0x42	VAR_SPITEFFECT	VAR	confirmed	gObbKeywords; Obb_Load Variables: the variable's id (Obb_FindKeywordName prefix VAR_)
+0x43	VAR_LIVES	VAR	confirmed	gObbKeywords; Obb_Load Variables: the variable's id (Obb_FindKeywordName prefix VAR_)
+0x44	VAR_DEATHENDSLEVEL	VAR	confirmed	gObbKeywords; Obb_Load Variables: the variable's id (Obb_FindKeywordName prefix VAR_)
+0x45	VAR_BUMPDAMAGE	VAR	confirmed	gObbKeywords; Obb_Load Variables: the variable's id (Obb_FindKeywordName prefix VAR_)
+0x46	VAR_HITDAMAGE	VAR	confirmed	gObbKeywords; Obb_Load Variables: the variable's id (Obb_FindKeywordName prefix VAR_)
+0x47	VAR_SLAMDAMAGE	VAR	confirmed	gObbKeywords; Obb_Load Variables: the variable's id (Obb_FindKeywordName prefix VAR_)
+0x48	VAR_SMASHDAMAGE	VAR	confirmed	gObbKeywords; Obb_Load Variables: the variable's id (Obb_FindKeywordName prefix VAR_)
+0x49	VAR_RESETHEALTH	VAR	confirmed	gObbKeywords; Obb_Load Variables: the variable's id (Obb_FindKeywordName prefix VAR_)
+0x4a	VAR_RESETLIVES	VAR	confirmed	gObbKeywords; Obb_Load Variables: the variable's id (Obb_FindKeywordName prefix VAR_)
+0x4b	VAR_HAPPY	VAR	confirmed	gObbKeywords; Obb_Load Variables: the variable's id (Obb_FindKeywordName prefix VAR_)
+0x4c	VAR_HASARROW	VAR	confirmed	gObbKeywords; Obb_Load Variables: the variable's id (Obb_FindKeywordName prefix VAR_)
+0x28	BYTE	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x29	IF	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x2a	IFN	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x2b	IFE	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x2c	IFNE	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x2d	IFL	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x2e	IFLE	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x2f	IFG	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x30	IFGE	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x31	IFIN	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x32	IFNIN	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x33	ENDIF	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x34	ELSEIF	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x35	ELSE	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x36	MOV	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x38	SUB	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x37	ADD	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x39	MUL	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x3a	INC	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x3b	DEC	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x3c	NOT	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x3d	B	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x45	P	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x46	R		confirmed	gObbKeywords; Obb_CompileScript: CompiledScript::unk5, the region the trigger needs (handleEvent); interpret/readArg: a region argument; interpret case 0x46: set unk10C
+0x3e	E	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x43	F	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x3f	V	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x40	I	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x41	S	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x42	T	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x44	G		confirmed	gObbKeywords; Obb_Load Groups record: GroupDef::unk10; Obb_CompileScript: CompiledScript::unk4, the group the message's sender must be in (handleEvent); interpret/readArg: a group argument
+0x66	EVENT		confirmed	gObbKeywords; Obb_Load Timers record: TimedEvent::kind (the EV_ token sent); Obb_CompileScript: CompiledScript::unk0 (the EV_ key handleEvent matches); interpret case 0x66: handleEvent
+0x47	RESET	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x48	JUMP	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x49	TURBO	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x4a	STRAFE	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x4b	CENTRALIZE	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x4c	SHOOT	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x4d	POWERUP	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x4e	ATTACK	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x4f	BUMP	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x58	RUMBLESTART	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x59	RUMBLESTOP	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x5a	STARTTIMER	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x5b	ENDTIMER	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x5c	STARTFX	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x5d	ENDFX	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x5e	SPITFX	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x5f	STARTFXP	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x60	ENDFXP	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x61	SPITFXP	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x62	Time		confirmed	gObbKeywords; Obb_Load Timers record: TimedEvent::time (x 0x21); interpret case 0x62: set a timer's time
+0x63	LoopTime		confirmed	gObbKeywords; Obb_Load Timers record: TimedEvent::period (x 0x21); interpret case 0x63: set a timer's period
+0x64	LoopCount		confirmed	gObbKeywords; Obb_Load Timers record: TimedEvent::repeat; interpret case 0x64: set a timer's repeat count
+0x65	CUSTOM	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x68	GETSPEED	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x67	GETDIFFICULTY	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x92	GETSUBSCRIBERS	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x6a	SETPATHNODE	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x6b	DELETE	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x6c	DISAPPEAR	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x6d	APPEAR	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x6e	VARIATION	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x6f	GETQUADRANT	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x71	GETLEFT	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x70	GETFRONT	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x72	TIG	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x73	BOUNCE	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x74	RAND	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x75	REGION	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x57	UNTARGET	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x50	TARGET	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x51	TARGETPBOY	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x52	TARGETSELF	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x53	TARGETINDEX	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x54	TARGETRANDOM	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x55	TARGETNEAREST	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x56	TARGETFARTHEST	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x76	BPREV	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x77	AIM	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x78	FACE	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x79	VFACE	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x7a	AWAY	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x7b	VAWAY	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x7c	REVERSE	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x86	PASSTHRU	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x87	PASSTHRUOFF	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x90	ABORT	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x93	PUBERTY	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x94	NEAR	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x95	HEADLINE	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x96	ADDTIME	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x97	ADDHEALTH	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x98	ADDLIVES	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x99	GRAP	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x9a	FREEZE	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x9b	UNFREEZE	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x9c	FREEZETARGET	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x9d	UNFREEZETARGET	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x9e	TUTORIAL	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xa1	S_Hit1	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xa2	S_Hit2	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xa3	S_Collide1	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xa4	S_Collide2	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xa5	S_Move	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xa6	S_Move2	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xa7	S_Angry	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xa8	S_Happy	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xa9	S_Shoot	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xaa	S_Surprised	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xab	S_Delivery	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xac	S_Perfect	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xad	S_Occ	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xae	S_Near	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xaf	S_Warn	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xb0	S_Explode	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xb1	S_Jump	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xb2	S_LandSoft	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xb3	S_LandHard	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xb4	S_On	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xb5	S_GROUNDDIRT	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xb6	S_GROUNDMUD	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xb7	S_GROUNDGRASS	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xb8	S_GROUNDGRAVEL	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xb9	S_GROUNDSAND	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xba	S_GROUNDSTONE	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xbb	S_GROUNDWATER	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xbc	S_GROUNDWOOD	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xbd	S_GROUNDSIDE	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xbe	S_SPLASH	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xbf	S_POWRGT	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xc0	S_ROCKET	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xc1	S_SUPERJ	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xc2	S_PSPRAY	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xc3	S_MONSTR	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xc4	S_EARTHQ	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xc5	S_HOMING	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xc6	S_FREEZE	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xc7	S_POWOUT	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xc8	S_STUNT	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xc9	S_SECRET	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xca	S_DAMAGE	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xcb	S_ENDGOOD	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xcc	S_ENDBAD	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xcd	S_DIE	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xce	S_PRESET	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xcf	S_HOMTRGT	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xd0	S_ClassA	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xd1	S_ClassC	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xd2	S_Misc1	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xd3	S_Misc2	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xd4	S_Misc3	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x9f	S_QUIET	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xa0	S_QUIET_LOOPS	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xd5	S_BOYHIT	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xd6	S_BUNDLE	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xd7	S_COIN	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xd8	S_CURSMOVE	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xd9	S_CURSSELC	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xda	S_JUMP	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xdb	S_LAND	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xdc	S_PAPHIT	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xdd	S_POWER	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xde	S_THROW	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xdf	S_TURBO	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xe0	S_WOBBLE	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xe1	S_BONTIM	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xe2	S_BONLIF	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xe3	S_BONHLT	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xe4	S_BONGET	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xe5	S_BONHIT	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xbf	S_POWRGT	op.dup	confirmed	gObbKeywords; same value as S_POWRGT (the game's first entry wins in Obb_FindKeywordName); ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xc8	S_STUNT	op.dup	confirmed	gObbKeywords; same value as S_STUNT (the game's first entry wins in Obb_FindKeywordName); ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xce	S_PRESET	op.dup	confirmed	gObbKeywords; same value as S_PRESET (the game's first entry wins in Obb_FindKeywordName); ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xcd	S_DIE	op.dup	confirmed	gObbKeywords; same value as S_DIE (the game's first entry wins in Obb_FindKeywordName); ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xe6	S_SKID	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0xe7	S_LGJUMP	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x7d	DAMAGE	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x7e	DELIVERY	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x7f	PERFECT	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x80	STUNT	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x81	BIGSTUNT	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x83	GETPBOK	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x84	GETPBDIST	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x85	GETPBSIDE	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x88	ROTATE	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x89	BONUS	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x8a	SEND	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x8b	SENDNEXT	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x8c	SENDTARGET	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x8d	SENDCHILD	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x8e	SENDPARENT	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x8f	STOP	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x91	TRANS	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
+0x27	AS_A0	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x27	AS_NONE	AS.alias	confirmed	gObbKeywords; same value as AS_A0 (the game's first entry wins in Obb_FindKeywordName); Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x27	AS_NONAME	AS.alias2	confirmed	gObbKeywords; same value as AS_A0 (the game's first entry wins in Obb_FindKeywordName); Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x28	AS_ANGRY	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x29	AS_ATTACK	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x2a	AS_ATTACK2	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x2b	AS_POSTATTACK	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x30	AS_BEENHIT1	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x31	AS_BEENHIT2	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x32	AS_BEENHIT3	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x33	AS_BEENHIT4	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x2c	AS_BACKHIT1	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x2d	AS_BACKHIT2	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x2e	AS_BEENBACKHIT1	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x2f	AS_BEENBACKHIT2	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x34	AS_BEENCAUGHT	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x35	AS_BEENJERKED	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x36	AS_BEENSURPRISED	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x37	AS_BEENSURPRISED2	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x38	AS_CATCH	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x39	AS_CAUGHT	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x3a	AS_COLLISION	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x3b	AS_CPR	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x3c	AS_CRACKLE	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x3d	AS_CREATED	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x3e	AS_DELIVERED	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x3f	AS_DELIVERY	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x40	AS_DEPERCH	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x41	AS_DOGDGE	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x42	AS_DOWN	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x43	AS_DROP	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x44	AS_EAT	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x45	AS_ENTER	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x45	AS_EXPLODE	AS.alias	confirmed	gObbKeywords; same value as AS_ENTER (the game's first entry wins in Obb_FindKeywordName); Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x47	AS_FROZEN	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x48	AS_HAPPY	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x49	AS_HIT1	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x4a	AS_HIT2	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x4b	AS_HIT3	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x4c	AS_HIT4	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x4d	AS_IDLE	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x4e	AS_IDLE2	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x4f	AS_JERKED	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x50	AS_KO	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x51	AS_LAUNCHED	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x52	AS_LIFT	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x53	AS_LIGHTNING	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x54	AS_LOWER	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x55	AS_MOVE	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x56	AS_MOVE2	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x57	AS_MOVE3	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x58	AS_OCC	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x59	AS_OCC2	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x5a	AS_ON	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x5b	AS_PARTICLE	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x5d	AS_POUNCE	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x5c	AS_PERFECT	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x5e	AS_PREATT	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x5f	AS_PREMOVE	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x60	AS_PRESHOOT	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x61	AS_RESET	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x62	AS_RETREAT	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x63	AS_RISE	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x64	AS_RIVAL	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x65	AS_ROTATE	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x66	AS_RUNSHOOT	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x67	AS_SHOOT	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x68	AS_SHOOT2	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x69	AS_SIREN	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x6a	AS_STALK	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x6b	AS_STOP	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x6c	AS_SURPRISED	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x6d	AS_SURPRISED2	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x6e	AS_UP	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x6f	AS_VICTORY	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x70	AS_YELL	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x71	AS_SITPED	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x72	AS_UPHILPED	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x73	AS_STANDPED	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x74	AS_SKIDLEFT	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x75	AS_SKDLFPOP	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x76	AS_SKIDRT	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x77	AS_SKDRTPOP	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x78	AS_SMBNYHOP	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x79	AS_SMBNFALL	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x7a	AS_SMBNLAND	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x7b	AS_SITCOAST	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x7c	AS_STNDCOST	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x7d	AS_WHEELPOP	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x7e	AS_WHEELRID	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x7f	AS_WHEELDWN	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x80	AS_BGBNYHOP	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x81	AS_BGBNFALL	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x82	AS_BGBNLAND	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x83	AS_R1THRW	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x84	AS_R1WINDUP	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x85	AS_R1LOOP	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x86	AS_R1PWTHRW	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x87	AS_R2THRW	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x88	AS_R2WINDUP	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x89	AS_R2LOOP	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x8a	AS_R2PWTHRW	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x8b	AS_THR1UPRR	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x8c	AS_THR2UPRR	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x8d	AS_TURBO	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x8e	AS_HOLDBRK	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x8f	AS_STOPR	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x90	AS_STOPTRNR	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x91	AS_STOPL	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x92	AS_STOPTRNL	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x93	AS_BCKFLP1	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x94	AS_BCKFLP2	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x95	AS_BCKFLP3	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x96	AS_TBLTOP1	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x97	AS_TBLTOP2	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x98	AS_TBLTOP3	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x99	AS_HNDSTND1	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x9a	AS_HNDSTND2	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x9b	AS_HNDSTND3	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x9c	AS_TAILWHP1	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x9d	AS_TAILWHP2	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x9e	AS_TAILWHP3	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x9f	AS_TRBOPDL	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0xa0	AS_TRBOCOST	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0xa1	AS_LANDFRNT	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0xa2	AS_LANDBACK	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0xa3	AS_CRSHFRNT	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0xa4	AS_STUNCRSF	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0xa5	AS_CRSHBACK	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0xa6	AS_STUNCRSB	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0xa7	AS_CRSHLEFT	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0xa8	AS_STUNCRSL	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0xa9	AS_CRSHRGHT	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0xaa	AS_STUNCRSR	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0xab	AS_L1THRW	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0xac	AS_L1WINDUP	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0xad	AS_L1LOOP	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0xae	AS_L1PWTHRW	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0xaf	AS_WOBBLE	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0xb0	AS_BRAKE	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0xb1	AS_WOBLL2	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0xb2	AS_WOBLR2	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0xb3	AS_VIC1	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0xb4	AS_VIC1LP	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0xb5	AS_VIC2	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0xb6	AS_VIC2LP	AS	confirmed	gObbKeywords; Obb_Load BehaviorStates AnimationState: BehaviorState token; enterBehavior plays the animation with that token
+0x2a	MS_Stationary	MS	confirmed	gObbKeywords; Obb_Load MotionStates: the token MotionStateFactory::create makes an action from
+0x2b	MS_Rotating	MS	confirmed	gObbKeywords; Obb_Load MotionStates: the token MotionStateFactory::create makes an action from
+0x2c	MS_Aiming	MS	confirmed	gObbKeywords; Obb_Load MotionStates: the token MotionStateFactory::create makes an action from
+0x29	MS_Attached	MS	confirmed	gObbKeywords; Obb_Load MotionStates: the token MotionStateFactory::create makes an action from
+0x28	MS_Animation	MS	confirmed	gObbKeywords; Obb_Load MotionStates: the token MotionStateFactory::create makes an action from
+0x2d	MS_Circling	MS	confirmed	gObbKeywords; Obb_Load MotionStates: the token MotionStateFactory::create makes an action from
+0x2e	MS_StrictPath	MS	confirmed	gObbKeywords; Obb_Load MotionStates: the token MotionStateFactory::create makes an action from
+0x2f	MS_FlexiblePath	MS	confirmed	gObbKeywords; Obb_Load MotionStates: the token MotionStateFactory::create makes an action from
+0x30	MS_Wander	MS	confirmed	gObbKeywords; Obb_Load MotionStates: the token MotionStateFactory::create makes an action from
+0x31	MS_Flee	MS	confirmed	gObbKeywords; Obb_Load MotionStates: the token MotionStateFactory::create makes an action from
+0x32	MS_Chase	MS	confirmed	gObbKeywords; Obb_Load MotionStates: the token MotionStateFactory::create makes an action from
+0x33	MS_ChaseDumb	MS	confirmed	gObbKeywords; Obb_Load MotionStates: the token MotionStateFactory::create makes an action from
+0x34	MS_Homing	MS	confirmed	gObbKeywords; Obb_Load MotionStates: the token MotionStateFactory::create makes an action from
+0x35	MS_Slide	MS	confirmed	gObbKeywords; Obb_Load MotionStates: the token MotionStateFactory::create makes an action from
+0x36	MS_Goto	MS	confirmed	gObbKeywords; Obb_Load MotionStates: the token MotionStateFactory::create makes an action from
+0x38	MS_Flying	MS	confirmed	gObbKeywords; Obb_Load MotionStates: the token MotionStateFactory::create makes an action from
+0x3c	MS_Forward	MS	confirmed	gObbKeywords; Obb_Load MotionStates: the token MotionStateFactory::create makes an action from
+0x39	MS_Falling	MS	confirmed	gObbKeywords; Obb_Load MotionStates: the token MotionStateFactory::create makes an action from
+0x3a	MS_Driving	MS	confirmed	gObbKeywords; Obb_Load MotionStates: the token MotionStateFactory::create makes an action from
+0x3b	MS_Rising	MS	confirmed	gObbKeywords; Obb_Load MotionStates: the token MotionStateFactory::create makes an action from
+0x3d	MS_StrippedVel	MS	confirmed	gObbKeywords; Obb_Load MotionStates: the token MotionStateFactory::create makes an action from
+0x3e	MS_Riding	MS	confirmed	gObbKeywords; Obb_Load MotionStates: the token MotionStateFactory::create makes an action from
+0x3f	MS_Airborn	MS	confirmed	gObbKeywords; Obb_Load MotionStates: the token MotionStateFactory::create makes an action from
+0x40	MS_Wheelie	MS	confirmed	gObbKeywords; Obb_Load MotionStates: the token MotionStateFactory::create makes an action from
+0x41	MS_Skidding	MS	confirmed	gObbKeywords; Obb_Load MotionStates: the token MotionStateFactory::create makes an action from
+0x42	MS_Wobbling	MS	confirmed	gObbKeywords; Obb_Load MotionStates: the token MotionStateFactory::create makes an action from
+0x43	MS_Crashing	MS	confirmed	gObbKeywords; Obb_Load MotionStates: the token MotionStateFactory::create makes an action from
+0x44	MS_Smashing	MS	confirmed	gObbKeywords; Obb_Load MotionStates: the token MotionStateFactory::create makes an action from
+0x27	EV_None	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x28	EV_HitPaper	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x29	EV_HitPPaper	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x2a	EV_HitFriend	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x2b	EV_HitEnemy	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x2c	EV_Bump	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x2d	EV_Hit	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x2e	EV_Slam	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x2f	EV_Smash	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x30	EV_Active	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x31	EV_NotActive	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x32	EV_Timer	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x33	EV_Near	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x34	EV_AnimOver	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x35	EV_AnimLooped	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x36	EV_LevelOver	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x37	EV_Unpause	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x38	EV_EnterRegion	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x39	EV_LeaveRegion	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x3a	EV_AnimFrame	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x3b	EV_Register1	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x3c	EV_Register2	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x3d	EV_PathComplete	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x3e	EV_PathLoop	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x3f	EV_PathNode0	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x40	EV_PathNode1	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x41	EV_PathNode2	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x42	EV_PathNode3	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x43	EV_PathNode4	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x44	EV_PathNode5	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x45	EV_PathNode6	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x46	EV_PathNode7	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x47	EV_Delivery	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x48	EV_Perfect	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x49	EV_Damage	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x4a	EV_InitBehavior	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x4b	EV_ExitBehavior	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x4c	EV_Stunt	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x4d	EV_BigStunt	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x4e	EV_Happy	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x4f	EV_Neutral	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x50	EV_Unhappy	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x51	EV_Created	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x52	EV_Timer0	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x53	EV_Timer1	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x54	EV_Timer2	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x55	EV_Timer3	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x56	EV_Timer4	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x57	EV_Timer5	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x58	EV_Timer6	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x59	EV_Timer7	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x52	EV_T0	EV.alias	confirmed	gObbKeywords; same value as EV_Timer0 (the game's first entry wins in Obb_FindKeywordName); Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x53	EV_T1	EV.alias	confirmed	gObbKeywords; same value as EV_Timer1 (the game's first entry wins in Obb_FindKeywordName); Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x54	EV_T2	EV.alias	confirmed	gObbKeywords; same value as EV_Timer2 (the game's first entry wins in Obb_FindKeywordName); Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x55	EV_T3	EV.alias	confirmed	gObbKeywords; same value as EV_Timer3 (the game's first entry wins in Obb_FindKeywordName); Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x56	EV_T4	EV.alias	confirmed	gObbKeywords; same value as EV_Timer4 (the game's first entry wins in Obb_FindKeywordName); Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x57	EV_T5	EV.alias	confirmed	gObbKeywords; same value as EV_Timer5 (the game's first entry wins in Obb_FindKeywordName); Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x58	EV_T6	EV.alias	confirmed	gObbKeywords; same value as EV_Timer6 (the game's first entry wins in Obb_FindKeywordName); Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x59	EV_T7	EV.alias	confirmed	gObbKeywords; same value as EV_Timer7 (the game's first entry wins in Obb_FindKeywordName); Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x5a	EV_Send0	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x5b	EV_Send1	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x5c	EV_Send2	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x5d	EV_Send3	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x5e	EV_Send4	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x5f	EV_Send5	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x60	EV_Send6	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x61	EV_Send7	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x62	EV_Accelerate	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x63	EV_NoAccelerate	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x64	EV_Brake	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x65	EV_NoBrake	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x66	EV_TurnLeft	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x67	EV_NoTurnLeft	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x68	EV_TurnRight	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x69	EV_NoTurnRight	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x6a	EV_SkidTurnLeft	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x6b	EV_NoSkidTurnLeft	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x6c	EV_SkidTurnRight	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x6d	EV_NoSkidTurnRight	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x6e	EV_BunnyHopWindup	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x6f	EV_ShortBunnyHop	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x70	EV_FullBunnyHop	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x71	EV_LeanForward	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x72	EV_NoLeanForward	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x73	EV_LeanBackward	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x74	EV_NoLeanBackward	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x75	EV_Wheelie	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x76	EV_PowerupWindup	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x77	EV_ActivatePowerup	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x78	EV_ThrowPaperLeftWindup	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x79	EV_ThrowPaperLeft	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x7a	EV_ThrowPowerPaperLeft	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x7b	EV_ThrowPaperRightWindup	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x7c	EV_ThrowPaperRight	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x7d	EV_ThrowPowerPaperRight	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x7e	EV_Pose1	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x7f	EV_NoPose1	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x80	EV_Pose2	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x81	EV_NoPose2	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x82	EV_Pose3	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x83	EV_NoPose3	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x84	EV_Pose4	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x85	EV_NoPose4	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x86	EV_Launched	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x87	EV_LandHard	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x88	EV_LandSoft	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x89	EV_LandFront	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x8a	EV_LandBack	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x8b	EV_Stand	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
+0x8c	EV_Sit	EV	confirmed	gObbKeywords; Obb_Load Timers EVENT, Obb_CompileScript EVENT: the message key ScriptedObject::handleEvent runs
