@@ -9,6 +9,7 @@
 #include "src/main/srb_reader.h"
 #include "src/main/name_utils.h"
 #include "src/seg2/cheat_codes.h"
+#include "ids/tokens/srb.h"
 
 #ifdef NON_MATCHING
 // Reads the next token as a string (a virtual call: the parser is reached through a pointer).
@@ -19,12 +20,13 @@ static inline u8* nextString(GolFileParser* parser) {
 
 // GolFileParser::expectCloseBrace, inline.
 static inline void expectCloseBrace(GolFileParser* parser) {
-    parser->expectToken(6);
+    parser->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-// Reads `<name>.SRB` if it exists: per entry a kind (token 0x29 + kind) and a sound name, looked
-// up in the table gSfxRegistry and stored in `sounds`. The SCREAM and THUNK cheats replace the
-// sounds of kinds 0 and 1 with "SCREAM" or "METALBIG".
+// Reads `<name>.SRB` if it exists: per entry a keyword SRB_S_Hit1 + k, entry k of the bank (the
+// game's sound id S_Hit1 + k), and a sound name, looked up in gSfxRegistry. The entries fill
+// `sounds` from the last index down. The SCREAM and THUNK cheats replace the sounds of entries 0
+// and 1 (S_Hit1, S_Hit2) with "SCREAM" or "METALBIG".
 void SfxBank_ReadSrb(const char* name, void* sounds) {  // differs: the count is copied to $s1 two instructions later
     char path[16];
     GolBinParser parser;
@@ -41,23 +43,23 @@ void SfxBank_ReadSrb(const char* name, void* sounds) {  // differs: the count is
     }
     parser.selectDriver(path);
     parser.nextToken();
-    parser.expectToken(7);
+    parser.expectToken(TOKEN_OPEN_BRACKET);
     count = parser.readInt();
-    parser.expectToken(8);
-    parser.expectToken(5);
+    parser.expectToken(TOKEN_CLOSE_BRACKET);
+    parser.expectToken(TOKEN_OPEN_BRACE);
     ((SfxBank*)sounds)->allocate(count);
     table = gSfxRegistry;
     i = count;
     while (--i != 0xFFFF) {
         s32 token = parser.nextToken();
         Name8_Copy(effect, (char*)nextString(&parser));
-        if (gCheatCodes->scream != 0 && (u32)(token - 0x29) < 2) {
+        if (gCheatCodes->scream != 0 && (u32)(token - SRB_S_Hit1) < 2) {
             Name8_Copy(effect, "SCREAM");
         }
-        if (gCheatCodes->thunk != 0 && (u32)(token - 0x29) < 2) {
+        if (gCheatCodes->thunk != 0 && (u32)(token - SRB_S_Hit1) < 2) {
             Name8_Copy(effect, "METALBIG");
         }
-        ((SfxBank*)sounds)->setEntry(i, token - 0x29, ((SfxRegistry*)table)->findInSet(name, effect));
+        ((SfxBank*)sounds)->setEntry(i, token - SRB_S_Hit1, ((SfxRegistry*)table)->findInSet(name, effect));
     }
     expectCloseBrace(&parser);
     parser.close();

@@ -70,6 +70,21 @@ value	name	context	status	evidence
 0x95	Camera		tentative	Ldb_Read -> Ldb_ReadPlacement: LevelDb 0x1C, 0x34, 0x28 (position, direction, up): name a guess
 0x98	Tick		tentative	command event: UiCommandItem::advance (with dt)
 0x9a	MapScreenEye		tentative	Ldb_ReadProps (skipped keyword): Props4::unkA4 -> GameSubContext 0x198, the map screen eye (applyLevelPlacement)
+0x2b	Unk2B		tentative	Ldb_Read: a string, skipped (no file has it)
+0x2e	Unk2E		tentative	Ldb_SkipRecords: accepted alone (0x2E..0x31), dropped
+0x2f	Unk2F		tentative	Ldb_SkipRecords: accepted alone (0x2E..0x31), dropped
+0x30	Unk30		tentative	Ldb_SkipRecords: accepted alone (0x2E..0x31), dropped
+0x31	Unk31		tentative	Ldb_SkipRecords: accepted alone (0x2E..0x31), dropped
+0x32	Unk32		tentative	Ldb_SkipRecords: a token and an int follow, dropped
+0x35	Unk35		tentative	Ldb_ReadObject: one token follows, skipped (no file has it)
+0x3c	Unk3C		tentative	Ldb_ReadObject: ObjectRecord::unk4B (int); no reader found
+0x40	Unk40		tentative	Ldb_ReadObject: a token and an int, then 0x53, dropped (no file has it)
+0x53	Unk53		tentative	Ldb_ReadObject: must follow 0x40's operands, else a parse error
+0x42	Unk42		tentative	Ldb_ReadPaths: Path::unk1C = 1, before the closure (no file has it)
+0x45	PathType0		tentative	Ldb_ReadPaths: Path::type 0 (Path::interpolate has no case for it)
+0x48	PathType3		tentative	Ldb_ReadPaths: Path::type 3 (Path::interpolate has no case for it)
+0x4e	Unk4E		tentative	Ldb_ReadObject: an int, dropped
+0x51	Unk51		tentative	Ldb_ReadObject: a token and an int, dropped
 0x68	SetSfxVolume		tentative	command key: gUiCommandHandlers -> UiCmd_SetSfxVolume
 0x69	SetMusicVolume		tentative	command key: UiCmd_SetMusicVolume
 0x6a	LeaveSoundMenu		tentative	command key: UiCmd_LeaveSoundMenu
@@ -95,9 +110,9 @@ value	name	context	status	evidence
 0x8e	PrevLevelN		tentative	command key: UiCmd_PrevLevelN
 0x96	ResetAttract		tentative	command key: UiCmd_ResetAttract
 0x97	CountdownToDemo		tentative	command key: UiCmd_CountdownToDemo
-0x9b	PlayMusic1C		tentative	command key: UiCmd_PlayMusic1C
-0x9c	PlayMusic1D		tentative	command key: UiCmd_PlayMusic1D
-0x9d	PlayMusic1E		tentative	command key: UiCmd_PlayMusic1E
+0x9b	PlayMainUiMusic		tentative	command key: UiCmd_PlayMainUiMusic (SONG_MAINUI)
+0x9c	PlayTallyMusic		tentative	command key: UiCmd_PlayTallyMusic (SONG_TALLY)
+0x9d	PlayCreditsMusic		tentative	command key: UiCmd_PlayCreditsMusic (SONG_CREDITS)
 0x9e	LeaveFrontEnd		tentative	command key: func_800D97E4 (leaves the front end: result 0x4E in state 1, else on to state 1)
 0x9f	ShowPakDelete		tentative	command key: UiCmd_ShowPakDelete
 0xa0	PakAbortDelete		tentative	command key: UiCmd_PakAbortDelete

@@ -596,7 +596,7 @@ void UiCommand::setName(const char* name) {
     strcpy(this->name, name);
 }
 
-// Handler 0x6B.
+// Handler of the LDB_SetDifficulty key.
 #ifdef NON_MATCHING
 void UiCmd_SetDifficulty(u32 arg) {  // differs: v0/v1 swapped in the modulo
     gGameSettings->setDifficulty(arg % 3);
@@ -851,7 +851,7 @@ void UiCmd_ShowSdls() {
 INCLUDE_ASM("src/seg2/ui_commands", UiCmd_ShowSdls);
 #endif
 
-// Handler 0x69: the music volume.
+// Handler of the LDB_SetMusicVolume key: the music volume.
 void UiCmd_SetMusicVolume(u8 volume) {
     gGameSettings->setMusicVolume(volume);
     gMusicPlayer->setVolume(volume);

@@ -18,6 +18,7 @@
 #include "src/seg2/ui_commands.h"
 #include "src/seg2/world_collision.h"
 #include "src/seg2/ldb_reader.h"
+#include "ids/tokens/ldb.h"
 
 INCLUDE_RODATA("src/seg2/ldb_reader", D_800B22F0);
 
@@ -68,15 +69,15 @@ void Ldb_ReadProps(s32 slot, ObjectRecord* rec, GolFileParser* parser) {  // dif
         case 2: {
             ObjectRecord_Props2* props = (ObjectRecord_Props2*)rec->props;
             if (slot == 12) {
-                parser->expectToken(7);
+                parser->expectToken(TOKEN_OPEN_BRACKET);
                 u8 n = parser->readInt();
-                parser->expectToken(8);
-                parser->expectToken(5);
+                parser->expectToken(TOKEN_CLOSE_BRACKET);
+                parser->expectToken(TOKEN_OPEN_BRACE);
                 for (u8 i = 0; i < n; i++) {
                     strcpy(props->options[i], (char*)nextString(parser));
                     props->count++;
                 }
-                parser->expectToken(6);
+                parser->expectToken(TOKEN_CLOSE_BRACE);
             } else {
                 strcpy(props->names[slot], (char*)nextString(parser));
             }
@@ -85,12 +86,12 @@ void Ldb_ReadProps(s32 slot, ObjectRecord* rec, GolFileParser* parser) {  // dif
         case 3: {
             ObjectRecord_Props3* props = (ObjectRecord_Props3*)rec->props;
             if (slot == 13) {
-                parser->expectToken(5);
+                parser->expectToken(TOKEN_OPEN_BRACE);
                 parser->nextToken();
                 *(f32*)&props->rowSpacing = parser->readFloat();
                 parser->nextToken();
                 props->rowsShown = parser->readInt();
-                parser->expectToken(6);
+                parser->expectToken(TOKEN_CLOSE_BRACE);
             } else {
                 strcpy(props->names[slot], (char*)nextString(parser));
             }
@@ -99,14 +100,14 @@ void Ldb_ReadProps(s32 slot, ObjectRecord* rec, GolFileParser* parser) {  // dif
         case 6: {
             ObjectRecord_Props6* props = (ObjectRecord_Props6*)rec->props;
             if (slot == 15) {
-                parser->expectToken(5);
+                parser->expectToken(TOKEN_OPEN_BRACE);
                 parser->nextToken();
                 u32 n = parser->readInt();
                 props->lineCount = n;
                 for (u8 i = 0; i < n; i++) {
                     strcpy((char*)&props->entries[i], (char*)nextString(parser));
                 }
-                parser->expectToken(6);
+                parser->expectToken(TOKEN_CLOSE_BRACE);
             } else {
                 strcpy(props->names[slot], (char*)nextString(parser));
             }
@@ -116,13 +117,13 @@ void Ldb_ReadProps(s32 slot, ObjectRecord* rec, GolFileParser* parser) {  // dif
             ObjectRecord_Props7* props = (ObjectRecord_Props7*)rec->props;
             if (slot == 17) {
                 u8 c[4];
-                parser->expectToken(5);
+                parser->expectToken(TOKEN_OPEN_BRACE);
                 c[0] = parser->readInt();
                 c[1] = parser->readInt();
                 c[2] = parser->readInt();
                 c[3] = parser->readInt();
                 memcpy(props->color2, c, 4);
-                parser->expectToken(6);
+                parser->expectToken(TOKEN_CLOSE_BRACE);
             } else {
                 strcpy(props->names[slot], (char*)nextString(parser));
             }
@@ -133,7 +134,7 @@ void Ldb_ReadProps(s32 slot, ObjectRecord* rec, GolFileParser* parser) {  // dif
             if (slot == 14) {
                 Vec3f v;
                 f32 pair[2];
-                parser->expectToken(5);
+                parser->expectToken(TOKEN_OPEN_BRACE);
                 strcpy(props->level, (char*)nextString(parser));
                 parser->nextToken();
                 v.x = parser->readFloat();
@@ -157,7 +158,7 @@ void Ldb_ReadProps(s32 slot, ObjectRecord* rec, GolFileParser* parser) {  // dif
                 v.y = parser->readFloat();
                 v.z = parser->readFloat();
                 *(Vec3f*)&props->unkA4 = v;
-                parser->expectToken(6);
+                parser->expectToken(TOKEN_CLOSE_BRACE);
             } else {
                 strcpy(props->names[slot], (char*)nextString(parser));
             }
@@ -166,9 +167,9 @@ void Ldb_ReadProps(s32 slot, ObjectRecord* rec, GolFileParser* parser) {  // dif
         case 5: {
             ObjectRecord_Props5* props = (ObjectRecord_Props5*)rec->props;
             if (slot == 16) {
-                parser->expectToken(5);
+                parser->expectToken(TOKEN_OPEN_BRACE);
                 switch (parser->nextToken()) {
-                    case 0x6E:
+                    case LDB_Blink:
                         props->blinks = parser->readInt();
                         props->onTime = parser->readInt();
                         props->offTime = parser->readInt();
@@ -178,7 +179,7 @@ void Ldb_ReadProps(s32 slot, ObjectRecord* rec, GolFileParser* parser) {  // dif
                         parser->nextToken();
                         props->delay = parser->readFloat();
                         break;
-                    case 0x6F:
+                    case LDB_Scroll:
                         props->scrolls = parser->readInt();
                         props->scrollStep = parser->readFloat();
                         props->direction = parser->readInt();
@@ -190,12 +191,12 @@ void Ldb_ReadProps(s32 slot, ObjectRecord* rec, GolFileParser* parser) {  // dif
                         parser->nextToken();
                         props->delay = parser->readFloat();
                         break;
-                    case 0x78:
+                    case LDB_Static:
                         parser->nextToken();
                         strcpy(props->caption, (char*)nextString(parser));
                         break;
                 }
-                parser->expectToken(6);
+                parser->expectToken(TOKEN_CLOSE_BRACE);
             } else {
                 strcpy(props->names[slot], (char*)nextString(parser));
             }
@@ -290,22 +291,22 @@ void Ldb_ReadPropsHidden(ObjectRecord* rec, GolFileParser* parser) {
 }
 
 #ifdef NON_MATCHING
-// Reads the record's paths: `[n] [mask]`, then per unmasked path its anchoring (0x4A relative,
-// 0x4B absolute), flags until its closure (0x42, then 0x43 closed or 0x44 open), its type (0x45
-// .. 0x48; 0x47 with a tension) and `[nodes]` flag and position each.
+// Reads the record's paths: `[n] [mask]`, then per unmasked path its anchoring (Relative or
+// Absolute), flags until its closure (Unk42, then Closed or Open), its type (PathType0, Polyline,
+// Spline with a tension, PathType3) and `[nodes]` flag and position each.
 void Ldb_ReadPaths(GolFileParser* parser, ObjectRecord* rec) {  // differs: the closure loop and type switch lay out differently, one instruction short
     LdbMask bits;
     u32 mask;
     Vec3f v;
-    parser->expectToken(7);
+    parser->expectToken(TOKEN_OPEN_BRACKET);
     u32 count = parser->readInt();
     rec->allocItems(count);
-    parser->expectToken(8);
-    parser->expectToken(7);
+    parser->expectToken(TOKEN_CLOSE_BRACKET);
+    parser->expectToken(TOKEN_OPEN_BRACKET);
     mask = parser->readInt();
     rec->masks[0] = mask;
-    parser->expectToken(8);
-    parser->expectToken(5);
+    parser->expectToken(TOKEN_CLOSE_BRACKET);
+    parser->expectToken(TOKEN_OPEN_BRACE);
     initMask(&bits, &mask);
     for (u32 i = 0; i < count; i++) {
         if (isSkipped(&bits)) {
@@ -314,25 +315,25 @@ void Ldb_ReadPaths(GolFileParser* parser, ObjectRecord* rec) {  // differs: the 
         Path* path = &rec->getItems()[i];
         s32 done;
         switch (parser->nextToken()) {
-            case 0x4A:
+            case LDB_Relative:
                 path->setRelative(NULL, 1);
                 break;
-            case 0x4B:
+            case LDB_Absolute:
                 path->setRelative(NULL, 0);
                 break;
         }
         done = FALSE;
         while (!done) {
             switch (parser->nextToken()) {
-                case 0x42:
+                case LDB_Unk42:
                     path->unk1C = 1;
                     break;
-                case 0x43:
+                case LDB_Closed:
                     path->closed = 1;
                     path->updateLengths();
                     done = TRUE;
                     break;
-                case 0x44:
+                case LDB_Open:
                     path->closed = 0;
                     path->updateLengths();
                     done = TRUE;
@@ -340,25 +341,25 @@ void Ldb_ReadPaths(GolFileParser* parser, ObjectRecord* rec) {  // differs: the 
             }
         }
         switch (parser->nextToken()) {
-            case 0x45:
+            case LDB_PathType0:
                 path->type = 0;
                 break;
-            case 0x46:
+            case LDB_Polyline:
                 path->type = 1;
                 break;
-            case 0x47:
+            case LDB_Spline:
                 path->type = 2;
                 path->setTension(parser->readFloat());
                 break;
-            case 0x48:
+            case LDB_PathType3:
                 path->type = 3;
                 break;
         }
-        parser->expectToken(7);
+        parser->expectToken(TOKEN_OPEN_BRACKET);
         u32 n = parser->readInt();
         path->grow(n);
-        parser->expectToken(8);
-        parser->expectToken(5);
+        parser->expectToken(TOKEN_CLOSE_BRACKET);
+        parser->expectToken(TOKEN_OPEN_BRACE);
         for (u32 j = 0; j < n; j++) {
             path->setNodeFlag(j, parser->readInt());
             v.x = parser->readFloat();
@@ -367,29 +368,29 @@ void Ldb_ReadPaths(GolFileParser* parser, ObjectRecord* rec) {  // differs: the 
             path->setNode(j, &v);
         }
         path->updateLengths();
-        parser->expectToken(6);
+        parser->expectToken(TOKEN_CLOSE_BRACE);
     }
-    parser->expectToken(6);
+    parser->expectToken(TOKEN_CLOSE_BRACE);
 }
 #else
 INCLUDE_ASM("src/seg2/ldb_reader", Ldb_ReadPaths);
 #endif
 
-// Reads the record's spheres: `[n] [mask]`, then per unmasked sphere its anchoring (0x4A/0x4B),
-// radius and position.
+// Reads the record's spheres: `[n] [mask]`, then per unmasked sphere its anchoring (Relative or
+// Absolute), radius and position.
 void Ldb_ReadSpheres(GolFileParser* parser, ObjectRecord* rec) {
     LdbMask bits;
     u32 mask;
     Vec3f v;
-    parser->expectToken(7);
+    parser->expectToken(TOKEN_OPEN_BRACKET);
     u32 count = parser->readInt();
     rec->allocSpheres(count);
-    parser->expectToken(8);
-    parser->expectToken(7);
+    parser->expectToken(TOKEN_CLOSE_BRACKET);
+    parser->expectToken(TOKEN_OPEN_BRACKET);
     mask = parser->readInt();
     rec->masks[1] = mask;
-    parser->expectToken(8);
-    parser->expectToken(5);
+    parser->expectToken(TOKEN_CLOSE_BRACKET);
+    parser->expectToken(TOKEN_OPEN_BRACE);
     initMask(&bits, &mask);
     for (u32 i = 0; i < count; i++) {
         if (isSkipped(&bits)) {
@@ -397,10 +398,10 @@ void Ldb_ReadSpheres(GolFileParser* parser, ObjectRecord* rec) {
         }
         Region* sphere = &rec->getSpheres()[i];
         switch (parser->nextToken()) {
-            case 0x4A:
+            case LDB_Relative:
                 sphere->setAttached(1);
                 break;
-            case 0x4B:
+            case LDB_Absolute:
                 sphere->setAttached(0);
                 break;
         }
@@ -410,7 +411,7 @@ void Ldb_ReadSpheres(GolFileParser* parser, ObjectRecord* rec) {
         v.z = parser->readFloat();
         sphere->setWorldPos(&v);
     }
-    parser->expectToken(6);
+    parser->expectToken(TOKEN_CLOSE_BRACE);
 }
 
 // Reads the record's data blocks: `[n] [mask]`, then per unmasked block a name and `[size]` ints.
@@ -418,15 +419,15 @@ void Ldb_ReadDataBlocks(GolFileParser* parser, ObjectRecord* rec) {
     LdbMask bits;
     u32 mask;
     char name[8];
-    parser->expectToken(7);
+    parser->expectToken(TOKEN_OPEN_BRACKET);
     u32 count = parser->readInt();
     rec->allocGroupDefs(count);
-    parser->expectToken(8);
-    parser->expectToken(7);
+    parser->expectToken(TOKEN_CLOSE_BRACKET);
+    parser->expectToken(TOKEN_OPEN_BRACKET);
     mask = parser->readInt();
     rec->masks[2] = mask;
-    parser->expectToken(8);
-    parser->expectToken(5);
+    parser->expectToken(TOKEN_CLOSE_BRACKET);
+    parser->expectToken(TOKEN_OPEN_BRACE);
     initMask(&bits, &mask);
     for (u32 i = 0; i < count; i++) {
         if (isSkipped(&bits)) {
@@ -436,18 +437,18 @@ void Ldb_ReadDataBlocks(GolFileParser* parser, ObjectRecord* rec) {
         GroupDef* block = &rec->getGroupDefs()[i];
         Name8_Copy(name, (char*)nextString(parser));
         block->setName(name);
-        parser->expectToken(7);
+        parser->expectToken(TOKEN_OPEN_BRACKET);
         u32 size = parser->readInt();
         block->alloc(size);
-        parser->expectToken(8);
-        parser->expectToken(5);
+        parser->expectToken(TOKEN_CLOSE_BRACKET);
+        parser->expectToken(TOKEN_OPEN_BRACE);
         while (j < size) {
             u8 v = parser->readInt();
             block->data[j++] = v;
         }
-        parser->expectToken(6);
+        parser->expectToken(TOKEN_CLOSE_BRACE);
     }
-    parser->expectToken(6);
+    parser->expectToken(TOKEN_CLOSE_BRACE);
 }
 
 #ifdef NON_MATCHING
@@ -455,15 +456,15 @@ void Ldb_ReadDataBlocks(GolFileParser* parser, ObjectRecord* rec) {
 static inline void readValues(GolFileParser* parser, ObjectRecord* rec) {
     LdbMask bits;
     u32 mask;
-    parser->expectToken(7);
+    parser->expectToken(TOKEN_OPEN_BRACKET);
     u32 count = parser->readInt();
     rec->allocValues(count);
-    parser->expectToken(8);
-    parser->expectToken(7);
+    parser->expectToken(TOKEN_CLOSE_BRACKET);
+    parser->expectToken(TOKEN_OPEN_BRACKET);
     mask = parser->readInt();
     rec->masks[3] = mask;
-    parser->expectToken(8);
-    parser->expectToken(5);
+    parser->expectToken(TOKEN_CLOSE_BRACKET);
+    parser->expectToken(TOKEN_OPEN_BRACE);
     initMask(&bits, &mask);
     for (u32 i = 0; i < count; i++) {
         if (isSkipped(&bits)) {
@@ -471,7 +472,7 @@ static inline void readValues(GolFileParser* parser, ObjectRecord* rec) {
         }
         rec->getValues()[i] = parser->readInt();
     }
-    parser->expectToken(6);
+    parser->expectToken(TOKEN_CLOSE_BRACE);
 }
 
 // The counter ReadObject raises around the setUp/setDir calls (a word in world_collision's
@@ -480,31 +481,32 @@ static inline void readValues(GolFileParser* parser, ObjectRecord* rec) {
 
 // Reads the object list: `[n] {` then per object its tokens until `}`: kind, name (its
 // description, marked used), position, up, direction, placement, ..., paths, spheres, data
-// blocks, values, flags, variant, coin and the properties block's entries (0x56..0x93 by slot).
+// blocks, values, flags, variant, coin and the properties block's entries (link and block
+// keywords, by slot).
 void Ldb_ReadObject(ObjectDescDb* db, LevelDb* section, GolFileParser* parser, s32* count) {  // differs: case order and registers, one instruction short; the axis counter is reached through gWorldCollision
     Vec3f a;
     Vec3f b;
     Vec3f c;
     char name[8];
-    parser->expectToken(7);
+    parser->expectToken(TOKEN_OPEN_BRACKET);
     parser->readInt();
     s32 n = parser->intValue;
-    parser->expectToken(8);
-    parser->expectToken(5);
+    parser->expectToken(TOKEN_CLOSE_BRACKET);
+    parser->expectToken(TOKEN_OPEN_BRACE);
     for (s32 i = 0; i < n; i++) {
-        parser->expectToken(5);
+        parser->expectToken(TOKEN_OPEN_BRACE);
         ObjectRecord* rec = gObjectRecordList->add(NULL);
         s32 token;
-        while ((token = parser->nextToken()) != 6) {
+        while ((token = parser->nextToken()) != TOKEN_CLOSE_BRACE) {
             switch (token) {
-                case 0x34:
+                case LDB_Id:
                     parser->nextToken();
                     rec->setId(parser->readInt());
                     break;
-                case 0x35:
+                case LDB_Unk35:
                     parser->nextToken();
                     break;
-                case 0x36: {
+                case LDB_Desc: {
                     u8* s = nextString(parser);
                     rec->setName((char*)s);
                     Name8_Copy(name, (char*)s);
@@ -512,13 +514,13 @@ void Ldb_ReadObject(ObjectDescDb* db, LevelDb* section, GolFileParser* parser, s
                     rec->desc->mark();
                     break;
                 }
-                case 0x37:
+                case LDB_Position:
                     a.x = parser->readFloat();
                     a.y = parser->readFloat();
                     a.z = parser->readFloat();
                     rec->setPos(&a);
                     break;
-                case 0x38:
+                case LDB_UpVector:
                     a.x = parser->readFloat();
                     a.y = parser->readFloat();
                     a.z = parser->readFloat();
@@ -526,7 +528,7 @@ void Ldb_ReadObject(ObjectDescDb* db, LevelDb* section, GolFileParser* parser, s
                     rec->setUp(&a);
                     sObjectAxisDepth--;
                     break;
-                case 0x39:
+                case LDB_Direction:
                     a.x = parser->readFloat();
                     a.y = parser->readFloat();
                     a.z = parser->readFloat();
@@ -534,7 +536,7 @@ void Ldb_ReadObject(ObjectDescDb* db, LevelDb* section, GolFileParser* parser, s
                     rec->setDir(&a);
                     sObjectAxisDepth--;
                     break;
-                case 0x3A:
+                case LDB_Placement:
                     a.x = parser->readFloat();
                     a.y = parser->readFloat();
                     a.z = parser->readFloat();
@@ -547,42 +549,42 @@ void Ldb_ReadObject(ObjectDescDb* db, LevelDb* section, GolFileParser* parser, s
                     rec->setPos(&a);
                     rec->setOrientation(&b, &c);
                     break;
-                case 0x3B:
+                case LDB_Script:
                     Name8_Copy(name, (char*)nextString(parser));
                     rec->setScript(name);
                     break;
-                case 0x3C:
+                case LDB_Unk3C:
                     rec->unk4B = parser->readInt();
                     break;
-                case 0x3D:
+                case LDB_PoseAnim:
                     rec->poseAnim = parser->readInt();
                     break;
-                case 0x3E:
+                case LDB_PoseTime:
                     rec->poseTime = parser->readInt();
                     break;
-                case 0x3F:
+                case LDB_Scale:
                     rec->unk40 = parser->readFloat();
                     break;
-                case 0x40:
+                case LDB_Unk40:
                     parser->nextToken();
                     parser->readInt();
-                    if (parser->nextToken() != 0x53) {
+                    if (parser->nextToken() != LDB_Unk53) {
                         parser->parseError(0);
                     }
                     break;
-                case 0x41:
+                case LDB_Paths:
                     Ldb_ReadPaths(parser, rec);
                     break;
-                case 0x49:
+                case LDB_Spheres:
                     Ldb_ReadSpheres(parser, rec);
                     break;
-                case 0x4C:
+                case LDB_DataBlocks:
                     Ldb_ReadDataBlocks(parser, rec);
                     break;
-                case 0x4D:
+                case LDB_Values:
                     readValues(parser, rec);
                     break;
-                case 0x4F: {
+                case LDB_UseFlags: {
                     u16 flags = parser->readInt();
                     rec->useFlags = flags;
                     if (flags & 0x7000) {
@@ -590,81 +592,81 @@ void Ldb_ReadObject(ObjectDescDb* db, LevelDb* section, GolFileParser* parser, s
                     }
                     break;
                 }
-                case 0x50:
+                case LDB_Variant:
                     rec->setVariantOnce(parser->readInt());
                     break;
-                case 0x51:
+                case LDB_Unk51:
                     parser->nextToken();
-                case 0x4E:
+                case LDB_Unk4E:
                     parser->readInt();
                     break;
-                case 0x52:
+                case LDB_Coin:
                     rec->setCoin(1);
                     break;
-                case 0x56:
+                case LDB_UiName:
                     Ldb_ReadProps(0, rec, parser);
                     break;
-                case 0x5F:
+                case LDB_List:
                     Ldb_ReadProps(8, rec, parser);
                     break;
-                case 0x57:
+                case LDB_Next:
                     Ldb_ReadProps(1, rec, parser);
                     break;
-                case 0x58:
+                case LDB_Select:
                     Ldb_ReadProps(2, rec, parser);
                     break;
-                case 0x59:
+                case LDB_Back:
                     Ldb_ReadProps(10, rec, parser);
                     break;
-                case 0x5A:
+                case LDB_Child:
                     Ldb_ReadProps(3, rec, parser);
                     break;
-                case 0x5B:
+                case LDB_Up:
                     Ldb_ReadProps(4, rec, parser);
                     break;
-                case 0x5C:
+                case LDB_Down:
                     Ldb_ReadProps(5, rec, parser);
                     break;
-                case 0x5D:
+                case LDB_Right:
                     Ldb_ReadProps(7, rec, parser);
                     break;
-                case 0x5E:
+                case LDB_Left:
                     Ldb_ReadProps(6, rec, parser);
                     break;
-                case 0x61:
+                case LDB_Options:
                     Ldb_ReadProps(12, rec, parser);
                     break;
-                case 0x64:
+                case LDB_ScrollList:
                     Ldb_ReadProps(13, rec, parser);
                     break;
-                case 0x65:
+                case LDB_LevelSign:
                     Ldb_ReadProps(14, rec, parser);
                     break;
-                case 0x92:
+                case LDB_TextLines:
                     Ldb_ReadProps(15, rec, parser);
                     break;
-                case 0x93:
+                case LDB_ClearColor:
                     Ldb_ReadProps(17, rec, parser);
                     break;
-                case 0x82:
+                case LDB_Link9:
                     Ldb_ReadProps(9, rec, parser);
                     break;
-                case 0x6D:
+                case LDB_Caption:
                     Ldb_ReadProps(16, rec, parser);
                     break;
-                case 0x60:
+                case LDB_Label:
                     Ldb_ReadPropsName(rec, parser);
                     break;
-                case 0x6C:
+                case LDB_Color:
                     Ldb_ReadPropsColor(rec, parser);
                     break;
-                case 0x77:
+                case LDB_Hidden:
                     Ldb_ReadPropsHidden(rec, parser);
                     break;
             }
         }
     }
-    parser->expectToken(6);
+    parser->expectToken(TOKEN_CLOSE_BRACE);
 }
 #else
 INCLUDE_ASM("src/seg2/ldb_reader", Ldb_ReadObject);
@@ -673,18 +675,18 @@ INCLUDE_ASM("src/seg2/ldb_reader", Ldb_ReadObject);
 // Reads the UI's command table: `[n] {` a name, a kind and a key each.
 void Ldb_ReadCommand(GolFileParser* parser) {
     UiCommandRegistry* reg = gUiCommandRegistry;
-    parser->expectToken(7);
+    parser->expectToken(TOKEN_OPEN_BRACKET);
     u8 n = parser->readInt();
     reg->unk8C4 = n;
-    parser->expectToken(8);
-    parser->expectToken(5);
+    parser->expectToken(TOKEN_CLOSE_BRACKET);
+    parser->expectToken(TOKEN_OPEN_BRACE);
     for (u8 i = 0; i < n; i++) {
         UiCommand* cmd = &reg->entries[i];
         cmd->setName((char*)nextString(parser));
         cmd->setKind(parser->nextToken());
         cmd->setKey(parser->nextToken());
     }
-    parser->expectToken(6);
+    parser->expectToken(TOKEN_CLOSE_BRACE);
 }
 
 #ifdef NON_MATCHING
@@ -693,24 +695,24 @@ static inline void readColors(GolFileParser* parser) {
     ColorRGBA c;
     memset(&c, 0, sizeof(c));
     UiCommandRegistry* reg = gUiCommandRegistry;
-    parser->expectToken(7);
+    parser->expectToken(TOKEN_OPEN_BRACKET);
     s32 n = parser->readInt();
-    parser->expectToken(8);
-    parser->expectToken(5);
+    parser->expectToken(TOKEN_CLOSE_BRACKET);
+    parser->expectToken(TOKEN_OPEN_BRACE);
     for (s32 i = 0; i < n; i++) {
         c.r = parser->readInt();
         c.g = parser->readInt();
         c.b = parser->readInt();
         *(ColorRGBA*)&reg->pad8C5[i * 4] = c;
     }
-    parser->expectToken(6);
+    parser->expectToken(TOKEN_CLOSE_BRACE);
 }
 
 // Ldb_ReadPlacement, inlined.
 static inline void readPlacement(GolFileParser* parser, LevelDb* section) {
     Vec3f a;
     Vec3f b;
-    parser->expectToken(5);
+    parser->expectToken(TOKEN_OPEN_BRACE);
     a.x = parser->readFloat();
     a.y = parser->readFloat();
     a.z = parser->readFloat();
@@ -723,24 +725,24 @@ static inline void readPlacement(GolFileParser* parser, LevelDb* section) {
     b.y = parser->readFloat();
     b.z = parser->readFloat();
     *(Vec3f*)&section->unk28 = b;
-    parser->expectToken(6);
+    parser->expectToken(TOKEN_CLOSE_BRACE);
 }
 
 // Ldb_SkipRecords, inlined.
 static inline void skipRecords(GolFileParser* parser) {
-    parser->expectToken(7);
+    parser->expectToken(TOKEN_OPEN_BRACKET);
     parser->readInt();
     s32 n = parser->intValue;
-    parser->expectToken(8);
-    parser->expectToken(5);
+    parser->expectToken(TOKEN_CLOSE_BRACKET);
+    parser->expectToken(TOKEN_OPEN_BRACE);
     while (--n != -1) {
-        parser->expectToken(5);
+        parser->expectToken(TOKEN_OPEN_BRACE);
         u32 token;
-        while ((token = parser->nextToken()) != 6) {
-            if (token >= 0x2E && token < 0x32) {
+        while ((token = parser->nextToken()) != TOKEN_CLOSE_BRACE) {
+            if (token >= LDB_Unk2E && token < LDB_Unk32) {
                 continue;
             }
-            if (token == 0x32) {
+            if (token == LDB_Unk32) {
                 parser->nextToken();
                 parser->readInt();
                 continue;
@@ -748,13 +750,13 @@ static inline void skipRecords(GolFileParser* parser) {
             parser->parseError(0);
         }
     }
-    parser->expectToken(6);
+    parser->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-// Reads a `.LDB` level database into `section`: the UI colours (0x91) and commands (0x66), the
-// camera placement (0x95), the level's names (0x27..0x2C), records it skips (0x2D) and the object
-// list (0x33, which ends the file). With `link`, links the object descriptions; then hands each
-// new record to the section (createObject, with `a3`).
+// Reads a `.LDB` level database into `section`: the UI colours and commands, the camera
+// placement, the level's names (SourceFile..TextureFile), records it skips (SkippedRecords) and
+// the object list (Objects, which ends the file). With `link`, links the object descriptions;
+// then hands each new record to the section (createObject, with `a3`).
 void Ldb_Read(const char* path, LevelDb* section, s32 link, s32 a3) {  // differs: case layout and registers, 3 instructions short
     s32 done = FALSE;
     s32 objects = 0;
@@ -765,37 +767,37 @@ void Ldb_Read(const char* path, LevelDb* section, s32 link, s32 a3) {  // differ
     parser.selectDriver(path);
     while (!done) {
         switch (parser.nextToken()) {
-            case 0x91:
+            case LDB_Colors:
                 readColors(p);
                 break;
-            case 0x66:
+            case LDB_Commands:
                 Ldb_ReadCommand(p);
                 break;
-            case 0x95:
+            case LDB_Camera:
                 readPlacement(p, section);
                 break;
-            case 0x27:
+            case LDB_SourceFile:
                 section->setSourceFile((char*)nextString(&parser));
                 break;
-            case 0x28:
+            case LDB_LevelName:
                 section->setLevelName((char*)nextString(&parser));
                 break;
-            case 0x29:
+            case LDB_Description:
                 section->setDescription((char*)nextString(&parser));
                 break;
-            case 0x2A:
+            case LDB_Date:
                 section->setDate((char*)nextString(&parser));
                 break;
-            case 0x2B:
+            case LDB_Unk2B:
                 nextString(&parser);
                 break;
-            case 0x2C:
+            case LDB_TextureFile:
                 section->setTextureFile((char*)nextString(&parser));
                 break;
-            case 0x2D:
+            case LDB_SkippedRecords:
                 skipRecords(p);
                 break;
-            case 0x33:
+            case LDB_Objects:
                 Ldb_ReadObject(db, section, p, &objects);
                 done = TRUE;
                 break;
@@ -826,17 +828,17 @@ void Ldb_ReadColors(GolFileParser* parser) {  // differs: the colour copy and lo
     ColorRGBA c;
     memset(&c, 0, sizeof(c));
     UiCommandRegistry* reg = gUiCommandRegistry;
-    parser->expectToken(7);
+    parser->expectToken(TOKEN_OPEN_BRACKET);
     s32 n = parser->readInt();
-    parser->expectToken(8);
-    parser->expectToken(5);
+    parser->expectToken(TOKEN_CLOSE_BRACKET);
+    parser->expectToken(TOKEN_OPEN_BRACE);
     for (s32 i = 0; i < n; i++) {
         c.r = parser->readInt();
         c.g = parser->readInt();
         c.b = parser->readInt();
         *(ColorRGBA*)&reg->pad8C5[i * 4] = c;
     }
-    parser->expectToken(6);
+    parser->expectToken(TOKEN_CLOSE_BRACE);
 }
 #else
 INCLUDE_ASM("src/seg2/ldb_reader", Ldb_ReadColors);
@@ -847,7 +849,7 @@ INCLUDE_ASM("src/seg2/ldb_reader", Ldb_ReadColors);
 void Ldb_ReadPlacement(GolFileParser* parser, LevelDb* section) {
     Vec3f a;
     Vec3f b;
-    parser->expectToken(5);
+    parser->expectToken(TOKEN_OPEN_BRACE);
     a.x = parser->readFloat();
     a.y = parser->readFloat();
     a.z = parser->readFloat();
@@ -860,22 +862,22 @@ void Ldb_ReadPlacement(GolFileParser* parser, LevelDb* section) {
     b.y = parser->readFloat();
     b.z = parser->readFloat();
     *(Vec3f*)&section->unk28 = b;
-    parser->expectToken(6);
+    parser->expectToken(TOKEN_CLOSE_BRACE);
 }
 
 // Reads the record's values: `[n] [mask]`, an int per unmasked value.
 void Ldb_ReadValues(GolFileParser* parser, ObjectRecord* rec) {
     LdbMask bits;
     u32 mask;
-    parser->expectToken(7);
+    parser->expectToken(TOKEN_OPEN_BRACKET);
     u32 count = parser->readInt();
     rec->allocValues(count);
-    parser->expectToken(8);
-    parser->expectToken(7);
+    parser->expectToken(TOKEN_CLOSE_BRACKET);
+    parser->expectToken(TOKEN_OPEN_BRACKET);
     mask = parser->readInt();
     rec->masks[3] = mask;
-    parser->expectToken(8);
-    parser->expectToken(5);
+    parser->expectToken(TOKEN_CLOSE_BRACKET);
+    parser->expectToken(TOKEN_OPEN_BRACE);
     initMask(&bits, &mask);
     for (u32 i = 0; i < count; i++) {
         if (isSkipped(&bits)) {
@@ -883,25 +885,25 @@ void Ldb_ReadValues(GolFileParser* parser, ObjectRecord* rec) {
         }
         rec->getValues()[i] = parser->readInt();
     }
-    parser->expectToken(6);
+    parser->expectToken(TOKEN_CLOSE_BRACE);
 }
 
 #ifdef NON_MATCHING
-// Skips `[n]` records: tokens 0x2E..0x31 alone, 0x32 with a string and an int, until `}`.
+// Skips `[n]` records: keywords Unk2E..Unk31 alone, Unk32 with a token and an int, until `}`.
 void Ldb_SkipRecords(GolFileParser* parser) {  // differs: the token tests are laid out differently, 3 instructions short
-    parser->expectToken(7);
+    parser->expectToken(TOKEN_OPEN_BRACKET);
     parser->readInt();
     s32 n = parser->intValue;
-    parser->expectToken(8);
-    parser->expectToken(5);
+    parser->expectToken(TOKEN_CLOSE_BRACKET);
+    parser->expectToken(TOKEN_OPEN_BRACE);
     while (--n != -1) {
-        parser->expectToken(5);
+        parser->expectToken(TOKEN_OPEN_BRACE);
         u32 token;
-        while ((token = parser->nextToken()) != 6) {
-            if (token >= 0x2E && token < 0x32) {
+        while ((token = parser->nextToken()) != TOKEN_CLOSE_BRACE) {
+            if (token >= LDB_Unk2E && token < LDB_Unk32) {
                 continue;
             }
-            if (token == 0x32) {
+            if (token == LDB_Unk32) {
                 parser->nextToken();
                 parser->readInt();
                 continue;
@@ -909,7 +911,7 @@ void Ldb_SkipRecords(GolFileParser* parser) {  // differs: the token tests are l
             parser->parseError(0);
         }
     }
-    parser->expectToken(6);
+    parser->expectToken(TOKEN_CLOSE_BRACE);
 }
 #else
 INCLUDE_ASM("src/seg2/ldb_reader", Ldb_SkipRecords);

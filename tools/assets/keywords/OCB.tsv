@@ -53,3 +53,39 @@ value	name	context	status	evidence
 0x57	TitleFlight		tentative	class 29: UiManager::makeTitleFlight
 0x3f	ScrollLines		tentative	class 30: UiManager::makeScrollLines
 0x56	PakMenu		tentative	class 32: UiManager::makePakMenu
+0x29	Kind1		tentative	Ocb_Read: Kind value, ObjectDesc::kind 1
+0x36	Kind2		tentative	Ocb_Read: Kind value, ObjectDesc::kind 2
+0x4c	Kind3		tentative	Ocb_Read: Kind value, ObjectDesc::kind 3
+0x5d	Kind4		tentative	Ocb_Read: Kind value, ObjectDesc::kind 4
+0x73	Kind5		tentative	Ocb_Read: Kind value, ObjectDesc::kind 5
+0x7d	Kind8		tentative	Ocb_Read: Kind value, ObjectDesc::kind 8 (kind 9 is 0x42 Pulsing)
+0x4a	Class6		tentative	class 6: GameObjectManager::makeClass6Object
+0x65	Class13		tentative	class 13: GameObjectManager::makeClass13Object
+0x6e	Class15		tentative	class 15: GameObjectManager::makeClass15Object
+0x70	Class16		tentative	class 16 (no factory case)
+0x83	Class26		tentative	class 26 (no factory case)
+0x2a	Class31		tentative	class 31: UiManager::buildElements -> func_800DF504
+0x78	Unk78		tentative	Ocb_Read: ObjectDesc::unk60 from the keyword that follows (0x27..0x80 -> 1..10; else a parse error)
+0x27	Unk78_1		tentative	Ocb_Read: 0x78 value, unk60 1
+0x31	Unk78_2		tentative	Ocb_Read: 0x78 value, unk60 2
+0x40	Unk78_3		tentative	Ocb_Read: 0x78 value, unk60 3
+0x46	Unk78_4		tentative	Ocb_Read: 0x78 value, unk60 4
+0x48	Unk78_5		tentative	Ocb_Read: 0x78 value, unk60 5
+0x67	Unk78_6		tentative	Ocb_Read: 0x78 value, unk60 6
+0x75	Unk78_7		tentative	Ocb_Read: 0x78 value, unk60 7
+0x79	Unk78_8		tentative	Ocb_Read: 0x78 value, unk60 8
+0x7f	Unk78_9		tentative	Ocb_Read: 0x78 value, unk60 9
+0x80	Unk78_10		tentative	Ocb_Read: 0x78 value, unk60 10
+0x52	Unk52		tentative	Ocb_Read: ObjectDesc::unk7C (int, stored as a byte)
+0x53	Unk53		tentative	Ocb_Read: ObjectDesc::unk7D (int, stored as a byte)
+0x55	Unk55		tentative	Ocb_Read: ObjectDesc::unk70 (int; driving_motion tests a rail's for 0x32)
+0x6d	Unk6D		tentative	Ocb_Read: ObjectDesc::unk78 (int)
+0x2f	Unk2F		tentative	Ocb_Read: ObjectDesc::unk74 (int)
+0x28	Unk28		tentative	Ocb_Read: Yes sets unk88 (makeObject then sets GAMEOBJ_SOUND_8 on the object)
+0x4d	Unk4D		tentative	Ocb_Read: Yes clears unk80 (ScriptedObject: script variables from unk80 when set)
+0x61	Unk61		tentative	Ocb_Read: Yes/No -> unk8C (strict_path_motion copies it)
+0x7a	Unk7A		tentative	Ocb_Read: sets unk20 = 1, no operand (TrackObj passes it to acquireModel/releaseModel)
+0x3a	Unk3A		tentative	Ocb_Read: Yes sets flags 0x800 (TrackObj tests it)
+0x38	Unk38		tentative	Ocb_Read: one token follows, skipped
+0x4e	Unk4E		tentative	Ocb_Read: one token follows, skipped
+0x3d	Unk3D		tentative	Ocb_Read: a string follows, skipped
