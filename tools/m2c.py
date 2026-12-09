@@ -10,6 +10,7 @@ older than a header or the atlas). Output is m2c's draft: a starting point, not 
 """
 from __future__ import annotations
 
+import os
 import argparse
 import subprocess
 import sys
@@ -19,7 +20,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools/atlas"))
 import atlas  # noqa: E402
 
-M2C = ROOT / "external/m2c/m2c.py"  # github.com/matt-kempster/m2c
+M2C_DIR = Path(os.environ.get("M2C") or ROOT / "external/m2c")  # github.com/matt-kempster/m2c
+M2C = M2C_DIR / "m2c.py"
 
 
 def stale(ctx: Path) -> bool:
