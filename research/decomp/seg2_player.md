@@ -2,7 +2,7 @@
 
 ## Summary
 - Purpose: the player's bike-and-rider entity, `Player` (vtable `_vt.6Player`, 60 slots;
-  0x554 bytes, built by game_object_manager's `makePlayer`; the instance is `gPlayer`). Its chain is
+  0x554 bytes, built by game_object_manager's `makePlayer__17GameObjectManagerP12ObjectRecord`; the instance is `gPlayer`). Its chain is
   `Player : ScriptedObject` (scripted_object) `: GameObject` (game_object) `: DispatchEntity`
   (dispatch_entity), so the old `Player_Base` (vptr after 0x30 bytes) went. It overrides 16
   slots and adds one (`vfunc60`, the stick from the controls). Contents:

@@ -26,7 +26,7 @@
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `getLink__9UiElementl` | link `slot` (lazy lookup by name); a kind-3 element that ends a list goes "back" to the screen manager's previous screen | ui_manager, subclasses | matching | `UiElement::getLink` (tentative) |
+| `getLink__9UiElementl` | link `slot` (lazy lookup by name); a kind-3 element that ends a list goes "back" to the screen manager's previous screen | ui_manager, subclasses | matching | `UiElement::getLink__10GameObject` (tentative) |
 | `drawTextLines__9UiElementPCcf` | write text line by line (split at ' '/'\n'), centred | subclasses | NON_MATCHING tier 1: matches, layout | |
 | `setCallerName__9UiElementPCc` | set the name at 0x150 (not "EB1") | ui_manager | NON_MATCHING tier 1: matches, layout | |
 | `showAll__9UiElement` | show this element and the ones after it | subclasses | NON_MATCHING tier 1 | |

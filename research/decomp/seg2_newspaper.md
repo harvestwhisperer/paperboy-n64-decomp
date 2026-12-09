@@ -1,7 +1,7 @@
 # src/seg2/newspaper — Newspaper, an ScriptedObject with a start point
 
 ## Summary
-- Purpose: a subclass of scripted_object's `ScriptedObject` (made by game_object_manager's `makeNewspaper`) with a
+- Purpose: a subclass of scripted_object's `ScriptedObject` (made by game_object_manager's `makeNewspaper__17GameObjectManagerP12ObjectRecord`) with a
   start point at 0x14C; `getThrowDistance__9Newspaper` (called by scripted_object's `interpret__14ScriptedObjectPUc`) is its distance
   from there, using the position the effect system's table (`gCollisionManager`) holds for it.
 - Data owned: `.rodata` `_vt.9Newspaper`, its vtable (compiled).

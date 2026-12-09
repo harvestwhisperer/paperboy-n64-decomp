@@ -1,7 +1,7 @@
 # src/seg2/collectable — Collectable, a collectable that touches its list
 
 ## Summary
-- Purpose: a subclass of scripted_object's `ScriptedObject` (made by game_object_manager's `makeCollectable`). Each
+- Purpose: a subclass of scripted_object's `ScriptedObject` (made by game_object_manager's `makeCollectable__17GameObjectManagerP12ObjectRecord`). Each
   update (vfunc26) it walks its object groups (`groups`, 0xE8) with object_record's iterator and sends
   message 0x3B to every object it touches (`testCollision__10GameObjectP10GameObjectPfP5Vec3fT3`); vfunc59 hands it to the player:
   key 0x3A says what it is (1: an item checked with key 0x37 and `pickUpBundle__6Playerl`; 10: a count

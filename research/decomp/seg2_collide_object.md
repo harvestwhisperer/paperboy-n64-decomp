@@ -1,7 +1,7 @@
 # src/seg2/collide_object — CollideObject, an ScriptedObject carrying a world object
 
 ## Summary
-- Purpose: a subclass of scripted_object's `ScriptedObject` (made by game_object_manager's `makeCollideObject`, which
+- Purpose: a subclass of scripted_object's `ScriptedObject` (made by game_object_manager's `makeCollideObject__17GameObjectManagerP12ObjectRecord`, which
   sets `carried` with `setCollider__13CollideObjectP11WorldObject`): the carried world object moves and turns with it
   (vfunc31/32 forward to its entity) and goes back to the factory (`gWorldObjectFactory`) on release
   (vfunc24), renamed "COLLIDE" meanwhile when `unk70->unk90` is set.

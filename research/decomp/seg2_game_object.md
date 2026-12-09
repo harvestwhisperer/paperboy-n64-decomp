@@ -28,7 +28,7 @@
 The ROM's TU is `#pragma implementation` of a `#pragma interface` header: ordinary functions
 `release__10GameObject`..`setVertexColors__10GameObjectP9ColorRGBAUl`, then the vtable, then out-of-class `inline` bodies
 `showDebugSphereAt__10GameObjectP5Vec3ff`..`__10GameObject` in reverse order of definition, then the header's in-class
-bodies `getRecordId`..`func_800FAA60` in reverse order of declaration (five of them virtual:
+bodies `getRecordId__10GameObject`..`init__10GameObject` in reverse order of declaration (five of them virtual:
 slots 25, 36, 37, 41, 42). Evidence: the literals of showDebugSphereAt__10GameObjectP5Vec3ff/F9FCC/F9FEC come after the
 vtable; unhide__10GameObject inlines restore__10GameObject and vfunc38 inlines disappear__10GameObject (both later in the
 ROM, so defined earlier); the 0-caller accessors are inlined everywhere else. This layout was
@@ -70,7 +70,7 @@ The vtable, `D_800B8B84`/`D_800B8B88` (literals now) and the `.set` aliases are 
 | `hasSound__10GameObjectl`..`setVertexColors__10GameObjectP9ColorRGBAUl` | sound queries, value/blob/sphere/item getters, vfunc40/55/56, vertex colours | | matching |
 | `_vt.10GameObject` | vtable | | compiled |
 | `showDebugSphereAt__10GameObjectP5Vec3ff`..`__10GameObject` | the rest (see the header comments) | | matching (pass 8: `openSounds__10GameObject`, `checkCoin__10GameObject` too) |
-| `getRecordId`..`func_800FAA60` | the header's accessors (flags bits, array getters) and five inline virtuals | inlined | matching (pass 8) |
+| `getRecordId__10GameObject`..`init__10GameObject` | the header's accessors (flags bits, array getters) and five inline virtuals | inlined | matching (pass 8) |
 
 ## Reported to the coordinator
 - Renames: `__10GameObject __10GameObject`, `_._10GameObject _._10GameObject`,
@@ -83,10 +83,10 @@ The vtable, `D_800B8B84`/`D_800B8B88` (literals now) and the `.set` aliases are 
   0x84 s32 (keeps an object listed), 0x9C u16 score, flags bits 0, 1, 13.
 - `EffectRecord` 0x14 is a name (char[]).
 - Pass 8 renames (the compiler's names for what this TU now emits; atlas rows are still the
-  pass-7 plain names): the 42 accessors `getRecordId -> getRecordId__10GameObject`, ...,
-  `getParent -> getParent__10GameObject` (list: `research/decomp/seg2_game_object_renames.tsv`);
-  the five labelled virtuals `func_800FAA60 -> init__10GameObject`, `func_800FA880 ->
-  nextAnim__10GameObject`, `func_800FA878 -> prevAnim__10GameObject`, `func_800FA7BC ->
-  freeze__10GameObjectlf`, `func_800FA7A8 -> unfreeze__10GameObject` (method_rename then drops the
-  labels). Identifiers worth renaming with them: `GameObject_IsActive` -> `isActive`,
-  `GameObject_GetNext`/`GameObject_SetNext` -> `getNext`/`setNext`.
+  pass-7 plain names): the 42 accessors `getRecordId__10GameObject -> getRecordId__10GameObject`, ...,
+  `getParent__10GameObject -> getParent__10GameObject` (list: `research/decomp/seg2_game_object_renames.tsv`);
+  the five labelled virtuals `init__10GameObject -> init__10GameObject`, `nextAnim__10GameObject ->
+  nextAnim__10GameObject`, `prevAnim__10GameObject -> prevAnim__10GameObject`, `freeze__10GameObjectlf ->
+  freeze__10GameObjectlf`, `unfreeze__10GameObject -> unfreeze__10GameObject` (method_rename then drops the
+  labels). Identifiers worth renaming with them: `GameObject_IsActive__10GameObject` -> `isActive`,
+  `GameObject_GetNext__10GameObject`/`GameObject_SetNext__10GameObjectP10GameObject` -> `getNext`/`setNext`.

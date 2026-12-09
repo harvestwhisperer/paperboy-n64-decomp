@@ -1083,7 +1083,7 @@ UiElement* UiManager::buildElements(ObjectRecord* desc, s32 a2) {
     desc->getOrientation(&dir2, &up);
     e->turnTo(&dir2, &up);
     e->moveTo(&pos, 1);
-    e->func_800F9EE4();
+    e->func_800F9EE4(desc);
     desc->instanced = 1;
     gObjectRecordList->remove(desc);
     return e;

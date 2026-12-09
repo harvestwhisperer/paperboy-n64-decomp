@@ -83,7 +83,7 @@ class GameObject : public DispatchEntity {
     virtual void openSounds();                     // opens the sound bank
     virtual void setWorldObject(WorldObject* obj);    // sets the world object
     virtual void release();                     // releases everything
-    virtual void init() asm("func_800FAA60");
+    virtual void init();
     GameObject* getParent();
     void setParent(GameObject* p);
     void GameObject_SetNext(GameObject* obj);
@@ -122,8 +122,8 @@ class GameObject : public DispatchEntity {
     virtual void getMotion(Vec3f* v, f32* f);
     virtual void setMotion(Vec3f* v, f32 f);
     virtual void shoot(Vec3f* axes, Vec3f* local, const char* name); // attaches a new object
-    virtual void nextAnim() asm("func_800FA880");
-    virtual void prevAnim() asm("func_800FA878");
+    virtual void nextAnim();
+    virtual void prevAnim();
     u32 isPassThrough();
     u32 GameObject_IsActive();
     u32 isRemoved();
@@ -137,8 +137,8 @@ class GameObject : public DispatchEntity {
     virtual void remove();                     // removes it from the world
     virtual void hide();                     // hides it
     virtual void retire();
-    virtual void freeze(s32 arg, f32 value) asm("func_800FA7BC");
-    virtual void unfreeze() asm("func_800FA7A8");
+    virtual void freeze(s32 arg, f32 value);
+    virtual void unfreeze();
     u32 isOnGround();
     void setOnGround();
     void clearOnGround();

@@ -555,7 +555,7 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - `(flags >> 16) & 1` on a `u32` field gives `lhu; andi 1`, `(flags >> 7) & 1` gives `lbu 3;
   srl 7` (game_object's in-class accessors).
 - An in-class accessor `if (a) return x; return 0;` lays out differently out of line and inlined;
-  `s32 r; if (a) r = x; else r = 0; return r;` matched both (`canPlaySounds`).
+  `s32 r; if (a) r = x; else r = 0; return r;` matched both (`canPlaySounds__10GameObject`).
 - Locals declared in a loop body keep it top-tested even when only assigned there: declaring
   `r`, `g`, `b` before the loop gave the ROM's rotated loop (`setBrightness__10GameObjectl`).
 - A body-local result (`s32 differs = cmp(...); if (differs == 0) return p;`) keeps a list
@@ -640,7 +640,7 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - Zeroing a float vector one statement per component gives `sw $zero`; the chained
   `a.x = a.y = a.z = 0.0f` goes through `mtc1` (`advance__11Collectablel`).
 - A test of bit 16 of a `u32` flag word compiled as `lhu 0x94; andi 1` is `(flags >> 16) & 1`
-  (the accessor `func_800FA9E0`); no `u16` view is needed (`begin__16StationaryMotion`).
+  (the accessor `func_800FA9E0__10GameObject`); no `u16` view is needed (`begin__16StationaryMotion`).
 - A ROM vtable placed before the literals of the functions after it: either those functions are
   an out-of-class `inline` tail emitted by `#pragma implementation` in reverse order (rising_motion,
   rotating_motion, chase_motion; a subclass constructor defined after the base's inline one inlines it), or,

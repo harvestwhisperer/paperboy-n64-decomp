@@ -1,7 +1,7 @@
 # src/seg2/tu_D01A0 — Unk_800BAA70, a plain ScriptedObject
 
 ## Summary
-- Purpose: a subclass of scripted_object's `ScriptedObject` (made by game_object_manager's `makeClass13Object`) whose
+- Purpose: a subclass of scripted_object's `ScriptedObject` (made by game_object_manager's `makeClass13Object__17GameObjectManagerP12ObjectRecord`) whose
   three virtuals only call the base. tu_D03F0 is the same class shape.
 - Data owned: `.rodata` `_vt.12Unk_800BAA70`, its vtable (compiled).
 - Types: `Unk_800BAA70` (`include/types/unk_800BAA70.h`).

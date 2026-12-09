@@ -11,7 +11,7 @@
 # table _vt.11UiModelItem (ui_model_item, 76 ptrs): openSounds__10GameObject setWorldObject__10GameObjectP11WorldObject getOrientation__10GameObjectP5Vec3fT1 turnTo__10GameObjectP5Vec3fT1 moveTo__10GameObjectP5Vec3fl hide__10GameObject retire__10GameObject playBankSound__10GameObjectl playSound__10GameObjectl stopSound__10GameObject stopLoops__10GameObject isBankSoundPlaying__10GameObjectl isSoundPlaying__10GameObjectl hasBankSound__10GameObjectl hasSound__10GameObjectl setBankSoundVolume__10GameObjectlf setSoundVolume__10GameObjectlf bump__10GameObjectP10GameObject crash__10GameObjectP10GameObject  + elsewhere ui_element:2 ui_model_item:20 scripted_object:16 gol_world_entity:19
 # table _vt.9UiCaption (ui_caption, 76 ptrs): openSounds__10GameObject setWorldObject__10GameObjectP11WorldObject getOrientation__10GameObjectP5Vec3fT1 turnTo__10GameObjectP5Vec3fT1 moveTo__10GameObjectP5Vec3fl hide__10GameObject retire__10GameObject playBankSound__10GameObjectl playSound__10GameObjectl stopSound__10GameObject stopLoops__10GameObject isBankSoundPlaying__10GameObjectl isSoundPlaying__10GameObjectl hasBankSound__10GameObjectl hasSound__10GameObjectl setBankSoundVolume__10GameObjectlf setSoundVolume__10GameObjectlf bump__10GameObjectP10GameObject crash__10GameObjectP10GameObject  + elsewhere ui_element:2 ui_caption:20 scripted_object:16 gol_world_entity:19
 # table _vt.15BillboardObject (billboard_object, 60 ptrs): openSounds__10GameObject setWorldObject__10GameObjectP11WorldObject hide__10GameObject retire__10GameObject playBankSound__10GameObjectl playSound__10GameObjectl stopSound__10GameObject stopLoops__10GameObject isBankSoundPlaying__10GameObjectl isSoundPlaying__10GameObjectl hasBankSound__10GameObjectl hasSound__10GameObjectl setBankSoundVolume__10GameObjectlf setSoundVolume__10GameObjectlf bump__10GameObjectP10GameObject crash__10GameObjectP10GameObject  + elsewhere billboard_object:8 scripted_object:17 gol_world_entity:19
-# table _vt.10GameObject (game_object, 56 ptrs): _._10GameObject openSounds__10GameObject setWorldObject__10GameObjectP11WorldObject release__10GameObject func_800FAA60 advance__10GameObjectl render__10GameObject startObject__10GameObject getMass__10GameObject getOrientation__10GameObjectP5Vec3fT1 turnTo__10GameObjectP5Vec3fT1 moveTo__10GameObjectP5Vec3fl getMotion__10GameObjectP5Vec3fPf setMotion__10GameObjectP5Vec3ff shoot__10GameObjectP5Vec3fT1PCc func_800FA880 func_800FA878 remove__10GameObject hide__10GameObject retire__10GameObject func_800FA7BC func_800FA7A8 playBankSound__10GameObjectl playSound__10GameObjectl stopSound__10GameObject stopLoops__10GameObject isBankSoundPlaying__10GameObjectl isSoundPlaying__10GameObjectl hasBankSound__10GameObjectl hasSound__10GameObjectl setBankSoundVolume__10GameObjectlf setSoundVolume__10GameObjectlf bump__10GameObjectP10GameObject crash__10GameObjectP10GameObject addScore__10GameObjectl scaleParts__10GameObjectf  + elsewhere message_entity:1 gol_world_entity:19
+# table _vt.10GameObject (game_object, 56 ptrs): _._10GameObject openSounds__10GameObject setWorldObject__10GameObjectP11WorldObject release__10GameObject init__10GameObject advance__10GameObjectl render__10GameObject startObject__10GameObject getMass__10GameObject getOrientation__10GameObjectP5Vec3fT1 turnTo__10GameObjectP5Vec3fT1 moveTo__10GameObjectP5Vec3fl getMotion__10GameObjectP5Vec3fPf setMotion__10GameObjectP5Vec3ff shoot__10GameObjectP5Vec3fT1PCc nextAnim__10GameObject prevAnim__10GameObject remove__10GameObject hide__10GameObject retire__10GameObject freeze__10GameObjectlf unfreeze__10GameObject playBankSound__10GameObjectl playSound__10GameObjectl stopSound__10GameObject stopLoops__10GameObject isBankSoundPlaying__10GameObjectl isSoundPlaying__10GameObjectl hasBankSound__10GameObjectl hasSound__10GameObjectl setBankSoundVolume__10GameObjectlf setSoundVolume__10GameObjectlf bump__10GameObjectP10GameObject crash__10GameObjectP10GameObject addScore__10GameObjectl scaleParts__10GameObjectf  + elsewhere message_entity:1 gol_world_entity:19
 # table _vt.12Unk_800B8DA0 (tu_C2E50, 59 ptrs): openSounds__10GameObject setWorldObject__10GameObjectP11WorldObject getOrientation__10GameObjectP5Vec3fT1 turnTo__10GameObjectP5Vec3fT1 moveTo__10GameObjectP5Vec3fl hide__10GameObject retire__10GameObject playBankSound__10GameObjectl playSound__10GameObjectl stopSound__10GameObject stopLoops__10GameObject isBankSoundPlaying__10GameObjectl isSoundPlaying__10GameObjectl hasBankSound__10GameObjectl hasSound__10GameObjectl setBankSoundVolume__10GameObjectlf setSoundVolume__10GameObjectlf bump__10GameObjectP10GameObject crash__10GameObjectP10GameObject  + elsewhere tu_C2E50:4 scripted_object:17 gol_world_entity:19
 # table _vt.14ScriptedObject (scripted_object, 59 ptrs): openSounds__10GameObject setWorldObject__10GameObjectP11WorldObject getOrientation__10GameObjectP5Vec3fT1 turnTo__10GameObjectP5Vec3fT1 moveTo__10GameObjectP5Vec3fl hide__10GameObject retire__10GameObject playBankSound__10GameObjectl playSound__10GameObjectl stopSound__10GameObject stopLoops__10GameObject isBankSoundPlaying__10GameObjectl isSoundPlaying__10GameObjectl hasBankSound__10GameObjectl hasSound__10GameObjectl setBankSoundVolume__10GameObjectlf setSoundVolume__10GameObjectlf bump__10GameObjectP10GameObject crash__10GameObjectP10GameObject  + elsewhere scripted_object:21 gol_world_entity:19
 # table _vt.13PulsingObject (pulsing_object, 59 ptrs): openSounds__10GameObject setWorldObject__10GameObjectP11WorldObject getOrientation__10GameObjectP5Vec3fT1 turnTo__10GameObjectP5Vec3fT1 moveTo__10GameObjectP5Vec3fl hide__10GameObject retire__10GameObject playBankSound__10GameObjectl playSound__10GameObjectl stopSound__10GameObject stopLoops__10GameObject isBankSoundPlaying__10GameObjectl isSoundPlaying__10GameObjectl hasBankSound__10GameObjectl hasSound__10GameObjectl setBankSoundVolume__10GameObjectlf setSoundVolume__10GameObjectlf bump__10GameObjectP10GameObject crash__10GameObjectP10GameObject  + elsewhere scripted_object:16 pulsing_object:5 gol_world_entity:19
@@ -118,50 +118,50 @@ no | allocChildren__10GameObjectUl | 800FA608 | 0x3C | - | - | ui_manager:1 game
 no | setWorldObject__10GameObjectP11WorldObject | 800FA644 | 0x40 | - | - | tbl:_vt.12CameraDriver tbl:_vt.11ChaseCamera tbl:_vt.10FreeCamera tbl:_vt.12Unk_800B5968 tbl:_vt.13UiCommandItem tbl:D_800B731C tbl:_vt.9UiElement tbl:_vt.12UiOptionItem tbl:_vt.11UiModelItem tbl:_vt.9UiCaption tbl:_vt.15BillboardObject tbl:_vt.10GameObject tbl:_vt.12Unk_800B8DA0 tbl:_vt.14ScriptedObject tbl:_vt.13PulsingObject tbl:_vt.12Unk_800B9720 tbl:_vt.12Unk_800B9900 tbl:_vt.12Unk_800B9AE0 tbl:_vt.6Player tbl:_vt.11Collectable tbl:_vt.12Unk_800BAA70 tbl:_vt.9Newspaper tbl:_vt.12Unk_800BAE30 tbl:_vt.13CollideObject tbl:_vt.10MenuSlider tbl:_vt.16MenuTextScroller tbl:_vt.13MenuNameEntry tbl:_vt.15SoundMenuSlider tbl:_vt.9LevelSign tbl:_vt.12UiScrollList tbl:_vt.12UiLevelIntro tbl:_vt.13UiTitleScreen tbl:_vt.14UiRoundResults tbl:_vt.16UiVerticalSlider ui_manager:15 game_object_manager:12 | - | track_obj gol_world_entity | 0 | - | - | -
 no | _._10GameObject | 800FA684 | 0x5C | - | - | tbl:_vt.10GameObject scripted_object:1 | - | sfx_handle dispatch_entity collision_grid_link | 1 | - | - | -
 ro-no ro:shared _vt.10GameObject da:- | __10GameObject | 800FA6E0 | 0x88 | - | - | game_object_manager:1 scripted_object:1 | - | sfx_handle dispatch_entity collision_grid_link | 1 | - | - | -
-no | getRecordId | 800FA768 | 0xC | - | - | - | - | - | 0 | - | - | -
-no | clearOnGround | 800FA774 | 0x14 | - | - | - | - | - | 0 | - | - | -
-no | setOnGround | 800FA788 | 0x10 | - | - | - | - | - | 0 | - | - | -
-no | isOnGround | 800FA798 | 0x10 | - | - | - | - | - | 0 | - | - | -
-no | func_800FA7A8 | 800FA7A8 | 0x14 | - | - | tbl:_vt.10GameObject | - | - | 0 | - | - | -
-no | func_800FA7BC | 800FA7BC | 0x10 | - | - | tbl:_vt.10GameObject | - | - | 0 | - | - | -
-no | isFrozen | 800FA7CC | 0x10 | - | - | - | - | - | 0 | - | - | -
-no | disableSounds | 800FA7DC | 0x14 | - | - | - | - | - | 0 | - | - | -
-ro-no ro:shared _vt.10GameObject da:- | enableSounds | 800FA7F0 | 0x10 | - | - | - | - | - | 0 | - | - | -
-ro-no ro:shared _vt.10GameObject da:- | soundsEnabled | 800FA800 | 0x10 | - | - | - | - | - | 0 | - | - | -
-ro-no ro:shared _vt.10GameObject da:- | canPlaySounds | 800FA810 | 0x24 | - | - | - | - | - | 0 | - | - | -
-no | isRetired | 800FA834 | 0xC | - | - | - | - | - | 0 | - | - | -
-ro-no ro:shared _vt.10GameObject da:- | isHidden | 800FA840 | 0x10 | - | - | - | - | - | 0 | - | - | -
-ro-no ro:shared _vt.10GameObject da:- | isRemoved | 800FA850 | 0x10 | - | - | - | - | - | 0 | - | - | -
-ro-no ro:shared _vt.10GameObject da:- | GameObject_IsActive | 800FA860 | 0xC | - | - | - | - | - | 0 | - | - | -
-no | isPassThrough | 800FA86C | 0xC | - | - | - | - | - | 0 | - | - | -
-no | func_800FA878 | 800FA878 | 0x8 | - | - | tbl:_vt.10GameObject | - | - | 0 | - | - | -
-ro-no ro:shared _vt.10GameObject da:- | func_800FA880 | 800FA880 | 0x8 | - | - | tbl:_vt.10GameObject | - | - | 0 | - | - | -
-no | copyPosition | 800FA888 | 0x1C | - | - | - | - | - | 0 | - | - | -
-no | getLink | 800FA8A4 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | getDesc | 800FA8AC | 0xC | - | - | - | - | - | 0 | - | - | 5: world mus_audio_driver level_table ui_manager game_component
-no | hasProps | 800FA8B8 | 0xC | - | - | - | - | - | 0 | - | - | -
-no | getProps | 800FA8C4 | 0xC | - | - | - | - | - | 0 | - | - | 4: level_table ui_manager ui_element game_component
-ro-no ro:shared _vt.10GameObject da:- | getValues | 800FA8D0 | 0xC | - | - | - | - | - | 0 | - | - | 2: world level_table
-no | getGroupDefs | 800FA8DC | 0xC | - | - | - | - | - | 0 | - | - | 2: n64_controller_system level_table
-no | getRegions | 800FA8E8 | 0xC | - | - | - | - | - | 0 | - | - | 5: world level_table ui_manager game_component cinema_scene
-no | getPaths | 800FA8F4 | 0xC | - | - | - | - | - | 0 | - | - | 3: level_table ui_manager game_component
-ro-no ro:shared _vt.10GameObject da:- | func_800FA900 | 800FA900 | 0x10 | - | - | - | - | - | 0 | - | - | -
-ro-no ro:shared _vt.10GameObject da:- | func_800FA910 | 800FA910 | 0x28 | - | - | - | - | - | 0 | - | - | -
-no | isCoinDropped | 800FA938 | 0x10 | - | - | - | - | - | 0 | - | - | -
-no | setCoinDropped | 800FA948 | 0x28 | - | - | - | - | - | 0 | - | - | -
-ro-no ro:shared _vt.10GameObject da:- | hasCoin | 800FA970 | 0x10 | - | - | - | - | - | 0 | - | - | -
-ro-no ro:shared _vt.10GameObject da:- | setCoin | 800FA980 | 0x28 | - | - | - | - | - | 0 | - | - | -
-no | func_800FA9A8 | 800FA9A8 | 0x14 | - | - | - | - | - | 0 | - | - | -
-no | func_800FA9BC | 800FA9BC | 0x10 | - | - | - | - | - | 0 | - | - | -
-no | func_800FA9CC | 800FA9CC | 0x14 | - | - | - | - | - | 0 | - | - | -
-ro-no ro:shared _vt.10GameObject da:- | func_800FA9E0 | 800FA9E0 | 0xC | - | - | - | - | - | 0 | - | - | -
-no | func_800FA9EC | 800FA9EC | 0x10 | - | - | - | - | - | 0 | - | - | -
-no | func_800FA9FC | 800FA9FC | 0x10 | - | - | - | - | - | 0 | - | - | -
-no | keepsSoundVolume | 800FAA0C | 0x10 | - | - | - | - | - | 0 | - | - | -
-no | isInstanced | 800FAA1C | 0x10 | - | - | - | - | - | 0 | - | - | -
-no | getWorldObject | 800FAA2C | 0xC | - | - | - | - | - | 0 | - | - | 4: movie_model_event gol_img_file level_table ui_manager
-no | GameObject_GetNext | 800FAA38 | 0xC | - | - | - | - | - | 0 | - | - | 3: world input_device level_table
-no | GameObject_SetNext | 800FAA44 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | setParent | 800FAA4C | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | getParent | 800FAA54 | 0xC | - | - | - | - | - | 0 | - | - | 2: input_device game_component
-ro-no ro:shared _vt.10GameObject da:- | func_800FAA60 | 800FAA60 | 0x8 | - | - | tbl:_vt.10GameObject | - | - | 0 | - | - | -
+no | getRecordId__10GameObject | 800FA768 | 0xC | - | - | - | - | - | 0 | - | - | -
+no | clearOnGround__10GameObject | 800FA774 | 0x14 | - | - | - | - | - | 0 | - | - | -
+no | setOnGround__10GameObject | 800FA788 | 0x10 | - | - | - | - | - | 0 | - | - | -
+no | isOnGround__10GameObject | 800FA798 | 0x10 | - | - | - | - | - | 0 | - | - | -
+no | unfreeze__10GameObject | 800FA7A8 | 0x14 | - | - | tbl:_vt.10GameObject | - | - | 0 | - | - | -
+no | freeze__10GameObjectlf | 800FA7BC | 0x10 | - | - | tbl:_vt.10GameObject | - | - | 0 | - | - | -
+no | isFrozen__10GameObject | 800FA7CC | 0x10 | - | - | - | - | - | 0 | - | - | -
+no | disableSounds__10GameObject | 800FA7DC | 0x14 | - | - | - | - | - | 0 | - | - | -
+ro-no ro:shared _vt.10GameObject da:- | enableSounds__10GameObject | 800FA7F0 | 0x10 | - | - | - | - | - | 0 | - | - | -
+ro-no ro:shared _vt.10GameObject da:- | soundsEnabled__10GameObject | 800FA800 | 0x10 | - | - | - | - | - | 0 | - | - | -
+ro-no ro:shared _vt.10GameObject da:- | canPlaySounds__10GameObject | 800FA810 | 0x24 | - | - | - | - | - | 0 | - | - | -
+no | isRetired__10GameObject | 800FA834 | 0xC | - | - | - | - | - | 0 | - | - | -
+ro-no ro:shared _vt.10GameObject da:- | isHidden__10GameObject | 800FA840 | 0x10 | - | - | - | - | - | 0 | - | - | -
+ro-no ro:shared _vt.10GameObject da:- | isRemoved__10GameObject | 800FA850 | 0x10 | - | - | - | - | - | 0 | - | - | -
+ro-no ro:shared _vt.10GameObject da:- | GameObject_IsActive__10GameObject | 800FA860 | 0xC | - | - | - | - | - | 0 | - | - | -
+no | isPassThrough__10GameObject | 800FA86C | 0xC | - | - | - | - | - | 0 | - | - | -
+no | prevAnim__10GameObject | 800FA878 | 0x8 | - | - | tbl:_vt.10GameObject | - | - | 0 | - | - | -
+ro-no ro:shared _vt.10GameObject da:- | nextAnim__10GameObject | 800FA880 | 0x8 | - | - | tbl:_vt.10GameObject | - | - | 0 | - | - | -
+no | copyPosition__10GameObjectP5Vec3f | 800FA888 | 0x1C | - | - | - | - | - | 0 | - | - | -
+no | getLink__10GameObject | 800FA8A4 | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | getDesc__10GameObject | 800FA8AC | 0xC | - | - | - | - | - | 0 | - | - | 5: world mus_audio_driver level_table ui_manager game_component
+no | hasProps__10GameObject | 800FA8B8 | 0xC | - | - | - | - | - | 0 | - | - | -
+no | getProps__10GameObject | 800FA8C4 | 0xC | - | - | - | - | - | 0 | - | - | 4: level_table ui_manager ui_element game_component
+ro-no ro:shared _vt.10GameObject da:- | getValues__10GameObject | 800FA8D0 | 0xC | - | - | - | - | - | 0 | - | - | 2: world level_table
+no | getGroupDefs__10GameObject | 800FA8DC | 0xC | - | - | - | - | - | 0 | - | - | 2: n64_controller_system level_table
+no | getRegions__10GameObject | 800FA8E8 | 0xC | - | - | - | - | - | 0 | - | - | 5: world level_table ui_manager game_component cinema_scene
+no | getPaths__10GameObject | 800FA8F4 | 0xC | - | - | - | - | - | 0 | - | - | 3: level_table ui_manager game_component
+ro-no ro:shared _vt.10GameObject da:- | func_800FA900__10GameObject | 800FA900 | 0x10 | - | - | - | - | - | 0 | - | - | -
+ro-no ro:shared _vt.10GameObject da:- | func_800FA910__10GameObjectl | 800FA910 | 0x28 | - | - | - | - | - | 0 | - | - | -
+no | isCoinDropped__10GameObject | 800FA938 | 0x10 | - | - | - | - | - | 0 | - | - | -
+no | setCoinDropped__10GameObjectl | 800FA948 | 0x28 | - | - | - | - | - | 0 | - | - | -
+ro-no ro:shared _vt.10GameObject da:- | hasCoin__10GameObject | 800FA970 | 0x10 | - | - | - | - | - | 0 | - | - | -
+ro-no ro:shared _vt.10GameObject da:- | setCoin__10GameObjectl | 800FA980 | 0x28 | - | - | - | - | - | 0 | - | - | -
+no | func_800FA9A8__10GameObject | 800FA9A8 | 0x14 | - | - | - | - | - | 0 | - | - | -
+no | func_800FA9BC__10GameObject | 800FA9BC | 0x10 | - | - | - | - | - | 0 | - | - | -
+no | func_800FA9CC__10GameObject | 800FA9CC | 0x14 | - | - | - | - | - | 0 | - | - | -
+ro-no ro:shared _vt.10GameObject da:- | func_800FA9E0__10GameObject | 800FA9E0 | 0xC | - | - | - | - | - | 0 | - | - | -
+no | func_800FA9EC__10GameObject | 800FA9EC | 0x10 | - | - | - | - | - | 0 | - | - | -
+no | func_800FA9FC__10GameObject | 800FA9FC | 0x10 | - | - | - | - | - | 0 | - | - | -
+no | keepsSoundVolume__10GameObject | 800FAA0C | 0x10 | - | - | - | - | - | 0 | - | - | -
+no | isInstanced__10GameObject | 800FAA1C | 0x10 | - | - | - | - | - | 0 | - | - | -
+no | getWorldObject__10GameObject | 800FAA2C | 0xC | - | - | - | - | - | 0 | - | - | 4: movie_model_event gol_img_file level_table ui_manager
+no | GameObject_GetNext__10GameObject | 800FAA38 | 0xC | - | - | - | - | - | 0 | - | - | 3: world input_device level_table
+no | GameObject_SetNext__10GameObjectP10GameObject | 800FAA44 | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | setParent__10GameObjectP10GameObject | 800FAA4C | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | getParent__10GameObject | 800FAA54 | 0xC | - | - | - | - | - | 0 | - | - | 2: input_device game_component
+ro-no ro:shared _vt.10GameObject da:- | init__10GameObject | 800FAA60 | 0x8 | - | - | tbl:_vt.10GameObject | - | - | 0 | - | - | -

@@ -543,7 +543,7 @@ static inline s32 difficulty() {
 }
 
 // Whether obj is used at the difficulty being played (unkCC bits 0x100 easy, 0x200 medium,
-// 0x400 hard). matchesGameMode, inlined into isInGameMode.
+// 0x400 hard). matchesDifficulty, inlined into isInGameMode.
 static inline s32 difficultyMatches(GameObject* obj) {
     u16 flags = obj->unkCC;
 
@@ -639,7 +639,7 @@ void GameObjectManager::retireOutOfMode() {
     }
 }
 
-s32 GameObjectManager::matchesGameMode(GameObject* obj) {
+s32 GameObjectManager::matchesDifficulty(GameObject* obj) {
     u16 flags = obj->unkCC;
 
     switch (difficulty()) {
