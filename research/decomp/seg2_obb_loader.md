@@ -21,14 +21,18 @@
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `Obb_Load` | load `<name>.OBB` | ui_manager, game_object_manager | asm (701 instructions over script_cache's class, whose layout is unknown) | |
+| `Obb_Load` | load `<name>.OBB` into an `ObjectBehavior`: 0x27 variables (keyword token via the inlined `Obb_FindKeywordName(token, "VAR_")`, initial value), 0x28 expressions and 0x33 trigger scripts (`Obb_CompileScript`), 0x29 regions (0x42 radius, 0x43 position, 0x3D/0x3E attached), 0x2A effect names (marked used in `gEffectDatabase`), 0x2B timers (times in 1/33 s units: `* 0x21`), 0x2C groups, 0x2D paths (0x3D/0x3E `unk10`, 0x3F..0x41 type), 0x2F behaviour states, 0x31 motion state tokens; without variables it gets VAR_ATTITUDE = 0x32 and VAR_SUBSCRIBING = 0 | ui_manager, game_object_manager | NON_MATCHING tier 3: frame 8 bytes larger (the ROM shares one slot for the region position and the group name), 14 instructions longer | |
 | `Obb_CompileScript` | compile a script block | `Obb_Load` | matching | |
 | `func_800C6318`..`func_800C6338` | identity | none | matching | |
 | `__9ObbParser` | constructor (asm label) | | matching | `__9ObbParser` |
 | `func_800C63A8` | `getExtension`: `".OBB"` | vtable | matching | `getExtension__12Unk_800B4028` |
 | `Obb_FindKeywordName` | keyword name by value and prefix | `Obb_Load` | matching | |
-| `_._9ObbParser` | implicit destructor (calls `_._13GolFileParser`) | vtable | asm (compiler-generated with the vtable) | `_._9ObbParser` |
+| `_._9ObbParser` | implicit destructor (calls `_._13GolFileParser`) | vtable | NON_MATCHING tier 1: `#pragma implementation "obb_parser.h"` compiles the vtable and this destructor to the ROM's bytes (a `pad/seg2_800B40D8` piece takes the junk after the vtable: `obj_fit.py --apply`); parked only because `gen_c --check` does not count an implicit destructor as defined | `_._9ObbParser` |
 
 ## Reported to the coordinator
 - Renames: `_vt.9ObbParser _vt.9ObbParser`, `_._9ObbParser _._9ObbParser`,
   `func_800C63A8 getExtension__12Unk_800B4028` (behaviour: overrides `GolFileParser::getExtension`).
+
+## Open questions
+- `ObjectBehavior::unk20` holds keyword name pointers (`const char*`), typed `s32*`; `Path::unk10` is a
+  flag set by tokens 0x3D/0x3E (looping?).
