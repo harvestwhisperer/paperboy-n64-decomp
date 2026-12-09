@@ -9,9 +9,10 @@
    Writes `fonts/<FDB>/<font>.json` (settings, the character list, each glyph's x and width)
    and `fonts/<FDB>/<font>/<code>.png` per glyph (the font's colour key transparent).
 2. The text drawer (`TextRenderer_Init`, src/seg2/text_renderer.cpp) has three fonts, each a
-   material set and texture set in `FONTS/<dir>/` ("mfonts.mdf" -> MAINFONT/MFONTS.MDB and .TDB,
-   "nfonts.mdf" -> PAPER/NFONTS, "tfonts.mdf" -> TITLE/TFONTS: GolBinParser::selectDriver
-   turns .mdf into .mdb, the texture set has the same name) and a list of material names, one
+   material set and texture set in `FONTS/<dir>/` ("mfonts.mdf" -> MAINFONT/MFONTS.TDB and .MDB,
+   "nfonts.mdf" -> PAPER/NFONTS, "tfonts.mdf" -> TITLE/TFONTS: Name8_Copy cuts the name at the
+   dot, TrackObjManager::acquireTextures / acquireMaterials add .TDB / .MDB) and a list of
+   material names, one
    per glyph image (the 3D colour objects F_<COLOUR>.GDB draw them). Characters map to images
    through tables in the code's .data (`gMainFontGlyphs`, `gTitleFontGlyphs`,
    `gPaperFontGlyphs`: per character code 0..122 an image index (-1 none) and an advance in
