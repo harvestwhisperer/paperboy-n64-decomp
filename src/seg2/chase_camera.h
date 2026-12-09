@@ -15,6 +15,10 @@ extern ChaseCamera* gChaseCamera;
 // The handling table, one row per gear.
 extern ChaseCamera_Params gChaseCameraZoomPresets[7];
 extern s32 gChaseCameraSnap;
+extern s32 D_80127640; // updateView: the camera is clear of unk458
+extern Vec3f D_80127644; // updateView: the last view direction
+extern f32 D_80127654; // updateTargets: the pitch added for the target's turning (zeroed)
+extern f32 D_80127658; // updateTargets: the last roll angle
 // (0, 0, 1) and (0, 0, -1), copied by the physics and by vfunc32.
 extern const Vec3f sChaseCameraUp;
 extern const Vec3f D_800B4F84;
