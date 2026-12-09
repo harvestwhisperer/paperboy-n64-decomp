@@ -716,3 +716,66 @@ def effect_names(bfx_path: str) -> tuple[list[str], str]:
     if mbk:
         return text_list(jamfs.read(mbk))[1], mbk
     return [], ""
+
+
+def disasm(d: bytes, start: int, is_song: bool = False, limit: int = 4096) -> list[str]:
+    """A channel's commands and notes as text, in stream order up to Fstop (or `limit` items):
+    `Fname args` for commands, `note N [vel V] len L` for notes (the velocity and length rules of
+    __MusIntGetNewNote; Flength/Fignore/Fvelon/Fveloff tracked)."""
+    out = []
+    p = start
+    vel_on, fixed, ignore = is_song, 0, False
+    while p < len(d) and len(out) < limit:
+        c = d[p]
+        if c >= 0x80:
+            if c not in ARGS:
+                out.append(f"?{c:02X}")
+                break
+            n = ARGS[c]
+            a = d[p + 1:p + 9]
+            ln = (2 if a[0] & 0x80 else 1) if n == "v" else (1 + (2 if a[1] & 0x80 else 1)) if n == "m" else n
+            if n == "v":
+                args = [((a[0] & 0x7F) << 8 | a[1]) if a[0] & 0x80 else a[0]]
+            elif n == "m":
+                args = [a[0], ((a[1] & 0x7F) << 8 | a[2]) if a[1] & 0x80 else a[1]]
+            elif c == 0xA1:
+                args = list(struct.unpack_from(">3H", a))
+            elif c == 0x86:
+                args = [a[0] << 8 | a[1]]
+            else:
+                args = list(a[:ln])
+            out.append(" ".join([COMMANDS[c]] + [str(x) for x in args]))
+            p += 1 + ln
+            if c == 0x8B:
+                fixed = args[0]
+            elif c == 0xAC:
+                fixed = 0
+            elif c == 0x8C:
+                ignore = True
+            elif c == 0x99:
+                vel_on = True
+            elif c in (0x9A, 0x9B):
+                vel_on = False
+            if c == 0x80:
+                break
+            continue
+        note = c
+        p += 1
+        text = f"note {note}" if note != REST else "rest"
+        if vel_on:
+            v = d[p]
+            p += 1
+            if v >= 0x80:
+                vel_on = False
+            text += f" vel {v & 0x7F}"
+        if fixed and not ignore:
+            length = fixed
+        else:
+            ignore = False if fixed else ignore
+            length = d[p]
+            p += 1
+            if length >= 0x80:
+                length = ((length & 0x7F) << 8) + d[p]
+                p += 1
+        out.append(f"{text} len {length}")
+    return out
