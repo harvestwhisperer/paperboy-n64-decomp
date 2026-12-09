@@ -13,6 +13,8 @@ The loaders replay that code (helper _cinema.py). Writes:
   world objects they use and the scene's effects they trigger;
 - `cinema/index.json`: per cinema directory, the sets, worlds, scenes, movies and every
   referenced file (missing ones are reported as problems).
+Rebuild (`tools/assets/rebuild.py cinema`): an edited CDB/CEB JSON is written back by
+_cinema.write_cdb/write_ceb from its `movie_set`/`scene` (rules there); WDB is not rebuilt.
 Format: research/assets/scripts.md.
 """
 from __future__ import annotations
@@ -23,6 +25,7 @@ from pathlib import Path
 import _cinema
 import gol_bin
 import jamfs
+from _gamedata import FormatError, same_json
 from extract import Result
 
 KIND = "cinema"
@@ -66,9 +69,9 @@ def wdb_refs(w, refs):
 def ceb_refs(s, refs):
     out = {}
     for key, exts in CEB_FILES.items():
-        out[key] = [{ext: refs(n, ext, key) for ext in exts} for n in s[key]]
+        out[key] = [{ext: refs(n, ext, key) for ext in exts} for n in s.get(key, [])]
     # images by name: the image set's entries (GolImageDatabase); the BMP of that name here
-    out["images"] = [_file(refs.d, e["image"], "BMP") for e in s["images"]]
+    out["images"] = [_file(refs.d, e["image"], "BMP") for e in s.get("images", [])]
     return out
 
 
@@ -103,8 +106,8 @@ def _object_files(w, o, refs_of_world):
 def resolve_cdb(cdb, worlds, wrefs, problems):
     """Each event's world object (GolMovieSet::findCamera/findModel/...)."""
     kinds = {"entity": "entities", "anim_entity": "anim_entities", "bsp_entity": "bsp_entities"}
-    for m in cdb["movies"]:
-        for c in m["cameras"]:
+    for m in cdb.get("movies", []):
+        for c in m.get("cameras", []):
             hit = _find(worlds, "cameras", c.get("camera", ""))
             if hit is None:
                 problems.append(f"movie {m['name']}: camera event {c['name']}: {c.get('camera')}: Unable to find named camera")
@@ -115,7 +118,7 @@ def resolve_cdb(cdb, worlds, wrefs, problems):
             w = dict(worlds)[wname]
             if t is not None and 0 <= t < len(w["anim_entities"]):
                 c["world_camera"]["target"] = w["anim_entities"][t]["name"]
-        for e in m["models"]:
+        for e in m.get("models", []):
             if e.get("kind") in kinds:
                 hit = _find(worlds, kinds[e["kind"]], e["model"])
                 if hit is None:
@@ -132,13 +135,13 @@ def timeline(path, cdb, ceb, scene_path, worlds):
         f"{n} ({'missing' if w is None else 'empty' if not any(w.values()) else 'ok'})" for n, w in worlds))
     effects = {}
     if ceb:
-        for kind, lst in ceb["effects"].items():
+        for kind, lst in ceb.get("effects", {}).items():
             for e in lst:
                 effects.setdefault((kind, e["name"][:8]), []).append(e)
     elements = {}
     if ceb:
         for key in _cinema.ELEMENT_TOKENS.values():
-            for el in ceb[key]:
+            for el in ceb.get(key, []):
                 elements.setdefault((key, el["name"][:8]), el)
 
     def fx(cls, name, when):
@@ -147,7 +150,8 @@ def timeline(path, cdb, ceb, scene_path, worlds):
             el = elements.get((e["element"], e["target"][:8]), {})
             what = f"{e['element'][:-1]} {e['target']!r} {'on' if e['on'] else 'off'}"
             if "bank" in el:
-                bank = ceb["sound_banks"][el["bank"]] if el["bank"] < len(ceb["sound_banks"]) else "?"
+                banks = ceb.get("sound_banks", [])
+                bank = banks[el["bank"]] if el["bank"] < len(banks) else "?"
                 what += f" (bank {bank} effect {el['effect']}{', loop' if el.get('loop') else ''})"
             if "direction" in el:
                 what += f" (fade {el['direction']} {el.get('duration_ms')} ms)"
@@ -156,12 +160,12 @@ def timeline(path, cdb, ceb, scene_path, worlds):
             out.append(f"{when}: {what}")
         return out
 
-    for mi, m in enumerate(cdb["movies"]):
-        rate = m["rate"] or 30
-        lines += ["", f"movie {mi} {m['name']!r}: {m['rate']} frames/s, {m['length']} frames "
-                      f"({_secs(m['length'], rate)}){'' if m['length_from_file'] else ', length from the cameras'}"]
+    for mi, m in enumerate(cdb.get("movies", [])):
+        rate = m.get("rate") or 30
+        lines += ["", f"movie {mi} {m['name']!r}: {m.get('rate')} frames/s, {m['frames']} frames "
+                      f"({_secs(m['frames'], rate)}){'' if m.get('length') else ', length from the cameras'}"]
         evs = []
-        for c in m["cameras"]:
+        for c in m.get("cameras", []):
             wc = c.get("world_camera", {})
             d = f"camera {c['name']!r}: {c.get('camera')!r}"
             if wc:
@@ -169,7 +173,7 @@ def timeline(path, cdb, ceb, scene_path, worlds):
             if "anim" in c:
                 d += f", anim {c['anim']}"
             evs.append((c, "camera", d))
-        for e in m["models"]:
+        for e in m.get("models", []):
             kind = e.get("kind", "?")
             if kind == "billboard":
                 d = f"model {e['name']!r}: billboard {e['billboard']}"
@@ -184,23 +188,25 @@ def timeline(path, cdb, ceb, scene_path, worlds):
             if "tracks" in e:
                 d += f", {len(e['tracks'])} material tracks"
             evs.append((e, "model", d))
-        for e in m["placements"]:
+        for e in m.get("placements", []):
             evs.append((e, "placement", f"placement {e['name']!r}"))
-        for e in m["ambients"]:
+        for e in m.get("ambients", []):
             evs.append((e, "ambient", f"ambient {e['name']!r}: colour {e.get('color')}"))
-        for e in m["lights"]:
+        for e in m.get("lights", []):
             evs.append((e, "light", f"light {e['name']!r}: colour {e.get('color')}, direction {e.get('direction')}"))
-        evs.sort(key=lambda x: (x[0]["start"], x[0]["end"]))
+        evs.sort(key=lambda x: (x[0].get("start", 0), x[0]["end"]))
         for e, cls, d in evs:
-            span = f"{e['start']:>4}-{e['end']:<4} {_secs(e['start'], rate):>7}"
+            start = e.get("start", 0)
+            span = f"{start:>4}-{e['end']:<4} {_secs(start, rate):>7}"
             lines.append(f"  {span}  {d}")
             for f in fx(cls, e["name"], "start") + fx(cls, e["name"], "stop"):
                 lines.append(" " * 23 + f)
     return "\n".join(lines) + "\n"
 
 
-def extract(out: Path) -> Result:
-    r = Result()
+def _convert(r):
+    """Everything extract writes, by path under the kind's directory: JSON documents as
+    objects, text as str."""
     loaders = {"CDB": _cinema.load_cdb, "CEB": _cinema.load_ceb, "WDB": _cinema.load_wdb}
     loaded = {}
     for ext, fn in loaders.items():
@@ -209,8 +215,8 @@ def extract(out: Path) -> Result:
                 loaded[path] = fn(jamfs.read(path))
             except (_cinema.CinemaError, gol_bin.DecodeError, ValueError, IndexError) as e:
                 r.problems.append(f"{path}: {e}")
+    out = {}
     index = {}
-    n = 0
     dirs = sorted({p.rpartition("/")[0] for p in loaded})
     for d in dirs:
         refs = Refs(d)
@@ -224,20 +230,18 @@ def extract(out: Path) -> Result:
                 doc = {"file": p, "world": w, "refs": wrefs[stem]}
                 if not jamfs.read(p):
                     doc["note"] = "empty file: a world with nothing in it"
-                _write(out / f"{p}.json", doc)
+                out[f"{p}.json"] = doc
                 entry["worlds"][Path(p).name] = {k: len(v) for k, v in w.items() if v}
-                n += 1
         for p in jamfs.by_ext("CEB"):
             if p.startswith(d + "/") and p in loaded:
                 s = loaded[p]
-                _write(out / f"{p}.json", {"file": p, "scene": s, "refs": ceb_refs(s, refs)})
+                out[f"{p}.json"] = {"file": p, "scene": s, "refs": ceb_refs(s, refs)}
                 entry["scenes"][Path(p).name] = {k: len(v) for k, v in s.items() if v and k != "effects"}
-                n += 1
         for p in jamfs.by_ext("CDB"):
             if p.startswith(d + "/") and p in loaded:
                 cdb = loaded[p]
                 worlds = []
-                for wn in cdb["worlds"]:
+                for wn in cdb.get("worlds", []):
                     wp = _file(d, wn, "WDB")
                     if wp is None:
                         r.problems.append(f"{p}: world {wn!r}: no {wn.upper()}.WDB")
@@ -249,31 +253,40 @@ def extract(out: Path) -> Result:
                 resolve_cdb(cdb, worlds, wrefs, probs)
                 r.problems += [f"{p}: {x}" for x in probs]
                 scene = _file(d, Path(p).stem, "CEB")
-                _write(out / f"{p}.json", {"file": p, "scene": scene, "movie_set": cdb})
-                text = timeline(p, cdb, loaded.get(scene), scene, worlds)
-                dest = out / d / f"{Path(p).stem}.timeline.txt"
-                dest.parent.mkdir(parents=True, exist_ok=True)
-                dest.write_text(text)
+                out[f"{p}.json"] = {"file": p, "scene": scene, "movie_set": cdb}
+                out[f"{d}/{Path(p).stem}.timeline.txt"] = timeline(p, cdb, loaded.get(scene), scene, worlds)
                 entry["sets"][Path(p).name] = {
-                    "worlds": cdb["worlds"], "scene": scene,
-                    "movies": [{"name": m["name"], "rate": m["rate"], "frames": m["length"],
-                                "cameras": len(m["cameras"]), "models": len(m["models"]),
-                                "placements": len(m["placements"]), "ambients": len(m["ambients"]),
-                                "lights": len(m["lights"])} for m in cdb["movies"]]}
-                n += 1
+                    "worlds": cdb.get("worlds", []), "scene": scene,
+                    "movies": [{"name": m["name"], "rate": m.get("rate"), "frames": m["frames"],
+                                **{k: len(m.get(k, [])) for k in ("cameras", "models", "placements", "ambients",
+                                                                   "lights")}}
+                               for m in cdb.get("movies", [])]}
         entry["missing"] = sorted(set(refs.missing))
-        used = set(loaded) | set(_walk(out / f"{x}.json" for x in loaded if x.startswith(d + "/")))
+        used = set(loaded) | set(_walk(out[f"{x}.json"] for x in loaded if x.startswith(d + "/")))
         entry["unreferenced"] = sorted(p for p in jamfs.files() if p.rpartition("/")[0] == d and p not in used
                                        and jamfs.ext(p) != "BMP")
         r.problems += [f"{d}: {x}" for x in entry["missing"]]
         index[d] = entry
-    _write(out / "index.json", index)
-    r.summary = f"{n} files ({len(dirs)} cinemas)"
+    out["index.json"] = index
+    return out
+
+
+def extract(out: Path) -> Result:
+    r = Result()
+    files = _convert(r)
+    for rel, doc in files.items():
+        if isinstance(doc, str):
+            (out / rel).parent.mkdir(parents=True, exist_ok=True)
+            (out / rel).write_text(doc)
+        else:
+            _write(out / rel, doc)
+    n = sum(rel.endswith((".CDB.json", ".CEB.json", ".WDB.json")) for rel in files)
+    r.summary = f"{n} files ({len(files['index.json'])} cinemas)"
     return r
 
 
-def _walk(paths):
-    """Every archive path named in the JSON files written for a directory."""
+def _walk(docs):
+    """Every archive path named in the JSON documents written for a directory."""
     def strings(o):
         if isinstance(o, dict):
             for v in o.values():
@@ -283,11 +296,35 @@ def _walk(paths):
                 yield from strings(v)
         elif isinstance(o, str) and o.startswith("GAMEDATA/"):
             yield o
-    for p in paths:
-        if p.exists():
-            yield from strings(json.loads(p.read_text()))
+    for doc in docs:
+        yield from strings(doc)
 
 
 def _write(path, doc):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(doc, indent=1) + "\n")
+
+
+# the formats rebuild writes, and the document field holding the reader's JSON
+WRITERS = {"CDB": (_cinema.write_cdb, "movie_set"), "CEB": (_cinema.write_ceb, "scene")}
+
+
+def rebuild(src: Path, every: bool) -> tuple:
+    """CDB and CEB files from `src/<archive path>.json`: those whose JSON differs from the
+    archive file's conversion (every=True: all). Only the reader's part counts (`movie_set`,
+    `scene`); `file`, the scene path, `refs` and the resolved world objects are derived."""
+    r = Result()
+    fresh = _convert(Result())
+    files = {}
+    paths = [p for ext in WRITERS for p in jamfs.by_ext(ext)]
+    for path in paths:
+        f = src / f"{path}.json"
+        if not f.exists() or (not every and same_json(f, fresh.get(f"{path}.json"))):
+            continue
+        fn, field = WRITERS[jamfs.ext(path)]
+        try:
+            files[path] = fn(json.loads(f.read_text())[field])
+        except (_cinema.CinemaError, FormatError, KeyError, TypeError, ValueError, AttributeError) as e:
+            r.problems.append(f"{path}: {type(e).__name__}: {e}")
+    r.summary = f"{len(paths)} CDB/CEB files (WDB not rebuilt)"
+    return r, files

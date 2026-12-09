@@ -11,6 +11,10 @@ UI/GENERAL.HLB (the headline texts and their scenes) as JSON and UTF-8 text.
   in turn; HeadlineList::testCondition the conditions) with each entry's title.
 
 The strings are Windows-1252 (0x92 is a right quote); the text forms are UTF-8.
+
+Rebuild (`tools/assets/rebuild.py headlines`): an edited JSON is written back by
+_formats.write_hdb/write_hlb. In an HLB entry `title` counts (the game's bytes as latin-1
+characters: 0x92 is "\u0092"); `text`, its Unicode reading, is derived and ignored.
 Formats: research/assets/levels.md.
 """
 from __future__ import annotations
@@ -21,6 +25,7 @@ from pathlib import Path
 
 import _formats
 import jamfs
+from _gamedata import FormatError, same_json
 from extract import Result
 
 KIND = "headlines"
@@ -46,6 +51,14 @@ def shown(s: str) -> str:
     return re.sub(r"%P", "Paperboy|Papergirl", t)
 
 
+def _hlb(path):
+    """read_hlb's JSON with each title's Unicode reading (`text`)."""
+    d = _formats.read_hlb(jamfs.read(path))
+    for h in d["headlines"]:
+        h["text"] = text(h["title"])
+    return d
+
+
 def extract(out: Path) -> Result:
     r = Result()
     out.mkdir(parents=True, exist_ok=True)
@@ -53,12 +66,10 @@ def extract(out: Path) -> Result:
     for f in ("HEADLINE", "GENERAL"):
         path = f"GAMEDATA/UI/{f}.HLB"
         try:
-            d = _formats.read_hlb(jamfs.read(path))
+            d = _hlb(path)
         except Exception as e:  # noqa: BLE001
             r.problems.append(f"{path}: {type(e).__name__}: {e}")
             continue
-        for h in d["headlines"]:
-            h["text"] = text(h["title"])
         (out / f"{f}.HLB.json").write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n")
         pages[f] = {h["number"]: h for h in d["headlines"]}
         lines = [f"# {path}: {len(d['headlines'])} headlines (number, title, scene)", LEGEND]
@@ -112,3 +123,22 @@ def extract(out: Path) -> Result:
     r.summary = (f"{sum(len(v) for v in pages.values())} headlines in {len(pages)} HLB files, "
                  f"{len(hdb['lists']) if hdb else 0} lists")
     return r
+
+
+def rebuild(src: Path, every: bool) -> tuple:
+    """HEADLINE.HDB and the HLB files from `src/<NAME>.json`: those whose JSON differs from the
+    archive file's conversion (every=True: all)."""
+    r = Result()
+    files = {}
+    todo = [("GAMEDATA/UI/HEADLINE.HDB", lambda p: _formats.read_hdb(jamfs.read(p)), _formats.write_hdb)]
+    todo += [(f"GAMEDATA/UI/{f}.HLB", _hlb, _formats.write_hlb) for f in ("HEADLINE", "GENERAL")]
+    for path, conv, wr in todo:
+        f = src / f"{path.rpartition('/')[2]}.json"
+        if not f.exists() or (not every and same_json(f, conv(path))):
+            continue
+        try:
+            files[path] = wr(json.loads(f.read_text()))
+        except (FormatError, KeyError, TypeError, ValueError, AttributeError) as e:
+            r.problems.append(f"{path}: {type(e).__name__}: {e}")
+    r.summary = f"{len(todo)} files"
+    return r, files

@@ -910,6 +910,8 @@ camera zoom, 32/33 pause/resume, 0 stop). The file: level 1 (STBASIC), seed 1, 2
 1,046 frames, ending with event 0.
 
 Converter: `gamedata/STBASIC.DMB.json` and `.txt` (a timeline: frame, entry, hold, stick, events).
+The JSON builds the file back (`_formats.write_dmb`): fields in the JSON's order, `stick` one
+`Stick` per axis, events by `eventName` (`event`, the code, is derived).
 
 ### EDB: effects (1 file, `OBF\MASTER.EDB`)
 
@@ -929,6 +931,9 @@ the model switch ignores (`0x43 Model` is read); FXffly (type 1) carries `0x3D M
 which type 1 ignores. Trails read `TrailWidth` pairs of floats for 0x4D, so 0x4B must come first.
 
 Converter: `gamedata/MASTER.EDB.json` and `.txt` (records by section, ignored tokens listed).
+The JSON builds the file back (`_formats.write_edb`): sections and each record's fields in the
+JSON's order, `mode` by name; the tokens the reader skips stay in place as `ignored` (keyword
+names, `{"str": s}` for strings, numbers).
 
 ### HDB: headline lists (1 file, `UI\HEADLINE.HDB`)
 
@@ -958,7 +963,10 @@ the sequential walk of `loadPage`, which shows 0..188).
 
 Converter: `headlines/*.json`, `headlines/HEADLINE.txt` and `GENERAL.txt` (UTF-8: number, title
 with `%C` as " / " and `%P` spelled out, scene), `headlines/lists.txt` (each level's list with
-the titles).
+the titles). The JSON builds the files back (`_formats.write_hdb`/`write_hlb`): an HDB entry by
+its `kind` and `conditionName` (the condition keyword as written, also when it is not a valid
+key), `headline`, `operand`; `kindValue` and `condition` are derived. An HLB entry's `title`
+counts (latin-1 characters for the Windows-1252 bytes), `text` is derived.
 
 ### The level index (`levels/index.tsv`, `index.json`)
 
@@ -1224,8 +1232,18 @@ world objects and files, the effects each start/stop triggers, with their sound 
 effect number), `cinema/index.json` (per cinema directory: sets, scenes, worlds, missing and
 unreferenced files). Every name resolves: nothing is missing. Unreferenced in `MOVIES/`
 (besides BMPs, which the TDB/IDB files name): each sound bank's `.MBK` and `.SBK` (12 files).
-Fails on: a keyword the reader would reject (parseError) or ignore, a sound element without a
+Fails on: a keyword the reader would reject (parseError) or ignore, an int where the reader
+takes a float or the reverse (the game would keep a stale value), a sound element without a
 bank, an effect whose element does not exist, a world/camera/model name that does not resolve.
+
+The CDB and CEB JSON (`movie_set`, `scene`) builds the files back (`_cinema.write_cdb`/
+`write_ceb`): each block and record has only the fields its file gives, in the file's order
+(a CEB's `effects` holds its effect blocks by kind, in place); a field that takes several
+values after one keyword (`bank`+`effect`, `emb_set`+`emitter`, `string_table`+`string_entry`,
+`kind`+`model`/`billboard`) is written at the first. Derived and ignored: an event's `end`,
+`world_camera`, `world_object`, a movie's `frames` (the length, else the cameras' last end),
+the document's `file`, `scene` path and `refs`. WDB is not rebuilt yet: 11 of 16 use struct
+definitions, and its JSON fills in defaults and turns negative LOD distances into null.
 
 
 ## Audio
