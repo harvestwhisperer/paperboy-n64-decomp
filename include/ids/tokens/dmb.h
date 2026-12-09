@@ -8,6 +8,7 @@ enum DmbToken {
     DMB_Level = 0x28,
     DMB_Seed = 0x29,
     DMB_EventPool = 0x2A,
+    DMB_LastFrame = 0x2B,
     DMB_Frames = 0x2C,
     DMB_Hold = 0x2D,
     DMB_Stick = 0x2E,

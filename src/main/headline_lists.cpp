@@ -6,6 +6,7 @@
 #include "src/seg2/ui_commands.h"
 #include "src/seg2/headline_list.h"
 #include "src/seg2/headline_db.h"
+#include "ids/tokens/hdb.h"
 
 #ifdef NON_MATCHING
 // Reads a name token into an 8-character name.
@@ -14,16 +15,16 @@ static inline void readName(GolFileParser* file, char* name) {
     Name8_Copy(name, (char*)file->stringValue);
 }
 
-// Maps the key tokens 0x31..0x3A to 1..10 and 0x3C to 0; whether 0x3B (11) is accepted depends
-// on the entry kind. Returns -1 for any other token.
+// Maps the condition keywords Perfect..NotEasy to 1..10 and Always to 0; whether LevelFlag (11)
+// is accepted depends on the entry kind. Returns -1 for any other token.
 static inline s32 keyIndex(s32 tok, s32 with11) {
-    if (tok >= 0x31 && tok <= 0x3A) {
-        return tok - 0x30;
+    if (tok >= HDB_Perfect && tok <= HDB_NotEasy) {
+        return tok - (HDB_Perfect - 1);
     }
-    if (tok == 0x3B && with11) {
+    if (tok == HDB_LevelFlag && with11) {
         return 11;
     }
-    if (tok == 0x3C) {
+    if (tok == HDB_Always) {
         return 0;
     }
     return -1;
@@ -34,18 +35,18 @@ static inline void readEntry(GolBinParser* file, HeadlineEntry* e) {
     s32 key;
     e->kind = file->GolBinParser::nextToken();
     switch (e->kind) {
-        case 0x101:
-        case 0x102:
-        case 0x104:
-        case 0x105:
-        case 0x106:
+        case HDB_Intro:
+        case HDB_Event:
+        case HDB_Ordered:
+        case HDB_Random:
+        case HDB_Random2:
             e->value = file->readInt();
             key = keyIndex(file->GolBinParser::nextToken(), FALSE);
             if (key >= 0) {
                 e->key = key;
             }
             break;
-        case 0x103:
+        case HDB_Conditional:
             key = keyIndex(file->GolBinParser::nextToken(), TRUE);
             if (key >= 0) {
                 e->key = key;
@@ -67,8 +68,8 @@ static inline void readList(GolBinParser* file, char* name) {
     }
 }
 
-// Loads a file of named lists into gHeadlineDb's table: token 0x27 starts a counted block of
-// "{ 0x28 list }" items; a bare 0x28 reads one list, entering the block's loop body.
+// Loads a file of named lists into gHeadlineDb's table: Lists starts a counted block of
+// "{ List list }" items; a bare List reads one list, entering the block's loop body.
 void Headline_LoadLists(const char* path) {  // differs: draft; the key switches and loop layout
     GolBinParser file;
     char name[8];
@@ -81,7 +82,7 @@ void Headline_LoadLists(const char* path) {  // differs: draft; the key switches
             break;
         }
         switch (tok) {
-            case 0x27:
+            case HDB_Lists:
                 file.expectToken(TOKEN_OPEN_BRACKET);
                 count = file.readInt();
                 file.expectToken(TOKEN_CLOSE_BRACKET);
@@ -89,7 +90,7 @@ void Headline_LoadLists(const char* path) {  // differs: draft; the key switches
                 for (i = 0; i < count; i++) {
                     file.expectToken(TOKEN_OPEN_BRACE);
                     if (file.nextToken() != TOKEN_CLOSE_BRACE) {
-                        case 0x28:
+                        case HDB_List:
                             readList(&file, name);
                     }
                     file.expectToken(TOKEN_CLOSE_BRACE);

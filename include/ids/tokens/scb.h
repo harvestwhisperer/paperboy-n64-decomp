@@ -8,6 +8,7 @@ enum ScbToken {
     SCB_House = 0x28,
     SCB_Keys = 0x2B,
     SCB_Position = 0x2E,
+    SCB_PlayerMark = 0x2F,
 };
 
 #endif

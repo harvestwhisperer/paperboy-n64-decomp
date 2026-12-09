@@ -5,6 +5,7 @@ value	name	context	status	evidence
 0x28	Level		tentative	Dmb_Read: DemoRecording::unk28 -> GameSubContext::unkE4, the level index (GameSession::create)
 0x29	Seed		tentative	Dmb_Read: DemoRecording::unk2C -> srand (GameSession::create)
 0x2a	EventPool		tentative	Dmb_Read: the DemoEvent pool size (DemoRecording::allocate)
+0x2b	LastFrame		tentative	Dmb_Read: DemoRecording::unk0 (no reader found); 1045 in STBASIC.DMB, whose 285 entries last 1,046 frames (Hold + 1 each): name a guess
 0x2c	Frames		tentative	Dmb_Read: [n] DemoFrame
 0x2d	Hold		tentative	Dmb_Read: DemoFrame::unkC, frames the entry lasts after its first (DemoRecording::advance)
 0x2e	Stick		tentative	Dmb_Read: DemoFrame::unk10[i], the stick axes (PlayerInput::updateAnalog)

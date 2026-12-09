@@ -36,6 +36,7 @@ enum EdbToken {
     EDB_TrailWidth = 0x4B,
     EDB_Steps = 0x4C,
     EDB_Offsets = 0x4D,
+    EDB_Curve = 0x4E,
     EDB_Default = 0x27, // mode
     EDB_Grow = 0x28, // mode
 };

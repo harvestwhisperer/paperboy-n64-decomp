@@ -17,6 +17,8 @@ value	name	context	status	evidence
 0x2a	Track		tentative	Udb_Read: LevelInfo::unkC, the TRACKS\ directory (GameSession::create's track description)
 0x2b	Number		tentative	Udb_Read: LevelInfo::unk14 (equals the level's index in every file): name a guess
 0x2c	UnlockScore		tentative	Udb_Read: LevelInfo::unk18 (func_800CDE24; isLevelOpen: getScoreTotal >= it); 0 without flags
+0x2d	HouseCount		tentative	Udb_Read: LevelInfo::unk2C, the "of <n>" total LevelSign::drawCounts shows; equals the level's SCB house count in every file but SBBasic
+0x31	TimeLimit		tentative	Udb_Read: LevelInfo::unk1C (func_800CDE04) -> RoundClock::reset limit, the round's seconds (600 Training, 60 AlphaVille); 1 without flags
 0x32	StartSubscribers		tentative	Udb_Read: LevelInfo::unk20 (setStartSubscribers/getStartSubscribers)
 0x33	Kind		tentative	Udb_Read: LevelInfo::unk24 from the keyword that follows (calc58, isGoalMet, addKindBonus, isLevelOpen)
 0x35	BgColor1		tentative	Udb_Read: LevelInfo::unk44, the first of the four BG vertex colours (LevelState::enter: setVertexColors(&unk44, 4))
@@ -26,6 +28,7 @@ value	name	context	status	evidence
 0x41	Grade1		tentative	Udb_Read: LevelInfo::unk30 (calcGrade: the measure against three thresholds)
 0x42	Grade2		tentative	Udb_Read: LevelInfo::unk34
 0x43	Grade3		tentative	Udb_Read: LevelInfo::unk38
+0x44	Untimed		tentative	Udb_Read: LevelInfo::unk58 = 1 (0 without flags); GameSession::create sets RoundClock::unk30 = !unk58, without which RoundClock::update neither warns nor ends the round; no file
 0x46	Picks		tentative	Udb_Read: [n] bytes LevelInfo::unk40, one taken at random by pickRandomEntry: name a guess
 0x39	Town	kind	tentative	Udb_Read: kind 0 (calc58: the route's subscribers left); the town levels
 0x3a	Stunt	kind	tentative	Udb_Read: kind 1 (calc58: unk84); Training, Beach Stunts, Stunt Junction: name from the titles

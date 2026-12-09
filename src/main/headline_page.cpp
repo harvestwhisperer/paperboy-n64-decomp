@@ -4,6 +4,7 @@
 #include "src/main/headline_page.h"
 #include "src/seg2/ui_commands.h"
 #include "src/seg2/headline_db.h"
+#include "ids/tokens/hlb.h"
 
 #ifdef NON_MATCHING
 // Reads a string token.
@@ -12,7 +13,7 @@ static inline void readString(GolFileParser* file, char* out) {
     strcpy(out, (char*)file->stringValue);
 }
 
-// Reads a counted block of (id, name, name) triples (token 0x27) and gives gHeadlineDb's table
+// Reads a counted block of (id, name, name) triples (Headlines) and gives gHeadlineDb's table
 // the two names of the entry whose id is gGameSubContext->unk158.
 void Headline_LoadPage(const char* path) {  // differs: register allocation (the ROM keeps the buffer addresses in s-registers)
     GolBinParser file;
@@ -24,7 +25,7 @@ void Headline_LoadPage(const char* path) {  // differs: register allocation (the
         if (tok == 0) {
             break;
         }
-        if (tok == 0x27) {
+        if (tok == HLB_Headlines) {
             file.expectToken(TOKEN_OPEN_BRACKET);
             u32 count = file.readInt();
             file.expectToken(TOKEN_CLOSE_BRACKET);

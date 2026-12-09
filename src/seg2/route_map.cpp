@@ -42,6 +42,7 @@
 #include "src/seg2/text_renderer.h"
 #include "src/seg2/object_record_list.h"
 #include "types/object_record_list.h"
+#include "ids/tokens/scb.h"
 
 // The render device (N64App::unk78).
 static inline GolRenderDevice* renderDevice() {
@@ -1012,8 +1013,8 @@ static inline u8* nextString(GolFileParser* parser) {
     return parser->stringValue;
 }
 
-// Reads the level's `.scb` (GameData `LEVELS\<level>.scb`): three floats (section 0x2F), then
-// the houses: per house a name, `[n]` n ints and its position (token 0x2E).
+// Reads the level's `.scb` (GameData `LEVELS\<level>.scb`): the PlayerMark vector, then the
+// houses: per house a name, `[n]` n ints and its Position.
 void readScb(RouteMap* map) {  // differs: loop layout, 5 instructions short
     char path[0x20];
     map->count = gUiManager->getHouseCount(gGameSubContext->unk17C);
@@ -1021,36 +1022,36 @@ void readScb(RouteMap* map) {  // differs: loop layout, 5 instructions short
     GolBinParser parser;
     sprintf(path, "LEVELS\\%s.scb", gGameSubContext->unk17C);
     parser.selectDriver(path);
-    if (parser.nextToken() == 0x2F) {
+    if (parser.nextToken() == SCB_PlayerMark) {
         map->unk30 = parser.readFloat();
         map->unk34 = parser.readFloat();
         map->unk38 = parser.readFloat();
         parser.nextToken();
     }
-    parser.expectToken(7);
+    parser.expectToken(TOKEN_OPEN_BRACKET);
     u32 count = parser.readInt();
-    parser.expectToken(8);
-    parser.expectToken(5);
+    parser.expectToken(TOKEN_CLOSE_BRACKET);
+    parser.expectToken(TOKEN_OPEN_BRACE);
     for (u32 i = 0; i < count; i++) {
         parser.nextToken();
         parser.nextToken();
-        parser.expectToken(7);
+        parser.expectToken(TOKEN_OPEN_BRACKET);
         u32 n = parser.readInt();
-        parser.expectToken(8);
+        parser.expectToken(TOKEN_CLOSE_BRACKET);
         nextString(&parser);
-        parser.expectToken(5);
+        parser.expectToken(TOKEN_OPEN_BRACE);
         for (u32 j = 0; j < n; j++) {
             nextString(&parser);
             parser.readInt();
         }
-        if (parser.nextToken() == 0x2E) {
+        if (parser.nextToken() == SCB_Position) {
             map->houses[i].x = parser.readFloat();
             map->houses[i].y = parser.readFloat();
             map->houses[i].z = parser.readFloat();
-            parser.expectToken(6);
+            parser.expectToken(TOKEN_CLOSE_BRACE);
         }
     }
-    parser.expectToken(6);
+    parser.expectToken(TOKEN_CLOSE_BRACE);
     parser.close();
     map->count = count;
 }
@@ -1105,7 +1106,7 @@ static inline void readScbHeader(RouteMap* map) {
     char* level = gGameSubContext->unk17C;
     sprintf(path, "LEVELS\\%s.scb", level);
     parser.selectDriver(path);
-    if (parser.nextToken() == 0x2F) {
+    if (parser.nextToken() == SCB_PlayerMark) {
         map->unk30 = parser.readFloat();
         map->unk34 = parser.readFloat();
         map->unk38 = parser.readFloat();
@@ -1365,7 +1366,7 @@ void RouteMap::countLostSubscribers() {
     }
 }
 
-// Reads three floats (section 0x2F) from `LEVELS\<level>.scb` into unk30..unk38.
+// Reads the PlayerMark vector of `LEVELS\<level>.scb` into unk30..unk38.
 void readScbFloats(RouteMap* map) {
     char path[0x20];
     GolStream::setCurrentDir("GameData");
@@ -1373,7 +1374,7 @@ void readScbFloats(RouteMap* map) {
     char* level = gGameSubContext->unk17C;
     sprintf(path, "LEVELS\\%s.scb", level);
     parser.selectDriver(path);
-    if (parser.nextToken() == 0x2F) {
+    if (parser.nextToken() == SCB_PlayerMark) {
         map->unk30 = parser.readFloat();
         map->unk34 = parser.readFloat();
         map->unk38 = parser.readFloat();
