@@ -93,7 +93,8 @@ def read_ocb(data, load_flags=0x4100):
                 if t not in OCB_CLASS:
                     raise FormatError(f"OCB 0x2B: value {t:#x} (parseError)")
                 fields["class"] = OCB_CLASS[t]
-                fields["className"] = OCB_KEYS.name(t, "class")
+                cname = OCB_KEYS.name(t, "class")
+                fields["className"] = f"Class{OCB_CLASS[t]}" if cname.startswith("k") else cname
             elif k == 0x7A:
                 fields["unk20"] = 1
             elif k == 0x7B:
@@ -275,7 +276,8 @@ def read_udb(data):
             elif k == 0x33:
                 t = p.key()
                 lv["kind"] = UDB_KIND.get(t, f"{t:#x} (ignored)")
-                lv["kindName"] = UDB_KEYS.name(t, "kind")
+                kname = UDB_KEYS.name(t, "kind")
+                lv["kindName"] = f"Kind{lv['kind']}" if kname.startswith("k") else kname
             elif k == 0x34:
                 lv["unk28"] = p.read_int()
             elif k in (0x35, 0x36, 0x37, 0x38):
@@ -430,8 +432,10 @@ def read_edb(data):
                     rec[field] = p.read_str()
                 elif how == _K:
                     rec[field] = EDB_KEYS.name(p.key(), "mode")
-                elif how == "spread":  # Edb_Read scales by 1/256; ParticleEffect::emit spreads by +-256/256
-                    rec[field] = [round(p.read_float() / 256, 9) for _ in range(3)]
+                elif how == "spread":
+                    # the file's value: Edb_Read keeps it x 1/256 and ParticleEffect::emit
+                    # multiplies by -256..255, so a velocity varies by about +-value
+                    rec[field] = p.read_vec()
                 elif how == "steer":
                     rec["steer"] = 1
                     rec["steerA"] = p.read_float()

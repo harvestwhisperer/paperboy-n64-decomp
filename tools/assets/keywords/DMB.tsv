@@ -11,6 +11,7 @@ value	name	context	status	evidence
 0x2f	Events		tentative	Dmb_Read: [n] (event, time) pairs (DemoFrame::addEvent)
 0x30	Event		tentative	Dmb_Read: skipped token before the event's code keyword
 0x31	Time		tentative	Dmb_Read: skipped token before the event's time
+0x33	Stop		tentative	PlayerInput::handleEvent 0: clears the queue and returns 0, ending the input (the demo's last event)
 0x3d	RightPress		tentative	PlayerInput::handleEvent 10 (Right: press)
 0x3e	RightRelease		tentative	PlayerInput::handleEvent 11 (Right: release)
 0x3f	LeftPress		tentative	PlayerInput::handleEvent 12 (Left: press)
@@ -31,5 +32,7 @@ value	name	context	status	evidence
 0x4e	ThrowLeftRelease		tentative	PlayerInput::handleEvent 27 (ThrowLeft: release)
 0x4f	ThrowRightPress		tentative	PlayerInput::handleEvent 28 (ThrowRight: press)
 0x50	ThrowRightRelease		tentative	PlayerInput::handleEvent 29 (ThrowRight: release)
+0x51	ZoomPress		tentative	PlayerInput::handleEvent 30 (ChaseCamera::cycleZoom)
+0x52	ZoomRelease		tentative	PlayerInput::handleEvent 31 (nothing)
 0x53	Pause		tentative	PlayerInput::handleEvent 32 (Player::pause)
 0x54	Resume		tentative	PlayerInput::handleEvent 33 (Player::resume)
