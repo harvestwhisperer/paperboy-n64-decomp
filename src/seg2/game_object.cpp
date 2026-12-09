@@ -1,3 +1,4 @@
+#pragma implementation "game_object.h"
 #include "common.h"
 #include "types/game_object.h"
 #include "types/scripted_object.h"
@@ -235,12 +236,321 @@ void GameObject::dropCoin() {
     }
 }
 
-// The literals of vfunc22 and vfunc43, which the ROM has here, ahead of the functions'
-// (word-aligned after "GIcoin").
-__asm__(".pushsection .rodata\n    .align 2\n.popsection\n");
-INCLUDE_RODATA("src/seg2/game_object", D_800B8B84);
+// Sets the debug sphere's size: its entity shows `scale` times its model.
+static inline void setSphereScale(GameObject* sphere, f32 scale) {
+    GolModelEntity* e = sphere->obj->obj->entity;
+    e->halfExtent = -1.0f;
+    e->scale = scale;
+}
 
-INCLUDE_RODATA("src/seg2/game_object", D_800B8B88);
+// The inline members below and after setVertexColors are emitted after the vtable, in reverse
+// order of definition, followed by the header's in-class members (#pragma implementation); a
+// caller defined after one of them inlines it (unhide: restore; restore: appear; remove:
+// disappear).
+inline GameObject::GameObject() : obj(NULL), effects(NULL), props(NULL), desc(NULL), items(NULL), spheres(NULL), blobs(NULL), values(NULL), children(NULL), next(NULL), parent(NULL), numChildren(0), flags(GAMEOBJ_ACTIVE | GAMEOBJ_SOUND_4 | GAMEOBJ_LISTED) {
+    unkC8 = 0xA0;
+    unkD0 = 0;
+}
+
+inline GameObject::~GameObject() {
+}
+
+inline void GameObject::setWorldObject(WorldObject* obj) {
+    this->obj = obj;
+    if (obj != NULL) {
+        setRadius(obj->obj->getRadius());
+    }
+}
+
+inline void GameObject::allocChildren(u32 count) {
+    numChildren = count;
+    if (count != 0) {
+        children = new GameObject*[count];
+    } else {
+        children = NULL;
+    }
+}
+
+inline void GameObject::setChild(s32 i, GameObject* child) {
+    children[i] = child;
+}
+
+inline void GameObject::advance(s32 steps) {
+    if (effects != NULL) {
+        effects->update(steps);
+    }
+}
+
+inline s32 GameObject::render() {
+    s32 r;
+
+    if (!(flags & GAMEOBJ_ACTIVE)) {
+        return 0;
+    }
+    r = obj->draw();
+    if (effects != NULL) {
+        effects->draw();
+    }
+    return r;
+}
+
+inline void GameObject::appear() {
+    flags |= GAMEOBJ_ACTIVE;
+}
+
+inline void GameObject::disappear() {
+    flags &= ~GAMEOBJ_ACTIVE;
+}
+
+inline void GameObject::remove() {
+    flags |= GAMEOBJ_REMOVED;
+    disappear();
+    setPassThrough();
+}
+
+// Puts the object back into the world.
+inline void GameObject::restore() {
+    flags &= ~GAMEOBJ_REMOVED;
+    if (!GameObject_IsActive()) {
+        appear();
+    }
+    if (isPassThrough()) {
+        clearPassThrough();
+    }
+}
+
+inline void GameObject::hide() {
+    flags |= GAMEOBJ_HIDDEN;
+    remove();
+}
+
+// Shows the object again (after vfunc39), back in the world if it was removed.
+inline void GameObject::unhide() {
+    flags &= ~GAMEOBJ_HIDDEN;
+    if (isRemoved()) {
+        restore();
+    }
+}
+
+inline void GameObject::setPassThrough() {
+    gCollisionManager->table.remove(this);
+    flags |= GAMEOBJ_LISTED;
+}
+
+inline void GameObject::clearPassThrough() {
+    if (isPassThrough() && *(s32*)((u8*)desc + 0x84) == 0) {
+        gCollisionManager->table.insert(this);
+        flags &= ~GAMEOBJ_LISTED;
+    }
+}
+
+inline s32 GameObject::collidesWith(GameObject* other, f32* depth, Vec3f* normal, Vec3f* point) {
+    if (isPassThrough() || other->isPassThrough()) {
+        return 0;
+    }
+    return testCollision(other, depth, normal, point);
+}
+
+inline void GameObject::getObjectCenter(Vec3f* out) {
+    obj->obj->getPos(out);
+}
+
+inline f32 GameObject::getBoundRadius() {
+    return obj->obj->getRadius();
+}
+
+inline f32 GameObject::getLeft() {
+    Vec3f pos;
+    obj->obj->getPos(&pos);
+    return pos.x - obj->obj->getRadius();
+}
+
+inline f32 GameObject::getRight() {
+    Vec3f pos;
+    obj->obj->getPos(&pos);
+    return pos.x + obj->obj->getRadius();
+}
+
+inline f32 GameObject::getBottom() {
+    Vec3f pos;
+    obj->obj->getPos(&pos);
+    return pos.y - obj->obj->getRadius();
+}
+
+inline f32 GameObject::getTop() {
+    Vec3f pos;
+    obj->obj->getPos(&pos);
+    return pos.y + obj->obj->getRadius();
+}
+
+inline void GameObject::getOrientation(Vec3f* dir, Vec3f* up) {
+    GolOrientedEntity* world = (GolOrientedEntity*)obj->obj->world;
+    dir->x = world->rotation.m[0][0];
+    dir->y = world->rotation.m[0][1];
+    dir->z = world->rotation.m[0][2];
+    up->x = world->rotation.m[2][0];
+    up->y = world->rotation.m[2][1];
+    up->z = world->rotation.m[2][2];
+}
+
+inline void GameObject::turnTo(Vec3f* dir, Vec3f* up) {
+    u32 i;
+
+    obj->obj->world->setOrientation(dir, up);
+    for (i = 0; i < numChildren; i++) {
+        children[i]->followParent(this);
+    }
+}
+
+inline void GameObject::moveTo(Vec3f* pos, s32 arg) {
+    u32 i;
+
+    if (obj != NULL) {
+        obj->obj->world->setPosition(pos);
+    }
+    this->pos = *pos;
+    for (i = 0; i < numChildren; i++) {
+        children[i]->followParent(this);
+    }
+    gCollisionManager->table.updateObject(this, arg);
+}
+
+inline void GameObject::getMotion(Vec3f* v, f32* f) {
+    v->z = 0.0f;
+    v->y = 0.0f;
+    v->x = 0.0f;
+    *f = 0.0f;
+}
+
+inline void GameObject::setMotion(Vec3f* v, f32 f) {
+}
+
+inline s32 GameObject::getMass() {
+    return *(s32*)((u8*)desc + 0x70);
+}
+
+inline f32 GameObject::getScale() {
+    GolModelEntity* e = obj->obj->entity;
+    f32 scale = 1.0f;
+
+    if (e != NULL) {
+        scale = e->scale;
+    }
+    return scale;
+}
+
+inline void GameObject::setScale(f32 scale) {
+    setSphereScale(this, scale);
+}
+
+inline void GameObject::startObject() {
+    checkCoin();
+    openSounds();
+}
+
+// A coin object already given in this level (or with the level's coins off) drops none.
+inline void GameObject::checkCoin() {
+    if (hasCoin() && gLevelTable != NULL) {
+        s32 given;
+        GameSubContext* sub;
+
+        gLevelTable->addId((s32)this);
+        s8 index = gLevelTable->findId((s32)this);
+        given = FALSE;
+        sub = gGameSubContext;
+        if (sub->testLevelFlag(index) || sub->unk20 != 0) {
+            given = TRUE;
+        }
+        if (given) {
+            flags |= GAMEOBJ_COIN_DROPPED;
+        }
+    }
+}
+
+inline void GameObject::func_800F9EE4() {
+}
+
+inline u8 GameObject::getPathCount() {
+    return numItems;
+}
+
+inline u8 GameObject::getRegionCount() {
+    return numSpheres;
+}
+
+inline u8 GameObject::getGroupDefCount() {
+    return numBlobs;
+}
+
+inline u8 GameObject::getValueCount() {
+    return numValues;
+}
+
+inline void GameObject::allocRegions(u8 count) {
+    numSpheres = count;
+    if (spheres != NULL) {
+        delete[] spheres;
+        spheres = NULL;
+    }
+    if (count != 0) {
+        spheres = new Region[count];
+    }
+}
+
+inline void GameObject::allocGroupDefs(u8 count) {
+    numBlobs = count;
+    if (blobs != NULL) {
+        delete[] blobs;
+        blobs = NULL;
+    }
+    if (count != 0) {
+        blobs = new GroupDef[count];
+    }
+}
+
+inline void GameObject::allocValues(u8 count) {
+    numValues = count;
+    if (values != NULL) {
+        delete[] values;
+        values = NULL;
+    }
+    if (count != 0) {
+        values = new s32[count];
+    }
+}
+
+// Opens the sound bank its description names (else the one named like the description).
+inline void GameObject::openSounds() {
+    SfxHandle* s = &sounds;
+
+    if (s->bank != NULL) {
+        s->close();
+    }
+    char name[8] = "";
+    if (desc != NULL) {
+        Name8_ToBaseName(name, (u8*)desc + 0x10);
+        char* n = name;
+        if (*n == '\0') {
+            Name8_ToBaseName(n, desc->name);
+        }
+    }
+    sounds.open(name, &pos);
+}
+
+inline void GameObject::closeSounds() {
+    sounds.close();
+}
+
+inline void GameObject::playBankSound(s32 id) {
+    char name[8];
+
+    Name8_Copy(name, "SCRYU");
+    Name8_ICompare((const char*)desc, name);
+    SfxHandle* s = &sounds;
+    if (s->bank != NULL) {
+        s->play(this, id);
+    }
+}
 
 // Takes its description, place, flags, arrays and properties from a record of the object list.
 void GameObject::initFromRecord(ObjectRecord* rec) {
@@ -474,13 +784,6 @@ void GameObject::showDebugBoxes() {  // differs: draft
 INCLUDE_ASM("src/seg2/game_object", showDebugBoxes__10GameObject);
 #endif
 
-// Sets the debug sphere's size: its entity shows `scale` times its model.
-static inline void setSphereScale(GameObject* sphere, f32 scale) {
-    GolModelEntity* e = sphere->obj->obj->entity;
-    e->halfExtent = -1.0f;
-    e->scale = scale;
-}
-
 // Shows the debug sphere ("GSPH") around the object's world object.
 void GameObject::showDebugSphere() {
     f32 radius = obj->obj->getRadius();
@@ -616,10 +919,102 @@ void GameObject::setVertexColors(ColorRGBA* colors, u32 count) {
     }
 }
 
-INCLUDE_RODATA("src/seg2/game_object", _vt.10GameObject);
+inline void GameObject::playSound(s32 id) {
+    playBankSound(id - 0xA1);
+}
+
+inline s32 GameObject::isBankSoundPlaying(s32 id) {
+    if (canPlaySounds()) {
+        SfxHandle* s = &sounds;
+
+        if (s->bank == NULL) {
+            return 0;
+        }
+        return s->isPlaying(this, id);
+    }
+    return 0;
+}
+
+inline s32 GameObject::isSoundPlaying(s32 id) {
+    return isBankSoundPlaying(id - 0xA1);
+}
+
+inline void GameObject::setBankSoundVolume(s32 id, f32 volume) {
+    if (canPlaySounds()) {
+        SfxHandle* s = &sounds;
+
+        if (s->bank != NULL) {
+            s->setVolume(this, id, volume);
+        }
+    }
+}
+
+inline void GameObject::setSoundVolume(s32 id, f32 volume) {
+    setBankSoundVolume(id - 0xA1, volume);
+}
+
+inline void GameObject::stopSound() {
+    SfxHandle* s = &sounds;
+
+    if (s->bank != NULL) {
+        s->stop();
+    }
+}
+
+inline void GameObject::stopLoops() {
+    SfxHandle* s = &sounds;
+
+    if (s->bank != NULL) {
+        s->stopLooping();
+    }
+}
+
+inline void GameObject::playClassSounds(GameObject* other) {
+    playHitSounds(this, other);
+}
+
+inline void GameObject::bump(GameObject* other) {
+    playSound(0xA1);
+    playHitSounds(this, other);
+}
+
+inline u32 GameObject::followsGround() {
+    return desc->flags & 1;
+}
+
+inline u32 GameObject::func_800F9838() {
+    return !((desc->flags >> 13) & 1);
+}
+
+inline u32 GameObject::staysUpright() {
+    return !((desc->flags >> 1) & 1);
+}
+
+inline void GameObject::addEffect(Effect* effect) {
+    effect->next = effects;
+    effects = effect;
+}
+
+// The effect made from the Master.EDB record `name`.
+inline Effect* GameObject::findEffect(const char* name) {
+    Effect* effect = effects;
+
+    while (effect != NULL) {
+        s32 differs = Name8_ICompare(name, (const char*)&effect->record->unk14);
+        if (differs == 0) {
+            return effect;
+        }
+        effect = effect->next;
+    }
+    return NULL;
+}
+
+inline s32 GameObject::func_800F97B0() {
+    return 0;
+}
 
 // Shows the debug sphere ("GSPH") of radius `radius` at `pos`.
-void GameObject::showDebugSphereAt(Vec3f* pos, f32 radius) {
+inline void GameObject::showDebugSphereAt(Vec3f* pos, f32 radius) {
     Vec3f center;
     Vec3f dir;
     Vec3f up;
@@ -633,528 +1028,3 @@ void GameObject::showDebugSphereAt(Vec3f* pos, f32 radius) {
     sphere->turnTo(&dir, &up);
     sphere->obj->draw();
 }
-
-s32 GameObject::func_800F97B0() {
-    return 0;
-}
-
-// The effect made from the Master.EDB record `name`.
-Effect* GameObject::findEffect(const char* name) {
-    Effect* effect = effects;
-
-    while (effect != NULL) {
-        s32 differs = Name8_ICompare(name, (const char*)&effect->record->unk14);
-        if (differs == 0) {
-            return effect;
-        }
-        effect = effect->next;
-    }
-    return NULL;
-}
-
-void GameObject::addEffect(Effect* effect) {
-    effect->next = effects;
-    effects = effect;
-}
-
-u32 GameObject::staysUpright() {
-    return !((desc->flags >> 1) & 1);
-}
-
-u32 GameObject::func_800F9838() {
-    return !((desc->flags >> 13) & 1);
-}
-
-u32 GameObject::followsGround() {
-    return desc->flags & 1;
-}
-
-void GameObject::bump(GameObject* other) {
-    playSound(0xA1);
-    playHitSounds(this, other);
-}
-
-void GameObject::playClassSounds(GameObject* other) {
-    playHitSounds(this, other);
-}
-
-void GameObject::stopLoops() {
-    SfxHandle* s = &sounds;
-
-    if (s->bank != NULL) {
-        s->stopLooping();
-    }
-}
-
-void GameObject::stopSound() {
-    SfxHandle* s = &sounds;
-
-    if (s->bank != NULL) {
-        s->stop();
-    }
-}
-
-void GameObject::setSoundVolume(s32 id, f32 volume) {
-    setBankSoundVolume(id - 0xA1, volume);
-}
-
-void GameObject::setBankSoundVolume(s32 id, f32 volume) {
-    if (canPlaySounds()) {
-        SfxHandle* s = &sounds;
-
-        if (s->bank != NULL) {
-            s->setVolume(this, id, volume);
-        }
-    }
-}
-
-s32 GameObject::isSoundPlaying(s32 id) {
-    return isBankSoundPlaying(id - 0xA1);
-}
-
-s32 GameObject::isBankSoundPlaying(s32 id) {
-    if (canPlaySounds()) {
-        SfxHandle* s = &sounds;
-
-        if (s->bank == NULL) {
-            return 0;
-        }
-        return s->isPlaying(this, id);
-    }
-    return 0;
-}
-
-void GameObject::playSound(s32 id) {
-    playBankSound(id - 0xA1);
-}
-
-void GameObject::playBankSound(s32 id) {
-    char name[8];
-
-    Name8_Copy(name, D_800B8B88); // "SCRYU"
-    Name8_ICompare((const char*)desc, name);
-    SfxHandle* s = &sounds;
-    if (s->bank != NULL) {
-        s->play(this, id);
-    }
-}
-
-void GameObject::closeSounds() {
-    sounds.close();
-}
-
-// Opens the sound bank its description names (else the one named like the description).
-#ifdef NON_MATCHING
-void GameObject::openSounds() {  // differs: the second copy's arguments set in the other order (delay slots)
-    SfxHandle* s = &sounds;
-
-    if (s->bank != NULL) {
-        s->close();
-    }
-    char name[8] = "";
-    if (desc != NULL) {
-        Name8_ToBaseName(name, (u8*)desc + 0x10);
-        if (name[0] == '\0') {
-            Name8_ToBaseName(name, desc->name);
-        }
-    }
-    sounds.open(name, &pos);
-}
-#else
-INCLUDE_ASM("src/seg2/game_object", openSounds__10GameObject);
-#endif
-
-void GameObject::allocValues(u8 count) {
-    numValues = count;
-    if (values != NULL) {
-        delete[] values;
-        values = NULL;
-    }
-    if (count != 0) {
-        values = new s32[count];
-    }
-}
-
-void GameObject::allocGroupDefs(u8 count) {
-    numBlobs = count;
-    if (blobs != NULL) {
-        delete[] blobs;
-        blobs = NULL;
-    }
-    if (count != 0) {
-        blobs = new GroupDef[count];
-    }
-}
-
-void GameObject::allocRegions(u8 count) {
-    numSpheres = count;
-    if (spheres != NULL) {
-        delete[] spheres;
-        spheres = NULL;
-    }
-    if (count != 0) {
-        spheres = new Region[count];
-    }
-}
-
-u8 GameObject::getValueCount() {
-    return numValues;
-}
-
-u8 GameObject::getGroupDefCount() {
-    return numBlobs;
-}
-
-u8 GameObject::getRegionCount() {
-    return numSpheres;
-}
-
-u8 GameObject::getPathCount() {
-    return numItems;
-}
-
-void GameObject::func_800F9EE4() {
-}
-
-// A coin object already given in this level (or with the level's coins off) drops none.
-#ifdef NON_MATCHING
-void GameObject::checkCoin() {  // differs: given = FALSE scheduled one instruction early
-    if (hasCoin() && gLevelTable != NULL) {
-        s32 given;
-        GameSubContext* sub;
-
-        gLevelTable->addId((s32)this);
-        LevelTable* levels = gLevelTable;
-        given = FALSE;
-        s8 index = levels->findId((s32)this);
-        sub = gGameSubContext;
-        if (sub->testLevelFlag(index)) {
-            given = TRUE;
-        } else if (sub->unk20 != 0) {
-            given = TRUE;
-        }
-        if (given) {
-            flags |= GAMEOBJ_COIN_DROPPED;
-        }
-    }
-}
-#else
-INCLUDE_ASM("src/seg2/game_object", checkCoin__10GameObject);
-#endif
-
-void GameObject::startObject() {
-    checkCoin();
-    openSounds();
-}
-
-void GameObject::setScale(f32 scale) {
-    setSphereScale(this, scale);
-}
-
-f32 GameObject::getScale() {
-    GolModelEntity* e = obj->obj->entity;
-    f32 scale = 1.0f;
-
-    if (e != NULL) {
-        scale = e->scale;
-    }
-    return scale;
-}
-
-s32 GameObject::getMass() {
-    return *(s32*)((u8*)desc + 0x70);
-}
-
-void GameObject::setMotion(Vec3f* v, f32 f) {
-}
-
-void GameObject::getMotion(Vec3f* v, f32* f) {
-    v->z = 0.0f;
-    v->y = 0.0f;
-    v->x = 0.0f;
-    *f = 0.0f;
-}
-
-void GameObject::moveTo(Vec3f* pos, s32 arg) {
-    u32 i;
-
-    if (obj != NULL) {
-        obj->obj->world->setPosition(pos);
-    }
-    this->pos = *pos;
-    for (i = 0; i < numChildren; i++) {
-        children[i]->followParent(this);
-    }
-    gCollisionManager->table.updateObject(this, arg);
-}
-
-void GameObject::turnTo(Vec3f* dir, Vec3f* up) {
-    u32 i;
-
-    obj->obj->world->setOrientation(dir, up);
-    for (i = 0; i < numChildren; i++) {
-        children[i]->followParent(this);
-    }
-}
-
-void GameObject::getOrientation(Vec3f* dir, Vec3f* up) {
-    GolOrientedEntity* world = (GolOrientedEntity*)obj->obj->world;
-    dir->x = world->rotation.m[0][0];
-    dir->y = world->rotation.m[0][1];
-    dir->z = world->rotation.m[0][2];
-    up->x = world->rotation.m[2][0];
-    up->y = world->rotation.m[2][1];
-    up->z = world->rotation.m[2][2];
-}
-
-f32 GameObject::getTop() {
-    Vec3f pos;
-    obj->obj->getPos(&pos);
-    return pos.y + obj->obj->getRadius();
-}
-
-f32 GameObject::getBottom() {
-    Vec3f pos;
-    obj->obj->getPos(&pos);
-    return pos.y - obj->obj->getRadius();
-}
-
-f32 GameObject::getRight() {
-    Vec3f pos;
-    obj->obj->getPos(&pos);
-    return pos.x + obj->obj->getRadius();
-}
-
-f32 GameObject::getLeft() {
-    Vec3f pos;
-    obj->obj->getPos(&pos);
-    return pos.x - obj->obj->getRadius();
-}
-
-f32 GameObject::getBoundRadius() {
-    return obj->obj->getRadius();
-}
-
-void GameObject::getObjectCenter(Vec3f* out) {
-    obj->obj->getPos(out);
-}
-
-s32 GameObject::collidesWith(GameObject* other, f32* depth, Vec3f* normal, Vec3f* point) {
-    if (isPassThrough() || other->isPassThrough()) {
-        return 0;
-    }
-    return testCollision(other, depth, normal, point);
-}
-
-void GameObject::clearPassThrough() {
-    if (isPassThrough() && *(s32*)((u8*)desc + 0x84) == 0) {
-        gCollisionManager->table.insert(this);
-        flags &= ~GAMEOBJ_LISTED;
-    }
-}
-
-void GameObject::setPassThrough() {
-    gCollisionManager->table.remove(this);
-    flags |= GAMEOBJ_LISTED;
-}
-
-// appear, disappear and restore as the functions before them inline them.
-static inline void activate(GameObject* self) {
-    self->flags |= GAMEOBJ_ACTIVE;
-}
-
-static inline void deactivate(GameObject* self) {
-    self->flags &= ~GAMEOBJ_ACTIVE;
-}
-
-// Puts the object back into the world.
-static inline void putBack(GameObject* self) {
-    self->flags &= ~GAMEOBJ_REMOVED;
-    if (!self->GameObject_IsActive()) {
-        ::activate(self);
-    }
-    if (self->isPassThrough()) {
-        self->clearPassThrough();
-    }
-}
-
-// Shows the object again (after vfunc39), back in the world if it was removed.
-void GameObject::unhide() {
-    flags &= ~GAMEOBJ_HIDDEN;
-    if (isRemoved()) {
-        putBack(this);
-    }
-}
-
-void GameObject::hide() {
-    flags |= GAMEOBJ_HIDDEN;
-    remove();
-}
-
-void GameObject::restore() {
-    putBack(this);
-}
-
-void GameObject::remove() {
-    flags |= GAMEOBJ_REMOVED;
-    ::deactivate(this);
-    setPassThrough();
-}
-
-void GameObject::disappear() {
-    ::deactivate(this);
-}
-
-void GameObject::appear() {
-    ::activate(this);
-}
-
-s32 GameObject::render() {
-    s32 r;
-
-    if (!(flags & GAMEOBJ_ACTIVE)) {
-        return 0;
-    }
-    r = obj->draw();
-    if (effects != NULL) {
-        effects->draw();
-    }
-    return r;
-}
-
-void GameObject::advance(s32 steps) {
-    if (effects != NULL) {
-        effects->update(steps);
-    }
-}
-
-void GameObject::setChild(s32 i, GameObject* child) {
-    children[i] = child;
-}
-
-void GameObject::allocChildren(u32 count) {
-    numChildren = count;
-    if (count != 0) {
-        children = new GameObject*[count];
-    } else {
-        children = NULL;
-    }
-}
-
-void GameObject::setWorldObject(WorldObject* obj) {
-    this->obj = obj;
-    if (obj != NULL) {
-        setRadius(obj->obj->getRadius());
-    }
-}
-
-GameObject::~GameObject() {
-}
-
-GameObject::GameObject() : obj(NULL), effects(NULL), props(NULL), desc(NULL), items(NULL), spheres(NULL), blobs(NULL), values(NULL), children(NULL), next(NULL), parent(NULL), numChildren(0), flags(GAMEOBJ_ACTIVE | GAMEOBJ_SOUND_4 | GAMEOBJ_LISTED) {
-    unkC8 = 0xA0;
-    unkD0 = 0;
-}
-
-// The in-class members of game_object.h (in reverse order of declaration: they come out after
-// the vtable once game_object holds `#pragma implementation`; see research/decomp/seg2_tu_BFF50.md).
-INCLUDE_ASM("src/seg2/game_object", getRecordId);
-
-INCLUDE_ASM("src/seg2/game_object", clearOnGround);
-
-INCLUDE_ASM("src/seg2/game_object", setOnGround);
-
-INCLUDE_ASM("src/seg2/game_object", isOnGround);
-
-INCLUDE_ASM("src/seg2/game_object", func_800FA7A8);
-
-INCLUDE_ASM("src/seg2/game_object", func_800FA7BC);
-
-INCLUDE_ASM("src/seg2/game_object", isFrozen);
-
-INCLUDE_ASM("src/seg2/game_object", disableSounds);
-
-INCLUDE_ASM("src/seg2/game_object", enableSounds);
-
-INCLUDE_ASM("src/seg2/game_object", soundsEnabled);
-
-INCLUDE_ASM("src/seg2/game_object", canPlaySounds);
-
-INCLUDE_ASM("src/seg2/game_object", isRetired);
-
-INCLUDE_ASM("src/seg2/game_object", isHidden);
-
-INCLUDE_ASM("src/seg2/game_object", isRemoved);
-
-INCLUDE_ASM("src/seg2/game_object", GameObject_IsActive);
-
-INCLUDE_ASM("src/seg2/game_object", isPassThrough);
-
-INCLUDE_ASM("src/seg2/game_object", func_800FA878);
-
-INCLUDE_ASM("src/seg2/game_object", func_800FA880);
-
-INCLUDE_ASM("src/seg2/game_object", copyPosition);
-
-INCLUDE_ASM("src/seg2/game_object", getLink);
-
-INCLUDE_ASM("src/seg2/game_object", getDesc);
-
-INCLUDE_ASM("src/seg2/game_object", hasProps);
-
-INCLUDE_ASM("src/seg2/game_object", getProps);
-
-INCLUDE_ASM("src/seg2/game_object", getValues);
-
-INCLUDE_ASM("src/seg2/game_object", getGroupDefs);
-
-INCLUDE_ASM("src/seg2/game_object", getRegions);
-
-INCLUDE_ASM("src/seg2/game_object", getPaths);
-
-INCLUDE_ASM("src/seg2/game_object", func_800FA900);
-
-INCLUDE_ASM("src/seg2/game_object", func_800FA910);
-
-INCLUDE_ASM("src/seg2/game_object", isCoinDropped);
-
-INCLUDE_ASM("src/seg2/game_object", setCoinDropped);
-
-INCLUDE_ASM("src/seg2/game_object", hasCoin);
-
-INCLUDE_ASM("src/seg2/game_object", setCoin);
-
-INCLUDE_ASM("src/seg2/game_object", func_800FA9A8);
-
-INCLUDE_ASM("src/seg2/game_object", func_800FA9BC);
-
-INCLUDE_ASM("src/seg2/game_object", func_800FA9CC);
-
-INCLUDE_ASM("src/seg2/game_object", func_800FA9E0);
-
-INCLUDE_ASM("src/seg2/game_object", func_800FA9EC);
-
-INCLUDE_ASM("src/seg2/game_object", func_800FA9FC);
-
-INCLUDE_ASM("src/seg2/game_object", keepsSoundVolume);
-
-INCLUDE_ASM("src/seg2/game_object", isInstanced);
-
-INCLUDE_ASM("src/seg2/game_object", getWorldObject);
-
-INCLUDE_ASM("src/seg2/game_object", GameObject_GetNext);
-
-INCLUDE_ASM("src/seg2/game_object", GameObject_SetNext);
-
-INCLUDE_ASM("src/seg2/game_object", setParent);
-
-INCLUDE_ASM("src/seg2/game_object", getParent);
-
-INCLUDE_ASM("src/seg2/game_object", func_800FAA60);
-
-// The in-class virtuals' compiler names, for subclass vtables, until this TU emits them.
-asm(".globl vfunc25__12Unk_800B8BC8\n.set vfunc25__12Unk_800B8BC8, func_800FAA60\n"
-    ".globl vfunc36__12Unk_800B8BC8\n.set vfunc36__12Unk_800B8BC8, func_800FA880\n"
-    ".globl vfunc37__12Unk_800B8BC8\n.set vfunc37__12Unk_800B8BC8, func_800FA878\n"
-    ".globl vfunc41__12Unk_800B8BC8\n.set vfunc41__12Unk_800B8BC8, func_800FA7BC\n"
-    ".globl vfunc42__12Unk_800B8BC8\n.set vfunc42__12Unk_800B8BC8, func_800FA7A8\n");

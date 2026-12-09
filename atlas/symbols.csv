@@ -4796,8 +4796,8 @@ D_800B8B60,rodata,,800B8B60,800B8C60,,src/seg2/route,,auto,
 D_800B8B68,rodata,,800B8B68,800B8C68,,src/seg2/route,,auto,
 D_800B8B70,rodata,,800B8B70,800B8C70,,src/seg2/game_object,literal,auto,
 D_800B8B7C,rodata,,800B8B7C,800B8C7C,,src/seg2/game_object,literal,auto,
-D_800B8B84,rodata,,800B8B84,800B8C84,,src/seg2/game_object,,auto,""""" (Unk_800B8BC8::vfunc22)"
-D_800B8B88,rodata,,800B8B88,800B8C88,,src/seg2/game_object,,auto,"""SCRYU"" (Unk_800B8BC8::vfunc43)"
+D_800B8B84,rodata,,800B8B84,800B8C84,,src/seg2/game_object,literal,auto,""""" (Unk_800B8BC8::vfunc22)"
+D_800B8B88,rodata,,800B8B88,800B8C88,,src/seg2/game_object,literal,auto,"""SCRYU"" (Unk_800B8BC8::vfunc43)"
 D_800B8B90,rodata,,800B8B90,800B8C90,,src/seg2/game_object,,auto,
 D_800B8B98,rodata,,800B8B98,800B8C98,,src/seg2/game_object,,auto,
 D_800B8B9C,rodata,,800B8B9C,800B8C9C,,src/seg2/game_object,,auto,

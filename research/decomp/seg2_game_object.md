@@ -35,14 +35,21 @@ ROM, so defined earlier); the 0-caller accessors are inlined everywhere else. Th
 built and compared (`build/scratch`-style experiment): every function matched except vfunc22
 and checkCoin__10GameObject (tier 1 each), which a deferred body cannot park.
 
-So the file is written in ROM order without `#pragma implementation` (the header keeps
-`#pragma interface`): the vtable and the in-class bodies stay asm stubs, the inlining the ROM
-has is reproduced with `static inline` helpers (activate/deactivate/putBack, playHitSounds,
-setSphereScale). Once vfunc22 and checkCoin__10GameObject match, switch to the original layout: add
-`#pragma implementation "game_object.h"`, write func_800F96A4..func_800FA6E0 `inline` in
-reverse ROM order, drop the vtable/accessor stubs and the `.set` aliases. "" and "SCRYU" then
-come out where vfunc22/vfunc43 are parsed: their definitions sat between crash__10GameObjectP10GameObject and
-showDebugBox__10GameObjectG5Vec3fN31 in the original source.
+Pass 8: that layout is now the source. `game_object.cpp` holds `#pragma implementation
+"game_object.h"`; the out-of-class inline members are defined in two runs in reverse ROM order
+(`__10GameObject`..`allocValues__10GameObjectUc`, then `openSounds`, `closeSounds`, `playBankSound` after
+`dropCoin__10GameObject`, whose "" and "SCRYU" literals land there; `playSound`..`showDebugSphereAt` after
+`setVertexColors`), so unhide/restore/remove inline restore/appear/disappear as in the ROM.
+`openSounds` matched with a pointer local made after the first copy (`char* n = name; if (*n ==
+'\0') ...`: the address is computed before the test, the branch's delay slot takes it);
+`checkCoin` with `if (sub->testLevelFlag(index) || sub->unk20 != 0) given = TRUE;` after the
+`findId` call (one store of TRUE: `given` loses `$s0` to `sub`).
+The header's accessors are declared in the class and defined `inline` after it in declaration
+order (emitted last, in reverse order of definition, as the ROM has them): that lets the five
+inline virtuals (`init`, `nextAnim`, `prevAnim`, `freeze`, `unfreeze`) and the three tail
+placeholders carry asm labels with their atlas names, which in-class bodies can't. Once the
+renames below are made the bodies can go back in-class (same order, reversed declaration).
+The vtable, `D_800B8B84`/`D_800B8B88` (literals now) and the `.set` aliases are gone.
 
 ## Functions (ROM order)
 | Function | What | Callers | Status |
@@ -61,9 +68,9 @@ showDebugBox__10GameObjectG5Vec3fN31 in the original source.
 | `setBrightness__10GameObjectl` | scales the model's vertex colours | BA380, CA860 | matching |
 | `isBoss__10GameObject` | name contains "BOSS" | sfx_voice (voices fade) | matching |
 | `hasSound__10GameObjectl`..`setVertexColors__10GameObjectP9ColorRGBAUl` | sound queries, value/blob/sphere/item getters, vfunc40/55/56, vertex colours | | matching |
-| `_vt.10GameObject` | vtable | | stub |
-| `showDebugSphereAt__10GameObjectP5Vec3ff`..`__10GameObject` | the rest (see the header comments) | | matching but vfunc22 (`openSounds__10GameObject`, tier 1), `checkCoin__10GameObject` (tier 1), the destructor `_._10GameObject` (matches, needs its name) |
-| `getRecordId`..`func_800FAA60` | the header's in-class accessors (flags bits, array getters) | inlined | asm (C in the header) |
+| `_vt.10GameObject` | vtable | | compiled |
+| `showDebugSphereAt__10GameObjectP5Vec3ff`..`__10GameObject` | the rest (see the header comments) | | matching (pass 8: `openSounds__10GameObject`, `checkCoin__10GameObject` too) |
+| `getRecordId`..`func_800FAA60` | the header's accessors (flags bits, array getters) and five inline virtuals | inlined | matching (pass 8) |
 
 ## Reported to the coordinator
 - Renames: `__10GameObject __10GameObject`, `_._10GameObject _._10GameObject`,
@@ -75,3 +82,11 @@ showDebugBox__10GameObjectG5Vec3fN31 in the original source.
 - `ObjectDesc` fields used here: 0x10 char[8] sound bank name, 0x70 s32 (vfunc29),
   0x84 s32 (keeps an object listed), 0x9C u16 score, flags bits 0, 1, 13.
 - `EffectRecord` 0x14 is a name (char[]).
+- Pass 8 renames (the compiler's names for what this TU now emits; atlas rows are still the
+  pass-7 plain names): the 42 accessors `getRecordId -> getRecordId__10GameObject`, ...,
+  `getParent -> getParent__10GameObject` (list: `research/decomp/seg2_game_object_renames.tsv`);
+  the five labelled virtuals `func_800FAA60 -> init__10GameObject`, `func_800FA880 ->
+  nextAnim__10GameObject`, `func_800FA878 -> prevAnim__10GameObject`, `func_800FA7BC ->
+  freeze__10GameObjectlf`, `func_800FA7A8 -> unfreeze__10GameObject` (method_rename then drops the
+  labels). Identifiers worth renaming with them: `GameObject_IsActive` -> `isActive`,
+  `GameObject_GetNext`/`GameObject_SetNext` -> `getNext`/`setNext`.
