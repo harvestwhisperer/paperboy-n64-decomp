@@ -169,9 +169,10 @@ class Writer:
 
 
 def same_json(path, obj):
-    """True if the JSON file at `path` holds `obj` (as written: tuples are lists)."""
+    """True if the JSON file at `path` holds `obj` (as written: tuples are lists), key order
+    included, since writers follow it."""
     try:
-        return json.loads(Path(path).read_text()) == json.loads(json.dumps(obj))
+        return json.dumps(json.loads(Path(path).read_text())) == json.dumps(obj)
     except (OSError, ValueError):
         return False
 
