@@ -405,3 +405,4 @@ _._15ObjectGroupIter,src/seg2/object_record,2,the empty destructor is defined in
 __15ObjectGroupIter,src/seg2/object_record,2,the empty constructor is defined inline before its users; -O2 never emits it in place (-O3 would: docs/compiler.md)
 _._11ObjectGroup,src/seg2/object_record,2,in-class destructor; -O2 never emits it in place (-O3 would: docs/compiler.md)
 __11ObjectGroup,src/seg2/object_record,2,in-class constructor; -O2 never emits it in place (-O3 would: docs/compiler.md)
+slamNearby__17GameObjectManagerP10GameObject,src/seg2/game_object_manager,1,"the message takes its stack slot after the two vectors (the ROM declares it first: needs DispatchMessage() and an inline setter)"
