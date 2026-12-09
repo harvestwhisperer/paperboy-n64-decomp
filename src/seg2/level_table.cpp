@@ -800,7 +800,7 @@ u8 LevelInfo::pickRandomEntry() {
     return picks[(u8)gRandTable[gRandIndex] % pickCount];
 }
 
-s32 LevelInfo::func_800CDE04() {
+s32 LevelInfo::getTimeLimit() {
     return timeLimit;
 }
 

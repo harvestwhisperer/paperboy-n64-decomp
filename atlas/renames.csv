@@ -10445,3 +10445,4 @@ date,old,new,reason
 2026-12-09,readUvVertices__8N64ModelP13GolFileParser,readTexVertices__8N64ModelP13GolFileParser,GDB TexVertices (0x28)
 2026-12-09,readNormalVertices__8N64ModelP13GolFileParser,readLitVertices__8N64ModelP13GolFileParser,GDB LitVertices (0x29)
 2026-12-09,readNormalVertices__12GolModelBaseP13GolFileParser,readLitVertices__12GolModelBaseP13GolFileParser,GDB LitVertices (0x29)
+2026-12-09,func_800CDE04,getTimeLimit__9LevelInfo,returns LevelInfo::timeLimit (UDB TimeLimit; RoundClock::reset)

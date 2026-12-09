@@ -5908,7 +5908,7 @@ getObjectManager__10LevelTable,func,,800CDD88,800CDEB8,,src/seg2/level_table,,te
 LevelTable_GetInstance,func,,800CDD94,800CDEC4,,src/seg2/level_table,,tentative,
 getLastGrade__10LevelTable,func,,800CDDA4,800CDED4,,src/seg2/level_table,,tentative,
 pickRandomEntry__9LevelInfo,func,,800CDDB0,800CDEE0,,src/seg2/level_table,,tentative,
-func_800CDE04,func,,800CDE04,800CDF34,,src/seg2/level_table,,auto,
+getTimeLimit__9LevelInfo,func,,800CDE04,800CDF34,,src/seg2/level_table,,tentative,
 setStartSubscribers__9LevelInfol,func,,800CDE10,800CDF40,,src/seg2/level_table,,tentative,
 getStartSubscribers__9LevelInfo,func,,800CDE18,800CDF48,,src/seg2/level_table,,tentative,
 getUnlockScore__9LevelInfo,func,,800CDE24,800CDF54,,src/seg2/level_table,,tentative,

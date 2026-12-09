@@ -40,7 +40,7 @@ class LevelInfo {
     ~LevelInfo();
 
     u8 pickRandomEntry();
-    s32 func_800CDE04() asm("func_800CDE04");
+    s32 getTimeLimit();
     void setStartSubscribers(s32 v);
     s32 getStartSubscribers();
     u32 getUnlockScore();

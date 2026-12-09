@@ -65,7 +65,7 @@ no | getObjectManager__10LevelTable | 800CDD88 | 0xC | - | - | - | - | - | 0 | -
 no | LevelTable_GetInstance | 800CDD94 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
 no | getLastGrade__10LevelTable | 800CDDA4 | 0xC | - | - | - | - | - | 0 | - | - | 1: level_table
 open ro:- da:- | pickRandomEntry__9LevelInfo | 800CDDB0 | 0x54 | - | - | ui_manager:1 | - | - | 0 | -; shared 2 | - | -
-no | func_800CDE04 | 800CDE04 | 0xC | - | - | round_clock:1 | - | - | 0 | - | - | 5: gol_common_draw_state gol_font_base gol_model_base mus_audio_driver effect
+no | getTimeLimit__9LevelInfo | 800CDE04 | 0xC | - | - | round_clock:1 | - | - | 0 | - | - | 5: gol_common_draw_state gol_font_base gol_model_base mus_audio_driver effect
 open ro:- da:- | setStartSubscribers__9LevelInfol | 800CDE10 | 0x8 | - | load__10LevelTablePCc | - | - | - | 0 | - | - | -
 no | getStartSubscribers__9LevelInfo | 800CDE18 | 0xC | - | - | route:2 | - | - | 0 | - | - | 6: movie_model_event movie_camera_event world gol_model_base input_device bsp_tree
 no | getUnlockScore__9LevelInfo | 800CDE24 | 0xC | - | isLevelOpen__10LevelTableUc | game_sub_context:1 level_sign:1 | - | - | 0 | - | - | 11: movie_event movie_set world gol_font_base gol_texture_set n64_skeleton

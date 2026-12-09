@@ -546,8 +546,14 @@ Open from phase 6:
   format documented from its reader (`docs/resources.md`), keyword tables for the 27 token
   formats (`tools/assets/keywords/`), 15 converter kinds (`make assets`, `docs/assets.md`):
   PNG, glTF, JSON, readable scripts and timelines, AIFC/WAV, MIDI, SoundFont; every file converts
-- [ ] Code names from the formats (pass 1 proposals in `research/assets/*.md`): field and method
-  renames, keyword constants for the readers (`include/ids/`), sound and song id headers
+- [x] Code names from the formats: 222 field renames (`research/assets/pass1_fields*.tsv`, applied
+  by the compiler-driven `tools/field_rename.py`), 28 method/function renames, `include/ids/`
+  sounds, songs and UI constants, keyword constants `include/ids/tokens/<ext>.h` generated from
+  the keyword tables (`make lint` checks them); every format reader and the script interpreter
+  compare named keywords (over 1,000 literals named)
+- [ ] Left from the code naming: `GolFontBase::unk2C` (pen position or image name), `Props4`
+  map fields, three UI command handlers, sound ids 0xE8..0x106, the `.emb`/`.mab` readers
+  (no files), FACE/AWAY in the interpreter (comments may be inverted)
 - [ ] Rebuild families from their converted form (token text -> binary exists; images, models,
   audio do not)
 - [ ] Open questions per family (`research/assets/*.md`)

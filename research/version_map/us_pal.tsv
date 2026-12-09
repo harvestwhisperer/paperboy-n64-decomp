@@ -2952,7 +2952,7 @@ seg2	800CDD88	getObjectManager__10LevelTable	800CDEB8	getObjectManager__10LevelT
 seg2	800CDD94	LevelTable_GetInstance	800CDEC4	LevelTable_GetInstance	same	1.000	4	4	asm/us/nonmatchings/src/seg2/level_table/LevelTable_GetInstance.s
 seg2	800CDDA4	getLastGrade__10LevelTable	800CDED4	getLastGrade__10LevelTable	same	1.000	3	3	asm/us/nonmatchings/src/seg2/level_table/getLastGrade__12Unk_800B4860.s
 seg2	800CDDB0	pickRandomEntry__9LevelInfo	800CDEE0	pickRandomEntry__9LevelInfo	same	1.000	21	21	asm/us/nonmatchings/src/seg2/level_table/pickRandomEntry__12Unk_800CDEF0.s
-seg2	800CDE04	func_800CDE04	800CDF34	func_800CDE04	same	1.000	3	3	asm/us/nonmatchings/src/seg2/level_table/func_800CDE04.s
+seg2	800CDE04	getTimeLimit__9LevelInfo	800CDF34	getTimeLimit__9LevelInfo	same	1.000	3	3	asm/us/nonmatchings/src/seg2/level_table/getTimeLimit__9LevelInfo.s
 seg2	800CDE10	setStartSubscribers__9LevelInfol	800CDF40	setStartSubscribers__9LevelInfol	same	1.000	2	2	asm/us/nonmatchings/src/seg2/level_table/setStartSubscribers__12Unk_800CDEF0l.s
 seg2	800CDE18	getStartSubscribers__9LevelInfo	800CDF48	getStartSubscribers__9LevelInfo	same	1.000	3	3	asm/us/nonmatchings/src/seg2/level_table/getStartSubscribers__12Unk_800CDEF0.s
 seg2	800CDE24	getUnlockScore__9LevelInfo	800CDF54	getUnlockScore__9LevelInfo	same	1.000	3	3	asm/us/nonmatchings/src/seg2/level_table/getUnlockScore__9LevelInfo.s

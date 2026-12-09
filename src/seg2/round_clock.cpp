@@ -45,7 +45,7 @@ inline void TimedEvent::copy(TimedEvent* src) {
 // Fills the clock in for the current level: its time limit, the events all free.
 void RoundClock::reset() {
     LevelInfo* level = gLevelTable->levels[gGameSubContext->levelIndex];
-    s32 t = level->func_800CDE04();
+    s32 t = level->getTimeLimit();
     s32 i;
 
     unk0 = 0;

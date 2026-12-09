@@ -60,7 +60,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800CDD94	LevelTable_GetInstance	16	0	0	-	-	0	0		no
 800CDDA4	getLastGrade__10LevelTable	12	0	0	-	-	0	0		no
 800CDDB0	pickRandomEntry__9LevelInfo	84	1	1	-	-	0	0		open
-800CDE04	func_800CDE04	12	0	0	-	-	0	0		no
+800CDE04	getTimeLimit__9LevelInfo	12	0	0	-	-	0	0		no
 800CDE10	setStartSubscribers__9LevelInfol	8	1	1	-	-	0	0		open
 800CDE18	getStartSubscribers__9LevelInfo	12	0	0	-	-	0	0		no
 800CDE24	getUnlockScore__9LevelInfo	12	0	0	-	-	0	0		no
