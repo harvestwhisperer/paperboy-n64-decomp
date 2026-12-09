@@ -6,6 +6,7 @@
 #include "src/seg2/wander_motion.h"
 #include "src/seg2/world_collision.h"
 #include "ultra_gu.h"
+#include "ids/tokens/obb.h"
 
 #ifdef NON_MATCHING
 // Takes the orientation, speed (key 0x32), height (key 0x28), rate (key 0x33) and the centre:
@@ -16,15 +17,15 @@ void WanderMotion::begin() {  // differs: unverified draft
     s32 index;
 
     obj->getOrientation(&dir, &up);
-    speed = obj->getVar(0x32);
+    speed = obj->getVar(OBB_VAR_SPEED);
     turn = 0.0f;
-    if (!obj->hasVar(0x28)) {
+    if (!obj->hasVar(OBB_VAR_ALTITUDE)) {
         height = 0.0f;
     } else {
-        height = obj->getVar(0x28);
+        height = obj->getVar(OBB_VAR_ALTITUDE);
     }
-    if (obj->hasVar(0x33)) {
-        rate = obj->getVar(0x33) * 0.19634955f;
+    if (obj->hasVar(OBB_VAR_ROTSPEED)) {
+        rate = obj->getVar(OBB_VAR_ROTSPEED) * 0.19634955f;
     } else {
         rate = 6.2831855f;
     }
@@ -149,9 +150,9 @@ void WanderMotion::update(s32 dt) {  // differs: four instructions short; the wo
         vec3_cross(&dir, &up, &right);
         vec3_normalize(&dir, &dir);
         vel = dir;
-        target = obj->getVar(0x32);
-        if (obj->hasVar(0x3D)) {
-            ease = obj->getVar(0x3D);
+        target = obj->getVar(OBB_VAR_SPEED);
+        if (obj->hasVar(OBB_VAR_ACCEL)) {
+            ease = obj->getVar(OBB_VAR_ACCEL);
         }
         s = s + (target - s) * ease * t * 0.125f;
         vel.x *= s;

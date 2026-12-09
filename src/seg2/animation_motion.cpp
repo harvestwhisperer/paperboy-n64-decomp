@@ -10,6 +10,7 @@
 #include "src/seg2/world_collision.h"
 #include "types/game_object.h"
 #include "ultra_gu.h"
+#include "ids/tokens/obb.h"
 
 INCLUDE_RODATA("src/seg2/animation_motion", sAnimationMotionUp);
 
@@ -174,7 +175,7 @@ void AnimationMotion::begin() {
 
         obj->getOrientation(&dir, &up);
         vec3_normalize(&dir, &v);
-        s = obj->getVar(0x32);
+        s = obj->getVar(OBB_VAR_SPEED);
         vec3_scale(&v, s);
         obj->setMotion(&v, s);
         velocity = v;

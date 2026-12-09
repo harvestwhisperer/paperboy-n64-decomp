@@ -59,7 +59,7 @@ void Odb_Read(OdbFile* obj) {
                                 Name8_Copy(rec->name, (char*)nextString(&parser));
                                 break;
                             case ODB_Value:
-                                rec->unk8 = parser.readInt();
+                                rec->value = parser.readInt();
                                 break;
                             case ODB_Position:
                                 rec->pos.x = parser.readFloat();

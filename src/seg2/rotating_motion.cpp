@@ -3,6 +3,7 @@
 #include "types/rotating_motion.h"
 #include "types/scripted_object.h"
 #include "src/main/math.h"
+#include "ids/tokens/obb.h"
 
 RotatingMotion::~RotatingMotion() {
 }
@@ -20,8 +21,8 @@ inline void RotatingMotion::begin() {
     obj->getOrientation(&dir, &up);
     dir0 = dir;
     angle = 0.0f;
-    if (obj->hasVar(0x33)) {
-        rate = obj->getVar(0x33) * 0.19634955f;
+    if (obj->hasVar(OBB_VAR_ROTSPEED)) {
+        rate = obj->getVar(OBB_VAR_ROTSPEED) * 0.19634955f;
     } else {
         rate = 6.2831855f;
     }

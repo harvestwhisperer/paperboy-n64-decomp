@@ -119,7 +119,7 @@ def u8(x) -> int:
 
 
 # ================================================================ GDB
-# vertex array keywords -> N64Model's array class (n64_model.cpp readUvVertices etc.)
+# vertex array keywords -> N64Model's array class (n64_model.cpp readTexVertices etc.)
 GDB_VERTEX_KINDS = {0x28: "tex", 0x29: "lit", 0x2A: "color", 0x34: "position"}
 
 

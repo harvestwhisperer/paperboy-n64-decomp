@@ -57,9 +57,9 @@ struct GolModelBase {
     virtual void readCommands(GolFileParser* file);
     virtual void readIndices(GolFileParser* file);
     virtual void readVertices(GolFileParser* file);
-    virtual void readUvVertices(GolFileParser* file) = 0;
+    virtual void readTexVertices(GolFileParser* file) = 0;
     virtual void readColorVertices(GolFileParser* file) = 0;
-    virtual void readNormalVertices(GolFileParser* file);
+    virtual void readLitVertices(GolFileParser* file);
     virtual ~GolModelBase();
     virtual void load(GolRenderDevice* ctx, const char* path, s32 useBinaryParser);
     // sets up an empty model of vertex-array `type`: materials, vertices, faces, commands

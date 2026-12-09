@@ -471,7 +471,7 @@ u32 N64Model::computeDlSize(s32 unused, u32 count) {  // differs: register alloc
 INCLUDE_ASM("src/main/n64_model", computeDlSize__8N64ModellUl);
 #endif
 
-void N64Model::readNormalVertices(GolFileParser* file) {
+void N64Model::readLitVertices(GolFileParser* file) {
     if (vertices != NULL) {
         file->parseError(0x12);
     }
@@ -501,7 +501,7 @@ void N64Model::readColorVertices(GolFileParser* file) {
     vertices->read(file);
 }
 
-void N64Model::readUvVertices(GolFileParser* file) {
+void N64Model::readTexVertices(GolFileParser* file) {
     if (vertices != NULL) {
         file->parseError(0x12);
     }

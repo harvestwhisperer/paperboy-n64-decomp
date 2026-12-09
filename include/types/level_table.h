@@ -18,11 +18,11 @@ class LevelInfo {
     /* 0x0C */ char track[8];
     /* 0x14 */ s32 number;
     /* 0x18 */ u32 unlockScore;
-    /* 0x1C */ s32 unk1C;
+    /* 0x1C */ s32 timeLimit;
     /* 0x20 */ s32 startSubscribers;
     /* 0x24 */ s32 kind;         // kind (0..7)
     /* 0x28 */ s32 unk28;
-    /* 0x2C */ s32 unk2C;
+    /* 0x2C */ s32 houseCount;
     /* 0x30 */ s32 grade1;
     /* 0x34 */ s32 grade2;
     /* 0x38 */ s32 grade3;
@@ -34,7 +34,7 @@ class LevelInfo {
     /* 0x4C */ ColorRGBA bgColor3;
     /* 0x50 */ ColorRGBA bgColor4;
     /* 0x54 */ s32 unk54;
-    /* 0x58 */ s32 unk58;
+    /* 0x58 */ s32 untimed;
 
     LevelInfo();
     ~LevelInfo();

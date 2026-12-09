@@ -5,6 +5,7 @@
 #include "types/path.h"
 #include "types/track_obj.h"
 #include "src/main/math.h"
+#include "ids/tokens/obb.h"
 
 #ifdef NON_MATCHING
 // Moves along the path (see the class), facing 5 units ahead.
@@ -31,7 +32,7 @@ void StrictPathMotion::update(s32 dt) {  // differs: unverified draft
     if (path == NULL || path->count == 0) {
         return;
     }
-    speed = obj->getVar(0x32);
+    speed = obj->getVar(OBB_VAR_SPEED);
     obj->getOrientation(&dir, &up);
     if (forward == 1) {
         dist += speed * t;
@@ -143,7 +144,7 @@ void StrictPathMotion::update(s32 dt) {  // differs: unverified draft
         }
     }
     if (turned) {
-        obj->handleEvent(0x3D);
+        obj->handleEvent(OBB_EV_PathComplete);
     }
 }
 #else
@@ -197,14 +198,14 @@ void StrictPathMotion::reset() {
 
 // Takes the object's path and speed.
 void StrictPathMotion::begin() {
-    speed = obj->getVar(0x32);
+    speed = obj->getVar(OBB_VAR_SPEED);
     path = obj->getPath(obj->pathIndex);
     if (path != NULL) {
         path->updateLengths();
     }
     unk1C = 1;
-    if (obj->hasVar(0x3C)) {
-        if (obj->getVar(0x3C) == 0) {
+    if (obj->hasVar(OBB_VAR_FACEPATH)) {
+        if (obj->getVar(OBB_VAR_FACEPATH) == 0) {
             unk1C = 0;
         }
     } else {

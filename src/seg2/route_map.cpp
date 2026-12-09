@@ -43,6 +43,7 @@
 #include "src/seg2/object_record_list.h"
 #include "types/object_record_list.h"
 #include "ids/tokens/scb.h"
+#include "ids/tokens/obb.h"
 
 // The render device (N64App::unk78).
 static inline GolRenderDevice* renderDevice() {
@@ -682,9 +683,9 @@ void drawPlayerIcon(RouteMap* map, LevelTable* table, N64Camera* camera) {  // d
     Vec3f eye;
     GameSubContext* sub = gGameSubContext;
     if (table->levels[sub->levelIndex]->kind != 7) {
-        world.x = map->unk30 + mapOffset(map)[0];
-        world.y = map->unk34 + mapOffset(map)[1];
-        world.z = map->unk38;
+        world.x = map->playerMarkX + mapOffset(map)[0];
+        world.y = map->playerMarkY + mapOffset(map)[1];
+        world.z = map->playerMarkZ;
         camera->worldToScreen((f32*)&world, (f32*)&screen);
         map->toMapFrame(&screen, &screen);
         axis = D_800B6AD8;
@@ -1023,9 +1024,9 @@ void readScb(RouteMap* map) {  // differs: loop layout, 5 instructions short
     sprintf(path, "LEVELS\\%s.scb", gGameSubContext->unk17C);
     parser.selectDriver(path);
     if (parser.nextToken() == SCB_PlayerMark) {
-        map->unk30 = parser.readFloat();
-        map->unk34 = parser.readFloat();
-        map->unk38 = parser.readFloat();
+        map->playerMarkX = parser.readFloat();
+        map->playerMarkY = parser.readFloat();
+        map->playerMarkZ = parser.readFloat();
         parser.nextToken();
     }
     parser.expectToken(TOKEN_OPEN_BRACKET);
@@ -1107,9 +1108,9 @@ static inline void readScbHeader(RouteMap* map) {
     sprintf(path, "LEVELS\\%s.scb", level);
     parser.selectDriver(path);
     if (parser.nextToken() == SCB_PlayerMark) {
-        map->unk30 = parser.readFloat();
-        map->unk34 = parser.readFloat();
-        map->unk38 = parser.readFloat();
+        map->playerMarkX = parser.readFloat();
+        map->playerMarkY = parser.readFloat();
+        map->playerMarkZ = parser.readFloat();
     }
     parser.close();
 }
@@ -1119,7 +1120,7 @@ static inline void takeMarkers(RouteMap* map) {
     for (s32 i = 0; i < map->markerCount; i++) {
         ScriptedObject* marker = map->markers[i];
         marker->getPosition(&map->houses[i]);
-        s8 on = marker->getVar(0x41);
+        s8 on = marker->getVar(OBB_VAR_BONUS);
         if (on == 1) {
             map->shown[i] = on;
         } else {
@@ -1161,7 +1162,7 @@ void updateMarkerKeys(RouteMap* map) {  // differs: loop layout, 3 instructions 
     if (map->markerCount != 0) {
         f32 best = 1000000.0f;
         for (s32 i = 0; i < map->markerCount; i++) {
-            if (map->markers[i]->getVar(0x41) != 0) {
+            if (map->markers[i]->getVar(OBB_VAR_BONUS) != 0) {
                 f32 dx = pos.x - map->houses[i].x;
                 f32 dy = pos.y - map->houses[i].y;
                 f32 dz = pos.z - map->houses[i].z;
@@ -1375,9 +1376,9 @@ void readScbFloats(RouteMap* map) {
     sprintf(path, "LEVELS\\%s.scb", level);
     parser.selectDriver(path);
     if (parser.nextToken() == SCB_PlayerMark) {
-        map->unk30 = parser.readFloat();
-        map->unk34 = parser.readFloat();
-        map->unk38 = parser.readFloat();
+        map->playerMarkX = parser.readFloat();
+        map->playerMarkY = parser.readFloat();
+        map->playerMarkZ = parser.readFloat();
     }
     parser.close();
 }
@@ -1388,7 +1389,7 @@ void RouteMap::updateMarkers() {
     for (i = 0; i < markerCount; i++) {
         ScriptedObject* marker = markers[i];
         marker->getPosition(&houses[i]);
-        s8 on = marker->getVar(0x41);
+        s8 on = marker->getVar(OBB_VAR_BONUS);
         if (on == 1) {
             shown[i] = on;
         } else {
@@ -1432,7 +1433,7 @@ void RouteMap::toMapFrame(Vec3f* in, Vec3f* out) {
 void RouteMap::drawScreen() {
     Vec3f screen;
     drawMap();
-    gCameraRig->unkC->worldToScreen(&unk30, (f32*)&screen);
+    gCameraRig->unkC->worldToScreen(&playerMarkX, (f32*)&screen);
     toMapFrame(&screen, &screen);
     gUiManager->setHudCamera();
     drawHouses(this);
@@ -1468,7 +1469,7 @@ void RouteMap::findNearestShown(Vec3f* pos) {
     if (markerCount != 0) {
         best = 1000000.0f;
         for (i = 0; i < markerCount; i++) {
-            if (markers[i]->getVar(0x41) != 0) {
+            if (markers[i]->getVar(OBB_VAR_BONUS) != 0) {
                 f32 dx = pos->x - houses[i].x;
                 f32 dy = pos->y - houses[i].y;
                 f32 dz = pos->z - houses[i].z;
@@ -1493,7 +1494,7 @@ void RouteMap::collectMarkers(s32 arg) {
     for (s32 i = 0; i < (s32)mgr->getCount(); i++) {
         GameObject* obj = mgr->getItem(i);
         if (((u32)obj->flags >> 5) & 1) {
-            if (((ScriptedObject*)obj)->hasVar(0x41)) {
+            if (((ScriptedObject*)obj)->hasVar(OBB_VAR_BONUS)) {
                 markers[n] = (ScriptedObject*)obj;
                 n++;
             }
@@ -1571,9 +1572,9 @@ RouteMap::RouteMap() {
     unk50 = 1;
     unk4 = NULL;
     unk8 = NULL;
-    unk30 = 0.0f;
-    unk34 = 0.0f;
-    unk38 = 0.0f;
+    playerMarkX = 0.0f;
+    playerMarkY = 0.0f;
+    playerMarkZ = 0.0f;
     unk3C = NULL;
     unk44 = 0;
     unk48 = 0;

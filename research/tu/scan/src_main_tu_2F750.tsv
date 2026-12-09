@@ -8,9 +8,9 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8002FF7C	drawTransformed__8N64ModelP16N64RenderContextP12GolModelBase	336	0	0	order	-	0	0		no
 800300CC	computeMaxDlSize__8N64ModelP17N64Model_NodeList	248	0	0	order	-	0	0		no
 800301C4	computeDlSize__8N64ModellUl	188	0	0	order	-	0	0		no
-80030280	readNormalVertices__8N64ModelP13GolFileParser	180	1	1	order	-	2	0		ro-no
+80030280	readLitVertices__8N64ModelP13GolFileParser	180	1	1	order	-	2	0		ro-no
 80030334	readColorVertices__8N64ModelP13GolFileParser	180	0	0	shared D_80002C40	-	2	0		no
-800303E8	readUvVertices__8N64ModelP13GolFileParser	180	0	0	shared D_80002C40	-	2	0		no
+800303E8	readTexVertices__8N64ModelP13GolFileParser	180	0	0	shared D_80002C40	-	2	0		no
 8003049C	free__8N64Model	116	0	0	shared D_80002C40	-	1	0		no
 80030510	create__8N64ModelP15GolRenderDeviceUsllUlUl	384	1	1	shared D_80002C40	-	2	0		ro-no
 80030690	load__8N64ModelP15GolRenderDevicePCcl	176	1	1	shared _vt.8N64Model	-	1	0		ro-no

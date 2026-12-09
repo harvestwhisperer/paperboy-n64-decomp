@@ -50,6 +50,7 @@
 #include "src/seg2/chase_camera.h"
 #include "src/seg2/directory_stack.h"
 #include "src/seg2/object_record_list.h"
+#include "ids/tokens/obb.h"
 
 inline s32 GameObjectManager::index(const char* key) {
     char k[16];
@@ -388,10 +389,10 @@ ScriptedObject* GameObjectManager::makeObject(ObjectRecord* rec, s32 arg) {  // 
                 setupPaths(obj, rec->masks[0], obb);
                 so->makeMotionStates(obb->motionStateCount, obb->motionStates);
                 initRegions(obj, rec->masks[1], obb);
-                if (so->hasVar(0x29)) {
+                if (so->hasVar(OBB_VAR_ALWAYSACTIVE)) {
                     so->flags |= GAMEOBJ_SOUND_8;
                 }
-                if (so->hasVar(0x41) && so->getVar(0x41) >= 0x33) {
+                if (so->hasVar(OBB_VAR_BONUS) && so->getVar(OBB_VAR_BONUS) >= 0x33) {
                     unk4DC = so;
                 }
             }
@@ -615,13 +616,13 @@ void GameObjectManager::setBrightness(s32 flags) {
     }
 }
 
-// The sum of getVar(0x41) over the objects whose holder has value 0x41.
+// The sum of getVar(OBB_VAR_BONUS) over the objects whose holder has value 0x41.
 u32 GameObjectManager::sumBonus() {
     u32 total = 0;
     for (u32 i = 0; i < count; i++) {
         GameObject* obj = items[i];
-        if (((obj->flags >> 5) & 1) && ((ScriptedObject*)obj)->hasVar(0x41) != 0) {
-            total += ((ScriptedObject*)obj)->getVar(0x41);
+        if (((obj->flags >> 5) & 1) && ((ScriptedObject*)obj)->hasVar(OBB_VAR_BONUS) != 0) {
+            total += ((ScriptedObject*)obj)->getVar(OBB_VAR_BONUS);
         }
     }
     return total;

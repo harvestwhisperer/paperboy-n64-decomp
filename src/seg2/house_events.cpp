@@ -13,6 +13,7 @@
 #include "src/seg2/newspaper.h"
 #include "PR/os_libc.h"
 #include "ids/sounds.h"
+#include "ids/tokens/obb.h"
 
 // Adds `obj` to the slot's objects, taking it out of its previous slot's (after the first).
 #ifdef NON_MATCHING
@@ -96,7 +97,7 @@ void House::deliver() {
             ScriptedObject* o = objsA[i];
             o->signal(0x47);
         }
-        gPlayer->handleEvent(0x47);
+        gPlayer->handleEvent(OBB_EV_Delivery);
         gRoute->dirty = 1;
         delivered = 1;
         playSound(S_Delivery);
@@ -152,7 +153,7 @@ void House::perfect(f32 dist) {
             ScriptedObject* o = objsA[i];
             o->signal(0x48);
         }
-        gPlayer->handleEvent(0x48);
+        gPlayer->handleEvent(OBB_EV_Perfect);
         gRoute->dirty = 1;
         delivered = 1;
         bonus = 1;

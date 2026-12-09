@@ -56,8 +56,8 @@ struct Trail {
     /* 0x118 */ ColorRGBA colors[3];
     /* 0x124 */ s32 flags;         // 1: started; 2: `jitter` applies
     /* 0x128 */ Vec3f* jitter;
-    /* 0x12C */ f32 unk12C;
-    /* 0x130 */ f32 unk130;
+    /* 0x12C */ f32 curveLift;
+    /* 0x130 */ f32 curveBulge;
     /* 0x134 */ s32 unk134;
 
     void build(TrailParams* params);

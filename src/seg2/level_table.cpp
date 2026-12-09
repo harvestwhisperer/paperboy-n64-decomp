@@ -430,7 +430,7 @@ s32 LevelTable::isTargetReached(u8 level) {  // differs: the two table addresses
     } else {
         n = s->countFlag30();
     }
-    return n >= (u8)l->unk2C;
+    return n >= (u8)l->houseCount;
 }
 #else
 INCLUDE_ASM("src/seg2/level_table", isTargetReached__10LevelTableUc);
@@ -801,7 +801,7 @@ u8 LevelInfo::pickRandomEntry() {
 }
 
 s32 LevelInfo::func_800CDE04() {
-    return unk1C;
+    return timeLimit;
 }
 
 void LevelInfo::setStartSubscribers(s32 v) {
@@ -841,11 +841,11 @@ LevelInfo::LevelInfo() {
     title = NULL;
     number = 0;
     unlockScore = 0;
-    unk1C = 0;
+    timeLimit = 0;
     startSubscribers = 0;
     this->kind = 0;
     unk54 = 0;
-    unk58 = 0;
+    untimed = 0;
     grade1 = 0;
     grade2 = 0;
     grade3 = 0;

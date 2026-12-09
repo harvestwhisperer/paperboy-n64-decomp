@@ -241,9 +241,9 @@ class RouteMap {
     /* 0x02C */ u8 count;            // houses
     /* 0x02D */ u8 unk2D;
     /* 0x02E */ u8 pad2E[2];
-    /* 0x030 */ f32 unk30;           // from LEVELS\<level>.scb
-    /* 0x034 */ f32 unk34;
-    /* 0x038 */ f32 unk38;
+    /* 0x030 */ f32 playerMarkX;           // from LEVELS\<level>.scb
+    /* 0x034 */ f32 playerMarkY;
+    /* 0x038 */ f32 playerMarkZ;
     /* 0x03C */ void* unk3C;         // the "HVhers3" object
     /* 0x040 */ s32 unk40;           // blinks every 100 ms
     /* 0x044 */ s32 unk44;

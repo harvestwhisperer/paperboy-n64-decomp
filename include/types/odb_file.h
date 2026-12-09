@@ -25,7 +25,7 @@ SIZE_ASSERT(TokenList, 0x8);
 // One 0x30-byte record of an `.ODB` file: a name, a word and three vectors.
 struct OdbRecord {
     /* 0x00 */ char name[8];
-    /* 0x08 */ s32 unk8;
+    /* 0x08 */ s32 value;
     /* 0x0C */ Vec3f pos;
     /* 0x18 */ Vec3f forward;
     /* 0x24 */ Vec3f up;

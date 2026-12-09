@@ -186,7 +186,7 @@ void GameSession::create(const char* name, s32 arg) {  // differs: register allo
     }
     LevelInfo* info = unk48->levels[sub->levelIndex];
     unk28->reset();
-    unk28->unk30 = info->unk58 == 0;
+    unk28->unk30 = info->untimed == 0;
     ObjectDesc* desc = unk3C->add();
     if (state->loadsLevelData()) {
         char base[8];

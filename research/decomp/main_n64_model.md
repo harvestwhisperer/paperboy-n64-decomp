@@ -38,7 +38,7 @@
 | `drawTransformed__8N64ModelP16N64RenderContextP12GolModelBase` | runs the command list on the render context | NON_MATCHING tier 2 (a case constant hoisted) |
 | `computeMaxDlSize__8N64ModelP17N64Model_NodeList` | largest display-list size over a set's used entries | NON_MATCHING tier 1 |
 | `computeDlSize__8N64ModellUl` | display-list size of the command list | NON_MATCHING tier 1 |
-| `readNormalVertices__8N64ModelP13GolFileParser`/`readColorVertices__8N64ModelP13GolFileParser`/`readUvVertices__8N64ModelP13GolFileParser` | slots 6/5/4: read a vertex array | matching |
+| `readLitVertices__8N64ModelP13GolFileParser`/`readColorVertices__8N64ModelP13GolFileParser`/`readTexVertices__8N64ModelP13GolFileParser` | slots 6/5/4: read a vertex array | matching |
 | `free__8N64Model` | slot 10: free the vertex array, then the base's | matching |
 | `create__8N64ModelP15GolRenderDeviceUsllUlUl` | slot 9: set up an empty model (materials, vertex array of `type`, faces, commands) | matching |
 | `load__8N64ModelP15GolRenderDevicePCcl` | slot 8: load, then bounds and `dlSize` | matching |

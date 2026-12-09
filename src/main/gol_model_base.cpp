@@ -50,13 +50,13 @@ void GolModelBase::load(GolRenderDevice* ctx, const char* path, s32 useBinaryPar
                 this->materialTable.read(ctx, file);
                 break;
             case GDB_TexVertices:
-                this->readUvVertices(file);
+                this->readTexVertices(file);
                 break;
             case GDB_ColorVertices:
                 this->readColorVertices(file);
                 break;
             case GDB_LitVertices:
-                this->readNormalVertices(file);
+                this->readLitVertices(file);
                 break;
             case GDB_Faces:
                 this->readIndices(file);
@@ -503,7 +503,7 @@ void GolModelBase::getVertexArray(GdbVertexArray** out) {
     *out = this->positions;
 }
 
-void GolModelBase::readNormalVertices(GolFileParser*) {
+void GolModelBase::readLitVertices(GolFileParser*) {
 }
 
 void GolModelBase::readIndices(GolFileParser* file) {

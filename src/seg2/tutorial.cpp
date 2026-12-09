@@ -12,6 +12,7 @@
 #include "src/seg2/player.h"
 #include "src/seg2/tutorial.h"
 #include "src/seg2/text_renderer.h"
+#include "ids/tokens/obb.h"
 
 INCLUDE_RODATA("src/seg2/tutorial", D_800B8520);
 
@@ -295,10 +296,10 @@ void Tutorial::testMailboxDelivery(s32 dt) {
 }
 
 void Tutorial::func_800EA73C(s32 dt) {
-    s8 max = player->getVar(0x38);
-    s8 cur = player->getVar(0x37);
+    s8 max = player->getVar(OBB_VAR_MAXPAPERS);
+    s8 cur = player->getVar(OBB_VAR_PAPERS);
     if (cur == max) {
-        player->setVar(0x37, cur - 1);
+        player->setVar(OBB_VAR_PAPERS, cur - 1);
     }
     if (player->actions & 0x80000) {
         ::closeBox(this);

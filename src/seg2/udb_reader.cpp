@@ -109,13 +109,13 @@ void Udb_Read(const char* path, s32 create) {  // differs: draft from the contro
                     break;
                 }
                 case UDB_TimeLimit:
-                    level->unk1C = parser.readInt();
+                    level->timeLimit = parser.readInt();
                     if (noFlags) {
-                        level->unk1C = 1;
+                        level->timeLimit = 1;
                     }
                     break;
                 case UDB_HouseCount:
-                    level->unk2C = parser.readInt();
+                    level->houseCount = parser.readInt();
                     break;
                 case UDB_StartSubscribers:
                     level->startSubscribers = parser.readInt();
@@ -175,9 +175,9 @@ void Udb_Read(const char* path, s32 create) {  // differs: draft from the contro
                     level->unk54 = 1;
                     break;
                 case UDB_Untimed:
-                    level->unk58 = 1;
+                    level->untimed = 1;
                     if (noFlags) {
-                        level->unk58 = 0;
+                        level->untimed = 0;
                     }
                     break;
                 case UDB_Grade1:

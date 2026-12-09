@@ -7,6 +7,7 @@
 #include "src/seg2/game_settings.h"
 #include "src/seg2/player.h"
 #include "types/route.h"
+#include "ids/tokens/hdb.h"
 
 #ifdef NON_MATCHING
 // differs: the ROM returns 1/0 through branches where ours folds the compares into sltu/sltiu
@@ -20,11 +21,11 @@ s32 HeadlineList::testCondition(u8 index) {
     GameSettings* settings = gGameSettings;
     RoundSummary* summary = &settings->unk90;
     switch (entries[index].kind) {
-    case 0x101:
-    case 0x103:
-    case 0x104:
-    case 0x105:
-    case 0x106:
+    case HDB_Intro:
+    case HDB_Conditional:
+    case HDB_Ordered:
+    case HDB_Random:
+    case HDB_Random2:
         switch (entries[index].key) {
         case 1:
             return summary->unk10 == 100;
@@ -81,9 +82,9 @@ s32 HeadlineList::testCondition(u8 index) {
             return 1;
         }
         break;
-    case 0x102:
+    case HDB_Event:
         return gHeadlineDb->unk84 != 0;
-    case 0x107:
+    case HDB_General:
         break;
     }
     return 0;
@@ -121,7 +122,7 @@ s32 HeadlineList::pick(s32 kind) {  // differs: the 1 of the used-flag stores is
     s32 chance;
 
     switch (kind) {
-        case 0x103:
+        case HDB_Conditional:
             for (i = 0; i < count; i++) {
                 if (isAvailable(this, i, kind)) {
                     entries[i].used = 1;
@@ -129,7 +130,7 @@ s32 HeadlineList::pick(s32 kind) {  // differs: the 1 of the used-flag stores is
                 }
             }
             break;
-        case 0x102:
+        case HDB_Event:
             chance = kind == 0x105 || kind == 0x106;
             for (i = 0; i < count; i++) {
                 if (isAvailable(this, i, kind) && entries[i].value == h->unk84) {
@@ -145,10 +146,10 @@ s32 HeadlineList::pick(s32 kind) {  // differs: the 1 of the used-flag stores is
                 }
             }
             break;
-        case 0x101:
-        case 0x104:
-        case 0x105:
-        case 0x106:
+        case HDB_Intro:
+        case HDB_Ordered:
+        case HDB_Random:
+        case HDB_Random2:
             chance = kind == 0x105 || kind == 0x106;
             for (i = 0; i < count; i++) {
                 if (isAvailable(this, i, kind)) {
@@ -164,7 +165,7 @@ s32 HeadlineList::pick(s32 kind) {  // differs: the 1 of the used-flag stores is
                 }
             }
             break;
-        case 0x107:
+        case HDB_General:
             for (i = 0; i < count; i++) {
                 if (entryAt(this, i)->kind == kind) {
                     return h->randomGeneral();

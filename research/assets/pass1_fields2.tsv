@@ -1,0 +1,68 @@
+# Field renames from the keyword pass (token workers K1-K4). tools/field_rename.py
+# class	old	new	why
+LevelInfo	unk1C	timeLimit	UDB TimeLimit (RoundClock::reset)
+LevelInfo	unk2C	houseCount	UDB HouseCount (LevelSign::drawCounts)
+LevelInfo	unk58	untimed	UDB Untimed (GameSession::create)
+Trail	unk12C	curveLift	EDB Curve (Trail::addCurve)
+Trail	unk130	curveBulge	EDB Curve (Trail::addCurve)
+RouteMap	unk30	playerMarkX	SCB PlayerMark (drawPlayerIcon)
+RouteMap	unk34	playerMarkY	SCB PlayerMark
+RouteMap	unk38	playerMarkZ	SCB PlayerMark
+OdbRecord	unk8	value	ODB Value
+CinemaScene	names2B	colorRampNames	CEB 0x2B
+CinemaScene	count2B	colorRampCount	CEB 0x2B
+CinemaScene	elems2B	colorRamps	CEB 0x2B
+CinemaScene	names2F	soundNames	CEB 0x2F
+CinemaScene	count2F	soundCount	CEB 0x2F
+CinemaScene	elems2F	sounds	CEB 0x2F
+CinemaScene	names36	positionalSoundNames	CEB 0x36
+CinemaScene	count36	positionalSoundCount	CEB 0x36
+CinemaScene	elems36	positionalSounds	CEB 0x36
+CinemaScene	names3C	particlesNames	CEB 0x3C
+CinemaScene	count3C	particlesCount	CEB 0x3C
+CinemaScene	elems3C	particleElems	CEB 0x3C
+CinemaScene	names60	fadeNames	CEB 0x60
+CinemaScene	count60	fadeCount	CEB 0x60
+CinemaScene	elems60	fades	CEB 0x60
+CinemaScene	names3F	textNames	CEB 0x3F
+CinemaScene	count3F	textCount	CEB 0x3F
+CinemaScene	elems3F	texts	CEB 0x3F
+CinemaScene	names4D	imageElemNames	CEB 0x4D
+CinemaScene	count4D	imageElemCount	CEB 0x4D
+CinemaScene	elems4D	imageElems	CEB 0x4D
+CinemaScene	effectCount50	onEventStartCount	CEB 0x50
+CinemaScene	effects50	onEventStartEffects	CEB 0x50
+CinemaScene	effectNames50	onEventStartNames	CEB 0x50
+CinemaScene	effectCount51	onEventStopCount	CEB 0x51
+CinemaScene	effects51	onEventStopEffects	CEB 0x51
+CinemaScene	effectNames51	onEventStopNames	CEB 0x51
+CinemaScene	effectCount52	onCameraStartCount	CEB 0x52
+CinemaScene	effects52	onCameraStartEffects	CEB 0x52
+CinemaScene	effectNames52	onCameraStartNames	CEB 0x52
+CinemaScene	effectCount53	onCameraStopCount	CEB 0x53
+CinemaScene	effects53	onCameraStopEffects	CEB 0x53
+CinemaScene	effectNames53	onCameraStopNames	CEB 0x53
+CinemaScene	effectCount54	onModelStartCount	CEB 0x54
+CinemaScene	effects54	onModelStartEffects	CEB 0x54
+CinemaScene	effectNames54	onModelStartNames	CEB 0x54
+CinemaScene	effectCount55	onModelStopCount	CEB 0x55
+CinemaScene	effects55	onModelStopEffects	CEB 0x55
+CinemaScene	effectNames55	onModelStopNames	CEB 0x55
+CinemaScene	effectCount56	onPlacementStartCount	CEB 0x56
+CinemaScene	effects56	onPlacementStartEffects	CEB 0x56
+CinemaScene	effectNames56	onPlacementStartNames	CEB 0x56
+CinemaScene	effectCount57	onPlacementStopCount	CEB 0x57
+CinemaScene	effects57	onPlacementStopEffects	CEB 0x57
+CinemaScene	effectNames57	onPlacementStopNames	CEB 0x57
+CinemaScene	effectCount58	onAmbientStartCount	CEB 0x58
+CinemaScene	effects58	onAmbientStartEffects	CEB 0x58
+CinemaScene	effectNames58	onAmbientStartNames	CEB 0x58
+CinemaScene	effectCount59	onAmbientStopCount	CEB 0x59
+CinemaScene	effects59	onAmbientStopEffects	CEB 0x59
+CinemaScene	effectNames59	onAmbientStopNames	CEB 0x59
+CinemaScene	effectCount5A	onLightStartCount	CEB 0x5A
+CinemaScene	effects5A	onLightStartEffects	CEB 0x5A
+CinemaScene	effectNames5A	onLightStartNames	CEB 0x5A
+CinemaScene	effectCount5B	onLightStopCount	CEB 0x5B
+CinemaScene	effects5B	onLightStopEffects	CEB 0x5B
+CinemaScene	effectNames5B	onLightStopNames	CEB 0x5B

@@ -295,7 +295,7 @@ void LevelSign::drawCounts(LevelSlotFlags* save, LevelRecord* rec, LevelInfo* le
     } else {
         got = save->countFlag30();
     }
-    s32 total = gLevelTable->levels[index]->unk2C;
+    s32 total = gLevelTable->levels[index]->houseCount;
     t->unkC = 1;
     t->scale = 1.3f;
     t->unk14 = 1;

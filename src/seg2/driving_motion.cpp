@@ -25,38 +25,39 @@
 #include "src/seg2/level_table.h"
 #include "ultra_gu.h"
 #include "ids/sounds.h"
+#include "ids/tokens/obb.h"
 
 // vfunc3: marks the player as driven and takes the tuning from the object's keys (0x33, 0x32,
 // 0x3D, 0x3E, 0x40, 0x3F, with defaults); clears the probes' contact.
 void DrivingMotion::begin() {
     ((Player*)obj)->unk1B8 = 1;
-    if (obj->hasVar(0x33)) {
-        unkC = obj->getVar(0x33) * 0.125f;
+    if (obj->hasVar(OBB_VAR_ROTSPEED)) {
+        unkC = obj->getVar(OBB_VAR_ROTSPEED) * 0.125f;
     } else {
         unkC = 2.0f;
     }
-    if (obj->hasVar(0x32)) {
-        unk10 = obj->getVar(0x32);
+    if (obj->hasVar(OBB_VAR_SPEED)) {
+        unk10 = obj->getVar(OBB_VAR_SPEED);
     } else {
         unk10 = 14.0f;
     }
-    if (obj->hasVar(0x3D)) {
-        unk14 = obj->getVar(0x3D);
+    if (obj->hasVar(OBB_VAR_ACCEL)) {
+        unk14 = obj->getVar(OBB_VAR_ACCEL);
     } else {
         unk14 = 0.0625f;
     }
-    if (obj->hasVar(0x3E)) {
-        unk18 = obj->getVar(0x3E);
+    if (obj->hasVar(OBB_VAR_BRAKE)) {
+        unk18 = obj->getVar(OBB_VAR_BRAKE);
     } else {
         unk18 = 20.0f;
     }
-    if (obj->hasVar(0x40)) {
-        unk20 = obj->getVar(0x40);
+    if (obj->hasVar(OBB_VAR_FULLTURN)) {
+        unk20 = obj->getVar(OBB_VAR_FULLTURN);
     } else {
         unk20 = unk10;
     }
-    if (obj->hasVar(0x3F)) {
-        unk24 = obj->getVar(0x3F);
+    if (obj->hasVar(OBB_VAR_HALFTURN)) {
+        unk24 = obj->getVar(OBB_VAR_HALFTURN);
     } else {
         unk24 = 2.0f * unk10;
     }
@@ -92,7 +93,7 @@ void DrivingMotion::reset() {  // differs: a zero kept in a saved float across t
     Vec3f up;
     Player* player = (Player*)obj;
 
-    player->handleEvent(0x88);
+    player->handleEvent(OBB_EV_LandSoft);
     obj->getOrientation(&dir, &up);
     TrickCounter_startJump(&player->tricks);
     player->custom(0x10);
@@ -613,7 +614,7 @@ void DrivingMotion::update(s32 dt) {  // differs: draft (0x3270 bytes): written 
     // Gravity and the move.
     a.x = 0.0f;
     a.y = 0.0f;
-    a.z = obj->getVar(0x34);
+    a.z = obj->getVar(OBB_VAR_GRAVITY);
     if (gCheatCodes->moon != 0) {
         a.z = a.z / 3.0f;
     }
@@ -724,12 +725,12 @@ void DrivingMotion::update(s32 dt) {  // differs: draft (0x3270 bytes): written 
                     up.z = 1.0f;
                 }
                 Driving_hitWall(this, player, &dir, &up, &side, &pos, &vel, probes2[0]);
-                player->handleEvent(0x2E);
+                player->handleEvent(OBB_EV_Slam);
                 player->unk1B8 = 0;
                 return;
             }
             if (vel.z < -18.0f && c < -0.5f) {
-                player->handleEvent(0x89);
+                player->handleEvent(OBB_EV_LandFront);
             }
         }
         player->unk198 = 1;
@@ -788,12 +789,12 @@ void DrivingMotion::update(s32 dt) {  // differs: draft (0x3270 bytes): written 
             if (c > 0.996f && n.z > 0.707f && gGameSettings->difficulty != 0) {
                 up = probes2[1]->normal;
                 Driving_hitWall(this, player, &dir, &up, &side, &pos, &vel, probes2[1]);
-                player->handleEvent(0x2E);
+                player->handleEvent(OBB_EV_Slam);
                 player->unk1B8 = 0;
                 return;
             }
             if (vel.z < -18.0f && c > 0.5f) {
-                player->handleEvent(0x8A);
+                player->handleEvent(OBB_EV_LandBack);
             }
         }
         player->unk19C = 1;
@@ -850,7 +851,7 @@ void DrivingMotion::update(s32 dt) {  // differs: draft (0x3270 bytes): written 
             }
         }
         player->crash(obj);
-        player->handleEvent(0x2E);
+        player->handleEvent(OBB_EV_Slam);
         player->unk1B8 = 0;
         return;
     }
@@ -914,12 +915,12 @@ void DrivingMotion::update(s32 dt) {  // differs: draft (0x3270 bytes): written 
         }
         v = vec3_dot(&vel, &n);
         if (v < -20.0f) {
-            player->handleEvent(0x87);
+            player->handleEvent(OBB_EV_LandHard);
         } else if (v < -6.0f) {
-            player->handleEvent(0x88);
+            player->handleEvent(OBB_EV_LandSoft);
         }
     } else if (!wasAirborne && Driving_noTarget(player)) {
-        player->handleEvent(0x86);
+        player->handleEvent(OBB_EV_Launched);
     }
     // A landing (or a pending award) scores the jump's trick.
     if ((!wasDown && player->unk198 != 0 && player->unk19C != 0) || player->unk1CC != 0) {

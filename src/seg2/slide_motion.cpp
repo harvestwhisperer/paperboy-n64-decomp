@@ -7,6 +7,7 @@
 #include "src/seg2/world_collision.h"
 #include "src/seg2/player.h"
 #include "src/main/math.h"
+#include "ids/tokens/obb.h"
 
 #ifdef NON_MATCHING
 // Falls and bounces: gravity, then on the ground the velocity loses its part into the ground
@@ -92,9 +93,9 @@ void SlideMotion::update(s32 dt) {  // differs: unverified draft
     obj->turnTo(&dir, &up);
     obj->moveTo(&next, 1);
     if (landed) {
-        obj->handleEvent(0x88);
+        obj->handleEvent(OBB_EV_LandSoft);
         if (vel.z < -0.5f) {
-            obj->handleEvent(0x87);
+            obj->handleEvent(OBB_EV_LandHard);
         }
     }
     if (effect != -1) {
@@ -109,8 +110,8 @@ INCLUDE_ASM("src/seg2/slide_motion", update__11SlideMotionl);
 // Clears the probe; the effect is key 0x42, if the object has it.
 void SlideMotion::begin() {
     probe.reset();
-    if (obj->hasVar(0x42)) {
-        effect = obj->getVar(0x42);
+    if (obj->hasVar(OBB_VAR_SPITEFFECT)) {
+        effect = obj->getVar(OBB_VAR_SPITEFFECT);
     } else {
         effect = -1;
     }

@@ -9,6 +9,7 @@
 #include "src/seg2/collision_manager.h"
 #include "src/seg2/player.h"
 #include "ultra_gu.h"
+#include "ids/tokens/obb.h"
 
 static inline void vec3_cross(Vec3f* out, Vec3f* a, Vec3f* b) {
     out->x = a->y * b->z - a->z * b->y;
@@ -113,7 +114,7 @@ void HomingMotion::begin() {
 
     obj->getOrientation(&dir, &up);
     vel = dir;
-    speed = obj->getVar(0x32);
+    speed = obj->getVar(OBB_VAR_SPEED);
     obj->setMotion(&vel, speed);
     probe.reset();
 }

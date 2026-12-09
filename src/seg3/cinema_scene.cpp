@@ -59,7 +59,7 @@ inline ParticleEffectSet* CinemaScene::getEmbSet(u32 i) {
 }
 
 inline CinemaText* CinemaScene::findText(const char* name) {
-    return (CinemaText*)names3F.findByName(name);
+    return (CinemaText*)textNames.findByName(name);
 }
 
 inline GolStringTable* CinemaScene::getStringTable0() {
@@ -71,7 +71,7 @@ inline void CinemaScene::setStringTable0(GolStringTable* table) {
 }
 
 inline u32 CinemaScene::getTextCount() {
-    return count3F;
+    return textCount;
 }
 
 #include "types/gol_text_parser.h"
@@ -109,44 +109,44 @@ void CinemaScene::clearFields() {
     imageCount = 0;
     images = NULL;
     imageNames = NULL;
-    count2B = 0;
-    elems2B = NULL;
-    count2F = 0;
-    elems2F = NULL;
-    count36 = 0;
-    elems36 = NULL;
-    count3C = 0;
-    elems3C = NULL;
-    count60 = 0;
-    elems60 = NULL;
-    count3F = 0;
-    elems3F = NULL;
-    count4D = 0;
-    elems4D = NULL;
-    effectCount50 = 0;
-    effects50 = NULL;
-    effectCount51 = 0;
-    effects51 = NULL;
-    effectCount52 = 0;
-    effects52 = NULL;
-    effectCount53 = 0;
-    effects53 = NULL;
-    effectCount54 = 0;
-    effects54 = NULL;
-    effectCount55 = 0;
-    effects55 = NULL;
-    effectCount56 = 0;
-    effects56 = NULL;
-    effectCount57 = 0;
-    effects57 = NULL;
-    effectCount58 = 0;
-    effects58 = NULL;
-    effectCount59 = 0;
-    effects59 = NULL;
-    effectCount5A = 0;
-    effects5A = NULL;
-    effectCount5B = 0;
-    effects5B = NULL;
+    colorRampCount = 0;
+    colorRamps = NULL;
+    soundCount = 0;
+    sounds = NULL;
+    positionalSoundCount = 0;
+    positionalSounds = NULL;
+    particlesCount = 0;
+    particleElems = NULL;
+    fadeCount = 0;
+    fades = NULL;
+    textCount = 0;
+    texts = NULL;
+    imageElemCount = 0;
+    imageElems = NULL;
+    onEventStartCount = 0;
+    onEventStartEffects = NULL;
+    onEventStopCount = 0;
+    onEventStopEffects = NULL;
+    onCameraStartCount = 0;
+    onCameraStartEffects = NULL;
+    onCameraStopCount = 0;
+    onCameraStopEffects = NULL;
+    onModelStartCount = 0;
+    onModelStartEffects = NULL;
+    onModelStopCount = 0;
+    onModelStopEffects = NULL;
+    onPlacementStartCount = 0;
+    onPlacementStartEffects = NULL;
+    onPlacementStopCount = 0;
+    onPlacementStopEffects = NULL;
+    onAmbientStartCount = 0;
+    onAmbientStartEffects = NULL;
+    onAmbientStopCount = 0;
+    onAmbientStopEffects = NULL;
+    onLightStartCount = 0;
+    onLightStartEffects = NULL;
+    onLightStopCount = 0;
+    onLightStopEffects = NULL;
     stringTable0 = NULL;
 }
 
@@ -240,40 +240,40 @@ void CinemaScene::load(N64Platform* platform, GolRenderDevice* device,
                 readImages(parser);
                 break;
             case CEB_OnEventStart:
-                readEffects(parser, CEB_OnEventStart, &effectCount50, &effects50, &effectNames50);
+                readEffects(parser, CEB_OnEventStart, &onEventStartCount, &onEventStartEffects, &onEventStartNames);
                 break;
             case CEB_OnEventStop:
-                readEffects(parser, CEB_OnEventStop, &effectCount51, &effects51, &effectNames51);
+                readEffects(parser, CEB_OnEventStop, &onEventStopCount, &onEventStopEffects, &onEventStopNames);
                 break;
             case CEB_OnCameraStart:
-                readEffects(parser, CEB_OnCameraStart, &effectCount52, &effects52, &effectNames52);
+                readEffects(parser, CEB_OnCameraStart, &onCameraStartCount, &onCameraStartEffects, &onCameraStartNames);
                 break;
             case CEB_OnCameraStop:
-                readEffects(parser, CEB_OnCameraStop, &effectCount53, &effects53, &effectNames53);
+                readEffects(parser, CEB_OnCameraStop, &onCameraStopCount, &onCameraStopEffects, &onCameraStopNames);
                 break;
             case CEB_OnModelStart:
-                readEffects(parser, CEB_OnModelStart, &effectCount54, &effects54, &effectNames54);
+                readEffects(parser, CEB_OnModelStart, &onModelStartCount, &onModelStartEffects, &onModelStartNames);
                 break;
             case CEB_OnModelStop:
-                readEffects(parser, CEB_OnModelStop, &effectCount55, &effects55, &effectNames55);
+                readEffects(parser, CEB_OnModelStop, &onModelStopCount, &onModelStopEffects, &onModelStopNames);
                 break;
             case CEB_OnPlacementStart:
-                readEffects(parser, CEB_OnPlacementStart, &effectCount56, &effects56, &effectNames56);
+                readEffects(parser, CEB_OnPlacementStart, &onPlacementStartCount, &onPlacementStartEffects, &onPlacementStartNames);
                 break;
             case CEB_OnPlacementStop:
-                readEffects(parser, CEB_OnPlacementStop, &effectCount57, &effects57, &effectNames57);
+                readEffects(parser, CEB_OnPlacementStop, &onPlacementStopCount, &onPlacementStopEffects, &onPlacementStopNames);
                 break;
             case CEB_OnAmbientStart:
-                readEffects(parser, CEB_OnAmbientStart, &effectCount58, &effects58, &effectNames58);
+                readEffects(parser, CEB_OnAmbientStart, &onAmbientStartCount, &onAmbientStartEffects, &onAmbientStartNames);
                 break;
             case CEB_OnAmbientStop:
-                readEffects(parser, CEB_OnAmbientStop, &effectCount59, &effects59, &effectNames59);
+                readEffects(parser, CEB_OnAmbientStop, &onAmbientStopCount, &onAmbientStopEffects, &onAmbientStopNames);
                 break;
             case CEB_OnLightStart:
-                readEffects(parser, CEB_OnLightStart, &effectCount5A, &effects5A, &effectNames5A);
+                readEffects(parser, CEB_OnLightStart, &onLightStartCount, &onLightStartEffects, &onLightStartNames);
                 break;
             case CEB_OnLightStop:
-                readEffects(parser, CEB_OnLightStop, &effectCount5B, &effects5B, &effectNames5B);
+                readEffects(parser, CEB_OnLightStop, &onLightStopCount, &onLightStopEffects, &onLightStopNames);
                 break;
             default:
                 parser->parseError(0);
@@ -329,45 +329,45 @@ void CinemaScene::release() {
     delete[] mafs;
     delete[] stringTables;
     delete[] stringTableNames;
-    delete[] elems2B;
-    delete[] elems2F;
-    delete[] elems36;
-    delete[] elems3C;
+    delete[] colorRamps;
+    delete[] sounds;
+    delete[] positionalSounds;
+    delete[] particleElems;
     delete unk64;
-    delete[] elems60;
-    delete[] elems3F;
-    delete[] elems4D;
-    delete[] effects50;
-    delete[] effects51;
-    delete[] effects52;
-    delete[] effects53;
-    delete[] effects54;
-    delete[] effects55;
-    delete[] effects56;
-    delete[] effects57;
-    delete[] effects58;
-    delete[] effects59;
-    delete[] effects5A;
-    delete[] effects5B;
-    names2B.GolNameTable::clear();
-    names2F.GolNameTable::clear();
-    names36.GolNameTable::clear();
-    names3C.GolNameTable::clear();
-    names60.GolNameTable::clear();
-    names3F.GolNameTable::clear();
-    names4D.GolNameTable::clear();
-    effectNames50.GolNameTable::clear();
-    effectNames51.GolNameTable::clear();
-    effectNames52.GolNameTable::clear();
-    effectNames53.GolNameTable::clear();
-    effectNames54.GolNameTable::clear();
-    effectNames55.GolNameTable::clear();
-    effectNames56.GolNameTable::clear();
-    effectNames57.GolNameTable::clear();
-    effectNames58.GolNameTable::clear();
-    effectNames59.GolNameTable::clear();
-    effectNames5A.GolNameTable::clear();
-    effectNames5B.GolNameTable::clear();
+    delete[] fades;
+    delete[] texts;
+    delete[] imageElems;
+    delete[] onEventStartEffects;
+    delete[] onEventStopEffects;
+    delete[] onCameraStartEffects;
+    delete[] onCameraStopEffects;
+    delete[] onModelStartEffects;
+    delete[] onModelStopEffects;
+    delete[] onPlacementStartEffects;
+    delete[] onPlacementStopEffects;
+    delete[] onAmbientStartEffects;
+    delete[] onAmbientStopEffects;
+    delete[] onLightStartEffects;
+    delete[] onLightStopEffects;
+    colorRampNames.GolNameTable::clear();
+    soundNames.GolNameTable::clear();
+    positionalSoundNames.GolNameTable::clear();
+    particlesNames.GolNameTable::clear();
+    fadeNames.GolNameTable::clear();
+    textNames.GolNameTable::clear();
+    imageElemNames.GolNameTable::clear();
+    onEventStartNames.GolNameTable::clear();
+    onEventStopNames.GolNameTable::clear();
+    onCameraStartNames.GolNameTable::clear();
+    onCameraStopNames.GolNameTable::clear();
+    onModelStartNames.GolNameTable::clear();
+    onModelStopNames.GolNameTable::clear();
+    onPlacementStartNames.GolNameTable::clear();
+    onPlacementStopNames.GolNameTable::clear();
+    onAmbientStartNames.GolNameTable::clear();
+    onAmbientStopNames.GolNameTable::clear();
+    onLightStartNames.GolNameTable::clear();
+    onLightStopNames.GolNameTable::clear();
     clearFields();
 }
 
@@ -567,30 +567,30 @@ void CinemaScene::readImageSets(GolFileParser* parser) {
 void CinemaScene::readColorRamps(GolFileParser* parser) {
     u32 i;
 
-    if (elems2B != NULL) {
+    if (colorRamps != NULL) {
         parser->parseError(0x12);
     }
     parser->expectToken(TOKEN_OPEN_BRACKET);
-    if ((count2B = parser->readInt()) == 0) {
+    if ((colorRampCount = parser->readInt()) == 0) {
         parser->parseError(4);
     }
     parser->expectToken(TOKEN_CLOSE_BRACKET);
     parser->expectToken(TOKEN_OPEN_BRACE);
-    names2B.GolNameTable::init(count2B);
+    colorRampNames.GolNameTable::init(colorRampCount);
     Heap_PushId(gCinemaSceneHeapId);
-    elems2B = new CinemaColorRamp[count2B];
+    colorRamps = new CinemaColorRamp[colorRampCount];
     Heap_PopId();
-    if (elems2B == NULL) {
+    if (colorRamps == NULL) {
         __assert("", 0, 0, 0);
     }
-    for (i = 0; i < count2B; i++) {
+    for (i = 0; i < colorRampCount; i++) {
         char name[8];
 
         parser->expectToken(CEB_ColorRamp);
         parser->nextToken();
         strncpy(name, (char*)parser->stringValue, 8);
-        names2B.addName(name, &elems2B[i]);
-        elems2B[i].parseRamp(parser, this);
+        colorRampNames.addName(name, &colorRamps[i]);
+        colorRamps[i].parseRamp(parser, this);
     }
     parser->expectToken(TOKEN_CLOSE_BRACE);
 }
@@ -599,30 +599,30 @@ void CinemaScene::readColorRamps(GolFileParser* parser) {
 void CinemaScene::readSounds(GolFileParser* parser) {
     u32 i;
 
-    if (elems2F != NULL) {
+    if (sounds != NULL) {
         parser->parseError(0x12);
     }
     parser->expectToken(TOKEN_OPEN_BRACKET);
-    if ((count2F = parser->readInt()) == 0) {
+    if ((soundCount = parser->readInt()) == 0) {
         parser->parseError(4);
     }
     parser->expectToken(TOKEN_CLOSE_BRACKET);
     parser->expectToken(TOKEN_OPEN_BRACE);
-    names2F.GolNameTable::init(count2F);
+    soundNames.GolNameTable::init(soundCount);
     Heap_PushId(gCinemaSceneHeapId);
-    elems2F = new CinemaSound[count2F];
+    sounds = new CinemaSound[soundCount];
     Heap_PopId();
-    if (elems2F == NULL) {
+    if (sounds == NULL) {
         __assert("", 0, 0, 0);
     }
-    for (i = 0; i < count2F; i++) {
+    for (i = 0; i < soundCount; i++) {
         char name[8];
 
         parser->expectToken(CEB_Sound);
         parser->nextToken();
         strncpy(name, (char*)parser->stringValue, 8);
-        names2F.addName(name, &elems2F[i]);
-        elems2F[i].parseSound(parser, this);
+        soundNames.addName(name, &sounds[i]);
+        sounds[i].parseSound(parser, this);
     }
     parser->expectToken(TOKEN_CLOSE_BRACE);
 }
@@ -631,30 +631,30 @@ void CinemaScene::readSounds(GolFileParser* parser) {
 void CinemaScene::readPositionalSounds(GolFileParser* parser) {
     u32 i;
 
-    if (elems36 != NULL) {
+    if (positionalSounds != NULL) {
         parser->parseError(0x12);
     }
     parser->expectToken(TOKEN_OPEN_BRACKET);
-    if ((count36 = parser->readInt()) == 0) {
+    if ((positionalSoundCount = parser->readInt()) == 0) {
         parser->parseError(4);
     }
     parser->expectToken(TOKEN_CLOSE_BRACKET);
     parser->expectToken(TOKEN_OPEN_BRACE);
-    names36.GolNameTable::init(count36);
+    positionalSoundNames.GolNameTable::init(positionalSoundCount);
     Heap_PushId(gCinemaSceneHeapId);
-    elems36 = new CinemaPositionalSound[count36];
+    positionalSounds = new CinemaPositionalSound[positionalSoundCount];
     Heap_PopId();
-    if (elems36 == NULL) {
+    if (positionalSounds == NULL) {
         __assert("", 0, 0, 0);
     }
-    for (i = 0; i < count36; i++) {
+    for (i = 0; i < positionalSoundCount; i++) {
         char name[8];
 
         parser->expectToken(CEB_PositionalSound);
         parser->nextToken();
         strncpy(name, (char*)parser->stringValue, 8);
-        names36.addName(name, &elems36[i]);
-        elems36[i].parsePositional(parser, this);
+        positionalSoundNames.addName(name, &positionalSounds[i]);
+        positionalSounds[i].parsePositional(parser, this);
     }
     parser->expectToken(TOKEN_CLOSE_BRACE);
 }
@@ -663,30 +663,30 @@ void CinemaScene::readPositionalSounds(GolFileParser* parser) {
 void CinemaScene::readParticles(GolFileParser* parser) {
     u32 i;
 
-    if (elems3C != NULL) {
+    if (particleElems != NULL) {
         parser->parseError(0x12);
     }
     parser->expectToken(TOKEN_OPEN_BRACKET);
-    if ((count3C = parser->readInt()) == 0) {
+    if ((particlesCount = parser->readInt()) == 0) {
         parser->parseError(4);
     }
     parser->expectToken(TOKEN_CLOSE_BRACKET);
     parser->expectToken(TOKEN_OPEN_BRACE);
-    names3C.GolNameTable::init(count3C);
+    particlesNames.GolNameTable::init(particlesCount);
     Heap_PushId(gCinemaSceneHeapId);
-    elems3C = new CinemaParticles[count3C];
+    particleElems = new CinemaParticles[particlesCount];
     Heap_PopId();
-    if (elems3C == NULL) {
+    if (particleElems == NULL) {
         __assert("", 0, 0, 0);
     }
-    for (i = 0; i < count3C; i++) {
+    for (i = 0; i < particlesCount; i++) {
         char name[8];
 
         parser->expectToken(CEB_Particles);
         parser->nextToken();
         strncpy(name, (char*)parser->stringValue, 8);
-        names3C.addName(name, &elems3C[i]);
-        elems3C[i].parseParticles(parser, this);
+        particlesNames.addName(name, &particleElems[i]);
+        particleElems[i].parseParticles(parser, this);
     }
     parser->expectToken(TOKEN_CLOSE_BRACE);
 }
@@ -695,35 +695,35 @@ void CinemaScene::readParticles(GolFileParser* parser) {
 void CinemaScene::readFades(GolFileParser* parser) {
     u32 i;
 
-    if (elems60 != NULL) {
+    if (fades != NULL) {
         parser->parseError(0x12);
     }
     parser->expectToken(TOKEN_OPEN_BRACKET);
-    if ((count60 = parser->readInt()) == 0) {
+    if ((fadeCount = parser->readInt()) == 0) {
         parser->parseError(4);
     }
     parser->expectToken(TOKEN_CLOSE_BRACKET);
     parser->expectToken(TOKEN_OPEN_BRACE);
-    names60.GolNameTable::init(count60);
+    fadeNames.GolNameTable::init(fadeCount);
     Heap_PushId(gCinemaSceneHeapId);
-    elems60 = new CinemaFade[count60];
+    fades = new CinemaFade[fadeCount];
     unk64 = new ScreenFadePool();
     Heap_PopId();
-    if (elems60 == NULL) {
+    if (fades == NULL) {
         __assert("", 0, 0, 0);
     }
     if (unk64 == NULL) {
         __assert("", 0, 0, 0);
     }
     unk64->init(2);
-    for (i = 0; i < count60; i++) {
+    for (i = 0; i < fadeCount; i++) {
         char name[8];
 
         parser->expectToken(CEB_Fade);
         parser->nextToken();
         strncpy(name, (char*)parser->stringValue, 8);
-        names60.addName(name, &elems60[i]);
-        elems60[i].parseFade(parser, this, unk64, device);
+        fadeNames.addName(name, &fades[i]);
+        fades[i].parseFade(parser, this, unk64, device);
     }
     parser->expectToken(TOKEN_CLOSE_BRACE);
 }
@@ -732,30 +732,30 @@ void CinemaScene::readFades(GolFileParser* parser) {
 void CinemaScene::readTexts(GolFileParser* parser) {
     u32 i;
 
-    if (elems3F != NULL) {
+    if (texts != NULL) {
         parser->parseError(0x12);
     }
     parser->expectToken(TOKEN_OPEN_BRACKET);
-    if ((count3F = parser->readInt()) == 0) {
+    if ((textCount = parser->readInt()) == 0) {
         parser->parseError(4);
     }
     parser->expectToken(TOKEN_CLOSE_BRACKET);
     parser->expectToken(TOKEN_OPEN_BRACE);
-    names3F.GolNameTable::init(count3F);
+    textNames.GolNameTable::init(textCount);
     Heap_PushId(gCinemaSceneHeapId);
-    elems3F = new CinemaText[count3F];
+    texts = new CinemaText[textCount];
     Heap_PopId();
-    if (elems3F == NULL) {
+    if (texts == NULL) {
         __assert("", 0, 0, 0);
     }
-    for (i = 0; i < count3F; i++) {
+    for (i = 0; i < textCount; i++) {
         char name[8];
 
         parser->expectToken(CEB_Text);
         parser->nextToken();
         strncpy(name, (char*)parser->stringValue, 8);
-        names3F.addName(name, &elems3F[i]);
-        elems3F[i].parseText(parser, this, device);
+        textNames.addName(name, &texts[i]);
+        texts[i].parseText(parser, this, device);
     }
     parser->expectToken(TOKEN_CLOSE_BRACE);
 }
@@ -764,30 +764,30 @@ void CinemaScene::readTexts(GolFileParser* parser) {
 void CinemaScene::readImages(GolFileParser* parser) {
     u32 i;
 
-    if (elems4D != NULL) {
+    if (imageElems != NULL) {
         parser->parseError(0x12);
     }
     parser->expectToken(TOKEN_OPEN_BRACKET);
-    if ((count4D = parser->readInt()) == 0) {
+    if ((imageElemCount = parser->readInt()) == 0) {
         parser->parseError(4);
     }
     parser->expectToken(TOKEN_CLOSE_BRACKET);
     parser->expectToken(TOKEN_OPEN_BRACE);
-    names4D.GolNameTable::init(count4D);
+    imageElemNames.GolNameTable::init(imageElemCount);
     Heap_PushId(gCinemaSceneHeapId);
-    elems4D = new CinemaImage[count4D];
+    imageElems = new CinemaImage[imageElemCount];
     Heap_PopId();
-    if (elems4D == NULL) {
+    if (imageElems == NULL) {
         __assert("", 0, 0, 0);
     }
-    for (i = 0; i < count4D; i++) {
+    for (i = 0; i < imageElemCount; i++) {
         char name[8];
 
         parser->expectToken(CEB_Image);
         parser->nextToken();
         strncpy(name, (char*)parser->stringValue, 8);
-        names4D.addName(name, &elems4D[i]);
-        elems4D[i].parseImage(parser, this, device);
+        imageElemNames.addName(name, &imageElems[i]);
+        imageElems[i].parseImage(parser, this, device);
     }
     parser->expectToken(TOKEN_CLOSE_BRACE);
 }
@@ -854,25 +854,25 @@ void CinemaScene::readEffects(GolFileParser* parser, s32 token, u32* count,
         strncpy(targetName, (char*)parser->stringValue, 8);
         switch (kind) {
             case CEB_ColorRamp:
-                target = (CinemaElement*)names2B.findByName(targetName);
+                target = (CinemaElement*)colorRampNames.findByName(targetName);
                 break;
             case CEB_Sound:
-                target = (CinemaElement*)names2F.findByName(targetName);
+                target = (CinemaElement*)soundNames.findByName(targetName);
                 break;
             case CEB_PositionalSound:
-                target = (CinemaElement*)names36.findByName(targetName);
+                target = (CinemaElement*)positionalSoundNames.findByName(targetName);
                 break;
             case CEB_Particles:
-                target = (CinemaElement*)names3C.findByName(targetName);
+                target = (CinemaElement*)particlesNames.findByName(targetName);
                 break;
             case CEB_Fade:
-                target = (CinemaElement*)names60.findByName(targetName);
+                target = (CinemaElement*)fadeNames.findByName(targetName);
                 break;
             case CEB_Text:
-                target = (CinemaElement*)names3F.findByName(targetName);
+                target = (CinemaElement*)textNames.findByName(targetName);
                 break;
             case CEB_Image:
-                target = (CinemaElement*)names4D.findByName(targetName);
+                target = (CinemaElement*)imageElemNames.findByName(targetName);
                 break;
             default:
                 parser->parseError(0);
@@ -897,26 +897,26 @@ void CinemaScene::update(s32 dt) {
     if (platform != NULL) {
         f32 t = dt * 0.001f;
 
-        for (i = 0; i < count2B; i++) {
-            elems2B[i].update(t);
+        for (i = 0; i < colorRampCount; i++) {
+            colorRamps[i].update(t);
         }
-        for (i = 0; i < count2F; i++) {
-            elems2F[i].update();
+        for (i = 0; i < soundCount; i++) {
+            sounds[i].update();
         }
-        for (i = 0; i < count36; i++) {
-            elems36[i].updatePositional();
+        for (i = 0; i < positionalSoundCount; i++) {
+            positionalSounds[i].updatePositional();
         }
         for (i = 0; i < embCount; i++) {
             embs[i].update(dt);
         }
-        for (i = 0; i < count3F; i++) {
-            elems3F[i].update(t);
+        for (i = 0; i < textCount; i++) {
+            texts[i].update(t);
         }
-        for (i = 0; i < count4D; i++) {
-            elems4D[i].update(t);
+        for (i = 0; i < imageElemCount; i++) {
+            imageElems[i].update(t);
         }
-        for (i = 0; i < count3C; i++) {
-            elems3C[i].update(dt);
+        for (i = 0; i < particlesCount; i++) {
+            particleElems[i].update(dt);
         }
         if (unk64 != NULL) {
             unk64->update(dt);
@@ -957,20 +957,20 @@ void CinemaScene::placeListener(GolCameraBase* camera) {
 void CinemaScene::stopElements() {
     u32 i;
 
-    for (i = 0; i < count2B; i++) {
-        elems2B[i].stop();
+    for (i = 0; i < colorRampCount; i++) {
+        colorRamps[i].stop();
     }
-    for (i = 0; i < count2F; i++) {
-        elems2F[i].stop();
+    for (i = 0; i < soundCount; i++) {
+        sounds[i].stop();
     }
-    for (i = 0; i < count36; i++) {
-        elems36[i].stop();
+    for (i = 0; i < positionalSoundCount; i++) {
+        positionalSounds[i].stop();
     }
-    for (i = 0; i < count3F; i++) {
-        elems3F[i].stop();
+    for (i = 0; i < textCount; i++) {
+        texts[i].stop();
     }
-    for (i = 0; i < count4D; i++) {
-        elems4D[i].stop();
+    for (i = 0; i < imageElemCount; i++) {
+        imageElems[i].stop();
     }
 }
 
@@ -1004,11 +1004,11 @@ void CinemaScene::drawScreen(GolRenderDevice* device) {
 
     if (platform != NULL) {
         device->disableZBuffer(0);
-        for (i = 0; i < count4D; i++) {
-            elems4D[i].draw(device);
+        for (i = 0; i < imageElemCount; i++) {
+            imageElems[i].draw(device);
         }
-        for (i = 0; i < count3F; i++) {
-            elems3F[i].draw(device);
+        for (i = 0; i < textCount; i++) {
+            texts[i].draw(device);
         }
         if (unk64 != NULL) {
             unk64->draw(device);
@@ -1040,7 +1040,7 @@ void CinemaScene::drawEffectsLate(GolRenderDevice* device) {
 
 // The effect slots: run every effect of `name` of one kind.
 void CinemaScene::onLightStop(Movie* movie, MovieEvent* ev, MovieLightEvent* self) {
-    GolNameTable* names = &effectNames5B;
+    GolNameTable* names = &onLightStopNames;
 
     if (names->entries != NULL) {
         CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
@@ -1056,7 +1056,7 @@ void CinemaScene::onLightStop(Movie* movie, MovieEvent* ev, MovieLightEvent* sel
 }
 
 void CinemaScene::onLightStart(Movie* movie, MovieEvent* ev, MovieLightEvent* self) {
-    GolNameTable* names = &effectNames5A;
+    GolNameTable* names = &onLightStartNames;
 
     if (names->entries != NULL) {
         CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
@@ -1072,7 +1072,7 @@ void CinemaScene::onLightStart(Movie* movie, MovieEvent* ev, MovieLightEvent* se
 }
 
 void CinemaScene::onAmbientStop(Movie* movie, MovieEvent* ev, MovieAmbientEvent* self) {
-    GolNameTable* names = &effectNames59;
+    GolNameTable* names = &onAmbientStopNames;
 
     if (names->entries != NULL) {
         CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
@@ -1088,7 +1088,7 @@ void CinemaScene::onAmbientStop(Movie* movie, MovieEvent* ev, MovieAmbientEvent*
 }
 
 void CinemaScene::onAmbientStart(Movie* movie, MovieEvent* ev, MovieAmbientEvent* self) {
-    GolNameTable* names = &effectNames58;
+    GolNameTable* names = &onAmbientStartNames;
 
     if (names->entries != NULL) {
         CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
@@ -1104,7 +1104,7 @@ void CinemaScene::onAmbientStart(Movie* movie, MovieEvent* ev, MovieAmbientEvent
 }
 
 void CinemaScene::onPlacementStop(Movie* movie, MovieEvent* ev, MoviePlacementEvent* self) {
-    GolNameTable* names = &effectNames57;
+    GolNameTable* names = &onPlacementStopNames;
 
     if (names->entries != NULL) {
         CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
@@ -1120,7 +1120,7 @@ void CinemaScene::onPlacementStop(Movie* movie, MovieEvent* ev, MoviePlacementEv
 }
 
 void CinemaScene::onPlacementStart(Movie* movie, MovieEvent* ev, MoviePlacementEvent* self) {
-    GolNameTable* names = &effectNames56;
+    GolNameTable* names = &onPlacementStartNames;
 
     if (names->entries != NULL) {
         CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
@@ -1136,7 +1136,7 @@ void CinemaScene::onPlacementStart(Movie* movie, MovieEvent* ev, MoviePlacementE
 }
 
 void CinemaScene::onModelStop(Movie* movie, MovieEvent* ev, MovieModelEvent* self) {
-    GolNameTable* names = &effectNames55;
+    GolNameTable* names = &onModelStopNames;
 
     if (names->entries != NULL) {
         CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
@@ -1152,7 +1152,7 @@ void CinemaScene::onModelStop(Movie* movie, MovieEvent* ev, MovieModelEvent* sel
 }
 
 void CinemaScene::onModelStart(Movie* movie, MovieEvent* ev, MovieModelEvent* self) {
-    GolNameTable* names = &effectNames54;
+    GolNameTable* names = &onModelStartNames;
 
     if (names->entries != NULL) {
         CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
@@ -1168,7 +1168,7 @@ void CinemaScene::onModelStart(Movie* movie, MovieEvent* ev, MovieModelEvent* se
 }
 
 void CinemaScene::onCameraStop(Movie* movie, MovieEvent* ev, MovieCameraEvent* self) {
-    GolNameTable* names = &effectNames53;
+    GolNameTable* names = &onCameraStopNames;
 
     if (names->entries != NULL) {
         CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
@@ -1184,7 +1184,7 @@ void CinemaScene::onCameraStop(Movie* movie, MovieEvent* ev, MovieCameraEvent* s
 }
 
 void CinemaScene::onCameraStart(Movie* movie, MovieEvent* ev, MovieCameraEvent* self) {
-    GolNameTable* names = &effectNames52;
+    GolNameTable* names = &onCameraStartNames;
 
     if (names->entries != NULL) {
         CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
@@ -1200,7 +1200,7 @@ void CinemaScene::onCameraStart(Movie* movie, MovieEvent* ev, MovieCameraEvent* 
 }
 
 void CinemaScene::onEventStop(Movie* movie, MovieEvent* ev, MovieEvent* self) {
-    GolNameTable* names = &effectNames51;
+    GolNameTable* names = &onEventStopNames;
 
     if (names->entries != NULL) {
         CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
@@ -1216,7 +1216,7 @@ void CinemaScene::onEventStop(Movie* movie, MovieEvent* ev, MovieEvent* self) {
 }
 
 void CinemaScene::onEventStart(Movie* movie, MovieEvent* ev, MovieEvent* self) {
-    GolNameTable* names = &effectNames50;
+    GolNameTable* names = &onEventStartNames;
 
     if (names->entries != NULL) {
         CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
@@ -1234,16 +1234,16 @@ void CinemaScene::onEventStart(Movie* movie, MovieEvent* ev, MovieEvent* self) {
 void CinemaScene::bindImages() {
     u32 i;
 
-    for (i = 0; i < count4D; i++) {
-        elems4D[i].bindImage(device);
+    for (i = 0; i < imageElemCount; i++) {
+        imageElems[i].bindImage(device);
     }
 }
 
 void CinemaScene::bindTexts() {
     u32 i;
 
-    for (i = 0; i < count3F; i++) {
-        elems3F[i].bindText(this, device);
+    for (i = 0; i < textCount; i++) {
+        texts[i].bindText(this, device);
     }
 }
 

@@ -60,6 +60,7 @@
 #include "types/route.h"
 #include "ids/sounds.h"
 #include "ids/songs.h"
+#include "ids/tokens/obb.h"
 
 // Words of other owners' objects that their headers do not have yet (reported).
 #define FIELD(type, obj, off) (*(type*)((u8*)(obj) + (off)))
@@ -235,37 +236,37 @@ void Player::startObject() {  // differs: unverified draft (register use and ord
     unk4F0 = 25;
     unk4E8 = 0;
     unk4F4 = 40;
-    if (hasVar(0x45)) {
-        unk4E8 = getVar(0x45);
+    if (hasVar(OBB_VAR_BUMPDAMAGE)) {
+        unk4E8 = getVar(OBB_VAR_BUMPDAMAGE);
     }
-    if (hasVar(0x46)) {
-        unk4EC = getVar(0x46);
+    if (hasVar(OBB_VAR_HITDAMAGE)) {
+        unk4EC = getVar(OBB_VAR_HITDAMAGE);
     }
-    if (hasVar(0x47)) {
-        unk4F0 = getVar(0x47);
+    if (hasVar(OBB_VAR_SLAMDAMAGE)) {
+        unk4F0 = getVar(OBB_VAR_SLAMDAMAGE);
     }
-    if (hasVar(0x48)) {
-        unk4F4 = getVar(0x48);
+    if (hasVar(OBB_VAR_SMASHDAMAGE)) {
+        unk4F4 = getVar(OBB_VAR_SMASHDAMAGE);
     }
     gGameSubContext->unkFC = 1;
-    if (hasVar(0x43)) {
-        gGameSubContext->unkFD = getVar(0x43);
-        gGameSubContext->unkFC = getVar(0x43);
+    if (hasVar(OBB_VAR_LIVES)) {
+        gGameSubContext->unkFD = getVar(OBB_VAR_LIVES);
+        gGameSubContext->unkFC = getVar(OBB_VAR_LIVES);
     }
     gGameSubContext->unk104 = 1;
-    if (hasVar(0x44)) {
-        gGameSubContext->unk104 = getVar(0x44);
+    if (hasVar(OBB_VAR_DEATHENDSLEVEL)) {
+        gGameSubContext->unk104 = getVar(OBB_VAR_DEATHENDSLEVEL);
     }
     a = 1;
-    if (hasVar(0x49)) {
-        a = getVar(0x49);
+    if (hasVar(OBB_VAR_RESETHEALTH)) {
+        a = getVar(OBB_VAR_RESETHEALTH);
     }
     b = 0;
     if (a != 0) {
         gGameSubContext->resetHealth();
     }
-    if (hasVar(0x4A)) {
-        b = getVar(0x4A);
+    if (hasVar(OBB_VAR_RESETLIVES)) {
+        b = getVar(OBB_VAR_RESETLIVES);
     }
     if (b != 0) {
         gGameSubContext->resetLives();
@@ -295,7 +296,7 @@ void Player::advance(s32 dt) {  // differs: draft: 11 instructions short; regist
     u32 papers;
 
     if (!func_800FA900()) {
-        if (!Player_noTarget(this) && (s8)getVar(0x3A) == 0) {
+        if (!Player_noTarget(this) && (s8)getVar(OBB_VAR_POWERUP) == 0) {
             go = TRUE;
         }
     }
@@ -315,7 +316,7 @@ void Player::advance(s32 dt) {  // differs: draft: 11 instructions short; regist
     } else {
         MusicPlayer_ClearTempoFlag(music, 4);
     }
-    papers = getVar(0x37);
+    papers = getVar(OBB_VAR_PAPERS);
     if ((u8)papers > 10) {
         papers = 10;
     }
@@ -568,21 +569,21 @@ void Player::shoot(Vec3f* offset, Vec3f* v, const char* name) {  // differs: sam
     } else {
         obj = (ScriptedObject*)gObjectDescDb->find(paper)->nextObject();
         obj->restore();
-        if (obj->hasVar(0x42)) {
-            obj->setVar(0x42, 10);
+        if (obj->hasVar(OBB_VAR_SPITEFFECT)) {
+            obj->setVar(OBB_VAR_SPITEFFECT, 10);
         }
         obj->enterBehavior(1);
         obj->enterBehavior(0);
     }
     other = obj;
     if (unk258 > 0 && unk25C != 0) {
-        obj->setVar(0x3A, 4);
+        obj->setVar(OBB_VAR_POWERUP, 4);
         obj->setTargetObject((ScriptedObject*)unk25C);
     } else {
-        obj->setVar(0x3A, 0);
+        obj->setVar(OBB_VAR_POWERUP, 0);
     }
     obj->enterBehavior(0);
-    obj->handleEvent(0x51);
+    obj->handleEvent(OBB_EV_Created);
     {
         GolOrientedEntity frame;
 
@@ -710,7 +711,7 @@ void Player::custom(u8 event) {  // differs: draft: 0x54 bytes longer, frame 0x2
             return;
         case 7:
             if (!Player_noTarget(this)) {
-                handleEvent(0x88);
+                handleEvent(OBB_EV_LandSoft);
                 return;
             }
             getOrientation(&pos, &dir);
@@ -1044,7 +1045,7 @@ void Player::perform(s32 kind, u8 value) {
 
         unk19C = 0;
         unk198 = 0;
-        handleEvent(0x86);
+        handleEvent(OBB_EV_Launched);
         actions |= 0x10000000;
         tricks.startJump();
         getMotion(&p, &angle);
@@ -1435,7 +1436,7 @@ s32 Player::rightIfFlipped() {
         Vec_cross(&up, &side, &dir);
         turnTo(&dir, &up);
         crash(gPlayer);
-        handleEvent(0x2E);
+        handleEvent(OBB_EV_Slam);
         unk1B8 = 0;
         return 1;
     }
@@ -1502,7 +1503,7 @@ void Player::unpause() {
     }
     gInputRouter->handlers[1]->clearState();
     readInputs();
-    handleEvent(0x37);
+    handleEvent(OBB_EV_Unpause);
 }
 
 // Whether the ground under the player is a ramp (0x8D, 0x9F, 0xA0).
@@ -1644,7 +1645,7 @@ void Player::releasePose4() {
     if (unk190 != 0) {
         unk190 = 0;
         if (gRoundClock->isPaused() == 0) {
-            handleEvent(0x85);
+            handleEvent(OBB_EV_NoPose4);
         }
         actions &= ~0x40000;
     }
@@ -1654,7 +1655,7 @@ void Player::pressPose4() {
     if (Player_canThrow(this)) {
         unk190 = 1;
         if (gRoundClock->isPaused() == 0) {
-            handleEvent(0x84);
+            handleEvent(OBB_EV_Pose4);
         }
         actions |= 0x40000;
     }
@@ -1664,7 +1665,7 @@ void Player::releasePose3() {
     if (unk18C != 0) {
         unk18C = 0;
         if (gRoundClock->isPaused() == 0) {
-            handleEvent(0x83);
+            handleEvent(OBB_EV_NoPose3);
         }
         actions &= ~0x20000;
     }
@@ -1674,7 +1675,7 @@ void Player::pressPose3() {
     if (Player_canThrow(this)) {
         unk18C = 1;
         if (gRoundClock->isPaused() == 0) {
-            handleEvent(0x82);
+            handleEvent(OBB_EV_Pose3);
         }
         actions |= 0x20000;
     }
@@ -1684,7 +1685,7 @@ void Player::releasePose2() {
     if (unk188 != 0) {
         unk188 = 0;
         if (gRoundClock->isPaused() == 0) {
-            handleEvent(0x81);
+            handleEvent(OBB_EV_NoPose2);
         }
         actions &= ~0x10000;
     }
@@ -1694,7 +1695,7 @@ void Player::pressPose2() {
     if (Player_canThrow(this)) {
         unk188 = 1;
         if (gRoundClock->isPaused() == 0) {
-            handleEvent(0x80);
+            handleEvent(OBB_EV_Pose2);
         }
         actions |= 0x10000;
     }
@@ -1704,7 +1705,7 @@ void Player::releasePose1() {
     if (unk184 != 0) {
         unk184 = 0;
         if (gRoundClock->isPaused() == 0) {
-            handleEvent(0x7F);
+            handleEvent(OBB_EV_NoPose1);
         }
         actions &= ~0x8000;
     }
@@ -1714,7 +1715,7 @@ void Player::pressPose1() {
     if (Player_canThrow(this)) {
         unk184 = 1;
         if (gRoundClock->isPaused() == 0) {
-            handleEvent(0x7E);
+            handleEvent(OBB_EV_Pose1);
         }
         actions |= 0x8000;
     }
@@ -1725,7 +1726,7 @@ void Player::pressPose1() {
 void Player::throwPowerRight() {
     unk180 = 0;
     if (gRoundClock->isPaused() == 0) {
-        handleEvent(0x7D);
+        handleEvent(OBB_EV_ThrowPowerPaperRight);
     }
     if (gCheatCodes->noBundle != 0) {
         vars[3]++;
@@ -1737,7 +1738,7 @@ void Player::throwRight() {
     unk180 = 0;
     if (!((flags >> 4) & 1)) {
         if (gRoundClock->isPaused() == 0) {
-            handleEvent(0x7C);
+            handleEvent(OBB_EV_ThrowPaperRight);
         }
         if (gCheatCodes->noBundle != 0) {
             vars[3]++;
@@ -1749,14 +1750,14 @@ void Player::throwRight() {
 void Player::windUpRight() {
     unk180 = 1;
     if (gRoundClock->isPaused() == 0) {
-        handleEvent(0x7B);
+        handleEvent(OBB_EV_ThrowPaperRightWindup);
     }
 }
 
 void Player::throwPowerLeft() {
     unk17C = 0;
     if (gRoundClock->isPaused() == 0) {
-        handleEvent(0x7A);
+        handleEvent(OBB_EV_ThrowPowerPaperLeft);
     }
     if (gCheatCodes->noBundle != 0) {
         vars[3]++;
@@ -1768,7 +1769,7 @@ void Player::throwLeft() {
     unk17C = 0;
     if (!((flags >> 4) & 1)) {
         if (gRoundClock->isPaused() == 0) {
-            handleEvent(0x79);
+            handleEvent(OBB_EV_ThrowPaperLeft);
         }
         if (gCheatCodes->noBundle != 0) {
             vars[3]++;
@@ -1780,7 +1781,7 @@ void Player::throwLeft() {
 void Player::windUpLeft() {
     unk17C = 1;
     if (gRoundClock->isPaused() == 0) {
-        handleEvent(0x78);
+        handleEvent(OBB_EV_ThrowPaperLeftWindup);
     }
 }
 
@@ -1919,13 +1920,13 @@ s32 Player::pickUpBundle(s32 n) {  // differs: the slot goes to $a2 (the ROM kee
     u8 slot;
 
     script->findVariableIndex(0x37);
-    if (hasVar(0x38) != 0) {
+    if (hasVar(OBB_VAR_MAXPAPERS) != 0) {
         slot = script->findVariableIndex(0x38);
     } else {
         slot = script->findVariableIndex(0x37);
     }
     max = script->varValues[slot];
-    cur = getVar(0x37);
+    cur = getVar(OBB_VAR_PAPERS);
     if (cur >= max) {
         return 0;
     }
@@ -1938,7 +1939,7 @@ s32 Player::pickUpBundle(s32 n) {  // differs: the slot goes to $a2 (the ROM kee
     if (max < cur) {
         cur = max;
     }
-    setVar(0x37, cur);
+    setVar(OBB_VAR_PAPERS, cur);
     return 1;
 }
 #else
@@ -1948,10 +1949,10 @@ INCLUDE_ASM("src/seg2/player", pickUpBundle__6Playerl);
 // Takes power-up `n` (3 and up, property 0x3A): sound 0xBF and "FXpowrup". Returns whether it
 // was new.
 s32 Player::takePowerup(s32 n) {
-    if (n >= 3 && getVar(0x3A) != n) {
+    if (n >= 3 && getVar(OBB_VAR_POWERUP) != n) {
         char name[8];
         playSound(S_POWRGT);
-        setVar(0x3A, n);
+        setVar(OBB_VAR_POWERUP, n);
         Name8_Copy(name, D_800BA46C);
         ((ParticleEffect*)findEffect(name))->emit(0, NULL, -1);
         return 1;
@@ -1962,7 +1963,7 @@ s32 Player::takePowerup(s32 n) {
 // The single-action presses and releases (PlayerInput::handleEvent): each sets its held
 // state, its `actions` bit and sends its message.
 void Player::activatePowerup() {
-    unk194 = getVar(0x3A);
+    unk194 = getVar(OBB_VAR_POWERUP);
     sendInput(0x77);
     actions |= 0x2000000;
 }
@@ -2110,7 +2111,7 @@ void Player::pressAccelerate() {
     if (state < 2 || state == 0x40 || state == 0x41) {
         if (!Player_noTarget(this)) {
             ScriptedObject::perform(0x49, 10);
-            handleEvent(0x8B);
+            handleEvent(OBB_EV_Stand);
             spitEffect(3, (s32)this);
             spitEffect(3, (s32)this);
         }
@@ -2124,7 +2125,7 @@ Player::~Player() {
 // vfunc24: keeps the power-up (property 0x3A) in the game context, then the base's.
 void Player::release() {
     GameSubContext* ctx = gGameSubContext;
-    ctx->unkE0 = getVar(0x3A);
+    ctx->unkE0 = getVar(OBB_VAR_POWERUP);
     ScriptedObject::release();
 }
 

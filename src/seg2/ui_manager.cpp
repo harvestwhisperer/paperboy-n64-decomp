@@ -78,6 +78,7 @@
 #include "types/gol_model_entity.h"
 #include "types/n64_model.h"
 #include "ultra_gu.h"
+#include "ids/tokens/obb.h"
 
 INCLUDE_RODATA("src/seg2/ui_manager", D_800B6190);
 
@@ -466,7 +467,7 @@ INCLUDE_RODATA("src/seg2/ui_manager", D_800B63DC);
 // Draws the papers left (the player's variable 0x37) and the "PAPR" icon; under six they blink.
 void RoundHud::drawPapers(TextRenderer* font, ObjectNameTable* names) {
     char text[0x20];
-    u8 papers = gPlayer->getVar(0x37);
+    u8 papers = gPlayer->getVar(OBB_VAR_PAPERS);
     if (papers == 0) {
         return;
     }
@@ -502,7 +503,7 @@ INCLUDE_ASM("src/seg2/ui_manager", drawPapers__8RoundHudP12TextRendererP15Object
 // faster as it drops).
 void RoundHud::drawPowerUp(ObjectNameTable* names) {
     Vec3f pos;
-    u8 kind = gPlayer->getVar(0x3A);
+    u8 kind = gPlayer->getVar(OBB_VAR_POWERUP);
     if (kind == 0) {
         powerUp = 0;
     } else {

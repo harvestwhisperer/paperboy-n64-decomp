@@ -1,6 +1,6 @@
 # src/main/n64_model  us rom 2F750-313EC  vram 8002EB50-800307EC  20 functions
 # rodata: 6 labels 80002C40-80002CF0
-# table _vt.8N64Model (n64_model, 18 ptrs): readUvVertices__8N64ModelP13GolFileParser readColorVertices__8N64ModelP13GolFileParser readNormalVertices__8N64ModelP13GolFileParser _._8N64Model load__8N64ModelP15GolRenderDevicePCcl create__8N64ModelP15GolRenderDeviceUsllUlUl free__8N64Model  + elsewhere gol_model_base:11
+# table _vt.8N64Model (n64_model, 18 ptrs): readTexVertices__8N64ModelP13GolFileParser readColorVertices__8N64ModelP13GolFileParser readLitVertices__8N64ModelP13GolFileParser _._8N64Model load__8N64ModelP15GolRenderDevicePCcl create__8N64ModelP15GolRenderDeviceUsllUlUl free__8N64Model  + elsewhere gol_model_base:11
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | buildDisplayList__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxP12GolModelBase | 8002EB50 | 0x2C0 | - | - | n64_render_context:1 | computeDlSize__8N64ModellUl | n64_display_list n64_render_context | 0 | - | - | -
 open ro:- da:- | buildDisplayListScrolled__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxP12GolModelBaseff | 8002EE10 | 0x40C | - | - | n64_render_context:1 | computeDlSize__8N64ModellUl | n64_display_list n64_render_context | 2 | - | - | -
@@ -11,9 +11,9 @@ no | buildNodeDisplayList__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxP12
 no | drawTransformed__8N64ModelP16N64RenderContextP12GolModelBase | 8002FF7C | 0x150 | - | - | n64_render_context:1 | - | n64_render_context | 0 | - | - | -
 no | computeMaxDlSize__8N64ModelP17N64Model_NodeList | 800300CC | 0xF8 | - | - | n64_render_context:1 | - | - | 0 | - | - | -
 no | computeDlSize__8N64ModellUl | 800301C4 | 0xBC | - | buildDisplayList__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxP12GolModelBase buildDisplayListScrolled__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxP12GolModelBaseff buildSkinnedDisplayList__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxT3UlP12GolModelBase buildSkinnedDisplayListProj__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxN23UlP12GolModelBase buildSkinnedDisplayListScrolled__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxT3UlP12GolModelBaseff load__8N64ModelP15GolRenderDevicePCcl | - | - | - | 0 | - | - | -
-ro-no ro:order da:- | readNormalVertices__8N64ModelP13GolFileParser | 80030280 | 0xB4 | - | - | tbl:_vt.8N64Model | - | n64_lit_vertex_array heap_pool_global | 1 | -; shared 1 | - | -
+ro-no ro:order da:- | readLitVertices__8N64ModelP13GolFileParser | 80030280 | 0xB4 | - | - | tbl:_vt.8N64Model | - | n64_lit_vertex_array heap_pool_global | 1 | -; shared 1 | - | -
 no | readColorVertices__8N64ModelP13GolFileParser | 80030334 | 0xB4 | - | - | tbl:_vt.8N64Model | - | n64_color_vertex_array heap_pool_global | 1 | -; shared 1 | - | -
-no | readUvVertices__8N64ModelP13GolFileParser | 800303E8 | 0xB4 | - | - | tbl:_vt.8N64Model | - | n64_tex_vertex_array heap_pool_global | 1 | -; shared 1 | - | -
+no | readTexVertices__8N64ModelP13GolFileParser | 800303E8 | 0xB4 | - | - | tbl:_vt.8N64Model | - | n64_tex_vertex_array heap_pool_global | 1 | -; shared 1 | - | -
 no | free__8N64Model | 8003049C | 0x74 | - | _._8N64Model | tbl:_vt.8N64Model | - | gol_model_base | 0 | - | - | -
 ro-no ro:shared D_80002C40 da:- | create__8N64ModelP15GolRenderDeviceUsllUlUl | 80030510 | 0x180 | - | - | tbl:_vt.8N64Model | - | gol_model_material_table gol_model_base n64_tex_vertex_array n64_lit_vertex_array n64_color_normal_vertex_array heap_pool_global | 1 | -; shared 1 | - | -
 ro-no ro:shared _vt.8N64Model da:- | load__8N64ModelP15GolRenderDevicePCcl | 80030690 | 0xB0 | - | - | tbl:_vt.8N64Model | computeDlSize__8N64ModellUl | gol_model_base | 0 | - | - | -

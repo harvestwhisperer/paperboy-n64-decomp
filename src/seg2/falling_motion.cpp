@@ -11,6 +11,7 @@
 #include "src/seg2/player.h"
 #include "src/seg2/falling_motion.h"
 #include "src/main/math.h"
+#include "ids/tokens/obb.h"
 
 #ifdef NON_MATCHING
 // Flies: gravity, a ray from the old to the new position (a hit puts the object there and
@@ -110,7 +111,7 @@ void FallingMotion::update(s32 dt) {  // differs: unverified draft
         }
     }
     if (landed) {
-        obj->handleEvent(0x88);
+        obj->handleEvent(OBB_EV_LandSoft);
     }
 }
 #else
@@ -128,16 +129,16 @@ FallingMotion::FallingMotion() {
 // The inline tail, emitted after the vtable (its literals after it).
 // Reads gravity (key 0x34, else -16; a third of it with the flag) and the effect (key 0x42).
 inline void FallingMotion::begin() {
-    if (obj->hasVar(0x34)) {
-        gravity = obj->getVar(0x34);
+    if (obj->hasVar(OBB_VAR_GRAVITY)) {
+        gravity = obj->getVar(OBB_VAR_GRAVITY);
     } else {
         gravity = -16.0f;
     }
     if (gCheatCodes->moon) {
         gravity /= 3.0f;
     }
-    if (obj->hasVar(0x42)) {
-        effect = obj->getVar(0x42);
+    if (obj->hasVar(OBB_VAR_SPITEFFECT)) {
+        effect = obj->getVar(OBB_VAR_SPITEFFECT);
     } else {
         effect = -0x7F;
     }

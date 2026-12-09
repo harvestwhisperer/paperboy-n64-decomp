@@ -5,6 +5,7 @@
 #include "types/world_collision.h"
 #include "src/seg2/world_collision.h"
 #include "src/main/math.h"
+#include "ids/tokens/obb.h"
 
 #ifdef NON_MATCHING
 // Rolls along the ground (see the class); in the air it falls.
@@ -113,7 +114,7 @@ void ForwardMotion::begin() {
 
     obj->getOrientation(&dir, &up);
     vec3_normalize(&dir, &vel);
-    speed = obj->getVar(0x32);
+    speed = obj->getVar(OBB_VAR_SPEED);
     vec3_scale(&vel, speed);
     obj->setMotion(&vel, speed);
     probe.reset();

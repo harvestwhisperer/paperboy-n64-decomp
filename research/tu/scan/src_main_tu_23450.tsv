@@ -13,7 +13,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800238A8	getIndexArray__12GolModelBasePP18GdbModelIndexArray	12	0	0	shared D_80001B70	-	0	0		no
 800238B4	markDirtyAndBound__12GolModelBasell	72	0	0	shared D_80001B70	-	0	0		no
 800238FC	getVertexArray__12GolModelBasePP14GdbVertexArray	12	0	0	shared D_80001B70	-	0	0		no
-80023908	readNormalVertices__12GolModelBaseP13GolFileParser	8	0	0	shared D_80001B70	-	1	0		no
+80023908	readLitVertices__12GolModelBaseP13GolFileParser	8	0	0	shared D_80001B70	-	1	0		no
 80023910	readIndices__12GolModelBaseP13GolFileParser	176	1	1	shared D_80001B70	-	1	0		ro-no
 800239C0	GolModelBase_AllocFacesAndCommands	204	1	1	shared D_80001B70	-	1	0		ro-no
 80023A8C	_._12GolModelBase	92	0	0	shared _vt.18GolModelTextParser	-	1	0		no

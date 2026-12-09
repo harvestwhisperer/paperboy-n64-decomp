@@ -119,8 +119,8 @@ void Trail::build(TrailParams* params) {  // differs: the batch size and the cou
     stepSize = 1.0f / (s32)steps;
     f32 s = params->scale;
     scale = s;
-    unk12C = params->unk4C * s;
-    unk130 = params->unk50 * s;
+    curveLift = params->unk4C * s;
+    curveBulge = params->unk50 * s;
     for (i = 0; i < width; i++) {
         offsets[i][0] = params->offsets[i][0];
         offsets[i][1] = params->offsets[i][1];
@@ -308,19 +308,19 @@ void Trail::addCurve(Vec3f* p, s32 side) {  // differs: draft from the control f
     if (side) {
         n[0] = last.z - q.z;
         n[1] = q.x - last.x;
-        h = unk12C;
+        h = curveLift;
         cside = colors[1];
     } else {
         n[0] = q.z - last.z;
         n[1] = last.x - q.x;
         cside = colors[2];
-        h = -unk12C;
+        h = -curveLift;
     }
     vec2_normalize(n, n);
     ctrl.y = mid.y + h;
-    ctrl.x = mid.x + n[0] * unk130;
+    ctrl.x = mid.x + n[0] * curveBulge;
     t = 0.0f;
-    ctrl.z = mid.z + n[1] * unk130;
+    ctrl.z = mid.z + n[1] * curveBulge;
     for (i = 0; i < steps - 1; i++) {
         t += stepSize;
         lerpPoint(&last, &ctrl, &colors[0], &cside, t, &a, &ca);

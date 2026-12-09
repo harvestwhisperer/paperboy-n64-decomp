@@ -11,6 +11,7 @@
 #include "src/seg2/player.h"
 #include "src/seg2/route.h"
 #include "PR/os_libc.h"
+#include "ids/tokens/obb.h"
 
 // The index of `house` on the route.
 u8 Route_HouseIndex(House* house) {
@@ -107,8 +108,8 @@ void House::setSubscriber(u32 sub) {  // differs: the variable's value: the ROM 
     subscriber = sub;
     for (u32 i = 0; i < objCountA; i++) {
         ScriptedObject* o = objsA[i];
-        if (o->script != NULL && o->hasVar(0x31) != 0) {
-            o->setVar(0x31, (s8)(sub != 0));
+        if (o->script != NULL && o->hasVar(OBB_VAR_SUBSCRIBING) != 0) {
+            o->setVar(OBB_VAR_SUBSCRIBING, (s8)(sub != 0));
         }
     }
     gRoute->dirty = 1;

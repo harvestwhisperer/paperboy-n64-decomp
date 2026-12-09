@@ -9,6 +9,7 @@
 #include "types/collision_manager.h"
 #include "src/seg2/collision_manager.h"
 #include "src/main/math.h"
+#include "ids/tokens/obb.h"
 
 #ifdef NON_MATCHING
 // Steers the object: toward its target (away for kind 0x31) at a turn rate from key 0x33,
@@ -50,8 +51,8 @@ void ChaseMotion::update(s32 dt) {  // differs: unverified draft
     worldUp.z = 1.0f;
     t = dt * 0.001f;
     speed = 0.0f;
-    if (obj->hasVar(0x33)) {
-        turnRate = obj->getVar(0x33) * 0.25f;
+    if (obj->hasVar(OBB_VAR_ROTSPEED)) {
+        turnRate = obj->getVar(OBB_VAR_ROTSPEED) * 0.25f;
     }
     pos = obj->pos;
     pos.z -= height;
@@ -149,9 +150,9 @@ void ChaseMotion::update(s32 dt) {  // differs: unverified draft
 
         pos = probe.ground;
         up = probe.normal;
-        target_speed = obj->getVar(0x32);
-        if (obj->hasVar(0x3D)) {
-            rate = obj->getVar(0x3D);
+        target_speed = obj->getVar(OBB_VAR_SPEED);
+        if (obj->hasVar(OBB_VAR_ACCEL)) {
+            rate = obj->getVar(OBB_VAR_ACCEL);
         }
         speed += (target_speed - speed) * rate * t * 0.125f;
         if (worldUp.x * up.x + worldUp.y * up.y + worldUp.z * up.z < 0.5) {
@@ -216,7 +217,7 @@ void ChaseMotion::update(s32 dt) {  // differs: unverified draft
     pos.z += height;
     obj->moveTo(&pos, 1);
     if (reached) {
-        obj->handleEvent(0x3D);
+        obj->handleEvent(OBB_EV_PathComplete);
     }
 }
 #else
@@ -231,8 +232,8 @@ inline void ChaseMotion::setParam(MotionState_Arg arg) {
 // Clears the probe; the height above the ground is key 0x28, if the object has it.
 inline void ChaseMotion::begin() {
     probe.reset();
-    if (obj->hasVar(0x28)) {
-        height = obj->getVar(0x28);
+    if (obj->hasVar(OBB_VAR_ALTITUDE)) {
+        height = obj->getVar(OBB_VAR_ALTITUDE);
     } else {
         height = 0.0f;
     }

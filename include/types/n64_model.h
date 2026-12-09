@@ -32,9 +32,9 @@ struct N64Model : GolModelBase {
     /* 0x54 */ u32 maxDlSize;
 
     N64Model();
-    void readUvVertices(GolFileParser* file);  // reads an N64TexVertexArray
+    void readTexVertices(GolFileParser* file);  // reads an N64TexVertexArray
     void readColorVertices(GolFileParser* file);  // reads an N64ColorVertexArray
-    void readNormalVertices(GolFileParser* file);  // reads an N64LitVertexArray
+    void readLitVertices(GolFileParser* file);  // reads an N64LitVertexArray
     ~N64Model();
     void load(GolRenderDevice* ctx, const char* path, s32 useBinaryParser);
     // type 1 N64TexVertexArray, 2 N64LitVertexArray, 3 N64ColorNormalVertexArray

@@ -24,7 +24,7 @@ decision depended on. Read-only; nothing but this file was written.
   function called from `pak_note_name` (the init code that sets each class's heap). Two such slots in
   one TU mean two objects (gol_tga_file).
 - **Junk in .rodata pads**: `0xFFFFFFFF` words at `80003798` (n64_offscreen_device), and a stale copy of
-  `readUvVertices__8N64ModelP13GolFileParser` at `80003C7C` (sound_system_base). These prove an object boundary in .rodata.
+  `readTexVertices__8N64ModelP13GolFileParser` at `80003C7C` (sound_system_base). These prove an object boundary in .rodata.
 
 ## Per TU
 

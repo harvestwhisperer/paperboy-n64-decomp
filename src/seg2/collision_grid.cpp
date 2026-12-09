@@ -19,6 +19,7 @@
 #include "src/seg2/collision_manager.h"
 #include "src/seg2/collision_grid.h"
 #include "ids/sounds.h"
+#include "ids/tokens/obb.h"
 
 INCLUDE_RODATA("src/seg2/collision_grid", D_800B85E0);
 
@@ -593,7 +594,7 @@ static const Vec3f sCoinIconOffset = { 0.0f, 20.0f, 0.0f };
 
 // Handles a contact between a and b: records both as the grid's stand-ins, works out the
 // share of the push from their masses (vfunc29) and pushability, lets a bouncing object
-// rebound, sends the hit messages (0x2C..0x2F) through the dispatcher once per pair every
+// rebound, sends the hit messages (EV_Bump..EV_Smash) through the dispatcher once per pair every
 // 333 ticks, scores a delivery icon ("GIcon"), and separates them.
 void CollisionGrid::handleContact(GameObject* a, GameObject* b, f32* depth, Vec3f* normal, Vec3f* point) {  // differs: draft: branch layout of the hit messages; flag bits 16 tested with lhu; player and description fields read raw
     ClearedVec3 diff;
@@ -704,20 +705,20 @@ void CollisionGrid::handleContact(GameObject* a, GameObject* b, f32* depth, Vec3
             dist = (dist + dn) * 0.5f;
         }
         {
-            DispatchMessage msg((DispatchEntity*)NULL, NULL, 0x27);
+            DispatchMessage msg((DispatchEntity*)NULL, NULL, OBB_EV_None);
             s32 kind = 0;
             if (((a->flags >> 9) & 1) && descField(b, 0x78) * 3 <= dist) {
-                kind = bounced ? 0x2C : 0x2F;
+                kind = bounced ? OBB_EV_Bump : OBB_EV_Smash;
             } else if (descField(b, 0x78) <= dist) {
-                kind = (((a->flags >> 9) & 1) && bounced) ? 0x2C : 0x2E;
+                kind = (((a->flags >> 9) & 1) && bounced) ? OBB_EV_Bump : OBB_EV_Slam;
             } else if (((a->flags >> 9) & 1) &&
                        (descField(b, 0x78) + descField(b, 0x74)) / 2 <= dist) {
-                kind = 0x2D;
+                kind = OBB_EV_Hit;
             } else if (descField(b, 0x74) <= dist) {
-                kind = 0x2C;
+                kind = OBB_EV_Bump;
             }
             if (kind != 0) {
-                if (kind == 0x2C || kind == 0x2D) {
+                if (kind == OBB_EV_Bump || kind == OBB_EV_Hit) {
                     a->bump(b);
                 } else {
                     a->crash(b);
@@ -726,23 +727,23 @@ void CollisionGrid::handleContact(GameObject* a, GameObject* b, f32* depth, Vec3
                 msg.b = (DispatchEntity*)b;
                 msg.c = kind;
                 gMessageDispatcher->send(msg, 1);
-                if (kind != 0x2D && kind != 0x2F && ((b->flags >> 16) & 1 || bounced)) {
+                if (kind != OBB_EV_Hit && kind != OBB_EV_Smash && ((b->flags >> 16) & 1 || bounced)) {
                     a->addScore(kind);
                 }
             }
             kind = 0;
             if (((b->flags >> 9) & 1) && descField(a, 0x78) * 3 <= dist) {
-                kind = bounced ? 0x2C : 0x2F;
+                kind = bounced ? OBB_EV_Bump : OBB_EV_Smash;
             } else if (descField(a, 0x78) < dist) {
-                kind = (((b->flags >> 9) & 1) && bounced) ? 0x2C : 0x2E;
+                kind = (((b->flags >> 9) & 1) && bounced) ? OBB_EV_Bump : OBB_EV_Slam;
             } else if (((b->flags >> 9) & 1) &&
                        (descField(a, 0x78) + descField(a, 0x74)) / 2 <= dist) {
-                kind = 0x2D;
+                kind = OBB_EV_Hit;
             } else if (descField(a, 0x74) < dist) {
-                kind = 0x2C;
+                kind = OBB_EV_Bump;
             }
             if (kind != 0) {
-                if (kind == 0x2C || kind == 0x2D) {
+                if (kind == OBB_EV_Bump || kind == OBB_EV_Hit) {
                     b->bump(a);
                 } else {
                     b->crash(a);
@@ -751,7 +752,7 @@ void CollisionGrid::handleContact(GameObject* a, GameObject* b, f32* depth, Vec3
                 msg.b = (DispatchEntity*)a;
                 msg.c = kind;
                 gMessageDispatcher->send(msg, 1);
-                if (kind != 0x2D && kind != 0x2F && ((a->flags >> 16) & 1 || bounced)) {
+                if (kind != OBB_EV_Hit && kind != OBB_EV_Smash && ((a->flags >> 16) & 1 || bounced)) {
                     b->addScore(kind);
                 }
             }

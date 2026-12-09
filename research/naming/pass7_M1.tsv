@@ -720,9 +720,9 @@ tu	src/main/tu_22520	src/main/gol_oriented_entity	tentative	GolOrientedEntity
 vslot	GolModelBase::vfunc1	readCommands	tentative	token 0x2E: parses the draw-command list with a reference stack
 vslot	GolModelBase::vfunc2	readIndices	tentative	token 0x2D: news a GdbModelIndexArray and reads it
 vslot	GolModelBase::vfunc3	readVertices	tentative	token 0x34: news a GdbVertexArray and reads it
-vslot	GolModelBase::vfunc4	readUvVertices	tentative	token 0x28, pure; Unk_80002C58's reads an Unk_80003460 (position + UV)
+vslot	GolModelBase::vfunc4	readTexVertices	tentative	token 0x28, pure; Unk_80002C58's reads an Unk_80003460 (position + UV)
 vslot	GolModelBase::vfunc5	readColorVertices	tentative	token 0x2A, pure; Unk_80002C58's reads an Unk_80002B30 (position, UV, colour)
-vslot	GolModelBase::vfunc6	readNormalVertices	tentative	token 0x29, empty here; Unk_80002C58's reads an Unk_80003840 (position, UV, normal)
+vslot	GolModelBase::vfunc6	readLitVertices	tentative	token 0x29, empty here; Unk_80002C58's reads an Unk_80003840 (position, UV, normal)
 vslot	GolModelBase::vfunc8	load	tentative	(device, path, binary) loads a .gdb or text model
 vslot	GolModelBase::vfunc9	create	tentative	header: sets up an empty model of a vertex-array type with counts
 vslot	GolModelBase::vfunc10	free	tentative	frees vertices, planes, indices, commands, materials; the destructor calls it

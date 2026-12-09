@@ -10442,3 +10442,6 @@ date,old,new,reason
 2026-12-09,UiCmd_PlayMusic1E,UiCmd_PlayCreditsMusic,song 0x1E is the credits music in GAMEMSC.MBK
 2026-12-09,func_800D97E4,UiCmd_LeaveFrontEnd,LDB command key 0x9E; leaves the front end (state 1)
 2026-12-09,loadHazard__9UiLevelDb,loadHudDb__9UiLevelDb,loads the level's HUD database (<TYPE>.LDB by getHudType; assets pass 1)
+2026-12-09,readUvVertices__8N64ModelP13GolFileParser,readTexVertices__8N64ModelP13GolFileParser,GDB TexVertices (0x28)
+2026-12-09,readNormalVertices__8N64ModelP13GolFileParser,readLitVertices__8N64ModelP13GolFileParser,GDB LitVertices (0x29)
+2026-12-09,readNormalVertices__12GolModelBaseP13GolFileParser,readLitVertices__12GolModelBaseP13GolFileParser,GDB LitVertices (0x29)

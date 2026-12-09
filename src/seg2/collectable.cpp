@@ -6,6 +6,7 @@
 #include "src/seg2/message_dispatcher.h"
 #include "src/seg2/player.h"
 #include "ids/sounds.h"
+#include "ids/tokens/obb.h"
 
 // The player takes what this object holds (key 0x3A: 1, 10 or a player item); the object then
 // plays sound 0xD2 (0xAE for 10) and goes away.
@@ -17,12 +18,12 @@ void Collectable::custom(u8 event) {
         return;
     }
     player = gPlayer;
-    kind = getVar(0x3A);
+    kind = getVar(OBB_VAR_POWERUP);
     if (kind == 1) {
-        if (!hasVar(0x37)) {
+        if (!hasVar(OBB_VAR_PAPERS)) {
             return;
         }
-        if (!player->pickUpBundle(getVar(0x37))) {
+        if (!player->pickUpBundle(getVar(OBB_VAR_PAPERS))) {
             return;
         }
         playSound(S_Misc1);

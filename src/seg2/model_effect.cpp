@@ -22,6 +22,7 @@
 #include "types/n64_material_set.h"
 #include "types/gol_material.h"
 #include "types/effect_resources.h"
+#include "ids/tokens/edb.h"
 
 INCLUDE_RODATA("src/seg2/model_effect", sModelEffectUp);
 
@@ -51,7 +52,7 @@ s32 ModelEffect::update(s32 dt) {  // differs: frame 8 bytes larger (one more sa
             owner->getMotion(&motion, &speed);
             pos = owner->pos;
             GolModelEntity* model = obj->entity;
-            if (record->unk0 == 0x28) {
+            if (record->unk0 == EDB_Grow) {
                 GolMaterialSettings settings;
                 f32 scale = (u32)(dt * 30) * 0.001f + model->scale;
                 GolMaterial* mat = obj->materials->getMaterial(0);
@@ -131,7 +132,7 @@ INCLUDE_RODATA("src/seg2/model_effect", _vt.11ModelEffect);
 s32 ModelEffect::draw() {
     Effect::draw();
     if (unk1C != 0 && obj != 0) {
-        if (record->unk0 == 0x28) {
+        if (record->unk0 == EDB_Grow) {
             if (enabled != 0) {
                 ((Unk_800CAA20*)obj)->model->draw((GolRenderDevice*)gGameContextPtr->unk48->unk78);
             }

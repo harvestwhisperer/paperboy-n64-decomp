@@ -2,6 +2,7 @@
 #pragma implementation "rising_motion.h"
 #include "types/rising_motion.h"
 #include "types/scripted_object.h"
+#include "ids/tokens/obb.h"
 
 RisingMotion::~RisingMotion() {
 }
@@ -13,7 +14,7 @@ RisingMotion::RisingMotion() {
 
 // The inline tail, emitted after the vtable (and its literal after it) in reverse order.
 inline void RisingMotion::begin() {
-    speed = obj->getVar(0x32);
+    speed = obj->getVar(OBB_VAR_SPEED);
 }
 
 // Raises the target (the object itself if it has none) by `speed` per second.
