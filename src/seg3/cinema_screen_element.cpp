@@ -7,48 +7,49 @@
 #include "types/render/gol_render_device.h"
 #include "types/surface/tiled_surface.h"
 #include "src/main/game_main.h"
+#include "ids/tokens/ceb.h"
 
-// Parses one of the screen element's tokens: start position (0x43, 0x44) or placement (0x45,
-// 0x46) per axis, start size (0x47, 0x48), velocity (0x49, 0x4A), growth (0x4B, 0x4C), tint
-// (0x66).
+// Parses one of the screen element's tokens: start position (X, Y) or placement (CenterX,
+// CenterY) per axis, start size (Width, Height), velocity (VelocityX/Y), growth (GrowX/Y), tint
+// (Color).
 void CinemaScreenElement::parseScreenToken(GolFileParser* parser, u32 token, CinemaScene* player,
                                  GolRenderDevice* dev) {
     switch (token) {
-        case 0x43:
+        case CEB_X:
             startPos.x = parser->readFloat();
             flags = (flags | 4) & ~1;
             break;
-        case 0x44:
+        case CEB_Y:
             startPos.y = parser->readFloat();
             flags = (flags | 8) & ~2;
             break;
-        case 0x45:
+        case CEB_CenterX:
             flags = (flags | 1) & ~4;
             break;
-        case 0x46:
+        case CEB_CenterY:
             flags = (flags | 2) & ~8;
             break;
-        case 0x47:
+        case CEB_Width:
             startSize.x = parser->readFloat();
             flags |= 0x10;
             break;
-        case 0x48:
+        case CEB_Height:
             startSize.y = parser->readFloat();
             flags |= 0x20;
             break;
-        case 0x49:
+        case CEB_VelocityX:
             vel.x = parser->readFloat();
             break;
-        case 0x4A:
+        case CEB_VelocityY:
             vel.y = parser->readFloat();
             break;
-        case 0x4B:
+        case CEB_GrowX:
             grow.x = parser->readFloat();
             break;
-        case 0x4C:
+        case CEB_GrowY:
             grow.y = parser->readFloat();
             break;
-        case 0x66:
+        case CEB_Color:
             color.r = parser->readInt();
             color.g = parser->readInt();
             color.b = parser->readInt();
@@ -274,14 +275,14 @@ void CinemaImage::bindImage(GolRenderDevice* dev) {
 // The stub lacks the vtable's 8-byte alignment.
 __asm__(".pushsection .rodata\n    .align 3\n.popsection\n");
 
-// Parses the image's block: its name (0x4D) and the screen element's tokens.
+// Parses the image's block: its name (Image) and the screen element's tokens.
 void CinemaImage::parseImage(GolFileParser* parser, CinemaScene* player, GolRenderDevice* dev) {
     s32 token;
 
-    parser->expectToken(5);
+    parser->expectToken(TOKEN_OPEN_BRACE);
     flags = 3;
-    while ((token = parser->nextToken()) != 6) {
-        if (token == 0x4D) {
+    while ((token = parser->nextToken()) != TOKEN_CLOSE_BRACE) {
+        if (token == CEB_Image) {
             parser->nextToken();
             strncpy(imageName, (char*)parser->stringValue, 8);
         } else {

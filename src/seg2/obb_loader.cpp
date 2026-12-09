@@ -14,6 +14,7 @@
 #include "types/effect_database.h"
 #include "src/seg2/effect_database.h"
 #include "src/main/name_utils.h"
+#include "ids/tokens/obb.h"
 
 INCLUDE_RODATA("src/seg2/obb_loader", D_800B27C0);
 
@@ -43,11 +44,10 @@ static inline const char* findKeywordName(s32 value, const char* name) {
     return NULL;
 }
 
-// Loads `<name>.OBB` into obj: variables (0x27: keyword token and initial value each), expressions
-// (0x28) and trigger scripts (0x33) compiled by Obb_CompileScript, regions (0x29), effects to keep
-// loaded (0x2A), timers (0x2B), groups (0x2C), paths (0x2D), behaviour states (0x2F) and motion
-// state tokens (0x31). An object without variables gets VAR_ATTITUDE (0x2C) = 0x32 and
-// VAR_SUBSCRIBING (0x31) = 0.
+// Loads `<name>.OBB` into obj: Variables (keyword token and initial value each), Expressions and
+// TriggerScripts compiled by Obb_CompileScript, Regions, Effects to keep loaded, Timers, Groups,
+// Paths, BehaviorStates and MotionStates (motion state tokens). An object without variables gets
+// VAR_ATTITUDE = 50 and VAR_SUBSCRIBING = 0.
 void Obb_Load(ObjectBehavior* obj, const char* name) {  // differs: register allocation, loop layout
     char path[0x18];
     u32 token;
@@ -60,11 +60,11 @@ void Obb_Load(ObjectBehavior* obj, const char* name) {  // differs: register all
     GolFileParser* p = &parser;
     while ((token = parser.nextToken()) != 0) {
         switch (token) {
-            case 0x29: {
-                parser.expectToken(7);
+            case OBB_Regions: {
+                parser.expectToken(TOKEN_OPEN_BRACKET);
                 u32 count = p->readInt();
-                p->expectToken(8);
-                p->expectToken(5);
+                p->expectToken(TOKEN_CLOSE_BRACKET);
+                p->expectToken(TOKEN_OPEN_BRACE);
                 Region* region = NULL;
                 obj->regionCount = count;
                 if (count != 0) {
@@ -72,16 +72,16 @@ void Obb_Load(ObjectBehavior* obj, const char* name) {  // differs: register all
                     region = obj->regions;
                 }
                 for (u32 i = 0; i < count; i++) {
-                    parser.expectToken(5);
-                    while ((token = parser.nextToken()) != 6) {
+                    parser.expectToken(TOKEN_OPEN_BRACE);
+                    while ((token = parser.nextToken()) != TOKEN_CLOSE_BRACE) {
                         switch (token) {
-                            case 0x38:
+                            case OBB_Name:
                                 nextString(&parser);
                                 break;
-                            case 0x42:
+                            case OBB_Radius:
                                 region->radius = parser.readFloat();
                                 break;
-                            case 0x43: {
+                            case OBB_Position: {
                                 Vec3f pos;
                                 pos.x = parser.readFloat();
                                 pos.y = parser.readFloat();
@@ -89,10 +89,10 @@ void Obb_Load(ObjectBehavior* obj, const char* name) {  // differs: register all
                                 region->setWorldPos(&pos);
                                 break;
                             }
-                            case 0x3D:
+                            case OBB_Global:
                                 region->setAttached(0);
                                 break;
-                            case 0x3E:
+                            case OBB_Local:
                                 region->setAttached(1);
                                 break;
                         }
@@ -101,18 +101,18 @@ void Obb_Load(ObjectBehavior* obj, const char* name) {  // differs: register all
                 }
                 break;
             }
-            case 0x2A: {
-                parser.expectToken(7);
+            case OBB_Effects: {
+                parser.expectToken(TOKEN_OPEN_BRACKET);
                 u32 count = p->readInt();
-                p->expectToken(8);
-                p->expectToken(5);
+                p->expectToken(TOKEN_CLOSE_BRACKET);
+                p->expectToken(TOKEN_OPEN_BRACE);
                 obj->effectCount = count;
                 obj->effectNames = (char(*)[8]) new char[count * 8];
                 EffectDatabase* db = gEffectDatabase;
                 for (u32 i = 0; i < count; i++) {
-                    parser.expectToken(5);
-                    while ((token = p->nextToken()) != 6) {
-                        if (token == 0x38) {
+                    parser.expectToken(TOKEN_OPEN_BRACE);
+                    while ((token = p->nextToken()) != TOKEN_CLOSE_BRACE) {
+                        if (token == OBB_Name) {
                             Name8_Copy(obj->effectNames[i], (char*)nextString(p));
                             db->findByName(obj->effectNames[i])->unk4 = 1;
                         }
@@ -120,26 +120,26 @@ void Obb_Load(ObjectBehavior* obj, const char* name) {  // differs: register all
                 }
                 break;
             }
-            case 0x2B: {
-                parser.expectToken(7);
+            case OBB_Timers: {
+                parser.expectToken(TOKEN_OPEN_BRACKET);
                 u32 count = p->readInt();
                 obj->allocTimers(count);
-                p->expectToken(8);
-                p->expectToken(5);
+                p->expectToken(TOKEN_CLOSE_BRACKET);
+                p->expectToken(TOKEN_OPEN_BRACE);
                 for (u32 i = 0; i < count; i++) {
-                    parser.expectToken(5);
-                    while ((token = parser.nextToken()) != 6) {
+                    parser.expectToken(TOKEN_OPEN_BRACE);
+                    while ((token = parser.nextToken()) != TOKEN_CLOSE_BRACE) {
                         switch (token) {
-                            case 0x62:
+                            case OBB_Time:
                                 obj->timers[i].time = parser.readInt() * 0x21;
                                 break;
-                            case 0x66:
+                            case OBB_EVENT:
                                 obj->timers[i].kind = parser.nextToken();
                                 break;
-                            case 0x63:
+                            case OBB_LoopTime:
                                 obj->timers[i].period = parser.readInt() * 0x21;
                                 break;
-                            case 0x64:
+                            case OBB_LoopCount:
                                 obj->timers[i].repeat = parser.readInt();
                                 break;
                         }
@@ -147,32 +147,32 @@ void Obb_Load(ObjectBehavior* obj, const char* name) {  // differs: register all
                 }
                 break;
             }
-            case 0x2C: {
-                parser.expectToken(7);
+            case OBB_Groups: {
+                parser.expectToken(TOKEN_OPEN_BRACKET);
                 u32 count = p->readInt();
                 obj->allocGroups(count);
-                p->expectToken(8);
-                p->expectToken(5);
+                p->expectToken(TOKEN_CLOSE_BRACKET);
+                p->expectToken(TOKEN_OPEN_BRACE);
                 for (u32 i = 0; i < count; i++) {
-                    parser.expectToken(5);
-                    while ((token = parser.nextToken()) != 6) {
+                    parser.expectToken(TOKEN_OPEN_BRACE);
+                    while ((token = parser.nextToken()) != TOKEN_CLOSE_BRACE) {
                         switch (token) {
-                            case 0x44:
+                            case OBB_G:
                                 obj->groups[i].index = parser.readInt();
                                 break;
-                            case 0x38:
+                            case OBB_Name:
                                 nextString(&parser);
                                 break;
-                            case 0x37: {
+                            case OBB_Class: {
                                 char groupName[8];
                                 Name8_Copy(groupName, (char*)nextString(&parser));
                                 obj->groups[i].setName(groupName);
                                 break;
                             }
-                            case 0x36: {
-                                parser.expectToken(7);
+                            case OBB_IDs: {
+                                parser.expectToken(TOKEN_OPEN_BRACKET);
                                 u32 n = parser.readInt();
-                                parser.expectToken(8);
+                                parser.expectToken(TOKEN_CLOSE_BRACKET);
                                 obj->groups[i].alloc(n);
                                 for (u32 j = 0; j < n; j++) {
                                     obj->groups[i].data[j] = parser.readInt();
@@ -184,33 +184,33 @@ void Obb_Load(ObjectBehavior* obj, const char* name) {  // differs: register all
                 }
                 break;
             }
-            case 0x2D: {
-                parser.expectToken(7);
+            case OBB_Paths: {
+                parser.expectToken(TOKEN_OPEN_BRACKET);
                 u32 count = p->readInt();
-                p->expectToken(8);
-                p->expectToken(5);
+                p->expectToken(TOKEN_CLOSE_BRACKET);
+                p->expectToken(TOKEN_OPEN_BRACE);
                 obj->allocPaths(count);
                 Path* path = obj->paths;
                 for (u32 i = 0; i < count; i++) {
-                    parser.expectToken(5);
-                    while ((token = parser.nextToken()) != 6) {
+                    parser.expectToken(TOKEN_OPEN_BRACE);
+                    while ((token = parser.nextToken()) != TOKEN_CLOSE_BRACE) {
                         switch (token) {
-                            case 0x38:
+                            case OBB_Name:
                                 nextString(&parser);
                                 break;
-                            case 0x3D:
+                            case OBB_Global:
                                 path->global = 1;
                                 break;
-                            case 0x3E:
+                            case OBB_Local:
                                 path->global = 0;
                                 break;
-                            case 0x3F:
+                            case OBB_Fixed:
                                 path->type = 1;
                                 break;
-                            case 0x40:
+                            case OBB_Spline:
                                 path->type = 2;
                                 break;
-                            case 0x41:
+                            case OBB_Loose:
                                 path->type = 3;
                                 break;
                         }
@@ -219,17 +219,17 @@ void Obb_Load(ObjectBehavior* obj, const char* name) {  // differs: register all
                 }
                 break;
             }
-            case 0x27: {
-                parser.expectToken(7);
+            case OBB_Variables: {
+                parser.expectToken(TOKEN_OPEN_BRACKET);
                 u32 count = p->readInt();
                 obj->allocVariables(count);
-                p->expectToken(8);
+                p->expectToken(TOKEN_CLOSE_BRACKET);
                 if (obj->varCount == 0) {
                     obj->varValues = NULL;
                 } else {
                     obj->varIds->alloc(count);
                 }
-                parser.expectToken(5);
+                parser.expectToken(TOKEN_OPEN_BRACE);
                 for (u32 i = 0; i < count; i++) {
                     token = parser.nextToken();
                     obj->varNames[i] = (s32)findKeywordName(token, "VAR_");
@@ -238,77 +238,77 @@ void Obb_Load(ObjectBehavior* obj, const char* name) {  // differs: register all
                 }
                 break;
             }
-            case 0x31: {
-                parser.expectToken(7);
+            case OBB_MotionStates: {
+                parser.expectToken(TOKEN_OPEN_BRACKET);
                 u32 count = p->readInt();
-                p->expectToken(8);
+                p->expectToken(TOKEN_CLOSE_BRACKET);
                 obj->allocMotionStates(count);
                 u8* states = obj->motionStates;
-                p->expectToken(5);
+                p->expectToken(TOKEN_OPEN_BRACE);
                 for (u32 i = 0; i < count; i++) {
                     *states++ = parser.nextToken();
                 }
                 break;
             }
-            case 0x2F: {
-                parser.expectToken(7);
+            case OBB_BehaviorStates: {
+                parser.expectToken(TOKEN_OPEN_BRACKET);
                 u32 count = p->readInt();
                 obj->allocBehaviorStates(count);
-                p->expectToken(8);
-                p->expectToken(5);
+                p->expectToken(TOKEN_CLOSE_BRACKET);
+                p->expectToken(TOKEN_OPEN_BRACE);
                 for (u32 i = 0; i < count; i++) {
-                    p->expectToken(5);
-                    p->expectToken(0x30);
+                    p->expectToken(TOKEN_OPEN_BRACE);
+                    p->expectToken(OBB_MotionState);
                     s32 id = p->readInt();
-                    p->expectToken(0x32);
+                    p->expectToken(OBB_AnimationState);
                     obj->behaviors[i].set(id, p->nextToken());
-                    p->expectToken(6);
+                    p->expectToken(TOKEN_CLOSE_BRACE);
                 }
                 break;
             }
-            case 0x28: {
-                parser.expectToken(7);
+            case OBB_Expressions: {
+                parser.expectToken(TOKEN_OPEN_BRACKET);
                 u32 count = p->readInt();
                 obj->allocExpressions(count);
-                p->expectToken(8);
-                p->expectToken(5);
+                p->expectToken(TOKEN_CLOSE_BRACKET);
+                p->expectToken(TOKEN_OPEN_BRACE);
                 for (u32 i = 0; i < count; i++) {
                     Obb_CompileScript(&obj->scriptsB[i], &parser);
                 }
                 break;
             }
-            case 0x33: {
-                parser.expectToken(7);
+            case OBB_TriggerScripts: {
+                parser.expectToken(TOKEN_OPEN_BRACKET);
                 u32 count = p->readInt();
-                p->expectToken(8);
+                p->expectToken(TOKEN_CLOSE_BRACKET);
                 obj->allocTriggerScripts(count);
                 if (count == 0) {
                     obj->scriptsA = NULL;
                 }
-                p->expectToken(5);
+                p->expectToken(TOKEN_OPEN_BRACE);
                 for (u32 i = 0; i < count; i++) {
                     Obb_CompileScript(&obj->scriptsA[i], &parser);
                 }
                 break;
             }
             case 0x2E:
-            case 0x30:
-            case 0x32:
+            case OBB_MotionState:
+            case OBB_AnimationState:
                 continue;
             default:
                 continue;
         }
-        parser.expectToken(6);
+        parser.expectToken(TOKEN_CLOSE_BRACE);
     }
     parser.close();
     if (obj->varCount == 0) {
         obj->allocVariables(2);
         obj->varIds->alloc(2);
         obj->varNames[0] = (s32) "VAR_ATTITUDE";
-        obj->varIds->setAt(0x2C, 0);
+        obj->varIds->setAt(OBB_VAR_ATTITUDE, 0);
         obj->varValues[0] = 0x32;
         obj->varNames[1] = (s32) "VAR_SUBSCRIBING";
-        obj->varIds->setAt(0x31, 1);
+        obj->varIds->setAt(OBB_VAR_SUBSCRIBING, 1);
         obj->varValues[1] = 0;
     }
 }
@@ -316,14 +316,14 @@ void Obb_Load(ObjectBehavior* obj, const char* name) {  // differs: register all
 INCLUDE_ASM("src/seg2/obb_loader", Obb_Load);
 #endif
 
-// Compiles a script block `{ 0x35 size ... }` into obj's byte code: tokens 0x44/0x46 set its two
-// bytes, 0x66 its token; 0x34 an opcode and an int; 0x28 an opcode, `[n]` and n operand bytes
-// (0x41 an inline string, 0x66 a token, 0x3D..0x46 an int).
+// Compiles a script block `{ Length size ... }` into obj's byte code: G and R set its group and
+// region, EVENT its event token; Repeat emits an opcode and an int; BYTE an opcode, `[n]` and n
+// operand bytes (S an inline string, EVENT a token, the tags B E V I T F G P R an int).
 void Obb_CompileScript(CompiledScript* obj, GolFileParser* parser) {
     u8* code = NULL;
     u32 pos = 0;
-    parser->expectToken(5);
-    parser->expectToken(0x35);
+    parser->expectToken(TOKEN_OPEN_BRACE);
+    parser->expectToken(OBB_Length);
     u32 size = parser->readInt();
     obj->allocCode(size);
     u8* str = parser->stringValue;
@@ -334,48 +334,48 @@ void Obb_CompileScript(CompiledScript* obj, GolFileParser* parser) {
     while (pos < size) {
         token = parser->nextToken();
         switch (token) {
-            case 0x46:
+            case OBB_R:
                 obj->region = parser->readInt();
                 break;
-            case 0x44:
+            case OBB_G:
                 obj->group = parser->readInt();
                 break;
-            case 0x66:
+            case OBB_EVENT:
                 obj->event = (u8)parser->nextToken();
                 break;
-            case 0x34:
+            case OBB_Repeat:
                 code[pos++] = token;
                 code[pos++] = parser->readInt();
                 break;
-            case 0x28: {
+            case OBB_BYTE: {
                 code[pos++] = token;
-                parser->expectToken(7);
+                parser->expectToken(TOKEN_OPEN_BRACKET);
                 s32 v = parser->readInt();
                 u32 n = (u8)v;
                 code[pos++] = v;
-                parser->expectToken(8);
-                parser->expectToken(5);
+                parser->expectToken(TOKEN_CLOSE_BRACKET);
+                parser->expectToken(TOKEN_OPEN_BRACE);
                 for (u32 i = 0; i < n; i++) {
                     token = parser->nextToken();
                     code[pos++] = token;
                     switch (token) {
-                        case 0x3D:
-                        case 0x3E:
-                        case 0x3F:
-                        case 0x40:
-                        case 0x42:
-                        case 0x43:
-                        case 0x44:
-                        case 0x45:
-                        case 0x46:
+                        case OBB_B:
+                        case OBB_E:
+                        case OBB_V:
+                        case OBB_I:
+                        case OBB_T:
+                        case OBB_F:
+                        case OBB_G:
+                        case OBB_P:
+                        case OBB_R:
                             code[pos++] = parser->readInt();
                             i++;
                             break;
-                        case 0x66:
+                        case OBB_EVENT:
                             i++;
                             code[pos++] = parser->nextToken();
                             break;
-                        case 0x41: {
+                        case OBB_S: {
                             parser->nextToken();
                             u32 len = strlen((char*)str);
                             memcpy(&code[pos], str, len + 1);
@@ -385,12 +385,12 @@ void Obb_CompileScript(CompiledScript* obj, GolFileParser* parser) {
                         }
                     }
                 }
-                parser->expectToken(6);
+                parser->expectToken(TOKEN_CLOSE_BRACE);
                 break;
             }
         }
     }
-    parser->expectToken(6);
+    parser->expectToken(TOKEN_CLOSE_BRACE);
 }
 
 void* func_800C6318(void* p) {

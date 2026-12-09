@@ -36,6 +36,7 @@
 #include "src/main/name_utils.h"
 #include "src/main/operator_new.h"
 #include "ids/sounds.h"
+#include "ids/tokens/obb.h"
 
 // Releases everything the object holds: effects, children, world object, arrays, sounds.
 void GameObject::release() {
@@ -627,8 +628,8 @@ void GameObject::allocPaths(u8 count) {
     }
 }
 
-// The sounds of a hit by `other`: its 0xD0/0xD1 for descriptions named "?a"/"?c", then this
-// object's 0xDC.
+// The sounds of a hit by `other`: its S_ClassA/S_ClassC for descriptions named "?a"/"?c", then
+// this object's S_PAPHIT.
 static inline void playHitSounds(GameObject* self, GameObject* other) {
     if (other != NULL && other->func_800FA9E0() && self->desc->name[0] != '\0') {
         char c = self->desc->name[1];
@@ -893,11 +894,11 @@ void GameObject::retire() {
 void GameObject::scaleParts(f32 speed) {
 }
 
-// Adds the description's points to the level's score, half as much again for kind 0x2E.
+// Adds the description's points to the level's score, half as much again for kind EV_Slam.
 void GameObject::addScore(s32 kind) {
     s32 points = *(u16*)((u8*)desc + 0x9C);
 
-    if (kind == 0x2E) {
+    if (kind == OBB_EV_Slam) {
         points += points >> 1;
     }
     gLevelTable->unk68 += points;

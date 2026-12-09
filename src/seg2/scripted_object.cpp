@@ -57,6 +57,8 @@
 #include "types/level_table.h"
 #include "types/ui_manager.h"
 #include "types/headline_db.h"
+#include "ids/sounds.h"
+#include "ids/tokens/obb.h"
 
 static inline f32 absf(f32 x) {
     return x < 0.0f ? -x : x;
@@ -137,12 +139,12 @@ INCLUDE_ASM("src/seg2/scripted_object", Script_InterceptDir);
 #endif
 
 // Runs the global and per-state work at the start of a round: the base's, the script's
-// variable 0x31 from the slot, the script's effects, then messages 0x51 and 0x4A.
+// VAR_SUBSCRIBING from the slot, the script's effects, then EV_Created and EV_InitBehavior.
 void ScriptedObject::startObject() {
     GameObject::startObject();
-    if (hasVar(0x31) != 0) {
+    if (hasVar(OBB_VAR_SUBSCRIBING) != 0) {
         if (slot != NULL) {
-            setVar(0x31, slot->subscriber);
+            setVar(OBB_VAR_SUBSCRIBING, slot->subscriber);
         }
     }
     u32 i = 0;
@@ -153,12 +155,12 @@ void ScriptedObject::startObject() {
             addEffect(fx);
         }
     }
-    handleEvent(0x51);
-    handleEvent(0x4A);
+    handleEvent(OBB_EV_Created);
+    handleEvent(OBB_EV_InitBehavior);
     if (desc != NULL) {
         applyHouseMaterials();
     }
-    if (slot != NULL && hasVar(0x4C) != 0) {
+    if (slot != NULL && hasVar(OBB_VAR_HASARROW) != 0) {
         House* s = slot;
         u32 n = s->objCount;
         if (n < 2) {
@@ -207,7 +209,7 @@ void ScriptedObject::setupScript() {  // differs: the timer array's construction
         }
     }
     s32 key = script->getBehaviorToken(state);
-    if (obj->isAnimated() != 0 && key != 0x27) {
+    if (obj->isAnimated() != 0 && key != OBB_AS_NONE) {
         anim = ((AnimWorldObject*)obj)->data->indexOf(key);
         if (anim != 0xFF) {
             obj->obj->animEntity->setAnim(anim);
@@ -257,8 +259,8 @@ INCLUDE_ASM("src/seg2/scripted_object", release__14ScriptedObject);
 #endif
 
 // The frame update: slowed (flag 0x10) by slowRate for slowFrames frames; runs the state's
-// action, plays the animation at a speed matching the movement (flag 4), sends 0x34/0x35 when
-// the animation ends, then the sphere and nearby-object messages.
+// action, plays the animation at a speed matching the movement (flag 4), sends EV_AnimOver or
+// EV_AnimLooped when the animation ends, then the sphere and nearby-object messages.
 #ifdef NON_MATCHING
 void ScriptedObject::advance(s32 frames) {  // differs: branch layout of the slow-motion and update tests
     u32 steps = frames;
@@ -300,10 +302,10 @@ void ScriptedObject::advance(s32 frames) {  // differs: branch layout of the slo
         }
         switch (ended) {
             case 1:
-                handleEvent(0x34);
+                handleEvent(OBB_EV_AnimOver);
                 break;
             case 2:
-                handleEvent(0x35);
+                handleEvent(OBB_EV_AnimLooped);
                 break;
         }
         checkRegions();
@@ -319,8 +321,8 @@ INCLUDE_RODATA("src/seg2/scripted_object", D_800B8F94);
 
 INCLUDE_RODATA("src/seg2/scripted_object", D_800B8FA0);
 
-// Sends 0x38 when the object enters one of its watched spheres (flag 2) and 0x39 when it
-// leaves it; `sphere` says which.
+// Sends EV_EnterRegion when the object enters one of its watched spheres (flag 2) and
+// EV_LeaveRegion when it leaves it; `sphere` says which.
 void ScriptedObject::checkRegions() {
     u32 n = getRegionCount();
     for (u32 i = 0; i < n; i++) {
@@ -329,19 +331,19 @@ void ScriptedObject::checkRegions() {
             if (spheres[i].contains(&p)) {
                 if (!(spheres[i].flags & 4)) {
                     sphere = i;
-                    handleEvent(0x38);
+                    handleEvent(OBB_EV_EnterRegion);
                     spheres[i].flags |= 4;
                 }
             } else if (spheres[i].flags & 4) {
                 sphere = i;
-                handleEvent(0x39);
+                handleEvent(OBB_EV_LeaveRegion);
                 spheres[i].flags &= ~4;
             }
         }
     }
 }
 
-// Sends 0x33 to the objects of the groups in groupMask that are near (within nearDistSq on
+// Sends EV_Near to the objects of the groups in groupMask that are near (within nearDistSq on
 // the ground plane) or, without a distance, that touch this one.
 #ifdef NON_MATCHING
 void ScriptedObject::sendNear() {  // differs: the message temporaries' layout
@@ -360,7 +362,7 @@ void ScriptedObject::sendNear() {  // differs: the message temporaries' layout
                         f32 dx = p.x - q.x;
                         f32 dy = p.y - q.y;
                         if (dx * dx + dy * dy <= nearDistSq) {
-                            gMessageDispatcher->send(DispatchMessage((Player*)this, (Player*)o, 0x33), 1);
+                            gMessageDispatcher->send(DispatchMessage((Player*)this, (Player*)o, OBB_EV_Near), 1);
                         }
                     }
                 }
@@ -376,7 +378,7 @@ void ScriptedObject::sendNear() {  // differs: the message temporaries' layout
                     Vec3f normal;
                     f32 depth;
                     if (testCollision(o, &depth, &normal, &point) != 0) {
-                        gMessageDispatcher->send(DispatchMessage((Player*)this, (Player*)o, 0x33), 1);
+                        gMessageDispatcher->send(DispatchMessage((Player*)this, (Player*)o, OBB_EV_Near), 1);
                     }
                 }
             }
@@ -526,8 +528,8 @@ static inline void faceAlong(Vec3f* dir, Vec3f* up) {
 
 // Runs a command list of the script: `code[1]` bytes of commands after a two-byte header, each
 // an opcode and its arguments (readArg: a variable, a constant, a group, a path or a sphere). The
-// tests (0x29..0x35) set `cond`; once a test has run (`tested`), the commands after it run only
-// while `cond` holds, until 0x33 ends the conditional run. Nothing runs while the object is out
+// tests (IF..ELSE) set `cond`; once a test has run (`tested`), the commands after it run only
+// while `cond` holds, until ENDIF ends the conditional run. Nothing runs while the object is out
 // of the world.
 #ifdef NON_MATCHING
 void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the asm, unverified)
@@ -550,52 +552,52 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
         u8 op = *code++;
         switch (op) {
             // Tests.
-            case 0x29:  // the argument is non-zero
+            case OBB_IF:  // the argument is non-zero
                 cond = readArg(&code, NULL);
                 tested = TRUE;
                 break;
-            case 0x2A:  // the argument is zero
+            case OBB_IFN:  // the argument is zero
                 cond = readArg(&code, NULL) == 0;
                 tested = TRUE;
                 break;
-            case 0x2B: {  // equal
+            case OBB_IFE: {  // equal
                 u8 x = readArg(&code, NULL);
                 cond = x == (u8)readArg(&code, NULL);
                 tested = TRUE;
                 break;
             }
-            case 0x2C: {  // not equal
+            case OBB_IFNE: {  // not equal
                 u8 x = readArg(&code, NULL);
                 cond = x != (u8)readArg(&code, NULL);
                 tested = TRUE;
                 break;
             }
-            case 0x2D: {  // less
+            case OBB_IFL: {  // less
                 u8 x = readArg(&code, NULL);
                 cond = x < (u8)readArg(&code, NULL);
                 tested = TRUE;
                 break;
             }
-            case 0x2E: {  // less or equal
+            case OBB_IFLE: {  // less or equal
                 u8 x = readArg(&code, NULL);
                 cond = (u8)readArg(&code, NULL) >= x;
                 tested = TRUE;
                 break;
             }
-            case 0x2F: {  // greater
+            case OBB_IFG: {  // greater
                 u8 x = readArg(&code, NULL);
                 cond = (u8)readArg(&code, NULL) < x;
                 tested = TRUE;
                 break;
             }
-            case 0x30: {  // greater or equal
+            case OBB_IFGE: {  // greater or equal
                 u8 x = readArg(&code, NULL);
                 cond = x >= (u8)readArg(&code, NULL);
                 tested = TRUE;
                 break;
             }
-            case 0x31:  // inside a sphere (this object, or any of a group's)
-                if (*code == 0x44) {
+            case OBB_IFIN:  // inside a sphere (this object, or any of a group's)
+                if (*code == OBB_G) {
                     u8 g = readArg(&code, NULL);
                     cond = groups[g].anyInSphere(&spheres[(u8)readArg(&code, NULL)]);
                 } else {
@@ -603,8 +605,8 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                 }
                 tested = TRUE;
                 break;
-            case 0x32:  // outside a sphere
-                if (*code == 0x44) {
+            case OBB_IFNIN:  // outside a sphere
+                if (*code == OBB_G) {
                     u8 g = readArg(&code, NULL);
                     cond = groups[g].anyInSphere(&spheres[(u8)readArg(&code, NULL)]) == 0;
                 } else {
@@ -612,10 +614,10 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                 }
                 tested = TRUE;
                 break;
-            case 0x33:  // end of the conditional run
+            case OBB_ENDIF:  // end of the conditional run
                 tested = FALSE;
                 break;
-            case 0x34:  // or
+            case OBB_ELSEIF:  // or
                 if (!cond) {
                     cond = readArg(&code, NULL);
                 } else {
@@ -623,13 +625,13 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                 }
                 tested = TRUE;
                 break;
-            case 0x35:  // not
+            case OBB_ELSE:  // not
                 tested = TRUE;
                 cond = !cond;
                 break;
 
             // Variables.
-            case 0x36: {  // set
+            case OBB_MOV: {  // set
                 u8 x = readArg(&code, NULL);
                 readArg(&code, &index);
                 if (!tested || cond) {
@@ -637,7 +639,7 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                 }
                 break;
             }
-            case 0x37: {  // add
+            case OBB_ADD: {  // add
                 u8 x = readArg(&code, NULL);
                 u8 v = readArg(&code, &index);
                 if (!tested || cond) {
@@ -645,7 +647,7 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                 }
                 break;
             }
-            case 0x38: {  // subtract
+            case OBB_SUB: {  // subtract
                 u8 x = readArg(&code, NULL);
                 u8 v = readArg(&code, &index);
                 if (!tested || cond) {
@@ -653,7 +655,7 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                 }
                 break;
             }
-            case 0x39: {  // multiply
+            case OBB_MUL: {  // multiply
                 u8 x = readArg(&code, NULL);
                 u8 v = readArg(&code, &index);
                 if (!tested || cond) {
@@ -661,21 +663,21 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                 }
                 break;
             }
-            case 0x3C: {  // logical not
+            case OBB_NOT: {  // logical not
                 u8 v = readArg(&code, &index);
                 if (!tested || cond) {
                     vars[index] = v == 0;
                 }
                 break;
             }
-            case 0x3A: {  // increment
+            case OBB_INC: {  // increment
                 u8 v = readArg(&code, &index);
                 if (!tested || cond) {
                     vars[index] = v + 1;
                 }
                 break;
             }
-            case 0x3B: {  // decrement
+            case OBB_DEC: {  // decrement
                 u8 v = readArg(&code, &index);
                 if (!tested || cond) {
                     vars[index] = v - 1;
@@ -684,14 +686,14 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
             }
 
             // Flow.
-            case 0x3D: {  // enter a state
+            case OBB_B: {  // enter a state
                 s8 s = *code++;
                 if (!tested || cond) {
                     enterBehavior(s);
                 }
                 break;
             }
-            case 0x3E: {  // run an expression of the script
+            case OBB_E: {  // run an expression of the script
                 s8 e = *code++;
                 if (!tested || cond) {
                     u8* sub = script->getExpression(e)->getCode(&size);
@@ -701,9 +703,9 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                 }
                 break;
             }
-            case 0x3F:  // a variable operand on its own: select it
-            case 0x40:
-                if (op == 0x40) {
+            case OBB_V:  // a variable operand on its own: select it
+            case OBB_I:
+                if (op == OBB_I) {
                     code++;
                 } else {
                     index = script->findVariableIndex(*code++);
@@ -711,26 +713,26 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                 break;
 
             // Actions on itself.
-            case 0x4D:
+            case OBB_POWERUP:
                 if (!tested || cond) {
-                    perform(0x4D, 0);
+                    perform(OBB_POWERUP, 0);
                 }
                 break;
-            case 0x48: {
+            case OBB_JUMP: {
                 u8 x = readArg(&code, NULL);
                 if (!tested || cond) {
-                    perform(0x48, x);
+                    perform(OBB_JUMP, x);
                 }
                 break;
             }
-            case 0x49: {
+            case OBB_TURBO: {
                 u8 x = readArg(&code, NULL);
                 if (!tested || cond) {
-                    perform(0x49, x);
+                    perform(OBB_TURBO, x);
                 }
                 break;
             }
-            case 0x4B: {  // sink into the ground by its radius
+            case OBB_CENTRALIZE: {  // sink into the ground by its radius
                 d = D_800B8F94;
                 a = pos;
                 getOrientation(&b, &c);
@@ -743,11 +745,11 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                 moveTo(&a, 0);
                 break;
             }
-            case 0x4E:  // hit the target (message 0x2E); a player target takes damage
+            case OBB_ATTACK:  // hit the target (EV_Slam); a player target takes damage
                 if (!tested || cond) {
                     ScriptedObject* t = target;
                     if (t != NULL && t->isInstanced()) {
-                        DispatchMessage msg(this, t, 0x2E);
+                        DispatchMessage msg(this, t, OBB_EV_Slam);
                         gMessageDispatcher->send(msg, 2);
                         if (target->keepsSoundVolume()) {
                             gGameSubContext->takeDamage(((Player*)target)->unk4F0);
@@ -755,117 +757,117 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                     }
                 }
                 break;
-            case 0x4F:  // message 0x2C to the target
+            case OBB_BUMP:  // EV_Bump to the target
                 if (!tested || cond) {
                     ScriptedObject* t = target;
                     if (t != NULL && t->isInstanced()) {
-                        DispatchMessage msg(this, t, 0x2C);
+                        DispatchMessage msg(this, t, OBB_EV_Bump);
                         gMessageDispatcher->send(msg, 2);
                     }
                 }
                 break;
 
             // The target.
-            case 0x50:
+            case OBB_TARGET:
                 if ((!tested || cond) && other != NULL) {
                     setTargetObject(other);
                 }
                 break;
-            case 0x51:
+            case OBB_TARGETPBOY:
                 if (!tested || cond) {
                     setTargetObject((ScriptedObject*)gPlayer);
                 }
                 break;
-            case 0x52:
+            case OBB_TARGETSELF:
                 if (!tested || cond) {
                     setTargetObject(this);
                 }
                 break;
-            case 0x57:
+            case OBB_UNTARGET:
                 if (!tested || cond) {
                     setTargetObject(NULL);
                 }
                 break;
-            case 0x53: {  // a given member/point
+            case OBB_TARGETINDEX: {  // a given member/point
                 s8 kind = *code;
                 u8 x = readArg(&code, NULL);
                 u8 y = readArg(&code, NULL);
                 if (!tested || cond) {
                     switch (kind) {
-                        case 0x44:
+                        case OBB_G:
                             setTargetObject((ScriptedObject*)groupMember(x, y));
                             break;
-                        case 0x46:
+                        case OBB_R:
                             setTargetPoint(regionCenter(x));
                             break;
-                        case 0x45:
+                        case OBB_P:
                             setTargetPoint(pathPoint(x, y));
                             break;
                     }
                 }
                 break;
             }
-            case 0x54: {  // a random one
+            case OBB_TARGETRANDOM: {  // a random one
                 s8 kind = *code;
                 u8 x = readArg(&code, NULL);
                 if (!tested || cond) {
                     switch (kind) {
-                        case 0x44:
+                        case OBB_G:
                             setTargetObject((ScriptedObject*)randomInGroup(x));
                             break;
-                        case 0x46:
+                        case OBB_R:
                             setTargetPoint(randomRegionPoint(x));
                             break;
-                        case 0x45:
+                        case OBB_P:
                             setTargetPoint(randomPathPoint(x));
                             break;
                     }
                 }
                 break;
             }
-            case 0x55: {  // the nearest
+            case OBB_TARGETNEAREST: {  // the nearest
                 s8 kind = *code;
                 u8 x = readArg(&code, NULL);
                 if (!tested || cond) {
                     switch (kind) {
-                        case 0x44:
+                        case OBB_G:
                             setTargetObject((ScriptedObject*)nearestInGroup(x));
                             break;
-                        case 0x46:
+                        case OBB_R:
                             setTargetPoint(nearestRegionPoint(x));
                             break;
-                        case 0x45:
+                        case OBB_P:
                             setTargetPoint(nearestPathPoint(x));
                             break;
                     }
                 }
                 break;
             }
-            case 0x56: {  // the farthest
+            case OBB_TARGETFARTHEST: {  // the farthest
                 s8 kind = *code;
                 u8 x = readArg(&code, NULL);
                 if (!tested || cond) {
                     switch (kind) {
-                        case 0x44:
+                        case OBB_G:
                             setTargetObject((ScriptedObject*)farthestInGroup(x));
                             break;
-                        case 0x46:
+                        case OBB_R:
                             setTargetPoint(farthestRegionPoint(x));
                             break;
-                        case 0x45:
+                        case OBB_P:
                             setTargetPoint(farthestPathPoint(x));
                             break;
                     }
                 }
                 break;
             }
-            case 0x6A:  // the strict-path action jumps to the path point nearest the target
+            case OBB_SETPATHNODE:  // the strict-path action jumps to the path point nearest the target
                 if ((!tested || cond) && items != NULL) {
                     getTargetPos(&a);
                     u8 node = nearestPathPointIndex(pathIndex, &a);
                     u32 i;
                     for (i = 0; i < actionCount; i++) {
-                        if (actions[i]->kind == 0x2E) {
+                        if (actions[i]->kind == OBB_MS_StrictPath) {
                             break;
                         }
                     }
@@ -876,7 +878,7 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                 break;
 
             // Rumble and timers.
-            case 0x58: {
+            case OBB_RUMBLESTART: {
                 s8 x = readArg(&code, NULL);
                 s8 t = readArg(&code, NULL);
                 if (!tested || cond) {
@@ -884,26 +886,26 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                 }
                 break;
             }
-            case 0x59:
+            case OBB_RUMBLESTOP:
                 if (!tested || cond) {
                     gInputRouter->stopRumble(0);
                 }
                 break;
-            case 0x5A: {
+            case OBB_STARTTIMER: {
                 s32 t = readArg(&code, NULL);
                 if (t >= 0 && t < (s32)timerCount && (!tested || cond)) {
                     gRoundClock->queue(&timers[t]);
                 }
                 break;
             }
-            case 0x5B: {
+            case OBB_ENDTIMER: {
                 s32 t = readArg(&code, NULL);
                 if (t >= 0 && t < (s32)timerCount && (!tested || cond)) {
                     gRoundClock->cancel(&timers[t]);
                 }
                 break;
             }
-            case 0x65: {
+            case OBB_CUSTOM: {
                 u8 x = readArg(&code, NULL);
                 if (!tested || cond) {
                     custom(x);
@@ -911,43 +913,43 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                 break;
             }
 
-            // Effects (by the script's effect names; 0x5F..0x61 the player's).
-            case 0x5C: {
+            // Effects (by the script's effect names; STARTFXP..SPITFXP the player's).
+            case OBB_STARTFX: {
                 s8 e = readArg(&code, NULL);
                 if (!tested || cond) {
                     findEffect(script->effectNames[e])->enable();
                 }
                 break;
             }
-            case 0x5D: {
+            case OBB_ENDFX: {
                 s8 e = readArg(&code, NULL);
                 if (!tested || cond) {
                     findEffect(script->effectNames[e])->disable();
                 }
                 break;
             }
-            case 0x5E: {
+            case OBB_SPITFX: {
                 s8 e = readArg(&code, NULL);
                 if (!tested || cond) {
                     ((ParticleEffect*)findEffect(script->effectNames[e]))->emit(0, NULL, -1);
                 }
                 break;
             }
-            case 0x5F: {
+            case OBB_STARTFXP: {
                 s8 e = readArg(&code, NULL);
                 if (!tested || cond) {
                     gPlayer->findEffect(gPlayer->script->effectNames[e])->enable();
                 }
                 break;
             }
-            case 0x60: {
+            case OBB_ENDFXP: {
                 s8 e = readArg(&code, NULL);
                 if (!tested || cond) {
                     gPlayer->findEffect(gPlayer->script->effectNames[e])->disable();
                 }
                 break;
             }
-            case 0x61: {
+            case OBB_SPITFXP: {
                 s8 e = readArg(&code, NULL);
                 if (!tested || cond) {
                     ((ParticleEffect*)gPlayer->findEffect(gPlayer->script->effectNames[e]))->emit((s32)this, NULL, -1);
@@ -955,7 +957,7 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                 break;
             }
 
-            case 0x47:  // back to the record's place, unless the player is there
+            case OBB_RESET:  // back to the record's place, unless the player is there
                 a = offset;
                 b = GameObject::dir;
                 c = GameObject::up;
@@ -971,7 +973,7 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                     }
                 }
                 break;
-            case 0x4C: {  // launch an object (offset, part, name)
+            case OBB_SHOOT: {  // launch an object (offset, part, name)
                 f32 x = readArg(&code, NULL);
                 f32 y = readArg(&code, NULL);
                 f32 z = readArg(&code, NULL);
@@ -990,14 +992,14 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                 }
                 break;
             }
-            case 0x66: {  // handle a message key
+            case OBB_EVENT: {  // handle a message key
                 u8 key = readArg(&code, NULL);
                 if (!tested || cond) {
                     handleEvent(key);
                 }
                 break;
             }
-            case 0x68:  // variable = its speed
+            case OBB_GETSPEED:  // variable = its speed
                 if (!tested || cond) {
                     getMotion(&a, &f);
                     code++;
@@ -1005,14 +1007,14 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                     vars[index] = (s8)(s32)f;
                 }
                 break;
-            case 0x67:  // variable = the difficulty
+            case OBB_GETDIFFICULTY:  // variable = the difficulty
                 if (!tested || cond) {
                     code++;
                     index = *code++;
                     vars[index] = (s8)gGameSettings->difficulty;
                 }
                 break;
-            case 0x92: {  // variable = the route's subscribers (+3 on hard)
+            case OBB_GETSUBSCRIBERS: {  // variable = the route's subscribers (+3 on hard)
                 if (!tested || cond) {
                     code++;
                     index = *code++;
@@ -1025,31 +1027,31 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                 }
                 break;
             }
-            case 0x6B:
+            case OBB_DELETE:
                 if (!tested || cond) {
                     stopLoops();
                     remove();
                 }
                 break;
-            case 0x6C:
+            case OBB_DISAPPEAR:
                 if (!tested || cond) {
                     stopLoops();
                     disappear();
                 }
                 break;
-            case 0x6D:
+            case OBB_APPEAR:
                 if (!tested || cond) {
                     appear();
                 }
                 break;
-            case 0x6E: {
+            case OBB_VARIATION: {
                 s8 part = readArg(&code, NULL);
                 if (!tested || cond) {
                     obj->showPart(part);
                 }
                 break;
             }
-            case 0x6F:  // variable = the target's quadrant around the other object (1 without one)
+            case OBB_GETQUADRANT:  // variable = the target's quadrant around the other object (1 without one)
                 c = pos;
                 getOrientation(&a, &b);
                 getTargetPos(&d);
@@ -1063,11 +1065,11 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                     }
                 }
                 break;
-            case 0x70:  // variable = the target is ahead
-            case 0x71:  // variable = the target is to the side
+            case OBB_GETFRONT:  // variable = the target is ahead
+            case OBB_GETLEFT:  // variable = the target is to the side
                 c = pos;
                 getOrientation(&a, &b);
-                if (op == 0x71) {
+                if (op == OBB_GETLEFT) {
                     Vec3f_cross(&a, &a, &b);
                 }
                 if (target != NULL) {
@@ -1078,14 +1080,14 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                 code++;
                 index = *code++;
                 if (!tested || cond) {
-                    if (op == 0x70) {
+                    if (op == OBB_GETFRONT) {
                         vars[index] = !(Vec3f_dot(&a, &d) < 0.0f);
                     } else {
                         vars[index] = Vec3f_dot(&a, &d) > 0.0f;
                     }
                 }
                 break;
-            case 0x72: {  // variable = a group holds the other object
+            case OBB_TIG: {  // variable = a group holds the other object
                 u8 g = readArg(&code, NULL);
                 readArg(&code, &index);
                 if (groups != NULL && (!tested || cond)) {
@@ -1093,14 +1095,14 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                 }
                 break;
             }
-            case 0x73: {  // bounce off the target
+            case OBB_BOUNCE: {  // bounce off the target
                 f32 k = readArg(&code, NULL);
                 if (!tested || cond) {
                     bounce(target, k);
                 }
                 break;
             }
-            case 0x74: {  // variable = random below the argument
+            case OBB_RAND: {  // variable = random below the argument
                 u8 n = readArg(&code, NULL);
                 readArg(&code, &index);
                 if (!tested || cond) {
@@ -1109,14 +1111,14 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                 }
                 break;
             }
-            case 0x76:  // back to the previous state
+            case OBB_BPREV:  // back to the previous state
                 if (!tested || cond) {
                     enterBehavior(prevState);
                 }
                 break;
 
             // Turning.
-            case 0x77: {  // head to intercept the target at the argument's speed
+            case OBB_AIM: {  // head to intercept the target at the argument's speed
                 f32 speed = readArg(&code, NULL);
                 if ((!tested || cond) && target != NULL) {
                     CollisionGrid* grid = &gCollisionManager->table;
@@ -1138,14 +1140,14 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                 }
                 break;
             }
-            case 0x78:  // face away from the target point
-            case 0x7A:  // face the target point
+            case OBB_FACE:  // face away from the target point
+            case OBB_AWAY:  // face the target point
                 if (!tested || cond) {
                     a = pos;
                     getOrientation(&c, &d);
                     getTargetPos(&b);
                     keepUp(&c, &d);
-                    if (op == 0x78) {
+                    if (op == OBB_FACE) {
                         Vec3f_sub(&c, &a, &b);
                     } else {
                         Vec3f_sub(&c, &b, &a);
@@ -1154,8 +1156,8 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                     turnTo(&c, &d);
                 }
                 break;
-            case 0x79:  // face away from the target object
-            case 0x7B:  // face the target object
+            case OBB_VFACE:  // face away from the target object
+            case OBB_VAWAY:  // face the target object
                 if ((!tested || cond) && target != NULL) {
                     CollisionGrid* grid = &gCollisionManager->table;
                     grid->getPosition(this, &a);
@@ -1165,7 +1167,7 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                     Vec3f centre;
                     grid->getSphere(target, &centre, &f);
                     if (!Vec3f_isZero(&centre)) {
-                        if (op == 0x79) {
+                        if (op == OBB_VFACE) {
                             c.x = -centre.x;
                             c.y = -centre.y;
                             c.z = -centre.z;
@@ -1178,26 +1180,26 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                             k = -k;
                         }
                         if (k > 0.9f) {
-                            if (op == 0x79) {
+                            if (op == OBB_VFACE) {
                                 Vec3f_sub(&c, &a, &b);
                             } else {
                                 Vec3f_sub(&c, &b, &a);
                             }
                             vec3_normalize(&c, &c);
                         }
-                    } else if (op == 0x79) {
+                    } else if (op == OBB_VFACE) {
                         Vec3f_sub(&c, &a, &b);
                     } else {
                         Vec3f_sub(&c, &b, &a);
                     }
-                    if (op == 0x79 && Vec3f_isZero(&c)) {
+                    if (op == OBB_VFACE && Vec3f_isZero(&c)) {
                         c.x = 1.0f;
                     }
                     faceAlong(&c, &d);
                     turnTo(&c, &d);
                 }
                 break;
-            case 0x88: {  // turn by the argument in degrees about the up vector
+            case OBB_ROTATE: {  // turn by the argument in degrees about the up vector
                 u8 deg = readArg(&code, NULL);
                 if (!tested || cond) {
                     getOrientation(&a, &b);
@@ -1206,29 +1208,29 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                 }
                 break;
             }
-            case 0x7C:  // reverse the current action
+            case OBB_REVERSE:  // reverse the current action
                 if (!tested || cond) {
                     actions[action]->reverse();
                 }
                 break;
 
             // The house in the slot.
-            case 0x80:
+            case OBB_STUNT:
                 if ((!tested || cond) && slot != NULL) {
                     slot->stunt();
                 }
                 break;
-            case 0x81:
+            case OBB_BIGSTUNT:
                 if ((!tested || cond) && slot != NULL) {
                     slot->bigStunt();
                 }
                 break;
-            case 0x7D:
+            case OBB_DAMAGE:
                 if ((!tested || cond) && slot != NULL) {
                     slot->damage();
                 }
                 break;
-            case 0x7F:
+            case OBB_PERFECT:
                 if (!tested || cond) {
                     f32 dist = 0.0f;
                     if (target != NULL) {
@@ -1239,7 +1241,7 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                     }
                 }
                 break;
-            case 0x7E:
+            case OBB_DELIVERY:
                 if ((!tested || cond) && slot != NULL) {
                     slot->deliver();
                 }
@@ -1249,21 +1251,21 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
             case 0x82:
                 readArg(&code, NULL);
                 break;
-            case 0x83:  // variable = the player can throw
+            case OBB_GETPBOK:  // variable = the player can throw
                 readArg(&code, &index);
                 if (!tested || cond) {
                     vars[index] = gPlayer->canThrow();
                 }
                 break;
-            case 0x84:  // variable = the distance to the player (120 beyond 127)
-            case 0x85:  // variable = the player's sideways distance
+            case OBB_GETPBDIST:  // variable = the distance to the player (120 beyond 127)
+            case OBB_GETPBSIDE:  // variable = the player's sideways distance
                 readArg(&code, &index);
                 if (!tested || cond) {
                     a = pos;
                     b = gPlayer->pos;
                     Vec3f_sub(&a, &a, &b);
                     f32 dist;
-                    if (op == 0x84) {
+                    if (op == OBB_GETPBDIST) {
                         dist = sqrtf(Vec3f_dot(&a, &a));
                     } else {
                         getOrientation(&c, &d);
@@ -1279,7 +1281,7 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                     vars[index] = (u8)(u32)dist;
                 }
                 break;
-            case 0x99:  // variable = the player's height above it
+            case OBB_GRAP:  // variable = the player's height above it
                 readArg(&code, &index);
                 if (!tested || cond) {
                     a = pos;
@@ -1289,7 +1291,7 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                 break;
 
             // Timers.
-            case 0x62: {
+            case OBB_Time: {
                 u8 t = readArg(&code, NULL);
                 u8 v = readArg(&code, NULL);
                 if (t < timerCount && (!tested || cond)) {
@@ -1297,7 +1299,7 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                 }
                 break;
             }
-            case 0x63: {
+            case OBB_LoopTime: {
                 u8 t = readArg(&code, NULL);
                 u8 v = readArg(&code, NULL);
                 if (!tested || cond) {
@@ -1305,7 +1307,7 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                 }
                 break;
             }
-            case 0x64: {
+            case OBB_LoopCount: {
                 u8 t = readArg(&code, NULL);
                 u8 v = readArg(&code, NULL);
                 if (!tested || cond) {
@@ -1314,31 +1316,31 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                 break;
             }
 
-            case 0x86:
+            case OBB_PASSTHRU:
                 if (!tested || cond) {
                     setPassThrough();
                 }
                 break;
-            case 0x87:
+            case OBB_PASSTHRUOFF:
                 if (!tested || cond) {
                     clearPassThrough();
                 }
                 break;
-            case 0x46: {  // the sphere a variant needs (unk10C)
+            case OBB_R: {  // the sphere a variant needs (unk10C)
                 u8 s = *code++;
                 if ((!tested || cond) && s < numSpheres) {
                     variantRegion = s;
                 }
                 break;
             }
-            case 0x45: {  // the path of the strict-path action (unk10D)
+            case OBB_P: {  // the path of the strict-path action (unk10D)
                 u8 p = *code++;
                 if (!tested || cond) {
                     u32 i = 0;
-                    while (i < actionCount && actions[i]->kind != 0x2E) {
+                    while (i < actionCount && actions[i]->kind != OBB_MS_StrictPath) {
                         i++;
                     }
-                    if (actions[i]->kind == 0x2E) {
+                    if (actions[i]->kind == OBB_MS_StrictPath) {
                         ((StrictPathMotion*)actions[i])->path = &items[p];
                     }
                     if (p < numItems) {
@@ -1347,95 +1349,95 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                 }
                 break;
             }
-            case 0x89:
+            case OBB_BONUS:
                 if (!tested || cond) {
                     gLevelTable->addKindBonus();
                 }
                 break;
 
-            // Messages 0x5A + n.
-            case 0x8A:  // to a group, from this object
-            case 0x8D: {  // to a group
+            // Messages EV_Send0 + n.
+            case OBB_SEND:  // to a group, from this object
+            case OBB_SENDCHILD: {  // to a group
                 s8 g = readArg(&code, NULL);
                 s8 n = readArg(&code, NULL);
                 if (!tested || cond) {
-                    DispatchMessage msg((DispatchEntity*)NULL, this, n + 0x5A);
-                    groups[g].sendMessage(msg, op == 0x8A ? this : NULL);
+                    DispatchMessage msg((DispatchEntity*)NULL, this, n + OBB_EV_Send0);
+                    groups[g].sendMessage(msg, op == OBB_SEND ? this : NULL);
                 }
                 break;
             }
-            case 0x8E: {  // to the parent
+            case OBB_SENDPARENT: {  // to the parent
                 s8 n = readArg(&code, NULL);
                 if ((!tested || cond) && parent != NULL && parent->isInstanced()) {
-                    DispatchMessage msg((DispatchEntity*)NULL, this, n + 0x5A);
+                    DispatchMessage msg((DispatchEntity*)NULL, this, n + OBB_EV_Send0);
                     parent->onMessage(msg);
                 }
                 break;
             }
-            case 0x8C: {  // to the target
+            case OBB_SENDTARGET: {  // to the target
                 s8 n = readArg(&code, NULL);
                 if ((!tested || cond) && target != NULL && target->isInstanced()) {
-                    DispatchMessage msg((DispatchEntity*)NULL, this, n + 0x5A);
+                    DispatchMessage msg((DispatchEntity*)NULL, this, n + OBB_EV_Send0);
                     target->onMessage(msg);
                 }
                 break;
             }
-            case 0x8B: {  // to the next instance of its description (or the first)
+            case OBB_SENDNEXT: {  // to the next instance of its description (or the first)
                 s8 n = readArg(&code, NULL);
                 if (!tested || cond) {
                     GameObject* to = next;
                     if (to == NULL) {
                         to = desc->head;
                     }
-                    DispatchMessage msg((DispatchEntity*)NULL, this, n + 0x5A);
+                    DispatchMessage msg((DispatchEntity*)NULL, this, n + OBB_EV_Send0);
                     to->onMessage(msg);
                 }
                 break;
             }
 
-            case 0x8F:  // stop
+            case OBB_STOP:  // stop
                 if (!tested || cond) {
                     Vec3f_zero(&dir);
                     speed = 0.0f;
                 }
                 break;
-            case 0x9F:
+            case S_QUIET:
                 if (!tested || cond) {
                     stopSound();
                 }
                 break;
-            case 0xA0:
+            case S_QUIET_LOOPS:
                 if (!tested || cond) {
                     stopLoops();
                 }
                 break;
-            case 0x93:
+            case OBB_PUBERTY:
                 if (!tested || cond) {
                     parent = NULL;
                 }
                 break;
-            case 0x91: {
+            case OBB_TRANS: {
                 s32 delay = readArg(&code, NULL);
                 if (!tested || cond) {
                     setAnimDelay(delay);
                 }
                 break;
             }
-            case 0x94: {  // the near distance (variable 0x2D)
+            case OBB_NEAR: {  // the near distance (VAR_NEAR)
                 s32 dist = readArg(&code, NULL);
-                if ((!tested || cond) && hasVar(0x2D)) {
+                if ((!tested || cond) && hasVar(OBB_VAR_NEAR)) {
                     nearDistSq = dist * dist;
                 }
                 break;
             }
-            case 0x95: {
+            case OBB_HEADLINE: {
                 s32 h = readArg(&code, NULL);
                 if (!tested || cond) {
                     gHeadlineDb->queueSpecial(h);
                 }
                 break;
             }
-            case 0x96: {  // add seconds to the clock, shown as a trick score
+            case OBB_ADDTIME: {  // add seconds to the clock, shown as a trick score
                 s8 secs = readArg(&code, NULL);
                 if ((!tested || cond) && !gLevelTable->isGoalMet() && secs != 0) {
                     sAddTimeText[0] = '\0';
@@ -1447,21 +1449,21 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                 }
                 break;
             }
-            case 0x97: {
+            case OBB_ADDHEALTH: {
                 s8 n = readArg(&code, NULL);
                 if (!tested || cond) {
                     gGameSubContext->addHealth(n);
                 }
                 break;
             }
-            case 0x98: {
+            case OBB_ADDLIVES: {
                 s8 n = readArg(&code, NULL);
                 if (!tested || cond) {
                     gGameSubContext->addLives(n);
                 }
                 break;
             }
-            case 0x9A: {  // freeze for seconds at a rate
+            case OBB_FREEZE: {  // freeze for seconds at a rate
                 s32 ms = readArg(&code, NULL) * 1000;
                 f32 rate = readArg(&code, NULL);
                 if (rate != 0.0f) {
@@ -1472,12 +1474,12 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                 }
                 break;
             }
-            case 0x9B:
+            case OBB_UNFREEZE:
                 if (!tested || cond) {
                     unfreeze();
                 }
                 break;
-            case 0x9C: {  // freeze the target; a player target that is not fast takes damage
+            case OBB_FREEZETARGET: {  // freeze the target; a player target that is not fast takes damage
                 s32 ms = readArg(&code, NULL) * 1000;
                 f32 rate = readArg(&code, NULL);
                 if (rate != 0.0f) {
@@ -1496,12 +1498,12 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                 }
                 break;
             }
-            case 0x9D:
+            case OBB_UNFREEZETARGET:
                 if ((!tested || cond) && target != NULL) {
                     target->unfreeze();
                 }
                 break;
-            case 0x9E: {  // a player action bit
+            case OBB_TUTORIAL: {  // a player action bit
                 s32 n = readArg(&code, NULL);
                 if (!tested || cond) {
                     switch (n) {
@@ -1521,7 +1523,7 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                 }
                 break;
             }
-            case 0xE6:  // its sound, unless the player is idle
+            case S_SKID:  // its sound, unless the player is idle
                 if (!tested || cond) {
                     s32 idle = FALSE;
                     if (gPlayer->unk1A4 == 0) {
@@ -1532,8 +1534,8 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                     }
                 }
                 break;
-            default:  // 0xA1..0x106: play the sound of that id
-                if ((!tested || cond) && (u32)(op - 0xA1) < 0x66) {
+            default:  // S_Hit1..0x106: play the sound of that id
+                if ((!tested || cond) && (u32)(op - S_Hit1) < 0x66) {
                     playSound(op);
                 }
                 break;
@@ -1559,22 +1561,22 @@ static inline s32 hasHandler(ScriptedObject* obj, s32 key) {
     return FALSE;
 }
 
-// Enters state `state`: stops the sounds, sends 0x4B (leave) and 0x4A (enter) around it,
-// starts the state's animation (looping unless the state handles 0x34, the animation's end)
-// with the movement speed it is meant for, and starts the state's action.
+// Enters state `state`: stops the sounds, sends EV_ExitBehavior and EV_InitBehavior around it,
+// starts the state's animation (looping unless the state handles EV_AnimOver, the animation's
+// end) with the movement speed it is meant for, and starts the state's action.
 #ifdef NON_MATCHING
 void ScriptedObject::enterBehavior(u8 state) {  // differs: the u8 state's register and the velocity copy
     if (state < script->behaviorCount) {
         stopLoops();
-        handleEvent(0x4B);
+        handleEvent(OBB_EV_ExitBehavior);
         u8 prev = this->state;
         this->state = state;
         prevState = prev;
         s32 key = script->getBehaviorToken(state);
-        if (obj->isAnimated() != 0 && key != 0x27) {
+        if (obj->isAnimated() != 0 && key != OBB_AS_NONE) {
             anim = ((AnimWorldObject*)obj)->data->indexOf(key);
             if (anim != 0xFF) {
-                if (hasHandler(this, 0x34)) {
+                if (hasHandler(this, OBB_EV_AnimOver)) {
                     obj->obj->playAnim(anim, FALSE);
                 } else {
                     obj->obj->playAnim(anim, TRUE);
@@ -1594,7 +1596,7 @@ void ScriptedObject::enterBehavior(u8 state) {  // differs: the u8 state's regis
         actions[a]->begin();
         action = a;
         gCollisionManager->table.updateObject(this, 0);
-        handleEvent(0x4A);
+        handleEvent(OBB_EV_InitBehavior);
     }
 }
 #else
@@ -1811,12 +1813,12 @@ Vec3f* ScriptedObject::randomRegionPoint(u32 i) {
     return &sScriptPoint;
 }
 
-// Pushes the object by `amount` along its velocity (0x48: up; 0x49: its direction; 0x4A:
+// Pushes the object by `amount` along its velocity (JUMP: up; TURBO: its direction; STRAFE:
 // sideways).
 #ifdef NON_MATCHING
 void ScriptedObject::perform(s32 kind, u8 amount) {  // differs: case layout and the vector temporaries
     switch (kind) {
-        case 0x48: {
+        case OBB_JUMP: {
             Vec3f v;
             f32 s;
             getMotion(&v, &s);
@@ -1824,7 +1826,7 @@ void ScriptedObject::perform(s32 kind, u8 amount) {  // differs: case layout and
             setMotion(&v, s);
             break;
         }
-        case 0x49: {
+        case OBB_TURBO: {
             Vec3f v;
             Vec3f dir;
             Vec3f up;
@@ -1841,7 +1843,7 @@ void ScriptedObject::perform(s32 kind, u8 amount) {  // differs: case layout and
             setMotion(&v, sqrtf(v.x * v.x + v.y * v.y + v.z * v.z));
             break;
         }
-        case 0x4A: {
+        case OBB_STRAFE: {
             Vec3f v;
             Vec3f dir;
             Vec3f up;
@@ -1870,7 +1872,7 @@ INCLUDE_ASM("src/seg2/scripted_object", perform__14ScriptedObjectlUc);
 
 // Launches an object of the description `name` from part `part` of this one's model, at
 // `offset` (along, sideways, up) in this one's frame, with this one's orientation and
-// velocity; it remembers this one as its parent (unk8C) and gets message 0x51.
+// velocity; it remembers this one as its parent (unk8C) and gets EV_Created.
 #ifdef NON_MATCHING
 void ScriptedObject::shoot(Vec3f* offset, Vec3f* part, const char* name) {  // differs: stack layout of the vector temporaries and the order of the sums
     char key[8];
@@ -1934,7 +1936,7 @@ void ScriptedObject::shoot(Vec3f* offset, Vec3f* part, const char* name) {  // d
         o->unfreeze();
     }
     o->setMotion(&v, s);
-    o->handleEvent(0x51);
+    o->handleEvent(OBB_EV_Created);
 }
 #else
 INCLUDE_ASM("src/seg2/scripted_object", shoot__14ScriptedObjectP5Vec3fT1PCc);
@@ -2122,7 +2124,7 @@ INCLUDE_ASM("src/seg2/scripted_object", scaleParts__14ScriptedObjectf);
 #endif
 
 // Hit (once): shows the description's points with FXfont when the object is a child
-// (flag 0x20), half more for kind 0x2E, and scores them (vfunc55 of the base).
+// (flag 0x20), half more for kind EV_Slam, and scores them (vfunc55 of the base).
 void ScriptedObject::addScore(s32 kind) {
     if ((flags >> 4) & 1) {
         unfreeze();
@@ -2133,7 +2135,7 @@ void ScriptedObject::addScore(s32 kind) {
         if (points > 0) {
             char font[8];
             char text[0x18];
-            if (kind == 0x2E) {
+            if (kind == OBB_EV_Slam) {
                 points += points >> 1;
             }
             Name8_Copy(font, "FXfont");
@@ -2438,14 +2440,14 @@ char* ScriptedObject::readString(char** pc) {
     return str;
 }
 
-// Reads a number argument of a script command: 0x3F a variable (its index into `index`),
-// 0x40 and 0x42..0x46 a signed byte.
+// Reads a number argument of a script command: V a variable (its index into `index`),
+// I and T F G P R a signed byte.
 #ifdef NON_MATCHING
 s32 ScriptedObject::readArg(u8** pc, u8* index) {  // differs: the switch's layout
     s32 value;
     u8* p = *pc;
     switch (*p++) {
-        case 0x3F: {
+        case OBB_V: {
             u8 i = *p++;
             if (i >= varCount) {
                 i = varCount - 1;
@@ -2456,12 +2458,12 @@ s32 ScriptedObject::readArg(u8** pc, u8* index) {  // differs: the switch's layo
             }
             break;
         }
-        case 0x40:
-        case 0x42:
-        case 0x43:
-        case 0x44:
-        case 0x45:
-        case 0x46:
+        case OBB_I:
+        case OBB_T:
+        case OBB_F:
+        case OBB_G:
+        case OBB_P:
+        case OBB_R:
             value = *(s8*)p++;
             break;
     }
@@ -2492,10 +2494,10 @@ void ScriptedObject::runCommands(CompiledScript* cmd) {
     }
 }
 
-// The variable for message 0x35, else the description's unk70.
+// VAR_MASS, else the description's unk70.
 s32 ScriptedObject::getMass() {
-    if (script != NULL && script->findVariable(0x35) != 0) {
-        return vars[script->findVariableIndex(0x35)];
+    if (script != NULL && script->findVariable(OBB_VAR_MASS) != 0) {
+        return vars[script->findVariableIndex(OBB_VAR_MASS)];
     }
     return desc->unk70;
 }
@@ -2547,28 +2549,28 @@ void ScriptedObject::onMessage(DispatchMessage msg) {
     }
 }
 
-// Stops (flag 4 off) and sends 0x31.
+// Stops (flag 4 off) and sends EV_NotActive.
 void ScriptedObject::deactivate() {
     flags &= ~4;
     stopLoops();
-    handleEvent(0x31);
+    handleEvent(OBB_EV_NotActive);
 }
 
 void ScriptedObject::sleep() {
     deactivate();
 }
 
-// Starts (flag 4) and sends 0x30.
+// Starts (flag 4) and sends EV_Active.
 void ScriptedObject::activate() {
     flags |= 4;
-    handleEvent(0x30);
+    handleEvent(OBB_EV_Active);
 }
 
 void ScriptedObject::wake() {
     activate();
 }
 
-// The groups the script's 0x33 handlers name.
+// The groups the script's EV_Near handlers name.
 void ScriptedObject::findNearGroups() {
     u32 i = 0;
     if (script != NULL) {
@@ -2576,7 +2578,7 @@ void ScriptedObject::findNearGroups() {
         groupMask = 0;
         for (; i < n; i++) {
             CompiledScript* cmd = script->getTriggerScript(i);
-            if (cmd->event == 0x33) {
+            if (cmd->event == OBB_EV_Near) {
                 groupMask |= 1 << cmd->group;
             }
         }
@@ -2603,8 +2605,8 @@ void ScriptedObject::makeMotionStates(u32 count, u8* ids) {
 
 void ScriptedObject::init() {
     findNearGroups();
-    if (hasVar(0x2D) != 0) {
-        s8 d = getVar(0x2D);
+    if (hasVar(OBB_VAR_NEAR) != 0) {
+        s8 d = getVar(OBB_VAR_NEAR);
         nearDistSq = d * d;
     }
 }

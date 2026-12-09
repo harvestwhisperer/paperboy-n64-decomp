@@ -9,10 +9,10 @@
 #include "src/main/operator_new.h"
 #include "src/main/game_main.h"
 #include "src/seg3/movie_set.h"
+#include "ids/tokens/cdb.h"
 
-// Loads a movie set from `path` (`.cdb`; text when not `binary`): the worlds' names (token
-// 0x28) and the movies (token 0x27); then makes and loads the worlds and finds the movies'
-// models in them.
+// Loads a movie set from `path` (`.cdb`; text when not `binary`): the worlds' names (Worlds)
+// and the movies (Movie); then makes and loads the worlds and finds the movies' models in them.
 #ifdef NON_MATCHING
 // differs: matches; the text parser's local vtable copy and implicit destructor need their atlas names (_vt.12Unk_8012CA50, _._12Unk_8012CA50)
 void GolMovieSet::load(N64Platform* platform, GolRenderDevice* device, const char* path, s32 binary) {
@@ -40,10 +40,10 @@ void GolMovieSet::load(N64Platform* platform, GolRenderDevice* device, const cha
     p->selectDriver(path);
     while ((token = p->nextToken()) != 0) {
         switch (token) {
-            case 0x28:
+            case CDB_Worlds:
                 readWorldNames(p);
                 break;
-            case 0x27:
+            case CDB_Movie:
                 readMovies(p);
                 break;
             default:
@@ -99,7 +99,7 @@ void GolMovieSet::clear() {
     movies = NULL;
 }
 
-// Reads the movies: `[ 0x27 name movie ... ]`, each named in the set's name table.
+// Reads the movies: `[ Movie name movie ... ]`, each named in the set's name table.
 #ifdef NON_MATCHING
 // differs: the loop is rotated here and its counter is set up earlier; its "" literal is load's (asm)
 void GolMovieSet::readMovies(GolFileParser* p) {
@@ -116,13 +116,13 @@ void GolMovieSet::readMovies(GolFileParser* p) {
         __assert("", 0, 0, 0);
     }
     for (; i < movieCount; i++) {
-        p->expectToken(0x27);
+        p->expectToken(CDB_Movie);
         p->nextToken();
         strncpy(name, (char*)p->stringValue, 8);
         addName(name, &movies[i]);
         movies[i].read(this, p);
     }
-    p->expectToken(6);
+    p->expectToken(TOKEN_CLOSE_BRACE);
 }
 #else
 INCLUDE_ASM("src/seg3/movie_set", readMovies__11GolMovieSetP13GolFileParser);
@@ -245,7 +245,7 @@ void GolMovieSet::readWorldNames(GolFileParser* p) {
         n = (char*)(i * sizeof(*worldNames) + (u32)worldNames);
         n[8] = '\0';
     }
-    p->expectToken(6);
+    p->expectToken(TOKEN_CLOSE_BRACE);
 }
 #else
 INCLUDE_ASM("src/seg3/movie_set", readWorldNames__11GolMovieSetP13GolFileParser);

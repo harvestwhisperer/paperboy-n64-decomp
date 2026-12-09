@@ -3,9 +3,10 @@
 #include "types/gol_movie_set.h"
 #include "types/gol_file_parser.h"
 #include "types/surface/color.h"
+#include "ids/tokens/cdb.h"
 
-// Reads the event: `0x3A name { 0x2B start 0x2C duration 0x38 r g b 0x39 x y z 0x3C on off }`
-// (the flicker times in frames of 1/30 s).
+// Reads the event: `Light name { Start start Duration duration Color r g b Direction x y z
+// Flicker on off }` (the flicker times in frames of 1/30 s).
 void MovieLightEvent::read(GolFileParser* p) {
     Vec3f dir;
     ColorRGBA c;
@@ -18,33 +19,33 @@ void MovieLightEvent::read(GolFileParser* p) {
     offTime = 0;
     countdown = 0;
     flags = 0;
-    p->expectToken(0x3A);
+    p->expectToken(CDB_Light);
     frameMs = 33.333328f;
     p->nextToken();
     strncpy(name, (char*)p->stringValue, 8);
-    p->expectToken(5);
-    while ((token = p->nextToken()) != 6) {
+    p->expectToken(TOKEN_OPEN_BRACE);
+    while ((token = p->nextToken()) != TOKEN_CLOSE_BRACE) {
         switch (token) {
-            case 0x2B:
+            case CDB_Start:
                 start = p->readInt();
                 break;
-            case 0x2C:
+            case CDB_Duration:
                 duration = p->readInt();
                 break;
-            case 0x38:
+            case CDB_Color:
                 c.r = p->readInt();
                 c.g = p->readInt();
                 c.b = p->readInt();
                 c.a = 0xFF;
                 light.color.set(*(PackedColor*)&c);
                 break;
-            case 0x39:
+            case CDB_Direction:
                 dir.x = p->readFloat();
                 dir.y = p->readFloat();
                 dir.z = p->readFloat();
                 light.setDirection(&dir);
                 break;
-            case 0x3C:
+            case CDB_Flicker:
                 onTime = (s32)(p->readInt() * frameMs);
                 offTime = (s32)(p->readInt() * frameMs);
                 flags |= 1;

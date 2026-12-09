@@ -20,72 +20,73 @@
 #include "types/animation_motion.h"
 #include "types/homing_motion.h"
 #include "src/seg2/motion_state_factory.h"
+#include "ids/tokens/obb.h"
 
 MotionStateFactory* gMotionStateFactory = NULL;
 
-// Makes the behaviour of `kind` for `obj` (NULL for an unknown kind).
+// Makes the behaviour of `kind` (an MS_ keyword) for `obj` (NULL for an unknown kind).
 MotionState* MotionStateFactory::create(s32 kind, ScriptedObject* obj) {
     MotionState* b;
 
     switch (kind) {
-        case 0x2C:
+        case OBB_MS_Aiming:
             b = new AimingMotion;
             break;
-        case 0x28:
+        case OBB_MS_Animation:
             b = new AnimationMotion;
             break;
-        case 0x29:
+        case OBB_MS_Attached:
             b = new AttachedMotion;
             break;
-        case 0x32:
+        case OBB_MS_Chase:
             b = new ChaseMotion;
             break;
-        case 0x33:
+        case OBB_MS_ChaseDumb:
             b = new ChaseDumbMotion;
             break;
-        case 0x34:
+        case OBB_MS_Homing:
             b = new HomingMotion;
             break;
-        case 0x3A:
+        case OBB_MS_Driving:
             b = new DrivingMotion;
             break;
-        case 0x39:
+        case OBB_MS_Falling:
             b = new FallingMotion;
             break;
-        case 0x31:
+        case OBB_MS_Flee:
             b = new FleeMotion;
             break;
-        case 0x38:
+        case OBB_MS_Flying:
             b = new FlyingMotion;
             break;
-        case 0x3C:
+        case OBB_MS_Forward:
             b = new ForwardMotion;
             break;
-        case 0x36:
+        case OBB_MS_Goto:
             b = new GotoMotion;
             break;
-        case 0x2E:
+        case OBB_MS_StrictPath:
             b = new StrictPathMotion;
             break;
-        case 0x37:
+        case OBB_MS_ReturnHome:
             b = new ReturnHomeMotion;
             break;
-        case 0x3B:
+        case OBB_MS_Rising:
             b = new RisingMotion;
             break;
-        case 0x2B:
+        case OBB_MS_Rotating:
             b = new RotatingMotion;
             break;
-        case 0x35:
+        case OBB_MS_Slide:
             b = new SlideMotion;
             break;
-        case 0x44:
+        case OBB_MS_Smashing:
             b = new SmashingMotion;
             break;
-        case 0x2A:
+        case OBB_MS_Stationary:
             b = new StationaryMotion;
             break;
-        case 0x30:
+        case OBB_MS_Wander:
             b = new WanderMotion;
             break;
         case 0x27:

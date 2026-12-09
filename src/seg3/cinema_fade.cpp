@@ -4,27 +4,28 @@
 #include "types/screen_fade.h"
 #include "types/gol_file_parser.h"
 #include "types/render/gol_render_device.h"
+#include "ids/tokens/ceb.h"
 
-// Parses the element's block: duration (0x61), direction (0x62), material name (0x65), colour
-// (0x66) and the common tokens; then looks the material up.
+// Parses the element's block: Duration, Direction (In/Out), Material name, Color and the common
+// tokens; then looks the material up.
 void CinemaFade::parseFade(GolFileParser* parser, CinemaScene* player, ScreenFadePool* pool, GolRenderDevice* dev) {
     char name[8];
     u32 token;
 
     this->pool = pool;
     name[0] = '\0';
-    parser->expectToken(5);
-    while ((token = parser->nextToken()) != 6) {
+    parser->expectToken(TOKEN_OPEN_BRACE);
+    while ((token = parser->nextToken()) != TOKEN_CLOSE_BRACE) {
         switch (token) {
-            case 0x61:
+            case CEB_Duration:
                 duration = parser->readInt();
                 break;
-            case 0x62:
+            case CEB_Direction:
                 switch (parser->nextToken()) {
-                    case 0x63:
+                    case CEB_In:
                         flags |= 1;
                         break;
-                    case 0x64:
+                    case CEB_Out:
                         flags |= 2;
                         break;
                     default:
@@ -32,11 +33,11 @@ void CinemaFade::parseFade(GolFileParser* parser, CinemaScene* player, ScreenFad
                         break;
                 }
                 break;
-            case 0x65:
+            case CEB_Material:
                 parser->nextToken();
                 strncpy(name, (char*)parser->stringValue, 8);
                 break;
-            case 0x66:
+            case CEB_Color:
                 color.r = parser->readInt();
                 color.g = parser->readInt();
                 color.b = parser->readInt();

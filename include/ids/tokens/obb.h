@@ -560,6 +560,7 @@ enum ObbToken {
     OBB_AS_DNIN = 0xCA, // AS
     OBB_AS_UPOUT = 0xCB, // AS
     OBB_AS_UPIN = 0xCC, // AS
+    OBB_MS_ReturnHome = 0x37, // MS
 };
 
 #endif

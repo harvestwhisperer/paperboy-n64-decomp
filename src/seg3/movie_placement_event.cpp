@@ -1,35 +1,37 @@
 #include "common.h"
 #include "types/movie_placement_event.h"
 #include "types/gol_file_parser.h"
+#include "ids/tokens/cdb.h"
 
 #ifndef NON_MATCHING
 INCLUDE_RODATA("src/seg3/movie_placement_event", _vt.19MoviePlacementEvent);
 #endif
 
-// Reads the event: `0x37 name { 0x2B start 0x2C duration 0x33 x y z 0x34 ax ay az bx by bz }`.
+// Reads the event: `Placement name { Start start Duration duration Position x y z Orientation
+// ax ay az bx by bz }`.
 void MoviePlacementEvent::read(GolFileParser* p) {
     u32 duration;
     u32 token;
 
-    p->expectToken(0x37);
+    p->expectToken(CDB_Placement);
     duration = 0;
     p->nextToken();
     strncpy(name, (char*)p->stringValue, 8);
-    p->expectToken(5);
-    while ((token = p->nextToken()) != 6) {
+    p->expectToken(TOKEN_OPEN_BRACE);
+    while ((token = p->nextToken()) != TOKEN_CLOSE_BRACE) {
         switch (token) {
-            case 0x2B:
+            case CDB_Start:
                 start = p->readInt();
                 break;
-            case 0x2C:
+            case CDB_Duration:
                 duration = p->readInt();
                 break;
-            case 0x33:
+            case CDB_Position:
                 pos.x = p->readFloat();
                 pos.y = p->readFloat();
                 pos.z = p->readFloat();
                 break;
-            case 0x34:
+            case CDB_Orientation:
                 vecA.x = p->readFloat();
                 vecA.y = p->readFloat();
                 vecA.z = p->readFloat();

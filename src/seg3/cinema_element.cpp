@@ -7,12 +7,13 @@
 #include "types/cinema_scene.h"
 #include "src/main/game_main.h"
 #include "src/seg3/cinema_element.h"
+#include "ids/tokens/ceb.h"
 
 // ": unable to find jointed model": seg3 starts with it, and its loader (game_state) names it.
 INCLUDE_RODATA("src/seg3/cinema_element", D_80129690);
 
-// Parses one of the element's common tokens: the jointed model (0x5D), model (0x5E) or bsp
-// model (0x5F) it is attached to, by name.
+// Parses one of the element's common tokens: the jointed model (AttachJointed), model
+// (AttachModel) or bsp model (AttachBsp) it is attached to, by name.
 void CinemaElement::parseModel(GolFileParser* parser, CinemaScene* player, u32 token) {
     char name[8];
     char msg[0x40];
@@ -20,7 +21,7 @@ void CinemaElement::parseModel(GolFileParser* parser, CinemaScene* player, u32 t
     parser->nextToken();
     strncpy(name, (char*)parser->stringValue, 8);
     switch (token) {
-        case 0x5D:
+        case CEB_AttachJointed:
             entity = unk4 = jointed = (GolModelEntity*)player->findJointedModel(name);
             if (jointed == NULL) {
                 strncpy(msg, name, 8);
@@ -29,7 +30,7 @@ void CinemaElement::parseModel(GolFileParser* parser, CinemaScene* player, u32 t
                 __assert("", 0, 0, 0);
             }
             break;
-        case 0x5E:
+        case CEB_AttachModel:
             entity = unk4 = (GolWorldEntity*)player->findModel(name);
             if (unk4 == NULL) {
                 strncpy(msg, name, 8);
@@ -38,7 +39,7 @@ void CinemaElement::parseModel(GolFileParser* parser, CinemaScene* player, u32 t
                 __assert("", 0, 0, 0);
             }
             break;
-        case 0x5F:
+        case CEB_AttachBsp:
             entity = unk4 = (GolWorldEntity*)player->findBspModel(name);
             if (unk4 == NULL) {
                 strncpy(msg, name, 8);
