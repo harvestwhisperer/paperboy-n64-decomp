@@ -10348,3 +10348,5 @@ date,old,new,reason
 2026-12-09,drawLevelResults__14UiRoundResults,drawLevelResults__14UiRoundResultsl,takes the level kind in a1 (pass 8 U)
 2026-12-09,resetBar,resetBar__8RoundHudPCc,a RoundHud method; this unused in a0 (pass 8 U)
 2026-12-09,placeAtPlayer,placeAtPlayer__9UiManagerP9UiElementP10GameObjectfff,a UiManager method; this unused in a0 (pass 8 U)
+2026-12-09,getAdvance__12TextRendererSc,getAdvance__12TextRendererc,takes a plain char: callers pass the byte as loaded (pass 8 M)
+2026-12-09,getGlyphImage__12TextRendererSc,getGlyphImage__12TextRendererc,takes a plain char: callers pass the byte as loaded (pass 8 M)

@@ -940,7 +940,7 @@ INCLUDE_ASM("src/seg2/text_renderer", getWidth__12TextRendererPCc);
 #endif
 
 // The image of character `ch` in the current font.
-void* TextRenderer::getGlyphImage(s8 ch) {
+void* TextRenderer::getGlyphImage(char ch) {
     if (font == 0) {
         return images0[getGlyphIndex(ch)];
     }
@@ -995,7 +995,7 @@ INCLUDE_RODATA("src/seg2/text_renderer", D_800BC324);
 
 #ifdef NON_MATCHING
 // The advance of character `ch`: its width in tenths of the scale.
-f32 TextRenderer::getAdvance(s8 ch) {  // differs: unverified draft; its 10.0 is the stub D_800BC324
+f32 TextRenderer::getAdvance(char ch) {  // differs: unverified draft; its 10.0 is the stub D_800BC324
     TextRenderer_Glyph* glyphs;
     f32 w = 0.0f;
 
@@ -1012,7 +1012,7 @@ f32 TextRenderer::getAdvance(s8 ch) {  // differs: unverified draft; its 10.0 is
     return w / 10.0f * scale;
 }
 #else
-INCLUDE_ASM("src/seg2/text_renderer", getAdvance__12TextRendererSc);
+INCLUDE_ASM("src/seg2/text_renderer", getAdvance__12TextRendererc);
 #endif
 
 #ifdef NON_MATCHING

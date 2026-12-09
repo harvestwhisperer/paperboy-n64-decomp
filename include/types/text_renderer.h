@@ -52,10 +52,10 @@ class TextRenderer {
     s32 countLines(const char* str);          // number of lines
     s32 getFont();
     f32 getWidth(const char* str);          // the width of a string
-    void* getGlyphImage(s8 ch);                  // the glyph's image
+    void* getGlyphImage(char ch);                   // the glyph's image
     void drawClipped(const char* str, void* dev, f32 x, f32 y, f32 lo, f32 hi);
     f32 getGlyphBearing(s8 ch);
-    f32 getAdvance(s8 ch);                    // the advance of a glyph
+    f32 getAdvance(char ch);                     // the advance of a glyph
     void draw(const char* str, void* dev, f32 x, f32 y, f32 extra);
     void drawAtObject(const char* str, GameObject* owner, Mat3f* rot);
     ~TextRenderer();

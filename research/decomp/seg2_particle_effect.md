@@ -5,7 +5,7 @@
   in `unk6C`), steps it (`update__14ParticleSysteml`) and moves it to the owner's position plus an offset
   (`steerTowards__14ParticleSystemlffP5Vec3f`); every record period while `enabled` it calls `emit__14ParticleEffectlP5Vec3fl(0, NULL, -1)`.
   `emitText__14ParticleEffectPCcl` lays out a string one character at a time along the owner's facing
-  (`strlen`, owner slot 30, `getAdvance__12TextRendererSc` on `gTextRenderer`) through `emit__14ParticleEffectlP5Vec3fl`.
+  (`strlen`, owner slot 30, `getAdvance__12TextRendererc` on `gTextRenderer`) through `emit__14ParticleEffectlP5Vec3fl`.
 - Data owned: two literals (1.0, 32.0) in the asm functions, the vtable.
 - Versions: identical.
 
@@ -22,6 +22,6 @@
 | `disable__14ParticleEffect`..`setWidth__14ParticleEffectf` | slots 8/7, float accessors (unused) |  | matching |  |
 
 ## Reported to the coordinator
-- `getAdvance__12TextRendererSc` and `getGlyphImage__12TextRendererSc`: both callers here pass the zero-extended byte without the sign extension a `signed char` parameter gets; the parameter looks like plain `char` (`c`; char is unsigned in this build), which would rename both (pass 8, not made).
+- `getAdvance__12TextRendererc` and `getGlyphImage__12TextRendererc`: both callers here pass the zero-extended byte without the sign extension a `signed char` parameter gets; the parameter looks like plain `char` (`c`; char is unsigned in this build), which would rename both (pass 8, not made).
 - The glyph image `getGlyphImage` returns is a struct whose word at 8 points to the material (written through a cast in `emit`).
 - See pass 3 S5's report (renames of constructors, destructors and vtables).

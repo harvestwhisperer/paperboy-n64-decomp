@@ -338,7 +338,7 @@ getWidth__12TextRendererPCc,src/seg2/text_renderer,3,unverified draft (0x154 vs 
 drawClipped__12TextRendererPCcPvffff,src/seg2/text_renderer,1,this and dev in swapped saved registers
 draw__12TextRendererPCcPvfff,src/seg2/text_renderer,3,unverified draft (0x11C vs 0x108)
 drawAtObject__12TextRendererPCcP10GameObjectP5Mat3f,src/seg2/text_renderer,2,register allocation and the loop's length copy (0xBC vs 0xC0)
-getAdvance__12TextRendererSc,src/seg2/text_renderer,2,branch layout of the three tables; its 10.0 is the stub D_800BC324
+getAdvance__12TextRendererc,src/seg2/text_renderer,2,branch layout of the three tables; its 10.0 is the stub D_800BC324
 begin__12WanderMotion,src/seg2/wander_motion,3,unverified draft (0x1E0 vs 0x1F0)
 findElements__8RoundHud,src/seg2/ui_manager,1,"matches; its names are the literals at the head of .rodata (a header inline's), which asm keeps there"
 _._17GameObjectManager,src/seg2/game_object_manager,1,"matches, but as the key function it makes the compiler emit the vtable and an out-of-line index() the ROM lacks"
@@ -501,7 +501,7 @@ __12TrickCounter,src/seg2/player,1,matches as a free function with the construct
 enter__11CinemaState,src/seg2/cinema_state,2,levelName's address kept in a saved register (the ROM recomputes it): one instruction more and the saved registers shift
 update__11CinemaStatel,src/seg2/cinema_state,2,one saved register fewer (the ROM keeps gGameSettings in s3 and a copy in s4): every register shifts
 setup__11TrailEffectlP10GameObjectP12EffectRecord,src/seg2/trail_effect,2,the record pointer is not copied for the material-set load; the 5.0f load is hoisted above the 1.0f one (pool order differs)
-emitText__14ParticleEffectPCcl,src/seg2/particle_effect,2,the character is sign-extended for getAdvance__12TextRendererSc (the ROM passes the loaded byte: the parameter looks like plain char); the loop test is laid out differently
+emitText__14ParticleEffectPCcl,src/seg2/particle_effect,2,the character is sign-extended for getAdvance__12TextRendererc (the ROM passes the loaded byte: the parameter looks like plain char); the loop test is laid out differently
 emit__14ParticleEffectlP5Vec3fl,src/seg2/particle_effect,2,the count loop compares with -1 after the decrement (the ROM tests a copy); the glyph's character is sign-extended (the ROM passes the low byte)
 update__11ModelEffectl,src/seg2/model_effect,3,draft: frame 8 bytes larger (one more saved float register) and the arrow branch laid out differently
 update__15AnimationMotionl,src/seg2/animation_motion,2,one saved register fewer (the ROM uses $fp) and two instructions short: register allocation and scheduling differ

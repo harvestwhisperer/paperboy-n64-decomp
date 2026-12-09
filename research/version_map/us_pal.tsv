@@ -4764,10 +4764,10 @@ seg2	80114BB0	drawFormatted__12TextRendererPCcPvfffl	80114DB0	drawFormatted__12T
 seg2	80115248	countLines__12TextRendererPCc	80115448	countLines__12TextRendererPCc	same	1.000	28	28	asm/us/nonmatchings/src/seg2/text_renderer/countLines__12Unk_801158A8PCc.s
 seg2	801152B8	getFont__12TextRenderer	801154B8	getFont__12TextRenderer	same	1.000	3	3	asm/us/nonmatchings/src/seg2/text_renderer/getFont__12Unk_801158A8.s
 seg2	801152C4	getWidth__12TextRendererPCc	801154C4	getWidth__12TextRendererPCc	same	1.000	76	76	asm/us/nonmatchings/src/seg2/text_renderer/getWidth__12Unk_801158A8PCc.s
-seg2	801153F4	getGlyphImage__12TextRendererSc	801155F4	getGlyphImage__12TextRendererSc	same	1.000	42	42	asm/us/nonmatchings/src/seg2/text_renderer/getGlyphImage__12Unk_801158A8Sc.s
+seg2	801153F4	getGlyphImage__12TextRendererc	801155F4	getGlyphImage__12TextRendererc	same	1.000	42	42	asm/us/nonmatchings/src/seg2/text_renderer/getGlyphImage__12Unk_801158A8Sc.s
 seg2	8011549C	drawClipped__12TextRendererPCcPvffff	8011569C	drawClipped__12TextRendererPCcPvffff	same	1.000	67	67	asm/us/nonmatchings/src/seg2/text_renderer/drawClipped__12Unk_801158A8PCcPvffff.s
 seg2	801155A8	getGlyphBearing__12TextRendererSc	801157A8	getGlyphBearing__12TextRendererSc	same	1.000	33	33	asm/us/nonmatchings/src/seg2/text_renderer/getGlyphBearing__12Unk_801158A8Sc.s
-seg2	8011562C	getAdvance__12TextRendererSc	8011582C	getAdvance__12TextRendererSc	same	1.000	34	34	asm/us/nonmatchings/src/seg2/text_renderer/getAdvance__12Unk_801158A8Sc.s
+seg2	8011562C	getAdvance__12TextRendererc	8011582C	getAdvance__12TextRendererc	same	1.000	34	34	asm/us/nonmatchings/src/seg2/text_renderer/getAdvance__12Unk_801158A8Sc.s
 seg2	801156B4	draw__12TextRendererPCcPvfff	801158B4	draw__12TextRendererPCcPvfff	same	1.000	66	66	asm/us/nonmatchings/src/seg2/text_renderer/draw__12Unk_801158A8PCcPvfff.s
 seg2	801157BC	drawAtObject__12TextRendererPCcP10GameObjectP5Mat3f	801159BC	drawAtObject__12TextRendererPCcP10GameObjectP5Mat3f	same	1.000	48	48	asm/us/nonmatchings/src/seg2/text_renderer/drawAtObject__12Unk_801158A8PCcPvl.s
 seg2	8011587C	_._12TextRenderer	80115A7C	_._12TextRenderer	same	1.000	11	11	asm/us/nonmatchings/src/seg2/text_renderer/_._12TextRenderer.s

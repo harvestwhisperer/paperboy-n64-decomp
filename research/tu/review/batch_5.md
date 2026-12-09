@@ -182,7 +182,7 @@ large .data tables gMainFontGlyphs/gTitleFontGlyphs/gPaperFontGlyphs; singleton 
 (2) draw__14BspWorldObject-__14BspWorldObject: a DE960-derived class with vtable _vt.14BspWorldObject (ctor __14BspWorldObject,
 called by the world_object_factory factory).
 - **Cut before draw__14BspWorldObject: proven.** `open+`. Junk `0x800FF01C 0x800FEFE4` at 0x800BC328 ends
-  (1)'s .rodata (last label D_800BC324, used by getAdvance__12TextRendererSc), before vtable D_800BC330. Separate
+  (1)'s .rodata (last label D_800BC324, used by getAdvance__12TextRendererc), before vtable D_800BC330. Separate
   class, no cross calls. release__14BspWorldObject/load__14BspWorldObjectP10ObjectDescUcl are identical to the same methods in the
   single-class TUs DDE30, DE740, DFF10 and E0080.
 

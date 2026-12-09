@@ -7721,10 +7721,10 @@ drawFormatted__12TextRendererPCcPvfffl,func,,80114BB0,80114DB0,,src/seg2/text_re
 countLines__12TextRendererPCc,func,,80115248,80115448,,src/seg2/text_renderer,,tentative,
 getFont__12TextRenderer,func,,801152B8,801154B8,,src/seg2/text_renderer,,tentative,
 getWidth__12TextRendererPCc,func,,801152C4,801154C4,,src/seg2/text_renderer,,tentative,
-getGlyphImage__12TextRendererSc,func,,801153F4,801155F4,,src/seg2/text_renderer,,tentative,
+getGlyphImage__12TextRendererc,func,,801153F4,801155F4,,src/seg2/text_renderer,,tentative,
 drawClipped__12TextRendererPCcPvffff,func,,8011549C,8011569C,,src/seg2/text_renderer,,tentative,
 getGlyphBearing__12TextRendererSc,func,,801155A8,801157A8,,src/seg2/text_renderer,,tentative,
-getAdvance__12TextRendererSc,func,,8011562C,8011582C,,src/seg2/text_renderer,,tentative,
+getAdvance__12TextRendererc,func,,8011562C,8011582C,,src/seg2/text_renderer,,tentative,
 draw__12TextRendererPCcPvfff,func,,801156B4,801158B4,,src/seg2/text_renderer,,tentative,
 drawAtObject__12TextRendererPCcP10GameObjectP5Mat3f,func,,801157BC,801159BC,,src/seg2/text_renderer,,tentative,
 _._12TextRenderer,func,,8011587C,80115A7C,,src/seg2/text_renderer,,tentative,
@@ -8474,7 +8474,7 @@ D_80129E04,rodata,,80129E04,8012A014,,src/seg3/particle_emitter,literal,auto,
 D_80129E08,rodata,,80129E08,8012A018,,pad/seg3_80129E08,,auto,linker padding after tu_FCA00's .rodata
 D_80129E10,rodata,,80129E10,8012A020,,src/seg3/particle_effect_set,literal,auto,
 D_80129E14,rodata,,80129E14,8012A024,,src/seg3/particle_effect_set,literal,auto,
-D_80129E20,rodata,,80129E20,8012A030,,src/seg3/particle_effect_set,static,auto,the compiler's local copy of _vt.12Unk_80129E20 (leaf parser)
+D_80129E20,rodata,,80129E20,8012A030,,src/seg3/particle_effect_set,static,auto,the compiler's local copy of _vt.13EmbTextParser (the .emb text leaf parser)
 _vt.17ParticleEffectSet,rodata,,80129ED0,8012A0E0,,src/seg3/particle_effect_set,,tentative,
 D_80129EF0,rodata,,80129EF0,8012A100,,src/seg3/emitter_desc,literal,auto,
 jtbl_80129EF8,rodata,,80129EF8,8012A108,,src/seg3/emitter_desc,literal,auto,
@@ -9231,7 +9231,7 @@ getEmitter__17ParticleEffectSetUl,func,,801355A4,801357B4,,src/seg3/particle_eff
 clear__17ParticleEffectSet,func,,801355C4,801357D4,,src/seg3/particle_effect_set,,tentative,
 _._17ParticleEffectSet,func,,801356B0,801358C0,,src/seg3/particle_effect_set,,tentative,
 __17ParticleEffectSet,func,,80135734,80135944,,src/seg3/particle_effect_set,,tentative,
-func_801357B0,func,,801357B0,801359C0,,src/seg3/particle_effect_set,static,auto,the compiler's local copy of _._12Unk_80129E20 (leaf parser)
+func_801357B0,func,,801357B0,801359C0,,src/seg3/particle_effect_set,static,auto,the compiler's local copy of _._13EmbTextParser (the .emb text leaf parser)
 getHeapId__17ParticleEffectSet,func,,801357CC,801359DC,,src/seg3/particle_effect_set,,tentative,
 isLoaded__17ParticleEffectSet,func,,801357DC,801359EC,,src/seg3/particle_effect_set,,tentative,
 getEmitterCount__17ParticleEffectSet,func,,801357E8,801359F8,,src/seg3/particle_effect_set,,tentative,

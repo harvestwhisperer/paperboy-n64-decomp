@@ -4320,10 +4320,10 @@ drawFormatted__12TextRendererPCcPvfffl = 0x80114DB0; // type:func
 countLines__12TextRendererPCc = 0x80115448; // type:func
 getFont__12TextRenderer = 0x801154B8; // type:func
 getWidth__12TextRendererPCc = 0x801154C4; // type:func
-getGlyphImage__12TextRendererSc = 0x801155F4; // type:func
+getGlyphImage__12TextRendererc = 0x801155F4; // type:func
 drawClipped__12TextRendererPCcPvffff = 0x8011569C; // type:func
 getGlyphBearing__12TextRendererSc = 0x801157A8; // type:func
-getAdvance__12TextRendererSc = 0x8011582C; // type:func
+getAdvance__12TextRendererc = 0x8011582C; // type:func
 draw__12TextRendererPCcPvfff = 0x801158B4; // type:func
 drawAtObject__12TextRendererPCcP10GameObjectP5Mat3f = 0x801159BC; // type:func
 _._12TextRenderer = 0x80115A7C; // type:func
@@ -6001,7 +6001,7 @@ __umoddi3 = 0x80063ED0; // type:func
 __builtin_vec_new = 0x800643D0; // type:func
 __builtin_vec_delete = 0x800643F0; // type:func
 
-// ---- .rodata (3145) ----
+// ---- .rodata (3146) ----
 D_80000460 = 0x80000460; // size:0x10
 D_80000470 = 0x80000470;
 D_80000478 = 0x80000478;

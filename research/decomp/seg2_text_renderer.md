@@ -5,7 +5,7 @@
   fonts (`font` 0..2), each a glyph table in `.data` (`gMainFontGlyphs`, `gTitleFontGlyphs`,
   `gPaperFontGlyphs`: 124 three-byte entries by character, {image index, width in tenths of the
   scale, ?}) and 64 images (`images0` 0x34, `images2` 0x134, `images1` 0x234); `scale` at 8.
-  It measures strings (`getWidth__12TextRendererPCc`, `getAdvance__12TextRendererSc`), counts their lines ("%C"), and draws
+  It measures strings (`getWidth__12TextRendererPCc`, `getAdvance__12TextRendererc`), counts their lines ("%C"), and draws
   them character by character (`drawChar__12TextRendererUcPvsfffff`, `drawCharAtObject__12TextRendererUcP10GameObjectsfP5Mat3f`; clipped `drawClipped__12TextRendererPCcPvffff`;
   `draw__12TextRendererPCcPvfff`, `drawAtObject__12TextRendererPCcP10GameObjectP5Mat3f`). `TextRenderer_Init(this, a, b)` sets it up (the tag names
   "NULL", "F_BLACK" .. "F_PURPLE", "FUA", "FUB" through `sMainFontImageNames`; the factory
@@ -30,10 +30,10 @@
 | `countLines__12TextRendererPCc` | number of lines ("%C") | matching |
 | `getFont__12TextRenderer` | current font | matching |
 | `getWidth__12TextRendererPCc` | width of a string | NON_MATCHING tier 3 |
-| `getGlyphImage__12TextRendererSc` | image of a character | matching |
+| `getGlyphImage__12TextRendererc` | image of a character | matching |
 | `drawClipped__12TextRendererPCcPvffff` | draws the characters within [lo, hi] | NON_MATCHING tier 1 |
 | `getGlyphBearing__12TextRendererSc` | minus the x of the colour object model's bounding centre | matching |
-| `getAdvance__12TextRendererSc` | advance of a character | NON_MATCHING tier 2 |
+| `getAdvance__12TextRendererc` | advance of a character | NON_MATCHING tier 2 |
 | `draw__12TextRendererPCcPvfff` | draws a string | NON_MATCHING tier 3 |
 | `drawAtObject__12TextRendererPCcP10GameObjectP5Mat3f` | draws a string (other layout) | NON_MATCHING tier 2 |
 | `_._12TextRenderer` | destructor | matching (`.set` alias; cinema_state/89D80/8A2A0 call it by its atlas name) |

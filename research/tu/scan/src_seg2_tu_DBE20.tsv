@@ -9,10 +9,10 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80115248	countLines__12TextRendererPCc	112	0	0	ok	shared gMainFontGlyphs	0	0		no
 801152B8	getFont__12TextRenderer	12	0	0	ok	shared gMainFontGlyphs	0	0		no
 801152C4	getWidth__12TextRendererPCc	304	0	0	ok	shared gMainFontGlyphs	1	3		no
-801153F4	getGlyphImage__12TextRendererSc	168	0	0	align	shared gMainFontGlyphs	0	0		no
+801153F4	getGlyphImage__12TextRendererc	168	0	0	align	shared gMainFontGlyphs	0	0		no
 8011549C	drawClipped__12TextRendererPCcPvffff	268	0	0	align	shared gMainFontGlyphs	0	0		no
 801155A8	getGlyphBearing__12TextRendererSc	132	0	0	align	shared gMainFontGlyphs	0	0		no
-8011562C	getAdvance__12TextRendererSc	136	0	0	align	shared gMainFontGlyphs	1	3		no
+8011562C	getAdvance__12TextRendererc	136	0	0	align	shared gMainFontGlyphs	1	3		no
 801156B4	draw__12TextRendererPCcPvfff	264	0	0	-	-	0	0		no
 801157BC	drawAtObject__12TextRendererPCcP10GameObjectP5Mat3f	192	0	0	-	-	0	0		no
 8011587C	_._12TextRenderer	44	0	0	-	-	0	0		no
