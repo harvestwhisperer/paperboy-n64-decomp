@@ -48,8 +48,16 @@
 #include "types/newspaper.h"
 #include "types/n64_material_set.h"
 #include "types/level_table.h"
+#include "types/game_session.h"
+#include "src/seg2/world_collision.h"
+#include "src/seg2/game_session.h"
 #include "src/seg2/level_table.h"
 #include "types/gol_oriented_entity.h"
+#include "types/camera_rig.h"
+#include "types/app.h"
+#include "ultra_gu.h"
+#include "types/render/gol_render_device.h"
+#include "types/route.h"
 
 // Words of other owners' objects that their headers do not have yet (reported).
 #define FIELD(type, obj, off) (*(type*)((u8*)(obj) + (off)))
@@ -63,6 +71,10 @@ extern const char D_800BA478[];
 extern const char D_800BA504[];
 extern const char D_800BA634[];
 extern const char D_800BA63C[];
+extern const char D_800BA544[];
+extern const Vec3f D_800BA538;
+extern const Vec3f D_800BA54C;
+extern char D_80129620[];
 }
 
 INCLUDE_RODATA("src/seg2/player", D_800B9CD0);
@@ -632,7 +644,259 @@ void Player::shoot(Vec3f* offset, Vec3f* v, const char* name) {  // differs: sam
 INCLUDE_ASM("src/seg2/player", shoot__6PlayerP5Vec3fT1PCc);
 #endif
 
+static inline s32 Vec_isZero(Vec3f* v) {
+    s32 zero = FALSE;
+
+    if (v->x == 0.0f && v->y == 0.0f && v->z == 0.0f) {
+        zero = TRUE;
+    }
+    return zero;
+}
+
+static inline void Vec_scaleBy(Vec3f* v, f32 s) {
+    v->x *= s;
+    v->y *= s;
+    v->z *= s;
+}
+
+// Drops `p` onto the ground under it (probe 0x3A4) when there is one.
+static inline void Player_dropCorner(Player* pl, Vec3f* p) {
+    pl->unk3A4.onGround = 0;
+    pl->unk3A4.pos = *p;
+    if (gWorldCollision->followGround(&pl->unk3A4)) {
+        *p = pl->unk3A4.ground;
+    }
+}
+
+// vfunc59: the round events: 0 stop the clock and stun, 1 earthquake, 2 papers, 3 marker,
+// 4/5 set/clear 0x1BC, 6 end the stun, 7 level the heading (or event 0x88 when aiming), 8 pick the
+// riding behaviour from the held actions, 9-11 damage (bump, hit, slam), 12 spit the ground's
+// effect, 13 crash behaviour, 14 one driving step, 15 face the nearest house (level kinds 2/4),
+// 16 back to riding, 17 crash, 18 settle on the ground under four points, 19 damage 20.
+#ifdef NON_MATCHING
+void Player::custom(u8 event) {  // differs: draft: 0x54 bytes longer, frame 0x28 larger (the ROM shares the vector slots between cases)
+    Vec3f pos;
+    Vec3f dir;
+    Vec3f up;
+    Vec3f side;
+    Vec3f house;
+    Vec3f d;
+
+    switch (event) {
+        case 0:
+            gGameSession->stopRoundClock();
+            stun(5000);
+            return;
+        case 1:
+            earthquake();
+            return;
+        case 2:
+            unfreezeWithPapers(10000);
+            return;
+        case 3:
+            showMarker(10000);
+            return;
+        case 4:
+            unk1BC = 1;
+            return;
+        case 5:
+            unk1BC = 0;
+            return;
+        case 6:
+            unk1B8 = 0;
+            endStun();
+            return;
+        case 7:
+            if (!Player_noTarget(this)) {
+                handleEvent(0x88);
+                return;
+            }
+            getOrientation(&pos, &dir);
+            pos.z = 0.0f;
+            dir.x = 0.0f;
+            dir.y = 0.0f;
+            dir.z = 1.0f;
+            if (Vec_isZero(&pos)) {
+                pos.x = 1.0f;
+            }
+            turnTo(&pos, &dir);
+            return;
+        case 8:
+            if (isFast()) {
+                return;
+            }
+            if (unk19C == 0 && unk198 == 0) {
+                if (state != 0x6A) {
+                    enterBehavior(0x6A);
+                }
+            } else if (unk178 != 0) {
+                if (state != 6) {
+                    enterBehavior(6);
+                }
+            } else if (unk164 != 0) {
+                if (state != 9) {
+                    enterBehavior(9);
+                    setAnimDelay(10);
+                }
+            } else if (unk168 != 0) {
+                if (state != 11) {
+                    enterBehavior(11);
+                    setAnimDelay(10);
+                }
+            } else if (actions & 2) {
+                if (state != 0) {
+                    enterBehavior(0);
+                }
+            } else if (state != 1) {
+                enterBehavior(1);
+            }
+            break;
+        case 9:
+            if (!isFast()) {
+                unk238 = 0;
+                gUiManager->timer = 0;
+                gGameSubContext->takeDamage(unk4E8);
+            }
+            break;
+        case 10:
+            if (!isFast()) {
+                unk238 = 0;
+                gUiManager->timer = 0;
+                gGameSubContext->takeDamage(unk4EC);
+            }
+            break;
+        case 11:
+            if (!isFast()) {
+                unk238 = 0;
+                gUiManager->timer = 0;
+                gGameSubContext->takeDamage(unk4F0);
+            }
+            break;
+        case 12:
+            if (unk3A4.surface != NULL) {
+                s8 id;
+
+                if (unk3A4.surface->kind == 0x2C) {
+                    spitEffect(4, (s32)this);
+                    spitEffect(4, (s32)this);
+                    id = 4;
+                } else {
+                    id = 11;
+                }
+                spitEffect(id, (s32)this);
+                return;
+            }
+            break;
+        case 13:
+            if (!Player_noTarget(this) && !isFast()) {
+                enterBehavior(6);
+                return;
+            }
+            break;
+        case 14: {
+            MotionState* m = ScriptedObject::actions[action];
+
+            if (m->kind == 0x3A) {
+                m->update(1);
+                return;
+            }
+            break;
+        }
+        case 15: {
+            s32 kind = gLevelTable->levels[gGameSubContext->unkE4]->unk24;
+            s32 aim = FALSE;
+
+            if (kind == 2 || kind == 4) {
+                aim = TRUE;
+            }
+            if (aim) {
+                pos = this->pos;
+                getOrientation(&dir, &up);
+                if (gRouteMap->getNearestHouse(&house) != -1) {
+                    dir.x = house.x - pos.x;
+                    dir.y = house.y - pos.y;
+                    dir.z = house.z - pos.z;
+                    vec3_normalize(&dir, &dir);
+                }
+                turnTo(&dir, &up);
+                return;
+            }
+            break;
+        }
+        case 16:
+            unk238 = 0;
+            if (!isFast()) {
+                enterBehavior(0);
+                return;
+            }
+            break;
+        case 17:
+            crash(NULL);
+            return;
+        case 18: {
+            pos = this->pos;
+            getOrientation(&dir, &up);
+            side.x = dir.y * up.z - dir.z * up.y;
+            side.y = dir.z * up.x - dir.x * up.z;
+            side.z = dir.x * up.y - dir.y * up.x;
+            d.x = side.x * 2.0f;
+            d.y = side.y * 2.0f;
+            d.z = side.z * 2.0f;
+            D_80128FDC.x = pos.x + d.x;
+            D_80128FDC.y = pos.y + d.y;
+            D_80128FDC.z = pos.z + d.z;
+            d.x = side.x * -2.0f;
+            d.y = side.y * -2.0f;
+            d.z = side.z * -2.0f;
+            D_80128FE8.x = pos.x + d.x;
+            D_80128FE8.y = pos.y + d.y;
+            D_80128FE8.z = pos.z + d.z;
+            d.x = 2.0f * dir.x;
+            d.y = 2.0f * dir.y;
+            d.z = 2.0f * dir.z;
+            D_80128FF4.x = pos.x + d.x;
+            D_80128FF4.y = pos.y + d.y;
+            D_80128FF4.z = pos.z + d.z;
+            d.x = dir.x * -2.0f;
+            d.y = dir.y * -2.0f;
+            d.z = dir.z * -2.0f;
+            D_80129000.x = pos.x + d.x;
+            D_80129000.y = pos.y + d.y;
+            D_80129000.z = pos.z + d.z;
+            Player_dropCorner(this, &D_80128FDC);
+            Player_dropCorner(this, &D_80128FE8);
+            Player_dropCorner(this, &D_80128FF4);
+            Player_dropCorner(this, &D_80129000);
+            dir.x = D_80128FF4.x - D_80129000.x;
+            dir.y = D_80128FF4.y - D_80129000.y;
+            dir.z = D_80128FF4.z - D_80129000.z;
+            side.x = D_80128FDC.x - D_80128FE8.x;
+            side.y = D_80128FDC.y - D_80128FE8.y;
+            side.z = D_80128FDC.z - D_80128FE8.z;
+            up.x = side.y * dir.z - side.z * dir.y;
+            up.y = side.z * dir.x - side.x * dir.z;
+            up.z = side.x * dir.y - side.y * dir.x;
+            if (!Vec_isZero(&dir) && !Vec_isZero(&up)) {
+                vec3_normalize(&dir, &dir);
+                vec3_normalize(&up, &up);
+                turnTo(&dir, &up);
+            }
+            pos.x = D_80128FDC.x + D_80128FE8.x;
+            pos.y = D_80128FDC.y + D_80128FE8.y;
+            pos.z = D_80128FDC.z + D_80128FE8.z;
+            Vec_scaleBy(&pos, 0.5f);
+            pos.z += 0.25f;
+            moveTo(&pos, 1);
+            return;
+        }
+        case 19:
+            gGameSubContext->takeDamage(20);
+            break;
+    }
+}
+#else
 INCLUDE_ASM("src/seg2/player", custom__6PlayerUc);
+#endif
 
 INCLUDE_RODATA("src/seg2/player", D_800BA504);
 
@@ -805,7 +1069,207 @@ INCLUDE_RODATA("src/seg2/player", D_800BA544);
 
 INCLUDE_RODATA("src/seg2/player", D_800BA54C);
 
+// TrickCounter::func_80107500, inlined into render.
+static inline void Player_showTrick(TrickCounter* t, const char* lbl, s32 a2, s32 a3) {
+    UiManager* hud = gUiManager;
+    char buf[0x18];
+
+    t->shown = a2;
+    t->unk2C = a3;
+    t->label = lbl;
+    hud->setTrickName(lbl);
+    if (t->shown != 0) {
+        sprintf(buf, D_800BA384, t->shown);
+    } else {
+        buf[0] = 0;
+    }
+    hud->setTrickPoints(buf);
+    if (t->unk2C != 0) {
+        sprintf(buf, D_800BA388, t->unk2C);
+    } else {
+        buf[0] = 0;
+    }
+    hud->setTrickScore(buf);
+}
+
+// vfunc27: draws the player and its markers: on delivery levels (kind 0) the bobbing arrows
+// ("RRAR") over the nearest house's objects within 50 units (shrinking from 40), on scored levels
+// an arrow toward the nearest house; the style trick's name and points while one runs
+// ("SUPERMAN", "TABLETOP", "HANDSTAND", "TAILWHIP" by the throw held); the aim marker over the
+// target; the shadow without the z-buffer; the player half-transparent while stunned.
+#ifdef NON_MATCHING
+s32 Player::render() {  // differs: draft: 0x58 bytes longer; one more saved float and a different allocation
+    Vec3f p;
+    Vec3f d;
+    Vec3f a;
+    Vec3f b;
+    Vec3f c;
+    Vec3f e;
+    Vec3f f;
+    Vec3f g;
+    GolRenderDevice* dev;
+    GameContext* ctx;
+    s32 r;
+    s32 show;
+
+    if (!(flags & 1)) {
+        return 0;
+    }
+    show = FALSE;
+    if (gRoundClock->running != 0) {
+        show = gRouteMap->unk60 > 0;
+    }
+    if (show) {
+        if (gGameSubContext->getState() == 5 && gLevelTable->levels[gGameSubContext->unkE4]->unk24 == 0) {
+            s32 index = gRouteMap->getNearestHouse(&p);
+
+            if (index != -1) {
+                f32 dist;
+
+                d = pos;
+                dist = sqrtf((d.x - p.x) * (d.x - p.x) + (d.y - p.y) * (d.y - p.y) + (d.z - p.z) * (d.z - p.z));
+                if (dist < 50.0f) {
+                    f32 size = 1.0f;
+                    House* house;
+                    f32 bob;
+                    u32 i;
+
+                    if (dist > 40.0f) {
+                        size = (50.0f - dist) * 0.1f;
+                    }
+                    house = gRoute->getHouse(index);
+                    bob = __cosf((f32)gRoundClock->clock * 0.012f);
+                    gChaseCamera->getOrientation(&a, &b);
+                    c = D_800BA538;
+                    e = a;
+                    e.x = -e.x;
+                    e.z = -e.z;
+                    e.y = -e.y;
+                    for (i = 0; i < house->objCount; i++) {
+                        GameObject* o = house->objs[i];
+                        GameObject* arrow;
+                        f32 scale;
+
+                        p = o->pos;
+                        o->getOrientation(&f, &g);
+                        d.x = f.y * g.z - f.z * g.y;
+                        d.y = f.z * g.x - f.x * g.z;
+                        d.z = f.x * g.y - f.y * g.x;
+                        switch (o->desc->unk70) {
+                            case 1:
+                                p.x += 2.0f * f.x;
+                                p.y += 2.0f * f.y;
+                                p.z += 2.0f * f.z;
+                                break;
+                            case 2:
+                                p.x += 2.0f * d.x;
+                                p.y += 2.0f * d.y;
+                                p.z += 2.0f * d.z;
+                                break;
+                            case 3:
+                                p.x += f.x * -2.0f;
+                                p.y += f.y * -2.0f;
+                                p.z += f.z * -2.0f;
+                                break;
+                            case 4:
+                                p.x += d.x * -2.0f;
+                                p.y += d.y * -2.0f;
+                                p.z += d.z * -2.0f;
+                                break;
+                        }
+                        p.z += bob + 7.0f;
+                        arrow = gObjectNameTable->find(D_800BA544);
+                        scale = arrow->getScale();
+                        arrow->setScale(scale * size);
+                        arrow->appear();
+                        arrow->moveTo(&p, 1);
+                        arrow->turnTo(&c, &e);
+                        arrow->render();
+                        arrow->disappear();
+                        arrow->setScale(scale);
+                    }
+                }
+            }
+        }
+        if (gLevelTable->isScoredLevel() && gRouteMap->getNearestHouse(&p) != -1) {
+            GameObject* arrow = gObjectNameTable->find(D_800BA544);
+            f32 scale;
+
+            a = D_800BA54C;
+            b = pos;
+            d.x = p.x - b.x;
+            d.y = p.y - b.y;
+            d.z = p.z - b.z;
+            vec3_normalize(&d, &d);
+            c.x = d.x * 4.0f;
+            c.y = d.y * 4.0f;
+            c.z = d.z * 4.0f;
+            b.x += c.x;
+            b.y += c.y;
+            b.z = b.z + c.z + 2.0f;
+            scale = arrow->getScale();
+            arrow->appear();
+            arrow->moveTo(&b, 1);
+            arrow->obj->obj->entity->setOrientation(&d, &a);
+            arrow->setScale(scale * 0.5f);
+            arrow->render();
+            arrow->setScale(scale);
+            arrow->disappear();
+        }
+    }
+    if (unk238 != 0) {
+        UiManager* hud;
+
+        sprintf((char*)&p, D_800BA388, unk238);
+        if (unk184 != 0) {
+            strcpy(D_80129620, "SUPERMAN");
+        } else if (unk188 != 0) {
+            strcpy(D_80129620, "TABLETOP");
+        } else if (unk18C != 0) {
+            strcpy(D_80129620, "HANDSTAND");
+        } else if (unk190 != 0) {
+            strcpy(D_80129620, "TAILWHIP");
+        }
+        Player_showTrick(&tricks, D_80129620, unk238 / 6, unk238 / 500);
+    } else {
+        gUiManager->unkC8 = 0;
+    }
+    if (unk258 > 0 && unk25C != 0) {
+        GameObject* mark = gObjectNameTable->find(D_800BA418);
+
+        ((GameObject*)unk25C)->getObjectCenter(&p);
+        gCameraRig->project(&p, &d);
+        d.x = d.x * 32.0f / gScreenWidth - 16.0f;
+        d.y = 12.0f - d.y * 24.0f / gScreenHeight;
+        mark->moveTo(&d, 1);
+        mark->render();
+    }
+    ctx = gGameContextPtr;
+    ((GolRenderDevice*)ctx->unk48->unk78)->disableZBuffer(0);
+    placeShadow(unk1B8);
+    ((GolRenderDevice*)ctx->unk48->unk78)->enableZBuffer();
+    if (gRoundClock->unk38 != 0) {
+        unk1D8 = 0;
+    }
+    if (unk1D8 > 0) {
+        gChaseCamera->setBlendRate((5000 - unk1D8) * 0.0194f + 3.0f);
+        ((GolRenderDevice*)ctx->unk48->unk78)->setAlphaOverride(0x40, 1);
+        r = obj->draw();
+        ((GolRenderDevice*)ctx->unk48->unk78)->clearAlphaOverride();
+    } else {
+        r = obj->draw();
+    }
+    if (effects != NULL) {
+        effects->draw();
+    }
+    if ((flags >> 4) & 1) {
+        showDebugBoxes();
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("src/seg2/player", render__6Player);
+#endif
 
 // vfunc54: a crash into `other`: unless the player is on a ramp, a comic-book word ("OW",
 // "CRASH", "KAPOW", "SMACK", from the random table) in the "FXfont2" effect, sized by the

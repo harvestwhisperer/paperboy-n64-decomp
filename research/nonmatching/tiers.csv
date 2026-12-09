@@ -408,3 +408,5 @@ reset__13DrivingMotion,src/seg2/driving_motion,2,a zero is kept in a saved float
 Driving_PickGround,src/seg2/driving_motion,2,the gPlayer/gWorldCollision loads use other registers and are scheduled differently; four instructions longer
 shoot__6PlayerP5Vec3fT1PCc,src/seg2/player,2,same instruction count; frame 0x18 larger (the ROM reuses the GolOrientedEntity temporary's slot for the direction) and the saved registers are allocated differently
 advance__6Playerl,src/seg2/player,3,draft: 11 instructions short; register allocation and the behaviour-switch ladder differ
+custom__6PlayerUc,src/seg2/player,3,draft: 0x54 bytes longer and a frame 0x28 larger (the ROM shares the vector slots between cases); case bodies laid out differently
+render__6Player,src/seg2/player,3,draft: 0x58 bytes longer; one more saved float register and the house-arrow loop allocated differently
