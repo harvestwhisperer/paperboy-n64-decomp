@@ -144,8 +144,8 @@ Material [ n ] {
 Named 42/42; 25 carry only their number (function, factor or flag bit) because the N64 code
 does not use them (the loader keeps the PC engine's full set). Default flags 0x50A694 = 0x400000
 0x100000 0x8000 0x2000 0x400 (bilinear) 0x200 (not blended) 0x80 (no alpha test) 0x10 (decal!)
-0x4 (smooth). Textured: 449 Modulate, 48 decal (the 47 glyph materials of `FONTS/`, which
-name no combiner and keep the default, and one track material that says Decal); untextured
+0x4 (smooth). Textured: 449 Modulate, 48 decal (the 47 glyph materials of `FONTS/PAPER/NFONTS.MDB`, which
+name no combiner and keep the default, and one `STALIEN` material that says Decal); untextured
 (307): the decal bit, mostly default, means nothing without a texture.
 Facts: 263 files, none empty, 804 materials, 497 textured; every texture name is in the TDB of
 the same name and directory; colours alpha always 255; Ambient differs from Diffuse in 247.
