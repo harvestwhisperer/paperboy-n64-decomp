@@ -17,6 +17,12 @@ extern u16 gButtonLayoutC[16];
 extern u16 gButtonLayoutD[16];
 extern u16* gButtonLayout;
 extern u16* gStickLayout;
+// The axis buttons and maps game_session gives the player and menu input handlers.
+extern AxisButtonPair gPlayerInputAuxAxes[];
+extern AxisButtonPair gPlayerInputPadAxes[];
+extern AxisButtonPair gMenuInputAuxAxes[];
+extern AxisButtonPair gMenuInputPadAxes[];
+extern InputHandler_Maps gMenuInputMaps[];
 #ifdef __cplusplus
 }
 #endif

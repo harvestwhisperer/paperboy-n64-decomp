@@ -397,3 +397,5 @@ __10MovieEvent,src/seg3/movie_event,1,matches; parked with the destructor (the v
 blendCharacterAnims__12GameSettings,src/seg2/game_settings,1,"the anim index is masked into $a2 before the entity loads, not after"
 Obb_Load,src/seg2/obb_loader,3,"logic complete; frame 8 bytes larger (separate Vec3f and name buffers), 14 instructions longer, register allocation"
 _._9ObbParser,src/seg2/obb_loader,1,"matches with #pragma implementation (pad/ piece after the vtable); parked: gen_c --check does not see implicit destructors"
+create__11GameSessionPCcl,src/seg2/game_session,3,"logic complete; register allocation and scheduling differ throughout, one instruction short"
+destroy__11GameSession,src/seg2/game_session,3,"logic complete; 7 instructions short (headline-page flag, delete null tests)"
