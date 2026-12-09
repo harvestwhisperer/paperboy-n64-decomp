@@ -15,6 +15,10 @@
 #include "src/seg2/ui_commands.h"
 #include "src/seg2/ui_manager.h"
 #include "src/seg2/pak_save_menu.h"
+#include "src/seg2/cheat_codes.h"
+#include "src/seg2/level_table.h"
+#include "src/seg2/player.h"
+#include "types/route.h"
 
 #define SAVE_FILE "PBOY.1"
 #define SAVE_SIZE 0xC00
@@ -571,9 +575,242 @@ void PakSaveMenu::startSave() {
 INCLUDE_ASM("src/seg2/pak_save_menu", startSave__11PakSaveMenu);
 #endif
 
-INCLUDE_ASM("src/seg2/pak_save_menu", buildSaveImage__11PakSaveMenu);
+#ifdef NON_MATCHING
+// differs: draft; the image's frame and the loops' registers are unverified, and "SGB4" (after
+// "Paperboy" in the ROM, used by no code) is not emitted
+// Builds the save image in `save`: the options, the entered cheats, each level's progress and its
+// high scores, whose names are pooled in `names` (ten at most), then the magic 12345.
+void PakSaveMenu::buildSaveImage() {
+    GameSettings* settings = gGameSettings;
+    PakSaveMenu_Save image;
+    u32 i;
+    s32 k;
+    s32 n;
 
+    strcpy(image.name, "Paperboy");
+    GameSubContext* sub = gGameSubContext;
+    strcpy(image.name, settings->name);
+    image.musicVolume = settings->musicVolume;
+    image.cameraZoom = settings->getCameraZoom(-1);
+    image.sfxVolume = settings->sfxVolume;
+    image.difficulty = settings->difficulty;
+    image.unk18 = settings->unk8;
+    image.girl = settings->unk18;
+    strcpy(image.screen, sub->unk110);
+
+    CheatCodes* cheats = gCheatCodes;
+    u32 count = cheats->count;
+    image.cheatCount = count;
+    for (i = 0; i < count; i++) {
+        CheatEntry* e = cheats->getEntry(i);
+        CheatCodes_Cheat* cheat = cheats->getCheat(e->index);
+        image.cheats[i].enabled = e->enabled;
+        image.cheats[i].unk8 = e->unk4;
+        image.cheats[i].index = e->index;
+        strcpy(image.cheats[i].name, cheat->name);
+    }
+
+    PakSaveMenu_SaveRoute* route = image.routes;
+    PakSaveMenu_SaveBonus* bonus = image.bonuses;
+    for (i = 0; i < 0x1C; i++) {
+        LevelInfo* level = gLevelTable->levels[i];
+        if (level->unk24 == 0) {
+            LevelRecord* rec = &gGameSubContext->unk98[i];
+            route->unk20 = rec->slots.unk0;
+            for (u32 j = 0; j < 32; j++) {
+                route->slots[j].flag30 = rec->slots.slots[j].unkBit30;
+                route->slots[j].flag31 = rec->slots.slots[j].unkBit31;
+            }
+            route++;
+        } else {
+            bonus->unk4 = sub->unk98[i].slots.unk0;
+            bonus->unk0 = level->unk30;
+            bonus->unk1 = level->unk34;
+            bonus->unk2 = level->unk38;
+            bonus++;
+        }
+    }
+
+    char names[SAVE_NAME_COUNT][SAVE_NAME_LENGTH];
+    char name[0x10];
+    for (i = 0; i < SAVE_NAME_COUNT; i++) {
+        names[i][0] = '\0';
+    }
+    LevelRecord* records = sub->unk98;
+    LevelRecord* rec = records;
+    for (i = 0; i < 0x1C; i++, rec++) {
+        for (k = 0; k < 5; k++) {
+            strcpy(name, rec->entries[(u8)k].name);
+            s32 found = FALSE;
+            for (n = 0; n < SAVE_NAME_COUNT && !found; n++) {
+                if (strcmp(names[n], name) == 0) {
+                    found = TRUE;
+                }
+            }
+            for (n = 0; !found && n < SAVE_NAME_COUNT; n++) {
+                if (names[n][0] == '\0') {
+                    strcpy(names[n], name);
+                    found = TRUE;
+                }
+            }
+        }
+    }
+    for (i = 0; i < SAVE_NAME_COUNT; i++) {
+        strcpy(image.names[i], names[i]);
+    }
+    rec = records;
+    for (i = 0; i < 0x1C; i++, rec++) {
+        PakSaveMenu_SaveScore* score = image.scores[i];
+        for (k = 0; k < 5; k++, score++) {
+            score->score = rec->entries[(u8)k].unk0;
+            strcpy(name, rec->entries[(u8)k].name);
+            s32 found = FALSE;
+            s8 index = -1;
+            for (n = 0; n < SAVE_NAME_COUNT && !found; n++) {
+                if (strcmp(names[n], name) == 0) {
+                    found = TRUE;
+                    index = n;
+                }
+            }
+            score->name = index;
+        }
+    }
+
+    RoundSummary* summary = &settings->unk90;
+    image.summary0 = summary->unk0;
+    image.summary1 = summary->unk1;
+    image.summary2 = summary->unk2;
+    image.summary4 = summary->unk4;
+    image.summary8 = summary->unk8;
+    image.summaryC = summary->unkC;
+    image.summary10 = summary->unk10;
+    image.unkA21 = sub->unk130;
+    image.throwAngle = settings->getThrowAngle();
+    image.unk92E = settings->unk1E;
+    for (i = 0; i < 0x1C; i++) {
+        image.settings20[i] = settings->unk20[(u8)i];
+    }
+    for (i = 0; i < 0x1C; i++) {
+        image.sub24[i] = sub->unk24[(u8)i];
+    }
+    i = 0;
+    do {
+        image.records[i].unk13C = sub->unk98[i].unk13C;
+        image.records[i].unk140 = sub->unk98[i].unk140;
+        i++;
+    } while (i < 0x1C);
+    image.magic = 12345;
+    image.unkB04 = sub->unk94;
+    memset(save, 0, SAVE_SIZE);
+    *(PakSaveMenu_Save*)save = image;
+}
+#else
+INCLUDE_ASM("src/seg2/pak_save_menu", buildSaveImage__11PakSaveMenu);
+#endif
+
+#ifdef NON_MATCHING
+// differs: draft; the frame and the loops' registers are unverified
+// Applies the save image in `save`: the reverse of buildSaveImage (the cheats are entered again
+// and their functions called, the route map is marked for redrawing).
+void PakSaveMenu::applySaveImage() {
+    PakSaveMenu_Save image;
+    s32 i;
+    s32 k;
+
+    GameSubContext* sub = gGameSubContext;
+    image = *(PakSaveMenu_Save*)save;
+    GameSettings* settings = gGameSettings;
+    settings->setMusicVolume(image.musicVolume);
+    settings->setCameraZoom(image.cameraZoom, -1);
+    settings->setSfxVolume(image.sfxVolume);
+    settings->setDifficulty(image.difficulty);
+    settings->unk8 = image.unk18;
+    settings->setGirl(image.girl);
+    settings->setName(image.name);
+    strcpy(sub->unk110, image.screen);
+
+    CheatCodes* cheats = gCheatCodes;
+    cheats->resetCheats();
+    for (i = 0; i < image.cheatCount; i++) {
+        cheats->enterCheat(image.cheats[i].name, NULL);
+        CheatEntry* e = cheats->getEntry(i);
+        e->enabled = image.cheats[i].enabled;
+        void (*apply)(s32 on) = cheats->cheatAt(e->index)->apply;
+        if (apply != NULL) {
+            apply(e->enabled);
+        }
+    }
+    cheats->count = image.cheatCount;
+    cheats->showCodes();
+
+    PakSaveMenu_SaveRoute* route = image.routes;
+    PakSaveMenu_SaveBonus* bonus = image.bonuses;
+    for (i = 0; i < 0x1C; i++) {
+        LevelInfo* level = gLevelTable->levels[i];
+        if (level->unk24 == 0) {
+            LevelRecord* rec = &gGameSubContext->unk98[i];
+            if (route->unk20 != 0) {
+                rec->slots.unk0 = 1;
+            }
+            for (u32 j = 0; j < 32; j++) {
+                rec->slots.slots[j].unkBit30 = route->slots[j].flag30;
+                rec->slots.slots[j].unkBit31 = route->slots[j].flag31;
+            }
+            route++;
+        } else {
+            if (bonus->unk4 != 0) {
+                sub->unk98[i].slots.unk0 = 1;
+            }
+            level->unk30 = bonus->unk0;
+            level->unk34 = bonus->unk1;
+            level->unk38 = bonus->unk2;
+            bonus++;
+        }
+        gRoute->dirty = 1;
+    }
+
+    char names[SAVE_NAME_COUNT][SAVE_NAME_LENGTH];
+    for (i = 0; i < SAVE_NAME_COUNT; i++) {
+        strcpy(names[i], image.names[i]);
+    }
+    LevelRecord* rec = sub->unk98;
+    for (i = 0; i < 0x1C; i++, rec++) {
+        PakSaveMenu_SaveScore* score = image.scores[i];
+        for (k = 0; k < 5; k++, score++) {
+            rec->entries[(u8)k].unk0 = score->score;
+            strcpy(rec->entries[(u8)k].name, names[(u8)score->name]);
+        }
+    }
+
+    RoundSummary* summary = &settings->unk90;
+    summary->unk0 = image.summary0;
+    summary->unk1 = image.summary1;
+    summary->unk2 = image.summary2;
+    summary->unk4 = image.summary4;
+    summary->unk8 = image.summary8;
+    summary->unkC = image.summaryC;
+    summary->unk10 = image.summary10;
+    settings->unk1D = image.throwAngle;
+    settings->unk1E = image.unk92E;
+    for (i = 0; (u8)i < 0x1C; i++) {
+        settings->unk20[(u8)i] = image.settings20[(u8)i];
+    }
+    for (i = 0; (u8)i < 0x1C; i++) {
+        sub->unk24[(u8)i] = image.sub24[(u8)i];
+    }
+    i = 0;
+    do {
+        u8 j = i;
+        sub->unk98[j].unk13C = image.records[j].unk13C;
+        sub->unk98[j].unk140 = image.records[j].unk140;
+        i++;
+    } while ((u8)i < 0x1C);
+    sub->unk94 = image.unkB04;
+    sub->unk130 = image.unkA21;
+}
+#else
 INCLUDE_ASM("src/seg2/pak_save_menu", applySaveImage__11PakSaveMenu);
+#endif
 
 #ifdef NON_MATCHING
 // differs: the return value is set before the frame is restored
@@ -905,6 +1142,13 @@ PakSaveMenu::PakSaveMenu() {
     gPakSaveMenu = this;
 }
 
+#ifdef NON_MATCHING
+// differs: compiler-made: the local copies of GameSaveFile's and GamePakManager's implicit
+// destructors (with their vtables) that the class definitions (types/game_save_file.h,
+// game_pak_manager.h) make the compiler emit here; under the compiler's names
+// _._12GameSaveFile/_._14GamePakManager, the atlas's func_800E69BC/func_800E69D8
+#else
 INCLUDE_ASM("src/seg2/pak_save_menu", func_800E69BC);
 
 INCLUDE_ASM("src/seg2/pak_save_menu", func_800E69D8);
+#endif

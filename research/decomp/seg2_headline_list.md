@@ -15,7 +15,7 @@
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `testCondition__12HeadlineListUc` | whether entry i's condition holds: key 0 always; 1..11 test the save/progress object `gGameSettings` (+4 mode 1/2, +0x18, +0x20[] per-item flags, a block at +0x90) and the headlines' unk84 (kind 0x102); key 9 asks `gRoute` (`updateStats__5Route`, then its +0xB14 < 50) | `pick__12HeadlineListl` | asm: needs fields of `gGameSettings`'s class (L's `GameSettings`), see below | |
+| `testCondition__12HeadlineListUc` | whether entry i's condition holds: kind 0x102 needs `gHeadlineDb->unk84`; the others test their key: 0 always, 1 the round summary's rating (`unk10`) at 100, 2 a medal (`unk4` set, `unk2` 3) on the operand's level (`unk1`), 3/4 difficulty 1/2, 5/6 the boy/the girl (`GameSettings::unk18`), 7/8 the summary's `unk8`/`unkC`, 9 under 50% of the subscribers served (`gRoute`), 10 difficulty 1 or 2, 11 the operand's level flagged in `GameSettings::unk20` | `pick__12HeadlineListl` | NON_MATCHING tier 2: branch returns folded into set-on-condition | |
 | `pick__12HeadlineListl` | picks the first unused entry of a kind whose condition holds, marks it used, returns its value; kinds 0x105/0x106 only one time in four (random table); 0x102 only the one whose value is the headlines' unk84; 0x107: a random general headline (`randomGeneral__10HeadlineDb`) | `HeadlineDb::pickNext__10HeadlineDbPcPl` | NON_MATCHING tier 2: the constant 1 of the stores is not kept in a saved register | |
 | `_._13HeadlineEntry`, `__13HeadlineEntry` | entry destructor (empty), constructor (kind 0x100, value2 -1) | `new[]`/`delete[]` below | NON_MATCHING tier 1: match, need their atlas names | `_._13HeadlineEntry`, `__13HeadlineEntry` |
 | `getEntry__12HeadlineListUc` | entry i | headline_lists, headline_db | matching | |
@@ -25,13 +25,9 @@
 | `_._12HeadlineList`, `__12HeadlineList` | list destructor (empty), constructor | headline_db | NON_MATCHING tier 1: match, need their atlas names | `_._12HeadlineList`, `__12HeadlineList` |
 
 ## Open questions
-- The fields of `gGameSettings` that `testCondition__12HeadlineListUc` reads: +0x04 (s32, 1 or 2), +0x18 (s32, 0/1),
-  +0x20 (u32 per item, indexed by the u8 at +0x91), and a block at +0x90: +0x91 (u8, compared
-  with `value2`), +0x92 (u8, == 3), +0x94 (s32), +0x98 (s32), +0x9C (s32), +0xA0 (u8, == 100).
-  The class is L's (`Unk_801274A0`, merged into `GameSettings` this pass).
+- `RoundSummary` (`GameSettings::unk90`) holds the last round's result: `unk1` level, `unk2` medal (3), `unk10` rating; names wait for round_results/game_settings evidence.
 
 ## Reported to the coordinator
 - Renames: `_._13HeadlineEntry -> _._13HeadlineEntry`, `__13HeadlineEntry -> __13HeadlineEntry`,
   `_._12HeadlineList -> _._12HeadlineList`, `__12HeadlineList -> __12HeadlineList` (auto; the
   compiler's names). Then the four drafts become plain C++ and the `.set` aliases go.
-- Fields of `gGameSettings`'s class needed by `testCondition__12HeadlineListUc` (above).

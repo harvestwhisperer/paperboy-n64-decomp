@@ -1,16 +1,26 @@
-# src/seg2/ui_command_item — UiCommandItem, a UI item class (no C yet)
+# src/seg2/ui_command_item — UiCommandItem, a menu button
 
 ## Summary
-- Purpose: another subclass of ui_element's `UiElement` (see `seg2_ui_background_item.md`), vtable
-  `_vt.13UiCommandItem`; one field of its own at 0x184 (cleared by the constructor `__13UiCommandItem`).
-  Its slots run UI commands through ui_commands's registry (`gUiCommandRegistry->run__17UiCommandRegistryPCcll(name,
-  kind 0x5E.., 0)` with the item's name `getProps__9UiElement`) and play UI sound 0xD8 (slot at
-  vtable offset 0x160).
-- Own slots: 21 destructor `_._13UiCommandItem`; 24 `release__13UiCommandItem`; 26 `advance__13UiCommandIteml`; 27
-  `render__13UiCommandItem` (draws the item's text: "Name: " + its +0x6C name unless "NGN", sprintf,
-  `drawShadowed__12TextRendererPCcPvfff` on `gTextRenderer` with scale 1.0/0.1, colour 5 when it is the hub's current
-  item); 57 `reset__13UiCommandItem`; 60 `focusIn__13UiCommandItem`; 61 `focusOut__13UiCommandItem`; 62 `select__13UiCommandItem`;
-  63 `pressRight__13UiCommandItem`; 65 `pressLeft__13UiCommandItem`; 67 `pressUp__13UiCommandItem`; 69 `pressDown__13UiCommandItem`; 64, 66,
-  68, 70..74 empty.
-- Strings: "NGN", "Name: ", floats 1.0, 0.1, 0.
-- Status: all 21 functions asm, for the same reason as ui_background_item.
+- Purpose: a subclass of ui_element's `UiElement` (vtable `_vt.13UiCommandItem`, constructor
+  `__13UiCommandItem`), the base of ui_option_item's: a named command button. Its actions run the
+  UI commands of its name through ui_commands's registry (`gUiCommandRegistry->run(name, kind,
+  arg)`: 0x58 select, 0x5D right, 0x5E left, 0x7A focus, 0x98 every frame with the step) and play
+  menu sounds (0xD8 on a press, 0xEC on focus). Focus plays the model's highlight animations
+  (0xC2 then a blend to 0xC3; select 0xB7, focus out 0xC4/0xC1); `focused` (0x184) gates select,
+  which runs its command only for an item whose description kind (`desc->unk64`) is 2.
+- Strings: "NULL" (`D_800B5BD0`, a header's inline literal), "NGN", "Name: "; floats 1.0, 0.1.
+  The item named "NGN" (the high-score name entry) draws "Name: " before its text.
+- Types: `UiCommandItem` (`include/types/ui_command_item.h`, now `#pragma interface`: the vtable
+  stays an `INCLUDE_RODATA` after the literals, every body is ordinary in ROM order); field 0x184
+  named `focused`.
+
+## Functions (ROM order)
+| Function | What | Status |
+|---|---|---|
+| `render__13UiCommandItem` | draws the caption, colour 5 while it has the focus | NON_MATCHING tier 1: `this`/text drawer and the float constants swap registers |
+| `focusIn__13UiCommandItem`, `select`, `pressDown`, `pressUp`, `pressLeft`, `pressRight`, `focusOut` | as above | matching |
+| `_._13UiCommandItem`, `__13UiCommandItem`, `release`, `advance`, `reset` | | matching |
+| `func_800D797C`..`func_800D7994`, `release{Up,Down,Left,Right}` | empty | matching |
+
+## Open questions
+- `func_800D797C`..`func_800D7994` are the empty `vfunc74`..`vfunc71` (actions 17..11); no name yet.

@@ -69,10 +69,11 @@ class UiManager : public ObjectTable {
     /* 0x0C8 */ s32 unkC8;
     /* 0x0CC */ char unkCC[0xD6 - 0xCC];
     /* 0x0D6 */ char unkD6[0xEC - 0xD6];
-    /* 0x0EC */ Vec3f unkEC;
-    /* 0x0F8 */ Vec3f unkF8;
-    /* 0x104 */ u8 unk104[0x128 - 0x104];
-    /* 0x128 */ f32 unk128;
+    /* 0x0EC */ Vec3f camForward;   // the HUD camera saved by saveCamera, set by setHudCamera
+    /* 0x0F8 */ Vec3f camUp;
+    /* 0x104 */ Vec3f camPos;
+    /* 0x110 */ u8 pad110[0x128 - 0x110];
+    /* 0x128 */ f32 camFar;
 #if defined(VERSION_PAL)
     /* 0x12C */ s32 unk12C;
     /* 0x130 */ s32 timer;
@@ -95,6 +96,7 @@ class UiManager : public ObjectTable {
     void handleAction(u32 action);
     void enterScreen(UiElement* screen);
     void showLevelSelect();
+    void placeAtPlayer(UiElement* e, GameObject* anchor, f32 x, f32 y, f32 z) asm("placeAtPlayer");
     void setTrickScore(const char* text);
     void setTrickPoints(const char* text);
     void setTrickName(const char* text);

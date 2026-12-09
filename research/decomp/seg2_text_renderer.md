@@ -10,7 +10,9 @@
   `draw__12TextRendererPCcPvfff`, `drawAtObject__12TextRendererPCcPvl`). `TextRenderer_Init(this, a, b)` sets it up (the tag names
   "NULL", "F_BLACK" .. "F_PURPLE", "FUA", "FUB" through `sMainFontImageNames`; the factory
   `gWorldObjectFactory`), `TextRenderer_Release` releases it.
-- Data owned: `.rodata` the tag-name strings and tables (all `INCLUDE_RODATA` stubs still);
+- Data owned: `.rodata` the tag-name strings and tables (all `INCLUDE_RODATA` stubs still; the
+  three image-name tables `sMainFontImageNames`.. are the compiler's copies of `TextRenderer_Init`'s
+  local initialisers);
   `.data` the instance pointer and the glyph tables (stubs; declared in `text_renderer.h`).
 - Types: `TextRenderer`, `TextRenderer_Glyph` (`include/types/text_renderer.h`).
 - Versions: identical.
@@ -18,19 +20,19 @@
 ## Functions (ROM order)
 | Function | What | Status |
 |---|---|---|
-| `TextRenderer_Init` | set-up (fonts, tags) | asm |
-| `TextRenderer_Release` | release | asm |
+| `TextRenderer_Init` | set-up: FONTS\\MAINFONT/PAPER/TITLE ("mfonts.mdf"/"nfonts.mdf"/"tfonts.mdf" material and texture sets, one `GolModelMaterialTable` per glyph image named by local tables), the seven colour objects (`gTextColorNames`, static world objects) | NON_MATCHING tier 3 |
+| `TextRenderer_Release` | releases the colour objects and the fonts | NON_MATCHING tier 1: matches; shares Init's literals |
 | `getGlyphIndex__12TextRendererSc` | glyph index of a character | NON_MATCHING tier 3 |
-| `drawShadowed__12TextRendererPCcPvfff` | | asm |
-| `drawChar__12TextRendererUcPvsfffff` | draws a character | asm |
-| `drawCharAtObject__12TextRendererUcPvsfl` | draws a character (other layout) | asm |
-| `drawFormatted__12TextRendererPCcPvfffl` | | asm |
+| `drawShadowed__12TextRendererPCcPvfff` | draws a string twice: a black shadow (colour 0, scale +0.1, offset 0.1, alpha override 0x80) then the text | NON_MATCHING tier 1: lb for lbu |
+| `drawChar__12TextRendererUcPvsfffff` | draws a character with the colour object, in the frame of the owning game object (alignment `unkC`), flipping the rotation when upside down | matching |
+| `drawCharAtObject__12TextRendererUcPvsfl` | draws a character on the owner's bounding sphere, turned by a `Mat3f` | matching (asm label: takes `GameObject*`, `Mat3f*`) |
+| `drawFormatted__12TextRendererPCcPvfffl` | draws a string with tags: %C new line, %N player name, %L level name, %P Paperboy/Papergirl, %S<colour>, %V<action> pad glyphs | NON_MATCHING tier 3 |
 | `countLines__12TextRendererPCc` | number of lines ("%C") | matching |
 | `getFont__12TextRenderer` | current font | matching |
 | `getWidth__12TextRendererPCc` | width of a string | NON_MATCHING tier 3 |
 | `getGlyphImage__12TextRendererSc` | image of a character | matching |
 | `drawClipped__12TextRendererPCcPvffff` | draws the characters within [lo, hi] | NON_MATCHING tier 1 |
-| `getGlyphBearing__12TextRendererSc` | a glyph's extent (negated) | asm |
+| `getGlyphBearing__12TextRendererSc` | minus the x of the colour object model's bounding centre | matching |
 | `getAdvance__12TextRendererSc` | advance of a character | NON_MATCHING tier 2 |
 | `draw__12TextRendererPCcPvfff` | draws a string | NON_MATCHING tier 3 |
 | `drawAtObject__12TextRendererPCcPvl` | draws a string (other layout) | NON_MATCHING tier 2 |
@@ -40,5 +42,9 @@
 ## Reported to the coordinator
 - Renames (auto): `_._12TextRenderer -> _._12TextRenderer`, `__12TextRenderer -> __12TextRenderer`;
   then cinema_state/tu_89D80/tu_8A2A0 can `delete` it instead of calling `_._12TextRenderer(p, 3)`.
-- Left as asm: `TextRenderer_Init`, `TextRenderer_Release`, `drawShadowed__12TextRendererPCcPvfff`, `drawChar__12TextRendererUcPvsfffff`,
-  `drawCharAtObject__12TextRendererUcPvsfl`, `drawFormatted__12TextRendererPCcPvfffl`, `getGlyphBearing__12TextRendererSc` (no drafts).
+- Renames (named; the parameter types the ROM shows, kept by asm labels until then):
+  `drawCharAtObject__12TextRendererUcPvsfl -> drawCharAtObject__12TextRendererUcP10GameObjectsfP5Mat3f`,
+  `drawAtObject__12TextRendererPCcPvl -> drawAtObject__12TextRendererPCcP10GameObjectP5Mat3f`. The other draw
+  methods' `void* dev` is a `GameObject*` too (their bodies cast it).
+- `TextRenderer` fields typed: `objs` (0), `factory` (4), `fonts` (0x18), the three material/texture
+  set pairs (0x1C..0x30), the glyph material tables.

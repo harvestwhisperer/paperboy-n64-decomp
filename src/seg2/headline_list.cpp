@@ -4,8 +4,93 @@
 #include "src/main/name_utils.h"
 #include "src/seg2/ui_commands.h"
 #include "src/seg2/headline_list.h"
+#include "src/seg2/game_settings.h"
+#include "src/seg2/player.h"
+#include "types/route.h"
 
+#ifdef NON_MATCHING
+// differs: the ROM returns 1/0 through branches where ours folds the compares into sltu/sltiu
+// (cases 2, 10, 11)
+// Whether entry `index`'s condition holds. Kind 0x102 needs a pending special headline; the
+// others test their key: 0 always, 1 the round's rating at 100, 2 a medal (unk2 3) for the
+// level of the operand, 3/4 difficulty 1/2, 5/6 the boy/the girl, 7/8 the round summary's
+// unk8/unkC, 9 under 50% of the subscribers served, 10 difficulty 1 or 2, 11 the operand's
+// level flagged in GameSettings::unk20.
+s32 HeadlineList::testCondition(u8 index) {
+    GameSettings* settings = gGameSettings;
+    RoundSummary* summary = &settings->unk90;
+    switch (entries[index].kind) {
+    case 0x101:
+    case 0x103:
+    case 0x104:
+    case 0x105:
+    case 0x106:
+        switch (entries[index].key) {
+        case 1:
+            return summary->unk10 == 100;
+        case 2: {
+            s32 medal = FALSE;
+            if (summary->unk4 != 0) {
+                medal = summary->unk2 == 3;
+            }
+            if (medal) {
+                if (summary->unk1 == (u8)entries[index].value2) {
+                    return 1;
+                }
+                return 0;
+            }
+            break;
+        }
+        case 11: {
+            u8 level = summary->unk1;
+            if (level != (u8)entries[index].value2) {
+                return 0;
+            }
+            if (settings->unk20[level] != 0) {
+                return 1;
+            }
+            return 0;
+        }
+        case 10: {
+            s32 hard = FALSE;
+            if (settings->difficulty == 1) {
+                hard = TRUE;
+            } else if (settings->difficulty == 2) {
+                hard = TRUE;
+            }
+            return hard;
+        }
+        case 3:
+            return settings->difficulty == 1;
+        case 4:
+            return settings->difficulty == 2;
+        case 5:
+            return settings->unk18 == 0;
+        case 6:
+            return settings->unk18 == 1;
+        case 7:
+            return summary->unk8 != 0;
+        case 8:
+            return summary->unkC != 0;
+        case 9: {
+            Route* route = gRoute;
+            route->updateStats();
+            return (u32)route->subPct < 50;
+        }
+        case 0:
+            return 1;
+        }
+        break;
+    case 0x102:
+        return gHeadlineDb->unk84 != 0;
+    case 0x107:
+        break;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("src/seg2/headline_list", testCondition__12HeadlineListUc);
+#endif
 
 // The next entry of the shared random table (name_utils).
 static inline u16 random() {

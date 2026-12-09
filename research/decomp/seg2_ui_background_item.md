@@ -1,18 +1,33 @@
-# src/seg2/ui_background_item — Unk_800B5968, a UI item class (no C yet)
+# src/seg2/ui_background_item — Unk_800B5968, a screen's backdrop UI element
 
 ## Summary
-- Purpose: one subclass of ui_element's UI item class (`UiElement`, U1), itself built on the
-  common class of seg2 (`Unk_800B8DA0`, R1; vtable in tu_C2E50, bodies in game_object/tu_C2F00)
-  over `GolWorldEntity` (vptr at 0x30). Vtable `D_800B5968` (77 slots; the word before it,
-  `D_800B5960`, is "NULL": a header's inline literal).
-- Own slots (index into the vtable, `GolWorldEntity`'s 19 first): 21 destructor
-  (`func_800D71F0`: stores the vtable, base destructor `_._9UiElement`), 24 (`func_800D7248`:
-  base `release__9UiElement`), 26 (`func_800D7264`: virtual call of slot 0x1C on `unk5C->unk4`),
-  27 (`func_800D7294`: plays the sound `unk6C->unk54` (a 4-byte `TrackObjManager_Color`-like
-  value passed by value) through `gTrackObjManager`, then base `render__9UiElement`), 57
-  (`func_800D7318`: base `reset__9UiElement`, then sets bit 0x10000 of `unk5C->unk0->unk18->unk68`
-  and `setAnim__17GolAnimatedEntityl(.., 0)`), 60..74 empty (`func_800D71E8`, `func_800D71E0`,
-  `func_800D736C`..`func_800D73CC`). `func_800D7214` is the constructor (base constructor
-  `__9UiElement`, then the vtable).
-- Status: all 21 functions asm. They need `UiElement` and `Unk_800B8DA0` (every slot's
-  signature) defined; their owners define them this pass.
+- Purpose: a subclass of ui_element's `UiElement` (vtable `D_800B5968`, constructor
+  `func_800D7214`, made by ui_manager's `func_800DF504` with `new` of 0x184 bytes): a screen's
+  backdrop model. `render` sets the track manager's clear colour from its properties (type 7,
+  `ObjectRecord_Props7::color2`, passed by value as a `ColorRGBA`) before drawing; it takes no
+  focus and ignores the pad (empty actions, the presses return 1).
+- Strings: "NULL" (`D_800B5960`, a header's inline literal).
+- Data owned: `.rodata` "NULL", the vtable (`D_800B5968`, 77 slots).
+- Types: `Unk_800B5968` (`include/types/unk_800B5968.h`, `#pragma interface`: the vtable stays an
+  `INCLUDE_RODATA`; `asm(".set _vt.12Unk_800B5968, D_800B5968")` gives the constructor's vptr
+  store its symbol).
+- Versions: none.
+
+## Functions (ROM order)
+| Function | What | Callers | Status | Proposed name |
+|---|---|---|---|---|
+| `func_800D71E0` | empty | vtable | matching | `focusOut__12Unk_800B5968` |
+| `func_800D71E8` | empty | vtable | matching | `focusIn__12Unk_800B5968` |
+| `func_800D71F0` | destructor: vtable, `_._9UiElement` | vtable | NON_MATCHING tier 1: matches, needs its atlas name (no asm label on a destructor) | `_._12Unk_800B5968` |
+| `func_800D7214` | constructor | ui_manager `func_800DF504` | matching | `__12Unk_800B5968` |
+| `func_800D7248` | `UiElement::release` | vtable | matching | `release__12Unk_800B5968` |
+| `func_800D7264` | `obj->update(steps)` | vtable | matching | `advance__12Unk_800B5968l` |
+| `func_800D7294` | clear colour from props, `UiElement::render` | vtable | matching | `render__12Unk_800B5968` |
+| `func_800D7318` | `UiElement::reset`, flag 0x10000 on the model, animation 0 | vtable | matching | `reset__12Unk_800B5968` |
+| `func_800D736C`..`func_800D73CC` | empty actions (`vfunc74`..`vfunc71`, release*/press*, `select`); presses return 1 | vtable | matching | the slot names with `__12Unk_800B5968` |
+
+## Reported to the coordinator
+- Renames (status auto, the compiler's names for the class's members): `D_800B5968 ->
+  _vt.12Unk_800B5968`, `func_800D71F0 -> _._12Unk_800B5968`, `func_800D7214 -> __12Unk_800B5968`; the
+  slots as in the table. After the vtable and destructor renames, drop the `.set` and the
+  destructor's `NON_MATCHING`.
