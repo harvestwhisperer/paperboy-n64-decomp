@@ -78,109 +78,40 @@ class GameObject : public DispatchEntity {
 
     GameObject();
 
-    // Slots 22-56, after MessageEntity's vfunc20 and destructor; the inline ones are in-class,
-    // the others are defined in game_object.
+    // Slots 22-56, after MessageEntity's vfunc20 and destructor; the inline ones are defined
+    // after the class, the others in game_object.
     virtual void openSounds();                     // opens the sound bank
     virtual void setWorldObject(WorldObject* obj);    // sets the world object
     virtual void release();                     // releases everything
-    virtual void init() {
-    }
-    GameObject* getParent() {
-        return parent;
-    }
-    void setParent(GameObject* p) {
-        parent = p;
-    }
-    void GameObject_SetNext(GameObject* obj) {
-        next = obj;
-    }
-    GameObject* GameObject_GetNext() {
-        return next;
-    }
-    WorldObject* getWorldObject() {
-        return obj;
-    }
-    u32 isInstanced() {
-        return (flags >> 5) & 1;
-    }
-    u32 keepsSoundVolume() {
-        return (flags >> 9) & 1;
-    }
-    u32 func_800FA9FC() {
-        return (flags >> 8) & 1;
-    }
-    u32 func_800FA9EC() {
-        return (flags >> 10) & 1;
-    }
-    u32 func_800FA9E0() {
-        return (flags >> 16) & 1;
-    }
-    void func_800FA9CC() {
-        flags |= GAMEOBJ_10000;
-    }
-    u32 func_800FA9BC() {
-        return (flags >> 17) & 1;
-    }
-    void func_800FA9A8() {
-        flags |= GAMEOBJ_20000;
-    }
-    void setCoin(s32 on) {
-        if (on) {
-            flags |= GAMEOBJ_COIN;
-        } else {
-            flags &= ~GAMEOBJ_COIN;
-        }
-    }
-    u32 hasCoin() {
-        return (flags >> 11) & 1;
-    }
-    void setCoinDropped(s32 on) {
-        if (on) {
-            flags |= GAMEOBJ_COIN_DROPPED;
-        } else {
-            flags &= ~GAMEOBJ_COIN_DROPPED;
-        }
-    }
-    u32 isCoinDropped() {
-        return (flags >> 12) & 1;
-    }
-    void func_800FA910(s32 on) {
-        if (on) {
-            flags |= GAMEOBJ_2000;
-        } else {
-            flags &= ~GAMEOBJ_2000;
-        }
-    }
-    u32 func_800FA900() {
-        return (flags >> 13) & 1;
-    }
-    Path* getPaths() {
-        return items;
-    }
-    Region* getRegions() {
-        return spheres;
-    }
-    GroupDef* getGroupDefs() {
-        return blobs;
-    }
-    s32* getValues() {
-        return values;
-    }
-    ObjectRecord_Props* getProps() {
-        return props;
-    }
-    s32 hasProps() {
-        return props != NULL;
-    }
-    ObjectDesc* getDesc() {
-        return desc;
-    }
-    CollisionGridLink* getLink() {
-        return &link;
-    }
-    void copyPosition(Vec3f* out) {
-        *out = pos;
-    }
+    virtual void init() asm("func_800FAA60");
+    GameObject* getParent();
+    void setParent(GameObject* p);
+    void GameObject_SetNext(GameObject* obj);
+    GameObject* GameObject_GetNext();
+    WorldObject* getWorldObject();
+    u32 isInstanced();
+    u32 keepsSoundVolume();
+    u32 func_800FA9FC();
+    u32 func_800FA9EC();
+    u32 func_800FA9E0();
+    void func_800FA9CC();
+    u32 func_800FA9BC();
+    void func_800FA9A8();
+    void setCoin(s32 on);
+    u32 hasCoin();
+    void setCoinDropped(s32 on);
+    u32 isCoinDropped();
+    void func_800FA910(s32 on);
+    u32 func_800FA900();
+    Path* getPaths();
+    Region* getRegions();
+    GroupDef* getGroupDefs();
+    s32* getValues();
+    ObjectRecord_Props* getProps();
+    s32 hasProps();
+    ObjectDesc* getDesc();
+    CollisionGridLink* getLink();
+    void copyPosition(Vec3f* out);
     virtual void advance(s32 steps);            // advances the effects
     virtual s32 render();                      // draws
     virtual void startObject();                     // starts: coin check, sounds
@@ -191,68 +122,27 @@ class GameObject : public DispatchEntity {
     virtual void getMotion(Vec3f* v, f32* f);
     virtual void setMotion(Vec3f* v, f32 f);
     virtual void shoot(Vec3f* axes, Vec3f* local, const char* name); // attaches a new object
-    virtual void nextAnim() {
-    }
-    virtual void prevAnim() {
-    }
-    u32 isPassThrough() {
-        return (flags >> 7) & 1;
-    }
-    u32 GameObject_IsActive() {
-        return flags & GAMEOBJ_ACTIVE;
-    }
-    u32 isRemoved() {
-        return (flags >> 1) & 1;
-    }
-    u32 isHidden() {
-        return (flags >> 15) & 1;
-    }
-    s32 isRetired() {
-        return unkD0;
-    }
-    s32 canPlaySounds() {
-        s32 on;
-
-        if (flags & (GAMEOBJ_SOUND_4 | GAMEOBJ_SOUND_8)) {
-            on = unkD0 == 0;
-        } else {
-            on = 0;
-        }
-        return on;
-    }
-    u32 soundsEnabled() {
-        return (flags >> 3) & 1;
-    }
-    void enableSounds() {
-        flags |= GAMEOBJ_SOUND_8;
-    }
-    void disableSounds() {
-        flags &= ~GAMEOBJ_SOUND_8;
-    }
-    u32 isFrozen() {
-        return (flags >> 4) & 1;
-    }
+    virtual void nextAnim() asm("func_800FA880");
+    virtual void prevAnim() asm("func_800FA878");
+    u32 isPassThrough();
+    u32 GameObject_IsActive();
+    u32 isRemoved();
+    u32 isHidden();
+    s32 isRetired();
+    s32 canPlaySounds();
+    u32 soundsEnabled();
+    void enableSounds();
+    void disableSounds();
+    u32 isFrozen();
     virtual void remove();                     // removes it from the world
     virtual void hide();                     // hides it
     virtual void retire();
-    virtual void freeze(s32 arg, f32 value) {
-        flags |= GAMEOBJ_10;
-    }
-    virtual void unfreeze() {
-        flags &= ~GAMEOBJ_10;
-    }
-    u32 isOnGround() {
-        return (flags >> 6) & 1;
-    }
-    void setOnGround() {
-        flags |= GAMEOBJ_NO_Z;
-    }
-    void clearOnGround() {
-        flags &= ~GAMEOBJ_NO_Z;
-    }
-    u8 getRecordId() {
-        return unk64;
-    }
+    virtual void freeze(s32 arg, f32 value) asm("func_800FA7BC");
+    virtual void unfreeze() asm("func_800FA7A8");
+    u32 isOnGround();
+    void setOnGround();
+    void clearOnGround();
+    u8 getRecordId();
     virtual void playBankSound(s32 id);               // plays a sound of the bank
     virtual void playSound(s32 id);               // the same, by game sound id
     virtual void stopSound();
@@ -301,7 +191,7 @@ class GameObject : public DispatchEntity {
     u8 getGroupDefCount();
     u8 getRegionCount();
     u8 getPathCount();
-    void func_800F9EE4() asm("func_800F9EE4");
+    void func_800F9EE4(ObjectRecord* rec) asm("func_800F9EE4");
     void checkCoin();
     void setScale(f32 scale);
     f32 getScale();
@@ -322,5 +212,214 @@ class GameObject : public DispatchEntity {
     void allocChildren(u32 count);
 };
 SIZE_ASSERT(GameObject, 0xD4);
+
+// The inline members, defined in declaration order: game_object (#pragma implementation) emits
+// them last, in reverse order of definition.
+inline void GameObject::init() {
+
+}
+
+inline GameObject* GameObject::getParent() {
+    return parent;
+}
+
+inline void GameObject::setParent(GameObject* p) {
+    parent = p;
+}
+
+inline void GameObject::GameObject_SetNext(GameObject* obj) {
+    next = obj;
+}
+
+inline GameObject* GameObject::GameObject_GetNext() {
+    return next;
+}
+
+inline WorldObject* GameObject::getWorldObject() {
+    return obj;
+}
+
+inline u32 GameObject::isInstanced() {
+    return (flags >> 5) & 1;
+}
+
+inline u32 GameObject::keepsSoundVolume() {
+    return (flags >> 9) & 1;
+}
+
+inline u32 GameObject::func_800FA9FC() {
+    return (flags >> 8) & 1;
+}
+
+inline u32 GameObject::func_800FA9EC() {
+    return (flags >> 10) & 1;
+}
+
+inline u32 GameObject::func_800FA9E0() {
+    return (flags >> 16) & 1;
+}
+
+inline void GameObject::func_800FA9CC() {
+    flags |= GAMEOBJ_10000;
+}
+
+inline u32 GameObject::func_800FA9BC() {
+    return (flags >> 17) & 1;
+}
+
+inline void GameObject::func_800FA9A8() {
+    flags |= GAMEOBJ_20000;
+}
+
+inline void GameObject::setCoin(s32 on) {
+    if (on) {
+        flags |= GAMEOBJ_COIN;
+    } else {
+        flags &= ~GAMEOBJ_COIN;
+    }
+}
+
+inline u32 GameObject::hasCoin() {
+    return (flags >> 11) & 1;
+}
+
+inline void GameObject::setCoinDropped(s32 on) {
+    if (on) {
+        flags |= GAMEOBJ_COIN_DROPPED;
+    } else {
+        flags &= ~GAMEOBJ_COIN_DROPPED;
+    }
+}
+
+inline u32 GameObject::isCoinDropped() {
+    return (flags >> 12) & 1;
+}
+
+inline void GameObject::func_800FA910(s32 on) {
+    if (on) {
+        flags |= GAMEOBJ_2000;
+    } else {
+        flags &= ~GAMEOBJ_2000;
+    }
+}
+
+inline u32 GameObject::func_800FA900() {
+    return (flags >> 13) & 1;
+}
+
+inline Path* GameObject::getPaths() {
+    return items;
+}
+
+inline Region* GameObject::getRegions() {
+    return spheres;
+}
+
+inline GroupDef* GameObject::getGroupDefs() {
+    return blobs;
+}
+
+inline s32* GameObject::getValues() {
+    return values;
+}
+
+inline ObjectRecord_Props* GameObject::getProps() {
+    return props;
+}
+
+inline s32 GameObject::hasProps() {
+    return props != NULL;
+}
+
+inline ObjectDesc* GameObject::getDesc() {
+    return desc;
+}
+
+inline CollisionGridLink* GameObject::getLink() {
+    return &link;
+}
+
+inline void GameObject::copyPosition(Vec3f* out) {
+    *out = pos;
+}
+
+inline void GameObject::nextAnim() {
+
+}
+
+inline void GameObject::prevAnim() {
+
+}
+
+inline u32 GameObject::isPassThrough() {
+    return (flags >> 7) & 1;
+}
+
+inline u32 GameObject::GameObject_IsActive() {
+    return flags & GAMEOBJ_ACTIVE;
+}
+
+inline u32 GameObject::isRemoved() {
+    return (flags >> 1) & 1;
+}
+
+inline u32 GameObject::isHidden() {
+    return (flags >> 15) & 1;
+}
+
+inline s32 GameObject::isRetired() {
+    return unkD0;
+}
+
+inline s32 GameObject::canPlaySounds() {
+    s32 on;
+
+    if (flags & (GAMEOBJ_SOUND_4 | GAMEOBJ_SOUND_8)) {
+        on = unkD0 == 0;
+    } else {
+        on = 0;
+    }
+    return on;
+}
+
+inline u32 GameObject::soundsEnabled() {
+    return (flags >> 3) & 1;
+}
+
+inline void GameObject::enableSounds() {
+    flags |= GAMEOBJ_SOUND_8;
+}
+
+inline void GameObject::disableSounds() {
+    flags &= ~GAMEOBJ_SOUND_8;
+}
+
+inline u32 GameObject::isFrozen() {
+    return (flags >> 4) & 1;
+}
+
+inline void GameObject::freeze(s32 arg, f32 value) {
+    flags |= GAMEOBJ_10;
+}
+
+inline void GameObject::unfreeze() {
+    flags &= ~GAMEOBJ_10;
+}
+
+inline u32 GameObject::isOnGround() {
+    return (flags >> 6) & 1;
+}
+
+inline void GameObject::setOnGround() {
+    flags |= GAMEOBJ_NO_Z;
+}
+
+inline void GameObject::clearOnGround() {
+    flags &= ~GAMEOBJ_NO_Z;
+}
+
+inline u8 GameObject::getRecordId() {
+    return unk64;
+}
 
 #endif

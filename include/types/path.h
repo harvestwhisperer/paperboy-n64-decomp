@@ -53,6 +53,7 @@ class Path {
     void translate(Vec3f* offset);
     ~Path();
     Path();
+    void func_80113060(Path* other) asm("func_80113060");
 };
 SIZE_ASSERT(Path, 0x30);
 

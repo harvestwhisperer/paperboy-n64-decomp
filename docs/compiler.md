@@ -805,3 +805,11 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   `u8*` folds the 1 into the table's address (`draw__11TrailEffect`).
 - A product the ROM loads first (`e->scale * anim->unk40` before `speed * 30.0f`) is a local
   computed before the expression that uses it (`begin__15AnimationMotion`).
+- The four main TUs with a static constructor/destructor pair (`game_main`, `n64_app`,
+  `gol_font_base`, `tiled_surface`) were compiled `-O3` (2.8.1: `-O2` plus `-finline-functions`):
+  every function small enough to inline is deferred and written at the end of the TU in reverse
+  order of definition, the static pair (created last, `I` after `D`) first; larger functions
+  come out in place. With the source in that order, n64_app matches whole and game_main's and
+  tiled_surface's pairs and functions match. The tail of small functions after `_GLOBAL_.D`
+  (`gol_font_base_inline`, `tiled_surface_methods`) is the same TU's, inlined into its earlier
+  callers. Needs a per-file `-O3` (pass 8; until then the pairs are `NON_MATCHING`).

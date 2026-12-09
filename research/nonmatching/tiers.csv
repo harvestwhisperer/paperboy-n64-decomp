@@ -174,8 +174,6 @@ testCollision__10GameObjectP10GameObjectPfP5Vec3fT3,src/seg2/game_object,2,"the 
 shoot__10GameObjectP5Vec3fT1PCc,src/seg2/game_object,3,"draft: frame 0x50 bytes larger, flag test and register allocation"
 showDebugBox__10GameObjectG5Vec3fN31,src/seg2/game_object,3,"draft: clamp loop and literal order differ (0x2EC vs 0x2DC)"
 showDebugBoxes__10GameObject,src/seg2/game_object,3,"draft: per-node matrix maths unverified"
-openSounds__10GameObject,src/seg2/game_object,1,"second name copy's arguments set in the other order (delay slots)"
-checkCoin__10GameObject,src/seg2/game_object,1,"given = FALSE scheduled one instruction early"
 ObjectGroup_BuildAll,src/seg2/object_record,3,"draft: the group arrays' loops differ (0x28C vs 0x290)"
 getAt__15ObjectGroupIterUl,src/seg2/object_record,3,"draft: the description walk is shaped differently"
 next__15ObjectGroupIter,src/seg2/object_record,2,"first branch and the description search laid out differently; count is reloaded in the ROM"
@@ -511,3 +509,24 @@ advance__6Playerl,src/seg2/player,3,draft: 11 instructions short; register alloc
 custom__6PlayerUc,src/seg2/player,3,draft: 0x54 bytes longer and a frame 0x28 larger (the ROM shares the vector slots between cases); case bodies laid out differently
 render__6Player,src/seg2/player,3,draft: 0x58 bytes longer; one more saved float register and the house-arrow loop allocated differently
 update__13DrivingMotionl,src/seg2/driving_motion,3,draft written section by section from the asm (0x31B8 bytes vs 0x3270): unverified; frame 0x88 smaller (the ROM keeps a separate slot for most temporaries)
+_GLOBAL_.I.gGameContext,src/main/game_main,1,same code; -O2 emits it after _GLOBAL_.D (the ROM's order comes from -O3)
+_GLOBAL_.D.gGameContext,src/main/game_main,1,same code; -O2 emits it before _GLOBAL_.I (the ROM's order comes from -O3)
+_GLOBAL_.I.gN64Platform,src/main/n64_app,1,same code; -O2 emits it after the TU's functions and _GLOBAL_.D (the ROM's order comes from -O3)
+_GLOBAL_.D.gN64Platform,src/main/n64_app,1,same code; -O2 emits it after the TU's functions (the ROM's order comes from -O3)
+_GLOBAL_.I.gFontTexture,src/main/gol_font_base,1,same code; -O2 emits it after _GLOBAL_.D (the ROM's order comes from -O3)
+_GLOBAL_.D.gFontTexture,src/main/gol_font_base,1,same code; -O2 emits it before _GLOBAL_.I (the ROM's order comes from -O3)
+_GLOBAL_.I.gBmpReader,src/main/tiled_surface,1,same code; -O2 emits it after _GLOBAL_.D (the ROM's order comes from -O3)
+_GLOBAL_.D.gBmpReader,src/main/tiled_surface,1,same code; -O2 emits it before _GLOBAL_.I (the ROM's order comes from -O3)
+func_8003DCA4,src/main/mus_audio_driver,1,same code (_._7GolFile from init's local GolFile); emitted after the vtables, not before MusAudioDriver_IsPaused
+_._15ObjectGroupIter,src/seg2/object_record,2,the empty destructor is defined inline before its users; -O2 never emits it in place (-O3 would: docs/compiler.md)
+__15ObjectGroupIter,src/seg2/object_record,2,the empty constructor is defined inline before its users; -O2 never emits it in place (-O3 would: docs/compiler.md)
+_._11ObjectGroup,src/seg2/object_record,2,in-class destructor; -O2 never emits it in place (-O3 would: docs/compiler.md)
+__11ObjectGroup,src/seg2/object_record,2,in-class constructor; -O2 never emits it in place (-O3 would: docs/compiler.md)
+slamNearby__17GameObjectManagerP10GameObject,src/seg2/game_object_manager,1,"the message takes its stack slot after the two vectors (the ROM declares it first: needs DispatchMessage() and an inline setter)"
+makeObject__17GameObjectManagerP12ObjectRecordl,src/seg2/game_object_manager,2,"same blocks and calls; saved-register numbering (the scripted-object copy takes s4, the ROM s7) and some scheduling"
+drawWorld__15TrackObjManager,src/seg2/track_obj_manager,1,"this and the object manager swap s4/s5"
+updateCamera__11ChaseCamerall,src/seg2/chase_camera,3,"draft: the ROM inlines attachToPlayer, updateSlope and stepSpring (0x5FC vs 0x768)"
+updateTargets__11ChaseCameral,src/seg2/chase_camera,3,"draft: logic from the asm, unverified (0x730 vs 0x720)"
+updateView__11ChaseCameral,src/seg2/chase_camera,3,"draft: logic from the asm, unverified (0xBF0 vs 0xC18)"
+N64TiledSurface_DrawRegion,src/main/n64_tiled_surface,3,"draft: logic and display-list words from the asm, unverified (0xB68 vs 0xBAC)"
+interpret__14ScriptedObjectPUc,src/seg2/scripted_object,3,"draft: every opcode written from the asm, unverified (0x3014 vs 0x3568)"

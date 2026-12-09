@@ -1,3 +1,4 @@
+#pragma implementation "collision_grid.h"
 #include "common.h"
 #include "types/game.h"
 #include "types/collision_grid.h"
@@ -274,23 +275,29 @@ void CollisionBand::insertSorted(GameObject* obj) {
     }
 }
 
+// obj's link node of band b's parity.
+static inline CollisionGridNode* bandNode(CollisionBand* b, GameObject* obj) {
+    CollisionGridLink* link = &obj->link;
+    return &link->nodes[b->parity];
+}
+
 // Removes obj from this band.
 #ifdef NON_MATCHING
 void CollisionBand::unlink(GameObject* obj) {  // differs: register allocation in the first unlink
-    CollisionGridNode* n = node(obj);
+    CollisionGridNode* n = bandNode(this, obj);
     if (n->prev != NULL) {
         n->prev->link.nodes[parity].next = n->next;
     } else {
         head = n->next;
     }
-    n = node(obj);
+    n = bandNode(this, obj);
     if (n->next != NULL) {
         n->next->link.nodes[parity].prev = n->prev;
     } else {
         tail = n->prev;
     }
-    node(obj)->next = NULL;
-    node(obj)->prev = NULL;
+    bandNode(this, obj)->next = NULL;
+    bandNode(this, obj)->prev = NULL;
 }
 #else
 INCLUDE_ASM("src/seg2/collision_grid", unlink__13CollisionBandP10GameObject);
@@ -1089,15 +1096,5 @@ s32 WorldCollision::testAndSeparate(GameObject* a, GameObject* b) {
     return r;
 }
 
-// The out-of-line copies of CollisionBand's inline members (header). #pragma implementation
-// would emit them, but also CollisionGrid_Entry's constructor and destructor and
-// CollisionBand::node, which the ROM does not have.
-INCLUDE_ASM("src/seg2/collision_grid", func_800EF490__13CollisionBand);
-
-INCLUDE_ASM("src/seg2/collision_grid", func_800EF498__13CollisionBand);
-
-INCLUDE_ASM("src/seg2/collision_grid", set__13CollisionBandl);
-
-INCLUDE_ASM("src/seg2/collision_grid", _._13CollisionBand);
-
-INCLUDE_ASM("src/seg2/collision_grid", __13CollisionBand);
+// CollisionBand's inline members come out here, after the ordinary functions (#pragma
+// implementation): func_800EF490, func_800EF498, set, the destructor and the constructor.

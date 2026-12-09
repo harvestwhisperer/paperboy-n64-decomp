@@ -20,8 +20,8 @@
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
 | `Game_InitHeaps` | heap setup | `Game_Main` | NON_MATCHING tier 2 | |
-| `_GLOBAL_.I.gGameContext` | static constructor of `gGameContext` | `.ctors` | asm (see below) | `_GLOBAL_.I.D_8006A480` |
-| `_GLOBAL_.D.gGameContext` | static destructor of `gGameContext` | `.dtors` | asm (see below) | `_GLOBAL_.D.D_8006A480` |
+| `_GLOBAL_.I.gGameContext` | static constructor of `gGameContext` | `.ctors` | NON_MATCHING tier 1 (order only; see below) | `_GLOBAL_.I.Game_InitHeaps` (the compiler's name) |
+| `_GLOBAL_.D.gGameContext` | static destructor of `gGameContext` | `.dtors` | NON_MATCHING tier 1 (order only) | `_GLOBAL_.D.Game_InitHeaps` |
 | `Error_Halt` | fatal error handler | many | matching | |
 | `__assert` | assertion handler | many | matching | |
 | `Game_Main` | main | boot | matching | |
@@ -38,5 +38,14 @@
   (`game_main`, `n64_app`, `gol_font_base`, `tiled_surface`). Only `-O3`/`-finline-functions` emits I
   before D, and it emits the whole TU in reverse order. So the pair stays asm and
   `gGameContext` stays `extern`.
+- Pass 8: the TU was compiled with `-O3` (GCC 2.8.1: `-O2 -finline-functions`). Under it every
+  function small enough to inline (`Error_Halt`, `__assert`, `Game_Main`, the static pair) is
+  deferred and written at the end of the TU in reverse order of definition, the static pair
+  first (it is created last); `Game_InitHeaps` is too large and comes out in place. Source
+  order `Game_InitHeaps`, `GameContext gGameContext;`, `Game_Main`, `__assert`, `Error_Halt`
+  gives the ROM's order, and `_GLOBAL_.I`/`_GLOBAL_.D`, `Error_Halt`, `__assert`, `Game_Main`
+  all match (`build/scratch` experiment). Needs a per-file `-O3` in the Makefile (reported).
+  Until then the global is defined under `NON_MATCHING` (tier 1: same code, other order). The
+  compiler names the pair after the TU's first global definition: `_GLOBAL_.I.Game_InitHeaps`.
 - `Error_Halt`/`__assert`/`Game_Main` are ordinary functions: an unreferenced
   non-member `inline` function is never emitted.

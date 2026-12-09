@@ -34,10 +34,8 @@ class ChaseCamera : public CameraDriver {
     /* 0x208 */ Vec3f unk208;
     /* 0x214 */ Vec3f unk214;
     /* 0x220 */ Vec3f unk220;
-    /* 0x22C */ f32 unk22C;
-    /* 0x230 */ f32 unk230;
-    /* 0x234 */ void* unk234;
-    /* 0x238 */ f32 unk238;
+    /* 0x22C */ Vec3f unk22C;   // the centre of unk458 (updateView)
+    /* 0x238 */ f32 unk238;    // its radius
     /* 0x23C */ Vec3f unk23C;
     /* 0x248 */ Vec3f unk248;
     /* 0x254 */ Vec3f unk254;

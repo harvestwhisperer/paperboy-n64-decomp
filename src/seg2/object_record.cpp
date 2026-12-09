@@ -419,10 +419,16 @@ void ObjectGroupIter::start(ObjectGroup* group) {
     iterStart(this, group);
 }
 
-// The iterator's in-class destructor and constructor, out of line.
+#ifdef NON_MATCHING
+// The iterator's destructor and constructor, out of line (both empty; defined inline above,
+// before their users here, and called by other TUs).
+// differs: -O2 inlines them into this TU's users and emits them, deferred, at the end of .text
+// only if needed; the ROM has them here and inlined too, as -O3 would lay it out
+#else
 INCLUDE_ASM("src/seg2/object_record", _._15ObjectGroupIter);
 
 INCLUDE_ASM("src/seg2/object_record", __15ObjectGroupIter);
+#endif
 
 // The group's arrays go (release, inlined here).
 static inline void groupRelease(ObjectGroup* g) {
@@ -463,10 +469,15 @@ void ObjectGroup::setup(u32 numObjects, u32 numDescs) {
     }
 }
 
-// The group's in-class destructor and constructor, out of line.
+#ifdef NON_MATCHING
+// The group's destructor and constructor (in-class, types/object_group.h), out of line.
+// differs: -O2 inlines them into this TU's users and emits no copy; the ROM has them here and
+// inlined too, as -O3 would lay it out
+#else
 INCLUDE_ASM("src/seg2/object_record", _._11ObjectGroup);
 
 INCLUDE_ASM("src/seg2/object_record", __11ObjectGroup);
+#endif
 
 // Frees what the record holds.
 void ObjectRecord::freeArrays() {

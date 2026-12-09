@@ -669,8 +669,13 @@ s32 GolFontBase::drawGlyphs(u32 count, GolRenderDevice* device, s32 x, s32 y, f3
 INCLUDE_ASM("src/main/gol_font_base", drawGlyphs__11GolFontBaseUlP15GolRenderDevicellffP7GolRectl);
 #endif
 
-// The static constructor and destructor of D_8008CA40. Defined in C, the global gets them in
-// the other order (research/decomp/main_tu_8260.md).
+#ifdef NON_MATCHING
+// The font's draw surface; the compiler writes its static constructor and destructor.
+// differs: -O2 emits _GLOBAL_.D before _GLOBAL_.I; under -O3 they come out in the ROM's order
+// (docs/compiler.md, research/decomp/main_gol_font_base.md)
+GolPalettedTexture gFontTexture;
+#else
 INCLUDE_ASM("src/main/gol_font_base", _GLOBAL_.I.gFontTexture);
 
 INCLUDE_ASM("src/main/gol_font_base", _GLOBAL_.D.gFontTexture);
+#endif

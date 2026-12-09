@@ -8,6 +8,7 @@
 #include "common.h"
 #include "types/long_name_table.h"
 #include "types/surface/color.h"
+#include "types/effect_type4_record.h"
 
 class GolRenderDevice;
 class GolModelBase;
@@ -32,6 +33,17 @@ struct ObjectDesc;
 class GolSkeletonBase;
 
 #define TRACKOBJ_MAX_RESOURCES 1500
+
+// The Master.EDB record TrackObjManager::makeBillboard reads (one of the EffectRecord kinds; which
+// one is open): the billboard's size and a vector it copies but does not use.
+struct Unk_800CA08C : EffectRecord {
+    /* 0x20 */ s32 unk20;
+    /* 0x24 */ f32 width;
+    /* 0x28 */ f32 height;
+    /* 0x2C */ u8 pad2C[0xC];
+    /* 0x38 */ EffectRecordVec3 unk38;
+};
+SIZE_ASSERT(Unk_800CA08C, 0x44);
 
 // The track-object manager (gTrackObjManager): loads the resources of track objects by name, each
 // once, counting its users (`refs`, `items`, indexed by the name table's value - 1), and

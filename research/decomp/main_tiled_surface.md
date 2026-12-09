@@ -30,8 +30,8 @@
 | `computeGrid__12TiledSurface` | computes rowCount/colCount and the tile sizes; then sets up the tiles | `vfunc5` | NON_MATCHING tier 1 (size and the `col * maxH` induction variable swap s4/s5) | |
 | `computeGridPow2__12TiledSurface` | the same for power-of-two square tiles | `computeGrid__12TiledSurface` | NON_MATCHING tier 1 (loop-counter registers) | |
 | `setupTiles__12TiledSurface` | sets up each tile not yet set up (`GolSurface::unk22 & 1`): flags, colour key, `vfunc4` | both above | matching | |
-| `_GLOBAL_.I.gBmpReader` | static init: constructs `gBmpReader` (`GolBmpFile`) and `gTgaReader` (`GolTgaFile`) | `.ctors` | asm (compiler-made; see below) | |
-| `_GLOBAL_.D.gBmpReader` | static fini: destroys them | `.dtors` | asm | |
+| `_GLOBAL_.I.gBmpReader` | static init: constructs `gBmpReader` (`GolBmpFile`) and `gTgaReader` (`GolTgaFile`) | `.ctors` | NON_MATCHING tier 1 (order only; see below) | `_GLOBAL_.I.load__12TiledSurface` (the compiler's name) |
+| `_GLOBAL_.D.gBmpReader` | static fini: destroys them | `.dtors` | NON_MATCHING tier 1 (order only) | `_GLOBAL_.D.load__12TiledSurface` |
 
 ## TU boundary
 - Cut made in pass 3 (us 0x1B9A0, pal 0x1B9B0; no junk pad, the cut is 16-aligned).
@@ -59,3 +59,13 @@
 - TU cut made at us 0x1B9A0 (pass 3). `gBmpReader`/`gTgaReader` are this TU's: their `extern`
   lines belong in a `tiled_surface.h` (as `GolBmpFile`/`GolTgaFile`), not `gol_font_base.h`; `gol_texture_set`
   would include it.
+
+## Pass 8
+- `gBmpReader`/`gTgaReader` are declared as `GolBmpFile`/`GolTgaFile` in the new
+  `src/main/tiled_surface.h` (`gol_font_base.h` includes it for its users); the draft defines
+  them under `NON_MATCHING`.
+- Compiled `-O3` (with the globals defined), `load`, `setupTiles` and the static pair match and
+  come out in the ROM's order (the grid functions differ as under `-O2`). Under `-O3` the
+  33 small functions of `tiled_surface_methods` would be this TU's deferred tail (reverse
+  order of definition after `_GLOBAL_.D`): the cut at 0x1B9A0 is likely not a TU boundary
+  (reported; see `main_n64_app.md`, `main_game_main.md`).

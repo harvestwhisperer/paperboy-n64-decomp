@@ -45,6 +45,18 @@
 #include "src/seg2/motion_state_factory.h"
 #include "src/seg2/collision_manager.h"
 #include "src/seg2/effect_master.h"
+#include "src/seg2/input_router.h"
+#include "src/seg2/game_settings.h"
+#include "src/seg2/level_table.h"
+#include "src/seg2/ui_commands.h"
+#include "src/seg2/ui_manager.h"
+#include "types/strict_path_motion.h"
+#include "types/newspaper.h"
+#include "types/input_router.h"
+#include "types/game_settings.h"
+#include "types/level_table.h"
+#include "types/ui_manager.h"
+#include "types/headline_db.h"
 
 static inline f32 absf(f32 x) {
     return x < 0.0f ? -x : x;
@@ -446,7 +458,1091 @@ void ScriptedObject::handleEvent(s32 key) {  // differs: layout of the command s
 INCLUDE_ASM("src/seg2/scripted_object", handleEvent__14ScriptedObjectl);
 #endif
 
+// The interpreter's vector helpers.
+static inline void Vec3f_add(Vec3f* out, Vec3f* a, Vec3f* b) {
+    out->x = a->x + b->x;
+    out->y = a->y + b->y;
+    out->z = a->z + b->z;
+}
+
+static inline void Vec3f_sub(Vec3f* out, Vec3f* a, Vec3f* b) {
+    out->x = a->x - b->x;
+    out->y = a->y - b->y;
+    out->z = a->z - b->z;
+}
+
+static inline void Vec3f_scale(Vec3f* out, Vec3f* v, f32 s) {
+    out->x = v->x * s;
+    out->y = v->y * s;
+    out->z = v->z * s;
+}
+
+static inline f32 Vec3f_dot(Vec3f* a, Vec3f* b) {
+    return a->x * b->x + a->y * b->y + a->z * b->z;
+}
+
+static inline void Vec3f_cross(Vec3f* out, Vec3f* a, Vec3f* b) {
+    f32 x = a->y * b->z - a->z * b->y;
+    f32 y = a->z * b->x - a->x * b->z;
+    f32 z = a->x * b->y - a->y * b->x;
+    out->x = x;
+    out->y = y;
+    out->z = z;
+}
+
+static inline void Vec3f_zero(Vec3f* v) {
+    v->z = 0.0f;
+    v->y = 0.0f;
+    v->x = 0.0f;
+}
+
+static inline s32 Vec3f_isZero(Vec3f* v) {
+    s32 r = FALSE;
+
+    if (v->x == 0.0f && v->y == 0.0f && v->z == 0.0f) {
+        r = TRUE;
+    }
+    return r;
+}
+
+// Makes `up` perpendicular to `dir` (in their plane), normalized.
+static inline void keepUp(Vec3f* dir, Vec3f* up) {
+    Vec3f side;
+
+    Vec3f_cross(&side, dir, up);
+    Vec3f_cross(up, &side, dir);
+    vec3_normalize(up, up);
+}
+
+// Makes `dir` perpendicular to `up` (in their plane); both normalized.
+static inline void faceAlong(Vec3f* dir, Vec3f* up) {
+    Vec3f side;
+
+    Vec3f_cross(&side, dir, up);
+    Vec3f_cross(dir, up, &side);
+    vec3_normalize(dir, dir);
+    vec3_normalize(up, up);
+}
+
+// Runs a command list of the script: `code[1]` bytes of commands after a two-byte header, each
+// an opcode and its arguments (readArg: a variable, a constant, a group, a path or a sphere). The
+// tests (0x29..0x35) set `cond`; once a test has run (`tested`), the commands after it run only
+// while `cond` holds, until 0x33 ends the conditional run. Nothing runs while the object is out
+// of the world.
+#ifdef NON_MATCHING
+void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the asm, unverified)
+    s32 cond = TRUE;
+    s32 tested = FALSE;
+    u8 index;
+    s32 size;
+    Vec3f a;
+    Vec3f b;
+    Vec3f c;
+    Vec3f d;
+    f32 f;
+
+    if (isRemoved()) {
+        return;
+    }
+    u8* end = code + 2 + code[1];
+    code += 2;
+    while (code < end) {
+        u8 op = *code++;
+        switch (op) {
+            // Tests.
+            case 0x29:  // the argument is non-zero
+                cond = readArg(&code, NULL);
+                tested = TRUE;
+                break;
+            case 0x2A:  // the argument is zero
+                cond = readArg(&code, NULL) == 0;
+                tested = TRUE;
+                break;
+            case 0x2B: {  // equal
+                u8 x = readArg(&code, NULL);
+                cond = x == (u8)readArg(&code, NULL);
+                tested = TRUE;
+                break;
+            }
+            case 0x2C: {  // not equal
+                u8 x = readArg(&code, NULL);
+                cond = x != (u8)readArg(&code, NULL);
+                tested = TRUE;
+                break;
+            }
+            case 0x2D: {  // less
+                u8 x = readArg(&code, NULL);
+                cond = x < (u8)readArg(&code, NULL);
+                tested = TRUE;
+                break;
+            }
+            case 0x2E: {  // less or equal
+                u8 x = readArg(&code, NULL);
+                cond = (u8)readArg(&code, NULL) >= x;
+                tested = TRUE;
+                break;
+            }
+            case 0x2F: {  // greater
+                u8 x = readArg(&code, NULL);
+                cond = (u8)readArg(&code, NULL) < x;
+                tested = TRUE;
+                break;
+            }
+            case 0x30: {  // greater or equal
+                u8 x = readArg(&code, NULL);
+                cond = x >= (u8)readArg(&code, NULL);
+                tested = TRUE;
+                break;
+            }
+            case 0x31:  // inside a sphere (this object, or any of a group's)
+                if (*code == 0x44) {
+                    u8 g = readArg(&code, NULL);
+                    cond = groups[g].anyInSphere(&spheres[(u8)readArg(&code, NULL)]);
+                } else {
+                    cond = isInRegion(&spheres[(u8)readArg(&code, NULL)]);
+                }
+                tested = TRUE;
+                break;
+            case 0x32:  // outside a sphere
+                if (*code == 0x44) {
+                    u8 g = readArg(&code, NULL);
+                    cond = groups[g].anyInSphere(&spheres[(u8)readArg(&code, NULL)]) == 0;
+                } else {
+                    cond = isInRegion(&spheres[(u8)readArg(&code, NULL)]) == 0;
+                }
+                tested = TRUE;
+                break;
+            case 0x33:  // end of the conditional run
+                tested = FALSE;
+                break;
+            case 0x34:  // or
+                if (!cond) {
+                    cond = readArg(&code, NULL);
+                } else {
+                    readArg(&code, NULL);
+                }
+                tested = TRUE;
+                break;
+            case 0x35:  // not
+                tested = TRUE;
+                cond = !cond;
+                break;
+
+            // Variables.
+            case 0x36: {  // set
+                u8 x = readArg(&code, NULL);
+                readArg(&code, &index);
+                if (!tested || cond) {
+                    vars[index] = x;
+                }
+                break;
+            }
+            case 0x37: {  // add
+                u8 x = readArg(&code, NULL);
+                u8 v = readArg(&code, &index);
+                if (!tested || cond) {
+                    vars[index] = x + v;
+                }
+                break;
+            }
+            case 0x38: {  // subtract
+                u8 x = readArg(&code, NULL);
+                u8 v = readArg(&code, &index);
+                if (!tested || cond) {
+                    vars[index] = v - x;
+                }
+                break;
+            }
+            case 0x39: {  // multiply
+                u8 x = readArg(&code, NULL);
+                u8 v = readArg(&code, &index);
+                if (!tested || cond) {
+                    vars[index] = v * x;
+                }
+                break;
+            }
+            case 0x3C: {  // logical not
+                u8 v = readArg(&code, &index);
+                if (!tested || cond) {
+                    vars[index] = v == 0;
+                }
+                break;
+            }
+            case 0x3A: {  // increment
+                u8 v = readArg(&code, &index);
+                if (!tested || cond) {
+                    vars[index] = v + 1;
+                }
+                break;
+            }
+            case 0x3B: {  // decrement
+                u8 v = readArg(&code, &index);
+                if (!tested || cond) {
+                    vars[index] = v - 1;
+                }
+                break;
+            }
+
+            // Flow.
+            case 0x3D: {  // enter a state
+                s8 s = *code++;
+                if (!tested || cond) {
+                    enterBehavior(s);
+                }
+                break;
+            }
+            case 0x3E: {  // run an expression of the script
+                s8 e = *code++;
+                if (!tested || cond) {
+                    u8* sub = script->getExpression(e)->getCode(&size);
+                    if (size != 0) {
+                        interpret(sub);
+                    }
+                }
+                break;
+            }
+            case 0x3F:  // a variable operand on its own: select it
+            case 0x40:
+                if (op == 0x40) {
+                    code++;
+                } else {
+                    index = script->findVariableIndex(*code++);
+                }
+                break;
+
+            // Actions on itself.
+            case 0x4D:
+                if (!tested || cond) {
+                    perform(0x4D, 0);
+                }
+                break;
+            case 0x48: {
+                u8 x = readArg(&code, NULL);
+                if (!tested || cond) {
+                    perform(0x48, x);
+                }
+                break;
+            }
+            case 0x49: {
+                u8 x = readArg(&code, NULL);
+                if (!tested || cond) {
+                    perform(0x49, x);
+                }
+                break;
+            }
+            case 0x4B: {  // sink into the ground by its radius
+                d = D_800B8F94;
+                a = pos;
+                getOrientation(&b, &c);
+                f32 k = Vec3f_dot(&c, &d);
+                if (k < 0.0f) {
+                    k = -k;
+                }
+                Vec3f_scale(&d, &d, -(k * getBoundRadius()));
+                Vec3f_add(&a, &a, &d);
+                moveTo(&a, 0);
+                break;
+            }
+            case 0x4E:  // hit the target (message 0x2E); a player target takes damage
+                if (!tested || cond) {
+                    ScriptedObject* t = target;
+                    if (t != NULL && t->isInstanced()) {
+                        DispatchMessage msg(this, t, 0x2E);
+                        gMessageDispatcher->send(msg, 2);
+                        if (target->keepsSoundVolume()) {
+                            gGameSubContext->takeDamage(((Player*)target)->unk4F0);
+                        }
+                    }
+                }
+                break;
+            case 0x4F:  // message 0x2C to the target
+                if (!tested || cond) {
+                    ScriptedObject* t = target;
+                    if (t != NULL && t->isInstanced()) {
+                        DispatchMessage msg(this, t, 0x2C);
+                        gMessageDispatcher->send(msg, 2);
+                    }
+                }
+                break;
+
+            // The target.
+            case 0x50:
+                if ((!tested || cond) && other != NULL) {
+                    setTargetObject(other);
+                }
+                break;
+            case 0x51:
+                if (!tested || cond) {
+                    setTargetObject((ScriptedObject*)gPlayer);
+                }
+                break;
+            case 0x52:
+                if (!tested || cond) {
+                    setTargetObject(this);
+                }
+                break;
+            case 0x57:
+                if (!tested || cond) {
+                    setTargetObject(NULL);
+                }
+                break;
+            case 0x53: {  // a given member/point
+                s8 kind = *code;
+                u8 x = readArg(&code, NULL);
+                u8 y = readArg(&code, NULL);
+                if (!tested || cond) {
+                    switch (kind) {
+                        case 0x44:
+                            setTargetObject((ScriptedObject*)groupMember(x, y));
+                            break;
+                        case 0x46:
+                            setTargetPoint(regionCenter(x));
+                            break;
+                        case 0x45:
+                            setTargetPoint(pathPoint(x, y));
+                            break;
+                    }
+                }
+                break;
+            }
+            case 0x54: {  // a random one
+                s8 kind = *code;
+                u8 x = readArg(&code, NULL);
+                if (!tested || cond) {
+                    switch (kind) {
+                        case 0x44:
+                            setTargetObject((ScriptedObject*)randomInGroup(x));
+                            break;
+                        case 0x46:
+                            setTargetPoint(randomRegionPoint(x));
+                            break;
+                        case 0x45:
+                            setTargetPoint(randomPathPoint(x));
+                            break;
+                    }
+                }
+                break;
+            }
+            case 0x55: {  // the nearest
+                s8 kind = *code;
+                u8 x = readArg(&code, NULL);
+                if (!tested || cond) {
+                    switch (kind) {
+                        case 0x44:
+                            setTargetObject((ScriptedObject*)nearestInGroup(x));
+                            break;
+                        case 0x46:
+                            setTargetPoint(nearestRegionPoint(x));
+                            break;
+                        case 0x45:
+                            setTargetPoint(nearestPathPoint(x));
+                            break;
+                    }
+                }
+                break;
+            }
+            case 0x56: {  // the farthest
+                s8 kind = *code;
+                u8 x = readArg(&code, NULL);
+                if (!tested || cond) {
+                    switch (kind) {
+                        case 0x44:
+                            setTargetObject((ScriptedObject*)farthestInGroup(x));
+                            break;
+                        case 0x46:
+                            setTargetPoint(farthestRegionPoint(x));
+                            break;
+                        case 0x45:
+                            setTargetPoint(farthestPathPoint(x));
+                            break;
+                    }
+                }
+                break;
+            }
+            case 0x6A:  // the strict-path action jumps to the path point nearest the target
+                if ((!tested || cond) && items != NULL) {
+                    getTargetPos(&a);
+                    u8 node = nearestPathPointIndex(unk10D, &a);
+                    u32 i;
+                    for (i = 0; i < actionCount; i++) {
+                        if (actions[i]->kind == 0x2E) {
+                            break;
+                        }
+                    }
+                    if (i < actionCount) {
+                        ((StrictPathMotion*)actions[i])->jumpToNode(node);
+                    }
+                }
+                break;
+
+            // Rumble and timers.
+            case 0x58: {
+                s8 x = readArg(&code, NULL);
+                s8 t = readArg(&code, NULL);
+                if (!tested || cond) {
+                    gInputRouter->startRumble(0, x * 0x21, t);
+                }
+                break;
+            }
+            case 0x59:
+                if (!tested || cond) {
+                    gInputRouter->stopRumble(0);
+                }
+                break;
+            case 0x5A: {
+                s32 t = readArg(&code, NULL);
+                if (t >= 0 && t < (s32)timerCount && (!tested || cond)) {
+                    gRoundClock->queue(&timers[t]);
+                }
+                break;
+            }
+            case 0x5B: {
+                s32 t = readArg(&code, NULL);
+                if (t >= 0 && t < (s32)timerCount && (!tested || cond)) {
+                    gRoundClock->cancel(&timers[t]);
+                }
+                break;
+            }
+            case 0x65: {
+                u8 x = readArg(&code, NULL);
+                if (!tested || cond) {
+                    custom(x);
+                }
+                break;
+            }
+
+            // Effects (by the script's effect names; 0x5F..0x61 the player's).
+            case 0x5C: {
+                s8 e = readArg(&code, NULL);
+                if (!tested || cond) {
+                    findEffect(script->unk54[e])->enable();
+                }
+                break;
+            }
+            case 0x5D: {
+                s8 e = readArg(&code, NULL);
+                if (!tested || cond) {
+                    findEffect(script->unk54[e])->disable();
+                }
+                break;
+            }
+            case 0x5E: {
+                s8 e = readArg(&code, NULL);
+                if (!tested || cond) {
+                    ((ParticleEffect*)findEffect(script->unk54[e]))->emit(0, NULL, -1);
+                }
+                break;
+            }
+            case 0x5F: {
+                s8 e = readArg(&code, NULL);
+                if (!tested || cond) {
+                    gPlayer->findEffect(gPlayer->script->unk54[e])->enable();
+                }
+                break;
+            }
+            case 0x60: {
+                s8 e = readArg(&code, NULL);
+                if (!tested || cond) {
+                    gPlayer->findEffect(gPlayer->script->unk54[e])->disable();
+                }
+                break;
+            }
+            case 0x61: {
+                s8 e = readArg(&code, NULL);
+                if (!tested || cond) {
+                    ((ParticleEffect*)gPlayer->findEffect(gPlayer->script->unk54[e]))->emit((s32)this, NULL, -1);
+                }
+                break;
+            }
+
+            case 0x47:  // back to the record's place, unless the player is there
+                a = offset;
+                b = GameObject::dir;
+                c = GameObject::up;
+                if (!tested || cond) {
+                    if (!gGameObjectManager->touchesPlayer(&a, getBoundRadius())) {
+                        moveTo(&a, 1);
+                        turnTo(&b, &c);
+                        for (u32 i = 0; i < actionCount; i++) {
+                            actions[i]->reset();
+                        }
+                    } else {
+                        activate();
+                    }
+                }
+                break;
+            case 0x4C: {  // launch an object (offset, part, name)
+                f32 x = readArg(&code, NULL);
+                f32 y = readArg(&code, NULL);
+                f32 z = readArg(&code, NULL);
+                f32 px = readArg(&code, NULL);
+                f32 py = readArg(&code, NULL);
+                f32 pz = readArg(&code, NULL);
+                char* name = readString((char**)&code);
+                if (!tested || cond) {
+                    b.x = x;
+                    b.y = -z;
+                    b.z = y;
+                    a.x = px;
+                    a.y = -pz;
+                    a.z = py;
+                    shoot(&b, &a, name);
+                }
+                break;
+            }
+            case 0x66: {  // handle a message key
+                u8 key = readArg(&code, NULL);
+                if (!tested || cond) {
+                    handleEvent(key);
+                }
+                break;
+            }
+            case 0x68:  // variable = its speed
+                if (!tested || cond) {
+                    getMotion(&a, &f);
+                    code++;
+                    index = *code++;
+                    vars[index] = (s8)(s32)f;
+                }
+                break;
+            case 0x67:  // variable = the difficulty
+                if (!tested || cond) {
+                    code++;
+                    index = *code++;
+                    vars[index] = (s8)gGameSettings->difficulty;
+                }
+                break;
+            case 0x92: {  // variable = the route's subscribers (+3 on hard)
+                if (!tested || cond) {
+                    code++;
+                    index = *code++;
+                    Route* route = gRoute;
+                    route->updateStats();
+                    vars[index] = (s8)route->subscribers;
+                    if (gGameSettings->difficulty == 2) {
+                        vars[index] += 3;
+                    }
+                }
+                break;
+            }
+            case 0x6B:
+                if (!tested || cond) {
+                    stopLoops();
+                    remove();
+                }
+                break;
+            case 0x6C:
+                if (!tested || cond) {
+                    stopLoops();
+                    disappear();
+                }
+                break;
+            case 0x6D:
+                if (!tested || cond) {
+                    appear();
+                }
+                break;
+            case 0x6E: {
+                s8 part = readArg(&code, NULL);
+                if (!tested || cond) {
+                    obj->showPart(part);
+                }
+                break;
+            }
+            case 0x6F:  // variable = the target's quadrant around the other object (1 without one)
+                c = pos;
+                getOrientation(&a, &b);
+                getTargetPos(&d);
+                code++;
+                index = *code++;
+                if (!tested || cond) {
+                    if (other != NULL) {
+                        vars[index] = Script_GetQuadrant(a, b, c, d);
+                    } else {
+                        vars[index] = 1;
+                    }
+                }
+                break;
+            case 0x70:  // variable = the target is ahead
+            case 0x71:  // variable = the target is to the side
+                c = pos;
+                getOrientation(&a, &b);
+                if (op == 0x71) {
+                    Vec3f_cross(&a, &a, &b);
+                }
+                if (target != NULL) {
+                    gCollisionManager->table.getSphere(target, &d, &f);
+                } else {
+                    Vec3f_sub(&d, &c, &targetPos);
+                }
+                code++;
+                index = *code++;
+                if (!tested || cond) {
+                    if (op == 0x70) {
+                        vars[index] = !(Vec3f_dot(&a, &d) < 0.0f);
+                    } else {
+                        vars[index] = Vec3f_dot(&a, &d) > 0.0f;
+                    }
+                }
+                break;
+            case 0x72: {  // variable = a group holds the other object
+                u8 g = readArg(&code, NULL);
+                readArg(&code, &index);
+                if (groups != NULL && (!tested || cond)) {
+                    vars[index] = groups[g].contains(other);
+                }
+                break;
+            }
+            case 0x73: {  // bounce off the target
+                f32 k = readArg(&code, NULL);
+                if (!tested || cond) {
+                    bounce(target, k);
+                }
+                break;
+            }
+            case 0x74: {  // variable = random below the argument
+                u8 n = readArg(&code, NULL);
+                readArg(&code, &index);
+                if (!tested || cond) {
+                    gRandIndex = (gRandIndex + 1) & 0x3FF;
+                    vars[index] = gRandTable[gRandIndex] % n;
+                }
+                break;
+            }
+            case 0x76:  // back to the previous state
+                if (!tested || cond) {
+                    enterBehavior(prevState);
+                }
+                break;
+
+            // Turning.
+            case 0x77: {  // head to intercept the target at the argument's speed
+                f32 speed = readArg(&code, NULL);
+                if ((!tested || cond) && target != NULL) {
+                    CollisionGrid* grid = &gCollisionManager->table;
+                    grid->getPosition(this, &a);
+                    grid->getPosition(target, &b);
+                    grid->getOrientation(this, &c, &d);
+                    keepUp(&c, &d);
+                    Vec3f centre;
+                    grid->getSphere(target, &centre, &f);
+                    Script_InterceptDir(b, centre, a, speed, &c);
+                    if (c.z > 0.5f || c.z < -0.5f) {
+                        c.z = c.z > 0.5f ? 0.5f : -0.5f;
+                        vec2_normalize(&c.x, &c.x);
+                        c.x *= 0.75f;
+                        c.y *= 0.75f;
+                    }
+                    keepUp(&c, &d);
+                    turnTo(&c, &d);
+                }
+                break;
+            }
+            case 0x78:  // face away from the target point
+            case 0x7A:  // face the target point
+                if (!tested || cond) {
+                    a = pos;
+                    getOrientation(&c, &d);
+                    getTargetPos(&b);
+                    keepUp(&c, &d);
+                    if (op == 0x78) {
+                        Vec3f_sub(&c, &a, &b);
+                    } else {
+                        Vec3f_sub(&c, &b, &a);
+                    }
+                    faceAlong(&c, &d);
+                    turnTo(&c, &d);
+                }
+                break;
+            case 0x79:  // face away from the target object
+            case 0x7B:  // face the target object
+                if ((!tested || cond) && target != NULL) {
+                    CollisionGrid* grid = &gCollisionManager->table;
+                    grid->getPosition(this, &a);
+                    grid->getPosition(target, &b);
+                    grid->getOrientation(this, &c, &d);
+                    keepUp(&c, &d);
+                    Vec3f centre;
+                    grid->getSphere(target, &centre, &f);
+                    if (!Vec3f_isZero(&centre)) {
+                        if (op == 0x79) {
+                            c.x = -centre.x;
+                            c.y = -centre.y;
+                            c.z = -centre.z;
+                            vec3_normalize(&c, &c);
+                        } else {
+                            vec3_normalize(&centre, &c);
+                        }
+                        f32 k = Vec3f_dot(&c, &d);
+                        if (k < 0.0f) {
+                            k = -k;
+                        }
+                        if (k > 0.9f) {
+                            if (op == 0x79) {
+                                Vec3f_sub(&c, &a, &b);
+                            } else {
+                                Vec3f_sub(&c, &b, &a);
+                            }
+                            vec3_normalize(&c, &c);
+                        }
+                    } else if (op == 0x79) {
+                        Vec3f_sub(&c, &a, &b);
+                    } else {
+                        Vec3f_sub(&c, &b, &a);
+                    }
+                    if (op == 0x79 && Vec3f_isZero(&c)) {
+                        c.x = 1.0f;
+                    }
+                    faceAlong(&c, &d);
+                    turnTo(&c, &d);
+                }
+                break;
+            case 0x88: {  // turn by the argument in degrees about the up vector
+                u8 deg = readArg(&code, NULL);
+                if (!tested || cond) {
+                    getOrientation(&a, &b);
+                    vec3_rotate_axis_angle(&a, &a, &b, deg * 6.2831855f * 0.0027777778f);
+                    turnTo(&a, &b);
+                }
+                break;
+            }
+            case 0x7C:  // reverse the current action
+                if (!tested || cond) {
+                    actions[action]->reverse();
+                }
+                break;
+
+            // The house in the slot.
+            case 0x80:
+                if ((!tested || cond) && slot != NULL) {
+                    slot->stunt();
+                }
+                break;
+            case 0x81:
+                if ((!tested || cond) && slot != NULL) {
+                    slot->bigStunt();
+                }
+                break;
+            case 0x7D:
+                if ((!tested || cond) && slot != NULL) {
+                    slot->damage();
+                }
+                break;
+            case 0x7F:
+                if (!tested || cond) {
+                    f32 dist = 0.0f;
+                    if (target != NULL) {
+                        dist = ((Newspaper*)target)->getThrowDistance();
+                    }
+                    if (slot != NULL) {
+                        slot->perfect(dist);
+                    }
+                }
+                break;
+            case 0x7E:
+                if ((!tested || cond) && slot != NULL) {
+                    slot->deliver();
+                }
+                break;
+
+            // The player.
+            case 0x82:
+                readArg(&code, NULL);
+                break;
+            case 0x83:  // variable = the player can throw
+                readArg(&code, &index);
+                if (!tested || cond) {
+                    vars[index] = gPlayer->canThrow();
+                }
+                break;
+            case 0x84:  // variable = the distance to the player (120 beyond 127)
+            case 0x85:  // variable = the player's sideways distance
+                readArg(&code, &index);
+                if (!tested || cond) {
+                    a = pos;
+                    b = gPlayer->pos;
+                    Vec3f_sub(&a, &a, &b);
+                    f32 dist;
+                    if (op == 0x84) {
+                        dist = sqrtf(Vec3f_dot(&a, &a));
+                    } else {
+                        getOrientation(&c, &d);
+                        Vec3f_cross(&c, &c, &d);
+                        dist = Vec3f_dot(&a, &c);
+                        if (dist < 0.0f) {
+                            dist = -dist;
+                        }
+                    }
+                    if (dist > 127.0f) {
+                        dist = 120.0f;
+                    }
+                    vars[index] = (u8)(u32)dist;
+                }
+                break;
+            case 0x99:  // variable = the player's height above it
+                readArg(&code, &index);
+                if (!tested || cond) {
+                    a = pos;
+                    b = gPlayer->pos;
+                    vars[index] = (s8)(s32)(b.z - a.z);
+                }
+                break;
+
+            // Timers.
+            case 0x62: {
+                u8 t = readArg(&code, NULL);
+                u8 v = readArg(&code, NULL);
+                if (t < timerCount && (!tested || cond)) {
+                    timers[t].time = v * 0x21;
+                }
+                break;
+            }
+            case 0x63: {
+                u8 t = readArg(&code, NULL);
+                u8 v = readArg(&code, NULL);
+                if (!tested || cond) {
+                    timers[t].period = v * 0x21;
+                }
+                break;
+            }
+            case 0x64: {
+                u8 t = readArg(&code, NULL);
+                u8 v = readArg(&code, NULL);
+                if (!tested || cond) {
+                    timers[t].repeat = v;
+                }
+                break;
+            }
+
+            case 0x86:
+                if (!tested || cond) {
+                    setPassThrough();
+                }
+                break;
+            case 0x87:
+                if (!tested || cond) {
+                    clearPassThrough();
+                }
+                break;
+            case 0x46: {  // the sphere a variant needs (unk10C)
+                u8 s = *code++;
+                if ((!tested || cond) && s < numSpheres) {
+                    unk10C = s;
+                }
+                break;
+            }
+            case 0x45: {  // the path of the strict-path action (unk10D)
+                u8 p = *code++;
+                if (!tested || cond) {
+                    u32 i = 0;
+                    while (i < actionCount && actions[i]->kind != 0x2E) {
+                        i++;
+                    }
+                    if (actions[i]->kind == 0x2E) {
+                        ((StrictPathMotion*)actions[i])->path = &items[p];
+                    }
+                    if (p < numItems) {
+                        unk10D = p;
+                    }
+                }
+                break;
+            }
+            case 0x89:
+                if (!tested || cond) {
+                    gLevelTable->addKindBonus();
+                }
+                break;
+
+            // Messages 0x5A + n.
+            case 0x8A:  // to a group, from this object
+            case 0x8D: {  // to a group
+                s8 g = readArg(&code, NULL);
+                s8 n = readArg(&code, NULL);
+                if (!tested || cond) {
+                    DispatchMessage msg((DispatchEntity*)NULL, this, n + 0x5A);
+                    groups[g].sendMessage(msg, op == 0x8A ? this : NULL);
+                }
+                break;
+            }
+            case 0x8E: {  // to the parent
+                s8 n = readArg(&code, NULL);
+                if ((!tested || cond) && parent != NULL && parent->isInstanced()) {
+                    DispatchMessage msg((DispatchEntity*)NULL, this, n + 0x5A);
+                    parent->onMessage(msg);
+                }
+                break;
+            }
+            case 0x8C: {  // to the target
+                s8 n = readArg(&code, NULL);
+                if ((!tested || cond) && target != NULL && target->isInstanced()) {
+                    DispatchMessage msg((DispatchEntity*)NULL, this, n + 0x5A);
+                    target->onMessage(msg);
+                }
+                break;
+            }
+            case 0x8B: {  // to the next instance of its description (or the first)
+                s8 n = readArg(&code, NULL);
+                if (!tested || cond) {
+                    GameObject* to = next;
+                    if (to == NULL) {
+                        to = desc->head;
+                    }
+                    DispatchMessage msg((DispatchEntity*)NULL, this, n + 0x5A);
+                    to->onMessage(msg);
+                }
+                break;
+            }
+
+            case 0x8F:  // stop
+                if (!tested || cond) {
+                    Vec3f_zero(&dir);
+                    speed = 0.0f;
+                }
+                break;
+            case 0x9F:
+                if (!tested || cond) {
+                    stopSound();
+                }
+                break;
+            case 0xA0:
+                if (!tested || cond) {
+                    stopLoops();
+                }
+                break;
+            case 0x93:
+                if (!tested || cond) {
+                    parent = NULL;
+                }
+                break;
+            case 0x91: {
+                s32 delay = readArg(&code, NULL);
+                if (!tested || cond) {
+                    setAnimDelay(delay);
+                }
+                break;
+            }
+            case 0x94: {  // the near distance (variable 0x2D)
+                s32 dist = readArg(&code, NULL);
+                if ((!tested || cond) && hasVar(0x2D)) {
+                    nearDistSq = dist * dist;
+                }
+                break;
+            }
+            case 0x95: {
+                s32 h = readArg(&code, NULL);
+                if (!tested || cond) {
+                    gHeadlineDb->queueSpecial(h);
+                }
+                break;
+            }
+            case 0x96: {  // add seconds to the clock, shown as a trick score
+                s8 secs = readArg(&code, NULL);
+                if ((!tested || cond) && !gLevelTable->isGoalMet() && secs != 0) {
+                    sAddTimeText[0] = '\0';
+                    sprintf(sAddTimeText, D_800B8FA0, secs);
+                    gUiManager->setTrickScore(sAddTimeText);
+                    gUiManager->setTrickName(NULL);
+                    gUiManager->setTrickPoints(NULL);
+                    gRoundClock->addSecondsWhileRunning(secs);
+                }
+                break;
+            }
+            case 0x97: {
+                s8 n = readArg(&code, NULL);
+                if (!tested || cond) {
+                    gGameSubContext->addHealth(n);
+                }
+                break;
+            }
+            case 0x98: {
+                s8 n = readArg(&code, NULL);
+                if (!tested || cond) {
+                    gGameSubContext->addLives(n);
+                }
+                break;
+            }
+            case 0x9A: {  // freeze for seconds at a rate
+                s32 ms = readArg(&code, NULL) * 1000;
+                f32 rate = readArg(&code, NULL);
+                if (rate != 0.0f) {
+                    rate = 1.0f / rate;
+                }
+                if (!tested || cond) {
+                    freeze(ms, rate);
+                }
+                break;
+            }
+            case 0x9B:
+                if (!tested || cond) {
+                    unfreeze();
+                }
+                break;
+            case 0x9C: {  // freeze the target; a player target that is not fast takes damage
+                s32 ms = readArg(&code, NULL) * 1000;
+                f32 rate = readArg(&code, NULL);
+                if (rate != 0.0f) {
+                    rate = 1.0f / rate;
+                }
+                if (!tested || cond) {
+                    ScriptedObject* t = target;
+                    if (t != NULL) {
+                        if (parent != t) {
+                            t->freeze(ms, rate);
+                        }
+                        if (t->keepsSoundVolume() && !gPlayer->isFast()) {
+                            gGameSubContext->takeDamage(gPlayer->unk4F0);
+                        }
+                    }
+                }
+                break;
+            }
+            case 0x9D:
+                if ((!tested || cond) && target != NULL) {
+                    target->unfreeze();
+                }
+                break;
+            case 0x9E: {  // a player action bit
+                s32 n = readArg(&code, NULL);
+                if (!tested || cond) {
+                    switch (n) {
+                        case 0:
+                            gPlayer->actions |= 0x200000;
+                            break;
+                        case 1:
+                            gPlayer->actions |= 0x400000;
+                            break;
+                        case 2:
+                            gPlayer->actions |= 0x800000;
+                            break;
+                        case 3:
+                            gPlayer->actions |= 0x1000000;
+                            break;
+                    }
+                }
+                break;
+            }
+            case 0xE6:  // its sound, unless the player is idle
+                if (!tested || cond) {
+                    s32 idle = FALSE;
+                    if (gPlayer->unk1A4 == 0) {
+                        idle = gPlayer->unk1A0 == 0;
+                    }
+                    if (!idle) {
+                        playSound(op);
+                    }
+                }
+                break;
+            default:  // 0xA1..0x106: play the sound of that id
+                if ((!tested || cond) && (u32)(op - 0xA1) < 0x66) {
+                    playSound(op);
+                }
+                break;
+        }
+    }
+}
+#else
 INCLUDE_ASM("src/seg2/scripted_object", interpret__14ScriptedObjectPUc);
+#endif
 
 // handlesEvent, inlined into enterBehavior.
 static inline s32 hasHandler(ScriptedObject* obj, s32 key) {

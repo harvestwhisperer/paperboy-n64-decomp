@@ -40,9 +40,9 @@
 | `_._8GroupDef` | data block destructor | NON_MATCHING tier 1 (needs `_._8GroupDef`) |
 | `__8GroupDef` | data block constructor | matching (label) |
 | `nextInWorld__15ObjectGroupIter`, `contains__11ObjectGroupP10GameObject`, `start__15ObjectGroupIterP11ObjectGroup` | iterator next-in-world, group membership, iterator start | matching |
-| `_._15ObjectGroupIter`, `__15ObjectGroupIter` | iterator destructor/constructor (in-class) | asm |
+| `_._15ObjectGroupIter`, `__15ObjectGroupIter` | iterator destructor/constructor (empty; other TUs call them) | NON_MATCHING tier 2 (see below) |
 | `ObjectGroup_FreeAll`, `release__11ObjectGroup`, `setup__11ObjectGroupUlUl` | groups free, group release, group init | matching |
-| `_._11ObjectGroup`, `__11ObjectGroup` | group destructor/constructor (in-class) | asm |
+| `_._11ObjectGroup`, `__11ObjectGroup` | group destructor/constructor (in-class) | NON_MATCHING tier 2 (see below) |
 | `freeArrays__12ObjectRecord` | record: frees its arrays and properties | matching |
 | `makeProps__12ObjectRecordl` | record: new properties block of a type | NON_MATCHING tier 3 |
 | `getValues__12ObjectRecord`..`func_800F1B40` | record accessors | matching |
@@ -58,3 +58,12 @@
   `ObjectRecord` (desc at 0x4, variant at 0x8, unk9): probably the same class.
 - `ObjectDesc` fields used here: 0x64 s32 (kind; 2 tested), 0x95 u8 instance count,
   0xA8 first instance (`GameObject*`), 0xB4 s32 database index.
+
+## Pass 8
+- The four out-of-line constructors/destructors stay asm inside `NON_MATCHING` blocks whose C++
+  is the inline definitions (the iterator's in this file, the group's in-class): under `-O2` a
+  function inlined into this TU's callers is deferred to the end of `.text`, never emitted in
+  place. `-O3` does both (a non-inline function defined before its callers is inlined into them
+  and still emitted, all such functions at the end in reverse order of definition): the ROM's
+  groups `[methods.., destructor, constructor]` per class read as ctor/dtor/methods in source
+  order reversed, so this TU may be another `-O3` one (`docs/compiler.md`; untested whole).

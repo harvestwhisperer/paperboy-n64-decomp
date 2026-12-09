@@ -318,7 +318,13 @@ MusAudioDriver::MusAudioDriver() {
     MusAudioDriver_Clear(this);
 }
 
+#ifdef NON_MATCHING
+// GolFile's implicit destructor (class GolFile, types/gol_stream.h): the compiler's local copy
+// for the GolFile that init constructs.
+// differs: the compiler emits it at the end of .text, after the vtables, not here
+#else
 INCLUDE_ASM("src/main/mus_audio_driver", func_8003DCA4);
+#endif
 
 s32 MusAudioDriver_IsPaused(MusAudioDriver* self) {
     return self->unk70;

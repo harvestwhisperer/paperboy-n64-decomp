@@ -26,17 +26,17 @@
 |---|---|---|
 | `applyZoomPreset__11ChaseCameral` | apply a gear's handling row | NON_MATCHING tier 1 |
 | `__11ChaseCamera` | constructor | NON_MATCHING tier 2 |
-| `trackTarget__11ChaseCamera` | follow `unk1E0` (reads the player's 0x494, 0x234) | asm |
-| `updateView__11ChaseCameral`, `updateTargets__11ChaseCameral`, `updateCamera__11ChaseCamerall` | physics (815/476/507 lines) | asm |
+| `trackTarget__11ChaseCamera` | follow `unk1E0`: target point twice its up vector ahead, the player's ground point (`unk47C.ground`) kept within `unk29C` in height | matching (pass 8) |
+| `updateView__11ChaseCameral`, `updateTargets__11ChaseCameral`, `updateCamera__11ChaseCamerall` | view direction and camera point; the driver's goal direction/position; the frame step (see the source comments) | NON_MATCHING tier 3 drafts (pass 8; `updateCamera` has `attachToPlayer`, `updateSlope`, `stepSpring` inlined in the ROM) |
 | `calcHeading__11ChaseCamera` | heading and side vectors from the target | matching |
 | `pushOutOf__11ChaseCameraP10GameObject` | push out of another object | matching |
 | `glideMinusOff__11ChaseCamera`..`strafePlus__11ChaseCamera` | `vfunc78`..`vfunc63`: steering inputs | matching |
 | `moveTo__11ChaseCameraP5Vec3fl` | `vfunc32`: set position, update the camera | matching |
-| `render__11ChaseCamera` | `vfunc27` (needs `GameObject::unk5C`'s class: vptr at 4, slot 4) | asm |
+| `render__11ChaseCamera` | `vfunc27`: draw the world object while active and `unk1D4` clear | matching (pass 8) |
 | `stepSpring__11ChaseCameral` | damped spring step | matching |
 | `updateSlope__11ChaseCamera` | `unk2B0` from the slope, clamped | matching |
-| `attachToPlayer__11ChaseCamera` | find the player's object 3 (`nearestInGroupTo__14ScriptedObjectUlG5Vec3f`), register with `gCollisionManager` | asm |
-| `func_800D32F0` | `unk70->unk64` is 6 or 20 | asm |
+| `attachToPlayer__11ChaseCamera` | the player's nearest group-3 object: carried if flag 0x100 (Player 0x234), else separated (`testAndSeparate` called on `&gCollisionManager->table`) | matching (pass 8) |
+| `func_800D32F0` | `desc->unk64` is 6 or 20 | matching (pass 8) |
 | `Math_TriangleAngle` | law-of-cosines angle (free) | NON_MATCHING tier 1 |
 | `requestSnap__11ChaseCamera` | `gChaseCameraSnap = 1` | matching |
 | `Ground_DropPoint` | drop onto the ground (free) | matching |
@@ -56,3 +56,11 @@
 ## Reported to the coordinator
 - Renames: `_._11ChaseCamera -> _._11ChaseCamera`, `_vt.11ChaseCamera -> _vt.11ChaseCamera` (auto),
   optionally `__11ChaseCamera -> __11ChaseCamera`.
+
+## Pass 8
+- `unk22C` is a `Vec3f` (the centre of `unk458`, with its radius `unk238`), typed so.
+- `D_80127640` (camera clear of `unk458`), `D_80127644` (last view direction), `D_80127654`,
+  `D_80127658` (`.data`) declared in `chase_camera.h`.
+- `Player::unk234` holds a `GameObject*` (what the player carries): proposed type.
+- `testAndSeparate__14WorldCollisionP10GameObjectT1` is called with the grid as `this` here and the
+  manager in collision_grid: it is likely not a WorldCollision method (see collision_grid).

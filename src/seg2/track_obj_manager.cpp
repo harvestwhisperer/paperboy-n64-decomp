@@ -27,6 +27,27 @@
 #include "src/seg2/level_table.h"
 #include "src/seg2/bbb_reader.h"
 #include "src/seg2/object_desc.h"
+#include "src/seg2/effect_database.h"
+#include "src/seg2/session_runner.h"
+#include "src/seg2/ui_manager.h"
+#include "src/seg2/camera_rig.h"
+#include "src/seg2/collision_manager.h"
+#include "src/seg2/cheat_codes.h"
+#include "src/seg2/object_name_table.h"
+#include "src/seg2/player.h"
+#include "src/main/game_context.h"
+#include "types/session_runner.h"
+#include "types/game_state.h"
+#include "types/ui_manager.h"
+#include "types/camera_rig.h"
+#include "types/collision_manager.h"
+#include "types/collide_object.h"
+#include "types/cheat_codes.h"
+#include "types/object_name_table.h"
+#include "types/game_object_manager.h"
+#include "types/game_object.h"
+#include "types/camera/n64_camera.h"
+#include "types/effect_database.h"
 
 INCLUDE_RODATA("src/seg2/track_obj_manager", D_800B4620);
 
@@ -413,7 +434,63 @@ void TrackObjManager::releaseModel(const char* name, s32 own, N64Model* model) {
     factory->destroyModel(model);
 }
 
+// The frame: the current game state's world when it has level data and no UI screen covers it
+// (the backdrop, else the "BG" object through the rig's fixed camera; the cheat's extra pass, the
+// collision world object, the round's objects), then the state's and the UI's drawing.
+#ifdef NON_MATCHING
+void TrackObjManager::drawWorld() {  // differs: this and objects swap s4/s5
+    D_801272B0 = 0;
+    D_801272B4 = 0;
+    gGameSubContext->getState();
+    device->beginScene(1);
+    s32 inWorld = FALSE;
+    GameState* state = gSessionRunner->child;
+    GameObjectManager* objects = gGameObjectManager;
+    if (state->loadsLevelData()) {
+        inWorld = gUiManager->unkB4 == 0;
+    }
+    if (inWorld) {
+        GolRenderDevice* dev = (GolRenderDevice*)gGameContextPtr->unk48->unk78;
+        CameraRig* rig = gCameraRig;
+
+        gUiManager->saveCamera();
+        if (!gGameObjectManager->drawBackdrop()) {
+            N64Camera* view = rig->unk8;
+            dev->setCamera(rig->unkC);
+            dev->applyCamera();
+            GameObject* bg = gObjectNameTable->find("BG");
+            bg->appear();
+            dev->disableZBuffer(0);
+            bg->render();
+            dev->enableZBuffer();
+            bg->disappear();
+            dev->setCamera(view);
+            dev->applyCamera();
+        }
+        CollideObject* world = gCollisionManager->unk0.world;
+        if (gCheatCodes->unk23C != 0) {
+            dev->vfunc50();
+        }
+        if (D_801272C4 != 0) {
+            world->render();
+        }
+        world->disappear();
+        if (D_801272C0 != 0) {
+            device->vfunc53();
+            objects->draw();
+        }
+        world->appear();
+    }
+    if (state != NULL) {
+        state->draw();
+    }
+    gUiManager->draw();
+    device->endScene();
+    gGameContextPtr->unk48->swapBuffers();
+}
+#else
 INCLUDE_ASM("src/seg2/track_obj_manager", drawWorld__15TrackObjManager);
+#endif
 
 // The bounding volume `name`.BVB (.BVF).
 GolBoundingVolume* TrackObjManager::acquireBoundingVolume(const char* name) {
@@ -435,7 +512,29 @@ GolBoundingVolume* TrackObjManager::acquireBoundingVolume(const char* name) {
     return (GolBoundingVolume*)items[i];
 }
 
-INCLUDE_ASM("src/seg2/track_obj_manager", makeBillboard__15TrackObjManagerPCc);
+// The billboard of an image's record in Master.EDB: its size from the record (marking it used),
+// else 1 x 1, with the current object's first material.
+static inline void setBillboardImage(GolBillboard* b, GolMaterial* material, f32 width, f32 height) {
+    b->setImage(material, width, height, 1e37f);
+}
+
+GolBillboard* TrackObjManager::makeBillboard(const char* name) {
+    GolBillboard* b = new GolBillboard;
+    Unk_800CA08C* rec = (Unk_800CA08C*)gEffectDatabase->findByName(name);
+
+    rec->unk4 = 1;
+    if (rec != NULL) {
+        f32 width = rec->width;
+        f32 height = rec->height;
+        EffectRecordVec3 v = rec->unk38;
+        setBillboardImage(b, cur->materials->getMaterial(0), width, height);
+    } else {
+        GolMaterial* material = cur->materials->getMaterial(0);
+        f32 size = 1.0f;
+        setBillboardImage(b, material, size, size);
+    }
+    return b;
+}
 
 // Deletes the current object's trail (the argument is not used).
 void TrackObjManager::deleteTrail(void* p) {
@@ -500,6 +599,8 @@ INCLUDE_ASM("src/seg2/track_obj_manager", func_800CA40C);
 #endif
 
 #ifndef NON_MATCHING
+// The vtable's alignment, which the compiler would emit with it.
+__asm__(".pushsection .rodata\n    .align 3\n.popsection\n");
 INCLUDE_RODATA("src/seg2/track_obj_manager", _vt.15TrackObjManager);
 #endif
 
