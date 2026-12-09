@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -241,6 +242,20 @@ def defined_names(text: str, names: set[str]) -> set[str]:
     return out
 
 
+def object_names(tu: str, src: Path, vers: list[str]) -> set[str]:
+    """Symbols the TU's built objects define, for objects newer than the source: what the compiler
+    emits without a definition gen_c can read (an implicit destructor or vtable under `#pragma
+    implementation`, a copy carrying a member's linker name). Empty before the first build."""
+    out: set[str] = set()
+    for ver in vers:
+        obj = ROOT / "build" / ver / f"{tu}.o"
+        if not obj.exists() or obj.stat().st_mtime < src.stat().st_mtime:
+            continue
+        r = subprocess.run(["mips-linux-gnu-nm", "--defined-only", str(obj)], capture_output=True, text=True)
+        out |= {ln.split()[-1] for ln in r.stdout.splitlines() if len(ln.split()) == 3}
+    return out
+
+
 def merge(tu: str, seqs: dict[str, list]) -> list:
     """Merge each version's order into one sequence (shared items must agree on order)."""
     out: list = []
@@ -334,6 +349,8 @@ def main() -> int:
                 pending = {r["name"]: r["notes"].split()[0] for r in rows
                            if r["tu"] == tu and "(rename pending)" in r["notes"]}
                 defined |= {n for n, m in pending.items() if defined_names(old, {m})}
+                # whatever the matching build's objects define (stubs included, which count anyway)
+                defined |= object_names(tu, path, tu_vers)
                 for kind, name in items:
                     if kind == "RODATA" and name not in stubs and c_only_rodata(tu, name, defined, tu_vers):
                         continue  # data of a C function (e.g. a local array's initializer): cc1n64 emits it

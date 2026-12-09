@@ -619,8 +619,9 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   constant: write `Vec3f v = D_X;` with `D_X` an extern stub; a local aggregate initialiser
   gives each function its own copy (`chase_camera`).
 - In-class inline members of a `#pragma interface` header that the TU's `#pragma
-  implementation` emits are not seen by `gen_c --check`; define them `inline` out of class in
-  the TU, before their first user (`InputRouter_Port`, `input_router`).
+  implementation` emits are not seen in the source by `gen_c --check` (it counts them from the
+  built object once `make` has run); defining them `inline` out of class in the TU, before their
+  first user, also works (`InputRouter_Port`, `input_router`).
 - A clamp the ROM writes as `lwc1 v; lwc1 max; c.lt.s max, v` is `if (v > max)`; `if (max < v)`
   loads `max` first (`updateSlope__11ChaseCamera`, `updateCamera__10FreeCamerall`).
 - A switch's case bodies are laid out in source order: the ROM order of the bodies gives the
@@ -785,8 +786,8 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   "HVhers3", "GameData", "LEVELS\%s.scb" before `loadHouses__8RouteMap`).
 - `#pragma implementation "x.h"` for a header whose class has only an implicit destructor emits the
   vtable and `_._<class>` at the end of the TU as the ROM has them (`_._9ObbParser`, with a
-  `pad/` piece after the vtable); `gen_c --check` does not count the implicit destructor as defined
-  while the TU still has stubs, so it stays parked.
+  `pad/` piece after the vtable). `gen_c --check` counts it from the built object (run `make`
+  first).
 - An implicit destructor emitted with the vtable (`jal` to the base destructor only, no vptr
   store) needs the class to declare no destructor; an explicit empty `~X() {}` stores the vptr.
   With the key function compiled and no `#pragma interface` the vtable and that destructor come

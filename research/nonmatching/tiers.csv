@@ -395,7 +395,6 @@ _._10MovieEvent,src/seg3/movie_event,1,matches; compiled it is the key function 
 __10MovieEvent,src/seg3/movie_event,1,matches; parked with the destructor (the vtable stub stays until the vtable is placed)
 blendCharacterAnims__12GameSettings,src/seg2/game_settings,1,"the anim index is masked into $a2 before the entity loads, not after"
 Obb_Load,src/seg2/obb_loader,3,"logic complete; frame 8 bytes larger (separate Vec3f and name buffers), 14 instructions longer, register allocation"
-_._9ObbParser,src/seg2/obb_loader,1,"matches with #pragma implementation (pad/ piece after the vtable); parked: gen_c --check does not see implicit destructors"
 create__11GameSessionPCcl,src/seg2/game_session,3,"logic complete; register allocation and scheduling differ throughout, one instruction short"
 destroy__11GameSession,src/seg2/game_session,3,"logic complete; 7 instructions short (headline-page flag, delete null tests)"
 runFrame__11GameSession,src/seg2/game_session_frame,3,"logic complete; 14 instructions longer (event tests, flag helpers)"
@@ -496,8 +495,6 @@ updateIntro__9UiManagerUl,src/seg2/ui_manager,3,"draft: register allocation thro
 handleAction__9UiManagerUl,src/seg2/ui_manager,3,"draft: the focus moves are shared in the ROM"
 placeAtPlayer__9UiManagerP9UiElementP10GameObjectfff,src/seg2/ui_manager,3,"draft: the matrix product is scheduled differently (0x19C vs 0x188)"
 showLevelSelect__9UiManager,src/seg2/ui_manager,3,"draft: the ROM inlines more of the level tests (0x33C vs 0x46C)"
-startJump__12TrickCounter,src/seg2/player,1,matches as a free function with the member's linker name; gen_c does not count it as the definition (the original emits the header's in-class body via #pragma implementation)
-__12TrickCounter,src/seg2/player,1,matches as a free function with the constructor's linker name; gen_c does not count it as the definition (the original emits the header's in-class body via #pragma implementation)
 enter__11CinemaState,src/seg2/cinema_state,2,levelName's address kept in a saved register (the ROM recomputes it): one instruction more and the saved registers shift
 update__11CinemaStatel,src/seg2/cinema_state,2,one saved register fewer (the ROM keeps gGameSettings in s3 and a copy in s4): every register shifts
 setup__11TrailEffectlP10GameObjectP12EffectRecord,src/seg2/trail_effect,2,the record pointer is not copied for the material-set load; the 5.0f load is hoisted above the 1.0f one (pool order differs)

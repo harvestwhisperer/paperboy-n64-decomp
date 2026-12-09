@@ -1,8 +1,7 @@
 #ifndef OBB_PARSER_H
 #define OBB_PARSER_H
 
-// The vtable stays asm (INCLUDE_RODATA in obb_loader, after the TU's jump tables): this keeps
-// the compiler from emitting it, and with it the implicit destructor func_800C6448.
+// obb_loader (`#pragma implementation`) emits the vtable and the implicit destructor.
 #pragma interface
 
 #include "common.h"

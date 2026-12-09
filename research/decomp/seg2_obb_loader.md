@@ -27,7 +27,7 @@
 | `__9ObbParser` | constructor (asm label) | | matching | `__9ObbParser` |
 | `func_800C63A8` | `getExtension`: `".OBB"` | vtable | matching | `getExtension__12Unk_800B4028` |
 | `Obb_FindKeywordName` | keyword name by value and prefix | `Obb_Load` | matching | |
-| `_._9ObbParser` | implicit destructor (calls `_._13GolFileParser`) | vtable | NON_MATCHING tier 1: `#pragma implementation "obb_parser.h"` compiles the vtable and this destructor to the ROM's bytes (a `pad/seg2_800B40D8` piece takes the junk after the vtable: `obj_fit.py --apply`); parked only because `gen_c --check` does not count an implicit destructor as defined | `_._9ObbParser` |
+| `_._9ObbParser` | implicit destructor (calls `_._13GolFileParser`) | vtable | matching: `#pragma implementation "obb_parser.h"` emits it and the vtable (a `pad/seg2_800B40D8` piece takes the junk after the vtable) | `_._9ObbParser` |
 
 ## Reported to the coordinator
 - Renames: `_vt.9ObbParser _vt.9ObbParser`, `_._9ObbParser _._9ObbParser`,

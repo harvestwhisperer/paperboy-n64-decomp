@@ -3907,6 +3907,7 @@ jtbl_800B3F28,rodata,,800B3F28,800B3FE8,,src/seg2/obb_loader,,auto,
 jtbl_800B3F58,rodata,,800B3F58,800B4018,,src/seg2/obb_loader,,auto,
 jtbl_800B3F80,rodata,,800B3F80,800B4040,,src/seg2/obb_loader,,auto,
 _vt.9ObbParser,rodata,,800B4028,800B40E8,,src/seg2/obb_loader,,tentative,
+D_800B40D8,rodata,,800B40D8,800B4198,,pad/seg2_800B40D8,,auto,linker padding after obb_loader's .rodata
 jtbl_800B40E0,rodata,,800B40E0,800B41A0,,src/seg2/ocb_reader,,auto,
 jtbl_800B4230,rodata,,800B4230,800B42F0,,src/seg2/ocb_reader,,auto,
 jtbl_800B4398,rodata,,800B4398,800B4458,,src/seg2/ocb_reader,,auto,

@@ -1,8 +1,6 @@
 #include "common.h"
-#ifdef NON_MATCHING
 // Emits the vtable and the implicit destructor here, after the TU's functions.
 #pragma implementation "obb_parser.h"
-#endif
 #include "src/seg2/obb_loader.h"
 #include "types/compiled_script.h"
 #include "types/object_behavior.h"
@@ -415,10 +413,6 @@ void* func_800C6338(void* p) {
     return p;
 }
 
-#ifndef NON_MATCHING
-INCLUDE_RODATA("src/seg2/obb_loader", _vt.9ObbParser);
-#endif
-
 
 ObbParser::ObbParser() {
     alphaIndex = gObbKeywordIndex;
@@ -445,11 +439,4 @@ const char* Obb_FindKeywordName(s32 value, const char* name) {
     return NULL;
 }
 
-#ifdef NON_MATCHING
-// The class's implicit destructor `_._9ObbParser`, emitted with the vtable by the `#pragma
-// implementation` above. differs: nothing (the vtable and destructor match, with the linker's
-// junk after the vtable as a pad/ piece); parked because gen_c --check can't see an implicit
-// destructor in a TU that still has stubs.
-#else
-INCLUDE_ASM("src/seg2/obb_loader", _._9ObbParser);
-#endif
+// The class's implicit destructor `_._9ObbParser` and the vtable follow (`#pragma implementation`).
