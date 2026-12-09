@@ -5,6 +5,7 @@
 #include "src/main/name_utils.h"
 #include "src/seg2/player.h"
 #include "src/seg2/ocb_reader.h"
+#include "ids/tokens/ocb.h"
 
 #ifdef NON_MATCHING
 // Reads the next token as a string (a virtual call: the parser is reached through a pointer).
@@ -13,114 +14,114 @@ static inline u8* nextString(GolFileParser* parser) {
     return parser->stringValue;
 }
 
-// Reads an `.OCB` file of object descriptions (`0x35 [n] {`) into gObjectDescDb, each flagged with
-// `flags`: per description its name, resource names, kind, spawn name, sound bank, class, type,
-// options (0x76 yes / 0x43 no) and numbers, until `}`.
+// Reads an `.OCB` file of object descriptions (`Descriptions [n] {`) into gObjectDescDb, each
+// flagged with `flags`: per description its name, resource names, kind, spawn name, sound bank,
+// class, type, options (Yes / No) and numbers, until `}`.
 void Ocb_Read(const char* name, s32 flags) {  // differs: 9 instructions short; case layout and registers
     GolBinParser parser;
     ObjectDescDb* db = gObjectDescDb;
     parser.selectDriver(name);
-    parser.expectToken(0x35);
-    parser.expectToken(7);
+    parser.expectToken(OCB_Descriptions);
+    parser.expectToken(TOKEN_OPEN_BRACKET);
     u32 count = parser.readInt();
-    parser.expectToken(8);
-    parser.expectToken(5);
+    parser.expectToken(TOKEN_CLOSE_BRACKET);
+    parser.expectToken(TOKEN_OPEN_BRACE);
     for (u32 i = 0; i < count; i++) {
         ObjectDesc* desc = db->add();
         desc->flags |= flags;
         GolFileParser* p = &parser;
-        parser.expectToken(5);
+        parser.expectToken(TOKEN_OPEN_BRACE);
         u32 token;
-        while ((token = parser.nextToken()) != 6) {
+        while ((token = parser.nextToken()) != TOKEN_CLOSE_BRACE) {
             switch (token) {
-                case 0x4B:
+                case OCB_Name:
                     desc->setName((char*)nextString(p));
                     break;
-                case 0x58:
+                case OCB_Model0:
                     Name8_Copy(desc->names[0][0], (char*)nextString(p));
                     break;
-                case 0x59:
+                case OCB_Model0b:
                     Name8_Copy(desc->names[0][1], (char*)nextString(p));
                     break;
-                case 0x68:
+                case OCB_Model1:
                     Name8_Copy(desc->names[1][0], (char*)nextString(p));
                     break;
-                case 0x69:
+                case OCB_Model1b:
                     Name8_Copy(desc->names[1][1], (char*)nextString(p));
                     break;
-                case 0x63:
+                case OCB_Model2:
                     Name8_Copy(desc->names[2][0], (char*)nextString(p));
                     break;
-                case 0x64:
+                case OCB_Model2b:
                     Name8_Copy(desc->names[2][1], (char*)nextString(p));
                     break;
-                case 0x3E:
+                case OCB_Kind:
                     switch (parser.nextToken()) {
-                        case 0x29:
+                        case OCB_Kind1:
                             desc->kind = 1;
                             break;
-                        case 0x36:
+                        case OCB_Kind2:
                             desc->kind = 2;
                             break;
-                        case 0x5D:
+                        case OCB_Kind4:
                             desc->kind = 4;
                             break;
-                        case 0x7D:
+                        case OCB_Kind8:
                             desc->kind = 8;
                             break;
-                        case 0x73:
+                        case OCB_Kind5:
                             desc->kind = 5;
                             break;
-                        case 0x4C:
+                        case OCB_Kind3:
                             desc->kind = 3;
                             break;
-                        case 0x42:
+                        case OCB_Pulsing:
                             desc->kind = 9;
                             break;
                     }
                     break;
-                case 0x6C:
+                case OCB_Spawn:
                     desc->setSpawnName((char*)nextString(p));
                     break;
-                case 0x6B:
+                case OCB_SpawnCount:
                     desc->spawnCount = parser.readInt();
                     break;
-                case 0x5B:
+                case OCB_Script:
                     desc->setScript((char*)nextString(p));
                     break;
-                case 0x5C:
+                case OCB_SoundBank:
                     desc->setSoundBank((char*)nextString(p));
                     break;
-                case 0x78:
+                case OCB_Unk78:
                     switch (parser.nextToken()) {
-                        case 0x27:
+                        case OCB_Unk78_1:
                             desc->unk60 = 1;
                             break;
-                        case 0x67:
+                        case OCB_Unk78_6:
                             desc->unk60 = 6;
                             break;
-                        case 0x48:
+                        case OCB_Unk78_5:
                             desc->unk60 = 5;
                             break;
-                        case 0x40:
+                        case OCB_Unk78_3:
                             desc->unk60 = 3;
                             break;
-                        case 0x7F:
+                        case OCB_Unk78_9:
                             desc->unk60 = 9;
                             break;
-                        case 0x31:
+                        case OCB_Unk78_2:
                             desc->unk60 = 2;
                             break;
-                        case 0x75:
+                        case OCB_Unk78_7:
                             desc->unk60 = 7;
                             break;
-                        case 0x79:
+                        case OCB_Unk78_8:
                             desc->unk60 = 8;
                             break;
-                        case 0x46:
+                        case OCB_Unk78_4:
                             desc->unk60 = 4;
                             break;
-                        case 0x80:
+                        case OCB_Unk78_10:
                             desc->unk60 = 10;
                             break;
                         default:
@@ -128,147 +129,147 @@ void Ocb_Read(const char* name, s32 flags) {  // differs: 9 instructions short; 
                             break;
                     }
                     break;
-                case 0x52:
+                case OCB_Unk52:
                     desc->unk7C = parser.readInt();
                     break;
-                case 0x53:
+                case OCB_Unk53:
                     desc->unk7D = parser.readInt();
                     break;
-                case 0x2B:
+                case OCB_Class:
                     switch (parser.nextToken()) {
-                        case 0x2C: desc->objectClass = 0x14; break;
-                        case 0x51: desc->objectClass = 9; break;
-                        case 0x77: desc->objectClass = 0x12; break;
-                        case 0x65: desc->objectClass = 0xD; break;
-                        case 0x6E: desc->objectClass = 0xF; break;
-                        case 0x42: desc->objectClass = 4; break;
-                        case 0x6A: desc->objectClass = 0xE; break;
-                        case 0x70: desc->objectClass = 0x10; break;
-                        case 0x5E: desc->objectClass = 0xB; break;
-                        case 0x62: desc->objectClass = 0xC; break;
-                        case 0x2D: desc->objectClass = 1; break;
-                        case 0x54: desc->objectClass = 0xA; break;
-                        case 0x4A: desc->objectClass = 6; break;
-                        case 0x30: desc->objectClass = 2; break;
-                        case 0x41: desc->objectClass = 3; break;
-                        case 0x72: desc->objectClass = 0x11; break;
-                        case 0x7E: desc->objectClass = 0x15; break;
-                        case 0x49: desc->objectClass = 5; break;
-                        case 0x71: desc->objectClass = 0x16; break;
-                        case 0x4F: desc->objectClass = 8; break;
-                        case 0x32: desc->objectClass = 0x17; break;
-                        case 0x33: desc->objectClass = 0x18; break;
-                        case 0x81: desc->objectClass = 7; break;
-                        case 0x82: desc->objectClass = 0x19; break;
-                        case 0x83: desc->objectClass = 0x1A; break;
-                        case 0x84: desc->objectClass = 0x1B; break;
-                        case 0x74: desc->objectClass = 0x1C; break;
-                        case 0x57: desc->objectClass = 0x1D; break;
-                        case 0x3F: desc->objectClass = 0x1E; break;
-                        case 0x2A: desc->objectClass = 0x1F; break;
-                        case 0x56: desc->objectClass = 0x20; break;
+                        case OCB_Collide: desc->objectClass = 0x14; break;
+                        case OCB_Backdrop: desc->objectClass = 9; break;
+                        case OCB_Scripted: desc->objectClass = 0x12; break;
+                        case OCB_Class13: desc->objectClass = 0xD; break;
+                        case OCB_Class15: desc->objectClass = 0xF; break;
+                        case OCB_Pulsing: desc->objectClass = 4; break;
+                        case OCB_Newspaper: desc->objectClass = 0xE; break;
+                        case OCB_Class16: desc->objectClass = 0x10; break;
+                        case OCB_Player: desc->objectClass = 0xB; break;
+                        case OCB_Collectable: desc->objectClass = 0xC; break;
+                        case OCB_Class1: desc->objectClass = 1; break;
+                        case OCB_Bright: desc->objectClass = 0xA; break;
+                        case OCB_Class6: desc->objectClass = 6; break;
+                        case OCB_CommandItem: desc->objectClass = 2; break;
+                        case OCB_NameEntry: desc->objectClass = 3; break;
+                        case OCB_ModelItem: desc->objectClass = 0x11; break;
+                        case OCB_Slider: desc->objectClass = 0x15; break;
+                        case OCB_SoundSlider: desc->objectClass = 5; break;
+                        case OCB_OptionItem: desc->objectClass = 0x16; break;
+                        case OCB_CaptionList: desc->objectClass = 8; break;
+                        case OCB_CameraDriver: desc->objectClass = 0x17; break;
+                        case OCB_ChaseCamera: desc->objectClass = 0x18; break;
+                        case OCB_LevelSignItem: desc->objectClass = 7; break;
+                        case OCB_LevelIntro: desc->objectClass = 0x19; break;
+                        case OCB_Class26: desc->objectClass = 0x1A; break;
+                        case OCB_Results: desc->objectClass = 0x1B; break;
+                        case OCB_CaptionItem: desc->objectClass = 0x1C; break;
+                        case OCB_TitleFlight: desc->objectClass = 0x1D; break;
+                        case OCB_ScrollLines: desc->objectClass = 0x1E; break;
+                        case OCB_Class31: desc->objectClass = 0x1F; break;
+                        case OCB_PakMenu: desc->objectClass = 0x20; break;
                         default:
                             parser.parseError(0);
                             break;
                     }
                     break;
-                case 0x7A:
+                case OCB_Unk7A:
                     desc->unk20 = 1;
                     break;
-                case 0x7B:
+                case OCB_AllResources:
                     desc->flags &= ~0x4000;
                     break;
-                case 0x4D:
-                    if (parser.nextToken() == 0x76) {
+                case OCB_Unk4D:
+                    if (parser.nextToken() == OCB_Yes) {
                         desc->unk80 = 0;
                     }
                     break;
-                case 0x38:
-                case 0x4E:
+                case OCB_Unk38:
+                case OCB_Unk4E:
                     parser.nextToken();
                     break;
-                case 0x55:
+                case OCB_Unk55:
                     desc->unk70 = parser.readInt();
                     break;
-                case 0x6D:
+                case OCB_Unk6D:
                     desc->unk78 = parser.readInt();
                     break;
-                case 0x2F:
+                case OCB_Unk2F:
                     desc->unk74 = parser.readInt();
                     break;
-                case 0x5F:
-                    if (parser.nextToken() == 0x76) {
+                case OCB_PassThrough:
+                    if (parser.nextToken() == OCB_Yes) {
                         desc->passThrough = 1;
                     }
                     break;
-                case 0x3D:
-                case 0x44:
+                case OCB_Unk3D:
+                case OCB_Comment:
                     nextString(p);
                     break;
-                case 0x50:
-                    if (parser.nextToken() == 0x43) {
+                case OCB_FullSize:
+                    if (parser.nextToken() == OCB_No) {
                         desc->flags &= ~0x8000;
                     } else {
                         desc->flags |= 0x8000;
                     }
                     break;
-                case 0x28:
-                    if (parser.nextToken() == 0x76) {
+                case OCB_Unk28:
+                    if (parser.nextToken() == OCB_Yes) {
                         desc->unk88 = 1;
                     }
                     break;
-                case 0x5A:
-                    if (parser.nextToken() == 0x43) {
+                case OCB_Upright:
+                    if (parser.nextToken() == OCB_No) {
                         desc->flags |= 2;
                     } else {
                         desc->flags &= ~2;
                     }
                     break;
-                case 0x37:
-                    if (parser.nextToken() == 0x76) {
+                case OCB_FollowsGround:
+                    if (parser.nextToken() == OCB_Yes) {
                         desc->flags |= 1;
                     }
                     break;
-                case 0x61:
+                case OCB_Unk61:
                     switch (parser.nextToken()) {
-                        case 0x76:
+                        case OCB_Yes:
                             desc->unk8C = 1;
                             break;
-                        case 0x43:
+                        case OCB_No:
                             desc->unk8C = 0;
                             break;
                     }
                     break;
-                case 0x60:
+                case OCB_Points:
                     desc->points = parser.readInt();
                     break;
-                case 0x66:
-                    if (parser.nextToken() == 0x76) {
+                case OCB_HasBbb:
+                    if (parser.nextToken() == OCB_Yes) {
                         desc->flags |= 0x400;
                     }
                     break;
-                case 0x3A:
-                    if (parser.nextToken() == 0x76) {
+                case OCB_Unk3A:
+                    if (parser.nextToken() == OCB_Yes) {
                         desc->flags |= 0x800;
                     }
                     break;
-                case 0x3B:
-                    if (parser.nextToken() == 0x76) {
+                case OCB_House:
+                    if (parser.nextToken() == OCB_Yes) {
                         desc->flags |= 0x1000;
                     }
                     break;
-                case 0x3C:
-                    if (parser.nextToken() == 0x76) {
+                case OCB_NoGroundTilt:
+                    if (parser.nextToken() == OCB_Yes) {
                         desc->flags |= 0x2000;
                     }
                     break;
-                case 0x45:
+                case OCB_Brightness:
                     desc->brightness = parser.readInt();
                     break;
             }
         }
     }
-    parser.expectToken(6);
+    parser.expectToken(TOKEN_CLOSE_BRACE);
     parser.close();
 }
 #else

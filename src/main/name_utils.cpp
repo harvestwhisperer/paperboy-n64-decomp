@@ -136,7 +136,8 @@ void Name8_ToString(char* dst, const void* src) {
     dst[8] = '\0';
 }
 
-// The same, cut at a dot; only the first character is ever tested.
+// Copies an 8-character name field (NULL: an empty name) without adding a terminator, then empties
+// it if its first character is '.': the loop never advances dst, so no other character is tested.
 void Name8_ToBaseName(char* dst, const void* src) {
     s32 n = 8;
     if (src == NULL) {
