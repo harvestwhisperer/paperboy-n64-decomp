@@ -24,6 +24,7 @@ value	name	context	status	evidence
 0x66	HasBbb		tentative	Ocb_Read: Yes sets flags 0x400 (TrackObj::load reads the BBB file)
 0x3b	House		tentative	Ocb_Read: Yes sets flags 0x1000 (ScriptedObject::applyHouseMaterials)
 0x3c	NoGroundTilt		tentative	Ocb_Read: Yes sets flags 0x2000 (forward_motion skips the ground-normal tilt)
+0x44	Comment		tentative	Ocb_Read: a string the reader skips; the files' are descriptions ("Trailer Trash Girl")
 0x45	Brightness		tentative	Ocb_Read: unk9A -> GameObject::setBrightness (makeObject)
 0x76	Yes		tentative	Ocb_Read: the true value of the yes/no fields
 0x43	No		tentative	Ocb_Read: the false value (0x50, 0x5A, 0x61)

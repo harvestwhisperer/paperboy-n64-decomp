@@ -104,8 +104,10 @@ def read_ocb(data, load_flags=0x4100):
                     fields["unk80"] = 0
             elif k in (0x38, 0x4E):
                 fields[f"unused{k:02X}"] = p.next()[1]
-            elif k in (0x3D, 0x44):
-                fields[f"unused{k:02X}"] = p.read_str()
+            elif k == 0x44:
+                fields["comment"] = p.read_str()  # skipped by the reader
+            elif k == 0x3D:
+                fields["unused3D"] = p.read_str()
             elif k == 0x55:
                 fields["unk70"] = p.read_int()
             elif k == 0x6D:
