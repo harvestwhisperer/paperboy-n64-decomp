@@ -445,3 +445,4 @@ render__14UiRoundResults,src/seg3/ui_round_results,3,"draft: the ROM inlines dra
 advance__14UiRoundResultsl,src/seg3/ui_round_results,3,"draft: the ROM inlines animateMedal (0xFC vs 0x17C)"
 animateMedal__14UiRoundResultsl,src/seg3/ui_round_results,1,"matches; ""SBBE""/""SBSR""/""SBGD"" are drawLevelResults's literals (parked)"
 drawPoints__14UiRoundResults,src/seg3/ui_round_results,1,"matches; ""DUMY"" and ""You got %d points"" are literals of earlier parked functions"
+drawCameraMode__8RoundHud,src/seg2/ui_manager,1,"matches; ""CAMERA CONTROL MODE"" is a literal of draw__8RoundHud (asm), which uses it first"

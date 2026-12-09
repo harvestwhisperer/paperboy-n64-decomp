@@ -52,6 +52,7 @@ class RoundHud {
     void drawBonusIcons(ObjectNameTable* names, UiManager* ui);
     void setBar(s8 value, s8 max, const char* name);
     void flashHighlight();
+    void resetBar(const char* name) asm("resetBar");
     void formatTally(u8 n, char* out);
     void drawCountdown(TextRenderer* font, ObjectNameTable* names, UiManager* ui);
     void func_800DC160() asm("func_800DC160");

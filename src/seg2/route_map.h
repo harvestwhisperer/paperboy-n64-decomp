@@ -12,6 +12,7 @@ void RouteMap_Release(RouteMap*);
 extern RouteMap* gRouteMap;
 extern s32 sFastBlinkTime; // the 100 ms blink timer
 extern s32 sSlowBlinkTime; // the 500 ms blink timer
+void drawMiniMap(RouteMap* map);
 #ifdef __cplusplus
 }
 #endif

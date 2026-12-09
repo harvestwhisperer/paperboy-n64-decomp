@@ -32,6 +32,24 @@
 #include "types/sound_menu_slider.h"
 #include "types/ui_vertical_slider.h"
 #include "types/level_sign.h"
+#include "types/ui_model_item.h"
+#include "types/ui_option_item.h"
+#include "types/unk_800B5968.h"
+#include "types/controller_pak_menu.h"
+#include "types/ui_caption.h"
+#include "types/ui_command_item.h"
+#include "types/camera_rig.h"
+#include "types/world_object.h"
+#include "types/app.h"
+#include "types/camera/n64_camera.h"
+#include "types/gol_transform_base.h"
+#include "types/n64_material_set.h"
+#include "types/game_session.h"
+#include "types/text_renderer.h"
+#include "types/render/gol_render_device.h"
+#include "src/seg2/camera_rig.h"
+#include "src/seg2/game_session.h"
+#include "src/seg2/text_renderer.h"
 
 INCLUDE_RODATA("src/seg2/ui_manager", D_800B6190);
 
@@ -81,7 +99,10 @@ void RoundHud::flashHighlight() {
     unk0 = 15;
 }
 
-INCLUDE_ASM("src/seg2/ui_manager", resetBar);
+// Resets the bar element `name`'s material (the material set's getMaterial(0)).
+void RoundHud::resetBar(const char* name) {
+    gObjectNameTable->find(name)->obj->obj->materials->getMaterial(0);
+}
 
 INCLUDE_ASM("src/seg2/ui_manager", drawCountdown__8RoundHudP12TextRendererP15ObjectNameTableP9UiManager);
 
@@ -110,7 +131,13 @@ void RoundHud::func_800DC1EC() {
 void RoundHud::release() {
 }
 
-INCLUDE_ASM("src/seg2/ui_manager", drawMiniMap__8RoundHud);
+// Draws the route map's mini map while it is shown.
+void RoundHud::drawMiniMap() {
+    RouteMap* map = gRouteMap;
+    if (*(s32*)map->pad64 != 0) {
+        ::drawMiniMap(map);
+    }
+}
 
 void RoundHud::drawMapScreen() {
     if (gUiManager->unkC4 != 0) {
@@ -147,7 +174,17 @@ void RoundHud::offsetScoreText() {
     unk28 = -12.0f;
 }
 
+#ifdef NON_MATCHING
+// differs: matches; "CAMERA CONTROL MODE" is a literal of draw__8RoundHud (asm), which uses it first
+// While the pause menu is in camera mode: "CAMERA CONTROL MODE" on the score element.
+void RoundHud::drawCameraMode() {
+    if (gGameSession->unk90 == 1) {
+        gTextRenderer->draw("CAMERA CONTROL MODE", scor, 0.0f, 0.0f, 1.5f);
+    }
+}
+#else
 INCLUDE_ASM("src/seg2/ui_manager", drawCameraMode__8RoundHud);
+#endif
 
 #ifdef NON_MATCHING
 // differs: matches; its names are the literals at the head of .rodata (a header inline's), which asm keeps there
@@ -231,7 +268,25 @@ RoundHud::RoundHud() {
 
 INCLUDE_ASM("src/seg2/ui_manager", draw__9UiManager);
 
-INCLUDE_ASM("src/seg2/ui_manager", setHudCamera__9UiManager);
+// Puts the HUD camera back where saveCamera found it, with a fixed window, and applies it.
+void UiManager::setHudCamera() {
+    N64Camera* camera = gCameraRig->unkC;
+    GolRenderDevice* dev = (GolRenderDevice*)gGameContextPtr->unk48->unk78;
+    CameraWindow window;
+    camera->node->setPosition(&camPos.x);
+    camera->flags |= 1;
+    camera->node->setForwardUp(&camForward.x, &camUp.x);
+    camera->flags |= 1;
+    camera->farClip = camFar;
+    camera->flags |= 2;
+    window.left = -2.0f;
+    window.top = -1.5f;
+    window.right = 2.0f;
+    window.bottom = 1.5f;
+    camera->setWindow(&window);
+    dev->setCamera(camera);
+    dev->applyCamera();
+}
 
 INCLUDE_ASM("src/seg2/ui_manager", buildElements__9UiManagerP12ObjectRecordl);
 
@@ -379,7 +434,26 @@ INCLUDE_ASM("src/seg2/ui_manager", placeAtPlayer);
 
 INCLUDE_ASM("src/seg2/ui_manager", showLevelSelect__9UiManager);
 
-INCLUDE_ASM("src/seg2/ui_manager", setTrickScore__9UiManagerPCc);
+// Shows a trick's score text, for 3/2/1 s by difficulty (NULL: none).
+void UiManager::setTrickScore(const char* text) {
+    if (text == NULL) {
+        unkAA[0] = '\0';
+        return;
+    }
+    strcpy(unkAA, text);
+    switch (gGameSettings->difficulty) {
+    case 0:
+        timer = 3000;
+        break;
+    case 1:
+        timer = 2000;
+        break;
+    case 2:
+        timer = 1000;
+        break;
+    }
+    gRoundHud->offsetScoreText();
+}
 
 void UiManager::setTrickPoints(const char* text) {
     if (text == NULL) {
@@ -784,9 +858,27 @@ void UiManager::destroyElement(GameObject* e) {
     delete e;
 }
 
-INCLUDE_ASM("src/seg2/ui_manager", makeModelItem__9UiManagerP12ObjectRecord);
+// Registers an element under its record's name, hidden (addElement, inlined).
+static inline void registerElement(ObjectRecord* desc, UiElement* e) {
+    if (desc->props != NULL) {
+        gObjectNameTable->add(desc->props->names[0], e);
+        e->disappear();
+    }
+}
 
-INCLUDE_ASM("src/seg2/ui_manager", addElement__9UiManagerP12ObjectRecordP9UiElement);
+// Makes a model item (ui_model_item) for record `desc`.
+UiElement* UiManager::makeModelItem(ObjectRecord* desc) {
+    WorldObject* obj = unk18->createAnim(desc->desc, desc->variant);
+    UiModelItem* e = new UiModelItem;
+    e->GameObject::setWorldObject(obj);
+    registerElement(desc, e);
+    return e;
+}
+
+// Registers an element under its record's name, hidden.
+void UiManager::addElement(ObjectRecord* desc, UiElement* e) {
+    registerElement(desc, e);
+}
 
 // Makes a name-entry field or key (MenuNameEntry) for `desc`.
 UiElement* UiManager::makeNameEntry(ObjectRecord* desc) {
@@ -815,7 +907,14 @@ UiElement* UiManager::makeSoundSlider(ObjectRecord* desc) {
     return e;
 }
 
-INCLUDE_ASM("src/seg2/ui_manager", makeOptionItem__9UiManagerP12ObjectRecord);
+// Makes an option item (ui_option_item) for record `desc`.
+UiElement* UiManager::makeOptionItem(ObjectRecord* desc) {
+    WorldObject* obj = unk18->createAnim(desc->desc, desc->variant);
+    UiOptionItem* e = new UiOptionItem;
+    e->GameObject::setWorldObject(obj);
+    addElement(desc, e);
+    return e;
+}
 
 // Makes a level sign (LevelSign) for `desc`.
 UiElement* UiManager::makeLevelSign(ObjectRecord* desc) {
@@ -826,7 +925,14 @@ UiElement* UiManager::makeLevelSign(ObjectRecord* desc) {
     return e;
 }
 
-INCLUDE_ASM("src/seg2/ui_manager", func_800DF504);
+// Makes a backdrop element (ui_background_item) for record `desc`.
+UiElement* UiManager::func_800DF504(ObjectRecord* desc) {
+    WorldObject* obj = unk18->createAnim(desc->desc, desc->variant);
+    Unk_800B5968* e = new Unk_800B5968;
+    e->GameObject::setWorldObject(obj);
+    addElement(desc, e);
+    return e;
+}
 
 // Makes scrolling lines (MenuTextScroller) for `desc`.
 UiElement* UiManager::makeScrollLines(ObjectRecord* desc) {
@@ -846,9 +952,23 @@ UiElement* UiManager::makeTitleFlight(ObjectRecord* desc) {
     return e;
 }
 
-INCLUDE_ASM("src/seg2/ui_manager", makePakMenu__9UiManagerP12ObjectRecord);
+// Makes the Controller Pak menu (controller_pak_menu) for record `desc`.
+UiElement* UiManager::makePakMenu(ObjectRecord* desc) {
+    WorldObject* obj = unk18->createAnim(desc->desc, desc->variant);
+    ControllerPakMenu* e = new ControllerPakMenu;
+    e->GameObject::setWorldObject(obj);
+    addElement(desc, e);
+    return e;
+}
 
-INCLUDE_ASM("src/seg2/ui_manager", makeCaption__9UiManagerP12ObjectRecord);
+// Makes a caption (ui_caption) for record `desc`.
+UiElement* UiManager::makeCaption(ObjectRecord* desc) {
+    WorldObject* obj = unk18->createAnim(desc->desc, desc->variant);
+    UiCaption* e = new UiCaption;
+    e->GameObject::setWorldObject(obj);
+    addElement(desc, e);
+    return e;
+}
 
 // Makes the results screen (ui_round_results) for record `desc`.
 UiElement* UiManager::makeResults(ObjectRecord* desc) {
@@ -877,9 +997,22 @@ UiElement* UiManager::makeCaptionList(ObjectRecord* desc) {
     return e;
 }
 
-INCLUDE_ASM("src/seg2/ui_manager", makeCommandItem__9UiManagerP12ObjectRecord);
+// Makes a command button (ui_command_item); its model is variant 0 for record `desc`.
+UiElement* UiManager::makeCommandItem(ObjectRecord* desc) {
+    WorldObject* obj = unk18->createAnim(desc->desc, 0);
+    UiCommandItem* e = new UiCommandItem;
+    e->GameObject::setWorldObject(obj);
+    addElement(desc, e);
+    return e;
+}
 
-INCLUDE_ASM("src/seg2/ui_manager", saveCamera__9UiManager);
+// Saves the HUD camera's orientation, far clip and position.
+void UiManager::saveCamera() {
+    N64Camera* camera = gCameraRig->unkC;
+    camera->node->getForwardUp(&camForward.x, &camUp.x);
+    camFar = camera->farClip;
+    camera->node->getPosition(&camPos.x);
+}
 
 INCLUDE_RODATA("src/seg2/ui_manager", _vt.9UiManager);
 
