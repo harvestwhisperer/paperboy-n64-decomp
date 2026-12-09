@@ -1350,7 +1350,9 @@ effect of that set's bank on a `MusSoundSource`.
 - Converter `sfx`: `<dir>/<BANK>.json` per bank: per effect name, loop flag (SMB), priority,
   wave/sample, envelope, pan, volume, note, ticks, seconds, the command stream as text;
   `index.tsv` one row per effect. No per-effect MIDI: each effect is one note of one sample, so
-  the sample's WAV (at the effect's rate) is the effect.
+  the sample's WAV (at the effect's rate) is the effect. A reading only, not rebuilt: the names
+  and loop flags come from the SMB (edit `smb/<NAME>.json`); a BFX writer would need an
+  assembler for the command text and the header/table/wave-table layout.
 
 ### SMB: a sound set's effect names (token file)
 
@@ -1363,6 +1365,9 @@ effect of that set's bank on a `MusSoundSource`.
   (restarted when it ends); 0x29 is 0 (any other token too).
 - Keywords: 4/4 named (`keywords/SMB.tsv`, tentative). 50 loop effects (GENERAL 23: engines,
   ground rumbles, sirens; UI: RDIOKNB4, VOLTEST).
+- Converter `sfx`: `smb/<NAME>.json` (the set's bank, `effects[]` with index, name as written,
+  loop) and the set's row in `sets.json`. Rebuilt from the JSON (`sfx.write_smb`; the reader
+  requires `OneShot` or `Loop` as the flag): 14/14 identical.
 
 ### SPB: the named sounds (token file)
 
@@ -1383,8 +1388,12 @@ effect of that set's bank on a `MusSoundSource`.
 - 452 sound blocks, 301 distinct names. 7 variants name effects that are in no set (KITTY1,
   MRSSHIT, FISHLINE, WTCHHIT, CNSTWKR1, MLKBTTL3, MLKBTTL2): the game drops them.
 - Keywords: 9/9 named (`keywords/SPB.tsv`, tentative).
-- Converter `sfx`: `GAME.SPB.json` (sounds in file order, each variant with the sets holding
-  its effect, `set:index`).
+- Every variant has one token order, `Effect "NAME" [Ignored <value>] [AtPlayer] Volume <int>`;
+  146 of the 452 blocks have an empty name. No name is longer than 8 or has a '.'.
+- Converter `sfx`: `GAME.SPB.json` (sounds in file order: `written` as in the file, `name` the
+  sound it adds to, each variant's effect, ignored value, at_player, volume, and the sets
+  holding its effect, `set:index`). Rebuilt from the JSON (`sfx.write_spb`, variants in the
+  order above, which the reader requires): 1/1 identical.
 
 ### SRB: an object's sound bank (token file)
 
@@ -1407,8 +1416,10 @@ effect of that set's bank on a `MusSoundSource`.
 - 781 entries; 13 name no SPB sound (UI: ctrlrmap, dlvrperc, english, german, highscor,
   scortaly, wmlvlsel; SCPBOY/SCPGIRL: pbdie; ZAMNKY: zaorgno; ...): those ids play nothing.
 - Keywords: 103/103 values used named (1 header + 102 ids; 71 confirmed).
-- Converter `sfx`: `srb/<NAME>.json` (entries with id, game id, keyword, sound, its variants
-  resolved) and `srb.tsv` (one row per entry: effects as `name@set:index`).
+- Entry order varies (18 files are not sorted by id: UI, SCPBOY, SCPGIRL, the bosses, ...).
+- Converter `sfx`: `srb/<NAME>.json` (entries in file order with id, game id, keyword, sound,
+  its variants resolved) and `srb.tsv` (one row per entry: effects as `name@set:index`).
+  Rebuilt from the JSON's `id` and `sound` (`sfx.write_srb`): 253/253 identical.
 
 ### MBK: text list
 

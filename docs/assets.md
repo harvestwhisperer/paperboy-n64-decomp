@@ -22,7 +22,7 @@ Everything under `assets/` is generated and never committed. Formats: `docs/reso
 | `cinema` | `MOVIES/<m>/<file>.json` (movie sets, scenes, worlds, references resolved), `<SET>.timeline.txt`; `index.json` | 34 files |
 | `audio` | `<dir>/<BANK>/NNN_<name>.aifc` (VADPCM, codebook, loop) + `.wav` (`smpl` loop, root key); `index.tsv`, `banks.tsv` | 22 banks, 697 samples |
 | `songs` | `<NAME>.mid` (format 1), `GENMIDI.sf2`; `index.tsv` (song number, where the code starts it), `waves.tsv` | 57 songs |
-| `sfx` | `<dir>/<BANK>.json` (effect banks), `sets.json` (sets per level), `GAME.SPB.json`, `srb/<NAME>.json`, `srb.tsv` | 21 banks, 538 effects, 301 sounds, 253 object banks |
+| `sfx` | `<dir>/<BANK>.json` (effect banks), `sets.json` (sets per level), `smb/<NAME>.json` (sets' effect names), `GAME.SPB.json`, `srb/<NAME>.json`, `srb.tsv` | 21 banks, 538 effects, 14 sets, 301 sounds, 253 object banks |
 
 Every kind fails loudly: `extract.py` exits 1 and lists each file it could not convert (none
 now). The whole run takes about a minute and writes about 130 MB.
@@ -52,6 +52,7 @@ each comes back byte-identical.
 | `tokens` | `tokens/GAMEDATA/.../<file>.txt` | the text form as written (value types, structs and repeats are in the text) | 3,444/3,444 |
 | `materials` | `materials/GAMEDATA/.../<file>.json` (TDB, MDB, IDB) | each entry's `name` and `keywords` in order; TDB `color_key`/`param`, IDB `color_key`/`color` give those keywords' numbers; MDB keywords carry their arguments (alpha function and blend factors by name); flags, shading, blend, resolved textures and images are derived and ignored | 527/527 |
 | `textures` | `textures/GAMEDATA/.../<NAME>.png` | the BMP's size and depth stay; an indexed PNG (indices within the depth) or an RGB(A) PNG using only palette colours; alpha is ignored (colour keys come from the TDB/IDB/FDB) | 473/473 |
+| `sfx` | `sfx/smb/<NAME>.json`, `sfx/GAME.SPB.json`, `sfx/srb/<NAME>.json` | list order is file order. SMB: `effects[]` `name`, `loop` (`index` derived). SPB: `sounds[]` `written` (the name as written, `""` continues the previous sound) and `variants[]` `effect`, `ignored` (an SPB keyword name, `kNN`, or null), `at_player`, `volume` (an integer), written in that order; `name`, `in_sets`, `variants_without_set` derived. SRB: `entries[]` `id` (keyword 0x29 + id), `sound`; `entry`, `game_id`, `keyword`, `in_spb`, `variants` derived. Names are kept as written (the game cuts them to 8). The effect banks (BFX JSON, `sets.json`, the TSVs) are readings and are not rebuilt | 268/268 (14 SMB, 1 SPB, 253 SRB) |
 
 Converters that write JSON build their files as plain tokens (`_gamedata.Writer`), compiled the
 way the original tools did (`gol_bin.compile_tokens`: i32 and f32 values, `EXT` keywords from
