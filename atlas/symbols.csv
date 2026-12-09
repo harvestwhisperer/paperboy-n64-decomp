@@ -4222,7 +4222,7 @@ D_800B5BE4,rodata,,800B5BE4,800B5CA4,,src/seg2/ui_command_item,,auto,
 D_800B5BE8,rodata,,800B5BE8,800B5CA8,,src/seg2/ui_command_item,,auto,
 _vt.13UiCommandItem,rodata,,800B5BF0,800B5CB0,,src/seg2/ui_command_item,,tentative,
 D_800B5E60,rodata,,800B5E60,800B5F20,,src/seg2/ui_commands,,auto,object start before the first referenced label
-D_800B5E68,rodata,,800B5E68,800B5F28,,src/seg2/ui_commands,,auto,
+D_800B5E68,rodata,,800B5E68,800B5F28,,src/seg2/ui_commands,literal,auto,"MCB0" (pakMenu)
 D_800B5E70,rodata,,800B5E70,800B5F30,,src/seg2/ui_commands,,auto,
 D_800B5E78,rodata,,800B5E78,800B5F38,,src/seg2/ui_commands,,auto,
 D_800B5E80,rodata,,800B5E80,800B5F40,,src/seg2/ui_commands,,auto,
@@ -4288,7 +4288,7 @@ D_800B6090,rodata,,800B6090,800B6150,,src/seg2/ui_commands,,auto,
 D_800B6094,rodata,,800B6094,800B6154,,src/seg2/ui_commands,,auto,
 D_800B6098,rodata,,800B6098,800B6158,,src/seg2/ui_commands,,auto,
 D_800B60A0,rodata,,800B60A0,800B6160,,src/seg2/ui_commands,,auto,
-D_800B60A4,rodata,,800B60A4,800B6164,,src/seg2/ui_commands,,auto,
+D_800B60A4,rodata,,800B60A4,800B6164,,src/seg2/ui_commands,literal,auto,"CCPT" (layoutChoice)
 D_800B60AC,rodata,,800B60AC,800B616C,,src/seg2/ui_commands,,auto,
 D_800B60B4,rodata,,800B60B4,800B6174,,src/seg2/ui_commands,,auto,
 jtbl_800B60C0,rodata,,800B60C0,800B6180,,src/seg2/headline_list,,auto,

@@ -403,7 +403,7 @@ class GameSubContext {
     /* 0x160 */ u32 unk160;
     /* 0x164 */ u32 unk164;
     /* 0x168 */ u32 unk168;
-    /* 0x16C */ u8 pad16C[12];
+    /* 0x16C */ char unk16C[12]; // a level's name (the attract demo's, UiCmd_CountdownToDemo)
     /* 0x178 */ u32 unk178;
     /* 0x17C */ char unk17C[12]; // the current level's name
     /* 0x188 */ u32 unk188;
