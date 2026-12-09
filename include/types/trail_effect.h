@@ -12,7 +12,9 @@
 // list 5 of gEffectResources driven through trail (build and the rest).
 class TrailEffect : public Effect {
   public:
-    /* 0x20 */ u8 pad20[0xC];
+    /* 0x20 */ s32 unk20;      // 50 (setup)
+    /* 0x24 */ s32 unk24;
+    /* 0x28 */ f32 step;       // 1 / the record's section count
     /* 0x2C */ TrailParams params;  // the trail it builds
     /* 0x80 */ f32* jitter;       // jitterCount random offsets, refilled one at a time
     /* 0x84 */ void* unk84;       // an array deleted by slot 2
