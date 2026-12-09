@@ -44,7 +44,7 @@ Status: 62 matching, 29 `NON_MATCHING` (tiers in `research/nonmatching/tiers.csv
 | `checkRegions__14ScriptedObject` | sphere enter/leave messages | matching |
 | `sendNear__14ScriptedObject` | 0x33 to near objects | tier 3 (needs `_._15ObjectGroupIter`) |
 | `handleEvent__14ScriptedObjectl` | run the handler of a key | tier 2 |
-| `interpret__14ScriptedObjectPUc` | the command interpreter | asm |
+| `interpret__14ScriptedObjectPUc` | the command interpreter (opcodes commented in the source) | NON_MATCHING tier 3 (pass 8: 0x3014 of 0x3568 bytes) |
 | `enterBehavior__14ScriptedObjectUc` | enter a state | tier 2 |
 | `nearestInGroupTo__14ScriptedObjectUlG5Vec3f`/`F434`/`F5D4` | nearest/nearest/farthest object of a group | tier 2 (iterator destructor name) |
 | `farthestPathPoint__14ScriptedObjectUl` | farthest point of a set | tier 2 |
@@ -74,3 +74,21 @@ Status: 62 matching, 29 `NON_MATCHING` (tiers in `research/nonmatching/tiers.csv
   `Unk_800B49A4*` (casts meanwhile); `GolApp::unk78` a `GolRenderDevice*`.
 - `Tutorial` (tutorial) has a word at 0x14 set to 1 by vfunc59 (written through `pad0`).
 - `EffectRecord` (record) has its name at 0x14 (`unk14` is a `u8`; cast).
+
+## Pass 8: the interpreter
+- Written as C++ from the asm (m2c first, then each case by hand): after a two-byte header
+  (`code[1]` = length) each opcode reads its arguments through `readArg` (0x3F variable, 0x40..0x46
+  constants/group/path/sphere). Tests 0x29..0x35 (non-zero, zero, ==, !=, <, <=, >, >=, in/out
+  of a sphere, or, not) set `cond`; after a test the commands run only while `cond` holds, until
+  0x33. Groups: variables (0x36..0x3C set/add/sub/mul/not/inc/dec), states and expressions
+  (0x3D, 0x3E, 0x76), `perform` (0x48, 0x49, 0x4D), messages to the target (0x4E hit, 0x4F), target
+  selection (0x50..0x57: other, player, self, group member/path point/sphere centre, random,
+  nearest, farthest), rumble (0x58, 0x59), timers (0x5A..0x5B, 0x62..0x64), effects (0x5C..0x61, the
+  player's from 0x5F), `custom` (0x65), turning (0x77 intercept, 0x78..0x7B face away/towards a point
+  or object, 0x88 by degrees), the house in the slot (0x7D..0x81), player queries (0x83..0x85, 0x99),
+  messages 0x5A+n to a group/parent/target/next instance (0x8A..0x8E), freezing (0x9A..0x9D),
+  the clock/lives/health (0x96..0x98), player action bits (0x9E), sounds (0xA1..0x106, 0xE6).
+- Data: `D_800B8F94` (0, 0, 1) and `sAddTimeText` are declared in `scripted_object.h`; `"%d"`
+  stays the `D_800B8FA0` stub (shared).
+- 0x67 reads the difficulty's low byte (`lb 7`); 0x63/0x64's first argument is the timer as in
+  0x62 (m2c read them otherwise; check when matching).

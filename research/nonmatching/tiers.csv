@@ -412,3 +412,4 @@ updateCamera__11ChaseCamerall,src/seg2/chase_camera,3,"draft: the ROM inlines at
 updateTargets__11ChaseCameral,src/seg2/chase_camera,3,"draft: logic from the asm, unverified (0x730 vs 0x720)"
 updateView__11ChaseCameral,src/seg2/chase_camera,3,"draft: logic from the asm, unverified (0xBF0 vs 0xC18)"
 N64TiledSurface_DrawRegion,src/main/n64_tiled_surface,3,"draft: logic and display-list words from the asm, unverified (0xB68 vs 0xBAC)"
+interpret__14ScriptedObjectPUc,src/seg2/scripted_object,3,"draft: every opcode written from the asm, unverified (0x3014 vs 0x3568)"
