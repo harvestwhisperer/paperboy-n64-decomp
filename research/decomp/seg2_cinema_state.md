@@ -13,12 +13,12 @@
 ## Functions (ROM order)
 | Function | What | Status |
 |---|---|---|
-| `enter__11CinemaState` | `vfunc3`: load the movie set and player | asm (seg3 classes) |
-| `update__11CinemaStatel` | `vfunc6`: next movie, end of the cinema | asm |
+| `enter__11CinemaState` | `vfunc3`: load the movie set and player | NON_MATCHING tier 2 (pass 8): levelName's address kept in a saved register, as in the sibling states |
+| `update__11CinemaStatel` | `vfunc6`: next movie; after the last, attract mode's next cinema (the nine of `D_800B1C18`, a local array's initialiser; the girl's for 2/4/6/8), or the "TITLES" loop from movie 4, or back to the state left | NON_MATCHING tier 2 (pass 8): one saved register fewer; parked with `enter` as they share "TITLES" |
 | `draw__11CinemaState` | `vfunc5`: draw the movie | matching |
 | `exit__11CinemaState` | `vfunc4`: exit | matching |
 | `playEndingMusic__11CinemaState` | music for the ending cinemas (a non-virtual method) | matching (its four strings are literals; update__11CinemaStatel reaches them through `const_syms.ld`) |
-| `_._11CinemaState`, `__11CinemaState` | destructor (deletes player and movie set), constructor | asm: need cinema_scene's player class `Unk_8012D950` (constructor `__11CinemaScene`, 0x228 bytes, its destructor in vtable slot 13 after the 12 movie-listener slots of `MovieListener`) |
+| `_._11CinemaState`, `__11CinemaState` | destructor (deletes player and movie set), constructor | matching (pass 8) |
 | `CinemaState_GetMovieIndex` | `gCinemaMovieIndex` | matching |
 
 ## Reported to the coordinator

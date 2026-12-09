@@ -395,3 +395,5 @@ _._10MovieEvent,src/seg3/movie_event,1,matches; compiled it is the key function 
 __10MovieEvent,src/seg3/movie_event,1,matches; parked with the destructor (the vtable stub stays until the vtable is placed)
 startJump__12TrickCounter,src/seg2/player,1,matches as a free function with the member's linker name; gen_c does not count it as the definition (the original emits the header's in-class body via #pragma implementation)
 __12TrickCounter,src/seg2/player,1,matches as a free function with the constructor's linker name; gen_c does not count it as the definition (the original emits the header's in-class body via #pragma implementation)
+enter__11CinemaState,src/seg2/cinema_state,2,levelName's address kept in a saved register (the ROM recomputes it): one instruction more and the saved registers shift
+update__11CinemaStatel,src/seg2/cinema_state,2,one saved register fewer (the ROM keeps gGameSettings in s3 and a copy in s4): every register shifts
