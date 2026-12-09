@@ -1,0 +1,13 @@
+value	name	context	status	evidence
+0x27	TrackData		tentative	GolAnimationTable::load -> CmbModelPartTrackData::read: the key arrays
+0x28	Offsets		tentative	CmbModelPartTrackData::read: offset keys (x y z)
+0x29	Rotations		tentative	CmbModelPartTrackData::read: rotation keys (x y z w, stored as (s8)(f * 127))
+0x2a	Times		tentative	CmbModelPartTrackData::read: key times (u16 frames)
+0x2b	Tracks		tentative	GolAnimationTable::readTracks: the track list (rotStart rotTimeBase rotCount offsetStart offsetTimeBase offsetCount); in an animation (CmbModelPartData::read, field20): its first track, one per bone
+0x2c	Anim		tentative	GolAnimationTable::readAnims: the animation list and each entry (Anim "name" { ... })
+0x2d	Frames		tentative	CmbModelPartData::read: field24, the length (a non-looping play ends at Frames - 1)
+0x2e	LoopFrames		tentative	CmbModelPartData::read: field26, the loop length (wrapValue; Frames + 1 in every file)
+0x2f	Speed		tentative	CmbModelPartData::read: speed = n * 0.001, key frames per millisecond (30 in all but one)
+0x30	Velocity		tentative	CmbModelPartData::read: vel, the entity's velocity while playing (GolAnimatedEntity::setAnim)
+0x31	Bounds		tentative	CmbModelPartData::read: bounds, centre x y z and radius (GolAnimatedEntity::updateBounds)
+0x32	Position		tentative	CmbModelPartData::read: pos, the entity's target point (setAnim -> target; scaled by 0.8 unless fullSize, TrackObjManager::acquireAnims)

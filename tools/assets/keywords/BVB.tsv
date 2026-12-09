@@ -1,0 +1,8 @@
+value	name	context	status	evidence
+0x27	Materials		tentative	GolBoundingVolume::load: the material table (GolModelMaterialTable::read); a face's material is what rayTest reports
+0x2d	Faces		tentative	GolBoundingVolume::readFaces: v0 v1 v2 material
+0x34	Vertices		tentative	GolBoundingVolume::readVertices: GdbVertexArray (float x y z)
+0x8b	Nodes		tentative	GolBoundingVolume::readNodes: front back (int, Solid or Empty) nx ny nz d faceStart faceCount; not in the archive
+0x8c	Solid		tentative	GolBoundingVolume::readNodes: a child that is a solid leaf (0xFFFF)
+0x8d	Empty		tentative	GolBoundingVolume::readNodes: a child that is an empty leaf (0xFFFE)
+0x8e	FixedNodes		tentative	GolBoundingVolume::readNodesFixed: front back (-1 solid, -2 empty) nx ny nz (ints / 2^30) faceStart faceCount; every BVB

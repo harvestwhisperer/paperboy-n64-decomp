@@ -1,0 +1,13 @@
+value	name	context	status	evidence
+0x27	Material		tentative	GolModelBase::load: the material table (GolModelMaterialTable::read, names of 8 characters); in Commands (readCommands case 0): select material n (word 0x4)
+0x28	TexVertices		tentative	GolModelBase::load -> N64Model::readUvVertices: N64TexVertexArray (x y z s t); not in the archive
+0x29	LitVertices		tentative	GolModelBase::load -> N64Model::readNormalVertices: N64LitVertexArray (x y z s t nx ny nz); not in the archive
+0x2a	ColorVertices		tentative	GolModelBase::load -> N64Model::readColorVertices: N64ColorVertexArray (x y z s t r g b a); every GDB
+0x2d	Faces		tentative	GolModelBase::readIndices: GdbModelIndexArray, triples of vertex-buffer slots; in Commands (readCommands case 6): draw faces start count (word 0x1)
+0x2e	Commands		tentative	GolModelBase::readCommands: the draw-command list
+0x2f	PushBone		tentative	GolModelBase::readCommands case 8: push a bone index and select it (word 0x5); not in the archive
+0x30	PopBone		tentative	GolModelBase::readCommands case 9: pop the bone stack, reselect the one below (word 0x5); not in the archive
+0x31	LoadVertices		tentative	GolModelBase::readCommands case 10: slot start count, load vertices into the vertex buffer (word 0x0, gSPVertex)
+0x32	Bone		tentative	GolModelBase::readCommands case 11: select bone n's matrix for the next loads (word 0x5, N64Model::buildSkinnedDisplayList)
+0x33	Scale		tentative	GolModelBase::load: unk40, the model's scale (GolModelEntity::getLodMatrix scales the entity matrix by it)
+0x34	Vertices		tentative	GolModelBase::readVertices: GdbVertexArray, float x y z only; not in the archive's GDBs (BVB uses it)

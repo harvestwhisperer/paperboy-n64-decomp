@@ -1,0 +1,6 @@
+value	name	context	status	evidence
+0x27	Nodes		tentative	BspTree::load -> readNodes: the node list
+0x28	Split		tentative	BspTree::readNodes: parent front back nx ny nz d (a child < 0: none)
+0x29	Leaf		tentative	BspTree::readNodes: parent first count bound visStart visCount (first/count: the leaf's run of the model's command words, N64Model::buildNodeDisplayList)
+0x2a	LeafBounds		tentative	BspTree::readBounds: per bound, min x y z, max x y z (Frustum_TestBox)
+0x2b	VisibleLeaves		tentative	BspTree::readVisList: node indices; a leaf's visStart/visCount run (cullFrustumVis)

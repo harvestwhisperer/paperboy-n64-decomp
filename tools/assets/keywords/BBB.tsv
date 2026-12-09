@@ -1,0 +1,2 @@
+value	name	context	status	evidence
+0x27	Boxes		tentative	Bbb_Read: per skeleton bone, min x y z, max x y z (WorldObject::collideParts, GameObject::showDebugBoxes)

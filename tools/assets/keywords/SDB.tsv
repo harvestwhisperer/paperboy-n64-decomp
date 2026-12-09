@@ -1,0 +1,5 @@
+value	name	context	status	evidence
+0x27	Bone		tentative	GolSkeletonBase::load (the list: readBlock) and readBlock (each entry: Bone "name" { ... })
+0x28	Position		tentative	GolSkeletonBase::readBlock: x y z, GolTransform::setPosition (local translation)
+0x29	Rotation		tentative	GolSkeletonBase::readBlock: quaternion x y z w, GolTransform::setRotation (normalised there)
+0x2a	Parent		tentative	GolSkeletonBase::readBlock: the parent bone's name (an earlier entry; parseError 0xE otherwise)
