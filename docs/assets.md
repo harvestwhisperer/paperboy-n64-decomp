@@ -56,6 +56,7 @@ each comes back byte-identical.
 | `cinema` | `cinema/GAMEDATA/MOVIES/<m>/<file>.json` (CDB, CEB) | only `movie_set` (CDB) / `scene` (CEB) counts: blocks and fields are written in the JSON's order and only those present (the reader keeps the file's); JSON ints and floats must match the field's type; derived and ignored: an event's `end`, `world_camera`, `world_object`, a movie's `frames`, `file`, the scene path, `refs`; the timelines and `index.json` are for reading. WDB is not rebuilt (11 of 16 need struct rules; the other 5 are empty) | 18/18 (9 CDB, 9 CEB) |
 | `gamedata` | `gamedata/STBASIC.DMB.json`, `MASTER.EDB.json` | fields in the JSON's order; DMB events by `eventName` (`event` derived), stick one token per axis, `frames` last; EDB sections and record fields in order, `mode` by name, `ignored` runs written in place (keyword names, `{"str": s}`, numbers); the `.txt` forms are for reading | 2/2 |
 | `headlines` | `headlines/HEADLINE.HDB.json`, `HEADLINE.HLB.json`, `GENERAL.HLB.json` | HDB entries by `kind` and `conditionName` (names), `headline`, `operand`; `kindValue`, `condition` derived; HLB `number`, `title` (latin-1 characters for the Windows-1252 bytes), `page`; `text` derived; the `.txt` forms are for reading | 3/3 |
+| `levels` | `levels/GAMEDATA/.../<file>.json` (LDB, OCB, SCB, UDB, PGB) | each record's `order` (keyword names in file order, repeats and skipped keywords included) says which keywords are written, its fields give their operands; derived, ignored: OCB `className`, `flags`, `unk20`, model slots no Model keyword names; LDB `count`, `use.flags`, `props.kind`/`type`, `coin`; UDB `index`, `kindName`, `unk54`, `unk58`; PGB `unk20`, `ignored`; index/overview/ui outputs | 260/260 |
 
 Converters that write JSON build their files as plain tokens (`_gamedata.Writer`), compiled the
 way the original tools did (`gol_bin.compile_tokens`: i32 and f32 values, `EXT` keywords from
@@ -70,6 +71,13 @@ which replays the original tool's block buffer (`config/jam/bmp_buffer.tsv`); an
 compresses validly whatever that buffer holds. When an edited file shares its data block with
 other entries (the same image in several directories), `ljam.py pack` stores it separately
 and says so; edit every copy to change them all.
+
+The level databases' JSON (`levels`) keeps values as the files write them: ints and floats as
+JSON `1` and `1.0`, the OCB's Yes/No fields as `"Yes"`/`"No"`, keyword values as the reader
+maps them (OCB `kind`, `class`, `unk60`, UDB `kind`; `"0x.. (ignored)"` for one the reader
+drops). To add a field, add its keyword to the record's `order` where it should go; a field
+no keyword of `order` takes, or a keyword whose field is missing, fails the file. Writers:
+`_ldb.write`, `_formats.write_ocb/scb/udb/pgb` (formats: `docs/resources.md`).
 
 A single token file can also be built by hand: `tools/assets/gol_bin.py build X.GDB.txt
 assets/jam/GAMEDATA/.../X.GDB`.
