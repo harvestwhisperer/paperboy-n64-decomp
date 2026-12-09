@@ -304,6 +304,40 @@ def read_udb(data):
     return out
 
 
+# ------------------------------------------------------------------ DMB, EDB, HDB, HLB writers
+# Each write_<ext> mirrors its read_<ext>: it takes the reader's JSON and gives the file's
+# bytes (plain tokens compiled by _gamedata.Writer). Fields are written in the JSON's order
+# (the reader keeps the file's); keyword names count, the numbers derived from them do not.
+import re  # noqa: E402
+
+import gol_bin  # noqa: E402
+from _gamedata import Writer  # noqa: E402
+
+
+def _key_of(keys, name, context=""):
+    """A keyword id from its name as `Keys.name` gives it (context first, then the plain
+    rows; `k<hex>`/`x<hex4>` for unnamed ones)."""
+    if not isinstance(name, str):
+        raise FormatError(f"expected a keyword name, got {name!r}")
+    for ctx in dict.fromkeys((context, "")):
+        for v, n in gol_bin.load_keys(keys.ext, ctx).items():
+            if n == name:
+                return v
+    if re.fullmatch(r"k[0-9a-f]{2}|x[0-9a-f]{4}", name):
+        return int(name[1:], 16)
+    raise FormatError(f"{keys.ext}: no keyword named {name!r}")
+
+
+def _fields(d, known, derived=()):
+    """The JSON's fields in order, failing on a field the writer does not know."""
+    for k, v in d.items():
+        if k in derived:
+            continue
+        if k not in known:
+            raise FormatError(f"unknown field {k!r}")
+        yield k, v
+
+
 # ------------------------------------------------------------------ DMB
 def read_dmb(data):
     """Dmb_Read (src/seg2/dmb_reader.cpp): the attract-mode demo (gDemoRecording)."""
@@ -354,6 +388,57 @@ def read_dmb(data):
     return out
 
 
+def write_dmb(d):
+    """read_dmb's JSON back to the file. Counts: level/seed (one `Header` block), eventPool,
+    unk0, frames (last: Dmb_Read stops after them); per frame hold, stick (one `Stick` per
+    axis), events by eventName (the code `event` is derived)."""
+    w = Writer()
+    top = ("level", "seed", "eventPool", "unk0", "frames")
+    for k, v in _fields(d, top):
+        if k == "level":
+            w.key(0x27)
+            w.key(0x28)
+            w.int(v)
+            w.key(0x29)
+            w.int(d["seed"])
+        elif k == "seed":
+            if "level" not in d:
+                raise FormatError("DMB: seed without level (both are in the header)")
+        elif k == "eventPool":
+            w.key(0x2A)
+            w.int(v)
+        elif k == "unk0":
+            w.key(0x2B)
+            w.int(v)
+        elif k == "frames":
+            if list(d)[-1] != "frames":
+                raise FormatError("DMB: frames must come last (Dmb_Read stops after them)")
+            w.key(0x2C)
+            w.begin_array(len(v))
+            for f in v:
+                w.punct("{")
+                for fk, fv in _fields(f, ("hold", "stick", "events")):
+                    if fk == "hold":
+                        w.key(0x2D)
+                        w.int(fv)
+                    elif fk == "stick":
+                        for x in fv:
+                            w.key(0x2E)
+                            w.float(x)
+                    else:
+                        w.key(0x2F)
+                        w.begin_array(len(fv))
+                        for e in fv:
+                            w.key(0x30)
+                            w.key(_key_of(DMB_KEYS, e["eventName"], "event"))
+                            w.key(0x31)
+                            w.int(e["time"])
+                        w.punct("}")
+                w.punct("}")
+            w.punct("}")
+    return w.bytes()
+
+
 # ------------------------------------------------------------------ EDB
 EDB_SECTIONS = {0x27: "particle", 0x37: "type1", 0x3A: "type2", 0x3F: "type4", 0x42: "model",
                 0x44: "paletteCycle", 0x49: "trail"}
@@ -401,25 +486,29 @@ def read_edb(data):
         rec = None
         for i in range(n):
             p.expect("{")
+            run = None  # the field holding the current run of skipped tokens
             while True:
                 kind, t = p.next()
                 if kind == "}":
                     break
                 if kind == "{" and k in EDB_NO_BRACE and i == 0:
                     continue
-                if kind != "key":
+                if kind != "key" or (t != 0x28 and t not in spec):
+                    # the switch has no case: skipped. Kept in place as `ignored` (`ignored2`
+                    # ... for later runs): keyword names, {"str": s}, numbers, {"punct": p}
                     if rec is None:
-                        raise FormatError(f"EDB {sec}: {kind} before the name")
-                    rec.setdefault("ignored", []).append(t)  # the switch has no case: skipped
+                        raise FormatError(f"EDB {sec}: {kind} {t!r} before the name")
+                    if run is None:
+                        run = "ignored" + (str(sum(f.startswith("ignored") for f in rec) + 1)
+                                           if "ignored" in rec else "")
+                        rec[run] = []
+                    rec[run].append(EDB_KEYS.name(t) if kind == "key" else
+                                    {"str": t} if kind == "str" else {"punct": kind} if t is None else t)
                     continue
+                run = None
                 if t == 0x28:
                     rec = {"name": p.read_str()}
                     recs.append(rec)
-                    continue
-                if t not in spec:
-                    if rec is None:
-                        raise FormatError(f"EDB {sec}: keyword {t:#x} before the name")
-                    rec.setdefault("ignored", []).append(EDB_KEYS.name(t))
                     continue
                 if rec is None:
                     raise FormatError(f"EDB {sec}: field before the name")
@@ -449,6 +538,68 @@ def read_edb(data):
         p.expect("}")
         out.setdefault(sec, []).extend(recs)
     return out
+
+
+def write_edb(d):
+    """read_edb's JSON back to the file: a `[n] {` block per section in the JSON's order, each
+    record `{ Name ... }` with its fields in order. Counts: every field, `mode` by name, the
+    `ignored*` runs as written; derived: none (`steerA`/`steerB` go with `steer`)."""
+    w = Writer()
+    by_name = {sec: tok for tok, sec in EDB_SECTIONS.items()}
+    for sec, recs in d.items():
+        if sec not in by_name:
+            raise FormatError(f"EDB: unknown section {sec!r}")
+        spec = {field: (t, how) for t, (field, how) in EDB_FIELDS[sec].items()}
+        w.key(by_name[sec])
+        w.begin_array(len(recs))
+        for rec in recs:
+            w.punct("{")
+            for field, v in rec.items():
+                if field == "name":
+                    w.key(0x28)
+                    w.str(v)
+                elif re.fullmatch(r"ignored\d*", field):
+                    for t in v:
+                        if isinstance(t, dict) and "str" in t:
+                            w.str(t["str"])
+                        elif isinstance(t, dict):
+                            w.punct(t["punct"])
+                        elif isinstance(t, str):
+                            w.key(_key_of(EDB_KEYS, t))
+                        else:
+                            w.value("float" if isinstance(t, float) else "int", t)
+                elif field in ("steerA", "steerB"):
+                    if "steer" not in rec:
+                        raise FormatError(f"EDB {rec.get('name')}: {field} without steer")
+                elif field in spec:
+                    t, how = spec[field]
+                    w.key(t)
+                    if how == _F:
+                        w.float(v)
+                    elif how == _I:
+                        w.int(v)
+                    elif how in (_V, "spread"):
+                        w.vec(v)
+                    elif how == _S:
+                        w.str(v)
+                    elif how == _K:
+                        w.key(_key_of(EDB_KEYS, v, "mode"))
+                    elif how == "steer":
+                        w.float(rec["steerA"])
+                        w.float(rec["steerB"])
+                    elif how == "pairs":
+                        if len(v) != rec.get("width", 0):
+                            raise FormatError(f"EDB {rec.get('name')}: {len(v)} offsets, width {rec.get('width', 0)}"
+                                              " (Edb_Read reads width pairs)")
+                        for pair in v:
+                            w.vec(pair, 2)
+                    elif how == "two":
+                        w.vec(v, 2)
+                else:
+                    raise FormatError(f"EDB {sec} {rec.get('name')}: unknown field {field!r}")
+            w.punct("}")
+        w.punct("}")
+    return w.bytes()
 
 
 # ------------------------------------------------------------------ HDB / HLB
@@ -486,22 +637,52 @@ def read_hdb(data):
                 e = {"kind": HDB_KEYS.name(kind), "kindValue": f"{kind:#x}"}
                 if kind in (0x101, 0x102, 0x104, 0x105, 0x106):
                     e["headline"] = p.read_int()
-                    key = _key_index(p.key(), False)
-                    e["condition"] = key
+                    tok = p.key()
+                    e["condition"] = _key_index(tok, False)
+                    e["conditionName"] = HDB_KEYS.name(tok, "condition")
                 elif kind == 0x103:
-                    key = _key_index(p.key(), True)
+                    tok = p.key()
+                    key = _key_index(tok, True)
                     if key is not None:
                         e["condition"] = key
                         e["headline"] = p.read_int()
+                    e["conditionName"] = HDB_KEYS.name(tok, "condition")
                     e["operand"] = p.read_int()
-                if e.get("condition") is not None:
-                    e["conditionName"] = HDB_KEYS.name(
-                        {0: 0x3C, 11: 0x3B}.get(e["condition"], 0x30 + (e["condition"] or 0)), "condition")
                 entries.append(e)
             p.expect("}")
             lists.append({"name": name, "entries": entries})
         p.expect("}")
     return {"lists": lists}
+
+
+def write_hdb(d):
+    """read_hdb's JSON back to the file: one `Lists [n] {` block. Counts: each list's name and
+    entries; per entry kind and conditionName (names), headline, operand; derived: kindValue,
+    condition (the key index HeadlineEntry keeps)."""
+    w = Writer()
+    w.key(0x27)
+    w.begin_array(len(d["lists"]))
+    for lst in d["lists"]:
+        w.punct("{")
+        w.key(0x28)
+        w.str(lst["name"])
+        w.key(0x29)
+        w.int(len(lst["entries"]))
+        for e in lst["entries"]:
+            kind = _key_of(HDB_KEYS, e["kind"])
+            w.key(kind)
+            if kind in (0x101, 0x102, 0x104, 0x105, 0x106):
+                w.int(e["headline"])
+                w.key(_key_of(HDB_KEYS, e["conditionName"], "condition"))
+            elif kind == 0x103:
+                tok = _key_of(HDB_KEYS, e["conditionName"], "condition")
+                w.key(tok)
+                if _key_index(tok, True) is not None:
+                    w.int(e["headline"])
+                w.int(e["operand"])
+        w.punct("}")
+    w.punct("}")
+    return w.bytes()
 
 
 def read_hlb(data):
@@ -517,3 +698,17 @@ def read_hlb(data):
             out.append({"number": p.read_int() & 0xFF, "title": p.read_str(), "page": p.read_str()})
         p.expect("}")
     return {"headlines": out}
+
+
+def write_hlb(d):
+    """read_hlb's JSON back to the file: one `Headlines [n] {` block. Counts: number, title (the
+    game's Windows-1252 bytes as latin-1 characters), page; other fields are ignored."""
+    w = Writer()
+    w.key(0x27)
+    w.begin_array(len(d["headlines"]))
+    for h in d["headlines"]:
+        w.int(h["number"])
+        w.str(h["title"])
+        w.str(h["page"])
+    w.punct("}")
+    return w.bytes()
