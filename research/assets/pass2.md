@@ -43,5 +43,10 @@ byte-identical for unedited files (`make assets-check`), so the converted forms 
 | C | `cinema`, `gamedata`, `headlines` | CDB 9, CEB 9, DMB 1, EDB 1, HDB 1, HLB 2 (WDB: the 5 struct-free files if cheap) | `cinema.py`, `_cinema.py`, `gamedata.py`, `headlines.py`; in `_formats.py` the DMB/EDB/HDB/HLB readers |
 | A | `sfx` | SRB 253, SPB 1, SMB 14 | `sfx.py` |
 
-Later (with the models pass): the struct rules of the compiler (GDB, ADB, SDB, MDB, BVB, BDB,
-44 TDB, 11 WDB), then materials, ODB, volumes and models.
+Coordinator: `materials` (TDB, MDB, IDB; 527/527). The material exporter's struct rule, in
+`compile_tokens(tokens, structs)`: a keyword followed by a fixed count of numbers is an instance
+(i32/f32 members as written); struct ids per keyword (MDB Ambient 0 / Diffuse 1 in keyword
+order, TDB ColorKey 0); the definition goes just before the token preceding the first instance.
+
+Later (with the models pass): the model formats' structs (GDB, ADB, SDB, BVB, BDB, 11 WDB:
+compact member types), then ODB, volumes and models.

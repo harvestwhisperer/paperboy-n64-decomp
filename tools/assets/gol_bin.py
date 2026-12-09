@@ -219,15 +219,37 @@ def encode(events):
     return bytes(out)
 
 
-def compile_tokens(tokens):
+def compile_tokens(tokens, structs=None):
     """The original compiler's bytes for a plain token sequence (`Reader` tuples: ("key", id),
     ("int", v), ("float", v), ("str", s), ("{"/"}"/"["/"]", None)). Its rules, which reproduce
     every struct-free file in the archive: ints are i32 and floats f32; keywords from 0x100 use
-    EXT; a run of 4 or more tokens of the same type (the same keyword or punctuation, or values
-    of the same type) is one REPEAT (at most 0xFFFF per REPEAT). Files with struct definitions
-    (models, MDB, some TDB/WDB) follow further rules not reproduced here."""
-    units = []
-    for k, v in tokens:
+    EXT; a run of 4 or more tokens of the same type (the same keyword or punctuation, values of
+    the same type, instances of the same struct) is one REPEAT (at most 0xFFFF).
+
+    `structs` {keyword: (struct id 0-15, value count)}: that keyword followed by that many
+    numbers is a struct instance (members: the keyword, then i32/f32 as the values are); its
+    definition is written once, just before the token that precedes the first instance (the
+    material exporter's rule: all MDB and TDB files). The model formats' compact member types
+    are not reproduced here."""
+    structs = structs or {}
+    units = []  # (type bytes, payload); instances: (("inst", sid), payload)
+    first = {}
+    i = 0
+    while i < len(tokens):
+        k, v = tokens[i]
+        if k == "key" and v in structs:
+            sid, n = structs[v]
+            vals = tokens[i + 1:i + 1 + n]
+            if len(vals) == n and all(t[0] in ("int", "float") for t in vals):
+                kinds = tuple(t[0] for t in vals)
+                if sid in first and first[sid][1] != (v, kinds):
+                    raise ValueError(f"struct {sid}: {v:#x} {kinds} after {first[sid][1]}")
+                if sid not in first:
+                    first[sid] = (max(len(units) - 1, 0), (v, kinds))
+                units.append(((("inst", sid),), b"".join(
+                    struct.pack("<i" if t == "int" else "<f", x) for t, x in vals)))
+                i += 1 + n
+                continue
         if k == "key":
             if not 0x27 <= v <= 0xFFFF:
                 raise ValueError(f"keyword {v:#x} out of range")
@@ -244,18 +266,28 @@ def compile_tokens(tokens):
             units.append((bytes([STRING]), v.encode("latin1") + b"\0"))
         else:
             raise ValueError(f"token kind {k!r}")
+        i += 1
+    defs_at = {}
+    for sid, (at, (kw, kinds)) in first.items():
+        d = bytes([STRUCTDEF, STRUCT0 + sid, 1 + len(kinds)])
+        d += bytes([EXT]) + struct.pack("<H", kw) if kw >= 0x100 else bytes([kw])
+        d += bytes(INT if t == "int" else FLOAT for t in kinds)
+        defs_at.setdefault(at, []).append(d)
     out = bytearray()
     i = 0
     while i < len(units):
         j = i + 1
-        while j < len(units) and units[j][0] == units[i][0] and j - i < 0xFFFF:
+        while j < len(units) and units[j][0] == units[i][0] and j - i < 0xFFFF and j not in defs_at:
             j += 1
+        out += b"".join(defs_at.get(i, []))
+        t = units[i][0]
+        tb = bytes([STRUCT0 + t[0][1]]) if isinstance(t[0], tuple) else t
         if j - i >= 4:
-            out += bytes([REPEAT]) + struct.pack("<H", j - i) + units[i][0]
+            out += bytes([REPEAT]) + struct.pack("<H", j - i) + tb
             out += b"".join(u[1] for u in units[i:j])
         else:
-            for t, payload in units[i:j]:
-                out += t + payload
+            for _, payload in units[i:j]:
+                out += tb + payload
         i = j
     return bytes(out)
 

@@ -50,12 +50,16 @@ each comes back byte-identical.
 | Kind | Built from | Rules | Round trip |
 |---|---|---|---|
 | `tokens` | `tokens/GAMEDATA/.../<file>.txt` | the text form as written (value types, structs and repeats are in the text) | 3,444/3,444 |
+| `materials` | `materials/GAMEDATA/.../<file>.json` (TDB, MDB, IDB) | each entry's `name` and `keywords` in order; TDB `color_key`/`param`, IDB `color_key`/`color` give those keywords' numbers; MDB keywords carry their arguments (alpha function and blend factors by name); flags, shading, blend, resolved textures and images are derived and ignored | 527/527 |
 | `textures` | `textures/GAMEDATA/.../<NAME>.png` | the BMP's size and depth stay; an indexed PNG (indices within the depth) or an RGB(A) PNG using only palette colours; alpha is ignored (colour keys come from the TDB/IDB/FDB) | 473/473 |
 
 Converters that write JSON build their files as plain tokens (`_gamedata.Writer`), compiled the
 way the original tools did (`gol_bin.compile_tokens`: i32 and f32 values, `EXT` keywords from
 0x100, a run of 4+ same-type tokens as one `REPEAT`). That reproduces every file without struct
-definitions (1,476); the struct rules (models, MDB, 44 TDB, 11 WDB) are not recovered yet.
+definitions (1,476). The material exporter's structs are recovered too (a keyword with a fixed
+count of numbers, defined just before the token that precedes its first use: MDB
+`Ambient`/`Diffuse`, TDB `ColorKey`); the model formats' structs (GDB, ADB, SDB, BVB, BDB, 11
+WDB) are not yet.
 
 Images are encoded in archive order with the recovered LZSS encoder (`tools/assets/_lzss.py`),
 which replays the original tool's block buffer (`config/jam/bmp_buffer.tsv`); an edited image

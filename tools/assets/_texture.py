@@ -380,8 +380,9 @@ def read_mdb(path: str) -> list:
             elif k == 0x2B:
                 f = (f & ~2) | 4
             elif k == 0x2C:
-                m.texture = _expect(r, "str")[:8]
-                args = [m.texture]
+                full = _expect(r, "str")
+                m.texture = full[:8]  # setTexture keeps 8 characters
+                args = [full]
                 f |= 8
             elif k == 0x2D:
                 f = (f & ~0x10) | 0x20
@@ -392,7 +393,7 @@ def read_mdb(path: str) -> list:
                 fn = r.next()
                 if fn[0] == "key" and 0x30 <= fn[1] <= 0x37:
                     m.alpha_func = fn[1] - 0x30
-                args = [fn[1]]
+                args = [("key", fn[1]) if fn[0] == "key" else fn[1]]
                 if m.alpha_func not in (0, 6):
                     m.alpha_ref = _expect(r, "int")
                     args.append(m.alpha_ref)
@@ -404,7 +405,7 @@ def read_mdb(path: str) -> list:
                     if b[0] != "key" or not 0x39 <= b[1] <= 0x43:
                         raise gol_bin.DecodeError(f"{m.name}: blend factor {b}")
                     fac.append(b[1] - 0x39)
-                    args.append(b[1])
+                    args.append(("key", b[1]))
                 m.src_blend, m.dst_blend = fac
             elif k == 0x44:
                 f = (f & ~0x800) | 0x400

@@ -269,6 +269,8 @@ Patterns: FONTS (158) and most FX (46) entries are `Bmp ColorKey`, not flipped; 
 are `Bmp Flip`, with ColorKey for 50 (`UI/`, MOVIES, some track and object textures).
 Converter (`materials` kind): `materials/<path>.json` per TDB: each texture's keywords, flags,
 flip, key, BMP, PNG, size; `found_elsewhere` when the image is another directory's.
+Rebuilt from that JSON (`rebuild.py materials`, with MDB and IDB; 527/527 byte-identical): the
+keyword list in order plus `color_key`/`param`; struct encoding as the exporter did (`ColorKey`).
 
 ### MDB: material database
 

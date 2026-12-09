@@ -14,12 +14,21 @@ research/assets/images.md, tools/assets/keywords/{TDB,MDB,IDB}.tsv.
   the same directory first). What each setting does on the N64: `N64RenderContext::emitMaterial`.
 - IDB, `GolImageDatabase::load` (src/seg2/gol_image_database.cpp): per image its flags, colour
   key, colour and BMP (CinemaScene::loadImageSets loads them; the cinema's list names the file).
+
+Rebuild (`tools/assets/rebuild.py materials`): each entry's `name` and `keywords` (in file
+order) make the file; a TDB's `ColorKey`/`Value` and an IDB's `ColorKey`/`Color` take their
+numbers from `color_key`/`param`/`color`, an MDB keyword carries its arguments in the list
+(colours, the texture name, alpha-test function and reference, blend factors by name).
+Everything else (flags, shading, combine, filter, opacity, blend, the resolved texture and
+image) is derived and ignored. Encoded as the material exporter did: `gol_bin.compile_tokens`
+with its structs (MDB `Ambient`/`Diffuse`, TDB `ColorKey`); all 527 files round-trip.
 """
 from __future__ import annotations
 
 import json
 from pathlib import Path
 
+import _gamedata as G
 import _texture as T
 import gol_bin
 import jamfs
@@ -76,6 +85,10 @@ def tdb_json(path: str) -> dict:
     return {"file": path, "reader": "GolTextureSet::load", "textures": out}
 
 
+def _name(names: dict, k: int) -> str:
+    return names.get(k, f"k{k:02x}")
+
+
 def _blend_name(f: int) -> str:
     return MDB_NAMES.get(0x39 + f, str(f))
 
@@ -87,7 +100,8 @@ def mdb_json(path: str) -> dict:
         f = m.flags
         e = {
             "name": m.name,
-            "keywords": [[MDB_NAMES.get(k, f"k{k:02x}"), *a] for k, a in m.keywords],
+            "keywords": [[_name(MDB_NAMES, k), *(_name(MDB_NAMES, x[1]) if isinstance(x, tuple) else x
+                                                  for x in a)] for k, a in m.keywords],
             "flags": f"{f:#x}",
             "ambient": list(m.ambient),
             "diffuse": list(m.diffuse),
@@ -181,3 +195,110 @@ def extract(out: Path) -> Result:
     (out / "index.tsv").write_text("\n".join(rows) + "\n")
     r.summary = ", ".join(f"{n} {e}" for e, n in counts.items())
     return r
+
+
+def _ids(ext: str) -> dict:
+    return {v: k for k, v in gol_bin.load_keys(ext).items()}
+
+
+def _key(ids: dict, name: str) -> int:
+    if name in ids:
+        return ids[name]
+    if len(name) == 3 and name[0] == "k":
+        return int(name[1:], 16)
+    raise G.FormatError(f"unknown keyword {name!r}")
+
+
+def _list_head(w: "G.Writer", n: int) -> None:
+    w.key(0x27)
+    w.begin_array(n)
+
+
+def write_tdb(j: dict) -> bytes:
+    """`GolTextureSet::load`'s file from tdb_json's output."""
+    ids = _ids("TDB")
+    w = G.Writer()
+    _list_head(w, len(j["textures"]))
+    for t in j["textures"]:
+        w.key(0x27)
+        w.str(t["name"])
+        w.punct("{")
+        for k in t["keywords"]:
+            w.key(_key(ids, k))
+            if k == "ColorKey":
+                for v in t["color_key"]:
+                    w.int(v)
+            elif k == "Value":
+                w.int(t["param"])
+        w.punct("}")
+    w.punct("}")
+    return gol_bin.compile_tokens(w.toks, {ids["ColorKey"]: (0, 3)})
+
+
+def write_mdb(j: dict) -> bytes:
+    """`GolMaterialDatabase::load`'s file from mdb_json's output."""
+    ids = _ids("MDB")
+    w = G.Writer()
+    _list_head(w, len(j["materials"]))
+    for m in j["materials"]:
+        w.key(0x27)
+        w.str(m["name"])
+        w.punct("{")
+        for name, *args in m["keywords"]:
+            k = _key(ids, name)
+            w.key(k)
+            for i, a in enumerate(args):
+                if k in (0x2F, 0x38) and isinstance(a, str):
+                    w.key(_key(ids, a))  # alpha function, blend factors: keywords
+                elif isinstance(a, str):
+                    w.str(a)
+                else:
+                    w.int(a)
+        w.punct("}")
+    w.punct("}")
+    return gol_bin.compile_tokens(w.toks, {ids["Ambient"]: (0, 4), ids["Diffuse"]: (1, 4)})
+
+
+def write_idb(j: dict) -> bytes:
+    """`GolImageDatabase::load`'s file from idb_json's output."""
+    ids = _ids("IDB")
+    w = G.Writer()
+    _list_head(w, len(j["images"]))
+    for e in j["images"]:
+        w.key(0x27)
+        w.str(e["name"])
+        w.punct("{")
+        for k in e["keywords"]:
+            w.key(_key(ids, k))
+            if ids.get(k) == 0x2B:
+                for v in e["color_key"]:
+                    w.int(v)
+            elif ids.get(k) == 0x2C:
+                for v in e["color"]:
+                    w.int(v)
+        w.punct("}")
+    w.punct("}")
+    return w.bytes()
+
+
+def rebuild(src: Path, every: bool) -> tuple:
+    """TDB/MDB/IDB files from their JSON: those whose JSON differs from a fresh conversion
+    (every=True: all)."""
+    r = Result()
+    files = {}
+    n = 0
+    for ext, conv, write in (("TDB", tdb_json, write_tdb), ("MDB", mdb_json, write_mdb),
+                             ("IDB", idb_json, write_idb)):
+        for path in jamfs.by_ext(ext):
+            f = src / f"{path}.json"
+            if not f.exists():
+                continue
+            n += 1
+            if not every and G.same_json(f, conv(path)):
+                continue
+            try:
+                files[path] = write(json.loads(f.read_text()))
+            except (G.FormatError, KeyError, TypeError, ValueError) as e:
+                r.problems.append(f"{path}: {e}")
+    r.summary = f"{n} TDB/MDB/IDB files"
+    return r, files
