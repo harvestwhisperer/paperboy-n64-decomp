@@ -263,15 +263,15 @@ def read_udb(data):
             elif k == 0x2A:
                 lv["track"] = p.read_str()
             elif k == 0x2B:
-                lv["unk14"] = p.read_int()
+                lv["number"] = p.read_int()
             elif k == 0x2C:
-                lv["unk18"] = p.read_int()
+                lv["unlockScore"] = p.read_int()  # 0 when GameSubContext::unk10 is set
             elif k == 0x31:
-                lv["unk1C"] = p.read_int()
+                lv["unk1C"] = p.read_int()  # 1 when GameSubContext::unk10 is set
             elif k == 0x2D:
                 lv["unk2C"] = p.read_int()
             elif k == 0x32:
-                lv["hazard"] = p.read_int()
+                lv["startSubscribers"] = p.read_int()
             elif k == 0x33:
                 t = p.key()
                 lv["kind"] = UDB_KIND.get(t, f"{t:#x} (ignored)")
@@ -279,17 +279,17 @@ def read_udb(data):
             elif k == 0x34:
                 lv["unk28"] = p.read_int()
             elif k in (0x35, 0x36, 0x37, 0x38):
-                field = {0x35: "color44", 0x36: "color48", 0x37: "color4C", 0x38: "color50"}[k]
+                field = {0x35: "bgColor1", 0x36: "bgColor2", 0x37: "bgColor3", 0x38: "bgColor4"}[k]
                 lv[field] = [p.read_int(), p.read_int(), p.read_int()]
             elif k == 0x45:
                 lv["unk54"] = 1
             elif k == 0x44:
                 lv["unk58"] = 1
             elif k in (0x41, 0x42, 0x43):
-                lv.setdefault("gradeThresholds", [None] * 3)[k - 0x41] = p.read_int()
+                lv.setdefault("grades", [None] * 3)[k - 0x41] = p.read_int()
             elif k == 0x46:
                 m = p.begin_array()
-                lv["unk40"] = [p.read_int() for _ in range(m)]
+                lv["picks"] = [p.read_int() for _ in range(m)]
                 p.expect("}")
             else:
                 raise FormatError(f"UDB level: keyword {k:#x}")
@@ -358,7 +358,7 @@ _F, _I, _V, _S, _K = "f", "i", "v", "s", "k"
 EDB_FIELDS = {
     "particle": {0x2A: ("width", _F), 0x2B: ("widthGrowth", _F), 0x2C: ("height", _F),
                  0x2D: ("heightGrowth", _F), 0x2E: ("radius", _F), 0x2F: ("unk3C", _I),
-                 0x33: ("unk40", _I), 0x34: ("count", _I), 0x30: ("acceleration", _V),
+                 0x33: ("emitPeriod", _I), 0x34: ("count", _I), 0x30: ("acceleration", _V),
                  0x31: ("velocity", _V), 0x32: ("spread", "spread"), 0x35: ("resource", _S),
                  0x29: ("offset", _V), 0x3D: ("mode", _K), 0x3C: ("unk24", _K),
                  0x36: ("steer", "steer")},
@@ -369,10 +369,10 @@ EDB_FIELDS = {
     "type4": {0x40: ("unk28", _V), 0x41: ("unk34", _V), 0x3D: ("mode", _K),
               0x35: ("resource", _S)},
     "model": {0x43: ("model", _S), 0x3E: ("unk28", _F), 0x3D: ("mode", _K), 0x29: ("offset", _V)},
-    "paletteCycle": {0x45: ("unk20", _I), 0x46: ("unk24", _I), 0x47: ("unk28", _I),
-                     0x48: ("unk2C", _I)},
-    "trail": {0x4A: ("unk28", _I), 0x4B: ("unk2C", _I), 0x4C: ("unk30", _I), 0x39: ("unk34", _F),
-              0x4D: ("unk38", "pairs"), 0x4E: ("unk68", "two"), 0x35: ("resource", _S),
+    "paletteCycle": {0x45: ("first", _I), 0x46: ("last", _I), 0x47: ("rate", _I),
+                     0x48: ("texture", _I)},
+    "trail": {0x4A: ("sections", _I), 0x4B: ("width", _I), 0x4C: ("steps", _I), 0x39: ("scale", _F),
+              0x4D: ("offsets", "pairs"), 0x4E: ("unk68", "two"), 0x35: ("resource", _S),
               0x29: ("offset", _V)},
 }
 # sections whose `[n]` is not followed by an expectToken(5): the section's `{` passes as the
@@ -437,7 +437,7 @@ def read_edb(data):
                     rec["steerA"] = p.read_float()
                     rec["steerB"] = p.read_float()
                 elif how == "pairs":
-                    rec[field] = [[p.read_float(), p.read_float()] for _ in range(rec.get("unk2C", 0))]
+                    rec[field] = [[p.read_float(), p.read_float()] for _ in range(rec.get("width", 0))]
                 elif how == "two":
                     rec[field] = [p.read_float(), p.read_float()]
         p.expect("}")

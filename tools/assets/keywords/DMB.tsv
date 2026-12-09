@@ -1,0 +1,35 @@
+# DMB keywords (the attract-mode demo): Dmb_Read (src/seg2/dmb_reader.cpp). An event's keyword minus
+# 0x33 is the PlayerInput::handleEvent code (button event: press even, release odd).
+value	name	context	status	evidence
+0x27	Header		tentative	Dmb_Read: then 0x28 and 0x29 (DemoRecording::setHeader)
+0x28	Level		tentative	Dmb_Read: DemoRecording::unk28 -> GameSubContext::unkE4, the level index (GameSession::create)
+0x29	Seed		tentative	Dmb_Read: DemoRecording::unk2C -> srand (GameSession::create)
+0x2a	EventPool		tentative	Dmb_Read: the DemoEvent pool size (DemoRecording::allocate)
+0x2c	Frames		tentative	Dmb_Read: [n] DemoFrame
+0x2d	Hold		tentative	Dmb_Read: DemoFrame::unkC, frames the entry lasts after its first (DemoRecording::advance)
+0x2e	Stick		tentative	Dmb_Read: DemoFrame::unk10[i], the stick axes (PlayerInput::updateAnalog)
+0x2f	Events		tentative	Dmb_Read: [n] (event, time) pairs (DemoFrame::addEvent)
+0x30	Event		tentative	Dmb_Read: skipped token before the event's code keyword
+0x31	Time		tentative	Dmb_Read: skipped token before the event's time
+0x3d	RightPress		tentative	PlayerInput::handleEvent 10 (Right: press)
+0x3e	RightRelease		tentative	PlayerInput::handleEvent 11 (Right: release)
+0x3f	LeftPress		tentative	PlayerInput::handleEvent 12 (Left: press)
+0x40	LeftRelease		tentative	PlayerInput::handleEvent 13 (Left: release)
+0x41	BackPress		tentative	PlayerInput::handleEvent 14 (Back: press)
+0x42	BackRelease		tentative	PlayerInput::handleEvent 15 (Back: release)
+0x43	ForwardPress		tentative	PlayerInput::handleEvent 16 (Forward: press)
+0x44	ForwardRelease		tentative	PlayerInput::handleEvent 17 (Forward: release)
+0x45	AcceleratePress		tentative	PlayerInput::handleEvent 18 (Accelerate: press)
+0x46	AccelerateRelease		tentative	PlayerInput::handleEvent 19 (Accelerate: release)
+0x47	BrakePress		tentative	PlayerInput::handleEvent 20 (Brake: press)
+0x48	BrakeRelease		tentative	PlayerInput::handleEvent 21 (Brake: release)
+0x49	HopPress		tentative	PlayerInput::handleEvent 22 (Hop: press)
+0x4a	HopRelease		tentative	PlayerInput::handleEvent 23 (Hop: release)
+0x4b	PowerupPress		tentative	PlayerInput::handleEvent 24 (Powerup: press)
+0x4c	PowerupRelease		tentative	PlayerInput::handleEvent 25 (Powerup: release)
+0x4d	ThrowLeftPress		tentative	PlayerInput::handleEvent 26 (ThrowLeft: press)
+0x4e	ThrowLeftRelease		tentative	PlayerInput::handleEvent 27 (ThrowLeft: release)
+0x4f	ThrowRightPress		tentative	PlayerInput::handleEvent 28 (ThrowRight: press)
+0x50	ThrowRightRelease		tentative	PlayerInput::handleEvent 29 (ThrowRight: release)
+0x53	Pause		tentative	PlayerInput::handleEvent 32 (Player::pause)
+0x54	Resume		tentative	PlayerInput::handleEvent 33 (Player::resume)
