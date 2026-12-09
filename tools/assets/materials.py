@@ -34,11 +34,11 @@ MDB_NAMES = gol_bin.load_keys("MDB")
 
 
 def dumps(obj, indent: int = 0) -> str:
-    """JSON with one key per line and lists of scalars on one line."""
+    """JSON with one key per line; short lists and records of scalars on one line."""
     pad = " " * indent
     if isinstance(obj, dict):
-        if not obj:
-            return "{}"
+        if all(not isinstance(v, (dict, list)) for v in obj.values()) and len(json.dumps(obj)) < 100:
+            return json.dumps(obj)
         items = [f'{pad} {json.dumps(k)}: {dumps(v, indent + 1)}' for k, v in obj.items()]
         return "{\n" + ",\n".join(items) + f"\n{pad}}}"
     if isinstance(obj, list):
