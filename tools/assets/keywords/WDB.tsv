@@ -1,0 +1,40 @@
+# WDB world descriptions (World::load, src/seg3/world.cpp; N64Scene loads the named resources, src/main/n64_scene.cpp).
+# One context: a value's name covers its uses (a list and its records share a keyword).
+value	name	context	status	evidence
+0x27	Textures		tentative	World::readTextureNames: names (+ .tdf, N64TextureSet)
+0x28	MaterialSets		tentative	World::readMaterialSetNames: names (+ .mdf, N64MaterialSet)
+0x29	AnimSets		tentative	World::readAnimSetNames: names (+ .adf, GolAnimationTable)
+0x2a	Model		tentative	World::readModelNames: names (+ .gdf, N64Model); readEntities: model index, LOD distance
+0x2b	MaterialTable		tentative	World::readMaterialTableNames: names (+ .gdf, GolModelMaterialTable); entities: table, slot; billboards: frameTable, frame
+0x2c	Skeleton		tentative	World::readSkeletonNames: names (+ .sdf, N64Skeleton); readAnimEntities: skeleton, anim set, LOD distance
+0x2d	BspTrees		tentative	World::readBspTreeNames: names (+ .bdf, BspTree)
+0x2e	Entity		tentative	World::load: readEntities, each `Entity [name] { }` (World_Object)
+0x2f	AnimEntity		tentative	World::load: readAnimEntities; readCameras: target (anim entity), targetNode
+0x30	BspEntity		tentative	World::load: readBspModels (model and .bdf tree)
+0x31	Position		tentative	World::read*: pos
+0x32	Orientation		tentative	World::read*: dir, up (cameras: up negated)
+0x33	AnimModel		tentative	World::readAnimEntities: model, skeleton, anim set, LOD distance
+0x34	BspModel		tentative	World::readBspModels: model, bsp tree, LOD distance
+0x35	Anim		tentative	World::readAnimEntities/readCameras: first animation, by name (string) or index
+0x36	Scale		tentative	World::read*: scale
+0x37	Billboard		tentative	World::load: readBillboards (World_Billboard)
+0x38	Axis		tentative	World::readBillboards: axis (flags 2)
+0x39	Material		tentative	World::readBillboards: the sprite material's name
+0x3a	Width		tentative	World::readBillboards: width
+0x3b	Height		tentative	World::readBillboards: height
+0x3c	Radius		tentative	World::readBillboards: radius
+0x3d	Mafs		tentative	World::readMafNames: names (+ .maf, MaterialAnim)
+0x3e	Tracks		tentative	World::readBindings: [n] maf, track, frame, slot (World_Binding); readBillboards: maf, track
+0x3f	Spin		tentative	World::read*: flags 8, unk58/unk5C (GolModelEntity yaw and pitch speeds)
+0x40	BoundingVolume		tentative	World::readBoundsNames: names (bounding volumes); readBoundedEntities: the volume index
+0x41	BoundedEntity		tentative	World::load: readBoundedEntities
+0x43	Camera		tentative	World::load: readCameras (World_Camera)
+0x44	LookAt		tentative	World::readCameras: a point; dir = point - pos
+0x45	Near		tentative	World::readCameras: nearClip (default 1)
+0x46	Far		tentative	World::readCameras: farClip (default 100)
+0x47	Fov		tentative	World::readCameras: fov (default 65)
+0x48	AmbientLight		tentative	World::load: readAmbientLights
+0x49	DirectionalLight		tentative	World::load: readDirectionalLights
+0x4a	Color		tentative	World::readAmbientLights/readDirectionalLights: r g b
+0x4b	Direction		tentative	World::readDirectionalLights: dir
+0x4c	Rotated		tentative	World::readEntities/readAnimEntities: flags 4 (GolModelEntity::isRotated)
