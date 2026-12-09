@@ -407,3 +407,4 @@ _._11ObjectGroup,src/seg2/object_record,2,in-class destructor; -O2 never emits i
 __11ObjectGroup,src/seg2/object_record,2,in-class constructor; -O2 never emits it in place (-O3 would: docs/compiler.md)
 slamNearby__17GameObjectManagerP10GameObject,src/seg2/game_object_manager,1,"the message takes its stack slot after the two vectors (the ROM declares it first: needs DispatchMessage() and an inline setter)"
 makeObject__17GameObjectManagerP12ObjectRecordl,src/seg2/game_object_manager,2,"same blocks and calls; saved-register numbering (the scripted-object copy takes s4, the ROM s7) and some scheduling"
+drawWorld__15TrackObjManager,src/seg2/track_obj_manager,1,"this and the object manager swap s4/s5"

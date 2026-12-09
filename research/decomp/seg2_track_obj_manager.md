@@ -32,9 +32,9 @@
 | `acquireAnims__15TrackObjManagerPCcl`/`releaseAnims__15TrackObjManagerPCcP17GolAnimationTable` | ADB acquire (0.8 scale unless full size)/release | matching |
 | `acquireBdb__15TrackObjManagerPCc`/`releaseBdb__15TrackObjManagerPCcP7BspTree` | BDB acquire/release | matching |
 | `acquireModel__15TrackObjManagerPCcl`/`releaseModel__15TrackObjManagerPCclP8N64Model` | GDB acquire (shared or own)/release | matching |
-| `drawWorld__15TrackObjManager` | per-frame draw of the world (background "BG", camera, fog) | asm: needs the world-object class of game_object (vptr 0x30, slot at 0xD8), `GolRenderDevice` slots past 0x190, ui_manager declarations |
+| `drawWorld__15TrackObjManager` | the frame: begin scene, the game state's world when it loads level data and no UI screen covers it (backdrop, else "BG" through the rig's fixed camera without z-buffer; the cheat's `vfunc50` pass; the collision world object if `D_801272C4`; the round's objects if `D_801272C0`), the state's and the UI's drawing, end scene, swap | NON_MATCHING tier 1 (`this`/object manager swap s4/s5) |
 | `acquireBoundingVolume__15TrackObjManagerPCc`/`releaseBoundingVolume__15TrackObjManagerPCcP17GolBoundingVolume` | BVB acquire/release | matching |
-| `makeBillboard__15TrackObjManagerPCc` | makes the billboard (`GolBillboard`) of a Master.EDB record (`gEffectDatabase->findByName__14EffectDatabasePCc(name)`: its size at 0x24/0x28) | asm: `EffectRecord` (effect_database) has no fields past 0x1C |
+| `makeBillboard__15TrackObjManagerPCc` | makes the billboard (`GolBillboard`) of a Master.EDB record (`Unk_800CA08C`: its size at 0x24/0x28; the record is marked used at 4 before the NULL test, a game bug) | matching (pass 8) |
 | `deleteTrail__15TrackObjManagerPv`..`makeParticles__15TrackObjManager` | delete/make the `unk3C` objects (trail's trail `Trail`, `ParticleSystem`) | matching (pass 4) |
 | `deleteBillboard__15TrackObjManagerP12GolBillboard`..`makeMaterialTable__15TrackObjManager` | delete/make the entities and material tables | matching, `makeCulledEntity__15TrackObjManager` too (pass 4) |
 | `findResource__15TrackObjManagerPCc` | index of a file name | matching |
@@ -55,3 +55,15 @@
 - Field types (not changed): `GolApp::unk78` is the `GolRenderDevice*` (cast here);
   `GolModelEntity::overrideAnim[0]` holds a `GolModelMaterialTable*` (track_obj, world_object);
   `GolModelBase::vfunc8`'s third argument is the binary flag (`s32`), not a parser.
+
+## Pass 8
+- `Unk_800CA08C` (`include/types/track_obj_manager.h`): the EffectRecord kind `makeBillboard` reads
+  (f32 size at 0x24/0x28, a vector at 0x38 copied to the stack and unused). Its layout fits
+  `EffectType1Record`/`EffectType2Record` (s32 `unk24`/`unk28` there; f32 here): which kind it is
+  is open (edb_reader).
+- `setImage(..., 1e37f)` goes through a `static inline` helper: the ROM has the 1e37 literal once
+  per call; the default size is a float local (`lwc1`/`mfc1`, not `lui`).
+- With `makeBillboard` compiled the `.rodata` object ends before the vtable stub: an `.align 3`
+  before the stub gives the zero word.
+- `D_801272B0`..`D_801272C4` (`.data`) declared in `track_obj_manager.h`: debug switches
+  `drawWorld` reads (`C0`: draw the round's objects, `C4`: draw the collision world object).
