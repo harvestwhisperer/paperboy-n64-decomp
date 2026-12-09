@@ -12,6 +12,27 @@ void RouteMap_Release(RouteMap*);
 extern RouteMap* gRouteMap;
 extern s32 sFastBlinkTime; // the 100 ms blink timer
 extern s32 sSlowBlinkTime; // the 500 ms blink timer
+// The map camera's up vector, and the screen camera's eye and target (map model view).
+extern Vec3f sMapCameraUp;
+extern Vec3f sMapCameraEye;
+extern Vec3f sMapCameraTarget;
+extern Vec3f D_800B69D0; // the arrow's screen corner
+extern Vec3f D_800B6AD8; // the map screen's axis (0, 0, 1)
+class LevelTable;
+class N64Camera;
+class GolRenderDevice;
+void setMapCamera(void);
+void updateNearest(RouteMap* map, Vec3f* pos);
+void drawArrow(RouteMap* map, GolRenderDevice* device);
+void drawHouses(RouteMap* map);
+void drawPlayerIcon(RouteMap* map, LevelTable* table, N64Camera* camera);
+void checkNearHouse(RouteMap* map, s32 dt);
+void findHersHouse(RouteMap* map);
+void readScbFloats(RouteMap* map);
+void drawPointer(RouteMap* map);
+void resetCamera(void);
+void setScreenCamera(void);
+void drawMapModel(RouteMap* map);
 #ifdef __cplusplus
 }
 #endif

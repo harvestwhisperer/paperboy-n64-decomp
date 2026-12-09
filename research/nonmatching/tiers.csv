@@ -401,3 +401,16 @@ create__11GameSessionPCcl,src/seg2/game_session,3,"logic complete; register allo
 destroy__11GameSession,src/seg2/game_session,3,"logic complete; 7 instructions short (headline-page flag, delete null tests)"
 func_800BD7E0,src/seg2/game_session_frame,3,"logic complete; 14 instructions longer (event tests, flag helpers)"
 update__11GameSession,src/seg2/game_session_frame,3,"logic complete; 14 instructions longer, switch layout"
+loadHouseStates__8RouteMapl,src/seg2/route_map,1,register allocation of the two loops
+drawMap__8RouteMap,src/seg2/route_map,1,matches; parked with its 1.0f literal (in the D_800B6990 stub)
+setMapCamera,src/seg2/route_map,1,the two globals load in swapped registers
+updateNearest,src/seg2/route_map,2,"loop layout and registers, one instruction short"
+drawArrow,src/seg2/route_map,3,"frame layout and scheduling, 3 instructions short"
+drawHouses,src/seg2/route_map,3,"frame layout and scheduling, 3 instructions longer"
+drawPlayerIcon,src/seg2/route_map,3,"frame layout and scheduling, 2 instructions short"
+applyLevelPlacement__8RouteMap,src/seg2/route_map,2,"saved registers swapped, one instruction short"
+checkNearHouse,src/seg2/route_map,2,4 instructions short: distance test and tutorial steps
+findHersHouse,src/seg2/route_map,1,"matches; parked: ""HVhers3"" is first emitted by loadHouses (asm)"
+readScbFloats,src/seg2/route_map,1,matches; parked with its strings (stubs after loadHouses' literals)
+placeHersHouse__8RouteMapl,src/seg2/route_map,1,"matches; parked: ""HVhers3"" is first emitted by loadHouses (asm)"
+drawMapModel,src/seg2/route_map,1,"the device is loaded into $a0, not $a2"
