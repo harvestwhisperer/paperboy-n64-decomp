@@ -1,8 +1,7 @@
 #ifndef CINEMA_PARTICLES_H
 #define CINEMA_PARTICLES_H
 
-// The vtable stays asm (INCLUDE_RODATA in cinema_particles) while the destructor waits for its name:
-// this keeps the compiler from emitting it.
+// cinema_particles emits the vtable and the inline members (#pragma implementation).
 #pragma interface
 
 #include "common.h"
@@ -28,7 +27,6 @@ class CinemaParticles : public CinemaElement {
     /* 0x4C */ s32 joint;           // token 0x3B
 
     CinemaParticles();
-    virtual ~CinemaParticles();  // func_8013250C: the compiler's implicit body (only the base destructor)
     virtual void begin();
     virtual void startAt(Vec3f* pos, Vec3f* a, Vec3f* b);
     virtual void attachEntity(GolWorldEntity* entity);

@@ -1,11 +1,10 @@
+#pragma implementation "cinema_sound.h"
 #include "common.h"
 #include "types/cinema_sound.h"
 #include "types/cinema_scene.h"
 #include "types/gol_file_parser.h"
 #include "types/audio.h"
 #include "types/mus_sound_voice.h"
-
-INCLUDE_RODATA("src/seg3/cinema_sound", _vt.11CinemaSound);
 
 // Starts the effect on a voice of the bank.
 void CinemaSound::begin() {
@@ -34,7 +33,18 @@ void CinemaSound::stop() {
     }
 }
 
-void CinemaSound::resetSound() {
+// The rest is emitted after the vtable, in reverse order of definition, with the implicit
+// destructor (_._11CinemaSound) last.
+
+inline s32 CinemaSound::hasBank() {
+    return bank != NULL;
+}
+
+inline CinemaSound::CinemaSound() {
+    initSound();
+}
+
+inline void CinemaSound::initSound() {
     bank = NULL;
     voice = NULL;
     priority = 0;
@@ -43,11 +53,28 @@ void CinemaSound::resetSound() {
     effect = 0;
     volume = 1.0f;
     pitch = 1.0f;
-    reset();
+}
+
+// Parses the element's block; a sound element needs a bank.
+inline void CinemaSound::parseSound(GolFileParser* parser, CinemaScene* player) {
+    s32 token;
+
+    if (bank != NULL) {
+        resetSound();
+    }
+    parser->expectToken(5);
+    while ((token = parser->nextToken()) != 6) {
+        if (!parseSoundToken(parser, player, token)) {
+            parser->parseError(0);
+        }
+    }
+    if (bank == NULL) {
+        parser->parseError(0x13);
+    }
 }
 
 // Parses one of the sound tokens (0x30..0x35); FALSE for any other.
-s32 CinemaSound::parseSoundToken(GolFileParser* parser, CinemaScene* player, s32 token) {
+inline s32 CinemaSound::parseSoundToken(GolFileParser* parser, CinemaScene* player, s32 token) {
     u32 index;
 
     switch (token) {
@@ -80,25 +107,7 @@ s32 CinemaSound::parseSoundToken(GolFileParser* parser, CinemaScene* player, s32
     return TRUE;
 }
 
-// Parses the element's block; a sound element needs a bank.
-void CinemaSound::parseSound(GolFileParser* parser, CinemaScene* player) {
-    s32 token;
-
-    if (bank != NULL) {
-        resetSound();
-    }
-    parser->expectToken(5);
-    while ((token = parser->nextToken()) != 6) {
-        if (!parseSoundToken(parser, player, token)) {
-            parser->parseError(0);
-        }
-    }
-    if (bank == NULL) {
-        parser->parseError(0x13);
-    }
-}
-
-void CinemaSound::initSound() {
+inline void CinemaSound::resetSound() {
     bank = NULL;
     voice = NULL;
     priority = 0;
@@ -107,15 +116,5 @@ void CinemaSound::initSound() {
     effect = 0;
     volume = 1.0f;
     pitch = 1.0f;
+    reset();
 }
-
-CinemaSound::CinemaSound() {
-    initSound();
-}
-
-s32 CinemaSound::hasBank() {
-    return bank != NULL;
-}
-
-// The compiler's implicit destructor (_._11CinemaSound), emitted with the vtable.
-INCLUDE_ASM("src/seg3/cinema_sound", _._11CinemaSound);

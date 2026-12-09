@@ -6,7 +6,8 @@
   with squared min/max distances, placed at a fixed position (token 0x39), at the attached
   object (0x3A) or at a joint of the attached jointed model (0x3B), and keeps the source's
   position and velocity on it while it plays (`updatePositional__21CinemaPositionalSound`, from the player's update).
-- Strings: none. Data owned: the vtable (stub, `#pragma interface`, with an `.align 3`), the
+- Strings: none. Data owned: the vtable (compiled, `#pragma implementation`: the two resets
+  and the constructor are an inline tail after it, in reverse order of definition), the
   compiled jump table and the 100.0f/500.0f literals of its two resets; then linker padding
   (`pad/seg3_80129CE8`).
 - Types: `include/types/cinema_positional_sound.h`.
@@ -33,7 +34,7 @@ unused by this class and normally NULL), not through the source: likely a game b
 | `resetPositional__21CinemaPositionalSound` | clears the fields, FA860's and the base's | `parsePositional__21CinemaPositionalSoundP13GolFileParserP11CinemaScene` | matching | |
 | `initPositional__21CinemaPositionalSound` | the same (its own literals) | constructor | matching | |
 | `__21CinemaPositionalSound` | constructor | F5C80 | matching (asm label) | |
-| `_._21CinemaPositionalSound` | the compiler's implicit destructor | vtable | asm (emitted with the vtable) | `_._21CinemaPositionalSound` |
+| `_._21CinemaPositionalSound` | the compiler's implicit destructor | vtable | matching (the implicit destructor, last in the inline tail; pass 8) | |
 
 ## Reported to the coordinator
 - Renames: `__21CinemaPositionalSound -> __21CinemaPositionalSound`, `_._21CinemaPositionalSound -> _._21CinemaPositionalSound`,

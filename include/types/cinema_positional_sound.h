@@ -1,8 +1,7 @@
 #ifndef CINEMA_POSITIONAL_SOUND_H
 #define CINEMA_POSITIONAL_SOUND_H
 
-// The vtable stays asm (INCLUDE_RODATA in cinema_positional_sound) while the constructor and destructor wait
-// for their names: this keeps the compiler from emitting it.
+// cinema_positional_sound emits the vtable and the inline members (#pragma implementation).
 #pragma interface
 
 #include "common.h"
@@ -23,7 +22,6 @@ class CinemaPositionalSound : public CinemaSound {
     /* 0x4C */ s32 joint;
 
     CinemaPositionalSound();
-    virtual ~CinemaPositionalSound();  // func_8013315C: the compiler's implicit body (only the base destructor)
     virtual void begin();
     virtual void startAt(Vec3f* pos, Vec3f* a, Vec3f* b);
     virtual void attachEntity(GolWorldEntity* entity);

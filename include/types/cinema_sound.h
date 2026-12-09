@@ -1,8 +1,7 @@
 #ifndef CINEMA_SOUND_H
 #define CINEMA_SOUND_H
 
-// The vtable stays asm (INCLUDE_RODATA in cinema_sound) while the constructor and destructor wait
-// for their names: this keeps the compiler from emitting it.
+// cinema_sound emits the vtable and the inline members (#pragma implementation).
 #pragma interface
 
 #include "common.h"
@@ -27,7 +26,6 @@ class CinemaSound : public CinemaElement {
     /* 0x2E */ u16 effect;
 
     CinemaSound();
-    virtual ~CinemaSound();  // func_80132944: the compiler's implicit body (only the base destructor)
     virtual void begin();
     virtual void stop();
 

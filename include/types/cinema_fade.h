@@ -1,9 +1,6 @@
 #ifndef CINEMA_FADE_H
 #define CINEMA_FADE_H
 
-// The vtable stays asm (INCLUDE_RODATA in cinema_fade) while the destructor waits for its name: this keeps the compiler from emitting it.
-#pragma interface
-
 #include "common.h"
 #include "types/cinema_element.h"
 #include "types/surface/color.h"
@@ -27,7 +24,6 @@ class CinemaFade : public CinemaElement {
     /* 0x28 */ u8 flags;            // token 0x62: 0x63 sets 1, 0x64 sets 2
 
     CinemaFade();
-    virtual ~CinemaFade();  // func_801339BC: the compiler's implicit body (only the base destructor)
     virtual void begin();
     virtual void stop();
 

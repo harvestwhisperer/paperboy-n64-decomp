@@ -369,7 +369,6 @@ pressLeft__9LevelSign,src/seg3/level_sign,2,registers (the found element's copy)
 pressDown__9LevelSign,src/seg3/level_sign,2,registers and scheduling; 1 instruction short
 draw__10ScreenFadeP15GolRenderDevice,src/seg3/screen_fade,2,the ROM passes GolRenderDevice::vfunc34 a sixth argument (0) its declaration lacks
 update__15ParticleEmitterl,src/seg3/particle_emitter,1,the random table's address is in $a0 instead of $a2
-load__17ParticleEffectSetUlP11N64PlatformP15GolRenderDeviceP12MaterialAnimPCcl,src/seg3/particle_effect_set,1,matches; compiled it emits the text parser's local vtable copy after this class's vtable stub
 startEffect__17ParticleEffectSetPCcP5Vec3fN22,src/seg3/particle_effect_set,2,slot search loop rotated; the slot address is hoisted out of the emitter loop
 removeItem__12UiScrollListSc,src/seg3/ui_scroll_list,1,s2/s3 swapped (the next item's properties and an index)
 render__12UiLevelIntro,src/seg3/ui_level_intro,1,s3/s4 swapped (this and the constant 1)

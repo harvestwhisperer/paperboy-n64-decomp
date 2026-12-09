@@ -8471,8 +8471,8 @@ D_80129DF4,rodata,,80129DF4,8012A004,,pad/seg3_80129DF4,,auto,linker padding aft
 D_80129E00,rodata,,80129E00,8012A010,,src/seg3/particle_emitter,literal,auto,
 D_80129E04,rodata,,80129E04,8012A014,,src/seg3/particle_emitter,literal,auto,
 D_80129E08,rodata,,80129E08,8012A018,,pad/seg3_80129E08,,auto,linker padding after tu_FCA00's .rodata
-D_80129E10,rodata,,80129E10,8012A020,,src/seg3/particle_effect_set,,auto,
-D_80129E14,rodata,,80129E14,8012A024,,src/seg3/particle_effect_set,,auto,
+D_80129E10,rodata,,80129E10,8012A020,,src/seg3/particle_effect_set,literal,auto,
+D_80129E14,rodata,,80129E14,8012A024,,src/seg3/particle_effect_set,literal,auto,
 D_80129E20,rodata,,80129E20,8012A030,,src/seg3/particle_effect_set,static,auto,the compiler's local copy of _vt.12Unk_80129E20 (leaf parser)
 _vt.17ParticleEffectSet,rodata,,80129ED0,8012A0E0,,src/seg3/particle_effect_set,,tentative,
 D_80129EF0,rodata,,80129EF0,8012A100,,src/seg3/emitter_desc,literal,auto,
