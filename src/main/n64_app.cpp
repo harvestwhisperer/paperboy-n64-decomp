@@ -7,12 +7,17 @@
 #include "src/main/gol_stream.h"
 #include "src/main/pak_note_name.h"
 
-// The compiler's static constructor and destructor of gN64Platform (an N64Platform holding an
-// N64DrawState). The compiler writes them after a TU's functions, so they are a TU of their
-// own (research/decomp/main_tu_D730.md).
+#ifdef NON_MATCHING
+// The platform object; the compiler writes its static constructor and destructor.
+// differs: -O2 emits them after the TU's functions, _GLOBAL_.D first; under -O3, with the
+// methods defined in the reverse of the ROM's order (constructor first), the whole TU matches
+// (docs/compiler.md, research/decomp/main_n64_app.md)
+static N64Platform gN64Platform;
+#else
 INCLUDE_ASM("src/main/n64_app", _GLOBAL_.I.gN64Platform);
 
 INCLUDE_ASM("src/main/n64_app", _GLOBAL_.D.gN64Platform);
+#endif
 
 s32 N64App::getVideoFlags(s32 flags) {
     s32 v = 0x80;

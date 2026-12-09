@@ -17,8 +17,8 @@
 ## Functions (ROM order)
 | Function | What | Status |
 |---|---|---|
-| `_GLOBAL_.I.gN64Platform` | builds the static `gN64Platform` (global constructor) | asm |
-| `_GLOBAL_.D.gN64Platform` | destroys it (global destructor) | asm |
+| `_GLOBAL_.I.gN64Platform` | builds the static `gN64Platform` (global constructor) | NON_MATCHING tier 1 (order only; see below) |
+| `_GLOBAL_.D.gN64Platform` | destroys it (global destructor) | NON_MATCHING tier 1 (order only) |
 | `getVideoFlags__6N64Appl` | `vfunc14`: display flags | matching |
 | `getControllerSystem__6N64App` | `vfunc13`: the controller system | matching |
 | `updateFrame__6N64App` | `vfunc12`: frame timing, controller poll | matching |
@@ -54,3 +54,11 @@
   local copy of `GolPlatform`'s destructor. Writing it so needs the methods' real names (an
   inline method with an asm label is never emitted) or a `#pragma interface` header of its
   own; and the static pair still comes out destructor-first (`main_game_main.md`), so it stays asm.
+- Pass 8: the reading above is right, and the deferral is `-O3` (`-finline-functions`), not
+  inline declarations: compiled `-O3` with `static N64Platform gN64Platform;` and the methods in
+  source order ctor, dtor, `open`, `closeDisplay`, `close`, `startControllers`,
+  `stopControllers`, `createDrawState`, `releaseDrawState`, `openRomArchive`, `openDisplay`,
+  `vfunc11`, `updateFrame`, `getControllerSystem`, `getVideoFlags` (near declaration order), the
+  whole TU comes out in the ROM's order and all 18 functions match, the static pair included.
+  Needs a per-file `-O3` in the Makefile (reported); until then the global is defined under
+  `NON_MATCHING` (tier 1). The compiler names the pair after the first global definition.

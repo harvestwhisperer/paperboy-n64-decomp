@@ -7,6 +7,7 @@
 #include "types/gol_paletted_texture.h"
 // Until their users include it directly: the TU cut from this one.
 #include "src/main/gol_font_base_inline.h"
+#include "src/main/tiled_surface.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -15,8 +16,6 @@ extern const char D_80001530[];
 extern s32 gFontHeap;
 extern GolTexture* gFontTexturePtr;
 extern u8* gDefaultCharSet;
-extern GolImgFile gBmpReader;
-extern GolImgFile gTgaReader;
 extern GolPalettedTexture gFontTexture;
 extern u8 gGlyphIndexBuf[];
 #ifdef __cplusplus

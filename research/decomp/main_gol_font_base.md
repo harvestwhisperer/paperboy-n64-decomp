@@ -43,7 +43,7 @@
 | `drawInBox__11GolFontBaseP9GolStringP15GolRenderDevicellffP7GolRectl` | draw a `GolString` scaled into a box | NON_MATCHING tier 3 |
 | `getClipRect__11GolFontBaseP15GolRenderDeviceP7GolRectT2` | the clip rectangle (screen when NULL), clamped | NON_MATCHING tier 2 |
 | `drawGlyphs__11GolFontBaseUlP15GolRenderDevicellffP7GolRectl` | draw `count` glyphs of `gGlyphIndexBuf` | NON_MATCHING tier 3 |
-| `_GLOBAL_.I.gFontTexture` / `_GLOBAL_.D.gFontTexture` | static constructor / destructor of `gFontTexture` | asm (see `main_game_main.md`: the compiler emits the destructor first) |
+| `_GLOBAL_.I.gFontTexture` / `_GLOBAL_.D.gFontTexture` | static constructor / destructor of `gFontTexture` | NON_MATCHING tier 1 (order only: `-O2` emits the destructor first; see below) |
 
 The functions from `Font_ClipGlyph` on are `gol_font_base_inline` (pass 3 cut).
 
@@ -64,3 +64,10 @@ The functions from `Font_ClipGlyph` on are `gol_font_base_inline` (pass 3 cut).
 ## Reported to the coordinator
 - TU cut before `Font_ClipGlyph` (above).
 - `GolRenderDevice` (W4): `vfunc66()` has no argument; `vfunc63`/`vfunc64`/`vfunc65(u16 depth)`.
+- Pass 8: game_main, n64_app and tiled_surface match their static pairs (and n64_app its whole
+  TU) when compiled `-O3` (`main_game_main.md`, `main_n64_app.md`). Under `-O3` every function
+  small enough to inline is deferred to the end of the TU, in reverse order of definition,
+  after the static pair, and is inlined into later callers in the TU. That is exactly what
+  `gol_font_base_inline` looks like: the small methods, out of line after `_GLOBAL_.D`, with
+  inlined copies in the large functions here. So `gol_font_base` + `gol_font_base_inline` are
+  likely one TU built `-O3`, the cut at 0x19B90 not a TU boundary (reported; not tested whole).

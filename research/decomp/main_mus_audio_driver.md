@@ -37,7 +37,7 @@
 | `MusAudioDriver_Clear` | clears the fields | matching |
 | `_._14MusAudioDriver` | destructor (`vfunc2`) | matching (was asm in paperboy-n64) |
 | `__14MusAudioDriver` | constructor | matching |
-| `func_8003DCA4` | local copy of `GolFile`'s destructor (with `vfunc1`) | asm |
+| `func_8003DCA4` | local copy of `GolFile`'s implicit destructor (with `init`'s local `GolFile`) | NON_MATCHING tier 1 (emitted with init's draft, after the vtables) |
 | `MusAudioDriver_IsPaused` | `unk70` (paused) | matching |
 | `MusAudioDriver_GetChannelCount` | channel count | matching |
 | `MusAudioDriver_SetScheduler` | set the scheduler | matching |
@@ -47,3 +47,7 @@
   on), `vfunc8` the node, `vfunc10`/`vfunc11`/`vfunc12` a listener (`AudioDriver`).
 - The unlink loops match the shape `cur = prev->next; while (1) { if (cur == NULL) break; ... }`
   (a `for` loop is rotated: `bnez` back instead of the ROM's `j` to the test).
+- `func_8003DCA4` is `_._7GolFile` (proposed name; scope static): the compiler emits it, with the
+  local vtable copy `D_80003DB0` (`_vt.7GolFile`), for `init`'s `GolFile file`. It sits before
+  `MusAudioDriver_IsPaused`..`SetScheduler`, so those three are likely the TU's deferred inline
+  tail (`#pragma implementation`), with the local copy ahead of them.

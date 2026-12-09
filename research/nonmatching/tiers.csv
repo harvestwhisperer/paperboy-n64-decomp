@@ -394,3 +394,12 @@ readTracks__12MaterialAnimP13GolFileParser,src/seg3/material_anim,3,"draft: the 
 _._12MaterialAnim,src/seg3/material_anim,1,matches; compiled it is the key function and emits _vt.12MaterialAnim (stub in the same #else)
 _._10MovieEvent,src/seg3/movie_event,1,matches; compiled it is the key function and emits _vt.10MovieEvent out of the ROM's .rodata order
 __10MovieEvent,src/seg3/movie_event,1,matches; parked with the destructor (the vtable stub stays until the vtable is placed)
+_GLOBAL_.I.gGameContext,src/main/game_main,1,same code; -O2 emits it after _GLOBAL_.D (the ROM's order comes from -O3)
+_GLOBAL_.D.gGameContext,src/main/game_main,1,same code; -O2 emits it before _GLOBAL_.I (the ROM's order comes from -O3)
+_GLOBAL_.I.gN64Platform,src/main/n64_app,1,same code; -O2 emits it after the TU's functions and _GLOBAL_.D (the ROM's order comes from -O3)
+_GLOBAL_.D.gN64Platform,src/main/n64_app,1,same code; -O2 emits it after the TU's functions (the ROM's order comes from -O3)
+_GLOBAL_.I.gFontTexture,src/main/gol_font_base,1,same code; -O2 emits it after _GLOBAL_.D (the ROM's order comes from -O3)
+_GLOBAL_.D.gFontTexture,src/main/gol_font_base,1,same code; -O2 emits it before _GLOBAL_.I (the ROM's order comes from -O3)
+_GLOBAL_.I.gBmpReader,src/main/tiled_surface,1,same code; -O2 emits it after _GLOBAL_.D (the ROM's order comes from -O3)
+_GLOBAL_.D.gBmpReader,src/main/tiled_surface,1,same code; -O2 emits it before _GLOBAL_.I (the ROM's order comes from -O3)
+func_8003DCA4,src/main/mus_audio_driver,1,same code (_._7GolFile from init's local GolFile); emitted after the vtables, not before MusAudioDriver_IsPaused

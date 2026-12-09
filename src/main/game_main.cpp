@@ -60,11 +60,17 @@ void Game_InitHeaps(void) {  // differs: unverified draft (paperboy-n64)
 INCLUDE_ASM("src/main/game_main", Game_InitHeaps);
 #endif
 
-// The static constructor and destructor of gGameContext (GameContext). Defined in C, the global
-// gets them in the other order (research/decomp/main_tu_8260.md).
+#ifdef NON_MATCHING
+// The game context; the compiler writes its static constructor and destructor.
+// differs: -O2 emits _GLOBAL_.D before _GLOBAL_.I (after Game_Main); under -O3, with Game_Main,
+// __assert and Error_Halt defined in that order after this, the TU comes out as the ROM has it
+// (docs/compiler.md, research/decomp/main_game_main.md)
+GameContext gGameContext;
+#else
 INCLUDE_ASM("src/main/game_main", _GLOBAL_.I.gGameContext);
 
 INCLUDE_ASM("src/main/game_main", _GLOBAL_.D.gGameContext);
+#endif
 
 void Error_Halt(s32 errCode, const char* file, s32 line, const char* prettyMsg) {
     const char* msg;

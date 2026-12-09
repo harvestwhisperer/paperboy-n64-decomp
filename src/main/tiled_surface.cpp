@@ -2,6 +2,7 @@
 #include "types/surface/tiled_surface.h"
 #include "types/render/gol_render_device.h"
 #include "types/gol_img_file.h"
+#include "src/main/tiled_surface.h"
 #include "src/main/gol_font_base.h"
 #include "src/main/gol_texture.h"
 
@@ -392,6 +393,14 @@ void TiledSurface::setupTiles() {
     }
 }
 
+#ifdef NON_MATCHING
+// The two global image readers; the compiler writes their static constructor and destructor.
+// differs: -O2 emits _GLOBAL_.D before _GLOBAL_.I; under -O3 they come out in the ROM's order
+// and code (docs/compiler.md, research/decomp/main_tiled_surface.md)
+GolBmpFile gBmpReader;
+GolTgaFile gTgaReader;
+#else
 INCLUDE_ASM("src/main/tiled_surface", _GLOBAL_.I.gBmpReader);
 
 INCLUDE_ASM("src/main/tiled_surface", _GLOBAL_.D.gBmpReader);
+#endif
