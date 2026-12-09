@@ -98,6 +98,7 @@ value	name	context	status	evidence
 0x9b	PlayMusic1C		tentative	command key: UiCmd_PlayMusic1C
 0x9c	PlayMusic1D		tentative	command key: UiCmd_PlayMusic1D
 0x9d	PlayMusic1E		tentative	command key: UiCmd_PlayMusic1E
+0x9e	LeaveFrontEnd		tentative	command key: func_800D97E4 (leaves the front end: result 0x4E in state 1, else on to state 1)
 0x9f	ShowPakDelete		tentative	command key: UiCmd_ShowPakDelete
 0xa0	PakAbortDelete		tentative	command key: UiCmd_PakAbortDelete
 0xa1	PakDelete		tentative	command key: UiCmd_PakDelete

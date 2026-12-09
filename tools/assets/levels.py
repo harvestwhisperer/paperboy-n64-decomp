@@ -10,6 +10,8 @@ loader builds its objects (tools/assets/_formats.py cites each reader). Then:
   then the headline scenes (`LEVELS\\Z*`, PaperState::enter) and the UI databases.
 - `levels/overview/<NAME>.txt`: per level its files, its objects by description (model, script
   and sound-bank names, whether the files exist), its houses and the scripts it names.
+- `levels/ui/<NAME>.txt`: per UI database its elements (UI name, class, links, captions) and
+  its command table.
 
 OBB scripts and models are only named here (their kinds convert them). Formats:
 research/assets/levels.md.
@@ -28,7 +30,7 @@ from extract import Result
 
 KIND = "levels"
 ORDER = 40
-DOC = "levels/<path>.json for LDB/OCB/SCB/UDB/PGB, levels/index.tsv, levels/overview/<level>.txt"
+DOC = "levels/<path>.json for LDB/OCB/SCB/UDB/PGB, index.tsv, overview/<level>.txt, ui/<screen db>.txt"
 
 DIFFICULTIES = ("EASY", "MEDIUM", "HARD")  # GameSession::create, GameSettings (gGameSettings->difficulty)
 # gLevelHazards (level_table .data), the UI database UiLevelDb::loadHazard loads per level index;
@@ -171,6 +173,40 @@ def _overview(name, rows, files, ldb_path, ocb_path, scb_path, track, extra):
     return "\n".join(lines) + "\n"
 
 
+def _ui_overview(path, ldb, ocb_descs):
+    """A UI database as its screens' elements: name, class, links, text; then its commands."""
+    lines = [f"# {path}", ""]
+    for o in ldb.get("objects", []):
+        props = o.get("props", {})
+        d = ocb_descs.get(o.get("desc", "").upper(), {})
+        links = " ".join(f"{k}={v}" for k, v in props.get("links", {}).items() if k != "uiName" and v != "NULL")
+        name = props.get("links", {}).get("uiName", "")
+        bits = [f"{name or '-':6}", f"{o.get('desc', '?'):9}", f"{d.get('className', '?'):13}"]
+        if props.get("kind") and props["kind"] != "links":
+            bits.append(props["kind"])
+        for key in ("caption", "label"):
+            if props.get(key):
+                bits.append(repr(props[key]))
+        if props.get("text"):
+            bits.append(f"label {props['text']!r}")
+        if props.get("options"):
+            bits.append("options " + " | ".join(props["options"]))
+        if props.get("level"):
+            bits.append(f"level {props['level']}")
+        if props.get("lines"):
+            bits.append(f"{len(props['lines'])} lines")
+        if props.get("hidden"):
+            bits.append("hidden")
+        if links:
+            bits.append(links)
+        lines.append("  " + "  ".join(bits))
+    if ldb.get("commands"):
+        lines += ["", "Commands (element, event -> handler key):"]
+        for c in ldb["commands"]:
+            lines.append(f"  {c['name']:6} {c['event']:8} -> {c['command']}")
+    return "\n".join(lines) + "\n"
+
+
 def extract(out: Path) -> Result:
     r = Result()
     files = _read_all(out, r)
@@ -277,6 +313,18 @@ def extract(out: Path) -> Result:
         elif who is None and p.startswith("GAMEDATA/UI/") and fn.endswith(".LDB"):
             who = "UiLevelDb::loadHazard"
         others.append({"path": p, "loader": who or "none found"})
+
+    # the UI databases: their elements (descriptions from every UI\\*.OCB and the root's)
+    ui_descs = {}
+    for p, d in files.items():
+        if p.endswith(".OCB") and (p.startswith("GAMEDATA/UI/") or p.count("/") == 1):
+            for desc in d["descriptions"]:
+                ui_descs.setdefault(desc["name"].upper(), desc)
+    uo = out / "ui"
+    uo.mkdir(parents=True, exist_ok=True)
+    for p, d in files.items():
+        if p.startswith("GAMEDATA/UI/") and p.endswith(".LDB"):
+            (uo / f"{p.rpartition('/')[2][:-4]}.txt").write_text(_ui_overview(p, d, ui_descs))
 
     (out / "index.json").write_text(json.dumps(
         {"levels": index, "headlineScenes": scenes, "other": others}, indent=1, ensure_ascii=False) + "\n")

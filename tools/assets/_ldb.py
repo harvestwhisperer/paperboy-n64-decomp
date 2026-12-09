@@ -15,12 +15,14 @@ KEYS = Keys("LDB")
 PROP_SLOT = {0x56: 0, 0x57: 1, 0x58: 2, 0x5A: 3, 0x5B: 4, 0x5C: 5, 0x5E: 6, 0x5D: 7, 0x5F: 8,
              0x82: 9, 0x59: 10, 0x61: 12, 0x64: 13, 0x65: 14, 0x92: 15, 0x6D: 16, 0x93: 17}
 # names of the link slots 0..10 (UiElement::getLink users: ui_manager, ui_element)
-LINK_NAMES = ("command", "next", "select", "child", "up", "down", "left", "right", "list",
+LINK_NAMES = ("uiName", "next", "select", "child", "up", "down", "left", "right", "list",
               "link9", "back")
 # makeProps type by the first slot read (Ldb_ReadProps)
 PROPS_TYPE = {12: 2, 13: 3, 14: 4, 16: 5, 15: 6, 17: 7}
-PROPS_KIND = {1: "model", 2: "options", 3: "type3", 4: "start", 5: "caption", 6: "list",
-              7: "color2"}
+# the element classes that read each type (ui_manager, ui_option_item, ui_scroll_list,
+# level_sign, ui_caption, menu_text_scroller, ui_background_item)
+PROPS_KIND = {1: "links", 2: "options", 3: "scrollList", 4: "levelSign", 5: "caption",
+              6: "textLines", 7: "clearColor"}
 
 # ObjectRecord::unk48 (GameObject::unkCC) bits: house_events/route (day flags),
 # game_object_manager (difficulty, subscriber count)
