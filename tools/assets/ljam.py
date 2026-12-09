@@ -141,26 +141,44 @@ def pack(indir, layout):
         off += 4 + FILE_ENTRY * len(files) + 4 + DIR_ENTRY * len(children[p])
     tables_end = off
 
-    # data blocks: the first entry naming a blob supplies its bytes
+    # data blocks: the first entry naming a blob supplies its bytes; an entry that shares a
+    # blob in the layout but whose file now differs (an edited copy) gets a block of its own
+    # after the others
     blob_src = {}
+    blob_data = {}
+    entry_blob = {}
+    split = {}  # (layout blob, bytes) -> the block of its own
+    next_blob = max((b for _, files in dirs for _, b in files), default=-1) + 1
     for p, files in dirs:
         for name, blob in files:
-            blob_src.setdefault(blob, Path(indir) / p / name)
+            src = Path(indir) / p / name
+            data = src.read_bytes()
+            if blob in blob_src and blob_data[blob] != data:
+                print(f"ljam: {src} differs from {blob_src[blob]}, which shares its data block in the"
+                      " layout; stored separately", file=sys.stderr)
+                if (blob, data) not in split:
+                    split[blob, data] = next_blob
+                    next_blob += 1
+                blob = split[blob, data]
+            blob_src.setdefault(blob, src)
+            blob_data.setdefault(blob, data)
+            entry_blob[p, name] = blob
     data_start = tables_end + (-tables_end % 0x10)
     blob_off = {}
     body = bytearray()
     for blob in sorted(blob_src):
         pos = data_start + len(body)
         blob_off[blob] = pos
-        body += blob_src[blob].read_bytes()
+        body += blob_data[blob]
         body += b"\0" * (-len(body) % DATA_ALIGN)
-    blob_size = {b: src.stat().st_size for b, src in blob_src.items()}
+    blob_size = {b: len(d) for b, d in blob_data.items()}
 
     out = bytearray(MAGIC)
     for p, files in dirs:
         assert len(out) == table_off[p]
         out += struct.pack("<I", len(files))
-        for name, blob in files:
+        for name, _ in files:
+            blob = entry_blob[p, name]
             out += name.encode("ascii").ljust(NAME_LEN, b"\0")
             out += struct.pack("<II", blob_off[blob], blob_size[blob])
         out += struct.pack("<I", len(children[p]))

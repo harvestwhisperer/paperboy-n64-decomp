@@ -201,7 +201,14 @@ Archive facts (all 473 decode, every byte used):
   264x132 (the IDB's).
 - Blocks hold at most 1000 bytes (the reader's block buffer `blockBuffer` is 0x5DC bytes; LZSS
   input goes to its end, the output to its start); 403 files have only LZSS blocks, 70 also
-  raw ones.
+  raw ones. Every block but the last is 1000 bytes; a block is raw exactly when LZSS would not
+  shorten it.
+- The original encoder is recovered (`tools/assets/_lzss.py`, evidence in
+  `research/assets/lzss.md`): greedy matches found in a red-black tree of the block's positions
+  (273-byte keys, first strictly longer node on the walk from the root), lengths 18-20 cut to
+  17, comparisons reading past the block into the tool's never-cleared 1000-byte buffer
+  (images encoded in archive order; `config/jam/bmp_buffer.tsv` patches it in four places).
+  It reproduces all 1,058 blocks.
 - 9 BMPs also parse as token streams (`PAPRTEXT`, `FONTS/TITLE/FTUB`, `FONTS/PAPER/FNSEMI`,
   `FX/FXFONT{E,F,I,J,N,U}`): by accident. The depth byte 0x04 is the int token, which swallows
   the palette count and the width; any byte from 0x27 up is a keyword, so short files often
@@ -218,6 +225,7 @@ Converter (`textures` kind): `textures/GAMEDATA/.../<NAME>.png`, indexed (4 or 8
 file's 8-bit palette, upright (file order; Flip not applied), tRNS alpha 0 on the key's entries
 when the users give a colour key (they never disagree); `textures/index.tsv`: size, depth,
 palette size, blocks, LZSS blocks, key, transparent entries, flip, users. 473/473 converted.
+Rebuild (`tools/assets/rebuild.py textures`): PNG back to BMP, 473/473 byte-identical.
 For models: `_texture.texture(bmp, tdb_entry)` gives the surface as the game builds it (flipped
 when the TDB says Flip), so glTF UVs (s/w, t/h) map directly; with the upright PNGs use
 v = 1 - t/h for flipped textures.

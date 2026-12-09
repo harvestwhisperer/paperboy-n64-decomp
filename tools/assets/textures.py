@@ -11,15 +11,27 @@ flipped texture is this picture upside down (`_texture.texture()` gives the surf
 data blocks, LZSS blocks, colour key, transparent palette entries, flip (TDB), and the users
 (`TDB:entry`, `IDB:entry`, `FDB:font`).
 Readers: GolBmpFile::readHeader / readToSurface (src/main/gol_bmp_file.cpp), lzss_decompress.
+
+Rebuild (`tools/assets/rebuild.py textures`): each PNG back to its BMP, byte-identical with the
+archive's while the pixels and palette are unchanged. Every image is encoded in archive order,
+replaying the original tool's block buffer (`_lzss.BlockBuffer`, patched where
+`config/jam/bmp_buffer.tsv` says), so an edit to one image can change how later ones would
+compress only if their pixels change too. The PNG must keep the file's depth: an indexed PNG
+(any bit depth) whose indices fit it, or an RGB(A) PNG whose colours are all in the original
+palette. Alpha is ignored: transparency comes from the users' colour keys.
 """
 from __future__ import annotations
 
 from pathlib import Path
 
+import _lzss
 import _texture as T
 import gol_bin
 import jamfs
+import png  # pypng
 from extract import Result
+
+BUFFER_PATCHES = jamfs.ROOT / "config" / "jam" / "bmp_buffer.tsv"
 
 KIND = "textures"
 ORDER = 20
@@ -102,4 +114,83 @@ def extract(out: Path) -> Result:
     (out / "index.tsv").write_text("\n".join(rows) + "\n")
     unused = sum(1 for p in jamfs.by_ext("BMP") if p not in users)
     r.summary = f"{n} images ({unused} loaded by no TDB/IDB/FDB: by code or unused)"
+    return r
+
+
+def buffer_patches() -> dict:
+    """{bmp path: None (clear) or (offset, bytes)} from config/jam/bmp_buffer.tsv."""
+    out = {}
+    for line in BUFFER_PATCHES.read_text().splitlines():
+        if not line or line.startswith("#"):
+            continue
+        f = line.split("\t")
+        out[f[0]] = None if f[1] == "clear" else (int(f[1]), bytes.fromhex(f[2]))
+    return out
+
+
+def read_png(path: Path, orig: "T.Bmp") -> list:
+    """Palette-index rows of an edited PNG, in the original BMP's palette."""
+    w, h, rows, info = png.Reader(filename=str(path)).read()
+    if (w, h) != (orig.width, orig.height):
+        raise T.BmpError(f"{w}x{h}, the BMP is {orig.width}x{orig.height}")
+    rows = [list(r) for r in rows]
+    if "palette" in info:
+        pal = [tuple(c[:3]) for c in info["palette"]]
+        if len(pal) > 1 << orig.bpp and any(v >= 1 << orig.bpp for r in rows for v in r):
+            raise T.BmpError(f"indices past {1 << orig.bpp} colours: the BMP is {orig.bpp}-bit")
+        pal = (pal + [(0, 0, 0)] * (1 << orig.bpp))[:1 << orig.bpp]
+        return rows, pal
+    if info.get("greyscale"):
+        raise T.BmpError("greyscale PNG: save it indexed or as RGB")
+    step = 4 if info.get("alpha") else 3
+    index = {}
+    for i, c in enumerate(orig.palette):
+        index.setdefault(c, i)
+    out = []
+    for r in rows:
+        line = []
+        for x in range(0, len(r), step):
+            c = tuple(r[x:x + 3])
+            if c not in index:
+                raise T.BmpError(f"colour {c} is not in the palette (save the PNG indexed)")
+            line.append(index[c])
+        out.append(line)
+    return out, list(orig.palette)
+
+
+def rebuild(src: Path, out: Path, write: bool) -> Result:
+    """Write each `src/GAMEDATA/.../<NAME>.png` back to `out/GAMEDATA/.../<NAME>.BMP` (only files
+    whose bytes change); with write=False, report every BMP that would differ."""
+    r = Result()
+    patches = buffer_patches()
+    buf = _lzss.BlockBuffer()
+    same = changed = 0
+    for path in jamfs.by_ext("BMP"):
+        if path in patches:
+            p = patches[path]
+            if p is None:
+                buf.buf[:] = bytes(_lzss.BLOCK)
+            else:
+                buf.buf[p[0]:p[0] + len(p[1])] = p[1]
+        orig = T.read_bmp(jamfs.read(path))
+        try:
+            rows, pal = read_png(src / f"{path.rpartition('.')[0]}.png", orig)
+            data = T.write_bmp(orig.width, orig.height, orig.bpp, pal, rows, buf)
+        except (OSError, T.BmpError, png.Error) as e:
+            r.problems.append(f"{path}: {e}")
+            stream = T.pixel_stream(orig.bpp, orig.rows)  # the replay goes on with the archive's
+            for i in range(0, len(stream), _lzss.BLOCK):
+                buf.load(stream[i:i + _lzss.BLOCK])
+            continue
+        dest = out / path
+        if dest.exists() and dest.read_bytes() == data:
+            same += 1
+            continue
+        changed += 1
+        if write:
+            dest.write_bytes(data)
+        else:
+            r.problems.append(f"{path}: differs from the PNG's rebuild")
+    verb = "written" if write else "differ"
+    r.summary = f"{same + changed} images: {same} unchanged, {changed} {verb}"
     return r

@@ -24,7 +24,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import jamfs  # noqa: E402
 
-HELPERS = {"extract", "jamfs", "ljam", "gol_bin"}
+HELPERS = {"extract", "rebuild", "jamfs", "ljam", "gol_bin"}
 
 
 @dataclass

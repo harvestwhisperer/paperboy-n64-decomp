@@ -554,6 +554,8 @@ Open from phase 6:
 - [ ] Left from the code naming: `GolFontBase::unk2C` (pen position or image name), `Props4`
   map fields, three UI command handlers, sound ids 0xE8..0x106, the `.emb`/`.mab` readers
   (no files), FACE/AWAY in the interpreter (comments may be inverted)
-- [ ] Rebuild families from their converted form (token text -> binary exists; images, models,
-  audio do not)
+- [x] Images rebuild from PNG byte-identically (`tools/assets/rebuild.py`, `make assets-check`):
+  the BMP LZSS encoder recovered from the archive (`research/assets/lzss.md`)
+- [ ] Rebuild the other families from their converted form (token text -> binary exists via
+  `gol_bin.py build`; JSON databases, audio, models do not)
 - [ ] Open questions per family (`research/assets/*.md`)

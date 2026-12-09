@@ -1,0 +1,8 @@
+# The image tool's block buffer where the archive's own images do not explain it (tools/assets/_lzss.py
+# BlockBuffer, replayed in archive order by tools/assets/textures.py rebuild): before PATH is written,
+# `clear` zeroes the buffer, `OFFSET HEX` sets bytes. Found by search; any value in the allowed range
+# fits (NINTENDO: byte 512 <= 0x10; FUA: byte 512 != 0; FXBEES: byte 512 >= 0x45; FNUA: zeros).
+GAMEDATA/UI/NINTENDO.BMP	clear
+GAMEDATA/FONTS/MAINFONT/FUA.BMP	512	11
+GAMEDATA/FONTS/PAPER/FNUA.BMP	clear
+GAMEDATA/FX/FXBEES.BMP	512	77

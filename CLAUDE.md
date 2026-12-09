@@ -14,6 +14,7 @@ C/C++; then byte-matching code. Roadmap and status: `docs/roadmap.md`. Guidebook
 | `config/<ver>/splat.<ver>.yaml` | ROM splits per version | yes |
 | `config/<ver>/symbol_addrs.txt`, `const_syms.ld` | generated from the atlas | **no** (`atlas.py gen`) |
 | `config/jam/layout.tsv` | the LJAM archive's tree and data order (`tools/assets/ljam.py layout`) | regenerate |
+| `config/jam/bmp_buffer.tsv` | the image encoder's buffer patches (`research/assets/lzss.md`) | yes |
 | `boot/` | hand-written entry stub | yes |
 | `src/` | game code: one `.cpp` (`.c`, or hand-written `.s`) per TU, shared by all versions, and its `<tu>.h` | yes |
 | `lib/<lib>/src/` | library code and headers; vendored source keeps its own headers | yes |
@@ -36,6 +37,7 @@ make all-versions                           # split + build + verify us and pal
 make lint                                   # atlas, stub and section checks
 make progress                               # matched/library share of the code (verified build)
 make assets                                 # convert the archive's files to assets/extract/
+make assets-check                           # round trip: convert, rebuild, same bytes
 ```
 
 ROMs (`baserom.z64` = `us`, `baserom.pal.z64`) sit in the repo root, untracked. `make` ends with
@@ -104,7 +106,9 @@ ROMs (`baserom.z64` = `us`, `baserom.pal.z64`) sit in the repo root, untracked. 
   lossless text form; keyword names per format in `tools/assets/keywords/<EXT>.tsv` (tentative
   unless the game has them, like OBB's `gObbKeywords`).
 - Converters are kind modules in `tools/assets/` (`KIND`, `ORDER`, `DOC`, `extract(out)`), found by
-  `tools/assets/extract.py`; they follow the game's readers and cite them.
+  `tools/assets/extract.py`; they follow the game's readers and cite them. A kind that can build
+  files back also defines `rebuild(src, out, write)` (`tools/assets/rebuild.py` writes into
+  `assets/jam/`); each must pass `make assets-check` byte-identically (images do).
 
 ## Toolchain facts
 

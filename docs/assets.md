@@ -37,6 +37,23 @@ Estimates and conventions the outputs rely on (details in `docs/resources.md`):
   (effects at note 19 of a 28,800 Hz output, about 5.4 kHz).
 - Sample names come from the sound set lists (SMB, MBK, SBK) where they line up.
 
+## Rebuilding from the converted forms
+
+`tools/assets/rebuild.py [KIND ...]` writes converted files back into `assets/jam/` (only the
+files whose bytes change); `make` then packs them into the ROM. `make assets-check` is the
+round-trip gate: it converts each rebuilding kind into a temporary directory, rebuilds, and
+fails unless every file comes back byte-identical.
+
+| Kind | Built from | Rules | Round trip |
+|---|---|---|---|
+| `textures` | `textures/GAMEDATA/.../<NAME>.png` | the BMP's size and depth stay; an indexed PNG (indices within the depth) or an RGB(A) PNG using only palette colours; alpha is ignored (colour keys come from the TDB/IDB/FDB) | 473/473 |
+
+Images are encoded in archive order with the recovered LZSS encoder (`tools/assets/_lzss.py`),
+which replays the original tool's block buffer (`config/jam/bmp_buffer.tsv`); an edited image
+compresses validly whatever that buffer holds. When an edited file shares its data block with
+other entries (the same image in several directories), `ljam.py pack` stores it separately
+and says so; edit every copy to change them all.
+
 A token file's text can be edited and built back: `tools/assets/gol_bin.py build X.GDB.txt
 assets/jam/GAMEDATA/.../X.GDB`, then `make`.
 

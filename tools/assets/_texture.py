@@ -10,7 +10,8 @@ also reads 'BM' files, but none are in the archive). Layout, little-endian:
     u16  width, u16 height
     n*3  palette, B G R per entry (the reader sets alpha 255)
     blocks until width*height pixels are read: u16 size, u16 stored size, then `stored` bytes;
-         stored < size: LZSS (`lzss_decompress`, src/main/lzss.cpp), else raw
+         stored < size: LZSS (tools/assets/_lzss.py, `lzss_decompress` in src/main/lzss.cpp),
+         else raw. Blocks hold 1000 bytes of rows (the last one the rest).
 
 The decompressed stream is the rows, (width*bpp + bpp) / 8 bytes each (4 bpp: (width+1)/2,
 the high nibble first: `GolImgFile::remapRowIdx4`), row 0 first. Rows are not padded to 4 bytes;
@@ -30,6 +31,8 @@ API (paths are archive paths, `GAMEDATA/FX/FXWATER.BMP`):
 
     bmp = load_bmp(path)              Bmp: width, height, bpp, palette [(r, g, b)], rows (indices,
                                       file order: row 0 first)
+    write_bmp(w, h, bpp, palette, rows, buffer)   the file's bytes back (byte-identical with the
+                                      archive's when `buffer` replays it: textures.rebuild)
     img = bmp.texture(flip, key)      Image as the game's surface holds it (flip, colour key)
     img = texture(bmp_path, entry)    the same from a TdbTexture
     img.rgba_rows()                   [bytes] RGBA8888 rows (row 0 = surface row 0 = t 0)
@@ -45,6 +48,7 @@ from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
 
+import _lzss
 import gol_bin
 import jamfs
 import png  # pypng
@@ -52,40 +56,6 @@ import png  # pypng
 
 class BmpError(Exception):
     pass
-
-
-def lzss_decompress(src: bytes, pos: int, size: int) -> bytes:
-    """`lzss_decompress`: the first byte literal, then 8-flag control bytes (bit 7 first); a set
-    flag is a back reference: byte b0, byte b1, distance ((b0 & 0xF0) << 4) + b1, length
-    0x12 - (b0 & 0xF), or 0x12 + a third byte when that is 0. b0 = b1 = 0 ends the stream."""
-    out = bytearray(src[pos:pos + 1])
-    pos += 1
-    while True:
-        flags = src[pos]
-        pos += 1
-        for _ in range(8):
-            if flags & 0x80:
-                b0 = src[pos]
-                if b0 == 0 and src[pos + 1] == 0:
-                    if len(out) != size:
-                        raise BmpError(f"LZSS block gives {len(out)} bytes, header says {size}")
-                    return bytes(out)
-                dist = ((b0 & 0xF0) << 4) + src[pos + 1]
-                pos += 2
-                n = b0 & 0xF
-                if n:
-                    n = 0x12 - n
-                else:
-                    n = 0x12 + src[pos]
-                    pos += 1
-                if dist == 0 or dist > len(out):
-                    raise BmpError(f"LZSS distance {dist} out of range")
-                for _ in range(n):
-                    out.append(out[-dist])
-            else:
-                out.append(src[pos])
-                pos += 1
-            flags = (flags << 1) & 0xFF
 
 
 @dataclass
@@ -142,7 +112,7 @@ def read_bmp(data: bytes) -> Bmp:
         stored = data[off + 2] | data[off + 3] << 8
         off += 4
         if stored < size:
-            out += lzss_decompress(data, off, size)
+            out += _lzss.decompress(data, off, size)
             packed += 1
         else:
             out += data[off:off + size]
@@ -157,6 +127,45 @@ def read_bmp(data: bytes) -> Bmp:
             r = bytes(v for b in r for v in (b >> 4, b & 0xF))[:w]
         rows.append(bytes(r))
     return Bmp(w, h, bpp, pal, rows, data[0], npal, blocks, packed)
+
+
+def pixel_stream(bpp: int, rows: list) -> bytes:
+    """The rows as the file stores them (4 bpp: two pixels a byte, the high nibble first)."""
+    if bpp == 8:
+        return b"".join(bytes(r) for r in rows)
+    out = bytearray()
+    for r in rows:
+        r = bytes(r) + b"\0" * (len(r) & 1)
+        out += bytes((r[i] << 4) | r[i + 1] for i in range(0, len(r), 2))
+    return bytes(out)
+
+
+def write_bmp(width: int, height: int, bpp: int, palette: list, rows: list,
+              buffer: "_lzss.BlockBuffer | None" = None) -> bytes:
+    """An archive BMP from palette indices, as the original tool wrote it: the header (depth
+    byte = bits per pixel, the palette's entry count), then 1000-byte blocks, each LZSS unless
+    that is not shorter (`_lzss`). `buffer` is the tool's block buffer, replayed in archive order
+    for byte-identical output (`BlockBuffer`); without it a fresh one is used."""
+    if bpp not in (4, 8):
+        raise BmpError(f"{bpp} bits per pixel: only 4 and 8 are written")
+    if not 0 < len(palette) <= 1 << bpp:
+        raise BmpError(f"{len(palette)} palette entries for {bpp} bits per pixel")
+    if len(rows) != height or any(len(r) != width for r in rows):
+        raise BmpError("rows do not match the size")
+    if any(max(r, default=0) >= len(palette) for r in rows):
+        raise BmpError("a pixel's index is past the palette")
+    out = bytearray((bpp, len(palette) - 1, width & 0xFF, width >> 8, height & 0xFF, height >> 8))
+    for r, g, b in palette:
+        out += bytes((b, g, r))
+    buffer = buffer or _lzss.BlockBuffer()
+    data = pixel_stream(bpp, rows)
+    for i in range(0, len(data), _lzss.BLOCK):
+        block = data[i:i + _lzss.BLOCK]
+        packed = _lzss.compress(block, buffer.tail(len(block)))
+        buffer.load(block)
+        body = packed if len(packed) < len(block) else block
+        out += len(block).to_bytes(2, "little") + len(body).to_bytes(2, "little") + body
+    return bytes(out)
 
 
 @lru_cache(maxsize=512)

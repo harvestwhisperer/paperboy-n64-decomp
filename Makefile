@@ -83,7 +83,7 @@ C_ASFLAGS := -EB -march=vr4300 -mtune=vr4300 -G0 --no-pad-sections -I. -Iinclude
 # Every object the splat-generated linker script links (asm, bins in any subdirectory).
 O_FILES := $(sort $(shell grep -oE '$(BUILD_DIR)/[^ ()]+\.o' $(LD_SCRIPT) 2>/dev/null))
 
-.PHONY: all assets split verify progress clean distclean all-versions atlas lint check-nm print-cpp print-cxxcpp print-cflags print-c-asflags
+.PHONY: all assets assets-check split verify progress clean distclean all-versions atlas lint check-nm print-cpp print-cxxcpp print-cflags print-c-asflags
 .DEFAULT_GOAL := all
 
 all: verify
@@ -163,6 +163,9 @@ all-versions:
 # the C/C++ pipeline of this VERSION, for tools (tools/compare_func.py)
 assets:
 	$(PYTHON) tools/assets/extract.py all
+
+assets-check:
+	$(PYTHON) tools/assets/rebuild.py all --check --fresh
 
 print-cpp:
 	@echo $(CPP) $(C_CPPFLAGS)
