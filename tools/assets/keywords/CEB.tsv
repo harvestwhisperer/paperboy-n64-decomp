@@ -1,0 +1,67 @@
+# CEB cinema scenes (CinemaScene::load, src/seg3/cinema_scene.cpp; the cinema_* element parsers).
+# One context: a value's name covers its uses (a list and its records share a keyword).
+value	name	context	status	evidence
+0x27	EmbSets		tentative	CinemaScene::readEmbSets: names (.emb ParticleEffectSet + MaterialAnim)
+0x28	StringTables		tentative	CinemaScene::readStringTables: names + .srf (GolStringTable)
+0x29	Fonts		tentative	CinemaScene::readFonts: names (N64FontSet)
+0x2a	ImageSets		tentative	CinemaScene::readImageSets: names (N64TiledSurfaceSet)
+0x2b	ColorRamp		tentative	CinemaScene::readColorRamps (CinemaColorRamp); effect element kind
+0x2c	Constants		tentative	CinemaColorRamp::parseRamp: unk18, three ints handed to the object with the values
+0x2d	StartValues		tentative	CinemaColorRamp::parseRamp: start, three ints
+0x2e	Rate		tentative	CinemaColorRamp::parseRamp: rate per second, three floats
+0x2f	Sound		tentative	CinemaScene::readSounds (CinemaSound); effect element kind
+0x30	Effect		tentative	CinemaSound::parseSoundToken: sound bank index, effect
+0x31	Priority		tentative	CinemaSound::parseSoundToken: priority
+0x32	Volume		tentative	CinemaSound::parseSoundToken: volume
+0x33	Pitch		tentative	CinemaSound::parseSoundToken: pitch
+0x34	Pan		tentative	CinemaSound::parseSoundToken: pan
+0x35	Loop		tentative	CinemaSound::parseSoundToken: loop = 1
+0x36	PositionalSound		tentative	CinemaScene::readPositionalSounds (CinemaPositionalSound); effect element kind
+0x37	MinDistance		tentative	CinemaPositionalSound::parsePositional: minDist
+0x38	MaxDistance		tentative	CinemaPositionalSound::parsePositional: maxDist
+0x39	Position		tentative	CinemaPositionalSound/CinemaParticles: pos (flags 1)
+0x3a	FollowObject		tentative	CinemaPositionalSound/CinemaParticles: at the attached object (flags)
+0x3b	Joint		tentative	CinemaPositionalSound/CinemaParticles: joint of the attached jointed model
+0x3c	Particles		tentative	CinemaScene::readParticles (CinemaParticles); effect element kind
+0x3d	Emitter		tentative	CinemaParticles::parseParticles: .emb set index, effect name
+0x3e	Orientation		tentative	CinemaParticles::parseParticles: forward, up (flags 2)
+0x3f	Text		tentative	CinemaScene::readTexts (CinemaText); effect element kind
+0x40	StringEntry		tentative	CinemaText::parseText: string table, entry
+0x41	String		tentative	CinemaText::parseText: its own text
+0x42	Font		tentative	CinemaText::parseText: the font's name
+0x43	X		tentative	CinemaScreenElement::parseScreenToken: startPos.x (screen fraction)
+0x44	Y		tentative	CinemaScreenElement::parseScreenToken: startPos.y
+0x45	CenterX		tentative	CinemaScreenElement::parseScreenToken: flags 1, centred in x
+0x46	CenterY		tentative	CinemaScreenElement::parseScreenToken: flags 2, centred in y
+0x47	Width		tentative	CinemaScreenElement::parseScreenToken: startSize.x
+0x48	Height		tentative	CinemaScreenElement::parseScreenToken: startSize.y
+0x49	VelocityX		tentative	CinemaScreenElement::parseScreenToken: vel.x per second
+0x4a	VelocityY		tentative	CinemaScreenElement::parseScreenToken: vel.y per second
+0x4b	GrowX		tentative	CinemaScreenElement::parseScreenToken: grow.x per second
+0x4c	GrowY		tentative	CinemaScreenElement::parseScreenToken: grow.y per second
+0x4d	Image		tentative	CinemaScene::readImages (CinemaImage); CinemaImage::parseImage: the tiled image's name; effect element kind
+0x4e	On		tentative	CinemaScene::readEffects: the effect starts its element
+0x4f	Off		tentative	CinemaScene::readEffects: the effect stops its element
+0x50	OnEventStart		tentative	CinemaScene::load: readEffects; run by CinemaScene::onEventStart for events of that name
+0x51	OnEventStop		tentative	CinemaScene::load: readEffects; run by CinemaScene::onEventStop for events of that name
+0x52	OnCameraStart		tentative	CinemaScene::load: readEffects; run by CinemaScene::onCameraStart for events of that name
+0x53	OnCameraStop		tentative	CinemaScene::load: readEffects; run by CinemaScene::onCameraStop for events of that name
+0x54	OnModelStart		tentative	CinemaScene::load: readEffects; run by CinemaScene::onModelStart for events of that name
+0x55	OnModelStop		tentative	CinemaScene::load: readEffects; run by CinemaScene::onModelStop for events of that name
+0x56	OnPlacementStart		tentative	CinemaScene::load: readEffects; run by CinemaScene::onPlacementStart for events of that name
+0x57	OnPlacementStop		tentative	CinemaScene::load: readEffects; run by CinemaScene::onPlacementStop for events of that name
+0x58	OnAmbientStart		tentative	CinemaScene::load: readEffects; run by CinemaScene::onAmbientStart for events of that name
+0x59	OnAmbientStop		tentative	CinemaScene::load: readEffects; run by CinemaScene::onAmbientStop for events of that name
+0x5a	OnLightStart		tentative	CinemaScene::load: readEffects; run by CinemaScene::onLightStart for events of that name
+0x5b	OnLightStop		tentative	CinemaScene::load: readEffects; run by CinemaScene::onLightStop for events of that name
+0x5c	SoundBanks		tentative	CinemaScene::readSoundBanks: names (MusSoundBank::load)
+0x5d	AttachJointed		tentative	CinemaElement::parseModel: the jointed model it follows (findJointedModel)
+0x5e	AttachModel		tentative	CinemaElement::parseModel: the model it follows (findModel)
+0x5f	AttachBsp		tentative	CinemaElement::parseModel: the bsp model it follows (findBspModel)
+0x60	Fade		tentative	CinemaScene::readFades (CinemaFade); effect element kind
+0x61	Duration		tentative	CinemaFade::parseFade: duration (ms)
+0x62	Direction		tentative	CinemaFade::parseFade: In or Out follows
+0x63	In		tentative	CinemaFade::parseFade: flags 1, fade in
+0x64	Out		tentative	CinemaFade::parseFade: flags 2, fade out
+0x65	Material		tentative	CinemaFade::parseFade: the material's name (GolRenderDevice::findMaterial)
+0x66	Color		tentative	CinemaFade::parseFade / CinemaScreenElement::parseScreenToken: r g b

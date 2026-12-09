@@ -1,0 +1,25 @@
+# CDB movie sets (GolMovieSet, src/seg3/movie_set.cpp; Movie, src/seg3/movie.cpp; the movie_*_event readers).
+# One context: a value's name covers its uses (a list and its records share a keyword). Times are frames at Rate per second.
+value	name	context	status	evidence
+0x27	Movie		tentative	GolMovieSet::load: the movies (readMovies), each `Movie name { }` (Movie::read)
+0x28	Worlds		tentative	GolMovieSet::load: readWorldNames, the worlds' names (<name>.wdb, World::load)
+0x29	Camera		tentative	Movie::read: readCameras; MovieCameraEvent::read
+0x2a	CameraName		tentative	MovieCameraEvent::read: cameraName, the world camera (GolMovieSet::findCamera)
+0x2b	Start		tentative	Movie*Event::read: start (frame)
+0x2c	Duration		tentative	Movie*Event::read: end = start + duration; Movie::read: length (frames; 0: the cameras' last end)
+0x2d	Anim		tentative	MovieCameraEvent::read: anim of the camera's target; MovieModelEvent::read: anim (jointed models)
+0x2e	Model		tentative	Movie::read: readModels; MovieModelEvent::read
+0x2f	EntityName		tentative	MovieModelEvent::read: modelName, kind 1 (GolMovieSet::findModel)
+0x30	AnimEntityName		tentative	MovieModelEvent::read: modelName, kind 2 (GolMovieSet::findJointedModel)
+0x31	BspEntityName		tentative	MovieModelEvent::read: modelName, kind 3 (GolMovieSet::findBspModel)
+0x32	Billboard		tentative	MovieModelEvent::read: billboard[2] (world, billboard), kind 4 (GolMovieSet::getBillboard)
+0x33	Position		tentative	MovieModelEvent/MoviePlacementEvent::read: pos
+0x34	Orientation		tentative	MovieModelEvent/MoviePlacementEvent::read: vecA, vecB (default (1,0,0), (0,0,1): direction and up)
+0x35	Ambient		tentative	Movie::read: readAmbients; MovieAmbientEvent::read
+0x36	Tracks		tentative	MovieModelEvent::read: [n] world, maf, track, material, slot (MovieModelEvent_Track)
+0x37	Placement		tentative	Movie::read: readPlacements; MoviePlacementEvent::read
+0x38	Color		tentative	MovieAmbientEvent/MovieLightEvent::read: r g b
+0x39	Direction		tentative	MovieLightEvent::read: dir
+0x3a	Light		tentative	Movie::read: readLights; MovieLightEvent::read
+0x3b	Rate		tentative	Movie::read: rate = baseRate (frames per second; Movie::advance)
+0x3c	Flicker		tentative	MovieAmbientEvent/MovieLightEvent::read: onTime, offTime (frames x 33.3 ms)
