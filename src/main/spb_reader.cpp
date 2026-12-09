@@ -87,7 +87,7 @@ void SfxRegistry_ReadSpb(const char* name) {  // differs: one switch case consta
                 if (id >= 0) {
                     SfxSound* entry = ((SfxRegistry*)table)->add(group);
                     entry->effect = id;
-                    entry->flag = flag;
+                    entry->atPlayer = flag;
                     entry->volume = (f32)(u8)volume / 100.0;
                 }
             }

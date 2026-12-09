@@ -27,7 +27,7 @@ void Odb_Read(OdbFile* obj) {
                 parser.expectToken(7);
                 u32 count = parser.readInt();
                 obj->allocTable();
-                TokenList* table = obj->unk8;
+                TokenList* table = obj->animStates;
                 if (table != NULL) {
                     table->resize(count);
                 }
@@ -61,19 +61,19 @@ void Odb_Read(OdbFile* obj) {
                                 rec->unk8 = parser.readInt();
                                 break;
                             case 0x30:
-                                rec->unkC.x = parser.readFloat();
-                                rec->unkC.y = parser.readFloat();
-                                rec->unkC.z = parser.readFloat();
+                                rec->pos.x = parser.readFloat();
+                                rec->pos.y = parser.readFloat();
+                                rec->pos.z = parser.readFloat();
                                 break;
                             case 0x31:
-                                rec->unk18.x = parser.readFloat();
-                                rec->unk18.y = parser.readFloat();
-                                rec->unk18.z = parser.readFloat();
+                                rec->forward.x = parser.readFloat();
+                                rec->forward.y = parser.readFloat();
+                                rec->forward.z = parser.readFloat();
                                 break;
                             case 0x32:
-                                rec->unk24.x = parser.readFloat();
-                                rec->unk24.y = parser.readFloat();
-                                rec->unk24.z = parser.readFloat();
+                                rec->up.x = parser.readFloat();
+                                rec->up.y = parser.readFloat();
+                                rec->up.z = parser.readFloat();
                                 break;
                         }
                     }

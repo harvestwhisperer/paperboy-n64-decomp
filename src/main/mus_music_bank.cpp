@@ -26,8 +26,8 @@ inline MusAudioDriver* MusMusicBank::getOwner() {
 inline MusMusicBank::MusMusicBank() {
     this->owner = NULL;
     this->next = NULL;
-    this->unk10 = 0;
-    this->unk14 = 0;
+    this->songNames = 0;
+    this->songs = 0;
 }
 
 inline MusMusicBank::~MusMusicBank() {
@@ -51,18 +51,18 @@ inline void MusMusicBank::load(const char* arg1) {
 }
 
 inline void MusMusicBank::unload() {
-    MusSong* p = this->unk14;
+    MusSong* p = this->songs;
     while (p != NULL) {
         MusSong* next = p->next;
         delete p;
         p = next;
     }
-    this->unk14 = NULL;
-    if (this->unk10 != NULL) {
-        delete[] this->unk10;
-        this->unk10 = NULL;
+    this->songs = NULL;
+    if (this->songNames != NULL) {
+        delete[] this->songNames;
+        this->songNames = NULL;
     }
-    this->unk0 = 0;
+    this->songCount = 0;
 }
 
 inline MusSong* MusMusicBank::createSong(s32 arg) {
@@ -74,9 +74,9 @@ inline MusSong* MusMusicBank::createSong(s32 arg) {
         __assert("", 0, 0, 0);
     }
     node->owner = this;
-    node->next = this->unk14;
-    this->unk14 = node;
-    node->load((const char*)(this->unk10 + arg * 8));
+    node->next = this->songs;
+    this->songs = node;
+    node->load((const char*)(this->songNames + arg * 8));
     return node;
 }
 
@@ -85,14 +85,14 @@ inline void MusMusicBank::destroySong(MusSong* arg) {
     MusSong* cur;
     if (arg != NULL) {
         prev = NULL;
-        cur = this->unk14;
+        cur = this->songs;
         while (TRUE) {
             if (cur == NULL) {
                 break;
             }
             if (cur == arg) {
                 if (prev == NULL) {
-                    this->unk14 = cur->next;
+                    this->songs = cur->next;
                 } else {
                     prev->next = cur->next;
                 }
@@ -107,11 +107,11 @@ inline void MusMusicBank::destroySong(MusSong* arg) {
 }
 
 inline s32 MusMusicBank::isLoaded() {
-    return this->unk10 != NULL;
+    return this->songNames != NULL;
 }
 
 inline void MusMusicBank::pauseSongs() {
-    MusSong* node = this->unk14;
+    MusSong* node = this->songs;
     if (node != NULL) {
         do {
             node->pause();
@@ -121,7 +121,7 @@ inline void MusMusicBank::pauseSongs() {
 }
 
 inline void MusMusicBank::resumeSongs() {
-    MusSong* node = this->unk14;
+    MusSong* node = this->songs;
     if (node != NULL) {
         do {
             node->resume();
@@ -137,23 +137,23 @@ void MusMusicBank::readSongNames(RomFile* arg1) {
     if (arg1->read(sp10, 0x10) != 0) {
         __assert("", 0, 0, 0);
     }
-    this->unk0 = atoi((char*)sp10);
-    if (this->unk0 == 0) {
+    this->songCount = atoi((char*)sp10);
+    if (this->songCount == 0) {
         __assert("", 0, 0, 0);
     }
 
     Heap_PushId(gMusicBankHeapId);
-    this->unk10 = new u8[this->unk0 * 8];
+    this->songNames = new u8[this->songCount * 8];
     Heap_PopId();
-    if (this->unk10 == NULL) {
+    if (this->songNames == NULL) {
         __assert("", 0, 0, 0);
     }
     i = 0;
-    while (i < this->unk0) {
+    while (i < this->songCount) {
         if (arg1->read(sp10, 0x10) != 0) {
             __assert("", 0, 0, 0);
         }
-        strncpy((char*)this->unk10 + i * 8, (char*)sp10, 8);
+        strncpy((char*)this->songNames + i * 8, (char*)sp10, 8);
         i += 1;
     }
 }

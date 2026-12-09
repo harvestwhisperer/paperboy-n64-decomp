@@ -20,9 +20,9 @@ void GdbModelIndexArray::read(GolFileParser* parser) {
     }
     memset(this->unk8, 0, this->unk0 * sizeof(GdbModelIndexArray::Indices));
     for (u32 i = 0; i < this->unk0; i++) {
-        this->unk8[i].unk1 = parser->readInt();
-        this->unk8[i].unk2 = parser->readInt();
-        this->unk8[i].unk3 = parser->readInt();
+        this->unk8[i].a = parser->readInt();
+        this->unk8[i].b = parser->readInt();
+        this->unk8[i].c = parser->readInt();
         this->unk8[i].unk0 = 0;
     }
     if (parser->nextToken() != TOKEN_CLOSE_BRACE) {
@@ -68,9 +68,9 @@ GdbModelIndexArray::Indices* GdbModelIndexArray::getTriangles() {
 }
 
 void GdbModelIndexArray::setTriangle(s32 idx, const GdbModelIndexArray::Indices* src) {
-    this->unk8[idx].unk1 = src->unk1;
-    this->unk8[idx].unk2 = src->unk2;
-    this->unk8[idx].unk3 = src->unk3;
+    this->unk8[idx].a = src->a;
+    this->unk8[idx].b = src->b;
+    this->unk8[idx].c = src->c;
 }
 
 GdbModelIndexArray::Indices* GdbModelIndexArray::getTriangle(s32 idx) {

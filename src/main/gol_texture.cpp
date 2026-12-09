@@ -23,19 +23,19 @@ void GolTexture::loadImage(GolRenderDevice* ctx, GolImgFile* arg2) {
 
     ctx->findFormat(&pf1, &pf2, flags & 0x20);
 
-    s32 a40 = arg2->unk40;
-    s32 a44 = arg2->unk44;
+    s32 a40 = arg2->width;
+    s32 a44 = arg2->height;
     create(ctx, &pf2, a40, a44);
 
     u16 fl2 = flags;
     if (fl2 & 0x20) {
         ColorRGBA mark;
-        mark = unk30;
+        mark = colorKey;
 
         if (ctx->flags & 0x200) {
-            arg2->unk9C = gZeroColorKey;
+            arg2->keyReplaceColor = gZeroColorKey;
         } else {
-            arg2->unk9C = mark;
+            arg2->keyReplaceColor = mark;
         }
 
         arg2->readToSurface(this, flags & 0x4, (u8*)&mark);
@@ -45,12 +45,12 @@ void GolTexture::loadImage(GolRenderDevice* ctx, GolImgFile* arg2) {
 }
 
 GolTexture::GolTexture() {
-    unk34 = 0;
+    param = 0;
     flags = 0;
 }
 
 void GolTexture::func_80029194(u16 val) {
-    unk34 = val;
+    param = val;
 }
 
 u16 GolTexture::getFlags() {
@@ -62,20 +62,20 @@ void GolTexture::setFlags(u16 val) {
 }
 
 void GolTexture::func_800291B0(GolResourceName* dst) {
-    *dst = unk38;
+    *dst = imageName;
 }
 
 void GolTexture::func_800291D8(GolResourceName* src) {
-    unk38 = *src;
+    imageName = *src;
 }
 
 void GolTexture::getColorKey(ColorRGBA* dst) {
-    *dst = unk30;
+    *dst = colorKey;
 }
 
 void GolTexture::setColorKey(ColorRGBA* src) {
-    unk30 = *src;
-    unk30.a = 0;
+    colorKey = *src;
+    colorKey.a = 0;
     flags |= 0x800;
 }
 
@@ -116,6 +116,6 @@ u16 GolTexture::func_8002929C() {
 }
 
 u16 GolTexture::func_800292A8() {
-    return unk34;
+    return param;
 }
 

@@ -23,7 +23,7 @@ struct TiledSurface {
     /* 0x38 */ s32 flags;
     /* 0x3C */ u16 texFlags; // copied to each tile's GolTexture::flags
     /* 0x3E */ GolResourceName name;
-    /* 0x46 */ ColorRGBA unk46;
+    /* 0x46 */ ColorRGBA color;
     /* 0x4A */ u8 pad4A[2];
     /* 0x4C */ // vptr
 

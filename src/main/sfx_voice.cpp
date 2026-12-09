@@ -74,7 +74,7 @@ void SfxVoice::update() {
         {
             Vec3f listener;
             if (gPlayer != NULL) {
-                if (this->sound->flag != 0) {
+                if (this->sound->atPlayer != 0) {
                     listener = *(Vec3f*)gPlayer;
                     this->source->pos = listener;
                 } else {
@@ -165,7 +165,7 @@ void SfxVoice::assign(GameObject* owner, Vec3f* pos, s32 effect, SfxSound* sound
         this->pos = pos;
         this->source->pos = *pos;
     }
-    this->loop = set->flags[index];
+    this->loop = set->loops[index];
 }
 
 void SfxVoice::setPitch(f32 pitch) {

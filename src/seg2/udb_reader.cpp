@@ -94,17 +94,17 @@ void Udb_Read(const char* path, s32 create) {  // differs: draft from the contro
                 case 0x2A:
                     nextString(&parser);
                     Name8_Copy(name, (const char*)parser.stringValue);
-                    Name8_ToBaseName(level->unkC, name);
+                    Name8_ToBaseName(level->track, name);
                     break;
                 case 0x2B:
-                    level->unk14 = parser.readInt();
+                    level->number = parser.readInt();
                     break;
                 case 0x2C: {
                     s32 v = parser.readInt();
                     if (noFlags) {
                         v = 0;
                     }
-                    level->unk18 = v;
+                    level->unlockScore = v;
                     break;
                 }
                 case 0x31:
@@ -117,33 +117,33 @@ void Udb_Read(const char* path, s32 create) {  // differs: draft from the contro
                     level->unk2C = parser.readInt();
                     break;
                 case 0x32:
-                    level->unk20 = parser.readInt();
+                    level->startSubscribers = parser.readInt();
                     break;
                 case 0x33:
                     switch (parser.nextToken()) {
                         case 0x39:
-                            level->unk24 = 0;
+                            level->kind = 0;
                             break;
                         case 0x3A:
-                            level->unk24 = 1;
+                            level->kind = 1;
                             break;
                         case 0x3B:
-                            level->unk24 = 3;
+                            level->kind = 3;
                             break;
                         case 0x3C:
-                            level->unk24 = 2;
+                            level->kind = 2;
                             break;
                         case 0x3D:
-                            level->unk24 = 4;
+                            level->kind = 4;
                             break;
                         case 0x3E:
-                            level->unk24 = 5;
+                            level->kind = 5;
                             break;
                         case 0x3F:
-                            level->unk24 = 7;
+                            level->kind = 7;
                             break;
                         case 0x40:
-                            level->unk24 = 6;
+                            level->kind = 6;
                             break;
                     }
                     break;
@@ -151,24 +151,24 @@ void Udb_Read(const char* path, s32 create) {  // differs: draft from the contro
                     level->unk28 = parser.readInt();
                     break;
                 case 0x35:
-                    level->unk44.r = parser.readInt();
-                    level->unk44.g = parser.readInt();
-                    level->unk44.b = parser.readInt();
+                    level->bgColor1.r = parser.readInt();
+                    level->bgColor1.g = parser.readInt();
+                    level->bgColor1.b = parser.readInt();
                     break;
                 case 0x36:
-                    level->unk48.r = parser.readInt();
-                    level->unk48.g = parser.readInt();
-                    level->unk48.b = parser.readInt();
+                    level->bgColor2.r = parser.readInt();
+                    level->bgColor2.g = parser.readInt();
+                    level->bgColor2.b = parser.readInt();
                     break;
                 case 0x37:
-                    level->unk4C.r = parser.readInt();
-                    level->unk4C.g = parser.readInt();
-                    level->unk4C.b = parser.readInt();
+                    level->bgColor3.r = parser.readInt();
+                    level->bgColor3.g = parser.readInt();
+                    level->bgColor3.b = parser.readInt();
                     break;
                 case 0x38:
-                    level->unk50.r = parser.readInt();
-                    level->unk50.g = parser.readInt();
-                    level->unk50.b = parser.readInt();
+                    level->bgColor4.r = parser.readInt();
+                    level->bgColor4.g = parser.readInt();
+                    level->bgColor4.b = parser.readInt();
                     break;
                 case 0x45:
                     level->unk54 = 1;
@@ -180,27 +180,27 @@ void Udb_Read(const char* path, s32 create) {  // differs: draft from the contro
                     }
                     break;
                 case 0x41:
-                    level->unk30 = parser.readInt();
+                    level->grade1 = parser.readInt();
                     break;
                 case 0x42:
-                    level->unk34 = parser.readInt();
+                    level->grade2 = parser.readInt();
                     break;
                 case 0x43:
-                    level->unk38 = parser.readInt();
+                    level->grade3 = parser.readInt();
                     break;
                 case 0x46: {
                     u8 n;
                     u8 j;
                     parser.expectToken(7);
                     n = parser.readInt();
-                    level->unk3C = n;
+                    level->pickCount = n;
                     parser.expectToken(8);
                     if (create) {
-                        level->unk40 = new u8[n];
+                        level->picks = new u8[n];
                     }
                     parser.expectToken(5);
                     for (j = 0; j < n; j++) {
-                        level->unk40[j] = parser.readInt();
+                        level->picks[j] = parser.readInt();
                     }
                     parser.expectToken(6);
                     break;

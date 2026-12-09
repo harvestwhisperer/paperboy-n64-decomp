@@ -178,11 +178,11 @@ INCLUDE_RODATA("src/seg3/ui_round_results", D_8012BC60);
 void UiRoundResults::drawSecretCode() {
     char text[0x40];
     TextRenderer* tr = gTextRenderer;
-    u32 index = sub->unkE4;
+    u32 index = sub->levelIndex;
     LevelInfo* level = gLevelTable->levels[index];
     s32 earned = TRUE;
 
-    if (level->unk24 == 0) {
+    if (level->kind == 0) {
         LevelSlotFlags_Slot* slot = stats->slots.slots;
         for (s32 i = 0; i < (s32)gRouteMap->count; i++, slot++) {
             if (isSubscriber(slot) && map->unk480[i] != 2) {
@@ -190,18 +190,18 @@ void UiRoundResults::drawSecretCode() {
                 break;
             }
         }
-    } else if (level->unk24 == 7 && gGameSettings->unk20[(u8)index] == 0) {
+    } else if (level->kind == 7 && gGameSettings->unk20[(u8)index] == 0) {
         earned = FALSE;
     }
-    if (earned && gGameSettings->difficulty == 2 && (level->unk24 == 0 || level->unk24 == 7)) {
+    if (earned && gGameSettings->difficulty == 2 && (level->kind == 0 || level->kind == 7)) {
         f32 y;
         tr->unk14 = 5;
         tr->unkC = 1;
         tr->scale = 1.2f;
         sprintf(text, "SECRET CODE: %s", gSecretCodes[index]);
-        if (level->unk24 == 0) {
+        if (level->kind == 0) {
             y = 2.1f;
-        } else if (level->unk24 == 7) {
+        } else if (level->kind == 7) {
             y = -6.5f;
         } else {
             return;
@@ -240,7 +240,7 @@ void UiRoundResults::drawUnlocks() {
         tr->unk14 = 1;
         tr->drawShadowed("You've earned ", this, -2.0f, 4.0f, 1.5f);
         tr->unk14 = 3;
-        sprintf(text, "%d", sub->unk94 - level->unk20);
+        sprintf(text, "%d", sub->unk94 - level->startSubscribers);
         tr->drawShadowed(text, this, 7.0f, 4.0f, 1.5f);
         GameObject* box = names->find("MBOX");
         Vec3f pos = { 10.0f, 4.0f, 0.0f };
@@ -268,8 +268,8 @@ void UiRoundResults::drawUnlocks() {
         y = -5.5f;
     }
     s32 coins = FALSE;
-    if ((s8)sub->countLevelFlags((u8)sub->unkE4) >= 3) {
-        coins = *(u8*)&sub->pad15C < (s8)sub->countLevelFlags((u8)sub->unkE4);
+    if ((s8)sub->countLevelFlags((u8)sub->levelIndex) >= 3) {
+        coins = *(u8*)&sub->pad15C < (s8)sub->countLevelFlags((u8)sub->levelIndex);
     }
     if (coins) {
         tr->unkC = 1;
@@ -339,7 +339,7 @@ void UiRoundResults::drawTimeRemaining() {
     tr->unkC = 1;
     tr->unk14 = 1;
     s32 left = gGameSubContext->unkF8;
-    if (gGameSettings->unk20[(u8)gGameSubContext->unkE4] != 0) {
+    if (gGameSettings->unk20[(u8)gGameSubContext->levelIndex] != 0) {
         GameObject* at = names->find("DUMY");
         sprintf(text, "You finished with %d", left);
         tr->drawShadowed(text, at, 0.0f, 4.0f, 1.5f);
@@ -366,7 +366,7 @@ void UiRoundResults::drawCollected() {
     tr->unkC = 1;
     tr->unk14 = 1;
     GameObject* at = names->find("DUMY");
-    switch (gGameSubContext->unkE4) {
+    switch (gGameSubContext->levelIndex) {
     case 6:
         sprintf(what, "FIREFLIES");
         break;
@@ -416,7 +416,7 @@ void UiRoundResults::drawHitTally() {
     tr->unkC = 1;
     tr->unk14 = 1;
     GameObject* at = names->find("DUMY");
-    switch (gGameSubContext->unkE4) {
+    switch (gGameSubContext->levelIndex) {
     case 17:
         sprintf(what, "ANIMALS");
         break;
@@ -453,7 +453,7 @@ INCLUDE_RODATA("src/seg3/ui_round_results", D_8012BEE0);
 void UiRoundResults::drawBossOutcome() {
     GameSettings* settings = gGameSettings;
     TextRenderer* tr = gTextRenderer;
-    u8 level = sub->unkE4;
+    u8 level = sub->levelIndex;
     u32 won = settings->unk20[level];
     tr->unk14 = 1;
     tr->scale = 1.4f;
@@ -856,7 +856,7 @@ INCLUDE_ASM("src/seg3/ui_round_results", drawLevelResults__14UiRoundResultsl);
 s32 UiRoundResults::render() {
     gRouteMap->unk58 = 0;
     gRouteMap->unk54 = 0;
-    s32 kind = gLevelTable->levels[gGameSubContext->unkE4]->unk24;
+    s32 kind = gLevelTable->levels[gGameSubContext->levelIndex]->kind;
     if (kind != 8) {
         if (kind == 0) {
             drawStep();
@@ -905,8 +905,8 @@ void UiRoundResults::tickStepTimer(s32 steps) {  // differs: registers: this/the
         }
         s32 record = FALSE;
         s32 better = FALSE;
-        if ((s8)sub->countLevelFlags((u8)sub->unkE4) >= 3) {
-            better = *(u8*)&sub->pad15C < (s8)sub->countLevelFlags((u8)sub->unkE4);
+        if ((s8)sub->countLevelFlags((u8)sub->levelIndex) >= 3) {
+            better = *(u8*)&sub->pad15C < (s8)sub->countLevelFlags((u8)sub->levelIndex);
         }
         if (better) {
             record = TRUE;
@@ -971,12 +971,12 @@ INCLUDE_ASM("src/seg3/ui_round_results", runStep__14UiRoundResultsl);
 // map; else the medal model, back to the level select after step 5. A blink flag turns every
 // 500 ms.
 void UiRoundResults::advance(s32 steps) {
-    u32 level = gGameSubContext->unkE4;
+    u32 level = gGameSubContext->levelIndex;
     if (level == 0) {
         if (gResultsStep != 0) {
             gUiManager->showLevelSelect();
         }
-    } else if (gLevelTable->levels[level]->unk24 == 0) {
+    } else if (gLevelTable->levels[level]->kind == 0) {
         runStep(steps);
         gRouteMap->update(steps);
     } else {
@@ -1006,7 +1006,7 @@ void UiRoundResults::focusIn() {  // differs: the globals are loaded in another 
     sub = s;
     events = gUiCommandRegistry;
     names = gObjectNameTable;
-    stats = &s->unk98[s->unkE4];
+    stats = &s->unk98[s->levelIndex];
     m->countLostSubscribers();
     map->countNewSubscribers();
     gResultsStep = 3;
@@ -1029,8 +1029,8 @@ void UiRoundResults::advanceStep() {  // differs: registers and the gNextLevelIn
         case 3: {
             s32 record = FALSE;
             s32 better = FALSE;
-            if ((s8)sub->countLevelFlags((u8)sub->unkE4) >= 3) {
-                better = *(u8*)&sub->pad15C < (s8)sub->countLevelFlags((u8)sub->unkE4);
+            if ((s8)sub->countLevelFlags((u8)sub->levelIndex) >= 3) {
+                better = *(u8*)&sub->pad15C < (s8)sub->countLevelFlags((u8)sub->levelIndex);
             }
             if (better) {
                 record = TRUE;

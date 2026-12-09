@@ -114,78 +114,78 @@ void ObjectTable::startObjects() {
 
 // Frees every array (the script arrays belong to the cache) and zeroes the counts.
 void ObjectBehavior::freeAll() {
-    if (unk18 != NULL) {
-        unk18->clear();
-        delete unk18;
+    if (varIds != NULL) {
+        varIds->clear();
+        delete varIds;
     }
     scriptsA = NULL;
     countA = 0;
-    if (unk8 != NULL) {
-        for (u32 i = 0; i < count8; i++) {
-            unk8[i].release();
+    if (behaviors != NULL) {
+        for (u32 i = 0; i < behaviorCount; i++) {
+            behaviors[i].release();
         }
-        delete[] unk8;
+        delete[] behaviors;
     }
-    unk8 = NULL;
-    count8 = 0;
-    if (unk2C != NULL) {
-        delete[] unk2C;
+    behaviors = NULL;
+    behaviorCount = 0;
+    if (motionStates != NULL) {
+        delete[] motionStates;
     }
-    unk2C = NULL;
-    count2C = 0;
+    motionStates = NULL;
+    motionStateCount = 0;
     scriptsB = NULL;
     countB = 0;
-    if (unk54 != NULL) {
-        delete[] unk54;
-        unk54 = NULL;
+    if (effectNames != NULL) {
+        delete[] effectNames;
+        effectNames = NULL;
     }
-    if (count1C != 0) {
-        if (unk1C != NULL) {
-            delete[] unk1C;
+    if (varCount != 0) {
+        if (varValues != NULL) {
+            delete[] varValues;
         }
-        if (unk20 != NULL) {
-            delete[] unk20;
+        if (varNames != NULL) {
+            delete[] varNames;
         }
-        count1C = 0;
+        varCount = 0;
     }
-    if (unk28 != NULL) {
-        delete[] unk28;
+    if (timers != NULL) {
+        delete[] timers;
     }
-    unk28 = NULL;
-    count28 = 0;
-    for (u32 i = 0; i < countC; i++) {
-        unkC[i].freeData();
+    timers = NULL;
+    timerCount = 0;
+    for (u32 i = 0; i < groupCount; i++) {
+        groups[i].freeData();
     }
-    if (unkC != NULL) {
-        delete[] unkC;
+    if (groups != NULL) {
+        delete[] groups;
     }
-    unkC = NULL;
-    countC = 0;
-    if (unk10 != NULL) {
-        delete[] unk10;
+    groups = NULL;
+    groupCount = 0;
+    if (paths != NULL) {
+        delete[] paths;
     }
-    unk10 = NULL;
-    count10 = 0;
-    if (unk14 != NULL) {
-        for (u32 i = 0; i < count14; i++) {
-            unk14[i].release();
+    paths = NULL;
+    pathCount = 0;
+    if (regions != NULL) {
+        for (u32 i = 0; i < regionCount; i++) {
+            regions[i].release();
         }
-        delete[] unk14;
+        delete[] regions;
     }
 }
 
 // The array setters below allocate from seg3's heap while it is free (gSeg3HeapId), else from
 // the current heap.
 void ObjectBehavior::allocRegions(u32 count) {
-    count14 = count;
+    regionCount = count;
     if (count != 0) {
         if (gSeg3HeapId != 0) {
             Heap_PushId(gSeg3HeapId);
-            unk14 = new Region[count];
+            regions = new Region[count];
             Heap_PopId();
         }
-        if (unk14 == NULL) {
-            unk14 = new Region[count];
+        if (regions == NULL) {
+            regions = new Region[count];
         }
     }
 }
@@ -193,24 +193,24 @@ void ObjectBehavior::allocRegions(u32 count) {
 void ObjectBehavior::makeVariableSet() {
     if (gSeg3HeapId != 0) {
         Heap_PushId(gSeg3HeapId);
-        unk18 = new ByteSet;
+        varIds = new ByteSet;
         Heap_PopId();
     }
-    if (unk18 == NULL) {
-        unk18 = new ByteSet;
+    if (varIds == NULL) {
+        varIds = new ByteSet;
     }
 }
 
 void ObjectBehavior::allocTimers(u32 count) {
-    count28 = count;
+    timerCount = count;
     if (count != 0) {
         if (gSeg3HeapId != 0) {
             Heap_PushId(gSeg3HeapId);
-            unk28 = new TimedEvent[count];
+            timers = new TimedEvent[count];
             Heap_PopId();
         }
-        if (unk28 == NULL) {
-            unk28 = new TimedEvent[count];
+        if (timers == NULL) {
+            timers = new TimedEvent[count];
         }
     }
 }
@@ -223,57 +223,57 @@ void ObjectBehavior::allocExpressions(u32 count) {
 }
 
 void ObjectBehavior::allocPaths(u32 count) {
-    count10 = count;
+    pathCount = count;
     if (count != 0) {
         if (gSeg3HeapId != 0) {
             Heap_PushId(gSeg3HeapId);
-            unk10 = new Path[count];
+            paths = new Path[count];
             Heap_PopId();
         }
-        if (unk10 == NULL) {
-            unk10 = new Path[count];
+        if (paths == NULL) {
+            paths = new Path[count];
         }
     }
 }
 
 void ObjectBehavior::allocGroups(u32 count) {
-    countC = count;
+    groupCount = count;
     if (count != 0) {
         if (gSeg3HeapId != 0) {
             Heap_PushId(gSeg3HeapId);
-            unkC = new GroupDef[count];
+            groups = new GroupDef[count];
             Heap_PopId();
         }
-        if (unkC == NULL) {
-            unkC = new GroupDef[count];
+        if (groups == NULL) {
+            groups = new GroupDef[count];
         }
     }
 }
 
 void ObjectBehavior::allocMotionStates(u32 count) {
-    count2C = count;
+    motionStateCount = count;
     if (count != 0) {
         if (gSeg3HeapId != 0) {
             Heap_PushId(gSeg3HeapId);
-            unk2C = new u8[count];
+            motionStates = new u8[count];
             Heap_PopId();
         }
-        if (unk2C == NULL) {
-            unk2C = new u8[count];
+        if (motionStates == NULL) {
+            motionStates = new u8[count];
         }
     }
 }
 
 void ObjectBehavior::allocBehaviorStates(u32 count) {
-    count8 = count;
+    behaviorCount = count;
     if (count != 0) {
         if (gSeg3HeapId != 0) {
             Heap_PushId(gSeg3HeapId);
-            unk8 = new BehaviorState[count];
+            behaviors = new BehaviorState[count];
             Heap_PopId();
         }
-        if (unk8 == NULL) {
-            unk8 = new BehaviorState[count];
+        if (behaviors == NULL) {
+            behaviors = new BehaviorState[count];
         }
     }
 }
@@ -286,68 +286,68 @@ void ObjectBehavior::allocTriggerScripts(u32 count) {
 }
 
 void ObjectBehavior::allocVariables(u32 count) {
-    count1C = count;
+    varCount = count;
     if (count != 0) {
         if (gSeg3HeapId != 0) {
             Heap_PushId(gSeg3HeapId);
-            unk20 = new s32[count];
+            varNames = new s32[count];
             Heap_PopId();
         }
-        if (unk20 == NULL) {
-            unk20 = new s32[count];
+        if (varNames == NULL) {
+            varNames = new s32[count];
         }
         if (gSeg3HeapId != 0) {
             Heap_PushId(gSeg3HeapId);
-            unk1C = new s32[count];
+            varValues = new s32[count];
             Heap_PopId();
         }
-        if (unk1C == NULL) {
-            unk1C = new s32[count];
+        if (varValues == NULL) {
+            varValues = new s32[count];
         }
     }
 }
 
 GroupDef* ObjectBehavior::getGroup(s32 i) {
-    return &unkC[i];
+    return &groups[i];
 }
 
 s32 ObjectBehavior::getVariableKey(s32 i) {
-    return unk1C[i];
+    return varValues[i];
 }
 
 s32 ObjectBehavior::getVariableValue(s32 i) {
-    return unk20[i];
+    return varNames[i];
 }
 
 Region* ObjectBehavior::getRegion(s32 i) {
-    return &unk14[i];
+    return &regions[i];
 }
 
 Path* ObjectBehavior::getPath(s32 i) {
-    return &unk10[i];
+    return &paths[i];
 }
 
 s32 ObjectBehavior::getBehaviorToken(s32 i) {
-    if (unk8 != NULL) {
-        return unk8[i].unk8;
+    if (behaviors != NULL) {
+        return behaviors[i].unk8;
     }
     return 0x27;
 }
 
 s32 ObjectBehavior::findVariable(s32 value) {
-    return unk18->contains(value);
+    return varIds->contains(value);
 }
 
 u8 ObjectBehavior::findVariableIndex(s32 value) {
-    return (u8)unk18->indexOf(value); // the cast masks; a u8 return type alone does not
+    return (u8)varIds->indexOf(value); // the cast masks; a u8 return type alone does not
 }
 
 s32 ObjectBehavior::getBehaviorId(s32 i) {
-    return unk8[i].unk0;
+    return behaviors[i].unk0;
 }
 
 BehaviorState* ObjectBehavior::getBehaviorState(s32 i) {
-    return &unk8[i];
+    return &behaviors[i];
 }
 
 CompiledScript* ObjectBehavior::getExpression(s32 i) {
@@ -359,7 +359,7 @@ CompiledScript* ObjectBehavior::findTriggerScript(s32 token) {
     CompiledScript* script = scriptsA;
     u32 i = 0;
     while (i < countA) {
-        s32 t = script->unk0;
+        s32 t = script->event;
         i++;
         if (t == token) {
             return script;
@@ -375,26 +375,26 @@ ObjectBehavior::~ObjectBehavior() {
 ObjectBehavior::ObjectBehavior() {
     scriptsA = NULL;
     scriptsB = NULL;
-    unk8 = NULL;
-    unkC = NULL;
-    unk10 = NULL;
-    unk14 = NULL;
-    unk18 = NULL;
-    unk1C = NULL;
-    unk20 = NULL;
-    count28 = 0;
-    unk28 = NULL;
-    unk2C = NULL;
+    behaviors = NULL;
+    groups = NULL;
+    paths = NULL;
+    regions = NULL;
+    varIds = NULL;
+    varValues = NULL;
+    varNames = NULL;
+    timerCount = 0;
+    timers = NULL;
+    motionStates = NULL;
     countA = 0;
     countB = 0;
-    count8 = 0;
-    count1C = 0;
-    count2C = 0;
-    countC = 0;
-    count10 = 0;
-    count14 = 0;
-    unk50 = 0;
-    unk54 = NULL;
+    behaviorCount = 0;
+    varCount = 0;
+    motionStateCount = 0;
+    groupCount = 0;
+    pathCount = 0;
+    regionCount = 0;
+    effectCount = 0;
+    effectNames = NULL;
 }
 
 CompiledScript* ObjectBehavior::getTriggerScript(s32 i) {
@@ -403,9 +403,9 @@ CompiledScript* ObjectBehavior::getTriggerScript(s32 i) {
 
 void ObjectBehavior::setScripts(CompiledScript* a, BehaviorState* b, u32 countA, u32 count8) {
     scriptsA = a;
-    unk8 = b;
+    behaviors = b;
     this->countA = countA;
-    this->count8 = count8;
+    this->behaviorCount = count8;
 }
 
 void ObjectBehavior::setName(const char* name) {

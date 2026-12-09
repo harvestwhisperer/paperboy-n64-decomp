@@ -19,16 +19,16 @@ void N64ColorNormalVertexArray::read(GolFileParser* parser) {
     parser->expectToken(TOKEN_OPEN_BRACE);
     allocate(count);
     for (u32 i = 0; i < unk0; i++) {
-        unkC[i].unk0 = (s16)parser->readFloat();
-        unkC[i].unk2 = (s16)parser->readFloat();
-        unkC[i].unk4 = (s16)parser->readFloat();
-        unkC[i].unk6 = 0;
-        unkC[i].unk8 = (s16)(parser->readFloat() * 127.0f * 32.0f);
-        unkC[i].unkA = (s16)(parser->readFloat() * 127.0f * 32.0f);
-        unkC[i].unkC = 0xFF;
-        unkC[i].unkD = 0xFF;
-        unkC[i].unkE = 0xFF;
-        unkC[i].unkF = 0xFF;
+        unkC[i].x = (s16)parser->readFloat();
+        unkC[i].y = (s16)parser->readFloat();
+        unkC[i].z = (s16)parser->readFloat();
+        unkC[i].flag = 0;
+        unkC[i].s = (s16)(parser->readFloat() * 127.0f * 32.0f);
+        unkC[i].t = (s16)(parser->readFloat() * 127.0f * 32.0f);
+        unkC[i].r = 0xFF;
+        unkC[i].g = 0xFF;
+        unkC[i].b = 0xFF;
+        unkC[i].a = 0xFF;
         unk18[i].x = parser->readFloat();
         unk18[i].y = parser->readFloat();
         unk18[i].z = parser->readFloat();

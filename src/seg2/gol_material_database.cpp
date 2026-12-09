@@ -73,33 +73,33 @@ void GolMaterialDatabase::load(GolRenderDevice* dev, const char* path, s32 binar
         material = getMaterial(i);
         addName((char*)name.data, material);
         file->expectToken(5);
-        exp.color1.c[0] = 0xFF;
-        exp.color1.c[1] = 0xFF;
-        exp.color1.c[2] = 0xFF;
-        exp.color1.c[3] = 0xFF;
-        exp.color2.c[0] = 0xFF;
-        exp.color2.c[1] = 0xFF;
-        exp.color2.c[2] = 0xFF;
-        exp.color2.c[3] = 0xFF;
+        exp.diffuse.c[0] = 0xFF;
+        exp.diffuse.c[1] = 0xFF;
+        exp.diffuse.c[2] = 0xFF;
+        exp.diffuse.c[3] = 0xFF;
+        exp.ambient.c[0] = 0xFF;
+        exp.ambient.c[1] = 0xFF;
+        exp.ambient.c[2] = 0xFF;
+        exp.ambient.c[3] = 0xFF;
         exp.flags = 0x50A694;
         exp.texture = NULL;
-        exp.unk10 = 2;
-        exp.unk11 = 0;
-        exp.unk12 = 1;
-        exp.unk13 = 0;
+        exp.alphaFunc = 2;
+        exp.alphaRef = 0;
+        exp.srcBlend = 1;
+        exp.dstBlend = 0;
         while ((token = file->nextToken()) != 6) {
             switch (token) {
                 case 0x28:
-                    exp.color2.c[0] = file->readInt();
-                    exp.color2.c[1] = file->readInt();
-                    exp.color2.c[2] = file->readInt();
-                    exp.color2.c[3] = file->readInt();
+                    exp.ambient.c[0] = file->readInt();
+                    exp.ambient.c[1] = file->readInt();
+                    exp.ambient.c[2] = file->readInt();
+                    exp.ambient.c[3] = file->readInt();
                     break;
                 case 0x29:
-                    exp.color1.c[0] = file->readInt();
-                    exp.color1.c[1] = file->readInt();
-                    exp.color1.c[2] = file->readInt();
-                    exp.color1.c[3] = file->readInt();
+                    exp.diffuse.c[0] = file->readInt();
+                    exp.diffuse.c[1] = file->readInt();
+                    exp.diffuse.c[2] = file->readInt();
+                    exp.diffuse.c[3] = file->readInt();
                     break;
                 case 0x2A:
                     exp.flags = (exp.flags & ~4) | 2;
@@ -128,36 +128,36 @@ void GolMaterialDatabase::load(GolRenderDevice* dev, const char* path, s32 binar
                     exp.flags = (exp.flags & ~0x80) | 0x40;
                     switch (file->nextToken()) {
                         case 0x30:
-                            exp.unk10 = 0;
+                            exp.alphaFunc = 0;
                             break;
                         case 0x31:
-                            exp.unk10 = 1;
+                            exp.alphaFunc = 1;
                             break;
                         case 0x32:
-                            exp.unk10 = 2;
+                            exp.alphaFunc = 2;
                             break;
                         case 0x33:
-                            exp.unk10 = 3;
+                            exp.alphaFunc = 3;
                             break;
                         case 0x34:
-                            exp.unk10 = 4;
+                            exp.alphaFunc = 4;
                             break;
                         case 0x35:
-                            exp.unk10 = 5;
+                            exp.alphaFunc = 5;
                             break;
                         case 0x36:
-                            exp.unk10 = 6;
+                            exp.alphaFunc = 6;
                             break;
                         case 0x37:
-                            exp.unk10 = 7;
+                            exp.alphaFunc = 7;
                             break;
                     }
-                    if (exp.unk10 != 0 && exp.unk10 != 6) {
-                        exp.unk11 = file->readInt();
+                    if (exp.alphaFunc != 0 && exp.alphaFunc != 6) {
+                        exp.alphaRef = file->readInt();
                     }
                     break;
                 case 0x38: {
-                    u8* dst = &exp.unk12;
+                    u8* dst = &exp.srcBlend;
                     u32 j;
 
                     exp.flags = (exp.flags & ~0x1200) | 0x2100;
@@ -200,7 +200,7 @@ void GolMaterialDatabase::load(GolRenderDevice* dev, const char* path, s32 binar
                                 file->parseError(0x13);
                                 break;
                         }
-                        dst = &exp.unk13;
+                        dst = &exp.dstBlend;
                     }
                     break;
                 }
@@ -233,7 +233,7 @@ void GolMaterialDatabase::load(GolRenderDevice* dev, const char* path, s32 binar
                 case 0x4E:
                 case 0x4F:
                 case 0x50:
-                    exp.unk13 = file->readInt();
+                    exp.dstBlend = file->readInt();
                     exp.flags = (exp.flags & ~0x2100) | 0x1200;
                     break;
                 default:
@@ -241,7 +241,7 @@ void GolMaterialDatabase::load(GolRenderDevice* dev, const char* path, s32 binar
                     break;
             }
         }
-        *(GolResourceName*)material->unk14 = name;
+        *(GolResourceName*)material->name = name;
         material->importFrom((GolRenderDeviceCaps*)device, &exp);
     }
     file->expectToken(6);

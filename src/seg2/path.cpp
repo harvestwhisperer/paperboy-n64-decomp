@@ -684,7 +684,7 @@ void Path::copy(Path* other) {
     type = other->type;
     unk4 = other->unk4;
     count = other->count;
-    unk10 = other->unk10;
+    global = other->global;
     closed = other->closed;
     relative = other->relative;
     if (points != NULL) {
@@ -708,7 +708,7 @@ void Path::assign(Path* other) {
     type = other->type;
     unk4 = other->unk4;
     count = other->count;
-    unk10 = other->unk10;
+    global = other->global;
     closed = other->closed;
     relative = other->relative;
     if (points != NULL) {
@@ -766,7 +766,7 @@ Path::~Path() {
 Path::Path() {
     type = 0;
     count = 0;
-    unk10 = 0;
+    global = 0;
     closed = 0;
     relative = 0;
     unk1C = 0;

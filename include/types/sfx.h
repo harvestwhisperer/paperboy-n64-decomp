@@ -105,7 +105,7 @@ class SfxSound {
     /* 0x08 */ char name[8];
     /* 0x10 */ s32 effect;              // set << 16 | effect index (findEffect)
     /* 0x14 */ f32 volume;
-    /* 0x18 */ s32 flag;
+    /* 0x18 */ s32 atPlayer;
     /* 0x1C */ s32 variantCount;
 
     SfxSound();

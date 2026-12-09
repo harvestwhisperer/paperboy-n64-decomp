@@ -365,7 +365,7 @@ void GameSession::update() {  // differs: 14 instructions longer; the switch is 
                     } else {
                         sub->unk100 = done;
                         sub->setNextState(4);
-                        sub->unkF0 = 0x24;
+                        sub->currentSong = 0x24;
                         gMusicPlayer->play(0x24, 0);
                     }
                 }
@@ -412,8 +412,8 @@ void GameSession::update() {  // differs: 14 instructions longer; the switch is 
             gCheatCodes->showCodes();
             break;
         case 0x29:
-            sub->unkF0 = (sub->unkF0 + 1) % 9;
-            gMusicPlayer->play(sub->unkF0, 1);
+            sub->currentSong = (sub->currentSong + 1) % 9;
+            gMusicPlayer->play(sub->currentSong, 1);
             break;
         case 0x41:
             gPakSaveMenu->checkPakForSave();
@@ -468,11 +468,11 @@ void GameSession::update() {  // differs: 14 instructions longer; the switch is 
                     s->setNextState(6);
                     s->unk5B0 = 1;
                     strcpy(s->unk1B0, "TITLES");
-                } else if (s->unkE4 == 0) {
+                } else if (s->levelIndex == 0) {
                     s->unk178 = 5;
                 } else {
                     s32 met = FALSE;
-                    if (s->unkE4 == 0x1B) {
+                    if (s->levelIndex == 0x1B) {
                         met = gLevelTable->isGoalMet() != 0;
                     }
                     if (!met) {
@@ -531,11 +531,11 @@ void GameSession::startLevel() {  // differs: unverified
 
     sub->unk100 = 1;
     gRoundClock->setPaused(1);
-    LevelInfo* level = gLevelTable->levels[sub->unkE4];
+    LevelInfo* level = gLevelTable->levels[sub->levelIndex];
     Name8_ToBaseName(levelName, level->name);
     Name8_ToString(name, levelName);
     strcpy(sub->unk17C, name);
-    if (sub->unk5B4 == 0 && level->unk24 == 7) {
+    if (sub->unk5B4 == 0 && level->kind == 7) {
         sub->setNextState(6);
         sub->unk5B0 = 5;
         strcpy(cinema, sub->unk17C);
@@ -543,10 +543,10 @@ void GameSession::startLevel() {  // differs: unverified
     } else {
         sub->setNextState(5);
         gRandIndex = (gRandIndex + 1) & 0x3FF;
-        sub->unkF0 = (u16)(gRandTable[gRandIndex] % 11) + 0x26;
-        gMusicPlayer->play(sub->unkF0, 0);
+        sub->currentSong = (u16)(gRandTable[gRandIndex] % 11) + 0x26;
+        gMusicPlayer->play(sub->currentSong, 0);
     }
-    if (sub->unkE4 == 0) {
+    if (sub->levelIndex == 0) {
         gRouteMap->loadHouses();
     }
 }

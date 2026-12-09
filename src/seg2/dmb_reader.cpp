@@ -53,10 +53,10 @@ void Dmb_Read(const char* name) {
                     while ((token = parser.nextToken()) != 6) {
                         switch (token) {
                             case 0x2D:
-                                entry->unkC = parser.readInt();
+                                entry->hold = parser.readInt();
                                 break;
                             case 0x2E:
-                                entry->unk10[nValues] = parser.readFloat();
+                                entry->stick[nValues] = parser.readFloat();
                                 nValues++;
                                 break;
                             case 0x2F: {

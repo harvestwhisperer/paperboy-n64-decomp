@@ -136,9 +136,9 @@ void GolModelEntity::updateBounds(s32 index) {
         setHalfExtent(0.0f);
         return;
     }
-    Vec3f ofs = a->unk24;
+    Vec3f ofs = a->boundCenter;
     Vec3f worldOfs;
-    volatile f32 rad = a->unk30;  // volatile: gives the ROM's stack spill
+    volatile f32 rad = a->boundRadius;  // volatile: gives the ROM's stack spill
     Vec3f* p = &ofs;
     f32 s = scale;
     p->x *= s;
@@ -154,7 +154,7 @@ void GolModelEntity::computeBounds() {
 }
 
 void GolModelEntity::getLodMatrix(Mat4f* out, s32 index) {
-    f32 extent = anim[index]->unk40;
+    f32 extent = anim[index]->scale;
     getScaledMatrix(out, scale * extent);
 }
 
@@ -284,7 +284,7 @@ GolModelEntity::GolModelEntity() {
 }
 
 void GolModelEntity::getMatrix34Scaled(f32* out) {
-    f32 s = scale * anim[0]->unk40;
+    f32 s = scale * anim[0]->scale;
     out[0] = rotation.m[0][0];
     out[3] = rotation.m[1][0];
     out[6] = rotation.m[2][0];
@@ -371,7 +371,7 @@ void GolModelEntity::setScale(f32 s) {
 }
 
 f32 GolModelEntity::getModelScale(s32 index) {
-    f32 extent = anim[index]->unk40;
+    f32 extent = anim[index]->scale;
     return scale * extent;
 }
 

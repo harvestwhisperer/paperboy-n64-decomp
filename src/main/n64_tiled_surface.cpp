@@ -126,7 +126,7 @@ void N64TiledSurface_DrawRegion(void* src, N64RenderContext* ctx, N64DisplayList
             gDPSetCombineMode(gfx++, G_CC_MODULATERGB_PRIM, G_CC_MODULATERGB_PRIM);
         }
         state &= ~0x30;
-        gDPSetPrimColor(gfx++, 0, 0, ts->unk46.r, ts->unk46.g, ts->unk46.b, ts->unk46.a);
+        gDPSetPrimColor(gfx++, 0, 0, ts->color.r, ts->color.g, ts->color.b, ts->color.a);
     }
     if (first->flags & 0x20) {
         gDPSetAlphaCompare(gfx++, G_AC_THRESHOLD);

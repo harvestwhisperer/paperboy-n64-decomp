@@ -58,7 +58,7 @@ static inline void stripIndices(Trail* o) {
 
     o->unkB4 += o->width * 2;
     if (o->width - 1 != 0) {
-        p = &t->unk1;
+        p = &t->a;
         do {
             t += 2;
             a = o->unkA0 + i;
@@ -75,14 +75,14 @@ static inline void stripIndices(Trail* o) {
         } while (i < o->width - 1);
     }
     a = o->unkA0 + i;
-    t[0].unk3 = a;
+    t[0].c = a;
     b = o->unk9C + i;
-    t[0].unk1 = b;
-    t[0].unk2 = o->unk9C;
+    t[0].a = b;
+    t[0].b = o->unk9C;
     t++;
-    t->unk3 = a;
-    t->unk2 = o->unkA0;
-    t->unk1 = o->unk9C;
+    t->c = a;
+    t->b = o->unkA0;
+    t->a = o->unk9C;
 }
 
 // A straight segment to `p` (addLine's body).
@@ -133,7 +133,7 @@ void Trail::build(TrailParams* params) {  // differs: the batch size and the cou
     model->create(params->device, 1, vertexCount, indexCount, batch * 2 + 4, 1);
     entity.setModel(model, 1e37f);
     model->materialTable.setMaterial(0, params->material);
-    model->unk40 = 0.03125f;
+    model->scale = 0.03125f;
     entity.halfExtent = -1.0f;
     entity.scale = 1.0f;
 }
@@ -166,8 +166,8 @@ void Trail::start(Vec3f* pos, Vec3f* dir) {  // differs: the command list's stor
     indices = idx->unk8;
     command = c + 1;
     flags &= ~1;
-    m->unk20[c] = 0x40000000;
-    m->unk44 = 1;
+    m->commands[c] = 0x40000000;
+    m->dirtyFlags = 1;
     origin.x = pos->x;
     origin.y = pos->y;
     last.x = 0;
@@ -249,23 +249,23 @@ void Trail::writeBatch() {  // differs: the command words are built with fewer l
         if (unkA8 >= 0x20 && first >= width) {
             c = command++;
             m = model;
-            m->unk20[c] = 0;
-            m->unk20[c] |= ((count + width - 1) & 0x3F) << 16;
-            m->unk20[c] |= (first - width) & 0xFFFF;
+            m->commands[c] = 0;
+            m->commands[c] |= ((count + width - 1) & 0x3F) << 16;
+            m->commands[c] |= (first - width) & 0xFFFF;
         } else {
             c = command++;
             m = model;
-            m->unk20[c] = 0;
-            m->unk20[c] |= ((count - 1) & 0x3F) << 16;
-            m->unk20[c] |= first & 0xFFFF;
+            m->commands[c] = 0;
+            m->commands[c] |= ((count - 1) & 0x3F) << 16;
+            m->commands[c] |= first & 0xFFFF;
         }
-        m->unk44 = 1;
+        m->dirtyFlags = 1;
         c = command++;
         m = model;
-        m->unk20[c] = 0x10000000;
-        m->unk20[c] |= (n & 0xFFF) << 16;
-        m->unk20[c] |= unkB0 & 0xFFFF;
-        m->unk44 = 1;
+        m->commands[c] = 0x10000000;
+        m->commands[c] |= (n & 0xFFF) << 16;
+        m->commands[c] |= unkB0 & 0xFFFF;
+        m->dirtyFlags = 1;
         unkAC = written;
         unkB0 = unkB4;
     }
@@ -395,8 +395,8 @@ void Trail::end() {
         N64Model* m;
         writeBatch();
         m = model;
-        m->unk20[command] = 0x60000000;
-        m->unk44 = 1;
+        m->commands[command] = 0x60000000;
+        m->dirtyFlags = 1;
         flags |= 1;
     }
     model->markDirty(0);

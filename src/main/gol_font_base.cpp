@@ -16,7 +16,7 @@ void GolFontBase::build(const char* arg1, GolRenderDevice* arg2) {
     GolSurfaceFormat fmt;
 
     GolImgFile* ctx;
-    if (this->unk28 & 0x10) {
+    if (this->flags & 0x10) {
         ctx = &gTgaReader;
     } else {
         ctx = &gBmpReader;
@@ -24,14 +24,14 @@ void GolFontBase::build(const char* arg1, GolRenderDevice* arg2) {
 
     ctx->open(arg1);
 
-    this->unk18 = ctx->unk44;
+    this->height = ctx->height;
 
-    gFontTexture.flags = this->unk28;
+    gFontTexture.flags = this->flags;
     gFontTexturePtr = &gFontTexture;
 
-    if (this->unk28 & 0x20) {
-        gFontTexture.unk30 = this->unk34;
-        gFontTexture.unk30.a = 0;
+    if (this->flags & 0x20) {
+        gFontTexture.colorKey = this->colorKey;
+        gFontTexture.colorKey.a = 0;
         gFontTexture.flags |= 0x800;
     }
 
@@ -47,7 +47,7 @@ void GolFontBase::build(const char* arg1, GolRenderDevice* arg2) {
     this->createStrips(arg2, &fmt);
 
     blitGlyphs();
-    qsort(this->unk24, this->unk20, 0xC, Font_CompareGlyphs);
+    qsort(this->glyphs, this->glyphCount, 0xC, Font_CompareGlyphs);
 
     gFontTexturePtr->flags = 0;
     gFontTexturePtr->destroy();
@@ -61,28 +61,28 @@ void GolFontBase::measureGlyphs(const char* arg1) {
     s32 pitch;
     u32 i = 1;
 
-    s32* glyphBuf = new s32[this->unk18];
+    s32* glyphBuf = new s32[this->height];
     if (glyphBuf == NULL) {
         __assert(D_80001530, NULL, 0, NULL);
     }
     gFontTexturePtr->lock(&addr, &pitch, 1);
     readReferenceColumn(glyphBuf, addr, pitch);
     s32 r = countSeparatorColumns(glyphBuf, addr, pitch, 0);
-    this->unk14 = r;
-    this->unk24[0].unk2 = 0;
-    this->unk24[0].unkA = this->unk14;
+    this->spaceWidth = r;
+    this->glyphs[0].x = 0;
+    this->glyphs[0].width = this->spaceWidth;
     s32 x = r + 1;
-    for (; i < this->unk20; i++) {
+    for (; i < this->glyphCount; i++) {
         if (i != 1) {
             x += countSeparatorColumns(glyphBuf, addr, pitch, x);
         }
-        this->unk24[i].unk2 = x;
-        this->unk24[i].unkA = countGlyphColumns(glyphBuf, addr, pitch, x);
-        if (this->unk24[i].unkA == 0) {
-            sprintf(buf, "Incomplete font image: %s\nmissing character %x\n", arg1, this->unk24[i].unk0);
+        this->glyphs[i].x = x;
+        this->glyphs[i].width = countGlyphColumns(glyphBuf, addr, pitch, x);
+        if (this->glyphs[i].width == 0) {
+            sprintf(buf, "Incomplete font image: %s\nmissing character %x\n", arg1, this->glyphs[i].charCode);
             __assert(D_80001530, NULL, 0, NULL);
         }
-        x += this->unk24[i].unkA;
+        x += this->glyphs[i].width;
     }
     gFontTexturePtr->unlock();
     delete[] glyphBuf;
@@ -99,14 +99,14 @@ s32 GolFontBase::isSeparatorColumn(s32* ref, u8* addr, s32 pitch, s32 lowNibble)
 
     if (bpp == 4) {
         if (lowNibble) {
-            for (y = 0; y < this->unk18; y++) {
+            for (y = 0; y < this->height; y++) {
                 if ((*addr & 0xF) != ref[y]) {
                     return 0;
                 }
                 addr += pitch;
             }
         } else {
-            for (y = 0; y < this->unk18; y++) {
+            for (y = 0; y < this->height; y++) {
                 if ((*addr >> 4) != ref[y]) {
                     return 0;
                 }
@@ -117,7 +117,7 @@ s32 GolFontBase::isSeparatorColumn(s32* ref, u8* addr, s32 pitch, s32 lowNibble)
     }
 
     u32 bytes = bpp >> 3;
-    for (y = 0; y < this->unk18; y++) {
+    for (y = 0; y < this->height; y++) {
         u32 shift = 0;
         for (u32 b = 0; b < bytes; b++) {
             if (addr[b] != (((u32)ref[y] >> shift) & 0xFF)) {
@@ -154,7 +154,7 @@ void GolFontBase::packStrips(GolRenderDevice* device, GolSurfaceFormat* format) 
     } else {
         this->unk04 = this->unk08;
     }
-    if (this->unk08 < (u32)this->unk18) {
+    if (this->unk08 < (u32)this->height) {
         __assert("", NULL, 0, NULL);
     }
 
@@ -162,29 +162,29 @@ void GolFontBase::packStrips(GolRenderDevice* device, GolSurfaceFormat* format) 
     x = 0;
     lastCount = 0;
     this->unk00 = 0;
-    for (i = 0; i < this->unk20; i++) {
-        if (this->unk04 < this->unk24[i].unkA) {
+    for (i = 0; i < this->glyphCount; i++) {
+        if (this->unk04 < this->glyphs[i].width) {
             __assert("", NULL, 0, NULL);
         }
-        if (this->unk04 < (u32)(x + this->unk24[i].unkA)) {
-            y += this->unk18;
+        if (this->unk04 < (u32)(x + this->glyphs[i].width)) {
+            y += this->height;
             x = 0;
-            if (this->unk08 < (u32)(y + this->unk18)) {
+            if (this->unk08 < (u32)(y + this->height)) {
                 lastCount = 0;
                 y = 0;
                 this->unk00++;
             }
         }
         lastCount++;
-        this->unk24[i].unk6 = x;
-        this->unk24[i].unk8 = y;
-        this->unk24[i].unk4 = this->unk00;
-        x += this->unk24[i].unkA;
+        this->glyphs[i].unk6 = x;
+        this->glyphs[i].unk8 = y;
+        this->glyphs[i].unk4 = this->unk00;
+        x += this->glyphs[i].width;
     }
 
     s32 bits = 0;
     s32 round = 0;
-    this->unk10 = this->unk18;
+    this->unk10 = this->height;
     this->unk00++;
     while (this->unk10 >= 2) {
         round |= this->unk10 & 1;
@@ -201,22 +201,22 @@ void GolFontBase::packStrips(GolRenderDevice* device, GolSurfaceFormat* format) 
     while (1) {
         y = 0;
         x = 0;
-        for (i = this->unk20 - lastCount; i < this->unk20; i++) {
-            u32 w = this->unk24[i].unkA;
+        for (i = this->glyphCount - lastCount; i < this->glyphCount; i++) {
+            u32 w = this->glyphs[i].width;
             if (this->unk0C < w) {
                 break;
             }
             if (this->unk0C < (u32)(x + w)) {
-                y += this->unk18;
+                y += this->height;
                 x = 0;
-                if (this->unk10 < (u32)(y + this->unk18)) {
+                if (this->unk10 < (u32)(y + this->height)) {
                     break;
                 }
             }
-            this->unk24[i].unk6 = x;
+            this->glyphs[i].unk6 = x;
             placed++;
-            this->unk24[i].unk8 = y;
-            x += this->unk24[i].unkA;
+            this->glyphs[i].unk8 = y;
+            x += this->glyphs[i].width;
         }
         if (placed >= lastCount) {
             break;
@@ -244,20 +244,20 @@ void GolFontBase::blitGlyphs() {
 
     GolSurface* src = this->getStrip(ch);
     rect.unk4 = 0;
-    rect.unkC = this->unk18;
+    rect.unkC = this->height;
     gFontTexturePtr->lock(&addr, &pitch, 1);
     src->lock(&addr, &pitch, 2);
 
-    for (u32 i = 0; i < this->unk20; i++) {
-        if (this->unk24[i].unk4 != ch) {
+    for (u32 i = 0; i < this->glyphCount; i++) {
+        if (this->glyphs[i].unk4 != ch) {
             src->unlock();
-            ch = this->unk24[i].unk4;
+            ch = this->glyphs[i].unk4;
             src = this->getStrip(ch);
             src->lock(&addr, &pitch, 2);
         }
-        rect.unk0 = this->unk24[i].unk2;
-        rect.unk8 = rect.unk0 + this->unk24[i].unkA;
-        src->blit(this->unk24[i].unk6, this->unk24[i].unk8, &gFontTexture, &rect);
+        rect.unk0 = this->glyphs[i].x;
+        rect.unk8 = rect.unk0 + this->glyphs[i].width;
+        src->blit(this->glyphs[i].unk6, this->glyphs[i].unk8, &gFontTexture, &rect);
     }
     src->unlock();
     gFontTexturePtr->unlock();
@@ -266,14 +266,14 @@ void GolFontBase::blitGlyphs() {
 // The glyph index of character ch (0 when the font has none): binary search of the sorted table.
 static inline s32 findGlyph(GolFontBase* font, u16 ch) {
     s32 lo = 0;
-    s32 hi = font->unk20 - 1;
+    s32 hi = font->glyphCount - 1;
     s32 mid;
 
-    for (mid = font->unk20 >> 1; lo <= hi; mid = (lo + hi) >> 1) {
-        if (font->unk24[mid].unk0 == ch) {
+    for (mid = font->glyphCount >> 1; lo <= hi; mid = (lo + hi) >> 1) {
+        if (font->glyphs[mid].charCode == ch) {
             break;
         }
-        if (ch < font->unk24[mid].unk0) {
+        if (ch < font->glyphs[mid].charCode) {
             hi = mid - 1;
         } else {
             lo = mid + 1;
@@ -288,9 +288,9 @@ static inline s32 findGlyph(GolFontBase* font, u16 ch) {
 // The advance of character ch: the space width or its glyph's width.
 static inline s32 glyphWidth(GolFontBase* font, u16 ch) {
     if (ch == ' ') {
-        return font->unk14;
+        return font->spaceWidth;
     }
-    return font->unk24[::findGlyph(font, ch)].unkA;
+    return font->glyphs[::findGlyph(font, ch)].width;
 }
 
 #ifdef NON_MATCHING
@@ -319,7 +319,7 @@ void GolFontBase::measureWrapped(GolString* str, s32 maxWidth, s32 lineGap, f32 
         fl -= 1.0f;
     }
     u32 limit = (s32)fl;
-    f32 lh = sy * (f32)(lineGap + this->unk18);
+    f32 lh = sy * (f32)(lineGap + this->height);
     f32 c = (s32)lh;
     if (c < lh) {
         c += 1.0f;
@@ -343,7 +343,7 @@ void GolFontBase::measureWrapped(GolString* str, s32 maxWidth, s32 lineGap, f32 
                 wordStart = pos;
                 wordW = 0;
             }
-            s32 d = glyphWidth(this, ch) + this->unk1C;
+            s32 d = glyphWidth(this, ch) + this->spacing;
             pos++;
             wordW += d;
             lineW += d;
@@ -355,11 +355,11 @@ void GolFontBase::measureWrapped(GolString* str, s32 maxWidth, s32 lineGap, f32 
             } else {
                 while (limit < lineW && (u32)(wordStart + 1) < (u32)pos) {
                     pos--;
-                    lineW -= glyphWidth(this, *str->charAt(pos)) + this->unk1C;
+                    lineW -= glyphWidth(this, *str->charAt(pos)) + this->spacing;
                 }
             }
         }
-        u32 w = lineW - this->unk1C;
+        u32 w = lineW - this->spacing;
         if (*outWidth < w) {
             *outWidth = w;
         }
@@ -375,8 +375,8 @@ void GolFontBase::measureWrapped(GolString* str, s32 maxWidth, s32 lineGap, f32 
             *outHeight += lineGap;
         }
     }
-    if (this->unk1C < 0) {
-        *outWidth -= this->unk1C;
+    if (this->spacing < 0) {
+        *outWidth -= this->spacing;
     }
     f32 fw = sx * (f32)*outWidth;
     f32 cw = (s32)fw;
@@ -407,7 +407,7 @@ void GolFontBase::drawWrapped(GolString* str, GolRenderDevice* device, s32 x, s3
         fl -= 1.0f;
     }
     u32 limit = (s32)fl;
-    f32 lh = sy * (f32)(lineGap + this->unk18);
+    f32 lh = sy * (f32)(lineGap + this->height);
     f32 c = (s32)lh;
     if (c < lh) {
         c += 1.0f;
@@ -431,7 +431,7 @@ void GolFontBase::drawWrapped(GolString* str, GolRenderDevice* device, s32 x, s3
                 wordStart = pos;
                 wordW = 0;
             }
-            s32 d = glyphWidth(this, ch) + this->unk1C;
+            s32 d = glyphWidth(this, ch) + this->spacing;
             pos++;
             wordW += d;
             lineW += d;
@@ -443,7 +443,7 @@ void GolFontBase::drawWrapped(GolString* str, GolRenderDevice* device, s32 x, s3
             } else {
                 while (limit < lineW && (u32)(wordStart + 1) < (u32)pos) {
                     pos--;
-                    lineW -= glyphWidth(this, *str->charAt(pos)) + this->unk1C;
+                    lineW -= glyphWidth(this, *str->charAt(pos)) + this->spacing;
                 }
             }
         }
@@ -514,12 +514,12 @@ void GolFontBase::drawInBox(GolString* str, GolRenderDevice* device, s32 x, s32 
         } else {
             s32 sum = 0;
             for (u32 i = 0; i < len; i++) {
-                sum += glyphWidth(this, *str->charAt(i)) + this->unk1C;
+                sum += glyphWidth(this, *str->charAt(i)) + this->spacing;
             }
-            sum -= this->unk1C;
+            sum -= this->spacing;
             w = sum >= 0 ? sum : 0;
         }
-        ::drawString(this, str, device, x, y, width / (f32)w, height / (f32)this->unk18, clip, arg8);
+        ::drawString(this, str, device, x, y, width / (f32)w, height / (f32)this->height, clip, arg8);
     }
 }
 #else
@@ -626,11 +626,11 @@ s32 GolFontBase::drawGlyphs(u32 count, GolRenderDevice* device, s32 x, s32 y, f3
     if (box.unk8 < x || box.unkC < y) {
         return x;
     }
-    s32 bottom = y + (s32)(sy * (f32)this->unk18);
+    s32 bottom = y + (s32)(sy * (f32)this->height);
     if (bottom < box.unk4) {
         return x;
     }
-    f32 gap = sx * (f32)this->unk1C;
+    f32 gap = sx * (f32)this->spacing;
     f32 invSx = 1.0f / sx;
     f32 invSy = 1.0f / sy;
     this->beginDraw(device, count);
@@ -639,21 +639,21 @@ s32 GolFontBase::drawGlyphs(u32 count, GolRenderDevice* device, s32 x, s32 y, f3
         cx = x;
         f32 fx = cx;
         for (u32 k = 0; k < count && cx < box.unk8; k++) {
-            GolFontBase_Glyph* g = &this->unk24[gGlyphIndexBuf[k]];
+            GolFontBase_Glyph* g = &this->glyphs[gGlyphIndexBuf[k]];
             dst.unk0 = cx;
-            f32 w = sx * (f32)g->unkA;
+            f32 w = sx * (f32)g->width;
             dst.unk8 = cx + (s32)w;
             fx += w + gap;
             cx = (s32)fx;
-            if (this->unk24[gGlyphIndexBuf[k]].unk4 != surf || dst.unk8 < box.unk0) {
+            if (this->glyphs[gGlyphIndexBuf[k]].unk4 != surf || dst.unk8 < box.unk0) {
                 continue;
             }
             dst.unk4 = y;
             dst.unkC = bottom;
             src.unk0 = g->unk6;
             src.unk4 = g->unk8;
-            src.unk8 = g->unk6 + g->unkA;
-            src.unkC = g->unk8 + this->unk18;
+            src.unk8 = g->unk6 + g->width;
+            src.unkC = g->unk8 + this->height;
             clipGlyph(&box, &src, &dst, invSx, invSy);
             if (!started) {
                 started = 1;

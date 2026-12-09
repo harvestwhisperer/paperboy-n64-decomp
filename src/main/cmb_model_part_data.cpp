@@ -12,7 +12,7 @@ void CmbModelPartData::read(GolFileParser* parser) {
         }
         switch (token) {
             case 0x2B:
-                field20 = parser->readInt();
+                trackBase = parser->readInt();
                 break;
             case 0x2D: {
                 s32 t = parser->nextToken();
@@ -20,7 +20,7 @@ void CmbModelPartData::read(GolFileParser* parser) {
                     parser->parseError(TOKEN_INT);
                 }
                 s32 v = parser->intValue;
-                field24 = v;
+                frames = v;
                 break;
             }
             case 0x2E: {
@@ -29,7 +29,7 @@ void CmbModelPartData::read(GolFileParser* parser) {
                     parser->parseError(TOKEN_INT);
                 }
                 s32 v = parser->intValue;
-                field26 = v;
+                loopFrames = v;
                 break;
             }
             case 0x2F:
@@ -71,7 +71,7 @@ void CmbModelPartData::getPos(f32* dst) {
 }
 
 f32 CmbModelPartData::wrapValue(f32 value) {
-    f32 limit = field26;
+    f32 limit = loopFrames;
     if (value >= limit) {
         s32 n = (s32)(value / limit);
         value -= limit * n;
@@ -80,9 +80,9 @@ f32 CmbModelPartData::wrapValue(f32 value) {
 }
 
 CmbModelPartData::CmbModelPartData() {
-    field24 = 0;
-    field26 = 0;
-    field20 = 0;
+    frames = 0;
+    loopFrames = 0;
+    trackBase = 0;
     speed = 0.0f;
     vel.x = 0.0f;
     vel.y = 0.0f;

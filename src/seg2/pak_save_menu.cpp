@@ -614,7 +614,7 @@ void PakSaveMenu::buildSaveImage() {
     PakSaveMenu_SaveBonus* bonus = image.bonuses;
     for (i = 0; i < 0x1C; i++) {
         LevelInfo* level = gLevelTable->levels[i];
-        if (level->unk24 == 0) {
+        if (level->kind == 0) {
             LevelRecord* rec = &gGameSubContext->unk98[i];
             route->unk20 = rec->slots.unk0;
             for (u32 j = 0; j < 32; j++) {
@@ -624,9 +624,9 @@ void PakSaveMenu::buildSaveImage() {
             route++;
         } else {
             bonus->unk4 = sub->unk98[i].slots.unk0;
-            bonus->unk0 = level->unk30;
-            bonus->unk1 = level->unk34;
-            bonus->unk2 = level->unk38;
+            bonus->unk0 = level->grade1;
+            bonus->unk1 = level->grade2;
+            bonus->unk2 = level->grade3;
             bonus++;
         }
     }
@@ -747,7 +747,7 @@ void PakSaveMenu::applySaveImage() {
     PakSaveMenu_SaveBonus* bonus = image.bonuses;
     for (i = 0; i < 0x1C; i++) {
         LevelInfo* level = gLevelTable->levels[i];
-        if (level->unk24 == 0) {
+        if (level->kind == 0) {
             LevelRecord* rec = &gGameSubContext->unk98[i];
             if (route->unk20 != 0) {
                 rec->slots.unk0 = 1;
@@ -761,9 +761,9 @@ void PakSaveMenu::applySaveImage() {
             if (bonus->unk4 != 0) {
                 sub->unk98[i].slots.unk0 = 1;
             }
-            level->unk30 = bonus->unk0;
-            level->unk34 = bonus->unk1;
-            level->unk38 = bonus->unk2;
+            level->grade1 = bonus->unk0;
+            level->grade2 = bonus->unk1;
+            level->grade3 = bonus->unk2;
             bonus++;
         }
         gRoute->dirty = 1;

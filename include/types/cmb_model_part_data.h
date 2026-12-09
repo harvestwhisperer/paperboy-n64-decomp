@@ -11,9 +11,9 @@ class CmbModelPartData {
     /* 0x00 */ f32 speed;
     /* 0x04 */ Vec3f vel;     // the entity's velocity while the animation plays
     /* 0x10 */ Sphere bounds; // the bounding sphere
-    /* 0x20 */ s32 field20;
-    /* 0x24 */ u16 field24;
-    /* 0x26 */ u16 field26;
+    /* 0x20 */ s32 trackBase;
+    /* 0x24 */ u16 frames;
+    /* 0x26 */ u16 loopFrames;
     /* 0x28 */ f32 pos[3];
 
     CmbModelPartData();

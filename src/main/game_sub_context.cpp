@@ -35,10 +35,10 @@ GameSubContext::GameSubContext() {
     unkD8 = 0;
     unkDC = 0;
     unkE0 = 0;
-    unkE4 = 1;
+    levelIndex = 1;
     unkE8 = 1;
     unkEC = 1;
-    unkF0 = 0;
+    currentSong = 0;
     unkF4 = 0;
     unkF8 = 0;
     unk100 = 0;
@@ -147,7 +147,7 @@ u32 GameSubContext::getScoreTotal(s32 arg1) {
         LevelInfo* entry = tbl->levels[i];
         s32 a = unk98[i].getSubscriberCount();
         if (a == 0 && unk24[(u8)i] != 0) {
-            a = entry->unk20;
+            a = entry->startSubscribers;
         }
         if (i == 0)
             a = 0;
@@ -211,7 +211,7 @@ void GameSubContext::updateUnlockedLevels() {
         LevelInfo* entry = tbl->levels[i];
         s32 count = 0;
         s32 newState = 1;
-        switch (entry->unk24) {
+        switch (entry->kind) {
             default: {
                 s32 vv = unk98[i].unk140;
                 if (vv != 1) {
@@ -257,15 +257,15 @@ void GameSubContext::updateUnlockedLevels() {
             case 0:
             case 7:
                 if (i == 1 && unk98[1].getSubscriberCount() == 0) {
-                    count = entry->unk20;
+                    count = entry->startSubscribers;
                 } else if (i == 3 && unk98[3].getSubscriberCount() == 0) {
-                    count = entry->unk20;
+                    count = entry->startSubscribers;
                 } else {
                     count = unk98[i].countSubscribers();
                 }
                 if (count == 0) {
                     if (!(unk94 < entry->func_800CDE24() && !s5)) {
-                        count = entry->unk20;
+                        count = entry->startSubscribers;
                     } else {
                         newState = 0;
                     }
@@ -293,7 +293,7 @@ void GameSubContext::resetUnlockedLevels() {
 }
 
 void GameSubContext::finishLevel() {
-    if (unkE4 == 0x1B && gLevelTable->isGoalMet() != 0 && unk5B4 == 0) {
+    if (levelIndex == 0x1B && gLevelTable->isGoalMet() != 0 && unk5B4 == 0) {
         unk4 = 6;
         unk5B0 = 1;
         const char* name = "GAMEEND";
@@ -344,12 +344,12 @@ void GameSubContext::func_80008CC4() {
 
 void GameSubContext::setLevelFlag(s8 bit) {
     if (unk168 == 0 || unk164 == 0) {
-        unk98[unkE4].unk13C |= (1 << bit);
+        unk98[levelIndex].unk13C |= (1 << bit);
     }
 }
 
 s32 GameSubContext::testLevelFlag(s8 bit) {
-    return unk98[unkE4].unk13C & (1 << bit);
+    return unk98[levelIndex].unk13C & (1 << bit);
 }
 
 s32 GameSubContext::testLevelFlagAt(s8 bit, s8 idx) {

@@ -322,9 +322,9 @@ void drawMarkers(RouteMap* map, s32 running) {  // differs: frame layout; 15 ins
     gTextRenderer->unkC = 1;
     GameSubContext* sub = gGameSubContext;
     text->scale = 0.6f;
-    s32 kind = gLevelTable->levels[sub->unkE4]->unk24;
+    s32 kind = gLevelTable->levels[sub->levelIndex]->kind;
     Route* route = gRoute;
-    if (kind == 2 || kind == 4 || sub->unkE4 == 0x18) {
+    if (kind == 2 || kind == 4 || sub->levelIndex == 0x18) {
         onRoute = FALSE;
     }
     for (s32 k = 0; k < 4; k++) {
@@ -524,7 +524,7 @@ void drawMiniMap(RouteMap* map) {  // differs: frame layout; 15 instructions sho
     v[2].z = 0.0f;
     f32 angle = heading(dir.x, dir.y);
     s32 turned = FALSE;
-    if (sub->unkE4 == 0x15 || sub->unkE4 == 0x16) {
+    if (sub->levelIndex == 0x15 || sub->levelIndex == 0x16) {
         turned = TRUE;
     }
     if (turned) {
@@ -543,8 +543,8 @@ void drawMiniMap(RouteMap* map) {  // differs: frame layout; 15 instructions sho
     v[2].y += screen.y;
     v[2].x += screen.x;
     device->drawScreenTriangle(&v[0], &v[1], &v[2], NULL);
-    s32 kind = gLevelTable->levels[sub->unkE4]->unk24;
-    if (kind == 2 || kind == 0 || kind == 4 || sub->unkE4 == 0x18) {
+    s32 kind = gLevelTable->levels[sub->levelIndex]->kind;
+    if (kind == 2 || kind == 0 || kind == 4 || sub->levelIndex == 0x18) {
         drawMarkers(map, gRoundClock->running);
     }
 }
@@ -630,7 +630,7 @@ void drawHouses(RouteMap* map) {  // differs: frame layout and scheduling, 3 ins
     eye2 = *(Vec3f*)sub->pad198;
     LevelTable* table = gLevelTable;
     s32 n = map->count;
-    if (table->levels[sub->unkE4]->unk24 != 0) {
+    if (table->levels[sub->levelIndex]->kind != 0) {
         n = 0;
     }
     gUiManager->getHouseCount(sub->unk17C);
@@ -680,7 +680,7 @@ void drawPlayerIcon(RouteMap* map, LevelTable* table, N64Camera* camera) {  // d
     Vec3f axis;
     Vec3f eye;
     GameSubContext* sub = gGameSubContext;
-    if (table->levels[sub->unkE4]->unk24 != 7) {
+    if (table->levels[sub->levelIndex]->kind != 7) {
         world.x = map->unk30 + mapOffset(map)[0];
         world.y = map->unk34 + mapOffset(map)[1];
         world.z = map->unk38;
@@ -829,7 +829,7 @@ void RouteMap::loadLevelMap() {  // differs: the name tests are laid out differe
     char level[0x10];
     char dir[0x50];
     char objName[0x20];
-    Name8_ToBaseName(base, gLevelTable->levels[gGameSubContext->unkE4]->name);
+    Name8_ToBaseName(base, gLevelTable->levels[gGameSubContext->levelIndex]->name);
     Name8_ToString(level, base);
     ObjectDesc* desc = gObjectDescDb->add();
     Name8_Copy(name, "igmap");
@@ -837,8 +837,8 @@ void RouteMap::loadLevelMap() {  // differs: the name tests are laid out differe
     Name8_ToBaseName(desc->names[0][0], desc);
     desc->unk60 = 8;
     ObjectRecord* rec = gObjectRecordList->add(desc);
-    desc->unk64 = 9;
-    desc->unk84 = 1;
+    desc->objectClass = 9;
+    desc->passThrough = 1;
     char* upper = strupr(level);
     strcpy(dir, "GAMEDATA\\TRACKS\\");
     strcat(dir, mapTrackName(upper));
@@ -958,10 +958,10 @@ void RouteMap::loadNeighborhoodMap() {  // differs: the path copies are larger (
     char dir[0x50];
     char level[0x10];
     char objName[0x20];
-    LevelInfo* info = gLevelTable->levels[gGameSubContext->unkE4];
+    LevelInfo* info = gLevelTable->levels[gGameSubContext->levelIndex];
     Name8_ToBaseName(base, info->name);
     Name8_ToString(level, base);
-    if (info->unk24 == 0) {
+    if (info->kind == 0) {
         ObjectDesc* desc = gObjectDescDb->add();
         desc->unk60 = 8;
         strcpy(dir, "GAMEDATA\\TRACKS\\");
@@ -971,8 +971,8 @@ void RouteMap::loadNeighborhoodMap() {  // differs: the path copies are larger (
         Name8_Copy(desc->name, name);
         Name8_ToBaseName(desc->names[0][0], desc);
         ObjectRecord* rec = gObjectRecordList->add(desc);
-        desc->unk64 = 9;
-        desc->unk84 = 1;
+        desc->objectClass = 9;
+        desc->passThrough = 1;
         Name8_ToString(objName, name);
         GolStream::setCurrentDir(dir);
         unk8 = gGameObjectManager->makeObject(rec, 0);
@@ -1131,8 +1131,8 @@ static inline void takeMarkers(RouteMap* map) {
 // "HVhers3"'s, else the `.scb`; then the route from the save and the house states.
 void RouteMap::loadHouses() {
     GameSubContext* sub = gGameSubContext;
-    u32 level = sub->unkE4;
-    s32 kind = gLevelTable->levels[level]->unk24;
+    u32 level = sub->levelIndex;
+    s32 kind = gLevelTable->levels[level]->kind;
     if (kind == 2 || kind == 4) {
         readScbHeader(this);
         takeMarkers(this);
@@ -1182,19 +1182,19 @@ INCLUDE_ASM("src/seg2/route_map", updateMarkerKeys);
 // nearest house (kind 0); in the front end and the level map (states 1, 4) the blinks.
 void RouteMap::update(u32 dt) {  // differs: branch layout, 4 instructions longer
     GameSubContext* sub = gGameSubContext;
-    u32 level = sub->unkE4;
+    u32 level = sub->levelIndex;
     LevelInfo* info = gLevelTable->levels[level];
     if (sub->getState() != 5) {
         s32 menu = FALSE;
         if (sub->getState() == 1 || sub->getState() == 4) {
             menu = TRUE;
         }
-        if (menu && info->unk24 == 0) {
+        if (menu && info->kind == 0) {
             updateBlinks(dt);
         }
         return;
     }
-    s32 kind = info->unk24;
+    s32 kind = info->kind;
     if (kind == 2 || kind == 4) {
         updateMarkerKeys(this);
     }

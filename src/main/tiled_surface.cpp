@@ -22,14 +22,14 @@ void TiledSurface::load() {
     file->open(fileName);
     pf = file->pixelFormat;
     device->findFormat(&pf, &format, texFlags & 0x20);
-    totalWidth = file->unk40;
-    totalHeight = file->unk44;
+    totalWidth = file->width;
+    totalHeight = file->height;
     computeGrid();
     if (texFlags & 0x20) {
         if (device->flags & 0x200) {
-            file->unk9C = gZeroColorKey;
+            file->keyReplaceColor = gZeroColorKey;
         } else {
-            file->unk9C = colorKey;
+            file->keyReplaceColor = colorKey;
         }
         file->readToTiledSurface(this, texFlags & 4, (u8*)&colorKey);
     } else {
@@ -384,9 +384,9 @@ void TiledSurface::setupTiles() {
                 fl |= 0x80;
             }
             tile->flags = fl;
-            tile->unk34 = 0;
-            tile->unk30 = colorKey;
-            tile->unk30.a = 0;
+            tile->param = 0;
+            tile->colorKey = colorKey;
+            tile->colorKey.a = 0;
             tile->flags |= 0x800;
             setupTile(row, col, &format);
         }

@@ -325,8 +325,8 @@ s32 PlayerInput::processEvents() {
         s32 time;
         s32 r;
         if (item != NULL) {
-            event = item->unk0;
-            time = item->unk4;
+            event = item->code;
+            time = item->time;
         } else {
             InputEvent* e = queue.pop();
             event = getEventCode(e);
@@ -478,8 +478,8 @@ u8 PlayerInput::getSlotGlyph(u16 i) {
 void PlayerInput::updateAnalog(s32 a1) {
     if (player != NULL) {
         if (gGameSubContext->unk168 != 0) {
-            axes[0] = gDemoRecording->getFrame()->unk10[0];
-            axes[1] = gDemoRecording->getFrame()->unk10[1];
+            axes[0] = gDemoRecording->getFrame()->stick[0];
+            axes[1] = gDemoRecording->getFrame()->stick[1];
         }
         player->setStick(a1, axes[0], axes[1]);
     }

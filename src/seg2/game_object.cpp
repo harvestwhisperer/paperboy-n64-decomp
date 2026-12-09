@@ -556,9 +556,9 @@ inline void GameObject::playBankSound(s32 id) {
 void GameObject::initFromRecord(ObjectRecord* rec) {
     u32 i;
 
-    unk64 = rec->unk9;
-    unkCC = rec->unk48;
-    unkCE = rec->unk4A;
+    unk64 = rec->id;
+    this->useFlags = rec->useFlags;
+    this->useSubscribers = rec->useSubscribers;
     s32 type = rec->type;
     unk65 = type;
     u32 size = rec->propsSize;
@@ -673,10 +673,10 @@ void GameObject::showDebugBox(Vec3f pos, Vec3f extent, Vec3f dir, Vec3f up) {  /
 
     model->getVertexArray(&verts);
     count = verts->unk0;
-    if (model->unk40 > 0.0f) {
-        extent.x /= model->unk40;
-        extent.y /= model->unk40;
-        extent.z /= model->unk40;
+    if (model->scale > 0.0f) {
+        extent.x /= model->scale;
+        extent.y /= model->scale;
+        extent.z /= model->scale;
         extent.x = boxExtent(extent.x);
         extent.y = boxExtent(extent.y);
         extent.z = boxExtent(extent.z);
@@ -740,7 +740,7 @@ void GameObject::showDebugBoxes() {  // differs: draft
     }
     e = o->entity;
     e->poseSkeleton(0);
-    scale = e->scale * e->anim[0]->unk40;
+    scale = e->scale * e->anim[0]->scale;
     for (i = 0; i < 3; i++) {
         root[i][0] = e->rotation.m[i][0] * scale;
         root[i][1] = e->rotation.m[i][1] * scale;
@@ -751,7 +751,7 @@ void GameObject::showDebugBoxes() {  // differs: draft
     root[3][2] = e->translation.z;
     skeleton = o->skeleton;
     skeleton->poseAffine(&root[0][0]);
-    scale = e->scale * e->anim[0]->unk40;
+    scale = e->scale * e->anim[0]->scale;
     for (i = 0; i < (u32)skeleton->count; i++) {
         Vec3f* box = (Vec3f*)((u8*)o->bbb + i * 0x18);
         f32 s;
@@ -763,7 +763,7 @@ void GameObject::showDebugBoxes() {  // differs: draft
         center.x = (box[1].x + box[0].x) * 0.5f;
         center.y = (box[1].y + box[0].y) * 0.5f;
         center.z = (box[1].z + box[0].z) * 0.5f;
-        s = o->entity->scale * o->entity->anim[0]->unk40;
+        s = o->entity->scale * o->entity->anim[0]->scale;
         extent.x *= s;
         extent.y *= s;
         extent.z *= s;
@@ -808,7 +808,7 @@ void GameObject::setBrightness(s32 brightness) {
     GdbVertexArray* verts = NULL;
     N64Model* model;
 
-    if (obj != NULL && obj->obj != NULL && (model = obj->obj->model) != NULL && model->unk44 == 0) {
+    if (obj != NULL && obj->obj != NULL && (model = obj->obj->model) != NULL && model->dirtyFlags == 0) {
         s32 count;
         s32 i;
         s16 r;

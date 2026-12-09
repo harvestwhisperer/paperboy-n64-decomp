@@ -45,24 +45,24 @@ void GolAnimatedEntity::poseSkeleton(s32 index) {  // differs: stack slots and r
     blendRot[3] = 1.0f;
     CmbModelPartTrackData* td = &this->animSet[index]->trackData;
     CmbModelPartData* a = &this->animSet[index]->parts[this->animIndex];
-    base = a->field20;
+    base = a->trackBase;
     if (this->flags & 0x40000) {
-        frames = a->field26;
+        frames = a->loopFrames;
         t = a->wrapValue(this->time);
     } else {
-        frames = a->field24;
+        frames = a->frames;
         t = this->time;
     }
     if (this->flags & 0x20000) {
         GolAnimationTable* set = this->animSet[index];
         if (this->blendAnim < set->numParts) {
             CmbModelPartData* b = &set->parts[this->blendAnim];
-            blendBase = b->field20;
+            blendBase = b->trackBase;
             if (this->flags & 0x400000) {
-                blendFrames = b->field26;
+                blendFrames = b->loopFrames;
                 blendT = b->wrapValue(this->blendTime);
             } else {
-                blendFrames = b->field24;
+                blendFrames = b->frames;
                 blendT = this->blendTime;
             }
         }
@@ -224,7 +224,7 @@ void GolAnimatedEntity::update(s32 dt) {
                     f32 t = time + fdt * speed;
                     time = t;
                     CmbModelPartData* a = (CmbModelPartData*)(animIndex * sizeof(CmbModelPartData) + (u32)animSet[0]->parts);
-                    f32 end = (f32)(a->field24 - 1);
+                    f32 end = (f32)(a->frames - 1);
                     if (end < t) {
                         if (flags & 0x40000) {
                             end = a->wrapValue(t);
@@ -236,7 +236,7 @@ void GolAnimatedEntity::update(s32 dt) {
                     f32 t = blendTime + (f32)dt * blendSpeed;
                     blendTime = t;
                     CmbModelPartData* a = (CmbModelPartData*)(blendAnim * sizeof(CmbModelPartData) + (u32)animSet[0]->parts);
-                    f32 end = (f32)(a->field24 - 1);
+                    f32 end = (f32)(a->frames - 1);
                     if (end < t) {
                         if (flags & 0x400000) {
                             end = a->wrapValue(t);
@@ -264,7 +264,7 @@ void GolAnimatedEntity::update(s32 dt) {
             f32 t = time + (f32)dt * speed;
             time = t;
             CmbModelPartData* a = (CmbModelPartData*)(animIndex * sizeof(CmbModelPartData) + (u32)animSet[0]->parts);
-            f32 end = (f32)(a->field24 - 1);
+            f32 end = (f32)(a->frames - 1);
             if (end <= t) {
                 if (flags & 0x40000) {
                     f32 w = a->wrapValue(t);
@@ -318,11 +318,11 @@ void GolAnimatedEntity::updateBounds(s32 index) {  // differs: one multiply's re
             f32 dz = c.z - c2.z;
             rad[0] += sqrtf(dx * dx + dy * dy + dz * dz);
         }
-        s = scale * anim[index]->unk40;
+        s = scale * anim[index]->scale;
     } else {
-        c = m->unk24;
+        c = m->boundCenter;
         s = scale;
-        rad[0] = m->unk30;
+        rad[0] = m->boundRadius;
     }
     Vec3f* p = &c;
     p->x *= s;
@@ -342,8 +342,8 @@ INCLUDE_RODATA("src/main/gol_animated_entity", _vt.17GolAnimatedEntity);
 void GolAnimatedEntity::getEndRotation(s32 index, s32 part, s32 anim, f32* outRot) {  // differs: instruction order of the track address
     GolAnimationTable* set = animSet[index];
     CmbModelPartData* a = &set->parts[anim];
-    u16 n = a->field24;
-    set->trackData.sampleRotation(outRot, &set->tracks[a->field20 + part], (f32)(n - 1), n);
+    u16 n = a->frames;
+    set->trackData.sampleRotation(outRot, &set->tracks[a->trackBase + part], (f32)(n - 1), n);
 }
 #else
 INCLUDE_ASM("src/main/gol_animated_entity", getEndRotation__17GolAnimatedEntitylllPf);
@@ -353,8 +353,8 @@ INCLUDE_ASM("src/main/gol_animated_entity", getEndRotation__17GolAnimatedEntityl
 void GolAnimatedEntity::getEndOffset(s32 index, s32 part, s32 anim, Vec3f* outPos) {  // differs: instruction order of the track address
     GolAnimationTable* set = animSet[index];
     CmbModelPartData* a = &set->parts[anim];
-    u16 n = a->field24;
-    set->trackData.sampleOffset(outPos, &set->tracks[a->field20 + part], (f32)(n - 1), n);
+    u16 n = a->frames;
+    set->trackData.sampleOffset(outPos, &set->tracks[a->trackBase + part], (f32)(n - 1), n);
 }
 #else
 INCLUDE_ASM("src/main/gol_animated_entity", getEndOffset__17GolAnimatedEntitylllP5Vec3f);
@@ -363,20 +363,20 @@ INCLUDE_ASM("src/main/gol_animated_entity", getEndOffset__17GolAnimatedEntitylll
 void GolAnimatedEntity::getRotationAt(s32 index, s32 part, s32 anim, s32 frame, f32* outRot) {
     GolAnimationTable* set = animSet[index];
     CmbModelPartData* a = &set->parts[anim];
-    set->trackData.sampleRotation(outRot, &set->tracks[a->field20 + part], (f32)frame * speed, a->field24);
+    set->trackData.sampleRotation(outRot, &set->tracks[a->trackBase + part], (f32)frame * speed, a->frames);
 }
 
 void GolAnimatedEntity::getOffsetAt(s32 index, s32 part, s32 anim, s32 frame, Vec3f* outPos) {
     GolAnimationTable* set = animSet[index];
     CmbModelPartData* a = &set->parts[anim];
-    set->trackData.sampleOffset(outPos, &set->tracks[a->field20 + part], (f32)frame * speed, a->field24);
+    set->trackData.sampleOffset(outPos, &set->tracks[a->trackBase + part], (f32)frame * speed, a->frames);
 }
 
 // Whether a non-looping animation has reached its last frame.
 s32 GolAnimatedEntity::isFinished() {
     s32 done = 0;
     if ((flags & 0x80000) ||
-        (!(flags & 0x40000) && (f32)(animSet[0]->parts[animIndex].field24 - 1) <= time)) {
+        (!(flags & 0x40000) && (f32)(animSet[0]->parts[animIndex].frames - 1) <= time)) {
         done = 1;
     }
     return done;

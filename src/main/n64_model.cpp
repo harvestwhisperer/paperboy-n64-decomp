@@ -27,7 +27,7 @@ static inline void addTriangles(Gfx** pgfx, GdbModelIndexArray::Indices* indices
     GdbModelIndexArray::Indices* tri = &indices[cmd & 0xFFFF];
     GdbModelIndexArray::Indices* end = &indices[(cmd & 0xFFFF) + ((cmd >> 16) & 0xFFF)];
     if ((cmd >> 16) & 1) {
-        gSP1Triangle((*pgfx)++, tri->unk1, tri->unk2, tri->unk3, 0);
+        gSP1Triangle((*pgfx)++, tri->a, tri->b, tri->c, 0);
         tri++;
     }
     while (tri < end) {
@@ -48,14 +48,14 @@ void N64Model::buildDisplayList(N64RenderContext* ctx, N64DisplayList* dl, Mtx* 
     }
     u32 size = dlSize;
     if (size == 0) {
-        size = computeDlSize(0, unk1C);
+        size = computeDlSize(0, this->commandCount);
     }
     if (dl->reserve(&gfx, size)) {
         Gfx* start = gfx;
-        GdbModelIndexArray::Indices* indices = unk14->unk8;
+        GdbModelIndexArray::Indices* indices = faces->unk8;
         gSPMatrix(gfx++, (u32)m - 0x80000000, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
-        u32* p = unk20;
-        u32* end = p + unk1C;
+        u32* p = commands;
+        u32* end = p + this->commandCount;
         while (p < end) {
             u32 cmd = *p;
             switch (cmd & 0x70000000) {
@@ -102,7 +102,7 @@ static inline void addScrolledVertices(Gfx** pgfx, N64VertexArray* verts, u32 cm
     N64VertexArray_Vertex* end = v + count;
     gSPVertex((*pgfx)++, (u32)v - 0x80000000, count, slot);
     for (; v < end; v++) {
-        gSPModifyVertex((*pgfx)++, slot, G_MWO_POINT_ST, (((v->unk8 + ds) >> shiftS) << 16) | ((v->unkA + dt) >> shiftT));
+        gSPModifyVertex((*pgfx)++, slot, G_MWO_POINT_ST, (((v->s + ds) >> shiftS) << 16) | ((v->t + dt) >> shiftT));
         slot++;
     }
 }
@@ -120,14 +120,14 @@ void N64Model::buildDisplayListScrolled(N64RenderContext* ctx, N64DisplayList* d
     }
     u32 size = dlSize;
     if (size == 0) {
-        size = computeDlSize(0, unk1C);
+        size = computeDlSize(0, this->commandCount);
     }
     if (dl->reserve(&gfx, size + vertices->unk0 * 4)) {
         Gfx* start = gfx;
-        GdbModelIndexArray::Indices* indices = unk14->unk8;
+        GdbModelIndexArray::Indices* indices = faces->unk8;
         gSPMatrix(gfx++, (u32)m - 0x80000000, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
-        u32* p = unk20;
-        u32* end = p + unk1C;
+        u32* p = commands;
+        u32* end = p + this->commandCount;
         s16 ds = s * 127.0f * 32.0f;
         s16 dt = t * 127.0f * 32.0f;
         while (p < end) {
@@ -170,14 +170,14 @@ void N64Model::buildSkinnedDisplayList(N64RenderContext* ctx, N64DisplayList* dl
     }
     u32 size = dlSize;
     if (size == 0) {
-        size = computeDlSize(0, unk1C);
+        size = computeDlSize(0, this->commandCount);
     }
     if (dl->reserve(&gfx, size)) {
         Gfx* start = gfx;
-        GdbModelIndexArray::Indices* indices = unk14->unk8;
+        GdbModelIndexArray::Indices* indices = faces->unk8;
         gSPMatrix(gfx++, (u32)m - 0x80000000, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
-        u32* p = unk20;
-        u32* end = p + unk1C;
+        u32* p = commands;
+        u32* end = p + this->commandCount;
         while (p < end) {
             u32 cmd = *p;
             switch (cmd & 0x70000000) {
@@ -218,14 +218,14 @@ void N64Model::buildSkinnedDisplayListProj(N64RenderContext* ctx, N64DisplayList
     }
     u32 size = dlSize;
     if (size == 0) {
-        size = computeDlSize(0, unk1C);
+        size = computeDlSize(0, this->commandCount);
     }
     if (dl->reserve(&gfx, size)) {
         Gfx* start = gfx;
-        GdbModelIndexArray::Indices* indices = unk14->unk8;
+        GdbModelIndexArray::Indices* indices = faces->unk8;
         gSPMatrix(gfx++, (u32)m - 0x80000000, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
-        u32* p = unk20;
-        u32* end = p + unk1C;
+        u32* p = commands;
+        u32* end = p + this->commandCount;
         while (p < end) {
             u32 cmd = *p;
             switch (cmd & 0x70000000) {
@@ -269,14 +269,14 @@ void N64Model::buildSkinnedDisplayListScrolled(N64RenderContext* ctx, N64Display
     }
     u32 size = dlSize;
     if (size == 0) {
-        size = computeDlSize(0, unk1C);
+        size = computeDlSize(0, this->commandCount);
     }
     if (dl->reserve(&gfx, size)) {
         Gfx* start = gfx;
-        GdbModelIndexArray::Indices* indices = unk14->unk8;
+        GdbModelIndexArray::Indices* indices = faces->unk8;
         gSPMatrix(gfx++, (u32)m - 0x80000000, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
-        u32* p = unk20;
-        u32* end = p + unk1C;
+        u32* p = commands;
+        u32* end = p + this->commandCount;
         s16 ds = s * 127.0f * 32.0f;
         s16 dt = t * 127.0f * 32.0f;
         while (p < end) {
@@ -324,10 +324,10 @@ void N64Model::buildNodeDisplayList(N64RenderContext* ctx, N64DisplayList* dl, M
     }
     if (dl->reserve(&gfx, maxDlSize)) {
         Gfx* start = gfx;
-        GdbModelIndexArray::Indices* indices = unk14->unk8;
+        GdbModelIndexArray::Indices* indices = faces->unk8;
         gSPMatrix(gfx++, (u32)m - 0x80000000, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
-        u32* p = &unk20[node->first];
-        u32* end = &unk20[node->first + node->count];
+        u32* p = &commands[node->first];
+        u32* end = &commands[node->first + node->count];
         while (p < end) {
             u32 cmd = *p;
             switch (cmd & 0x70000000) {
@@ -360,9 +360,9 @@ void N64Model::drawTransformed(N64RenderContext* ctx, GolModelBase* override) { 
     if (override == NULL) {
         override = this;
     }
-    ctx->unkCC8.unk10 = (s32)unk14->unk8;
-    u32* p = unk20;
-    u32* end = p + unk1C;
+    ctx->unkCC8.unk10 = (s32)faces->unk8;
+    u32* p = commands;
+    u32* end = p + this->commandCount;
     while (p < end) {
         u32 cmd = *p;
         switch (cmd & 0x70000000) {
@@ -400,8 +400,8 @@ void N64Model::computeMaxDlSize(N64Model_NodeList* set) {  // differs: register 
         if (set->items[i].unk0 == 0) {
             continue;
         }
-        u32* p = unk20;
-        u32* end = p + unk1C;
+        u32* p = commands;
+        u32* end = p + this->commandCount;
         u32 cmd;
         while (p < end) {
             cmd = *p;
@@ -439,8 +439,8 @@ INCLUDE_ASM("src/main/n64_model", computeMaxDlSize__8N64ModelP17N64Model_NodeLis
 #ifdef NON_MATCHING
 u32 N64Model::computeDlSize(s32 unused, u32 count) {  // differs: register allocation (count and pointer swap registers)
     u32 n = 0x10;
-    u32* p = unk20;
-    u32* end = p + unk1C;
+    u32* p = commands;
+    u32* end = p + this->commandCount;
     u32 cmd;
     while (p < end) {
         cmd = *p;
@@ -478,7 +478,7 @@ void N64Model::readNormalVertices(GolFileParser* file) {
     Heap_PushId(gModelHeap);
     N64LitVertexArray* v = new N64LitVertexArray;
     vertices = v;
-    unkC = v;
+    positions = v;
     Heap_PopId();
     if (vertices == NULL) {
         __assert(D_80002C40, NULL, 0, NULL);
@@ -493,7 +493,7 @@ void N64Model::readColorVertices(GolFileParser* file) {
     Heap_PushId(gModelHeap);
     N64ColorVertexArray* v = new N64ColorVertexArray;
     vertices = v;
-    unkC = v;
+    positions = v;
     Heap_PopId();
     if (vertices == NULL) {
         __assert(D_80002C40, NULL, 0, NULL);
@@ -508,7 +508,7 @@ void N64Model::readUvVertices(GolFileParser* file) {
     Heap_PushId(gModelHeap);
     N64TexVertexArray* v = new N64TexVertexArray;
     vertices = v;
-    unkC = v;
+    positions = v;
     Heap_PopId();
     if (vertices == NULL) {
         __assert(D_80002C40, NULL, 0, NULL);
@@ -521,7 +521,7 @@ void N64Model::free() {
         vertices->free();
         delete vertices;
         vertices = NULL;
-        unkC = NULL;
+        positions = NULL;
     }
     dlSize = 0;
     GolModelBase::free();
@@ -530,7 +530,7 @@ void N64Model::free() {
 // Sets up an empty model: `materialCount` materials, `vertexCount` vertices of array `type`,
 // room for `faceCount` faces and `commandCount` commands.
 void N64Model::create(GolRenderDevice* ctx, u16 type, s32 vertexCount, s32 faceCount, u32 commandCount, u32 materialCount) {
-    if (unk20 != NULL) {
+    if (commands != NULL) {
         free();
     }
     if (materialCount != 0) {
@@ -551,7 +551,7 @@ void N64Model::create(GolRenderDevice* ctx, u16 type, s32 vertexCount, s32 faceC
             __assert(D_80002C40, NULL, 0, NULL);
             break;
     }
-    unkC = vertices;
+    positions = vertices;
     Heap_PopId();
     if (vertices == NULL) {
         __assert(D_80002C40, NULL, 0, NULL);
@@ -562,14 +562,14 @@ void N64Model::create(GolRenderDevice* ctx, u16 type, s32 vertexCount, s32 faceC
 }
 
 void N64Model::load(GolRenderDevice* ctx, const char* path, s32 useBinaryParser) {
-    if (unk20 != NULL) {
+    if (commands != NULL) {
         free();
     }
     GolModelBase::load(ctx, path, useBinaryParser);
     if (vertices != NULL) {
-        computeBounds(&unk24, &unk30, unk40);
+        computeBounds(&boundCenter, &boundRadius, scale);
     }
-    dlSize = computeDlSize(0, unk1C);
+    dlSize = computeDlSize(0, this->commandCount);
 }
 
 N64Model::~N64Model() {

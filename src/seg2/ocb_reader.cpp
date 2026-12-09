@@ -83,7 +83,7 @@ void Ocb_Read(const char* name, s32 flags) {  // differs: 9 instructions short; 
                     desc->setSpawnName((char*)nextString(p));
                     break;
                 case 0x6B:
-                    desc->unk94 = parser.readInt();
+                    desc->spawnCount = parser.readInt();
                     break;
                 case 0x5B:
                     desc->func_800F49F4((char*)nextString(p));
@@ -136,37 +136,37 @@ void Ocb_Read(const char* name, s32 flags) {  // differs: 9 instructions short; 
                     break;
                 case 0x2B:
                     switch (parser.nextToken()) {
-                        case 0x2C: desc->unk64 = 0x14; break;
-                        case 0x51: desc->unk64 = 9; break;
-                        case 0x77: desc->unk64 = 0x12; break;
-                        case 0x65: desc->unk64 = 0xD; break;
-                        case 0x6E: desc->unk64 = 0xF; break;
-                        case 0x42: desc->unk64 = 4; break;
-                        case 0x6A: desc->unk64 = 0xE; break;
-                        case 0x70: desc->unk64 = 0x10; break;
-                        case 0x5E: desc->unk64 = 0xB; break;
-                        case 0x62: desc->unk64 = 0xC; break;
-                        case 0x2D: desc->unk64 = 1; break;
-                        case 0x54: desc->unk64 = 0xA; break;
-                        case 0x4A: desc->unk64 = 6; break;
-                        case 0x30: desc->unk64 = 2; break;
-                        case 0x41: desc->unk64 = 3; break;
-                        case 0x72: desc->unk64 = 0x11; break;
-                        case 0x7E: desc->unk64 = 0x15; break;
-                        case 0x49: desc->unk64 = 5; break;
-                        case 0x71: desc->unk64 = 0x16; break;
-                        case 0x4F: desc->unk64 = 8; break;
-                        case 0x32: desc->unk64 = 0x17; break;
-                        case 0x33: desc->unk64 = 0x18; break;
-                        case 0x81: desc->unk64 = 7; break;
-                        case 0x82: desc->unk64 = 0x19; break;
-                        case 0x83: desc->unk64 = 0x1A; break;
-                        case 0x84: desc->unk64 = 0x1B; break;
-                        case 0x74: desc->unk64 = 0x1C; break;
-                        case 0x57: desc->unk64 = 0x1D; break;
-                        case 0x3F: desc->unk64 = 0x1E; break;
-                        case 0x2A: desc->unk64 = 0x1F; break;
-                        case 0x56: desc->unk64 = 0x20; break;
+                        case 0x2C: desc->objectClass = 0x14; break;
+                        case 0x51: desc->objectClass = 9; break;
+                        case 0x77: desc->objectClass = 0x12; break;
+                        case 0x65: desc->objectClass = 0xD; break;
+                        case 0x6E: desc->objectClass = 0xF; break;
+                        case 0x42: desc->objectClass = 4; break;
+                        case 0x6A: desc->objectClass = 0xE; break;
+                        case 0x70: desc->objectClass = 0x10; break;
+                        case 0x5E: desc->objectClass = 0xB; break;
+                        case 0x62: desc->objectClass = 0xC; break;
+                        case 0x2D: desc->objectClass = 1; break;
+                        case 0x54: desc->objectClass = 0xA; break;
+                        case 0x4A: desc->objectClass = 6; break;
+                        case 0x30: desc->objectClass = 2; break;
+                        case 0x41: desc->objectClass = 3; break;
+                        case 0x72: desc->objectClass = 0x11; break;
+                        case 0x7E: desc->objectClass = 0x15; break;
+                        case 0x49: desc->objectClass = 5; break;
+                        case 0x71: desc->objectClass = 0x16; break;
+                        case 0x4F: desc->objectClass = 8; break;
+                        case 0x32: desc->objectClass = 0x17; break;
+                        case 0x33: desc->objectClass = 0x18; break;
+                        case 0x81: desc->objectClass = 7; break;
+                        case 0x82: desc->objectClass = 0x19; break;
+                        case 0x83: desc->objectClass = 0x1A; break;
+                        case 0x84: desc->objectClass = 0x1B; break;
+                        case 0x74: desc->objectClass = 0x1C; break;
+                        case 0x57: desc->objectClass = 0x1D; break;
+                        case 0x3F: desc->objectClass = 0x1E; break;
+                        case 0x2A: desc->objectClass = 0x1F; break;
+                        case 0x56: desc->objectClass = 0x20; break;
                         default:
                             parser.parseError(0);
                             break;
@@ -198,7 +198,7 @@ void Ocb_Read(const char* name, s32 flags) {  // differs: 9 instructions short; 
                     break;
                 case 0x5F:
                     if (parser.nextToken() == 0x76) {
-                        desc->unk84 = 1;
+                        desc->passThrough = 1;
                     }
                     break;
                 case 0x3D:
@@ -263,7 +263,7 @@ void Ocb_Read(const char* name, s32 flags) {  // differs: 9 instructions short; 
                     }
                     break;
                 case 0x45:
-                    desc->unk9A = parser.readInt();
+                    desc->brightness = parser.readInt();
                     break;
             }
         }

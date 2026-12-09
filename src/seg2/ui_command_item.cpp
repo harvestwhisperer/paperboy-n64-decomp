@@ -68,7 +68,7 @@ void UiCommandItem::select() {
         obj->obj->animEntity->setAnim((u8)((AnimWorldObject*)obj)->data->indexOf(0xB7));
         u8 anim = ((AnimWorldObject*)obj)->data->indexOf(0xC3);
         blendTo(obj->obj->animEntity, anim);
-        if (desc->unk64 == 2) {
+        if (desc->objectClass == 2) {
             UiCommandRegistry* events = gUiCommandRegistry;
             events->run(getProps()->names[0], 0x58, 0);
         }

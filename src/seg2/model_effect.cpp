@@ -57,7 +57,7 @@ s32 ModelEffect::update(s32 dt) {  // differs: frame 8 bytes larger (one more sa
                 GolMaterial* mat = obj->materials->getMaterial(0);
 
                 mat->exportTo(&settings);
-                settings.unk13 = -0x1C - (s32)(scale * 7.0f);
+                settings.dstBlend = -0x1C - (s32)(scale * 7.0f);
                 mat->importFrom((GolRenderDeviceCaps*)gGameContextPtr->unk48->unk78, &settings);
                 if (scale >= 30.0f) {
                     disable();

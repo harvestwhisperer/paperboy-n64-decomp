@@ -46,10 +46,10 @@ void Pgb_Read(const char* path) {
             switch (token) {
                 case 0x28:
                     strncpy(rec->name, (char*)nextString(&parser), 8);
-                    rec->unk0 = parser.nextToken();
+                    rec->id = parser.nextToken();
                     break;
                 case 0x29:
-                    strncpy(rec->name2, (char*)nextString(&parser), 8);
+                    strncpy(rec->effect, (char*)nextString(&parser), 8);
                     break;
                 case 0x2B:
                     rec->unk4 = parser.readFloat();

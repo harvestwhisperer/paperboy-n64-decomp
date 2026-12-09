@@ -10,7 +10,7 @@ GroundType::GroundType() {
     unk8 = 0;
     unk20 = 0;
     name[0] = '\0';
-    name2[0] = '\0';
+    effect[0] = '\0';
     unkC = 1.0f;
     unk24 = 10.0f;
     unk28 = 30.0f;

@@ -652,10 +652,10 @@ void TextRenderer::drawChar(u8 ch, void* dev, s16 i, f32 width, f32 x, f32 y, f3
         return;
     }
     TrackObj* shown = glyph->obj;
-    f32 glyphScale = shown->model->unk40;
-    shown->model->unk40 = glyphScale * scale;
+    f32 glyphScale = shown->model->scale;
+    shown->model->scale = glyphScale * scale;
     TrackObj* frame = owner->obj->obj;
-    f32 rootScale = frame->model->unk40;
+    f32 rootScale = frame->model->scale;
     frame->getSkeletonPos(&root);
     frame->getRotation(&rot);
     pos.x = local.x * rot.m[0][0];
@@ -693,7 +693,7 @@ void TextRenderer::drawChar(u8 ch, void* dev, s16 i, f32 width, f32 x, f32 y, f3
         glyph->obj->entity->setPosition(&pos);
     }
     glyph->draw();
-    shown->model->unk40 = glyphScale;
+    shown->model->scale = glyphScale;
 }
 
 // Draws character `ch`, the `i`th of `len`, on the object `owner`: on its bounding sphere's
@@ -727,7 +727,7 @@ void TextRenderer::drawCharAtObject(u8 ch, GameObject* owner, s16 i, f32 len, Ma
     }
     WorldObject* glyph = objs[getFont()];
     TrackObj* frame = owner->obj->obj;
-    f32 rootScale = frame->model->unk40;
+    f32 rootScale = frame->model->scale;
     frame->getSkeletonPos(&root);
     pos.x = local.x * rot->m[0][0];
     pos.y = local.x * rot->m[0][1];
@@ -984,7 +984,7 @@ f32 TextRenderer::getGlyphBearing(s8 ch) {
             N64Model* model = glyph->obj->model;
             Vec3f center;
             f32 radius;
-            model->computeBounds(&center, &radius, model->unk40);
+            model->computeBounds(&center, &radius, model->scale);
             return -center.x;
         }
     }

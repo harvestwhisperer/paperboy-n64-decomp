@@ -40,8 +40,8 @@ s32 UiLevelIntro::render() {  // differs: s3/s4 swapped (this, the constant 1)
     LevelTable* table = levelTable();
     RouteMap* map = gRouteMap;
     gObjectNameTable->find("BY")->obj->obj->animEntity->speed = 0.0f;
-    LevelInfo* level = table->levels[gGameSubContext->unkE4];
-    if (level->unk24 == 0) {
+    LevelInfo* level = table->levels[gGameSubContext->levelIndex];
+    if (level->kind == 0) {
         GolRenderDevice* dev = (GolRenderDevice*)gGameContextPtr->unk48->unk78;
         dev->disableZBuffer(0);
         map->drawScreen();
@@ -56,7 +56,7 @@ s32 UiLevelIntro::render() {  // differs: s3/s4 swapped (this, the constant 1)
     char name[8];
     Name8_Copy(name, gGameSubContext->unk17C);
     level = table->find(name);
-    drawCaption(text, caption, level->unk0);
+    drawCaption(text, caption, level->title);
     drawGoalAndTargets();
     drawHousesToHit(level);
     if (gLevelIntroStartRequest != 0) {
@@ -73,7 +73,7 @@ INCLUDE_ASM("src/seg3/ui_level_intro", render__12UiLevelIntro);
 #ifdef NON_MATCHING
 void UiLevelIntro::drawHousesToHit(LevelInfo* level) {  // differs: the ROM keeps a second copy of `text` (one more saved register)
     TextRenderer* text = gTextRenderer;
-    if (level->unk24 == 0) {
+    if (level->kind == 0) {
         RouteMap* map = gRouteMap;
         u8 hit = map->shownCount;
         if (hit != map->count) {
@@ -131,7 +131,7 @@ INCLUDE_RODATA("src/seg3/ui_level_intro", D_8012B4F4);
 // The level's goal text, and its gold/silver/bronze targets in the level's unit.
 #ifdef NON_MATCHING
 void UiLevelIntro::drawGoalAndTargets() {  // differs: matches; shares "%d" with drawHousesToHit (asm)
-    u32 index = gGameSubContext->unkE4;
+    u32 index = gGameSubContext->levelIndex;
     LevelTable* table = gLevelTable;
     LevelInfo* level = table->levels[index];
     TextRenderer* text = gTextRenderer;
@@ -186,7 +186,7 @@ void UiLevelIntro::drawGoalAndTargets() {  // differs: matches; shares "%d" with
         sprintf(buf, "GOLD:");
         text->unkC = 2;
         text->draw(buf, this, -3.0f, -3.75f, 1.5f);
-        sprintf(buf, "%d", level->unk30);
+        sprintf(buf, "%d", level->grade1);
         text->unkC = 2;
         text->draw(buf, this, 2.0f, -3.75f, 1.5f);
         sprintf(buf, "%s", unit);
@@ -196,7 +196,7 @@ void UiLevelIntro::drawGoalAndTargets() {  // differs: matches; shares "%d" with
         sprintf(buf, "SILVER:");
         text->unkC = 2;
         text->draw(buf, this, -3.0f, -5.25f, 1.5f);
-        sprintf(buf, "%d", level->unk34);
+        sprintf(buf, "%d", level->grade2);
         text->unkC = 2;
         text->draw(buf, this, 2.0f, -5.25f, 1.5f);
         sprintf(buf, "%s", unit);
@@ -206,7 +206,7 @@ void UiLevelIntro::drawGoalAndTargets() {  // differs: matches; shares "%d" with
         sprintf(buf, "BRONZE:");
         text->unkC = 2;
         text->draw(buf, this, -3.0f, -6.75f, 1.5f);
-        sprintf(buf, "%d", level->unk38);
+        sprintf(buf, "%d", level->grade3);
         text->unkC = 2;
         text->draw(buf, this, 2.0f, -6.75f, 1.5f);
         sprintf(buf, "%s", unit);

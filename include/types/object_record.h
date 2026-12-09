@@ -20,7 +20,7 @@ class ObjectRecord {
     /* 0x00 */ GameObject* obj;
     /* 0x04 */ ObjectDesc* desc;
     /* 0x08 */ u8 variant;
-    /* 0x09 */ u8 unk9;
+    /* 0x09 */ u8 id;
     /* 0x0A */ u16 unkA;
     /* 0x0C */ u16 unkC;
     /* 0x0E */ u16 unkE;
@@ -30,12 +30,12 @@ class ObjectRecord {
     /* 0x34 */ Vec3f up;
     /* 0x40 */ f32 unk40;
     /* 0x44 */ s32 unk44;
-    /* 0x48 */ u16 unk48;
-    /* 0x4A */ u8 unk4A;
+    /* 0x48 */ u16 useFlags;
+    /* 0x4A */ u8 useSubscribers;
     /* 0x4B */ u8 unk4B;
-    /* 0x4C */ u8 unk4C;
-    /* 0x4D */ u8 unk4D;
-    /* 0x4E */ char unk4E[10];
+    /* 0x4C */ u8 poseAnim;
+    /* 0x4D */ u8 poseTime;
+    /* 0x4E */ char script[10];
     /* 0x58 */ u32 flags;          // GAMEOBJ_* for the object
     /* 0x5C */ u8 numItems;
     /* 0x5D */ u8 numSpheres;
@@ -45,7 +45,7 @@ class ObjectRecord {
     /* 0x64 */ Region* spheres;
     /* 0x68 */ GroupDef* blobs;
     /* 0x6C */ s32* values;
-    /* 0x70 */ s32 unk70[4];
+    /* 0x70 */ s32 masks[4];
     /* 0x80 */ s32 type;           // the properties block's type (1-7)
     /* 0x84 */ ObjectRecord_Props* props;
     /* 0x88 */ u16 propsSize;

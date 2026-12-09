@@ -79,7 +79,7 @@ s32 WorldObject::collideParts(WorldObject* other, f32* depth, Vec3f* normal, Vec
     u32 i;
 
     entity->poseSkeleton(0);
-    scale = entity->scale * entity->anim[0]->unk40;
+    scale = entity->scale * entity->anim[0]->scale;
     root[0] = entity->rotation.m[0][0];
     root[1] = entity->rotation.m[0][1];
     root[2] = entity->rotation.m[0][2];
@@ -98,7 +98,7 @@ s32 WorldObject::collideParts(WorldObject* other, f32* depth, Vec3f* normal, Vec
     skeleton->poseAffine(root);
 
     otherObj = other->obj;
-    scale = entity->scale * entity->anim[0]->unk40;
+    scale = entity->scale * entity->anim[0]->scale;
     otherObj->getPos(&center);
     otherObj->getExtents(&extent);
     otherObj->entity->getRotation(&axes);
@@ -116,7 +116,7 @@ s32 WorldObject::collideParts(WorldObject* other, f32* depth, Vec3f* normal, Vec
         center.x = (bounds[1].x + bounds[0].x) * 0.5f;
         center.y = (bounds[1].y + bounds[0].y) * 0.5f;
         center.z = (bounds[1].z + bounds[0].z) * 0.5f;
-        s = obj->entity->scale * obj->entity->anim[0]->unk40;
+        s = obj->entity->scale * obj->entity->anim[0]->scale;
         extent.x *= s;
         extent.y *= s;
         extent.z *= s;

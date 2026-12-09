@@ -362,12 +362,12 @@ void UiScrollList::advance(s32 steps) {
 
 // The type-3 properties block's rows shown at a time.
 u8 UiScrollList::getRowsShown() {
-    return ((ObjectRecord_Props3*)props)->unk58;
+    return ((ObjectRecord_Props3*)props)->rowsShown;
 }
 
 // The type-3 properties block's spacing (its unk54 word holds a float here).
 f32 UiScrollList::getRowSpacing() {
-    return *(f32*)&((ObjectRecord_Props3*)props)->unk54;
+    return *(f32*)&((ObjectRecord_Props3*)props)->rowSpacing;
 }
 
 // Lays out the list element `e` (a kind-8 element) again.

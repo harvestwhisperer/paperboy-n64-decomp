@@ -85,19 +85,19 @@ inline CmbModelPartTrackData* GolAnimationTable::getTrackData() {
 }
 
 inline s32 GolAnimationTable::getLastFrame(s32 idx) {
-    return this->parts[idx].field24 - 1;
+    return this->parts[idx].frames - 1;
 }
 
 inline u16 GolAnimationTable::getFrameCount(s32 idx) {
-    return this->parts[idx].field24;
+    return this->parts[idx].frames;
 }
 
 inline u16 GolAnimationTable::getNumFrames(s32 idx) {
-    return this->parts[idx].field24;
+    return this->parts[idx].frames;
 }
 
 inline u16 GolAnimationTable::getWrapFrames(s32 idx) {
-    return this->parts[idx].field26;
+    return this->parts[idx].loopFrames;
 }
 
 inline void GolAnimationTable::getVelocity(s32 idx, Vec3f* out) {

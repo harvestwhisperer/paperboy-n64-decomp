@@ -33,12 +33,12 @@ BbbRecord* Bbb_Read(const char* name) {
     }
     records = new BbbRecord[count];
     for (i = 0; i < count; i++) {
-        records[i].unk0.x = parser.readFloat();
-        records[i].unk0.y = parser.readFloat();
-        records[i].unk0.z = parser.readFloat();
-        records[i].unkC.x = parser.readFloat();
-        records[i].unkC.y = parser.readFloat();
-        records[i].unkC.z = parser.readFloat();
+        records[i].min.x = parser.readFloat();
+        records[i].min.y = parser.readFloat();
+        records[i].min.z = parser.readFloat();
+        records[i].max.x = parser.readFloat();
+        records[i].max.y = parser.readFloat();
+        records[i].max.z = parser.readFloat();
     }
     expectCloseBrace(&parser);
     parser.close();

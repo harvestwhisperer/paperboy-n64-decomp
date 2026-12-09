@@ -26,9 +26,9 @@ SIZE_ASSERT(TokenList, 0x8);
 struct OdbRecord {
     /* 0x00 */ char name[8];
     /* 0x08 */ s32 unk8;
-    /* 0x0C */ Vec3f unkC;
-    /* 0x18 */ Vec3f unk18;
-    /* 0x24 */ Vec3f unk24;
+    /* 0x0C */ Vec3f pos;
+    /* 0x18 */ Vec3f forward;
+    /* 0x24 */ Vec3f up;
 };
 SIZE_ASSERT(OdbRecord, 0x30);
 
@@ -36,7 +36,7 @@ SIZE_ASSERT(OdbRecord, 0x30);
 // record array through allocRecords).
 struct OdbFile {
     /* 0x00 */ char name[8]; // also the file name
-    /* 0x08 */ TokenList* unk8;
+    /* 0x08 */ TokenList* animStates;
     /* 0x0C */ OdbRecord* records;
     /* 0x10 */ u32 count;
 

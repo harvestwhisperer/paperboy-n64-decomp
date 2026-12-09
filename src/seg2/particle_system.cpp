@@ -41,7 +41,7 @@ void ParticleSystem::init(Unk_80123340* f, s32 arg2, s32 arg3, u32 count) {  // 
     model = f->vfunc6();
     model->create((GolRenderDevice*)arg2, 1, maxVerts * 4, maxVerts, (maxVerts / 10 + unk98) * 2 + unk98 + 1, unk98);
     entity.GolModelEntity::setModel(model, 9.999999934e+36f);
-    model->unk40 = 0.03125f;
+    model->scale = 0.03125f;
     entity.halfExtent = -1.0f;
     entity.scale = 1.0f;
     Heap_PushId(gParticleSystemHeapId);
@@ -340,16 +340,16 @@ void ParticleSystem::buildQuad(Particle* p) {  // differs: scheduling of the tri
     {
         GdbModelIndexArray::Indices* tri = &indices[triIndex];
         triIndex++;
-        tri->unk3 = batchVerts;
-        tri->unk2 = batchVerts + 1;
-        tri->unk1 = batchVerts + 2;
+        tri->c = batchVerts;
+        tri->b = batchVerts + 1;
+        tri->a = batchVerts + 2;
     }
     {
         GdbModelIndexArray::Indices* tri = &indices[triIndex];
         triIndex++;
-        tri->unk3 = batchVerts;
-        tri->unk2 = batchVerts + 2;
-        tri->unk1 = batchVerts + 3;
+        tri->c = batchVerts;
+        tri->b = batchVerts + 2;
+        tri->a = batchVerts + 3;
     }
     batchVerts += 4;
     batchTris += 2;
@@ -376,7 +376,7 @@ void ParticleSystem::emitMaterial(GolMaterial* m) {
         flushBatch();
     }
     model->materialTable.setMaterial(materialIndex, m);
-    color = m->color1;
+    color = m->diffuse;
     model->writeMaterialCmd(cmdIndex++, materialIndex++);
 }
 

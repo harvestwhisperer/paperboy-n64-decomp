@@ -33,17 +33,17 @@ void GolTgaFile::readHeader() {
     this->colorMapLength = hdr[5] + (cmlHi << 8);
     this->xOrigin = hdr[8] + (hdr[9] << 8);
     this->yOrigin = hdr[10] + (hdr[11] << 8);
-    this->unk40 = hdr[12] + (hdr[13] << 8);
+    this->width = hdr[12] + (hdr[13] << 8);
     u32 id = hdr[17];
     u32 hHi = hdr[15];
     this->imageDescriptor = id;
     u32 bitsPerPixel = hdr[16];
-    this->unk68 = 0;
+    this->paletteCount = 0;
     this->dataOffset = this->idLength + 0x12;
-    this->unk44 = hdr[14] + (hHi << 8);
-    u32 stride = (((this->unk40 * bitsPerPixel) + 0x1F) & ~0x1F) >> 3;
-    this->unk48 = stride;
-    this->dataSize = stride * this->unk44;
+    this->height = hdr[14] + (hHi << 8);
+    u32 stride = (((this->width * bitsPerPixel) + 0x1F) & ~0x1F) >> 3;
+    this->stride = stride;
+    this->dataSize = stride * this->height;
 
     if (this->colorMapType != 0) {
         if (bitsPerPixel < 9) {
@@ -55,9 +55,9 @@ void GolTgaFile::readHeader() {
             if (this->file.readAt(this->dataOffset, palBuf, palDataSize, &dummy) != 0) {
                 __assert("", NULL, 0, NULL);
             }
-            this->unk68 = this->colorMapLength;
-            if (this->unk68 >= 0x101) {
-                this->unk68 = 0x100;
+            this->paletteCount = this->colorMapLength;
+            if (this->paletteCount >= 0x101) {
+                this->paletteCount = 0x100;
             }
 
             u8* p;
@@ -68,7 +68,7 @@ void GolTgaFile::readHeader() {
                 case 0x0F: {
                     p = palBuf;
                     i = 0;
-                    if (i < this->unk68) {
+                    if (i < this->paletteCount) {
                         do {
                             lo = *p++;
                             hi = *p++;
@@ -78,14 +78,14 @@ void GolTgaFile::readHeader() {
                             this->palette[i].g = (val & 0x3E0) >> 2;
                             this->palette[i].r = (val & 0x7C00) >> 7;
                             i++;
-                        } while (i < this->unk68);
+                        } while (i < this->paletteCount);
                     }
                     break;
                 }
                 case 0x10: {
                     p = palBuf;
                     i = 0;
-                    if (i < this->unk68) {
+                    if (i < this->paletteCount) {
                         do {
                             lo = *p++;
                             hi = *p++;
@@ -95,14 +95,14 @@ void GolTgaFile::readHeader() {
                             this->palette[i].g = (val & 0x3E0) >> 2;
                             this->palette[i].r = (val & 0x7C00) >> 7;
                             i++;
-                        } while (i < this->unk68);
+                        } while (i < this->paletteCount);
                     }
                     break;
                 }
                 case 0x18: {
                     p = palBuf;
                     i = 0;
-                    if (i < this->unk68) {
+                    if (i < this->paletteCount) {
                         do {
                             this->palette[i].b = *p++;
                             this->palette[i].g = *p++;
@@ -110,21 +110,21 @@ void GolTgaFile::readHeader() {
                             this->palette[i].a = 0xFF;
                             this->palette[i].r = r;
                             i++;
-                        } while (i < this->unk68);
+                        } while (i < this->paletteCount);
                     }
                     break;
                 }
                 case 0x20: {
                     p = palBuf;
                     i = 0;
-                    if (i < this->unk68) {
+                    if (i < this->paletteCount) {
                         do {
                             this->palette[i].b = *p++;
                             this->palette[i].g = *p++;
                             this->palette[i].r = *p++;
                             this->palette[i].a = *p++;
                             i++;
-                        } while (i < this->unk68);
+                        } while (i < this->paletteCount);
                     }
                     break;
                 }
@@ -194,15 +194,15 @@ void GolTgaFile::readToSurface(GolSurface* dstSurface, s32 flipFlag, u8* transCo
     u8* decodeBuf;
     GolSurfaceFormat* pf;
 
-    s32 oob = (dstSurface->unk28 < this->unk44 || dstSurface->unk26 < this->unk40);
+    s32 oob = (dstSurface->unk28 < this->height || dstSurface->unk26 < this->width);
     if (oob) {
         __assert("", NULL, 0, NULL);
     }
 
-    s32 needScale = (this->unk44 != dstSurface->unk28 || this->unk40 != dstSurface->unk26);
+    s32 needScale = (this->height != dstSurface->unk28 || this->width != dstSurface->unk26);
     if (needScale) {
-        scaleX = dstSurface->unk26 / this->unk40;
-        scaleY = dstSurface->unk28 / this->unk44;
+        scaleX = dstSurface->unk26 / this->width;
+        scaleY = dstSurface->unk28 / this->height;
     }
 
     localPf = dstSurface->hdr;
@@ -217,14 +217,14 @@ void GolTgaFile::readToSurface(GolSurface* dstSurface, s32 flipFlag, u8* transCo
     step = stride;
     fileOff = this->dataOffset;
 
-    readBuf = new u8[this->unk48 + 2];
+    readBuf = new u8[this->stride + 2];
     if (readBuf == NULL) {
         __assert("", NULL, 0, NULL);
     }
 
     decodeBuf = readBuf;
     if (this->imageType >= 9) {
-        decodeBuf = new u8[this->unk48 + 2];
+        decodeBuf = new u8[this->stride + 2];
         if (decodeBuf == NULL) {
             __assert("", NULL, 0, NULL);
         }
@@ -238,8 +238,8 @@ void GolTgaFile::readToSurface(GolSurface* dstSurface, s32 flipFlag, u8* transCo
     flipFlag = 0;
     pf = &localPf;
 
-    while ((u32)flipFlag < this->unk44) {
-        if (this->file.readAt(fileOff, readBuf, this->unk48, &dummy) != 0) {
+    while ((u32)flipFlag < this->height) {
+        if (this->file.readAt(fileOff, readBuf, this->stride, &dummy) != 0) {
             dstSurface->unlock();
             __assert("", NULL, 0, NULL);
         }
@@ -285,10 +285,10 @@ void GolTgaFile::decompressTgaRle(u8* src, u8* dst) {
     s32 nextPos;
     u32 j;
 
-    while (pixelPos < this->unk40) {
+    while (pixelPos < this->width) {
         header = *src;
         src++;
-        if (this->unk40 < (u32)(pixelPos + (header & 0x7F) + 1)) {
+        if (this->width < (u32)(pixelPos + (header & 0x7F) + 1)) {
             return;
         }
         if (header & 0x80) {
@@ -360,8 +360,8 @@ void GolTgaFile::readToTiledSurface(TiledSurface* dstSurface, s32 flipFlag, u8* 
 
     u32 dstDim;
     u32 srcDim;
-    s32 needAssert = ((dstDim = dstSurface->totalHeight), (srcDim = this->unk44), srcDim != dstDim) ||
-                     ((dstDim = dstSurface->totalWidth), (srcDim = this->unk40), srcDim != dstDim);
+    s32 needAssert = ((dstDim = dstSurface->totalHeight), (srcDim = this->height), srcDim != dstDim) ||
+                     ((dstDim = dstSurface->totalWidth), (srcDim = this->width), srcDim != dstDim);
     if (needAssert) {
         __assert("", NULL, 0, NULL);
     }
@@ -372,7 +372,7 @@ void GolTgaFile::readToTiledSurface(TiledSurface* dstSurface, s32 flipFlag, u8* 
     this->setupConversion(pfPtr, transColor);
 
     if (pfPtr->paletteMask != 0) {
-        if (this->unk68 != 0) {
+        if (this->paletteCount != 0) {
             for (r = 0; r < dstSurface->rowCount; r++) {
                 for (c = 0; c < dstSurface->colCount; c++) {
                     GolSurface* tile = dstSurface->getTile(r, c);
@@ -405,18 +405,18 @@ void GolTgaFile::readToTiledSurface(TiledSurface* dstSurface, s32 flipFlag, u8* 
 
     fileOff = this->dataOffset;
 
-    readBuf = new u8[this->unk48 + 2];
+    readBuf = new u8[this->stride + 2];
     if (readBuf == NULL) {
         __assert("", NULL, 0, NULL);
     }
 
-    lineBuf = new u8[(this->unk48 + 2) * 4];
+    lineBuf = new u8[(this->stride + 2) * 4];
     if (lineBuf == NULL) {
         __assert("", NULL, 0, NULL);
     }
 
     if (this->imageType >= 9) {
-        decodeBuf = new u8[this->unk48 + 2];
+        decodeBuf = new u8[this->stride + 2];
         if (decodeBuf == NULL) {
             __assert("", NULL, 0, NULL);
         }
@@ -446,8 +446,8 @@ void GolTgaFile::readToTiledSurface(TiledSurface* dstSurface, s32 flipFlag, u8* 
     scanLine = 0;
     sentinel = 0x7FFFFFFF;
 
-    while (scanLine < this->unk44) {
-        if (this->file.readAt(fileOff, readBuf, this->unk48, &dummy) != 0) {
+    while (scanLine < this->height) {
+        if (this->file.readAt(fileOff, readBuf, this->stride, &dummy) != 0) {
             for (r = 0; r < dstSurface->rowCount; r++) {
                 for (c = 0; c < dstSurface->colCount; c++) {
                     GolSurface* tile = dstSurface->getTile(r, c);
@@ -476,7 +476,7 @@ void GolTgaFile::readToTiledSurface(TiledSurface* dstSurface, s32 flipFlag, u8* 
 
             u32 nPix = rowWidth * scaleX;
             u32 nPixEnd = nPix + xAccum;
-            u32 maxPix = this->unk40 * scaleX;
+            u32 maxPix = this->width * scaleX;
             if (maxPix < nPixEnd) {
                 nPix = maxPix - xAccum;
             }

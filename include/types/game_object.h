@@ -72,8 +72,8 @@ class GameObject : public DispatchEntity {
     /* 0xB0 */ Vec3f dir;                // its orientation in the parent's frame
     /* 0xBC */ Vec3f up;
     /* 0xC8 */ s32 unkC8;
-    /* 0xCC */ u16 unkCC;                // the record's unk48
-    /* 0xCE */ u8 unkCE;                 // the record's unk4A
+    /* 0xCC */ u16 useFlags;                // the record's unk48
+    /* 0xCE */ u8 useSubscribers;                 // the record's unk4A
     /* 0xD0 */ s32 unkD0;                // set by vfunc40; mutes the sounds of GAMEOBJ_SOUND_*
 
     GameObject();

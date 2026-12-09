@@ -56,7 +56,7 @@ void CinemaText::drawContent(GolRenderDevice* dev, s32 x, s32 y, s32 w, s32 h, f
     ColorRGBA white;
 
     if (flags & 0x100) {
-        font->unk38 = color;
+        font->color = color;
     }
     if (text != NULL) {
         dev->drawCString(text, font, x, y, scaleX, scaleY, 0, 0);
@@ -68,7 +68,7 @@ void CinemaText::drawContent(GolRenderDevice* dev, s32 x, s32 y, s32 w, s32 h, f
         white.g = 0xFF;
         white.b = 0xFF;
         white.a = 0xFF;
-        font->unk38 = white;
+        font->color = white;
     }
 }
 

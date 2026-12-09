@@ -13,10 +13,10 @@ class GolRenderDevice;
 struct GolImgFile;
 
 struct GolTexture : public GolSurface {
-    /* 0x30 */ ColorRGBA unk30;
-    /* 0x34 */ u16 unk34;
+    /* 0x30 */ ColorRGBA colorKey;
+    /* 0x34 */ u16 param;
     /* 0x36 */ u16 flags;
-    /* 0x38 */ GolResourceName unk38;
+    /* 0x38 */ GolResourceName imageName;
 
     GolTexture();
     virtual void create(GolRenderDevice* ctx, GolSurfaceFormat* pf, s32 a, s32 b) = 0;

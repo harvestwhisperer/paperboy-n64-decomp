@@ -38,7 +38,7 @@ void MemCardState::enter() {  // differs: levelName's address kept in a saved re
     names = new ObjectNameTable;
     ui = new UiManager;
     ui->setup();
-    Name8_ToBaseName(levelName, gLevelTable->levels[sub->unkE4]->name);
+    Name8_ToBaseName(levelName, gLevelTable->levels[sub->levelIndex]->name);
     Name8_ToString(name, levelName);
     unk18 = new UiCommandRegistry;
     unk18->clearFlag();

@@ -5,27 +5,27 @@ void GolMaterial::exportTo(GolMaterialSettings* dst) {
     dst->flags = this->flags;
     dst->texture = this->texture;
     char* d = (char*)dst;
-    memcpy(d + 8, this->color2.c, 4);
-    memcpy(d + 12, this->color1.c, 4);
-    dst->unk10 = this->unk1C;
-    dst->unk11 = this->unk1D;
-    dst->unk12 = this->unk1E;
-    dst->unk12 = this->unk1E;
-    dst->unk13 = this->unk1F;
-    dst->unk13 = this->unk1F;
+    memcpy(d + 8, this->ambient.c, 4);
+    memcpy(d + 12, this->diffuse.c, 4);
+    dst->alphaFunc = this->alphaFunc;
+    dst->alphaRef = this->alphaRef;
+    dst->srcBlend = this->srcBlend;
+    dst->srcBlend = this->srcBlend;
+    dst->dstBlend = this->dstBlend;
+    dst->dstBlend = this->dstBlend;
 }
 
 void GolMaterial::importFrom(GolRenderDeviceCaps* ctx, GolMaterialSettings* src) {
     s32 cond;
-    this->color2 = src->color2;
-    this->color1 = src->color1;
+    this->ambient = src->ambient;
+    this->diffuse = src->diffuse;
     this->flags = src->flags;
-    this->unk1C = src->unk10;
-    this->unk1D = src->unk11;
-    this->unk1E = src->unk12;
-    this->unk1E = src->unk12;
-    this->unk1F = src->unk13;
-    this->unk1F = src->unk13;
+    this->alphaFunc = src->alphaFunc;
+    this->alphaRef = src->alphaRef;
+    this->srcBlend = src->srcBlend;
+    this->srcBlend = src->srcBlend;
+    this->dstBlend = src->dstBlend;
+    this->dstBlend = src->dstBlend;
 
     if (this->flags & 0x8) {
         this->texture = src->texture;
@@ -41,13 +41,13 @@ void GolMaterial::importFrom(GolRenderDeviceCaps* ctx, GolMaterialSettings* src)
                 cond = tmp < 1;
             }
             if (cond) {
-                this->unk1E = 6;
-                this->unk1F = 8;
+                this->srcBlend = 6;
+                this->dstBlend = 8;
                 this->flags = (this->flags | 0x112) & ~0x224;
             }
             if (ctx->contextFlags & 0x100) {
-                this->unk1C = 2;
-                this->unk1D = 0;
+                this->alphaFunc = 2;
+                this->alphaRef = 0;
                 this->flags = (this->flags | 0x40) & ~0x80;
             }
         }
@@ -60,22 +60,22 @@ GolMaterial::~GolMaterial() {
 }
 
 GolMaterial::GolMaterial() {
-    this->color1.c[0] = (char)0xFF;
-    this->color1.c[1] = (char)0xFF;
-    this->color1.c[2] = (char)0xFF;
-    this->color1.c[3] = (char)0xFF;
-    this->color2.c[0] = (char)0xFF;
-    this->color2.c[1] = (char)0xFF;
-    this->color2.c[2] = (char)0xFF;
-    this->color2.c[3] = (char)0xFF;
+    this->diffuse.c[0] = (char)0xFF;
+    this->diffuse.c[1] = (char)0xFF;
+    this->diffuse.c[2] = (char)0xFF;
+    this->diffuse.c[3] = (char)0xFF;
+    this->ambient.c[0] = (char)0xFF;
+    this->ambient.c[1] = (char)0xFF;
+    this->ambient.c[2] = (char)0xFF;
+    this->ambient.c[3] = (char)0xFF;
     this->unk10 = 0;
     this->flags = 0x50A694;
     this->texture = NULL;
-    this->unk1D = 0;
-    this->unk1C = 0;
-    this->unk1F = 0;
-    this->unk1E = 1;
-    this->unk1F = 0;
+    this->alphaRef = 0;
+    this->alphaFunc = 0;
+    this->dstBlend = 0;
+    this->srcBlend = 1;
+    this->dstBlend = 0;
 }
 
 u32 GolMaterial::func_80021148() {
@@ -90,7 +90,7 @@ u32 GolMaterial::func_80021168() {
     if (this->texture == NULL) {
         return 1;
     }
-    return this->texture->unk34;
+    return this->texture->param;
 }
 
 void GolMaterial::setTexture(GolTexture* texture) {
@@ -115,31 +115,31 @@ void GolMaterial::func_800211B0(s32 val) {
 }
 
 u32 GolMaterial::getSrcBlend() {
-    return this->unk1E;
+    return this->srcBlend;
 }
 
 void GolMaterial::setDstBlend(u8* src) {
-    this->unk1F = *src;
+    this->dstBlend = *src;
 }
 
 u32 GolMaterial::getDstBlend() {
-    return this->unk1F;
+    return this->dstBlend;
 }
 
 void GolMaterial::getTextureName(char* dst) {
-    memcpy(dst, this->unk14, 8);
+    memcpy(dst, this->name, 8);
 }
 
 void GolMaterial::setTextureName(char* src) {
-    memcpy(this->unk14, src, 8);
+    memcpy(this->name, src, 8);
 }
 
 u32 GolMaterial::getDstBlendFactor() {
-    return this->unk1F;
+    return this->dstBlend;
 }
 
 u32 GolMaterial::getSrcBlendFactor() {
-    return this->unk1E;
+    return this->srcBlend;
 }
 
 u32 GolMaterial::func_80021254() {
@@ -207,19 +207,19 @@ u32 GolMaterial::isUnshaded() {
 }
 
 u32 GolMaterial::getAlphaFunc() {
-    return this->unk1C;
+    return this->alphaFunc;
 }
 
 u32 GolMaterial::getAlphaRef() {
-    return this->unk1D;
+    return this->alphaRef;
 }
 
 void GolMaterial::getColor1(char* dst) {
-    memcpy(dst, this->color1.c, 4);
+    memcpy(dst, this->diffuse.c, 4);
 }
 
 void GolMaterial::getColor2(char* dst) {
-    memcpy(dst, this->color2.c, 4);
+    memcpy(dst, this->ambient.c, 4);
 }
 
 u32 GolMaterial::func_80021368() {

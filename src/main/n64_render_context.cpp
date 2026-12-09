@@ -148,7 +148,7 @@ INCLUDE_ASM("src/main/n64_render_context", drawModelScrolled__16N64RenderContext
 // Whether a model's vertex array is camera-facing (types 2 and 3).
 static inline s32 N64RenderContext_isBillboard(GolModelBase* model) {
     s32 result = FALSE;
-    u16 type = model->unkC->unk2;
+    u16 type = model->positions->unk2;
     if (type == 2) {
         result = TRUE;
     } else if (type == 3) {
@@ -202,7 +202,7 @@ void N64RenderContext::emitModel(GolModelEntity* entity, N64DisplayList* dl, s32
         }
         this->mtxF.m[3][2] = pos.z;
         Mtx* proj = &this->unk3A0[this->unkCA0];
-        ((N64Camera*)camera)->getScaledViewProjMtx(proj, entity->scale * entity->anim[idx]->unk40, (f32*)&pos);
+        ((N64Camera*)camera)->getScaledViewProjMtx(proj, entity->scale * entity->anim[idx]->scale, (f32*)&pos);
         this->emitProjection(proj);
     } else {
         entity->getLodMatrix(&this->mtxF, idx);
@@ -236,7 +236,7 @@ void N64RenderContext::emitModel(GolModelEntity* entity, N64DisplayList* dl, s32
         Mtx* bones = &this->mtx[first];
         this->mtxCount = first + skeleton->count;
         if (billboard) {
-            f32 scale = entity->scale * entity->anim[idx]->unk40;
+            f32 scale = entity->scale * entity->anim[idx]->scale;
             ((N64Skeleton*)skeleton)->buildScaledBoneMatrices(&this->mtxF, bones, scale);
             if (this->mtxCount + skeleton->count > 640) {
                 this->mtxCount = 0;
@@ -808,7 +808,7 @@ void N64RenderContext::drawModelTransformed(GolModelEntity* entity, DrawCallback
         this->mtxF.m[3][0] = entity->translation.x;
         this->mtxF.m[3][1] = entity->translation.y;
         this->mtxF.m[3][2] = entity->translation.z;
-        this->unk10F4 = entity->scale * entity->anim[0]->unk40;
+        this->unk10F4 = entity->scale * entity->anim[0]->scale;
     } else {
         entity->getLodMatrix(&this->mtxF, result.pad);
         this->mtxF.m[3][0] = entity->translation.x;
@@ -955,7 +955,7 @@ void N64RenderContext::emitLights(GolMaterial* material, Gfx** pgfx) {
         this->unk1138 = 0;
     }
     Lights3* lights = &this->unk1140[this->unk1138++];
-    Color4 color = material->color2;
+    Color4 color = material->ambient;
     u8 v;
     v = (u32)(color.c[0] * this->unk2D40.r) >> 8;
     lights->a.l.col[0] = v;
@@ -966,7 +966,7 @@ void N64RenderContext::emitLights(GolMaterial* material, Gfx** pgfx) {
     v = (u32)(color.c[2] * this->unk2D40.b) >> 8;
     lights->a.l.col[2] = v;
     lights->a.l.colc[2] = v;
-    color = material->color1;
+    color = material->diffuse;
     Light* light = &lights->l[0];
     for (u32 i = 0; i < this->unk118; i++) {
         v = (u32)(color.c[0] * this->unk2D44[i].r) >> 8;
@@ -1072,14 +1072,14 @@ void N64RenderContext::emitMaterial(GolMaterial* material, Gfx** pgfx) {  // dif
             gDPSetFogColor(gfx++, 0, 0, 0, this->unk134);
         }
     } else if (flags & 0x1000) {
-        if (this->unk134 != material->unk1F) {
+        if (this->unk134 != material->dstBlend) {
             gDPPipeSync(gfx++);
             synced = TRUE;
-            this->unk134 = material->unk1F;
+            this->unk134 = material->dstBlend;
             gDPSetFogColor(gfx++, 0, 0, 0, this->unk134);
         }
     } else if (flags & 0x100) {
-        s32 changed = this->unk144 != material->unk1E && this->unk148 != material->unk1F;
+        s32 changed = this->unk144 != material->srcBlend && this->unk148 != material->dstBlend;
         if (changed) {
             this->unk130 |= 0x200;
         }
@@ -1134,23 +1134,23 @@ void N64RenderContext::emitMaterial(GolMaterial* material, Gfx** pgfx) {  // dif
                 this->unk134 = -1;
             }
             if (flags & 0x100) {
-                u8 blend = material->unk1E;
+                u8 blend = material->srcBlend;
                 s32 additive = FALSE;
                 if (blend == 6) {
-                    additive = material->unk1F == 1;
+                    additive = material->dstBlend == 1;
                 }
                 if (additive) {
                     mode |= 0x20;
                 }
                 this->unk144 = blend;
                 mode |= 2;
-                this->unk148 = material->unk1F;
+                this->unk148 = material->dstBlend;
             }
             if (flags & 0x40) {
                 gDPSetAlphaCompare(gfx++, G_AC_THRESHOLD);
                 mode |= 1;
-                gDPSetBlendColor(gfx++, 0, 0, 0, material->unk1D);
-                this->unk140 = material->unk1D;
+                gDPSetBlendColor(gfx++, 0, 0, 0, material->alphaRef);
+                this->unk140 = material->alphaRef;
             } else if (this->unk130 & 0x40) {
                 gDPSetAlphaCompare(gfx++, G_AC_NONE);
             }

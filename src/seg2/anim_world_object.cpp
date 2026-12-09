@@ -26,7 +26,7 @@ s32 AnimWorldObject::load(ObjectDesc* desc, u8 variant, s32 binary) {
 
     WorldObject::load(desc, variant, binary);
     mgr = gTrackObjManager;
-    parts = (desc->unk64 == 11) << 13;
+    parts = (desc->objectClass == 11) << 13;
     this->variant = variant;
     cur = 0;
     odbMgr = gGameObjectManager;
@@ -57,7 +57,7 @@ s32 AnimWorldObject::load(ObjectDesc* desc, u8 variant, s32 binary) {
             Name8_MakeFileName(path, desc->names[this->variant][part], "ODB");
             if (GolStream::findFile(path) != 8) {
                 odbs[part] = odbMgr->getOdb(desc->names[this->variant][part]);
-                datas[part] = odbs[part]->unk8;
+                datas[part] = odbs[part]->animStates;
             }
         }
     }

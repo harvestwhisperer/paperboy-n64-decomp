@@ -93,11 +93,11 @@ void GolTextureSet::load(GolRenderDevice* device, const char* name, s32 useBinar
                         break;
                 }
             }
-            tex->unk38 = texName;
+            tex->imageName = texName;
             tex->flags = flags;
-            tex->unk34 = unk34;
-            tex->unk30 = color;
-            tex->unk30.a = 0;
+            tex->param = unk34;
+            tex->colorKey = color;
+            tex->colorKey.a = 0;
             tex->flags |= 0x800;
         }
         file->expectToken(TOKEN_CLOSE_BRACE);
@@ -132,9 +132,9 @@ void GolTextureSet::loadImages() {
             }
             tex->flags = flags;
             s32 unk34 = info.unk20;
-            tex->unk34 = unk34;
-            tex->unk30 = info.color;
-            tex->unk30.a = 0;
+            tex->param = unk34;
+            tex->colorKey = info.color;
+            tex->colorKey.a = 0;
             tex->flags |= 0x800;
             this->device->findFormat(&info.format, &format, tex->flags & 0x20);
             this->createTexture(i, &format, info.width, info.height);
@@ -146,7 +146,7 @@ void GolTextureSet::loadImages() {
             if (tex->unk22 & 1) {
                 continue;
             }
-            texName = tex->unk38;
+            texName = tex->imageName;
             if (texName.data[0] == 0) {
                 continue;
             }

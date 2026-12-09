@@ -25,7 +25,7 @@ UiElement* UiElement::getLink(s32 slot) {
             *link = (UiElement*)names->find(rec->names[slot]);
         }
     }
-    if (slot == UI_LINK_BACK && desc->unk64 == 3) {
+    if (slot == UI_LINK_BACK && desc->objectClass == 3) {
         s32 last = FALSE;
         rec = props;
         if (isListItem()) {
@@ -121,15 +121,15 @@ INCLUDE_ASM("src/seg2/ui_element", hideAll__9UiElement);
 #endif
 
 void ObjectRecord_Props4::setStartPos(Vec3f* v) {
-    unk7C.x = v->x;
-    unk7C.y = v->y;
-    unk7C.z = v->z;
+    mapEye.x = v->x;
+    mapEye.y = v->y;
+    mapEye.z = v->z;
 }
 
 void ObjectRecord_Props4::getStartPos(Vec3f* out) {
-    out->x = unk7C.x;
-    out->y = unk7C.y;
-    out->z = unk7C.z;
+    out->x = mapEye.x;
+    out->y = mapEye.y;
+    out->z = mapEye.z;
 }
 
 void ObjectRecord_Props::setHidden(s32 value) {
@@ -151,7 +151,7 @@ ObjectRecord_Props* UiElement::getProps() {
 #ifdef NON_MATCHING
 s32 UiElement::isListItem() {  // differs: kind == 8 is li/beq, not xori/beqz
     UiElement* e = getLink(8);
-    if (e != NULL && e->desc->unk64 == 8) {
+    if (e != NULL && e->desc->objectClass == 8) {
         return TRUE;
     }
     return FALSE;
@@ -161,7 +161,7 @@ INCLUDE_ASM("src/seg2/ui_element", isListItem__9UiElement);
 #endif
 
 s32 UiElement::isList() {
-    return desc->unk64 == 8;
+    return desc->objectClass == 8;
 }
 
 void ObjectRecord_Props2::nextOption() {

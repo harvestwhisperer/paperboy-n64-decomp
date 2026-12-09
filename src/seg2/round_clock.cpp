@@ -43,7 +43,7 @@ inline void TimedEvent::copy(TimedEvent* src) {
 
 // Fills the clock in for the current level: its time limit, the events all free.
 void RoundClock::reset() {
-    LevelInfo* level = gLevelTable->levels[gGameSubContext->unkE4];
+    LevelInfo* level = gLevelTable->levels[gGameSubContext->levelIndex];
     s32 t = level->func_800CDE04();
     s32 i;
 
@@ -55,7 +55,7 @@ void RoundClock::reset() {
     left = t;
     shown = t;
     elapsed = 0;
-    if (level->unk24 == 7) {
+    if (level->kind == 7) {
         unk18 = 9;
     } else {
         unk18 = 4;
@@ -93,7 +93,7 @@ void RoundClock::endRound()  {  // differs: the subtraction is scheduled before 
 
     onRoundEnd();
     grade = gLevelTable->updateGrade();
-    entry = &sub->unk98[sub->unkE4];
+    entry = &sub->unk98[sub->levelIndex];
     if ((s32)entry->unk140 < grade) {
         entry->unk140 = grade;
     }
@@ -171,7 +171,7 @@ void RoundClock::update(u32 ms) {
     }
     if (sub->unkC8 != 0) {
         s32 r = FALSE;
-        if (((LevelInfo*)gGameSubContext->unk5DC)->unk24 == 7) {
+        if (((LevelInfo*)gGameSubContext->unk5DC)->kind == 7) {
             r = gLevelTable->isGoalMet() != 0;
         }
         unk18 = r ? 9 : 4;

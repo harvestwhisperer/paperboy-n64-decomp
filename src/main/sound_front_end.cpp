@@ -26,7 +26,7 @@ void SoundFrontEnd::start() {
         Name8_Copy(name, "ui");
         this->sounds->loadSet(name);
     } else {
-        s32 offset = game->unkE4 * sizeof(gLevelSoundSetsA[0]);
+        s32 offset = game->levelIndex * sizeof(gLevelSoundSetsA[0]);
         if (*((char*)gLevelSoundSetsA + offset) != '\0') {
             this->sounds->loadSet((char*)gLevelSoundSetsA + offset);
         }

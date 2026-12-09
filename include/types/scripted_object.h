@@ -41,8 +41,8 @@ class ScriptedObject : public GameObject {
     /* 0x100 */ f32 slowRate;   // 1/6
     /* 0x104 */ u32 varCount;
     /* 0x108 */ s32* vars;
-    /* 0x10C */ s8 unk10C;
-    /* 0x10D */ s8 unk10D;
+    /* 0x10C */ s8 variantRegion;
+    /* 0x10D */ s8 pathIndex;
     /* 0x10E */ u8 pad10E[2];
     /* 0x110 */ House* slot;
     /* 0x114 */ DispatchEntity* sender;   // the message being handled

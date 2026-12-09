@@ -328,7 +328,7 @@ void DrivingMotion::update(s32 dt) {  // differs: draft (0x3270 bytes): written 
     }
     sub = gGameSubContext;
     player->unk1B8 = 1;
-    level = sub->unkE4;
+    level = sub->levelIndex;
     followRoute = FALSE;
     if (gGameSettings->difficulty == 0 && sub->unk164 == 0 && sub->unk168 == 0 &&
         (level == 1 || level == 3 || level == 5 || level == 7 || level == 9)) {

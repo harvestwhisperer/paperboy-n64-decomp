@@ -17,9 +17,9 @@ void GolImgFile::mapPalette(GolPaletteBase* dstPalette, u8* transColor) {
             if (transColor[0] == this->palette[i].r && transColor[1] == this->palette[i].g && transColor[2] == this->palette[i].b) {
                 transparent = i;
                 if (this->unk94 != 0) {
-                    this->palette[i].r = this->unk9C.r;
-                    this->palette[i].g = this->unk9C.g;
-                    this->palette[i].b = this->unk9C.b;
+                    this->palette[i].r = this->keyReplaceColor.r;
+                    this->palette[i].g = this->keyReplaceColor.g;
+                    this->palette[i].b = this->keyReplaceColor.b;
                     this->palette[i].a = 0;
                 }
                 break;
@@ -194,16 +194,16 @@ void GolImgFile::setupConversion(GolSurfaceFormat* dstPf, u8* transColor) {
             this->unk94 = 1;
             this->unk98 = (s32)transColor[0] >> redShift;
             this->unk99 = (s32)transColor[1] >> greenShift;
-            s32 v1 = ((s32)this->unk9C.r >> redShift) << this->unk84;
+            s32 v1 = ((s32)this->keyReplaceColor.r >> redShift) << this->unk84;
             s32 blue = transColor[2];
             s32 blueShift = 8 - dstBlueWidth;
             this->unk80 = 0;
             this->unk90 = 0;
             this->unkA0 = v1;
-            v1 = v1 | (((s32)this->unk9C.g >> greenShift) << this->unk88);
+            v1 = v1 | (((s32)this->keyReplaceColor.g >> greenShift) << this->unk88);
             this->unk9A = (s32)blue >> blueShift;
             this->unkA0 = v1;
-            this->unkA0 = v1 | (((s32)this->unk9C.b >> blueShift) << this->unk8C);
+            this->unkA0 = v1 | (((s32)this->keyReplaceColor.b >> blueShift) << this->unk8C);
             this->unk70 = dstPf->maskAlpha;
             return;
         }
@@ -296,7 +296,7 @@ void GolImgFile::convertRow(u8* src, u8* dst, GolSurfaceFormat* dstPf) {
 
 void GolImgFile::convertRowRgbTo8(u8* src, u8* dst) {
     u32 pixel, red, green, blue;
-    u8* end = dst + this->unk40;
+    u8* end = dst + this->width;
     if (this->unk94 != 0) {
         while (dst < end) {
             u32 b3;
@@ -358,7 +358,7 @@ void GolImgFile::convertRowRgbTo8(u8* src, u8* dst) {
 
 void GolImgFile::convertRowRgbTo16(u8* src, u16* dst) {
     u32 pixel, red, green, blue;
-    u16* end = dst + this->unk40;
+    u16* end = dst + this->width;
     if (this->unk94 != 0) {
         while (dst < end) {
             u32 b3;
@@ -425,7 +425,7 @@ void GolImgFile::convertRowRgbTo24(u8* src, u8* dst) {
     u32 pixel, red, green, blue;
     u32 i;
     if (this->unk94 != 0) {
-        for (i = 0; i < this->unk40; i++) {
+        for (i = 0; i < this->width; i++) {
             u32 b3;
             pixel = *src;
             src += this->unk6C & 1;
@@ -458,7 +458,7 @@ void GolImgFile::convertRowRgbTo24(u8* src, u8* dst) {
             }
         }
     } else {
-        for (i = 0; i < this->unk40; i++) {
+        for (i = 0; i < this->width; i++) {
             u32 b3;
             pixel = *src;
             src += this->unk6C & 1;
@@ -491,7 +491,7 @@ void GolImgFile::convertRowRgbTo24(u8* src, u8* dst) {
 
 void GolImgFile::convertRowRgbTo32(u8* src, u32* dst) {
     u32 pixel, red, green, blue;
-    u32* end = dst + this->unk40;
+    u32* end = dst + this->width;
     if (this->unk94 != 0) {
         while (dst < end) {
             u32 b3;
@@ -558,7 +558,7 @@ void GolImgFile::convertRowIdx4To8(u8* src, u8* dst) {
     ColorRGBA* e;
     s32 red, green, blue;
     u32 color;
-    u8* end = dst + this->unk40;
+    u8* end = dst + this->width;
     if (this->unk94 != 0) {
         while (dst + 1 < end) {
             e = &this->palette[*src >> 4];
@@ -639,7 +639,7 @@ void GolImgFile::convertRowIdx4To16(u8* src, u16* dst) {
     ColorRGBA* e;
     s32 red, green, blue;
     u32 color;
-    u16* end = dst + this->unk40;
+    u16* end = dst + this->width;
     if (this->unk94 != 0) {
         while (dst + 1 < end) {
             e = &this->palette[*src >> 4];
@@ -722,7 +722,7 @@ void GolImgFile::convertRowIdx4To24(u8* src, u8* dst) {
     u32 color;
     s32 i;
     if (this->unk94 != 0) {
-        for (i = 0; i + 1 < this->unk40; i += 2) {
+        for (i = 0; i + 1 < this->width; i += 2) {
             e = &this->palette[*src >> 4];
             red = e->r >> this->unk74;
             green = e->g >> this->unk78;
@@ -758,7 +758,7 @@ void GolImgFile::convertRowIdx4To24(u8* src, u8* dst) {
                 *dst++ = color;
             }
         }
-        if (i < this->unk40) {
+        if (i < this->width) {
             e = &this->palette[*src >> 4];
             red = e->r >> this->unk74;
             green = e->g >> this->unk78;
@@ -778,7 +778,7 @@ void GolImgFile::convertRowIdx4To24(u8* src, u8* dst) {
             }
         }
     } else {
-        for (i = 0; i + 1 < this->unk40; i += 2) {
+        for (i = 0; i + 1 < this->width; i += 2) {
             e = &this->palette[*src >> 4];
             red = e->r >> this->unk74;
             green = e->g >> this->unk78;
@@ -800,7 +800,7 @@ void GolImgFile::convertRowIdx4To24(u8* src, u8* dst) {
             *dst++ = color >> 8;
             *dst++ = color;
         }
-        if (i < this->unk40) {
+        if (i < this->width) {
             e = &this->palette[*src >> 4];
             red = e->r >> this->unk74;
             green = e->g >> this->unk78;
@@ -819,7 +819,7 @@ void GolImgFile::convertRowIdx4To32(u8* src, u32* dst) {
     ColorRGBA* e;
     s32 red, green, blue;
     u32 color;
-    u32* end = dst + this->unk40;
+    u32* end = dst + this->width;
     if (this->unk94 != 0) {
         while (dst + 1 < end) {
             e = &this->palette[*src >> 4];
@@ -900,7 +900,7 @@ void GolImgFile::convertRowIdx8To24(u8* src, u8* dst) {
     ColorRGBA* e;
     s32 red, green, blue;
     u32 color;
-    u8* end = src + this->unk40;
+    u8* end = src + this->width;
     if (this->unk94 != 0) {
         while (src < end) {
             e = &this->palette[*src++];
@@ -948,7 +948,7 @@ void GolImgFile::scaleRow(u8* buf, s32 scaleX, s32 dstWidth, s32 bitDepth) {
         case 4: {
             s32 halfDst = (u32)dstWidth >> 1;
             out = buf + halfDst - 1;
-            srcWidth = this->unk40;
+            srcWidth = this->width;
             s32 halfSrc = (u32)srcWidth >> 1;
             src = buf + halfSrc - 1;
             s32 t0 = 1;
@@ -986,7 +986,7 @@ void GolImgFile::scaleRow(u8* buf, s32 scaleX, s32 dstWidth, s32 bitDepth) {
         }
         case 8: {
             out = buf + dstWidth - 1;
-            srcWidth = this->unk40;
+            srcWidth = this->width;
             src = buf + srcWidth - 1;
             if (srcWidth <= 0)
                 break;
@@ -1007,7 +1007,7 @@ void GolImgFile::scaleRow(u8* buf, s32 scaleX, s32 dstWidth, s32 bitDepth) {
         case 15:
         case 16: {
             out = buf + (dstWidth << 1) - 2;
-            srcWidth = this->unk40;
+            srcWidth = this->width;
             src = buf + (srcWidth << 1) - 2;
             if (srcWidth <= 0)
                 break;
@@ -1028,7 +1028,7 @@ void GolImgFile::scaleRow(u8* buf, s32 scaleX, s32 dstWidth, s32 bitDepth) {
         case 24: {
             s32 dstBytes = (dstWidth << 1) + dstWidth;
             u8* t0p = buf + dstBytes - 3;
-            srcWidth = this->unk40;
+            srcWidth = this->width;
             s32 srcBytes = (srcWidth << 1) + srcWidth;
             u8* t1p = buf + srcBytes - 3;
             if (srcWidth <= 0)
@@ -1055,7 +1055,7 @@ void GolImgFile::scaleRow(u8* buf, s32 scaleX, s32 dstWidth, s32 bitDepth) {
         }
         case 32: {
             out = buf + (dstWidth << 2) - 4;
-            srcWidth = this->unk40;
+            srcWidth = this->width;
             src = buf + (srcWidth << 2) - 4;
             if (srcWidth <= 0)
                 break;
@@ -1084,7 +1084,7 @@ void GolImgFile::downsampleRows16(u8* src1, u8* src2, u16* dst) {
     u32 red, green, blue;
     u32 sumRed, sumGreen, sumBlue, sumAlpha;
     u32 i;
-    u16* end = dst + (this->unk40 >> 1);
+    u16* end = dst + (this->width >> 1);
     if (this->unk94 != 0) {
         while (dst < end) {
             u32 byte;
@@ -1242,7 +1242,7 @@ void GolImgFile::downsampleRows16(u8* src1, u8* src2, u16* dst) {
 // differs: branch layout and register use in the pixel-pair loop (paperboy-n64 draft)
 void GolImgFile::downsampleRows8(u8* src1, u8* src2, u8* dst) {
     s32 pixels[4];
-    u32 halfWidth = this->unk40 >> 1;
+    u32 halfWidth = this->width >> 1;
     u8* end = dst + halfWidth;
     u8* counter = dst;
     if (dst < end) {
@@ -1274,21 +1274,21 @@ INCLUDE_ASM("src/main/gol_img_file", downsampleRows8__10GolImgFilePUcN21);
 #endif
 
 void GolImgFile::convertImageHalf(u8* src, u8* dst, u32 dstWidth, u32 dstHeight, s32 dstStride, GolSurfaceFormat* dstPf, s32 unused, u8* transColor) {
-    if ((this->unk44 >> 1) != dstHeight || (this->unk40 >> 1) != dstWidth) {
+    if ((this->height >> 1) != dstHeight || (this->width >> 1) != dstWidth) {
         __assert(D_80001628, NULL, 0, NULL);
     }
     setupConversion(dstPf, transColor);
-    u32 halfHeight = this->unk44 >> 1;
-    s32 srcStride2 = this->unk48 << 1;
+    u32 halfHeight = this->height >> 1;
+    s32 srcStride2 = this->stride << 1;
     if (dstPf->paletteMask != 0) {
         for (u32 i = 0; i < halfHeight; i++) {
-            downsampleRows8(src, src + this->unk48, dst);
+            downsampleRows8(src, src + this->stride, dst);
             src += srcStride2;
             dst += dstStride;
         }
     } else {
         for (u32 i = 0; i < halfHeight; i++) {
-            downsampleRows16(src, src + this->unk48, (u16*)dst);
+            downsampleRows16(src, src + this->stride, (u16*)dst);
             src += srcStride2;
             dst += dstStride;
         }
@@ -1298,11 +1298,11 @@ void GolImgFile::convertImageHalf(u8* src, u8* dst, u32 dstWidth, u32 dstHeight,
 void GolImgFile::convertImage(u8* src, u8* dst, u32 dstWidth, u32 dstHeight, s32 dstStride, GolSurfaceFormat* dstPf, GolPaletteBase* palette, s32 flipVertical, u8* transColor) {
     u32 scaleX = 1;
     u32 scaleY = 1;
-    if (this->unk44 != dstHeight || this->unk40 != dstWidth) {
-        scaleY = dstHeight / this->unk44;
-        scaleX = dstWidth / this->unk40;
+    if (this->height != dstHeight || this->width != dstWidth) {
+        scaleY = dstHeight / this->height;
+        scaleX = dstWidth / this->width;
     }
-    if (dstHeight < this->unk44 || dstWidth < this->unk40) {
+    if (dstHeight < this->height || dstWidth < this->width) {
         __assert(D_80001628, NULL, 0, NULL);
     }
     setupConversion(dstPf, transColor);
@@ -1319,7 +1319,7 @@ void GolImgFile::convertImage(u8* src, u8* dst, u32 dstWidth, u32 dstHeight, s32
     u8* srcPtr = src;
     u32 row = 0;
     s32 skipScale = scaleX < 2;
-    while (row < this->unk44) {
+    while (row < this->height) {
         convertRow(srcPtr, dst, dstPf);
         u32 copy;
         if (skipScale == 0) {
@@ -1336,7 +1336,7 @@ void GolImgFile::convertImage(u8* src, u8* dst, u32 dstWidth, u32 dstHeight, s32
         }
         dst += stride;
         row++;
-        srcPtr += this->unk48;
+        srcPtr += this->stride;
     }
 }
 
@@ -1345,12 +1345,12 @@ void GolImgFile::setImage(GolSurfaceFormat* pf, u32 width, u32 height, u32 arg4,
         this->close();
     }
     this->pixelFormat = *pf;
-    this->unk40 = width;
-    this->unk44 = height;
-    this->unk48 = arg4;
+    this->width = width;
+    this->height = height;
+    this->stride = arg4;
     this->unk5A4 = 0;
     this->unk5A8 = 0;
-    this->unk68 = 1 << this->pixelFormat.bitDepth;
+    this->paletteCount = 1 << this->pixelFormat.bitDepth;
     if (palette != NULL && paletteCount != 0) {
         memcpy(this->palette, palette, paletteCount * 4);
     }
@@ -1379,7 +1379,7 @@ void GolImgFile::convertRowIdx8To32(u8* src, u32* dst) {
     ColorRGBA* e;
     s32 red, green, blue;
     u32 color;
-    u32* end = dst + this->unk40;
+    u32* end = dst + this->width;
     if (this->unk94 != 0) {
         while (dst < end) {
             e = &this->palette[*src++];
@@ -1414,7 +1414,7 @@ void GolImgFile::convertRowIdx8To16(u8* src, u16* dst) {
     ColorRGBA* e;
     s32 red, green, blue;
     u32 color;
-    u16* end = dst + this->unk40;
+    u16* end = dst + this->width;
     if (this->unk94 != 0) {
         while (dst < end) {
             e = &this->palette[*src++];
@@ -1449,7 +1449,7 @@ void GolImgFile::convertRowIdx8To8(u8* src, u8* dst) {
     ColorRGBA* e;
     s32 red, green, blue;
     u32 color;
-    u8* end = dst + this->unk40;
+    u8* end = dst + this->width;
     if (this->unk94 != 0) {
         while (dst < end) {
             e = &this->palette[*src++];
@@ -1481,7 +1481,7 @@ void GolImgFile::convertRowIdx8To8(u8* src, u8* dst) {
 }
 
 void GolImgFile::remapRowIdx8(u8* src, u8* dst) {
-    u8* end = dst + this->unk40;
+    u8* end = dst + this->width;
     while (dst < end) {
         *dst = this->unk4A4[*src];
         dst++;
@@ -1490,7 +1490,7 @@ void GolImgFile::remapRowIdx8(u8* src, u8* dst) {
 }
 
 void GolImgFile::expandRowIdx4To8(u8* src, u8* dst) {
-    u8* end = dst + this->unk40;
+    u8* end = dst + this->width;
     u8* dst2 = dst + 1;
     while (dst2 < end) {
         *dst = this->unk4A4[*src >> 4];
@@ -1505,7 +1505,7 @@ void GolImgFile::expandRowIdx4To8(u8* src, u8* dst) {
 }
 
 void GolImgFile::remapRowIdx4(u8* src, u8* dst) {
-    u8* end = dst + ((u32)(this->unk40 + 1) >> 1);
+    u8* end = dst + ((u32)(this->width + 1) >> 1);
     if (dst < end) {
         do {
             u8 lo = this->unk4A4[*src & 0xF];
@@ -1519,7 +1519,7 @@ void GolImgFile::remapRowIdx4(u8* src, u8* dst) {
 }
 
 void GolImgFile::remapRowIdx4Alt(u8* src, u8* dst) {
-    u8* end = dst + ((u32)(this->unk40 + 1) >> 1);
+    u8* end = dst + ((u32)(this->width + 1) >> 1);
     if (dst < end) {
         do {
             u8 lo = this->unk4A4[*src & 0xF];
@@ -1566,21 +1566,21 @@ GolImgFile::~GolImgFile() {
 }
 
 GolImgFile::GolImgFile() {
-    unk40 = 0;
-    unk44 = 0;
-    unk48 = 0;
+    this->width = 0;
+    this->height = 0;
+    this->stride = 0;
     unk94 = 0;
-    unk68 = 0;
+    this->paletteCount = 0;
     unk98 = 0;
     unk99 = 0;
     unk9A = 0;
     unk9B = 0;
     unk70 = 0;
     unk64 = 0;
-    unk9C.r = 0;
-    unk9C.g = 0;
-    unk9C.b = 0;
-    unk9C.a = 0;
+    keyReplaceColor.r = 0;
+    keyReplaceColor.g = 0;
+    keyReplaceColor.b = 0;
+    keyReplaceColor.a = 0;
     unkA0 = 0;
     unk5A4 = 0;
     unk5A8 = 0;
@@ -1607,11 +1607,11 @@ void GolImgFile::func_8001E968() {
 }
 
 s32 GolImgFile::getImageSize() {
-    return this->unk48 * this->unk44;
+    return this->stride * this->height;
 }
 
 void GolImgFile::setColorKey(u8* src) {
-    memcpy(&this->unk9C, src, 4);
+    memcpy(&this->keyReplaceColor, src, 4);
 }
 
 void GolImgFile::setPalette(u8* src) {
@@ -1691,15 +1691,15 @@ void GolImgFile::getFormat(GolSurfaceFormat* out) {
 }
 
 s32 GolImgFile::getHeight() {
-    return this->unk44;
+    return this->height;
 }
 
 s32 GolImgFile::getStride() {
-    return this->unk48;
+    return this->stride;
 }
 
 s32 GolImgFile::getWidth() {
-    return this->unk40;
+    return this->width;
 }
 
 s32 GolImgFile::isOpen() {

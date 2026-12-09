@@ -8,9 +8,9 @@ class GdbModelIndexArray : public GdbModelIndexArrayBase {
   public:
     struct Indices {
         /* 0x0 */ u8 unk0;
-        /* 0x1 */ u8 unk1;
-        /* 0x2 */ u8 unk2;
-        /* 0x3 */ u8 unk3;
+        /* 0x1 */ u8 a;
+        /* 0x2 */ u8 b;
+        /* 0x3 */ u8 c;
     };
 
     /* 0x08 */ GdbModelIndexArray::Indices* unk8;

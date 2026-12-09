@@ -26,23 +26,23 @@ void SfxSet::freeNames() {
 
 void SfxSet::setEffectName(const char* name, u16 i, s32 flag) {
     Name8_ToBaseName(this->names[i], name);
-    this->flags[i] = flag != 0;
+    this->loops[i] = flag != 0;
 }
 
 void SfxSet::allocateNames(u32 count) {
     this->count = count;
     this->names = new char[count][8];
-    this->flags = new s32[this->count];
+    this->loops = new s32[this->count];
 }
 
 // Unloads: frees the flags and the bank.
 void SfxSet::unload() {
     GameMusic* player;
     this->loaded = 0;
-    if (this->flags != NULL) {
-        delete[] this->flags;
+    if (this->loops != NULL) {
+        delete[] this->loops;
     }
-    this->flags = NULL;
+    this->loops = NULL;
     player = gGameMusic;
     this->bank->unload();
     player->destroySoundBank(this->bank);
@@ -73,5 +73,5 @@ SfxSet::SfxSet() {
     this->count = 0;
     this->bank = NULL;
     this->names = NULL;
-    this->flags = NULL;
+    this->loops = NULL;
 }

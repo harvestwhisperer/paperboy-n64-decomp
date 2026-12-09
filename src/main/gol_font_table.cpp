@@ -76,7 +76,7 @@ void GolFontTable::load(GolRenderDevice* device, const char* name, s32 useBinary
                     color.b = file->readInt();
                     break;
                 case 0x2C:
-                    font->unk1C = file->readInt();
+                    font->spacing = file->readInt();
                     break;
                 case 0x2B:
                     this->readCharList(file, chars, &count);
@@ -98,11 +98,11 @@ void GolFontTable::load(GolRenderDevice* device, const char* name, s32 useBinary
             }
         }
         font->unk2C.raw = fontName;
-        font->unk28 = flags;
-        font->unk38 = color2;
+        font->flags = flags;
+        font->color = color2;
         if (flags & 0x20) {
-            font->unk34 = color;
-            font->unk28 |= 0x800;
+            font->colorKey = color;
+            font->flags |= 0x800;
         }
     }
     file->expectToken(TOKEN_CLOSE_BRACE);

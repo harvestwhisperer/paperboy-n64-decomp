@@ -24,16 +24,16 @@ void N64TexVertexArray::read(GolFileParser* parser) {
     }
     memset(unkC, 0, unk0 * sizeof(N64VertexArray_Vertex));
     for (u32 i = 0; i < unk0; i++) {
-        unkC[i].unk0 = (s16)parser->readFloat();
-        unkC[i].unk2 = (s16)parser->readFloat();
-        unkC[i].unk4 = (s16)parser->readFloat();
-        unkC[i].unk8 = (s16)(parser->readFloat() * 127.0f * 32.0f);
-        unkC[i].unkA = (s16)(parser->readFloat() * 127.0f * 32.0f);
-        unkC[i].unk6 = 0;
-        unkC[i].unkC = 0xFF;
-        unkC[i].unkD = 0xFF;
-        unkC[i].unkE = 0xFF;
-        unkC[i].unkF = 0xFF;
+        unkC[i].x = (s16)parser->readFloat();
+        unkC[i].y = (s16)parser->readFloat();
+        unkC[i].z = (s16)parser->readFloat();
+        unkC[i].s = (s16)(parser->readFloat() * 127.0f * 32.0f);
+        unkC[i].t = (s16)(parser->readFloat() * 127.0f * 32.0f);
+        unkC[i].flag = 0;
+        unkC[i].r = 0xFF;
+        unkC[i].g = 0xFF;
+        unkC[i].b = 0xFF;
+        unkC[i].a = 0xFF;
     }
     parser->expectToken(TOKEN_CLOSE_BRACE);
 }
@@ -65,14 +65,14 @@ inline void N64TexVertexArray::allocate(s32 count) {
 }
 
 inline void N64TexVertexArray::getPosition(s32 index, Vec3f* out) {
-    out->x = (f32)unkC[index].unk0;
-    out->y = (f32)unkC[index].unk2;
-    out->z = (f32)unkC[index].unk4;
+    out->x = (f32)unkC[index].x;
+    out->y = (f32)unkC[index].y;
+    out->z = (f32)unkC[index].z;
 }
 
 inline void N64TexVertexArray::getTexCoord(s32 index, Vec3f* out) {
-    out->x = (f32)unkC[index].unk8 * 0.03125f / 127.0f;
-    out->y = (f32)unkC[index].unkA * 0.03125f / 127.0f;
+    out->x = (f32)unkC[index].s * 0.03125f / 127.0f;
+    out->y = (f32)unkC[index].t * 0.03125f / 127.0f;
 }
 
 inline void N64TexVertexArray::getNormal(s32 index, Vec3f* out) {
@@ -82,29 +82,29 @@ inline void N64TexVertexArray::getNormal(s32 index, Vec3f* out) {
 }
 
 inline void N64TexVertexArray::getColor(s32 index, u8* out) {
-    out[0] = unkC[index].unkC;
-    out[1] = unkC[index].unkD;
-    out[2] = unkC[index].unkE;
-    out[3] = unkC[index].unkF;
+    out[0] = unkC[index].r;
+    out[1] = unkC[index].g;
+    out[2] = unkC[index].b;
+    out[3] = unkC[index].a;
 }
 
 inline void N64TexVertexArray::setPosition(s32 index, Vec3f* src) {
-    unkC[index].unk0 = (s16)src->x;
-    unkC[index].unk2 = (s16)src->y;
-    unkC[index].unk4 = (s16)src->z;
+    unkC[index].x = (s16)src->x;
+    unkC[index].y = (s16)src->y;
+    unkC[index].z = (s16)src->z;
 }
 
 inline void N64TexVertexArray::setTexCoord(s32 index, Vec3f* src) {
-    unkC[index].unk8 = (s16)(src->x * 127.0f * 32.0f);
-    unkC[index].unkA = (s16)(src->y * 127.0f * 32.0f);
+    unkC[index].s = (s16)(src->x * 127.0f * 32.0f);
+    unkC[index].t = (s16)(src->y * 127.0f * 32.0f);
 }
 
 inline void N64TexVertexArray::setNormal(s32 index, Vec3f* src) {
 }
 
 inline void N64TexVertexArray::setColor(s32 index, u8* src) {
-    unkC[index].unkC = src[0];
-    unkC[index].unkD = src[1];
-    unkC[index].unkE = src[2];
-    unkC[index].unkF = src[3];
+    unkC[index].r = src[0];
+    unkC[index].g = src[1];
+    unkC[index].b = src[2];
+    unkC[index].a = src[3];
 }

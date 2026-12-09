@@ -171,7 +171,7 @@ void House::hideNotToday() {  // differs: the flag tests' branch layout
     s32 skip = gGameSubContext->unk20;
     for (u32 i = 0; i < objCountA; i++) {
         ScriptedObject* obj = objsA[i];
-        u16 f = obj->unkCC;
+        u16 f = obj->useFlags;
         if (i == 0) {
             f &= ~0x30;
         }

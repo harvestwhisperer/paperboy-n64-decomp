@@ -21,10 +21,10 @@ void N64VertexArray::adjustColors(VertexColorAdjust* adj) {
         color = unk14;
         end = color + unk0 * 4;
         while (color < end) {
-            color[0] = vertex->unkC;
-            color[1] = vertex->unkD;
-            color[2] = vertex->unkE;
-            color[3] = vertex->unkF;
+            color[0] = vertex->r;
+            color[1] = vertex->g;
+            color[2] = vertex->b;
+            color[3] = vertex->a;
             vertex++;
             color += 4;
         }
@@ -55,10 +55,10 @@ void N64VertexArray::adjustColors(VertexColorAdjust* adj) {
         if (c3 >= 256)
             c3 = 255;
 
-        vertex->unkC = c0;
-        vertex->unkD = c1;
-        vertex->unkE = c2;
-        vertex->unkF = c3;
+        vertex->r = c0;
+        vertex->g = c1;
+        vertex->b = c2;
+        vertex->a = c3;
         vertex++;
         color += 4;
     }
@@ -73,10 +73,10 @@ void N64VertexArray::restoreColors(void) {
     N64VertexArray_Vertex* dst = unkC;
     u8* end = src + unk0 * 4;
     while (src < end) {
-        dst->unkC = src[0];
-        dst->unkD = src[1];
-        dst->unkE = src[2];
-        dst->unkF = src[3];
+        dst->r = src[0];
+        dst->g = src[1];
+        dst->b = src[2];
+        dst->a = src[3];
         dst++;
         src += 4;
     }

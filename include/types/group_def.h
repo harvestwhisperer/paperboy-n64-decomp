@@ -10,7 +10,7 @@ class GroupDef {
     /* 0x00 */ char name[8];
     /* 0x08 */ u32 size;
     /* 0x0C */ u8* data;
-    /* 0x10 */ u8 unk10;
+    /* 0x10 */ u8 index;
 
     void alloc(u32 size);
     void setName(const char* name);

@@ -74,7 +74,7 @@ s32 GolModelMaterialTable::findMaterial(const char* name) {
         if (entry == NULL) {
             continue;
         }
-        const char* materialName = entry->unk14;
+        const char* materialName = entry->name;
         memcpy(buf, materialName, 8);
         if (strncmp(name, buf, 8) == 0) {
             return i;

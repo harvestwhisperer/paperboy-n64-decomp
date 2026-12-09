@@ -131,7 +131,7 @@ void RoundHud::draw() {
         font->unk14 = 2;
         font->unkC = 0;
         font->scale = 1.0f;
-        if (gLevelTable->levels[gGameSubContext->unkE4]->unk24 == tricks) {
+        if (gLevelTable->levels[gGameSubContext->levelIndex]->kind == tricks) {
             font->draw(ui->unk9E, sub, unk2C, unk30 + 1.0f, 1.5f);
         } else {
             font->draw(ui->unk9E, scor, unk2C + 2.0f, unk30, 1.5f);
@@ -153,13 +153,13 @@ void RoundHud::draw() {
     if (gGameSession->unk90 == 1) {
         gTextRenderer->draw("CAMERA CONTROL MODE", scor, 0.0f, 0.0f, 1.5f);
     }
-    u32 level = gGameSubContext->unkE4;
+    u32 level = gGameSubContext->levelIndex;
     if (level != 11 && level != 18 && level != 27) {
         drawMiniMap();
     }
     drawMapScreen();
     gUiManager->setHudCamera();
-    if (gGameSubContext->unkE4 == 0) {
+    if (gGameSubContext->levelIndex == 0) {
         gTutorial->draw();
     }
 }
@@ -219,7 +219,7 @@ void RoundHud::drawTime(TextRenderer* font, Unk_800C3A18* round) {
             sprintf(text, "%2d", seconds);
         }
         f32 scale = 1.9f;
-        if (gGameSubContext->unkE4 != 0 && left < 11) {
+        if (gGameSubContext->levelIndex != 0 && left < 11) {
             scale = (11 - seconds) * 0.3f + 1.9f;
         }
         font->scale = scale;
@@ -284,12 +284,12 @@ INCLUDE_RODATA("src/seg2/ui_manager", D_800B6330);
 void RoundHud::drawScore(TextRenderer* font, ObjectNameTable* names) {
     char count[0x20];
     char goal[0x20];
-    u32 level = gGameSubContext->unkE4;
+    u32 level = gGameSubContext->levelIndex;
     font->unkC = 0;
     font->scale = 1.5f;
     font->unk14 = 3;
     LevelInfo* info = gLevelTable->levels[level];
-    s32 kind = info->unk24;
+    s32 kind = info->kind;
     u32 grade = gLevelTable->calcGrade();
     if (kind != 3 && medal < grade) {
         Player* player = gPlayer;
@@ -356,23 +356,23 @@ void RoundHud::drawScore(TextRenderer* font, ObjectNameTable* names) {
             switch (medal) {
             case 1:
                 next = 6;
-                target = info->unk34;
+                target = info->grade2;
                 colour = 1;
                 break;
             case 3:
                 next = 5;
-                target = info->unk30;
+                target = info->grade1;
                 colour = 5;
                 break;
             case 2:
                 next = 1;
-                target = info->unk30;
+                target = info->grade1;
                 colour = 5;
                 break;
             case 0:
                 next = 3;
                 colour = 6;
-                target = info->unk38;
+                target = info->grade3;
                 break;
             }
             break;
@@ -445,13 +445,13 @@ void RoundHud::drawScore(TextRenderer* font, ObjectNameTable* names) {
     GameSubContext* sub2 = gGameSubContext;
     star[1] = '\0';
     font->scale = 1.6f;
-    if (sub2->testLevelFlagAt(0, (u8)sub2->unkE4) != 0) {
+    if (sub2->testLevelFlagAt(0, (u8)sub2->levelIndex) != 0) {
         font->draw(star, this->sub, -2.0f, -2.0f, 1.5f);
     }
-    if (sub2->testLevelFlagAt(1, (u8)sub2->unkE4) != 0) {
+    if (sub2->testLevelFlagAt(1, (u8)sub2->levelIndex) != 0) {
         font->draw(star, this->sub, -0.5f, -2.0f, 1.5f);
     }
-    if (sub2->testLevelFlagAt(2, (u8)sub2->unkE4) != 0) {
+    if (sub2->testLevelFlagAt(2, (u8)sub2->levelIndex) != 0) {
         font->draw(star, this->sub, -1.25f, -3.5f, 1.5f);
     }
 }
@@ -598,7 +598,7 @@ INCLUDE_ASM("src/seg2/ui_manager", drawPowerUp__8RoundHudP15ObjectNameTable);
 // "LIFI" fireflies, "LIZO" zombies, "LIFR" frogs, "MBOX"); the "IHLT" flash counts down.
 void RoundHud::drawBonusIcons(ObjectNameTable* names, UiManager* ui) {
     GameObject* icon = NULL;
-    switch (gLevelTable->getHazard((u8)gGameSubContext->unkE4)) {
+    switch (gLevelTable->getHazard((u8)gGameSubContext->levelIndex)) {
     case 1:
         icon = names->find("LIAL");
         break;
@@ -783,7 +783,7 @@ void RoundHud::offsetPowerUpIcon() {
 // differs: the else value is loaded before the test instead of in its own branch
 void RoundHud::offsetSubText() {
     f32 x;
-    if (gLevelTable->levels[gGameSubContext->unkE4]->unk24 == 1) {
+    if (gLevelTable->levels[gGameSubContext->levelIndex]->kind == 1) {
         x = 12.0f;
     } else {
         x = -1.0f;
@@ -992,7 +992,7 @@ UiElement* UiManager::buildElements(ObjectRecord* desc, s32 a2) {
     if (count >= capacity) {
         growItems();
     }
-    switch (od->unk64) {
+    switch (od->objectClass) {
     case 2:
         e = makeCommandItem(desc);
         break;
@@ -1050,9 +1050,9 @@ UiElement* UiManager::buildElements(ObjectRecord* desc, s32 a2) {
         e->reset();
         char base[8];
         char file[16];
-        const char* script = desc->unk4E;
-        if (desc->unk4E[0] == '\0') {
-            script = od->unk8;
+        const char* script = desc->script;
+        if (desc->script[0] == '\0') {
+            script = od->script;
         }
         Name8_ToBaseName(base, script);
         if (base[0] != '\0') {
@@ -1209,7 +1209,7 @@ void UiManager::updateIntro(u32 dt) {
             ChaseCamera* camera = gChaseCamera;
             camera->setBlendRate(100.0f);
             camera->requestSnap();
-            camera->setZoomStep((u8)gGameSettings->getCameraZoom((u8)sub->unkE4));
+            camera->setZoomStep((u8)gGameSettings->getCameraZoom((u8)sub->levelIndex));
             if (sub->unk168 == 0 && sub->unk164 == 0) {
                 camera->unk2A0 = -3.1415927f;
                 camera->setBlendRate(100.0f);
@@ -1217,11 +1217,11 @@ void UiManager::updateIntro(u32 dt) {
             gPlayer->obj->obj->setAnim(0x14);
             LevelInfo* level = (LevelInfo*)sub->unk5DC;
             u8 track = level->pickRandomEntry();
-            sub->unkF0 = track;
+            sub->currentSong = track;
             if (sub->unk168 == 0) {
                 gMusicPlayer->play(track, 1);
             }
-            if (level->unk24 == 3) {
+            if (level->kind == 3) {
                 MusicPlayer_SetTempoFlag(gMusicPlayer, 1);
             }
         }
@@ -1243,10 +1243,10 @@ void UiManager::updateIntro(u32 dt) {
                 gChaseCamera->setBlendRate(100.0f);
                 GameSubContext* s = gGameSubContext;
                 LevelInfo* level = (LevelInfo*)s->unk5DC;
-                s->unkF0 = (u8)level->pickRandomEntry();
+                s->currentSong = (u8)level->pickRandomEntry();
                 gRoundClock->setPaused(0);
                 gInputRouter->replayPlayerInput();
-                if (level->unk24 != 7) {
+                if (level->kind != 7) {
                     Vec3f motion;
                     Vec3f dir;
                     Vec3f up;
@@ -1481,7 +1481,7 @@ void UiManager::enterScreen(UiElement* next) {
     next->setCallerName(screen->props->names[0]);
     prevFocus = focus;
     prevScreen = screen;
-    if (next->desc->unk64 == 3) {
+    if (next->desc->objectClass == 3) {
         ((MenuNameEntry*)next)->setName("");
     }
     for (e = screen; e != NULL; e = e->getLink(UI_LINK_NEXT)) {
@@ -1532,7 +1532,7 @@ void UiManager::placeAtPlayer(UiElement* e, GameObject* anchor, f32 x, f32 y, f3
     pos.x += z * rot.m[2][0];
     pos.y += z * rot.m[2][1];
     pos.z += z * rot.m[2][2];
-    f32 scale = anchor->obj->obj->model->unk40;
+    f32 scale = anchor->obj->obj->model->scale;
     pos.x += root.x * scale;
     pos.y += root.y * scale;
     pos.z = pos.z + root.z * scale + 0.1f;
@@ -1569,8 +1569,8 @@ void UiManager::showLevelSelect() {
     showScreen("OPSC");
     if (sign->getLink(5) != NULL) {
         s32 coins = FALSE;
-        if ((s8)sub->countLevelFlags((u8)sub->unkE4) >= 3) {
-            coins = *(u8*)&sub->pad15C < (s8)sub->countLevelFlags((u8)sub->unkE4);
+        if ((s8)sub->countLevelFlags((u8)sub->levelIndex) >= 3) {
+            coins = *(u8*)&sub->pad15C < (s8)sub->countLevelFlags((u8)sub->levelIndex);
         }
         if (coins) {
             next = sign->getLink(5);
@@ -1607,7 +1607,7 @@ void UiManager::showLevelSelect() {
                 focus = next;
                 return;
             }
-            Name8_Copy(name, ((ObjectRecord_Props4*)right->props)->unk6C);
+            Name8_Copy(name, ((ObjectRecord_Props4*)right->props)->level);
             u8 index = levels->findIndex(name);
             LevelInfo* info = levels->find(name);
             s32 playable = gLevelTable->isAllowedAtDifficulty(index) != 0;
@@ -1617,7 +1617,7 @@ void UiManager::showLevelSelect() {
             if (!gLevelTable->isLevelOpen(index)) {
                 playable = FALSE;
             }
-            if (playable && !levels->isTargetReached(index) && info->unk24 != 7) {
+            if (playable && !levels->isTargetReached(index) && info->kind != 7) {
                 sub->unk5F8 = 0;
                 focus->focusOut();
                 right->focusIn();
@@ -1717,7 +1717,7 @@ void UiManager::returnToLevelSelect() {
 // differs: matches; its "TIME" is updateIntro's literal, which asm keeps
 // TIME's block type is not known: a word at 0x54 (types 3, 5 and 6 have one; read as 3).
 s32 UiManager::getTimeValue() {
-    return ((ObjectRecord_Props3*)gObjectNameTable->find("TIME")->props)->unk54;
+    return ((ObjectRecord_Props3*)gObjectNameTable->find("TIME")->props)->rowSpacing;
 }
 #else
 INCLUDE_ASM("src/seg2/ui_manager", getTimeValue__9UiManager);
@@ -1727,7 +1727,7 @@ INCLUDE_ASM("src/seg2/ui_manager", getTimeValue__9UiManager);
 // differs: matches; its "TIME" is updateIntro's literal, which asm keeps
 // TIME's block type is not known: a word at 0x54 (types 3, 5 and 6 have one; read as 3).
 void UiManager::setTimeValue(s32 value) {
-    ((ObjectRecord_Props3*)gObjectNameTable->find("TIME")->props)->unk54 = value;
+    ((ObjectRecord_Props3*)gObjectNameTable->find("TIME")->props)->rowSpacing = value;
 }
 #else
 INCLUDE_ASM("src/seg2/ui_manager", setTimeValue__9UiManagerl);

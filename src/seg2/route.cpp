@@ -583,7 +583,7 @@ INCLUDE_ASM("src/seg2/route", saveSubscriptions__5RouteP14LevelSlotFlags);
 void Route::loadSubscriptions(LevelSlotFlags* save) {  // differs: the load loop's pointers
     updateStats();
     if (save->unk0 == 0) {
-        subscribeFirst(gLevelTable->levels[gGameSubContext->unkE4]->getStartSubscribers());
+        subscribeFirst(gLevelTable->levels[gGameSubContext->levelIndex]->getStartSubscribers());
         return;
     }
     LevelSlotFlags_Slot* p = save->slots;

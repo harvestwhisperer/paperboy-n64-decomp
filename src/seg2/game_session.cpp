@@ -156,7 +156,7 @@ void GameSession::create(const char* name, s32 arg) {  // differs: register allo
     unk24->init();
     unk28 = new RoundClock;
     if (sub->unk11C != 0 && sub->unk108 != 0) {
-        sub->unkE4 = 0;
+        sub->levelIndex = 0;
     }
     unk48 = new LevelTable;
     switch (gGameSettings->difficulty) {
@@ -181,10 +181,10 @@ void GameSession::create(const char* name, s32 arg) {  // differs: register allo
         char demo[0x20] = "demos\\";
         strcat(demo, sub->unk16C);
         Dmb_Read(demo);
-        sub->unkE4 = unk6C->unk28;
-        srand(unk6C->unk2C);
+        sub->levelIndex = unk6C->level;
+        srand(unk6C->seed);
     }
-    LevelInfo* info = unk48->levels[sub->unkE4];
+    LevelInfo* info = unk48->levels[sub->levelIndex];
     unk28->reset();
     unk28->unk30 = info->unk58 == 0;
     ObjectDesc* desc = unk3C->add();
@@ -192,13 +192,13 @@ void GameSession::create(const char* name, s32 arg) {  // differs: register allo
         char base[8];
         char trackDir[0x50];
         char dir[0x20];
-        Name8_ToBaseName(base, info->unkC);
+        Name8_ToBaseName(base, info->track);
         Name8_Copy(desc->name, base);
-        Name8_Copy(desc->unk8, "TRACK");
+        Name8_Copy(desc->script, "TRACK");
         Name8_ToBaseName(desc->names[0][0], desc);
         ObjectRecord* rec = unk40->add(desc);
-        desc->unk64 = 0x14;
-        desc->unk84 = 1;
+        desc->objectClass = 0x14;
+        desc->passThrough = 1;
         desc->unk90 = 1;
         desc->unk88 = 1;
         strcpy(trackDir, "GAMEDATA\\TRACKS\\");
@@ -227,7 +227,7 @@ void GameSession::create(const char* name, s32 arg) {  // differs: register allo
         unk68 = unk34->makeObject(unk40->add(unk3C->findByClass(0x18)), 1);
         ((GameObject*)unk68)->setPassThrough();
         ((ChaseCamera*)unk68)->follow((ScriptedObject*)gPlayer);
-        f32 farClip = unk48->getFarClip((u8)sub->unkE4);
+        f32 farClip = unk48->getFarClip((u8)sub->levelIndex);
         sub->unkC0 = farClip;
         GolCameraBase* camera = ((ChaseCamera*)unk68)->camera;
         camera->farClip = farClip;
@@ -283,7 +283,7 @@ void GameSession::create(const char* name, s32 arg) {  // differs: register allo
     unk28->addSubscriberTime();
     unk34->startObjects();
     unk2C->table.unk0 = 1;
-    sub->unkEC = sub->unkE4;
+    sub->unkEC = sub->levelIndex;
     unk90 = 0;
     unk8C = 0;
 }
@@ -395,7 +395,7 @@ void GameSession::destroy() {  // differs: 7 instructions short: the headline-pa
     delete unk64;
     unk48->unload();
     delete unk48;
-    gGameContextPtr->unk54.unkE4 = gGameContextPtr->unk54.unkEC;
+    gGameContextPtr->unk54.levelIndex = gGameContextPtr->unk54.unkEC;
     unk2C->shutdown();
     delete unk2C;
     unk30->freeEntries();

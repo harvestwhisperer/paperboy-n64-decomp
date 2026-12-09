@@ -30,15 +30,15 @@ CompiledScript::~CompiledScript() {
 }
 
 CompiledScript::CompiledScript() {
-    unk0 = 0;
-    unk4 = 0xFF;
-    unk5 = 0xFF;
+    event = 0;
+    group = 0xFF;
+    region = 0xFF;
     code = NULL;
     size = 0;
 }
 
 void CompiledScript::freeCode() {
-    unk0 = 0;
+    event = 0;
     if (size != 0) {
         if (code != NULL) {
             delete[] code;
@@ -53,7 +53,7 @@ void CompiledScript::allocCode(u32 size) {
         delete[] code;
         code = NULL;
     }
-    unk0 = 0x27;
+    event = 0x27;
     this->size = size;
     if (size != 0) {
         code = new u8[size];

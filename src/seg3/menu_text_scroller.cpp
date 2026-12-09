@@ -69,9 +69,9 @@ void MenuTextScroller::focusIn() {
     ObjectRecord_Props6* p = (ObjectRecord_Props6*)props;
     first = 0;
     lineHeight = 1.2f;
-    count = p->unk54;
+    count = p->lineCount;
     pos = -10.0f;
-    end = (u32)p->unk54 * lineHeight + 12.0f;
+    end = (u32)p->lineCount * lineHeight + 12.0f;
     UiCommandRegistry* events = gUiCommandRegistry;
     events->run(getProps()->names[0], 0x7A, 0);
 }

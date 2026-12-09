@@ -1,0 +1,158 @@
+# Assets pass 1: field renames from the formats (research/assets/*.md; evidence in docs/resources.md). tools/field_rename.py
+# class	old	new	why
+GolMaterial	color1	diffuse	MDB Diffuse (images)
+GolMaterial	color2	ambient	MDB Ambient
+GolMaterial	unk14	name	load stores the material's name
+GolMaterial	unk1C	alphaFunc	emitMaterial
+GolMaterial	unk1D	alphaRef	emitMaterial
+GolMaterial	unk1E	srcBlend	emitMaterial
+GolMaterial	unk1F	dstBlend	emitMaterial; also the opacity
+GolMaterialSettings	color1	diffuse	as GolMaterial
+GolMaterialSettings	color2	ambient	as GolMaterial
+GolMaterialSettings	unk10	alphaFunc	as GolMaterial
+GolMaterialSettings	unk11	alphaRef	as GolMaterial
+GolMaterialSettings	unk12	srcBlend	as GolMaterial
+GolMaterialSettings	unk13	dstBlend	as GolMaterial
+GolTexture	unk30	colorKey	TDB ColorKey
+GolTexture	unk34	param	TDB Param
+GolTexture	unk38	imageName	TDB texture name
+GolImgFile	unk40	width	BMP header
+GolImgFile	unk44	height	BMP header
+GolImgFile	unk48	stride	row bytes
+GolImgFile	unk68	paletteCount	BMP header
+GolImgFile	unk9C	keyReplaceColor	mapPalette
+GolBmpFile	unk8F0	blockBuffer	LZSS block buffer
+GolBmpFile	unkECC	dataOffset	readHeader
+GolBmpFile	unkED0	imageSize	readHeader
+GolBmpFile	unkED4	compression	0x80 = the archive's LZSS blocks
+GolFontBase	unk14	spaceWidth	FDB
+GolFontBase	unk18	height	FDB
+GolFontBase	unk1C	spacing	FDB
+GolFontBase	unk20	glyphCount	measureGlyphs
+GolFontBase	unk24	glyphs	measureGlyphs
+GolFontBase	unk28	flags	FDB
+GolFontBase	unk34	colorKey	FDB
+GolFontBase	unk38	color	FDB
+GolFontBase_Glyph	unk0	charCode	measureGlyphs
+GolFontBase_Glyph	unk2	x	measureGlyphs
+GolFontBase_Glyph	unkA	width	measureGlyphs
+TiledSurface	unk46	color	images notes
+GolModelBase	unkC	positions	GDB (models)
+GolModelBase	unk10	vertexArray	GDB
+GolModelBase	unk14	faces	GDB
+GolModelBase	unk18	facePlanes	GDB
+GolModelBase	unk1C	commandCount	GDB
+GolModelBase	unk20	commands	GDB command words
+GolModelBase	unk24	boundCenter	GDB
+GolModelBase	unk30	boundRadius	GDB
+GolModelBase	unk34	halfExtent	GDB
+GolModelBase	unk40	scale	GDB Scale
+GolModelBase	unk44	dirtyFlags	setCommand
+N64VertexArray_Vertex	unk0	x	Vtx layout
+N64VertexArray_Vertex	unk2	y	Vtx layout
+N64VertexArray_Vertex	unk4	z	Vtx layout
+N64VertexArray_Vertex	unk6	flag	Vtx layout
+N64VertexArray_Vertex	unk8	s	Vtx layout
+N64VertexArray_Vertex	unkA	t	Vtx layout
+N64VertexArray_Vertex	unkC	r	Vtx layout (nx for lit arrays)
+N64VertexArray_Vertex	unkD	g	Vtx layout (ny)
+N64VertexArray_Vertex	unkE	b	Vtx layout (nz)
+N64VertexArray_Vertex	unkF	a	Vtx layout
+Indices	unk1	a	GDB face: vertex-buffer slot
+Indices	unk2	b	GDB face
+Indices	unk3	c	GDB face
+CmbModelPartData	field20	trackBase	ADB
+CmbModelPartData	field24	frames	ADB Frames
+CmbModelPartData	field26	loopFrames	ADB LoopFrames
+OdbFile	unk8	animStates	ODB 0x2C: AS_* per animation
+OdbRecord	unkC	pos	ODB part
+OdbRecord	unk18	forward	ODB part
+OdbRecord	unk24	up	ODB part
+BbbRecord	unk0	min	BBB box
+BbbRecord	unkC	max	BBB box
+BspTree_Leaf	unk0	first	BDB leaf: first command word
+BspTree_Leaf	unk4	count	BDB leaf
+LevelInfo	unk0	title	UDB Title (levels)
+LevelInfo	unkC	track	UDB Track
+LevelInfo	unk14	number	UDB Number
+LevelInfo	unk18	unlockScore	UDB UnlockScore
+LevelInfo	unk20	startSubscribers	UDB StartSubscribers
+LevelInfo	unk24	kind	UDB Kind
+LevelInfo	unk30	grade1	UDB Grade1 (calcGrade)
+LevelInfo	unk34	grade2	UDB Grade2
+LevelInfo	unk38	grade3	UDB Grade3
+LevelInfo	unk3C	pickCount	UDB Picks
+LevelInfo	unk40	picks	UDB Picks
+LevelInfo	unk44	bgColor1	UDB BgColor1
+LevelInfo	unk48	bgColor2	UDB BgColor2
+LevelInfo	unk4C	bgColor3	UDB BgColor3
+LevelInfo	unk50	bgColor4	UDB BgColor4
+ObjectRecord	unk9	id	LDB Id
+ObjectRecord	unk4E	script	LDB Script
+ObjectRecord	unk4C	poseAnim	LDB PoseAnim
+ObjectRecord	unk4D	poseTime	LDB PoseTime
+ObjectRecord	unk48	useFlags	LDB UseFlags
+ObjectRecord	unk4A	useSubscribers	LDB UseFlags operand
+ObjectRecord	unk70	masks	LDB masked lists
+GameObject	unkCC	useFlags	the record's useFlags
+GameObject	unkCE	useSubscribers	the record's useSubscribers
+ObjectDesc	unk8	script	OCB
+ObjectDesc	unk10	soundBank	OCB (SRB name)
+ObjectDesc	unk64	objectClass	OCB Class (factory)
+ObjectDesc	unk94	spawnCount	OCB spawn
+ObjectDesc	unk9E	spawnName	OCB spawn
+ObjectDesc	unk9A	brightness	OCB
+ObjectDesc	unk84	passThrough	OCB
+LevelDb	unk4	sourceFile	LDB header
+LevelDb	unk8	levelName	LDB header
+LevelDb	unkC	description	LDB header
+LevelDb	unk10	date	LDB header
+LevelDb	unk14	textureFile	LDB header
+ObjectRecord_Props3	unk54	rowSpacing	LDB ScrollList
+ObjectRecord_Props3	unk58	rowsShown	LDB ScrollList
+ObjectRecord_Props4	unk6C	level	LDB LevelSign
+ObjectRecord_Props4	unk7C	mapEye	LDB LevelSign MapEye
+ObjectRecord_Props6	unk54	lineCount	LDB TextLines
+GroundType	unk0	id	PGB
+GroundType	name2	effect	PGB
+DemoRecording	unk28	level	DMB header
+DemoRecording	unk2C	seed	DMB header
+DemoFrame	unkC	hold	DMB
+DemoFrame	unk10	stick	DMB
+DemoEvent	unk0	code	DMB event
+DemoEvent	unk4	time	DMB event
+ObjectBehavior	unk8	behaviors	OBB BehaviorStates (scripts)
+ObjectBehavior	count8	behaviorCount	OBB
+ObjectBehavior	unkC	groups	OBB Groups
+ObjectBehavior	countC	groupCount	OBB
+ObjectBehavior	unk10	paths	OBB Paths
+ObjectBehavior	count10	pathCount	OBB
+ObjectBehavior	unk14	regions	OBB Regions
+ObjectBehavior	count14	regionCount	OBB
+ObjectBehavior	unk18	varIds	OBB Variables
+ObjectBehavior	unk1C	varValues	OBB Variables
+ObjectBehavior	unk20	varNames	OBB Variables
+ObjectBehavior	count1C	varCount	OBB
+ObjectBehavior	unk28	timers	OBB Timers
+ObjectBehavior	count28	timerCount	OBB
+ObjectBehavior	unk2C	motionStates	OBB MotionStates
+ObjectBehavior	count2C	motionStateCount	OBB
+ObjectBehavior	unk50	effectCount	OBB Effects
+ObjectBehavior	unk54	effectNames	OBB Effects
+CompiledScript	unk0	event	OBB trigger
+CompiledScript	unk4	group	OBB trigger
+CompiledScript	unk5	region	OBB trigger
+Path	unk10	global	OBB Global/Local
+GroupDef	unk10	index	OBB group G
+ScriptedObject	unk10C	variantRegion	R opcode
+ScriptedObject	unk10D	pathIndex	P opcode
+GameSubContext	unkF0	currentSong	MusicPlayer::play (audio)
+GameSubContext	unkE4	levelIndex	gLevelSoundSetsA/B index
+MusicBank	unk0	songCount	getSongCount
+MusMusicBank	unk10	songNames	GAMEMSC.MBK names
+MusMusicBank	unk14	songs	MusSong per name
+GameMusic	unk78	isOpen	audio notes
+GameMusic	unk7C	musicBank	audio notes
+GameMusic	unk80	song	audio notes
+SfxSound	flag	atPlayer	SPB
+SfxSet	flags	loops	SMB one-shot/loop

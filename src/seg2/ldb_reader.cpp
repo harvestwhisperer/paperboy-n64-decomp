@@ -87,9 +87,9 @@ void Ldb_ReadProps(s32 slot, ObjectRecord* rec, GolFileParser* parser) {  // dif
             if (slot == 13) {
                 parser->expectToken(5);
                 parser->nextToken();
-                *(f32*)&props->unk54 = parser->readFloat();
+                *(f32*)&props->rowSpacing = parser->readFloat();
                 parser->nextToken();
-                props->unk58 = parser->readInt();
+                props->rowsShown = parser->readInt();
                 parser->expectToken(6);
             } else {
                 strcpy(props->names[slot], (char*)nextString(parser));
@@ -102,7 +102,7 @@ void Ldb_ReadProps(s32 slot, ObjectRecord* rec, GolFileParser* parser) {  // dif
                 parser->expectToken(5);
                 parser->nextToken();
                 u32 n = parser->readInt();
-                props->unk54 = n;
+                props->lineCount = n;
                 for (u8 i = 0; i < n; i++) {
                     strcpy((char*)&props->entries[i], (char*)nextString(parser));
                 }
@@ -134,7 +134,7 @@ void Ldb_ReadProps(s32 slot, ObjectRecord* rec, GolFileParser* parser) {  // dif
                 Vec3f v;
                 f32 pair[2];
                 parser->expectToken(5);
-                strcpy(props->unk6C, (char*)nextString(parser));
+                strcpy(props->level, (char*)nextString(parser));
                 parser->nextToken();
                 v.x = parser->readFloat();
                 v.y = parser->readFloat();
@@ -303,7 +303,7 @@ void Ldb_ReadPaths(GolFileParser* parser, ObjectRecord* rec) {  // differs: the 
     parser->expectToken(8);
     parser->expectToken(7);
     mask = parser->readInt();
-    rec->unk70[0] = mask;
+    rec->masks[0] = mask;
     parser->expectToken(8);
     parser->expectToken(5);
     initMask(&bits, &mask);
@@ -387,7 +387,7 @@ void Ldb_ReadSpheres(GolFileParser* parser, ObjectRecord* rec) {
     parser->expectToken(8);
     parser->expectToken(7);
     mask = parser->readInt();
-    rec->unk70[1] = mask;
+    rec->masks[1] = mask;
     parser->expectToken(8);
     parser->expectToken(5);
     initMask(&bits, &mask);
@@ -424,7 +424,7 @@ void Ldb_ReadDataBlocks(GolFileParser* parser, ObjectRecord* rec) {
     parser->expectToken(8);
     parser->expectToken(7);
     mask = parser->readInt();
-    rec->unk70[2] = mask;
+    rec->masks[2] = mask;
     parser->expectToken(8);
     parser->expectToken(5);
     initMask(&bits, &mask);
@@ -461,7 +461,7 @@ static inline void readValues(GolFileParser* parser, ObjectRecord* rec) {
     parser->expectToken(8);
     parser->expectToken(7);
     mask = parser->readInt();
-    rec->unk70[3] = mask;
+    rec->masks[3] = mask;
     parser->expectToken(8);
     parser->expectToken(5);
     initMask(&bits, &mask);
@@ -555,10 +555,10 @@ void Ldb_ReadObject(ObjectDescDb* db, LevelDb* section, GolFileParser* parser, s
                     rec->unk4B = parser->readInt();
                     break;
                 case 0x3D:
-                    rec->unk4C = parser->readInt();
+                    rec->poseAnim = parser->readInt();
                     break;
                 case 0x3E:
-                    rec->unk4D = parser->readInt();
+                    rec->poseTime = parser->readInt();
                     break;
                 case 0x3F:
                     rec->unk40 = parser->readFloat();
@@ -584,9 +584,9 @@ void Ldb_ReadObject(ObjectDescDb* db, LevelDb* section, GolFileParser* parser, s
                     break;
                 case 0x4F: {
                     u16 flags = parser->readInt();
-                    rec->unk48 = flags;
+                    rec->useFlags = flags;
                     if (flags & 0x7000) {
-                        rec->unk4A = parser->readInt();
+                        rec->useSubscribers = parser->readInt();
                     }
                     break;
                 }
@@ -873,7 +873,7 @@ void Ldb_ReadValues(GolFileParser* parser, ObjectRecord* rec) {
     parser->expectToken(8);
     parser->expectToken(7);
     mask = parser->readInt();
-    rec->unk70[3] = mask;
+    rec->masks[3] = mask;
     parser->expectToken(8);
     parser->expectToken(5);
     initMask(&bits, &mask);

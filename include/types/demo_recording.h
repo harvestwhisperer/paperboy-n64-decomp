@@ -11,8 +11,8 @@ class DemoRecording;
 // demo_recording: an 8-byte element of DemoRecording's shared pool, two words (-1, 0 when built).
 class DemoEvent {
   public:
-    /* 0x0 */ s32 unk0;
-    /* 0x4 */ s32 unk4;
+    /* 0x0 */ s32 code;
+    /* 0x4 */ s32 time;
 
     DemoEvent();
     ~DemoEvent();
@@ -26,8 +26,8 @@ class DemoFrame {
     /* 0x00 */ s32 count;
     /* 0x04 */ DemoEvent* items;
     /* 0x08 */ s32 cursor;
-    /* 0x0C */ s32 unkC;
-    /* 0x10 */ f32 unk10[2];
+    /* 0x0C */ s32 hold;
+    /* 0x10 */ f32 stick[2];
 
     DemoFrame();
     ~DemoFrame();
@@ -53,8 +53,8 @@ class DemoRecording {
     /* 0x1C */ s32 poolSize;
     /* 0x20 */ DemoEvent* pool;
     /* 0x24 */ s32 poolUsed;
-    /* 0x28 */ s32 unk28;
-    /* 0x2C */ s32 unk2C;
+    /* 0x28 */ s32 level;
+    /* 0x2C */ s32 seed;
 
     void release();
     void addEvent(s32 a, s32 b);

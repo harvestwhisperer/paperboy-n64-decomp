@@ -26,10 +26,10 @@ struct BmpHeader {
 struct GolBmpFile : public GolImgFile {
     /* 0x5B0 */ char pathBuf[0x40];
     /* 0x5F0 */ u8 unk5F0[0x300];
-    /* 0x8F0 */ u8 unk8F0[0x5DC];
-    /* 0xECC */ s32 unkECC;
-    /* 0xED0 */ s32 unkED0;
-    /* 0xED4 */ s32 unkED4;
+    /* 0x8F0 */ u8 blockBuffer[0x5DC];
+    /* 0xECC */ s32 dataOffset;
+    /* 0xED0 */ s32 imageSize;
+    /* 0xED4 */ s32 compression;
 
     GolBmpFile();
     void readHeader();

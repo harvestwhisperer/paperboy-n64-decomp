@@ -44,7 +44,7 @@ void FrontEndState::enter() {  // differs: levelName's address kept in a saved r
     ui = new UiManager;
     ui->setup();
     GameSubContext* sub = &gGameContextPtr->unk54;
-    Name8_ToBaseName(levelName, gLevelTable->levels[sub->unkE4]->name);
+    Name8_ToBaseName(levelName, gLevelTable->levels[sub->levelIndex]->name);
     Name8_ToString(name, levelName);
     gUiManager->unkB4 = 0;
     unk18 = new UiCommandRegistry;

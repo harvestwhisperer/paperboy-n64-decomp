@@ -12,14 +12,14 @@
 // The glyph index of character ch (0 when the font has none): binary search of the sorted table.
 static inline s32 findGlyph(GolFontBase* font, u16 ch) {
     s32 lo = 0;
-    s32 hi = font->unk20 - 1;
+    s32 hi = font->glyphCount - 1;
     s32 mid;
 
-    for (mid = font->unk20 >> 1; lo <= hi; mid = (lo + hi) >> 1) {
-        if (font->unk24[mid].unk0 == ch) {
+    for (mid = font->glyphCount >> 1; lo <= hi; mid = (lo + hi) >> 1) {
+        if (font->glyphs[mid].charCode == ch) {
             break;
         }
-        if (ch < font->unk24[mid].unk0) {
+        if (ch < font->glyphs[mid].charCode) {
             hi = mid - 1;
         } else {
             lo = mid + 1;
@@ -34,9 +34,9 @@ static inline s32 findGlyph(GolFontBase* font, u16 ch) {
 // The advance of character ch: the space width or its glyph's width.
 static inline s32 glyphWidth(GolFontBase* font, u16 ch) {
     if (ch == ' ') {
-        return font->unk14;
+        return font->spaceWidth;
     }
-    return font->unk24[::findGlyph(font, ch)].unkA;
+    return font->glyphs[::findGlyph(font, ch)].width;
 }
 
 // Draws str in runs of up to 0x80 glyphs (drawString's body).
@@ -108,8 +108,8 @@ void Font_SetHeap(s32 heap) {
 }
 
 int Font_CompareGlyphs(const void* a, const void* b) {
-    u16 x = ((const GolFontBase_Glyph*)a)->unk0;
-    u16 y = ((const GolFontBase_Glyph*)b)->unk0;
+    u16 x = ((const GolFontBase_Glyph*)a)->charCode;
+    u16 y = ((const GolFontBase_Glyph*)b)->charCode;
     if (x > y) {
         return 1;
     }
@@ -140,14 +140,14 @@ void GolFontBase::drawCString(u8* str, GolRenderDevice* device, s32 x, s32 y, f3
 
 s32 GolFontBase::findGlyph(u16 ch) {
     s32 lo = 0;
-    s32 hi = this->unk20 - 1;
+    s32 hi = this->glyphCount - 1;
     s32 mid;
 
-    for (mid = this->unk20 >> 1; lo <= hi; mid = (lo + hi) >> 1) {
-        if (this->unk24[mid].unk0 == ch) {
+    for (mid = this->glyphCount >> 1; lo <= hi; mid = (lo + hi) >> 1) {
+        if (this->glyphs[mid].charCode == ch) {
             break;
         }
-        if (ch < this->unk24[mid].unk0) {
+        if (ch < this->glyphs[mid].charCode) {
             hi = mid - 1;
         } else {
             lo = mid + 1;
@@ -177,20 +177,20 @@ void GolFontBase::measureCString(u8* str, s32* width, s32* height) {
         return;
     }
     if (height != NULL) {
-        *height = this->unk18;
+        *height = this->height;
     }
     if (width != NULL) {
         len = strlen((char*)str);
         w = 0;
         for (i = 0; i < len; i++) {
             if (str[i] == ' ') {
-                cw = this->unk14;
+                cw = this->spaceWidth;
             } else {
-                cw = this->unk24[findGlyph(str[i])].unkA;
+                cw = this->glyphs[findGlyph(str[i])].width;
             }
-            w += cw + this->unk1C;
+            w += cw + this->spacing;
         }
-        w -= this->unk1C;
+        w -= this->spacing;
         if (w < 0) {
             w = 0;
         }
@@ -219,20 +219,20 @@ void GolFontBase::measureString(GolString* str, s32* width, s32* height) {
         return;
     }
     if (height != NULL) {
-        *height = this->unk18;
+        *height = this->height;
     }
     if (width != NULL) {
         len = str->size();
         w = 0;
         for (i = 0; i < len; i++) {
             if (*str->charAt(i) == ' ') {
-                cw = this->unk14;
+                cw = this->spaceWidth;
             } else {
-                cw = this->unk24[findGlyph(*str->charAt(i))].unkA;
+                cw = this->glyphs[findGlyph(*str->charAt(i))].width;
             }
-            w += cw + this->unk1C;
+            w += cw + this->spacing;
         }
-        w -= this->unk1C;
+        w -= this->spacing;
         if (w < 0) {
             w = 0;
         }
@@ -298,65 +298,65 @@ void GolFontBase::readReferenceColumn(s32* buf, u8* addr, s32 pitch) {
     u32 i;
 
     if (depth == 4) {
-        for (i = 0; i < this->unk18; i++, addr += pitch) {
+        for (i = 0; i < this->height; i++, addr += pitch) {
             buf[i] = *addr >> 4;
         }
     } else {
         u32 mask = (1 << depth) - 1;
-        for (i = 0; i < this->unk18; i++, addr += pitch) {
+        for (i = 0; i < this->height; i++, addr += pitch) {
             buf[i] = (addr[0] | (addr[1] << 8) | (addr[2] << 16) | (addr[3] << 24)) & mask;
         }
     }
 }
 
 void GolFontBase::free() {
-    if (this->unk24 != NULL) {
-        delete[] this->unk24;
-        this->unk24 = NULL;
+    if (this->glyphs != NULL) {
+        delete[] this->glyphs;
+        this->glyphs = NULL;
     }
     this->unk00 = 0;
-    this->unk18 = 0;
-    this->unk20 = 0;
-    this->unk24 = NULL;
-    this->unk14 = 0;
-    this->unk38.r = 0xFF;
-    this->unk38.g = 0xFF;
-    this->unk38.b = 0xFF;
-    this->unk38.a = 0xFF;
+    this->height = 0;
+    this->glyphCount = 0;
+    this->glyphs = NULL;
+    this->spaceWidth = 0;
+    this->color.r = 0xFF;
+    this->color.g = 0xFF;
+    this->color.b = 0xFF;
+    this->color.a = 0xFF;
 }
 
 void GolFontBase::allocGlyphs(s32 arg1) {
-    this->unk20 = arg1;
+    this->glyphCount = arg1;
     Heap_PushId(gFontHeap);
-    this->unk24 = new GolFontBase_Glyph[this->unk20];
+    this->glyphs = new GolFontBase_Glyph[this->glyphCount];
     Heap_PopId();
-    if (this->unk24 == NULL) {
+    if (this->glyphs == NULL) {
         __assert(D_80001530, NULL, 0, NULL);
     }
 }
 
 void GolFontBase::createFromString(const char* a1, GolRenderDevice* a2, u8* color, GolString* str, s32 count) {
-    if (this->unk24 != NULL) {
+    if (this->glyphs != NULL) {
         this->free();
     }
     allocGlyphs(count + 1);
-    this->unk24[0].unk0 = 0x20;
-    for (u32 i = 1; i < this->unk20; i++) {
-        this->unk24[i].unk0 = *str->charAt(i - 1);
+    this->glyphs[0].charCode = 0x20;
+    for (u32 i = 1; i < this->glyphCount; i++) {
+        this->glyphs[i].charCode = *str->charAt(i - 1);
     }
-    this->unk28 = 8;
+    this->flags = 8;
     if (color != NULL) {
-        this->unk28 = 0x28;
-        this->unk34.r = color[0];
-        this->unk34.g = color[1];
-        this->unk34.b = color[2];
-        this->unk34.a = color[3];
+        this->flags = 0x28;
+        this->colorKey.r = color[0];
+        this->colorKey.g = color[1];
+        this->colorKey.b = color[2];
+        this->colorKey.a = color[3];
     }
     this->build(a1, a2);
 }
 
 void GolFontBase::createFromCString(const char* a1, GolRenderDevice* a2, u8* color, u8* str, s32 count) {
-    if (this->unk24 != NULL) {
+    if (this->glyphs != NULL) {
         this->free();
     }
     if (str == NULL) {
@@ -364,29 +364,29 @@ void GolFontBase::createFromCString(const char* a1, GolRenderDevice* a2, u8* col
         count = 0x3F;
     }
     allocGlyphs(count + 1);
-    this->unk24[0].unk0 = 0x20;
-    for (u32 i = 1; i < this->unk20; i++) {
-        this->unk24[i].unk0 = str[i - 1];
+    this->glyphs[0].charCode = 0x20;
+    for (u32 i = 1; i < this->glyphCount; i++) {
+        this->glyphs[i].charCode = str[i - 1];
     }
-    this->unk28 = 8;
+    this->flags = 8;
     if (color != NULL) {
-        this->unk28 = 0x28;
-        this->unk34.r = color[0];
-        this->unk34.g = color[1];
-        this->unk34.b = color[2];
-        this->unk34.a = color[3];
+        this->flags = 0x28;
+        this->colorKey.r = color[0];
+        this->colorKey.g = color[1];
+        this->colorKey.b = color[2];
+        this->colorKey.a = color[3];
     }
     this->build(a1, a2);
 }
 
 void GolFontBase::createFromTable(GolRenderDevice* a1, GolString* str, s32 count) {
-    if (this->unk24 != NULL) {
+    if (this->glyphs != NULL) {
         this->free();
     }
     allocGlyphs(count + 1);
-    this->unk24[0].unk0 = 0x20;
-    for (u32 i = 1; i < this->unk20; i++) {
-        this->unk24[i].unk0 = *str->charAt(i - 1);
+    this->glyphs[0].charCode = 0x20;
+    for (u32 i = 1; i < this->glyphCount; i++) {
+        this->glyphs[i].charCode = *str->charAt(i - 1);
     }
     GolFontBase_DrawPos pos;
     pos.xy = this->unk2C.coords;
@@ -396,14 +396,14 @@ void GolFontBase::createFromTable(GolRenderDevice* a1, GolString* str, s32 count
 
 void GolFontBase::reset() {
     this->unk00 = 0;
-    this->unk18 = 0;
-    this->unk20 = 0;
-    this->unk24 = NULL;
-    this->unk14 = 0;
-    this->unk38.r = 0xFF;
-    this->unk38.g = 0xFF;
-    this->unk38.b = 0xFF;
-    this->unk38.a = 0xFF;
+    this->height = 0;
+    this->glyphCount = 0;
+    this->glyphs = NULL;
+    this->spaceWidth = 0;
+    this->color.r = 0xFF;
+    this->color.g = 0xFF;
+    this->color.b = 0xFF;
+    this->color.a = 0xFF;
 }
 
 GolFontBase::~GolFontBase() {
@@ -413,36 +413,36 @@ GolFontBase::~GolFontBase() {
 GolFontBase::GolFontBase() {
     reset();
     this->unk2C.raw.b[0] = 0;
-    this->unk28 = 0;
-    this->unk1C = 0;
+    this->flags = 0;
+    this->spacing = 0;
 }
 
 void GolFontBase::getColor(ColorRGBA* arg1) {
-    *arg1 = this->unk38;
+    *arg1 = this->color;
 }
 
 void GolFontBase::setColor(ColorRGBA* arg1) {
-    this->unk38 = *arg1;
+    this->color = *arg1;
 }
 
 s32 GolFontBase::isColorKeyed() {
-    return this->unk28 & 0x20;
+    return this->flags & 0x20;
 }
 
 void GolFontBase::setSpacing(s32 arg1) {
-    this->unk1C = arg1;
+    this->spacing = arg1;
 }
 
 s32 GolFontBase::getSpacing() {
-    return this->unk1C;
+    return this->spacing;
 }
 
 s32 GolFontBase::isBuilt() {
-    return this->unk24 != NULL;
+    return this->glyphs != NULL;
 }
 
 s32 GolFontBase::getHeight() {
-    return this->unk18;
+    return this->height;
 }
 
 void GolFontBase::setImageName(Bytes8* arg1) {
@@ -450,10 +450,10 @@ void GolFontBase::setImageName(Bytes8* arg1) {
 }
 
 void GolFontBase::setColorKey(ColorRGBA* arg1) {
-    this->unk34 = *arg1;
-    this->unk28 |= 0x800;
+    this->colorKey = *arg1;
+    this->flags |= 0x800;
 }
 
 void GolFontBase::setFlags(u16 arg1) {
-    this->unk28 = arg1;
+    this->flags = arg1;
 }

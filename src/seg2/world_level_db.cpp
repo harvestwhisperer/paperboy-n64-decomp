@@ -11,8 +11,8 @@
 WorldLevelDb* gWorldLevelDb = NULL;
 
 void* WorldLevelDb::createObject(ObjectRecord* arg, s32 a2) {
-    u8 a = arg->unk4C;
-    u8 b = arg->unk4D;
+    u8 a = arg->poseAnim;
+    u8 b = arg->poseTime;
     ScriptedObject* obj = unk48->makeObject(arg, a2);
     if ((obj->flags >> 5) & 1) {
         obj->setPose(a, b);

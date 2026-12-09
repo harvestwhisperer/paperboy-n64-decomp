@@ -12,11 +12,11 @@ class ObjectDescDb;
 class LevelDb {
   public:
     /* 0x00 */ ObjectDescDb* unk0; // the object database (gObjectDescDb)
-    /* 0x04 */ char* unk4;
-    /* 0x08 */ char* unk8;
-    /* 0x0C */ char* unkC;
-    /* 0x10 */ char* unk10;
-    /* 0x14 */ char* unk14;
+    /* 0x04 */ char* sourceFile;
+    /* 0x08 */ char* levelName;
+    /* 0x0C */ char* description;
+    /* 0x10 */ char* date;
+    /* 0x14 */ char* textureFile;
     /* 0x18 */ char* unk18;
     /* 0x1C */ s32 unk1C;
     /* 0x20 */ s32 unk20;

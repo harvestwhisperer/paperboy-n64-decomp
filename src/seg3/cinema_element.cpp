@@ -87,7 +87,7 @@ void CinemaElement::getJointPosition(s32 joint, Vec3f* out) {
     origin.y = 0.0f;
     origin.z = 0.0f;
     skeleton->pointToRoot(joint, &origin, &local);
-    f32 extent = jointed->anim[0]->unk40;
+    f32 extent = jointed->anim[0]->scale;
     f32 scale = jointed->scale * extent;
     local.x *= scale;
     local.y *= scale;

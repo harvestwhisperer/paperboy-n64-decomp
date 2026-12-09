@@ -39,7 +39,7 @@ s32 UiModelItem::render() {
         pos.x += offset.z * rot.m[2][0];
         pos.y += offset.z * rot.m[2][1];
         pos.z += offset.z * rot.m[2][2];
-        scale = anchor->obj->obj->model->unk40;
+        scale = anchor->obj->obj->model->scale;
         pos.x += root.x * scale;
         pos.y += root.y * scale;
         pos.z = pos.z + root.z * scale + 0.1f;

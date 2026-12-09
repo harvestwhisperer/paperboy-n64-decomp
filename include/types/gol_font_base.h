@@ -25,12 +25,12 @@ union GolFontBase_Pos {
 
 // One glyph of the font's table (sorted by character code).
 struct GolFontBase_Glyph {
-    /* 0x0 */ u16 unk0; // character code
-    /* 0x2 */ u16 unk2; // x in the font image
+    /* 0x0 */ u16 charCode; // character code
+    /* 0x2 */ u16 x; // x in the font image
     /* 0x4 */ u16 unk4; // source surface index (vfunc3)
     /* 0x6 */ u16 unk6;
     /* 0x8 */ u16 unk8;
-    /* 0xA */ u16 unkA; // glyph width
+    /* 0xA */ u16 width; // glyph width
 };
 SIZE_ASSERT(GolFontBase_Glyph, 0xC);
 
@@ -45,15 +45,15 @@ struct GolFontBase {
     /* 0x08 */ u32 unk08;
     /* 0x0C */ u32 unk0C;
     /* 0x10 */ u32 unk10;
-    /* 0x14 */ s32 unk14;
-    /* 0x18 */ s32 unk18;
-    /* 0x1C */ s32 unk1C;
-    /* 0x20 */ u32 unk20;
-    /* 0x24 */ GolFontBase_Glyph* unk24;
-    /* 0x28 */ u32 unk28;
+    /* 0x14 */ s32 spaceWidth;
+    /* 0x18 */ s32 height;
+    /* 0x1C */ s32 spacing;
+    /* 0x20 */ u32 glyphCount;
+    /* 0x24 */ GolFontBase_Glyph* glyphs;
+    /* 0x28 */ u32 flags;
     /* 0x2C */ GolFontBase_Pos unk2C;
-    /* 0x34 */ ColorRGBA unk34;
-    /* 0x38 */ ColorRGBA unk38;
+    /* 0x34 */ ColorRGBA colorKey;
+    /* 0x38 */ ColorRGBA color;
     /* 0x3C */ // vptr
 
     GolFontBase();

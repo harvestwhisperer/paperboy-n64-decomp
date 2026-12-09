@@ -4,7 +4,7 @@
 SfxSound::SfxSound() {
     this->next = NULL;
     this->variant = NULL;
-    this->flag = 0;
+    this->atPlayer = 0;
     this->variantCount = 0;
     this->name[0] = 0;
 }

@@ -25,7 +25,7 @@
 // The level's measure for its grade, kept in unk58: what is left of gRoute's count (kind 0)
 // or unk84 (kind 1).
 static inline s32 calc58(LevelTable* t) {
-    switch (t->levels[gGameSubContext->unkE4]->unk24) {
+    switch (t->levels[gGameSubContext->levelIndex]->kind) {
         case 0: {
             Route* o = gRoute;
             s32 n;
@@ -64,7 +64,7 @@ void LevelTable::load(const char* path) {  // differs: the frame is 0x18 bytes l
     unk48 = gGameObjectManager;
     unk60 = new Route;
     Udb_Read(path, 1);
-    level = levels[sub->unkE4];
+    level = levels[sub->levelIndex];
     if (sub->unk5EC != -1) {
         level->setStartSubscribers(sub->unk5EC);
     }
@@ -74,7 +74,7 @@ void LevelTable::load(const char* path) {  // differs: the frame is 0x18 bytes l
         Name8_Copy(a, "Empty");
     }
     unk60->load(a);
-    unk60->loadSubscriptions(&sub->unk98[sub->unkE4].slots);
+    unk60->loadSubscriptions(&sub->unk98[sub->levelIndex].slots);
     Name8_ToBaseName(b, name);
     Name8_ToString(c, b);
     if (gGameState->loadsLevelData() == 0) {
@@ -116,8 +116,8 @@ void LevelTable::unload() {  // differs: the ROM passes 0 in $a1 to finish (decl
 
     if (sub->getState() == 5 && sub->unk168 == 0 && sub->unk164 == 0 && sub->unk5F0 == 0) {
         unk60->finish();
-        unk60->saveSubscriptions(&sub->unk98[sub->unkE4].slots);
-        if (levels[sub->unkE4]->unk24 == 0) {
+        unk60->saveSubscriptions(&sub->unk98[sub->levelIndex].slots);
+        if (levels[sub->levelIndex]->kind == 0) {
             gRouteMap->markDeliveries();
             gRouteMap->markLostSubscribers();
             Route* o = gRoute;
@@ -170,7 +170,7 @@ s32 LevelTable::isLevelOpen(u8 level) {  // differs: the kind tests are laid out
         }
         return r;
     }
-    kind = levels[level]->unk24;
+    kind = levels[level]->kind;
     if ((u32)kind >= 7) {
         if (kind != 7) {
             return 1;
@@ -186,7 +186,7 @@ INCLUDE_ASM("src/seg2/level_table", isLevelOpen__10LevelTableUc);
 
 // Adds the bonus of the level's kind to the score.
 void LevelTable::addKindBonus() {
-    switch (levels[gGameSubContext->unkE4]->unk24) {
+    switch (levels[gGameSubContext->levelIndex]->kind) {
         case 2:
             unk68 += 250;
             unk70 += 250;
@@ -214,9 +214,9 @@ void LevelTable::addKindBonus() {
 
 // Whether the level's goal is met (unk58 down to 0), or, on level 0, the tutorial's hidden flag.
 s32 LevelTable::isGoalMet() {
-    u8 index = gGameSubContext->unkE4;
+    u8 index = gGameSubContext->levelIndex;
 
-    switch ((u32)levels[index]->unk24) {
+    switch ((u32)levels[index]->kind) {
         case 0:
         case 2:
         case 3:
@@ -238,10 +238,10 @@ s32 LevelTable::isGoalMet() {
 
 // The level's grade 0..3: its measure against the level's three thresholds.
 s32 LevelTable::calcGrade() {
-    LevelInfo* level = levels[gGameSubContext->unkE4];
+    LevelInfo* level = levels[gGameSubContext->levelIndex];
     s32 v = 0;
 
-    switch (level->unk24) {
+    switch (level->kind) {
         case 2:
         case 4:
         case 5:
@@ -260,18 +260,18 @@ s32 LevelTable::calcGrade() {
             v = unk84;
             break;
     }
-    if (v >= level->unk30) {
+    if (v >= level->grade1) {
         return 3;
     }
-    if (v >= level->unk34) {
+    if (v >= level->grade2) {
         return 2;
     }
-    return v >= level->unk38;
+    return v >= level->grade3;
 }
 
 // Enters `score` with the player's name into the level's five best; whether it beats the best.
 s32 LevelTable::enterHighScore(u32 score) {
-    LevelRecord* e = &gGameSubContext->unk98[gGameSubContext->unkE4];
+    LevelRecord* e = &gGameSubContext->unk98[gGameSubContext->levelIndex];
     u32 best = e->entries[0].unk0;
     LevelHighScore tab[6];
     u32 i;
@@ -294,7 +294,7 @@ s32 LevelTable::enterHighScore(u32 score) {
 // Stores the round's results in the level's record.
 void LevelTable::storeResults() {  // differs: gGameSubContext is reloaded earlier
     GameSubContext* sub = gGameSubContext;
-    LevelRecord* e = &sub->unk98[(u8)sub->unkE4];
+    LevelRecord* e = &sub->unk98[(u8)sub->levelIndex];
 
     e->unk4 = (u32*)(unk68 + getExtraScore());
     e->unk8 = unk6C;
@@ -320,11 +320,11 @@ INCLUDE_ASM("src/seg2/level_table", storeResults__10LevelTable);
 void LevelTable::beginRoundSummary() {  // differs: the record's stores are ordered differently
     GameSubContext* sub = gGameSubContext;
     RoundSummary* r = &gGameSettings->unk90;
-    u32 cur = sub->unkE4;
+    u32 cur = sub->levelIndex;
     u8 index = cur;
     LevelRecord* e;
 
-    r->unk0 = levels[index]->unk24;
+    r->unk0 = levels[index]->kind;
     r->unk1 = cur;
     r->unk4 = 0;
     e = &sub->unk98[index];
@@ -347,13 +347,13 @@ INCLUDE_ASM("src/seg2/level_table", beginRoundSummary__10LevelTable);
 // Updates the settings' level record after a round.
 void LevelTable::endRoundSummary() {  // differs: the record's flag tests are laid out differently
     GameSubContext* sub = gGameSubContext;
-    u32 cur = sub->unkE4;
+    u32 cur = sub->levelIndex;
     u8 index = cur;
     RoundSummary* r = &gGameSettings->unk90;
     Route* o;
     s8 v;
 
-    r->unk0 = levels[index]->unk24;
+    r->unk0 = levels[index]->kind;
     r->unk1 = cur;
     o = gRoute;
     o->updateStats();
@@ -426,7 +426,7 @@ s32 LevelTable::isTargetReached(u8 level) {  // differs: the two table addresses
     u8 n;
 
     if (s->unk0 == 0) {
-        n = l->unk20;
+        n = l->startSubscribers;
     } else {
         n = s->countFlag30();
     }
@@ -450,11 +450,11 @@ s32 LevelTable::isScoredLevel() {  // differs: gGameSubContext is loaded into s0
     if (gRouteMap->unk60 == 0) {
         return 0;
     }
-    level = levels[sub->unkE4];
-    if (sub->unkE4 == 0) {
+    level = levels[sub->levelIndex];
+    if (sub->levelIndex == 0) {
         return 0;
     }
-    kind = level->unk24;
+    kind = level->kind;
     if (kind == 7 || kind == 3) {
         return 0;
     }
@@ -479,7 +479,7 @@ s32 LevelTable::getHazard(u8 level) {
 
 void LevelTable::storeGoalMet() {
     GameSettings* s = gGameSettings;
-    u8 index = gGameSubContext->unkE4;
+    u8 index = gGameSubContext->levelIndex;
 
     s->unk20[index] = isGoalMet();
 }
@@ -563,7 +563,7 @@ int LevelTable_CompareScores(const void* a, const void* b) {
 // The current level's best score.
 s32 LevelTable::getBestScore() {  // differs: base and offset are added in the other order
     GameSubContext* sub = gGameSubContext;
-    return ((LevelRecord*)((u32)sub->unk98 + sub->unkE4 * sizeof(LevelRecord)))->entries[0].unk0;
+    return ((LevelRecord*)((u32)sub->unk98 + sub->levelIndex * sizeof(LevelRecord)))->entries[0].unk0;
 }
 #else
 INCLUDE_ASM("src/seg2/level_table", getBestScore__10LevelTable);
@@ -797,7 +797,7 @@ s32 LevelTable::getLastGrade() {
 // One of the unk3C entries of unk40, at random (the gRandTable table).
 u8 LevelInfo::pickRandomEntry() {
     gRandIndex = (gRandIndex + 1) & 0x3FF;
-    return unk40[(u8)gRandTable[gRandIndex] % unk3C];
+    return picks[(u8)gRandTable[gRandIndex] % pickCount];
 }
 
 s32 LevelInfo::func_800CDE04() {
@@ -805,66 +805,66 @@ s32 LevelInfo::func_800CDE04() {
 }
 
 void LevelInfo::setStartSubscribers(s32 v) {
-    unk20 = v;
+    startSubscribers = v;
 }
 
 s32 LevelInfo::getStartSubscribers() {
-    return unk20;
+    return startSubscribers;
 }
 
 u32 LevelInfo::func_800CDE24() {
-    return unk18;
+    return unlockScore;
 }
 
 // Sets unk0 to a copy of s.
 void LevelInfo::func_800CDE30(const char* s) {
-    if (unk0 != NULL) {
-        delete[] unk0;
+    if (title != NULL) {
+        delete[] title;
     }
-    unk0 = new char[strlen(s) + 1];
-    strcpy(unk0, s);
+    title = new char[strlen(s) + 1];
+    strcpy(title, s);
 }
 
 LevelInfo::~LevelInfo() {
-    if (unk0 != NULL) {
-        delete[] unk0;
+    if (title != NULL) {
+        delete[] title;
     }
-    if (unk40 != NULL) {
-        delete[] unk40;
+    if (picks != NULL) {
+        delete[] picks;
     }
 }
 
 LevelInfo::LevelInfo() {
     unk28 = 100;
-    unk3C = 0;
-    unk40 = NULL;
-    unk0 = NULL;
-    unk14 = 0;
-    unk18 = 0;
+    pickCount = 0;
+    picks = NULL;
+    title = NULL;
+    number = 0;
+    unlockScore = 0;
     unk1C = 0;
-    unk20 = 0;
-    unk24 = 0;
+    startSubscribers = 0;
+    this->kind = 0;
     unk54 = 0;
     unk58 = 0;
-    unk30 = 0;
-    unk34 = 0;
-    unk38 = 0;
+    grade1 = 0;
+    grade2 = 0;
+    grade3 = 0;
     name[0] = 0;
-    unkC[0] = 0;
-    unk44.r = 0xC2;
-    unk44.g = 0xCF;
-    unk44.b = 0xFE;
-    unk44.a = 0xFF;
-    unk48.r = 0x12;
-    unk48.g = 0x88;
-    unk48.b = 0xCC;
-    unk48.a = 0xFF;
-    unk4C.r = 0xC2;
-    unk4C.g = 0xCF;
-    unk4C.b = 0xFE;
-    unk4C.a = 0xFF;
-    unk50.r = 0x12;
-    unk50.g = 0x88;
-    unk50.b = 0xCC;
-    unk50.a = 0xFF;
+    track[0] = 0;
+    bgColor1.r = 0xC2;
+    bgColor1.g = 0xCF;
+    bgColor1.b = 0xFE;
+    bgColor1.a = 0xFF;
+    bgColor2.r = 0x12;
+    bgColor2.g = 0x88;
+    bgColor2.b = 0xCC;
+    bgColor2.a = 0xFF;
+    bgColor3.r = 0xC2;
+    bgColor3.g = 0xCF;
+    bgColor3.b = 0xFE;
+    bgColor3.a = 0xFF;
+    bgColor4.r = 0x12;
+    bgColor4.g = 0x88;
+    bgColor4.b = 0xCC;
+    bgColor4.a = 0xFF;
 }

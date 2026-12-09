@@ -193,7 +193,7 @@ Archive facts (all 473 decode, every byte used):
 - Sizes: 64x64 (249), 32x32 (167), 16x16 (51), 8x8 (2), 4x4 (`TRACKOBJ/S/PAPRTEXT`), and three
   screens: `SMALLFNT` 900x14 (the debug font strip), `MOVIES/TITLES/MIDWAY` 320x240 and `LEGAL`
   264x132 (the IDB's).
-- Blocks hold at most 1000 bytes (the reader's block buffer `unk8F0` is 0x5DC bytes; LZSS
+- Blocks hold at most 1000 bytes (the reader's block buffer `blockBuffer` is 0x5DC bytes; LZSS
   input goes to its end, the output to its start); 403 files have only LZSS blocks, 70 also
   raw ones.
 - 9 BMPs also parse as token streams (`PAPRTEXT`, `FONTS/TITLE/FTUB`, `FONTS/PAPER/FNSEMI`,
@@ -236,10 +236,10 @@ Texture [ n ] {
 |---|---|---|---|
 | 0x27 | Texture | list and entry keyword | all |
 | 0x28 | Flip | flags 4: `readToSurface(flip)`, file row 0 to the surface's last row | 290 entries |
-| 0x29 | Param | int into `unk34`, flags 1; nothing reads it on N64 | none |
+| 0x29 | Param | int into `param`, flags 1; nothing reads it on N64 | none |
 | 0x2A | Bmp | flags 8, clears 0x10: `loadImages` reads with `gBmpReader` | all 494 |
 | 0x2B | Tga | flags 0x10, clears 8: `gTgaReader` (without 8) | none |
-| 0x2C | ColorKey r g b | flags 0x20, `unk30`: transparent colour | 254 |
+| 0x2C | ColorKey r g b | flags 0x20, `colorKey`: transparent colour | 254 |
 | 0x2D | Flag100 | flags 0x100; only `GolTexture::func_80029278` reads it, uncalled | 126 |
 | 0x2E | Flag200 | flags 0x200; only `func_8002926C`, uncalled | none |
 
@@ -283,12 +283,12 @@ Material [ n ] {
 | 0x2D | Modulate | | 0x20, clears 0x10: `G_CC_MODULATERGB(A)` | 463 |
 | 0x2E | Decal | | 0x10, clears 0x20: `G_CC_DECALRGB(A)` | 1 |
 | 0x2F | AlphaTest | func [ref] | 0x40, clears 0x80: `G_AC_THRESHOLD`, blend alpha = ref | 0 |
-| 0x30-0x37 | AlphaFunc0-7 | | the function (`unk10`); 0 and 6 take no ref; ignored on N64 | 0 |
+| 0x30-0x37 | AlphaFunc0-7 | | the function (`alphaFunc`); 0 and 6 take no ref; ignored on N64 | 0 |
 | 0x38 | Blend | src dst | 0x2100, clears 0x1200: blended render modes | 0 |
-| 0x39-0x43 | blend factors 0-10 | | `unk12`/`unk13`; 0 Zero, 1 One (the defaults), 6 SrcAlpha and 8 InvSrcAlpha (`importFrom` uses 6/8 for keyed textures; 6 with 1 is additive in `emitMaterial`) | 0 |
+| 0x39-0x43 | blend factors 0-10 | | `srcBlend`/`dstBlend`; 0 Zero, 1 One (the defaults), 6 SrcAlpha and 8 InvSrcAlpha (`importFrom` uses 6/8 for keyed textures; 6 with 1 is additive in `emitMaterial`) | 0 |
 | 0x44 | Bilinear | | 0x400, clears 0x800: `G_TF_BILERP` (default) | 166 |
 | 0x45 | PointFilter | | 0x800, clears 0x400: `G_TF_POINT` | 0 |
-| 0x46 | Opacity | int | 0x1200, clears 0x2100; `unk13`: fog colour alpha, render mode blending by it | 77 |
+| 0x46 | Opacity | int | 0x1200, clears 0x2100; `dstBlend`: fog colour alpha, render mode blending by it | 77 |
 | 0x47 | Flag4000 | | 0x4000; no N64 reader | 0 |
 | 0x48 / 0x49 | Flag8000 / Flag10000 | | 0x8000 (default) / 0x10000, exclusive; no reader | 0 |
 | 0x4A | Flag20000 | | 0x20000; no reader | 0 |
@@ -326,7 +326,7 @@ Each image is a `TiledSurface` (split into tiles the N64 can load), read by
 | 0x29 | Bmp | 8, clears 0x10 | 2 |
 | 0x2A | Tga | 0x10, clears 8 | 0 |
 | 0x2B | ColorKey r g b | 0x20, `colorKey` | 0 |
-| 0x2C | Color r g b | `unk46` (default white) | 0 |
+| 0x2C | Color r g b | `TiledSurface::color` (default white) | 0 |
 
 Named 6/6. One file, `MOVIES/TITLES/INTRO-01.IDB`: `MIDWAY` and `LEGAL` (the title screens).
 Converter: `materials/GAMEDATA/MOVIES/TITLES/INTRO-01.IDB.json`.
@@ -349,10 +349,10 @@ Font [ n ] {
 | 0x27 | Font | list and entry; the name is also the image's | `smallfnt` |
 | 0x28 | Bmp | flags 8, clears 0x10: `build` uses `gBmpReader` | yes |
 | 0x29 | Tga | flags 0x10, clears 8 | |
-| 0x2A | ColorKey r g b | flags 0x20, `unk34` | 0 0 0 |
+| 0x2A | ColorKey r g b | flags 0x20, `colorKey` | 0 0 0 |
 | 0x2B | Chars [ ... ] | `readCharList`: one-character strings or ints (u16), the glyphs after the space in image order | 62 |
-| 0x2C | Spacing n | `unk1C` (`getSpacing`) | 1 |
-| 0x2D | Color r g b | `unk38` (`getColor`, default white) | |
+| 0x2C | Spacing n | `spacing` (`getSpacing`) | 1 |
+| 0x2D | Color r g b | `color` (`getColor`, default white) | |
 
 Named 7/7. Glyphs (`GolFontBase::measureGlyphs`): the image's column 0 is the reference; glyph 0
 is the space, as wide as the run of reference columns at the left (12 in SMALLFNT); the first
@@ -442,7 +442,7 @@ material table of a `.gdb` (`N64Scene`'s material tables).
 | 0x34 | Vertices | `[n] { x y z ... }` | `GdbVertexArray` floats. Unused in GDB (BVB's form) |
 | 0x2D | Faces | `[n] { a b c ... }` | `GdbModelIndexArray`: vertex-*buffer slots* (0..31), not vertex indices |
 | 0x2E | Commands | `[n] { ... }` | `readCommands`, below |
-| 0x33 | Scale | float | `unk40`: the entity matrix is scaled by it (`getLodMatrix`, `getMatrix34Scaled`, bounds). All but `TRACKS/SBBASIC/SBBASIC.GDB` |
+| 0x33 | Scale | float | `scale`: the entity matrix is scaled by it (`getLodMatrix`, `getMatrix34Scaled`, bounds). All but `TRACKS/SBBASIC/SBBASIC.GDB` |
 
 Commands (`readCommands`, one 32-bit word each, top nibble the opcode):
 
@@ -697,12 +697,12 @@ Top level, until 0x33 (any other keyword is a parse error):
 
 | Keyword | Name | Operands | Into |
 |---|---|---|---|
-| 0x27 | SourceFile | string | `LevelDb::unk4` ("game.LDF", "UI.LDF": the text file it was built from) |
-| 0x28 | LevelName | string | `unk8` ("Level1", "Menu1") |
-| 0x29 | Description | string | `unkC` ("Sample LDF File" in every file) |
-| 0x2A | Date | string | `unk10` ("7/28/98") |
+| 0x27 | SourceFile | string | `LevelDb::sourceFile` ("game.LDF", "UI.LDF": the text file it was built from) |
+| 0x28 | LevelName | string | `levelName` ("Level1", "Menu1") |
+| 0x29 | Description | string | `description` ("Sample LDF File" in every file) |
+| 0x2A | Date | string | `date` ("7/28/98") |
 | 0x2B | (none) | string | skipped; no file |
-| 0x2C | TextureFile | string | `unk14` ("game.TDF") |
+| 0x2C | TextureFile | string | `textureFile` ("game.TDF") |
 | 0x2D | SkippedRecords | `[n] {` n × `{` 0x2E..0x31, or 0x32 string int, `}` `}` | dropped (`Ldb_SkipRecords`); no file |
 | 0x91 | Colors | `[n] {` n × r g b `}` | `UiCommandRegistry` colours; no file |
 | 0x66 | Commands | `[n] {` n × name, event keyword, key keyword `}` | `UiCommand`: run by name and event, the key selects the handler (`gUiCommandHandlers`) |
@@ -713,14 +713,14 @@ An object is a run of keywords until `}` (`Ldb_ReadObject`):
 
 | Keyword | Name | Operands | Into |
 |---|---|---|---|
-| 0x34 | Id | string, int | the string is skipped; the int is `ObjectRecord::unk9` → `GameObject::unk64`, the number SCB house keys and `ObjectDescDb::findObject` match |
+| 0x34 | Id | string, int | the string is skipped; the int is `ObjectRecord::id` → `GameObject::unk64`, the number SCB house keys and `ObjectDescDb::findObject` match |
 | 0x35 | (none) | one token | skipped; no file |
 | 0x36 | Desc | string | `desc`: the OCB description of that name, marked used |
 | 0x37 / 0x38 / 0x39 | Position / UpVector / Direction | 3 floats | `setPos`, `setUp`, `setDir`; no file (0x3A is used) |
 | 0x3A | Placement | 9 floats | position, direction, up (`setPos`, `setOrientation`) |
-| 0x3B | Script | string | `unk4E`: the OBB used instead of the description's (386 objects) |
+| 0x3B | Script | string | `script`: the OBB used instead of the description's (386 objects) |
 | 0x3C | (none) | int | `unk4B`; 0 (three objects 6), no reader found |
-| 0x3D / 0x3E | PoseAnim / PoseTime | int | `unk4C`/`unk4D` → `ScriptedObject::setPose(anim, seconds)` (WorldLevelDb only) |
+| 0x3D / 0x3E | PoseAnim / PoseTime | int | `poseAnim`/`poseTime` → `ScriptedObject::setPose(anim, seconds)` (WorldLevelDb only) |
 | 0x3F | Scale | float | `unk40`, default 1.0, never read (name a guess) |
 | 0x40 | (none) | token, int, then 0x53 | dropped; no file |
 | 0x41 | Paths | masked list of paths | `Path` (below) |
@@ -728,7 +728,7 @@ An object is a run of keywords until `}` (`Ldb_ReadObject`):
 | 0x4C | DataBlocks | masked list: name, `[size] {` ints `}` | `GroupDef` bytes |
 | 0x4D | Values | masked list: int each | the object's values |
 | 0x4E | (none) | int | dropped |
-| 0x4F | UseFlags | int, then an int when `& 0x7000` | `unk48`/`unk4A` → `GameObject::unkCC/unkCE` |
+| 0x4F | UseFlags | int, then an int when `& 0x7000` | `useFlags`/`useSubscribers` → `GameObject::useFlags/useSubscribers` |
 | 0x50 | Variant | int | `setVariantOnce` |
 | 0x51 | (none) | token, int | dropped |
 | 0x52 | Coin | | `setCoin(1)` (36 objects) |
@@ -739,7 +739,7 @@ An object is a run of keywords until `}` (`Ldb_ReadObject`):
 | 0x77 | Hidden | int | `setHidden` |
 
 A masked list is `[n] [mask] {` items `}`: item i is read only when bit i of the mask is clear
-(`LdbMask`, `LevelRecord::testFlag`); the mask is also kept in `ObjectRecord::unk70[0..3]` and the
+(`LdbMask`, `LevelRecord::testFlag`); the mask is also kept in `ObjectRecord::masks[0..3]` and the
 skipped entries come from the object's script (`setupPaths`/`setupValues`... in makeObject). Most
 lists are fully masked (`Values [2] [-1] { }`: 4,427 of 4,449).
 
@@ -747,9 +747,9 @@ A path: anchoring 0x4A Relative / 0x4B Absolute (`Path::setRelative`), any 0x42 
 no file), closure 0x43 Closed / 0x44 Open, type 0x45 (type 0) / 0x46 Polyline / 0x47 Spline
 (with a tension float) / 0x48 (type 3), then `[n] {` n × (flag int, 3 floats) `}`.
 
-UseFlags (`GameObject::unkCC`): day bits 0x1/0x2/0x4 at a subscriber's house and 0x10/0x20(/0x40)
+UseFlags (`GameObject::useFlags`): day bits 0x1/0x2/0x4 at a subscriber's house and 0x10/0x20(/0x40)
 at the others (`House::isShownToday`, `hideNotToday`), difficulties 0x100 easy, 0x200 medium,
-0x400 hard (`matchesDifficulty`), 0x1000 more than / 0x2000 fewer than `unk4A` subscribers
+0x400 hard (`matchesDifficulty`), 0x1000 more than / 0x2000 fewer than `useSubscribers` subscribers
 (`matchesSubscriberCount`). The default 0x777 is on 5,931 of 6,470 objects.
 
 The properties block (`ObjectRecord_Props`, UI elements): the first block keyword decides its type
@@ -802,16 +802,16 @@ levels, 73 scenes), `UI\` 6, `EMPTY.OCB` and `EMPTY_TS.OCB` in the root (2,378 d
 | 0x4B | Name | string | `setName`; unset variant model names take it |
 | 0x58 0x59 / 0x68 0x69 / 0x63 0x64 | Model0, Model0b / Model1, Model1b / Model2, Model2b | string | `names[variant][part]`: the model base name (`TRACKOBJ\<first letter>\<name>.*`; variant 1 is a subscriber's house) |
 | 0x3E | Kind | keyword | `kind`: 0x29→1, 0x36→2, 0x4C→3, 0x5D→4, 0x73→5, 0x7D→8, 0x42→9 (9: `GameObjectManager::unk4E0`, `pulsing_object`) |
-| 0x2B | Class | keyword | `unk64`, the class built (31 values; `makeObject`, `buildElements`; OCB.tsv) |
+| 0x2B | Class | keyword | `objectClass`, the class built (31 values; `makeObject`, `buildElements`; OCB.tsv) |
 | 0x78 | (none) | keyword | `unk60`: 0x27→1, 0x31→2, 0x40→3, 0x46→4, 0x48→5, 0x67→6, 0x75→7, 0x79→8, 0x7F→9, 0x80→10; else a parse error |
-| 0x5B | Script | string | `unk8`: the OBB |
-| 0x5C | SoundBank | string | `unk10` |
-| 0x6C / 0x6B | Spawn / SpawnCount | string / int | `unk9E` / `unk94`: objects of another description made ahead (makeObject) |
+| 0x5B | Script | string | `script`: the OBB |
+| 0x5C | SoundBank | string | `soundBank` |
+| 0x6C / 0x6B | Spawn / SpawnCount | string / int | `spawnName` / `spawnCount`: objects of another description made ahead (makeObject) |
 | 0x60 | Points | int | `points` |
-| 0x45 | Brightness | int | `unk9A` → `setBrightness` |
+| 0x45 | Brightness | int | `brightness` → `setBrightness` |
 | 0x52, 0x53, 0x55, 0x6D, 0x2F | (none) | int | `unk7C`, `unk7D`, `unk70`, `unk78`, `unk74` |
 | 0x37 FollowsGround, 0x5A Upright, 0x50 FullSize, 0x66 HasBbb, 0x3A, 0x3B House, 0x3C NoGroundTilt | | Yes/No | flags 1, 2 (No sets it), 0x8000 (No clears it), 0x400, 0x800, 0x1000, 0x2000 |
-| 0x5F PassThrough, 0x28, 0x4D, 0x61 | | Yes/No | `unk84`, `unk88` (`GAMEOBJ_SOUND_8`), `unk80 = 0`, `unk8C` |
+| 0x5F PassThrough, 0x28, 0x4D, 0x61 | | Yes/No | `passThrough`, `unk88` (`GAMEOBJ_SOUND_8`), `unk80 = 0`, `unk8C` |
 | 0x7A | (none) | | `unk20 = 1` |
 | 0x7B | AllResources | | clears flags 0x4000 (`StaticWorldObject::load` asks for parts 0xF, not 9) |
 | 0x38, 0x4E / 0x3D, 0x44 Comment | | token / string | skipped |
@@ -851,20 +851,20 @@ Route settings (`gRoute`): 0x48 Mode1 / 0x49 Mode0 (`Route::mode`), 0x4A..0x4E T
 
 | Keyword | Name | Into |
 |---|---|---|
-| 0x28 | Title | `LevelInfo::unk0` ("AlphaVille"; `_` in a few titles) |
+| 0x28 | Title | `LevelInfo::title` ("AlphaVille"; `_` in a few titles) |
 | 0x29 | Level | `name`: `LEVELS\<name>.LDB/.OCB/.SCB` |
-| 0x2A | Track | `unkC`: the `TRACKS\<track>\` directory and the track's description |
-| 0x2B | Number | `unk14` (= the index) |
-| 0x2C | UnlockScore | `unk18` (`isLevelOpen`), 0 when `GameSubContext::unk10` |
+| 0x2A | Track | `track`: the `TRACKS\<track>\` directory and the track's description |
+| 0x2B | Number | `number` (= the index) |
+| 0x2C | UnlockScore | `unlockScore` (`isLevelOpen`), 0 when `GameSubContext::unk10` |
 | 0x31 | (none) | `unk1C` (`func_800CDE04`; 1 when `unk10`) |
 | 0x2D | (none) | `unk2C` |
-| 0x32 | StartSubscribers | `unk20` |
-| 0x33 | Kind | `unk24` from 0x39 Town→0, 0x3A Stunt→1, 0x3C Hunt→2, 0x3B Obstacle→3, 0x3D Chase→4, 0x3E→5, 0x40→6, 0x3F Boss→7 (names from the levels' titles) |
+| 0x32 | StartSubscribers | `startSubscribers` |
+| 0x33 | Kind | `kind` from 0x39 Town→0, 0x3A Stunt→1, 0x3C Hunt→2, 0x3B Obstacle→3, 0x3D Chase→4, 0x3E→5, 0x40→6, 0x3F Boss→7 (names from the levels' titles) |
 | 0x34 | (none) | `unk28` (default 100) |
-| 0x35..0x38 | BgColor1..4 | `unk44..unk50`, the four vertex colours of "BG" (`LevelState::enter`) |
-| 0x41..0x43 | Grade1..3 | `unk30..unk38` (`calcGrade`) |
+| 0x35..0x38 | BgColor1..4 | `bgColor1..4`, the four vertex colours of "BG" (`LevelState::enter`) |
+| 0x41..0x43 | Grade1..3 | `grade1..3` (`calcGrade`) |
 | 0x44 / 0x45 | (none) | `unk58 = 1` / `unk54 = 1`; no file |
-| 0x46 | Picks | `[n] {` bytes `}` → `unk40`, one picked at random (`pickRandomEntry`) |
+| 0x46 | Picks | `[n] {` bytes `}` → `picks`, one picked at random (`pickRandomEntry`) |
 
 The three files list the same 29 levels in the same order (Training, AlphaVille, ...,
 Invading Neptune, Empty) with different numbers.
@@ -874,7 +874,7 @@ Converter: `levels/GAMEDATA/LEVELS/<file>.UDB.json`, and the level index.
 ### PGB: ground types (1 file, `LEVELS\GROUND.PGB`)
 
 `Pgb_Read`: `0x27 [n] {` n × `{` fields `}` `}` into `gGroundTable` (`GroundType`): 0x28 Name
-string then a keyword kept as the id (`unk0`), 0x29 Effect (`name2`: a MASTER.EDB particle, e.g.
+string then a keyword kept as the id (`id`), 0x29 Effect (`effect`: a MASTER.EDB particle, e.g.
 FXGRASS), 0x2B/0x2A/0x2C floats (`unk4`, `unk8`, `unkC`), 0x2D Reset (`unk20 = 1`; on RESET and
 LAVA), 0x2E/0x2F floats (`unk24`, `unk28`). 13 grounds; their ids are the keywords 0x27..0x33 in
 an order of their own (GRASS 0x27 ... EDGE 0x2E, SIDEWALK 0x2F, WOOD 0x30, OIL 0x31, RAMP 0x32,
@@ -967,8 +967,8 @@ the tables below use the keyword names, `[n] { }` is `beginArray`.
 `<name>.OBB` under the `OBF` directory pushed on the directory stack:
 - `GameObjectManager::getObb` (game_object_manager): one shared, reference-counted
   `ObjectBehavior` per name for the round's objects (`makeObject`), the name being the
-  object record's script override (`ObjectRecord::unk4E`, from the level's OCB) or else the
-  object description's (`ObjectDesc::unk8`);
+  object record's script override (`ObjectRecord::script`, from the level's OCB) or else the
+  object description's (`ObjectDesc::script`);
 - `UiManager` (ui_manager, ~line 1050) for the front end's model items, same rule;
 - the track object: `GameSession` makes an object description named after the track with
   script `TRACK`, so `TRACKS/<track>/OBF/TRACK.OBB` (5 files: only an `Effects` section).
@@ -1003,14 +1003,14 @@ fields, and the code uses the same values (the converter looks code up in `op`, 
 
 | Section | Body | Fills |
 |---|---|---|
-| `Variables [n] {` | n × (`VAR_*` keyword, int) `}` | `ObjectBehavior` variable ids (`unk18` TokenList, `unk20` names) and initial values (`unk1C`). No section: VAR_ATTITUDE = 50, VAR_SUBSCRIBING = 0 |
+| `Variables [n] {` | n × (`VAR_*` keyword, int) `}` | `ObjectBehavior` variable ids (`varIds` TokenList, `varNames` names) and initial values (`varValues`). No section: VAR_ATTITUDE = 50, VAR_SUBSCRIBING = 0 |
 | `Expressions [n] {` | n × script `}` | `scriptsB`: code run by `E n` |
 | `TriggerScripts [n] {` | n × script `}` | `scriptsA`: message handlers |
 | `Regions [n] {` | n × `{ Name "s" Radius f Position x y z Global\|Local }` `}` | `Region` spheres (`setAttached(0/1)`) |
 | `Effects [n] {` | n × `{ Name "s" }` `}` | effect names (8 chars), marked used in `gEffectDatabase` (`MASTER.EDB`) |
 | `Timers [n] {` | n × `{ EVENT EV_* Name "s" Time i LoopTime i LoopCount i }` `}` | `TimedEvent`: kind, time and period (× 0x21: 33 ms ticks), repeat. `Name` is not read: the switch skips it and its string |
-| `Groups [n] {` | n × `{ G i Name "s" Class "s" IDs [n] i... }` `}` | `GroupDef`: `unk10` = G, the class name (objects of that description), ids |
-| `Paths [n] {` | n × `{ Name "s" Global\|Local Fixed\|Spline\|Loose }` `}` | `Path::unk10` (Global = 1), `type` 1..3 |
+| `Groups [n] {` | n × `{ G i Name "s" Class "s" IDs [n] i... }` `}` | `GroupDef`: `paths` = G, the class name (objects of that description), ids |
+| `Paths [n] {` | n × `{ Name "s" Global\|Local Fixed\|Spline\|Loose }` `}` | `Path::global` (Global = 1), `type` 1..3 |
 | `MotionStates [n] {` | n × `MS_*` keyword `}` | the actions (`MotionStateFactory::create(kind)`) |
 | `BehaviorStates [n] {` | n × `{ MotionState i AnimationState AS_* }` `}` | `BehaviorState`: action index, animation token |
 
@@ -1022,9 +1022,9 @@ A **script** is `{ Length n items... }`; `Obb_CompileScript` reads tokens until 
 
 | Token | Code bytes | Meaning |
 |---|---|---|
-| `EVENT EV_*` | none | `CompiledScript::unk0`: the message key the trigger handles |
-| `G i` | none | `unk4`: the sender must be in group i (0xFF: any) |
-| `R i` | none | `unk5`: the last region touched must be i (0xFF: any) |
+| `EVENT EV_*` | none | `CompiledScript::event`: the message key the trigger handles |
+| `G i` | none | `group`: the sender must be in group i (0xFF: any) |
+| `R i` | none | `region`: the last region touched must be i (0xFF: any) |
 | `Repeat i` | `34 i` | a trigger entry for the next i behaviour states |
 | `BYTE [n] { items }` | `28 n items` | a code block of n bytes |
 
@@ -1340,7 +1340,7 @@ effect of that set's bank on a `MusSoundSource`.
   level sets of `gLevelSoundSetsA/B`).
 - Grammar: `EffectNames [ n ] { (Effect "NAME" (OneShot | Loop)) * n }`. Entry i names effect i
   of the set's BFX (counts equal in all 14); the name is cut at '.' to 8 (`Name8_Copy`); `Loop`
-  (0x2A) sets `SfxSet::flags[i]`, which `SfxVoice::assign` copies to `SfxVoice::loop`
+  (0x2A) sets `SfxSet::loops[i]`, which `SfxVoice::assign` copies to `SfxVoice::loop`
   (restarted when it ends); 0x29 is 0 (any other token too).
 - Keywords: 4/4 named (`keywords/SMB.tsv`, tentative). 50 loop effects (GENERAL 23: engines,
   ground rumbles, sirens; UI: RDIOKNB4, VOLTEST).
@@ -1429,5 +1429,5 @@ samples, AUDION64/BOSS1 13).
 
 `gLevelSoundSetsA/B` (`char[28][8]`, main `.data`, read from the us ROM by `sfx`; `sets.json`):
 level k loads General, A[k], B[k] (B[26], B[27] empty). The level index is
-`GameSubContext::unkE4`; songs 0..27 of GAMEMSC.MBK line up with it by name (STTutor ..
+`GameSubContext::levelIndex`; songs 0..27 of GAMEMSC.MBK line up with it by name (STTutor ..
 FTThree), which `sets.json` shows (the song column is a reading, not code evidence).

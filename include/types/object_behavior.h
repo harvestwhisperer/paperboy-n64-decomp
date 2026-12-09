@@ -22,26 +22,26 @@ class ObjectBehavior {
   public:
     /* 0x00 */ CompiledScript* scriptsA;    // count 0x30; looked up by token
     /* 0x04 */ CompiledScript* scriptsB;    // count 0x34
-    /* 0x08 */ BehaviorState* unk8;        // count 0x38
-    /* 0x0C */ GroupDef* unkC;        // count 0x44
-    /* 0x10 */ Path* unk10;       // count 0x48
-    /* 0x14 */ Region* unk14;       // count 0x4C
-    /* 0x18 */ ByteSet* unk18;
-    /* 0x1C */ s32* unk1C;                // count 0x3C, with unk20
-    /* 0x20 */ s32* unk20;
-    /* 0x24 */ u32 count28;
-    /* 0x28 */ TimedEvent* unk28;
-    /* 0x2C */ u8* unk2C;                 // count 0x40
+    /* 0x08 */ BehaviorState* behaviors;        // count 0x38
+    /* 0x0C */ GroupDef* groups;        // count 0x44
+    /* 0x10 */ Path* paths;       // count 0x48
+    /* 0x14 */ Region* regions;       // count 0x4C
+    /* 0x18 */ ByteSet* varIds;
+    /* 0x1C */ s32* varValues;                // count 0x3C, with unk20
+    /* 0x20 */ s32* varNames;
+    /* 0x24 */ u32 timerCount;
+    /* 0x28 */ TimedEvent* timers;
+    /* 0x2C */ u8* motionStates;                 // count 0x40
     /* 0x30 */ u32 countA;
     /* 0x34 */ u32 countB;
-    /* 0x38 */ u32 count8;
-    /* 0x3C */ u32 count1C;
-    /* 0x40 */ u32 count2C;
-    /* 0x44 */ u32 countC;
-    /* 0x48 */ u32 count10;
-    /* 0x4C */ u32 count14;
-    /* 0x50 */ s32 unk50;
-    /* 0x54 */ char (*unk54)[8];      // unk50 effect names
+    /* 0x38 */ u32 behaviorCount;
+    /* 0x3C */ u32 varCount;
+    /* 0x40 */ u32 motionStateCount;
+    /* 0x44 */ u32 groupCount;
+    /* 0x48 */ u32 pathCount;
+    /* 0x4C */ u32 regionCount;
+    /* 0x50 */ s32 effectCount;
+    /* 0x54 */ char (*effectNames)[8];      // unk50 effect names
     /* 0x58 */ char name[8];
 
     ObjectBehavior();
@@ -71,7 +71,7 @@ class ObjectBehavior {
     CompiledScript* getExpression(s32 i);
     CompiledScript* findTriggerScript(s32 token);
     CompiledScript* getTriggerScript(s32 i);
-    void setScripts(CompiledScript* a, BehaviorState* b, u32 countA, u32 count8);
+    void setScripts(CompiledScript* a, BehaviorState* b, u32 countA, u32 behaviorCount);
     void setName(const char* name);
 };
 SIZE_ASSERT(ObjectBehavior, 0x60);

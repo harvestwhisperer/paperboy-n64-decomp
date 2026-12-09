@@ -7,9 +7,9 @@
 // (0x27: none), two bytes and a byte-code buffer of `size` bytes. Element of the script arrays
 // of ScriptCache's nodes.
 struct CompiledScript {
-    /* 0x0 */ s32 unk0;
-    /* 0x4 */ u8 unk4;
-    /* 0x5 */ u8 unk5;
+    /* 0x0 */ s32 event;
+    /* 0x4 */ u8 group;
+    /* 0x5 */ u8 region;
     /* 0x8 */ u8* code;
     /* 0xC */ u32 size;
 

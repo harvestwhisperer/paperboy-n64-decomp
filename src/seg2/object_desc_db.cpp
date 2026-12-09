@@ -162,7 +162,7 @@ ObjectDesc* ObjectDescDb::find(const char* name) {
 ObjectDesc* ObjectDescDb::findByClass(s32 unk64) {
     u32 i;
     for (i = 0; i < capacity; i++) {
-        if (descs[i] != NULL && descs[i]->unk64 == unk64) {
+        if (descs[i] != NULL && descs[i]->objectClass == unk64) {
             break;
         }
     }

@@ -15,7 +15,7 @@ void OdbFile::setName(const char* name) {
 }
 
 void OdbFile::allocTable() {
-    unk8 = new TokenList;
+    animStates = new TokenList;
 }
 
 void OdbFile::allocRecords(u32 count) {
@@ -26,10 +26,10 @@ void OdbFile::allocRecords(u32 count) {
 }
 
 void OdbFile::release() {
-    if (unk8 != NULL) {
-        unk8->clear();
-        delete unk8;
-        unk8 = NULL;
+    if (animStates != NULL) {
+        animStates->clear();
+        delete animStates;
+        animStates = NULL;
     }
     if (records != NULL) {
         delete[] records;
@@ -39,7 +39,7 @@ void OdbFile::release() {
 }
 
 OdbFile::OdbFile() {
-    unk8 = NULL;
+    animStates = NULL;
     records = NULL;
     count = 0;
     name[0] = '\0';
@@ -94,7 +94,7 @@ void ObjectDesc::addObject(GameObject* obj) {
     if (head == NULL) {
         head = obj;
         tail = obj;
-        if (unk64 == 0xE) {
+        if (objectClass == 0xE) {
             cur = obj;
         }
     } else {
@@ -125,15 +125,15 @@ void ObjectDesc::allocParts(s32 count) {
 }
 
 void ObjectDesc::setSpawnName(const char* s) {
-    Name8_Copy(unk9E, s);
+    Name8_Copy(spawnName, s);
 }
 
 void ObjectDesc::setSoundBank(const char* s) {
-    Name8_Copy(unk10, s);
+    Name8_Copy(soundBank, s);
 }
 
 void ObjectDesc::func_800F49F4(const char* s) {
-    Name8_Copy(unk8, s);
+    Name8_Copy(script, s);
 }
 
 // Names the description; resource names not given yet take the name.
@@ -181,7 +181,7 @@ ObjectDesc::ObjectDesc() {  // differs: the names[] clearing loop: the ROM walks
     unk8C = 1;
     kind = 0;
     unk60 = 0;
-    unk64 = 0;
+    objectClass = 0;
     unk68 = 0;
     unk6C = 0;
     unk70 = 0;
@@ -189,24 +189,24 @@ ObjectDesc::ObjectDesc() {  // differs: the names[] clearing loop: the ROM walks
     unk78 = 0;
     unk7C = 0;
     unk7D = 0;
-    unk84 = 0;
+    passThrough = 0;
     unk88 = 0;
     unk90 = 0;
-    unk94 = 0;
+    spawnCount = 0;
     count = 0;
     made = 0;
     partCount = 0;
     flags = 0;
-    unk9A = 0;
+    brightness = 0;
     points = 0;
     head = NULL;
     tail = NULL;
     cur = NULL;
     parts = NULL;
     name[0] = '\0';
-    unk8[0] = '\0';
-    unk10[0] = '\0';
-    unk9E[0] = '\0';
+    script[0] = '\0';
+    soundBank[0] = '\0';
+    spawnName[0] = '\0';
 }
 #else
 INCLUDE_ASM("src/seg2/object_desc", __10ObjectDesc);

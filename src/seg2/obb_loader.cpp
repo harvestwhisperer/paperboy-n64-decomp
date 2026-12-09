@@ -66,10 +66,10 @@ void Obb_Load(ObjectBehavior* obj, const char* name) {  // differs: register all
                 p->expectToken(8);
                 p->expectToken(5);
                 Region* region = NULL;
-                obj->count14 = count;
+                obj->regionCount = count;
                 if (count != 0) {
                     obj->allocRegions(count);
-                    region = obj->unk14;
+                    region = obj->regions;
                 }
                 for (u32 i = 0; i < count; i++) {
                     parser.expectToken(5);
@@ -106,15 +106,15 @@ void Obb_Load(ObjectBehavior* obj, const char* name) {  // differs: register all
                 u32 count = p->readInt();
                 p->expectToken(8);
                 p->expectToken(5);
-                obj->unk50 = count;
-                obj->unk54 = (char(*)[8]) new char[count * 8];
+                obj->effectCount = count;
+                obj->effectNames = (char(*)[8]) new char[count * 8];
                 EffectDatabase* db = gEffectDatabase;
                 for (u32 i = 0; i < count; i++) {
                     parser.expectToken(5);
                     while ((token = p->nextToken()) != 6) {
                         if (token == 0x38) {
-                            Name8_Copy(obj->unk54[i], (char*)nextString(p));
-                            db->findByName(obj->unk54[i])->unk4 = 1;
+                            Name8_Copy(obj->effectNames[i], (char*)nextString(p));
+                            db->findByName(obj->effectNames[i])->unk4 = 1;
                         }
                     }
                 }
@@ -131,16 +131,16 @@ void Obb_Load(ObjectBehavior* obj, const char* name) {  // differs: register all
                     while ((token = parser.nextToken()) != 6) {
                         switch (token) {
                             case 0x62:
-                                obj->unk28[i].time = parser.readInt() * 0x21;
+                                obj->timers[i].time = parser.readInt() * 0x21;
                                 break;
                             case 0x66:
-                                obj->unk28[i].kind = parser.nextToken();
+                                obj->timers[i].kind = parser.nextToken();
                                 break;
                             case 0x63:
-                                obj->unk28[i].period = parser.readInt() * 0x21;
+                                obj->timers[i].period = parser.readInt() * 0x21;
                                 break;
                             case 0x64:
-                                obj->unk28[i].repeat = parser.readInt();
+                                obj->timers[i].repeat = parser.readInt();
                                 break;
                         }
                     }
@@ -158,7 +158,7 @@ void Obb_Load(ObjectBehavior* obj, const char* name) {  // differs: register all
                     while ((token = parser.nextToken()) != 6) {
                         switch (token) {
                             case 0x44:
-                                obj->unkC[i].unk10 = parser.readInt();
+                                obj->groups[i].index = parser.readInt();
                                 break;
                             case 0x38:
                                 nextString(&parser);
@@ -166,16 +166,16 @@ void Obb_Load(ObjectBehavior* obj, const char* name) {  // differs: register all
                             case 0x37: {
                                 char groupName[8];
                                 Name8_Copy(groupName, (char*)nextString(&parser));
-                                obj->unkC[i].setName(groupName);
+                                obj->groups[i].setName(groupName);
                                 break;
                             }
                             case 0x36: {
                                 parser.expectToken(7);
                                 u32 n = parser.readInt();
                                 parser.expectToken(8);
-                                obj->unkC[i].alloc(n);
+                                obj->groups[i].alloc(n);
                                 for (u32 j = 0; j < n; j++) {
-                                    obj->unkC[i].data[j] = parser.readInt();
+                                    obj->groups[i].data[j] = parser.readInt();
                                 }
                                 break;
                             }
@@ -190,7 +190,7 @@ void Obb_Load(ObjectBehavior* obj, const char* name) {  // differs: register all
                 p->expectToken(8);
                 p->expectToken(5);
                 obj->allocPaths(count);
-                Path* path = obj->unk10;
+                Path* path = obj->paths;
                 for (u32 i = 0; i < count; i++) {
                     parser.expectToken(5);
                     while ((token = parser.nextToken()) != 6) {
@@ -199,10 +199,10 @@ void Obb_Load(ObjectBehavior* obj, const char* name) {  // differs: register all
                                 nextString(&parser);
                                 break;
                             case 0x3D:
-                                path->unk10 = 1;
+                                path->global = 1;
                                 break;
                             case 0x3E:
-                                path->unk10 = 0;
+                                path->global = 0;
                                 break;
                             case 0x3F:
                                 path->type = 1;
@@ -224,17 +224,17 @@ void Obb_Load(ObjectBehavior* obj, const char* name) {  // differs: register all
                 u32 count = p->readInt();
                 obj->allocVariables(count);
                 p->expectToken(8);
-                if (obj->count1C == 0) {
-                    obj->unk1C = NULL;
+                if (obj->varCount == 0) {
+                    obj->varValues = NULL;
                 } else {
-                    obj->unk18->alloc(count);
+                    obj->varIds->alloc(count);
                 }
                 parser.expectToken(5);
                 for (u32 i = 0; i < count; i++) {
                     token = parser.nextToken();
-                    obj->unk20[i] = (s32)findKeywordName(token, "VAR_");
-                    obj->unk18->setAt(token, i);
-                    obj->unk1C[i] = parser.readInt();
+                    obj->varNames[i] = (s32)findKeywordName(token, "VAR_");
+                    obj->varIds->setAt(token, i);
+                    obj->varValues[i] = parser.readInt();
                 }
                 break;
             }
@@ -243,7 +243,7 @@ void Obb_Load(ObjectBehavior* obj, const char* name) {  // differs: register all
                 u32 count = p->readInt();
                 p->expectToken(8);
                 obj->allocMotionStates(count);
-                u8* states = obj->unk2C;
+                u8* states = obj->motionStates;
                 p->expectToken(5);
                 for (u32 i = 0; i < count; i++) {
                     *states++ = parser.nextToken();
@@ -261,7 +261,7 @@ void Obb_Load(ObjectBehavior* obj, const char* name) {  // differs: register all
                     p->expectToken(0x30);
                     s32 id = p->readInt();
                     p->expectToken(0x32);
-                    obj->unk8[i].set(id, p->nextToken());
+                    obj->behaviors[i].set(id, p->nextToken());
                     p->expectToken(6);
                 }
                 break;
@@ -301,15 +301,15 @@ void Obb_Load(ObjectBehavior* obj, const char* name) {  // differs: register all
         parser.expectToken(6);
     }
     parser.close();
-    if (obj->count1C == 0) {
+    if (obj->varCount == 0) {
         obj->allocVariables(2);
-        obj->unk18->alloc(2);
-        obj->unk20[0] = (s32) "VAR_ATTITUDE";
-        obj->unk18->setAt(0x2C, 0);
-        obj->unk1C[0] = 0x32;
-        obj->unk20[1] = (s32) "VAR_SUBSCRIBING";
-        obj->unk18->setAt(0x31, 1);
-        obj->unk1C[1] = 0;
+        obj->varIds->alloc(2);
+        obj->varNames[0] = (s32) "VAR_ATTITUDE";
+        obj->varIds->setAt(0x2C, 0);
+        obj->varValues[0] = 0x32;
+        obj->varNames[1] = (s32) "VAR_SUBSCRIBING";
+        obj->varIds->setAt(0x31, 1);
+        obj->varValues[1] = 0;
     }
 }
 #else
@@ -335,13 +335,13 @@ void Obb_CompileScript(CompiledScript* obj, GolFileParser* parser) {
         token = parser->nextToken();
         switch (token) {
             case 0x46:
-                obj->unk5 = parser->readInt();
+                obj->region = parser->readInt();
                 break;
             case 0x44:
-                obj->unk4 = parser->readInt();
+                obj->group = parser->readInt();
                 break;
             case 0x66:
-                obj->unk0 = (u8)parser->nextToken();
+                obj->event = (u8)parser->nextToken();
                 break;
             case 0x34:
                 code[pos++] = token;

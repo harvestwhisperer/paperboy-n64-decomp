@@ -46,8 +46,8 @@ inline ObjectRecord_Props5::ObjectRecord_Props5() {
 }
 
 inline ObjectRecord_Props3::ObjectRecord_Props3() {
-    unk54 = 0;
-    unk58 = 0;
+    rowSpacing = 0;
+    rowsShown = 0;
 }
 
 inline ObjectRecord_Props4::ObjectRecord_Props4() {
@@ -57,9 +57,9 @@ inline ObjectRecord_Props4::ObjectRecord_Props4() {
     unkA4 = 0;
     unkA8 = 0;
     unkAC = 0;
-    unk7C.x = 0;
-    unk7C.y = 0;
-    unk7C.z = 0;
+    mapEye.x = 0;
+    mapEye.y = 0;
+    mapEye.z = 0;
     unk88.x = 0;
     unk88.y = 0;
     unk88.z = 0;
@@ -77,7 +77,7 @@ inline ObjectRecord_Props2::ObjectRecord_Props2() {
 }
 
 inline ObjectRecord_Props6::ObjectRecord_Props6() {
-    unk54 = 0;
+    lineCount = 0;
     for (u32 i = 0; i < 0x8C; i++) {
         entries[i].unk0 = 0;
     }
@@ -121,14 +121,14 @@ ObjectGroup* ObjectGroup_BuildAll(GroupDef* blobs, u32 count, u32* outCount) {  
     }
     maxGroup = 0;
     for (i = 0; i < count; i++) {
-        if (maxGroup < blobs[i].unk10) {
-            maxGroup = blobs[i].unk10;
+        if (maxGroup < blobs[i].index) {
+            maxGroup = blobs[i].index;
         }
     }
     *outCount = maxGroup + 1;
     groups = new ObjectGroup[maxGroup + 1];
     for (i = 0; i < count; i++) {
-        ObjectGroup* g = &groups[blobs[i].unk10];
+        ObjectGroup* g = &groups[blobs[i].index];
         if (blobs[i].size != 0) {
             g->numObjects += blobs[i].size;
         } else {
@@ -146,7 +146,7 @@ ObjectGroup* ObjectGroup_BuildAll(GroupDef* blobs, u32 count, u32* outCount) {  
         }
     }
     for (i = 0; i < count; i++, blobs++) {
-        u8 g = blobs->unk10;
+        u8 g = blobs->index;
         if (blobs->size == 0) {
             if (db->contains(blobs->name)) {
                 groups[g].descs[groups[g].numDescs++] = db->indexOf(blobs->name);
@@ -345,7 +345,7 @@ void GroupDef::setName(const char* name) {
 
 // Copies `src` (its own copy of the data).
 void GroupDef::copyFrom(GroupDef* src) {
-    unk10 = src->unk10;
+    this->index = src->index;
     setName(src->name);
     size = src->size;
     if (data != NULL) {
@@ -359,7 +359,7 @@ void GroupDef::copyFrom(GroupDef* src) {
 }
 
 void GroupDef::copyNumber(GroupDef* src) {
-    unk10 = src->unk10;
+    this->index = src->index;
 }
 
 void GroupDef::freeData() {
@@ -376,7 +376,7 @@ GroupDef::GroupDef() {
     name[0] = '\0';
     size = 0;
     data = NULL;
-    unk10 = 0;
+    this->index = 0;
 }
 
 // The next object still in the world.
@@ -746,11 +746,11 @@ void ObjectRecord::allocItems(u8 count) {
 }
 
 void ObjectRecord::func_800F1AA4(const char* s) {
-    Name8_ToBaseName(unk4E, s);
+    Name8_ToBaseName(script, s);
 }
 
 void ObjectRecord::func_800F1AC0(u8 v) {
-    unk9 = v;
+    id = v;
 }
 
 // Sets the variant once.
@@ -781,8 +781,8 @@ ObjectRecord::~ObjectRecord() {
 }
 
 ObjectRecord::ObjectRecord() {
-    unk9 = 0xFF;
-    unk48 = 0x777;
+    id = 0xFF;
+    useFlags = 0x777;
     obj = NULL;
     desc = NULL;
     variant = 0;
@@ -790,10 +790,10 @@ ObjectRecord::ObjectRecord() {
     unkC = 0;
     unkE = 0;
     unk44 = 0;
-    unk4A = 0;
+    useSubscribers = 0;
     unk4B = 0;
-    unk4C = 0;
-    unk4D = 0;
+    poseAnim = 0;
+    poseTime = 0;
     flags = 0;
     numItems = 0;
     numSpheres = 0;
@@ -803,16 +803,16 @@ ObjectRecord::ObjectRecord() {
     spheres = NULL;
     blobs = NULL;
     values = NULL;
-    unk70[0] = -1;
-    unk70[1] = -1;
-    unk70[2] = -1;
-    unk70[3] = -1;
+    masks[0] = -1;
+    masks[1] = -1;
+    masks[2] = -1;
+    masks[3] = -1;
     type = 0;
     props = NULL;
     propsSize = 0;
     instanced = 0;
     name[0] = '\0';
-    unk4E[0] = '\0';
+    script[0] = '\0';
     unk40 = 1.0f;
     pos.x = 0.0f;
     pos.y = 0.0f;

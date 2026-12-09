@@ -29,7 +29,7 @@ void WanderMotion::begin() {  // differs: unverified draft
         rate = 6.2831855f;
     }
     if (obj->getRegionCount()) {
-        index = obj->unk10C;
+        index = obj->variantRegion;
         if (index == -1) {
             index = 0;
         }

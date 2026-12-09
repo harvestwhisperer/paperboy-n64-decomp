@@ -147,8 +147,8 @@ void ScriptedObject::startObject() {
     }
     u32 i = 0;
     if (script != NULL) {
-        for (; i < script->unk50; i++) {
-            Effect* fx = gEffectMaster->create(script->unk54[i], this);
+        for (; i < script->effectCount; i++) {
+            Effect* fx = gEffectMaster->create(script->effectNames[i], this);
             fx->activate();
             addEffect(fx);
         }
@@ -179,24 +179,24 @@ void ScriptedObject::setupScript() {  // differs: the timer array's construction
         timers = NULL;
         return;
     }
-    timerCount = script->count28;
+    timerCount = script->timerCount;
     if (timerCount == 0) {
         timers = NULL;
     } else {
         timers = new TimedEvent[timerCount];
-        TimedEvent* src = script->unk28;
+        TimedEvent* src = script->timers;
         for (u32 i = 0; i < timerCount; i++) {
             timers[i].copy(src);
             src++;
             timers[i].arg = this;
         }
     }
-    varCount = script->count1C;
+    varCount = script->varCount;
     if (varCount == 0) {
         vars = NULL;
     } else {
         vars = new s32[varCount];
-        s32* init = script->unk1C;
+        s32* init = script->varValues;
         for (u32 i = 0; i < varCount; i++) {
             vars[i] = *init++;
         }
@@ -404,7 +404,7 @@ void ScriptedObject::handleEvent(s32 key) {  // differs: layout of the command s
     u32 i;
     for (i = 0; i < n; i++) {
         cmd = script->getTriggerScript(i);
-        if (cmd->unk0 == key) {
+        if (cmd->event == key) {
             break;
         }
     }
@@ -412,11 +412,11 @@ void ScriptedObject::handleEvent(s32 key) {  // differs: layout of the command s
         return;
     }
     s32 ok = FALSE;
-    while (cmd->unk0 == key) {
-        if (cmd->unk4 == 0xFF) {
+    while (cmd->event == key) {
+        if (cmd->group == 0xFF) {
             ok = TRUE;
         } else if (other != NULL) {
-            ok = groups[cmd->unk4].contains(other);
+            ok = groups[cmd->group].contains(other);
         }
         if (ok) {
             break;
@@ -429,11 +429,11 @@ void ScriptedObject::handleEvent(s32 key) {  // differs: layout of the command s
     if (!ok) {
         return;
     }
-    if (cmd->unk5 != 0xFF) {
+    if (cmd->region != 0xFF) {
         ok = FALSE;
-        while (cmd->unk0 == key) {
+        while (cmd->event == key) {
             i++;
-            if (cmd->unk5 == (u8)sphere) {
+            if (cmd->region == (u8)sphere) {
                 ok = TRUE;
                 break;
             }
@@ -862,7 +862,7 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
             case 0x6A:  // the strict-path action jumps to the path point nearest the target
                 if ((!tested || cond) && items != NULL) {
                     getTargetPos(&a);
-                    u8 node = nearestPathPointIndex(unk10D, &a);
+                    u8 node = nearestPathPointIndex(pathIndex, &a);
                     u32 i;
                     for (i = 0; i < actionCount; i++) {
                         if (actions[i]->kind == 0x2E) {
@@ -915,42 +915,42 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
             case 0x5C: {
                 s8 e = readArg(&code, NULL);
                 if (!tested || cond) {
-                    findEffect(script->unk54[e])->enable();
+                    findEffect(script->effectNames[e])->enable();
                 }
                 break;
             }
             case 0x5D: {
                 s8 e = readArg(&code, NULL);
                 if (!tested || cond) {
-                    findEffect(script->unk54[e])->disable();
+                    findEffect(script->effectNames[e])->disable();
                 }
                 break;
             }
             case 0x5E: {
                 s8 e = readArg(&code, NULL);
                 if (!tested || cond) {
-                    ((ParticleEffect*)findEffect(script->unk54[e]))->emit(0, NULL, -1);
+                    ((ParticleEffect*)findEffect(script->effectNames[e]))->emit(0, NULL, -1);
                 }
                 break;
             }
             case 0x5F: {
                 s8 e = readArg(&code, NULL);
                 if (!tested || cond) {
-                    gPlayer->findEffect(gPlayer->script->unk54[e])->enable();
+                    gPlayer->findEffect(gPlayer->script->effectNames[e])->enable();
                 }
                 break;
             }
             case 0x60: {
                 s8 e = readArg(&code, NULL);
                 if (!tested || cond) {
-                    gPlayer->findEffect(gPlayer->script->unk54[e])->disable();
+                    gPlayer->findEffect(gPlayer->script->effectNames[e])->disable();
                 }
                 break;
             }
             case 0x61: {
                 s8 e = readArg(&code, NULL);
                 if (!tested || cond) {
-                    ((ParticleEffect*)gPlayer->findEffect(gPlayer->script->unk54[e]))->emit((s32)this, NULL, -1);
+                    ((ParticleEffect*)gPlayer->findEffect(gPlayer->script->effectNames[e]))->emit((s32)this, NULL, -1);
                 }
                 break;
             }
@@ -1327,7 +1327,7 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
             case 0x46: {  // the sphere a variant needs (unk10C)
                 u8 s = *code++;
                 if ((!tested || cond) && s < numSpheres) {
-                    unk10C = s;
+                    variantRegion = s;
                 }
                 break;
             }
@@ -1342,7 +1342,7 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                         ((StrictPathMotion*)actions[i])->path = &items[p];
                     }
                     if (p < numItems) {
-                        unk10D = p;
+                        pathIndex = p;
                     }
                 }
                 break;
@@ -1564,7 +1564,7 @@ static inline s32 hasHandler(ScriptedObject* obj, s32 key) {
 // with the movement speed it is meant for, and starts the state's action.
 #ifdef NON_MATCHING
 void ScriptedObject::enterBehavior(u8 state) {  // differs: the u8 state's register and the velocity copy
-    if (state < script->count8) {
+    if (state < script->behaviorCount) {
         stopLoops();
         handleEvent(0x4B);
         u8 prev = this->state;
@@ -1583,7 +1583,7 @@ void ScriptedObject::enterBehavior(u8 state) {  // differs: the u8 state's regis
                 Vec3f vel = part->vel;
                 animDist = sqrtf(vel.x * vel.x + vel.y * vel.y + vel.z * vel.z);
                 GolAnimatedEntity* entity = obj->obj->animEntity;
-                animDist = animDist * (entity->scale * entity->anim[0]->unk40) * 30.0f;
+                animDist = animDist * (entity->scale * entity->anim[0]->scale) * 30.0f;
                 animSpeed = part->speed;
             }
         }
@@ -2297,7 +2297,7 @@ Effect* ScriptedObject::findScriptEffect(s8 i) {  // differs: the search loop's 
     if (script == NULL) {
         return NULL;
     }
-    char* name = script->unk54[i];
+    char* name = script->effectNames[i];
     if (name == NULL) {
         return NULL;
     }
@@ -2576,8 +2576,8 @@ void ScriptedObject::findNearGroups() {
         groupMask = 0;
         for (; i < n; i++) {
             CompiledScript* cmd = script->getTriggerScript(i);
-            if (cmd->unk0 == 0x33) {
-                groupMask |= 1 << cmd->unk4;
+            if (cmd->event == 0x33) {
+                groupMask |= 1 << cmd->group;
             }
         }
     }
@@ -2674,8 +2674,8 @@ ScriptedObject::ScriptedObject() {
     slowFrames = 0;
     varCount = 0;
     vars = NULL;
-    unk10C = 0;
-    unk10D = 0;
+    variantRegion = 0;
+    pathIndex = 0;
     slot = NULL;
     sender = NULL;
     other = NULL;
@@ -2709,11 +2709,11 @@ u8 ScriptedObject::getState() {
 }
 
 s8 ScriptedObject::getPathIndex() {
-    return unk10D;
+    return pathIndex;
 }
 
 s8 ScriptedObject::getRegionIndex() {
-    return unk10C;
+    return variantRegion;
 }
 
 u32 ScriptedObject::getGroupCount() {

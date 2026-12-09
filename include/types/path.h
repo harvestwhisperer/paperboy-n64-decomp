@@ -15,7 +15,7 @@ class Path {
     /* 0x04 */ f32 unk4;
     /* 0x08 */ f32 tension;
     /* 0x0C */ u32 count;      // scripted_object reads it as a byte (`(u8)count`: lbu 0xF)
-    /* 0x10 */ s32 unk10;
+    /* 0x10 */ s32 global;
     /* 0x14 */ s32 closed;
     /* 0x18 */ s32 relative;
     /* 0x1C */ s32 unk1C;

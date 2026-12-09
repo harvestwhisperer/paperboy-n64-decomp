@@ -29,7 +29,7 @@ s32 CollisionWorldObject::load(ObjectDesc* desc, u8 variant, s32 binary) {
     u32 count = materials->count;
     for (u32 i = 0; i < count; i++) {
         GolMaterial* mat = materials->getMaterial(i);
-        Bytes8 name = *(Bytes8*)mat->unk14;
+        Bytes8 name = *(Bytes8*)mat->name;
         mat->unk10 = (s32)table->findByName((const char*)&name);
         mat->flags |= 0x40000;
     }

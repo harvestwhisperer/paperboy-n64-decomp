@@ -27,7 +27,7 @@
 #ifdef NON_MATCHING
 void ChaseCamera::applyZoomPreset(s32 g) {  // differs: the table row address is computed into $v1, not $v0
     s32 special = FALSE;
-    if (gGameSubContext->unkE4 == 18 || gGameSubContext->unkE4 == 27) {
+    if (gGameSubContext->levelIndex == 18 || gGameSubContext->levelIndex == 27) {
         special = TRUE;
     }
     ChaseCamera_Params* p;
@@ -247,7 +247,7 @@ void ChaseCamera::updateView(s32 dt) {  // differs: draft
         }
     }
     t = sChaseCameraUp;
-    s32 mode = gGameSubContext->unkE4;
+    s32 mode = gGameSubContext->levelIndex;
     if (gGameSettings->difficulty == 0) {
         switch (mode) {
             case 1:
@@ -518,7 +518,7 @@ void ChaseCamera::updateCamera(s32 dt, s32 selected) {  // differs: draft: attac
     attachToPlayer();
     s32 run = TRUE;
     if (gRoundClock->unk38 != 0 && unk460 == 0) {
-        if (gGameSubContext->unkE4 == 2) {
+        if (gGameSubContext->levelIndex == 2) {
             unk2C0 = 4;
             unk298 = -0.2617994f;
         }
@@ -780,7 +780,7 @@ void ChaseCamera::attachToPlayer() {
 
 // Whether its description's kind (unk64) is 6 or 20.
 s32 ChaseCamera::func_800D32F0() {
-    s32 kind = desc->unk64;
+    s32 kind = desc->objectClass;
 
     if (kind == 6) {
         return 1;
@@ -891,7 +891,7 @@ void ChaseCamera::setZoomStep(s32 g) {
 }
 
 void ChaseCamera::cycleZoom() {
-    s32 mode = gGameSubContext->unkE4;
+    s32 mode = gGameSubContext->levelIndex;
     if (mode == 18 || mode == 27) {
         return;
     }

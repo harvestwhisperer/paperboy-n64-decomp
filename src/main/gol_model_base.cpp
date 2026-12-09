@@ -17,7 +17,7 @@ s32 gModelHeap = -1;
 void GolModelBase::load(GolRenderDevice* ctx, const char* path, s32 useBinaryParser) {
     GolFileParser* file;
 
-    if (this->unk20 != NULL) {
+    if (this->commands != NULL) {
         this->free();
     }
 
@@ -61,13 +61,13 @@ void GolModelBase::load(GolRenderDevice* ctx, const char* path, s32 useBinaryPar
                 this->readIndices(file);
                 break;
             case 0x2E:
-                if (this->unk20 != NULL) {
+                if (this->commands != NULL) {
                     file->parseError(0x12);
                 }
                 this->readCommands(file);
                 break;
             case 0x33:
-                this->unk40 = file->readFloat();
+                this->scale = file->readFloat();
                 break;
             case 0x34:
                 this->readVertices(file);
@@ -78,8 +78,8 @@ void GolModelBase::load(GolRenderDevice* ctx, const char* path, s32 useBinaryPar
         }
     }
 
-    if (this->unkC != NULL) {
-        this->computeBounds(&this->unk24, &this->unk30, this->unk40);
+    if (this->positions != NULL) {
+        this->computeBounds(&this->boundCenter, &this->boundRadius, this->scale);
     }
 
     file->close();
@@ -89,31 +89,31 @@ void GolModelBase::load(GolRenderDevice* ctx, const char* path, s32 useBinaryPar
 }
 
 void GolModelBase::free() {
-    if (this->unk10 != NULL) {
-        this->unk10->free();
-        if (this->unk10 != NULL) {
-            delete this->unk10;
+    if (this->vertexArray != NULL) {
+        this->vertexArray->free();
+        if (this->vertexArray != NULL) {
+            delete this->vertexArray;
         }
-        this->unk10 = NULL;
-        this->unkC = NULL;
+        this->vertexArray = NULL;
+        this->positions = NULL;
     }
-    if (this->unk18 != NULL) {
-        delete[] this->unk18;
-        this->unk18 = NULL;
+    if (this->facePlanes != NULL) {
+        delete[] this->facePlanes;
+        this->facePlanes = NULL;
     }
-    if (this->unk14 != NULL) {
-        this->unk14->free();
-        if (this->unk14 != NULL) {
-            delete this->unk14;
+    if (this->faces != NULL) {
+        this->faces->free();
+        if (this->faces != NULL) {
+            delete this->faces;
         }
-        this->unk14 = NULL;
+        this->faces = NULL;
     }
-    if (this->unk20 != NULL) {
-        delete[] this->unk20;
-        this->unk20 = NULL;
+    if (this->commands != NULL) {
+        delete[] this->commands;
+        this->commands = NULL;
     }
     this->materialTable.free();
-    this->unk1C = 0;
+    this->commandCount = 0;
 }
 
 void GolModelBase::readCommands(GolFileParser* file) {
@@ -127,13 +127,13 @@ void GolModelBase::readCommands(GolFileParser* file) {
     u32 numVerts;
 
     s32 arrayCount = file->beginArray();
-    this->unk1C = arrayCount;
+    this->commandCount = arrayCount;
 
     Heap_PushId(gModelHeap);
-    this->unk20 = new u32[this->unk1C];
+    this->commands = new u32[this->commandCount];
     Heap_PopId();
 
-    if (this->unk20 == NULL) {
+    if (this->commands == NULL) {
         __assert("", NULL, 0, NULL);
     }
     dirty = 0;
@@ -141,7 +141,7 @@ void GolModelBase::readCommands(GolFileParser* file) {
     loopIdx = 0;
     cmdIdx = dirty;
 
-    if (this->unk1C != 0) {
+    if (this->commandCount != 0) {
         do {
             s32 token = file->nextToken();
             switch (token - 0x27) {
@@ -159,10 +159,10 @@ void GolModelBase::readCommands(GolFileParser* file) {
                     if (numVerts + count >= 0x21) {
                         file->parseError(0x11);
                     }
-                    this->unk20[cmdIdx] = 0;
-                    this->unk20[cmdIdx] |= (numVerts & 0x3F) << 22;
-                    this->unk20[cmdIdx] |= ((count - 1) & 0x3F) << 16;
-                    this->unk20[cmdIdx] |= startIdx & 0xFFFF;
+                    this->commands[cmdIdx] = 0;
+                    this->commands[cmdIdx] |= (numVerts & 0x3F) << 22;
+                    this->commands[cmdIdx] |= ((count - 1) & 0x3F) << 16;
+                    this->commands[cmdIdx] |= startIdx & 0xFFFF;
                     cmdIdx++;
                     break;
                 case 6:
@@ -175,9 +175,9 @@ void GolModelBase::readCommands(GolFileParser* file) {
                     if (count >= 0x100) {
                         file->parseError(0x11);
                     }
-                    this->unk20[cmdIdx] = 0x10000000;
-                    this->unk20[cmdIdx] |= (count & 0xFFF) << 16;
-                    this->unk20[cmdIdx] |= startIdx & 0xFFFF;
+                    this->commands[cmdIdx] = 0x10000000;
+                    this->commands[cmdIdx] |= (count & 0xFFF) << 16;
+                    this->commands[cmdIdx] |= startIdx & 0xFFFF;
                     cmdIdx++;
                     break;
                 case 8:
@@ -187,8 +187,8 @@ void GolModelBase::readCommands(GolFileParser* file) {
                     }
                     refStack[refDepth] = startIdx;
                     refDepth++;
-                    this->unk20[cmdIdx] = 0x50000000;
-                    this->unk20[cmdIdx] |= startIdx & 0xFFFFFF;
+                    this->commands[cmdIdx] = 0x50000000;
+                    this->commands[cmdIdx] |= startIdx & 0xFFFFFF;
                     dirty = 1;
                     break;
                 case 9:
@@ -196,14 +196,14 @@ void GolModelBase::readCommands(GolFileParser* file) {
                         file->parseError(0x12);
                     }
                     refDepth--;
-                    this->unk20[cmdIdx] = 0x50000000;
-                    this->unk20[cmdIdx] |= refStack[refDepth - 1] & 0xFFFFFF;
+                    this->commands[cmdIdx] = 0x50000000;
+                    this->commands[cmdIdx] |= refStack[refDepth - 1] & 0xFFFFFF;
                     dirty = 1;
                     break;
                 case 11:
                     startIdx = file->readInt();
-                    this->unk20[cmdIdx] = 0x50000000;
-                    this->unk20[cmdIdx] |= startIdx & 0xFFFFFF;
+                    this->commands[cmdIdx] = 0x50000000;
+                    this->commands[cmdIdx] |= startIdx & 0xFFFFFF;
                     dirty = 1;
                     break;
                 case 0:
@@ -212,8 +212,8 @@ void GolModelBase::readCommands(GolFileParser* file) {
                         dirty = 0;
                     }
                     startIdx = file->readInt();
-                    this->unk20[cmdIdx] = 0x40000000;
-                    this->unk20[cmdIdx] |= startIdx & 0xFFFFFF;
+                    this->commands[cmdIdx] = 0x40000000;
+                    this->commands[cmdIdx] |= startIdx & 0xFFFFFF;
                     cmdIdx++;
                     break;
                 default:
@@ -221,15 +221,15 @@ void GolModelBase::readCommands(GolFileParser* file) {
                     break;
             }
             loopIdx++;
-        } while (loopIdx < this->unk1C);
+        } while (loopIdx < this->commandCount);
     }
 
     // the duplicated assignment gives the ROM's register allocation
     if (file->nextToken() != 6) {
         file->parseError(6);
-        this->unk1C = cmdIdx;
+        this->commandCount = cmdIdx;
     } else {
-        this->unk1C = cmdIdx;
+        this->commandCount = cmdIdx;
     }
 }
 
@@ -242,24 +242,24 @@ void GolModelBase_ComputePlanes(GolModelBase* self) {
     u32 cmdIdx;
 
     vertBase = NULL;
-    if (self->unk18 != NULL) {
-        delete[] self->unk18;
+    if (self->facePlanes != NULL) {
+        delete[] self->facePlanes;
     }
 
     Heap_PushId(gModelHeap);
-    self->unk18 = new GolFacePlane[self->unk14->unk0];
+    self->facePlanes = new GolFacePlane[self->faces->unk0];
     Heap_PopId();
 
-    if (self->unk18 == NULL) {
+    if (self->facePlanes == NULL) {
         __assert("", NULL, 0, NULL);
     }
 
     cmdIdx = 0;
-    sp40 = self->unk10->unk4;
+    sp40 = self->vertexArray->unk4;
 
     u32 startVertex;
-    for (; cmdIdx < self->unk1C; cmdIdx++) {
-        u32 cmd = self->unk20[cmdIdx];
+    for (; cmdIdx < self->commandCount; cmdIdx++) {
+        u32 cmd = self->commands[cmdIdx];
         u32 masked = cmd & 0x70000000;
         // this dead reference keeps 0x10000000 in a register, as in the ROM
         u32 unused = masked + 0x10000000;
@@ -279,11 +279,11 @@ void GolModelBase_ComputePlanes(GolModelBase* self) {
 
                 while (i < vertexCount) {
                     s32 faceIdx = startVertex + i;
-                    GdbModelIndexArray::Indices* entry = &self->unk14->unk8[faceIdx];
+                    GdbModelIndexArray::Indices* entry = &self->faces->unk8[faceIdx];
 
-                    u8 idxA = entry->unk1;
-                    u8 idxB = entry->unk2;
-                    u8 idxC = entry->unk3;
+                    u8 idxA = entry->a;
+                    u8 idxB = entry->b;
+                    u8 idxC = entry->c;
 
                     Vec3f* vertA = &vertBase[idxA];
                     Vec3f* vertB = &vertBase[idxB];
@@ -306,7 +306,7 @@ void GolModelBase_ComputePlanes(GolModelBase* self) {
 
                     vec3_normalize(&normal, &normal);
 
-                    GolFacePlane* plane = &self->unk18[faceIdx];
+                    GolFacePlane* plane = &self->facePlanes[faceIdx];
                     plane->normal.x = normal.x;
                     plane->normal.y = normal.y;
                     plane->normal.z = normal.z;
@@ -317,7 +317,7 @@ void GolModelBase_ComputePlanes(GolModelBase* self) {
                 break;
             }
             case 0x60000000: {
-                cmdIdx = self->unk1C;
+                cmdIdx = self->commandCount;
                 continue;
             }
         }
@@ -344,8 +344,8 @@ void GolModelBase::computeBounds(Vec3f* center, f32* radius, f32 scale) {
     bmax.y = -1e37f;
     bmax.z = -1e37f;
 
-    cmdPtr = this->unk20;
-    cmdEnd = &cmdPtr[this->unk1C];
+    cmdPtr = this->commands;
+    cmdEnd = &cmdPtr[this->commandCount];
     vertRangeCount = 0;
 
     for (; cmdPtr < cmdEnd; cmdPtr++) {
@@ -355,7 +355,7 @@ void GolModelBase::computeBounds(Vec3f* center, f32* radius, f32 scale) {
             startIdx = cmd & 0xFFFF;
             endIdx = startIdx + n;
             for (; startIdx < endIdx; startIdx++) {
-                this->unkC->getPosition(startIdx, &tmpVec);
+                this->positions->getPosition(startIdx, &tmpVec);
                 if (tmpVec.x < bmin.x)
                     bmin.x = tmpVec.x;
                 if (tmpVec.x > bmax.x)
@@ -382,8 +382,8 @@ void GolModelBase::computeBounds(Vec3f* center, f32* radius, f32 scale) {
 
         maxDistSq = -1e37f;
 
-        cmdPtr = this->unk20;
-        cmdEnd = &cmdPtr[this->unk1C];
+        cmdPtr = this->commands;
+        cmdEnd = &cmdPtr[this->commandCount];
 
         for (; cmdPtr < cmdEnd; cmdPtr++) {
             cmd = *cmdPtr;
@@ -396,7 +396,7 @@ void GolModelBase::computeBounds(Vec3f* center, f32* radius, f32 scale) {
                 endIdx = startIdx + n;
                 for (; startIdx < endIdx; startIdx++) {
                     f32 dx, dy, dz, distSq;
-                    this->unkC->getPosition(startIdx, &tmpVec);
+                    this->positions->getPosition(startIdx, &tmpVec);
                     dx = tmpVec.x - center->x;
                     dy = tmpVec.y - center->y;
                     dz = tmpVec.z - center->z;
@@ -409,9 +409,9 @@ void GolModelBase::computeBounds(Vec3f* center, f32* radius, f32 scale) {
             }
         }
 
-        this->unk34.x = bmax.x - center->x;
-        this->unk34.y = bmax.y - center->y;
-        this->unk34.z = bmax.z - center->z;
+        this->halfExtent.x = bmax.x - center->x;
+        this->halfExtent.y = bmax.y - center->y;
+        this->halfExtent.z = bmax.z - center->z;
 
         center->x *= scale;
         center->y *= scale;
@@ -447,10 +447,10 @@ void GolModelBase_MirrorY(GolModelBase* self) {
             break;
         }
         GdbModelIndexArray::Indices* entry = &faces->unk8[i];
-        u8 a = entry->unk2;
-        u8 b = entry->unk3;
-        entry->unk2 = b;
-        entry->unk3 = a;
+        u8 a = entry->b;
+        u8 b = entry->c;
+        entry->b = b;
+        entry->c = a;
         i++;
     }
     self->markDirty(1);
@@ -461,77 +461,77 @@ void GolModelBase_SetHeap(s32 arg0) {
 }
 
 void GolModelBase::vfunc17() {
-    this->unkC->restoreColors();
+    this->positions->restoreColors();
 }
 
 void GolModelBase::vfunc16(VertexColorAdjust* op) {
-    this->unkC->adjustColors(op);
+    this->positions->adjustColors(op);
 }
 
 void GolModelBase::readVertices(GolFileParser* file) {
-    if (this->unk10 != NULL) {
+    if (this->vertexArray != NULL) {
         file->parseError(0x12);
     }
     Heap_PushId(gModelHeap);
     GdbVertexArray* p = new GdbVertexArray();
-    this->unk10 = p;
-    this->unkC = p;
+    this->vertexArray = p;
+    this->positions = p;
     Heap_PopId();
-    if (this->unk10 == NULL) {
+    if (this->vertexArray == NULL) {
         __assert("", NULL, 0, NULL);
     }
-    this->unk10->read(file);
+    this->vertexArray->read(file);
 }
 
 void GolModelBase::markDirty(s32 flags) {
-    this->unk44 |= flags;
+    this->dirtyFlags |= flags;
 }
 
 void GolModelBase::getIndexArray(GdbModelIndexArray** out) {
-    *out = this->unk14;
+    *out = this->faces;
 }
 
 void GolModelBase::markDirtyAndBound(s32 flags, s32 update) {
-    this->unk44 |= flags;
+    this->dirtyFlags |= flags;
     if (update != 0) {
-        this->computeBounds(&this->unk24, &this->unk30, this->unk40);
+        this->computeBounds(&this->boundCenter, &this->boundRadius, this->scale);
     }
 }
 
 void GolModelBase::getVertexArray(GdbVertexArray** out) {
-    *out = this->unkC;
+    *out = this->positions;
 }
 
 void GolModelBase::readNormalVertices(GolFileParser*) {
 }
 
 void GolModelBase::readIndices(GolFileParser* file) {
-    if (this->unk14 != NULL) {
+    if (this->faces != NULL) {
         file->parseError(0x12);
     }
     Heap_PushId(gModelHeap);
-    this->unk14 = new GdbModelIndexArray();
+    this->faces = new GdbModelIndexArray();
     Heap_PopId();
-    if (this->unk14 == NULL) {
+    if (this->faces == NULL) {
         __assert("", NULL, 0, NULL);
     }
-    this->unk14->read(file);
+    this->faces->read(file);
 }
 
 void GolModelBase_AllocFacesAndCommands(GolModelBase* self, s32 faceCount, u32 commandCount) {
-    self->unk1C = commandCount;
+    self->commandCount = commandCount;
     Heap_PushId(gModelHeap);
-    self->unk14 = new GdbModelIndexArray();
-    self->unk20 = new u32[self->unk1C];
+    self->faces = new GdbModelIndexArray();
+    self->commands = new u32[self->commandCount];
     Heap_PopId();
-    if (self->unk14 == NULL) {
+    if (self->faces == NULL) {
         __assert("", NULL, 0, NULL);
     }
-    self->unk14->allocate(faceCount);
-    if (self->unk20 == NULL) {
+    self->faces->allocate(faceCount);
+    if (self->commands == NULL) {
         __assert("", NULL, 0, NULL);
     }
-    self->unk20[0] = 0x60000000;
+    self->commands[0] = 0x60000000;
 }
 
 GolModelBase::~GolModelBase() {
@@ -539,19 +539,19 @@ GolModelBase::~GolModelBase() {
 }
 
 inline GolModelBase::GolModelBase() {
-    unkC = NULL;
-    unk10 = NULL;
-    unk14 = NULL;
-    unk18 = NULL;
-    unk1C = 0;
-    unk20 = NULL;
-    unk24.x = 0;
-    unk24.y = 0;
-    unk24.z = 0;
-    unk44 = 0;
-    unk34.x = 0;
-    unk34.y = 0;
-    unk34.z = 0;
-    unk30 = 5e36f;
-    unk40 = 1.0f;
+    positions = NULL;
+    vertexArray = NULL;
+    this->faces = NULL;
+    facePlanes = NULL;
+    this->commandCount = 0;
+    commands = NULL;
+    boundCenter.x = 0;
+    boundCenter.y = 0;
+    boundCenter.z = 0;
+    dirtyFlags = 0;
+    halfExtent.x = 0;
+    halfExtent.y = 0;
+    halfExtent.z = 0;
+    boundRadius = 5e36f;
+    this->scale = 1.0f;
 }

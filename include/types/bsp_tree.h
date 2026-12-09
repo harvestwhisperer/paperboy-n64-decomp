@@ -11,8 +11,8 @@ struct FrustumData;
 // into a front-to-back list (render code reads it as SortedTreeNode, types/render/
 // gol_render_device.h).
 struct BspTree_Leaf {
-    /* 0x00 */ s32 unk0;
-    /* 0x04 */ s32 unk4;
+    /* 0x00 */ s32 first;
+    /* 0x04 */ s32 count;
     /* 0x08 */ s32 unk8;
     /* 0x0C */ BspTree_Leaf* next;
     /* 0x10 */ BspTree_Leaf* prev;

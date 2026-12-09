@@ -216,8 +216,8 @@ f32 TrackObj::getRadius() {
                     break;
                 case TRACKOBJ_UNK24: {
                     GolModelBase* m = model;
-                    Vec3f center = m->unk24;
-                    radius = m->unk30;
+                    Vec3f center = m->boundCenter;
+                    radius = m->boundRadius;
                 }
                 default:
                     radius = 0.0f;
@@ -346,13 +346,13 @@ void TrackObj::getExtents(Vec3f* out) {  // differs: the two scaling tails are c
     switch (getKind()) {
         case TRACKOBJ_ANIMATED: {
             anims->parts[animEntity->animIndex].getPos((f32*)out);
-            vec3_scale(out, animEntity->scale * animEntity->anim[0]->unk40);
+            vec3_scale(out, animEntity->scale * animEntity->anim[0]->scale);
             break;
         }
         case TRACKOBJ_MODEL:
         case TRACKOBJ_UNK24: {
             entity->getTarget(out);
-            f32 s = model->unk40;
+            f32 s = model->scale;
             out->x *= s;
             out->y *= s;
             out->z *= s;

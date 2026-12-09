@@ -32,7 +32,7 @@ void PreGameState::enter() {  // differs: keeps levelName's address in $s0 (the 
     ui = new UiManager;
     ui->setup();
     ui->saveCamera();
-    LevelInfo* level = gLevelTable->levels[gGameContextPtr->unk54.unkE4];
+    LevelInfo* level = gLevelTable->levels[gGameContextPtr->unk54.levelIndex];
     Name8_ToBaseName(levelName, level->name);
     Name8_ToString(name, levelName);
     strcpy(gGameSubContext->unk17C, name);
@@ -47,7 +47,7 @@ void PreGameState::enter() {  // differs: keeps levelName's address in $s0 (the 
     unk1C = new TextRenderer;
     TextRenderer_Init(unk1C, 1, 3);
     RouteMap* obj = gRouteMap;
-    if (level->unk24 == 0) {
+    if (level->kind == 0) {
         obj->loadHouses();
         obj->loadNeighborhoodMap();
     }

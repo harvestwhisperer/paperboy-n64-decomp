@@ -47,7 +47,7 @@ void CinemaState::enter() {  // differs: levelName's address kept in a saved reg
     char dbName[8];
 
     GameState::enter();
-    Name8_ToBaseName(levelName, gLevelTable->levels[sub->unkE4]->name);
+    Name8_ToBaseName(levelName, gLevelTable->levels[sub->levelIndex]->name);
     Name8_ToString(name, levelName);
     strcpy(gGameSubContext->unk17C, name);
     N64App* app = gGameContextPtr->unk48;
@@ -158,11 +158,11 @@ void CinemaState::update(s32 dt) {  // differs: one saved register fewer (the RO
         movie = &movies->movies[gCinemaMovieIndex];
         movie->play();
         if (strcmp(sub->unk1B0, "TITLES") == 0 && gCinemaMovieIndex == 3) {
-            sub->unkF0 = 0x1F;
+            sub->currentSong = 0x1F;
             gMusicPlayer->play(0x1F, 1);
         }
         if (strcmp(sub->unk1B0, "TITLES") == 0 && gCinemaMovieIndex == 2) {
-            sub->unkF0 = 0x35;
+            sub->currentSong = 0x35;
             gMusicPlayer->play(0x35, 1);
         }
         sub->unk5C8 = 0;
@@ -241,20 +241,20 @@ void CinemaState::playEndingMusic() {
     char* name = strupr(sub->unk1B0);
 
     if (strcmp(name, "FTONE") == 0) {
-        sub->unkF0 = 0x20;
+        sub->currentSong = 0x20;
         found = TRUE;
     } else if (strcmp(name, "FTTWO") == 0) {
-        sub->unkF0 = 0x21;
+        sub->currentSong = 0x21;
         found = TRUE;
     } else if (strcmp(name, "FTTHREE") == 0) {
-        sub->unkF0 = 0x22;
+        sub->currentSong = 0x22;
         found = TRUE;
     } else if (strcmp(name, "GAMEEND") == 0) {
-        sub->unkF0 = 0x23;
+        sub->currentSong = 0x23;
         found = TRUE;
     }
     if (found) {
-        gMusicPlayer->play(sub->unkF0, 0);
+        gMusicPlayer->play(sub->currentSong, 0);
     }
 }
 

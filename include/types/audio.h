@@ -32,7 +32,7 @@ class GameMusic;
 
 class MusicBank {
   public:
-    /* 0x00 */ u32 unk0;
+    /* 0x00 */ u32 songCount;
     /* 0x04 */ // vtable
 
     MusicBank();
@@ -51,8 +51,8 @@ class MusMusicBank : public MusicBank {
   public:
     /* 0x08 */ class MusAudioDriver* owner;
     /* 0x0C */ MusMusicBank* next;
-    /* 0x10 */ u8* unk10;
-    /* 0x14 */ MusSong* unk14;
+    /* 0x10 */ u8* songNames;
+    /* 0x14 */ MusSong* songs;
 
     MusMusicBank();
     virtual MusAudioDriver* getDriver();
@@ -141,7 +141,7 @@ class SfxSet {
     /* 0x04 */ u32 count;
     /* 0x08 */ MusSoundBank* bank;
     /* 0x0C */ char (*names)[8];
-    /* 0x10 */ s32* flags;
+    /* 0x10 */ s32* loops;
 
     SfxSet();
     ~SfxSet();
@@ -201,9 +201,9 @@ class MusAudioDriver : public AudioDriver {
 
 class GameMusic : public MusAudioDriver {
   public:
-    /* 0x78 */ s32 unk78;
-    /* 0x7C */ MusMusicBank* unk7C;
-    /* 0x80 */ MusSong* unk80;
+    /* 0x78 */ s32 isOpen;
+    /* 0x7C */ MusMusicBank* musicBank;
+    /* 0x80 */ MusSong* song;
 
     GameMusic();
     virtual ~GameMusic();

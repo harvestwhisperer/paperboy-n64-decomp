@@ -16,12 +16,12 @@ struct GolImgFile {
     /* 0x008 */ u32 unk8;
     /* 0x00C */ ColorRGBA* unkC;
     /* 0x010 */ GolFile file;
-    /* 0x040 */ u32 unk40;
-    /* 0x044 */ u32 unk44;
-    /* 0x048 */ u32 unk48;
+    /* 0x040 */ u32 width;
+    /* 0x044 */ u32 height;
+    /* 0x048 */ u32 stride;
     /* 0x04C */ GolSurfaceFormat pixelFormat;
     /* 0x064 */ s32 unk64;
-    /* 0x068 */ u32 unk68;
+    /* 0x068 */ u32 paletteCount;
     /* 0x06C */ u32 unk6C;
     /* 0x070 */ s32 unk70;
     /* 0x074 */ s32 unk74;
@@ -37,7 +37,7 @@ struct GolImgFile {
     /* 0x099 */ u8 unk99;
     /* 0x09A */ u8 unk9A;
     /* 0x09B */ u8 unk9B;
-    /* 0x09C */ ColorRGBA unk9C;
+    /* 0x09C */ ColorRGBA keyReplaceColor;
     /* 0x0A0 */ u32 unkA0;
     /* 0x0A4 */ ColorRGBA palette[256];
     /* 0x4A4 */ u8 unk4A4[0x100];

@@ -53,10 +53,10 @@ void TiledSurface::clear() {
     colorKey.g = 0;
     colorKey.b = 0;
     colorKey.a = 0xFF;
-    unk46.r = 0xFF;
-    unk46.g = 0xFF;
-    unk46.b = 0xFF;
-    unk46.a = 0xFF;
+    color.r = 0xFF;
+    color.g = 0xFF;
+    color.b = 0xFF;
+    color.a = 0xFF;
     tileWidths = NULL;
     tileHeights = NULL;
 }
@@ -74,11 +74,11 @@ TiledSurface::TiledSurface() {
 }
 
 void TiledSurface::getColor(ColorRGBA* dst) {
-    *dst = unk46;
+    *dst = color;
 }
 
 void TiledSurface::setColor(ColorRGBA* src) {
-    unk46 = *src;
+    color = *src;
 }
 
 void TiledSurface::getTileSize(u32 row, u32 col, s32* w, s32* h) {

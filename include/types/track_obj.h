@@ -31,8 +31,8 @@ class GameObject;
 // list (`head`..`tail`, linked through GameObject::next), handed out in turn from `cur`.
 struct ObjectDesc {
     /* 0x00 */ char name[8];
-    /* 0x08 */ char unk8[8];
-    /* 0x10 */ char unk10[8];
+    /* 0x08 */ char script[8];
+    /* 0x10 */ char soundBank[8];
     /* 0x18 */ s32* unk18;
     /* 0x1C */ u8 unk1C;     // count of unk18
     /* 0x20 */ s32 unk20;
@@ -41,7 +41,7 @@ struct ObjectDesc {
     /* 0x2C */ char names[3][2][8];
     /* 0x5C */ s32 kind;
     /* 0x60 */ s32 unk60;
-    /* 0x64 */ s32 unk64;
+    /* 0x64 */ s32 objectClass;
     /* 0x68 */ s32 unk68;
     /* 0x6C */ s32 unk6C;
     /* 0x70 */ s32 unk70;
@@ -50,18 +50,18 @@ struct ObjectDesc {
     /* 0x7C */ u8 unk7C;
     /* 0x7D */ u8 unk7D;
     /* 0x80 */ s32 unk80;
-    /* 0x84 */ s32 unk84;
+    /* 0x84 */ s32 passThrough;
     /* 0x88 */ s32 unk88;
     /* 0x8C */ s32 unk8C;
     /* 0x90 */ s32 unk90;
-    /* 0x94 */ u8 unk94;
+    /* 0x94 */ u8 spawnCount;
     /* 0x95 */ u8 count;     // objects in the list
     /* 0x96 */ u8 made;      // objects ever added
     /* 0x97 */ u8 partCount; // descriptions this one uses (`parts`)
     /* 0x98 */ u16 flags; // 0x400: has a BBB file; 0x4000: ...; 0x8000: full size (no 0.8 scale)
-    /* 0x9A */ u16 unk9A;
+    /* 0x9A */ u16 brightness;
     /* 0x9C */ u16 points;   // shown with FXfont when the object is hit
-    /* 0x9E */ char unk9E[10];
+    /* 0x9E */ char spawnName[10];
     /* 0xA8 */ GameObject* head;
     /* 0xAC */ GameObject* tail;
     /* 0xB0 */ GameObject* cur;

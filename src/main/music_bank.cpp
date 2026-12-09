@@ -5,9 +5,9 @@ MusicBank::~MusicBank() {
 }
 
 MusicBank::MusicBank() {
-    this->unk0 = 0;
+    this->songCount = 0;
 }
 
 u32 MusicBank::getSongCount() {
-    return this->unk0;
+    return this->songCount;
 }

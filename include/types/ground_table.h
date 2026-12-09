@@ -7,12 +7,12 @@
 // parameters the file's tags 40-47 set; materials are linked to the entry of their name
 // (collision_world_object).
 struct GroundType {
-    /* 0x00 */ s32 unk0;
+    /* 0x00 */ s32 id;
     /* 0x04 */ f32 unk4;
     /* 0x08 */ f32 unk8;
     /* 0x0C */ f32 unkC;
     /* 0x10 */ char name[8];
-    /* 0x18 */ char name2[8];
+    /* 0x18 */ char effect[8];
     /* 0x20 */ s32 unk20;
     /* 0x24 */ f32 unk24;
     /* 0x28 */ f32 unk28;

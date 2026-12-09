@@ -7,8 +7,8 @@ DemoRecording* gDemoRecording = NULL;
 // The elements' members, inlined below and emitted at the end of the TU in reverse order.
 
 inline DemoEvent::DemoEvent() {
-    unk0 = -1;
-    unk4 = 0;
+    code = -1;
+    time = 0;
 }
 
 inline DemoEvent::~DemoEvent() {
@@ -18,9 +18,9 @@ inline DemoFrame::DemoFrame() {
     count = 0;
     items = NULL;
     cursor = 0;
-    unkC = 0;
+    hold = 0;
     for (s32 i = 1; i >= 0; i--) {
-        unk10[i] = 0;
+        stick[i] = 0;
     }
 }
 
@@ -59,8 +59,8 @@ inline void DemoFrame::addEvent(s32 a, s32 b) {
         item = gDemoRecording->allocEvents(1);
         count++;
     }
-    item->unk0 = a;
-    item->unk4 = b;
+    item->code = a;
+    item->time = b;
     cursor = count - 1;
 }
 
@@ -82,7 +82,7 @@ void DemoRecording::addEvent(s32 a, s32 b) {
 
 void DemoRecording::setStick(f32* v) {
     for (s32 i = 0; i < 2; i++) {
-        entries[cur].unk10[i] = v[i];
+        entries[cur].stick[i] = v[i];
     }
 }
 
@@ -90,12 +90,12 @@ void DemoRecording::recordFrame() {
 }
 
 void DemoRecording::setHeader(s32 a, s32 b) {
-    unk28 = a;
-    unk2C = b;
+    level = a;
+    seed = b;
 }
 
 DemoFrame* DemoRecording::advance() {
-    if (sub >= entries[cur].unkC) {
+    if (sub >= entries[cur].hold) {
         if (count - 3 < cur) {
             done = 1;
         }
@@ -135,7 +135,7 @@ s32 DemoRecording::framesDiffer(s32 a, s32 b) {
         return 1;
     }
     for (s32 i = 0; i < 2; i++) {
-        if (eb->unk10[i] != ea->unk10[i]) {
+        if (eb->stick[i] != ea->stick[i]) {
             return 1;
         }
     }
@@ -175,7 +175,7 @@ DemoRecording::~DemoRecording() {
 }
 
 DemoRecording::DemoRecording() {
-    unk2C = 1;
+    seed = 1;
     unk0 = 0;
     count = 0;
     entries = NULL;
@@ -186,7 +186,7 @@ DemoRecording::DemoRecording() {
     poolSize = 0;
     pool = NULL;
     poolUsed = 0;
-    unk28 = 0;
+    level = 0;
     gDemoRecording = this;
 }
 

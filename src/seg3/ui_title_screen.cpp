@@ -185,7 +185,7 @@ void UiTitleScreen::advance(s32 steps) {
             MusicPlayer* music = gMusicPlayer;
             GameSubContext* sub = gGameSubContext;
             music->stop();
-            sub->unkF0 = 0x38;
+            sub->currentSong = 0x38;
             music->play(0x38, 0);
             musicStarted = 1;
         }

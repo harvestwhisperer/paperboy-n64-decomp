@@ -141,7 +141,7 @@ void GolImageDatabase::load(GolRenderDevice* dev, const char* path, s32 binary) 
             }
         }
         image->texFlags = flags;
-        image->unk46 = color;
+        image->color = color;
         if (flags & 0x20) {
             image->colorKey = colorKey;
             image->texFlags |= 0x800;

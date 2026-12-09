@@ -191,7 +191,7 @@ void Player::startObject() {  // differs: unverified draft (register use and ord
     s8 b;
 
     if (gGameSettings->difficulty == 0) {
-        switch (gGameSubContext->unkE4) {
+        switch (gGameSubContext->levelIndex) {
             case 1:
             case 3:
             case 5:
@@ -317,7 +317,7 @@ void Player::advance(s32 dt) {  // differs: draft: 11 instructions short; regist
     if ((u8)papers > 10) {
         papers = 10;
     }
-    obj->obj->materials->getMaterial(0)->unk1F = (u8)papers * 25;
+    obj->obj->materials->getMaterial(0)->dstBlend = (u8)papers * 25;
     if (!Player_noTarget(this)) {
         if (state == 0x6A) {
             enterBehavior(0);
@@ -411,7 +411,7 @@ void Player::advance(s32 dt) {  // differs: draft: 11 instructions short; regist
     }
     ScriptedObject::advance(dt);
     if (gGameSettings->difficulty == 0) {
-        switch (gGameSubContext->unkE4) {
+        switch (gGameSubContext->levelIndex) {
             case 1:
             case 3:
             case 5:
@@ -803,7 +803,7 @@ void Player::custom(u8 event) {  // differs: draft: 0x54 bytes longer, frame 0x2
             break;
         }
         case 15: {
-            s32 kind = gLevelTable->levels[gGameSubContext->unkE4]->unk24;
+            s32 kind = gLevelTable->levels[gGameSubContext->levelIndex]->kind;
             s32 aim = FALSE;
 
             if (kind == 2 || kind == 4) {
@@ -1120,7 +1120,7 @@ s32 Player::render() {  // differs: draft: 0x58 bytes longer; one more saved flo
         show = gRouteMap->unk60 > 0;
     }
     if (show) {
-        if (gGameSubContext->getState() == 5 && gLevelTable->levels[gGameSubContext->unkE4]->unk24 == 0) {
+        if (gGameSubContext->getState() == 5 && gLevelTable->levels[gGameSubContext->levelIndex]->kind == 0) {
             s32 index = gRouteMap->getNearestHouse(&p);
 
             if (index != -1) {
@@ -1465,9 +1465,9 @@ void Player::playSound(s32 id) {
 
 // vfunc22: the base's, with the model name "SCPGIRL" (the girl) in game mode 1.
 void Player::openSounds() {
-    desc->unk10[0] = 0;
+    desc->soundBank[0] = 0;
     if (gGameSettings->unk18 == 1) {
-        Name8_Copy(desc->unk10, "SCPGIRL");
+        Name8_Copy(desc->soundBank, "SCPGIRL");
     }
     GameObject::openSounds();
 }
@@ -1611,8 +1611,8 @@ s32 Player::canThrow() {
 // Switches `model` to animation `anim`, keeping the phase of the current one.
 void Model_SwitchAnim(GolAnimatedEntity* model, s32 anim, s32 blend) {
     CmbModelPartData* parts = model->animSet[0]->parts;
-    f32 len = parts[model->animIndex].field24;
-    f32 newLen = parts[anim].field24;
+    f32 len = parts[model->animIndex].frames;
+    f32 newLen = parts[anim].frames;
     model->playAnim(anim, blend, model->time / len * newLen, 1, 1, 1);
 }
 
@@ -1826,7 +1826,7 @@ s32 Player::canTakePaper(GameObject* obj) {
     if (!((obj->flags >> 5) & 1)) {
         return 0;
     }
-    kind = obj->desc->unk64;
+    kind = obj->desc->objectClass;
     if (kind == 0xE) {
         return 0;
     }
@@ -1922,7 +1922,7 @@ s32 Player::pickUpBundle(s32 n) {  // differs: the slot goes to $a2 (the ROM kee
     } else {
         slot = script->findVariableIndex(0x37);
     }
-    max = script->unk1C[slot];
+    max = script->varValues[slot];
     cur = getVar(0x37);
     if (cur >= max) {
         return 0;

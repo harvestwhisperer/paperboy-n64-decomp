@@ -43,7 +43,7 @@ void LevelState::enter() {  // differs: levelName's address not kept in a saved 
     GameContext* game = gGameContextPtr;
     LevelTable* table = gLevelTable;
     GameSubContext* sub = &game->unk54;
-    LevelInfo* level = table->levels[sub->unkE4];
+    LevelInfo* level = table->levels[sub->levelIndex];
     Name8_ToBaseName(levelName, level->name);
     Name8_ToString(name, levelName);
     strcpy(game->unk54.unk17C, name);
@@ -65,8 +65,8 @@ void LevelState::enter() {  // differs: levelName's address not kept in a saved 
         strcpy(sub->unk110, "LV1");
         sub->unk12C = 0;
     }
-    s32 kind = level->unk24;
-    s32 index = sub->unkE4;
+    s32 kind = level->kind;
+    s32 index = sub->levelIndex;
     if (kind == 2 || kind == 4) {
         gRouteMap->collectMarkers(kind);
     } else if (index == 0x18) {
@@ -79,8 +79,8 @@ void LevelState::enter() {  // differs: levelName's address not kept in a saved 
         unk24->start(0);
     }
     sub->unk5DC = (u32)level;
-    gObjectNameTable->find("BG")->setVertexColors(&level->unk44, 4);
-    gTrackObjManager->setClearColor(*(ColorRGBA*)&level->unk44);
+    gObjectNameTable->find("BG")->setVertexColors(&level->bgColor1, 4);
+    gTrackObjManager->setClearColor(*(ColorRGBA*)&level->bgColor1);
     table->beginRoundSummary();
     sub->unk5F0 = 0;
     gGameSession->unk88 = 1;

@@ -138,8 +138,8 @@ void BspTree::readNodes(GolFileParser* file) {
                 n->parent = v;
             }
             }
-            n->leaf.unk0 = file->readInt();
-            n->leaf.unk4 = file->readInt();
+            n->leaf.first = file->readInt();
+            n->leaf.count = file->readInt();
             n->leaf.bound = file->readInt();
             n->leaf.visStart = file->readInt();
             n->leaf.visCount = file->readInt();

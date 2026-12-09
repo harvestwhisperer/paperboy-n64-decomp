@@ -58,7 +58,7 @@ s32 N64Texture::getHeapId() {
 }
 
 void N64Texture::func_8003A518(u16 val) {
-    unk34 = val;
+    param = val;
 }
 
 void N64Texture::setTextureFlags(u16 val) {

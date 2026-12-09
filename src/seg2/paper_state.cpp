@@ -43,7 +43,7 @@ void PaperState::enter() {  // differs: one more saved register (the stack addre
     ui = new UiManager;
     ui->setup();
     ui->saveCamera();
-    Name8_ToBaseName(levelName, gLevelTable->levels[gGameContextPtr->unk54.unkE4]->name);
+    Name8_ToBaseName(levelName, gLevelTable->levels[gGameContextPtr->unk54.levelIndex]->name);
     Name8_ToString(name, levelName);
     strcpy(gGameSubContext->unk17C, name);
     unk18 = new UiCommandRegistry;

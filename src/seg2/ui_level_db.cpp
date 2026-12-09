@@ -14,7 +14,7 @@ UiLevelDb* gUiLevelDb = NULL;
 // Loads `<TYPE>.LDB` for the level's hazard type (getHazard), if it has one.
 void UiLevelDb::loadHazard() {
     char path[64];
-    u32 type = gLevelTable->getHazard(gGameSubContext->unkE4);
+    u32 type = gLevelTable->getHazard(gGameSubContext->levelIndex);
     s32 found = TRUE;
     switch (type) {
         case 1:

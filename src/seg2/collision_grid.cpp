@@ -495,8 +495,8 @@ void Collision_SeparateSpheres(GameObject* a, GameObject* b, f32 t) {  // differ
     if (a == b->parent || b == a->parent) {
         return;
     }
-    kb = b->desc->unk64;
-    ka = a->desc->unk64;
+    kb = b->desc->objectClass;
+    ka = a->desc->objectClass;
     if (kb == 0x18) {
         GameObject* o = a;
         kb = ka;

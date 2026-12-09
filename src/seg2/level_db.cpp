@@ -2,17 +2,17 @@
 #include "types/level_db.h"
 
 void LevelDb::clearStrings() {
-    delete[] unk4;
-    delete[] unk8;
-    delete[] unkC;
-    delete[] unk10;
-    delete[] unk14;
+    delete[] sourceFile;
+    delete[] levelName;
+    delete[] description;
+    delete[] date;
+    delete[] textureFile;
     unk0 = 0;
-    unk4 = NULL;
-    unk8 = NULL;
-    unkC = NULL;
-    unk10 = NULL;
-    unk14 = NULL;
+    sourceFile = NULL;
+    levelName = NULL;
+    description = NULL;
+    date = NULL;
+    textureFile = NULL;
     unk18 = NULL;
 }
 
@@ -22,28 +22,28 @@ void LevelDb::func_800CAC90(const char* s) {
 }
 
 void LevelDb::func_800CACDC(const char* s) {
-    unk14 = new char[strlen(s) + 1];
-    strcpy(unk14, s);
+    textureFile = new char[strlen(s) + 1];
+    strcpy(textureFile, s);
 }
 
 void LevelDb::func_800CAD28(const char* s) {
-    unk10 = new char[strlen(s) + 1];
-    strcpy(unk10, s);
+    date = new char[strlen(s) + 1];
+    strcpy(date, s);
 }
 
 void LevelDb::func_800CAD74(const char* s) {
-    unkC = new char[strlen(s) + 1];
-    strcpy(unkC, s);
+    description = new char[strlen(s) + 1];
+    strcpy(description, s);
 }
 
 void LevelDb::func_800CADC0(const char* s) {
-    unk8 = new char[strlen(s) + 1];
-    strcpy(unk8, s);
+    levelName = new char[strlen(s) + 1];
+    strcpy(levelName, s);
 }
 
 void LevelDb::func_800CAE0C(const char* s) {
-    unk4 = new char[strlen(s) + 1];
-    strcpy(unk4, s);
+    sourceFile = new char[strlen(s) + 1];
+    strcpy(sourceFile, s);
 }
 
 LevelDb::~LevelDb() {
@@ -51,11 +51,11 @@ LevelDb::~LevelDb() {
 
 LevelDb::LevelDb() {
     unk0 = 0;
-    unk4 = NULL;
-    unk8 = NULL;
-    unkC = NULL;
-    unk10 = NULL;
-    unk14 = NULL;
+    sourceFile = NULL;
+    levelName = NULL;
+    description = NULL;
+    date = NULL;
+    textureFile = NULL;
     unk18 = NULL;
     unk1C = 0;
     unk20 = 0;

@@ -59,8 +59,8 @@ struct ObjectRecord_Props5 : ObjectRecord_Props {
 
 // type 3
 struct ObjectRecord_Props3 : ObjectRecord_Props {
-    /* 0x54 */ s32 unk54;
-    /* 0x58 */ u8 unk58;
+    /* 0x54 */ s32 rowSpacing;
+    /* 0x58 */ u8 rowsShown;
 
     ObjectRecord_Props3();
 };
@@ -70,8 +70,8 @@ struct ObjectRecord_Props4 : ObjectRecord_Props {
     /* 0x54 */ u8 pad54[0x10];
     /* 0x64 */ s32 unk64;
     /* 0x68 */ s32 unk68;
-    /* 0x6C */ char unk6C[0x10];
-    /* 0x7C */ Vec3f unk7C;
+    /* 0x6C */ char level[0x10];
+    /* 0x7C */ Vec3f mapEye;
     /* 0x88 */ Vec3f unk88;
     /* 0x94 */ Vec3f unk94;
     /* 0xA0 */ s32 unkA0;
@@ -103,7 +103,7 @@ struct ObjectRecord_Props6_Entry {
 
 // type 6
 struct ObjectRecord_Props6 : ObjectRecord_Props {
-    /* 0x54 */ s32 unk54;
+    /* 0x54 */ s32 lineCount;
     /* 0x58 */ ObjectRecord_Props6_Entry entries[0x8C];
 
     ObjectRecord_Props6();

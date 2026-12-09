@@ -13,26 +13,26 @@ struct Route;
 // `LEVELS\*.UDB`.
 class LevelInfo {
   public:
-    /* 0x00 */ char* unk0;        // set by func_800CDE30 (a copy)
+    /* 0x00 */ char* title;        // set by func_800CDE30 (a copy)
     /* 0x04 */ char name[8];      // also the level file's name (`levels\<name>.LDB`)
-    /* 0x0C */ char unkC[8];
-    /* 0x14 */ s32 unk14;
-    /* 0x18 */ u32 unk18;
+    /* 0x0C */ char track[8];
+    /* 0x14 */ s32 number;
+    /* 0x18 */ u32 unlockScore;
     /* 0x1C */ s32 unk1C;
-    /* 0x20 */ s32 unk20;
-    /* 0x24 */ s32 unk24;         // kind (0..7)
+    /* 0x20 */ s32 startSubscribers;
+    /* 0x24 */ s32 kind;         // kind (0..7)
     /* 0x28 */ s32 unk28;
     /* 0x2C */ s32 unk2C;
-    /* 0x30 */ s32 unk30;
-    /* 0x34 */ s32 unk34;
-    /* 0x38 */ s32 unk38;
-    /* 0x3C */ u8 unk3C;          // entries of unk40
+    /* 0x30 */ s32 grade1;
+    /* 0x34 */ s32 grade2;
+    /* 0x38 */ s32 grade3;
+    /* 0x3C */ u8 pickCount;          // entries of unk40
     /* 0x3D */ u8 pad3D[3];
-    /* 0x40 */ u8* unk40;
-    /* 0x44 */ ColorRGBA unk44;   // background colour
-    /* 0x48 */ ColorRGBA unk48;
-    /* 0x4C */ ColorRGBA unk4C;
-    /* 0x50 */ ColorRGBA unk50;
+    /* 0x40 */ u8* picks;
+    /* 0x44 */ ColorRGBA bgColor1;   // background colour
+    /* 0x48 */ ColorRGBA bgColor2;
+    /* 0x4C */ ColorRGBA bgColor3;
+    /* 0x50 */ ColorRGBA bgColor4;
     /* 0x54 */ s32 unk54;
     /* 0x58 */ s32 unk58;
 

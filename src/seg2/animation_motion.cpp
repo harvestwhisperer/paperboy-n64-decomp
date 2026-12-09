@@ -191,7 +191,7 @@ void AnimationMotion::begin() {
         speed = vec3_length(&velocity);
         fall = 0.0f;
         e->localToWorldDir(&v, &world);
-        f32 rate = e->scale * ((GolModelBase*)e->anim[0])->unk40;
+        f32 rate = e->scale * ((GolModelBase*)e->anim[0])->scale;
         speed = speed * 30.0f * rate;
         vec3_normalize(&world, &v);
         vec3_scale(&v, speed);

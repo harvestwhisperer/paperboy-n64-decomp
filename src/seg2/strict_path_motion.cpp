@@ -198,7 +198,7 @@ void StrictPathMotion::reset() {
 // Takes the object's path and speed.
 void StrictPathMotion::begin() {
     speed = obj->getVar(0x32);
-    path = obj->getPath(obj->unk10D);
+    path = obj->getPath(obj->pathIndex);
     if (path != NULL) {
         path->updateLengths();
     }

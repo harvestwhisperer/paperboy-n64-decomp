@@ -77,8 +77,8 @@ static inline void blendTo(GolAnimatedEntity* e, u16 anim) {
 // 0x15C.
 static inline s32 beatenLevel(GameSubContext* sub) {
     s32 r = FALSE;
-    if ((s8)sub->countLevelFlags((u8)sub->unkE4) >= 3) {
-        r = *(u8*)&sub->pad15C < (s8)sub->countLevelFlags((u8)sub->unkE4);
+    if ((s8)sub->countLevelFlags((u8)sub->levelIndex) >= 3) {
+        r = *(u8*)&sub->pad15C < (s8)sub->countLevelFlags((u8)sub->levelIndex);
     }
     return r;
 }
@@ -90,7 +90,7 @@ static inline UiElement* element(const char* name) {
 
 // The level code in a sign's properties.
 static inline char* levelCode(UiElement* e) {
-    return ((ObjectRecord_Props4*)e->props)->unk6C;
+    return ((ObjectRecord_Props4*)e->props)->level;
 }
 
 // Draws the arrow to link 6 and the one to link 7: open ("RRAR") or closed ("RGAR", with the
@@ -289,7 +289,7 @@ void LevelSign::drawCounts(LevelSlotFlags* save, LevelRecord* rec, LevelInfo* le
     GameObject* box = gObjectNameTable->find("DUMY");
     gRoute->initFromSave(save, index);
     if (save->unk0 == 0) {
-        got = gLevelTable->levels[index]->unk20;
+        got = gLevelTable->levels[index]->startSubscribers;
     } else {
         got = save->countFlag30();
     }
@@ -400,7 +400,7 @@ s32 LevelSign::render() {
         t->scale = 1.0f;
         Name8_Copy(code, levelCode(this));
         LevelInfo* level = levels->find(code);
-        ::drawName(this, level->unk0);
+        ::drawName(this, level->title);
         GameSubContext* sub = gGameSubContext;
         u32 index = levels->findIndex(code);
         LevelRecord* rec = &sub->unk98[index];
@@ -416,9 +416,9 @@ s32 LevelSign::render() {
         }
         t->scale = 0.8f;
         if (sub->unk24[(u8)index] != 0 && (shown == 1 || turning)) {
-            if (level->unk24 == 0) {
+            if (level->kind == 0) {
                 drawCounts(save, rec, level, index);
-            } else if (level->unk24 != 7) {
+            } else if (level->kind != 7) {
                 gTextRenderer->scale = 1.3f;
                 if (index != 0) {
                     drawMedal();
@@ -662,9 +662,9 @@ void LevelSign::select() {
     ObjectRecord_Props4* p = (ObjectRecord_Props4*)props;
     GameSubContext* sub = gGameSubContext;
     LevelTable* levels = gLevelTable;
-    Name8_Copy(code, p->unk6C);
+    Name8_Copy(code, p->level);
     u32 i = levels->findIndex(code);
-    strcpy(sub->unk17C, p->unk6C);
+    strcpy(sub->unk17C, p->level);
     s32 locked = FALSE;
     if (sub->unk24[(u8)i] == 0 || levels->isAllowedAtDifficulty((u8)i) == 0) {
         locked = TRUE;
@@ -682,12 +682,12 @@ void LevelSign::select() {
         playSound(0x106);
         strcpy(sub->unk110, getLink(0)->getProps()->names[0]);
         sub->unk128 = 0;
-        if (strcmp(p->unk6C, "STTutor") == 0) {
+        if (strcmp(p->level, "STTutor") == 0) {
             gGameSubContext->unk128 = 1;
         }
         gRouteMap->applyLevelPlacement();
         gHeadlineDb->loadPage();
-        sub->unkF0 = 0x25;
+        sub->currentSong = 0x25;
         gMusicPlayer->play(0x25, 0);
         findNextLocked();
     }
@@ -708,7 +708,7 @@ void LevelSign::findNextLocked() {
     s32 searching = TRUE;
     while (e != NULL && searching) {
         ObjectRecord_Props4* p = (ObjectRecord_Props4*)e->props;
-        Name8_Copy(code, p->unk6C);
+        Name8_Copy(code, p->level);
         u32 i = gLevelTable->findIndex(code);
         if (gGameSubContext->unk24[(u8)i] == 0) {
             gNextLevelIndex = i;

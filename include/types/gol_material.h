@@ -11,12 +11,12 @@ struct Color4 {
 struct GolMaterialSettings {
     /* 0x00 */ u32 flags;
     /* 0x04 */ GolTexture* texture;
-    /* 0x08 */ Color4 color2;
-    /* 0x0C */ Color4 color1;
-    /* 0x10 */ u8 unk10;
-    /* 0x11 */ u8 unk11;
-    /* 0x12 */ u8 unk12;
-    /* 0x13 */ u8 unk13;
+    /* 0x08 */ Color4 ambient;
+    /* 0x0C */ Color4 diffuse;
+    /* 0x10 */ u8 alphaFunc;
+    /* 0x11 */ u8 alphaRef;
+    /* 0x12 */ u8 srcBlend;
+    /* 0x13 */ u8 dstBlend;
 };
 
 struct GolRenderDeviceCaps {
@@ -27,14 +27,14 @@ class GolMaterial {
   public:
     /* 0x00 */ GolTexture* texture;
     /* 0x04 */ u32 flags;
-    /* 0x08 */ Color4 color1;
-    /* 0x0C */ Color4 color2;
+    /* 0x08 */ Color4 diffuse;
+    /* 0x0C */ Color4 ambient;
     /* 0x10 */ s32 unk10;
-    /* 0x14 */ char unk14[8];
-    /* 0x1C */ u8 unk1C;
-    /* 0x1D */ u8 unk1D;
-    /* 0x1E */ u8 unk1E;
-    /* 0x1F */ u8 unk1F;
+    /* 0x14 */ char name[8];
+    /* 0x1C */ u8 alphaFunc;
+    /* 0x1D */ u8 alphaRef;
+    /* 0x1E */ u8 srcBlend;
+    /* 0x1F */ u8 dstBlend;
     // vptr at 0x20
 
     GolMaterial();

@@ -380,10 +380,10 @@ class GameSubContext {
     /* 0x0D8 */ u32 unkD8;
     /* 0x0DC */ u32 unkDC;
     /* 0x0E0 */ u32 unkE0;
-    /* 0x0E4 */ u32 unkE4;
+    /* 0x0E4 */ u32 levelIndex;
     /* 0x0E8 */ u32 unkE8;
     /* 0x0EC */ u32 unkEC;
-    /* 0x0F0 */ u32 unkF0;
+    /* 0x0F0 */ u32 currentSong;
     /* 0x0F4 */ u8 unkF4;
     /* 0x0F5 */ u8 padF5[3];
     /* 0x0F8 */ u32 unkF8;

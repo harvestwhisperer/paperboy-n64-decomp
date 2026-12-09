@@ -62,16 +62,16 @@ void N64Font::beginDraw(GolRenderDevice* device, u32 numChars) {
         state |= 2;
         state &= ~4;
     }
-    if (this->unk28 & 0x20) {
+    if (this->flags & 0x20) {
         gDPSetCombineMode(this->dl++, G_CC_MODULATERGBA_PRIM, G_CC_MODULATERGBA_PRIM);
     } else {
         gDPSetCombineMode(this->dl++, G_CC_MODULATERGB_PRIM, G_CC_MODULATERGB_PRIM);
     }
     state &= ~0x30;
-    gDPSetPrimColor(this->dl++, 0, 0, this->unk38.r, this->unk38.g, this->unk38.b, this->unk38.a);
+    gDPSetPrimColor(this->dl++, 0, 0, this->color.r, this->color.g, this->color.b, this->color.a);
     state |= 8;
 
-    if (this->unk28 & 0x20) {
+    if (this->flags & 0x20) {
         gDPSetAlphaCompare(this->dl++, G_AC_THRESHOLD);
         if (device->flags & 0x40) {
             gDPSetRenderMode(this->dl++, G_RM_AA_TEX_EDGE, G_RM_NOOP2);

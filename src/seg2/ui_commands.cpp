@@ -82,7 +82,7 @@ void UiCmd_FillScoreScreen() {
     char score[8];
     ObjectRecord_Props5* props = (ObjectRecord_Props5*)gObjectNameTable->find("YSC1")->props;
     Name8_Copy(level, gGameSubContext->unk17C);
-    strcpy(props->caption, gLevelTable->find(level)->unk0);
+    strcpy(props->caption, gLevelTable->find(level)->title);
     LevelTable* levels = gLevelTable;
     props = (ObjectRecord_Props5*)gObjectNameTable->find("YSC3")->props;
     sprintf(score, "%d", levels->unk68 + levels->getExtraScore());
@@ -327,7 +327,7 @@ void UiCmd_NextLevelB() {
     if (i >= last) {
         i = 0;
     }
-    while (gLevelTable->levels[i]->unk24 == 0 || i >= last) {
+    while (gLevelTable->levels[i]->kind == 0 || i >= last) {
         i++;
         if (i >= last) {
             i = 0;
@@ -335,7 +335,7 @@ void UiCmd_NextLevelB() {
     }
     gGameSubContext->unkE8 = i;
     LevelInfo* level = gLevelTable->levels[i];
-    strcpy(((ObjectRecord_Props5*)gObjectNameTable->find("BHB4")->props)->caption, level->unk0);
+    strcpy(((ObjectRecord_Props5*)gObjectNameTable->find("BHB4")->props)->caption, level->title);
     UiElement* arrow = (UiElement*)gObjectNameTable->find("BHAR");
     arrow->select();
     arrow->playSound(0xED);
@@ -355,7 +355,7 @@ void UiCmd_FillLevelNameN() {
     char name[0x40];
     LevelInfo* level = gLevelTable->levels[gGameSubContext->unkE8];
     ObjectRecord_Props5* props = (ObjectRecord_Props5*)gObjectNameTable->find("NHB4")->props;
-    strcpy(name, level->unk0);
+    strcpy(name, level->title);
     strcpy(props->caption, name);
     gTextRenderer->drawShadowed(name, gObjectNameTable->find("DUMY"), 0.0f, 0.0f, 1.5f);
 }
@@ -372,7 +372,7 @@ void UiCmd_PrevLevelB() {
     if (i < 0) {
         i = count - 2;
     }
-    while (gLevelTable->levels[i]->unk24 == 0 || i < 0) {
+    while (gLevelTable->levels[i]->kind == 0 || i < 0) {
         i--;
         if (i < 0) {
             i = count - 1 - 1;
@@ -380,12 +380,12 @@ void UiCmd_PrevLevelB() {
     }
     gGameSubContext->unkE8 = i;
     LevelInfo* level = gLevelTable->levels[i];
-    strcpy(((ObjectRecord_Props5*)gObjectNameTable->find("BHB4")->props)->caption, level->unk0);
+    strcpy(((ObjectRecord_Props5*)gObjectNameTable->find("BHB4")->props)->caption, level->title);
     UiElement* arrow = (UiElement*)gObjectNameTable->find("BHAL");
     arrow->select();
     arrow->playSound(0xED);
     level = gLevelTable->levels[gGameSubContext->unkE8];
-    strcpy(((ObjectRecord_Props5*)gObjectNameTable->find("BHB4")->props)->caption, level->unk0);
+    strcpy(((ObjectRecord_Props5*)gObjectNameTable->find("BHB4")->props)->caption, level->title);
     UiCmd_FillHighScoresB();
 }
 #else
@@ -401,7 +401,7 @@ void UiCmd_NextLevelN() {
     if (i >= last) {
         i = 0;
     }
-    while (gLevelTable->levels[i]->unk24 != 0 || i >= last) {
+    while (gLevelTable->levels[i]->kind != 0 || i >= last) {
         i++;
         if (i >= last) {
             i = 0;
@@ -409,7 +409,7 @@ void UiCmd_NextLevelN() {
     }
     gGameSubContext->unkE8 = i;
     LevelInfo* level = gLevelTable->levels[i];
-    strcpy(((ObjectRecord_Props5*)gObjectNameTable->find("NHB4")->props)->caption, level->unk0);
+    strcpy(((ObjectRecord_Props5*)gObjectNameTable->find("NHB4")->props)->caption, level->title);
     UiElement* arrow = (UiElement*)gObjectNameTable->find("NHAR");
     arrow->select();
     UiCmd_FillLevelNameN();
@@ -428,7 +428,7 @@ void UiCmd_PrevLevelN() {
     if (i < 0) {
         i = count - 2;
     }
-    while (gLevelTable->levels[i]->unk24 != 0 || i < 0) {
+    while (gLevelTable->levels[i]->kind != 0 || i < 0) {
         i--;
         if (i < 0) {
             i = count - 1 - 1;
@@ -436,7 +436,7 @@ void UiCmd_PrevLevelN() {
     }
     gGameSubContext->unkE8 = i;
     LevelInfo* level = gLevelTable->levels[i];
-    strcpy(((ObjectRecord_Props5*)gObjectNameTable->find("NHB4")->props)->caption, level->unk0);
+    strcpy(((ObjectRecord_Props5*)gObjectNameTable->find("NHB4")->props)->caption, level->title);
     UiElement* arrow = (UiElement*)gObjectNameTable->find("NHAL");
     arrow->select();
     UiCmd_FillLevelNameN();
@@ -734,7 +734,7 @@ INCLUDE_ASM("src/seg2/ui_commands", UiCmd_SelectSdls);
 // Shows the bonus level's name on "BHB4".
 void UiCmd_FillLevelNameB() {
     LevelInfo* level = gLevelTable->levels[gGameSubContext->unkE8];
-    strcpy(((ObjectRecord_Props5*)gObjectNameTable->find("BHB4")->props)->caption, level->unk0);
+    strcpy(((ObjectRecord_Props5*)gObjectNameTable->find("BHB4")->props)->caption, level->title);
 }
 #else
 INCLUDE_ASM("src/seg2/ui_commands", UiCmd_FillLevelNameB);
@@ -747,7 +747,7 @@ void UiCmd_RefreshB() {
     u32 i = gGameSubContext->unkE8;
     LevelInfo** levels = gLevelTable->levels;
     u32 last = gLevelTable->count - 1;
-    while (levels[i]->unk24 == 0 || i >= last) {
+    while (levels[i]->kind == 0 || i >= last) {
         i++;
         if (i >= last) {
             i = 0;
@@ -768,7 +768,7 @@ void UiCmd_RefreshN() {
     u32 i = gGameSubContext->unkE8;
     LevelInfo** levels = gLevelTable->levels;
     u32 last = gLevelTable->count - 1;
-    while (levels[i]->unk24 != 0 || i >= last) {
+    while (levels[i]->kind != 0 || i >= last) {
         i++;
         if (i >= last) {
             i = 0;
@@ -891,7 +891,7 @@ void UiCmd_CountdownToDemo(s32 dt) {
         strcpy(sub->unk16C, name);
         sub->unk5C4 = 1;
         sub->unk5BC = 10000;
-        sub->unkE4 = 1;
+        sub->levelIndex = 1;
         strcpy(sub->unk17C, name);
         strcpy(sub->unk110, "LV1");
         sub->unk178 = 1;
@@ -923,8 +923,8 @@ void func_800D966C(s32) {
 // Plays music track 0x1E (unless it is the current one).
 void UiCmd_PlayMusic1E(s32) {
     GameSubContext* sub = gGameSubContext;
-    if (sub->unkF0 != 0x1E) {
-        sub->unkF0 = 0x1E;
+    if (sub->currentSong != 0x1E) {
+        sub->currentSong = 0x1E;
         gMusicPlayer->play(0x1E, 1);
     }
 }
@@ -932,8 +932,8 @@ void UiCmd_PlayMusic1E(s32) {
 // Plays music track 0x1D (unless it is the current one).
 void UiCmd_PlayMusic1D(s32) {
     GameSubContext* sub = gGameSubContext;
-    if (sub->unkF0 != 0x1D) {
-        sub->unkF0 = 0x1D;
+    if (sub->currentSong != 0x1D) {
+        sub->currentSong = 0x1D;
         gMusicPlayer->play(0x1D, 1);
     }
 }
@@ -941,8 +941,8 @@ void UiCmd_PlayMusic1D(s32) {
 // Plays music track 0x1C (unless it is the current one).
 void UiCmd_PlayMusic1C(s32) {
     GameSubContext* sub = gGameSubContext;
-    if (sub->unkF0 != 0x1C) {
-        sub->unkF0 = 0x1C;
+    if (sub->currentSong != 0x1C) {
+        sub->currentSong = 0x1C;
         gMusicPlayer->play(0x1C, 1);
     }
 }

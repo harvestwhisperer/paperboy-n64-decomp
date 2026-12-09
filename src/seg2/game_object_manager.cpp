@@ -168,11 +168,11 @@ void GameObjectManager::draw() {
 // only the attachment (all copied when the object had another count). Spheres a trigger script
 // names (unk5) get flag 2.
 void GameObjectManager::initRegions(GameObject* obj, u32 mask, ObjectBehavior* obb) {
-    u32 count = obb->count14;
+    u32 count = obb->regionCount;
     u32 i;
 
     if (obj->getRegionCount() != count) {
-        obj->allocRegions(obb->count14);
+        obj->allocRegions(obb->regionCount);
         mask = 0xFFFFFFFF;
     }
     GameObjectManager_FlagReader flags(&mask);
@@ -184,7 +184,7 @@ void GameObjectManager::initRegions(GameObject* obj, u32 mask, ObjectBehavior* o
         }
     }
     for (i = 0; i < obb->countA; i++) {
-        u8 r = obb->getTriggerScript(i)->unk5;
+        u8 r = obb->getTriggerScript(i)->region;
         if (r == 0xFF) {
             continue;
         }
@@ -197,11 +197,11 @@ void GameObjectManager::initRegions(GameObject* obj, u32 mask, ObjectBehavior* o
 // initGroupDefs (inlined into makeObject): the object's data blocks from its holder, copied where
 // `mask` has the bit, else only the group number (all copied when the count differs).
 static inline void setupGroupDefs(GameObject* obj, u32 mask, ObjectBehavior* obb) {
-    u32 count = obb->countC;
+    u32 count = obb->groupCount;
     u32 i;
 
     if (obj->getGroupDefCount() != count) {
-        obj->allocGroupDefs(obb->countC);
+        obj->allocGroupDefs(obb->groupCount);
         mask = 0xFFFFFFFF;
     }
     GameObjectManager_FlagReader flags(&mask);
@@ -217,11 +217,11 @@ static inline void setupGroupDefs(GameObject* obj, u32 mask, ObjectBehavior* obb
 // initValues (inlined into makeObject): the object's values from its holder's variables; a
 // scripted object also takes each into its variables.
 static inline void setupValues(GameObject* obj, u32 mask, ObjectBehavior* obb) {
-    u32 count = obb->count1C;
+    u32 count = obb->varCount;
     u32 i;
 
     if (obj->getValueCount() != count) {
-        obj->allocValues(obb->count1C);
+        obj->allocValues(obb->varCount);
         mask = 0xFFFFFFFF;
     }
     GameObjectManager_FlagReader flags(&mask);
@@ -237,11 +237,11 @@ static inline void setupValues(GameObject* obj, u32 mask, ObjectBehavior* obb) {
 
 // initPaths (inlined into makeObject): the object's paths from its holder.
 static inline void setupPaths(GameObject* obj, u32 mask, ObjectBehavior* obb) {
-    u32 count = obb->count10;
+    u32 count = obb->pathCount;
     u32 i;
 
     if (obj->getPathCount() != count) {
-        obj->allocPaths(obb->count10);
+        obj->allocPaths(obb->pathCount);
         mask = 0xFFFFFFFF;
     }
     GameObjectManager_FlagReader flags(&mask);
@@ -269,7 +269,7 @@ ScriptedObject* GameObjectManager::makeObject(ObjectRecord* rec, s32 arg) {  // 
 
     unk4D4 = arg;
     desc = rec->desc;
-    House* house = gRoute->findHouse(desc->name, rec->unk9);
+    House* house = gRoute->findHouse(desc->name, rec->id);
     if (house != NULL && house->subscriber != 0) {
         rec->setVariantOnce(1);
     }
@@ -285,7 +285,7 @@ ScriptedObject* GameObjectManager::makeObject(ObjectRecord* rec, s32 arg) {  // 
         ds->push("TrackObj");
         ds->push(dirName);
     }
-    switch (desc->unk64) {
+    switch (desc->objectClass) {
         case 9:
             obj = makeBackdrop(rec);
             break;
@@ -329,8 +329,8 @@ ScriptedObject* GameObjectManager::makeObject(ObjectRecord* rec, s32 arg) {  // 
     if (desc->kind == 9) {
         unk4E0 = obj;
     }
-    if (desc->unk9A != 0) {
-        obj->setBrightness(desc->unk9A);
+    if (desc->brightness != 0) {
+        obj->setBrightness(desc->brightness);
     }
     desc->addObject(obj);
     obj->initFromRecord(rec);
@@ -367,10 +367,10 @@ ScriptedObject* GameObjectManager::makeObject(ObjectRecord* rec, s32 arg) {  // 
         }
         char path[0x18];
         char name[8] = "";
-        if (rec->unk4E[0] != '\0') {
-            Name8_ToBaseName(name, rec->unk4E);
+        if (rec->script[0] != '\0') {
+            Name8_ToBaseName(name, rec->script);
         } else {
-            Name8_ToBaseName(name, rec->desc->unk8);
+            Name8_ToBaseName(name, rec->desc->script);
         }
         if (name[0] != '\0') {
             Name8_MakeFileName(path, name, D_800B86C0);
@@ -382,12 +382,12 @@ ScriptedObject* GameObjectManager::makeObject(ObjectRecord* rec, s32 arg) {  // 
                 ObjectBehavior* obb = getObb(name);
                 so->script = obb;
                 so->setupScript();
-                setupGroupDefs(obj, rec->unk70[2], obb);
-                setupValues(obj, rec->unk70[3], obb);
+                setupGroupDefs(obj, rec->masks[2], obb);
+                setupValues(obj, rec->masks[3], obb);
                 obj->init();
-                setupPaths(obj, rec->unk70[0], obb);
-                so->makeMotionStates(obb->count2C, obb->unk2C);
-                initRegions(obj, rec->unk70[1], obb);
+                setupPaths(obj, rec->masks[0], obb);
+                so->makeMotionStates(obb->motionStateCount, obb->motionStates);
+                initRegions(obj, rec->masks[1], obb);
                 if (so->hasVar(0x29)) {
                     so->flags |= GAMEOBJ_SOUND_8;
                 }
@@ -413,8 +413,8 @@ ScriptedObject* GameObjectManager::makeObject(ObjectRecord* rec, s32 arg) {  // 
     for (u32 i = 0; i < desc->partCount; i++) {
         OdbRecord* part = &odb->records[i];
         ObjectRecord* child = gObjectRecordList->add(gObjectDescDb->find(part->name));
-        child->setPos(&part->unkC);
-        child->setOrientation(&part->unk18, &part->unk24);
+        child->setPos(&part->pos);
+        child->setOrientation(&part->forward, &part->up);
         GameObject* c = makeObject(child, unk4D4);
         obj->setChild(i, c);
         c->parent = obj;
@@ -429,13 +429,13 @@ ScriptedObject* GameObjectManager::makeObject(ObjectRecord* rec, s32 arg) {  // 
         obj->turnTo(&dir, &up);
         obj->moveTo(&pos, 0);
     }
-    if (desc->unk9E[0] != '\0') {
-        ObjectDesc* extra = gObjectDescDb->find(desc->unk9E);
-        for (s32 n = extra->count; n < desc->unk94; n++) {
+    if (desc->spawnName[0] != '\0') {
+        ObjectDesc* extra = gObjectDescDb->find(desc->spawnName);
+        for (s32 n = extra->count; n < desc->spawnCount; n++) {
             makeObject(gObjectRecordList->add(extra), unk4D4)->remove();
         }
     }
-    if (desc->unk84 == 0) {
+    if (desc->passThrough == 0) {
         obj->clearPassThrough();
     }
     obj->func_800F9EE4(rec);
@@ -520,8 +520,8 @@ void GameObjectManager::startObjects() {
 // Whether the round's subscriber count passes obj's test (unkCC bits 0x1000: more than unkCE;
 // 0x2000: fewer; neither: none). matchesSubscriberCount, inlined into isInGameMode.
 static inline s32 subscribersMatch(GameObject* obj) {
-    u16 flags = obj->unkCC;
-    u8 n = obj->unkCE;
+    u16 flags = obj->useFlags;
+    u8 n = obj->useSubscribers;
 
     if (!(flags & 0x7000)) {
         return 1;
@@ -545,7 +545,7 @@ static inline s32 difficulty() {
 // Whether obj is used at the difficulty being played (unkCC bits 0x100 easy, 0x200 medium,
 // 0x400 hard). matchesDifficulty, inlined into isInGameMode.
 static inline s32 difficultyMatches(GameObject* obj) {
-    u16 flags = obj->unkCC;
+    u16 flags = obj->useFlags;
 
     switch (difficulty()) {
         case 0:
@@ -640,7 +640,7 @@ void GameObjectManager::retireOutOfMode() {
 }
 
 s32 GameObjectManager::matchesDifficulty(GameObject* obj) {
-    u16 flags = obj->unkCC;
+    u16 flags = obj->useFlags;
 
     switch (difficulty()) {
         case 0:
@@ -663,8 +663,8 @@ s32 GameObjectManager::matchesDifficulty(GameObject* obj) {
 }
 
 s32 GameObjectManager::matchesSubscriberCount(GameObject* obj) {
-    u16 flags = obj->unkCC;
-    u8 n = obj->unkCE;
+    u16 flags = obj->useFlags;
+    u8 n = obj->useSubscribers;
 
     if (!(flags & 0x7000)) {
         return 1;
@@ -895,11 +895,11 @@ void GameObjectManager::func_800F40DC() {
 
 // The object's paths from its holder, as initRegions.
 void GameObjectManager::initPaths(GameObject* obj, u32 mask, ObjectBehavior* obb) {
-    u32 count = obb->count10;
+    u32 count = obb->pathCount;
     u32 i;
 
     if (obj->getPathCount() != count) {
-        obj->allocPaths(obb->count10);
+        obj->allocPaths(obb->pathCount);
         mask = 0xFFFFFFFF;
     }
     GameObjectManager_FlagReader flags(&mask);
@@ -915,11 +915,11 @@ void GameObjectManager::initPaths(GameObject* obj, u32 mask, ObjectBehavior* obb
 // The object's values from its holder's variables, as initRegions; a scripted object also
 // takes each into its variables.
 void GameObjectManager::initValues(GameObject* obj, u32 mask, ObjectBehavior* obb) {
-    u32 count = obb->count1C;
+    u32 count = obb->varCount;
     u32 i;
 
     if (obj->getValueCount() != count) {
-        obj->allocValues(obb->count1C);
+        obj->allocValues(obb->varCount);
         mask = 0xFFFFFFFF;
     }
     GameObjectManager_FlagReader flags(&mask);
@@ -935,11 +935,11 @@ void GameObjectManager::initValues(GameObject* obj, u32 mask, ObjectBehavior* ob
 
 // The object's data blocks from its holder, as initRegions (else only the group number).
 void GameObjectManager::initGroupDefs(GameObject* obj, u32 mask, ObjectBehavior* obb) {
-    u32 count = obb->countC;
+    u32 count = obb->groupCount;
     u32 i;
 
     if (obj->getGroupDefCount() != count) {
-        obj->allocGroupDefs(obb->countC);
+        obj->allocGroupDefs(obb->groupCount);
         mask = 0xFFFFFFFF;
     }
     GameObjectManager_FlagReader flags(&mask);

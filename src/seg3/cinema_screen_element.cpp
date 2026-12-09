@@ -234,7 +234,7 @@ void CinemaImage::drawContent(GolRenderDevice* dev, s32 x, s32 y, s32 w, s32 h, 
     rect.unk8 = x + w;
     rect.unkC = y + h;
     if (flags & 0x100) {
-        image->unk46 = color;
+        image->color = color;
     }
     dev->drawImageClipped(image, 0.0f, &rect, NULL);
     if (flags & 0x100) {
@@ -242,7 +242,7 @@ void CinemaImage::drawContent(GolRenderDevice* dev, s32 x, s32 y, s32 w, s32 h, 
         white.g = 0xFF;
         white.b = 0xFF;
         white.a = 0xFF;
-        image->unk46 = white;
+        image->color = white;
     }
 }
 

@@ -134,10 +134,10 @@ void TrackObjManager::enterTrackDir() {  // differs: &track is kept in s1 instea
     char track[8];
     char name[8];
     char unused[8];
-    LevelInfo* entry = gLevelTable->levels[gGameSubContext->unkE4];
+    LevelInfo* entry = gLevelTable->levels[gGameSubContext->levelIndex];
 
     strcpy(dir, "GAMEDATA\\TRACKS\\");
-    Name8_ToBaseName(track, entry->unkC);
+    Name8_ToBaseName(track, entry->track);
     Name8_ToString(name, track);
     strcat(dir, name);
     GolStream::setCurrentDir(dir);
@@ -615,7 +615,7 @@ GolModelEntity* TrackObjManager::makeEntity(s32 fullSize) {
     Vec3f size;
 
     e->setModel(cur->model, 21904.0f);
-    size = cur->model->unk34;
+    size = cur->model->halfExtent;
     if (!fullSize) {
         Vec3f* v = &size;
         f32 k = 0.8f;
