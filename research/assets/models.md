@@ -189,7 +189,11 @@ ODBs have a string `"noname"` as the only entry: `nextToken` then returns the to
 structural names take the empty context; 0x2C-0x32 would collide).
 
 **Converter**: in the model set's JSON (`odb.animStates` with names, `odb.records`), and the
-records as empty nodes `<STEM>.odb/<name>` (world units, orientation from forward/up).
+records as empty nodes `<STEM>.odb/<name>` (world units, orientation from forward/up). The
+names come from OBB.tsv's context `AS` (worker S: `GameObject::enterBehavior` plays the
+animation whose table entry is the behaviour state's AnimationState), then ODB.tsv's
+`AnimState` rows for the UI states; the glTF animations are named `<state>/<name>`
+(`AS_MOVE/move`) and the JSON animations carry `state`.
 
 ## BVB: bounding volume (32 files)
 
@@ -267,8 +271,8 @@ Field names (src/include), from the readers above:
 Shared files:
 - `docs/resources.md`: the sections above can be lifted; `docs/assets.md`: rows for the
   `models` and `volumes` kinds.
-- `tools/assets/keywords/OBB.tsv`: the `AS_` rows could take context `AnimState`; note that
-  `gObbKeywords` gives 0x45 to both AS_ENTER and AS_EXPLODE and 0x27 to AS_A0, AS_NONE and
+- `tools/assets/keywords/OBB.tsv` (context `AS`): could take the UI states 0xB7-0xCC from
+  ODB.tsv; note that `gObbKeywords` gives 0x45 to both AS_ENTER and AS_EXPLODE and 0x27 to AS_A0, AS_NONE and
   AS_NONAME (ODB.tsv uses the first).
 - `gol_bin.py` (optional): a way for a keyword to switch the context of the tokens inside its
   block (ODB AnimStates), so the generic dump could name the table entries.

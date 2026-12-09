@@ -278,10 +278,13 @@ def split_equal_times(keys: list) -> list:
     return out
 
 
-def add_animations(g: _glb.Glb, aset: M.AnimSet, bones: list, joint_nodes: list, notes: list) -> list:
-    """One glTF animation per ADB entry; returns the JSON description."""
+def add_animations(g: _glb.Glb, aset: M.AnimSet, bones: list, joint_nodes: list, notes: list,
+                   states: list | None = None) -> list:
+    """One glTF animation per ADB entry, named `<state>/<name>` when the ODB's table gives
+    animation i a state; returns the JSON description."""
     out = []
-    for an in aset.anims:
+    for ai, an in enumerate(aset.anims):
+        state = states[ai] if states and ai < len(states) else None
         speed = an.speed_raw or 30
         total = an.loop_frames or an.frames
         samplers, channels, tracks_json = [], [], []
@@ -322,8 +325,10 @@ def add_animations(g: _glb.Glb, aset: M.AnimSet, bones: list, joint_nodes: list,
         meta = {"name": an.name, "trackBase": an.track_base, "frames": an.frames,
                 "loopFrames": an.loop_frames, "speed": an.speed_raw, "velocity": list(an.vel),
                 "bounds": list(an.bounds), "position": list(an.pos)}
+        if state:
+            meta["state"] = state
         if channels:
-            g.add("animations", {"name": an.name, "samplers": samplers, "channels": channels,
+            g.add("animations", {"name": f"{state}/{an.name}" if state else an.name, "samplers": samplers, "channels": channels,
                                  "extras": {k: v for k, v in meta.items() if k != "name"}})
         out.append({**meta, "tracks": tracks_json})
     return out
@@ -336,7 +341,8 @@ _AS_NAMES = None
 def anim_state_names() -> dict:
     global _AS_NAMES
     if _AS_NAMES is None:
-        _AS_NAMES = gol_bin.load_keys("ODB", "AnimState")
+        # the OBB animation-state names (gObbKeywords), then ODB.tsv's for the UI states
+        _AS_NAMES = {**gol_bin.load_keys("ODB", "AnimState"), **gol_bin.load_keys("OBB", "AS")}
     return _AS_NAMES
 
 
@@ -410,6 +416,10 @@ def convert_set(directory: str, stem: str, files: dict, notes: list) -> tuple:
         info["model"] = {"scale": model.scale if model.has_scale else None,
                          "vertexArray": model.vertex_kind, "commands": len(model.commands),
                          **add_mesh(g, model, bones, f"{stem}.mesh", directory, stem, mroot, joints, mroot, notes)}
+    odb = M.read_odb(jamfs.read(files["ODB"])) if "ODB" in files else None
+    states = None
+    if odb is not None and odb.table is not None:
+        states = [anim_state_names().get(k) if isinstance(k, int) else None for k in odb.table]
     if "ADB" in files:
         aset = M.read_adb(jamfs.read(files["ADB"]))
         info["animationData"] = {"offsets": len(aset.offsets), "rotations": len(aset.rotations),
@@ -419,9 +429,9 @@ def convert_set(directory: str, stem: str, files: dict, notes: list) -> tuple:
             info["animations"] = [{"name": a.name, "trackBase": a.track_base, "frames": a.frames,
                                    "loopFrames": a.loop_frames, "speed": a.speed_raw} for a in aset.anims]
         else:
-            info["animations"] = add_animations(g, aset, bones, joints, notes)
-    if "ODB" in files:
-        o = M.read_odb(jamfs.read(files["ODB"]))
+            info["animations"] = add_animations(g, aset, bones, joints, notes, states)
+    if odb is not None:
+        o = odb
         info["odb"] = odb_json(o)
         if o.records:
             grp = g.node(f"{stem}.odb", parent=root)
