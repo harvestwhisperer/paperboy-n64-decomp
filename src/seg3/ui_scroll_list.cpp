@@ -24,29 +24,138 @@ static inline void clearName(char* name) {
     strcpy(name, "NULL");
 }
 
-// Counts the items that have a caption.
-static inline void countItems(UiScrollList* list) {
-    list->count = 0;
-    UiElement* e = list->getLink(UI_LINK_CHILD);
+void UiScrollList::select() {
+}
+
+void UiScrollList::releaseRight() {
+}
+
+void UiScrollList::releaseLeft() {
+}
+
+void UiScrollList::releaseDown() {
+}
+
+void UiScrollList::releaseUp() {
+}
+
+void UiScrollList::vfunc71() {
+}
+
+void UiScrollList::vfunc72() {
+}
+
+void UiScrollList::vfunc73() {
+}
+
+void UiScrollList::vfunc74() {
+}
+
+u8 UiScrollList::getSelected() {
+    return selected;
+}
+
+void UiScrollList::reset() {
+    UiElement::reset();
+    count = 0;
+    top = 0;
+    bottom = getRowsShown() - 1;
+    spacing = getRowSpacing();
+}
+
+u8 UiScrollList::getItemCount() {
+    count = 0;
+    UiElement* e = getLink(UI_LINK_CHILD);
     while (1) {
         if (e == NULL) break;
         if (e->props != NULL && e->props->text[0] != '\0') {
-            list->count++;
+            count++;
         }
         if (e != NULL) {
             e = e->getLink(UI_LINK_NEXT);
         }
     }
+    return count;
+}
+
+// Lays out the list element `e` (a kind-8 element) again.
+void UiScrollList_Relayout(UiElement* e) {
+    ((UiScrollList*)e)->scrollItems(0);
+}
+
+// The type-3 properties block's spacing (its unk54 word holds a float here).
+f32 UiScrollList::getRowSpacing() {
+    return *(f32*)&((ObjectRecord_Props3*)props)->rowSpacing;
+}
+
+// The type-3 properties block's rows shown at a time.
+u8 UiScrollList::getRowsShown() {
+    return ((ObjectRecord_Props3*)props)->rowsShown;
+}
+
+void UiScrollList::advance(s32 steps) {
+    obj->update(steps);
+}
+
+void UiScrollList::release() {
+    UiElement::release();
+}
+
+UiScrollList::UiScrollList() {
+    selected = 0;
+    count = 0;
+    top = 0;
+    bottom = 2;
+    spacing = 0.0f;
+}
+
+UiScrollList::~UiScrollList() {
+}
+
+// Draws the caption.
+s32 UiScrollList::render() {
+    UiElement::render();
+    TextRenderer* text = gTextRenderer;
+    text->scale = 1.0f;
+    if (props != NULL) {
+        char* caption = props->text;
+        if (caption != NULL) {
+            text->draw(caption, this, 0.0f, 0.0f, 1.5f);
+            text->unk14 = 1;
+        }
+    }
+    return 0;
+}
+
+void UiScrollList::focusIn() {
+    updateScrollArrows();
+    UiElement* items = getLink(UI_LINK_CHILD);
+    if (items != NULL) {
+        gUiManager->moveFocus(items);
+    }
+}
+
+void UiScrollList::focusOut() {
+}
+
+s32 UiScrollList::pressRight() {
+    playSound(S_CURSMOVE);
+    return 1;
+}
+
+s32 UiScrollList::pressLeft() {
+    playSound(S_CURSMOVE);
+    return 1;
 }
 
 // Up: moves the selection up, scrolling the list when it leaves the shown rows.
 s32 UiScrollList::pressUp() {
     u8 oldTop = top;
-    countItems(this);
-    if (selected != 0) {
+    getItemCount();
+    if (getSelected() != 0) {
         selected--;
     }
-    if (selected < top) {
+    if (getSelected() < top) {
         top--;
         bottom--;
     }
@@ -81,7 +190,7 @@ void UiScrollList::updateScrollArrows() {
 // Down: moves the selection down, scrolling the list when it leaves the shown rows.
 s32 UiScrollList::pressDown() {
     u8 oldTop = top;
-    countItems(this);
+    getItemCount();
     if (selected >= count - 1) {
         return 0;
     }
@@ -124,8 +233,13 @@ void UiScrollList::scrollItems(s8 dir) {
             i++;
         }
     }
-    countItems(this);
+    getItemCount();
     updateScrollArrows();
+}
+
+// Whether item `index` is in the shown rows.
+s32 UiScrollList::isItemShown(u8 index) {
+    return index >= top && index <= bottom;
 }
 
 // Inserts a new item (a "UI Static" for kind 0x11, else a "UI BUTTON") of description
@@ -207,9 +321,30 @@ void UiScrollList::insertItem(u8 index, s32 kind, const char* desc, const char* 
     count++;
 }
 
+// Places the items `spacing` apart downwards from height `y`.
+void UiScrollList::placeItems(f32 y) {
+    UiElement* e = getLink(UI_LINK_CHILD);
+    if (e != NULL) {
+        u8 i = 0;
+        Vec3f pos = e->pos;
+        pos.y = y - i * spacing;
+        e->moveTo(&pos, 1);
+        i = 1;
+        while (1) {
+            if (e == NULL) break;
+            e = e->getLink(UI_LINK_NEXT);
+            if (e == NULL) break;
+            pos = e->pos;
+            pos.y = y - i * spacing;
+            e->moveTo(&pos, 1);
+            i++;
+        }
+    }
+}
+
 // The item at `index`.
-static inline UiElement* itemAt(UiScrollList* list, s8 index) {
-    UiElement* e = list->getLink(UI_LINK_CHILD);
+UiElement* UiScrollList::getItem(s8 index) {
+    UiElement* e = getLink(UI_LINK_CHILD);
     if (e != NULL) {
         if (index == 0) {
             return e;
@@ -226,38 +361,16 @@ static inline UiElement* itemAt(UiScrollList* list, s8 index) {
     return NULL;
 }
 
-// Places the items `spacing` apart downwards from height `y`.
-static inline void placeItems(UiScrollList* list, f32 y) {
-    UiElement* e = list->getLink(UI_LINK_CHILD);
-    if (e != NULL) {
-        u8 i = 0;
-        Vec3f pos = e->pos;
-        pos.y = y - i * list->spacing;
-        e->moveTo(&pos, 1);
-        i = 1;
-        while (1) {
-            if (e == NULL) break;
-            e = e->getLink(UI_LINK_NEXT);
-            if (e == NULL) break;
-            pos = e->pos;
-            pos.y = y - i * list->spacing;
-            e->moveTo(&pos, 1);
-            i++;
-        }
-    }
-}
-
 // Removes the item at `index`, linking its neighbours to each other.
-#ifdef NON_MATCHING
-void UiScrollList::removeItem(s8 index) {  // differs: s2/s3 swapped (the next item's properties, an index)
+void UiScrollList::removeItem(s8 index) {
     ObjectRecord_Props* nextProps = NULL;
-    Vec3f pos = itemAt(this, 0)->pos;
-    UiElement* prev = itemAt(this, index - 1);
+    Vec3f pos = getItem(0)->pos;
+    UiElement* prev = getItem(index - 1);
     ObjectRecord_Props* props;
     UiElement* next;
     if (prev != NULL) {
         props = prev->props;
-        next = itemAt(this, index + 1);
+        next = getItem(index + 1);
         if (next != NULL) {
             nextProps = next->props;
             strcpy(nextProps->names[4], props->names[0]);
@@ -270,12 +383,12 @@ void UiScrollList::removeItem(s8 index) {  // differs: s2/s3 swapped (the next i
     } else {
         prev = this;
         props = this->props;
-        next = itemAt(this, index + 1);
+        next = getItem(index + 1);
         if (next != NULL) {
             nextProps = next->props;
             strcpy(nextProps->names[4], "NULL");
         }
-        strcpy(props->names[UI_LINK_CHILD], nextProps->names[0]);
+        do { strcpy(props->names[UI_LINK_CHILD], nextProps->names[0]); } while (0);
     }
     if (prev != NULL) {
         prev->clearLinks();
@@ -283,139 +396,7 @@ void UiScrollList::removeItem(s8 index) {  // differs: s2/s3 swapped (the next i
     if (next != NULL) {
         next->clearLinks();
     }
-    ::placeItems(this, pos.y);
-    itemAt(this, index)->disappear();
+    placeItems(pos.y);
+    getItem(index)->disappear();
     count--;
-}
-#else
-INCLUDE_ASM("src/seg3/ui_scroll_list", removeItem__12UiScrollListSc);
-#endif
-
-UiElement* UiScrollList::getItem(s8 index) {
-    return itemAt(this, index);
-}
-
-void UiScrollList::placeItems(f32 y) {
-    ::placeItems(this, y);
-}
-
-// Whether item `index` is in the shown rows.
-s32 UiScrollList::isItemShown(u8 index) {
-    return index >= top && index <= bottom;
-}
-
-s32 UiScrollList::pressLeft() {
-    playSound(S_CURSMOVE);
-    return 1;
-}
-
-s32 UiScrollList::pressRight() {
-    playSound(S_CURSMOVE);
-    return 1;
-}
-
-void UiScrollList::focusOut() {
-}
-
-void UiScrollList::focusIn() {
-    updateScrollArrows();
-    UiElement* items = getLink(UI_LINK_CHILD);
-    if (items != NULL) {
-        gUiManager->moveFocus(items);
-    }
-}
-
-INCLUDE_RODATA("src/seg3/ui_scroll_list", _vt.12UiScrollList);
-
-// Draws the caption.
-s32 UiScrollList::render() {
-    UiElement::render();
-    TextRenderer* text = gTextRenderer;
-    text->scale = 1.0f;
-    if (props != NULL) {
-        char* caption = props->text;
-        if (caption != NULL) {
-            text->draw(caption, this, 0.0f, 0.0f, 1.5f);
-            text->unk14 = 1;
-        }
-    }
-    return 0;
-}
-
-UiScrollList::~UiScrollList() {
-}
-
-UiScrollList::UiScrollList() {
-    selected = 0;
-    count = 0;
-    top = 0;
-    bottom = 2;
-    spacing = 0.0f;
-}
-
-void UiScrollList::release() {
-    UiElement::release();
-}
-
-void UiScrollList::advance(s32 steps) {
-    obj->update(steps);
-}
-
-// The type-3 properties block's rows shown at a time.
-u8 UiScrollList::getRowsShown() {
-    return ((ObjectRecord_Props3*)props)->rowsShown;
-}
-
-// The type-3 properties block's spacing (its unk54 word holds a float here).
-f32 UiScrollList::getRowSpacing() {
-    return *(f32*)&((ObjectRecord_Props3*)props)->rowSpacing;
-}
-
-// Lays out the list element `e` (a kind-8 element) again.
-void UiScrollList_Relayout(UiElement* e) {
-    ((UiScrollList*)e)->scrollItems(0);
-}
-
-u8 UiScrollList::getItemCount() {
-    countItems(this);
-    return count;
-}
-
-void UiScrollList::reset() {
-    UiElement::reset();
-    count = 0;
-    top = 0;
-    bottom = getRowsShown() - 1;
-    spacing = getRowSpacing();
-}
-
-u8 UiScrollList::getSelected() {
-    return selected;
-}
-
-void UiScrollList::vfunc74() {
-}
-
-void UiScrollList::vfunc73() {
-}
-
-void UiScrollList::vfunc72() {
-}
-
-void UiScrollList::vfunc71() {
-}
-
-void UiScrollList::releaseUp() {
-}
-
-void UiScrollList::releaseDown() {
-}
-
-void UiScrollList::releaseLeft() {
-}
-
-void UiScrollList::releaseRight() {
-}
-
-void UiScrollList::select() {
 }

@@ -257,7 +257,6 @@ finishEntry__13MenuNameEntry,src/seg3/menu_name_entry,1,the properties pointer a
 render__15SoundMenuSlider,src/seg3/sound_menu_slider,1,s0/s1 swapped (the properties pointer and the flag)
 update__15ParticleEmitterl,src/seg3/particle_emitter,1,the random table's address is in $a0 instead of $a2
 startEffect__17ParticleEffectSetPCcP5Vec3fN22,src/seg3/particle_effect_set,2,slot search loop rotated; the slot address is hoisted out of the emitter loop
-removeItem__12UiScrollListSc,src/seg3/ui_scroll_list,1,s2/s3 swapped (the next item's properties and an index)
 blendCharacterAnims__12GameSettings,src/seg2/game_settings,1,"the anim index is masked into $a2 before the entity loads, not after"
 Obb_Load,src/seg2/obb_loader,3,"logic complete; frame 8 bytes larger (separate Vec3f and name buffers), 14 instructions longer, register allocation"
 create__11GameSessionPCcl,src/seg2/game_session,3,"logic complete; register allocation and scheduling differ throughout, one instruction short"

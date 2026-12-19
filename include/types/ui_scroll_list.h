@@ -1,10 +1,6 @@
 #ifndef UI_SCROLL_LIST_H
 #define UI_SCROLL_LIST_H
 
-// The vtable stays asm (INCLUDE_RODATA in ui_scroll_list, before the float literals of the
-// functions after it): this keeps the compiler from emitting it.
-#pragma interface
-
 #include "common.h"
 #include "types/ui_element.h"
 

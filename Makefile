@@ -96,7 +96,8 @@ O3_SRCS := \
     src/seg3/movie_placement_event.cpp \
     src/seg3/movie_set.cpp \
     src/seg3/screen_fade.cpp \
-    src/seg3/ui_level_intro.cpp
+    src/seg3/ui_level_intro.cpp \
+    src/seg3/ui_scroll_list.cpp
 cflags_for = $(if $(filter $(1),$(O3_SRCS)),$(subst -O2,-O3,$(CFLAGS)),$(CFLAGS))
 ASN64   := $(PYTHON) tools/modern-asn64/modern-asn64.py
 CPPFLAGS := -nostdinc -undef -D__GNUC__=2 -D__OPTIMIZE__ -Dmips -D__mips__ -D__mips \
