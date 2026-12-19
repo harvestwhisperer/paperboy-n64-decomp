@@ -27,9 +27,6 @@ class Region {
     void copyAttached(Region* other);
     void release();
     void func_80113968() asm("func_80113968");
-
-    inline void toWorld(Vec3f* out);
-    inline void fromWorld(Vec3f* world);
 };
 SIZE_ASSERT(Region, 0x18);
 

@@ -6,6 +6,7 @@
   turn it to and from world space). No vtable.
 - Data owned: `.rodata` the 1.0 literal (`D_800BBA90`, scope literal), junk after it
   (`pad/seg2_800BBA94`).
+- Built `-O3`, whole: `attachTo` and `contains` in place (both inline `getWorldPos`), the rest the reversed tail.
 - Types: `Region`, `Region_Parent` (`include/types/region.h`).
 
 ## Functions (ROM order)
@@ -13,8 +14,8 @@
 |---|---|---|
 | `attachTo__6RegionP10GameObject` | sets the parent, keeping the world centre | matching |
 | `contains__6RegionP5Vec3f` | point inside | matching |
-| `setWorldPos__6RegionP5Vec3f` | sets the world centre | NON_MATCHING tier 1 |
-| `getWorldPos__6RegionP5Vec3f` | world centre | NON_MATCHING tier 1 |
+| `setWorldPos__6RegionP5Vec3f` | sets the world centre | matching |
+| `getWorldPos__6RegionP5Vec3f` | world centre | matching |
 | `setAttached__6Regionl` | attach/detach, keeping the world centre | matching |
 | `copy__6RegionP6Region`, `copyAttached__6RegionP6Region` | copy from another | matching |
 | `release__6Region`, `func_80113968` | empty | matching |

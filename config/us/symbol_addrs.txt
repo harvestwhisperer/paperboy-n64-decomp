@@ -9150,7 +9150,7 @@ _vt.12MaterialAnim = 0x8012D0D0;
 D_8012D0F0 = 0x8012D0F0;
 D_8012D0F4 = 0x8012D0F4;
 
-// ---- .data (486) ----
+// ---- .data (489) ----
 D_80064360 = 0x80064360; // size:0x100
 D_80064460 = 0x80064460;
 D_80064464 = 0x80064464;
@@ -9285,6 +9285,7 @@ D_80076154 = 0x80076154;
 gBinParserErrorFormat = 0x80076160;
 D_80076164 = 0x80076164;
 gInputEventQueueHeapId = 0x80076170;
+D_80076174 = 0x80076174;
 gIdentityCodeMap = 0x80076180;
 gStringHashTableHeapId = 0x80076380;
 gGolStreamErrorMessages = 0x80076390;
@@ -9509,6 +9510,7 @@ gPlayerInputAuxAxes = 0x801278F8;
 gPlayerInputPadAxes = 0x80127918;
 gButtonLayout = 0x80127938;
 gStickLayout = 0x8012793C;
+D_80127940 = 0x80127940;
 gHeadlineDb = 0x80127950;
 gPakSaveMenu = 0x80127954;
 gNextLevelIndex = 0x80127958;
@@ -9559,6 +9561,7 @@ gCheatCodes = 0x80128620;
 gTutorial = 0x80128630;
 gTutorialTexts = 0x80128634;
 gScriptCache = 0x80128690;
+D_80128694 = 0x80128694;
 sSeparateDepth = 0x801286A0;
 gWorldCollision = 0x801286B0;
 gObjectRecordList = 0x801286D0;

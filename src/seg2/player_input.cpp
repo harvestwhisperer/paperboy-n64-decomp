@@ -11,60 +11,225 @@
 #include "src/seg2/round_clock.h"
 #include "src/seg2/chase_camera.h"
 
-INCLUDE_RODATA("src/seg2/player_input", sDoublePressWindows);
+// The actions of the controls screen.
+ControlAction gControlActions[9] = {
+    { 18, "Go" },
+    { 22, "Jump" },
+    { 30, "Zoom" },
+    { 20, "Brake" },
+    { 32, "Look" },
+    { 26, "Throw L" },
+    { 28, "Throw R" },
+    { 2, "Pause" },
+    { 24, "Powerup" },
+};
 
-static inline void Buttons_set(ButtonState* b, s32 event, s32 isDown, u32 t) {
+ControllerButton gControllerButtons[10] = {
+    { "CCST", 12 },
+    { "CCA", 15 },
+    { "CCB", 14 },
+    { "CCCN", 3 },
+    { "CCCE", 0 },
+    { "CCCW", 1 },
+    { "CCCS", 2 },
+    { "CCRS", 4 },
+    { "CCLS", 5 },
+    { "CCZ", 13 },
+};
+
+u8 gLayoutSlotGlyphs[16] = { 6, 5, 4, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1 };
+
+// The controller event of each button, by layout (GameSubContext::unk130); 0xFFFF: none.
+u16 gButtonLayoutA[16] = { 32, 24, 22, 30, 28, 26, 0xFFFF, 0xFFFF, 10, 12, 14, 16, 2, 26, 20, 18 };
+u16 gButtonLayoutB[16] = { 32, 24, 22, 30, 28, 26, 0xFFFF, 0xFFFF, 10, 12, 14, 16, 2, 26, 18, 20 };
+u16 gButtonLayoutC[16] = { 28, 26, 24, 22, 20, 18, 0xFFFF, 0xFFFF, 10, 12, 14, 16, 2, 18, 32, 30 };
+u16 gButtonLayoutD[16] = { 32, 24, 28, 30, 20, 18, 0xFFFF, 0xFFFF, 10, 12, 14, 16, 2, 18, 22, 26 };
+
+u16 gPlayerInputStickMap[4] = { 10, 12, 14, 16 };
+
+AxisButtonPair gPlayerInputAuxAxes[4] = { { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } };
+AxisButtonPair gPlayerInputPadAxes[4] = { { 0x30000008, 0x30000009 }, { 0x3000000A, 0x3000000B }, { 0, 0 }, { 0, 0 } };
+
+// The layout in use, and the stick's directions.
+u16* gButtonLayout = gButtonLayoutA;
+u16* gStickLayout = gPlayerInputStickMap;
+
+// The longest press that throws, and the longest that hops short; the code has them as immediates.
+const u32 sDoublePressWindows[2] = { 300, 175 };
+
+// Whether button 11 is held and the player allows its combination.
+static inline s32 Controls_modifier(PlayerInput* c) {
+    return c->cur.down[11] && c->player->unk1B4 != 0;
+}
+
+void ButtonState::clear() {
+    s32 i;
+    time = 0;
+    for (i = 0; i < 18; i++) {
+        down[i] = 0;
+        stamp[i] = 0;
+    }
+}
+
+void ButtonState::set(s32 event, s32 isDown, u32 t) {
     u32 i = event / 2;
     if (i < 18) {
-        b->down[i] = isDown;
-        b->stamp[i] = t;
+        down[i] = isDown;
+        stamp[i] = t;
     }
 }
 
-static inline void Buttons_clear(ButtonState* b) {
+s32 ButtonState::getDown(s32 event) {
+    return down[event / 2];
+}
+
+u32 ButtonState::getStamp(s32 event) {
+    return stamp[event / 2];
+}
+
+// Copies the current state into the snapshot, at time `t`.
+void PlayerInput::snapshot(u32 t) {
     s32 i;
-    b->time = 0;
+    prev.time = t;
     for (i = 0; i < 18; i++) {
-        b->down[i] = 0;
-        b->stamp[i] = 0;
+        prev.down[i] = cur.down[i];
+        prev.stamp[i] = cur.stamp[i];
     }
 }
 
-static inline void Controls_snapshot(PlayerInput* c, u32 t) {
-    s32 i;
-    c->prev.time = t;
-    for (i = 0; i < 18; i++) {
-        c->prev.down[i] = c->cur.down[i];
-        c->prev.stamp[i] = c->cur.stamp[i];
-    }
-}
-
-static inline void Controls_replay(PlayerInput* c, u32 now) {
+// Replays the changes between the last snapshot and the current state up to `now`.
+void PlayerInput::replayChanges(u32 now) {
     s32 release = 1;
     s32 press = 0;
-    u32 dt = now - c->prev.time;
+    u32 dt = now - prev.time;
     s32 i;
     for (i = 0; i < 18; release += 2, press += 2, i++) {
-        if (c->prev.stamp[i] < c->prev.time) {
-            c->prev.stamp[i] += dt;
+        if (prev.stamp[i] < prev.time) {
+            prev.stamp[i] += dt;
         } else {
-            c->prev.stamp[i] = now;
+            prev.stamp[i] = now;
         }
-        if (c->prev.down[i] != c->cur.down[i]) {
-            u32 t = c->cur.stamp[i];
-            c->cur.stamp[i] = c->prev.stamp[i];
-            if (c->cur.down[i] != 0) {
-                c->handleEvent(press, t);
+        if (prev.down[i] != cur.down[i]) {
+            u32 t = cur.stamp[i];
+            cur.stamp[i] = prev.stamp[i];
+            if (cur.down[i] != 0) {
+                handleEvent(press, t);
             } else {
-                c->handleEvent(release, t);
+                handleEvent(release, t);
             }
         }
     }
 }
 
-// Whether button 11 is held and the player allows its combination.
-static inline s32 Controls_modifier(PlayerInput* c) {
-    return c->cur.down[11] && c->player->unk1B4 != 0;
+// vfunc1: forgets the player and resets.
+void PlayerInput::reset() {
+    s32 i;
+    player = NULL;
+    for (i = 5; i >= 0; i--) {
+        mapList[i] = NULL;
+    }
+    for (i = 1; i >= 0; i--) {
+        axes[i] = 0.0f;
+    }
+    clearState();
+    snapshot(0);
+}
+
+// vfunc2: clears both button states.
+void PlayerInput::clearState() {
+    cur.clear();
+    prev.clear();
+}
+
+void PlayerInput::vfunc5() {
+}
+
+// vfunc4: passes the stick (or the recording's) to the player.
+void PlayerInput::updateAnalog(s32 a1) {
+    if (player != NULL) {
+        if (gGameSubContext->unk168 != 0) {
+            axes[0] = gDemoRecording->getFrame()->stick[0];
+            axes[1] = gDemoRecording->getFrame()->stick[1];
+        }
+        player->setStick(a1, axes[0], axes[1]);
+    }
+}
+
+u8 PlayerInput::getSlotGlyph(u16 i) {
+    return gLayoutSlotGlyphs[i];
+}
+
+// The name of the action `id`, or NULL.
+char* PlayerInput::getActionName(u16 id) {
+    u32 i;
+    for (i = 0; i < 9; i++) {
+        if (gControlActions[i].id == id) {
+            return gControlActions[i].name;
+        }
+    }
+    return NULL;
+}
+
+s32 PlayerInput::getButtonCode(s32 i) {
+    return gControllerButtons[i].code;
+}
+
+ControllerButton* PlayerInput::getButton(u16 i) {
+    return &gControllerButtons[i];
+}
+
+// The button layout setting of the game context.
+static inline s32 Controls_layout() {
+    return gGameSubContext->unk130;
+}
+
+// Selects the button layout of the game context's setting.
+void PlayerInput::selectLayout() {
+    switch (Controls_layout()) {
+        case 0:
+            gButtonLayout = gButtonLayoutA;
+            break;
+        case 1:
+            gButtonLayout = gButtonLayoutB;
+            break;
+        case 2:
+            gButtonLayout = gButtonLayoutC;
+            break;
+        case 3:
+            gButtonLayout = gButtonLayoutD;
+            break;
+    }
+}
+
+// The slot of `code` in the current button layout, or 0.
+u32 PlayerInput::findLayoutSlot(u16 code) {
+    u32 layout = gGameSubContext->unk130;
+    u32 i;
+    for (i = 0; i < 16; i++) {
+        switch (layout) {
+            case 0:
+                if (gButtonLayoutA[i] == code) {
+                    return i;
+                }
+                break;
+            case 1:
+                if (gButtonLayoutB[i] == code) {
+                    return i;
+                }
+                break;
+            case 2:
+                if (gButtonLayoutC[i] == code) {
+                    return i;
+                }
+                break;
+            case 3:
+                if (gButtonLayoutD[i] == code) {
+                    return i;
+                }
+                break;
+        }
+    }
+    return 0;
 }
 
 // Handles one controller event (button event / 2, released if odd) at `time`: calls the
@@ -244,26 +409,26 @@ s32 PlayerInput::handleEvent(s32 event, u32 time) {
             if (gRoundClock->isPaused() == 0) {
                 handled = TRUE;
                 player->pause();
-                Controls_snapshot(this, time);
-                Buttons_set(&cur, event, 1, time);
+                snapshot(time);
+                cur.set(event, 1, time);
             }
             break;
         case 33:
             if (player->unk1C0 != 0) {
                 player->resume();
-                Buttons_set(&cur, event, 0, time);
+                cur.set(event, 0, time);
                 handled = TRUE;
-                Controls_replay(this, time);
+                replayChanges(time);
             }
             break;
         case 2:
             handled = TRUE;
-            Buttons_set(&cur, event, 1, time);
+            cur.set(event, 1, time);
             queue.clear();
             result = 2;
             break;
         case 3:
-            Buttons_set(&cur, event, 0, time);
+            cur.set(event, 0, time);
             handled = TRUE;
             break;
         case 8:
@@ -280,9 +445,9 @@ s32 PlayerInput::handleEvent(s32 event, u32 time) {
 
     if (!handled) {
         if (event & 1) {
-            Buttons_set(&cur, event, 0, time);
+            cur.set(event, 0, time);
         } else {
-            Buttons_set(&cur, event, 1, time);
+            cur.set(event, 1, time);
         }
     }
     return result;
@@ -351,22 +516,21 @@ s32 PlayerInput::processEvents() {
 
 // Whether the controller input mapped to `code` is held: a button of the layout (gButtonLayout) or
 // a stick direction (gStickLayout, beyond a quarter of its range).
-#ifdef NON_MATCHING
-s32 PlayerInput_IsHeld(s32 code) {  // differs: the 0x30000000 constant and the table pointer copy swap
+s32 PlayerInput_IsHeld(s32 code) {
     ControllerDevice* dev = gGameContextPtr->unk48->getControllerSystem()->entries[0];
     s32 held;
     s32 i;
-    u16* p;
 
     if (dev == NULL) {
         return 0;
     }
     held = 0;
-    if (gButtonLayout == NULL) {
+    u16* map = gButtonLayout;
+    if (map == NULL) {
         return held;
     }
-    for (i = 0, p = gButtonLayout; i < 16; i++, p++) {
-        if (*p == code) {
+    for (i = 0; i < 16; i++) {
+        if (map[i] == code) {
             held = dev->getButtonState(i | 0x30000000) != 0;
             if (held) {
                 return held;
@@ -376,11 +540,12 @@ s32 PlayerInput_IsHeld(s32 code) {  // differs: the 0x30000000 constant and the 
     if (held) {
         return held;
     }
-    if (gStickLayout == NULL) {
+    u16* stick = gStickLayout;
+    if (stick == NULL) {
         return 0;
     }
-    for (i = 0, p = gStickLayout; i < 4; i++, p++) {
-        if (*p == code) {
+    for (i = 0; i < 4; i++) {
+        if (stick[i] == code) {
             if (i & 1) {
                 held = dev->getAxisRaw(i >> 1) <= -0.25f;
             } else {
@@ -392,144 +557,4 @@ s32 PlayerInput_IsHeld(s32 code) {  // differs: the 0x30000000 constant and the 
         }
     }
     return held;
-}
-#else
-INCLUDE_ASM("src/seg2/player_input", PlayerInput_IsHeld);
-#endif
-
-// The slot of `code` in the current button layout, or 0.
-u32 PlayerInput::findLayoutSlot(u16 code) {
-    u32 layout = gGameSubContext->unk130;
-    u32 i;
-    for (i = 0; i < 16; i++) {
-        switch (layout) {
-            case 0:
-                if (gButtonLayoutA[i] == code) {
-                    return i;
-                }
-                break;
-            case 1:
-                if (gButtonLayoutB[i] == code) {
-                    return i;
-                }
-                break;
-            case 2:
-                if (gButtonLayoutC[i] == code) {
-                    return i;
-                }
-                break;
-            case 3:
-                if (gButtonLayoutD[i] == code) {
-                    return i;
-                }
-                break;
-        }
-    }
-    return 0;
-}
-
-// Selects the button layout of the game context's setting.
-// The button layout setting of the game context.
-static inline s32 Controls_layout() {
-    return gGameSubContext->unk130;
-}
-
-void PlayerInput::selectLayout() {
-    switch (Controls_layout()) {
-        case 0:
-            gButtonLayout = gButtonLayoutA;
-            break;
-        case 1:
-            gButtonLayout = gButtonLayoutB;
-            break;
-        case 2:
-            gButtonLayout = gButtonLayoutC;
-            break;
-        case 3:
-            gButtonLayout = gButtonLayoutD;
-            break;
-    }
-}
-
-ControllerButton* PlayerInput::getButton(u16 i) {
-    return &gControllerButtons[i];
-}
-
-s32 PlayerInput::getButtonCode(s32 i) {
-    return gControllerButtons[i].code;
-}
-
-// The name of the action `id`, or NULL.
-char* PlayerInput::getActionName(u16 id) {
-    u32 i;
-    for (i = 0; i < 9; i++) {
-        if (gControlActions[i].id == id) {
-            return gControlActions[i].name;
-        }
-    }
-    return NULL;
-}
-
-u8 PlayerInput::getSlotGlyph(u16 i) {
-    return gLayoutSlotGlyphs[i];
-}
-
-// vfunc4: passes the stick (or the recording's) to the player.
-void PlayerInput::updateAnalog(s32 a1) {
-    if (player != NULL) {
-        if (gGameSubContext->unk168 != 0) {
-            axes[0] = gDemoRecording->getFrame()->stick[0];
-            axes[1] = gDemoRecording->getFrame()->stick[1];
-        }
-        player->setStick(a1, axes[0], axes[1]);
-    }
-}
-
-void PlayerInput::vfunc5() {
-}
-
-// vfunc2: clears both button states.
-void PlayerInput::clearState() {
-    Buttons_clear(&cur);
-    Buttons_clear(&prev);
-}
-
-// vfunc1: forgets the player and resets.
-void PlayerInput::reset() {
-    s32 i;
-    player = NULL;
-    for (i = 5; i >= 0; i--) {
-        mapList[i] = NULL;
-    }
-    for (i = 1; i >= 0; i--) {
-        axes[i] = 0.0f;
-    }
-    clearState();
-    Controls_snapshot(this, 0);
-}
-
-// Replays the changes between the last snapshot and the current state up to `now`.
-void PlayerInput::replayChanges(u32 now) {
-    Controls_replay(this, now);
-}
-
-// Copies the current state into the snapshot, at time `t`.
-void PlayerInput::snapshot(u32 t) {
-    Controls_snapshot(this, t);
-}
-
-u32 ButtonState::getStamp(s32 event) {
-    return stamp[event / 2];
-}
-
-s32 ButtonState::getDown(s32 event) {
-    return down[event / 2];
-}
-
-void ButtonState::set(s32 event, s32 isDown, u32 t) {
-    Buttons_set(this, event, isDown, t);
-}
-
-void ButtonState::clear() {
-    Buttons_clear(this);
 }

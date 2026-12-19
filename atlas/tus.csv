@@ -550,7 +550,8 @@ src/seg2/ui_caption,game,B1CC0-B2214,B1EC0-B2414,split,junk
 pad/seg2_800E9E34,pad,B2214-B2220,B2414-B2420,split,linker padding: junk bytes
 src/seg2/tutorial,game,B2220-B31C4,B2420-B33C4,split,pad
 pad/seg2_800EADE4,pad,B31C4-B31D0,B33C4-B33D0,split,linker padding: junk bytes
-src/seg2/script_cache,game,B31D0-B3764,B33D0-B3964,split,pad
+src/seg2/compiled_script,game,B31D0-B3320,B33D0-B3520,split,"pad-less cut: freeAll, too large to defer, starts the next -O3 object after this tail; 16-aligned"
+src/seg2/script_cache,game,B3320-B3764,B3520-B3964,split,pad
 pad/seg2_800EB384,pad,B3764-B3770,B3964-B3970,split,linker padding: junk bytes
 src/seg2/token_list,game,B3770-B38B8,B3970-B3AB8,split,pad
 pad/seg2_800EB4D8,pad,B38B8-B38C0,B3AB8-B3AC0,split,linker padding: junk bytes
@@ -1065,4 +1066,7 @@ pad/seg3_80148354,pad,,,split,linker padding after world's .data
 pad/seg2_800B5288,pad,,,split,linker padding after chase_camera's .rodata
 pad/seg2_8012900C,pad,,,split,linker padding after player's .data
 pad/seg2_80127528,pad,,,split,linker padding after round_clock's .data
+pad/seg2_80127940,pad,,,split,linker padding after player_input's .data (0x10 zero bytes)
 pad/seg2_80127B2C,pad,,,split,linker padding after round_hud's .data
+pad/main_80076174,pad,,,split,linker padding after input_event_queue's .data
+pad/seg2_80128694,pad,,,split,linker padding after script_cache's .data

@@ -9,11 +9,11 @@
   game code; which one is open.
 - Strings: `""` (`__assert`).
 - Data owned: `.rodata` `""` (literal), `_vt.15InputEventQueue` (compiled). `.data` `gInputEventQueueHeapId`
-  (heap id, `-1`; asm while `popNewest__15InputEventQueue` is a draft).
+  (heap id, `-1`), then `pad/main_80076174`.
 - Types: `InputEventQueue`, `InputEventQueue_Base` (only places the vptr before the data; its three
   slots are the pushes), `InputEvent` in `include/types/util/input_event_queue.h`.
 - Versions: identical.
-- Emission: all ordinary; the vtable (key function `vfunc1`) comes after the `""`.
+- Built `-O3`, whole: every function is small, so the whole source is in reverse ROM order (`nextIndex` first, `clear` last).
 
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
@@ -23,7 +23,7 @@
 | `onReleased__15InputEventQueueP11InputDevicell` | `vfunc2`: push | vtable | matching | |
 | `onPressed__15InputEventQueueP11InputDevicell` | `vfunc1`: push, flag 0xC set | vtable | matching | |
 | `push__15InputEventQueueP11InputDevicell` | push, no flags (non-virtual) | | matching | |
-| `popNewest__15InputEventQueue` | take back the newest entry | | NON_MATCHING tier 1 | |
+| `popNewest__15InputEventQueue` | take back the newest entry | | matching | |
 | `pop__15InputEventQueue` | pop the oldest entry | seg2 (3 TUs) | matching | |
 | `release__15InputEventQueue` | `vfunc6`: free the buffer | vtable, destructor, `input_handler` | matching | |
 | `allocate__15InputEventQueuel` | `vfunc5`: allocate `capacity` entries | vtable, `input_handler` | matching | |

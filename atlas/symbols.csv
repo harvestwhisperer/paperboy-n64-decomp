@@ -3510,6 +3510,7 @@ D_80076154,data,,80076154,80076204,,pad/main_80076154,,auto,linker padding after
 gBinParserErrorFormat,data,,80076160,80076210,,src/main/gol_bin_parser,global,tentative,parseError's message prefix format
 D_80076164,data,,80076164,80076214,,pad/main_80076164,,auto,linker padding after tu_40D10's .data
 gInputEventQueueHeapId,data,,80076170,80076220,,src/main/input_event_queue,global,tentative,s32 heap id for Unk_80004458 buffers
+D_80076174,data,,80076174,80076224,,pad/main_80076174,,auto,linker padding after input_event_queue's .data
 gIdentityCodeMap,data,,80076180,80076230,,src/main/input_device,,tentative,
 gStringHashTableHeapId,data,,80076380,80076430,,src/main/string_hash_table,global,tentative,s32 heap id for Unk_80004668 (reset to -1 on free)
 gGolStreamErrorMessages,data,,80076390,80076440,,src/main/gol_stream,global,tentative,error message table (GolStream::errorMessage)
@@ -6756,12 +6757,12 @@ release__8Tutorial,func,,800EAD7C,800EAF7C,,src/seg2/tutorial,,named,
 start__8Tutoriall,func,,800EAD84,800EAF84,,src/seg2/tutorial,,named,
 _._8Tutorial,func,,800EADA4,800EAFA4,,src/seg2/tutorial,,named,
 __8Tutorial,func,,800EADD0,800EAFD0,,src/seg2/tutorial,,named,
-findEntry__14CompiledScriptlPl,func,,800EADF0,800EAFF0,,src/seg2/script_cache,,tentative,
-getCode__14CompiledScriptPl,func,,800EAE40,800EB040,,src/seg2/script_cache,,tentative,
-_._14CompiledScript,func,,800EAE58,800EB058,,src/seg2/script_cache,,tentative,
-__14CompiledScript,func,,800EAE7C,800EB07C,,src/seg2/script_cache,,tentative,
-freeCode__14CompiledScript,func,,800EAE9C,800EB09C,,src/seg2/script_cache,,tentative,
-allocCode__14CompiledScriptUl,func,,800EAEE4,800EB0E4,,src/seg2/script_cache,,tentative,
+findEntry__14CompiledScriptlPl,func,,800EADF0,800EAFF0,,src/seg2/compiled_script,,tentative,
+getCode__14CompiledScriptPl,func,,800EAE40,800EB040,,src/seg2/compiled_script,,tentative,
+_._14CompiledScript,func,,800EAE58,800EB058,,src/seg2/compiled_script,,tentative,
+__14CompiledScript,func,,800EAE7C,800EB07C,,src/seg2/compiled_script,,tentative,
+freeCode__14CompiledScript,func,,800EAE9C,800EB09C,,src/seg2/compiled_script,,tentative,
+allocCode__14CompiledScriptUl,func,,800EAEE4,800EB0E4,,src/seg2/compiled_script,,tentative,
 freeAll__11ScriptCache,func,,800EAF40,800EB140,,src/seg2/script_cache,,tentative,
 getExpressions__11ScriptCachePCcUl,func,,800EB098,800EB298,,src/seg2/script_cache,,tentative,
 getTriggerScripts__11ScriptCachePCcUl,func,,800EB19C,800EB39C,,src/seg2/script_cache,,tentative,
@@ -8344,6 +8345,7 @@ gPlayerInputAuxAxes,data,,801278F8,80127AF8,,src/seg2/player_input,,tentative,
 gPlayerInputPadAxes,data,,80127918,80127B18,,src/seg2/player_input,,tentative,
 gButtonLayout,data,,80127938,80127B38,,src/seg2/player_input,,tentative,
 gStickLayout,data,,8012793C,80127B3C,,src/seg2/player_input,,tentative,
+D_80127940,data,,80127940,80127B40,,pad/seg2_80127940,,auto,linker padding after player_input's .data (0x10 zero bytes)
 gHeadlineDb,data,,80127950,80127B50,,src/seg2/ui_commands,,tentative,
 gPakSaveMenu,data,,80127954,80127B54,,src/seg2/ui_commands,,tentative,
 gNextLevelIndex,data,,80127958,80127B58,,src/seg2/ui_commands,,tentative,
@@ -8394,6 +8396,7 @@ gCheatCodes,data,,80128620,80128830,,src/seg2/cheat_codes,,tentative,
 gTutorial,data,,80128630,80128840,,src/seg2/tutorial,,tentative,
 gTutorialTexts,data,,80128634,80128844,,src/seg2/tutorial,,named,
 gScriptCache,data,,80128690,801288A0,,src/seg2/script_cache,,tentative,
+D_80128694,data,,80128694,801288A4,,pad/seg2_80128694,,auto,linker padding after script_cache's .data
 sSeparateDepth,data,,801286A0,801288B0,,src/seg2/collision_grid,,tentative,
 gWorldCollision,data,,801286B0,801288C0,,src/seg2/world_collision,,tentative,
 gObjectRecordList,data,,801286D0,801288E0,,src/seg2/object_record_list,,tentative,
