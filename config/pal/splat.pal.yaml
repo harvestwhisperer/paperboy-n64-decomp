@@ -702,7 +702,7 @@ segments:
       - [0x65010, .data, lib/libc/src/libc]
       - [0x65114, databin, pad/main_80064464]
       - [0x65120, .data, src/main/nnsched]
-      - [0x6B130, data, src/main/game_main]
+      - [0x6B130, .data, src/main/game_main]
       - [0x6B7A0, data, src/main/game_context]
       - [0x6B7D0, .data, src/main/game_music]
       - [0x6B7D4, databin, pad/main_8006AB24]
@@ -851,7 +851,7 @@ segments:
       - { start: 0x79B90, type: bss, vram: 0x80078F94, name: pad/main_80078EE4 }
       - { start: 0x79B90, type: .bss, vram: 0x80078FA0, name: src/main/nnsched }
       - { start: 0x79B90, type: bss, vram: 0x80079404, name: pad/main_80079354 }
-      - { start: 0x79B90, type: bss, vram: 0x80079410, name: src/main/game_main }
+      - { start: 0x79B90, type: .bss, vram: 0x80079410, name: src/main/game_main }
       - { start: 0x79B90, type: .bss, vram: 0x80079510, name: src/main/n64_app }
       - { start: 0x79B90, type: bss, vram: 0x80086558, name: pad/main_800864A8 }
       - { start: 0x79B90, type: .bss, vram: 0x80086560, name: src/main/boot }

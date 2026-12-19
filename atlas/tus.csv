@@ -7,7 +7,7 @@ pad/main_80006A54,pad,7654-7660,7654-7660,split,linker padding: junk bytes
 src/main/nnsched,game,7660-7FD8,7660-7FD8,split,pad
 pad/main_800073D8,pad,7FD8-7FE0,7FD8-7FE0,split,linker padding: junk bytes
 src/main/pak_note_name,game,7FE0-8260,7FE0-8260,split,pad; Controller Pak character converters
-src/main/game_main,game,8260-8660,8260-8660,split,"heap setup; GameContext global (static init after the ordinary functions), error handlers inline"
+src/main/game_main,game,8260-8660,8260-8660,split,"heap setup, GameContext global, error handlers, main; built -O3: static pair of gGameContext mid-TU then the deferred small functions"
 src/main/game_context,game,8660-8DA0,8660-8DA8,split,GameContext methods; game.jam pointer; junk after the previous TU's jump table
 pad/main_800081A0,pad,,8DA8-8DB0,split,linker padding: junk bytes
 src/main/game_close_archives,game,8DA0-8E30,8DB0-8E40,split,pad

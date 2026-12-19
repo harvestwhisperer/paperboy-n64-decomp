@@ -920,7 +920,7 @@ us_vram	name	section	tu	basis	referenced_by
 80078EE0	D_80078EE0	bss	lib/libc/src/libc	ref	boot/entry lib/libc/src/libc
 80078EF0	nnsc_perf	bss	src/main/nnsched	ref	src/main/nnsched
 80079350	nnsc_perf_inptr	bss	src/main/nnsched	ref	src/main/nnsched
-80079360	gErrorText	bss	src/main/pak_note_name	ref	src/main/pak_note_name
+80079360	sErrorText	bss	src/main/pak_note_name	ref	src/main/pak_note_name
 80079460	gN64Platform	bss	src/main/n64_app	ref	src/main/n64_app
 800864B0	sArgBuffer	bss	src/main/boot	ref	src/main/boot
 800865B0	sArgc	bss	src/main/boot	ref	src/main/boot
