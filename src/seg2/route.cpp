@@ -280,7 +280,7 @@ void Route::saveSubscriptions(LevelSlotFlags* save) {
 
 // The end of the route: subscribers are added for good percentages (by the thresholds), and
 // at least one house stays a subscriber's.
-void Route::finish() {
+void Route::finish(s32 unused) {
     updateStats();
     finished = 1;
     gGameSubContext->unkF4 = 0;

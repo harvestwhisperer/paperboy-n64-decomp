@@ -115,7 +115,7 @@ void LevelTable::unload() {  // differs: the ROM passes 0 in $a1 to finish (decl
     u32 i;
 
     if (sub->getState() == 5 && sub->unk168 == 0 && sub->unk164 == 0 && sub->unk5F0 == 0) {
-        unk60->finish();
+        unk60->finish(0);
         unk60->saveSubscriptions(&sub->unk98[sub->levelIndex].slots);
         if (levels[sub->levelIndex]->kind == 0) {
             gRouteMap->markDeliveries();
@@ -178,7 +178,7 @@ s32 LevelTable::isLevelOpen(u8 level) {  // differs: the kind tests are laid out
     } else if (kind != 0) {
         return (s8)sub->countLevelFlags(level - 1) > 2;
     }
-    return sub->getScoreTotal(level) >= levels[level]->getUnlockScore();
+    return sub->getScoreTotal() >= levels[level]->getUnlockScore();
 }
 #else
 INCLUDE_ASM("src/seg2/level_table", isLevelOpen__10LevelTableUc);

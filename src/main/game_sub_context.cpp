@@ -138,7 +138,7 @@ void GameSubContext::init() {
 
 INCLUDE_RODATA("src/main/game_sub_context", D_80000750);
 
-u32 GameSubContext::getScoreTotal(s32 arg1) {
+u32 GameSubContext::getScoreTotal() {
     LevelTable* tbl = gLevelTable;
     u32 acc = 0;
     u32 i = 0;
