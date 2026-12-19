@@ -96,6 +96,7 @@ O3_SRCS := \
     src/seg2/collision_grid.cpp \
     src/seg2/compiled_script.cpp \
     src/seg2/controller_pak_menu.cpp \
+    src/seg2/driving_motion.cpp \
     src/seg2/effect_database.cpp \
     src/seg2/effect_resource_list.cpp \
     src/seg2/game_object_manager.cpp \

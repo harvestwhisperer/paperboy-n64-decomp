@@ -1335,3 +1335,5 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   then avoid it: `n = p->readInt();` in place instead of `n = readCount(&parser);` moved four saved registers (`Edb_Read`).
 - The same saved register for a loop counter in all sections of a function, the other locals' registers varying: one counter declared at the
   top, the others in their blocks (`Edb_Read`).
+- A 0.0 passed in an integer register from a reloaded member (`mfc1 $a2, $f4`), a later 0.0 stored as `sw $zero`: the argument is a local set to
+  0.0 in the block before the `if` (`speed = 0.0f;`), where cse replaced it; the literal at both places shares a saved float (`reset__13DrivingMotion`).

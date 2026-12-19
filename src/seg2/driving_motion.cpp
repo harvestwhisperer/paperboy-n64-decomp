@@ -27,6 +27,76 @@
 #include "ids/sounds.h"
 #include "ids/tokens/obb.h"
 
+void DrivingMotion::getSafePos(Vec3f* out) {
+    *out = unk7C;
+}
+
+void DrivingMotion::getPendingSafePos(Vec3f* out) {
+    *out = unk88;
+}
+
+s32 DrivingMotion::hasPendingSafePos() {
+    return unk94;
+}
+
+s32 Driving_SnapToGround(Vec3f* pos, GolTriangle* tri) {
+    Vec3f to;
+    Vec3f from;
+    Vec3f hit;
+
+    from.x = pos->x;
+    from.y = pos->y;
+    from.z = pos->z + 10.0f;
+    to.x = pos->x;
+    to.y = pos->y;
+    to.z = pos->z - 10.0f;
+    if (gWorldCollision->rayCastLocal(&from, &to, tri, &hit)) {
+        if (pos->z < hit.z) {
+            pos->x = hit.x;
+            pos->y = hit.y;
+            pos->z = hit.z;
+            return 1;
+        }
+        return 0;
+    }
+    return 0;
+}
+
+// Restarts the timer (and vfunc6) unless it ran out or the player is busy (isFast);
+// TRUE if restarted.
+s32 DrivingMotion::respawn() {
+    if (timer < 0x294 && !((Player*)obj)->isFast()) {
+        timer = 0x294;
+        unk3C = 1;
+        reset();
+        return 1;
+    }
+    timer = 0;
+    return 0;
+}
+
+DrivingMotion::DrivingMotion() {
+    Player* player;
+
+    kind = 0x3A;
+    timer = 0x294;
+    obj = NULL;
+    lean = 0.0f;
+    unkA0 = 1000;
+    unk34 = 12.0f;
+    unk38 = 60.0f;
+    player = gPlayer;
+    probes[0] = &player->unk260;
+    probes[1] = &player->unk2CC;
+    probes[2] = &player->unk338;
+    probes2[0] = probes[3] = &player->unk3A4;
+    probes2[1] = probes[4] = &player->unk410;
+    probes2[2] = probes[5] = &player->unk47C;
+}
+
+DrivingMotion::~DrivingMotion() {
+}
+
 // vfunc3: marks the player as driven and takes the tuning from the object's keys (0x33, 0x32,
 // 0x3D, 0x3E, 0x40, 0x3F, with defaults); clears the probes' contact.
 void DrivingMotion::begin() {
@@ -85,12 +155,12 @@ static inline s32 vec3_isZero(Vec3f* v) {
 
 // vfunc6: puts the player back at the safe position (5 up), level, facing the way it faced
 // (turned round if it was upside down), stopped and stunned for 5 s; the camera blends back.
-#ifdef NON_MATCHING
-void DrivingMotion::reset() {  // differs: a zero kept in a saved float across the calls (the ROM reuses the reloaded z and stores $zero)
+void DrivingMotion::reset() {
     Vec3f pos;
     Vec3f vel;
     Vec3f dir;
     Vec3f up;
+    f32 speed;
     Player* player = (Player*)obj;
 
     player->handleEvent(OBB_EV_LandSoft);
@@ -114,21 +184,19 @@ void DrivingMotion::reset() {  // differs: a zero kept in a saved float across t
     vel.z = 0.0f;
     vel.y = 0.0f;
     vel.x = 0.0f;
+    speed = 0.0f;
     up.z = 1.0f;
     if (vec3_isZero(&dir)) {
         dir.x = 1.0f;
     }
     ((Player*)obj)->unk234 = NULL;
-    obj->setMotion(&vel, 0.0f);
+    obj->setMotion(&vel, speed);
     obj->turnTo(&dir, &up);
     obj->moveTo(&pos, 1);
     ((Player*)obj)->unk230 = 0.0f;
     ((Player*)obj)->stun(5000);
     gChaseCamera->setBlendRate(3.0f);
 }
-#else
-INCLUDE_ASM("src/seg2/driving_motion", reset__13DrivingMotion);
-#endif
 
 // Words of GroundSurface (world_collision's) that its header does not have yet (reported).
 #define SURFACE_F32(s, off) (*(f32*)((u8*)(s) + (off)))
@@ -985,25 +1053,16 @@ void DrivingMotion::update(s32 dt) {  // differs: draft (0x3270 bytes): written 
 INCLUDE_ASM("src/seg2/driving_motion", update__13DrivingMotionl);
 #endif
 
-// Sets the kind and object; the start (and 0x7C) is where the object is.
-void DrivingMotion::init(s32 kind, ScriptedObject* obj) {
-    MotionState::init(kind, obj);
-    unk6C = 0;
-    start = this->obj->pos;
-    unk7C = this->obj->pos;
-    unk94 = 0;
-}
-
 // Finds the ground under `pos` in the world (probeB) and, when the player has a second ground
 // (Player::unk234), in that too (probeA); `*onA` is set when the second is found and higher.
 // The chosen ground goes to `out` and probeA's ground; the result is the world probe's (TRUE
 // when the second ground is chosen).
-#ifdef NON_MATCHING
-s32 Driving_PickGround(Vec3f* pos, Vec3f* out, GroundProbe* probeA, GroundProbe* probeB, s32* onA) {  // differs: gPlayer and gWorldCollision loads swap registers; 4 instructions longer
+s32 Driving_PickGround(Vec3f* pos, Vec3f* out, GroundProbe* probeA, GroundProbe* probeB, s32* onA) {
     Vec3f a;
     Vec3f b;
     s32 found;
     s32 r;
+    Player* player;
 
     *onA = 0;
     a = *pos;
@@ -1011,111 +1070,42 @@ s32 Driving_PickGround(Vec3f* pos, Vec3f* out, GroundProbe* probeA, GroundProbe*
     probeB->pos = *pos;
     found = gWorldCollision->followGround(probeB);
     b = probeB->ground;
-    if (gPlayer->unk234 != NULL) {
+    player = gPlayer;
+    if (player->unk234 != NULL) {
         CollideObject* world;
         s32 foundA;
 
         probeA->pos = *pos;
         world = gWorldCollision->world;
-        gWorldCollision->setWorld(gPlayer->unk234);
+        gWorldCollision->setWorld(player->unk234);
         probeA->onGround = 0;
         foundA = gWorldCollision->followGround(probeA);
         gWorldCollision->setWorld(world);
         a = probeA->ground;
-        if (foundA == 0) {
+        if (foundA != 0) {
+            if (a.z > b.z) {
+                *onA = 1;
+            }
+        } else {
             *onA = 0;
-        } else if (b.z < a.z) {
-            *onA = 1;
         }
     }
-    r = 1;
     if (*onA == 0) {
         *out = b;
         r = found;
     } else {
         *out = a;
+        r = 1;
     }
     probeA->ground = *out;
     return r;
 }
-#else
-INCLUDE_ASM("src/seg2/driving_motion", Driving_PickGround);
-#endif
 
-// The vtable stays asm (the header's #pragma interface keeps the compiler from emitting it), so
-// it precedes the constructor's literals as in the ROM.
-INCLUDE_RODATA("src/seg2/driving_motion", _vt.13DrivingMotion);
-
-DrivingMotion::~DrivingMotion() {
-}
-
-#ifdef NON_MATCHING
-DrivingMotion::DrivingMotion() {  // differs: the player is loaded before the float literals
-    Player* player;
-
-    kind = 0x3A;
-    timer = 0x294;
-    obj = NULL;
-    lean = 0.0f;
-    unkA0 = 1000;
-    player = gPlayer;
-    probes[0] = &player->unk260;
-    probes[1] = &player->unk2CC;
-    probes[2] = &player->unk338;
-    probes2[0] = probes[3] = &player->unk3A4;
-    unk34 = 12.0f;
-    unk38 = 60.0f;
-    probes2[1] = probes[4] = &player->unk410;
-    probes2[2] = probes[5] = &player->unk47C;
-}
-#else
-INCLUDE_ASM("src/seg2/driving_motion", __13DrivingMotion);
-#endif
-
-// Restarts the timer (and vfunc6) unless it ran out or the player is busy (isFast);
-// TRUE if restarted.
-s32 DrivingMotion::respawn() {
-    if (timer < 0x294 && !((Player*)obj)->isFast()) {
-        timer = 0x294;
-        unk3C = 1;
-        reset();
-        return 1;
-    }
-    timer = 0;
-    return 0;
-}
-
-s32 Driving_SnapToGround(Vec3f* pos, GolTriangle* tri) {
-    Vec3f to;
-    Vec3f from;
-    Vec3f hit;
-
-    from.x = pos->x;
-    from.y = pos->y;
-    from.z = pos->z + 10.0f;
-    to.x = pos->x;
-    to.y = pos->y;
-    to.z = pos->z - 10.0f;
-    if (gWorldCollision->rayCastLocal(&from, &to, tri, &hit)) {
-        if (pos->z < hit.z) {
-            pos->x = hit.x;
-            pos->y = hit.y;
-            pos->z = hit.z;
-            return 1;
-        }
-        return 0;
-    }
-    return 0;
-}
-
-s32 DrivingMotion::hasPendingSafePos() {
-    return unk94;
-}
-
-void DrivingMotion::getPendingSafePos(Vec3f* out) {
-    *out = unk88;
-}
-
-void DrivingMotion::getSafePos(Vec3f* out) {
-    *out = unk7C;
+// Sets the kind and object; the start (and 0x7C) is where the object is.
+void DrivingMotion::init(s32 kind, ScriptedObject* obj) {
+    MotionState::init(kind, obj);
+    unk6C = 0;
+    start = this->obj->pos;
+    unk7C = this->obj->pos;
+    unk94 = 0;
 }

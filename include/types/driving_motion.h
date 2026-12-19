@@ -1,9 +1,6 @@
 #ifndef DRIVING_MOTION_H
 #define DRIVING_MOTION_H
 
-// The vtable stays INCLUDE_RODATA in driving_motion (see there).
-#pragma interface
-
 #include "common.h"
 #include "types/vector.h"
 #include "types/motion_state.h"
