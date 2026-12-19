@@ -571,8 +571,9 @@ src/seg2/object_desc_db,game,BCFA0-BD778,BD1A0-BD978,split,pad
 pad/seg2_800F5398,pad,BD778-BD780,BD978-BD980,split,linker padding: junk bytes
 src/seg2/billboard_object,game,BD780-BD99C,BD980-BDB9C,split,pad
 pad/seg2_800F55BC,pad,BD99C-BD9A0,BDB9C-BDBA0,split,linker padding: junk bytes
-src/seg2/house_events,game,BD9A0-BE2F0,BDBA0-BE4F0,split,pad
-src/seg2/route,game,BE2F0-BFF48,BE4F0-C0148,split,"junk; possible cut before func_800F7A40 (byte-set class like tu_B3770); no section evidence, kept whole"
+src/seg2/house_events,game,BD9A0-BEE10,BDBA0-BF010,split,pad; House (-O3)
+src/seg2/route,game,BEE10-BFE20,BF010-C0020,split,"pad-less cut: -O3 order (updateStats, restoreSaved, finish in place, then the reversed tail); 16-aligned"
+src/seg2/byte_set,game,BFE20-BFF48,C0020-C0148,split,"pad-less cut: the Route constructor ends the tail before it; 16-aligned"
 pad/seg2_800F7B68,pad,BFF48-BFF50,C0148-C0150,split,linker padding: junk bytes
 src/seg2/game_object,game,BFF50-C2E48,C0150-C3048,split,pad
 pad/seg2_800FAA68,pad,C2E48-C2E50,C3048-C3050,split,linker padding: junk bytes
