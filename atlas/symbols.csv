@@ -2220,7 +2220,7 @@ drawModelCulled__18N64OffscreenDeviceP14GolModelEntityP28GolWorldEntity_FrustumR
 drawModel__18N64OffscreenDeviceP14GolModelEntity,func,,8003A038,8003A068,,src/main/n64_offscreen_device,,tentative,
 endScene__18N64OffscreenDevice,func,,8003A0A4,8003A0D4,,src/main/n64_offscreen_device,,tentative,
 applyCamera__18N64OffscreenDevice,func,,8003A0AC,8003A0DC,,src/main/n64_offscreen_device,,tentative,
-beginFrame__18N64OffscreenDeviceG28N64OffscreenDevice_BeginArgs,func,,8003A0D4,8003A104,,src/main/n64_offscreen_device,,tentative,
+beginFrame__18N64OffscreenDeviceG28N64OffscreenDevice_BeginArgsl,func,,8003A0D4,8003A104,,src/main/n64_offscreen_device,,tentative,
 setCamera__18N64OffscreenDeviceP13GolCameraBase,func,,8003A1E8,8003A218,,src/main/n64_offscreen_device,,tentative,
 setClearColor__18N64OffscreenDeviceP9ColorRGBA,func,,8003A210,8003A240,,src/main/n64_offscreen_device,,tentative,
 close__18N64OffscreenDevice,func,,8003A228,8003A258,,src/main/n64_offscreen_device,,tentative,

@@ -118,18 +118,14 @@ void N64OffscreenDevice::applyCamera() {
     this->ctx->applyCameraFor(this->unk8);
 }
 
-#ifdef NON_MATCHING
 // Starts a frame on its own surface with its own camera through the render context.
-void N64OffscreenDevice::beginFrame(N64OffscreenDevice_BeginArgs arg) {  // differs: arg.flags is loaded before the surface and camera
+void N64OffscreenDevice::beginFrame(N64OffscreenDevice_BeginArgs arg, s32 flags) {
     this->ctx->waitForFreeTask();
     ((N64Camera*)this->unk8)->prepare(this->ctx->frame);
     FrustumData frustum = this->unk8->frustum;
     this->ctx->unk48 = frustum;
-    this->ctx->beginSceneOnTarget(arg.flags, this->surface, this->unk8, &this->clearColor);
+    this->ctx->beginSceneOnTarget(flags, this->surface, this->unk8, &this->clearColor);
 }
-#else
-INCLUDE_ASM("src/main/n64_offscreen_device", beginFrame__18N64OffscreenDeviceG28N64OffscreenDevice_BeginArgs);
-#endif
 
 void N64OffscreenDevice::setCamera(GolCameraBase* camera) {
     this->unk8 = camera;

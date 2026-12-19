@@ -22,7 +22,7 @@
 | `disableZBuffer__18N64OffscreenDevicel`...`drawSortedModel__18N64OffscreenDeviceP17GolBspModelEntity` | `vfunc58`..`vfunc52`, `vfunc45`, `vfunc36`: forward to `ctx` | vtable | matching | |
 | `drawModelCulled__18N64OffscreenDeviceP14GolModelEntityP28GolWorldEntity_FrustumResult`, `drawModel__18N64OffscreenDeviceP14GolModelEntity` | `vfunc44`, `vfunc35`: draw a model unclipped | vtable | matching | |
 | `endScene__18N64OffscreenDevice`, `applyCamera__18N64OffscreenDevice` | `vfunc60` (empty), `vfunc24` (camera) | vtable | matching | |
-| `beginFrame__18N64OffscreenDeviceG28N64OffscreenDevice_BeginArgs` | `vfunc70`: begin a frame on its surface | vtable | NON_MATCHING tier 1 | |
+| `beginFrame__18N64OffscreenDeviceG28N64OffscreenDevice_BeginArgsl` | `vfunc70`: begin a frame on its surface | vtable | NON_MATCHING tier 1 | |
 | `setCamera__18N64OffscreenDeviceP13GolCameraBase`...`attach__18N64OffscreenDeviceP18GolCommonDrawStateP10GolSurface` | `vfunc9` camera, `vfunc8` clear colour, `vfunc7` detach, `vfunc69` attach | vtable | matching | |
 | `_._18N64OffscreenDevice`, `__18N64OffscreenDevice` | destructor, constructor (inline, after the vtable) | | matching | |
 

@@ -4,12 +4,11 @@
 #include "common.h"
 #include "types/render/gol_render_device.h"
 
-// What N64OffscreenDevice::beginFrame gets by value; only the last word (frame flags) is used.
+// What N64OffscreenDevice::beginFrame gets by value, ahead of the frame flags; unused.
 struct N64OffscreenDevice_BeginArgs {
     /* 0x00 */ s32 unk0;
     /* 0x04 */ s32 unk4;
     /* 0x08 */ s32 unk8;
-    /* 0x0C */ s32 flags;
 };
 
 // A render device that attaches to a draw state's device list (vtable _vt.16GolSurfaceDevice, seg2's
@@ -24,7 +23,7 @@ class GolSurfaceDevice : public GolRenderDevice {
     void close();
     void beginScene(s32 flags);
     virtual void attach(GolCommonDrawState* drawState, GolSurface* surface);
-    virtual void beginFrame(N64OffscreenDevice_BeginArgs arg) = 0;
+    virtual void beginFrame(N64OffscreenDevice_BeginArgs arg, s32 flags) = 0;
 
     void setSurface(GolSurface* surface);
 };
@@ -71,7 +70,7 @@ class N64OffscreenDevice : public GolSurfaceDevice {
     s32 needsPow2Textures();
     s32 needsSquareTextures();
     void attach(GolCommonDrawState* drawState, GolSurface* surface);
-    void beginFrame(N64OffscreenDevice_BeginArgs arg);
+    void beginFrame(N64OffscreenDevice_BeginArgs arg, s32 flags);
     ~N64OffscreenDevice();
 };
 SIZE_ASSERT(N64OffscreenDevice, 0x140);
