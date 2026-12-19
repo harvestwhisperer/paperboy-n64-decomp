@@ -640,11 +640,12 @@ D_80005504,rodata,,80005504,80005504,,src/main/spb_reader,,auto,
 D_80005510,rodata,,80005510,80005510,,src/main/spb_reader,,auto,
 D_80005520,rodata,,80005520,80005520,,src/main/smb_reader,literal,auto,string SMB
 D_80005524,rodata,,80005524,80005524,,pad/main_80005524,,auto,linker padding after tu_4ECE0's .rodata
-D_80005530,rodata,,80005530,80005530,,src/main/srb_reader,,auto,
-D_80005534,rodata,,80005534,80005534,,src/main/srb_reader,,auto,
-D_80005544,rodata,,80005544,80005544,,src/main/srb_reader,,auto,
-D_80005550,rodata,,80005550,80005550,,src/main/srb_reader,,auto,
-D_80005558,rodata,,80005558,80005558,,src/main/srb_reader,,auto,
+D_80005530,rodata,,80005530,80005530,,src/main/srb_reader,literal,auto,
+D_80005534,rodata,,80005534,80005534,,src/main/srb_reader,literal,auto,
+D_80005544,rodata,,80005544,80005544,,src/main/srb_reader,literal,auto,
+D_80005550,rodata,,80005550,80005550,,src/main/srb_reader,literal,auto,
+D_80005558,rodata,,80005558,80005558,,src/main/srb_reader,literal,auto,
+D_80005564,rodata,,80005564,80005564,,pad/main_80005564,,auto,linker padding after srb_reader's .rodata
 D_80005570,rodata,,80005570,80005570,,lib/libmus/src/player,literal,auto,
 D_80005578,rodata,,80005578,80005578,,lib/libmus/src/player,literal,auto,
 D_80005580,rodata,,80005580,80005580,,lib/libmus/src/player,literal,auto,

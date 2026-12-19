@@ -11,7 +11,6 @@
 #include "src/seg2/cheat_codes.h"
 #include "ids/tokens/srb.h"
 
-#ifdef NON_MATCHING
 // Reads the next token as a string (a virtual call: the parser is reached through a pointer).
 static inline u8* nextString(GolFileParser* parser) {
     parser->nextToken();
@@ -27,11 +26,10 @@ static inline void expectCloseBrace(GolFileParser* parser) {
 // game's sound id S_Hit1 + k), and a sound name, looked up in gSfxRegistry. The entries fill
 // `sounds` from the last index down. The SCREAM and THUNK cheats replace the sounds of entries 0
 // and 1 (S_Hit1, S_Hit2) with "SCREAM" or "METALBIG".
-void SfxBank_ReadSrb(const char* name, void* sounds) {  // differs: the count is copied to $s1 two instructions later
+void SfxBank_ReadSrb(const char* name, void* sounds) {
     char path[16];
     GolBinParser parser;
     char effect[8];
-    s32 count;
     u16 i;
     void* table;
 
@@ -44,12 +42,11 @@ void SfxBank_ReadSrb(const char* name, void* sounds) {  // differs: the count is
     parser.selectDriver(path);
     parser.nextToken();
     parser.expectToken(TOKEN_OPEN_BRACKET);
-    count = parser.readInt();
+    i = parser.readInt();
     parser.expectToken(TOKEN_CLOSE_BRACKET);
     parser.expectToken(TOKEN_OPEN_BRACE);
-    ((SfxBank*)sounds)->allocate(count);
+    ((SfxBank*)sounds)->allocate(i);
     table = gSfxRegistry;
-    i = count;
     while (--i != 0xFFFF) {
         s32 token = parser.nextToken();
         Name8_Copy(effect, (char*)nextString(&parser));
@@ -65,12 +62,5 @@ void SfxBank_ReadSrb(const char* name, void* sounds) {  // differs: the count is
     parser.close();
     GolStream::setCurrentDir("GAMEDATA");
 }
-#else
-INCLUDE_ASM("src/main/srb_reader", SfxBank_ReadSrb);
-#endif
 
-INCLUDE_RODATA("src/main/srb_reader", D_80005544);
-
-INCLUDE_RODATA("src/main/srb_reader", D_80005550);
-
-INCLUDE_RODATA("src/main/srb_reader", D_80005558);
+RODATA_JUNK("0x00, 0x00, 0x00");

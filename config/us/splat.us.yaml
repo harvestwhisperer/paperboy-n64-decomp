@@ -244,6 +244,7 @@ segments:
       - [0x6120, .rodata, src/main/smb_reader]
       - [0x6124, rodatabin, pad/main_80005524]
       - [0x6130, .rodata, src/main/srb_reader]
+      - [0x6164, rodatabin, pad/main_80005564]
       - [0x6170, .rodata, lib/libmus/src/player]
       - [0x6260, .rodata, lib/libmus/src/player_fx]
       - [0x627C, rodatabin, pad/main_8000567C]
