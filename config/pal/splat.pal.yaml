@@ -1056,6 +1056,7 @@ segments:
       - [0x83D60, .rodata, src/seg2/strict_path_motion]
       - [0x83DB8, rodatabin, pad/seg2_800BB8D8]
       - [0x83DC0, .rodata, src/seg2/wander_motion]
+      - [0x83E48, rodatabin, pad/seg2_800BB968]
       - [0x83E50, .rodata, src/seg2/animation_motion]
       - [0x83EB0, .rodata, src/seg2/homing_motion]
       - [0x83F00, .rodata, src/seg2/path]

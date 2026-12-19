@@ -98,6 +98,7 @@ O3_SRCS := \
     src/seg2/controller_pak_menu.cpp \
     src/seg2/effect_database.cpp \
     src/seg2/effect_resource_list.cpp \
+    src/seg2/forward_motion.cpp \
     src/seg2/game_object_manager.cpp \
     src/seg2/house.cpp \
     src/seg2/input_handler.cpp \
@@ -128,6 +129,7 @@ O3_SRCS := \
     src/seg2/tutorial.cpp \
     src/seg2/ui_commands.cpp \
     src/seg2/ui_element.cpp \
+    src/seg2/wander_motion.cpp \
     src/seg2/world_collision.cpp \
     src/seg3/level_sign.cpp \
     src/seg3/material_anim.cpp \

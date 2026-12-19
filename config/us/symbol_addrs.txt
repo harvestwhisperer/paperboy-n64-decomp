@@ -5994,7 +5994,7 @@ __umoddi3 = 0x80063E20; // type:func
 __builtin_vec_new = 0x80064320; // type:func
 __builtin_vec_delete = 0x80064340; // type:func
 
-// ---- .rodata (3157) ----
+// ---- .rodata (3158) ----
 D_80000460 = 0x80000460; // size:0x10
 D_80000470 = 0x80000470;
 D_80000478 = 0x80000478;
@@ -8153,6 +8153,7 @@ D_800BB924 = 0x800BB924;
 D_800BB928 = 0x800BB928;
 D_800BB92C = 0x800BB92C;
 _vt.12WanderMotion = 0x800BB930;
+D_800BB968 = 0x800BB968;
 sAnimationMotionUp = 0x800BB970;
 D_800BB97C = 0x800BB97C;
 D_800BB980 = 0x800BB980;

@@ -18,7 +18,7 @@ class WanderMotion : public MotionState {
     /* 0x1C */ f32 turn;      // this update's turn (radians)
     /* 0x20 */ f32 rate;
     /* 0x24 */ f32 speed;
-    /* 0x28 */ s32 wobble;    // a random walk of the turn, 16-bit angle units
+    /* 0x28 */ u16 wobble;    // a random walk of the turn, 16-bit angle units
     /* 0x2C */ s32 returning; // set while it turns back toward the centre
     /* 0x30 */ u8 pad30[0x70 - 0x30];
     /* 0x70 */ Vec3f up;
