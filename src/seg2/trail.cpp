@@ -66,12 +66,10 @@ void Trail::clear() {
     colors[2].a = 0xFF;
 }
 
-#ifdef NON_MATCHING
 // Builds the trail's model from `params`: `sections` segments of `steps` points `width` wide.
-void Trail::build(TrailParams* params) {  // differs: the number of rows is in v1, not a0
+void Trail::build(TrailParams* params) {
     u32 i;
     u32 n;
-    u32 rows;
     u32 batch;
 
     if (model != NULL) {
@@ -93,12 +91,10 @@ void Trail::build(TrailParams* params) {  // differs: the number of rows is in v
         offsets[i][0] = params->offsets[i][0];
         offsets[i][1] = params->offsets[i][1];
     }
-    rows = sections * steps + 1;
-    n = rows * width;
+    indexCount = sections * steps * width * 2;
+    n = (sections * steps + 1) * width;
     batch = n / (0x20 - width * 2) * 2 + 4;
     vertexCount = n;
-    rows = sections * steps;
-    indexCount = rows * width * 2;
     model = platform->createModel();
     model->create(params->device, 1, vertexCount, indexCount, batch, 1);
     entity.setModel(model, 1e37f);
@@ -106,9 +102,6 @@ void Trail::build(TrailParams* params) {  // differs: the number of rows is in v
     model->scale = 0.03125f;
     Entity_setScale(&entity, 1.0f);
 }
-#else
-INCLUDE_ASM("src/seg2/trail", build__5TrailP11TrailParams);
-#endif
 
 // Gives the model back to the platform and clears the trail.
 void Trail::release() {

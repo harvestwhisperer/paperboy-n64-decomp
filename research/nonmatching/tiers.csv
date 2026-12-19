@@ -96,7 +96,6 @@ updateFrameRate__10RoundClock,src/seg2/round_clock,1,the table address is loaded
 SpanTimer_End,src/seg2/round_clock,1,two adds in the other order
 fireDueEvents__10RoundClockUl,src/seg2/round_clock,1,registers differ in the requeue loop
 setPaused__10RoundClockl,src/seg2/round_clock,1,gGameSubContext is loaded before gInputRouter
-build__5TrailP11TrailParams,src/seg2/trail,1,the number of rows (sections * steps + 1) is in v1; the ROM has it in a0
 Udb_Read,src/seg2/udb_reader,2,registers and scheduling differ (size 0x10 smaller); the structure follows the asm
 render__11UiModelItem,src/seg2/ui_model_item,1,s0/s1 swapped (the text drawer and the description)
 playCharacterAnim__11UiModelItem,src/seg2/ui_model_item,1,s0/s1 swapped (this and the flag)

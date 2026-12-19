@@ -22,7 +22,7 @@
 ## Functions (ROM order)
 | Function | What | Status |
 |---|---|---|
-| `build__5TrailP11TrailParams` | build from params | NON_MATCHING tier 1: 2 of 126, see below |
+| `build__5TrailP11TrailParams` | build from params | matching |
 | `start__5TrailP5Vec3fT1` | start | matching |
 | `writeRow__5TrailP5Vec3fP9ColorRGBAUl` | write a row | matching |
 | `writeBatch__5Trail` | close a batch | matching |
@@ -39,14 +39,10 @@
 | `__5Trail` | constructor | matching |
 
 ## Structure
-Built `-O3`. The constructor stands first in the source, then `clear`, `release`, `addLine`, `end`, `writeIndices`,
+Built `-O3`, the whole TU matches. The constructor stands first in the source, then `clear`, `release`, `addLine`, `end`, `writeIndices`,
 `setColors`, `draw`, `lerpPoint`, `setJitter`, `clearJitter` (the tail, reversed), with the large functions between them:
 `build` before `release` (it calls it), `addCurve` after `addLine` and `writeIndices` (it has both inlined) and before
 `lerpPoint` (which it calls). The command words are written by `GolModelBase`'s inline writers (`writeTriangleCmd`, ...).
 
-## Open
-- `build__5TrailP11TrailParams`: `sections * steps + 1` is in `$v1`, the ROM has it in `$a0`, with the product by `width`. About 150
-  wordings tried. In the ROM the two are one value that gets its register after the second `sections`; written so (`n = sections *
-  steps + 1; n *= width;`) local-alloc gives that value the higher priority (6 references over 11 instructions against 2
-  over 2) and it takes `$v1` (`diff` 9). The draft's form, `rows` set for both products, is the nearest.
-- `writeBatch__5Trail` matches with the vertex command in a `do { } while (0)` macro (one more reference to `count`).
+`writeBatch` writes its vertex command through a `do { } while (0)` macro (`LOAD_VERTICES`): the extra reference to
+`count` decides its register. `build` sets `indexCount` first, though the ROM computes it after `vertexCount`'s value.
