@@ -3896,7 +3896,7 @@ jtbl_800B20E8,rodata,,800B20E8,800B21A8,,src/seg2/edb_reader,,auto,
 jtbl_800B2150,rodata,,800B2150,800B2210,,src/seg2/edb_reader,,auto,
 jtbl_800B21C0,rodata,,800B21C0,800B2280,,src/seg2/edb_reader,,auto,
 jtbl_800B2248,rodata,,800B2248,800B2308,,src/seg2/edb_reader,,auto,
-D_800B22F0,rodata,,800B22F0,800B23B0,,src/seg2/ldb_reader,literal,auto,an unused "NULL"
+D_800B22F0,rodata,,800B22F0,800B23B0,,src/seg2/ldb_reader,literal,auto,"an unused ""NULL"""
 jtbl_800B22F8,rodata,,800B22F8,800B23B8,,src/seg2/ldb_reader,literal,auto,
 jtbl_800B2318,rodata,,800B2318,800B23D8,,src/seg2/ldb_reader,literal,auto,
 jtbl_800B2330,rodata,,800B2330,800B23F0,,src/seg2/ldb_reader,literal,auto,
@@ -4309,7 +4309,7 @@ D_800B613C,rodata,,800B613C,800B61FC,,src/seg2/headline_db,literal,auto,
 jtbl_800B6150,rodata,,800B6150,800B6210,,src/seg2/headline_db,,auto,
 D_800B616C,rodata,,800B616C,800B622C,,src/seg2/headline_db,literal,auto,
 D_800B6178,rodata,,800B6178,800B6238,,src/seg2/headline_db,literal,auto,
-D_800B6190,rodata,,800B6190,800B6250,,src/seg2/round_hud,,auto,object start before the first referenced label
+D_800B6190,rodata,,800B6190,800B6250,,src/seg2/round_hud,literal,auto,"an unused ""NULL"""
 D_800B6198,rodata,,800B6198,800B6258,,src/seg2/round_hud,literal,auto,
 D_800B61A0,rodata,,800B61A0,800B6260,,src/seg2/round_hud,literal,auto,
 D_800B61A4,rodata,,800B61A4,800B6264,,src/seg2/round_hud,literal,auto,
@@ -4676,7 +4676,7 @@ D_800B756C,rodata,,800B756C,800B766C,,src/seg2/ui_element,literal,auto,
 _vt.9UiElement,rodata,,800B7570,800B7670,,src/seg2/ui_element,,tentative,
 D_800B77D8,rodata,,800B77D8,800B78D8,,src/seg2/ui_element,literal,auto,
 D_800B77DC,rodata,,800B77DC,800B78DC,,src/seg2/ui_element,literal,auto,
-D_800B77E0,rodata,,800B77E0,800B78E0,,src/seg2/cheat_codes,literal,auto,an unused "NULL"
+D_800B77E0,rodata,,800B77E0,800B78E0,,src/seg2/cheat_codes,literal,auto,"an unused ""NULL"""
 D_800B77E8,rodata,,800B77E8,800B78E8,,src/seg2/cheat_codes,literal,auto,
 D_800B77F0,rodata,,800B77F0,800B78F0,,src/seg2/cheat_codes,literal,auto,
 D_800B77F8,rodata,,800B77F8,800B78F8,,src/seg2/cheat_codes,literal,auto,
@@ -8357,7 +8357,10 @@ gGeneralHeadlinesOnly,data,,80127AC0,80127CC0,,src/seg2/headline_db,,tentative,
 gRoundHud,data,,80127AD0,80127CD0,,src/seg2/round_hud,,tentative,
 sLastClockSecond,data,,80127AD4,80127CD4,,src/seg2/round_hud,,tentative,
 gCrashQuips,data,,80127AD8,80127CD8,,src/seg2/round_hud,,tentative,
+D_80127B18,data,,80127B18,80127D18,,src/seg2/round_hud,,auto,1; nothing refers to it
+D_80127B1C,data,,80127B1C,80127D1C,,src/seg2/round_hud,,auto,"""00000001""; nothing refers to it"
 sLowPaperBlink,data,,80127B28,80127D28,,src/seg2/round_hud,,tentative,
+D_80127B2C,data,,80127B2C,80127D2C,,pad/seg2_80127B2C,,auto,linker padding after round_hud's .data
 gPakCheckActionTable,data,,80127B30,80127D30,,src/seg2/ui_manager,,tentative,
 gCinemaActionTable,data,,80127B48,80127D48,,src/seg2/ui_manager,,tentative,
 gPaperActionTable,data,,80127B60,80127D60,,src/seg2/ui_manager,,tentative,

@@ -9159,7 +9159,7 @@ _vt.12MaterialAnim = 0x8012D2E0;
 D_8012D0F0 = 0x8012D300;
 D_8012D0F4 = 0x8012D304;
 
-// ---- .data (483) ----
+// ---- .data (486) ----
 D_80064360 = 0x80064410; // size:0x100
 D_80064460 = 0x80064510;
 D_80064464 = 0x80064514;
@@ -9531,7 +9531,10 @@ gGeneralHeadlinesOnly = 0x80127CC0;
 gRoundHud = 0x80127CD0;
 sLastClockSecond = 0x80127CD4;
 gCrashQuips = 0x80127CD8;
+D_80127B18 = 0x80127D18;
+D_80127B1C = 0x80127D1C;
 sLowPaperBlink = 0x80127D28;
+D_80127B2C = 0x80127D2C;
 gPakCheckActionTable = 0x80127D30;
 gCinemaActionTable = 0x80127D48;
 gPaperActionTable = 0x80127D60;
