@@ -63,26 +63,46 @@ s32 GameState_IsStartHeldAtBoot(void) {
     return held;
 }
 
-void GameState::update(s32 dt) {
+s32 GameState::usesSeg3() {
+    return 1;
 }
 
-void GameState::draw() {
+s32 GameState_IsSeg3LoadedCopy(void) {
+    return gSeg3Loaded;
 }
 
-// Makes seg3's memory a heap (gSeg3HeapId) while seg3 is not loaded.
-void GameState::bindSeg3Heap() {
-    gSeg3HeapId = gHeapPool.bind((jam_ROM_START - seg3_ROM_START) & ~3, (u8*)addr_80129690, 3);
-    gSeg3HeapBound = 1;
+s32 GameState_IsSeg3Loaded(void) {
+    return gSeg3Loaded;
 }
 
-void GameState::freeSeg3Heap() {
-    gHeapPool.free(gSeg3HeapId);
-    gSeg3HeapId = 0;
-    gSeg3HeapBound = 0;
+GameState* GameState_Get(void) {
+    return gGameState;
 }
 
-void GameState::unloadSeg3() {
-    gSeg3Loaded = 0;
+s32 GameState::loadsLevelData() {
+    return 0;
+}
+
+s32 GameState::isInGame() {
+    return 0;
+}
+
+GameState::GameState() {
+    unk0 = 0;
+    unk4 = 0;
+    gGameState = this;
+}
+
+GameState::~GameState() {
+    gGameState = NULL;
+}
+
+void GameState::enter() {
+    unk0 = 1;
+}
+
+void GameState::exit() {
+    unk4 = 1;
 }
 
 // Gives seg3's memory to the overlay or to the heap, as the state needs.
@@ -101,44 +121,24 @@ void GameState::prepareSeg3() {
     }
 }
 
-void GameState::exit() {
-    unk4 = 1;
+void GameState::unloadSeg3() {
+    gSeg3Loaded = 0;
 }
 
-void GameState::enter() {
-    unk0 = 1;
+void GameState::freeSeg3Heap() {
+    gHeapPool.free(gSeg3HeapId);
+    gSeg3HeapId = 0;
+    gSeg3HeapBound = 0;
 }
 
-GameState::~GameState() {
-    gGameState = NULL;
+// Makes seg3's memory a heap (gSeg3HeapId) while seg3 is not loaded.
+void GameState::bindSeg3Heap() {
+    gSeg3HeapId = gHeapPool.bind((jam_ROM_START - seg3_ROM_START) & ~3, (u8*)addr_80129690, 3);
+    gSeg3HeapBound = 1;
 }
 
-GameState::GameState() {
-    unk0 = 0;
-    unk4 = 0;
-    gGameState = this;
+void GameState::draw() {
 }
 
-s32 GameState::isInGame() {
-    return 0;
-}
-
-s32 GameState::loadsLevelData() {
-    return 0;
-}
-
-GameState* GameState_Get(void) {
-    return gGameState;
-}
-
-s32 GameState_IsSeg3Loaded(void) {
-    return gSeg3Loaded;
-}
-
-s32 GameState_IsSeg3LoadedCopy(void) {
-    return gSeg3Loaded;
-}
-
-s32 GameState::usesSeg3() {
-    return 1;
+void GameState::update(s32 dt) {
 }

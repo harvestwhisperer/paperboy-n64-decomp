@@ -104,16 +104,20 @@ void EmitterDesc::parse(MaterialAnim* maf, GolRenderDevice* dev, GolFileParser* 
     }
 }
 
-void EmitterDesc::getAccel(Vec3f* out) {
-    out->x = accel.x;
-    out->y = accel.y;
-    out->z = accel.z;
+EmitterDesc::EmitterDesc() {
+    reset();
 }
 
-void EmitterDesc::getSpawnVelocity(Vec3f* out, u32 index) {
-    out->x = points[index].x;
-    out->y = points[index].y;
-    out->z = points[index].z;
+EmitterDesc::~EmitterDesc() {
+    release();
+}
+
+void EmitterDesc::release() {
+    if (points != NULL) {
+        delete[] points;
+        points = NULL;
+    }
+    reset();
 }
 
 void EmitterDesc::reset() {
@@ -137,18 +141,14 @@ void EmitterDesc::reset() {
     height = 1.0f;
 }
 
-void EmitterDesc::release() {
-    if (points != NULL) {
-        delete[] points;
-        points = NULL;
-    }
-    reset();
+void EmitterDesc::getSpawnVelocity(Vec3f* out, u32 index) {
+    out->x = points[index].x;
+    out->y = points[index].y;
+    out->z = points[index].z;
 }
 
-EmitterDesc::~EmitterDesc() {
-    release();
-}
-
-EmitterDesc::EmitterDesc() {
-    reset();
+void EmitterDesc::getAccel(Vec3f* out) {
+    out->x = accel.x;
+    out->y = accel.y;
+    out->z = accel.z;
 }

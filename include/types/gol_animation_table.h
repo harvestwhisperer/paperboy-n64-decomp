@@ -1,8 +1,6 @@
 #ifndef GOL_ANIMATION_TABLE_H
 #define GOL_ANIMATION_TABLE_H
 
-#pragma interface
-
 #include "common.h"
 #include "types/gol_name_table.h"
 #include "types/cmb_model_part_data.h"

@@ -6,30 +6,34 @@
 
 SfxRegistry* gSfxRegistry = NULL;
 
-void SfxRegistry::loadTable(const char* name) {
-    SfxRegistry_ReadSpb(name);
+SfxRegistry::SfxRegistry() {
+    this->active = 0;
+    this->head = NULL;
+    gSfxRegistry = this;
 }
 
-SfxSound* SfxRegistry::findInSet(const char*, const char* name) {
-    SfxSound* s;
-
-    for (s = this->head; s != NULL; s = s->next) {
-        if (Name8_ICompare(name, s->name) == 0) {
-            return s;
-        }
-    }
-    return NULL;
+SfxRegistry::~SfxRegistry() {
+    gSfxRegistry = NULL;
 }
 
-SfxSound* SfxRegistry::find(const char* name) {
-    SfxSound* s;
+void SfxRegistry::activate() {
+    this->active = 1;
+}
 
-    for (s = this->head; s != NULL; s = s->next) {
-        if (Name8_ICompare(name, s->name) == 0) {
-            return s;
+void SfxRegistry::releaseAll() {
+    this->active = 0;
+    while (this->head != NULL) {
+        SfxSound* next;
+
+        while (this->head->variant != NULL) {
+            SfxSound* v = this->head->variant;
+            this->head->variant = v->variant;
+            delete v;
         }
+        next = this->head->next;
+        delete this->head;
+        this->head = next;
     }
-    return NULL;
 }
 
 // Adds a sound named `name`; a second sound of a name becomes a variant of the first.
@@ -51,33 +55,28 @@ SfxSound* SfxRegistry::add(const char* name) {
     return s;
 }
 
-void SfxRegistry::releaseAll() {
-    this->active = 0;
-    while (this->head != NULL) {
-        SfxSound* next;
+SfxSound* SfxRegistry::find(const char* name) {
+    SfxSound* s;
 
-        while (this->head->variant != NULL) {
-            SfxSound* v = this->head->variant;
-            this->head->variant = v->variant;
-            delete v;
+    for (s = this->head; s != NULL; s = s->next) {
+        if (Name8_ICompare(name, s->name) == 0) {
+            return s;
         }
-        next = this->head->next;
-        delete this->head;
-        this->head = next;
     }
+    return NULL;
 }
 
-void SfxRegistry::activate() {
-    this->active = 1;
+SfxSound* SfxRegistry::findInSet(const char*, const char* name) {
+    SfxSound* s;
+
+    for (s = this->head; s != NULL; s = s->next) {
+        if (Name8_ICompare(name, s->name) == 0) {
+            return s;
+        }
+    }
+    return NULL;
 }
 
-
-SfxRegistry::~SfxRegistry() {
-    gSfxRegistry = NULL;
-}
-
-SfxRegistry::SfxRegistry() {
-    this->active = 0;
-    this->head = NULL;
-    gSfxRegistry = this;
+void SfxRegistry::loadTable(const char* name) {
+    SfxRegistry_ReadSpb(name);
 }

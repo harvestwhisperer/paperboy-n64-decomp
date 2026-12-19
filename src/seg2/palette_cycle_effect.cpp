@@ -31,45 +31,20 @@ void PaletteCycleEffect::cycle() {
     palette->setEntries(colors, 0, last + 1);
 }
 
-void PaletteCycleEffect::releaseResource() {
-    Effect::releaseResource();
+void PaletteCycleEffect::enable() {
+    enabled = 1;
 }
 
-void PaletteCycleEffect::takeResource(Unk_800CAA20* handle) {
-    Effect::takeResource(handle);
+void PaletteCycleEffect::disable() {
+    enabled = 0;
 }
 
-void PaletteCycleEffect::deactivate() {
-    Effect::deactivate();
+PaletteCycleEffect::PaletteCycleEffect() {
+    elapsed = 0;
+    enabled = 1;
 }
 
-void PaletteCycleEffect::activate() {
-    Effect::activate();
-}
-
-s32 PaletteCycleEffect::draw() {
-    Effect::draw();
-    return 0;
-}
-
-s32 PaletteCycleEffect::update(s32 dt) {
-    if (next != NULL) {
-        next->update(dt);
-    }
-    if (unk1C != 0 && enabled != 0) {
-        if (period != 0) {
-            for (elapsed += dt; period < elapsed; elapsed -= period) {
-                cycle();
-            }
-        } else {
-            elapsed = 0;
-        }
-    }
-    return 0;
-}
-
-void PaletteCycleEffect::release() {
-    Effect::release();
+PaletteCycleEffect::~PaletteCycleEffect() {
 }
 
 void PaletteCycleEffect::setup(s32 type, GameObject* owner, EffectRecord* record) {
@@ -90,20 +65,43 @@ void PaletteCycleEffect::setup(s32 type, GameObject* owner, EffectRecord* record
     }
 }
 
-
-PaletteCycleEffect::~PaletteCycleEffect() {
+void PaletteCycleEffect::release() {
+    Effect::release();
 }
 
-
-PaletteCycleEffect::PaletteCycleEffect() {
-    elapsed = 0;
-    enabled = 1;
+s32 PaletteCycleEffect::update(s32 dt) {
+    if (next != NULL) {
+        next->update(dt);
+    }
+    if (unk1C != 0 && enabled != 0) {
+        if (period != 0) {
+            for (elapsed += dt; period < elapsed; elapsed -= period) {
+                cycle();
+            }
+        } else {
+            elapsed = 0;
+        }
+    }
+    return 0;
 }
 
-void PaletteCycleEffect::disable() {
-    enabled = 0;
+s32 PaletteCycleEffect::draw() {
+    Effect::draw();
+    return 0;
 }
 
-void PaletteCycleEffect::enable() {
-    enabled = 1;
+void PaletteCycleEffect::activate() {
+    Effect::activate();
+}
+
+void PaletteCycleEffect::deactivate() {
+    Effect::deactivate();
+}
+
+void PaletteCycleEffect::takeResource(Unk_800CAA20* handle) {
+    Effect::takeResource(handle);
+}
+
+void PaletteCycleEffect::releaseResource() {
+    Effect::releaseResource();
 }

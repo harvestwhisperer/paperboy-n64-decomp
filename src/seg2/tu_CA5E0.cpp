@@ -3,6 +3,25 @@
 #include "types/world_object.h"
 #include "types/effect.h"
 
+void Unk_800B9720::reset() {
+    flags |= 0x400;
+    ScriptedObject::reset();
+}
+
+void Unk_800B9720::advance(s32 steps) {
+    ScriptedObject::advance(steps);
+}
+
+void Unk_800B9720::release() {
+    ScriptedObject::release();
+}
+
+Unk_800B9720::Unk_800B9720() {
+}
+
+Unk_800B9720::~Unk_800B9720() {
+}
+
 // Draws the object and its effects list when it is shown (flag 1).
 s32 Unk_800B9720::render() {
     if (!(flags & 1)) {
@@ -13,23 +32,4 @@ s32 Unk_800B9720::render() {
         effects->draw();
     }
     return drawn;
-}
-
-Unk_800B9720::~Unk_800B9720() {
-}
-
-Unk_800B9720::Unk_800B9720() {
-}
-
-void Unk_800B9720::release() {
-    ScriptedObject::release();
-}
-
-void Unk_800B9720::advance(s32 steps) {
-    ScriptedObject::advance(steps);
-}
-
-void Unk_800B9720::reset() {
-    flags |= 0x400;
-    ScriptedObject::reset();
 }

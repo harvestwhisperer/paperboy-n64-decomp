@@ -1,9 +1,6 @@
 #ifndef CINEMA_PARTICLES_H
 #define CINEMA_PARTICLES_H
 
-// cinema_particles emits the vtable and the inline members (#pragma implementation).
-#pragma interface
-
 #include "common.h"
 #include "types/cinema_element.h"
 

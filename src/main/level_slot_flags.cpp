@@ -1,8 +1,13 @@
 #include "common.h"
 #include "types/level_slot_flags.h"
 
-// Counts the slots with flag 30 set.
-u32 LevelSlotFlags::countFlag30() {
+LevelSlotFlags::LevelSlotFlags() {
+    this->unk0 = 0;
+    memset(this->slots, 0, sizeof(this->slots));
+}
+
+// The same as countFlag30.
+u32 LevelSlotFlags::countFlag30Copy() {
     u32 n = 0;
     for (u32 i = 0; i < 32; i++) {
         if (this->slots[i].unkBit30) {
@@ -23,8 +28,8 @@ u32 LevelSlotFlags::countFlag31() {
     return n;
 }
 
-// The same as countFlag30.
-u32 LevelSlotFlags::countFlag30Copy() {
+// Counts the slots with flag 30 set.
+u32 LevelSlotFlags::countFlag30() {
     u32 n = 0;
     for (u32 i = 0; i < 32; i++) {
         if (this->slots[i].unkBit30) {
@@ -32,9 +37,4 @@ u32 LevelSlotFlags::countFlag30Copy() {
         }
     }
     return n;
-}
-
-LevelSlotFlags::LevelSlotFlags() {
-    this->unk0 = 0;
-    memset(this->slots, 0, sizeof(this->slots));
 }

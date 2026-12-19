@@ -1,11 +1,11 @@
 #include "common.h"
 #include "types/smashing_motion.h"
 
-SmashingMotion::~SmashingMotion() {
+void SmashingMotion::update(s32 dt) {
 }
 
 SmashingMotion::SmashingMotion() {
 }
 
-void SmashingMotion::update(s32 dt) {
+SmashingMotion::~SmashingMotion() {
 }

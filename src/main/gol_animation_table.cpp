@@ -1,6 +1,5 @@
 #include "common.h"
 #include "types/gol_bin_parser.h"
-#pragma implementation "gol_animation_table.h"
 #include "types/gol_animation_table.h"
 #include "types/gol_text_parser.h"
 #include "src/main/gol_animation_table.h"
@@ -120,8 +119,15 @@ void GolAnimationTable::mirrorY() {
     this->trackData.mirrorY();
 }
 
-void AnimationTable_SetHeap(s32 heap) {
-    gAnimationTableHeap = heap;
+GolAnimationTable::GolAnimationTable() {
+    this->tracks = NULL;
+    this->numTracks = 0;
+    this->parts = NULL;
+    this->numParts = 0;
+}
+
+GolAnimationTable::~GolAnimationTable() {
+    this->clear();
 }
 
 void GolAnimationTable::clear() {
@@ -139,13 +145,6 @@ void GolAnimationTable::clear() {
     this->numParts = 0;
 }
 
-GolAnimationTable::~GolAnimationTable() {
-    this->clear();
-}
-
-GolAnimationTable::GolAnimationTable() {
-    this->tracks = NULL;
-    this->numTracks = 0;
-    this->parts = NULL;
-    this->numParts = 0;
+void AnimationTable_SetHeap(s32 heap) {
+    gAnimationTableHeap = heap;
 }

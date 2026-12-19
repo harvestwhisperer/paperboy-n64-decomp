@@ -31,80 +31,25 @@ void N64Palette::getEntries(u8* dst, s32 start, u32 num) {
     }
 }
 
-u32 N64Palette::getCount() {
-    return count;
+s32 N64Palette::hasData() {
+    return data != 0;
 }
 
-u32 N64Palette::getFreeCount() {
-    return count;
+u16* N64Palette::getData() {
+    return data;
 }
 
-s32 N64Palette::getFirstFree() {
-    return 0;
+s32 N64Palette::getHeapId() {
+    return gN64PaletteHeapId;
 }
 
-void N64Palette::setHeapId(s32 val) {
-    gN64PaletteHeapId = val;
-}
-
-s32 N64Palette::findColor(u8* rgba) {
-    u16 pixel = ((rgba[0] & 0xF8) << 8) | ((rgba[1] & 0xF8) << 3) | ((rgba[2] & 0xF8) >> 2) | (rgba[3] >> 7);
-    for (u32 i = 0; i < count; i++) {
-        if (data[i] == pixel) {
-            return i;
-        }
-    }
-    return -1;
-}
-
-void N64Palette::copyFrom(GolPaletteBase* arg) {
-    N64Palette* src = (N64Palette*)arg;
-    u8 rgba[4];
-
-    count = src->getFreeCount();
-    for (u32 i = 0; i < count; i++) {
-        src->getEntry(rgba, i);
-        data[i] = ((rgba[0] & 0xF8) << 8) | ((rgba[1] & 0xF8) << 3) |
-                  ((rgba[2] & 0xF8) >> 2) | (rgba[3] >> 7);
-    }
-}
-
-void N64Palette::getEntry(u8* dst, s32 index) {
-    dst[0] = (data[index] & 0xF800) >> 8;
-
-    u16 px = data[index];
-    s32 g6 = px & 0x40;
-    dst[1] = ((px & 0x7C0) >> 3) | (g6 << 2) | (g6 << 1) | g6;
-
-    u16 px2 = data[index];
-    dst[3] = 0;
-    s32 bmask = px2 & 0x3E;
-    s32 b1 = px2 & 0x2;
-    dst[2] = (bmask << 2) | (b1 << 2) | (b1 << 1) | b1;
-
-    if (data[index] & 0x1) {
-        dst[3] = 0xFF;
-    }
-}
-
-void N64Palette::setEntries(ColorRGBA* colors, s32 start, u32 num) {
-    u32 i = 0;
-    if (num != 0) {
-        do {
-            data[i + start] = ((colors[i].r & 0xF8) << 8) |
-                              ((colors[i].g & 0xF8) << 3) |
-                              ((colors[i].b & 0xF8) >> 2) | (colors[i].a >> 7);
-            i++;
-        } while (i < num);
-    }
-}
-
-void N64Palette::free() {
+N64Palette::N64Palette() {
+    data = NULL;
     count = 0;
-    if (data != NULL) {
-        delete[] data;
-        data = NULL;
-    }
+}
+
+N64Palette::~N64Palette() {
+    free();
 }
 
 void N64Palette::allocate(GolSurfaceFormat* pf) {
@@ -127,23 +72,78 @@ void N64Palette::allocate(GolSurfaceFormat* pf) {
     }
 }
 
-N64Palette::~N64Palette() {
-    free();
-}
-
-N64Palette::N64Palette() {
-    data = NULL;
+void N64Palette::free() {
     count = 0;
+    if (data != NULL) {
+        delete[] data;
+        data = NULL;
+    }
 }
 
-s32 N64Palette::getHeapId() {
-    return gN64PaletteHeapId;
+void N64Palette::setEntries(ColorRGBA* colors, s32 start, u32 num) {
+    u32 i = 0;
+    if (num != 0) {
+        do {
+            data[i + start] = ((colors[i].r & 0xF8) << 8) |
+                              ((colors[i].g & 0xF8) << 3) |
+                              ((colors[i].b & 0xF8) >> 2) | (colors[i].a >> 7);
+            i++;
+        } while (i < num);
+    }
 }
 
-u16* N64Palette::getData() {
-    return data;
+void N64Palette::getEntry(u8* dst, s32 index) {
+    dst[0] = (data[index] & 0xF800) >> 8;
+
+    u16 px = data[index];
+    s32 g6 = px & 0x40;
+    dst[1] = ((px & 0x7C0) >> 3) | (g6 << 2) | (g6 << 1) | g6;
+
+    u16 px2 = data[index];
+    dst[3] = 0;
+    s32 bmask = px2 & 0x3E;
+    s32 b1 = px2 & 0x2;
+    dst[2] = (bmask << 2) | (b1 << 2) | (b1 << 1) | b1;
+
+    if (data[index] & 0x1) {
+        dst[3] = 0xFF;
+    }
 }
 
-s32 N64Palette::hasData() {
-    return data != 0;
+void N64Palette::copyFrom(GolPaletteBase* arg) {
+    N64Palette* src = (N64Palette*)arg;
+    u8 rgba[4];
+
+    count = src->getFreeCount();
+    for (u32 i = 0; i < count; i++) {
+        src->getEntry(rgba, i);
+        data[i] = ((rgba[0] & 0xF8) << 8) | ((rgba[1] & 0xF8) << 3) |
+                  ((rgba[2] & 0xF8) >> 2) | (rgba[3] >> 7);
+    }
+}
+
+s32 N64Palette::findColor(u8* rgba) {
+    u16 pixel = ((rgba[0] & 0xF8) << 8) | ((rgba[1] & 0xF8) << 3) | ((rgba[2] & 0xF8) >> 2) | (rgba[3] >> 7);
+    for (u32 i = 0; i < count; i++) {
+        if (data[i] == pixel) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+void N64Palette::setHeapId(s32 val) {
+    gN64PaletteHeapId = val;
+}
+
+s32 N64Palette::getFirstFree() {
+    return 0;
+}
+
+u32 N64Palette::getFreeCount() {
+    return count;
+}
+
+u32 N64Palette::getCount() {
+    return count;
 }

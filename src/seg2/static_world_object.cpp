@@ -12,18 +12,10 @@
 // The render device (GolApp::unk78, typed s32 in app.h).
 #define GAME_DEVICE() ((GolRenderDevice*)gGameContextPtr->unk48->unk78)
 
-s32 StaticWorldObject::draw() {
-    GAME_DEVICE()->drawModel(obj->entity);
-    return 0;
+StaticWorldObject::StaticWorldObject() {
 }
 
-s32 StaticWorldObject::update(s32 steps) {
-    return 0;
-}
-
-void StaticWorldObject::release() {
-    gTrackObjManager->deleteTrackObj(obj, desc, variant, 0);
-    WorldObject::release();
+StaticWorldObject::~StaticWorldObject() {
 }
 
 s32 StaticWorldObject::load(ObjectDesc* desc, u8 variant, s32 binary) {
@@ -37,9 +29,16 @@ s32 StaticWorldObject::load(ObjectDesc* desc, u8 variant, s32 binary) {
     return 0;
 }
 
-StaticWorldObject::~StaticWorldObject() {
+void StaticWorldObject::release() {
+    gTrackObjManager->deleteTrackObj(obj, desc, variant, 0);
+    WorldObject::release();
 }
 
-StaticWorldObject::StaticWorldObject() {
+s32 StaticWorldObject::update(s32 steps) {
+    return 0;
 }
 
+s32 StaticWorldObject::draw() {
+    GAME_DEVICE()->drawModel(obj->entity);
+    return 0;
+}

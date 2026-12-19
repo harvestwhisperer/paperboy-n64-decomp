@@ -91,54 +91,46 @@ s32 DirectionPad::onRepeat(InputDevice* dev, s32 code, s32 userData) {
     return 1;
 }
 
-s32 DirectionPad::onReleased(InputDevice* dev, s32 code, s32 userData) {
-    s32 dir = this->getHeldDirection(dev);
-    s32 old = this->direction;
-
-    if (dir != old && dev->handler != NULL) {
-        if (old != 0) {
-            dev->handler->onReleased((ControllerDevice*)dev, DIRECTION_CODE(this, old), userData);
-        }
-        if (dir != 0) {
-            dev->handler->onPressed((ControllerDevice*)dev, DIRECTION_CODE(this, dir), userData);
-        }
-        this->direction = dir;
-    }
-    return 1;
+s32 DirectionPad::isActive() {
+    return this->active;
 }
 
-// The direction `code` makes together with the held neighbouring buttons.
-s32 DirectionPad::getCodeDirection(InputDevice* dev, s32 code) {
-    s32 dir = 0;
-    s32 i;
-
-    for (i = 0; i < 4; i++) {
-        if (code == this->codes[i]) {
-            dir = i * 2 + 1;
-            if (dev->getButtonState(this->codes[wrap4(i - 1)])) {
-                dir--;
-            }
-            if (dev->getButtonState(this->codes[wrap4(i + 1)])) {
-                dir++;
-            }
-        }
-    }
-    return dir;
+s32 DirectionPad::getDirection() {
+    return this->direction;
 }
 
-// Key repeat: re-sends the current direction.
-s32 DirectionPad_OnKeyRepeat(void* listener, s32 timestamp, void* device) {
-    DirectionPad* l = (DirectionPad*)listener;
-    InputDevice* dev = (InputDevice*)device;
-
-    if (l->direction != 0) {
-        dev->handler->onRepeat(dev, DIRECTION_CODE(l, l->direction), timestamp);
-    }
-    return 1;
+DirectionPad::DirectionPad() {
+    this->init();
 }
 
-s32 DirectionPad::wrapIndex(s32 index) {
-    return wrap4(index);
+DirectionPad::~DirectionPad() {
+    this->shutdown();
+}
+
+void DirectionPad::init() {
+    this->active = 0;
+    this->direction = 0;
+    this->settleTime = 0;
+    memset(this->codes, 0, sizeof(this->codes));
+}
+
+void DirectionPad::bind(s32 id, s32 code0, s32 code1, s32 code2, s32 code3) {
+    this->id = id;
+    this->codes[0] = code0;
+    this->codes[1] = code1;
+    this->active = 1;
+    this->codes[2] = code2;
+    this->codes[3] = code3;
+}
+
+s32 DirectionPad::shutdown() {
+    if (this->active) {
+        this->active = 0;
+        this->direction = 0;
+        this->settleTime = 0;
+        memset(this->codes, 0, sizeof(this->codes));
+    }
+    return this->active == 0;
 }
 
 // Per tick: a changed direction is reported once it has held for 50 time units.
@@ -166,44 +158,52 @@ s32 DirectionPad_Tick(void* listener, s32 timestamp, void* device) {
     return 1;
 }
 
-s32 DirectionPad::shutdown() {
-    if (this->active) {
-        this->active = 0;
-        this->direction = 0;
-        this->settleTime = 0;
-        memset(this->codes, 0, sizeof(this->codes));
+s32 DirectionPad::wrapIndex(s32 index) {
+    return wrap4(index);
+}
+
+// Key repeat: re-sends the current direction.
+s32 DirectionPad_OnKeyRepeat(void* listener, s32 timestamp, void* device) {
+    DirectionPad* l = (DirectionPad*)listener;
+    InputDevice* dev = (InputDevice*)device;
+
+    if (l->direction != 0) {
+        dev->handler->onRepeat(dev, DIRECTION_CODE(l, l->direction), timestamp);
     }
-    return this->active == 0;
+    return 1;
 }
 
-void DirectionPad::bind(s32 id, s32 code0, s32 code1, s32 code2, s32 code3) {
-    this->id = id;
-    this->codes[0] = code0;
-    this->codes[1] = code1;
-    this->active = 1;
-    this->codes[2] = code2;
-    this->codes[3] = code3;
+// The direction `code` makes together with the held neighbouring buttons.
+s32 DirectionPad::getCodeDirection(InputDevice* dev, s32 code) {
+    s32 dir = 0;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (code == this->codes[i]) {
+            dir = i * 2 + 1;
+            if (dev->getButtonState(this->codes[wrap4(i - 1)])) {
+                dir--;
+            }
+            if (dev->getButtonState(this->codes[wrap4(i + 1)])) {
+                dir++;
+            }
+        }
+    }
+    return dir;
 }
 
-void DirectionPad::init() {
-    this->active = 0;
-    this->direction = 0;
-    this->settleTime = 0;
-    memset(this->codes, 0, sizeof(this->codes));
-}
+s32 DirectionPad::onReleased(InputDevice* dev, s32 code, s32 userData) {
+    s32 dir = this->getHeldDirection(dev);
+    s32 old = this->direction;
 
-DirectionPad::~DirectionPad() {
-    this->shutdown();
-}
-
-DirectionPad::DirectionPad() {
-    this->init();
-}
-
-s32 DirectionPad::getDirection() {
-    return this->direction;
-}
-
-s32 DirectionPad::isActive() {
-    return this->active;
+    if (dir != old && dev->handler != NULL) {
+        if (old != 0) {
+            dev->handler->onReleased((ControllerDevice*)dev, DIRECTION_CODE(this, old), userData);
+        }
+        if (dir != 0) {
+            dev->handler->onPressed((ControllerDevice*)dev, DIRECTION_CODE(this, dir), userData);
+        }
+        this->direction = dir;
+    }
+    return 1;
 }

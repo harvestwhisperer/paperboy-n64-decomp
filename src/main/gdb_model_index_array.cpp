@@ -30,15 +30,26 @@ void GdbModelIndexArray::read(GolFileParser* parser) {
     }
 }
 
-void GdbModelIndexArray_SetHeapId(s32 arg) {
-    gModelIndexArrayHeapId = arg;
+GdbModelIndexArray::Indices* GdbModelIndexArray::getTriangle(s32 idx) {
+    return &this->unk8[idx];
 }
 
-void GdbModelIndexArray::free() {
-    if (this->unk8 != NULL) {
-        delete[] this->unk8;
-        this->unk8 = NULL;
-    }
+void GdbModelIndexArray::setTriangle(s32 idx, const GdbModelIndexArray::Indices* src) {
+    this->unk8[idx].a = src->a;
+    this->unk8[idx].b = src->b;
+    this->unk8[idx].c = src->c;
+}
+
+GdbModelIndexArray::Indices* GdbModelIndexArray::getTriangles() {
+    return this->unk8;
+}
+
+GdbModelIndexArray::GdbModelIndexArray() {
+    this->unk8 = NULL;
+}
+
+GdbModelIndexArray::~GdbModelIndexArray() {
+    this->free();
 }
 
 void GdbModelIndexArray::allocate(s32 count) {
@@ -55,24 +66,13 @@ void GdbModelIndexArray::allocate(s32 count) {
     memset(this->unk8, 0, this->unk0 * sizeof(GdbModelIndexArray::Indices));
 }
 
-GdbModelIndexArray::~GdbModelIndexArray() {
-    this->free();
+void GdbModelIndexArray::free() {
+    if (this->unk8 != NULL) {
+        delete[] this->unk8;
+        this->unk8 = NULL;
+    }
 }
 
-GdbModelIndexArray::GdbModelIndexArray() {
-    this->unk8 = NULL;
-}
-
-GdbModelIndexArray::Indices* GdbModelIndexArray::getTriangles() {
-    return this->unk8;
-}
-
-void GdbModelIndexArray::setTriangle(s32 idx, const GdbModelIndexArray::Indices* src) {
-    this->unk8[idx].a = src->a;
-    this->unk8[idx].b = src->b;
-    this->unk8[idx].c = src->c;
-}
-
-GdbModelIndexArray::Indices* GdbModelIndexArray::getTriangle(s32 idx) {
-    return &this->unk8[idx];
+void GdbModelIndexArray_SetHeapId(s32 arg) {
+    gModelIndexArrayHeapId = arg;
 }

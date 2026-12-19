@@ -1,9 +1,6 @@
 #ifndef DEMO_RECORDING_H
 #define DEMO_RECORDING_H
 
-// The inline members of the two element classes are emitted (global) in demo_recording only.
-#pragma interface
-
 #include "common.h"
 
 class DemoRecording;

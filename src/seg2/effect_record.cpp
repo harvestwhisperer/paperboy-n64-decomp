@@ -1,9 +1,6 @@
 #include "common.h"
 #include "types/effect_record.h"
 
-EffectRecord::~EffectRecord() {
-}
-
 EffectRecord::EffectRecord() {
     unk0 = 0x27;
     unk4 = 0;
@@ -12,4 +9,7 @@ EffectRecord::EffectRecord() {
     unk10 = 0;
     unk1C = 0;
     unk14 = 0;
+}
+
+EffectRecord::~EffectRecord() {
 }

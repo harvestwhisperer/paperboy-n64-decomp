@@ -6,21 +6,20 @@
 
 s32 gPalettedTextureHeapId = -1;
 
-void GolPalettedTexture::setHeapId(s32 val) {
-    gPalettedTextureHeapId = val;
+void GolPalettedTexture::loadImage(GolRenderDevice* ctx, GolImgFile* scene) {
+    GolTexture::loadImage(ctx, scene);
 }
 
-GolPaletteBase* GolPalettedTexture::getPalette() {
-    return (GolPaletteBase*)&palette;
+GolTexturePalette* GolPalettedTexture::getTexturePalette() {
+    return &palette;
 }
 
-void GolPalettedTexture::destroy() {
-    palette.free();
-    if (unk18 != NULL) {
-        delete[] unk18;
-        unk18 = NULL;
-    }
-    unk22 = 0;
+s32 GolPalettedTexture::getHeapId() {
+    return gPalettedTextureHeapId;
+}
+
+GolPalettedTexture::~GolPalettedTexture() {
+    destroy();
 }
 
 void GolPalettedTexture::create(GolRenderDevice* ctx, GolSurfaceFormat* pf, s32 w, s32 h) {
@@ -49,18 +48,19 @@ void GolPalettedTexture::create(GolRenderDevice* ctx, GolSurfaceFormat* pf, s32 
     }
 }
 
-GolPalettedTexture::~GolPalettedTexture() {
-    destroy();
+void GolPalettedTexture::destroy() {
+    palette.free();
+    if (unk18 != NULL) {
+        delete[] unk18;
+        unk18 = NULL;
+    }
+    unk22 = 0;
 }
 
-s32 GolPalettedTexture::getHeapId() {
-    return gPalettedTextureHeapId;
+GolPaletteBase* GolPalettedTexture::getPalette() {
+    return (GolPaletteBase*)&palette;
 }
 
-GolTexturePalette* GolPalettedTexture::getTexturePalette() {
-    return &palette;
-}
-
-void GolPalettedTexture::loadImage(GolRenderDevice* ctx, GolImgFile* scene) {
-    GolTexture::loadImage(ctx, scene);
+void GolPalettedTexture::setHeapId(s32 val) {
+    gPalettedTextureHeapId = val;
 }

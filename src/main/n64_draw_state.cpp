@@ -82,23 +82,32 @@ s32 N64DrawState::applyVideoMode() {
     return 0;
 }
 
-void N64DrawState::applyViFeatures() {
-    u32 flags = 0;
-    flags |= (this->unkC & 0x60) ? OS_VI_GAMMA_ON : OS_VI_GAMMA_OFF;
-    flags |= (this->unkC & 0x40) ? OS_VI_GAMMA_DITHER_ON : OS_VI_GAMMA_DITHER_OFF;
-    flags |= (this->unkC & 0x80) ? OS_VI_DITHER_FILTER_ON : OS_VI_DITHER_FILTER_OFF;
-    flags |= (this->unkC & 0x100) ? OS_VI_DIVOT_ON : OS_VI_DIVOT_OFF;
-    osViSetSpecialFeatures(flags);
+OSMesgQueue* N64DrawState::getSchedulerCmdQueue() {
+    return osScGetCmdQ(&this->scheduler);
 }
 
-void N64DrawState::disableDitherFilter() {
-    this->unkC &= ~0x80;
-    this->applyViFeatures();
+OSSched* N64DrawState::getScheduler() {
+    return &this->scheduler;
 }
 
-void N64DrawState::enableDitherFilter() {
-    this->unkC |= 0x80;
-    this->applyViFeatures();
+s32 N64DrawState::isUnblankOnSwap() {
+    return this->unkD03C;
+}
+
+void N64DrawState::clearUnblankOnSwap() {
+    this->unkD03C = 0;
+}
+
+N64DrawState::N64DrawState() {
+    memset(&this->scheduler, 0, sizeof(OSSched));
+    this->unk10 = &this->inner1;
+    this->unk1C = &this->inner2;
+    this->unkD038 = 0;
+    this->unkD03C = 0;
+}
+
+N64DrawState::~N64DrawState() {
+    this->close();
 }
 
 s32 N64DrawState::startRenderContext() {
@@ -113,30 +122,21 @@ s32 N64DrawState::startRenderContext() {
     return ret;
 }
 
-N64DrawState::~N64DrawState() {
-    this->close();
+void N64DrawState::enableDitherFilter() {
+    this->unkC |= 0x80;
+    this->applyViFeatures();
 }
 
-N64DrawState::N64DrawState() {
-    memset(&this->scheduler, 0, sizeof(OSSched));
-    this->unk10 = &this->inner1;
-    this->unk1C = &this->inner2;
-    this->unkD038 = 0;
-    this->unkD03C = 0;
+void N64DrawState::disableDitherFilter() {
+    this->unkC &= ~0x80;
+    this->applyViFeatures();
 }
 
-void N64DrawState::clearUnblankOnSwap() {
-    this->unkD03C = 0;
-}
-
-s32 N64DrawState::isUnblankOnSwap() {
-    return this->unkD03C;
-}
-
-OSSched* N64DrawState::getScheduler() {
-    return &this->scheduler;
-}
-
-OSMesgQueue* N64DrawState::getSchedulerCmdQueue() {
-    return osScGetCmdQ(&this->scheduler);
+void N64DrawState::applyViFeatures() {
+    u32 flags = 0;
+    flags |= (this->unkC & 0x60) ? OS_VI_GAMMA_ON : OS_VI_GAMMA_OFF;
+    flags |= (this->unkC & 0x40) ? OS_VI_GAMMA_DITHER_ON : OS_VI_GAMMA_DITHER_OFF;
+    flags |= (this->unkC & 0x80) ? OS_VI_DITHER_FILTER_ON : OS_VI_DITHER_FILTER_OFF;
+    flags |= (this->unkC & 0x100) ? OS_VI_DIVOT_ON : OS_VI_DIVOT_OFF;
+    osViSetSpecialFeatures(flags);
 }

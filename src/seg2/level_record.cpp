@@ -1,11 +1,25 @@
 #include "common.h"
 #include "types/game.h"
 
-s32 LevelRecord::countSubscribers() {
+LevelRecord::LevelRecord()
+    : unk0(0), unk4(0), unk8(0), unkC(0), unk10(0), unk14(0), unk18(0), unk1C(0), unk20(0),
+      unk24(0), unkAC(-1), unkB0(0), unkB4(0) {
+    unk13C = 0;
+    unk140 = 0;
+    for (s32 i = 0; i < 5; i++) {
+        entries[i].unk0 = 0;
+        strcpy(entries[i].name, "NONE");
+    }
+}
+
+LevelRecord::~LevelRecord() {
+}
+
+s32 LevelRecord::countMarked() {
     LevelSlotFlags* s = &slots;
     s32 ret = 0;
     if (s->unk0 != 0) {
-        ret = s->countFlag30();
+        ret = s->countFlag31();
     }
     return ret;
 }
@@ -19,27 +33,13 @@ s32 LevelRecord::getSubscriberCount() {
     return ret;
 }
 
-s32 LevelRecord::countMarked() {
+s32 LevelRecord::countSubscribers() {
     LevelSlotFlags* s = &slots;
     s32 ret = 0;
     if (s->unk0 != 0) {
-        ret = s->countFlag31();
+        ret = s->countFlag30();
     }
     return ret;
-}
-
-LevelRecord::~LevelRecord() {
-}
-
-LevelRecord::LevelRecord()
-    : unk0(0), unk4(0), unk8(0), unkC(0), unk10(0), unk14(0), unk18(0), unk1C(0), unk20(0),
-      unk24(0), unkAC(-1), unkB0(0), unkB4(0) {
-    unk13C = 0;
-    unk140 = 0;
-    for (s32 i = 0; i < 5; i++) {
-        entries[i].unk0 = 0;
-        strcpy(entries[i].name, "NONE");
-    }
 }
 
 // The linker filled the rest of the word after the TU's one literal with junk.

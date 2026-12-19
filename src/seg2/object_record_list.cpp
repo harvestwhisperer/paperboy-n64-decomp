@@ -39,30 +39,18 @@ ObjectRecord* ObjectRecordList::add(ObjectDesc* desc) {
     return obj;
 }
 
-// The object's rank among those whose hasCoin is set (0xFF if absent).
-u8 ObjectRecordList::coinRank(ObjectRecord* obj) {
-    u8 rank = 0xFF;
-    for (u32 i = 0; i < count; i++) {
-        if (items[i]->hasCoin()) {
-            rank++;
-        }
-        if (items[i] == obj) {
-            return rank;
-        }
-    }
-    return 0xFF;
+ObjectRecordList::ObjectRecordList() {
+    count = 0;
+    capacity = 0;
+    items = NULL;
+    gObjectRecordList = this;
 }
 
-// Frees an object and its slot; the count drops over free slots at the end.
-void ObjectRecordList::remove(ObjectRecord* obj) {
-    items[obj->index] = NULL;
-    obj->freeArrays();
-    delete obj;
-    u32 n = count;
-    while (n != 0 && items[n - 1] == NULL) {
-        n--;
-        count = n;
-    }
+ObjectRecordList::~ObjectRecordList() {
+    gObjectRecordList = NULL;
+}
+
+void ObjectRecordList::func_800F1F4C() {
 }
 
 void ObjectRecordList::removeAll() {
@@ -77,16 +65,28 @@ void ObjectRecordList::removeAll() {
     }
 }
 
-void ObjectRecordList::func_800F1F4C() {
+// Frees an object and its slot; the count drops over free slots at the end.
+void ObjectRecordList::remove(ObjectRecord* obj) {
+    items[obj->index] = NULL;
+    obj->freeArrays();
+    delete obj;
+    u32 n = count;
+    while (n != 0 && items[n - 1] == NULL) {
+        n--;
+        count = n;
+    }
 }
 
-ObjectRecordList::~ObjectRecordList() {
-    gObjectRecordList = NULL;
-}
-
-ObjectRecordList::ObjectRecordList() {
-    count = 0;
-    capacity = 0;
-    items = NULL;
-    gObjectRecordList = this;
+// The object's rank among those whose hasCoin is set (0xFF if absent).
+u8 ObjectRecordList::coinRank(ObjectRecord* obj) {
+    u8 rank = 0xFF;
+    for (u32 i = 0; i < count; i++) {
+        if (items[i]->hasCoin()) {
+            rank++;
+        }
+        if (items[i] == obj) {
+            return rank;
+        }
+    }
+    return 0xFF;
 }

@@ -1,4 +1,3 @@
-#pragma implementation "cinema_positional_sound.h"
 #include "common.h"
 #include "types/cinema_positional_sound.h"
 #include "types/gol_file_parser.h"

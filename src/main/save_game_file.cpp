@@ -3,19 +3,20 @@
 #include "src/main/gol_stream.h"
 #include "src/main/heap_pool_global.h"
 
-s32 SaveGameFile::close() {
-    if (!(this->openFlags & 0x20)) {
-        if (this->buffer != NULL) {
-            delete[] this->buffer;
-            this->buffer = NULL;
-        }
+SaveGameFile::~SaveGameFile() {
+    if (this->buffer != NULL) {
+        delete[] this->buffer;
+        this->buffer = NULL;
     }
-    s32 r = this->rawClose();
-    this->bufferStart = 0;
-    this->bufferEnd = 0;
-    this->openFlags = 0;
-    this->state = 0;
-    return r;
+    this->close();
+}
+
+s32 SaveGameFile::func_80045934() {
+    return 8;
+}
+
+s32 SaveGameFile::open(const char*, s32, s32) {
+    return 8;
 }
 
 s32 SaveGameFile::openOnPak(PakFileSystem* pakFile, const char* path, s32 openFlags, s32 capacity, s32 length) {
@@ -51,18 +52,17 @@ s32 SaveGameFile::openOnPak(PakFileSystem* pakFile, const char* path, s32 openFl
     return 0;
 }
 
-s32 SaveGameFile::open(const char*, s32, s32) {
-    return 8;
-}
-
-s32 SaveGameFile::func_80045934() {
-    return 8;
-}
-
-SaveGameFile::~SaveGameFile() {
-    if (this->buffer != NULL) {
-        delete[] this->buffer;
-        this->buffer = NULL;
+s32 SaveGameFile::close() {
+    if (!(this->openFlags & 0x20)) {
+        if (this->buffer != NULL) {
+            delete[] this->buffer;
+            this->buffer = NULL;
+        }
     }
-    this->close();
+    s32 r = this->rawClose();
+    this->bufferStart = 0;
+    this->bufferEnd = 0;
+    this->openFlags = 0;
+    this->state = 0;
+    return r;
 }

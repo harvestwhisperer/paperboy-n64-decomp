@@ -1,28 +1,28 @@
 #include "common.h"
 #include "types/audio.h"
 
-s32 NullSoundVoice::getBank() {
-    return 0;
+void NullSoundVoice::start() {
 }
 
-void NullSoundVoice::setPriority() {
-}
-
-void NullSoundVoice::setPitch() {
-}
-
-void NullSoundVoice::setPan() {
-}
-
-void NullSoundVoice::setVolume() {
+void NullSoundVoice::stop() {
 }
 
 s32 NullSoundVoice::isPlaying() {
     return 0;
 }
 
-void NullSoundVoice::stop() {
+void NullSoundVoice::setVolume() {
 }
 
-void NullSoundVoice::start() {
+void NullSoundVoice::setPan() {
+}
+
+void NullSoundVoice::setPitch() {
+}
+
+void NullSoundVoice::setPriority() {
+}
+
+s32 NullSoundVoice::getBank() {
+    return 0;
 }

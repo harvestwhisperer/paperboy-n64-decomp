@@ -3,19 +3,12 @@
 
 IdList* gIdList = NULL;
 
-// The index of id in the list, -1 if it is not there.
-s32 IdList::indexOf(s32 id) {
-    for (u32 i = 0; i < 3; i++) {
-        if (ids[i] == id) {
-            return i;
-        }
-    }
-    return -1;
+IdList::IdList() {
+    gIdList = this;
 }
 
-void IdList::add(s32 id) {
-    ids[idCount] = id;
-    idCount++;
+IdList::~IdList() {
+    gIdList = NULL;
 }
 
 void IdList::reset() {
@@ -32,11 +25,17 @@ void IdList::reset() {
     idCount = 0;
 }
 
-IdList::~IdList() {
-    gIdList = NULL;
+void IdList::add(s32 id) {
+    ids[idCount] = id;
+    idCount++;
 }
 
-IdList::IdList() {
-    gIdList = this;
+// The index of id in the list, -1 if it is not there.
+s32 IdList::indexOf(s32 id) {
+    for (u32 i = 0; i < 3; i++) {
+        if (ids[i] == id) {
+            return i;
+        }
+    }
+    return -1;
 }
-

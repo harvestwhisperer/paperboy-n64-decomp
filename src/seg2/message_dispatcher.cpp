@@ -45,28 +45,26 @@ void MessageDispatcher::send(DispatchMessage msg, s32 flags) {
     }
 }
 
-void MessageDispatcher::subscribeType(DispatchEntity* obj, s32 type, s32 key) {
-    MessageListener* n = new MessageListener;
-    n->obj = obj;
-    n->key = key;
-    n->next = typeListeners[type];
-    typeListeners[type] = n;
+MessageDispatcher::MessageDispatcher() {
+    gMessageDispatcher = this;
 }
 
-void MessageDispatcher::subscribeSlot(DispatchEntity* obj, s32 slot, s32 key) {
-    MessageListener* n = new MessageListener;
-    n->obj = obj;
-    n->key = key;
-    n->next = slots[slot].listeners;
-    slots[slot].listeners = n;
+MessageDispatcher::~MessageDispatcher() {
+    gMessageDispatcher = NULL;
 }
 
-void MessageDispatcher::registerObject(DispatchEntity* obj, s32 type) {
-    s32 i = gMessageDispatcherNextSlot;
-    slots[i].obj = obj;
-    gMessageDispatcherNextSlot = i + 1;
-    slots[i].type = type;
-    obj->unk34 = i;
+void MessageDispatcher::allocate(s32 typeCount, s32 slotCount) {
+    this->typeCount = typeCount;
+    this->slotCount = slotCount;
+    typeListeners = new MessageListener*[this->typeCount];
+    slots = new MessageSender[this->slotCount];
+    s32 i;
+    for (i = 0; i < typeCount; i++) {
+        typeListeners[i] = NULL;
+    }
+    for (i = 0; i < slotCount; i++) {
+        slots[i].listeners = NULL;
+    }
 }
 
 void MessageDispatcher::release() {
@@ -93,25 +91,26 @@ void MessageDispatcher::release() {
     delete[] slots;
 }
 
-void MessageDispatcher::allocate(s32 typeCount, s32 slotCount) {
-    this->typeCount = typeCount;
-    this->slotCount = slotCount;
-    typeListeners = new MessageListener*[this->typeCount];
-    slots = new MessageSender[this->slotCount];
-    s32 i;
-    for (i = 0; i < typeCount; i++) {
-        typeListeners[i] = NULL;
-    }
-    for (i = 0; i < slotCount; i++) {
-        slots[i].listeners = NULL;
-    }
+void MessageDispatcher::registerObject(DispatchEntity* obj, s32 type) {
+    s32 i = gMessageDispatcherNextSlot;
+    slots[i].obj = obj;
+    gMessageDispatcherNextSlot = i + 1;
+    slots[i].type = type;
+    obj->unk34 = i;
 }
 
-MessageDispatcher::~MessageDispatcher() {
-    gMessageDispatcher = NULL;
+void MessageDispatcher::subscribeSlot(DispatchEntity* obj, s32 slot, s32 key) {
+    MessageListener* n = new MessageListener;
+    n->obj = obj;
+    n->key = key;
+    n->next = slots[slot].listeners;
+    slots[slot].listeners = n;
 }
 
-MessageDispatcher::MessageDispatcher() {
-    gMessageDispatcher = this;
+void MessageDispatcher::subscribeType(DispatchEntity* obj, s32 type, s32 key) {
+    MessageListener* n = new MessageListener;
+    n->obj = obj;
+    n->key = key;
+    n->next = typeListeners[type];
+    typeListeners[type] = n;
 }
-

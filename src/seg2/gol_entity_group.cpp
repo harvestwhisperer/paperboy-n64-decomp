@@ -7,23 +7,23 @@
 
 s32 gEntityGroupHeapId = -1;
 
-inline s32 GolEntityGroup::hasChildren() {
+s32 GolEntityGroup::hasChildren() {
     return children != NULL;
 }
 
-inline u32 GolEntityGroup::getCapacity() {
+u32 GolEntityGroup::getCapacity() {
     return capacity;
 }
 
-inline s32 GolEntityGroup::getCount() {
+s32 GolEntityGroup::getCount() {
     return count;
 }
 
-inline GolWorldEntity* GolEntityGroup::getChild(u32 index) {
+GolWorldEntity* GolEntityGroup::getChild(u32 index) {
     return children[index];
 }
 
-inline GolEntityGroup::GolEntityGroup() {
+GolEntityGroup::GolEntityGroup() {
     children = NULL;
     capacity = 0;
     invCount = 0.0f;
@@ -31,11 +31,11 @@ inline GolEntityGroup::GolEntityGroup() {
     halfExtent = -1.0f;
 }
 
-inline GolEntityGroup::~GolEntityGroup() {
+GolEntityGroup::~GolEntityGroup() {
     freeChildren();
 }
 
-inline void GolEntityGroup::allocChildren(u32 n) {
+void GolEntityGroup::allocChildren(u32 n) {
     if (children != NULL) {
         freeChildren();
     }
@@ -51,7 +51,7 @@ inline void GolEntityGroup::allocChildren(u32 n) {
     halfExtent = -1.0f;
 }
 
-inline void GolEntityGroup::freeChildren() {
+void GolEntityGroup::freeChildren() {
     if (children != NULL) {
         delete[] children;
         children = NULL;
@@ -61,7 +61,7 @@ inline void GolEntityGroup::freeChildren() {
     invCount = 0.0f;
 }
 
-inline void GolEntityGroup::addChild(GolWorldEntity* child) {
+void GolEntityGroup::addChild(GolWorldEntity* child) {
     s32 n = count;
     children[n] = child;
     n++;
@@ -69,7 +69,7 @@ inline void GolEntityGroup::addChild(GolWorldEntity* child) {
     invCount = 1.0f / n;
 }
 
-inline void GolEntityGroup::draw(GolRenderDevice* dev) {
+void GolEntityGroup::draw(GolRenderDevice* dev) {
     u32 i;
 
     for (i = 0; i < count; i++) {
@@ -77,29 +77,77 @@ inline void GolEntityGroup::draw(GolRenderDevice* dev) {
     }
 }
 
-inline void GolEntityGroup::localToWorld(Vec3f* a, Vec3f* out) {
+void GolEntityGroup::localToWorld(Vec3f* a, Vec3f* out) {
     children[0]->localToWorld(a, out);
 }
 
-inline void GolEntityGroup::worldToLocal(Vec3f* a, Vec3f* out) {
+void GolEntityGroup::worldToLocal(Vec3f* a, Vec3f* out) {
     children[0]->worldToLocal(a, out);
 }
 
-inline void GolEntityGroup::localToWorldDir(Vec3f* src, Vec3f* dst) {
+void GolEntityGroup::localToWorldDir(Vec3f* src, Vec3f* dst) {
     children[0]->localToWorldDir(src, dst);
 }
 
-inline void GolEntityGroup::worldToLocalDir(Vec3f* src, Vec3f* dst) {
+void GolEntityGroup::worldToLocalDir(Vec3f* src, Vec3f* dst) {
     children[0]->worldToLocalDir(src, dst);
 }
 
-inline void GolEntityGroup::setPosition(Vec3f* v) {
+void GolEntityGroup::setPosition(Vec3f* v) {
     u32 i;
 
     for (i = 0; i < count; i++) {
         children[i]->setPosition(v);
     }
     halfExtent = -1.0f;
+}
+
+void GolEntityGroup::getPosition(Vec3f* out) {
+    children[0]->getPosition(out);
+}
+
+void GolEntityGroup::setOrientation(Vec3f* dir, Vec3f* up) {
+    u32 i;
+
+    for (i = 0; i < count; i++) {
+        children[i]->setOrientation(dir, up);
+    }
+}
+
+void GolEntityGroup::getAxes(Vec3f* scale, Vec3f* translation) {
+    children[0]->getAxes(scale, translation);
+}
+
+void GolEntityGroup::setRotation(Mat3f* mat) {
+    u32 i;
+
+    for (i = 0; i < count; i++) {
+        children[i]->setRotation(mat);
+    }
+}
+
+void GolEntityGroup::getRotation(Mat3f* out) {
+    children[0]->getRotation(out);
+}
+
+void GolEntityGroup::adjustColors(void* arg) {
+    u32 i;
+
+    for (i = 0; i < count; i++) {
+        children[i]->adjustColors(arg);
+    }
+}
+
+void GolEntityGroup::restoreColors() {
+    u32 i;
+
+    for (i = 0; i < count; i++) {
+        children[i]->restoreColors();
+    }
+}
+
+void EntityGroup_SetHeapId(s32 heapId) {
+    gEntityGroupHeapId = heapId;
 }
 
 static inline void vec3_scale(Vec3f* v, f32 t, Vec3f* out) {
@@ -170,52 +218,4 @@ void GolEntityGroup::update(s32 steps) {
         children[i]->setPosition(&pos);
     }
     halfExtent = -1.0f;
-}
-
-void EntityGroup_SetHeapId(s32 heapId) {
-    gEntityGroupHeapId = heapId;
-}
-
-void GolEntityGroup::restoreColors() {
-    u32 i;
-
-    for (i = 0; i < count; i++) {
-        children[i]->restoreColors();
-    }
-}
-
-void GolEntityGroup::adjustColors(void* arg) {
-    u32 i;
-
-    for (i = 0; i < count; i++) {
-        children[i]->adjustColors(arg);
-    }
-}
-
-void GolEntityGroup::getRotation(Mat3f* out) {
-    children[0]->getRotation(out);
-}
-
-void GolEntityGroup::setRotation(Mat3f* mat) {
-    u32 i;
-
-    for (i = 0; i < count; i++) {
-        children[i]->setRotation(mat);
-    }
-}
-
-void GolEntityGroup::getAxes(Vec3f* scale, Vec3f* translation) {
-    children[0]->getAxes(scale, translation);
-}
-
-void GolEntityGroup::setOrientation(Vec3f* dir, Vec3f* up) {
-    u32 i;
-
-    for (i = 0; i < count; i++) {
-        children[i]->setOrientation(dir, up);
-    }
-}
-
-void GolEntityGroup::getPosition(Vec3f* out) {
-    children[0]->getPosition(out);
 }

@@ -1,9 +1,6 @@
 #ifndef AUDIO_DRIVER_H
 #define AUDIO_DRIVER_H
 
-// sound_system_base holds this header's vtables and inline bodies (#pragma implementation).
-#pragma interface
-
 #include "common.h"
 #include "types/vector.h"
 

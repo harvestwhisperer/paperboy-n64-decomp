@@ -860,6 +860,16 @@ void GolBmpFile::readToTiledSurface(TiledSurface* dstSurface, s32 flipFlag, u8* 
     }
 }
 
+GolBmpFile::GolBmpFile() {
+    this->dataOffset = 0;
+    imageSize = 0;
+    this->compression = 0;
+}
+
+const char* GolBmpFile::getExtension() {
+    return gBmpExtension;
+}
+
 void GolBmpFile::open(const char* filename) {
     this->dataOffset = 0;
     this->imageSize = 0;
@@ -881,14 +891,4 @@ void GolBmpFile::open(const char* filename) {
     } else {
         this->GolImgFile::open(filename);
     }
-}
-
-const char* GolBmpFile::getExtension() {
-    return gBmpExtension;
-}
-
-GolBmpFile::GolBmpFile() {
-    this->dataOffset = 0;
-    imageSize = 0;
-    this->compression = 0;
 }

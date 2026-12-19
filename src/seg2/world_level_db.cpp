@@ -10,6 +10,41 @@
 
 WorldLevelDb* gWorldLevelDb = NULL;
 
+WorldLevelDb* WorldLevelDb::getInstance() {
+    return gWorldLevelDb;
+}
+
+void* WorldLevelDb::getWorld() {
+    return unk48;
+}
+
+void WorldLevelDb::setName(const char* name) {
+    Name8_ToBaseName(unk6C, name);
+}
+
+void WorldLevelDb::getName(char* out) {
+    Name8_ToBaseName(out, unk6C);
+}
+
+WorldLevelDb::WorldLevelDb() {
+    unk48 = NULL;
+    gWorldLevelDb = this;
+}
+
+WorldLevelDb::~WorldLevelDb() {
+    gWorldLevelDb = NULL;
+}
+
+void WorldLevelDb::load(const char* path, const char* name) {
+    unk0 = gObjectDescDb;
+    unk48 = gGameObjectManager;
+    Ldb_Read(path, this, 0, 1);
+}
+
+void WorldLevelDb::clear() {
+    LevelDb::clearStrings();
+}
+
 void* WorldLevelDb::createObject(ObjectRecord* arg, s32 a2) {
     u8 a = arg->poseAnim;
     u8 b = arg->poseTime;
@@ -19,39 +54,3 @@ void* WorldLevelDb::createObject(ObjectRecord* arg, s32 a2) {
     }
     return obj;
 }
-
-void WorldLevelDb::clear() {
-    LevelDb::clearStrings();
-}
-
-void WorldLevelDb::load(const char* path, const char* name) {
-    unk0 = gObjectDescDb;
-    unk48 = gGameObjectManager;
-    Ldb_Read(path, this, 0, 1);
-}
-
-WorldLevelDb::~WorldLevelDb() {
-    gWorldLevelDb = NULL;
-}
-
-WorldLevelDb::WorldLevelDb() {
-    unk48 = NULL;
-    gWorldLevelDb = this;
-}
-
-void WorldLevelDb::getName(char* out) {
-    Name8_ToBaseName(out, unk6C);
-}
-
-void WorldLevelDb::setName(const char* name) {
-    Name8_ToBaseName(unk6C, name);
-}
-
-void* WorldLevelDb::getWorld() {
-    return unk48;
-}
-
-WorldLevelDb* WorldLevelDb::getInstance() {
-    return gWorldLevelDb;
-}
-

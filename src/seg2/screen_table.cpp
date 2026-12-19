@@ -64,21 +64,13 @@ static ScreenTable_Entry gScreenTableEntries[] = {
 ScreenTable* gScreenTable = NULL;
 ScreenTable_Entry* gScreenEntries = gScreenTableEntries;
 
-void ScreenTable::release() {
+ScreenTable::ScreenTable() {
+    count = 0;
+    gScreenTable = this;
 }
 
-void ScreenTable::init() {
-}
-
-// Counts the screen table's entries.
-void ScreenTable::countScreens() {
-    ScreenTable_Entry* e = gScreenEntries;
-    s32 n = 0;
-    while (e->id != 0x39) {
-        e++;
-        n++;
-    }
-    count = n;
+ScreenTable::~ScreenTable() {
+    gScreenTable = NULL;
 }
 
 // The name of screen `id`, or NULL.
@@ -93,13 +85,21 @@ const char* ScreenTable::getScreenName(s32 id) {
     return NULL;
 }
 
-ScreenTable::~ScreenTable() {
-    gScreenTable = NULL;
+// Counts the screen table's entries.
+void ScreenTable::countScreens() {
+    ScreenTable_Entry* e = gScreenEntries;
+    s32 n = 0;
+    while (e->id != 0x39) {
+        e++;
+        n++;
+    }
+    count = n;
 }
 
-ScreenTable::ScreenTable() {
-    count = 0;
-    gScreenTable = this;
+void ScreenTable::init() {
+}
+
+void ScreenTable::release() {
 }
 
 // The linker filled the rest of the word after the last literal.

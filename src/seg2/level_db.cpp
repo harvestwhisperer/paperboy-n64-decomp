@@ -1,54 +1,6 @@
 #include "common.h"
 #include "types/level_db.h"
 
-void LevelDb::clearStrings() {
-    delete[] sourceFile;
-    delete[] levelName;
-    delete[] description;
-    delete[] date;
-    delete[] textureFile;
-    unk0 = 0;
-    sourceFile = NULL;
-    levelName = NULL;
-    description = NULL;
-    date = NULL;
-    textureFile = NULL;
-    unk18 = NULL;
-}
-
-void LevelDb::func_800CAC90(const char* s) {
-    unk18 = new char[strlen(s) + 1];
-    strcpy(unk18, s);
-}
-
-void LevelDb::setTextureFile(const char* s) {
-    textureFile = new char[strlen(s) + 1];
-    strcpy(textureFile, s);
-}
-
-void LevelDb::setDate(const char* s) {
-    date = new char[strlen(s) + 1];
-    strcpy(date, s);
-}
-
-void LevelDb::setDescription(const char* s) {
-    description = new char[strlen(s) + 1];
-    strcpy(description, s);
-}
-
-void LevelDb::setLevelName(const char* s) {
-    levelName = new char[strlen(s) + 1];
-    strcpy(levelName, s);
-}
-
-void LevelDb::setSourceFile(const char* s) {
-    sourceFile = new char[strlen(s) + 1];
-    strcpy(sourceFile, s);
-}
-
-LevelDb::~LevelDb() {
-}
-
 LevelDb::LevelDb() {
     unk0 = 0;
     sourceFile = NULL;
@@ -66,4 +18,52 @@ LevelDb::LevelDb() {
     unk28 = 0;
     unk2C = 0;
     unk30 = 0;
+}
+
+LevelDb::~LevelDb() {
+}
+
+void LevelDb::setSourceFile(const char* s) {
+    sourceFile = new char[strlen(s) + 1];
+    strcpy(sourceFile, s);
+}
+
+void LevelDb::setLevelName(const char* s) {
+    levelName = new char[strlen(s) + 1];
+    strcpy(levelName, s);
+}
+
+void LevelDb::setDescription(const char* s) {
+    description = new char[strlen(s) + 1];
+    strcpy(description, s);
+}
+
+void LevelDb::setDate(const char* s) {
+    date = new char[strlen(s) + 1];
+    strcpy(date, s);
+}
+
+void LevelDb::setTextureFile(const char* s) {
+    textureFile = new char[strlen(s) + 1];
+    strcpy(textureFile, s);
+}
+
+void LevelDb::func_800CAC90(const char* s) {
+    unk18 = new char[strlen(s) + 1];
+    strcpy(unk18, s);
+}
+
+void LevelDb::clearStrings() {
+    delete[] sourceFile;
+    delete[] levelName;
+    delete[] description;
+    delete[] date;
+    delete[] textureFile;
+    unk0 = 0;
+    sourceFile = NULL;
+    levelName = NULL;
+    description = NULL;
+    date = NULL;
+    textureFile = NULL;
+    unk18 = NULL;
 }

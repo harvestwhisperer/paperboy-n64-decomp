@@ -1,9 +1,6 @@
 #ifndef EFFECT_MASTER_H
 #define EFFECT_MASTER_H
 
-// effect_master emits the inline members (#pragma implementation).
-#pragma interface
-
 #include "common.h"
 
 class Effect;

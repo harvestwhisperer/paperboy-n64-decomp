@@ -6,7 +6,7 @@
 TU is a source file or its id (`src/seg2/menu_input[.cpp]`). The object is placed at the TU's addresses
 (tus.csv for .text, the config pieces for .rodata/.data, `data` pieces too), its relocations are applied with
 the symbols of the last matching build, and each section is compared with the ROM's bytes. Printed per section:
-the size against the piece's (a compiled section may end early: padding for tools/obj_fit.py) and the first
+the size against the piece's (compiled data may end early: padding for tools/obj_fit.py; code may not) and the first
 words that differ, with the symbol they lie in; for .text also the functions that are not at their place.
 -O2/-O3 try a flag the Makefile does not give; --src compiles another file in the TU's place.
 Exit status: 0 if every section's bytes match.
@@ -73,6 +73,8 @@ def pieces(ver: str) -> dict[str, dict[str, tuple[int, int]]]:
         if m := re.match(r"\s*- \[0x([0-9A-Fa-f]+), ([.\w]+), ([^\]]+)\]", ln):
             kind = m[2].lstrip(".")
             marks.append((int(m[1], 16), "." + kind if kind in ("rodata", "data") else None, m[3]))
+        elif m := re.match(r"\s*start: 0x([0-9A-Fa-f]+)", ln):  # the next segment ends the last piece
+            marks.append((int(m[1], 16), None, ""))
         elif m := re.match(r"\s*- \{ start: 0x([0-9A-Fa-f]+), type: \.?bss, vram: 0x([0-9A-Fa-f]+), name: ([^ }]+)", ln):
             marks.append((int(m[1], 16), None, m[3]))
             out.setdefault(m[3], {})[".bss"] = (int(m[2], 16), 0)
@@ -143,8 +145,9 @@ def check(tu: str, ver: str, opt: str | None, src: Path | None, limit: int) -> t
         rest = min(len(b), want) & 3
         if rest and b[-rest:] != real[len(b) - rest:len(b)]:
             bad.append(len(b) - rest)
-        state = "ok" if not bad and size <= want else "DIFFERS"
-        if size > want or bad:
+        short = sect == ".text" and size != want  # code has no padding: a function is missing
+        state = "ok" if not bad and size <= want and not short else "DIFFERS"
+        if size > want or bad or short:
             good = False
         tail = "" if size == want else f", piece 0x{want:X}" + ("" if size > want else f" (ends 0x{want - size:X} early)")
         out.append(f"  {sect}: {state} 0x{size:X}{tail}" + (f", {len(bad)} words differ" if bad else ""))

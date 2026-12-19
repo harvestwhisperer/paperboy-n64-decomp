@@ -60,38 +60,24 @@ void GolSurfaceFormat::unpackColor(u32 pixel, u8* rgba) {
     rgba[3] = a << (8 - bitWidthOf(this->maskAlpha));
 }
 
-s32 GolSurfaceFormat::ctzPaletteMask() {
-    u32 mask;
-    if (this->paletteMask == 0) {
-        return 32;
-    }
-    mask = this->paletteMask;
-    s32 count = 0;
-    while (!(mask & 1)) {
-        mask >>= 1;
-        count++;
-    }
-    return count;
+s32 GolSurfaceFormat::bitWidthMaskRed() {
+    return bitWidthOf(this->maskRed);
 }
 
-s32 GolSurfaceFormat::ctzUnk10() {
-    return ctzOf(this->unk10);
+s32 GolSurfaceFormat::bitWidthMaskGreen() {
+    return bitWidthOf(this->maskGreen);
 }
 
-s32 GolSurfaceFormat::ctzMaskAlpha() {
-    return ctzOf(this->maskAlpha);
+s32 GolSurfaceFormat::bitWidthMaskBlue() {
+    return bitWidthOf(this->maskBlue);
 }
 
-s32 GolSurfaceFormat::ctzMaskBlue() {
-    return ctzOf(this->maskBlue);
+s32 GolSurfaceFormat::bitWidthMaskAlpha() {
+    return bitWidthOf(this->maskAlpha);
 }
 
-s32 GolSurfaceFormat::ctzMaskGreen() {
-    return ctzOf(this->maskGreen);
-}
-
-s32 GolSurfaceFormat::ctzMaskRed() {
-    return ctzOf(this->maskRed);
+s32 GolSurfaceFormat::bitWidthUnk10() {
+    return bitWidthOf(this->unk10);
 }
 
 s32 GolSurfaceFormat::bitWidthPaletteMask() {
@@ -111,22 +97,36 @@ s32 GolSurfaceFormat::bitWidthPaletteMask() {
     return count;
 }
 
-s32 GolSurfaceFormat::bitWidthUnk10() {
-    return bitWidthOf(this->unk10);
+s32 GolSurfaceFormat::ctzMaskRed() {
+    return ctzOf(this->maskRed);
 }
 
-s32 GolSurfaceFormat::bitWidthMaskAlpha() {
-    return bitWidthOf(this->maskAlpha);
+s32 GolSurfaceFormat::ctzMaskGreen() {
+    return ctzOf(this->maskGreen);
 }
 
-s32 GolSurfaceFormat::bitWidthMaskBlue() {
-    return bitWidthOf(this->maskBlue);
+s32 GolSurfaceFormat::ctzMaskBlue() {
+    return ctzOf(this->maskBlue);
 }
 
-s32 GolSurfaceFormat::bitWidthMaskGreen() {
-    return bitWidthOf(this->maskGreen);
+s32 GolSurfaceFormat::ctzMaskAlpha() {
+    return ctzOf(this->maskAlpha);
 }
 
-s32 GolSurfaceFormat::bitWidthMaskRed() {
-    return bitWidthOf(this->maskRed);
+s32 GolSurfaceFormat::ctzUnk10() {
+    return ctzOf(this->unk10);
+}
+
+s32 GolSurfaceFormat::ctzPaletteMask() {
+    u32 mask;
+    if (this->paletteMask == 0) {
+        return 32;
+    }
+    mask = this->paletteMask;
+    s32 count = 0;
+    while (!(mask & 1)) {
+        mask >>= 1;
+        count++;
+    }
+    return count;
 }

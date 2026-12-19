@@ -1,7 +1,7 @@
 #include "common.h"
 #include "types/flying_motion.h"
 
-FlyingMotion::~FlyingMotion() {
+void FlyingMotion::update(s32 dt) {
 }
 
 FlyingMotion::FlyingMotion() {
@@ -9,5 +9,5 @@ FlyingMotion::FlyingMotion() {
     obj = NULL;
 }
 
-void FlyingMotion::update(s32 dt) {
+FlyingMotion::~FlyingMotion() {
 }

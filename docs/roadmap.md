@@ -543,7 +543,8 @@ Open from phase 6:
   - [ ] The three drafts left: `Collision_PushApart`, `updateMarkerKeys`, `showCodes` (same behaviour; registers and order differ)
 - [x] Pass 18: the data still from asm (`research/decomp/pass18.md`): every game `.data` piece, vtable and literal comes from the C++ but three
   literals of `showCodes`' draft; `cinema_image` cut from `cinema_screen_element`
-  - [ ] `-O3` for the TUs still built `-O2`; targets in `pass17.md`
+  - [x] `-O3` for the rest: 286 of 333 game TUs; 142 matched by reordering their functions alone
+  - [ ] The 20 TUs that need more than that (list in `pass18.md`); 25 more give the same code at both flags
 
 ## 8. Identification
 - [x] Pass 7: naming (9 workers, `research/decomp/pass7.md`; proposals in

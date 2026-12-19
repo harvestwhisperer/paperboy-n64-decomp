@@ -12,18 +12,10 @@
 // The render device (GolApp::unk78, typed s32 in app.h).
 #define GAME_DEVICE() ((GolRenderDevice*)gGameContextPtr->unk48->unk78)
 
-s32 BspWorldObject::draw() {
-    GAME_DEVICE()->drawSortedModel(obj->unk24);
-    return 0;
+BspWorldObject::BspWorldObject() {
 }
 
-s32 BspWorldObject::update(s32 steps) {
-    return 0;
-}
-
-void BspWorldObject::release() {
-    gTrackObjManager->deleteTrackObj(obj, desc, variant, 0);
-    WorldObject::release();
+BspWorldObject::~BspWorldObject() {
 }
 
 s32 BspWorldObject::load(ObjectDesc* desc, u8 variant, s32 binary) {
@@ -32,9 +24,16 @@ s32 BspWorldObject::load(ObjectDesc* desc, u8 variant, s32 binary) {
     return 0;
 }
 
-BspWorldObject::~BspWorldObject() {
+void BspWorldObject::release() {
+    gTrackObjManager->deleteTrackObj(obj, desc, variant, 0);
+    WorldObject::release();
 }
 
-BspWorldObject::BspWorldObject() {
+s32 BspWorldObject::update(s32 steps) {
+    return 0;
 }
 
+s32 BspWorldObject::draw() {
+    GAME_DEVICE()->drawSortedModel(obj->unk24);
+    return 0;
+}

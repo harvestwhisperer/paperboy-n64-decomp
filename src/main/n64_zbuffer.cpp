@@ -6,16 +6,16 @@
 
 s32 gZBufferHeapId = -1;
 
-void N64ZBuffer::free() {
-    if (this->unk18 != NULL) {
-        delete[] this->unk18;
-        this->unk18 = NULL;
-    }
-    this->unk22 = 0;
-    this->unk26 = 0;
-    this->unk28 = 0;
-    this->unk20 = 0;
+N64ZBuffer::N64ZBuffer() {
     this->unk30 = NULL;
+}
+
+N64ZBuffer::~N64ZBuffer() {
+    this->free();
+}
+
+void N64ZBuffer::setHeapId(s32 val) {
+    gZBufferHeapId = val;
 }
 
 void N64ZBuffer::allocate(s32 unused, GolSurface* src) {
@@ -34,14 +34,14 @@ void N64ZBuffer::allocate(s32 unused, GolSurface* src) {
     }
 }
 
-void N64ZBuffer::setHeapId(s32 val) {
-    gZBufferHeapId = val;
-}
-
-N64ZBuffer::~N64ZBuffer() {
-    this->free();
-}
-
-N64ZBuffer::N64ZBuffer() {
+void N64ZBuffer::free() {
+    if (this->unk18 != NULL) {
+        delete[] this->unk18;
+        this->unk18 = NULL;
+    }
+    this->unk22 = 0;
+    this->unk26 = 0;
+    this->unk28 = 0;
+    this->unk20 = 0;
     this->unk30 = NULL;
 }

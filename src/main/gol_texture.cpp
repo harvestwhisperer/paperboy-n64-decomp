@@ -44,33 +44,44 @@ void GolTexture::loadImage(GolRenderDevice* ctx, GolImgFile* arg2) {
     }
 }
 
-GolTexture::GolTexture() {
-    param = 0;
-    flags = 0;
+u16 GolTexture::func_800292A8() {
+    return param;
 }
 
-void GolTexture::func_80029194(u16 val) {
-    param = val;
+u16 GolTexture::func_8002929C() {
+    return flags & 0x1;
 }
 
-u16 GolTexture::getFlags() {
-    return flags;
+u16 GolTexture::func_80029290() {
+    return flags & 0x2;
 }
 
-void GolTexture::setFlags(u16 val) {
-    flags = val;
+u16 GolTexture::isFlipped() {
+    return flags & 0x4;
 }
 
-void GolTexture::func_800291B0(GolResourceName* dst) {
-    *dst = imageName;
+u16 GolTexture::func_80029278() {
+    return flags & 0x100;
 }
 
-void GolTexture::func_800291D8(GolResourceName* src) {
-    imageName = *src;
+u16 GolTexture::func_8002926C() {
+    return flags & 0x200;
 }
 
-void GolTexture::getColorKey(ColorRGBA* dst) {
-    *dst = colorKey;
+u16 GolTexture::isBmp() {
+    return flags & 0x8;
+}
+
+u16 GolTexture::isTga() {
+    return flags & 0x10;
+}
+
+u16 GolTexture::isColorKeyed() {
+    return flags & 0x20;
+}
+
+u16 GolTexture::func_8002923C() {
+    return flags & 0x1000;
 }
 
 void GolTexture::setColorKey(ColorRGBA* src) {
@@ -79,43 +90,31 @@ void GolTexture::setColorKey(ColorRGBA* src) {
     flags |= 0x800;
 }
 
-u16 GolTexture::func_8002923C() {
-    return flags & 0x1000;
+void GolTexture::getColorKey(ColorRGBA* dst) {
+    *dst = colorKey;
 }
 
-u16 GolTexture::isColorKeyed() {
-    return flags & 0x20;
+void GolTexture::func_800291D8(GolResourceName* src) {
+    imageName = *src;
 }
 
-u16 GolTexture::isTga() {
-    return flags & 0x10;
+void GolTexture::func_800291B0(GolResourceName* dst) {
+    *dst = imageName;
 }
 
-u16 GolTexture::isBmp() {
-    return flags & 0x8;
+void GolTexture::setFlags(u16 val) {
+    flags = val;
 }
 
-u16 GolTexture::func_8002926C() {
-    return flags & 0x200;
+u16 GolTexture::getFlags() {
+    return flags;
 }
 
-u16 GolTexture::func_80029278() {
-    return flags & 0x100;
+void GolTexture::func_80029194(u16 val) {
+    param = val;
 }
 
-u16 GolTexture::isFlipped() {
-    return flags & 0x4;
+GolTexture::GolTexture() {
+    param = 0;
+    flags = 0;
 }
-
-u16 GolTexture::func_80029290() {
-    return flags & 0x2;
-}
-
-u16 GolTexture::func_8002929C() {
-    return flags & 0x1;
-}
-
-u16 GolTexture::func_800292A8() {
-    return param;
-}
-

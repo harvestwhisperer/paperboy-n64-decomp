@@ -52,29 +52,20 @@ void CinemaFade::parseFade(GolFileParser* parser, CinemaScene* player, ScreenFad
     }
 }
 
-// Forgets the fade once it has finished.
-void CinemaFade::pollFade() {
-    if (fade != NULL && !(fade->flags & 1)) {
-        fade = NULL;
-    }
+CinemaFade::CinemaFade() {
+    initFade();
 }
 
-void CinemaFade::stop() {
-    if (fade != NULL) {
-        pool->stopFade(fade);
-        fade = NULL;
-    }
-}
-
-void CinemaFade::begin() {
-    if (flags & 1) {
-        fade = pool->startFade(duration, TRUE, material, NULL);
-    } else if (flags & 2) {
-        fade = pool->startFade(duration, FALSE, material, NULL);
-    }
-    if (fade != NULL) {
-        fade->color = color;
-    }
+void CinemaFade::initFade() {
+    pool = NULL;
+    material = NULL;
+    fade = NULL;
+    duration = 0;
+    flags = 0;
+    color.r = 0;
+    color.g = 0;
+    color.b = 0;
+    color.a = 0;
 }
 
 void CinemaFade::resetFade() {
@@ -90,20 +81,29 @@ void CinemaFade::resetFade() {
     reset();
 }
 
-void CinemaFade::initFade() {
-    pool = NULL;
-    material = NULL;
-    fade = NULL;
-    duration = 0;
-    flags = 0;
-    color.r = 0;
-    color.g = 0;
-    color.b = 0;
-    color.a = 0;
+void CinemaFade::begin() {
+    if (flags & 1) {
+        fade = pool->startFade(duration, TRUE, material, NULL);
+    } else if (flags & 2) {
+        fade = pool->startFade(duration, FALSE, material, NULL);
+    }
+    if (fade != NULL) {
+        fade->color = color;
+    }
 }
 
-CinemaFade::CinemaFade() {
-    initFade();
+void CinemaFade::stop() {
+    if (fade != NULL) {
+        pool->stopFade(fade);
+        fade = NULL;
+    }
+}
+
+// Forgets the fade once it has finished.
+void CinemaFade::pollFade() {
+    if (fade != NULL && !(fade->flags & 1)) {
+        fade = NULL;
+    }
 }
 
 // The implicit destructor (_._10CinemaFade) and the vtable are emitted here.

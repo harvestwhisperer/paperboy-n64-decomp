@@ -7,62 +7,12 @@
 
 s32 gFrameBufferHeapId = -1;
 
-void N64FrameBuffer::fillBuffers(u32 color) {
-    u32* start = (u32*)this->unk18;
-    u32* end = start + ((this->unk26 * this->unk28) >> 1);
-    u32 doubleColor = (color << 16) | (color & 0xFFFF);
-    while (start < end) {
-        *start = doubleColor;
-        start++;
-    }
-    start = (u32*)this->unk38;
-    end = start + ((this->unk26 * this->unk28) >> 1);
-    while (start < end) {
-        *start = doubleColor;
-        start++;
-    }
+N64FrameBuffer::N64FrameBuffer() {
+    this->unk38 = NULL;
 }
 
-void N64FrameBuffer::copyFrontToBack(void*, s16, s16, s32) {
-    memcpy(this->unk38, this->unk18, this->unk20 * this->unk28);
-}
-
-void N64FrameBuffer::lock(u8** outAddr, s32* outPitch, s32 mode) {
-    *outPitch = this->unk20;
-    *outAddr = this->unk38;
-    u16 v = this->unk22;
-    this->unk22 = v | 2;
-    if (mode & 1) {
-        this->unk22 = v | 0xA;
-    }
-    if (mode & 2) {
-        this->unk22 = this->unk22 | 0x10;
-    }
-}
-
-void N64FrameBuffer::swapBuffers(s32) {
-    u8* t = this->unk18;
-    this->unk18 = this->unk38;
-    this->unk38 = t;
-}
-
-void N64FrameBuffer_SetHeapId(s32 v) {
-    gFrameBufferHeapId = v;
-}
-
-void N64FrameBuffer::release() {
-    if (this->unk38) {
-        delete[] this->unk38;
-        this->unk38 = NULL;
-    }
-    if (this->unk18) {
-        delete[] this->unk18;
-        this->unk18 = NULL;
-    }
-    this->unk26 = 0;
-    this->unk28 = 0;
-    this->unk20 = 0;
-    this->GolDisplaySurface::release();
+N64FrameBuffer::~N64FrameBuffer() {
+    this->release();
 }
 
 void N64FrameBuffer::allocate(GolDrawState* owner, s32 w, s32 h, u32 bpp) {
@@ -102,10 +52,60 @@ void N64FrameBuffer::allocate(GolDrawState* owner, s32 w, s32 h, u32 bpp) {
     }
 }
 
-N64FrameBuffer::~N64FrameBuffer() {
-    this->release();
+void N64FrameBuffer::release() {
+    if (this->unk38) {
+        delete[] this->unk38;
+        this->unk38 = NULL;
+    }
+    if (this->unk18) {
+        delete[] this->unk18;
+        this->unk18 = NULL;
+    }
+    this->unk26 = 0;
+    this->unk28 = 0;
+    this->unk20 = 0;
+    this->GolDisplaySurface::release();
 }
 
-N64FrameBuffer::N64FrameBuffer() {
-    this->unk38 = NULL;
+void N64FrameBuffer_SetHeapId(s32 v) {
+    gFrameBufferHeapId = v;
+}
+
+void N64FrameBuffer::swapBuffers(s32) {
+    u8* t = this->unk18;
+    this->unk18 = this->unk38;
+    this->unk38 = t;
+}
+
+void N64FrameBuffer::lock(u8** outAddr, s32* outPitch, s32 mode) {
+    *outPitch = this->unk20;
+    *outAddr = this->unk38;
+    u16 v = this->unk22;
+    this->unk22 = v | 2;
+    if (mode & 1) {
+        this->unk22 = v | 0xA;
+    }
+    if (mode & 2) {
+        this->unk22 = this->unk22 | 0x10;
+    }
+}
+
+void N64FrameBuffer::copyFrontToBack(void*, s16, s16, s32) {
+    memcpy(this->unk38, this->unk18, this->unk20 * this->unk28);
+}
+
+void N64FrameBuffer::fillBuffers(u32 color) {
+    u32* start = (u32*)this->unk18;
+    u32* end = start + ((this->unk26 * this->unk28) >> 1);
+    u32 doubleColor = (color << 16) | (color & 0xFFFF);
+    while (start < end) {
+        *start = doubleColor;
+        start++;
+    }
+    start = (u32*)this->unk38;
+    end = start + ((this->unk26 * this->unk28) >> 1);
+    while (start < end) {
+        *start = doubleColor;
+        start++;
+    }
 }

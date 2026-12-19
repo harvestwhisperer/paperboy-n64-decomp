@@ -65,6 +65,41 @@ void N64VertexArray::adjustColors(VertexColorAdjust* adj) {
     unk10 = 1;
 }
 
+s32 N64VertexArray::isAllocated() {
+    return unk0 != 0;
+}
+
+u16 N64VertexArray::getNumVertices() {
+    return unk0;
+}
+
+N64VertexArray_Vertex* N64VertexArray::getVertex(s32 index) {
+    return &unkC[index];
+}
+
+N64VertexArray::N64VertexArray() {
+    unk0 = 0;
+    unk14 = NULL;
+    unk10 = 0;
+}
+
+N64VertexArray::~N64VertexArray() {
+    free();
+}
+
+void N64VertexArray::free(void) {
+    unk0 = 0;
+    if (unk14 != NULL) {
+        delete[] unk14;
+        unk14 = NULL;
+    }
+    unk10 = 0;
+}
+
+void N64VertexArray::setVertexHeapId(s32 arg0) {
+    gN64VertexArrayHeapId = arg0;
+}
+
 void N64VertexArray::restoreColors(void) {
     if (unk10 == 0) {
         return;
@@ -81,39 +116,4 @@ void N64VertexArray::restoreColors(void) {
         src += 4;
     }
     unk10 = 0;
-}
-
-void N64VertexArray::setVertexHeapId(s32 arg0) {
-    gN64VertexArrayHeapId = arg0;
-}
-
-void N64VertexArray::free(void) {
-    unk0 = 0;
-    if (unk14 != NULL) {
-        delete[] unk14;
-        unk14 = NULL;
-    }
-    unk10 = 0;
-}
-
-N64VertexArray::~N64VertexArray() {
-    free();
-}
-
-N64VertexArray::N64VertexArray() {
-    unk0 = 0;
-    unk14 = NULL;
-    unk10 = 0;
-}
-
-N64VertexArray_Vertex* N64VertexArray::getVertex(s32 index) {
-    return &unkC[index];
-}
-
-u16 N64VertexArray::getNumVertices() {
-    return unk0;
-}
-
-s32 N64VertexArray::isAllocated() {
-    return unk0 != 0;
 }

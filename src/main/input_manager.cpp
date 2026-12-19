@@ -32,44 +32,47 @@ void InputManager::suspendDevices() {
     }
 }
 
-ControllerDevice* InputManager::findOrDefault(s32 port) {
-    if (this->unk38 && this->unk38->port == port)
-        return this->unk38;
-    if (this->unk3C && this->unk3C->port == port)
-        return this->unk3C;
-    return this->findByPort(port);
+s32 InputManager::isStarted() {
+    return this->unk28;
 }
 
-ControllerDevice* InputManager::findByPort(s32 port) {
-    s32 i = 0;
-    while (i < this->count) {
-        ControllerDevice* d = this->entries[i];
-        if (d->port == port) {
-            return d;
-        }
-        i++;
-    }
-    return NULL;
+s32 InputManager::func_80042174() {
+    return this->unk2C;
 }
 
-void InputManager::disableAllAnalogHooks() {
-    s32 i = 0;
-    while (1) {
-        if (i >= this->count)
-            break;
-        this->entries[i]->hasAnalogHooks = 0;
-        i++;
-    }
+s32 InputManager::func_80042168() {
+    return this->unk30;
 }
 
-void InputManager::enableAllAnalogHooks() {
-    s32 i = 0;
-    while (1) {
-        if (i >= this->count)
-            break;
-        this->entries[i]->hasAnalogHooks = 1;
-        i++;
-    }
+s32 InputManager::getCount() {
+    return this->count;
+}
+
+s32 InputManager::func_80042148(s32 i) {
+    return this->unk18[i];
+}
+
+ControllerDevice* InputManager::getExtraDeviceA() {
+    return this->unk38;
+}
+
+ControllerDevice* InputManager::getExtraDeviceB() {
+    return this->unk3C;
+}
+
+ControllerDevice* InputManager::getEntry(s32 i) {
+    return this->entries[i];
+}
+
+void InputManager::func_8004210C(s32 i, s32 val) {
+    this->unk18[i] = val;
+}
+
+InputManager::InputManager() {
+    init();
+}
+
+InputManager::~InputManager() {
 }
 
 void InputManager::init() {
@@ -86,45 +89,42 @@ void InputManager::init() {
     this->unk10 = 0;
 }
 
-InputManager::~InputManager() {
+void InputManager::enableAllAnalogHooks() {
+    s32 i = 0;
+    while (1) {
+        if (i >= this->count)
+            break;
+        this->entries[i]->hasAnalogHooks = 1;
+        i++;
+    }
 }
 
-InputManager::InputManager() {
-    init();
+void InputManager::disableAllAnalogHooks() {
+    s32 i = 0;
+    while (1) {
+        if (i >= this->count)
+            break;
+        this->entries[i]->hasAnalogHooks = 0;
+        i++;
+    }
 }
 
-void InputManager::func_8004210C(s32 i, s32 val) {
-    this->unk18[i] = val;
+ControllerDevice* InputManager::findByPort(s32 port) {
+    s32 i = 0;
+    while (i < this->count) {
+        ControllerDevice* d = this->entries[i];
+        if (d->port == port) {
+            return d;
+        }
+        i++;
+    }
+    return NULL;
 }
 
-ControllerDevice* InputManager::getEntry(s32 i) {
-    return this->entries[i];
-}
-
-ControllerDevice* InputManager::getExtraDeviceB() {
-    return this->unk3C;
-}
-
-ControllerDevice* InputManager::getExtraDeviceA() {
-    return this->unk38;
-}
-
-s32 InputManager::func_80042148(s32 i) {
-    return this->unk18[i];
-}
-
-s32 InputManager::getCount() {
-    return this->count;
-}
-
-s32 InputManager::func_80042168() {
-    return this->unk30;
-}
-
-s32 InputManager::func_80042174() {
-    return this->unk2C;
-}
-
-s32 InputManager::isStarted() {
-    return this->unk28;
+ControllerDevice* InputManager::findOrDefault(s32 port) {
+    if (this->unk38 && this->unk38->port == port)
+        return this->unk38;
+    if (this->unk3C && this->unk3C->port == port)
+        return this->unk3C;
+    return this->findByPort(port);
 }

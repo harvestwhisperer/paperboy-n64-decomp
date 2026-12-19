@@ -52,14 +52,8 @@ void Collectable::custom(u8 event) {
     }
 }
 
-Collectable::~Collectable() {
-}
-
-Collectable::Collectable() {
-}
-
-void Collectable::release() {
-    ScriptedObject::release();
+void Collectable::reset() {
+    ScriptedObject::reset();
 }
 
 static inline MessageDispatcher* dispatcher() {
@@ -94,6 +88,12 @@ void Collectable::advance(s32 dt) {
     }
 }
 
-void Collectable::reset() {
-    ScriptedObject::reset();
+void Collectable::release() {
+    ScriptedObject::release();
+}
+
+Collectable::Collectable() {
+}
+
+Collectable::~Collectable() {
 }

@@ -4,17 +4,10 @@
 #include "types/track_obj_manager.h"
 #include "src/seg2/track_obj_manager.h"
 
-s32 HiddenWorldObject::draw() {
-    return 0;
+HiddenWorldObject::HiddenWorldObject() {
 }
 
-s32 HiddenWorldObject::update(s32 steps) {
-    return 0;
-}
-
-void HiddenWorldObject::release() {
-    gTrackObjManager->deleteTrackObj(obj, desc, variant, 0);
-    WorldObject::release();
+HiddenWorldObject::~HiddenWorldObject() {
 }
 
 s32 HiddenWorldObject::load(ObjectDesc* desc, u8 variant, s32 binary) {
@@ -23,9 +16,15 @@ s32 HiddenWorldObject::load(ObjectDesc* desc, u8 variant, s32 binary) {
     return 0;
 }
 
-HiddenWorldObject::~HiddenWorldObject() {
+void HiddenWorldObject::release() {
+    gTrackObjManager->deleteTrackObj(obj, desc, variant, 0);
+    WorldObject::release();
 }
 
-HiddenWorldObject::HiddenWorldObject() {
+s32 HiddenWorldObject::update(s32 steps) {
+    return 0;
 }
 
+s32 HiddenWorldObject::draw() {
+    return 0;
+}

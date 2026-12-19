@@ -116,16 +116,6 @@ s32 CameraInput::processEvents() {
     return -1;
 }
 
-void CameraInput::updateAnalog(s32 a) {
-    unk68->setTurnInput(a, axes[0], axes[1], 0);
-}
-
-void CameraInput::clearState() {
-}
-
-void CameraInput::vfunc5() {
-}
-
 void CameraInput::reset() {
     s32 i;
     for (i = 0; i < 6; i++) {
@@ -135,4 +125,14 @@ void CameraInput::reset() {
         axes[i] = 0;
     }
     clearState();
+}
+
+void CameraInput::vfunc5() {
+}
+
+void CameraInput::clearState() {
+}
+
+void CameraInput::updateAnalog(s32 a) {
+    unk68->setTurnInput(a, axes[0], axes[1], 0);
 }

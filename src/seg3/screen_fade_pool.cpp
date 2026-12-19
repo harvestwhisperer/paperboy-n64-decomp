@@ -39,58 +39,17 @@ void ScreenFadePool::init(s32 count) {
     }
 }
 
-// The linker filled the rest of the word after the TU's one literal with junk.
-#if defined(VERSION_PAL)
-RODATA_JUNK("0x80, 0x00, 0x00");
-#else
-RODATA_JUNK("0x0B, 0x38, 0xE8");
-#endif
-
-void ScreenFadePool_SetHeapId(s32 heap) {
-    gScreenFadePoolHeapId = heap;
+ScreenFadePool::ScreenFadePool() {
+    fades = NULL;
+    count = 0;
 }
 
-void ScreenFadePool::stopAll() {
-    for (u32 i = 0; i < count; i++) {
-        ScreenFade* fade = fadeAt(this, i);
-        if (fade->flags & 1) {
-            fade->stop();
-        }
-    }
+ScreenFadePool::~ScreenFadePool() {
+    release();
 }
 
-void ScreenFadePool::draw(GolRenderDevice* dev) {
-    for (u32 i = 0; i < count; i++) {
-        ScreenFade* fade = fadeAt(this, i);
-        if (fade->flags & 1) {
-            fade->draw(dev);
-        }
-    }
-}
-
-void ScreenFadePool::update(s32 dt) {
-    for (u32 i = 0; i < count; i++) {
-        ScreenFade* fade = fadeAt(this, i);
-        if (fade->flags & 1) {
-            fade->update(dt);
-        }
-    }
-}
-
-s32 ScreenFadePool::isRunning() {
-    for (u32 i = 0; i < count; i++) {
-        ScreenFade* fade = fadeAt(this, i);
-        if (fade->flags & 1) {
-            return TRUE;
-        }
-    }
-    return FALSE;
-}
-
-void ScreenFadePool::stopFade(ScreenFade* fade) {
-    if (fade->flags & 1) {
-        fade->stop();
-    }
+void ScreenFadePool::release() {
+    clear(this);
 }
 
 // Starts a fade in the first free slot; NULL when all are running.
@@ -110,15 +69,56 @@ ScreenFade* ScreenFadePool::startFade(u32 duration, s32 fadeIn, GolMaterial* mat
     return &fades[i];
 }
 
-void ScreenFadePool::release() {
-    clear(this);
+void ScreenFadePool::stopFade(ScreenFade* fade) {
+    if (fade->flags & 1) {
+        fade->stop();
+    }
 }
 
-ScreenFadePool::~ScreenFadePool() {
-    release();
+s32 ScreenFadePool::isRunning() {
+    for (u32 i = 0; i < count; i++) {
+        ScreenFade* fade = fadeAt(this, i);
+        if (fade->flags & 1) {
+            return TRUE;
+        }
+    }
+    return FALSE;
 }
 
-ScreenFadePool::ScreenFadePool() {
-    fades = NULL;
-    count = 0;
+void ScreenFadePool::update(s32 dt) {
+    for (u32 i = 0; i < count; i++) {
+        ScreenFade* fade = fadeAt(this, i);
+        if (fade->flags & 1) {
+            fade->update(dt);
+        }
+    }
+}
+
+void ScreenFadePool::draw(GolRenderDevice* dev) {
+    for (u32 i = 0; i < count; i++) {
+        ScreenFade* fade = fadeAt(this, i);
+        if (fade->flags & 1) {
+            fade->draw(dev);
+        }
+    }
+}
+
+void ScreenFadePool::stopAll() {
+    for (u32 i = 0; i < count; i++) {
+        ScreenFade* fade = fadeAt(this, i);
+        if (fade->flags & 1) {
+            fade->stop();
+        }
+    }
+}
+
+// The linker filled the rest of the word after the TU's one literal with junk.
+#if defined(VERSION_PAL)
+RODATA_JUNK("0x80, 0x00, 0x00");
+#else
+RODATA_JUNK("0x0B, 0x38, 0xE8");
+#endif
+
+void ScreenFadePool_SetHeapId(s32 heap) {
+    gScreenFadePoolHeapId = heap;
 }

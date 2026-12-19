@@ -4,13 +4,12 @@
 
 CollisionManager* gCollisionManager = NULL;
 
-void CollisionManager::update(s32 n) {
-    table.tick(n);
+CollisionManager::CollisionManager() {
+    gCollisionManager = this;
 }
 
-void CollisionManager::shutdown() {
-    unk0.onFrame();
-    table.updateBands();
+CollisionManager::~CollisionManager() {
+    gCollisionManager = NULL;
 }
 
 void CollisionManager::init() {
@@ -18,10 +17,11 @@ void CollisionManager::init() {
     table.reset();
 }
 
-CollisionManager::~CollisionManager() {
-    gCollisionManager = NULL;
+void CollisionManager::shutdown() {
+    unk0.onFrame();
+    table.updateBands();
 }
 
-CollisionManager::CollisionManager() {
-    gCollisionManager = this;
+void CollisionManager::update(s32 n) {
+    table.tick(n);
 }

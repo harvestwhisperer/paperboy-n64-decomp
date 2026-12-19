@@ -3,7 +3,7 @@
 #include "types/render/gol_render_device.h"
 #include "src/main/pak_note_name.h"
 
-void MaterialKey::clear() {
+MaterialKey::MaterialKey() {
     material = NULL;
     value = 0;
 }
@@ -21,7 +21,7 @@ void MaterialKey::setByName(GolRenderDevice* dev, const char* name, s32 value) {
     this->value = value;
 }
 
-MaterialKey::MaterialKey() {
+void MaterialKey::clear() {
     material = NULL;
     value = 0;
 }

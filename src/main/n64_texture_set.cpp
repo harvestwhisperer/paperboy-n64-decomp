@@ -7,28 +7,20 @@
 
 s32 gTextureSetHeapId = -1;
 
-void N64TextureSet::createTexture(s32 idx, GolSurfaceFormat* format, s32 width, s32 height) {
-    this->textures[idx].create(this->device, format, width, height);
+N64TextureSet::N64TextureSet() {
+    this->textures = NULL;
 }
 
-GolTexture* N64TextureSet::getTexture(s32 idx) {
-    return &this->textures[idx];
+N64TextureSet::~N64TextureSet() {
+    this->clear();
 }
 
-void N64TextureSet_SetHeapId(s32 heap) {
-    gTextureSetHeapId = heap;
-}
-
-void N64TextureSet::clear() {
-    if (this->textures != NULL) {
-        delete[] this->textures;
-        this->textures = NULL;
-    }
-    this->GolTextureSet::clear();
-}
-
-void N64TextureSet::restore() {
-    this->loadImages();
+void N64TextureSet::allocTextures() {
+    Heap_PushId(gTextureSetHeapId);
+    this->textures = new N64Texture[this->count];
+    Heap_PopId();
+    if (this->textures == NULL)
+        __assert("", NULL, 0, NULL);
 }
 
 void N64TextureSet::release() {
@@ -43,18 +35,26 @@ void N64TextureSet::release() {
     }
 }
 
-void N64TextureSet::allocTextures() {
-    Heap_PushId(gTextureSetHeapId);
-    this->textures = new N64Texture[this->count];
-    Heap_PopId();
-    if (this->textures == NULL)
-        __assert("", NULL, 0, NULL);
+void N64TextureSet::restore() {
+    this->loadImages();
 }
 
-N64TextureSet::~N64TextureSet() {
-    this->clear();
+void N64TextureSet::clear() {
+    if (this->textures != NULL) {
+        delete[] this->textures;
+        this->textures = NULL;
+    }
+    this->GolTextureSet::clear();
 }
 
-N64TextureSet::N64TextureSet() {
-    this->textures = NULL;
+void N64TextureSet_SetHeapId(s32 heap) {
+    gTextureSetHeapId = heap;
+}
+
+GolTexture* N64TextureSet::getTexture(s32 idx) {
+    return &this->textures[idx];
+}
+
+void N64TextureSet::createTexture(s32 idx, GolSurfaceFormat* format, s32 width, s32 height) {
+    this->textures[idx].create(this->device, format, width, height);
 }

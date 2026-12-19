@@ -1,5 +1,4 @@
 #include "common.h"
-#pragma implementation "long_name_table.h"
 #include "src/main/pak_note_name.h"
 #include "src/seg2/long_name_table.h"
 

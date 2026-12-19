@@ -1,10 +1,6 @@
 #ifndef GAME_OBJECT_H
 #define GAME_OBJECT_H
 
-// game_object emits the vtable and the inline members (#pragma implementation); other TUs inline
-// the accessors and call the rest.
-#pragma interface
-
 #include "common.h"
 #include "types/dispatch_entity.h"
 #include "types/collision_grid_link.h"
@@ -238,8 +234,7 @@ class GameObject : public DispatchEntity {
 };
 SIZE_ASSERT(GameObject, 0xD4);
 
-// The inline members, defined in declaration order: game_object (#pragma implementation) emits
-// them last, in reverse order of definition.
+// The inline members, in declaration order: game_object holds their out-of-line copies, with the vtable.
 inline void GameObject::init() {
 
 }

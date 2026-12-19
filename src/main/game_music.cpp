@@ -6,26 +6,19 @@
 
 GameMusic* gGameMusic = NULL;
 
-void GameMusic::stopSong() {
-    if (this->song != NULL) {
-        this->song->stop();
-        this->musicBank->destroySong(this->song);
-        this->song = NULL;
-    }
+GameMusic* GameMusic::instance() {
+    return gGameMusic;
 }
 
-MusSong* GameMusic::playSong(s32 track) {
-    this->stopSong();
-    GolStream::setCurrentDir("GAMEDATA\\AUDIO\\AUDION64");
-    return this->song = this->musicBank->createSong(track);
+GameMusic::GameMusic() {
+    isOpen = 0;
+    musicBank = 0;
+    song = 0;
+    gGameMusic = this;
 }
 
-void GameMusic::close() {
-    this->isOpen = 0;
-    this->stopSong();
-    this->destroyMusicBank(this->musicBank);
-    this->musicBank = 0;
-    this->shutdown();
+GameMusic::~GameMusic() {
+    gGameMusic = NULL;
 }
 
 void GameMusic::open(s32 channels) {
@@ -37,17 +30,24 @@ void GameMusic::open(s32 channels) {
     GolStream::setCurrentDir("GAMEDATA");
 }
 
-GameMusic::~GameMusic() {
-    gGameMusic = NULL;
+void GameMusic::close() {
+    this->isOpen = 0;
+    this->stopSong();
+    this->destroyMusicBank(this->musicBank);
+    this->musicBank = 0;
+    this->shutdown();
 }
 
-GameMusic::GameMusic() {
-    isOpen = 0;
-    musicBank = 0;
-    song = 0;
-    gGameMusic = this;
+MusSong* GameMusic::playSong(s32 track) {
+    this->stopSong();
+    GolStream::setCurrentDir("GAMEDATA\\AUDIO\\AUDION64");
+    return this->song = this->musicBank->createSong(track);
 }
 
-GameMusic* GameMusic::instance() {
-    return gGameMusic;
+void GameMusic::stopSong() {
+    if (this->song != NULL) {
+        this->song->stop();
+        this->musicBank->destroySong(this->song);
+        this->song = NULL;
+    }
 }

@@ -532,6 +532,21 @@ void GolTgaFile::readToTiledSurface(TiledSurface* dstSurface, s32 flipFlag, u8* 
     }
 }
 
+void GolTgaFile::readToBuffer(u8* dst) {
+}
+
+void GolTgaFile::decodeToSurface(u8* srcBuffer, GolSurface* dstSurface, s32 flipFlag, u8* transColor) {
+}
+
+GolTgaFile::GolTgaFile() {
+    dataSize = 0;
+    dataOffset = 0;
+}
+
+const char* GolTgaFile::getExtension() {
+    return gTgaExtension;
+}
+
 void GolTgaFile::open(const char* filename) {
     u32 nameLen = strlen(filename);
     u32 extLen = strlen(gTgaExtension);
@@ -550,19 +565,4 @@ void GolTgaFile::open(const char* filename) {
     } else {
         this->GolImgFile::open(filename);
     }
-}
-
-const char* GolTgaFile::getExtension() {
-    return gTgaExtension;
-}
-
-GolTgaFile::GolTgaFile() {
-    dataSize = 0;
-    dataOffset = 0;
-}
-
-void GolTgaFile::decodeToSurface(u8* srcBuffer, GolSurface* dstSurface, s32 flipFlag, u8* transColor) {
-}
-
-void GolTgaFile::readToBuffer(u8* dst) {
 }

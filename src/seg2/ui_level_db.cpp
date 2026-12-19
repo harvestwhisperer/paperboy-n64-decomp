@@ -55,13 +55,29 @@ void UiLevelDb::loadHudDb() {
     }
 }
 
-void* UiLevelDb::createObject(ObjectRecord* arg, s32 a2) {
-    return ((UiManager*)unk48)->buildElements(arg, a2);
+UiLevelDb* UiLevelDb::getInstance() {
+    return gUiLevelDb;
 }
 
-void UiLevelDb::clear() {
-    LevelDb::clearStrings();
+void* UiLevelDb::getWorld() {
+    return unk48;
+}
+
+void UiLevelDb::setName(const char* name) {
+    Name8_ToBaseName(unk6C, name);
+}
+
+void UiLevelDb::getName(char* out) {
+    Name8_ToBaseName(out, unk6C);
+}
+
+UiLevelDb::UiLevelDb() {
     unk48 = NULL;
+    gUiLevelDb = this;
+}
+
+UiLevelDb::~UiLevelDb() {
+    gUiLevelDb = NULL;
 }
 
 static inline DirectoryStack* UiLevelDb_cwd() {
@@ -84,28 +100,11 @@ void UiLevelDb::load(const char* dir, const char* path) {
     cwd->pop();
 }
 
-UiLevelDb::~UiLevelDb() {
-    gUiLevelDb = NULL;
-}
-
-UiLevelDb::UiLevelDb() {
+void UiLevelDb::clear() {
+    LevelDb::clearStrings();
     unk48 = NULL;
-    gUiLevelDb = this;
 }
 
-void UiLevelDb::getName(char* out) {
-    Name8_ToBaseName(out, unk6C);
+void* UiLevelDb::createObject(ObjectRecord* arg, s32 a2) {
+    return ((UiManager*)unk48)->buildElements(arg, a2);
 }
-
-void UiLevelDb::setName(const char* name) {
-    Name8_ToBaseName(unk6C, name);
-}
-
-void* UiLevelDb::getWorld() {
-    return unk48;
-}
-
-UiLevelDb* UiLevelDb::getInstance() {
-    return gUiLevelDb;
-}
-

@@ -47,6 +47,30 @@ void GolKeywordParser::prepare() {
     *this->readyFlag = 1;
 }
 
+s32 GolKeywordParser::isReady() {
+    return *this->readyFlag;
+}
+
+char* GolKeywordParser::getLastMatch() {
+    return this->lastMatch;
+}
+
+GolKeywordParser::GolKeywordParser() {
+    alphaIndex = NULL;
+    entries = NULL;
+    count = 0;
+}
+
+/* qsort comparator: orders entries by the upper-cased first letter of their names. */
+static s32 GolKeywordParser_CompareEntries(GolKeywordParser_Entry* a, GolKeywordParser_Entry* b) {
+    u8 ca = toupper(a->name[0]);
+    u8 cb = toupper(b->name[0]);
+    if (ca < cb) {
+        return -1;
+    }
+    return ca != cb;
+}
+
 s32 GolKeywordParser::lookupKeyword(char* name, s32 len) {
     s32 c = (u8)name[0] - 'A';
     u32 start = this->alphaIndex[c];
@@ -69,28 +93,4 @@ s32 GolKeywordParser::lookupKeyword(char* name, s32 len) {
 
     this->parseError(0xD);
     return 1;
-}
-
-/* qsort comparator: orders entries by the upper-cased first letter of their names. */
-static s32 GolKeywordParser_CompareEntries(GolKeywordParser_Entry* a, GolKeywordParser_Entry* b) {
-    u8 ca = toupper(a->name[0]);
-    u8 cb = toupper(b->name[0]);
-    if (ca < cb) {
-        return -1;
-    }
-    return ca != cb;
-}
-
-GolKeywordParser::GolKeywordParser() {
-    alphaIndex = NULL;
-    entries = NULL;
-    count = 0;
-}
-
-char* GolKeywordParser::getLastMatch() {
-    return this->lastMatch;
-}
-
-s32 GolKeywordParser::isReady() {
-    return *this->readyFlag;
 }

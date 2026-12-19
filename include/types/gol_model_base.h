@@ -1,8 +1,6 @@
 #ifndef GOL_MODEL_BASE_H
 #define GOL_MODEL_BASE_H
 
-#pragma interface
-
 #include "types/gdb_model_index_array.h"
 #include "types/gdb_vertex_array.h"
 #include "types/gol_model_material_table.h"

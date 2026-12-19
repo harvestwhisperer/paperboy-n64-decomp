@@ -1,4 +1,3 @@
-#pragma implementation "cinema_sound.h"
 #include "common.h"
 #include "types/cinema_sound.h"
 #include "types/cinema_scene.h"
@@ -19,33 +18,15 @@ void CinemaSound::begin() {
     }
 }
 
-// Stops the element once its voice has finished.
-void CinemaSound::update() {
-    if (voice != NULL && voice->isPlaying() == 0) {
-        stop();
-    }
-}
-
-// Gives the voice back to the bank.
-void CinemaSound::stop() {
-    if (voice != NULL) {
-        bank->destroyVoice(voice);
-        voice = NULL;
-    }
-}
-
-// The rest is emitted after the vtable, in reverse order of definition, with the implicit
-// destructor (_._11CinemaSound) last.
-
-inline s32 CinemaSound::hasBank() {
+s32 CinemaSound::hasBank() {
     return bank != NULL;
 }
 
-inline CinemaSound::CinemaSound() {
+CinemaSound::CinemaSound() {
     initSound();
 }
 
-inline void CinemaSound::initSound() {
+void CinemaSound::initSound() {
     bank = NULL;
     voice = NULL;
     priority = 0;
@@ -57,7 +38,7 @@ inline void CinemaSound::initSound() {
 }
 
 // Parses the element's block; a sound element needs a bank.
-inline void CinemaSound::parseSound(GolFileParser* parser, CinemaScene* player) {
+void CinemaSound::parseSound(GolFileParser* parser, CinemaScene* player) {
     s32 token;
 
     if (bank != NULL) {
@@ -76,7 +57,7 @@ inline void CinemaSound::parseSound(GolFileParser* parser, CinemaScene* player) 
 
 // Parses one of the sound tokens (Effect, Priority, Volume, Pitch, Pan, Loop); FALSE for any
 // other.
-inline s32 CinemaSound::parseSoundToken(GolFileParser* parser, CinemaScene* player, s32 token) {
+s32 CinemaSound::parseSoundToken(GolFileParser* parser, CinemaScene* player, s32 token) {
     u32 index;
 
     switch (token) {
@@ -109,7 +90,7 @@ inline s32 CinemaSound::parseSoundToken(GolFileParser* parser, CinemaScene* play
     return TRUE;
 }
 
-inline void CinemaSound::resetSound() {
+void CinemaSound::resetSound() {
     bank = NULL;
     voice = NULL;
     priority = 0;
@@ -119,4 +100,19 @@ inline void CinemaSound::resetSound() {
     volume = 1.0f;
     pitch = 1.0f;
     reset();
+}
+
+// Gives the voice back to the bank.
+void CinemaSound::stop() {
+    if (voice != NULL) {
+        bank->destroyVoice(voice);
+        voice = NULL;
+    }
+}
+
+// Stops the element once its voice has finished.
+void CinemaSound::update() {
+    if (voice != NULL && voice->isPlaying() == 0) {
+        stop();
+    }
 }

@@ -48,14 +48,21 @@ SfxBank* SfxBankList::get(const char* name) {
     return SfxBankList_load(this, name);
 }
 
-void SfxBankList::load(const char* name) {
-    SfxBankList_load(this, name);
+SfxBankList::SfxBankList() {
+    this->active = 0;
+    this->banks = NULL;
+    this->count = 0;
+    this->capacity = 0;
+    gSfxBankList = this;
 }
 
-void SfxBankList::grow() {
-    SfxBankList_grow(this);
+SfxBankList::~SfxBankList() {
+    gSfxBankList = NULL;
 }
 
+void SfxBankList::activate() {
+    this->active = 1;
+}
 
 void SfxBankList::releaseAll() {
     this->active = 0;
@@ -72,19 +79,10 @@ void SfxBankList::releaseAll() {
     }
 }
 
-void SfxBankList::activate() {
-    this->active = 1;
+void SfxBankList::grow() {
+    SfxBankList_grow(this);
 }
 
-
-SfxBankList::~SfxBankList() {
-    gSfxBankList = NULL;
-}
-
-SfxBankList::SfxBankList() {
-    this->active = 0;
-    this->banks = NULL;
-    this->count = 0;
-    this->capacity = 0;
-    gSfxBankList = this;
+void SfxBankList::load(const char* name) {
+    SfxBankList_load(this, name);
 }

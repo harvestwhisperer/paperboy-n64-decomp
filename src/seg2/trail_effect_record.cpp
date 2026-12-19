@@ -1,10 +1,6 @@
 #include "common.h"
 #include "types/trail_effect_record.h"
 
-
-TrailEffectRecord::~TrailEffectRecord() {
-}
-
 TrailEffectRecord::TrailEffectRecord() {
     u32 i;
 
@@ -23,4 +19,7 @@ TrailEffectRecord::TrailEffectRecord() {
     unk20[0] = '\0';
     unk68 = 1.0f;
     unk70.clear();
+}
+
+TrailEffectRecord::~TrailEffectRecord() {
 }

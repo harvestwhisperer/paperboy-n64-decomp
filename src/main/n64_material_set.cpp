@@ -6,35 +6,13 @@
 
 s32 gMaterialSetHeapId = -1;
 
-void N64MaterialSet::loadMaterial(u32 index) {
-    materials[index].func_8002EB08();
+N64MaterialSet::N64MaterialSet() {
+    materials = NULL;
 }
 
-GolMaterial* N64MaterialSet::getMaterial(u32 index) {
-    return &materials[index];
-}
-
-// Sets the heap the material arrays are allocated from.
-void N64MaterialSet_SetHeapId(s32 heapId) {
-    gMaterialSetHeapId = heapId;
-}
-
-void N64MaterialSet::clear() {
-    if (materials != NULL) {
-        delete[] materials;
-        materials = NULL;
-    }
-    GolMaterialDatabase::clear();
-}
-
-void N64MaterialSet::reloadMaterials() {
-    loadMaterials();
-}
-
-void N64MaterialSet::unloadMaterials() {
-    for (u32 i = 0; i < count; i++) {
-        materials[i].func_8002EB00();
-    }
+// The vtable _vt.14N64MaterialSet is the compiler's _vt.12Unk_80002BC8.
+N64MaterialSet::~N64MaterialSet() {
+    N64MaterialSet::clear();
 }
 
 void N64MaterialSet::allocMaterials() {
@@ -46,11 +24,33 @@ void N64MaterialSet::allocMaterials() {
     Heap_PopId();
 }
 
-// The vtable _vt.14N64MaterialSet is the compiler's _vt.12Unk_80002BC8.
-N64MaterialSet::~N64MaterialSet() {
-    N64MaterialSet::clear();
+void N64MaterialSet::unloadMaterials() {
+    for (u32 i = 0; i < count; i++) {
+        materials[i].func_8002EB00();
+    }
 }
 
-N64MaterialSet::N64MaterialSet() {
-    materials = NULL;
+void N64MaterialSet::reloadMaterials() {
+    loadMaterials();
+}
+
+void N64MaterialSet::clear() {
+    if (materials != NULL) {
+        delete[] materials;
+        materials = NULL;
+    }
+    GolMaterialDatabase::clear();
+}
+
+// Sets the heap the material arrays are allocated from.
+void N64MaterialSet_SetHeapId(s32 heapId) {
+    gMaterialSetHeapId = heapId;
+}
+
+GolMaterial* N64MaterialSet::getMaterial(u32 index) {
+    return &materials[index];
+}
+
+void N64MaterialSet::loadMaterial(u32 index) {
+    materials[index].func_8002EB08();
 }

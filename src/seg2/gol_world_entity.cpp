@@ -2,46 +2,33 @@
 #include "types/gol_world_entity.h"
 #include "src/main/gdb_vertex_array.h"
 
-s32 GolWorldEntity::isTranslucent() {
-    return 0;
-}
-
-void GolWorldEntity::restoreColors() {
-}
-
-void GolWorldEntity::adjustColors(void*) {
-}
-
-void GolWorldEntity::setRotation(Mat3f* mat) {
-}
-
-inline void GolWorldEntity::getVelocity(Vec3f* out) {
+void GolWorldEntity::getVelocity(Vec3f* out) {
     out->x = vel.x;
     out->y = vel.y;
     out->z = vel.z;
 }
 
-inline void GolWorldEntity::setVelocity(Vec3f* v) {
+void GolWorldEntity::setVelocity(Vec3f* v) {
     vel.x = v->x;
     vel.y = v->y;
     vel.z = v->z;
 }
 
-inline f32 GolWorldEntity::getMinX() {
+f32 GolWorldEntity::getMinX() {
     if (halfExtent < 0.0f) {
         computeBounds();
     }
     return minBound;
 }
 
-inline f32 GolWorldEntity::getMaxX() {
+f32 GolWorldEntity::getMaxX() {
     if (halfExtent < 0.0f) {
         computeBounds();
     }
     return maxBound;
 }
 
-inline GolWorldEntity::GolWorldEntity() {
+GolWorldEntity::GolWorldEntity() {
     pos.x = 0;
     pos.y = 0;
     pos.z = 0;
@@ -56,7 +43,7 @@ inline GolWorldEntity::GolWorldEntity() {
     target.z = 0;
 }
 
-inline void GolWorldEntity::update(s32 steps) {
+void GolWorldEntity::update(s32 steps) {
     if (halfExtent < 0.0f) {
         computeBounds();
     }
@@ -73,7 +60,7 @@ inline void GolWorldEntity::update(s32 steps) {
     maxBound = pos.x + halfExtent;
 }
 
-inline void GolWorldEntity::integrate(f32 dt) {
+void GolWorldEntity::integrate(f32 dt) {
     if (halfExtent < 0.0f) {
         computeBounds();
     }
@@ -89,7 +76,7 @@ inline void GolWorldEntity::integrate(f32 dt) {
     maxBound = pos.x + halfExtent;
 }
 
-inline void GolWorldEntity::testFrustum(FrustumData* frustum, GolWorldEntity_FrustumResult* out) {
+void GolWorldEntity::testFrustum(FrustumData* frustum, GolWorldEntity_FrustumResult* out) {
     if (halfExtent < 0.0f) {
         computeBounds();
     }
@@ -97,7 +84,7 @@ inline void GolWorldEntity::testFrustum(FrustumData* frustum, GolWorldEntity_Fru
     out->result = Frustum_TestSphere(frustum, &pos, halfExtent);
 }
 
-inline f32 GolWorldEntity::distanceSq(Vec3f* point) {
+f32 GolWorldEntity::distanceSq(Vec3f* point) {
     if (halfExtent < 0.0f) {
         computeBounds();
     }
@@ -107,7 +94,7 @@ inline f32 GolWorldEntity::distanceSq(Vec3f* point) {
     return dx * dx + dy * dy + dz * dz;
 }
 
-inline s32 GolWorldEntity::overlaps(GolWorldEntity* other) {
+s32 GolWorldEntity::overlaps(GolWorldEntity* other) {
     if (halfExtent < 0.0f) {
         computeBounds();
     }
@@ -128,17 +115,17 @@ inline s32 GolWorldEntity::overlaps(GolWorldEntity* other) {
     return 0;
 }
 
-inline void GolWorldEntity::getPosition(Vec3f* out) {
+void GolWorldEntity::getPosition(Vec3f* out) {
     out->x = pos.x;
     out->y = pos.y;
     out->z = pos.z;
 }
 
-inline void GolWorldEntity::setPosition(Vec3f* v) {
+void GolWorldEntity::setPosition(Vec3f* v) {
     placeAt(v);
 }
 
-inline void GolWorldEntity::getCenter(Vec3f* out) {
+void GolWorldEntity::getCenter(Vec3f* out) {
     if (halfExtent < 0.0f) {
         computeBounds();
     }
@@ -147,7 +134,7 @@ inline void GolWorldEntity::getCenter(Vec3f* out) {
     out->z = pos.z;
 }
 
-inline void GolWorldEntity::computeBounds() {
+void GolWorldEntity::computeBounds() {
     halfExtent = 0;
     f32 zero = halfExtent;
     pos.z = zero;
@@ -155,20 +142,20 @@ inline void GolWorldEntity::computeBounds() {
     pos.x = zero;
 }
 
-inline f32 GolWorldEntity::getRadius() {
+f32 GolWorldEntity::getRadius() {
     if (halfExtent < 0.0f) {
         computeBounds();
     }
     return halfExtent;
 }
 
-inline void GolWorldEntity::getTarget(Vec3f* out) {
+void GolWorldEntity::getTarget(Vec3f* out) {
     out->x = target.x;
     out->y = target.y;
     out->z = target.z;
 }
 
-inline void GolWorldEntity::placeAt(Vec3f* v) {
+void GolWorldEntity::placeAt(Vec3f* v) {
     pos.x = v->x;
     pos.y = v->y;
     pos.z = v->z;
@@ -176,45 +163,45 @@ inline void GolWorldEntity::placeAt(Vec3f* v) {
     maxBound = pos.x + halfExtent;
 }
 
-inline void GolWorldEntity::setRadius(f32 halfExtent) {
+void GolWorldEntity::setRadius(f32 halfExtent) {
     this->halfExtent = halfExtent;
     minBound = pos.x - halfExtent;
     maxBound = pos.x + halfExtent;
 }
 
-inline void GolWorldEntity::setTarget(Vec3f* v) {
+void GolWorldEntity::setTarget(Vec3f* v) {
     target.x = v->x;
     target.y = v->y;
     target.z = v->z;
 }
 
-inline void GolWorldEntity::draw(GolRenderDevice*) {
+void GolWorldEntity::draw(GolRenderDevice*) {
 }
 
-inline void GolWorldEntity::localToWorld(Vec3f* a, Vec3f* out) {
+void GolWorldEntity::localToWorld(Vec3f* a, Vec3f* out) {
     out->x = a->x + pos.x;
     out->y = a->y + pos.y;
     out->z = a->z + pos.z;
 }
 
-inline void GolWorldEntity::worldToLocal(Vec3f* a, Vec3f* out) {
+void GolWorldEntity::worldToLocal(Vec3f* a, Vec3f* out) {
     out->x = a->x - pos.x;
     out->y = a->y - pos.y;
     out->z = a->z - pos.z;
 }
 
-inline void GolWorldEntity::localToWorldDir(Vec3f* src, Vec3f* dst) {
+void GolWorldEntity::localToWorldDir(Vec3f* src, Vec3f* dst) {
     *dst = *src;
 }
 
-inline void GolWorldEntity::worldToLocalDir(Vec3f* src, Vec3f* dst) {
+void GolWorldEntity::worldToLocalDir(Vec3f* src, Vec3f* dst) {
     *dst = *src;
 }
 
-inline void GolWorldEntity::setOrientation(Vec3f* dir, Vec3f* up) {
+void GolWorldEntity::setOrientation(Vec3f* dir, Vec3f* up) {
 }
 
-inline void GolWorldEntity::getAxes(Vec3f* a, Vec3f* b) {
+void GolWorldEntity::getAxes(Vec3f* a, Vec3f* b) {
     a->y = 0;
     a->z = 0;
     a->x = 1.0f;
@@ -223,7 +210,7 @@ inline void GolWorldEntity::getAxes(Vec3f* a, Vec3f* b) {
     b->z = 1.0f;
 }
 
-inline void GolWorldEntity::getRotation(Mat3f* out) {
+void GolWorldEntity::getRotation(Mat3f* out) {
     out->m[0][1] = 0;
     out->m[0][2] = 0;
     out->m[1][0] = 0;
@@ -233,4 +220,17 @@ inline void GolWorldEntity::getRotation(Mat3f* out) {
     out->m[0][0] = 1.0f;
     out->m[1][1] = 1.0f;
     out->m[2][2] = 1.0f;
+}
+
+void GolWorldEntity::setRotation(Mat3f* mat) {
+}
+
+void GolWorldEntity::adjustColors(void*) {
+}
+
+void GolWorldEntity::restoreColors() {
+}
+
+s32 GolWorldEntity::isTranslucent() {
+    return 0;
 }

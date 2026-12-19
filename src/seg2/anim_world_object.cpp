@@ -66,25 +66,31 @@ s32 AnimWorldObject::load(ObjectDesc* desc, u8 variant, s32 binary) {
     return 0;
 }
 
-void AnimWorldObject::showPart(s32 index) {
-    WorldObject::showPart(index);
-    if (datas[index] != NULL) {
-        data = datas[index];
-    }
-    if (obj->animEntity != NULL) {
-        obj->animEntity->flags |= 0x10000;
-        obj->animEntity->setAnim(0);
-    }
+TokenList* AnimWorldObject::getPartData() {
+    return data;
 }
 
-s32 AnimWorldObject::draw() {
-    ((GolRenderDevice*)gGameContextPtr->unk48->unk78)->drawModel(obj->animEntity);
+s32 AnimWorldObject::isAnimated() {
+    return 1;
+}
+
+s32 AnimWorldObject::isPlayer() {
     return 0;
 }
 
-s32 AnimWorldObject::update(s32 steps) {
-    obj->update(steps);
-    return obj->animEntity->isFinished() ? 1 : ((obj->animEntity->flags & 0x2000000) != 0) * 2;
+AnimWorldObject::AnimWorldObject() {
+    s32 i;
+
+    data = NULL;
+    i = 0;
+    do {
+        datas[i] = NULL;
+        odbs[i] = NULL;
+        i++;
+    } while (i < 2);
+}
+
+AnimWorldObject::~AnimWorldObject() {
 }
 
 void AnimWorldObject::release() {
@@ -108,30 +114,23 @@ void AnimWorldObject::release() {
     WorldObject::release();
 }
 
-AnimWorldObject::~AnimWorldObject() {
+s32 AnimWorldObject::update(s32 steps) {
+    obj->update(steps);
+    return obj->animEntity->isFinished() ? 1 : ((obj->animEntity->flags & 0x2000000) != 0) * 2;
 }
 
-AnimWorldObject::AnimWorldObject() {
-    s32 i;
-
-    data = NULL;
-    i = 0;
-    do {
-        datas[i] = NULL;
-        odbs[i] = NULL;
-        i++;
-    } while (i < 2);
-}
-
-s32 AnimWorldObject::isPlayer() {
+s32 AnimWorldObject::draw() {
+    ((GolRenderDevice*)gGameContextPtr->unk48->unk78)->drawModel(obj->animEntity);
     return 0;
 }
 
-s32 AnimWorldObject::isAnimated() {
-    return 1;
+void AnimWorldObject::showPart(s32 index) {
+    WorldObject::showPart(index);
+    if (datas[index] != NULL) {
+        data = datas[index];
+    }
+    if (obj->animEntity != NULL) {
+        obj->animEntity->flags |= 0x10000;
+        obj->animEntity->setAnim(0);
+    }
 }
-
-TokenList* AnimWorldObject::getPartData() {
-    return data;
-}
-

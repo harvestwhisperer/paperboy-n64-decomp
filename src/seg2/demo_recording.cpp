@@ -1,20 +1,17 @@
 #include "common.h"
-#pragma implementation "demo_recording.h"
 #include "src/seg2/demo_recording.h"
 
 DemoRecording* gDemoRecording = NULL;
 
-// The elements' members, inlined below and emitted at the end of the TU in reverse order.
-
-inline DemoEvent::DemoEvent() {
+DemoEvent::DemoEvent() {
     code = -1;
     time = 0;
 }
 
-inline DemoEvent::~DemoEvent() {
+DemoEvent::~DemoEvent() {
 }
 
-inline DemoFrame::DemoFrame() {
+DemoFrame::DemoFrame() {
     count = 0;
     items = NULL;
     cursor = 0;
@@ -24,24 +21,24 @@ inline DemoFrame::DemoFrame() {
     }
 }
 
-inline DemoFrame::~DemoFrame() {
+DemoFrame::~DemoFrame() {
 }
 
-inline void DemoFrame::func_800CB6E4() {
+void DemoFrame::func_800CB6E4() {
 }
 
-inline void DemoFrame::release() {
+void DemoFrame::release() {
     gDemoRecording->freeEvents(items, count);
     cursor = 0;
     items = NULL;
     count = 0;
 }
 
-inline void DemoFrame::rewind() {
+void DemoFrame::rewind() {
     cursor = 0;
 }
 
-inline DemoEvent* DemoFrame::nextEvent() {
+DemoEvent* DemoFrame::nextEvent() {
     if (count - 2 < cursor) {
         return NULL;
     }
@@ -49,7 +46,7 @@ inline DemoEvent* DemoFrame::nextEvent() {
     return &items[cursor];
 }
 
-inline void DemoFrame::addEvent(s32 a, s32 b) {
+void DemoFrame::addEvent(s32 a, s32 b) {
     DemoEvent* item;
     if (items == NULL) {
         item = gDemoRecording->allocEvents(1);
@@ -64,62 +61,52 @@ inline void DemoFrame::addEvent(s32 a, s32 b) {
     cursor = count - 1;
 }
 
-void DemoRecording::release() {
-    for (s32 i = 0; i < count; i++) {
-        entries[i].release();
-    }
-    delete[] entries;
-    delete[] pool;
-    cur = 0;
-    entries = NULL;
-    count = 0;
+DemoRecording::DemoRecording() {
+    seed = 1;
     unk0 = 0;
+    count = 0;
+    entries = NULL;
+    cur = 0;
+    sub = 0;
+    unk14 = 0;
+    done = 0;
+    poolSize = 0;
+    pool = NULL;
+    poolUsed = 0;
+    level = 0;
+    gDemoRecording = this;
 }
 
-void DemoRecording::addEvent(s32 a, s32 b) {
-    entries[cur].addEvent(a, b);
+DemoRecording::~DemoRecording() {
+    gDemoRecording = NULL;
 }
 
-void DemoRecording::setStick(f32* v) {
-    for (s32 i = 0; i < 2; i++) {
-        entries[cur].stick[i] = v[i];
+void DemoRecording::clearFinished() {
+    done = 0;
+}
+
+void DemoRecording::allocate(s32 count, s32 poolSize) {
+    entries = new DemoFrame[count];
+    this->count = count;
+    cur = 0;
+    pool = new DemoEvent[poolSize];
+    this->poolSize = poolSize;
+    poolUsed = 0;
+}
+
+DemoEvent* DemoRecording::allocEvents(s32 n) {
+    poolUsed += n;
+    return &pool[poolUsed - n];
+}
+
+void DemoRecording::freeEvents(DemoEvent* items, s32 count) {
+}
+
+void DemoRecording::rewind() {
+    for (s32 i = 0; i < count; i++) {
+        entries[i].rewind();
     }
-}
-
-void DemoRecording::recordFrame() {
-}
-
-void DemoRecording::setHeader(s32 a, s32 b) {
-    level = a;
-    seed = b;
-}
-
-DemoFrame* DemoRecording::advance() {
-    if (sub >= entries[cur].hold) {
-        if (count - 3 < cur) {
-            done = 1;
-        }
-        sub = 0;
-        cur++;
-        return &entries[cur];
-    }
-    sub++;
-    return &entries[cur];
-}
-
-DemoFrame* DemoRecording::getFrame() {
-    if (cur < count) {
-        return &entries[cur];
-    }
-    return NULL;
-}
-
-void DemoRecording::finish() {
-    done = 1;
-}
-
-s32 DemoRecording::isFinished() {
-    return done;
+    cur = 0;
 }
 
 s32 DemoRecording::framesDiffer(s32 a, s32 b) {
@@ -142,51 +129,60 @@ s32 DemoRecording::framesDiffer(s32 a, s32 b) {
     return 0;
 }
 
-void DemoRecording::rewind() {
-    for (s32 i = 0; i < count; i++) {
-        entries[i].rewind();
+s32 DemoRecording::isFinished() {
+    return done;
+}
+
+void DemoRecording::finish() {
+    done = 1;
+}
+
+DemoFrame* DemoRecording::getFrame() {
+    if (cur < count) {
+        return &entries[cur];
     }
+    return NULL;
+}
+
+DemoFrame* DemoRecording::advance() {
+    if (sub >= entries[cur].hold) {
+        if (count - 3 < cur) {
+            done = 1;
+        }
+        sub = 0;
+        cur++;
+        return &entries[cur];
+    }
+    sub++;
+    return &entries[cur];
+}
+
+void DemoRecording::setHeader(s32 a, s32 b) {
+    level = a;
+    seed = b;
+}
+
+void DemoRecording::recordFrame() {
+}
+
+void DemoRecording::setStick(f32* v) {
+    for (s32 i = 0; i < 2; i++) {
+        entries[cur].stick[i] = v[i];
+    }
+}
+
+void DemoRecording::addEvent(s32 a, s32 b) {
+    entries[cur].addEvent(a, b);
+}
+
+void DemoRecording::release() {
+    for (s32 i = 0; i < count; i++) {
+        entries[i].release();
+    }
+    delete[] entries;
+    delete[] pool;
     cur = 0;
-}
-
-void DemoRecording::freeEvents(DemoEvent* items, s32 count) {
-}
-
-DemoEvent* DemoRecording::allocEvents(s32 n) {
-    poolUsed += n;
-    return &pool[poolUsed - n];
-}
-
-void DemoRecording::allocate(s32 count, s32 poolSize) {
-    entries = new DemoFrame[count];
-    this->count = count;
-    cur = 0;
-    pool = new DemoEvent[poolSize];
-    this->poolSize = poolSize;
-    poolUsed = 0;
-}
-
-void DemoRecording::clearFinished() {
-    done = 0;
-}
-
-DemoRecording::~DemoRecording() {
-    gDemoRecording = NULL;
-}
-
-DemoRecording::DemoRecording() {
-    seed = 1;
-    unk0 = 0;
-    count = 0;
     entries = NULL;
-    cur = 0;
-    sub = 0;
-    unk14 = 0;
-    done = 0;
-    poolSize = 0;
-    pool = NULL;
-    poolUsed = 0;
-    level = 0;
-    gDemoRecording = this;
+    count = 0;
+    unk0 = 0;
 }
-

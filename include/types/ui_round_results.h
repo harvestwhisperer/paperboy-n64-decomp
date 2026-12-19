@@ -1,9 +1,6 @@
 #ifndef UI_ROUND_RESULTS_H
 #define UI_ROUND_RESULTS_H
 
-// The vtable and the inline members are emitted in ui_round_results only (#pragma implementation).
-#pragma interface
-
 #include "common.h"
 #include "types/ui_element.h"
 

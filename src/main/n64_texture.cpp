@@ -6,21 +6,20 @@
 
 s32 gN64TextureHeapId = -1;
 
-void N64Texture::setHeapId(s32 val) {
-    gN64TextureHeapId = val;
+void N64Texture::setTextureFlags(u16 val) {
+    flags = val;
 }
 
-GolPaletteBase* N64Texture::getPalette() {
-    return &palette;
+void N64Texture::func_8003A518(u16 val) {
+    param = val;
 }
 
-void N64Texture::destroy() {
-    palette.free();
-    if (unk18 != NULL) {
-        delete[] unk18;
-        unk18 = NULL;
-    }
-    unk22 = 0;
+s32 N64Texture::getHeapId() {
+    return gN64TextureHeapId;
+}
+
+N64Texture::~N64Texture() {
+    destroy();
 }
 
 void N64Texture::create(GolRenderDevice* ctx, GolSurfaceFormat* pf, s32 w, s32 h) {
@@ -49,18 +48,19 @@ void N64Texture::create(GolRenderDevice* ctx, GolSurfaceFormat* pf, s32 w, s32 h
     }
 }
 
-N64Texture::~N64Texture() {
-    destroy();
+void N64Texture::destroy() {
+    palette.free();
+    if (unk18 != NULL) {
+        delete[] unk18;
+        unk18 = NULL;
+    }
+    unk22 = 0;
 }
 
-s32 N64Texture::getHeapId() {
-    return gN64TextureHeapId;
+GolPaletteBase* N64Texture::getPalette() {
+    return &palette;
 }
 
-void N64Texture::func_8003A518(u16 val) {
-    param = val;
-}
-
-void N64Texture::setTextureFlags(u16 val) {
-    flags = val;
+void N64Texture::setHeapId(s32 val) {
+    gN64TextureHeapId = val;
 }

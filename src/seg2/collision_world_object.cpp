@@ -8,17 +8,10 @@
 #include "src/seg2/track_obj_manager.h"
 #include "src/seg2/ground_table.h"
 
-s32 CollisionWorldObject::draw() {
-    return 0;
+CollisionWorldObject::CollisionWorldObject() {
 }
 
-s32 CollisionWorldObject::update(s32 steps) {
-    return 0;
-}
-
-void CollisionWorldObject::release() {
-    gTrackObjManager->deleteTrackObj(obj, desc, variant, 0);
-    WorldObject::release();
+CollisionWorldObject::~CollisionWorldObject() {
 }
 
 s32 CollisionWorldObject::load(ObjectDesc* desc, u8 variant, s32 binary) {
@@ -36,9 +29,15 @@ s32 CollisionWorldObject::load(ObjectDesc* desc, u8 variant, s32 binary) {
     return 0;
 }
 
-CollisionWorldObject::~CollisionWorldObject() {
+void CollisionWorldObject::release() {
+    gTrackObjManager->deleteTrackObj(obj, desc, variant, 0);
+    WorldObject::release();
 }
 
-CollisionWorldObject::CollisionWorldObject() {
+s32 CollisionWorldObject::update(s32 steps) {
+    return 0;
 }
 
+s32 CollisionWorldObject::draw() {
+    return 0;
+}

@@ -1,6 +1,13 @@
 #include "common.h"
 #include "types/util/particle.h"
 
+Particle::Particle() {
+    age = 0;
+    lifetime = 0;
+    material = 0;
+    next = 0;
+}
+
 void Particle::step(f32 dt, Vec3f* accel) {
     Vec3f dv;
     dv.x = accel->x * dt;
@@ -16,11 +23,4 @@ void Particle::step(f32 dt, Vec3f* accel) {
     vel.x += dv.x;
     vel.y += dv.y;
     vel.z += dv.z;
-}
-
-Particle::Particle() {
-    age = 0;
-    lifetime = 0;
-    material = 0;
-    next = 0;
 }

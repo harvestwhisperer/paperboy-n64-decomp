@@ -12,53 +12,8 @@
 
 WorldObjectFactory* gWorldObjectFactory = NULL;
 
-void WorldObjectFactory::destroy(WorldObject* obj) {
-    delete obj;
-}
-
-WorldObjectFactory::~WorldObjectFactory() {
-    gWorldObjectFactory = NULL;
-}
-
-WorldObjectFactory::WorldObjectFactory() {
-    device = NULL;
-    factory = NULL;
-    gWorldObjectFactory = this;
-}
-
-WorldObject* WorldObjectFactory::createCollision(ObjectDesc* desc, u8 variant) {
-    WorldObject* obj = new CollisionWorldObject;
-    obj->load(desc, variant, binary);
-    return obj;
-}
-
-WorldObject* WorldObjectFactory::createPlayer(ObjectDesc* desc, u8 variant) {
-    WorldObject* obj = new PlayerWorldObject;
-    obj->load(desc, variant, binary);
-    return obj;
-}
-
-WorldObject* WorldObjectFactory::createBsp(ObjectDesc* desc, u8 variant) {
-    WorldObject* obj = new BspWorldObject;
-    obj->load(desc, variant, binary);
-    return obj;
-}
-
-WorldObject* WorldObjectFactory::createAnim(ObjectDesc* desc, u8 variant) {
-    WorldObject* obj = new AnimWorldObject;
-    obj->load(desc, variant, binary);
-    return obj;
-}
-
-WorldObject* WorldObjectFactory::createStatic(ObjectDesc* desc, u8 variant) {
-    WorldObject* obj = new StaticWorldObject;
-    obj->load(desc, variant, binary);
-    return obj;
-}
-
-void WorldObjectFactory::detachDevice() {
-    device = NULL;
-    factory = NULL;
+WorldObjectFactory* WorldObjectFactory::getInstance() {
+    return gWorldObjectFactory;
 }
 
 // Takes the render device and the platform factory from the application, and whether the
@@ -75,7 +30,51 @@ void WorldObjectFactory::attachDevice() {
     }
 }
 
-WorldObjectFactory* WorldObjectFactory::getInstance() {
-    return gWorldObjectFactory;
+void WorldObjectFactory::detachDevice() {
+    device = NULL;
+    factory = NULL;
 }
 
+WorldObject* WorldObjectFactory::createStatic(ObjectDesc* desc, u8 variant) {
+    WorldObject* obj = new StaticWorldObject;
+    obj->load(desc, variant, binary);
+    return obj;
+}
+
+WorldObject* WorldObjectFactory::createAnim(ObjectDesc* desc, u8 variant) {
+    WorldObject* obj = new AnimWorldObject;
+    obj->load(desc, variant, binary);
+    return obj;
+}
+
+WorldObject* WorldObjectFactory::createBsp(ObjectDesc* desc, u8 variant) {
+    WorldObject* obj = new BspWorldObject;
+    obj->load(desc, variant, binary);
+    return obj;
+}
+
+WorldObject* WorldObjectFactory::createPlayer(ObjectDesc* desc, u8 variant) {
+    WorldObject* obj = new PlayerWorldObject;
+    obj->load(desc, variant, binary);
+    return obj;
+}
+
+WorldObject* WorldObjectFactory::createCollision(ObjectDesc* desc, u8 variant) {
+    WorldObject* obj = new CollisionWorldObject;
+    obj->load(desc, variant, binary);
+    return obj;
+}
+
+WorldObjectFactory::WorldObjectFactory() {
+    device = NULL;
+    factory = NULL;
+    gWorldObjectFactory = this;
+}
+
+WorldObjectFactory::~WorldObjectFactory() {
+    gWorldObjectFactory = NULL;
+}
+
+void WorldObjectFactory::destroy(WorldObject* obj) {
+    delete obj;
+}

@@ -16,29 +16,13 @@ static inline void loadFonts(N64FontSet* fonts, GolRenderDevice* device) {
     fonts->load(device, "game.fdb", 1);
 }
 
-void DebugText::home() {
-    y = 20;
-}
-
-// Draws a line of text at x 20 and moves down a line.
-void DebugText::printLine(const char* text) {
-    s32 lineY = y;
-    char buf[64];
-    strcpy(buf, text);
-    device->drawCString(buf, font, 20, lineY, 1.0f, 1.0f, 0, 0);
-    y += 16;
-}
-
-// Draws text at (x, y).
-void DebugText::printAt(const char* text, s32 x, s32 y) {
-    char buf[64];
-    strcpy(buf, text);
-    device->drawCString(buf, font, x, y, 1.0f, 1.0f, 0, 0);
-}
-
-void DebugText::unloadFont() {
-    platform->destroyFontSet(fonts);
+DebugText::DebugText() {
     device = NULL;
+    gDebugText = this;
+}
+
+DebugText::~DebugText() {
+    gDebugText = NULL;
 }
 
 // Loads "game.fdb" through the platform's font table and takes its first font.
@@ -51,11 +35,27 @@ void DebugText::loadFont() {
     home();
 }
 
-DebugText::~DebugText() {
-    gDebugText = NULL;
+void DebugText::unloadFont() {
+    platform->destroyFontSet(fonts);
+    device = NULL;
 }
 
-DebugText::DebugText() {
-    device = NULL;
-    gDebugText = this;
+// Draws text at (x, y).
+void DebugText::printAt(const char* text, s32 x, s32 y) {
+    char buf[64];
+    strcpy(buf, text);
+    device->drawCString(buf, font, x, y, 1.0f, 1.0f, 0, 0);
+}
+
+// Draws a line of text at x 20 and moves down a line.
+void DebugText::printLine(const char* text) {
+    s32 lineY = y;
+    char buf[64];
+    strcpy(buf, text);
+    device->drawCString(buf, font, 20, lineY, 1.0f, 1.0f, 0, 0);
+    y += 16;
+}
+
+void DebugText::home() {
+    y = 20;
 }

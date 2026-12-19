@@ -2,7 +2,6 @@
 #include "types/gol_bin_parser.h"
 #include "types/gol_img_file.h"
 #include "types/render/gol_render_device.h"
-#pragma implementation "gol_texture_set.h"
 #include "types/gol_texture_set.h"
 #include "types/gol_text_parser.h"
 #include "src/main/gol_texture_set.h"
@@ -167,36 +166,15 @@ void GolTextureSet::loadImages() {
     }
 }
 
-void TextureSet_SetLoadImages(s32 value) {
-    gTextureSetLoadImages = value;
-}
-
-void GolTextureSet::restore() {
-}
-
-void GolTextureSet::release() {
-}
-
-void GolTextureSet::clear() {
+GolTextureSet::GolTextureSet() {
+    this->device = NULL;
+    this->next = NULL;
+    this->source = NULL;
     this->count = 0;
-    if (this->device != NULL) {
-        this->device->removeTextureSet(this);
-        this->device = NULL;
-    }
-    if (this->entries != NULL) {
-        this->GolNameTable::clear();
-    }
 }
 
-void GolTextureSet::setup(GolRenderDevice* device, u32 count) {
-    if (this->device) {
-        this->clear();
-    }
-    this->device = device;
-    device->addTextureSet(this);
-    this->count = count;
-    this->GolNameTable::init(count);
-    this->allocTextures();
+GolTextureSet::~GolTextureSet() {
+    this->clear();
 }
 
 void GolTextureSet::loadFromSource(GolRenderDevice* device, GolTextureSource* source, u32 count) {
@@ -213,13 +191,34 @@ void GolTextureSet::loadFromSource(GolRenderDevice* device, GolTextureSource* so
     }
 }
 
-GolTextureSet::~GolTextureSet() {
-    this->clear();
+void GolTextureSet::setup(GolRenderDevice* device, u32 count) {
+    if (this->device) {
+        this->clear();
+    }
+    this->device = device;
+    device->addTextureSet(this);
+    this->count = count;
+    this->GolNameTable::init(count);
+    this->allocTextures();
 }
 
-GolTextureSet::GolTextureSet() {
-    this->device = NULL;
-    this->next = NULL;
-    this->source = NULL;
+void GolTextureSet::clear() {
     this->count = 0;
+    if (this->device != NULL) {
+        this->device->removeTextureSet(this);
+        this->device = NULL;
+    }
+    if (this->entries != NULL) {
+        this->GolNameTable::clear();
+    }
+}
+
+void GolTextureSet::release() {
+}
+
+void GolTextureSet::restore() {
+}
+
+void TextureSet_SetLoadImages(s32 value) {
+    gTextureSetLoadImages = value;
 }

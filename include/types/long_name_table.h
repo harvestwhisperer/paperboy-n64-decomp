@@ -1,9 +1,6 @@
 #ifndef LONG_NAME_TABLE_H
 #define LONG_NAME_TABLE_H
 
-// The inline members are emitted (global) in long_name_table only.
-#pragma interface
-
 #include "common.h"
 
 // One slot of LongNameTable: a name of up to 12 characters (not terminated when full) and its

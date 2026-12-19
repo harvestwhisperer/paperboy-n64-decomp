@@ -1,8 +1,6 @@
 #ifndef GOL_FONT_TABLE_H
 #define GOL_FONT_TABLE_H
 
-#pragma interface
-
 #include "common.h"
 #include "types/gol_name_table.h"
 #include "types/gol_font_base.h"

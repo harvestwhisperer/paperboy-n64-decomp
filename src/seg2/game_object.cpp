@@ -1,4 +1,3 @@
-#pragma implementation "game_object.h"
 #include "common.h"
 #include "types/game_object.h"
 #include "types/scripted_object.h"

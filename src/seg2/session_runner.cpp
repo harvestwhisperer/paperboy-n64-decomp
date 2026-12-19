@@ -6,17 +6,14 @@
 
 SessionRunner* gSessionRunner = NULL;
 
-// Ends the state: the session's vfunc17 (destroy its subsystems), then deletes it.
-void SessionRunner::end() {
-    GolStream::setCurrentDir(NULL);
-    session->destroy();
-    session->deactivate();
-    delete session;
+SessionRunner::SessionRunner() {
     sub = NULL;
+    child = NULL;
+    gSessionRunner = this;
 }
 
-void SessionRunner::run() {
-    session->run();
+SessionRunner::~SessionRunner() {
+    gSessionRunner = NULL;
 }
 
 // Starts the state: makes the session and lets it create its subsystems.
@@ -28,14 +25,17 @@ void SessionRunner::begin(GameSubContext* s) {
     session->create("paperboy.udb", 1);
 }
 
-SessionRunner::~SessionRunner() {
-    gSessionRunner = NULL;
+void SessionRunner::run() {
+    session->run();
 }
 
-SessionRunner::SessionRunner() {
+// Ends the state: the session's vfunc17 (destroy its subsystems), then deletes it.
+void SessionRunner::end() {
+    GolStream::setCurrentDir(NULL);
+    session->destroy();
+    session->deactivate();
+    delete session;
     sub = NULL;
-    child = NULL;
-    gSessionRunner = this;
 }
 
 RODATA_JUNK("0x00, 0x00, 0x00");

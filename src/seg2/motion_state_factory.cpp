@@ -97,16 +97,7 @@ MotionState* MotionStateFactory::create(s32 kind, ScriptedObject* obj) {
     return b;
 }
 
-void MotionStateFactory::shutdown() {
-    gMotionStateFactory = NULL;
-}
-
-MotionStateFactory::~MotionStateFactory() {
-    gMotionStateFactory = NULL;
-}
-
-MotionStateFactory::MotionStateFactory() {
-    gMotionStateFactory = this;
+void MotionStateFactory::init() {
 }
 
 // Deletes a behaviour.
@@ -115,5 +106,14 @@ void MotionStateFactory::destroy(MotionState* behaviour) {
     delete behaviour;
 }
 
-void MotionStateFactory::init() {
+MotionStateFactory::MotionStateFactory() {
+    gMotionStateFactory = this;
+}
+
+MotionStateFactory::~MotionStateFactory() {
+    gMotionStateFactory = NULL;
+}
+
+void MotionStateFactory::shutdown() {
+    gMotionStateFactory = NULL;
 }

@@ -7,26 +7,18 @@
 #include "src/main/name_utils.h"
 #include "src/seg2/world_object_factory.h"
 
-void CollideObject::turnTo(Vec3f* dir, Vec3f* up) {
-    GameObject::turnTo(dir, up);
-    carried->obj->world->setOrientation(dir, up);
+WorldObject* CollideObject::getCollider() {
+    return carried;
 }
 
-void CollideObject::moveTo(Vec3f* pos, s32 arg) {
-    GameObject::moveTo(pos, arg);
-    if (carried != NULL) {
-        carried->obj->world->setPosition(pos);
-    }
+void CollideObject::reset() {
+    ScriptedObject::reset();
+    flags |= 0x100;
 }
 
-void CollideObject::setCollider(WorldObject* obj) {
-    carried = obj;
-}
-
-CollideObject::~CollideObject() {
-}
-
-CollideObject::CollideObject() {
+void CollideObject::advance(s32 dt) {
+    ScriptedObject::advance(dt);
+    obj->update(dt);
 }
 
 // Hands the carried object back to the factory; while its description has a count, it is released under
@@ -49,16 +41,24 @@ void CollideObject::release() {
     ScriptedObject::release();
 }
 
-void CollideObject::advance(s32 dt) {
-    ScriptedObject::advance(dt);
-    obj->update(dt);
+CollideObject::CollideObject() {
 }
 
-void CollideObject::reset() {
-    ScriptedObject::reset();
-    flags |= 0x100;
+CollideObject::~CollideObject() {
 }
 
-WorldObject* CollideObject::getCollider() {
-    return carried;
+void CollideObject::setCollider(WorldObject* obj) {
+    carried = obj;
+}
+
+void CollideObject::moveTo(Vec3f* pos, s32 arg) {
+    GameObject::moveTo(pos, arg);
+    if (carried != NULL) {
+        carried->obj->world->setPosition(pos);
+    }
+}
+
+void CollideObject::turnTo(Vec3f* dir, Vec3f* up) {
+    GameObject::turnTo(dir, up);
+    carried->obj->world->setOrientation(dir, up);
 }

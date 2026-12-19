@@ -81,44 +81,44 @@ s32 GolStringTable::load(const char* filename) {
     return 1;
 }
 
-u16 GolStringTable::find(u16* key) {
-    for (s32 i = 0; i < count; i++) {
-        if (WStr_Equals(key, data + indices[i])) {
-            return i;
-        }
-    }
-    return 0xFFFF;
+u8 GolStringTable::isLoaded() {
+    return loaded;
 }
 
-u16* GolStringTable::getEntry(u16 index) {
-    if (data == NULL) {
-        return NULL;
-    }
-    if (count < index) {
-        return NULL;
-    }
-    return data + indices[index];
+u16 GolStringTable::findIndirect(u16** key) {
+    return find(*key);
 }
 
-s32 GolStringTable::copyTo(GolString* dst, u16 index) {
-    if (data == NULL) {
-        return 0;
-    }
-    if (count < index) {
-        return 0;
-    }
-    return dst->attachBuffer(data + indices[index], 0);
+u16 GolStringTable::getCount() {
+    return count;
 }
 
-void GolStringTable::freeBuffers() {
-    if (indices) {
-        delete[] indices;
-    }
-    if (data) {
-        delete[] data;
-    }
+void GolStringTable::setHeapId(s32 value) {
+    gGolStringTableHeapId = value;
+}
+
+GolStringTable::GolStringTable() {
+    loaded = 0;
     indices = NULL;
     data = NULL;
+    count = 0;
+}
+
+GolStringTable::~GolStringTable() {
+    if (loaded) {
+        cleanup();
+    }
+}
+
+s32 GolStringTable::init() {
+    if (loaded) {
+        cleanup();
+    }
+    if (gGolStringTableHeapId == -1) {
+        return 0;
+    }
+    loaded = 1;
+    return 1;
 }
 
 s32 GolStringTable::cleanup() {
@@ -135,42 +135,42 @@ s32 GolStringTable::cleanup() {
     return 1;
 }
 
-s32 GolStringTable::init() {
-    if (loaded) {
-        cleanup();
+void GolStringTable::freeBuffers() {
+    if (indices) {
+        delete[] indices;
     }
-    if (gGolStringTableHeapId == -1) {
-        return 0;
+    if (data) {
+        delete[] data;
     }
-    loaded = 1;
-    return 1;
-}
-
-GolStringTable::~GolStringTable() {
-    if (loaded) {
-        cleanup();
-    }
-}
-
-GolStringTable::GolStringTable() {
-    loaded = 0;
     indices = NULL;
     data = NULL;
-    count = 0;
 }
 
-void GolStringTable::setHeapId(s32 value) {
-    gGolStringTableHeapId = value;
+s32 GolStringTable::copyTo(GolString* dst, u16 index) {
+    if (data == NULL) {
+        return 0;
+    }
+    if (count < index) {
+        return 0;
+    }
+    return dst->attachBuffer(data + indices[index], 0);
 }
 
-u16 GolStringTable::getCount() {
-    return count;
+u16* GolStringTable::getEntry(u16 index) {
+    if (data == NULL) {
+        return NULL;
+    }
+    if (count < index) {
+        return NULL;
+    }
+    return data + indices[index];
 }
 
-u16 GolStringTable::findIndirect(u16** key) {
-    return find(*key);
-}
-
-u8 GolStringTable::isLoaded() {
-    return loaded;
+u16 GolStringTable::find(u16* key) {
+    for (s32 i = 0; i < count; i++) {
+        if (WStr_Equals(key, data + indices[i])) {
+            return i;
+        }
+    }
+    return 0xFFFF;
 }

@@ -1,8 +1,6 @@
 #ifndef EFFECT_RESOURCES_H
 #define EFFECT_RESOURCES_H
 
-#pragma interface
-
 #include "common.h"
 #include "types/effect_resource_list.h"
 

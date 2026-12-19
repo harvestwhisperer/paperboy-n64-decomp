@@ -29,3 +29,18 @@ belong to the draft of `showCodes`. 333 game TUs (one cut), 13 more built `-O3`.
 - `track_obj_manager`'s `.data` as one object (its values stand at three 16-aligned addresses).
 - `long_name_table` stays `-O2`: at `-O3` `addName` is one to three RTL instructions over the limit.
 
+## Second step: `-O3` for the rest
+142 of the 189 TUs still built `-O2` match at `-O3` in both versions with nothing but their functions reordered (and the `inline` of
+member definitions dropped): the large functions first, in ROM order, then the small ones in reverse ROM order. `O3_SRCS` goes from 144 to 286 TUs
+of 333. 15 headers lose `#pragma interface` (and their TUs `#pragma implementation`).
+
+The 47 TUs built `-O2`:
+- 25 give the same code at both flags, so the flag can't be told.
+- 2 are the SDK's kind of code: `nnsched`, `boot` (not tried).
+- 20 don't match by reordering alone: main `cmb_model_part_track_data`, `gol_oriented_entity`, `gol_render_device`, `gdb_vertex_array`, `n64_font_set`,
+  `n64_billboard`, `gol_stream`, `sfx_set`, `sfx_handle`; seg2 `directory_stack`, `object_name_table`, `long_name_table`, `pak_save_menu`, `object_table`,
+  `gol_bounding_volume`, `gol_image_database`, `gol_skeleton_base`; seg3 `cinema_scene`, `cinema_positional_sound`, `ui_round_results`. Expect a function at the
+  size limit (`long_name_table`, `pak_save_menu`, `n64_billboard`: see their notes), or repeated inline helpers that served `-O2`.
+
+Still with `#pragma interface`/`implementation`, which their TUs need: `object_name_table`, `collision_grid`, `collision_grid_link`, `cmb_model_part_track_data`.
+The TU notes written before this step may still describe the `-O2` order ("inline tail", "in ROM order").

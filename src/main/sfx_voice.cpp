@@ -88,56 +88,62 @@ void SfxVoice::update() {
     }
 }
 
-// Fades the voice out (x0.9 per frame) unless its owner keeps its sounds or is still around.
-void SfxVoice::fadeOut() {
-    if (::isPlaying(this)) {
-        s32 fade = FALSE;
-        if (!((this->owner->flags >> 9) & 1)) {
-            fade = this->owner->isBoss() == 0;
-        }
-        if (fade) {
-            this->fade *= 0.9f;
-            ::setVolume(this, this->sound->volume * this->fade / 150.0f);
-        }
-    }
-}
-
-// Resumes a paused looping voice.
-void SfxVoice::resume() {
-    if (this->paused != 0) {
-        this->paused = FALSE;
-        if (this->loop != 0) {
-            ::play(this);
-        }
-    }
-}
-
-// Pauses the voice.
-void SfxVoice::pause() {
-    if (this->paused == 0) {
-        this->paused = TRUE;
-        if (this->source != NULL) {
-            this->source->stop();
-        }
-        this->restartDelay = 0;
-        this->stopped = TRUE;
-    }
-}
-
-s32 SfxVoice::isLooping() {
-    return this->loop;
-}
-
-// Frees the voice: its source goes back to the bank.
-void SfxVoice::release() {
+SfxVoice::SfxVoice() {
     this->active = FALSE;
-    if (this->source != NULL) {
-        this->bank->destroySource(this->source);
-        this->source = NULL;
-        this->pos = NULL;
-        this->bank = NULL;
-    }
+    this->restartDelay = 0;
     this->stopped = TRUE;
+    this->paused = FALSE;
+    this->pos = NULL;
+    this->source = NULL;
+    this->serial = 0;
+    this->fade = 1.0f;
+}
+
+SfxVoice::~SfxVoice() {
+}
+
+void SfxVoice::play() {
+    ::play(this);
+}
+
+// Stops the source.
+void SfxVoice::stop() {
+    if (this->source != NULL) {
+        this->source->stop();
+    }
+    this->restartDelay = 0;
+    this->stopped = TRUE;
+}
+
+s32 SfxVoice::isPlaying() {
+    MusSoundSource* source = this->source;
+    if (source == NULL) {
+        return FALSE;
+    }
+    if (this->restartDelay != 0) {
+        return TRUE;
+    }
+    return source->isPlaying() != 0;
+}
+
+// Sets the volume: the sound's own (percent) times the fade times `volume` (percent).
+void SfxVoice::setVolume(f32 volume) {
+    ::setVolume(this, this->sound->volume * this->fade * volume / 150.0f);
+}
+
+void SfxVoice::setSourceVolume(f32 volume) {
+    if (this->source != NULL) {
+        this->source->setVolume(volume);
+    }
+}
+
+void func_8004BF54(void) {
+}
+
+void SfxVoice::setPitch(f32 pitch) {
+    if (this->source != NULL) {
+        this->source->pitch = pitch;
+    }
 }
 
 // The sound set loaded in a slot.
@@ -168,60 +174,54 @@ void SfxVoice::assign(GameObject* owner, Vec3f* pos, s32 effect, SfxSound* sound
     this->loop = set->loops[index];
 }
 
-void SfxVoice::setPitch(f32 pitch) {
-    if (this->source != NULL) {
-        this->source->pitch = pitch;
-    }
-}
-
-void func_8004BF54(void) {
-}
-
-void SfxVoice::setSourceVolume(f32 volume) {
-    if (this->source != NULL) {
-        this->source->setVolume(volume);
-    }
-}
-
-// Sets the volume: the sound's own (percent) times the fade times `volume` (percent).
-void SfxVoice::setVolume(f32 volume) {
-    ::setVolume(this, this->sound->volume * this->fade * volume / 150.0f);
-}
-
-s32 SfxVoice::isPlaying() {
-    MusSoundSource* source = this->source;
-    if (source == NULL) {
-        return FALSE;
-    }
-    if (this->restartDelay != 0) {
-        return TRUE;
-    }
-    return source->isPlaying() != 0;
-}
-
-// Stops the source.
-void SfxVoice::stop() {
-    if (this->source != NULL) {
-        this->source->stop();
-    }
-    this->restartDelay = 0;
-    this->stopped = TRUE;
-}
-
-void SfxVoice::play() {
-    ::play(this);
-}
-
-SfxVoice::~SfxVoice() {
-}
-
-SfxVoice::SfxVoice() {
+// Frees the voice: its source goes back to the bank.
+void SfxVoice::release() {
     this->active = FALSE;
-    this->restartDelay = 0;
+    if (this->source != NULL) {
+        this->bank->destroySource(this->source);
+        this->source = NULL;
+        this->pos = NULL;
+        this->bank = NULL;
+    }
     this->stopped = TRUE;
-    this->paused = FALSE;
-    this->pos = NULL;
-    this->source = NULL;
-    this->serial = 0;
-    this->fade = 1.0f;
+}
+
+s32 SfxVoice::isLooping() {
+    return this->loop;
+}
+
+// Pauses the voice.
+void SfxVoice::pause() {
+    if (this->paused == 0) {
+        this->paused = TRUE;
+        if (this->source != NULL) {
+            this->source->stop();
+        }
+        this->restartDelay = 0;
+        this->stopped = TRUE;
+    }
+}
+
+// Resumes a paused looping voice.
+void SfxVoice::resume() {
+    if (this->paused != 0) {
+        this->paused = FALSE;
+        if (this->loop != 0) {
+            ::play(this);
+        }
+    }
+}
+
+// Fades the voice out (x0.9 per frame) unless its owner keeps its sounds or is still around.
+void SfxVoice::fadeOut() {
+    if (::isPlaying(this)) {
+        s32 fade = FALSE;
+        if (!((this->owner->flags >> 9) & 1)) {
+            fade = this->owner->isBoss() == 0;
+        }
+        if (fade) {
+            this->fade *= 0.9f;
+            ::setVolume(this, this->sound->volume * this->fade / 150.0f);
+        }
+    }
 }

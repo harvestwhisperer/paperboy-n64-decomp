@@ -36,31 +36,9 @@ void N64ColorNormalVertexArray::read(GolFileParser* parser) {
     parser->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-void N64ColorNormalVertexArray::freeNormals(void) {
-    if (unk18 != NULL) {
-        delete[] unk18;
-        unk18 = NULL;
-    }
-    unk2 = 1;
-}
-
-void N64ColorNormalVertexArray::setNormal(s32 index, Vec3f* src) {
-    unk18[index] = *src;
-}
-
-void N64ColorNormalVertexArray::getNormal(s32 index, Vec3f* out) {
-    *out = unk18[index];
-}
-
-void N64ColorNormalVertexArray::free(void) {
-    if (unkC != NULL) {
-        delete[] unkC;
-        unkC = NULL;
-    }
-    if (unk18 != NULL) {
-        delete[] unk18;
-        unk18 = NULL;
-    }
+N64ColorNormalVertexArray::N64ColorNormalVertexArray() {
+    unkC = NULL;
+    unk18 = NULL;
     unk2 = 1;
 }
 
@@ -81,8 +59,30 @@ void N64ColorNormalVertexArray::allocate(s32 newCount) {
     memset(unk18, 0, 4);
 }
 
-N64ColorNormalVertexArray::N64ColorNormalVertexArray() {
-    unkC = NULL;
-    unk18 = NULL;
+void N64ColorNormalVertexArray::free(void) {
+    if (unkC != NULL) {
+        delete[] unkC;
+        unkC = NULL;
+    }
+    if (unk18 != NULL) {
+        delete[] unk18;
+        unk18 = NULL;
+    }
+    unk2 = 1;
+}
+
+void N64ColorNormalVertexArray::getNormal(s32 index, Vec3f* out) {
+    *out = unk18[index];
+}
+
+void N64ColorNormalVertexArray::setNormal(s32 index, Vec3f* src) {
+    unk18[index] = *src;
+}
+
+void N64ColorNormalVertexArray::freeNormals(void) {
+    if (unk18 != NULL) {
+        delete[] unk18;
+        unk18 = NULL;
+    }
     unk2 = 1;
 }

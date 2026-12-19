@@ -1,7 +1,12 @@
 #include "common.h"
 #include "types/behavior_state.h"
 
-BehaviorState::~BehaviorState() {
+void BehaviorState::set(s32 a, s32 b) {
+    unk0 = a;
+    unk8 = b;
+}
+
+void BehaviorState::release() {
 }
 
 BehaviorState::BehaviorState() {
@@ -9,10 +14,5 @@ BehaviorState::BehaviorState() {
     unk8 = 0x27;
 }
 
-void BehaviorState::release() {
-}
-
-void BehaviorState::set(s32 a, s32 b) {
-    unk0 = a;
-    unk8 = b;
+BehaviorState::~BehaviorState() {
 }

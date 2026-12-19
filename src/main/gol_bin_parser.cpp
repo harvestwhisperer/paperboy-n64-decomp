@@ -263,40 +263,29 @@ s32 GolBinParser::nextToken() {
     }
 }
 
-void GolBinParser::parseError(s32 code) {
-    if (this->path != NULL) {
-        s32 total = strlen(this->path) + strlen(gBinParserErrorFormat) + strlen(this->errorMessage(code));
-        this->readBuf[0] = 0;
-        if (total < 0xFF) {
-            sprintf((char*)this->readBuf, gBinParserErrorFormat, this->path);
-        }
-        strcat((char*)this->readBuf, this->errorMessage(code));
-    }
-    __assert("", 0, 0, 0);
+GolBinParser::GolBinParser() {
+    this->resetStream();
 }
 
-s32 GolBinParser::lookupKeyword(char*, s32) {
-    return 1;
+void GolBinParser::resetStream() {
+    this->cursor = 0;
+    this->unk650 = NULL;
+    this->init();
 }
 
-s32 GolBinParser::readBytes(s32 nbytes) {
-    s32 actualRead;
-    s32 ret = this->readAt(this->cursor, this->readBuf, nbytes, &actualRead);
-    if (ret != 0) {
-        if (ret == 0x10) {
-            if (actualRead == 0) {
-                this->currentType = 0;
-                return 0;
-            }
-        } else {
-            this->ioError(ret);
-        }
+s32 GolBinParser::close() {
+    s32 ret = this->GolFileParser::close();
+    this->cursor = 0;
+    this->unk650 = NULL;
+    this->init();
+    return ret;
+}
+
+char* GolBinParser::getExtension() {
+    if (this->extension[0] != 0) {
+        return this->extension;
     }
-    if (actualRead != nbytes) {
-        this->parseError(0);
-    }
-    this->cursor += nbytes;
-    return 1;
+    return defaultExtension();
 }
 
 void GolBinParser::readStructDef() {
@@ -323,27 +312,38 @@ void GolBinParser::readStructDef() {
     }
 }
 
-char* GolBinParser::getExtension() {
-    if (this->extension[0] != 0) {
-        return this->extension;
+s32 GolBinParser::readBytes(s32 nbytes) {
+    s32 actualRead;
+    s32 ret = this->readAt(this->cursor, this->readBuf, nbytes, &actualRead);
+    if (ret != 0) {
+        if (ret == 0x10) {
+            if (actualRead == 0) {
+                this->currentType = 0;
+                return 0;
+            }
+        } else {
+            this->ioError(ret);
+        }
     }
-    return defaultExtension();
+    if (actualRead != nbytes) {
+        this->parseError(0);
+    }
+    this->cursor += nbytes;
+    return 1;
 }
 
-s32 GolBinParser::close() {
-    s32 ret = this->GolFileParser::close();
-    this->cursor = 0;
-    this->unk650 = NULL;
-    this->init();
-    return ret;
+s32 GolBinParser::lookupKeyword(char*, s32) {
+    return 1;
 }
 
-void GolBinParser::resetStream() {
-    this->cursor = 0;
-    this->unk650 = NULL;
-    this->init();
-}
-
-GolBinParser::GolBinParser() {
-    this->resetStream();
+void GolBinParser::parseError(s32 code) {
+    if (this->path != NULL) {
+        s32 total = strlen(this->path) + strlen(gBinParserErrorFormat) + strlen(this->errorMessage(code));
+        this->readBuf[0] = 0;
+        if (total < 0xFF) {
+            sprintf((char*)this->readBuf, gBinParserErrorFormat, this->path);
+        }
+        strcat((char*)this->readBuf, this->errorMessage(code));
+    }
+    __assert("", 0, 0, 0);
 }

@@ -1,4 +1,3 @@
-#pragma implementation "effect_master.h"
 #include "common.h"
 #include "types/effect_master.h"
 #include "types/effect_resources.h"
@@ -58,73 +57,18 @@ Effect* EffectMaster::create(const char* name, GameObject* owner) {
     return effect;
 }
 
-void EffectMaster::onResourceReleased(Effect* effect) {
-}
-
-void EffectMaster::requestResource(Effect* effect) {
-}
-
-void EffectMaster::destroy(Effect* effect) {
-    effect->release();
-    delete effect;
-}
-
-Effect* EffectMaster::newTrailEffect() {
-    return new TrailEffect;
-}
-
-Effect* EffectMaster::newModelEffect() {
-    return new ModelEffect;
-}
-
-Effect* EffectMaster::newEffectType4() {
-    return new EffectType4;
-}
-
-Effect* EffectMaster::newParticleEffect() {
-    return new ParticleEffect;
-}
-
-Effect* EffectMaster::newPaletteCycleEffect() {
-    return new PaletteCycleEffect;
-}
-
-Effect* EffectMaster::newEffectType2() {
-    return new EffectType2;
-}
-
-Effect* EffectMaster::newEffectType1() {
-    return new EffectType1;
-}
-
-void EffectMaster::update(void* arg) {
-    lists->update(arg);
-}
-
-
-void EffectMaster::shutdown() {
-    lists->clear();
-    delete lists;
-    lists = NULL;
-    records->releaseAll();
-    delete records;
-    records = NULL;
-}
-
-// The out-of-class inline members, emitted after the ordinary functions in reverse order
-// (#pragma implementation); their literals follow the definition order.
-inline EffectMaster::EffectMaster() {
+EffectMaster::EffectMaster() {
     lists = NULL;
     records = NULL;
     gEffectMaster = this;
 }
 
-inline EffectMaster::~EffectMaster() {
+EffectMaster::~EffectMaster() {
     gEffectMaster = NULL;
 }
 
 // Makes the record database and the resource lists and reads Master.EDB (directory "OBF").
-inline void EffectMaster::init() {
+void EffectMaster::init() {
     records = new EffectDatabase;
     records->init();
     lists = new EffectResources;
@@ -136,12 +80,64 @@ inline void EffectMaster::init() {
 }
 
 // Loads what the used records need (directory "FX").
-inline void EffectMaster::loadResources() {
+void EffectMaster::loadResources() {
     DirectoryStack* dirs = gDirectoryStack;
     dirs->push("FX");
     lists->beginLoad();
     records->loadUsed();
     dirs->pop();
+}
+
+void EffectMaster::shutdown() {
+    lists->clear();
+    delete lists;
+    lists = NULL;
+    records->releaseAll();
+    delete records;
+    records = NULL;
+}
+
+void EffectMaster::update(void* arg) {
+    lists->update(arg);
+}
+
+Effect* EffectMaster::newEffectType1() {
+    return new EffectType1;
+}
+
+Effect* EffectMaster::newEffectType2() {
+    return new EffectType2;
+}
+
+Effect* EffectMaster::newPaletteCycleEffect() {
+    return new PaletteCycleEffect;
+}
+
+Effect* EffectMaster::newParticleEffect() {
+    return new ParticleEffect;
+}
+
+Effect* EffectMaster::newEffectType4() {
+    return new EffectType4;
+}
+
+Effect* EffectMaster::newModelEffect() {
+    return new ModelEffect;
+}
+
+Effect* EffectMaster::newTrailEffect() {
+    return new TrailEffect;
+}
+
+void EffectMaster::destroy(Effect* effect) {
+    effect->release();
+    delete effect;
+}
+
+void EffectMaster::requestResource(Effect* effect) {
+}
+
+void EffectMaster::onResourceReleased(Effect* effect) {
 }
 
 // The linker filled the rest of the word after the last literal ("FX") with junk.

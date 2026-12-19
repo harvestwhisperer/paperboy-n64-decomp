@@ -46,18 +46,7 @@ void MusSong::load(const char* name) {
     this->pan = 0x80;
 }
 
-void MusSong::setTempo(u16 tempo) {
-    MusHandleSetTempo(this->handle, tempo);
-}
-
-void MusSong_SetHeapId(s32 heapId) {
-    gSongHeapId = heapId;
-}
-
-void MusSong::vfunc8() {
-}
-
-inline MusSong::MusSong() {
+MusSong::MusSong() {
     this->owner = NULL;
     this->next = NULL;
     this->size = 0;
@@ -68,12 +57,12 @@ inline MusSong::MusSong() {
     this->handle = 0;
 }
 
-inline MusSong::~MusSong() {
+MusSong::~MusSong() {
     this->unload();
 }
 
 // Stops the song and frees its data.
-inline void MusSong::unload() {
+void MusSong::unload() {
     if (this->handle != 0) {
         while (MusHandleAsk(this->handle) != 0) {
             MusHandleStop(this->handle, 0);
@@ -88,7 +77,7 @@ inline void MusSong::unload() {
     this->flags = 0;
 }
 
-inline s32 MusSong::play(s32 loop) {
+s32 MusSong::play(s32 loop) {
     s32 flags;
     if (this->flags & 2) {
         return 0;
@@ -103,7 +92,7 @@ inline s32 MusSong::play(s32 loop) {
     return 1;
 }
 
-inline void MusSong::stop() {
+void MusSong::stop() {
     if (this->flags & 2) {
         MusHandleStop(this->handle, 0);
         this->flags &= ~0xE;
@@ -111,7 +100,7 @@ inline void MusSong::stop() {
 }
 
 // Pauses: fades the volume out by 0x20 a frame, then pauses the handle.
-inline void MusSong::pause() {
+void MusSong::pause() {
     if ((this->flags & 0xA) == 2) {
         MusAudioDriver* player;
         s32 volume;
@@ -131,7 +120,7 @@ inline void MusSong::pause() {
     }
 }
 
-inline void MusSong::resume() {
+void MusSong::resume() {
     if ((this->flags & 0xA) == 0xA) {
         MusAudioDriver* player = this->owner->getDriver();
         this->flags &= ~8;
@@ -142,11 +131,11 @@ inline void MusSong::resume() {
     }
 }
 
-inline s32 MusSong::isPlaying() {
+s32 MusSong::isPlaying() {
     return this->flags & 2;
 }
 
-inline void MusSong::setVolume(f32 volume) {
+void MusSong::setVolume(f32 volume) {
     this->volume = (s32)(volume * 128.0f);
     if (this->volume < 0) {
         this->volume = 0;
@@ -159,7 +148,7 @@ inline void MusSong::setVolume(f32 volume) {
     }
 }
 
-inline void MusSong::setPan(f32 pan) {
+void MusSong::setPan(f32 pan) {
     this->pan = (s32)(pan * 128.0f) + 0x80;
     if (this->pan < 0) {
         this->pan = 0;
@@ -170,4 +159,15 @@ inline void MusSong::setPan(f32 pan) {
     if (this->isPlaying()) {
         MusHandleSetPan(this->handle, this->pan);
     }
+}
+
+void MusSong::vfunc8() {
+}
+
+void MusSong_SetHeapId(s32 heapId) {
+    gSongHeapId = heapId;
+}
+
+void MusSong::setTempo(u16 tempo) {
+    MusHandleSetTempo(this->handle, tempo);
 }

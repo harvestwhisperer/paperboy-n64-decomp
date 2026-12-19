@@ -5,22 +5,32 @@
 
 GroundTable* gGroundTable = NULL;
 
-GroundType::GroundType() {
-    unk4 = 0;
-    unk8 = 0;
-    unk20 = 0;
-    name[0] = '\0';
-    effect[0] = '\0';
-    unkC = 1.0f;
-    unk24 = 10.0f;
-    unk28 = 30.0f;
+GroundTable::GroundTable() {
+    count = 0;
+    entries = NULL;
+    gGroundTable = this;
 }
 
-GroundType* GroundTable::getEntry(u32 index) {
-    if (index < count) {
-        return &entries[index];
+GroundTable::~GroundTable() {
+    gGroundTable = NULL;
+}
+
+// Reads the table from the file `path`.
+void GroundTable::load(const char* path) {
+    Pgb_Read(path);
+}
+
+void GroundTable::allocEntries(u32 n) {
+    entries = new GroundType[n];
+    count = n;
+}
+
+void GroundTable::freeEntries() {
+    if (entries != NULL) {
+        delete[] entries;
     }
-    return NULL;
+    entries = NULL;
+    count = 0;
 }
 
 // The entry named `name` (8 characters, case ignored), or NULL.
@@ -35,31 +45,20 @@ GroundType* GroundTable::findByName(const char* name) {
     return NULL;
 }
 
-void GroundTable::freeEntries() {
-    if (entries != NULL) {
-        delete[] entries;
+GroundType* GroundTable::getEntry(u32 index) {
+    if (index < count) {
+        return &entries[index];
     }
-    entries = NULL;
-    count = 0;
+    return NULL;
 }
 
-void GroundTable::allocEntries(u32 n) {
-    entries = new GroundType[n];
-    count = n;
+GroundType::GroundType() {
+    unk4 = 0;
+    unk8 = 0;
+    unk20 = 0;
+    name[0] = '\0';
+    effect[0] = '\0';
+    unkC = 1.0f;
+    unk24 = 10.0f;
+    unk28 = 30.0f;
 }
-
-// Reads the table from the file `path`.
-void GroundTable::load(const char* path) {
-    Pgb_Read(path);
-}
-
-GroundTable::~GroundTable() {
-    gGroundTable = NULL;
-}
-
-GroundTable::GroundTable() {
-    count = 0;
-    entries = NULL;
-    gGroundTable = this;
-}
-

@@ -11,9 +11,98 @@ OSIoMesg gRomFileIoMesg = { 0 };
 OSMesg gRomFileDmaMsgBuf = NULL;
 OSMesgQueue gRomFileDmaMQ = { 0 };
 
-s32 RomFile::haltReads() {
-    gRomFileHalted = 1;
-    return 1;
+RomFile::RomFile() {
+    this->unk2C = 0;
+}
+
+RomFile::~RomFile() {
+    this->close();
+}
+
+void RomFile_InitDma(void) {
+    osCreateMesgQueue(&gRomFileDmaMQ, &gRomFileDmaMsgBuf, 1);
+}
+
+s32 RomFile_GetRomAddress(RomFile* self) {
+    if (self->state & 2) {
+        u32 offset = self->archiveIndex * sizeof(GolFileSource);
+        RomFile* parent = *(RomFile**)(offset + (u32)gGolStreamArchives);
+        return self->fileOffset + RomFile_GetRomAddress(parent);
+    }
+    return self->unk2C;
+}
+
+s32 RomFile::rawFindFile(char* path) {
+    return 8;
+}
+
+s32 RomFile::rawOpen(const char*) {
+    return 8;
+}
+
+s32 RomFile::rawClose() {
+    return 8;
+}
+
+s32 RomFile::seek(u32 arg1) {
+    if (arg1 >= (u32)this->fileSize) {
+        return 0xF;
+    }
+    this->fileOffset = arg1;
+    return 0;
+}
+
+s32 RomFile::rawRead(void* buf, s32 size, s32* outActual) {
+    s32 nbytes = size;
+    s32 remaining = this->fileSize - this->fileOffset;
+    if (remaining <= 0) {
+        *outActual = 0;
+        return 0x10;
+    }
+    s32 align = this->fileOffset & 1;
+    this->fileOffset -= align;
+    remaining += align;
+    if (remaining < size) {
+        nbytes = remaining;
+        *outActual = nbytes;
+        nbytes += nbytes & 1;
+    } else {
+        *outActual = nbytes;
+    }
+    if (gRomFileHalted) {
+        for (;;) {}
+    }
+    osInvalDCache(buf, nbytes);
+    osPiStartDma(&gRomFileIoMesg, 0, 0, this->unk2C + this->fileOffset, buf, nbytes, &gRomFileDmaMQ);
+    osRecvMesg(&gRomFileDmaMQ, NULL, OS_MESG_BLOCK);
+    return 0;
+}
+
+s32 RomFile::rawReadAsync(void* buf, s32 size, s32* outActual) {
+    s32 nbytes = size;
+    s32 remaining = this->fileSize - this->fileOffset;
+    if (remaining <= 0) {
+        *outActual = 0;
+        return 0x10;
+    }
+    s32 align = this->fileOffset & 1;
+    this->fileOffset -= align;
+    remaining += align;
+    if (remaining < size) {
+        nbytes = remaining;
+        *outActual = nbytes;
+        nbytes += nbytes & 1;
+    } else {
+        *outActual = nbytes;
+    }
+    osInvalDCache(buf, nbytes);
+    osPiStartDma(&gRomFileIoMesg, 0, 0, this->unk2C + this->fileOffset, buf, nbytes, &gRomFileDmaMQ);
+    return 0;
+}
+
+s32 RomFile::rawReadWait() {
+    osRecvMesg(&gRomFileDmaMQ, NULL, OS_MESG_BLOCK);
+    return 0;
 }
 
 s32 RomFile::openRom(s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
@@ -47,96 +136,7 @@ s32 RomFile::openRom(s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return 0;
 }
 
-s32 RomFile::rawReadWait() {
-    osRecvMesg(&gRomFileDmaMQ, NULL, OS_MESG_BLOCK);
-    return 0;
-}
-
-s32 RomFile::rawReadAsync(void* buf, s32 size, s32* outActual) {
-    s32 nbytes = size;
-    s32 remaining = this->fileSize - this->fileOffset;
-    if (remaining <= 0) {
-        *outActual = 0;
-        return 0x10;
-    }
-    s32 align = this->fileOffset & 1;
-    this->fileOffset -= align;
-    remaining += align;
-    if (remaining < size) {
-        nbytes = remaining;
-        *outActual = nbytes;
-        nbytes += nbytes & 1;
-    } else {
-        *outActual = nbytes;
-    }
-    osInvalDCache(buf, nbytes);
-    osPiStartDma(&gRomFileIoMesg, 0, 0, this->unk2C + this->fileOffset, buf, nbytes, &gRomFileDmaMQ);
-    return 0;
-}
-
-s32 RomFile::rawRead(void* buf, s32 size, s32* outActual) {
-    s32 nbytes = size;
-    s32 remaining = this->fileSize - this->fileOffset;
-    if (remaining <= 0) {
-        *outActual = 0;
-        return 0x10;
-    }
-    s32 align = this->fileOffset & 1;
-    this->fileOffset -= align;
-    remaining += align;
-    if (remaining < size) {
-        nbytes = remaining;
-        *outActual = nbytes;
-        nbytes += nbytes & 1;
-    } else {
-        *outActual = nbytes;
-    }
-    if (gRomFileHalted) {
-        for (;;) {}
-    }
-    osInvalDCache(buf, nbytes);
-    osPiStartDma(&gRomFileIoMesg, 0, 0, this->unk2C + this->fileOffset, buf, nbytes, &gRomFileDmaMQ);
-    osRecvMesg(&gRomFileDmaMQ, NULL, OS_MESG_BLOCK);
-    return 0;
-}
-
-s32 RomFile::seek(u32 arg1) {
-    if (arg1 >= (u32)this->fileSize) {
-        return 0xF;
-    }
-    this->fileOffset = arg1;
-    return 0;
-}
-
-s32 RomFile::rawClose() {
-    return 8;
-}
-
-s32 RomFile::rawOpen(const char*) {
-    return 8;
-}
-
-s32 RomFile::rawFindFile(char* path) {
-    return 8;
-}
-
-s32 RomFile_GetRomAddress(RomFile* self) {
-    if (self->state & 2) {
-        u32 offset = self->archiveIndex * sizeof(GolFileSource);
-        RomFile* parent = *(RomFile**)(offset + (u32)gGolStreamArchives);
-        return self->fileOffset + RomFile_GetRomAddress(parent);
-    }
-    return self->unk2C;
-}
-
-void RomFile_InitDma(void) {
-    osCreateMesgQueue(&gRomFileDmaMQ, &gRomFileDmaMsgBuf, 1);
-}
-
-RomFile::~RomFile() {
-    this->close();
-}
-
-RomFile::RomFile() {
-    this->unk2C = 0;
+s32 RomFile::haltReads() {
+    gRomFileHalted = 1;
+    return 1;
 }

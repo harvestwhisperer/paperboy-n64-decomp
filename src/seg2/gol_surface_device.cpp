@@ -2,18 +2,13 @@
 #include "types/render/n64_offscreen_device.h"
 #include "types/render/draw_state.h"
 
-void GolSurfaceDevice::beginScene(s32 flags) {
+void GolSurfaceDevice::setSurface(GolSurface* surf) {
+    surface = surf;
 }
 
-GolSurface* GolSurfaceDevice::getSurface() {
-    return surface;
-}
-
-void GolSurfaceDevice::close() {
-    if (drawState != NULL) {
-        drawState->removeDevice(this);
-        drawState = NULL;
-    }
+GolSurfaceDevice::GolSurfaceDevice() {
+    drawState = NULL;
+    surface = NULL;
 }
 
 void GolSurfaceDevice::attach(GolCommonDrawState* ds, GolSurface* surf) {
@@ -26,11 +21,16 @@ void GolSurfaceDevice::attach(GolCommonDrawState* ds, GolSurface* surf) {
     flags = 1;
 }
 
-GolSurfaceDevice::GolSurfaceDevice() {
-    drawState = NULL;
-    surface = NULL;
+void GolSurfaceDevice::close() {
+    if (drawState != NULL) {
+        drawState->removeDevice(this);
+        drawState = NULL;
+    }
 }
 
-void GolSurfaceDevice::setSurface(GolSurface* surf) {
-    surface = surf;
+GolSurface* GolSurfaceDevice::getSurface() {
+    return surface;
+}
+
+void GolSurfaceDevice::beginScene(s32 flags) {
 }

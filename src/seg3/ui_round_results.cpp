@@ -1,4 +1,3 @@
-#pragma implementation "ui_round_results.h"
 #include "common.h"
 #include "types/ui_round_results.h"
 #include "types/app.h"

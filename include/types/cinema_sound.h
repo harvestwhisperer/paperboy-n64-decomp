@@ -1,9 +1,6 @@
 #ifndef CINEMA_SOUND_H
 #define CINEMA_SOUND_H
 
-// cinema_sound emits the vtable and the inline members (#pragma implementation).
-#pragma interface
-
 #include "common.h"
 #include "types/cinema_element.h"
 

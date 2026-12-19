@@ -1,10 +1,6 @@
 #include "common.h"
 #include "types/particle_effect_record.h"
 
-
-ParticleEffectRecord::~ParticleEffectRecord() {
-}
-
 ParticleEffectRecord::ParticleEffectRecord() {
     unk40 = 30;
     unk44 = 1;
@@ -23,4 +19,7 @@ ParticleEffectRecord::ParticleEffectRecord() {
     unk74.clear();
     unk6C[0] = '\0';
     unk1C = 0x30000;
+}
+
+ParticleEffectRecord::~ParticleEffectRecord() {
 }

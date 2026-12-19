@@ -1,8 +1,6 @@
 #ifndef GOL_TEXTURE_SET_H
 #define GOL_TEXTURE_SET_H
 
-#pragma interface
-
 #include "common.h"
 #include "types/gol_name_table.h"
 #include "types/gol_texture.h"

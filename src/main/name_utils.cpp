@@ -117,33 +117,81 @@ integer:
     return sum;
 }
 
-// Copies an 8-character name and cuts it at the first dot.
-void Name8_Copy(char* dst, const char* src) {
-    strncpy(dst, src, 8);
-    for (u32 i = 0; i < 8; i++) {
-        if (dst[i] == '.') {
-            dst[i] = '\0';
+// Seeds the random table index from the clock.
+void Rand_Seed(void) {
+    gRandIndex = (u32)osGetTime() & 0x3FF;
+}
+
+// Appends src while dst stays shorter than maxLen.
+void Str_AppendBounded(char* dst, const char* src, u32 maxLen) {
+    u32 len = strlen(dst);
+    s32 remaining = maxLen - len;
+    dst += len;
+    if (remaining == 0) {
+        return;
+    }
+    do {
+        u8 c = *src;
+        if (c == 0) {
+            break;
         }
+        *dst = c;
+        dst += 1;
+        remaining -= 1;
+        src += 1;
+    } while (remaining != 0);
+    if (remaining != 0) {
+        *dst = 0;
     }
 }
 
-// Reads an 8-character name field (NULL: empty) as a terminated string.
-void Name8_ToString(char* dst, const void* src) {
-    if (src == NULL) {
-        src = gEmptyName;
-    }
-    memcpy(dst, src, 8);
-    dst[8] = '\0';
+// Builds "name.ext" from an 8-character name and an extension.
+char* Name8_MakeFileName(char* dst, const char* a, const char* b) {
+    strncpy(dst, a, 8);
+    dst[8] = 0;
+    strcat(dst, ".");
+    return strcat(dst, b);
 }
 
-// Copies an 8-character name field (NULL: an empty name) without adding a terminator, then empties
-// it if its first character is '.': the loop never advances dst, so no other character is tested.
-void Name8_ToBaseName(char* dst, const void* src) {
-    s32 n = 8;
+s32 Name12_ICompare(const char* a, const char* b) {
+    if (a == NULL) {
+        a = gEmptyName;
+    }
+    s32 i = 11;
+    if (b == NULL) {
+        b = gEmptyName;
+    }
+    do {
+        u8 v1 = *a;
+        u8 v0 = *b;
+        if (v1 == v0) {
+            if (v1 == 0) {
+                return 0;
+            }
+            a += 1;
+            i -= 1;
+        } else {
+            s32 la = tolower(*a);
+            s32 lb = tolower(*b);
+            if (la != lb) {
+                v1 = *a;
+                v0 = *b;
+                return v1 - v0;
+            }
+            a += 1;
+            i -= 1;
+        }
+        b += 1;
+    } while (i != -1);
+    return 0;
+}
+
+void Name12_ToBaseName(char* dst, const void* src) {
+    s32 n = 12;
     if (src == NULL) {
         *dst = '\0';
     } else {
-        memcpy(dst, src, 8);
+        memcpy(dst, src, 12);
     }
     while (n-- != 0) {
         if (*dst == '.') {
@@ -151,6 +199,19 @@ void Name8_ToBaseName(char* dst, const void* src) {
             return;
         }
     }
+}
+
+void Name12_ToString(char* dst, const void* src) {
+    if (src == NULL) {
+        src = gEmptyName;
+    }
+    memcpy(dst, src, 12);
+    dst[12] = '\0';
+}
+
+// The 12-character versions of the four above.
+char* Name12_Copy(char* dst, const char* src) {
+    return strncpy(dst, src, 12);
 }
 
 // Compares two 8-character name fields, ignoring case.
@@ -187,25 +248,14 @@ s32 Name8_ICompare(const char* a, const char* b) {
     return 0;
 }
 
-// The 12-character versions of the four above.
-char* Name12_Copy(char* dst, const char* src) {
-    return strncpy(dst, src, 12);
-}
-
-void Name12_ToString(char* dst, const void* src) {
-    if (src == NULL) {
-        src = gEmptyName;
-    }
-    memcpy(dst, src, 12);
-    dst[12] = '\0';
-}
-
-void Name12_ToBaseName(char* dst, const void* src) {
-    s32 n = 12;
+// Copies an 8-character name field (NULL: an empty name) without adding a terminator, then empties
+// it if its first character is '.': the loop never advances dst, so no other character is tested.
+void Name8_ToBaseName(char* dst, const void* src) {
+    s32 n = 8;
     if (src == NULL) {
         *dst = '\0';
     } else {
-        memcpy(dst, src, 12);
+        memcpy(dst, src, 8);
     }
     while (n-- != 0) {
         if (*dst == '.') {
@@ -215,73 +265,23 @@ void Name12_ToBaseName(char* dst, const void* src) {
     }
 }
 
-s32 Name12_ICompare(const char* a, const char* b) {
-    if (a == NULL) {
-        a = gEmptyName;
+// Reads an 8-character name field (NULL: empty) as a terminated string.
+void Name8_ToString(char* dst, const void* src) {
+    if (src == NULL) {
+        src = gEmptyName;
     }
-    s32 i = 11;
-    if (b == NULL) {
-        b = gEmptyName;
-    }
-    do {
-        u8 v1 = *a;
-        u8 v0 = *b;
-        if (v1 == v0) {
-            if (v1 == 0) {
-                return 0;
-            }
-            a += 1;
-            i -= 1;
-        } else {
-            s32 la = tolower(*a);
-            s32 lb = tolower(*b);
-            if (la != lb) {
-                v1 = *a;
-                v0 = *b;
-                return v1 - v0;
-            }
-            a += 1;
-            i -= 1;
+    memcpy(dst, src, 8);
+    dst[8] = '\0';
+}
+
+// Copies an 8-character name and cuts it at the first dot.
+void Name8_Copy(char* dst, const char* src) {
+    strncpy(dst, src, 8);
+    for (u32 i = 0; i < 8; i++) {
+        if (dst[i] == '.') {
+            dst[i] = '\0';
         }
-        b += 1;
-    } while (i != -1);
-    return 0;
-}
-
-// Builds "name.ext" from an 8-character name and an extension.
-char* Name8_MakeFileName(char* dst, const char* a, const char* b) {
-    strncpy(dst, a, 8);
-    dst[8] = 0;
-    strcat(dst, ".");
-    return strcat(dst, b);
-}
-
-// Appends src while dst stays shorter than maxLen.
-void Str_AppendBounded(char* dst, const char* src, u32 maxLen) {
-    u32 len = strlen(dst);
-    s32 remaining = maxLen - len;
-    dst += len;
-    if (remaining == 0) {
-        return;
     }
-    do {
-        u8 c = *src;
-        if (c == 0) {
-            break;
-        }
-        *dst = c;
-        dst += 1;
-        remaining -= 1;
-        src += 1;
-    } while (remaining != 0);
-    if (remaining != 0) {
-        *dst = 0;
-    }
-}
-
-// Seeds the random table index from the clock.
-void Rand_Seed(void) {
-    gRandIndex = (u32)osGetTime() & 0x3FF;
 }
 
 const char gEmptyName[1] = { 0 };

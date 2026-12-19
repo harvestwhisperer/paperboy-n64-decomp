@@ -4,23 +4,12 @@
 
 EffectResources* gEffectResources = NULL;
 
-void EffectResources::update(void* arg) {
-    u32 i;
-
-    for (i = 0; i < 6; i++) {
-        lists[i].update(arg);
-    }
+EffectResources::EffectResources() {
+    gEffectResources = this;
 }
 
-void EffectResources::beginLoad() {
-}
-
-void EffectResources::clear() {
-    u32 i;
-
-    for (i = 0; i < 6; i++) {
-        lists[i].clear();
-    }
+EffectResources::~EffectResources() {
+    gEffectResources = NULL;
 }
 
 void EffectResources::initKinds() {
@@ -31,11 +20,21 @@ void EffectResources::initKinds() {
     }
 }
 
+void EffectResources::clear() {
+    u32 i;
 
-EffectResources::~EffectResources() {
-    gEffectResources = NULL;
+    for (i = 0; i < 6; i++) {
+        lists[i].clear();
+    }
 }
 
-EffectResources::EffectResources() {
-    gEffectResources = this;
+void EffectResources::beginLoad() {
+}
+
+void EffectResources::update(void* arg) {
+    u32 i;
+
+    for (i = 0; i < 6; i++) {
+        lists[i].update(arg);
+    }
 }

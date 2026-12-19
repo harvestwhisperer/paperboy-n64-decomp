@@ -2,7 +2,6 @@
 extern "C" {
 #include "PR/gu.h"
 }
-#pragma implementation "gol_model_base.h"
 #include "types/gol_model_base.h"
 #include "types/gol_bin_parser.h"
 #include "types/gol_file_parser.h"
@@ -457,66 +456,26 @@ void GolModelBase_MirrorY(GolModelBase* self) {
     self->markDirty(1);
 }
 
-void GolModelBase_SetHeap(s32 arg0) {
-    gModelHeap = arg0;
+GolModelBase::GolModelBase() {
+    positions = NULL;
+    vertexArray = NULL;
+    this->faces = NULL;
+    facePlanes = NULL;
+    this->commandCount = 0;
+    commands = NULL;
+    boundCenter.x = 0;
+    boundCenter.y = 0;
+    boundCenter.z = 0;
+    dirtyFlags = 0;
+    halfExtent.x = 0;
+    halfExtent.y = 0;
+    halfExtent.z = 0;
+    boundRadius = 5e36f;
+    this->scale = 1.0f;
 }
 
-void GolModelBase::vfunc17() {
-    this->positions->restoreColors();
-}
-
-void GolModelBase::vfunc16(VertexColorAdjust* op) {
-    this->positions->adjustColors(op);
-}
-
-void GolModelBase::readVertices(GolFileParser* file) {
-    if (this->vertexArray != NULL) {
-        file->parseError(0x12);
-    }
-    Heap_PushId(gModelHeap);
-    GdbVertexArray* p = new GdbVertexArray();
-    this->vertexArray = p;
-    this->positions = p;
-    Heap_PopId();
-    if (this->vertexArray == NULL) {
-        __assert("", NULL, 0, NULL);
-    }
-    this->vertexArray->read(file);
-}
-
-void GolModelBase::markDirty(s32 flags) {
-    this->dirtyFlags |= flags;
-}
-
-void GolModelBase::getIndexArray(GdbModelIndexArray** out) {
-    *out = this->faces;
-}
-
-void GolModelBase::markDirtyAndBound(s32 flags, s32 update) {
-    this->dirtyFlags |= flags;
-    if (update != 0) {
-        this->computeBounds(&this->boundCenter, &this->boundRadius, this->scale);
-    }
-}
-
-void GolModelBase::getVertexArray(GdbVertexArray** out) {
-    *out = this->positions;
-}
-
-void GolModelBase::readLitVertices(GolFileParser*) {
-}
-
-void GolModelBase::readIndices(GolFileParser* file) {
-    if (this->faces != NULL) {
-        file->parseError(0x12);
-    }
-    Heap_PushId(gModelHeap);
-    this->faces = new GdbModelIndexArray();
-    Heap_PopId();
-    if (this->faces == NULL) {
-        __assert("", NULL, 0, NULL);
-    }
-    this->faces->read(file);
+GolModelBase::~GolModelBase() {
+    this->free();
 }
 
 void GolModelBase_AllocFacesAndCommands(GolModelBase* self, s32 faceCount, u32 commandCount) {
@@ -535,24 +494,64 @@ void GolModelBase_AllocFacesAndCommands(GolModelBase* self, s32 faceCount, u32 c
     self->commands[0] = 0x60000000;
 }
 
-GolModelBase::~GolModelBase() {
-    this->free();
+void GolModelBase::readIndices(GolFileParser* file) {
+    if (this->faces != NULL) {
+        file->parseError(0x12);
+    }
+    Heap_PushId(gModelHeap);
+    this->faces = new GdbModelIndexArray();
+    Heap_PopId();
+    if (this->faces == NULL) {
+        __assert("", NULL, 0, NULL);
+    }
+    this->faces->read(file);
 }
 
-inline GolModelBase::GolModelBase() {
-    positions = NULL;
-    vertexArray = NULL;
-    this->faces = NULL;
-    facePlanes = NULL;
-    this->commandCount = 0;
-    commands = NULL;
-    boundCenter.x = 0;
-    boundCenter.y = 0;
-    boundCenter.z = 0;
-    dirtyFlags = 0;
-    halfExtent.x = 0;
-    halfExtent.y = 0;
-    halfExtent.z = 0;
-    boundRadius = 5e36f;
-    this->scale = 1.0f;
+void GolModelBase::readLitVertices(GolFileParser*) {
+}
+
+void GolModelBase::getVertexArray(GdbVertexArray** out) {
+    *out = this->positions;
+}
+
+void GolModelBase::markDirtyAndBound(s32 flags, s32 update) {
+    this->dirtyFlags |= flags;
+    if (update != 0) {
+        this->computeBounds(&this->boundCenter, &this->boundRadius, this->scale);
+    }
+}
+
+void GolModelBase::getIndexArray(GdbModelIndexArray** out) {
+    *out = this->faces;
+}
+
+void GolModelBase::markDirty(s32 flags) {
+    this->dirtyFlags |= flags;
+}
+
+void GolModelBase::readVertices(GolFileParser* file) {
+    if (this->vertexArray != NULL) {
+        file->parseError(0x12);
+    }
+    Heap_PushId(gModelHeap);
+    GdbVertexArray* p = new GdbVertexArray();
+    this->vertexArray = p;
+    this->positions = p;
+    Heap_PopId();
+    if (this->vertexArray == NULL) {
+        __assert("", NULL, 0, NULL);
+    }
+    this->vertexArray->read(file);
+}
+
+void GolModelBase::vfunc16(VertexColorAdjust* op) {
+    this->positions->adjustColors(op);
+}
+
+void GolModelBase::vfunc17() {
+    this->positions->restoreColors();
+}
+
+void GolModelBase_SetHeap(s32 arg0) {
+    gModelHeap = arg0;
 }

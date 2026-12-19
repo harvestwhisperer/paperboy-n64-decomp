@@ -22,7 +22,11 @@ void StationaryMotion::begin() {
     }
 }
 
-StationaryMotion::~StationaryMotion() {
+void StationaryMotion::update(s32 dt) {
+    Vec3f vel;
+
+    memset(&vel, 0, sizeof(vel));
+    obj->setMotion(&vel, 0.0f);
 }
 
 StationaryMotion::StationaryMotion() {
@@ -30,9 +34,5 @@ StationaryMotion::StationaryMotion() {
     obj = NULL;
 }
 
-void StationaryMotion::update(s32 dt) {
-    Vec3f vel;
-
-    memset(&vel, 0, sizeof(vel));
-    obj->setMotion(&vel, 0.0f);
+StationaryMotion::~StationaryMotion() {
 }

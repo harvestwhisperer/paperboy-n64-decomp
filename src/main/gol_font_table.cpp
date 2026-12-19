@@ -1,7 +1,6 @@
 #include "common.h"
 #include "types/gol_bin_parser.h"
 #include "types/render/gol_render_device.h"
-#pragma implementation "gol_font_table.h"
 #include "types/gol_font_table.h"
 #include "types/gol_text_parser.h"
 #include "src/main/pak_note_name.h"
@@ -146,10 +145,19 @@ void GolFontTable::readCharList(GolFileParser* file, u16* chars, u16* count) {
     }
 }
 
-void GolFontTable::restore() {
+GolFontTable::GolFontTable() {
+    this->device = NULL;
+    this->count = 0;
 }
 
-void GolFontTable::invalidate() {
+GolFontTable::~GolFontTable() {
+    this->clear();
+}
+
+void GolFontTable::buildFonts() {
+    for (u32 i = 0; i < this->count; i++) {
+        this->getFont(i)->createFromTable(this->device, &this->charSets[i], this->numChars[i]);
+    }
 }
 
 void GolFontTable::clear() {
@@ -163,17 +171,8 @@ void GolFontTable::clear() {
     }
 }
 
-void GolFontTable::buildFonts() {
-    for (u32 i = 0; i < this->count; i++) {
-        this->getFont(i)->createFromTable(this->device, &this->charSets[i], this->numChars[i]);
-    }
+void GolFontTable::invalidate() {
 }
 
-GolFontTable::~GolFontTable() {
-    this->clear();
-}
-
-GolFontTable::GolFontTable() {
-    this->device = NULL;
-    this->count = 0;
+void GolFontTable::restore() {
 }

@@ -422,34 +422,174 @@ void GolCameraBase::snapToTarget() {
     this->flags |= 1;
 }
 
-void GolCameraBase::clearTarget() {
-    this->sceneTarget = NULL;
-    this->field_28 = 0;
+void GolCameraBase::transformPoint(f32* src, f32* dst) {
+    this->node->transformPoint(src, dst);
 }
 
-void GolCameraBase::setTarget(GolModelEntity* a, s32 b) {
-    this->sceneTarget = a;
-    this->field_28 = b;
+void GolCameraBase::copyFrustum(FrustumData* out) {
+    *out = this->frustum;
 }
 
-void GolCameraBase::worldToScreen(f32* point, f32* out) {
+FrustumData* GolCameraBase::getFrustum() {
+    return &this->frustum;
 }
 
-void GolCameraBase::setAspect(f32 value) {
-    if (value > 0.0f) {
-        this->aspect = value;
-        this->flags |= 8;
-    } else {
-        this->flags &= ~8;
-    }
-    this->flags |= 3;
+void GolCameraBase::getFrustumNear(FrustumNearData* out) {
+    *out = this->frustum.near;
 }
 
-void GolCameraBase::setProjection(f32 fov, f32 nearClip, f32 farClip, f32 aspect) {
-    this->fov = fov;
-    this->nearClip = nearClip;
-    this->farClip = farClip;
-    setAspect(aspect);
+void GolCameraBase::getDown(f32* out) {
+    this->node->getUp(out);
+    out[0] = -out[0];
+    out[1] = -out[1];
+    out[2] = -out[2];
+}
+
+void GolCameraBase::getUp(f32* vec) {
+    this->node->getUp(vec);
+}
+
+void GolCameraBase::getBackward(f32* out) {
+    this->node->getForward(out);
+    out[0] = -out[0];
+    out[1] = -out[1];
+    out[2] = -out[2];
+}
+
+void GolCameraBase::getForward(f32* vec) {
+    this->node->getForward(vec);
+}
+
+void GolCameraBase::getLeft(f32* out) {
+    this->node->getRight(out);
+    out[0] = -out[0];
+    out[1] = -out[1];
+    out[2] = -out[2];
+}
+
+void GolCameraBase::getRight(f32* vec) {
+    this->node->getRight(vec);
+}
+
+void GolCameraBase::getOrientation(f32* a, f32* b) {
+    this->node->getForwardUp(a, b);
+}
+
+void GolCameraBase::setOrientation(f32* dir, f32* up) {
+    this->node->setForwardUp(dir, up);
+    this->flags |= 1;
+}
+
+void GolCameraBase::copyTransform(GolTransformBase** arg) {
+    this->node->copyFrom(*arg);
+    this->flags |= 1;
+}
+
+void GolCameraBase::setPosition(f32* pos) {
+    this->node->setPosition(pos);
+    this->flags |= 1;
+}
+
+void GolCameraBase::setFov(f32 value) {
+    this->fov = value;
+    this->flags |= 2;
+}
+
+f32 GolCameraBase::getFov() {
+    return this->fov;
+}
+
+f32 GolCameraBase::getAspect() {
+    return this->aspect;
+}
+
+f32 GolCameraBase::getNear() {
+    return this->nearClip;
+}
+
+void GolCameraBase::setNear(f32 value) {
+    this->nearClip = value;
+    this->flags |= 2;
+}
+
+f32 GolCameraBase::getFar() {
+    return this->farClip;
+}
+
+void GolCameraBase::setFar(f32 value) {
+    this->farClip = value;
+    this->flags |= 2;
+}
+
+void GolCameraBase::getPosition(f32* out) {
+    this->node->getPosition(out);
+}
+
+f32 GolCameraBase::getNearHalfWidth() {
+    return this->field_14;
+}
+
+f32 GolCameraBase::getNearHalfHeight() {
+    return this->field_18;
+}
+
+f32 GolCameraBase::getFarHalfWidth() {
+    return this->field_1C;
+}
+
+f32 GolCameraBase::getFarHalfHeight() {
+    return this->field_20;
+}
+
+s32 GolCameraBase::isViewValid() {
+    return (this->flags ^ 1) & 1;
+}
+
+s32 GolCameraBase::isProjectionValid() {
+    return ((this->flags >> 1) ^ 1) & 1;
+}
+
+s32 GolCameraBase::hasWindow() {
+    return this->flags & 4;
+}
+
+void GolCameraBase::getViewport(Viewport* out) {
+    *out = this->viewport;
+}
+
+s32 GolCameraBase::hasTarget() {
+    return this->sceneTarget != NULL;
+}
+
+GolModelEntity* GolCameraBase::getTarget() {
+    return this->sceneTarget;
+}
+
+s32 GolCameraBase::getTargetNode() {
+    return this->field_28;
+}
+
+GolCameraBase::GolCameraBase() {
+    node = NULL;
+    flags = 3;
+    viewport.left = 0;
+    viewport.right = 0;
+    viewport.top = 0;
+    viewport.bottom = 0;
+    sceneTarget = NULL;
+    field_28 = 0;
+    fov = 40.0f;
+    aspect = 1.333333373f;
+    nearClip = 2.0f;
+    farClip = 200.0f;
+    f32 z = 0.0f;
+    field_14 = z;
+    field_18 = z;
+    field_20 = z;
+    field_1C = z;
+}
+
+GolCameraBase::~GolCameraBase() {
 }
 
 void GolCameraBase::lookAt(f32* eye, f32* target, f32* up) {
@@ -468,172 +608,32 @@ void GolCameraBase::lookAt(f32* eye, f32* target, f32* up) {
     this->node->setPosition(eye);
 }
 
-GolCameraBase::~GolCameraBase() {
+void GolCameraBase::setProjection(f32 fov, f32 nearClip, f32 farClip, f32 aspect) {
+    this->fov = fov;
+    this->nearClip = nearClip;
+    this->farClip = farClip;
+    setAspect(aspect);
 }
 
-inline void GolCameraBase::transformPoint(f32* src, f32* dst) {
-    this->node->transformPoint(src, dst);
+void GolCameraBase::setAspect(f32 value) {
+    if (value > 0.0f) {
+        this->aspect = value;
+        this->flags |= 8;
+    } else {
+        this->flags &= ~8;
+    }
+    this->flags |= 3;
 }
 
-inline void GolCameraBase::copyFrustum(FrustumData* out) {
-    *out = this->frustum;
+void GolCameraBase::worldToScreen(f32* point, f32* out) {
 }
 
-inline FrustumData* GolCameraBase::getFrustum() {
-    return &this->frustum;
+void GolCameraBase::setTarget(GolModelEntity* a, s32 b) {
+    this->sceneTarget = a;
+    this->field_28 = b;
 }
 
-inline void GolCameraBase::getFrustumNear(FrustumNearData* out) {
-    *out = this->frustum.near;
-}
-
-inline void GolCameraBase::getDown(f32* out) {
-    this->node->getUp(out);
-    out[0] = -out[0];
-    out[1] = -out[1];
-    out[2] = -out[2];
-}
-
-inline void GolCameraBase::getUp(f32* vec) {
-    this->node->getUp(vec);
-}
-
-inline void GolCameraBase::getBackward(f32* out) {
-    this->node->getForward(out);
-    out[0] = -out[0];
-    out[1] = -out[1];
-    out[2] = -out[2];
-}
-
-inline void GolCameraBase::getForward(f32* vec) {
-    this->node->getForward(vec);
-}
-
-inline void GolCameraBase::getLeft(f32* out) {
-    this->node->getRight(out);
-    out[0] = -out[0];
-    out[1] = -out[1];
-    out[2] = -out[2];
-}
-
-inline void GolCameraBase::getRight(f32* vec) {
-    this->node->getRight(vec);
-}
-
-inline void GolCameraBase::getOrientation(f32* a, f32* b) {
-    this->node->getForwardUp(a, b);
-}
-
-inline void GolCameraBase::setOrientation(f32* dir, f32* up) {
-    this->node->setForwardUp(dir, up);
-    this->flags |= 1;
-}
-
-inline void GolCameraBase::copyTransform(GolTransformBase** arg) {
-    this->node->copyFrom(*arg);
-    this->flags |= 1;
-}
-
-inline void GolCameraBase::setPosition(f32* pos) {
-    this->node->setPosition(pos);
-    this->flags |= 1;
-}
-
-inline void GolCameraBase::setFov(f32 value) {
-    this->fov = value;
-    this->flags |= 2;
-}
-
-inline f32 GolCameraBase::getFov() {
-    return this->fov;
-}
-
-inline f32 GolCameraBase::getAspect() {
-    return this->aspect;
-}
-
-inline f32 GolCameraBase::getNear() {
-    return this->nearClip;
-}
-
-inline void GolCameraBase::setNear(f32 value) {
-    this->nearClip = value;
-    this->flags |= 2;
-}
-
-inline f32 GolCameraBase::getFar() {
-    return this->farClip;
-}
-
-inline void GolCameraBase::setFar(f32 value) {
-    this->farClip = value;
-    this->flags |= 2;
-}
-
-inline void GolCameraBase::getPosition(f32* out) {
-    this->node->getPosition(out);
-}
-
-inline f32 GolCameraBase::getNearHalfWidth() {
-    return this->field_14;
-}
-
-inline f32 GolCameraBase::getNearHalfHeight() {
-    return this->field_18;
-}
-
-inline f32 GolCameraBase::getFarHalfWidth() {
-    return this->field_1C;
-}
-
-inline f32 GolCameraBase::getFarHalfHeight() {
-    return this->field_20;
-}
-
-inline s32 GolCameraBase::isViewValid() {
-    return (this->flags ^ 1) & 1;
-}
-
-inline s32 GolCameraBase::isProjectionValid() {
-    return ((this->flags >> 1) ^ 1) & 1;
-}
-
-inline s32 GolCameraBase::hasWindow() {
-    return this->flags & 4;
-}
-
-inline void GolCameraBase::getViewport(Viewport* out) {
-    *out = this->viewport;
-}
-
-inline s32 GolCameraBase::hasTarget() {
-    return this->sceneTarget != NULL;
-}
-
-inline GolModelEntity* GolCameraBase::getTarget() {
-    return this->sceneTarget;
-}
-
-inline s32 GolCameraBase::getTargetNode() {
-    return this->field_28;
-}
-
-inline GolCameraBase::GolCameraBase() {
-    node = NULL;
-    flags = 3;
-    viewport.left = 0;
-    viewport.right = 0;
-    viewport.top = 0;
-    viewport.bottom = 0;
-    sceneTarget = NULL;
-    field_28 = 0;
-    fov = 40.0f;
-    aspect = 1.333333373f;
-    nearClip = 2.0f;
-    farClip = 200.0f;
-    f32 z = 0.0f;
-    field_14 = z;
-    field_18 = z;
-    field_20 = z;
-    field_1C = z;
+void GolCameraBase::clearTarget() {
+    this->sceneTarget = NULL;
+    this->field_28 = 0;
 }

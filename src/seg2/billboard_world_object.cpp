@@ -12,18 +12,10 @@
 // The render device (GolApp::unk78, typed s32 in app.h).
 #define GAME_DEVICE() ((GolRenderDevice*)gGameContextPtr->unk48->unk78)
 
-s32 BillboardWorldObject::draw() {
-    GAME_DEVICE()->drawBillboard(obj->billboard);
-    return 0;
+BillboardWorldObject::BillboardWorldObject() {
 }
 
-s32 BillboardWorldObject::update(s32 steps) {
-    return 0;
-}
-
-void BillboardWorldObject::release() {
-    gTrackObjManager->deleteTrackObj(obj, desc, variant, 0);
-    WorldObject::release();
+BillboardWorldObject::~BillboardWorldObject() {
 }
 
 s32 BillboardWorldObject::load(ObjectDesc* desc, u8 variant, s32 binary) {
@@ -32,9 +24,16 @@ s32 BillboardWorldObject::load(ObjectDesc* desc, u8 variant, s32 binary) {
     return 0;
 }
 
-BillboardWorldObject::~BillboardWorldObject() {
+void BillboardWorldObject::release() {
+    gTrackObjManager->deleteTrackObj(obj, desc, variant, 0);
+    WorldObject::release();
 }
 
-BillboardWorldObject::BillboardWorldObject() {
+s32 BillboardWorldObject::update(s32 steps) {
+    return 0;
 }
 
+s32 BillboardWorldObject::draw() {
+    GAME_DEVICE()->drawBillboard(obj->billboard);
+    return 0;
+}

@@ -17,27 +17,12 @@ static inline f32 vec3_dist(Vec3f* a, Vec3f* b) {
     return sqrtf(dx + dy + dz);
 }
 
-// How far the object is from its start point (its position as the effect system holds it).
-f32 Newspaper::getThrowDistance() {
-    Vec3f pos;
-
-    getObjectCenter(&pos);
-    gCollisionManager->table.getPosition(this, &pos);
-    return vec3_dist(&pos, &start);
+void Newspaper::setThrowPos(Vec3f* v) {
+    start = *v;
 }
 
-Newspaper::~Newspaper() {
-}
-
-Newspaper::Newspaper() {
-}
-
-void Newspaper::release() {
-    ScriptedObject::release();
-}
-
-void Newspaper::advance(s32 dt) {
-    ScriptedObject::advance(dt);
+void Newspaper::getThrowPos(Vec3f* out) {
+    *out = start;
 }
 
 void Newspaper::reset() {
@@ -47,10 +32,25 @@ void Newspaper::reset() {
     start.z = 0.0f;
 }
 
-void Newspaper::getThrowPos(Vec3f* out) {
-    *out = start;
+void Newspaper::advance(s32 dt) {
+    ScriptedObject::advance(dt);
 }
 
-void Newspaper::setThrowPos(Vec3f* v) {
-    start = *v;
+void Newspaper::release() {
+    ScriptedObject::release();
+}
+
+Newspaper::Newspaper() {
+}
+
+Newspaper::~Newspaper() {
+}
+
+// How far the object is from its start point (its position as the effect system holds it).
+f32 Newspaper::getThrowDistance() {
+    Vec3f pos;
+
+    getObjectCenter(&pos);
+    gCollisionManager->table.getPosition(this, &pos);
+    return vec3_dist(&pos, &start);
 }

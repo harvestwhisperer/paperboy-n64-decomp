@@ -53,33 +53,43 @@ void CinemaText::parseText(GolFileParser* parser, CinemaScene* player, GolRender
     }
 }
 
-// Draws the text into the rectangle, tinted while the element has a colour.
-void CinemaText::drawContent(GolRenderDevice* dev, s32 x, s32 y, s32 w, s32 h, f32 scaleX,
-                          f32 scaleY) {
-    ColorRGBA white;
-
-    if (flags & 0x100) {
-        font->color = color;
-    }
-    if (text != NULL) {
-        dev->drawCString(text, font, x, y, scaleX, scaleY, 0, 0);
-    } else {
-        dev->drawString(&string, font, x, y, scaleX, scaleY, 0, 0);
-    }
-    if (flags & 0x100) {
-        white.r = 0xFF;
-        white.g = 0xFF;
-        white.b = 0xFF;
-        white.a = 0xFF;
-        font->color = white;
-    }
+void CinemaText_SetHeapId(s32 heap) {
+    gCinemaTextHeapId = heap;
 }
 
-void CinemaText::measure(s32* width, s32* height) {
-    if (text != NULL) {
-        font->measureCString((u8*)text, width, height);
-    } else {
-        font->measureString(&string, width, height);
+CinemaText::CinemaText() {
+    initText();
+}
+
+CinemaText::~CinemaText() {
+    resetText();
+}
+
+void CinemaText::initText() {
+    text = NULL;
+    font = NULL;
+    name[0] = '\0';
+    unk50 = 0;
+    unk6C = 0;
+    initScreen();
+}
+
+// Fetches the string-table entry (unless the element has its own text) and finds the font.
+void CinemaText::bindText(CinemaScene* player, GolRenderDevice* dev) {
+    char msg[0x40];
+
+    if (text == NULL) {
+        if (player->stringTableCount <= (u32)unk50) {
+            __assert("", 0, 0, 0);
+        }
+        player->getStringTable((u16)unk50)->copyTo(&string, unk6C);
+    }
+    font = dev->findFont(name);
+    if (font == NULL) {
+        strncpy(msg, name, 8);
+        msg[8] = '\0';
+        strcat(msg, ": Unable to find font");
+        __assert("", 0, 0, 0);
     }
 }
 
@@ -104,42 +114,32 @@ void CinemaText::resetText() {
     reset();
 }
 
-// Fetches the string-table entry (unless the element has its own text) and finds the font.
-void CinemaText::bindText(CinemaScene* player, GolRenderDevice* dev) {
-    char msg[0x40];
-
-    if (text == NULL) {
-        if (player->stringTableCount <= (u32)unk50) {
-            __assert("", 0, 0, 0);
-        }
-        player->getStringTable((u16)unk50)->copyTo(&string, unk6C);
-    }
-    font = dev->findFont(name);
-    if (font == NULL) {
-        strncpy(msg, name, 8);
-        msg[8] = '\0';
-        strcat(msg, ": Unable to find font");
-        __assert("", 0, 0, 0);
+void CinemaText::measure(s32* width, s32* height) {
+    if (text != NULL) {
+        font->measureCString((u8*)text, width, height);
+    } else {
+        font->measureString(&string, width, height);
     }
 }
 
-void CinemaText::initText() {
-    text = NULL;
-    font = NULL;
-    name[0] = '\0';
-    unk50 = 0;
-    unk6C = 0;
-    initScreen();
-}
+// Draws the text into the rectangle, tinted while the element has a colour.
+void CinemaText::drawContent(GolRenderDevice* dev, s32 x, s32 y, s32 w, s32 h, f32 scaleX,
+                          f32 scaleY) {
+    ColorRGBA white;
 
-CinemaText::~CinemaText() {
-    resetText();
-}
-
-CinemaText::CinemaText() {
-    initText();
-}
-
-void CinemaText_SetHeapId(s32 heap) {
-    gCinemaTextHeapId = heap;
+    if (flags & 0x100) {
+        font->color = color;
+    }
+    if (text != NULL) {
+        dev->drawCString(text, font, x, y, scaleX, scaleY, 0, 0);
+    } else {
+        dev->drawString(&string, font, x, y, scaleX, scaleY, 0, 0);
+    }
+    if (flags & 0x100) {
+        white.r = 0xFF;
+        white.g = 0xFF;
+        white.b = 0xFF;
+        white.a = 0xFF;
+        font->color = white;
+    }
 }

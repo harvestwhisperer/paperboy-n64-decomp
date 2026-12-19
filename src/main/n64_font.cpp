@@ -122,13 +122,30 @@ void N64Font::selectStrip(s32 idx) {
     }
 }
 
-void N64Font::endDraw() {
-    if (this->dlStart != NULL) {
-        gDPPipeSync(this->dl++);
-        gDPSetTexturePersp(this->dl++, G_TP_PERSP);
-        ctxDisplayList(this->device)->commit(this->dl - this->dlStart);
-        *ctxField14C(this->device) = 0;
+N64Font::N64Font() {
+    this->surfaces = NULL;
+    this->device = NULL;
+    this->dlStart = NULL;
+    this->dl = NULL;
+}
+
+N64Font::~N64Font() {
+    this->free();
+}
+
+void N64Font::free() {
+    if (this->surfaces != NULL) {
+        delete[] this->surfaces;
+        this->surfaces = NULL;
     }
+    this->device = NULL;
+    this->dlStart = NULL;
+    this->dl = NULL;
+    this->GolFontBase::free();
+}
+
+GolSurface* N64Font::getStrip(s32 idx) {
+    return &this->surfaces[idx];
 }
 
 void N64Font::drawGlyph(GolRect* src, GolRect* dst) {
@@ -159,28 +176,11 @@ void N64Font::drawGlyph(GolRect* src, GolRect* dst) {
     }
 }
 
-GolSurface* N64Font::getStrip(s32 idx) {
-    return &this->surfaces[idx];
-}
-
-void N64Font::free() {
-    if (this->surfaces != NULL) {
-        delete[] this->surfaces;
-        this->surfaces = NULL;
+void N64Font::endDraw() {
+    if (this->dlStart != NULL) {
+        gDPPipeSync(this->dl++);
+        gDPSetTexturePersp(this->dl++, G_TP_PERSP);
+        ctxDisplayList(this->device)->commit(this->dl - this->dlStart);
+        *ctxField14C(this->device) = 0;
     }
-    this->device = NULL;
-    this->dlStart = NULL;
-    this->dl = NULL;
-    this->GolFontBase::free();
-}
-
-N64Font::~N64Font() {
-    this->free();
-}
-
-N64Font::N64Font() {
-    this->surfaces = NULL;
-    this->device = NULL;
-    this->dlStart = NULL;
-    this->dl = NULL;
 }

@@ -270,41 +270,110 @@ void MusSoundBank::pause() {
     }
 }
 
-MusAudioDriver* MusSoundBank::getDriver() {
+MusSoundBank* MusSoundBank::getNext() {
+    return this->next;
+}
+
+void MusSoundBank::setNext(MusSoundBank* next) {
+    this->next = next;
+}
+
+void MusSoundBank::setOwner(MusAudioDriver* owner) {
+    this->owner = owner;
+}
+
+MusAudioDriver* MusSoundBank::getOwner() {
     return this->owner;
 }
 
-// Resumes the allocated looping sounds.
-void MusSoundBank::resume() {
-    {
-        MusSoundVoice* v;
-        for (v = this->voices; v != NULL; v = v->next) {
-            v->resume();
-        }
-    }
-    {
-        MusSoundSource* src;
-        for (src = this->sources; src != NULL; src = src->next) {
-            ::resume(src);
+u8* MusSoundBank::getPtrBank() {
+    return this->ptrBank;
+}
+
+u8* MusSoundBank::getFxBank() {
+    return this->fxBank;
+}
+
+MusSoundBank::MusSoundBank() {
+    this->fxBank = NULL;
+    this->ptrBank = NULL;
+    this->clear();
+}
+
+MusSoundBank::~MusSoundBank() {
+    this->unload();
+}
+
+void MusSoundBank::clear() {
+    this->numEffects = 0;
+    this->owner = NULL;
+    this->next = NULL;
+    this->voices = NULL;
+    this->sources = NULL;
+    this->waveBank = NULL;
+}
+
+s32 MusSoundBank::isLoaded() {
+    return this->ptrBank != NULL;
+}
+
+s32 MusSoundBank::getEffectCount() {
+    return this->numEffects;
+}
+
+void MusSoundBank_SetHeapId(s32 heapId) {
+    gSoundBankHeapId = heapId;
+}
+
+// Plays an effect once from a free pooled voice.
+void MusSoundBank::playEffect(s32 effect) {
+    u32 i;
+    if ((u32)effect < (u32)this->numEffects) {
+        for (i = 0; i < 48; i++) {
+            if (!(inUse(&this->voicePool[i]))) {
+                setBank(&this->voicePool[i], this);
+                this->voicePool[i].init(effect);
+                this->voicePool[i].start(0);
+                return;
+            }
         }
     }
 }
 
-void MusSoundBank::destroySource(MusSoundSource* src) {
-    MusSoundSource* prev = NULL;
-    MusSoundSource* cur;
-    cur = this->sources;
+MusSoundVoice* MusSoundBank::createVoice(s32 effect) {
+    MusSoundVoice* v;
+    if ((u32)effect >= (u32)this->numEffects) {
+        effect = 0;
+    }
+    Heap_PushId(gSoundBankHeapId);
+    v = new MusSoundVoice();
+    Heap_PopId();
+    if (v == NULL) {
+        __assert("", 0, 0, 0);
+    }
+    setBank(v, this);
+    v->next = this->voices;
+    this->voices = v;
+    v->init(effect);
+    v->setVolume(1.0f);
+    return v;
+}
+
+void MusSoundBank::destroyVoice(MusSoundVoice* v) {
+    MusSoundVoice* prev = NULL;
+    MusSoundVoice* cur;
+    cur = this->voices;
     while (1) {
         if (cur == NULL) {
             break;
         }
-        if (cur == src) {
+        if (cur == v) {
             if (prev == NULL) {
-                this->sources = cur->next;
+                this->voices = cur->next;
             } else {
                 prev->next = cur->next;
             }
-            cur->releaseVoice();
+            cur->release();
             delete cur;
             return;
         }
@@ -332,21 +401,21 @@ MusSoundSource* MusSoundBank::createSource(s32 effect) {
     return src;
 }
 
-void MusSoundBank::destroyVoice(MusSoundVoice* v) {
-    MusSoundVoice* prev = NULL;
-    MusSoundVoice* cur;
-    cur = this->voices;
+void MusSoundBank::destroySource(MusSoundSource* src) {
+    MusSoundSource* prev = NULL;
+    MusSoundSource* cur;
+    cur = this->sources;
     while (1) {
         if (cur == NULL) {
             break;
         }
-        if (cur == v) {
+        if (cur == src) {
             if (prev == NULL) {
-                this->voices = cur->next;
+                this->sources = cur->next;
             } else {
                 prev->next = cur->next;
             }
-            cur->release();
+            cur->releaseVoice();
             delete cur;
             return;
         }
@@ -355,91 +424,22 @@ void MusSoundBank::destroyVoice(MusSoundVoice* v) {
     }
 }
 
-MusSoundVoice* MusSoundBank::createVoice(s32 effect) {
-    MusSoundVoice* v;
-    if ((u32)effect >= (u32)this->numEffects) {
-        effect = 0;
+// Resumes the allocated looping sounds.
+void MusSoundBank::resume() {
+    {
+        MusSoundVoice* v;
+        for (v = this->voices; v != NULL; v = v->next) {
+            v->resume();
+        }
     }
-    Heap_PushId(gSoundBankHeapId);
-    v = new MusSoundVoice();
-    Heap_PopId();
-    if (v == NULL) {
-        __assert("", 0, 0, 0);
-    }
-    setBank(v, this);
-    v->next = this->voices;
-    this->voices = v;
-    v->init(effect);
-    v->setVolume(1.0f);
-    return v;
-}
-
-// Plays an effect once from a free pooled voice.
-void MusSoundBank::playEffect(s32 effect) {
-    u32 i;
-    if ((u32)effect < (u32)this->numEffects) {
-        for (i = 0; i < 48; i++) {
-            if (!(inUse(&this->voicePool[i]))) {
-                setBank(&this->voicePool[i], this);
-                this->voicePool[i].init(effect);
-                this->voicePool[i].start(0);
-                return;
-            }
+    {
+        MusSoundSource* src;
+        for (src = this->sources; src != NULL; src = src->next) {
+            ::resume(src);
         }
     }
 }
 
-void MusSoundBank_SetHeapId(s32 heapId) {
-    gSoundBankHeapId = heapId;
-}
-
-s32 MusSoundBank::getEffectCount() {
-    return this->numEffects;
-}
-
-s32 MusSoundBank::isLoaded() {
-    return this->ptrBank != NULL;
-}
-
-void MusSoundBank::clear() {
-    this->numEffects = 0;
-    this->owner = NULL;
-    this->next = NULL;
-    this->voices = NULL;
-    this->sources = NULL;
-    this->waveBank = NULL;
-}
-
-MusSoundBank::~MusSoundBank() {
-    this->unload();
-}
-
-MusSoundBank::MusSoundBank() {
-    this->fxBank = NULL;
-    this->ptrBank = NULL;
-    this->clear();
-}
-
-u8* MusSoundBank::getFxBank() {
-    return this->fxBank;
-}
-
-u8* MusSoundBank::getPtrBank() {
-    return this->ptrBank;
-}
-
-MusAudioDriver* MusSoundBank::getOwner() {
+MusAudioDriver* MusSoundBank::getDriver() {
     return this->owner;
-}
-
-void MusSoundBank::setOwner(MusAudioDriver* owner) {
-    this->owner = owner;
-}
-
-void MusSoundBank::setNext(MusSoundBank* next) {
-    this->next = next;
-}
-
-MusSoundBank* MusSoundBank::getNext() {
-    return this->next;
 }

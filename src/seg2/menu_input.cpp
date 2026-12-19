@@ -100,13 +100,8 @@ s32 MenuInput::processEvents() {
     return -1;
 }
 
-void MenuInput::updateAnalog(s32 a) {
-}
-
-void MenuInput::vfunc5() {
-}
-
-void MenuInput::clearState() {
+void MenuInput::func_800D6148(s32 value) {
+    unk6C = value;
 }
 
 void MenuInput::reset() {
@@ -121,6 +116,11 @@ void MenuInput::reset() {
     clearState();
 }
 
-void MenuInput::func_800D6148(s32 value) {
-    unk6C = value;
+void MenuInput::clearState() {
+}
+
+void MenuInput::vfunc5() {
+}
+
+void MenuInput::updateAnalog(s32 a) {
 }

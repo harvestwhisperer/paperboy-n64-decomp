@@ -39,6 +39,25 @@ void GolImgFileWriter::open(const char* filename) {
     }
 }
 
+PackedColor::PackedColor() {
+    r = 0xFF;
+    g = 0xFF;
+    b = 0xFF;
+    a = 0xFF;
+}
+
+void PackedColor::set(PackedColor c) {
+    *this = c;
+}
+
+GolImgFileWriter::GolImgFileWriter() {
+    path = NULL;
+}
+
+GolImgFileWriter::~GolImgFileWriter() {
+    close();
+}
+
 void GolImgFileWriter::close() {
     if (path != NULL) {
         delete[] path;
@@ -47,23 +66,4 @@ void GolImgFileWriter::close() {
     if (file.isOpen()) {
         file.close();
     }
-}
-
-GolImgFileWriter::~GolImgFileWriter() {
-    close();
-}
-
-GolImgFileWriter::GolImgFileWriter() {
-    path = NULL;
-}
-
-void PackedColor::set(PackedColor c) {
-    *this = c;
-}
-
-PackedColor::PackedColor() {
-    r = 0xFF;
-    g = 0xFF;
-    b = 0xFF;
-    a = 0xFF;
 }

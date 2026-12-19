@@ -1,8 +1,6 @@
 #ifndef SURFACE_GOL_ATTACHED_SURFACE_H
 #define SURFACE_GOL_ATTACHED_SURFACE_H
 
-#pragma interface
-
 #include "common.h"
 #include "types/gol_surface.h"
 

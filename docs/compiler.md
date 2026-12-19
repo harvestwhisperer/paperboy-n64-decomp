@@ -1514,3 +1514,5 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   strings, a callee it calls (`jal`: defined after it) or inlines (defined before it) decide it (`read__21GolModelMaterialTable...`, 1 place of 10).
 - Two vtables in one `.rodata`, the second class's strings between them at a 16-aligned address: two objects (`cinema_image`).
 - A long run of strings no code refers to is an unused inline function's literals, not padding (padding is under 16 bytes): `object_desc`.
+- The whole game is probably `-O3`: 142 of the last 189 `-O2` TUs match at `-O3` with their functions put as large ones in ROM order, then small ones in reverse ROM order.
+  Open: the 20 that don't (`research/decomp/pass18.md`).

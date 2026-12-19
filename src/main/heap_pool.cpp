@@ -97,53 +97,57 @@ void HeapPool::free(s32 idx) {
     this->heaps[idx].reset();
 }
 
-u32 HeapPool::maxFreeSize() {
-    FreeRegion* r = this->freeList;
-    s32 maxSize = 0;
-    if (r != NULL) {
-        do {
-            if (maxSize < r->size) {
-                maxSize = r->size;
-            }
-            r = r->next;
-        } while (r != NULL);
-    }
-    return maxSize & ~0x3F;
+HeapPool::HeapPool() {
+    this->base = NULL;
+    this->freeList = NULL;
+    this->usableSize = 0;
+    this->idCounter = 0;
 }
 
-void HeapPool::bumpId(s32 idx) {
-    this->idCounter++;
-    this->ids[idx] = this->idCounter;
+void HeapPool::init(u8* base, u32 size, u32 alignShift) {
+    if (this->usableSize != 0) {
+        this->reset();
+    }
+    this->base = (u8*)ALIGN_UP(base, 0x40);
+    this->usableSize = size - (this->base - base);
+    this->freeList = (FreeRegion*)this->base;
+    this->freeList->size = size;
+    this->freeList->next = NULL;
+    this->freeList->prev = NULL;
+    memset(&this->ids[0], 0, 0x40);
 }
 
-void HeapPool::mergeIds(s32 idxA, s32 idxB) {
-    this->idCounter++;
-    u32 newId = this->idCounter;
-    u32 oldId;
-    u32 j;
-    oldId = this->ids[idxA];
-    for (j = 0; j < 16; j++) {
-        if (this->ids[j] == oldId) {
-            this->ids[j] = newId;
-        }
-    }
-    oldId = this->ids[idxB];
-    for (j = 0; j < 16; j++) {
-        if (this->ids[j] == oldId) {
-            this->ids[j] = newId;
-        }
-    }
-}
-
-void HeapPool::freePtr(void* ptr) {
+void HeapPool::reset() {
     for (u32 i = 0; i < 16; i++) {
         if (this->heaps[i].getSize() != 0) {
-            if (ptr >= this->heaps[i].getBase() && ptr < this->heaps[i].getEnd()) {
-                this->heaps[i].free(ptr);
-                return;
-            }
+            this->heaps[i].reset();
         }
     }
+    this->base = NULL;
+    this->usableSize = 0;
+}
+
+s32 HeapPool::bind(u32 size, u8* base, u32 alignShift) {
+    u8* alignedBase = (u8*)ALIGN_UP(base, 0x40);
+    u32 adjustedSize = size - (alignedBase - base);
+    u32 i;
+    for (i = 0; i < 16; i++) {
+        if (this->heaps[i].getSize() == 0) {
+            break;
+        }
+    }
+    if (i >= 16) {
+        __assert("", NULL, 0, NULL);
+    }
+    this->heaps[i].bind(alignedBase, adjustedSize, i, alignShift);
+    this->used[i] = 0;
+    this->idCounter++;
+    this->ids[i] = this->idCounter;
+    return i;
+}
+
+void HeapPool::initHeap(s32 idx) {
+    this->heaps[idx].init();
 }
 
 void* HeapPool::allocFrom(s32 idx, u32 size) {
@@ -166,57 +170,53 @@ void* HeapPool::allocFrom(s32 idx, u32 size) {
     return NULL;
 }
 
-void HeapPool::initHeap(s32 idx) {
-    this->heaps[idx].init();
-}
-
-s32 HeapPool::bind(u32 size, u8* base, u32 alignShift) {
-    u8* alignedBase = (u8*)ALIGN_UP(base, 0x40);
-    u32 adjustedSize = size - (alignedBase - base);
-    u32 i;
-    for (i = 0; i < 16; i++) {
-        if (this->heaps[i].getSize() == 0) {
-            break;
-        }
-    }
-    if (i >= 16) {
-        __assert("", NULL, 0, NULL);
-    }
-    this->heaps[i].bind(alignedBase, adjustedSize, i, alignShift);
-    this->used[i] = 0;
-    this->idCounter++;
-    this->ids[i] = this->idCounter;
-    return i;
-}
-
-void HeapPool::reset() {
+void HeapPool::freePtr(void* ptr) {
     for (u32 i = 0; i < 16; i++) {
         if (this->heaps[i].getSize() != 0) {
-            this->heaps[i].reset();
+            if (ptr >= this->heaps[i].getBase() && ptr < this->heaps[i].getEnd()) {
+                this->heaps[i].free(ptr);
+                return;
+            }
         }
     }
-    this->base = NULL;
-    this->usableSize = 0;
 }
 
-void HeapPool::init(u8* base, u32 size, u32 alignShift) {
-    if (this->usableSize != 0) {
-        this->reset();
+void HeapPool::mergeIds(s32 idxA, s32 idxB) {
+    this->idCounter++;
+    u32 newId = this->idCounter;
+    u32 oldId;
+    u32 j;
+    oldId = this->ids[idxA];
+    for (j = 0; j < 16; j++) {
+        if (this->ids[j] == oldId) {
+            this->ids[j] = newId;
+        }
     }
-    this->base = (u8*)ALIGN_UP(base, 0x40);
-    this->usableSize = size - (this->base - base);
-    this->freeList = (FreeRegion*)this->base;
-    this->freeList->size = size;
-    this->freeList->next = NULL;
-    this->freeList->prev = NULL;
-    memset(&this->ids[0], 0, 0x40);
+    oldId = this->ids[idxB];
+    for (j = 0; j < 16; j++) {
+        if (this->ids[j] == oldId) {
+            this->ids[j] = newId;
+        }
+    }
 }
 
-HeapPool::HeapPool() {
-    this->base = NULL;
-    this->freeList = NULL;
-    this->usableSize = 0;
-    this->idCounter = 0;
+void HeapPool::bumpId(s32 idx) {
+    this->idCounter++;
+    this->ids[idx] = this->idCounter;
+}
+
+u32 HeapPool::maxFreeSize() {
+    FreeRegion* r = this->freeList;
+    s32 maxSize = 0;
+    if (r != NULL) {
+        do {
+            if (maxSize < r->size) {
+                maxSize = r->size;
+            }
+            r = r->next;
+        } while (r != NULL);
+    }
+    return maxSize & ~0x3F;
 }
 
 // The linker filled the rest of the word after the TU's one literal with junk.

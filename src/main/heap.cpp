@@ -132,14 +132,41 @@ void Heap::free(void* ptr) {
     }
 }
 
-s32 Heap::freeBlockCount() {
-    HeapBlock* b = this->freeList;
-    s32 count = 0;
-    while (b != NULL) {
-        count++;
-        b = b->nextFree;
-    }
-    return count;
+Heap::Heap() {
+    this->base = NULL;
+    this->size = 0;
+    this->used = 0;
+    this->alignShift = 0;
+    this->id = 0;
+    this->freeList = NULL;
+}
+
+void Heap::bind(u8* base, u32 size, u32 id, u32 alignShift) {
+    this->base = base;
+    this->size = size;
+    this->id = id;
+    this->alignShift = alignShift;
+    this->init();
+}
+
+void Heap::init() {
+    this->used = 0;
+    this->freeList = (HeapBlock*)this->base;
+    this->freeList->size = this->size;
+    this->freeList->used = 0;
+    this->freeList->id = this->id;
+    this->freeList->prevPhys = NULL;
+    this->freeList->nextFree = NULL;
+    this->freeList->prevFree = NULL;
+}
+
+void Heap::reset() {
+    this->base = NULL;
+    this->size = 0;
+    this->used = 0;
+    this->alignShift = 0;
+    this->id = 0;
+    this->freeList = NULL;
 }
 
 u32 Heap::maxFreeBlockSize() {
@@ -156,39 +183,12 @@ u32 Heap::maxFreeBlockSize() {
     return maxSize;
 }
 
-void Heap::reset() {
-    this->base = NULL;
-    this->size = 0;
-    this->used = 0;
-    this->alignShift = 0;
-    this->id = 0;
-    this->freeList = NULL;
-}
-
-void Heap::init() {
-    this->used = 0;
-    this->freeList = (HeapBlock*)this->base;
-    this->freeList->size = this->size;
-    this->freeList->used = 0;
-    this->freeList->id = this->id;
-    this->freeList->prevPhys = NULL;
-    this->freeList->nextFree = NULL;
-    this->freeList->prevFree = NULL;
-}
-
-void Heap::bind(u8* base, u32 size, u32 id, u32 alignShift) {
-    this->base = base;
-    this->size = size;
-    this->id = id;
-    this->alignShift = alignShift;
-    this->init();
-}
-
-Heap::Heap() {
-    this->base = NULL;
-    this->size = 0;
-    this->used = 0;
-    this->alignShift = 0;
-    this->id = 0;
-    this->freeList = NULL;
+s32 Heap::freeBlockCount() {
+    HeapBlock* b = this->freeList;
+    s32 count = 0;
+    while (b != NULL) {
+        count++;
+        b = b->nextFree;
+    }
+    return count;
 }

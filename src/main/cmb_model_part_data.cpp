@@ -59,27 +59,6 @@ void CmbModelPartData::read(GolFileParser* parser) {
     }
 }
 
-void CmbModelPartData::setPos(f32* src) {
-    pos[0] = src[0];
-    pos[1] = src[1];
-    pos[2] = src[2];
-}
-
-void CmbModelPartData::getPos(f32* dst) {
-    dst[0] = pos[0];
-    dst[1] = pos[1];
-    dst[2] = pos[2];
-}
-
-f32 CmbModelPartData::wrapValue(f32 value) {
-    f32 limit = loopFrames;
-    if (value >= limit) {
-        s32 n = (s32)(value / limit);
-        value -= limit * n;
-    }
-    return value;
-}
-
 CmbModelPartData::CmbModelPartData() {
     frames = 0;
     loopFrames = 0;
@@ -95,4 +74,25 @@ CmbModelPartData::CmbModelPartData() {
     pos[1] = 0.0f;
     pos[2] = 0.0f;
     bounds.radius = 4.999999967e+36f;
+}
+
+f32 CmbModelPartData::wrapValue(f32 value) {
+    f32 limit = loopFrames;
+    if (value >= limit) {
+        s32 n = (s32)(value / limit);
+        value -= limit * n;
+    }
+    return value;
+}
+
+void CmbModelPartData::getPos(f32* dst) {
+    dst[0] = pos[0];
+    dst[1] = pos[1];
+    dst[2] = pos[2];
+}
+
+void CmbModelPartData::setPos(f32* src) {
+    pos[0] = src[0];
+    pos[1] = src[1];
+    pos[2] = src[2];
 }
