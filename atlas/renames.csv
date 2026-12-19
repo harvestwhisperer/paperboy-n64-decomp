@@ -10504,3 +10504,5 @@ date,old,new,reason
 2026-12-19,sStrictPathMotionUp,D_800BB880,"pooled literal (0, 0, 1)"
 2026-12-19,sWanderMotionUp,D_800BB8EC,"pooled literal (0, 0, 1)"
 2026-12-19,sAnimationMotionUp,D_800BB970,"pooled literal (0, 0, 1)"
+2026-12-19,updateFrame__6N64App,updateFrame__6N64AppPv,"runFrame__11GameSession passes it the session, which it ignores"
+2026-12-19,updateFrameRate__10RoundClock,updateFrameRate__10RoundClockl,"update__11GameSession passes it the elapsed time, which it ignores"

@@ -227,7 +227,7 @@ void RoundClock::update(u32 ms) {
 }
 
 // Measures the frame rate over the last 15 frames.
-void RoundClock::updateFrameRate() {
+void RoundClock::updateFrameRate(s32 dt) {
     u32 now;
     s32 sum;
     u32 i;

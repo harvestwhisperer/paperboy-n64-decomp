@@ -106,6 +106,10 @@ O3_SRCS := \
     src/seg2/forward_motion.cpp \
     src/seg2/game_object_manager.cpp \
     src/seg2/homing_motion.cpp \
+    src/seg2/game_object.cpp \
+    src/seg2/game_object_manager.cpp \
+    src/seg2/game_session_frame.cpp \
+    src/seg2/game_settings.cpp \
     src/seg2/house.cpp \
     src/seg2/input_handler.cpp \
     src/seg2/input_router.cpp \
@@ -115,11 +119,13 @@ O3_SRCS := \
     src/seg2/obb_loader.cpp \
     src/seg2/object_group.cpp \
     src/seg2/object_record.cpp \
+    src/seg2/paper_state.cpp \
     src/seg2/particle_effect.cpp \
     src/seg2/particle_system.cpp \
     src/seg2/path.cpp \
     src/seg2/player.cpp \
     src/seg2/player_input.cpp \
+    src/seg2/pregame_state.cpp \
     src/seg2/region.cpp \
     src/seg2/round_clock.cpp \
     src/seg2/round_hud.cpp \
@@ -138,6 +144,7 @@ O3_SRCS := \
     src/seg2/ui_element.cpp \
     src/seg2/wander_motion.cpp \
     src/seg2/world_collision.cpp \
+    src/seg2/world_object.cpp \
     src/seg3/level_sign.cpp \
     src/seg3/material_anim.cpp \
     src/seg3/menu_name_entry.cpp \

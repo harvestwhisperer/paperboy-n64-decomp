@@ -89,15 +89,20 @@ void GameObject::release() {
 // Whether this object touches `other`: never its parent or child or a sibling; through their
 // world objects when they have them (with the depth test unless either is GAMEOBJ_NO_Z and
 // collides in 2D), else as plain world entities.
-#ifdef NON_MATCHING
-s32 GameObject::testCollision(GameObject* other, f32* depth, Vec3f* normal, Vec3f* point) {  // differs: the parents are compared through a0/a1 copies in the ROM; branch layout
+s32 GameObject::testCollision(GameObject* other, f32* depth, Vec3f* normal, Vec3f* point) {
     s32 useZ;
     s32 flat;
-    GameObject* myParent = parent;
-    GameObject* otherParent = other->parent;
+    GameObject* myParent = getParent();
+    GameObject* otherParent = other->getParent();
 
     if (myParent != NULL || otherParent != NULL) {
-        if (other == myParent || this == otherParent || myParent == otherParent) {
+        if (other == myParent) {
+            return 0;
+        }
+        if (this == otherParent) {
+            return 0;
+        }
+        if (myParent == otherParent) {
             return 0;
         }
     }
@@ -138,9 +143,6 @@ s32 GameObject::testCollision(GameObject* other, f32* depth, Vec3f* normal, Vec3
     normal->z = 0.0f;
     return overlaps(other);
 }
-#else
-INCLUDE_ASM("src/seg2/game_object", testCollision__10GameObjectP10GameObjectPfP5Vec3fT3);
-#endif
 
 // Places this child where its offset and orientation put it in the parent's frame.
 void GameObject::followParent(GameObject* parent) {
@@ -155,12 +157,23 @@ void GameObject::followParent(GameObject* parent) {
     moveTo(&pos, 0);
 }
 
-#ifdef NON_MATCHING
+static inline void vec3_add(Vec3f* out, Vec3f* a, Vec3f* b) {
+    out->x = a->x + b->x;
+    out->y = a->y + b->y;
+    out->z = a->z + b->z;
+}
+
+static inline void vec3_scaleBy(Vec3f* v, f32 s) {
+    v->x *= s;
+    v->y *= s;
+    v->z *= s;
+}
+
 // Makes the object `name` of the object list and attaches it to this one: placed at `local`
 // (in this object's frame), turned like this object, with this object's vfunc33 vector plus
 // its forward/side/up axes scaled by `axes`.
-void GameObject::shoot(Vec3f* axes, Vec3f* local, const char* name) {  // differs: draft
-    char buf[0x58];
+void GameObject::shoot(Vec3f* axes, Vec3f* local, const char* name) {
+    char buf[8];
     Vec3f pos;
     Vec3f vec;
     Vec3f fwdPart;
@@ -175,7 +188,7 @@ void GameObject::shoot(Vec3f* axes, Vec3f* local, const char* name) {  // differ
 
     Name8_Copy(buf, name);
     child = gGameObjectManager->makeObject(gObjectRecordList->add(gObjectDescDb->find(buf)), 1);
-    if (child->flags & GAMEOBJ_INSTANCED) {
+    if (child->isInstanced()) {
         child->makeGroups();
         child->startObject();
     }
@@ -186,38 +199,25 @@ void GameObject::shoot(Vec3f* axes, Vec3f* local, const char* name) {  // differ
     side.y = fwd.z * up.x - fwd.x * up.z;
     side.z = fwd.x * up.y - fwd.y * up.x;
     localToWorldDir(local, &moved);
-    pos.x += moved.x;
-    pos.y += moved.y;
-    pos.z += moved.z;
+    vec3_add(&pos, &pos, &moved);
     fwdPart = fwd;
     upPart = up;
     sidePart = side;
-    fwdPart.x *= axes->x;
-    fwdPart.y *= axes->x;
-    fwdPart.z *= axes->x;
-    sidePart.x *= axes->y;
-    sidePart.y *= axes->y;
-    sidePart.z *= axes->y;
-    upPart.x *= axes->z;
-    upPart.y *= axes->z;
-    upPart.z *= axes->z;
-    vec.x += fwdPart.x;
-    vec.y += fwdPart.y;
-    vec.z += fwdPart.z;
-    vec.x += upPart.x;
-    vec.y += upPart.y;
-    vec.z += upPart.z;
-    vec.x += sidePart.x;
-    vec.y += sidePart.y;
-    vec.z += sidePart.z;
+    vec3_scaleBy(&fwdPart, axes->x);
+    vec3_scaleBy(&sidePart, axes->y);
+    vec3_scaleBy(&upPart, axes->z);
+    vec3_add(&vec, &vec, &fwdPart);
+    vec3_add(&vec, &vec, &upPart);
+    vec3_add(&vec, &vec, &sidePart);
     child->parent = this;
     child->turnTo(&fwd, &up);
     child->moveTo(&pos, 1);
     child->setMotion(&vec, f);
 }
-#else
-INCLUDE_ASM("src/seg2/game_object", shoot__10GameObjectP5Vec3fT1PCc);
-#endif
+
+static inline GameSubContext* subContext() {
+    return gGameSubContext;
+}
 
 // Drops a coin ("GIcoin") 20 units above the object, once per level (the level's list of
 // objects that gave theirs) and once per object.
@@ -227,10 +227,10 @@ void GameObject::dropCoin() {
     }
     if (!isCoinDropped()) {
         s8 index = gLevelTable->findId((s32)this);
-        if (!gGameSubContext->testLevelFlag(index)) {
+        if (!subContext()->testLevelFlag(index)) {
             Vec3f dir;
-            gGameSubContext->setLevelFlag(index);
-            flags |= GAMEOBJ_COIN_DROPPED;
+            subContext()->setLevelFlag(index);
+            setCoinDropped(TRUE);
             memset(&dir, 0, sizeof(dir));
             Vec3f offset = { 0.0f, 20.0f, 0.0f };
             shoot(&offset, &dir, "GIcoin");
@@ -245,26 +245,22 @@ static inline void setSphereScale(GameObject* sphere, f32 scale) {
     e->scale = scale;
 }
 
-// The inline members below and after setVertexColors are emitted after the vtable, in reverse
-// order of definition, followed by the header's in-class members (#pragma implementation); a
-// caller defined after one of them inlines it (unhide: restore; restore: appear; remove:
-// disappear).
-inline GameObject::GameObject() : obj(NULL), effects(NULL), props(NULL), desc(NULL), items(NULL), spheres(NULL), blobs(NULL), values(NULL), children(NULL), next(NULL), parent(NULL), numChildren(0), flags(GAMEOBJ_ACTIVE | GAMEOBJ_SOUND_4 | GAMEOBJ_LISTED) {
+GameObject::GameObject() : obj(NULL), effects(NULL), props(NULL), desc(NULL), items(NULL), spheres(NULL), blobs(NULL), values(NULL), children(NULL), next(NULL), parent(NULL), numChildren(0), flags(GAMEOBJ_ACTIVE | GAMEOBJ_SOUND_4 | GAMEOBJ_LISTED) {
     unkC8 = 0xA0;
     unkD0 = 0;
 }
 
-inline GameObject::~GameObject() {
+GameObject::~GameObject() {
 }
 
-inline void GameObject::setWorldObject(WorldObject* obj) {
+void GameObject::setWorldObject(WorldObject* obj) {
     this->obj = obj;
     if (obj != NULL) {
         setRadius(obj->obj->getRadius());
     }
 }
 
-inline void GameObject::allocChildren(u32 count) {
+void GameObject::allocChildren(u32 count) {
     numChildren = count;
     if (count != 0) {
         children = new GameObject*[count];
@@ -273,17 +269,17 @@ inline void GameObject::allocChildren(u32 count) {
     }
 }
 
-inline void GameObject::setChild(s32 i, GameObject* child) {
+void GameObject::setChild(s32 i, GameObject* child) {
     children[i] = child;
 }
 
-inline void GameObject::advance(s32 steps) {
+void GameObject::advance(s32 steps) {
     if (effects != NULL) {
         effects->update(steps);
     }
 }
 
-inline s32 GameObject::render() {
+s32 GameObject::render() {
     s32 r;
 
     if (!(flags & GAMEOBJ_ACTIVE)) {
@@ -296,22 +292,22 @@ inline s32 GameObject::render() {
     return r;
 }
 
-inline void GameObject::appear() {
+void GameObject::appear() {
     flags |= GAMEOBJ_ACTIVE;
 }
 
-inline void GameObject::disappear() {
+void GameObject::disappear() {
     flags &= ~GAMEOBJ_ACTIVE;
 }
 
-inline void GameObject::remove() {
+void GameObject::remove() {
     flags |= GAMEOBJ_REMOVED;
     disappear();
     setPassThrough();
 }
 
 // Puts the object back into the world.
-inline void GameObject::restore() {
+void GameObject::restore() {
     flags &= ~GAMEOBJ_REMOVED;
     if (!GameObject_IsActive()) {
         appear();
@@ -321,71 +317,71 @@ inline void GameObject::restore() {
     }
 }
 
-inline void GameObject::hide() {
+void GameObject::hide() {
     flags |= GAMEOBJ_HIDDEN;
     remove();
 }
 
 // Shows the object again (after vfunc39), back in the world if it was removed.
-inline void GameObject::unhide() {
+void GameObject::unhide() {
     flags &= ~GAMEOBJ_HIDDEN;
     if (isRemoved()) {
         restore();
     }
 }
 
-inline void GameObject::setPassThrough() {
+void GameObject::setPassThrough() {
     gCollisionManager->table.remove(this);
     flags |= GAMEOBJ_LISTED;
 }
 
-inline void GameObject::clearPassThrough() {
+void GameObject::clearPassThrough() {
     if (isPassThrough() && *(s32*)((u8*)desc + 0x84) == 0) {
         gCollisionManager->table.insert(this);
         flags &= ~GAMEOBJ_LISTED;
     }
 }
 
-inline s32 GameObject::collidesWith(GameObject* other, f32* depth, Vec3f* normal, Vec3f* point) {
+s32 GameObject::collidesWith(GameObject* other, f32* depth, Vec3f* normal, Vec3f* point) {
     if (isPassThrough() || other->isPassThrough()) {
         return 0;
     }
     return testCollision(other, depth, normal, point);
 }
 
-inline void GameObject::getObjectCenter(Vec3f* out) {
+void GameObject::getObjectCenter(Vec3f* out) {
     obj->obj->getPos(out);
 }
 
-inline f32 GameObject::getBoundRadius() {
+f32 GameObject::getBoundRadius() {
     return obj->obj->getRadius();
 }
 
-inline f32 GameObject::getLeft() {
+f32 GameObject::getLeft() {
     Vec3f pos;
     obj->obj->getPos(&pos);
     return pos.x - obj->obj->getRadius();
 }
 
-inline f32 GameObject::getRight() {
+f32 GameObject::getRight() {
     Vec3f pos;
     obj->obj->getPos(&pos);
     return pos.x + obj->obj->getRadius();
 }
 
-inline f32 GameObject::getBottom() {
+f32 GameObject::getBottom() {
     Vec3f pos;
     obj->obj->getPos(&pos);
     return pos.y - obj->obj->getRadius();
 }
 
-inline f32 GameObject::getTop() {
+f32 GameObject::getTop() {
     Vec3f pos;
     obj->obj->getPos(&pos);
     return pos.y + obj->obj->getRadius();
 }
 
-inline void GameObject::getOrientation(Vec3f* dir, Vec3f* up) {
+void GameObject::getOrientation(Vec3f* dir, Vec3f* up) {
     GolOrientedEntity* world = (GolOrientedEntity*)obj->obj->world;
     dir->x = world->rotation.m[0][0];
     dir->y = world->rotation.m[0][1];
@@ -395,7 +391,7 @@ inline void GameObject::getOrientation(Vec3f* dir, Vec3f* up) {
     up->z = world->rotation.m[2][2];
 }
 
-inline void GameObject::turnTo(Vec3f* dir, Vec3f* up) {
+void GameObject::turnTo(Vec3f* dir, Vec3f* up) {
     u32 i;
 
     obj->obj->world->setOrientation(dir, up);
@@ -404,7 +400,7 @@ inline void GameObject::turnTo(Vec3f* dir, Vec3f* up) {
     }
 }
 
-inline void GameObject::moveTo(Vec3f* pos, s32 arg) {
+void GameObject::moveTo(Vec3f* pos, s32 arg) {
     u32 i;
 
     if (obj != NULL) {
@@ -417,21 +413,21 @@ inline void GameObject::moveTo(Vec3f* pos, s32 arg) {
     gCollisionManager->table.updateObject(this, arg);
 }
 
-inline void GameObject::getMotion(Vec3f* v, f32* f) {
+void GameObject::getMotion(Vec3f* v, f32* f) {
     v->z = 0.0f;
     v->y = 0.0f;
     v->x = 0.0f;
     *f = 0.0f;
 }
 
-inline void GameObject::setMotion(Vec3f* v, f32 f) {
+void GameObject::setMotion(Vec3f* v, f32 f) {
 }
 
-inline s32 GameObject::getMass() {
+s32 GameObject::getMass() {
     return *(s32*)((u8*)desc + 0x70);
 }
 
-inline f32 GameObject::getScale() {
+f32 GameObject::getScale() {
     GolModelEntity* e = obj->obj->entity;
     f32 scale = 1.0f;
 
@@ -441,17 +437,17 @@ inline f32 GameObject::getScale() {
     return scale;
 }
 
-inline void GameObject::setScale(f32 scale) {
+void GameObject::setScale(f32 scale) {
     setSphereScale(this, scale);
 }
 
-inline void GameObject::startObject() {
+void GameObject::startObject() {
     checkCoin();
     openSounds();
 }
 
 // A coin object already given in this level (or with the level's coins off) drops none.
-inline void GameObject::checkCoin() {
+void GameObject::checkCoin() {
     if (hasCoin() && gLevelTable != NULL) {
         s32 given;
         GameSubContext* sub;
@@ -469,26 +465,26 @@ inline void GameObject::checkCoin() {
     }
 }
 
-inline void GameObject::func_800F9EE4(ObjectRecord* rec) {
+void GameObject::func_800F9EE4(ObjectRecord* rec) {
 }
 
-inline u8 GameObject::getPathCount() {
+u8 GameObject::getPathCount() {
     return numItems;
 }
 
-inline u8 GameObject::getRegionCount() {
+u8 GameObject::getRegionCount() {
     return numSpheres;
 }
 
-inline u8 GameObject::getGroupDefCount() {
+u8 GameObject::getGroupDefCount() {
     return numBlobs;
 }
 
-inline u8 GameObject::getValueCount() {
+u8 GameObject::getValueCount() {
     return numValues;
 }
 
-inline void GameObject::allocRegions(u8 count) {
+void GameObject::allocRegions(u8 count) {
     numSpheres = count;
     if (spheres != NULL) {
         delete[] spheres;
@@ -499,7 +495,7 @@ inline void GameObject::allocRegions(u8 count) {
     }
 }
 
-inline void GameObject::allocGroupDefs(u8 count) {
+void GameObject::allocGroupDefs(u8 count) {
     numBlobs = count;
     if (blobs != NULL) {
         delete[] blobs;
@@ -510,7 +506,7 @@ inline void GameObject::allocGroupDefs(u8 count) {
     }
 }
 
-inline void GameObject::allocValues(u8 count) {
+void GameObject::allocValues(u8 count) {
     numValues = count;
     if (values != NULL) {
         delete[] values;
@@ -522,7 +518,7 @@ inline void GameObject::allocValues(u8 count) {
 }
 
 // Opens the sound bank its description names (else the one named like the description).
-inline void GameObject::openSounds() {
+void GameObject::openSounds() {
     SfxHandle* s = &sounds;
 
     if (s->bank != NULL) {
@@ -539,11 +535,11 @@ inline void GameObject::openSounds() {
     sounds.open(name, &pos);
 }
 
-inline void GameObject::closeSounds() {
+void GameObject::closeSounds() {
     sounds.close();
 }
 
-inline void GameObject::playBankSound(s32 id) {
+void GameObject::playBankSound(s32 id) {
     char name[8];
 
     Name8_Copy(name, "SCRYU");
@@ -653,138 +649,155 @@ void GameObject::crash(GameObject* other) {
     playHitSounds(this, other);
 }
 
-// A zero extent component draws as 0.1.
-static inline f32 boxExtent(f32 v) {
-    if (v == 0.0f) {
-        v = 0.1f;
-    }
-    return v;
-}
-
 // Shows the debug box ("GBOX") at `pos` with half extents `extent`, turned by dir/up: its model's
 // vertices are moved out to the extents (in model units) before it is drawn.
-#ifdef NON_MATCHING
-void GameObject::showDebugBox(Vec3f pos, Vec3f extent, Vec3f dir, Vec3f up) {  // differs: draft: clamp loop and literal order differ
-    Vec3f v;
+void GameObject::showDebugBox(Vec3f pos, Vec3f extent, Vec3f dir, Vec3f up) {
     GdbVertexArray* verts;
     GameObject* box = gObjectNameTable->find("GBOX");
     GolModelBase* model = box->obj->obj->entity->anim[0];
-    u16 count;
-    f32 zero;
-    u32 i;
 
     model->getVertexArray(&verts);
-    count = verts->unk0;
-    if (model->scale > 0.0f) {
-        extent.x /= model->scale;
-        extent.y /= model->scale;
-        extent.z /= model->scale;
-        extent.x = boxExtent(extent.x);
-        extent.y = boxExtent(extent.y);
-        extent.z = boxExtent(extent.z);
-        zero = 0.0f;
-        for (i = 0; i < count; i++) {
-            verts->getPosition(i, &v);
-            if (v.x > zero && extent.x > zero) {
-                v.x = extent.x;
-            }
-            if (v.y > zero && extent.y > zero) {
-                v.y = extent.y;
-            }
-            if (v.z > zero && extent.z > zero) {
-                v.z = extent.z;
-            }
-            if (v.x < zero && extent.x > zero) {
-                v.x = -extent.x;
-            }
-            if (v.y < zero && extent.y > zero) {
-                v.y = -extent.y;
-            }
-            if (v.z < zero && extent.z > zero) {
-                v.z = -extent.z;
-            }
-            verts->setPosition(i, &v);
-        }
-        model->markDirtyAndBound(1, 0);
-        box->moveTo(&pos, 1);
-        box->turnTo(&dir, &up);
-        box->obj->draw();
-    }
-}
-#else
-INCLUDE_ASM("src/seg2/game_object", showDebugBox__10GameObjectG5Vec3fN31);
-#endif
-
-#ifdef NON_MATCHING
-// Shows the object's bounding boxes: its world object's box, or with a BBB file one box per
-// skeleton node (the file's min/max pairs, moved by the node's matrix).
-void GameObject::showDebugBoxes() {  // differs: draft
-    TrackObj* o = obj->obj;
-    Vec3f extent;
-    Vec3f dir;
-    Vec3f up;
-    Vec3f center;
-    Vec3f pos;
-    f32 root[4][3];
-    f32 node[4][3];
-    GolModelEntity* e;
-    GolSkeletonBase* skeleton;
-    f32 scale;
-    f32 inv;
-    u32 i;
-
-    if (o->bbb == NULL) {
-        o->getPos(&pos);
-        getOrientation(&dir, &up);
-        obj->obj->getExtents(&extent);
-        showDebugBox(pos, extent, dir, up);
+    u32 count = verts->unk0;
+    f32 scale = model->scale;
+    if (scale <= 0.0f) {
         return;
     }
-    e = o->entity;
-    e->poseSkeleton(0);
-    scale = e->scale * e->anim[0]->scale;
-    for (i = 0; i < 3; i++) {
-        root[i][0] = e->rotation.m[i][0] * scale;
-        root[i][1] = e->rotation.m[i][1] * scale;
-        root[i][2] = e->rotation.m[i][2] * scale;
+    extent.x /= scale;
+    extent.y /= scale;
+    extent.z /= scale;
+    if (extent.x == 0.0f) {
+        extent.x = 0.1f;
     }
-    root[3][0] = e->translation.x;
-    root[3][1] = e->translation.y;
-    root[3][2] = e->translation.z;
-    skeleton = o->skeleton;
-    skeleton->poseAffine(&root[0][0]);
-    scale = e->scale * e->anim[0]->scale;
-    for (i = 0; i < (u32)skeleton->count; i++) {
-        Vec3f* box = (Vec3f*)((u8*)o->bbb + i * 0x18);
-        f32 s;
+    if (extent.y == 0.0f) {
+        extent.y = 0.1f;
+    }
+    if (extent.z == 0.0f) {
+        extent.z = 0.1f;
+    }
+    for (u32 i = 0; i < count; i++) {
+        Vec3f v;
+        verts->getPosition(i, &v);
+        if (v.x > 0.0f && extent.x > 0.0f) {
+            v.x = extent.x;
+        }
+        if (v.y > 0.0f && extent.y > 0.0f) {
+            v.y = extent.y;
+        }
+        if (v.z > 0.0f && extent.z > 0.0f) {
+            v.z = extent.z;
+        }
+        if (v.x < 0.0f && extent.x > 0.0f) {
+            v.x = -extent.x;
+        }
+        if (v.y < 0.0f && extent.y > 0.0f) {
+            v.y = -extent.y;
+        }
+        if (v.z < 0.0f && extent.z > 0.0f) {
+            v.z = -extent.z;
+        }
+        verts->setPosition(i, &v);
+    }
+    model->markDirtyAndBound(1, 0);
+    box->moveTo(&pos, 1);
+    box->turnTo(&dir, &up);
+    box->obj->draw();
+}
 
-        skeleton->getNodeMatrix(i, &node[0][0]);
-        extent.x = (box[1].x - box[0].x) * 0.5f;
-        extent.y = (box[1].y - box[0].y) * 0.5f;
-        extent.z = (box[1].z - box[0].z) * 0.5f;
-        center.x = (box[1].x + box[0].x) * 0.5f;
-        center.y = (box[1].y + box[0].y) * 0.5f;
-        center.z = (box[1].z + box[0].z) * 0.5f;
-        s = o->entity->scale * o->entity->anim[0]->scale;
-        extent.x *= s;
-        extent.y *= s;
-        extent.z *= s;
-        pos.x = center.x * node[0][0] + center.y * node[1][0] + center.z * node[2][0] + node[3][0];
-        pos.y = center.x * node[0][1] + center.y * node[1][1] + center.z * node[2][1] + node[3][1];
-        pos.z = center.x * node[0][2] + center.y * node[1][2] + center.z * node[2][2] + node[3][2];
-        inv = 1.0f / scale;
-        dir.x = node[0][0] * inv;
-        dir.y = node[0][1] * inv;
-        dir.z = node[0][2] * inv;
-        up.x = node[2][0] * inv;
-        up.y = node[2][1] * inv;
-        up.z = node[2][2] * inv;
-        showDebugBox(pos, extent, dir, up);
+static inline f32 modelScale(GolModelEntity* e) {
+    return e->anim[0]->scale;
+}
+
+// The entity's placement as an affine matrix, the axes times `scale`.
+static inline void getAffine(GolModelEntity* e, f32 (*m)[3], f32 scale) {
+    m[0][0] = e->rotation.m[0][0];
+    m[1][0] = e->rotation.m[1][0];
+    m[2][0] = e->rotation.m[2][0];
+    m[0][1] = e->rotation.m[0][1];
+    m[1][1] = e->rotation.m[1][1];
+    m[2][1] = e->rotation.m[2][1];
+    m[0][2] = e->rotation.m[0][2];
+    m[1][2] = e->rotation.m[1][2];
+    m[2][2] = e->rotation.m[2][2];
+    m[3][0] = e->translation.x;
+    m[3][1] = e->translation.y;
+    m[3][2] = e->translation.z;
+    m[0][0] *= scale;
+    m[1][0] *= scale;
+    m[2][0] *= scale;
+    m[0][1] *= scale;
+    m[1][1] *= scale;
+    m[2][1] *= scale;
+    m[0][2] *= scale;
+    m[1][2] *= scale;
+    m[2][2] *= scale;
+}
+
+// `v` turned by the axes of `m`.
+static inline void rotate(Vec3f v, f32 (*m)[3], Vec3f* out) {
+    out->x = v.x * m[0][0] + v.y * m[1][0] + v.z * m[2][0];
+    out->y = v.x * m[0][1] + v.y * m[1][1] + v.z * m[2][1];
+    out->z = v.x * m[0][2] + v.y * m[1][2] + v.z * m[2][2];
+}
+
+// The point `p` of the frame `m`.
+static inline void transformPoint(Vec3f p, f32 (*m)[3], Vec3f* out) {
+    rotate(p, m, out);
+    out->x += m[3][0];
+    out->y += m[3][1];
+    out->z += m[3][2];
+}
+
+// Shows the object's bounding boxes: its world object's box, or with a BBB file one box per
+// skeleton node (the file's min/max pairs, moved by the node's matrix).
+void GameObject::showDebugBoxes() {
+    Vec3f dir;
+    Vec3f up;
+    Vec3f extent;
+    Vec3f center;
+    Vec3f at;
+    TrackObj* o = obj->obj;
+
+    if (o->bbb == NULL) {
+        o->getPos(&at);
+        getOrientation(&dir, &up);
+        obj->obj->getExtents(&extent);
+        showDebugBox(at, extent, dir, up);
+    } else {
+        Vec3f pos;
+        f32 root[4][3];
+        f32 node[4][3];
+        GolModelEntity* e = o->entity;
+
+        e->poseSkeleton(0);
+        getAffine(e, root, e->scale * e->anim[0]->scale);
+        GolSkeletonBase* skeleton = o->skeleton;
+        skeleton->poseAffine(&root[0][0]);
+        f32 scale = e->scale * modelScale(e);
+        for (u32 i = 0; i < (u32)skeleton->count; i++) {
+            skeleton->getNodeMatrix(i, &node[0][0]);
+            Vec3f* box = (Vec3f*)((u8*)o->bbb + i * 0x18);
+            extent.x = (box[1].x - box[0].x) * 0.5f;
+            extent.y = (box[1].y - box[0].y) * 0.5f;
+            extent.z = (box[1].z - box[0].z) * 0.5f;
+            center.x = (box[1].x + box[0].x) * 0.5f;
+            center.y = (box[1].y + box[0].y) * 0.5f;
+            center.z = (box[1].z + box[0].z) * 0.5f;
+            f32 s = o->entity->scale * modelScale(o->entity);
+            extent.x *= s;
+            extent.y *= s;
+            extent.z *= s;
+            transformPoint(center, node, &pos);
+            f32 inv = 1.0f / scale;
+            dir.x = node[0][0] * inv;
+            up.x = node[2][0] * inv;
+            dir.y = node[0][1] * inv;
+            up.y = node[2][1] * inv;
+            dir.z = node[0][2] * inv;
+            up.z = node[2][2] * inv;
+            showDebugBox(pos, extent, dir, up);
+        }
     }
 }
-#else
-INCLUDE_ASM("src/seg2/game_object", showDebugBoxes__10GameObject);
-#endif
 
 // Shows the debug sphere ("GSPH") around the object's world object.
 void GameObject::showDebugSphere() {
@@ -842,67 +855,114 @@ void GameObject::setBrightness(s32 brightness) {
     }
 }
 
-// Whether the description's name contains "BOSS".
-s32 GameObject::isBoss() {
-    char name[16];
-    char* p;
+void GameObject::playSound(s32 id) {
+    playBankSound(id - S_Hit1);
+}
 
-    Name8_ToString(name, desc);
-    for (p = name; *p != '\0'; p++) {
-        *p += (u8)('A' - 'a');
+s32 GameObject::isBankSoundPlaying(s32 id) {
+    if (canPlaySounds()) {
+        SfxHandle* s = &sounds;
+
+        if (s->bank == NULL) {
+            return 0;
+        }
+        return s->isPlaying(this, id);
     }
-    return strstr(name, "BOSS") != NULL;
+    return 0;
 }
 
-s32 GameObject::hasSound(s32 id) {
-    return hasBankSound(id - S_Hit1);
+s32 GameObject::isSoundPlaying(s32 id) {
+    return isBankSoundPlaying(id - S_Hit1);
 }
 
-s32 GameObject::hasBankSound(s32 id) {
+void GameObject::setBankSoundVolume(s32 id, f32 volume) {
+    if (canPlaySounds()) {
+        SfxHandle* s = &sounds;
+
+        if (s->bank != NULL) {
+            s->setVolume(this, id, volume);
+        }
+    }
+}
+
+void GameObject::setSoundVolume(s32 id, f32 volume) {
+    setBankSoundVolume(id - S_Hit1, volume);
+}
+
+void GameObject::stopSound() {
     SfxHandle* s = &sounds;
 
-    if (s->bank == NULL) {
-        return 0;
+    if (s->bank != NULL) {
+        s->stop();
     }
-    return s->hasSound(id);
 }
 
-void GameObject::setValue(s32 i, s32 v) {
-    values[i] = v;
-}
+void GameObject::stopLoops() {
+    SfxHandle* s = &sounds;
 
-s32 GameObject::getValue(s32 i) {
-    return values[i];
-}
-
-GroupDef* GameObject::getGroupDef(s32 i) {
-    return &blobs[i];
-}
-
-Region* GameObject::getRegion(s32 i) {
-    return &spheres[i];
-}
-
-Path* GameObject::getPath(s32 i) {
-    return &items[i];
-}
-
-void GameObject::retire() {
-    unkD0 = 1;
-}
-
-void GameObject::scaleParts(f32 speed) {
-}
-
-// Adds the description's points to the level's score, half as much again for kind EV_Slam.
-void GameObject::addScore(s32 kind) {
-    s32 points = *(u16*)((u8*)desc + 0x9C);
-
-    if (kind == OBB_EV_Slam) {
-        points += points >> 1;
+    if (s->bank != NULL) {
+        s->stopLooping();
     }
-    gLevelTable->unk68 += points;
-    gLevelTable->unk6C += points;
+}
+
+void GameObject::playClassSounds(GameObject* other) {
+    playHitSounds(this, other);
+}
+
+void GameObject::bump(GameObject* other) {
+    playSound(S_Hit1);
+    playHitSounds(this, other);
+}
+
+u32 GameObject::followsGround() {
+    return desc->flags & 1;
+}
+
+u32 GameObject::func_800F9838() {
+    return !((desc->flags >> 13) & 1);
+}
+
+u32 GameObject::staysUpright() {
+    return !((desc->flags >> 1) & 1);
+}
+
+void GameObject::addEffect(Effect* effect) {
+    effect->next = effects;
+    effects = effect;
+}
+
+// The effect made from the Master.EDB record `name`.
+Effect* GameObject::findEffect(const char* name) {
+    Effect* effect = effects;
+
+    while (effect != NULL) {
+        s32 differs = Name8_ICompare(name, (const char*)&effect->record->unk14);
+        if (differs == 0) {
+            return effect;
+        }
+        effect = effect->next;
+    }
+    return NULL;
+}
+
+s32 GameObject::func_800F97B0() {
+    return 0;
+}
+
+// Shows the debug sphere ("GSPH") of radius `radius` at `pos`.
+void GameObject::showDebugSphereAt(Vec3f* pos, f32 radius) {
+    Vec3f center;
+    Vec3f dir;
+    Vec3f up;
+    GameObject* sphere;
+
+    obj->obj->getPos(&center);
+    getOrientation(&dir, &up);
+    sphere = gObjectNameTable->find("GSPH");
+    setSphereScale(sphere, radius * 0.1f);
+    sphere->moveTo(pos, 1);
+    sphere->turnTo(&dir, &up);
+    sphere->obj->draw();
 }
 
 // Sets the vertex colours of the world object's model.
@@ -921,112 +981,65 @@ void GameObject::setVertexColors(ColorRGBA* colors, u32 count) {
     }
 }
 
-inline void GameObject::playSound(s32 id) {
-    playBankSound(id - S_Hit1);
-}
+// Adds the description's points to the level's score, half as much again for kind EV_Slam.
+void GameObject::addScore(s32 kind) {
+    s32 points = *(u16*)((u8*)desc + 0x9C);
 
-inline s32 GameObject::isBankSoundPlaying(s32 id) {
-    if (canPlaySounds()) {
-        SfxHandle* s = &sounds;
-
-        if (s->bank == NULL) {
-            return 0;
-        }
-        return s->isPlaying(this, id);
+    if (kind == OBB_EV_Slam) {
+        points += points >> 1;
     }
-    return 0;
+    gLevelTable->unk68 += points;
+    gLevelTable->unk6C += points;
 }
 
-inline s32 GameObject::isSoundPlaying(s32 id) {
-    return isBankSoundPlaying(id - S_Hit1);
+void GameObject::scaleParts(f32 speed) {
 }
 
-inline void GameObject::setBankSoundVolume(s32 id, f32 volume) {
-    if (canPlaySounds()) {
-        SfxHandle* s = &sounds;
-
-        if (s->bank != NULL) {
-            s->setVolume(this, id, volume);
-        }
-    }
+void GameObject::retire() {
+    unkD0 = 1;
 }
 
-inline void GameObject::setSoundVolume(s32 id, f32 volume) {
-    setBankSoundVolume(id - S_Hit1, volume);
+Path* GameObject::getPath(s32 i) {
+    return &items[i];
 }
 
-inline void GameObject::stopSound() {
+Region* GameObject::getRegion(s32 i) {
+    return &spheres[i];
+}
+
+GroupDef* GameObject::getGroupDef(s32 i) {
+    return &blobs[i];
+}
+
+s32 GameObject::getValue(s32 i) {
+    return values[i];
+}
+
+void GameObject::setValue(s32 i, s32 v) {
+    values[i] = v;
+}
+
+s32 GameObject::hasBankSound(s32 id) {
     SfxHandle* s = &sounds;
 
-    if (s->bank != NULL) {
-        s->stop();
+    if (s->bank == NULL) {
+        return 0;
     }
+    return s->hasSound(id);
 }
 
-inline void GameObject::stopLoops() {
-    SfxHandle* s = &sounds;
+s32 GameObject::hasSound(s32 id) {
+    return hasBankSound(id - S_Hit1);
+}
 
-    if (s->bank != NULL) {
-        s->stopLooping();
+// Whether the description's name contains "BOSS".
+s32 GameObject::isBoss() {
+    char name[16];
+    char* p;
+
+    Name8_ToString(name, desc);
+    for (p = name; *p != '\0'; p++) {
+        *p += (u8)('A' - 'a');
     }
-}
-
-inline void GameObject::playClassSounds(GameObject* other) {
-    playHitSounds(this, other);
-}
-
-inline void GameObject::bump(GameObject* other) {
-    playSound(S_Hit1);
-    playHitSounds(this, other);
-}
-
-inline u32 GameObject::followsGround() {
-    return desc->flags & 1;
-}
-
-inline u32 GameObject::func_800F9838() {
-    return !((desc->flags >> 13) & 1);
-}
-
-inline u32 GameObject::staysUpright() {
-    return !((desc->flags >> 1) & 1);
-}
-
-inline void GameObject::addEffect(Effect* effect) {
-    effect->next = effects;
-    effects = effect;
-}
-
-// The effect made from the Master.EDB record `name`.
-inline Effect* GameObject::findEffect(const char* name) {
-    Effect* effect = effects;
-
-    while (effect != NULL) {
-        s32 differs = Name8_ICompare(name, (const char*)&effect->record->unk14);
-        if (differs == 0) {
-            return effect;
-        }
-        effect = effect->next;
-    }
-    return NULL;
-}
-
-inline s32 GameObject::func_800F97B0() {
-    return 0;
-}
-
-// Shows the debug sphere ("GSPH") of radius `radius` at `pos`.
-inline void GameObject::showDebugSphereAt(Vec3f* pos, f32 radius) {
-    Vec3f center;
-    Vec3f dir;
-    Vec3f up;
-    GameObject* sphere;
-
-    obj->obj->getPos(&center);
-    getOrientation(&dir, &up);
-    sphere = gObjectNameTable->find("GSPH");
-    setSphereScale(sphere, radius * 0.1f);
-    sphere->moveTo(pos, 1);
-    sphere->turnTo(&dir, &up);
-    sphere->obj->draw();
+    return strstr(name, "BOSS") != NULL;
 }

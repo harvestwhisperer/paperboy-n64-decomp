@@ -2,7 +2,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800CEC50	reset__10RoundClock	256					1	0		start
 800CED50	endRound__10RoundClock	428	1	1	align	-	0	0		ro-no
 800CEEFC	update__10RoundClockUl	660	0	0	align	-	2	0		no
-800CF190	updateFrameRate__10RoundClock	320	1	1	align	-	4	3		ro-no
+800CF190	updateFrameRate__10RoundClockl	320	1	1	align	-	4	3		ro-no
 800CF2D0	reschedule__10RoundClockP10TimedEventl	404	1	1	align	order	0	0		ro-no
 800CF464	SpanTimer_Now	32	0	0	align	order	0	0		no
 800CF484	SpanTimer_Invalidate	16	0	0	align	order	0	1		no

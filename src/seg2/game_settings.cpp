@@ -16,11 +16,107 @@
 #include "types/gol_animated_entity.h"
 #include "src/seg2/object_name_table.h"
 
-INCLUDE_RODATA("src/seg2/game_settings", D_800B4910);
+s32 gSecondsPerSubscriber = 0;
+s32 gPerfectTimeBonus = 0;
+s32 gDeliveryTimeBonus = 0;
+s32 D_8012749C = 0;
+GameSettings* gGameSettings = NULL;
+// Camera zoom preset per level, -1: the player's.
+s8 gLevelZoomOverrides[0x1C] = {
+    -1, -1, 4, -1, 4, -1, 2, -1, 3, -1, 2, 0, -1, 3, -1, 2, -1, 1, 4, -1, 4, -1, 1, -1, 3, -1, 1, 4,
+};
+
+// An unused "NULL" of a header's inline function.
+static inline const char* nullName() {
+    return "NULL";
+}
 
 static inline void setDefaultName(GameSettings* p) {
     p->name[0] = '\0';
     strcpy(p->name, "PLAYER");
+}
+
+// The per-level byte of level `index` (-1: the default).
+s32 GameSettings::getCameraZoom(s8 index) {
+    s32 v;
+
+    if (index == -1) {
+        return unk1C;
+    }
+    v = gLevelZoomOverrides[index];
+    if (v == -1) {
+        v = unk1C;
+    }
+    return v;
+}
+
+// Sets the per-level byte: level `index`'s override when it has one, else the default.
+void GameSettings::setCameraZoom(u8 v, s8 index) {
+    if (index == -1) {
+        unk1C = v;
+        return;
+    }
+    if (gLevelZoomOverrides[index] == -1) {
+        unk1C = v;
+        return;
+    }
+    gLevelZoomOverrides[index] = v;
+}
+
+GameSettings::GameSettings()
+    : sfxVolume(0x55), musicVolume(0x5A), difficulty(0), unk8(0), unk18(0), unk1C(1), unk1D(0x32),
+      unk1E(0x2D) {
+    u8 i;
+
+    gGameSettings = this;
+    unkA4 = 0;
+    unkA8 = 0;
+    unkAC = 0;
+    unkB0 = 0;
+    unkB4 = 0;
+    unkB8 = 0;
+    unkBC = 0;
+    setDefaultName(this);
+    for (i = 0; i < 0x1C; i++) {
+        unk20[i] = 0;
+    }
+    unk90.clear();
+}
+
+void RoundSummary::clear() {
+    unk0 = 0;
+    unk1 = 0;
+    unk2 = 0;
+    unk3 = 0;
+    unk4 = 0;
+    unk8 = 0;
+    unkC = 0;
+}
+
+RoundSummary::RoundSummary() {
+    unk0 = 0;
+    unk1 = 0;
+    unk2 = 0;
+    unk4 = 0;
+    unk8 = 0;
+    unkC = 0;
+    unk10 = 0;
+}
+
+// An empty destructor of a class the ROM shows nothing else of (no constructor, no callers).
+Unk_800CE8FC::~Unk_800CE8FC() {
+}
+
+void GameSettings::setName(const char* s) {
+    strcpy(name, s);
+}
+
+GameSettings::~GameSettings() {
+    gGameSettings = NULL;
+}
+
+void GameSettings::setGirl(s32 v) {
+    unk18 = v;
 }
 
 // Sets animation `id` of the UI object's model.
@@ -34,12 +130,6 @@ static inline void blendTo(GolAnimatedEntity* e, u16 anim) {
     e->flags &= ~0x4E0000;
     e->flags |= 0x100000;
     e->flags |= 0x400000;
-}
-
-// Blends the UI object's model into animation `id`.
-static inline void blendModelAnim(GameObject* e, s32 id) {
-    u8 anim = ((AnimWorldObject*)e->obj)->data->indexOf(id);
-    blendTo(e->obj->obj->animEntity, anim);
 }
 
 // In the front end (state 1): poses the boy ("BY") and the waving boy ("BYWV") as the paperboy
@@ -62,44 +152,51 @@ void GameSettings::applyCharacterAnims() {
     }
 }
 
-#ifdef NON_MATCHING
 // The same, turning around: animation 0xC0 blending into 0xBD (paperboy) or 0xBE into 0xBF
 // (papergirl).
-void GameSettings::blendCharacterAnims() {  // differs: the anim index is masked into $a2 before the entity loads
+void GameSettings::blendCharacterAnims() {
     GameObject* e;
+    s32 anim;
 
     if (gGameSubContext->getState() == 1) {
         if (unk18 == 0) {
             e = gObjectNameTable->find("BY");
             setModelAnim(e, 0xC0);
-            blendModelAnim(e, 0xBD);
+            anim = (u8)((AnimWorldObject*)e->obj)->data->indexOf(0xBD);
+            blendTo(e->obj->obj->animEntity, anim);
             e = gObjectNameTable->find("BYWV");
             setModelAnim(e, 0xC0);
-            blendModelAnim(e, 0xBD);
+            anim = (u8)((AnimWorldObject*)e->obj)->data->indexOf(0xBD);
+            blendTo(e->obj->obj->animEntity, anim);
         } else if (unk18 == 1) {
             e = gObjectNameTable->find("BY");
             setModelAnim(e, 0xBE);
-            blendModelAnim(e, 0xBF);
+            anim = (u8)((AnimWorldObject*)e->obj)->data->indexOf(0xBF);
+            blendTo(e->obj->obj->animEntity, anim);
             e = gObjectNameTable->find("BYWV");
             setModelAnim(e, 0xBE);
-            blendModelAnim(e, 0xBF);
+            anim = (u8)((AnimWorldObject*)e->obj)->data->indexOf(0xBF);
+            blendTo(e->obj->obj->animEntity, anim);
         }
     }
 }
-#else
-INCLUDE_ASM("src/seg2/game_settings", blendCharacterAnims__12GameSettings);
-#endif
 
-// Sets the sound effects' volume.
-void GameSettings::setSfxVolume(u8 volume) {
-    sfxVolume = volume;
-    gSfxPlayer->setVolume(volume);
-}
-
-// Sets the music's volume.
-void GameSettings::setMusicVolume(u8 volume) {
-    musicVolume = volume;
-    gMusicPlayer->setVolume(volume);
+// Sets the difficulty and, unless the game is in mode 5, loads its level list.
+void GameSettings::setDifficulty(s32 d) {
+    difficulty = d;
+    if (gGameSubContext->getState() != 5) {
+        switch (difficulty) {
+            case 0:
+                Udb_Read("LEVELS\\EASY.UDB", 0);
+                break;
+            case 1:
+                Udb_Read("LEVELS\\MEDIUM.UDB", 0);
+                break;
+            case 2:
+                Udb_Read("LEVELS\\HARD.UDB", 0);
+                break;
+        }
+    }
 }
 
 // The per-level byte unk1D, unless one of the cheats sides, fronts, backward, random forces 0x5A, 0, 0xB4
@@ -123,103 +220,14 @@ u8 GameSettings::getThrowAngle() {
     return unk1D;
 }
 
-// Sets the difficulty and, unless the game is in mode 5, loads its level list.
-void GameSettings::setDifficulty(s32 d) {
-    difficulty = d;
-    if (gGameSubContext->getState() != 5) {
-        switch (difficulty) {
-            case 0:
-                Udb_Read("LEVELS\\EASY.UDB", 0);
-                break;
-            case 1:
-                Udb_Read("LEVELS\\MEDIUM.UDB", 0);
-                break;
-            case 2:
-                Udb_Read("LEVELS\\HARD.UDB", 0);
-                break;
-        }
-    }
+// Sets the music's volume.
+void GameSettings::setMusicVolume(u8 volume) {
+    musicVolume = volume;
+    gMusicPlayer->setVolume(volume);
 }
 
-void GameSettings::setGirl(s32 v) {
-    unk18 = v;
-}
-
-GameSettings::~GameSettings() {
-    gGameSettings = NULL;
-}
-
-void GameSettings::setName(const char* s) {
-    strcpy(name, s);
-}
-
-// An empty destructor of a class the ROM shows nothing else of (no constructor, no callers).
-Unk_800CE8FC::~Unk_800CE8FC() {
-}
-
-RoundSummary::RoundSummary() {
-    unk0 = 0;
-    unk1 = 0;
-    unk2 = 0;
-    unk4 = 0;
-    unk8 = 0;
-    unkC = 0;
-    unk10 = 0;
-}
-
-void RoundSummary::clear() {
-    unk0 = 0;
-    unk1 = 0;
-    unk2 = 0;
-    unk3 = 0;
-    unk4 = 0;
-    unk8 = 0;
-    unkC = 0;
-}
-
-GameSettings::GameSettings()
-    : sfxVolume(0x55), musicVolume(0x5A), difficulty(0), unk8(0), unk18(0), unk1C(1), unk1D(0x32),
-      unk1E(0x2D) {
-    u8 i;
-
-    gGameSettings = this;
-    unkA4 = 0;
-    unkA8 = 0;
-    unkAC = 0;
-    unkB0 = 0;
-    unkB4 = 0;
-    unkB8 = 0;
-    unkBC = 0;
-    setDefaultName(this);
-    for (i = 0; i < 0x1C; i++) {
-        unk20[i] = 0;
-    }
-    unk90.clear();
-}
-
-// Sets the per-level byte: level `index`'s override when it has one, else the default.
-void GameSettings::setCameraZoom(u8 v, s8 index) {
-    if (index == -1) {
-        unk1C = v;
-        return;
-    }
-    if (gLevelZoomOverrides[index] == -1) {
-        unk1C = v;
-        return;
-    }
-    gLevelZoomOverrides[index] = v;
-}
-
-// The per-level byte of level `index` (-1: the default).
-s32 GameSettings::getCameraZoom(s8 index) {
-    s32 v;
-
-    if (index == -1) {
-        return unk1C;
-    }
-    v = gLevelZoomOverrides[index];
-    if (v == -1) {
-        v = unk1C;
-    }
-    return v;
+// Sets the sound effects' volume.
+void GameSettings::setSfxVolume(u8 volume) {
+    sfxVolume = volume;
+    gSfxPlayer->setVolume(volume);
 }

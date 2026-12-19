@@ -110,7 +110,7 @@ class GolApp {
     virtual s32 openDisplay(s32, s32, s32, s32) = 0;
     virtual void closeDisplay() = 0;
     virtual void vfunc11() = 0;
-    virtual s32 updateFrame() = 0;
+    virtual s32 updateFrame(void* session) = 0;
     virtual N64ControllerSystem* getControllerSystem() = 0;
     virtual s32 getVideoFlags(s32) = 0;
 };
@@ -206,7 +206,7 @@ class N64App : public GolApp {
     virtual s32 openDisplay(s32, s32, s32, s32);
     virtual void closeDisplay();
     virtual void vfunc11() asm("func_8000CCA8");
-    virtual s32 updateFrame();
+    virtual s32 updateFrame(void* session);
     virtual N64ControllerSystem* getControllerSystem();
     virtual s32 getVideoFlags(s32);
 

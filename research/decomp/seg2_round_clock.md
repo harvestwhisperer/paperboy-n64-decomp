@@ -4,7 +4,7 @@
 - Purpose: `RoundClock` (0x1C64 bytes, no vtable; constructor `__10RoundClock`, one instance
   `gRoundClock`, also the game session's `unk28`): the round's time limit and time left in
   seconds, the elapsed time in ms (a sixth while `slow` lasts: `startSlowTime__10RoundClockUl`/`endSlowTime__10RoundClock`
-  tell `gGameObjectManager`), the frame rate over the last 15 frames (`updateFrameRate__10RoundClock`, `rate` clamped to
+  tell `gGameObjectManager`), the frame rate over the last 15 frames (`updateFrameRate__10RoundClockl`, `rate` clamped to
   0.5..1.5), and a queue of 0x100 timed events (`TimedEvent`, 0x1C bytes: id, time, repeat,
   period, kind, next, arg), sorted by time in `active`, unused ones in `free`; due events go to
   `handleEvent__14ScriptedObjectl(arg, kind)` (scripted_object). `update__10RoundClockUl` is the per-frame update: warning calls
@@ -30,7 +30,7 @@
 | `reset__10RoundClock` | reset for the current level | game_session | matching | |
 | `endRound__10RoundClock` | end of the round | game_sub_context, update | matching | |
 | `update__10RoundClockUl` | per-frame update | game_session_frame | matching | |
-| `updateFrameRate__10RoundClock` | frame rate | game_session_frame | matching | |
+| `updateFrameRate__10RoundClockl` | frame rate | game_session_frame | matching | |
 | `reschedule__10RoundClockP10TimedEventl` | reschedule an event | scripted_object | matching | |
 | `SpanTimer_Now`..`SpanTimer_Reset` | span timers (free functions) | none | matching | |
 | `addSecondsWhileRunning__10RoundClockl` | add seconds while running | scripted_object, player | matching | |

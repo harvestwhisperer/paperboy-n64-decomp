@@ -1088,3 +1088,5 @@ pad/seg2_80127674,pad,,,split,linker padding after camera_rig's .data
 pad/seg2_800B55B8,pad,,,split,linker padding after camera_rig's .rodata
 pad/seg2_800B22E4,pad,,,split,linker padding after edb_reader's .rodata
 pad/seg2_8012901C,pad,,,split,linker padding after driving_motion's .data
+pad/seg2_800B1D68,pad,,,split,linker padding after pregame_state's .rodata
+pad/seg2_80125884,pad,,,split,linker padding after game_session_frame's .data

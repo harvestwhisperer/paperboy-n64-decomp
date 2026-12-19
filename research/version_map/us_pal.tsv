@@ -200,7 +200,7 @@ main	8000CB30	_GLOBAL_.I.src_main_n64_app.cpp	8000CB40	_GLOBAL_.I.src_main_n64_a
 main	8000CB60	_GLOBAL_.D.src_main_n64_app.cpp	8000CB70	_GLOBAL_.D.src_main_n64_app.cpp	same	1.000	15	15	asm/us/nonmatchings/src/main/n64_app/_GLOBAL_.D.gN64Platform.s
 main	8000CB9C	getVideoFlags__6N64Appl	8000CBAC	getVideoFlags__6N64Appl	same	1.000	18	18	asm/us/nonmatchings/src/main/n64_app/getVideoFlags__12Unk_80000B78l.s
 main	8000CBE4	getControllerSystem__6N64App	8000CBF4	getControllerSystem__6N64App	same	1.000	3	3	asm/us/nonmatchings/src/main/n64_app/getControllerSystem__12Unk_80000B78.s
-main	8000CBF0	updateFrame__6N64App	8000CC00	updateFrame__6N64App	same	1.000	46	46	asm/us/nonmatchings/src/main/n64_app/updateFrame__12Unk_80000B78.s
+main	8000CBF0	updateFrame__6N64AppPv	8000CC00	updateFrame__6N64AppPv	same	1.000	46	46	asm/us/nonmatchings/src/main/n64_app/updateFrame__12Unk_80000B78.s
 main	8000CCA8	func_8000CCA8	8000CCB8	func_8000CCA8	same	1.000	2	2	asm/us/nonmatchings/src/main/n64_app/func_8000CCA8.s
 main	8000CCB0	openDisplay__6N64Appllll	8000CCC0	openDisplay__6N64Appllll	same	1.000	74	74	asm/us/nonmatchings/src/main/n64_app/openDisplay__12Unk_80000B78llll.s
 main	8000CDD8	openRomArchive__6N64App	8000CDE8	openRomArchive__6N64App	same	1.000	40	40	asm/us/nonmatchings/src/main/n64_app/openRomArchive__12Unk_80000B78.s
@@ -2995,7 +2995,7 @@ seg2	800CEC40	getInstance__12WorldLevelDb	800CED70	getInstance__12WorldLevelDb	s
 seg2	800CEC50	reset__10RoundClock	800CED80	reset__10RoundClock	same	1.000	64	64	asm/us/nonmatchings/src/seg2/round_clock/reset__12Unk_800CFBA0.s
 seg2	800CED50	endRound__10RoundClock	800CEE80	endRound__10RoundClock	same	1.000	107	107	asm/us/nonmatchings/src/seg2/round_clock/endRound__12Unk_800CFBA0.s
 seg2	800CEEFC	update__10RoundClockUl	800CF02C	update__10RoundClockUl	same	1.000	165	165	asm/us/nonmatchings/src/seg2/round_clock/update__12Unk_800CFBA0Ul.s
-seg2	800CF190	updateFrameRate__10RoundClock	800CF2C0	updateFrameRate__10RoundClock	same	1.000	80	80	asm/us/nonmatchings/src/seg2/round_clock/updateFrameRate__12Unk_800CFBA0.s
+seg2	800CF190	updateFrameRate__10RoundClockl	800CF2C0	updateFrameRate__10RoundClockl	same	1.000	80	80	asm/us/nonmatchings/src/seg2/round_clock/updateFrameRate__12Unk_800CFBA0.s
 seg2	800CF2D0	reschedule__10RoundClockP10TimedEventl	800CF400	reschedule__10RoundClockP10TimedEventl	same	1.000	101	101	asm/us/nonmatchings/src/seg2/round_clock/reschedule__12Unk_800CFBA0P12Unk_800CFC7Cl.s
 seg2	800CF464	SpanTimer_Now	800CF594	SpanTimer_Now	same	1.000	8	8	asm/us/nonmatchings/src/seg2/round_clock/SpanTimer_Now.s
 seg2	800CF484	SpanTimer_Invalidate	800CF5B4	SpanTimer_Invalidate	same	1.000	4	4	asm/us/nonmatchings/src/seg2/round_clock/SpanTimer_Invalidate.s

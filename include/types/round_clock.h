@@ -61,7 +61,7 @@ class RoundClock {
     void reset();
     void endRound();
     void update(u32 dt);
-    void updateFrameRate();
+    void updateFrameRate(s32 dt);
     void reschedule(TimedEvent* event, s32 delay);
     void addSecondsWhileRunning(s32 seconds);
     void onRoundEnd();

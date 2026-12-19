@@ -1,8 +1,6 @@
 #ifndef PRE_GAME_STATE_H
 #define PRE_GAME_STATE_H
 
-#pragma interface
-
 #include "common.h"
 #include "types/game_state.h"
 

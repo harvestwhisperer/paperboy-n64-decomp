@@ -105,7 +105,7 @@ s32 N64App::openDisplay(s32 a, s32 b, s32 c, s32 d) {
 void N64App::vfunc11() {
 }
 
-s32 N64App::updateFrame() {
+s32 N64App::updateFrame(void* session) {
     OSTime t = osGetTime();
     u32 lo = t;
     u64 dt = lo - this->unk11AA8;

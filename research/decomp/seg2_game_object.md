@@ -25,45 +25,26 @@
 - Versions: identical code.
 
 ## Structure (emission order)
-The ROM's TU is `#pragma implementation` of a `#pragma interface` header: ordinary functions
-`release__10GameObject`..`setVertexColors__10GameObjectP9ColorRGBAUl`, then the vtable, then out-of-class `inline` bodies
-`showDebugSphereAt__10GameObjectP5Vec3ff`..`__10GameObject` in reverse order of definition, then the header's in-class
-bodies `getRecordId__10GameObject`..`init__10GameObject` in reverse order of declaration (five of them virtual:
-slots 25, 36, 37, 41, 42). Evidence: the literals of showDebugSphereAt__10GameObjectP5Vec3ff/F9FCC/F9FEC come after the
-vtable; unhide__10GameObject inlines restore__10GameObject and vfunc38 inlines disappear__10GameObject (both later in the
-ROM, so defined earlier); the 0-caller accessors are inlined everywhere else. This layout was
-built and compared (`build/scratch`-style experiment): every function matched except vfunc22
-and checkCoin__10GameObject (tier 1 each), which a deferred body cannot park.
-
-Pass 8: that layout is now the source. `game_object.cpp` holds `#pragma implementation
-"game_object.h"`; the out-of-class inline members are defined in two runs in reverse ROM order
-(`__10GameObject`..`allocValues__10GameObjectUc`, then `openSounds`, `closeSounds`, `playBankSound` after
-`dropCoin__10GameObject`, whose "" and "SCRYU" literals land there; `playSound`..`showDebugSphereAt` after
-`setVertexColors`), so unhide/restore/remove inline restore/appear/disappear as in the ROM.
-`openSounds` matched with a pointer local made after the first copy (`char* n = name; if (*n ==
-'\0') ...`: the address is computed before the test, the branch's delay slot takes it);
-`checkCoin` with `if (sub->testLevelFlag(index) || sub->unk20 != 0) given = TRUE;` after the
-`findId` call (one store of TRUE: `given` loses `$s0` to `sub`).
-The header's accessors are declared in the class and defined `inline` after it in declaration
-order (emitted last, in reverse order of definition, as the ROM has them): that lets the five
-inline virtuals (`init`, `nextAnim`, `prevAnim`, `freeze`, `unfreeze`) and the three tail
-placeholders carry asm labels with their atlas names, which in-class bodies can't. Once the
-renames below are made the bodies can go back in-class (same order, reversed declaration).
-The vtable, `D_800B8B84`/`D_800B8B88` (literals now) and the `.set` aliases are gone.
+Built `-O3`, whole. The ordinary functions `release`..`setBrightness` are in place; `isBoss`..`__10GameObject` are the tail of
+deferred small functions, in reverse source order (the constructor first in the source, `isBoss` last); the header's
+accessors `getRecordId`..`init` come last, in reverse order of their definition (`#pragma interface`/`implementation`). The
+literals give the places of the tail's functions among the large ones: `openSounds` ("") and `playBankSound` ("SCRYU") stand
+between `dropCoin` and `showDebugBox`, `isBoss` ("BOSS") at the end. `dropCoin` is over the `-O3` limit with
+`setCoinDropped(TRUE)` and a getter for `gGameSubContext` only.
 
 ## Functions (ROM order)
 | Function | What | Callers | Status |
 |---|---|---|---|
 | `release__10GameObject` | vfunc24: releases effects, children, world object, arrays, sounds | scripted_object | matching |
-| `testCollision__10GameObjectP10GameObjectPfP5Vec3fT3` | collision with another object (never parent/child/sibling; world objects, else entities; depth test unless GAMEOBJ_NO_Z) | B4920, C2F00, CFE20 | NON_MATCHING tier 2 |
+| `testCollision__10GameObjectP10GameObjectPfP5Vec3fT3` | collision with another object (never parent/child/sibling; world objects, else entities; depth test unless GAMEOBJ_NO_Z) | B4920, C2F00, CFE20 | matching |
 | `followParent__10GameObjectP10GameObject` | places a child in its parent's frame | vfunc31/32, BD780 | matching |
-| `shoot__10GameObjectP5Vec3fT1PCc` | vfunc35: makes a named object of the list and attaches it | | NON_MATCHING tier 3 |
+| `shoot__10GameObjectP5Vec3fT1PCc` | vfunc35: makes a named object of the list and attaches it | | matching |
 | `dropCoin__10GameObject` | drops the coin ("GIcoin") once | | matching |
 | `initFromRecord__10GameObjectP12ObjectRecord` | builds the object from an object-list record | A2C70, BA380 | matching |
 | `allocPaths__10GameObjectUc` | makes `count` items (on heap gSeg3HeapId if set) | BA380 | matching |
 | `crash__10GameObjectP10GameObject` | vfunc54: hit sounds | CA860 | matching |
-| `showDebugBox__10GameObjectG5Vec3fN31` | debug box "GBOX" | F8CD4 | NON_MATCHING tier 3 |
-| `showDebugBoxes__10GameObject` | debug boxes of the object (BBB per skeleton node) | CA860 | NON_MATCHING tier 3 |
+| `showDebugBox__10GameObjectG5Vec3fN31` | debug box "GBOX" | F8CD4 | matching |
+| `showDebugBoxes__10GameObject` | debug boxes of the object (BBB per skeleton node) | CA860 | matching |
 | `showDebugSphere__10GameObject` | debug sphere "GSPH" around the object | | matching |
 | `setBrightness__10GameObjectl` | scales the model's vertex colours | BA380, CA860 | matching |
 | `isBoss__10GameObject` | name contains "BOSS" | sfx_voice (voices fade) | matching |
@@ -71,6 +52,15 @@ The vtable, `D_800B8B84`/`D_800B8B88` (literals now) and the `.set` aliases are 
 | `_vt.10GameObject` | vtable | | compiled |
 | `showDebugSphereAt__10GameObjectP5Vec3ff`..`__10GameObject` | the rest (see the header comments) | | matching (pass 8: `openSounds__10GameObject`, `checkCoin__10GameObject` too) |
 | `getRecordId__10GameObject`..`init__10GameObject` | the header's accessors (flags bits, array getters) and five inline virtuals | inlined | matching (pass 8) |
+
+## How the last four matched (pass 16)
+- `testCollision`: `getParent()` into locals, and three `return 0`s (the getter's results serve the first two tests, the
+  locals the third).
+- `shoot`: the name buffer is 8 characters; vector helpers (`vec3_add(&v, &v, &w)`, `vec3_scaleBy`), as `Player::shoot`.
+- `showDebugBox`: the model's scale in a local, an early return, the vertex declared in the loop.
+- `showDebugBoxes`: a point is moved into a frame by two nested inlined functions with the point by value first
+  (`transformPoint` calls `rotate`): each copies it once. `e->scale * modelScale(e)` (a getter for the second factor)
+  loads the getter's value first.
 
 ## Reported to the coordinator
 - Renames: `__10GameObject __10GameObject`, `_._10GameObject _._10GameObject`,
