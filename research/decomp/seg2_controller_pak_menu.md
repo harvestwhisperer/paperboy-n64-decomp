@@ -14,10 +14,9 @@
 - Data owned: `.rodata` above and the vtable `_vt.17ControllerPakMenu` (splat label `D_800B731C` inside it);
   `drawFreePages__17ControllerPakMenuP12TextRenderer`'s floats after the vtable, then linker junk (`pad/seg2_800B7534`, new).
   `.data` `sPakMessageTime` (the timer).
-- Emission: the functions after the vtable are inline members under `#pragma implementation`, defined
-  in reverse ROM order around the ordinary ones: the destructor..`reset` before `render` ("EMPTY" comes
-  first), `drawFreePages` before `drawDialogue` ("Free Pages %d"), `advance`, `release` and the
-  constructor last. "MCB7"/"MCB6" come from a `static inline` helper before `deleteNote`.
+- Emission: built `-O3` (`O3_SRCS`): `render`, `drawDialogue`, `readNotes` and `deleteNote` are in place, the rest
+  is the deferred tail, so the source has it in reverse ROM order, which also places the strings ("EMPTY" in `reset`,
+  "Free Pages %d" in `drawFreePages`, "MCB7"/"MCB6"/"MCB0" in `hideDeleteButtons` and `abortDelete`).
 - Whole TU compiled: code, `.rodata` (one unused "NULL" stays a stub), vtable and `.data`
   (`pad/seg2_801284A4` after it).
 - Versions: identical.

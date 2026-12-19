@@ -1,9 +1,6 @@
 #ifndef CONTROLLER_PAK_MENU_H
 #define CONTROLLER_PAK_MENU_H
 
-// The vtable and the inline members are emitted in controller_pak_menu only (#pragma implementation).
-#pragma interface
-
 #include "common.h"
 #include "types/ui_element.h"
 

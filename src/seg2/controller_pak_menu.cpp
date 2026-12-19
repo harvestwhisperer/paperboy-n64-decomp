@@ -1,4 +1,3 @@
-#pragma implementation "controller_pak_menu.h"
 #include "common.h"
 #include "types/controller_pak_menu.h"
 #include "types/pak_file_system.h"
@@ -27,50 +26,50 @@ static inline void clearEntries(ControllerPakMenu* menu) {
     } while (i < 16);
 }
 
-inline ControllerPakMenu::~ControllerPakMenu() {
+ControllerPakMenu::~ControllerPakMenu() {
 }
 
-inline void ControllerPakMenu::focusOut() {
+void ControllerPakMenu::focusOut() {
     unk398 = 0;
 }
 
-inline s32 ControllerPakMenu::pressRight() {
+s32 ControllerPakMenu::pressRight() {
     return 1;
 }
 
-inline s32 ControllerPakMenu::pressLeft() {
+s32 ControllerPakMenu::pressLeft() {
     return 1;
 }
 
-inline void ControllerPakMenu::releaseRight() {
+void ControllerPakMenu::releaseRight() {
 }
 
-inline void ControllerPakMenu::releaseLeft() {
+void ControllerPakMenu::releaseLeft() {
 }
 
-inline void ControllerPakMenu::releaseDown() {
+void ControllerPakMenu::releaseDown() {
 }
 
-inline void ControllerPakMenu::releaseUp() {
+void ControllerPakMenu::releaseUp() {
 }
 
-inline void ControllerPakMenu::vfunc71() {
+void ControllerPakMenu::vfunc71() {
 }
 
-inline void ControllerPakMenu::vfunc72() {
+void ControllerPakMenu::vfunc72() {
 }
 
-inline void ControllerPakMenu::vfunc73() {
+void ControllerPakMenu::vfunc73() {
 }
 
-inline void ControllerPakMenu::vfunc74() {
+void ControllerPakMenu::vfunc74() {
 }
 
-inline void ControllerPakMenu::setState(s32 state) {
+void ControllerPakMenu::setState(s32 state) {
     this->state = state;
 }
 
-inline void ControllerPakMenu::reset() {
+void ControllerPakMenu::reset() {
     UiElement::reset();
     clearEntries(this);
 }
@@ -110,7 +109,7 @@ s32 ControllerPakMenu::render() {
     return 0;
 }
 
-inline void ControllerPakMenu::drawFreePages(TextRenderer* text) {
+void ControllerPakMenu::drawFreePages(TextRenderer* text) {
     char buf[0x20];
     text->scale = 0.8f;
     sprintf(buf, "Free Pages %d", freePages);
@@ -192,100 +191,8 @@ void ControllerPakMenu::readNotes(PakFileSystem* pak) {
     pak->setStateFromPfsError(0);
 }
 
-static inline UiManager* uiManager() {
-    return gUiManager;
-}
-
-static inline ObjectNameTable* objectNames() {
-    return gObjectNameTable;
-}
-
-// Hides the delete dialogue's buttons.
-static inline void hideButtons() {
-    ObjectNameTable* names = gObjectNameTable;
-    names->find("MCB7")->disappear();
-    names->find("MCB6")->disappear();
-}
-
-// The first time: asks to confirm, with the focus on the "MCB6" button. The second: deletes the
-// note under the cursor.
-void ControllerPakMenu::deleteNote() {
-    ObjectNameTable* names = objectNames();
-    UiManager* hub = uiManager();
-    if (unk3A4) {
-        state = 1;
-        unk3A4 = 0;
-        hub->moveFocus((UiElement*)names->find("MCB6"));
-        return;
-    }
-    PakSaveMenu* paks = gPakSaveMenu;
-    char name[0x18];
-    sprintf(name, entries[cursor].name);
-    PakFileSystem* pak = paks->getPak();
-    pak->deleteFile(name);
-    unk3A4 = 1;
-    state = 3;
-    hideButtons();
-    hub->moveFocus((UiElement*)names->find("MCB0"));
-    readNotes(pak);
-}
-
-void ControllerPakMenu::focusIn() {
-    unk398 = 1;
-    gPakSaveMenu->ackPakChange();
-}
-
-// Shows the delete buttons when the note under the cursor exists.
-void ControllerPakMenu::showDeleteButtons() {
-    ObjectNameTable* names = gObjectNameTable;
-    PakFileSystem* pak = gPakSaveMenu->getPak();
-    FileInfo info;
-    if (pak->getFileInfo(cursor, &info) == 0) {
-        names->find("MCB7")->appear();
-        GameObject* no = names->find("MCB6");
-        no->appear();
-        gUiManager->moveFocus((UiElement*)no);
-        state = 0;
-    }
-}
-
-void ControllerPakMenu::abortDelete() {
-    ObjectNameTable* names = gObjectNameTable;
-    state = 2;
-    names->find("MCB7")->disappear();
-    names->find("MCB6")->disappear();
-    UiManager* hub = gUiManager;
-    hub->moveFocus((UiElement*)names->find("MCB0"));
-    unk3A4 = 1;
-}
-
-void ControllerPakMenu::hideDeleteButtons() {
-    ObjectNameTable* names = gObjectNameTable;
-    names->find("MCB7")->disappear();
-    names->find("MCB6")->disappear();
-}
-
-s32 ControllerPakMenu::pressDown() {
-    if (cursor < 15) {
-        cursor++;
-    }
-    return 1;
-}
-
-s32 ControllerPakMenu::pressUp() {
-    if (cursor != 0) {
-        cursor--;
-    }
-    return 1;
-}
-
-void ControllerPakMenu::select() {
-    UiCommandRegistry* events = gUiCommandRegistry;
-    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_SELECT, 0);
-}
-
 // Re-reads the notes when asked to or when a pak is put in; times the delete result out.
-inline void ControllerPakMenu::advance(s32 dt) {
+void ControllerPakMenu::advance(s32 dt) {
     obj->update(dt);
     PakSaveMenu* paks = gPakSaveMenu;
     PakFileSystem* pak = paks->getPak();
@@ -306,15 +213,100 @@ inline void ControllerPakMenu::advance(s32 dt) {
     }
 }
 
-inline void ControllerPakMenu::release() {
+void ControllerPakMenu::release() {
     UiElement::release();
 }
 
-inline ControllerPakMenu::ControllerPakMenu() {
+ControllerPakMenu::ControllerPakMenu() {
     cursor = 0;
     freePages = 0;
     unk398 = 0;
     refresh = 1;
     state = -1;
     unk3A4 = 1;
+}
+
+void ControllerPakMenu::select() {
+    UiCommandRegistry* events = gUiCommandRegistry;
+    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_SELECT, 0);
+}
+
+s32 ControllerPakMenu::pressUp() {
+    if (cursor != 0) {
+        cursor--;
+    }
+    return 1;
+}
+
+s32 ControllerPakMenu::pressDown() {
+    if (cursor < 15) {
+        cursor++;
+    }
+    return 1;
+}
+
+void ControllerPakMenu::hideDeleteButtons() {
+    ObjectNameTable* names = gObjectNameTable;
+    names->find("MCB7")->disappear();
+    names->find("MCB6")->disappear();
+}
+
+void ControllerPakMenu::abortDelete() {
+    ObjectNameTable* names = gObjectNameTable;
+    state = 2;
+    names->find("MCB7")->disappear();
+    names->find("MCB6")->disappear();
+    UiManager* hub = gUiManager;
+    hub->moveFocus((UiElement*)names->find("MCB0"));
+    unk3A4 = 1;
+}
+
+// Shows the delete buttons when the note under the cursor exists.
+void ControllerPakMenu::showDeleteButtons() {
+    ObjectNameTable* names = gObjectNameTable;
+    PakFileSystem* pak = gPakSaveMenu->getPak();
+    FileInfo info;
+    if (pak->getFileInfo(cursor, &info) == 0) {
+        names->find("MCB7")->appear();
+        GameObject* no = names->find("MCB6");
+        no->appear();
+        gUiManager->moveFocus((UiElement*)no);
+        state = 0;
+    }
+}
+
+void ControllerPakMenu::focusIn() {
+    unk398 = 1;
+    gPakSaveMenu->ackPakChange();
+}
+
+static inline UiManager* uiManager() {
+    return gUiManager;
+}
+
+static inline ObjectNameTable* objectNames() {
+    return gObjectNameTable;
+}
+
+// The first time: asks to confirm, with the focus on the "MCB6" button. The second: deletes the
+// note under the cursor.
+void ControllerPakMenu::deleteNote() {
+    ObjectNameTable* names = objectNames();
+    UiManager* hub = uiManager();
+    if (unk3A4) {
+        state = 1;
+        unk3A4 = 0;
+        hub->moveFocus((UiElement*)names->find("MCB6"));
+        return;
+    }
+    PakSaveMenu* paks = gPakSaveMenu;
+    char name[0x18];
+    sprintf(name, entries[cursor].name);
+    PakFileSystem* pak = paks->getPak();
+    pak->deleteFile(name);
+    unk3A4 = 1;
+    state = 3;
+    hideDeleteButtons();
+    hub->moveFocus((UiElement*)names->find("MCB0"));
+    readNotes(pak);
 }
