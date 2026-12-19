@@ -7,13 +7,25 @@
 #include "src/main/pak_note_name.h"
 #include "src/main/math.h"
 
-// The surface's width and bit depth as unsigned words.
+// A quad of the unit grid in the y/z plane, with one 32-texel-high frame on it.
+#define FRAME_VTX(y, z, s, t) {{{ 0, y, z }, 0, { s, t }, { 255, 255, 255, 255 }}}
+#define FRAME_QUAD(y, z) \
+    FRAME_VTX(y, z, 0, 0x1000), FRAME_VTX(y, z + 1, 0, 0), FRAME_VTX(y + 1, z + 1, 0x1000, 0), \
+        FRAME_VTX(y + 1, z, 0x1000, 0x1000)
+#define ROW1(z) FRAME_QUAD(0, z)
+#define ROW2(z) ROW1(z), FRAME_QUAD(1, z)
+#define ROW3(z) ROW2(z), FRAME_QUAD(2, z)
+#define ROW4(z) ROW3(z), FRAME_QUAD(3, z)
+
+// The quads of a strip with one to four frames per row, eight rows each.
+Vtx gBillboardQuads1[32] = { ROW1(0), ROW1(1), ROW1(2), ROW1(3), ROW1(4), ROW1(5), ROW1(6), ROW1(7) };
+Vtx gBillboardQuads2[64] = { ROW2(0), ROW2(1), ROW2(2), ROW2(3), ROW2(4), ROW2(5), ROW2(6), ROW2(7) };
+Vtx gBillboardQuads3[96] = { ROW3(0), ROW3(1), ROW3(2), ROW3(3), ROW3(4), ROW3(5), ROW3(6), ROW3(7) };
+Vtx gBillboardQuads4[128] = { ROW4(0), ROW4(1), ROW4(2), ROW4(3), ROW4(4), ROW4(5), ROW4(6), ROW4(7) };
+
+// The surface's width as an unsigned word.
 static inline u32 Surface_width(GolSurface* s) {
     return s->unk26;
-}
-
-static inline u32 Surface_depth(GolSurface* s) {
-    return s->hdr.bitDepth;
 }
 
 // A frame's width as an unsigned word.
@@ -125,8 +137,7 @@ s32 N64Billboard::buildMatrix(Vec3f* look, Vec3f* up, Mat4f* out) {
 // Draws the billboard: its matrix, the current frame's material, then per frame a quad, loading
 // each 32-texel-high frame of the strip into texture memory first when the texture changed or
 // has several frames. Vertices come in batches of 32 (eight quads).
-#ifdef NON_MATCHING
-void N64Billboard::drawQuad(N64RenderContext* ctx, N64DisplayList* dl, Vec3f* look, Vec3f* up, Mtx* m) {  // differs: `verts` stays in $s7 where the ROM spills it (frame 0x98 vs 0xA0); a beq for a beql; one instruction shorter
+void N64Billboard::drawQuad(N64RenderContext* ctx, N64DisplayList* dl, Vec3f* look, Vec3f* up, Mtx* m) {
     Mat4f mf;
     Gfx* gfx;
     Gfx* start;
@@ -134,6 +145,8 @@ void N64Billboard::drawQuad(N64RenderContext* ctx, N64DisplayList* dl, Vec3f* lo
     s32 pitch;
     s32 i;
     s32 j;
+    u32 quads;
+    Vtx* verts;
     if (!this->buildMatrix(look, up, &mf)) {
         return;
     }
@@ -156,11 +169,11 @@ void N64Billboard::drawQuad(N64RenderContext* ctx, N64DisplayList* dl, Vec3f* lo
         i++;
     } while (i < 4);
     gSPMatrix(gfx++, OS_K0_TO_PHYSICAL(m), G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
-    u32 v = 0;
-    u32 s = 0;
     GolMaterial* material = this->getCurrentMaterial();
     GolSurface* tex = material->texture;
     s32 multi = this->frames >= 2;
+    u32 v = 0;
+    u32 s = 0;
     GolSurface* prev = ctx->unk14C;
     ctx->unk14C = tex;
     s32 changed = tex != prev;
@@ -168,7 +181,7 @@ void N64Billboard::drawQuad(N64RenderContext* ctx, N64DisplayList* dl, Vec3f* lo
     ctx->emitMaterial(material, &gfx);
     u32 n = this->frames * 4;
     s32 row = tex->unk28 - 32;
-    Vtx* verts = this->verts;
+    verts = this->verts;
     if (changed) {
         if (load) {
             gSPTexture(gfx++, this->frameSize << 9, 32 << 9, 0, G_TX_RENDERTILE, G_ON);
@@ -186,22 +199,20 @@ void N64Billboard::drawQuad(N64RenderContext* ctx, N64DisplayList* dl, Vec3f* lo
             gDPSetTextureLUT(gfx++, G_TT_NONE);
         }
     }
-    u32 vtx = OS_K0_TO_PHYSICAL(verts);
     do {
-        u32 quads;
         if (n >= 32) {
+            gSPVertex(gfx++, OS_K0_TO_PHYSICAL(verts), 32, 0);
             quads = 8;
-            gSPVertex(gfx++, vtx, 32, 0);
             n -= 32;
-            vtx += 32 * sizeof(Vtx);
+            verts += 32;
         } else {
             quads = n >> 2;
-            gSPVertex(gfx++, vtx, n, 0);
+            gSPVertex(gfx++, OS_K0_TO_PHYSICAL(verts), n, 0);
             n = 0;
         }
         for (u32 q = 0; q < quads; q++) {
             if (load) {
-                switch (Surface_depth(tex)) {
+                switch ((u32)tex->hdr.bitDepth) {
                     case 4:
                         gDPSetTextureImage(gfx++, G_IM_FMT_CI, G_IM_SIZ_8b, tex->unk26 >> 1, addr);
                         gDPSetTile(gfx++, G_IM_FMT_CI, G_IM_SIZ_8b, ((Billboard_frameSize(this) >> 1) + 7) >> 3, 0,
@@ -273,9 +284,6 @@ void N64Billboard::drawQuad(N64RenderContext* ctx, N64DisplayList* dl, Vec3f* lo
     dl->commit(gfx - start);
     ctx->unk14C = NULL;
 }
-#else
-INCLUDE_ASM("src/main/n64_billboard", drawQuad__12N64BillboardP16N64RenderContextP14N64DisplayListP5Vec3fT3P3Mtx);
-#endif
 
 void N64Billboard::setAnimEntry(GolModelMaterialTable* data, s32 index, f32 width, f32 height, f32 radius) {
     this->setAnimatedImage(data, index, width, height, radius);

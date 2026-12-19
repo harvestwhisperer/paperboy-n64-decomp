@@ -13,16 +13,16 @@
   (the rider input handler's codes 22..37).
 - Strings: none. Data owned: `.rodata` the up vector (0,0,1) of slot 60 and its literals, the
   vtable `_vt.10FreeCamera` (`_vt.10FreeCamera`, compiled; an alias keeps the atlas name);
-  `.data` `gFreeCamera`.
+  `.data` `gFreeCamera` (compiled; 12 bytes of padding after it).
 - Types: `FreeCamera` (`include/types/free_camera.h`); `CameraDriver`'s 0x18C..0x198 are
   floats (rates).
 - Versions: identical.
-- Emission: all ordinary, ROM order; the vtable is the last `.rodata`.
+- Emission: built `-O3` (`O3_SRCS`): `updateCamera__10FreeCamerall` in place, the rest after it in reverse source order.
 
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `updateCamera__10FreeCamerall` | `vfunc60`: fly | vtable, `camera_rig` | NON_MATCHING tier 2 | |
+| `updateCamera__10FreeCamerall` | `vfunc60`: fly | vtable, `camera_rig` | matching | |
 | `setTurnInput__10FreeCameralffl` | `vfunc61`: new turn inputs (keeps the previous) | vtable, `camera_input` | matching | |
 | `_._10FreeCamera` | destructor | vtable | matching (alias) | `_._10FreeCamera` |
 | `__10FreeCamera` | constructor (asm label) | `game_session` | matching | `__10FreeCamera` |

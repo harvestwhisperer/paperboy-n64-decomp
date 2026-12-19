@@ -1116,3 +1116,5 @@ pad/seg2_80128714,pad,,,split,linker padding after object_desc_db's .data
 pad/seg2_800B4504,pad,,,split,linker padding after ocb_reader's .rodata
 pad/seg2_800B269C,pad,,,split,linker padding after ldb_reader's .rodata
 pad/main_80005518,pad,,,split,linker padding after spb_reader's .rodata
+pad/seg2_80127664,pad,,,split,linker padding after free_camera's .data
+pad/seg2_800B4618,pad,,,split,linker padding after track_obj's .rodata

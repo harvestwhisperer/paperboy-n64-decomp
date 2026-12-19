@@ -1483,3 +1483,28 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - Duplicate labels with the same body (`case A: case B: f(); break;`) written out twice raise the loop's count past the limit at which loop.c
   hoists the exit test's constant (`Ocb_Read`: 547 against 549).
 - `sw $v0, 0($s0)` ahead of the `switch` arithmetic on the same value: a loop note stands between them, the store is inside a statement macro (`Headline_LoadLists`).
+- `if (c) t = 0.0f; else { t = 1.0f; ... }` puts the zero in front of the branch (jump.c takes a lone assignment opening the `else` for a conditional
+  one); the ROM's `j` over the `else` had another statement first (`f32 term = k; t = 1.0f; t += term;`, `followTarget__12CameraDriverl`).
+- A sum of three float products whose registers fit no wording at once: `vx = a * r;` as one expression and every later step a statement of its own
+  (`vx += fx; vx += sx; vx *= fdt;`); steps for the first product too swap two components (`updateCamera__10FreeCamerall`).
+- The same float literal twice in the pool needs no inlined helper: `atanf` and `followTarget__12CameraDriverl` repeat 1.0 and 1/3 written twice in one
+  function. What fitted the registers of `atanf` was one `p` for both series, every other term a local of its block, the sum in steps.
+- `bc1f end; li $v0, 1; j end; li $v0, 0` in one arm against `bc1t`/`bc1fl` in its mirror: the first is `if (!a && !b && !c) return 1; return 0;`,
+  the second `if (a || b || c) return 0; return 1;` (`tri_contains_point`).
+- A pointer spilled before a loop, its physical address computed and spilled again in front of it after the loop's hoisted constants (`lw $t7,
+  0x64($sp); lui 0x8000; addu; sw 0x70($sp)`): the conversion stands in the loop (`gSPVertex(gfx++, OS_K0_TO_PHYSICAL(verts), 32, 0); verts += 32;`) and
+  loop.c steps the converted address (`drawQuad__12N64Billboard...`).
+- Two zeros (`v`, `s`) declared after a call's statement and not before it free the order of that call's `this` against the macro before it
+  (`drawQuad__12N64Billboard...`): registers right and two pairs of instructions swapped, move the neighbouring initialisers first.
+- Degrees to radians as a double: the game's constant is `0.017453292519944444` (3.14159265359 / 180), two bits off `0.017453292519943295`
+  (`update__11ModelEffectl`); only the `.rodata` shows it.
+- All of a long function's saved registers one off (`this` in `$s1`, not `$s0`): a short-lived address (`&up`, stored to through it and passed on)
+  comes first in the allocator, because an inline helper takes it (`vec3_set(&up, 0.0f, 0.0f, 1.0f)`); the parameter last in priority then takes
+  `$s0` as well (`load__8TrackObjP10ObjectDesclll`).
+- `bnez $v0; addiu $a0, $sp, N` (the fall-through's instruction in the delay slot, not the target's): the test is an inline
+  function (`isEmptyName(name)`), or reads through a pointer local (`load__8TrackObjP10ObjectDesclll`).
+- `model->getScale()` from the class's header against `model->scale`: the same load, other float registers in a `scale * scale` product
+  (`getExtents__8TrackObjP5Vec3f`). Look in the class's header for an inline getter before inventing one.
+- `birthing_insn_p` (first scheduling): an instruction that sets a register with one set and kills none is placed as late as possible. Sets that
+  combine removes don't count. To move such an instruction up: a second surviving set, or a loop note (`DEBUG_ASSERT`) that ends the stretch the
+  scheduler sees (`updateMarkerKeys`, open).

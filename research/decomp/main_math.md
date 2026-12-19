@@ -4,12 +4,12 @@
 - Purpose: free `extern "C"` math helpers: 4x4/4x3/3x3 matrix products, matrix <-> quaternion,
   quaternion slerp/nlerp, axis-angle rotations and matrices, reflections, a point-in-triangle
   test, a "move toward" step, `atanf` from a series, 2D/3D normalisation.
-- Strings: none. `.rodata`: the float literals (`D_80000CF0`…`D_80000D9C`, all `literal` but
-  `atanf`'s ten, which stay labels while it is asm).
+- Strings: none. `.rodata`: the float literals (`D_80000CF0`…`D_80000D9C`, all `literal`).
 - Data owned: `.data` `gCosTable` (an unreferenced 1024-step cosine table, moved here from
   `name_utils`'s piece) and `gAcosTable` (acos over [-1, 1] in 1024 steps, indexed
-  `(int)((d + 1) * 511.5) & 0x3FF`; also read by `gol_render_device`). Both still asm (`.data` stays asm
-  while `atanf`/`tri_contains_point` are drafts).
+  `(int)((d + 1) * 511.5) & 0x3FF`; also read by `gol_render_device`). Both compiled.
+- Emission: built `-O3` (`O3_SRCS`): `mat4_mul`..`mat3_mul_transpose` in place, the rest (`vec4_reflect`..`vec2_normalize`,
+  `vec3_normalize` inlined into `vec3_move_toward`) after them in reverse source order.
 - Types: none new (`Vec3f`, `include/types/vector.h`).
 - Versions: identical.
 - Source: paperboy-n64 `src/E2C0.cpp` for 20 functions; the other 7 written here.
@@ -25,7 +25,7 @@
 | `mat4_to_quat` | the same from a 4x4 | matching | |
 | `quat_slerp` | quaternion slerp (acos table; blends with the unflipped `b`: bug) | matching | |
 | `vec3_rotate_axis_angle` | rotates a vector about an axis (builds the 3x3, `v * m`) | matching (new) | |
-| `tri_contains_point` | point in triangle, projected on the plane dropping the normal's largest axis | NON_MATCHING tier 2 | |
+| `tri_contains_point` | point in triangle, projected on the plane dropping the normal's largest axis | matching | |
 | `vec3_move_toward` | moves `pos` toward `target` by `speed * dt`; returns 1 when within `sqrt(nearSq)` or past it | matching (new) | |
 | `mat3_mul_transpose` | 3x3 product on flat arrays (`a * b^T`) | matching | |
 | `vec4_reflect` | reflects v about n, negates w | matching | |
@@ -33,7 +33,7 @@
 | `vec4_reflect_swapyz`/`vec3_reflect_swapyz` | the same with y/z of n swapped | matching | |
 | `vec3_reflect_plane` | reflects a point in a plane | matching | |
 | `vec3_mul_mat3` | `v * m` (Vec3f by value) | matching | |
-| `atanf` | atan from its series / pi/2 - atan(1/x) | NON_MATCHING tier 2 | |
+| `atanf` | atan from its series / pi/2 - atan(1/x) | matching | |
 | `quat_nlerp` | normalised-free lerp, sign-corrected | matching | |
 | `quat_to_mat4` | quaternion to 4x4 | matching | |
 | `quat_to_mat3` | quaternion to 3x3 | matching | |
@@ -45,11 +45,9 @@
 | `vec2_normalize` | the 2D version | matching (new) | |
 
 ## Open questions
-- `vec3_move_toward` inlines `vec3_normalize` and two small vector helpers (written as `static
-  inline` copies before it); `vec3_rotate_axis_angle` keeps the input vector as a stack struct. The
+- `vec3_move_toward` inlines two small vector helpers; `vec3_rotate_axis_angle` keeps the input vector as a stack struct. The
   originals were probably a vector class with inline operators.
-- `atanf`: the two branches use separate copies of 1.0, 1/3 and 0.2, so the |x| >= 1 part is an
-  inlined helper (written so here; literals and blocks match, one register move differs).
+- `gCosTable` is not referenced.
 
 ## Reported to the coordinator
 - Names: paperboy-n64's are nicknames (`mat4_mul_affine`, `quat_slerp`, ...); the existing

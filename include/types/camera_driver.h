@@ -1,8 +1,6 @@
 #ifndef CAMERA_DRIVER_H
 #define CAMERA_DRIVER_H
 
-#pragma interface
-
 #include "common.h"
 #include "types/scripted_object.h"
 #include "types/vector.h"

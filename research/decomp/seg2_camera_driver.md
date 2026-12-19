@@ -17,24 +17,20 @@
 - Strings: none. Data owned: `.rodata` the literals (100, 0.001, 1.0 double, 1/64 ...), the
   vtable `_vt.12CameraDriver` (`_vt.12CameraDriver`, 78 slots), then linker junk
   (`pad/seg2_800B4DD8`).
-- Types: `CameraDriver` (`include/types/camera_driver.h`, `#pragma interface`). The base classes
+- Types: `CameraDriver` (`include/types/camera_driver.h`). The base classes
   `GameObject`/`ScriptedObject` are defined here too (`include/types/game_object.h`,
   `scripted_object.h`) for want of their owners' headers: slots and the fields the vehicles read.
 - Versions: identical.
-- Emission: the ROM has `followTarget__12CameraDriverl`'s literals, then the vtable, then everything else's
-  literals: `followTarget__12CameraDriverl` (and `setBlendRate__12CameraDriverf`) are ordinary, every later body is an `inline`
-  definition emitted after the vtable (written in reverse ROM order, with `#pragma
-  implementation`; checked: all of them match that way). While three bodies are parked the file
-  has every body ordinary in ROM order and the vtable as an asm stub (`#pragma interface`,
-  no implementation).
+- Emission: built `-O3` (`O3_SRCS`): `followTarget__12CameraDriverl` in place, its literals before the vtable, every other
+  function after it in reverse source order, the destructor right before the constructor.
 
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `followTarget__12CameraDriverl` | blend position/forward toward targets by exp(-k dt) | chase_camera, free_camera | NON_MATCHING tier 2 | |
+| `followTarget__12CameraDriverl` | blend position/forward toward targets by exp(-k dt) | chase_camera, free_camera | matching | |
 | `setBlendRate__12CameraDriverf` | set `unk1D8` (blend rate) | | matching | |
-| `getFarPoint__12CameraDriverP5Vec3f` | point ahead at the camera's far distance | | NON_MATCHING tier 1 | |
-| `setViewAngle__12CameraDriverf` | set the view angle, the camera window | chase_camera, free_camera | NON_MATCHING tier 1 | |
+| `getFarPoint__12CameraDriverP5Vec3f` | point ahead at the camera's far distance | | matching | |
+| `setViewAngle__12CameraDriverf` | set the view angle, the camera window | chase_camera, free_camera | matching | |
 | `project__12CameraDriverP5Vec3fT1` | `camera->vfunc9` (project a point) | camera_rig | matching | |
 | `Math_Product3` | a * b * c (free function) | | matching | |
 | `setGoalDir__12CameraDriverP5Vec3f`..`getGoalPos__12CameraDriverP5Vec3f` | set/get `unk180`, `unk174` | chase_camera | matching | |

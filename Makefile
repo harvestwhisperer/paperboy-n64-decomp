@@ -80,6 +80,7 @@ O3_SRCS := \
     src/main/gol_surface.cpp \
     src/main/input_device.cpp \
     src/main/input_event_queue.cpp \
+    src/main/math.cpp \
     src/main/mus_audio_driver.cpp \
     src/main/mus_sound_voice.cpp \
     src/main/n64_app.cpp \
@@ -103,6 +104,7 @@ O3_SRCS := \
     src/seg2/attached_motion.cpp \
     src/seg2/bsp_tree.cpp \
     src/seg2/byte_set.cpp \
+    src/seg2/camera_driver.cpp \
     src/seg2/camera_rig.cpp \
     src/seg2/chase_camera.cpp \
     src/seg2/chase_motion.cpp \
@@ -117,6 +119,7 @@ O3_SRCS := \
     src/seg2/falling_motion.cpp \
     src/seg2/flee_motion.cpp \
     src/seg2/forward_motion.cpp \
+    src/seg2/free_camera.cpp \
     src/seg2/front_end_state.cpp \
     src/seg2/game_object.cpp \
     src/seg2/game_object_manager.cpp \
@@ -137,6 +140,7 @@ O3_SRCS := \
     src/seg2/level_state.cpp \
     src/seg2/level_table.cpp \
     src/seg2/memcard_state.cpp \
+    src/seg2/model_effect.cpp \
     src/seg2/motion_state.cpp \
     src/seg2/obb_loader.cpp \
     src/seg2/object_desc.cpp \
@@ -162,6 +166,7 @@ O3_SRCS := \
     src/seg2/slide_motion.cpp \
     src/seg2/strict_path_motion.cpp \
     src/seg2/text_renderer.cpp \
+    src/seg2/track_obj.cpp \
     src/seg2/track_obj_manager.cpp \
     src/seg2/trail.cpp \
     src/seg2/trail_effect.cpp \

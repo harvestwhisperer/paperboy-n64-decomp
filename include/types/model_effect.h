@@ -1,10 +1,6 @@
 #ifndef MODEL_EFFECT_H
 #define MODEL_EFFECT_H
 
-// The vtable stays asm (INCLUDE_RODATA in model_effect): compiled, it lands 8 bytes later than
-// in the ROM.
-#pragma interface
-
 #include "common.h"
 #include "types/effect.h"
 
