@@ -14,7 +14,7 @@ struct GolNameTable {
     /* 0x08 */ /* vptr */
 
     virtual ~GolNameTable();
-    virtual inline void init(u32 size);
+    virtual void init(u32 size);
     virtual void clear();
 
     GolNameTable();

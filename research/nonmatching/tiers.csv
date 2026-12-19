@@ -5,7 +5,6 @@ readInt__13GolFileParser,src/main/gol_file_parser,2,"TOKEN_INT case builds the v
 load__11GolDirEntryP9GolStream,src/main/gol_file_source,2,"`this` in $s2, not $s3; 15 instructions longer (0x4EC vs 0x4B0)"
 poll__19N64ControllerSysteml,src/main/n64_controller_system,2,device loop strength-reduces &devices[i] to one pointer; ROM adds an offset to this
 onInput__16ControllerDevicelll,src/main/controller_device,1,value and index in t0/a0 (ROM: a0/a1)
-init__12GolNameTableUl,src/main/gol_name_table,1,same code; an asm-labelled inline method is never emitted (needs a real name)
 scaleRow__10GolImgFilePUclll,src/main/gol_img_file,3,jump-table load sequence and the scaling loops differ (paperboy-n64 draft)
 downsampleRows8__10GolImgFilePUcN21,src/main/gol_img_file,2,branch layout and register use in the pixel-pair loop
 init__14MusAudioDriverl,src/main/mus_audio_driver,1,four config loads are scheduled after two more stores
@@ -17,8 +16,6 @@ update__11SoundSourceP13SoundListener,src/main/sound_source,1,maxVol/sumVol/sumP
 start__13MusSoundVoicel,src/main/mus_sound_voice,1,the stack argument is stored before the effect number is loaded into $a0
 SfxRegistry_ReadSpb,src/main/spb_reader,1,one switch case constant in $a3 instead of $v0
 SfxBank_ReadSrb,src/main/srb_reader,1,the count is copied to $s1 two instructions later
-_._18N64TiledSurfaceSet,src/main/n64_tiled_surface_set,2,"calls the implicit GolTiledSurfaceSet destructor, not the seg2 base's _._16GolImageDatabase (base class not modelled)"
-__18N64TiledSurfaceSet,src/main/n64_tiled_surface_set,2,"calls GolNameTable's constructor, not the seg2 base's __16GolImageDatabase (base class not modelled)"
 poseSkeleton__17GolAnimatedEntityl,src/main/gol_animated_entity,1,stack slots and registers of the locals in the blend set-up
 playAnim__17GolAnimatedEntityllflll,src/main/gol_animated_entity,1,the ROM loads stack arguments a4/a5 where used; this C loads a4 at entry
 updateBounds__17GolAnimatedEntityl,src/main/gol_animated_entity,1,one multiply's register order
@@ -30,16 +27,6 @@ attachSkeleton__17GolAnimatedEntityP11N64SkeletonP17GolAnimationTablef,src/main/
 attachModelSkeleton__17GolAnimatedEntityP12GolModelBaseP11N64SkeletonP17GolAnimationTablef,src/main/gol_animated_entity,2,the ROM has the one-slot loop folded away with the index (0) kept; this C keeps the loop
 computeMaxDlSize__8N64ModelP17N64Model_NodeList,src/main/n64_model,1,register allocation (count and pointers swap registers)
 computeDlSize__8N64ModellUl,src/main/n64_model,1,register allocation (count and pointer swap registers)
-N64RenderContext_PreNmiThread,src/main/n64_render_context,2,pal only: the ROM places its 1.0f literal after the vtable in .rodata (us matches)
-drawModelScrolled__16N64RenderContextP14GolModelEntityff,src/main/n64_render_context,1,the skeleton call keeps `override` in $s5 where the ROM copies it to $s0
-emitModel__16N64RenderContextP14GolModelEntityP14N64DisplayListl,src/main/n64_render_context,2,register allocation and scheduling throughout (0x554 vs 0x574 bytes)
-drawSortedModel__16N64RenderContextP17GolBspModelEntity,src/main/n64_render_context,2,$a0/$v1 swapped in the billboard tests; the front/back flag is computed with srl/xori
-drawScreenTriangle__16N64RenderContextP12ScreenVertexN21P11GolMaterial,src/main/n64_render_context,1,"register allocation only (display list pointer, scale factors, ST temporaries)"
-emitTextureLoad__16N64RenderContextPP3GfxP10GolSurface,src/main/n64_render_context,2,"load-block word: the ROM puts MIN(lrs, 0x7FF) and the dxt divisor in branch arms (0x6C bytes longer)"
-emitMaterial__16N64RenderContextP11GolMaterialPP3Gfx,src/main/n64_render_context,1,"code matches; it makes the compiler emit sRenderModeTable (after the vtables), so it waits with vfunc1 and the constructor; pal puts N64RenderContext_PreNmiThread's 1.0f literal between the two vtables, which the build cannot place"
-drawModelTransformed__16N64RenderContextP14GolModelEntityP12DrawCallbackl,src/main/n64_render_context,2,"`this` in $s0 not $s2, the model in $s2 not $s3; two instructions shorter"
-restore__16N64RenderContext,src/main/n64_render_context,1,"matches; with emitMaterial__16N64RenderContextP11GolMaterialPP3Gfx and the constructor compiled too, us matches as a whole (checked), but pal puts N64RenderContext_PreNmiThread's 1.0f literal between the two vtables, which the build cannot place"
-__16N64RenderContext,src/main/n64_render_context,1,"matches; with emitMaterial__16N64RenderContextP11GolMaterialPP3Gfx and the constructor compiled too, us matches as a whole (checked), but pal puts N64RenderContext_PreNmiThread's 1.0f literal between the two vtables, which the build cannot place"
 beginFrame__18N64OffscreenDeviceG28N64OffscreenDevice_BeginArgs,src/main/n64_offscreen_device,1,"arg.flags is loaded before the surface and camera, the ROM loads it last"
 drawQuad__12N64BillboardP16N64RenderContextP14N64DisplayListP5Vec3fT3P3Mtx,src/main/n64_billboard,2,`verts` stays in $s7 where the ROM spills it (frame 0x98 vs 0xA0); a beq for a beql; one instruction shorter
 drawGlyph__7N64FontP7GolRectT1,src/main/n64_font,1,"du/dv registers t3/t4 swapped, three instructions scheduled differently"
@@ -49,10 +36,6 @@ Game_CloseArchives,src/main/game_close_archives,2,the inlined archive loop is ro
 Headline_LoadLists,src/main/headline_lists,3,draft: key switches written as a mapping; loops not laid out as the ROM (test at the top)
 Headline_LoadPage,src/main/headline_page,1,register allocation: the ROM holds the parser and buffer addresses in s-registers
 updateProjection__9N64Camera,src/main/n64_camera,1,window branch: width term in $f0/$f2 swapped
-buildBoneMatrices__11N64SkeletonP5Mat4fP3Mtx,src/main/n64_skeleton,2,world matrix indexed through a pointer (node + 0x50) where the ROM indexes node + i*16 + j*8; parent test laid out the other way
-buildScaledBoneMatrices__11N64SkeletonP5Mat4fP3Mtxf,src/main/n64_skeleton,2,same shapes as buildBoneMatrices__11N64SkeletonP5Mat4fP3Mtx; 3 instructions short
-pose__11N64SkeletonP5Mat4f,src/main/n64_skeleton,2,the parentless arm is laid out last in the ROM (bnez + j)
-allocTransforms__11N64Skeleton,src/main/n64_skeleton,1,"code matches; its """" literal (D_80003130) leads the .rodata, before buildBoneMatrices__11N64SkeletonP5Mat4fP3Mtx's"
 popNewest__15InputEventQueue,src/main/input_event_queue,1,tail store and index shift swap at the join after the wrap test
 getStats__15StringHashTableP21StringHashTable_Stats,src/main/string_hash_table,1,n = 0 scheduled after the usedBuckets load (two instructions swap)
 shutdown__9SfxPlayer,src/main/sfx_player,3,draft: the voice array delete (cookie) written by hand
@@ -63,13 +46,6 @@ isSoundPlaying__9SfxPlayerP10GameObjectP5Vec3flP8SfxSound,src/main/sfx_player,2,
 stopLoopingAt__9SfxPlayerP5Vec3f,src/main/sfx_player,1,voice address operands swapped
 stopAt__9SfxPlayerP5Vec3f,src/main/sfx_player,2,loop keeps separate index and offset counters
 stopSound__9SfxPlayerP5Vec3fl,src/main/sfx_player,2,the data/group test is a flag variable in the ROM
-destroyCamera__11N64PlatformP9N64Camera,src/main/n64_platform,1,code matches; the TU emits the vtable only once all 27 slots are C++
-destroySkeleton__11N64PlatformP11N64Skeleton,src/main/n64_platform,1,code matches; the TU emits the vtable only once all 27 slots are C++
-createSkeleton__11N64Platform,src/main/n64_platform,1,code matches; the TU emits the vtable only once all 27 slots are C++
-createCamera__11N64Platform,src/main/n64_platform,1,code matches; the TU emits the vtable only once all 27 slots are C++
-getDrawState__11N64Platform,src/main/n64_platform,1,"code matches; the key function: defining it emits the vtable and implicit destructors, which wait for _vt.12N64Billboard to leave the TU (gen_c --check)"
-_._11N64Skeleton,src/main/n64_skeleton,1,"code matches; compiled, it becomes the key function and the vtable (INCLUDE_RODATA) is emitted twice: needs the TU's emission order"
-__11N64Skeleton,src/main/n64_skeleton,1,code matches; parked with the destructor
 loadParticle__14EffectDatabaseP20ParticleEffectRecord,src/seg2/effect_database,1,gGameContextPtr loads and the two 20s scheduled differently
 loadTrail__14EffectDatabaseP17TrailEffectRecord,src/seg2/effect_database,1,saved-register order; gGameContextPtr loads scheduled differently
 loadModel__14EffectDatabaseP17ModelEffectRecord,src/seg2/effect_database,1,gGameContextPtr->unk10 loaded after the 15
@@ -92,8 +68,6 @@ buildSkinnedDisplayList__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxT3UlP
 buildSkinnedDisplayListProj__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxN23UlP12GolModelBase,src/main/n64_model,2,"registers and the case bodies' schedule (3 instructions shorter)"
 buildSkinnedDisplayListScrolled__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxT3UlP12GolModelBaseff,src/main/n64_model,3,"registers and frame: the ROM keeps dt on the stack as a shifted word"
 buildNodeDisplayList__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxP12GolModelBaseP14SortedTreeNode,src/main/n64_model,2,"registers; the ROM spills the hoisted 0x10000000 around the material call"
-allocResources__8N64Scene,src/main/n64_scene,1,"code matches; the key function: it emits the vtable and the empty-string literal, which wait for loadResources__8N64Scene"
-loadResources__8N64Scene,src/main/n64_scene,2,"the billboard loop's address arithmetic (offset + base) and registers"
 load__19GolMaterialDatabaseP15GolRenderDevicePCcl,src/seg2/gol_material_database,1,v0/v1 and t-register choices in three blocks (flags constant; jump-table base; string copy)
 loadMaterials__19GolMaterialDatabase,src/seg2/gol_material_database,1,material and the index swap s0/s1
 init__14ParticleSystemP12Unk_80123340llUl,src/seg2/particle_system,1,register allocation (factory/count swap s0/s1) and scheduling of the vfunc9 arguments

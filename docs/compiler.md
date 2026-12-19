@@ -900,3 +900,40 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   to `$a1` was the only thing that made global-alloc prefer `$a1`: without it every later value of `size` lands in
   `$v1`. `cc1pln64 -dg` prints each pseudo's `preferences:`; look there when a whole run of instructions has the
   same wrong register (`Game_InitHeaps`).
+- `n64_render_context` was built `-O3` without a static pair. The signs: a vtable ahead of a later function's literal, with the
+  literals of the large functions before it, then a tail of small functions; the same few instructions in several
+  functions (a ring allocator, a matrix setter) that also exist as a method of their own.
+- A value read through an inline getter and used both in the fall-through path and past a branch lives in two registers
+  (`lw $s5; ...; addu $s0, $s5`): cse replaces the uses in the extended block by the getter's result and leaves the copy
+  for the others (`entity->overrideAnim[i]`, `drawModelScrolled__16N64RenderContextP14GolModelEntityff`).
+- `this->count + s->getCount() > 640` with an inline getter loads `getCount()`'s field first: call operands are evaluated
+  before plain ones (`emitModel__16N64RenderContextP14GolModelEntityP14N64DisplayListl`).
+- `type() == 2 || type() == 3` through an inline getter keeps the two compares; on a local or a field they fold into a
+  range test (`drawSortedModel__16N64RenderContextP17GolBspModelEntity`).
+- `MIN(lrs, 0x7FF)` in gbi's load-block macro stays a branch with the constant folded into its arm when the width and height are
+  inline getters returning `u32`; a `(u32)` cast on the field makes it a `MIN_EXPR` (`sltiu 0x800`)
+  (`emitTextureLoad__16N64RenderContextPP3GfxP10GolSurface`).
+- Two halves packed into a word, the low one in a far register (`$t6`) in every copy: `a = ...; lo = ...; a = (a << 16) | lo;` with
+  one `lo` for the whole function (`drawScreenTriangle__16N64RenderContextP12ScreenVertexN21P11GolMaterial`).
+- Spill slots follow the order of declaration: variables the ROM spills at 0x30, 0x34, 0x38, 0x3C are declared in that order
+  at the top, even when set later (`emitModel__16N64RenderContextP14GolModelEntityP14N64DisplayListl`).
+- Two functions with the same body, one in place and one in the `-O3` tail: both call a third that is inlined, and the
+  one with fewer arguments is over its limit (`enableZBuffer__16N64RenderContext`, `disableZBuffer__16N64RenderContextl`).
+- `if (p == NULL) f(a, x, c); else f(a, p->m, c);` is cross-jumped into one call and loads `p` straight into the argument
+  register (`lw $a1; bnez $a1`); a local or `?:` for the argument tests another register (`pose__11N64SkeletonP5Mat4f`).
+- The `-O3` limit counts the RTL before optimisation, so it dates the getters: a function the ROM has in place that counts
+  a few too few reads fields through inline getters (each adds one or two) (`buildBoneMatrices__11N64SkeletonP5Mat4fP3Mtx`,
+  `setZBufferEnabled__16N64RenderContextl`). The same code either way; the place in the TU tells.
+- `p[i].field` at each use gives offset + base (`addu $v0, $s2, $v0`); a local `T* e = &p[i]` gives base + offset and so
+  do `&p[i]` as an argument and `&p[i].field0` (`loadResources__8N64Scene`).
+- Arguments loaded into registers before the call's own setup (`lwc1 $f0; lwc1 $f2; ...; mfc1 $a3, $f0; swc1 $f2, 0x10($sp)`) come
+  from an inline wrapper around the call, whose parameters are evaluated first (`Billboard_setAnimEntry`,
+  `loadResources__8N64Scene`).
+- A loop counter in a lower saved register than the loop's induction variables is one variable shared by all the
+  function's loops (`loadResources__8N64Scene`, nine loops).
+- A TU whose functions stand in reverse declaration order, the constructor and destructor last, was built `-O3`, whatever its
+  size: check it before anything else, even when `-O2` with the source reversed matches (`n64_platform`, `gol_name_table`,
+  `n64_tiled_surface_set`).
+- In 240 of the 265 TUs with both, the atlas has a class's constructor after its destructor: the reverse order of `-O3`'s
+  tail. The whole game was probably built `-O3`; where `-O2` matches a TU with reversed or `inline` definitions, that source order
+  is an artefact.

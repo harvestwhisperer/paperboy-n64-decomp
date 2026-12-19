@@ -1,8 +1,8 @@
 # src/main/n64_billboard — N64Billboard, a billboard drawn as a strip of texture frames
 
 ## Summary
-- Purpose: methods of `N64Billboard : GolBillboard` (vtable `_vt.12N64Billboard`, in n64_platform's
-  `.rodata`; slot 20 is this TU's `setImage__12N64BillboardP11GolMaterialfff`, every other slot is GolBillboard's). Its
+- Purpose: methods of `N64Billboard : GolBillboard` (vtable `_vt.12N64Billboard`, at the end of
+  this TU's `.rodata`; slot 20 is this TU's `setImage__12N64BillboardP11GolMaterialfff`, every other slot is GolBillboard's). Its
   texture is a strip of 32-texel-high frames; `vfunc20` picks the frame width and a static quad
   vertex table from the texture width, `buildMatrix__12N64BillboardP5Vec3fT1P5Mat4f` builds the camera-facing matrix, and
   `drawQuad__12N64BillboardP16N64RenderContextP14N64DisplayListP5Vec3fT3P3Mtx` (called by `N64RenderContext::vfunc45`) draws every frame as a quad, loading
@@ -12,8 +12,7 @@
   still in the asm of `drawQuad__12N64BillboardP16N64RenderContextP14N64DisplayListP5Vec3fT3P3Mtx`). `.data` `gBillboardQuads1`/`gBillboardQuads2`/`gBillboardQuads3`/
   `gBillboardQuads4`: `Vtx` quad tables for 1/2/3/4 frames per row (32/64/96/128 vertices; unit quads
   in y/z, texture coordinates per frame), still asm while `drawQuad__12N64BillboardP16N64RenderContextP14N64DisplayListP5Vec3fT3P3Mtx` is a draft.
-- Types: `N64Billboard` (new, `include/types/scene/n64_billboard.h`, `#pragma interface` so the
-  compiler leaves its vtable to n64_platform): `frameHeight` 0x58, `frameWidth` 0x5C, `verts` 0x60,
+- Types: `N64Billboard` (`include/types/scene/n64_billboard.h`): `frameHeight` 0x58, `frameWidth` 0x5C, `verts` 0x60,
   `frameSize` 0x64 (frame width in texels), `frames` 0x66.
 - Versions: identical.
 
@@ -39,4 +38,3 @@
   at 4 (`& 0x1100` as in `GolModelEntity::vfunc9`).
 - `N64RenderContext::vfunc45` should call `((N64Billboard*)billboard)->drawQuad__12N64BillboardP16N64RenderContextP14N64DisplayListP5Vec3fT3P3Mtx(this, ...)`;
   then drop the extern "C" `drawQuad__12N64BillboardP16N64RenderContextP14N64DisplayListP5Vec3fT3P3Mtx` from `n64_billboard.h` and the `SRC_MAIN_TU_38BD0_CPP` guard.
-- `N64Billboard`'s vtable and constructor are in n64_platform (W5): its class header is new here.

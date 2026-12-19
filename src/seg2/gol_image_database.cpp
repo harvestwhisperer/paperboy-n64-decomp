@@ -11,15 +11,15 @@ inline GolImageDatabase* GolImageDatabase::getNext() {
 }
 
 inline void GolImageDatabase::setImageName(u32 index, GolResourceName* n) {
-    getImage(index)->name = *n;
+    getSurface(index)->name = *n;
 }
 
 inline void GolImageDatabase::setImageFlags(u32 index, u16 texFlags) {
-    getImage(index)->texFlags = texFlags;
+    getSurface(index)->texFlags = texFlags;
 }
 
 inline void GolImageDatabase::setColorKey(u32 index, ColorRGBA* colorKey) {
-    TiledSurface* image = getImage(index);
+    TiledSurface* image = getSurface(index);
     image->colorKey = *colorKey;
     image->texFlags |= 0x800;
 }
@@ -55,7 +55,7 @@ void GolImageDatabase::load(GolRenderDevice* dev, const char* path, s32 binary) 
         clear();
     }
     device = dev;
-    dev->addTiledSet((GolTiledSurfaceSet*)this);
+    dev->addTiledSet(this);
     if (binary) {
         file = new GolBinParser();
         if (file == NULL) {
@@ -78,7 +78,7 @@ void GolImageDatabase::load(GolRenderDevice* dev, const char* path, s32 binary) 
     }
     GolNameTable::init(count);
     i = 0;
-    allocImages();
+    allocSurfaces();
     for (; i < count; i++) {
         TiledSurface* image;
         u16 flags;
@@ -87,7 +87,7 @@ void GolImageDatabase::load(GolRenderDevice* dev, const char* path, s32 binary) 
         ColorRGBA color;
 
         file->expectToken(IDB_Image);
-        image = getImage(i);
+        image = getSurface(i);
         flags = 0;
         file->nextToken();
         strncpy((char*)name.data, (char*)file->stringValue, 8);
@@ -155,16 +155,16 @@ void GolImageDatabase::load(GolRenderDevice* dev, const char* path, s32 binary) 
     func_8012110C();
 }
 
-void GolImageDatabase::reloadImages() {
+void GolImageDatabase::restore() {
 }
 
-void GolImageDatabase::unloadImages() {
+void GolImageDatabase::release() {
 }
 
 void GolImageDatabase::clear() {
     count = 0;
     if (device != NULL) {
-        device->removeTiledSet((GolTiledSurfaceSet*)this);
+        device->removeTiledSet(this);
         device = NULL;
     }
     if (entries != NULL) {
@@ -179,12 +179,12 @@ void GolImageDatabase::createEmpty(GolRenderDevice* dev, u32 n) {
         clear();
     }
     device = dev;
-    dev->addTiledSet((GolTiledSurfaceSet*)this);
+    dev->addTiledSet(this);
     i = 0;
     count = n;
-    allocImages();
+    allocSurfaces();
     for (; i < n; i++) {
-        TiledSurface* image = getImage(i);
+        TiledSurface* image = getSurface(i);
         image->device = dev;
     }
 }
@@ -193,7 +193,7 @@ void GolImageDatabase::func_8012110C() {
     u32 i;
 
     for (i = 0; i < count; i++) {
-        TiledSurface* image = getImage(i);
+        TiledSurface* image = getSurface(i);
         if (!(image->flags & 1)) {
             image->load();
         }

@@ -6,7 +6,6 @@
 #include "types/gol_name_table.h"
 
 class GolRenderDevice;
-struct GolTiledSurfaceSet;
 
 // A material of a material set: GolMaterial with a loaded flag (flags bit 0). Known only from
 // the local vtable copy D_80002C28 (n64_material_set); its methods are in n64_material.
