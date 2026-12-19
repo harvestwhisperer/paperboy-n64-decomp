@@ -28,6 +28,7 @@ seg2 +0x100 … +0x204 (vram after main's `.bss` moves +0xB0); seg3 +0x210 throu
 | `usePaperActions__9UiManager`, `usePreGameActions__9UiManager`, `usePakCheckActions__9UiManager`, `useCinemaActions__9UiManager`, `useLevelActions__9UiManager`, `useFrontEndActions__9UiManager` | constant 110 → 112: the result code that ends the UI's action tables (`UI_ACTIONS_END`, `ui_manager.h`); `pal` has two more codes |
 | `draw__9UiManager`, `handleAction__9UiManagerUl` | `pal` draws "INSERT CONTROLLER%CPAK NOW" in the front end while `UiManager::unk12C` is set; selecting and going back clear it |
 | `init__11PakSaveMenu` | the header game code `'NYPE'` → `'NYPP'`, an argument of a virtual call (Controller Pak access?) |
+| `handleResult__11PakSaveMenul` | (code) two more result codes, 0x6E and 0x6F: they set `UiManager::unk12C` when the pak is not ready |
 
 The other `imm` pairs differ only in `%lo` offsets of globals splat did not symbolize (they move
 with `.data`/`.bss`).

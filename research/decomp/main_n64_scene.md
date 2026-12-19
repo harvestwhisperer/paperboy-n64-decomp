@@ -18,9 +18,9 @@
   `GolModelMaterialTable`), the others the sprite material named by the description
   (`GolRenderDevice::findMaterial__15GolRenderDevicePCc`, else " sprite material not found").
 - Strings: the extensions above and " sprite material not found" (`vfunc4`).
-- Data owned: `.rodata` `""`, the strings, `_vt.8N64Scene` (22 slots; stays a stub while
-  its key function `vfunc3` is parked: the TU's literals and vtable come out right only once
-  `vfunc4` matches too).
+- Data owned: `.rodata` `""`, the strings, `_vt.8N64Scene` (22 slots).
+- Emission: built `-O3` (`O3_SRCS`), the whole TU is C++. `allocResources__8N64Scene`, `loadResources__8N64Scene` and `release__8N64Scene` are over the
+  inlining limit and come out in place; the rest follows in reverse source order.
 - Types: `World` (seg3 base, fields this TU uses), `World_Billboard` and
   `N64Scene` (arrays typed) in `include/types/n64_scene.h`; `MaterialAnim` (seg3,
   `include/types/material_anim.h`) and `BspTree` (seg2), minimal; `gWorldHeapId` (seg3's
@@ -30,15 +30,19 @@
 ## Functions (ROM order)
 | Function | What | Status |
 |---|---|---|
-| `allocResources__8N64Scene` | slot 3: allocate every resource array (`new T[count]` on heap `gWorldHeapId`) | NON_MATCHING tier 1 (matches; key function, parked with vfunc4) |
-| `loadResources__8N64Scene` | slot 4: load each resource from `name` + extension; set up the billboards | NON_MATCHING tier 2 (billboard loop addressing) |
+| `allocResources__8N64Scene` | slot 3: allocate every resource array (`new T[count]` on heap `gWorldHeapId`) | matching |
+| `loadResources__8N64Scene` | slot 4: load each resource from `name` + extension; set up the billboards | matching |
 | `release__8N64Scene` | slot 7: base cleanup (`release__5World`), then `delete[]` every array | matching |
 | `drawBillboards__8N64SceneP15GolRenderDevice` | slot 11: device slot 45 on every billboard | matching |
 | `drawAnimEntities__8N64SceneP15GolRenderDevice`/`drawEntities__8N64SceneP15GolRenderDevice` | slots 10/9: draw the animated entities / entities | matching |
 | `drawBspModels__8N64SceneP15GolRenderDevice` | slot 8: device slot 36 on every 0x88-byte item | matching |
 | `getCamera__8N64SceneUl`…`getTextureSet__8N64SceneUl` | slots 21..12: item i of each array | matching |
-| `_._8N64Scene` | destructor | NON_MATCHING tier 1 (matches; base dtor name) |
+| `_._8N64Scene` | destructor | matching |
 | `__8N64Scene` | constructor | matching |
+
+## Pass 13
+- `loadResources__8N64Scene`'s billboard loop indexes `billboardDescs[i].field` at each use (a pointer to the element adds the base the
+  other way round); the two calls on a billboard are inline helpers; one counter serves all nine loops.
 
 ## Reported to the coordinator
 - seg3 `_._5World` is `_._5World` (base destructor; then this TU's dtor matches),

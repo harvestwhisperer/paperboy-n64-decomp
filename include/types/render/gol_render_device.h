@@ -36,22 +36,10 @@ class N64Skeleton;
 class GolTextureSet;
 struct GolMaterialDatabase;
 class GolFontTable;
+class GolImageDatabase;
 struct TiledSurface;
 struct GolTexture;
 class GolRenderDevice;
-
-// The seg2 base (vtable _vt.16GolImageDatabase, gol_image_database) of a set of tiled textures (N64TiledSurfaceSet), on
-// GolRenderDevice's tiledSets list: a name table with the device and a link. Only partly modelled.
-struct GolTiledSurfaceSet : GolNameTable {
-    /* 0x0C */ GolRenderDevice* device;
-    /* 0x10 */ GolTiledSurfaceSet* next;
-
-    virtual void allocSurfaces() = 0;
-    virtual UNK release() = 0;
-    virtual UNK restore() = 0;
-    virtual UNK setup() = 0;
-    virtual void load(GolRenderDevice* device, const char* path, s32 binary) = 0;
-};
 
 // What GolModelEntity::testFrustum fills in for GolRenderDevice::drawModelEnvMapped/vfunc42: the frustum result
 // (in view, model index), then the entity's two direction vectors.
@@ -86,7 +74,7 @@ class GolRenderDevice {
     // the resource lists: each entry is a name table linked by `next`
     /* 0x034 */ GolTextureSet* textureSets;
     /* 0x038 */ GolMaterialDatabase* materialSets;
-    /* 0x03C */ GolTiledSurfaceSet* tiledSets;
+    /* 0x03C */ GolImageDatabase* tiledSets;
     /* 0x040 */ GolFontTable* fontSets;
     /* 0x044 */ GolRenderDevice* next; // in its draw state's list (GolCommonDrawState::unk18)
     /* 0x048 */ FrustumData unk48;
@@ -176,8 +164,8 @@ class GolRenderDevice {
     void removeTextureSet(GolTextureSet* node);
     void addTextureSet(GolTextureSet* node);
     TiledSurface* findTiledSurface(const char* name);  // the tiled texture named `name`
-    void removeTiledSet(GolTiledSurfaceSet* node);
-    void addTiledSet(GolTiledSurfaceSet* node);
+    void removeTiledSet(GolImageDatabase* node);
+    void addTiledSet(GolImageDatabase* node);
     GolFontBase* findFont(const char* name);  // the font named `name`
     void removeFontSet(GolFontTable* node);
     void addFontSet(GolFontTable* node);

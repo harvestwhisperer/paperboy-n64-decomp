@@ -8,6 +8,7 @@ Compiles each source with -DNON_MATCHING and aligns every draft (the functions o
 research/nonmatching/tiers.csv) with the ROM's code. Two distances per function:
   diff   instructions that differ after alignment (0: the function matches)
   shape  the same with register numbers ignored: 0 means only registers differ
+A branch or jump inside the function that goes to another place than the ROM's counts as one.
 `calls` lists the relocated symbols that only one side has (`-` draft, `+` ROM), unnamed literals by
 value: a wrong callee, global or constant, which tools/compare_func.py masks. Needs a matching build (make VERSION=<ver>).
 """
@@ -148,6 +149,39 @@ def build(src: str, ver: str, tmp: Path) -> Path:
     return cf.compile_obj("sn281", "modern", ["-O3" if src in o3 else "-O2"], d / "in.i", d, cxx=src.endswith(".cpp"))
 
 
+def targets(words: list[int], at: int, local: set[int]) -> dict[int, int]:
+    """Instruction index -> index of the target of each branch, and of each `j` of `local`; `at` is the
+    function's address in the `j`s' own address space."""
+    out = {}
+    for k, w in enumerate(words):
+        ins = rabbitizer.Instruction(w)
+        if w >> 26 == 2:
+            if k in local:
+                out[k] = (((w & 0x3FFFFFF) << 2) - (at & 0xFFFFFFF)) // 4
+        elif ins.isBranch():
+            out[k] = k + ins.getBranchOffset() // 4
+    return {k: t for k, t in out.items() if 0 <= t < len(words)}
+
+
+def check_targets(rows: list[tuple[str, str, str]], a: dict[int, int], b: dict[int, int]) -> list[tuple[str, str, str]]:
+    """Mark aligned branches and jumps that do not go to the same place of the alignment. Places with only
+    differing lines between them count as the same one."""
+    pa, pb = [], []
+    for n, (_, x, y) in enumerate(rows):
+        pa += [n] * bool(x)
+        pb += [n] * bool(y)
+    ia, ib = {n: k for k, n in enumerate(pa)}, {n: k for k, n in enumerate(pb)}
+    out = []
+    for n, (m, x, y) in enumerate(rows):
+        ta, tb = a.get(ia.get(n)), b.get(ib.get(n))
+        if m != "!!" and ta is not None and tb is not None:
+            lo, hi = sorted((pa[ta], pb[tb]))
+            if any(r[0] != "!!" for r in rows[lo:hi]):
+                m, x, y = "!!", f"{x} (to {pa[ta]})", f"{y} (to {pb[tb]})"
+        out.append((m, x, y))
+    return out
+
+
 def compare_obj(obj: Path, name: str, rom: Rom) -> dict:
     """One function of a compiled object against the ROM."""
     rel = relocs_of(obj)
@@ -160,10 +194,21 @@ def compare_obj(obj: Path, name: str, rom: Rom) -> dict:
     jump = lambda s: re.sub(r"^(j(?:al)?) .*", r"\1 sym", s)
     lui = re.compile(r"^lui (\$\w+), .*0x80\w\w\b.*$")
     a = [jump(s) for s in text(mine, vram, frel)]
-    b = [lui.sub(r"lui \1, sym", jump(s)) for s in text(theirs, vram, {})]
+    raw_b = [jump(s) for s in text(theirs, vram, {})]
+    b = [lui.sub(r"lui \1, sym", s) for s in raw_b]
     field = r"(-?0x[0-9A-Fa-f]+|-?\b\d+\b|\(\S+ [^)]*\))(?=(\(\$\w+\))?$)"
     rows = [("  ", x, y) if m == "!!" and "sym" in x and x.replace("sym", "") == re.sub(field, "", y) else (m, x, y)
             for m, x, y in aligned(a, b)]
+    k = 0  # a constant such as 0x80000000 is no address: equal as it stands
+    for n, (m, x, y) in enumerate(rows):
+        if y:
+            rows[n] = ("  ", x, raw_b[k]) if m == "!!" and x == raw_b[k] else (m, x, y)
+            k += 1
+    inside = {k // 4 for k, (_, sym) in frel.items() if sym in (".text", name)}
+    at = {k // 4: 0 if sym == name else off for k, (_, sym) in frel.items()}
+    mine_to = targets(mine, off, {k for k in inside if at[k] == off}) | targets(mine, 0, {k for k in inside if not at[k]})
+    rom_to = targets(theirs, vram, set(range(len(theirs))))
+    rows = check_targets(rows, mine_to, rom_to)
     strip = lambda s: REG.sub("$", s)
     shape = sum(m == "!!" for m, _, _ in aligned([strip(x) for _, x, _ in rows if x],
                                                  [strip(y if m == "!!" else x) for m, x, y in rows if y]))

@@ -1,18 +1,18 @@
 # src/seg3/material_anim  us rom 10FA40-110158  vram 80147710-80147E28  14 functions
 # rodata: 4 labels 8012D010-8012D0F0
 # data: 1 labels 80148360-80148370
-# table D_8012D020 (material_anim, 21 ptrs): func_80147DC4  + elsewhere gol_text_parser:5 gol_stream:8 gol_file_parser:1 rom_file:6
+# table _vt.25GolMaterialAnimTextParser (material_anim, 21 ptrs): _._25GolMaterialAnimTextParser  + elsewhere gol_text_parser:5 gol_stream:8 gol_file_parser:1 rom_file:6
 # table _vt.12MaterialAnim (material_anim, 3 ptrs): _._12MaterialAnim load__12MaterialAnimP15GolRenderDevicePCcl release__12MaterialAnim
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | load__12MaterialAnimP15GolRenderDevicePCcl | 80147710 | 0x154 | - | - | tbl:_vt.12MaterialAnim | readKeys__12MaterialAnimP15GolRenderDeviceP13GolFileParser readTracks__12MaterialAnimP13GolFileParser | gol_bin_parser gol_file_parser heap_pool_global | 3: .mab ||  | - | - | -
 no | readKeys__12MaterialAnimP15GolRenderDeviceP13GolFileParser | 80147864 | 0x180 | - | load__12MaterialAnimP15GolRenderDevicePCcl | - | - | _op_vnew libc gol_file_parser heap_pool_global material_key | 1 | gMaterialAnimHeapId | - | -
 no | readTracks__12MaterialAnimP13GolFileParser | 801479E4 | 0x280 | - | load__12MaterialAnimP15GolRenderDevicePCcl | - | - | _op_vnew material_anim_track gol_file_parser heap_pool_global | 1 | gMaterialAnimHeapId | - | -
 no | MaterialAnim_SetHeapId | 80147C64 | 0xC | - | - | game_state:1 | - | - | 0 | gMaterialAnimHeapId | - | -
-ro-no ro:shared D_8012D020 da:- | update__12MaterialAniml | 80147C70 | 0x88 | - | - | world:1 | - | material_anim_track | 0 | - | - | -
+ro-no ro:shared _vt.25GolMaterialAnimTextParser da:- | update__12MaterialAniml | 80147C70 | 0x88 | - | - | world:1 | - | material_anim_track | 0 | - | - | -
 no | release__12MaterialAnim | 80147CF8 | 0x58 | - | _._12MaterialAnim | tbl:_vt.12MaterialAnim | - | _op_vdel | 0 | - | - | -
-ro-no ro:shared D_8012D020 da:- | _._12MaterialAnim | 80147D50 | 0x50 | - | - | tbl:_vt.12MaterialAnim | release__12MaterialAnim | heap_pool_global | 1 | - | - | -
-ro-no ro:shared D_8012D020 da:- | __12MaterialAnim | 80147DA0 | 0x24 | - | - | n64_scene:1 cinema_scene:1 | - | - | 1 | - | - | -
-no | func_80147DC4 | 80147DC4 | 0x1C | - | - | tbl:D_8012D020 | - | gol_file_parser | 0 | - | - | 19: movie_set world gol_animation_table gol_font_table cmb_model_part_track_data gol_model_material_table
+ro-no ro:shared _vt.25GolMaterialAnimTextParser da:- | _._12MaterialAnim | 80147D50 | 0x50 | - | - | tbl:_vt.12MaterialAnim | release__12MaterialAnim | heap_pool_global | 1 | - | - | -
+ro-no ro:shared _vt.25GolMaterialAnimTextParser da:- | __12MaterialAnim | 80147DA0 | 0x24 | - | - | n64_scene:1 cinema_scene:1 | - | - | 1 | - | - | -
+no | _._25GolMaterialAnimTextParser | 80147DC4 | 0x1C | - | - | tbl:_vt.25GolMaterialAnimTextParser | - | gol_file_parser | 0 | - | - | 19: movie_set world gol_animation_table gol_font_table cmb_model_part_track_data gol_model_material_table
 open ro:- da:- | getKeyCount__12MaterialAnim | 80147DE0 | 0xC | - | - | - | - | - | 0 | - | - | 17: player gol_surface gol_draw_state gol_material gol_texture_palette gdb_vertex_array
 no | getKeys__12MaterialAnim | 80147DEC | 0xC | - | - | - | - | - | 0 | - | - | 12: gol_surface gol_draw_state gdb_model_index_array_base gol_material music_bank gol_file_source
 no | getTrack__12MaterialAnimUl | 80147DF8 | 0x18 | - | - | - | - | - | 0 | - | - | -

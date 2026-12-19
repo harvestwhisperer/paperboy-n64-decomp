@@ -40,8 +40,8 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80026630	removeTextureSet__15GolRenderDeviceP13GolTextureSet	92	1	1	align	-	0	0		ro-no
 8002668C	addTextureSet__15GolRenderDeviceP13GolTextureSet	16	0	0	align	-	0	0		no
 8002669C	findTiledSurface__15GolRenderDevicePCc	100	0	0	align	-	0	0		no
-80026700	removeTiledSet__15GolRenderDeviceP18GolTiledSurfaceSet	92	1	1	align	-	0	0		ro-no
-8002675C	addTiledSet__15GolRenderDeviceP18GolTiledSurfaceSet	16	0	0	align	-	0	0		no
+80026700	removeTiledSet__15GolRenderDeviceP16GolImageDatabase	92	1	1	align	-	0	0		ro-no
+8002675C	addTiledSet__15GolRenderDeviceP16GolImageDatabase	16	0	0	align	-	0	0		no
 8002676C	findFont__15GolRenderDevicePCc	100	0	0	align	-	0	0		no
 800267D0	removeFontSet__15GolRenderDeviceP12GolFontTable	92	1	1	align	-	0	0		ro-no
 8002682C	addFontSet__15GolRenderDeviceP12GolFontTable	16	0	0	align	-	0	0		no

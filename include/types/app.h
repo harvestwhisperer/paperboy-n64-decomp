@@ -31,7 +31,7 @@ class N64OffscreenDevice;
 struct N64TiledSurface;
 class N64Font;
 struct N64Billboard;
-struct N64TiledSurfaceSet;
+class N64TiledSurfaceSet;
 class N64FontSet;
 class GolDrawState;
 class GolCommonDrawState;

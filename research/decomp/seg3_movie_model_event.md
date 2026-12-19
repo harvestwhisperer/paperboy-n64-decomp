@@ -11,6 +11,8 @@
   1.0f; `.data` `gMovieModelEventHeapId` (the heap id of the tracks, setter `MovieModelEvent_SetHeapId`).
 - Types: `MovieModelEvent`, `MovieModelEvent_Track` (`include/types/movie_model_event.h`).
 - Versions: identical.
+- Build: `-O3` (the Makefile's `O3_SRCS`), the source in its natural order: the small functions come out
+  after the larger ones, in reverse order of definition. Matches whole in both versions.
 
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
@@ -22,7 +24,7 @@
 | `drawTranslucent__15MovieModelEventP15GolRenderDevice`, `draw__15MovieModelEventP15GolRenderDevice` | `vfunc4`/`vfunc3`: draw (translucent / opaque) | vtable | matching | |
 | `update__15MovieModelEventl` | `vfunc2`: update model and tracks | vtable | matching | |
 | `freeTracks__15MovieModelEvent`, `clearModel__15MovieModelEvent` | free / clear | dtor, ctor | matching | |
-| `_._15MovieModelEvent` | destructor | vtable | NON_MATCHING tier 1: matches, needs its name | `_._15MovieModelEvent` |
+| `_._15MovieModelEvent` | destructor | vtable | matching | `_._15MovieModelEvent` |
 | `__15MovieModelEvent` | constructor | `readModels__5MovieP13GolFileParser` | matching | `__15MovieModelEvent` |
 | `getTrack__15MovieModelEventl`…`getKind__15MovieModelEvent` | accessors | — | matching | |
 | `MovieModelEvent_SetHeapId` | heap id setter | `loadSeg3__9GameState` | matching | |
@@ -32,6 +34,4 @@
   (bsp models and billboards are other classes: cast).
 
 ## Reported to the coordinator
-- Renames: `_vt.15MovieModelEvent -> _vt.15MovieModelEvent`, `_._15MovieModelEvent -> _._15MovieModelEvent`,
-  `__15MovieModelEvent -> __15MovieModelEvent`.
 - The second `""` in `.rodata` (0x8012C82C) is padding before the vtable (`.align 3`), not a literal.

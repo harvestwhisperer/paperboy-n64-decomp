@@ -1,9 +1,6 @@
 #ifndef MOVIE_LIGHT_EVENT_H
 #define MOVIE_LIGHT_EVENT_H
 
-// The vtable stays asm (D_8012C920) while the destructor keeps its placeholder.
-#pragma interface
-
 #include "common.h"
 #include "types/movie_event.h"
 #include "types/unk_801476D4.h"
@@ -21,8 +18,6 @@ class MovieLightEvent : public MovieEvent {
     /* 0x3C */ u8 flags;                // 1 flickers, 2 on
     /* 0x40 */ Movie* movie;
 
-    // The ROM's destructor is the implicit one; declared while its row keeps its placeholder.
-    virtual ~MovieLightEvent();
     void update(s32 dt);
     void begin(Movie* movie, MovieListener* listener);
     void stop(Movie* movie, MovieListener* listener);

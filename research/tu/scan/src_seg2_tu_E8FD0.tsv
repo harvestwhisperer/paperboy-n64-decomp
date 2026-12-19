@@ -1,7 +1,7 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80120BF0	load__16GolImageDatabaseP15GolRenderDevicePCcl	1036					4	0		start
-80120FFC	reloadImages__16GolImageDatabase	8	0	0	shared D_800BCDC8	-	1	0		no
-80121004	unloadImages__16GolImageDatabase	8	0	0	shared D_800BCDC8	-	1	0		no
+80120FFC	restore__16GolImageDatabase	8	0	0	shared D_800BCDC8	-	1	0		no
+80121004	release__16GolImageDatabase	8	0	0	shared D_800BCDC8	-	1	0		no
 8012100C	func_8012100C	76	0	0	shared D_800BCDC8	-	1	0		no
 80121058	createEmpty__16GolImageDatabaseP15GolRenderDeviceUl	180	0	0	shared D_800BCDC8	-	0	0		no
 8012110C	func_8012110C	128	0	0	shared D_800BCDC8	-	0	0		no

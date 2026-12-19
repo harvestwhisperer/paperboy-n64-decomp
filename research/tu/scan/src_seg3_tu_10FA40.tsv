@@ -2,12 +2,12 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80147710	load__12MaterialAnimP15GolRenderDevicePCcl	340					4	0		start
 80147864	readKeys__12MaterialAnimP15GolRenderDeviceP13GolFileParser	384	0	0	shared D_8012D010	-	1	1		no
 801479E4	readTracks__12MaterialAnimP13GolFileParser	640	0	0	shared D_8012D010	shared gMaterialAnimHeapId	1	1		no
-80147C64	MaterialAnim_SetHeapId	12	0	0	shared D_8012D020	shared gMaterialAnimHeapId	0	1		no
-80147C70	update__12MaterialAniml	136	1	1	shared D_8012D020	-	0	0		ro-no
-80147CF8	release__12MaterialAnim	88	0	0	shared D_8012D020	-	1	0		no
-80147D50	_._12MaterialAnim	80	1	1	shared D_8012D020	-	1	0		ro-no
-80147DA0	__12MaterialAnim	36	1	1	shared D_8012D020	-	1	0		ro-no
-80147DC4	func_80147DC4	28	0	0	shared D_8012D020	-	1	0		no
+80147C64	MaterialAnim_SetHeapId	12	0	0	shared _vt.25GolMaterialAnimTextParser	shared gMaterialAnimHeapId	0	1		no
+80147C70	update__12MaterialAniml	136	1	1	shared _vt.25GolMaterialAnimTextParser	-	0	0		ro-no
+80147CF8	release__12MaterialAnim	88	0	0	shared _vt.25GolMaterialAnimTextParser	-	1	0		no
+80147D50	_._12MaterialAnim	80	1	1	shared _vt.25GolMaterialAnimTextParser	-	1	0		ro-no
+80147DA0	__12MaterialAnim	36	1	1	shared _vt.25GolMaterialAnimTextParser	-	1	0		ro-no
+80147DC4	_._25GolMaterialAnimTextParser	28	0	0	shared _vt.25GolMaterialAnimTextParser	-	1	0		no
 80147DE0	getKeyCount__12MaterialAnim	12	1	1	-	-	0	0		open
 80147DEC	getKeys__12MaterialAnim	12	0	0	-	-	0	0		no
 80147DF8	getTrack__12MaterialAnimUl	24	0	0	-	-	0	0		no

@@ -13,10 +13,10 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80142AB4	findCamera__11GolMovieSetPCc	132	0	0	shared D_8012CA40	shared gMovieSetHeapId	0	0		no
 80142B38	loadWorlds__11GolMovieSetl	212	0	0	shared D_8012CA40	shared gMovieSetHeapId	1	0		no
 80142C0C	readWorldNames__11GolMovieSetP13GolFileParser	268	0	0	shared D_8012CA40	shared gMovieSetHeapId	1	1		no
-80142D18	reset__11GolMovieSet	36	0	0	shared D_8012CA50	-	0	0		no
-80142D3C	_._11GolMovieSet	72	0	0	shared D_8012CA50	-	1	0		no
-80142D84	__11GolMovieSet	60	0	0	shared D_8012CA50	-	1	0		no
-80142DC0	func_80142DC0	28	1	1	shared D_8012CA50	-	1	0		ro-no
+80142D18	reset__11GolMovieSet	36	0	0	shared _vt.21GolMovieSetTextParser	-	0	0		no
+80142D3C	_._11GolMovieSet	72	0	0	shared _vt.21GolMovieSetTextParser	-	1	0		no
+80142D84	__11GolMovieSet	60	0	0	shared _vt.21GolMovieSetTextParser	-	1	0		no
+80142DC0	_._21GolMovieSetTextParser	28	1	1	shared _vt.21GolMovieSetTextParser	-	1	0		ro-no
 80142DDC	getWorld__11GolMovieSetUl	24	0	0	-	-	0	0		no
 80142DF4	getWorldCount__11GolMovieSet	12	0	0	-	-	0	0		no
 80142E00	setListener__11GolMovieSetP13MovieListener	8	1	1	-	-	0	0		open

@@ -4,7 +4,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80137DD4	drawCounts__9LevelSignP14LevelSlotFlagsP11LevelRecordP9LevelInfol	924	0	0	shared D_8012AA38	shared gLockedLevelTimer	18	4		no
 80138170	drawScore__9LevelSignP11LevelRecord	432	1	1	shared D_8012AA38	shared gLockedLevelTimer	10	0		ro-no
 80138320	render__9LevelSign	980	1	1	shared D_8012AA38	shared gLockedLevelTimer	17	1		ro-no
-801386F4	drawInfoPanel__9LevelSignP9UiElementSc	1300	0	0	shared D_8012AA28	shared gLockedLevelTimer	20	1		no
+801386F4	drawInfoPanel__9LevelSignP9UiElementl	1300	0	0	shared D_8012AA28	shared gLockedLevelTimer	20	1		no
 80138C08	advance__9LevelSignl	912	0	0	shared D_8012AA28	shared gLockedLevelTimer	5	8		no
 80138F98	focusIn__9LevelSign	308	0	0	shared D_8012AA28	shared gLockedLevelTimer	1	5		no
 801390CC	select__9LevelSign	408	0	0	shared D_8012AA28	shared gLockedLevelTimer	2	0		no

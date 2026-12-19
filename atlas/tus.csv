@@ -783,7 +783,8 @@ pad/seg3_8014024C,pad,10857C-108580,10878C-108790,split,linker padding: junk byt
 src/seg3/movie_light_event,game,108580-108958,108790-108B68,split,pad
 pad/seg3_80140628,pad,108958-108960,108B68-108B70,split,linker padding: junk bytes
 src/seg3/movie_event,game,108960-108B60,108B70-108D70,split,pad
-src/seg3/movie,game,108B60-10A650,108D70-10A860,split,junk
+src/seg3/movie_ambient_event,game,108B60-108F10,108D70-109120,split,junk
+src/seg3/movie,game,108F10-10A650,109120-10A860,split,junk
 src/seg3/movie_set,game,10A650-10B1A4,10A860-10B3B4,split,junk
 pad/seg3_80142E74,pad,10B1A4-10B1B0,10B3B4-10B3C0,split,linker padding: junk bytes
 src/seg3/movie_placement_event,game,10B1B0-10B520,10B3C0-10B730,split,pad
@@ -1029,3 +1030,20 @@ pad/main_80070AE4,pad,,,split,linker padding after tiled_surface's .data
 pad/seg2_801286D8,pad,,,split,linker padding after object_record_list's .data
 pad/seg2_800B8768,pad,,,split,linker padding after game_object_manager's .rodata
 pad/seg2_800B6D98,pad,,,split,linker padding after route_map's .rodata
+pad/seg3_8012C998,pad,,,split,linker padding after movie_event's .rodata
+pad/seg3_8012C958,pad,,,split,linker padding after movie_light_event's .rodata
+pad/seg3_80148324,pad,,,split,linker padding after movie_model_event's .data
+pad/seg3_80148344,pad,,,split,linker padding after movie_set's .data
+pad/seg3_80148208,pad,,,split,linker padding after level_sign's .data
+pad/seg3_80148284,pad,,,split,linker padding after ui_level_intro's .data
+pad/seg3_80148334,pad,,,split,linker padding after movie's .data
+pad/main_80074084,pad,,,split,linker padding after n64_platform's .data
+pad/main_800AE128,pad,,,split,linker padding after n64_render_context's .bss
+pad/main_80003128,pad,,,split,linker padding after n64_render_context's .rodata
+pad/main_80072C74,pad,,,split,linker padding after n64_skeleton's .data
+pad/main_80072BF4,pad,,,split,linker padding after n64_tiled_surface_set's .data
+pad/seg2_801284A4,pad,,,split,linker padding after controller_pak_menu's .data
+pad/seg2_801294DC,pad,,,split,linker padding after text_renderer's .data
+pad/seg2_800BC328,pad,,,split,linker padding after text_renderer's .rodata
+pad/seg2_80128494,pad,,,split,linker padding after pak_save_menu's .data
+pad/seg2_pal_800B7248,pad,,,split,linker padding after pak_save_menu's .rodata (pal only)

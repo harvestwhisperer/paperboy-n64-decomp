@@ -10456,3 +10456,20 @@ date,old,new,reason
 2026-12-19,gFontTexture,sFontTexture,file-local static: .bss under -O3 (a public definition would go to .data)
 2026-12-19,gGlyphIndexBuf,sGlyphIndexBuf,file-local static: .bss under -O3 (a public definition would go to .data)
 2026-12-19,gErrorText,sErrorText,file-local static (game_main built -O3 defines it)
+2026-12-19,unloadImages__16GolImageDatabase,release__16GolImageDatabase,"same slot as release__18N64TiledSurfaceSet, its override; GolTextureSet's name for it"
+2026-12-19,reloadImages__16GolImageDatabase,restore__16GolImageDatabase,"same slot as restore__18N64TiledSurfaceSet, its override; GolTextureSet's name for it"
+2026-12-19,removeTiledSet__15GolRenderDeviceP18GolTiledSurfaceSet,removeTiledSet__15GolRenderDeviceP16GolImageDatabase,GolTiledSurfaceSet is GolImageDatabase
+2026-12-19,addTiledSet__15GolRenderDeviceP18GolTiledSurfaceSet,addTiledSet__15GolRenderDeviceP16GolImageDatabase,GolTiledSurfaceSet is GolImageDatabase
+2026-12-19,gRspDramStack,sRspDramStack,file-local static of n64_render_context
+2026-12-19,gRspFifoBuffer,sRspFifoBuffer,file-local static of n64_render_context
+2026-12-19,gRspYieldBuffer,sRspYieldBuffer,file-local static of n64_render_context
+2026-12-19,gPreNmiMsgQueue,sPreNmiMsgQueue,file-local static of n64_render_context
+2026-12-19,gPreNmiMsgBuf,sPreNmiMsgBuf,file-local static of n64_render_context
+2026-12-19,gPreNmiThread,sPreNmiThread,file-local static of n64_render_context
+2026-12-19,gPreNmiThreadStack,sPreNmiThreadStack,file-local static of n64_render_context
+2026-12-19,gPreNmiScClient,sPreNmiScClient,file-local static of n64_render_context
+2026-12-19,D_8012CA50,_vt.21GolMovieSetTextParser,compiler's local copy (the class is defined in this TU)
+2026-12-19,func_80142DC0,_._21GolMovieSetTextParser,compiler's local copy (the class is defined in this TU)
+2026-12-19,D_8012D020,_vt.25GolMaterialAnimTextParser,compiler's local copy (the class is defined in this TU)
+2026-12-19,func_80147DC4,_._25GolMaterialAnimTextParser,compiler's local copy (the class is defined in this TU)
+2026-12-19,drawInfoPanel__9LevelSignP9UiElementSc,drawInfoPanel__9LevelSignP9UiElementl,the index is an s32

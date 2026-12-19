@@ -5,7 +5,6 @@ readInt__13GolFileParser,src/main/gol_file_parser,2,"TOKEN_INT case builds the v
 load__11GolDirEntryP9GolStream,src/main/gol_file_source,2,"`this` in $s2, not $s3; 15 instructions longer (0x4EC vs 0x4B0)"
 poll__19N64ControllerSysteml,src/main/n64_controller_system,2,device loop strength-reduces &devices[i] to one pointer; ROM adds an offset to this
 onInput__16ControllerDevicelll,src/main/controller_device,1,value and index in t0/a0 (ROM: a0/a1)
-init__12GolNameTableUl,src/main/gol_name_table,1,same code; an asm-labelled inline method is never emitted (needs a real name)
 scaleRow__10GolImgFilePUclll,src/main/gol_img_file,3,jump-table load sequence and the scaling loops differ (paperboy-n64 draft)
 downsampleRows8__10GolImgFilePUcN21,src/main/gol_img_file,2,branch layout and register use in the pixel-pair loop
 init__14MusAudioDriverl,src/main/mus_audio_driver,1,four config loads are scheduled after two more stores
@@ -17,8 +16,6 @@ update__11SoundSourceP13SoundListener,src/main/sound_source,1,maxVol/sumVol/sumP
 start__13MusSoundVoicel,src/main/mus_sound_voice,1,the stack argument is stored before the effect number is loaded into $a0
 SfxRegistry_ReadSpb,src/main/spb_reader,1,one switch case constant in $a3 instead of $v0
 SfxBank_ReadSrb,src/main/srb_reader,1,the count is copied to $s1 two instructions later
-_._18N64TiledSurfaceSet,src/main/n64_tiled_surface_set,2,"calls the implicit GolTiledSurfaceSet destructor, not the seg2 base's _._16GolImageDatabase (base class not modelled)"
-__18N64TiledSurfaceSet,src/main/n64_tiled_surface_set,2,"calls GolNameTable's constructor, not the seg2 base's __16GolImageDatabase (base class not modelled)"
 poseSkeleton__17GolAnimatedEntityl,src/main/gol_animated_entity,1,stack slots and registers of the locals in the blend set-up
 playAnim__17GolAnimatedEntityllflll,src/main/gol_animated_entity,1,the ROM loads stack arguments a4/a5 where used; this C loads a4 at entry
 updateBounds__17GolAnimatedEntityl,src/main/gol_animated_entity,1,one multiply's register order
@@ -30,16 +27,6 @@ attachSkeleton__17GolAnimatedEntityP11N64SkeletonP17GolAnimationTablef,src/main/
 attachModelSkeleton__17GolAnimatedEntityP12GolModelBaseP11N64SkeletonP17GolAnimationTablef,src/main/gol_animated_entity,2,the ROM has the one-slot loop folded away with the index (0) kept; this C keeps the loop
 computeMaxDlSize__8N64ModelP17N64Model_NodeList,src/main/n64_model,1,register allocation (count and pointers swap registers)
 computeDlSize__8N64ModellUl,src/main/n64_model,1,register allocation (count and pointer swap registers)
-N64RenderContext_PreNmiThread,src/main/n64_render_context,2,pal only: the ROM places its 1.0f literal after the vtable in .rodata (us matches)
-drawModelScrolled__16N64RenderContextP14GolModelEntityff,src/main/n64_render_context,1,the skeleton call keeps `override` in $s5 where the ROM copies it to $s0
-emitModel__16N64RenderContextP14GolModelEntityP14N64DisplayListl,src/main/n64_render_context,2,register allocation and scheduling throughout (0x554 vs 0x574 bytes)
-drawSortedModel__16N64RenderContextP17GolBspModelEntity,src/main/n64_render_context,2,$a0/$v1 swapped in the billboard tests; the front/back flag is computed with srl/xori
-drawScreenTriangle__16N64RenderContextP12ScreenVertexN21P11GolMaterial,src/main/n64_render_context,1,"register allocation only (display list pointer, scale factors, ST temporaries)"
-emitTextureLoad__16N64RenderContextPP3GfxP10GolSurface,src/main/n64_render_context,2,"load-block word: the ROM puts MIN(lrs, 0x7FF) and the dxt divisor in branch arms (0x6C bytes longer)"
-emitMaterial__16N64RenderContextP11GolMaterialPP3Gfx,src/main/n64_render_context,1,"code matches; it makes the compiler emit sRenderModeTable (after the vtables), so it waits with vfunc1 and the constructor; pal puts N64RenderContext_PreNmiThread's 1.0f literal between the two vtables, which the build cannot place"
-drawModelTransformed__16N64RenderContextP14GolModelEntityP12DrawCallbackl,src/main/n64_render_context,2,"`this` in $s0 not $s2, the model in $s2 not $s3; two instructions shorter"
-restore__16N64RenderContext,src/main/n64_render_context,1,"matches; with emitMaterial__16N64RenderContextP11GolMaterialPP3Gfx and the constructor compiled too, us matches as a whole (checked), but pal puts N64RenderContext_PreNmiThread's 1.0f literal between the two vtables, which the build cannot place"
-__16N64RenderContext,src/main/n64_render_context,1,"matches; with emitMaterial__16N64RenderContextP11GolMaterialPP3Gfx and the constructor compiled too, us matches as a whole (checked), but pal puts N64RenderContext_PreNmiThread's 1.0f literal between the two vtables, which the build cannot place"
 beginFrame__18N64OffscreenDeviceG28N64OffscreenDevice_BeginArgs,src/main/n64_offscreen_device,1,"arg.flags is loaded before the surface and camera, the ROM loads it last"
 drawQuad__12N64BillboardP16N64RenderContextP14N64DisplayListP5Vec3fT3P3Mtx,src/main/n64_billboard,2,`verts` stays in $s7 where the ROM spills it (frame 0x98 vs 0xA0); a beq for a beql; one instruction shorter
 drawGlyph__7N64FontP7GolRectT1,src/main/n64_font,1,"du/dv registers t3/t4 swapped, three instructions scheduled differently"
@@ -49,10 +36,6 @@ Game_CloseArchives,src/main/game_close_archives,2,the inlined archive loop is ro
 Headline_LoadLists,src/main/headline_lists,3,draft: key switches written as a mapping; loops not laid out as the ROM (test at the top)
 Headline_LoadPage,src/main/headline_page,1,register allocation: the ROM holds the parser and buffer addresses in s-registers
 updateProjection__9N64Camera,src/main/n64_camera,1,window branch: width term in $f0/$f2 swapped
-buildBoneMatrices__11N64SkeletonP5Mat4fP3Mtx,src/main/n64_skeleton,2,world matrix indexed through a pointer (node + 0x50) where the ROM indexes node + i*16 + j*8; parent test laid out the other way
-buildScaledBoneMatrices__11N64SkeletonP5Mat4fP3Mtxf,src/main/n64_skeleton,2,same shapes as buildBoneMatrices__11N64SkeletonP5Mat4fP3Mtx; 3 instructions short
-pose__11N64SkeletonP5Mat4f,src/main/n64_skeleton,2,the parentless arm is laid out last in the ROM (bnez + j)
-allocTransforms__11N64Skeleton,src/main/n64_skeleton,1,"code matches; its """" literal (D_80003130) leads the .rodata, before buildBoneMatrices__11N64SkeletonP5Mat4fP3Mtx's"
 popNewest__15InputEventQueue,src/main/input_event_queue,1,tail store and index shift swap at the join after the wrap test
 getStats__15StringHashTableP21StringHashTable_Stats,src/main/string_hash_table,1,n = 0 scheduled after the usedBuckets load (two instructions swap)
 shutdown__9SfxPlayer,src/main/sfx_player,3,draft: the voice array delete (cookie) written by hand
@@ -63,13 +46,6 @@ isSoundPlaying__9SfxPlayerP10GameObjectP5Vec3flP8SfxSound,src/main/sfx_player,2,
 stopLoopingAt__9SfxPlayerP5Vec3f,src/main/sfx_player,1,voice address operands swapped
 stopAt__9SfxPlayerP5Vec3f,src/main/sfx_player,2,loop keeps separate index and offset counters
 stopSound__9SfxPlayerP5Vec3fl,src/main/sfx_player,2,the data/group test is a flag variable in the ROM
-destroyCamera__11N64PlatformP9N64Camera,src/main/n64_platform,1,code matches; the TU emits the vtable only once all 27 slots are C++
-destroySkeleton__11N64PlatformP11N64Skeleton,src/main/n64_platform,1,code matches; the TU emits the vtable only once all 27 slots are C++
-createSkeleton__11N64Platform,src/main/n64_platform,1,code matches; the TU emits the vtable only once all 27 slots are C++
-createCamera__11N64Platform,src/main/n64_platform,1,code matches; the TU emits the vtable only once all 27 slots are C++
-getDrawState__11N64Platform,src/main/n64_platform,1,"code matches; the key function: defining it emits the vtable and implicit destructors, which wait for _vt.12N64Billboard to leave the TU (gen_c --check)"
-_._11N64Skeleton,src/main/n64_skeleton,1,"code matches; compiled, it becomes the key function and the vtable (INCLUDE_RODATA) is emitted twice: needs the TU's emission order"
-__11N64Skeleton,src/main/n64_skeleton,1,code matches; parked with the destructor
 loadParticle__14EffectDatabaseP20ParticleEffectRecord,src/seg2/effect_database,1,gGameContextPtr loads and the two 20s scheduled differently
 loadTrail__14EffectDatabaseP17TrailEffectRecord,src/seg2/effect_database,1,saved-register order; gGameContextPtr loads scheduled differently
 loadModel__14EffectDatabaseP17ModelEffectRecord,src/seg2/effect_database,1,gGameContextPtr->unk10 loaded after the 15
@@ -92,8 +68,6 @@ buildSkinnedDisplayList__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxT3UlP
 buildSkinnedDisplayListProj__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxN23UlP12GolModelBase,src/main/n64_model,2,"registers and the case bodies' schedule (3 instructions shorter)"
 buildSkinnedDisplayListScrolled__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxT3UlP12GolModelBaseff,src/main/n64_model,3,"registers and frame: the ROM keeps dt on the stack as a shifted word"
 buildNodeDisplayList__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxP12GolModelBaseP14SortedTreeNode,src/main/n64_model,2,"registers; the ROM spills the hoisted 0x10000000 around the material call"
-allocResources__8N64Scene,src/main/n64_scene,1,"code matches; the key function: it emits the vtable and the empty-string literal, which wait for loadResources__8N64Scene"
-loadResources__8N64Scene,src/main/n64_scene,2,"the billboard loop's address arithmetic (offset + base) and registers"
 load__19GolMaterialDatabaseP15GolRenderDevicePCcl,src/seg2/gol_material_database,1,v0/v1 and t-register choices in three blocks (flags constant; jump-table base; string copy)
 loadMaterials__19GolMaterialDatabase,src/seg2/gol_material_database,1,material and the index swap s0/s1
 init__14ParticleSystemP12Unk_80123340llUl,src/seg2/particle_system,1,register allocation (factory/count swap s0/s1) and scheduling of the vfunc9 arguments
@@ -215,42 +189,11 @@ writeBatch__5Trail,src/seg2/trail,2,the ROM reloads each command word between th
 addCurve__5TrailP5Vec3fl,src/seg2/trail,3,draft from the control flow (curve control point; stack layout)
 writeIndices__5Trail,src/seg2/trail,2,the index loop keeps fewer pointers
 Udb_Read,src/seg2/udb_reader,2,registers and scheduling differ (size 0x10 smaller); the structure follows the asm
-drawTextLines__9UiElementPCcf,src/seg2/ui_element,1,"matches; its delimiter initialiser comes before the vtable and its floats after it, which an ordinary body cannot place"
-setCallerName__9UiElementPCc,src/seg2/ui_element,1,"matches; its ""EB1"" literal comes before drawTextLines__9UiElementPCcf's initialiser and the vtable"
-showAll__9UiElement,src/seg2/ui_element,1,the first call sets $a0 in its delay slot instead of the loop branch's
-hideAll__9UiElement,src/seg2/ui_element,1,the first call sets $a0 in its delay slot instead of the loop branch's
-isListItem__9UiElement,src/seg2/ui_element,2,kind == 8 is li/beq instead of xori/beqz
-askDeleteSave__11PakSaveMenu,src/seg2/pak_save_menu,2,the save-file object's construction and the branch layout
-handleResult__11PakSaveMenul,src/seg2/pak_save_menu,3,draft; the switch's case blocks are laid out differently (0x498 vs 0x42C)
-isPakUnreadable__11PakSaveMenu,src/seg2/pak_save_menu,2,the pak check's branches and the result's register
-isPakFull__11PakSaveMenu,src/seg2/pak_save_menu,2,loop and branch layout of the page count
-wasPakSwapped__11PakSaveMenu,src/seg2/pak_save_menu,2,the status tests' branch order
-startMode__11PakSaveMenu,src/seg2/pak_save_menu,2,cross-jumped calls and the mode tests' layout
-loadGame__11PakSaveMenu,src/seg2/pak_save_menu,2,branch layout and the file object's frame
-saveGame__11PakSaveMenu,src/seg2/pak_save_menu,2,branch layout of the checks
-startSave__11PakSaveMenu,src/seg2/pak_save_menu,2,register allocation and branch layout of the checks
-touchPak__11PakSaveMenu,src/seg2/pak_save_menu,1,the return value is set before the frame is restored
-checkPakForMenu__11PakSaveMenu,src/seg2/pak_save_menu,2,the pak check's branches
-checkPakForLoad__11PakSaveMenu,src/seg2/pak_save_menu,2,the pak checks' branches (0x214 vs 0x234)
-checkPakForSave__11PakSaveMenu,src/seg2/pak_save_menu,2,the pak check's branches
-pollPak__11PakSaveMenul,src/seg2/pak_save_menu,2,the timer test and the switch's layout
-rereadPakStatus__11PakSaveMenu,src/seg2/pak_save_menu,2,the port loop's exit and the status test
-hasRoomForSave__11PakSaveMenuP13PakFileSystem,src/seg2/pak_save_menu,1,the prologue's scheduling of the first call's arguments
-readSave__11PakSaveMenuPl,src/seg2/pak_save_menu,2,the save image copy is a word loop in the ROM
-isPakReady__11PakSaveMenu,src/seg2/pak_save_menu,2,the pak check's return paths
-init__11PakSaveMenu,src/seg2/pak_save_menu,1,"matches; constructs GamePakManager, whose local vtable copy waits for the TU's other users"
 render__11UiModelItem,src/seg2/ui_model_item,1,s0/s1 swapped (the text drawer and the description)
 playCharacterAnim__11UiModelItem,src/seg2/ui_model_item,1,s0/s1 swapped (this and the flag)
 render__9UiCaption,src/seg2/ui_caption,2,the ROM reads the scale byte twice through two copies of the style pointer
 select__12UiOptionItem,src/seg2/ui_option_item,2,"gGameSettings kept in two registers in the ROM, so the two arms' calls are not cross-jumped"
 render__12UiOptionItem,src/seg2/ui_option_item,2,colour chosen by branch and jump in the ROM; ours sets 1 before the branch
-render__17ControllerPakMenu,src/seg2/controller_pak_menu,2,the ROM keeps the colour 5 in a register (bnel); frame 8 bytes larger
-readNotes__17ControllerPakMenuP13PakFileSystem,src/seg2/controller_pak_menu,2,one saved register more; the PBOY.1 test builds a flag
-deleteNote__17ControllerPakMenu,src/seg2/controller_pak_menu,2,the ROM keeps gUiManager and gObjectNameTable in two registers each
-showDeleteButtons__17ControllerPakMenu,src/seg2/controller_pak_menu,1,matches; kept asm while deleteNote__17ControllerPakMenu (shared MCB literals) is
-abortDelete__17ControllerPakMenu,src/seg2/controller_pak_menu,1,matches; kept asm while deleteNote__17ControllerPakMenu (shared MCB literals) is
-hideDeleteButtons__17ControllerPakMenu,src/seg2/controller_pak_menu,1,matches; kept asm while deleteNote__17ControllerPakMenu (shared MCB literals) is
-reset__17ControllerPakMenu,src/seg2/controller_pak_menu,1,matches; kept asm while readNotes__17ControllerPakMenuP13PakFileSystem (shared EMPTY literal) is
 update__8Tutoriall,src/seg2/tutorial,2,"the step-6 test folds 0x10|0x20 into one mask; the clock not in a0 for isPaused__10RoundClock"
 addTime__8Tutoriall,src/seg2/tutorial,2,the ROM allocates an empty 16-byte frame
 runTimedStep__8Tutorialll,src/seg2/tutorial,1,the ROM copies this to a0 again before nextStep__8Tutorial
@@ -298,12 +241,6 @@ getSegmentDirection__4PathUcP5Vec3f,src/seg2/path,2,this kept in another registe
 getNode__4PathUlP5Vec3f,src/seg2/path,2,branch layout of the zero-count cases (0x8C vs 0x94)
 getNodeDistance__4PathUlPf,src/seg2/path,2,the in-range store is laid out before the shared return
 update__16StrictPathMotionl,src/seg2/strict_path_motion,3,unverified draft (0x698 vs 0x6DC)
-getGlyphIndex__12TextRendererSc,src/seg2/text_renderer,3,unverified draft (0xCC vs 0xB8: the two shared return paths)
-getWidth__12TextRendererPCc,src/seg2/text_renderer,3,unverified draft (0x154 vs 0x130); its 10.0 is in the TU's literal stub
-drawClipped__12TextRendererPCcPvffff,src/seg2/text_renderer,1,this and dev in swapped saved registers
-draw__12TextRendererPCcPvfff,src/seg2/text_renderer,3,unverified draft (0x11C vs 0x108)
-drawAtObject__12TextRendererPCcP10GameObjectP5Mat3f,src/seg2/text_renderer,2,register allocation and the loop's length copy (0xBC vs 0xC0)
-getAdvance__12TextRendererc,src/seg2/text_renderer,2,branch layout of the three tables; its 10.0 is the stub D_800BC324
 begin__12WanderMotion,src/seg2/wander_motion,3,unverified draft (0x1E0 vs 0x1F0)
 release__14ScriptedObject,src/seg2/scripted_object,2,the actions loop shape
 sendNear__14ScriptedObject,src/seg2/scripted_object,3,the message temporaries' layout
@@ -318,39 +255,10 @@ mirrorY__5World,src/seg3/world,1,&pos is set up at the top of the function; the 
 bindEntityTracks__5WorldP14GolModelEntityP12World_Object,src/seg3/world,1,the slot's material table is computed before the track address
 finishEntry__13MenuNameEntry,src/seg3/menu_name_entry,1,the properties pointer and the field swap s0/s2
 render__15SoundMenuSlider,src/seg3/sound_menu_slider,1,s0/s1 swapped (the properties pointer and the flag)
-drawArrows__9LevelSign,src/seg3/level_sign,2,registers and scheduling: the link 7 element kept in s1; 1 instruction short
-drawMedal__9LevelSign,src/seg3/level_sign,2,registers and scheduling of the prologue; 4 instructions short
-drawCounts__9LevelSignP14LevelSlotFlagsP11LevelRecordP9LevelInfol,src/seg3/level_sign,1,"matches; shares its literals (""%d"", ""TOTAL"", ""DUMY"", ""MBOX"") with parked functions"
-drawScore__9LevelSignP11LevelRecord,src/seg3/level_sign,1,"matches; shares its literals (""%d"", ""TOTAL"", ""DUMY"") with parked functions"
-render__9LevelSign,src/seg3/level_sign,2,registers and scheduling; 2 instructions short
-drawInfoPanel__9LevelSignP9UiElementSc,src/seg3/level_sign,2,registers and scheduling; 4 instructions short
-advance__9LevelSignl,src/seg3/level_sign,1,the byte at 0x15C loads into s0 instead of v1
-focusIn__9LevelSign,src/seg3/level_sign,1,the byte at 0x15C loads into s0 instead of v1
-select__9LevelSign,src/seg3/level_sign,2,the level index is masked once instead of at each call; registers
-pressRight__9LevelSign,src/seg3/level_sign,2,registers and scheduling; 2 instructions short
-pressLeft__9LevelSign,src/seg3/level_sign,2,registers (the found element's copy); delay-slot use; 2 instructions short
-pressDown__9LevelSign,src/seg3/level_sign,2,registers and scheduling; 1 instruction short
 draw__10ScreenFadeP15GolRenderDevice,src/seg3/screen_fade,2,the ROM passes GolRenderDevice::vfunc34 a sixth argument (0) its declaration lacks
 update__15ParticleEmitterl,src/seg3/particle_emitter,1,the random table's address is in $a0 instead of $a2
 startEffect__17ParticleEffectSetPCcP5Vec3fN22,src/seg3/particle_effect_set,2,slot search loop rotated; the slot address is hoisted out of the emitter loop
 removeItem__12UiScrollListSc,src/seg3/ui_scroll_list,1,s2/s3 swapped (the next item's properties and an index)
-render__12UiLevelIntro,src/seg3/ui_level_intro,1,s3/s4 swapped (this and the constant 1)
-drawHousesToHit__12UiLevelIntroP9LevelInfo,src/seg3/ui_level_intro,2,the ROM keeps a second copy of the text drawer (one more saved register)
-drawGoalAndTargets__12UiLevelIntro,src/seg3/ui_level_intro,1,"matches; shares ""%d"" with drawHousesToHit__12UiLevelIntroP9LevelInfo (asm)"
-_._16MovieCameraEvent,src/seg3/movie_camera_event,2,the ROM's is the implicit destructor (no vptr store); needs its atlas name (_._16MovieCameraEvent)
-_._15MovieLightEvent,src/seg3/movie_light_event,2,the ROM's is the implicit destructor (no vptr store); needs its atlas name (_._15MovieLightEvent)
-_._17MovieAmbientEvent,src/seg3/movie,2,the ROM's is the implicit destructor (no vptr store); needs its atlas name (_._17MovieAmbientEvent)
-read__17MovieAmbientEventP13GolFileParser,src/seg3/movie,1,the duration and the 33.33 literal are set up one call later (scheduling)
-draw__5MovieP15GolRenderDeviceUl,src/seg3/movie,2,the ROM tests the ambient colour with bnez and copies the light loop's guard into both paths
-load__11GolMovieSetP11N64PlatformP15GolRenderDevicePCcl,src/seg3/movie_set,1,matches; the text parser's local vtable copy and implicit destructor need their atlas names (_vt.12Unk_8012CA50 for D_8012CA50, _._12Unk_8012CA50 for func_80142DC0)
-readMovies__11GolMovieSetP13GolFileParser,src/seg3/movie_set,2,"the loop is rotated here and its counter is set up earlier; its """" literal is load__11GolMovieSetP11N64PlatformP15GolRenderDevicePCcl's (asm)"
-readWorldNames__11GolMovieSetP13GolFileParser,src/seg3/movie_set,1,"matches; its """" literal is load__11GolMovieSetP11N64PlatformP15GolRenderDevicePCcl's (asm)"
-load__12MaterialAnimP15GolRenderDevicePCcl,src/seg3/material_anim,1,matches; the text parser's local vtable copy and implicit destructor need their atlas names (_vt.12Unk_8012D020 for D_8012D020, _._12Unk_8012D020 for func_80147DC4)
-readKeys__12MaterialAnimP15GolRenderDeviceP13GolFileParser,src/seg3/material_anim,2,"s4/s5 swapped, the assert's zero arguments; its """" literal is load__12MaterialAnimP15GolRenderDevicePCcl's (asm)"
-readTracks__12MaterialAnimP13GolFileParser,src/seg3/material_anim,3,"draft: the token checks and the loop are laid out differently; its """" literal is load__12MaterialAnimP15GolRenderDevicePCcl's (asm)"
-_._12MaterialAnim,src/seg3/material_anim,1,matches; compiled it is the key function and emits _vt.12MaterialAnim (stub in the same #else)
-_._10MovieEvent,src/seg3/movie_event,1,matches; compiled it is the key function and emits _vt.10MovieEvent out of the ROM's .rodata order
-__10MovieEvent,src/seg3/movie_event,1,matches; parked with the destructor (the vtable stub stays until the vtable is placed)
 blendCharacterAnims__12GameSettings,src/seg2/game_settings,1,"the anim index is masked into $a2 before the entity loads, not after"
 Obb_Load,src/seg2/obb_loader,3,"logic complete; frame 8 bytes larger (separate Vec3f and name buffers), 14 instructions longer, register allocation"
 create__11GameSessionPCcl,src/seg2/game_session,3,"logic complete; register allocation and scheduling differ throughout, one instruction short"
@@ -367,16 +275,8 @@ Ldb_SkipRecords,src/seg2/ldb_reader,2,"token tests laid out differently, 3 instr
 Edb_Read,src/seg2/edb_reader,3,"logic complete; 11 instructions short, section and case layout, registers"
 Ocb_Read,src/seg2/ocb_reader,3,"logic complete; 9 instructions short, case layout and registers"
 render__13UiCommandItem,src/seg2/ui_command_item,1,this and the text drawer swap saved registers; float constants swap registers; colour stored after the argument setup
-buildSaveImage__11PakSaveMenu,src/seg2/pak_save_menu,3,"draft: settings' word fields loaded narrowed, the route/bonus offsets and loop registers differ; ""SGB4"" not emitted"
-applySaveImage__11PakSaveMenu,src/seg2/pak_save_menu,3,draft: frame and loop registers unverified
-func_800E69BC,src/seg2/pak_save_menu,1,compiler-made local copy of _._12GameSaveFile; emitted under the compiler's name
-func_800E69D8,src/seg2/pak_save_menu,1,compiler-made local copy of _._14GamePakManager; emitted under the compiler's name
 testCondition__12HeadlineListUc,src/seg2/headline_list,2,the ROM returns 1/0 through branches in cases 2/10/11 where ours folds the compares into set-on-condition
 showCodes__10CheatCodes,src/seg2/cheat_codes,1,list item/entry pointer and loop index/entry swap saved registers
-TextRenderer_Init,src/seg2/text_renderer,3,draft: frame 8 bytes larger; name tables and loops unverified
-TextRenderer_Release,src/seg2/text_renderer,1,matches; parked with TextRenderer_Init because they share the font file names' literals
-drawShadowed__12TextRendererPCcPvfff,src/seg2/text_renderer,1,characters passed to getAdvance load with lb; the ROM's with lbu
-drawFormatted__12TextRendererPCcPvfffl,src/seg2/text_renderer,3,draft: tag ladder and loop registers differ (size 0x668 vs 0x698)
 draw__8RoundHud,src/seg2/round_hud,1,"$f0/$f2 swapped in the y of the first ""SUB"" draw"
 drawScore__8RoundHudP12TextRendererP15ObjectNameTable,src/seg2/round_hud,1,$s6/$s7 (the level's kind and info) swapped
 buildElements__9UiManagerP12ObjectRecordl,src/seg2/ui_manager,1,$s1/$s3 (the script's base name and the directory stack) swapped

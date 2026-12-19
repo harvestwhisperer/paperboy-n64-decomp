@@ -1,7 +1,7 @@
 # src/seg3/movie_set  us rom 10A650-10B1A4  vram 80142320-80142E74  26 functions
 # rodata: 5 labels 8012CA40-8012CB30
 # data: 1 labels 80148340-80148350
-# table D_8012CA50 (movie_set, 21 ptrs): func_80142DC0  + elsewhere gol_text_parser:5 gol_stream:8 gol_file_parser:1 rom_file:6
+# table _vt.21GolMovieSetTextParser (movie_set, 21 ptrs): _._21GolMovieSetTextParser  + elsewhere gol_text_parser:5 gol_stream:8 gol_file_parser:1 rom_file:6
 # table _vt.11GolMovieSet (movie_set, 3 ptrs): _._11GolMovieSet clear__11GolMovieSet  + elsewhere gol_name_table:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | load__11GolMovieSetP11N64PlatformP15GolRenderDevicePCcl | 80142320 | 0x1F0 | - | - | cinema_state:1 | readMovies__11GolMovieSetP13GolFileParser loadWorlds__11GolMovieSetl readWorldNames__11GolMovieSetP13GolFileParser | movie gol_bin_parser gol_file_parser heap_pool_global | 3: .cdb ||  | - | - | -
@@ -21,7 +21,7 @@ no | readWorldNames__11GolMovieSetP13GolFileParser | 80142C0C | 0x10C | - | load
 no | reset__11GolMovieSet | 80142D18 | 0x24 | - | __11GolMovieSet | - | - | - | 0 | - | - | -
 no | _._11GolMovieSet | 80142D3C | 0x48 | - | - | tbl:_vt.11GolMovieSet | clear__11GolMovieSet | gol_name_table | 1 | - | - | -
 no | __11GolMovieSet | 80142D84 | 0x3C | - | - | cinema_state:1 | reset__11GolMovieSet | gol_name_table | 1 | - | - | -
-ro-no ro:shared D_8012CA50 da:- | func_80142DC0 | 80142DC0 | 0x1C | - | - | tbl:D_8012CA50 | - | gol_file_parser | 0 | - | - | 19: world material_anim gol_animation_table gol_font_table cmb_model_part_track_data gol_model_material_table
+ro-no ro:shared _vt.21GolMovieSetTextParser da:- | _._21GolMovieSetTextParser | 80142DC0 | 0x1C | - | - | tbl:_vt.21GolMovieSetTextParser | - | gol_file_parser | 0 | - | - | 19: world material_anim gol_animation_table gol_font_table cmb_model_part_track_data gol_model_material_table
 no | getWorld__11GolMovieSetUl | 80142DDC | 0x18 | - | - | - | - | - | 0 | - | - | 1: object_table
 no | getWorldCount__11GolMovieSet | 80142DF4 | 0xC | - | - | - | - | - | 0 | - | - | 11: movie_event world gol_font_base gol_texture_set n64_skeleton input_device
 open ro:- da:- | setListener__11GolMovieSetP13MovieListener | 80142E00 | 0x8 | - | - | - | - | - | 0 | - | - | -

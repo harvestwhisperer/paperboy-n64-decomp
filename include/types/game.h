@@ -89,9 +89,9 @@ SIZE_ASSERT(PakSaveMenu_SaveRoute, 0x24);
 
 // The progress of a level of another kind.
 struct PakSaveMenu_SaveBonus {
-    /* 0x0 */ u8 unk0; // LevelInfo::unk30
-    /* 0x1 */ u8 unk1; // LevelInfo::unk34
-    /* 0x2 */ u8 unk2; // LevelInfo::unk38
+    /* 0x0 */ s8 unk0; // LevelInfo::unk30
+    /* 0x1 */ s8 unk1; // LevelInfo::unk34
+    /* 0x2 */ s8 unk2; // LevelInfo::unk38
     /* 0x4 */ s32 unk4; // LevelRecord::slots.unk0
 };
 SIZE_ASSERT(PakSaveMenu_SaveBonus, 0x8);
@@ -119,9 +119,9 @@ struct PakSaveMenu_Save {
     /* 0x014 */ u8 musicVolume;
     /* 0x015 */ s8 cameraZoom;
     /* 0x016 */ u8 sfxVolume;
-    /* 0x017 */ s8 difficulty;
-    /* 0x018 */ s8 unk18;             // GameSettings::unk8
-    /* 0x019 */ s8 girl;              // GameSettings::unk18
+    /* 0x017 */ u8 difficulty;
+    /* 0x018 */ u8 unk18;             // GameSettings::unk8
+    /* 0x019 */ u8 girl;              // GameSettings::unk18
     /* 0x01A */ u8 cheatCount;
     /* 0x01C */ PakSaveMenu_SaveCheat cheats[20];
     /* 0x1FC */ PakSaveMenu_SaveRoute routes[12];
@@ -140,7 +140,7 @@ struct PakSaveMenu_Save {
     /* 0xA18 */ s32 summary8;
     /* 0xA1C */ s32 summaryC;
     /* 0xA20 */ u8 summary10;
-    /* 0xA21 */ s8 unkA21;            // GameSubContext::unk130
+    /* 0xA21 */ u8 unkA21;            // GameSubContext::unk130
     /* 0xA24 */ PakSaveMenu_SaveRecord records[0x1C];
     /* 0xB04 */ u32 unkB04;           // GameSubContext::unk94
     /* 0xB08 */ s32 magic;            // 12345

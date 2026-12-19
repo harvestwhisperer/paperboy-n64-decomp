@@ -48,8 +48,8 @@ no | findTexture__15GolRenderDevicePCc | 800265CC | 0x64 | - | - | gol_texture_s
 ro-no ro:align da:- | removeTextureSet__15GolRenderDeviceP13GolTextureSet | 80026630 | 0x5C | - | - | gol_texture_set:1 | - | - | 0 | - | - | -
 no | addTextureSet__15GolRenderDeviceP13GolTextureSet | 8002668C | 0x10 | - | - | gol_texture_set:3 | - | - | 0 | - | - | -
 no | findTiledSurface__15GolRenderDevicePCc | 8002669C | 0x64 | - | - | cinema_screen_element:1 | - | gol_name_table | 0 | - | - | -
-ro-no ro:align da:- | removeTiledSet__15GolRenderDeviceP18GolTiledSurfaceSet | 80026700 | 0x5C | - | - | gol_image_database:1 | - | - | 0 | - | - | -
-no | addTiledSet__15GolRenderDeviceP18GolTiledSurfaceSet | 8002675C | 0x10 | - | - | gol_image_database:2 | - | - | 0 | - | - | -
+ro-no ro:align da:- | removeTiledSet__15GolRenderDeviceP16GolImageDatabase | 80026700 | 0x5C | - | - | gol_image_database:1 | - | - | 0 | - | - | -
+no | addTiledSet__15GolRenderDeviceP16GolImageDatabase | 8002675C | 0x10 | - | - | gol_image_database:2 | - | - | 0 | - | - | -
 no | findFont__15GolRenderDevicePCc | 8002676C | 0x64 | - | - | cinema_text:1 | - | gol_name_table | 0 | - | - | -
 ro-no ro:align da:- | removeFontSet__15GolRenderDeviceP12GolFontTable | 800267D0 | 0x5C | - | - | gol_font_table:1 | - | - | 0 | - | - | -
 no | addFontSet__15GolRenderDeviceP12GolFontTable | 8002682C | 0x10 | - | - | gol_font_table:1 | - | - | 0 | - | - | -

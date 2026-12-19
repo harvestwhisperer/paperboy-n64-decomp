@@ -7,9 +7,10 @@
 - Data owned: `.rodata` 33.333328f (ms per frame), the jump table, `_vt.15MovieLightEvent` (the vtable;
   two junk words after it).
 - Types: `MovieLightEvent` (`include/types/movie_light_event.h`). No constructor in the TU: it is
-  implicit and inlined into the movie's `readLights__5MovieP13GolFileParser` (movie), which reaches the vtable
-  through `.set _vt.15MovieLightEvent, _vt.15MovieLightEvent` here. The destructor is implicit too.
+  implicit and inlined into the movie's `readLights__5MovieP13GolFileParser` (movie). The destructor is implicit too.
 - Versions: identical.
+- Build: `-O3` (the Makefile's `O3_SRCS`), the source in its natural order: the small functions come out
+  after the larger ones, in reverse order of definition. Matches whole in both versions.
 
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
@@ -18,9 +19,8 @@
 | `update__15MovieLightEventl` | `vfunc2`: flicker | vtable | matching | |
 | `stop__15MovieLightEventP5MovieP13MovieListener` | `vfunc6`: stop (removes the light) | vtable | matching | |
 | `begin__15MovieLightEventP5MovieP13MovieListener` | `vfunc5`: start (adds the light) | vtable | matching | |
-| `_._15MovieLightEvent` | implicit destructor | vtable | NON_MATCHING tier 2 | `_._15MovieLightEvent` |
+| `_._15MovieLightEvent` | implicit destructor | vtable | matching | `_._15MovieLightEvent` |
 
 ## Reported to the coordinator
-- Renames: `_vt.15MovieLightEvent -> _vt.15MovieLightEvent`, `_._15MovieLightEvent -> _._15MovieLightEvent`.
 - The colour is set through `PackedColor::set__11PackedColorT0` from a `ColorRGBA` local, cast
   (`*(PackedColor*)&c`): the ROM builds the bytes on the stack without the class's constructor.

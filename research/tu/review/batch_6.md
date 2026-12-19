@@ -186,7 +186,7 @@ Rejected: `stop__15MovieLightEventP5MovieP13MovieListener` is a slot of `_vt.15M
   `loadSeg3__9GameState`, and each sits in its own 0x10 slot (d). By the pattern above, they belong to two
   objects. The cut must fall between `readCameras__5MovieP13GolFileParser` and `readMovies__11GolMovieSetP13GolFileParser`, and 80142320 is the only
   legal start there. Right: the ".cdb" loader (e), the class behind `_vt.11GolMovieSet`, accessors for
-  1077B0/108210/F5C80, and the object's tail copies (`func_80142DC0` behind `D_8012CA50`).
+  1077B0/108210/F5C80, and the object's tail copies (`_._21GolMovieSetTextParser` behind `_vt.21GolMovieSetTextParser`).
   **Against (b):** the right calls four functions that have no other callers: `read__5MovieP11GolMovieSetP13GolFileParser` (the
   left's object-set builder), `findModels__5Movie`, `_._5Movie` and `__5Movie`. They would have to
   be non-static methods. The left, which tentatively manages camera/object sets, creates the 1077B0,
@@ -195,7 +195,7 @@ Rejected: `stop__15MovieLightEventP5MovieP13MovieListener` is a slot of `_vt.15M
   because of the (b) items.
 - Rejected: `func_80140660`, `stop__10MovieEventP5MovieP13MovieListener` and `_._10MovieEvent` (`open`). `MovieEvent_CompareEnd` and
   `MovieEvent_CompareStart` are called only by `read__5MovieP11GolMovieSetP13GolFileParser`, and `clear__10MovieEvent` only by
-  80140750/801407A0. `func_80142DC0` and `setListener__11GolMovieSetP13MovieListener` are tail inline copies.
+  80140750/801407A0. `_._21GolMovieSetTextParser` and `setListener__11GolMovieSetP13MovieListener` are tail inline copies.
 
 ### src/seg3/movie_placement_event — 3 objects
 - **Cut `load__5WorldP15GolRenderDevicePCclf` (proven).** `open+`. Left: a subclass of the 108960 base. Its creator
@@ -210,7 +210,7 @@ Rejected: `stop__15MovieLightEventP5MovieP13MovieListener` is a slot of `_vt.15M
   stale vtable slot, i.e. pad junk). Only then does `D_8012D010`/".mab" (used by 80147710..) begin. So
   an object ends between them. Further evidence: the two heap ids `gWorldHeapId` (setter 801468DC) and
   `gMaterialAnimHeapId` (setter 80147C64) (d), and two copies of the same inline-vtable function,
-  `func_80147398` (behind `D_8012CE90`) ≡ `func_80147DC4` (behind `D_8012D020`) (f). Right: the
+  `func_80147398` (behind `D_8012CE90`) ≡ `_._25GolMaterialAnimTextParser` (behind `_vt.25GolMaterialAnimTextParser`) (f). Right: the
   ".mab" loader (vtable `_vt.12MaterialAnim`, 80147710/80147CF8/80147D50), creators 80147864/801479E4 that
   build 110160 keyframe tracks, and `update__12MaterialAniml` (update all tracks).
   **Against (b):** `update__12MaterialAniml` (right) is called only by `update__5Worldl` (left, itself
