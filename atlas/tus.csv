@@ -1084,3 +1084,5 @@ pad/seg2_801286C4,pad,,,split,linker padding after object_record's .data
 pad/main_80076D14,pad,,,split,linker padding after sound_front_end's .data
 pad/main_80076694,pad,,,split,linker padding after gol_file_parser's .data
 pad/main_8000067C,pad,,,split,linker padding after game_close_archives's .rodata
+pad/main_800AE888,pad,,,split,linker padding after n64_controller_system's .bss
+pad/main_800768A8,pad,,,split,linker padding after n64_controller_system's .data

@@ -798,7 +798,8 @@ segments:
       - [0x77234, databin, pad/main_80076634]
       - [0x77240, .data, src/main/gol_file_parser]
       - [0x77294, databin, pad/main_80076694]
-      - [0x772A0, data, src/main/n64_controller_system]
+      - [0x772A0, .data, src/main/n64_controller_system]
+      - [0x774A8, databin, pad/main_800768A8]
       - [0x774B0, .data, src/main/rom_file]
       - [0x774E8, databin, pad/main_800768E8]
       - [0x774F0, .data, src/main/heap_pool_global]
@@ -869,7 +870,8 @@ segments:
       - { start: 0x79AE0, type: bss, vram: 0x800AE128, name: pad/main_800AE128 }
       - { start: 0x79AE0, type: .bss, vram: 0x800AE130, name: src/main/mus_audio_driver }
       - { start: 0x79AE0, type: bss, vram: 0x800AE770, name: src/main/gol_file_source }
-      - { start: 0x79AE0, type: bss, vram: 0x800AE7C0, name: src/main/n64_controller_system }
+      - { start: 0x79AE0, type: .bss, vram: 0x800AE7C0, name: src/main/n64_controller_system }
+      - { start: 0x79AE0, type: bss, vram: 0x800AE888, name: pad/main_800AE888 }
       - { start: 0x79AE0, type: .bss, vram: 0x800AE890, name: lib/libmus/src/player }
       - { start: 0x79AE0, type: bss, vram: 0x800AE8F8, name: pad/main_800AE8F8 }
       - { start: 0x79AE0, type: .bss, vram: 0x800AE900, name: lib/libmus/src/player_fx }

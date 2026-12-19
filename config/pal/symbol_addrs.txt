@@ -9163,7 +9163,7 @@ _vt.12MaterialAnim = 0x8012D2E0;
 D_8012D0F0 = 0x8012D300;
 D_8012D0F4 = 0x8012D304;
 
-// ---- .data (500) ----
+// ---- .data (501) ----
 D_80064360 = 0x80064410; // size:0x100
 D_80064460 = 0x80064510;
 D_80064464 = 0x80064514;
@@ -9338,6 +9338,7 @@ gPfsFileStateMsg = 0x80076910;
 gPfsFreeBlocksMsg = 0x80076930;
 gContThreadStarted = 0x80076950;
 gContReadCallback = 0x80076954;
+D_800768A8 = 0x80076958;
 gRomFileHalted = 0x80076960;
 gRomFileIoMesg = 0x80076964;
 gRomFileDmaMsgBuf = 0x8007697C;
@@ -9665,7 +9666,7 @@ gWorldHeapId = 0x80148560;
 D_80148354 = 0x80148564;
 gMaterialAnimHeapId = 0x80148570;
 
-// ---- .bss: static (94) ----
+// ---- .bss: static (103) ----
 nnsc_perf = 0x80078FA0;
 nnsc_perf_inptr = 0x80079400;
 sErrorText = 0x80079410;
@@ -9695,6 +9696,15 @@ gAudioSyncMQ = 0x800AE250;
 gAudioSyncMsgBuf = 0x800AE268;
 gAudioThread = 0x800AE270;
 gAudioThreadStack = 0x800AE420;
+gContRequestMQ = 0x800AE870;
+gContRequestMsgBuf = 0x800AE890;
+gContReplyMQ = 0x800AE8D0;
+gContReplyMsgBuf = 0x800AE8E8;
+gContSiMQ = 0x800AE8F0;
+gContSiMsgBuf = 0x800AE908;
+gContSpareMQ = 0x800AE910;
+gContSpareMsgBuf = 0x800AE928;
+gContScClient = 0x800AE930;
 plr_player = 0x800AE940; // size:0x14
 max_channels = 0x800AE954; // size:0x4
 mus_voices = 0x800AE958; // size:0x4
@@ -9788,7 +9798,7 @@ __osPfsPifRam = 0x800B1660; // size:0x40
 __osPfsInodeCache = 0x800B16A0; // size:0x100
 __osFinalrom = 0x800B17A0; // size:0x4
 
-// ---- .bss: static or common not known yet (23) ----
+// ---- .bss: static or common not known yet (15) ----
 D_80078EE4 = 0x80078F94;
 D_80079354 = 0x80079404;
 gN64Platform = 0x80079510;
@@ -9797,15 +9807,7 @@ D_8008CA38 = 0x8008CAE8;
 D_800AE128 = 0x800AE1D8;
 gJamNameBuffer = 0x800AE820;
 gJamLineBuffer = 0x800AE830;
-gContRequestMQ = 0x800AE870;
-gContRequestMsgBuf = 0x800AE890;
-gContReplyMQ = 0x800AE8D0;
-gContReplyMsgBuf = 0x800AE8E8;
-gContSiMQ = 0x800AE8F0;
-gContSiMsgBuf = 0x800AE908;
-gContSpareMQ = 0x800AE910;
-gContSpareMsgBuf = 0x800AE928;
-gContScClient = 0x800AE930;
+D_800AE888 = 0x800AE938;
 D_800AE8F8 = 0x800AE9A8;
 D_800AE928 = 0x800AE9D8;
 D_800AE978 = 0x800AEA28;

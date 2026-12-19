@@ -8,12 +8,11 @@
   (`PlugArgs` .. `FreeBlocksArgs`) and answered on a reply queue. `poll` hands each enabled
   `ControllerDevice` its pad and runs its update.
 - Strings: none.
-- Data owned: `jtbl_80004D60` (the request switch's jump table; scope `literal`),
-  `_vt.19N64ControllerSystem` (now emitted by the compiler; junk after it is
-  `pad/main_80004E08`); .data `gContQueryMsg`-`gPfsFreeBlocksMsg` (0x20-byte request messages, the first
-  short is the request code; `gContReplyMsg`, code 0, is the reply; row added), `gContThreadStarted`
-  (thread started), `gContReadCallback` (callback after each read); .bss `gContRequestMQ`-`gContScClient`
-  (request, reply and SI queues with their buffers, the scheduler client).
+- Built `-O3`: `ControllerSystem_ThreadMain`, `start`, `restart` in place, the rest is the tail in reverse source order;
+  `start` inlines `startThread` and `refresh`, the constructor `init`, `tryInitAccessory` `pfsInitPak`. Whole.
+- Data owned: `jtbl_80004D60` (the request switch), `_vt.19N64ControllerSystem`; .data the request messages
+  (`OSScMsg`, code first), `gContThreadStarted`, `gContReadCallback`; .bss the request, reply and SI queues with their
+  buffers, the scheduler client. All `static` (nothing else refers to them).
 - Types: `N64ControllerSystem` (`include/types/n64_controller_system.h`): asm labels for
   `startThread`/`refresh`/`setSched`; the argument blocks paperboy-n64 defined in its `.cpp` moved
   to that header.
@@ -32,7 +31,7 @@
 | `ControllerSystem_SetReadCallback` | sets `gContReadCallback` (`extern "C"`) | matching | `setEventCallback` (tentative: paperboy-n64) |
 | `pfsFreeBlocks` .. `pfsIsPlug`, `motorForceStop__19N64ControllerSystemP5OSPfs` | post one request and wait | matching | |
 | `isAbsolute`, `isJoyport`, `getChangeCount` | status queries | matching | |
-| `poll__19N64ControllerSysteml` | updates each enabled device | NON_MATCHING tier 2: `&devices[i]` kept as one pointer | |
+| `poll__19N64ControllerSysteml` | updates each enabled device | matching (`enabled` is read through an inline getter taking the device) | |
 | `shutdown__19N64ControllerSystem` | disconnects all, stops the thread, `init` | matching | |
 | `startThread__19N64ControllerSystem` | creates the queues and the thread | matching | `startThread__19N64ControllerSystem` (tentative: paperboy-n64) |
 | `refresh__19N64ControllerSystem` | posts the query request and waits | matching | `refresh__19N64ControllerSystem` (tentative: paperboy-n64) |
@@ -41,11 +40,3 @@
 
 ## Open questions
 - `motorForceStop__19N64ControllerSystemP5OSPfs` posts request 0x17 (three `osMotorStop`s); paperboy-n64 left it unnamed.
-
-## Reported to the coordinator
-- Renames (tentative, paperboy-n64): `startThread__19N64ControllerSystem -> startThread__19N64ControllerSystem`,
-  `refresh__19N64ControllerSystem -> refresh__19N64ControllerSystem`,
-  `setSched__19N64ControllerSystemP7OSSched -> setSched__19N64ControllerSystemP7OSSched`, `ControllerSystem_ThreadMain -> threadEntry`,
-  `ControllerSystem_SetReadCallback -> setEventCallback` (the free functions want `Subsystem_Verb` names per
-  `atlas/README.md`; paperboy-n64's are given as evidence).
-- Makefile: `BUILD_VERSION=VERSION_J` for game code (evidence above).
