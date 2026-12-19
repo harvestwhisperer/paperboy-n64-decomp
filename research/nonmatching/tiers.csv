@@ -9,9 +9,7 @@ SfxRegistry_ReadSpb,src/main/spb_reader,1,"one switch case constant in $a3 inste
 drawQuad__12N64BillboardP16N64RenderContextP14N64DisplayListP5Vec3fT3P3Mtx,src/main/n64_billboard,2,`verts` stays in $s7 where the ROM spills it (frame 0x98 vs 0xA0); a beq for a beql; one instruction shorter
 tri_contains_point,src/main/math,2,branch layout of the inside tests (result register)
 atanf,src/main/math,2,one move fewer and other registers in the series; literals and block order match
-Game_CloseArchives,src/main/game_close_archives,2,the inlined archive loop is rotated; the ROM keeps the test at the top (j back)
 Headline_LoadLists,src/main/headline_lists,3,draft: key switches written as a mapping; loops not laid out as the ROM (test at the top)
-Headline_LoadPage,src/main/headline_page,1,register allocation: the ROM holds the parser and buffer addresses in s-registers
 updateProjection__9N64Camera,src/main/n64_camera,1,window branch: width term in $f0/$f2 swapped
 setFirstSlot__17GolBspModelEntityP12GolModelBasePvf,src/seg2/gol_bsp_model_entity,2,the ROM computes slot 0's offset at run time (li 0; sll 2; addu)
 enter__12PreGameState,src/seg2/pregame_state,1,"keeps levelName's address in $s0 across the call; the ROM recomputes it (same in every game state's vfunc3)"

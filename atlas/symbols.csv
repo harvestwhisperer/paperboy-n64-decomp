@@ -31,6 +31,7 @@ _vt.11GameContext,rodata,,800005F8,800005F8,,src/main/game_context,,tentative,
 D_80000668,rodata,,80000668,80000668,,src/main/game_context,literal,auto,float 80
 D_8000066C,rodata,,8000066C,8000066C,,src/main/game_context,literal,auto,float 4
 D_80000670,rodata,,80000670,80000670,,src/main/game_close_archives,,auto,
+D_8000067C,rodata,,8000067C,8000067C,,pad/main_8000067C,,auto,linker padding after game_close_archives's .rodata
 _vt.15GameSessionBase,rodata,,80000680,80000680,,src/main/game_session_base,,tentative,
 D_80000718,rodata,,80000718,80000718,,pad/main_80000718,,auto,linker padding after tu_8E30's .rodata
 D_80000720,rodata,,80000720,80000720,,src/main/game_sub_context,literal,auto,string TITLES

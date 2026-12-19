@@ -72,6 +72,7 @@ segments:
       - [0x11B8, rodatabin, pad/main_800005B8]
       - [0x11C0, .rodata, src/main/game_context]
       - [0x1270, .rodata, src/main/game_close_archives]
+      - [0x127C, rodatabin, pad/main_8000067C]
       - [0x1280, .rodata, src/main/game_session_base]
       - [0x1318, rodatabin, pad/main_80000718]
       - [0x1320, .rodata, src/main/game_sub_context]
