@@ -96,6 +96,7 @@ O3_SRCS := \
     src/seg2/controller_pak_menu.cpp \
     src/seg2/effect_database.cpp \
     src/seg2/effect_resource_list.cpp \
+    src/seg2/game_object.cpp \
     src/seg2/game_object_manager.cpp \
     src/seg2/game_session_frame.cpp \
     src/seg2/game_settings.cpp \
