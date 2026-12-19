@@ -1326,3 +1326,6 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - Two saved registers swapped between `this` and a parameter in a function of plain calls: the parameter goes to one more call, a
   virtual one whose overrider ignores it. The copy to `$a1` is a no-op after allocation and disappears, its reference counts
   (`update__13SoundFrontEndl`, `gGameMusic->update(dt)`).
+- Two values in each other's scratch registers (`$a0`/`$a1`) in a function that saves a parameter first (`addu $s2, $a1; andi $a1, $s2,
+  0xFFFF`): the masked value is the parameter itself (`s32 full = code; code &= 0xFFFF;`), which prefers its own register
+  (`onInput__16ControllerDevicelll`).

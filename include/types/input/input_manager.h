@@ -1,7 +1,7 @@
 #ifndef INPUT_INPUT_MANAGER_H
 #define INPUT_INPUT_MANAGER_H
 
-#include "types/input/input_device.h"
+#include "types/input/controller_device.h"
 
 class InputManager {
   public:

@@ -2,7 +2,7 @@
 #define INPUT_UNK_80004630_H
 
 #include "common.h"
-#include "types/input/input_device.h"
+#include "types/input/controller_device.h"
 
 // Places DirectionPad's vptr before its data: an InputDevice listener's button events.
 class DirectionPad_Base {

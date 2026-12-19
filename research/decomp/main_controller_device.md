@@ -7,18 +7,17 @@
   (`pakCheck`, `pakInit`, `motorStop__16ControllerDevice`, `motorStart__16ControllerDevice`, which map the libultra result to
   0-3 through `mapPakResult__16ControllerDevicel`).
 - Strings: none.
-- Data owned: .rodata `D_80004E10`-`D_80004E3C` (75.0, 1.0, -1.0 of each inlined
-  `stickValue`, two per function; scope `literal`), `_vt.16ControllerDevice` (still `INCLUDE_RODATA`: `#pragma interface`
-  in `input_device.h`), `D_80004F78`-`D_80004F80` (75.0, 1.0, -1.0 of `scaleStick__16ControllerDeviceSc`; scope
-  `literal`; the junk after them is `pad/main_80004F84`).
-- Types: `ControllerDevice` (`include/types/input/input_device.h`): the previous pad state at
-  0x9C is one `OSContPad prev` (was four fields): `vfunc6` copies it as a 6-byte struct
-  (`lwl/lwr` + `lh`).
+- Built `-O3`: `sendStickChanges` and `update` in place, everything else is the tail in reverse source order (the getters
+  first, `vfunc26` last). `scaleStick` is inlined into both, `sendButtonChanges` into `update`. Whole.
+- Data owned: .rodata `D_80004E10`-`D_80004E3C` (75.0, 1.0, -1.0 of each inlined `scaleStick`, two per function; scope
+  `literal`), `_vt.16ControllerDevice`, `D_80004F78`-`D_80004F80` (`scaleStick__16ControllerDeviceSc`'s own; the junk
+  after them is `pad/main_80004F84`).
+- Types: `ControllerDevice` (`include/types/input/controller_device.h`, apart from `input_device.h`, whose `#pragma
+  interface` would keep the vtable from being emitted): the previous pad state at 0x9C is one `OSContPad prev`: `update`
+  copies it as a 6-byte struct (`lwl/lwr` + `lh`).
 - Versions: pal has 0x10 more junk bytes after the text (copies of `mapPakResult__16ControllerDevicel`'s
   tail and of a `lui`): `pad/main_80048A24` starts 0x10 earlier in pal.
-- Source: paperboy-n64 `src/48AD0.cpp`; its parked `init` matches here, and its drafts of
-  `sendStickChanges__16ControllerDevice` and `vfunc6` match with the stick scaling as a `static inline` helper
-  (`stickValue`, the body of `scaleStick__16ControllerDeviceSc`).
+- Source: paperboy-n64 `src/48AD0.cpp`.
 
 ## Functions (ROM order)
 | Function | What | Status |
@@ -30,7 +29,7 @@
 | `mapPakResult__16ControllerDevicel` | libultra Pak result → 0 ok / 1 none / 3 / 2 | matching |
 | `motorStop__16ControllerDevice`, `motorStart__16ControllerDevice`, `pakInit` | motor stop / start / init through the system | matching |
 | `onRepeat__16ControllerDevicelf` | sets a stick value | matching |
-| `onInput__16ControllerDevicelll` | updates the button state and calls the callback | NON_MATCHING tier 1: value and index in other registers |
+| `onInput__16ControllerDevicelll` | updates the button state and calls the callback | matching (the index is the parameter itself: `code &= 0xFFFF`) |
 | `getAxisValue`, `getButtonState`, `sendButtonChanges__16ControllerDevice`, `scaleStick__16ControllerDeviceSc` | | matching |
 | `disconnect`, `bind__16ControllerDeviceP12InputManagerl`, `init`, `_._16ControllerDevice`, `__16ControllerDevice` | lifecycle, bind to a port | matching |
 | `isPakPresent__16ControllerDevice` .. `func_80048A00`, `setDeadzone`, `getAxisCount`, `getButtonCount` | accessors | matching |
