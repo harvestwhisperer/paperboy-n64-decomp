@@ -16,11 +16,14 @@ static inline void nextString(GolFileParser* p) {
     p->nextToken();
 }
 
-#ifdef NON_MATCHING
+static inline void setMode(Route* route, s32 mode) {
+    route->mode = mode;
+}
+
 // Reads a level list (`LEVELS\*.UDB`): settings for gRoute (Mode1/Mode0, Threshold0..4), the
 // round timings gSecondsPerSubscriber, gPerfectTimeBonus and gDeliveryTimeBonus, then `[count]`
 // Levels of gLevelTable (made new with `create`, else the table's own), each a block of fields.
-void Udb_Read(const char* path, s32 create) {  // differs: draft from the control flow
+void Udb_Read(const char* path, s32 create) {
     GolBinParser parser;
     char name[8];
     u32 count;
@@ -33,45 +36,51 @@ void Udb_Read(const char* path, s32 create) {  // differs: draft from the contro
 
     o = gRoute;
     parser.selectDriver(path);
-    parser.expectToken(UDB_Route);
-    parser.expectToken(TOKEN_OPEN_BRACE);
+    {
+        GolFileParser* p = &parser;
+        p->expectToken(UDB_Route);
+        p->expectToken(TOKEN_OPEN_BRACE);
+    }
     while ((token = parser.nextToken()) != TOKEN_CLOSE_BRACE) {
         switch (token) {
             case UDB_Mode1:
-                o->mode = 1;
+                setMode(o, 1);
                 break;
             case UDB_Mode0:
-                o->mode = 0;
+                setMode(o, 0);
                 break;
             case UDB_Threshold0:
-                o->setThreshold(0, (u8)parser.readInt());
+                o->setThreshold(0, parser.readInt());
                 break;
             case UDB_Threshold1:
-                o->setThreshold(1, (u8)parser.readInt());
+                o->setThreshold(1, parser.readInt());
                 break;
             case UDB_Threshold2:
-                o->setThreshold(2, (u8)parser.readInt());
+                o->setThreshold(2, parser.readInt());
                 break;
             case UDB_Threshold3:
-                o->setThreshold(3, (u8)parser.readInt());
+                o->setThreshold(3, parser.readInt());
                 break;
             case UDB_Threshold4:
-                o->setThreshold(4, (u8)parser.readInt());
+                o->setThreshold(4, parser.readInt());
                 break;
         }
     }
-    parser.expectToken(UDB_SecondsPerSubscriber);
-    gSecondsPerSubscriber = parser.readInt();
-    parser.expectToken(UDB_PerfectTimeBonus);
-    gPerfectTimeBonus = parser.readInt();
-    parser.expectToken(UDB_DeliveryTimeBonus);
-    gDeliveryTimeBonus = parser.readInt();
-    parser.expectToken(UDB_Levels);
-    parser.expectToken(TOKEN_OPEN_BRACKET);
-    parser.readInt();
-    count = parser.intValue;
-    parser.expectToken(TOKEN_CLOSE_BRACKET);
-    parser.expectToken(TOKEN_OPEN_BRACE);
+    {
+        GolFileParser* p = &parser;
+        p->expectToken(UDB_SecondsPerSubscriber);
+        gSecondsPerSubscriber = p->readInt();
+        p->expectToken(UDB_PerfectTimeBonus);
+        gPerfectTimeBonus = p->readInt();
+        p->expectToken(UDB_DeliveryTimeBonus);
+        gDeliveryTimeBonus = p->readInt();
+        p->expectToken(UDB_Levels);
+        p->expectToken(TOKEN_OPEN_BRACKET);
+        p->readInt();
+        count = p->intValue;
+        p->expectToken(TOKEN_CLOSE_BRACKET);
+        p->expectToken(TOKEN_OPEN_BRACE);
+    }
     table = gLevelTable;
     noFlags = gGameSubContext->unk10;
     for (i = 0; i < count; i++) {
@@ -192,14 +201,15 @@ void Udb_Read(const char* path, s32 create) {  // differs: draft from the contro
                 case UDB_Picks: {
                     u8 n;
                     u8 j;
-                    parser.expectToken(TOKEN_OPEN_BRACKET);
-                    n = parser.readInt();
+                    GolFileParser* p = &parser;
+                    p->expectToken(TOKEN_OPEN_BRACKET);
+                    n = p->readInt();
                     level->pickCount = n;
-                    parser.expectToken(TOKEN_CLOSE_BRACKET);
+                    p->expectToken(TOKEN_CLOSE_BRACKET);
                     if (create) {
                         level->picks = new u8[n];
                     }
-                    parser.expectToken(TOKEN_OPEN_BRACE);
+                    p->expectToken(TOKEN_OPEN_BRACE);
                     for (j = 0; j < n; j++) {
                         level->picks[j] = parser.readInt();
                     }
@@ -209,9 +219,7 @@ void Udb_Read(const char* path, s32 create) {  // differs: draft from the contro
             }
         }
     }
-    parser.expectToken(TOKEN_CLOSE_BRACE);
+    GolFileParser* p = &parser;
+    p->expectToken(TOKEN_CLOSE_BRACE);
     parser.close();
 }
-#else
-INCLUDE_ASM("src/seg2/udb_reader", Udb_Read);
-#endif
