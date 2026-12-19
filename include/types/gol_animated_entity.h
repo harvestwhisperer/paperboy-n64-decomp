@@ -1,10 +1,6 @@
 #ifndef GOL_ANIMATED_ENTITY_H
 #define GOL_ANIMATED_ENTITY_H
 
-// The vtable stays asm (INCLUDE_RODATA in gol_animated_entity, between the float literals): this keeps
-// the compiler from emitting it.
-#pragma interface
-
 #include "common.h"
 #include "types/scene/n64_skeleton.h"
 #include "types/gol_model_entity.h"

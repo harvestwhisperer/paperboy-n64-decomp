@@ -1210,3 +1210,15 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - `o->copyPosition(&p)` (an accessor) against `p = o->pos`: the assignment leaves `&p` in a pseudo of its own that later uses share and
   loop.c hoists (`render__6Player`).
 - A `u8` local kept in memory (`sb` to the stack, `lbu` after a call) has its address taken by an inlined helper (`advance__6Playerl`).
+- A small function inlined into one large caller but called (`jal`) by a later one: the later caller calls a wrapper written
+  before it (`setAnim(a)` -> `setAnimAt(a, 0)`), inlined with the call in its code (`update__17GolAnimatedEntityl`).
+- `addu $v0, $zero, $zero; sll $v0, $v0, 2; addu $v0, $a0, $v0`, an index that is always 0 but not folded: a search loop over
+  `N - 1` slots with `N` 1 and a signed counter, removed after cse (`attachSkeleton__17GolAnimatedEntity...`).
+- A float compared with itself loaded (`c.lt.s $f8`, then `mov.s $f0, $f8` before the loop): the loop's condition reads the
+  field (`while (animRadius[0] < d)`), hoisted by loop.c; a local gives one register (`testFrustum__17GolAnimatedEntity...`).
+- `p = t->getAnim(i)` (an inline accessor) leaves a copy of the address (`addu $v1, $a0`) used in the arm with no call; `&t->parts[i]`
+  does not (`poseSkeleton__17GolAnimatedEntityl`).
+- Variables set in a loop's body but spilled below the loop's hoisted addresses are declared at the top (`hasRot`,
+  `poseSkeleton__17GolAnimatedEntityl`).
+- A stack argument loaded where it is used, then copied (`sw $v0, 0xA8($s0); addu $v1, $v0`) and tested: the test reads the field
+  just stored (`unkA8 = a4; ... if (unkA8 == 0)`, `playAnim__17GolAnimatedEntityllflll`).

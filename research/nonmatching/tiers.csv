@@ -16,15 +16,6 @@ update__11SoundSourceP13SoundListener,src/main/sound_source,1,maxVol/sumVol/sumP
 start__13MusSoundVoicel,src/main/mus_sound_voice,1,the stack argument is stored before the effect number is loaded into $a0
 SfxRegistry_ReadSpb,src/main/spb_reader,1,one switch case constant in $a3 instead of $v0
 SfxBank_ReadSrb,src/main/srb_reader,1,the count is copied to $s1 two instructions later
-poseSkeleton__17GolAnimatedEntityl,src/main/gol_animated_entity,1,stack slots and registers of the locals in the blend set-up
-playAnim__17GolAnimatedEntityllflll,src/main/gol_animated_entity,1,the ROM loads stack arguments a4/a5 where used; this C loads a4 at entry
-updateBounds__17GolAnimatedEntityl,src/main/gol_animated_entity,1,one multiply's register order
-getEndRotation__17GolAnimatedEntitylllPf,src/main/gol_animated_entity,1,instruction order of the track address
-getEndOffset__17GolAnimatedEntitylllP5Vec3f,src/main/gol_animated_entity,1,instruction order of the track address
-testFrustum__17GolAnimatedEntityP11FrustumDataP28GolWorldEntity_FrustumResult,src/main/gol_animated_entity,1,the radius copy (mov.s) is scheduled differently
-setAnimAt__17GolAnimatedEntityll,src/main/gol_animated_entity,1,loop registers and the animIndex store order
-attachSkeleton__17GolAnimatedEntityP11N64SkeletonP17GolAnimationTablef,src/main/gol_animated_entity,2,the ROM has the one-slot loop folded away with the index (0) kept; this C keeps the loop
-attachModelSkeleton__17GolAnimatedEntityP12GolModelBaseP11N64SkeletonP17GolAnimationTablef,src/main/gol_animated_entity,2,the ROM has the one-slot loop folded away with the index (0) kept; this C keeps the loop
 beginFrame__18N64OffscreenDeviceG28N64OffscreenDevice_BeginArgs,src/main/n64_offscreen_device,1,"arg.flags is loaded before the surface and camera, the ROM loads it last"
 drawQuad__12N64BillboardP16N64RenderContextP14N64DisplayListP5Vec3fT3P3Mtx,src/main/n64_billboard,2,`verts` stays in $s7 where the ROM spills it (frame 0x98 vs 0xA0); a beq for a beql; one instruction shorter
 drawGlyph__7N64FontP7GolRectT1,src/main/n64_font,1,"du/dv registers t3/t4 swapped, three instructions scheduled differently"
