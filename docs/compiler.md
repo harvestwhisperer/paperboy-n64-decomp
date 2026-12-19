@@ -934,3 +934,6 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - A TU whose functions stand in reverse declaration order, the constructor and destructor last, was built `-O3`, whatever its
   size: check it before anything else, even when `-O2` with the source reversed matches (`n64_platform`, `gol_name_table`,
   `n64_tiled_surface_set`).
+- In 240 of the 265 TUs with both, the atlas has a class's constructor after its destructor: the reverse order of `-O3`'s
+  tail. The whole game was probably built `-O3`; where `-O2` matches a TU with reversed or `inline` definitions, that source order
+  is an artefact.
