@@ -38,15 +38,15 @@ u32 gDisplayListSize;
 Mtx gOrthoMtx;
 
 // The RSP task's stack, command fifo and yield buffer.
-static u64 gRspDramStack[0x400 / 8];
-static u64 gRspFifoBuffer[0x20000 / 8];
-static u64 gRspYieldBuffer[0xC00 / 8];
+static u64 sRspDramStack[0x400 / 8];
+static u64 sRspFifoBuffer[0x20000 / 8];
+static u64 sRspYieldBuffer[0xC00 / 8];
 // The pre-NMI thread and the queue its messages come on.
-static OSMesgQueue gPreNmiMsgQueue;
-static OSMesg gPreNmiMsgBuf[16];
-static OSThread gPreNmiThread;
-static u64 gPreNmiThreadStack[0x400 / 8];
-static OSScClient gPreNmiScClient;
+static OSMesgQueue sPreNmiMsgQueue;
+static OSMesg sPreNmiMsgBuf[16];
+static OSThread sPreNmiThread;
+static u64 sPreNmiThreadStack[0x400 / 8];
+static OSScClient sPreNmiScClient;
 
 // The model an entity draws in place of part `part`'s own.
 static inline GolModelBase* ModelEntity_override(GolModelEntity* entity, s32 part) {
@@ -579,13 +579,13 @@ void N64RenderContext::open(N64DrawState* drawState, N64FrameBuffer* surface, s3
     this->initFormats();
     this->material.func_8002EB08();
     if (gPreNmiThreadStarted == 0) {
-        osCreateMesgQueue(&gPreNmiMsgQueue, gPreNmiMsgBuf, ARRAY_COUNT(gPreNmiMsgBuf));
-        memset(&gPreNmiScClient, 0, sizeof(gPreNmiScClient));
-        osCreateMesgQueue(&gPreNmiMsgQueue, gPreNmiMsgBuf, ARRAY_COUNT(gPreNmiMsgBuf));
-        osScAddClient(&this->drawState->scheduler, &gPreNmiScClient, &gPreNmiMsgQueue);
+        osCreateMesgQueue(&sPreNmiMsgQueue, sPreNmiMsgBuf, ARRAY_COUNT(sPreNmiMsgBuf));
+        memset(&sPreNmiScClient, 0, sizeof(sPreNmiScClient));
+        osCreateMesgQueue(&sPreNmiMsgQueue, sPreNmiMsgBuf, ARRAY_COUNT(sPreNmiMsgBuf));
+        osScAddClient(&this->drawState->scheduler, &sPreNmiScClient, &sPreNmiMsgQueue);
         // The stack pointer given is the base of the stack, not its top.
-        osCreateThread(&gPreNmiThread, 0x3E, N64RenderContext_PreNmiThread, this, gPreNmiThreadStack, 0x29);
-        osStartThread(&gPreNmiThread);
+        osCreateThread(&sPreNmiThread, 0x3E, N64RenderContext_PreNmiThread, this, sPreNmiThreadStack, 0x29);
+        osStartThread(&sPreNmiThread);
         gPreNmiThreadStarted = 1;
     }
 }
@@ -838,15 +838,15 @@ void N64RenderContext::endScene() {
     this->task[this->frame].list.t.ucode_size = (u32)gspF3DEX2_NoN_fifoTextEnd - (u32)gspF3DEX2_NoN_fifoTextStart;
     this->task[this->frame].list.t.ucode_data = (u64*)gspF3DEX2_NoN_fifoDataStart;
     this->task[this->frame].list.t.ucode_data_size = (u32)gspF3DEX2_NoN_fifoDataEnd - (u32)gspF3DEX2_NoN_fifoDataStart;
-    this->task[this->frame].list.t.dram_stack = gRspDramStack;
+    this->task[this->frame].list.t.dram_stack = sRspDramStack;
     this->task[this->frame].list.t.dram_stack_size = SP_DRAM_STACK_SIZE8;
     Gfx* buf = (this->frame + this->dl)->buffer;
     this->task[this->frame].list.t.data_ptr = (u64*)buf;
     u32 n = (this->frame + this->dl)->count;
     this->task[this->frame].list.t.data_size = n * sizeof(Gfx);
-    this->task[this->frame].list.t.output_buff = gRspFifoBuffer;
-    this->task[this->frame].list.t.output_buff_size = gRspFifoBuffer + ARRAY_COUNT(gRspFifoBuffer);
-    this->task[this->frame].list.t.yield_data_ptr = gRspYieldBuffer;
+    this->task[this->frame].list.t.output_buff = sRspFifoBuffer;
+    this->task[this->frame].list.t.output_buff_size = sRspFifoBuffer + ARRAY_COUNT(sRspFifoBuffer);
+    this->task[this->frame].list.t.yield_data_ptr = sRspYieldBuffer;
     this->task[this->frame].list.t.yield_data_size = OS_YIELD_DATA_SIZE;
     this->task[this->frame].next = NULL;
     this->task[this->frame].flags = OS_SC_NEEDS_RSP | OS_SC_NEEDS_RDP | OS_SC_LAST_TASK | OS_SC_SWAPBUFFER;
@@ -1722,7 +1722,7 @@ void N64RenderContext::disableLighting() {
 void N64RenderContext_PreNmiThread(void*) {
     OSScMsg* msg;
     while (TRUE) {
-        osRecvMesg(&gPreNmiMsgQueue, (OSMesg*)&msg, OS_MESG_BLOCK);
+        osRecvMesg(&sPreNmiMsgQueue, (OSMesg*)&msg, OS_MESG_BLOCK);
         if (msg->type == OS_SC_PRE_NMI_MSG) {
 #if defined(VERSION_PAL)
             osViBlack(TRUE);

@@ -10460,3 +10460,11 @@ date,old,new,reason
 2026-12-19,reloadImages__16GolImageDatabase,restore__16GolImageDatabase,"same slot as restore__18N64TiledSurfaceSet, its override; GolTextureSet's name for it"
 2026-12-19,removeTiledSet__15GolRenderDeviceP18GolTiledSurfaceSet,removeTiledSet__15GolRenderDeviceP16GolImageDatabase,GolTiledSurfaceSet is GolImageDatabase
 2026-12-19,addTiledSet__15GolRenderDeviceP18GolTiledSurfaceSet,addTiledSet__15GolRenderDeviceP16GolImageDatabase,GolTiledSurfaceSet is GolImageDatabase
+2026-12-19,gRspDramStack,sRspDramStack,file-local static of n64_render_context
+2026-12-19,gRspFifoBuffer,sRspFifoBuffer,file-local static of n64_render_context
+2026-12-19,gRspYieldBuffer,sRspYieldBuffer,file-local static of n64_render_context
+2026-12-19,gPreNmiMsgQueue,sPreNmiMsgQueue,file-local static of n64_render_context
+2026-12-19,gPreNmiMsgBuf,sPreNmiMsgBuf,file-local static of n64_render_context
+2026-12-19,gPreNmiThread,sPreNmiThread,file-local static of n64_render_context
+2026-12-19,gPreNmiThreadStack,sPreNmiThreadStack,file-local static of n64_render_context
+2026-12-19,gPreNmiScClient,sPreNmiScClient,file-local static of n64_render_context

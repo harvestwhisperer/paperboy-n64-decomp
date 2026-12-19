@@ -4,7 +4,7 @@
 - Purpose: `N64RenderContext : GolRenderDevice` (paperboy-n64's name; 0xCD50 bytes), the device
   the N64 draw state (`N64DrawState::inner2`) renders through. It builds F3DEX2 display lists in
   two `N64DisplayList` buffers (`dl[frame]`), submits each frame as an `OSScTask` (`task[frame]`:
-  rspboot + F3DEX2.NoN fifo, fifo buffer `gRspFifoBuffer`, yield buffer `gRspYieldBuffer`) to the
+  rspboot + F3DEX2.NoN fifo, fifo buffer `sRspFifoBuffer`, yield buffer `sRspYieldBuffer`) to the
   scheduler's command queue and counts tasks in flight (`tasksPending`, `doneQueue`).
   - Frame: `vfunc23`/`beginSceneOnTarget__16N64RenderContextlP10GolSurfaceP13GolCameraBaseP9ColorRGBA` begin (wait for a free task, `setupFrame__16N64RenderContextlP10GolSurfaceP13GolCameraBaseP9ColorRGBA`: z-buffer clear
     through `zbuffer` (`N64ZBuffer`), colour image, optional fill, RSP/RDP init, camera,
@@ -84,7 +84,7 @@
 
 ## Open questions
 - `doneMsg` has a word-sized type (`sw`), unlike libultra's `OSScMsg`.
-- `open__16N64RenderContextP12N64DrawStateP14N64FrameBufferll` passes the base of the pre-NMI thread's stack (`gPreNmiThreadStack`) as its top: the
+- `open__16N64RenderContextP12N64DrawStateP14N64FrameBufferll` passes the base of the pre-NMI thread's stack (`sPreNmiThreadStack`) as its top: the
   stack grows down over the `OSThread` before it (a bug; harmless while the thread uses little).
 - The 0x234 word and `unk344` are unused padding as far as this TU goes.
 
@@ -107,5 +107,5 @@
 
 ## Reported to the coordinator (renames)
 - `func_80037824` -> `_._12Unk_80003018`, `D_80003018` -> `_vt.12Unk_80003018` (local copies, scope static).
-- The `.bss` objects are file-local now: `gRspDramStack`, `gRspFifoBuffer`, `gRspYieldBuffer`, `gPreNmiMsgQueue`,
-  `gPreNmiMsgBuf`, `gPreNmiThread`, `gPreNmiThreadStack`, `gPreNmiScClient` -> `s...`.
+- The `.bss` objects are file-local now: `sRspDramStack`, `sRspFifoBuffer`, `sRspYieldBuffer`, `sPreNmiMsgQueue`,
+  `sPreNmiMsgBuf`, `sPreNmiThread`, `sPreNmiThreadStack`, `sPreNmiScClient` -> `s...`.
