@@ -895,3 +895,20 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - The same register for an index in one loop and an unrelated value in a later one (`$t0`: the outer index, then
   the best slot; `$a3`: the shift, then the best difference) is one variable used for both
   (`computeGridPow2__12TiledSurface`).
+- `-O3` TUs need no static pair: a vtable (or literals after it) in the middle of `.rodata`, a reversed tail of small
+  methods, and bodies that exist as a method and inlined elsewhere are the signs. Write the source in natural order
+  (constructor first, the tail reversed), without `#pragma interface` or copied `static inline` bodies
+  (`track_obj_manager`: 5 drafts and the vtable at once).
+- Under `-O3`, whether a function stays in place or goes to the tail tells its RTL size before optimisation
+  (parameter instructions not counted) against 8 * (8 + arguments): `refs[i]--; if (refs[i] == 0)` has 3 more than
+  `if (--refs[i] == 0)`, an early `return` 1 more than a block, accessors 2 to 4 each, with the same final code
+  (`releaseTextures` in place, `releaseMaterials__15TrackObjManagerPCcP14N64MaterialSet` in the tail).
+- A local's address used in two calls is recomputed for each (`addiu $a0, $sp, N`, `addiu $a1, $sp, N`) when one of the calls
+  is in an inlined helper taking the address; written in place it is kept in a saved register
+  (`trackName`, `enterTrackDir__15TrackObjManager`; the game states' `vfunc3` above is the same shape).
+- A pointer in `$v1` and its vtable in `$v0` at a virtual call after a call whose result seems unused: the call is in both
+  arms of a test of that result and was merged (`func_800CA40C`).
+- `lw $s4` for `this` and the next saved register for a global read later, swapped: the function's first lines were an
+  inlined method (`drawWorld__15TrackObjManager`).
+- `const char* name = obj->name; if (name[0] != 0) { char path[N]; f(path, name, ...); }` sets the name argument before the
+  path; `obj->name` in both places sets it after (`releaseObb__17GameObjectManagerP14ObjectBehavior`).

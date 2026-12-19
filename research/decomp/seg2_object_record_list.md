@@ -17,10 +17,10 @@
 |---|---|---|---|---|
 | `add__16ObjectRecordListP10ObjectDesc` | add an object, give it `arg` (its 0x4) | 10 TUs (game_object_manager, scripted_object, player, UI) | matching | |
 | `coinRank__16ObjectRecordListP12ObjectRecord` | an object's rank among those with flag 0x800 (0xFF if absent) | none | matching | |
-| `remove__16ObjectRecordListP12ObjectRecord` | free one object | ui_manager, game_object_manager | NON_MATCHING tier 1: matches; `delete` calls `_._12ObjectRecord` (still `_._12ObjectRecord`) | |
-| `removeAll__16ObjectRecordList` | free all | game_session | NON_MATCHING tier 1: likewise | |
+| `remove__16ObjectRecordListP12ObjectRecord` | free one object | ui_manager, game_object_manager | matching (pass 13) | |
+| `removeAll__16ObjectRecordList` | free all | game_session | matching | |
 | `func_800F1F4C` | empty | game_session | matching | |
-| `_._16ObjectRecordList` | destructor (clears `gObjectRecordList`) | game_session | NON_MATCHING tier 1: matches; needs its atlas name | `_._16ObjectRecordList` |
+| `_._16ObjectRecordList` | destructor (clears `gObjectRecordList`) | game_session | matching | `_._16ObjectRecordList` |
 | `__16ObjectRecordList` | constructor (sets `gObjectRecordList`) | game_session | matching | `__16ObjectRecordList` |
 
 ## Reported to the coordinator

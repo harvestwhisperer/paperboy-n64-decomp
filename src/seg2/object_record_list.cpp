@@ -5,6 +5,9 @@
 #include "src/seg2/game_state.h"
 #include "src/seg2/object_record_list.h"
 
+ObjectRecordList* gObjectRecordList = NULL;
+s32 gObjectRecordHeap = -1; // set by game_context
+
 // Makes an object in the next slot (growing the list by 20) and gives it `arg`.
 ObjectRecord* ObjectRecordList::add(ObjectDesc* desc) {
     if (count >= capacity) {
@@ -50,9 +53,8 @@ u8 ObjectRecordList::coinRank(ObjectRecord* obj) {
     return 0xFF;
 }
 
-#ifdef NON_MATCHING
 // Frees an object and its slot; the count drops over free slots at the end.
-void ObjectRecordList::remove(ObjectRecord* obj) {  // differs: matches; needs _._12ObjectRecord
+void ObjectRecordList::remove(ObjectRecord* obj) {
     items[obj->index] = NULL;
     obj->freeArrays();
     delete obj;
@@ -62,9 +64,6 @@ void ObjectRecordList::remove(ObjectRecord* obj) {  // differs: matches; needs _
         count = n;
     }
 }
-#else
-INCLUDE_ASM("src/seg2/object_record_list", remove__16ObjectRecordListP12ObjectRecord);
-#endif
 
 void ObjectRecordList::removeAll() {
     for (u32 i = 0; i < count; i++) {

@@ -13,8 +13,7 @@
   "GAMEDATA\\TRACKS\\" + track name + ".WDF", "GAMEDATA" (current directory), "BG" (in the
   frame function `drawWorld__15TrackObjManager`).
 - Data owned: `.rodata` "NULL" (unreferenced, stays a stub), the literals (scope `literal`),
-  the vtable `_vt.15TrackObjManager` (INCLUDE_RODATA: `#pragma interface` keeps the compiler from emitting
-  it; it sits between the literals of the functions before and after), two literals after it.
+  the vtable `_vt.15TrackObjManager` (compiled; the two literals after it belong to the `-O3` tail).
   `.data` `D_801272B0`..`gTrackObjManager` (stays asm while stubs remain).
 - Types: `TrackObjManager` (`include/types/track_obj_manager.h`); `LongNameTable` and `BspTree`
   minimal definitions for their owners (S2, S1).
@@ -23,16 +22,16 @@
 ## Functions (ROM order)
 | Function | What | Status |
 |---|---|---|
-| `loadHouseSets__15TrackObjManager` | loads the house sets, makes their material tables | NON_MATCHING tier 1 (two instructions swapped) |
-| `enterTrackDir__15TrackObjManager` | sets the track directory | NON_MATCHING tier 1 (register) |
-| `releaseHouseSets__15TrackObjManager` | releases the house sets | matching code, kept asm with the two above (their literals' order) |
+| `loadHouseSets__15TrackObjManager` | loads the house sets, makes their material tables | matching (pass 13) |
+| `enterTrackDir__15TrackObjManager` | sets the track directory | matching (pass 13) |
+| `releaseHouseSets__15TrackObjManager` | releases the house sets | matching (pass 13) |
 | `acquireTextures__15TrackObjManagerPCc`/`releaseTextures__15TrackObjManagerPCcP13N64TextureSet` | TDB acquire/release | matching |
 | `acquireMaterials__15TrackObjManagerPCc`/`releaseMaterials__15TrackObjManagerPCcP14N64MaterialSet` | MDB acquire/release | matching |
 | `acquireSkeleton__15TrackObjManagerPCcPPv`/`releaseSkeleton__15TrackObjManagerPCcP15GolSkeletonBasePPv` | SDB (+ BBB data) acquire/release | matching |
 | `acquireAnims__15TrackObjManagerPCcl`/`releaseAnims__15TrackObjManagerPCcP17GolAnimationTable` | ADB acquire (0.8 scale unless full size)/release | matching |
 | `acquireBdb__15TrackObjManagerPCc`/`releaseBdb__15TrackObjManagerPCcP7BspTree` | BDB acquire/release | matching |
 | `acquireModel__15TrackObjManagerPCcl`/`releaseModel__15TrackObjManagerPCclP8N64Model` | GDB acquire (shared or own)/release | matching |
-| `drawWorld__15TrackObjManager` | the frame: begin scene, the game state's world when it loads level data and no UI screen covers it (backdrop, else "BG" through the rig's fixed camera without z-buffer; the cheat's `vfunc50` pass; the collision world object if `D_801272C4`; the round's objects if `D_801272C0`), the state's and the UI's drawing, end scene, swap | NON_MATCHING tier 1 (`this`/object manager swap s4/s5) |
+| `drawWorld__15TrackObjManager` | the frame: begin scene, the game state's world when it loads level data and no UI screen covers it (backdrop, else "BG" through the rig's fixed camera without z-buffer; the cheat's `vfunc50` pass; the collision world object if `D_801272C4`; the round's objects if `D_801272C0`), the state's and the UI's drawing, end scene, swap | matching (pass 13) |
 | `acquireBoundingVolume__15TrackObjManagerPCc`/`releaseBoundingVolume__15TrackObjManagerPCcP17GolBoundingVolume` | BVB acquire/release | matching |
 | `makeBillboard__15TrackObjManagerPCc` | makes the billboard (`GolBillboard`) of a Master.EDB record (`Unk_800CA08C`: its size at 0x24/0x28; the record is marked used at 4 before the NULL test, a game bug) | matching (pass 8) |
 | `deleteTrail__15TrackObjManagerPv`..`makeParticles__15TrackObjManager` | delete/make the `unk3C` objects (trail's trail `Trail`, `ParticleSystem`) | matching (pass 4) |
@@ -40,7 +39,7 @@
 | `findResource__15TrackObjManagerPCc` | index of a file name | matching |
 | `deleteTrackObj__15TrackObjManagerP8TrackObjP10ObjectDescUcUc`, `makeTrackObj__15TrackObjManagerP10ObjectDescUcUcll` | delete / make and load a track object | matching |
 | `setClearColor__15TrackObjManagerG9ColorRGBA` | sets the clear colour | matching |
-| `_._15TrackObjManager` | destructor | NON_MATCHING (matches; base destructor still `_._13LongNameTable`) |
+| `_._15TrackObjManager` | destructor | matching |
 | `__15TrackObjManager` | constructor | matching (asm label) |
 | `getHouseTable__15TrackObjManagerl`..`getInstance__15TrackObjManager` | accessors | matching |
 
@@ -67,3 +66,15 @@
   before the stub gives the zero word.
 - `D_801272B0`..`D_801272C4` (`.data`) declared in `track_obj_manager.h`: debug switches
   `drawWorld` reads (`C0`: draw the round's objects, `C4`: draw the collision world object).
+
+## Pass 13: built `-O3`, all 47 functions match
+- The vtable in the middle of `.rodata` and the reversed tail of small methods are `-O3`
+  (`-finline-functions`): with the source in natural order (constructor first, each `acquire` before its
+  `release`) every function comes out at the ROM's place, the vtable and literals too.
+- `index` is not a method of its own: it is `findResource`, inlined into the functions after it.
+- `refs[i]--; if (refs[i] == 0)`, the early return of `releaseTextures` and `releaseModel`'s two arms are read
+  from the order: they push `releaseTextures`, `releaseAnims` and `releaseModel` over the inline limit (88, 88 and 96
+  RTL instructions) so that they stay in place, while `releaseMaterials` and `releaseBdb` (87) go to the tail.
+- `func_800CA40C` (begins the scene) is inlined into `drawWorld`; its `switch` on the state has the same call in
+  both arms, which only the registers show.
+- Only the header string "NULL" and `.data` (three separate 16-aligned pieces) stay asm.
