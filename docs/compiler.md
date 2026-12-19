@@ -1440,3 +1440,6 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   function (`isEmptyName(name)`), or reads through a pointer local (`load__8TrackObjP10ObjectDesclll`).
 - `model->getScale()` from the class's header against `model->scale`: the same load, other float registers in a `scale * scale` product
   (`getExtents__8TrackObjP5Vec3f`). Look in the class's header for an inline getter before inventing one.
+- `birthing_insn_p` (first scheduling): an instruction that sets a register with one set and kills none is placed as late as possible. Sets that
+  combine removes don't count. To move such an instruction up: a second surviving set, or a loop note (`DEBUG_ASSERT`) that ends the stretch the
+  scheduler sees (`updateMarkerKeys`, open).

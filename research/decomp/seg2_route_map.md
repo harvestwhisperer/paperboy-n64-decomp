@@ -93,6 +93,10 @@ Free functions take the map (`RouteMap*`); their placeholder-free names are pass
   -1 last) is the scheduler's when the pseudo of `&pos` has two sets: an insn that sets a pseudo's only value gets top priority and
   would stand last (`birthing_insn_p`). `p = &gPlayer->pos; pos = *p; p = &pos;` gives the ROM's order with one register too many
   (pass 16: 50 wordings; a by-value `Vec3f` gives the order without `$s3`).
+  Pass 17, 120 more: a `DEBUG_ASSERT` at the head of `findNearestShown`, or before its call with `p = &pos` set first, splits the block and leaves
+  3 instructions (the -1 in `$v1` and stored last, as in the ROM, but `&pos` before the copy and the `li` after it). The out-of-line
+  `findNearestShown` was not checked with it, so it is not in the source. Setting the pseudo of `&pos` in the first loop too (the loops written in
+  place) does nothing: combine removes that set before the scheduler counts them. An `if (gPlayer != NULL)` around the copy gives the same 3.
 - Layout requests: `RouteMap` 0x648 is a `Vec2f` (the houses' offset; `ui_level_intro` reads it too), `pad0` and `pad64` are
   `s32`; `GameSubContext` 0x188 is an `f32`, 0x18C, 0x198 and 0x1A4 are `Vec3f`.
 - The literal rows `D_800B699C`, `D_800B69AC`, `D_800B69B8` should take `D_<vram>` names.

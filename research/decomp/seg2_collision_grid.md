@@ -76,6 +76,9 @@
   function matches: `if (push.x * posA.x + push.y * posA.y + push.z * posA.z > (diff.x - va.x) * posA.x + (diff.y - v->y) * posA.y +
   (diff.z - va.z) * posA.z)` around the last `a->moveTo(&posA, 1)`. That one came out of a random search and means nothing, so it is not
   in the source: the code cannot tell which comparison it was.
+- Pass 17 tried some 550 plain comparisons (a dot product of `va` with any of the function's vectors against 0, another dot product or a squared
+  length), by component and through `vec3_dot`, around the copies, `b`'s block, `b->moveTo` and the last `a->moveTo`: none matches. Around the last
+  `a->moveTo` they give `$f18`/`$s2` or swap `b` and `&va` (`$s1`/`$s2`), never both right.
 
 ## Open questions
 - `GameObject::flags` (0x94) is a bitfield: its accessors read `GameObjectFlags` bits. A branch on such an accessor with two equal
