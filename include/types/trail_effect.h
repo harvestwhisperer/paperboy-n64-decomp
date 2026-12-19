@@ -1,9 +1,6 @@
 #ifndef TRAIL_EFFECT_H
 #define TRAIL_EFFECT_H
 
-// The vtable stays asm (INCLUDE_RODATA in trail_effect) until its rename.
-#pragma interface
-
 #include "common.h"
 #include "types/trail.h"
 #include "types/effect.h"

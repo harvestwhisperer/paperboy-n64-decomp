@@ -1210,3 +1210,29 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - `o->copyPosition(&p)` (an accessor) against `p = o->pos`: the assignment leaves `&p` in a pseudo of its own that later uses share and
   loop.c hoists (`render__6Player`).
 - A `u8` local kept in memory (`sb` to the stack, `lbu` after a call) has its address taken by an inlined helper (`advance__6Playerl`).
+- A field read again at each use (`a = this->x; b = this->x; c = this->x; if (this->x == 0)`) leaves one load and a register copy
+  for each (`addu $v1, $v0; addu $a0, $v0; addu $a1, $v0`); a local for the value leaves none (`draw__14ParticleSystemP15GolRenderDevice`).
+- `addu $a0, $zero, $zero` in the delay slot of the first of two flag tests, then `bnez $a0`, with the flags word in `$v1`: an inline
+  `return !isReady() || !isRunning();` over one-bit accessors. The same ladder written with a local has the two registers
+  swapped, and `!(flags & 1) || !(flags & 2)` in one expression folds into `andi 3` (`update__14ParticleSysteml`).
+- `lw $v0, head; beqz $v0; addu $v1, $v0`: the getter is called twice (`if (getFree() != NULL) { p = getFree(); ...`)
+  (`takeParticle__14ParticleSystem`).
+- `while (1) { s32 left = n--; if (left == 0) break; ... }` gives `addu $v0, $s4; beqz $v0; addiu $s4, -1`; `while (n-- != 0)` compares
+  with -1 after the decrement (`emit__14ParticleEffectlP5Vec3fl`).
+- `s32 ch = *str` in a `while (*str != '\0')` loop keeps the test's `$v0` and copies it (`addu $s0, $v0`); a `char` or `u8` local is the
+  tested register itself (`emitText__14ParticleEffectPCcl`).
+- A constant passed twice (`li $a3, 20; addu $v0, $a3; sw $v0, 0x10($sp)`), set ahead of the loads of the other arguments: object and
+  arguments all come from inline getters (`systemOf(handle)->init(platform(), device(), 20, 20)`, `loadParticle__14EffectDatabaseP20ParticleEffectRecord`).
+- `*handle->unk3C = x` through an `s32*` against a struct field (`((Trail*)handle->unk3C)->platform = x`): only past the field store is the
+  next call's global loaded first (`loadTrail__14EffectDatabaseP17TrailEffectRecord`).
+- `if (a < n) return f(n - 1)->x; else return f(0)->x;` is cross-jumped into one call and loads `a` before `n`; an index local set
+  in the arms loads `n` first (`claimAny__18EffectResourceListP6Effect`).
+- `lw $v1, 0($v0); ...; lw $v1, 0($a0)`, the first load dead: a `|=` of 0 in an inline command writer (`writeTriangleCmd(i, 0, ...)`).
+- Two products over the same fields, the fields loaded again for the second: the second in the ROM can be the first in the source. With
+  `indexCount = s * t * w * 2;` before `n = (s * t + 1) * w;` the store makes cse reload, and the scheduler moves the block
+  behind the other. The other order gives the same instructions with one register off (`$v1` for `$a0`), which no wording of
+  the expressions changes: try the order of the statements first (`build__5TrailP11TrailParams`).
+- Two variables in each other's register, one reference apart (`-dg` order, `-dl` counts): the calls in both arms of the `if` are a statement
+  macro (`do { f(a, b); } while (0)`), which counts the references in it twice (`writeBatch__5Trail`).
+- A namespace-scope `static const` struct comes out after the functions and the vtable; with an `extern` declaration of it in a
+  header it comes out where it is defined, ahead of them (`trail_effect`'s colours).

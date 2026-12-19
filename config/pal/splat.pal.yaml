@@ -1088,6 +1088,7 @@ segments:
       - [0x84EC4, rodatabin, pad/seg2_800BC9E4]
       - [0x84ED0, .rodata, src/seg2/effect_type1]
       - [0x84F40, .rodata, src/seg2/trail_effect]
+      - [0x84FDC, rodatabin, pad/seg2_800BCAFC]
       - [0x84FE0, .rodata, src/seg2/gol_bsp_model_entity]
       - [0x850B0, .rodata, src/seg2/bsp_tree]
       - [0x85190, .rodata, src/seg2/gol_bounding_volume]

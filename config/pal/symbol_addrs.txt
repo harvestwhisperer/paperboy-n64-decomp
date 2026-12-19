@@ -5998,7 +5998,7 @@ __umoddi3 = 0x80063ED0; // type:func
 __builtin_vec_new = 0x800643D0; // type:func
 __builtin_vec_delete = 0x800643F0; // type:func
 
-// ---- .rodata (3160) ----
+// ---- .rodata (3161) ----
 D_80000460 = 0x80000460; // size:0x10
 D_80000470 = 0x80000470;
 D_80000478 = 0x80000478;
@@ -8478,9 +8478,10 @@ D_800BCAE0 = 0x800BCBE0;
 D_800BCAE4 = 0x800BCBE4;
 D_800BCAE8 = 0x800BCBE8;
 D_800BCAEC = 0x800BCBEC;
-gTrailColor0 = 0x800BCBF0;
-gTrailColor1 = 0x800BCBF4;
-gTrailColor2 = 0x800BCBF8;
+gTrailColor0 = 0x800BCBF0; // size:0x4
+gTrailColor1 = 0x800BCBF4; // size:0x4
+gTrailColor2 = 0x800BCBF8; // size:0x4
+D_800BCAFC = 0x800BCBFC;
 _vt.17GolBspModelEntity = 0x800BCC00;
 D_800BCBD0 = 0x800BCCD0;
 D_800BCBD4 = 0x800BCCD4;
