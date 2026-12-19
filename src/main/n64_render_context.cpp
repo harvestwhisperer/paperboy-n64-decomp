@@ -672,7 +672,7 @@ void N64RenderContext::enableZBuffer() {
 // Draws one screen-space triangle with the material's texture (this->material when NULL): forces
 // the ortho matrix, loads three vertices and overwrites their screen position, depth, texture
 // coordinates and colour.
-void N64RenderContext::drawScreenTriangle(ScreenVertex* v0, ScreenVertex* v1, ScreenVertex* v2, GolMaterial* material) {  // differs: register allocation only (the display list pointer, the scale factors, ST temporaries)
+void N64RenderContext::drawScreenTriangle(ScreenVertex* v0, ScreenVertex* v1, ScreenVertex* v2, GolMaterial* material, s32) {  // differs: register allocation only (the display list pointer, the scale factors, ST temporaries)
     Gfx* start;
     Gfx* gfx;
     this->setFullScissor();
