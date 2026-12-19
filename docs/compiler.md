@@ -588,7 +588,7 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   (`isGoalMet__10LevelTable`).
 - A loop whose head reads `a = active` into one register and then copies it to the loop's own
   (`addu $a1, $a0`) is `while (1) { T* head = active; if (head == NULL || ...) break; e = head; ...}`
-  (`fireDueEvents__10RoundClockUl`, tier 1 still).
+  (`-O2` wording; see the end for the one that matches).
 - A struct copy the ROM does with integer `lw`/`sw` of a local `Vec3f` is `dst = local;`; the
   component form uses `lwc1`/`swc1` (`addLine__5TrailP5Vec3f`).
 - An unused argument register at a call site with no visible setter: the callee's other caller
@@ -1210,3 +1210,25 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - `o->copyPosition(&p)` (an accessor) against `p = o->pos`: the assignment leaves `&p` in a pseudo of its own that later uses share and
   loop.c hoists (`render__6Player`).
 - A `u8` local kept in memory (`sb` to the stack, `lbu` after a call) has its address taken by an inlined helper (`advance__6Playerl`).
+- A parameter that arrives in `$a2` though the function uses no other: it has the two before it as well, unused, like its sibling readers
+  (`Ldb_SkipRecords(db, section, parser)`); they also raise its `-O3` limit by 16 instructions.
+- Six `switch` cases with the same body, in place although the code is 25 instructions: each case reads its object through an inline
+  getter (and a typed local of its own); nothing of it is left after cross-jumping (`Ldb_ReadPropsHidden`).
+- `addu $s3, $s0` in the delay slot of a test, the copy used only in the `else` arm: `T* block = rec->props; T* props = block;`, the first arm
+  written with one and the `else` with the other. It also keeps the `else` arms of a `switch`'s cases from being merged (`Ldb_ReadProps`).
+- `f(1)` ... `f(2)` written in each arm of an `if` chain is merged into one `jal` with the argument's setup in every arm; a
+  variable set by the chain needs no `addu $a0` in the arms (`Ldb_ReadProps`, `makeProps`).
+- Offset + `this` computed again for each field of `entries[i]` (`addu $v0; addu $v1, $v0; addu $a0, $v0` before three stores): inline
+  methods of the element, setters too (`resetCheats__10CheatCodes`, `isEntered__10CheatCodesPCc`).
+- A 1 loaded into a far scratch register right before its store in a loop (`addiu $a2, $zero, 1; sb $a2`): the constant was hoisted,
+  got no register and was rebuilt at its use; hoisted because it is an inline setter's argument (`showCodes__10CheatCodes`).
+- A float in `$f2` with its constant in `$f0` (`lwc1 $f2, y; lwc1 $f0, K; sub.s $f2, $f2, $f0`): the variable is shared by two arms, so it is
+  allocated after the constant; set in steps (`offset = y; offset -= 2.0f;`) (`draw__8RoundHud`).
+- Two saved registers at equal priority (12/110 against 10/92): the order of the last assignments in a `switch`'s cases decides, the
+  later use of one makes its life an instruction longer (`drawScore__8RoundHudP12TextRendererP15ObjectNameTable`, `target` last).
+- `while (head != NULL && head->time <= clock) { T* e = head; ... }` gives the `lw $a0; ...; addu $a1, $a0` of a list's head; `while ((e =
+  head) != NULL)` loads it into the variable's register (`fireDueEvents__10RoundClockUl`, `freeAll__11ScriptCache`).
+- `u16* map = gTable; if (map == NULL) return; for (i = 0; ...) map[i]` puts the loop's hoisted constant before the moving pointer;
+  a pointer stepped in the source comes before it (`PlayerInput_IsHeld`).
+- Data definitions between functions: a pointer array's strings land between the literals of the functions around it, so the place of a
+  table among the functions shows in `.rodata` (`gCrashQuips`).
