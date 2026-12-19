@@ -2,7 +2,7 @@
 
 ## Summary
 - Purpose: `GolImageDatabase`, a `GolNameTable` of tiled images kept in the render device's fourth
-  resource list (`GolRenderDevice::unk40`: `addTiledSet__15GolRenderDeviceP18GolTiledSurfaceSet` adds, `removeTiledSet__15GolRenderDeviceP18GolTiledSurfaceSet` removes).
+  resource list (`GolRenderDevice::unk40`: `addTiledSet__15GolRenderDeviceP16GolImageDatabase` adds, `removeTiledSet__15GolRenderDeviceP16GolImageDatabase` removes).
   `vfunc8` reads a database from a text or binary (`.idb`) file: token 0x27 and an array count,
   then per image a name and a brace block of flags (0x28 → 4, 0x29 → 8, 0x2A → 0x10, 0x2B → colour
   key 0x20 + three ints, 0x2C → a colour (`unk46`) from three ints); the image gets the name,
@@ -16,8 +16,7 @@
   `_vt.18GolTrackTextParser` (`D_800BCDC8`, the text parser, as in `gol_bounding_volume`), `_vt.16GolImageDatabase`
   (atlas `_vt.16GolImageDatabase`), then junk (`pad/seg2_800BCEC8`).
 - Types: `GolImageDatabase` in `include/types/gol_image_database.h` (derived from `GolNameTable`, with the
-  device, the list link and the count). Its fields and slots 3–9 are what `GolTiledSurfaceSet`
-  (`types/render/gol_render_device.h`) models with `unkC`/`next` and pure `vfunc4`…`vfunc8`.
+  device, the list link and the count). Base of `N64TiledSurfaceSet`, node of `GolRenderDevice`'s `tiledSets` list.
 - Versions: identical.
 - Emission: the accessors after the constructor are `inline` (deferred after the vtable, defined
   in reverse ROM order); the compiler's `_._18GolTrackTextParser` comes first among them.
@@ -26,7 +25,7 @@
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
 | `load__16GolImageDatabaseP15GolRenderDevicePCcl` | `vfunc8`: read the database from a file | vtable, `N64TiledSurfaceSet` | matching | |
-| `reloadImages__16GolImageDatabase`, `unloadImages__16GolImageDatabase` | `vfunc6`, `vfunc5`: empty | vtable | matching | |
+| `restore__16GolImageDatabase`, `release__16GolImageDatabase` | `vfunc6`, `vfunc5`: empty | vtable | matching | |
 | `func_8012100C` | `vfunc3`: count 0, leave the device's list, empty the table | vtable, destructor, `N64TiledSurfaceSet::vfunc3` | matching | |
 | `createEmpty__16GolImageDatabaseP15GolRenderDeviceUl` | `vfunc7`: `count` empty images on a device | vtable | matching | |
 | `func_8012110C` | loads every image not loaded yet | `vfunc8`, `N64TiledSurfaceSet::vfunc6` | matching | |
@@ -42,7 +41,3 @@
 - Until the destructor is renamed, the TU defines `_._16GolImageDatabase` as an assembler alias of
   `_._16GolImageDatabase`, because `n64_tiled_surface_set`'s asm destructor calls it: delete the alias with the
   rename.
-- `N64TiledSurfaceSet` (`include/types/n64_tiled_surface_set.h`, `n64_tiled_surface_set`) should derive from
-  `GolImageDatabase` (not `GolTiledSurfaceSet`): its `count`, slots 3/7/8 and `func_8012100C`/
-  `func_8012110C` are this class's; `gol_image_database.h`'s two `extern "C"` declarations exist only for
-  it. This is the fourth resource list's class for M2's split of `GolTiledSurfaceSet`.

@@ -16,8 +16,6 @@ update__11SoundSourceP13SoundListener,src/main/sound_source,1,maxVol/sumVol/sumP
 start__13MusSoundVoicel,src/main/mus_sound_voice,1,the stack argument is stored before the effect number is loaded into $a0
 SfxRegistry_ReadSpb,src/main/spb_reader,1,one switch case constant in $a3 instead of $v0
 SfxBank_ReadSrb,src/main/srb_reader,1,the count is copied to $s1 two instructions later
-_._18N64TiledSurfaceSet,src/main/n64_tiled_surface_set,2,"calls the implicit GolTiledSurfaceSet destructor, not the seg2 base's _._16GolImageDatabase (base class not modelled)"
-__18N64TiledSurfaceSet,src/main/n64_tiled_surface_set,2,"calls GolNameTable's constructor, not the seg2 base's __16GolImageDatabase (base class not modelled)"
 poseSkeleton__17GolAnimatedEntityl,src/main/gol_animated_entity,1,stack slots and registers of the locals in the blend set-up
 playAnim__17GolAnimatedEntityllflll,src/main/gol_animated_entity,1,the ROM loads stack arguments a4/a5 where used; this C loads a4 at entry
 updateBounds__17GolAnimatedEntityl,src/main/gol_animated_entity,1,one multiply's register order

@@ -1715,8 +1715,8 @@ findTexture__15GolRenderDevicePCc,func,,800265CC,800265DC,,src/main/gol_render_d
 removeTextureSet__15GolRenderDeviceP13GolTextureSet,func,,80026630,80026640,,src/main/gol_render_device,,tentative,
 addTextureSet__15GolRenderDeviceP13GolTextureSet,func,,8002668C,8002669C,,src/main/gol_render_device,,tentative,
 findTiledSurface__15GolRenderDevicePCc,func,,8002669C,800266AC,,src/main/gol_render_device,,tentative,
-removeTiledSet__15GolRenderDeviceP18GolTiledSurfaceSet,func,,80026700,80026710,,src/main/gol_render_device,,tentative,
-addTiledSet__15GolRenderDeviceP18GolTiledSurfaceSet,func,,8002675C,8002676C,,src/main/gol_render_device,,tentative,
+removeTiledSet__15GolRenderDeviceP16GolImageDatabase,func,,80026700,80026710,,src/main/gol_render_device,,tentative,
+addTiledSet__15GolRenderDeviceP16GolImageDatabase,func,,8002675C,8002676C,,src/main/gol_render_device,,tentative,
 findFont__15GolRenderDevicePCc,func,,8002676C,8002677C,,src/main/gol_render_device,,tentative,
 removeFontSet__15GolRenderDeviceP12GolFontTable,func,,800267D0,800267E0,,src/main/gol_render_device,,tentative,
 addFontSet__15GolRenderDeviceP12GolFontTable,func,,8002682C,8002683C,,src/main/gol_render_device,,tentative,
@@ -3468,6 +3468,7 @@ gFontSetHeapId,data,,80072BD0,80072C80,,src/main/n64_font_set,global,tentative,h
 D_80072BD4,data,,80072BD4,80072C84,,pad/main_80072BD4,,auto,linker padding after tu_2CD50's .data
 gTiledSurfaceHeapId,data,,80072BE0,80072C90,,src/main/n64_tiled_surface,,tentative,
 gTiledSurfaceSetHeapId,data,,80072BF0,80072CA0,,src/main/n64_tiled_surface_set,,tentative,
+D_80072BF4,data,,80072BF4,80072CA4,,pad/main_80072BF4,,auto,linker padding after n64_tiled_surface_set's .data
 gMaterialSetHeapId,data,,80072C00,80072CB0,,src/main/n64_material_set,,tentative,
 D_80072C04,data,,80072C04,80072CB4,,pad/main_80072C04,,auto,linker padding after tu_2F430's .data
 gN64PaletteHeapId,data,,80072C10,80072CC0,,src/main/n64_palette,,tentative,
@@ -8068,8 +8069,8 @@ getOwnMaterials__17GolBoundingVolume,func,,80120BBC,80120DBC,,src/seg2/gol_bound
 setMaterials__17GolBoundingVolumeP21GolModelMaterialTable,func,,80120BC4,80120DC4,,src/seg2/gol_bounding_volume,,tentative,
 isLoaded__17GolBoundingVolume,func,,80120BDC,80120DDC,,src/seg2/gol_bounding_volume,,tentative,
 load__16GolImageDatabaseP15GolRenderDevicePCcl,func,,80120BF0,80120DF0,,src/seg2/gol_image_database,,tentative,
-reloadImages__16GolImageDatabase,func,,80120FFC,801211FC,,src/seg2/gol_image_database,,tentative,
-unloadImages__16GolImageDatabase,func,,80121004,80121204,,src/seg2/gol_image_database,,tentative,
+restore__16GolImageDatabase,func,,80120FFC,801211FC,,src/seg2/gol_image_database,,tentative,
+release__16GolImageDatabase,func,,80121004,80121204,,src/seg2/gol_image_database,,tentative,
 func_8012100C,func,,8012100C,8012120C,,src/seg2/gol_image_database,,auto,
 createEmpty__16GolImageDatabaseP15GolRenderDeviceUl,func,,80121058,80121258,,src/seg2/gol_image_database,,tentative,
 func_8012110C,func,,8012110C,8012130C,,src/seg2/gol_image_database,,auto,
