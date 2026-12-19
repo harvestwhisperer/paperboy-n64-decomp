@@ -52,7 +52,6 @@ followTarget__12CameraDriverl,src/seg2/camera_driver,2,series-loop register allo
 setViewAngle__12CameraDriverf,src/seg2/camera_driver,1,float register allocation
 setup__9CameraRig,src/seg2/camera_rig,1,"float registers of the camera window; the viewport top store is scheduled before the first device call"
 updateCamera__10FreeCamerall,src/seg2/free_camera,2,"float register allocation through the steering updates and the integration (same length)"
-update__11ChaseMotionl,src/seg2/chase_motion,3,unverified draft (0xAB8 vs 0xAF4)
 __13DrivingMotion,src/seg2/driving_motion,1,the player is loaded before the float literals
 blendCharacterAnims__12GameSettings,src/seg2/game_settings,1,"the anim index is masked into $a2 before the entity loads, not after"
 create__11GameSessionPCcl,src/seg2/game_session,3,"logic complete; register allocation and scheduling differ throughout, one instruction short"

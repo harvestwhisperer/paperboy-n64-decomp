@@ -92,6 +92,7 @@ O3_SRCS := \
     src/seg2/attached_motion.cpp \
     src/seg2/byte_set.cpp \
     src/seg2/chase_camera.cpp \
+    src/seg2/chase_motion.cpp \
     src/seg2/cheat_codes.cpp \
     src/seg2/collision_grid.cpp \
     src/seg2/compiled_script.cpp \

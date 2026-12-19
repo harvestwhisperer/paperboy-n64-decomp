@@ -19,4 +19,4 @@
 | `update__13FallingMotionl` | vfunc4: flies | vtable | matching | |
 | `_._13FallingMotion` | destructor | | matching | `_._13FallingMotion` |
 | `__13FallingMotion` | constructor (kind 0x39) | motion_state_factory | matching | `__13FallingMotion` |
-| `begin__13FallingMotion` | vfunc3: gravity, effect, clears the probe | vtable | matching (inline tail) | |
+| `begin__13FallingMotion` | vfunc3: gravity, effect, clears the probe | vtable | matching | |

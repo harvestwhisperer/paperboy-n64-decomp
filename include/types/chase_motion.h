@@ -1,8 +1,6 @@
 #ifndef CHASE_MOTION_H
 #define CHASE_MOTION_H
 
-#pragma interface
-
 #include "common.h"
 #include "types/motion_state.h"
 #include "types/world_collision.h"
