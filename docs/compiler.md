@@ -1332,3 +1332,7 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - A result built in `$a0` and copied to `$v0` in the delay slot of the jump to the epilogue (`sw $a0; j; addu $v0, $a0`) where the other arms build
   it in `$v0`: that arm leaves through a variable and a common `return value;` (local-alloc only prefers `$v0` for a direct copy), with a
   loop note between the store and the assignment (`readInt__13GolFileParser`).
+- A local array's address kept in a saved register though it is a plain `$sp` offset (`addiu $s6, $sp, 0x768` ahead of the loop, after the one
+  of an inlined helper's result): `strcpy(buf, readString(&file))` with the helper returning the parser's string. An inlined call among the
+  arguments makes the others pseudos of their own, which cse shares and loop.c hoists; a helper that takes `buf` and copies inside
+  substitutes the address (`Headline_LoadPage`).
