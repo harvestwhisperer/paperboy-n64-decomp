@@ -23,7 +23,8 @@
   return the class they create, 15-27 take it); `BspTree` (seg2 `bsp_tree`'s class, size
   0x2C, vptr 0x28, constructor `__7BspTree`) in `include/types/bsp_tree.h`, the minimum
   this TU needs.
-- Emission: the whole TU is C++. `getDrawState` is the key function: it emits the vtable, the implicit
+- Emission: built `-O3` (`O3_SRCS`; every function is deferred, in reverse source order; `-O2` with the source
+  reversed gives the same), the whole TU is C++. `getDrawState` is the key function: it emits the vtable, the implicit
   destructor `_._11N64Platform` and `GolPlatform`'s inline destructor `func_8003947C` with its local
   vtable copy `D_80003360`.
 

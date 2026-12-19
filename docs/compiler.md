@@ -924,3 +924,13 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - The `-O3` limit counts the RTL before optimisation, so it dates the getters: a function the ROM has in place that counts
   a few too few reads fields through inline getters (each adds one or two) (`buildBoneMatrices__11N64SkeletonP5Mat4fP3Mtx`,
   `setZBufferEnabled__16N64RenderContextl`). The same code either way; the place in the TU tells.
+- `p[i].field` at each use gives offset + base (`addu $v0, $s2, $v0`); a local `T* e = &p[i]` gives base + offset and so
+  do `&p[i]` as an argument and `&p[i].field0` (`loadResources__8N64Scene`).
+- Arguments loaded into registers before the call's own setup (`lwc1 $f0; lwc1 $f2; ...; mfc1 $a3, $f0; swc1 $f2, 0x10($sp)`) come
+  from an inline wrapper around the call, whose parameters are evaluated first (`Billboard_setAnimEntry`,
+  `loadResources__8N64Scene`).
+- A loop counter in a lower saved register than the loop's induction variables is one variable shared by all the
+  function's loops (`loadResources__8N64Scene`, nine loops).
+- A TU whose functions stand in reverse declaration order, the constructor and destructor last, was built `-O3`, whatever its
+  size: check it before anything else, even when `-O2` with the source reversed matches (`n64_platform`, `gol_name_table`,
+  `n64_tiled_surface_set`).

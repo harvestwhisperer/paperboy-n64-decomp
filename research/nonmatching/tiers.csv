@@ -68,8 +68,6 @@ buildSkinnedDisplayList__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxT3UlP
 buildSkinnedDisplayListProj__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxN23UlP12GolModelBase,src/main/n64_model,2,"registers and the case bodies' schedule (3 instructions shorter)"
 buildSkinnedDisplayListScrolled__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxT3UlP12GolModelBaseff,src/main/n64_model,3,"registers and frame: the ROM keeps dt on the stack as a shifted word"
 buildNodeDisplayList__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxP12GolModelBaseP14SortedTreeNode,src/main/n64_model,2,"registers; the ROM spills the hoisted 0x10000000 around the material call"
-allocResources__8N64Scene,src/main/n64_scene,1,"code matches; the key function: it emits the vtable and the empty-string literal, which wait for loadResources__8N64Scene"
-loadResources__8N64Scene,src/main/n64_scene,2,"the billboard loop's address arithmetic (offset + base) and registers"
 load__19GolMaterialDatabaseP15GolRenderDevicePCcl,src/seg2/gol_material_database,1,v0/v1 and t-register choices in three blocks (flags constant; jump-table base; string copy)
 loadMaterials__19GolMaterialDatabase,src/seg2/gol_material_database,1,material and the index swap s0/s1
 init__14ParticleSystemP12Unk_80123340llUl,src/seg2/particle_system,1,register allocation (factory/count swap s0/s1) and scheduling of the vfunc9 arguments

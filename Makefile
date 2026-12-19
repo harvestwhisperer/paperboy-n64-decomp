@@ -68,7 +68,8 @@ CFLAGS  := -quiet -G0 -O2
 # TUs the original built with -O3 (2.8.1: -O2 plus -finline-functions: small functions are
 # deferred to the end of the TU in reverse order, after the static constructor pair)
 O3_SRCS := src/main/n64_app.cpp src/main/gol_font_base.cpp src/main/tiled_surface.cpp src/main/game_main.cpp \
-           src/main/n64_render_context.cpp src/main/n64_skeleton.cpp src/main/gol_name_table.cpp src/main/n64_tiled_surface_set.cpp
+           src/main/n64_render_context.cpp src/main/n64_skeleton.cpp src/main/gol_name_table.cpp src/main/n64_tiled_surface_set.cpp \
+           src/main/n64_scene.cpp src/main/n64_platform.cpp
 cflags_for = $(if $(filter $(1),$(O3_SRCS)),$(subst -O2,-O3,$(CFLAGS)),$(CFLAGS))
 ASN64   := $(PYTHON) tools/modern-asn64/modern-asn64.py
 CPPFLAGS := -nostdinc -undef -D__GNUC__=2 -D__OPTIMIZE__ -Dmips -D__mips__ -D__mips \
