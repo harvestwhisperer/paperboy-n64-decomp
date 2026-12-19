@@ -2073,7 +2073,7 @@ us_vram	name	section	tu	basis	referenced_by
 800B859C	D_800B859C	data	src/seg2/game_session_frame	inside	
 800B85A0	D_800B85A0	rodata	src/seg2/object_table	edge	
 800B85A8	_vt.11ObjectTable	rodata	src/seg2/object_table	slots	
-800B85E0	D_800B85E0	rodata	src/seg2/collision_grid	edge	
+800B85E0	kMaxContactDepth	rodata	src/seg2/collision_grid	edge	
 800B85E4	D_800B85E4	rodata	src/seg2/collision_grid	ref	src/seg2/collision_grid
 800B85E8	D_800B85E8	rodata	src/seg2/collision_grid	ref	src/seg2/collision_grid
 800B85EC	D_800B85EC	rodata	src/seg2/collision_grid	ref	src/seg2/collision_grid

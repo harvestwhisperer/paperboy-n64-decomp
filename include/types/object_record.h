@@ -90,4 +90,7 @@ class ObjectRecord {
 };
 SIZE_ASSERT(ObjectRecord, 0x90);
 
+// Raised while the level reader sets an object's up vector or direction.
+extern s32 gObjectAxisDepth;
+
 #endif

@@ -1479,6 +1479,8 @@ segments:
       - [0xF0A80, data, src/seg2/collision_grid]
       - [0xF0A90, .data, src/seg2/world_collision]
       - [0xF0A94, databin, pad/seg2_801286B4]
+      - [0xF0AA0, .data, src/seg2/object_record]
+      - [0xF0AA4, databin, pad/seg2_801286C4]
       - [0xF0AB0, .data, src/seg2/object_record_list]
       - [0xF0AB8, databin, pad/seg2_801286D8]
       - [0xF0AC0, .data, src/seg2/game_object_manager]

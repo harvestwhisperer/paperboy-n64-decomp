@@ -4736,7 +4736,7 @@ D_800B8598,rodata,,800B8598,800B8698,,src/seg2/tutorial,literal,auto,
 D_800B859C,rodata,,800B859C,800B869C,,pad/seg2_800B859C,,auto,linker padding after tu_B2220's .rodata
 D_800B85A0,rodata,,800B85A0,800B86A0,,src/seg2/object_table,,auto,object start before the first referenced label
 _vt.11ObjectTable,rodata,,800B85A8,800B86A8,,src/seg2/object_table,,tentative,
-D_800B85E0,rodata,,800B85E0,800B86E0,,src/seg2/collision_grid,global,auto,object start before the first referenced label
+kMaxContactDepth,rodata,,800B85E0,800B86E0,,src/seg2/collision_grid,global,tentative,object start before the first referenced label
 D_800B85E4,rodata,,800B85E4,800B86E4,,src/seg2/collision_grid,literal,auto,
 D_800B85E8,rodata,,800B85E8,800B86E8,,src/seg2/collision_grid,literal,auto,
 D_800B85EC,rodata,,800B85EC,800B86EC,,src/seg2/collision_grid,literal,auto,
@@ -8405,7 +8405,9 @@ gScriptCache,data,,80128690,801288A0,,src/seg2/script_cache,,tentative,
 D_80128694,data,,80128694,801288A4,,pad/seg2_80128694,,auto,linker padding after script_cache's .data
 sSeparateDepth,data,,801286A0,801288B0,,src/seg2/collision_grid,,tentative,
 gWorldCollision,data,,801286B0,801288C0,,src/seg2/world_collision,global,tentative,
-D_801286B4,data,,801286B4,801288C4,,pad/seg2_801286B4,,auto,linker padding after world_collision's .data; the word at 801286C0 is ldb_reader's counter
+D_801286B4,data,,801286B4,801288C4,,pad/seg2_801286B4,,auto,linker padding after world_collision's .data
+gObjectAxisDepth,data,,801286C0,801288D0,0x4,src/seg2/object_record,global,tentative,raised by Ldb_ReadObject around ObjectRecord::setUp/setDir; owner by link order (object_group or object_record)
+D_801286C4,data,,801286C4,801288D4,,pad/seg2_801286C4,,auto,linker padding after object_record's .data
 gObjectRecordList,data,,801286D0,801288E0,,src/seg2/object_record_list,,tentative,
 gObjectRecordHeap,data,,801286D4,801288E4,,src/seg2/object_record_list,,tentative,
 D_801286D8,data,,801286D8,801288E8,,pad/seg2_801286D8,,auto,linker padding after object_record_list's .data

@@ -11,8 +11,7 @@
   Callers: ui_level_db (`link` 1 or `isInGame`), level_table, world_level_db.
 - `Ldb_ReadObject` reads each object record's tokens until `}`: 0x34 kind, 0x36 name (the
   description, found by name and marked used), 0x37 position, 0x38 up, 0x39 direction (around a
-  counter at 0x801286C0, inside world_collision's `.data` object, that the ROM reaches without a
-  relocation), 0x3A position and orientation, 0x3B, 0x3C..0x3F bytes and a float, 0x40, paths
+  counter, `gObjectAxisDepth`, in object_record's `.data`), 0x3A position and orientation, 0x3B, 0x3C..0x3F bytes and a float, 0x40, paths
   (0x41), spheres (0x49), data blocks (0x4C), values (0x4D), flags (0x4F, with a byte for
   0x7000), variant (0x50), 0x4E/0x51 dropped, coin (0x52), and the properties block: link
   names by slot (0x56..0x5F, 0x82), the special blocks (0x61 options, 0x64, 0x65 start place,
@@ -51,13 +50,11 @@
 | `Ldb_SkipRecords` | skips `[n]` records | none (inlined) | matching | |
 
 ## Open questions
-- The word at 0x801286C0 (a depth counter around `setUp`/`setDir`) has no atlas row: splat
-  reads its `lui` as a plain constant. A data row there would name it.
+- `gObjectAxisDepth` (0x801286C0): only this reader uses it. Its `.data` object stands between world_collision's and
+  object_record_list's, so it is object_group's or object_record's; object_record defines `setUp`/`setDir`.
 - `UiCommandRegistry` 0x8C5 holds up to four byte-aligned `ColorRGBA` (`pad8C5`).
 - `ObjectRecord_Props3::unk54` is an `f32` (written with a float here, read as one by
   ui_scroll_list).
 
 ## Reported to the coordinator
-- `ObjectRecord::setId` takes an `s32` (the reader passes the int unmasked): declared so under its old name by an asm
-  label; `setId__12ObjectRecordl` -> `setId__12ObjectRecordl`.
-- The word at 0x801286C0 (pal 0x801288D0): a row in world_collision (`src/seg2/world_collision`).
+- Applied: `ObjectRecord::setId(s32)`, and the row of the word at 0x801286C0.

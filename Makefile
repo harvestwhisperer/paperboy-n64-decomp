@@ -68,19 +68,11 @@ CFLAGS  := -quiet -G0 -O2
 # TUs the original built with -O3 (2.8.1: -O2 plus -finline-functions: small functions are
 # deferred to the end of the TU in reverse order, after the static constructor pair)
 O3_SRCS := \
-    src/main/gol_animated_entity.cpp \
-    src/main/input_event_queue.cpp \
-    src/seg2/player_input.cpp \
-    src/seg2/region.cpp \
-    src/seg2/script_cache.cpp \
-    src/seg2/compiled_script.cpp \
-    src/seg2/round_hud.cpp \
-    src/seg2/ldb_reader.cpp \
-    src/seg2/cheat_codes.cpp \
-    src/seg2/round_clock.cpp \
     src/main/game_main.cpp \
+    src/main/gol_animated_entity.cpp \
     src/main/gol_font_base.cpp \
     src/main/gol_name_table.cpp \
+    src/main/input_event_queue.cpp \
     src/main/mus_audio_driver.cpp \
     src/main/mus_sound_voice.cpp \
     src/main/n64_app.cpp \
@@ -95,35 +87,41 @@ O3_SRCS := \
     src/main/sound_source.cpp \
     src/main/string_hash_table.cpp \
     src/main/tiled_surface.cpp \
+    src/seg2/bsp_tree.cpp \
     src/seg2/byte_set.cpp \
+    src/seg2/chase_camera.cpp \
+    src/seg2/cheat_codes.cpp \
+    src/seg2/collision_grid.cpp \
+    src/seg2/compiled_script.cpp \
     src/seg2/controller_pak_menu.cpp \
+    src/seg2/effect_database.cpp \
+    src/seg2/effect_resource_list.cpp \
     src/seg2/game_object_manager.cpp \
     src/seg2/house.cpp \
     src/seg2/input_handler.cpp \
     src/seg2/input_router.cpp \
+    src/seg2/ldb_reader.cpp \
     src/seg2/level_info.cpp \
     src/seg2/level_table.cpp \
-    src/seg2/particle_system.cpp \
-    src/seg2/trail.cpp \
-    src/seg2/particle_effect.cpp \
-    src/seg2/effect_database.cpp \
-    src/seg2/effect_resource_list.cpp \
-    src/seg2/trail_effect.cpp \
-    src/seg2/path.cpp \
-    src/seg2/route.cpp \
+    src/seg2/obb_loader.cpp \
     src/seg2/object_group.cpp \
     src/seg2/object_record.cpp \
-    src/seg2/bsp_tree.cpp \
-    src/seg2/chase_camera.cpp \
-    src/seg2/collision_grid.cpp \
-    src/seg2/controller_pak_menu.cpp \
-    src/seg2/game_object_manager.cpp \
-    src/seg2/obb_loader.cpp \
+    src/seg2/particle_effect.cpp \
+    src/seg2/particle_system.cpp \
+    src/seg2/path.cpp \
     src/seg2/player.cpp \
+    src/seg2/player_input.cpp \
+    src/seg2/region.cpp \
+    src/seg2/round_clock.cpp \
+    src/seg2/round_hud.cpp \
+    src/seg2/route.cpp \
     src/seg2/route_map.cpp \
+    src/seg2/script_cache.cpp \
     src/seg2/scripted_object.cpp \
     src/seg2/text_renderer.cpp \
     src/seg2/track_obj_manager.cpp \
+    src/seg2/trail.cpp \
+    src/seg2/trail_effect.cpp \
     src/seg2/tutorial.cpp \
     src/seg2/ui_commands.cpp \
     src/seg2/ui_element.cpp \

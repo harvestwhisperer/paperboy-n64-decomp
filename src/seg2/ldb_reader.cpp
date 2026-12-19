@@ -555,10 +555,6 @@ void Ldb_ReadDataBlocks(GolFileParser* parser, ObjectRecord* rec) {
     parser->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-// The counter ReadObject raises around the setUp/setDir calls (a word in world_collision's
-// .data object, which the ROM reaches without a relocation).
-#define sObjectAxisDepth (*(s32*)((u8*)&gWorldCollision + 0x10))
-
 // Reads the object list: `[n] {` then per object its tokens until `}`: kind, name (its
 // description, marked used), position, up, direction, placement, ..., paths, spheres, data
 // blocks, values, flags, variant, coin and the properties block's entries (link and block
@@ -605,9 +601,9 @@ s32 Ldb_ReadObject(ObjectDescDb* db, LevelDb* section, GolFileParser* parser, s3
                     a.x = parser->readFloat();
                     a.y = parser->readFloat();
                     a.z = parser->readFloat();
-                    sObjectAxisDepth++;
+                    gObjectAxisDepth++;
                     rec->setUp(&a);
-                    sObjectAxisDepth--;
+                    gObjectAxisDepth--;
                     break;
                 }
                 case LDB_Direction: {
@@ -615,9 +611,9 @@ s32 Ldb_ReadObject(ObjectDescDb* db, LevelDb* section, GolFileParser* parser, s3
                     a.x = parser->readFloat();
                     a.y = parser->readFloat();
                     a.z = parser->readFloat();
-                    sObjectAxisDepth++;
+                    gObjectAxisDepth++;
                     rec->setDir(&a);
-                    sObjectAxisDepth--;
+                    gObjectAxisDepth--;
                     break;
                 }
                 case LDB_Placement: {

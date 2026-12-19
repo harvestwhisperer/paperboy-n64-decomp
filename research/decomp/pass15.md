@@ -10,6 +10,65 @@ Start: 5,369 / 5,539 matched, 170 drafts, 250 of 331 game TUs whole. Targets: 88
 | C | seg2 `particle_system` (6, 188), `trail` (6, 334), `particle_effect` (4, 49), `effect_database` (3, 40), `effect_resource_list` (2, 11), `trail_effect` (1, 9) |
 | D | seg2 `round_clock` (5, 39), `cheat_codes` (6, 93), `ldb_reader` (6, 526), `round_hud` (2, 15), `region` (2, 19), main `input_event_queue` (1, 7), seg2 `player_input` (1, 2), `script_cache` (1, 3) |
 
+## Result
+5,369 -> 5,453 matched functions (98.4%), 170 -> 86 drafts, 250 -> 273 whole game TUs (of 332: one cut added a TU). 84 of
+the 88 targeted drafts match; 22 of the 26 TUs are whole, and `compiled_script`, cut from `script_cache`. All are built
+`-O3` but `n64_font`, `srb_reader` and `spb_reader`.
+
+| Worker | Drafts matched | Left |
+|---|---|---|
+| A | 19 of 20: `world_collision` (3), `bsp_tree` (6), `collision_grid` (10, the 844-instruction `handleContact` included) | `Collision_PushApart` |
+| B | 21 of 22: `gol_animated_entity` (9), `mus_audio_driver` (4), `sound_source` (3), five with one each | `SfxRegistry_ReadSpb` |
+| C | 22 of 22 | |
+| D | 22 of 24: `round_clock` (5), `cheat_codes` (5), `ldb_reader` (5), `round_hud`, `region` (2 each), three with one each | `showCodes`, `Ldb_Read` |
+
+- **Small functions in front of large ones** were no argument against `-O3` in any of the three TUs: `unlink`,
+  `takeParticle` and the `Ldb_ReadProps*` helpers go through inline accessors, which put their RTL over the limit.
+- **Cut without a pad**: `compiled_script`/`script_cache` at 0x800EAF40, 16-aligned; `freeAll` stands after a tail's end.
+- `n64_font`: the function order says `-O3`, but `endDraw` (44 RTL instructions, limit 72) is deferred there and in place in
+  the ROM. `srb_reader` has one function and the same code at both flags.
+- `GameObject`'s flag accessors read a bitfield (`GameObjectFlags`): `handleContact` shows it.
+- `gObjectAxisDepth` (0x801286C0) was read as part of `gWorldCollision`; it is a `.data` object of its own.
+
+### What is left in the four drafts
+| Function | diff | What differs |
+|---|---|---|
+| `Collision_PushApart` | 8 of 183 | the original had a comparison with two equal arms, merged and deleted after register allocation. A random search found one that matches, but its condition means nothing, so it is not in the source (`seg2_collision_grid.md`) |
+| `SfxRegistry_ReadSpb` | 2 of 197 | one case constant in `$a3`, not `$v0`: the ROM's inner loop had at least 50 instructions at loop.c's time, the draft has 42 |
+| `showCodes__10CheatCodes` | 15 of 173 | list item and entry pointer swap `$s3`/`$s4` |
+| `Ldb_Read` | 8 of 309 | the record list and its end swap `$s1`/`$s2` |
+
+### Behaviour the drafts had wrong
+| Function | Draft | ROM |
+|---|---|---|
+| `handleContact__13CollisionGrid...` | a bounced "smash" contact also adds a score | no score |
+| same, `b`'s side | the "hit" limit comes from `a`'s description | from `b`'s own (looks like a slip of the original) |
+| `Collision_SeparateSpheres` | class 24 (`ChaseCamera`) against other classes than 6 and 20 does nothing | separates them like any pair |
+| `Collision_PushApart` | 6 arguments | 7: `Collision_Separate` passes its `flag` on |
+| `addCurve__5TrailP5Vec3fl` | fewer than 2 steps goes on into the curve | adds the straight segment and returns |
+| `Ldb_ReadObject` | ignores an unknown token, returns nothing | `parseError(0)`; returns the object count |
+| `SfxBank_ReadSrb` | passes the count to `allocate` whole | truncated to 16 bits |
+| `beginFrame__18N64OffscreenDevice...` | one 16-byte struct | an unused 12-byte struct and the flags |
+
+### Open
+- `do { } while (0)` gives the ROM's registers in `handleContact` and `writeBatch__5Trail` (pass 14's open question).
+- The wording the ROM can't confirm: the accessors that keep `loadParticle`, `loadTrail` and `setup__11TrailEffect...` in
+  place; the loop test of `attachSkeleton`; the condition of the empty `DEBUG_ASSERT` in `MusSoundVoice::start`.
+- `GameObject::keepsSoundVolume` (bit 9) is "is the player" in `handleContact`. `FrustumNearData::header` is the eye
+  position, used with `nearCorners` as five `Vec3f`. `TrailEffectRecord_Item` is the pair type of `TrailParams::offsets`.
+- `MusAudioDriver_IsPaused`, `_GetChannelCount`, `_SetScheduler` and `_Clear` are probably methods; `destroySoundBank` and
+  `destroyMusicBank` probably take the base types and cast.
+- Data without a reference: `D_801274D4` (15), `D_80127B18` (1), `D_80127B1C` ("00000001").
+
+### Next targets
+86 drafts in 59 TUs; 20 of them at `diff` 10 or less. Sum of `diff` per TU (us):
+- Near: `headline_db` 6, `gol_bsp_model_entity` 7, `sound_front_end` 8, `pregame_state`, `controller_device`, `gol_file_parser`,
+  `attached_motion` 9, `route_map` 10, `ui_caption` 11, `n64_camera` 14, `game_close_archives` 18, `n64_controller_system` 19,
+  `camera_rig` 21, `paper_state` 23, `game_settings` 24, `ui_model_item`, `ui_command_item` 28, `ui_option_item` 29,
+  `headline_page` 30.
+- Large: `driving_motion` 2158, `edb_reader` 1118, `world_object` 939, `game_object` 528, `n64_tiled_surface` 522,
+  `game_session_frame` 393, then the other motion classes (126..259 each).
+
 ### Evidence so far
 - Destructor right before the constructor at the end of a tail of small functions, as in `-O3`: `collision_grid` (both
   classes), `gol_animated_entity`, `cheat_codes`, `trail`, `bsp_tree`, `particle_system`, `round_clock`. The other TUs

@@ -10499,3 +10499,4 @@ date,old,new,reason
 2026-12-19,gTrailColor0,sTrailColor0,file-local static const of trail_effect
 2026-12-19,gTrailColor1,sTrailColor1,file-local static const of trail_effect
 2026-12-19,gTrailColor2,sTrailColor2,file-local static const of trail_effect
+2026-12-19,D_800B85E0,kMaxContactDepth,the deepest nesting of collideNeighbors (5)

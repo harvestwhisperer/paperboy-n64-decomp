@@ -19,7 +19,7 @@
   ("GIcon", the house flags and `gGameSubContext`), and separates the pair (`Collision_Separate` /
   `Collision_SeparateSpheres`), putting pushed objects back on the ground (world_collision, chase_camera).
 - Strings: "GIcon" (`D_800B860C`): the icon an object shows when a delivery scores.
-- Data owned: `.rodata` `D_800B85E0` (a `const s32` 5, the deepest nesting of `collideNeighbors`, which reads it as
+- Data owned: `.rodata` `kMaxContactDepth` (a `const s32` 5, the deepest nesting of `collideNeighbors`, which reads it as
   a constant), literals (the icon offset {0, 20, 0} among them); `.data` `sSeparateDepth` (the nesting depth of
   `Collision_Separate`, reset to 0 at the outermost level).
 - Types: `include/types/collision_grid.h` (`CollisionGrid`, the band `CollisionBand`; a

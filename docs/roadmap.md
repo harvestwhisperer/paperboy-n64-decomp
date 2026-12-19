@@ -530,8 +530,11 @@ Open from phase 6:
 - [x] Pass 14: the TUs in `-O3` order (4 workers, `research/decomp/pass14.md`): 5,369 / 5,539 matched (96.9%), 170
   drafts, 250 of 331 game TUs fully matched. The script interpreter, the player, the world, houses and route, the
   input router and `N64Model` match whole; all 23 TUs of the pass are built `-O3`
-- [ ] Pass 15: collision, animation, effects, rounds and cheats (4 workers, `research/decomp/pass15.md`): 88 of the 170 drafts
-- [ ] Later passes: the rest of the drafts (phase 10), `-O3` with the source in its natural order first (`pass14.md`)
+- [x] Pass 15: collision, animation, effects, rounds and cheats (4 workers, `research/decomp/pass15.md`): 5,453 / 5,539
+  matched (98.4%), 86 drafts, 273 of 332 game TUs fully matched. The contact handler, the BSP traversals, the animated
+  entity, the audio driver, the particle system and the level reader but one function match
+  - [ ] From pass 15: the type and name notes under "Open" in `pass15.md`
+- [ ] Later passes: the 86 drafts (phase 10); near and large targets in `pass15.md`
 
 ## 8. Identification
 - [x] Pass 7: naming (9 workers, `research/decomp/pass7.md`; proposals in

@@ -8,6 +8,8 @@
 #include "types/unk_800F1B78_props.h"
 #include "src/main/name_utils.h"
 
+s32 gObjectAxisDepth = 0;
+
 // The properties blocks' constructors: defined here, the one user, so that only this TU
 // emits their "NULL".
 inline ObjectRecord_Props::ObjectRecord_Props() {

@@ -24,7 +24,7 @@
 #include "ids/tokens/obb.h"
 
 // The deepest nesting of collideNeighbors.
-extern const s32 D_800B85E0 = 5;
+extern const s32 kMaxContactDepth = 5;
 
 // The grid band holding y: 32 bands of 64 units over -1024..1024.
 static inline s32 bandAt(f32 y) {
@@ -109,7 +109,7 @@ s32 CollisionBand::collideNeighbors(GameObject* obj) {
     point.y = 0.0f;
     point.x = 0.0f;
     depth++;
-    if (depth > D_800B85E0) {
+    if (depth > kMaxContactDepth) {
         depth--;
         return 0;
     }
