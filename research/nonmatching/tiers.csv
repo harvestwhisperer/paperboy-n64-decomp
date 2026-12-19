@@ -69,5 +69,4 @@ update__12WanderMotionl,src/seg2/wander_motion,3,draft: same prologue; four inst
 reset__13DrivingMotion,src/seg2/driving_motion,2,a zero is kept in a saved float across the calls (the ROM reuses the reloaded z for the zero stores and the speed and stores $zero to 0x230)
 Driving_PickGround,src/seg2/driving_motion,2,the gPlayer/gWorldCollision loads use other registers and are scheduled differently; four instructions longer
 update__13DrivingMotionl,src/seg2/driving_motion,3,draft written section by section from the asm (0x31B8 bytes vs 0x3270): unverified; frame 0x88 smaller (the ROM keeps a separate slot for most temporaries)
-N64TiledSurface_DrawRegion,src/main/n64_tiled_surface,3,"draft: logic and display-list words from the asm, unverified (0xB68 vs 0xBAC)"
 func_80122178,src/seg2/gol_material_database,2,compiler-made local copy: emitted with the drafts of its TU (see its notes)

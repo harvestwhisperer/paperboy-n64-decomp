@@ -1344,3 +1344,7 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - A vtable after the literals of a function small enough for `-O3`'s tail: the function was in place, so it read its globals and fields through
   accessors (`render__13UiCommandItem`: 220 insns created against a limit of 216).
 - A dead `lw` of a field between a failed call and the next `case` label: `s32 kind = list->kind; list->kind = kind;` (`pickNext__10HeadlineDbPcPl`).
+- A large float function (`N64TiledSurface_DrawRegion`, 747 instructions, 522 off): floats both stored to the stack and kept in registers are the
+  elements of rectangles (`f32 box[4]`), written and read there; the spill slots' order gave the variables declared at the top (`start`, `scaleX`,
+  `scaleY`, `tileX1`). The last 224 were one thing: the same far register (`$f14`) for every x difference, `$f0` for every y one, is one `dx` and one
+  `dy` for the whole function.

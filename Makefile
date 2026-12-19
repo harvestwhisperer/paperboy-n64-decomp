@@ -85,6 +85,7 @@ O3_SRCS := \
     src/main/n64_render_context.cpp \
     src/main/n64_scene.cpp \
     src/main/n64_skeleton.cpp \
+    src/main/n64_tiled_surface.cpp \
     src/main/n64_tiled_surface_set.cpp \
     src/main/sfx_player.cpp \
     src/main/sound_front_end.cpp \

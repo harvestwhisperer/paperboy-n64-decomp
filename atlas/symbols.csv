@@ -3470,6 +3470,7 @@ D_80072BC4,data,,80072BC4,80072C74,,pad/main_80072BC4,,auto,linker padding after
 gFontSetHeapId,data,,80072BD0,80072C80,,src/main/n64_font_set,global,tentative,heap id for Unk_800029A8's arrays (-1)
 D_80072BD4,data,,80072BD4,80072C84,,pad/main_80072BD4,,auto,linker padding after tu_2CD50's .data
 gTiledSurfaceHeapId,data,,80072BE0,80072C90,,src/main/n64_tiled_surface,,tentative,
+D_80072BE4,data,,80072BE4,80072C94,,pad/main_80072BE4,,auto,linker padding after n64_tiled_surface's .data
 gTiledSurfaceSetHeapId,data,,80072BF0,80072CA0,,src/main/n64_tiled_surface_set,,tentative,
 D_80072BF4,data,,80072BF4,80072CA4,,pad/main_80072BF4,,auto,linker padding after n64_tiled_surface_set's .data
 gMaterialSetHeapId,data,,80072C00,80072CB0,,src/main/n64_material_set,,tentative,
